@@ -6,6 +6,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: true length hypersurfaces and same-view spread
+
+**The full \(M^\eta n^5\) target remains OPEN.** No claim below changes the private theorem's last reported residual.
+
+* [Actual length hypersurfaces](notes/algebraic-length-hypersurface-cuts.md): for any fixed integral polynomial of degree at least two, an arbitrary bounded-degree relation in the last two genuine signed lengths, selected after two complete chords, gives \(M^\eta n^5\). This also handles a fixed hypersurface in all four signed lengths. For cubics a fixed polynomial may instead couple the ordinary and square defects with both secant coefficients. A fake cusp that can make a five-anchor polynomial specialization identically zero has no actual nondegenerate pure-cube completion by Fermat for exponent three.
+* [Five-anchor movable secants](notes/moving-secants-five-anchor-degree-two.md): any subpower family of Möbius selectors in the unchosen sixth root, each chosen after five actual endpoints, gives \(M^\eta n^5\). Arbitrary adaptive conics in the two coefficients give \(M^{1/6+\eta}n^5\) (critical \(n^{16/3}\)), with exact \(M^\eta n^5\) on the primitive branch. The nonunit estimate uses a primitive missing length and a genuine anisotropic integer curve bound, not a uniform-solvability hypothesis.
+* [Same-view spread](notes/same-view-secant-spread.md): near-saturation of the moment forces broad coefficient and cross-row length-ratio spectra **across levels**, even with a shared outer root. A short adaptive list of cross-row ratios would save in genuine \(K_{3,3}\) lifts, but the fixed-score equations alone do not force any polynomial relation among their nine within-column row slopes.
+* [Rank-two composite power sieve](notes/rank-two-power-sieve-and-score-lattice.md): rigorous modular properization still gives only the square-root scale for the cube count. A stronger true quadratic-center lattice cut removes small shortest-vector strata of marked chords; the natural dual phase core and the well-conditioned lattice stratum remain. [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-true-length-hypersurfaces-and-same-view-spread) specifies the next missing inputs.
+
 ## Latest checkpoint: adaptive secant curves and joint-modulus grid barriers
 
 **The generic cubic \(M^\eta n^5\) target is OPEN.** The following are exact cuts or proved limitations, not an upgrade of the whole residual.
