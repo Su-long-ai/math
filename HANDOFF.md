@@ -1,0 +1,232 @@
+# HANDOFF — Goldbach cubic-collision residual
+
+## Repository
+
+https://github.com/Su-long-ai/math
+
+Start by reading, in this order:
+
+1. `STATUS.md`
+2. `checkpoints/goldbach_checkpoint_2026-11-30.md`
+3. `notes/four-point-cubic-resultant.md`
+4. `notes/resultant-diagonal-energy.md`
+5. `notes/fixed-h-to-shifted-sixth-moment.md`
+6. `notes/lai-wu-2026-chord-route.md`
+7. `notes/six-chord-restricted-energy.md`
+8. `GoldbachResearch/Resultant.lean`
+
+## Primary target
+
+Task:
+`L-goldbach-cut-5b31165ddb202c44682a5942`
+
+Recovered formal state: the main Lean proof has one remaining `sorry`.
+
+Target scale:
+[
+T(A)ll_{P,arepsilon} M^arepsilon |A|^5.
+]
+
+Remaining density regime:
+[
+0<arepsilonle rac12,qquad
+M^{arepsilon/2}<|A|<M^{1-arepsilon/2}.
+]
+
+Additional recovered residual assumptions:
+
+[
+|2A-2A|>M^{arepsilon/2}|A|
+]
+
+and
+
+[
+|h|>M^{arepsilon/4}.
+]
+
+Thus the last case is simultaneously:
+- middle-density;
+- large additive doubling;
+- large ordinary defect;
+- nondegenerate;
+- reduced to long/full-length cubic chords in the recovered `#5737` branch.
+
+## Already closed / do not redo
+
+Do **not** spend time reproving:
+
+- large-(arepsilon) regime;
+- sparse (A) regime;
+- ultra-dense (A) regime;
+- small-(|2A-2A|) branch;
+- small ordinary-defect branch;
+- fixed ordinary-defect (h) slice;
+- single/double (P)-subsum degeneracies;
+- naive "12 distinct endpoints imply six-chord system empty" — this is false and an explicit counterexample is in `STATUS.md`.
+
+The fixed-(h) slice already achieves the desired scale. The unresolved issue is global aggregation without restoring an ambient (M)-loss.
+
+## Exact algebraic invariant now available
+
+For one ordered block ((a,b;c,d)), define
+[
+h=(a+b)-(c+d),
+]
+[
+q=(a^2+b^2)-(c^2+d^2),
+]
+[
+ell=(a^3+b^3)-(c^3+d^3),
+]
+[
+R=(a-c)(a-d)(b-c)(b-d).
+]
+
+Exact identity:
+[
+oxed{
+h^4+3q^2-4hell=12R.
+}
+]
+
+This is proved algebraically and the core identity is formalized in Lean.
+
+Interpretation:
+- (R) is translation-invariant shape data;
+- if (h
+e0), then (q) pins down the common translation of a fixed shape;
+- fixed ((h,q,ell)) has divisor-type multiplicity (M^{o(1)}).
+
+## Recovered fixed-h barrier
+
+Fixing (h) preserves both a linear-sum difference and cubic-sum difference for two triples, which gives a divisor-type bound.
+
+Summing over (h) deletes the linear constraint and leaves a shifted cubic sixth correlation
+[
+sum_v r_3(v)r_3(v-L),
+qquad L
+e0.
+]
+
+Do not replace the residual by a generic sixth-moment problem unless you also retain the original nondegeneracy/long-chord information; that loses exactly the structure needed.
+
+## New partial result: equal-resultant diagonal
+
+For fixed ((ell,R)), ((h,q)) lies on
+[
+h^4+3q^2-4ell h-12R=0.
+]
+
+On the nonzero branch this plane quartic is absolutely irreducible. Bombieri--Pila gives
+[
+m(ell,R)ll_eta M^{1/2+eta}.
+]
+
+Therefore the equal-resultant diagonal contribution satisfies
+[
+T_{mathrm{diag},R}
+ll_eta M^{1/2+eta}|A|^4.
+]
+
+Hence for
+[
+|A|ge M^{1/2}
+]
+this diagonal is already at the target scale
+[
+M^eta |A|^5.
+]
+
+This is a genuine partial closure.
+
+## Recovered six-chord core
+
+The internal reduction `#5737` was summarized as six full-length cubic chords
+[
+v_i=a_i^3-b_i^3
+]
+with 12 distinct endpoints and relations
+[
+v_1-v_2=v_4,
+]
+[
+v_1+v_3=v_5,
+]
+[
+v_1-v_2+v_3=v_6.
+]
+
+Correct parameterization:
+[
+(v_1,ldots,v_6)
+=
+(x+z, z, y, x, x+y+z, x+y).
+]
+
+This yields a restricted additive-energy object for the long cubic-chord value set (C):
+[
+N_6(C)
+le
+sum_{xin C}|Ccap(C-x)|^2.
+]
+
+The translation parameter (x) itself must be a long cubic chord. Do not discard that restriction by replacing the object immediately with the full ordinary additive energy unless justified.
+
+## Best current route
+
+Highest expected-value route:
+
+1. Decompose the fixed cubic-defect fiber by the resultant (R).
+2. Equal-resultant diagonal is partly controlled already.
+3. Attack (R
+e R') off-diagonal using the exact identity
+   [
+   3(q^2-q'^2)-4ell(h-h')+(h^4-h'^4)=12(R-R').
+   ]
+4. Preserve the large-defect and long-chord hypotheses through any Cauchy/energy step.
+5. If high energy produces a structured long-chord set, use the new Lai--Wu 2026 chord machinery:
+   - Proposition 5.5: fixed nonzero vertical displacement has divisor-type multiplicity;
+   - Proposition 5.9: short horizontal windows of polynomial chords must expand.
+6. Aim for an inverse theorem:
+   high nondegenerate cubic collision count
+   (Rightarrow)
+   a long-chord set with anomalously small difference set
+   (Rightarrow)
+   contradiction with chord expansion and/or the already-assumed large additive doubling of (A).
+
+## Highest-priority missing data
+
+The main missing bridge is quantitative:
+
+- exact (sigma(arepsilon)) from `CubicShortIntervalRigidity`;
+- exact pre-`#5737` energy/square-sieve inequality;
+- exact definitions of the old square-sieve variables (u,v).
+
+If these cannot be recovered, rebuild the bridge from the fixed-(ell) fiber using the resultant invariant rather than trying to reconstruct the old proof verbatim.
+
+## What would count as real progress
+
+Any of the following is useful:
+
+1. A proof that the resultant off-diagonal is
+   [
+   ll M^arepsilon|A|^5.
+   ]
+2. A stronger fixed-(ell) nondegenerate fiber bound
+   [
+   c_ellll M^arepsilon|A|.
+   ]
+3. A quantitative inverse theorem turning large fixed-(ell) energy into small doubling of a long-chord set.
+4. A rigorous bridge from the six-chord restricted energy to Lai--Wu Proposition 5.9.
+5. A counterexample showing one of the current candidate lemmas is false.
+6. Lean-ready lemmas that directly match the final residual and reduce the remaining analytic input.
+
+## Working rules
+
+- Distinguish proved statements from heuristics and experiments.
+- Do not claim the final theorem is solved without a complete exponent chain.
+- Prefer global expected gain over local prettiness.
+- Reuse existing notes/Lean code instead of rebuilding.
+- Commit every durable result to this repository.
+- Update `STATUS.md` after a substantive result.
