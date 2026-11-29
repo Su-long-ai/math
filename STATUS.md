@@ -6,6 +6,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: separated rank-two fibre target and coupled slope tests
+
+**The unrestricted cubic \(M^\eta n^5\) target is OPEN.** A genuine pure-cube root-box family now reaches the full exponent, not just a saving below \(n^6\).
+
+* [Separated rank-two root boxes](notes/fiber-rank-two-gap-carry-and-energy.md): at fixed mixed digit coefficients the nonzero fibre is \(O_\eta(M^\eta UV)\) for all aspect ratios, with a common rational shift of the first coordinate allowed when the coefficients are pinned. The [zero cubic digit coefficient](notes/fiber-rank-two-gap-zero-coefficient.md) uses homogeneous cubic-surface arithmetic; the [nonzero coefficient](notes/fiber-rank-two-gap-nonzero-coefficient.md) uses a smooth degree-six curve and a uniform \(V^{11/6+o(1)}\) count for its leading digits. Singular cases and lines are separate. A subpower carry count and near-full volume give the entire moment \(M^\eta n^5\), including all repeated roots. Even arbitrary carries in a balanced unshifted near-full box give \(M^\eta n^{23/4}\) via localization. No such box structure is known for a general \(A\).
+* [Nonvertical norm-slope inverse](notes/nonvertical-cubic-slope-inverse.md): near \(n^6\), many exact shared levels have both vertical prime-stride representations and nonvertical representations whose two distinct integral norms agree modulo independent inert primes. The two families can be chosen jointly disjoint with their respective horizontal residue conditions. There are also many sparse single-slope graphs with large energy on actual eight-distinct roots and nonzero ordinary defect. The graph in each residue slope is a union of at most three-class components, not a complete residue weight.
+* [Genuine single-prime obstruction](notes/compressed-prime-cubic-modular-obstruction.md): one fixed prime can have all good-stride regularity and square-step injectivity but still give concentrated normalized cube differences modulo \(p^2\), a factor about \(p\) above uniform. The constructed set depends on that prime, so it does not refute any averaged bound for the same input across different primes.
+* [Executable continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-separated-root-boxes-and-coupled-nonvertical-slopes) lists the remaining carry and generic same-input average problems. The exact private proof and the arbitrary sparse fibre remain unresolved.
+
 ## Latest checkpoint: independent prime strides and sparse progression barriers
 
 **The unrestricted cubic \(M^\eta n^5\) target is OPEN.** In the pure critical case \(n\asymp M^{1/2}\), near-maximal energy now forces additional genuinely independent constraints on actual endpoint configurations. None is a contradiction yet.

@@ -1,6 +1,6 @@
 # HANDOFF — Goldbach cubic-collision residual
 
-> **Research update:** Read the new top section of [STATUS.md](STATUS.md#latest-checkpoint-independent-prime-strides-and-sparse-progression-barriers) before acting on the historical priority list below. The nonzero equal-resultant diagonal is closed in all densities; the suggested local fixed-(level, ordinary defect) divisor bound is false. The separated off-diagonal remains open. The formerly missing quantitative #5737 is the public Discussion, not a pull request; consult the current exponent audit and continuation before using the historical plan.
+> **Research update:** Read the new top section of [STATUS.md](STATUS.md#latest-checkpoint-separated-rank-two-fibre-target-and-coupled-slope-tests) before acting on the historical priority list below. The nonzero equal-resultant diagonal is closed in all densities; the suggested local fixed-(level, ordinary defect) divisor bound is false. The separated off-diagonal remains open. The formerly missing quantitative #5737 is the public Discussion, not a pull request; consult the current exponent audit and continuation before using the historical plan.
 
 ## Repository
 
