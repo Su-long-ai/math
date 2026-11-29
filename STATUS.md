@@ -6,6 +6,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: adaptive secant curves and joint-modulus grid barriers
+
+**The generic cubic \(M^\eta n^5\) target is OPEN.** The following are exact cuts or proved limitations, not an upgrade of the whole residual.
+
+* [Actual secant coefficients](notes/algebraic-secant-coefficient-cuts.md): all true tangents (every density, no primality or length restrictions), all third points at infinity, and any fixed bounded-degree algebraic curve in the quadratic and cubic secant coefficients cost \(M^\eta n^5\), for every fixed integral cubic. For pure cubes the curve can depend arbitrarily on the first two actual pairs; an affine line can depend even on a fifth exposed root. Exact substitution after enumerating the missing length is essential; it improves the previous all-tangent \(n^{29/5}\) bound to the target.
+* [Secant third parameters](notes/secant-third-denominator-lifting.md): moving sparse labels and projected loci can select actual secants. For a fixed projective third point of denominator above \(M^2\), its noncontained actual secants all lie on one line; denominator above \(M^{3/2}\) forces an affine plane and an \(O(n)\) fibre. These are multiplicity bounds, not a bound on the number of large-denominator third points.
+* [Modular grid obstruction](notes/cubic-grid-modular-flatness-and-crt.md): one actual \(n\asymp\sqrt M\) set can have full-length 24-distinct grids at scale \(n^8/\log^{18}M\) modulo **every** prime in \((M,2M]\), but zero exact distinct grids. If the **same tuples** must survive two primes, the mean false count is only \(M^\eta n^6\) for good prime pairs. A saving for that joint count remains necessary.
+* [Thick GAP observer cuts](notes/thick-gap-observer-and-coefficient-cuts.md) remove new genuinely thick rank-two presentations, and [large common base scales](notes/common-base-scale-cubic-collisions.md) give target-scale cuts without tangency (e.g. all first-block common gcd \(\ge M^{5/8}\) at critical density). Neither an arbitrary BSG progression nor every primitive grid is treated. [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-adaptive-secant-curves-and-joint-prime-grids) records the next missing inputs.
+
 ## Latest checkpoint: quadratic directions, rational conics, and true tangents
 
 **The generic high-degree direction remainder and the full $M^\eta n^5$ bound are OPEN.** All statements below use actual integer endpoints, not a local lifting proxy.

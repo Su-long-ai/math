@@ -1,10 +1,12 @@
-# Tangent same-level pairs: an unconditional power saving
+# Tangent same-level pairs: the exact target scale
 
 For two ordered blocks $x,y\in A^4$, $A\subset[1,M]$, put $\epsilon=(1,1,-1,-1)$ and $\Phi(z)=\sum_i\epsilon_i z_i^3$. Suppose the blocks have the same level and their (possibly contained) secant is tangent at $x$:
 $$
                   \Phi(x)=\Phi(y),
            \qquad \sum_i\epsilon_i x_i^2(y_i-x_i)=0.
 $$
+**Stronger bound:** all such collisions cost \(O_\eta(M^\eta n^5)\). After the resultant has supplied the signed length \(d\ne0\), use the full \(J\) identity to solve the missing base linearly, and the full \(H\) identity then has degree six in the lone other unchosen root. See Section 1 below. A [bounded-degree secant coefficient theorem](algebraic-secant-coefficient-cuts.md) proves the same for all fixed cubics and generalizes this tangent case. The older congruence-only bounds below are independently valid but weaker here.
+
 For the fully endpoint-disjoint count the following is unconditional, for every threshold $1\le D\le M$:
 $$
  \boxed{\quad
@@ -12,7 +14,7 @@ $$
        \qquad n=|A|. \quad}
 \tag{1}
 $$
-The contribution of repeated roots between the eight positions can be removed separately at the $M^\eta n^5$ scale as described below. In particular, at $n\asymp\sqrt M$, take $D=M^{9/10}$ to bound **all** tangent pairs by $O_\eta(M^\eta n^{29/5})$. This is a fixed power below the old $n^6$ baseline on this actual stratum, not the full target $n^5$ for all tangents or for the whole residual.
+The contribution of repeated roots between the eight positions can be removed separately at the $M^\eta n^5$ scale as described below. In particular, at $n\asymp\sqrt M$, take $D=M^{9/10}$ to bound **all** tangent pairs by $O_\eta(M^\eta n^{29/5})$. This historically supplied a fixed power below the old $n^6$ baseline on this stratum; the exact completion below supersedes it for all true tangents. Neither tangent proof covers the whole residual.
 
 ## 1. Exact two-coordinate relation and a resultant
 
@@ -41,6 +43,14 @@ $$
 So $d$ divides the integer resultant of $P,Q$, by the standard polynomial Bézout identity for the resultant, with no assumption on the leading coefficient of $P$ modulo $d$. It has polynomial height in $M$.
 
 If the resultant vanishes, the zero pair of the two polynomials over $\mathbb C$ requires the third full pair to have prescribed vector $(-\epsilon_3 S_H,-\epsilon_3 S_J)$. This vector is nonzero: cancellation of the first two signed vectors would make their second-to-first ratios equal and hence $r$ equal, so the $H$ signs agree; cancellation must then use opposite slot signs and equal $H$ magnitudes, making the two pairs identical. The globally disjoint case rules this out. The bounded-fibre property thus gives only $O(1)$ possibilities for the **known** coordinate $X$ after the first four roots have been fixed; we need not have a rational common root. Now choose actual $Y$ from $A$, and the missing positive pair is uniquely determined by its two known scalar values. Thus the zero-resultant subcount costs $O(n^5)$, without a modular estimate.
+
+### Exact completion once a length has been listed
+
+For each signed candidate \(d=y_4-x_4\ne0\), write \(Z=x_4\). The full second signed equation is \(Q(Y)-\epsilon_4d^2(3Z+d)=0\). Thus
+\[
+       Z=\frac{\epsilon_4Q(Y)-d^3}{3d^2}.
+\]
+Its cubic leading coefficient is nonzero. Substitute into the full first equation \(P(Y)+\epsilon_4 d Z^2=0\). Since \(P\) has degree one, the leading degree-six term is nonzero. There are at most six choices of \(Y\), each fixing \(Z,Z+d\). The zero-resultant argument already works with no length threshold. No short-length estimate or modular lifting is needed for the exact tangent bound: choose a nonzero missing chord and sum over the \(n^5\) five-root anchors. Repeated endpoints cost \(O_\eta(M^\eta n^5)\) as below.
 
 ## 2. The full long case, including nonunits
 
