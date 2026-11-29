@@ -102,3 +102,69 @@ For interval tests \(A=[1,M]\), the experiment in \`experiments/six_chord_scan.p
 3. Try to prove the defect-support lemma above, or show by computation that it is false under the exact local nondegeneracy conditions.
 4. For the six-chord core, exploit **full-length**, not merely 12-distinctness.
 5. Keep zero-branch and nonzero-branch arguments separate; do not reintroduce the already-known \(O(M)\) foliation loss.
+
+
+## Update — 2026-11-30 03:3x CST
+
+### D. Exact four-point cubic resultant identity
+
+For one ordered block ((a,b;c,d)), define
+[
+h=(a+b)-(c+d),quad
+q=(a^2+b^2)-(c^2+d^2),quad
+ell=(a^3+b^3)-(c^3+d^3).
+]
+Then the exact identity
+[
+oxed{h^4+3q^2-4hell
+=12(a-c)(a-d)(b-c)(b-d)}
+]
+has been proved algebraically and added to `notes/four-point-cubic-resultant.md`.
+
+Consequences already proved on paper:
+
+- the left-hand side is invariant under a common translation of all four endpoints;
+- if (h
+e0) and the cross-side endpoints are distinct, fixing ((h,q,ell)) leaves only (M^{o(1)}) endpoint quadruples, by factoring the nonzero resultant;
+- fixing (h), the two internal pair differences, and (ell) leaves at most two endpoint quadruples.
+
+A Lean formalization of the polynomial identity and its translation formulas is now in
+`GoldbachResearch/Resultant.lean`, pinned to mathlib v4.36.0; CI is being used as the kernel check.
+
+### E. Exact meaning of the fixed-(h) barrier
+
+The recovered `b056` result is a bound for the **whole eight-variable slice at fixed ordinary defect (h)**, not a pointwise four-variable fiber theorem.
+
+Fixing (x_4,y_4), the remaining six variables are two triples. With the whole ordinary defect fixed, they have both a fixed linear-sum difference and a fixed cubic-sum difference. The triple identity
+[
+s^3-v=3(x_1+x_2)(x_1+x_3)(x_2+x_3)
+]
+then yields the (M^{o(1)}) representation bound and hence the successful
+[
+M^eta |A|^5
+]
+fixed-(h) slice.
+
+After summing over (h), the linear condition disappears. The residual becomes the nonzero shifted cubic sixth correlation
+[
+sum_v r_3(v)r_3(v-L),qquad L=y_4^3-x_4^3
+e0.
+]
+A hypothetical uniform bound
+[
+sum_v r_3(v)r_3(v-L)ll M^eta |A|^3
+]
+would close the target immediately, but this is essentially a sharp shifted cubic sixth-moment problem and cannot be assumed from standard theory. See `notes/fixed-h-to-shifted-sixth-moment.md`.
+
+### F. Highest-priority route now
+
+The best current route is to keep the lower-moment/resultant information through the energy/square-sieve reduction and then use the new Lai--Wu 2026 chord machinery, rather than collapsing to a generic cubic sixth moment.
+
+In particular:
+
+1. use the nonzero resultant to control local vertical/chord fibers;
+2. recover or redo the pre-`#5737` quantitative extraction of a large chord set with anomalously small difference set;
+3. localize full-length chord horizontal coordinates;
+4. apply Lai--Wu Proposition 5.5 to the vertical diagonal and Proposition 5.9 to force difference-set expansion.
+
+The remaining missing datum is quantitative, not conceptual: the exact pre-`#5737` exponents (set size, difference-set ratio, and (sigma(arepsilon))).
