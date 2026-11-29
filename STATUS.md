@@ -29,6 +29,28 @@ Recovered state from the latest research checkpoint:
   \]
   The exact \(\sigma\)-to-\(\varepsilon\) bookkeeping still needs to be recovered from the working proof.
 
+## Recovered residual refinements
+
+A later cross-conversation recovery restored two conditions that were missing from the first checkpoint:
+
+- the small-additive-structure branch is already closed, so the final residual may assume
+  [
+  |2A-2A|>M^{\varepsilon/2}|A|;
+  ]
+- the small ordinary-defect branch is already closed by summing the uniform fixed-(h) estimate over
+  (|h|\le M^{\varepsilon/4}), so the final residual may assume
+  [
+  |h|>M^{\varepsilon/4}.
+  ]
+
+The small-(|2A-2A|) branch uses
+[
+T(A)\ll M^\eta |A|^4|2A-2A|,
+]
+with (eta=\varepsilon/2).
+
+These are important constraints on any new proof: the remaining case is simultaneously middle-density, additively expanding, and large-defect.
+
 ## New deductions in this repository
 
 ### A. A useful conditional reduction
