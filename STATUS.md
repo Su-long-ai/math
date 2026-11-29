@@ -5,6 +5,16 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+
+## Latest checkpoint: quadratic directions, rational conics, and true tangents
+
+**The generic high-degree direction remainder and the full $M^\eta n^5$ bound are OPEN.** All statements below use actual integer endpoints, not a local lifting proxy.
+
+* [Quadratic directions](notes/quadratic-directions-in-cubic-fibres.md): in any fixed nonzero pure-cube level, blocks lying on a line of degree at most two contribute at most $M^\eta n$. The rational residual-line count now also covers polynomial-height lines with **no** integer point. Denominator primes are absorbed by a primitive diagonal cubic, not enumerated independently.
+* The same note gives the exact target $M^\eta n^5$ globally for pairs on a common geometrically integral rational conic, and for nontangent secants whose third point has a direction of degree at most two. Neither test covers all pairs: there are explicit actual counterexamples to universal conic coverage and a nondegenerate direction sextic with full $S_6$.
+* [True tangent pairs](notes/tangent-eight-collision-resultant.md): the missing length divides a resultant of two actual-coordinate polynomials, and its **square** divides one of them. A uniform monic cubic lift plus the four-short-chord case gives $M^\eta n^{29/5}$ at $n\asymp\sqrt M$ without nonunit restrictions. Long regular tangents already cost $M^\eta n^5$; summing all poorly distributed prime factors at that scale is still open.
+* See [executable next steps](checkpoints/cubic_5737_and_cycles.md#follow-on-conjugate-directions-conics-and-tangency). The cited uniform diagonal-cubic theorem is used only on genuinely homogeneous primitive ternary curves, not on arbitrary affine cubic fibres.
+
 ## Latest checkpoint: fixed levels on rational lines
 
 **The non-line residual and the general $M^\eta n^5$ bound remain OPEN.**
