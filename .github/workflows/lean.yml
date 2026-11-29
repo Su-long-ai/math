@@ -3,13 +3,15 @@ name: lean
 on:
   push:
     paths:
-      - "GoldbachResearch/**"\n      - "GoldbachResearch.lean"
+      - "GoldbachResearch/**"
+      - "GoldbachResearch.lean"
       - "lakefile.toml"
       - "lean-toolchain"
       - ".github/workflows/lean.yml"
   pull_request:
     paths:
       - "GoldbachResearch/**"
+      - "GoldbachResearch.lean"
       - "lakefile.toml"
       - "lean-toolchain"
   workflow_dispatch:
