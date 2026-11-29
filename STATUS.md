@@ -6,6 +6,16 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: adaptive two-cut moments and hybrid spectral dispersion
+
+**The unrestricted cubic \(M^\eta n^5\) target is OPEN.** The new upper bounds below keep real root memberships and prove exact auxiliary constraints; the hybrid branch still needs a signed estimate.
+
+* [Two independent horizontal cuts](notes/two-independent-horizontal-cuts.md): two given linearly independent labels with pair-partitionable endpoint coefficient columns reduce an eight-root cubic count to \(M^\eta n^4\), uniformly in coefficients and offsets. One may instead choose the two equations after seeing two actual anchors, achieving \(M^\eta n^5\) after summing the anchors. The argument permits one separate bounded-height polynomial label per endpoint, including mixtures of ordinary and squared labels, and the one-cut Lai–Wu benchmark extends to each fixed cubic by depression and Haar maps.
+* [Sparse quadratic–cubic shift moment](notes/quadratic-cubic-cut-small-doubling.md): Wooley's translation method with the actual small set \(A+Z\), a signed divisor bound for the shift-kernel fourth moment, and weighted VMVT prove \(M^\eta K^{10}n^4\) for an extra weighted quadratic cut, \(K=|A+A|/n\). The same bound holds for a genuine nonlinear law \(D_2=f_2(D_1),D_3=f_3(D_1)\) with degree bounds \(2,3\) and zero constant terms; it is not a sum over all \(D_1\). An unconstrained square-defect coordinate fails this shift-kernel budget even on a complete model.
+* [Hybrid spectral dispersion](notes/hybrid-stride-level-window.md): arbitrary row-bin centers can be removed through actual common-level windows and Fejér amplification. A substantial windowed near-maximal mixed part forces many \(u/p^3+b/p\) with sizeable amplitudes on the same true large-root set; near critical stride \(p\) the subsamples can be made \(\gg n^{1+b_0/4}\) and \(P^{-2}\)-separated. That beats the trivial diagonal in a Gram approach, but an absolute square-root kernel is still at the exact threshold and no signed generic bound is known. Neither the windowed nor unwindowed total is closed.
+* [Lean algebra](GoldbachResearch/PinnedTensorAlgebra.lean) verifies ten exact statements, including the carry offset score identity, Vandermonde lift, two-weight singular polynomials, norm-circle symmetric identity and mod-13 tangent exclusion by kernel reduction. Lean 4.36.0 built all 1760 jobs; no theorem uses `sorryAx` or a native reduction axiom. These are prerequisites only, not a formal proof of the general residual.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-two-cut-spectral-and-shift-kernel-routes) distinguishes the exact arithmetic selectors from the remaining actual generic problems.
+
 ## Latest checkpoint: genuine smooth carry obstruction and primitive slope witnesses
 
 **The unrestricted cubic \(M^\eta n^5\) target is OPEN.** The working carry and prime routes now have concrete limits that survive genuine integer lifts.

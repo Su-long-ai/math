@@ -6,3 +6,4 @@ import GoldbachResearch.PrimitiveRectangleWitness
 import GoldbachResearch.WeightedTripleAlgebra
 
 import GoldbachResearch.PowerSieveAlgebra
+import GoldbachResearch.PinnedTensorAlgebra
