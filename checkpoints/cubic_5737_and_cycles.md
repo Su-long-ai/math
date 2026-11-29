@@ -123,3 +123,14 @@ Concrete continuation without restarting any closed slice:
 3. On the two-prime grid route, preserve the exact same raw endpoint tuple in both prime factors. Compare to [the true/false CRT partition](../notes/cubic-grid-modular-flatness-and-crt.md); a restriction estimate on individually chosen prime witness pools is defeated by the already rigorous random sparse obstruction.
 
 The full residual remains open. All preceding same-level equal-resultant, line/conic and true-tangent closures stay in force.
+
+## Follow-on: root-cover spectral savings and cross-column cuts
+
+A direct unconditional \(n^{6-\delta}\) bound holds for the whole critical pure-cube eighth moment on efficient disjoint root AP covers with blocks of length \(\ge n^{1/3+\nu}\). Both small and large per-block gcds are treated, and blocks need not have distinct reduced steps. The phase calculation is signed on near pairs; it would lose to replace each grouped Fourier polynomial by a sum of magnitudes. For a fixed depressed non-pure cubic the safe threshold is \(n^{2/5+\nu}\). See [full proof](../notes/root-ap-cover-three-phase-saving.md) and [exact finite phase checks](../experiments/three_phase_cover_checks.py).
+
+Next:
+1. Do not assume such a root cover from small scalar doubling. Seek an actual inverse statement that either produces efficient root AP pieces carrying the excessive energy, or supplies signed sparse cubic cancellation directly on divisor-matched dual frequencies. The [translated power sieve](../notes/translated-cube-sieve-ap-cover.md) has an explicit weighted translate structure and a general-rank modular comparison. Its separate stretched bound uses a maximum cubic-difference multiplicity assumption; removing that would require weighted energy extraction or an arithmetic control of high-multiplicity scores.
+2. In a genuine \(K_{3,3}\) count, try to force a frequent cross-column relation between direction **classes**, not just algebraic elimination of fixed score: the latter cannot force a polynomial in the nine within-column slopes. Equal directions, one square-class condition or coupled class conditions, and bounded-degree predictors of an actual label in the unexposed third column have rigorous independent savings; see [their counts](../notes/cross-column-direction-and-curve-cuts.md). Any selector must be established before revealing the dependent endpoints.
+3. Continue to keep the paired-prime CRT comparison exact if using modular graphs. Mere single-prime density can be saturated on a fixed sparse input without any exact fully distinct grid.
+
+These are advances on strict subfamilies. The unrestricted separated-resultant and long primitive signed remainder is not proved.

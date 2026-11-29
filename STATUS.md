@@ -6,6 +6,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: complete root progression covers and coupled grid cuts
+
+**The unrestricted \(M^\eta n^5\) target remains OPEN.** One new family now has an unconditional saving for the whole critical-density eighth moment, with no model for the cubic-score set.
+
+* [Three-phase root progression cover](notes/root-ap-cover-three-phase-saving.md): if \(n\asymp\sqrt M\) and the roots have a disjoint complete AP cover of total length \(O(n)\) and minimum block length \(n^{1/3+\nu}\), the whole pure-cube eighth moment is \(O(n^{6-\delta(\nu)})\), for arbitrary steps and starts. The proof combines all three simultaneous coefficient phases with actual large root divisors of neighboring steps. A fixed general cubic has the analogous saving at length \(n^{2/5+\nu}\). No such covering is known for arbitrary sparse expanding inputs.
+* [Translated cubic sieve](notes/translated-cube-sieve-ap-cover.md): if a balanced rank-two box captures actual chord scores, counting cubes in all translates \(P+y^3\) can save a fixed power on long root covers. A general-rank composite Fejér completion controls modular alias costs without assuming the projected boxes are individually proper. The inverse-theorem implication needs an explicit chord-multiplicity hypothesis; it is not an unconditional structural reduction of arbitrary \(A\).
+* [Coupled grid cuts](notes/cross-column-direction-and-curve-cuts.md): repeating a cross-row slope across two columns costs \(M^\eta n^6\) in genuine \(K_{3,3}\), chosen power-class relations also give savings (even square classes via graph codegrees), and an adaptive bounded-degree curve carrying one third-column label gives \(M^{1/3+\eta}n^7\). These conditions have not been forced in general.
+* [Next executable directions](checkpoints/cubic_5737_and_cycles.md#follow-on-root-cover-spectral-savings-and-cross-column-cuts) distinguish the root/AP-cover route, the generic same-tuple CRT route, and the cross-column arithmetic selector problem. None proves or changes the claimed state of the private Lean residual.
+
 ## Latest checkpoint: true length hypersurfaces and same-view spread
 
 **The full \(M^\eta n^5\) target remains OPEN.** No claim below changes the private theorem's last reported residual.
