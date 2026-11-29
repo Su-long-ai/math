@@ -1,0 +1,21 @@
+name: six-chord-smoke
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "experiments/six_chord_scan.py"
+      - ".github/workflows/six-chord-smoke.yml"
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce explicit 12-distinct configuration
+        run: python experiments/six_chord_scan.py --M 24 --min-length 5
+      - name: Probe a stronger long-chord threshold
+        run: python experiments/six_chord_scan.py --M 30 --min-length 16
