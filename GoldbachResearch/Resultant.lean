@@ -53,3 +53,45 @@ theorem cubicResultantInvariant_translate (a b c d t : ℤ) :
   ring
 
 end GoldbachResearch
+
+
+/--
+If a common translation preserves the second-power defect and the first-power
+defect is nonzero, then the translation is zero.
+-/
+theorem translate_eq_zero_of_secondDefect_eq
+    (a b c d t : ℤ)
+    (hh : (a + b) - (c + d) ≠ 0)
+    (hq :
+      ((a + t) ^ 2 + (b + t) ^ 2) - ((c + t) ^ 2 + (d + t) ^ 2)
+        = (a ^ 2 + b ^ 2) - (c ^ 2 + d ^ 2)) :
+    t = 0 := by
+  have hprod : 2 * t * ((a + b) - (c + d)) = 0 := by
+    nlinarith
+  rcases mul_eq_zero.mp hprod with htwo | hth
+  · norm_num at htwo
+  · rcases mul_eq_zero.mp hth with ht | hh'
+    · exact ht
+    · exact (hh hh').elim
+
+/--
+Using the internal pair differences `u = a-b`, `v = c-d` and
+`T = c+d`, the cubic defect is quadratic in `T` whenever the
+ordinary defect `h` is fixed.
+-/
+theorem cubicDefect_internalDifference (a b c d : ℤ) :
+    let h := (a + b) - (c + d)
+    let u := a - b
+    let v := c - d
+    let T := c + d
+    4 * ((a ^ 3 + b ^ 3) - (c ^ 3 + d ^ 3)) =
+      3 * h * T ^ 2
+        + 3 * (h ^ 2 + u ^ 2 - v ^ 2) * T
+        + h ^ 3 + 3 * h * u ^ 2 := by
+  dsimp
+  ring
+
+/-- The ordinary defect is the sum of either opposite pair of cross differences. -/
+theorem firstDefect_crossDifference (a b c d : ℤ) :
+    (a + b) - (c + d) = (a - c) + (b - d) := by
+  ring
