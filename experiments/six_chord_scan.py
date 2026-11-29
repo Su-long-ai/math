@@ -71,7 +71,7 @@ def find_first(M: int, min_length: int) -> Optional[Tuple[Tuple[int, ...], Lift]
         for y in translated:
             for z in translated:
                 values = derived_values(x, y, z)
-                if values[5] not in C:
+                if values[4] not in C or values[5] not in C:
                     continue
                 lift = lift_with_distinct_endpoints(values, table)
                 if lift is not None:
