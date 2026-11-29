@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+
+## Latest checkpoint: disjoint cubic grids and simultaneous arithmetic cuts
+
+**The main $M^\eta n^5$ bound remains OPEN.** This is a new intermediate route to any fixed-power improvement below $n^6$, not a proof of either bound for the general sparse case.
+
+* [The grid transfer](notes/high-density-disjoint-cubic-grids.md) shows that an excessively large pure eighth moment forces actual simultaneous $K_{r,s}$-shaped score grids with every displayed root distinct. For $K_{3,3}$, any bound of order $M^\eta n^{8-\rho}$ would save a fixed power in the original eighth moment; just bounding unrelated short cycles does not count these grids.
+* [Joint CRT masks](notes/cubic-grid-aggregated-crt.md) combine pairwise value gcds, divisibility of nontrivial affine masks, and the gcd of a cell's outer and inner lengths. Accumulated effective modulus $M^{1/2+\delta}$, even from many small factors and allowing nonunit roots, saves in the grid count at the critical density.
+* [Vertical power classes](notes/k33-vertical-powerclass-cuts.md) remove all multiplicative dependencies modulo each of any fixed finite family of prime exponents; for example, a relation modulo cubes involving two cells costs $M^\eta n^6$. Even a single prescribed cubic class costs $M^\eta n^{36/5}$ at critical density. All nine cells can be required to carry large private pairwise coprime factors. Those factors can determine the common level by CRT **once supplied**, but their joint enumeration remains open.
+* Two cells of the same absolute ordinary length cost $M^\eta n^6$. More generally an adaptively prescribed list of companion-length ratios gives a binary norm cut, including a separate resonant accounting. See [continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-simultaneous-disjoint-grids). The generic grid, fixed-level fibre, and true signed phase remain open.
+
 ## Latest checkpoint: scalar localization and actual-mark phase conditioning
 
 **The main $M^\eta n^5$ bound is still OPEN.** These are independent cuts of the actual four-chord expansion; no exponent improvement for the entire generic remainder is asserted.
