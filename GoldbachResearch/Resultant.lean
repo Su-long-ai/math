@@ -69,7 +69,7 @@ theorem translate_eq_zero_of_secondDefect_eq
   have hprod : 2 * t * ((a + b) - (c + d)) = 0 := by
     nlinarith
   rcases mul_eq_zero.mp hprod with ht | hh'
-  · exact ht
+  · nlinarith
   · exact (hh hh').elim
 
 /--
