@@ -4,6 +4,16 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+
+## Latest checkpoint: fixed levels on rational lines
+
+**The non-line residual and the general $M^\eta n^5$ bound remain OPEN.**
+
+* [Rational affine lines](notes/affine-line-cubic-fibre-cut.md) now have the desired **pointwise** bound in every nonzero pure-cube level: the lines meeting the positive nondegenerate integer fibre number only $M^\eta$, even if a line has just one observed integer point. The normalized minors lead to two coefficient-uniform diagonal cubic point counts. Thus these lines contribute at most $M^\eta n$ blocks per level.
+* The same note gives the **global** target $M^\eta n^5$ for all pairs on full affine lines for every fixed general cubic by a weighted directional cube sieve; the pointwise general-cubic version covers the constant ordinary-defect line subfamily. A checked integer point of level $-30$ has **no rational line** by reduction modulo 11, so the line result is not a proof for every fibre.
+* [Lean algebra](GoldbachResearch/PowerSieveAlgebra.lean) verifies the depression, the moving and ratio discriminants, and the line expansion and nonzero quadratic coefficient. [The finite genuine-grid search](notes/genuine-integer-score-grid-experiment.md) finds a real 24-distinct integral-root grid at $M=116$ with distinct ordinary chord lengths; its large gcd is captured by a known cut. It makes no asymptotic claim.
+* See [next exact directions](checkpoints/cubic_5737_and_cycles.md#follow-on-fixed-level-affine-line-loci). The positive three-root branch with the same ordinary sum for a general fixed cubic is also verified by [depressed factorization](notes/moving-horizontal-power-sieve.md).
+
 ## Latest checkpoint: moving discriminants and multilevel score boxes
 
 **The main cubic $M^\eta n^5$ bound remains OPEN.** New results preserve actual sparse membership and give the target on several new arithmetic strata; they do not show that those strata cover the generic case.
