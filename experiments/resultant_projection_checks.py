@@ -2,7 +2,8 @@
 """Finite checks only; the arguments are in notes/, not inferred from enumeration."""
 from collections import Counter, defaultdict
 from itertools import combinations, product
-from math import gcd, prod
+from math import gcd, prod, isqrt
+from fractions import Fraction
 
 def block(a,b,c,d):
     h=a+b-c-d; q=a*a+b*b-c*c-d*d
@@ -27,6 +28,39 @@ def finite(A):
         assert max(cnt.values())==cnt[0]
     return len(A),len(shapes)
 
+def general_projections(A):
+    coeffs = [(1, 0, 0, 0), (2, -39, 117, 5), (-3, 33, -7, 4)]
+    for lead,B,C,D in coeffs:
+        def P(x): return lead*x**3 + B*x**2 + C*x + D
+        K=9*lead*C-3*B**2; J=2*B**3-9*lead*B*C+27*lead**2*D
+        for a,b in product(A, repeat=2):
+            U=3*lead*a+B; V=3*lead*b+B
+            assert 27*lead**2*(P(a)+P(b))-2*J==(U+V)*(U**2-U*V+V**2+K)
+        rows=[];levels=Counter()
+        for a,b,c,d in product(A,repeat=4):
+            h,q,l,R=block(a,b,c,d); lam=P(a)+P(b)-P(c)-P(d)
+            if R and lam: assert (2*lam)%gcd(h,q)==0
+            levels[lam]+=1; rows.append((h,q,lam,R))
+        for r,s in [(1,-7),(2,-14),(-3,5),(1,0),(0,1)]:
+            mixed=Counter(); bad=set()
+            for h,q,lam,R in rows:
+                key=r*q+s*h
+                mixed[key]+=levels[lam]
+                if key==0 and r and lam:
+                    assert h and (4*r*lam)%h==0
+                    if not R: bad.add(lam)
+            assert max(mixed.values())==mixed[0]
+            assert len(bad)<=len(A)
+    print("general cubics, zero resultants, noninjective projections: PASS")
+
+def no_poly_seed(h,l):
+    if h==0: return l!=0
+    for k in (4,16):
+        t=Fraction(k*l-h**3,3*h)
+        if t>=0 and isqrt(t.numerator)**2==t.numerator and isqrt(t.denominator)**2==t.denominator:
+            return False
+    return True
+
 def witness():
     X=(3,7,21,23); Y=(1,5,16,26)
     assert len(set(X+Y))==8 and sum(x**3 for x in X)==sum(y**3 for y in Y)
@@ -39,6 +73,7 @@ def witness():
             z=(*p,*n)
             w=(*(y for y in Y if y not in n),*(x for x in X if x not in p))
             h,q,l,R=block(*z); H,Q,L,S=block(*w)
+            assert no_poly_seed(h,l) and no_poly_seed(H,L)
             assert l==L!=0 and R!=S and min(abs(R),abs(S))>8*gcd(R,S)
             assert abs(R-S)>8
             for alpha in [z,w]:
@@ -53,4 +88,5 @@ def witness():
 if __name__=="__main__":
     for A in [range(1,11),[1,3,6,7,14,22]]:
         print("projection and shape checks:",finite(A))
+    general_projections(range(1,9))
     print("all 36 oriented 2+2 splits checked:",witness())

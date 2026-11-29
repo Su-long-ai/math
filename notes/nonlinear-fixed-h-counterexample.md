@@ -92,3 +92,9 @@ A cancelling-pair seed would require the rational square
  (U-V)^2=(4\ell-h^3)/(3h)=57
 \]
 for the remaining constant coordinates. Neither integer is a square. Hence this level has no rational seed line, and the descent above shows it has no nonconstant $\mathbf Q[t]$ parametrization at any degree. Nonetheless the displayed integral block exists. Multiplying its endpoints by $k$ multiplies both tests by $k^2$, preserving the obstruction with four cross-distances all comparable to $M=8k$. This example is about coverage, not a lower bound for the unresolved eighth moment.
+
+A whole eight-point example, not merely an isolated four-point block, is
+\[
+ 3^3+7^3+21^3+23^3=1^3+5^3+16^3+26^3 .
+\]
+Its whole ordinary defect is nonzero. Under every one of its 36 oriented 2+2 splits, both blocks have nonzero cubic level and neither block's simultaneous level has a rational seed line (direct rational-square checks on the two expressions above; see `experiments/resultant_projection_checks.py`). Thus the gap is present even after allowing a choice of splitting for a genuine collision. This is not a large-energy counterexample.

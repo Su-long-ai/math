@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Linarith
+import Lean.Elab.Tactic.Omega
 
 namespace GoldbachResearch
 
