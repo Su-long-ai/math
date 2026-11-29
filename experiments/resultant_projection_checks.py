@@ -26,6 +26,13 @@ def finite(A):
             if e and r*q+s*h==0:
                 assert h and (4*r*e)%h==0
         assert max(cnt.values())==cnt[0]
+    gaps=Counter(a**3-b**3 for a in A for b in A)
+    conv=Counter()
+    for x,rx in gaps.items():
+        for y,ry in gaps.items():
+            conv[x+y]+=rx*ry
+    assert conv==cs
+    assert sum(v*v for v in conv.values())==sum(v*v for v in cs.values())
     return len(A),len(shapes)
 
 def general_projections(A):
