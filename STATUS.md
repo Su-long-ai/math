@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: scalar localization and actual-mark phase conditioning
+
+**The main $M^\eta n^5$ bound is still OPEN.** These are independent cuts of the actual four-chord expansion; no exponent improvement for the entire generic remainder is asserted.
+
+* [Scalar cubic-value bands](notes/cubic-scalar-band-localization.md) bound the true chord Fourier norm using a graph between unequal-width height bins. At comparable macroscopic endpoint heights a band of width $M^2n$ is removable in exact mixed energy even when its ordinary lengths are spread. At critical density a band of width $M^{9/4}$ also works with just one macroscopic endpoint.
+* [Actual-mark conditional CRT equidistribution](notes/marked-phase-conditional-equidistribution.md) permits windows depending on the individual marked value (not just fixed angular slopes). The error is target-scale after subtracting the full first-coordinate mean's comparison and the density-weighted exact counts. The pure marked-phase marginal still contains true shifted/scaled exact levels; $m=0$ is the actual sixth level, not a false congruence.
+* [Adaptive affine scalar residues](notes/mixed-affine-residue-classes.md) bound the exact subcount at $M^\eta n^4(1+JK)$ when at most $J$ partner classes of mass at most $K$ are permitted for each visible pair and modulus. The modulus may be any divisor of the true remaining common cubic value, and the two residues need not be zero.
+* See [continuation and tests](checkpoints/cubic_5737_and_cycles.md#follow-on-scalar-bands-and-phase-variation). Prior arithmetic and signed cuts remain in force, and no third-party task or version status has changed.
+
 ## Latest checkpoint: weighted triples, joint shifts and oblique modes
 
 **Main pure-cubic and general-cubic targets remain OPEN.** We now have additional arithmetic and analytic cuts that keep real endpoint membership; none covers the generic remaining configuration.
