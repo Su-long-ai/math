@@ -6,6 +6,16 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: independent prime strides and sparse progression barriers
+
+**The unrestricted cubic \(M^\eta n^5\) target is OPEN.** In the pure critical case \(n\asymp M^{1/2}\), near-maximal energy now forces additional genuinely independent constraints on actual endpoint configurations. None is a contradiction yet.
+
+* [Independent prime strides](notes/independent-prime-stride-inverse.md): near \(n^6\), the same exact signed cubic level must carry almost \(n\) pairwise endpoint-disjoint quadruples in each of two independent prime stride families, with no crossing divisibilities. More strands are possible if the prime product stays below \(n^{2-o(1)}\); a true diagonal obstructs scaling the positive test to larger products. Polynomially many individual compressed stride scores also have nearly maximal additive energy and a small-doubling subset via BSG. At high strides one can enforce exact prime valuation one of the level and the chords on both sides, using an averaged square-stride norm bound.
+* [Rank-one modular concentration](notes/modular-AP-determinant-Fejer.md): nonzero determinant witnesses tied to actual cube differences, with an auxiliary index divisor, exclude a rank-one model for large Fourier peaks for almost all primes at scales above \(M^{7/4}\). The bound permits a controlled number of parallel rows, but does not convert many diffuse peaks or a balanced rank-two Bohr model to rank one.
+* [Fixed-level parametrizations](notes/fixed-level-parametric-audit.md): no compressive two-dimensional ridge family and no degree-two polynomial parametrization. More generally a polynomial surface map with basepoint-free leading forms cannot have normal image. The nonnormal and thin parameter-grid cases remain, and the result does not bound the unrestricted fibre.
+* [Exact energy search](notes/cubic-eighth-energy-adversarial-experiment.md) separates eight-distinct collisions from inherited smaller ones. Independent of the search, a [Behrend construction](notes/near-fifth-energy-without-short-ap-cover.md) reaches \(n^{5-o(1)}\) genuinely eight distinct even though no polylogarithmic list of \(O(n)\)-term root progressions covers positive density. Its large core is still localized and stretches to one progression of length \(n^{1+o(1)}\); it is not a generic counterexample.
+* [Executable continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-prime-strides-and-dispersed-spectral-peaks) describes the exact remaining tests. No new statement is made about the private Lean residual's verification status.
+
 ## Latest checkpoint: complete root progression covers and coupled grid cuts
 
 **The unrestricted \(M^\eta n^5\) target remains OPEN.** One new family now has an unconditional saving for the whole critical-density eighth moment, with no model for the cubic-score set.

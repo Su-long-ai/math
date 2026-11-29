@@ -134,3 +134,13 @@ Next:
 3. Continue to keep the paired-prime CRT comparison exact if using modular graphs. Mere single-prime density can be saturated on a fixed sparse input without any exact fully distinct grid.
 
 These are advances on strict subfamilies. The unrestricted separated-resultant and long primitive signed remainder is not proved.
+
+## Follow-on: prime strides and dispersed spectral peaks
+
+In the critical pure case, the same exact integer level has many disjoint representatives in independently labelled congruence-restricted chord sets, not just many modular aliases. High prime strides can enforce \(v_p(t)=1\) and a private prime for each chord. Averaging the genuine mixed sum also produces near-maximum energy on many individual normalized supports of cardinality about \(n^2/P\), each admitting a small-doubling subset. Read [the signed stride and compressed BSG proofs](../notes/independent-prime-stride-inverse.md). A positive same-level test with additional strides stops at product \(n^{2-o(1)}\) because of the zero-level diagonal; \(t=0\) cannot be discarded simply by a nonzero divisor bound.
+
+Separately the [actual determinant/Fejér estimate](../notes/modular-AP-determinant-Fejer.md) rules out concentrated arithmetic frequency strings and some parallel covers for almost all primes. Its \(1/Q\) improvement counts **primes**, not all dilation pairs. It does not force a rank-one string from the many large individual frequencies implied by near-maximal energy. [Parametric obstructions](../notes/fixed-level-parametric-audit.md) and [the AP-cover boundary](../notes/near-fifth-energy-without-short-ap-cover.md) delimit structural claims but do not address arbitrary nongeneric integer sets.
+
+Next, preserve the same actual \(A\) across prime labels. Try to derive useful arithmetic cancellation from the stride-compressed two-digit relation \((x^3-y^3)/p\), or exploit a genuinely additional ordinary-defect congruence that does not follow from centre/length divisibility. Modulus-by-modulus equidistribution and rank-one structure cannot be assumed for an extracted small-doubling set. Independently test determinant witnesses in projected rank-two spectral/score models or try to count the remaining long-digit off-diagonal in an actual well-separated root grid. Do not infer the full exponent from any one exceptional subfamily.
+
+The finite experiment is reproducible with `c++ -O3 -std=c++17 -Wall -Wextra experiments/adversarial_cubic_eighth_energy.cpp -o /tmp/cube-e8 && /tmp/cube-e8 1800`. The exact padding formulas explain why maximizing the total energy may mostly optimize already controlled configurations.
