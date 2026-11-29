@@ -1,2 +1,3 @@
 import GoldbachResearch.Resultant
 import GoldbachResearch.FiberAlgebra
+import GoldbachResearch.CrossEnergyAlgebra

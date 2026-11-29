@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: signed phases and heavy levels
+
+**Main cubic moment still OPEN.** [Latest continuation state](checkpoints/cubic_cross_energy_phase_geometry.md) separates proved cuts, barriers, and the next analytic/graph steps.
+
+* **Actual weighted cancellation:** [folding the Gauss expansion by reduced denominator](notes/reduced-denominator-signed-cut.md) handles the signed frequencies of denominator $dD$ for $d\lesssim\sqrt{|A|}$ at critical density and macroscopic length. [Taking frequency magnitudes first provably loses](notes/gauss-phase-necessity.md), even after exact zero removal. The large-$d$ signed term remains open.
+* **Arithmetic and geometry:** [adaptive anchor and congruence cuts](notes/anchored-defect-incidence.md) ([variable modulus](notes/variable-modulus-defect-cut.md)) now control more real mixed pairs. The [common-divisor absorption](notes/large-prime-chord-cut.md) has been extended to general cubic polynomials and to composite moduli on derivative-regular classes. No theorem yet concentrates the remaining heavy levels into these cuts.
+* **Independent structures:** [heavy levels force rainbow graphs](notes/heavy-fiber-rainbow-cycles.md); the full-propagation count is the missing input in that approach. [A single prime-power replacement is false as a target bound](notes/single-modulus-obstruction.md), though averaging three distinct prime factors gives a valid target-scale comparison. These do not contradict the original integer energy target.
+* **Verification:** the six algebraic declarations in [CrossEnergyAlgebra.lean](GoldbachResearch/CrossEnergyAlgebra.lean), including the integer 12-root witness, passed the default Lean 4.36.0 build and an axiom audit without `sorryAx`. Mathematical bounds in the notes are distinct from these algebraic formalizations.
+
 ## Active off-diagonal continuation (November 30, UTC+8)
 
 Main target still **OPEN**, actively being pursued. These additions bound actual mixed collisions with unequal horizontal defects, not a revival of the false uniform local $(\ell,h)$ divisor hypothesis:

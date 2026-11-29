@@ -57,3 +57,41 @@ At $t=0$, the divisor bound for the representability of a nonzero difference of 
 This proves (1). When the parenthesis in (1) is bounded, Young's inequality gives $T_{\mathrm{shared}}\le T_*/2+O_\eta(M^\eta n^5)$ by shrinking intermediate exponents. The claimed reduction follows.
 
 The conclusion holds in particular for the off-diagonal of the horizontal defects, though the proof intentionally bounds a larger count. It gives no bound on collisions whose four nonzero scalar values share no large prime in pairs. It does not equate horizontal coprimality with vertical coprimality, nor require a bound for the number of primes just from the number of candidate moduli.
+
+
+## Extension to an arbitrary fixed integral cubic
+
+The same absorption assertion holds for nonzero values $v(a,b)=P(a)-P(b)$ of any fixed $P(X)=A_3 X^3+B_2X^2+C_1X+D_0$ with $A_3\ne0$. Constants may depend on $P$. The parameter in (1) may be replaced by $1+M/P_0^2+(1+M/P_0)/n$, where $P_0$ is the cutoff for sieve primes (now distinguished from the polynomial). Thus the removability threshold $P_0\ge\max(\sqrt M,M/n)$ is unchanged. Here are the modifications, including the exceptional derivative residues.
+
+First, a nonzero difference $v$ has $O_{P,\eta}(M^\eta)$ representations by the usual divisor factorization of $P(a)-P(b)$, and the number of zero chords is $O_P(n)$ since a specified polynomial value has at most three roots. The previously justified zero-chord count and $r_p(0)$ bounds therefore persist. Remove the finitely many positive integer roots of $P'$: the collisions that contain any such fixed endpoint cost $O_{P,\eta}(M^\eta n^5)$ independently. To see this, choose five further slots, leaving two unknown on the opposite side; their prescribed sum of $P$-values has divisor-size multiplicity on the positive domain by [the depressed two-value factorization](quadratic-projection-lines.md#strengthening-every-real-affine-line-and-every-fixed-integral-cubic).
+
+At each prime $p\ge P_0$, group endpoints by $\gamma=P(a)\bmod p$. There are at most three residue classes $r\bmod p$ in each group, once $p$ avoids the finite set of primes dividing the leading coefficient (automatically for sufficiently large $M$). A group with only one actual value of $P$ contributes nothing to the nonzero chords. In every remaining group of size $s_\gamma$, the number of ordered pairs with different polynomial values is at least a fixed positive multiple of $s_\gamma^2$, since each polynomial value has at most three preimages (the cases $s_\gamma\le5$ can be checked directly). Thus the $W_p$ argument in (2) and the Hölder weighting of the groups remain valid.
+
+* If $P'(r)\not\equiv0\pmod p$, write every endpoint $a=r+px$ in that residue, with the nonnegative index $x$ of diameter $L\le M/p$. In a same-residue eight-point equality, Taylor expansion, division by $p$, and reduction modulo $p$ give $P'(r)S_1=0\bmod p$, where $S_1$ is the defect of the index sums. There are $O(1+M/p^2)$ candidate $S_1$. For each, there are $O_{P,\eta}(M^\eta s^5)$ collisions in a class of size $s$: fix one side and one endpoint of the other, leaving three positive endpoints with fixed linear sum and fixed sum of $P$-values. Depress the cubic by $y=3A_3 a+B_2$; both the sum of $y$ and the sum of $y^3$ are then fixed. The identity for their difference from the cube of the sum bounds the triple by divisors. In its zero case a pair sum of shifted endpoints vanishes, fixing an original positive pair sum at a constant depending on $P$, and the third endpoint is fixed.
+* If $P'(r)\equiv0\pmod p$, use the bound $O_{P,\eta}(M^\eta(1+M/p)s^4)$ for that class. For completeness the index polynomial $Q(x)=P(r+px)$ can depend on $p,r$ but has polynomially bounded coefficients in $M$ (nonzero chords constrain $p\ll_P M^3$). Here the standard mixed-fourth-moment foliation is coefficient-uniform: split an eight-point collision into two four-blocks of equal level, and first bind the ordinary index defect of one block by zero. Fourier positivity bounds any specified slice by this zero slice, allowing $O(1+M/p)$ slices. At zero defect and nonzero level $\lambda$ write $S=x_1+x_2=y_1+y_2$; the identity $\lambda=(3\alpha S+2\beta)(y_1y_2-x_1x_2)$, where $\alpha,\beta$ are the leading and quadratic coefficients of $Q$, fixes $S$ from a nonzero signed divisor of $\lambda$. The two nonzero factors $(x_1-y_1)(x_1-y_2)=y_1y_2-x_1x_2$ then determine the four endpoints up to divisor-many choices. At level zero use the coefficient-uniform fourth moment $O_\eta(M^\eta s^2)$ from the difference-of-values divisor factorization (there are at most $3s$ ordered vanishing differences). This proves the stated bound for $Q$. Crucially an endpoint in this exceptional residue satisfies $p\mid P'(a)$; we already removed all actual derivative roots. Each remaining endpoint belongs to only $O_{P,\rho}(1)$ critical classes over all primes $p\ge P_0$, since $|P'(a)|\ll_P M^2$ is a nonzero integer.
+
+To combine even a group containing both types of residues, use $\|\sum_{r}F_r\|_8^2\le 3\sum_{r}\|F_r\|_8^2$ since at most three $r$ occur per group. Subtracting its zero chords costs $O_P(s_\gamma)$ and can be included in the same regular-type budget. The regular contributions use $n^3\sum_\gamma s_\gamma^2\ll_P n^3 W_p$ on active groups just as in Section 1. The exceptional contributions, after summing over $p$, use
+$\sum_{p,r:\ P'(r)=0\bmod p} s_{p,r}^4\le n^3\sum_{p,r} s_{p,r}\ll_{P,\rho} n^4$.
+The triangle inequality and the at most two critical residues at each prime justify this separation. Thus (3) persists with the indicated replacement of the last term, and Section 2 is unchanged. Removing derivative roots was already an independent target-cost operation, so the absorption statement is for arbitrary input sets of positive endpoints, not only those avoiding the critical points.
+
+
+
+## Common composite divisors on regular residue classes
+
+This also extends to integers $g\ge P_0$ instead of primes, with no smoothness restriction, **provided the selected endpoints are regular for $g$**. Call a nonzero chord regular and divisible by $g$ if
+\[
+  g\mid P(a)-P(b),\qquad \gcd(g,P'(a)P'(b))=1.
+\]
+Let $T_{\mathrm{reg}}(P_0)$ count collisions having two such chords for some common integer $g\ge P_0$. Then
+\[
+ T_{\mathrm{reg}}(P_0)
+    \ll_{P,\eta} M^\eta n^{5/2}
+       \left(1+\frac M{P_0^2}\right)^{1/2}\sqrt{T_*}.
+\]
+In particular this is removable by absorption when $P_0\ge\sqrt M$, even if the common divisor is smooth and has no comparably large prime factor. The other two chords are unrestricted.
+
+Indeed for fixed $g,\gamma=P(a)\bmod g$ keep only roots with invertible derivative. Modulo each prime factor $s$ of $g$ there are at most three roots with nonzero derivative; this is true even for a prime dividing the leading coefficient, since a constant reduction has no such roots. A simple root has a unique lift at every power of $s$ by Hensel's lemma (or the one-step linear congruence). CRT therefore gives at most $3^{\omega(g)}\ll_\eta M^\eta$ regular classes in each group. Within each residue, the same expansion as above gives $g\mid S_1$, so each contributes $O_{P,\eta}(M^\eta(1+M/g^2)s^5)$. Combining all those residue classes by Minkowski costs only a further arbitrarily small power of $M$, since any contributing $g$ has $g\ll_P M^3$. Apply the group-size fourth-power inequality from Section 1 to get
+$\|U_g\|_4^4\ll_{P,\eta}M^\eta(1+M/g^2)n^3 W_g$, where $U_g$ and $W_g$ have now restricted to regular chords. For each nonzero chord value only divisor-many $g$ appear, so $\sum_g W_g\ll_{P,\eta}M^\eta n^2$. Likewise at each nonzero two-chord level $t$ only divisor-many $g\mid t$ appear. Handle $t=0$ by the same nonzero individual-chord multiplicity bound. Parseval, then Cauchy exactly as in Section 2, give the claimed absorption estimate.
+
+The regularity is substantive: after deleting the prime factors dividing the derivatives, there must still be a large enough common divisor. This argument says nothing about an arbitrary smooth common divisor supported entirely on such critical factors.
+
