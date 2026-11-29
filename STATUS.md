@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: weighted triples, joint shifts and oblique modes
+
+**Main pure-cubic and general-cubic targets remain OPEN.** We now have additional arithmetic and analytic cuts that keep real endpoint membership; none covers the generic remaining configuration.
+
+* [Weighted signed triple prediction](notes/weighted-signed-triple-predictors.md) works when local square ratios differ, at an effective modulus $q/\gcd(q,C)$ for known cubic sum $C$. Two equal weights still give a divisor-size lift count, including the resonant conic. Distinct weights give a uniform cubic-curve bound, or a divisor-size bound when the slice has the exhibited rational singularity. [Lean algebra](GoldbachResearch/WeightedTripleAlgebra.lean) verifies the conic and the weighted Taylor congruence, not the analytic lift bounds.
+* [Other signed-triple and normalized-resultant cuts](notes/triple-product-and-normalized-resultant-cuts.md) use product divisibility or a common pair-sum product without any shared square class. Low-denominator strips in $R/h$ can be removed from the exact eight-point count even with large $|R-R'|$; an exact parametric example escapes the unshifted strip in all 36 re-splits. [Two shifted chords in a joint adaptive affine plane](notes/joint-shift-affine-plane-cut.md) give a uniform $M^{1/3+\eta}$ anchored completion bound for large or small noncube shifts. A small number of such planes suffices for a critical-line rectangle saving; coverage remains open.
+* [Signed oblique CRT windows](notes/marked-oblique-modes-and-arc-packing.md) now cover any bounded-variation window in a fixed nondiagonal angular direction, using at most two sieve primes with no Sidon assumption. Its **density-weighted exact share** must be retained. The true physical angle, its shifted exact levels, and cancellation across the whole primitive range remain open. Pairwise major-difference sets alone have trivially small mass in the critical one-prime regime.
+* [A refined scalar inverse](notes/structured-chord-spectrum-inverse.md) aligns many genuine minor-arc large values of the cubic exponential sum with the actual extracted small-doubling set and its sumset. An abstract dense Sidon graph does not imply a rank-one cover, and only some thick rank-two progressions reduce to the proven thin-row cut.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-weighted-triples-and-oblique-frequency) distinguishes the independent remaining routes. Public [#6162](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/6162) is a narrow-major-arc proof, not a proof of the full cubic target.
+
 ## Latest checkpoint: primitive long examples and predictable triangle defects
 
 **The full residual remains OPEN.** Neither the examples nor the structural cuts settle general nondegenerate fixed-level fibres or the main $M^\eta n^5$ moment.
