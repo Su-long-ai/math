@@ -1,4 +1,3 @@
-[package]
 name = "goldbach_research"
 version = "0.1.0"
 defaultTargets = ["GoldbachResearch"]
