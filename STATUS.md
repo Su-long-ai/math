@@ -3,6 +3,16 @@
 Last updated: 2026-11-30 (UTC+8)
 
 
+
+## Latest checkpoint: moving discriminants and multilevel score boxes
+
+**The main cubic $M^\eta n^5$ bound remains OPEN.** New results preserve actual sparse membership and give the target on several new arithmetic strata; they do not show that those strata cover the generic case.
+
+* [A weighted bilinear power sieve](notes/bilinear-power-class-sieve.md) saves a full $n$ on six independent signed-cubic roots when one scalar level has a known power class or lies in a prescribed cubic image. The class can move independently with the two sample groups. A fixed number of such tests on a single chord's ordinary length can also be absorbed in the full mixed eighth moment.
+* [A moving horizontal square sieve](notes/moving-horizontal-power-sieve.md) keeps the true discriminant $3h(4U-h^3)$ and reaches $M^\eta n^5$ when the missing length is an additively, multiplicatively or rationally predicted pair of suitably sparse independent labels. It does not need one fixed length or residue-uniform roots. A weaker $M^\eta n^{23/4}$ bound works for a wider class of algebraic predictors. The unrestricted all-length sum still has no saving.
+* [Multilevel labelled boxes](notes/multilevel-cubic-score-boxes.md) are forced by a nearly maximal moment; a saving in one actual box count would imply a fixed power below $n^6$. Conversely, [primitive numeric grids](notes/cubic-grid-local-primitive-barrier.md) can satisfy full-length real solvability and every $p$-adic condition while all earlier CRT masks fail and private squarefree factors are large. These are **not** actual integral grids; the result locates exactly why local solvability alone cannot finish that route.
+* [A sixth-moment inverse and algebraic cuts](notes/sixth-moment-inverse-and-triple-curves.md) force many actual cubes in a translate of an extracted small-doubling set if the sixth moment is near $n^4$. At a fixed positive cube level, each bounded-degree curve in the ordinary-sum/pair-sum plane costs only $M^{1/3+\eta}$ lifts. Geometry controlling the genuinely extracted set, or a small curve family forced by the actual collisions, remains open.
+
 ## Latest checkpoint: disjoint cubic grids and simultaneous arithmetic cuts
 
 **The main $M^\eta n^5$ bound remains OPEN.** This is a new intermediate route to any fixed-power improvement below $n^6$, not a proof of either bound for the general sparse case.
