@@ -2,6 +2,19 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Current mathematical frontier (supersedes older plans below)
+
+**Task** `L-goldbach-cut-5b31165ddb202c44682a5942`. **The full residual is open.** The private main theorem's remaining `sorry` is reported by the handoff; that file is not in this checkout. The following are unconditional paper results for the stated public models, not an asserted patch to the private theorem.
+
+* **Equal-resultant diagonal, all densities:** at fixed $(\ell,R\ne0)$ there are $O_\eta(M^\eta)$ actual endpoint blocks by signed divisor shapes followed by a quadratic translation equation. Consequently its energy is $O_\eta(M^\eta|A|^4)$, including $|A|<\sqrt M$. Some unequal-resultant pairs are also controlled, including small resultant-difference sets, small reduced cofactors, and cross-gaps dividing the partner's resultant. [Proof and exact ranges](notes/fixed-resultant-shapes.md).
+* **A tempting pointwise premise is false.** The natural local four-variable $(\ell,h)$ fibre can contain $\gg M^{1/2}$ distinct resultants on a single level, even after removing every rational line, on an expanding middle-density set with macroscopic cross-gaps. This neither refutes the conjectural linear-in-$|A|$ bound nor contradicts the proved fixed *whole* ordinary-defect estimate. [Linear example and resonant-branch removal](notes/ordinary-defect-lines.md); [nonlinear counterexample, Vieta orbit bounds and precise limit](notes/nonlinear-fixed-h-counterexample.md).
+* **Further controlled off-diagonals.** Every resonant pairing and its mixed collisions cost at most $O_\eta(M^\eta|A|^5)$. Away from resonance, a signed pair-sum cubic label has divisor-size multiplicity; any partner band of width $O(|A|)$ is harmless. [Norm proof and literature benchmark](notes/pair-sum-norm-bands.md). In the $(h,q)$ plane, at most $|A|$ prescribed injective-quadratic projection lines are harmless, with no condition on the partner. [Fourier positivity proof](notes/quadratic-projection-lines.md).
+* **Long chords:** full length and twelve distinct endpoints do not imply emptiness, even with the reported set-level expansion. Six-chord configurations with a repeated absolute horizontal length cost $O_\eta(M^\eta|A|^4)$. There is a scalar difference-set test, and narrow length families satisfy the target four-chord energy estimate. Lai–Wu's actual expansion concerns the planar lift, not the scalar projection. [Statements, exponents and source](notes/long-chord-bridges.md).
+* **Independent alternatives:** [localized progression and affine-placement bounds](notes/localized-cubic-moments.md) close explicit classes without the private reduction. A blanket linear-in-$|A|$ fixed-level theorem remains at least as hard as Wooley's interval Hypothesis $\mathcal R(1)$, even after imposing the public density, expansion and local large-$h$ restrictions; [padding proof, including the precise long-chord caveat](notes/fixed-level-padding.md).
+* **Not established:** no bound for the aggregate of arbitrary separated nonresonant resultants, nor an inverse theorem producing a suitable small **planar** difference set from excessive admissible **scalar** energy. No claim is made that the private square-sieve diagonal is this resultant diagonal. Recovering the hidden reduction is optional, but a quantitative input addressing one of these gaps is still needed.
+
+Finite regression checks (not proofs): `python experiments/resultant_projection_checks.py`, `python experiments/fixed_h_vieta.py`, `python experiments/chord_projection_checks.py`. The older records below are historical; in particular do not resume the already-closed equal-resultant regime or assume hypothesis (F).
+
 ## Primary target
 
 \`L-goldbach-cut-5b31165ddb202c44682a5942\`

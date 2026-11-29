@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+> **Research update:** Read the new top section of [STATUS.md](STATUS.md#current-mathematical-frontier-supersedes-older-plans-below) before acting on the historical priority list below. The nonzero equal-resultant diagonal is closed in all densities; the suggested local fixed-(level, ordinary defect) divisor bound is false. The separated off-diagonal remains open.
+
 ## Repository
 
 https://github.com/Su-long-ai/math
