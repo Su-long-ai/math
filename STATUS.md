@@ -6,6 +6,16 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: genuine smooth carry obstruction and primitive slope witnesses
+
+**The unrestricted cubic \(M^\eta n^5\) target is OPEN.** The working carry and prime routes now have concrete limits that survive genuine integer lifts.
+
+* [Line-free smooth carry obstruction](notes/line-free-smooth-carry-obstruction.md): one proper sparse rank-two root box has \(\gg L^{3/4}\) **distinct realized tensors at the same nonzero cubic level**, with primitive roots, positive growing ordinary defect, no actual rational-line tuples, all four leading digits distinct, and smooth degree-six digit curves. This rules out reducing arbitrary carries to a subpower list by removing only lines, singularities or unrealizable labels. It does **not** refute the desired weighted \(L^2\) bound; the witness count is much smaller.
+* [Primitive four-triangle collisions](notes/primitive-norm-triangle-collisions.md): actual non-tangent collisions with four different norm triangles, exact ordinary valuation one, and every signed resultant a unit at the selected inert prime occur on the same \(A\) for all primes in a relevant scale. The construction does not saturate the aggregate. The cosine refinement re-pairs selected collisions into four actual vertical chords on signed roots and eliminates exact zero ordinary sum, but the generic upper remains one \(P\) factor above its normalized lower.
+* [Fixed-input row phases](notes/stride-cross-residue-averages.md): signed derivative averaging rules out even modulus-dependent bin centers given by bounded-degree small-coefficient polynomials of the root residue. Arbitrarily different centers in each row and arbitrary dilations, or true compressed-energy concentration no longer of bin form, are still outside the result.
+* [Low-height digit planes](notes/fiber-rank-two-gap-actual-line-and-plane-cuts.md): without enumerating any scalar carries, all primitive planes of height at most \(L^{1/2}\) cost \(M^\eta L^2\) by a lattice-plane count and the coefficient-uniform binary Thue bound. The note also gives an alternative modular count for actual rational lines. Well-conditioned high-height planes remain.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-weighted-carries-and-primitive-triangles): count **weighted** generic carry fibres or improve the same-input norm/stride average. The previous sharp small-carry/root-box theorems remain unchanged.
+
 ## Latest checkpoint: all-rank pinned tensors and polynomial carry budget
 
 **The unrestricted cubic \(M^\eta n^5\) target is OPEN.** The structure of the sharp root-box bound is now independent of the number of axes when that rank is fixed.

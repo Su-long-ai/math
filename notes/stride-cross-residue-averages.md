@@ -70,3 +70,25 @@ For fixed $p$ now take the fractional adjacency between first and second ordered
 For fixed degree this is negligible for $JQ\le n^{1-26\delta}$ since $bP\asymp n^{1-2\delta}$. Thus even when $Q\asymp P$, one may delete genuine curves depending on both prime labels and on the first two actual roots. The gain is due to CRT injection on a real pair-dependent subset and the bounded number of q labels of a real norm gap; it does not amount to replacing sparse root membership by a full conic. As in §1, this is still an exclusion theorem: it does not force any particular low-complexity curve to occur.
 
 A related vertical-side cut is sometimes useful. Under the high-$P$ deletion that makes actual vertical roots injective modulo $p^2$, one may choose any list of $J$ residues for the normalized level $t/p$, or for either missing chord's normalized length $h_2/p$, **after** the first actual vertical chord and $p$ are known. For a fixed residue of the compressed second value $v_2/p$ and a fixed second lower root $y$, the Taylor congruence forces a unique upper-root class modulo $p^2$; the same uniqueness is immediate for fixed $h_2/p\bmod p$. Thus each first chord permits at most $Jn$ second chords in these cuts. The total vertical mass over levels and primes is $O(J n\sum_p W_p)=O(Jn^3)$; multiplying by the nonvertical pointwise cap $O(n^{2+\delta/20})$ at nonzero levels proves negligible loss for $J\le(n/P)n^{-11\delta}$. This is more flexible than simply deleting $p^2\mid t$, but does not let the residue list depend on the other strand's known exact $t$.
+
+## 5. Low-complexity row-dependent cube bins also fail for most moduli
+
+The fixed-$A$ average extends to some row-dependent phases. Fix $d\ge1$ and $\rho,\kappa>0$, still with $n^\rho\le P\le n^{1-\kappa}$. There is a fixed $b>0$ such that, outside $O(Pn^{-b})$ integers $m\asymp P$, the following holds simultaneously for every polynomial $B_m(X)=\sum_{j=1}^d b_{j,m}X^j$ with **integer** coefficients $|b_{j,m}|\le n^b$, and every offset $\beta\in\mathbb T$:
+\[
+ \#\left\{x\in A:\left\|\frac{x^3}{m^3}+\frac{B_m(x)}m-\beta\right\|_{\mathbb T}\le\frac1m\right\}\ll n^{1-b}.
+\tag{6}
+\]
+Because $B_m(x)\bmod m$ depends only on $x\bmod m$, this permits the center of the cube-residue bin to vary with the root class according to that polynomial. The offset is arbitrary and can depend on the modulus. This does not cover arbitrary functions on the residue classes, or even arbitrary large coefficients modulo $m$.
+
+Here is the required signed estimate, uniform for each prescribed polynomial $B$ of degree at most $d$ and $1\le|a|\le n^e$, with fixed sufficiently small $0<e<\min(\rho,\kappa)/100$ and coefficients of $B$ bounded by $n^e$:
+\[
+ \sum_{P<m\le2P}\left|\sum_{x\in A}e\!\left(a x^3/m^3+B(x)/m\right)\right|^2\ll Pn^{2-\sigma},
+\tag{7}
+\]
+where $\sigma>0$ depends only on $d,\rho,\kappa$. Expand root pairs, put $X=a(x^3-y^3)$ and $Y=B(x)-B(y)$, and count pairs with $|X|\le P^3 n^{8e}$ trivially as in §3, costing $O(Pn(1+P n^{8e/3}))$. For the others, apply the derivative bound to $f(u)=X/u^3+Y/u$. The exact derivative is
+\[
+ f^{(k)}(u)=(-1)^k k!u^{-k-3}\big((k+1)(k+2)X/2+Yu^2\big).
+\]
+Let $\lambda_k=\max(|X|/P^{k+3},|Y|/P^{k+1})$, and choose the smallest $k\ge2$ with $\lambda_k\le n^{-4e}$. The range of $k$ is bounded since $|X|\ll n^{6+e}$ and $|Y|\ll_d n^{2d+e}$. If the bracket has no positive zero near $[P,2P]$, its absolute value is comparable to $\lambda_kP^{k+3}$ on the interval. Otherwise the zero $u_0$ is in $[P/2,4P]$ and the bracket magnitude is comparable to $\lambda_kP^{k+3}|u-u_0|/P$ there. Discard $|u-u_0|<P n^{-e}$, costing $O(Pn^{-e}+1)$ terms, then dyadically partition by the remaining distance from $u_0$. Each of $O(\log n)$ intervals has fixed sign and derivative magnitude comparable to a number between $\lambda_k n^{-e}$ and $O(\lambda_k)$. For $k=2$, $\lambda_2>n^{8e}/P^2$; the second term in the classical derivative bound, normalized by $P$, is $O(n^{-7e/2})$ even at the smallest allowed derivative. For $k\ge3$, minimality gives $\lambda_k>n^{-4e}/P$, so that term is at most $O_k(P^{-(3-2^{3-k})/(2^k-2)} n^{5e/(2^k-2)})$, also a power saving. The first term visibly saves a power in either case. Shorter subintervals do not worsen these estimates, since each positive power of their length can be bounded by the corresponding power of $P$. Summing all root pairs proves (7).
+
+Choose $b$ sufficiently small relative to $e,\sigma,d$. For each possible $B_m$ and harmonic $1\le a\le\lfloor n^b\rfloor$, use (7) with the polynomial $a B_m$, whose coefficients are $\le n^{2b}\le n^e$. Markov followed by a union bound over $O_d(n^{(d+1)b})$ choices leaves at most $O_d(Pn^{-\sigma+(d+3)b})$ exceptional moduli on which any Fourier sample exceeds $n^{1-b}$. With $b\ll\sigma/(d+4)$ this is $O(Pn^{-b})$. The Fejér argument in §3 proves (6), uniformly over the real offset and all allowed modulus-dependent polynomials.
