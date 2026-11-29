@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: primitive long examples and predictable triangle defects
+
+**The full residual remains OPEN.** Neither the examples nor the structural cuts settle general nondegenerate fixed-level fibres or the main $M^\eta n^5$ moment.
+
+* [An explicit binary cubic identity](notes/primitive-k4-affine-witness.md) gives actual twelve-distinct long rectangles with uniformly bounded pairwise horizontal and vertical gcds, not by common scaling. The algebra and a specialized gcd certificate are [Lean-checked](GoldbachResearch/PrimitiveRectangleWitness.lean); fifteen pairwise resultant checks are separate exact computations. [Packing the binary family](notes/primitive-rectangle-packing-and-planar-cut.md) gives $\gg n^2$ different scalar rectangles in one expanding critical-density root set. This family has exact ordinary glue and is **not** an obstruction to the conjectured exponent. There is also a checked finite example with every triangle ordinary defect nonzero and pairwise gcds at most two; no asymptotic claim for that nonplanar case.
+* [Two predictable triangle ordinary defects](notes/primitive-rectangle-packing-and-planar-cut.md#saving-from-two-predictable-triangle-ordinary-defects) bound the actual twelve-distinct lifts by $M^\eta n^4D_1D_2$, where the numbers of permitted defect values may depend on the already visible endpoints. [Unit square residue geometry](notes/signed-triple-square-residue-cut.md) supplies new such lists by passing from modulus $d$ to ordinary sums modulo $d^2$. A directly marked eight-point stratum reaches the target when $d\ge\sqrt M$.
+* [Normalized composite cut](notes/normalized-composite-mixed-absorption.md) removes mixed exact-energy pairs even when original derivatives are nonunits, using potentially different moduli **after** dividing root gcds but retaining the true common original divisor for the Fourier bound. One large root gcd alone is also removable at the exact target threshold $M/n$.
+* [Current executable frontier](checkpoints/cubic_5737_and_cycles.md#follow-on-primitive-witnesses-and-signed-triangle-cuts): select a new arithmetic reason for predictable ordinary defects or save in the genuinely nonplanar signed/primitive remainder. No interval regularity, generic scalar BSG extraction or mere nonemptiness is being taken for a proof.
+
 ## Latest checkpoint: arbitrary short bands and near-coprime long rectangles
 
 **Main eighth-moment bound remains OPEN.** These results are unconditional cuts of actual configurations, not a proof for the complementary near-coprime case.

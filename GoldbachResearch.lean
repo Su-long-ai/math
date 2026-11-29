@@ -2,3 +2,4 @@ import GoldbachResearch.Resultant
 import GoldbachResearch.FiberAlgebra
 import GoldbachResearch.CrossEnergyAlgebra
 import GoldbachResearch.DisjointCycleWitness
+import GoldbachResearch.PrimitiveRectangleWitness
