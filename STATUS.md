@@ -2,6 +2,21 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Active off-diagonal continuation (November 30, UTC+8)
+
+Main target still **OPEN**, actively being pursued. These additions bound actual mixed collisions with unequal horizontal defects, not a revival of the false uniform local $(\ell,h)$ divisor hypothesis:
+
+* [Large-prime absorption](notes/large-prime-chord-cut.md): at $P\ge\max(\sqrt M,M/|A|)$, two of the four scalar chords sharing any prime $p\ge P$ can be removed at target scale **by absorption into the whole energy**. If three or four share it, the independent bound is already $M^\eta|A|^5$.
+* [Length arithmetic](notes/length-ratio-mixed-energy.md), [adaptive resultant labels](notes/adaptive-resultant-labels.md), [weighted defect cuts](notes/weighted-horizontal-cuts.md): divisor enumeration and quadratic norm bounds control actual off-diagonal families with large common horizontal divisors, sparse ratio/product labels, and weighted defect relations. For each nonzero fixed cubic level and every bounded-degree curve in $(h,q)$, the number of blocks lying on that curve is $O(M^\eta|A|)$; the curve can be chosen per first block. No proof that these cuts cover generic high-energy configurations.
+* [Primitive witness](experiments/primitive_horizontal_witness.py): explicit full-length, middle-density collision with unequal horizontal defects and pairwise bounded common divisors of horizontal **and** vertical gaps in the displayed splitting. This is an obstruction to classification by emptiness, not a lower bound against the energy target.
+* [Modular Hölder combination](notes/modular-cross-energy.md): an independent known-input bridge for explicit expanding sets, including a finite-field construction at $|A|\asymp M^{5/12}$. It does not suppose each scalar collision matches horizontal defects.
+* [Exact divisor--square formulation](notes/divisor-square-sieve-cross-term.md): the elementary sieve diagonal is already $M^\eta|A|^5$; the remaining input is the **signed mixed quadratic character sum**. A stronger proposed residue-flatness bound is false even for long, distinct, unequal-defect candidates in the middle-density expanding regime: the variance can reach $|A|^9/\log^2|A|$ instead of $|A|^6$. The exact signed Gauss/Fourier representation remains valid and has not been bounded at target scale.
+
+* [Signed kernel](notes/signed-sieve-kernel.md): at $|A|\asymp\sqrt M$ the actual interval already has normalized unweighted second moment $M^{-1+\eta}$, by keeping the length diagonal and using complete character sums. Independent norms alone still do **not** control the cubic-weighted moment. Details and the exact signed successor are in the checkpoint.
+* [Random and separated benchmarks](notes/random-and-separated-benchmarks.md): uniform random sets attain the size of the elementary lower bounds in expectation; the separated-center criterion also gives deterministic multi-cluster families. Neither statement is worst-case.
+
+Current executable next step and status distinctions are recorded in [the off-diagonal checkpoint](checkpoints/cubic_cross_energy_continuation.md). This work does not remove the private main theorem's last reported `sorry`.
+
 ## Current mathematical frontier (supersedes older plans below)
 
 **Task** `L-goldbach-cut-5b31165ddb202c44682a5942`. **The full residual is open.** The private main theorem's remaining `sorry` is reported by the handoff; that file is not in this checkout. The following are unconditional paper results for the stated public models, not an asserted patch to the private theorem.
