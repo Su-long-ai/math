@@ -6,6 +6,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: all-rank pinned tensors and polynomial carry budget
+
+**The unrestricted cubic \(M^\eta n^5\) target is OPEN.** The structure of the sharp root-box bound is now independent of the number of axes when that rank is fixed.
+
+* [Arbitrary fixed-rank pinned tensors](notes/pinned-cubic-tensor-root-boxes.md): one nonzero complete cubic coefficient tensor has \(M^\eta\) times box volume many nondegenerate digit lifts, for any number of axes \(r\ge2\) and any aspect ratios. A bounded integral projection to the two largest axes invokes the sharp two-axis proof; each further axis is lifted by a rank-three Vandermonde linear system. The low-direction and lower-tensor branches are separate. Small carry multiplicity gives the same whole \(n^5\) exponent on near-full boxes, also for a fixed general cubic with its relevant lower tensors pinned. This is not an inverse statement for arbitrary roots.
+* [Polynomial carry bound](notes/fiber-rank-two-gap-degree-six-projection.md): a balanced two-axis box of side \(L\), largest normalized pitch \(h\), and \(K=1+L^3/h\) has nonzero fibres \(M^\eta(L^2+K^3L^{17/9})\). Thus \(K\ll L^{1/27}\) is allowed at the target. Across all carries, short rational lines are counted once on the actual fixed cubic level; the remaining smooth degree-six curves project birationally into unequal lattice-width coordinates. This is not a result for arbitrary underspread or translated boxes.
+* [Actual joint prime cuts](notes/stride-cross-residue-averages.md): at the same true level, vertical \(p\) can divide that level exactly once while \(q\) divides a distinct norm gap exactly once, each being a unit at the other integer. True CRT injection permits bounded-degree adaptive restrictions depending on both primes. A signed derivative mean also excludes the constructed common cube-bin obstruction for most moduli for a fixed \(A\); separate bins for different residue rows and full compressed energy are not controlled.
+* The [per-slope normalization](notes/nonvertical-cubic-slope-inverse.md#within-one-norm-graph-an-exact-nonzero-horizontal-defect) includes its \(1/P\) aggregate-to-label loss. It does not imply independent near-maximal doubling on each nonvertical graph. The mixed vertical/nonvertical conclusion is unchanged. See [next steps](checkpoints/cubic_5737_and_cycles.md#follow-on-all-rank-tensors-and-real-carries).
+
 ## Latest checkpoint: separated rank-two fibre target and coupled slope tests
 
 **The unrestricted cubic \(M^\eta n^5\) target is OPEN.** A genuine pure-cube root-box family now reaches the full exponent, not just a saving below \(n^6\).
