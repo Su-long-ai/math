@@ -1,0 +1,19 @@
+# Continuation after finding the quantitative #5737
+
+Main pure-cubic moment, fixed integral cubic extension, and exact private residual: **OPEN**. This checkpoint supersedes older statements that #5737 could not be found, not the results in those earlier notes. Its public source is [Discussion #5737](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/5737); the private Lean file with the reported remaining `sorry` is not in the checkout.
+
+## Verified and new
+
+- [Support rectangle audit](../notes/5737-matrix-transfer-audit.md): overlap $O(n^5)$, all but at most five roots collapsed gives $O(n^4)$, and the matrix threshold is reduced from a $17/3$ to an $11/2$ underpopulated term. The direct full-goal exponent cannot follow from the unfiltered $Q(V)$ alone.
+- [Endpoint-disjoint long cycles](../notes/quantitative-disjoint-cycle-transfer.md): in any genuine four-distinct block stratum, vertex splitting preserves edge count and uses relative original-root conflicts to avoid clone duplicates when extracting many cycles. This removes the fixed graph floor in the limit of fixed $k$ chosen large. The positive-root mixed-sign witness at score 442 is checked in Python and Lean; it establishes only nonemptiness.
+- [Short individual chords](../notes/direct-energy-bridge.md), [selected affine marked frequencies](../notes/marked-affine-frequency-cuts.md), and [regularity obstructions](../notes/square-root-regularity-obstructions.md) are separate from the graph argument. Retain actual endpoint weights for marked phases.
+- The [source details](../notes/source-5737-audit.md) include the $sigma$ exponent claimed at $n\asymp\sqrt M$, an independent elementary proof in the interval-regular branch, verification of the source's overlap bound, and the formal signed-three tool. They do not claim an independent general proof of the source's short-chord square-sieve estimate.
+
+## Executable successors
+
+1. **Critical-line intermediate milestone.** Work directly with the K4 form values, splitting by sharing a large divisor, short marked chords, and the remaining pairwise primitive long configurations. In the primitive case keep the distributed root labels; look for an inverse statement producing either a genuinely sparse scalar progression cover or one of the existing bounded-degree defect cuts. A generic BSG conclusion is about scalar values, not the planar lift required by Lai–Wu. A power bound $O(M^\eta n^{6-\rho})$ for the remaining actual support rectangles would be an intermediate gain, not completion.
+2. **Target-scale graph route.** Start with the even-cycle note's two exact seed differences, corresponding to the two parity strings. A uniform $Z_k\ll M^\eta n^3$ for arbitrarily large fixed $k$ would be sufficient, whereas a bound $o(n^{2k+2})$ with power saving would already improve the critical line. Count only genuine propagation back into $A$, not all alternating label identities. Compare independent input from integer height, modulus distributions and subprogression concentration.
+3. **Target-scale signed route.** In the [marked endpoint comparison](../notes/marked-length-modular-test.md), primitive near-maximal denominator modes not covered by the affine selection remain open. Keep their full signed phase or change to a new argument; magnitude-only estimates and single-modulus shortcuts have explicit obstructions. The exact actual-endpoint average is still valid.
+4. **Look for a signed-three relation, not a long proof rehash.** The related public Lean bound allows different ordinary signed sums prescribed by arbitrary functions of five fixed endpoints. Seek a new arithmetic reason making one such relation predictable up to $M^{o(1)}$ choices in a high-contribution stratum. Do not assume that the original cubic equality supplies it.
+
+All proofs and barriers are scoped. Do not mark the main theorem complete from any transfer, witness, special class, or asymptotic heuristic.

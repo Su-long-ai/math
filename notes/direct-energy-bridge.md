@@ -26,3 +26,25 @@ Select representatives of a positive-orientation subset of $C'$ at $p=1$; scalar
 Merely pigeonholing a window after small scalar doubling can incur an additional inverse density factor $|C'|/|B|$. In a window at the upper width $H\asymp M^{3/5}$ for $X\asymp M,r=5$, even the factor $H$ alone exceeds the maximum possible gain $|B|^{1/31}\le M^{2/31}$ in [Lai–Wu Proposition 5.9](https://arxiv.org/html/2611.32210v1#S5). Nor does the nonzero-chord formulation imply that its excessive energy already involves four *long* chords: that would require a separate extraction or a bound for the mixed short/long terms.
 
 **Frontier.** It would suffice to control the scalar chord energy in the generic off-diagonal, *on average rather than pointwise*. Alternatively one needs a new inverse result at the $K\asymp L^{1/2}$ threshold, with a quantitative bound on the number of horizontal differences above a scalar difference and enough mass retained in short windows. Nonemptiness of separated collisions, the small checked examples, and the cited planar expansion theorem prove none of these inputs.
+
+
+## Removing a structured chord family even in mixed collisions
+
+The narrow-family estimate from [long chords](long-chord-bridges.md) was initially stated only when *all four* chords lie in the same narrow family. It yields a stronger absorption consequence for *one* chord in the family.
+
+Work with a symmetric subfamily $\mathcal B$ of nonzero oriented endpoint pairs from $A$, and write $G_{\mathcal B}(\alpha)$ for its sum of vertical exponentials (with endpoint multiplicity). Let $U$ be the sum for all nonzero pairs and $T_*=\int U^4$. The count of collisions involving some $\mathcal B$ chord is at most
+\[
+       4\int G_{\mathcal B} U^3
+       \le4\,\|G_{\mathcal B}\|_4\,T_*^{3/4}.
+\]
+The integral has nonnegative counting coefficients, and the inequality also follows by applying Hölder to absolute values in the integral. For any fixed $\xi>0$, Young bounds the right side by $\xi T_*+C_\xi\|G_{\mathcal B}\|_4^4$. Hence if the restricted fourth energy is $O_\eta(M^\eta n^5)$, all collisions using that family can be removed by absorption even when the other three chords are unrestricted.
+
+Several concrete thresholds follow. Let $W_h$ be the number of chords of signed length $h$ in $\mathcal B$, $W=\sum_hW_h$. Divisor multiplicity of a nonzero vertical value gives the trivial value bound $\|G_{\mathcal B}\|_4^4\ll_\eta M^\eta W^3$. The exact signed column estimate gives the distinct bound
+\[
+             \|G_{\mathcal B}\|_4^4
+              \ll_\eta M^\eta \left(\sum_h\sqrt{W_h}\right)^4 .
+\]
+Thus any family with $W\le n^{5/3}$ is removable, and so is an arbitrary family of at most $n^{3/4}$ signed lengths. In particular without structural assumptions one may keep only chords of absolute length larger than $n^{3/4}$ (constant factors are immaterial here). If $A$ is ordinary Sidon, all chords of absolute length at most $n^{5/3}$ are removable: each signed length appears at most once. These cutoffs are relative to $n$, not a substitute for the much stronger private long-chord cutoff.
+
+If $A$ has the square-root interval bound $|A\cap I|\le C_0\sqrt{|I|+1}$ for integer intervals $I$, the family of positive-height chords $0<|a^3-b^3|\le V$ contains at most $O(C_0^2 V^{1/3}(1+\log M))$ oriented endpoint pairs for $V\ge1$. To see this, dyadically fix the larger endpoint $a\asymp L$. The larger endpoint has $O(C_0\sqrt L)$ choices; a partner must satisfy $1\le a-b\ll V/L^2$ because $a^3-b^3\ge (a-b)a^2$. The partner lies within the smaller of the intervals of length $O(L)$ and $O(V/L^2)$, or there is no admissible integer partner. The product is $O(C_0^2\min(L,V^{1/2}L^{-1/2}))$ in each nonempty dyadic range, at most $O(C_0^2V^{1/3})$. Summing both orientations proves the claim. In particular when $C_0=M^{o(1)}$, chords of vertical size at most $n^5$ can be removed by the $W^3$ criterion up to the allowed subpower loss. This is a genuine mixed bound for low vertical values on regular inputs; it makes no claim about the substantial large-value complement.
+

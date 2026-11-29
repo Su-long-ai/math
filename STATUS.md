@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: #5737 recovered and strengthened
+
+**Full residual remains OPEN.** The quantitative source is public [Discussion #5737](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/5737). The three-form rectangle bridge really is valid, but a fixed power saving in its count only improves the critical-line exponent below $n^6$; it does not give the $n^5$ goal. The [source readback](notes/source-5737-audit.md) distinguishes the source's modular $u=v$ diagonal, the support-rectangle overlap, and the already closed equal-resultant diagonal.
+
+* The [matrix audit](notes/5737-matrix-transfer-audit.md) proves the original bridge and overlap counts and lowers the underpopulated-layer error from $Ln^{17/3}$ to $Ln^{11/2}$. Even with $Q$ close to its unavoidable $n^4$ scale, the improved unfiltered transfer is insufficient.
+* A [new endpoint-disjoint cycle transfer](notes/quantitative-disjoint-cycle-transfer.md) reduces that error further to $M^eta n^{5+1/k}$ for any fixed $k$ and restricts the high levels to genuinely propagated, all-distinct cubic cycles. It needs a new upper bound on their count, not on arbitrary alternating sums of labels. The explicit score-442 mixed-sign cycle and the rectangular label relation are verified in [Lean](GoldbachResearch/DisjointCycleWitness.lean), not asserted as a bound.
+* [Mixed removal of a short chord](notes/direct-energy-bridge.md) gives a direct target-scale cut at length $n^{3/4}$ for arbitrary $A$, $n^{5/3}$ for ordinary Sidon $A$, and at small cubic values under interval nonconcentration. In the marked modulus, [selected high-denominator affine frequency classes](notes/marked-affine-frequency-cuts.md) can be bounded signed, but the absolute-phase spectrum is already too large. [Explicit regular Sidon sets](notes/square-root-regularity-obstructions.md) also rule out three tempting stronger uniform intermediate estimates; none is a counterexample to the exact energy bound.
+* The immediate successors and precise arithmetic inputs are in [the new checkpoint](checkpoints/cubic_5737_and_cycles.md). The prior equal-resultant and signed-removal results remain in force.
+
 ## Latest checkpoint: signed phases and heavy levels
 
 **Main cubic moment still OPEN.** [Latest continuation state](checkpoints/cubic_cross_energy_phase_geometry.md) separates proved cuts, barriers, and the next analytic/graph steps.

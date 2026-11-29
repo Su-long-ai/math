@@ -1,5 +1,7 @@
 # Lai--Wu 2026: a likely replacement for the current six-chord square-sieve endpoint
 
+> **Current correction.** The formerly missing [public #5737 has been recovered and audited](source-5737-audit.md). Its $u=v$ term occurs in a modular square-sieve convolution, and need not be a nonzero displacement in one planar column. Furthermore, $Q(V)$ counts scalar support patterns and the original transfer only proposes a fixed improvement below $n^6$ at critical density, not $n^5$. The article and planar estimate described below are genuine; the old suggested scalar-to-planar small-doubling bridge is not proved. See also [the rebuilt exact scalar bridge](direct-energy-bridge.md).
+
 ## Source
 
 Xudong Lai and Hongxu Wu, *An improved estimate for discrete \(L^8\) restriction on the cubic curve*, arXiv:2611.32210v1, submitted 2026-11-24.
