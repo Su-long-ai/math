@@ -84,3 +84,15 @@ Sum over the candidate lengths $p\le M$, divide by $X$, and use $\sum_{p\le M}p^
 
 Thus (3) removes a genuine analytic loss at the natural interval, but simply pairing it with a global $\ell^2$ estimate of $Q$ is not a path to the stronger result. The next needed input is *alignment-specific*: use the oscillatory form of $\mathcal K$ against the remaining structured large values of $Q$, rather than independent norms, or derive a usable inverse statement for the heavy configurations. This note does not claim either input.
 
+
+
+## 5. Sharpness of the unweighted order for the enlarged macroscopic lengths
+
+The order in (3) at the critical density cannot generally be improved by selecting more primes or optimizing completion, once the candidate lengths have been enlarged to a full macroscopic interval. Indeed, take for example lengths $p\in[M/2,M]$ and integer pairs $a\in[7M/8,M]$, $b\in[1,M/8]$. There are $\gg M^2$ such pairs, and $m=a^3-b^3$ is nonzero and of order $M^3$. The counting divisor bound for one cubic difference gives $\gg_\eta M^{2-\eta}$ *distinct* such $m$. For each of them at least one candidate $p=a-b$ makes $3p(4m-p^3)=(3p(a+b))^2$ a positive square. If the sieve primes all have size a fixed positive power of $M$, then only $O(1)$ divide that square. Consequently its same-length summand satisfies
+\[
+ H_p(m/p)=Z^{-2}\left[\left(\sum_{q\in\mathcal P}\chi_q(N)\right)^2-\sum_{q\in\mathcal P}\chi_q(N)^2\right]=1-O(1/Z).
+\]
+For any other contributing length, square or not, the same formula gives $H_{p'}(m/p')\ge-1/Z$. There are only divisor-many $p'\mid m$. If $Z$ grows polynomially, their total possible negative contribution is $o(1)$ after choosing the divisor exponent small enough. Therefore $\mathcal K(m)\ge1/2$ on $\gg_\eta M^{2-\eta}$ distinct inputs. It follows that the unweighted normalized mean square on $|m|\ll M^3$ is $\gg_\eta M^{-1-\eta}$.
+
+This tests the **enlarged kernel** and is not a lower bound for the weighted collision error. It also does not imply the lower bound for every sparse candidate-length set. It isolates a reason why the next improvement has to use either the actual cubic weights and signs jointly, or a detector that retains information about endpoint membership beyond the square test and the horizontal length.
+
