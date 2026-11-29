@@ -38,8 +38,8 @@ def chord_table(M: int, min_length: int) -> Dict[int, List[Pair]]:
 
 def derived_values(x: int, y: int, z: int) -> Tuple[int, int, int, int, int, int]:
     # x=v4, y=v3, z=v2
-    # Then v1=x+z, v5=x+y, v6=x+y+z.
-    return (x + z, z, y, x, x + y, x + y + z)
+    # Then v1=x+z, v5=x+y+z, v6=x+y.
+    return (x + z, z, y, x, x + y + z, x + y)
 
 
 def lift_with_distinct_endpoints(
