@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: arbitrary short bands and near-coprime long rectangles
+
+**Main eighth-moment bound remains OPEN.** These results are unconditional cuts of actual configurations, not a proof for the complementary near-coprime case.
+
+* [Uniform length-band energy](notes/cubic-length-band-energy.md), using the local Hughes–Wooley foliation before enlarging endpoint pairs, removes a single width-$n$ band from mixed four-chord energy for arbitrary $A$, at any length. At $n\asymp\sqrt M$, a band of width $M^{1-\sigma}$ marked on one rectangle edge costs $M^\eta n^{6-\sigma/2}$ without a square sieve; marking two edges or re-pairing a whole triangle into three short chords improves this to $M^\eta n^{6-\sigma}$.
+* [Composite divisors and scaled chords](notes/5737-structure-audit.md): at critical density, any two of the six vertical values sharing **any** integer divisor of size $M^\delta$ can be removed from the rectangle count at $M^\eta n^{6-\delta/16}$, even for smooth divisors and for original nonunit endpoints. A single chord with large root gcd can also be removed. For the remaining six long chords, nearly the full horizontal lengths provide pairwise coprime moduli; their exact K4 lattice and fixed-modulus count are known, but summation over the moduli with real root membership is open.
+* [Integer height versus scalar additive structure](notes/cubic-scalar-progression-cuts.md): a scalar progression of length at most $n^2$ with arbitrary pitch is harmless in mixed exact energy. No abstract small-doubling theorem yields such a progression cover. [Thin-row genuine rank-two progressions](notes/rank-two-cubic-progression-intersections.md) are independently controlled at the weaker fixed saving for the critical-line rectangle, including an example that provably cannot be covered efficiently by short rank-one progressions.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-near-coprime-long-lengths) specifies the remaining primitive long configurations, not a restart of the previous reductions. The current finite residue/lattice regressions pass.
+
 ## Latest checkpoint: #5737 recovered and strengthened
 
 **Full residual remains OPEN.** The quantitative source is public [Discussion #5737](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/5737). The three-form rectangle bridge really is valid, but a fixed power saving in its count only improves the critical-line exponent below $n^6$; it does not give the $n^5$ goal. The [source readback](notes/source-5737-audit.md) distinguishes the source's modular $u=v$ diagonal, the support-rectangle overlap, and the already closed equal-resultant diagonal.
