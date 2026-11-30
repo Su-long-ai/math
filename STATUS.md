@@ -6,6 +6,17 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: the critical rank-two model is excluded
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** This closes an entire necessary model class at \(M\asymp n^2\), not the inference that all high spectra have that form.
+
+* [Critical rank-two score progressions](notes/rank-two-integer-cubic-score-progression.md): every integer rank-at-most-two generalized progression of coefficient volume at most \(n^{2+\delta}\), even an improper one, contains fewer than \(n^{1-c}\) true values of a fixed integral cubic at height \(M\asymp n^2\), for fixed positive \(c,\delta\). This includes arbitrary adaptive exceptional generators, not just typical primes. A rank-two proper spectral carrier of the requisite volume is also excluded; bounded-rank carriers must have active dual rank at least three, with polynomially many meaningful rank-two slices.
+* [The balanced local closure](notes/balanced-cubic-top-form-cuts.md) uses the coefficient height in the true top homogeneous form. After the exact congruence forces an \(x\)-progression, the remaining Weierstrass-type shape is cut by the [integer birational substitution \(w=tk\)](notes/balanced-cubic-weierstrass-blowup-cut.md), which moves its large quadratic coefficient into a degree-five top term and beats \(n^{1/3}\) per local box. This avoids any general uniformity or elliptic rank assumption.
+* [Rectangular coefficient-sensitive determinant](notes/anisotropic-coefficient-sensitive-plane-curve-count.md): an independent, reusable weighted-lattice estimate retains the actual scaled coefficient height in unequal boxes. The rank-two closure does not depend on this broader formulation.
+* [Actual zero-residue chord count](notes/large-modulus-zero-cubic-chords.md): a factor split into the ordinary gap and a positive quadratic norm gives \(M^\eta(1+M^3/d)^{2/3}\) ordered nonzero cubic differences divisible by any \(d\), including composite moduli. This cuts genuinely long axes of physical span about \(M^3\); it does not remove the diagonal or arbitrary nonzero residue obstruction for short high-rank axes.
+
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-complete-critical-rank-two-exclusion): derive a stronger structural inference for the actual high set and address genuinely active rank at least three, while keeping the direct target-scale scalar power-class and resultant off-diagonals independent.
+
 ## Latest checkpoint: two balanced convergents and direct cube classes
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target stays OPEN.** The spectral link still requires a demonstrated carrier; the arithmetic cuts below concern actual tuples.

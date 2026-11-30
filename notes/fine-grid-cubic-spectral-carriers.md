@@ -6,7 +6,9 @@ balanced spectral progressions of every fixed rank, without
 averaging their generators. For rank two it also reduces the
 unbalanced case to a genuine long real frequency progression
 with a small deck modulus. It does not assume that additive
-energy produces one of the excluded carriers.
+energy produces one of the excluded carriers. The subsequent
+[complete critical rank-two analysis](rank-two-integer-cubic-score-progression.md)
+excludes the unbalanced rank-two carrier as well at \(M\asymp n^2\).
 
 Fix \(P\in\mathbb Z[X]\) of degree three, let \(A\subset[1,M]\)
 have size \(n\), take \(n\le M\le n^K\) with \(K\) fixed, and

@@ -637,8 +637,7 @@ at the power scale. These high-content degree-two
 to degree-four factors on the limiting weighted
 polygon are the current endpoint obstacle. The
 [rational normalization cut](balanced-cubic-rational-normalization-cut.md)
-excludes their genus-zero factors, so only positive
-geometric genus needs this remaining estimate.
+excludes their genus-zero factors, and the subsequent [top-form](balanced-cubic-top-form-cuts.md) and [birational](balanced-cubic-weierstrass-blowup-cut.md) cuts handle all those remaining shapes.
 
 ## 9. Scope and honest successor
 
