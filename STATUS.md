@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: polarized affine charts, native class spread, and row-wide determinant
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Polarized five-anchor forecasts](notes/five-anchor-rational-polarized-forecasts.md): every supplied bounded-degree rational graph in the true chart \(V=a+b+2c+2e,\ W=e(a+b)-(a-b)^2+4c^2\) is negligible at the original affine record. The sole new exceptional quadratic is handled by a native triple congruence cone, a uniform modular pitch \(\sqrt{|N|/\gcd(N,\beta,L)}\), and an independent real sublevel interval of width \(O(\sqrt{|N/\alpha|})\). The intrinsic large-gcd deletion works for moving primitive cubic coefficients, including pure cubes and split prime-power cones; it is not claimed at a smaller label lock. [Polarized implicit conics](notes/five-anchor-implicit-polarized-conics.md) give an absolute divisor-thin estimate on the genuine quadratic branch, also after a rational quadratic shear.
+* [Shift curvature and actual native class balancing](notes/native-resultant-shift-curvature-and-balancing.md) force a power-size spread of actual signed ratio squareclasses on almost all of the original \(p,d\)-marked squared weight, after an exact low-count proportional resonance is removed. Except for bounded forbidden shifts, the four true native primes occur at exact odd depth, regardless of a foreign horizontal pole. A global growing shift list also gives mutually coprime fresh odd factors against arbitrary **jointly** supplied whole-pair masks. These are genuine arithmetic factors, but their numerical values are not observable from only the source block.
+* [Row-wide \(q\)-adic determinant](notes/anchored-row-wide-pad-det.md) forces one bounded-degree auxiliary projection curve with no common residue of the three short digits once \(x,y,a,q\) and the actual third \(q^2\) row are known. The implicit-coefficient degree filtration and the genuine \(\lambda\)-factor both contribute to determinant divisibility. The full-width condition is \((1+2\beta)K_0>(4-16\beta-5\alpha)/6\) with \(K_0=0.423169\ldots\) and own \(p\asymp n^\alpha\); without own \(p\), it needs \(\beta>0.06931\ldots\). Within that regime the local cap is \(M^\eta n^{(1-2\beta)/3}\) or the smaller available line bound. This leaves both small \(\beta\) and the arbitrary true third-row sum unresolved.
+* Three focused [exact regressions](experiments/) and new [Lean identities](GoldbachResearch/AnchoredDeepRowAlgebra.lean) passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-polarized-charts-native-class-spread-and-row-wide-determinant).
+
 ## Latest checkpoint: implicit conics, native rational codes, and true row line covers
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
