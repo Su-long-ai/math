@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: keep the exact phase through deep congruencing
+
+**The unrestricted \(M^\eta n^5\) cubic target remains OPEN.** The new theorem is an absolute target-scale cut for an additional deep congruence, not a claim that the generic long primitive collisions satisfy one.
+
+* [Exact primary phase plus deep modular labels](notes/mixed-exact-modular-sixth-deep-pitches.md): at \(g=\prod p^b\) of polynomial height with every odd prime exponent sufficiently large and regular actual roots, the mixed sixth is \(O(M^\eta(1+M/g)n^3)\), without any terminal residue-population bound. Retaining the original phases through each congruencing step forces only \(O(1+M/g)\) actual ordinary index defects in the final cells. The same proof composes across the deep prime factors of \(g\).
+* The [moderate-valuation bound](notes/mixed-exact-modular-sixth-deep-pitches.md#moderate-valuations-and-the-complete-fixed-form-extremal-cut) costs \(R^3(1+MR^2/g)\), \(R=\prod p^{w_p}\), with allowed Wronskian valuations \(w_p\le b/10\). On the affine extremal records, when the global rank polynomial is primitive at the modulus primes, all large rank valuations fall in locally compressible residue progressions. This removes a single prescribed auxiliary deep-modulus atom at \(o(T)\), even on singular roots, for \(g\ge M\). The bound also extends to heterogeneous regular forms selected after two actual anchors, by the exponent argument and strong Hensel. An independent audit checked the retained phases, adjugate, CRT and extremal exponents; [240 adjugate and 50 terminal CRT checks](experiments/mixed_exact_modular_pitch_checks.py) verify the integer identities.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-keep-the-exact-primary-phase-at-deep-moduli): at the actual \(n^5\) threshold there is still no proved covering by such congruences. For native \(p^2\) or two distinct primes, use the existing averaged cuts when the direction or the auxiliary tag genuinely qualifies; do not substitute the deep, uniform result for a shallow prescribed modulus. Next tie a rank/defect restriction to the actual primitive six-root square-detector weights, or derive one from a weighted inverse on the exact scalar equality.
+
 ## Latest checkpoint: adaptive auxiliary equations and moving modular selectors
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** One auxiliary condition now suffices in a genuinely adaptive two-anchor count, but it is not forced throughout the diffuse primitive remainder.
