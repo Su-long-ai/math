@@ -216,8 +216,13 @@ now cost at most
 so they are negligible as well. This proves the per-good-pair
 bound \(T/(q_1q_2\log(2P_0))\) up to constants. Summing a positive
 proportion of pairs in the two prime bands proves (8).
-No unweighted bound on the surviving generic three-label
-configurations is claimed.
+All inequalities remain valid with the full [public predicate](exact-cubic-cut-and-complement.md)
+in (8). After summing the three prime labels, each tuple with
+all three exact tags nonzero carries only boundedly many such
+triples of primes, and all other predicate-excluded exact
+tuples cost \(O(M^\eta n^5)\) globally. That is negligible at
+the summed extraction scale. No unweighted bound on the surviving
+generic three-label configurations is claimed.
 
 ## 6. What remains
 

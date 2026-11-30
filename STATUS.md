@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: singleton norm shears, small-prime masks, and coupled discriminants
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Short cofactor shears](notes/short-shear-cofactor-prime-mean.md) control most integer slopes from a short common family while retaining the real cofactor difference. A single tiny rational or [fixed algebraic slope](notes/gaussian-cofactor-singleton.md) retains both exact labels and yields an unconditional dominant-prime signed lower. Each supplied exact Gaussian/encoded tag costs only \(M^\eta n^2\) after removing repeats and a fourth-scale same-gap branch. The tags are not supplied in bulk; the unperturbed cofactor slope still needs a separate estimate.
+* [Paired discriminants](notes/three-tag-paired-discriminant-cuts.md) give a fourth-scale bound per supplied common square class and quantify why independent local square tests do not yield extra prescribed CRT residue classes. The same note gives genuine long, primitive three-tag witnesses. [Primitive cube norms](notes/primitive-discriminant-cube-norm-cut.md) reduce the per-norm count to \(M^\eta n\) in the actual pure-cube primitive square-class branch, including resonance. Neither governing marking has been forced.
+* [Adaptive masks at small primes](notes/fixed-defect-weighted-sieve-masks.md) use higher moments and the exact ordinary-gap squared norm to rule out narrow modular patches or logarithmically short score lists on almost all the energy even at \(p\asymp n^{1/j}\). Arbitrary thick scalar carriers have not been linked to these ordinary-gap restrictions.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-norm-tags-and-small-prime-restrictions): combine the true discriminant/norm compatibility with an upper, or prove the missing exact/coarse structural input. The analytic extracts do not by themselves prove absence of generic off-diagonal configurations.
+
 ## Latest checkpoint: signed dominant-prime averages on actual gaps
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

@@ -548,3 +548,40 @@ proof of physical transverse structure or a new argument for arbitrary
 thick or high-rank carriers. An order-preserving Freiman interval model
 does not preserve cubic metric differences. Do not claim that any of
 these partial results close the public scalar bound.
+
+## Follow-on: norm tags and small-prime restrictions
+
+The [short actual-gap shear](../notes/short-shear-cofactor-prime-mean.md)
+retains both true inner labels before projecting them. Its full finite
+slope variance plus its exact joint diagonal yields a positive signed
+average on most slopes in a sublinear integer family. A single tiny
+rational shear suffices if polynomial-height denominators are allowed;
+a [fixed algebraic slope](../notes/gaussian-cofactor-singleton.md) has
+the same variance property. A supplied Gaussian or encoded tag supplies
+two real integer coordinates and gives \(M^\eta n^2\) after an absolute
+fourth-scale same-gap pruning. It does not follow that the unperturbed
+cofactor slope has a good signed average; metric closeness of a rational
+slope has no such implication modulo a prime. No short list of true
+norms/encoded tags has been forced.
+
+Use the new [paired discriminants](../notes/three-tag-paired-discriminant-cuts.md)
+before conflating two independent local cofactor tests with two short
+additional global integer labels. Their local center roots admit full
+Hensel lifts, and the actual primitive long line has all three designated
+marks without large common divisibility. A supplied global ratio class
+is nevertheless a real fourth-scale cut. The [primitive cube-norm cut](../notes/primitive-discriminant-cube-norm-cut.md)
+reduces a *supplied* exact tag to first-scale count when the outer
+discriminant is in an admissible imaginary quadratic square class and
+\(\gcd(C_s,d)=1\). Genuine next step: force a sufficiently short
+joint list, or prove an actual average over these square-class/norm
+constraints retaining the arithmetic dependence of both genuine blocks.
+
+The [higher-moment fixed-defect masks](../notes/fixed-defect-weighted-sieve-masks.md)
+are effective at much smaller primes. Use them if a structure theorem
+can turn a heavy thick score carrier into narrow ordinary residue patches
+or a logarithmically short list of possible actual scores modulo many
+smaller primes. Its converse obstacle matters: \(O(\log p)\) scalar
+scores can already cover every ordinary residue over one inert prime.
+No general link from a thick carrier to such an ordinary restriction
+is yet proved. Continue searching for new inputs rather than treating
+one blocked route as a completed proof.
