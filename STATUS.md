@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: finite two-place incidence and height-free true rational curves
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Height-free uniform multi-pole bound](notes/height-free-multipole-rational-curve-count.md): any given fixed-degree geometric rational curve with at least two infinity places has only \(O(M^\eta)\) bounded actual integer points. A sufficiently large set of such points reconstructs a unique Möbius-normalized rational map via a bounded polynomial system, with a basepoint-free resultant. Polynomial-height coefficients follow by bounded elimination and rational roots; the earlier two-chart norm then applies. No coefficient-height assumption on the curve, genus-one uniformity, or bound for an arbitrary union is used.
+* [Finite actual two-place incidence](notes/two-place-triple-incidence-exceptional-locus.md): away from a bounded-degree exceptional locus of real signed triples, a full true triple selects only \(O_D(1)\) of the geometric rational two-place curves on its exact score surface, without a supplied list. The log contraction bounds the derivative of the map to the image's degree-\(D\) ideal slice, not just the raw parameter family. Exceptional triples cost \(O_D(n^2)\) and receive a separate sharp binary completion. This gives \(M^\eta n^3\) for actual equal-score six-root pairs lying on the same two-place curve. In pure cubes it also gives \(M^\eta n^5\) for eight-root pairs sharing such a normalized triple shape at possibly unequal triple scores.
+* [Cubic twist and the three-place obstruction](notes/two-place-cubic-twist-obstruction.md): after split boundary deletion, any \(\mathbb Q\)-defined two-place curve has two conjugate equal pole orders. These cannot support the order-three scaling symmetry, so two surviving \(\mathbb Q\)-defined curves of the same normalized pure-cubic shape require a rational-cube ratio of their actual scores. An explicit geometric unequal-pole example shows why equality matters. With **three** places, a generic geometric point pair is already on a nodal rational tangent-plane section; that condition cannot supply a finite source list without more arithmetic input.
+* [Exact two-pole/Pell regression](experiments/two_place_pole_and_pell_checks.py) passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-two-place-incidence-and-height-free-multi-pole-bounds). None of these results forces a shared curve in unrestricted collisions.
+
 ## Latest checkpoint: global deletion of short rational boundary curves and one-class exact codes
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
