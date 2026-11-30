@@ -2740,3 +2740,59 @@ scalar roots. An independent weighted PSD comparison might
 force **one** extra shortcut in an actual native hexagon under
 a stated near-saturation condition; verify its diagonal/trace
 cost before using it as a theorem.
+
+
+## Follow-on: complete cyclic degree-nine square-contact closure
+
+**State:** The original unrestricted scalar eighth and both of
+its generic native signed means remain OPEN. The full actual
+shared regular square-contact pure cyclic degree-nine branch
+and thus both line directions in the diagonal contact-class
+case are now genuinely closed.
+
+**The decisive cross-width.** On \(s=\sigma(u^3-\mu)\),
+\(z=u(s+c)\), \(t^2=-(s-ca)^2(s-cb)/(3\Lambda c)\),
+one and the same arithmetic pitch \(B\) for the actual
+\(s\)'s satisfies \(B\gg(D N^2)^{1/3}\) and the true
+common rational parameter denominator \(E\) satisfies
+\(E\ll B^{2/3}D^{1/9}|N|^{2/9}\). At primes of D retain
+the exact min of the centre valuation and the t^2 pitch;
+at primes of N use the fixed centre, not zero. At other
+primes choose the actual λc valuation when positive; this
+simultaneously bounds the rational parameter denominator.
+The entire archimedean diameters obey
+\(W_s/B\ll M/H_a^{4/3}\) and
+\(W_s^{2/3} W_u D^{1/9}|N|^{2/9}\ll M^{2/3}H_a^{4/9}\),
+including a near -1, the other limiting shapes and all
+scales c. Use actual t^2 distance-to-root width, not
+a common-profile approximation.
+
+In a genuine regular match with \(q\nmid N\), q dividing D
+is impossible; the remaining bad shape primes still give
+\(q\nmid B E\) and the true ratio \(u=z/(s+c)\) lifts
+modulo \(q^2\) even when c has negative valuation.
+For two compatible distinct points put
+\(s'-s=Bq^2 k,\ E(u'-u)=q^2 j\), both nonzero. Retaining
+\(|k|\) in the real width yields
+\(|j|\ll (M/q^4)|k|^{-2/3}\).
+This is impossible off the comparable critical band when
+\(Q/M^{1/4}\) is large. Otherwise j,k are bounded; the
+actual cubic difference divided by q^2 is a nonzero quadratic
+in q^2 per fixed source and (j,k). Therefore no entire prime
+band is charged. If \(q\mid N\), native t Hensel gives at
+most three rescaled s-classes, and comparing any two partners
+inside a single such class gives the same Bq^2 and Eq^2
+congruences. These bad primes attach to polynomial-height N.
+The quantitative smaller-band factor \((1+M/Q^4)^{3/2}\)
+follows by counting all (j,k) from the displayed inequality.
+
+**Residual.** For pure totally shared even-t degree nine,
+the collinear diagonal-contact class \(D_V\sim H\) needs
+no more native-square work: z-parallel was paid globally,
+and s-parallel reduces to this full cyclic theorem. Do not
+invoke it for charts with no regular q^2 match, noncollinear
+contacts, or nontrivially sheared charts. For main proof
+prioritize the genuinely generic depth-two weighted
+scalar overlap, and depth-one actual q concentration/
+four-distinct signed mean. No inference of a common curve
+or a second true square matching is licensed.

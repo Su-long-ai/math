@@ -184,6 +184,14 @@ claimed cut for the entire shared \(z\)-parallel sector.
 
 ## 3. What the s-parallel alternative gives
 
+**Later regular-square-contact update.** The linked cyclic chart
+now has its [entire shared native \(q^2\) sector](even-degree-nine-cyclic-coupled-spacing-closure.md)
+paid at the absolute sixth scale, with no height window. For an
+\(s\)-parallel pair *without* a regular native square contact, the
+arguments here still only give the cyclic restriction described
+below, not a per-chart point bound.
+
+
 For the \(s\)-parallel lines, comparison of highest
 coefficients in (2) instead gives
 \[

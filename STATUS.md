@@ -1,6 +1,14 @@
 # STATUS
 
-Last updated: 2026-11-30 (UTC+8)
+Last updated: 2026-12-01 (UTC+8)
+
+## Latest checkpoint: complete cyclic degree-nine square-contact closure
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [The full actual cyclic degree-nine branch](notes/even-degree-nine-cyclic-coupled-spacing-closure.md) is now closed at the absolute shared sixth scale \(O(M^\eta n^3)\) for regular true \(q^2\) contacts at \(Q\gg M^{1/4}\). This supersedes the partial high/low shape height windows for this branch. The same native \(s\)-pitch \(B\) and rational parameter denominator \(E\) obey \(E\ll B^{2/3}D^{1/9}|N|^{2/9}\); the coupled real widths then contradict large matching prime squares or give a nonzero quadratic that actually recovers the finitely many critical-band primes. Native primes dividing shape factors are included, using genuine unit ratio or a simple Hensel class on \(t^2\). No coefficient height, common scale or real/local profile is prescribed.
+* Together with the [whole z-parallel contact cut](notes/even-degree-nine-diagonal-contact-line-cut.md), this resolves **both coordinate directions** of the true pure even-t degree-nine hyperplane-class contact branch in the regular square-contact extraction. The z-parallel theorem does not need the square contact. General noncollinear contacts, sheared charts, and genuine arbitrary scalar collisions are not thereby covered. At smaller fixed-power prime bands the cyclic count has the explicit factor \((1+M/Q^4)^{3/2}\).
+* [Coupled-spacing exact regression](experiments/even_degree_nine_cyclic_coupled_spacing_checks.py) and [actual secant/rotation regression](experiments/stationary_near_mean_interlacing_checks.py) passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-complete-cyclic-degree-nine-square-contact-closure). The remaining generic depth-one exact signed mean and depth-two weighted aggregates stay open.
 
 ## Latest checkpoint: cyclic shape spacing and native diagonal-center norms
 
