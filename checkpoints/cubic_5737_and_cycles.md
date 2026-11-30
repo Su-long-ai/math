@@ -2052,3 +2052,80 @@ The old \(B_4\) benchmark is unchanged. In the generic case the
 two other pinned true scores supply only their exact difference
 to this block; a second equation must come from actual new
 structure, not be counted twice.
+
+
+## Follow-on: real elliptic curvature, denominator branches, and genuine codegrees
+
+**State:** The unrestricted \(M^\eta n^5\) eighth, the generic
+separated \(R\ne R'\) fourth branch, and the arbitrary ordinary
+energy depth-two sixth count remain OPEN. Neither a broad new
+same-curve theorem nor a combinatorial path dictionary
+establishes arbitrary-curve selection.
+
+**Actual \(b=0\) elliptic jets.** With
+\(A_0=(J^2-H^2)(3J^2+H^2)\), let \(C=(g,|A_0|)\) and
+\(d=d_Hd_R,\ d_H=(|H|,d)\). Then \(d_H^3\mid3|H|\) and
+\(Cd_R^3\mid A_0\). Exact valuation comparisons, including the
+overlap with \(H,J\) and small primes, give a single common
+\(s\)-pitch \(B\gg |H||J|^{3/2}\sqrt{g/C}/d_H\). The actual
+real parabola's vertex value has the explicit closed form;
+when \(u\) is large its sign coincides with the curvature,
+so existence of an actual point controls the **whole**
+diameter, not just each arm: \(W\ll\min(M,\sqrt{M/|a|})\).
+Combine to get \(W/B\ll\min(\sqrt{Md_H}/d_R^2,M/d_H^{13/2})\).
+For the second bound, comparable \(|H|,|J|\) already give a
+large \(B\), while the imbalanced case has \(|A_0|\gg H^4\)
+and \(g\ll M d_R/d_H^2\). This proves the \(M^{15/28}\)
+universal width/pitch bound, hence the actual full shared
+regular \(q^2\) branch for \(\beta>1/28\) by the first-triple
+curve list and the real \(t\)-lift at the bounded list of
+exceptional jet primes. No large score is assumed.
+
+At all \(p>5\) dividing \(d_H\), true \(t\) integrality gives
+at most two actual simple roots of the normalized quadratic
+mod \(p^{v_p(d_H)}\), adding this pitch within each root
+choice. At 2 the normalized equation has no solution if
+\(2\mid d_H\); at 5 the exponent is at most one; at 3 a
+scaled local quadratic again has two simple branches with
+enough extra pitch. Same-profile pairs therefore have
+\(W/(B d_H/O(1))\ll\sqrt M\), adequate for every \(\beta>0\).
+At native \(q\mid d_H\), the \(t\)-contact raises the actual
+digit modulus from \(q^{v_q(d_H)}\) to \(q^{v_q(d_H)+2}\),
+so one still gets both factors. Cross-profile pairs instead
+have a known **sum** at the primes choosing opposite roots
+of the normalized quadratic, not a common extra difference
+pitch. Seek a definite norm transport or a q-averaged
+true counting input for exactly those opposite branches.
+The \(b\ne0\) finite double-point case is also open.
+
+**Actual length-graph codegree.** In the base trimmed graph,
+a dyadic red–blue clone path bin with codegree \(L_I\) retains
+a subpower fraction of true paths and enough matching
+supports. The conditional fresh-edge hash argument then
+takes prime size \(\ell_I\asymp_m L_I\), giving genuine
+\(M^{-\eta}d_I^{2m}/L_I^s\) decoded cycles. High \(L_I\)
+instead forces \(M^{-\eta}E_I d_I L_I\) real distinct-score
+\(C_4\)'s, reconstructed from two actual ordered \(A\)-turns.
+The real split-norm integer fixture has 18 distinct roots,
+genuine \(p=5\) and regular \(q=103\), and its exact
+score rectangle defect is nonzero. Thus a length C4 need
+not be a physical balanced cycle; the exact fixture is not
+a density example. In fact the entire same signed length
+squareclass branch can be cut: at fixed \((z_A,z_B,q)\),
+\(\gcd(h_A/q^2,h_B/q^2)\mid D/q^2\), and a supplied
+rational signed ratio class fixes the two primitive radical
+supports up to divisor multiplicity. The two actual square
+coordinates cost \(M/Q^2\); the nonzero coupled norm finishes.
+A \(J\)-menu costs \(M^\eta J n^2 M/Q^2\), below the extraction
+when \(J\le n^{\delta-a-\xi}\) with margin. Apply fresh
+structural analysis only on remaining high codegree after
+this real split-class removal. A generic clustered
+\(J_{p,q,i,j}\) upper is still needed.
+
+**Depth one stays separate.** A true supplied length code,
+or an exact small corner norm, pays a real signed fourth
+subcount. There is no generic menu and no transfer from a
+combinatorial graph hash to the depth-one continuous signed
+all-alias mean. Continue seeking an actual extra relation
+rather than counting both other chord pins as two independent
+score conditions.
