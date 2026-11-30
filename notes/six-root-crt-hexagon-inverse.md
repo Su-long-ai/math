@@ -84,3 +84,20 @@ For \(\Lambda=0\), \(K\ne0\), the only possible line factor is \(L_1=0\) by the 
 For nonzero \(J\), mere divisor averaging over the two primes does not give \(n^3\): the unrestricted six-root pool is \(O_\eta(M^\eta n^4)\). Nor can the separately known cut for one fixed auxiliary line force such a line from only two small-prime matchings. An \(O_\eta(M^\eta n^3)\) average bound on the actual hexagons for arbitrarily small fixed \(a,b\) would suffice to prove \(T_6\ll_\eta M^\eta n^3\) and then the desired \(T_8\ll_\eta M^\eta n^5\). This is a new concrete sufficient arithmetic estimate, not an assertion that it holds.
 
 [Finite checksum](../experiments/crt_hexagon_vandermonde_checks.py): normalized gaps, the binary discriminants, and signed CRT Vandermonde invariance. These checks do not test the uniform estimate in Heath-Brown's theorem or the Thue estimate.
+
+## 4. A small primitive-shape cut using both true turn moduli
+
+The two matchings impose **different** projective linear restrictions on the actual gap direction, even without fixing a Vandermonde class. For the first actual triple set \(U=x_2-x_1,\ V=x_3-x_2\). For the other write \(y_2-y_1=g u,\ y_3-y_2=g v\), with \(g>0\) and \(\gcd(u,v)=1\). Assume the first triple is not all in one residue at either \(p\) or \(q\), so \(g\) is a unit at both primes by (2). Then
+\[
+                V u-U v\equiv0\pmod p,\qquad
+        (U+V)u+V v\equiv0\pmod q .
+\]
+The first is projective matching to \((U,V)\), the second to its cyclic shape rotation \((V,-U-V)\). Each linear form is nonzero at its own prime, and CRT shows that these two constraints give a two-dimensional lattice of determinant \(pq\). No independence of their integer coefficient vectors is needed.
+
+In the square \(\max(|u|,|v|)\le K\) there are \(O(1+K^2/(pq))\) **primitive** such vectors. If its lattice points span a line, there are at most two primitive vectors on that line. Otherwise use the two successive minima and the determinant bound on their product, as in the [defect-plane lattice argument](uniform-moment-defect-plane.md#2-the-anisotropic-dual-coefficient-height-and-second-minimum). Each primitive shape and fixed nonzero pure cubic level gives divisor-many actual lifts by the binary Thue argument of Section 3. Thus for pure or polynomial-height affine cubes this entire branch costs
+\[
+                    O_\eta\big(M^\eta n^3 (1+K^2/(pq))\big)
+\]
+at fixed \(p,q\), including all actual imposed turn congruences. In particular \(K\ll\sqrt{pq}\) is a sharp-scale stratum. If one of the primes sees all three first roots in one residue, it cannot be used in this shape determinant estimate without additional arithmetic. In the generic case of large primitive shapes the bound does not settle the hexagon average.
+
+The [explicit primitive CRT hexagon family](genuine-primitive-crt-hexagon-family.md) gives genuine growing-prime examples outside the rational cube-class diagonal and with macroscopic ordinary and square difference. It is a pointwise limitation, not a weighted lower obstruction.

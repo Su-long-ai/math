@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: primitive gap shapes and genuine different-class CRT hexagons
+
+**The unrestricted \(M^\eta n^5\) cubic target remains OPEN.** The new exact families clarify what cannot follow from just the local matchings, and the arithmetic upper now cuts a small-shape stratum directly.
+
+* [Primitive projective gap cut](notes/six-root-crt-hexagon-inverse.md#4-a-small-primitive-shape-cut-using-both-true-turn-moduli): the first true turn fixes the negative primitive gap direction to the positive direction modulo \(p\), and the second rotates it by the three-cycle modulo \(q\). When the positive triple is not constant modulo either prime, the two linear conditions give a lattice of determinant \(pq\). It has \(O(1+K^2/(pq))\) primitive directions of height \(\le K\), with the one-line case handled by primitivity. The pure/affine-cube Thue completion then gives \(M^\eta n^3(1+K^2/(pq))\), i.e. the sharp sixth scale for \(K\ll\sqrt{pq}\).
+* [Genuine increasing-prime hexagon family](notes/genuine-primitive-crt-hexagon-family.md): an explicit secant construction gives six actual positive and pairwise far-separated roots with equal cubic sums, macroscopic ordinary and square defects, and both cyclic matchings at prescribed growing \(p,q\). The actual Vandermondes have bounded common gcd and **different** rational cube classes (certified mod \(7\)). All nine scalar chord polynomials after removing the required two matching factors are pairwise coprime. [Deterministic checks](experiments/genuine_primitive_crt_hexagon_checks.py) give 36 chord certificates and the exact integer identity. The construction does not give a bulk sixth- or eighth-moment lower bound.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-primitive-projective-shapes-and-exact-different-class-hexagons): generic large primitive shapes with genuinely different cube classes remain. Both turn congruences impose a real arithmetic incidence, not an exact shape identity. Any successful completion needs an average on the actual fixed-score shape distribution, or an independently forced structure beyond local matching.
+
 ## Latest checkpoint: six-root CRT hexagons and Vandermonde cube classes
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) eighth moment remains OPEN.** The sixth-root inverse narrows attention to an explicit matched arithmetic count, and a new multiplicative stratum of it is closed.
