@@ -8,6 +8,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+
+## Latest checkpoint: composite mixed moments and simultaneous score labels
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** The new proofs concern actual marked weighted strata. No standalone marked restriction is assumed for the unrestricted collision.
+
+* [Composite mixed cube moment](notes/weighted-triple-mixed-cube-mean.md): retaining one actual root and all three scaled pair-sum cubes gives a useful \(L^2\) bound via cube-free composite moduli, not a presumption that a large individual prime exists. At critical density the full low-cancellation branch \(e_1e_2e_3=dc^3,\ c=M^{o(1)}\) reaches weighted target scale for \(\operatorname{rad}(d)\le M^{11/14}\). On the full Hensel-pitch, bounded-largest-coefficient subbranch it reaches \(M^{5/6}\). Also the entire marked actual triple-gcd range \(g\ge M/n^{3/2}\) is handled, even when the two sides have different gcds. A joint carry-prime count also handles sufficiently large cancellation with CRT pitch \(cC_0^{2/3}\), with no dominant-prime assumption.
+* [Simultaneous actual score comparison](notes/paired-triple-score-powerclass-cuts.md): prescribing \(J\) ratios of true signed power-free scalar scores with two or four actual exposed anchors costs \(M^\eta(1+J)n^4\). The same bound applies to rational score functions with two effective affine factors. This allows \(J\) up to \(n\) on a target-scale branch and makes no ordinary or square moment equality assumption. A fixed-four, exact public-predicate family already has \(\Omega(n)\) different realized ratios for all fixed powers \(m\ge2\); it is a pointwise lower bound, not an obstruction to a global weighted argument.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-composite-mixed-moments-and-two-true-score-norms): handle large cancellation when two actual pair sums, but not the third, share prime powers; continue independently on different original classes. Simply averaging the bare count after four anchors is literally the original eighth moment, not independent.
+
 ## Latest checkpoint: target-scale triple comparisons and the fixed-anchor obstruction
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** These are genuine target-scale marked bounds and a pointwise obstruction, not an assertion that a high-energy input lies in one marked class.
