@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: integer secants, area strips, overlapping primitivity
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Composed conics and singular cubics](notes/composed-secant-conic-and-singular-cubic.md) now close at \(M^\eta Jn^4\) with the original \(s\)-transport and no good-\(q\) assumption. Both true curve incidences give the **integer** secant \(Q=(d-U_2)/(H_2-u_2)\). A conic uses a nonzero resultant, a rational cubic with squarefree quadratic discriminant uses a uniform norm, and the linear-discriminant cubic uses integrality of the rational gap: if that gap is polynomial then the curve is the already controlled polynomial graph. Smooth genus-one curves are not covered.
+* [True zero-carry area strips](notes/primitive-length-area-strips.md): one supplied area interval for \(\det((u_1,v_1),(u_2,v_2))\) has exact lattice spacing and exact fixed-length norm count. With a \(J\)-menu the actual weighted bound is \(M^\eta J(n^4/P)(M^{2\kappa}+M^\kappa Y/D_0)\), with **different** \(D_0=P\) or \(PQS\) according to which labels were locked. The visible zero-norm exception is negligible separately. Neither the wide complementary strips nor an automatic menu are claimed.
+* [Overlapping score divisors](notes/record-overlapping-primitivity.md): at a true affine record, three prescribed positions of any signs cannot all share a scalar row modulo \(g\ge M^\rho\), up to \(O(TM^{-c})\). The proof uses exact coefficient multiplicity for light rows and coupled positive second/fourth row powers for heavy rows with the local height gain. Combined with [the disjoint mixed-sign cut](notes/record-mixed-sign-disjoint-primitivity.md) and the older opposite/opposite argument, each large marked prime is exclusive to its one actual opposite-sign pair among **all 28 unordered root pairs**. These cuts are imposed before label squaring.
+* [Python secants](experiments/composed_secant_forecast_checks.py) and [exact strip checks](experiments/primitive_length_area_checks.py) passed, as did [Lean algebra](GoldbachResearch/CrossedNormResultantAlgebra.lean) through all 2774 build jobs. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-integer-secants-area-strips-and-overlapping-primitivity) records the generic remainder.
+
 ## Latest checkpoint: genuine curves and the missing integer carry
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

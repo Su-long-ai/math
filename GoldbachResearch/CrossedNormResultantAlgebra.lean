@@ -395,4 +395,23 @@ theorem composed_cubic_bottom_norm {R : Type*} [CommRing R]
       4 * a * (a * v ^ 2 + b * v + c - 3 * w ^ 2) := by
   ring
 
+/-- Exact integer-secant expansion of a composed conic after the first
+point is supplied. This identity does not require a good reduction prime. -/
+theorem composed_conic_secant_expansion {R : Type*} [CommRing R]
+    (a b c d e g U u Q z : R) :
+    (a * (U + z * Q) ^ 2 + b * (U + z * Q) * (u + z) +
+        c * (u + z) ^ 2 + d * (U + z * Q) + e * (u + z) + g) -
+      (a * U ^ 2 + b * U * u + c * u ^ 2 + d * U + e * u + g) =
+      z * ((2 * a * U + b * u + d) * Q + b * U + 2 * c * u + e) +
+        z ^ 2 * (a * Q ^ 2 + b * Q + c) := by
+  ring
+
+/-- In the cubic secant equation the true signed gap supplies the
+square root of the discriminant after division by the secant factor. -/
+theorem composed_secant_discriminant_square {R : Type*} [CommRing R]
+    (a1 a2 a3 v : R) :
+    (2 * a3 * v + a2) ^ 2 - (a2 ^ 2 - 4 * a3 * a1) =
+      4 * a3 * (a3 * v ^ 2 + a2 * v + a1) := by
+  ring
+
 end GoldbachResearch

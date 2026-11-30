@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+**Latest proof update:** [integer composed secants](notes/composed-secant-conic-and-singular-cubic.md) handle conics and singular cubics, [true area strips](notes/primitive-length-area-strips.md) keep exact level and lattice density, and [record overlapping primitivity](notes/record-overlapping-primitivity.md) controls large scalar gcds even with a shared endpoint. See [STATUS](STATUS.md#latest-checkpoint-integer-secants-area-strips-overlapping-primitivity).
+
 **Latest proof update:** [the exact-level versus congruence analysis](notes/marked-classes-exact-versus-congruence.md) gives a proved curve-cover restriction on the actual marked hierarchy and two explicitly different model barriers. The generic exact integer carry is still missing. See [STATUS](STATUS.md#latest-checkpoint-genuine-curves-and-the-missing-integer-carry).
 
 **Latest proof update:** [linear-score composed forecasts](notes/linear-score-composed-defect-predictors.md) now close the full cubic-polynomial bad-denominator case at the true fully locked scale and give a two-root high-depth cutoff in greater degree. See [STATUS](STATUS.md#latest-checkpoint-genuine-bad-denominator-composed-forecasts).
