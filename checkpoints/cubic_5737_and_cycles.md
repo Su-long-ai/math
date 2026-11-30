@@ -610,3 +610,36 @@ The quotient \((R-R')/q\) is not yet in a short list. Continue by
 reconciling the actual \(N\) and resultant quotient profiles at
 these measures, or seek a new independent route; no assertion
 that the unrestricted off-diagonal is now bounded.
+
+## Follow-on: global adaptive and primitive crossed cuts
+
+[Global adaptive hypersurfaces](../notes/global-cross-norm-resultant-hypersurface.md)
+replace exact norm enumeration by a first-actual-chord-dependent
+bounded-degree polynomial in \(N,W,R/W,R'\). Their zero divisibility
+resultant is non-generic by the fake cubic's independent labels, and
+the genuine remaining score curve cannot support a moving algebraic
+fourth-gap identity: differentiation along the direction fixing the
+other three labels contradicts the actual \(h_s S_s\) coefficient.
+All exceptional actual coordinate tuples are counted separately.
+
+[Norm–subtotal cuts](../notes/crossed-norm-subtotal-cuts.md) give
+fourth-scale upper on supplied exact curves in \(N,D\) after the
+second actual chord and classify the only three-label boundary
+generator with \(W\). The actual primitive real direction has
+\(m=|W|/\gcd(U,W)>n^\theta\) and
+\(a=|U|/\gcd(U,W)>n^{1+\theta}\), after removing negligible
+mass at a hypothetical \(T\ge n^{5+\delta}\), for fixed
+\(0<\theta<\delta\). This removes the
+[actual fixed-norm CRT grid](../notes/fixed-crossed-norm-crt-curve-obstruction.md),
+which has bounded \(m\) even though a short resultant curve cover
+is false pointwise there. The surviving genuine primitive range
+and its necessary high-mass cover remain unproved.
+[Shared factor banks](../notes/crossed-norm-shared-factor-banks.md)
+mark one or two genuine normalized cross factors per block at
+independent primes together with the same dominant crossed norm.
+
+Local Lean 4.36.0 full build passed with 1790 jobs and all eight
+new algebra declarations were checked for axioms.
+This does not formalize the remaining estimates. Next seek an
+actual upper or additional structure for large primitive directions,
+not just a new congruence with another free tag.

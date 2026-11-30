@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: global adaptive cuts and the primitive crossed direction
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Global norm–resultant hypersurfaces](notes/global-cross-norm-resultant-hypersurface.md) give a fifth-scale upper for any supplied bounded-degree \(F(N,W,R/W,R')=0\) after only the first actual chord, without enumerating \(N\). The proof treats both elimination-resultant degeneracy and an algebraically moving fourth-gap identity. [Exact norm–subtotal cuts](notes/crossed-norm-subtotal-cuts.md) give fourth-scale upper bounds for supplied curves adaptive after chord 2, and prune both small coordinates of the true primitive norm direction.
+* [Shared normalized-factor banks](notes/crossed-norm-shared-factor-banks.md) allow one or two actual endpoint congruences on each of \(R/W\) and its partner, on the same dominant \(p\mid N\) tuples. The genuinely matched shared bank has identical total profiles on its two sides. This sharpens the signed variance budget but still gives congruences, not an exact hypersurface.
+* [Fixed-norm CRT barrier](notes/fixed-crossed-norm-crt-curve-obstruction.md): a verified positive two-dimensional grid at one crossed norm with three true prime marks requires polynomially many bounded-degree resultant curves. It is not a high-mass primitive counterexample: its common scale forces a bounded primitive direction denominator, and the new absolute pruning removes it.
+* **Lean verification:** [CrossedNormResultantAlgebra.lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) checks eight polynomial identities. Full local Lean 4.36.0 build passed (1790 jobs); printed declarations use only propext and, for some, Quot.sound, with no sorryAx. Analytic, ideal-theoretic and divisor estimates are not formalized in that module.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-global-adaptive-and-primitive-crossed-cuts): exploit the actual large primitive direction at high mass, or find a genuinely independent input. The norm and resultant congruences alone do not establish the required algebraic cover.
+
 ## Latest checkpoint: crossed norm and resultant compatibility
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

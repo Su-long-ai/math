@@ -11,3 +11,5 @@ import GoldbachResearch.CRTHiddenRowAlgebra
 import GoldbachResearch.CubicProgressionAlgebra
 
 import GoldbachResearch.ReflectedChordAlgebra
+
+import GoldbachResearch.CrossedNormResultantAlgebra
