@@ -10,6 +10,16 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: a target-scale extremal reduction to long primitive collisions
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** The following is a reduction at the actual fifth-power threshold, not another near-\(n^6\) inverse.
+
+* [Affine extremal reduction](notes/extremal-affine-long-primitive-reduction.md): maximize \(T/(M^\epsilon n^5)\) in the affine-closed monic cubic family (or just affine cubes). Every genuinely compressed actual root interval/progression then has a strict relative height gain. It eliminates all short ordinary gaps, and any two disjoint true chord scores sharing a divisor \(\ge M^\kappa\), for every fixed \(\kappa>0\) small enough. Uniform coarse root progressions follow by Lagrange interpolation modulo prime powers, including bad primes and nonunits. No derivative invertibility is assumed. The remaining proof must be uniform in polynomial-height representatives. [Finite exact tests](experiments/extremal_coarse_root_checks.py) cover 285,338 actual residue fibres.
+* In the same reduction even **arbitrary fixed extra integer linear forms in the eight actual signed scalar scores** cannot concentrate in a window of width \(M^{3-\kappa}\) on the monic scale. Positive Fejér kernels and a \(6+2\) exponent convex decomposition transfer their count to one genuinely short scalar chord (or a localized root). This removes near cancellation and near equality of all two-chord scores, so the proper subtotals and absolute pair-score separations can be taken macroscopic up to a small power. The public excluded families are removed uniformly even when cubic coefficients drift. No polynomial-size list of extra forms is summed for free.
+* [Absolute physical score windows](notes/fixed-score-interval-square-mean.md) and [one-short-side band localization](notes/one-short-side-cofactor-and-score-bands.md): on any fixed subtotal interval of width \(H\), the real square mean is at most \(M^\eta\min(n^6,Mn^4,n^5+n^{13/3}H^{1/3})\), so \(H\ll n^2\) already gives an independent fifth-scale bound. In particular, this is not the same claim as the wider mixed absorption by Fejér, which has target budget for fixed-cubic widths up to \(n^3\).
+* [Actual divisor-dependent score windows](notes/anchored-vertical-score-spacing.md): the exact endpoint cube pitch, including nonunits and \(2,3\), allows adaptive windows centered after five actual anchors. The weighted root-metric criterion is sharp in requiring more than full actual score support; a real dilated progression already makes raw thickening too wide. No implication from a Fourier-phase mask to a physical score window is made.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-extremal-affine-compression-and-linear-score-transversality): work on the long, non-canceling, pairwise small-gcd exact scalar complement. A primitive ambient input by itself does not bound the nonaligned quadratic Gauss contributions of the signed square sieve.
+
 ## Latest checkpoint: signed quadratic rows and actual high-phase obstructions
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** The new results concern exact actual-slot marked counts and genuine necessary conditions at an \(n^{5+\delta}\) violation, without assuming ambient residue flatness.
