@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+**Latest proof update:** [actual root–colour theta](notes/exact-root-colour-cycles.md) gives a shared-endpoint exact reconstruction at one high fibre; [asymmetric depth one](notes/low-sixth-asymmetric-depth-one.md) strengthens the local direction information in its proved parameter windows. See [STATUS](STATUS.md#latest-checkpoint-actual-rootcolour-theta-and-an-asymmetric-depth-window).
+
 **Latest proof update:** [the exact cubic direction discriminant](notes/marked-primitive-direction-discriminant.md) and [two shared virtual chords](notes/shared-virtual-chord-moduli.md) give new true geometric and arithmetic constraints at one exact level. See [STATUS](STATUS.md#latest-checkpoint-exact-direction-discriminant-and-shared-virtual-centres).
 
 **Latest proof update:** [private true direction moduli](notes/true-length-area-power-classes.md), [actual-root virtual chords](notes/virtual-chord-centre-power-sieve.md), and [absolute marked primitivity](notes/record-absolute-mark-primitivity.md) now give separate restrictions valid in the exact rich hierarchy. Start from [STATUS](STATUS.md#latest-checkpoint-private-direction-and-actual-root-virtual-moduli).

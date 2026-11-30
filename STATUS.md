@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: actual root–colour theta and an asymmetric depth window
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Actual root–colour theta](notes/exact-root-colour-cycles.md): in one high \(p,d\) fibre, the two graph parts are an actual top endpoint and a full colour \((q,s)\). A residue-colour step really reuses the two crossed primes while a root step really shares an integer endpoint across distinct colours. There are power-many internally disjoint genuine paths between one common root and terminal colour. After an actual prime sunflower, each internal colour contains a prime private to its path. A bounded number of exposed first top mates and their independently supplied real labels can recover the common root and/or the exact complementary score by CRT **at integer height**; this pins the remaining first-edge bottom chords. No target-scale bound for the total number of exposed path anchors is known.
+* [Asymmetric depth one](notes/low-sixth-asymmetric-depth-one.md): at \(M\asymp n^2\), the full \(T_6\le n^{3+\delta+\delta/16}\) condition permits \(Q=n^{1-\delta/8},S=n^{\delta/6}\). At fixed true square-gap quotient, integer factorization bounds common neighbours, so the total high-depth marked contribution is negligible without a separate ordinary-energy hypothesis. More generally the high-excess window with \(\delta>2/3\) works by the usual \(T_6\) interpolation. The same local double-direction smoothing holds for a normalized depressed cubic after a polynomial exception prune at the larger \(q\); no global discriminant is asserted for \(k\ne0\). Neither depth one in small-\(\delta\) high-sixth cases nor the original energy bound is supplied.
+* [Exact local regression](experiments/asymmetric_depressed_direction_checks.py) passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-actual-rootcolour-theta-and-asymmetric-depth-one) describes the current exact reconstruction and the still-uncontrolled weighted graph.
+
 ## Latest checkpoint: exact direction discriminant and shared virtual centres
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
