@@ -426,3 +426,24 @@ bound. The generic long ordinary defect has not been bounded. Keep parallel
 actual edges and distinguish a cycle with four distinct residue vertices
 from a nonbacktracking square whose projected residue vertex repeats.
 
+## Follow-on: adaptive two-resultant curves and genuine fixed-corner families
+
+For two blocks of equal exact score and five actual anchors, bounded-degree
+curves in their two cross-resultants are an absolute fifth-scale cut as
+long as the second resultant degree is at most two, or the explicit norm
+and projection tests pass. See [the gap eliminant proof](../notes/two-resultant-curves-from-five-anchors.md).
+Use [unpinched positive traces](../notes/positive-crt-traces-and-resultant-difference.md)
+to force a true off-diagonal at the actual fifth threshold rather than only
+near saturation. Its \(p(qr)^2\)-divisibility and known five-anchor divisor
+multiplicity let one remove short adaptive resultant curve lists.
+
+Do **not** aim for a subpower fixed-corner bound without stronger hypotheses:
+[the regular construction](../notes/fixed-corner-regular-crt-square-obstruction.md)
+gives \(\gg n^{2/3-a-b}\) fully actual completions with the same one inner
+and four outer roots, exact prescribed prime valuations, macroscopic
+positions, and relative primitive score gcds. These abundance and dispersion
+tests remain pointwise or selected-family results, far below an \(n^5\)
+counterexample. Next seek a genuine average in \(h/(pq)\) over actual outer
+levels, or an independent restriction on joint \((R,R')\) not equivalent to
+simply stipulating a short adaptive curve list.
+
