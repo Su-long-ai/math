@@ -238,3 +238,12 @@ A new exact five-anchor argument uses the cross-gap **inside the block containin
 * For the generic fully spread five-anchor fibre: test a global common-label or spectral input, not purely local lift uniqueness. The exact cubic/resultant equations provably allow locally open \((u,v)\) projections and the recorded finite witnesses survive the dissipative cuts.
 * In the same-prime BSG branch, use true normalized chord values, not uncompressed generic cube residues. Small normalized-span GAPs are excluded even in arbitrary rank; the balanced thick rank-two bound remains one \(P\) too large in the genuine double-shift witness graph. A same-input overlap bound across row starts or a signed mean is a concrete successor.
 * At fixed \(t\), compare associated block directions only when actual p-corresponding displacements are short; the average \(K^4+n\) does not estimate complete long families. Do not infer that the bound or any own-layer inverse proves even a generic fixed power saving below \(n^6\).
+
+
+## Follow-on: frequency combs and typical Bohr periods
+
+A near-maximal actual fixed-cubic high-value set has nonconcentration in real frequency intervals at about \(M^{-2}\), and cannot live on any single thin comb. The fixed-\(A\) composite-modulus determinant removes typical balanced two-period boxes; a three-period analogue uses a genuine two-dimensional dual index projection and an actual noncoplanar determinant, with a separate vertical-plane occupancy cut. These are proved model exclusions, not a statement that all high-value sets admit those models. The fully diffuse spectral case and adaptive atypical moduli remain open. The output \(\ll n^5 M^\eta\) is not obtained.
+
+* A concrete next step is to relate the near-maximal same-input \(p\)-stride BSG or the Fourier restriction \(TT^*\) defect to these excluded real models. A small modular common-score alias set alone is not independent spectral structure, and periods chosen from the same data might be exceptional.
+* An artificial scaled Sidon spectrum has the same coarse frequency spacing and fourth moment but eighth moment \(\gg n^6\). The needed power cannot follow from coarse interval density or an arbitrary porous-set statement alone. Keep the actual polynomial root congruences.
+* Finite verification covers effective cubic fibre periods, exact deck translations and the artificial Sidon example. Use the formal Lean algebra only for its precise local identities.

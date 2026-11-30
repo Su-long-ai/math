@@ -6,6 +6,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: spectral comb and Bohr-box exclusions
+
+**The unrestricted cubic \(M^\eta n^5\) target is OPEN.** This is a different inverse route: use real large-value spectra, rather than assume a low-degree selector on the CRT off-diagonal.
+
+* [Spectral local and comb estimates](notes/spectral-comb-and-bohr-rectangles.md): the genuine near-maximal high set must disperse through \(n^{3-O(\delta+\sigma)}\) real intervals at scale roughly \(M^{-2}\). The cube-polynomial interpolation spacing and a moment-preserving deletion of dense residue fibres exclude every one-period comb of normalized width about \(n^{-2}\), uniformly in its period. Coarse density/separation without the polynomial input is insufficient, as the explicit separated Sidon-comb spectrum demonstrates.
+* The same note gives **balanced rank-two and rank-three Bohr exits** for typical large integer periods, without primal residue equidistribution. Rank three uses a positive two-coordinate Fejér filter, then a noncoplanar four-point determinant with an auxiliary prime. It requires a bounded-multiplicity dual projection. Fixed-input arithmetic rules out any significant intersection with these models; no proof forces them for a generic high set.
+* **Compressed p-row models:** even if every starting root is allowed a different modular shift and dilation, most large integer periods cannot cover near-maximal compressed p-strides by short windows. The local \(p\)-unit AP gain is preserved in the collinear step. This does not justify assuming that an adaptive BSG container has a typical generator.
+* [Continuation and exact test notes](checkpoints/cubic_5737_and_cycles.md#follow-on-frequency-combs-and-typical-bohr-periods): the next needed mathematical input is extraction of a controlled Bohr model or a signed bound for the genuinely diffuse high spectra.
+
 ## Latest checkpoint: adaptive resultant differences and long hidden-row selectors
 
 **The unrestricted cubic \(M^\eta n^5\) target is OPEN.** These are strict upper bounds for several more genuine arithmetic strata, not a claim that all surviving resultants follow a short list.
