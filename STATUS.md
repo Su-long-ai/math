@@ -10,6 +10,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: score congruences and the prime-square digit obstruction
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** The long primitive extremal reduction is sharpened by two unconditional auxiliary restrictions and a quantified modular obstruction.
+
+* [Positive periodic score filters](notes/positive-score-congruence-extremal.md): the \(6+2\) shift argument also works with a positive finite cyclic measure. Thus one prescribed large modulus class of any nontrivial fixed extra exact score form, including a dispersed subtotal progression, is \(o(T)\) at the affine extremal records if all coefficient-difference quotient moduli are large. No polynomial collection of adaptive classes is removed for free. The separate [absolute fixed-score progression mean](notes/fixed-score-progression-square-mean.md) allows a squarefree-step progression of \(O(n^2)\) terms, independent of its physical diameter.
+* [Uniform moment-defect plane](notes/uniform-moment-defect-plane.md): a line of actual \((h_1,h_2,h_3)\) defects costs \(M^\eta n^5\), uniformly in polynomial-height cubic coefficients; a point costs \(M^\eta n^4\). The coefficient-uniform weighted two-phase sixth moment follows by the explicit prime covering and nonsingular congruence estimate in Wooley's proof, not just its fixed-coefficient statement. An anisotropic determinant cutoff \(\max(|a|M^3,|b|M^2,|c|M)\gtrsim M^6/n\), or a bounded number of actual lattice lines, is enough. It says nothing comparable for the fixed pure cube, whose coefficient height is far smaller.
+* [Exact single-prime obstruction](notes/prime-square-low-digit-modular-obstruction.md): for one inert prime \(p\), genuine cubic lifts with one distinct unit root per residue have modular eight-root energy \(\gg n^6\) modulo \(p^3\), despite every nonzero chord being a unit modulo \(p\). This disproves a per-prime flatness argument; it is not a counterexample to the integer moment. For one actual fixed \(A\) at \(M\asymp n^2\), a derivative test for \(h(x^3-y^3)/u^2\) excludes **this specific** \(O(p)\)-wide low-digit concentration modulo \(p^2\) at all but a power-small fraction of primes \(p\asymp n\), even for moving centers. Other modular concentration mechanisms and the signed kernel average remain open. [Finite construction checks](experiments/prime_square_low_digit_obstruction.py) verify six actual primes.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-discrete-positive-filters-and-cross-prime-low-digit-spread): use actual cross-prime information to estimate the nonaligned weighted square-sieve terms on the now-long, primitive residual. A local occupancy cap or one-prime discrepancy alone cannot supply the required joint mean.
+
 ## Latest checkpoint: a target-scale extremal reduction to long primitive collisions
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** The following is a reduction at the actual fifth-power threshold, not another near-\(n^6\) inverse.
