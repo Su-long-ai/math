@@ -2,6 +2,17 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: cyclic shape spacing and native diagonal-center norms
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [High cyclic rational shape spacing](notes/even-degree-nine-cyclic-high-shape-spacing.md) handles the full shared regular even-\(t\) \(B=\ell=0\) degree-nine sector when the rational shape height exceeds \((M/Q^2)^{3/4}\) with a fixed margin. The exact global \(s\)-pitch and real diameter work across opposite profiles, including the native divisors of the shape (simple Hensel on the actual \(t^2\) chart). [Low cyclic shape spacing](notes/even-degree-nine-cyclic-low-shape-spacing.md) independently admits unrestricted common scale and handles heights below \(M^{15/76}\) at critical \(Q\) with fixed slack. The intermediate cyclic height range remains in these separate cutoffs except on shapes with enough exact single-prime factors in \(D\) (in particular squarefree away from fixed primes).
+* [Uniform cyclic shape menus](notes/even-degree-nine-cyclic-twist-uniform-shape-menu.md) strengthen fixed-score Faltings finiteness to \(O(M^\eta)\) chart shapes at each exact score: the genus-two Jacobian's moving cyclic twist has a fixed split \((1-\tau)\)-kernel, giving rank \(O(1+\omega(L))\), and Uniform Mordell--Lang completes the bound. This does not bound true partners on each native elliptic chart. [Unrestricted chart-good different residues](notes/even-degree-nine-chart-good-residue-cut.md) do give an absolute shared sixth cut at polynomial chart height; same parameter residue modulo \(q^2\) across profiles and arbitrary chart-bad primes still require distinct inputs.
+* [Actual diagonal-center norms](notes/true-rectangle-diagonal-center-norm-and-gcd.md) remove the entire homogeneous center branch, which is not the earlier diagonal resonance. After a true pinned score, the large center gcd sector uses divisor-thin rational center ratios and the genuine \(q\) or \(pq\) ratio pitch. Fixed or short center-norm menus and a positive small nonzero norm window are also paid. No generic small norm or large gcd is inferred. The previous reducible pure-cube column cut now has a fully marked six-root exact fixture.
+* [All nine opposite short gaps and near ordinary means](notes/stationary-near-mean-interlacing-and-coloured-cuts.md) give exact depth-two prunes across all true matching permutations. The secant comparison and a real three-anchor upper remove noninterlacing over a substantially wider true near-horizontal window. The rotated genuine cubic witness shows exact planar interlacing is not automatic from a small native-pitch scalar defect. It is not asserted to survive all original deletions.
+* [Two fixed true square rows and one fixed anchor](notes/anchored-rows-with-many-true-secondary-square-primes.md) now support many genuine nearby secondary square primes on actual distinct shifts, while escaping the stated short derivative directions. The true multiplicity in the original depth-two upper gives a grid average degree near \(n^{1/4}\). This is an actual structural inverse, **not** a second matching in the original scalar hexagons.
+* Focused exact checks passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-cyclic-shape-spacing-and-native-diagonal-center-norms).
+
 ## Latest checkpoint: general reducible columns and true effective-pitch pruning
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

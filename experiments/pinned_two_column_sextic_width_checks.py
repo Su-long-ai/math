@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact two-column sextic and quadratic shear, on genuine integer edges."""
 from fractions import Fraction
-from math import gcd, lcm
+from math import gcd, isqrt, lcm
 
 from sympy import Poly, QQ, symbols
 
@@ -75,3 +75,56 @@ for m in (0, 7):
     assert G.coeff_monomial(x**G.degree(x)) != 0
 
 print("genuine two-column sextic, fixed-start cases, and quadratic shear: PASS")
+
+
+def check_true_reducible_edge():
+    """Fixed-label both-moduli fixture; p>q here, not a critical-band family."""
+    p, q = 607, 11
+    za, zb, ua, va, ub, vb, r = 30841, 17289, 43484, 12024, 47126, 2114, 7184
+    assert all(p % a for a in range(2, isqrt(p)+1))
+    assert all(q % a for a in range(2, isqrt(q)+1))
+    roots = (za, zb, ua, va, ub, vb)
+    assert min(roots) > 0 and len(set(roots)) == 6
+    assert (za % p, zb % p, ua % p) == (491, 293, 387)
+    assert gcd(gcd(za-va, zb-vb), ua-ub) == p
+    assert (3*za**2 % q, 3*ua**2 % q, 3*ub**2 % q) == (5, 3, 1)
+    ha, hb, hz = ua-va, ub-vb, zb-za
+    assert (ha, hb, hz) == (31460, 45012, -13552)
+    assert all(h % q**2 == 0 and h % q**3 != 0 for h in (ha, hb, hz))
+
+    D = zb**3-za**3
+    assert D != 0 and D % q**2 == 0 and D % q**3 != 0
+    assert D == (ua**3-va**3)-(ub**3-vb**3)
+    C, a, b, T = D//q**2, ha//q**2, hb//q**2, ub+vb
+    K = 4*C+q**4*b**3
+    assert K != 0 and q**2*K == 4*(r**3-va**3)
+    assert (r-va) % q**2 == 0
+    virtual_a = (r-va)//q**2
+
+    def column_poly(t):
+        return 4*q**4*t**3+12*q**2*va*t**2+12*va**2*t-K
+
+    assert column_poly(virtual_a) == 0 and column_poly(a) == 3*b*T*T
+    L, R = ua-r, ua**2+ua*r+r**2
+    assert L * R * 4 == 3*b*q**2*T**2
+    assert (3*r*r) % gcd(L,R) == 0
+
+    # Extract supported squarefree part merely for this exact check.
+    e, t = R, 1
+    d = 2
+    while d*d <= e:
+        while e % (d*d) == 0:
+            e //= d*d
+            t *= d
+        d += 1
+    assert e*t*t == R
+    remaining = e
+    while (g := gcd(remaining, 6*b*q*r)) > 1:
+        remaining //= g
+    assert remaining == 1
+    assert (2*ua+r)**2-4*e*t*t == -3*r*r
+
+    print("true p/q-marked reducible column and exact nonzero binary norm: PASS")
+
+
+check_true_reducible_edge()

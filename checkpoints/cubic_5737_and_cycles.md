@@ -2637,3 +2637,106 @@ scale. The s-parallel cyclic and noncollinear high-height
 sectors are not covered. A uniform genus-two twist
 shape bound, even if proved, would count charts per
 score and not by itself bound per-chart points.
+
+
+## Follow-on: cyclic shape spacing and native diagonal-center norms
+
+**State:** Original unrestricted scalar eighth, generic true
+depth-one signed mean and generic weighted depth-two branches
+remain OPEN. Recent curve and score cuts are genuinely proved
+for only their respective marked sectors.
+
+**Cyclic shape proofs.** In the actual \(B=\ell=0\) even-t
+branch, write the unique double shape parameter \(a=m/d\),
+\(D=m^2+4md+6d^2\), \(N=m+d\), \(c=1/A\), and
+\(\mu=m(2d-m)/(4D)\), \(\Lambda=-N^2D/(3m(m+2d)d^2)\).
+True coordinates satisfy \(s=4\Lambda c(u^3-\mu),\ z=u(s+c)\),
+and \(t^2=-(s-ca)^2(s-cb)/(3\Lambda c)\).
+The \(D,N\) factors give one actual progression of pitch
+\(B\gg(DN^2)^{1/3}\); the diameter divided by this pitch
+is \(O(M/H_a^{4/3})\), even near \(a=-1\) and across
+opposite real profiles. Regular \(q\mid D\) is impossible,
+and at \(q\mid N\) the exact rescaled unit cubic in
+\((s+c)/q^{2v_q(N)/3}\) gives the extra \(q^2\) Hensel
+pitch. Thus the high shape sector is fully paid (up to
+source-attached bounded prime mates). Outside shape primes
+one can include the extra \(c\)-support pitch from actual
+degree-nine integrality. In the low sector one fixed
+denominator \(E\) makes the range \(E|u-u'|\) at most
+\(O(M^{2/9}H_a^{38/27})\). The true rational parameter
+\(z/(s+c)\) lifts modulo regular \(q^2\) in that size
+range; this excludes distinct mates with margin, even
+when the true scale is not small. At critical q, the
+proved thresholds leave roughly \(M^{15/76}\) to
+\(M^{3/8}\) in a plain cutoff (use the extra actual c
+pitch when present). Try coupling the archimedean s
+diameter from the actual singular cubic with the
+valuation tradeoff between s and u at the individual shape
+primes; do not silently assume the extra pitch on
+primes that also divide a shape denominator.
+
+**Uniform shape vs true points.** Exact \(LA^3=J(a)\)
+gives the marked shape curve of genus two, not the
+selected native genus-one curve. Over a fixed number
+field the cyclic twist acts trivially on the kernel
+of the isogeny \(1-\tau\), and the good scheme is étale
+away from finitely many base primes and divisors of L.
+This gives rank \(O(1+\omega(L))\); the established Uniform
+Mordell--Lang bound then counts subpower many shapes
+at each L. Across exact scores and on the selected
+native curves, no generic bound follows. At arbitrary
+polynomial chart height, chart-good primes with different
+parameters mod q do attach via a true nonzero source
+resultant. Per such prime ordinary Hensel plus the
+width of each honest integrality profile gives subpower
+partners, even across profiles. The same parameter mod
+\(q^2\) with opposite profiles is the real residual.
+
+**Native depth-one.** Put \(N=3(As^2-Bt^2)\) for
+the real diagonal sums \(A,B\) and diagonal gaps \(s,t\).
+Homogeneous \(N=0\) comes from an exact rational square
+ratio and is globally \(M^\eta n^2\). For fixed
+genuine \(D\ne0\), \(\gcd(A,B)\mid 4D\), with known
+pitch among primitive nonidentical center ratios.
+After each supplied ratio the true nonzero binary
+norm is divisor-thin. Extremely large center gcd and
+small genuine N windows meet the original folded
+benchmark with the stated margins. Generic small
+effective squares/center gcd and moving phase remain
+open; don't mistake the marked positive count for an
+absolute signed estimate.
+
+
+**Two independent native inverse additions.** For any sorted or
+unsorted marked opposite-side pair in a true depth-two hexagon,
+expose two real anchors, its short true window in a known square
+row, and one more real anchor, then use the nonzero binary score.
+The total is \(M^\eta n^3(P+L/Q^2)\), which removes all nine short
+opposite gaps. If true ordinary defect H is additionally in a
+supplied J-menu, use only three actual anchors and the remaining
+signed triple product for \(M^\eta n^2 P Q J(1+L/Q^2)\).
+For crossed sorted extrema the exact secants express H as a
+positive linear combination of the true two opposite gaps.
+On a macroscopic span this pays noninterlacing on a much wider
+real H window, but not all H. The CDW recurrence on planar sums
+does not transfer automatically to the scalar version; a true
+rotated marked witness shows pointwise failure, not a counterexample
+to the target estimate.
+
+The original upper by two true exposed square contacts also
+makes \(\sum_q W_q^2\) large retaining true occupancy m, rather
+than replacing one row factor by n. Dyadic \(R N^2 m^2\ge
+n^{3+\varepsilon-o(1)}\), then nearby-prime overlaps and a second
+convexity over **actual** secondary cells count
+\(\gg R'^2N^3m/n^2\) bridges. Short derivative relations are
+excluded at the original weighted size by exact nonzero divisor
+attachment over each known secondary bridge. This forces fixed
+q, fixed two distinct q^2 cells and one fixed actual root with
+many distinct secondary s labels and actual shifts. Each such
+s gives an honest translation between the fixed q rows and
+each shift is unique to its s. The projection so far uses a
+true ordinary upper and does not transfer all six original
+scalar roots. An independent weighted PSD comparison might
+force **one** extra shortcut in an actual native hexagon under
+a stated near-saturation condition; verify its diagonal/trace
+cost before using it as a theorem.
