@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: actual CRT squares at a fixed nonzero outer defect
+
+**The unrestricted cubic \(M^\eta n^5\) bound remains OPEN.** The shorter trace below attacks the eighth target directly, without requiring the optimal sixth moment.
+
+* [Mixed trace with actual outer roots](notes/anchored-crt-squares-at-fifth-threshold.md): integrate the four- or six-step actual-edge trace against \(|F|^4\) or \(|F|^2\). If \(T_8\ge n^{5+\delta}\), then most small prime pairs force \(\gg T_8(pq)^{-k}n^{-o(1)}\) eight-root equalities with distinct scalar scores, a true \(2k\)-edge CRT walk, and a **nonzero exact cubic subtotal** supplied by the outer actual roots. This works for \(k=2,3\) and \(k(a+b)<\delta\); arbitrary prescribed small coprime moduli have a weaker quantitative version.
+* For \(k=2\) the matched actual square has \((h,D,\ell)\equiv0\bmod pq\) and resultant divisible by \(p^2q^2\). The outer block fixes \(\ell\ne0\), so only divisor-many prime labels are possible for it. This gives an explicit four-point arithmetic target weaker than sharp sixth-moment control. Neither a short ordinary-defect fiber nor a coarse shared-divisor upper meets the needed normalization.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-actual-crt-squares-at-a-fixed-nonzero-outer-defect): use the two distinct across-sign matching patterns on actual square endpoints together with the outer scalar level. Average the residual square count on the actual outer-level distribution; control repeated residue vertices separately if seeking genuine four distinct vertices.
+
 ## Latest checkpoint: primitive gap shapes and genuine different-class CRT hexagons
 
 **The unrestricted \(M^\eta n^5\) cubic target remains OPEN.** The new exact families clarify what cannot follow from just the local matchings, and the arithmetic upper now cuts a small-shape stratum directly.

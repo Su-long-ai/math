@@ -410,3 +410,19 @@ At \(M\asymp n^2\), choosing one unit lift per residue to annul the middle digit
 * A true \(p\)-matching preserves the projective gap direction of the known triple, while the \(q\)-matching changes it by the actual order-three rotation. Away from primes where the triple has only one residue, the remaining primitive gap direction lies in a lattice of determinant \(pq\). A shape-height cutoff \(K\lesssim\sqrt{pq}\) meets the sharp sixth scale by uniform Thue and the primitive count. Large shapes remain.
 * The explicit positive secant family \(86 st\,U+(201s+674t)(sA+tW)\) gives true all-distinct hexagons at growing prescribed primes dividing \(t\) and \(s\), respectively. Its ordered Vandermondes are congruent modulo the two primes but have different rational cube classes (unit noncube certificate mod \(7\)), bounded common gcd, and large ordinary and square defects. After stripping the two forced factors, all nine cross-chord score polynomials are pairwise coprime. This precludes a pointwise exact-class argument, not a weighted average.
 * Continue the genuine large-shape arithmetic. Candidate next input: a weighted estimate on two rotated primitive gap directions in the actual exact-level Thue family, jointly using both residue turns; the larger-sieve estimate based only on nonzero determinant divisors merely charges the \(n^4\) parent pool. No claim of complete proof.
+
+## Follow-on: actual CRT squares at a fixed nonzero outer defect
+
+See [the mixed trace note](../notes/anchored-crt-squares-at-fifth-threshold.md).
+If the eighth moment exceeds the fifth-power threshold by a fixed power,
+do not replace it by the sharper sixth problem. Multiply the true four-edge
+trace by the four unused actual phases. This extracts, for typical small
+moduli, exact eight-root relations with all scalar scores distinct and
+nonzero square subtotal \(\ell\) fixed by the four actual outer roots. In
+the pure cubic model the resultants scale by \((pq)^2\), and the three
+defects by \(pq\). An upper on the weighted square completions at actual
+outer levels, on the order of \(M^\eta n^5\), would finish the unrestricted
+bound. The generic long ordinary defect has not been bounded. Keep parallel
+actual edges and distinguish a cycle with four distinct residue vertices
+from a nonbacktracking square whose projected residue vertex repeats.
+
