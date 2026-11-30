@@ -528,4 +528,37 @@ theorem combined_whole_mark_quadratic_factors {R : Type*} [CommRing R]
     _ = (h ^ 3 + h * t ^ 2 - d) ^ 2 - 4 * t ^ 2 * h ^ 4 := by ring
     _ = _ := by rw [ht]; ring
 
+/-- The linear split-field mark and the normalized whole-defect mark
+differ by a genuine square after clearing the factor three. -/
+theorem split_field_mark_square_difference {R : Type*} [CommRing R]
+    (h d k t : R) (ht : t ^ 2 = -3 * k) :
+    3 * ((h ^ 3 + 4 * k * h - 4 * d) - 4 * (h * (h + t) ^ 2 - d)) =
+      -h * (3 * h + 4 * t) ^ 2 := by
+  calc
+    _ = -h * (3 * h + 4 * t) ^ 2 + 4 * h * (t ^ 2 + 3 * k) := by ring
+    _ = _ := by rw [ht]; ring
+
+/-- The cubic has a double root at its critical score. This is also
+valid over the prime-residue splitting field. -/
+theorem virtual_critical_score_factor {R : Type*} [CommRing R]
+    (z a : R) :
+    z ^ 3 - 3 * a ^ 2 * z + 2 * a ^ 3 = (z - a) ^ 2 * (z + 2 * a) := by
+  ring
+
+/-- The split-field mark on a virtual chord agrees in squareclass
+with the linear shift of the product of its two virtual endpoint
+scores determined by the cubic critical value. The denominator-free
+identity does not assume that the two endpoints are integral. -/
+theorem split_field_mark_critical_score_product {R : Type*} [CommRing R]
+    (z w a : R) :
+    let f := fun x => x ^ 3 - 3 * a ^ 2 * x
+    let h := z + w
+    let d := f z + f w
+    let j := f z * f w
+    let c := f a
+    (-3 * h * (h * (h + 3 * a) ^ 2 - d)) * ((z - a) * (w - a)) ^ 2 =
+      -9 * h ^ 2 * (j - c * d + c ^ 2) := by
+  dsimp
+  ring
+
 end GoldbachResearch

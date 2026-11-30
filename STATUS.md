@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: absolute class pencils and alternating true contacts
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Polarized class pencils](notes/polarized-absolute-class-pencils.md): atop one exact nonzero \(d\), a fixed family \(-3h[h(h+t)^2-c_jd]\), \(t^2=-3k\), has a divisor-size \(h\)-fibre for **every** nontrivial combination of its absolute classes in \(\mathbb Q(t)\). A finite menu includes the previous combined class in the same fully sparse family. One genuine sign-pattern selection and a common change of basis make arbitrarily many **fixed** independent directions unit squares at both true crossed primes, at constant losses; this also limits arguments based solely on simultaneous local splitting. The natural pair \(NW,U_+\) is not blindly independent: its product class is identically trivial at a specific nonzero singular level.
+* The two natural polarized classes and the old \(N\) are rational or quadratic-field **linear shifts of the same virtual score product** \(J_d(h)\), up to squares. Consequently the earlier real \(D,L\) private moduli transport all the natural class ratios, with \(W,NW\) ratios square in the base field even at an inert prime. This is a true cross-colour congruence, not an exact integer lift or a full coupled mean.
+* [Anti-axis hexagons and exact path compression](notes/anti-axis-six-root-hexagons-and-theta-compression.md): the wrong-end repeat produces a true six-root \(p\) versus score-\(q\) hexagon. Its unrestricted weighted upper is short at small excess; a large true common other-axis divisor suffices, but there are genuine distinct pairs with that gcd equal to one. Each alternate matching in a long own-\(p\) cycle can nonetheless be fully rainbow on both axes by one-sided trace counting. The first and last *two true hidden score pairs* can recover both terminals divisorially, without any labels or \(d\); this does not yet enumerate the joint hidden paths at the fifth-power scale.
+* [Exact Python identities](experiments/polarized_class_pencil_checks.py) and [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) passed (2774 jobs). [Durable next step](checkpoints/cubic_5737_and_cycles.md#follow-on-absolute-class-pencils-and-alternating-true-contacts).
+
 ## Latest checkpoint: combined quadratic classes and actual double-terminal paths
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
