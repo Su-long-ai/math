@@ -129,3 +129,37 @@ If the additional signed label \(s=h_1+h_2\) is fixed, the identity
  2\ell-sK=(h_1-h_2)(C_1-C_2)
 \]
 gives a uniform divisor-sized representation count when the left side is nonzero. If it is zero and \(C_1=C_2\), fix the first pair from its definite norm row; the known \(s\) fixes \(h_2\), completing the second pair up to bounded multiplicity. If \(h_1=h_2=h=s/2\), the two actual endpoint sums \(u_i=X_i+Y_i\) satisfy \(3(u_1^2+u_2^2)=4(K-2k)-2h^2\), a sum-of-two-squares row, including the zero or empty row. Thus \(r_2(K,\ell,s)\ll_\eta M^\eta\) with no exception. No step places the unknown extra label \(s\) in a bounded list for the signed angular transform.
+
+## Every supplied exact signed tag has the fourth-scale bound
+
+The same \(M^\eta n^4\) upper holds for each **nonzero** exact
+tag \(t=\Delta V-h_s\Delta C\) of the synchronized actual transform,
+not just for its zero coefficient. Work on the injective tail
+with nonzero positive actual cofactors.
+
+If the fourth chord score is nonzero, choose the actual third chord
+\(s\) and the first reflected chord \(e_1\), at most \(n^4\) choices.
+The remaining reflected chord has exact row
+\(L_s(e_2)=L_s(e_1)-t\). A nonzero row is divisor-sized, and the
+exact remaining nonzero fourth score is a binary divisor problem.
+If that row is zero, the first reflected chord instead has prescribed
+nonzero row \(t\), and the zero row has at most \(O(M^\eta n)\)
+lifts. This case is cheaper after fixing \(s\).
+
+If the fourth score vanishes, the exact score equation makes
+\[
+              t=-h_s(C_s+C_1-C_2).
+\]
+Thus \(h_s\ne0\) divides the fixed \(t\) and has only \(M^\eta\)
+possible signed values. After choosing the third actual chord in
+\(n\) ways per length and \(e_1\) in \(n^2\) ways, both
+\(C_2=C_1+C_s+t/h_s\) and \(V_2=V_1+V_s\) are fixed.
+They recover the second reflected chord up to bounded multiplicity.
+The zero fourth score supplies only \(n\) choices on the injective
+tail. This gives the same \(M^\eta n^4\) total. Together with the
+genuine triangle at \(t=0\), all individual exact tags satisfy it.
+
+In particular any marked union of at most \(n\) exact such tags
+has absolute fifth-scale budget. This does not put the nonzero
+prime-selected tags into such a list; the naive number of possible
+integer tags at a dominant prime is still much larger.
