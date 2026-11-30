@@ -365,4 +365,34 @@ theorem horizontal_label_completed_square_norm {R : Type*} [CommRing R]
           (4 * r ^ 3 - 1) * (3 * Z ^ 2) := by ring
     _ = _ := by rw [h]; ring
 
+/-- For a score predicted by a cubic in its whole ordinary defect, the
+second actual bottom-score cofactor is a quadratic in its true gap.
+Writing it without division keeps the identity valid in any commutative ring. -/
+theorem composed_cubic_bottom_score {R : Type*} [CommRing R]
+    (a b c k u v : R) :
+    4 * ((a * (u + v) ^ 3 + b * (u + v) ^ 2 + c * (u + v)) -
+        (a * u ^ 3 + b * u ^ 2 + c * u)) -
+        v * (v ^ 2 + 4 * k) =
+      v * ((4 * a - 1) * v ^ 2 + (12 * a * u + 4 * b) * v +
+        12 * a * u ^ 2 + 8 * b * u + 4 * (c - k)) := by
+  ring
+
+/-- The discriminant of the true composed bottom-centre conic is
+quadratic in the separately exposed signed top gap. -/
+theorem composed_cubic_bottom_discriminant {R : Type*} [CommRing R]
+    (a b c k u : R) :
+    (12 * a * u + 4 * b) ^ 2 -
+        4 * (4 * a - 1) * (12 * a * u ^ 2 + 8 * b * u + 4 * (c - k)) =
+      48 * a * (1 - a) * u ^ 2 + 32 * b * (1 - a) * u +
+        16 * (b ^ 2 - (4 * a - 1) * (c - k)) := by
+  ring
+
+/-- Completion of the square in the bottom centre, without assuming
+that the moving quadratic discriminant is nonzero. -/
+theorem composed_cubic_bottom_norm {R : Type*} [CommRing R]
+    (a b c v w : R) :
+    (2 * a * v + b) ^ 2 - 12 * a * w ^ 2 - (b ^ 2 - 4 * a * c) =
+      4 * a * (a * v ^ 2 + b * v + c - 3 * w ^ 2) := by
+  ring
+
 end GoldbachResearch

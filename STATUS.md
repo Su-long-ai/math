@@ -2,6 +2,13 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: genuine bad-denominator composed forecasts
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Linear-score composed forecasts](notes/linear-score-composed-defect-predictors.md): at exact resonant \(L(v_1,H_2)=0\), keep **both** \(U_2=F(u_2)\) and \(d=F(H_2)\), not just the first. This closes the polynomial \(F(0)=0,\ \deg F\le3\) sector at \(M^\eta Jn^4\) without either unit-denominator restriction: the true second bottom cofactor is a moving binary norm; the identically zero norm gives repeated or opposite-sign roots; the apparent exceptional leading coefficient \(1/4\) is actually \(q\)-integral by the two true evaluations. Nonconstant denominators in rational \(F\) and nonzero constants in polynomial \(F\) pin the resonant top length directly. A higher-degree bad denominator also closes when the two-root \(q\)-adic lift cutoff times \(s\) reaches root height.
+* [Exact arithmetic reproduction](experiments/linear_score_composed_predictors_checks.py) exhibits a genuine irreducible-resonance case where the previous lowest-form rule fails modulo \(q=11\). [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) checks the new polynomial identities; \(\texttt{lake build}\) passed (2774 jobs). [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-low-degree-and-high-depth-bad-denominator-resonance) keeps this forecast cut separate from the still-uncontrolled generic paired mean.
+
 ## Latest checkpoint: fully locked implicit forecasts and depressed whole classes
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

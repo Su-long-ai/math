@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+**Latest proof update:** [linear-score composed forecasts](notes/linear-score-composed-defect-predictors.md) now close the full cubic-polynomial bad-denominator case at the true fully locked scale and give a two-root high-depth cutoff in greater degree. See [STATUS](STATUS.md#latest-checkpoint-genuine-bad-denominator-composed-forecasts).
+
 **Latest proof update:** the [fully locked implicit cut](notes/fully-locked-implicit-defect-predictors.md) also handles the rational-root completion sector without forecasts, the two-axis coprime composed case, and supplied numeric mark ratios. The [depressed class-field reduction](notes/depressed-whole-defect-class-torsion.md) identifies the exact weighted torsion input beyond pure cubes. See [current STATUS](STATUS.md#latest-checkpoint-fully-locked-implicit-forecasts-and-depressed-whole-classes).
 
 **Previous proof update:** [global rational and implicit forecasts](notes/global-horizontal-rational-predictors.md) are now cut at absolute fifth-power scale even across four different crossed primes; start from [current STATUS](STATUS.md#latest-checkpoint-cross-colour-rational-and-implicit-defect-predictions) and the [latest successor](checkpoints/cubic_5737_and_cycles.md#follow-on-cross-colour-rational-and-implicit-defect-predictions).
