@@ -230,4 +230,16 @@ theorem mixed_crt_square_power_defects_dvd (p q x y x' y' a b : ℤ)
       conv_lhs => arg 2; arg 2; rw [hu]
     _ = (p * q) * (a * v + b * u) := by ring
 
+/-- The quadratic for lifting a projected pair of actual points
+on a fixed-level affine cubic line has nonzero leading coefficient
+when the remaining cubic slope sum is nonzero. -/
+theorem affine_cubic_line_lift_quadratic {R : Type*} [CommRing R]
+    (r s x y : R) :
+    let K := r ^ 2 * x + s ^ 2 * y
+    s ^ 4 * (r * x ^ 2 + s * y ^ 2) =
+       s * r * (r ^ 3 + s ^ 3) * x ^ 2 -
+           2 * s * K * r ^ 2 * x + s * K ^ 2 := by
+  dsimp
+  ring
+
 end GoldbachResearch

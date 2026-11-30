@@ -972,3 +972,53 @@ derive a generic scalar row-pair norm gain for the closed
 case. A direct congruence count at one level, a copy of
 Lai--Wu's horizontal lift, and a small fixed-level
 parametrized exceptional family are not the missing upper.
+
+
+## Follow-on: line-free actual CRT paths
+
+**Main theorem OPEN.** For pure cubes, the
+[rational-affine-line count](../notes/rational-affine-cubic-line-square-mean.md)
+has absolute fourth-scale **square mean**. At nonzero
+score, for two actual blocks on a single rational line,
+choose two signed coordinate slopes with the same sign.
+The observed projected point pair constrains the integer
+projection step to a divisor of its coordinate gcd.
+Then the nonzero sum of the two other signed slope cubes
+fixes them up to divisors, and the linear and quadratic
+stationary coefficient equations leave at most two lifts.
+The earlier uniform cap on rational lines per exact
+nonzero level now converts this to
+\(\sum_d L(d)^2\ll M^\eta n^4\), not merely
+\(L(d)\ll M^\eta n\). The asymptotic proof is separate
+from its finite regression and additional Lean identity.
+
+This rules out the entire line stratum in each block
+of the balanced pure-cube forced path, including the
+independent/coherent smaller \(m\) versions in their
+stated margins and the two-actual-path exact-level
+conclusion. In particular the
+[real fixed-label open-path witness](../notes/open-coherent-crt-fixed-label-obstruction.md)
+defeats a uniform fixed-label upper on *all* paths but
+not on the current forced **line-free** part. It has
+only a fixed outer block at one exact score, despite
+true distinct \(m\)-columns and unit/valuation checks.
+
+The [closed polynomial root chart](../notes/closed-crt-polynomial-root-chart-paucity.md)
+proves a true nonzero scalar fixed-level cut under a
+bounded-degree polynomial chart on all four actual
+CRT cells. The [open-ended artificial matrix obstruction](../notes/closed-crt-matrix-sidon-obstruction.md)
+rules out replacing this by arbitrary residue-compatible
+score matrices even when their nonzero binary differences
+are perfectly Sidon. There is also a genuine real-root
+variant with large modular energy on \(p^2q^2\); its high
+integer digits are not controlled.
+
+**Next:** attack the coherent third-axis exact open case
+after pruning all affine lines, or show a real multivariate
+chart/mean saving on the remaining diverse closed-square
+banks. A curve can have varying ordinary defect even at
+one nonzero level, and modular/tangent labels do not give
+integer count bounds by themselves. The square-mean line
+proof uses the uniform count per scalar level for pure
+cubes; its two-point lift alone needs a separate
+fixed-level line cap for general shifted cubics.

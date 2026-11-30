@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: the affine-line stratum is negligible in the forced paths
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [True rational affine-line square mean](notes/rational-affine-cubic-line-square-mean.md): for pure cubes at nonzero score, the entire actual four-distinct affine-line stratum satisfies \(\sum_d L(d)^2\ll M^\eta n^4\), not merely the pointwise \(M^\eta n\) bound. Two actual points on a line are projected to two same-sign slopes, and integer step divisors plus a nondegenerate quadratic list the full lifts. With Cauchy this removes both line-supported blocks from the forced path, the balanced independent/coherent stride inverses, and the two-path exact-level lower. The new local cleared quadratic compiles in [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) (full 1790-job build, no sorryAx in the declaration).
+* [True coherent open fixed-label obstruction](notes/open-coherent-crt-fixed-label-obstruction.md): a single fully public fixed outer block can admit \(\gg n/q\) actual disjoint inner paths with the same \(d,p,q,m\), even on distinct \(m\)-columns with exact primitive one-edge \(q\)-valuation and \(R\ne R'\). This defeats a naive uniform \(n/(p m^2)\) pointwise estimate. The inner paths are on precisely the now-removable affine-line stratum; there is no averaged or full energy counterexample.
+* [Closed polynomial root charts](notes/closed-crt-polynomial-root-chart-paucity.md): for an exact polynomial chart in the two actual CRT root coordinates, at fixed nonzero score the true mixed increments divide that score after denominator clearing, and cubic composition rules out a nonzero constant remaining mixed difference. This gives a scalar fourth square mean strong enough on actual same-chart closed squares. A [light Sidon-matrix obstruction](notes/closed-crt-matrix-sidon-obstruction.md) shows cell geometry and perfect score-difference lifting alone cannot replace actual cubic arithmetic; a separate real-root variant is a modular obstruction, not an integer-energy example.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-line-free-actual-crt-paths). The remaining pure-cube branch can be taken line-free even with coherent third modulus and full public predicate. Aim at a bound for actual nonlinear open/closed path energies; do not reuse the discarded affine examples as a global obstruction.
+
 ## Latest checkpoint: independent and coherent outer strides
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
