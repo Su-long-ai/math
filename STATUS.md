@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: absolute ramified elliptic record cut and the natural contact label
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Ramified one-place elliptic record cut](notes/ramified-one-place-elliptic-global-cut.md): at a fixed smooth cubic score the genuine single boundary contact is locally constant, by the fixed pushed divisor class on the smooth cubic surface and finite multiplication fibres on its elliptic boundary. Nonimmersion at a finite point makes the pulled log contraction vanish there; nonimmersion at the sole pole forces both transverse variations to vanish to the requisite orders and gives a zero there. In either case the holomorphic elliptic one-form is identically zero, and the **whole** evaluation family has dimension at most one at a fixed score. Across all scores it lies in a bounded-degree surface of actual signed triples, giving \(O(M^\eta n^3)\) at six roots and \(O(M^\eta n^5)\) at eight roots, without a shared target curve, a fixed \(j\), or \(q^2\). The argument works for arbitrary fixed integral cubics after depression.
+* In particular the **entire** true degree-nine small-centroid pole pattern \((s,z,t)=(3,7,9)\) is now harmless, even the noncyclic part, since \((z/t,s/t,1/t)\) vanish with orders \((2,6,9)\). The immersed \((6,8,9)\) infinity chart and immersive nodal branches are not cut by ramification. For an immersive pole a natural single contact label \(\lambda=u_0/v_0^m\) controls the contraction at the pole. Any supplied bounded-degree algebraic relation \(F(L,\lambda)=0\) gives the same global record cut without supplying individual curves; in the degree-nine \((6,8,9)\) flex chart \(\lambda=64/(27A_t)\) for the true \(t^2\)-coefficient. No such relation is inferred in the unrestricted branch.
+* The [local exact regression](experiments/ramified_log_contraction_checks.py) passed, including a deformation that leaves the ramified stratum and therefore cannot be charged by this proof. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-ramified-elliptic-record-cut-and-contact-label). The generic nonzero ordinary-defect mean and immersive independent configurations remain open.
+
 ## Latest checkpoint: degree-nine pole patterns and nonsplit true length cycles
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

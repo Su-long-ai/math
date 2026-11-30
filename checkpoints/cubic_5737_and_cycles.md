@@ -2358,3 +2358,73 @@ do not supply a generic short ordinary-defect set
 or an averaged signed bound. No upstream modification
 or claiming action was taken. Keep the open weighted
 and signed main paths separate from these comparisons.
+
+
+## Follow-on: ramified elliptic record cut and contact label
+
+**State:** Main scalar \(M^\eta n^5\) eighth and genuinely
+nonresonant ordinary-defect summation remain OPEN.
+The whole degree-nine \((3,7,9)\) one-place pure elliptic
+chart is now paid by an unconditional first-triple
+geometric theorem, without imposing equal ordinary sums
+or contact to another point.
+
+On a fixed smooth signed-score cubic surface the unique
+boundary contact point \(R\) cannot vary locally:
+the pushed effective divisor cycle class is fixed
+(\(\operatorname{Pic}^0(S)=0\)), and its restriction
+to \(D_\infty\) is \(m[R]\), with finite multiplication
+fibres on the boundary elliptic curve. Work on the
+actual families of genus-one Weierstrass-domain maps,
+allowing \(j\) to vary. Pull back the log-volume form and
+contract a parameter and a vertical tangent. It is
+a holomorphic one-form on the source by the one-possible
+simple-pole argument. If any affine source derivative
+vanishes, the contraction is zero there. If the unique
+pole is nonimmersive, restrict to that actual constructible
+stratum, use fixed local coordinates \(x,y\) near \(R\),
+and write \(x=\tau^m U,y=\tau^2 V\). The contraction
+\((\partial x/x)\wedge \partial y\) vanishes at order one
+there too. A nonzero elliptic one-form has no zeros, so
+every contraction is zero and the exact evaluation map
+has rank at most one per fixed smooth score. With varying
+score and the finitely many singular-score surfaces
+one obtains a uniform bounded-degree proper locus of
+actual signed source triples of size \(O(n^2)\).
+One root and a nonzero binary completion finish the
+six-root count \(M^\eta n^3\); three roots and binary
+completion give the corresponding eighth-scale \(n^5\)
+cut. All true band labels are ultimately divisors of
+actual gaps. This applies to any fixed cubic after
+normalization. A transverse node with two immersed
+normalization branches is not charged by the
+ramification theorem.
+
+At an immersed boundary contact \(x=u_0\tau^m+\cdots\),
+\(y=v_0\tau+\cdots\), the value of the holomorphic
+contraction at \(O\) is, up to a fixed target unit,
+\(v_0\,d\log(u_0/v_0^m)\) in the source coordinate.
+This true \(\lambda=u_0/v_0^m\) is independent of the
+source parameter. Thus a bounded-degree supplied
+equation \(F(L,\lambda)=0\) also makes the full geometric
+source union proper and yields the same eighth and
+sixth scales, with exceptional finite vertical score
+slices already paid. In the degree-nine immersive
+\((6,8,9)\) flex chart \(x=1/t,y=z/t,\ w=s/t\), true
+boundary relation gives \(w\sim-(4/3)y^3\) and the
+section starts at \(w^3+A_t x\); hence \(\lambda=64/(27A_t)\).
+A fixed algebraic score relation therefore suffices
+for this chart, but no such relation follows from the
+scalar collision.
+
+**Runnable successors.** Do not spend a new round on
+the noncyclic small-centroid degree-nine coefficient
+system: \((3,7,9)\) is fully cut geometrically, not by
+a partially computed elimination. On the actual
+immersed \((6,8,9)\) branch try the true contact ratio
+\(\lambda\), or the genuine even-\(t\) rational
+\((3,4)\) quotient, only where it helps the independent
+depth-two structural counting. Continue the true
+nonresonant depth-one signed mean and weighted
+ordinary-turn branch; no generic ramified or common
+curve incidence is forced by a collision.
