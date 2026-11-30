@@ -447,3 +447,15 @@ counterexample. Next seek a genuine average in \(h/(pq)\) over actual outer
 levels, or an independent restriction on joint \((R,R')\) not equivalent to
 simply stipulating a short adaptive curve list.
 
+## Follow-on: large-pitch actual-edge-colored fixed-defect squares
+
+The [actual-edge color proof](../notes/edge-colored-crt-squares-beyond-small-moduli.md)
+extends extraction to \(2a+b<1+\delta\) for \(a\ge b\), permitting comparable
+moduli with \(pq>M^{1/3}\) at critical density. It counts outer repeats
+after fixing the entire marked inner square to keep the division by
+\((pq)^2\). It applies to an extremal input to allow the light-cell trim.
+Do not assert the earlier subpower fixed-corner counterexample at these
+higher pitches, and do not infer a generic upper beyond its range.
+Next try the residue-constrained shifted three-root cubic surface at the
+higher pitch, and/or a joint average preserving exact external levels.
+

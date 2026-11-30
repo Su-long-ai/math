@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: actual-edge coloring pushes the fixed-defect square beyond cube-root pitch
+
+**The unrestricted \(M^\eta n^5\) cubic bound remains OPEN.** The new moment inverse reaches a genuinely larger range of CRT pitches at the original fifth-power threshold.
+
+* [Actual-edge colors and aligned repeat costs](notes/edge-colored-crt-squares-beyond-small-moduli.md): on a maximizing input, color the actual inner edges, not vertices. The four-distinct-edge trace is bounded below by a positive Schatten term minus \(\sum_v \deg(v)^2\), even with parallel actual edges. For large-pitch typical primes, count forbidden outer repeats by fixing the **actual marked square** first, so their budget carries the same factor \((pq)^{-2}\) as the extracted mass. For \(a\ge b\), \(a+b<1\), \(2a+b<1+\delta\), this gives \(\gg T/(pq)^2\) eight-distinct exact tuples with nonzero common level when \(T\ge n^{5+\delta}\). The [finite tests](experiments/actual_edge_color_trace_checks.py) exercise both the chronological expansion and the variance on realized multigraphs.
+* Comparable \(p,q\) can now give \(pq\) **above \(M^{1/3}\)** at critical density. This exceeds the explicit lower-completion range for the previous regular fixed-corner family; it does not imply a smaller generic fibre at those moduli. Repeated residue vertices have not been excluded.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-large-pitch-actual-edge-colored-fixed-defect-squares): switch the arithmetic test to the true fixed-corner cubic surface with pitch \(pq>M^{1/3}\) or estimate its weighted mean on external levels. Retain the actual square and aligned repeat budgets; a generic \(O(n^5)\) subtraction is no longer adequate at the new scales.
+
 ## Latest checkpoint: adaptive resultant curves and a regular fixed-corner obstruction
 
 **The unrestricted \(M^\eta n^5\) cubic target remains OPEN.** The newest exact upper handles adaptive curves of two actual resultants after five anchors, not generic unequal resultants.
