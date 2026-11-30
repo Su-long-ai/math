@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+**Latest proof update:** [the exact-level versus congruence analysis](notes/marked-classes-exact-versus-congruence.md) gives a proved curve-cover restriction on the actual marked hierarchy and two explicitly different model barriers. The generic exact integer carry is still missing. See [STATUS](STATUS.md#latest-checkpoint-genuine-curves-and-the-missing-integer-carry).
+
 **Latest proof update:** [linear-score composed forecasts](notes/linear-score-composed-defect-predictors.md) now close the full cubic-polynomial bad-denominator case at the true fully locked scale and give a two-root high-depth cutoff in greater degree. See [STATUS](STATUS.md#latest-checkpoint-genuine-bad-denominator-composed-forecasts).
 
 **Latest proof update:** the [fully locked implicit cut](notes/fully-locked-implicit-defect-predictors.md) also handles the rational-root completion sector without forecasts, the two-axis coprime composed case, and supplied numeric mark ratios. The [depressed class-field reduction](notes/depressed-whole-defect-class-torsion.md) identifies the exact weighted torsion input beyond pure cubes. See [current STATUS](STATUS.md#latest-checkpoint-fully-locked-implicit-forecasts-and-depressed-whole-classes).

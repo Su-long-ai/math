@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: genuine curves and the missing integer carry
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Actual colour hierarchy vs. low-degree covers](notes/marked-classes-exact-versus-congruence.md#3-a-geometric-consequence-for-the-genuine-many-colour-extraction): in the genuine exact \(r\)-colour, \(m\)-block hierarchy, any subset lying on two degree-\(D\) relations in \((x,u)\) and \((x,v)\) has size \(O(rD^2+mD^3)\). The equations may be fitted after the fact and have arbitrary coefficient height; a bounded-minor integral relation plus both actual prime axes and root-cell injection gives the result. This also bounds every such spatial curve, but does not deduce a curve cover from high energy.
+* [Two distinct model barriers](notes/marked-classes-exact-versus-congruence.md): a known affine line supplies one **exact** \(d\), many independent colours and four retained blocks per colour with a band \(p\) (zero own row), or two with a fixed \(p=433\) and nonzero own rows. A different model realizes power-many blocks per colour from actual integer roots, unit own rows and nonzero independent prescribed \(N_d(H)\) classes, even with both second prime-adic digits and an \(o(M^3)\) real error. But it realizes \(F\equiv d\bmod p(qs)^2\), **not** \(F=d\). Its true integer carries provably range over power-many values in the natural lift pool, so exactness is not forced by those partial observations.
+* [Exact Python checks](experiments/marked_class_carry_checks.py) reproduce the affine contacts, the fixed own-prime variant and a genuine two-digit **unequal** carry. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-many-colour-curves-and-the-missing-integer-carry) records the exact quotient that any new estimate must retain.
+
 ## Latest checkpoint: genuine bad-denominator composed forecasts
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
