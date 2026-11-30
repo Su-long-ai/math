@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: fully locked implicit forecasts and depressed whole classes
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Fully locked implicit forecasts](notes/fully-locked-implicit-defect-predictors.md) at \(M^\eta Jn^4\): the **entire** rational-root completion sector costs \(M^\eta n^4\) even without a forecast, using the true common crossed score modulo \(s\), the actual \(q\)-row, then the auxiliary integer-root divisor count. For noncomposed \(L(v_1,H_2)=0\), positive-dimensional quotient resonance is excluded by Galois transitivity on complete monic cubic fibres. A composed \(L=\Psi(d,H_2)\) also closes when its lowest homogeneous part is nonzero modulo the actual \(q\), by the true integer top cofactor and intersected \(qs\) cells.
+* [True numeric mark ratios](notes/fully-locked-implicit-defect-predictors.md#4-numeric-whole-defect-multipliers-at-the-finer-normalization) \(N_2=cN_1\) for a supplied short list of \(c\)'s achieve the same finer bound for every normalized depressed cubic. Quartic resonance fixes \(U_2\) by comparing its two high coefficients; there is no inferred short list for arbitrary equal squareclasses.
+* [General depressed exact class bound](notes/depressed-whole-defect-class-torsion.md): at fixed \(d,e\), the number of \(H\)'s is \(O_\eta(M^\eta h_d)\) with \(h_d=1\) on reducible \(X^3+4kX-4d\), and the cubic field class-group 2-torsion order otherwise. The proof isolates ideal parity and uses bounded-degree ideals and small units, not a pointwise subpower torsion assumption. The paired transfer is explicitly a **weighted** joint-energy problem (or closes on levels with \(h_d\le n^\lambda,\ \lambda<\delta-2a\)); the pure-cube lemma remains stronger unconditionally.
+* [Precise durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-finer-implicit-forecasts-and-the-general-cubic-class-field-input). These results do not estimate the generic many-class integer complement.
+
 ## Latest checkpoint: cross-colour rational and implicit defect predictions
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

@@ -1,6 +1,8 @@
 # HANDOFF — Goldbach cubic-collision residual
 
-**Latest proof update:** [global rational and implicit forecasts](notes/global-horizontal-rational-predictors.md) are now cut at absolute fifth-power scale even across four different crossed primes; start from [current STATUS](STATUS.md#latest-checkpoint-cross-colour-rational-and-implicit-defect-predictions) and the [latest successor](checkpoints/cubic_5737_and_cycles.md#follow-on-cross-colour-rational-and-implicit-defect-predictions).
+**Latest proof update:** the [fully locked implicit cut](notes/fully-locked-implicit-defect-predictors.md) also handles the rational-root completion sector without forecasts, the two-axis coprime composed case, and supplied numeric mark ratios. The [depressed class-field reduction](notes/depressed-whole-defect-class-torsion.md) identifies the exact weighted torsion input beyond pure cubes. See [current STATUS](STATUS.md#latest-checkpoint-fully-locked-implicit-forecasts-and-depressed-whole-classes).
+
+**Previous proof update:** [global rational and implicit forecasts](notes/global-horizontal-rational-predictors.md) are now cut at absolute fifth-power scale even across four different crossed primes; start from [current STATUS](STATUS.md#latest-checkpoint-cross-colour-rational-and-implicit-defect-predictions) and the [latest successor](checkpoints/cubic_5737_and_cycles.md#follow-on-cross-colour-rational-and-implicit-defect-predictions).
 
 **Previous proof update:** the [fully locked ordinary-defect cut](notes/fully-locked-horizontal-polynomial-predictors.md) removes equal \(H\) and supplied bounded-degree horizontal predictions at the true labelled threshold. It also forces genuine squareclass diversity **inside** each rich colour. See [current STATUS](STATUS.md#latest-checkpoint-fully-locked-polynomial-ordinary-defect-cut) and the [latest successor](checkpoints/cubic_5737_and_cycles.md#follow-on-fully-locked-horizontal-polynomial-predictors).
 

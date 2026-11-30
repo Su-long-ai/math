@@ -77,6 +77,24 @@ def actual_reflected_rectangle():
     assert sp.Poly(equation,H).nth(4) == -1
     assert sp.Poly(equation,V).nth(4) == -3*c
 
+    # Composed forecast: degree-m form in the true integer cofactor at q.
+    DD,u,Q,J=sp.symbols("DD u Q J")
+    psi=DD**3+2*DD*u+3*u**2+13*u**4
+    m=min(i+j for (i,j),a in sp.Poly(psi,DD,u).terms() if a)
+    assert m == 2
+    expanded=sp.Poly(sp.expand(psi.subs(DD,u*Q)),u)
+    assert expanded.nth(m) == 2*Q+3
+    assert sp.Poly(2*Q+3,Q,modulus=q).eval(4) % q == 0
+    assert sp.Poly(expanded.as_expr().subs(Q,(u**2+3*J**2)/4),u).nth(m) == 3*J**2/2+3
+
+    # Numeric multiplier resonance coefficient audit, including k != 0.
+    H,A,C,U,k,c,u=sp.symbols("H A C U k c u")
+    G=H**3+3*A*H**2+(3*A**2+k)*H+A**3+k*A+C-U
+    L=c*H**4+4*k*c*H**2-4*c*U*H+u*(4*U-u**3-4*k*u)
+    rec=sp.Poly(sp.expand(L-c*(H-3*A)*G),H)
+    assert sp.expand(rec.nth(2)-3*c*(k+2*A**2)) == 0
+    assert sp.expand(rec.nth(1)-c*(8*A**3+2*k*A-C-3*U)) == 0
+
 
 def completions():
     V = sp.symbols("V")
