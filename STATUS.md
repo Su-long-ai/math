@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: nonflat contacts and native rectangle reductions
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [True nonzero diagonal defect](notes/true-rectangle-nonzero-diagonal-defect-window.md) has an absolute \(O(M^\eta n^2)\) actual rectangle count at every fixed nonzero value, even the full physical height. This cuts a power-width neighborhood of each diagonal resonance at the genuine depth-one fourth benchmark and works also for prescribed varying center-remainder channels (e.g. an integral polynomial of the true diagonal sum, even at height \(M^2\)). Both actual matching primes share an exact first-digit relation with the real moving closure. The independent four-distinct signed mean is not bounded, and the arbitrary joint digit menu is not counted for free.
+* [Two-column genuine sextic](notes/pinned-two-column-sextic-width-cut.md) gives a real determinant-width saving once both actual starts are supplied, with a rigorous quadratic shear on short long-column windows. The entire pure-cube reducible column-polynomial sector is removed at the original depth-two benchmark, by a genuine binary cube difference and square-part norm. The weighted multi-column extraction and true-start dispersion have only their stated high-codegree hypotheses.
+* [Canonical noncube quotient and nonflat contacts](notes/even-degree-nine-noncube-quotient-and-cyclic-shapes.md): the true \(s=0\) cubic field gives the complete rational \((3,4)\) quotient formula. A cyclic sector has a genus-two twist of rational shape parameters at each fixed score, and a genuinely moving immersive contact label over the algebraic closure. The derivative of its complementary general \(D_V-H\) class is precisely the top coefficient of \(W^{-1}\bmod V\) times the log contraction. When that coefficient is nonzero, bounded-height rational chart count per score is subpower by the controlled diagonal Jacobian; this is a count of charts, not a per-chart integer-point bound.
+* [Low-height complete regular square-contact cut](notes/even-degree-nine-low-height-cross-profile-cut.md) counts the full shared true even-\(t\) degree-nine window (including opposite profiles and source-attached bad primes), with freely varying low normalized coefficient heights. It uses actual rational projective height separation and a uniformly good simple Hensel identity, not a guessed global denominator. No such height or common curve is forced by a generic collision.
+* Exact focused checks passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-nonflat-contacts-and-native-rectangle-reductions).
+
 ## Latest checkpoint: calibrated affine branches and integer degree-nine profiles
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

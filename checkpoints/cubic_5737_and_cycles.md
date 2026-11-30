@@ -2496,3 +2496,74 @@ combination of \(\sqrt[3]{L}\) and \(L^{2/3}\). Deflate
 \(Z\) by \(S\) and use this genuine cubic-field relation
 to handle opposite profiles or select a new shape cut.
 Don't transfer to nontrivially sheared \(t\) automatically.
+
+
+## Follow-on: nonflat contacts and native rectangle reductions
+
+**State:** Original unrestricted scalar eighth, true depth-one
+signed mean and generic depth-two weighted length graph remain
+OPEN. Each assertion below is for its genuine marked sector, not
+a declaration that it covers all collisions.
+
+**Depth one.** On the true rectangle the actual diagonal defect
+\(E=s^2-t^2+wB\) is a \(pq\)-multiple. One can sum all labels
+for a fixed genuine nonzero \(E\) after factoring it. The
+integer square pitch \(|B|/\rho\) from
+\(s^2\equiv t^2+E\bmod B\) combines with the independent
+native \(q\)-row. The decisive additional relation is
+\(\rho^2\mid4b^2+E\); for the fixed center-remainder channels
+use \(4b^2+C\) instead. The same-sign real height near
+\(s^2=E+O(M|B|)\) pays all sizes of \(E\), and the real
+magnitude window \(0<|E|\le KPQ\) has folded fourth cost
+\(M^\eta K n^4/P\), negligible if
+\(\log_n K+4a+4\beta<2\delta\). Exact first digits on
+\(E/\ell,w/\ell\) obey one genuine linear equation at
+each \(\ell=p,q\); only the p-row digit is free at the
+original bank, and the large two-square joint residual has
+no automatic short digit menu. Do not treat it as an absolute
+bound on the signed Fourier integrand.
+
+**Depth two.** At fixed actual regular \(q\), two different
+columns \(b_1,b_2\) and fixed real starts \(v_1,v_2\) give
+\(P_j(a)=4q^4a^3+12q^2v_j a^2+12v_j^2a-K_j\). Independent
+squareclasses make the true center-sum sextic absolutely
+irreducible, with pure \(a^6,Y^4\) and the stated
+anisotropic cap. A genuine quadratic shear gives smaller
+short-window bounds with long columns. A reducible polynomial
+forces an integral \(r\) with
+\(4(r^3-v^3)=q^2K_b\); nonzero true level pins \((r,v)\)
+divisorially and the split square part of the actual
+\((u-r)(u^2+ur+r^2)\) yields a nonzero fixed binary norm.
+The entire such sector costs \(M^\eta n^2 M/Q^2\), and on
+the survivor distinct fixed columns give pairwise coprime
+polynomials. For arbitrarily many fixed columns the genuine
+projected polynomial is high degree; multiple common columns
+require exactly the proved high codegree-to-degree ratio. Do not
+charge freely supplied real starts or all local square tests
+as independent. Try weighted aggregation that exploits those
+removed polynomials and true endpoints, not another split
+congruence test.
+
+**Actual even-t degree-nine.** In the canonical quotient
+\(u=A_0\theta+B_0\theta^2\) at the smooth \(s=0,z=\theta\)
+point, with \(\theta^3=L\); the inverse cubic-field trace
+formula automatically gives all low-degree section coefficients.
+The true genus-one condition on \(V^2W\) is the separate
+input. For \(B_0=\ell=0\) the explicit double-root shape
+at each fixed score lies on a genus-two twist; over the
+algebraic closure there is a full immersed varying-contact
+family, so no automatic geometric finite contact menu.
+On the nonflat sector \(d[D_V-H]\) equals the log
+contraction times the coefficient \([u^2](W^{-1}\bmod V)\).
+This gives a subpower rational chart cap per score, not a
+subpower integer-point bound. If that coefficient is zero,
+the particular real reciprocal has degree at most one;
+try this exact quotient identity or divisor class when useful.
+A low normalized coefficient-height condition eliminates all
+genuine regular square matches including opposite profiles:
+the degree-nine rational projective parameter height is
+below the \(q^2\) determinant threshold and every relevant
+regular residue has a unit derivative by the true immersion.
+Remaining high charts, genuine shears and generic shared
+geometry are not assumed. Prioritize the independent generic
+depth-one and depth-two means alongside these special cuts.
