@@ -385,30 +385,284 @@ the remaining analytic/divisor losses still smaller.
 This proves the stated improvement. The case
 \(a<4\) was handled already.
 
-## 6. Scope and honest successor
+## 6. Subdividing the phase arc: endpoint \(33/7\)
+
+One can improve the uniform bound further to
+\(q_0\le n^{33/7-\tau}\) for each fixed small
+\(\tau>0\). The improvement comes from a finer
+real error, not from a stronger congruence. We
+count **all** phase subarcs and charge their
+number explicitly.
+
+We can assume \(9/2\le a=\log_n q_0\le33/7-\tau\),
+since the other values are already covered.
+Choose a small \(\zeta>0\) relative to \(\tau\) and
+take
+\[
+ \nu=(3a-13)/4+4\zeta,\quad
+ b=(4+\nu)/3-\zeta,\quad \kappa=b-1-\zeta.
+\]
+Partition the original arc into \(O(n^\nu)\) arcs
+of half-width \(O(n^{-4-\nu+\xi})\). For each
+subarc use exactly the same rational approximants
+and the same congruence in (3), but its own real
+center. The new error in (4) is bounded by
+\(n^{a-3-\nu+O(\xi+\rho+\sigma)}\).
+The chosen \(b\) is larger than \(a-3-\nu\)
+by a fixed positive margin in \(\zeta\), and
+\(1+\kappa<b\). Consequently an index bin
+of length \(L=n^\kappa\) within a subarc requires
+only \(O_P(1)\) physical boxes of width \(X=n^b\).
+The total index range in each subarc remains
+\(O(n^{1+\rho})\), independently of the center.
+
+Apply the weighted determinant in §2 with the
+**subarc** width: one can select a fixed \(W\)
+uniformly throughout this \(a\)-range since
+\(3b<4+\nu\) by a fixed margin. We also have
+\(b<a/3\) with a fixed margin (at the limiting
+\(a=33/7\), \(b=10/7<11/7\)), so all vertical
+and linear-in-\(x\) factors still have the small
+counts in §5. Components of \(x\)-degree at
+least three cost \(n^\eta L^{1/3}\).
+Components of \(k\)-degree at least eleven cost
+\(n^\eta X^{1/11}\). The remaining factors have
+\(x\)-degree two and \(k\)-degree at most ten,
+and their resultant degree is at most \(32\).
+Upon restricting to its classes of pitch at
+least \(c_{P,W}q_0^{1/32}\), the unequal-box
+bound gives the cost \(n^{O(\eta)}
+(1+L/q_0^{1/32})^{1/2}\).
+
+Multiplying by all \(O(n^\nu)\) subarcs and
+\(O(n^{1+\rho}/L)\) index bins, the exponents
+apart from the vanishingly small losses are
+\[
+ 1+\nu-\kappa,\qquad
+ 1+\nu-2\kappa/3,\qquad
+ 1+\nu+b/11-\kappa,\qquad
+ 1+\nu-\kappa/2-a/64 .
+\]
+For the last expression, the optional \(1\) in
+the class count is absorbed by \(1+\nu-\kappa\).
+At \(\zeta=0\) these expressions increase with
+\(a\) over the stated range. At the limiting
+endpoint \(a=33/7\) the values are
+\(\nu=2/7,b=10/7,\kappa=3/7\). Only the second
+exponent equals one; the fourth, which is closest
+among the other three, saves \(1/448\). Taking
+\(a\le33/7-\tau\) supplies the strict margin in
+the second, and all sufficiently small losses
+preserve it. Thus the original full arc contains
+only \(O_{P,\tau}(n^{1-c(\tau)})\) actual roots.
+No uniformity or lower occupancy in any individual
+subarc was assumed.
+
+## 7. Unbalanced physical boxes: every power gap in \(q_0\) is excluded
+
+In fact (2) holds for \(q_0\le n^{5-\tau}\), for
+every fixed small \(\tau>0\) and small enough other
+losses. This stronger argument does **not** need
+the extra phase subdivision in §6. The integer
+congruence itself suffices once the physical
+\(k\)-boxes are permitted to be much longer.
+
+It is enough to treat \(4.6\le a=\log_n q_0\le5-\tau\).
+Put \(w=5-a\), \(b=4/3-w/6,\ \kappa=1-w\),
+\(X=n^b,\ L=n^\kappa\).
+Use the same monomial set \(i+3j\le W\) in each
+translated physical box. The congruence column
+replacement proves divisibility by \(q_0^{S_j}\).
+The unmodified box instead bounds the determinant
+by \(O_W(X^{S_i}L^{S_j})\); no second column
+replacement is needed here. Since
+\[
+ 3b+\kappa=5-\tfrac32 w < a ,
+\]
+take \(W\) large in the fixed margin \(w\ge\tau\)
+to force the determinant to vanish. This is the
+stronger box-geometry variant of §2.
+
+In each \(k\)-bin the physical roots occupy an
+interval of length \(O_P(n^{1+\rho+2\sigma}L+E)\)
+by (4). These two terms both have nominal scale
+\(n^{2-w}\), so the number of \(x\)-boxes per
+\(k\)-bin is \(n^{h+O(\rho+\sigma+\xi)}\) with
+\(h=2/3-5w/6\).
+There are \(O(n^{1+\rho}/L)\) index bins.
+We have \(b<a/3\), so vertical and linear-in-\(x\)
+factors are negligible by §5. Factors with
+\(x\)-degree at least three cost \(n^\eta L^{1/3}\).
+Factors with \(k\)-degree at least five cost
+\(n^\eta X^{1/5}\). For the remaining factors
+\(d_x=2,d_k\le4\) and the resultant degree is
+at most \(14\). Their genuine \(k\)-progressions
+of pitch \(\gg q_0^{1/14}\) let us apply the
+unequal-box bound to obtain per-box cost
+\(n^{O(\eta)}(1+L/q_0^{1/14})^{1/2}\).
+
+Relative to the available per-box exponent
+\(\kappa-h=1/3-w/6\), the margins for the
+three estimates are respectively
+\[
+       w/6,\qquad (1-2w)/15,\qquad (1+25w)/84.
+\]
+All are positive since \(\tau\le w\le0.4\).
+After adding the number of bins and boxes,
+sufficiently small losses prove (2) at the
+new endpoint. In particular a surviving
+critical carrier has both \(q_0,q_1=n^{5+o(1)}\)
+in the limit of vanishing inverse losses.
+
+## 8. A restriction on genuinely balanced local curves
+
+Suppose now \(q_0,q_1=n^{5+O(\beta)}\) for a small
+\(\beta\), and the original arc contains
+\(n^{1-o(1)}\) actual roots, as required by the
+near-maximal carrier. Use \(k\)-side \(L=n^{1+O(\beta)}\)
+and root side \(X=n^{4/3-\zeta}\) for a small
+fixed \(\zeta\gg\beta\). The congruence-only
+weighted determinant again supplies bounded-degree
+curves in the \(n^{2/3+O(\zeta+\beta+\xi+\sigma)}\)
+physical root boxes. By unequal-box counting,
+all factors with any monomial \(x^i k^j\) of
+limiting weight \(4i/3+j>4\) cost a fixed power
+less than \(n^{1/3}\) per box: the weight gap
+is at least \(1/3\), since \(4i+3j\) is integral.
+Factors of \(x\)-degree at most two are cut as
+in §7 (or the linear-in-\(x\) argument), with
+fixed margins. Thus only factors of \(x\)-degree
+three whose entire support has \(4i/3+j\le4\)
+require a new argument. In the translated box
+coordinates their shape is
+\[
+ A x^3+(B_1k+B_0)x^2+(C_2 k^2+C_1 k+C_0)x
+                                  +D_4k^4+\cdots+D_0.
+\tag{6}
+\]
+
+**All factors linear in \(k\) can also be removed.**
+A nonconstant \(k\)-coefficient is handled by the
+same exact denominator resultant argument as §5,
+interchanging \(x,k\). Otherwise write \(k=R(x)/D\)
+with \(D>0\), \(\deg R=3\), primitive
+\(\gcd(D,\operatorname{coeffs}(R))=1\),
+and write \(\ell=\operatorname{lc}(R)\ne0\).
+Use actual unshifted variables, which does not
+change this primitive condition or the leading
+coefficient. At each hit
+\[
+             H(x)=D a_0P(x)+R(x)\equiv0\pmod{Dq_0}.
+\]
+Let \(g=\gcd(q_0,\operatorname{coeffs}(H))\).
+At every prime dividing \(D\), \(H\) has unit
+content, by primitivity; in particular such a
+prime does not divide \(g\). Interpolation and
+CRT put the roots into \(O(n^\eta)\) progressions
+of pitch \(S\gg(Dq_0/g)^{1/3}\). If \(H\) is
+identically zero, then \(D=1,g=q_0\), and the
+same assertion holds trivially.
+
+If a box has \(K\ge n^{1/3-\delta_0}\) such hits
+for a sufficiently small fixed \(\delta_0>0\),
+one progression contains \(\gg n^{-\eta}K\).
+The physical \(x\)-span gives \(Dq_0/g\ll
+n^{3+O(\delta_0+\eta+\beta)}\). The polynomial
+\(k=R(x_*+St)/D\) over its integer parameter
+has leading coefficient of absolute value
+\(\ge |\ell| S^3/D\gg |\ell|q_0/g\).
+The real sublevel estimate in §5 and the
+\(k\)-box of length \(n^{1+O(\beta)}\) then
+give \(|\ell|q_0/g\ll n^{O(\delta_0+\eta+\beta)}\).
+
+The leading coefficient congruence
+\(D a_0\operatorname{lc}(P)+\ell\equiv0\bmod g\)
+now produces a rational \(a_*/q_*\) of denominator
+at most \(|\operatorname{lc}(P)|D(q_0/g)\),
+with reduced error
+\[
+ |q_*\omega-a_*|
+   \ll |\ell|/g+q_*/(q_0q_1)
+   \ll n^{-5+O(\delta_0+\eta+\beta)} .
+\]
+Here \(q_*\ll n^{3+O(\delta_0+\eta+\beta)}\), so
+Legendre's continued-fraction test makes it a
+convergent. Its next denominator is at least
+\(n^{5-O(\delta_0+\eta+\beta)}\) by the consecutive
+lower bound, and at most \(q_0\) since \(q_0\)
+is itself a later convergent. The arc therefore
+has another balanced denominator entered from
+an exponent-\(3+o(1)\) predecessor. This is
+excluded by the proved global bound (2), for
+its allowed small losses, because the same arc
+has near-linear total occupancy. The argument
+does not assume that near-linear occupancy
+holds in any one box. Choose \(\delta_0\) first
+small enough for that application, and then
+take \(\zeta,\beta,\xi,\sigma,\eta\) sufficiently
+small in \(\delta_0\) to sum the per-box power
+savings.
+
+**Remaining factors with \(d_k=2,3,4\).**
+For any such factor let \(H_1(x)=Q(x,-a_0P(x))\)
+in actual coordinates (include the box translations)
+and \(g_1=\gcd(q_0,\operatorname{coeffs}(H_1))\).
+The degree upper bounds from (6) are respectively
+\(7,9,12\). Each actual root satisfies
+\(H_1(x)\equiv0\bmod q_0\). Cutting to the genuine
+\(x\)-classes of pitch \((q_0/g_1)^{1/\deg H_1}\)
+up to fixed constants and subpower multiplicity,
+and then applying the same unequal-box estimate
+with the shortened \(x\)-side, cuts the branch if
+the effective modulus \(q_0/g_1\) exceeds
+\(n^{14/3+\gamma},n^{3+\gamma},n^\gamma\),
+respectively, for a fixed \(\gamma>0\) and small
+box losses. A constant nonzero \(H_1\) either
+gives no hits or has effectively trivial modulus.
+
+The high-content alternative is genuine, not
+a presumed or automatic cancellation. Away from
+the fixed leading-coefficient primes, \(H_1=0\bmod g_1\)
+is equivalent to \(Q\) being a multiple of
+\(k+a_0P(x)\) modulo \(g_1\), since division by its
+unit \(x^3\)-coefficient leaves an \(x\)-degree
+at most two remainder. Its terms have distinct
+degrees \(i+3j\) after substituting
+\(k=-a_0P(x)\), with unit leading coefficients,
+so the remainder is zero exactly when its
+composition is zero. A fixed leading-coefficient
+prime can lose a bounded power by triangular
+division; no such loss supplies a new selector
+at the power scale. These high-content degree-two
+to degree-four factors on the limiting weighted
+polygon are the current endpoint obstacle. The
+[rational normalization cut](balanced-cubic-rational-normalization-cut.md)
+excludes their genus-zero factors, so only positive
+geometric genus needs this remaining estimate.
+
+## 9. Scope and honest successor
 
 For the [rank-two fine-grid carrier](fine-grid-cubic-spectral-carriers.md#4-rank-two-unbalanced-carriers-one-small-deck-modulus),
-its narrowed arc has the form (1) after discarding
-the low roots by the moment bound before extracting
-the actual high-value progression. Thus (2) excludes
-a broad class of possible balanced \(q_1\) denominators
-while using both the exact modular condition and the
-separate small real error on each actual input.
-Combined with the [no-skip result](real-cubic-bohr-rational-gap.md),
+its narrowed arc has the form (1), after discarding
+the low roots by their moment bound before extracting
+the actual high-value progression. Combined with the
+[no-skip result](real-cubic-bohr-rational-gap.md),
 the remaining critical carriers have a consecutive
-pair with \(q_1=n^{5\pm o(1)}\) and large predecessor
-\(q_0>n^{41/9-\tau}\), in the limit of small
-fixed inverse losses.
+pair with **both** \(q_0,q_1=n^{5+o(1)}\) in the
+limit of small fixed inverse losses. Even there, a
+locally populous curve must have the explicit support
+in (6), degree at least two in \(k\), and large
+resultant content as specified above.
 
-For such denominators the number of physical boxes
-per \(k\)-bin becomes too costly using the present
-resultant-degree versus unequal-box estimates.
-A low-degree selector depending only on the CRT
-local data has not been proved. Possible successors
-are a simultaneous adjacent-convergent determinant
-using both index coordinates, or a true arithmetic
-restriction on dense exact cubic differences in a
-critical lifted strip. A statement about local squares
-or generic degree-three congruence alone should not
-be mistaken for the needed distribution of actual
-cubic chords.
+Treat this remaining algebraic shape, not a
+generic bounded-degree curve. Using both convergent
+index coordinates without a new equation is
+tautological: \(q_1k_0-q_0k_1=\pm P(x)\).
+A legitimate successor is a uniform count on
+near-congruence-proportional factors (6), or
+an independent arithmetic restriction on actual
+cubic differences in a critical lifted strip.
+Neither the proof nor the existence of a generic
+efficient spectral carrier follows from these
+model exclusions. The unrestricted \(n^5M^\eta\)
+target has not been proved.

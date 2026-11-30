@@ -77,6 +77,25 @@ def exponent_gaps():
     assert h + (F(1,3)-a/38)/2 < F(1,3)
 
 
+def later_exponent_gaps():
+    a = F(33,7)
+    nu, b, kap = F(2,7), F(10,7), F(3,7)
+    assert nu-2*kap/3 == 0
+    assert nu+b/11-kap == -F(1,77)
+    assert nu-kap/2-a/64 == -F(1,448)
+    for w in [F(1,1000), F(1,100), F(1,10), F(2,5)]:
+        a, b, kap = 5-w, F(4,3)-w/6, 1-w
+        h = max(a-3-b, 1+kap-b)
+        assert b < a/3 and 3*b+kap < a
+        budget = kap-h
+        assert budget-kap/3 == w/6
+        assert budget-b/5 == (1-2*w)/15
+        assert budget-(kap-a/14)/2 == (1+25*w)/84
+    assert (F(4,3)-F(5,7))/2 < F(1,3)
+    assert (F(4,3)-F(5,9))/3 < F(1,3)
+    assert (F(4,3)-F(5,12))/4 < F(1,3)
+
+
 if __name__ == "__main__":
     rng = Random(926)
     for _ in range(12):
@@ -86,4 +105,5 @@ if __name__ == "__main__":
     for _ in range(36):
         lifted_modulus_check(rng)
     exponent_gaps()
+    later_exponent_gaps()
     print("PASS: 12 weighted determinants, 48 resultants, 36 lifted moduli, rational exponent gaps")

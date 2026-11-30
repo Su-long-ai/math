@@ -6,6 +6,18 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: two balanced convergents and direct cube classes
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target stays OPEN.** The spectral link still requires a demonstrated carrier; the arithmetic cuts below concern actual tuples.
+
+* [Unbalanced box and weighted monomials](notes/balanced-cubic-carrier-local-determinants.md): paired consecutive denominators must now **both** have size \(n^{5+o(1)}\) in a critical rank-two carrier. In the truly balanced case, any genuinely populated auxiliary factor is confined to the stated low-weight cubic polygon and degree at least two in the index. A smaller effective congruence modulus can persist only through large resultant content. A linear index graph forces a prohibited earlier convergent.
+* [Rational normalization cut](notes/balanced-cubic-rational-normalization-cut.md): the remaining balanced shapes with \(d_x=3,d_k\ge2\) cannot be populated genus-zero factors. A controlled-height rational normalization with multiple poles is cut by denominator resultants and binary norms; one pole yields a polynomial parameter cut by the exact strengthened modulus and the resulting leading coefficient. The surviving high-content shapes have **positive geometric genus**.
+
+* [Triple pair-product power classes](notes/triple-pair-product-powerclass-cuts.md): for pure or affinely shifted cubes, the two actual signed triples having the same cube class, or small reduced cofactor, gives the target \(M^\eta n^5\) directly. The proof counts ideals and separated real unit ratios in varying pure cubic fields. Any specified square class has a coefficient-uniform saving below the square-root root count (including for general fixed cubic), using an unequal-box estimate and the uniform monic elliptic theorem. No global concentration on short class lists is asserted.
+* [Same-five-anchor obstruction](notes/five-anchor-integer-selector-barrier.md): on the exact public permitted tuples, a legitimate integer family requires \(\gg_D\log M/\log\log M\) adaptive algebraic curves of any prescribed bounded degree, while the same five anchors and exact first level are held fixed. This rules out constant lists, **not** a subpower list or a bound on averages.
+* [Planar graph versus scalar projection](notes/weighted-local-cubic-graph-and-scalar-filters.md): the weighted planar weak-\(L^6\) mechanism gives useful scalar cuts with genuine residue alignment. Its coarse pair-label orthogonality fails algebraically in the scalar projection, even at unbounded congruence depth. None of these statements subtracts the entire unrestricted off-diagonal.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-two-balanced-convergents-and-direct-cube-classes): the next needed inputs are an independent argument on the balanced high-content curve class and an average control of true triple power-class off-diagonals.
+
 ## Latest checkpoint: the real-arc denominator and its predecessor
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target is OPEN.** These are uniform exclusions of concrete near-\(n^6\) spectral-carrier models, not the final moment estimate.
