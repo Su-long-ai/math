@@ -604,4 +604,41 @@ theorem shared_virtual_L_shifted_product {R : Type*} [CommRing R]
       (a ^ 2 + a * b + b ^ 2 + 3 * k) * (a * b * (a + b) + d) := by
   ring
 
+/-- The cleared alternate-root vertex mark has a product comparison
+at its exceptional constant level. -/
+theorem alternate_virtual_vertex_exceptional_product {R : Type*} [CommRing R]
+    (h x d k : R) :
+    let c := h ^ 3 + k * h - d
+    let l := x * (h - x)
+    let B := c ^ 2 + 3 * h * c * (l - 2 * k) +
+      9 * h ^ 2 * ((l - k) ^ 2 + k * h ^ 2) + 27 * h ^ 3 * (x ^ 3 + k * x)
+    B - d ^ 2 = h * (h * (h ^ 2 + 3 * x ^ 2 + 4 * k) *
+      (h ^ 2 + 3 * h * x + 3 * x ^ 2 + k) -
+      d * (2 * h ^ 2 + 3 * h * x - 3 * x ^ 2 - 4 * k)) := by
+  dsimp
+  ring
+
+/-- The two alternative preimages of the actual vertex score give the
+same explicit quadratic norm, without denominators. -/
+theorem alternate_virtual_vertex_norm {R : Type*} [CommRing R]
+    (h x d k : R) :
+    let c := h ^ 3 + k * h - d
+    let l := x * (h - x)
+    let B := c ^ 2 + 3 * h * c * (l - 2 * k) +
+      9 * h ^ 2 * ((l - k) ^ 2 + k * h ^ 2) + 27 * h ^ 3 * (x ^ 3 + k * x)
+    let e := 2 * h ^ 3 + 3 * h ^ 2 * x - 3 * h * x ^ 2 - 4 * k * h - 2 * d
+    4 * B = e ^ 2 + 9 * h ^ 2 * (h + x) ^ 2 * (3 * x ^ 2 + 4 * k) := by
+  dsimp
+  ring
+
+/-- Dividing the direct virtual deficit by the true ordinary height
+gives an odd pole and an exact square-completion in the vertex. -/
+theorem virtual_deficit_cleared_pole_norm {R : Type*} [CommRing R]
+    (h z d k : R) :
+    let f := fun t => t ^ 3 + k * t
+    4 * (d - f z + f (z - h)) =
+      4 * d - h * (h ^ 2 + 4 * k) - 3 * h * (2 * z - h) ^ 2 := by
+  dsimp
+  ring
+
 end GoldbachResearch
