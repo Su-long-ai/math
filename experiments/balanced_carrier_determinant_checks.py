@@ -44,6 +44,22 @@ def resultant_check(rng):
         assert any(z % q for z in S.all_coeffs())
 
 
+def lifted_modulus_check(rng):
+    x, k = sp.symbols("x k")
+    q = rng.choice((8, 9, 25, 101, 103))
+    a0 = rng.choice([a for a in range(1, q) if gcd(a, q) == 1])
+    D = rng.choice((6, 15, 101, 909))
+    z = rng.randrange(-50, 51)
+    P = 30*x**3 + 2*x**2 - 5*x + 11
+    k0 = (-a0*P.subs(x,z)) % q
+    R = (k-k0)**3 + (k-k0) + D*z
+    G = sp.Poly(sp.cancel(D**3*(a0*P.subs(x,R/D) + k)).expand(), k)
+    assert G.eval(k0) % (D**3*q) == 0
+    assert all(t.q == 1 for t in G.all_coeffs())
+    if q in (101, 103):
+        assert any(t % q != 0 for t in G.all_coeffs())
+
+
 def exponent_gaps():
     b = F(4,3)-F(1,10000)
     kap = F(1,3)-F(1,5000)
@@ -54,6 +70,11 @@ def exponent_gaps():
     ]:
         h = max(0,a1-3-b)
         assert h < min(kap, kap - kap/dx, kap - b/dk, a0/D)
+    a = F(41,9)
+    h = F(2,9)
+    assert h + F(1,9) == F(1,3)
+    assert h + F(4,39) < F(1,3)
+    assert h + (F(1,3)-a/38)/2 < F(1,3)
 
 
 if __name__ == "__main__":
@@ -62,5 +83,7 @@ if __name__ == "__main__":
         weighted_check(rng)
     for _ in range(48):
         resultant_check(rng)
+    for _ in range(36):
+        lifted_modulus_check(rng)
     exponent_gaps()
-    print("PASS: 12 exact weighted determinants, 48 resultants, rational exponent gaps")
+    print("PASS: 12 weighted determinants, 48 resultants, 36 lifted moduli, rational exponent gaps")

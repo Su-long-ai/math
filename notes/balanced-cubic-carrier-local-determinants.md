@@ -261,7 +261,131 @@ claim. In particular the previous determinant
 condition based on one unpartitioned \(x\)-box,
 \(a<13/3\), is not an intrinsic barrier.
 
-## 5. Scope and honest successor
+## 5. Linear factors and a sharper uniform endpoint
+
+In fact (2) holds with \(9/2+1/300\) replaced by
+\(41/9-\tau\) for any fixed \(0<\tau<1/100\),
+with a positive power saving depending on \(\tau\),
+provided the other losses are sufficiently small.
+This uses the polynomial-height auxiliary from §2:
+take a primitive coefficient vector from a maximal
+nonzero minor of the fixed-size evaluation matrix.
+Its coefficients and those of all primitive factors
+have polynomial height in \(n\). For the factor
+assertion, substitute \(u=T,\ v=T^B\) with a fixed
+\(B\) larger than twice the degree, so coefficients
+do not collide, and use the elementary bounded-degree
+univariate factor-height bound (or Mahler measure).
+
+**An entire factor of \(x\)-degree one costs only
+\(O_{P,W,\eta}(n^\eta)\) in an \(x\)-box of width
+\(X\ll q_0^{1/3}\).** Write it \(A(k)x+B(k)=0\) in
+the actual root coordinate, and take its primitive
+integer coefficients. If \(A\) is nonconstant,
+\(\gcd(A,B)=1\) over \(\mathbb Q\) by irreducibility
+and \(A(k)\) must divide \(B(k)\) and hence the fixed
+nonzero integer \(\operatorname{Res}(A,B)\).
+The polynomial-height divisor bound and the
+degree of \(A\) give the claim. This argument can
+read the resultant identity after clearing its
+fixed-degree integer coefficients; the standard
+Sylvester identity already gives integral ones.
+There are no solutions with \(A(k)=0\), since
+then \(B(k)=0\) would contradict coprimality.
+
+If \(A=D\ne0\) is constant, write \(x=R(k)/D\)
+with \(\gcd(D,\operatorname{coeffs}(R))=1\) and
+\(D>0\). A constant graph costs \(O(1)\) since the
+true congruence pins \(k\) modulo \(q_0\).
+Otherwise put \(d=\deg R\). At actual solutions
+\[
+ {\cal G}(k)=D^3\{a_0P(R(k)/D)+k\}\equiv0\pmod{D^3q_0}.
+\]
+The strengthened modulus \(D^3q_0\), not just \(q_0\),
+is essential and follows from the *exact* rational
+graph equality at the integer root. At any prime
+\(p\mid q_0\) outside the fixed leading-coefficient
+primes, \({\cal G}\) is primitive modulo \(p\):
+if \(p\mid D\), only the unit multiple of \(R^3\)
+survives; otherwise composition with the cubic
+has degree three times the nonzero effective degree
+of \(R\), or the \(k\)-term survives if \(R\) is
+constant modulo \(p\). At a bad prime \(p\mid q_0\)
+the content loses only a bounded power of \(p\):
+compactness applies on \(a_0\in\mathbb Z_p^\times\)
+and primitive pairs \((D,R)\) over \(\mathbb Z_p\).
+If \(D=0\) at a limit, \(a_0\operatorname{lc}(P)R^3\)
+is still nonzero. If \(D\ne0\), composition over
+\(\mathbb Q_p\) cannot identically cancel the
+separate \(k\)-term, by degrees. All degrees are
+bounded and the map is continuous.
+
+Apply the interpolation-of-coefficients root cap
+from §3 to \({\cal G}\) of degree at most \(3d\)
+at \(p\mid q_0\), including \(p\mid D\). At the
+remaining primes dividing \(D\) use directly
+\(R(k)\equiv0\bmod D\) and the same cap at degree
+\(d\). The possible \(k\)'s thus occupy
+\(O_{P,W,\eta}(n^\eta)\) classes of a common pitch
+\[
+                 J\gg_{P,W}q_0^{1/(3d)}D^{1/d}.
+\]
+For a fixed such class, substituting \(k=k_*+Jt\)
+in \(R(k)/D\) gives a real polynomial in \(t\)
+whose leading coefficient has absolute value at
+least \(J^d/D\gg_{P,W}q_0^{1/3}\).
+A real degree-\(d\) polynomial of leading coefficient
+\(b\) lies in an interval of length \(X\) on at most
+\(O_d(1+(X/|b|)^{1/d})\) integer inputs: factor its
+difference from the interval center over \(\mathbb C\);
+at least one factor has small absolute value, so the
+real input lies in a union of \(d\) short intervals.
+Here \(X\ll q_0^{1/3}\), and the claimed count follows.
+No prime or squarefree restriction was used.
+
+Now return to \(4\le a\le41/9-\tau\), and use
+\(b=4/3-\zeta,\ \kappa=1/3-2\zeta,\ X=n^b,\ L=n^\kappa\)
+with \(\zeta>0\) sufficiently small in \(\tau\).
+The same number of root boxes per bin is
+\(n^{h+O(\rho+\sigma+\xi)}\), \(h=\max(0,a-3-b)\).
+Vertical factors cost \(n^\eta\) per box by the
+true-root pitch; linear-in-\(x\) factors now have
+the same bound just proved. Components of
+\(x\)-degree at least three cost \(n^\eta L^{1/3}\);
+components of \(k\)-degree at least thirteen
+cost \(n^\eta X^{1/13}\).
+The remaining factors have \(d_x=2,\ d_k\le12\).
+The resultant degree bound \(D\le38\) from §3 pins
+\(k\) to \(O(n^\eta)\) classes of pitch
+\(S\gg_{P,W}q_0^{1/38}\). On each class make the
+integer affine substitution \(k=k_*+Sj\), and
+apply the *same* unequal-box curve bound with
+index length \(O(1+L/S)\), not the original \(L\).
+Absolute irreducibility is preserved and the
+\(x\)-degree remains two, giving per-box cost
+\[
+                    n^{O(\eta)}(1+L/q_0^{1/38})^{1/2}.
+\]
+Nonabsolute factors still cost only \(O_W(1)\).
+
+At the limiting \(b=4/3,\ \kappa=1/3,\ a=41/9\),
+the three nontrivial exponents after multiplication
+by the root-box loss are
+\[
+ 2/9+1/9,\qquad
+ 2/9+4/39,\qquad
+ 2/9+(1/3-41/(9\cdot38))/2.
+\]
+The first equals \(1/3\), and the other two are
+strictly less than \(1/3\). The exponents increase
+with \(a\) when \(h>0\) and are safely below the
+budget when \(h=0\). The fixed \(\tau\) restores
+a strict margin in the first; choose \(\zeta\) and
+the remaining analytic/divisor losses still smaller.
+This proves the stated improvement. The case
+\(a<4\) was handled already.
+
+## 6. Scope and honest successor
 
 For the [rank-two fine-grid carrier](fine-grid-cubic-spectral-carriers.md#4-rank-two-unbalanced-carriers-one-small-deck-modulus),
 its narrowed arc has the form (1) after discarding
@@ -273,7 +397,7 @@ separate small real error on each actual input.
 Combined with the [no-skip result](real-cubic-bohr-rational-gap.md),
 the remaining critical carriers have a consecutive
 pair with \(q_1=n^{5\pm o(1)}\) and large predecessor
-\(q_0>n^{9/2+1/300}\), in the limit of small
+\(q_0>n^{41/9-\tau}\), in the limit of small
 fixed inverse losses.
 
 For such denominators the number of physical boxes
