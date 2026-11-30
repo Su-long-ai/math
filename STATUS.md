@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: paired both-open prime hierarchies
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Paired both-open inverse](notes/paired-both-open-four-exclusive-primes.md): keep \(p,d\) but sum the crossed labels before Cauchy. This gives true mixed octuples with **both** blocks carrying independent near-square-root contacts at four distinct primes, each a unit on all scores of the other block. In a record the two resultants are unequal with \(\gcd(|R|,|R'|)<M^{16\kappa}\). The original zero levels are removed before taking this square, so there is no unpruned diagonal baseline.
+* The same exact \(p,d\) can hold [many disjoint rich colours](notes/paired-both-open-four-exclusive-primes.md#a-hierarchy-many-disjoint-colours-each-itself-a-rich-exact-fibre), each itself with many vertex-disjoint true blocks and integer crossed-score spread. A crossed-score difference within one colour is a multiple of \(qs\); between colours it is a unit at all four designated primes. This is a two-scale inverse, **not** a coupled upper.
+* [Exact transport and its CRT-only limit](notes/both-open-residue-transport-and-model-barrier.md): preserving one endpoint on each crossed edge in a fixed retained score residue class already preserves both edges, so it cannot merge distinct integer lifts. A separate artificial score assignment satisfies genuine cubic congruences, true light root cells and bounded binary fibres at one fixed colour, yet has many heavy levels and high energy. It is **not** a cubic counterexample or a model of the four-exclusive-label hierarchy.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-paired-both-open-hierarchy-with-four-exclusive-prime-supports): target the coexistence of rich exact fibres and independent prime supports using true cubic-height relations, rather than treating the two congruence partitions as independent random phases.
+
 ## Latest checkpoint: all pure-cube parabolas removed in the small-p inverse
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
