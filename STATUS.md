@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: actual quadratic-center norm and shifted-product cuts
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Actual center-norm extraction](notes/actual-center-norm-positive-extraction.md): positive Fourier banking on the genuine antisymmetric chord label \((x-y)(x+y)^2\) forces a large divisor of \(N=uS_u^2+vS_v^2\ne0\) on a logarithmic fraction of an assumed excess, with true unit endpoints in the norm and the actual normalized \(r=-uv\) a local square. It need not rely on \(d-Hr\). An independent smaller prime dividing this same actual norm can also be composed with the dominant \(p\mid d-Hr\) comparison. Small-prime unit removal has a separately stated extremality hypothesis or an unconditional threshold.
+* [Shifted-product character cuts](notes/normalized-resultant-jacobi-sieve.md) give fifth-scale bounds for genuine power-class and cubic-image tests including when the cubic comparison value is critical. [Mixed polynomial masks](notes/normalized-resultant-mixed-polynomial-masks.md) extend the cellwise mark to active mixed factors and improve the affine-in-one-label case. These uppers exclude even modest cell-adaptive lists for the dominant quotient; they do not supply such a list.
+* [Exact valuation and ratio classes](notes/normalized-tag-ratio-class-and-exact-prime-valuation.md): the genuine dominant tag \(d-Hr\) may be restricted to \(v_p(d-Hr)=1\) and either actual local polarity of \(r\), or a fixed joint local gap/center/cofactor signature. There is a separate absolute fifth-scale cut for prescribed ratio classes \( [(d-Hr)/r]\), improving to \(M^\eta n^{9/2}\) per choice on the specified long primitive branch. No global norm identity for the synthetic tag follows.
+* [Cubic-length quotient](notes/normalized-length-cubic-quotient-profile.md): on the stated nonexceptional actual blocks, exact \((d,J)\) is also subpower for \(J=-(u^3+v^3+4k(u+v))/(4uv)\). Its independent dominant length comparison and a shared \((J,r)\) bank give another genuine modular comparison of the true centers, not the same-prime synthetic tag.
+* [Finite regression](experiments/normalized_jacobi_and_norm_regression.py) checks Jacobi multipliers, cubic critical fibres and exact positive norm banks. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-actual-center-norm-divisors-and-mixed-kernels) targets the actual norm's weighted large-prime distribution, not just another class assumption.
+
 ## Latest checkpoint: exact normalized resultant profiles
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

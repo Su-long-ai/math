@@ -673,3 +673,43 @@ than a full ambient two-dimensional large sieve. Keep the
 re-pairing resonance globally pruned; its fixed-label
 multiplicity is not subpower before deletion. The main theorem
 and original unequal-resultant residual remain open.
+
+## Follow-on: actual center norm divisors and mixed kernels
+
+The [actual positive extraction](../notes/actual-center-norm-positive-extraction.md)
+retains a nonzero **true** norm \(N=uS_u^2+vS_v^2\) with a
+dominant prime divisor, whereas the earlier synthetic comparison
+is \(\Theta=d-Hr\), \(r=-uv\). The actual mark implies a local
+square of \(r\) on units, with the squared centers present.
+The two marks can coexist at independent prime scales; the
+exact same-prime coincidence on the nonsquare synthetic branch
+would instead force both centers zero modulo that prime.
+
+The [shifted-product and cubic image tests](../notes/normalized-resultant-jacobi-sieve.md),
+[general mixed masks](../notes/normalized-resultant-mixed-polynomial-masks.md),
+and [ratio/valuation cuts](../notes/normalized-tag-ratio-class-and-exact-prime-valuation.md)
+establish target- or power-saving bounds on the stated classes,
+including adaptive true residue cells. Neither a short list of
+classes nor a global norm identity for \(\Theta\) is known.
+
+**Continue on the actual norm profile.** For dominant
+\(p\asymp n^{1+\kappa}\) the previous exact valuation-one proof
+uses that the other *ordinary* label has height \(M<p^2\).
+It does not transfer directly to differences of the true
+\(L(x,y)=(x-y)(x+y)^2\), whose support has height \(M^3\).
+Seek an averaged \(p^2\mid L(e)-L(e')\) saving retaining
+actual chord scores and the sparse input, or exploit the fact
+that at a common unit \(L\)-residue, \(V\) is the rational
+function \(\{L^3 S^{-6}+4k L S^{-2}+3L\}/4\) of the actual
+center and has bounded finite-field fibres. Purely complete
+operator bounds can lose the available gain at \(p^2\);
+do not treat arbitrary upper-digit lifts as random.
+In parallel, compare genuinely new cycle/incidence structure
+built from this transverse \((V,L)\) relation, not just a
+second divisibility of an unrelated free tag. Main target OPEN.
+
+The [length quotient](../notes/normalized-length-cubic-quotient-profile.md)
+gives another transverse exact \(J\)-table and preserves a shared
+\((J,r)\) modular bank forcing equality of the two *normalized* true
+center norms modulo an independent \(q\). It has not supplied a
+large exact pitch for each genuine norm simultaneously.
