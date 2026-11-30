@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: depressed-cubic parabolic cuts and a genuine four-exclusive witness
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Parabolic residual lines for \(x^3+kx\)](notes/depressed-cubic-parabolic-residual-lines.md): the \(O_\eta(M^\eta n)\) fixed-level upper transfers to all parabolic points from any **supplied** line, regardless of height, and to the union over **all** support-two residual directions without supplying a line. On matched support-four directions the reduced slope difference and sum each have cubefree part supported on \(6d\), giving only \(O_\eta(M^\eta H^{2/3})\) actual line directions of height \(\le H\) at fixed \(d\). The off-matched low-height bound uses six lines per supplied direction and \(H^{4/3}\) directions. Unspecified high directions remain open when \(k\ne0\). The [six-Eckardt classification](notes/depressed-cubic-parabolic-residual-lines.md#5-the-precise-remaining-fano-rank-input-for-kne0) identifies the exact missing rank input on \(E_{k,d}^3\) and its dimension-two quotient; this part is a conditional reduction, not a general rank theorem.
+* [Actual four-exclusive pointwise witness](notes/genuine-four-exclusive-open-pair.md): same true nonzero \(d\), same small \(p\), four distinct near-square-root prime contacts at depth one, all-cross score gcd control, full public exclusions, and neither block lies on an individual rational line or rational parabola. The last exclusion uses a mod-7 obstruction at \(d\equiv4\); the independently checked mod-29 test also excludes a common rational conic. This small Segre chart has only \(O(P^2 n^3)\) total actual tuples on **any** input: it defeats a pointwise forcing argument, not the required mean.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-depressed-residual-lines-and-the-four-exclusive-pointwise-barrier): generic exact coupled means still require an eighth-moment saving across many truly different charts, or another method that uses polynomial-height integer scores. The [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) checks are the two exact score identities; [finite matched/sparse checks](experiments/depressed_parabolic_residual_line_checks.py) and [the four-exclusive certificate](experiments/four_exclusive_genuine_pointwise_checks.py) are separate.
+
 ## Latest checkpoint: paired both-open prime hierarchies
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

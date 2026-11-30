@@ -324,4 +324,21 @@ theorem fermat_parabolic_projection_double_point {R : Type*} [CommRing R]
   rw [← fermat_parabolic_projection_discriminant_invariant B Q F t, hf, ht]
   ring
 
+/-- Score of the centers-zero normal form when a residual line lies on a
+matched Fermat infinity direction.  The linear coefficient k is allowed. -/
+theorem depressed_matched_residual_line_score {R : Type*} [CommRing R]
+    (a b t k : R) :
+    (b ^ 2 * t) ^ 3 + (-(a ^ 2 * t)) ^ 3 +
+      4 * k * (b ^ 2 * t - a ^ 2 * t) =
+    (b ^ 2 - a ^ 2) * t * ((b ^ 4 + a ^ 2 * b ^ 2 + a ^ 4) * t ^ 2 + 4 * k) := by
+  ring
+
+/-- A fixed rational sparse infinity direction gives one common
+denominator and the usual signed binary divisor factorization. -/
+theorem depressed_sparse_residual_denominator {R : Type*} [CommRing R]
+    (u v k D : R) :
+    (D * u) ^ 3 + (D * v) ^ 3 + k * D ^ 2 * (D * u + D * v) =
+      D ^ 3 * (u ^ 3 + v ^ 3 + k * (u + v)) := by
+  ring
+
 end GoldbachResearch
