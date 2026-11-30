@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: general reducible columns and true effective-pitch pruning
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [General depressed-cubic reducible columns](notes/general-cubic-reducible-native-columns.md) removes all rationally reducible column polynomials at \(O(M^\eta n^2(1+M/Q^2))\), even for polynomial-height integral \(k\). The two separate singular loci \(3r^2+k=0\) and \(3r^2+4k=0\) both give a true \(q^2\) simple-root shift and a fixed moving length squareclass; each has a genuine regular six-distinct fixture. Repeated exact \(K_b\) columns are also pruned. Thus the actual high-codegree multiquadratic width argument now applies to all depressed cubics after the real deletions, still with its supplied start/box requirements.
+* [Large effective diagonal square pitch](notes/true-rectangle-large-effective-square-pitch.md) yields a new relative actual fourth cut with **no short defect-value menu**. If the true negative center is \(B=m\rho^2\), \(0<|m|\le K\), and the positive diagonal difference is divisible by \(\rho\), the genuine nonzero closure attaches **both** original prime labels. The negative fixed-\(m\) graph has a divisor-size codegree, and the exact coefficient-positive Fourier majorant gives \(S\ll M^\eta K^2 n^{9/2}/(P^{5/2}Q)\). This removes the large pitch on the excess record, not the small effective \(\rho\) generic signed mean. A [single own digit](notes/true-rectangle-one-extra-own-digit-lock.md) forces two exact \(p^2q\) difference marks at only one \(P\) cost; a genuine general-cubic holdout proves an extra closure digit alone does not give the next other-defect digit.
+* [Actual even-degree-nine integral isogeny transport](notes/even-degree-nine-controlled-division-kernel.md) gives the shared-curve sixth cut with fixed 2-division algebra or just one rational 2-torsion point, without a fixed \(j\) or coefficient height. [Diagonal contact divisor lines](notes/even-degree-nine-diagonal-contact-line-cut.md) close the **entire** \(z\)-parallel line case when \(D_V\) has hyperplane class, via either this kernel or the exact fixed Mordell score-class code. The \(s\)-parallel case is cyclic, and arbitrary noncollinear contacts are not assumed away.
+* Exact regressions passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-general-columns-effective-pitches-and-diagonal-contact-lines).
+
 ## Latest checkpoint: nonflat contacts and native rectangle reductions
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

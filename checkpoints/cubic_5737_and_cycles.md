@@ -2567,3 +2567,73 @@ regular residue has a unit derivative by the true immersion.
 Remaining high charts, genuine shears and generic shared
 geometry are not assumed. Prioritize the independent generic
 depth-one and depth-two means alongside these special cuts.
+
+
+## Follow-on: general columns, effective pitches and diagonal contact lines
+
+**State:** Original unrestricted scalar eighth, generic true
+depth-one signed mean and weighted depth-two lengths remain
+OPEN. Equal-resultant all densities and the many explicitly
+marked sectors stay closed.
+
+**Native depth-two:** For (fixed or polynomial-height) integral
+\(k\), the true column polynomial acquires \(4ka\) and
+\(K_b=4C+q^4b^3+4kb\). Rational root \(r\) is integral by
+monicity/denominator; exact \(f(r)-f(v)=q^2K_b/4\) pins
+\((r,v)\) from \(z\)-pair, \(q,b\) when \(K_b\ne0\).
+The gcd governs the prime support via \(3r^2+k\), but
+the exact norm level is \(-3r^2-4k\), so keep the two
+different singular sets. In either singular set choosing
+the actual \(v\) attaches \(q\) by its nonzero score and
+recovers \(D\) after \(b\); one true simple \(q^2\) branch
+and its squareclass give only \(O(1+\sqrt{M/Q^2})\) actual
+\(u\) possibilities even in a shifted interval. Both exact
+critical fixtures have six distinct roots and three genuine
+square contacts at derivative-separated rows. All rationally
+reducible columns, \(K_b=0\), and participating repeated
+\(K_b\) columns cost \(M^\eta n^2(1+M/Q^2)\), below
+the original depth-two extraction. The resulting disjoint
+irreducible polynomial roots make multiquadratic projections
+work regardless of sign or \(k\); no moving starts menu
+is forced.
+
+**Native depth-one:** In the large actual effective pitch sector
+write \(B=m\rho^2\) with short \(|m|\le K\) and \(\rho\mid s\).
+The negative graph at a fixed m has divisor-size codegree
+by the nonzero difference of squares. The positive counterpart
+enforces \(s\ne0,w=A-B\ne0\), so \(\rho\) attaches to the
+actual positive gap and both true \(p,q\) attach to the
+nonzero closure once \(m\) is given. This yields the global
+positive bank population \(M^\eta K n^2\) and the real
+second-moment majorant \(S\) in STATUS. The output is
+\(\sqrt{S\mathcal E_4}\) relative to the excessive fourth
+record. Separately, exact true Cauchy on one own \(p\)
+digit matches both actual closure and diagonal defect
+modulo \(p^2q\) at one \(P\) factor, even after paying
+crossed root repetitions; higher-digit equality is not
+automatic. Work now on generic small pitch / large moving
+defect and the remaining exact opposite-square pair mean.
+
+**Genuine even-t degree nine:** The rational normalization
+coordinates \(u,y=t/V(u)\) both have one denominator
+lattice per chart, the second by \(y^2=W(u)\).
+Fixed scaling gives a genuine integral Weierstrass model
+and makes controlled 2-division sufficient via the
+documented rank/integral-point estimates. On the actual
+diagonal cubic \(D_0\), \(\operatorname{div}(t^2|_{D_0})\)
+is \(2D_V+D_W\) (on the plane quotient, subtract the
+common \(s=0\) intersection). If \(D_V\sim H\) then
+both degree-three divisors are true line cuts; their
+highest terms force a shared coordinate direction.
+For \(z=c,z=d\) one obtains \((1+3\kappa S)V^2 W
+=-4\kappa(Z-c)^2(Z-d)\). An irreducible \(W\) divides
+\(Z-d\), forces \(c\ne d\), and leaves one rational
+simple root and one double root of \(1+3\kappa S\).
+The original trace coefficients then give the fixed
+Mordell code \([8(a-b)]^2=(4\nu)^3+4\) and a globally
+subpower set of actual score cubeclasses. Thus this
+entire z-parallel branch reaches the absolute sixth
+scale. The s-parallel cyclic and noncollinear high-height
+sectors are not covered. A uniform genus-two twist
+shape bound, even if proved, would count charts per
+score and not by itself bound per-chart points.
