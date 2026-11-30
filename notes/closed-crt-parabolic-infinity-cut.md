@@ -272,3 +272,5 @@ There is also no claim that a general closed path lies
 on a rational conic, that a short list of its directions
 can be supplied, or that a direction with zero leading ordinary
 signed defect meets the transverse tests.
+
+See the [uniform constant-ordinary-defect classification](constant-ordinary-defect-parabolic-square-mean.md) for the stronger cut with no prescribed curve or leading direction.

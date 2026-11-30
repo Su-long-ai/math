@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: complete constant-defect parabolic cut and linear-defect closed cut
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [All constant-ordinary-defect parabolic conics](notes/constant-ordinary-defect-parabolic-square-mean.md) have \(O(M^\eta n^4)\) exact square mean across an arbitrary actual input, with neither direction nor curve supplied. The coefficient normal form gives either an absolute sparse Pell chord bank or a resonant constant-center family with divisor-many centers per nonzero level. The result extends to every fixed integral cubic by depression. It removes the entire stratum in either marked block, including the inner conic of the depth-six open witness. The narrower [moving-slope norm](notes/parabolic-chord-norm-square-mean.md) has subfamily bounds and a depth obstruction of its own.
+* [Linearly varying ordinary defect](notes/matched-parabola-variable-defect-directions.md): a nonzero degree-bounded polynomial resultant confines the matched infinity directions to polynomial height from one actual point. At fixed nonzero pure-cube level there are \(O(M^\eta)\) such line-free conics and \(O(M^\eta n)\) actual points. This eliminates the entire linearly varying parabolic stratum of the closed marked branch via its raw square count, and the nonautomatic-\(p\) part of the open branch even after summing \(q\). It does not control automatic open lanes or quadratically varying ordinary defect.
+* [Automatic q-axis shape](notes/automatic-q-parabolic-square-lift.md): a true squared-CRT-injectivity cut and one more exact residue digit force a missing square-root height gain when ordinary defect is constant. At moving carry they instead give a necessary polynomial form, not a bound on the scalar mean.
+* [Genuine secant-Galois obstruction for disjoint ordinary rows](notes/closed-crt-square-secant-galois-obstruction.md): two exact nonzero closed squares with growing \(m\), simple true depths and primitive public conditions can both be line-free and meet a secant third point with no line of degree at most two. **Their row sets are negatives across the blocks**, so this witness is removed by the optional signed-row or squared-cell cut; it is not a witness in that finer residual, nor a mean counterexample.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-uniform-parabolic-strata-and-galois-limitations): automatic open lanes and nonparametrized genuine cubes remain. New [Lean coefficient identities](GoldbachResearch/CrossedNormResultantAlgebra.lean) build without sorryAx; finite symbolic certificates remain separate.
+
 ## Latest checkpoint: arithmetic separation of exact closed square pairs
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

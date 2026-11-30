@@ -1111,3 +1111,58 @@ parallel axis and linear varying ordinary defect is only
 a subproblem. Do not replace the remaining generic
 statement by a bound for prescribed charts, modular
 banks, or pointwise tests at one score.
+
+
+## Follow-on: uniform parabolic strata and Galois limitations
+
+The [constant-ordinary-defect parabolic theorem](../notes/constant-ordinary-defect-parabolic-square-mean.md)
+removes an entire family at once, without an externally
+supplied direction or choice of curve. For every fixed
+integral cubic its true square mean is \(O(M^\eta n^4)\).
+At a nonzero level, the quadratic coefficient comparison
+gives either an absolute Pell chord bank or a resonant
+constant-center label whose fixed-score choices are signed
+divisors. This removes either block of the coherent
+marked count within the strict balanced margin. In
+particular the inner block of the earlier depth-six
+open obstruction is on this now-removable entire
+constant-defect stratum. The moving-slope special-family
+proof and the separate Lean identities do not establish
+any upper outside the stated strata.
+
+The [linearly varying pure-cube parabolas](../notes/matched-parabola-variable-defect-directions.md)
+have polynomial-height matched infinity directions
+by a nonzero resultant in the genuine actual coordinates
+at one point. Bounded-height rational residual lines
+then give \(O(M^\eta n)\) actual points per exact
+level, uniformly across those conics. In the closed
+branch the raw real square total is \(O(M^\eta n^3)\):
+thus the relevant mean is \(O(M^\eta n^4)\) even with
+automatic CRT lanes. In the open branch only the
+nonautomatic-\(p\) lanes have the target-normalized
+upper after summing \(q\). A [local automatic-axis form](../notes/automatic-q-parabolic-square-lift.md)
+uses squared CRT injection and shows that higher score
+depth can still correspond to true gaps of depth one.
+
+A [genuine two-square secant obstruction](../notes/closed-crt-square-secant-galois-obstruction.md)
+achieves an exact common nonzero score and physically
+macroscopic disjoint roots for actual \(p,q,m\) in
+their critical bands; the endpoint directions and the
+nontangent third point have no rational or quadratic
+line by a reproducible residue certificate. This is a
+pointwise obstruction **only for ordinary disjoint vertex
+sets**. Its symmetric squares have opposite row sets
+and identical squared cells across blocks; the already
+available optional signed-row/squared-cell pruning
+removes it. A witness surviving that finer pruning is
+not established by this construction.
+
+**Next:** in the open branch, determine whether automatic
+own-prime lanes with linearly moving defect can carry the
+forced mean; keep their exact depth and the shared actual
+input, not independent congruence models. In the closed
+branch use fully separated true integer scores after
+excluding both kinds of zero-leading parabolas, or find
+another arithmetic input for their pair mean. None of
+the geometric pruning implies a generic conic covering
+or resolves the unrestricted main inequality.

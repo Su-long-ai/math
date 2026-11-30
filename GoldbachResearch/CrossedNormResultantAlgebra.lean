@@ -267,4 +267,21 @@ theorem closed_crt_fixed_corner_carry_product {R : Type*} [CommRing R]
   dsimp
   ring
 
+/-- Cleared coefficient comparison in the constant-ordinary-defect
+parabolic normal form, after eliminating the center sum. -/
+theorem constant_defect_parabolic_coefficient_identity {R : Type*} [CommRing R]
+    (H A B C t : R) :
+    let l := A * t + B
+    let W := t * l + C
+    16 * H * W ^ 2 + H ^ 3 * l ^ 2 - 16 * H * t * l * W + 64 * H * t ^ 2 =
+      H * (A ^ 2 * H ^ 2 + 16 * A * C + 64) * t ^ 2 +
+        2 * H * B * (A * H ^ 2 + 8 * C) * t + H * (H ^ 2 * B ^ 2 + 16 * C ^ 2) := by
+  dsimp
+  ring
+
+/-- Clearing a nonzero denominator in the actual Pell chord label. -/
+theorem parabolic_pell_chord_identity {R : Type*} [CommRing R]
+    (K g : R) : (K ^ 2 - g ^ 2) ^ 2 + (2 * K * g) ^ 2 =
+      (K ^ 2 + g ^ 2) ^ 2 := by ring
+
 end GoldbachResearch
