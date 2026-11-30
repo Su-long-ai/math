@@ -236,3 +236,34 @@ verifies the expansion, finite implicit-degree statement and
 a 10-by-10 determinant on a full range of distinct digit residues.
 The modular test tuples are not asserted to be actual scalar
 equalities.
+
+
+## 4. Combining the resulting curve with the true row lattice
+
+One can reduce the local projection bound further **after** the row-wide
+determinant has supplied its auxiliary curve. Take a reduced two-vector
+basis of the actual \((C,\lambda)\) lattice modulo \(p,q^2\) from the
+[line cover](anchored-hexagon-third-row-lattice-lines.md). Its covolume is
+\(p q^2\); let \(\ell\) be its shortest length. In the induced coset chart
+the two box sides are \(\ll(M/q^2)/\ell\) and
+\(\ll(M/q^2)\ell/(p q^2)\) by constant-angle lattice reduction. The
+coordinate change has polynomial-height rational coefficients and
+preserves irreducibility and total degree. If one side is bounded,
+the original lattice parallel-line count is already subpower (including
+the fixed exceptions budgeted there).
+
+Otherwise let \(b_1\ge b_2>0\) be the resulting two box exponents,
+with \(b_1+b_2=1-6\beta-\alpha\) up to arbitrarily small margin.
+For a geometrically irreducible projection component of total degree
+\(e\ge3\), its rectangular weighted degree is at least \(e b_2\).
+Using only the basic rectangular bound \(B\ge D\) gives a point count
+\(M^\eta n^{b_1/3}\). The independent line cover gives \(M^\eta n^{b_2}\).
+Thus their joint degree-\(\ge3\) bound has exponent
+\[
+ \min(b_1/3,b_2)\le (1-6\beta-\alpha)/4
+\]
+and for equally sized exponents this improves further to
+\((1-6\beta-\alpha)/6\). The low-degree nonvertical components and
+constant-length components still use the separate cases above.
+This local improvement does not weaken the condition for obtaining
+the auxiliary curve, or force few actual third rows.
