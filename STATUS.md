@@ -2,13 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: adaptive auxiliary equations and moving modular selectors
 
+**The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** One auxiliary condition now suffices in a genuinely adaptive two-anchor count, but it is not forced throughout the diffuse primitive remainder.
 
-
-
-
-
-
+* [Separable equations after two actual anchors](notes/two-anchor-separable-polynomial-cut.md): \(M^\eta n^3\) for six actual roots (and \(M^\eta n^5\) for eight) with one exact nonredundant, slot-specific polynomial relation in addition to the primary equality. The proof is coefficient-uniform and allows parallel slots, including all but one at a common slope. This bounds any genuine degree-bounded algebraic cut whose interactions can be exposed by freezing two roots, and adaptive nonzero binary norm constraints on two such labels. An independent audit checked the exponent and the uniform use of Wooley.
+* [Prime-power and prime-average versions](notes/two-anchor-separable-polynomial-cut.md#5-one-auxiliary-prime-power-congruence-with-actual-occupancy): the deep regular congruence bound can use **actual** residue occupancy from the final weighted cells in Wooley's argument. A separate divisor argument gives the correct shallow \(p^2\) **average** at critical density without regularity, even with moving offsets, when the slot polynomials are fixed across the primes. It does not give the uniform shallow bound at a specially selected prime.
+* [Moving modular defect filters](notes/moving-modular-defect-selectors.md): arbitrary primitive homogeneous directions on the actual ordinary/square defects, changing with a composite \(q=p_1p_2\asymp n^2\), have a target-scale average in the exact scalar fibre. Nonzero determinant incidence makes this independent of the choice of slope. The affine version uses three primes. Fixed-degree algebraic tags can already vary among roots at individual primes, by enumerating nonzero resultants and solving exact rational-coordinate equations on the zero branch.
+* [Noncoverage examples](notes/fixed-two-anchor-primitive-ap-obstruction.md): one critical-size sparse set has \(\Theta(n)\) true tuples sharing the **same** two marked roots, passing public and long cross-primitive checks; a list of short score progressions needs \(n^{1-o(1)}\) members for squarefree steps and at least \(n^{2/7-o(1)}\) for arbitrary steps. This is only a pointwise obstruction for those anchors; other relations remove the example and no energy-scale counterexample follows. A [separate transverse line](notes/primitive-transverse-cubic-line-witness.md) independently checks all marked triple and resultant square/cube separations.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-adaptive-separable-and-moving-modular-defect-cuts): keep the exact primary phase to eliminate the terminal occupancy loss at deep regular moduli, and couple the resulting local estimates to primitive signed sieve weights. Exact or modular selectors are useful only with independently proved coverage at the target scale; do not infer such coverage from the displayed examples or a moduli average.
 
 ## Latest checkpoint: score congruences and the prime-square digit obstruction
 
