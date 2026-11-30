@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: sharp curved-gap chord energy and primitive fibre expansion
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Curved-gap chord energy](notes/cubic-gap-curved-chord-energy.md): every actual weighted long-chord subset has sharp \(O(M^\eta (\sum w^2)^2)\) fourth energy after lifting to \((h^3+4kh,V)\), or equivalently \((V,L)\) with \(L=hS^2\). This proves divisor-many lifts for each genuine exact \((d,N\ne0)\) actual-center norm row. It is not the ordinary planar chord result or a bound for the scalar projection. [Finite checks](experiments/curved_gap_chord_energy_checks.py) include the absence of projected distinct-vertex four-cycles in nonzero \(L\)-fibres.
+* [Primitive fibre expansion](notes/primitive-center-fibre-expansion.md): same-score actual center quotients have near-maximal fixed-order signed-sum and product expansion under independent weighted sampling. Even whole-outer-adaptive rational GAPs of rank \(o(\log\log M)\) and polynomial side lengths are too small, without imposing generator height. Independent bad-pair bounds do not transfer to root-shared cycles; the included model separates those laws.
+* [Simple-pole and re-pairing obstruction](notes/repaired-center-simple-poles-and-primitive-overlap.md): the formal true square relation is unramified at \(\Gamma=\infty\); generic alternate center quotients are algebraically independent at fixed score. [One genuine family](experiments/repaired_center_overlap_checks.py) has long roots and bounded disjoint-score gcds but two same-block re-pairing denominators sharing a macroscopic factor. This is a pointwise counterexample only.
+* [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean): two further chord identities pass full build (1790 jobs), with propext and Quot.sound and no sorryAx in those statements. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-curved-chord-energy-and-the-missing-projection-transfer).
+
 ## Latest checkpoint: primitive center denominators and outer-adaptive pole cuts
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

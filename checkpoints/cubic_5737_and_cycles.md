@@ -783,3 +783,43 @@ it does not directly produce those auxiliary curves.
 The independent \(p^2\) weighted trace remains a separate
 concrete bottleneck, with a verified primitive pointwise
 witness against local exclusion. Main proof OPEN.
+
+## Follow-on: curved chord energy and the missing projection transfer
+
+One part of the original long-chord question is now sharp,
+with a different horizontal coordinate. For every actual
+weighted subset of the cubic chord cloud
+\((g(h),V)\), \(g(h)=h^3+4kh\), the fourth additive
+energy is \(O(M^\eta(\sum w^2)^2)\), uniformly for
+arbitrary long chords. It is the same lift as \((V,L)\),
+\(L=hS^2\). The multiplier-zero real norm resonance is
+controlled by the raw nonzero \(L\)-divisor fibre.
+This proves a further exact actual profile
+\((d,N\ne0)\) with divisor-sized lifts.
+[Proof and regression](../notes/cubic-gap-curved-chord-energy.md).
+It does not prove ordinary-horizontal Lai--Wu at arbitrary
+length or a bound on its scalar projection.
+
+At representative exact levels, actual primitive center
+quotients are near-maximally expanding under fixed-order
+exact sums and products. Low-rank rational carriers,
+even with arbitrary unknown generators, cannot house
+the excess. [Weighted sampling and cycle barrier](../notes/primitive-center-fibre-expansion.md).
+Ordinary root-shared cycles do not imply an independent
+law for the two primitive denominators, and simple pole
+analysis shows no forced ramified rational-function identity
+in the freely parametrized first block. The [actual re-pairing
+overlap witness](../notes/repaired-center-simple-poles-and-primitive-overlap.md)
+limits shortcuts across **adjacent** gaps, not the paired
+whole-outer mixed gcd theorem.
+
+**Continue on a transfer using actual root structure.**
+Either show that high scalar projection energy forces an
+arithmetically restrictive structure in \(L\) or \(g(h)\)
+at a scale where the all-subset curved cloud bound can be
+invoked, or prove a quantitative weighted bound on the
+actual depth-two norm differences. Trying to derive a
+universal rational identity from exact score alone is
+excluded by the simple pole; arithmetic concentration
+or a different operator estimate is needed.
+Main theorem remains open.

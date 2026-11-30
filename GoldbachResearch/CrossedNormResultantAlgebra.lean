@@ -125,4 +125,20 @@ theorem parabolic_determinant_cubic_convolution {R : Type*} [CommRing R]
     3 * (u ^ 2 * w - u * w ^ 2) = u ^ 3 - w ^ 3 - (u - w) ^ 3 := by
   ring
 
+/-- Cubically bending the actual horizontal gap gives the two-label
+chord relation without any division. -/
+theorem curved_gap_score_label_identity {R : Type*} [CommRing R]
+    (x y k : R) :
+    4 * (((x ^ 3 + k * x)) - (y ^ 3 + k * y)) =
+      (x - y) ^ 3 + 4 * k * (x - y) +
+      3 * (x - y) * (x + y) ^ 2 := by
+  ring
+
+/-- Difference across one endpoint of the genuine norm fibre. -/
+theorem actual_center_tag_row_difference {R : Type*} [CommRing R]
+    (x y z : R) :
+    (x - y) * (x + y) ^ 2 - (x - z) * (x + z) ^ 2 =
+      (y - z) * (x ^ 2 - x * (y + z) - (y ^ 2 + y * z + z ^ 2)) := by
+  ring
+
 end GoldbachResearch
