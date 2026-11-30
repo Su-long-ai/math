@@ -1880,3 +1880,87 @@ For the original weighted quartic, examine the additional
 actual pair-root discriminant on the moving elliptic base;
 a supplied fixed-j arithmetic input is not an automatic
 normalization across anchors.
+
+
+## Follow-on: true rectangle resonances, varying-j integral transport, and signed divisors
+
+**State:** The unrestricted \(M^\eta n^5\) scalar
+eighth and the all-depth-two sixth upper remain OPEN.
+The real conditional off-diagonals below are now closed
+but not inferred on arbitrary true collisions.
+
+**Depth one.** The actual four-root discriminant has both
+side and both diagonal quadratic pivots. All side resonances
+give a homogeneous true center norm and cost \(M^\eta n^2\)
+globally by actual divisor reconstruction. For both diagonal
+resonances, \(\rho=\prod_\ell\ell^{\min(v_\ell t,\lfloor
+v_\ell B/2\rfloor)}\) gives mod \(B/\rho\) actual root lanes.
+Because \(\rho^2\mid B=x+y\) and \(\rho\mid 2x\), the first
+actual diagonal pair itself costs \(n\min(n,1+M/\rho^2)\) in a
+dyadic lane. The real remaining diagonal lives in a height
+interval \(O(|B|)\) on the common-sign piece. The product
+gives \(M^\eta n^{5/2}\) true tuples, and the pinned partner
+then costs \(W\), strictly below \(B_4\) when
+\(3a+3\beta<2\delta\). The nonresonant projection count
+remains open without independently supplied pivot lists.
+The alternate-\(p\) high gcd from two true matchings
+separately forces genuine equal \(q\)-length at cutoff
+\(CM/Q\), giving an exact signed joint-minor subtraction.
+
+**Original off-diagonal weighted quartic.** Instead of a
+bounded-height rational point map with a moving denominator,
+treat the exact plane chart as quadratic in \(V\). The
+discriminant is a true cubic in the integral \(H\), with
+polynomial numerator \(Z\), so a fixed integral scaling
+preserves genuine integrality. A rational 2-isogeny or
+a fixed 2-division field makes the rank sublogarithmic,
+and the HV bound gives actual divisor-size after the
+original five anchors even with varying \(j\). A moving
+field has explicit \(D_K^{0.112}\) loss, not an unexplained
+coefficient panel. The fixture \((1,10;6,11)\) and
+\((3,4;5,8)\) at \(d=-546\) really is resultant off-diagonal.
+No general forced chart or isogeny is asserted.
+
+**Depth-two cycles and original primitivity.** Use a
+known candidate \(A\)-length in its true \(pq^2\) progression
+to fill a hole through the nonzero coupled norm, while the
+last two B centers are solved by the two moment equations.
+This permits \(s\) nonadjacent holes at cost
+\(M^\eta(1+M/(P Q^2))^{s-1}\sum_q J_q^{k-s}\).
+At the original odd affine-record measure separately
+reflect signed actual roots, so the two marked disjoint
+generic signed score sums obtain the same large shared
+divisor deletion as ordinary differences. Do not transport
+that deletion through an unrelated auxiliary fourth count.
+
+**Runnable successors.** Sum the remaining nonresonant
+true pivot pair possibilities over the two actual matching
+directions at the required signed alias scale; the four
+exact norm formulas can be used without assuming a free
+small menu. For length cycles test the exact colored
+voltage route where two separate B-square subtotals isolate
+two holes and random 2-path matchings restore the original
+distinct-cycle exponent. Compare real voltage translations,
+the actual remaining turn moment upper and the original
+near-threshold lower. On the true moving elliptic chart,
+look for an independently forced low-degree resolvent
+condition or use the final real pair-root square to remove
+the generic moving 2-division field. None has yet been
+inferred from arbitrary original equality.
+
+
+**Colour update, already proved.** Split degrees and dye the
+true underlying A lengths. Independent B matchings produce
+a positive-probability support of high effective degree.
+A distinct projected cycle has its matching realization
+probability \(O(d^{-m})\) at its true distinct B middles,
+so averaging exactly restores the full \(d^{2m}/\mathsf R\)
+projected count at unchanged three-voltage size. The two
+B-square subtotals at opposite missing A colours turn the
+four centers into two known means and one genuine binary
+norm. If every nonadjacent cross-colour pair has zero norm,
+the cross-complement graph is connected and a supplied
+donor recovers the missing equal-and-opposite valuations.
+Thus no free length or center remains. The remaining turn
+moment comparison is still insufficient at small \(\delta\);
+verify any new joint bound at (1) of the linked note.

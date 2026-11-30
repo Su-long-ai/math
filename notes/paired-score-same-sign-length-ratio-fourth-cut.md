@@ -350,3 +350,73 @@ subcount (2) is power-small. This uses a Fourier test
 of the actual sharp indicator, not a claim that the
 marked term's absolute value, or any arbitrary weighted
 subcollection on the minor samples, is pointwise small.
+
+## 5. A lower gcd cutoff for the alternate own-\(p\) pairing
+
+There is a different unconditional true subfamily that uses
+**both** actual pairings. Consider two opposite fourth slots,
+say \((x_1,y_1)\) and \((x_3,y_3)\).
+Their own-\(p\) comparison chords are
+\[
+        D_x=x_1-x_3,\qquad D_y=y_1-y_3.
+\]
+Both are genuine \(p\)-strides. Suppose the two native
+ordinary \(q\)-chords live in **distinct** real \(q\)-rows.
+Then \(D_x\equiv D_y\not\equiv0\bmod q\), by the actual
+two native matchings. Write \(D_x=g a,D_y=g b\) with
+\(g>0,\ (a,b)=1\) and signed integral \(a,b\).
+The common divisor is a \(q\)-unit, so
+\[
+                             a\equiv b\bmod q.             \tag{5}
+\]
+For the defined high-gcd sector \(g>C M/Q\), with a fixed
+constant \(C\) larger than the true height-range constants,
+one has \(|a-b|<q\), and (5) forces \(a=b\).
+Thus the two native ordinary lengths really are equal:
+\(x_1-y_1=x_3-y_3=h\).
+Their equal length is now a **consequence** of the two
+different actual pairings and the gcd size, not supplied.
+
+Pin the other two whole true \(q\)-chords. Their exact
+scores fix \(D=v_1-v_3\), which cannot be zero on a
+common nonzero-sign root piece here:
+\[
+           D=3h(y_1-y_3)(y_1+y_3+h).
+\]
+The middle factor is nonzero by the actual distinct
+\(q\)-rows, and the last is a nonzero signed root-center
+sum. Divisor enumeration of these three factors therefore
+fixes \(h,y_1,y_3\) with \(O(M^\eta)\) lifts.
+The same \(W^2\) pinned mass and genuine row/label sums
+give an unconditional \(O(M^\eta n^4/(P Q))\) upper.
+The threshold \(M/Q\) concerns the gcd of the two
+**alternate** own chords, not the native-length gcd
+in §1. There is no assertion for the same-\(q\)-row
+branch of this implication.
+
+More generally for \(g\ge M/K\), (5) limits the possible
+signed primitive slope pairs to \(O(K^2/Q+K)\).
+At a fixed signed slope the same norm proof as in §3
+now applies to the **alternate** chord comparison
+\(f(x_1)-f(x_3)-[f(y_1)-f(y_3)]=D\).
+This gives \(O(M^\eta n^4(K^2/Q+K)/(P Q))\)
+on its nonresonant \(D\ne0\) sector, including the
+definite form when \(ab<0\). For \(K\ge Q\),
+the benchmark ratio is at most
+\(M^\eta K^2P^4Q^2/n^{2+2\delta}\).
+The pure-cube depth-one nonresonance shortcut from §3
+does **not** transfer to these alternate chords, which
+are \(q\)-units by hypothesis; the broader-\(K\) result
+must genuinely retain nonresonance. The small-\(K\)
+equal-slope cut above has no such qualification.
+These sectors can be positively subtracted at the
+exact coefficient, and signed-transferred as in §4.
+
+In the growing-prime fixture of §2, use slots \(4,2\),
+which have distinct regular \(q\)-rows and exactly
+equal native lengths. Their two alternate gaps are
+both \(-ps/2\), so \(g\asymp p^5 h\asymp M/p^2\).
+It exceeds \(C M/Q\) by a fixed power if \(2a<b\)
+with margin. Thus the alternate gcd branch is genuinely
+nonempty with all four native depths exactly one,
+at its claimed \(R_1\ne R_2\) fixture.

@@ -150,3 +150,75 @@ one-sided upper for a fixed \(q\) is \(P J_q/n\).
 Neither this improvement nor a large ordinary
 energy lower alone meets the generic small-excess
 cycle comparison.
+
+## 3. A sharper completion by choosing one actual A length
+
+There is a strict replacement for the \(n/P\) factor in (1):
+\[
+ O_{k,\eta}\left(M^\eta (1+M/(P Q^2))
+                                      \sum_q J_q^{k-2}\right).     \tag{5}
+\]
+This proof does not require the special sum \(A_{\rm tot}\ne0\)
+in (2); any two nonadjacent omitted \(A\) positions suffice
+when \(k\ge6\). Their four boundary \(B\) lengths are pinned
+from the supplied turns exactly as in §1. At least one whole
+\(B\) turn between two supplied \(A\) turns is available to
+recover the exact \(D\), the genuine \(z\)-pair, and the actual
+labels. Throughout this subsection \(f(X)=X^3\).
+
+Choose the genuine signed length \(\ell\) of one of the two
+omitted \(A\) turns, without choosing any new actual center.
+The common true \(p,i,z_A\) in its length graph fixes
+\(\ell\equiv i-z_A\bmod p\), and the original contacts fix
+\(\ell\equiv0\bmod q^2\). In its physical height interval
+there are only \(O(1+M/(P Q^2))\) candidates, with no free
+\(p\)- or \(q\)-band factor. At either of its two missing
+edges the actual \(B\) length \(h\) has already been recovered.
+Writing \(t,s\) for the actual \(A,B\) centers, the coupled
+score equation is
+\[
+                    3\ell t^2-3h s^2=4D-\ell^3+h^3 .     \tag{6}
+\]
+The right side is nonzero. The true \(D=z_B^3-z_A^3\)
+has \(q\)-adic valuation \(2\) or \(3\), by the original
+unit derivative at the nonzero true \(q^2\)-stride and
+\(q^4\gg M\). The two displayed length cubes are divisible
+by \(q^6\). Also \(\ell,h\ne0\). The uniform nonzero binary
+norm bound therefore gives divisor-many \((t,s)\)
+for **each** of these two edges, including the possible
+indefinite and split cases. This pins one whole hole.
+
+Now subtract its true contributions from the known
+\(B\)-column square and cubic moments. Only the two
+\(B\) centers at the other hole remain, with actual
+signed coefficients \(a=h_{\rm left}\), \(b=-h_{\rm right}\).
+Their equations are \(a s_1+b s_2=C'\) and
+\(a s_1^2+b s_2^2=D'\), in the notation of (3).
+The two boundary \(B\) lengths are distinct underlying
+signed lengths, so \(a+b\ne0\). Since \(ab\ne0\),
+eliminating one center is a genuine quadratic, and gives
+at most two candidates, even if its discriminant is zero.
+The two remaining \(A\) scores follow by adding the known
+\(D\); their nonzero actual binary differences recover the
+chords up to divisor multiplicity. This gives (5), a
+gain \(n^{2\beta}\) in the critical height range.
+
+More generally one may omit \(s\) nonadjacent true \(A\)
+turns for any fixed \(2\le s\le\lfloor(k-1)/2\rfloor\).
+There are two consecutive supplied positions to recover
+\(D\), and each boundary \(B\) turn has precisely one
+unknown chord. Supply just the true lengths of \(s-1\)
+of the holes, using the same progression at each.
+Equation (6) recovers both edges of each such hole, and
+the two remaining \(B\) centers are determined as above.
+For \(J_q\) as in (1) the resulting upper is
+\[
+ O_{k,\eta}\left(
+    M^\eta (1+M/(P Q^2))^{s-1}\sum_q J_q^{k-s}
+            \right).                                    \tag{7}
+\]
+This extension needs only the common cubic and the
+\(B\)-column square balance; it does not use the \(A\)
+square balance to predict the first omitted length.
+The choice of lengths is genuine, not a claim that a
+bounded list of them follows from the supplied turns.

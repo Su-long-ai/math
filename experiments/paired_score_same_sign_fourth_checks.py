@@ -71,6 +71,10 @@ def check(p):
     assert (4*d - hs[0]**3 - (-hs[2])**3) % (q*q)
     r1 = hs[0]*hs[2]*(xs[0]-xs[2])*(ys[0]-ys[2])
     r2 = hs[3]*hs[1]*(xs[3]-xs[1])*(ys[3]-ys[1])
+    dx, dy = xs[3]-xs[1], ys[3]-ys[1]
+    assert dx == dy == -p*s//2
+    assert dx % p == 0 and dx % q != 0
+    assert d == 3*h*dy*(ys[3]+ys[1]+h)
     assert r1 > r2 > 0
     assert hs[0]+hs[1]-hs[2]-hs[3] == (1-ell*ell)*h != 0
     qs = [x*x-y*y for x,y in zip(xs,ys)]
