@@ -204,10 +204,17 @@ that prime. Thus in actual moments of this block
  2t-3(A+B_0)Q_B+6AB_0 H_B\equiv0\pmod{(qr)^2}.
 \]
 For example \(f(C)-f(A)=(C-A)^2(2C+A-3B_0)\), so the congruence
-is an exact instance of higher-order divisibility, with true
-anchors. It mixes both actual plus roots and is not an
-independently specified scalar condition; this alone does not
-give an extra factor in counting a generic partner.
+is exact. It is also entirely a **Newton consequence**, not
+an independent higher-order condition: writing \(U=A+B_0\)
+and \(V=AB_0\), one has
+\[
+ 2t-3UQ_B+6VH_B=H_B(3UH_B-3Q_B-H_B^2)
+\]
+as a polynomial identity (eliminate the negative pair product).
+In particular divisibility by \((qr)^2\) already follows
+from \(qr\mid H_B,Q_B\), and supplies no extra generic
+counting factor. See the [local-lift calculation](partial-transpose-resultant-local-lifts.md)
+for the mixed form and its exact scope.
 
 At the dominant prime \(p>3\) the Jacobian of
 \((H_B,Q_B,t)\) in the four signed coordinates has any three
@@ -225,3 +232,5 @@ local argument alone, enforce another identity on \(H,Q,t\).
 The resultant still obeys its fixed polynomial identity
 in those moments. This local flexibility does not say that
 all such lifts occur in the same actual sparse integer set.
+
+The division-free Newton identity and gradient factorization, and the secant formula and uniqueness, are separately verified in [CRTHiddenRowAlgebra.lean](../GoldbachResearch/CRTHiddenRowAlgebra.lean). Lean 4.36.0 built all 1762 jobs; none of these four statements depends on `sorryAx` or a native reduction axiom. This only formalizes the algebra, not an integer count.
