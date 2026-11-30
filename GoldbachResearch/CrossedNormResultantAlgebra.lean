@@ -284,4 +284,18 @@ theorem parabolic_pell_chord_identity {R : Type*} [CommRing R]
     (K g : R) : (K ^ 2 - g ^ 2) ^ 2 + (2 * K * g) ^ 2 =
       (K ^ 2 + g ^ 2) ^ 2 := by ring
 
+/-- Four true contacts, with different crossed prime labels, divide
+the product of the actual cross factors before any scalar projection. -/
+theorem two_independent_cross_contacts_resultant_dvd (p q s x y x' y' : ℤ)
+    (h₁ : p ∣ x - y) (h₂ : p ∣ y' - x')
+    (h₃ : q ∣ x - x') (h₄ : s ∣ y' - y) :
+    p ^ 2 * q * s ∣ (x - y) * (y' - x') * (x - x') * (y' - y) := by
+  rcases h₁ with ⟨a, ha⟩
+  rcases h₂ with ⟨b, hb⟩
+  rcases h₃ with ⟨c, hc⟩
+  rcases h₄ with ⟨z, hz⟩
+  refine ⟨a * b * c * z, ?_⟩
+  rw [ha, hb, hc, hz]
+  ring
+
 end GoldbachResearch

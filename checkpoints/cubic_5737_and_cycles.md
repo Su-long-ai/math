@@ -1166,3 +1166,54 @@ excluding both kinds of zero-leading parabolas, or find
 another arithmetic input for their pair mean. None of
 the geometric pruning implies a generic conic covering
 or resolves the unrestricted main inequality.
+
+
+## Follow-on: independent crossed axes and true four-contact residual
+
+The [four-contact inverse](../notes/independent-cross-prime-four-contact-inverse.md)
+applies to the genuine target-scale pure-cube residual
+and not only to any supplied chart. Each surviving
+inner block has two actual \(p\)-strides and independent
+crossed \(q\)- and \(s\)-strides. The common exact \(d\ne0\)
+is a \(p\)-multiple, while \(q,s\) may each be open.
+Moderate bands \(b=c=1/4+\delta/16\), \(a=1/2+\delta/8\)
+work because \(pqs>n^{1+\xi}\) allows joint squared
+cell injection yet \(PQS<n^{1+\delta-\xi}\) is enough
+to deduct the genuine zero coefficient. Distinct-root
+and full public pruning are done after the nonnegative
+Fourier coefficient count, giving \(T/P\) up to logs
+on true unequal-resultant comparisons.
+
+The extra independent outer \(m\)-strides cost their
+own factor, not a fictitious inner coherence condition.
+The exact Cauchy transfer keeps actual \(p,d\), and
+a closed \(q\) or \(s\) label can be retained too by
+divisor counts on \(d\). The same true four-contact
+mixed lower is compatible with deleting pairs that
+share a root or meet small adaptive root-rank
+neighbourhoods. When both crossed labels close, use
+the actual simple \(p\times qs\) rectangle. When
+only one closes the fourth true root already lies
+in a pinned \(pqs\)-cell, but the second neighbour
+count is not a closed-grid mean. Neither assumption
+is forced for the both-open alternative.
+
+A separate [exact valuation filter](../notes/automatic-p-matched-parabola-depth-filter.md)
+for the variable ordinary-defect automatic own-\(p\)
+parabolic branch rules out \(p\)-depths 2, 4 and 5 precisely
+in the regular unit sector and bounds the coherent
+depth-at-least-ten terminal mean. Depth one has a true
+\(p\)-adic lift, not an actual integer construction,
+and the other finite depths are not closed.
+
+**Next:** use both genuinely nonzero crossed lengths
+with two different prime carriers after actual
+integer score equality. In the both-open case the
+prime tags have opposite positions and need not
+appear in \(d\); they cannot be retained in the
+Cauchy index for free. Examine whether a coupled
+divisor or true cofactor average can win from these
+two positions across the same \(A\), or use an
+independent approach rather than reiterating
+one-modulus projection. The generic upper remains
+open, even on this four-contact family.

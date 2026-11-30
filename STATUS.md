@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: two independent genuine crossed axes
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Four-contact structural inverse](notes/independent-cross-prime-four-contact-inverse.md): the full marked lower survives assigning a real prime on **each** crossed edge independently. At critical density an excess forces matched own \(p,p\)-strides and crossed \(q,s\)-strides with \(p\asymp n^{1/2+\delta/8}\), \(q,s\asymp n^{1/4+\delta/16}\). The three-axis squared cells are injective in the same actual input, yielding \(p^2qs\mid R\), actual unequal resultants and the full public predicate, with mixed lower \(T/P\) up to logarithms. Zero-score repeats give a real diagonal budget, so the proof does not allow both crossed primes at the square-root scale.
+* The same proof permits an independent smaller actual outer \(m\)-stride with lower \(T/(P n^\kappa)\) in its strict range. Exact Cauchy forces two vertex-disjoint four-contact blocks on the same \(p,d\); actual root rank neighbourhoods of bounded small power are excluded. Either crossed axis that divides \(d\) closes its own true rectangle, while neither open axis is assumed to divide \(d\). The raw totals are \(n^{4}/P\), \(n^3S\) or \(n^3Q\) in the corresponding one-axis case, or \(n^3\) when both close, with small losses; this is not a scalar square-mean upper.
+* [Regular automatic \(p\) parabolas](notes/automatic-p-matched-parabola-depth-filter.md): exact coefficient identities exclude scalar valuation depths 2, 4 and 5 under the stated unit hypotheses. Depth ten and higher can be removed from the older coherent marked mean for this stratum, while depth one really has a local lift. This is neither a rational depth-one construction nor a generic mean.
+* [Exact phase checks](experiments/independent_cross_prime_four_contact_checks.py) distinguish all four closure patterns. [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) verifies the true four-contact resultant identity.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-independent-crossed-axes-and-true-four-contact-residual): use the two independently marked nonzero crossed gaps, particularly when neither prime divides \(d\), to attempt a true joint exact-level estimate. Do not infer independent statistical behavior from the two PSD congruence partitions.
+
 ## Latest checkpoint: complete constant-defect parabolic cut and linear-defect closed cut
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
