@@ -2428,3 +2428,71 @@ depth-two structural counting. Continue the true
 nonresonant depth-one signed mean and weighted
 ordinary-turn branch; no generic ramified or common
 curve incidence is forced by a collision.
+
+
+## Follow-on: calibrated affine branches and integer quotient profiles
+
+**State:** Main scalar eighth and the independently marked
+generic depth-one and depth-two means stay OPEN. The new
+geometric cuts work at absolute scales but do not force
+common curve geometry from generic score equalities.
+
+**Affine calibrated exception.** If marked preimages
+\(P_i\) of one actual affine singular point have
+calibrated velocities \(v_i=d\varphi(W_{P_i})\) under
+the source elliptic invariant vector field and \(0\)
+is in their affine hull, every horizontal log coefficient
+vanishes: use lifts through the marked sections; their
+common affine target velocity \(V\) satisfies
+\(\omega(V,v_i)=c\) for all \(i\) since the contraction
+is exactly a holomorphic multiple of the invariant
+source form. Then the affine combination giving zero
+forces \(c=0\). This gives the real global proper
+source locus as in the ramification theorem, with at
+most 3 affine branch marks. In particular two parallel
+unequal speeds or three noncollinear calibrated vectors
+are enough, but an ordinary transverse node still
+survives. On a truly varying globally immersed family
+the affine evaluation has nonzero differential determinant
+everywhere over a suitable open of the image parameter
+curve. If \(C^2>m\), a degree-one evaluation would be
+a separated quasi-finite birational open immersion to
+the normal affine cubic. But two general members with
+different actual contact labels intersect at infinity in
+length exactly \(m\) and also have \(C^2-m>0\) intersections
+in affine, a contradiction. Do not infer properness or
+a convenient rational family covering all actual roots.
+
+**Even-t genuine quotient.** Write \(s=S(u),z=Z(u)\),
+\(\deg(S,Z)=(3,4)\), \(t=V(u)y,y^2=W(u)\) with \(V,W\)
+cubic and \(W\) squarefree. At a repeated root of \(V\)
+with \(W\ne0\), the two calibrated velocities are
+opposites \((\pm2y S',\pm2y Z',0)\), so use the first cut.
+Common roots with \(W\) give actual ramification.
+For a smooth plane quotient point use canonical \(u\)
+with the same leading term as \(z/s\) and translation
+killing the quadratic coefficient of \(S\). Actual integer
+\(s\) gives a fixed monic cubic denominator, so one fixed
+scaling makes \(r\) integer and polynomial height. For
+\(S_*(r)\) with leading fraction \(a/b\), both real and
+local polynomial product factorization put allowed \(r\)'s
+in bounded real intervals of width \(O((Mb/|a|)^{1/3})\)
+and subpower local profiles of common pitch at least
+\(b^{1/3}\). In a single true profile \(W/B\ll M^{1/3}\).
+At a fixed actual regular plane point, the resultant of
+the divided difference polynomials \((S_*(X)-S_*(r))/(X-r)\)
+and its \(Z_*\) mate is nonzero; otherwise one would have
+another preimage or vanishing normalization derivative at
+a smooth point. Hence good primes carrying genuine q-square
+contacts enforce \(q^2\mid r'-r\), enough to exclude all
+different same-profile mates by CRT at critical height.
+The same parameter with opposite sign \(t\) is excluded by
+true derivative separation \(q\nmid st\). A finite list of
+bad primes attaches to explicit coefficients/first actual
+point, but its partner count is not paid yet. The exact
+noncube \(s=0\) fibre identifies the remaining rational
+quotient parameter's trace-zero root as a rational
+combination of \(\sqrt[3]{L}\) and \(L^{2/3}\). Deflate
+\(Z\) by \(S\) and use this genuine cubic-field relation
+to handle opposite profiles or select a new shape cut.
+Don't transfer to nontrivially sheared \(t\) automatically.

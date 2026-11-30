@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: calibrated affine branches and integer degree-nine profiles
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Calibrated affine branch velocities](notes/elliptic-affine-branch-velocity-and-nonpencil.md) give the absolute geometric first-triple cut even at some immersed multiple points: if the affine span of at most three invariantly calibrated preimage velocities at one actual point contains zero, their common log contraction value is zero. This includes parallel unequal self-tangent speeds and noncollinear calibrated triple points, but **not** an ordinary transverse node. In the even-\(t\) degree-nine quotient it removes all repeated factors of the true square part and any factor common to the true squarefree part. For a varying globally immersive one-parameter family, genuine affine evaluation is étale; if \(C^2>m\), comparison of distinct contact labels at infinity proves that the generic affine point lies on more than one image curve of the family, so it is not an affine pencil.
+* [Even degree-nine true quotient profiles](notes/even-degree-nine-integral-parameter-square-contact.md) canonically normalize the rational \((3,4)\) quotient and clear the actual parameter denominator once per curve. The same archimedean interval and \(p\)-adic disc family have relative integer width \(O(M^{1/3})\), irrespective of the leading denominator. Good \(q\) outside a finite set attached by a true pair of difference-polynomial resultants forces \(q^2\) in the genuine parameter difference. Thus the same-profile regular good-prime sector has no distinct mate for \(q^2\gg M^{1/3}\) by a power. Opposite intervals/discs, the attached bad primes, and nontrivial shears remain open.
+* Both exact regressions passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-calibrated-affine-branches-and-integer-quotient-profiles). Neither result implies a generic curve selection or resolves the genuinely signed depth-one mean.
+
 ## Latest checkpoint: absolute ramified elliptic record cut and the natural contact label
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
