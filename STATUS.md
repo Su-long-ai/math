@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: six-root CRT hexagons and Vandermonde cube classes
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) eighth moment remains OPEN.** The sixth-root inverse narrows attention to an explicit matched arithmetic count, and a new multiplicative stratum of it is closed.
+
+* [Six-root CRT inverse](notes/six-root-crt-hexagon-inverse.md): \(T_6\ge n^{3+\delta}\), forced by \(T_8\ge n^{5+\delta}\), produces six distinct actual roots with equal scalar sums and two cyclic matching congruences, at most small prime pairs. The sharper nonreal trace error is controlled by \(2N\) vertex dimensions using the positive inertia of the actual weighted transfer, not by the number of edges. The reduction also works for any prescribed small coprime moduli (with a quantitative weaker count), including deep prime powers. An independent spectral proof and exact small-matrix audit checked the inertia bound.
+* [Vandermonde difference-product cube classes](notes/six-root-crt-hexagon-inverse.md#3-a-signed-symmetric-tag-and-what-remains): the ordered Vandermonde is congruent on both three-way matchings because the relative permutation is even. For pure or polynomial-height affine cubes, **one prescribed cube class of the same-side product of three differences** and one fixed signed triple score have only \(M^\eta\) actual lifts. Primitive gap shapes are bounded by the uniform diagonal ternary-cubic theorem; fixing the shape leaves a uniform binary Thue equation. This gives \(M^\eta n^3\) for the marked sixth-moment sector and \(M^\eta n^5\) for eighth collisions with that marked triple class after two singletons. For a fixed general cubic the same argument gives the weaker \(M^\eta(1+\min(n,M^{1/3}))\) fixed class/score bound, with a subpower exception for certain special shapes. The [finite checks](experiments/crt_hexagon_vandermonde_checks.py) cover 3,600 gap shapes and 600 signed CRT tags.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-six-root-crt-hexagons-and-vandermonde-classes): ordered Vandermondes congruent at the two actual primes need not share a rational cube class. The next independent target is a weighted average for the genuine nonzero-Vandermonde-difference hexagons, or a local signed score estimate strong enough to replace it. An \(M^\eta n^3\) hexagon average for arbitrarily small prime exponents would give the sharp sixth and hence the requested eighth bound.
+
 ## Latest checkpoint: a fifth-power CRT inverse and the actual reflection sieve
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) moment remains OPEN.** This is a structural inverse at the requested exponent, with a concrete modular link to a target-scale cut on the real square-sieve weights.

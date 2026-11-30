@@ -36,7 +36,9 @@ def bound_checks(nv, edges, walk_powers):
     row_l1 = np.max(np.diag(s.T@s))
     amplitude = max(b)
     tau = math.sqrt(row_l1*amplitude)
-    assert all(abs(z) <= tau+1e-8 for z in ev if abs(z.imag) > 1e-8)
+    nonreal = [z for z in ev if abs(z.imag) > 1e-8]
+    assert all(abs(z) <= tau+1e-8 for z in nonreal)
+    assert len(nonreal) <= 2*nv
     for power in walk_powers:
         assert abs(np.trace(np.linalg.matrix_power(b_nb,power))
                    - np.trace(np.linalg.matrix_power(direct,power))) < 1e-9
