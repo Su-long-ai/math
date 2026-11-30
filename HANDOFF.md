@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+**Latest proof update:** [the combined squareclass](notes/combined-mark-quadratic-class-bound.md) uniformly controls one class at a fixed exact level for all depressed cubics; [actual own-\(p\) paths](notes/axis-diverse-shared-root-theta.md) have genuine CRT recovery at both terminals. See [STATUS](STATUS.md#latest-checkpoint-combined-quadratic-classes-and-actual-double-terminal-paths) and the [durable next step](checkpoints/cubic_5737_and_cycles.md#follow-on-combined-quadratic-classes-and-actual-double-terminal-paths).
+
 **Latest proof update:** [actual root–colour theta](notes/exact-root-colour-cycles.md) gives a shared-endpoint exact reconstruction at one high fibre; [asymmetric depth one](notes/low-sixth-asymmetric-depth-one.md) strengthens the local direction information in its proved parameter windows. See [STATUS](STATUS.md#latest-checkpoint-actual-rootcolour-theta-and-an-asymmetric-depth-window).
 
 **Latest proof update:** [the exact cubic direction discriminant](notes/marked-primitive-direction-discriminant.md) and [two shared virtual chords](notes/shared-virtual-chord-moduli.md) give new true geometric and arithmetic constraints at one exact level. See [STATUS](STATUS.md#latest-checkpoint-exact-direction-discriminant-and-shared-virtual-centres).

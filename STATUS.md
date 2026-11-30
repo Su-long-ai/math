@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: combined quadratic classes and actual double-terminal paths
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Combined squareclass for every depressed cubic](notes/combined-mark-quadratic-class-bound.md): at a fixed nonzero scalar level \(d\), one prescribed rational squareclass of \(N_d(h)W_d(h)\) permits uniformly \(M^\eta\) integer ordinary defects \(h\), even when the normalized coefficient \(k\) varies within polynomial height. This uses two separated factors in a quadratic splitting field and a bounded-degree inhomogeneous norm; the exceptional resultant-zero case is included. No class-group conjecture and no comparable claim for \(N\) alone is used. Actual endpoint Legendre partitions make both factors unit squares at both retained crossed primes without a power loss. The earlier identical/finitely-predicted-class cut now works for this combined mark for all fixed cubics; the \(p,d\)-only and fully locked costs remain different (\(M^\eta n^5\) vs \(M^\eta n^4\)).
+* [True own-\(p\) paths with both terminals](notes/axis-diverse-shared-root-theta.md): genuine shared-root sixth-moment counts force first-axis diversity at the first own root and second-axis diversity at the other own root, with a power saving measured on the original mixed lower. At a high exact \((p,d)\) this gives many actual internally disjoint odd paths with common \(x_*,y_*\); first \(q\)'s are mutually distinct and last \(s\)'s are mutually distinct. Their true hidden mates and these labels recover both endpoint integers by CRT independently of \(d\), and an exact alternating hidden-chord sum is constant on all arms. This does not assert global rainbow labels or estimate the weighted number of independent exact supplied paths.
+* [Symbolic and finite regression](experiments/combined_mark_quadratic_class_checks.py) verified the resultant, factorization and 1768 nonzero local signatures; [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) checks the three new cleared ring identities (2774 build jobs). [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-combined-quadratic-classes-and-actual-double-terminal-paths).
+
 ## Latest checkpoint: actual root–colour theta and an asymmetric depth window
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

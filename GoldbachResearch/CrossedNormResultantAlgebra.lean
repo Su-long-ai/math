@@ -499,4 +499,33 @@ theorem shared_virtual_score_pair_discriminant {R : Type*} [CommRing R]
       (4 * d - h ^ 3 - 4 * k * h) * (2 * h ^ 3 + 2 * k * h + d) ^ 2 := by
   ring
 
+/-- For any depressed cubic, the new virtual score mark has a square
+remainder modulo the normalized whole-defect factor. -/
+theorem combined_whole_mark_square_remainder {R : Type*} [CommRing R]
+    (h d k : R) :
+    (h ^ 3 - 3 * k * h - d) ^ 2 + 12 * k * h ^ 4 - (3 * d + k * h) ^ 2 =
+      (h ^ 3 + 4 * k * h - 4 * d) * (h ^ 3 + 2 * h * k + 2 * d) := by
+  ring
+
+/-- On a true virtual chord, the new mark is the product of two
+actual quadratic endpoint tags, with the nonzero length a square. -/
+theorem combined_whole_mark_endpoint_product {R : Type*} [CommRing R]
+    (z w k : R) :
+    let h := z + w
+    let d := z ^ 3 + w ^ 3 + k * h
+    (h ^ 3 - 3 * k * h - d) ^ 2 + 12 * k * h ^ 4 =
+      h ^ 2 * (3 * z ^ 2 + 4 * k) * (3 * w ^ 2 + 4 * k) := by
+  dsimp
+  ring
+
+/-- The quadratic-field split is polynomial after clearing its
+coefficient relation. -/
+theorem combined_whole_mark_quadratic_factors {R : Type*} [CommRing R]
+    (h d k t : R) (ht : t ^ 2 = -3 * k) :
+    (h * (h + t) ^ 2 - d) * (h * (h - t) ^ 2 - d) =
+      (h ^ 3 - 3 * k * h - d) ^ 2 + 12 * k * h ^ 4 := by
+  calc
+    _ = (h ^ 3 + h * t ^ 2 - d) ^ 2 - 4 * t ^ 2 * h ^ 4 := by ring
+    _ = _ := by rw [ht]; ring
+
 end GoldbachResearch
