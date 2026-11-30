@@ -641,4 +641,23 @@ theorem virtual_deficit_cleared_pole_norm {R : Type*} [CommRing R]
   dsimp
   ring
 
+/-- Two true endpoint deficit polynomials share a nonzero horizontal
+root only at the sum of their endpoints (or in the equal endpoint branch). -/
+theorem reverse_virtual_deficit_difference {R : Type*} [CommRing R]
+    (h u v d k : R) :
+    let f := fun t => t ^ 3 + k * t
+    (f u - f (u - h) - d) - (f v - f (v - h) - d) =
+      3 * h * (u - v) * (u + v - h) := by
+  dsimp
+  ring
+
+/-- At the sum supplied by the two true endpoints the reverse
+deficit is their score sum minus the common exact level. -/
+theorem reverse_virtual_deficit_at_endpoint_sum {R : Type*} [CommRing R]
+    (u v d k : R) :
+    let f := fun t => t ^ 3 + k * t
+    f u - f (u - (u + v)) - d = f u + f v - d := by
+  dsimp
+  ring
+
 end GoldbachResearch

@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: reverse endpoint class rank and actual prime-power strata
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [All eight true odd channels private in each direction](notes/high-mixed-rectangle-completely-private-odd-contacts.md) on an original high mixed rectangle, even after arbitrary separately supplied known data of the two whole blocks. The row operator controls the real \(J\)-ridge explicitly. [One actual-root conditioning](notes/root-conditioned-bidirected-odd-moduli.md) preserves enough horizontal entropy to test against either full reversed role; an incidence allocation makes sixteen actual moduli pairwise coprime, with complete privacy against the other seven raw tags in their own direction. It also handles both directions of any fixed finite graph. Full privacy against **all** raw tags in the opposite direction is not claimed.
+* [Reverse endpoint class rank](notes/reverse-actual-endpoint-class-rank.md): the two channels of each of four supplied real roots become disjoint valuation directions of polynomials in the unknown true horizontal value. A primitive sum of \(r\) independent square roots has high plane degree; the uniform integral-point bound gives \(M^{2^{-r}+\eta}\) heights, or \(M^{2^{-r-1}+\eta}\) with an odd denominator pole. Along with one forward fixed-height norm this gives a weighted two-sided prune on its explicit small-class sector. A real linear shift supplied by the locked bottom sum removes the determinant loss on another conditional sector. Neither is an upper on unrestricted locked pairs.
+* [True large-\(q\) prime powers](notes/large-q-hexagon-prime-power-depth.md): two depth-three contacts force three, and the complete depth-three sector is unconditionally negligible at the true six-root scale. Common depth two would force ordinary additive energy \(\gg M^{-\eta}T/(nMP)\) and highly popular true ordinary gaps. A checked exact example has all strides at depth one with distinct unit derivatives and both total ordinary/squared defects only depth one. Thus no uniform extra ordinary Hensel digit follows. Three exact arithmetic regressions and [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) passed (2774 jobs). [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-reverse-endpoint-class-rank-and-actual-prime-power-strata).
+
 ## Latest checkpoint: actual odd endpoint channels and true six-root norms
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
