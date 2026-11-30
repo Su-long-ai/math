@@ -316,3 +316,59 @@ and \(e=1\), widths \(H\le N^{3/2-\rho}\) can meet this.
 There is no assumption that an arbitrary root block of radius \(X\)
 can be shortened or covered in this manner while preserving the
 needed score slice and its true mass.
+
+## 7. Exact fixed linear two-bin selectors
+
+
+For use with two distinct root bins \(B_i,B_j\), an exact
+linear selector can use unequal slopes. Take nonzero integers
+\(a,b\) of polynomial height and exact values \(h,t\) in
+\[
+ a(x-z)+b(y-w)=h,\qquad
+ P(x)-P(z)+P(y)-P(w)=t,\quad
+ (x,z)\in B_i^2,\quad(y,w)\in B_j^2 ,
+\]
+where \(P\) is a fixed cubic. On a monotone dyadic tail
+\([X,2X]\), for \(|t|\ll X^2\) with sufficiently small constant
+no opposite **chord** can have length zero off \((h,t)=(0,0)\):
+then the other nonzero chord score would exceed this size.
+In this regime the nonzero exact fibre has
+\(O_\eta(M^\eta\min(|B_i|,|B_j|))\) lifts.
+
+To see this, fix an actual anchor \(z\), and put
+\(u=x-z,\ v=y-w\ne0\).
+The true score equality implies
+\(v\mid t-P(z+u)+P(z)\), while \(au\equiv h\bmod v\).
+Multiplying through by \(a^3\) gives the fixed divisor condition
+\[
+                  v\mid a^3[t-P(z+h/a)+P(z)] .
+\]
+This is an integer of polynomial height. When it is nonzero,
+choose \(v\) at divisor cost, then \(u,x\) are fixed, and the
+remaining binary cubic difference is genuinely quadratic in
+\(w\) at fixed \(v\). If the displayed integer is zero and
+\(h\ne0\), the equation in \(z\) is a genuine quadratic,
+so at most two actual anchors are exceptional. At each such
+anchor choose \(x\) (at most \(|B_i|\) choices), and finish as
+before. When \(h=0,t\ne0\) no such exception occurs.
+Switch the bins for the symmetric bound. The exact
+\((h,t)=(0,0)\) fibre is bounded by
+\(O_\eta(M^\eta|B_i||B_j|)\) by fixing the two positive
+roots and using the nonzero binary sum divisor bound for
+the two negative ones on the fixed one-sign depressed tail.
+
+This does not by itself remove the packet summation loss.
+For equal-width bins of width \(H=X/K\), Taylor with two
+slopes and a standard Dirichlet rational approximation
+typically gives selector range
+\(O(1+\sqrt{H(H^2/X+Y/X^2)})\) for score tolerance \(Y\):
+with denominator \(\le Q\), the range is bounded by
+\(O(Q(H^2/X+Y/X^2)+H/Q)\), then optimize.
+One dense score cluster meets only \(O(K)\) bin pairs by
+monotonicity, but passing from all near pairs to same-bin-pair
+near pairs can lose that factor. Summing the exact
+fixed-slope bounds over bins incurs
+\(\sum_{i,j}\min(|B_i|,|B_j|)\le K N\).
+These losses do not supply a general balanced-rank-two
+upper; a stronger constraint across the packet pairs
+would still be needed.
