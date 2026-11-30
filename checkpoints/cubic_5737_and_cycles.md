@@ -2198,3 +2198,85 @@ populations still need a weighted upper after the split
 ratio class is removed. The nonresonant four-distinct
 depth-one torus comparison still has no automatic
 short rectangle label menu.
+
+
+## Follow-on: fixed high-genus shape curve closes nonzero-b sextics
+
+**State:** The unrestricted \(M^\eta n^5\) eighth-scale
+scalar collision target (the eight-root count), generic
+nonresonant depth-one signed mean, and generic nonshared
+depth-two sixth remain OPEN. The **entire true shared pure
+degree-six singular one-place genus-one branch** is now cut
+in the regular \(q^2\) extraction; the \(b\ne0\) proof itself
+does not need either regularity or a square contact.
+
+**Exact trace transport and rational exclusions.** The
+order-two function \(U\) translated to trace zero over
+\(\mathbb Q(s)\) satisfies \(U^3=P U+Q\) with \(P\) linear
+and \(Q\) quadratic. The actual trace-zero \(z+b^2s/4\)
+has expression \((s+\Gamma)U+A(U^2-2P/3)\).
+Newton traces give the two compact true formulas
+\(\mathcal P=-P(s+\Gamma)^2-3AQ(s+\Gamma)-A^2P^2/3\)
+and
+\(\mathcal N=Q(s+\Gamma)^3+(2/3)AP^2(s+\Gamma)^2+
+ A^2 P Q(s+\Gamma)+A^3(Q^2-2P^3/27)\).
+\(A=0\) gives a forbidden finite triple point;
+\(b-3A=0\) was the real sum-of-squares obstruction.
+At \(\Gamma=0\), successive coefficient comparisons force
+\(3(A/b)^2+9(A/b)+4=0\) with rational \(A/b\), impossible
+by discriminant 33. This obstruction is arithmetic:
+one of the irrational shape roots can be made into an
+actual degree-six **real algebraic chart**, not an
+integer root witness. At \(s=0\) the exact true norm
+gives \(L=-P(0)(3\Gamma^2-A^2P(0))^3/(81A\Gamma^2)\).
+It also forbids a geometrically cyclic \(s\)-cover for
+these rational \(b\ne0\) shapes, without forcing a value
+of \(j\) in the noncyclic case.
+
+**New full rational nonzero-b count.** Scale by the
+weights of \(b\), preserving the actual score cubeclass
+because the scaling is \(b^{15}\) in the score.
+Set \(a=A/b,\ R=\Gamma/b^3,\ v=P(0)/b^4\),
+\(\theta=v/R\). The exact \(s^4\)-coefficient fixes the
+quadratic slope \(\lambda\); its \(s^3\) coefficient
+determines the forcing constant \(b^{-6}\). The two
+remaining coefficients give genuine cubics in \(R\).
+Their resultant has one main degree-22 factor
+\(\Psi(a,\theta)\); the exceptional \(a=1\) requires the
+strictly positive real quadratic \(16\theta^2-27\theta+36\),
+and its other nontrivial rational factor gives either
+zero actual score or the irrational roots of
+\(27a^2-23a+4=0\). In mod 211 the leading-degree-ten
+specialization at \(a=3\) is irreducible, content is one,
+and the smooth point \((1,3)\) makes the reduction
+absolutely irreducible. The exact characteristic-zero
+discriminant has 32 simple values coprime to the leading
+coefficient, giving genus at least seven by
+Riemann–Hurwitz. Apply Faltings on the fixed normalization.
+There are only finitely many actual rational pairs
+\((a,\theta)\), and for each the nonzero constant
+coefficient of the earlier \(R\)-cubic makes its true
+\(R\)-fibre finite. Thus the exact \(\bar L\) is a fixed
+finite menu, and the original score is in a fixed
+finite list of rational cubeclasses. After two actual
+source roots the nonzero binary cubic norm leaves
+divisor-many source thirds; the target uses one freely
+chosen actual root and nonzero binary completion.
+The bound \(M^\eta n^3\) holds for all source triples at
+such scores, even without a shared-target hypothesis.
+This is rigorous ineffective finiteness, not a computed
+finite menu. See the deterministic exact certificate
+for the resultant and all gcd/ramification figures.
+
+**Runnable successors.** Continue depth-one independent
+jointly-minor mean and the nonshared depth-two weighted
+turn/derivative graph. Do not loop back to degree-six
+\(b=0\) or \(b\ne0\) once a real shared-degree-six chart is
+verified. A genuinely new geometry if useful: degree
+nine on the rank-one noncube surface has equation
+\(s^3+T F_2=0\); determine which leading pole combinations
+can support genus-one normalization and compare them to
+short actual affine or arithmetic labels before choosing
+a main route. Generic independent exact configurations
+do not acquire a shared chart from our finite incidence
+alone.

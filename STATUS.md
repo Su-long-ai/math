@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: Faltings closes the nonzero-b degree-six elliptic branch
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Fixed high-genus shape curve](notes/singular-sextic-shape-faltings-cut.md): every actual rational singular one-place degree-six \(b\ne0\) pure-cube chart has two normalized shape parameters on one fixed absolutely irreducible degree-22 plane curve. Its degree-ten projection has 32 distinct simple finite branch points by an exact discriminant certificate, giving geometric genus at least seven. Faltings then forces a fixed finite menu of original score cubeclasses, and the binary cubic norm gives the **absolute \(M^\eta n^3\) sixth count**, without a \(q^2\) condition, fixed \(j\), or fixed 2-division field. The menu is ineffective; no claim to have enumerated it is made.
+* [Exact trace and norm form](notes/singular-sextic-trace-norm-and-cubeclass.md) gives the short elimination, forbids the rational zero centroid shift by discriminant \(33\), and directly reads the actual score class. For nonzero \(b\) the centroid cover is not geometrically cyclic; its elliptic modulus is not inferred. The exact real algebraic holdout (not defined over \(\mathbb Q\)) distinguishes this from a blanket nonexistence assertion.
+* Combined with the [quadratic-jet theorem](notes/singular-elliptic-jet-global-square-contact-count.md), this closes the **whole shared singular degree-six pure elliptic branch** for actual regular square contacts. It does not force arbitrary triples to share any geometry, control the degree-nine singular case, or close generic depth one/depth two. Both exact algebra regressions passed, including the finite-field absolute-irreducibility and characteristic-zero ramification computation. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-fixed-high-genus-shape-curve-closes-nonzero-b-sextics).
+
 ## Latest checkpoint: complete shared quadratic-jet square-contact cut and canonical elliptic normalization
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
