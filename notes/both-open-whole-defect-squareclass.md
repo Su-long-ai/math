@@ -51,6 +51,28 @@ for the marked paired contribution. At \(n\asymp\sqrt M\) it is below \(T/P^2\) 
 
 ## 3. Exact defect fibres after summing the crossed labels
 
+**Sharper absolute version.** At fixed \((d,H)\) there are
+\(O_\eta(M^\eta n)\) genuine four-distinct blocks **without**
+supplying any crossed label. Expose one actual signed root
+\(x\). The remaining signed triple \(a,b,c\) has exact
+ordinary sum \(H-x\) and cube sum \(d-x^3\), hence its
+pair-sum product is prescribed by
+\[
+     3(a+b)(a+c)(b+c)=(H-x)^3-(d-x^3).
+\]
+All three factors are nonzero by distinct absolute roots.
+Choose their three ordered signed integral factors by the
+divisor bound; they determine \(a,b,c\) by a nonsingular
+linear transformation. Each completed block allows only
+divisor-many true prime labels. The same proof applies to
+a depressed cubic \(z^3+kz\), replacing \(d\) throughout
+by \(d-kH\). In the argument below this sharpens the
+absolute \(n+n^2/\max(Q,S)\) bound, while keeping the
+stronger fully locked cap. In the notation below the
+same improvement follows from the exact \(v\mid G_{d,H}(x)\),
+not just \(s\mid G_{d,H}(x)\), since the identity is
+valid modulo the whole true crossed length \(v\).
+
 This supplies a small additional upper, independently of the class-menu hypothesis. Use the ordinary light \(q\)- and \(s\)-row deletions defined on the original input \(A\), before intersecting them to form \(Z_{p,q,s}\). Thus the actual union of all retained \(s\)-rows at fixed \(s\), even with \(p,q\) varying, still has cap \(B_s\ll M^\eta n/S\) per row (and symmetrically for \(q\)). This is the deletion convention in the inverse and matters for the following adaptive enumeration.
 
 At a fixed exact \(d,H\), use the first actual top endpoint \(x\) and define

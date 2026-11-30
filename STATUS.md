@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: genuine mod-seven cubic-chart obstruction
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [A stronger genuine four-exclusive witness](notes/genuine-mod7-cubic-chart-barrier.md) gives two truly marked actual blocks with all original public, long and primitive conditions while neither block lies on a degree-\(\le3\) polynomial chart at a rational parameter. The nonexistence uses exact finite coefficient comparison modulo 7 and a valuation rescaling in a totally ramified extension, so no coefficient-denominator assumption is hidden. The mod-29 secant test is unchanged; the public noncube check now uses 13. The modulo-7 obstruction alone is sharp in degree four. [Python finite certificate](experiments/mod7_cubic_chart_barrier.py) and [Lean](GoldbachResearch/Mod7NormalizedCubicCertificate.lean) check the finite step; the latter uses `native_decide` for its final finite table, no `sorryAx`.
+* [Absolute exact ordinary-defect cap](notes/both-open-whole-defect-squareclass.md#3-exact-defect-fibres-after-summing-the-crossed-labels): \(O_\eta(M^\eta n)\) genuine four-distinct blocks at any fixed exact \((d,H)\) across all labels, simply by exposing one actual root then factoring the remaining signed triple's pair-sum product. This sharpens the earlier absolute row estimate and keeps the fully locked cap. It does **not** restrict the number of ordinary defects \(H\) at a single \(d\).
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-an-exact-escape-from-all-cubic-polynomial-charts): require a genuine sparse averaged estimate rather than covering every precise contact configuration by low-degree polynomial charts.
+
 ## Latest checkpoint: all pure-cube polynomial twisted-cubic charts
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

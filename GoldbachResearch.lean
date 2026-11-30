@@ -13,3 +13,4 @@ import GoldbachResearch.CubicProgressionAlgebra
 import GoldbachResearch.ReflectedChordAlgebra
 
 import GoldbachResearch.CrossedNormResultantAlgebra
+import GoldbachResearch.Mod7NormalizedCubicCertificate

@@ -350,3 +350,14 @@ rational parabolas, regardless of their heights.
 
 Run the [exact linear and polynomial certificate](../experiments/four_exclusive_genuine_pointwise_checks.py)
 and the [fixed public/mod-29 certificate](../experiments/closed_crt_square_secant_galois_checks.py).
+
+
+**Stronger fixed-residue variant.** Both blocks can instead
+be chosen with all four signed cubes \(+1\bmod7\), while
+keeping the same exact long, primitive, public and crossed
+conditions. The separate
+[exact cubic-chart obstruction](genuine-mod7-cubic-chart-barrier.md)
+then excludes every degree-at-most-three polynomial chart
+through a rational parameter of either block. It retains
+the mod-\(29\) secant and moves the distinguished noncube
+certificate to the fixed prime \(13\).
