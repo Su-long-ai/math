@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: reflected length alignment with a dominant modulus
+
+**The unrestricted \(M^\eta n^5\) cubic target remains OPEN.** A new extraction reaches a genuinely dominant modulus at the requested threshold, with a length-alignment pattern different from two ordinary CRT matchings.
+
+* [Opposite auxiliary phases](notes/reflected-length-trace-with-dominant-modulus.md): on a maximizing input with \(T\ge n^{5+\delta}\), take \(p\sim n^a,q\sim n^b\) with \(a+b>1\), \(a+2b<1+\delta\). A nonnegative reflected convolution plus actual-root coloring and true product-cell injection gives \(\gg T/(p q^2)\) eight-distinct exact tuples per typical prime pair. The two actual marked chord lengths satisfy \(q\mid d_1,d_2\) and \(pq\mid d_1-d_2\ne0\) at a nonzero exact outer defect. This is reflection of an alternative root pairing modulo \(p\), not ordinary \(p\)-matching.
+* The exact same-length branch is \(O(M^\eta n^4)\) by a divisor and binary norm, and the integrated repeat errors retain the correct prime normalization. Bounded prime label multiplicity gives an aggregate extraction \(\gg T n^{-b}/(\log n)^2\); it loses only the small \(q\) power. At \(M\asymp n^2\), the normalized **nonzero** length discrepancy \((d_1-d_2)/(pq)\) ranges through a polynomially sublinear list of integers. The [checks](experiments/reflected_length_trace_checks.py) verify the exact opposite-phase/length filter and the product-cell normalization.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-dominant-reflected-length-pitch): use the joint distribution of this nonzero length discrepancy and the genuine outer cubic score before taking any norm. Summing a separate estimate for every discrepancy still loses the required saving.
+
 ## Latest checkpoint: actual-edge coloring pushes the fixed-defect square beyond cube-root pitch
 
 **The unrestricted \(M^\eta n^5\) cubic bound remains OPEN.** The new moment inverse reaches a genuinely larger range of CRT pitches at the original fifth-power threshold.

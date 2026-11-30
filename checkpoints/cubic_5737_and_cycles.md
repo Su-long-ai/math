@@ -459,3 +459,17 @@ higher pitches, and do not infer a generic upper beyond its range.
 Next try the residue-constrained shifted three-root cubic surface at the
 higher pitch, and/or a joint average preserving exact external levels.
 
+## Follow-on: dominant reflected length pitch
+
+Use [the reflected trace](../notes/reflected-length-trace-with-dominant-modulus.md)
+with one small turn prime \(q\) and dominant alignment prime \(p\),
+where \(a+b>1\) and \(a+2b<1+\delta\). It forces two genuine
+\(q\)-chords with different ordinary lengths, their difference
+divisible by \(pq>n\), and their exact cubic subtotal supplied by
+four genuine outer roots. Label averaging loses only \(n^b\).
+The exact equality of lengths is already removed at the fourth scale.
+The next estimate must use the real joint weights on the nonzero
+length discrepancy and outer score, not a union bound on a sublinear
+list alone. This trace does not force the two ordinary CRT matchings
+at dominant pitch.
+
