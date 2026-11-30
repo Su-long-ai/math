@@ -643,3 +643,33 @@ new algebra declarations were checked for axioms.
 This does not formalize the remaining estimates. Next seek an
 actual upper or additional structure for large primitive directions,
 not just a new congruence with another free tag.
+
+## Follow-on: exact normalized resultant profiles
+
+For true four-root blocks at subtotal \(d\), now retain the two
+actual re-paired lengths \(u,v\) and the normalized label
+\(r=-uv=R/(h_1 h_2)\). The [new exact profile](../notes/normalized-resultant-profile-and-signed-mean.md)
+removes the zero quadratic norm branch at absolute fourth scale
+and bounds each surviving \((d,r)\) by subpower. The per-label
+square function is fourth scale even though the ambient interval
+of \(r\) has length \(M^2\). The signed projection \(d-Hr\)
+uses an actual ordinary factor \(H\) of the other normalized
+resultant and no encoding/shear. At critical density
+\(M\asymp n^2\), given an excess \(T\ge n^{5+\delta}\), its
+true high-frequency divisor marks remain after shared normalized
+resultant banks and after deletion of subpower lists of exact curves.
+
+**Continue from the actual lifts, not another unweighted
+ambient congruence.** A target-scale cover would follow from at
+most \(n^{1+o(1)}\) bounded-degree exact comparison curves per
+subtotal (including adaptive exceptional rows handled in the note).
+The two signed prime tags are necessary on a retained excess
+stratum, but do not give this cover on their own. Find a reason
+to couple the moduli to the two factor allocations or to the
+nonzero quadratic norm targets in (1). A genuinely different
+option is an inverse restriction argument based on the actual
+transverse \((d,r)\) table and an ordinary one-factor deck rather
+than a full ambient two-dimensional large sieve. Keep the
+re-pairing resonance globally pruned; its fixed-label
+multiplicity is not subpower before deletion. The main theorem
+and original unequal-resultant residual remain open.

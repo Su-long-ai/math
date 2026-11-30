@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: exact normalized resultant profiles
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Normalized resultant profiles](notes/normalized-resultant-profile-and-signed-mean.md) give a fourth-scale absolute deletion of the true re-pairing resonance. After that, each exact \((d,r)\) with \(r=R/(h_1h_2)\ne0\) has subpower many true lifts. This independently closes equal normalized resultants, fixed differences, bounded-degree exact comparison curves, and subpower reduced cofactor branches at fourth scale.
+* The same exact squared-norm bound allows a **direct real signed test** \(p\mid d-Hr\ne0\), with \(H\) an actual ordinary factor of the other normalized resultant. At a hypothetical critical-density excess \(T\ge n^{5+\delta}\) it retains a logarithmic proportion of genuine marked tuples without any artificial shear. An independent shared bank \(q\mid r-r'\ne0\) costs only one more logarithm after summing its prime labels. A different normalization forces \(q^2\mid r\) and \(pq\mid d-Hr\), with its stated power loss. None of these divisibilities is being treated as an exact curve or a bulk upper bound.
+* [Finite regression](experiments/normalized_resultant_profile_checks.py) checks the actual re-pairing identity, genuine fixed-\((d,r)\) resonance, and finite signed bank counts. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-exact-normalized-resultant-profiles).
+
 ## Latest checkpoint: global adaptive cuts and the primitive crossed direction
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
