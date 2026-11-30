@@ -2,6 +2,13 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: all pure-cube polynomial twisted-cubic charts
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [All polynomial twisted cubics at exact nonzero pure-cube level](notes/all-pure-cube-polynomial-twisted-cubics.md): the bound \(O_\eta(M^\eta n)\) now covers the **entire** rational smooth twisted-cubic stratum with a single infinity point, including singular sections and high-height spans with only one actual point. There is no supplied height or span. Kawamata stratification of the fixed Fermat theta divisor leaves fixed two-dimensional cosets and subpower-many elliptic cosets. A surface swept by a one-dimensional family from one elliptic coset has a unique rational ruling through a general point. Interpolating its actual points gives either a curve cut or a low-height surface presentation which recovers the coset parameter. Actual evaluation then recovers low-height spans except on bounded-degree lower-dimensional images. This removes the whole pure-cube/affine-cube stratum from either side of the small-own-prime inverse at \(M^\eta n^5\).
+* This is a geometric theorem about the chart stratum, not a claim that the generic fibre is covered by such charts. Plane polynomial cubics, higher degrees and general \(k\ne0\) are not covered. The [durable next steps](checkpoints/cubic_5737_and_cycles.md#follow-on-close-the-pure-cube-polynomial-twisted-cubic-stratum) keep the actual generic coupled mean open.
+
 ## Latest checkpoint: whole-defect squareclasses and polynomial twisted cubics
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

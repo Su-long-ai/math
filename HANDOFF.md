@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+**Latest proof update:** [all pure-cube polynomial twisted-cubic charts](notes/all-pure-cube-polynomial-twisted-cubics.md) are now counted without supplying a span or height. This closes only that stratum; start from [current STATUS](STATUS.md#latest-checkpoint-all-pure-cube-polynomial-twisted-cubic-charts) and the [latest successor](checkpoints/cubic_5737_and_cycles.md#follow-on-close-the-pure-cube-polynomial-twisted-cubic-stratum).
+
 > **Research update:** Read the new top section of [STATUS.md](STATUS.md#latest-checkpoint-whole-defect-squareclasses-and-polynomial-twisted-cubics) before acting on the historical priority list below. The nonzero equal-resultant diagonal is closed in all densities; the suggested local fixed-(level, ordinary defect) divisor bound is false. The same original triple-product cube-class stratum is now closed at critical or higher density for all fixed cubics. The generic separated off-diagonal and unequal original classes remain open. The formerly missing quantitative #5737 is the public Discussion, not a pull request; consult the current exponent audit and continuation before using the historical plan.
 
 ## Repository

@@ -416,3 +416,11 @@ uncontrolled high-height spans, and a theta point in a
 positive-dimensional abelian coset. Neither these
 arguments nor counting low-degree curves supplies a
 cover of the generic unstructured cubic fibre.
+
+
+**Subsequent pure-cube result.** The high-height theta-coset
+stratum mentioned above is covered in
+[the full polynomial twisted-cubic cut](all-pure-cube-polynomial-twisted-cubics.md)
+by a separate moving-surface height argument. The limitations
+to the smooth twisted-cubic (not plane-cubic) family and to
+pure cubes for that arithmetic claim are unchanged.
