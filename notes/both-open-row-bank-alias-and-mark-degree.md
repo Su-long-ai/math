@@ -72,3 +72,44 @@ One may prove this by successively canceling the other \(u_i\)'s in each prime i
 There is a concrete local formulation with the genuine cubic (not assigned scores). For an inert prime \(\ell\), on one selected \(u_i=0\) the six-variable diagonal cubic has exactly \(\ell^5\) solutions, since the last cubing map is a bijection, and the remaining free coordinate gives a factor \(\ell\). A polynomial of fixed degree \(D\) that is not identically zero on this cubic vanishes at \(O_D(\ell^5)\) of these \(\ell^6\) points: eliminate the last remaining root with the nonzero bounded-degree resultant and use the elementary polynomial zero bound on the six free coordinates. Nonzero resultant follows from geometric irreducibility and the unit leading coefficient of the diagonal cubic as a polynomial in that root. Other nonzero gaps and the common score merely remove \(O(\ell^5)\) further points. Therefore a bounded-degree rule that must vanish on **all** these local configurations cannot evade the ideal argument by testing only the actual openness pattern. Inertness identifies units on cubic differences and on true ordinary gaps at these primes. This is not a claim all such local configurations lift to exact global integer collisions in one common \(A\).
 
 Even if an integer linear predictor's coefficients may depend on the four independent prime labels, the same local test forces its reduction modulo the \(i\)-th prime to be a multiple of \(u_i\). In the \((u_j,y_j)\) coordinates every base coefficient is therefore divisible by the full product, and any nonzero coefficient of \(u_j\) is divisible by the other three primes. After global common factors are removed, the operative moduli for an individual nonzero length term are still only its assigned prime. In particular the physical bound on such a form obtained just from \(|u_j|,|y_j|\le M\), divided by the full product, does not improve on pitch \(M/q_j\) for any active term. This is why the product \(qsq's'\gg M\) alone does not create a bounded-height degree-one exact mark. Additional information from arithmetic distribution on one actual \(A\), not merely local vanishing or one fixed-length frame, would be needed.
+
+## 4. The explicit different-length flat phases have a negligible integral budget
+
+For \(H=h-g\ne0\), expansion gives the exact identity
+\[
+ D_h(y)-D_g(y)=H\bigl(3y^2+3(h+g)y+h^2+hg+g^2\bigr).
+\]
+At every rational \(\alpha\) with \(3H\alpha\in\mathbb Z\), the two true chirps on the same integer base coordinate differ by a constant scalar phase. Even different lengths may then have the near-identical rows of §1. More quantitatively, choose a sufficiently small absolute \(c_0>0\) and put
+\[
+ {\cal R}_H=\{\alpha\in\mathbb T:\ \|3H\alpha\|_{\mathbb T}\le c_0/M^2\}.
+\]
+On a common base support, two lengths \(h,g\) and the exclusive near-neighbor modulations of §1 have normalized row inner product of absolute value at least \(1-O((c_0+M/(LL'))^2)\) throughout \({\cal R}_H\): after discarding a constant phase, the polynomial multiplying \(3H\alpha\) is the integer \(y^2+(h+g)y=O(M^2)\), and the difference of the two linear modulations varies by \(O(M/(LL'))\). Here \(|h|,|g|\le M\). Thus the pointwise obstruction also occurs for different \(h,g\), but on an explicitly thin phase set.
+
+In fact \(|{\cal R}_H|=2c_0/M^2\) since integer multiplication preserves Haar measure. For \(0<|H|,|H'|\le2M\), the centers of these windows are on grids with denominators \(3|H|\) and \(3|H'|\). Distinct centers are separated by at least \(1/(9|HH'|)\), larger than the sum of the two radii \(c_0/(3|H|M^2)+c_0/(3|H'|M^2)\). Hence the intersection consists only of the common rational centers, and
+\[
+       |{\cal R}_H\cap{\cal R}_{H'}|
+        =\frac{2c_0}{M^2}\frac{\gcd(|H|,|H'|)}{\max(|H|,|H'|)}.
+\]
+Neither this identity nor the pointwise lower covers more general coherence caused by a specially supported set of integer bases.
+
+**Removing the flat-phase terms in the true mean.** Write \(W_{p,q,s}=\sum_d K_{p,q,s}(d)\) for the true marked both-open block total before imposing any equality between two block scores, and \(W_p=\sum_{q,s}W_{p,q,s}\). Use only actual retained sets with the light \(p,q,ps\) row caps. Then
+\[
+ \sup_{p,q,s}W_{p,q,s}\ll M^\eta\frac{n^4}{P^2QS},\qquad
+ \sup_p W_p\ll M^\eta\frac{n^4}{P^2},\qquad
+ \sum_{p,q,s}W_{p,q,s}\ll M^\eta\frac{n^4}{P}.
+\]
+For the pointwise bound pick one actual root, then its \(p\)-mate, its \(q\)-mate, and the last actual root in its \(ps\)-cell. The other two bounds follow by summing labels. Every both-open block has \(H\ne0\) by §2.
+
+In the torus integral representing the paired *exact* collision count, split each actual pair of blocks' scalar integrand into \({\cal R}_H\) and its complement, using the selected first block's true \(H\). The window depends on actual endpoints and \(\alpha\), but not on the additive-character numerators implementing the contact congruences; these character averages still impose the same true contacts termwise. The contribution of this portion in absolute value is at most \(2c_0/M^2\) times the number of contributing raw pairs **before** the two scalar scores are required equal. For the fully \((p,q,s)\)-locked sum this bounds that part by
+\[
+ \ll M^\eta M^{-2}\sum_{p,q,s}W_{p,q,s}^2
+ \ll M^\eta\frac{n^8}{M^2P^3QS};
+\]
+for the \(p\)-only locked square it gives \(\ll M^\eta n^8/(M^2P^3)\) with \(\sum_p W_p^2\) instead. Compared with the two respective lowers \(T/(P^2QS)\) and \(T/P^2\), including their logarithms, the ratio is \(\ll M^\eta n^8/(M^2 P T)=o(1)\) when \(T\ge n^{5+\delta}\), \(M^\sigma\le n\le M^{2/3}\), and the subpower losses are chosen small. In the original mixed sum, allowing \(n^4\) unrestricted other blocks gives \(\ll M^\eta n^8/(M^2P)=o(T/P)\) under the same assumptions. Intersecting with the other block's flat set only helps. These are small signed **integral** errors, not coefficients of a nonnegative exact count and not a deletion of a subset of exact collisions. The source of literal near-aliased different-length rows above can therefore be excluded at the integral level in the critical-density problem; the non-flat coupled integral is still open.
+
+The same budget removes traditional **relative quadratic major arcs**. For positive parameters \(R_0,B_0\), replace \({\cal R}_H\) by
+\[
+ {\cal R}_H(R_0,B_0)=\bigcup_{1\le r\le R_0}
+      \{\alpha:\ \|3rH\alpha\|_{\mathbb T}\le B_0/M^2\}.
+\]
+As \(H\ne0\), the measure per term is at most \(2R_0B_0/M^2\), independently of the true \(H\). The squared estimates just proved are multiplied by \(O(R_0B_0)\). At \(n\asymp\sqrt M\) this is negligible in either squared comparison whenever \(R_0B_0\le n^{1+\delta+a-\xi}\), where \(P=n^a\) and \(\xi>0\) is fixed; to use the original mixed comparison one instead needs \(R_0B_0\le n^{1+\delta-\xi}\). The inequalities also require the corresponding subpower budget and the logarithmic losses to fit into \(\xi\). This is not a quadratic minor-arc estimate for arbitrary genuine sparse base weights.

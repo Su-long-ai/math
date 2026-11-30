@@ -341,4 +341,14 @@ theorem depressed_sparse_residual_denominator {R : Type*} [CommRing R]
       D ^ 3 * (u ^ 3 + v ^ 3 + k * (u + v)) := by
   ring
 
+/-- The whole ordinary defect gives one exact quadratic mark for two
+independently prime-labelled crossed chords. -/
+theorem both_open_whole_defect_square_mark {R : Type*} [CommRing R]
+    (u v S W : R) :
+    let H := u + v
+    let J := u * S ^ 2 + v * W ^ 2 - u * v * H
+    H * J - (u * S + v * W) ^ 2 = u * v * ((S - W) ^ 2 - H ^ 2) := by
+  dsimp
+  ring
+
 end GoldbachResearch

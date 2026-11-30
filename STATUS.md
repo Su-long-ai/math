@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: whole-defect squareclasses and polynomial twisted cubics
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [The whole-defect squareclass](notes/both-open-whole-defect-squareclass.md): one true mark \(N=H(4d-H^3)/3\) is a **nonzero square modulo both** actual open axes, and \(N\equiv Q^2\bmod |uv|\) with true crossed lengths. At exact \(d\), a supplied rational squareclass gives only divisor-many \(H\)'s. Equal-class pairs and short adaptive lists are controlled by the joint ordinary/cubic planar moment (including Lai–Wu at critical density). The same hierarchy can force arbitrary **fixed-length** multiplicative relations of classes to fail across distinct rich colours; local square tests do not imply a short global class bank. At fixed \((d,H)\) there is also an actual \(O(M^\eta(n+n^2/\max(Q,S)))\) bound across all crossed labels.
+* [Auxiliary primitive-score cut](notes/auxiliary-score-divisor-record-cuts.md) extends the record estimate from actual opposite-sign chords to prescribed arbitrary two-score linear combinations on disjoint pairs, even same-sign pairs and coefficients depending on the modulus. In the four-colour hierarchy a designated large prime can now be required to avoid every other disjoint actual pair's squared-root collision, before taking the \(p,d\)-only square. This requires the stated moderate-size family of moduli; it does not remove an arbitrary squareclass family.
+* [Polynomial twisted-cubic strata](notes/polynomial-curve-charts-in-cubic-levels.md): polynomial patches quadratic in one parameter cannot sweep a surface at fixed level. A family of smooth twisted cubics has a fixed span by the theta Gauss map. For an arbitrary supplied span (including singular spans for rational curves), their integral polynomial charts contribute \(O_\eta(M^\eta n)\). For pure cubes the same holds without supplying the span, either off the theta cosets or with polynomial-height spans, in particular curves with four actual box points. High-height singleton curves inside theta cosets and all unstructured points remain open.
+* [Phase-flat contribution](notes/both-open-row-bank-alias-and-mark-degree.md#4-the-explicit-different-length-flat-phases-have-a-negligible-integral-budget): at critical density the explicit rational near-alias windows of the true different-length chirps are an absolutely small signed integral term, even after appropriate widening to relative quadratic major arcs. This is not a deletion of exact tuples or a minor-arc estimate for arbitrary sparse \(A\).
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-whole-defect-classes-and-polynomial-twisted-cubic-strata): attack the actual many-class generic coupled mean and the residual nonflat sparse phases. Lean checks the new ring identity, not the full arithmetic or geometric arguments.
+
 ## Latest checkpoint: the off-diagonal length and local-frequency barriers
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
