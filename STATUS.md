@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: degree-nine pole patterns and nonsplit true length cycles
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [True degree-nine one-place pure elliptic charts](notes/one-place-elliptic-degree-nine-poles-and-cyclic-cut.md) have precisely the pole patterns \((s,z,t)=(3,7,9)\) or \((6,8,9)\). The first forces \(t=T_3(s)+bz\), and **every rational chart of this pattern with geometrically cyclic centroid projection is impossible**. For \(b=0\) an exact triple-contact jet produces an octic with no root modulo 13; for \(b\ne0\) the true trace/norm identity gives a rational quadratic factor of a pure cubic, followed by an impossible lone degree-four term in both branches. In the second pattern the actual even-\(t\) subcase is a double cover of a rational \((3,4)\) plane parameterization, with a genuine degree-nine polynomial and squarefree part of degree three. The sheared and generic noncyclic cases are not covered; the completed degree-six cut is unchanged.
+* [Nonsplit high-codegree witness and column fields](notes/nonsplit-pinned-c4-and-fixed-column-fields.md): an exact \(p=5,q=103\) true \(C_4\) has 18 distinct positive roots, all four length-ratio squareclasses different, and nonzero cubic rectangle defect, with real native row separations and the three genuine \(q^2\) contacts at each edge. Its height is large, so it is a finite obstruction to a formal split/balance implication, not a critical-scale counterexample. A fixed column supplies two precise quadratic character restrictions on actual length prime divisors and actual norm parity. One exact signed column-field class has divisor-small fibre; short supplied menus at actual \(z\)-anchors meet the six-root budget. Polynomially many true neighbours force logarithmic field rank, but no uniform distribution for their large conductors is inferred.
+* Two new exact regressions passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-degree-nine-pole-patterns-and-genuine-nonsplit-length-graphs). The generic signed depth-one mean and the remaining weighted depth-two branch stay open.
+
 ## Latest checkpoint: Faltings closes the nonzero-b degree-six elliptic branch
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

@@ -2280,3 +2280,81 @@ short actual affine or arithmetic labels before choosing
 a main route. Generic independent exact configurations
 do not acquire a shared chart from our finite incidence
 alone.
+
+
+## Follow-on: degree-nine pole patterns and genuine nonsplit length graphs
+
+**State:** The unrestricted \(M^\eta n^5\) scalar eighth
+and generic weighted sixth remain OPEN. Shared pure elliptic
+degree six remains fully paid in the regular square-contact
+sector. The next degree-nine genus-one cuts classify a real
+part, not an arbitrary shared or unshared pair.
+
+**Actual degree-nine geometry.** Rank-one rational Picard
+class and the rational flex make the affine equation
+\(s^3+F_2=0\). Leading poles on the true score give
+\((s,z,t)=(3,7,9)\) or \((6,8,9)\). In the small-centroid
+pattern all weight \(>9\) quadratic monomials are unique
+so disappear, giving \(t=T_3(s)+bz\). At \(b=0\) the
+degree-seven cyclic cubic has exactly two finite branch
+places, hence multiplicities \((5,2)\) or \((3,2,2)\).
+The unique rational high jet gives the exact coefficients
+of \(t/\sigma\) through order two; the residual degree-four
+is a perfect square after removing the cube. The
+coefficient resultant gives the displayed octic, with no
+root modulo 13. For nonzero \(b\) the cyclic assumption
+gives \(U^3=Q(s)\) and
+\(z+b^2s/4=A(s)U^2+B(s)U\) with \(A=-3s+\gamma,\ B=bs+\delta\).
+The true trace/norm shows one but not both of \(\gamma,\delta\)
+zero and \(Q(s)\mid Ks^3-L\). The rational quadratic
+must equal a scalar multiple of \(s^2+\xi s+\xi^2\);
+after its division both cases have a nonzero lone
+degree-four leading term in the exact identity.
+Thus all rational cyclic charts of the small-centroid
+type are impossible. Generic noncyclic still has
+trace-zero \(U^3=P U+Q\), with \(P\) linear, \(Q\) quadratic,
+and both \(\zeta\) coefficients linear; its next compact
+trace/norm system is genuinely different from degree six.
+
+The large-centroid chart starts with a true square
+\((t+\gamma z+\delta s+\epsilon)^2=\kappa s^3+Q_2(s,z)\).
+Only when genuinely even in \(t\) can one eliminate
+\(t^2\) to a weighted-top \((3,4)\) plane curve. The
+extension is degree two and ramified at the sole pole,
+so the plane normalization is rational, and its lift
+is a genuine degree-nine polynomial equal to a square
+times a cubic squarefree factor. No automatic vanishing
+of the shear or closure of this parameter family.
+
+**Nonsplit true high codegree.** For pure cubes use
+\(a=h_A/q^2,b=h_B/q^2,C=D/q^2\) at a fixed real \(z\)-pair.
+The coupled norm is \(3aS_A^2-3bS_B^2=K_b-q^4a^3\),
+\(K_b=4C+q^4b^3\), and \(\Delta_b=bK_b\ne0\).
+Every good prime of \(a\) splits in the fixed column
+field associated to \(-3\Delta_b\); a good prime inert
+in \(\Delta_b\) that divides the moving norm has even
+valuation. Two true columns share moving norm factors
+only over \(q^4(b_1^3-b_2^3)\). At fixed \(\Delta_b\)
+class, parity splitting plus \(\gcd(b,K_b)\mid4C\)
+fix the two signed radicals up to divisors, then
+\(d_2v^2-q^4d_1^3(u^3)^2=4C\ne0\) is a uniform binary
+norm. A \(J\)-menu at genuine \(z,q\) anchors costs
+\(M^\eta Jn^2 M/Q^2\), and if no such short list exists
+many true neighbours force logarithmic field rank.
+The large-field effective prime range is still missing;
+no independent Frobenius heuristic can replace it.
+An exact two-by-two regular nonsplit conic witness with
+18 roots and four different squareclasses shows there
+is no formal local implication from high codegree to
+the split class. Its actual height is intentionally
+reported; it is not a critical-density witness.
+
+**Comparison to upstream #6875 (read-only).** The
+two-parameter moments still impose true ordinary sum
+equality, which is already handled. The scalar sixth
+\(M^\eta n^4\) is the existing divisor tool. The known
+scalar \(M^{1+\eta}n^4\) and \(M^\eta n^4|2A-2A|\)
+do not supply a generic short ordinary-defect set
+or an averaged signed bound. No upstream modification
+or claiming action was taken. Keep the open weighted
+and signed main paths separate from these comparisons.
