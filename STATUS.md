@@ -6,6 +6,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: dual spectral energy and sharp interval spread
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target stays OPEN.** These conclusions concern necessary structure near \(n^6\), not the final exponent.
+
+* [Fine-grid dual spectral reductions](notes/fine-grid-cubic-spectral-carriers.md): the genuine high phase set itself has large additive energy, witnessed by many actual cubic differences. At a fine prime grid, taking the lifted dual lattice of a proposed proper carrier excludes **every fixed-rank balanced progression** of near-threshold volume, with no typical-period assumption. Only the carrier, not its Fejér enlargement, must be proper.
+* In the critical regime \(M\asymp n^2\), deleting genuinely heavy root blocks and then averaging real intervals sharpens the necessary spread to \(n^{4-o(1)}\) interval pieces in the limit of vanishing inverse losses. A small-total-width union of \(n^{4-\rho}\) arbitrary intervals captures only a power-small fraction of the near-maximal threshold measure.
+* A rank-two unbalanced carrier either fails the uniform deck deletion or produces a genuine \(n^{4\pm o(1)}\)-length real frequency progression on which many positions are high, together with a narrowed phase arc for actual cubic roots. Very well rationally approximated steps are cut when the thickened carrier fits a thin comb. A single narrow arc is insufficient, as whole root progressions can align at rational steps whose denominators grow.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-fine-grid-dual-rank-and-sharp-interval-spread): use the same-input rational and dual conditions, then treat the remaining truly long progression or diffuse spectrum. This work does not force an efficient fixed-rank progression cover.
+
 ## Latest checkpoint: spectral comb and Bohr-box exclusions
 
 **The unrestricted cubic \(M^\eta n^5\) target is OPEN.** This is a different inverse route: use real large-value spectra, rather than assume a low-degree selector on the CRT off-diagonal.
