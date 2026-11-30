@@ -2,6 +2,17 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: true mixed CRT paths on the public off-diagonal
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [A mixed CRT path on the full public predicate](notes/target-scale-mixed-crt-path.md): at \(n\asymp\sqrt M\), any excess \(T\ge n^{5+\delta}\) forces \(\gg T/(P_0\log^2 n)\) actual collisions with an inner block containing two true \(p\)-stride edges and a crossed \(q\)-edge, \(p,q\asymp P_0=n^{1/2+\delta/8}\). The lower still holds with all public exclusions and actual \(R\ne R'\), using per-path divisor prunes rather than subtracting the entire target-scale complement. In pure cubes the fourth edge either closes an actual CRT square with \(p^2q^2\mid R\) or has \(q\nmid H,d\) and \(q\) divides exactly one crossed resultant factor. This is a necessary structure, not yet the corresponding mixed upper.
+* [Two actual paths at a rich exact level](notes/popular-exact-levels-of-mixed-crt-paths.md): exact Cauchy transfer preserves a lower \(\gg T/(P_0^2\log^4 n)\) for internally and mutually distinct comparisons of unequal resultants. Many exact nonzero levels have polynomially many endpoint-disjoint paths with pairwise different raw resultants. On the closed branch each level can use one common ordered prime pair; the open branch has a true extra tag not dividing the subtotal. The stronger two-path marking is not asserted to meet every public exclusion.
+* [Pair-injective extraction](notes/prime-pair-injective-stride-inverse.md) makes both original prime strides private on a common actual \(pq\)-injective set. [Regular light reduction at all polynomial densities](notes/regular-light-stride-reduction-and-sharpness.md) and [nondegenerate row banks](notes/nondegenerate-prime-stride-row-banks.md) show a sharp \(M^\eta n^4\) averaged exact upper would suffice even restricted to light regular rows with unequal local derivatives. A true interval shows the \(n^4\) scale cannot generally be lowered.
+* [Deeper isolated modular obstruction](notes/critical-stride-hensel-depth-barrier.md) has pure-cube light rows, exact valuation one, and Sidon-scale ordinary row differences, but exceeds the proposed scale modulo normalized \(p^5\) and \(p^6\); it is not an integer-energy counterexample. [Exact-moment bin trimming](notes/exact-moment-weighted-prime-power-bin-pruning.md) removes a small adaptive list of global cube bins at depths four through six for most primes of the **same** \(A\). Arbitrary row-dependent centers are not covered.
+* [Pinned gap curves](notes/one-root-adaptive-pinned-gap-curves.md) extend the fixed-level cut to a degree-two selector depending on one actual unknown-side root, on the stated long derivative-gcd branch. This does not force a selector on the paths. Four local CRT-path divisibility facts compile in [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) (1790-job full build, no sorryAx in those declarations); three exact regression files pass.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-public-off-diagonal-crt-paths-and-actual-mean). Target a true upper for the open-path versus closed-square exact common level, or exploit an independent smaller outer stride without losing the one-contact gain. Do not replace the estimate with a single modular energy.
+
 ## Latest checkpoint: target-scale prime strides and sharp restricted fibres
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

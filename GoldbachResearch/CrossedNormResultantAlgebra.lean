@@ -141,4 +141,93 @@ theorem actual_center_tag_row_difference {R : Type*} [CommRing R]
       (y - z) * (x ^ 2 - x * (y + z) - (y ^ 2 + y * z + z ^ 2)) := by
   ring
 
+
+/-- Two true own-prime edges and one true cross-prime contact give
+a divisor of the raw resultant, with no congruence-only edge. -/
+theorem mixed_crt_path_resultant_dvd (p q x y x' y' : ℤ)
+    (h₁ : p ∣ x - y) (h₂ : p ∣ y' - x') (h₃ : q ∣ x - x') :
+    p ^ 2 * q ∣ (x - y) * (y' - x') * (x - x') * (y' - y) := by
+  rcases h₁ with ⟨a, ha⟩
+  rcases h₂ with ⟨b, hb⟩
+  rcases h₃ with ⟨c, hc⟩
+  refine ⟨a * b * c * (y' - y), ?_⟩
+  rw [ha, hb, hc]
+  ring
+
+/-- Closing the fourth true edge yields both squared axes. -/
+theorem mixed_crt_square_resultant_dvd (p q x y x' y' : ℤ)
+    (h₁ : p ∣ x - y) (h₂ : p ∣ y' - x') (h₃ : q ∣ x - x')
+    (h₄ : q ∣ y' - y) :
+    p ^ 2 * q ^ 2 ∣ (x - y) * (y' - x') * (x - x') * (y' - y) := by
+  rcases h₁ with ⟨a, ha⟩
+  rcases h₂ with ⟨b, hb⟩
+  rcases h₃ with ⟨c, hc⟩
+  rcases h₄ with ⟨z, hz⟩
+  refine ⟨a * b * c * z, ?_⟩
+  rw [ha, hb, hc, hz]
+  ring
+
+/-- In the crossed orientation a contact makes the other true chord
+the only possibly nonzero contribution modulo its prime. -/
+theorem mixed_crt_contact_reduces_exact_cubic (q x y x' y' : ℤ)
+    (h : q ∣ x - x') :
+    (q ∣ x ^ 3 - y ^ 3 - x' ^ 3 + y' ^ 3) ↔ (q ∣ y' ^ 3 - y ^ 3) := by
+  have hx : q ∣ x ^ 3 - x' ^ 3 := h.trans
+    ⟨x ^ 2 + x * x' + x' ^ 2, by ring⟩
+  have he : x ^ 3 - y ^ 3 - x' ^ 3 + y' ^ 3 =
+      (x ^ 3 - x' ^ 3) + (y' ^ 3 - y ^ 3) := by ring
+  rw [he]
+  constructor
+  · intro hh
+    have hh' := Int.dvd_sub hh hx
+    convert hh' using 1
+    ring
+  · intro hh
+    exact Int.dvd_add hx hh
+
+/-- A genuine square agrees on both axes for every power defect.
+The explicit Bezout identity ensures the product of the axes divides. -/
+theorem mixed_crt_square_power_defects_dvd (p q x y x' y' a b : ℤ)
+    (hc : a * p + b * q = 1)
+    (h₁ : p ∣ x - y) (h₂ : p ∣ y' - x') (h₃ : q ∣ x - x')
+    (h₄ : q ∣ y' - y) :
+    ∀ k : ℕ, p * q ∣ x ^ k - y ^ k - x' ^ k + y' ^ k := by
+  intro k
+  have powerDifference (u v : ℤ) : (u - v) ∣ (u ^ k - v ^ k) := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rcases ih with ⟨z, hz⟩
+      refine ⟨u ^ k + z * v, ?_⟩
+      calc
+        u ^ (k + 1) - v ^ (k + 1) =
+            (u - v) * u ^ k + (u ^ k - v ^ k) * v := by
+              rw [pow_succ, pow_succ]
+              ring
+        _ = (u - v) * (u ^ k + z * v) := by rw [hz]; ring
+  let D := x ^ k - y ^ k - x' ^ k + y' ^ k
+  have hp : p ∣ D := by
+    have hsum := Int.dvd_add (h₁.trans (powerDifference x y))
+      (h₂.trans (powerDifference y' x'))
+    dsimp [D]
+    convert hsum using 1
+    ring
+  have hq : q ∣ D := by
+    have hsum := Int.dvd_add (h₃.trans (powerDifference x x'))
+      (h₄.trans (powerDifference y' y))
+    dsimp [D]
+    convert hsum using 1
+    ring
+  rcases hp with ⟨u, hu⟩
+  rcases hq with ⟨v, hv⟩
+  change p * q ∣ D
+  refine ⟨a * v + b * u, ?_⟩
+  calc
+    D = (a * p + b * q) * D := by rw [hc, one_mul]
+    _ = a * p * D + b * q * D := by ring
+    _ = a * p * (q * v) + b * q * (p * u) := by
+      conv_lhs => arg 1; arg 2; rw [hv]
+      conv_lhs => arg 2; arg 2; rw [hu]
+    _ = (p * q) * (a * v + b * u) := by ring
+
 end GoldbachResearch

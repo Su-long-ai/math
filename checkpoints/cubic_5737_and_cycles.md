@@ -869,3 +869,59 @@ nonvertical curves selected from one exposed actual root or
 prove an incidence estimate against diffuse gap profiles.
 Do not assume that a supplied curve, weighted cluster,
 or pointwise p-adic uniformity is forced.
+
+
+## Follow-on: public off-diagonal CRT paths and actual mean
+
+**Main theorem OPEN.** A genuine \(T\ge n^{5+\delta}\)
+hypothesis at critical density forces the
+[true mixed path](../notes/target-scale-mixed-crt-path.md):
+two actual \(p\)-strides and one crossed actual \(q\)-edge
+inside the same four-root block, with a nonzero exact
+common level on the outer four roots. Counting by the
+unrestricted fourth phase gives weight \(T/(P_0\log^2 n)\)
+over primes \(p,q\asymp P_0=n^{1/2+\delta/8}\).
+All public exclusions and the true equal-resultant
+diagonal are negligible using per-path divisor completions.
+The open case has \(q\nmid H,d\) and \(q\) in exactly one
+crossed factor; the closed case is a true simple CRT
+square with both axes squared in \(R\). No exact valuation
+one statement in the open case is assumed.
+
+The [popular exact path levels](../notes/popular-exact-levels-of-mixed-crt-paths.md)
+give two true internally/mutually disjoint paths and
+\(R\ne R'\) at the same exact level, with lower weighted
+count \(T/(P_0^2\log^4 n)\). Many levels carry polynomially
+many disjoint paths with different raw resultants; on the
+closed branch an ordered prime pair can be fixed separately
+for each rich level. This does not force distinct prime
+axes between the two paths or every public exclusion at
+the smaller path-pair weight.
+
+[Joint injectivity](../notes/prime-pair-injective-stride-inverse.md)
+and [sparse row rejection](../notes/nondegenerate-prime-stride-row-banks.md)
+control actual one-slot deletion in the exact eighth moment,
+and signed forbidden row pairs in the weighted bank. The
+averaged integer \(n^4\) upper still needed is sharp and
+suffices beyond critical density by the
+[light regular reduction](../notes/regular-light-stride-reduction-and-sharpness.md).
+The [Hensel construction](../notes/critical-stride-hensel-depth-barrier.md)
+shows why lightness, exact own-prime valuation one, and actual
+ordinary row Sidonicity cannot justify a uniform normalized
+\(p^5\) or \(p^6\) modular upper. On one fixed \(A\) a short
+list of arbitrary **global** bin centers is excluded at that
+threshold by [exact moment averaging](../notes/exact-moment-weighted-prime-power-bin-pruning.md);
+independent row centers remain unrestricted.
+
+**Next:** exploit the open/closed exact path arithmetic:
+the open third crossed factor has an actual prime not
+dividing the subtotal, while the closed branch has two
+true differing matchings in the same part (diagonal only if
+separately shown). Control the exact path fibres in mean or
+show a further independent smaller stride on the partner,
+retaining all real endpoints. A direct large-prime outer
+bank has too large a zero-level diagonal. The optional
+[one-root adaptive conic](../notes/one-root-adaptive-pinned-gap-curves.md)
+is available only when a genuine selector and its trim
+are justified. The proof has not reached the unrestricted
+\(M^\eta n^5\) upper.

@@ -1,6 +1,6 @@
 # HANDOFF — Goldbach cubic-collision residual
 
-> **Research update:** Read the new top section of [STATUS.md](STATUS.md#latest-checkpoint-target-scale-prime-strides-and-sharp-restricted-fibres) before acting on the historical priority list below. The nonzero equal-resultant diagonal is closed in all densities; the suggested local fixed-(level, ordinary defect) divisor bound is false. The same original triple-product cube-class stratum is now closed at critical or higher density for all fixed cubics. The generic separated off-diagonal and unequal original classes remain open. The formerly missing quantitative #5737 is the public Discussion, not a pull request; consult the current exponent audit and continuation before using the historical plan.
+> **Research update:** Read the new top section of [STATUS.md](STATUS.md#latest-checkpoint-true-mixed-crt-paths-on-the-public-off-diagonal) before acting on the historical priority list below. The nonzero equal-resultant diagonal is closed in all densities; the suggested local fixed-(level, ordinary defect) divisor bound is false. The same original triple-product cube-class stratum is now closed at critical or higher density for all fixed cubics. The generic separated off-diagonal and unequal original classes remain open. The formerly missing quantitative #5737 is the public Discussion, not a pull request; consult the current exponent audit and continuation before using the historical plan.
 
 ## Repository
 
