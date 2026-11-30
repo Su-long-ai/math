@@ -494,3 +494,20 @@ four distinct residue vertices. Next seek a new structured selector or
 joint score-discrepancy cancellation after the true outer weights are
 retained, or a wholly different approach to the eighth moment.
 
+## Follow-on: adaptive cofactor weights and heavy-score structures
+
+The [signed cofactor shear](../notes/cofactor-score-psd-and-signed-banks.md)
+now truly keeps the actual third chord. The fake diagonal from a positive
+bank is canceled by using its signed difference, and the exact-zero term
+is already closed by the joint cubic/cofactor triangle divisor. A signed
+nonzero-mode estimate, not pointwise positivity, is required.
+
+The [heavy-level dual route](../notes/heavy-score-dual-and-penalized-carriers.md)
+gives a useful independent plan: rank-one or thin-transverse carriers
+at large pitch cannot support representative heavy scores on the relevant
+pure-cube extremizer, including all prime powers. Balanced higher rank
+would force concentration of actual pair scores along a transverse axis.
+A narrow root packet has an exact Taylor/divisor upper that excludes this
+concentration; a proof for arbitrary spanning roots is still missing.
+Do not infer rank-one structure from the Balog--Szemerédi--Gowers step.
+
