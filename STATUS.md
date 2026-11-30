@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: true center quotient and primitive square-prime obstruction
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [True normalized center quotient](notes/normalized-true-center-quotient.md): for \(\Gamma=(uS_u^2+vS_v^2)/(uv)\) the exact \((d,\Gamma)\) row is subpower after removing the cubic-image exceptional subtotal at the absolute fifth scale. The three previously independent projections satisfy \(4d=r(4J-3\Gamma)\). True positive linear directions \(H=ax+by\) of an actual other chord have a fourth-scale squared profile. They can be compared to \(\Gamma\) at a dominant prime with \(v_p(N-uvH)=1\), retaining true local polarity. This does not say that \(v_p(N)=1\).
+* [Primitive actual square-prime obstruction](notes/actual-center-norm-square-prime-obstruction.md): one residue-injective critical-size input for a given large \(p\) can contain linearly many true public \(v_p(N)=2\) tuples, even with long gaps, bounded common raw resultant gcd, and distinct classes. A genuine fixed-gap lattice inequality gives a saving for each specified \((u,v,p)\) but does not average to target. Thus a pointwise absence argument is false; a true weighted many-prime prune remains conceivable.
+* [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) checks five further algebraic identities, including the true quotient's exceptional Eisenstein factor and the parabolic determinant reduction to cubic convolution. Local full build: 1790 jobs; new declarations have only propext and Quot.sound. [Exact rational checks](experiments/normalized_center_quotient_checks.py) and [CRT/lattice checks](experiments/actual_center_norm_square_obstruction_checks.py) passed. Nonalgebraic estimates are not claimed formalized.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-true-center-quotients-and-genuine-depth-two).
+
 ## Latest checkpoint: actual quadratic-center norm and shifted-product cuts
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

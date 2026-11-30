@@ -713,3 +713,38 @@ gives another transverse exact \(J\)-table and preserves a shared
 \((J,r)\) modular bank forcing equality of the two *normalized* true
 center norms modulo an independent \(q\). It has not supplied a
 large exact pitch for each genuine norm simultaneously.
+
+## Follow-on: true center quotients and genuine depth two
+
+We have a third transverse actual row at fixed score \(d\).
+With \(N=u S_u^2+v S_v^2\), \(\Gamma=N/(uv)\), \(r=-uv\),
+and the true cubic-length quotient \(J\), the exact
+relation is \(4d=r(4J-3\Gamma)\).
+[Exact true-center rows](../notes/normalized-true-center-quotient.md)
+divide a fixed explicit integer in \(s=u+v\), and close
+the exceptional \(d\) image at the fifth scale. The exact
+other-block positive integer center directions \(a x+b y\)
+give a separate fourth-scale squared norm. This supports
+a selectable exact \(v_p(N-uvH)=1\) tag, **not**
+\(v_p(N)=1\). The new ring derivations have been built
+and axioms checked in Lean.
+
+The explicit [primitive genuine depth-two witness](../notes/actual-center-norm-square-prime-obstruction.md)
+shows that all macroscopic public gaps, mod-\(p\) root
+injectivity, nonzero ordinary defect, and distinct raw
+resultants/classes cannot alone exclude \(p^2\mid N\).
+The per-true-gap shortest-vector estimate is quantitative
+but doesn't supply the average over roots and actual scores.
+
+**Continue with weighted arithmetic, or a new structural
+inverse.** Exact subtraction of the \(p^2\)-tag's zero-frequency
+term leads to actual \(L(x,y)\) differences at scored chords.
+For pure cubes \(L=V+x^2y-xy^2\); after shifting the scalar
+phase the parabolic determinant is conjugate to the
+cubic convolution in \(x-y\). Complete operator estimates
+alone lose too much, and replacing the true \(d=0\)
+part by a diagonal from Cauchy incurs \(n^5\) instead of the
+true \(n^4\). Seek a weighted prime mean retaining the true
+score graph, or a relation involving the almost-independent
+primitive denominators rather than another congruence
+with freely supplied labels. Main proof not finished.

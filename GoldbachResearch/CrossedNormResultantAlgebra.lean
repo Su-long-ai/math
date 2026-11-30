@@ -77,4 +77,52 @@ theorem primitive_cube_discriminant_eliminant {R : Type*} [CommRing R]
       (3 * a + H) * (9 * a ^ 2 - 12 * H * a + 4 * H ^ 2 - 27 * e * b ^ 2) := by
   ring
 
+/-- Clearing the rational center quotient leaves a linear divisor
+in the true ordinary sum of the crossed lengths. -/
+theorem true_center_quotient_divisor {R : Type*} [CommRing R]
+    (B t A k z : R) :
+    (B * t) ^ 3 + 4 * k * (B * t) * B ^ 2 + 3 * B ^ 2 * (A - B * t) * z
+        - A ^ 3 - 4 * k * A * B ^ 2 =
+      (A - B * t) *
+        (3 * B ^ 2 * z - (A ^ 2 + A * (B * t) + (B * t) ^ 2) -
+          4 * k * B ^ 2) := by
+  ring
+
+/-- Same positive affine direction: the score difference gives a
+definite two-center form after extracting the common displacement. -/
+theorem fixed_positive_center_score_difference {R : Type*} [CommRing R]
+    (a b k x y t : R) :
+    4 * ((((x + b * t) ^ 3 + k * (x + b * t)) -
+        ((y - a * t) ^ 3 + k * (y - a * t))) - ((x ^ 3 + k * x) - (y ^ 3 + k * y))) =
+      t * ((a ^ 3 + b ^ 3) * t ^ 2 + 4 * k * (a + b) +
+        3 * (b * (2 * x + b * t) ^ 2 + a * (2 * y - a * t) ^ 2)) := by
+  ring
+
+/-- On the genuine parabola a crossed center tag differs from the
+depressed cubic score by an alternating determinant and a linear term. -/
+theorem actual_center_tag_parabolic_determinant {R : Type*} [CommRing R]
+    (x y k : R) :
+    (x - y) * (x + y) ^ 2 =
+      ((x ^ 3 + k * x) - (y ^ 3 + k * y)) +
+        (x ^ 2 * y - x * y ^ 2) - k * (x - y) := by
+  ring
+
+/-- The full exceptional cubic label factors through the true
+difference of the two lengths, within an Eisenstein norm. -/
+theorem true_center_quotient_eisenstein_factor {R : Type*} [CommRing R]
+    (k gamma u v : R) :
+    let s := u + v
+    let d4 := s * (s ^ 2 + 4 * k) + 3 * (gamma - s) * u * v
+    4 * (gamma ^ 3 + 4 * k * gamma - d4) =
+      (gamma - s) * ((2 * gamma + s) ^ 2 + 3 * (u - v) ^ 2 + 16 * k) := by
+  dsimp
+  ring
+
+/-- The alternating parabolic determinant is equivalent to a
+cubic additive difference after two separate phase shifts. -/
+theorem parabolic_determinant_cubic_convolution {R : Type*} [CommRing R]
+    (u w : R) :
+    3 * (u ^ 2 * w - u * w ^ 2) = u ^ 3 - w ^ 3 - (u - w) ^ 3 := by
+  ring
+
 end GoldbachResearch
