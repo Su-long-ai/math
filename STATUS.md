@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: signed dominant-prime averages on actual gaps
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Dominant-prime actual-gap mean](notes/dominant-prime-actual-gap-profile-mean.md): both ordinary-gap profiles have an exact fourth-scale squared norm. The additive large sieve bounds their centered prime variances without charging the eighth moment. This proves a genuine signed prime average for nonzero \(d-h_1h_s\), even for adaptable bounded-degree relation graphs on those two actual lengths. Two additional independent positive cofactor phases retain true nonzero cofactor mismatches in the two separate blocks; the product of all three prime labels can approach \(n^{1+2\delta}\) if \(T\ge n^{5+\delta}\), with only logarithmic loss after summing. It is not a modulus on a single tag and no matching survivor upper is proved.
+* [Actual cofactor phase deficit](notes/signed-cofactor-prime-deficit.md): the different, synchronized \(d-h_s\Delta C\) still lacks an inner exact joint-energy bound. The outer variance is now controlled; all odd multiplicative characters cancel by true orientation switching. The remaining loss is the coincident exact cofactor labels, not the modular off-diagonal. [Inert-prime rank classification](notes/inert-joint-cofactor-score-rank.md) distinguishes rigid two-label coincidence in one pair comparison from valid higher-order rank two; actual witnesses disprove treating the opposite-cofactor sign as the same diagonal.
+* [Contracted heavy carriers](notes/contracted-carrier-chord-stars.md): coarea on shared actual triples forces single-chord mass inside contracted coordinate boxes. A three-point determinant bounds genuine repeated-root stars in thin physical transverse slices, including a genuinely lower-multiplicity example. This does not force thinness or an interval model in an unrestricted carrier.
+* [Durable continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-signed-actual-gap-mean-and-independent-cofactor-phases): next bound the compatible nonzero three-tag survivors, control exact cofactor-label energy, or seek an independent input. These are proven restrictions/extractions, not a claim of a full proof.
+
 ## Latest checkpoint: adaptive cuts on true gap and cofactor labels
 
 [Adaptive gap–cofactor cuts](notes/adaptive-gap-cofactor-hypersurface.md) prove the fifth-scale bound for bounded-degree surfaces in a true gap and two true cofactors after four actual anchors, with a computable nonzero Laurent boundary test. Every bounded-degree two-cofactor curve passes it. Homogeneous cofactor relations, and each supplied joint tag consisting of the cofactor difference and total signed length, cost only the fourth scale. No step forces a short list of such tags for the unrestricted off-diagonal. The main cubic estimate remains **OPEN**.

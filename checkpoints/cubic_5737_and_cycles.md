@@ -511,3 +511,40 @@ A narrow root packet has an exact Taylor/divisor upper that excludes this
 concentration; a proof for arbitrary spanning roots is still missing.
 Do not infer rank-one structure from the Balog--Szemerédi--Gowers step.
 
+
+## Follow-on: signed actual-gap mean and independent cofactor phases
+
+The [ordinary-gap profiles](../notes/dominant-prime-actual-gap-profile-mean.md)
+each have an exact fourth-scale squared norm and the centered additive
+large sieve removes the shared zero angle. The resulting signed lower
+is unconditional for the *ordinary* tag \(d-h_1h_s\). It allows any
+bounded-degree bipartite graph on the two true ordinary residue labels
+at fixed exact scalar difference \(d\), including adaptable permutations.
+The positive cofactor grid on each of the two true two-chord blocks
+can be composed with this signed test; all three tags are genuinely
+nonzero and their independently marked configurations retain mass
+\(T/(\log n)^3\) when \(\kappa+(b+c)/2<\delta\). This is not a product
+divisibility statement on any one tag. Continue with an **upper**
+using compatibility of \(q_1\mid C_1-C_2\), \(q_2\mid C_4-C_s\),
+and \(p\mid d-h_1h_s\), keeping the exact score and actual anchors.
+The new [adaptive cofactor cut](../notes/adaptive-gap-cofactor-hypersurface.md)
+can close supplied exact cofactor curves but does not currently force them.
+
+The [reflected cofactor deficit](../notes/signed-cofactor-prime-deficit.md)
+explains the precise current difference between this and the actual
+synchronized cofactor tag \(d-h_s\Delta C\). Keep the true \(d,L,H\)
+profiles. A prime average of the modular cofactor *off-diagonal* is
+already bounded by \(T\), and the outer profile is at the fourth scale.
+An exact fourth-scale bound on the inner joint energy in \((d,\Delta C)\),
+or a one-sided lower-tail substitute, is still unproved. Higher-order
+rank two is real; same-pair rank-two coincidence at a clean dominant
+inert prime is [provably only a diagonal](../notes/inert-joint-cofactor-score-rank.md).
+
+The [shared-root contraction](../notes/contracted-carrier-chord-stars.md)
+is an independent successor: it forces true single chords inside
+any contracted box, and the three-point determinant excludes a thin
+transverse carrier even at a lower score multiplicity. It needs a
+proof of physical transverse structure or a new argument for arbitrary
+thick or high-rank carriers. An order-preserving Freiman interval model
+does not preserve cubic metric differences. Do not claim that any of
+these partial results close the public scalar bound.
