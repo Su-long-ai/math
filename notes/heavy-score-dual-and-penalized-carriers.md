@@ -372,3 +372,43 @@ fixed-slope bounds over bins incurs
 These losses do not supply a general balanced-rank-two
 upper; a stronger constraint across the packet pairs
 would still be needed.
+
+## 8. Heavy levels force actual single-chord differences
+
+There is a lower through the genuine set of **single** signed chord
+scores \(D=\{x^3-y^3:x,y\in B,\ x\ne y\}\), stronger in arithmetic
+content than small doubling alone. In the notation of §1, assume
+\(I(S)\ge 2N^3\). Then
+\[
+       \sum_{v\in D} r_{S-S}(v)
+                   \gg_\eta M^{-\eta} I(S)^2/N^4.        \tag{9}
+\]
+Indeed count the first three positive roots in a representation
+of a level \(t\in S\) as an actual ordered triple \(\mathbf u\),
+and let \(b_{\mathbf u}\) be the number of fourth roots giving
+a level in \(S\). We have \(\sum b_{\mathbf u}=I(S)\)
+and \(\sum b_{\mathbf u}(b_{\mathbf u}-1)\ge I(S)^2/(2N^3)\)
+by Cauchy (the diagonal is harmless under the hypothesis).
+The multiplicity of each triple score is at most
+\(M^\eta N\), by one actual root and the two-positive-cube
+divisor bound. For a fixed two different fourth roots, that
+bound multiplies \(r_{S-S}\) at their exact signed difference.
+Finally, an exact nonzero single-chord score has divisor-many
+actual endpoint lifts. Combining both losses establishes (9).
+
+In particular if \(R\ge N^{2-\epsilon}\) on a representative
+heavy slice satisfying (5), a subpower fraction of all ordered
+pairs of heavy levels have their difference in the actual
+single-chord set. Such a carrier \(S\subset G\) forces
+\[
+      |(G-G)\cap D|\gg_\eta M^{-\eta}(R/N^2)^2|S|.
+\]
+This is a way to compare true chord-support intersection bounds
+against a BSG carrier, rather than replacing its score differences
+by an ambient interval first. It is not a general contradiction
+for thick higher-rank carriers. Unlike (7), restricting this
+argument to one balanced transverse fibre incurs \(N^3L\), not
+\(N^2L\), in the Cauchy denominator; at \(W<N\) the diagonal
+need not be negligible. Thus it would be incorrect to infer that
+a positive fraction of the short transverse *individual* differences
+must already be single-chord scores.
