@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: genuine weighted bridge and scalar prime specialization
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Weighted nearby-square overlap](notes/weighted-hexagon-overlap-of-nearby-square-banks.md) now forces a **genuine six-distinct scalar-zero hexagon**, with its original-style native \(p,s^2\) matches and all three regular native \(s\)-derivatives distinct, having **one** actual \(s^2\) edge whose endpoints lie in two different active \(q^2\) rows at a second nearby true prime. Both endpoints have power-many original actual native \(q^2\) witnesses. The proof uses the exact square of a Hermitian completion matrix with no zero chords, dyadic true endpoint witness degrees, and balances target weights before charging diagonals. This does not supply a second complete matching or preserve every optional source filter.
+* [Scalar divisor orthogonality](notes/scalar-divisor-orthogonality-for-native-length-banks.md) replaces unproved planar cone transfer by bounded scalar projections onto true length divisibility bands. Weighted \(L^3\), the actual quadratic fixed-length \(L^4\), and exact two-chord exposure give the absolute genuine depth-two upper \(M^\eta Q^{1/5}(1+M/Q^2)^{6/5}E_\square^{4/5}\). At the required scale the actual square-marked ordinary energy must exceed \(n^{2+(5(\delta-a)+b)/4-o(1)}\), stronger than the earlier pinned threshold at small excess; the high-energy case is not controlled.
+* [Adaptive actual prime dominance](notes/large-q-signed-adaptive-prime-dominance.md) bounds the repeated-index errors in **aggregate absolute \(L^1\)**, including the cubic/singleton pattern. It then keeps a fixed proportion of the genuinely signed four-distinct minor-arc mass with one adaptively chosen true \(q\) per phase and own bank, or all but \(O(1/J)\) with \(J\) such primes. It gives no uniform translated-grid bound for the adaptive mask or an upper for the maximizing bank.
+* [Constant flat reciprocal](notes/even-degree-nine-constant-reciprocal-flat-cut.md) now reduces the actual pure even-t degree-nine sector to the closed cyclic form or a fixed finite set of **actual score cubeclasses**, by an exact two-stage resultant certificate. [Torsion diagonal contact](notes/even-degree-nine-diagonal-torsion-corollary.md) also covers all rational rank-zero diagonal Jacobians and all true torsion contact classes; its sole nontrivial rational torsion possibility lies in already cheap cubeclass 4. The genuinely linear flat reciprocal and other noncollinear positive-rank charts remain open.
+* Focused exact regressions passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-genuine-weighted-bridge-and-scalar-prime-specialization).
+
 ## Latest checkpoint: complete cyclic degree-nine square-contact closure
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

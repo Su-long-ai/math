@@ -2796,3 +2796,80 @@ prioritize the genuinely generic depth-two weighted
 scalar overlap, and depth-one actual q concentration/
 four-distinct signed mean. No inference of a common curve
 or a second true square matching is licensed.
+
+
+## Follow-on: genuine weighted bridge and scalar prime specialization
+
+**State:** Original scalar eighth and unrestricted signed and
+weighted native aggregate branches remain OPEN. New absolute
+and genuine weighted results have separate scopes.
+
+**Weighted actual nearby-square scalar witness.** At each
+chosen true native s and own p, the full Hermitian nonzero
+contact matrix G by real p-rows need not itself be PSD.
+Its square, transposed for the closure and conjugated by
+actual root phases, gives a positive completion kernel on
+the actual s^2 cells after integration. The positive
+coefficient of a source hexagon is at least one, with no
+zero s-chord. Dyadicizing real source per-endpoint witness
+degrees removes the artificial near-saturation assumption:
+\(R N_\pm d_\pm\ll\mathcal H_0\) and true source trimming
+gives \(L_\pm\asymp H/(n d_\pm)\) witnesses in q-pools.
+On real vertices use \(1/\sqrt{t(x)}\) overlap weights and
+balance the two actual pool sizes before charging the
+diagonal. The trace and repeated root losses are genuinely
+smaller in the stated small-exponent ranges. Distinct
+regular s derivatives are recovered by actual Taylor in a
+single s^2 cell (which has exact ordinary sum at scalar
+equality) and the light derivative rows. The endpoints in
+the second q^2 pools themselves have power-many original
+actual q^2 mates, not just ambient nearby roots. The actual
+new output has one secondary bridge, with no claim of
+an independent second full matching. Next seek more
+secondary contacts in the *same* scalar tuple; do not
+replace p cyclic positivity by arbitrary kernel products.
+
+**Scalar Fourier.** At a true nonzero h the score frequencies
+lie in hZ. An exact de la Vallée Poussin cutoff at physical
+score height removes high modes and keeps actual scores,
+and the zero coefficient is dropped from every band.
+Divisor-size L2 overlap and an O(K) L-infinity operator
+bound give \(\|\sum G_h\|_3^3\ll M^\eta K\sum\|G_h\|_3^3\).
+Fixed h is genuinely quadratic and has the binary
+sum-of-squares L4 norm. Joint positivity and Hölder across
+q plus the two low-popularity edge exposures yield
+\(\mathcal H_2\ll M^\eta Q^{1/5}L^{6/5}E_\square^{4/5}\),
+\(L=1+M/Q^2\), not a generic high ordinary-energy upper.
+For independent native depth-one fourth banks, the exact
+positive cross-q squared-score frequency is supported
+on multiples of q, so divisor overlap parses after
+separating its true zero coefficient. The cubic/singleton
+alias error now has an absolute L1 bound by grid
+Cauchy and the genuine (2) and (4) moments; the
+remaining signed four-distinct mass thus admits one
+maximizing actual joint-minor q per phase. Uniform
+adaptive finite shift or dense nearby-prime propagation
+is not asserted. A bound on that exhausting selected
+bank remains the actual analytic task.
+
+**Flat genuine contact.** Constant \(W^{-1}\bmod V\)
+makes the degree-nine t^2 polynomial a cubic in one
+monic cubic. If exactly one cubic-field coordinate
+is nonzero, the exact top coefficient test leaves
+only the already-paid cyclic chart. If both are
+nonzero, normalize \(H=B_0^3L/A_0^3\), the true score
+cubeclass. The degree-five residual pins one model
+coefficient; the two exact K-resultants in the remaining
+l, with their forced l powers removed, have nonzero
+resultant at H=2 modulo 101. Thus a fixed nonzero
+polynomial forces H into finitely many rational
+values over ALL scores. Binary cubeclass completion
+pays it absolutely, with or without a shared/native
+square mark in the noncyclic branch. Nonconstant affine
+reciprocal requires a separate proof. Also if the true
+diagonal class is rational torsion, the only nontrivial
+possibility at noncube score is cubeclass 4 (j=0
+diagonal Jacobian, reduction primes and the exact
+3-division polynomial); this score class is already
+harmless, all other torsion classes are zero and use
+the two closed line directions.
