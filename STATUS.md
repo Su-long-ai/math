@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: both-column turn recovery and true off-diagonal quartic cuts
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Both-column moment completion](notes/two-missing-turns-from-both-column-moments.md) recovers two nonadjacent missing A-turns in a true three-moment length cycle from the genuine B-column square and cubic balances. Cyclic distinct lengths force a choice of holes with nonzero total boundary weight. Four real mate centers then reduce to a nonresonant polynomial-size binary norm, with its bounded zero-norm branches paid separately. This improves the actual cycle upper to \(M^\eta (n/P)\sum_q J_q^{k-2}\), still insufficient at generic small scalar excess.
+* [True \(R\ne R'\) marked fourth-bank cuts](notes/paired-score-same-sign-length-ratio-fourth-cut.md): after two exact actual chord scores are exposed, a supplied length-ratio menu or a genuinely high ordinary length gcd in the remaining same-sign pair gives a sharp definite norm completion. The high-gcd sector is removed as a positive exact subcount; the all-native tuple version also has a small **signed** joint-minor contribution by the exact mask Fourier test, not a pointwise absolute bound on independent aliases. The growing-prime depth-one off-diagonal fixture retains two unit \(p\)-rows and distinct \(q\) derivatives, and makes no bulk claim. Independent pinned nonzero differences handle opposite same-length cases and the stated valuation cut.
+* [Original five-anchor elliptic weighted quartics](notes/five-anchor-weighted-quartic-elliptic-cuts.md): all genuine singular rational quartics in the resonant chart (including perfectly square discriminants) are absolutely divisor-thin, as are smooth quartic charts with the verified fixed-\(j\) arithmetic input. This is at the original \(M^\eta n^5\) marked target, and applies to off-diagonals and fixed general cubics. The genuine smooth varying-\(j\) frontier and selection of a short forecast list remain open.
+* Two [exact regressions](experiments/) and [Lean identities](GoldbachResearch/TripleSecantAlgebra.lean) (2780 build jobs) passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-both-column-turn-recovery-and-off-diagonal-quartic-cuts).
+
 ## Latest checkpoint: pinned ordinary energy, true voltage cycles, and virtual Newton slopes
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

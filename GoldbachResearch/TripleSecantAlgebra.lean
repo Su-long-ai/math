@@ -78,4 +78,19 @@ theorem pure_quadratic_graph_discriminant {R : Type*} [CommRing R]
       +(4*b₂*(3*z+1)-2*b₁)*(3*z^2+3*z+1)+1 := by
   ring
 
+/-- Difference-coordinate quadratic form obtained by subtracting the
+square of the remaining weighted linear moment. -/
+theorem weighted_three_center_norm {R : Type*} [CommRing R]
+    (a b c x y z : R) :
+    (a+b+c)*(a*x^2+b*y^2+c*z^2) - (a*x+b*y+c*z)^2
+      = a*b*(x-y)^2 + a*c*(x-z)^2 + b*c*(y-z)^2 := by
+  ring
+
+/-- Its binary determinant is nonzero on the genuine nonresonant
+weight combinations because it is this exact product. -/
+theorem weighted_center_binary_determinant {R : Type*} [CommRing R]
+    (a b c : R) :
+    (a*(b+c))*(b*(a+c)) - (a*b)^2 = a*b*c*(a+b+c) := by
+  ring
+
 end GoldbachResearch.TripleSecant

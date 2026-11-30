@@ -1823,3 +1823,60 @@ case of the real \(b\ne0\) chart, and for pure forecasts the
 Newton slopes allowing noncube orders need an additional
 arithmetic constraint. No additional gate or small numerical
 choice has been implied by a local example.
+
+
+## Follow-on: both-column turn recovery and off-diagonal quartic cuts
+
+**State:** The original unrestricted \(M^\eta n^5\) scalar
+eighth and nondegenerate \(M^\eta n\) fibre are OPEN.
+No new conditional forecast, even at the exact target
+scale, forces arbitrary inputs to obey that forecast.
+
+**Length cycles.** Use both real B moment balances, not
+only the A-turn phase. A cycle with distinct B lengths
+has two nonadjacent A holes in positions \(1,3,5\)
+whose four signed boundary weights sum nonzero. The
+other \(k-2\) actual A turns recover one complete B
+turn and the real nonzero shift, pinned z's and native
+labels. Adjacent known B scores fix the four genuine
+hole lengths. The B square/cubic moments now give a
+linear and a quadratic equation in four true centers;
+choose one actual center in its p row, and solve the
+other three by a nonzero binary norm except for at
+most two choices, with separate \(n/P\) zero handling.
+This gives the explicit upper
+\(M^\eta(n/P)\sum_q J_q^{k-2}\).
+It is a real power improvement when \(J_q\gg n/P\)
+but does not supply the missing small-excess comparison.
+
+**Depth one and original off-diagonal.** Pin two actual
+nonzero exact scores; a true same-sign length ratio
+determines the full pair of lengths by a divisor of
+the known total. The definite norm handles all actual
+centers. A high common length divisor supplies the ratio
+menu and is a removable positive exact tuple count; with
+the all-native term the signed minor Fourier transfer
+also holds. General distinct-alias sums on the jointly
+minor complement are still open. On the original
+five-anchor resonant weighted quartic, all singular
+rational discriminants and the certified fixed-j smooth
+charts are absolutely divisor-thin, including on actual
+\(R\ne R'\). The genuinely varying smooth twist region
+and the forced numerical selector remain unproved.
+
+**Runnable successors.** Investigate the four-distinct
+signed average with the high-gcd exact subtraction in
+place and with all true light trims retained. Look for an
+independent joint average using the actual chord-pair
+length shape, not only complete Weyl decay or a single
+auxiliary grid. For the pinned length graph, use the new
+both-column reconstruction to consider joint real moments
+and length-color modular signals; if extending to many
+holes, compare the cost of the additional voltage-group
+translations to the exact reduction in free centers.
+Do not extrapolate from independent Haar forms for
+two centroids to three or more fixed actual centroids.
+For the original weighted quartic, examine the additional
+actual pair-root discriminant on the moving elliptic base;
+a supplied fixed-j arithmetic input is not an automatic
+normalization across anchors.
