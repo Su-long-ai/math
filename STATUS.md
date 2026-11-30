@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: complete shared quadratic-jet square-contact cut and canonical elliptic normalization
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Global quadratic-jet count](notes/singular-elliptic-jet-global-square-contact-count.md) closes the **entire shared pure singular \(b=0\) degree-six elliptic chart with regular actual square contacts**, even across different local branch profiles and all positive \(\beta\). The exact good-prime pitch \(R^3V\) for \(g_*=R^6V\) saves \(\sqrt V\); after the true chart-count square this pays the enumeration of \(V\). Dyadically summing the surviving jets by slope, and attaching genuine labels only after both actual points, gives an ambient \(M^{7/5+\eta}\) outside the bounded exceptional jet primes at \(Q\gg M^{1/4}\), or \(M^{37/25+\eta}\) even at \(Q\gg M^{1/5}\). The exceptional \(q\)'s are divisor-attached from an actual chart and cost \(O(1)\) real mates per source. No arbitrary common curve is forced.
+* [Canonical degree-six elliptic normalization](notes/singular-elliptic-sextic-canonical-normalization.md) derives a rational Weierstrass model directly from true pole orders \(2,3,5\). Its chosen coordinate is unique, and a monic polynomial over the actual \(s\)-lattice makes the normalized rational points **integral after one fixed scaling**, without a guessed rational denominator. This supplies an absolute shared-chart sixth bound for controlled 2-division algebras, including rational 2-isogenies with arbitrary \(j\), and a \(|\operatorname{Disc}K|^{0.112}\) field loss otherwise. For real \(b\ne0\), the canonical hyperplane \(\ell+b=0\) is impossible by a checked positive sum of squares. The generic \(b\ne0\) coefficient surface and moving kernel field remain open.
+* Two new exact regressions passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-full-shared-quadratic-jet-count-and-canonical-normalization). The unselected nonresonant signed depth-one mean and generic nonshared/common-field-uncontrolled depth-two count remain open.
+
 ## Latest checkpoint: real elliptic jet curvature, denominator profiles, and true codegrees
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

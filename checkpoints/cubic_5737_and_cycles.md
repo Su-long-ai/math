@@ -2129,3 +2129,72 @@ combinatorial graph hash to the depth-one continuous signed
 all-alias mean. Continue seeking an actual extra relation
 rather than counting both other chord pins as two independent
 score conditions.
+
+
+## Follow-on: full shared quadratic-jet count and canonical normalization
+
+**State:** The unrestricted \(M^\eta n^5\) eighth and generic
+depth-two sixth are OPEN; the **entire genuine shared \(b=0\)
+chart with regular \(q^2\)-contacts is now closed**. This does
+not mean a generic true sextuple shares an elliptic image.
+
+**Global pure \(b=0\) shared-jet cut.** Put all primes over the
+fixed polynomial-height \(6HJA_0\) into \(g_{\rm bad}\);
+its possible values cost \(M^{o(1)}\) after fixed \(H,J\) by
+Rankin counting. At other primes \(g_*=R^6V\) gives exact
+guaranteed \(s\)-pitch \(R^3V\), not just \(\sqrt{g_*}\).
+The earlier all-prime pitch thereby gains \(\sqrt V\); the
+total chart points across the \(M^\eta\) local profiles cost
+\(M^\eta W/(B d_H)\) when the genuine contact requires
+\(W/B\gg Q^2\). Squaring this per-chart bound exactly pays
+the \(V\)-enumeration. With \(G=2\log_M(W/(B d_H))+\log_M V\),
+\(u=\log_M R,h=\log_M|H|,j=\log_M|J|,\tau=\log_M d_H\),
+one has \(G\le1-\tau,\ G\le2-2h-3j-6u\).
+The chart selection plus true bounded score gives
+\(A+\lambda+6u\le1+2\tau+4\gamma\),
+\(A=\log_M|A_0|,\ \lambda=(h+2\max(h,j))/3\),
+at \(Q\gg M^{1/4-\gamma}\).
+The \(J>2H\) imbalance is paid by the \(3/5,2/5\) weighted
+bounds, \(H>2J\) by \(2/3,1/3\) and \(A=4h\), and comparable
+slopes by the real gap count \(M^{A-2h}\) (rather than \(M^{2h}\)).
+This gives ambient \(M^{7/5+8\gamma/5+\eta}\) for actual
+\(q\nmid B\) contacts, inclusive of different local profiles.
+At \(q\mid B\), regularity rules out \(q\mid g\);
+\(q\mid H\) requires \(d_H\ge q\), and \(q\mid J\) requires
+even depth at least two and \(B\gg q^3\).
+The real \(t\)-match produces \(O(1)\) mates per known source
+and divisor-attached \(q\). Combine with the actual geometric
+finite first-triple list. Both alternative labels are real
+nonzero gap divisors, never independent full band factors.
+
+**Canonical genuine \(b\ne0\) model and next algebra.** Scale
+the true affine roots by its nonzero quadratic coefficient
+\(a\) (preserving a fixed denominator lattice), so \(a=1\).
+Choose the sole pole's order-two \(X\) by the leading term of
+\(z/s\) and translate it to remove the \(s\) term from
+\(z-Xs\). Then \(z=Xs+A X^2+C X+D\) and
+\(s^2=(\ell X+m)s-4X^3/3+fX^2+gX+h\).
+A smooth normalization solver has one solution by function
+field degree and canonical pole choice, ensuring coefficient
+height by bounded elimination. Rearranged at actual fixed
+denominator \(s\), the equation is exactly monic in rational
+\(X\), so one fixed scaling makes the actual normalization
+points integral. Thus true rational 2-torsion or a fixed
+kernel algebra finishes at sixth scale, varying irreducible
+field incurs the explicit HV discriminant loss. In the
+real \(b\ne0\) case the coefficient elimination at \(\ell=-b\)
+would imply \(b((b^3+18c+36m)^2+972)=0\), impossible.
+Next use the depressed trace-zero \(X\) identity over
+\(\mathbb Q(s)\); compare the true coefficient of the
+depressed \(z\) cubic with its explicit trace and norm
+instead of expanding the whole large system. Seek a
+fixed kernel field, arithmetic family with global pitch,
+or further genuine case exclusion. Do not infer a generic
+real curve selector from this finite model.
+
+**Other active frontier.** Preserve the true low codegree
+hash and high codegree \(C_4\) comparisons; ordinary turn
+populations still need a weighted upper after the split
+ratio class is removed. The nonresonant four-distinct
+depth-one torus comparison still has no automatic
+short rectangle label menu.
