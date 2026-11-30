@@ -3104,3 +3104,81 @@ Nonlinear square-level stripes and paired product-slope graph
 cuts keep the other exact companion scores. The actual differing-
 class and non-small-marker signed fourth aggregate remains
 the main analytic task.
+
+
+## Follow-on: complete affine flat cut and a same-native fourth surplus
+
+**State:** Original unrestricted scalar eighth and generic nonzero-score
+four-root fibre remain OPEN. Entire genuine affine reciprocal mixed
+sector now has a proven finite score class menu, not a modular example
+or an isolated scale cut.
+
+**Complete pure even-t degree-nine flat closure.** The exact chart
+identity is \(RP=Z^3+KR^3-C\), \(P=V^2W\), \(C\) representing the true
+nonzero cubeclass. At positive unequal depths of C,K in a residue disk
+where R is a unit, the exact analytic branches of
+\((C/R^3-K)^{1/3}\) are three disjoint Hensel/binomial functions,
+with pairwise value separation of depth t. Weierstrass preparation
+pins exactly m roots of \(Z/R-H_j\) per branch when its residue has
+a zero of order m. If m true V roots for m=2 or3 occurred there, one
+must lie in each of m distinct branches. True double roots give
+\(v((Z/R)')\ge t\); quadratic Taylor excludes m=2, and the cubic
+trapezoid identity makes every pair separation exactly t/3 for m=3,
+forcing the same nonzero quadratic derivative to vanish at three
+distinct reduced points. m=1 is already excluded by branch count.
+This proves that an initial negative integer scale with V,W reducing
+to B forces B=x^3, hence only the affine quadratic coefficient
+label q can attain that weight. The same lemma excludes its strictly
+subcritical second scale. These arguments do NOT assume raw d or any
+other chart variable integral: after a scale the actual C,K depths
+differ by the original valued score minus nine times the weight,
+which cannot vanish by score ramification and the allowed
+denominators. Positive integral and fractional first scales were
+already rigorously ruled out.
+
+At the second h-leading scale the simple cyclic critical orbits
+give an invertible pair of transverse critical-value differences
+after solving the exact field relation; the special b=0 double
+contact has its separate unit-slope Taylor contradiction. The
+K-leading scale reduces either to another cyclic critical orbit
+or V=x³,W=x³+K. In the latter first choose an adapted h-root scale:
+any earlier dominant a or b term would make x^6+u(linear)^3
+a square, impossible. There the negative-effective-K true double
+derivative comparison has factor three versus one. Its only
+suppressed case forces b/h=-3 at the h scale. Then divide the
+actual critical values of \(F=P/K=R^2+(1/K)U\) by \(1/K\);
+the divided values are integral analytic, and their residue
+derivatives at the cyclic base are independent x,x² modes.
+The mixed transverse variables are thus zero, a contradiction.
+All p>3 ramified primes are ruled out including denominators.
+Together with the old axes and constant cut, this pays the
+entire flat regular native degree-nine chart. On general nonflat
+charts the same local branch lemma supplies strong ramified
+leading profiles and exact reciprocal-coefficient depths, but
+there is no general shared-integral-point count. Next connect
+these profiles to the physical regular prime-square extraction
+and genuine local coefficient heights; keep the positive-rank
+and dispersed split cases distinct.
+
+**Genuine same-native fourth surplus and signed residual.** A
+different gluing pairs two actual source records with same own
+pair and same native prime r. Cauchy recovers \(H^2/(n^2QJ)\)
+outputs, eight-distinct after real light repeat cuts. All four
+real opposite ordinary gaps carry r²; no independent native
+prime band is bought. The exact erased binary score, evaluated
+on the actual retained half and not from CRT, attaches the
+erased roots by divisors. The growth \(n^{2\varepsilon}\)
+over the raw fourth diagonal is genuine; ordinary CRT
+without the exact score is unsafe, as in the actual p=101
+large genuinely square-prime holdout. A supplied particular
+native normalized product slope or ordinary ratio can lead
+to exact thin completion; nothing forces a short menu.
+The actual ambient quadratic envelope over independent
+length and center pitches and the nonnegative two-role
+weighted refinement provide new phase and conductor inputs,
+but all raw centers of this depth-two output do not occupy
+one supplied native lane. Neither this norm nor a standard
+ordinary square-sieve imposes a global upper at the true
+surplus. Seek a genuine paired anchor average, retaining
+shared D and both real length/center states, and continue the
+general depth-one adaptive signed fourth mean separately.
