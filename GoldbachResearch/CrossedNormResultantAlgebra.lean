@@ -561,4 +561,47 @@ theorem split_field_mark_critical_score_product {R : Type*} [CommRing R]
   dsimp
   ring
 
+/-- The numerator of the virtual score code has isolated constant and
+linear terms; these handle the exact exceptional vertex-tag value. -/
+theorem virtual_score_numerator_at_ordinary_pole {R : Type*} [CommRing R]
+    (h d k : R) :
+    (h ^ 3 + k * h - d) * ((h ^ 3 - 2 * k * h - d) ^ 2 + 9 * k * h ^ 4) +
+        d ^ 3 + 3 * d ^ 2 * k * h =
+      h ^ 3 * (h ^ 6 + 6 * k * h ^ 4 - 3 * d * h ^ 3 + 9 * k ^ 2 * h ^ 2 -
+        3 * d * k * h + 3 * d ^ 2 + 4 * k ^ 3) := by
+  ring
+
+/-- The exceptional pure-cube actual-vertex code is a fixed nonzero
+binary norm. This identity does not assume the vertex is virtual. -/
+theorem pure_virtual_vertex_exceptional_norm {R : Type*} [CommRing R]
+    (h z d : R) :
+    4 * (27 * z ^ 3 * (d - z ^ 3) - h ^ 6 + 3 * d * h ^ 3 - 3 * d ^ 2) =
+      24 * d ^ 2 - (2 * h ^ 3 - 3 * d) ^ 2 - 27 * (2 * z ^ 3 - d) ^ 2 := by
+  ring
+
+/-- The two displayed vertex products on an actual own-p chord
+factor through the complementary true chord score. -/
+theorem own_chord_vertex_product_difference {R : Type*} [CommRing R]
+    (u v d : R) :
+    u * (d - u) - (-v) * (d + v) = (u + v) * (d - u + v) := by
+  ring
+
+/-- The common-centre edge mark exposes the product of both true
+horizontal endpoints, except at its exact exceptional value. -/
+theorem shared_virtual_D_exposes_product {R : Type*} [CommRing R]
+    (a b d k : R) :
+    (a ^ 2 * b ^ 4 - a ^ 3 * b ^ 3 +
+      (a ^ 4 + 3 * k * a ^ 2 - a * d) * b ^ 2 - a ^ 2 * d * b + d ^ 2) - d ^ 2 =
+      (a * b) * (a * b * ((a + b) ^ 2 - 3 * a * b + 3 * k) - d * (a + b)) := by
+  ring
+
+/-- The second virtual edge mark at a fixed level is a shifted product
+of a binary norm and an ordinary cubic product. -/
+theorem shared_virtual_L_shifted_product {R : Type*} [CommRing R]
+    (a b d k : R) :
+    (a * b * (a + b) + d) * (a ^ 2 + a * b + b ^ 2) +
+        3 * k * a * b * (a + b) + 3 * k * d =
+      (a ^ 2 + a * b + b ^ 2 + 3 * k) * (a * b * (a + b) + d) := by
+  ring
+
 end GoldbachResearch
