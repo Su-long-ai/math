@@ -107,3 +107,15 @@ For the first inequality, the Fejér kernel at distance \(j\) bins decays as \(O
 Thus a specific \(b\) accounts for at most \(O(p n^{-b_0+2\gamma})\) of the high \(u\)'s. Each rich good prime in (8) has \(\gg n^{b_0-2\gamma-12\delta}\) distinct \(b\)'s that carry such a sample. The excessive-bin exceptional primes are negligible among the rich ones, since \(b_0\) can be fixed first and \(\delta\) taken sufficiently small. Choose one nonzero \(u\) per distinct \(b\ne0\). At scales \(P\asymp n^{1-\kappa}\), with \(0<\kappa<b_0/4\) and \(20\delta<\kappa\) also sufficiently small relative to \(b_0\), the selected samples include \(\gg n^{1+b_0/4}\) distinct real frequencies. They have spacing \(\gg P^{-2}\): their reduced centers \(b/p\) are distinct with mutual distance at least \(1/(4P^2)\), and the displacement \(u/p^3\) has size at most \(c/P^2\).
 
 This avoids collapsing all \(u\)'s per prime into one large value, and supplies more than \(n\) separated samples in the near-maximal windowed case. It is not a contradiction by a pointwise Weyl estimate or by completing the root sum and using absolute Gram values. The trivial diagonal in such a Gram argument is now subcritical, but even a square-root absolute off-diagonal bound \(O(M^{1/2})\) is of order \(n\), the threshold at which that absolute-value argument still gives only a bound of order \(n\) for the samples. A signed estimate, or a different structural use of the simultaneous separated frequencies, is needed. The large-root reduction and sample inference make no claim about the unwindowed part of the true mixed count.
+
+### Local repulsion between high samples on the actual sparse roots
+
+A second many-\(b\) proof keeps the actual \(A\) even in the Gram step. For a good \(p\), the derivative mean and a small union bound give fixed positive \(\lambda,e_1\) with
+\[
+ |F(d/p^3)|\ll n^{1-\lambda}\qquad(0<|d|\le n^{e_1}).
+\]
+The admissible \(e_1\) may be taken small relative to the fixed mean saving and is independent of \(\kappa\) for large roots as above. For a fixed \(b\), suppose there are \(T\) high samples with distinct \(u_i\) in one interval of length \(n^{e_1}\). Pair the \(T\) row vectors \((e((u_i/p^3+b/p)x^3))_{x\in A}\) with the actual all-ones vector and align their scalar outputs by unit phases. Cauchy, with diagonal norms at most \(n\) and off-diagonal inner products given by \(F((u_i-u_j)/p^3)\), gives
+\[
+ T^2 n^{2-2\gamma}\ll Tn^2+T^2 n^{2-\lambda}.
+\]
+If \(2\gamma<\lambda\) then \(T\ll n^{2\gamma}\). Partition the full \(u\)-range into \(O(p/n^{e_1})\) intervals. Each fixed \(b\) supports at most \(O(p n^{2\gamma-e_1})\) high samples, and hence a rich prime has \(\gg n^{e_1-2\gamma-12\delta}\) many \(b\)'s. The variant with \(b-b'\) also in one of the permitted small-denominator windows of (6) gives the same repulsion for a group with all \(u_i\) distinct; apply the fixed-input hybrid mean to the pairwise differences. None of these same-prime steps bounds the arbitrary signed Gram cross terms between different primes.

@@ -6,6 +6,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: genuine magnetic CRT eight-cycles
+
+**The unrestricted cubic \(M^\eta n^5\) target is OPEN.** A near-maximal pure-cube eighth moment now forces exact collisions with stronger prescribed residue geometry in the original eight slots.
+
+* [Magnetic nonbacktracking trace](notes/crt-magnetic-eight-cycle-inverse.md): for \(1/3<\kappa<1/2\), \(P\asymp n^{1-\kappa}\), many inert prime pairs each force \(\gg n^{6\kappa-14\delta}\) ordered exact cubic-zero relations with eight distinct actual roots on a simple CRT graph. The support is either a simple octagon or two squares sharing exactly one residue vertex. A finite magnetic Ihara–Bass determinant controls the negative part of the cyclically nonbacktracking trace, and an averaged modular fourth moment replicates the common high set at essentially the full \(pq\) scale. Extra intersections and repeated roots are divisor-pruned. This is a necessary-structure lower bound, not the missing upper bound.
+* [Long CRT walks](notes/crt-alternating-trace-inverse.md): at smaller \(\kappa\) a positive alternating trace gives almost entirely active long walks with all three actual moments zero after independent CRT gauges. Their active circuit rank is bounded independently of walk length, so some participating simple cycle is genuinely long. The finite 16-edge example rules out splitting the relation into individually zero cubic scores.
+* [Hybrid spectral window](notes/hybrid-stride-level-window.md): same-prime close-frequency boxes have an actual sample repulsion bound for different numerator indices, via the derivative mean; it does not supply the missing signed dispersion across primes.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-magnetic-crt-eight-root-classification): upper-bound the weighted common-vertex square-score energy and the same-endpoints length-four path-score energy, with the actual CRT graph and root memberships kept.
+
 ## Latest checkpoint: adaptive two-cut moments and hybrid spectral dispersion
 
 **The unrestricted cubic \(M^\eta n^5\) target is OPEN.** The new upper bounds below keep real root memberships and prove exact auxiliary constraints; the hybrid branch still needs a signed estimate.
