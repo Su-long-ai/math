@@ -141,9 +141,11 @@ with the separately counted zero difference), and
   repetitions \((x,y)=(x',y')\); the strict
   \(a+b+c<1+\delta\) makes this negligible against (2).
   In particular taking **both** crossed primes of
-  critical square-root size would not be justified
-  by this argument; their trivial zero coefficient
-  could exceed the lower scale.
+  critical square-root size with the own prime also near
+  that size would not be justified by this argument;
+  their trivial zero coefficient could exceed the lower
+  scale. With smaller own prime use the
+  [supercritical combined-score variant](forced-both-open-supercritical-crossed-product.md).
 * If \(x=x'\) and \(d\ne0\), then \(d=y'^3-y^3\)
   and the two distinct actual \(y,y'\) have both
   \(p,s\) dividing their own nonzero difference.
@@ -348,6 +350,160 @@ are asserted here only for pure cubes, or for a prime
 known separately to make the score map a permutation.
 The basic simultaneous \(p,p,q,s\) actual labels do not
 require that extra finite-field assertion.
+
+## 6. Lock both crossed primes without losing all integer information
+
+There is a second, different exact Cauchy consequence of (2):
+retain the full \((p,q,s,d)\) label in **both** competing
+profiles. Write \(K_{p,q,s}(d)\) for actual four-distinct
+inner blocks on \(Z_{p,q,s}\) with nonzero ordinary defect
+and \(d\ne0\). One may first restrict to any one of the
+four closure flags if it carries a positive fraction of
+the mixed lower. The actual outer coefficient is at most
+\(R_4(d)\). Only boundedly many \(p\)'s divide \(d\),
+and there are at most \(O(QS)\) possible crossed prime
+labels altogether. Hence its squared norm over all retained
+labels is \(O_\delta(QS T)\), and the true square mean
+satisfies
+\[
+               \sum_{p,q,s,d} K_{p,q,s}(d)^2
+                   \gg_\delta \frac{T}{P^2QS(\log n)^{O(1)}}.
+\tag{8}
+\]
+Unlike (6), the lower locks **both** crossed primes even
+when neither divides \(d\). It is weaker in magnitude
+by \(QS\), so it does **not** give fully vertex-disjoint
+pairs by the one-root degree bound of §3.
+
+That loss does not reduce (8) to its single-block baseline.
+Let
+\[
+                  \gamma=1+\delta-a-b-c>0 .
+\]
+The lower (8) is at least \(n^\gamma n^4/P\) up to
+logarithms, while the total of all actual first blocks
+with their labels is \(O(M^\eta n^4/P)\) by (5). Fix a
+first block, its labels and exact score. Any two prescribed
+distinct **actual** roots for the second block, in any
+two specified slots, leave only an exact binary difference
+or same-sign sum. Its genuine difference is nonzero by
+four-distinctness, or its sum nonzero on the positive
+tail; either is divisor-bounded. Consequently all pairs
+sharing two or more actual roots cost \(O(M^\eta n^4/P)\)
+in (8). More generally one can remove any list of
+\(n^{\gamma-\xi}\) actual **pairs of roots** selected from
+the first block and its labels, for fixed \(\xi>0\).
+The same budget removes all pairs with equal genuine
+resultants by the [fixed resultant fibre bound](fixed-resultant-shapes.md),
+or lists of that size of prescribed resultants. In particular
+one can require the two true \(R\)'s to differ despite both
+being divisible by \(p^2qs\). One can also remove
+\(\min(|R|,|R'|)/\gcd(|R|,|R'|)\le n^{\gamma-\xi}\):
+orient so \(|R'|\) is the smaller side, choose its common
+divisor from the fixed \(R\), then choose the small reduced
+cofactor and apply the same fibre bound.
+
+It follows that there is a single exact \((p,q,s,d)\)
+supporting \(\gg_\eta M^{-\eta}n^\gamma\) actual
+representations with pairwise distinct \(R\) and with any
+two blocks sharing at most one actual root. Indeed the ratio
+of the lower square sum to the total count gives one such
+large full-label coefficient. In that fibre, prescribed two
+roots or a prescribed resultant each cost only \(M^\eta\)
+actual points, so a fixed-arity greedy deletion retains the
+stated order after reassigning subpower losses. In this
+family either there is a power-size vertex-disjoint
+matching, or some one fixed actual root occurs in a
+power-size subfamily whose remaining three roots are
+mutually disjoint across blocks. To see this, use threshold
+the square root of the family size for the maximum
+vertex degree; below it a greedy disjoint matching wins,
+above it the star gives the second conclusion by the
+at-most-one overlap property. This provides a concrete
+fixed-corner exact surface alternative. It is not a bound
+on that surface or a way to discard fixed-root stars.
+
+The outer \(m\)-stride version also locks \(m\) for this
+argument: since \(m\mid d\), its counting multiplicity
+is subpower, the Cauchy lower becomes
+\(M^{-\eta}T/(P^2QS L^2)\), and the positive margin is
+\(\gamma-2\kappa\) when this is strictly positive. No
+extra \(m\)-contact on the inner lengths is assumed.
+
+## 7. Small own prime, fully disjoint combined crossed cells
+
+For pure cubes there is an additional exact consequence of
+locking \(p,q,s,d\). If any one actual endpoint is known,
+then its *crossed mate* lies in a unique specified class
+modulo \(qs\), whether the axes are open or closed.
+For example, if \(x\) is known then
+\[
+                x'\equiv x\pmod q,\qquad
+                (x')^3\equiv x^3-d\pmod s .
+\]
+The second congruence uses the actual bottom \(s\)-contact,
+not a divisibility assumption on \(d\). Since \(s\) is
+inert, cubing is a permutation and these two residues
+specify one actual \(qs\)-class. Likewise \(y'\) starts
+from the actual \(y\), with
+\(y'\equiv y\bmod s\) and
+\((y')^3\equiv y^3+d\bmod q\). The reverse completions
+are the inverse residue maps. Choose a crossed mate
+in its light \(qs\)-class in at most \(B_{qs}\) ways,
+then complete the other true nonzero binary score by
+divisors. Thus any prescribed actual first root in a
+specified role gives at most
+\[
+                         O_\eta(M^\eta B_{qs})
+\]
+completions at a fixed \((p,q,s,d)\). If instead a
+prescribed \(qs\)-class is supplied, there are at most
+\(B_{qs}\) actual choices for its root first, giving
+\(O_\eta(M^\eta B_{qs}^2)\). This argument also bounds
+any supplied subgroup translate of one combined cell,
+provided it is still a single \(qs\)-class.
+
+Choose
+\[
+ a=\delta/8,\qquad
+ b=c=1/2-\delta/32 ,
+\]
+for \(0<\delta<1/4\). These satisfy (1) and
+\(PQS=n^{1+\delta/16}\),
+\(QS=n^{1-\delta/16}\). Hence
+\(B_{qs}\ll n^{\delta/16+\nu}\) while the locked
+mean margin in (8) is \(\gamma=15\delta/16\).
+Now even a list of \(n^{13\delta/16-\xi}\) combined
+cells supplied after the first block and all labels
+has negligible total second-block count, since its cost
+is only \(M^\eta B_{qs}^2 n^4/P\) times the list size.
+In particular the two actual blocks in (8) can be
+required not to share **any \(qs\)-class** in any roles,
+hence to share no actual roots. Signed or other
+constant-size actual class transforms of any
+coordinate of the first can be pruned by the same
+argument. This is stricter than just the unlabelled
+root-disjointness in (6), and does not use a supplied
+algebraic chart.
+
+At a single fibre of size at least
+\(M^{-\eta} n^{15\delta/16}\) from (8),
+greedy deletion of all blocks meeting any of the four
+combined cells of a chosen block costs at most
+\(M^\eta B_{qs}^2\) per step. Thus one can retain
+\(\gg_\eta M^{-\eta} n^{13\delta/16}\) actual
+blocks in the **same** full label and exact score,
+with pairwise disjoint occupied \(qs\)-cells, and
+distinct genuine \(R\)'s (their fixed-score
+multiplicity is subpower). If a closure flag is
+known to carry a positive mixed fraction, the
+whole family can be taken in that flag. The
+two true crossed axes are now each of almost
+critical size although the own prime is small.
+This does not imply that all four cells are
+different *within each* block: some repeats
+are required by the closed flags. Nor does it
+provide an upper on this new rich exact sector.
 
 **Remaining task:** even at this target normalization,
 no generic true scalar upper is known for the two

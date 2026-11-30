@@ -1217,3 +1217,116 @@ two positions across the same \(A\), or use an
 independent approach rather than reiterating
 one-modulus projection. The generic upper remains
 open, even on this four-contact family.
+
+
+## Follow-on: full linear-defect mean and fully locked separated cells
+
+The [uniform homothetic cone lemma](../notes/uniform-matched-parabola-homothety-mean.md)
+improves the actual global mass of a fixed rational
+nonzero-score parabola and **all** its scalings from
+\(n^2\) to \(M^\eta n\). A single genuine coordinate
+of the associated homogeneous quadratics must have
+nonzero discriminant: all-square coordinates would
+make an impossible cancellation among at most five
+binary sixth powers. Fix one actual value, use
+homogeneous Bézout to bound the common divisor, and
+then count true norm solutions. With the
+[Legendre quotient and uniform elliptic count](../notes/variable-defect-parabola-elliptic-menu.md)
+each moving ratio contributes square mean only
+\(M^\eta n^2\). Fixed nonzero \(d\) has subpower
+many actual ratios, so ratio-height interpolation
+with the actual integer lane width proves
+\(M^\eta n^{22/5}/P^{4/5}\). This closes the previously
+open automatic-\(p\) lanes for all linearly varying
+ordinary defects in the balanced coherent marked
+pure-cube branch, up to and including its full
+stated strict \(m\)-range. It does not presume all
+residual points are on conics or replace the square
+mean by a congruence.
+
+The [four-contact inverse with fully locked labels](../notes/independent-cross-prime-four-contact-inverse.md#6-lock-both-crossed-primes-without-losing-all-integer-information)
+gives exact Cauchy lower \(T/(P^2QS)\), with a
+genuine polynomial gap over the raw first block
+total \(n^4/P\). A fixed actual pair or resultant
+is a divisor-scale completion. With
+\(a=\delta/8,\ b=c=1/2-\delta/32\) the actual
+\(qs\)-classes have light cap \(n^{\delta/16+o(1)}\).
+A given vertex and the exact score transport its
+true crossed mate to a prescribed combined class,
+using the two different genuine complementary
+congruences. Thus even cross-block shared
+combined classes can be removed, not just shared
+endpoints. A single exact marked fibre contains
+\(\gg n^{13\delta/16-o(1)}\) true blocks with
+distinct resultants and pairwise disjoint
+occupied \(qs\)-cells (not necessarily four
+distinct cells within each block). This strengthens
+the necessary concrete integer structure, not
+the upper bound.
+
+**Next:** bound this fully separated high-occupancy
+actual exact fibre in a joint mean. For the geometry
+side, examine parabolas with genuinely quadratic
+ordinary defect, especially those with a bounded
+height rational residual line. Even a full proof for
+all such curves would leave arbitrary generic
+points, so keep the true crossed-divisor mean as
+an independent primary route. The main cubic bound
+and arbitrary nonzero fixed-level linear estimate
+remain OPEN.
+
+
+## Follow-on: forced both-open score transport and the remaining exact mean
+
+The [supercritical crossed product](../notes/forced-both-open-supercritical-crossed-product.md)
+avoids having to choose a closure flag. A small own
+\(p\)-band leaves enough room to take both crossed prime
+bands above \(\sqrt n\), even after subtracting the
+zero coefficient. Weighted actual deletion makes
+\(P(x)\bmod qs\) injective on the common retained
+input. If \(q\mid d\), the real \(s\)-contact would
+give two equal combined score cells, impossible;
+likewise for \(s\mid d\). This argument does not
+depend on cubing being a finite-field permutation
+and is valid for each fixed integral cubic in
+all fixed polynomial density ranges.
+
+In one exact locked \((p,q,s,d)\), the known vertex
+and actual \(d\) now determine the crossed mate's
+score cell and therefore at most one actual mate.
+Nonzero binary divisor completion deals with the
+other crossed pair. This lets the true square mean
+retain fully separated blocks (real roots, score
+cells, or squared cells) with distinct resultants,
+and even exclude a small list of actual crossed
+score lifts after the first block. The lower still
+forces a power-size family with both axes genuinely
+open, not just a large residue-only profile. The
+ordinary defect is automatically a unit at \(qs\).
+
+The [bounded-height residual-line theorem](../notes/parabolic-residual-line-uniform-directions.md)
+goes past the matched leading directions: for a
+bounded-height rational residual \(L\), its possible
+rational parabolic directions are controlled by a
+smooth genus-three quartic with full \(2\)-torsion
+over the fixed Eisenstein field or by explicit
+special-degeneration curves. Two actual line-free
+integer points bound \(L\), including the sparse
+secant intersections. This removes all such
+parabolas on the older closed branch, and gives
+some genuine marked open cuts even when ordinary
+defect varies quadratically. It does not remove the
+automatic own / varying crossed case generally,
+nor cover integer points without a supplied
+bounded-height residual line.
+
+**Next:** use actual score injectivity and the two
+independent open complementary score translations
+to prove a joint integer energy upper, not another
+congruence-only model. After locking the labels
+the real top score lies in one CRT class but its
+normalized high lift need not be small; a genuine
+comparison across different exact scalar levels
+or an arithmetic estimate on that lift is still
+missing. The original goal \(M^\eta n^5\) and the
+generic fixed nonzero fibre estimate remain OPEN.

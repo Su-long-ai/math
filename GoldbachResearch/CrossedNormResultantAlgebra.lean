@@ -298,4 +298,13 @@ theorem two_independent_cross_contacts_resultant_dvd (p q s x y x' y' : ℤ)
   rw [ha, hb, hc, hz]
   ring
 
+/-- Exact Legendre projection for the residual-direction quadratic
+norm, assuming the two genuinely paired center squares differ by c. -/
+theorem parabolic_residual_legendre_projection {R : Type*} [CommRing R]
+    (s t w c u : R) (h : t ^ 2 = s ^ 2 - c)
+    (hw : w ^ 2 = (s ^ 2 - 1) * (t ^ 2 - u)) :
+    (s * w) ^ 2 = s ^ 2 * (s ^ 2 - 1) * (s ^ 2 - (c + u)) := by
+  rw [mul_pow, hw, h]
+  ring
+
 end GoldbachResearch
