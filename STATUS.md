@@ -9,6 +9,16 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+
+## Latest checkpoint: polynomial cancellation at the same-class threshold
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** The following bounds improve the actual signed-triple weighted reduction. They do not assume that two sides of a generic collision have the same class.
+
+* [Full normalized nonunit modulus](notes/weighted-triple-full-modulus.md): use an entire cube-free coefficient in the three scaled cube moment, even when other coefficients share its prime factors. The reduced denominators and the ordered physical side lengths absorb all extra nonunit terms into the diagonal. This removes the former need for an exclusive prime divisor.
+* [Actual gcd-normalized weighted mean](notes/weighted-triple-gcd-normalized-mean.md): summing exact gcds at fixed nonzero score costs only divisor factors, and \(L/g\equiv kS_0\bmod g^2\) gives a new \(g^2\) pitch. At critical density any \(g\ge M^{1/18}\) is now removable at target scale in the marked mean. Without any common-coefficient restriction, choosing the smallest or middle modulus closes the full region \(1/2\le\rho=\log_M\operatorname{rad}(d)\le4/5,\ c\le M^{5/6-\rho}\) for the original carry labels, including \(c\le M^{1/12}\) when \(\rho=3/4\).
+* [Actual cancellation-prime heavy cells](notes/cancellation-prime-heavy-residue-mean.md): simple lifts give pitch \(p^3\operatorname{rad}(d)\); sixfold packing covers a regular cancellation prime \(p\ge M^{1/12+\xi}\) at \(\rho=3/4\). Critical primes have a separate composite-product bound \(q\ge M^{1/14}\), using a quadratic lift and the actual derivative residues. Arbitrary overlapping regular composite moduli are not estimated by the heavy-cell proof. [Finite exact checks](experiments/normalized_gcd_and_nonunit_checks.py) exercise residue algebra and the power bookkeeping, not the analytic bounds.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-nonunit-moduli-actual-gcd-and-cancellation-primes): treat distributed intermediate cancellation in the original class mean, while maintaining a separate generic off-class and resultant route. The same-label Hensel constraints do not alone give the unrestricted eight-root estimate.
+
 ## Latest checkpoint: composite mixed moments and simultaneous score labels
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** The new proofs concern actual marked weighted strata. No standalone marked restriction is assumed for the unrestricted collision.
