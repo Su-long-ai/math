@@ -242,4 +242,29 @@ theorem affine_cubic_line_lift_quadratic {R : Type*} [CommRing R]
   dsimp
   ring
 
+/-- Exact discriminant identity underlying all true integer-valued
+progressions on an affine quadratic rational parametrization. -/
+theorem rational_quadratic_integer_discriminant (a b c u : ℤ) :
+    (2 * a * u + b) ^ 2 - (b ^ 2 - 4 * a * c) =
+      4 * a * (a * u ^ 2 + b * u + c) := by ring
+
+/-- The characteristic-free finite difference giving integral doubled
+leading coefficient on an integer-valued quadratic progression. -/
+theorem quadratic_progression_second_difference {R : Type*} [CommRing R]
+    (a b c t : R) :
+    let f := fun u => a * u ^ 2 + b * u + c
+    f (t + 2) - 2 * f (t + 1) + f t = 2 * a := by
+  dsimp
+  ring
+
+/-- At a fixed score, fixed ordinary carry, and fixed corner, the other
+three actual roots are recovered from this nonzero triple product. -/
+theorem closed_crt_fixed_corner_carry_product {R : Type*} [CommRing R]
+    (x y x' y' : R) :
+    let H := x + y' - y - x'
+    (x ^ 3 + y' ^ 3 - y ^ 3 - x' ^ 3) - x ^ 3 + (x - H) ^ 3 =
+      3 * (y' - x') * (y' - y) * (y + x') := by
+  dsimp
+  ring
+
 end GoldbachResearch

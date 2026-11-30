@@ -1058,3 +1058,56 @@ p-adic height/occupancy information can reach \(v_p(d)=9\);
 the simple divisor count only removes substantially deeper
 levels at the balanced scale. The general fixed-level
 linear bound and the exact eighth-moment target remain OPEN.
+
+
+## Follow-on: exact separated closed pairs and low-depth open paths
+
+The [same-label closed-square Cauchy lower](../notes/two-closed-crt-squares-separation.md)
+is conditional on the closed coherent branch carrying its mixed
+mass. It is a lower on actual squared profiles at \(d\ne0\)
+on the same \(p,q,m\), not a modular moment. The common light
+fine \(qm\)-cap follows by weighted actual-root deletion.
+Adaptive lists of rows, actual roots, and ordinary carries of
+the second square now have a target-scale upper. In the
+balanced coherent parameter range, one can remove up to
+\(n^{3\delta/4-4\kappa-\xi}\) prescribed normalized carry
+values per first square. The remaining actual squares have
+four distinct rows and columns, separated actual ranks,
+and widely separated ordinary carries. The same fourth
+scale excludes a common rational conic or a nontangent
+third secant point with a rational or quadratic line direction.
+
+The [true parabolic cut](../notes/closed-crt-parabolic-infinity-cut.md)
+gives \(M^\eta(1+\sqrt{M/(pqm)})\) actual completions on
+all indicated line-free parabolas with each supplied
+bounded-height infinity direction at fixed \(d\). Its
+height gain comes from exact integrality over progressions:
+a genuinely constraining axis shortens the parameter
+by its full modulus, and an automatic axis divides the
+quadratic scale or nonzero leading ordinary defect,
+giving at least its square-root gain. It does not force
+a supplied direction or cover the general all-automatic
+zero-leading case. Binary closed profiles also allow
+a direct small list of arbitrary directions, without
+using transversality.
+
+The [depth-six open obstruction](../notes/low-depth-line-free-coherent-open-path.md)
+retains genuine actual line-free points in both blocks,
+same exact score and public exclusions, comparing to one
+fixed real outer and \(m=11\). Thus the previous lower
+\(p\)-valuation candidate cannot rescue a pointwise upper
+after summing \(q\) merely by deleting levels of valuation
+seven and higher. The \(\gg n/\log n\) paths still pose
+no global-energy obstruction, and the same natural global
+surface family is negligible by the previously proved
+varying-score chart mean.
+
+**Next:** after these proved removals, try a fixed-level
+joint estimate for vertex-disjoint closed squares with
+distinct carries which have no shared rational conic;
+or use fresh integer arithmetic on the open nonhomothetic
+average. The parabolic degeneration with one exact
+parallel axis and linear varying ordinary defect is only
+a subproblem. Do not replace the remaining generic
+statement by a bound for prescribed charts, modular
+banks, or pointwise tests at one score.

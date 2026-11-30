@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: arithmetic separation of exact closed square pairs
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Two actual closed squares at the same level](notes/two-closed-crt-squares-separation.md): if the closed branch carries the coherent forced mass, a true square mean forces two distinct actual closed squares at the same exact nonzero \(d,p,q,m\). Light actual \(qm\) columns and divisor completion allow adaptive row lists, small root-rank neighbourhoods, and polynomially many normalized ordinary carries per first square to be removed. The remainder uses four distinct \(p\)-rows and four distinct \(q\)-columns and genuinely separated actual carries. The same fourth-scale budget removes common rational conics and nontangent secants whose third point has a line direction of degree at most two.
+* [Parabolic integer progression and marked closed-path upper](notes/closed-crt-parabolic-infinity-cut.md): given a bounded-height rational infinity direction, the line-free parabolic conics on the same nonzero pure-cube level are counted by their rational residual lines. An exact quadratic integrality decomposition yields \(O(M^\eta(1+\sqrt{M/(pq)}))\) actual inner paths for transverse directions or nonzero leading signed defect, including an additional squarefree \(m\) by replacing \(pq\) by \(pqm\) under the stated conditions. This beats the coherent closed normalization even for a growing adaptive dictionary of these directions; no such dictionary is forced. Three new algebra identities compile in [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean); the [finite integer checks](experiments/parabolic_integer_progression_checks.py) are separate.
+* [Lower-depth line-free open witness](notes/low-depth-line-free-coherent-open-path.md): at exact \(p\)-depth **six**, a genuine parabolic inner chart and a different rational outer chart give \(\gg n/\log n\) real public comparisons after varying \(q\) against one fixed actual outer and \(p,m=11\). Both blocks are line-free, with all own cross-gaps macroscopic and true unequal resultants. [Exact check](experiments/low_depth_line_free_coherent_open_path_checks.py): 64 endpoint-disjoint full-public comparisons across 12 \(q\). This does not bound or obstruct the global mean, a fixed \(q\), or growing \(m\).
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-exact-separated-closed-pairs-and-low-depth-open-paths): exploit the fully separated two-square integer geometry or obtain a coupled exact open upper; do not infer a generic upper from the parabolic or carry subcases.
+
 ## Latest checkpoint: line-free open paths versus global chart means
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
