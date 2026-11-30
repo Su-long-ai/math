@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: all pure-cube parabolas removed in the small-p inverse
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [All pure-cube parabolic fibres](notes/all-parabolic-fibres-via-fano-and-quartic-height.md) have \(O_\eta(M^\eta n)\) actual line-free points per nonzero exact score, with no supplied residual line or height assumption and including charts with just one actual point. A cyclic-cubic Kummer rank bound and uniform Mordell–Lang control the non-Eckardt Fano lines. At a fixed residual line, the integral branch quartic and a low-height vanishing equation give either a bounded-degree curve cut or a polynomial-height recovery of the line from the singular locus. The old bounded-height theorem then applies. This removes the entire pure/affine-cube rational parabolic stratum in the strong small-\(p\) both-open mixed inverse, outside the already bounded line stratum. It is not a coverage result for generic or nonparabolic points, nor for a cubic with nonzero depressed linear term.
+* [Record-long primitive both-open paths](notes/record-primitive-both-open-reduction.md) combine the exact two-axis extraction with the existing extremal short-length, narrow-score and common-divisor deletions. The original outer block now has **every** opposite-sign chord score a \(qs\)-unit, while the two near-square-root primes are assigned to genuine distinct crossed scores on the inner block. This is before any locked Cauchy; using the unweighted common-divisor gain on the locked inner pair would not match the lower scale.
+* [Exact crossed displacement norms](notes/both-open-crossed-displacement-norm.md): at common nonzero \(\Delta=U-U'=V'-V\), zero-norm and equal-length branches cost \(O(M^\eta n^4/S)\) or the reverse \(Q\)-bound. A supplied menu of \(J\) length ratios costs \(J\) times this. Separately the forced true lower gives many distinct original **heavy exact levels** and length ratios for fixed \(\Delta\) and a fixed actual bottom pair; a bounded ratio menu is not automatic. The generic coupled displacement mean is open.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-all-parabolas-record-primitivity-and-common-displacement): seek a true two-axis displacement upper, allowing many length ratios and not inferring independence from congruences. [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) checks the projection discriminant algebra, not the geometric counting theorem.
+
 ## Latest checkpoint: both independent crossed axes forced open
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

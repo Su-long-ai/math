@@ -307,4 +307,21 @@ theorem parabolic_residual_legendre_projection {R : Type*} [CommRing R]
   rw [mul_pow, hw, h]
   ring
 
+/-- The residual discriminant is independent of the chosen representative
+of a pencil direction modulo the centre of projection. -/
+theorem fermat_parabolic_projection_discriminant_invariant {R : Type*}
+    [CommRing R] (B Q F t : R) :
+    4 * B * (F + 3 * t * Q + 3 * t ^ 2 * B) -
+      3 * (Q + 2 * t * B) ^ 2 =
+    4 * B * F - 3 * Q ^ 2 := by
+  ring
+
+/-- A genuine double intersection in the projected quadratic forces
+the branch quartic to vanish in every representative of that direction. -/
+theorem fermat_parabolic_projection_double_point {R : Type*} [CommRing R]
+    (B Q F t : R) (hf : F + 3 * t * Q + 3 * t ^ 2 * B = 0)
+    (ht : Q + 2 * t * B = 0) : 4 * B * F - 3 * Q ^ 2 = 0 := by
+  rw [← fermat_parabolic_projection_discriminant_invariant B Q F t, hf, ht]
+  ring
+
 end GoldbachResearch
