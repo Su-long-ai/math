@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: the off-diagonal length and local-frequency barriers
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [True length-cube tag](notes/both-open-row-bank-alias-and-mark-degree.md#2-the-required-coupling-is-between-different-actual-lengths): a supplied actual \(L=h^3-g^3\) at exact \(d\), with \(L\ne4d\), gives only divisor-many actual lifts. The zero-norm \(L=4d\) branch is removable before full-label locking at the needed \(p,d\)-only scale. Fixed ordinary lengths do not capture the generic mass: their quadratic sampling frames are exactly unitary equivalents, the \(h=g\) diagonal is absent in the both-open profiles, and primitive modulations at four disjoint prime labels can be near-identical. A locally forced universal mark from all four crossed gaps first has degree four modulo the true cubic.
+* [Dual discriminant and exact inert cancellation](notes/exclusive-contact-dual-discriminant-and-inert-cancellation.md): at a marked prime the raw character twist is supported on its one opposite pair, so the diagonal cubic's dual discriminant acquires a factor \(q^{64}\). Despite that singularity, complete inert sums with unmarked zero coordinate frequencies have exact elementary cancellation, including the prime-power unit sums. These identities fail to directly transfer through completion of sharply supported \(1_A\) weights, which can give every coordinate a nonzero local frequency. [Exact finite checks](experiments/exclusive_contact_dual_inert_checks.py) pass.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-labelled-off-diagonal-frames-and-inert-completion): estimate the true joint completion/prime average, or exploit the genuinely variable off-diagonal length ratios, rather than replacing the actual cubic by its fixed-colour residue profile.
+
 ## Latest checkpoint: depressed-cubic parabolic cuts and a genuine four-exclusive witness
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
