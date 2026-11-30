@@ -9,3 +9,5 @@ import GoldbachResearch.PowerSieveAlgebra
 import GoldbachResearch.PinnedTensorAlgebra
 import GoldbachResearch.CRTHiddenRowAlgebra
 import GoldbachResearch.CubicProgressionAlgebra
+
+import GoldbachResearch.ReflectedChordAlgebra

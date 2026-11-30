@@ -473,3 +473,24 @@ length discrepancy and outer score, not a union bound on a sublinear
 list alone. This trace does not force the two ordinary CRT matchings
 at dominant pitch.
 
+## Follow-on: reflected row distribution and arithmetic cuts
+
+The [dominant reflected-row argument](../notes/reflected-pair-rows-and-dominant-moduli.md)
+now works without extremality; it supplies independent ordinary, squared
+and scalar score discrepancy congruences and exact \(M^\eta n^4\) fixed
+discrepancy cuts. When averaging the ordinary discrepancy over dominant
+primes, separate the shared zero mode precisely. The remaining average
+really has large-sieve error \(O(M^\eta(M+P_0^2)n^4/P_0)\), but its main
+term is already the harmonic fraction of the true eighth mass. This is
+not an upper bound for that mass.
+
+A real fixed corner and real outer level still do not determine the
+nonzero normalized discrepancy. All score resonances just listed are
+removed on the correct normalized scales. The known symmetric one-place
+cubic family is [negligible among the high-pitch ordinary squares](../notes/fixed-corner-fermat-rational-curves.md).
+The [vertex pointwise obstruction](../notes/true-phase-vertex-square-trace-obstruction.md)
+prevents gaining a proof just by changing the required chronology to
+four distinct residue vertices. Next seek a new structured selector or
+joint score-discrepancy cancellation after the true outer weights are
+retained, or a wholly different approach to the eighth moment.
+

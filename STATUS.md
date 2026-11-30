@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: reflected row distribution and exact exclusions at large pitch
+
+**The unrestricted \(M^\eta n^5\) cubic target remains OPEN.** The dominant reflected inverse is now simpler and sharper; bounds on the weighted generic remainder are still absent.
+
+* [Reflected pair rows and prime averages](notes/reflected-pair-rows-and-dominant-moduli.md): unsigned ordinary, depressed quadratic, and cubic row labels with a signed scalar score have divisor-size nonzero same-row multiplicities. This gives \(O(M^\eta n^4)\) for every fixed reflected discrepancy, and removes the extremal/trimming assumption from the dominant-modulus inverse by summing the true nonzero labels before discarding repeats. The three independent inverses do not assert simultaneous congruences. For the ordinary reflected label, the large sieve gives error \(O(M^\eta(M+P_0^2)n^4/P_0)\) over primes of size \(P_0\), after keeping their shared zero Fourier mode separate. This proves a harmonic-scale distribution, not cancellation of the original moment.
+* On the surviving ordinary reflected tuples, a fixed actual corner, outer score and exact reflected discrepancy now give just divisor-many completions in the pure cubic; its apparent zero eliminant is impossible by monotonicity. Exact score resonance and opposite equal signed lengths are separately removable after the prime sum. The four polynomial identities are [formalized and built in Lean](GoldbachResearch/ReflectedChordAlgebra.lean), with no sorry axiom in those algebra statements.
+* [Fixed-corner rational curves](notes/fixed-corner-fermat-rational-curves.md): outside cube and twice-cube scalar exceptions, the rational degree-at-most-three curve route reduces to plane sections; prescribed rational sections at those heights cost divisor-many at fixed corner. The only integral one-infinity-place rational plane cubic is the twice-cube family, which is negligible with the **correct normalized budget** on unit CRT squares with \(pq\gtrsim M^{1/3}\). This does not control genus-one sections or the diffuse surface.
+* [True-phase vertex obstruction](notes/true-phase-vertex-square-trace-obstruction.md): actual cube phases on balanced CRT cells can have \(|F|\) above the fourth-trace signal threshold but a large negative **vertex**-simple trace. This rules out a pointwise vertex-simple replacement using only scalar amplitude and cell degrees; it does not rule out an integrated theorem.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-reflected-row-distribution-and-arithmetic-cuts): retain normalized, nonzero, genuinely actual reflected discrepancies. Direct large sieve includes the shared zero mode only once; a mean upper including that mode cannot contradict the matched lower. Seek a joint score/ordinary selector or a true signed correlation bound, not another unweighted exact-gap estimate.
+
 ## Latest checkpoint: reflected length alignment with a dominant modulus
 
 **The unrestricted \(M^\eta n^5\) cubic target remains OPEN.** A new extraction reaches a genuinely dominant modulus at the requested threshold, with a length-alignment pattern different from two ordinary CRT matchings.
