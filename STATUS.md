@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: exact direction discriminant and shared virtual centres
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Direction discriminant](notes/marked-primitive-direction-discriminant.md): for a true pure-cubic block, the degree-six direction scheme's quadratic sign class is exactly minus the product of its ten nonzero signed pair/triple cubic subtotals. The marked-axis extra triple collisions are negligible before the mixed comparison; each marked axis has one double direction and four simple ones. The quadratic packet has valuation exactly the true gap's depth, so it induces a transposition at **odd** depth. Odd depth is not asserted for general inputs; the note gives a precise conditional square-divisibility criterion.
+* [Shared virtual centres](notes/shared-virtual-chord-moduli.md): two actual \(H\)-banks admit a private modulus at which both virtual chords have one common starting root and the two true defect marks are simultaneously squares. The quartic \(D\) and its companion factor \(L\) satisfy quantitative sparse \(TT^*\) class bounds and have provably coprime private factors, also coprime to the endpoint-pinned marks on the same edge. The pure-cube factor \(U\) forces both classes to be \(-3\) locally instead; no prime \(2\bmod3\) is guaranteed in its private factor. For pure cubes, two distinct real lengths cannot share an exact real virtual starting point. There is no inference from these simultaneous local certificates to the desired integer upper.
+* [Exact arithmetic checks](experiments/shared_virtual_chord_checks.py) include both different local branches on the same real pair. [Direction regression](experiments/marked_direction_discriminant_checks.py) checks four exact degree-six fibres and [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) checks the cleared identities. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-exact-direction-discriminant-and-shared-virtual-centres) keeps depth, local splitting, and the generic weighted upper separate.
+
 ## Latest checkpoint: private direction and actual-root virtual moduli
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

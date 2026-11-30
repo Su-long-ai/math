@@ -466,4 +466,37 @@ theorem cube_unity_direction_centres {R : Type*} [CommRing R]
         r * ζ * S' ^ 2 * (ζ ^ 3 - 1) := by ring
     _ = _ := by rw [hz]; ring
 
+/-- The common-centre condition is exactly the middle coefficient
+condition in the virtual chord's cubic in its signed length. -/
+theorem shared_virtual_length_middle_coefficient {R : Type*} [CommRing R]
+    (a b c k : R) :
+    let z3 := a + b + c
+    z3 ^ 3 - (z3 - 3 * a) ^ 3 + 27 * k * a - 27 * a * b * c =
+      9 * a * (a ^ 2 + b ^ 2 + c ^ 2 - a * b - a * c - b * c + 3 * k) := by
+  dsimp
+  ring
+
+/-- The cleared rational invariant of the virtual chord: differences
+factor through the common-centre and common-score-pair eliminants. -/
+theorem shared_virtual_score_pair_factor {R : Type*} [CommRing R]
+    (a b d k : R) :
+    let Jnum := fun h => (h ^ 3 + k * h - d) *
+      ((h ^ 3 - 2 * k * h - d) ^ 2 + 9 * k * h ^ 4)
+    let D := a ^ 2 * b ^ 4 - a ^ 3 * b ^ 3 +
+      (a ^ 4 + 3 * k * a ^ 2 - a * d) * b ^ 2 - a ^ 2 * d * b + d ^ 2
+    let L := (a * b * (a + b) + d) * (a ^ 2 + a * b + b ^ 2) +
+      3 * k * a * b * (a + b)
+    b ^ 3 * Jnum a - a ^ 3 * Jnum b = (a - b) * D * L := by
+  dsimp
+  ring
+
+/-- Discriminant of the two complementary virtual endpoint scores,
+with the rational centre denominator removed. -/
+theorem shared_virtual_score_pair_discriminant {R : Type*} [CommRing R]
+    (h d k : R) :
+    27 * h ^ 3 * d ^ 2 - 4 * (h ^ 3 + k * h - d) *
+        ((h ^ 3 - 2 * k * h - d) ^ 2 + 9 * k * h ^ 4) =
+      (4 * d - h ^ 3 - 4 * k * h) * (2 * h ^ 3 + 2 * k * h + d) ^ 2 := by
+  ring
+
 end GoldbachResearch
