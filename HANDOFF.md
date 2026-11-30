@@ -42,6 +42,10 @@
 
 > **Research update:** Read the new top section of [STATUS.md](STATUS.md#latest-checkpoint-whole-defect-squareclasses-and-polynomial-twisted-cubics) before acting on the historical priority list below. The nonzero equal-resultant diagonal is closed in all densities; the suggested local fixed-(level, ordinary defect) divisor bound is false. The same original triple-product cube-class stratum is now closed at critical or higher density for all fixed cubics. The generic separated off-diagonal and unequal original classes remain open. The formerly missing quantitative #5737 is the public Discussion, not a pull request; consult the current exponent audit and continuation before using the historical plan.
 
+## 2026-11-30 — implicit conics and actual ordered-lock rational codes
+
+After five real anchors every supplied conic in \((H,Q)\) or \((H,Q-\lambda H^2)\) is now divisor-thin even through all three virtual points. See [the conic proof](notes/five-anchor-implicit-conic-forecasts.md), including the genuinely genus-one frontier for general weighted quartics. Separately a single rational entry in a rank-one matrix of four genuine gaps encodes the whole block and admits the native \(q\) shift sieve even at \(q\)-only lock. In deep flowers the true third \(q^2\)-row automatically gives a \(p,q^2\) line cover, whereas fixing the true third sum is a different coefficient-height determinant cut. **OPEN:** force an affordable selector (not merely an arbitrary supplied list) or close the unrestricted weight directly. [Detailed successor](checkpoints/cubic_5737_and_cycles.md#follow-on-implicit-conics-native-codes-and-third-row-line-covers).
+
 ## Repository
 
 https://github.com/Su-long-ai/math

@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: implicit conics, native rational codes, and true row line covers
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Any supplied five-anchor conic](notes/five-anchor-implicit-conic-forecasts.md) in the actual \((H,Q)\) plane now costs \(O(M^\eta n^5)\), including after an arbitrary supplied rational quadratic shear of \(Q\). In the case when the conic goes through all three virtual points of the irreducible depressed cubic, the change \(V=3(1-\lambda)(a+b)-2H\) cancels the leading terms and gives an exact rational expression for \(H\). The reduced denominator gives a fixed eliminant; no long-root or sign condition is needed. In the unsheared geometry all affine lines in the genuine labels \((V,W)\) are likewise thin. One larger weighted-quartic subclass is settled; an exact smooth genus-one fixture distinguishes the remaining general weighted quartic from a rational-graph argument.
+* [One rational rank-one gap entry](notes/true-rank-one-gap-codes-at-ordered-native-lock.md) determines the whole actual four-root block at fixed nonzero cubic score up to \(M^{o(1)}\) multiplicity. The true native \(q\) survives in shifted comparisons of this code; a weighted arithmetic sieve creates many pairwise coprime exterior odd divisors on their **numerators** at the genuinely ordered \(q\)-only lock, without assuming horizontal entropy. This also bounds the cost of a supplied short exact code menu at that smaller lock, but does not force such a menu or determine the divisors from one block.
+* [Third center determinant](notes/anchored-deep-third-center-determinant.md): with an actual anchor chord, actual mate and exact third chord sum fixed, a primitive two-variable cubic gives a coefficient-sensitive upper, including the true \(p\) congruence. [Native third row line cover](notes/anchored-hexagon-third-row-lattice-lines.md): without fixing any exact length or center, the actual \(p,q^2\) lattice forces a short affine line list once the true third \(q^2\)-row is fixed. Each line is divisor-thin; the exceptional root choices and the singular \(q\)-row have separate global costs. Low-minimum rows can be summed explicitly. High-minimum rows and a large true row menu are not ruled out. [Third-length curve forecasts](notes/anchored-hexagon-third-length-curve-forecasts.md) additionally handle any supplied nonconstant rational length graph and the stated nonvertical low-degree curve sector without supplying the third row; the exceptional irreducible saturation reduces to a fixed definite quadratic norm.
+* [Lean](GoldbachResearch/FiveAnchorConicAlgebra.lean) and [exact symbolic regression](experiments/five_anchor_implicit_conic_checks.py) verify the elimination identities, including the genuine genus-one example. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-implicit-conics-native-codes-and-third-row-line-covers).
+
 ## Latest checkpoint: all rational defect graphs after five real anchors
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
