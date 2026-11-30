@@ -2873,3 +2873,69 @@ diagonal Jacobian, reduction primes and the exact
 3-division polynomial); this score class is already
 harmless, all other torsion classes are zero and use
 the two closed line directions.
+
+
+## Follow-on: true own-pair overlap, fourth cuts and affine reciprocals
+
+**State:** The unrestricted scalar eighth bound and unrestricted fixed
+score fibre are OPEN. No generic depth-one signed or depth-two weighted
+mean has been promoted to a theorem.
+
+**Actual weighted sixth witness.** The block kernel uses state
+\(X=(p;x,u)\), state score \(f(x)-f(u)\), the target actual native
+square cell of \(x\), and the p-indexed residual contact family of
+\(u\). It is a genuine Gram of these real families with nonnegative
+integer entries. Drop the entire actual x=y block, whose row sums
+are divisor-thin times the genuine light cap (fix one actual
+completion then the remaining binary nonzero score). Weighted
+source occupancy thresholds now use at most \(M^\eta n^2\) actual
+own-pair labels, not independent p aliases. Distinct roots survive
+diagonal and repeated-root estimates. Two states co-occur at the
+same distinct nearby q, each in original genuine q-square witnesses;
+both endpoints of both states are real. A small completion
+tag can synchronize the row of the still-free true q-square mate
+with the s-side completion. Next seek a true synchronized **exact**
+centered score or a shared real completion without a new diagonal
+loss. Two different original witnesses are not one original
+witness; the other two s-derivatives are not necessarily distinct.
+
+**Fourth reduced obstacles.** At fixed genuine folded score D,
+the large true square divisor imposes the cubic congruence on the
+actual other center; keep the independent q pitch because q does
+not divide the negative center. Splitting the support of the
+nonzero discriminant gives only subpower bad parts via a product
+height cutoff. At fixed nonzero cubic parameter k, one of three
+p-adic distances is always bounded at the bad primes, improving
+the worst local pitch from the one-third to the one-half fraction
+of the modulus exponent; for arbitrary k retain the former.
+The real fixed centers use the nonzero binary norm and the
+raw mass attaches both native primes to the true nonzero center
+difference. No arbitrary high square divisor is forced.
+For local popular lengths, two distinct starts attach p and their
+true nonzero score attaches q, giving \(E_{\ge R}/R^2\) rather
+than paying the coincident-start own band; the L4 projection is
+against actual divisibility and the error survives absolute
+aggregate L1 on adaptive masks. A supplied actual arithmetic
+score progression with arbitrary pitch can be pruned by matching
+the real preimage diameter to the congruence lanes. No efficient
+inverse to such programs at the weak relative energy is supplied.
+The isolated-prime fixture rigorously rules out fixed-phase
+propagation under the light caps alone, but only pointwise.
+The core remains a global exact signed integral after the low-R,
+small-rho and no-supplied-carrier restrictions.
+
+**Flat affine reciprocal.** After setting the nonzero leading
+difference parameter d to 1, the true degree-nine factorization
+has the form \(J^3-3Q^2J+2Q^3\) with J monic cubic and Q monic
+quadratic. The pure axes both have finite actual cubeclasses
+under exact elimination, including denominator degeneracies.
+The mixed unsheared branch has the field relation
+\(a^2 k^2+abh+kb^2=0\), and genuine class \(H=k(a/b)^2\).
+Exact coefficient and resultant identities give finite k,q in
+the generic and denominator-zero cases and exclude k=1; even a
+remaining free affine parameter that identically satisfies the
+field relation must keep b constant. Hence the true H menu is
+finite and binary cubeclass completion pays it. The genuinely
+sheared both-coordinate locus still requires elimination or a
+different structural proof. The separate nonflat positive-rank
+and chart-bad regular-prime questions remain.

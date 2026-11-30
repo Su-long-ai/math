@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: true own-pair overlap, fourth cuts and affine reciprocal branches
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Actual own-pair Gram](notes/actual-own-pair-state-gram-across-square-primes.md) keeps the original own prime \(p\) and **two real roots in each state**: a genuine six-distinct scalar-zero \(p,s^2\) hexagon has two disjoint own-pair states that each also occur in original exact \(p,q^2\) witnesses at the same other nearby prime. The whole equal-target-root block, not just identical states, is subtracted before the weighted positive extraction. A small completion tag can additionally preserve the same actual remaining own \(p\)-row. This is not one original \(q\)-hexagon containing both states or a second full matching.
+* [Fixed genuine folded score and high square-root pitch](notes/true-rectangle-high-square-divisor-score-fibres.md) remove the marked branch with \(K=1+M/G^2\) up to close to \(n^{1/3}\) for fixed nonzero \(k\) or \(n^{2/7}\) for pure cubes, with the stated strict parameter losses. The local argument includes singular prime powers, keeping the actual \(q\)-digit and binary center norm. [Locally popular exact lengths](notes/native-fourth-popular-length-mask.md) have the sharper \(S_R\ll M^\eta W^2\min(Pn^2/R,E_{\ge R}/R^2)\) aggregate fourth bound with no coincident-start loss. These are pre-integration true cuts and have absolute \(L^1\) transport to adaptive phase masks under their stated hypotheses.
+* [Supplied actual score progressions](notes/actual-chord-score-ap-fourth-cut.md) now give a genuine fourth bound even at arbitrary integer pitch, using a cubic real interval and singular-safe native root lanes; no such progression inverse is asserted. The [true phase isolation construction](notes/nearby-prime-true-phase-isolation-fixture.md) shows one real bank can have a genuine signed joint-minor peak while many prescribed nearby actual primes have light comparable raw banks but small phases at that same point. This is only a pointwise obstruction, not a counterexample to the exact integral.
+* For the genuine pure even-t degree-nine affine reciprocal, both [field axes](notes/even-degree-nine-linear-reciprocal-a-axis-closure.md) (including [the opposite axis](notes/even-degree-nine-linear-reciprocal-b-axis-closure.md)) and the [full mixed unsheared case](notes/even-degree-nine-linear-reciprocal-mixed-unsheared.md) now lie in fixed finite actual score cubeclasses or the previously paid cyclic stratum, at absolute \(O(M^\eta n^3)\). Elimination includes the linear denominator-zero cases; the genuinely sheared mixed branch and generic non-flat positive-rank charts remain open.
+* Focused exact regressions passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-true-own-pair-overlap-fourth-cuts-and-affine-reciprocals).
+
 ## Latest checkpoint: genuine weighted bridge and scalar prime specialization
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
