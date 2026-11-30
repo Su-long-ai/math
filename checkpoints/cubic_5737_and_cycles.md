@@ -1964,3 +1964,91 @@ donor recovers the missing equal-and-opposite valuations.
 Thus no free length or center remains. The remaining turn
 moment comparison is still insufficient at small \(\delta\);
 verify any new joint bound at (1) of the linked note.
+
+
+## Follow-on: clone hashes, general cubic graphs, and elliptic square contact
+
+**State:** The unrestricted \(M^\eta n^5\) scalar eighth and
+the all-depth-two absolute sixth bound remain OPEN. The equal
+resultant diagonal was closed earlier. Do not confuse finite
+dictionary decodability or a supplied scalar menu with a proof
+of the remaining true signed mean.
+
+**Depth two, graph compression.** Transpose the local
+matchings to the \(A\) middle lengths. At a fixed index each
+known pair of real boundary \(B\) clones has at most \(O(d_I)\)
+true two-step dictionaries. Use independent hash keys for each
+original edge, and a grade fixed by the unordered endpoint
+clone pair. Extract the genuinely distinct unlifted cycles
+first. For a fixed cycle the \(m\) two-step tags have independent
+uniform distributions. The grades are distinct with constant
+probability, and the \(s\) modular Vandermonde balances then
+hold with exact probability \(\ell^{-s}\). Any alternative
+dictionary path necessarily contains an edge outside the
+expanded true simple cycle, so its collision probability is
+still \(1/\ell\) after conditioning on the balances.
+Choose \(\ell\asymp_m d_I\), fix both dictionaries by averaging,
+and recover \(d_I^{2m-s}\) true cycles by undoing the \(d_I^{-m}\)
+matching selection. The grades at nonadjacent holes are known
+from already recovered boundaries; no grade factors or
+physical weight heights remain. Keep \(p,q,i,j\) row options
+rather than paying a whole band on each recovered cycle.
+The best generic comparison still requires the actual turn
+population in these rows to be much smaller than the available
+bound, at small positive excess. Neighbour-codegree dyadic
+selection is the next concrete compression: an active
+codegree \(C\) would replace \(d_I\) by \(C\) in the hash
+cost and separately force many true C4's in the high-\(C\)
+case. Quantify both branches against actual row moments
+instead of assuming a random-like graph.
+
+**General fixed cubic.** At one true \(D=f(z_B)-f(z_A)\ne0\)
+the real coupled norm level is
+\(N=4D-\Phi_k(h_A)+\Phi_k(h_B)\), \(\Phi_k=h^3+4kh\).
+If it vanishes, the signed square ratio for lengths forces
+\(h_A=g i^2,h_B=g j^2,S_A=jT,S_B=iT\). Exposing a whole true
+chord, actual divisors specify the second, then the nonzero
+binary score attaches the \(z\)-pair and the true marks. All
+zero levels cost \(M^\eta n^2\) globally. The depth-two p/q
+graph and genuine cycles thus extend after this deletion.
+A supplied \(N\ne0\) or centered \(\widetilde N\) also gives
+a divisor-size length/center pair; \(\widetilde N\) has a real
+\(q^6\) pitch. For \(k\ne0\) and \(q\nmid4k\), \(N\bmod q^4\)
+determines the exact ordinary length difference, providing
+a real matching coloring but no generic moments.
+
+**Shared elliptic images.** At the genuine \(b=0\) singular
+jet write \(\sigma=gH/d,t_0=gJ/d\). At each good prime of
+the common numerator and below the jet depth the actual
+valuation is \(r=e-3j\), \(v(t)=e-6j\), \(v(z)=e-5j\),
+with \(1\le j\le e/6\). It produces an independent
+\(\sqrt{G_*}\) factor in the true \(s\)-pitch, also ruling out
+the native regular \(q\) in \(G_*\). At \(q\mid J\), regular
+\(z\) forces \(v_q(J)\) even and an actual simple local
+quadratic in the scaled \(s\)-digit. At \(q\mid H\), regular
+\(z\) forces \(v_q(H)=3v_q(d)>0\), and the local quadratic
+discriminant is \(-5/4\), giving two simple roots at the
+good large prime. In both cases true \(q^2\) matching
+multiplies the effective pitch rather than merely intersecting
+it via a maximum. If \(\epsilon/6+\tau/2<\beta\) and
+\(|L|\ge M^{3-\epsilon},\,g/G_*\le M^\tau\), the product
+surpasses physical height and only the bounded jet-prime list
+can give a distinct mate. The actual geometric finite-list
+argument therefore pays \(M^\eta n^3\) for the entire stated
+stratum. Seek a way to control the complement with genuine
+score magnitude statistics or bad-prime support, not an
+assumed uniform \(j=0\) bound.
+
+**Depth one.** After one real exact score, a genuine corner
+\(d\) and ordinary closure \(w\) give
+\(D-f(d)+f(d-w)=3uv(b+c)\). Canonically orient \(w\) opposite
+the known actual root sign to make \(w(2d-w)\) nonzero. This
+one integer identifies \(w,d\) via divisors, then all of the
+true block. The centered norm code subtracts the linear \(k\)
+part and retains \(p q^3\) for the actual \(q\)-side, symmetric
+for \(p\). Cubic forecasts reduce to a bounded-height norm or
+the stated regular parabola, with explicit exceptional lines.
+The old \(B_4\) benchmark is unchanged. In the generic case the
+two other pinned true scores supply only their exact difference
+to this block; a second equation must come from actual new
+structure, not be counted twice.
