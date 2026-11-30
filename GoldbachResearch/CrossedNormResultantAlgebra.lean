@@ -660,4 +660,42 @@ theorem reverse_virtual_deficit_at_endpoint_sum {R : Type*} [CommRing R]
   dsimp
   ring
 
+/-- The mixed-sign squared defect is an actual difference-product
+when its whole signed ordinary sum is subtracted. -/
+theorem signed_square_triple_gap_product {R : Type*} [CommRing R]
+    (a b e : R) :
+    a ^ 2 + b ^ 2 - e ^ 2 - (a + b - e) ^ 2 =
+      -2 * (a - e) * (b - e) := by
+  ring
+
+/-- The fixed-cubic mixed-sign triple score and signed square label
+give a one-factor ordinary completion. -/
+theorem signed_square_cubic_triple_factor {R : Type*} [CommRing R]
+    (a b e k : R) :
+    let s := a + b - e
+    let f := fun x => x ^ 3 + k * x
+    3 * (a + b) * (a ^ 2 + b ^ 2 - e ^ 2 - s ^ 2) =
+      2 * (f a + f b - f e - k * s - s ^ 3) := by
+  dsimp
+  ring
+
+/-- The virtual chord locus intersects the actual exposed-root
+parabola exactly at the known cubic difference polynomial. -/
+theorem ordinary_square_curve_virtual_specialization {R : Type*} [CommRing R]
+    (h c d k : R) :
+    let f := fun x => x ^ 3 + k * x
+    h ^ 4 + 3 * (h ^ 2 + 2 * c * h) ^ 2 + 4 * k * h ^ 2 - 4 * d * h =
+      -4 * h * (d - f (c + h) + f c) := by
+  dsimp
+  ring
+
+/-- Subtracting the true-anchor quadratic projection gives a
+cubic with stationary ordinary values at both visible anchors. -/
+theorem actual_anchor_critical_add {R : Type*} [CommRing R]
+    (x y u : R) :
+    let F := fun z => 2 * z ^ 3 - 3 * (x + y) * z ^ 2 + 6 * x * y * z
+    F (x + u) - F x = u ^ 2 * (3 * (x - y) + 2 * u) := by
+  dsimp
+  ring
+
 end GoldbachResearch
