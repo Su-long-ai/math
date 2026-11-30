@@ -2,6 +2,10 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: adaptive cuts on true gap and cofactor labels
+
+[Adaptive gap–cofactor cuts](notes/adaptive-gap-cofactor-hypersurface.md) prove the fifth-scale bound for bounded-degree surfaces in a true gap and two true cofactors after four actual anchors, with a computable nonzero Laurent boundary test. Every bounded-degree two-cofactor curve passes it. Homogeneous cofactor relations, and each supplied joint tag consisting of the cofactor difference and total signed length, cost only the fourth scale. No step forces a short list of such tags for the unrestricted off-diagonal. The main cubic estimate remains **OPEN**.
+
 ## Latest checkpoint: actual cofactor weights and heavy-score carriers
 
 **The unrestricted \(M^\eta n^5\) cubic target remains OPEN.** Two independent structures give rigorous reductions, with their remaining inputs separated.
