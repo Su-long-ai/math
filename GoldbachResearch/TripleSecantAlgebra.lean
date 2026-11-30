@@ -25,4 +25,14 @@ theorem third_product_rewrite {R : Type*} [CommRing R]
     -(A*g^2+B*g) = g * (-(B+A*g)) := by
   ring
 
+/-- Clearing the two exact secant-coefficient equations produces
+the eliminated polynomial, with no assumption about the signs of the roots. -/
+theorem adaptive_ratio_elimination {R : Type*} [CommRing R]
+    (a b k x w E D : R)
+    (hE : E = -3*b*x*w^2-(a+b)*w^3)
+    (hD : D = b*(3*x^2+k)*w-a*w^3) :
+    (E+(a+b)*w^3)^2 - 3*b*w^3*D - 3*a*b*w^6 + 3*b^2*k*w^4 = 0 := by
+  rw [hE, hD]
+  ring
+
 end GoldbachResearch.TripleSecant
