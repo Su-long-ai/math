@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: independent and coherent outer strides
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Independent outer stride](notes/mixed-crt-path-with-independent-stride.md): while retaining the full public predicate and actual \(R\ne R'\), a true inner \(p,p,q\)-path can be accompanied by two actual outer \(m\)-strides at its **same exact nonzero** score. The third axis \(m\) is smaller and coprime to \(pq\); an asymmetric choice reaches \(m\asymp n^\kappa\) for any fixed \(\kappa<\delta\) under \(T\ge n^{5+\delta}\). A single independently prescribed small modulus is also possible, with a different weight. The proof extends to every polynomial density and uniformly polynomial-height integral cubics after a finite sign/monotonicity partition. It does not assume the extremal density is critical.
+* [Coherent third modulus](notes/coherent-third-modulus-crt-path.md): the outer \(m\) can also be forced onto the actual inner top contact with a further accounted loss. At common score the bottom score is then \(m\)-divisible; for pure cubes and squarefree inert-prime \(m\) this makes the bottom **actual length** \(m\)-divisible as well. The actual resultants satisfy \(p^2 q m^2\mid R,\ m^2\mid R'\), retaining the open/closed \(q\)-distinction. No genuine four-vertex \(p\times m\) square is asserted if the two \(m\)-classes coincide.
+* [Closed-square actual length diversity](notes/closed-crt-square-actual-length-diversity.md): a sharp scalar fourth-energy bound on each fixed true length gives a conditional upper for physical squares, and a quantitative effective-diversity lower if that closed branch carries the forced mass. Distinct normalizations are proved for unrestricted, independent and coherent outer factors. There is not yet a generic upper on the length profile or on the true open branch.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-independent-and-coherent-outer-strides). Use the third divisor on the actual companion and the true crossed factors to try a scalar mean, not a fourth congruence-only projection. The refreshed literature comparison in the independent-stride note distinguishes the still-open scalar fibre from known two-/three-coordinate results.
+
 ## Latest checkpoint: true mixed CRT paths on the public off-diagonal
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

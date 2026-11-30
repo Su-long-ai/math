@@ -925,3 +925,50 @@ bank has too large a zero-level diagonal. The optional
 is available only when a genuine selector and its trim
 are justified. The proof has not reached the unrestricted
 \(M^\eta n^5\) upper.
+
+
+## Follow-on: independent and coherent outer strides
+
+**Main theorem OPEN.** The [third independent axis](../notes/mixed-crt-path-with-independent-stride.md)
+gives a second actual two-chord block at the same nonzero
+\(d\) as the first true \(p,p,q\) path, with an independently
+selected smaller ordinary stride \(m\) on both outer chords.
+Its lower mass is \(T/(P_1R_0)\) up to logs;
+the repeated-top nonzero part is governed by the genuine
+three-chord \(T_6\le\sqrt{B T}\) and the zero part has its own
+count. This retains the full public predicate and actual
+\(R\ne R'\). Asymmetric prime scales allow \(m\asymp n^\kappa\)
+for every fixed \(\kappa<\delta\). The proof works at all
+polynomial densities and for polynomial-height cubic
+coefficients after a finite one-sign/injective partition.
+A prescribed outer modulus rather than an average costs
+\(m^2\), with the separately stated margins.
+
+The [coherent extension](../notes/coherent-third-modulus-crt-path.md)
+closes the true crossed inner contacts at this same \(m\):
+it partitions first-pair top roots by \(qm\), and uses the
+outer \(m\)-stride positive bank. Pure cube plus \(m\) a
+squarefree product of inert primes gives actual divisibility
+of both crossed gaps; sharing the linear and square defect
+divisors with the scalar subtotal does **not** mean those
+defects agree across blocks. In particular both \(m\)-axes
+are not asserted to have distinct columns. Its lower is
+\(T/(P_1R_0^2)\) up to logs after averaging, and the
+\(q\)-edge is still either one actual open cross edge at a
+prime not dividing \(d,H\), or a genuine closed square.
+
+For the closed case, the [actual row-pair diversity bound](../notes/closed-crt-square-actual-length-diversity.md)
+has a scalar fourth moment estimate at any fixed **actual**
+length and records the effective spread of lengths needed
+if the closed component carries a fixed fraction of the
+lower. It does not bound generic diverse rows, and a
+purely modal matrix count does not replace true cubic lifts.
+
+**Next:** the positive extraction already supplies exact
+same-score constraints and several real divisor axes.
+Try using the coherent outer \(m\) to eliminate numbers of
+actual signed gap/center choices in the open \(q\) case, or
+derive a generic scalar row-pair norm gain for the closed
+case. A direct congruence count at one level, a copy of
+Lai--Wu's horizontal lift, and a small fixed-level
+parametrized exceptional family are not the missing upper.
