@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: saturated square witnesses, true folded codes, and affine degeneracies
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Saturated native-prime windows](notes/locally-saturated-own-pair-gram-windows.md) retain the two actual own-pair states in shorter prime windows at no new diagonal or repetition cost, by peeling both actual witness degrees locally before selecting an interval. Completed tags can keep real mate proximity and a genuine congruence simultaneously. A [whole ordinary-defect row deletion](notes/whole-ordinary-defect-prune-in-state-gram.md) keeps nonzero true defect (or excludes a small supplied menu) at the actual weighted scale. [Crossed exact edges and normalized synchronization](notes/exact-crossed-state-edges-and-normalized-sync-cuts.md) have separate divisor upper bounds if genuinely supplied; ordinary state overlap does not force them.
+* [Corrected real center-score powerclasses](notes/true-folded-center-score-powerclass-codes.md) remove equal cubeclass across two actual folds for all depressed cubics, via primitive Eisenstein factorization and a uniform nonzero Thue bound. The exact score stays \(D\); only the tag is corrected to \(A^3-B^3\). The equal-class prune survives adaptive signed masks in absolute \(L^1\). Separately, [actual two-fold closure and slope cuts](notes/true-two-square-closure-and-slope-cuts.md) pay a global short ordinary window, fixed nonzero actual closure differences at full height, and matching exact rational slopes without any supplied global slope list. Unrestricted unequal classes and dispersed scores are not controlled.
+* [Definite same-sign completion](notes/same-sign-native-definite-completion-cut.md) avoids the entire homogeneous binary-centre case by exposing the right slot, and pays the resulting short supplied length menus or genuine larger common-depth bands by divisor norms. It leaves the critical generic common-depth-two branch open.
+* In the mixed affine reciprocal sector, the [unit shear](notes/even-degree-nine-linear-reciprocal-unit-shear.md), [unit field normalization](notes/even-degree-nine-linear-reciprocal-unit-field.md), and the [two](notes/even-degree-nine-linear-reciprocal-q-denominator.md) [denominator-degenerate loci](notes/even-degree-nine-linear-reciprocal-a-denominator.md) now have separate exact finite-score-class certificates. [The generic ratio front-end](notes/even-degree-nine-mixed-affine-ratio-reduction.md) reduces what remains to one quadratic and one linear rank pivot, with true scoreclass \(H=k/z^2\). Projected finiteness over the rationals, and the separate general non-flat positive-rank chart bound, are not established.
+* Focused exact checks passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-saturated-square-witnesses-true-folded-codes-and-affine-degeneracies).
+
 ## Latest checkpoint: true own-pair overlap, fourth cuts and affine reciprocal branches
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

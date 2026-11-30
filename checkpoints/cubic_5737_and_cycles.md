@@ -2939,3 +2939,90 @@ finite and binary cubeclass completion pays it. The genuinely
 sheared both-coordinate locus still requires elimination or a
 different structural proof. The separate nonflat positive-rank
 and chart-bad regular-prime questions remain.
+
+
+## Follow-on: saturated square witnesses, true folded codes and affine degeneracies
+
+**State:** The unrestricted scalar eighth and generic fixed scalar
+four-root fibre remain OPEN. The proofs below pay specific true
+subfamilies, not the arbitrary dispersed charged frontier.
+
+**Real short-prime witness upgrade.** Independently select the two
+source degree bins, then really peel both role degrees in the
+multigraph of actual tagged states at each native prime. Each role
+costs at most a quarter of the retained edge count because the
+old bin has at most the initial mass divided by its old lower
+degree. Only after this select a pair of population bins and one
+close prime interval. The saturated local \(H\asymp RN_iD_i\)
+and real \(R\ll Q/n^\lambda\) remove the extra \(n^{2\lambda}\)
+and \(n^{3\lambda}\) losses in the zero-block and replica
+bounds; the membership exponent alone pays \(\lambda\).
+One can choose a common true prime residue modulo a supplied
+small fixed \(B\) simultaneously and preserve actual quotient
+gap residue and real location bins through legitimate
+completion tags. No exact normalized values are inferred.
+The whole-ordinary-defect deletion uses the signed triple
+identity at each fixed state and its actual mate, giving
+row norm \(M^\eta\mu\) per excluded integer, including
+zero. Hence the resulting true scalar-zero hexagon can have
+nonzero whole ordinary defect, while two actual own pairs
+remain current at the same nearby secondary prime. It
+cannot already have the complete second square matching by
+the product of the two square primes. A genuinely supplied
+orientation-reversed common edge has absolute \(M^\eta n^2 R^2\)
+upper in a real \(R\)-label window by both actual lengths from CRT
+and a binary norm; this is at the original sixth scale, not
+a stronger positive common-edge extraction. Fully equal
+normalized two-owner lengths and joint score are divisor-thin,
+while exact individual normalized score tags cannot act as
+a small freely repeated label.
+
+**True folded fourth codes.** Pin exact \(D\). Separate
+\(L=A^3-B^3=g^3(I-J)(I^2+IJ+J^2)\) after \(g\mid4D\).
+The two primitive factors only share 3. Within one genuine
+\(m\)-free core of \(L\), the ratio of real size to both native
+primes limits \(I-J\) to \(M^\eta[1+(M/(PQ))^{1/m}]\).
+The primitive Eisenstein element isolates the other true core;
+its trace equation is a uniform nonzero decomposable binary
+form with distinct factors, then the actual nonzero folded
+center norm fixes the remaining roots. This pays the equal
+corrected cubeclass of the two true folds even when \(k\)
+varies at polynomial height. Keep uncorrected \(C=L+4kw\)
+for the exact sum \(N+C=4D\); do not merge the two uses.
+Both centered labels yield precise simultaneous native digits
+under the required actual derivative regularity; unequal
+large cores are not forced equal. Same actual rational slope
+\(Q_\square/w\) from two folds has a different nonzero
+difference-of-squares completion, with a true repeated-root
+exclusion for its zero norm. Fixed literal nonzero whole
+closure differences attach both prime labels before summation;
+one global short window also costs little, but the matching
+window centred separately at each independent comparison
+does not use that bound. The generic signed exact integral
+after these genuine deletions is still the analytic task.
+
+**Definite local completion.** Among three signed actual
+ordinary gaps two have the same sign. Exposing the other
+contact before fixing the remaining lengths always gives a
+nonzero definite quadratic norm in the two actual centres,
+rather than a homogeneous exception. With common depth e
+the true upper is \(M^\eta\min(n^2L^2,nQL^3)\),
+\(L=1+M/Q^e\). This pays actual short-length menus and
+some extreme large-prime cuts. It does not justify switching
+the extraction to a different prime band.
+
+**Mixed affine reciprocal.** The exact selected normalized
+unit-shear, unit-field and the two degree-two denominator
+loci are now paid by honest resultant certificates. Away
+from them set the true \(z=b/a\), so \(h=-k(k+z^2)/z\)
+and \(H=k/z^2\). After \(U=K+h\) is fixed by degree five,
+degree four is a genuine quadratic in a. Pseudo-remainder
+reduces the four lower residuals to linear in a. Each
+nonzero leading pivot requires the three coefficient
+minors and the one plugged quadratic; a simultaneous
+zero pivot requires all constants zero separately.
+This is an exact front-end for a finite projection
+certificate. A numerical or special-characteristic solve
+does not alone prove absence of positive-dimensional
+rational families; keep the actual arithmetic
+\(K=1/(4d^3)\) and nondegenerate coprime contact cubics.
