@@ -1758,3 +1758,68 @@ any special height/control of its rational singularity jet.
 At depth one the previously isolated jointly minor four-distinct
 signed mean is still an independent way forward. No notes or
 tests here certify the unrestricted main theorem.
+
+
+## Follow-on: pinned energy, voltage length cycles, and virtual Newton slopes
+
+**State:** Original unrestricted eighth and exact depth-two sixth
+remain OPEN. The current progress is at the original forced scale
+only for the scoped marked sectors below.
+
+**Depth two.** Pin both actual \(z\)'s before choosing true different
+stationary scores; exact level counts already paid for those roots.
+Lock one real \(q^2\)-length and factor the nonzero cubic increment
+after the two A-chords are exposed. This forces original ordinary
+energy, restricted to genuine square-divisible differences, at
+least \(M^{-\eta}T^2/(n^4P^2M^2)\). A distinct exact ordinary lock
+instead gives a true joint \(1+3\) balanced eight-root output
+after cancellation of both actual \(z\) anchors. Pinned length
+vertices with nonzero exact score shift have divisor-thin edges;
+real voltage lifts retain distinct true underlying vertices and
+allow exact \(1,2,3\) moment balance on each side. Their explicit
+lower loses the real translation multiplicity of the voltage
+group. One-side turn centroids \(S\) are true, and their two
+balanced invariants \((U,SU)\) code all missing turns, but the
+available multi-turn moment upper is not enough.
+
+**Pure forecasts.** The full p-adic order at the virtual cubic
+is new, not a pointwise modulo-prime strengthening alone. For
+\(v_\ell(P_3)<v_\ell(w)\), a nonzero anchored derivative makes
+\(v_\ell(m_\theta(r))=v_\ell(G(v))\). For forecasts with pure
+top \(K^d\), the Newton slopes of the \(m_\theta\)-multiplicities
+decide which positive cofactor orders force the score to a
+true cube class outside fixed support. In particular the
+genuine cubic forecast \(K^3=\lambda m_\theta(r)\) costs
+\(M^\eta n^3\) per supplied choice even on a cross-block contact.
+No forecast is forced here.
+
+**Singular one-place sextic.** Any rational curve on a noncube
+pure surface has degree divisible by three, by averaging its
+native Picard class over a real Galois operation on tritangent
+triples. A rational singular genus-one degree-six curve meeting a
+single flex has pole orders \((3,6,5)\) in \((s,t,z)\). When
+\(t\) has no \(z\)-term, a unique rational singular jet is fixed
+by a diagonal cubic at score \(L\), and the entire actual curve
+has explicit integer pitch from its two primitive jet coordinates.
+The verified true point at \(L=56\) is not an upper-bound
+obstruction. For a nonzero \(z\)-term, finite multiplicity-three
+singularities are impossible; the three units of genus defect
+must be carried by double points. Arbitrary moving arithmetic
+modulus remains outside that same-score sixth estimate.
+
+**Concrete successors.** Retain both real \(z\)'s and use fixed
+length graphs to seek a mean for genuine turns \((U,SU)\)
+beyond the product of independent ordinary pair energies. The
+repeated centroid fiber is an actual reflected \(q^2\)-cell
+quadratic bank at torus form \(\alpha+S\beta\); two different
+forms have exact Haar independence but three or more do not.
+Compare genuinely ordinary high energy after the stronger
+necessary threshold to the original affine record rather than
+assuming any near-Sidon property. Separately the independent
+depth-one target is the four-distinct trimmed signed alias
+mean on its joint minor complement. For singular sextics the
+new executable classification is the finite double-point
+case of the real \(b\ne0\) chart, and for pure forecasts the
+Newton slopes allowing noncube orders need an additional
+arithmetic constraint. No additional gate or small numerical
+choice has been implied by a local example.

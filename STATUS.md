@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: pinned ordinary energy, true voltage cycles, and virtual Newton slopes
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Actual pinned stationary rectangles](notes/pinned-stationary-length-and-ordinary-energy.md) now fix both genuine \(z\) roots and one exact length before choosing distinct levels, with the same one-level capacity. Encoding the second column by a nonzero integer factorization forces \(E_{\rm ord}^*\gg M^{-\eta}T^2/(n^4 P^2 M^2)=n^{2+2\delta-2a-o(1)}\) at critical height, improving the prior necessary ordinary-energy threshold. This prunes a strictly larger near-Sidon input class; no bound for arbitrary high ordinary energy is claimed. Locking the true ordinary defect instead yields an eight-root joint degree \(1+3\) output after the real anchors cancel.
+* [True voltage-balanced length cycles](notes/pinned-length-graph-true-voltage-cycles.md): after fixing a nonzero actual \(z\)-shift, regular \(q\), and real \(p,i\), each exact pair of lengths has only divisor-many centers. The dense graphs lift to give genuine cycles with distinct underlying lengths and exact alternating moments of degrees \(1,2,3\) balancing separately in both columns. The one-sided turn code reconstructs all omitted chords and true prime labels without a band cost. The explicit projected lower includes the full voltage-translation divisor; its current comparison with the true joint turn moments is insufficient at small excess.
+* [Pure forecasts through the whole virtual cubic](notes/pure-secant-virtual-cubic-newton-slopes.md): after three actual anchors, a cleared cubic-field Newton polygon controls the entire nonzero score class even when the forecast vanishes at every virtual zero. A simple derivative gives \(v(m_\theta(r))=v(G(v))\) on the exact positive-cofactor branch. The slope condition forces every good score prime to have cube exponent, so in particular \(K^3=\lambda m_\theta(r)\) is an absolute sixth-scale selector without a gcd hypothesis. The excluded slopes are not claimed to fail asymptotically.
+* [Genuine singular degree-six elliptic images](notes/singular-one-place-elliptic-degree-six.md): rational classes at noncube pure scores are integral multiples of the true hyperplane, so the first unresolved rational singular class has degree six. In the true \(b=0\) chart its rational jet is divisor-thin at fixed score, fixes the entire curve, and imposes an explicit actual CRT pitch. A real signed distinct-root point shows this case exists. In the \(b\ne0\) chart no finite point has multiplicity at least three, but the remaining finite double-point configurations are not classified.
+* Two exact [regressions](experiments/) passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-pinned-energy-voltage-length-cycles-and-virtual-newton-slopes). No conclusion about unrestricted off-diagonal, generic moving \(j\) sixth geometry, or the independent joint-minor signed fourth mean is inferred.
+
 ## Latest checkpoint: one-place elliptic images, fixed-j twists, and exact stationary rectangles
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
