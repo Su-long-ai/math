@@ -351,4 +351,18 @@ theorem both_open_whole_defect_square_mark {R : Type*} [CommRing R]
   dsimp
   ring
 
+/-- Completing the square in the genuine horizontal label gives a
+denominator-free binary norm identity, including the degenerate case. -/
+theorem horizontal_label_completed_square_norm {R : Type*} [CommRing R]
+    (r v z Z k : R)
+    (h : 3 * Z ^ 2 = (4 * r ^ 3 - 1) * v ^ 2 +
+      12 * r ^ 2 * z * v + 12 * r * z ^ 2 + 4 * k * (r - 1)) :
+    ((4 * r ^ 3 - 1) * v + 6 * r ^ 2 * z) ^ 2 -
+      3 * (4 * r ^ 3 - 1) * Z ^ 2 =
+      4 * (1 - r) * (3 * r * (1 + r + r ^ 2) * z ^ 2 + k * (4 * r ^ 3 - 1)) := by
+  calc
+    _ = ((4 * r ^ 3 - 1) * v + 6 * r ^ 2 * z) ^ 2 -
+          (4 * r ^ 3 - 1) * (3 * Z ^ 2) := by ring
+    _ = _ := by rw [h]; ring
+
 end GoldbachResearch

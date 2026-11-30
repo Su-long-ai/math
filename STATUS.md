@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: fully locked polynomial ordinary-defect cut
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Fully locked horizontal polynomial predictors](notes/fully-locked-horizontal-polynomial-predictors.md): over all actual \((p,q,s,d)\), equal whole ordinary defects \(H_1=H_2\) cost \(O_\eta(M^\eta n^4)\), genuinely below the fully locked lower at small \(p\) and near-root crossed scales. More generally the budget is \(O_\eta(M^\eta J n^4)\) for bounded-degree \(H_2=\Phi(d,H_1)\) predictions supplied from the first true \(q\)-edge and one bottom endpoint, with stated effective nonconstancy and unit denominators. The exact completion uses the quotient of two univariate polynomials and reduced resultant, plus complete treatments of its degree-one, two, and three divisibility exceptions. It works for the common-sign integral depressed cubic, not just pure cubes.
+* The [internal-colour pruning](notes/fully-locked-horizontal-polynomial-predictors.md#3-total-budget-and-internal-diversity) retains the actual original mixed lower. In the resulting rich hierarchy, defects can be made distinct **within each** rich colour; for pure cubes, after the same \(d,e\)-fibre bound, squareclass products of any fixed length can be required nontrivial both within and across colours. The two actual primes of one colour split all its selected distinct true classes. This remains a necessary structure, not a generic upper or an impossible local splitting pattern.
+* [Exact fixture](experiments/fully_locked_horizontal_predictor_checks.py) has genuine distinct top lengths and the reflected residue rectangle; [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) verifies the norm algebra. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-fully-locked-horizontal-polynomial-predictors) records the remaining many-class coupling.
+
 ## Latest checkpoint: genuine mod-seven cubic-chart obstruction
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

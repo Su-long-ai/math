@@ -1,6 +1,8 @@
 # HANDOFF — Goldbach cubic-collision residual
 
-**Latest proof update:** the [exact genuine mod-seven obstruction](notes/genuine-mod7-cubic-chart-barrier.md) puts both true four-exclusive blocks outside all degree-\(\le3\) polynomial charts through a rational parameter. Consult [current STATUS](STATUS.md#latest-checkpoint-genuine-mod-seven-cubic-chart-obstruction) and the [latest successor](checkpoints/cubic_5737_and_cycles.md#follow-on-an-exact-escape-from-all-cubic-polynomial-charts).
+**Latest proof update:** the [fully locked ordinary-defect cut](notes/fully-locked-horizontal-polynomial-predictors.md) removes equal \(H\) and supplied bounded-degree horizontal predictions at the true labelled threshold. It also forces genuine squareclass diversity **inside** each rich colour. See [current STATUS](STATUS.md#latest-checkpoint-fully-locked-polynomial-ordinary-defect-cut) and the [latest successor](checkpoints/cubic_5737_and_cycles.md#follow-on-fully-locked-horizontal-polynomial-predictors).
+
+**Previous proof update:** the [exact genuine mod-seven obstruction](notes/genuine-mod7-cubic-chart-barrier.md) puts both true four-exclusive blocks outside all degree-\(\le3\) polynomial charts through a rational parameter. Consult [current STATUS](STATUS.md#latest-checkpoint-genuine-mod-seven-cubic-chart-obstruction) and the [latest successor](checkpoints/cubic_5737_and_cycles.md#follow-on-an-exact-escape-from-all-cubic-polynomial-charts).
 
 **Previous proof update:** [all pure-cube polynomial twisted-cubic charts](notes/all-pure-cube-polynomial-twisted-cubics.md) are now counted without supplying a span or height. This closes only that stratum; start from [current STATUS](STATUS.md#latest-checkpoint-all-pure-cube-polynomial-twisted-cubic-charts) and the [latest successor](checkpoints/cubic_5737_and_cycles.md#follow-on-close-the-pure-cube-polynomial-twisted-cubic-stratum).
 
