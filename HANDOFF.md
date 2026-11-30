@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+**Latest proof update:** [private true direction moduli](notes/true-length-area-power-classes.md), [actual-root virtual chords](notes/virtual-chord-centre-power-sieve.md), and [absolute marked primitivity](notes/record-absolute-mark-primitivity.md) now give separate restrictions valid in the exact rich hierarchy. Start from [STATUS](STATUS.md#latest-checkpoint-private-direction-and-actual-root-virtual-moduli).
+
 **Latest proof update:** [integer composed secants](notes/composed-secant-conic-and-singular-cubic.md) handle conics and singular cubics, [true area strips](notes/primitive-length-area-strips.md) keep exact level and lattice density, and [record overlapping primitivity](notes/record-overlapping-primitivity.md) controls large scalar gcds even with a shared endpoint. See [STATUS](STATUS.md#latest-checkpoint-integer-secants-area-strips-overlapping-primitivity).
 
 **Latest proof update:** [the exact-level versus congruence analysis](notes/marked-classes-exact-versus-congruence.md) gives a proved curve-cover restriction on the actual marked hierarchy and two explicitly different model barriers. The generic exact integer carry is still missing. See [STATUS](STATUS.md#latest-checkpoint-genuine-curves-and-the-missing-integer-carry).

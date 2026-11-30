@@ -414,4 +414,56 @@ theorem composed_secant_discriminant_square {R : Type*} [CommRing R]
       4 * a3 * (a3 * v ^ 2 + a2 * v + a1) := by
   ring
 
+/-- The virtual whole-defect chord at the block's own top endpoint
+factors into its bottom length, one true cross-gap, and one centre. -/
+theorem virtual_whole_defect_self_factor {R : Type*} [CommRing R]
+    (x x' y y' k : R) :
+    let f := fun z => z ^ 3 + k * z
+    let h := x - x' + y' - y
+    let d := f x - f x' + f y' - f y
+    d - f x + f (x - h) = 3 * (y' - y) * (y' - x') * (y + x') := by
+  dsimp
+  ring
+
+/-- The difference of two virtual chords of the same signed length
+vanishes only at equality or the reflected ordinary row, off bad factors. -/
+theorem virtual_whole_defect_two_centres {R : Type*} [CommRing R]
+    (d h z z' k : R) :
+    let f := fun x => x ^ 3 + k * x
+    (d - f z + f (z - h)) - (d - f z' + f (z' - h)) =
+      -3 * h * (z - z') * (z + z' - h) := by
+  dsimp
+  ring
+
+/-- When a virtual chord gives the true level modulo a modulus, it
+supplies an explicit square root of the exact whole-defect mark there. -/
+theorem virtual_whole_defect_square {R : Type*} [CommRing R]
+    (h z k : R) :
+    let f := fun x => x ^ 3 + k * x
+    h * (4 * (f z - f (z - h)) - h ^ 3 - 4 * k * h) =
+      3 * h ^ 2 * (2 * z - h) ^ 2 := by
+  dsimp
+  ring
+
+/-- The ordinary area and the Eisenstein directional factor together
+are the exact difference of the cubed cross-products. -/
+theorem length_direction_cyclotomic_factor {R : Type*} [CommRing R]
+    (u v u' v' : R) :
+    (u * v' - u' * v) *
+        ((u * v') ^ 2 + (u * v') * (u' * v) + (u' * v) ^ 2) =
+      (u * v') ^ 3 - (u' * v) ^ 3 := by
+  ring
+
+/-- A cube-root-of-unity change in slope also changes the square-centre
+coefficient by a square. The real contracted identity is exact here,
+or may be applied over a true residue ring. -/
+theorem cube_unity_direction_centres {R : Type*} [CommRing R]
+    (ζ r S S' W W' : R) (hz : ζ ^ 3 = 1) :
+    r * S ^ 2 - (ζ * r) * S' ^ 2 + W ^ 2 - W' ^ 2 =
+      r * (S - ζ ^ 2 * S') * (S + ζ ^ 2 * S') + (W - W') * (W + W') := by
+  calc
+    _ = r * (S - ζ ^ 2 * S') * (S + ζ ^ 2 * S') + (W - W') * (W + W') +
+        r * ζ * S' ^ 2 * (ζ ^ 3 - 1) := by ring
+    _ = _ := by rw [hz]; ring
+
 end GoldbachResearch

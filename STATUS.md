@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: private direction and actual-root virtual moduli
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Absolute marked primitivity](notes/record-absolute-mark-primitivity.md): at the true affine record, each marked large crossed prime has one and only one coincident **absolute** scalar pair among all 28 actual pairs, and hence no other squared-root coincidence. The score-rescale restriction on \(g\) is explicit. The local allowed geometric witness survives; this is a genuine mass reduction before locking, not a pointwise impossibility.
+* [True direction power sieves](notes/true-length-area-power-classes.md): at fixed exact \(d\), one rational direction \(u/v\) has only \(M^\eta\) actual blocks. Two arbitrary rich banks satisfy a sparse Gauss/Weil bound on a supplied (possibly separately moving) powerclass of their signed area or its cubic factor. Consequently every fixed small subgraph can have large private squarefree direction moduli, with the **same-edge** \(1\)- and \(3\)-order parts coprime. Their product gives an exact cancellation of the pure cubic length terms in the two actual centre equations; it does not make the remaining expression a square.
+* [Actual-root virtual chords](notes/virtual-chord-centre-power-sieve.md): a complete \(TT^*\) kernel of norm \(O(\ell^{3/4})\) gives a power-saving class bound on \(d-f(z_j)+f(z_j-H_i)\) on two real rich banks. For one directed edge, all four actual roots of \(j\) receive separate large coprime local moduli on which their respective virtual mates realize the exact common score and supply an explicit square root of the first block's mark. Those mates are not claimed to be actual roots or exact integer solutions.
+* [Reproducible actual pair](experiments/real_direction_and_virtual_centre_checks.py) verifies one exact common \(d\), two distinct direction moduli and all four distinct virtual certificates; the algebra also passes [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) (2774 jobs). [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-private-directions-and-real-root-virtual-chords) isolates still-missing simultaneous integer lifting.
+
 ## Latest checkpoint: integer secants, area strips, overlapping primitivity
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
