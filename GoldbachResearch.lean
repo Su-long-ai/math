@@ -8,3 +8,4 @@ import GoldbachResearch.WeightedTripleAlgebra
 import GoldbachResearch.PowerSieveAlgebra
 import GoldbachResearch.PinnedTensorAlgebra
 import GoldbachResearch.CRTHiddenRowAlgebra
+import GoldbachResearch.CubicProgressionAlgebra

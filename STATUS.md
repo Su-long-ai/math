@@ -6,6 +6,18 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+
+## Latest checkpoint: genuine rank-three slices and a growing-rank obstruction
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** This checkpoint shows why an inverse using only generic harmonic/additive information is insufficient and isolates new cubic-specific exits.
+
+* [Genuine planar chord slices](notes/three-direction-cubic-difference-slices.md): in a balanced rank-three box of volume \(n^{2+o(1)}\) at \(M\asymp n^2\), freezing the third coordinate gives \(n^{4/3-o(1)}\) distinct **nonzero actual** scores in the centered rank-two difference box. This need not give nonzero one-axis pairs. In the essentially coprime physical regime the long true gaps determine one primitive coefficient ray each. A shared divisor \(g\ge n^{5/3+\rho}\) is excluded directly by trimming large derivative-gcd roots and counting the genuine residue slices. Typical prime-like generators are sparse in true chords, but an adaptive exceptional generator is not ruled out.
+* [Stronger true zero-modulus bounds](notes/large-modulus-zero-cubic-chords.md): for nonzero depressed linear coefficient the count improves to \(M^\eta((M^3/d)^{1/2}+M^2/d)\), via the derivative of the square congruence as the ordinary gap varies. The pure cube gets the same first term, with the explicit extra cube-factor \(c_3(d)\) in the second. These estimates concern zero residue, not arbitrary shifted rows in the rank-two difference box.
+* [Artificial growing-rank score model](notes/growing-rank-artificial-cubic-spectral-obstruction.md): a sparse sample of a true integer digital box gives actual trigonometric high phases and near-\(n^6\) energy for **non-cubic** scores, meeting the earlier physical/spectral tests but with no efficient bounded-rank carrier for the full high set. This is neither a true cubic construction nor a counterexample to the theorem.
+* [True prime-power tree inversion](notes/p-adic-score-residue-tree-cuts.md): a score family with branching \(\ll Kp^{\theta(k-h)}\) inside each residue ball supports only \(O(KM^\theta)\) actual cubic roots, including critical annuli. It rejects the artificial digit box without any rank bound. At \(\theta=1/3\), \(M\asymp n^2\), it gives a direct \(n^5M^\eta\) absorption cut for any marked chord family, even if each actual anchor chooses a different thin tree. No inverse currently forces this branching on the general off-diagonal.
+* [Lean algebra](GoldbachResearch/CubicProgressionAlgebra.lean) formalizes the difference, norm, square, triple-product, divisor split and quintic lift identities. The analytic number-theoretic bounds are not formalized. The local configured Lean build passed (1,786 jobs); [finite checks](experiments/three_direction_arithmetic_checks.py) check selected algebra and the no-axis witness, not the asymptotic estimates.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-true-rank-three-slices-and-residue-trees): the remaining coprime-like rank-three slices need a genuinely joint cubic input. Keep a separate target-scale line of attack on different true signed-triple power classes and the resultant off-diagonal.
+
 ## Latest checkpoint: the critical rank-two model is excluded
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** This closes an entire necessary model class at \(M\asymp n^2\), not the inference that all high spectra have that form.

@@ -100,3 +100,95 @@ the argument above does not control arbitrary translated
 modulus fibers or turn those differences back into the
 needed one-axis pairs. This is a separate obstacle from the
 [critical two-generator score containment theorem](rank-two-integer-cubic-score-progression.md).
+
+## Improvements at the square-pitch step
+
+There are stronger variants of (1) which retain the same
+actual modulus and actual roots. If \(b^2-3ac\ne0\) (a
+nonzero linear term remains after depressing the cubic),
+then
+\[
+ \#\{(x,y):0\ne P(x)-P(y)\equiv0\bmod d\}
+ \ll_{P,\eta}M^\eta\left((M^3/d)^{1/2}+M^2/d\right)
+\tag{2}
+\]
+whenever there are hits. In particular the second term is
+bounded by the first for \(d\ge M\).
+
+To prove (2), keep the same \(d_1d_2\), \(U,V\), and the
+norm upper \(M^\eta V\) from (1). Write
+\(A_h=-3a^2h^2+4b^2-12ac\).
+For fixed \(h\), the \(w=3az+2b\) congruence is
+\(w^2\equiv A_h\bmod d_2\).
+Writing \(s_h\) for the square root of the largest square
+divisor of \(\gcd(d_2,A_h)\), its roots occupy divisor-many
+classes of pitch at least \(d_2/s_h\).
+Locally, if \(v_p(A_h)<e=v_p(d_2)\), the valuation must
+be even \(2r\) and a unit square congruence remains after
+dividing by \(p^{2r}\), giving pitch \(p^{e-r}\).
+If \(v_p(A_h)\ge e\), including \(A_h=0\), the roots have
+pitch \(p^{\lceil e/2\rceil}\). At most four unit roots
+are needed at every prime, including \(2\). Thus each \(h\)
+contributes \(O(M^\eta(1+Ms_h/d_2))\).
+
+For \(h=d_1u\), the polynomial \(A_{d_1u}=C d_1^2u^2+\Delta\)
+has fixed nonzero \(C,\Delta\). Its zero classes modulo
+any \(m\mid d_2\) have divisor-many components of pitch
+\(\gg_P m\), uniformly in \(d_1\). At \(p\nmid 2C\Delta\),
+the coefficient is either a unit, with simple roots, or the
+constant is a unit and there are no roots. At a fixed bad
+prime with \(b_0=v_p(\Delta)\), precision above \(b_0\)
+requires \(v_p(Cd_1^2)+2v_p(u)=b_0\); divide this bounded
+valuation and solve a unit-square congruence. Precision
+at most \(b_0\) can lose only a fixed factor. This proves
+the claimed pitch by CRT. Consequently, with
+\(s(d_2)\) the square root of its largest square divisor,
+\[
+ \sum_{0<|u|\le U}s_{d_1u}
+   \ll M^\eta \sum_{s^2\mid d_2}s(1+U/s^2)
+   \ll M^\eta(U+s(d_2)).
+\]
+The gap upper is therefore
+\(M^\eta(U+M^2/d+M/\sqrt{d_2})\).
+Use \(\min(U,V)\le\sqrt{UV}\), and
+\(d_2\ge d/M\) at every nonempty split to absorb
+\(M/\sqrt{d_2}\) into \(\sqrt{M^3/d}\). This is (2).
+
+For pure cubes there is instead the uniform bound
+\[
+ \ll_\eta M^\eta
+   \left((M^3/d)^{1/2}+M^2 c_3(d)/d\right),
+ \qquad c_3(d)=\prod_{p^e\Vert d}p^{\lfloor e/3\rfloor}.
+\tag{3}
+\]
+Write \(x=tX,y=tY\) with \((X,Y)=1\), \(W=M/t\), and
+\(d'=d/\gcd(d,t^3)\). Split \(d'\) between \(H=X-Y\)
+and \(K=X^2+XY+Y^2\). Since \(\gcd(H,K)\mid3\),
+the homogeneous square congruence \(3Z^2\equiv-H^2\)
+at the factor of \(d'\) assigned to \(K\) has pitch
+comparable to that whole factor: the only possible
+common prime of this factor and \(H\) is \(3\) with
+bounded valuation. The norm count \(V\) and the gap
+count \(U+W^2/d'\) therefore give at most
+\(M^\eta(\sqrt{W^3/d'}+W^2/d')\) pairs for this \(t\).
+Summing uses the elementary product estimates
+\[
+ \sum_{t\ge1}\frac{\sqrt{\gcd(d,t^3)}}{t^{3/2}}
+    \ll_\eta d^\eta,\qquad
+ \sum_{t\ge1}\frac{\gcd(d,t^3)}{t^2}
+    \ll_\eta d^\eta c_3(d).
+\]
+Indeed primes not dividing \(d\) have the ordinary
+convergent zeta factors. At \(p^e\Vert d\) the first
+local sum has \(O(e+1)\) nondecaying terms followed
+by a geometric tail. In the second, the maximum
+of \(\min(e,3j)-2j\) over \(j\ge0\) is
+\(\lfloor e/3\rfloor\), with geometric tails.
+This proves (3). A fixed integral affine change of
+root transfers it to a fixed shifted/scaled cube
+with only fixed-factor changes. For example this
+strengthens the \(2/3\) cut at large cube-free
+modulus. In contrast, if \(d\) is itself a large
+cube, all pairs of roots divisible by \(d^{1/3}\)
+can contribute, so the larger general \(2/3\) scale
+has a genuine dilation example.
