@@ -6,6 +6,17 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: proper CRT octagons and adaptive ordinary-defect cuts
+
+**The unrestricted cubic \(M^\eta n^5\) target is OPEN.** The previous simple-graph ambiguity between two meeting squares and an octagon is removed by a second weighted trace. This is stronger geometric information under a near-maximal moment hypothesis, not yet a scalar upper bound.
+
+* [Weighted CRT octagons](notes/crt-weighted-psd-simple-octagons.md): for every fixed \(0<b<a\) with \(a+b<1\), near-maximal energy forces \(\gg n^{6-3(a+b)-14\delta}\) genuinely simple residue octagons per typical pair \(p\asymp n^a,\ q\asymp n^b\), with eight distinct actual roots and exact cubic score zero. The cells may have many actual roots. A column-simple PSD trace and exact integrated repeat errors preserve the result at highly unequal scales, so the elementary remaining upper misses by only \(n^{b+O(\delta)}\). The matrix argument also works for each fixed integral polynomial of degree at least two.
+* [High-\(p\) exclusions](notes/crt-weighted-psd-simple-octagons.md#6-excluding-adaptive-compressed-residues-on-high-p-strides): after true \(p^2\)-injection one can delete adaptive lists of compressed residues in a next \(p\)-chord and all actual same-score affine-line pairs. A \(p\)-adic degree test covers some higher-degree parametrizations without claiming a classification of arbitrary curves.
+* [Asymmetric eight-cycle arithmetic](notes/crt-asymmetric-octagon-length-curves.md): an adaptive length-curve resultant removes narrow ordinary-defect bands, including ordinary-defect zero, and any one prescribed noncubic polynomial defect. In the [symmetric path examples](notes/crt-eight-path-score-fibres.md), a family of line-based actual examples has \(\asymp\Delta\) disjoint paths in one endpoint-and-score fibre; this prevents using an unconditional pointwise bound on that information alone.
+* [Meeting square cuts](notes/crt-figure-eight-arithmetic-cuts.md): exact length curves, a one-leg band, and short row-overlaps have strict bounds in their relevant ranges. A Padé determinant averages near-full matching against other primes for the same actual input. These also strengthen the earlier magnetic inverse independently of its weighted replacement.
+* [Three simultaneous prime cuts](notes/three-prime-cubic-box-inverse.md): a different positive tensor trace gives many true all-distinct cubic-zero residue boxes across three primes. A real proper box with nonzero ordinary defect shows carry terms cannot be discarded. [Lifted column widths](notes/crt-lifted-column-width-inverse.md), [quotient flags](notes/crt-quotient-flag-tradeoffs.md), and [pinned path moments](notes/crt-path-pinned-moment-cuts.md) give independent local cuts and exact limitations.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-weighted-octagons-and-three-prime-boxes): seek a fixed power saving at the large \(p\) scale, independent of the small \(q\) exponent; no further arbitrary pointwise fibre claim is assumed.
+
 ## Latest checkpoint: genuine magnetic CRT eight-cycles
 
 **The unrestricted cubic \(M^\eta n^5\) target is OPEN.** A near-maximal pure-cube eighth moment now forces exact collisions with stronger prescribed residue geometry in the original eight slots.

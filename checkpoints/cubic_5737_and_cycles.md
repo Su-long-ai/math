@@ -201,3 +201,15 @@ The long-trace and cyclically nonbacktracking inverse notes use the actual same-
 * Independently, the long trace allows exact lower moments, low-height CRT quotient flags, and a bounded circuit-rank relation. The finite 16-root construction demonstrates that several nonzero simple-cycle scores can cancel in a single active walk, even with all first three signed moments zero. Do not infer individual zero scores.
 
 The unrestricted theorem and exact private residual remain open. Formal Lean build evidence in the preceding checkpoint is unchanged.
+
+
+## Follow-on: weighted octagons and three-prime boxes
+
+The weighted PSD trace removes both short returns and two-square articulations without requiring a single root per CRT cell. Choose \(a>5/6\) fixed and \(b>0\) arbitrarily small with \(a+b<1\). Per good pair \((p,q)\), there are \(n^{6-3(a+b)-O(\delta)}\) genuinely simple eight-root cubic collisions, while the connected-path plus binary-divisor upper is \(n^{6-3a-2b+O(\delta+\eta)}\): the gap is now the **smaller prime's scale**. The root set can be chosen injective modulo \(p^2\), leaving no affine-line pair of matching four-paths and allowing adaptive compressed residue exclusions before the final exact divisibility. Ordinary defect zero and sufficiently narrow actual ordinary bands can also be cut via the independent path length-resultant argument. The generic, large-defect upper remains open; neither an inverse theorem nor small-\(b\) extrapolation proves a fixed saving on its own.
+
+* Try to save a fixed power depending only on the large \(p\)-scale (rather than \(b\)) in the true count: exploit four distinct \(p\)-rows and their prime-square injected, nonzero, signed compressed chord scores. Actual connected-path readout is mandatory. Any new averaged prime estimate can be combined with a sufficiently small fixed \(b>0\).
+* Arbitrarily assigning one length/ordinary label per completed partner would make the qualified resultant cuts tautological. Preselect the list from already exposed roots; to handle the remaining ordinary band, derive a structural cover or retain the true distribution of these labels.
+* The three-prime tensor route forces different linked residue partitions on the same eight roots, with a simple factor-\(R\) remaining upper gap. An actual nonzero-defect proper box was constructed. Separate low flag entropy, genuine weighted carry bounds, or extra independent mixed labels are needed; the periodic gauge alone cannot remove all carries.
+* Projected carry width and joint exact moments have proved useful for local exclusions, but the recorded graph examples show that small quotient flags and global high spectral value alone do not imply a low-height additive-separable lift.
+
+Main proof and exact private residual remain open. The new finite matrix and CRT box checks are reproducibility aids, not claims about the asymptotic estimate.
