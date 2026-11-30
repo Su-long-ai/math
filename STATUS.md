@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: all rational defect graphs after five real anchors
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Five-anchor rational square forecasts](notes/five-anchor-rational-square-forecasts.md): after four whole source roots and one real partner root, an arbitrary bounded-degree rational \(Q=T(H)\) is uniformly thin except for one explicit cubic family, forcing the true pair sum \(a+b\) to be constant. This classification uses integrality of both an actual double-gap product and the true pair sum, not a genericity assumption. The constant branch has the Hensel upper \(M^\eta(1+M g_0^2/(a+b))\) in the true original \(x\) lattice, including singular primes. A positive weighted phase and height contraction now remove large \(g_0\) intrinsically at the original affine record. Thus a short supplied list of arbitrary rational square forecasts, including the constant branch, is negligible there.
+* The [actual resultant forecast](notes/five-anchor-rational-square-forecasts.md#5-a-true-resultant-rational-forecast-after-five-anchors) likewise handles arbitrary bounded-degree rational \(R=T(H)\) on the original affine record, without equality of the two resultants. If the virtual cubic divides the forecast, the other genuine opposite-gap product divided by \(a+b\) is the supplied polynomial; large gcd forces three actual absolute \(w\)-residue matches, and small gcd restricts the true pair sum to a divisor menu. This is not a claim that generic pairs lie on short rational graphs or that the relative deletion works at a smaller \(q\)-lock.
+* [Two deep actual anchors with a fixed third length](notes/anchored-deep-third-length-and-sharp-fibre.md) give an extra coefficient-height determinant saving on its explicit length-menu sector, with a further gain after a true own-row \(p\) restriction. A genuine fixed-\(p=19\) family with both roots truly fixed supplies \(\gg n\) long exact petals across many large \(q\)'s, on a single quadratic defect graph. This meets the linear scale and is neither superlinear nor a growing-\(p\) or generic curve-cover obstruction.
+* The [anchor-critical projection](notes/actual-anchor-critical-quadratic-projection.md) combines the doubled \(q\)-adic contact depth with its separate true \(p\)-matching, so independently supplied projection windows may use the full pitch \(p q^\gamma\). The necessary window is still not forced. [800 exact prime-power cases and a real constant-sum example](experiments/five_anchor_rational_square_forecast_checks.py), the [two-anchor integer regression](experiments/anchored_deep_third_length_checks.py), and [Lean](GoldbachResearch/CrossedNormResultantAlgebra.lean) (2774 jobs), passed. [Durable next step](checkpoints/cubic_5737_and_cycles.md#follow-on-all-rational-defect-graphs-after-five-real-anchors).
+
 ## Latest checkpoint: fixed-score curve theorem and true deep contact geometry
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

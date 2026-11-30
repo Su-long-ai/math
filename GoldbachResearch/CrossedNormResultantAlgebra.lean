@@ -698,4 +698,20 @@ theorem actual_anchor_critical_add {R : Type*} [CommRing R]
   dsimp
   ring
 
+/-- The discriminant of the constant true-pair-sum completion,
+evaluated at the actual remaining root. -/
+theorem actual_root_primitive_cubic_discriminant {R : Type*} [CommRing R]
+    (a b z : R) :
+    (3 * a * z ^ 2 + b) ^ 2 * (3 * a * z ^ 2 + 4 * b) =
+      4 * b ^ 3 + 27 * a * (a * z ^ 3 + b * z) ^ 2 := by
+  ring
+
+/-- Two actual positive-side roots have score divisible by their sum,
+also in a nonmonic primitive depressed integral normalization. -/
+theorem true_pair_sum_primitive_cubic {R : Type*} [CommRing R]
+    (a b u v : R) :
+    (a * u ^ 3 + b * u) + (a * v ^ 3 + b * v) =
+      (u + v) * (a * ((u + v) ^ 2 - 3 * u * v) + b) := by
+  ring
+
 end GoldbachResearch

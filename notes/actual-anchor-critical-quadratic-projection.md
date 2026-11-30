@@ -62,6 +62,9 @@ class
              G_4\equiv g(y)-g(x)
                \pmod {q^{\,\min(2r_1,2r_2,r_3)}}.
 \]
+The true \(p\)-matching also gives \(p\mid H_6,Q_6\),
+so the actual residue class is known modulo \(p q^{\min(2r_1,2r_2,r_3)}\)
+when the two genuine primes are distinct.
 If its actual signed projection is known exactly, choose
 one actual \(q\)-mate of the anchor \(x\) from its true light
 row (at most \(M^\eta n/Q\) choices), and use the
@@ -70,7 +73,7 @@ on the remaining three real unknowns.
 Thus an independently supplied menu of \(J\) actual projection
 values per true prime has cost \(M^\eta nJ\) **per known
 anchor** after summing \(q\) in its band. An interval of width
-\(O(JQ^\gamma)\), \(\gamma=\min(2r_1,2r_2,r_3)\) fixed, works
+\(O(J P Q^\gamma)\), \(\gamma=\min(2r_1,2r_2,r_3)\) fixed, works
 as a menu by the known progression. In a growing-prime flower
 beyond \(n^{1+\varepsilon}\), this removes any such \(J\le
 n^{\varepsilon-\xi}\) family with fixed slack. The interval may
