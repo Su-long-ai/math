@@ -1652,3 +1652,52 @@ When its right-hand constant vanishes, the lengths factor against the first nonz
 * **Proved, cube-active support geometry:** any chosen true corner's large exterior conductor can be made private from its incident mate's whole complementary level at original \(p,d\)-square target scale. At least one corner per genuine crossed pair is natively blind, and three large coprime assigned portions are possible; there is no full four-way privacy conclusion. The four moving-corner algebra classes have distinct geometric ramification divisors; this independence is not a pointwise distribution of local values. The actual cubic reciprocity relation continues to have unobserved genuine compensator primes.
 * **Proved, exact residual fourth aliases:** all repeated alias-index partitions of the positive score-congruence fourth bank on \(q\)-independent true parent pools are \(O(S+\sqrt{S\mathcal E_4})\) with the explicit target-scale \(S\); Young reduces it to the four-distinct alias term. A genuine fixed-prime derivative-independent chirp gives all \(q\) score aliases at a selected classical-minor phase, not a lower for its integral. Independent cluster construction can make a fixed light sparse system and fixed nonnegative weights have power-many exceptional actual shifted auxiliary grids while preserving absolute mixed-sign phase height. Such exceptional grids remain a power-small fraction of the whole band.
 * **Runnable:** test a genuinely averaged \((q,r)\)-operator bound on the four-distinct signed terms, or a score-conserving re-exposure of cross-derivative stationary cliques. Compare new numeric secant/compound class selectors only in their true scopes; neither logged native support, fixed aliases, or a row-level null determinant automatically furnishes a short list. A full arbitrary-density scalar eighth bound and the unmarked fixed-level estimate remain open.
+
+
+## Follow-on: cofactor conic projections, native critical gcd, and jointly minor aliases
+
+**State:** Original scalar fifth-power eighth moment and all-\(q\)
+genuine deep sixth alternative both remain OPEN. Keep the fixed
+cubic distinct from moving affine normalization, and the native
+pre-extraction bound distinct from the cross-block squared bin.
+
+**Closed here:** An arbitrary three-anchor menu of true \((K,r)\)
+conics or any genuine pairwise cofactor conics is absolutely
+sixth-thin after a small true last derivative gcd. Specialize to
+the degree-three cubic field at zero true score; for the moving
+pair resolve the collision of degree-six orders by the exact
+order-two change in their quotient. Native derivative-gcd
+deletion costs \(M^\eta(TG^{-\epsilon_0/4}+n^5)\) at the original
+mixed record and transfers through the true smaller lock when
+\(a<\kappa\epsilon_0/2\). The analogous cross-block transfer is
+false as a formal argument; only the top tail is independently
+cut there. For pure leading-square conics or affine lines, good
+primes dividing the exact last scalar score have precisely cube
+depth, including the exclusion of extra primes with last gap a
+unit. A uniform exact binary cubic norm now removes the entire
+true gcd qualification for those menus, also in the eligible
+pairwise projections. Equality of any two genuine cofactors is
+cut absolutely via the real signed center geometry.
+
+**Depth one:** the true q-dependent light trim can be kept under
+positive score projection and all repeated-index partitions stay
+absorbed. The remaining exactly-four-distinct signed term can
+be put on the common classical minor complement of every one of
+its aliases and transported to one common shift per good
+independent auxiliary prime. Individual fourth-bank absolute
+bounds are not equivalent to that signed transfer.
+
+**Next executable steps:** For the first branch test heterogeneous
+cofactor geometry after the three real anchors, not merely a new
+local class projection. Use the fact that all three genuine
+cofactors are distinct, check whether simultaneous two-row or
+cross-derivative averaging forces a conic degeneracy on one legal
+native projection, or derive an independent actual integer mean
+for the medium-gcd cross-block sector. In the pure K-linear
+holdout, track the two explicitly possible extra-prime patterns
+instead of treating their primes as a fixed support. For depth
+one retain the true signed, q-dependent trimmed bank and the
+joint-minor cutoff when summing over independent auxiliary
+grids. An actual averaged restriction theorem for these aliases,
+not term-by-term minor decay, is the needed new input. None of
+the conditions is inferred just from a finite exact experiment.

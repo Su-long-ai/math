@@ -35,4 +35,23 @@ theorem adaptive_ratio_elimination {R : Type*} [CommRing R]
   rw [hE, hD]
   ring
 
+/-- The exact weighted cofactors sum to zero at the true common
+secant. This is the denominator-free numerator identity and does
+not assert that the three cofactors are equal. -/
+theorem cofactor_balance_numerator {R : Type*} [CommRing R]
+    (p₁ p₂ p₃ u v w r : R)
+    (h : 3*(p₁*u^2+p₂*v^2+p₃*w^2) = -(1+r)*(u^3+v^3+w^3)) :
+    u^2*(3*p₁+(1+r)*u) + v^2*(3*p₂+(1+r)*v) + w^2*(3*p₃+(1+r)*w) = 0 := by
+  calc
+    _ = 3*(p₁*u^2+p₂*v^2+p₃*w^2) + (1+r)*(u^3+v^3+w^3) := by ring
+    _ = 0 := by rw [h]; ring
+
+/-- The simultaneous numerator / denominator zero at a pure last
+chord implies the displayed fixed quadratic in the true ratio. -/
+theorem pure_last_pole_obstruction {R : Type*} [CommRing R] (z r : R)
+    (h : r = -1-3*z) :
+    r^2-r+1 = 3*(3*z^2+3*z+1) := by
+  rw [h]
+  ring
+
 end GoldbachResearch.TripleSecant
