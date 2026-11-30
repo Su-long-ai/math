@@ -1,0 +1,73 @@
+# Line-free coherent open paths with one fixed outer block and varying large q
+
+This is a genuinely **pointwise-after-summing-q** obstruction for the pure cube. It is not a lower bound at the energy scale, and it is not a counterexample to the conjectured mixed upper. It complements the [fixed-label line witness](open-coherent-crt-fixed-label-obstruction.md).
+
+Fix \(0<\delta<1/4\), \(a=1/2+\delta/8\), and any fixed \(0<\theta<1/20\). There are arbitrarily large \(A\subset[1,M]\cap\mathbb Z\), \(n=|A|\asymp\sqrt M\), one inert \(p\asymp n^a\), the **prescribed constant \(m=11\)**, one exact nonzero cube level \(d\), and one fixed actual outer block at \(d\). There are \(\gg n^{a+\theta}/\log n\) distinct, mutually endpoint-disjoint inner blocks compared with that outer block at exact score \(d\). Their open-path labels \(q\) are inert and lie in \([p,2p]\), but \(q\) varies. All eight roots of each comparison belong to the actual \(pq\)-injective retained set for its own pair \(p,q\), and the banks are light at \(p,q,11\). Both real blocks avoid every rational affine line in the scalar level, satisfy the complete public predicate in comparison, and have different nonzero resultants. The \(11\)-columns are distinct in both blocks. The exact level satisfies \(v_p(d)=9,\ v_{11}(d)=1,\ v_q(d)=0\). At each represented path the intended inner \(p\)-gaps have valuation one, the true top contact has \(q\)-valuation one, and each marked crossed \(11\)-gap has \(11\)-valuation one. All four own-block cross-distances are \(\gg M^{1-\theta/2}\).
+
+After summing \(q\) this beats \(M^\eta n/p\) for all sufficiently small fixed \(\eta>0\): the ratio before \(M^\eta\) is \(\gg n^{2a+\theta-1}/\log n\). At any **one** \(q\), the displayed family has only \(O(n^\theta)\) selected paths; there is no contradiction to a target-size upper at one full label triple. The modulus \(11\) is fixed, not polynomially growing, and the example does not address a cut requiring \(v_p(d)<9\).
+
+## 1. Local polynomial certificate
+
+Use the tangent construction of [the fixed-label note](open-coherent-crt-fixed-label-obstruction.md), but fix \(r=12,s=23\), \(w_1=r,w_2=r^3/s^2\). Set
+\[
+ V=(r,s,r,s),\quad \Delta=(s^2,-r^2,-s^2,r^2),\quad
+ T_0=\frac{4r^2}{s(r^3+s^3)},\quad D_1=r^4T_0,\quad D_2=-s^4T_0.
+\]
+Write \(A_0(t)=tV+\Delta\), \(v(t)=t(w_1,w_2,w_1,w_2)+(D_1,D_2,-D_1,-D_2)/2\). With signs \(+,+,-,-\), \(\sum\epsilon_i A_{0i}(t)^2v_i(t)=0\). Also
+\[
+ C=\sum\epsilon_i v_i(t)^3=(D_1^3+D_2^3)/4\ne0
+\]
+is constant, because \(w_1^2D_1+w_2^2D_2=0\). Let \(\lambda(t)=-3\sum\epsilon_i A_{0i}(t)v_i(t)^2/C\) and \(P_i(t)=A_{0i}(t)+\lambda(t)v_i(t)\). This is a degree-three rational-coefficient polynomial chart at exact score
+\[
+                   \sum_i\epsilon_i P_i(t)^3=D_0:=2(s^6-r^6).
+\]
+The polynomial \(\lambda\) is even quadratic with positive leading coefficient. The leading cubic coefficients of \(P_1,P_3\) agree, as do those of \(P_2,P_4\); the two values are distinct positive numbers. Within those two matched pairs the differences are genuine quadratics. The crossed differences are cubics. All claims follow from the explicit formulas, and the [exact checker](../experiments/line_free_coherent_open_path_checks.py) verifies them symbolically.
+
+The common coefficient denominator
+\[
+ C_0=8467122257468928
+\]
+is prime to \(11\cdot17\). At \(t\equiv0\pmod {11}\) the endpoint residues are \((5,6,6,5)\), and both crossed differences \(P_1-P_4,\ P_2-P_3\) have valuation exactly one; for the latter claim the coefficients of both differences are divisible by \(11\) and the constants divided by \(11\) are units. These statements apply to rational \(t\) with unit denominator, too. At \(t\equiv0\pmod {17}\) the endpoint residues are \((11,1,6,16)\). Among the normalized projective directions modulo \(17\), exactly 34 satisfy both the directional cube equation and the linear tangency equation at this point, and none satisfies the remaining quadratic equation (the checker exhausts all \(17^3+17^2+17+1\) directions). Hence **no rational affine line through any such integer-scaled point lies in its scalar level**, provided the scale is a \(17\)-unit. A primitive integer direction for a rational line would reduce to one of the excluded directions. This argument applies independently to both inner and outer.
+
+The primitive polynomial of the top crossed gap \(P_1-P_4\) is, up to sign,
+\[
+ G(t)=52996158540325t^3-1416902548621560t^2
+      -19755275980681728t+598148772034705920 .
+\]
+The checker verifies \(\gcd(G,G')=1\) and coprimality over \(\mathbb Q[t]\) between \(G\) and each \(P_i\), the other crossed gap \(P_2-P_3\), and both matched quadratic gaps \(P_1-P_3,P_2-P_4\). Thus outside finitely many primes any zero of \(G\bmod q\) is simple, has all root coordinates nonzero, and gives an **open** \(q\)-contact with the other three gaps \(q\)-units. Coprimality over \(\mathbb Q[t]\) suffices since the fixed Bézout identities can be cleared to a nonzero integer.
+
+## 2. The balanced scales and fixed outer point
+
+Use a large integer \(N\), with \(M=N^2\). Choose an inert prime \(p\asymp N^a\) (for example in \([N^a,2N^a]\)), outside the finite coefficient exceptions. Put \(L=N^\theta\). Choose an integer scale \(K=C_0p^3 S\asymp c N^2/L^3\) with \(S\) a positive integer coprime to \(p\cdot11\cdot17\). Here \(c>0\) is a fixed small chart-dependent constant. The interval of possible \(S\)'s grows by a power since \(3a+3\theta<2\), and within any bounded-length interval there is a choice coprime to these three primes. For \(t=j/p\) with integral \(j\), all \(KP_i(t)\) are integers. The exact common level is \(d=K^3D_0\).
+
+For the inner family take all \(j\) in \([pL,2pL]\) with \(j\equiv0\pmod {187}\), \(p\nmid j\), and put \(t=j/p\). For the **single actual outer** choose once a \(t_*=j_*/p\in[3L,4L]\) with the same two conditions on \(j_*\), and use \(KP(t_*)\). Both blocks are positive and have distinct roots for large \(N\) by the leading terms. They are in \([1,M]\) by taking \(c\) small. The matched quadratic gaps are \(\asymp K L^2\asymp M^{1-\theta/2}\), and the crossed cubic gaps are \(\asymp K L^3\asymp M\). At \(p\), the root residues are the leading coefficients of \(C_0P_i\) times \(Sj^3\); all are units and the two matched \(p\)-rows are distinct. Each matched quadratic gap has \(p\)-valuation exactly one from its nonzero leading term in \(j\). The outer's two crossed gaps give its prescribed actual \(11\)-stride bank; both are \(p\)-units since the leading cubic coefficients of the two slope roles are distinct. By §1 both blocks have distinct, regular crossed \(11\)-columns and are line-free modulo \(17\).
+
+Choose \(t_*\) also so that none of the finitely many constants \(P_k(t_*)\) equals any \(P_i(z)\) where \(G(z)=0\) over \(\mathbb C\). This excludes only finitely many parameters independent of \(N\). Further require \(P_1(t)^3+P_2(t)^3+P_3(t_*)^3\) not to be a cube in \(\mathbb C[t]\). At most one value of the added constant is forbidden: two different constants would give two nonconstant polynomial cubes with nonzero constant difference, impossible by factoring the difference of cubes over \(\mathbb C[t]\). The outer parameter interval has an unbounded number of admissible lattice points, so these finite tests can all be met.
+
+## 3. Plenty of real, varying-label contacts and the public cuts
+
+There are \(\gg p/\log p\) inert \(q\in[p,2p]\) at which \(G\) has a root. Indeed, in the compositum of the fixed splitting field of \(G\) with \(\mathbb Q(\zeta_3)\), complex conjugation fixes at least one root of the real cubic \(G\) and acts nontrivially on \(\zeta_3\). Its conjugacy class thus gives the stated primes by the [Chebotarev prime number theorem for a fixed field](https://aareyanmanzoor.github.io/assets/articles/lagarias-odlyzko.pdf). No uniform statement for moving fields is used. Exclude \(q=p\) and the finite fixed bad set from §1. Also exclude primes dividing \(K D_0\), any actual nonzero outer root or difference, or any numerator/denominator of the finitely many nonzero rational values
+\[
+ \operatorname{Res}_t(G(t),P_i(t)-P_k(t_*)).
+\]
+These forbid \(O(1)\) primes of size \(\asymp p\), since all numbers have polynomial height in \(N\). Consequently every outer root's \(q\)-class differs from every inner root's \(q\)-class whenever \(G(t)=0\bmod q\). The outer gaps are \(q\)-units and the actual \(d\) is a \(q\)-unit.
+
+For each such \(q\) choose one root \(u_q\bmod q\) of \(G\), and take \(j\equiv p u_q\bmod q\), in addition to its earlier conditions. The Chinese remainder theorem gives \(\asymp L\) candidate integer parameters per \(q\), since \(p\asymp q\) and \(187\) is fixed. The class \(p\mid j\) removes at most one at this stage (the interval length is \(<pq\)). A simple root of \(G\) lifts to a unique class modulo \(q^2\), so discarding \(q^2\mid G(t)\) removes at most one further parameter (length \(<q^2\)); rational denominator \(p\) is a \(q\)-unit. The remaining true inner top gap has exact \(q\)-valuation one, while the bottom crossed and both matched gaps are \(q\)-units. It follows that the two true resultants have \(q\)-valuations one and zero. All four inner roots therefore occupy distinct \(pq\) cells, as do all four outer roots and all eight together. The construction gives \(\gg pL/\log p\) genuine labelled candidate comparisons with \(q\nmid d\). Since the true top gap is a nonzero integer in \([-M,M]\), each parameter can carry only \(O(1)\) eligible \(q\) labels.
+
+Orient positives as \((KP_1(t),KP_2(t),KP_3(t_*),KP_4(t_*))\) and negatives as \((KP_3(t),KP_4(t),KP_1(t_*),KP_2(t_*))\). The ordinary block defect is a nonconstant genuine quadratic, so the two ordinary defects differ by the disjoint positive parameter intervals and eventual monotonicity. The squared block defect is a genuine degree-five polynomial: writing \(P=(R(t)t+A(t),S(t)t+B(t),R(t)t-A(t),S(t)t-B(t))\) as in the earlier chart, its leading term comes from \(4t\lambda(t)^2(w_1D_1+w_2D_2)/2\), whose coefficient is nonzero since \(w_1D_1+w_2D_2=T_0(r^5-r^3s^2)\ne0\). Every prohibited ordinary or square pair-sum comparison removes only boundedly many \(j\)'s. For two moving roots on each side use the block defect just computed; for unequal numbers of moving roots or unequal leading roles use the positive distinct cubic leading coefficients. For one moving role on each side with equal leading term, the ordinary difference is a genuine quadratic and the square difference a genuine degree-five polynomial, before adding the fixed terms. The wholly fixed outer comparisons are already unequal by its nonzero ordinary and squared defects.
+
+For the distinguished triple, the condition for an outside root \(z\in[1,M]\) is
+\[
+ z^3=K^3\bigl(P_1(j/p)^3+P_2(j/p)^3+P_3(t_*)^3\bigr).
+\]
+This is an absolutely irreducible plane curve of degree nine by the restriction on \(t_*\): a reducible cubic in \(z\) over \(\mathbb C(j)\) would have a rational root, making the polynomial on the right a polynomial cube. Its integer points with the actual \(j,z\) in a box of side \(O(M)\) cost \(O_\eta(M^{1/9+\eta})\) by [Bombieri–Pila, Theorem 5](https://people.maths.ox.ac.uk/pila/Ovals.pdf). With \(O(1)\) labels per bad parameter this is \(o(pL/\log p)\). Thus the whole public predicate survives these prunes. The binomial valuation \(v_{11}(s^6-r^6)=1\), \(11\nmid K\), and the chosen \(p\) give the advertised level valuations. The all-eight-distinct property already follows from distinct \(pq\) cells per candidate.
+
+## 4. Simultaneous actual membership, not a fresh input for every prime
+
+First fix the **same underlying pool** of all inner parameters in \([pL,2pL]\) with their basic conditions from §2. For any candidate comparison \((j,q)\), its eight used cells modulo \(pq\) are distinct. For any one prescribed used cell and any role \(i\), there are at most three potential competing parameters \(j'\) in the entire pool: reduction at \(p\) of the actual integer \(KP_i(j'/p)\) fixes exactly one \(j'\bmod p\) by the invertible cube map on \(\mathbb F_p\); reduction at \(q\) has degree three in \(j'\), giving at most three residues there. CRT and the fact that the parameter interval has length \(<pq\) give the claim. Thus each candidate comparison has at most \(8\cdot4\cdot3\) other pool parameters whose presence could remove any of its used cells, including the fixed outer cells.
+
+Keep each pool parameter independently with probability \(1/2\), and always keep the fixed outer. By linearity of expectation, there is a sample in which \(\gg pL/\log p\) of the candidate comparisons have their own parameter retained and every possible competitor discarded, since each candidate has probability at least \(2^{-97}\) of that event. This is one sample for **all** \(q\)'s, with no independence of different survival events assumed. Retain at most one labelled comparison per good parameter (the label multiplicity is bounded), and then greedily make the inner blocks mutually endpoint-disjoint. For any fixed actual root and any role, a degree-three polynomial has at most three parameter preimages, so this last deletion costs at most an absolute factor. Discard unneeded sampled parameters now. No surviving isolation condition is weakened.
+
+Pad by positive integers in \([1,N]\), omitting multiples of \(p,11\) and of the used \(q\)'s, and omitting the used \(pq\)-cells of each surviving comparison including its outer cells. One cell forbids at most one padding root because \(pq>N\). The cell exclusions are \(O(pL)=o(N)\); multiples of used \(q\)'s exclude \(O(N/\log N)\) by the prime count in \([p,2p]\). Multiples of 11 cost only a fixed fraction. The resulting one actual input has \(n\asymp N\). Its chart roots occupy \(O(L)\) roots per \(p\)-row or per tested \(q\)-row by the same congruence root bounds (the leading coefficient is a unit at both primes); padding contributes \(O(1+N/p)\) or \(O(1+N/q)\). Since \(L\ll N/p\), all these are light rows. Lightness at fixed 11 is automatic for the usual \(n^{1+\epsilon}/11\) cap; padding alone occupies \(O(N/11)\) per row and the chart adds \(o(N)\). Deleting every root in a multiply occupied \(pq\)-cell for the actual pair leaves **each** displayed inner block and the fixed outer block on its labelled pair, by the isolation just proved.
+
+This yields the announced \(\gg n^{a+\theta}/\log n\) paths. The witness gives no information about how such pointwise richness varies with the exact scalar level, and does not challenge the desired **averaged** open-path upper or the integer eighth-moment target.

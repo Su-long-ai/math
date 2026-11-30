@@ -1022,3 +1022,39 @@ integer count bounds by themselves. The square-mean line
 proof uses the uniform count per scalar level for pure
 cubes; its two-point lift alone needs a separate
 fixed-level line cap for general shifted cubics.
+
+
+## Follow-on: line-free pointwise obstruction versus global mean
+
+The pure-cube branch at nonzero levels now has a strict distinction:
+[actual fully public open paths](../notes/line-free-coherent-open-path-varying-q.md)
+refute the fixed-outer \(M^\eta n/p\) estimate after varying \(q\)
+even when both blocks avoid all affine lines. Their \(m\) is
+fixed, not polynomially growing, each \(q\) separately has only
+\(O(n^\theta)\) selected paths, and \(v_p(d)=9\). The
+[exact regression](../experiments/line_free_coherent_open_path_checks.py)
+verifies 81 disjoint real paths across 16 \(q\), not a violation
+of the proposed total mean. A second explicit line-free chart
+varies ordinary defect at one score and has its own exact
+regression.
+
+[The global chart estimate](../notes/global-algebraic-cubic-fibre-square-mean.md)
+does give an independent upper: a fixed degree-bounded
+\(k\)-dimensional chart with varying score costs
+\(O(n^{2k-1})\) in square mean by two actual Cartesian-grid
+Bézout counts. It removes **all** dilations and divisor labels
+of either explicit template. The pure-cube balanced coherent
+inverse survives removing up to \(n^{1/2}\) supplied global
+varying-score surfaces in its strict range, but no such
+structure theorem for the whole residual is proved.
+
+**Next:** do not try to bound the line-free open branch by
+summing the varying \(q\) for each fixed outer block. Seek an
+upper on the coupled exact-level average over both blocks,
+or try using the true \(pq\)-injective grid and rigid actual lift
+rather than arbitrary score matrices for the closed branch.
+For the deep-level cut, test whether additional actual
+p-adic height/occupancy information can reach \(v_p(d)=9\);
+the simple divisor count only removes substantially deeper
+levels at the balanced scale. The general fixed-level
+linear bound and the exact eighth-moment target remain OPEN.

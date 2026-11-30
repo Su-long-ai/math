@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: line-free open paths versus global chart means
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Square mean for varying-score global algebraic charts](notes/global-algebraic-cubic-fibre-square-mean.md): a fixed bounded-degree \(k\)-dimensional chart on which the score varies has square mean \(O(n^{2k-1})\) on the actual Cartesian input. For \(k=2\) this controls the entire homothetic family of a fixed rational nonlinear curve, not just one dilation. Up to \(n^{1/2}\) supplied global surfaces can be removed from the balanced coherent pure-cube lower in its strict parameter range. This is a uniform mean exclusion, not a claim that actual remaining points are covered by such a library.
+* [Both blocks truly line-free at a rich labelled level](notes/line-free-coherent-open-path-varying-q.md): a single actual input, exact nonzero level and fixed outer block can have \(\gg n^{a+\theta}/\log n\) mutually disjoint inner open paths after summing varying \(q\), with fixed \(p,m\), full public exclusions and unequal resultants. Both blocks avoid every rational affine line on their level. [Exact checks](experiments/line_free_coherent_open_path_checks.py) certify the identities, absence of line directions, and 81 disjoint paths across 16 \(q\). This disproves a sublinear pointwise upper **after summing \(q\)** even with lines removed, but not the fixed-\(q\) upper or the desired mean; \(m\) is fixed and \(v_p(d)=9\).
+* [Separate cubic nonlinear chart](notes/cubic-polynomial-fixed-level-varying-defect.md) has genuinely varying ordinary defect on one nonzero score and no line directions on a fixed congruence class. It does not make a large additive energy.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-line-free-pointwise-obstruction-versus-global-mean): on the complement of supplied low-dimensional global charts, seek a true integer joint mean, not a new pointwise estimate summing all open \(q\) at fixed outer block.
+
 ## Latest checkpoint: the affine-line stratum is negligible in the forced paths
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
