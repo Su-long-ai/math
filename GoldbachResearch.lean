@@ -16,3 +16,4 @@ import GoldbachResearch.CrossedNormResultantAlgebra
 import GoldbachResearch.Mod7NormalizedCubicCertificate
 import GoldbachResearch.FiveAnchorConicAlgebra
 import GoldbachResearch.AnchoredDeepRowAlgebra
+import GoldbachResearch.TripleSecantAlgebra

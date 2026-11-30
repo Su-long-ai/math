@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: classical-minor phase transport, actual Brauer conductors, and deep secants
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Real phase transfer for the depth-one hexagons](notes/large-q-hexagon-off-native-grid-transfer.md): the exact signed lower, native masks including their whole widths, and a joint bank-amplitude cutoff transport to every real translate of most truly independent large-prime grids. On the continuous torus, genuinely disjoint reduced rational arcs through denominator \(n^{3-\rho}\) absorb only a negligible **signed** part, by testing the exact indicator's Ramanujan coefficients. There is a separate absolute arc bound at smaller denominators even with independently translated grids. A true sparse input at one auxiliary prime makes large off-native samples, not an exact cubic zero-score surplus or a many-prime counterexample.
+* [True fourth-energy benchmark](notes/large-q-row-bank-fourth-benchmark.md): the required weighted bank mean and its finite alias scale are explicit. Local affine height gives \(\mathcal E_4\ll M^\eta T P^{-2}(PQ)^{-\epsilon_0}\), still near a factor \(n\) short of the required cross-cell bound. A real dilation example reaches the critical fourth exponent on the actual classical-minor complement, but is not an obstruction after the full affine-record height minimization.
+* [Actual signed triple Brauer reciprocity in pure cubes](notes/signed-triple-brauer-reciprocity-and-fresh-conductor.md): a complete tame formula with the nonunit charts, a finite wild matrix at \(3\), and genuine signed integer examples give the **one composite** rational relation at a fixed triple subtotal. At the true \(p,d\) square and true fully locked square, the cubeclass conductor of each chosen actual corner has large support outside any known source mask and the native primes, on the stated scales. Those native axes are mostly blind; no independent nonzero local character at every fresh prime or forced short cubeclass list follows.
+* [Deep third secant lattice](notes/secant-third-point-deep-lattice.md): given actual source triple and regular \(q\), if the third intersection is also in the true \(q^2\)-lattice and its rational denominator is supplied, the actual primitive direction falls into at most two rational planes (lattice index \(q^6\)). A fixed source eliminant plus a binary norm or the direct rational flex congruence gives only divisor-many true targets per \(q\) and that denominator. The already genuine depth-two fixtures have unit third secant parameter instead; the new stronger condition is not forced, and no all-\(q\) summation is inferred.
+* Two exact arithmetic regressions and the new [Lean secant algebra](GoldbachResearch/TripleSecantAlgebra.lean) (2780 build jobs) passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-classical-minor-phase-transport-brauer-conductors-and-deep-secants).
+
 ## Latest checkpoint: finite two-place incidence and height-free true rational curves
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
