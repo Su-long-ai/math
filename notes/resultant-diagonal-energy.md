@@ -1,5 +1,7 @@
 # Resultant-diagonal contribution to the eighth collision energy
 
+> **Historical intermediate bound.** The stronger [fixed-resultant shape argument](fixed-resultant-shapes.md) closes the entire nonzero equal-resultant diagonal at \(O_\eta(M^\eta|A|^4)\), including \(|A|<M^{1/2}\), for any fixed integral cubic. The lower-density gap mentioned below is no longer open. This has no implication for the separate #5737 modular square-sieve diagonal.
+
 This note turns the Bombieri--Pila fixed-\((\ell,R)\) bound into a direct partial estimate for the eight-variable collision energy.
 
 ## Setup

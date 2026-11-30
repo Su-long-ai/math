@@ -2,6 +2,15 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: true native value transport and arbitrary locked height menus
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Arbitrary full-anchor height menus](notes/fully-locked-arbitrary-horizontal-menus.md): in the true fully labelled bin let \(W\) be total paired weight and \(D\ll M^\eta n^4\) its exact equal-height diagonal. Cauchy gives \(\sqrt{JWD}\) for any \(J\)-element target height list dependent on the first whole true block, even without the earlier polynomial-predictor restrictions. The reverse class-fibre theorem now gives a relative cut on its conditional sector with no forward root. This is not a bound at the different \(q\)-only lock or a proof that a short list exists unconditionally.
+* [Native value transport at the \(q\)-only lock](notes/locked-q-native-cross-value-transport.md) averages the genuine source row correlation over two auxiliary primes before applying Cauchy. It works without horizontal entropy and gives fresh odd moduli where a cross A/B value agrees with a real typed gap/reflection product up to a bounded shift. [Native affine endpoint transport](notes/locked-q-native-affine-endpoint-transport.md) similarly attaches true local virtual endpoints or alternate roots to translated real top roots, using a source translation from its own actual top gap divided by \(q\) and optionally a coarser quotient. Neither congruence gives an exact virtual integer root or a known selector for the modulus.
+* [Translated product class fibres](notes/translated-actual-channel-product-class-fibres.md) put the A/B factors of any bounded number of different integer shifts in one quadratic field, where each nonempty product has uniformly thin fixed squareclass fibres. A genuine good pole separates all six roots and all integer translates. Truncated actual parity supports allow a growing sublogarithmic number of shifts at the locked scale. [Private ordinary pole primes](notes/actual-resultant-squares-at-private-poles.md) give separate fresh unit squares of the *actual* resultants, with no cross-virtual integral channel there and no claim of odd pole valuations.
+* [Superlogarithmic class rank](notes/truncated-squareclass-span-and-superlog-rank.md) uses an injective valuation pivot projection to count low-height classes in a prior span. It gives shared raw anchors and large real local kernels for each fixed receiver collection, but not a uniform basis for all power-many true colours. An [exact common-depth-two six-root fixture](notes/actual-depth-two-hexagon-fixed-five.md) shows that depth two is possible for a large regular \(q\), with the **fixed** own prime \(p=5\); it is not a growing-\(p\) or weighted obstruction. Four exact arithmetic regressions passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-native-transport-and-arbitrary-locked-height-menus).
+
 ## Latest checkpoint: reverse endpoint class rank and actual prime-power strata
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
