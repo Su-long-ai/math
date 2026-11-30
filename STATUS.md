@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: crossed norm and resultant compatibility
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Crossed norm and adaptive resultant curves](notes/cross-norm-adaptive-resultant-curves.md): in a different pairing of the four genuine chords, one coordinate of the algebraic norm is an actual factor of \(R\). At each supplied exact norm, a chosen bounded-degree curve in the *two true resultants* has first-scale \(M^\eta n\) cost, including the zero elimination resultant and zero binary norm branches. A verified positive family with distinct roots satisfying the public predicate attains linear size in one such fixed norm/curve, so uniform subpower for that marked fibre is false. This does not estimate the unrestricted off-diagonal.
+* [Crossed residue banks](notes/crossed-norm-and-resultant-prime-bank.md): an actual positive resultant grid in the original pairing is compatible with the signed norm selection in the crossed pairing. A finite-field row/column bound gives independent prime labels \(p\mid N,\ q\mid(R-R')\) on the same nondegenerate true tuples, with only logarithmic aggregate loss when \(\kappa+6b<\delta\). Both tags are nonzero; no exact short curve list follows from the congruence.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-crossed-norm-and-true-resultants): either bound the joint achieved norm/resultant tag distribution, or supply an independent structural restriction. Do not treat residue alignment as exact resultant equality; the latter diagonal is already closed.
+
 ## Latest checkpoint: singleton norm shears, small-prime masks, and coupled discriminants
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

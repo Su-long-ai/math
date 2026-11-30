@@ -585,3 +585,28 @@ scores can already cover every ordinary residue over one inert prime.
 No general link from a thick carrier to such an ordinary restriction
 is yet proved. Continue searching for new inputs rather than treating
 one blocked route as a completed proof.
+
+## Follow-on: crossed norm and true resultants
+
+The [crossed-norm curve theorem](../notes/cross-norm-adaptive-resultant-curves.md)
+is a direct new interface with the original \(R\ne R'\) residual.
+Its actual Gaussian real coordinate is \(U=D-H(C_1+C_s)\);
+the other coordinate \(W=LH\) really divides the first resultant.
+At fixed \(N=U^2+W^2\), a supplied bounded-degree \(R,R'\) curve
+costs \(M^\eta n\). Both the zero elimination resultant and the
+zero binary norm were treated; on an identified norm line or
+parabola the apparent free center occurs for only boundedly
+many first anchors. There is a genuine distinct-root public
+family attaining this linear count on one such parabolic fibre.
+
+The [crossed banks](../notes/crossed-norm-and-resultant-prime-bank.md)
+preserve the original positive \(q\mid R-R'\) phase even though
+the signed dominant norm phase uses the alternate exact subtotal.
+The residue compatibility operates on the true four endpoints:
+its norm is \(O(q^2)\) when the exact crossed subtotal is a unit
+modulo \(q\), and a typical-\(q\) variance gain covers its larger
+nonunit rows. Thus the joint lower survives for \(\kappa+6b<\delta\).
+The quotient \((R-R')/q\) is not yet in a short list. Continue by
+reconciling the actual \(N\) and resultant quotient profiles at
+these measures, or seek a new independent route; no assertion
+that the unrestricted off-diagonal is now bounded.
