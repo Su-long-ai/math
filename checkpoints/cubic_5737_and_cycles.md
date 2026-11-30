@@ -748,3 +748,38 @@ true \(n^4\). Seek a weighted prime mean retaining the true
 score graph, or a relation involving the almost-independent
 primitive denominators rather than another congruence
 with freely supplied labels. Main proof not finished.
+
+## Follow-on: full outer gcd and pole ramification
+
+The affine-family record inputs supply a nearly maximal
+actual center denominator: after large true score gcd and
+mixed length-center gcd removal, \(B_*=\lvert u_0v_0\rvert/g_0\)
+with \(g_0\le M^{6\rho}\) and \(B_*\ge M^{2-8\rho}\).
+The full moving depressed denominator is
+\((|D|/d_0)B_*\). This connects primitive true gap
+products to rational heights without freezing the cubic's
+coefficients. [Primitive reduction](../notes/true-center-quotient-primitive-denominator.md).
+
+A single actual length also has only small gcd
+with any predesignated bounded-height nonzero integer
+label from the complete **other** four-root block.
+Use Cauchy on the actual one-chord phase times the
+unrestricted one-chord phase against the actual labelled
+two-chord phase; this gives the correct weighted powers
+without imagining independence at a fixed common subtotal.
+As a result [outer-adaptive pole cuts](../notes/outer-adaptive-pole-obstruction.md)
+force bounded numerical power-free parts of both true
+ordinary lengths on fields/curves with the required pole
+degree. The gap-graph shared-neighbor bound gives fifth
+scale on those branches.
+
+**Continue from these actual constraints.** A viable
+closing step would derive a pole/order condition from a
+substantial set of true collisions with an auxiliary
+rational parameter, or establish a weighted selector
+for the generic long primitive off-diagonal. Exact
+score equality only gives \(4d=r(4J-3\Gamma)\);
+it does not directly produce those auxiliary curves.
+The independent \(p^2\) weighted trace remains a separate
+concrete bottleneck, with a verified primitive pointwise
+witness against local exclusion. Main proof OPEN.

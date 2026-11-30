@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: primitive center denominators and outer-adaptive pole cuts
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Primitive denominator reduction](notes/true-center-quotient-primitive-denominator.md): the extremal true center quotient has an effective original-gap denominator \(B_*\ge M^{2-8\rho}\), with only \(M^{6\rho}\) cancellation from the actual two-gap product. Its denominator cannot live in a supplied short list, even after the exact score or complete other block has been read. Common-denominator rational progressions of polynomial height are one such excluded model, regardless of length.
+* [Whole-outer-block transfer](notes/outer-adaptive-pole-obstruction.md) gives small mixed gcd with an arbitrary preselected nonzero polynomial-height integer label of the **complete other block**, not just one chord. This removes marked rational images with coprime pole degrees even when both functions depend arbitrarily on the full outer block. The same argument covers suitably ramified Newton supports. It does not establish that a generic collision satisfies any such curve. [Finite exact regression](experiments/outer_adaptive_pole_checks.py).
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-full-outer-gcd-and-pole-ramification): seek a genuine forced pole/curve relation or a different multiplicity bound on the diffuse true score fibres. Do not replace the unrestricted comparison by an assumed outer curve.
+
 ## Latest checkpoint: true center quotient and primitive square-prime obstruction
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
