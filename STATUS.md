@@ -6,6 +6,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: adaptive resultant differences and long hidden-row selectors
+
+**The unrestricted cubic \(M^\eta n^5\) target is OPEN.** These are strict upper bounds for several more genuine arithmetic strata, not a claim that all surviving resultants follow a short list.
+
+* [Five-anchor resultant differences](notes/crt-five-anchor-resultant-differences.md): after hiding three actual roots, choose a cross-gap *within* the block with two hidden roots. It divides both an irreducible cubic and a quadratic in the third hidden root; a nonzero resultant restricts it to divisor-many values. The cubic defect and the prescribed resultant difference cancel a second quadratic exactly, leaving degree-six completion. This works for any fixed integral cubic and a small adaptive list allowed to depend on all three primes. Reducible anchor polynomials are handled separately with a genuine p-label saving.
+* [Hidden-row curve selectors](notes/crt-hidden-row-resultant-curve-selector.md), [fixed-cubic extension](notes/general-cubic-hidden-row-selector-trim.md): all affine and quadratic selectors can be cut, including vertical lines, in compatible dominant-prime ranges. Derivative-divisor colors replace pure-cube gcd colors for any fixed cubic without sacrificing a near-maximal moment; local interval caps permit removal of all short gaps. Local Hensel projection contains open sets, so the needed selector does not follow from local CRT.
+* [Dominant-prime compressed cuts](notes/dominant-prime-compressed-partner-cuts.md): an averaged displacement bound \(K^4+n\) per fixed actual first block, a prime-unit rank-one stride gain, and exclusion of low normalized span at any GAP rank. Balanced thick rank-two BSG chunks truly create many \(K_{2,2}\) double shifts; the current witness-upper still exceeds its lower by \(P\).
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-long-gap-selectors-and-compressed-partner-averages): seek an actual averaged relation for the long, nonvertical, thick-rank or large-resultant branch. The listed partial conditions are not assumed in the main theorem.
+
 ## Latest checkpoint: exact cubic task audit and verified local algebra
 
 **The unrestricted cubic \(M^\eta n^5\) target is OPEN.** The exact task is neither a different weaker moment nor a claim that the broader result is already proved.
