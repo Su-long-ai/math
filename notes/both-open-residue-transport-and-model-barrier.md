@@ -277,3 +277,36 @@ archimedean identity \(B(x)=x^3\). The construction does
 not respect that identity, and only uses one common pair
 \((q,s)\): it is not a counterexample to the genuine
 two-axis or four-exclusive-label residual.
+
+## 3. The same abstract assumptions cannot give a uniform single-colour square bound
+
+The earlier explicit matched-edge construction forces a common displacement. A separate, simpler use of the random reservoir gives a stronger obstruction to a **per-colour \(L^2\) proof**. It is still not an obstruction for the genuine cubic or for a proof that crucially averages over simultaneous actual cubic labels.
+
+Keep \(M=N^2,\ p\asymp N^a,\ q,s\asymp N^{(1+\epsilon)/2}\) distinct inert primes, and write \(D=qs\). Set \(L\asymp ND\) and round \(L\) to a multiple of \(pD\). Take \(a,\epsilon>0\) sufficiently small that \(a+(1+\epsilon)/2<1\) and \(3a+3\epsilon<1\). Use no special edges from §2: use just independent squared-cell activation with probability \(cN/D\) and one score chosen uniformly inside the selected signed class in \([1,L]\). Omit zero residues, and assign positive actual integer roots \(x\in[1,M]\) from the unique cube-root class of their scores modulo \(pD\) as in (1). Let \(K_{p,q,s}(d)\) count ordered distinct true four-contact blocks for these **assigned** scores, with own matchings at \(p\) and both crossed axes open. The same light caps, squared/score injection and uniform \(O_\epsilon(1)\) nonzero binary score bound hold, by the proof above.
+
+There are \(\gg D^3\) possible ordered signed-cell patterns for a block. Choose \(u,u_1,u_2\) pairwise distinct up to sign and nonzero modulo \(q\), and \(v,v_1,v_2\) likewise modulo \(s\). In top/bottom notation use the four cells
+\[
+          x=(u,v_1),\quad x'=(u,v_2),\quad
+          y'=(u_1,v),\quad y=(u_2,v).
+\]
+All four squared-cell orbits are different. Each has probability \(\gg N/D\) to be activated with that chosen signed cell. Conditional on this event, the score has uniform nonzero \(p\)-residue, since the interval length is a multiple of \(pD\) (or use bounded comparability if endpoints are trimmed). The two required equalities of the \(p\)-residues occur with probability \(\gg p^{-2}\), independently of the prescribed \(q,s\) pattern. Cubing is bijective in the three fields, so the score matches yield the stated true length contacts of the actual root representatives. The exact assigned score \(d\) is a unit at each of \(q,s\) because \(u_1\ne u_2\), \(v_1\ne v_2\), so is nonzero.
+
+It follows that
+\[
+             \mathbb E\sum_d K_{p,q,s}(d)
+                       \gg N^4/(p^2D).
+\]
+The good cell caps and \(\asymp N\) size fail with exponentially small probability, since their expected loads grow by powers. The uniform \(O_\epsilon(1)\) binary fibre bound fails with arbitrarily power-small probability by choosing a larger fixed matching threshold in the union bound of §2. The raw total is at most \(D^4\) on any outcome (even if every orbit is used), so these failures cost negligibly in this expectation. Thus a single good actual root set \(A\), \(n\asymp N\), realizes the stated raw lower.
+
+All possible \(d\)'s satisfy \(p\mid d\) and \(|d|\le2L\), so Cauchy gives on that good set
+\[
+ \sum_{d\ne0}K_{p,q,s}(d)^2
+       \gg \frac{(N^4/(p^2D))^2}{L/p}
+       \asymp \frac{N^7}{p^3D^3}
+       \asymp N^{4-3a-3\epsilon}.
+\]
+In particular this exceeds \(N^{3+\tau}\) for some fixed \(\tau>0\), with exactly the same elementary lightness and score-cell assumptions of the genuine single-colour inverse. The total arising from two blocks sharing an actual root is at most \(O_\epsilon(\sum_d K_{p,q,s}(d))\) by exact complementary score transport: a specified root fixes its crossed mate and leaves only \(O_\epsilon(1)\) fixed-score binary completions. This overlap is negligible compared to the last lower, because Cauchy gives a square/mass ratio at least \(N^4/(p^2D)/(L/p)\asymp N^{1-a-2\epsilon}\). Thus the large square profile represents distinct real endpoints in the artificial system.
+
+The loss is real even with light caps, bounded binary fibres, and cubic residues **of the actual roots**, all at one label. The lifted scores here are confined to an artificial interval of length \(L\ll M^3\); there is no assertion that they are cubes, that all real record cuts transfer, or that simultaneous varying-prime cubic estimates are false. A uniform single-colour proof at the average target scale cannot use only these CRT and binary multiplicity properties.
+
+Conversely a fake assignment cannot extend unchanged to full-order prime bands if it is required to agree locally on almost all actual roots for every label. Suppose \(B(x)\) and the fixed polynomial score \(f(x)\) both have polynomial height, and there are \(J\to\infty\) distinct primes \(\ell\ge M^\nu\) such that \(B(x)\equiv f(x)\bmod\ell\) for at least \((1-\zeta)n\) actual roots for each \(\ell\). A wrong score can agree at only \(O_\nu(1)\) of these primes by divisibility of its nonzero error. Counting disagreement pairs shows there are at most \(\zeta n/(1-O_\nu(1)/J)\) wrong scores. This elementary consistency observation explains why a true **simultaneous** prime average is a different question from a uniform single-colour theorem.
