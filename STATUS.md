@@ -7,6 +7,18 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+
+## Latest checkpoint: target-scale triple comparisons and the fixed-anchor obstruction
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** These are genuine target-scale marked bounds and a pointwise obstruction, not an assertion that a high-energy input lies in one marked class.
+
+* [Corrected signed-triple labels](notes/depressed-triple-affine-cube-class-comparisons.md): \(E=3D-kS=S^3-t\) absorbs the fixed depressed linear term. A supplied class of an adaptive affine comparison, including \(E_Y-E_X\) between genuinely different original classes, costs \(M^\eta n^5\) for any fixed cubic. Nonresonant norm fibres are divisor-bounded; one-anchor choice makes the resonant locus itself cost no more than target scale.
+* [Rational and algebraic comparisons](notes/rational-triple-powerclass-cuts.md): a simple affine factor of an arbitrary marked rational function can be isolated by resultants modulo cubes. With two finite branch points of order prime to three, an Evertse–Silverman argument works directly over their field, at a multiplier equal to its \(3\)-torsion size, in particular subpower in a fixed field. This includes non-split quadratic tags and also makes the missing class-group input for the original uncorrected class explicit.
+* [Actual weighted six-to-eight reduction](notes/weighted-original-triple-class-mean.md): the same-original-class eighth moment reduces, by Cauchy and Young, to a true unshifted weighted sixth moment. At critical density this closes the whole \(\operatorname{rad}(d)\le M^{1/2}\) range, the near-\(M\) effective residue pitches, large square-prime classes, and true pair sums admitting a supported divisor \(q\ge M/\sqrt n\). The whole same-class stratum has bound \(M^\eta n^{31/6}\) at critical density, and reaches \(M^\eta n^5\) once \(n\ge M^{5/9}\), independently of how the classes split. No unweighted mean over discriminants is asserted to control arbitrary \(A\).
+* [Exact fixed-five obstruction](notes/triple-cube-class-extraction-obstructions.md): one set of five actual anchors admits \(n^{2/3-o(1)}\) distinct affine comparison classes at critical density, with noncube residual signed score and the exact public exclusions. The stronger example even removes all choices for which any signed sum of three distinct roots is a cube. This prevents a uniform subpower list covering every true completion. The level-surface geometry also rules out extracting a nonresonant rational cube identity from the scalar constraint alone. Neither obstruction contradicts the global \(n^5\) bound.
+* [Artificial high-rank model update](notes/growing-rank-artificial-cubic-spectral-obstruction.md#4-a-variant-without-thin-branching-at-any-small-prime): randomized generators preserve the true high-spectrum/energy properties and evade the thin-tree test at small primes. As throughout that note these are **not** real cubic scores. [Finite exact checks](experiments/triple_cubeclass_checks.py) cover the signed algebra and the two fixed-five witness families.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-true-weighted-triple-means-and-affine-cube-classes): bound the intermediate actual-weighted class range and continue a separate generic off-class argument. Do not reinstate pointwise short lists, naive pairing codegrees, or independence of two phases from one rational approximation.
+
 ## Latest checkpoint: genuine rank-three slices and a growing-rank obstruction
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** This checkpoint shows why an inverse using only generic harmonic/additive information is insufficient and isolates new cubic-specific exits.
