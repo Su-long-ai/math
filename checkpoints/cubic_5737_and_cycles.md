@@ -213,3 +213,12 @@ The weighted PSD trace removes both short returns and two-square articulations w
 * Projected carry width and joint exact moments have proved useful for local exclusions, but the recorded graph examples show that small quotient flags and global high spectral value alone do not imply a low-height additive-separable lift.
 
 Main proof and exact private residual remain open. The new finite matrix and CRT box checks are reproducibility aids, not claims about the asymptotic estimate.
+
+
+## Follow-on: noncommuting matchings and actual resultant off-diagonals
+
+The partial-transpose route chooses \(p\asymp n^a\) and two independently ranged small primes \(q\asymp n^b,r\asymp n^c\) on the **same eight actual roots**. The partner permutations at \(q,r\) are inverses, so their union splits into two actual four-point blocks. At equality of exact scalar cubic sums these blocks share one nonzero exact \(t\), carry \((qr)^2\) in each nonzero resultant, and have the same sidewise residues modulo \(p\). By summing \(p\) before cutting equal or shortlisted resultants, one keeps many actual \(R\ne R'\) pairs even at \(a>5/6\). Small reduced cofactors are also negligible. This is a necessary-structure inverse, not a replacement for a target-scale estimate. The private original theorem is still unresolved.
+
+* Reuse the \(q^2r^2\) gradient identity with actual plus roots, the exact shape-factorization at \((t,R)\), and the adaptive \((H,Q)\bmod p^2\) hidden-row test. The missing ingredient is to cover or bound the fully spread labelled off-diagonal. Do not assume independence across \(p,q,r\) among already chosen local witnesses, or claim a higher-congruence identity from the dominant \(p\) shell alone (it has local Hensel freedom).
+* For the generic simple octagon count the smaller prime gap is still the target. Try a true same-input normalized chord spectrum or actual length-coordinate average whose saving depends on the large \(p\) scale, rather than obtaining another positivity inverse. The two- and three-prime taxicab examples rule out deterministic emptiness, even with prime-square injection and genuine nonzero resultant differences.
+* Several independent directions remain runnable mathematically: a true bound for averaged path-score energy, additive/square-defect distribution at the same exact \(t\), or a global comparison of the many three-prime high-score families. None follows merely from local norm equality. Exact finite tests are reproducible in the new experiments.

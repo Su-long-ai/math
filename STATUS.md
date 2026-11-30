@@ -6,6 +6,16 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: two noncommuting matchings force genuine resultant off-diagonals
+
+**The unrestricted cubic \(M^\eta n^5\) target is OPEN.** The new geometry finally forces the generic resultant off-diagonal, rather than presuming it can be ignored.
+
+* [Partial-transpose CRT trace](notes/crt-partial-transpose-octagons.md): three independent primes give an identity and two opposite cyclic matchings on the same eight distinct actual roots. The dominant prime sees four distinct rows, and the two smaller primes can be chosen with arbitrarily small fixed positive exponents. This uses real multivalued cells and removes repeated roots without the global \(n^5\) estimate.
+* [Resultant off-diagonal and hidden row](notes/crt-resultant-offdiagonal-and-hidden-row.md): split into two true four-point blocks of one nonzero exact cubic level. Each actual resultant is a unit at \(p\) and divisible by \((qr)^2\); the two resultants are congruent modulo \(p\). Summing over \(p\) before the fixed-resultant divisor bound forces \(R\ne R'\) and large reduced cofactors. A five-anchor Vandermonde secant formula hides one \(p\)-row and excludes adaptive short lists of the two lower lifted defects; this does not force the labels to lie in such a list. The additional gradient congruence at \((qr)^2\) and the dominant-prime Hensel flexibility clarify what is not forced locally.
+* [Other three-prime cuts](notes/three-prime-directional-cubic-cuts.md): positive cube and direction averages force two different simultaneous three-match structures, with the actual lower powers retained modulo the prime product. [Prime-power root injection](notes/prime-power-injective-root-lifts.md) applies to the same fixed input over a full prime range.
+* [Integer witnesses](notes/asymmetric-crt-taxicab-octagon-witness.md): macroscopic nonzero-defect octagons can survive all matching-prime valuation-one and prime-square injection constraints, on one capped set for all relevant pairs. The three-prime experiment likewise checks two distinct nonzero resultants and independently reconstructs four hidden rows. Neither witness saturates the near-maximal lower bound.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-noncommuting-matchings-and-actual-resultant-off-diagonals): preserve the two exact block resultants on the same level and seek a non-tautological, input-averaged relation between their lifted defects. Bounding only the local residue shell or discarding the true off-diagonal is insufficient.
+
 ## Latest checkpoint: proper CRT octagons and adaptive ordinary-defect cuts
 
 **The unrestricted cubic \(M^\eta n^5\) target is OPEN.** The previous simple-graph ambiguity between two meeting squares and an octagon is removed by a second weighted trace. This is stronger geometric information under a near-maximal moment hypothesis, not yet a scalar upper bound.
