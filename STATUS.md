@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: integral ramification excluded and genuine off-class cuts
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Integral ramification exclusion](notes/even-degree-nine-linear-reciprocal-integral-ramification-exclusion.md): a true mixed affine reciprocal chart **cannot be integral at any \(p>3\) supporting its actual score cubeclass**. The proof treats every normalized valuation direction: the [minimum-shear direction](notes/even-degree-nine-linear-reciprocal-ramified-min-exclusion.md) uses exact weighted jets and two small quadratic residue forms, and all other minima use the exact vanishing of transverse linear terms along the nuisance locus, not a generic specialization. Classes supported only at \(2,3\) cost absolute \(M^\eta n^3\); generic denominator support is not yet bounded. Separately, [weighted scale analysis](notes/even-degree-nine-linear-reciprocal-ramified-fractional-scales.md) excludes every fractional negative scale, and [integer leading geometry](notes/even-degree-nine-linear-reciprocal-ramified-leading-discriminant.md) forces a repeated leading cubic at the remaining true ramified primes.
+* [True shared-state gluing](notes/two-short-opposite-chords-from-shared-own-state-gluing.md) yields actual **eight-distinct** scalar equalities with two simultaneously short opposite-root gaps, using two independently real nearby square-prime witnesses and subtracting their common own pair. Native and own labels and the erased roots are recovered, so the lower loses no hidden multiplicity. Its roughly fourth-power exponent still misses the full fifth scale; no obstruction for an arbitrary glued family is proved.
+* [Mixed affine core classes and true common conductors](notes/true-folded-mixed-classes-and-common-conductors.md) cut genuine *different* corrected-center classes when the real conductor or a mixed core agrees. [Projective multiclass cuts](notes/true-folded-projective-multiclass-cuts.md) give \(M^\eta[1+(M/(PQ))^{2/m^{t+1}}]\) fixed-\(D\) fibres of supplied bounded products of \(t\) true line powers, with their exact nonproportionality and nonvanishing conditions. These are coefficient-uniform rectangular determinant cuts after imposing the actual native lattice. They do not create a small class-menu in the unmarked fourth mean.
+* [Adaptive true chord predictors](notes/true-chord-polynomial-residuals-and-product-slope.md) remove short residual bands after two independently exposed native chords, nonlinear square-level stripes, and a genuine paired product-slope graph. These retain exact companion scores and actual prime pitch, not a pointwise signed approximation. In the general fourth mean no one such predictor is forced.
+* Focused exact checks passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-integral-ramification-exclusion-and-genuine-off-class-cuts).
+
 ## Latest checkpoint: saturated square witnesses, true folded codes, and affine degeneracies
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

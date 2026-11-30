@@ -3026,3 +3026,81 @@ certificate. A numerical or special-characteristic solve
 does not alone prove absence of positive-dimensional
 rational families; keep the actual arithmetic
 \(K=1/(4d^3)\) and nondegenerate coprime contact cubics.
+
+
+## Follow-on: integral ramification exclusion and genuine off-class cuts
+
+**State:** Unrestricted scalar eighth and generic nonzero-score fibre
+remain OPEN. The new arithmetic exclusion covers every integral
+ramified prime in the true mixed affine reciprocal sector.
+
+**Mixed affine, actual p-adic exclusion.** At any p>3 supporting the
+true score cubeclass, normalized h,k become positive if the chart is
+integral, and the unique specialization is
+a=b=k=h=0,l=q=1,K=2. If t=l−1 has minimum valuation m,
+early jets force a at depth m and b,k,h at least 2m. Use the
+unit top Jacobian in (a,q−1,K−2), write b=t²B,k=t²C,h=t²H0,
+and the lower coefficients force H0=tD0. Then the first
+nonzero jets of f2,f1 pin C,D0, while f0 and the real field
+relation give two explicit quadratic residue equations in B.
+Their resultant leaves only p=19,73,2251; at every surviving
+pair B,C are units and v_p(k(a/b)^2)=0, a contradiction.
+For all other minimum directions solve the same top system
+exactly along the nuisance b=l−1=a=0, q−1=k, K−2=−h−3k+3k².
+The two transverse linear terms of every lower residual vanish
+identically as rational functions of h,k. Hence the residuals
+really lie in (b,l−1)²; the local argument is not weakened by
+a pure h,k error at lower valuation. The retained low normal
+terms 9b²/4,3(l−1)²(h−3k),9(l−1)²h give exact delayed
+valuations and exclude all integral ramified primes >3.
+The score classes supported at 2,3 are therefore paid absolutely.
+For the remaining arbitrary-height denominator primes, the
+weighted rescale excludes fractional minima, and every negative
+integer scale has a repeated leading cubic. At primes where 2
+is a noncube even its leading double+simple profile is excluded.
+This is not yet a denominator support bound for all actual charts.
+Next test negative integer leading repeated-root geometry and
+try an exact rational projection certificate for the generic
+ratio system; do not turn finite-field experiments into a proof.
+
+**Actual glue back to eight roots.** Two real source hexagons
+sharing an actual directed nonzero own pair at distinct nearby
+square primes can be subtracted on their true equality, leaving
+eight actual roots. Coarse true normalized mate length bins
+give two simultaneously short opposite gaps. Drop same native
+label and reused nonanchor vertices using the true native degree
+and one-other-root caps before Cauchy. Recover both prime marks
+from remaining real native edges and both erased roots from the
+square moduli (the nonzero exact half-score also recovers them
+up to divisor count). The lower is \(M^{-\eta}H^2/(n^2J)\).
+Its power is about \(n^{4+2\varepsilon-2\lambda-\jmath}\), not
+a full fifth-scale contradiction. A nonzero normalized mate
+determinant further excludes nearly parallel representations
+within the stated budget. Seek an upper respecting the erased
+shared score and both independent true native labels, not a
+bound for arbitrary short eight-root collisions.
+
+**Real off-class fourth geometry.** At each exact D, each of two
+nonproportional real affine functions of the uncorrected center
+label has at most a fixed-polynomial-height common conductor.
+The supplied rational powerclass of a mixed product with active
+exponents pins each core up to divisor-size choices, then the
+two terms have a genuine nonzero binomial equation, giving
+\(M^\eta\) true folded completions. A separate native-lattice
+cut handles large common conductors even for different individual
+corrected classes; dispersal over private core support is real
+but not a contradiction. With t supplied true projective affine
+factors, Kummer independence from disjoint simple zeros and a
+monic projective auxiliary coordinate yield the coefficient-
+uniform Heath--Brown rectangular curve bound, with the genuine
+native lattice shrinking the two relevant coordinate boxes.
+This lowers an individual admissible class fibre to
+\(M^\eta[1+(M/(PQ))^{2/m^{t+1}}]\). No general low menu is
+produced. Arbitrary two pinned chord witnesses can choose a
+quadratic or certain actual anchored cubic residual model for
+a third; the known p,q pitch and h-divisor, with a true
+definite-norm resonance, pay a genuine supplied narrow interval.
+Nonlinear square-level stripes and paired product-slope graph
+cuts keep the other exact companion scores. The actual differing-
+class and non-small-marker signed fourth aggregate remains
+the main analytic task.
