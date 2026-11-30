@@ -1701,3 +1701,60 @@ joint-minor cutoff when summing over independent auxiliary
 grids. An actual averaged restriction theorem for these aliases,
 not term-by-term minor decay, is the needed new input. None of
 the conditions is inferred just from a finite exact experiment.
+
+
+## Follow-on: one-place elliptic images, twist heights, and stationary carries
+
+**State:** Unrestricted cubic eighth and deep sixth remain OPEN.
+The pure common normalized one-place geometric genus-one eighth
+sector is now proved, even for singular images and varying \(j\).
+This condition is not known to hold on the generic actual
+resultant off-diagonal.
+
+At each true smooth score the relative logarithmic contraction
+on genus-one curves with one boundary place takes values in a
+one-dimensional space even with moving moduli. Its kernel is
+tangent to the image-ideal coordinates. Thus a real first triple
+selects a uniform finite list outside a dimension-two exceptional
+locus. Two rational pure image curves of the same normalized
+shape at a noncube ratio would be invariant under cube-root
+scalar multiplication, impossible: order three on a genus-one
+normalization with a fixed origin gives two forbidden affine
+fixed points besides its unique pole. The remaining rational
+comparison lies in the existing exact triple-score cubeclass
+cut; nonrational targets and exceptional roots are paid separately.
+
+For a same-score **sixth** comparison, smooth pure genus-one
+images collapse at noncube scores to true flex-plane degree
+three curves by the tritangent Galois orbits, nefness and
+Hodge index. The singular-image case need not be smooth, so this
+does not close it for arbitrary \(j\). Uniform fixed-\(j\)
+packing assumes the relevant division/Kummer field fixed and
+uses twist height repulsion. It covers ordinary and 1728,
+and at 0 assumes a supported coefficient squareclass. It
+also treats the corresponding pure conic cut on the actual
+secant chart. Direct pure hyperbolic selectors and singular
+quartic quadratic graphs are separately proved. The singular
+genuine cubic graph and arbitrary moving smooth \(j\) remain.
+
+The genuine depth-two stationary branch now yields distinct
+exact \(W\)'s in one fixed labelled two-column colour with a
+new true \(pq^2\) contact in one column, while the other column's
+first \(q\) digit carries a quadratic correction. Its finite
+12-distinct holdout proves that neither a full second-column
+square match nor a second independent modulus is automatic.
+The summed short-lattice-direction deletion and fixed-full-cell
+line count do hold with their explicit budgets.
+
+**Concrete successors.** Apply true two-level differences with
+the coarse carry retained; look for an independent averaged
+integer/combinatorial gain or a numerically small conic menu,
+not an unsupported congruence promotion. For one-place geometry,
+use the invariant rational divisor classes at noncube scores
+to analyze singular degree-six images: the first new affine
+equation is \((x+y)^2+\ell(x,y,z)+c=0\), at a genuine rational
+Fermat flex. Track the genus defect, actual pole orders, and
+any special height/control of its rational singularity jet.
+At depth one the previously isolated jointly minor four-distinct
+signed mean is still an independent way forward. No notes or
+tests here certify the unrestricted main theorem.

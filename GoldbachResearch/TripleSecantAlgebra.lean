@@ -54,4 +54,28 @@ theorem pure_last_pole_obstruction {R : Type*} [CommRing R] (z r : R)
   rw [h]
   ring
 
+/-- Discriminant identity for the true fixed-degree quartic chart. -/
+theorem quadratic_chart_discriminant {R : Type*} [CommRing R]
+    (a b c z : R) (h : a*z^2 + b*z+c=0) :
+    (2*a*z+b)^2 = b^2-4*a*c := by
+  calc
+    _ = b^2-4*a*c+4*a*(a*z^2+b*z+c) := by ring
+    _ = _ := by rw [h]; ring
+
+/-- The exact scalar on the actual rational flex plane. -/
+theorem flex_pair_sum {R : Type*} [CommRing R] (k s x : R) :
+    cubic k x + cubic k (s-x) = 3*s*x^2-3*s^2*x+s^3+k*s := by
+  unfold cubic
+  ring
+
+/-- A pure quadratic graph discriminant after the two native variables
+have been changed, with all coefficients independent. -/
+theorem pure_quadratic_graph_discriminant {R : Type*} [CommRing R]
+    (b₀ b₁ b₂ z : R) :
+    ((3*z^2+3*z+1)*b₁-1)^2
+      - 4*((3*z^2+3*z+1)*b₂)*((3*z^2+3*z+1)*b₀-3*z-1)
+    = (b₁^2-4*b₂*b₀)*(3*z^2+3*z+1)^2
+      +(4*b₂*(3*z+1)-2*b₁)*(3*z^2+3*z+1)+1 := by
+  ring
+
 end GoldbachResearch.TripleSecant
