@@ -2,6 +2,16 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: target-scale prime strides and sharp restricted fibres
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [Target-scale prime-stride inverse](notes/target-scale-prime-stride-inverse.md): at \(n\asymp\sqrt M\), a genuine \(T\ge n^{5+\delta}\) excess forces polynomially many nonzero exact levels with two different small prime strides and polynomially many **endpoint-disjoint actual light-class representations** on both sides. For pure cubes one side can be made private to its stride prime. This no longer assumes near-maximal \(n^6\) energy. A proved norm reduction shows the missing averaged **integer scalar** energy estimate is \(\sum_{p\asymp\sqrt n} E_p \ll M^\eta n^4\) over a full-order set of primes; the sharp curved lift does not prove it.
+* [True affine projection witnesses and fixed-level curve cut](notes/long-affine-cubic-projection-witnesses.md): explicit genuine all-long critical inputs separate the scalar and lifted fixed-level overlaps by a factor \(\asymp n\), and need \(\asymp n\) adaptively supplied conics per first chord in the stated family. This has only linearly many blocks per level and is not a counterexample to the scalar target. Conversely, at any exact nonzero \(d\), an arbitrary supplied bounded-degree curve coupling the true ordinary and curved displacement limits the matching block to \(O(M^\eta n)\), even if chosen after the complete opposite block.
+* [Ordinary-displacement curve cuts](notes/adaptive-ordinary-chord-difference-curves.md): fixed and one-root-adaptive nonvertical bounded-degree curves, and full-first-chord-adaptive nonvertical quadratics, each cost only \(O(M^\eta n^4)\) per curve in the mixed count. An explicit actual cubic gives a sharp exception to automatic divisor multiplicity with full-first-chord adaptivity. Higher-degree components away from lines and parabolic conics have a separate weaker bound.
+* [Short-cluster and repeated-weight fixed-level bounds](notes/fixed-level-short-cluster-bounds.md): a nonzero repeated weight gives the target \(O(M^\eta n)\) pointwise; this closes at most three commensurate clusters at critical width and a true long-modulus branch. For four distinct critical clumps the marked bounds range from \(n^{4/3+o(1)}\) to the linear target on the double-vanishing Taylor sector; the general four-clump sector is still open.
+* [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-target-scale-strides-and-actual-projection-barriers). Three finite regression scripts and the embedded affine witness checks pass; these do not establish the unrestricted bound.
+
 ## Latest checkpoint: sharp curved-gap chord energy and primitive fibre expansion
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

@@ -823,3 +823,49 @@ universal rational identity from exact score alone is
 excluded by the simple pole; arithmetic concentration
 or a different operator estimate is needed.
 Main theorem remains open.
+
+
+## Follow-on: target-scale strides and actual projection barriers
+
+**Main theorem OPEN.** For \(n\asymp\sqrt M\) and any fixed
+positive power excess over \(n^5\), [the new inverse](../notes/target-scale-prime-stride-inverse.md)
+gives genuine simultaneous exact \(p,q\) stride pairs with
+\(p,q\asymp n^{1/2+\delta/8}\), above the zero/low level cost,
+with many endpoint-disjoint true blocks from both light banks.
+One side can be made private for pure cubes. The positive
+eighth-mass proof controls deletion of large individual residue
+classes without losing the assumed excess, not by assuming a
+near-maximal eighth moment. The separate norm reduction (5)
+shows that at \(P_0\asymp\sqrt n\), an actual integer averaged
+stride fourth energy \(\sum_p E_p\ll M^\eta n^4\) for a
+full-order prime subfamily would finish the critical case.
+An individual \(W_p^{7/3}\) upper on typical primes suffices;
+the usual \(W_p^3\) support bound and bound on the curved
+two-label cloud leave a real exponent gap.
+
+[True affine witnesses](../notes/long-affine-cubic-projection-witnesses.md)
+rule out cheaply transferring scalar to lifted energy with a
+uniform sublinear loss at each level, even on the long
+primitive branch. They do not create a superlinear fixed
+level. The same note proves that a supplied arbitrary
+bounded-degree relation in the two actual signed gaps,
+equivalently the ordinary and curved horizontal labels at
+fixed score, is target-scale even after exposing the entire
+opposite block. [Ordinary chord difference curves](../notes/adaptive-ordinary-chord-difference-curves.md)
+and [short clusters](../notes/fixed-level-short-cluster-bounds.md)
+provide independent restricted cuts, not a generic selector.
+
+**Next:** work on the new exact prime-stride upper at
+\(p\asymp\sqrt n\), not the older near-maximal \(p>n^{5/6}\)
+inverse. Use actual light classes, the prime-weighted support
+\(p q\mid d\), and the endpoint-disjoint block supply.
+A possible route is to decompose the shared-prime exact score
+pairing by simultaneous length and true quadratic center
+congruences and prove a mean across the primes, retaining
+the same \(A\). Replacing exact score by a single expanded
+modular bank gives a larger baseline and is not sufficient.
+A complementary fixed-level direction is to classify
+nonvertical curves selected from one exposed actual root or
+prove an incidence estimate against diffuse gap profiles.
+Do not assume that a supplied curve, weighted cluster,
+or pointwise p-adic uniformity is forced.
