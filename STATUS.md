@@ -6,6 +6,15 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: the real-arc denominator and its predecessor
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target is OPEN.** These are uniform exclusions of concrete near-\(n^6\) spectral-carrier models, not the final moment estimate.
+
+* [Rational window and no skipping](notes/real-cubic-bohr-rational-gap.md): prime-power profiles track both an output congruence and a genuine root pitch. Combined with actual phase concentration and the thin-comb bound, any surviving critical rank-two carrier has a continued-fraction denominator \(q_1\) in \(n^{5\pm\rho}\), for any fixed small \(\rho\) and sufficiently small inverse losses. No typical-modulus or squarefree hypothesis is used.
+* [Weighted paired determinants](notes/balanced-cubic-carrier-local-determinants.md): such a denominator cannot have \(q_0\le n^{9/2+1/300}\) as its immediate predecessor. The same actual roots provide an exact congruence and a small real residual; the two monomial column operations force local bounded-degree curves. An unequal-box estimate and coefficient-primitive resultants (including uniform control at bad primes) together save even for composite denominators.
+* [Critical modulus tests](notes/critical-cubic-modulus-square-obstruction.md): the small-numerator class of rational multipliers admits a separate third-derivative exit. Conversely, a small collection of independent local square tests and the Eisenstein norm condition can leave the full critical number of **candidates**, but these are not actual cubic differences.
+* [Continuation](checkpoints/cubic_5737_and_cycles.md#follow-on-balanced-denominators-and-local-determinants): the remaining rank-two model has two large consecutive denominators, and a generic high spectrum is still not known to have any efficient bounded-rank carrier.
+
 ## Latest checkpoint: dual spectral energy and sharp interval spread
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target stays OPEN.** These conclusions concern necessary structure near \(n^6\), not the final exponent.
