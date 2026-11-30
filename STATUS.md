@@ -2,6 +2,14 @@
 
 Last updated: 2026-11-30 (UTC+8)
 
+## Latest checkpoint: cross-colour rational and implicit defect predictions
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**
+
+* [No shared prime needed](notes/global-horizontal-rational-predictors.md): any supplied list of \(J\) nonconstant bounded-degree rational functions \(v_2=P(v_1)\), even chosen after the two actual top edges and one actual bottom endpoint, costs \(O_\eta(M^\eta Jn^5)\). A variable denominator uses its exact integer quotient. For polynomial predictors with a reduced denominator of degree zero, degree three fixes a quadratic norm; degrees one and two imply an integer root of the monic cubic \(G\), and exposing the four top roots first then uses its fixed nonzero binary score, independent of the predictor's coefficients.
+* [Genuine implicit whole-defect relations](notes/global-horizontal-rational-predictors.md#4-all-genuine-algebraic-predictions-in-the-whole-defect-from-three-anchors) supplied from three actual anchors also cost \(M^\eta Jn^5\). If the resultant degenerates, formal division by \(G_0(V)-U_2\) gives a nonzero plane curve on the second actual top edge. In particular this covers \(N_2=cN_1\) for a supplied nonzero rational multiplier \(c\), uniformly for the normalized cubic. It does not provide a small multiplier list for arbitrary squareclass equality.
+* Thus the predicted dependences can be pruned in the \(p,d\)-only mean even across colours with all four actual prime contacts different, with \(J\le n^{\delta-2a-\xi}\). The finer internal \(M^\eta Jn^4\) cut still uses its own earlier timing and common axes. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-cross-colour-rational-and-implicit-defect-predictions) records what remains.
+
 ## Latest checkpoint: fully locked polynomial ordinary-defect cut
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

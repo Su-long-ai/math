@@ -51,6 +51,32 @@ def actual_reflected_rectangle():
     F = P + psi.subs(W,b[0]) - b[0]
     assert F.eval(a[1]) == b[1]
 
+    # Global rational prediction: already v2 integral forces the variable
+    # denominator to divide the fixed nonzero resultant.
+    beta = b[1]*(a[1]+1)-a[1]
+    ap, bp = sp.Poly(V+beta,V), sp.Poly(V+1,V)
+    assert ap.eval(a[1]) == b[1]*bp.eval(a[1])
+    assert int(sp.resultant(bp,ap)) % int(bp.eval(a[1])) == 0
+    assert sp.resultant(bp,ap) != 0
+
+    # An implicit resonance whose reduced remainder is a true top-edge curve.
+    U, u = sp.symbols("U u")
+    G0 = a[2]+diff(A[2],V)
+    L = G0-b[2]+u-b[0]
+    R = sp.rem(L,G0-U,V)
+    assert sp.expand(R-(U+u-b[2]-b[0])) == 0
+    assert R.subs({U:b[2],u:b[0]}) == 0
+    x,xp=sp.symbols("x xp")
+    assert sp.Poly(R.subs({U:x**3-xp**3,u:x-xp}),x,xp).degree() == 3
+
+    # Fixed whole-mark multipliers give no univariate-only factors.
+    u1,U1,k,y,H,c=sp.symbols("u1 U1 k y H c")
+    d=U1+diff(y,V,k)
+    H1=u1+V
+    equation=H*(4*d-H**3-4*k*H)-c*H1*(4*d-H1**3-4*k*H1)
+    assert sp.Poly(equation,H).nth(4) == -1
+    assert sp.Poly(equation,V).nth(4) == -3*c
+
 
 def completions():
     V = sp.symbols("V")
