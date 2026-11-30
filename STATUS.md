@@ -10,6 +10,14 @@ Last updated: 2026-11-30 (UTC+8)
 
 
 
+## Latest checkpoint: whole marked original cube-class stratum at critical density
+
+**The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** The full [same original cube-class bound](notes/weighted-original-cube-class-closure.md) is proved for a general fixed cubic. The exact six-slot weighted mean is \(O_{P,\eta}(M^\eta(n^3+\sqrt M\,n^2))\); Young gives \(O_{P,\eta}(M^\eta(n^5+\sqrt M\,n^4))\) for the marked eighth moment. In particular it attains the target scale at \(n\gtrsim\sqrt M\); affine cubes attain it in this stratum at all densities by the preceding norm bound. This supersedes the previously reported intermediate same-class cutoff.
+
+* The two triples can use any distinct individual pair-sum cube classes, cancellation supports, orientations, and ordinary sums. The shared original class of their whole pair-sum product is the only required mark. In the auxiliary coefficient mean, retaining the *same actual root* gives a fixed nonzero difference and divisor estimates. In the large-pitch regime, assigning the largest *actual* residue cell allows weighted Cauchy across arbitrary overlapping composite moduli.
+* A supplied graph of allowable pairs of original classes with subpower degree on each side gives the same target-scale conclusion at critical density, including unequal original classes. This does not force an arbitrary scalar collision into a bounded-degree graph. If all ordinary sums lie in boundedly many intervals of length \(O(H)\), the \(\sqrt M\) remainder improves to \(\sqrt H\), with the divisor losses unchanged.
+* [Next](checkpoints/cubic_5737_and_cycles.md#follow-on-closure-of-the-full-marked-original-class-mean): generic unmatched original classes, actual resultant off-diagonal and restricted long-chord energy remain open. The marked result is analytical, not a formal Lean proof of the public cut.
+
 ## Latest checkpoint: polynomial cancellation at the same-class threshold
 
 **The unrestricted fixed-cubic \(M^\eta n^5\) target remains OPEN.** The following bounds improve the actual signed-triple weighted reduction. They do not assume that two sides of a generic collision have the same class.
