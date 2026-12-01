@@ -106,3 +106,31 @@ If that fails, record the exact countermodel and pass to changing-direction Fano
 ## Integration rule
 
 Do not edit global STATUS.md or HANDOFF.md from this branch. Keep Issue #8 active while the successor remains open; expose substantive checkpoints to the integrator through the branch and Issue thread.
+
+
+## UPDATE — three-product fixed-level dispersion
+
+A second branch-local theorem is now proved in notes/fixed-level-chord-product-fibres.md.
+
+After the depressed-coordinate change, for the chord product \(J=(u_1-u_2)(u_3-u_4)\), every nonresonant fixed \((\tau,J)\)-fibre has \(O(M^\eta)\) records.  The homogeneous norm resonance is pointwise target-sized because
+\[
+16\tau=h(3g^2+h^2+16\kappa),
+\]
+so \(h\mid16\tau\) and only divisor-many resonant gap pairs occur.
+
+The same proof applies to both opposite-sign matchings and to the same-sign side grouping.  After deleting \(O(M^\eta n)\) records from one nonzero level,
+\[
+A=(u_1-u_2)(u_4-u_3),\quad
+B=(u_1-u_3)(u_4-u_2),\quad
+C=(u_1+u_4)(u_2+u_3)
+\]
+all have \(O(M^\eta)\) fixed-value fibres.  Since \(R=AB\), a superlinear level is simultaneously broad in both resultant factors and in the absolute side-centre product \(C\).
+
+This supersedes the previous NEXT item "determine whether a low-complexity chord-product invariant has divisor-many fibres": that target is now PROVED.
+
+### Current NEXT
+
+Exploit the joint three-product image rather than prove another one-coordinate fibre lemma.  In particular:
+1. derive exact algebraic relations among \(A,B,C,\tau\) and a minimal extra sign/centre parameter;
+2. test whether fixing two of \(A,B,C\) leaves only divisor-many records, and whether low additive/multiplicative energy in the three projected supports follows;
+3. absorb main's latest free secant-slope cleanup when a prime mark exists, but keep an integer route valid for \(\tau=\pm1\) and other levels with no useful large prime divisor.
