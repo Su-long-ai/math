@@ -1548,3 +1548,156 @@ Audit finite Gabor/ambiguity **erasure / restricted-Moyal** theorems on sparse
 row masks.  A useful result must remain uniform across the
 \(n^{1+\delta/2-o(1)}\) tiny active rows; fixed two-atom or one-window
 stability is insufficient.
+
+
+### REJECTED 24 — finite Gabor erasure robustness acts on the wrong side of Moyal
+
+The current score-row projection
+\[
+(\Pi_pf)(c)=N_{g(c)}^{-1}\sum_{c'\in\mathcal R_{g(c)}}f(c')
+\]
+acts on physical chord/operator entries **before** ambiguity analysis, and the
+target is the fourth-order variance of
+\[
+n^{-2}\|\Pi_pz_\theta\|_2^2.
+\]
+
+Finite Gabor NERF/full-spark/measurement-erasure theorems instead delete
+time-frequency measurement atoms after analysis for a fixed window.
+Salanevich--Strachan's finite erasure theory and Li's 2026 robustness results
+therefore do not implement the needed restricted-Moyal estimate.  In
+particular Li's strongest uniform erasure statement is local to each fixed
+two-atom Gabor subspace and does not compare different pairs, whereas A09
+needs simultaneous control across polynomially many tiny score rows.
+
+Durable files:
+- notes/a09-gabor-erasure-mismatch.md
+- checkpoints/a09-gabor-erasure-mismatch.md
+
+Commits:
+- 80d1c1b990a791d92d524413186dd55e7d6db420
+- 4bbe182ed5a92a203dab2157b638d36d63402888
+
+
+### REJECTED 25 — current Schatten/quantum decoupling cannot lift Lai--Wu \(L^8\)
+
+Quantum harmonic analysis gives an equivalence between classical decoupling
+and Schatten-class operator decoupling, but this does not transport the
+Lai--Wu saving.
+
+For the cubic curve \((x,x^3)\), discrete \(L^8\) restriction is strictly
+weaker than decoupling; the corresponding decoupling estimate fails in the
+range
+\[
+6<p<12,
+\]
+so in particular at \(p=8\).
+
+Lai--Wu's fixed
+\[
+N^{-1/47500}
+\]
+saving is produced by integer-chord arithmetic, not by a scalar decoupling
+theorem.  The newer Schatten Fourier restriction theory is continuous
+phase-space restriction and contains no corresponding integer-chord input.
+
+Therefore there is no existing operator-decoupling black box that upgrades
+checkpoint 21 to score-row matrix coefficients.
+
+Durable files:
+- notes/a09-schatten-decoupling-mismatch.md
+- checkpoints/a09-schatten-decoupling-mismatch.md
+
+Commits:
+- c4c2f57d8b285af24b3c436b45b73592815bd997
+- 82bd51674dae6420f815106117eb1593377bbf0d
+
+
+### ABSORBED A01 — generic physical rank-one chirp bounds are false
+
+A01 continuation 6 supplies a genuine physical countermodel to the
+unrestricted bilinear chirp/Moyal route.  Choosing
+\[
+u_x=e_p(-sP(x))
+\]
+cancels the cubic transition phase identically and reduces the endpoint
+kernel to the additive energy of \(\phi(A)\).  At critical height one may have
+\[
+E_+(\phi(A))\gg n^3.
+\]
+
+Thus checkpoint 23 cannot be closed by a row-free rank-one Moyal theorem.
+The score row and exact quotient lift must remain visible throughout.
+
+
+### PROVED 26 — exact score-row lift = two-digit polynomial quotient plus one-bit borrow
+
+Choose least residues
+\[
+P(x)=r_x+pQ(x),\qquad0\le r_x<p.
+\]
+For a chord in score row \(g\),
+\[
+P(x)-P(y)=g+p\,k(x,y),
+\]
+and exactly
+\[
+\boxed{
+k(x,y)=Q(x)-Q(y)+\varepsilon_{xy},
+\qquad
+\varepsilon_{xy}\in\{0,-1\}.
+}
+\]
+
+Decompose
+\[
+Q(x)=q_0(x)+pq_1(x),\qquad0\le q_0(x)<p.
+\]
+Then
+\[
+\boxed{
+q_0(x)=q_{P,p,R}(x)
+}
+\]
+is precisely the Chen--Winterhof polynomial quotient for least residues.
+
+For two chords in the same row, \(t=pK\) with
+\[
+K=
+q_0(x)-q_0(y)-q_0(z)+q_0(w)
++\varepsilon_{xy}-\varepsilon_{zw}
++p[q_1(x)-q_1(y)-q_1(z)+q_1(w)].
+\]
+
+Hence the live zero mode is a **two-digit polynomial-quotient energy** plus a
+bounded borrow.
+
+Chen--Winterhof's small-degree character-sum theorem does not directly
+attach: its interval sum bound is of order
+\[
+\deg(P)\,p\log p,
+\]
+so it is not nontrivial at \(N\asymp p\), much less on the arbitrary physical
+support \(|A|\asymp p^{1/2}\).  It also sees only the first quotient digit
+modulo \(p\).
+
+Nevertheless this identifies the exact arithmetic object and replaces the
+previous generic “\(p\)-adic lift” language by a concrete quotient hierarchy.
+
+Durable files:
+- notes/a09-polynomial-quotient-lift-interface.md
+- checkpoints/a09-polynomial-quotient-lift-interface.md
+
+Commits:
+- 25ad7fa3662c96da4d344496b7a2443162c271ef
+- 843f9560992c530a691e420792c617cac2f15437
+
+## NEXT — updated after checkpoint 26
+
+Search only for higher polynomial quotients / arithmetic \(p\)-derivatives
+modulo \(p^2\), or sparse-set energy/character-sum theorems for polynomial
+quotients at support size \(p^{1/2+o(1)}\).
+
+If no such theorem exists, derive the second quotient digit directly and
+test whether A01's tiny score rows create a bounded-degree
+mod-\(p^2\) relation with divisor-sized physical fibres.
