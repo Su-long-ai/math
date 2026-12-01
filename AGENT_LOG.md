@@ -1290,3 +1290,34 @@ Exploit the **simultaneous** two-matrix structure.  Either determinant alone
 is just another presentation of the same hard fixed-level problem; the new
 information is their shared physical provenance, the four derivative
 conductors, and \((h,STpr)=1\).
+
+
+### Unit-level primitive lower-moment sector
+
+The double-unimodular form also forces complete coprimality of the ordinary
+defect with the A03 lower-moment coordinates.
+
+For adjacent gaps \(p,q,r\) and \(h=r-p\),
+\[
+\mathcal R=p\,r\,(p+q)(q+r).
+\]
+A prime dividing both \(h\) and \(p+q\) would give
+\(c\equiv a,\ d\equiv b\) modulo that prime and hence kill the unit scalar
+defect.  Thus
+\[
+(h,\mathcal R)=1.
+\]
+
+For the ordinary square defect \(\mathfrak q\),
+\[
+\mathfrak q\equiv2p(p+q)\pmod h,
+\qquad
+\mathcal R\equiv p^2(p+q)^2\pmod h.
+\]
+Also \((h,6)=1\) from \(u^3\equiv u\pmod{2,3}\).  Hence
+\[
+(h,\mathfrak q)=1.
+\]
+
+So \(\tau=\pm1\) lives in a genuinely primitive \((h,q,R)\) sector; common
+ordinary/resultant gcd cannot be its obstruction.
