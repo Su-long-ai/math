@@ -455,3 +455,133 @@ then couple those blocks across the \(n^{1-o(1)}\) first primes on a rich
 outer star.  If this still reduces to an \(n^{-1}\) static bound, move to
 the A04/A09 common-neighbor rectangle and mixed-resultant code rather than
 adding another local marker.
+
+
+## 2026-12-02 continuation — same-prime signed interface and dual-hyperbola target
+
+### Same-level / same-first-prime reservoir
+
+Absorbing the stronger A02 per-prime transfer, a fixed-ratio
+\(n^{-3+\delta}\) counterexample forces
+\[
+\sum_{p,t}m_{p,t}^2=n^{5+\delta/2-o(1)}.
+\]
+After fifth-scale deletions one retains the same exponent with:
+
+- eight distinct physical roots;
+- the same exact nonzero level \(t\);
+- the same actual first prime \(p\mid t\);
+- \(p\nmid\Delta_{\rm sw}a b(a-b)\xi\zeta W_\square\);
+- nonzero switching offset;
+- strongly separated, noncommensurate A01 determinants \(\Omega_0,\Omega_1\).
+
+The A02 switching identity is therefore available on a genuinely
+super-fifth colored collision pool.
+
+### Exact shared-weight factorization
+
+With
+\[
+B_U(\alpha)=u_xu_w e(\alpha(P(x)+P(w))),
+\qquad
+E_{U,V}=B_U\overline{B_V},
+\]
+two same-level diagonal edges satisfy
+\[
+E_{U_0,V_0}\overline{E_{U_1,V_1}}
+=
+(B_{U_0}\overline{B_{U_1}})
+(B_{V_1}\overline{B_{V_0}}).
+\]
+The factors have exact frequencies
+\(-\Delta_{\rm sw}\) and \(+\Delta_{\rm sw}\).
+Thus the true complex weights already refactor before absolute values.
+A02 also gives \(p\nmid\Delta_{\rm sw}\), so the signed variable after one
+\(L^2\) expansion is a unit modulo the actual first prime.
+
+### Centered-residue audit
+
+A03's exact nonzero centered fibre is now
+\[
+N_{\rm same}(W)\ll M^\eta n^3.
+\]
+A direct unweighted residue-energy argument still misses by about two
+powers of \(n\); bounded first-range prime divisors of \(W-W'\) do not
+repair this because of the A08 private-row gluing obstruction.
+
+The genuine conditional normalization gives the stronger weighted atom:
+for every good prime and every nonzero exact \(W\),
+\[
+\mu_p(W)\ll M^\eta n^{-2}.
+\]
+This uses the A03 two-potential code
+\[
+(A(r),B(r)),\qquad W_\square=-\Delta A\,\Delta B,
+\]
+together with \(\lambda_r\le n^{-2}\).
+
+### Constant modular three-code
+
+For
+\[
+C=P(x)+P(w)=P(y)+P(z),\qquad
+A=\phi(x)+\phi(w),\qquad
+B=\phi(y)+\phi(z)
+\quad(\bmod p),
+\]
+the code \((C,A,B)\) has absolute fibre at most \(36\).
+Hence the row-normalized pushforward satisfies
+\[
+\|f_p\|_2^2\le36p/n^4=n^{-2+o(1)}
+\]
+at fixed ratio.
+
+For two records,
+\[
+\Delta_{\rm sw}=\Delta C,\qquad
+W_\square=-\Delta A\,\Delta B,
+\]
+and the retained sector has all three differences nonzero.
+
+### Dual-hyperbola harmonic obstruction
+
+The Fourier transform of the physical hyperbola \(uv=w\ne0\) is
+\[
+K_w(r,s)=\sum_{u\ne0}e_p(-ru-sw/u).
+\]
+For nonzero dual frequencies,
+\[
+\sum_{w\ne0}
+K_w(r,s)\overline{K_w(r',s')}
+=
+p^2 1_{rs=r's'}-(p+1).
+\]
+Therefore the only large nonzero-frequency Gram correlations occur on
+dual hyperbolas
+\[
+rs=\kappa.
+\]
+
+The actual three-code transform is row-factorized:
+\[
+\widehat f(\gamma,r,s)
+=
+\frac1{n^2}
+\sum_g
+\frac{L_g(\gamma,r,s)L_{-g}(\gamma,r,s)}{N_g}.
+\]
+
+### Current highest-value successor
+
+Do **not** restart local fibre, static spectral, or extra positive
+conditioning arguments.
+
+The active target is now:
+
+> bound the concentration of the row-factorized first-prime Fourier
+> transform on the dual hyperbolas \(rs=\kappa\), using Mellin characters
+> and the already-proved cofactor-chirp orthogonality before absolute
+> values.
+
+This is the precise signed modular obstruction left after the A01/A02/A03
+integration.
