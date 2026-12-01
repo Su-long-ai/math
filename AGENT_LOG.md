@@ -4,226 +4,219 @@ Issue: https://github.com/Su-long-ai/math/issues/6
 
 Branch: `research/a05-deterministic-core`
 
-Workstream: Deterministic hereditary good core
+Workstream: deterministic hereditary good core / fixed-ratio selector inverse
 
 ## CLAIM
 
-**PROVED (partial A05 replacement).**
+**A05 has a proved generic extraction theory and a sharp fixed-ratio structural reduction.  The unrestricted scalar eighth remains OPEN.**
 
-1. Same-side repeated physical roots in the weighted eighth are paid analytically by the binary cubic fourth moment; selector randomness is needed only for four-distinct records.
-2. The square-root physical selector has a finite deterministic conditional-expectation version.
-3. The whole ambient input admits a deterministic partition into (asympsqrt N) hereditary weighted-(Lambda(8)) good classes.
-4. For rooted four-distinct completion exponents (B_j=N^{eta_j+o(1)}), the factorial-moment selector exponent is
+### Generic deterministic-core results
+
+1. Same-side repeated roots and all shared-endpoint same-level record pairs are analytically target-sized; the genuinely difficult weighted form is the eight-distinct / endpoint-disjoint part.
+2. The random physical selector has an exact finite conditional-expectation derandomization.
+3. Matching number is the correct elementary hereditary parameter: if every fixed-level four-record hypergraph has matching number at most (K), then
    [
-   alphalemin_j(1-eta_j/j).
+   int|F|^8ll M^eta(1+K^2)|w|_2^8.
    ]
-   The current profile is ((eta_1,eta_2,eta_3,eta_4)=(0,0,1,2)), so this entire black-box family of methods stops at (alpha=1/2).
-5. A generic near-linear hereditary core theorem is false: for (P(x)=x^3), (U=[1,N]subset[1,N^2]), every such core has size at most (N^{3/4+o(1)}).
+4. If every nonzero fixed level has at most (B) records, the ambient roots admit a deterministic partition into
+   [
+   O(B^{1/4})
+   ]
+   hereditary weighted-good classes; equivalently one obtains a good subset of size
+   [
+   gg N B^{-1/4}.
+   ]
+5. The generic exponent (3/4) is sharp.  There are critical-height inputs with maximal physical expansion and linear fixed-level matching number, while every hereditary diagonal core has size at most (N^{3/4+o(1)}).
 
-A near-linear core **under the actual hypothetical-counterexample hypotheses** remains OPEN.
+Therefore a generic near-linear hereditary core is false.  Any better extraction must use the extra structure of a hypothetical spectral counterexample.
+
+### Fixed-ratio high-branch results
+
+Let the fixed-ratio counterexample excess be (n^{5+delta}).
+
+6. The fixed-ratio high-fold core plus the deterministic coloring bridge would close the branch if the fixed-level exponent improved below
+   [
+   n^{1+delta/2-o(1)}.
+   ]
+7. Logarithmic matching entropy is **not** an easier power-saving target on the actual high branch.  A level with
+   [
+   m=n^{1+gamma+o(1)}
+   ]
+   has, for (L=O(log M)),
+   [
+   mathfrak M_L(t)=m^L n^{o(L)},
+   ]
+   because each physical root lies in only (M^{o(1)}n) records.  Since the current branch forces
+   [
+   mge n^{1+delta/2-o(1)},
+   ]
+   it already saturates the coloring entropy threshold.
+8. Shared-endpoint pairs satisfy
+   [
+   sum_t m_t^2/
+u_tll M^eta n^5,
+   ]
+   so after trimming the heavy branch every surviving heavy level has
+   [
+   
+u_tge n^{delta/2-o(1)}.
+   ]
+   The same holds inside the super-fifth same-first-prime collision reservoir.
+9. The colored reservoir
+   [
+   sum_{p,t}m_{p,t}^2=n^{5+delta/2-o(1)}
+   ]
+   forces one actual same-prime / same-exact-level cell
+   [
+   mathcal E_{p_0,t_0}
+   ]
+   with
+   [
+   m:=|mathcal E_{p_0,t_0}|
+   ge n^{1+delta/2-o(1)}.
+   ]
+10. Inside this canonical cell, after fifth-scale conflict deletions, there is a family of
+    [
+    n^{delta/2-o(1)}
+    ]
+    pairwise endpoint-disjoint records that is simultaneously rainbow in
+    [
+    g, j, j', h, A, B, C, R, Omega,
+    ]
+    widely separated / noncommensurable in the A07 product, resultant and A01 determinant coordinates, off the corrected tangent locus, outside cross-gap divisibility, and nondegenerate in both A03 pair-code coordinates.
+11. Keeping root reuse instead of thinning everything to a matching yields a second exact dichotomy.  If
+    [
+    m=n^{1+gamma+o(1)},
+    ]
+    then for any threshold (D=n^{1-sigma}), either:
+    - polynomially many reused physical roots support large **rainbow sunflowers** whose petals share only the center and are distinct in (h,A,B,R,Omega); or
+    - the cell contains an amplified endpoint-disjoint matching of size
+      [
+      n^{gamma+sigma-o(1)}.
+      ]
+    With (sigma=gamma/2), this is
+    [
+    n^{gamma-o(1)}
+    ]
+    rich centers with (n^{1-gamma/2-o(1)}) petals, or a matching of size (n^{3gamma/2-o(1)}).
+
+The surviving obstruction is therefore no longer random-selection entropy, rooted degree, one prime row, one gap, one defect row, or one resultant/determinant row.  It is a genuinely **cross-row signed/root-reuse problem inside one actual ((p,t)) cell**.
 
 ## IMPACT
 
-This eliminates two misleading directions.
+A05 has eliminated the following as viable final strategies:
 
-* Mixed-coefficient binary curves from same-side repeated roots are not a real A05 obstruction.
-* Conditional expectation / iterative random sparsification / ordinary discrepancy / BSS-style splitting cannot enlarge the core merely by repackaging the existing completion budgets.
+- generic near-linear derandomization;
+- repeating conditional expectation / ordinary discrepancy with the old completion table;
+- controlling raw rooted degree (B_3);
+- using broad (h,q,R) support alone;
+- hoping large matching number itself is exceptional;
+- treating logarithmic matching entropy as a weaker fixed-power substitute for the bad-level problem;
+- one-row or fixed-gap explanations of the canonical cell.
 
-The exact missing interface is now rooted incidence on one scalar level: the total four-distinct count (B_4) and, after that improves, the one-root degree (B_3).
+The fixed-ratio problem is now aligned with A01's exact remaining harmonic obstruction: coherent signed summation across many genuine first-prime rows before absolute values, or the equivalent affine-center / dual-hyperbola code.
 
 ## PROOF / MECHANISM
 
-For (F=sum w_xe(P(x)alpha)), the pair-sum divisor bound gives
-[
-|F|_4^4ll M^eta(sum|w_x|^2)^2.
-]
-With (D=sum w_x^2e(2P(x)alpha)), (|D|lesum|w_x|^2), hence
-[
-|Dar F^2|_2^2ll M^eta(sum|w_x|^2)^4.
-]
-This pays both same-side repeated patterns. Cross-side repeats use the previous cancellation argument.
+### Shared endpoints self-absorb
 
-For four-distinct records, appending a record with (j) new roots has completion bounds
+For four-distinct records, all same-level pairs sharing a physical root cost
 [
-B_4ll M^sN^2,quad B_3ll M^sN,quad B_2ll M^s,quad B_1ll1.
+O(M^eta n^5).
 ]
-The factorial-moment potential can be kept below one deterministically by sequential conditional expectation with an exact remaining-cardinality quota.
+In the weighted form, a specified shared endpoint reduces to a sixth moment and self-absorbs using the binary weighted fourth moment plus (L^4)-(L^8) interpolation.
+
+### Matching selector
+
+A maximal matching on one level gives a vertex cover of at most (4K) roots.  Assign every level record to one cover root and use Cauchy plus the shared-root sixth-moment bound.  Avoiding logarithmic matchings by root coloring gives the deterministic hereditary partition.
+
+### Entropy saturation
+
+For one level with (m) records, a chosen record forbids only (O(M^eta n)) further records through endpoint overlap.  Hence an ordered (L)-matching can be built in
+[
+prod_{k<L}(m-O(kM^eta n))
+]
+ways.  When (m/n) is a fixed power and (L=O(log M)), this is (m^L n^{o(L)}).
+
+### Canonical cell
+
+From
+[
+sum_{p,t}m_{p,t}^2=n^{5+delta/2-o(1)},
+qquad
+sum_{p,t}m_{p,t}le n^{4+o(1)},
+]
+one cell has (mge n^{1+delta/2-o(1)}).
+
+Inside that cell, every conflict family already paid at the fifth scale contributes only (M^{o(1)}nm) pairs.  This includes endpoint overlap, equal (h), near/commensurable (A,B,C,R,Omega), cross-gap divisibility, corrected tangent-near pairs, A03 zero-code branches, and now equal first-prime row (g) or exact gaps (j,j').  Caro--Wei/Turán therefore extracts the cross-row rainbow family of size (m/n).
+
+### Star-or-matching
+
+Every root degree is (O(M^eta n)), every fixed two-root codegree is (M^{o(1)}), and at a fixed root each fixed (h,A,B,R,Omega) fibre is (M^{o(1)}).  This gives the rainbow-sunflower / amplified-matching dichotomy.
 
 ## EXPONENT LEDGER
 
-At density (ho=N^{alpha-1}), the exposure conditions are
-[
-ho^jB_jle N^{o(1)}.
-]
-Current:
-[
-B_4=N^{2+o(1)}Rightarrow alphale1/2,
-]
-[
-B_3=N^{1+o(1)}Rightarrow alphale2/3,
-]
-while (B_2,B_1=N^{o(1)}) are inactive.
+At critical height (M=n^{2+o(1)}):
 
-If A07 supplies (B_4=N^{1+o(1)}) with no rooted improvement, this mechanism reaches only (N^{2/3+o(1)}).  If also (B_3=N^{o(1)}), it reaches (N^{3/4+o(1)}).
-
-Near-linear (N^{1-arepsilon}) by this mechanism would require
-[
-B_4le N^{4arepsilon+o(1)},qquad
-B_3le N^{3arepsilon+o(1)}.
-]
+- generic fixed-level completion: (Ble n^{2+o(1)});
+- generic selector from this bound: (n^{1/2-o(1)});
+- conjectural sharp fixed-level linear bound: (Ble n^{1+o(1)});
+- resulting generic hereditary core: (n^{3/4-o(1)}), exponent-sharp;
+- fixed-ratio marked mass: (n^{4-o(1)});
+- retained heavy level threshold: (n^{1+delta/2-o(1)});
+- same-((p,t)) collision energy: (n^{5+delta/2-o(1)});
+- canonical cell size: (mge n^{1+delta/2-o(1)});
+- baseline clean cross-row rainbow extraction: (m/nge n^{delta/2-o(1)});
+- pair-code support generated by that family: at least (n^{delta-o(1)}).
 
 ## OBSTRUCTIONS / FAILED CANDIDATES
 
-**REFUTED:** “Every (N)-point input has a near-linear hereditary weighted diagonal core.”
-
-Counterexample family: (P(x)=x^3), (U=[1,N]subset[1,N^2]).  Since (|4P(C)|ll N^3) for every (Csubset U), while a good core forces (|4P(C)|gg |C|^4/N^{o(1)}), one has (|C|le N^{3/4+o(1)}).
-
-**BARRIER:** Heavy-level broadness in (h,(h,q),R) does not by itself improve (B_4) or (B_3); it is label support, not root-incidence control.
+1. **REFUTED:** every critical input has a near-linear hereditary core.
+2. **REFUTED:** large physical additive expansion removes the (3/4) obstruction.
+3. **REFUTED:** broad (h,q,R) support forces small rooted degree.  The exact rooted-star identity
+   [
+   (9s^4)^3-(9s^4-3s)^3-(9s^3-1)^3=1
+   ]
+   produces broad-label stars.
+4. **REFUTED as a shortcut:** abstract label-only DRC/codegree forcing (A04).
+5. **NOT A WEAKER FIXED-POWER TARGET:** logarithmic matching entropy.  A power-superlinear level saturates it.
+6. **GENERICALLY SHARP:** linear fixed-level matching number.  The nonlinear fixed-(h) family gives (
+u_tasymp n) under critical density, maximal expansion and full-length gaps.
+7. **A08 frontier:** known same-prime active-row constructions can be linear and can vary exact gap pairs, but the strongest nonlinear family still fixes (h); divisor barriers prevent stacking its binary/two-cube layers into the polynomially broad (h)-rainbow package forced here.
 
 ## DURABLE FILES
 
-* `notes/deterministic-selector-derandomization-and-exponent-barrier.md`
-* `checkpoints/a05-deterministic-selector-barrier.md`
-* `experiments/a05_selector_exposure_checks.py`
+Core generic selector:
+- `notes/deterministic-selector-derandomization-and-exponent-barrier.md`
+- `notes/a05-matching-selector-hereditary-weighted.md`
+- `notes/a05-three-quarter-obstruction-with-large-expansion.md`
+- `notes/a05-linear-matching-sharpness-from-nonlinear-fixed-h.md`
+- `notes/a05-good-coloring-fixed-ratio-closure.md`
+- `notes/a05-logarithmic-matching-entropy.md`
+
+Structural obstructions / reductions:
+- `notes/a05-rooted-star-broad-label-obstruction.md`
+- `notes/a05-shared-endpoint-pairs-target-scale.md`
+- `notes/a05-heavy-branch-forces-large-matchings.md`
+- `notes/a05-clean-monochromatic-rainbow-matching.md`
+- `notes/a05-canonical-same-prime-bad-level.md`
+- `notes/a05-star-or-matching-dichotomy.md`
+- `notes/a05-matching-entropy-saturation-on-bad-level.md`
+- `notes/a05-row-gap-rainbow-canonical-matching.md`
+
+Matching checkpoints and exact finite regressions are in `checkpoints/` and `experiments/`.
 
 ## NEXT
 
-Attack the rooted heavy-level hypergraphs directly.
+**Highest-value A05 successor: preserve the full canonical cell and attack its signed root reuse, not another selection exponent.**
 
-Primary successor: prove a dichotomy for the trimmed genuine high branch.  Either a near-linear root set has low fixed-level vertex degrees/codegrees, allowing a larger deterministic selector, or high root degrees force an already-paid arithmetic structure.
+Two equivalent interfaces are now live:
 
-The exact interface to seek is a bound for
-[
-d_t(x)=#{(x_2,x_3,x_4):P(x)+P(x_2)-P(x_3)-P(x_4)=t}
-]
-on a large physical subset, not another lower bound on the number of (h,q,R) labels.
+1. **rainbow-sunflower branch:** feed the many reused physical centers and otherwise-disjoint, row/gap/product/determinant-rainbow petals into A01's signed shared-root operator;
+2. **cross-row canonical matching branch:** use the forced distinct (g,j,j',h,A,B,C,R,Omega) rows against A01's row-factorized dual-hyperbola / affine-center harmonic obstruction.
+
+A05 should only return to coloring if a new arithmetic theorem lowers the actual bad-level exponent.  Do not restart generic entropy, rooted-degree, label-only DRC, or static spectral arguments.
 
 ## Integration rule
 
-Do not edit global `STATUS.md` or `HANDOFF.md` from this branch. Mark the Issue ready for integrator review when a substantive result is committed.
-
-
-## THIRD RESULT — shared endpoints self-absorb in the weighted eighth
-
-For arbitrary complex weights, define (D_{\rm disj}(w)) as the absolute contribution of same-level pairs of four-distinct records with eight distinct physical endpoints.  Then
-[
-\int|F|^8\ll_{P,\eta}D_{\rm disj}(w)+M^\eta\|w\|_2^8.
-]
-A specified shared endpoint contributes at most
-[
-\|w\|_2^2\int|F|^6.
-]
-The binary weighted fourth moment and (L^4)-(L^8) interpolation absorb this into the left side.
-
-**Impact:** the rooted-star obstruction is only an obstruction to the old over-strong max-fixed-level selector criterion.  It is not a genuine weighted \(\Lambda(8)\) barrier.  A05 now reduces exactly to sparsifying the eight-distinct collision form.
-
-## FOURTH RESULT — deterministic unweighted core reaches the natural 3/4 scale
-
-For an ambient (U), let (E_{\rm disj}(U)) be its eight-distinct collision count.  An exact-size conditional-expectation selector of density
-[
-p\asymp\min\{1,(M^\eta N^4/E_{\rm disj}(U))^{1/4}\}
-]
-has
-[
-E_8(P,C)\ll M^\eta|C|^4.
-]
-Hence if (E_{\rm disj}(U)\le N^{5+\delta+o(1)}),
-[
-|C|\ge N^{(3-\delta)/4-o(1)}.
-]
-At fifth scale the exponent is (3/4), exactly matching the generic low-height obstruction already recorded.
-
-This statement is unweighted and not hereditary; the remaining gap is spectral/hereditary control of the eight-distinct form.
-
-## CROSS-WORKSTREAM INPUTS ABSORBED
-
-A01 now supplies subpower multiplicity in exact ((t,j,j')) cells and removes first-prime slope degeneracy.
-
-A04 supplies an (n^{8-o(1)}) eight-root-distinct rectangle reservoir in the actual root-pair graph with an exact rank-four resultant kernel.
-
-A02 removes the rank-four determinant-zero branch and the near-tangent quartic region.
-
-A09 removes the zero mixed-resultant branch and forces (n^{8/5-o(1)}) distinct nonzero mixed-resultant values.
-
-These are all inputs about the **same eight-distinct object** left by the A05 weighted reduction, so they supersede further pointwise rooted-degree work.
-
-## CURRENT NEXT
-
-Try a spectral/paving formulation on the actual root-pair graph for the endpoint-disjoint form.  Preserve A01's ((t,j,j')) almost-injective labels and A04's root provenance; do not collapse back to the abstract ((t,h,q,R)) graph, whose label-only inverse A04 has refuted.
-
-
-## FIFTH RESULT — (3/4) obstruction survives maximal physical expansion
-
-For the pure cube,
-[
-A=[1,P]cup(P+1)[1,P],qquad M=P(P+1),qquad |A|=2P,
-]
-has
-[
-|2A-2A|ge P^2asymp |A|^2,
-]
-yet any hereditary diagonal core (Csubset A) satisfies
-[
-|C|le |A|^{3/4+o(1)}.
-]
-Indeed heredity applies to each of the two blocks separately, and each block has only (O(P^3)) four-cube sums.
-
-Thus large physical additive expansion alone cannot produce a near-linear A05 core.
-
-Durable proof:
-`notes/a05-three-quarter-obstruction-with-large-expansion.md`.
-
-## SIXTH RESULT — matching-number criterion; the hereditary selector has no (B_3) barrier
-
-For each scalar level (t), let (
-u_t) be the matching number of the four-distinct record hypergraph.  If
-[
-sup_t
-u_tle K,
-]
-then
-[
-int|F|^8ll M^eta(1+K^2)|w|_2^8
-]
-for all complex weights.
-
-Mechanism: a maximal level matching gives a vertex cover of at most (4K) physical roots.  Group the level coefficient by one assigned cover root, apply Cauchy, reduce to a shared-root sixth moment, then self-absorb by the binary fourth moment and (L^4)-(L^8) interpolation.
-
-Consequently, if every ambient fixed level has at most (B) four-distinct records, an exact-size selector with
-[
-p^4Ble1/4
-]
-and (L=Clog M) avoids every (L)-matching with positive probability: an (L)-matching uses exactly (4L) distinct roots, and the union over (O(M^3)) levels costs
-[
-O(M^3(p^4B)^L)<1.
-]
-Conditional expectation derandomizes the exact-cardinality choice.
-
-Therefore A05 obtains a hereditary weighted core
-[
-oxed{|C|gg N B^{-1/4}.}
-]
-
-If (B=N^{eta+o(1)}), the core exponent is
-[
-1-eta/4.
-]
-
-Current (B=N^{2+o(1)}) recovers (N^{1/2-o(1)}).  If A07 proves the generic nonzero fixed-level target (B=N^{1+o(1)}), A05 immediately upgrades to
-[
-N^{3/4-o(1)},
-]
-not the earlier (2/3).  The old rooted (B_3) exposure barrier was entirely an artifact of controlling raw level multiplicity instead of endpoint-disjoint matching number.
-
-Durable proof:
-`notes/a05-matching-selector-hereditary-weighted.md`.
-
-## REFINED NEXT
-
-The genuinely relevant fixed-level question is now:
-
-> can the counterexample residual support a polynomially large same-level matching of genuine four-distinct records after the already-paid affine-line / resultant / first-prime cuts?
-
-Generic affine-line families can have large same-level matchings, but their constant cross-gaps fall into the existing factor-divides-resultant cut.  A residual large matching with all local cuts survived is the correct obstruction to search for.
-
-A05 should coordinate with A07/A08 on this exact matching question; do not spend further effort on rooted degree.
+Do not edit global `STATUS.md` or `HANDOFF.md` from this branch.  Expose substantive branch-local results to the integrator through Issue #6 / branch commits.
