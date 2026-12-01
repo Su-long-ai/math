@@ -1,0 +1,40 @@
+name: A01 regression suite
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/a01-signed-dispersion
+    paths:
+      - 'notes/a01-*.md'
+      - 'checkpoints/a01-*.md'
+      - 'experiments/a01_*.py'
+      - '.github/workflows/a01-regression-suite.yml'
+
+jobs:
+  regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run A01 exact regressions
+        shell: bash
+        run: |
+          set -euxo pipefail
+          for f in \
+            experiments/a01_typeii_dictionary_checks.py \
+            experiments/a01_cross_sign_defect_checks.py \
+            experiments/a01_pair_gap_checks.py \
+            experiments/a01_determinant_norm_checks.py \
+            experiments/a01_row_translation_scan.py \
+            experiments/a01_cofactor_chirp_checks.py \
+            experiments/a01_fixed_gap_norm_checks.py \
+            experiments/a01_joint_determinant_fibre_checks.py \
+            experiments/a01_rich_star_omega_checks.py \
+            experiments/a01_three_code_hyperbola_checks.py
+          do
+            python "$f"
+          done
