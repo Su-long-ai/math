@@ -250,3 +250,116 @@ estimate is not competitive.
    cross-prime theorem and integrate immediately.
 3. If no transfer exists, formulate and try to refute the precise weighted
    cross-prime statement using A08-style actual-root countermodels.
+
+
+## CHECKPOINT 6 — near-injective two-potential code
+
+Files:
+- notes/a03-two-potential-code.md
+- experiments/a03_two_potential_code_checks.py
+- checkpoints/a03-two-potential-code.md
+
+Define
+A=phi(x)+phi(w), B=phi(y)+phi(z), phi(u)=3au^2+2bu.
+Then X=A-B and Y=3aTau+2bSigma=A+B.
+
+Completing the square shows a fixed pair-potential sum has M^eta actual
+root-pair lifts, hence every fixed (A,B) has M^eta four-root lifts without
+fixing the scalar level. For any marked family of mass H,
+
+sum_{A,B} m(A,B)^2 << M^eta H.
+
+For two records and their cross-switch,
+
+W_square=-DeltaA DeltaB,
+4W_square=(DeltaX)^2-(DeltaY)^2.
+
+Thus the centered label is the product of differences of two physical,
+near-injective quadratic pair-potential coordinates.
+
+## CHECKPOINT 7 — genuine first-prime layer saturation
+
+Files:
+- notes/a03-first-prime-layer-saturation.md
+- checkpoints/a03-first-prime-layer-saturation.md
+
+On a dyadic upper band B_lambda>=n^(5+delta), the one-prime ell^2 inverse
+forces all but an n^(-delta/2+o(1)) fraction of the genuine first-prime
+interval
+
+p ~ lambda^4 n^2/D
+
+to be heavy-rich. Every heavy-rich p carries
+
+H_p >> lambda^4 n^2
+
+actual heavy four-distinct p-marked records.
+
+For lambda>=n^(-delta/16),
+
+N_rich >= n^(2-delta/4-o(1)),
+H_p    >= n^(2-delta/4-o(1)).
+
+By checkpoint 6, each such prime occupies the same scale of distinct
+(A,B)-coded physical edges. This proves that the residual is genuinely
+many-color: almost the whole first-prime band is populated, but each single
+color remains only baseline-dense.
+
+## CHECKPOINT 8 — same-level centered fibres improve from n^4 to n^3
+
+Files:
+- notes/a03-third-scale-centered-fibre.md
+- checkpoints/a03-third-scale-centered-fibre.md
+
+For pair vertices U=(x,w), write
+T(U)=P(x)+P(w), Phi(U)=phi(x)+phi(w).
+Let A(tau,xi) count pair-pairs with DeltaT=tau and DeltaPhi=xi.
+
+Using the existing true fixed-level ordinary-square curve theorem,
+
+A(tau,xi) << M^eta n
+
+whenever tau!=0 and xi!=0. Also
+
+sum_tau A(tau,xi) << M^eta n^2.
+
+For same-level record pairs the outer and inner cubic pair shifts coincide,
+while W_square=-xi zeta. Thus for fixed W!=0 and tau!=0,
+
+N_same^*(W) << M^eta n^3.
+
+The exceptional sectors W=0 or tau=0 have total mass only M^eta n^4.
+Consequently for same-level mass T above the fifth scale,
+
+sum_W N_same(W)^2 << M^eta n^3 T,
+
+and after the fourth-scale deletion
+
+#supp(W_square) >> M^(-eta) T/n^3.
+
+Hence:
+- full T>=n^(5+delta) forces n^(2+delta-o(1)) exact centered values;
+- retained marked same-prime reservoir >=n^(5+delta/2-o(1)) forces
+  n^(2+delta/2-o(1)) exact centered values.
+
+This gains one complete power of n over checkpoint 4 and pushes exact
+centered support beyond one first-prime residue space p~n^(2-o(1)).
+
+## UPDATED LIVE BARRIER
+
+A02 has now paid every one-coordinate assigned-prime degeneration, so the
+surviving same-(p,t) cross-switch reservoir satisfies
+
+p does not divide xi*zeta=W_square.
+
+A01 supplies a super-fifth same-(p,t) reservoir and strong cofactor
+determinant separation. A09 independently reaches n^(6-o(1)) exact raw and
+centered four-coordinate code support.
+
+The only substantive A03 survivor is assigned-prime nonzero multiplicative
+correlation: many broad exact products W_square may still collapse modulo
+their own prime colors.
+
+Highest-value next step: combine checkpoint 8's third-scale exact W fibre
+with A01's row-normalized determinant/cofactor orthogonality. Do not return
+to generic resultant energy, quotient energy, gcd, or uncolored incidence.
