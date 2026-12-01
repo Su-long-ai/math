@@ -1255,3 +1255,156 @@ row graph at that scale.
 
 Any new argument must distinguish A08.17's sharp linear complete-row graph
 from the hypothetical superlinear cell.
+
+
+### 24. Lifted cubic score strip: exact arithmetic form of the active-row theorem
+
+For every cleaned root write
+\[
+P(x)=r_x+p q_x,\qquad 0\le r_x<p,
+\]
+and \(Z_x=(r_x,q_x)\).
+
+Every nonzero chord score has a unique code
+\[
+P(x)-P(y)=g+pk,\qquad 1\le g\le p-1.
+\]
+Then for \(t=pL\),
+\[
+C_g(pL)=\sum_k m_p(g,k)m_p(g,k-L),
+\]
+and
+\[
+R_p(pL)
+=
+\#\{g:\exists k,\ (g,k),(g,k-L)\text{ are physical chord scores}\}.
+\]
+
+Moreover
+\[
+(g,k)=Z_x-Z_y+\varepsilon_{xy}(p,-1),
+\qquad \varepsilon_{xy}\in\{0,1\}.
+\]
+Thus two same-row chords with exact carry \(pL\) satisfy
+\[
+\boxed{
+Z_x-Z_y-Z_z+Z_w=(mp,L-m),
+\qquad m\in\{-1,0,1\}.
+}
+\]
+
+Hence A05's hypothetical
+\[
+R_{p_0}(t_0)\ge n^{1+\delta/2-o(1)}
+\]
+forces one fixed target vector on one \(n\)-point lifted cubic graph to carry
+that many distinct folded horizontal chord-difference classes.
+
+Durable:
+- \`notes/a02-lifted-cubic-score-strip.md\`
+- \`experiments/a02_lifted_cubic_score_strip.py\`
+- \`checkpoints/a02-lifted-cubic-score-strip.md\`
+
+### 25. The first prime is forced entirely into the reduced primitive determinant
+
+Absorbing A07's normal form
+\[
+\tau=sa-rb,
+\]
+the sectors \(p\mid s\), \(p\mid r\), and (after \(p\nmid sr\))
+\(p\mid a,b\) each cost only \(M^\eta n\) on the genuine first-prime scale.
+
+Thus every superlinear surviving level may assume
+\[
+p\nmid srab.
+\]
+
+Writing
+\[
+s=gs_0,\ r=gr_0,\ a=ha_0,\ b=hb_0,
+\]
+A07 gives
+\[
+s_0a_0-r_0b_0=\tau/(gh).
+\]
+Since \(p\nmid gh\) and \(p\mid\tau\),
+\[
+\boxed{
+p\mid s_0a_0-r_0b_0,
+\qquad
+p\nmid s_0r_0a_0b_0.
+}
+\]
+
+So the primitive matrix
+\[
+\begin{pmatrix}
+s_0&r_0\\
+b_0&a_0
+\end{pmatrix}
+\]
+has nonzero integer determinant, rank one modulo the genuine first prime,
+and all four entries units.  The first prime cannot hide in pair-sum,
+cofactor, or derivative-conductor factors.
+
+Durable:
+- \`notes/a02-first-prime-reduced-determinant.md\`
+- \`experiments/a02_first_prime_reduced_determinant.py\`
+- \`checkpoints/a02-first-prime-reduced-determinant.md\`
+
+### 26. Fixed pair-sum fibres are divisor-sized off one paid resonance
+
+For one depressed nonzero level and pair sums
+\[
+s=x+w,\qquad r=y+z,
+\]
+internal differences \(u=x-w,\ v=y-z\) satisfy
+\[
+3su^2-3rv^2
+=
+4\tau-s(s^2+4\kappa)+r(r^2+4\kappa).
+\]
+
+If the right side is nonzero, the uniform quadratic-norm theorem gives only
+\(M^{o(1)}\) completions for fixed \((\tau,s,r)\).
+
+If it vanishes,
+\[
+4\tau=(s-r)(s^2+sr+r^2+4\kappa),
+\]
+so \(s-r\mid4\tau\) and there are only \(M^{o(1)}\) resonant \((s,r)\).
+Each such fibre has at most \(2n\) actual records, so the entire zero-norm
+sector costs \(M^{o(1)}n\).
+
+Therefore
+\[
+m_\tau
+\ll
+M^{o(1)}
+\bigl(
+n+|\mathcal P_\tau|
+\bigr),
+\]
+where \(\mathcal P_\tau\) is the nonresonant realized pair-sum support.
+
+A superlinear bad level / active-row witness family thus forces a
+superlinear number of distinct nonresonant pair-sum pairs \((s,r)\).
+
+Durable:
+- \`notes/a02-pair-sum-plane-fibres.md\`
+- \`experiments/a02_pair_sum_plane_fibres.py\`
+- \`checkpoints/a02-pair-sum-plane-fibres.md\`
+
+### UPDATED NEXT
+
+The live A02 object is now two-dimensional:
+
+> count the large nonresonant \((s,r)\)-support on one fixed nonzero level
+> when every physical completion is a \(p\)-unit primitive matrix whose
+> fixed integer determinant is divisible by the genuine large first prime.
+
+Internal pair differences are only divisor-sized fibres and should no longer
+be treated as free variables.
+
+The next attack is a congruence-restricted determinant/incidence theorem on
+the \((s,r)\)-plane, retaining the physical quadratic-norm completion.
