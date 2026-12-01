@@ -39,6 +39,7 @@ jobs:
             experiments/a01_endpoint_transition_chirp_checks.py \
             experiments/a01_rank_one_chirp_obstruction.py \
             experiments/a01_primitive_determinant_checks.py \
+            experiments/a01_derivative_refined_lane_checks.py \
             experiments/a01_lifted_root_carry_checks.py
           do
             python "$f"
