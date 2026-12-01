@@ -1,0 +1,66 @@
+# Checkpoint: every bad fixed level has a reciprocal two-scale normal form
+
+**A07 status: PROVED reduction; full generic nonzero fixed-level target
+remains OPEN.**
+
+Let a fixed nonzero four-distinct level contain \(m\) records at ambient
+height \(M\), with \(n\) physical roots.  For small fixed \(\varepsilon>0\)
+put
+\[
+H=\frac{m}{M^\varepsilon n},
+\qquad
+U=\frac{M}{H}.
+\]
+
+Combining the all-six short-pair bound, the primitive determinant strip,
+the pair-sum-gcd tail, and the derivative-conductor tail shows that after
+deleting \(o(m)\) records one may simultaneously assume
+\[
+\min_{i<j}|u_i-u_j|>H,
+\]
+\[
+|s|,|r|>H,
+\qquad
+|a|,|b|,|A_1|,|B_1|\gg H^2,
+\]
+\[
+|s_0|,|r_0|,|a_0|,|b_0|>H,
+\]
+\[
+g=(s,r)<U,
+\qquad
+(s,a),(r,b)<U,
+\]
+and
+\[
+|R|>H^4.
+\]
+
+The new elementary gcd tail used here is
+\[
+\#\{g=(s,r)\ge G\}
+\ll M^\eta n(1+M/G).
+\]
+
+At critical height \(M\asymp n^2\), a bad
+\[
+m\ge n^{1+\delta}
+\]
+level therefore has the normal form
+\[
+\boxed{
+H=n^{\delta-o(1)},\qquad
+U=n^{2-\delta+o(1)},\qquad HU=M.
+}
+\]
+
+So the remaining integer obstruction lies in a reciprocal two-scale
+annulus: no close roots, no small primitive determinant entries, and no
+almost-maximal pair-sum gcd / derivative conductor.
+
+Proof:
+notes/a07-excess-scale-balanced-normal-form.md.
+
+**NEXT:** combine this annulus with the p-adic depth-one reduction on genuine
+first-prime levels; on no-prime levels, attack the fixed determinant directly
+inside the same \(H\)-to-\(U\) window.
