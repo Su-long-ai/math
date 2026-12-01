@@ -199,6 +199,89 @@ occupy
 \]
 distinct nonresonant \((\Delta t,\Delta h,\Delta q)\) shifts.
 
+
+### PROVED 7 — physical ruling arithmetic removes the Jing–Wu line loss
+
+A09 re-runs the Jing--Wu partition proof on the actual pair-moment surface
+and replaces its general affine-line wall estimate by the physical
+fixed-sum arithmetic.
+
+For every finite physical moment subset
+\[
+X\subseteq
+\{(x+w,x^2+w^2,P(x)+P(w)):x,w\in A\},
+\]
+\[
+\boxed{
+E_+(X)\ll_{P,\varepsilon,\eta}M^\eta|X|^{2+\varepsilon}.
+}
+\]
+
+The key points are:
+
+- the moment surface has trivial translation stabilizer;
+- every surface line is a fixed-sum ruling;
+- on such a ruling,
+  \[
+  2u=(2x-s)^2+s^2,
+  \]
+  so hereditary line energy is \(M^\eta|L|^2\) by the
+  sum-of-two-squares divisor bound;
+- nonlinear partition-wall curves have bounded nonzero difference fibres
+  by Bézout.
+
+For the active outer moment set this gives
+\[
+E_+(X)\le n^{4+o(1)},\qquad
+|X-X|\ge n^{4-o(1)}.
+\]
+After trimming high shift multiplicities, checkpoint 4's popular outer
+pair-pairs occupy
+\[
+\boxed{n^{4-o(1)}}
+\]
+distinct nonresonant \((\Delta t,\Delta h,\Delta q)\) shifts.
+
+Together with the \(n^{3/2-o(1)}\) raw resultant-difference support per
+popular pair, this gives at least
+\[
+n^{11/2-o(1)}
+\]
+distinct \((\Delta t,\Delta h,\Delta q,\Delta R)\) tuples.
+
+### PROVED 8 — A03 centered joint code is \(n^{6-o(1)}\)
+
+A03 checkpoint 5 proves that every popular nonresonant outer fan has
+\[
+n^{2-o(1)}
+\]
+centered \(W_\square\)-values and fixed-\(W_\square\) fan fibre
+\(n^{2+o(1)}\).
+
+Checkpoint 7 makes the outer shift multiplicity \(n^{o(1)}\).  Hence on the
+retained popular rectangle family:
+\[
+\boxed{
+\#\{(\Delta t,\Delta h,\Delta q,W_\square)\}
+\ge n^{6-o(1)},
+}
+\]
+\[
+\boxed{
+N(\Delta t,\Delta h,\Delta q,W_\square)
+\le n^{2+o(1)},
+}
+\]
+and
+\[
+\boxed{
+\sum N^2\le n^{10+o(1)}.
+}
+\]
+
+This improves A03's previous \(n^{5-o(1)}\) support /
+\(n^{11+o(1)}\) energy by one full power of \(n\).
+
 ## IMPACT
 
 Checkpoint 2 turns the nondegenerate A04 bilinear branch from a qualitative
@@ -302,22 +385,28 @@ Checkpoint-2 commits:
 
 ## NEXT
 
-Checkpoint 6 changes the scale of the live residual.
+The strongest current exact code is now the centered one:
+\[
+n^{6-o(1)}
+\text{ distinct }
+(\Delta t,\Delta h,\Delta q,W_\square)
+\]
+with joint energy \(n^{10+o(1)}\).
 
-The popular marked two-path family is now spread over
-\(n^{3-o(1)}\) nonresonant outer moment shifts, while every popular pair
-still has \(n^{2-o(1)}\) actual common neighbors and
-\(n^{3/2-o(1)}\) exact resultant-difference support.
+Continue on two precise interfaces only:
 
-Highest-yield successors:
+1. **cross-prime attachment:** combine this near-minimal centered/shift code
+   with A02's natural coordinates and first-prime numerator bridge.  The
+   missing theorem must couple the genuine prime mark to the exact centered
+   code; another one-label energy bound is not competitive.
+2. **Hu-2026 compressed-cell threefold audit:** for
+   \[
+   4ht+12aR-3aq^2-4bhq-ah^4-4ch^2=0,
+   \]
+   the top-level intrinsic exponent is \(7/3\), the global stabilizer is
+   trivial, and the only affine lines are fixed-\((h,q)\) lines.  Quantify
+   the finite-degree flag loss.  Use Hu only if it beats checkpoint 8 after
+   that loss; otherwise record the exact fixed-\((h,q)\) barrier and reject
+   it as a complete successor.
 
-1. retain the quantitative Jing--Wu line parameter
-   \(\Lambda_F(X)\): if the active fixed-sum ruling occupancy is \(L\), then
-   the same proof gives shift support \(\gg n^{4-o(1)}/L\);
-2. test whether existing true pair-footprint / heavy-level trims force
-   \(L=o(n)\) on the actual high branch;
-3. otherwise search only for a weighted theorem that combines these
-   \(n^{3-o(1)}\) shift directions with the shifted-A03 cubic projection
-   \(Aq+Bt+H(h)=0\).
-
-Generic one-shift incidence bounds are no longer competitive.
+Do not return to generic BSG, multiplicative energy, or uncolored incidence.
