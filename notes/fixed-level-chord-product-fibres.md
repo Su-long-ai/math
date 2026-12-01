@@ -189,3 +189,42 @@ This theorem does **not** bound the number of distinct \(J\)'s.  Indeed a hypoth
 The successor is therefore not another fixed-\(J\) fibre estimate.  It is a cross-\(J\) incidence/energy statement using (16), ideally together with the broad resultant support and the smooth first-prime mark.
 
 Exact finite regressions are in experiments/fixed_level_chord_product_checks.py.
+
+
+## 6. Both opposite-sign matchings are simultaneously sparse
+
+There are two perfect matchings between the two positive and two negative slots.  In transformed coordinates define
+\[
+A=(u_1-u_2)(u_4-u_3),\qquad
+B=(u_1-u_3)(u_4-u_2). \tag{17}
+\]
+The theorem above applies to \(A\) directly (up to the harmless orientation sign in \(J\)), and after swapping the two negative slots it applies identically to \(B\).
+
+For each matching the resonant set has pointwise mass \(O(M^\eta n)\).  Hence, on any fixed-power superlinear level, delete the union of the two target-sized resonant sets.  On the surviving family,
+\[
+\max_A m_{\tau,A}\ll M^\eta,\qquad
+\max_B m_{\tau,B}\ll M^\eta. \tag{18}
+\]
+But the four-point resultant factors exactly as
+\[
+\boxed{R=AB.} \tag{19}
+\]
+The existing fixed-resultant theorem also gives
+\[
+\max_R m_{\tau,R}\ll M^\eta. \tag{20}
+\]
+
+Therefore a hypothetical superlinear fixed level contains, after target-sized deletion, a bounded-degree bipartite factor graph
+\[
+A\longleftrightarrow B,\qquad R=AB,
+\]
+with
+\[
+|E|=m_\tau^{\rm good},\qquad
+|V_A|,|V_B|,|\{R\}|\gg M^{-\eta}|E|. \tag{21}
+\]
+So the residual is not merely broad in resultants: it is simultaneously broad in **both internal factors of each resultant**.
+
+This is a sharper interface with the resultant-energy workstream.  Any successful multiplicative-energy or gcd argument may now work at the factor level instead of treating \(R\) as an opaque quartic value.  In particular, concentration on a bounded menu of either opposite-sign gap product is already impossible at a bad nonzero fixed level.
+
+The newest main-branch smooth-secant cleanup is compatible with this reduction: its retained first-prime records have both chord gaps, \(h\), \(R\), and the secant determinant nonzero modulo the mark, and it may additionally avoid any bounded menu of finite-field secant slopes.  This does not solve levels such as \(\tau=\pm1\), which have no useful prime divisor; the factor-graph theorem is integer and applies uniformly to every nonzero \(\tau\).
