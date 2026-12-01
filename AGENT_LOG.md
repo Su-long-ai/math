@@ -1860,3 +1860,62 @@ Audit only directional/fibrewise/conditional additive-energy or Fourier-
 complexity theorems that preserve the distinguished slice
 \(\Delta g=0\).  Any theorem whose first step sums all displacement
 directions is automatically too weak at the live scale.
+
+
+### REJECTED 29 — Browning--Verzobio side-condition determinant method misses the critical pair-sum scale
+
+Browning--Verzobio 2025, Theorem 1.2, is the closest general determinant-
+method theorem found to A02's new primitive-matrix formulation.  In an equal
+box it uses
+\[
+K=
+B^{1/\sqrt{m_1+m_2+m_3}}
+q^{-m_1/[2(m_1+m_2+m_3)^{3/2}\deg g]}
+\]
+and covers the congruence-restricted points by \(O(KB^\epsilon)\) bounded-
+degree curves plus \(O(K^2B^{2\epsilon})\) exceptions.
+
+Even granting the optimistic relevant model
+\[
+m=(3,0,0),\qquad \deg g=2,\qquad q=p\asymp B,
+\]
+one gets
+\[
+K=B^{\sqrt3/4}=B^{0.433\ldots},
+\qquad
+K^2=B^{0.866\ldots}.
+\]
+This is far above the critical active-row/pair-sum threshold
+\[
+n^{1+\delta}=B^{1/2+\delta/2}.
+\]
+
+Their specialized quadric estimate likewise stays at \(B^{1+o(1)}\) when
+the large coefficient/modulus is only \(\asymp B\).
+
+Structurally, A02's
+\[
+p\mid s_0a_0-r_0b_0
+\]
+is the modular shadow of the same exact fixed-level identity
+\[
+s_0a_0-r_0b_0=\tau/(gh),
+\]
+not an independent side condition.  Applying a generic congruence-side
+determinant method therefore loses the divisor-sized physical completion
+fibres already proved by A02.
+
+Durable files:
+- notes/a09-browning-verzobio-determinant-audit.md
+- checkpoints/a09-browning-verzobio-determinant-audit.md
+
+Commits:
+- cf1e917e849f2bb5d52878145e628fb535a1ca32
+- 9487b2fbcaaedfbf02a50128d534b1b1418825df
+
+## NEXT — updated after checkpoint 29
+
+Search fixed-determinant / rank-one-mod-\(p\) primitive matrix incidence
+theorems and projective-slope collision bounds.  The useful output must count
+distinct physical pair-sum/slope classes directly at \(n^{1+o(1)}\), rather
+than all ambient points on a low-degree surface.
