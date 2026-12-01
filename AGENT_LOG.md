@@ -422,3 +422,229 @@ mutual-Sidon/nontranslation row kernels.
 
 Do not return to single-row estimates, positive root-reuse counts, or generic
 selector entropy.
+
+
+## 2026-12-02 continuation — one-prime multi-carry frontier
+
+### PROVED 16 — popular-record exact-switch fan
+
+Inside the dense endpoint-disjoint active-row graph of one exact ((p_0,t_0))
+cell, the total number of exact-(t_0) row records is only
+[
+sum_g C_g(t_0)le M^{o(1)}n^2.
+]
+Choosing one endpoint-disjoint witness per row edge therefore gives one fixed
+record (r_ast) incident to
+[
+n^{delta-o(1)}
+]
+different partner rows.
+
+After deleting the standard exceptional same-sign pair-score target, fixing
+(r_ast,t_0) and one exact switching frequency (	au) leaves only
+(M^{o(1)}) partner records. Hence the fan occupies
+[
+n^{delta-o(1)}
+]
+different exact integer switching frequencies.
+
+Durable:
+- notes/a05-popular-record-exact-switch-fan.md
+- checkpoints/a05-popular-record-exact-switch-fan.md
+
+### PROVED 17 — fully rainbow same-((p,t)) physical cycle
+
+From
+[
+R_{p_0}(t_0)ge n^{1+delta/2-o(1)}
+]
+active score rows, choose one record per row and use one physical chord as a
+graph edge.  The existing Janzer conflict-cycle theorem, together with A07/A01
+rooted and fixed-value fibre bounds, gives for every fixed
+(k) with (1/k<delta/2) a (2k)-cycle such that:
+
+- all (6k) physical roots are distinct;
+- all records have the same genuine first prime (p_0) and exact level (t_0);
+- the cycle is simultaneously rainbow in
+  [
+  g,h,A,B,C,R,Omega,N
+  ]
+  (and the exact same-sign side score after deleting its one exceptional target).
+
+Durable:
+- notes/a05-fully-rainbow-active-row-cycle.md
+- checkpoints/a05-fully-rainbow-active-row-cycle.md
+
+### PROVED 18 — superlinear rows concentrate on one primitive conductor
+
+Fixed ((t_0,Omega))-fibres are (M^{o(1)}).  Pigeonholing
+[
+d=gcd(t_0,Omega)
+]
+over divisors of the fixed (t_0) leaves
+[
+n^{1+delta/2-o(1)}
+]
+different active rows with the same
+[
+t_0=dT,qquad Omega=dD,
+qquad p_0mid T,qquad p_0
+mid dD,
+]
+and with (D) still taking that many distinct values.
+
+They satisfy
+[
+d(T+D)=h_-q_+,qquad d(T-D)=h_+q_-.
+]
+If (r=h_+/h_-pmod{p_0}), then
+[
+4gequiv dD(r-r^{-1})pmod{p_0},
+]
+so fixed ((g,D)) has at most two modular light-cone slopes.
+
+Durable:
+- notes/a05-primitive-conductor-active-rows.md
+- checkpoints/a05-primitive-conductor-active-rows.md
+
+### PROVED 19 — Lai--Wu saving survives first-prime coloring
+
+A09's new fixed-power two-phase bound gives, at (Masymp n^2),
+[
+sum_{t,h}m_{t,h}^2ll n^{5-ho+o(1)},
+qquad
+ho=1/23750.
+]
+After assigning one real first-prime color to every record,
+[
+sum_{p,t,h}m_{p,t,h}^2
+le
+sum_{t,h}m_{t,h}^2,
+]
+so the same saving survives without paying for the number of primes.
+
+With
+[
+mathsf H(p,t)
+=
+m_{p,t}^2/sum_hm_{p,t,h}^2
+]
+and (W_p(t)le m_{p,t}/n^2), cells with
+[
+mathsf H(p,t)le n^{ho+delta/2-arepsilon}
+]
+are power-negligible in the normalized colored energy.
+
+Thus the canonical cell can be chosen simultaneously with
+[
+W_{p_0}(t_0)ge n^{-1+delta/2-o(1)},
+]
+[
+E^{m disj}_{p_0,t_0}ge n^{-2+delta-o(1)},
+]
+[
+R_{p_0}(t_0)ge n^{1+delta/2-o(1)},
+]
+and
+[
+oxed{
+mathsf H(p_0,t_0)
+ge n^{1/23750+delta/2-o(1)}.
+}
+]
+
+Durable:
+- notes/a05-lai-wu-colored-defect-dispersion.md
+- checkpoints/a05-lai-wu-colored-defect-dispersion.md
+
+### PROVED 20 — one genuine prime is supercritical across many exact carries
+
+Since
+[
+R_p(t)ge M^{-o(1)}n^2W_p(t),
+]
+the normalized lower implies
+[
+sum_{p,t}R_p(t)^2
+ge
+n^{5+delta/2-o(1)}.
+]
+There are at most (n^{2+o(1)}) first primes in the relevant band, so one
+genuine prime (p_ast) satisfies
+[
+oxed{
+mathcal I(p_ast)
+=
+sum_{t
+e0}R_{p_ast}(t)^2
+ge
+n^{3+delta/2-o(1)}.
+}
+]
+
+This is exactly A09's sharp physical support target: a theorem
+[
+mathcal I(p)ll n^{3+o(1)}
+]
+would close the support form of the zero mode.
+
+Durable:
+- notes/a05-one-prime-multicarry-support-excess.md
+- checkpoints/a05-one-prime-multicarry-support-excess.md
+
+### PROVED 21 — sharp-linear versus fixed-row multi-carry dichotomy
+
+Dyadically regularize the active-row counts (R_{p_ast}(t)):
+[
+|mathcal T|S^2
+ge
+n^{3+delta/2-o(1)}.
+]
+
+If (S) is genuinely superlinear in (n), use the single-carry fully-rainbow
+machinery above.
+
+If instead every relevant carry stays at the A08-sharp pointwise-linear scale
+(Sle n^{1+o(1)}), then
+[
+|mathcal T|ge n^{1+delta/2-o(1)}
+]
+and the row--carry incidence count is at least
+[
+n^{2+delta/2-o(1)}.
+]
+Hence one fixed score row (g_ast) participates in
+[
+oxed{
+n^{delta/2-o(1)}
+}
+]
+different exact carries and necessarily has
+[
+N_{g_ast}ge n^{delta/4-o(1)}.
+]
+
+Durable:
+- notes/a05-pointwise-linear-multicarry-dichotomy.md
+- checkpoints/a05-pointwise-linear-multicarry-dichotomy.md
+
+## UPDATED NEXT — fixed-row multi-carry provenance
+
+A08.17 proves the pointwise linear active-row scale is genuinely sharp even
+at critical height; do not pursue a sublinear (R_p(t)) theorem.
+
+The exact live alternatives are now:
+
+1. one superlinear carry, already reduced to a bounded fully-rainbow physical
+   cycle / dense row graph; or
+2. one fixed medium score row (g_ast) participating in
+   (n^{delta/2-o(1)}) different exact carries at one genuine prime.
+
+Attack branch 2 by retaining the normalized lift set
+[
+K_g={(omega-g)/p}
+]
+of the central row and using that each selected difference in
+(K_{g_ast}-K_{g_ast}) is simultaneously realized by another genuine
+cubic score row.  Abstract large-difference-set information alone is not
+enough; the gain must come from this shared physical provenance.
