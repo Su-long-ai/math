@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: full pencils and all-denominator translated combs
+
+[Full incidence pencil and scalar combs](checkpoints/full-pencils-and-all-denominator-combs.md): every full physical pencil stays connected on finite shape-base covers; two soft values give the refined moderate-density bound and one physical plus two soft pays at all densities. For any fixed cubic and arbitrary roots, a complete translated denominator-q comb of measure ≤n⁻² satisfies the true eighth endpoint, and every label progression of length ≥n² has target average. The unrestricted global eighth and generic fixed label remain open.
+
 ## Latest checkpoint: all-density closure for the explicit unmarked CM nonic family
 
 **Main scalar eighth and generic fixed defects remain OPEN.** [Proof and exact certificate](checkpoints/complete-explicit-cm-and-binary-limits.md). A full integer parameter norm is a divisor of the already pinned two-root sum to the ninth power times a fixed constant. This eliminates the earlier density cutoff for this component without assuming a rank bound. Also recorded: a two-physical-limit criterion, a rank-three two-window subclass, and limits of adaptive packet and post-lock arguments.

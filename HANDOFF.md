@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+**Latest proof update:** [Full incidence pencil and scalar combs](checkpoints/full-pencils-and-all-denominator-combs.md): every full physical pencil stays connected on finite shape-base covers; two soft values give the refined moderate-density bound and one physical plus two soft pays at all densities. For any fixed cubic and arbitrary roots, a complete translated denominator-q comb of measure ≤n⁻² satisfies the true eighth endpoint, and every label progression of length ≥n² has target average. The unrestricted global eighth and generic fixed label remain open.
+
 **Latest proof update:** [The entire explicit CM nonic family is paid without a density cutoff](checkpoints/complete-explicit-cm-and-binary-limits.md). Its parameter norm divides 23328(x+y)⁹. The two physical-limit criterion applies more generally when its hypotheses hold. **Unrestricted scalar eighth and generic fixed defects remain OPEN.**
 
 **Latest proof update:** [Explicit nonic degree 16 and signed-frequency return profiles](checkpoints/cm-degree-sixteen-and-frequency-returns.md). The CM example is paid at sixth scale down to n≥M^(25/144); a flat true signed dual can still fail minor absorption on a selected slice, and entropy-only locking loses the full prime-label price. **Main scalar eighth and generic fixed defect: OPEN.**
