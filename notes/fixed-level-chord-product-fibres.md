@@ -386,3 +386,53 @@ The associated pair-projection collision budgets are
 \ll M^\eta m_\tau. \tag{34}
 \]
 Hence a bad fixed level is not only broad in each coordinate separately; every two-coordinate projection is also almost collision-free.
+
+
+## 9. The full three-product map has absolute fibre at most 48
+
+The three coordinates are not only pairwise sparse: together they give a uniformly finite algebraic coordinate system on every fixed nonzero level.
+
+From (29),
+\[
+T^2=h^2+4C,\qquad
+u^2=h^2-4B,\qquad
+v^2=h^2-4A. \tag{35}
+\]
+Substitute these squares into (30) and divide by two:
+\[
+8\tau
+=
+5h^3+6h(C-A-B)+8\kappa h+3Tuv. \tag{36}
+\]
+Squaring once eliminates the three remaining sign choices:
+\[
+\boxed{
+\left(
+8\tau-5h^3-6h(C-A-B)-8\kappa h
+\right)^2
+=
+9(h^2+4C)(h^2-4A)(h^2-4B).
+} \tag{37}
+\]
+As a polynomial in \(h\), the left minus right side has leading term
+\[
+16h^6.
+\]
+Hence it is never the zero polynomial and has at most six complex roots.
+
+For each possible \(h\), equations (35) give at most two choices each for \(T,u,v\).  Then
+\[
+P=(T+h)/2,\quad N=(T-h)/2,\quad
+r=(u+v)/2,\quad s=(u-v)/2
+\]
+and finally the four \(u_i\) are uniquely recovered.  Squaring in (37) can only add spurious candidates, so it is harmless for an upper bound.
+
+Therefore
+\[
+\boxed{
+m_{\tau,A,B,C}\le48
+} \tag{38}
+\]
+for every fixed cubic, every nonzero transformed scalar level, and every integer triple \((A,B,C)\).
+
+This exact degree bound is independent of the sparse set \(A\), the ambient height \(M\), and all divisor estimates.  It makes the surviving fixed-level family a bounded-multiplicity 3-partite 3-uniform incidence set on the coordinate classes \(A,B,C\), with pair codegrees \(M^{o(1)}\) from (31)--(33).
