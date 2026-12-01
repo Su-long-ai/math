@@ -134,3 +134,75 @@ Exploit the joint three-product image rather than prove another one-coordinate f
 1. derive exact algebraic relations among \(A,B,C,\tau\) and a minimal extra sign/centre parameter;
 2. test whether fixing two of \(A,B,C\) leaves only divisor-many records, and whether low additive/multiplicative energy in the three projected supports follows;
 3. absorb main's latest free secant-slope cleanup when a prime mark exists, but keep an integer route valid for \(\tau=\pm1\) and other levels with no useful large prime divisor.
+
+
+## UPDATE — rooted factorization, corrected tangent cut, and bad-level pair normal form
+
+Three further A07 reductions are now proved.
+
+### Rooted row factorization
+
+After depressing the cubic,
+\[
+\tau-[f(x)-f(x-h)]
+=
+3(u_2+u_3)(u_2-x+h)(u_3-x+h).
+\]
+Hence for four-distinct records
+\[
+d_{\tau,h}(x)\ll M^\eta
+\]
+in every slot.  A high-degree physical root must therefore spread over \(M^{-o(1)}d_\tau(x)\) ordinary defects.
+
+The same root-level conclusion holds for both internal resultant factors:
+\[
+d_{\tau,A}(x),\ d_{\tau,B}(x)\ll M^\eta.
+\]
+Thus a high-degree root must be simultaneously broad in \(h,A,B\).
+
+### General-cubic corrected tangent excess
+
+For the depressed cubic the fixed-level resultant surface is
+\[
+12R=h^4+4\kappa h^2+3q^2-4\tau h.
+\]
+Subtracting the exact quadratic correction \(4\kappa(H-h)^2\) from the raw tangent excess restores
+\[
+\mathcal E^\sharp
+=
+(H-h)^2(H^2+2hH+3h^2)+3(Q-q)^2.
+\]
+Therefore the A02 \(K^{3/4}\) near-tangent cut holds for every fixed cubic.
+
+### Quadratically abundant generic pairs
+
+If one nonzero level has \(m\ge n^{1+\delta}\) records, then after target-sized one-record deletions there remain \((1-o(1))m^2\) ordered pairs that are simultaneously:
+- eight-root-distinct;
+- outside all three one-product resonances;
+- separated by \(>m^{1-\rho}\) in each of \(A,B,C,R\);
+- corrected tangent excess \(>m^{4/3-\rho}\);
+- nondegenerate in A03's quartic row coordinate \(C_\tau(h)-C_\tau(h')\).
+
+This is the preferred counterexample normal form.  A08's isolated generic pairs are no longer the right adversary; a true bad level must produce this structure at quadratic abundance.
+
+### Durable additions
+
+- notes/a07-rooted-fixed-level-factorization.md
+- experiments/a07_rooted_fixed_level_factorization.py
+- checkpoints/a07-rooted-fixed-level-factorization.md
+- notes/a07-corrected-tangent-excess.md
+- experiments/a07_corrected_tangent_excess.py
+- checkpoints/a07-corrected-tangent-excess.md
+- notes/a07-bad-level-generic-pair-extraction.md
+- checkpoints/a07-bad-level-generic-pair-extraction.md
+
+### Current NEXT
+
+Attack the abundant generic pair reservoir, not isolated records.
+
+Highest-yield interfaces:
+1. try to make A03's second pair-code coordinate \(X^2-X'^2\) pointwise negligible or sparse on the A07 pair reservoir;
+2. combine rooted \(h,A,B\)-dispersion with A04's actual root-pair rectangle reservoir;
+3. use the pairwise low-codegree \((A,B,C)\) projections to force a root-provenance configuration that A02/A03 can bound.
+
+Do not search for another universal algebraic relation among \(A,B,C\): the finite-fibre theorem proves their fixed-level image is full-dimensional.
