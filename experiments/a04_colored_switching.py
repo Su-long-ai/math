@@ -59,6 +59,21 @@ def make_fixture(U0, U1, V0):
 
 
 if __name__ == "__main__":
+    # Degenerate score-preserving reversal checks.
     make_fixture((1, 8), None, (3, 11))
     make_fixture((-4, 7), None, (2, 13))
+
+    # Genuine eight-root-distinct, nonzero-pitch fixture:
+    # t=882, delta=-490, so crossed levels are 1372 and 392.
+    U0 = (-10, 11)
+    U1 = (-8, 10)
+    V0 = (-7, -1)
+    V1 = (-5, -2)
+    assert len(set(U0 + U1 + V0 + V1)) == 8
+    assert level(U0, V0) == 882
+    assert pair_score(U0) - pair_score(U1) == -490
+    assert level(U1, V0) == 1372
+    assert level(U0, V1) == 392
+    check(U0, U1, V0, V1)
+
     print("colored_switching=PASS")
