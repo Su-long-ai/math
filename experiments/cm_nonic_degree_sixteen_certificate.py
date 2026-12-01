@@ -26,6 +26,16 @@ assert full.degree_list()==(16,8,3)
 for i,j in ((2,27),(-3,8),(17,-11)):
     assert S.expand(content*Q.subs({k:i,h:j}) - reduced_at(i,j))==0
 assert Q.subs({k:-S.Rational(5,8),h:-S.Rational(1,64),r:-2})==0
+sign=S.sign(S.Poly(Q,h).LC().subs(r,0))
+# One consistent normalization produces a negative h^3 coefficient at r=0.
+Q=Q if sign==-1 else -Q
+if S.expand(S.rem(Q,D,r)+2592*(2*r+3))!=0:
+    Q=-Q
+assert S.expand(S.rem(Q,D,r)+2592*(2*r+3))==0
+assert S.expand(S.Poly(Q,h).LC()+64*(r-1)**4*(r*r-2*r-1)**3*D**3)==0
+assert max(j+3*l for (i,j,l),coef in S.Poly(Q,r,k,h).terms())==9
+assert S.rem((2*r+3)*(-2*r-1),D,r)==9
+print("PASS complete CM anchor: denominator norm divides 23328*(x+y)^9")
 q0=Q.subs({k:2,h:27})
 for p,expected in ((179,[16]),(31,[1,2,2,11]),(43,[1,2,13])):
     g=S.Poly(q0,r,modulus=p)

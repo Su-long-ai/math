@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: all-density closure for the explicit unmarked CM nonic family
+
+**Main scalar eighth and generic fixed defects remain OPEN.** [Proof and exact certificate](checkpoints/complete-explicit-cm-and-binary-limits.md). A full integer parameter norm is a divisor of the already pinned two-root sum to the ninth power times a fixed constant. This eliminates the earlier density cutoff for this component without assuming a rank bound. Also recorded: a two-physical-limit criterion, a rank-three two-window subclass, and limits of adaptive packet and post-lock arguments.
+
 ## Latest checkpoint: S16 on the explicit CM physical pencil and true return profiles
 
 **Main scalar eighth and generic fixed defects: OPEN.** [Proofs, reproducible certificates and next discriminating steps](checkpoints/cm-degree-sixteen-and-frequency-returns.md). The explicit CM family has geometric slice group S₁₆, lowering its unmarked sixth-scale density threshold to M^(25/144). Aggregate return bounds, a genuine irrational flat-dual obstruction on selected slices, a fixed-input moving-prime filter, and an abstract flat posterior distinguish what still requires actual arithmetic gluing.
