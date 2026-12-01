@@ -8,7 +8,7 @@ Workstream: Counterexample / obstruction laboratory
 
 ## CLAIM
 
-Two exact obstruction statements are now proved.
+Three exact obstruction layers are now proved.
 
 ### A08.1 — separated-resultant pointwise forcing is false
 
@@ -31,36 +31,52 @@ all six cubic-score contrasts are nonzero modulo (p), the two chords lie on
 one nonzero smooth score cubic, and their secant avoids
 (1+3mu^2=0).
 
-Thus even the strengthened smooth generic first-prime locus is compatible with
-the cleaned separated-resultant off-diagonal.
+### A08.3 — common-level taxicab amplification survives all local cuts
+
+A six-way two-cube identity gives 30 four-root records on one exact nonzero
+scalar level.  For every sufficiently large prime (pequiv2pmod3), all 30
+records simultaneously carry the same current generic first-prime mark.
+
+Among them, 315 unordered record pairs satisfy the full public eight-root
+predicate.  For every such pair:
+- the two resultant polynomials are coprime in (mathbf Q[p]);
+- integer resultant gcd is bounded independently of (p);
+- both resultants and their difference are (asymp p^4);
+- the reduced resultant ratio is (gg p^4);
+- every directed cross-gap divisibility into the partner resultant eventually
+  fails.
+
+Thus common-level multiplicity, broad (h,q,R), generic prime geometry and
+all current elementary resultant cleanups are simultaneously compatible.
 
 ## IMPACT
 
-The local route has been narrowed substantially.
+The residual can no longer be closed by any bounded-complexity local forcing
+statement assembled from the ingredients already paid on main.
 
-The residual cannot be closed pointwise from:
-- the full public exclusions;
-- large ordinary defects;
-- unequal and widely separated resultants;
-- large reduced resultant ratio;
-- no cross-gap divisibility;
-- one generic smooth first-prime secant mark.
+The surviving mechanism must be quantitative.  It has to use the relation
+between:
+- record multiplicity on one level;
+- input size (n);
+- ambient size (M);
+- first-prime scale;
+- and cross-record / cross-prime incidence or signed cancellation.
 
-Any successful successor must exploit genuinely global information: the
-required prime scale and heavy-mass abundance, simultaneous distribution across
-many primes, common-level popularity, or signed/incidence cancellation across
-many records.
+A finite or fixed-complexity algebraic configuration is now known to survive
+every local cut tested by A08.
 
 ## PROOF / MECHANISM
 
-Use the two exact equal-difference identities
+### Parametric separated-resultant family
+
+Use
 [
 15^3-2^3=16^3-9^3=3367,
 ]
 [
-33^3-2^3=34^3-15^3=35929.
+33^3-2^3=34^3-15^3=35929,
 ]
-They give the two blocks
+to form
 [
 B_1=(15,2,2m,33m),qquad B_2=(16,9,15m,34m)
 ]
@@ -68,62 +84,85 @@ at common score
 [
 T(m)=3367+35929m^3.
 ]
+The arithmetic progression
+[
+mequiv1pmod{
+2cdot3cdot5cdot7cdot13cdot19cdot31cdot41cdot83cdot193cdot229
+}
+]
+gives the exact gcd and cross-gap separation.
 
-Choose
+The first-prime upgrade forces (T(m)equiv0pmod p) with
+(pequiv2pmod3), using cube-map bijectivity and CRT.  Nine explicit
+nonzero polynomial resultants remove every local generic-secant failure.
+
+### Common-level taxicab amplifier
+
+Use the exact six-way identity
 [
-mequiv1pmod Q,qquad
-Q=2cdot3cdot5cdot7cdot13cdot19cdot31cdot41cdot83cdot193cdot229.
+T=24153319581254312065344=u_i^3+v_i^3
 ]
-The four determinants between the variable cross-gap factors are
-(193,492,498,229).  The modulus (Q) eliminates every possible
-cross-factor common prime and gives
+for the six pairs
 [
-gcd(|R_1|,|R_2|)=m.
+egin{aligned}
+&(582162,28906206), (3064173,28894803),\
+&(8519281,28657487), (16218068,27093208),\
+&(17492496,26590452), (18289922,26224366).
+end{aligned}
 ]
 
-For the first-prime upgrade, take (pequiv2pmod3).  The cube map is
-bijective on (mathbf F_p), so outside finitely many primes there is a unique
-(u_p) with
+For (B=31), (A=p+31), define
 [
-T(u_p)equiv0pmod p.
+C_{ij}=(Au_i,;Bu_j,;Bv_j,;Av_i)qquad(i
+e j).
 ]
-CRT imposes
+All 30 blocks have
 [
-mequiv1pmod Q,qquad mequiv u_ppmod p.
+t=((p+31)^3-31^3)T.
 ]
-All local first-prime failures are zeros of a fixed product
+
+Modulo (p), (Aequiv Bequiv31), so for large
+(pequiv2pmod3) every block has four distinct root residues, six distinct
+cube residues, nonzero (h,q,R,Delta), a smooth nonzero score cubic and a
+generic secant direction.
+
+The complete public predicate for the 315 compatible pairs follows from scale
+separation (A/B	oinfty) plus the auxiliary modulus (31):
 [
-m(m-1)(15-2m)(15-33m)(2-33m)
-(13+31m)(221+1085m^2)(35m-17)E(m),
+Tequiv12pmod{31},
 ]
-where
+and (12) is a non-cubic residue, so the chosen positive triple cannot be one
+integer cube.
+
+Each raw resultant splits as
 [
-E(m)=(13+31m)^2+3(17-35m)^2.
+R_{ij}(p)=
+prod_{substack{ain S_i\bin S_j}}
+igl(ap+31(a-b)igr).
 ]
-Each factor is coprime over (mathbf Q[m]) to (T); their nine explicit
-nonzero resultants are recorded in the proof note.  Deleting their finitely
-many prime divisors therefore forces the generic secant conditions.
+For every compatible pair the four rational factor ratios (b/a) are
+disjoint.  Hence the resultant polynomials are coprime, giving bounded
+integer gcd and eventual nondividing cross-gaps.
 
 ## EXPONENT LEDGER
 
-For the separated-resultant parameter (m):
-- (|h_i|asymp m);
-- (|q_i|asymp m^2);
-- (|R_i|asymp m^3);
-- (|R_1-R_2|asymp m^3);
-- (gcd(|R_1|,|R_2|)=m);
+A08.1:
+- (|h|asymp m);
+- (|q|asymp m^2);
+- (|R|asymp m^3);
+- (|R-R'|asymp m^3);
 - reduced resultant ratio (asymp m^2).
 
-The first-prime upgrade is exponent-neutral locally: it adds a prime divisor
-(pmid T(m)) while keeping
-[
-p
-mid hqRDelta
-]
-and the same integer separation estimates.
+A08.3, for every one of the 315 compatible taxicab pairs:
+- (|R_{ij}(p)|asymp p^4);
+- (|R_{ij}(p)-R_{kell}(p)|asymp p^4);
+- (gcd(R_{ij}(p),R_{kell}(p))=O(1));
+- reduced resultant ratio (gg p^4);
+- there are 30 distinct (h), 30 distinct (q), and 30 distinct (R)
+  values on one exact scalar level.
 
-The construction does **not** yet realize the heavy inverse's required
-prime-scale abundance, nor polynomially many records on one exact scalar level.
+The remaining weakness is quantitative: 30 records is fixed while the ambient
+scale grows.
 
 ## OBSTRUCTIONS / FAILED CANDIDATES
 
@@ -131,35 +170,62 @@ REFUTED:
 1. public predicate + large defect + separated resultants + large reduced ratio
    + nondividing cross-gaps forces emptiness;
 2. adding one smooth generic first-prime secant mark makes the pointwise
-   off-diagonal impossible.
+   off-diagonal impossible;
+3. adding a nontrivial common exact scalar level and broad (h,q,R) support
+   closes the local obstruction.
+
+FAILED CONSTRUCTION:
+- the first Pell/conic fixed-level model had infinitely many records but fixed
+  chord gaps.  Pairing two records forces a public pair-sum collision, so this
+  route is unusable without varying both ordinary chord gaps.
 
 Still open:
-- a same-input many-record family at one exact nonzero scalar level;
-- a construction matching first-prime **scale and abundance**;
-- obstruction to a genuine cross-prime signed/incidence estimate.
+- quantitative common-level abundance matching a power of (n) after the
+  (M^eta) allowance;
+- a construction matching the heavy inverse's first-prime **scale and mass**;
+- obstruction to a genuinely global signed/incidence estimate.
 
 ## DURABLE FILES
 
-First obstruction:
+A08.1:
 - `notes/a08-parametric-separated-resultant-obstruction.md`
 - `experiments/a08_parametric_separated_resultant_obstruction.py`
 - `checkpoints/a08-parametric-separated-resultant-obstruction.md`
 
-First-prime upgrade:
+A08.2:
 - `notes/a08-generic-first-prime-obstruction.md`
 - `experiments/a08_generic_first_prime_obstruction.py`
 - `checkpoints/a08-generic-first-prime-obstruction.md`
 
+A08.3:
+- `notes/a08-taxicab-common-level-obstruction.md`
+- `experiments/a08_taxicab_common_level_obstruction.py`
+- `checkpoints/a08-taxicab-common-level-obstruction.md`
+
+The A08.3 regression gives a complete finite certificate at
+(p=10^9+7): 30 generic records, 315 full public collisions and all directed
+cross-gap tests.
+
 ## NEXT
 
-Highest-yield successor: search for many genuine four-root records on one
-**common nonzero scalar level** while keeping variable lower invariants.
-A Pell/conic fixed-level model is the first candidate, but any model sharing a
-fixed ordinary chord gap is immediately suspect because the public pair-sum
-exclusion can kill pairs of records.  The search must therefore vary the
-ordinary gaps as well as the roots.
+Quantify taxicab amplification.
 
-In parallel, test proposed cross-prime forcing statements against a single
-input carrying many independently marked records.
+For a (k)-way two-cube identity (T=u_i^3+v_i^3), the same construction
+produces (k(k-1)) common-level blocks from only (4k) scaled input roots
+before accidental overlaps.  This is quadratic in the nominal input size, but
+the known base roots may grow extremely rapidly with (k); the theorem allows
+an (M^eta) loss.
+
+Highest-yield next steps:
+1. collect exact (k)-way identities and compute
+   [
+   alpha_k=rac{log(k(k-1)/(4k))}{log M_k}
+   ]
+   or a more relevant normalized excess exponent;
+2. determine whether any known or constructible family keeps ambient growth
+   polynomial enough to threaten (M^eta n);
+3. if taxicab growth is necessarily too expensive, record the resulting
+   quantitative barrier as the strongest correct replacement and move to
+   true incidence/energy obstructions.
 
 Do not edit global `STATUS.md` or `HANDOFF.md` from this branch.
