@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: actual cross-window partners, adaptive moment selectors and polynomial root graphs
+
+[Broad true partners, five-pin selectors and polynomial root graphs](checkpoints/broad-true-partners-and-polynomial-root-graphs.md): for arbitrary A at critical height and fifth-scale energy, small menus of cell tuples based on all four opposite roots capture only a power-small proportion of true collisions. The heavy ternary translate graph must remain geometrically broad. A three-pin divisor and off-score double count pays every supplied bounded-degree polynomial forecast of the square defect by the ordinary defect, even when chosen after five actual slots; concrete Pell families prevent a generic bounded-degree forecast from being assumed. The balanced rank-three carrier now pays all native quadrics and arbitrary-height polynomial root graphs h x=C(k) under its intrinsic hypotheses. Complete scalar n⁵ and generic nonzero c_ell remain open.
+
 ## Latest checkpoint: arbitrary residue apertures and actual overlapping roots
 
 [All-residue real cubic apertures and overlapping patterns](checkpoints/cubic-aperture-and-overlapping-patterns.md): at M≈n² every n-point subset of every specified translation of an explicit comb with n^(364/267) sites now has the requested n⁵ bound. Independent true set-unions of arbitrary fixed patterns have a sharp diagonal asymptotic even without prior separation, including full-width patterns below a stated size cutoff. A new norm test pays some genuinely mixed rank-three surfaces. No all-input cover or main proof is inferred.

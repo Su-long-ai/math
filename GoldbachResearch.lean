@@ -19,3 +19,4 @@ import GoldbachResearch.AnchoredDeepRowAlgebra
 import GoldbachResearch.TripleSecantAlgebra
 import GoldbachResearch.AdelicSpacingAlgebra
 import GoldbachResearch.RationalSexticProjective
+import GoldbachResearch.PinnedThreeRootAlgebra

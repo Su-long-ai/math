@@ -50,7 +50,7 @@ For J^(3/2)≤|t|≤J^(5/2), the second derivative test with λ≈h|t|/J³ gives
      
 With 1≤h≤H their maxima have exponents 12/7, 12/7 and 45/28. Thus (2) is O(J^η (V+J^(6/7))). There are m⁴ choices of the unrestricted actual quartet; combining with §1 and §2 gives (1) for indicators.
 
-Finally the smoothed count is an L⁸ norm on the fixed finite positive measure ψ̂(α)dα. Normalize ||w||₂=1, split dyadic weights down to J^-2, and discard smaller weights by triangle and their O(J^-1) sup bound. On the other levels Minkowski and Cauchy on Σ_j 2^-j sqrt(m_j) lose only a logarithm. Since the tent majorizes the aperture coefficientwise after using |w|, arbitrary weight signs cause no issue and (1) follows.
+Finally the smoothed count is an L⁸ norm on the fixed finite positive measure ψ̂(α)dα. Use decreasing rearrangement of the magnitudes and divide by rank into blocks 2^k≤i<2^(k+1). The k-th block has ≤2^k entries and maximum magnitude ≤2^(-k/2)||w||₂. Its smoothed eighth norm is bounded by the indicator-block norm times this maximum (all tent coefficients in the tuple expansion are nonnegative after taking magnitudes). Thus each block costs ≤const. ||w||₂ times the common multiplier to the one-eighth power, and Minkowski loses only O(log(2J)). This uses every coefficient, with no lower-magnitude cutoff or coefficient-height dependence. Since the tent majorizes the aperture coefficientwise after using |w|, arbitrary weight signs cause no issue and (1) follows.
 
 ## 4. Published exponent-pair refinement
 
