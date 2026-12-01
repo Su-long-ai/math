@@ -65,6 +65,35 @@ the existence of an unrelated dense interval.
 
 
 
+
+
+The same estimate actually pays **all six** short pairs among the four
+record roots.  For the two same-sign pairs, fix the close pair and use the
+canonical binary cubic two-sum divisor bound to complete the opposite side.
+Therefore the long alternative can require every two record roots to be
+farther than \(H\).
+
+Writing
+\[
+d=x-w,\qquad e=y-z,
+\]
+the physical cofactor identities
+\[
+4(a-\kappa)=s^2+3d^2,\qquad
+4(b-\kappa)=r^2+3e^2
+\]
+then give
+\[
+a-\kappa,\ b-\kappa>\frac34H^2,
+\]
+while
+\[
+|R|>H^4,\qquad
+\prod_{i<j}|u_i-u_j|>H^6.
+\]
+So the long branch is separated inside both same-sign quadratic-norm rows
+as well as across the four resultant gaps.
+
 There is also a self-scaled form.  If the bad level has mass \(m>n\), choose
 \[
 H_\xi=m n^{-\xi}.
