@@ -6,154 +6,311 @@ Branch: `research/a04-defect-graph`
 
 Workstream: Broad defect graph / graph inverse
 
-## CLAIM
+## CURRENT CLAIM
 
-**PROVED (two branch-local structural results).**
+**A04 has completed the graph-existence/inverse stage.  The unrestricted
+scalar eighth remains OPEN.**
 
-1. The current heavy-level numerical hypotheses alone do **not** force a
-short graph inverse.  An explicit affine-line finite-field model has
+The strongest surviving object is a shared-root, many-prime, critical-height
+colored difference-potential problem.  Pure graph theory is now known to be
+insufficient even after all current rich-fan and code refinements.
+
+## PROVED PACKAGE
+
+### 1. Label-only graph inverse is false
+
+An affine-line finite-field model simultaneously saturates the current
+heavy-level support and collision exponents while the level-defect graph is
+(C_4)-free and the fixed-level (h-q), (h-R) graphs have only leaf
+cycles.
+
+Therefore DRC/codegree forcing on the compressed ((t,h,q,R)) support graph
+cannot close the residual.
+
+Durable:
+- notes/a04-label-graph-obstruction-and-root-pair-rectangles.md
+- checkpoints/a04-label-graph-obstruction-and-root-pair-rectangles.md
+- experiments/a04_affine_graph_obstruction.py
+
+### 2. Actual root provenance gives a huge rectangle reservoir
+
+Mapping
 [
-|mathcal R|asymp n^4,quad
-m_tasymp n^{1+delta/2},quad
-mathsf H(t)asymp n^{delta/2},quad
-mathsf D(t),mathsf R(t)asymp n^{1+delta/2},
+(x,y,z,w)\mapsto ((x,w),(y,z))
+]
+turns the retained (n^{4-o(1)}) marked family into an almost-dense
+bipartite graph on at most (n^2+n^2) pair vertices.
+
+It contains
+[
+n^{8-o(1)}
+]
+eight-root-distinct rectangles and, for every fixed (k),
+[
+n^{4k-o(1)}
+]
+root-distinct marked (K_{k,k})'s.
+
+Durable:
+- notes/a04-dense-root-pair-bicliques-resultant-minors.md
+- checkpoints/a04-dense-root-pair-bicliques-resultant-minors.md
+- experiments/a04_resultant_grid_minor.py
+
+### 3. Exact rank-four resultant kernel
+
+For outer pair (U=(x,w)) and inner pair (V=(y,z)), with
+[
+s=x+w, p=xw, r=y+z, v=yz,
 ]
 [
-#(t,h)asymp n^3,quad #(t,h,q)asymp n^4,
+R(U,V)
+=
+p^2+v^2+(p,-ps,s^2,-s)\cdot(r^2-2v,r,v,vr).
 ]
-and saturates the known (n^5/n^4) collision budgets, while the
-level-defect graph is (C_4)-free and the fixed-level (h-q), (h-R)
-graphs have only leaf cycles.  Thus label-only DRC/codegree forcing is false.
 
-2. Actual root provenance restores strong structure.  The
-outer-pair/inner-pair graph of (n^{4-o(1)}) marked records has
-(n^{8-o(1)}) eight-root-distinct rectangles.  On every such rectangle the
-actual resultant has an exact row+column+rank-four decomposition:
+Hence the row/column centered resultant matrix has rank at most four and
+every marked (K_{6,6}) has a vanishing centered (5\times5) resultant
+minor.
+
+On each rectangle,
 [
-R(U,V)=p(U)^2+v(V)^2+A(U)cdot B(V),
+\Delta_\square R
+=
+(A(U_0)-A(U_1))\cdot(B(V_0)-B(V_1)).
 ]
-so
+
+Durable:
+- notes/a04-rank-four-resultant-rectangle.md
+- checkpoints/a04-rank-four-resultant-rectangle.md
+- experiments/a04_resultant_rank4_rectangle.py
+
+### 4. Colored switching is exact
+
+Two same-level diagonal records canonically generate two crossed real
+records at
 [
-Delta_square R
-=(A(U_0)-A(U_1))cdot(B(V_0)-B(V_1)).
+t-\Delta,quad t+\Delta.
 ]
-The mixed resultant difference is therefore a two-by-two bilinear form in
-the genuine pair-coefficient increments.
-
-The unrestricted scalar eighth remains **OPEN**.
-
-## IMPACT
-
-The branch has eliminated a major false successor: broad support plus the
-current collision budgets do not by themselves imply a payable (C_4),
-large codegree or mixed ((h,q,R)) cycle.
-
-The surviving graph inverse must use actual roots.  The rank-four resultant
-kernel gives a concrete arithmetic interface for that root-level rectangle
-reservoir and can be compared with A02's quartic incidence classification
-and A09's achieved-resultant large-sieve adaptation.
-
-## PROOF / MECHANISM
-
-### Sharp label-only obstruction
-
-For prime (Q), choose (d) evaluation points and affine maps
-(f_{a,b}(x)=ax+b).  Use scalar levels as affine maps and ordinary defects
-as graph points ((x,f(x))).  Distinct affine maps meet in at most one
-point, so level codegrees are at most one.  Lift each incidence by (k)
-fresh (q)- and (R)-leaves.
-
-With
+After fourth-moment deletion one may require
 [
-d=n^{delta/2+o(1)},quad
-k=n^{1+o(1)},quad
-Q=n^{2-delta/2+o(1)},quad
-L=n^{3-delta/2+o(1)},
+t\ne0,quad \Delta\ne0,quad t\pm\Delta\ne0.
 ]
-the model reproduces all currently forced exponents exactly.
 
-### Actual rectangle reservoir
-
-Map each actual record ((x,y,z,w)) to an edge
+The first-prime mark (p\mid t) becomes
 [
-((x,w),(y,z)).
+t_+\equiv -t_-\pmod p.
 ]
-The two pair-vertex classes have size at most (n^2), while the marked
-family has (n^{4-o(1)}) edges.  Cauchy gives (n^{8-o(1)}) ordered
-(C_4)'s; repeated pair vertices cost (O(n^6)) and root coincidences
-(O(n^7)).
 
-### Rank-four resultant kernel
+Durable:
+- notes/a04-colored-switching-same-level-collisions.md
+- experiments/a04_colored_switching.py
 
-For (s=x+w,p=xw,r=y+z,v=yz),
+### 5. First-prime plus row-resultant difference has constant fibre
+
+For fixed distinct outer pairs (U_0,U_1), prescribed first prime (p)
+and prescribed achieved row-resultant difference
 [
-R=p^2+v^2+p(r^2-2v)-psr+s^2v-svr.
+D_{01}(V)=R(U_0,V)-R(U_1,V),
 ]
-Thus
+the generic physical inner-pair fibre has absolute size at most (9).
+
+Every rich double star therefore has an almost-injective
 [
-A=(p,-ps,s^2,-s),qquad B=(r^2-2v,r,v,vr)
+V\mapsto (p(V),D_{01}(V))
 ]
-give (R=p^2+v^2+Acdot B), and mixed rectangle differences are bilinear.
+code on (n^{2-o(1)}) common neighbors.
 
-## EXPONENT LEDGER
+Durable:
+- notes/a04-prime-resultant-double-star-fibre.md
 
-Label obstruction, with harmless (n^{o(1)}) rounding:
-- levels: (n^{3-delta/2});
-- ordinary support per level: (n^{delta/2});
-- full / resultant support per level: (n^{1+delta/2});
-- total marked mass: (n^4);
-- occupied ((t,h)): (n^3);
-- occupied ((t,h,q)): (n^4);
-- (sum m_{t,h}^2=n^5);
-- (sum m_{t,h,q}^2=sum m_{t,R}^2=n^4).
+### 6. One-row modulus transfer and second eliminant
 
-Actual pair graph:
-- at most (n^2) vertices on each side;
-- (n^{4-o(1)}) marked edges;
-- (n^{8-o(1)}) genuine pair rectangles.
+A first elimination gives a bounded-degree integer polynomial
+[
+p(V)\mid \mathcal H(y,D_{01}(V)).
+]
+A second elimination on three outer rows removes the inner root:
+[
+p(V)\mid
+\mathcal K(D_{01}(V),D_{02}(V)).
+]
 
-No new (M^eta), (delta), or epsilon loss is introduced by the algebraic
-rank-four identity.
+The generic rich triple fan has (n^{2-o(1)}) common neighbors.
 
-## OBSTRUCTIONS / FAILED CANDIDATES
+Durable:
+- notes/a04-prime-resultant-eliminant-transfer.md
+- notes/a04-second-eliminant-triple-fan.md
 
-**REFUTED:** "Dyadic regularization + DRC on the abstract
-((t,h,q,R)) support graph must force a (C_4)/large codegree/mixed cycle."
+### 7. Outer-triple algebraic degeneracy is paid
 
-The affine-line model satisfies the complete current exponent ledger and is
-still (C_4)-free on the level-defect projection, with leaf (q,R) labels
-inside each level.
+A04's second-eliminant degeneracy forces the two-resultant map to have a
+positive-dimensional fibre.  A01 subsequently classified the only possible
+outer geometries:
 
-**Strongest surviving replacement:** perform graph inverse on the actual
-root-pair graph, not on the compressed label graph, and retain the exact
-low-rank resultant kernel.
+- collinearity in ((s,p)): rectangular-hyperbola banks;
+- collinearity in ((s,Q)): binary norm/circle banks.
 
-## DURABLE FILES
+They contribute only
+[
+n^{4+o(1)}
+]
+outer triples, negligible against the
+[
+n^{6-o(1)}
+]
+rich-triple reservoir.
 
-- `notes/a04-label-graph-obstruction-and-root-pair-rectangles.md`
-- `checkpoints/a04-label-graph-obstruction-and-root-pair-rectangles.md`
-- `experiments/a04_affine_graph_obstruction.py`
-- `notes/a04-rank-four-resultant-rectangle.md`
-- `checkpoints/a04-rank-four-resultant-rectangle.md`
-- `experiments/a04_resultant_rank4_rectangle.py`
+Outside them,
+[
+V\mapsto(D_{01},D_{02})
+]
+has absolute fibre at most (6).
 
-## NEXT
+### 8. Universal four-cycle label elimination is impossible
 
-Prove the **colored switching lemma** for an eight-root-distinct same-level
-collision: cross-switching the two outer/inner pair vertices gives two real
-cross records at symmetric scalar levels (t-Delta,t+Delta), with exact
-parallelogram identities in (t,h,q) and the rank-four resultant relation.
+A genuine equal-level rainbow four-cycle has a locally invertible
+12-variable map to the four (T,H,Q) edge triples.  Therefore there is no
+additional universal polynomial identity among the ((h,q,R)) edge labels
+beyond the individual resultant quartics.
 
-Then split the resultant bilinear form into:
-1. determinant-zero quadratic exceptional surface;
-2. nondegenerate bilinear branch.
+Do not restart a search for a universal mixed-cycle identity.
 
-Compare (1) against A02's already-classified low-degree quartic geometry and
-existing adaptive curve cuts; on (2), test whether the achieved resultant
-can serve as a genuine modulus / incidence parameter without the prime-
-denominator mismatch identified by A09.
+Durable:
+- notes/a04-four-cycle-label-jacobian-obstruction.md
+
+### 9. Single-prime dense-graph forcing is exactly at baseline
+
+The aggregate heavy family has (n^{4-o(1)}) records but
+(n^{2-o(1)}) possible first primes.  Average prime-layer size is only
+(n^2), the generic diagonal/Sidon additive-energy scale.
+
+Therefore no single-prime BSG/DRC surplus follows from pigeonhole alone.
+
+Durable:
+- notes/a04-first-prime-layer-baseline-barrier.md
+
+### 10. New: graph-rich many-prime endpoint obstruction at exponential height
+
+There is an explicit cyclic 1-factorization model with (N=n^2) pair
+vertices on each side such that:
+
+- the graph is complete minus one matching;
+- every fixed exact (t) is a matching;
+- there are (N^{1-o(1)}) large first-prime colors;
+- every edge satisfies (p\mid t);
+- each prime layer is only (N^{1+o(1)});
+- atom weights are at most (1/N=n^{-2});
+- all weights are phase aligned;
+- almost every outer triple has (N-O(1)) common neighbors and a
+  distinct-prime triple code of (N^{o(1)}) fibre;
+- a rank-one synthetic resultant surrogate has an injective two-resultant
+  difference code.
+
+Yet
+[
+\sum_{p,t}W_p(t)^2
+\ge
+N^{1-o(1)}
+=
+n^{2-o(1)},
+]
+far above the desired (n^{1+o(1)}).
+
+The model is excluded only because its pair-score pitch is the product of
+(N^{1-o(1)}) primes of size (N), so the score height is
+[
+\exp(\Omega(N)),
+]
+whereas true cubic pair scores at critical height (M\asymp N) are only
+(O(N^3)).
+
+Durable:
+- notes/a04-cyclic-prime-factorization-height-obstruction.md
+- checkpoints/a04-cyclic-prime-factorization-height-obstruction.md
+- experiments/a04_cyclic_prime_height_obstruction.py
+
+## ABSORBED CROSS-WORKSTREAM RESULTS
+
+### A02
+
+- determinant-zero rank-four rectangle branch:
+  (O(M^\eta n^6)), negligible;
+- fixed mixed resultant difference after three pair vertices:
+  at most (2n) completions;
+- colored same-prime switching mass:
+  (n^{5+\delta/2-o(1)});
+- exact ((\tau,W_\square)) fibres and hybrid exact-shift/modular energy
+  reach the (n^{-2}) averaged scale;
+- the only remaining loss is physical evaluation at auxiliary
+  Fourier frequency (\beta=0).
+
+### A03
+
+- multiplicative/quotient/gcd resultant concentration is paid;
+- centered rectangle label has near-minimal energy;
+- same-level exact centered fibres improve to third scale;
+- the A04 second eliminant contains the original scalar score squared:
+  raw (p\mid\mathcal K) is not an independent modulus transfer;
+- modular ((A,B,h)) code has constant fibres.
+
+### A09
+
+- zero mixed-resultant branch is negligible;
+- nonzero mixed-resultants and colored two-paths expand strongly;
+- Jing--Wu gives (n^{3-o(1)}) nonresonant outer moment shifts;
+- generic sparse-moduli / Kloosterman routes do not attach to the final
+  zero mode.
+
+### A01
+
+- all local first-prime degeneracies and static spectral routes are closed;
+- rich triple fans carry near-injective triples of distinct real first
+  primes;
+- phase-aligned heavy mass transfers into weighted rich fans;
+- row conditioning is an orthogonal projection;
+- large rows and row self-energy are paid;
+- live endpoint:
+  [
+  \sum_{p,t}W_p(t)^2\ll n^{1+o(1)}
+  ]
+  or equivalently the medium/small-row cross-carry covariance.
+
+## ROUTES CLOSED / DO NOT RESTART
+
+1. compressed-label DRC/codegree forcing;
+2. universal mixed ((h,q,R)) cycle identities;
+3. determinant-zero rectangle analysis;
+4. bounded/subpower mixed-resultant menus;
+5. single-prime dense-graph pigeonhole;
+6. unsaturated eliminant modulus transfer;
+7. pure graph/rich-fan closure of the (eta=0) endpoint;
+8. shared-endpoint forcing inside one fixed (t) graph.
+
+## LIVE TARGET
+
+The remaining theorem must use **critical polynomial height** together with
+the same physical root set.
+
+A useful A04 formulation is:
+
+> Critical-height colored difference-potential inequality.
+> For the true pair-score potentials (T(U)=P(x)+P(w)) of height
+> (O(M^3)), (M\asymp n^2), prove that the many-prime phase-aligned rich
+> shared-root configuration cannot have
+> [
+> \sum_{p,t}W_p(t)^2\gg n^{1+o(1)}.
+> ]
+
+The cyclic obstruction proves that every formulation omitting the
+polynomial-height hypothesis is false.
+
+Immediate successor: attack structured low-height pair-score models
+(arithmetic progressions / low-rank GAPs / bounded-height difference
+potentials) and determine whether the first-prime divisibility plus
+near-complete shared-root incidence already forces a paid scalar
+progression/footprint sector.  If such models survive, record them as the
+next sharp obstruction rather than returning to generic graph extraction.
 
 ## Integration rule
 
-Do not edit global `STATUS.md` or `HANDOFF.md` from this branch. Mark the
-Issue ready for integrator review when a substantive result is committed.
+Do not edit global `STATUS.md` or `HANDOFF.md` from this branch.
