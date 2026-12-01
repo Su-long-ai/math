@@ -218,6 +218,93 @@ and
 \]
 The full Vandermonde is \(>H^6\).
 
+
+
+## 5.1. Absolute escape of the near-injective product coordinates
+
+The earlier three-product theorem gives, after deleting a pointwise
+\(M^{o(1)}n\) resonant sector,
+\[
+\max_A m_{\tau,A},
+\qquad
+\max_B m_{\tau,B},
+\qquad
+\max_C m_{\tau,C}
+\le M^{o(1)}.
+\tag{13a}
+\]
+
+Therefore for every \(K\ge1\),
+\[
+\#\{r:0<|A(r)|\le K\}
++
+\#\{r:0<|B(r)|\le K\}
++
+\#\{r:0<|C(r)|\le K\}
+\ll M^{o(1)}K.
+\tag{13b}
+\]
+The zero-factor sectors are already included in the target-sized resonant
+deletion.
+
+Choose
+\[
+K=\frac{m}{M^\varepsilon}.
+\tag{13c}
+\]
+After another \(o(m)\) deletion,
+\[
+\boxed{
+|A|,|B|,|C|>\frac{m}{M^\varepsilon}.
+}
+\tag{13d}
+\]
+
+Since the actual resultant factors exactly as
+\[
+\mathcal R=AB,
+\]
+the same survivor satisfies the much stronger absolute resultant bound
+\[
+\boxed{
+|\mathcal R|>\frac{m^2}{M^{2\varepsilon}}.
+}
+\tag{13e}
+\]
+
+At critical height, for
+\[
+m\ge n^{1+\delta},
+\]
+this is
+\[
+|A|,|B|,|C|>n^{1+\delta-o(1)},
+\qquad
+|\mathcal R|>n^{2+2\delta-o(1)}.
+\tag{13f}
+\]
+
+This is independent of the physical short-pair argument.  The two inputs
+are complementary:
+
+- all-six separation controls every individual root gap from below;
+- one-coordinate near-injectivity controls the **products** \(A,B,C\)
+  from below at the much larger excess scale.
+
+In the outer-inner ordered sector,
+\[
+|A|=p\,r,
+\qquad
+|B|=(p+q)(q+r),
+\]
+so (13d) becomes
+\[
+\boxed{
+pr,\ (p+q)(q+r)>mM^{-\varepsilon}.
+}
+\tag{13g}
+\]
+
 ## 6. Balanced bad-level normal form
 
 After deleting \(o(m)\) records, a bad level may therefore be assumed to
