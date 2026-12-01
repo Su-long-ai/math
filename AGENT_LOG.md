@@ -1185,3 +1185,75 @@ A theorem is useful only if, for
 (sle n^{1-arepsilon}), its common-model loss is subpower or is directly
 payable by main's mutual-Sidon / physical-row geometry.  Do not return to
 one-set BSG or pairwise asymmetric BSG.
+
+
+### PROVED 19 — generic family inverse theorems cannot distinguish the physical zero mode
+
+Absorbing A08.18--A08.19, there is an abstract family of (n^2/2) rows,
+each of size two and each with the same exact nonzero difference (T), such
+that exact score multiplicity is one and all known pairwise mutual-Sidon /
+Hilbert bounds hold, but
+[
+W(T)=1/4,qquad
+sum_{t
+e0}W(t)^2ge1/8.
+]
+Therefore any theorem whose input is only row sizes plus pairwise
+additive/spectral data is logically insufficient.
+
+This also closes the generic simultaneous-inverse search: family BSG or
+Croot--Sisask will merely recover the genuinely present common difference
+(T), not contradict it.
+
+In contrast, A08.17--A08.19's genuine critical-height cubic family has
+[
+Masymp pasymp n^2,
+]
+a sharp pointwise active-row count (R_p(t_0)asymp n), but the complete
+physical scan gives
+[
+sum_{t
+e0}W_p(t)^2
+=
+0.2950181985,n^{-2}.
+]
+Its affine architecture has only one synchronous nonzero exact level up to
+sign; every other carry has bounded row support.
+
+Thus the missing theorem must use **multirow polynomial provenance**.  The
+clean support interface is
+[
+mathcal I
+=
+sum_tR_p(t)^2
+=
+sum_{G,H}|D_Gcap D_H|,
+]
+with each incidence represented by
+[
+t=P(x_1)-P(y_1)-P(x_2)+P(y_2),
+qquad
+P(x_1)-P(y_1)equiv P(x_2)-P(y_2)equiv Gpmod p.
+]
+A bound
+[
+mathcal Ill n^{3+o(1)}
+]
+would close the support version of the endpoint, but A08.18 proves it cannot
+follow from abstract family axioms.
+
+Durable files:
+- notes/a09-multirow-provenance-boundary.md
+- checkpoints/a09-multirow-provenance-boundary.md
+
+Commits:
+- e6f02affd9dc3d815a8c26ccce289363116b8411
+- fcc5391cb85461622b61025b72e74f29412c96a2
+
+## NEXT — updated after checkpoint 19
+
+Audit higher-dimensional Elekes--Szabó, Cartesian-product incidence and
+determinant-method rigidity theorems directly on the polynomial provenance
+above.  A theorem is useful only if it controls many rows and many exact
+carries simultaneously or classifies the exceptional composition; one-fixed-
+carry and abstract additive-family results are no longer candidates.
