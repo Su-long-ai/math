@@ -275,3 +275,66 @@ counterexample of A04 does not model.  The next step is to combine
 \(\mathcal D\ne0\) with the scalar/defect parallelogram identities and the
 first-prime mark, rather than returning to abstract \((t,h,q,R)\) support
 graphs.
+
+
+## 6. Closing A09's zero-dot-product alternative
+
+A09's finite-field dot-product theorem applies to the same exact identity
+\[
+\Delta_\square R
+=
+(A(U_0)-A(U_1))\cdot(B(V_0)-B(V_1)).
+\tag{17}
+\]
+For every fixed **nonzero** integer value \(\lambda\), away from the
+pair-sum-degenerate branches it gives
+\[
+\#\{\Delta_\square R=\lambda\}
+\ll n^{32/5+o(1)}.
+\tag{18}
+\]
+Its only remaining concentration alternative was the zero-dot-product locus
+\[
+\Delta_\square R=0.
+\tag{19}
+\]
+
+But (15) with \(k=0\) already controls that entire locus.  There are at most
+\(n^6\) choices of \(U_0,U_1,V_0\), and at most \(2n\) fourth-pair
+completions, so
+\[
+\boxed{
+\#\{\text{eight-root-distinct rectangles}:\Delta_\square R=0\}
+\le 2n^7.
+}
+\tag{20}
+\]
+
+The pair-sum-degenerate branches in A09 also cost only \(O(n^7)\).  Remove
+all these \(n^{7+o(1)}\) rectangles from A04's \(n^{8-o(1)}\) reservoir.
+A family of
+\[
+n^{8-o(1)}
+\]
+rectangles remains with nonzero mixed resultant difference and in the range
+where (18) applies.
+
+Dividing the surviving mass by the largest fixed nonzero fibre in (18)
+forces
+\[
+\boxed{
+\#\{\Delta_\square R\ne0\}
+\ge n^{8/5-o(1)}.
+}
+\tag{21}
+\]
+
+Thus the A09 dichotomy is now resolved unconditionally on the actual
+root-pair rectangle reservoir:
+
+> the mixed resultant is forced to expand to at least
+> \(n^{8/5-o(1)}\) distinct nonzero values.
+
+This is the first quantitative global incidence expansion obtained by
+combining A02's exact fibre classification with A04's rectangle reservoir and
+A09's finite-field dot-product estimate.
