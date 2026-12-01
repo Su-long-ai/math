@@ -1472,3 +1472,79 @@ Translate the four-root ordinary defect into A01's current pair-vertex /
 quadratic-chirp coordinates, then recompute the tiny-row zero-mode and A02's
 (eta=0) obstruction on the colored defect-broad sector.  In parallel,
 localize Lai--Wu Proposition 2.8 after first-prime row projection.
+
+
+### PROVED 23 — colored defect spread is exactly double-chirp separation; fixed separation has bounded frame
+
+For row-internal score chords \((x,y)\), \((z,w)\), let
+\[
+h_1=z-x,\qquad h_2=w-y.
+\]
+Then
+\[
+\boxed{
+h_{\rm rec}=x-y-z+w=h_2-h_1.
+}
+\]
+So checkpoint 22's fixed-power colored ordinary-defect spread occurs
+**exactly** in the difference of A01's two endpoint-transition chirp gaps.
+
+For fixed
+\[
+d=h_2-h_1
+\]
+and nonzero additive frequency, the normalized tensor double-chirps
+\[
+V_{h,d}(\xi_1,\xi_2)
+=
+p^{-1}e_p(s[\tau_{h+d}(\xi_2)-\tau_h(\xi_1)])
+\]
+have, after diagonal unitary conjugation, exact Gram matrix
+\[
+\boxed{
+G_d=
+\left(1-\frac1p\right)I+\frac1pJ.
+}
+\]
+Hence
+\[
+\boxed{\|G_d\|_{\rm op}<2.}
+\]
+The two Gauss factors remove the Paley \(p^{-1/2}\) accumulation completely.
+
+The true physical coefficient has further rank-one structure:
+\[
+u_x\overline{u_{x+h}}
+e_p(s[P(x+h)-P(x)])
+=
+z_x\overline{z_{x+h}},
+\qquad
+z_x=u_xe_p(-sP(x)).
+\]
+Thus it is a finite ambiguity-function atom and satisfies the exact finite
+Moyal identity
+\[
+\sum_{h,r}|\mathcal A_z(h,r)|^2
+=
+p\|z\|_2^4
+\]
+and its cross form.
+
+Therefore the remaining analytic obstruction is now specifically a
+**score-row restricted Moyal inequality**: the reciprocal \(1/N_g\) row
+projection is applied before global ambiguity orthogonality.
+
+Durable files:
+- notes/a09-double-chirp-moyal-bridge.md
+- checkpoints/a09-double-chirp-moyal-bridge.md
+
+Commits:
+- 9161eead703b07a663f5aba68bbcd0c7d48aeb13
+- ab5de4e49b36a091bd09eefc98f6880310fd06f2
+
+## NEXT — updated after checkpoint 23
+
+Audit finite Gabor/ambiguity **erasure / restricted-Moyal** theorems on sparse
+row masks.  A useful result must remain uniform across the
+\(n^{1+\delta/2-o(1)}\) tiny active rows; fixed two-atom or one-window
+stability is insufficient.
