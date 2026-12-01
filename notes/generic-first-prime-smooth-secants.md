@@ -194,3 +194,25 @@ h,q,R,Deltainmathbf F_p^	imes.
 This is the useful A01/A02 interface: the heavy branch is now a family of **generic secants on smooth score cubics** whose output lands on the nonvanishing quartic resultant surface. The next analytic target is no longer a singular/vertical secant cleanup; those loci can be removed for free at the heavy-inverse scale. The remaining problem is a genuine cross-prime dispersion/incidence estimate for these smooth secants.
 
 No scalar fifth-scale theorem is claimed here.
+
+## 6. Any bounded menu of bad secant slopes is removable
+
+After (6), define the ordinary secant slope
+[
+m=rac{s_1-s_2}{d_1-d_2}inmathbf F_p.
+]
+Fix a score residue (r) for which (C_r) is smooth, and fix one slope (m). Through any chosen first chord point of (C_r) there is exactly one line of slope (m); because a smooth plane cubic has no line component, that line contains at most two other points of (C_r), counted without multiplicity. Hence a class of size (k_r) contributes at most (2k_r) ordered selected pairs with that slope.
+
+Therefore, for any menu (mathcal M_r) of at most (J) slopes (the menu may depend on (p,r) but is supplied before the two output chords),
+[
+	ext{conditioned positive mass with }minmathcal M_r
+ le rac{2Jp}{n^2}. 	ag{12}
+]
+For every fixed (J), shrink the fixed prime-range constant once more and this is negligible compared with the (lambda^4) first-walk lower.
+
+Thus the heavy mark may avoid any bounded algebraic list of exceptional secant directions. In particular one may remove the at most two slopes satisfying
+[
+1+3m^2=0,
+]
+so substituting a retained secant line (s=md+u) into (9) keeps a genuine cubic leading term. This is useful for a later third-intersection / elliptic-group parametrization and costs no exponent.
+
