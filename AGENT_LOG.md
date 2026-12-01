@@ -1919,3 +1919,66 @@ Search fixed-determinant / rank-one-mod-\(p\) primitive matrix incidence
 theorems and projective-slope collision bounds.  The useful output must count
 distinct physical pair-sum/slope classes directly at \(n^{1+o(1)}\), rather
 than all ambient points on a low-degree surface.
+
+
+### REJECTED 30 — arbitrary-set determinant saving starts at \(3\times3\); \(2\times2\) box geometry is intrinsically too large
+
+Shkredov--Shparlinski 2025 Theorem 1.1 gives arbitrary-real-set power
+savings only for
+
+\[
+3\times3:
+\quad
+D_3^\ast(\mathcal X)\ll X^{59/8-\eta},
+\]
+and
+\[
+n\times n,\ n\ge4:
+\quad
+D_n^\ast(\mathcal X)\ll X^{n^2-13/8-\eta}.
+\]
+
+There is no \(2\times2\) theorem to apply to A02's live primitive matrix
+\[
+\begin{pmatrix}s_0&r_0\\ b_0&a_0\end{pmatrix}.
+\]
+
+The 2026 complete \(2\times2\) box theory shows this is a genuine scale
+obstruction, not just a missing statement.  For fixed nonzero determinant,
+Afifurrahman's uniform asymptotic has main term \(\asymp X^2\); more sharply,
+Dhanda--Haynes--Prasala prove at the critical prime point
+\[
+S_{2,\|\cdot\|_\infty}(p,\sqrt p)
+=
+4\left(\frac{12}{\pi^2}-1\right)p
++
+O(\sqrt p\log p).
+\]
+Thus generic \(2\times2\) determinant geometry naturally supports
+quadratically many solutions at critical height.
+
+A02 needs a linear-scale bound on **physically generated** pair-sum classes,
+so any successful theorem must retain the correlated cubic maps
+\[
+(x,w)\mapsto(s,a),
+\qquad
+(y,z)\mapsto(r,b),
+\]
+rather than treat the four determinant entries independently.
+
+Durable files:
+- notes/a09-2x2-determinant-matrix-no-go.md
+- checkpoints/a09-2x2-determinant-matrix-no-go.md
+
+Commits:
+- 70ee1ddb07e1ea9d07d9535ed6201cc96f9fb20d
+- 59b21f9d425aa1d2a11530b04c3db464f9d520ec
+
+## NEXT — updated after checkpoint 30
+
+Audit bilinear/projective incidence theorems for
+\[
+sa-rb=\tau
+\]
+when both pairs \((s,a)\), \((r,b)\) come from the same physical cubic
+two-root map, and keep the genuine first-prime projective slope relation.
