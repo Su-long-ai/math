@@ -40,6 +40,10 @@ jobs:
             experiments/a01_rank_one_chirp_obstruction.py \
             experiments/a01_primitive_determinant_checks.py \
             experiments/a01_derivative_refined_lane_checks.py \
+            experiments/a01_quotient_commensurability_exponents.py \
+            experiments/a01_commensurate_lane_cut_exponents.py \
+            experiments/a01_balanced_ramification_checks.py \
+            experiments/a01_common_scale_quotient_checks.py \
             experiments/a01_lifted_root_carry_checks.py
           do
             python "$f"
