@@ -93,6 +93,84 @@ there are at most \(2n\) actual fourth-pair completions on the eight-root
 distinct class.  Hence a subpower list of mixed differences costs only
 \(n^{7+o(1)}\) rectangles, a full power below the rectangle reservoir.
 
+
+
+### 5. A02 × A09 zero branch closed; nonzero mixed resultants expand
+
+The fixed mixed-difference fibre theorem applies also to
+\(\Delta_\square R=0\), giving at most \(2n^7\) genuine rectangles on the
+zero-dot-product locus.  Together with A09's \(O(n^7)\) pair-sum
+degeneracies and its
+\[
+O(n^{32/5+o(1)})
+\]
+bound for each fixed nonzero mixed-resultant value, A04's
+\(n^{8-o(1)}\) rectangle reservoir forces
+\[
+\#\{\Delta_\square R\ne0\}\ge n^{8/5-o(1)}.
+\]
+
+### 6. Colored switching / first-prime bridge
+
+For two same-level diagonal records, with row/column defect increments
+\(a,b,c,d\) and cross scalar offset \(\Delta\),
+\[
+6\Delta_\square R
+=
+ab(6h^2+6h(a+b)+2a^2+3ab+2b^2)
++2\Delta(a-b)+3cd.
+\]
+Moreover
+\[
+a-b=\Sigma_1-\Sigma_0,
+\qquad
+\Sigma=x+y+z+w.
+\]
+The joint \((t,\Sigma)\) collision budget is \(O(M^\eta n^5)\).  Since the
+real first prime satisfies \(p=M^{1-o(1)}\), the entire
+\(p\mid(a-b)\) branch is fifth scale.  Off it, \(\Delta\bmod p\) is recovered
+explicitly from the mixed resultant and defect increments.
+
+This is a numerator-side bridge only: it does not identify the achieved
+resultant with the real prime modulus.
+
+### 7. Natural record coordinates and a fourth-scale shift budget
+
+Introduce
+\[
+\Sigma=x+y+z+w,\qquad
+\Tau=x^2+y^2+z^2+w^2.
+\]
+Then
+\[
+8t=-h^3-3h\Sigma^2+6h\Tau+6q\Sigma,
+\]
+and \((\Sigma,h,\Tau,q)\) determines the two unordered root pairs, hence the
+ordered record with multiplicity at most four.
+
+For same-level records, with
+\[
+u=\Delta\Sigma,\ v=\Delta h,\ z=\Delta\Tau,\ y=\Delta q,\ 
+\omega=\Delta\Omega,
+\]
+the mixed resultant is
+\[
+96\Delta_\square R
+=
+(v^2-u^2)(24h^2+24hv+u^2+7v^2)
++16u\omega+12(y^2-z^2).
+\]
+
+The weighted three-phase eighth moment gives the stronger global collision
+budget
+\[
+\sum_{t,\Sigma,\Tau}\mu_{t,\Sigma,\Tau}^2
+\ll_\eta M^\eta n^4.
+\]
+Hence every exact shift \((\Delta\Sigma,\Delta\Tau)\) costs only
+\(O(M^\eta n^4)\) same-level pairs, and any \(J\)-shift menu costs
+\(O(JM^\eta n^4)\).
+
 ## IMPACT
 
 A02 has removed:
@@ -231,12 +309,23 @@ has now closed its determinant-zero branch.
 - \`checkpoints/a02-tangent-excess-cut.md\`
 - \`notes/a02-rank4-rectangle-degenerate-cut.md\`
 - \`experiments/a02_rank4_rectangle_checks.py\`
-- \`checkpoints/a02-rank4-rectangle-cut.md\`
+- `checkpoints/a02-rank4-rectangle-cut.md`
+- `notes/a02-colored-switching-prime-bridge.md`
+- `experiments/a02_colored_switching_checks.py`
+- `checkpoints/a02-colored-switching-prime-bridge.md`
+- `notes/a02-natural-record-coordinates.md`
+- `experiments/a02_natural_record_coordinates.py`
+- `checkpoints/a02-natural-record-coordinates.md`
 
 ## NEXT
 
-Work only on the surviving **nondegenerate broad rectangle / two-cell**
-branch.
+Work only on the surviving **broad modular two-cell / switching** branch.
+
+The root-level zero mixed-resultant alternative is closed, and the
+first-prime bridge is explicit.  The current obstruction is narrower:
+after deleting (pmidDeltaSigma), a fixed mixed-resultant residue modulo
+the real first prime still allows broad
+((Delta h,Delta q,DeltaTau)) variation.
 
 Immediate targets, in order:
 
