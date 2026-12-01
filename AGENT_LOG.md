@@ -221,3 +221,47 @@ Highest-yield route:
 
 Do not broaden back to arbitrary sextics, generic incidence, or balanced
 rank-three profiles.
+
+
+## 2026-12-02 integrator continuation — weight-16 closed, global A06 coverage still open
+
+New proved structural reductions on this branch:
+
+1. **Genus two forces an independent auxiliary of weight <= 3.**
+   On a degree-six hard curve with degree-two root map,
+   (L(3D_x)^+=langle1,x,x^2,x^3angle) and the anti-invariant
+   space is one-dimensional.  Score invariance annihilates that odd
+   direction; a second coefficient linear form, independent of the carrier
+   score form, becomes a cubic in (x), and cancelling the cubic term
+   leaves a weight-<=3 relation.
+
+2. **Genus one forces an independent auxiliary of weight <= 4.**
+   Here (L(3D_x)^-=H^0(mathbf P^1,mathcal O(1))).  If its coefficient
+   rank is <=1 the preceding weight-3 reduction applies; if the rank is two,
+   two coefficient linear forms have shape
+   (U=A(x)+psi, V=B(x)+xpsi), hence
+   (V-xU=B(x)-xA(x)), of canonical weight <=4.
+
+3. **The exposed weight-3/4 auxiliaries are paid uniformly in the high-u
+   endpoint.**  The exact Fraction certificate in
+   `experiments/verify_a06_low_weight_endpoint.py` uses the uniform worst
+   deficits (Delta_3le1/6,Delta_4le0) and terminates both finite
+   staircases.  A separate short-primary regression gives the same result
+   by an explicit seven-step certificate.
+
+Therefore the canonical **weight-16 low-genus obstruction is CLOSED**.
+
+Important correction: this is not yet a proof that all of Issue #7 is
+closed.  The earlier residual-polytope audit also recorded isolated
+weight-15 ((5,4,2)) and weight-18 ((6,5,3)) near-diagonal profile
+failures.  The checkpoint has been corrected accordingly.  Do not mark
+Issue #7 proved until those profiles receive a global coverage audit.
+
+Highest-value A06 successor:
+
+> Prove that every still-unpaid weight-15/18 subsidiary-curve exit is in the
+> same degree-six / degree-two-root hard class and hence inherits the
+> weight-<=4 involution reduction, or identify the exact alternative hard
+> field-degree case and close it separately.
+
+Do not redo genus-one/genus-two weight-16 curve classification.
