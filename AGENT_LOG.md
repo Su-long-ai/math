@@ -265,3 +265,155 @@ Highest-value A06 successor:
 > field-degree case and close it separately.
 
 Do not redo genus-one/genus-two weight-16 curve classification.
+
+
+---
+
+## 2026-12-02 continuation — curve-level audit and low-genus moment closures
+
+### STATUS CORRECTION
+
+The earlier branch-local low-weight surface staircases remain valid, but they
+do **not** by themselves pay an already-produced degree-six subsidiary
+curve: a curve-specific low-weight auxiliary surface may intersect the next
+determinant in the same curve.  This was corrected durably in
+`checkpoints/a06-anisotropic-rank3-closed.md` (commit
+`ac262a281d1f3b02ba0198d311e58d9ad7564db6`).
+
+Accordingly Issue #7 remains OPEN.
+
+### PROVED — coefficient-uniform cubic eighth moment for moving A06 cubics
+
+Auditing the proof of Hughes--Wooley Theorem 4.1 rather than only its fixed
+coefficient statement gives, for every integral cubic (phi) of uniformly
+polynomial coefficient height and every finite set (mathcal X) in an
+interval of length (O(M)),
+[
+E_8(phi,mathcal X)ll M^{1+eta}|mathcal X|^4.
+]
+The nonzero fibres use only divisor bounds for polynomial-height integers;
+the zero fibres use fixed-degree polynomial multiplicity.  Thus varying
+lower coefficients in A06 spend no fixed power.
+
+### PROVED — all genus-two weight-16 curves are curve-level paid
+
+1. **Degree-two short coordinate, non-affine Möbius:** divisor-thin by
+   ((cs-a)(cx+d)=bc-ad).
+2. **Degree-two short coordinate, affine:** after
+   (s=alpha x+eta), eliminate the short coordinate from the carrier.
+   A genuine moving integral cubic takes values in the ((b,v)) face
+   progression of size (n^{2-u+o(1)}), so
+   [
+   m_Cll n^{1-u/4+o(1)}.
+   ]
+3. **Degree-three short coordinate:** write
+   [
+   k_b=A_b(x)+lambda_b s,qquad
+   k_v=A_v(x)+lambda_v s,qquad deg A_b,deg A_vle3.
+   ]
+   The score identity forces
+   [
+   d_bA_b+d_vA_v=P-B,
+   ]
+   hence at least one (A_j) is cubic.  Clearing denominators gives a
+   two-coordinate cubic carrier:
+   [
+   m_Cll n^{1-v/4+o(1)}
+   quad	ext{or}quad
+   m_Cll n^{1-b/4+o(1)}.
+   ]
+
+Therefore the entire genus-two part of the common weight-16 obstruction is
+closed without any generic hyperelliptic integral-point theorem.
+
+Durable:
+- `notes/a06-affine-genus2-r2-ranktwo-moment-closure.md`
+- `notes/a06-genus2-r3-ranktwo-moment-closure.md`
+
+### PROVED — large elliptic sectors are also curve-level paid
+
+For an elliptic normalization,
+[
+k_i=A_i(x)+(b_i+c_i x)psi,qquad deg A_ile3,
+qquad dcdot b=dcdot c=0.
+]
+
+* If (dimlangle b,canglele1), one of the pair-supported vectors
+  orthogonal to that anti-invariant line has a nonzero cubic invariant
+  coefficient.  A rational linear combination of only two coefficient axes
+  is therefore a genuine cubic.  The same moment argument gives
+  [
+  m_Cll n^{1-ell/4+o(1)}
+  ]
+  for one omitted side exponent (ellge u).
+
+* If the anti-invariant rank is two but the two poles of the degree-two
+  root map are a nonsplit conjugate pair, any rational nonconstant short
+  coordinate of degree (rle3) has equal conjugate pole orders, hence
+  (r=2) and lies in (L(D_x)=langle1,xangle).  Thus
+  (s=alpha x+eta), and the rank-two moment gives
+  [
+  m_Cll n^{1-u/4+o(1)}.
+  ]
+
+Durable:
+- `notes/a06-elliptic-rankone-and-nonsplit-closure.md`
+
+### EXACT WEIGHT-16 RESIDUAL NOW
+
+The only positive-genus weight-16 curves still requiring a curve-level
+gain are elliptic, anti-invariant rank two, with **rational infinity**.
+
+After orienting the degree-two pole divisor, only the finite pole-pattern
+menu remains:
+[
+2P, 2Q, 3P, 3Q, 2P+Q, P+2Q
+]
+in the split case, together with the ramified one-place (2O/3O) analogues.
+If the short pole divisor is the full (D_x), then
+(sin L(D_x)=langle1,xangle) and it is already paid.
+
+The ramified (3O) model can be put in the standard form
+[
+s=alpha y+eta x+gamma,qquad y^2=x^3+Ax+B.
+]
+A general uniform (H^{1/3-delta}) integer-point theorem for moving
+elliptic curves is not available in the required anisotropic form, so this
+remaining menu must still use the A06 stride/face arithmetic.
+
+### FAILED / NOT SUFFICIENT
+
+* General positive-genus integral-point bounds in terms of the elliptic
+  discriminant do not directly close A06: the normalization coefficients
+  may have an arbitrary fixed polynomial-height exponent.
+* The 2020 class-group 2-torsion improvements give a real fixed-power
+  advance for general elliptic integral points, but their discriminant
+  dependence is not controlled sharply enough here.
+* Re-running the low-weight surface determinant does not create a new
+  per-curve exponent.
+* A native face-modulus factor must be shown independent of the graph
+  denominator before it may be counted; otherwise it is the previously
+  identified double-counting obstruction.
+
+### NEXT
+
+Attack only the rational-infinity anti-rank-two elliptic menu.
+
+Highest-value concrete directions:
+
+1. use the split quartic model, where rational infinity makes the quartic
+   leading coefficient a square and produces one-place functions
+   (u=psi-G_2(x)), (v=psi+G_2(x)) with
+   [
+   uv=R_1(x),
+   ]
+   to turn simultaneous coefficient integrality into a divisor/norm
+   constraint;
+2. in the ramified (3O) case, normalize by the short anti-invariant
+   function and prove that the large primitive face stride survives in a
+   genuinely independent quadratic/cubic coefficient of the plane model;
+3. only after elliptic weight 16 is paid, perform the full-parameter
+   continuum audit for the isolated weight-15 ((5,4,2)) and
+   weight-18 ((6,5,3)) cells.
+
+Do not close Issue #7 yet.
