@@ -2038,3 +2038,83 @@ Commits:
 Search only for signed/bilinear incidence or large-sieve theorems whose
 coefficient cancellation survives before the Vinh spectral absolute-value
 step.  Generic positive incidence at \(q^{1/2}\) is now closed as a route.
+
+
+### PROVED 32 — hereditary Jing--Wu surface energy transfers to genuine phase-aligned fan weights
+
+Suppose a physical set has the hereditary bound
+\[
+E_+(Y)\le C|Y|^{2+\varepsilon}
+\]
+for every subset \(Y\).  A dyadic weight decomposition plus Fourier Hölder
+gives the weighted extension
+\[
+\boxed{
+E_+(w)
+\ll_\varepsilon
+C\,
+\|w\|_\infty^{2-\varepsilon}
+\left(\sum_xw(x)\right)^{2+\varepsilon}.
+}
+\]
+
+Apply this to A02's resultant--potential cubic surface and to one genuine
+A01 phase-aligned weighted rich fan with
+\[
+w_V
+=
+a_\alpha(U_0,V)
+a_\alpha(U_1,V)
+a_\alpha(U_2,V).
+\]
+A01 supplies
+\[
+\sum_Vw_V=n^{2-o(1)},
+\qquad
+\max_Vw_V=n^{o(1)}.
+\]
+At critical height,
+\[
+\boxed{
+E_{\rm surf}(w)\le n^{4+o(1)}.
+}
+\]
+
+Therefore the **actual conditional weights**, not merely the unweighted
+support, realize
+\[
+n^{4-o(1)}
+\]
+effective exact surface differences.  After deleting negligible weighted
+pair mass, each surviving shift has only subpower weight.
+
+Appending coordinates can only reduce collisions, so this remains true for
+A02's full exact switching code
+\[
+\boxed{
+(\Delta T,\Delta S,\Delta D,W_\square).
+}
+\]
+
+Thus the heavy conditional weights cannot re-concentrate the maximally
+dispersed physical switching code.  The remaining obstruction is a true
+cross-code correlation between the near-bijective prime-triple code and the
+near-bijective weighted transition code.
+
+Durable files:
+- notes/a09-weighted-resultant-surface-energy.md
+- checkpoints/a09-weighted-resultant-surface-energy.md
+
+Commits:
+- a9e07c9cc9d966ca148a56b71241da9da38a34f8
+- d97352694f50452bf948523379703124d16e789e
+
+## NEXT — updated after checkpoint 32
+
+Stop searching for additional positive or weighted-energy upgrades.  Those
+are now complete on the rich fan.
+
+Search for a signed **cross-code** theorem: the same weighted fan carries
+both a near-injective ordered prime triple and a near-injective exact
+four-coordinate transition.  A useful external result must exploit their
+joint incidence/correlation before absolute values.
