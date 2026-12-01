@@ -1042,3 +1042,81 @@ function work).  Exact questions:
    replacing the physical coefficients by independent row weights?
 
 Reject the trace-function route unless all four points attach.
+
+
+### PROVED 17 — pure finite-field trace-family theorems are blind to the lifted carry
+
+For one genuine first prime (p), a physical score row
+[
+mathcal R_G={c:omega(c)equiv Gpmod p}
+]
+has the exact property
+[
+C_G(t)
+e0Longrightarrow pmid t.
+]
+Thus the current hard variable is
+[
+k=t/p,
+]
+an integer lift.  Every pure finite-field row theorem sees all of these
+different exact carries as the same modular zero frequency.
+
+This gives a structural rejection, not merely a bad exponent, for the current
+direct trace-function candidates:
+
+- Fouvry--Kowalski--Michel--Sawin Type-II trace bounds: one fixed finite-field
+  kernel (K(m^bn^c)); arbitrary sparse coefficients are allowed, but the
+  exact lift (k) is absent.
+- Xi's arbitrary-set trace bilinear theorem: same fixed-kernel obstruction.
+- Perret-Gentil finite-field trace large sieve: separates Frobenius/finite-field
+  data only, after the exact carries have already collapsed.
+- full algebraic spectral-graph bounds: complete-connection cancellation is
+  not hereditary under deleting connection elements; main's mutual-Sidon
+  theorem is already the surviving hereditary fourth-moment statement.
+
+The exact smallest viable external interface is now
+[
+int_{mathbb T}
+left|
+sum_{2le N_G<n^{1-o(1)}}
+rac{|S_G(	heta)|^2-N_G}{N_G}
+ight|^2d	heta
+ll n^{3+o(1)},
+]
+equivalently
+[
+sum_{t
+e0}
+left|
+sum_{2le N_G<n^{1-o(1)}}
+rac{C_G(t)}{N_G}
+ight|^2
+ll n^{3+o(1)}.
+]
+After the genuine (n^{-4}) normalization this is exactly the missing
+(n^{-1+o(1)}) per-prime bound.
+
+This theorem must simultaneously retain: algebraically distinct row family,
+one common physical coefficient vector, exact/Archimedean lift sensitivity,
+and reciprocal (1/N_G) normalization.
+
+Durable files:
+- notes/a09-trace-family-zero-mode-audit.md
+- checkpoints/a09-trace-family-zero-mode-audit.md
+
+Commits:
+- 7c2225c857121d4e8d35a79c25bb0a0a41df1d89
+- 3f224738a5b5a6dd8dd4aad2a3a742c7d048d524
+
+## NEXT — updated after checkpoint 17
+
+Search only for **hybrid finite-field/Archimedean family large sieves** or
+trace-family estimates with an additive real twist and a common coefficient
+vector.  Reject any theorem which averages away the exact lift, replaces
+the reciprocal row projection by independent row weights, or only controls
+one fixed trace function.
+
+If no existing theorem attaches at (pasymp n^2), adapt the proof of a
+trace-family theorem directly to the lifted row representation rather than
+returning to another pure (mathbf F_p) black box.
