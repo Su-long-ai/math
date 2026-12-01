@@ -827,3 +827,64 @@ Use this as the first physical split.
 
 The A08 affine model is no longer a candidate obstruction on the second
 branch.
+
+
+## UPDATE — short-crossing \(L^2\) concentration and heavy-window reuse
+
+The physical short-crossing cut has been sharpened from a max-occupancy
+bound to an actual critical-bin energy bound.
+
+Partition the physical line into length-\(H\) bins with occupancies \(m_j\).
+Every ordered root pair with distance at most \(H\) lies in one bin or two
+adjacent bins, so
+\[
+\#\{(u,v):|u-v|\le H\}\le3\sum_jm_j^2.
+\]
+Consequently, on one fixed nonzero level,
+\[
+\boxed{
+c_\tau^{\rm short}(H)
+\ll M^\eta\sum_jm_j^2.
+}
+\]
+
+At \(M\asymp n^2,\ H\asymp n\), if a positive fraction of a bad
+\(m\ge n^{1+\delta}\) level is short-crossing, then
+\[
+\sum_jm_j^2\ge n^{1+\delta-o(1)}.
+\]
+For every fixed \(\xi>0\), after deleting only \(o(m)\) records, every
+remaining short chord touches a critical bin of occupancy at least
+\[
+n^{\delta-\xi}.
+\]
+There are at most
+\[
+n^{1-\delta+\xi}
+\]
+such heavy bins; the other endpoint is in that bin or an adjacent one.
+
+Thus the concentrated branch is now an actual **bad-level window-reuse**
+statement rather than the existence of an unrelated dense interval.
+
+The complementary branch remains the long-gap regime:
+after \(o(m)\) deletion all four cross gaps exceed \(n\), so
+\[
+|A_1|,|B_1|>n^{2-o(1)},\qquad |R|>n^{4-o(1)}.
+\]
+
+Durable strengthening:
+- notes/a07-short-crossing-critical-window-dichotomy.md
+- checkpoints/a07-short-crossing-critical-window-dichotomy.md
+- experiments/a07_short_crossing_fixed_level_checks.py
+
+GitHub Actions run 46734890636 passed the upgraded critical-bin \(L^2\)
+regression.
+
+### Current NEXT
+
+On the concentrated side, either compress the
+\(n^{1-\delta+\xi}\)-window menu further or prove an occupancy-weighted
+cluster bound that sums over it directly. On the long-gap side, combine the
+absolute factor/resultant lower bounds with the primitive determinant /
+derivative-conductor normal form and A03 gcd/quotient dispersion.
