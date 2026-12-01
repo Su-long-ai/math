@@ -100,3 +100,17 @@ def balanced_constants():
     print("PASS local balanced exact constancy and nonzero three-root witness")
 if __name__=="__main__":
     balanced_constants()
+
+def unseparated_real_line():
+    # Distinct actual supports can both use all their own four roles on a
+    # rational centre line; this case cannot be removed by Newton for s=4.
+    A=(0,7,9,16);B=(1,4,12,15)
+    assert set(A).isdisjoint(B) and len(A)==len(B)==4
+    for e in (1,2,3):
+        assert sum(x**e for x in A)==sum(x**e for x in B)
+    P=lambda x: 7*x**3-15*x*x+108*x-30
+    for C in (100,199,100000):
+        assert sum(P(C+x) for x in A)==sum(P(C+x) for x in B)
+    print("PASS unseparated but disjoint pure rational-line exception of full order")
+if __name__=="__main__":
+    unseparated_real_line()

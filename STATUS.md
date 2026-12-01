@@ -2,6 +2,12 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: arbitrary residue apertures and actual overlapping roots
+
+[All-residue real cubic apertures and overlapping patterns](checkpoints/cubic-aperture-and-overlapping-patterns.md): at M≈n² every n-point subset of every specified translation of an explicit comb with n^(364/267) sites now has the requested n⁵ bound. Independent true set-unions of arbitrary fixed patterns have a sharp diagonal asymptotic even without prior separation, including full-width patterns below a stated size cutoff. A new norm test pays some genuinely mixed rank-three surfaces. No all-input cover or main proof is inferred.
+
+**Unrestricted scalar cubic eighth and generic nonzero-level target: OPEN.**
+
 ## Latest checkpoint: deterministic dispersed combs and sharp broad placement asymptotic
 
 [Dispersed digit combs and hard-core macroscopic clusters](checkpoints/dispersed-digit-combs-and-hard-core-clusters.md): the original n⁵ eighth holds deterministically for any n selected sites in an explicit broad comb of volume n^(8/7), including two interleaving full-span coprime strides for pure cubes. Separately, for prespecified small patterns placed at uniformly sampled separated macro centers, the original unweighted eighth has a diagonal asymptotic 24n⁴+O(X^eps n³) in mean. There are new deterministic cuts on true heavy ternary scores and on exceptional rank-three carrier curves/surfaces. Neither averaging nor a digit model is assumed for unrestricted A; the main theorem is open.
