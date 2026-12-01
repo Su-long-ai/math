@@ -965,3 +965,89 @@ exact resultant-phase menu.  The next calculation should split:
    before taking absolute values.
 
 Do not revert to all-numerator BMS.
+
+
+### 19. Resultant--potential cubic surface has hereditary near-diagonal energy
+
+For fixed generic outer pairs \(U_0,U_1\), the inner code
+\[
+V=(y,z)\mapsto(S,\Phi,D)
+\]
+with
+\[
+S=y+z,\qquad
+\Phi=3a(y^2+z^2)+2b(y+z),
+\qquad
+D=R(U_0,V)-R(U_1,V)
+\]
+lies on the cubic graph
+\[
+6aD-A(S)C(S)+A(S)\Phi-6aB(S)=0.
+\]
+
+When \(s_0\ne s_1\):
+
+- the translation stabilizer is trivial;
+- every affine line on the surface has fixed \(S\);
+- physical points on a fixed-\(S\) ruling have near-diagonal energy by
+  reduction to equality of two sums of two squares.
+
+Therefore the A09/Jing--Wu partition recurrence applies verbatim:
+for every physical subset \(X\),
+\[
+\boxed{
+E_+(X)\ll M^\eta |X|^{2+\varepsilon}.
+}
+\]
+
+On an \(n^{2-o(1)}\) generic rich inner fan this gives
+\[
+\boxed{
+\#\{(\Delta S,\Delta\Phi,\Delta D)\}=n^{4-o(1)}.
+}
+\]
+
+Appending \(T(V)=P(y)+P(z)\) can only lower collision energy, so
+\[
+\boxed{
+\#\{(\Delta T,\Delta S,\Delta\Phi,\Delta D)\}=n^{4-o(1)}.
+}
+\]
+
+With fixed nonresonant outer potential increment
+\[
+W_\square=-\xi\,\Delta\Phi,
+\]
+equivalently
+\[
+\boxed{
+\#\{(\Delta T,\Delta S,\Delta D,W_\square)\}=n^{4-o(1)}.
+}
+\]
+
+After standard high-multiplicity trimming, the surviving exact shift
+quadruples have only subpower multiplicity.
+
+This simultaneously retains:
+
+1. the exact cubic switching frequency used by the hybrid A02 energy;
+2. A07's exact ordinary pair-sum frequency;
+3. the achieved resultant difference;
+4. the actual centered oscillatory phase.
+
+### NEW DURABLE FILES
+
+- \`notes/a02-resultant-potential-surface-energy.md\`
+- \`experiments/a02_resultant_potential_surface.py\`
+- \`checkpoints/a02-resultant-potential-surface-energy.md\`
+
+### UPDATED NEXT
+
+The physical switching code is now essentially maximally dispersed.
+The only remaining high-value task is a signed **cross-prime row-weight**
+estimate on a rich shared-root fan.
+
+Feed the four-coordinate exact difference code into A01/A04/A09.  Any
+coherent contribution must align broad exact switching data with broad
+genuine prime colors simultaneously; it can no longer be attributed to
+repeated \((\Delta T,\Delta S,\Delta D,W_\square)\) labels.
