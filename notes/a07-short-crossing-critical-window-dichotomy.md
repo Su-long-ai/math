@@ -102,6 +102,76 @@ M^\eta n\mu_A(H).
 The same conclusion for the original fixed cubic follows after restoring the
 fixed affine coordinate change and the (O_P(1)) deleted roots.
 
+
+### 2.1. The sharper critical-bin \(L^2\) form
+
+Partition the integer line into half-open intervals \(I_j\) of length \(H\)
+and put
+\[
+m_j=|A\cap I_j|.
+\]
+Every ordered pair with \(|u-v|\le H\) lies either in one bin or in two
+adjacent bins. Therefore
+\[
+\#\{(u,v)\in A^2:|u-v|\le H\}
+\le
+\sum_jm_j^2+2\sum_jm_jm_{j+1}
+\le
+3\sum_jm_j^2.
+\tag{10a}
+\]
+Repeating the proof of (10) gives the stronger bound
+\[
+\boxed{
+c_\tau^{\rm short}(H)
+\ll_{P,\eta}
+M^\eta\sum_jm_j^2.
+}
+\tag{10b}
+\]
+
+This version records whether the bad level itself is reusing dense physical
+windows; it does not get distracted by one irrelevant dense cluster
+elsewhere in the input.
+
+Suppose again \(m\ge n^{1+\delta}\), and assume a fixed positive proportion
+of the bad level lies in the short-cross sector at \(H\asymp n\). Then
+\[
+\sum_jm_j^2\ge n^{1+\delta-o(1)}.
+\tag{10c}
+\]
+For any fixed \(\xi>0\), put
+\[
+B=n^{\delta-\xi}.
+\]
+The close pairs whose two endpoint bins both have occupancy at most \(B\)
+are at most \(3Bn\), so the corresponding fixed-level records are only
+\[
+n^{1+\delta-\xi+o(1)}=o(m).
+\tag{10d}
+\]
+After deleting them, every retained short chord touches a bin with
+\(m_j>B\). There are at most
+\[
+\boxed{
+n/B=n^{1-\delta+\xi}
+}
+\tag{10e}
+\]
+such heavy bins, and the other endpoint lies in that bin or an adjacent
+one.
+
+Thus the concentrated side of the dichotomy can be sharpened to:
+
+> if a positive fraction of a superlinear fixed level is carried by
+> \(O(n)\)-short cross chords, then—after \(o(m)\) deletion—those records
+> genuinely reuse a menu of at most \(n^{1-\delta+\xi}\) critical windows,
+> each containing at least \(n^{\delta-\xi}\) actual roots.
+
+This is still a polynomial-size menu, not yet the bounded/subpower menu
+needed for immediate absorption by the strongest commensurate-template
+result.
+
 ## 3. Critical-scale bad-level dichotomy
 
 Now assume
@@ -207,10 +277,11 @@ not that a superlinear bad level exists.
 
 Use (18) as the physical first split before further local algebra.
 
-1. **Concentrated branch:** combine the actual (O(n))-window with the
-   sharp commensurate / arbitrary-residue cluster theorems, but only after
-   proving that a large fraction of the bad level reuses a bounded menu of
-   such windows.
+1. **Concentrated branch:** (10b)--(10e) already force the bad short-chord
+   mass onto at most \(n^{1-\delta+\xi}\) heavy critical windows. The next
+   task is to compress this polynomial menu further, or exploit its weighted
+   occupancy directly, before invoking the sharp cluster/commensurate
+   theorems.
 2. **Long-gap branch:** retain (17), the primitive determinant normal form,
    broad ordinary defect, and A03's fixed-power gcd removal.  The remaining
    records have large, essentially coprime cross-gap products and cannot be
