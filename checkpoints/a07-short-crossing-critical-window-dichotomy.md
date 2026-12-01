@@ -94,6 +94,37 @@ while
 So the long branch is separated inside both same-sign quadratic-norm rows
 as well as across the four resultant gaps.
 
+
+
+There is also an unconditional baseline separation.  Since \(A\) consists
+of distinct integers, the number of physical root pairs of distance at most
+\(H\) is \(O(nH)\).  Therefore
+\[
+c_\tau^{\rm any\text{-}short}(H)\ll M^\eta n(1+H).
+\]
+If a level has \(m\) records, choosing
+\[
+H_*\asymp m/(M^\eta n)
+\]
+leaves at least \(m/2\) records whose four roots are pairwise farther than
+\(H_*\).
+
+Hence a fixed-power bad level \(m\ge n^{1+\delta}\) at
+\(M\asymp n^2\) has a positive-mass subfamily with
+\[
+\min_{i<j}|u_i-u_j|>n^{\delta-o(1)}.
+\]
+On the one-sign tail this forces
+\[
+|s|,|r|>n^{\delta-o(1)},\qquad
+|a|,|b|,|A_1|,|B_1|>n^{2\delta-o(1)},
+\]
+and
+\[
+|R|>n^{4\delta-o(1)},\qquad
+\prod_{i<j}|u_i-u_j|>n^{6\delta-o(1)}.
+\]
+
 There is also a self-scaled form.  If the bad level has mass \(m>n\), choose
 \[
 H_\xi=m n^{-\xi}.
