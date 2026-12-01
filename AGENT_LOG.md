@@ -324,3 +324,101 @@ Work only on endpoint-disjoint medium/small-row covariance after the exact
 
 Do not spend more work on positive root-reuse counts: they are already at the
 normalized target scale.
+
+
+### PROVED 14 — one exact cell has superlinear active rows and a dense endpoint-disjoint row graph
+
+Using A01's normalized lower
+[
+sum_{p,t}W_p(t)^2ge n^{1+delta/2-o(1)},
+]
+subtract the globally target-sized sectors:
+
+- same-row self energy;
+- near-linear / large rows;
+- A05 shared-root cross-row covariance.
+
+The remaining endpoint-disjoint medium/small-row energy is still
+[
+n^{1+delta/2-o(1)}.
+]
+
+Since
+[
+sum_{p,t}W_p(t)le n^{2+o(1)}
+]
+and (E^{m disj}_{p,t}le W_p(t)^2), one exact cell satisfies
+[
+W_{p_0}(t_0)ge n^{-1+delta/2-o(1)},
+qquad
+E^{m disj}_{p_0,t_0}ge n^{-2+delta-o(1)}.
+]
+
+A01's row bound
+[
+C_g(t)/N_gle M^{o(1)}
+]
+then forces
+[
+oxed{
+R_{p_0}(t_0)ge n^{1+delta/2-o(1)}
+}
+]
+different active score rows.
+
+The graph on these rows, joining two rows when they admit an
+endpoint-disjoint same-(t_0) witness pair, has
+[
+oxed{
+ege n^{2+delta-o(1)}.
+}
+]
+After pruning it has minimum degree (n^{delta-o(1)}).
+
+Durable:
+- notes/a05-superlinear-active-row-dense-graph.md
+- checkpoints/a05-superlinear-active-row-dense-graph.md
+
+### PROVED 15 — a bounded active-row cycle is unavoidable
+
+The dense row graph has at most (n^{2+o(1)}) vertices and a nonempty
+minimum-degree core of degree (n^{delta-o(1)}).
+
+If its girth exceeded (2k), breadth-first growth to depth (k) would
+force
+[
+n^{2+o(1)}
+ge
+(n^{delta-o(1)})^k.
+]
+Taking a fixed (k>2/delta) with margin gives a contradiction.
+
+Hence the residual forces a simple row cycle of length
+[
+oxed{O_delta(1)}.
+]
+Every cycle edge is backed by two endpoint-disjoint four-root records at
+the same exact (t_0) and same genuine first prime (p_0).
+
+Durable:
+- notes/a05-bounded-active-row-cycle.md
+- checkpoints/a05-bounded-active-row-cycle.md
+
+## UPDATED NEXT — dense row graph / active-row theorem
+
+The sharpest current discriminator is now
+[
+R_{p_0}(t_0)ge n^{1+delta/2-o(1)}
+]
+at the critical height (p_0asymp M^{1-o(1)}).
+
+A08 has local algebraic examples with linear active-row scale, including
+broad ordinary defect, but no critical-height superlinear model.
+
+Attack this superlinear active-row cell using the exact A01 light-cone
+factorization and A07 curved/two-frequency codes.  In parallel, use the
+forced bounded row cycle as the smallest closed trace object for main's
+mutual-Sidon/nontranslation row kernels.
+
+Do not return to single-row estimates, positive root-reuse counts, or generic
+selector entropy.
