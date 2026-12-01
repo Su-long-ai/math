@@ -730,3 +730,50 @@ Attack the height barrier rather than add another local genericity condition.
    shorter integer lifts without losing (cp) distinct rows.
 
 Do not edit global `STATUS.md` or `HANDOFF.md` from this branch.
+
+
+## A08.14 — degree six is optimal inside the two-anchor monomial template
+
+The A08.13 family has degree-six root polynomials.  A complete low-degree
+audit of the surrounding monomial two-anchor ansatz
+[
+X_1=A-r^a m,quad X_2=B+r^a m,quad
+X_3=m+Cr^b,quad X_4=-Cr^b
+]
+shows this degree is not an artifact of the chosen powers.
+
+With
+[
+S=A+B
+e0,qquad D=A^2-B^2
+e0,
+]
+the nontrivial branch is governed by
+[
+m^2+3(Sr^{2a}+Cr^b)m+3(-Dr^a+C^2r^{2b})=0.
+]
+
+- (a=1) is impossible because the discriminant has an odd-order zero at
+  (r=0) (or negative rational constant term when (b=0)).
+- If every root polynomial had degree at most five, the top-degree ledger
+  leaves only ((a,b,deg m)=(2,3,2)) or ((3,4,2)).
+- Direct coefficient comparison contradicts both candidates.
+
+Therefore every nonconstant polynomial branch in this full template has
+[
+oxed{max_ideg X_ige6.}
+]
+A08.13 attains equality.
+
+Durable files:
+- `notes/a08-two-anchor-degree-six-rigidity.md`
+- `experiments/a08_two_anchor_degree_barrier.py`
+- `checkpoints/a08-two-anchor-degree-six-rigidity.md`
+
+This is template-level, not a universal four-cube degree lower bound.
+
+### Successor refinement
+
+Do not spend further rounds merely retuning monomial exponents in the
+two-anchor Choudhry architecture.  Search genuinely different degree
+(3)--(5) fixed-level curves, or prove wider low-degree rigidity.
