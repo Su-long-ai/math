@@ -1205,3 +1205,88 @@ or a cofactor chirp.
 Durable:
 - notes/a07-homogeneous-separated-cycles.md
 - checkpoints/a07-homogeneous-separated-cycles.md
+
+
+## UPDATE — double-unimodular structure at \(\tau=\pm1\)
+
+On the canonical one-sign tail, sort four distinct roots
+\[
+a<b<c<d.
+\]
+A unit level can only have the outer-inner sign pattern
+\[
++\;-\;-\;+
+\]
+or its negative: all other sign patterns are sums of two nonzero integer
+score gaps and have absolute defect at least two.
+
+Orient
+\[
+\epsilon=f(a)+f(d)-f(b)-f(c)\in\{\pm1\}.
+\]
+Then the same record satisfies two independent unimodular factorizations.
+
+Same-sign sums:
+\[
+S=a+d,\quad T=b+c,
+\]
+\[
+A=a^2-ad+d^2+\kappa,\quad
+B=b^2-bc+c^2+\kappa,
+\]
+with
+\[
+SA-TB=\epsilon.
+\]
+
+Exterior adjacent chords:
+\[
+p=b-a,\quad r=d-c,
+\]
+\[
+L=a^2+ab+b^2+\kappa,\quad
+R=c^2+cd+d^2+\kappa,
+\]
+with
+\[
+rR-pL=\epsilon.
+\]
+
+Therefore both associated \(2\times2\) matrices have determinant
+\(\epsilon\).  In particular
+\[
+(S,T)=(A,B)=(S,B)=(T,A)=1,
+\]
+\[
+(r,p)=(R,L)=(r,L)=(p,R)=1.
+\]
+
+The ordinary defect is
+\[
+h=S-T=r-p\ne0,
+\]
+and hence
+\[
+(h,STpr)=1.
+\]
+
+Each determinant also carries a pair of internal derivative conductors,
+and each conductor pair is coprime.  This gives reciprocal square-modulus
+congruences such as
+\[
+TB\equiv-\epsilon\pmod{(S,A)^2},
+\qquad
+pL\equiv-\epsilon\pmod{(r,R)^2}.
+\]
+
+Durable:
+- notes/a07-double-unimodular-unit-level.md
+- checkpoints/a07-double-unimodular-unit-level.md
+- experiments/a07_double_unimodular_unit_level_checks.py
+
+### Current NEXT
+
+Exploit the **simultaneous** two-matrix structure.  Either determinant alone
+is just another presentation of the same hard fixed-level problem; the new
+information is their shared physical provenance, the four derivative
+conductors, and \((h,STpr)=1\).
