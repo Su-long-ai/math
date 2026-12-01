@@ -34,7 +34,9 @@ jobs:
             experiments/a01_fixed_gap_norm_checks.py \
             experiments/a01_joint_determinant_fibre_checks.py \
             experiments/a01_rich_star_omega_checks.py \
-            experiments/a01_three_code_hyperbola_checks.py
+            experiments/a01_three_code_hyperbola_checks.py \
+            experiments/a01_row_self_bootstrap_exponents.py \
+            experiments/a01_endpoint_transition_chirp_checks.py
           do
             python "$f"
           done
