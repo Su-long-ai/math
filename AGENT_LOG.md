@@ -189,7 +189,7 @@ Therefore no single-prime BSG/DRC surplus follows from pigeonhole alone.
 Durable:
 - notes/a04-first-prime-layer-baseline-barrier.md
 
-### 10. New: graph-rich many-prime endpoint obstruction at exponential height
+### 10. Graph-rich many-prime endpoint obstruction at exponential height
 
 There is an explicit cyclic 1-factorization model with (N=n^2) pair
 vertices on each side such that:
@@ -228,6 +228,60 @@ Durable:
 - notes/a04-cyclic-prime-factorization-height-obstruction.md
 - checkpoints/a04-cyclic-prime-factorization-height-obstruction.md
 - experiments/a04_cyclic_prime_height_obstruction.py
+
+
+### 11. Stronger: critical-height prime-diagonal obstruction for arbitrary pair-score potentials
+
+The high-height obstruction is not sharp.  There is a stronger construction
+with pair-score potentials of height only (O(N)), where (N=n^2).
+
+Take
+[
+T(U_i)=4N+i,qquad T(V_j)=3N+j,
+]
+and retain ((i,j)) exactly when
+[
+t=N+i-j
+]
+is prime in a fixed interval ([N,(1+artheta)N]).  Assign the first-prime
+color (p=t).
+
+Then:
+
+- every edge satisfies **exactly** (p=t);
+- every exact level / prime layer is a matching of size (asymp N);
+- there are (N^{1-o(1)}) prime colors and (N^{2-o(1)}) edges;
+- with atom weight (1/N=n^{-2}), every prime has constant positive mass;
+- all phases may be aligned;
+- convexity forces (N^{3-o(1)}) rich outer triples with
+  (N^{1-o(1)}) common neighbors;
+- on every common neighborhood the distinct-prime triple code is
+  **injective**;
+- fixed-level shared endpoints are absent;
+- a rank-one synthetic rectangle label can simultaneously provide an
+  injective two-resultant-difference surrogate.
+
+Nevertheless
+[
+sum_{p,t}W_p(t)^2
+gg
+N/log N
+=
+n^{2-o(1)},
+]
+far above the live target (n^{1+o(1)}).
+
+Thus **critical polynomial height alone is not the missing theorem**.
+The remaining physical input is that the pair-score potentials are generated
+by only (n) roots:
+[
+T(x,w)=P(x)+P(w).
+]
+
+Durable:
+- `notes/a04-critical-height-prime-diagonal-obstruction.md`
+- `checkpoints/a04-critical-height-prime-diagonal-obstruction.md`
+- `experiments/a04_critical_prime_diagonal_obstruction.py`
 
 ## ABSORBED CROSS-WORKSTREAM RESULTS
 
@@ -288,28 +342,35 @@ Durable:
 
 ## LIVE TARGET
 
-The remaining theorem must use **critical polynomial height** together with
-the same physical root set.
+The remaining theorem must use the **physical cubic two-root origin** of the
+pair-score potentials, not merely graph density or polynomial height.
 
 A useful A04 formulation is:
 
-> Critical-height colored difference-potential inequality.
-> For the true pair-score potentials (T(U)=P(x)+P(w)) of height
-> (O(M^3)), (M\asymp n^2), prove that the many-prime phase-aligned rich
-> shared-root configuration cannot have
+> **Physical pair-score colored-energy theorem.**
+> For
+> [
+> \mathcal T=\{P(x)+P(w):(x,w)\in A^2\},
+> qquad |A|=n, M\asymp n^2,
+> ]
+> prove that the many-prime phase-aligned rich shared-root configuration
+> cannot have
 > [
 > \sum_{p,t}W_p(t)^2\gg n^{1+o(1)}.
 > ]
 
-The cyclic obstruction proves that every formulation omitting the
-polynomial-height hypothesis is false.
+The critical-height prime-diagonal obstruction proves that every formulation
+treating the (n^2) pair-score vertices as arbitrary bounded-height
+potentials is false.
 
-Immediate successor: attack structured low-height pair-score models
-(arithmetic progressions / low-rank GAPs / bounded-height difference
-potentials) and determine whether the first-prime divisibility plus
-near-complete shared-root incidence already forces a paid scalar
-progression/footprint sector.  If such models survive, record them as the
-next sharp obstruction rather than returning to generic graph extraction.
+Immediate successor: exploit identities and energy/incidence bounds specific
+to the cubic two-root image (P(x)+P(w)), especially the outer moment
+surface
+[
+(x,w)\mapsto(x+w,x^2+w^2,P(x)+P(w)).
+]
+Do not return to generic graph extraction, height-only arguments, or another
+free-potential model.
 
 ## Integration rule
 
