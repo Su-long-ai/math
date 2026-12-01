@@ -1075,3 +1075,55 @@ height, exact cross-row carry collisions have bounded (or subpower)
 multiplicity once the root-type pair is fixed.  If successful, extract the
 precise multirow cubic-provenance property that is absent from the abstract
 two-point extremizer and can feed A01/A09.
+
+
+## A08.19 — the critical affine line has only one synchronous nonzero level
+
+For the A08.17 root-role functions
+[
+X_i(r)=pA_i+r v_i,
+qquad
+v=(289,78,2809,2808),
+]
+any same-parameter four-role expression
+[
+X_i(r)^3-X_j(r)^3-X_k(r)^3+X_ell(r)^3
+]
+that is constant in (r) must have
+[
+v_i^3+v_ell^3=v_j^3+v_k^3.
+]
+
+Among the four direction values, the only nontrivial unordered pair-sum
+collision is
+[
+289^3+2808^3=78^3+2809^3.
+]
+Hence every synchronous constant pattern is either a tautological role
+cancellation with level (0), or one of the eight permutations/sign
+reversals of the taxicab partition, with level
+[
+pm p^3C_0.
+]
+
+At (p=10007), the complete physical scan has exactly the behavior predicted
+by this rigidity: only (pm p^3C_0) have row support at least (16), each
+with support (350); every other exact carry has row support at most (8).
+
+Durable files:
+- `notes/a08-affine-synchronous-level-classification.md`
+- `experiments/a08_affine_synchronous_level_classification.py`
+- `checkpoints/a08-affine-synchronous-level-classification.md`
+
+### Latest frontier
+
+The critical-height affine architecture cannot make the zero mode sharp by
+re-pairing the same synchronous parameter.  Any genuine zero-mode obstruction
+must now be **asynchronous / multi-parameter**, or use a different physical
+root architecture.
+
+The highest-value next experiment is therefore to search directly for
+critical-height root sets with many distinct exact carries (t), each
+supported on linearly many medium/small score rows, while retaining the
+mutual-Sidon and first-prime generic package.  Failing that, convert the
+observed affine rigidity into a quantitative multirow carry theorem.
