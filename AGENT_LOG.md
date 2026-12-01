@@ -101,3 +101,52 @@ on a large physical subset, not another lower bound on the number of (h,q,R) lab
 ## Integration rule
 
 Do not edit global `STATUS.md` or `HANDOFF.md` from this branch. Mark the Issue ready for integrator review when a substantive result is committed.
+
+
+## THIRD RESULT — shared endpoints self-absorb in the weighted eighth
+
+For arbitrary complex weights, define (D_{\rm disj}(w)) as the absolute contribution of same-level pairs of four-distinct records with eight distinct physical endpoints.  Then
+[
+\int|F|^8\ll_{P,\eta}D_{\rm disj}(w)+M^\eta\|w\|_2^8.
+]
+A specified shared endpoint contributes at most
+[
+\|w\|_2^2\int|F|^6.
+]
+The binary weighted fourth moment and (L^4)-(L^8) interpolation absorb this into the left side.
+
+**Impact:** the rooted-star obstruction is only an obstruction to the old over-strong max-fixed-level selector criterion.  It is not a genuine weighted \(\Lambda(8)\) barrier.  A05 now reduces exactly to sparsifying the eight-distinct collision form.
+
+## FOURTH RESULT — deterministic unweighted core reaches the natural 3/4 scale
+
+For an ambient (U), let (E_{\rm disj}(U)) be its eight-distinct collision count.  An exact-size conditional-expectation selector of density
+[
+p\asymp\min\{1,(M^\eta N^4/E_{\rm disj}(U))^{1/4}\}
+]
+has
+[
+E_8(P,C)\ll M^\eta|C|^4.
+]
+Hence if (E_{\rm disj}(U)\le N^{5+\delta+o(1)}),
+[
+|C|\ge N^{(3-\delta)/4-o(1)}.
+]
+At fifth scale the exponent is (3/4), exactly matching the generic low-height obstruction already recorded.
+
+This statement is unweighted and not hereditary; the remaining gap is spectral/hereditary control of the eight-distinct form.
+
+## CROSS-WORKSTREAM INPUTS ABSORBED
+
+A01 now supplies subpower multiplicity in exact ((t,j,j')) cells and removes first-prime slope degeneracy.
+
+A04 supplies an (n^{8-o(1)}) eight-root-distinct rectangle reservoir in the actual root-pair graph with an exact rank-four resultant kernel.
+
+A02 removes the rank-four determinant-zero branch and the near-tangent quartic region.
+
+A09 removes the zero mixed-resultant branch and forces (n^{8/5-o(1)}) distinct nonzero mixed-resultant values.
+
+These are all inputs about the **same eight-distinct object** left by the A05 weighted reduction, so they supersede further pointwise rooted-degree work.
+
+## CURRENT NEXT
+
+Try a spectral/paving formulation on the actual root-pair graph for the endpoint-disjoint form.  Preserve A01's ((t,j,j')) almost-injective labels and A04's root provenance; do not collapse back to the abstract ((t,h,q,R)) graph, whose label-only inverse A04 has refuted.
