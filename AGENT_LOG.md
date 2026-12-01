@@ -770,3 +770,255 @@ and A09/A03's near-maximal exact \((\sigma,W_\square)\) dispersion.  The goal is
 - checkpoints/a01-switching-frequency-positive-dispersion.md
 - notes/a01-conditional-edge-partial-permutation.md
 - checkpoints/a01-conditional-edge-partial-permutation.md
+
+
+## 2026-12-02 continuation 3 — local modular barrier exhausted; cross-prime rich-fan code
+
+### All-switch spectral obstruction
+
+The complete nonzero-switch character kernel on the modular three-code has an exact large mode.
+
+For
+\[
+k(c,u,v)=1_{c\ne0}\chi(u)\chi(v)
+\]
+on \(\mathbf F_p^3\), the additive Fourier eigenvalue is
+\[
+S(\gamma)G_\chi(r)G_\chi(s),
+\]
+with
+\[
+S(0)=p-1,\qquad S(\gamma\ne0)=-1.
+\]
+Hence
+\[
+\boxed{\|\mathcal H_{\rm all,\chi}\|_{\rm op}=p(p-1),}
+\]
+attained on the genuine \(C\)-constant mode \(\gamma=0\).
+
+Therefore the fixed-switch \(36p\) theorem and the exact-switch positive \(L^4\) theorem cannot be aggregated abstractly.  The missing \(n^{-1}\) is exactly the collapse of many exact pair-score sums into one residue modulo the first prime.
+
+### Affine switching center: exact fibres are fifth-scale, modular collapse remains
+
+A02's switching identity gives
+\[
+W_\square=Z-6L\Delta_{\rm sw},
+\qquad
+L=a-b,
+\qquad
+Z=18\Delta_\square R-3abK,
+\]
+so
+\[
+\chi(W_\square)
+=
+\chi(-6L)\chi(\Delta_{\rm sw}-\Theta),
+\qquad
+\Theta=Z/(6L).
+\]
+
+For two same-level pure-cubic records, write
+\[
+\Sigma=x+y+z+w,\quad
+C=x^3+w^3,\quad
+A=3(x^2+w^2),\quad
+B=3(y^2+z^2).
+\]
+Then
+\[
+L=\Delta\Sigma,
+\qquad
+\Theta=\Delta C-\frac{\Delta A\,\Delta B}{6L}.
+\]
+
+Fixing the first record, exact nonzero \(L\), and exact attained \(\Theta\) gives one nonzero degree-\(\le6\) curve in the partner \((h,q)\)-plane.  Its \(q^2\)-coefficient is
+\[
+36(h^2-S^2),
+\]
+so the curve is never identically zero.  The adaptive bounded-degree curve theorem yields
+\[
+\boxed{\#\text{ partners}\ll M^\eta n.}
+\]
+Thus one exact \((L,\Theta)\) carries at most \(M^\eta n^5\) same-level record pairs.
+
+However reduction modulo \(p\) can reassemble many exact centers, and the pairwise center-surface intersection still has \(O(M^\eta n)\) physical targets.  This reproduces the existing \(n^{-1}\) positive-energy barrier.
+
+Conclusion: further **positive** local marker/fibre refinements cannot close A01.
+
+### Rich triple fan prime code
+
+A04 supplies \(n^{6-o(1)}\) rich ordered outer triples
+\[
+(U_0,U_1,U_2)
+\]
+with \(n^{2-o(1)}\) common inner neighbors.
+
+After removing the negligible outer triples with equal exact pair score, fix a rich triple with
+\[
+T(U_i)-T(U_j)\ne0.
+\]
+
+Assign one real first prime \(p_i(V)\) to every edge \((U_i,V)\).
+
+If \(p_i(V)=p_j(V)\), that prime divides the fixed nonzero outer score difference
+\[
+T(U_i)-T(U_j).
+\]
+Only \(O(1)\) first-range primes can do this, and one such prime supports at most \(n^{1+o(1)}\) inner pair vertices.  Therefore only \(n^{1+o(1)}\) common neighbors have any repeated prime color.
+
+For three pairwise distinct fixed first primes,
+\[
+T(V)\equiv T(U_i)\pmod{p_i}\qquad(i=0,1,2)
+\]
+determines \(T(V)\) modulo
+\[
+p_0p_1p_2=M^{3-o(1)}.
+\]
+Since the exact cubic pair score has height \(O(M^3)\), only \(M^{o(1)}\) exact values remain, and each has \(M^{o(1)}\) positive pair lifts.
+
+Hence
+\[
+\boxed{
+V\mapsto(p_0(V),p_1(V),p_2(V))
+}
+\]
+has subpower fibre on almost all of every rich triple fan, with support
+\[
+\boxed{n^{2-o(1)}}.
+\]
+
+This is the first genuinely cross-prime bounded-height rigidity theorem in A01 and is not covered by A08's finite CRT gluing obstruction.
+
+### Triple-prime product transferred to achieved resultants
+
+For a rich outer triple put
+\[
+D_1=R(U_0,V)-R(U_1,V),
+\qquad
+D_2=R(U_0,V)-R(U_2,V).
+\]
+Apply A04's second eliminant with each outer row as anchor.  On the generic branch,
+\[
+p_0\mid K_0(D_1,D_2),
+\]
+\[
+p_1\mid K_1(-D_1,D_2-D_1),
+\]
+\[
+p_2\mid K_2(-D_2,D_1-D_2).
+\]
+Thus one fixed nonzero bounded-degree polynomial satisfies
+\[
+\boxed{
+p_0p_1p_2
+\mid
+\mathcal G_{\mathbf U}(D_1,D_2)\ne0.
+}
+\]
+
+For fixed exact \((D_1,D_2)\), this polynomial value has only \(M^{o(1)}\) possible first-range prime triples; each prime triple has \(M^{o(1)}\) physical lifts.  Therefore the exact two-resultant pair has subpower fibre on the generic branch, and every generic rich fan realizes \(n^{2-o(1)}\) such pairs.
+
+### The A04 outer degeneracy can be classified and paid directly
+
+A direct symmetric-coordinate calculation makes the previous genericity alternative explicit.
+
+For outer pair
+\[
+U_i=(u_i,v_i),
+\quad
+s_i=u_i+v_i,
+\quad
+p_i=u_iv_i,
+\quad
+Q_i=u_i^2+v_i^2,
+\]
+and inner pair
+\[
+V=(y,z),
+\quad S=y+z,\quad R=yz,
+\]
+one has
+\[
+R_i(V)
+=
+R^2-s_iRS+p_iS^2+Q_iR-s_ip_iS+p_i^2.
+\]
+Therefore
+\[
+D_{0i}=A_i(S)R+B_i(S),
+\qquad
+A_i(S)=(Q_0-Q_i)-S(s_0-s_i),
+\]
+with \(B_i\) quadratic.
+
+For fixed exact \((D_{01},D_{02})\), a positive-dimensional fibre can occur only if either
+
+\[
+(s_i,p_i)\text{ are collinear}
+\]
+or
+\[
+(s_i,Q_i)\text{ are collinear}.
+\]
+
+Outside these two cases the elimination polynomial in \(S\) has degree at most \(3\), \(R\) is unique, and
+\[
+\boxed{
+\#\{V:(D_{01},D_{02})=(d_1,d_2)\}\le6.
+}
+\]
+
+The two exceptional outer geometries are elementary physical banks:
+
+- \((s,p)\)-lines are rectangular hyperbolas
+  \[
+  (\alpha u-\beta)(\alpha v-\beta)=N;
+  \]
+- \((s,Q)\)-lines are binary norm/circle banks.
+
+Nonzero banks contain only \(M^{o(1)}\) integer pair vertices.  The zero hyperbola is a shared-root star; all its outer triples total \(O(n^4)\).
+
+Hence the total number of degenerate ordered outer triples is
+\[
+\boxed{n^{4+o(1)}},
+\]
+negligible against the forced \(n^{6-o(1)}\) rich-triple reservoir.
+
+Consequently almost every rich fan has the absolute six-to-one map
+\[
+V\mapsto(D_{01},D_{02}),
+\]
+and therefore maximal
+\[
+n^{2-o(1)}
+\]
+two-resultant support without any extra incidence theorem.
+
+### Updated live blocker
+
+The one-prime local positive route is exhausted.
+
+The strongest surviving generic object is now a rich triple fan on which the same \(n^{2-o(1)}\) physical inner pairs carry simultaneously:
+
+1. an almost-injective ordered triple of genuine first primes;
+2. an absolute-six-to-one exact pair of resultant differences;
+3. the divisibility
+   \[
+   p_0p_1p_2\mid\mathcal G_{\mathbf U}(D_{01},D_{02}).
+   \]
+
+The next useful theorem must exploit **signed shared-root compatibility across the three distinct primes** or a sparse-moduli estimate on this near-bijection.  Returning to a single-prime row count, a local exact marker, or another positive fibre theorem cannot supply the missing power.
+
+### New durable files
+
+- notes/a01-all-switch-spectral-obstruction-affine-center.md
+- checkpoints/a01-all-switch-spectral-obstruction.md
+- notes/a01-affine-center-exact-fibre-and-modular-barrier.md
+- checkpoints/a01-affine-center-modular-barrier.md
+- notes/a01-rich-triple-prime-code.md
+- checkpoints/a01-rich-triple-prime-code.md
+- notes/a01-triple-prime-two-resultant-transfer.md
+- checkpoints/a01-triple-prime-two-resultant-transfer.md
+- notes/a01-two-resultant-fibre-classification.md
+- checkpoints/a01-two-resultant-fibre-classification.md
+- experiments/a01_two_resultant_fibre_checks.py
