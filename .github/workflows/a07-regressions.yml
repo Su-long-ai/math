@@ -9,6 +9,7 @@ on:
       - "experiments/a07_corrected_tangent_excess.py"
       - "experiments/a07_central_hyperplane_checks.py"
       - "experiments/a07_primitive_determinant_conductor_checks.py"
+      - "experiments/a07_short_crossing_fixed_level_checks.py"
       - ".github/workflows/a07-regressions.yml"
   workflow_dispatch:
 
@@ -34,3 +35,5 @@ jobs:
         run: python experiments/a07_cofactor_determinant_checks.py
       - name: Primitive determinant / conductor checks
         run: python experiments/a07_primitive_determinant_conductor_checks.py
+      - name: Short-crossing fixed-level checks
+        run: python experiments/a07_short_crossing_fixed_level_checks.py
