@@ -926,3 +926,74 @@ long alternative gives
 This converts the actual fixed-level excess exponent into either a
 same-scale physical density increment or a stronger absolute resultant
 lower bound, and is suitable for multiscale iteration.
+
+
+## UPDATE — first-prime p-adic depth collapses to three layers
+
+On the A02-cleaned genuine first-prime branch, fix a divisor slice
+\[
+g=(s,r),\qquad h=(a,b),
+\]
+and put
+\[
+D=s_0a_0-r_0b_0=\tau/(gh).
+\]
+Because \(p\nmid gh\), the determinant depth is exactly
+\[
+e=v_p(D)=v_p(\tau).
+\]
+The physical height bound \(|D|\ll M^3\) and
+\(p=M^{1-o(1)}\) force
+\[
+e\in\{1,2,3\}.
+\]
+
+All four primitive entries are p-units. Therefore the row slopes have exact
+contact depth e:
+\[
+s_0/r_0\equiv b_0/a_0\pmod{p^e},
+\qquad
+s_0/r_0\not\equiv b_0/a_0\pmod{p^{e+1}}.
+\]
+Writing \(D=p^eD_*\), the first transverse digit is
+\[
+p^{-e}(s_0/r_0-b_0/a_0)
+\equiv D_*(r_0a_0)^{-1}\pmod p.
+\]
+
+A primitive lattice count gives, at fixed projective residue \(\lambda\),
+\[
+\#\{(s_0,r_0):s_0/r_0\equiv\lambda\pmod{p^e}\}
+\ll
+1+\frac{M^2}{g^2p^e}.
+\]
+After the already-paid homogeneous pair-sum norm resonance,
+\[
+e\ge2
+\Longrightarrow
+m_{\tau,g,h,\lambda}\ll M^\eta.
+\]
+At depth one the remaining possible loss is only
+\[
+M^{o(1)}(1+M/g^2).
+\]
+
+Thus the only branch in which one p-adic projective slope can itself carry a
+power-sized physical fibre is
+\[
+v_p(\tau)=1,\qquad g\ll M^{1/2+o(1)}.
+\]
+
+Durable:
+- notes/a07-first-prime-padic-depth.md
+- checkpoints/a07-first-prime-padic-depth.md
+- experiments/a07_first_prime_padic_depth_checks.py
+
+### Current NEXT
+
+First-prime external/p-adic work should focus on the simple-valuation,
+small-\(g\) branch. Depth 2/3 are already projectively dispersed and only
+need signed aggregation across many near-injective slopes.
+
+The unconditional all-integer branch continues independently through the
+self-scaled physical density / long-gap split.
