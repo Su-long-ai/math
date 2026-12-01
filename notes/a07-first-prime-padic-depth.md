@@ -72,6 +72,36 @@ The equality of valuations uses \(p\nmid gh\).
 Thus the genuine first-prime branch has only three valuation-ring depths;
 there is no unbounded \(p\)-adic tower hidden in the fixed-level problem.
 
+
+
+### Height of the gcd slice at each depth
+
+There is one further exact exponent restriction. Since
+\[
+p^e\mid D=\tau/(gh)
+\]
+and \(|\tau|\ll_P M^3\),
+\[
+\boxed{
+gh\ll_P \frac{M^3}{p^e}.
+}
+\tag{5a}
+\]
+At the genuine first-prime scale this becomes
+\[
+\begin{array}{c|c}
+e&gh\\ \hline
+1&\le M^{2+o(1)},\\
+2&\le M^{1+o(1)},\\
+3&\le M^{o(1)}.
+\end{array}
+\tag{5b}
+\]
+
+In particular, at depth three the common pair-sum gcd and common quadratic
+cofactor gcd are both individually subpower.  There is no hidden large
+integer rescaling left in that branch.
+
 ## 2. Exact projective slope contact
 
 Because every matrix entry is a \(p\)-unit, (1) gives
