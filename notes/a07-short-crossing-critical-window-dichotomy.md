@@ -1,0 +1,219 @@
+# A07 — pointwise short-crossing-chord cut and critical-window dichotomy
+
+**Status: PROVED fixed-level reduction.**  The unrestricted generic nonzero
+fixed-level target remains open.
+
+This is a direct pointwise theorem on one nonzero scalar level.  It uses the
+critical physical spacing (M/n) rather than a Fourier heavy inverse.
+
+Pass to the standard integral depressed coordinate and delete the fixed
+(O_P(1)) initial roots so that
+\[
+f(u)=u^3+\kappa u
+\]
+is injective on the retained one-sign tail.  Constant rescaling of physical
+distance by the depressed-coordinate map is harmless.
+
+Let (A) be the retained actual root set, (|A|=n), and define the local
+occupancy function
+\[
+\mu_A(H)
+=
+\max_{I:\ |I|\le 2H+1}|A\cap I|.
+\tag{1}
+\]
+Fix a nonzero four-distinct level
+\[
+\tau=f(x)-f(y)-f(z)+f(w)\ne0.
+\tag{2}
+\]
+The positive slots are (x,w) and the negative slots are (y,z).
+
+## 1. A fixed nonzero binary difference has divisor-many lifts
+
+For (D\ne0),
+\[
+f(u)-f(v)
+=
+(u-v)(u^2+uv+v^2+\kappa)=D.
+\tag{3}
+\]
+Choose the signed divisor (d=u-v\mid D).  Then
+\[
+3u^2-3du+d^2+\kappa=D/d
+\tag{4}
+\]
+is quadratic in (u).  Therefore
+\[
+\boxed{
+\#\{(u,v)\in A^2:f(u)-f(v)=D\}
+\ll_{P,\eta}M^\eta.
+}
+\tag{5}
+\]
+If (D=0), injectivity on the retained tail forces (u=v).
+
+This is the only arithmetic input needed below.
+
+## 2. One short opposite-sign chord costs local occupancy
+
+Fix one ordered opposite-sign slot pair, for example ((x,y)), and count
+records from (2) with
+\[
+|x-y|\le H.
+\tag{6}
+\]
+There are at most
+\[
+n\mu_A(H)
+\tag{7}
+\]
+actual ordered choices for ((x,y)).
+
+For a chosen pair put
+\[
+D=\tau-[f(x)-f(y)].
+\]
+The remaining endpoints obey
+\[
+f(w)-f(z)=D.
+\tag{8}
+\]
+If (D=0), then (w=z), forbidden by four-distinctness.  Thus (5) gives
+only (M^\eta) completions.
+
+Hence for each one of the four positive-negative slot pairings,
+\[
+\#\{\text{records with that cross-gap }\le H\}
+\ll M^\eta n\mu_A(H).
+\tag{9}
+\]
+Taking the union of the four choices gives
+
+\[
+\boxed{
+c_\tau^{\rm short}(H)
+\ll_{P,\eta}
+M^\eta n\mu_A(H).
+}
+\tag{10}
+\]
+
+The same conclusion for the original fixed cubic follows after restoring the
+fixed affine coordinate change and the (O_P(1)) deleted roots.
+
+## 3. Critical-scale bad-level dichotomy
+
+Now assume
+\[
+M\asymp n^2
+\]
+and suppose a hypothetical bad nonzero level contains
+\[
+m=c_\tau\ge n^{1+\delta}
+\tag{11}
+\]
+four-distinct records.
+
+Take
+\[
+H\asymp n=M/n
+\tag{12}
+\]
+in physical units.  If
+\[
+\mu_A(H)\le n^{\delta/2},
+\tag{13}
+\]
+then (10) gives
+\[
+c_\tau^{\rm short}(H)
+\le n^{1+\delta/2+o(1)}
+=o(m).
+\tag{14}
+\]
+Thus after deleting (o(m)) records, every surviving record satisfies all
+four inequalities
+\[
+|x-y|,|x-z|,|w-y|,|w-z|>H.
+\tag{15}
+\]
+
+For the A07 opposite-sign product coordinates
+\[
+A_1=(x-y)(w-z),\qquad
+B_1=(x-z)(w-y)
+\]
+and the resultant
+\[
+R=(x-y)(x-z)(w-y)(w-z)=A_1B_1,
+\]
+(15) yields the absolute lower bounds
+\[
+\boxed{
+|A_1|>H^2,\qquad |B_1|>H^2,\qquad |R|>H^4.
+}
+\tag{16}
+\]
+At the critical choice (H\asymp n),
+\[
+|A_1|,|B_1|>n^{2-o(1)},\qquad |R|>n^{4-o(1)}.
+\tag{17}
+\]
+
+On the other hand, if (13) fails, the actual input contains a genuine
+critical physical window of length (O(n)) with at least
+\[
+n^{\delta/2}
+\]
+roots.
+
+Therefore every fixed-power counterexample obeys the dichotomy
+
+\[
+\boxed{
+\begin{array}{l}
+\textbf{critical-window concentration: }
+\mu_A(O(n))>n^{\delta/2},\\[2mm]
+\text{or}\\[-1mm]
+\textbf{long-cross-gap residual: after }o(m)\text{ deletion, all four
+cross gaps exceed }n.
+\end{array}
+}
+\tag{18}
+\]
+
+This is a physical inverse statement, not just another algebraic label
+support bound.
+
+## 4. Interaction with current A07 / A08 geometry
+
+The long-gap side (18) strengthens the existing A07 generic-pair normal form:
+not only are pairwise differences of (A_1,B_1,R) large; their individual
+absolute sizes are now bounded below at the critical physical scale.  It can
+therefore be combined directly with A03's gcd/quotient cuts and A07's
+primitive determinant normal form.
+
+The concentration side explains why the new A08 critical-height affine
+taxicab model does not challenge the generic nonlinear residual.  That
+construction consists of finitely many actual (O(n))-width root bands with
+linear occupancy and, for the pure cube, lies on a rational affine line.
+It is therefore simultaneously in the critical-window branch here and in
+the already-paid pure-cube line / commensurate-template sectors.  Its
+linear (n/4) fixed-level population shows that the target scale is sharp,
+not that a superlinear bad level exists.
+
+## 5. Successor
+
+Use (18) as the physical first split before further local algebra.
+
+1. **Concentrated branch:** combine the actual (O(n))-window with the
+   sharp commensurate / arbitrary-residue cluster theorems, but only after
+   proving that a large fraction of the bad level reuses a bounded menu of
+   such windows.
+2. **Long-gap branch:** retain (17), the primitive determinant normal form,
+   broad ordinary defect, and A03's fixed-power gcd removal.  The remaining
+   records have large, essentially coprime cross-gap products and cannot be
+   modeled by the current critical affine obstruction.
+
+No claim is made that either successor is already closed.
