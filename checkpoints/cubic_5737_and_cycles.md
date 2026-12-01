@@ -3256,3 +3256,39 @@ true signed fourth and terminal-anchor estimates, using the
 exact common \(D\), not residue pairing inferred from it.
 No theorem for arbitrary sparse \(A\), arbitrary fixed nonzero
 defect fibers, or unrestricted scalar eighth count is claimed.
+
+
+## Follow-on: genuine shear under height control and exact fixed-terminal rigidity
+
+The **main residual is still open**; the recent pure even-\(t\)
+degree-nine shared chart theorem remains settled. On a truly
+sheared degree-nine complete intersection, intersect its
+degree-\(m\) physical polynomial image with the even subspace
+of \(\mathcal L(9mO)\). At \(m=32\) there is a genuine
+integer observation of Weierstrass \(x\)-degree at least 135.
+Use a low-normalized-height model to pay both its coefficients
+and a rational inverse denominator. The two-endpoint product
+formula and true local lifts then give the absolute shared
+sixth cut in this low-height range. The arbitrary-height shear
+must not be reduced formally by substituting an uncontrolled
+conjugate root; future work needs a height-free observable or
+an actual adelic lattice replacement on the normalization.
+
+The same-native source now forces many exact binary-score
+triples \(D,D+V_1,D+V_2\) per two actual fixed terminal chords,
+while small cofactor, actual native determinant, and specified
+third-digit lanes have exact completion budgets. In pure cubes
+all rational affine lines through a surviving fixed-terminal
+point are excluded by the genuine weighted slope moments and
+a second Hankel identity. In a distinct chart cut, four
+observed third-digit lanes leave a dense affine lattice of rank
+three only if its low determinant forces opposite terminal
+coefficients; the exact scalar then makes a real terminal
+gap divide a nonidentically-zero polynomial. These are genuine
+structure and completion results, not a classification of all
+unmarked fixed-terminal fibres. Continue the untagged direction
+and exact signed fourth mean; a large independent conductor
+controls coherently matched score classes, and the explicit
+true counterexamples prevent silently imposing such coupling.
+A longer rainbow extraction gives real exact records with
+recoverable erased roots, but no sufficient global upper yet.
