@@ -777,3 +777,71 @@ This is template-level, not a universal four-cube degree lower bound.
 Do not spend further rounds merely retuning monomial exponents in the
 two-anchor Choudhry architecture.  Search genuinely different degree
 (3)--(5) fixed-level curves, or prove wider low-degree rigidity.
+
+
+## A08.15 — affine critical-height compression reduces exactly to square-product taxicab
+
+For
+[
+F(x,y,z,w)=x^3-y^3-z^3+w^3
+]
+take a nontrivial positive taxicab direction
+[
+v=(a,b,c,d),qquad a^3+d^3=b^3+c^3.
+]
+A nonradial rational affine line (A+t v) lies on one fixed cubic level
+iff the two polar conditions
+[
+a x^2-b y^2-c z^2+d w^2=0,qquad
+a^2x-b^2y-c^2z+d^2w=0
+]
+hold.  After quotienting the radial solution, these reduce to one binary
+quadratic with discriminant
+[
+oxed{4(abcd)^3}.
+]
+Hence a nonradial rational fixed-level line exists iff
+[
+oxed{abcd	ext{ is a square}.}
+]
+
+For a nontrivial positive taxicab equality the resulting fixed level is
+nonzero and (a-b-c+d
+e0), so the ordinary defect varies linearly.
+
+This condition is potentially critical-height: after scaling a rational base
+point by a large first prime (p), selecting only (asympsqrt p)
+parameters would give (M=O(p)asymp n^2), provided the fixed direction
+also avoids the finite local generic degeneracies.
+
+Exact enumeration through base (700) checks 949 unordered taxicab
+representation-pairs and finds no square-product direction.  This is finite
+evidence only.
+
+Durable files:
+- `notes/a08-affine-taxicab-square-product-reduction.md`
+- `experiments/a08_affine_taxicab_square_product.py`
+- `checkpoints/a08-affine-taxicab-square-product-reduction.md`
+
+### Strategic update after latest integrator/A01/A02 progress
+
+Main/A01/A02 have since moved the live residual past local active-row
+genericity:
+- exact switching-centered fibres are already (M^eta n);
+- distinct score-row potential curves are mutually translation-rigid;
+- bounded/subpower assigned-prime (W_square)-residue menus are ruled out;
+- fixed-switch character operators and fixed-(	au) outer/inner coupling
+  are controlled.
+
+The live blocker is coherent signed alignment **across many individually
+light exact switching frequencies (	au)**.  Therefore A08 should now test
+whether the positive three-code incidence bound
+[
+sum_{	au,c
+e0}|mathcal N_{	au,c}|^2ll n^{-1}
+]
+is genuinely sharp under realistic code geometry, or whether natural
+root-derived structures already satisfy the desired (n^{-2+o(1)}) scale.
+
+The affine-taxicab condition remains a valuable conditional critical-height
+obstruction, but it is no longer the sole highest-value successor.
