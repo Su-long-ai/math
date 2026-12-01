@@ -845,3 +845,63 @@ root-derived structures already satisfy the desired (n^{-2+o(1)}) scale.
 
 The affine-taxicab condition remains a valuable conditional critical-height
 obstruction, but it is no longer the sole highest-value successor.
+
+
+## A08.16 — the positive three-code n^-1 scale is subfield-sharp
+
+A02's positive three-code energy
+[
+sum_{	au,c
+e0}|mathcal N_{	au,c}|^2ll n^{-1}
+]
+cannot be improved from incidence geometry alone.
+
+Over
+[
+K=mathbf F_{q^2},qquad H=mathbf F_q,qquad n=q,
+]
+take (q^2=n^2) distinct code points
+[
+(C(a),a,b),qquad a,bin H,
+]
+where (C=0) on one half of (H) and (C=1) on the other, with uniform
+atom (q^{-2}=n^{-2}).
+
+At the single switch (	au=1), every (cin H^	imes) has exactly
+[
+N_{m raw}(1,c)=q|U||V|
+]
+representations.  Hence
+[
+oxed{
+sum_{c
+e0}|mathcal N_{1,c}|^2
+=(1+o(1))/(16n).
+}
+]
+This exactly saturates the A02 incidence exponent.
+
+The obstruction is also harmonic: any nonprincipal multiplicative character
+of (K^	imes/H^	imes) is trivial on every (cin H^	imes), so the whole
+extremal support has perfectly aligned Mellin phase.
+
+The actual first-prime field is prime and has no square-root subfield.
+Therefore this is an abstract sharpness model, not a physical root
+counterexample.  It shows any improvement must use additional arithmetic or
+record provenance, not just the three-code point cap and hyperbola incidence.
+
+Durable files:
+- `notes/a08-subfield-three-code-extremizer.md`
+- `experiments/a08_subfield_three_code_extremizer.py`
+- `checkpoints/a08-subfield-three-code-extremizer.md`
+
+### Absorbed A09 update
+
+A09 has since obtained a support-sensitive multiple-character estimate with
+an (n^{-1/2}) saving and identified the next exact interface: build
+Hilbert-valued row vectors from A01's partial-permutation decomposition and
+control their grouped cross-energy without paying an (ell^1) row sum.
+
+Thus A08's highest-value successor is now to search for a sharp obstruction
+to that Hilbert row grouping.  Generic sum-product without the record graph
+is no longer the right target.
