@@ -73,3 +73,48 @@ A-B=(u_1-u_4)(u_2-u_3).
 Thus a fixed-power bad level is simultaneously broad in both factors of its resultant and in an absolute side-centre product.  Its surviving record graph has subpower degree on the \(A\)-side and \(B\)-side, while the existing fixed-resultant theorem gives subpower product multiplicity.
 
 This is now the preferred A07 input for the next incidence step.
+
+
+## Further strengthening: pair fibres and exact triple degree
+
+With
+\[
+A=(u_1-u_2)(u_4-u_3),\quad
+B=(u_1-u_3)(u_4-u_2),\quad
+C=(u_1+u_4)(u_2+u_3),
+\]
+introduce
+\[
+h=(u_1+u_4)-(u_2+u_3),\quad
+T=u_1+u_2+u_3+u_4,
+\]
+\[
+u=(u_1-u_4)+(u_2-u_3),\quad
+v=(u_1-u_4)-(u_2-u_3).
+\]
+Then
+\[
+4A=h^2-v^2,\qquad
+4B=h^2-u^2,\qquad
+4C=T^2-h^2,
+\]
+and
+\[
+16\tau=3hT^2+6Tuv+h^3+16\kappa h+3h(u^2+v^2).
+\]
+
+These identities give, with no resonant deletion,
+\[
+m_{\tau,A,B},\ m_{\tau,A,C},\ m_{\tau,B,C}\ll M^\eta.
+\]
+Moreover \(h\) satisfies the explicit degree-six equation
+\[
+(8\tau-5h^3-6h(C-A-B)-8\kappa h)^2
+=9(h^2+4C)(h^2-4A)(h^2-4B),
+\]
+whose leading term after subtraction is \(16h^6\).  Hence
+\[
+m_{\tau,A,B,C}\le48.
+\]
+
+So every two-coordinate projection of a bad fixed level is almost collision-free, and the full three-product map has absolute bounded multiplicity.
