@@ -469,25 +469,153 @@ cofactor orthogonality and a rich-star \((p,\Omega)\) fibre bound, while also
 showing arbitrary complex physical weights block a naive large-sieve
 insertion.
 
+
+### A08.10 — local generic active-row count is genuinely linear
+
+The nonzero affine-line family
+\[
+x=r+b^2,\quad y=r-b^2,\quad z=br+1,\quad w=br-1
+\]
+at a prime \(p\equiv1\pmod6\) with \(b\) of order six has
+\[
+t_0=2(b^6-1),\qquad p\mid t_0,
+\]
+and common row residue
+\[
+g(r)=2+6b^2r^2.
+\]
+After bounded local deletions and a bounded-degree conflict graph one gets
+\(cp\) globally \(P(A)\)-injective, distinct generic rows.  For \(k\) chosen
+parameters,
+\[
+n=4k,\qquad R_p(t_0)\ge n/4.
+\]
+
+This proves that row normalization plus local generic first-prime geometry
+cannot improve the active-row scale below linear.
+
+Boundary: all records share one exact gap pair
+\[
+(j,j')=(2b^2,2).
+\]
+
+Durable files:
+- \`notes/a08-active-row-linear-sharpness.md\`
+- \`experiments/a08_active_row_linear_sharpness.py\`
+- \`checkpoints/a08-active-row-linear-sharpness.md\`
+
+### A08.11 — crossing the affine line to vary gaps is exactly exceptional
+
+For the general affine-line roots
+\[
+X_1=ar+b^2,\quad X_2=br-a^2,\quad
+X_3=ar-b^2,\quad X_4=br+a^2,
+\]
+the crossed sign-compatible pairing makes
+\[
+j=(a-b)r+b^2-a^2,\qquad
+j'=(a-b)r+a^2-b^2
+\]
+vary with \(r\), while
+\[
+t_0=2(b^6-a^6).
+\]
+
+But if \(p\mid t_0\), \(p\nmid ab\), and \(h\not\equiv0\pmod p\), then
+\(u=b^2/a^2\) is a nontrivial cube root of unity and
+\[
+\mu=\frac{1+u}{u-1}
+\]
+satisfies
+\[
+1+3\mu^2=0.
+\]
+If \(u=1\), then \(h=0\).
+
+Thus the obvious varying-gap repair is removed exactly by the main generic
+slope / ordinary-defect cuts.
+
+Durable files:
+- \`notes/a08-crossed-affine-line-exceptional-slope.md\`
+- \`experiments/a08_crossed_affine_line_exceptional_slope.py\`
+- \`checkpoints/a08-crossed-affine-line-exceptional-slope.md\`
+
+### A08.12 — nonlinear quadratic family survives exact gap-pair cleaning
+
+Using Choudhry's quadratic four-cube identity with \(Q=1,P=b\), one gets a
+genuinely nonlinear fixed-level curve
+\[
+t_0=b^3+1,\qquad p\mid t_0
+\]
+for \(p\equiv1\pmod6\), \(b\) of order six.
+
+Its exact gaps are
+\[
+j=(b+1)(r+1),\qquad j'=r(b+1),
+\]
+so every parameter has a distinct exact \((t_0,j,j')\) code.  After bounded
+local deletions and global cube-score conflict removal, \(cp\) generic
+distinct rows remain and
+\[
+R_p(t_0)\ge n/4.
+\]
+The A01 determinant \(\Omega\) is nonzero on the retained family.
+
+The remaining concentrated coordinate is exactly
+\[
+h_-=j-j'=b+1.
+\]
+
+Therefore exact \((t,j,j')\) near-injectivity **alone** still cannot yield a
+sublinear active-row theorem.  The already-proved broad ordinary-defect /
+\(h_-\) dispersion is genuinely indispensable.
+
+At \(p=103,b=47\), seven certified rows use 28 globally score-injective roots,
+seven distinct exact gap pairs and one common level \(t_0=103824\).
+
+Durable files:
+- \`notes/a08-quadratic-active-row-gap-injective-obstruction.md\`
+- \`experiments/a08_quadratic_active_row_obstruction.py\`
+- \`checkpoints/a08-quadratic-active-row-gap-injective-obstruction.md\`
+
+The identity is adapted from Ajai Choudhry, *Expressing an Integer as a Sum
+of Cubes of Polynomials*, INTEGERS 24 (2024), A26.
+
+## CURRENT SHARPNESS FRONTIER
+
+A08 has now tested the A01 row theorem layer by layer:
+
+- local generic prime geometry only: \(R_p(t)\asymp n\) is possible;
+- exact gap-pair injectivity added: \(R_p(t)\asymp n\) is still possible;
+- the natural affine-line attempt to vary the gaps falls exactly on the
+  deleted exceptional slope;
+- the nonlinear quadratic repair varies the full gap pair but still
+  concentrates \(h_-=j-j'\).
+
+Hence the next genuinely new hypothesis is the **broad \(h_-\) support** of
+the main high branch.
+
+Stacking many Choudhry curves at one level does not solve this: each curve is
+indexed by a representation
+\[
+t=P^3+Q^3,
+\]
+and its defect is \(h_-=P+Q\).  But \(P+Q\mid t\), and fixed \(t,P+Q\)
+determines \(PQ\).  By A08.5 there are only divisor-many such defect layers,
+\(M^{o(1)}\), far below the required positive-power defect dispersion.
+
 ## NEXT
 
-Use the A08.9 difference-colored model as a hard unit test for proposed A01
-row-count or signed/vector inequalities.
+Search for a **non-binary, non-affine** fixed-level mechanism with all of:
+- one common nonzero exact \(t\);
+- a usable first prime \(p\mid t\);
+- globally injective \(P(A)\bmod p\);
+- generic secants and nonzero conductor/determinant;
+- distinct exact \((t,j,j')\) cells;
+- **polynomially many distinct \(h_-=j-j'\)** values.
 
-Do **not** pursue:
-- stronger unweighted \(r\)-support expansion;
-- low additive/multiplicative energy of the \(r\)-set;
-- a monochromatic \((p,r)\) rectangle;
-- another local determinant/resultant degeneracy;
-- taxicab or fixed binary-sum amplifiers.
-
-Highest-value successor:
-1. stress-test A01's active-row criterion \(R_p(t)\) on exact critical-height
-   lifts of the difference-colored model;
-2. isolate which extra exact labels \((j,j',\Delta,\Omega)\) destroy the
-   character-coherent obstruction;
-3. if a proposed signed inequality survives the exact model, promote it as
-   the next plausible theorem; otherwise commit the countermodel and the
-   strongest weighted replacement.
+Do not spend more time stacking two-cube / Choudhry-Identity-(1) fibres:
+the divisor barrier already proves that route cannot reach the dispersed high
+branch.
 
 Do not edit global \`STATUS.md\` or \`HANDOFF.md\` from this branch.
