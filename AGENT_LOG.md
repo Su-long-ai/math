@@ -220,3 +220,107 @@ A05 should only return to coloring if a new arithmetic theorem lowers the actual
 ## Integration rule
 
 Do not edit global `STATUS.md` or `HANDOFF.md` from this branch.  Expose substantive branch-local results to the integrator through Issue #6 / branch commits.
+
+
+## 2026-12-02 continuation — mass-preserving stars and normalized shared-root closure
+
+### PROVED 12 — every superlinear canonical cell has a mass-preserving rainbow-star scale
+
+Let
+[
+|mathcal E_{p_0,t_0}|=m=n^{1+gamma+o(1)}.
+]
+Assign each record to one endpoint and dyadically regularize the assigned
+degrees.  There is a scale
+[
+D=n^{kappa+o(1)},qquad gammalekappale1,
+]
+and
+[
+r=n^{1+gamma-kappa-o(1)}
+]
+physical centers with (rD=m^{1-o(1)}).
+
+After fixing a role and greedy rooted-thin conflicts, each center supports a
+rainbow sunflower of (D M^{-o(1)}) petals.  The disjoint union of these
+record-stars retains (m^{1-o(1)}) records.  They are rainbow in
+[
+g,h,A,B,C,R,Omega,N
+]
+plus the incident exact gap and exact same-sign side score.
+
+Inside one star, the exact A01/A02 switching frequency is just a binary cubic
+difference of the varying same-sign mates, so every exact nonzero switch has
+(M^{o(1)}) petal-pair multiplicity.  Consequently
+[
+#operatorname{supp}(x,Delta_{m sw})
+gg M^{-o(1)}mD
+ge M^{-o(1)}m^2/n.
+]
+
+Weighted form:
+[
+sum_xsum_{	au
+e0}|B_x(	au)|^2
+ll
+M^eta
+sum_xleft(sum_{rinmathcal S_x}|c_r|^2ight)^2.
+]
+
+Durable:
+- notes/a05-mass-preserving-rainbow-sunflower-switch-code.md
+- checkpoints/a05-rainbow-sunflower-switch-code.md
+- experiments/a05_sunflower_switch_code_checks.py
+
+### PROVED 13 — the entire shared-root cross-row covariance is target-sized after row normalization
+
+For A01's row-normalized chord counts, let
+[
+D_{g,t}(x)
+]
+count row-(g), exact-carry-(t) chord pairs whose four-root record contains
+(x).  If (d_g(x)) is the number of row-(g) chords incident to (x),
+then
+[
+sum_tD_{g,t}(x)le2d_g(x)N_g.
+]
+Therefore
+[
+sum_{g,t}rac{D_{g,t}(x)}{N_g}
+ll
+sum_gd_g(x)
+ll n.
+]
+Summing the squared same-frequency mass over at most (n) physical roots,
+[
+sum_xsum_t
+left(sum_grac{D_{g,t}(x)}{N_g}ight)^2
+ll n^3.
+]
+After the genuine (n^{-4}) first-prime normalization, every cross-row pair
+of same-carry records sharing a physical endpoint contributes only
+[
+oxed{O(n^{-1})}.
+]
+
+Thus A01's final medium/small-row covariance may be restricted to
+**endpoint-disjoint** cross-row record pairs.  Positive root reuse is no
+longer part of the zero-mode obstruction.
+
+Durable:
+- notes/a05-row-normalized-shared-root-covariance.md
+- checkpoints/a05-shared-root-row-covariance.md
+
+## UPDATED NEXT
+
+The live A05/A01 interface is now narrower than the previous sunflower
+formulation.
+
+Work only on endpoint-disjoint medium/small-row covariance after the exact
+(1/N_g) normalization.  Combine:
+1. A07's near-Sidon exact moment-shift / two-frequency codes;
+2. main's mutual-Sidon row theorem;
+3. A01's complete-field cofactor-chirp orthogonality.
+
+Do not spend more work on positive root-reuse counts: they are already at the
+normalized target scale.
