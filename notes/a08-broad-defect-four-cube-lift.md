@@ -208,36 +208,66 @@ for an absolute (c>0), with simultaneously
 - all local generic quantities nonzero;
 - pairwise distinct exact gap cells after positive integer lifting.
 
-## 6. Positive integer lift and active-row sharpness
+## 6. Positive integer lift and improved height bound
 
-For each selected residue (hoinmathbf F_p), take
-[
-u_ho=p+ho.
-	ag{11}
-]
-The mod-(p) conditions are unchanged.  For all large (p), all roots in
-(4) are positive.  Global cube-residue injectivity implies the physical roots
-are pairwise distinct.
+The earlier version used representatives \(u=p+\rho\), which is
+unnecessarily expensive.
 
-Because (8) is strictly decreasing on positive integers, the lifted records
-have pairwise distinct exact (h_-) values.
+Instead restrict the parameter search from the start to the ordinary
+positive integers
+\[
+1\le u\le L:=\lfloor c_0\sqrt p\rfloor
+\]
+for any fixed sufficiently large constant \(c_0\).
+Every local bad condition in Section 4 is a nonzero bounded-degree
+polynomial modulo \(p\), so it removes only \(O(1)\) values from this
+interval.  The global cube-score / row conflict graph from Section 5 has
+bounded degree on **every** subset of parameters.  Therefore a greedy
+independent set still leaves
+\[
+\boxed{K\gg\sqrt p}
+\tag{10'}
+\]
+positive integer parameters directly, with all the same modular genericity
+and global injectivity conclusions.
 
-If (K=|mathcal U|) records are kept, then
-[
-n=4K,qquad R_p(T)ge K=n/4.
-	ag{12}
-]
-Thus the local active-row scale remains linear even after adding broad
-ordinary-defect support.
+For \(k\ge2\) and \(u\ge1\), all four roots in (4) are positive:
+\[
+y=6k^2u^6-6ku^3-(k^2-1)>0,
+\qquad
+z=2ku(3ku^3-2)>0,
+\]
+and the other two are immediate.  Since (8) is strictly decreasing on
+positive integers, the selected records have pairwise distinct exact
+\(h_-\)'s.
 
-With representatives (1le k<p) and (ple u<2p), the height is
-polynomial:
-[
-Mll p^8.
-	ag{13}
-]
-This is deliberately a **local algebraic obstruction**, not yet a
-critical-density (Masymp n^2) countermodel.
+With
+\[
+n=4K\asymp\sqrt p,
+\]
+one has
+\[
+p\asymp n^2.
+\]
+Using only \(1\le k<p\) and \(u\ll\sqrt p\),
+\[
+x,y\ll k^2u^6+k u^3+k^2\ll p^5,
+\qquad
+z\ll k^2u^4+ku\ll p^4.
+\]
+Hence
+\[
+\boxed{M\ll p^5\asymp n^{10}.}
+\tag{13}
+\]
+
+This improves the old \(p^8\) height bound by three powers of \(p\).
+It is still far from the critical \(M\asymp n^2\) geometry, so the
+strategic conclusion is unchanged: the remaining discriminator is
+quantitative height/density, not another local genericity condition.
+
+The explicit certificate below retains the older \(u=p+\rho\) lifts
+only for reproducibility; it is not the asymptotically efficient lift.
 
 ## 7. Explicit certificate
 
