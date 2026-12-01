@@ -8,138 +8,244 @@ Workstream: Quartic resultant incidence
 
 ## CLAIM
 
-**NEW PROVED CUT.**  For same-level cells (p=(h,q,R)),
-(p'=(H,Q,R')), the tangent excess
-[
-\mathcal E_p(p')
-=12(R'-R)-4(h^3-t)(H-h)-6q(Q-q)
-]
-satisfies
-[
-\mathcal E_p(p')
-=(H-h)^2(H^2+2hH+3h^2)+3(Q-q)^2.
-]
-The complete interval branch (\mathcal E_p(p')\le K) has mixed count
-[
-O(M^\eta n^4(1+K^{3/4})).
-]
-Thus (K=n^{4/3}) is target-scale, and an (n^{5+\delta}) excess may be
-trimmed to (\mathcal E_p(p')>n^{4/3+\delta}) at a power saving.
-
-**PROVED (branch-local structural theorem).** For fixed scalar level \(t\), on
-\[
-12R=h^4+3q^2-4th,
-\]
-there are no affine lines and no three distinct real collinear cells.  The
-only irreducible real curves of projective degree at most three are the
-fixed-\(h\) parabolas.
-
-The degree-four **plane** sections are also classified:
-
-* vertical planes in \((h,q)\) give rational sections;
-* nonvertical tangent sections have only one real affine point and genus-zero
-  normalization (with the \(h=0\) case splitting over \(\mathbb C\));
-* every other nonvertical plane section has genus-one normalization;
-* distinct real plane sections meet in at most two real affine points.
-
-Therefore every rational plane section capable of carrying many real cells is
-a vertical lift of an affine line in the defect plane, a class already paid by
-the existing adaptive translated-line theorem.
-
 The unrestricted scalar eighth and the A02 global incidence target remain
-**OPEN**.
+**OPEN**, but four substantive A02 reductions are now proved.
+
+### 1. Intrinsic quartic geometry
+
+For fixed pure-cubic scalar level \(t\),
+\[
+12R=h^4+3q^2-4th.
+\]
+
+* there are no affine lines on the surface, even over \(\mathbb C\);
+* no three distinct real cells are collinear;
+* the only irreducible real curves of projective degree at most three are
+  the fixed-\(h\) parabolas;
+* vertical plane sections are rational;
+* a nonvertical tangent section has only one real affine point and genus-zero
+  normalization;
+* every other nonvertical plane section has genus-one normalization;
+* two distinct real plane sections meet in at most two real affine points.
+
+Hence every rational plane section capable of carrying many real cells is a
+vertical lift of an affine line in the defect plane, already paid by the
+adaptive translated-line theorem.
+
+### 2. Target-scale tangent-excess cut
+
+For same-level cells \(p=(h,q,R)\), \(p'=(H,Q,R')\), define
+\[
+\mathcal E_p(p')
+=
+12(R'-R)-4(h^3-t)(H-h)-6q(Q-q).
+\]
+Then
+\[
+\mathcal E_p(p')
+=
+(H-h)^2(H^2+2hH+3h^2)+3(Q-q)^2\ge0.
+\]
+Uniformly for \(K\ge1\),
+\[
+\#\{(p,p'):\mathcal E_p(p')\le K\}
+\ll_\eta M^\eta n^4(1+K^{3/4}).
+\]
+Thus \(K=n^{4/3}\) is target-scale.  If a branch contributes
+\(n^{5+\delta}\), one may trim to
+\[
+\mathcal E_p(p')>n^{4/3+\delta}
+\]
+at a power saving.
+
+### 3. A04 rank-four determinant-zero branch is closed
+
+Import A04's actual root-pair rectangle and intrinsic determinant
+\[
+\mathcal D=(2T-S)(2S-T)-4(P+V).
+\]
+After fixing three pair vertices \(U_0,U_1,V_0\), and writing
+\(V_1=(y,z)\), there are explicit fixed integers \(N\) and an affine-linear
+quantity \(X\) such that
+\[
+X^2-12(y-z)^2-N=-12\mathcal D.
+\]
+Therefore
+\[
+\mathcal D=0
+\]
+is one fixed quadratic norm equation and has only \(M^{o(1)}\) fourth-pair
+completions.  Globally,
+\[
+\#\{\mathcal D=0\text{ actual rectangles}\}
+\ll_\eta M^\eta n^6.
+\]
+Against A04's \(n^{8-o(1)}\) eight-root-distinct rectangle reservoir, the
+degenerate branch is power-negligible.
+
+### 4. Mixed rectangle-resultant fibres are broad
+
+After fixing \(U_0,U_1,V_0\) and one value of the mixed resultant difference
+\[
+\Delta_\square R,
+\]
+there are at most \(2n\) actual fourth-pair completions on the eight-root
+distinct class.  Hence a subpower list of mixed differences costs only
+\(n^{7+o(1)}\) rectangles, a full power below the rectangle reservoir.
 
 ## IMPACT
 
-This removes every mysterious degree-\(\le3\) exceptional component from a
-determinant/Bombieri--Pila attack and also pays the rational degree-four
-**plane-section** exceptions.  A02 can focus on:
+A02 has removed:
 
-1. nonplanar degree-four curves;
-2. a potentially large menu of genus-one plane sections;
-3. genuine two-cell difference surfaces.
+1. all intrinsic degree-\(\le3\) exceptional components;
+2. every dangerous rational degree-four **plane** section;
+3. the complete near-tangent region through the \(K^{3/4}\) interval cut;
+4. A04's proposed determinant-zero rank-four rectangle branch;
+5. any fixed/subpower mixed-resultant-difference menu after three pair
+   vertices are exposed.
+
+The surviving object is a genuinely nondegenerate, broad two-cell /
+root-pair incidence problem.
 
 ## PROOF / MECHANISM
 
-1. Strict convexity of
-   \(f_t(h,q)=(h^4+3q^2-4th)/12\).
-2. Exact tangent excess:
-   \[
-   (H-h)^2(H^2+2hH+3h^2)+3(Q-q)^2.
-   \]
-3. Direct coefficient comparison excludes affine lines over \(\mathbb C\).
-4. Nonvertical plane sections are classified by the \(q\)-discriminant.
-   Reducibility occurs only for the \(h=0\) tangent plane.
-5. Singular nonvertical sections are exactly tangent sections.  Completing
-   the square gives
-   \[
-   (h-a)^2(h^2+2ah+3a^2)+3(q-2v)^2=0.
-   \]
-6. Non-tangent nonvertical sections normalize to
-   \(y^2=\) squarefree quartic and hence have genus one.
-7. A nonplanar real cubic would be twisted; the projective infinity argument
-   forces \(W\mid H\), hence constant \(h\), contradiction.
-8. Vertical sections are rational and are precisely lifts of affine defect
-   lines; the repository already pays one adaptive line per first block.
-9. Two distinct plane sections intersect through the line of their planes,
-   and strict convexity limits this to at most two real points.
+### Quartic surface
+
+The surface is the graph
+\[
+f_t(h,q)=\frac{h^4+3q^2-4th}{12}.
+\]
+Its exact tangent excess is
+\[
+(H-h)^2(H^2+2hH+3h^2)+3(Q-q)^2.
+\]
+Plane sections are classified by the \(q\)-discriminant; singular
+nonvertical sections are exactly tangent sections.
+
+### Tangent interval
+
+The bounds
+\[
+\mathcal E\ge \frac{(H-h)^4}{3},
+\qquad
+\mathcal E\ge3(Q-q)^2
+\]
+leave only \(O(K^{3/4})\) integer defect differences below excess \(K\).
+Each full \((t,H,Q)\) cell has divisor-size multiplicity.
+
+### Rectangle determinant
+
+With
+\[
+S=s_0+s_1,\quad P=p_0+p_1,\quad r_0=y_0+z_0,\quad v_0=y_0z_0,
+\]
+and \(V_1=(y,z)\), put \(r=y+z\), \(d=y-z\).  Then
+\[
+X=6r+4r_0-5S,
+\]
+\[
+N=S^2+20Sr_0-8r_0^2-48(P+v_0),
+\]
+and
+\[
+X^2-12d^2-N=-12\mathcal D.
+\]
+The uniform quadratic norm theorem gives the divisor-size fibre.
+
+### Mixed resultant
+
+For \(A_i(Y)=(Y-x_i)(Y-w_i)\),
+\[
+R(U_i,(y,z))=A_i(y)A_i(z).
+\]
+After fixing one \(y\), a prescribed mixed resultant difference gives a
+nonzero polynomial of degree at most two in \(z\) on an eight-root-distinct
+rectangle.
 
 ## EXPONENT LEDGER
 
-The geometric classification is lossless.  Existing adaptive translated-line
-control pays one vertical rational section at
-\[
-O(M^\eta n)
-\]
-partner blocks on a fixed nonzero level, hence
-\[
-O(M^\eta n^5)
-\]
-in the mixed eight-point count.  No new \(\delta\) loss is introduced.
+* tangent excess:
+  \[
+  M^\eta n^4K^{3/4};
+  \]
+  target at \(K=n^{4/3}\);
+* determinant-zero rectangles:
+  \[
+  M^\eta n^6;
+  \]
+* fixed mixed resultant difference after three pair vertices:
+  \[
+  O(n)
+  \]
+  completions, hence \(O(Jn^7)\) for a \(J\)-value list;
+* A04 actual rectangle reservoir:
+  \[
+  n^{8-o(1)}.
+  \]
+
+No new fixed \(\delta\)-loss is introduced.
 
 ## OBSTRUCTIONS / FAILED CANDIDATES
 
-The degree threshold is sharp.  The plane \(q=q_0\) cuts out the rational
-quartic
-\[
-12R=h^4-4th+3q_0^2.
-\]
-So degree four cannot be eliminated; only its dangerous rational
-plane-section subfamily has been classified and paid.
+1. Degree four itself cannot be eliminated: \(q=q_0\) gives the rational
+   quartic
+   \[
+   12R=h^4-4th+3q_0^2.
+   \]
+   Only its dangerous plane-section subfamily has been classified and paid.
+2. A tangent-excess cut is an exclusion theorem, not a forcing theorem:
+   the anisotropic difference box genuinely has \(K^{3/4}\) integer
+   candidates.
+3. A04's label-only DRC/codegree route is false; do not return to the
+   compressed \((t,h,q,R)\) support graph.
+4. A08 has produced pointwise separated-resultant counterexamples, so the
+   remaining closure must use global multiplicity/root provenance/prime data.
 
-A mere statement that cells lie on bounded-degree defect curves would not be
-new: the repository already pays a bounded/subpower menu of such curves.  The
-remaining forcing problem is to bound the **number** of quartic sections or
-derive a generic incidence saving.
+## CROSS-WORKSTREAM INPUTS ABSORBED
+
+### From A03
+
+For a fixed cubic \(P(X)=aX^3+bX^2+cX+d\),
+\[
+36a^2R=X^2+C_t(h),
+\qquad X=3aq+2bh.
+\]
+Outside \(X'=\pm X\), every fixed
+\((t,h,h',R-R')\) record-pair fibre is divisor-sized; the entire resonance is
+already \(O(M^\eta n^5)\).  Multiplicative/quotient resultant concentration
+is also ruled out.
+
+### From A04
+
+The actual \(n^{4-o(1)}\) root-pair edge family has \(n^{8-o(1)}\)
+eight-root-distinct rectangles and an exact rank-four resultant kernel.  A02
+has now closed its determinant-zero branch.
 
 ## DURABLE FILES
-
-- `notes/a02-tangent-excess-incidence-cut.md`
-- `experiments/a02_tangent_excess_checks.py`
-- `checkpoints/a02-tangent-excess-cut.md`
 
 - \`notes/a02-quartic-resultant-low-degree-geometry.md\`
 - \`experiments/a02_quartic_surface_sections.py\`
 - \`checkpoints/a02-quartic-low-degree-sections.md\`
+- \`notes/a02-tangent-excess-incidence-cut.md\`
+- \`experiments/a02_tangent_excess_checks.py\`
+- \`checkpoints/a02-tangent-excess-cut.md\`
+- \`notes/a02-rank4-rectangle-degenerate-cut.md\`
+- \`experiments/a02_rank4_rectangle_checks.py\`
+- \`checkpoints/a02-rank4-rectangle-cut.md\`
 
 ## NEXT
 
-The near-tangent region is now paid.  Attack the **large tangent-excess**
-two-cell difference surface jointly with the already forced large
-resultant-difference, large reduced-ratio and cross-gap nondivisibility
-conditions:
-\[
-12(R-R')=(h-h')\bigl(h^3+h^2h'+hh'^2+h'^3-4t\bigr)
-          +3(q-q')(q+q').
-\]
+Work only on the surviving **nondegenerate broad rectangle / two-cell**
+branch.
 
-First target: classify degree-four nonplanar / difference-surface exceptional
-families after one cell is anchored and decide whether they reduce to a
-controlled menu payable by \`weighted-horizontal-cuts.md\`.  Otherwise record
-the exact quartic obstruction and move to a determinant/incidence count on the
-generic remainder.
+Immediate targets, in order:
 
-## Integration rule
+1. combine \(\mathcal D\ne0\) with the exact rectangle parallelogram
+   identities in \(t,h,q\);
+2. retain the genuine first-prime mark on a power-scale rectangle subfamily;
+3. use A03's square normal form to test whether the nondegenerate bilinear
+   mixed resultant can be converted into a divisor/modulus condition;
+4. if this fails, record the exact denominator or fibre obstruction and move
+   to the strongest surviving incidence formulation.
 
-Do not edit global \`STATUS.md\` or \`HANDOFF.md\` from this branch. Mark the
-Issue ready for integrator review when a substantive result is committed.
+Do not edit global \`STATUS.md\` or \`HANDOFF.md\` from this branch.
