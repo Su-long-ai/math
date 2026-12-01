@@ -1161,3 +1161,47 @@ with all four primitive entries \(>H\), all six physical root distances
 
 Attack this unimodular annulus directly; do not revert to another
 near-injective label.
+
+
+## UPDATE — dyadically homogeneous separated cycle normal form
+
+The bad-level cycle reduction now preserves one common physical scale profile.
+
+Starting from the excess-scale annulus, dyadically pigeonhole the six
+labelled root gaps, \(|s|,|r|,|a|,|b|\), and the labelled root order type.
+This costs only \(M^{o(1)}\).  Then apply the existing proper-color thinning
+in
+\[
+c,d,h,A,B
+\]
+and Janzer extraction.
+
+For every fixed \(k>1/\delta\), a bad
+\[
+m\ge n^{1+\delta}
+\]
+level forces
+\[
+Z^{\rm hom}_{k,\tau}\ge n^{2k\delta-o(1)}
+\]
+genuine \(2k\)-cycles such that:
+
+- all \(6k\) physical roots are distinct;
+- \(h,A,B\) are rainbow around the cycle;
+- every edge has the same labelled-root order type;
+- each of the six role gaps lies in one fixed dyadic interval
+  \([G_{ij},2G_{ij})\) with \(G_{ij}\ge n^{\delta-o(1)}\);
+- \(|s|,|r|,|a|,|b|\) also have common dyadic scales;
+- the exact complementary-score transition identities persist.
+
+On the stronger no-density-increment branch the common gap scales upgrade
+to \(G_{ij}\ge m n^{-\xi}\).
+
+Main's carry-cycle no-go is explicitly absorbed: no cancellation claim here
+uses a carry-only phase.  Any future upper must retain a genuinely mixed
+physical observable such as \(A,B\), a centered/mixed resultant coordinate,
+or a cofactor chirp.
+
+Durable:
+- notes/a07-homogeneous-separated-cycles.md
+- checkpoints/a07-homogeneous-separated-cycles.md
