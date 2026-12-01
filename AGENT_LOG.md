@@ -1022,3 +1022,242 @@ The next useful theorem must exploit **signed shared-root compatibility across t
 - notes/a01-two-resultant-fibre-classification.md
 - checkpoints/a01-two-resultant-fibre-classification.md
 - experiments/a01_two_resultant_fibre_checks.py
+
+
+## 2026-12-02 continuation 4 — signed transfer closed; normalized endpoint isolated
+
+### Rich-fan signed large sieves
+
+On a generic rich outer triple fan, for arbitrary complex shared-root coefficients \(b_V\):
+
+- one genuine first-prime color class has size at most \(n^{1+o(1)}\), hence
+  \[
+  \sum_p\left|\sum_{V:p_i(V)=p}b_V\right|^2
+  \le n^{1+o(1)}\sum_V|b_V|^2;
+  \]
+  this gains exactly the one full factor \(n\) missing from the local modular estimates;
+
+- the ordered prime-triple code has \(M^{o(1)}\) fibre, so its analogous squared-sum inequality loses only \(M^{o(1)}\);
+
+- the exact two-resultant code has absolute fibre at most \(6\), so its squared-sum inequality loses only \(6\).
+
+Durable:
+- notes/a01-rich-fan-signed-code-large-sieve.md
+- checkpoints/a01-rich-fan-signed-code-large-sieve.md
+
+### Positive heavy mass already transfers to weighted rich fans
+
+Aggregate the genuine heavy conditional atoms over first primes:
+\[
+w_e=\sum_p\lambda_{p,e}.
+\]
+At fixed ratio,
+\[
+\sum_e w_e=n^{2-o(1)},
+\qquad
+w_e\le n^{-2+o(1)}.
+\]
+After rescaling \(a_e=n^2w_e\),
+\[
+\sum_ea_e=n^{4-o(1)},\qquad a_e\le n^{o(1)}.
+\]
+
+The weighted triple-codegree identity
+\[
+\sum_{U_0,U_1,U_2}\sum_V
+a_{U_0V}a_{U_1V}a_{U_2V}
+=
+\sum_V\left(\sum_Ua_{UV}\right)^3
+\]
+forces \(n^{6-o(1)}\) weighted rich outer triples with \(n^{2-o(1)}\) common weighted mass.
+
+Almost all this mass uses three distinct real first primes and still occupies \(n^{2-o(1)}\) prime triples and two-resultant pairs.
+
+Durable:
+- notes/a01-weighted-rich-fan-transfer.md
+- checkpoints/a01-weighted-rich-fan-transfer.md
+
+### Normalized weighted colored-energy target
+
+Let
+\[
+W_p(t)
+=
+\sum_{e:t(e)=t}\lambda_{p,e}
+\]
+be the real positive conditional mass in exact cell \((p,t)\).
+
+A02's per-prime heavy deletion plus the heavy-cell count gives
+\[
+\sum_{p,t}W_p(t)^2
+\gg
+\frac{\lambda^{20}n^{1+\delta/2}}
+     {D^2(\log n)^2}.
+\]
+At fixed ratio,
+\[
+\boxed{
+\sum_{p,t}W_p(t)^2
+\ge n^{1+\delta/2-o(1)}.
+}
+\]
+
+Thus the clean closure target is
+\[
+\boxed{
+\sum_{p,t}W_p(t)^2
+\ll n^{1+o(1)}.
+}
+\]
+
+The sharp linear active-row theorem \(R_p(t)\ll n^{1+o(1)}\) would give exactly this upper bound; A08 proves the linear scale is sharp, but not false at critical height.
+
+Durable:
+- notes/a01-weighted-colored-energy-target.md
+- checkpoints/a01-weighted-colored-energy-target.md
+
+### Signed heavy part is positive on almost every counterexample-band point
+
+This closes the previous positive-mass-only weakness.
+
+Write the real first conditioned walk as
+\[
+Q_p=H_p+L_p
+\]
+with heavy and light exact levels.
+
+If too many first primes fail
+\[
+H_p(\alpha)\ge c\lambda^4,
+\]
+then on those primes
+\[
+L_p(\alpha)\gg\lambda^4.
+\]
+A second conditioning at
+\[
+q\asymp\lambda^8n^2/L
+\]
+gives a positive average of second walks.  Parseval over their genuine \(pq\)-divisible nonzero frequencies yields
+\[
+|\mathcal S|
+\ll
+D\,L\,\lambda^{-28}(\log n)^2/n^4.
+\]
+With \(L=\lambda^4n^{1+\delta/2}\),
+\[
+|\mathcal S|
+\ll
+D\lambda^{-24}(\log n)^2n^{-3+\delta/2}.
+\]
+At fixed ratio this is \(o(|E_\lambda|)\).
+
+Hence for almost every \(\alpha\) in the counterexample band, a positive proportion of real first primes satisfy
+\[
+H_p(\alpha)\ge c\lambda^4.
+\]
+
+For each such prime retain only heavy records with
+\[
+\Re(B_U(\alpha)\overline{B_V(\alpha)})\ge c_\lambda>0.
+\]
+Their positive mass is still \(\gg\lambda^4\).
+
+Aggregating these selected edges over primes again gives
+\[
+\sum_ea_\alpha(e)=n^{4-o(1)},\qquad
+a_\alpha(e)\le n^{o(1)}.
+\]
+Weighted triple-codegree extraction therefore produces \(n^{6-o(1)}\) rich outer triples, each with \(n^{2-o(1)}\) **phase-aligned** common-neighbor mass.  Almost all fan mass uses three distinct first primes, and the prime-triple / two-resultant near-injective codes survive.
+
+Thus the actual complex Fourier coefficient has now been transferred into the rich shared-root geometry; no prime-dependent phase rotation is used.
+
+Durable:
+- notes/a01-phase-aligned-heavy-fan-transfer.md
+- checkpoints/a01-phase-aligned-heavy-fan-transfer.md
+
+### Row-normalized conditioning is an orthogonal projection
+
+For the physical chord set and score-residue rows \(\mathcal R_g\), define
+\[
+(\Pi_pf)(c)
+=
+N_{g(c)}^{-1}\sum_{c'\in\mathcal R_{g(c)}}f(c').
+\]
+Then
+\[
+\Pi_p^\ast=\Pi_p,\qquad \Pi_p^2=\Pi_p.
+\]
+
+The exact positive carry generator is
+\[
+R_p(\theta)
+=
+n^{-2}\langle z_\theta,\Pi_pz_\theta\rangle
+=
+n^{-2}\|\Pi_pz_\theta\|_2^2,
+\]
+and its nonzero Fourier coefficient is exactly
+\[
+W_p(t)=n^{-2}\sum_g C_g(t)/N_g.
+\]
+
+This yields two automatic pruning results.
+
+1. The sum of all **single-row self-energies** is only
+   \[
+   n^{-2+o(1)}.
+   \]
+
+2. For every threshold \(H\),
+   \[
+   \sum_t
+   \left|
+   n^{-2}\sum_{N_g\ge H}C_g(t)/N_g
+   \right|^2
+   \ll D/H.
+   \]
+   Taking \(H=n^{1-o(1)}\), every near-linear / AP-like large score row is already paid at
+   \[
+   n^{-1+o(1)}.
+   \]
+
+Therefore the exact row residual is only
+\[
+\boxed{
+\sum_{g\ne h}
+\sum_{t\ne0}
+\frac{C_g(t)C_h(t)}
+     {n^4N_gN_h}
+}
+\]
+with
+\[
+2\le N_g<n^{1-o(1)}.
+\]
+
+A generic abstract row partition cannot control this covariance; the remaining theorem must use that all frequencies are the same physical cubic difference set.
+
+Durable:
+- notes/a01-row-projection-and-large-row-pruning.md
+- checkpoints/a01-row-projection-and-large-row-pruning.md
+
+### Latest external/parallel boundary
+
+- A08 now has broad-defect, gap-injective, active-row-linear exact models, but their height is \(M\sim n^{10}\), not the critical \(M\sim n^2\).  Thus broad defects and local genericity alone cannot prove RC; critical height remains essential.
+- A09 confirms support-only / multiple-character refinements do not remove the final zero mode.
+- A02's hybrid exact-switch theorem has the correct \(n^{-2}\) physical energy after integrating the auxiliary ordinary frequency; the only loss is the evaluation at the zero auxiliary frequency.
+- A02's scaled-potential Gram classification leaves only three algebraic scaling directions, but these do not automatically solve the four-row zero mode.
+- A07 shows a genuinely bad fixed level has an almost-quadratic, fully nondegenerate pair-code reservoir and many endpoint-disjoint colored cycles; generic fixed-level linearity is still open.
+
+### Current live target
+
+There are now two equivalent closure formulations at the exact missing scale:
+
+1. prove the normalized weighted upper
+   \[
+   \sum_{p,t}W_p(t)^2\ll n^{1+o(1)};
+   \]
+2. prove the medium/small-row cross-carry covariance bound at \(n^{-1+o(1)}\).
+
+The signed transfer and all local positive/fibre issues are closed.  The remaining difficulty is genuinely the cross-row cubic carry / zero-mode problem at critical height.
