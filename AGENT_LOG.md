@@ -64,6 +64,42 @@ exact pair-sum-degenerate branches cost only \(O(n^7)\), one obtains:
 
 This is a direct reduction of the current root-level residual.
 
+
+### PROVED 3 — Elekes–Rónyai removes the zero branch
+
+For a fixed ordered outer pair-pair \(U_0,U_1\), define
+\[
+F_{U_0,U_1}(y,z)
+=
+R(U_0,(y,z))-R(U_1,(y,z)).
+\]
+If the outer pair sums satisfy \(s_0\ne s_1\), then \(F\) has total degree
+three, degree two in each variable, and cubic part
+\[
+-(s_0-s_1)yz(y+z).
+\]
+A degree comparison shows that it is never of either Elekes--Rónyai
+special form.  Raz--Sharir--Solymosi's equal-value incidence bound gives
+\[
+E_F(A,A)\ll n^{8/3}.
+\]
+Summing all unequal-sum outer pair-pairs gives \(n^{20/3}\).  Equal outer
+sums contribute at most
+\[
+E_+(A)n^4\le n^7.
+\]
+Hence the entire zero mixed-resultant rectangle branch is
+\[
+\boxed{O(n^7)}.
+\]
+
+Checkpoint 2's dichotomy therefore collapses to a forced expansion:
+A04's \(n^{8-o(1)}\) genuine rectangle reservoir necessarily attains
+\[
+\boxed{n^{8/5-o(1)}}
+\]
+distinct nonzero exact mixed-resultant values.
+
 ## IMPACT
 
 Checkpoint 2 turns the nondegenerate A04 bilinear branch from a qualitative
@@ -167,19 +203,15 @@ Checkpoint-2 commits:
 
 ## NEXT
 
-Highest-yield successor is now the **zero-dot-product branch**:
-\[
-(A(U_0)-A(U_1))\cdot(B(V_0)-B(V_1))=0.
-\]
+The zero branch is closed.  Highest-yield successor is now to integrate the
+forced \(n^{8/5-o(1)}\) exact mixed-resultant support with:
 
-First exploit the explicit two-parameter forms algebraically.  Search an
-external bilinear-incidence theorem only if it gives a stronger count than
-direct classification of this exact locus.
+1. A03's square-plus-quartic normal form
+   \(36a^2R=X^2+C_t(h)\);
+2. A02's quartic two-cell difference surface.
 
-If the zero locus decomposes into already-paid low-degree components, close
-it.  If it contains a genuine large component, record its exact equation and
-pass that obstruction to A02/A04 while continuing the strongest external
-variant.
-
-Do not return to generic multiplicative energy or generic BSG unless new
-root-level information changes their exponent ledger.
+Test whether either converts mixed-resultant expansion into a new weighted
+energy upper on the genuine same-level high branch.  Search another external
+theorem only for the exact algebraic quantity exposed by that integration;
+do not return to generic multiplicative energy, BSG, or zero-locus
+incidence.
