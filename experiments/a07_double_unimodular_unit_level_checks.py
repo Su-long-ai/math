@@ -62,6 +62,15 @@ def audit(a,b,c,d,k,eps):
     assert h!=0
     for z in (S,T,p,r):
         assert gcd(abs(h),abs(z))==1
+    assert gcd(abs(h),6)==1
+
+    sq=a*a-b*b-c*c+d*d
+    res=(a-b)*(a-c)*(d-b)*(d-c)
+    assert gcd(abs(h),abs(sq))==1
+    assert gcd(abs(h),abs(res))==1
+    assert (sq-2*p*(p+q))%h==0
+    assert (res-p*p*(p+q)*(p+q))%h==0
+    assert (sq*sq-4*res)%h==0
 
     assert (T*B+eps)%(cout*cout)==0
     assert (S*A-eps)%(cin*cin)==0
