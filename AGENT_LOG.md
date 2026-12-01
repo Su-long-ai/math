@@ -930,3 +930,93 @@ while
 \]
 So the broad-\(h\) obstruction is three powers of \(p\) denser than
 first recorded, but still noncritical.
+
+
+## A08.17 — the critical-height affine obstruction exists
+
+The conditional square-product taxicab route from A08.15 is now explicit.
+
+A nontrivial positive direction is
+[
+v=(289,78,2809,2808),
+]
+with
+[
+289^3+2808^3=78^3+2809^3,
+qquad
+289cdot78cdot2809cdot2808=421668^2.
+]
+
+An integer base point is
+[
+A_0=(5661696,10893168,54336,2808),
+]
+satisfying both polar equations for (v) and
+[
+F(A_0)=-1111111014653925143040
+e0.
+]
+Hence
+[
+F(pA_0+r v)=p^3F(A_0)
+]
+for every integer (r).
+
+The direction already passes the current local generic package:
+[
+j=211,quad j'=1,quad h=210,quad q=71820,
+]
+[
+R=1451595600,quad
+Delta=1107750,quad
+Omega=4992784440,
+]
+and the ordinary secant slope is exactly (-25), so
+[
+1+3(-25)^2
+e0.
+]
+
+For every sufficiently large prime (pequiv2pmod3) outside a finite bad
+set, take (1le rlelfloorsqrt pfloor).  The conflict graph for root
+residue collisions has maximum degree at most (16), so a greedy independent
+set leaves
+[
+Kggsqrt p
+]
+records with globally distinct root residues and therefore globally distinct
+cube-score residues.  Their active score rows
+[
+g_r=r^3(289^3-78^3)
+]
+are also distinct.  Exact gap pairs and exact ordinary defects are injective
+in (r).
+
+Thus, with (n=4K),
+[
+oxed{Masymp pasymp n^2},
+qquad
+oxed{R_p(p^3F(A_0))ge K=n/4}.
+]
+
+This removes the last height loophole in the local active-row obstruction:
+**sublinear active-row forcing is false even at critical height**, after
+generic first-prime cleaning, exact gap-pair injectivity and broad ordinary
+defect.  The linear A01 target remains viable and is now proved sharp.
+
+Durable files:
+- `notes/a08-critical-height-affine-taxicab-obstruction.md`
+- `experiments/a08_critical_height_affine_taxicab.py`
+- `checkpoints/a08-critical-height-affine-taxicab-obstruction.md`
+
+### Updated frontier
+
+Do not spend more time trying to recover a sublinear active-row theorem from
+critical height, local genericity, gap injectivity or broad (h_-): the
+explicit affine family rules this out.
+
+The live discriminator is now genuinely the normalized cross-row zero mode.
+The next A08 task is to test whether A01/main's **mutual-Sidon row family +
+medium/small row sizes + common physical cubic-difference provenance** can
+still exhibit sharp coherent cross-carry covariance, or whether root
+provenance finally forces cancellation.
