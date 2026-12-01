@@ -162,3 +162,68 @@ underlying curves have no translational coincidence.
 This theorem should be combined with the exact switching-centered fibre
 bound in notes/integrator-switching-centered-joint-fibres.md and A01's
 rowwise dual-hyperbola estimate.
+
+
+## 5. Mutual-Sidon energy and mixed Fourier fourth moment
+
+Let \(\mathcal R_G,\mathcal R_H\) be arbitrary selected chord subsets of
+the two nonzero score rows, and let
+\[
+z(x,y)=(\phi(x),\phi(y)).
+\]
+For a displacement \(d\), write
+\[
+r_{G,H}(d)
+=
+\#\{(e,e')\in\mathcal R_G\times\mathcal R_H:
+z(e')-z(e)=d\}.
+\]
+
+For \(H\ne\pm G\), Section 2 gives
+\[
+\max_d r_{G,H}(d)\le576.
+\]
+For \(H=\pm G\), the same-row A03 theorem gives a constant bound for
+\(d\ne0\), while the zero displacement has only \(O(N_G)\) lifts from the
+quadratic endpoint map.  Since \(N_{-G}=N_G\) under chord reversal, in all
+cases
+\[
+\boxed{
+\sum_d r_{G,H}(d)^2
+\ll_P N_GN_H.
+}
+\tag{4}
+\]
+
+Thus the derivative-potential point sets of *every pair* of nonzero score
+rows form a uniformly mutual-Sidon family.
+
+If
+\[
+L_G(r,s)
+=
+\sum_{(x,y)\in\mathcal R_G}
+c_{x,y}\,e_p(r\phi(x)+s\phi(y)),
+\qquad |c_{x,y}|\le1,
+\]
+then the unweighted coefficient case and the standard majorization by
+absolute coefficients give
+\[
+\boxed{
+\sum_{r,s\in\mathbf F_p}
+|L_G(r,s)|^2|L_H(r,s)|^2
+\ll_P p^2N_GN_H.
+}
+\tag{5}
+\]
+For unit-modulus physical coefficients this is exact up to the same absolute
+constant; arbitrary coefficient deletions only reduce the corresponding
+positive difference energy.
+
+Equation (5) is the natural mixed fourth-moment scale.  It shows that the
+remaining four-row obstruction is not pairwise Fourier concentration between
+two score rows.  Any loss must arise only after coherently summing over many
+different row pairs with the reciprocal \(1/N_g\) weights.
+
+This is precisely the level at which A02's scaled-Gram classification and
+A09's Mellin expansion should now be applied.
