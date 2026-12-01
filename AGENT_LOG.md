@@ -505,3 +505,161 @@ Highest-value successor:
    h-frequency, since broad h by itself is not enough;
 4. test any claimed modulus transfer only after saturating by the original
    scalar score.
+
+
+## CHECKPOINTS 13--25 — cross-row / fan / trace-family reduction
+
+The branch subsequently proved and recorded:
+
+- checkpoint 13: heavy levels force cross-row shared roots and transfer row-color differences to true endpoint score differences;
+- checkpoint 14: weighted shared-root dichotomy and endpoint Fourier L2 saving;
+- checkpoint 15: generic rich triple fans have absolute fibre <=6 for two achieved resultant differences;
+- checkpoint 16: prime-triple and two-resultant codes are near-bijective at exponent scale;
+- checkpoint 17: Hilbert-valued tensorization is free, so the missing theorem is scalar rather than vector-valued;
+- checkpoints 18--23: pre-localized signed fan transfer, colored Gram correction, triple-prime colored large sieve, exact outer-coordinate deficit, and the one-factor shared-root deficit;
+- checkpoint 24: nonzero score-row cubic covers are geometrically irreducible with pairwise distinct branch divisors;
+- checkpoint 25: the natural row pushforward sheaf is induced/monomial with geometric monodromy contained in (G_m)^3 semidirect S_3, so generic bountiful/gallant trace-function theorems do not attach directly.
+
+The live issue after checkpoint 25 was a family large sieve for many row-normalized induced degree-three correspondences, or an internal substitute preserving physical provenance.
+
+## CHECKPOINT 26 — global row-size pruning
+
+Files:
+- notes/a03-global-row-size-pruning.md
+- checkpoints/a03-global-row-size-pruning.md
+
+For rows with N_g>=H,
+[
+sum_{p,t
+e0}W_{p,ge H}(t)^2
+ll M^{1+o(1)}/H^2.
+]
+At critical height this is n^{2+o(1)}/H^2.
+
+A01 later strengthened this self-bootstrap on a maximal excess band to the sharp live scale
+[
+N_gle n^{delta/4+o(1)},
+]
+while a bad cell uses superlinearly many distinct row colors.
+
+## CHECKPOINT 27 — sparse mutual-Sidon alone is insufficient
+
+Files:
+- notes/a03-sparse-mutual-sidon-coherence-obstruction.md
+- experiments/a03_sparse_mutual_sidon_obstruction.py
+- checkpoints/a03-sparse-mutual-sidon-coherence-obstruction.md
+
+The abstract family
+[
+S_u={(x,x^2):xin X}+(u,-u)
+]
+has optimal pairwise mutual-Sidon energy for arbitrarily sparse rows, yet
+[
+L_u(r,s)L_u(s,r)
+]
+is independent of u. Thus row-size sparsity plus pairwise mutual-Sidon cannot by itself imply the missing family large sieve.
+
+## CHECKPOINT 28 — genuine rows are also mutual-Sidon for swapped sums
+
+Files:
+- notes/a03-mutual-sum-sidon-reflection.md
+- experiments/a03_mutual_sum_sidon_reflection.py
+- checkpoints/a03-mutual-sum-sidon-reflection.md
+
+For genuine derivative-potential row curves D_G,
+[
+D_G=c-D_H
+]
+can occur only in the pure-cubic exceptional case
+[
+kappa=0,quad c=0,quad H^2=-G^2.
+]
+The exceptional row-partner graph has degree at most two. Away from it, every fixed swapped potential sum has at most 576 actual row-pair lifts and
+[
+sum_{r,s}|L_G(r,s)|^2|L_H(s,r)|^2ll p^2N_GN_H.
+]
+
+## CHECKPOINT 29 — constant row fibre for a nonzero two-point shape
+
+Files:
+- notes/a03-two-point-antidiagonal-row-fibre.md
+- experiments/a03_two_point_antidiagonal_row_fibre.py
+- checkpoints/a03-two-point-antidiagonal-row-fibre.md
+
+Write a potential point as (s,d) with s=U+V, d=U-V and Y=G^2.
+For fixed s_1,s_2 and Delta!=0, the two equations saying
+[
+(s_1,d),quad(s_2,d+Delta)in D_G
+]
+have at most 40 pairs (G,d).
+
+The elimination resultant in Y has degree at most ten in d. If it vanished identically, its top coefficients force successively
+[
+Delta^2+(s_1-s_2)^2=0,qquad
+8kappa+3(s_1+s_2)=0,
+]
+and then a nonzero d^8 coefficient
+[
+3(s_1-s_2)^4/256.
+]
+
+Thus one fixed nondegenerate sparse anti-diagonal shape cannot be reproduced in polynomially many genuine rows.
+
+## CHECKPOINT 30 — direct physical swapped-row family large sieve
+
+Files:
+- notes/a03-physical-swapped-row-family-large-sieve.md
+- checkpoints/a03-physical-swapped-row-family-large-sieve.md
+
+For a dyadic row range H<=N_g<2H, arbitrary physical chord weights |a_e|<=1, and
+[
+L_g(r,s)=sum_{e=(x,y)in R_g}a_e e_p(rphi(x)+sphi(y)),
+]
+the normalized swapped tensors satisfy
+[
+sum_{r,s}
+left|
+sum_galpha_g
+rac{L_g(r,s)L_g(s,r)}{N_g}
+ight|^2
+le
+24n,p^2sum_g|alpha_g|^2.
+]
+
+The physical input is that one fixed swapped-potential code has at most 12n actual lifts over all row colors.  The normalized code matrix has column absolute sum <2H and row absolute sum <=12n/H, so Schur gives squared norm <=24n. Summing dyadic scales costs only a logarithm.
+
+This supplies internally, without sheaf theory, the n-scale family large sieve that checkpoint 25 had left as an external target.
+
+## ABSORBED LATEST PARALLEL FRONTIER
+
+A01 has now self-bootstrapped a maximal excess band to
+[
+N_gle n^{delta/4+o(1)}
+]
+and one bad exact (p,t) cell with at least
+[
+n^{1+delta/2-o(1)}
+]
+active tiny rows. It also exposes the exact p-adic lifted-root normal form
+[
+V_p(x)+V_p(w)-V_p(y)-V_p(z)
+=
+(peta,K-eta),
+]
+with a common shifted vector on superlinearly many horizontal row colors.
+
+A02 has classified local fibre/cycle routes as insufficient and isolates the same superlinear active-row theorem. A09 carries a fixed Lai--Wu saving into the genuine first-prime colored ordinary-defect energy.
+
+## CURRENT NEXT
+
+The induced-family / row-sheaf large-sieve subproblem is no longer the blocker: checkpoint 30 supplies the required n-scale physical operator.
+
+The remaining endpoint is the exact-carry / zero-auxiliary-frequency projection.
+
+Highest-value successors:
+
+1. combine checkpoint 30 with A01's lifted-root carry coordinate, keeping the exact quotient digit until after the row-family estimate;
+2. equivalently, lift the swapped-potential code by one exact switching / ordinary-defect coordinate, where checkpoints 11--12 give constant fibres, and quantify precisely the loss when that coordinate is projected to zero frequency;
+3. if the projection still costs a full n, use the superlinear number of tiny active rows plus A09's colored defect dispersion to force a contradiction at that exact projected fibre.
+
+Do not return to generic resultant multiplicative/quotient energy, bountiful/gallant sheaf search, or local bounded-cycle identities.
