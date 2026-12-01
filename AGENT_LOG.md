@@ -1392,3 +1392,83 @@ Commits:
    difference-set Proposition 2.8.
 3. Continue external search only where it can exploit the exact first-prime
    projection or the newly stronger broad-(h) support.
+
+
+### PROVED 22 — Lai--Wu saving survives the genuine first-prime coloring
+
+For genuine first-prime colored record counts (m_{p,t,h}), the colors form
+a partition up to harmless subpower overlap, so
+[
+sum_p m_{p,t,h}^2
+le
+left(sum_p m_{p,t,h}ight)^2.
+]
+Checkpoint 21 therefore upgrades directly to
+[
+oxed{
+sum_{p,t,h}m_{p,t,h}^2
+ll n^{5-ho+o(1)},
+qquad
+ho=rac1{23750}.
+}
+]
+
+Define
+[
+{mathsf H}_p(t)
+=
+rac{m_{p,t}^2}{sum_hm_{p,t,h}^2}.
+]
+A02 already forces the unweighted same-color reservoir
+[
+sum_{p,t}m_{p,t}^2
+ge
+n^{5+delta/2-o(1)}.
+]
+Hence cells with
+[
+{mathsf H}_p(t)
+<
+n^{ho+delta/2-eta}
+]
+contribute at most
+[
+n^{5+delta/2-eta+o(1)},
+]
+which is power-negligible.  Thus the live same-((p,t)) reservoir may be
+trimmed to
+[
+oxed{
+{mathsf H}_p(t)
+ge
+n^{1/23750+delta/2-o(1)}.
+}
+]
+
+Also
+[
+oxed{
+#{(p,t,h):m_{p,t,h}>0}
+ge
+n^{3+1/23750-o(1)}.
+}
+]
+
+This is the direct colored form of the Lai--Wu residual shrink: the fixed
+power survives inside the genuine first-prime cells rather than only after
+forgetting color.
+
+Durable files:
+- notes/a09-lai-wu-colored-defect-dispersion.md
+- checkpoints/a09-lai-wu-colored-defect-dispersion.md
+
+Commits:
+- 29a792af0ea70cf0d56d6a43dec92190011a1caf
+- 38e421b5d574e413633e423be200b338c99239fe
+
+## NEXT — updated after checkpoint 22
+
+Translate the four-root ordinary defect into A01's current pair-vertex /
+quadratic-chirp coordinates, then recompute the tiny-row zero-mode and A02's
+(eta=0) obstruction on the colored defect-broad sector.  In parallel,
+localize Lai--Wu Proposition 2.8 after first-prime row projection.
