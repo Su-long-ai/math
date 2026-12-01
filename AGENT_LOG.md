@@ -272,3 +272,74 @@ remaining interface is assigned-prime modular correlation: determine
 whether these polynomially large exact centered products can collapse
 modulo their own first-prime colors without violating the nearly simple A03
 pair code.  Keep an integer fallback for fixed levels with no useful prime.
+
+
+## UPDATE — almost-injective outer/inner moment shifts on one fixed level
+
+A further fixed-level theorem is now durable in
+`notes/a07-fixed-level-moment-shift-code.md`.
+
+For one record define the outer pair moment
+[
+Phi_+(r)=
+left(
+u_1+u_4,;
+u_1^2+u_4^2,;
+f(u_1)+f(u_4)
+ight).
+]
+For two records on the same nonzero level, write
+[
+sigma_+=Phi_+(r_1)-Phi_+(r_0)=(alpha,eta,delta).
+]
+
+Whenever (delta
+e0),
+[
+N_{	au,sigma_+}(alpha,eta,delta)ll M^eta.
+]
+Indeed ((alpha,eta,delta)) fixes the ordinary, square and scalar
+defects of the four outer endpoints, hence fixes their resultant through
+[
+12R=alpha^4+4kappaalpha^2+3eta^2-4alphadelta.
+]
+The (R
+e0) branch is divisor-sized by the fixed-resultant theorem; the
+(R=0) cross-equality branch is (O(1)) for (delta
+e0).  Each outer
+pair-pair then has only divisor-many compatible inner pair-pairs because
+both inner same-sign cubic sums are fixed exactly.
+
+The same theorem holds for the inner shift (sigma_-).
+
+The zero-score-shift sector has only (O(M^eta m)) pairs on a fixed level,
+so a bad level of size (mge n^{1+delta_0}) has
+[
+#operatorname{supp}sigma_+gg M^{-eta}m^2,
+qquad
+sum_{sigma_+}N(sigma_+)^2ll M^eta m^2,
+]
+and identically for (sigma_-).
+
+Thus the bad fixed level is nearly Sidon in the **full exact same-sign
+three-coordinate moment shift** on each side separately.
+
+### Durable additions
+
+- notes/a07-fixed-level-moment-shift-code.md
+- experiments/a07_fixed_level_moment_shift_checks.py
+- checkpoints/a07-fixed-level-moment-shift-code.md
+
+### Current NEXT
+
+Exploit the synchronization
+[
+Delta S_+=Delta S_-
+]
+between two individually near-Sidon outer/inner shift families.  Combine it
+with the already-large centered product
+[
+W_square=-9,Delta Q_+,Delta Q_-
+]
+and the nearly-simple A03 ((U,V)) pair code.  Repeated exact shifts are no
+longer a viable obstruction.
