@@ -150,3 +150,80 @@ These are all inputs about the **same eight-distinct object** left by the A05 we
 ## CURRENT NEXT
 
 Try a spectral/paving formulation on the actual root-pair graph for the endpoint-disjoint form.  Preserve A01's ((t,j,j')) almost-injective labels and A04's root provenance; do not collapse back to the abstract ((t,h,q,R)) graph, whose label-only inverse A04 has refuted.
+
+
+## FIFTH RESULT — (3/4) obstruction survives maximal physical expansion
+
+For the pure cube,
+[
+A=[1,P]cup(P+1)[1,P],qquad M=P(P+1),qquad |A|=2P,
+]
+has
+[
+|2A-2A|ge P^2asymp |A|^2,
+]
+yet any hereditary diagonal core (Csubset A) satisfies
+[
+|C|le |A|^{3/4+o(1)}.
+]
+Indeed heredity applies to each of the two blocks separately, and each block has only (O(P^3)) four-cube sums.
+
+Thus large physical additive expansion alone cannot produce a near-linear A05 core.
+
+Durable proof:
+`notes/a05-three-quarter-obstruction-with-large-expansion.md`.
+
+## SIXTH RESULT — matching-number criterion; the hereditary selector has no (B_3) barrier
+
+For each scalar level (t), let (
+u_t) be the matching number of the four-distinct record hypergraph.  If
+[
+sup_t
+u_tle K,
+]
+then
+[
+int|F|^8ll M^eta(1+K^2)|w|_2^8
+]
+for all complex weights.
+
+Mechanism: a maximal level matching gives a vertex cover of at most (4K) physical roots.  Group the level coefficient by one assigned cover root, apply Cauchy, reduce to a shared-root sixth moment, then self-absorb by the binary fourth moment and (L^4)-(L^8) interpolation.
+
+Consequently, if every ambient fixed level has at most (B) four-distinct records, an exact-size selector with
+[
+p^4Ble1/4
+]
+and (L=Clog M) avoids every (L)-matching with positive probability: an (L)-matching uses exactly (4L) distinct roots, and the union over (O(M^3)) levels costs
+[
+O(M^3(p^4B)^L)<1.
+]
+Conditional expectation derandomizes the exact-cardinality choice.
+
+Therefore A05 obtains a hereditary weighted core
+[
+oxed{|C|gg N B^{-1/4}.}
+]
+
+If (B=N^{eta+o(1)}), the core exponent is
+[
+1-eta/4.
+]
+
+Current (B=N^{2+o(1)}) recovers (N^{1/2-o(1)}).  If A07 proves the generic nonzero fixed-level target (B=N^{1+o(1)}), A05 immediately upgrades to
+[
+N^{3/4-o(1)},
+]
+not the earlier (2/3).  The old rooted (B_3) exposure barrier was entirely an artifact of controlling raw level multiplicity instead of endpoint-disjoint matching number.
+
+Durable proof:
+`notes/a05-matching-selector-hereditary-weighted.md`.
+
+## REFINED NEXT
+
+The genuinely relevant fixed-level question is now:
+
+> can the counterexample residual support a polynomially large same-level matching of genuine four-distinct records after the already-paid affine-line / resultant / first-prime cuts?
+
+Generic affine-line families can have large same-level matchings, but their constant cross-gaps fall into the existing factor-divides-resultant cut.  A residual large matching with all local cuts survived is the correct obstruction to search for.
+
+A05 should coordinate with A07/A08 on this exact matching question; do not spend further effort on rooted degree.
