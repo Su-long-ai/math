@@ -1,0 +1,33 @@
+name: A02 regression suite
+
+on:
+  push:
+    branches:
+      - research/a02-resultant-incidence
+    paths:
+      - 'experiments/a02_*.py'
+      - '.github/workflows/a02-regression-suite.yml'
+  workflow_dispatch:
+
+jobs:
+  exact-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run A02 exact continuation certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python experiments/a02_quartic_surface_sections.py
+          python experiments/a02_two_prime_numerator_density.py
+          python experiments/a02_resultant_centered_star_code.py
+          python experiments/a02_resultant_potential_surface.py
+          python experiments/a02_fixed_outer_eight_fibre.py
+          python experiments/a02_arbitrary_level_eight_fibre.py
+          python experiments/a02_lifted_cubic_score_strip.py
+          python experiments/a02_first_prime_reduced_determinant.py
+          python experiments/a02_pair_sum_plane_fibres.py
