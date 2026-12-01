@@ -269,3 +269,121 @@ A08 has shown that an isolated same-level pair may survive many public exclusion
 So any successful closure can target abundance or pair-incidence without needing to exclude every isolated algebraic witness.
 
 The next step is to combine this pair reservoir with A03's nonzero two-coordinate difference code and A04/A02 root-pair rectangle geometry. A pointwise one-record lemma is unlikely to be enough.
+
+
+## 8. Full activation of the A03 nondegenerate pair code
+
+The main-branch theorem ordinary-square-curve-cuts-at-fixed-cubic-level.md proves a pointwise statement that is stronger than the global two-phase energy estimate for the present purpose:
+
+> for every fixed nonzero scalar level and every supplied bounded-degree curve \(F(h,q)=0\), the number of four-distinct records on that curve is \(O(M^\eta n)\).
+
+In particular, for every fixed square defect \(q_0\),
+\[
+m_{\tau,q_0}\ll M^\eta n.
+\tag{19}
+\]
+
+After the depressed-coordinate normalization, A03's transformed square coordinate is
+\[
+X=3q.
+\]
+Therefore its second zero-code branch
+\[
+V=X^2-X'^2=0
+\]
+is exactly
+\[
+q'=q\quad\text{or}\quad q'=-q.
+\]
+Using (19),
+\[
+\begin{aligned}
+\#\{(r,r'):V=0\}
+&\le
+\sum_q m_{\tau,q}^2
++
+\sum_qm_{\tau,q}m_{\tau,-q}\\
+&\ll M^\eta n m
+=o(m^2).
+\end{aligned}
+\tag{20}
+\]
+
+Section 5 already gave the same one-level estimate for A03's first zero-code branch
+\[
+U=C_\tau(h)-C_\tau(h')=0.
+\]
+
+Hence the pair family in (18) can be trimmed by another \(o(m^2)\) pairs so that
+\[
+\boxed{UV\ne0}
+\tag{21}
+\]
+for every surviving pair.
+
+A03's divisor-injective pair-code theorem now applies **pointwise on this one bad level**:
+\[
+\boxed{
+\#\{(r,r'): (\tau,U,V)\text{ fixed},\ UV\ne0\}
+\ll M^\eta.
+}
+\tag{22}
+\]
+
+Since the surviving pair mass is \((1-o(1))m^2\),
+\[
+\boxed{
+\#\{(U,V)\text{ attained on the bad level}:UV\ne0\}
+\gg M^{-\eta}m^2.
+}
+\tag{23}
+\]
+
+Thus a genuine bad level produces an almost-simple two-dimensional integer pair-code set of nearly quadratic cardinality.
+
+The exact diagonal projection is
+\[
+36(R-R')=U+V
+\tag{24}
+\]
+in the normalized depressed coordinate.  The A07 separation in (10) also gives
+\[
+|U+V|\gg m^{1-\rho}.
+\tag{25}
+\]
+
+The remaining obstruction is therefore extremely narrow:
+
+> can the nearly \(m^2\) distinct nonzero A03 code points arising from one same-level root family place too much mass on individual nonzero diagonals \(U+V=d\)?
+
+All coordinate-zero degeneracies and all near-diagonal resultant differences have now been removed pointwise at the bad level.
+
+## 9. Adaptive bounded-degree defect curves can be avoided in bulk
+
+The same main-branch curve theorem gives a stronger robustness statement.
+
+For each first record \(r\), let
+\[
+\mathcal C_r=\{F_{r,j}(h,q)=0:1\le j\le J\}
+\]
+be an arbitrary menu of \(J\) nonzero real algebraic curves of a fixed bounded degree, chosen after seeing \(r\) and the common scalar level but before the partner roots.
+
+Each curve contains at most \(O(M^\eta n)\) possible partner records.  Hence the total ordered pair mass caught by all these adaptive menus is
+\[
+\ll M^\eta J n m.
+\tag{26}
+\]
+
+If
+\[
+J\le n^{\delta-\xi}
+\]
+for any fixed \(\xi>0\), then after epsilon reassignment and using \(m\ge n^{1+\delta}\),
+\[
+M^\eta Jnm=o(m^2).
+\tag{27}
+\]
+
+So the generic-pair reservoir may additionally be chosen to avoid **any per-first-record menu of up to \(n^{\delta-\xi}\) bounded-degree defect curves**.
+
+This is a useful negative result for selector design: closing a bad generic fixed level cannot rely on predicting only a short adaptive menu of bounded-degree curves in the partner \((h,q)\)-plane.  The surviving pair reservoir is too large and too curve-dispersed.
