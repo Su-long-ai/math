@@ -1,0 +1,2 @@
+nonzero two-frozen divisor identities, one-frozen general circuits, unfrozen general circuits: [594, 81, 15]
+exact filtered determinant changes, W up to 9: 12

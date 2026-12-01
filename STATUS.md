@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: diagonal eighth and true moving fixed scores
+
+[Diagonal-scale scalar eighth on typical actual windows](checkpoints/diagonal-eighth-most-actual-centers.md): for every fixed cubic and individually fixed allowed pitch, the original scalar 4+4 moment is O(X^eps n⁴) at almost every physical center of an index window of width O(n), simultaneously for every n-point subset of that window. For wider preselected patterns the mean on bounded derivative conductors is O(X^eps(n⁴+G n²H²)), with no truncation for unit pitch. New estimates count actual partners of prespecified large moving scores and exceptional rank-three macro presentations. Neither arbitrary-center scalar n⁵ nor arbitrary-input nonzero-score n is claimed.
+
 ## Latest checkpoint: all-cubic sharp sixth for most centers on every pitch
 
 [Sharp original sixth for most centers of every prescribed pitch](checkpoints/sharp-sixth-most-fixed-pitch-centers.md): for every fixed cubic and any preselected n-point index set of width up to n^(3/2), almost every macro center at each allowed pitch attains the sharp n³ sixth, and hence n⁵ eighth. An actual change of the last opposite pair avoids norm singularities. This is not uniform in an adversarial center. Other verified results cover the heavy true ternary-score graph, signed finite-field-to-real mixing, a global gcd-free rank-three example, and shifted fixed-score resultant classes. The unrestricted theorem remains open.
