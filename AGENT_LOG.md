@@ -1120,3 +1120,68 @@ one fixed trace function.
 If no existing theorem attaches at (pasymp n^2), adapt the proof of a
 trace-family theorem directly to the lifted row representation rather than
 returning to another pure (mathbf F_p) black box.
+
+
+### PROVED 18 — optimal BSG is quantitatively useless on the surviving medium/small rows
+
+On one dyadic row-size layer
+[
+N_Gasymp s=n^alpha,
+]
+a critical unnormalized cross-row contribution
+[
+sum_{G,H}rac{E(G,H)}{N_GN_H}gtrsim n^{3-o(1)}
+]
+implies only average pair energy
+[
+E(G,H)gtrsim n^{-1-o(1)}s^4.
+]
+Relative to the (s^3) maximum this is the BSG parameter
+[
+oxed{Klesssim n/s=n^{1-alpha+o(1)}}.
+]
+
+Even granting the strongest favorable reduction to the optimal
+Reiher--Schoen theorem, the output has
+
+[
+|A'|gtrsim sK^{-1/2}
+=n^{(3alpha-1)/2+o(1)},
+]
+and difference-set ratio
+[
+oxed{K^4=n^{4(1-alpha)+o(1)}}.
+]
+
+This is subpower only when
+[
+alpha=1-o(1),
+]
+exactly the near-linear row sector already paid by A01's orthogonal-projection
+large-row pruning.  Therefore ordinary, asymmetric and optimal BSG do not
+reduce the actual medium/small-row residual.
+
+A08.17 also shows the pointwise linear active-row scale is sharp at critical
+height, but one such carry contributes only (n^2) to the aggregate
+(sum_tR_p(t)^2), below the natural (n^3) threshold.  The true hard case
+requires simultaneous coherence across many exact carries.
+
+Durable files:
+- notes/a09-family-bsg-exponent-audit.md
+- checkpoints/a09-family-bsg-exponent-audit.md
+
+Commits:
+- 51104a54c4e40ad15d69e0249846f773652b1e9e
+- cdaaacc419c6f1ba0078542351dbb11268a8598f
+
+## NEXT — updated after checkpoint 18
+
+Audit only **simultaneous/family inverse theorems**: many-set popular-difference
+results, additive almost-periodicity, or spectral inverse statements that can
+extract one common additive model from aggregate cross-energy across many
+different lifted score rows.
+
+A theorem is useful only if, for
+(sle n^{1-arepsilon}), its common-model loss is subpower or is directly
+payable by main's mutual-Sidon / physical-row geometry.  Do not return to
+one-set BSG or pairwise asymmetric BSG.
