@@ -29,3 +29,5 @@ jobs:
         run: python experiments/a07_corrected_tangent_excess.py
       - name: Central-degeneracy checks
         run: python experiments/a07_central_hyperplane_checks.py
+      - name: Cofactor determinant checks
+        run: python experiments/a07_cofactor_determinant_checks.py
