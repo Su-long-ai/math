@@ -41,6 +41,28 @@ At (M\asymp n^2), if a bad level has
 So every fixed-power counterexample forces either a genuine critical-window
 concentration or a long-cross-gap residual.
 
+
+A sharper bin-energy version is also proved. For any length-\(H\) partition
+with occupancies \(m_j\),
+\[
+\boxed{
+c_\tau^{\rm short}(H)\ll M^\eta\sum_jm_j^2.
+}
+\]
+Hence if a positive fraction of a bad \(m\ge n^{1+\delta}\) level is short
+at \(H\asymp n\), then
+\[
+\sum_jm_j^2\ge n^{1+\delta-o(1)}.
+\]
+For every fixed \(\xi>0\), after deleting \(o(m)\) records, each remaining
+short chord touches one of at most
+\[
+n^{1-\delta+\xi}
+\]
+critical bins of occupancy at least \(n^{\delta-\xi}\). Thus the
+concentrated branch is an actual bad-level window-reuse statement, not merely
+the existence of an unrelated dense interval.
+
 This also locates A08's new critical-height affine taxicab construction:
 its roots occupy finitely many (O(n))-width dense bands, and in the pure
 cube it is already in the paid rational-line / commensurate-template sector.
@@ -52,7 +74,8 @@ Proof:
 Regression:
 `experiments/a07_short_crossing_fixed_level_checks.py`.
 
-**NEXT:** on the concentrated side, force reuse of a bounded menu of critical
-windows before applying main's sharp cluster theorems.  On the long-gap side,
-combine the absolute (A_1,B_1,R) lower bounds with the primitive determinant
-normal form and A03 gcd/quotient dispersion.
+**NEXT:** the concentrated side already reuses at most
+\(n^{1-\delta+\xi}\) heavy critical windows; compress that menu further or
+exploit its occupancy weights directly. On the long-gap side, combine the
+absolute \((A_1,B_1,R)\) lower bounds with the primitive determinant normal
+form and A03 gcd/quotient dispersion.
