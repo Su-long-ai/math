@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: all score-ramified native primes and coherent fourth cuts
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target and generic \(c_\ell\ll M^\eta n\) remain OPEN.**
+
+* [All actual score-ramified native primes](notes/even-degree-nine-regular-native-ramified-all-scales.md) now cost absolute \(O_\eta(M^\eta n^3)\) in the true pure mixed even-\(t\) degree-nine chart, including nonflat variable charts and negative weighted denominators at arbitrary polynomial chart height. In saturation the integral source cannot retain two regular unit flex roots; at negative scale it would make the physical \(z\) nonintegral. Unsaturated exact field norms give a unit cubic after adjusting the original pitch. [Nonsplit unit-score reduction](notes/even-degree-nine-nonsplit-native-local-cut.md) gives a distinct simple-lifting theorem at the positive adapted scale: it uses a nondegenerate tangent-plane form for square-sextic reduction and an exact simple-discriminant quintic exclusion when the raw \(W\) constant term vanishes. These are not bounds for generic unramified same-residue cross-profile sums.
+* [Large translated score conductors](notes/noncritical-cubic-large-score-conductor-fourth.md) pay a genuine marked fourth stratum for any fixed cubic with nonzero derivative discriminant, via simultaneous true center/length lanes and a product-of-derivative-loss inequality. [Coherent translated residues](notes/coherent-translated-score-residue-fourth-cut.md) allow class menus with a bounded-degree coupling graph. Exact common \(D\) alone doesn't couple the two pairs' classes; the correct mixed \(\int(\sum_r |G_r|^2)^2\) remains different from the controlled sum of fourths.
+* [Independent short-area charts](notes/independent-short-area-charts-and-active-square-lightness.md) use actual light residue cells and geometric rich lines to pay the depth-two sixth source under a true small chart cover, even with different axes and origins. An exact Sidon digit grid proves that ordinary complete carry-free intersection graphs alone do **not** force this cover. The established same-native fourth gluing now includes a genuine exact arithmetic witness with all eight output roots distinct.
+* Focused exact checks passed. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-all-score-ramified-native-primes-and-coherent-fourth-cuts).
+
 ## Latest checkpoint: complete affine flat cut and a same-native fourth surplus
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target remains OPEN.**

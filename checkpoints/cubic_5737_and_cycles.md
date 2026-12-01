@@ -3182,3 +3182,40 @@ ordinary square-sieve imposes a global upper at the true
 surplus. Seek a genuine paired anchor average, retaining
 shared D and both real length/center states, and continue the
 general depth-one adaptive signed fourth mean separately.
+
+
+## Follow-on: all score-ramified native primes and coherent fourth cuts
+
+**Main residual remains OPEN.** The previous complete flat result
+is not being repeated. The true mixed nonflat square-contact chart
+now has an absolute \(M^\eta n^3\) bound throughout its native
+score-ramified sector. The integral chart uses the actual triple
+unit requirement to reject saturation via the double-root cubic
+elimination, and negative leading profiles use the impossible
+negative physical \(z\) valuation; the unsaturated unit derivative
+gives a full relative \(p^2\) pitch. The attached primes genuinely
+divide the nonzero actual score. In a different nonsplit score-unit
+regime an exact tangent-plane form plus a quintic discriminant
+removes critical residues after positive local scaling, not all
+prime and profile configurations. The natural next steps are to
+finish the general fixed-prime pitch comparison using the genuine
+integer degree-nine \(t^2\) projection, then address the distinct
+same-residue good-prime sums over opposing real/local profiles.
+Neither an attached-prime divisor bound nor a per-prime mate cap
+pays the generic unattached-prime sum alone.
+
+**Global fourth and genuine depth-two mass.** In the noncritical
+fixed cubic, strong Hensel and two simultaneous derivative loss
+moduli convert a true translated score conductor into actual
+length and center pitches. The pooled fourth cuts coherent
+residue couplings but not arbitrary common exact \(D\). Continue
+with actual shared anchor/terminal-cofactor graph, retaining both
+true completed pairs. The small-area structural cap uses the
+active native cells rather than controlling a large geometric
+line as one group; no common coordinate system is required for
+crossed pieces. Its Sidon example rejects deducing the cover
+from an ordinary complete square-cell grid, but is not a cubic
+counterexample. Seek a genuinely cubic structural input rather
+than assuming short area or one supplied conductor for the
+whole input. A verified eight-distinct same-native gluing test
+remains available to make the trace constraints checkable.
