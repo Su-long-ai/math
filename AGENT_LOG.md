@@ -733,6 +733,134 @@ Durable:
 - `notes/a04-cubic-core-triple-crt.md`
 - checkpoint / regression
 
+
+
+### 24. Cubic-core modulus sets have optimal shifted additive energy
+
+On a near-full cube-powerful row,
+[
+|{r}|ge n^{1/3-6sigma-o(1)}.
+]
+After dyadic localization the physical modulus set
+[
+mathcal M={r^3}
+]
+retains the same exponent.
+
+For every fixed (S>0), the equation
+[
+x^3+y^3=S
+]
+has only (S^{o(1)}) positive solutions because (x+ymid S) and the
+sum fixes the product.  Therefore
+[
+oxed{
+E^+(mathcal M), E_*^+(mathcal M)
+ll
+|mathcal M|^{2+o(1)}.
+}
+]
+
+This gives the optimal energy hypotheses for A09's arbitrary-dyadic
+Baker--Munsch--Shparlinski adaptation.
+
+Durable:
+- `notes/a04-cubic-core-sparse-moduli-energy.md`
+- checkpoint / regression
+
+### 25. Full exact residue projector keeps the square-root sparse loss
+
+For dyadic
+[
+mathcal M={r^3},qquad |mathcal M|=K,qquad r^3asympmathfrak R,
+]
+Ramanujan decomposition plus the same optimal energy on every divisor layer
+proves
+[
+oxed{
+sum_{minmathcal M}
+left|
+sum_{nequiv b_mpmod m}c_n
+ight|^2
+ll
+rac N{mathfrak R}
+K^{1/2+o(1)}
+left[
+1+
+left(1+rac{mathfrak R^2}{N}ight)^{1/4}
+ight]
+sum|c_n|^2.
+}
+]
+
+The proof incorporates **all** zero and imprimitive additive characters.
+Thus the primitive/imprimitive character bookkeeping is no longer the
+structural blocker in the cubic-core sector.
+
+Physically,
+[
+r^3mid T(U)-T(V)
+]
+is an exact denominator bridge, and
+[
+N/mathfrak Rasymp p,c.
+]
+The remaining analytic loss is therefore the normalized exact-lift length
+(pc), together with A01's reciprocal-row/coherent zero-(eta)
+projection.
+
+Durable:
+- `notes/a04-full-cubic-modulus-residue-large-sieve.md`
+- checkpoint / regression
+
+### 26. Hard sector = huge affine matching of prime-cube values
+
+In the cube-powerful sector,
+[
+k_i=arepsilon_i c_i r_i^3,
+qquad
+c_ile n^{6sigma+o(1)}.
+]
+Pigeonholing the three signs and (c_i)'s preserves a subfan of size
+[
+n^{2-18sigma-o(1)}.
+]
+
+Put
+[
+q_i=p_i r_i^3.
+]
+The common inner score gives two fixed affine relations
+[
+arepsilon_0c_0q_0-arepsilon_1c_1q_1=T_0-T_1,
+]
+[
+arepsilon_0c_0q_0-arepsilon_2c_2q_2=T_0-T_2.
+]
+
+A fixed (q_0) determines (p_0,r_0), then one exact inner pair score, so
+its physical fibre is (n^{o(1)}).  Therefore the subfan contains
+[
+oxed{
+n^{2-18sigma-o(1)}
+}
+]
+distinct values
+[
+q_0=p_0r_0^3
+]
+whose two fixed affine transforms are again prime-times-cube values.
+
+After dyadic localization this becomes a fixed-scale incidence problem
+among three sets
+[
+{p r^3:pasymp n^2, rasymp R_i}.
+]
+
+Durable:
+- `notes/a04-affine-prime-cube-matching.md`
+- checkpoint / regression
+
 ## ABSORBED CROSS-WORKSTREAM RESULTS
 
 ### A02
@@ -821,25 +949,32 @@ or the equivalent medium/small-row exact-carry zero mode.
 
 ### Highest-yield A04 successor
 
-The quotient lift now has a clean two-sector normal form.
+The maximally ramified sector now has two exact endpoint formulations.
 
-1. **Effective-pitch expanded:** at least one row has
-   (mathcal E(k_i)ge n^sigma), forcing relative quotient LCM
-   (n^{1/9+sigma/3-o(1)}) up to the (1/3) ceiling.
+**Analytic formulation.**  The natural cubic moduli (r^3) form a large
+dyadic sparse set with optimal zero/shifted additive energy, and the full
+exact residue projector has a (K^{1/2+o(1)}) large-sieve loss.  The only
+remaining explicit factor is
+[
+N/mathfrak Rasymp p,c.
+]
 
-2. **Cube-powerful:** all three
-   (mathcal E(k_i)le n^sigma); then
-   (k_i=r_i^3c_i) with small cube-free (c_i), large cubic cores (r_i),
-   power-scale relative core LCM, and a power-sized three-core CRT code.
+**Arithmetic formulation.**  After fixing the subpower cube-free
+coefficients, a near-full fan produces a near-(n^2) affine matching among
+three dyadic prime-cube sets
+[
+{p r^3}.
+]
 
-The next useful theorem must exploit one of these **multirow exact-lift
-codes** at the A01 (eta=0) projection.  A one-row fibre theorem cannot
-close the endpoint.
+The next theorem should exploit the **same large-prime variable** in this
+affine matching, rather than treating the normalized lift (pc) as a full
+integer interval.  A power-saving shifted-intersection bound for three
+prime-cube sets would close the maximally cube-powerful branch.
 
-For the cube-powerful sector, keep the congruences modulo (r_i^3) visible
-through the row projection; for the expanded sector, keep the large
-relative LCM of the exact quotient lifts visible.  This is precisely the
-arithmetic information pure finite-field trace theorems discard.
+In parallel, keep the effective-pitch-expanded sector separate: there the
+quotient LCM itself reaches exponents up to (1/3), so a quotient-modulus
+large sieve / signed incidence may be more efficient than the cube-core
+reduction.
 
 ## Integration rule
 
