@@ -100,6 +100,66 @@ A04's \(n^{8-o(1)}\) genuine rectangle reservoir necessarily attains
 \]
 distinct nonzero exact mixed-resultant values.
 
+
+### PROVED 4 — Solymosi–Zahl proximity theorem gives colored two-path expansion
+
+In A04's actual marked root-pair graph there are \(n^{4-o(1)}\) ordered
+outer pair-pairs \(U_0,U_1\) with unequal pair sums and
+\[
+|N(U_0)\cap N(U_1)|=n^{2-o(1)}.
+\]
+For each such pair, Solymosi--Zahl's asymmetric Elekes--Szabó estimate,
+applied to
+\[
+H(y,z,w)=F_{U_0,U_1}(y,z)-w,
+\]
+forces
+\[
+\boxed{
+|F_{U_0,U_1}(N(U_0)\cap N(U_1))|
+\ge n^{3/2-o(1)}.
+}
+\]
+Along each common-neighbor family the two actual marked edges have fixed
+\[
+(\Delta t,\Delta h,\Delta q),
+\]
+so this is a **colored** resultant-difference expansion, not merely an
+uncolored rectangle statement.
+
+### PROVED 5 — shifted A03 fibre; its only resonance is negligible
+
+For a fixed label shift
+\[
+(t',h',q')=(t+\tau,h+\alpha,q+\beta)
+\]
+and fixed \(D=R'-R\), put
+\[
+\xi=3a\beta+2b\alpha.
+\]
+A03's normal form gives
+\[
+36a^2D
+=
+2\xi X+\xi^2+
+C_{t+\tau}(h+\alpha)-C_t(h).
+\]
+For fixed base \((t,h)\) and \(\xi\ne0\), this determines both compressed
+cells, hence the actual record-pair fibre is \(M^{o(1)}\).
+
+On an actual common-neighbor two-path,
+\[
+\xi=\Xi(U_0)-\Xi(U_1),\qquad
+\Xi(x,w)=Q(x)+Q(w),\quad Q(u)=3au^2+2bu.
+\]
+The resonance \(\xi=0\) is an equality of two sums of two integer squares
+after completing the square.  Hence only
+\[
+M^{o(1)}n^2
+\]
+ordered outer pair-pairs are resonant.  Almost all \(n^{4-o(1)}\) popular
+colored pairs are therefore nonresonant.
+
 ## IMPACT
 
 Checkpoint 2 turns the nondegenerate A04 bilinear branch from a qualitative
@@ -203,15 +263,24 @@ Checkpoint-2 commits:
 
 ## NEXT
 
-The zero branch is closed.  Highest-yield successor is now to integrate the
-forced \(n^{8/5-o(1)}\) exact mixed-resultant support with:
+The live residual exposed by checkpoints 4--5 is now a weighted projection
+problem, not an algebraic resonance.
 
-1. A03's square-plus-quartic normal form
-   \(36a^2R=X^2+C_t(h)\);
-2. A02's quartic two-cell difference surface.
+For fixed nonresonant shift \((\tau,\alpha,\beta)\) and fixed resultant
+difference \(D\), the shifted normal form is an explicit surface
+\[
+Aq+Bt+H(h)=0,
+\]
+where \(A,B\ne0\) and \(H\) is cubic.
 
-Test whether either converts mixed-resultant expansion into a new weighted
-energy upper on the genuine same-level high branch.  Search another external
-theorem only for the exact algebraic quantity exposed by that integration;
-do not return to generic multiplicative energy, BSG, or zero-locus
-incidence.
+Immediate successor:
+
+1. use the repository's global \((t,h,q)\) collision budget to quantify how
+   many distinct shift triples are forced by the \(n^{4-o(1)}\) popular
+   colored outer pairs;
+2. test the exact cubic surface against existing two-phase moment tools;
+3. search external literature only for a weighted theorem that applies to
+   this precise cubic graph / sparse occupied-cell projection.
+
+Do not return to generic multiplicative energy, generic BSG, or generic
+zero-locus incidence: those avenues are already resolved or rejected.
