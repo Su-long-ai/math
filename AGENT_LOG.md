@@ -604,6 +604,135 @@ difference of the two quadratic-chirp gaps.  Do not treat the quotient
 expansion as a replacement for this defect spread; the two are independent
 arithmetic axes of the final zero-mode problem.
 
+
+
+### 21. Effective-pitch sectors interpolate LCM expansion
+
+On a sector where one designated row satisfies
+[
+mathcal E(k_i)=Q_0(|k_i|)/|k_i|^{1/3}ge n^sigma,
+]
+the fixed-value fibre is
+[
+n^{alpha(sigma)+o(1)},
+qquad
+alpha(sigma)=max(1,5/3-sigma).
+]
+
+The low-relative-LCM counting argument therefore improves to
+[
+#{V:Q(V)le R}
+ll
+n^{alpha(sigma)+o(1)}R^3.
+]
+
+A near-full sector forces
+[
+oxed{
+Q(V)ge
+n^{min(1/3, 1/9+sigma/3)-o(1)}.
+}
+]
+
+Thus the relative LCM exponent interpolates from (1/9) unconditionally to
+(1/3) at the squarefree-like endpoint.
+
+Durable:
+- `notes/a04-effective-pitch-lcm-dispersion.md`
+- checkpoint / regression
+
+### 22. Cube-powerful quotient normal form
+
+Every quotient has a unique decomposition
+[
+|k|=r^3c,qquad c	ext{ cube-free}.
+]
+The effective-pitch factor controls
+[
+oxed{cll_Pmathcal E(k)^6}.
+]
+
+Hence on the small-effective-pitch sector
+[
+mathcal E(k)le n^sigma,
+]
+[
+cle n^{6sigma+o(1)},
+qquad
+rge n^{1/3-2sigma-o(1)}.
+]
+
+If all three rows lie in this sector, the universal quotient-LCM expansion
+forces the cubic cores themselves to satisfy
+[
+oxed{
+rac{operatorname{lcm}(r_0,r_1,r_2)}
+{min_i r_i}
+ge
+n^{1/27-6sigma-o(1)}.
+}
+]
+
+So the hard complement is a three-modulus system of large, multiplicatively
+dispersed natural cubic moduli (r_i^3).
+
+Durable:
+- `notes/a04-cube-powerful-quotient-core.md`
+- checkpoint / regression
+
+### 23. Cubic-core triple CRT code
+
+For fixed ((r_0,r_1,r_2)), the common inner score satisfies
+[
+T(V)equiv T(U_i)pmod{r_i^3}
+qquad(i=0,1,2).
+]
+Even allowing all small cube-free coefficients (c_i) and all first primes,
+the exact physical fibre is
+[
+oxed{
+ll
+n^{o(1)}
+left(
+1+rac{n^{2+6sigma}}
+{R_{m core}^3}
+ight),
+qquad
+R_{m core}
+=
+rac{operatorname{lcm}(r_0,r_1,r_2)}
+{min r_i}.
+}
+]
+
+Using the previous core-LCM bound,
+[
+oxed{
+	ext{fixed core-triple fibre}
+le
+n^{17/9+24sigma+o(1)}.
+}
+]
+Therefore a near-full cube-powerful fan realizes at least
+[
+oxed{
+n^{1/9-24sigma-o(1)}
+}
+]
+different cubic-core triples.
+
+For (sigma=1/324):
+[
+r_ige n^{53/162-o(1)},quad
+R_{m core}ge n^{1/54-o(1)},quad
+|operatorname{supp}(r_0,r_1,r_2)|
+ge n^{1/27-o(1)}.
+]
+
+Durable:
+- `notes/a04-cubic-core-triple-crt.md`
+- checkpoint / regression
+
 ## ABSORBED CROSS-WORKSTREAM RESULTS
 
 ### A02
@@ -692,34 +821,25 @@ or the equivalent medium/small-row exact-carry zero mode.
 
 ### Highest-yield A04 successor
 
-Combine the effective-pitch quotient fibre with the LCM counting **sector by
-sector**.
+The quotient lift now has a clean two-sector normal form.
 
-If a subfan has
-[
-mathcal E(k_i)=Q_0(|k_i|)/|k_i|^{1/3}ge n^sigma
-]
-on one designated row, then one fixed quotient has fibre
-[
-ll n^{5/3-sigma+o(1)}
-]
-(until the linear floor is reached).  Therefore the low-relative-LCM count
-improves from (n^{5/3}R^3) to
-[
-n^{5/3-sigma+o(1)}R^3.
-]
-This should force relative LCM
-[
-n^{1/9+sigma/3-o(1)}
-]
-on any near-full such sector, reaching (n^{1/3-o(1)}) in the
-squarefree-like endpoint.
+1. **Effective-pitch expanded:** at least one row has
+   (mathcal E(k_i)ge n^sigma), forcing relative quotient LCM
+   (n^{1/9+sigma/3-o(1)}) up to the (1/3) ceiling.
 
-The complementary sector is then explicitly **cube-powerful quotient
-ramification**, matching A09's two-digit polynomial-quotient interface.
+2. **Cube-powerful:** all three
+   (mathcal E(k_i)le n^sigma); then
+   (k_i=r_i^3c_i) with small cube-free (c_i), large cubic cores (r_i),
+   power-scale relative core LCM, and a power-sized three-core CRT code.
 
-Do not return to compressed-label DRC, local active-row forcing, generic
-BSG, universal cycle elimination, or height-only arguments.
+The next useful theorem must exploit one of these **multirow exact-lift
+codes** at the A01 (eta=0) projection.  A one-row fibre theorem cannot
+close the endpoint.
+
+For the cube-powerful sector, keep the congruences modulo (r_i^3) visible
+through the row projection; for the expanded sector, keep the large
+relative LCM of the exact quotient lifts visible.  This is precisely the
+arithmetic information pure finite-field trace theorems discard.
 
 ## Integration rule
 
