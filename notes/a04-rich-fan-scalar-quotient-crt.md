@@ -314,3 +314,118 @@ What remains is now sharply split:
 The next A04 target is to pay the second branch using the actual cubic
 outer-pair moment surface, while the first branch is a natural input for a
 signed/large-sieve treatment in the new quotient coordinate.
+
+
+## 8. Stronger common-divisor consequence of a small LCM ratio
+
+There is a useful strengthening of the pairwise commensurability statement.
+
+Let
+[
+a=|k_0|,qquad b=|k_1|,qquad c=|k_2|,
+]
+put
+[
+m=min(a,b,c),qquad L=operatorname{lcm}(a,b,c),
+]
+and suppose
+[
+Lle Qm.
+	ag{17}
+]
+
+Then
+[
+oxed{
+gcd(a,b,c)ge rac{m}{Q^2}.
+}
+	ag{18}
+]
+
+Proof.  Without loss let (m=a).  Since
+[
+operatorname{lcm}(a,b)le Lle Qa,
+]
+[
+d_b:=gcd(a,b)=rac{ab}{operatorname{lcm}(a,b)}
+ge rac bQgerac aQ.
+]
+Similarly
+[
+d_c:=gcd(a,c)ge a/Q.
+]
+Both (d_b,d_c) divide (a), so
+[
+operatorname{lcm}(d_b,d_c)le a.
+]
+Therefore
+[
+gcd(a,b,c)
+=
+gcd(d_b,d_c)
+=
+rac{d_bd_c}{operatorname{lcm}(d_b,d_c)}
+ge
+rac{(a/Q)^2}{a}
+=
+rac a{Q^2}.
+]
+This proves (18).
+
+Consequently, on the physical rich fan where
+[
+mge n^{1-o(1)}
+]
+and the commensurate branch has
+[
+Q=n^{o(1)},
+]
+every quotient triple carries a **common** divisor
+[
+oxed{
+D(V)=gcd(k_0(V),k_1(V),k_2(V))
+ge n^{1-o(1)}.
+}
+	ag{19}
+]
+
+This common divisor is stronger than the three pairwise gcds.  It satisfies
+simultaneously
+[
+D(V)mid T(U_i)-T(V)
+qquad(i=0,1,2),
+]
+hence
+[
+oxed{
+T(V)equiv T(U_0)equiv T(U_1)equiv T(U_2)
+pmod{D(V)}.
+}
+	ag{20}
+]
+
+In particular
+[
+D(V)mid
+gcdigl(
+T(U_0)-T(U_1),
+T(U_0)-T(U_2)
+igr).
+	ag{21}
+]
+
+The integer on the right is fixed for the outer triple and has polynomial
+height.  Thus it has only (M^{o(1)}) divisors.  If the commensurate branch
+contains (n^{2-o(1)}) common neighbors, divisor pigeonholing fixes one
+common value
+[
+oxed{
+Dge n^{1-o(1)}
+}
+	ag{22}
+]
+on a subfan still of size (n^{2-o(1)}).
+
+All three outer rows then share the same pair-score congruence modulo (D).
+The root-lane and derivative-ramification inverses may therefore be run with
+one common modulus rather than three unrelated pairwise moduli.
