@@ -27,6 +27,13 @@ def local_occupancy(A, H):
     return max(sum(abs(x-y) <= H for y in A) for x in A)
 
 
+def bin_l2(A, H):
+    bins = defaultdict(int)
+    for x in A:
+        bins[x // H] += 1
+    return sum(v*v for v in bins.values())
+
+
 def audit(A, kappa, tau, H):
     fibres = binary_lifts(A, kappa)
     mu = local_occupancy(A, H)
@@ -64,8 +71,10 @@ def audit(A, kappa, tau, H):
         assert checked
 
     # Pure combinatorial part: each ordered slot-pair has at most n*mu
-    # choices before divisor completion.
-    assert sum(1 for x in A for y in A if x != y and abs(x-y) <= H) <= len(A)*mu
+    # choices, and the sharper bin-L2 count is at most 3 sum m_j^2.
+    close_pairs = sum(1 for x in A for y in A if x != y and abs(x-y) <= H)
+    assert close_pairs <= len(A)*mu
+    assert close_pairs <= 3*bin_l2(A, H)
     return len(short), len(long), mu, max(map(len, fibres.values()), default=0)
 
 
