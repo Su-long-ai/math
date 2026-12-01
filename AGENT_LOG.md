@@ -1438,3 +1438,33 @@ In the outer-inner unit sector this says directly
 \[
 pr,\ (p+q)(q+r)>n^{1+\delta-o(1)}.
 \]
+
+
+### Lower-moment escape at the excess scale
+
+The balanced annulus now also removes small ordinary and square defects.
+
+The existing fixed-row estimates
+\[
+m_{\tau,h},\ m_{\tau,q_0}\ll M^\eta n
+\]
+imply that deleting all records with
+\[
+|h|\le H
+\quad\text{or}\quad
+|q|\le H,
+\qquad
+H=m/(M^\varepsilon n),
+\]
+costs only \(o(m)\).
+
+Thus the annulus may simultaneously impose
+\[
+|h|,|q|>H.
+\]
+
+For \(\tau=\pm1\), since the double-unimodular theorem gives \(h=r-p<0\),
+the exterior gaps satisfy the stronger asymmetry
+\[
+p-r=|h|>H.
+\]
