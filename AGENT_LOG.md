@@ -1127,3 +1127,131 @@ The remaining task is therefore entirely cross-prime / reciprocal-row
 coherence.  Combine this constant-fibre scalar-diagonal code with the
 near-injective prime-triple and two-resultant rich-fan codes before taking
 absolute values.
+
+
+### 21. Arbitrary-level fixed-outer transition code is absolute eight-to-one
+
+A09's arbitrary-level identity
+\[
+6\Delta_\square R
+=
+abK(h,a,b)+2a\beta-2b\alpha+3cd
+\]
+removes the need for the same-level condition.
+
+For fixed generic outer pairs, \(a,c,\alpha\) are fixed.  On \(b\ne0\),
+prescribing
+\[
+(\beta,b,\Delta_\square R,W_\square)
+\]
+fixes \(d\) through \(W_\square=9cd\), gives at most two base defects \(h\),
+then fixes both inner sums and the base inner square sum linearly.
+Each \((S,Q)\) has at most two ordered lifts.  Hence
+\[
+\boxed{\text{fibre}\le8.}
+\]
+
+An \(n^{2-o(1)}\) rich fan has \(n^{4-o(1)}\) ordered transitions; the
+\(b=0\) branch is only \(n^{3+o(1)}\).  Thus the generic transitions attain
+\[
+n^{4-o(1)}
+\]
+distinct exact
+\[
+(\beta,b,\Delta_\square R,W_\square)
+\]
+quadruples directly, with no energy theorem.
+
+Durable:
+- \`notes/a02-arbitrary-level-eight-fibre-transition-code.md\`
+- \`experiments/a02_arbitrary_level_eight_fibre.py\`
+- \`checkpoints/a02-arbitrary-level-eight-fibre-transition-code.md\`
+
+### 22. Full genuine rectangle reservoir has a maximal exact master code
+
+Combine Section 21 with A09's hereditary outer moment theorem.
+
+After A09's trimming:
+
+- \(n^{4-o(1)}\) popular generic outer pair-pairs remain;
+- every exact outer shift
+  \[
+  (\alpha,a,c)
+  \]
+  has only \(n^{o(1)}\) outer realizations;
+- every such outer pair has \(n^{2-o(1)}\) common inner neighbors and hence
+  \(n^{4-o(1)}\) generic inner transitions.
+
+Therefore the seven-coordinate master code
+\[
+\boxed{
+(\alpha,a,c;\ \beta,b,\Delta_\square R,W_\square)
+}
+\]
+has \(n^{o(1)}\) fibre on a rectangle family of mass
+\[
+n^{8-o(1)}.
+\]
+Consequently
+\[
+\boxed{
+\#\operatorname{supp}
+(\alpha,a,c;\beta,b,\Delta_\square R,W_\square)
+=
+n^{8-o(1)}.
+}
+\]
+
+This is maximal at the eight-root scale.
+
+Durable:
+- \`notes/a02-maximal-rectangle-master-code.md\`
+- \`checkpoints/a02-maximal-rectangle-master-code.md\`
+
+### 23. Bounded active-row cycles are not a local algebraic discriminator
+
+A05 now forces, under a fixed-power counterexample, one exact
+\((p_0,t_0)\) cell with
+\[
+R_{p_0}(t_0)\ge n^{1+\delta/2-o(1)}
+\]
+active rows and a dense endpoint-disjoint row graph, hence a bounded cycle.
+
+The **cycle existence by itself is not contradictory**.  A08.17 already
+constructs a genuine critical-height cubic family with
+\[
+R_p(t)=\Theta(n)
+\]
+generic active rows whose selected witness records have globally distinct
+roots.  Its endpoint-disjoint row graph is therefore complete and contains
+cycles of every fixed length.
+
+Hence no theorem of the form "one bounded generic active-row cycle forces a
+resultant / determinant / secant degeneration" can be correct.
+
+The surviving discriminator is quantitative:
+
+\[
+\boxed{
+\text{linear active-row scale is attainable; superlinear }
+n^{1+\delta/2}
+\text{ is the live contradiction target.}
+}
+\]
+
+### UPDATED NEXT
+
+Stop refining exact physical fibres and stop searching for a local bounded
+cycle identity.
+
+The highest-value A02 target is now the **superlinear active-row theorem**:
+use the physical cubic two-root provenance, exact carry, and genuine prime
+row normalization to rule out
+\[
+R_p(t)\ge n^{1+\varepsilon}
+\]
+at critical height, or at least rule out the A05 dense endpoint-disjoint
+row graph at that scale.
+
+Any new argument must distinguish A08.17's sharp linear complete-row graph
+from the hypothetical superlinear cell.
