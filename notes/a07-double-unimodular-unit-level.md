@@ -254,6 +254,51 @@ Thus
 \tag{15}
 \]
 
+
+
+### The right exterior gap is strictly shorter
+
+In fact
+\[
+\boxed{r<p,\qquad h=r-p<0.}
+\tag{15a}
+\]
+
+Suppose instead \(r\ge p\).  Since \(f\) is increasing on the retained
+tail,
+\[
+f(c+r)-f(c)
+\ge
+f(c+p)-f(c).
+\]
+But the difference of equal-length \(p\)-chord increments is exact:
+\[
+[f(c+p)-f(c)]-[f(a+p)-f(a)]
+=
+3p(c-a)(c+a+p).
+\]
+All factors are positive integers, so the right side is at least three.
+Therefore
+\[
+f(c+r)-f(c)-[f(a+p)-f(a)]
+\]
+cannot equal \(\pm1\), contradiction.
+
+Thus every unit record has a strict left-to-right gap contraction.
+
+Combined with the adjacent-gap norm resonance
+\[
+h(3X^2+h^2+16\kappa)=16\epsilon,
+\]
+the unit-level coprimalities imply that a nonzero homogeneous resonance can
+only have
+\[
+\boxed{h=-1.}
+\tag{15b}
+\]
+Then \(X^2\), and hence \(p\), is fixed by the cubic coefficients and
+\(\epsilon\); usually no integral resonant value exists at all.
+
 ## 5. Internal conductors give square-modulus reciprocal congruences
 
 Because
