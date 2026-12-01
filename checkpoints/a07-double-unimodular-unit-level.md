@@ -117,6 +117,42 @@ and \((h,6)=1\).
 So the unit residual sits in the primitive \((h,q,R)\) sector of A03's
 fixed-level resultant surface, not in any common-gcd degeneration.
 
+
+
+The four derivative conductors also have unique endpoint provenance.  Put
+\[
+C_{ad}=(S,A),\quad C_{bc}=(T,B),\quad
+D_{ab}=(p,L),\quad D_{cd}=(r,R).
+\]
+Then
+\[
+(C_{ad},C_{bc})=(D_{ab},D_{cd})=1.
+\]
+The four cross gcds
+\[
+G_a=(C_{ad},D_{ab}),\quad
+G_b=(C_{bc},D_{ab}),\quad
+G_c=(C_{bc},D_{cd}),\quad
+G_d=(C_{ad},D_{cd})
+\]
+are pairwise coprime and satisfy
+\[
+G_x\mid f'(x)
+\]
+for the corresponding physical root \(x=a,b,c,d\).
+
+Hence every prime shared by two conductor lanes has exactly one physical
+root as provenance.  After removing all shared prime-primary components,
+the remaining four private conductor parts have pairwise disjoint prime
+support.
+
+The exterior conductor tails also satisfy
+\[
+\#\{D_{ab}\ge C\}+\#\{D_{cd}\ge C\}
+\ll M^\eta n(1+M/C),
+\]
+so the bad-level annulus may require **all four** conductors to be \(<U=M/H\).
+
 This double-unimodular structure is compatible with the excess-scale annulus
 and homogeneous-cycle normal forms.
 
