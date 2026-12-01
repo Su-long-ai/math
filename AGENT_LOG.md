@@ -1033,3 +1033,19 @@ The full four-root Vandermonde is \(>H^6\).
 This strengthens the interface with the primitive determinant normal form:
 the long physical residual is now away from low-height geometry in both
 quadratic-norm rows, not only in the resultant crosses.
+
+
+### p-adic depth height refinement
+
+The depth split also controls the divisor slice itself:
+\[
+gh\ll M^3/p^e.
+\]
+Hence
+\[
+e=3\Rightarrow gh=M^{o(1)},\qquad
+e=2\Rightarrow gh\le M^{1+o(1)}.
+\]
+So depth three has neither projective slope concentration nor a polynomial
+common gcd rescaling; its remaining obstruction is purely aggregation across
+many primitive slopes.
