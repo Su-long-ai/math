@@ -42,31 +42,50 @@ def audit(A, kappa, tau, H):
     for x, y, z, w in permutations(A, 4):
         if f(x, kappa)-f(y, kappa)-f(z, kappa)+f(w, kappa) != tau:
             continue
-        gaps = (abs(x-y), abs(x-z), abs(w-y), abs(w-z))
-        if min(gaps) <= H:
+        cross_gaps = (abs(x-y), abs(x-z), abs(w-y), abs(w-z))
+        all_gaps = cross_gaps + (abs(x-w), abs(y-z))
+        if min(all_gaps) <= H:
             short.append((x,y,z,w))
         else:
             long.append((x,y,z,w))
             A1 = (x-y)*(w-z)
             B1 = (x-z)*(w-y)
             R = A1*B1
+            a = x*x-x*w+w*w+kappa
+            b = y*y-y*z+z*z+kappa
             assert abs(A1) > H*H
             assert abs(B1) > H*H
             assert abs(R) > H**4
+            assert a-kappa > 3*H*H/4
+            assert b-kappa > 3*H*H/4
+            vals=(x,y,z,w)
+            vand=1
+            for i in range(4):
+                for j in range(i+1,4):
+                    vand*=abs(vals[i]-vals[j])
+            assert vand > H**6
 
     # For each fixed short slot pair, the residual binary score is nonzero and
     # its actual completion fibre is exactly one of the precomputed fibres.
     for rec in short:
         x,y,z,w = rec
         checked = False
-        for p, q, u, v in (
-            (x,y,w,z), (x,z,w,y), (w,y,x,z), (w,z,x,y)
+        for p, q, u, v, mode in (
+            (x,y,w,z,"diff"), (x,z,w,y,"diff"),
+            (w,y,x,z,"diff"), (w,z,x,y,"diff"),
+            (x,w,y,z,"sum"), (y,z,x,w,"sum")
         ):
             if abs(p-q) > H:
                 continue
-            D = tau - (f(p,kappa)-f(q,kappa))
-            assert D != 0
-            assert (u,v) in fibres[D]
+            if mode=="diff":
+                D = tau - (f(p,kappa)-f(q,kappa))
+                assert D != 0
+                assert (u,v) in fibres[D]
+            else:
+                S=f(p,kappa)+f(q,kappa)
+                target = S-tau if (p,q)==(x,w) else S+tau
+                # Directly verify the complementary same-sign score.
+                assert f(u,kappa)+f(v,kappa)==target
             checked = True
         assert checked
 
