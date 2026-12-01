@@ -338,3 +338,222 @@ Immediate targets, in order:
    to the strongest surviving incidence formulation.
 
 Do not edit global \`STATUS.md\` or \`HANDOFF.md\` from this branch.
+
+
+## 2026-12-02 continuation — assigned-prime residue dispersion and Mellin duality
+
+### 8. Assigned-prime nonzero residue dispersion
+
+For one exact color cell \((p,t)\), map records to the A03 pair-potential
+point
+
+\[
+(A,B)\in\mathbf F_p^2,
+\qquad
+W_\square=-\Delta A\,\Delta B.
+\]
+
+The first-prime feature-bucket theorem gives coordinate bucket size
+
+\[
+L\ll M^\eta n.
+\]
+
+For a cell of \(m\) records, a weighted translated-hyperbola incidence
+argument proves, for every \(\rho\ne0\),
+
+\[
+N_{p,t}(\rho)
+\ll
+M^{\eta/2}n^{1/2}m^{3/2}.
+\]
+
+The zero-product branch is
+
+\[
+N_{p,t}(0)\ll M^\eta n\,m.
+\]
+
+Hence a cell with \(m\gg M^\eta n\) has nonzero assigned-prime centered
+support
+
+\[
+\gg M^{-\eta/2}\sqrt{m/n}.
+\]
+
+Combining with the fixed-ratio colored transfer
+
+\[
+\sum_{p,t}m_{p,t}^2
+\ge n^{5+\delta/2-o(1)},
+\qquad
+\sum_{p,t}m_{p,t}\ll n^{4+o(1)},
+\]
+
+and trimming light cells, the live colored mass lies on cells with
+
+\[
+\boxed{
+\#\operatorname{supp}_{\mathbf F_p^\times}(W_\square)
+\ge n^{\delta/4-o(1)}.
+}
+\]
+
+Even a separately chosen residue menu of size
+\(n^{\delta/4-\varepsilon}\) per heavy cell captures only a power-small
+fraction after margins.
+
+So bounded/subpower assigned-prime modular collapse is now ruled out.
+
+### 9. Physical-to-dual Mellin bridge
+
+For a complex weight \(f(A,B)\), the physical centered correlation
+
+\[
+N_c(f)
+=
+\sum_{\Delta A\Delta B=c}
+f(z)\overline{f(z')}
+\]
+
+has additive Fourier representation through the Kloosterman kernel
+\(K_c(r,s)\).
+
+For every nontrivial multiplicative character \(\chi\),
+
+\[
+\sum_{c\ne0}\chi(c)N_c(f)
+=
+\frac{G(\chi)^2}{p^2}
+\sum_{r,s\ne0}
+|\widehat f(r,s)|^2\overline{\chi(rs)}.
+\]
+
+Thus physical \(W_\square\)-residues and A01's dual hyperbolas
+\(rs=\kappa\) are exact Mellin duals.
+
+The incidence energy implies
+
+\[
+\sum_{\kappa}
+|E_\kappa-\overline E|^2
+\le
+p^2\sqrt{3L}\,\|f\|_1^{7/2}.
+\]
+
+For genuine conditional atoms of size at most \(n^{-2}\), the absolute
+feature-bucket scale is \(L\ll M^\eta/n\).
+
+### 10. Full three-code Fourier--Mellin bridge and exact residual factor
+
+Absorb A01's modular three-code
+
+\[
+(C,A,B)
+\]
+
+with fibre at most \(36\).  For two records,
+
+\[
+\Delta_{\rm sw}=\Delta C,
+\qquad
+W_\square=-\Delta A\,\Delta B.
+\]
+
+For fixed \((\tau,c)=(\Delta C,W_\square)\), the target from each base code
+point is one hyperbola in the plane \(C+\tau\), and two such curves meet in at
+most two points.  Therefore fixed modular \((\tau,c)\) incidence has
+\(m^{3/2}\) scale.
+
+For complex normalized weights with point cap \(K\) and mass \(M_1\),
+
+\[
+\sum_{\tau,c\ne0}
+|\mathcal N_{\tau,c}|^2
+\le
+\sqrt{3K}\,M_1^{7/2}.
+\]
+
+Additive Fourier transform in \(\tau\) and Mellin transform in \(c\) gives,
+for
+
+\[
+E_{\lambda,\kappa}
+=
+\sum_{rs=\kappa}
+|\widehat F(\lambda,r,s)|^2,
+\]
+
+the full variance estimate
+
+\[
+\sum_{\lambda,\kappa}
+|E_{\lambda,\kappa}-\overline E_\lambda|^2
+\le
+p^3\sqrt{3K}\,M_1^{7/2}.
+\]
+
+The genuine row-normalized atoms satisfy
+
+\[
+K\le36n^{-2},
+\qquad
+M_1\le1,
+\]
+
+so pure incidence reaches
+
+\[
+\boxed{
+\sum_{\tau,c\ne0}|\mathcal N_{\tau,c}|^2
+\ll n^{-1},
+}
+\]
+
+and, at \(p=n^{2-o(1)}\),
+
+\[
+\boxed{
+\sum_{\lambda,\kappa}
+|E_{\lambda,\kappa}-\overline E_\lambda|^2
+\ll n^{5+o(1)}.
+}
+\]
+
+To cross the final signed barrier one needs exactly one further factor:
+
+\[
+\boxed{
+\sum_{\tau,c\ne0}|\mathcal N_{\tau,c}|^2
+\stackrel{?}{\ll}
+n^{-2+o(1)}.
+}
+\]
+
+This matches A01's independent static row-kernel obstruction.  Therefore no
+further positive marker / local incidence refinement should be pursued here.
+
+## NEW DURABLE FILES
+
+- \`notes/a02-assigned-prime-hyperbola-incidence.md\`
+- \`experiments/a02_assigned_prime_hyperbola_checks.py\`
+- \`checkpoints/a02-assigned-prime-residue-dispersion.md\`
+- \`notes/a02-hyperbola-mellin-dual-bridge.md\`
+- \`checkpoints/a02-hyperbola-mellin-dual-bridge.md\`
+- \`notes/a02-three-code-fourier-mellin-bridge.md\`
+- \`checkpoints/a02-three-code-fourier-mellin-bridge.md\`
+
+## UPDATED NEXT
+
+The only high-value A02 successor is now the missing signed \(n^{-1}\).
+
+1. insert A01's exact cofactor-chirp orthogonality into the physical
+   \((\Delta C,W_\square)\) energy before absolute values;
+2. target square-root cancellation from each side of the outer/inner
+   factorization, giving the required full \(n^{-1}\);
+3. if row phases align and prevent this, extract the alignment as a
+   shared-root rectangle structure and send it immediately to A04/A09's
+   near-injective rectangle codes.
+
+Do not return to bounded residue menus, zero-feature deletions, raw resultant
+energy, or additional positive conditioning.
