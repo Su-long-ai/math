@@ -997,3 +997,39 @@ need signed aggregation across many near-injective slopes.
 
 The unconditional all-integer branch continues independently through the
 self-scaled physical density / long-gap split.
+
+
+## UPDATE — physical split upgraded from four cross gaps to all six distances
+
+The short-pair \(L^2\) theorem now pays the two same-sign pairs as well as
+the four cross pairs.
+
+For a close same-sign pair, its exact binary cubic sum is fixed and the
+opposite same-sign pair has one prescribed binary sum score.  The canonical
+two-sum divisor theorem gives only \(M^{o(1)}\) completions.  Hence
+\[
+c_\tau^{\rm any\text{-}short}(H)
+\ll M^\eta\sum_jm_j^2.
+\]
+
+The long alternative may therefore retain a positive-mass family in which
+**all six pairwise distances among the four roots exceed \(H\)**.
+
+Besides
+\[
+|R|>H^4,
+\]
+the same-sign quadratic cofactors satisfy
+\[
+4(a-\kappa)=s^2+3(x-w)^2,\qquad
+4(b-\kappa)=r^2+3(y-z)^2,
+\]
+so
+\[
+a-\kappa,\ b-\kappa>\frac34H^2.
+\]
+The full four-root Vandermonde is \(>H^6\).
+
+This strengthens the interface with the primitive determinant normal form:
+the long physical residual is now away from low-height geometry in both
+quadratic-norm rows, not only in the resultant crosses.
