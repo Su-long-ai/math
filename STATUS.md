@@ -2,6 +2,15 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: integral pencil lifts and actual root conductors
+
+**The unrestricted scalar target for every positive epsilon remains OPEN.**
+
+* [Genuine one-place genus-one nonics](notes/genuine-nonic-integral-anchor-pencils.md) with the remaining invariant shape quotients are now paid at the absolute sixth scale for \(n\ge M^{1/3}\), including the critical square-root scale, with no small coefficient or large-score assumption. Each of two independent *physical* anchor pairs contributes at least three sheet degrees. Their finite branch values do not meet after generic dilation; the degree-nine integer-ordinate count replaces the former undemonstrated larger-sieve hypothesis. No chart covering arbitrary triples is known.
+* [Effective common conductors](notes/large-common-conductor-scalar-cut.md) allow arbitrary composite shared divisors on two actual disjoint chords. A polynomial family of exact eight-distinct collisions rules out pointwise forcing of such a conductor.
+* [Sampled scalar eighth bounds](notes/root-conductor-large-sieve-scalar-cubic.md) pay narrow arcs around every reduced rational of denominator at most \(M^{3/2}/n\), including prime powers and arbitrary fixed cubics. At the critical square-root scale this also pays the whole set \(q\le M,\ |\alpha-a/q|\le 1/(qM^2)\). A dilation example saturates the target on its complement, so that complement cannot always have a power saving.
+* [Durable next steps, numerical evidence and original-source comparisons](checkpoints/integral-pencils-and-root-conductors.md).
+
 ## Latest checkpoint: all one-place rational charts and geometric evaluation restrictions
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target and generic \(c_\ell\ll M^\eta n\) remain OPEN.**
