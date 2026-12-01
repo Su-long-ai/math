@@ -59,7 +59,7 @@ def audit(a,b,c,d,k,eps):
 
     h=r-p
     assert h==S-T
-    assert h!=0
+    assert h<0
     for z in (S,T,p,r):
         assert gcd(abs(h),abs(z))==1
     assert gcd(abs(h),6)==1
