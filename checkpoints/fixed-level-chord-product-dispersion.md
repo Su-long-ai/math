@@ -55,3 +55,21 @@ Proof: notes/fixed-level-chord-product-fibres.md.
 Regression: experiments/fixed_level_chord_product_checks.py.
 
 **NEXT:** exploit the joint \((J,R)\) square constraint across a broad fixed-level family; do not spend another round proving isolated fixed-\(J\) multiplicity bounds.
+
+
+## Strengthening: three quadratic coordinates are broad
+
+Apply the same binary-norm argument to both opposite-sign matchings and to the same-sign side grouping.  After deleting \(O(M^\eta n)\) records from a fixed nonzero level, each of
+\[
+A=(u_1-u_2)(u_4-u_3),\qquad
+B=(u_1-u_3)(u_4-u_2),\qquad
+C=(u_1+u_4)(u_2+u_3)
+\]
+has fixed-value fibre \(O(M^\eta)\).  Moreover
+\[
+R=AB,\qquad
+A-B=(u_1-u_4)(u_2-u_3).
+\]
+Thus a fixed-power bad level is simultaneously broad in both factors of its resultant and in an absolute side-centre product.  Its surviving record graph has subpower degree on the \(A\)-side and \(B\)-side, while the existing fixed-resultant theorem gives subpower product multiplicity.
+
+This is now the preferred A07 input for the next incidence step.
