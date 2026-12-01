@@ -1261,3 +1261,179 @@ There are now two equivalent closure formulations at the exact missing scale:
 2. prove the medium/small-row cross-carry covariance bound at \(n^{-1+o(1)}\).
 
 The signed transfer and all local positive/fibre issues are closed.  The remaining difficulty is genuinely the cross-row cubic carry / zero-mode problem at critical height.
+
+
+## 2026-12-02 continuation 5 — global-energy self-bootstrap and endpoint chirp normal form
+
+### Global eighth self-bootstrap
+
+For one dyadic score-row scale \(R\),
+\[
+W_{p,R}(t)\le \frac{B_{p,R}(t)}{n^2R},
+\]
+and the unweighted count \(B_{p,R}(t)\) is a subcount of the original
+four-root multiplicity \(B(t)\).
+
+A nonzero carry has only \(O(1)\) first-range prime divisors. Therefore
+\[
+\boxed{
+\sum_{p,t}W_{p,R}(t)^2
+\ll
+\frac{E_8(P,A)}{n^4R^2}.
+}
+\]
+
+If the maximal dyadic Fourier band realizes
+\[
+E_8(P,A)=n^{5+\delta+o(1)},
+\]
+while the one-prime inverse forces
+\[
+\sum_{p,t}W_p(t)^2\ge n^{1+\delta/2-o(1)},
+\]
+then one live dyadic scale satisfies
+\[
+\boxed{
+R\le n^{\delta/4+o(1)}.
+}
+\]
+
+This sharpens the previous \(R\le n^{1-\delta/2+o(1)}\) localization.
+
+### One actual bad cell has superlinearly many tiny rows
+
+On that same dyadic scale,
+\[
+\sum_{p,t}W_{p,R}(t)\le n^{2+o(1)}.
+\]
+Hence one genuine cell \((p,t)\) has
+\[
+W_{p,R}(t)\ge n^{-1+\delta/2-o(1)}.
+\]
+Since \(C_g(t)\le D N_g\),
+\[
+\boxed{
+|G_{p,t,R}|
+\ge n^{1+\delta/2-o(1)}
+=
+p^{1/2+\delta/4-o(1)},
+}
+\]
+while every active row has
+\[
+\boxed{
+N_g\le n^{\delta/4+o(1)}
+=
+p^{\delta/8+o(1)}.
+}
+\]
+
+Thus the square-root active-row barrier is attained inside a family of
+**tiny** rows, not merely arbitrary row populations.
+
+### Latest main turns the whole active potential cloud into a near-Sidon set
+
+Main's mutual-row translation-rigidity theorem gives, for every two nonzero
+score rows,
+\[
+\sum_d r_{g,h}(d)^2\ll N_gN_h.
+\]
+Therefore for the row-labelled union of all active tiny rows,
+\[
+\boxed{
+E_+(Z_G)
+\ll
+\left(\sum_{g\in G}N_g\right)^2.
+}
+\]
+
+So pairwise or collective additive concentration in derivative-potential
+space is no longer a possible source of the final covariance.
+
+### Endpoint cubic transitions are quadratic chirps with bounded frame norm
+
+For
+\[
+\phi(u)=3au^2+2bu,\qquad
+\xi=\phi(u+h)-\phi(u),
+\]
+one has the exact identity
+\[
+\boxed{
+12ah[P(u+h)-P(u)]
+=
+\xi^2+(12ac-4b^2)h^2+3a^2h^4.
+}
+\]
+For fixed \(h\ne0\), \(u\leftrightarrow\xi\) is affine bijective mod \(p\).
+Hence the complete endpoint transition is the quadratic chirp
+\[
+\tau_h(\xi)
+=
+\frac{\xi^2}{12ah}
++\frac{(12ac-4b^2)h}{12a}
++\frac{ah^3}{4}.
+\]
+
+For every nonzero additive frequency \(s\), the normalized chirps over
+\(h\in\mathbf F_p^\times\) have Gram matrix equal, up to diagonal unitary
+conjugation, to
+\[
+I+p^{-1/2}\times(\text{Paley character matrix}).
+\]
+Thus
+\[
+\boxed{
+\sum_\xi
+\left|
+\sum_{h\ne0}a_h e_p(s\tau_h(\xi))
+\right|^2
+\le
+2p\sum_h|a_h|^2.
+}
+\]
+
+This is an orthogonality-scale complete-field large sieve for the **full
+cubic endpoint transition**.
+
+Over the integers, fixed nonzero
+\[
+\xi=\phi(u')-\phi(u)
+\]
+has only \(M^{o(1)}\) physical endpoint-pair lifts by difference-of-squares
+factorization.
+
+### Precise remaining nonseparability
+
+The actual physical transition coefficient in \((h,\xi)\) coordinates is
+\[
+u_x\overline{u_{x+h}},
+\]
+so it depends on both \(h\) and \(\xi\).  Therefore the bounded chirp frame
+cannot be applied after arbitrary absolute-value majorization.
+
+Shared-weight switching does factor a four-root collision into true outer
+and inner switching chords, but each switching chord still contains this
+rank-one endpoint autocorrelation matrix.
+
+So the current highest-value target is:
+
+> prove a bilinear version of the quadratic-chirp frame for the physical
+> rank-one coefficient matrix \(u_x\overline{u_{x+h}}\), on the tiny-row bad
+> cell / phase-aligned shared-root reservoir; or prove a sharp obstruction
+> showing that even this structured coefficient class can saturate the
+> complete chirp frame.
+
+Do not return to local fibres, pairwise row incidence, static spectral
+bounds, or positive marker refinements; those are now exhausted.
+
+### New durable files
+
+- notes/a01-global-eighth-row-self-bootstrap.md
+- checkpoints/a01-global-eighth-row-self-bootstrap.md
+- experiments/a01_row_self_bootstrap_exponents.py
+- notes/a01-bad-cell-tiny-mutual-sidon-rows.md
+- checkpoints/a01-bad-cell-tiny-mutual-sidon-rows.md
+- notes/a01-endpoint-transition-quadratic-chirp-frame.md
+- checkpoints/a01-endpoint-transition-quadratic-chirp-frame.md
+- experiments/a01_endpoint_transition_chirp_checks.py
