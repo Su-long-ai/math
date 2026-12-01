@@ -26,3 +26,13 @@ Use 1_E(theta)<=|F_B(theta)|^2/V^2, integrate over alpha in E, then apply Holder
        <= L^(1/4) (max_H |H|/n)^((s-4)/4).                           (3)
 
 In particular a leading hereditary level cannot have order-one average overlap with *every* copy of itself under denominator-q translations if no q-score cell has mass n^(1-o(1)). This applies also to thickened/shifted grids by the supremum in beta. If the scores are injective, there are at most M^eps n^(2sigma) exceptional q having a score cell >n^(1-sigma), by the divisor attachment to the actual score differences. Neither (2) nor (3) forces near-uniform random overlap ~mu; the polynomial saving in (3) can be far weaker. A wide family of rare, partially occupied lifts or cancellation across unrelated offsets is still untreated.
+
+## The dual level itself has high additive energy near sixth-scale saturation
+
+Write h=1_E*1_{-E}. The signed Cauchy lower (V mu)^2/n on the actual-root TT* form implies (V mu)^2/n <= integral |F_B| h. The divisor fourth-moment estimate and interpolation give
+
+    integral |F_B| h <= M^eps n^(1/2) ||h||_{4/3}
+                       <= M^eps n^(1/2) mu ||h||_2^(1/2).
+    ||h||_2^2 / mu^3 >= M^(-eps) mu V^8/n^6.
+
+Thus for a leading near-sixth-scale level the actual frequency set has near-maximal additive energy. This statement does not require a prior small-doubling set of chord values. On a finite torus it gives a corresponding small-doubling subset by Balog–Szemerédi–Gowers; on the real torus an explicit discretization or a measurable-group version is needed before invoking that combinatorial theorem. At fifth-scale excess the ratio may still be only n^(-1+delta), so the near-maximal conclusion has narrower scope.

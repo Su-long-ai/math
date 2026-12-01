@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+**Latest proof update:** [Explicit nonic degree 16 and signed-frequency return profiles](checkpoints/cm-degree-sixteen-and-frequency-returns.md). The CM example is paid at sixth scale down to n≥M^(25/144); a flat true signed dual can still fail minor absorption on a selected slice, and entropy-only locking loses the full prime-label price. **Main scalar eighth and generic fixed defect: OPEN.**
+
 **Latest proof update:** [Shifted-chord pruning, a genuine high-level obstruction, and four nonic smoothings](checkpoints/shifted-chords-and-four-smoothings.md). The unrestricted scalar eighth and generic fixed defects remain open. This checkpoint distinguishes proven original-eighth cuts and nonic existence from still-missing native gluing.
 
 **Latest proof update:** [Effective denominator heights, hereditary matching and triple-boundary nonics](checkpoints/effective-heights-and-triple-boundary.md). Genuinely sheared nonic branches do not reach a pure triple boundary; a counterexample can keep its disjoint shared divisors only in very large actual cells after hereditary selection. Neither controls the generic unmarked energy. Main proof is still open.

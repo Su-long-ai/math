@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: S16 on the explicit CM physical pencil and true return profiles
+
+**Main scalar eighth and generic fixed defects: OPEN.** [Proofs, reproducible certificates and next discriminating steps](checkpoints/cm-degree-sixteen-and-frequency-returns.md). The explicit CM family has geometric slice group S₁₆, lowering its unmarked sixth-scale density threshold to M^(25/144). Aggregate return bounds, a genuine irrational flat-dual obstruction on selected slices, a fixed-input moving-prime filter, and an abstract flat posterior distinguish what still requires actual arithmetic gluing.
+
 ## Latest checkpoint: shifted-chord pruning and four nonic smoothings
 
 **Unrestricted scalar eighth and generic fixed defects remain OPEN.** [Proofs, exact tests and next steps](checkpoints/shifted-chords-and-four-smoothings.md): two transverse score constraints at a moving prime, a genuine mixed two-book area bound, the limitation of even signed arbitrary-level TT*, hereditary delocalization at excess-carrying levels, and all four triple-boundary isogenies smooth to actual even nonics. None alone supplies the missing unrestricted inequality.
