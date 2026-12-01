@@ -305,6 +305,71 @@ pr,\ (p+q)(q+r)>mM^{-\varepsilon}.
 \tag{13g}
 \]
 
+
+
+## 5.2. The ordinary and square defects also escape zero
+
+Two existing pointwise row bounds can be used at the same excess scale.
+
+First, the repeated-weight fixed-linear-label theorem gives
+\[
+\boxed{
+m_{\tau,h}\ll_{P,\eta}M^\eta n
+}
+\tag{13h}
+\]
+for every prescribed ordinary defect \(h\) on a nonzero scalar level.
+
+Second, the fixed-level bounded-degree defect-curve theorem applied to the
+horizontal line \(q=q_0\) gives
+\[
+\boxed{
+m_{\tau,q_0}\ll_{P,\eta}M^\eta n
+}
+\tag{13i}
+\]
+for every prescribed ordinary square defect \(q_0\).
+
+Therefore
+\[
+\#\{r:|h(r)|\le K\}
++
+\#\{r:|q(r)|\le K\}
+\ll
+M^\eta K n.
+\tag{13j}
+\]
+
+With
+\[
+K=H=\frac{m}{M^\varepsilon n},
+\]
+another \(o(m)\) deletion leaves
+\[
+\boxed{
+|h|>H,\qquad |q|>H.
+}
+\tag{13k}
+\]
+
+This is independent of the all-six physical separation: large individual
+root gaps could still have cancelled in \(h\), but the fixed-row theorem
+rules out a bad level being carried by those cancellations.
+
+At the unit levels, where
+\[
+h=r-p<0,
+\]
+(13k) sharpens the gap orientation to
+\[
+\boxed{
+p-r=|h|>H.
+}
+\tag{13l}
+\]
+Thus the two exterior gaps are not merely large and coprime; their
+difference is itself at the excess scale.
+
 ## 6. Balanced bad-level normal form
 
 After deleting \(o(m)\) records, a bad level may therefore be assumed to
