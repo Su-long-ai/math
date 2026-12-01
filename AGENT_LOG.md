@@ -663,3 +663,106 @@ Highest-value successors:
 3. if the projection still costs a full n, use the superlinear number of tiny active rows plus A09's colored defect dispersion to force a contradiction at that exact projected fibre.
 
 Do not return to generic resultant multiplicative/quotient energy, bountiful/gallant sheaf search, or local bounded-cycle identities.
+
+
+## CHECKPOINT 31 — final n-loss = one physical zero-mode projection
+
+Files:
+- notes/a03-final-zero-mode-projection.md
+- checkpoints/a03-final-zero-mode-projection.md
+
+For a same-row chord pair re-paired as U=(x,w), V=(y,z), define
+[
+T=P(x)+P(w),quad
+A=phi(x)+phi(w),quad
+B=phi(y)+phi(z).
+]
+
+At fixed exact carry t:
+
+- fixed (t,T,A,B) has at most 36 physical lifts;
+- projecting away T gives the exact O(n) bucket from checkpoint 30;
+- equivalently, retaining ordinary defect h=(x+w)-(y+z) gives the earlier
+  exact (t,A,B,h) fibre <=8.
+
+Thus checkpoint 30's factor n is exactly one genuine zero-frequency
+projection, matching A02's beta=0 endpoint. A09's colored Lai--Wu saving
+shows the surviving heavy cells are broad in h, but positive broadness alone
+does not cancel the zero mode.
+
+## CHECKPOINT 32 — long-gap local resultant cuts are linearly sharp
+
+Files:
+- notes/a03-long-gap-affine-resultant-obstruction.md
+- experiments/a03_long_gap_affine_resultant_obstruction.py
+- checkpoints/a03-long-gap-affine-resultant-obstruction.md
+
+A08's critical affine taxicab family lies entirely in A07's long-cross-gap
+branch. Its four cross gaps are
+[
+L_i(r)=pD_i+r d_i,qquad 1le rlesqrt p,
+]
+with fixed nonzero D_i, so every gap is asymptotic to p and
+[
+R(r)=prod_iL_i(r)asymp p^4.
+]
+
+The p^3 r coefficient of R(r) is the nonzero integer
+11868957186478563225600, hence distinct parameters have resultant
+difference >>p^3|r-s|.
+
+After stripping high powers of finitely many fixed bad primes, pairwise
+linear-factor determinants force every good prime power of a resultant to
+belong to one unique linear factor. Consequently each parameter has only
+p^o(1) partners failing a prescribed large reduced-resultant ratio or a
+cross-gap nondivisibility condition. A conflict-graph thinning retains
+p^(1/2-o(1))=n^(1-o(1)) records satisfying all current A03 local resultant
+cleanups.
+
+Finite regression at p=1000003 retained all 1000 tested parameters under a
+representative reduced-ratio threshold and both cross-gap nondivisibility
+checks.
+
+Therefore A07's long-gap branch cannot be closed below linear scale by any
+further local strengthening of current A03 gcd/quotient/resultant cuts.
+
+## LIVE FRONTIER AFTER CHECKPOINT 32
+
+Latest A01/A02 reduce a maximal-excess counterexample to one exact
+(p,t=pK) cell with
+
+[
+N_gle n^{delta/4+o(1)}
+]
+
+for every live row but
+
+[
+R_p(t)ge n^{1+delta/2-o(1)}
+]
+
+distinct active row colors.
+
+With least residues
+[
+P(x)=ho_x+pL_x,
+]
+the exact carry is
+[
+(ho_x,L_x)+(ho_w,L_w)-(ho_y,L_y)-(ho_z,L_z)
+=
+(peta,K-eta),
+qquad etain{-1,0,1}.
+]
+
+A08 proves the linear scale R_p(t)~n is attainable even at critical height,
+with broad ordinary defect, long gaps and all local generic/resultant cuts.
+So the only meaningful contradiction target is the sharp superlinear bound
+
+[
+R_p(t)ll n^{1+o(1)}.
+]
+
+The next A03 work should attack this lifted-root / row-normalized zero-mode
+problem directly. No local resultant, generic sheaf, bounded-cycle or
+support-only refinement can be decisive.
