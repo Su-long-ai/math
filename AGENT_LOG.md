@@ -389,3 +389,71 @@ Repeated exact labels are now eliminated in three different pair coordinate
 systems.  The next useful gain must exploit compatibility, or the
 multi-star/root-provenance structure of a superlinear level; another
 single-code energy theorem is unlikely to move the exponent.
+
+
+## UPDATE — rooted-colored cycle amplification and A02 exact-frequency absorption
+
+The single-star obstruction has now been converted into a genuine cycle
+obligation.
+
+Using the existing endpoint-disjoint cycle transfer plus A07's rooted
+(h,A,B) fibre bounds, a bad fixed level of size (m) yields, for every
+fixed (k) above the density threshold,
+[
+Z^{hAB}_{k,	au}
+gg
+left(rac{M^{-o(1)}m}{n}ight)^{2k}
+]
+true (2k)-cycles with all (6k) roots distinct and with the (2k)
+edge-values of each of (h,A,B) pairwise distinct.  At
+(Masymp n^2, mge n^{1+delta}), choose (1/k<delta) to get
+[
+Z^{hAB}_{k,	au}ge n^{2kdelta-o(1)}.
+]
+
+Durable:
+- notes/a07-fixed-level-colored-cycle-amplification.md
+- checkpoints/a07-fixed-level-colored-cycle-amplification.md
+
+This is the correct replacement for trying to prove a sublinear maximum
+root degree: A05's one-star family is real, but fixed-power excess forces
+many bounded-length cycles outside that model.
+
+A02 has simultaneously proved a stronger cross-workstream interface that
+A07 should use:
+for two records on one exact scalar level, with exact common outer/inner
+score shift (delta) and centered label (W_square),
+[
+N_t(delta,W_square)ll M^eta n
+qquad(delta W_square
+e0).
+]
+Thus the A07 fixed-level pair reservoir has exact
+[
+(delta,W_square)
+]
+support at least
+[
+M^{-eta}m^2/n,
+]
+and (delta) is the genuine real Fourier frequency before any modular
+folding.  This supersedes the weaker use of the one-coordinate (W)
+energy whenever (mgg n).
+
+Cross-workstream source:
+- A02 notes/a02-fixed-exact-shift-centered-linear-fibre.md
+- A02 checkpoint a02-fixed-exact-shift-centered-linear-fibre.md
+
+### Current NEXT
+
+There are now two live, genuinely different routes:
+
+1. **fixed-level cycle route:** upper-bound the rooted-colored cycles using
+   their exact parity-string transitions; arbitrary ternary equalities are
+   too weak because the signed trace has no forced sign correlation;
+2. **exact-frequency route:** retain exact (delta)-orthogonality first,
+   then use (W_square) / A03 pair-code arithmetic.  Do not fold
+   (delta) modulo a prime prematurely.
+
+The second route is currently higher-value because A01/A02 have just
+removed the fixed-(delta) character-operator obstruction.
