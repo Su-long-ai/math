@@ -4,127 +4,163 @@ Issue: https://github.com/Su-long-ai/math/issues/4
 
 Branch: research/a03-resultant-energy
 
-Workstream: Additive/multiplicative/gcd/quotient energy of resultants
+Workstream: Additive / multiplicative / gcd / quotient energy of resultants
 
 ## CLAIM
 
-PROVED — two substantive reductions; Issue remains OPEN.
+PROVED — four substantive reductions; Issue remains OPEN only at the colored
+additive-incidence interface.
 
-### Checkpoint 1: multiplicative / quotient rigidity
+### Checkpoint 1 — multiplicative / quotient rigidity and square normal form
 
-For every scalar level t in the marked four-distinct family:
-
-- weighted multiplicative energy of nonzero resultants is O(M^eta m_t^2);
-- weighted quotient energy is identical and has the same bound;
-- distinct resultant supports have essentially maximal product and quotient sets;
-- the absolute common-gcd tail satisfies
-  C_t(G) << M^eta m_t min(m_t,M^4/G), globally
-  sum_t C_t(G) << M^eta M^4 n^4/G;
+For each scalar level t:
+- E_x(t)=E_div(t)<<M^eta m_t^2;
+- distinct resultant supports have essentially maximal product/quotient sets;
+- the elementary absolute-gcd tail is
+  C_t(G)<<M^eta m_t min(m_t,M^4/G);
 - with X=3aq+2bh and
   C_t(h)=3a^2h^4+(12ac-4b^2)h^2-12ath,
-  the exact identity 36a^2R=X^2+C_t(h) holds;
-- outside X'=+/-X, every fixed (t,h,h',R-R') fibre is divisor-sized;
-- the entire X'=+/-X resonance is O(M^eta n^5).
+  36a^2R=X^2+C_t(h);
+- outside X'=+/-X, fixed (t,h,h',R-R') fibres are divisor-sized;
+- the X'=+/-X resonance is fifth scale.
 
-### Checkpoint 2: nondegenerate pair code
+### Checkpoint 2 — divisor-injective additive pair code
 
-For a same-scalar record pair define
+For a same-scalar record pair set
+u=C_t(h)-C_t(h'), v=X^2-X'^2. Then
 
-u=C_t(h)-C_t(h'),
-v=X^2-X'^2.
+36a^2(R-R')=u+v.
 
-Then 36a^2(R-R')=u+v.
+The u=0 and v=0 branches are each O(M^eta n^5), while every fixed
+(t,u,v) with uv!=0 has O(M^eta) actual lifts.
 
-- the entire u=0 branch is O(M^eta n^5);
-- the entire v=0 branch is O(M^eta n^5);
-- for uv != 0, every fixed (t,u,v) has O(M^eta) actual record-pair lifts.
+### Checkpoint 3 — fixed-power resultant gcd is negligible
 
-Thus, after a fifth-scale deletion, (r,r')->(t,u,v) is
-divisor-injective with both coordinates nonzero.
+If R=product_i a_i and R'=product_j b_j are the four true cross-gap
+factorizations, then
+
+gcd(|R|,|R'|) <= product_{i,j}gcd(|a_i|,|b_j|).
+
+Thus gcd(R,R')>=M^gamma forces one of sixteen genuine disjoint cross-gap
+pairs to have gcd >=M^(gamma/16).  The existing actual mixed-gcd transfer
+then makes this power-small for every fixed gamma>0.  The surviving gcd is
+only M^o(1) at exponent scale.
+
+### Checkpoint 4 — centered mixed-resultant rectangle energy
+
+On a true root-pair rectangle define base/increments
+rho,kappa for h, tau,sigma for t, and xi,zeta for X.  With
+B=12ac-4b^2 and
+
+K=6h^2+6h(rho+kappa)+2rho^2+3rho*kappa+2kappa^2,
+
+define
+
+W_square
+=
+18a^2 Delta_square R
+-3a^2 rho*kappa*K
+-B rho*kappa
++6a(kappa*tau+rho*sigma).
+
+Then exactly
+
+W_square=xi*zeta.
+
+The quadratic root potential phi(z)=3az^2+2bz is divisor-Sidon, which gives
+uniform pair-increment fibres O(M^eta n^2). Therefore:
+- fixed W!=0 rectangle fibre: O(M^eta n^4);
+- arbitrary-rectangle W=0 fibre: O(M^eta n^6);
+- full centered weighted energy: sum_W N(W)^2<<M^eta n^12;
+- A04's n^(8-o(1)) genuine rectangle reservoir attains
+  n^(4-o(1)) distinct nonzero centered values.
+
+On A02's same-level diagonal cross-switch family the zero branch is also
+fourth scale, so every exact W has O(M^eta n^4) lifts. Hence for scalar
+eighth mass T,
+
+sum_W N_same(W)^2 << M^eta n^4 T,
+#supp(W) >> M^(-eta) T/n^4.
+
+At T>=n^(5+delta), at least n^(1+delta-o(1)) distinct exact centered values
+occur already on the same-level collision family.
+
+For the pure cube, W_square=9cd, exactly the product of A02's row/column
+square-defect increments.
 
 ## IMPACT
 
-Large multiplicative energy, repeated quotient concentration and
-low-dimensional multiplicative carriers are ruled out as residual mechanisms.
+A03 has eliminated as possible positive-power inverse mechanisms:
+- large multiplicative energy;
+- repeated quotient concentration;
+- small multiplicative carriers;
+- fixed-power common resultant gcd;
+- local repeated additive labels and both pair-code coordinate degeneracies.
 
-The additive problem is now exact and global: a genuine high resultant-
-difference fibre must contain many distinct nonzero lattice code points
-(u,v) on one diagonal u+v=constant.  Repeated local labels and both obvious
-coordinate degeneracies cannot carry it.
+The new centered rectangle label supplies the weighted energy upper requested
+by A09, at the near-minimal n^12 scale, and plugs directly into A02's
+first-prime switching identity.
 
-This matches A08's pointwise obstruction and interfaces naturally with A02's
-quartic threshold and A04's rank-four rectangle kernel.
-
-## PROOF / MECHANISM
-
-1. Fixed (t,R) fibres are divisor-sized.
-2. Integer products RR' at polynomial height have divisor-many factorizations,
-   giving near-minimal multiplicative and quotient energies.
-3. Gcd tails follow from divisor incidence A_t(g)=sum_{g|R}mu_t(R).
-4. Eliminate the cubic defect:
-   36a^2R=(3aq+2bh)^2+C_t(h).
-5. For u=0, C_t(H)=C_t(h) is quartic in H, so the equality graph has
-   degree at most four. Weighted mass is controlled by sum m_{t,h}^2.
-6. For v=0, X'=+/-X; the (P,Q) two-phase moment with
-   Q(z)=3az^2+2bz gives fifth scale.
-7. For u != 0, h-h' divides u and fixing it leaves a cubic in h.
-   For v != 0, (X-X')(X+X')=v. Both give divisor-many choices.
-   Fixed h,X determines q; fixed (t,h,q) is divisor-sized.
+The live bottleneck is now not raw resultant energy. It is whether enough
+same-level / first-prime colored cross-switch mass survives across the prime
+band to exploit the centered exact-energy and modular-dispersion bounds.
 
 ## EXPONENT LEDGER
 
-- |R| <= M^4, |RR'| <= M^8.
-- all divisor/fixed-cell losses are M^eta after epsilon reassignment.
-- multiplicative / quotient energy: M^eta m_t^2.
-- global absolute-gcd tail: M^eta M^4 n^4/G.
-- u=0 and v=0 each: O(M^eta n^5).
-- nonzero (t,u,v) code fibre: O(M^eta).
-
-## OBSTRUCTIONS / FAILED CANDIDATES
-
-REFUTED as high-branch mechanisms:
-
-- large multiplicative energy;
-- repeated quotient concentration;
-- small product/quotient-set multiplicative carriers;
-- local repeated resultant differences inside a fixed row pair;
-- concentration on either pair-code coordinate u=0 or v=0.
-
-A08 independently refutes pointwise closure from separated resultants,
-large reduced ratio and nondividing cross-gaps.
-
-STILL OPEN:
-
-- high occupancy of nonzero diagonals u+v=d;
-- the middle absolute-gcd range.
+- fixed (t,R), fixed cell, divisor losses: M^eta;
+- E_x,E_div: M^eta m_t^2;
+- u=0, v=0: M^eta n^5;
+- nonzero (t,u,v) fibre: M^eta;
+- gcd(R,R')>=M^gamma: power-small for every fixed gamma>0;
+- arbitrary fixed nonzero centered W rectangle fibre: M^eta n^4;
+- arbitrary centered W energy: M^eta n^12;
+- same-level fixed centered W fibre: M^eta n^4;
+- same-level centered W energy: M^eta n^4 T;
+- same-level centered support at T>=n^(5+delta):
+  n^(1+delta-o(1)).
 
 ## DURABLE FILES
 
+Checkpoint 1:
 - notes/a03-resultant-energy-dispersion.md
 - experiments/a03_resultant_energy_checks.py
 - checkpoints/a03-resultant-energy-dispersion.md
+
+Checkpoint 2:
 - notes/a03-nondegenerate-pair-code.md
 - experiments/a03_pair_code_checks.py
 - checkpoints/a03-nondegenerate-pair-code.md
 
-Both exact finite regressions passed for coefficient triples
-(1,0,0), (2,-3,5), and (-1,4,2) on A={1,...,6}.
+Checkpoint 3:
+- notes/a03-resultant-gcd-transfer.md
+- experiments/a03_resultant_gcd_transfer_checks.py
+- checkpoints/a03-resultant-gcd-transfer.md
+
+Checkpoint 4:
+- notes/a03-centered-mixed-resultant-energy.md
+- experiments/a03_centered_mixed_resultant_checks.py
+- checkpoints/a03-centered-mixed-resultant-energy.md
+
+All exact finite regressions passed on the three standard cubic fixtures.
+
+## OBSTRUCTIONS / PARALLEL INPUTS
+
+A08 proves pointwise separated-resultant closure false even after one generic
+first-prime mark.  A04 proves no superquadratic single-prime graph surplus is
+forced.  A09 closes the raw mixed-resultant zero branch and forces
+n^(8/5-o(1)) nonzero raw mixed-resultant support.
+
+These results agree with the A03 conclusion: the next gain must be
+cross-prime / colored and global, not another local resultant cut.
 
 ## NEXT
 
-Attack a fixed nonzero diagonal u+v=d.
+Audit the first-prime marking exponent ledger on same-level cross-switches.
 
-Along one diagonal, uv=u(d-u) is two-to-one in u. Therefore L distinct code
-points force at least L/2 distinct products uv, where
+Use the exact fourth-scale W fibre and the prime-band residue-energy estimate
+from checkpoint 4. Determine whether the existing colored mass lower beats
+the modular Cauchy barrier. If yes, derive the signed/incidence gain. If no,
+record the exact exponent deficit and hand that single missing factor to
+A01/A02/A04/A09.
 
-uv=(h-h')D_t(h,h')(X-X')(X+X').
-
-Try to attach this product diversity to existing divisor/resultant cuts or
-A04's rank-four bilinear rectangle kernel. If this fails, construct an exact
-many-code-point same-level diagonal obstruction and formulate the strongest
-surviving incidence statement.
-
-## Integration rule
-
-Do not edit global STATUS.md or HANDOFF.md from this branch. The integrator
-owns global merge/audit decisions.
+Do not return to generic BSG, generic sum-product, or positive-power gcd.
