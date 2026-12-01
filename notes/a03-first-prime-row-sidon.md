@@ -320,3 +320,201 @@ This is a useful sharpening of the live blocker:
 The residual is therefore equivalent to controlling how the exact
 translation t distributes across first-prime score rows, or exploiting
 signed cancellation between those rows before Cauchy.
+
+
+## 9. No central symmetry and a constant (g,A,B) record fibre
+
+The previous energy argument did not need pointwise bounded representation,
+but the explicit degree-six equation gives it.
+
+Suppose for some c=(c_1,c_2) one had
+
+D_G = c-D_G.                                                  (23)
+
+Then H_G is invariant under the central reflection about m=c/2.
+
+A central symmetry centre of a degree-six polynomial is forced by the
+degree-five homogeneous terms.  Write
+
+m=(m_1,m_2)
+
+and expand H_G(U+m_1,V+m_2).  The degree-five coefficients are
+
+U^5:       4 kappa+6m_1,
+U^3 V^2: -4 kappa-6m_2,
+U^2 V^3: -4 kappa-6m_1,
+V^5:       4 kappa+6m_2.
+
+Hence the only possible centre is
+
+m_1=m_2=-2 kappa/3.                                          (24)
+
+Translate to this centre.  The cubic
+
+H_0(U)=U(U+kappa)^2
+
+becomes
+
+H_0(U-2kappa/3)
+=
+U^3+alpha U+beta
+
+for constants alpha,beta.  In these centred coordinates the first square
+term in (7) is even under (U,V)->(-U,-V), but the G-dependent term contributes
+the odd part
+
+-2 G^2(U^3+V^3)
++
+(2/3)G^2 kappa^2(U+V).                                      (25)
+
+Because G!=0 and p>3, this odd polynomial is nonzero.  Therefore (23) is
+impossible.
+
+Since D_G is also invariant under coordinate swap, for every c the curves
+
+D_G
+and
+c-swap(D_G)=c-D_G
+
+have no common component.  Bezout gives at most 36 image intersections.
+Allowing the bounded coordinate-square preimages, there is an absolute
+constant C'_P such that
+
+boxed:
+# {conditional row records (i,k):
+   z_i+swap(z_k)=c}
+<= C'_P                                                       (26)
+
+for every nonzero first-prime score row g and every residue code
+c=(A,B).
+
+Thus the fixed (g,A,B) record-residue fibre is absolutely bounded.
+
+## 10. Translation-restricted row L2 improves linearly with C_g(t)
+
+Let C_g(t) be the number of conditional row records having one fixed exact
+nonzero scalar translation t.
+
+Group only those records by their A03 residue code c=(A,B), and let
+
+m_{g,t}(c)
+
+be the corresponding unweighted multiplicity.  From (26),
+
+max_c m_{g,t}(c) <= C'_P,
+
+while
+
+sum_c m_{g,t}(c)=C_g(t).
+
+Therefore
+
+boxed:
+sum_c m_{g,t}(c)^2
+<<_P C_g(t).                                                  (27)
+
+After inserting the true row-normalized positive atom weight
+1/(n^2N_g), the translation-restricted measure mu_{g,t} satisfies
+
+boxed:
+||mu_{g,t}||_2^2
+<<_P
+C_g(t)/(n^4 N_g^2).                                         (28)
+
+This is strictly stronger than the translation-blind n^(-4) row bound when
+C_g(t)<<N_g^2.
+
+Combining with the standard pointwise row translation bound
+
+C_g(t)<=D N_g,
+
+one also has
+
+||mu_{g,t}||_2^2
+<<
+D/(n^4 N_g).                                                 (29)
+
+## 11. Refined row-pair hyperbola error at one exact translation
+
+For two active rows g,h at the same exact t, restrict the positive measures
+in (19) to mu_{g,t}, mu_{h,t}.  Kloosterman spectral expansion gives
+
+Q_{g,h,t}(w)
+=
+(p-1)/p^2 M_{g,t}M_{h,t}
++
+O(
+ sqrt(p)
+ sqrt(C_g(t)C_h(t))
+ /(n^4 N_gN_h)
+),                                                            (30)
+
+where
+
+M_{g,t}=C_g(t)/(n^2N_g).
+
+Thus the nontrivial error is sensitive to the actual row translation
+populations, not merely to the number of occupied rows.
+
+Summing over g,h yields the exact positive-error quantity
+
+boxed:
+sqrt(p)/n^4
+[
+ sum_g sqrt(C_g(t))/N_g
+]^2.                                                          (31)
+
+Using Cauchy,
+
+[
+ sum_g sqrt(C_g(t))/N_g
+]^2
+<=
+[
+ sum_g C_g(t)/N_g
+]
+[
+ sum_{g:C_g(t)>0} 1/N_g
+].                                                            (32)
+
+The first factor is exactly n^2 times the row-normalized positive mass
+W_p(t).  Therefore
+
+boxed:
+total nontrivial W-residue error at (p,t)
+<<
+sqrt(p)/n^2
+W_p(t)
+H_p(t),                                                       (33)
+
+where
+
+H_p(t)
+=
+sum_{g:C_g(t)>0}1/N_g.                                      (34)
+
+At p=n^(2-o(1)),
+
+error
+<<
+n^(-1+o(1)) W_p(t) H_p(t).                                  (35)
+
+This replaces A01's raw active-row count R_p(t) by the strictly smaller
+harmonic row count H_p(t).
+
+It does not yet close the band: rows with small N_g can still make
+H_p(t) large.  But the exact remaining positive obstruction is now sharper
+than (RC).
+
+A sufficient weighted successor is
+
+H_p(t) << M^eta                                               (36)
+
+on the high branch, or more generally an averaged bound strong enough that
+
+sum_{p,t} W_p(t)H_p(t)
+
+wins one further power of n after prime averaging.
+
+Thus A03 has reduced the unsigned assigned-prime centered-residue error to a
+harmonic row-population statistic.
