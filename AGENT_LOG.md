@@ -206,3 +206,69 @@ Highest-yield interfaces:
 3. use the pairwise low-codegree \((A,B,C)\) projections to force a root-provenance configuration that A02/A03 can bound.
 
 Do not search for another universal algebraic relation among \(A,B,C\): the finite-fibre theorem proves their fixed-level image is full-dimensional.
+
+
+## UPDATE — fixed-level side potentials and large centered label
+
+A further pointwise theorem is proved in
+`notes/a07-fixed-level-side-potential-fibres.md`.
+
+On every prescribed nonzero level, the three coordinates
+[
+S_+=f(u_1)+f(u_4),qquad
+Q_+=u_1^2+u_4^2,qquad
+Q_-=u_2^2+u_3^2
+]
+have fixed-value fibres (O(M^eta)).  The proof is elementary and
+integer-valued: binary same-sign cubic sums factor as
+[
+f(u)+f(v)=(u+v)(u^2-uv+v^2+kappa),
+]
+while fixed square sum uses the two-squares divisor bound.
+
+Hence if a bad level has (mge n^{1+delta}), then after deleting
+(o(m^2)) pairs one may simultaneously require
+[
+|Delta S_+|, |Delta Q_+|, |Delta Q_-|>m^{1-ho}.
+]
+In the depressed normalization A03's centered label is
+[
+W_square=-9,Delta Q_+,Delta Q_-,
+]
+so almost every remaining pair has
+[
+|W_square|>9m^{2-2ho}.
+]
+
+Moreover every exact centered value has only
+[
+N_{	au,W}(W)ll M^eta m
+]
+ordered pairs on this one level, including (W=0).  Thus
+[
+sum_WN_{	au,W}(W)^2ll M^eta m^3,
+qquad
+|operatorname{supp}W_square|gg M^{-eta}m.
+]
+
+This is stronger than merely deleting the global zero-shift sector and,
+crucially, works for (	au=pm1) and other levels with no useful large
+prime divisor.
+
+### Durable additions
+
+- notes/a07-fixed-level-side-potential-fibres.md
+- experiments/a07_fixed_level_side_potential_checks.py
+- checkpoints/a07-fixed-level-side-potential-fibres.md
+
+### Current NEXT
+
+Use the enlarged bad-level reservoir in which
+[
+A,B,C,R,U,V,Delta S_+,Delta Q_+,Delta Q_-,W_square
+]
+are all simultaneously nondegenerate / separated.  The highest-value
+remaining interface is assigned-prime modular correlation: determine
+whether these polynomially large exact centered products can collapse
+modulo their own first-prime colors without violating the nearly simple A03
+pair code.  Keep an integer fallback for fixed levels with no useful prime.
