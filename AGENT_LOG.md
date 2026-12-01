@@ -1403,3 +1403,38 @@ Thus defect \(\pm1\) is impossible.
 Together with the adjacent-gap norm resonance equation and the unit
 coprimalities, the only possible nonzero homogeneous resonance has
 \(h=-1\), with \(p\) fixed by one coefficient-dependent square equation.
+
+
+### Absolute escape of A/B/C and the resultant
+
+The reciprocal annulus now also uses the previously proved single-coordinate
+near-injectivity quantitatively, not only as support information.
+
+After the target-sized \(A/B/C\) resonant deletion, every exact value has
+subpower fibre.  Hence at a bad level of mass \(m\), deleting all records
+with
+\[
+0<|A|,\ |B|,\text{ or }|C|\le mM^{-\varepsilon}
+\]
+costs only \(o(m)\).
+
+The survivor satisfies
+\[
+|A|,|B|,|C|>mM^{-\varepsilon}
+\]
+and therefore
+\[
+|R|=|AB|>m^2M^{-2\varepsilon}.
+\]
+
+At \(M\asymp n^2,\ m\ge n^{1+\delta}\),
+\[
+|A|,|B|,|C|>n^{1+\delta-o(1)},
+\qquad
+|R|>n^{2+2\delta-o(1)}.
+\]
+
+In the outer-inner unit sector this says directly
+\[
+pr,\ (p+q)(q+r)>n^{1+\delta-o(1)}.
+\]
