@@ -297,6 +297,133 @@ No cancellation theorem for these varying square moduli is claimed here.
 The point is to expose the exact arithmetic left in the no-prime unit
 sector.
 
+
+
+## 5.1. The unit level is primitive in the \((h,q,R)\) coordinates
+
+Let
+\[
+\mathfrak q=a^2-b^2-c^2+d^2
+\]
+be the ordinary square defect, and let
+\[
+\mathcal R=(a-b)(a-c)(d-b)(d-c)
+\]
+be the four-point resultant.
+
+In the adjacent-gap coordinates,
+\[
+\mathcal R
+=
+p\,r\,(p+q)(q+r).
+\tag{19}
+\]
+Recall
+\[
+h=r-p.
+\]
+
+We already know
+\[
+(h,p)=(h,r)=1.
+\]
+Also
+\[
+\boxed{(h,p+q)=1.}
+\tag{20}
+\]
+Indeed if a prime \(\ell\mid h\) and \(\ell\mid p+q\), then modulo \(\ell\)
+we have
+\[
+r\equiv p,\qquad q\equiv-p,
+\]
+so
+\[
+c\equiv a,\qquad d\equiv b.
+\]
+The unit scalar defect then vanishes modulo \(\ell\), contradicting
+\(\epsilon=\pm1\).  Since
+\[
+q+r=(p+q)+h,
+\]
+the same holds for \(q+r\).
+
+Therefore
+\[
+\boxed{
+(h,\mathcal R)=1.
+}
+\tag{21}
+\]
+
+There is also an exact square-defect congruence.  Since
+\[
+\mathfrak q
+=
+r(c+d)-p(a+b),
+\]
+reducing modulo \(h=r-p\) gives
+\[
+\boxed{
+\mathfrak q
+\equiv
+2p(p+q)
+\pmod h.
+}
+\tag{22}
+\]
+Likewise
+\[
+\boxed{
+\mathcal R
+\equiv
+p^2(p+q)^2
+\pmod h.
+}
+\tag{23}
+\]
+
+The unit level forces
+\[
+(h,6)=1.
+\tag{24}
+\]
+For \(\ell=2,3\), the congruence \(u^3\equiv u\pmod\ell\) gives
+\[
+\epsilon
+\equiv
+(1+\kappa)h
+\pmod\ell,
+\]
+so \(\ell\mid h\) would contradict \(\epsilon=\pm1\).
+
+Combining (20), (22), and (24),
+\[
+\boxed{
+(h,\mathfrak q)=1.
+}
+\tag{25}
+\]
+
+Thus the unit-level residual lies in the completely primitive sector of the
+fixed-level resultant surface:
+\[
+(h,\mathfrak q)=
+(h,\mathcal R)=1.
+\]
+
+As a check, (22)--(23) give
+\[
+\mathfrak q^2\equiv4\mathcal R\pmod h,
+\]
+which is exactly the reduction modulo \(h\) of the four-point resultant
+identity
+\[
+12\mathcal R
+=
+h^4+4\kappa h^2+3\mathfrak q^2-4\epsilon h.
+\]
+
 ## 6. Interface with the excess-scale annulus
 
 On a hypothetical bad unit level
