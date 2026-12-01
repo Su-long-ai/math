@@ -33,3 +33,5 @@ This gives a clean interface between the first-prime signed-dispersion route and
 Main scalar eighth and generic fixed levels remain OPEN.
 
 See `notes/generic-first-prime-smooth-secants.md` and `experiments/generic_first_prime_secant_checks.py`.
+
+A further free cleanup is available: any bounded menu of secant slopes may be deleted at conditioned cost (O(Jp/n^2)), since a line of fixed slope meets a smooth score cubic in at most three points. Hence finite exceptional direction sets (for example (1+3m^2=0)) need not be carried by the residual.
