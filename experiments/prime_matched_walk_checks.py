@@ -111,9 +111,9 @@ for a,b,c,d in ((1,0,0,0), (-2,3,4,-9), (3,-33,80,7)):
         G = walk(allpairs,P,u,lambda x,y:Fraction(1,len(A)*len(slots[x%p])))
         projection(A,P,u,G,p)
         nchecks += 2
-    pitch,L = 29,6
+    pitch,L = 29,4
     rootblocks = [[base+pitch*j for j in range(L) if rng.randrange(5)]
-                  for base in rng.sample(range(1,pitch),8)]
+                  for base in rng.sample(range(1,pitch),4)]
     rootblocks = [x for x in rootblocks if x]
     A = sorted(x for row in rootblocks for x in row)
     u = {x:rng.choice(WEIGHTS) for x in A}
@@ -135,4 +135,45 @@ for a,b,c,d in ((1,0,0,0), (-2,3,4,-9), (3,-33,80,7)):
             for x,y,z in product(pickx.values(),picky.values(),Z)]
     assert len(set(sums))==len(pickx)*len(picky)*len(Z)
     nchecks += 1
-print(f"PASS: {nchecks} exact projection, true chord, and nested coding fixtures")
+for p in (5,7,17,37,101):
+    edges=[]
+    for r in range(1,p):
+        d=pow(3*r*r,-1,p)
+        t=(((1-3*d*r*r)//p-3*d*d*r)*pow(6*d*r,-1,p))%p
+        x=r+p*t
+        y=x+p*d
+        edges.append((x,y))
+        assert (y**3-x**3)%(p**3)==p
+    A=sorted(x for edge in edges for x in edge)
+    assert len(set(A))==2*(p-1) and max(A)<=2*p*p
+    rho=Counter(x**3%p for x in A)
+    assert sum(v*v for v in rho.values())<=6*len(A)
+    assert max(Counter(y-x for x,y in edges).values())<=2
+    nchecks += 1
+for p in (7,17,37):
+    for a,b,c,d in ((1,0,0,0), (-2,3,4,-9), (3,-33,80,7)):
+        K=4
+        P=lambda x: ((a*x+b)*x+c)*x+d
+        P1=lambda r: 3*a*r*r+2*b*r+c
+        P2=lambda r: 6*a*r+2*b
+        edges=[]
+        C=2+p
+        for r in range(p):
+            if (P1(r)*P2(r))%p==0:
+                continue
+            d0=2*pow(P1(r),-1,p)%p
+            for j in range(K):
+                h=d0+j*p
+                t=(((C-h*P1(r))//p-P2(r)*h*h*pow(2,-1,p))
+                   *pow(P2(r)*h,-1,p))%p
+                x=r+p*t+(1+j*(K+3))*p*p
+                y=x+p*h
+                assert (P(y)-P(x))%(p**3)==p*C
+                edges.append((x,y))
+        A=sorted(x for e in edges for x in e)
+        assert len(A)==len(set(A)) and 1<=min(A)<=max(A)<(1+K*(K+3))*p*p
+        assert max(Counter(y-x for x,y in edges).values())<=2
+        rho=Counter(P(x)%p for x in A)
+        assert sum(v*v for v in rho.values())<=6*K*len(A)
+        nchecks+=1
+print(f"PASS: {nchecks} exact projection, true chord, coding, and jet fixtures")

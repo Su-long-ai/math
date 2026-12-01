@@ -41,4 +41,20 @@ theorem pinned_defect_monic {R : Type*} [CommRing R] (k a b c d y z : R) :
   dsimp [f]
   ring
 
+/-- A weighted positive norm of the three true remaining roots yields
+a cubic congruence in their alternate linear statistic m. -/
+theorem alternate_cubic_norm {R : Type*} [CommRing R] (k c y z : R) :
+    let S := y+z
+    let w := y-z
+    let m := 2*c+S
+    let N := 2*w^2+S^2-S*m+m^2+4*k
+    m^3+4*k*m+8*(f k y+f k z-f k c) = 3*S*N := by
+  dsimp [f]
+  ring
+
+/-- Positive definiteness over the reals follows after this
+denominator-free square completion. -/
+theorem alternate_norm_squares {R : Type*} [CommRing R] (S w m : R) :
+    4*(2*w^2+S^2-S*m+m^2) = 8*w^2+(2*S-m)^2+3*m^2 := by ring
+
 end GoldbachResearch.PinnedThreeRoot

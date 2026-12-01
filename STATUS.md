@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: true positive norm and mixed weight-nine exits
+
+[New norm and mixed weight-nine exits](checkpoints/critical-quartic-shapes-and-mixed-weight-nine-exits.md): an actual positive norm makes the first quartic forecast divisor-thin for every fixed nonzero depressed linear coefficient. In pure cubes large marked cells need both a large common cube divisor and high rank on an explicit smooth genus-two shape. Rational implicit cubics, smooth double contact and two genuinely mixed quadratic-in-root carrier profiles are also paid. Arbitrary-input coverage and the scalar main theorem remain open.
+
 ## Latest checkpoint: actual cross-window partners, adaptive moment selectors and polynomial root graphs
 
 [Broad true partners, five-pin selectors and polynomial root graphs](checkpoints/broad-true-partners-and-polynomial-root-graphs.md): for arbitrary A at critical height and fifth-scale energy, small menus of cell tuples based on all four opposite roots capture only a power-small proportion of true collisions. The heavy ternary translate graph must remain geometrically broad. A three-pin divisor and off-score double count pays every supplied bounded-degree polynomial forecast of the square defect by the ordinary defect, even when chosen after five actual slots; concrete Pell families prevent a generic bounded-degree forecast from being assumed. The balanced rank-three carrier now pays all native quadrics and arbitrary-height polynomial root graphs h x=C(k) under its intrinsic hypotheses. Complete scalar n⁵ and generic nonzero c_ell remain open.

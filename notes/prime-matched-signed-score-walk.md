@@ -106,3 +106,40 @@ The factorization in §2 proves the weighted fourth bound
 at each nonzero true difference apply Cauchy with the subpower lift number, then sum the square weights of all pairs; at zero apply the at-most-two lifts per single score. Fourth norm triangle and Cauchy in the at most \(2(L-1)\) gap labels give \(\int|G|^4\ll M^\epsilon(LK)^2/n^4\). Now apply true residue projection as in (1) with \(F/n\).
 
 In particular for a perfect disjoint matching with a fixed ordinary gap \(h\), the simpler direct Cauchy inequality on pair sums gives \(\operatorname{Re}(m^{-1}\sum u_y\bar u_x e(\alpha g_e))\ge2|F/n|^2-1\). Thus (2)'s same conclusion at its endpoint also holds for every \(\lambda>1/\sqrt2\) in this subclass, even with nonunit magnitudes. For partial endpoint-disjoint matching of \(m\) pairs, the analogous sufficient threshold is \(\lambda>1-(2-\sqrt2)m/n\): remove the \(n-2m\) unmatched roots by triangle and use Cauchy on the matching sum. The resulting constants may depend on the margin in these thresholds.
+
+## 5. What any bad true matching must do, and a critical-height jet obstruction
+
+Assume \(M\asymp n^2\), choose a good \(p\) from §3, and suppose the original near-one band has measure \(\ge n^{-3+\delta}\) for fixed \(\delta>0\). Put \(L=n^{\delta/2}\). Delete roots in root residue classes of size greater than \(L\). The sum of squared root-residue populations is at most \(n^2 C_p(A)\), since equal roots modulo \(p\) imply equal scores modulo \(p\). Thus at most \(O(n(\log n)^2/L)=o(n)\) roots are deleted. Discard also the \(O_P(1)\) roots on the nonmonotone initial range, and orient each edge toward the larger root (replace \(P\) by \(-P\) to make scores positive if needed). These deletions change neither the original band nor the original \(F\) in (1). There are still \(\gg n\) edges in every maximal within-residue matching of the remaining roots.
+
+In each such matching, the portion of \(T_{\mathcal E}\) with two chords in the same root residue costs \(O(M^\epsilon m^2 L)\): choose the two same-residue chords in \(O(mL)\) ways, choose one other chord in \(m\) ways, and its score determines the last chord up to the true divisor cap. These terms are negligible relative to the forced \(T_{\mathcal E}\gg n^{2+\delta}/(\log n)^2\).
+
+The portion using two equal actual ordinary lengths costs \(O(M^\epsilon m^2)\). Fix the other two chords and their target subtotal \(t\). If \(t\ne0\), the shared positive ordinary length \(h\) divides \(t\), and thus there are subpower-many choices of \(h\). For opposite-sign contributions use the quadratic factorization in §2. For same-sign contributions, completing squares converts a sum of two \(Q_h\)'s to \(s^2+s'^2=N(h,t)\), with \(s=6ax+3ah+2b\) and \(N\) at polynomial height. \(N=0\) has at most one ordered lift; \(N>0\) is divisor-bounded. If \(t=0\), the only possibility on the monotone tail is two opposite-sign chords with equal scores and the other two also score-equal, costing \(O(M^\epsilon m^2)\) by the true binary divisor cap. The pure-cube version of this length deletion is already in the earlier long-chord-bridges note. Thus fixed-ratio excess must survive four distinct root residues and four distinct ordinary gaps, simultaneously for all good \(p\) and all these matchings.
+
+**A genuine obstruction to per-prime jet flatness, not an energy counterexample.** Let \(P(x)=x^3\) and \(p>3\) prime. For each \(r\in\{1,\ldots,p-1\}\) let \(d_r\in\{1,\ldots,p-1\}\) be the unique representative with \(3d_r r^2\equiv1\bmod p\). Let \(t_r\in\{0,\ldots,p-1\}\) solve
+\[
+ 3d_r r^2+3p d_r r(2t_r+d_r)\equiv1\bmod p^2.
+\]
+It exists uniquely because \(3d_r r^2\equiv1\bmod p\) and \(6d_r r\) is a unit modulo \(p\). Set \(x_r=r+p t_r,\ y_r=x_r+p d_r\), and \(A=\{x_r,y_r:1\le r<p\}\). Then \(n=2(p-1)\), all roots are positive and \(\le2p^2\); the maximal within-residue matching is unique. Its scores satisfy
+\[
+ (y_r^3-x_r^3)/p\equiv1\bmod p^2
+\]
+by exact expansion. Thus the normalized score residues are fully concentrated mod \(p^2\), equivalently every chord score is \(p\bmod p^3\). Nevertheless \(C_p(A)\le6/n\) by the degree-three bound and two roots per occupied ordinary class. Length fibres have size at most two since \(d_r=d_{r'}\) forces \(r'\equiv\pm r\bmod p\); choosing one of \(\{r,-r\}\) gives a submatching with \(\gg n\) distinct lengths and every score in the same prescribed lift. This has actual \(M\asymp n^2\) and a good original-score prime. It gives no fourth-energy excess or similar behavior at many primes on a fixed \(A\), but rules out inferring one-prime jet flatness from residue collision, spacing, and matching tests alone.
+
+This last obstruction can place the good prime on the small proportional scale used in §3, and applies to every fixed cubic outside its fixed bad primes. For a prescribed unit \(c_0\bmod p\), omit the at most three residues with \(P'(r)P''(r)=0\bmod p\). Pick the unique \(d_r\in[1,p-1]\) such that \(d_rP'(r)\equiv c_0\bmod p\). For \(j\in[0,K-1]\) put \(d_{r,j}=d_r+jp\), and choose the second digit \(t_{r,j}\) from the expansion
+\[
+ \frac{P(r+p t+p d_{r,j})-P(r+p t)}p
+ \equiv d_{r,j}P'(r)
+       +p P''(r)\big(d_{r,j}t+d_{r,j}^2/2\big)\pmod{p^2}
+\]
+to attain the same prescribed lift \(c_0\bmod p^2\). The coefficient of \(t\) after dividing the last digit by \(p\) is a unit. Place each family indexed by \(j\) in a disjoint physical block by adding \((1+j(K+3))p^2\) to both actual endpoints; this preserves the displayed residue because the ordinary gap already has a factor \(p\). There are \(n=2K(p-O(1))\) roots of height \(O(K^2p^2)\), \(C_p(A)\le6K/n\), and the chosen actual maximal matching is fully concentrated modulo \(p^3\). For fixed \(K\), \(p/n\) tends to \(1/(2K)\), which can be as small a positive constant as required. The quotient lengths \(d_{r,j}\) overlap across \(r\) at most twice (degree two of \(P'\)), and do not overlap across \(j\).
+
+## 6. Intermediate amplitudes: exact sufficiency and an actual failed shortcut
+
+Let \(V\in[n^{3/4},n]\) and \(p\asymp V^2/n\) with \(p\le V^2/(2n)\). For the same weighted within-root-residue walk \(G_p\) of §3, on \(|F|\ge V\) one has \(G_p\ge V^2/(2n^2)\). Residue projection consequently gives
+\[
+ \int_{\{V\le |F|\le 2V\}}|F|^8
+ \ll \frac{n^{10}}{V^2} C_p(A)\int |G_p|^4.
+\]
+There are many good such primes with \(C_p(A)\ll(\log n)^2/p\) at critical height, by the same divisor sum (now \(p\gg\sqrt n\), so still only boundedly many such prime divisors per nonzero actual score difference). A global Gaussian-scale estimate \(\int|G_p|^4\ll M^\epsilon p^2/n^4\) would suffice, since \(p\asymp V^2/n\); the amplitudes below \(n^{3/4}\) are paid by \(V^4\int |F|^4\).
+
+But that proposed global fourth estimate is **false** at intermediate \(p\), even for actual pure cubic roots with unit weights. For \(A=[1,n]\) and each arc \(|\alpha-a/p|\le c n^{-3}\), the phases of \(F_r(\alpha)\) within a single root residue are uniformly close to their common value at \(a/p\). Thus \(G_p\gg1\) on \(p\) disjoint arcs for \(p\le c'n<n\), giving \(\int|G_p|^4\gg p/n^3\), larger by a factor \(n/p\). The same example can be placed at critical physical span by \(A=d[1,n]\), \(d\asymp n\), \(p\nmid d\): exact phase rescaling \(\alpha\mapsto d^3\alpha\bmod1\) and permutation of the root residue classes preserve the integral. There is no claim of eighth-moment excess; the construction shows that a successful intermediate-amplitude use of this conditional walk must keep the true amplitude conditioning or a verified deletion of the large \(G_p\) portion, rather than charging a full global walk moment at Gaussian scale. For fixed \(\lambda\) and \(p\asymp_\lambda n\) the displayed obstruction is only a constant factor.
