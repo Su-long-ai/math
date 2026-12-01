@@ -669,3 +669,98 @@ proved potential energy plus the reciprocal-row contraction.  If this
 works, the coherent many-\(\tau\) character alignment receives a fixed
 power saving.  If it fails, record the exact row cross-energy term rather
 than retreating to scalar Kloosterman or positive incidence estimates.
+
+
+### CORRECTION TO PROVED 12 — integer energy is not modular energy
+
+The first version of PROVED 12 overstated the consequence of the
+Shkredov--Shparlinski \(\nu=1\) reduction.
+
+The repository's divisor-Sidon theorem controls the exact integer energy of
+\[
+\phi(A),\qquad \phi(u)=3au^2+2bu,
+\]
+but the multiplicative-character theorem groups labels in
+\(\mathbf F_p\). Since \(\phi(A)\) has height \(O(M^2)\) while the genuine
+first prime has size \(p=M^{1-o(1)}\), nonzero \(p\)-carries can create
+additional modular collisions.
+
+The corrected unconditional reduction is
+\[
+|S|
+\ll
+p^{1/2}n^{3/2+o(1)}
+E^+_{\mathbf F_p}(\phi(A'_p))^{1/2}.
+\]
+At \(p=n^{2+o(1)}\), this gives a power saving only under the additional
+hypothesis
+\[
+E^+_{\mathbf F_p}(\phi(A'_p))
+\le n^{3-\varepsilon}.
+\]
+The generic \(n^3\) bound is exactly critical and gives no saving.
+
+The durable note/checkpoint were corrected in commits
+e6083e95110d2c04028ccdb7121a565f2311d886 and
+69f5c3b4cfea8fecdb84f3187c60a9fdc96ef859.
+
+Do not cite the earlier unconditional \(n^{-1/2}\) sentence as a proved
+result.
+
+### A01 latest supersedes the local modular-potential successor
+
+A01 has since moved beyond the single-prime many-\(\tau\) bottleneck.
+
+On almost every rich ordered outer triple
+\[
+\mathbf U=(U_0,U_1,U_2)
+\]
+with \(n^{2-o(1)}\) common inner neighbors, almost every inner pair \(V\)
+simultaneously carries
+
+1. three pairwise distinct genuine first primes
+   \[
+   (p_0(V),p_1(V),p_2(V)),
+   \]
+   with subpower fibre and \(n^{2-o(1)}\) support;
+
+2. an exact two-resultant-difference code
+   \[
+   (D_{01}(V),D_{02}(V))
+   \]
+   with absolute fibre at most \(6\);
+
+3. a bounded-degree nonzero polynomial divisibility
+   \[
+   p_0(V)p_1(V)p_2(V)
+   \mid
+   \mathcal G_{\mathbf U}(D_{01}(V),D_{02}(V)),
+   \]
+   where
+   \[
+   p_0p_1p_2=M^{3-o(1)}.
+   \]
+
+The two possible positive-dimensional two-resultant degeneracies are only
+\[
+n^{4+o(1)}
+\]
+outer triples, negligible against the forced \(n^{6-o(1)}\) rich-triple
+reservoir.
+
+Hence A09's highest-value external target is now cross-prime sparse
+moduli / large-divisor polynomial value technology on this near-bijection,
+not another local modular-potential or single-prime character estimate.
+
+Immediate audit order:
+
+1. compute the actual degree and Archimedean height of the second
+   eliminants \(\mathcal K_i\) / product \(\mathcal G_{\mathbf U}\);
+2. test whether the \(M^{3-o(1)}\) three-prime divisor forces a short
+   quotient or a small algebraic level menu;
+3. if not, revisit sparse-moduli large sieve / polynomial-value divisor
+   theorems with the genuine moduli
+   \[
+   q(V)=p_0(V)p_1(V)p_2(V)\asymp M^3
+   \]
+   and \(n^{2-o(1)}\) almost-distinct moduli per fan.
