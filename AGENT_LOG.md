@@ -1437,3 +1437,161 @@ bounds, or positive marker refinements; those are now exhausted.
 - notes/a01-endpoint-transition-quadratic-chirp-frame.md
 - checkpoints/a01-endpoint-transition-quadratic-chirp-frame.md
 - experiments/a01_endpoint_transition_chirp_checks.py
+
+
+## 2026-12-02 continuation 6 — rank-one chirp obstruction and exact surviving interface
+
+### Uniform physical rank-one chirp bound is false
+
+For
+\[
+\mathcal F_s(\xi)
+=
+\sum_{\phi(x')-\phi(x)=\xi}
+u_{x'}\overline{u_x}
+e_p(s(P(x')-P(x))),
+\]
+Fourier transform in \(\xi\) gives
+\[
+\sum_\xi|\mathcal F_s(\xi)|^2
+=
+\frac1p\sum_r
+\left|\sum_xu_xe_p(sP(x)-r\phi(x))\right|^4.
+\]
+
+Choose the genuine physical root weights
+\[
+u_x=e_p(-sP(x)).
+\]
+Then the cubic phase cancels identically and
+\[
+\mathcal F_s(\xi)=r_{\phi(A)-\phi(A)}(\xi).
+\]
+
+Since
+\[
+3a\phi(x)+b^2=(3ax+b)^2,
+\]
+take \(A\) from one square root of each quadratic residue lying in a cyclic
+interval of length \(2\sqrt p\).  Averaging over interval shifts gives one
+interval with \(\asymp\sqrt p\) residues, and its sumset has the same
+linear scale.  Hence at
+\[
+n\asymp\sqrt p,\qquad M=p\asymp n^2,
+\]
+\[
+E_+(\phi(A))\gg n^3.
+\]
+Therefore
+\[
+\boxed{
+\sum_\xi|\mathcal F_s(\xi)|^2\gg n^3.
+}
+\]
+
+So the hoped-for \(n^{2+o(1)}\) bilinear endpoint-chirp theorem is false even
+for genuine rank-one root coefficients at critical height.
+
+The complete Paley/Gauss chirp frame remains correct; the failure is exactly
+the two-variable physical coefficient dependence.
+
+### Strongest surviving replacement
+
+Any closing theorem must retain the first-prime score row and exact carry.
+The current bad-cell package is:
+
+- \(p\asymp n^2\), \(p\mid t\);
+- \(>n^{1+\delta/2-o(1)}\) active score rows;
+- every live row has
+  \[
+  N_g\le n^{\delta/4+o(1)};
+  \]
+- the union of derivative-potential row sets is mutual-Sidon;
+- the coefficient has the canonical reciprocal \(1/N_g\) normalization.
+
+The generic rank-one chirp countermodel does not satisfy this whole package.
+
+### p-adic lift coordinate is the hard variable
+
+For one exact chord score
+\[
+\omega(c)=P(x)-P(y),
+\qquad
+G=\omega(c)\bmod p,
+\]
+write
+\[
+\omega(c)=G+p\,k(c).
+\]
+Inside one row,
+\[
+C_G(t)>0,\quad t=pK
+\]
+is exactly the condition
+\[
+k(c)-k(c')=K.
+\]
+
+Thus the final row covariance is an exact **quotient-lift difference**
+problem.  Reducing modulo \(p\) kills the hard variable completely.
+
+This matches A09's zero-mode audit: useful external input must retain
+\((G,p,k)\), the common physical coefficient vector, and \(1/N_G\).
+
+### Support-only active-row theorem is circular at the endpoint
+
+Let \(\mathcal D\) be the set of distinct nonzero exact cubic chord values.
+For fixed \(t\),
+\[
+R_p(t)
+\le
+|\mathcal D\cap(\mathcal D+t)|
+=
+r_{\mathcal D-\mathcal D}(t).
+\]
+One nonzero \(t\) has only \(O(1)\) first-range prime divisors, hence
+\[
+\sum_{p,t}R_p(t)^2
+\ll
+E_+(\mathcal D).
+\]
+
+But the repository's direct-energy bridge already identifies
+\[
+E_+(\mathcal D)\ll n^{5+o(1)}
+\]
+with the original scalar eighth target up to subpower/zero-slot factors.
+Therefore a support-only theorem
+\[
+\sum_{p,t}R_p(t)^2\ll n^{5+o(1)}
+\]
+does not constitute an easier closing route; it is essentially the main
+value-set energy theorem itself.
+
+### Updated NEXT
+
+Do **not** pursue:
+
+- arbitrary-\(A\) rank-one chirp bounds;
+- abstract family BSG / mutual-Sidon alone;
+- support-only \(R_p(t)\) energy without lift/weight information;
+- pure finite-field trace families.
+
+The remaining high-value object is the hybrid lifted row family
+\[
+\omega(c)=G+pk(c),
+\]
+with tiny \(N_G\), reciprocal \(1/N_G\), and common root coefficients.
+
+Two viable attacks:
+
+1. arithmetic: a \(p\)-adic / congruence determinant theorem for the
+   quotient-lift family \(k(c)\), uniform over many physical rows;
+2. signed: adapt the row-coupled chirp/Bessel proof while retaining the exact
+   lift Fourier variable before the \(\beta=0\) evaluation.
+
+### New durable files
+
+- notes/a01-rank-one-chirp-obstruction.md
+- checkpoints/a01-rank-one-chirp-obstruction.md
+- experiments/a01_rank_one_chirp_obstruction.py
