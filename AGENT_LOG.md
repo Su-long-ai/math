@@ -888,3 +888,41 @@ On the concentrated side, either compress the
 cluster bound that sums over it directly. On the long-gap side, combine the
 absolute factor/resultant lower bounds with the primitive determinant /
 derivative-conductor normal form and A03 gcd/quotient dispersion.
+
+
+## UPDATE — self-scaled physical inverse
+
+The short-crossing \(L^2\) theorem is now used at the scale of the bad level
+itself.
+
+For fixed \(\xi>0\) and bad-level mass \(m>n\), set
+\[
+H_\xi=m n^{-\xi}.
+\]
+At \(M\asymp n^2\), either at least half the records are short-crossing and
+\[
+\sum_jm_j(H_\xi)^2
+\ge M^{-o(1)}m
+=
+n^{\xi-o(1)}H_\xi,
+\]
+which is an \(n^{\xi-o(1)}\) physical \(L^2\)-density increment over the
+uniform baseline at that scale; or at least half the records satisfy
+\[
+\min_{\rm four\ cross\ gaps}|g|>H_\xi,
+\]
+hence
+\[
+|A_1|,|B_1|>H_\xi^2,\qquad |R|>H_\xi^4.
+\]
+
+For \(m=n^{1+\delta}\), the concentrated alternative supplies a window of
+width \(n^{1+\delta-\xi}\) containing \(n^{\delta-o(1)}\) roots, while the
+long alternative gives
+\[
+|R|>n^{4+4\delta-4\xi}.
+\]
+
+This converts the actual fixed-level excess exponent into either a
+same-scale physical density increment or a stronger absolute resultant
+lower bound, and is suitable for multiscale iteration.
