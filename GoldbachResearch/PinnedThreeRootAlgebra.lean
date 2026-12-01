@@ -57,4 +57,17 @@ denominator-free square completion. -/
 theorem alternate_norm_squares {R : Type*} [CommRing R] (S w m : R) :
     4*(2*w^2+S^2-S*m+m^2) = 8*w^2+(2*S-m)^2+3*m^2 := by ring
 
+/-- On a common-product bank, this fixed signed norm pays all nonzero
+differences across the banks, not just the tuples on a fixed product. -/
+theorem product_bank_norm {R : Type*} [CommRing R] (a b c s j v p : R)
+    (hp : 4*p=s^2-v^2) :
+    let Z := a*(s^2+s*(s-j)+(s-j)^2-3*p)+b*(2*s-j)+c
+    (3*a*(3*s-2*j)+4*b)^2+3*(3*a*v)^2 =
+      36*a*Z+16*b^2-12*a*b*j-36*a*c := by
+  dsimp
+  calc
+    _ = 36*a*(a*(s^2+s*(s-j)+(s-j)^2-3*p)+b*(2*s-j)+c)
+        +16*b^2-12*a*b*j-36*a*c + 27*a^2*(4*p-(s^2-v^2)) := by ring
+    _ = _ := by rw [hp]; ring
+
 end GoldbachResearch.PinnedThreeRoot

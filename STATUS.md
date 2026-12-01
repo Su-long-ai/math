@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: entire scalar moment, genuine heavy-level mass and closure of weight nine
+
+[Full-circle footprints, nested heavy mass and the ninth-weight exit](checkpoints/full-circle-pair-footprints-and-weight-nine-exit.md): the complete scalar eighth is bounded by M^eta n^4 |uA+vA| for any chosen nonzero ordinary slope. A hypothetical fixed-fraction Fourier counterexample on any A now needs almost all the power-scale mass of the n^4 true four-root records on few heavy levels with a specific large prime. Every primitive canonical surface through weight nine on the balanced rank-three carrier is now paid. Main theorem and generic nonzero c_t are still open.
+
 ## Latest checkpoint: true positive norm and mixed weight-nine exits
 
 [New norm and mixed weight-nine exits](checkpoints/critical-quartic-shapes-and-mixed-weight-nine-exits.md): an actual positive norm makes the first quartic forecast divisor-thin for every fixed nonzero depressed linear coefficient. In pure cubes large marked cells need both a large common cube divisor and high rank on an explicit smooth genus-two shape. Rational implicit cubics, smooth double contact and two genuinely mixed quadratic-in-root carrier profiles are also paid. Arbitrary-input coverage and the scalar main theorem remain open.
