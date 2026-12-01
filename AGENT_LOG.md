@@ -164,3 +164,89 @@ record the exact exponent deficit and hand that single missing factor to
 A01/A02/A04/A09.
 
 Do not return to generic BSG, generic sum-product, or positive-power gcd.
+
+
+## CHECKPOINT 5 — many-prime centered support and colored n^5 joint code
+
+New durable proof:
+- notes/a03-colored-centered-energy-interface.md
+- checkpoints/a03-colored-centered-energy-interface.md
+
+### Same-level first-prime extraction
+
+The heavy-level theorem's m_t is already the prime-marked multiplicity.
+After trimming,
+
+H_mark=n^(4-o(1)),
+m_t>=n^(1+delta/2-o(1)).
+
+Each scalar t has only O(1) first-range prime divisors. Selecting the most
+popular attached prime p_t on each retained level therefore gives
+
+sum_t m_{t,p_t}^2
+>=n^(5+delta/2-o(1))
+
+same-exact-level, same-genuine-first-prime pairs.
+
+The p|DeltaSigma branch is fifth scale by A02 and may be removed.
+
+For one p, the injective p-core has at most n^3 p-divisible four-root
+records, and max_t c_t<=M^eta n^2, so one p carries at most M^eta n^5
+same-level pair mass. Hence the surplus occupies at least
+
+n^(delta/2-o(1))
+
+distinct real first primes.
+
+The same-level centered fixed-W fibre from checkpoint 4 is M^eta n^4.
+Therefore the colored surplus attains at least
+
+n^(1+delta/2-o(1))
+
+exact centered W values.
+
+### Rich-fan centered energy
+
+For one A04/A09 popular nonresonant outer pair U with
+k_U=n^(2-o(1)) common neighbors,
+
+W_square=-xi_U[Theta(V_1)-Theta(V_0)],
+xi_U!=0.
+
+The global exact Theta-difference fibre is M^eta n^2, so inside one fan:
+
+- fixed W fibre: M^eta n^2;
+- centered support: n^(2-o(1));
+- centered energy: n^(6+o(1)).
+
+A09's Jing--Wu trimming leaves n^(4-o(1)) popular outer pairs and bounds
+the multiplicity of one outer shift sigma=(Delta t,Delta h,Delta q) by
+n^(1+rho). Thus a fixed (sigma,W) contains at most
+n^(3+rho+o(1)) rectangles, while total retained rectangle mass is
+n^(8-o(1)). Consequently
+
+# {(Delta t,Delta h,Delta q,W_square)} >= n^(5-o(1))
+
+and the joint energy is at most n^(11+o(1)).
+
+### Updated live barrier
+
+The generic first-prime secant slope is local to one record. It does not
+force p|W, p|Delta_square R or a bounded residue menu for W modulo p.
+A08 independently shows that all current local generic-secant conditions
+can coexist with separated resultants.
+
+Thus the remaining A03 bottleneck is a weighted cross-prime
+incidence/cancellation theorem coupling the real first-prime coordinate to
+the exact near-minimal centered/shift code. Another generic one-label energy
+estimate is not competitive.
+
+## NEXT
+
+1. Use A02 natural coordinates to test whether fixing W collapses enough of
+   (DeltaSigma,DeltaTau,Delta h,Delta q) to improve the first-prime modular
+   fibre.
+2. Monitor A01/A02/A04/A09 for an actual modulus-transfer or signed
+   cross-prime theorem and integrate immediately.
+3. If no transfer exists, formulate and try to refute the precise weighted
+   cross-prime statement using A08-style actual-root countermodels.
