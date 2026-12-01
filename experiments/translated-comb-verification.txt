@@ -2,3 +2,4 @@ modular/spacing checks: 689502 root-modulus-polynomial cases; 65552 multi-class 
 unfolded exact-Fourier integral checks: 360 ; max ratios to constant-free main scales: {4: 0.375, 6: 0.3125, 8: 0.273438}
 sharpness: 20 scaled narrow-peak examples verified with mass >=0.05 n^5
 true four-label AP checks: 525 ; maximum ratio to nK+n^3: 1.298392
+parallel-row exact covering optima: 8208 ; highest ratio to H+(HK)^(1/3): 1.775 at ((1, 0, -3, 0), 1728, 4096, 8, 71)

@@ -127,3 +127,29 @@ def label_test():
                 worst=max(worst,value/(n*K+n**3));count+=1
     print('true four-label AP checks:',count,'; maximum ratio to nK+n^3:',round(worst,6))
 if __name__=='__main__':label_test()
+
+def parallel_rows():
+    import bisect
+    cases=0; worst=(0,None)
+    Kset=(1,2,8,27,64,125,512,1000,4096)
+    for cf in [(1,0,0,0),(2,6,6,9),(1,0,-3,0),(2,3,-5,7)]:
+        scores=sorted({poly(cf,x) for x in range(2,258)})
+        for q in list(range(1,25))+[27,32,49,64,72,81,125,216,343,512,729,1728,3125,19997]:
+            # Encode residue rows far apart in Z; no admissible window crosses one.
+            B=3*(max(abs(t) for t in scores)+max(Kset)+1)
+            z=sorted((v%q)*B+v//q for v in scores)
+            n=len(z)
+            for K in Kset:
+                nexti=[bisect.bisect_left(z,s+K) for s in z]
+                dp=[0]*(n+1)
+                for H in range(1,33):
+                    d=[0]*(n+1)
+                    for i in range(n-1,-1,-1):
+                        d[i]=max(d[i+1],nexti[i]-i+dp[nexti[i]])
+                    dp=d
+                    if H in [1,2,4,8,16,32]:
+                        ratio=d[0]/(H+(H*K)**(1/3))
+                        if ratio>worst[0]:worst=(ratio,(cf,q,K,H,d[0]))
+                        cases+=1
+    print("parallel-row exact covering optima:",cases,"; highest ratio to H+(HK)^(1/3):",round(worst[0],6),"at",worst[1])
+if __name__=='__main__': parallel_rows()

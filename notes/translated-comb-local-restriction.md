@@ -11,7 +11,7 @@ any beta, and any single circular interval I of length ell, set
     int_{U(q,beta,I)} |F|^p
         <<_{P,p,eta} M^eta ( n^{p-3} + q ell n^{p-1} ).          (1)
 
-All q are allowed, with no size, radical or powerfullness restriction.
+All q are allowed, with no size, radical or powerfulness restriction.
 This is simultaneously uniform in the center, *not* an assertion for
 the sum of the integrals of arbitrarily many adaptively translated combs.
 In particular the eighth integral is at the desired endpoint n^5 on
@@ -167,3 +167,48 @@ the integral of |F|^4 over the centered q-comb of nominal length 2delta.
 Using (1) at p=4 gives (6). For a proper GAP partitioned into rows parallel
 to a step, (6) gives O(M^eta(n volume+n^3 number_of_rows)); it does not
 improve the balanced n-by-n near-saturation corner.
+
+## Direct integer dual: arbitrary translates of parallel arithmetic rows
+
+Let S be a union of H nonempty integer progressions of one common
+nonzero step q, arbitrary unrelated initial terms, total nominal number
+of terms W=sum_i K_i (overlap allowed). Then the actual cubic root
+occupancy satisfies
+
+    #{x in [1,M]: P(x) in S} <<_{P,eta} M^eta (H + W^{1/3}).       (7)
+
+This is stronger than applying the ordinary cube-in-one-AP cap to each
+row (which gives H^{2/3}W^{1/3}). Here H is *additive*, not
+multiplicative. The sharp H term is needed for H arbitrarily chosen
+singletons and W^{1/3} is attained by pure cubes on one long row.
+
+Proof: use the same archimedean and valuation pieces as above. On one
+piece let m be the number of *retained* roots, i.e. only those
+having a value in S. Each row meets one output residue modulo |q|,
+hence only O(M^eta) root classes of horizontal pitch h d.
+Their actual score spacing is >= c_P X²h d. An arithmetic row of K_i
+terms has diameter at most |q|K_i, so on that piece the total retained
+root count from the row is O(M^eta(1+K_i g/(X²h))). Sum over rows.
+Since m>=2 gives m h<=2X and g<=h³,
+
+    m <= C M^eta (H + W h²/X²) <= C' M^eta (H + W/m²).
+
+The elementary two-branch inequality implies (7), after summing
+M^{o(1)} pieces and redistributing eta. For q bigger than the true
+score span each row has at most one distinct score, giving <=3H.
+No assumptions on the size of the rows or on properness are needed.
+
+Fixed-rank GAP of formal volume W and longest side L is a union of
+H=W/L such parallel progressions. Thus the stronger sharp-shape option
+is M^eta(W/L + W^{1/3}), including for translates selected after fixing
+one actual chord anchor y. For n~sqrt(M), W=n^{2+o(1)}, a side
+L>=n^{1+delta} now saves a fixed power over n genuine root hits;
+L>=n^{4/3} gives <=n^{2/3+o(1)} hits, so <=n^{5/3+o(1)} genuine
+ordered chord marks after summing anchors. This meets the repository's
+mixed eighth n^5 absorption threshold directly, including higher-rank
+or nonproper inputs as long as the displayed volume/longest-side bounds
+hold. This improves the simple row-by-row anisotropic cap from
+notes/cubic-scalar-progression-cuts.md. The pre-existing
+notes/rank-two-integer-cubic-score-progression.md has the separate
+critical rank-two fixed-power exclusion even for balanced shape;
+(7) does not replace it or close balanced, all-short rank-three cases.

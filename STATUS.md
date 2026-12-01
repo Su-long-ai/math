@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: whole-circle ultra-high scalar inverse
+
+[Global long-range inverse on true scalar ultra-high levels](checkpoints/true-ultrahigh-level-global-inverse.md): without assuming supplied combs, the entire |F|≥n−O(1) tail pays the eighth endpoint at arbitrary height; at M≈n² the wider |F|≥n−n^τ band even saves a fixed power. New parallel-row and signed-chord estimates apply to actual roots and exact repeated records. Intermediate amplitudes, the unrestricted eighth and generic fixed defects remain open.
+
 ## Latest checkpoint: full pencils and all-denominator translated combs
 
 [Full incidence pencil and scalar combs](checkpoints/full-pencils-and-all-denominator-combs.md): every full physical pencil stays connected on finite shape-base covers; two soft values give the refined moderate-density bound and one physical plus two soft pays at all densities. For any fixed cubic and arbitrary roots, a complete translated denominator-q comb of measure ≤n⁻² satisfies the true eighth endpoint, and every label progression of length ≥n² has target average. The unrestricted global eighth and generic fixed label remain open.

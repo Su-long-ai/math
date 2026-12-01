@@ -1,0 +1,2 @@
+primitive positive point/norm checks: 12231 ; max points per primitive norm phase lattice in positive sextant: 1
+exact centered nonzero chord quotient checks: 4668 ; max ratio to displayed main scales: 5.089464 at (252, 4096, 532, 252)
