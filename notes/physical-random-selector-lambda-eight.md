@@ -1,0 +1,30 @@
+# A physical random selector has a simultaneous, hereditary diagonal eighth bound
+
+Fix an integral cubic \(P\) and an actual ambient set \(U\subset[1,M]\cap\mathbb Z\) with \(N=|U|\ge1\). Let \(A\) be a uniform \(n\)-subset of \(U\) with \(n\le \sqrt N\), or independent Bernoulli selectors supported on \(U\) with inclusion probabilities at most \(N^{-1/2}\). For any \(\eta,K>0\), except on a set of masks of probability \(O_{P,\eta,K}(M^{-K})\),
+\[
+ \int_{\mathbb T}\left|\sum_{x\in A} w_x e(\alpha P(x))\right|^8d\alpha
+ \ll_{P,\eta,K} M^\eta\left(\sum_{x\in A}|w_x|^2\right)^4
+\]
+**for all complex weights simultaneously**, even ones chosen after seeing the mask. In particular every \(C\subset A\), regardless of size, has \(|4P(C)|\gg_{P,\eta,K} |C|^4/M^\eta\). This is a true-root probabilistic statement, and also an existence result for a square-root-sized hereditary subset of any prescribed polynomial-height support. It does not apply to every \(n\)-element input. For a truly random critical input from \([1,M]\) it beats the requested \(n^5\) by a full factor \(n\).
+
+## Actual fixed-defect moments of the selector
+
+Discard a fixed initial interval of \(O_P(1)\) roots, recoverable by Minkowski from its uniformly bounded extension norm. On the tail \(P\) is injective and, for \(P(X)=aX^3+bX^2+cX+d\), the transformed variables \(z=3ax+b\) have the same strict sign and large modulus. The number of two-root lifts at a prescribed value \(P(x)\pm P(y)=u\), \(x\ne y\), is \(O_{P,s}(M^s)\) for every \(s>0\), uniformly for \(|u|\ll_P M^3\). In the difference case \(u\ne0\), since \(P\) is injective, and \(x-y\mid u\) leaves a genuine quadratic for one coordinate. In the sum case use \(27a^2P(x)=z^3+\lambda z+\mu\), yielding \((z+w)(z^2-zw+w^2+\lambda)\) as a fixed integer. Both factors are nonzero on the tail. A prescribed first divisor leaves a quadratic for \(z,w\). This argument is uniform even for zero *unshifted* total.
+
+Fix an integer \(t\), \(|t|\ll_P M^3\). Consider ordered four-root records of phase \(P(x_1)+P(x_2)-P(x_3)-P(x_4)=t\) in the tail, with **no opposite-side physical coordinate equal**. A same-side pair may repeat. Partition by precise equalities, combining equal entries. The resulting true support has \(k=2,3,4\) distinct integers, with nonzero signed coefficients having positive mass two and negative mass two. For a fixed pattern, count its supported records \(Z_t\). The following upper estimates concern solutions in the original \(U\) after fixing any specified subset of distinct root slots. Write \(j\) for the number of free distinct slots:
+* \(j=4\): at most \(O(M^s N^2)\), by fixing two slots and using the signed binary bound on the other two with unit coefficients.
+* \(j=3\): at most \(O(M^s N)\). If all coefficients are units, fix one root; otherwise the only possible three-slot pattern without an opposite-side cancellation is \((2,-1,-1)\) or its negative, and fixing the double root leaves the same-sign binary estimate.
+* \(j=2\): at most \(3N\), by fixing one coordinate and using the nonzero coefficient of the other cubic; \(j=1\): at most three. No upper estimate for a mixed-coefficient binary Thue equation is needed.
+* \(j=0\): at most one for prescribed slots.
+
+If \(j=3\) arises after fixing a vertex of a four-distinct pattern, all remaining coefficients are still units. Hence every entry in the table multiplied by \(\rho^j\) is \(O(M^s)\), where \(\rho=N^{-1/2}\).
+
+For fixed \(r\) expand \(\mathbb E Z_t^r\) into actual \(r\)-tuples of records. Any collection using \(v\) distinct roots is selected with probability at most \(\rho^v\), including without replacement (\((n)_v/(N)_v\le(n/N)^v\), with the falling-factorial convention and impossible events assigned zero). Append records one by one. There are \(O_r(1)\) choices of which fixed slots repeat any of the at most \(4r\) previous roots, and which of those values they equal. Over choices of the new \(j\) roots the preceding table costs \(O_{P,s,r}(M^s)\) after weighting by \(\rho^j\). Thus \(\mathbb E Z_t^r\ll_{P,s,r} M^{sr}\). Choose \(s<\eta/2\), then \(r\) so large that \(r(\eta-s)>3+K\). Markov and the union bound over \(O_P(M^3)\) values of \(t\) and the finite set of patterns give a simultaneous \(O(M^\eta)\) bound on the number of every such reduced ordered record at **every** exact defect. Not merely on average, and no independence of different defects is presumed.
+
+## Arbitrary complex weights and cancelled slots
+
+The coefficients of \(|\sum_x w_x e(\alpha P(x))|^4\) count weighted actual four-root records at each \(t\). For records with no common cross side, Cauchy on each \(t\) gives total squared coefficient mass at most \(O(M^\eta)(\sum |w|^2)^4\), by summing the squared record weights and enlarging to all four-tuples. This covers repeated coordinates and \(t=0\).
+
+If at least one opposite pair equals, upper bound absolute values by summing all four possible choices of the cancelled pair; this is a positive majorant, not a decomposition by inclusion–exclusion. Each such contribution is at most \((\sum |w|^2)H_t\), where \(H_t=\sum_{P(x)-P(y)=t}|w_xw_y|\). At zero the latter equals \(\sum |w|^2\) on the injective tail. Else its squared sum is \(O(M^\eta)(\sum |w|^2)^2\) by the same nonzero binary divisor count and Cauchy. Parseval and the triangle inequality therefore yield the claimed weighted eighth for all weights. The initial finite portion costs only a fixed multiple of its \(\ell^2\) norm in \(L^8\). The sumset consequence follows by Cauchy on the actual positive four-fold records, also allowing the discarded constant number of initial roots.
+
+For comparison [upstream Discussion 6965](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/6965) describes a conditional route from a **uniform unrestricted** \(\Lambda(q)\) assumption for all \(q<6\) to the requested scalar eighth. The argument here proves a stronger moment only on a random physical selector from a prescribed ambient input; it does not establish their assumption. No priority claim is made for the probabilistic selector method.

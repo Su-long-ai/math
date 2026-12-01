@@ -2,7 +2,13 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
-## Latest checkpoint: uniform balanced three-coordinate exclusion and fixed-ratio core
+## Latest checkpoint: sharp commensurate levels, composite whole-circle families, anisotropic exits
+
+[Commensurate fixed levels, composite-prefix eighth and physical selectors](checkpoints/commensurate-fixed-levels-composite-eighth-and-physical-selectors.md): the exact cubic level now has a sharp linear count for all four distinct commensurate critical clusters, even with common pitch and independent residues, and a strict off-line saving on the degree-six graph. The full eighth also closes on a sparse composite-prefix carrier for separable derivatives at exponent 1/3 and all cubics at 1/4. A genuinely random critical selector instead satisfies the stronger weighted diagonal eighth simultaneously on all its subsets. Some nonperturbative unbalanced rank-three boxes are excluded; no result here forces one of these structures for an arbitrary support. **Unrestricted scalar fifth scale and generic nonzero fixed levels are OPEN.**
+
+See the [dated upstream/peer recheck](notes/upstream-dec1-scalar-tools-and-limitations.md) for comparable formal hypotheses and prior ordinary-sum/difference results. Next: actual deterministic double-stride compression, missing short-carry forcing, and unrestricted anisotropic determinant lattices.
+
+## Previous checkpoint: uniform balanced three-coordinate exclusion and fixed-ratio core
 
 [Balanced rank-three cubic progressions and the high-fold physical core](checkpoints/balanced-rank-three-and-fixed-ratio-physical-core.md): for any integer translation and strides, a three-coordinate box with each side at most n^(2/3+epsilon_0) has a fixed-power deficit in actual cubic roots at M comparable to n². The multiscale proof covers every intrinsic weight and treats nonprimitive and unbounded steps. Separately, any fixed-ratio spectral excess forces a single near-linear true-root subset with all prescribed bounded signed folds small. Neither statement forces a balanced box for arbitrary input. Unrestricted T₈ and generic c_t remain open.
 
