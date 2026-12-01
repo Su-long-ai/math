@@ -467,3 +467,64 @@ modulus-coupled large sieve exists for the resulting operator.
 Reject scalar/bilinear Kloosterman theorems unless the actual first-prime
 operator is first converted to their kernel without losing the row
 normalization.
+
+
+### PROVED 10 — dual-hyperbola Mellin reduction isolates the true external target
+
+For one good first prime, let (H_gamma(kappa)) be the three-code Fourier
+mass on (rs=kappa).  For every nontrivial multiplicative character
+(chi),
+[
+sum_{kappa
+e0}chi(kappa)H_gamma(kappa)
+=
+	au(chi)^2
+sum F_gamma(A,B)overline{F_gamma(A',B')}
+overline{chi}((A-A')(B-B')).
+]
+Since (W_square=-Delta ADelta B), this is exactly the multiplicative
+Fourier transform of the true centered-(W_square) correlation.
+
+The ambient one-coordinate character-convolution operator has norm
+(sqrt p), so the two-coordinate tensor has sharp norm (p).  Therefore
+arbitrary-set (L^2) information alone cannot beat the dual-hyperbola
+barrier.
+
+A01 supplies the extra structure:
+[
+widehat f(gamma,r,s)
+=
+n^{-2}sum_gN_g^{-1}L_g(gamma,r,s)L_{-g}(gamma,r,s),
+qquad sum_gN_g=n^2.
+]
+At (p=n^{2-o(1)}), fixed rows have only constant average size at exponent
+scale.  This gives a precise structural rejection of the current scalar
+Kloosterman black boxes:
+
+- Pascadi 2026 level averaging permits a specific scalar phase
+  (e(t_qn/q)), not the reciprocal row mixture;
+- Xu--Zhang 2026 permits arbitrary sets but two independent scalar
+  coefficient vectors, not the common-row vector coupling;
+- Blomer--Pascadi 2026 reaches the critical square-root range on
+  interval/dyadic supports, not these sparse rows.
+
+The smallest viable adaptation is now exact: Gauss-expand
+(overlinechi(Delta A)overlinechi(Delta B)) **before Cauchy** and test
+whether A01's complete cofactor-chirp orthogonality kills the (g
+e h)
+row interactions.
+
+Durable files:
+- notes/a09-dual-hyperbola-mellin-audit.md
+- checkpoints/a09-dual-hyperbola-mellin-interface.md
+
+## NEXT — updated
+
+Substitute the exact chord formula for (L_g) into the multiplicative
+Gauss expansion.  Separate (g=h) and (g
+e h), and keep the reciprocal
+row weights (1/N_g) throughout.  If the off-row phase is the existing
+A01 cofactor chirp, derive the many-prime signed (L^2) saving.  If not,
+record the surviving four-row phase and search only for an external theorem
+matching that kernel.  Do not return to generic scalar Kloosterman,
+sum-product, raw resultant energy, or positive conditioning.
