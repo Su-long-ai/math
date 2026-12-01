@@ -44,6 +44,22 @@ The new elementary gcd tail used here is
 
 
 
+
+
+The lower-moment rows also escape zero at the same scale.  Existing
+pointwise bounds give
+\[
+m_{\tau,h},\ m_{\tau,q_0}\ll M^\eta n.
+\]
+Hence one may additionally require
+\[
+\boxed{|h|,|q|>H.}
+\]
+On a unit level \(h=r-p<0\), this means
+\[
+p-r>H.
+\]
+
 The near-injective one-coordinate product theorem gives an independent,
 stronger absolute escape.  After the same target-sized resonant deletion,
 fixed \(A,B,C\) fibres are \(M^{o(1)}\).  Therefore one may also require
