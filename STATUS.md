@@ -1,5 +1,9 @@
 # STATUS
 
+## Latest checkpoint: heavy levels are broad in defects and resultants
+
+[Heavy-level defect/resultant dispersion](checkpoints/heavy-level-defect-resultant-dispersion.md): combining the fixed-ratio heavy-mass inverse with the existing two-phase moment and fixed-resultant divisor theorem shows that a genuine high branch cannot concentrate on a short ordinary-carry menu. After trimming, its retained n^(4-o(1)) marked records have effective ordinary-defect support n^(delta/2-o(1)) per heavy level and effective (ordinary,square) and resultant support n^(1+delta/2-o(1)); globally they occupy n^(3-o(1)) scalar/ordinary cells and n^(4-o(1)) full moment cells. Existing resultant cuts also let a fixed-power scalar excess be reduced to additively and gcd-reduced widely separated resultants. **Unrestricted scalar fifth scale and generic nonzero fixed levels remain OPEN.** Next: exploit the broad resultant/defect graph with the exact quartic identity or a signed large-sieve estimate retaining the first-prime mark; do not pursue a subpower short-carry forcing statement on this branch.
+
 Last updated: 2026-12-01 (UTC+8)
 
 ## Latest checkpoint: sharp commensurate levels, composite whole-circle families, anisotropic exits
