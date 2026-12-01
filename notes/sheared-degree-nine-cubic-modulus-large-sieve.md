@@ -101,3 +101,28 @@ partner count and prime divisors of a nonzero real gap.
 This proves the assertion. It leaves true critical
 valuation \(v_p(L)=2\) untreated; replacing \(p^3\) by
 \(p^2\) in (1) does not give the same power margin.
+
+## 3. Supercritical native bands
+
+The same argument covers every band
+\(M^{1/4}\ll P\ll M^{1/2}\) at critical root density.
+Before substituting the critical prime exponent, the
+nonzero-frequency source factor in (2) is
+\[
+ M^\eta n^2\big(P+M P^{-9/4}+M^{3/4}P^{-5/4}\big).
+\]
+The classical lower-denominator factor \(M/P^3+P\) is
+absorbed. The partner factor is \(M^\eta(1+M/P^2)^{1/9}\).
+Writing \(P=M^\gamma\), up to band constants, the resulting
+three exponents attached to \(n^2\) are
+\[
+    \frac19+\frac{7\gamma}{9},\qquad
+    \frac{10}{9}-\frac{89\gamma}{36},\qquad
+    \frac{31}{36}-\frac{53\gamma}{36}.
+\]
+The first increases to \(1/2\) at \(\gamma=1/2\);
+the other two decrease from \(71/144<1/2\) at
+\(\gamma=1/4\). Thus the marked cost stays
+\(O_\eta(M^\eta n^3)\) for \(n\asymp M^{1/2}\)
+over all these bands. If \(p^2\) exceeds the whole
+physical gap interval, no distinct marked pair exists.

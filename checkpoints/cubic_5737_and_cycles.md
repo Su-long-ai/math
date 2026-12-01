@@ -3337,3 +3337,62 @@ support of both books, rather than imposing small conductors
 or small ordinary differences from modular similarity alone.
 No unrestricted \(M^\eta n^5\) or general fixed-\(\ell\) result
 is claimed.
+
+
+## Follow-on: all score depth and stable boundary menus with rational small centroid nonics
+
+**Main \(M^\eta n^5\) and generic fixed nonzero defect remain OPEN.**
+Every score-ramified native depth on the regular genuine shared
+large-centroid degree-nine chart is now paid at the critical
+count scale, including supercritical native prime bands. For \(v_p(L)=2\), the \(5/12\) angular scaling
+gives effective depth \(19/12\) and order at most three unless
+the radial term has order four. Contact five forces two separate
+nodes on the rational Kummer component in a semistable tree with
+one horizontal boundary marking. Contact six forces positive
+genus on a separate rational-boundary graph patch, in addition
+to the elliptic Fermat component. These rule out the remaining
+high-contact cases independent of height and lightness.
+
+The completed stable boundary argument works also at a generic
+DVR with good base score. Its intersection-sum sign forces
+one boundary place on each nonboundary component whenever a
+Fermat component occurs. Restricting the 27 Fermat lines gives
+a finite torsion menu, and log-form rigidity upgrades this to
+full reduced sections. Under leading drop, the images of actual
+integral affine points stabilize to bounded-order torsion;
+no denominator-depth comparison is asserted there. Descent through inertia at the marked
+origin forces good reduction already over the original field.
+Outside the score support, a chart-independent resultant/norm
+evaluated at the true first triple attaches all remaining bad
+normalization primes. No freely varying good native prime is
+thereby attached. The invariant-flow criterion isolates the
+coefficient/point denominator overhead and analytic radius,
+but an unconditional product-formula inverse-profile theorem
+has not been shown. Keep the actual local lift and do not
+replace a true physical value by an unchecked conjugate.
+
+For rational polynomial images at noncube score, small
+centroid degree nine is impossible in all three sectors:
+the cubic trace uses two exact basis coefficients \(A,B\),
+then zero shear has a primitive degree-seven resultant with no
+root mod 2, cyclic shear contradicts a high coefficient, and
+noncyclic shear is a verified exact QQ unit ideal in three
+main variables after a trace-ratio normalization at \(s=0\).
+The \((6,8,9)\) rational pattern can be studied next from
+the two polynomial identities given by the genuine complete
+square and the pure score. This explicit exclusion is not a
+replacement for the general bounded-degree one-place count.
+
+For the signed book branch, exact Taylor lifting on one or
+bounded common-derivative literal native rows recovers the
+ordinary sum of three roots at a given shifted real scalar,
+then the ternary product pays the fibre, independently of its
+true span. The popularity-product cut suppresses books with
+two weak new short gaps without assuming the individual
+original native edges were unpopular. The remaining arbitrary
+same-prime different-derivative overlap may have one private
+short gap and one globally popular short gap, or both popular,
+and no generic selected common derivative. The next useful
+entry is an exact weighted two-sided transfer tracking both
+actual short gap banks, not imposing a conjectural common
+conductor or deleting the lattice area term.
