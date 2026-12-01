@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: uniform balanced three-coordinate exclusion and fixed-ratio core
+
+[Balanced rank-three cubic progressions and the high-fold physical core](checkpoints/balanced-rank-three-and-fixed-ratio-physical-core.md): for any integer translation and strides, a three-coordinate box with each side at most n^(2/3+epsilon_0) has a fixed-power deficit in actual cubic roots at M comparable to n². The multiscale proof covers every intrinsic weight and treats nonprimitive and unbounded steps. Separately, any fixed-ratio spectral excess forces a single near-linear true-root subset with all prescribed bounded signed folds small. Neither statement forces a balanced box for arbitrary input. Unrestricted T₈ and generic c_t remain open.
+
 ## Latest checkpoint: entire scalar moment, genuine heavy-level mass and closure of weight nine
 
 [Full-circle footprints, nested heavy mass and the ninth-weight exit](checkpoints/full-circle-pair-footprints-and-weight-nine-exit.md): the complete scalar eighth is bounded by M^eta n^4 |uA+vA| for any chosen nonzero ordinary slope. A hypothetical fixed-fraction Fourier counterexample on any A now needs almost all the power-scale mass of the n^4 true four-root records on few heavy levels with a specific large prime. Every primitive canonical surface through weight nine on the balanced rank-three carrier is now paid. Main theorem and generic nonzero c_t are still open.

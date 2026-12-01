@@ -1,0 +1,22 @@
+First fine scale 221/1000 good margin 11/9000 W=21 full determinant exponent -12999/500 rank 288
+d=1: old jet/mirror only, no uncovered profile
+d=2: old jet/mirror only, no uncovered profile
+d=3: old jet/mirror only, no uncovered profile
+d=4: old jet/mirror only, no uncovered profile
+d=5: old jet/mirror only, no uncovered profile
+d=6: old jet/mirror only, no uncovered profile
+d=7: old jet/mirror only, no uncovered profile
+d=8: old jet/mirror only, no uncovered profile
+d=9, deficit=1, steps 221/1000[W160],179/500[W42],1/2; terminal W7, det -3/2; minimum good-bin margin 11/9000
+d=10, deficit=2, steps 221/1000[W159],38/125[W33],401/1000; terminal W9, det -421/200; minimum good-bin margin 11/9000
+d=11, deficit=2, steps 221/1000[W160],159/500[W19],119/250; terminal W10, det -2353/150; minimum good-bin margin 11/9000
+d=12, deficit=3, steps 221/1000[W160],34/125[W42],167/500[W15],1/2; terminal W10, det -115/6; minimum good-bin margin 11/9000
+d=13, deficit=4, steps 221/1000[W90],119/500[W45],263/1000[W24],317/1000; terminal W12, det -167/200; minimum good-bin margin 11/9000
+d=14, deficit=4, steps 221/1000[W52],259/1000[W22],353/1000; terminal W13, det -1649/100; minimum good-bin margin 1447/1260000
+d=15, deficit=5, steps 221/1000[W45],23/100[W36],31/125[W24],301/1000[W15],1/2; terminal W14, det -70; minimum good-bin margin 2/1875
+d=16, deficit=6, steps 221/1000[W30],47/200[W24],59/200; terminal W15, det -119/8; minimum good-bin margin 1193/1008000
+d=17, deficit=6, steps 221/1000[W28],7/25; terminal W16, det -357/25; minimum good-bin margin 11/9000
+d=18, deficit=7, steps 221/1000[W24],287/1000; terminal W16, det -18837/1000; minimum good-bin margin 11/9000
+d=19, deficit=8, steps 221/1000[W21],221/500; terminal W18, det -50743/250; minimum good-bin margin 11/9000
+d=20, deficit=8, steps 221/1000[W22],221/500; terminal W19, det -189203/750; minimum good-bin margin 11/9000
+d=21, deficit=9, steps 221/1000[W21],221/500; terminal W20, det -69153/250; minimum good-bin margin 11/9000
