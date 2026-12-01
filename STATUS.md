@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: effective heights, hereditary matching and the triple boundary
+
+**Unrestricted scalar eighth moment and generic fixed defects: OPEN.** [Recent cuts and actionable successor](checkpoints/effective-heights-and-triple-boundary.md): effective-height rational arcs and a sharp minor-arc caution; hereditary compression of shared conductors in a hypothetical counterexample; triple-boundary degenerations force actual exchange-evenness; fixed elliptic modulus and three forbidden Kummer branches give all-density cuts under their stated hypotheses. These strengthen, not replace, the [integral-pencil checkpoint](checkpoints/integral-pencils-and-root-conductors.md).
+
 ## Latest checkpoint: integral pencil lifts and actual root conductors
 
 **The unrestricted scalar target for every positive epsilon remains OPEN.**

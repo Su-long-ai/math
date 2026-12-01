@@ -108,3 +108,56 @@ In the critical n~sqrt(M) range this allows ALL q<=M with widths 1/(q M^2) for e
 Let p be prime, M=p^2, n=p, A={p,2p,...,p^2} and P(x)=x^3. For all primitive numerators a mod p^3, F(a/p^3)=p and |F(alpha)|>=0.9p on ||alpha-a/p^3||<=c/M^3 for sufficiently small absolute c. These disjoint intervals are disjoint from the conventional major arcs of section 5 with R=M: distinct centers are separated by >=1/(qp^3), q<=p^2, while the sum of the two radii multiplied by qp^3 is <=1/p+c/p. They carry total eighth mass >>phi(p^3)M^-3 n^8 >> n^5. Adding a single root 1, thus making gcd(A)=1, preserves the conclusion by the triangle inequality. A strict power saving on the minor contribution for all sets would be false; sharp endpoint control would still suffice.
 
 A different elementary obstruction applies to any fixed list of k>=1 modular scalar tests. For n~sqrt(M), q_j~n^3 (no assumption on relative primality), partition each [0,q_j) into L=floor((M/n)^(1/k)) intervals of at most ceil(q_j/L) residues. Pigeonhole on the L^k joint bins gives at least n roots having the vector of P(x) residues in a single cell. Take n of them as A. Fourfold sums modulo q_j have support <=4ceil(q_j/L) for every j; Cauchy-Schwarz gives eighth CONGRUENCE energy >=n^8/(4ceil(q_j/L)) >>_k n^(5+1/k) for every j. This is not an integer-energy counterexample. It rules out using the best of a bounded, preselected list of critical-size single-modulus relaxations as a universal endpoint bound.
+
+## 7. A larger effective-denominator family, including genuinely off-Farey arcs
+
+Let k=3 in the double-critical case and k=2 in the separable case. For q=prod p^e define
+
+    b_k(e)=max( (e+1)/2, floor((k-1)e/k) )   (e>=1),    b_k(0)=0,
+    D_k(q)=prod p^b_k(e).
+
+Then for 1<=X<=M^K,
+
+    sum_{D_k(q)<=X} sum_{a(q)}* |F_u(a/q)|^8
+       <<_{P,K,eps} M^eps n^7 (X^2+MX).                               (7)
+
+In particular for n comparable to sqrt(M) the eighth integral costs <<M^eps n^5 on the union
+
+    D_k(q)<=M,     ||alpha-a/q||<=1/(M^2 D_k(q)).                      (8)
+
+This enlargement handles the example of section 6. Indeed b_k(e)<=e so q<=M is still included at radii at least 1/(M^2 q). For k=3, D_3(t^3)=t^2 for every t, so every reduced center with cubic denominator t^3<=M^(3/2) qualifies. Since b_k(2j)<=3j/2, every square denominator t^2<=M^(4/3) qualifies as well. In the separable case D_2(q)=sqrt(q rad(q)). Nonprimitive centers reduce; D_k is monotone under divisibility. The name of any family of arcs is a convention; (8) specifies the actual set. The complement is not thereby resolved.
+
+**Single-modulus input.** The proof of (2), before summing in d or using the large sieve, also gives for each modulus d alone a bound <<M^eps m^7(L+d). At the last step use sum_{b(s)}|H(b/s)|^2=s sum_{y(s)}|W_s(y)|^2<=(s+L)m by interval lengths and Cauchy-Schwarz, for each s|d. For cubes with the unit filter use the same r=1,2 splitting at 3. More directly, if q=t^3 the pure-cube cells have h|t, g=h^3 and d=(t/h)^3. For all t<=H the weighted sum for each h from the single-modulus estimate is at most a constant times
+
+    h^3 sum_{j<=H/h}(M/h+1+j^3) << M H h + H h^2 + H^4/h.
+
+Consequently all t<=H have total sampled moment <<M^eps n^7 (MH^2+H^4), already sufficient for the off-Farey example. The argument below extends this to mixed denominators at the larger radii (8).
+
+**Proof of (7).** Work with x^3 or with a separable cubic as above, and use exactly the valuation cells of sections 2 and 3. For fixed cell (h,r), g=gcd(q,h^k), q admissible means v_p(h)<=ceil(e/k) when p^e||q and supp(h) subset supp(q). Then h|g, and with i=v_p(h),
+
+    v_p(g/h)=min(e,ki)-i <= floor((k-1)e/k) <= b_k(e),
+
+because i<=e/k gives (k-1)i<=(k-1)e/k while i>=e/k gives e-i<=(k-1)e/k. When p does not divide h the exponent is zero. In the pure case there is only the r=0 cell for a given h. After Holder among the divisor-bounded number of cells per q, and the single-modulus input, the contribution summed over q for each cell is at most M^eps m^7 times
+
+    sum_{D_k(q)<=X, h admissible} (M g/h + g + q).
+
+We used L<=M/h+1 and lift factor g, so g<=q absorbs the last +1. The following two uniform bounds finish the estimate:
+
+    sum_{D_k(q)<=X} q                        <<_eps M^eps X^2,
+    sum_{D_k(q)<=X, h admissible} (g/h)     <<_eps M^eps X.
+
+For the first, q<=X^2 follows from b_k(e)>e/2, and for any delta>0 the series sum_q q^(1-delta)/D_k(q)^2 converges: each local exponent is <=-1-delta e and thus the Euler factor is 1+O_delta(p^(-1-delta)). For the second use q<=X^2 and sum (g/h)q^(-delta)/D_k(q) over all admissible q. At p not dividing h the nonconstant terms are bounded by sum_{e>=1}p^(-b_k(e)-delta e)<<_delta p^(-1-delta); at p dividing h they are at most sum_{e>=0}p^(-delta e)=O_delta(1) by the local inequality just proved. Hence the product is O_delta(1)^omega(h) <<_{eps,delta,P} M^eps uniformly because h has polynomial height. Choosing delta small yields the required losses. Sum over the cells by sum_{h,r}m<=M^eps n and m<=n. Deleted critical roots in the separable case contribute at most O(sum_{D_k(q)<=X}q).
+
+For the affine reduction of a double-critical cubic, scaling a/q by 1/(27a_lead^2) gives distinct rational points of denominator dividing 27a_lead^2 q. D_k(cq) <<_c D_k(q) for fixed c: b_k(e+1)-b_k(e) is bounded by 1, also at e=0. Hence the pure-cube result implies (7). For (8), group D_k(q) in dyadic [H,2H), integrate the uniform estimate over |beta|<=1/(M^2 H) to obtain <<M^eps n^7(H+M)/M^2 <=M^eps n^5 when n~sqrt(M), summing logs. Its measure is only O(M^(-1+eps)) by the first modulus-count bound. This does not give a global major/minor dichotomy for arbitrary A.
+
+### A distinction at the literal boundary in (8)
+
+Set A=p[1,p], M=p^2 again. Section 7 pays the peaks whose centers have denominator p^3, but it need not pay the whole eighth mass of this A. For fixed s=7 and p!=7, take the p^3 centers (j+1/7)/p^3, 0<=j<p^3. The sum at every center is sum_{t<=p}e(t^3/7) = (p/7)(1+6cos(2pi/7))+O(7), since the six unit cubes are three copies each of +/-1. Thus |F|>>p on the disjoint radius-c M^-3 intervals around these centers. A proportion 1-o(1) of the intervals are disjoint from (8) with its literal D_3(q)<=M cutoff:
+
+For fixed q count pairs of residues b(q) and translated centers whose separation is at most t_q=1/(M^2D_3(q))+cM^-3. Their unshifted differences lie on the circle lattice of spacing gcd(q,p^3)/(qp^3) with each attained gcd(q,p^3) times. Hence the count is O(p^3 q t_q+gcd(q,p^3)). Summing the first terms over D_3(q)<=M gives O(M^eps p), by (7)'s divisor counts sum q/D_3(q)<<M^(1+eps), sum q<<M^(2+eps). Also # {q:D_3(q)<=X}<<X M^eps by the proof of the h=1 bound. When v_p(q)=0,1,2 the gcd errors summed separately are therefore O(M^eps p^2), O(M^eps p^2), O(M^eps p^(5/2)), respectively, by multiplicativity and D_3(p)=p, D_3(p^2)=p^(3/2). If v_p(q)=3 only q=p^3 fits, and the center grids are separated by 1/(7p^3)>t_q for large p; exponents >=4 cannot fit. Total bad centers are o(p^3), establishing minor mass >>p^5. This does not obstruct enlarging the cutoff by a subpower, which admits any fixed extra denominator 7. It does forbid interpreting (8) as a universal strict-power-saving statement about its complement.
+
+### Coordinatewise optimality of the effective height *for estimate (7)*
+
+Suppose E is another multiplicative height of the form E(p^e)=p^b(e) with b(e)>0 independent of p, and that (7) holds with E and the displayed right side uniformly for every epsilon and all admissible M,n,X. Then b(e)>=(e+1)/2. Indeed take n=1 and M of order X. Every sampled term has absolute value 1. In particular include q=t^e with squarefree t<=Y=X^(1/b(e)); summing phi(t^e) gives >=Y^(e+1-o(1)). For example take primes t in [Y/2,Y] and use the standard Chebyshev prime count, or use positive lower density of squarefree integers in [1,Y] and phi(t)>=t^(1-o(1)). The purported right side is at most X^(2+eps), so b(e)>=(e+1)/2.
+
+For P(x)=x^3 one further necessarily has b(e)>=floor(2e/3). Choose q=p^e, i=ceil(e/3), A=p^i[1,n], M=p^i n, X=p^b(e) and n a sufficiently large fixed power of p so M>=X. Each of the phi(q) terms has magnitude n. Comparing p^e n^8 to the purported M^eps n^7 (X^2+M X) and sending epsilon arbitrarily small forces e<=i+b(e). For the class of separable cubics the same test for P(x)=x^2(x+1), i=ceil(e/2), forces b(e)>=floor(e/2), already implied by the modulus count. Thus the exponents b_k above cannot be individually reduced for the specified all-sets sampling bound with this right side. Different input-dependent inequalities or different target exponents are not ruled out.
