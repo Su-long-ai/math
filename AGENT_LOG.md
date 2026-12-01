@@ -619,3 +619,114 @@ the divisor barrier already proves that route cannot reach the dispersed high
 branch.
 
 Do not edit global \`STATUS.md\` or \`HANDOFF.md\` from this branch.
+
+
+## A08.13 — broad ordinary defect still permits linear active-row count
+
+A two-anchor extension of the Choudhry four-cube mechanism removes the last
+local concentration left by A08.12.
+
+Take
+[
+A=k^2+1,qquad B=k^2-1,qquad C=2k,qquad S=2k^2,
+]
+and a prime (p>3) with
+[
+k^4equiv-3pmod p.
+]
+Then
+[
+T=A^3+B^3=2k^2(k^4+3)
+]
+is a nonzero exact level divisible by (p).  For positive (u),
+[
+x=A+3Su^6-3Cu^3,qquad
+y=-B+3Su^6-3Cu^3,
+]
+[
+z=3Su^4-2Cu,qquad w=Cu
+]
+satisfy
+[
+x^3-y^3-z^3+w^3=T.
+]
+
+The exact gaps are
+[
+j=S,qquad j'=3Su^4-3Cu,
+]
+so
+[
+oxed{h_-=j-j'=S-3Su^4+3Cu}
+]
+is a strictly varying quartic on positive integer lifts.
+
+Modulo (p), the quantities
+[
+j',h_-,q,R,Delta,Omega,
+]
+the exceptional-slope numerator and the active-row residue are all nonzero
+bounded-degree polynomials after using (k^4=-3).  Their leading
+coefficients are nonzero for (p>3), so only (O(1)) parameter residues are
+locally bad.  Root-cube conflicts and row collisions also have bounded
+degree, hence a greedy independent set leaves (cp) parameters with
+globally distinct cube-score residues and distinct active rows.
+
+After lifting (u=p+ho), the exact (h_-)'s are pairwise distinct.  For
+(K) retained records,
+[
+n=4K,qquad R_p(T)ge K=n/4.
+]
+
+Thus the previous surviving local strengthening is also false:
+
+> generic first-prime secants + exact gap-pair near-injectivity + broad
+> ordinary-defect support do **not** force a sublinear active-row count by
+> local algebra alone.
+
+Explicit certificate:
+[
+p=157,qquad k=5,qquad T=31400.
+]
+Ten selected rows give forty globally cube-score-injective positive roots and
+ten distinct exact ordinary defects.
+
+Durable files:
+- `notes/a08-broad-defect-four-cube-lift.md`
+- `experiments/a08_broad_defect_four_cube_lift.py`
+- `checkpoints/a08-broad-defect-four-cube-lift.md`
+
+### Limitation / exponent ledger
+
+With (1le k<p) and (ple u<2p), the present lift has
+[
+Mll p^8.
+]
+It is therefore a **local algebraic sharpness obstruction**, not yet a
+critical-density (Masymp n^2) countermodel.
+
+## CURRENT FRONTIER UPDATE
+
+The local obstruction ladder is now exhausted one step further:
+
+1. generic first-prime geometry alone — linear active rows possible;
+2. exact ((t,j,j')) near-injectivity — still linear;
+3. broad exact (h_-) support — still linear.
+
+The first genuinely surviving discriminator is now quantitative:
+**ambient height/density and global signed cross-row coupling.**
+
+## NEXT (latest)
+
+Attack the height barrier rather than add another local genericity condition.
+
+1. Search lower-degree four-cube identities with a large first-prime divisor
+   and varying (h_-), especially degree (3) or lower.
+2. If no such family exists, prove a degree/height rigidity statement:
+   a polynomial fixed-level family satisfying the generic first-prime
+   package and broad (h_-) must have height too large to enter the
+   critical (Masymp n^2) branch.
+3. In parallel, test whether the A08.13 family can be compressed by choosing
+   shorter integer lifts without losing (cp) distinct rows.
+
+Do not edit global `STATUS.md` or `HANDOFF.md` from this branch.
