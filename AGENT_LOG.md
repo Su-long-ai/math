@@ -160,6 +160,45 @@ M^{o(1)}n^2
 ordered outer pair-pairs are resonant.  Almost all \(n^{4-o(1)}\) popular
 colored pairs are therefore nonresonant.
 
+
+### PROVED 6 — Jing–Wu surface energy upgrades colored shift support to \(n^{3-o(1)}\)
+
+For an outer pair \(U=(x,w)\), the moment point
+\[
+\Phi(U)=
+\bigl(s=x+w,\ u=x^2+w^2,\ T=P(x)+P(w)\bigr)
+\]
+lies on the irreducible cubic surface
+\[
+2T+a s^3-3asu-2bu-2cs-4d=0.
+\]
+Every affine line on this surface has constant \(s\): substituting a line
+with \(s=s_0+\lambda t\) leaves cubic coefficient \(a\lambda^3\), so
+\(\lambda=0\).
+
+Hence the active physical moment set meets every surface line in at most
+\(n\) points.  Jing--Wu's 2026 theorem
+\[
+E(X)\ll_\varepsilon\Lambda_F(X)|X|^{2+\varepsilon}
+\]
+therefore gives
+\[
+E_+(X)\ll n^{5+o(1)}
+\]
+for the \(n^{2-o(1)}\) active outer moment points.  Consequently
+\[
+|X-X|\ge n^{3-o(1)}.
+\]
+
+After trimming shifts with multiplicity \(>n^{1+\rho}\), only
+\(n^{4-\rho+o(1)}\) moment-pair mass is lost.  Thus the
+\(n^{4-o(1)}\) popular marked outer pair-pairs from checkpoint 4 still
+occupy
+\[
+\boxed{n^{3-o(1)}}
+\]
+distinct nonresonant \((\Delta t,\Delta h,\Delta q)\) shifts.
+
 ## IMPACT
 
 Checkpoint 2 turns the nondegenerate A04 bilinear branch from a qualitative
@@ -263,24 +302,22 @@ Checkpoint-2 commits:
 
 ## NEXT
 
-The live residual exposed by checkpoints 4--5 is now a weighted projection
-problem, not an algebraic resonance.
+Checkpoint 6 changes the scale of the live residual.
 
-For fixed nonresonant shift \((\tau,\alpha,\beta)\) and fixed resultant
-difference \(D\), the shifted normal form is an explicit surface
-\[
-Aq+Bt+H(h)=0,
-\]
-where \(A,B\ne0\) and \(H\) is cubic.
+The popular marked two-path family is now spread over
+\(n^{3-o(1)}\) nonresonant outer moment shifts, while every popular pair
+still has \(n^{2-o(1)}\) actual common neighbors and
+\(n^{3/2-o(1)}\) exact resultant-difference support.
 
-Immediate successor:
+Highest-yield successors:
 
-1. use the repository's global \((t,h,q)\) collision budget to quantify how
-   many distinct shift triples are forced by the \(n^{4-o(1)}\) popular
-   colored outer pairs;
-2. test the exact cubic surface against existing two-phase moment tools;
-3. search external literature only for a weighted theorem that applies to
-   this precise cubic graph / sparse occupied-cell projection.
+1. retain the quantitative Jing--Wu line parameter
+   \(\Lambda_F(X)\): if the active fixed-sum ruling occupancy is \(L\), then
+   the same proof gives shift support \(\gg n^{4-o(1)}/L\);
+2. test whether existing true pair-footprint / heavy-level trims force
+   \(L=o(n)\) on the actual high branch;
+3. otherwise search only for a weighted theorem that combines these
+   \(n^{3-o(1)}\) shift directions with the shifted-A03 cubic projection
+   \(Aq+Bt+H(h)=0\).
 
-Do not return to generic multiplicative energy, generic BSG, or generic
-zero-locus incidence: those avenues are already resolved or rejected.
+Generic one-shift incidence bounds are no longer competitive.
