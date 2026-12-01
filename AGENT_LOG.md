@@ -1796,3 +1796,67 @@ Keep the \(p\)-adic digit refinement but search only for theorems which
 preserve conditional/fibre weights \(1/N_g\) before squaring.  In parallel,
 audit sparse additive energy of polynomial/Fermat quotients and
 quotient-value fibres; ordinary square-modulus large sieve is closed.
+
+
+### REJECTED 28 — global projector/Fourier-complexity bounds miss the directional zero mode
+
+For the first-digit row matrix
+\[
+B_{g,j}=n_{g,j}/\sqrt{N_g},
+\]
+the live coarse zero mode is the horizontal displacement slice
+\[
+\mathcal E_{\rm hor}
+=
+n^{-4}\sum_\kappa
+\left|
+\sum_{g,j}B_{g,j}\overline{B_{g,j+\kappa}}
+\right|^2.
+\]
+It uses only
+\[
+\Delta g=0.
+\]
+
+The 2026 theorem *Additive energy and Fourier complexity of graphs* controls
+the full two-dimensional Fourier/projector collision energy and proves
+near-circulant stability only near its global extremum.
+
+Even in the ideal row-orthogonal case
+\[
+BB^\ast=I_m,
+\]
+the corresponding full-energy estimate gives only
+\[
+\mathcal E_{\rm hor}\lesssim
+\frac{p^2m}{n^4}\asymp m
+\]
+at \(p\asymp n^2\).  One bad A01 cell already has
+\[
+m\ge n^{1+\delta/2-o(1)},
+\]
+whereas the required per-prime scale is
+\[
+n^{-1+o(1)}.
+\]
+Thus the global-energy route is short by at least \(mn\), i.e. more than two
+powers of \(n\).
+
+A bad horizontal slice also does not force the projector into the paper's
+near-circulant stability regime; A08's abstract coherent-row examples rule
+out such a generic implication.
+
+Durable files:
+- notes/a09-projector-collision-slice-audit.md
+- checkpoints/a09-projector-collision-slice-audit.md
+
+Commits:
+- 97d3a37aa15bb0ce5ee124979254b8d9f11276d6
+- be1f5a88ecca6b62134bc480eaf0eafd7938f347
+
+## NEXT — updated after checkpoint 28
+
+Audit only directional/fibrewise/conditional additive-energy or Fourier-
+complexity theorems that preserve the distinguished slice
+\(\Delta g=0\).  Any theorem whose first step sums all displacement
+directions is automatically too weak at the live scale.
