@@ -343,3 +343,49 @@ W_square=-9,Delta Q_+,Delta Q_-
 ]
 and the nearly-simple A03 ((U,V)) pair code.  Repeated exact shifts are no
 longer a viable obstruction.
+
+
+## UPDATE — line-free fixed-level compressed-cell energy
+
+A third near-Sidon pair code is now proved in
+`notes/a07-fixed-level-compressed-cell-energy.md`.
+
+On one fixed depressed scalar level,
+[
+12R=h^4+4kappa h^2+3q^2-4	au h.
+]
+The resulting irreducible quartic graph surface in ((h,q,R)) contains no
+nonconstant affine line: the line parameter's (t^4), then (t^2), then
+(t) coefficients successively force the (h,q,R) directions to vanish.
+
+Therefore the Jing--Wu surface-energy theorem already audited by A09 applies
+with line occupancy factor (1).  If (m) actual records lie on this fixed
+level and (M_	au(d)) counts record pairs with raw compressed shift
+[
+d=(Delta h,Delta q,Delta R),
+]
+then fixed-cell multiplicity plus Jing--Wu gives
+[
+sum_dM_	au(d)^2ll M^eta m^{2+arepsilon}.
+]
+Consequently
+[
+#operatorname{supp}(Delta h,Delta q,Delta R)
+gg M^{-eta}m^{2-arepsilon}.
+]
+
+On a bad level, after deleting (o(m^2)) pairs, every surviving compressed
+shift can also be required to have multiplicity at most (m^ho).
+
+### Durable additions
+
+- notes/a07-fixed-level-compressed-cell-energy.md
+- experiments/a07_fixed_level_compressed_cell_energy_checks.py
+- checkpoints/a07-fixed-level-compressed-cell-energy.md
+
+### Current NEXT
+
+Repeated exact labels are now eliminated in three different pair coordinate
+systems.  The next useful gain must exploit compatibility, or the
+multi-star/root-provenance structure of a superlinear level; another
+single-code energy theorem is unlikely to move the exponent.
