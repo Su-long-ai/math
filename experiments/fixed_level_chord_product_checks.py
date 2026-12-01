@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Finite exact checks for the A07 fixed-level chord-product theorem."""
+
+from collections import defaultdict
+from itertools import product
+
+
+def f(x, kappa):
+    return x**3 + kappa*x
+
+
+def audit(A, kappa):
+    fibres = defaultdict(int)
+    nonres_fibres = defaultdict(int)
+    resonant_by_level = defaultdict(int)
+    resonant_gap_pairs = defaultdict(set)
+
+    for u1, u2, u3, u4 in product(A, repeat=4):
+        if len({u1, u2, u3, u4}) != 4:
+            continue
+
+        d1 = u1-u2
+        d2 = u3-u4
+        if d1 == 0 or d2 == 0:
+            continue
+
+        s1 = u1+u2
+        s2 = u3+u4
+        tau = f(u1, kappa)-f(u2, kappa)-f(u3, kappa)+f(u4, kappa)
+        if tau == 0:
+            continue
+
+        J = d1*d2
+        K = 4*tau-d1**3+d2**3-4*kappa*(d1-d2)
+
+        assert 4*tau == (
+            d1*(d1*d1+3*s1*s1+4*kappa)
+            - d2*(d2*d2+3*s2*s2+4*kappa)
+        )
+        assert 3*d1*s1*s1-3*d2*s2*s2 == K
+
+        fibres[(tau, J)] += 1
+
+        if K:
+            nonres_fibres[(tau, J)] += 1
+        else:
+            h = d1-d2
+            g = d1+d2
+            assert h != 0
+            assert 16*tau == h*(3*g*g+h*h+16*kappa)
+            assert (16*tau) % h == 0
+            resonant_by_level[tau] += 1
+            resonant_gap_pairs[tau].add((d1, d2))
+
+        # Chord determinant / resultant identity.
+        h = d1-d2
+        R = (u1-u2)*(u1-u3)*(u4-u2)*(u4-u3)
+        Delta = d1*d2*(s2-s1)
+        assert Delta*Delta == J*(J*h*h+4*R)
+
+    return {
+        "records": sum(fibres.values()),
+        "levels": len({t for t, _ in fibres}),
+        "max_full_fixed_J_fibre": max(fibres.values(), default=0),
+        "max_nonres_fixed_J_fibre": max(nonres_fibres.values(), default=0),
+        "max_resonant_level_mass": max(resonant_by_level.values(), default=0),
+        "max_resonant_gap_pairs": max(
+            (len(v) for v in resonant_gap_pairs.values()), default=0
+        ),
+    }
+
+
+if __name__ == "__main__":
+    fixtures = [
+        (list(range(-4, 5)), 0),
+        (list(range(-5, 6)), 2),
+        (list(range(1, 9)), -3),
+        ([-7, -4, -1, 2, 5, 9], 5),
+    ]
+    for A, kappa in fixtures:
+        print("PASS", "kappa=", kappa, audit(A, kappa))
+    print("fixed-level chord-product regressions: PASS")
