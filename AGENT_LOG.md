@@ -1982,3 +1982,59 @@ sa-rb=\tau
 \]
 when both pairs \((s,a)\), \((r,b)\) come from the same physical cubic
 two-root map, and keep the genuine first-prime projective slope relation.
+
+
+### REJECTED 31 — modern finite-field spectral incidence stops exactly at the A02 positive barrier
+
+A02's normalized three-code incidence already satisfies
+\[
+\sum_{\tau,c\ne0}
+|\mathcal N_{\tau,c}|^2
+\ll n^{-1+o(1)},
+\]
+while the final signed target is
+\[
+n^{-2+o(1)}.
+\]
+
+Yao Zhi's October 2026 spectral incidence theorem reaches the Vinh scale
+\[
+q^{1/2}\sqrt{|\mathcal P||\Omega|}
+\]
+when the intrinsic coefficient curve has degree at most two.  This is the
+optimistic algebraic regime for A02's quadratic cofactor/potential maps.
+
+At the genuine first-prime scale
+\[
+q=p\asymp n^2,
+\]
+the Vinh coefficient is
+\[
+q^{1/2}=n,
+\]
+exactly the one missing factor between the positive \(n^{-1}\) estimate and
+the signed \(n^{-2}\) endpoint.
+
+Arala--Chow's 2026 \(q^{5/6}\) non-diagonal polynomial incidence is weaker
+in the live sparse regime: the physical point-set product is only
+\(\asymp q^2\), below the \(q^{11/3}\) mixing threshold.
+
+Therefore generic spectral incidence, even with the best quadratic
+coefficient-curve theorem currently available, cannot cross the live
+barrier.  The remaining theorem must use signed physical coefficients,
+exact integer shift, reciprocal row weights, or shared-root provenance
+before absolute values.
+
+Durable files:
+- notes/a09-finite-field-spectral-incidence-barrier.md
+- checkpoints/a09-finite-field-spectral-incidence-barrier.md
+
+Commits:
+- b3185d8bf47736658338e1b7e0d6854fcd6b87e2
+- 6d5d1d6d5fd3e9afc3ef24948cb23769a8183b04
+
+## NEXT — updated after checkpoint 31
+
+Search only for signed/bilinear incidence or large-sieve theorems whose
+coefficient cancellation survives before the Vinh spectral absolute-value
+step.  Generic positive incidence at \(q^{1/2}\) is now closed as a route.
