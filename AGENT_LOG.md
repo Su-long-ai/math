@@ -8,6 +8,24 @@ Workstream: Quartic resultant incidence
 
 ## CLAIM
 
+**NEW PROVED CUT.**  For same-level cells (p=(h,q,R)),
+(p'=(H,Q,R')), the tangent excess
+[
+\mathcal E_p(p')
+=12(R'-R)-4(h^3-t)(H-h)-6q(Q-q)
+]
+satisfies
+[
+\mathcal E_p(p')
+=(H-h)^2(H^2+2hH+3h^2)+3(Q-q)^2.
+]
+The complete interval branch (\mathcal E_p(p')\le K) has mixed count
+[
+O(M^\eta n^4(1+K^{3/4})).
+]
+Thus (K=n^{4/3}) is target-scale, and an (n^{5+\delta}) excess may be
+trimmed to (\mathcal E_p(p')>n^{4/3+\delta}) at a power saving.
+
 **PROVED (branch-local structural theorem).** For fixed scalar level \(t\), on
 \[
 12R=h^4+3q^2-4th,
@@ -96,13 +114,20 @@ derive a generic incidence saving.
 
 ## DURABLE FILES
 
+- `notes/a02-tangent-excess-incidence-cut.md`
+- `experiments/a02_tangent_excess_checks.py`
+- `checkpoints/a02-tangent-excess-cut.md`
+
 - \`notes/a02-quartic-resultant-low-degree-geometry.md\`
 - \`experiments/a02_quartic_surface_sections.py\`
 - \`checkpoints/a02-quartic-low-degree-sections.md\`
 
 ## NEXT
 
-Attack the two-cell difference surface:
+The near-tangent region is now paid.  Attack the **large tangent-excess**
+two-cell difference surface jointly with the already forced large
+resultant-difference, large reduced-ratio and cross-gap nondivisibility
+conditions:
 \[
 12(R-R')=(h-h')\bigl(h^3+h^2h'+hh'^2+h'^3-4t\bigr)
           +3(q-q')(q+q').
