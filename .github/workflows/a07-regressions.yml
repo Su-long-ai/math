@@ -10,6 +10,7 @@ on:
       - "experiments/a07_central_hyperplane_checks.py"
       - "experiments/a07_primitive_determinant_conductor_checks.py"
       - "experiments/a07_short_crossing_fixed_level_checks.py"
+      - "experiments/a07_first_prime_padic_depth_checks.py"
       - ".github/workflows/a07-regressions.yml"
   workflow_dispatch:
 
@@ -37,3 +38,5 @@ jobs:
         run: python experiments/a07_primitive_determinant_conductor_checks.py
       - name: Short-crossing fixed-level checks
         run: python experiments/a07_short_crossing_fixed_level_checks.py
+      - name: First-prime p-adic depth checks
+        run: python experiments/a07_first_prime_padic_depth_checks.py
