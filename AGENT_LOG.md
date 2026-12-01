@@ -1701,3 +1701,98 @@ quotients at support size \(p^{1/2+o(1)}\).
 If no such theorem exists, derive the second quotient digit directly and
 test whether A01's tiny score rows create a bounded-degree
 mod-\(p^2\) relation with divisor-sized physical fibres.
+
+
+### PROVED 27 — first quotient digit is the \(p^2\)-score refinement; ordinary square-modulus large sieve is two powers short
+
+For a chord score
+\[
+S=g+pk,
+\]
+the pair
+\[
+(g,k\bmod p)
+\]
+is exactly the residue of \(S\) modulo \(p^2\).  Grouping exact carries by
+their first digit gives a positive coarse energy dominating the exact carry
+energy.
+
+If
+\[
+S_{g,a}
+=
+\sum_{c\in\mathcal R_g}e_p(a\,k(c)),
+\]
+then with
+\[
+F_{p,c}
+=
+\sum_{x\in A}e_{p^2}(cP(x))
+\]
+one has the exact identity
+\[
+\boxed{
+\sum_g|S_{g,a}|^2
+=
+\frac1p\sum_{b\bmod p}|F_{p,a+bp}|^4.
+}
+\]
+
+Dropping the favorable reciprocal row normalization and applying Jensen gives
+\[
+\sum_\kappa W_p^{[1]}(\kappa)^2
+\le
+\frac1{n^4p^2}
+\sum_{\substack{c\bmod p^2\\(c,p)=1}}|F_{p,c}|^8+\frac1p.
+\]
+
+Writing
+\[
+F_{p,c}^4
+=
+\sum_m\alpha_m e_{p^2}(cm)
+\]
+gives
+\[
+\sum_m|\alpha_m|^2=E_8(P,A),
+\]
+and the coefficient length is
+\[
+N\asymp M^3\asymp Q^3
+\]
+for the first-prime scale \(p\asymp Q\asymp M\).
+
+Even Zhao's conjecturally optimal square-modulus large sieve would then yield
+only
+\[
+\sum_{p,\kappa}W_p^{[1]}(\kappa)^2
+\ll
+Q^{-1+o(1)}E_8(P,A)
+\asymp
+n^{3+o(1)}
+\]
+at the desired scalar eighth scale, while the colored endpoint requires
+\(n^{1+o(1)}\).
+
+Baier's October 2026 conditional improvement under Hooley \(R^*\) still has
+an extra \(Q^{1/3}=n^{2/3}\) loss at the same critical point.
+
+Therefore the ordinary square-modulus large-sieve route is rejected even
+conjecturally after the row geometry is discarded.  Any useful \(p^2\)-level
+input must preserve the reciprocal row projection before the fourth-order
+squaring.
+
+Durable files:
+- notes/a09-p2-digit-large-sieve-audit.md
+- checkpoints/a09-p2-digit-large-sieve-audit.md
+
+Commits:
+- eefdd725bea1bc40d2adf3e5cb890c06d09c618b
+- 5b00e95f517f06f815e9314a2b3f5ac1dc69551e
+
+## NEXT — updated after checkpoint 27
+
+Keep the \(p\)-adic digit refinement but search only for theorems which
+preserve conditional/fibre weights \(1/N_g\) before squaring.  In parallel,
+audit sparse additive energy of polynomial/Fermat quotients and
+quotient-value fibres; ordinary square-modulus large sieve is closed.
