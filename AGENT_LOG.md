@@ -905,3 +905,28 @@ control their grouped cross-energy without paying an (ell^1) row sum.
 Thus A08's highest-value successor is now to search for a sharp obstruction
 to that Hilbert row grouping.  Generic sum-product without the record graph
 is no longer the right target.
+
+
+### A08.13 height correction
+
+The original A08.13 note used \(u=p+\rho\) and recorded the coarse
+\(M\ll p^8\) height.  This is unnecessary.  Restricting parameters
+directly to
+\[
+1\le u\ll\sqrt p
+\]
+still leaves \(\gg\sqrt p\) locally good values, and the same
+bounded-degree conflict graph extracts \(K\gg\sqrt p\) globally
+cube-score-injective, distinct-row records.  Positivity holds for all
+\(k\ge2,u\ge1\).
+
+Thus
+\[
+n=4K\asymp\sqrt p,qquad p\asymp n^2,
+\]
+while
+\[
+\boxed{M\ll p^5\asymp n^{10}.}
+\]
+So the broad-\(h\) obstruction is three powers of \(p\) denser than
+first recorded, but still noncritical.
