@@ -282,6 +282,67 @@ and
 This improves A03's previous \(n^{5-o(1)}\) support /
 \(n^{11+o(1)}\) energy by one full power of \(n\).
 
+
+### PROVED 9 — Hu threefold energy gives \(n^{6-o(1)}\) raw compressed-cell differences
+
+The full compressed-cell set
+\[
+(t,h,q,R)
+\]
+lies on the irreducible threefold
+\[
+4ht+12aR-3aq^2-4bhq-ah^4-4ch^2=0.
+\]
+
+A09 adapted Hu's 2026 two-crossing variety-energy recurrence to this
+specific physical threefold.
+
+Top-level geometry:
+- \(\dim(V-V)=4\), hence \(\sigma(V)=2\) and intrinsic exponent \(7/3\);
+- the translation stabilizer is trivial;
+- there are no exceptional top-level translations;
+- \(V\) contains no affine plane;
+- every affine line fixes \((h,q)\).
+
+For a genuine marked record, fixing \(h,q\) and one endpoint \(z\) gives
+the exact factorization
+\[
+(x-h-z)(w-h-z)
+=
+\frac{2hz+h^2-q}{2}.
+\]
+Divisor counting, including the single possible zero-right-side exception,
+shows that every affine compressed-cell line contains at most
+\[
+L=M^{o(1)}n
+\]
+occupied genuine cells.
+
+Hu's cell recurrence plus Jing--Wu on the two-dimensional partition wall
+then gives
+\[
+E_+(C)
+\ll
+L^{2/3}|C|^{7/3+\varepsilon}.
+\]
+The marked heavy family has
+\[
+|C|=n^{4-o(1)},
+\]
+so at \(M=n^{2+o(1)}\)
+\[
+\boxed{E_+(C)\le n^{10+o(1)}},
+\qquad
+\boxed{|C-C|\ge n^{6-o(1)}}.
+\]
+
+Thus the original raw exact code
+\[
+(\Delta t,\Delta h,\Delta q,\Delta R)
+\]
+already has \(n^{6-o(1)}\) support, matching checkpoint 8's centered-code
+scale.
+
 ## IMPACT
 
 Checkpoint 2 turns the nondegenerate A04 bilinear branch from a qualitative
@@ -385,28 +446,24 @@ Checkpoint-2 commits:
 
 ## NEXT
 
-The strongest current exact code is now the centered one:
-\[
-n^{6-o(1)}
-\text{ distinct }
-(\Delta t,\Delta h,\Delta q,W_\square)
-\]
-with joint energy \(n^{10+o(1)}\).
+Both the raw and centered exact four-coordinate codes now have
+\(n^{6-o(1)}\) support and \(n^{10+o(1)}\)-scale energy.
 
-Continue on two precise interfaces only:
+The only high-value external target left is **assigned-prime modular
+correlation**.
 
-1. **cross-prime attachment:** combine this near-minimal centered/shift code
-   with A02's natural coordinates and first-prime numerator bridge.  The
-   missing theorem must couple the genuine prime mark to the exact centered
-   code; another one-label energy bound is not competitive.
-2. **Hu-2026 compressed-cell threefold audit:** for
-   \[
-   4ht+12aR-3aq^2-4bhq-ah^4-4ch^2=0,
-   \]
-   the top-level intrinsic exponent is \(7/3\), the global stabilizer is
-   trivial, and the only affine lines are fixed-\((h,q)\) lines.  Quantify
-   the finite-degree flag loss.  Use Hu only if it beats checkpoint 8 after
-   that loss; otherwise record the exact fixed-\((h,q)\) barrier and reject
-   it as a complete successor.
+Latest A02 input closes the colored mass-transfer side:
+same-prime, same-level cross-switch mass is
+\(n^{5+\delta/2-o(1)}\) at fixed ratio, and already forces
+\(n^{1+\delta/2-o(1)}\) exact centered \(W_\square\)-values.
+Its surviving obstruction is exactly that many exact \(W_\square\)'s may
+collapse modulo their own prime colors.
 
-Do not return to generic BSG, multiplicative energy, or uncolored incidence.
+A01's first-prime walk is row-normalized by the common exact-score residue.
+Before invoking any Kloosterman theorem, rewrite that row normalization as a
+finite Fourier/operator identity and determine whether a genuine
+modulus-coupled large sieve exists for the resulting operator.
+
+Reject scalar/bilinear Kloosterman theorems unless the actual first-prime
+operator is first converted to their kernel without losing the row
+normalization.
