@@ -1020,3 +1020,58 @@ The next A08 task is to test whether A01/main's **mutual-Sidon row family +
 medium/small row sizes + common physical cubic-difference provenance** can
 still exhibit sharp coherent cross-carry covariance, or whether root
 provenance finally forces cancellation.
+
+
+## A08.18 — mutual-Sidon/Hilbert data alone cannot control the zero mode
+
+The latest main theorem gives the correct pairwise mutual-Sidon energy for
+every pair of nonzero score rows.  This still cannot by itself close the
+A01 zero mode.
+
+Abstract extremizer: take (m=n^2/2) rows, each with
+[
+N_g=2,qquad {omega_g,omega_g+T}.
+]
+Every exact score can have multiplicity one.  Any two-point potential sets
+automatically satisfy
+[
+sum_d r_{g,h}(d)^2ll N_gN_h
+]
+and hence the correct pairwise mixed fourth-moment scale.  Nevertheless
+[
+W(T)=1/4,qquad
+sum_{t
+e0}W(t)^2ge1/8.
+]
+Therefore row sizes, reciprocal normalization, exact multiplicity,
+pairwise mutual-Sidon and pairwise Hilbert bounds are logically insufficient.
+The missing theorem must use genuinely multirow physical provenance.
+
+The new A08.17 physical critical-height family behaves completely
+differently.  At (p=10007), (n=352), using all (123552) ordered cubic
+chords, the exact score-row decomposition has (10006) nonzero rows of size
+(2)--(26), and
+[
+sum_{t
+e0}W_p(t)^2
+=
+2.38102239234cdot10^{-6}
+=
+0.2950181985,n^{-2}.
+]
+Thus the first actual (Masymp n^2) active-row-sharp model lies one full
+factor below the required (n^{-1}) zero-mode target.
+
+Durable files:
+- `notes/a08-mutual-sidon-zero-mode-obstruction.md`
+- `experiments/a08_zero_mode_mutual_sidon_audit.py`
+- `checkpoints/a08-mutual-sidon-zero-mode-obstruction.md`
+
+### Updated successor
+
+Explain the (n^{-2}) behavior of the affine physical model symbolically.
+Try to prove that for a generic affine fixed-level direction at critical
+height, exact cross-row carry collisions have bounded (or subpower)
+multiplicity once the root-type pair is fixed.  If successful, extract the
+precise multirow cubic-provenance property that is absent from the abstract
+two-point extremizer and can feed A01/A09.
