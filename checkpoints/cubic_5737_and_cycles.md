@@ -3292,3 +3292,48 @@ controls coherently matched score classes, and the explicit
 true counterexamples prevent silently imposing such coupling.
 A longer rainbow extraction gives real exact records with
 recoverable erased roots, but no sufficient global upper yet.
+
+
+## Follow-on: arbitrary-height fixed primes, sextic obstruction, and weighted true books
+
+The complete pure even chart remains closed, and the **main scalar
+residual remains OPEN**. On genuinely sheared degree-nine shared
+curves the physical Weierstrass remainder modulo \(p\) is kept to
+degree at most three in one coordinate when the score is a unit;
+one exact quartic jet certificate gives the crucial local
+multiplicity at most four. The simple ramified score permits a
+weighted conic/osculation substitute at \(v_p(L)=1\). For score
+depth at least three, use Zhao's cubic-modulus large sieve and the
+actual low-modulus partner box. The free-prime confluent determinant
+uses many different \(p^2\) labels at one real source but still
+requires a quantitative archimedean/p-adic jet cost. Next use
+the cone algebra and semistable boundary geometry at true score
+depth two, then separately handle the high-height free-prime sum.
+Do not re-open already paid flat/even directions.
+
+At exact ternary star level \(K\) the actual binary norm prunes
+all bounded prescribed cubeclass menus. The rational normalized
+degree-six polynomial identities force \(P_8(A)P_{40}(A)=0\)
+over \(\mathbb Q\), but neither homogeneous polynomial has
+a primitive projective zero modulo 7; exact Singular ideal
+membership and Lean finite projective verifiers both passed.
+Thus even the previously unclosed noncyclic rational sextic is
+impossible at genuine noncube score; after class \(2\) is also
+pruned the minimum possible polynomial degree is nine, not
+a claim of existence at degree nine.
+
+On the exact signed side the full fourth lower now consists of
+robust two-star books with polynomially many real leaves.
+Individual stars are tame and low-digit lanes/actual scores
+supply further divisor cuts. Fixed exact \(\Lambda,D\) and a
+seventh native difference digit restore true endpoint data even
+without knowing terminal lanes. At equal derivatives the
+overlap can be absolutely recovered; independently marked
+native primes supply a second actual conductor. The general
+same-native, different-derivative sector contains the lattice
+area floor as well as the common exact score correlation.
+A possible next structural handle is the actual short c-gap
+support of both books, rather than imposing small conductors
+or small ordinary differences from modular similarity alone.
+No unrestricted \(M^\eta n^5\) or general fixed-\(\ell\) result
+is claimed.
