@@ -94,6 +94,7 @@ def audit(A, kappa, tau, H):
     close_pairs = sum(1 for x in A for y in A if x != y and abs(x-y) <= H)
     assert close_pairs <= len(A)*mu
     assert close_pairs <= 3*bin_l2(A, H)
+    assert close_pairs <= 2*len(A)*(2*H+1)
     return len(short), len(long), mu, max(map(len, fibres.values()), default=0)
 
 
