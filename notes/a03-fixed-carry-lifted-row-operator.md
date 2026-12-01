@@ -1,54 +1,99 @@
-# A03 — fixed-carry lifted row operator is already subpower before the h-zero projection
+# A03 — fixed-carry modular lifted row operator is subpower before the h-zero projection
 
 Status: **PROVED.**
 
+This is the first-prime version of the lifted operator audit.
+
 Checkpoint 30 gave an n-scale physical row-family large sieve after the
-ordinary-defect / cross-pair coordinate had already been projected away.
-Checkpoint 31 identified that projection as the exact source of the n-loss.
+ordinary-defect coordinate had already been projected away. Checkpoint 31
+identified that projection as the source of the n-loss.
 
-This note proves the complementary operator statement:
+Here we retain the genuine modular three-code
 
-> at one fixed exact carry t, if the ordinary defect h is retained together
-> with the two cross-pair potential sums (A,B), the normalized row-family
-> operator has only subpower squared norm.
+(Abar,Bbar,hbar) in F_p^3
 
-Thus there is no hidden row-family loss before the h-zero mode.
+at one fixed nonzero exact carry t with p|t. On the cleaned core p does not
+divide h, so A03 checkpoint 12 gives an absolute fibre bound 8 for this
+MODULAR code. The normalized row-family operator therefore has only
+subpower squared norm before the hbar-zero projection.
 
-## 1. Fixed-t lifted code
+## 1. Fixed-t modular lifted code
 
 Fix one genuine first prime p and one nonzero exact carry t divisible by p.
 
 For one score row g let R_g be its actual chord set and N_g=|R_g|.
 
 For a same-row carry pair
-e=(x,y), f=(z,w)
+
+e=(x,y), f=(z,w),
+
 with
+
 P(x)-P(y)-P(z)+P(w)=t,
+
 re-pair as
+
 U=(x,w), V=(y,z)
-and define
-A=phi(x)+phi(w),
-B=phi(y)+phi(z),
-h=x-y-z+w=(x+w)-(y+z).
 
-For arbitrary weights |a_e|<=1, put Q_{g,t}(A,B,h) equal to the weighted
-sum over all ordered same-row chord pairs realizing the fixed code
-(t,A,B,h).
+and define the first-prime residues
 
-A03 checkpoint 11 proves the global physical fibre bound
+Abar = phi(x)+phi(w) mod p,
+Bbar = phi(y)+phi(z) mod p,
+hbar = x-y-z+w mod p,
 
-sum_g #{(e,f): (t,A,B,h) fixed} <= 8.              (1)
+where
+
+phi(u)=3a u^2+2b u.
+
+The standard first-prime cleanup removes p|h. Thus every retained record
+has
+
+hbar != 0.                                           (1)
+
+For arbitrary chord weights |a_e|<=1, let
+
+Q_{g,t}(Abar,Bbar,hbar)
+
+be the weighted sum over ordered same-row chord pairs realizing the fixed
+exact carry t and the displayed modular code.
+
+## 2. The modular code has absolute fibre 8 over all rows
+
+A03 checkpoint 12 proves that, whenever
+
+p does not divide 6a,
+t == 0 mod p,
+hbar != 0,
+
+the residue system with fixed
+
+(Abar,Bbar,hbar)
+
+has at most eight quadruple solutions in F_p^4.
+
+On the injective first-prime root core, each residue quadruple has at most
+one physical lift in each slot. Hence, even after imposing the additional
+exact condition that the carry equals the chosen integer t,
+
+sum_g
+#{(e,f): exact t and fixed (Abar,Bbar,hbar)}
+<= 8.                                                (2)
 
 Therefore
 
-sum_g |Q_{g,t}(A,B,h)| <= 8.                       (2)
+sum_g |Q_{g,t}(Abar,Bbar,hbar)| <= 8.               (3)
 
-## 2. One row has only D N_g exact-t transitions
+This is the correct first-prime input. No exact A,B assumption is being made.
+
+## 3. One row has only D N_g exact-t transitions
 
 Let
 
-D = sup_{omega!=0} #{(x,y) in A^2: P(x)-P(y)=omega}
-  = M^{o(1)}.
+D =
+sup_{omega!=0}
+#{(x,y) in A^2: P(x)-P(y)=omega}
+=
+M^{o(1)}.
 
 For a fixed first chord e in row g, the second chord has one prescribed
 nonzero exact score difference t, hence at most D physical lifts.
@@ -57,15 +102,15 @@ Consequently
 C_g(t)
 =
 #{(e,f) in R_g^2: omega(e)-omega(f)=t}
-<= D N_g.                                           (3)
+<= D N_g.                                           (4)
 
 Thus
 
-sum_{A,B,h}|Q_{g,t}(A,B,h)|
-<= C_g(t)
-<= D N_g.                                           (4)
+sum_{Abar,Bbar,hbar}
+|Q_{g,t}(Abar,Bbar,hbar)|
+<= D N_g.                                           (5)
 
-## 3. Dyadic normalized Schur bound
+## 4. Dyadic normalized Schur bound
 
 Restrict to rows in one dyadic range
 
@@ -73,60 +118,81 @@ H <= N_g < 2H.
 
 Define
 
-B_{t,H}((A,B,h),g)
+B_{t,H}((Abar,Bbar,hbar),g)
 =
-Q_{g,t}(A,B,h)/N_g.                                 (5)
+Q_{g,t}(Abar,Bbar,hbar)/N_g.                       (6)
 
-For one code row (A,B,h), (2) gives
+For one modular code row, (3) gives
 
-sum_g |B_{t,H}((A,B,h),g)| <= 8/H.                 (6)
+sum_g |B_{t,H}((Abar,Bbar,hbar),g)|
+<= 8/H.                                             (7)
 
-For one score-row column g, (4) gives
+For one score-row column g, (5) gives
 
-sum_{A,B,h}|B_{t,H}((A,B,h),g)| <= D.              (7)
+sum_{Abar,Bbar,hbar}
+|B_{t,H}((Abar,Bbar,hbar),g)|
+<= D.                                               (8)
 
-Schur's test therefore yields
+Schur's test yields
 
-||B_{t,H}||_{l2(g)->l2(A,B,h)}^2 <= 8D/H.           (8)
+||B_{t,H}||_{l2(g)->l2(F_p^3)}^2
+<= 8D/H.                                            (9)
 
-Every active nonzero-carry row has H>=2, so in particular
+Every active nonzero-carry row has H>=2, so
 
-||B_{t,H}||^2 <= 4D = M^{o(1)}.                     (9)
+||B_{t,H}||^2 <= 4D = M^{o(1)}.                    (10)
 
 The norm improves as the physical row size grows.
 
-## 4. Fourier form
+## 5. Fourier form
 
-Fourier transform in the finite-field potential variables A,B and in any
-chosen exact/additive model of the h-coordinate is unitary after the
-corresponding Plancherel normalization.
+The finite-field Fourier transform in
 
-Therefore (8) is the lifted fixed-t family large sieve at the natural
-orthogonality scale.
+(Abar,Bbar,hbar)
 
-It is much stronger than checkpoint 30's n-scale theorem because the one
-physical coordinate responsible for the n bucket has not been forgotten.
+is unitary after the standard p^{-3/2} normalization. Therefore (9) is a
+true first-prime family large sieve at the natural orthogonality scale.
 
-## 5. Exact relationship to checkpoint 30
+This is stronger than checkpoint 30's n-scale theorem precisely because the
+modular ordinary-defect coordinate has not been projected away.
+
+## 6. Exact relationship to checkpoint 30
 
 Projecting
 
-(A,B,h) -> (A,B)
+(Abar,Bbar,hbar) -> (Abar,Bbar)
 
-sums all h-slices.
+sums the hbar-slices.
 
-The global fixed-(t,A,B) physical fibre is only O(n), and checkpoint 30's
-Schur argument correspondingly has squared norm O(n).
+For fixed exact t and fixed modular (Abar,Bbar), the direct physical
+completion argument gives O(n) possible records. This is the bucket which
+reappears after the projection and is responsible for the n-scale Schur
+constant.
 
-Thus the chain is exact:
+Thus the operator chain is
 
-lifted fixed-t code: M^{o(1)}
-    -- project h -->
-physical row family: n^{1+o(1)}.                  (10)
+modular lifted fixed-t code: M^{o(1)}
+        -- sum hbar -->
+projected first-prime row family: up to n^{1+o(1)}.  (11)
 
-There is no intermediate unidentified loss.
+There is no hidden induced-sheaf or row-family loss before this single
+projection.
 
-## 6. Interface with A09 colored defect dispersion
+## 7. Exact versus modular fibres
+
+For clarity, A03 has two separate constant-fibre statements.
+
+1. Exact checkpoint 11:
+   fixed integer (t,A,B,h) has at most eight actual lifts.
+
+2. Modular checkpoint 12:
+   on p|t and p not dividing h, fixed
+   (Abar,Bbar,hbar) in F_p^3 has at most eight residue/physical lifts.
+
+The present theorem uses statement 2. The exact theorem is compatible but is
+not needed for the first-prime operator.
+
+## 8. Interface with A09 colored defect dispersion
 
 A09 proves
 
@@ -134,29 +200,31 @@ sum_{p,t,h} m_{p,t,h}^2
 << n^{5-rho+o(1)},
 rho=1/23750,
 
-so the surviving same-(p,t) mass is broad in h.
+so the surviving same-(p,t) mass is broad in the exact ordinary defect and,
+because |h|=O(M) with p=M^{1-o(1)}, also cannot be explained by one modular
+hbar fibre after the standard p-divisible-shift cleanup.
 
-The present theorem says every individual lifted h-slice is already
+The present theorem says every lifted modular hbar-slice is already
 operator-controlled at subpower scale.
 
-The only missing theorem is therefore a way to control the coherent SUM of
-many such h-slices at the physical zero h-frequency.
+The only missing theorem is a way to control the coherent SUM of many
+hbar-slices at the physical zero h-frequency.
 
-Positive broadness alone is not enough; the required gain must use signed
-phases, lifted-root provenance, or the superlinear number of tiny row
+Positive broadness alone does not imply cancellation; the gain must use the
+signed/common-root structure or the superlinear collection of tiny row
 colors.
 
-## 7. Next
+## 9. Next
 
-Work only on the projection
+Work only on
 
-sum_h B_{t,H}(A,B,h).
+sum_{hbar} B_{t,H}((Abar,Bbar,hbar),g).
 
-The two viable inputs that have not yet been combined are:
+The two live inputs not yet combined at this projection are:
 
-1. A09's power-saving colored h-collision bound;
-2. A01/A02's lifted-root normal form, where one exact carry becomes one
-   fixed vector on the n-point graph and the active horizontal colors are
-   superlinear.
+- A09's power-saving colored ordinary-defect collision theorem;
+- A01/A02's lifted-root normal form, where the common exact carry becomes
+  one fixed vector on an n-point lifted graph and the horizontal row colors
+  are superlinear.
 
-Any further theorem before this projection is redundant.
+Any further local theorem before this projection is redundant.
