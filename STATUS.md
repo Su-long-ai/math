@@ -1,5 +1,10 @@
 # STATUS
 
+## Latest checkpoint: first-prime heavy marks are smooth generic secants
+
+[Generic first-prime smooth secants](checkpoints/generic-first-prime-smooth-secants.md): the one-prime heavy-mass inverse can be strengthened at no exponent cost. After shrinking only the fixed constant in the first-prime interval, the retained heavy records may be required to satisfy (p\nmid hqR) and a nonzero chord slope determinant (Delta=(x-y)(z-w)((z+w)-(x+y))). The two first chords lie on the same smooth projective finite-field score cubic; at most two singular score residues occur and their total normalized mass is negligible. Thus the remaining A01/A02 interface is a genuine cross-prime dispersion/incidence problem on smooth nondegenerate secants, not a singular/vertical cleanup. **Unrestricted scalar fifth scale and generic nonzero fixed levels remain OPEN.**
+
+
 ## Latest checkpoint: heavy levels are broad in defects and resultants
 
 [Heavy-level defect/resultant dispersion](checkpoints/heavy-level-defect-resultant-dispersion.md): combining the fixed-ratio heavy-mass inverse with the existing two-phase moment and fixed-resultant divisor theorem shows that a genuine high branch cannot concentrate on a short ordinary-carry menu. After trimming, its retained n^(4-o(1)) marked records have effective ordinary-defect support n^(delta/2-o(1)) per heavy level and effective (ordinary,square) and resultant support n^(1+delta/2-o(1)); globally they occupy n^(3-o(1)) scalar/ordinary cells and n^(4-o(1)) full moment cells. Existing resultant cuts also let a fixed-power scalar excess be reduced to additively and gcd-reduced widely separated resultants. **Unrestricted scalar fifth scale and generic nonzero fixed levels remain OPEN.** Next: exploit the broad resultant/defect graph with the exact quartic identity or a signed large-sieve estimate retaining the first-prime mark; do not pursue a subpower short-carry forcing statement on this branch.
