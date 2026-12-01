@@ -560,3 +560,114 @@ Two genuinely live mechanisms remain:
    rainbow/girth.  The first promising physical coordinate is the curved
    chord center norm \(N=h_1S_1^2+h_2S_2^2\), because fixed nonzero
    \((t,N)\) has divisor-sized lifts by the existing curved-gap chord theorem.
+
+
+## UPDATE — curved center norm and subpower two-frequency code
+
+Two further exact fixed-level reductions are now durable.
+
+### Curved center norm
+
+For one record split into two actual chords
+\[
+j=x-y,\ S=x+y,\qquad k=c-d,\ T=c+d
+\]
+and put
+\[
+N=jS^2+kT^2.
+\]
+Then
+\[
+3N=4t-h^3+3Ah-4\kappa h,
+\qquad h=j+k,\ A=jk,
+\]
+and
+\[
+hN-q^2=Ah^2-4R.
+\]
+
+By main's curved-gap chord theorem, every fixed
+\[
+(t,N\ne0)
+\]
+has \(M^{o(1)}\) actual record lifts.
+
+The exceptional \(N=0\) sector is target-sized:
+\[
+4t=h(h^2-3A+4\kappa),
+\]
+so \(h\mid4t\), then \(A\) and the two gaps are fixed up to \(O(1)\), and
+the homogeneous center norm contributes at most \(O(n)\) actual lifts.
+Thus
+\[
+m_{t,N=0}\ll M^\eta n.
+\]
+
+Hence every genuinely bad level, after deleting a target-sized sector, is
+almost injective in the nonzero exact curved norm \(N\).
+
+Durable:
+- notes/a07-fixed-level-curved-center-norm.md
+- experiments/a07_fixed_level_curved_center_norm_checks.py
+- checkpoints/a07-fixed-level-curved-center-norm.md
+
+### Subpower \((\delta,W,\alpha)\) fibre
+
+Retain the outer ordinary-sum switch
+\[
+\alpha=\Delta(u_1+u_4)
+\]
+in addition to exact cubic switch \(\delta\) and centered label
+\(W_\square\).
+
+For \(\delta W_\square\ne0\),
+\[
+N_t(\delta,W_\square,\alpha)\ll M^\eta.
+\]
+Indeed factor \(W_\square=-\xi\zeta\); for one \(\xi\), the outer
+three-coordinate moment shift
+\[
+(\Delta s,\Delta Q,\Delta T)
+=
+(\alpha,\xi/3,\delta)
+\]
+is fixed, and the earlier A07 moment-shift theorem has subpower full
+record-pair fibre.
+
+The same holds with the inner ordinary shift
+\[
+\beta=\Delta(u_2+u_3).
+\]
+
+Equivalently
+\[
+\alpha=(\Delta\Sigma+\Delta h)/2,\qquad
+\beta=(\Delta\Sigma-\Delta h)/2.
+\]
+
+Therefore a bad \(m\)-record level has
+\[
+M^{-o(1)}m^2
+\]
+distinct exact triples \((\delta,W_\square,\alpha)\), and likewise with
+\(\beta\).  This removes the final linear exposed-root factor from A02's
+\(N_t(\delta,W)\ll M^\eta n\) once one ordinary switching frequency is
+retained.
+
+Durable:
+- notes/a07-two-frequency-centered-code.md
+- checkpoints/a07-two-frequency-centered-code.md
+
+### Current NEXT
+
+For the signed/colored route, preserve the **two exact real Fourier
+frequencies** \((\delta,\alpha)\) before modular/Mellin treatment of
+\(W_\square\).  This is strictly stronger than the exact-\(\delta\) code
+alone.
+
+For the no-prime integer route, continue with the nonzero curved norm and
+rooted-colored cycles.  Do not return to:
+- high-girth/rainbow-only graph bounds (explicitly refuted);
+- another isolated one-coordinate support theorem;
+- A08's affine square-product Diophantine subproblem, whose entire line
+  stratum is already target-sized for A07.
