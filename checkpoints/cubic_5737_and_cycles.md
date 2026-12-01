@@ -3396,3 +3396,63 @@ and no generic selected common derivative. The next useful
 entry is an exact weighted two-sided transfer tracking both
 actual short gap banks, not imposing a conjectural common
 conductor or deleting the lattice area term.
+
+
+## Follow-on: positive-genus shape quotients and quantified elliptic tail discs
+
+**Main \(M^\eta n^5\) and general fixed nonzero defect remain OPEN.**
+On the normalized pure score fixed surface, the genuine geometric
+elliptic family is a curve of image shapes, not parametrizations.
+Cubic score rotation has no fixed one-place elliptic image.
+When it moves a component, actual rational descent forces the
+score cube root into a fixed field. On a preserved component,
+an actual score chart descends to a genuine quotient point of
+height \(O(\log M)\). Positive genus gives only subpower many
+such points over a fixed number field (fixed Mordell--Weil
+lattice in genus one, Faltings above); each variable lift
+field yields only boundedly many rational Kummer classes.
+Use this whole menu before exposing the third true root,
+then binary norm and fixed-score partner bounds. The geometric
+remaining family is the invariant genus-zero quotient.
+Viewing it through the degree-nine plane curve maximally
+tangent to the Fermat cubic removes the cyclic lift but does
+not determine its genus. A nontrivial fixed field of definition
+of a geometric component is itself harmless for variable score.
+
+For leading-coefficient drop, the actual Cartier intersection
+at the generic Fermat boundary gives an exact vertical
+valuation. Since the boundary map consumes \(3r\) hyperplane
+degree, its stable tails have depth at least \(A/6\) for both
+\(r=1,2\), without an assumption about a prescribed torsion
+lift. The disjoint outward degrees give the matching
+two-endpoint mismatch law on the finite elliptic discs.
+The normalized smooth complex model similarly has a common
+base divisor of degree \(9-3r\); Weierstrass root profiles
+cluster the actual bounded physical points. Neither is an
+unsupported assertion that a global elliptic formal parameter
+has no other poles or that each complex disc controls the
+physical affine jets. A clean next mathematical step is a
+height comparison in a common minimal invariant scale, or
+an independent parameter-cover cut. Large transference solely
+from the wrong conjugate norm remains invalid.
+
+At a split fixed-inventory prime with true score a noncube
+unit, any actual smooth integral affine point rules out bad
+normalization or leading drop. The ordinary stable source
+graph has cycle budget at most one, giving a genuine image
+fixed by Frobenius squared. A rational degree-\(\le9\)
+two-place image over the same flex cannot carry the cubic
+rotation, by its plane quotient at the flex. Thus the cubic
+twist contradicts actual Frobenius invariance; no small total
+support height is inferred.
+
+The exact \(\langle6,8,9\rangle\) pole semigroup and the
+affine conductor furnish low-degree normalization inverse
+\(G_x/G,G_y/G\). The genuine ambient quartic \(G\,\iota G\)
+has \(x\)-degree 18 and its weighted coefficient-height test
+is the smallest explicit free-prime observable so far.
+Continue controlling this true chart condition or removing
+the rational invariant quotient. In parallel, keep the
+general signed mixed-derivative mean live; neither a chart
+cover of it nor a full proof of the remaining scalar bound
+has been obtained.

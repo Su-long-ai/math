@@ -2,6 +2,16 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: positive-genus shape quotients and quantified elliptic tail discs
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target and generic \(c_\ell\ll M^\eta n\) remain OPEN.**
+
+* [Pure elliptic shape quotient cut](notes/pure-elliptic-shape-quotient-cubeclass-cut.md): a cubic score twist has a free action on the actual one-place elliptic shapes. All non-invariant components and all invariant components with positive-genus normalized quotient are now paid at \(M^\eta n^3\), independently of prime or chart height. Height-controlled points on one fixed genus-one quotient cost polylog by its Mordell--Weil lattice; higher-genus quotients have a fixed finite menu. A variable lift field admits only boundedly many rational score cube classes. The genuinely variable-score components left by this argument are invariant genus-zero quotients; no classification asserting that a generic sheared component has positive quotient genus has been made.
+* [Quantified leading-drop elliptic discs](notes/fermat-leading-drop-adelic-tail-depth.md): exact Cartier comparison \(r a_D=e v_p(\alpha)\) and remaining hyperplane degree \(9-3r\) give actual disc depth \(v_p(\alpha)/6\); distinct tails have a genuine two-endpoint mismatch gain. The whole finite-prime disc controls the physical jets at its own scale. [Complex projection discs](notes/fermat-leading-drop-complex-base-discs.md) have local basepoint multiplicity \(9-3r\) and the analogous two-point root separation estimate. A global product comparison for these varying elliptic metrics and bounded analytic complex jet domains is still open.
+* [Frobenius support cut](notes/fermat-stable-frobenius-native-support.md): when the prime splits the fixed normalized inventory but the true score unit is a local noncube, an actual smooth affine integral point forbids **both** a leading drop and any bad elliptic normalization, including multiplicative reduction. The semistable graph selects a geometric image fixed by the square of Frobenius; the cubic twist contradicts the absence of invariant rational images with at most two branches over the same flex in degree at most nine.
+* [Exact pole semigroup and adjoint inverse](notes/sheared-degree-nine-pole-semigroup-and-adjoint-inversion.md) give a quadratic conductor and cubic inverse coordinate numerators. Their norm is a genuine ambient quartic of Weierstrass \(x\)-degree 18. This gives a sharpened numerical all-prime cut under the weighted physical coefficient bound \(H_{\rm phys}\ll Q^{18}\), not an automatic small-height condition.
+* Independent arithmetic regressions passed. The successor keeps the unsolved genus-zero invariant moduli and real--finite height comparison distinct from the still-open general mixed-derivative signed fourth. [Durable checkpoint](checkpoints/cubic_5737_and_cycles.md#follow-on-positive-genus-shape-quotients-and-quantified-elliptic-tail-discs).
+
 ## Latest checkpoint: all score-depth cuts, stable boundary menus, and rational small-centroid nonics
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target and generic \(c_\ell\ll M^\eta n\) remain OPEN.**
