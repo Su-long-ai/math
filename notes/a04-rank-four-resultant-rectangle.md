@@ -188,3 +188,56 @@ Delta_square q
 while its resultant mixed difference is given by the low-rank form above.
 
 This is the exact colored-rectangle interface that A04 will use next.
+
+
+## 6. Canonical symmetric integer form
+
+The asymmetric two-by-two formula in (5) is useful for fixing three vertices,
+but there is a cleaner rectangle-invariant version.  Put
+[
+S=s_0+s_1,qquad P=p_0+p_1,qquad
+T=r_0+r_1,qquad V=v_0+v_1.
+]
+Then exact expansion of (3) gives
+[
+oxed{
+2Delta_square R
+=
+(Delta p,Delta s)
+egin{pmatrix}
+2T-S & -4\
+-(P+V) & 2S-T
+end{pmatrix}
+inom{Delta r}{Delta v}.
+}
+	ag{8}
+]
+Equivalently,
+[
+2Delta_square R
+=
+Delta p,Delta r(2T-S)
+-4Delta p,Delta v
+-Delta s,Delta r(P+V)
++Delta s,Delta v(2S-T).
+	ag{9}
+]
+
+This matrix is unchanged when (0) and (1) are swapped simultaneously
+inside the outer pair family or inside the inner pair family (the
+corresponding difference vector merely changes sign).  It is therefore the
+preferred intrinsic two-by-two form.
+
+Its determinant is
+[
+oxed{
+mathcal D
+=
+(2T-S)(2S-T)-4(P+V).
+}
+	ag{10}
+]
+Future nondegenerate/degenerate splitting should use (mathcal D), rather
+than the oriented determinant following (5).  The older oriented formula
+remains correct, but its determinant is coordinate-dependent and should not
+be treated as an intrinsic geometric branch.
