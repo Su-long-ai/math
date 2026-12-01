@@ -458,6 +458,152 @@ Durable:
 - `checkpoints/a04-common-potential-row-obstruction.md`
 - `experiments/a04_common_potential_row_obstruction.py`
 
+
+
+### 17. Derivative-ramification and sharp nonsingular bound
+
+On a dense commensurate quotient lane, split by
+[
+g=gcd(D,P'(x)).
+]
+The stronger congruence pitch
+[
+Q(D,g)=operatorname{lcm}(Q_0(D),D/g)
+]
+must also be at most (n^{1+o(1)}), hence
+[
+gge D/n^{1+o(1)}.
+]
+
+For a fixed cubic with
+[
+Delta(P')=4b^2-12ac
+e0,
+]
+the completed-square quadratic congruence for (P') has full pitch up to
+one fixed constant at **all** primes, including discriminant primes.
+Therefore (n^{1-o(1)}) roots with (gmid P'(x)) force
+[
+gle n^{1+o(1)},
+]
+and consequently
+[
+oxed{Dle n^{2+o(1)}}.
+]
+
+If (Delta(P')=0), the derivative is a rational square and the remaining
+universal range is
+[
+oxed{Dle n^{3+o(1)}}.
+]
+
+Durable:
+- `notes/a04-derivative-ramification-quotient-fan.md`
+- `notes/a04-quadratic-derivative-congruence-pitch.md`
+- matching checkpoints / regressions
+
+### 18. Power-scale relative LCM dispersion
+
+Let
+[
+Q(V)=
+rac{operatorname{lcm}(|k_0|,|k_1|,|k_2|)}
+{min_i|k_i|}.
+]
+Writing
+[
+D=gcd(|k_0|,|k_1|,|k_2|),qquad h_i=|k_i|/D,
+]
+one has
+[
+min h_ile Q^2,qquad h_ile Q^3.
+]
+The common divisor (D) divides the fixed outer score differences, hence
+has only (n^{o(1)}) choices on one outer triple.
+
+Combining with the physical fixed-quotient fibre gives
+[
+oxed{
+#{V:Q(V)le R}
+ll n^{5/3+o(1)}R^3.
+}
+]
+Thus the subpower-commensurate branch is power-small; after trimming a
+genuine rich fan,
+[
+oxed{Q(V)ge n^{1/9-o(1)}}.
+]
+
+This demotes the root-lane / ramification branch to an exceptional-sector
+tool rather than the generic successor.
+
+Durable:
+- `notes/a04-rich-fan-quotient-lcm-dispersion.md`
+- checkpoint / regression
+
+### 19. Effective-pitch fixed-quotient fibre
+
+Keeping the actual cubic congruence pitch sharpens
+[
+#{V:k_U(V)=k}
+]
+to
+[
+oxed{
+ll
+n^{1+o(1)}
+left(
+1+rac{n^{2/3}|k|^{1/3}}{Q_0(|k|)}
+ight).
+}
+]
+
+Define
+[
+mathcal E(k)=Q_0(|k|)/|k|^{1/3}.
+]
+For the canonical cube decomposition
+[
+|k|=r^3s^2t
+]
+with (s,t) squarefree and coprime, up to fixed coefficient primes
+[
+mathcal E(k)asymp_P s^{1/3}t^{2/3}.
+]
+
+Hence squarefree-like quotients with (|k|ge n^{1-o(1)}) have only
+[
+n^{1+o(1)}
+]
+physical neighbours per fixed value.  A near-full such sector therefore
+uses (n^{1-o(1)}) quotient values on one row.
+
+Durable:
+- `notes/a04-effective-pitch-fixed-quotient-fibre.md`
+- checkpoint / regression
+
+### 20. A09 / Lai--Wu absorption
+
+A09 proves the fixed saving
+[
+ho=rac1{23750}
+]
+in the genuine colored ordinary-defect energy:
+[
+sum_{p,t,h}m_{p,t,h}^2
+ll n^{5-ho+o(1)}.
+]
+Thus the same-((p,t)) reservoir may be trimmed to effective ordinary
+defect support
+[
+mathsf H_p(t)ge n^{ho+delta/2-o(1)}.
+]
+
+In endpoint-transition coordinates this is exactly fixed-power spread in the
+difference of the two quadratic-chirp gaps.  Do not treat the quotient
+expansion as a replacement for this defect spread; the two are independent
+arithmetic axes of the final zero-mode problem.
+
 ## ABSORBED CROSS-WORKSTREAM RESULTS
 
 ### A02
@@ -517,49 +663,63 @@ Durable:
 
 ## LIVE TARGET
 
-The remaining theorem must use the **physical cubic two-root origin** of the
-pair-score potentials, not merely graph density or polynomial height.
+The generic A04 rich fan is now a **quotient-LCM dispersed physical fan**,
+not a commensurate/root-lane fan.
 
-A useful A04 formulation is:
+After current trimming, almost all common neighbours simultaneously have:
 
-> **Physical pair-score colored-energy theorem.**
-> For
-> [
-> \mathcal T=\{P(x)+P(w):(x,w)\in A^2\},
-> qquad |A|=n, M\asymp n^2,
-> ]
-> prove that the many-prime phase-aligned rich shared-root configuration
-> cannot have
-> [
-> \sum_{p,t}W_p(t)^2\gg n^{1+o(1)}.
-> ]
+- three distinct genuine first primes;
+- near-injective prime-triple code;
+- absolute-six-to-one two-resultant code;
+- (min_i|k_i|ge n^{1-o(1)});
+- at least (n^{1/3-o(1)}) quotient values on every outer row;
+- relative quotient LCM
+  [
+  rac{operatorname{lcm}(|k_0|,|k_1|,|k_2|)}
+       {min_i|k_i|}
+  ge n^{1/9-o(1)};
+  ]
+- stronger near-linear fixed-value exclusion whenever the quotient has a
+  large cube-free effective pitch;
+- and the fixed Lai--Wu ordinary-defect spread
+  (n^{ho+delta/2-o(1)}).
 
-The critical-height prime-diagonal obstruction proves that every formulation
-treating the (n^2) pair-score vertices as arbitrary bounded-height
-potentials is false.
-
-Immediate successor: continue the quotient-commensurate physical lane
-branch.  On a near-full subfan we now have a fixed
+The live A01 endpoint remains
 [
-Dge n^{1-o(1)},qquad Q_0(D)le n^{1+o(1)},
+sum_{p,t}W_p(t)^2ll n^{1+o(1)}
 ]
-and (n^{1-o(1)}) roots in one (Q_0(D))-lane.
+or the equivalent medium/small-row exact-carry zero mode.
 
-Refine this by splitting according to
-[
-g=gcd(D,P'(x))
-]
-and using the stronger derivative-dependent congruence pitch
-[
-Q(D,g)=operatorname{lcm}(Q_0(D),D/g).
-]
-The goal is to show that any surviving dense lane is forced into genuine
-prime-power ramification (or, for nonsingular derivative, into finitely many
-fixed bad primes), then connect that sector to the existing
-root-progression / prime-power cuts.
+### Highest-yield A04 successor
 
-Do not return to generic graph extraction, height-only arguments, or another
-free-potential model.
+Combine the effective-pitch quotient fibre with the LCM counting **sector by
+sector**.
+
+If a subfan has
+[
+mathcal E(k_i)=Q_0(|k_i|)/|k_i|^{1/3}ge n^sigma
+]
+on one designated row, then one fixed quotient has fibre
+[
+ll n^{5/3-sigma+o(1)}
+]
+(until the linear floor is reached).  Therefore the low-relative-LCM count
+improves from (n^{5/3}R^3) to
+[
+n^{5/3-sigma+o(1)}R^3.
+]
+This should force relative LCM
+[
+n^{1/9+sigma/3-o(1)}
+]
+on any near-full such sector, reaching (n^{1/3-o(1)}) in the
+squarefree-like endpoint.
+
+The complementary sector is then explicitly **cube-powerful quotient
+ramification**, matching A09's two-digit polynomial-quotient interface.
+
+Do not return to compressed-label DRC, local active-row forcing, generic
+BSG, universal cycle elimination, or height-only arguments.
 
 ## Integration rule
 
