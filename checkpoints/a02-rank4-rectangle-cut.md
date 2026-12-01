@@ -36,3 +36,23 @@ broad in mixed resultant difference.
 **NEXT.** Use the surviving \(\mathcal D\ne0\) rectangles together with the
 exact parallelogram identities in \(t,h,q\) and the first-prime mark.  Do not
 return to the label-only graph inverse refuted by A04.
+
+
+**A02 × A09 CLOSURE.** A09's only uncontrolled alternative was
+\(\Delta_\square R=0\).  The fixed-mixed-difference fibre bound above, with
+\(k=0\), gives the global zero branch
+\[
+O(n^7).
+\]
+After also removing A09's \(O(n^7)\) pair-sum degeneracies, the
+\(n^{8-o(1)}\) A04 rectangle reservoir is almost entirely nonzero.  A09's
+fixed-nonzero-value estimate
+\[
+O(n^{32/5+o(1)})
+\]
+therefore forces
+\[
+\boxed{\#\{\Delta_\square R\ne0\}\ge n^{8/5-o(1)}}.
+\]
+So the zero-dot-product obstruction is closed and nonzero mixed resultants
+must have polynomial support.
