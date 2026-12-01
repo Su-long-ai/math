@@ -511,3 +511,52 @@ Try to couple \((\delta,W)\) with A07's exact raw compressed shift and
 outer/inner near-Sidon codes.  If no pointwise fibre improvement appears,
 continue the rooted-colored cycle route rather than accumulating another
 one-coordinate support theorem.
+
+
+## UPDATE — rainbow-cycle girth shortcut refuted
+
+The rooted-colored cycle reduction does **not** imply high girth.
+
+Exact pure-cube \(C_4\) witness at common nonzero level \(-7120\):
+\[
+(14,22,10,6),\quad
+(7,22,17,12),\quad
+(7,16,2,15),\quad
+(14,16,4,18).
+\]
+The twelve physical roots are all distinct after accounting for the four
+required graph-vertex reuses, and the four edge triples
+\[
+(h,A,B)
+\]
+are
+\[
+(-4,-32,-96),\quad
+(-10,-75,25),\quad
+(-22,117,112),\quad
+(-16,28,48),
+\]
+so the \(h\)-values, \(A\)-values and \(B\)-values are each separately
+pairwise distinct.
+
+Therefore proper/rainbow rooted arithmetic colors cannot be converted into
+a \(C_4\)-free or high-girth graph hypothesis.  A pure Zarankiewicz shortcut
+is invalid.
+
+Durable:
+- notes/a07-rainbow-c4-obstruction.md
+- experiments/a07_rainbow_c4_obstruction.py
+
+The live cycle route must exploit arithmetic relations between successive
+edge triples / shared roots, not only color distinctness.
+
+### Current NEXT
+
+Two genuinely live mechanisms remain:
+
+1. use exact-\(\delta\) signed/cross-prime inputs when available (A01/A02
+   continue to strengthen this route);
+2. for the all-integer fallback, derive a turn-level arithmetic upper beyond
+   rainbow/girth.  The first promising physical coordinate is the curved
+   chord center norm \(N=h_1S_1^2+h_2S_2^2\), because fixed nonzero
+   \((t,N)\) has divisor-sized lifts by the existing curved-gap chord theorem.
