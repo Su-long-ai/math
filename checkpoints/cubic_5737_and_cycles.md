@@ -3219,3 +3219,40 @@ counterexample. Seek a genuinely cubic structural input rather
 than assuming short area or one supplied conductor for the
 whole input. A verified eight-distinct same-native gluing test
 remains available to make the trace constraints checkable.
+
+
+## Follow-on: entire pure even degree-nine shared square-contact chart closed
+
+**Main residual remains OPEN; pure even chart is settled in its
+true shared regular square-contact extraction.** Use one fixed
+integer parameter \(r=Du\) and its degree-nine integer observable
+\(t^2\). When the parameter points agree modulo the good native
+prime squared, their opposite local and real profiles are not
+independent. At each place the two disjoint root neighborhoods
+share at most nine roots, so the product of the two endpoint
+gains is at least the square of the separation gain. The product
+formula gives at least one endpoint a single integer progression
+in an interval of relative diameter \(O(M^{4/9}/p^2)\).
+All profile choices are enumerated with subpower many labels
+from the leading denominator and real dyadic scale; the
+exceptional parameter list is independent of the marked \(p\).
+Orientation by the other true triple, its finite curve list and
+nonzero actual gap divisibility give the absolute sixth bound.
+Good different residues attach by their actual resultant.
+High positive amplitude bad primes use the exact split-root
+ratio subtraction \((z-\rho_i)/s\), lowering the relevant
+congruence polynomial to degree three before a pitch comparison.
+All negative and low amplitudes, and the pure field axes, have
+the stated fixed-prime bound, so attached primes no longer leave
+a gap. The known fixed-class norm count covers cube score.
+
+**Successors, not assumptions.** Genuinely nonzero shear leaves
+the even rational \((s,z)\) quotient; find an actual bounded
+integer polynomial observable of sufficient degree or an
+adelic replacement on the elliptic normalization, without using
+the conjugate \(t\)-value as if it were already an actual bounded
+root. Separately pursue the regular nonshared curves and the
+true signed fourth and terminal-anchor estimates, using the
+exact common \(D\), not residue pairing inferred from it.
+No theorem for arbitrary sparse \(A\), arbitrary fixed nonzero
+defect fibers, or unrestricted scalar eighth count is claimed.

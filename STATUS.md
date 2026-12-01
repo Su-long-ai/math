@@ -2,6 +2,14 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: entire pure even degree-nine shared square-contact chart closed
+
+**The unrestricted \(M^\eta n^5\) scalar cubic target and generic \(c_\ell\ll M^\eta n\) remain OPEN.**
+
+* **Complete pure even-\(t\), degree-nine shared regular native square-contact bound:** [two-endpoint adelic polynomial spacing](notes/adelic-two-endpoint-polynomial-spacing.md) handles the arbitrary-height cross-profile chart-good primes, including a free native label not known in advance. Its new ingredient is simultaneous use of both endpoints: when two local root balls are disjoint, the sum of their reciprocal multiplicity gains is at least two. At the real place the same gain is an interval shrink; at finite primes it enlarges true progression pitch. The product formula transfers \(p^2\) to one endpoint's normalized width, at most \(O(M^{4/9}/p^2)\). Each chart has subpower many such exceptional endpoint values, not a per-prime cap subsequently multiplied by the full prime band.
+* [All-amplitude fixed native lifting](notes/even-degree-nine-all-amplitude-fixed-native-prime.md) now pays the finitely many chart-bad attached primes, including negative coefficient denominators, high positive amplitude and coalesced split-root disks. [The pure axes](notes/even-degree-nine-fixed-native-prime-pure-axes.md) have the same bound without an affine reciprocal. Therefore the entire shared pure even degree-nine square-contact stratum costs \(O_\eta(M^\eta n^3)\), **including nonflat and varying-rank charts**. This does not imply a generic pair lies on a shared chart, and nonzero shears of the true \(t\) are not covered.
+* Exact arithmetic regressions passed, including a degree-nine example with actual opposite real and local profiles. [Durable successor](checkpoints/cubic_5737_and_cycles.md#follow-on-entire-pure-even-degree-nine-shared-square-contact-chart-closed).
+
 ## Latest checkpoint: all score-ramified native primes and coherent fourth cuts
 
 **The unrestricted \(M^\eta n^5\) scalar cubic target and generic \(c_\ell\ll M^\eta n\) remain OPEN.**
