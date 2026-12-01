@@ -585,3 +585,188 @@ The active target is now:
 
 This is the precise signed modular obstruction left after the A01/A02/A03
 integration.
+
+
+## 2026-12-02 continuation 2 — fixed-switch operators and exact edge coupling
+
+### Fixed-translation character operator: solved
+
+For physical pair vertices
+\[
+T(U)=P(x)+P(w),\qquad
+A(U)=3a(x^2+w^2)+2b(x+w),
+\]
+the modular code \(U\mapsto(T,A)\bmod p\) has fibre at most \(6\).
+
+For every nonprincipal multiplicative character \(\chi\bmod p\) and every exact integer switching frequency \(\tau\),
+\[
+K_{\tau,\chi}(U,V)
+=
+1_{T(V)-T(U)=\tau}\chi(A(V)-A(U))
+\]
+satisfies
+\[
+\boxed{\|K_{\tau,\chi}\|_{\rm op}\le6\sqrt p.}
+\]
+The finite-field model is a Cayley operator whose nonzero additive Fourier eigenvalues are Gauss sums of size \(\sqrt p\). Exact integer translation is an orthogonal direct sum of rectangular compressions of the modular operator.
+
+This closes the fixed-translation operator target explicitly isolated by A03.
+
+### Coupled outer/inner character kernel at fixed switch: solved
+
+For a marked edge \(e=(U,V)\), the true modular three-code
+\[
+e\mapsto(C,A,B)
+\]
+has fibre at most \(36\).  For fixed exact \(\tau\),
+\[
+H_{\tau,\chi}(e_0,e_1)
+=
+1_{\Delta C=\tau}
+\chi(\Delta A)\chi(\Delta B)
+\]
+has
+\[
+\boxed{\|H_{\tau,\chi}\|_{\rm op}\le36p.}
+\]
+The model on \(\mathbf F_p^3\) has norm exactly \(p\): the \(C\)-translation gives a unit phase and the \(A,B\) coordinates give two Gauss sums.
+
+With the genuine first-prime atoms,
+\[
+|C_{p,t,\tau}(\chi)|
+\le
+36p\sum_{e\in E_{p,t}}\lambda_e^2
+\le
+36(p/n^2)W_p(t).
+\]
+
+Thus the nonseparable outer/inner edge coupling is not a fixed-\(\tau\) obstruction.
+
+### Exact switching-frequency positive measure is near-diagonal
+
+Let
+\[
+\nu_{p,t}(C)
+=
+\sum_{e:C_{\mathbf Z}(e)=C}\lambda_e.
+\]
+The positive-domain cubic two-sum theorem gives
+\[
+\|\nu_{p,t}\|_\infty\ll M^\eta n^{-2},
+\qquad
+\|\nu_{p,t}\|_1=W_p(t).
+\]
+For
+\[
+\rho_{p,t}(\tau)
+=
+\sum_C\nu(C)\nu(C+\tau),
+\]
+\[
+\boxed{
+\|\rho_{p,t}\|_\infty
+\ll
+M^\eta n^{-2}W_p(t),
+}
+\]
+and
+\[
+\boxed{
+\sum_\tau\rho_{p,t}(\tau)^2
+\ll
+M^\eta n^{-2}W_p(t)^3.
+}
+\]
+Equivalently,
+\[
+\int_0^1|\widehat\nu_{p,t}(\theta)|^4\,d\theta
+\ll
+M^\eta n^{-2}W_p(t)^3.
+\]
+
+Therefore no individual exact switching frequency can carry the residual.
+
+### The conditional edge matrix is a partial-permutation sum
+
+Inside one score row \(g\),
+\[
+\boxed{
+\Lambda_{g,t}
+=
+(n^2N_g)^{-1}P_{g,t},
+}
+\]
+where \(P_{g,t}\) is a partial permutation matrix. Hence
+\[
+\|\Lambda_{g,t}\|_{\rm op}=(n^2N_g)^{-1},
+\]
+\[
+\|\Lambda_{g,t}\|_{\rm HS}^2=C_g(t)/(n^4N_g^2),
+\]
+\[
+\|\Lambda_{g,t}\|_{S_1}=C_g(t)/(n^2N_g).
+\]
+
+For the full same-\((p,t)\) matrix, a fixed outer pair has only \(M^{o(1)}\) possible inner partners because
+\[
+P(y)+P(z)=P(x)+P(w)-t
+\]
+has only \(M^{o(1)}\) positive pair solutions. The same holds columnwise. Therefore
+\[
+\boxed{
+\|\Lambda_{p,t}\|_{\rm op}
+\ll
+M^\eta n^{-2},
+}
+\]
+together with
+\[
+\|\Lambda\|_{\rm HS}^2\le n^{-2}W_p(t),
+\qquad
+\|\Lambda\|_{S_1}\le W_p(t).
+\]
+
+### Updated live blocker
+
+The following are now all solved:
+
+1. local first-prime degeneracies;
+2. determinant-zero sectors;
+3. fixed \((t,j,j')\) and fixed \((t,\Omega)\) multiplicity;
+4. single-row dual-hyperbola concentration;
+5. fixed-translation character cancellation on either physical pair side;
+6. simultaneous outer/inner character coupling at one exact switching frequency;
+7. positive concentration of the exact switching-frequency coordinate;
+8. operator size of the true conditional edge matrix.
+
+The remaining obstruction is only:
+
+\[
+\boxed{
+C_{p,t}(\chi)=\sum_{\tau\ne0}C_{p,t,\tau}(\chi)
+}
+\]
+
+may exhibit coherent phase alignment over many individually light exact switching frequencies.
+
+The next highest-value route is to couple the \(\tau\)-sum to A02's modular recovery
+\[
+\tau
+\equiv
+\bigl(18\Delta_\square R-3abK-W_\square\bigr)
+\bigl(6(a-b)\bigr)^{-1}
+\pmod p
+\]
+and A09/A03's near-maximal exact \((\sigma,W_\square)\) dispersion.  The goal is a vector-valued / signed inequality across \(\tau\); another local fibre or positive marker theorem cannot help.
+
+### New durable files
+
+- notes/a01-fixed-translation-character-operator.md
+- checkpoints/a01-fixed-translation-character-operator.md
+- experiments/a01_character_operator_checks.py
+- notes/a01-coupled-fixed-switch-character-operator.md
+- checkpoints/a01-coupled-fixed-switch-character-operator.md
+- notes/a01-switching-frequency-positive-dispersion.md
+- checkpoints/a01-switching-frequency-positive-dispersion.md
+- notes/a01-conditional-edge-partial-permutation.md
+- checkpoints/a01-conditional-edge-partial-permutation.md
