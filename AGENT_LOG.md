@@ -764,3 +764,120 @@ Immediate audit order:
    q(V)=p_0(V)p_1(V)p_2(V)\asymp M^3
    \]
    and \(n^{2-o(1)}\) almost-distinct moduli per fan.
+
+
+### PROVED 13 — rich triple-prime external audit; direct large-divisor and generic sieve routes rejected
+
+Absorbing A01 continuation 3, almost every rich outer triple has
+\(n^{2-o(1)}\) common inner pairs with
+
+- an almost-injective ordered triple of distinct genuine first primes;
+- an absolute-six-to-one exact two-resultant code
+  \((D_{01},D_{02})\);
+- a nonzero divisibility
+  \[
+  p_0p_1p_2\mid \mathcal G_{\mathbf U}(D_{01},D_{02}).
+  \]
+
+A09 constructed a direct low-degree eliminant.  With inner symmetric
+coordinates \(S=y+z,R=yz\),
+\[
+D_i=A_i(S)R+B_i(S),
+\]
+so
+\[
+H(S)=A_2(B_1-D_1)-A_1(B_2-D_2)
+\]
+has degree at most \(3\).  Clearing the first-anchor cubic pair-score
+equation gives a degree-at-most-\(4\) polynomial
+\[
+J_0(S)
+=
+A_1(S)(C_0-F(S))
++
+(3aS+2b)(D_1-B_1(S)),
+\]
+with
+\[
+J_0(S)=A_1(S)(C_0-T(V))
+\]
+at every physical root.  Hence
+\[
+p_0\mid
+K_0(D_1,D_2)
+=
+\operatorname{Res}_S(H,J_0)
+\]
+off the already-isolated zero-tag branch.  The same holds for the other
+anchors.
+
+Physical coefficient scaling is
+\[
+H_j=O(M^{6-j}),\qquad
+J_k=O(M^{5-k}),
+\]
+and resultant isobaricity gives
+\[
+\boxed{|K_i|\ll_P M^{27}},
+\qquad
+\boxed{|\mathcal G_{\mathbf U}|\ll_P M^{81}}.
+\]
+Therefore the divisor
+\[
+p_0p_1p_2=M^{3-o(1)}
+\]
+is far too small to force a short quotient.  Direct
+large-divisor/determinant-level enumeration is rejected unless a new
+low-height factorization is found.
+
+External sieve audit on one rich fan:
+
+1. **Baker--Munsch--Shparlinski sparse-moduli large sieve:** the modulus set
+   has size \(M^{1+o(1)}\) at scale \(M^3\), but the coefficient side is
+   also only \(M^{1+o(1)}\) physical scores inside an interval of length
+   \(M^3\).  Even minimal modulus energy leaves an \(M^{1/2}\) local-density
+   factor, so the one-sided large sieve is worse than direct estimation.
+
+2. **Bombieri--Iwaniec double large sieve:** after the best generic spacing
+   gains on both sparse sides, the critical range product still leaves
+   approximately \(M^{3/2-o(1)}\).  This is an exponent obstruction.
+
+3. **Triply well-factorable distribution theorems:** they require
+   factorization of the **modulus weight**, not merely support
+   \(q=p_0p_1p_2\).  The shared-\(V\) near-bijection permits arbitrary
+   joint weights on the achieved prime triples, so the hypothesis is not
+   present.
+
+4. **Pascadi 2026 Kloosterman fractions:** the raw CRT phase
+   \[
+   e\!\left(T(V)
+   \left(\frac{r_0}{p_0}+\frac{r_1}{p_1}+\frac{r_2}{p_2}\right)\right)
+   \]
+   contains no modular inverse.  It is not a Kloosterman-fraction phase.
+   Pascadi becomes relevant only after a genuine switching identity
+   introduces an inverse.
+
+Durable files:
+- notes/a09-triple-prime-fan-external-audit.md
+- checkpoints/a09-triple-prime-fan-external-audit.md
+
+## NEXT — updated after checkpoint 13
+
+The only currently promising Pascadi attachment is A02's exact switching
+recovery
+\[
+\Delta
+\equiv
+\bigl(6\Delta_\square R-abK-3cd\bigr)
+\bigl(2(a-b)\bigr)^{-1}
+\pmod p.
+\]
+Here the inverse variable \(a-b\) and the genuine first prime \(p\) are both
+at the balanced physical scale \(M\).
+
+Next determine whether the numerator, after reduction modulo \(p\), can be
+grouped with sufficiently small fibre/energy or separated coefficient rank
+to fit Pascadi's bilinear/trilinear Kloosterman-fraction theorem.  Also
+derive the unequal-level rectangle identity: a rich triple fan does not
+automatically supply same-level pairs, so the current A02 formula cannot be
+used across three colors without checking this hypothesis.
