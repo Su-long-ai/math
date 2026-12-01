@@ -131,3 +131,61 @@ if __name__ == "__main__":
     print("side-sum product checks")
     for A, kappa in fixtures:
         print("PASS-C", "kappa=", kappa, audit_side_sum_product(A, kappa))
+
+
+def audit_three_product_coordinates(Aset, kappa):
+    triples = defaultdict(int)
+    pairs_ab = defaultdict(int)
+    pairs_ac = defaultdict(int)
+    pairs_bc = defaultdict(int)
+
+    for x, y, z, w in product(Aset, repeat=4):
+        tau = f(x, kappa)-f(y, kappa)-f(z, kappa)+f(w, kappa)
+        if tau == 0:
+            continue
+
+        A = (x-y)*(w-z)
+        B = (x-z)*(w-y)
+        C = (x+w)*(y+z)
+
+        P = x+w
+        N = y+z
+        rr = x-w
+        ss = y-z
+        h = P-N
+        T = P+N
+        u = rr+ss
+        v = rr-ss
+
+        assert 4*A == h*h-v*v
+        assert 4*B == h*h-u*u
+        assert 4*C == T*T-h*h
+        assert 16*tau == (
+            3*h*T*T + 6*T*u*v + h**3 + 16*kappa*h
+            + 3*h*(u*u+v*v)
+        )
+
+        lhs = (
+            8*tau - 5*h**3 - 6*h*(C-A-B) - 8*kappa*h
+        )**2
+        rhs = 9*(h*h+4*C)*(h*h-4*A)*(h*h-4*B)
+        assert lhs == rhs
+
+        triples[(tau, A, B, C)] += 1
+        pairs_ab[(tau, A, B)] += 1
+        pairs_ac[(tau, A, C)] += 1
+        pairs_bc[(tau, B, C)] += 1
+
+    assert max(triples.values(), default=0) <= 48
+    return {
+        "max_ABC_fibre": max(triples.values(), default=0),
+        "max_AB_fibre": max(pairs_ab.values(), default=0),
+        "max_AC_fibre": max(pairs_ac.values(), default=0),
+        "max_BC_fibre": max(pairs_bc.values(), default=0),
+    }
+
+
+if __name__ == "__main__":
+    print("three-product coordinate checks")
+    for Aset, kappa in fixtures:
+        print("PASS-ABC", "kappa=", kappa, audit_three_product_coordinates(Aset, kappa))
