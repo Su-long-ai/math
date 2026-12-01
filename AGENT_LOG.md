@@ -671,3 +671,100 @@ rooted-colored cycles.  Do not return to:
 - another isolated one-coordinate support theorem;
 - A08's affine square-product Diophantine subproblem, whose entire line
   stratum is already target-sized for A07.
+
+
+## UPDATE — primitive determinant / derivative-conductor normal form
+
+The canonical shifted two-sum residual now has a fixed-determinant integer
+normal form that is not merely another pair-code injectivity theorem.
+
+For one retained same-level record write
+\[
+f(x)+f(w)=sa,\qquad f(y)+f(z)=rb,
+\]
+with
+\[
+s=x+w,\quad a=x^2-xw+w^2+\kappa,
+\qquad
+r=y+z,\quad b=y^2-yz+z^2+\kappa.
+\]
+Then
+\[
+\tau=sa-rb.
+\]
+
+Let
+\[
+g=(s,r),\qquad h=(a,b),
+\]
+and divide
+\[
+s=gs_0, r=gr_0, a=ha_0, b=hb_0.
+\]
+Then
+\[
+gh\mid\tau,qquad
+(s_0,r_0)=(a_0,b_0)=1,
+\]
+and
+\[
+s_0a_0-r_0b_0=\tau/(gh).
+\]
+The two cross gcds
+\[
+(s_0,b_0),\ (r_0,a_0)
+\]
+also divide this reduced determinant.
+
+The internal physical-pair gcds are exactly derivative conductors:
+\[
+(s,a)=(s,f'(x))=(s,f'(w)),
+\qquad
+(r,b)=(r,f'(y))=(r,f'(z)).
+\]
+Their common part satisfies
+\[
+\gcd((s,a),(r,b))^2\mid\tau.
+\]
+Thus for every prime (p\nmid\tau), if (p) divides two of
+(s,r,a,b), those entries must be the same physical-pair corner
+((s,a)) or ((r,b)).  Off-level shared primes have unique physical
+provenance, and double divisibility is exactly derivative-conductor
+divisibility.
+
+There is also a quantitative primitive-strip cut.  For (K\ge1),
+\[
+\#\{\min(|s_0|,|r_0|,|a_0|,|b_0|)\le K\}
+\ll M^\eta K n.
+\]
+Hence a bad (m\ge n^{1+\delta}) level can be trimmed at (o(m)) cost
+so that all four primitive factors exceed (n^{\delta/2}).
+
+Finally
+\[
+\#\{(s,a)\ge C\}
++
+\#\{(r,b)\ge C\}
+\ll M^\eta n(1+M/C),
+\]
+so at (M\asymp n^2) almost-maximal derivative conductors are also
+negligible on a bad fixed-power level.
+
+Durable:
+- notes/a07-primitive-determinant-conductor-normal-form.md
+- experiments/a07_primitive_determinant_conductor_checks.py
+- checkpoints/a07-primitive-determinant-conductor-normal-form.md
+
+### Current NEXT
+
+Split the canonical shifted two-sum intersection by reusable internal
+derivative conductor.
+
+- conductor-rich records should be fed into main's composite-prefix /
+  ordinary-root-row machinery;
+- the complementary primitive records retain a fixed nonzero determinant
+  with all four primitive factors large and off-level primes uniquely
+  assigned to one physical pair.
+
+For (\tau=\pm1) this becomes a genuinely unimodular all-integer regime,
+so it is the preferred no-prime fallback.
