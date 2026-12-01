@@ -48,6 +48,25 @@ def audit(a,b,c,d,k,eps):
     assert gcd(cout,cin)==1
     assert gcd(dl,dr)==1
 
+    ga=gcd(cout,dl)
+    gb=gcd(cin,dl)
+    gc=gcd(cin,dr)
+    gd=gcd(cout,dr)
+    gs=(ga,gb,gc,gd)
+    for i in range(4):
+        for j in range(i+1,4):
+            assert gcd(gs[i],gs[j])==1
+
+    assert fp(a,k)%ga==0
+    assert fp(b,k)%gb==0
+    assert fp(c,k)%gc==0
+    assert fp(d,k)%gd==0
+
+    assert (b-a)%ga==0 and (d+a)%ga==0
+    assert (a-b)%gb==0 and (c+b)%gb==0
+    assert (b+c)%gc==0 and (d-c)%gc==0
+    assert (a+d)%gd==0 and (c-d)%gd==0
+
     assert cout==gcd(abs(S),abs(fp(a,k)))
     assert cout==gcd(abs(S),abs(fp(d,k)))
     assert cin==gcd(abs(T),abs(fp(b,k)))
