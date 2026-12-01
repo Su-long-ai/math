@@ -276,22 +276,218 @@ A08.5:
 - `experiments/a08_binary_cubic_sum_barrier.py`
 - `checkpoints/a08-binary-cubic-sum-amplifier-barrier.md`
 
+## LATEST COLORED UPDATE
+
+### A08.6 — private generic prime rows are independently gluable
+
+A generic \(p\)-marked block is stable under translating all four roots by
+\(Lp\):
+\[
+h,R,\Delta\ \text{stay fixed},\qquad
+q\mapsto q+2Lph,\qquad
+t\mapsto t+3Lp\,q+3(Lp)^2h.
+\]
+Thus finitely many prime rows can be placed on disjoint integer roots with
+independent translation parameters while preserving every local first-prime
+condition and avoiding any prescribed finite list of nonidentity cross-row
+polynomial coincidences.
+
+**Consequence:** rowwise genericity alone cannot force cross-prime alignment.
+
+Durable files:
+- \`notes/a08-independent-first-prime-row-gluing.md\`
+- \`experiments/a08_independent_prime_row_gluing.py\`
+- \`checkpoints/a08-independent-first-prime-row-gluing.md\`
+
+### A08.7 — even shared roots do not couple distinct prime colors pointwise
+
+For a finite root-pair graph whose edges carry pairwise distinct primes,
+arbitrary local generic residue templates can be assigned edge-by-edge and
+then glued at the shared root variables by CRT.
+
+An explicit eight-root \(2\times2\) rectangle has edge colors
+\[
+101,\ 107,\ 113,\ 131
+\]
+and all four edges are generic.  It simultaneously has
+\[
+\mathcal D=-821272736\ne0,
+\]
+\[
+\Delta_\square R=-28286203823978208\ne0,
+\]
+and nonresonant A09 shifted parameter
+\[
+\xi=-3287376225\ne0.
+\]
+
+**Consequence:** shared-root provenance plus local genericity still does not
+force a pointwise cross-color relation.  Quantitative color reuse is essential.
+
+Durable files:
+- \`notes/a08-distinct-color-shared-root-crt-obstruction.md\`
+- \`experiments/a08_distinct_color_rectangle.py\`
+- \`checkpoints/a08-distinct-color-shared-root-crt-obstruction.md\`
+
+### A08.8 — repeated prime color has one exact structure, but no known degeneracy
+
+For a \(p\)-marked root-pair edge
+\[
+U=(x,w),\qquad V=(y,z),
+\]
+one necessarily has
+\[
+P(x)+P(w)\equiv P(y)+P(z)\pmod p.
+\]
+Hence each connected \(p\)-colored component synchronizes one same-sign
+pair-score potential.
+
+If the edge chord-score residue is
+\[
+r=P(x)-P(y)=P(z)-P(w),
+\]
+then on a \(p\)-monochromatic rectangle
+\[
+r_{ij}=P(x_i)-P(y_j),
+\]
+so
+\[
+r_{00}-r_{01}-r_{10}+r_{11}=0\pmod p.
+\]
+
+After the main \(P(A_p)\)-injectivity cleanup, fixing the full mark \((p,r)\)
+and one root-pair vertex uniquely determines the opposite vertex.  Therefore
+\[
+\boxed{G_{p,r}\text{ is a matching}.}
+\]
+There is no common-neighbor two-path or C4 inside one full \((p,r)\) row.
+
+Nevertheless a full same-prime rectangle can be completely generic and
+nondegenerate.  At \(p=101\):
+\[
+U_0=(101,1),\quad U_1=(2,93),\quad
+V_0=(3,18),\quad V_1=(4,51)
+\]
+gives four generic \(101\)-marked edges with
+\[
+(r_{ij})=
+\begin{pmatrix}74&37\\82&45\end{pmatrix},
+\]
+all entries distinct.  The same rectangle has
+\[
+\mathcal D=-16490\ne0,\qquad
+\Delta_\square R=-192620\ne0,\qquad
+\xi=4647\not\equiv0\pmod{101}.
+\]
+
+**Consequence:** repeated \(p\) does not force determinant zero, mixed
+resultant zero, shifted resonance, equal \(r\), or constant resultant
+difference.  The unavoidable structure is potential synchronization plus the
+\(r\)-parallelogram.
+
+Durable files:
+- \`notes/a08-monochromatic-prime-rectangle-structure.md\`
+- \`experiments/a08_monochromatic_prime_rectangle.py\`
+- \`checkpoints/a08-monochromatic-prime-rectangle-structure.md\`
+
+### A08.9 — one-prime \(r\)-support has sharp square-root expansion and maximal set energy
+
+For the pure cube with \(p\equiv2\pmod3\), fix a same-sign pair-score
+potential \(S\ne0\).  Since the cube map permutes \(\mathbf F_p\), parameterize
+pair vertices by
+\[
+x_X^3=X,\qquad w_X^3=S-X.
+\]
+Then every \(p,S\)-edge between \(U_X,V_Y\) has
+\[
+\boxed{r=X-Y.}
+\]
+So the component is exactly a difference-colored bipartite graph and each
+\(r\)-class is a perfect matching before local deletions.
+
+Only \(O(p)\) of the \(p^2\) potential edges fail the current generic cuts:
+\[
+E_{\rm generic}=p^2-O(p).
+\]
+Therefore
+\[
+|\operatorname{supp}r|=p-O(1)\asymp E_{\rm generic}^{1/2}.
+\]
+This is sharp: no \(E^{1/2+\delta}\) support expansion is possible.
+
+Moreover the occupied \(r\)-set can be almost all of \(\mathbf F_p\), so
+\[
+E^+(R)\asymp E^\times(R)\asymp p^3.
+\]
+Thus unweighted additive/multiplicative low-energy statements for the
+\(r\)-support are false.
+
+At \(p=101,S=1\), exact enumeration gives:
+- 9620 generic edges out of 10201;
+- all 100 nonzero \(r\)'s occupied;
+- 92--98 retained edges in every \(r\)-matching;
+- additive energy 990100;
+- multiplicative energy 1000000.
+
+The residue model has a positive integer lift with
+\[
+n=p,\qquad M\asymp p^2.
+\]
+
+**Consequence:** the only plausible gain left inside one prime component is
+signed/vector/Fourier cancellation across the \(r\)-matching rows.  Set
+support and generic sum-product energy are exhausted.
+
+Durable files:
+- \`notes/a08-one-prime-difference-colored-component.md\`
+- \`experiments/a08_one_prime_difference_component.py\`
+- \`checkpoints/a08-one-prime-difference-colored-component.md\`
+
+## CURRENT FRONTIER
+
+The accumulated A08 obstruction ladder is now:
+
+1. local public/resultant forcing — false;
+2. adding generic first-prime geometry — still false;
+3. adding a nontrivial common exact level — still false;
+4. taxicab / binary-sum amplification — quantitatively harmless by divisors;
+5. private prime rows — algebraically independent;
+6. distinct-color shared-root graphs — CRT-independent;
+7. same prime — synchronizes one pair-score potential but need not degenerate;
+8. fixed full mark \((p,r)\) — a matching;
+9. one-prime \(r\)-support — only sharp square-root expansion and may have
+   maximal additive/multiplicative set energy.
+
+This leaves a very narrow viable mechanism:
+
+> exploit the **actual signed row-normalized weights across many \(r\)-matching
+> rows inside one reused prime**, together with the almost-injective
+> \((t,j,j')\), determinant/conductor information and rich-star root reuse.
+
+This matches A01's current exact target.  A01 already proves complete-field
+cofactor orthogonality and a rich-star \((p,\Omega)\) fibre bound, while also
+showing arbitrary complex physical weights block a naive large-sieve
+insertion.
+
 ## NEXT
 
-Move directly to the genuinely colored switching object.
+Use the A08.9 difference-colored model as a hard unit test for proposed A01
+row-count or signed/vector inequalities.
 
-Test forcing statements of the form:
+Do **not** pursue:
+- stronger unweighted \(r\)-support expansion;
+- low additive/multiplicative energy of the \(r\)-set;
+- a monochromatic \((p,r)\) rectangle;
+- another local determinant/resultant degeneracy;
+- taxicab or fixed binary-sum amplifiers.
 
-> many nonzero-slope first-prime records force a short menu, repeated value,
-> or cross-row alignment in the achieved mixed-resultant / shifted
-> ((t,h,q)) code.
+Highest-value successor:
+1. stress-test A01's active-row criterion \(R_p(t)\) on exact critical-height
+   lifts of the difference-colored model;
+2. isolate which extra exact labels \((j,j',\Delta,\Omega)\) destroy the
+   character-coherent obstruction;
+3. if a proposed signed inequality survives the exact model, promote it as
+   the next plausible theorem; otherwise commit the countermodel and the
+   strongest weighted replacement.
 
-A03 and A09 already prove broad achieved values, so A08 should seek exact
-small colored configurations in which prime rows remain independent while all
-local genericity conditions hold.  Any such construction will identify which
-**quantitative** cross-row hypothesis is actually missing.
-
-Do not return to taxicab tables, large binary representation fibres, generic
-BSG, or a search for a fourth universal ((A,B,C)) relation.
-
-Do not edit global `STATUS.md` or `HANDOFF.md` from this branch.
+Do not edit global \`STATUS.md\` or \`HANDOFF.md\` from this branch.
