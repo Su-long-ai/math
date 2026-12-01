@@ -1,5 +1,7 @@
 # HANDOFF — Goldbach cubic-collision residual
 
+**Latest proof update:** [Shifted-chord pruning, a genuine high-level obstruction, and four nonic smoothings](checkpoints/shifted-chords-and-four-smoothings.md). The unrestricted scalar eighth and generic fixed defects remain open. This checkpoint distinguishes proven original-eighth cuts and nonic existence from still-missing native gluing.
+
 **Latest proof update:** [Effective denominator heights, hereditary matching and triple-boundary nonics](checkpoints/effective-heights-and-triple-boundary.md). Genuinely sheared nonic branches do not reach a pure triple boundary; a counterexample can keep its disjoint shared divisors only in very large actual cells after hereditary selection. Neither controls the generic unmarked energy. Main proof is still open.
 
 **Latest proof update:** [Integral physical anchor pencils](notes/genuine-nonic-integral-anchor-pencils.md) now pay the genuine shared genus-one nonic sector at sixth scale for \(n\ge M^{1/3}\), without a symmetric-monodromy or thin-real-window hypothesis. [Effective common chord conductors](notes/large-common-conductor-scalar-cut.md) and [all-denominator scalar arcs](notes/root-conductor-large-sieve-scalar-cubic.md) give separate direct cuts. The unrestricted eighth moment and generic fixed defect remain open. [Durable successor, external checks and limits](checkpoints/integral-pencils-and-root-conductors.md).
