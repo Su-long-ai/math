@@ -42,6 +42,27 @@ The new elementary gcd tail used here is
 \ll M^\eta n(1+M/G).
 \]
 
+
+
+The near-injective one-coordinate product theorem gives an independent,
+stronger absolute escape.  After the same target-sized resonant deletion,
+fixed \(A,B,C\) fibres are \(M^{o(1)}\).  Therefore one may also require
+\[
+|A|,|B|,|C|>mM^{-\varepsilon},
+\]
+and since \(R=AB\),
+\[
+\boxed{|R|>m^2M^{-2\varepsilon}.}
+\]
+At \(m=n^{1+\delta}\),
+\[
+|A|,|B|,|C|>n^{1+\delta-o(1)},
+\qquad
+|R|>n^{2+2\delta-o(1)}.
+\]
+This is much stronger than the absolute resultant lower bound obtained from
+physical separation alone.
+
 At critical height \(M\asymp n^2\), a bad
 \[
 m\ge n^{1+\delta}
