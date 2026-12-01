@@ -436,3 +436,33 @@ m_{\tau,A,B,C}\le48
 for every fixed cubic, every nonzero transformed scalar level, and every integer triple \((A,B,C)\).
 
 This exact degree bound is independent of the sparse set \(A\), the ambient height \(M\), and all divisor estimates.  It makes the surviving fixed-level family a bounded-multiplicity 3-partite 3-uniform incidence set on the coordinate classes \(A,B,C\), with pair codegrees \(M^{o(1)}\) from (31)--(33).
+
+
+## 10. Obstruction: the three-product image is full-dimensional
+
+Equation (38) has an important negative consequence.  Fix a nonzero scalar level \(\tau\) over \(\mathbb Q\).  Its affine level hypersurface has dimension three.  The map
+\[
+(u_1,u_2,u_3,u_4)\longmapsto(A,B,C)
+\]
+has fibres of absolute size at most 48 on that level.  By the dimension theorem, the Zariski closure of its image therefore has dimension three, hence is all of \(\mathbb A^3\).
+
+Consequently:
+
+\[
+\boxed{
+\text{there is no nonzero polynomial }F_{\tau}(A,B,C)
+\text{ that vanishes identically on the whole fixed level.}
+} \tag{39}
+\]
+
+So a successor that merely eliminates the roots in search of one additional universal algebraic relation among \(A,B,C\) cannot work.  The triple is already a genuine finite coordinate system on the three-dimensional level.
+
+What remains available is arithmetic rather than dimension:
+
+* the square/difference factorizations in (29);
+* divisor sparsity of fixed one- and two-coordinate fibres;
+* membership of the recovered roots in the same sparse one-dimensional set;
+* pairwise comparisons of two records, including A03's nondegenerate resultant-difference code;
+* prime/secant information when a useful divisor of the scalar level exists.
+
+This obstruction is useful because it prevents spending the next A07 round on a dimension-reduction identity that cannot exist.
