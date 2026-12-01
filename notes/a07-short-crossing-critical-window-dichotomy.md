@@ -172,6 +172,91 @@ This is still a polynomial-size menu, not yet the bounded/subpower menu
 needed for immediate absorption by the strongest commensurate-template
 result.
 
+
+
+## 2.2. The same \(L^2\) cut pays all six short physical pairs
+
+The preceding argument was stated for positive-negative slot pairs, but the
+same-sign pairs are even simpler on the canonical one-sign tail.
+
+If
+\[
+|x-w|\le H,
+\]
+choose the actual positive-side pair \((x,w)\).  Its exact binary sum score
+\[
+S=f(x)+f(w)
+\]
+is fixed.  The negative-side pair must satisfy
+\[
+f(y)+f(z)=S-\tau.
+\]
+By the canonical binary same-sign divisor theorem, every attained nonzero
+right side has \(M^{o(1)}\) actual lifts, while the zero score has no tail
+solution.  Thus this same-sign short sector is also
+\[
+\ll M^\eta\sum_jm_j^2.
+\]
+The same holds for \((y,z)\).
+
+Taking the union over all six unordered pairs among the four record roots,
+\[
+\boxed{
+c_\tau^{\rm any\text{-}short}(H)
+\ll_{P,\eta}
+M^\eta\sum_jm_j^2.
+}
+\tag{10f}
+\]
+
+Consequently every occurrence of "all four cross gaps are \(>H\)" in the
+long alternative may be strengthened, at the same cost, to
+\[
+\boxed{
+\text{all six pairwise physical distances among the four roots are \(>H\).}
+}
+\tag{10g}
+\]
+
+For the same-sign pair differences
+\[
+d=x-w,\qquad e=y-z,
+\]
+the two cofactor identities are
+\[
+4(a-\kappa)=s^2+3d^2,\qquad
+4(b-\kappa)=r^2+3e^2.
+\tag{10h}
+\]
+Hence on the long branch
+\[
+a-\kappa>\frac34H^2,\qquad
+b-\kappa>\frac34H^2.
+\tag{10i}
+\]
+For \(H\to\infty\), in particular
+\[
+|a|,|b|\gg_P H^2.
+\tag{10j}
+\]
+
+Together with the four cross gaps,
+\[
+|R|>H^4,
+\tag{10k}
+\]
+and the full four-root Vandermonde obeys
+\[
+\boxed{
+\prod_{1\le i<j\le4}|u_i-u_j|>H^6.
+}
+\tag{10l}
+\]
+
+Thus the physical long branch is separated not only on the resultant
+crosses but also inside both quadratic-norm rows of the primitive
+determinant normal form.
+
 ## 3. Critical-scale bad-level dichotomy
 
 Now assume
@@ -202,8 +287,7 @@ c_\tau^{\rm short}(H)
 =o(m).
 \tag{14}
 \]
-Thus after deleting (o(m)) records, every surviving record satisfies all
-four inequalities
+Thus after deleting (o(m)) records, every surviving record satisfies all six pairwise separation inequalities; in particular the four cross inequalities
 \[
 |x-y|,|x-z|,|w-y|,|w-z|>H.
 \tag{15}
