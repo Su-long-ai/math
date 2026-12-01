@@ -1,3 +1,15 @@
+> **SUPERSEDED REFINEMENT.**  The coarse nonsingular-derivative split below
+> allowed high powers of finitely many discriminant primes.  This has since
+> been sharpened in
+> [a04-quadratic-derivative-congruence-pitch.md](a04-quadratic-derivative-congruence-pitch.md):
+> for \(\Delta(P')\ne0\), *all* derivative-gcd primes lose only a fixed
+> number of digits, so the final conclusion is
+> \[
+> D\le n^{2+o(1)}.
+> \]
+> Keep the derivation below as a historical intermediate step; do not use its
+> weaker bad-prime alternative as the live frontier.
+
 # A04: derivative-ramification refinement of the commensurate quotient lane
 
 Status: **PROVED.**
