@@ -1,0 +1,19 @@
+name: a01-typeii-smoke
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "experiments/a01_typeii_dictionary_checks.py"
+      - ".github/workflows/a01-typeii-smoke.yml"
+
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check first-prime Type-II identities
+        run: python experiments/a01_typeii_dictionary_checks.py
