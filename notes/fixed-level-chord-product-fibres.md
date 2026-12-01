@@ -228,3 +228,62 @@ So the residual is not merely broad in resultants: it is simultaneously broad in
 This is a sharper interface with the resultant-energy workstream.  Any successful multiplicative-energy or gcd argument may now work at the factor level instead of treating \(R\) as an opaque quartic value.  In particular, concentration on a bounded menu of either opposite-sign gap product is already impossible at a bad nonzero fixed level.
 
 The newest main-branch smooth-secant cleanup is compatible with this reduction: its retained first-prime records have both chord gaps, \(h\), \(R\), and the secant determinant nonzero modulo the mark, and it may additionally avoid any bounded menu of finite-field secant slopes.  This does not solve levels such as \(\tau=\pm1\), which have no useful prime divisor; the factor-graph theorem is integer and applies uniformly to every nonzero \(\tau\).
+
+
+## 7. A third near-injective product: the two side sums
+
+The same norm mechanism is not restricted to opposite-sign chords.  Rewrite the level as
+\[
+\tau=[f(u_1)+f(u_4)]-[f(u_2)+f(u_3)].
+\]
+For one same-sign pair,
+\[
+4(f(x)+f(y))
+=(x+y)\bigl((x+y)^2+3(x-y)^2+4\kappa\bigr). \tag{22}
+\]
+Thus the proof of Sections 1--3 applies verbatim with "gap" and "sum" interchanged inside each same-sign pair.
+
+Define
+\[
+C=(u_1+u_4)(u_2+u_3). \tag{23}
+\]
+When \(C\ne0\), outside the corresponding homogeneous norm resonance,
+\[
+\boxed{
+m^{\rm nr}_{\tau,C}\ll M^\eta.
+} \tag{24}
+\]
+The resonant equation again has the form
+\[
+16\tau=h_C(3g_C^2+h_C^2+16\kappa),
+\]
+so \(h_C\mid16\tau\), leaving divisor-many resonant pair-sum choices and at most two one-parameter components for each.  Their total pointwise mass is
+\[
+O(M^\eta n). \tag{25}
+\]
+
+The zero-factor case is also target-sized.  If, for example, \(u_1+u_4=0\), oddness gives \(f(u_1)+f(u_4)=0\); the other same-sign pair must represent the fixed nonzero value \(-\tau\).  Its sum divides a fixed multiple of \(\tau\), and its difference is then fixed up to \(O(M^\eta)\) choices.  Choosing the reflected first endpoint costs at most \(n\).  The other zero-factor case is symmetric.
+
+Therefore after deleting a union of \(O(M^\eta n)\) records from a fixed nonzero level, all three product coordinates
+\[
+\boxed{
+A=(u_1-u_2)(u_4-u_3),\quad
+B=(u_1-u_3)(u_4-u_2),\quad
+C=(u_1+u_4)(u_2+u_3)
+} \tag{26}
+\]
+have subpower fibres:
+\[
+\max_A m_{\tau,A},\quad
+\max_B m_{\tau,B},\quad
+\max_C m_{\tau,C}
+\ll M^\eta. \tag{27}
+\]
+
+Thus a fixed-power superlinear fibre is forced to occupy \(m_\tau M^{-o(1)}\) values in **three genuinely different quadratic coordinates**.  The first two resolve the two internal factors \(R=AB\); the third records absolute side-centre information and is not translation-invariant.  This is the first A07 structural constraint here that simultaneously sees the resultant factorization and the global placement of the two signed sides.
+
+A useful exact companion identity is
+\[
+A-B=(u_1-u_4)(u_2-u_3), \tag{28}
+\]
+so \(A,B,C\) together control products of both same-sign sums and same-sign differences.  No claim is made yet that their joint image is small.
