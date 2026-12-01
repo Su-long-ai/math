@@ -1049,3 +1049,51 @@ e=2\Rightarrow gh\le M^{1+o(1)}.
 So depth three has neither projective slope concentration nor a polynomial
 common gcd rescaling; its remaining obstruction is purely aggregation across
 many primitive slopes.
+
+
+## UPDATE — unconditional excess-to-separation conversion
+
+The all-six short-pair theorem gives a baseline physical inverse with no
+density assumption.
+
+For distinct integer roots,
+\[
+\#\{(u,v):0<|u-v|\le H\}\ll n(1+H),
+\]
+hence on one fixed nonzero level
+\[
+c_\tau^{\rm any\text{-}short}(H)
+\ll M^\eta n(1+H).
+\]
+
+If the level has \(m\) records, choose
+\[
+H_*\asymp m/(M^\eta n).
+\]
+After deleting at most half the records, every two roots in a surviving
+record are farther than \(H_*\).
+
+Thus at critical height, a bad
+\[
+m\ge n^{1+\delta}
+\]
+level has a positive-mass subfamily with
+\[
+\min_{i<j}|u_i-u_j|>n^{\delta-o(1)}.
+\]
+On the one-sign tail this implies
+\[
+|s|,|r|>n^{\delta-o(1)},
+\]
+\[
+|a|,|b|,|A_1|,|B_1|>n^{2\delta-o(1)},
+\]
+and
+\[
+|R|>n^{4\delta-o(1)},\qquad
+\prod_{i<j}|u_i-u_j|>n^{6\delta-o(1)}.
+\]
+
+So superlinearity itself already creates a polynomial physical scale.  The
+earlier self-scaled density alternative remains a stronger upgrade when the
+root distribution is locally uniform.
