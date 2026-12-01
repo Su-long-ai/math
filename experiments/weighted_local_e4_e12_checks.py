@@ -183,6 +183,41 @@ def check_broad():
           f"full E8={e8}, spectral bound {peak*tuple_energy}.")
 
 
+def check_primitive_average():
+    B = (0,1,4,8,10,18,27,36)
+    weights = dict.fromkeys(B,1)
+    pairs = [(N,d) for N in range(62,125) for d in (1,2)
+             if gcd(N,d) == 1 and d*max(B) <= 2*N]
+    vectors = vector_sums(B,weights,3)
+    by_parameter = {}
+    for N,d in pairs:
+        C = (3*N*N,3*N*d,d*d)
+        scalar = independent_scalar(B,weights,C,3)
+        joint = Counter()
+        for v,w in vectors.items():
+            joint[(dot(C,v),v[0])] += w
+        by_parameter[N,d] = (sum(w*w for w in scalar.values())
+                            - sum(w*w for w in joint.values()))
+    by_sixfold = Counter()
+    for u,w in vectors.items():
+        for v,t in vectors.items():
+            h1,h2,h3 = tuple(a-b for a,b in zip(u,v))
+            if not h1:
+                continue
+            matches = [(N,d) for N,d in pairs
+                       if 3*h1*N*N+3*h2*N*d+h3*d*d == 0]
+            assert len(matches) <= 2
+            for p in matches:
+                by_sixfold[p] += w*t
+    assert all(by_parameter[p] == by_sixfold[p] for p in pairs)
+    assert sum(by_sixfold.values()) <= 2*len(B)**6
+    # This fixture includes the disjoint positive cube pair of triples
+    # (62,66,98) and (63,80,89), with different ordinary sums.
+    assert by_sixfold[62,1] > 0
+    print(f"Primitive average: {len(pairs)} pairs, nonzero sixth mass "
+          f"{sum(by_sixfold.values())}, max tuple ratio multiplicity at most two.")
+
+
 def main():
     cases = [
         ((1,0,0), 301, 1, {j: (-1)**j for j in (0,1,3,4,7,8,13)}),
@@ -195,6 +230,7 @@ def main():
     for args in cases:
         test(*args)
     check_broad()
+    check_primitive_average()
     print("All exact counting, fiber, defect, and interpolation checks passed.")
 
 

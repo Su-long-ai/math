@@ -59,6 +59,29 @@ u(d,-N,0)+v(0,-d,3N),\qquad
 \]
 for sufficiently small fixed \(c\) by \(dH\ll N\). It has \(\gg (1+H^2/N)(1+H^3/N)\) points, and any affine line meets at most \(O(1+H^3/N)\) of them (projection onto a nonconstant parameter axis is injective on that line). Thus any cover by lines, even with varying directions, needs \(\gg1+H^2/N\) lines. This is a lower bound for the lattice box only, not for true six-root defects.
 
+For a general fixed cubic, put \(c_0=3aN+b\), \(\Delta=\gcd(c_0,ad)\), and \(G_0=\gcd(P'(N),d\Delta)\), which is the previous \(G_0\). The exact defect forces \(d\Delta\mid P'(N)h_1\), so its \(h_1\) spacing is at least \(d\Delta/G_0\). The same archimedean width gives
+\[
+J\ll1+\frac{G_0}{\Delta}\frac{H^2}{N},\qquad
+D\ll\frac{G_0H^5}{N^2}\quad\text{in rank two}.
+\]
+This includes \(H\ll n^{11/9}\) for every fixed cubic at unit pitch, since \(1\le G_0,\Delta\le |a|\). It also gives a higher cutoff in certain genuinely large pitches. For instance \(P(x)=x^3+x\), \(d\mid N\), \(d\asymp N/H\) gives \(G_0=1\), \(\Delta=d\), and \(J\ll1+H^3/N^2\). At \(m\asymp n\), \(N\asymp n^2\), the full eighth moment pays for **\(H\ll n^{15/11}\)**: for \(H\ge n^{4/3}\) the new interpolation needs \(H^{11}\ll m^3N^6\), and for smaller \(H\) it follows a fortiori. Choose \(N=dq\) with \(q\asymp H\) to realize this special pitch; any occupied subset of the AP is allowed at the stated cardinality.
+
+### An actual averaged saving on the nonzero sixth lines
+
+Fix an index set \(B\subset[0,H]\cap\mathbb Z\), \(|B|=m\asymp n\), before varying the pure-cube progression parameters. Put \(X=n^2\), \(D_0=\lfloor X/H\rfloor\), and consider primitive pairs
+\[
+X\le N\le 2X,\qquad 1\le d\le D_0,\qquad (N,d)=1.
+\]
+There are \(\gg XD_0\) pairs, by excluding pairs with a common prime and using \(\sum_p p^{-2}<1\) plus the \(O(D_0\log(2D_0))\) endpoint error. Every actual ordered six-tuple of indices with \(h_1\ne0\) satisfies
+\[
+3h_1 (N/d)^2+3h_2 (N/d)+h_3=0
+\]
+for at most two rational ratios, each representing at most one primitive pair. There is no weight or ordinary-root spread hypothesis: for coefficients bounded by one, domination by the indicator count suffices. Hence the **sum** of contributions of all nonzero \(h_1\) lines over the parameter family is at most \(2m^6\). The zero line is separately \(O(M^\epsilon m^3)\) for every pair by the elementary joint sixth bound, and the full twelfth defect factor is \(O(H^5/X^2)\) when it spans rank two, uniformly since \((N,d)=1\).
+
+For \(H=n^\alpha\), \(1\le\alpha<9/7\), interpolation therefore proves the full eighth target for all but a fraction \(O(M^\epsilon n^{(7\alpha-9)/2})\) of pairs: the mean nonzero sixth over parameters is \(O(m^6H/X^2)\), and the permitted sixth budget above its zero line is order \(m^3(n^3X^2/H^5)^{1/2}\). Markov's inequality yields the stated fraction. At \(\alpha=9/7\) a factor \(M^\epsilon\) in the valid eighth bound allows an exceptional power fraction depending on \(\epsilon\). The argument is **not** uniform on a fixed adversarial progression, and is for each fixed index set, not one set of good pairs simultaneously for every index set.
+
+There is a one-parameter form if the same fixed \(B\) has diffuse ordinary triple sums: for fixed pitch \(d=1\), all nonzero ordinates obey \(|h_1|\ll H^2/X\), and for any such ordinate the number of arbitrary six-tuples prior to scalar restriction is at most \(E_6^{\rm add}(B)\) by Cauchy on translates of the ordinary triple-sum representation function. Thus summing over \(N\) gives \(O((1+H^2/X)E_6^{\rm add}(B))\); if \(E_6^{\rm add}(B)\ll M^\epsilon m^6/H\), the same \(9/7\) threshold follows already for almost all unit-pitch translates.
+
 ### Unions of occupied blocks and a genuinely broad criterion
 
 For any disjoint partition into physical blocks with subsums \(F_i\), write \(D_i\) for a twelfth defect/fiber bound and \(J_i\) for a parallel-line sixth bound when available, and \(V_i=\min\{D_i^{1/2},(J_i^2D_i)^{1/3}\}\). The triangle inequality gives
@@ -73,7 +96,7 @@ There is a different broad sufficient condition that permits polynomially many b
  \le B\Big(\sum_i E_8(F_i)^{1/4}\Big)^4
  \ll M^\epsilon B\Big(\sum_i m_i V_i^{1/4}\Big)^4 .
 \]
-Thus uniform \(V\) needs only \(BV\ll n\), regardless of \(K_{\mathrm{eff}}\). Concrete broad families satisfy \(B=O(1)\): greedily choose macro interval starts \(N_i\asymp M\) with all different unordered four-fold sums of center scores separated by a large constant times \(M^2H\). Adding a new center excludes at most \(O(K^7)\) inequalities of form \(|qP(N)+v|\le C M^2H\), \(q\in\{\pm1,\ldots,\pm4\}\); each excludes \(O(H)\) candidates by \(|P'|\asymp M^2\). Cases of equal new-center multiplicity follow from the previous shorter-sum separation by padding. Also exclude starts within \(O(H)\) of an old one. This allows \(K\asymp (M/H)^{1/7}\) blocks and arbitrary balanced occupancy within them. At \(M\asymp n^2,H\asymp n^{11/9}\) the exponent is \(1/9\), with no comparable-size interval containing a positive fraction of the roots. Conversely for \(K\) interval windows of comparable length \(H\) in a macro range, averaging gives \(B\gg K^4H/M\). The broad condition cannot be imposed on arbitrary occupied partitions, and is distinct from an unconditional broad-triple estimate.
+Thus uniform \(V\) needs only \(BV\ll n\), regardless of \(K_{\mathrm{eff}}\). Concrete broad families satisfy \(B=O(1)\): greedily choose macro interval starts \(N_i\asymp M\) with all different unordered four-fold sums of center scores separated by a large constant times \(M^2H\). Adding a new center excludes at most \(O(K^7)\) inequalities of form \(|qP(N)+v|\le C M^2H\), \(q\in\{\pm1,\ldots,\pm4\}\); each excludes \(O(H)\) candidates by \(|P'|\asymp M^2\). Cases of equal new-center multiplicity follow from the previous shorter-sum separation by padding. Also exclude starts within \(O(H)\) of an old one. This allows \(K\asymp (M/H)^{1/7}\) blocks and arbitrary balanced occupancy within them. At \(M\asymp n^2,H\asymp n^{11/9}\) the exponent is \(1/9\), with no comparable-size interval containing a positive fraction of the roots. A prior related construction in `notes/random-and-separated-benchmarks.md` uses Gaussian separation of three-fold center sums and proves the target for \(H\ll\sqrt M\); the present fourth-power overlap argument uses a stronger center hypothesis but exceeds that block width. Conversely for \(K\) interval windows of comparable length \(H\) in a macro range, averaging gives \(B\gg K^4H/M\). The broad condition cannot be imposed on arbitrary occupied partitions, and is distinct from an unconditional broad-triple estimate.
 
 ## 3. An exact abstract obstruction at the same physical score height
 

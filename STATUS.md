@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-01 (UTC+8)
 
+## Latest checkpoint: all-cubic sharp sixth for most centers on every pitch
+
+[Sharp original sixth for most centers of every prescribed pitch](checkpoints/sharp-sixth-most-fixed-pitch-centers.md): for every fixed cubic and any preselected n-point index set of width up to n^(3/2), almost every macro center at each allowed pitch attains the sharp n³ sixth, and hence n⁵ eighth. An actual change of the last opposite pair avoids norm singularities. This is not uniform in an adversarial center. Other verified results cover the heavy true ternary-score graph, signed finite-field-to-real mixing, a global gcd-free rank-three example, and shifted fixed-score resultant classes. The unrestricted theorem remains open.
+
 ## Latest checkpoint: weighted macro-cluster eighth and joint physical carrier cuts
 
 [Whole-circle scalar eighth on macro clusters and genuine joint carrier mixing](checkpoints/physical-macro-cluster-and-two-face-mixing.md): a 6th/12th interpolation proves the full eighth for arbitrary occupied unit-pitch macro clusters of width n^(11/9) at the critical height, and for coprime pure-cube pitches with dH≪N. Bounded four-block overlap handles certain polynomially many clusters. Joint CRT curvature excludes new balanced rank-three carriers; an actual middle-amplitude example rules out blanket near-unit boosting, not a fixed-power excess. The unrestricted theorem remains open.
