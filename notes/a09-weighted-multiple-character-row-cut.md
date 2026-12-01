@@ -1,24 +1,27 @@
-# A09 — weighted multiple-character cut via the quadratic-potential energy
+# A09 — weighted multiple-character audit and the modular-energy barrier
 
-Status: **PROVED external-theorem adaptation.**  
+Status: **PROVED external-theorem reduction; previous unconditional saving claim corrected.**  
 The final assigned-prime signed aggregation remains OPEN.
 
 This note adapts the \(\nu=1\) mechanism in Shkredov--Shparlinski,
-*On Some Multiple Character Sums* (arXiv:1610.01061), directly to the
-physical quadratic potential
+*On Some Multiple Character Sums* (arXiv:1610.01061), to the physical
+quadratic potential
 \[
 \phi(u)=3au^2+2bu.
 \]
 
-The important point is that their proof is stronger for our purpose than the
-cardinality-only statement of Theorem 1.1: after grouping the three coupled
-variables by one composite label, the \(\nu=1\) argument pays the **energy of
-that label**, not the full Cartesian product of the three projection sets.
+A previous version of this note incorrectly inserted the repository's
+**exact-integer** divisor-Sidon energy of \(\phi(A)\) into a
+\(\mathbf F_p\)-character argument.  That transfer is not automatic:
+\(\phi(u)\) has height \(O(M^2)\) while the genuine first prime is
+\(p\asymp M\), so distinct exact labels can alias modulo \(p\).
+The corrected result below keeps the external theorem and identifies the
+precise modular energy input still missing.
 
-## 1. External \(\nu=1\) mechanism in weighted form
+## 1. External \(\nu=1\) mechanism in support-sensitive form
 
-Let \(\chi\) be a nonprincipal multiplicative character modulo a prime \(p\),
-extended by zero at \(0\).  Suppose
+Let \(\chi\) be a nonprincipal multiplicative character modulo \(p\),
+extended by zero at \(0\). Suppose
 \[
 S
 =
@@ -35,13 +38,14 @@ K(\lambda)
 \sum_{\substack{\omega\in\Omega\\\Lambda(\omega)=\lambda}}
 |\beta_\omega|.
 \]
-The first Cauchy step in the proof of Shkredov--Shparlinski Theorem 1.1 gives
+The first Cauchy step in the proof of Shkredov--Shparlinski Theorem 1.1
+gives
 \[
 |S|^2
 \le
-\left(\sum_\lambda K(\lambda)^2\right)
+\left(\sum_{\lambda\in\mathbf F_p}K(\lambda)^2\right)
 \left(
-\sum_\lambda
+\sum_{\lambda\in\mathbf F_p}
 \left|\sum_{a\in\mathcal A}\alpha_a\chi(a+\lambda)\right|^2
 \right).
 \tag{1}
@@ -66,11 +70,9 @@ p^{1/2}
 \tag{3}
 \]
 
-This is the support-sensitive \(\nu=1\) form needed below.  It remains valid
-when the \(\omega\)-weight is an arbitrary joint weight; no product
-factorization of the three coupled variables is assumed.
+No factorization of the coupled \(\omega\)-weight is required.
 
-## 2. Exact \(a+b+cd\) representation of one physical potential difference
+## 2. Exact physical \(a+b+cd\) kernel
 
 For four actual roots \(w_0,w_1,x_0,x_1\),
 \[
@@ -78,193 +80,184 @@ For four actual roots \(w_0,w_1,x_0,x_1\),
 =
 \phi(x_1)+\phi(w_1)-\phi(x_0)-\phi(w_0).
 \]
-The quadratic difference factors exactly:
+The quadratic difference factors:
 \[
 \phi(x_1)-\phi(x_0)
 =
 (x_1-x_0)\bigl(3a(x_1+x_0)+2b\bigr).
 \tag{4}
 \]
-Therefore
+Thus
 \[
 \boxed{
 \Delta A
 =
 \phi(w_1)-\phi(w_0)
 +
-(x_1-x_0)\bigl(3a(x_1+x_0)+2b\bigr).
+(x_1-x_0)\bigl(3a(x_1+x_0)+2b\bigr),
 }
 \tag{5}
 \]
-This is precisely the Shkredov--Shparlinski \(a+b+cd\) kernel.
+which is exactly the \(a+b+cd\) form in the external theorem.
 
-More usefully for the weighted proof, single out \(w_1\) and group the other
-three roots by
+After singling out \(w_1\), the three-root composite label is
 \[
 \lambda
 =
--\phi(w_0)+\phi(x_1)-\phi(x_0).
+-\phi(w_0)+\phi(x_1)-\phi(x_0)
+\pmod p.
 \tag{6}
 \]
-Then
-\[
-\Delta A=\phi(w_1)+\lambda.
-\]
 
-## 3. The three-root composite label has fourth-scale energy
+## 3. Correct modular energy quantity
 
 Let
 \[
-S_\phi=\phi(A)\subset\mathbf F_p.
+S_p=\phi(A'_p)\subset\mathbf F_p
 \]
-The map \(u\mapsto\phi(u)\) has fibre at most two modulo every good prime
-\(p\nmid6a\).
+on the cleaned first-prime root core. Since \(\phi\) is quadratic and
+\(p\nmid6a\), the map \(u\mapsto\phi(u)\) has fibre at most two modulo \(p\).
 
-The repository already proves the divisor-Sidon bound for the physical
-potential:
+For the unweighted three-root label
 \[
-E^+(S_\phi)\ll M^\eta n^2
+r_{3,p}(\lambda)
+=
+\#\{(w_0,x_1,x_0)\in (A'_p)^3:
+-\phi(w_0)+\phi(x_1)-\phi(x_0)\equiv\lambda\pmod p\},
+\]
+Fourier orthogonality gives
+\[
+\sum_\lambda r_{3,p}(\lambda)^2
+=
+T_3^+(S_p),
 \tag{7}
 \]
-with the harmless constant multiplicity from the quadratic map absorbed.
+the sixth additive moment of the **modular** potential set.
 
-Let
+The general inequality
 \[
-r_3(\lambda)
-=
-\#\{(w_0,x_1,x_0)\in A^3:
--\phi(w_0)+\phi(x_1)-\phi(x_0)=\lambda\}.
-\]
-By Fourier orthogonality,
-\[
-\sum_\lambda r_3(\lambda)^2
-=
-\int_{\mathbf F_p}
-\left|\sum_{u\in A}e_p(\theta\phi(u))\right|^6d\theta.
-\]
-Using the trivial \(L^\infty\) bound \(n\) against the fourth moment,
-\[
-\boxed{
-\sum_\lambda r_3(\lambda)^2
-\ll
-M^\eta n^4.
-}
+T_3^+(S_p)
+\le
+|S_p|^2 E^+(S_p)
 \tag{8}
 \]
-
-Now allow an **arbitrary joint three-root weight**
+therefore yields, for arbitrary joint three-root weights,
 \[
-\beta_{w_0,x_1,x_0},
-\qquad |\beta|\le1,
-\]
-including any physical restriction involving those three roots.  Its
-absolute grouped multiplicity \(K(\lambda)\) is pointwise dominated by
-\(r_3(\lambda)\).  Hence
-\[
-\boxed{
 \sum_\lambda K(\lambda)^2
-\ll M^\eta n^4.
-}
+\le
+T_3^+(S_p)
+\le
+n^{2+o(1)}E^+(S_p).
 \tag{9}
 \]
 
-## 4. A power-saving four-root character theorem
-
-Let \(|\alpha_{w_1}|\le1\) and let
-\(|\beta_{w_0,x_1,x_0}|\le1\) be arbitrary.  Then (3) and (9) yield
+Combining (3) and (9),
 \[
 \boxed{
-\left|
-\sum_{w_0,w_1,x_0,x_1\in A}
-\alpha_{w_1}\beta_{w_0,x_1,x_0}
-\chi\!\left(
-\phi(x_1)+\phi(w_1)-\phi(x_0)-\phi(w_0)
-\right)
-\right|
+|S|
 \ll
-M^\eta p^{1/2}n^{5/2}.
+p^{1/2}n^{3/2+o(1)}
+E^+(S_p)^{1/2}.
 }
 \tag{10}
 \]
 
-On the genuine first-prime band \(p\le n^{2+o(1)}\),
+## 4. Exact threshold for a power saving
+
+At the genuine first-prime scale \(p=n^{2+o(1)}\),
 \[
-\boxed{
-|S|\ll M^\eta n^{7/2+o(1)}.
-}
+|S|
+\ll
+n^{5/2+o(1)}E^+(S_p)^{1/2}.
 \tag{11}
 \]
-The trivial four-root scale is \(n^4\), so every such one-root-versus-three-
-root separated weighted slice gains a full
-\[
-\boxed{n^{-1/2+o(1)}=p^{-1/4+o(1)}}.
-\]
 
-The same statement holds after singling out any one of the four roots, by
-permuting the roles and signs.
-
-## 5. Projective slice-norm corollary
-
-For a general coefficient tensor
+If one had
 \[
-\Gamma(w_0,w_1,x_0,x_1),
-\]
-define its \(w_1\,|\, (w_0,x_1,x_0)\) projective slice norm by
-\[
-\|\Gamma\|_{\pi,1|3}
-=
-\inf
-\sum_j
-\|\alpha_j\|_\infty\|\beta_j\|_\infty,
-\]
-where
-\[
-\Gamma
-=
-\sum_j
-\alpha_j(w_1)\beta_j(w_0,x_1,x_0).
-\]
-By homogeneity and (10),
-\[
-\boxed{
-\left|
-\sum \Gamma\,\chi(\Delta A)
-\right|
-\ll
-M^\eta p^{1/2}n^{5/2}\,
-\|\Gamma\|_{\pi,1|3}.
-}
+E^+(S_p)\le n^{3-\varepsilon},
 \tag{12}
 \]
-
-Thus, after normalizing the coefficient tensor to unit entry scale, every
-piece with
+then
 \[
-\|\Gamma\|_{\pi,1|3}
-\le
-n^{1/2-\varepsilon}
+\boxed{
+|S|\ll n^{4-\varepsilon/2+o(1)},
+}
 \tag{13}
 \]
-is power-small against the \(n^4\) trivial scale.
+a genuine power saving over the four-root trivial scale.
 
-This converts the vague phrase "coupled weights" into a quantitative
-obstruction: a surviving character correlation must have large projective
-slice norm in every root orientation.
+But the generic finite-field energy bound is only
+\[
+E^+(S_p)\le |S_p|^3\le n^{3+o(1)}.
+\tag{14}
+\]
+At exactly this scale, (11) is merely \(n^{4+o(1)}\): no saving.
 
-## 6. Hilbert-valued \(\nu=1\) extension
+Thus the external theorem by itself does **not** cross the Paley barrier.
 
-There is an even more useful form that avoids paying an \(\ell^1\) sum of
-slices.
+## 5. Why the repository's exact divisor-Sidon theorem does not supply (12)
 
-Let \(H\) be a Hilbert space, let \(A_s,B_\lambda\in H\), and consider
+The repository proves an exact-integer bound
+\[
+E^+_{\mathbf Z}(\phi(A))\ll M^\eta n^2.
+\tag{15}
+\]
+However modular equality permits
+\[
+\phi(x_1)+\phi(x_2)-\phi(x_3)-\phi(x_4)=kp
+\]
+for many nonzero integers \(k\). Because \(\phi(A)\) has height \(O(M^2)\)
+and \(p\asymp M\), there can be \(O(M)\) possible carries.
+
+Therefore (15) cannot be substituted into (9) without an additional
+large-prime carry theorem.
+
+This is exactly the same modular aliasing phenomenon already visible in
+A01's many-switch obstruction.
+
+## 6. The exact-score coordinate is the natural repair
+
+A01 has the much stronger modular code
+\[
+U=(x,w)
+\longmapsto
+\bigl(T(U),\Phi(U)\bigr)
+=
+\bigl(P(x)+P(w),\phi(x)+\phi(w)\bigr)
+\pmod p
+\]
+with fibre at most \(6\).
+
+It also proves, for every fixed exact switching frequency \(\tau\), the
+character operator bound
+\[
+\|K_{\tau,\chi}\|_{\rm op}\le6\sqrt p.
+\]
+
+Therefore the correct successor is not to seek an unconditional estimate for
+\(E^+(S_p)\) alone. The modular potential coordinate must remain coupled to
+the exact pair-score coordinate \(T\), whose positive switching distribution
+already has the fourth-moment gain
+\[
+\sum_\tau \rho_{p,t}(\tau)^2
+\ll
+M^\eta n^{-2}W_p(t)^3.
+\]
+
+The missing theorem is a **joint \((T,\Phi)\) multiple-character estimate**
+that prevents the modular aliases in (14) from aligning coherently across
+many exact switching frequencies.
+
+## 7. Hilbert-valued \(\nu=1\) identity remains valid
+
+For any Hilbert space \(H\),
 \[
 \mathcal S
 =
 \sum_{s,\lambda}
-\langle A_s,B_\lambda\rangle_H\,\chi(s+\lambda).
+\langle A_s,B_\lambda\rangle_H\,\chi(s+\lambda)
 \]
-The scalar character-convolution operator has \(\ell^2\)-norm \(\sqrt p\);
-tensoring it with the identity on \(H\) does not change the norm. Therefore
+satisfies
 \[
 \boxed{
 |\mathcal S|
@@ -273,53 +266,27 @@ tensoring it with the identity on \(H\) does not change the norm. Therefore
 \left(\sum_s\|A_s\|_H^2\right)^{1/2}
 \left(\sum_\lambda\|B_\lambda\|_H^2\right)^{1/2}.
 }
-\tag{14}
+\tag{16}
 \]
+This is just the \(\sqrt p\) operator norm of multiplicative-character
+convolution tensored with the identity on \(H\).
 
-Equation (14) is the natural row-coupled version of the external
-Shkredov--Shparlinski \(\nu=1\) step.  It is designed for the A01 situation:
-the Hilbert coordinate can store the genuine first-prime score row, so
-different rows are paid in square-sum rather than by projective \(\ell^1\)
-rank.
+The identity is useful only if the Hilbert coordinate retains the exact-score
+information rather than making different score rows completely orthogonal and
+thereby discarding the cross-row cancellation one needs.
 
-## 7. Impact on the live residual
+## 8. Correct impact
 
-A01 has already proved:
+The external theorem has narrowed the problem to one precise interface:
 
-- every fixed switching frequency is character-bounded;
-- the exact switching-frequency positive measure is dispersed;
-- the conditional edge matrix is a sum of scaled partial permutations;
-- the only live blocker is coherent signed alignment across many light
-  switching frequencies.
+> prove a power saving for the modular potential energy **after coupling it
+> to the exact pair-score/switching coordinate**.
 
-The present theorem removes every low-projective-slice component of that
-alignment with a fixed \(n^{-1/2}\) saving.
+Equivalently, a surviving many-\(\tau\) character correlation must exploit
+mod-\(p\) potential aliases that are invisible to the exact-integer
+divisor-Sidon theorem.
 
-More importantly, (14) shows the correct next adaptation: encode the
-first-prime score row as an orthogonal Hilbert coordinate and estimate the
-three-root grouped vectors in \(\ell^2\).  If A01's reciprocal row
-contraction
-\[
-\sum_g N_g^{-1}
-\left|\sum_{e\in E_g}z_e\right|^2
-\le\sum_e|z_e|^2
-\]
-can be inserted into the second factor of (14), the row coupling is absorbed
-without a slice-rank loss.
+The next A09 target is therefore a joint score--potential energy / character
+theorem, not a standalone sum-product or standalone Kloosterman theorem.
 
-## 8. Exact next step
-
-Construct the Hilbert vectors from the true partial-permutation
-decomposition
-\[
-\Lambda_{g,t}=(n^2N_g)^{-1}P_{g,t}
-\]
-and the four-root potential variables.
-
-The target is to prove that the grouped three-root vector \(B_\lambda\)
-satisfies an energy bound at the same scale as (9), with the score-row
-coordinate weighted by \(N_g^{-1/2}\).  If so, (14) gives a genuine
-many-switch signed saving.  If not, the excess Hilbert energy identifies the
-precise row configuration that must be attacked next.
-
-No final scalar eighth bound is claimed here.
+No unconditional \(n^{-1/2}\) saving is claimed in this corrected version.
