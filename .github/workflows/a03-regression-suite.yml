@@ -1,0 +1,32 @@
+name: A03 regression suite
+
+on:
+  push:
+    branches:
+      - research/a03-resultant-energy
+    paths:
+      - 'experiments/a03_*.py'
+      - '.github/workflows/a03-regression-suite.yml'
+  workflow_dispatch:
+
+jobs:
+  exact-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run A03 exact certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python experiments/a03_resultant_energy_checks.py
+          python experiments/a03_pair_code_checks.py
+          python experiments/a03_a04_eliminant_saturation_audit.py
+          python experiments/a03_critical_harmonic_row_obstruction.py
+          python experiments/a03_exact_tab_h_code.py
+          python experiments/a03_modular_tab_h_code.py
+          python experiments/a03_shared_root_color_transfer.py
+          python experiments/a03_direct_two_resultant_six_fibre.py
