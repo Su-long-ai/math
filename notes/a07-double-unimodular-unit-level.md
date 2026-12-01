@@ -469,6 +469,151 @@ identity
 h^4+4\kappa h^2+3\mathfrak q^2-4\epsilon h.
 \]
 
+
+
+## 5.2. Shared conductor primes have unique physical-root provenance
+
+There are four natural derivative conductors attached to the two
+unimodular matrices:
+\[
+C_{ad}=(S,A),\qquad
+C_{bc}=(T,B),
+\]
+\[
+D_{ab}=(p,L),\qquad
+D_{cd}=(r,R).
+\tag{26}
+\]
+Their endpoint meanings are exact:
+\[
+C_{ad}\mid f'(a),f'(d),\qquad
+C_{bc}\mid f'(b),f'(c),
+\]
+\[
+D_{ab}\mid f'(a),f'(b),\qquad
+D_{cd}\mid f'(c),f'(d).
+\tag{27}
+\]
+
+The two conductors belonging to one determinant are coprime:
+\[
+(C_{ad},C_{bc})=1,\qquad
+(D_{ab},D_{cd})=1.
+\tag{28}
+\]
+
+Define the four cross-shared moduli
+\[
+G_a=(C_{ad},D_{ab}),\qquad
+G_b=(C_{bc},D_{ab}),
+\]
+\[
+G_c=(C_{bc},D_{cd}),\qquad
+G_d=(C_{ad},D_{cd}).
+\tag{29}
+\]
+Then
+\[
+\boxed{
+(G_x,G_y)=1\qquad(x\ne y).
+}
+\tag{30}
+\]
+Indeed any two distinct \(G_x,G_y\) lie in one of the coprime pairs in
+(28).
+
+Moreover each shared modulus has a unique physical-root provenance:
+\[
+\boxed{
+G_a\mid f'(a),\quad
+G_b\mid f'(b),\quad
+G_c\mid f'(c),\quad
+G_d\mid f'(d).
+}
+\tag{31}
+\]
+The associated root congruences are
+\[
+\begin{array}{c|cc}
+ &\text{first congruence}&\text{second congruence}\\ \hline
+G_a&b\equiv a&d\equiv-a\\
+G_b&a\equiv b&c\equiv-b\\
+G_c&b\equiv-c&d\equiv c\\
+G_d&a\equiv-d&c\equiv d
+\end{array}
+\pmod{G_x}.
+\tag{32}
+\]
+
+Thus every prime which divides at least two of the four conductor moduli in
+(26) belongs to exactly one of the endpoint classes
+\[
+a,\ b,\ c,\ d.
+\tag{33}
+\]
+There is no prime which can be shared by three conductor lanes, and no prime
+can migrate between two different endpoint classes.
+
+If from each conductor one removes the full primary components whose primes
+occur in another conductor, the four remaining **private conductor parts**
+have pairwise disjoint prime support.  Consequently the conductor system
+decomposes canonically into
+
+1. four pairwise-coprime endpoint-shared prime sets, and
+2. four pairwise-coprime private prime sets.
+
+This is the correct CRT decomposition for the four square-modulus
+congruences.  Merely using the numerical gcds \(G_x\) without removing the
+whole shared prime-primary support would lose higher valuations.
+
+## 5.3. All four conductor tails are target-sized
+
+The excess-scale annulus previously bounded only the two same-sign
+conductors \(C_{ad},C_{bc}\).  The exterior-chord conductors satisfy the
+same tail.
+
+For \(C\ge1\),
+\[
+\boxed{
+\#\{D_{ab}\ge C\}
++
+\#\{D_{cd}\ge C\}
+\ll_{P,\eta}
+M^\eta n\left(1+\frac{M}{C}\right).
+}
+\tag{34}
+\]
+
+For example, fix \(a\).  Since
+\[
+D_{ab}\mid f'(a)
+\]
+there are only \(M^{o(1)}\) candidate divisors \(d\ge C\).
+The condition
+\[
+d\mid p=b-a
+\]
+puts \(b\) in one residue class modulo \(d\), with
+\(O(1+M/d)\) integer candidates.  Once \((a,b)\) is fixed, the opposite
+cubic chord has one prescribed nonzero score and hence only \(M^{o(1)}\)
+actual completions.  Sum over \(a\in A\).  The \(D_{cd}\) case is symmetric.
+
+Therefore, on a bad unit level with excess-scale parameters
+\[
+H=\frac{m}{M^\varepsilon n},\qquad U=\frac{M}{H},
+\]
+one may after \(o(m)\) deletion impose simultaneously
+\[
+\boxed{
+C_{ad},C_{bc},D_{ab},D_{cd}<U.
+}
+\tag{35}
+\]
+
+The unit residual is thus a four-lane derivative-conductor system, every
+lane bounded away from the ambient scale and with all shared primes assigned
+to one physical endpoint.
+
 ## 6. Interface with the excess-scale annulus
 
 On a hypothetical bad unit level
