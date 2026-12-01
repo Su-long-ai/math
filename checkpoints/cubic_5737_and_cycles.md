@@ -3456,3 +3456,47 @@ the rational invariant quotient. In parallel, keep the
 general signed mixed-derivative mean live; neither a chart
 cover of it nor a full proof of the remaining scalar bound
 has been obtained.
+
+## Follow-on: all one-place rational charts and geometric evaluation restrictions
+
+The unrestricted eighth bound and generic fixed nondegenerate fibre
+are still OPEN. At any degree bound, all rational normalizations
+with only one boundary place are now deleted even on genuinely
+sheared geometric charts, by the log-contraction finite-menu
+theorem. The contraction belongs to \(\Omega^1_{\mathbb P^1}(\infty)\)
+and hence vanishes; fixed bounded-degree coefficient spaces have
+only finitely many normalized birational points. Cubic rotation
+cannot fix any shape. A true rational affine point forces either
+one character-compatible cubeclass or membership in one of
+finitely many proper shape intersections, each giving at most
+one class. The \(O(D^2\,27^D)\) full list is independent of the
+actual source record, so the binary norm pays it immediately.
+Do not spend another analytic round separating rational even,
+sheared, cyclic, and genuinely mixed quotient axes. The exact
+linear cyclic elimination is retained as a stronger nonexistence
+check on that axis at a noncube score.
+
+Moving one-place elliptic nonics remain possible and essential.
+Their contact label varies, with no affine base point, and there
+is an unramified affine evaluation sheet along each true
+nonboundary divisor. Simple connectivity of the Fermat boundary
+complement rules out any geometric Galois subcover; it does not
+preclude non-Galois branches containing simultaneous short and
+long inertia cycles. Evaluation degree is at least three. The
+most specific next cut is to exploit local inertia shapes and
+primitivity/private branches across the actual scaled anchor
+lines for degrees four and five, then compare their fixed-point
+fractions with the anisotropic real point-count threshold.
+Keep the degree-three, higher-degree and small-score constraints
+separate: unramified sheet existence alone gives none of their
+needed general sieve savings.
+
+Stable score-prime descent now gives actual original-field good
+normalization at nonflex primitive points, and chart-independent
+support and depth witnesses govern true coordinate jets away
+from the named boundary sets. Pure residual conic menus cannot
+be substituted for arbitrary \(T\)-mixed residuals. Seek a
+global weighted depth/real-width estimate complementary to
+monodromy; and maintain the separate true source analysis of
+mixed derivative/Eisenstein rows. Equal cube-score labels are a
+rigorous further cut, not generic equality of row labels.
