@@ -768,3 +768,62 @@ derivative conductor.
 
 For (\tau=\pm1) this becomes a genuinely unimodular all-integer regime,
 so it is the preferred no-prime fallback.
+
+
+## UPDATE — short-crossing cut and critical-window / long-gap dichotomy
+
+A new physical fixed-level reduction is durable.
+
+Let
+\[
+\mu_A(H)=\max_{|I|\le2H+1}|A\cap I|.
+\]
+On one nonzero four-distinct level, the records containing any
+positive-negative pair at physical distance at most (H) satisfy
+\[
+c_\tau^{\rm short}(H)
+\ll M^\eta n\mu_A(H).
+\]
+Indeed, choose the short actual cross pair in at most
+(n\mu_A(H)) ways.  The remaining opposite-sign pair has a prescribed
+nonzero cubic difference; zero would force a repeated root on the standard
+one-sign tail.  Binary cubic-difference factorization gives only
+(M^\eta) completions.
+
+At (M\asymp n^2), if a hypothetical bad level has
+(m\ge n^{1+\delta}), take (H\asymp n).
+
+- If (mu_A(H)\le n^{\delta/2}), the whole short-cross sector is
+  (o(m)).  Every surviving record has all four cross gaps (>n), hence
+  [
+  |A_1|,|B_1|>n^{2-o(1)},\qquad |R|>n^{4-o(1)}.
+  ]
+- Otherwise an actual (O(n))-width critical window contains at least
+  (n^{\delta/2}) roots.
+
+Thus every fixed-power counterexample forces either genuine critical-window
+concentration or a long-cross-gap residual with absolute factor/resultant
+lower bounds.
+
+This also places A08's new critical-height affine taxicab model correctly:
+it occupies finitely many dense (O(n))-width bands and, for the pure cube,
+lies in the already-paid rational-line / commensurate-template sector.  It
+shows the linear target is sharp but does not enter the superlinear generic
+residual.
+
+Durable:
+- notes/a07-short-crossing-critical-window-dichotomy.md
+- experiments/a07_short_crossing_fixed_level_checks.py
+- checkpoints/a07-short-crossing-critical-window-dichotomy.md
+
+### Current NEXT
+
+Use this as the first physical split.
+
+1. Concentrated side: force reuse of a bounded menu of critical windows,
+   then invoke the sharp cluster/commensurate theorems.
+2. Long-gap side: combine the absolute (A_1,B_1,R) lower bounds with the
+   primitive determinant normal form and A03 fixed-power gcd/quotient cuts.
+
+The A08 affine model is no longer a candidate obstruction on the second
+branch.
