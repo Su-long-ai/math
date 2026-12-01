@@ -1468,3 +1468,81 @@ the exterior gaps satisfy the stronger asymmetry
 \[
 p-r=|h|>H.
 \]
+
+
+## UPDATE — unit-level signed A03 pair-code annulus
+
+The unit sector now has fixed signs in both lower-moment coordinates.
+
+With outer-inner ordered roots and
+\[
+k=p-r=-h>0,\quad
+T=a+b+c+d,\quad
+X=p+r,\quad
+Y=p+r+2q_{\rm mid},
+\]
+the Hadamard identities are
+\[
+2Q=XY-kT
+\]
+and
+\[
+16\epsilon
+=
+-k(3T^2+k^2+16\kappa+3X^2+3Y^2)+6TXY.
+\]
+Since \(T>X+Y+k\), the assumption \(Q\ge0\) would force the unit scalar
+defect past the \(\pm1\) scale on the canonical tail.  Hence
+\[
+h<0,\qquad Q<0
+\]
+for every surviving unit record.
+
+At a bad unit level of mass \(m\), with
+\[
+H=m/(M^\varepsilon n),
+\]
+the balanced annulus already gives
+\[
+h,Q<-H.
+\]
+Using the fixed-\(h\) and fixed-\(Q\) row bounds, all but \(o(m^2)\)
+ordered record pairs may additionally satisfy
+\[
+|h-h'|>H,\qquad |Q-Q'|>H.
+\]
+
+For A03's exact pair code,
+\[
+V=9(Q^2-Q'^2),
+\]
+so
+\[
+|V|>18H^2.
+\]
+Also
+\[
+U=C_\tau(h)-C_\tau(h'),
+\qquad
+C_\tau(x)=3x^4+12\kappa x^2-12\tau x,
+\]
+and on the negative \(H\)-tail,
+\[
+|U|\gg_P H^4.
+\]
+
+Thus the near-\(m^2\) exact A03 code forced by a bad unit level lies
+polynomially far from **both** coordinate axes.  The old
+\(Q'=-Q\) resonance is impossible because both square defects are negative.
+
+Durable:
+- notes/a07-unit-signed-pair-code.md
+- checkpoints/a07-unit-signed-pair-code.md
+- experiments/a07_unit_signed_pair_code_checks.py
+
+### Current NEXT
+
+Combine this signed \((U,V)\) annulus with the double-unimodular reciprocal
+gap congruences and the physical provenance of the four derivative
+conductors.  Do not spend another round merely proving nonzero pair-code
+coordinates.
