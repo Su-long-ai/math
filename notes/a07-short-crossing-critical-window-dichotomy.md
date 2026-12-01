@@ -257,6 +257,97 @@ Thus the physical long branch is separated not only on the resultant
 crosses but also inside both quadratic-norm rows of the primitive
 determinant normal form.
 
+
+
+## 2.3. Unconditional separation at the excess scale \(m/n\)
+
+Because the actual physical roots are distinct integers, there is a universal
+packing bound
+\[
+\#\{(u,v)\in A^2:u\ne v,\ |u-v|\le H\}
+\ll n(1+H).
+\tag{10m}
+\]
+Combining this with the all-six fixed-pair completion argument gives
+\[
+\boxed{
+c_\tau^{\rm any\text{-}short}(H)
+\ll_{P,\eta}
+M^\eta n(1+H).
+}
+\tag{10n}
+\]
+
+This has an important consequence which requires no density hypothesis.
+Suppose one nonzero level contains \(m\) four-distinct records and
+\(m\ge M^{2\eta}n\).  Choose
+\[
+H_*=
+\left\lfloor
+\frac{m}{C_PM^\eta n}
+\right\rfloor
+\tag{10o}
+\]
+with the constant small enough.  Then (10n) removes at most \(m/2\)
+records.  A surviving family of size at least \(m/2\) has
+\[
+\boxed{
+\min_{i<j}|u_i-u_j|>H_*.
+}
+\tag{10p}
+\]
+
+For a fixed-power bad level
+\[
+m\ge n^{1+\delta},
+\qquad
+M\asymp n^2,
+\]
+take \(\eta\ll\delta\).  Then
+\[
+\boxed{
+H_*\ge n^{\delta-o(1)}.
+}
+\tag{10q}
+\]
+
+On the one-sign tail,
+\[
+|s|=|x+w|>|x-w|>H_*,
+\qquad
+|r|=|y+z|>|y-z|>H_*.
+\tag{10r}
+\]
+Together with (10h)--(10l), every surviving record satisfies
+\[
+\boxed{
+|s|,|r|>n^{\delta-o(1)},
+}
+\tag{10s}
+\]
+\[
+\boxed{
+|a|,|b|>n^{2\delta-o(1)},
+\qquad
+|A_1|,|B_1|>n^{2\delta-o(1)},
+}
+\tag{10t}
+\]
+\[
+\boxed{
+|R|>n^{4\delta-o(1)},
+\qquad
+\prod_{i<j}|u_i-u_j|>n^{6\delta-o(1)}.
+}
+\tag{10u}
+\]
+
+Thus **superlinearity itself forces physical separation**.  The stronger
+self-scaled density/long-gap dichotomy remains useful because, when no
+density increment occurs, it upgrades \(H_*\) from \(m/n\) to the much larger
+scale \(m n^{-\xi}\).  But the baseline polynomial separation (10q) is
+unconditional.
+
 ## 3. Critical-scale bad-level dichotomy
 
 Now assume
