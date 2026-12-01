@@ -39,3 +39,19 @@ Proof: notes/a07-rooted-fixed-level-factorization.md.
 Regression: experiments/a07_rooted_fixed_level_factorization.py.
 
 **NEXT:** combine this rooted \(h\)-dispersion with the global low-codegree \((A,B,C)\) product coordinates. A bad level must now be simultaneously broad around high-degree roots in \(h\) and globally in all quadratic product projections.
+
+
+## Rooted factor products
+
+The same divisor mechanism also gives
+\[
+d_{\tau,A}(x),\ d_{\tau,B}(x)\ll M^\eta
+\]
+for a fixed root \(x\), where
+\[
+A=(u_1-u_2)(u_4-u_3),\qquad
+B=(u_1-u_3)(u_4-u_2).
+\]
+Indeed a signed divisor of \(A\) fixes the first gap and root \(u_2\), the complementary divisor fixes \(u_4-u_3\), and the remaining scalar equation is a genuine quadratic.
+
+Thus every high-degree root must be broad simultaneously in \(h,A,B\), not only in \(h\).
