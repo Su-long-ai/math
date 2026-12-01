@@ -878,3 +878,90 @@ Return to the signed/shared-root side.  The two viable interfaces are now:
 
 Any failure should be converted into the already-classified physical
 hyperbola / norm-bank / shared-root degeneracies, not another local marker.
+
+
+### 18. Resultant + centered phase is an absolute six-to-one star code
+
+For a fixed generic outer pair \(U_0,U_1\), let
+\[
+D(V)=R(U_0,V)-R(U_1,V)
+\]
+and
+\[
+\Phi(V)=3a(y^2+z^2)+2b(y+z)
+\]
+for an inner pair \(V=(y,z)\).
+
+In symmetric coordinates \(S=y+z,\ R=yz\),
+\[
+D=A(S)R+B(S),
+\qquad
+\Phi=3aS^2+2bS-6aR.
+\]
+If the outer sums satisfy \(s_0\ne s_1\), fixing exact \((D,\Phi)\)
+eliminates \(R\) and leaves a genuine cubic in \(S\) with leading
+coefficient
+\[
+-3a(s_0-s_1)\ne0.
+\]
+Therefore
+\[
+\boxed{
+\#\{V:(D(V),\Phi(V))=(d,\varphi)\}\le6.
+}
+\]
+
+For nonresonant outer potential increment
+\[
+\xi=\Phi(U_1)-\Phi(U_0)\ne0
+\]
+and fixed base \(V_0\),
+\[
+W_\square(V_0,V)
+=
+-\xi(\Phi(V)-\Phi(V_0)).
+\]
+Hence
+\[
+\boxed{
+\#\{V:(D(V),W_\square(V_0,V))=(d,w)\}\le6.
+}
+\]
+
+A generic rich double fan of size \(n^{2-o(1)}\) therefore has maximal
+\(n^{2-o(1)}\) exact support in the **phase-coupled** code
+\[
+V\mapsto(D(V),W_\square(V_0,V))
+\]
+for every fixed surviving base \(V_0\).
+
+Also, on the corresponding rectangle,
+\[
+\Delta_\square R=D(V_0)-D(V_1).
+\]
+
+This is the correct replacement for the passive \(D\)-Hilbert label rejected
+in Section 17: the resultant coordinate is now coupled directly to the
+centered oscillatory phase.
+
+### NEW DURABLE FILES
+
+- \`notes/a02-resultant-centered-star-code.md\`
+- \`experiments/a02_resultant_centered_star_code.py\`
+- \`checkpoints/a02-resultant-centered-star-code.md\`
+
+### UPDATED NEXT
+
+Use the six-to-one \((D,W_\square)\) star code inside the rich shared-root
+expansion.  A coherent centered character can no longer remain on one small
+exact resultant-phase menu.  The next calculation should split:
+
+1. bounded exact \(D\)-menu: constant physical fibre, hence negligible;
+2. broad \(D\)-motion: combine with A01/A04's two-resultant rich-triple code
+   and the identity
+   \[
+   \Delta_\square R=D(V_0)-D(V_1)
+   \]
+   before taking absolute values.
+
+Do not revert to all-numerator BMS.
