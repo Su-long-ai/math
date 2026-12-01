@@ -287,3 +287,102 @@ A useful exact companion identity is
 A-B=(u_1-u_4)(u_2-u_3), \tag{28}
 \]
 so \(A,B,C\) together control products of both same-sign sums and same-sign differences.  No claim is made yet that their joint image is small.
+
+
+## 8. Any two of the three product coordinates have subpower fibres
+
+The three-product dispersion can be sharpened: no resonant deletion is needed once **two** of \(A,B,C\) are fixed.
+
+Introduce the side coordinates
+\[
+P=u_1+u_4,\qquad N=u_2+u_3,\qquad
+r=u_1-u_4,\qquad s=u_2-u_3,
+\]
+and then
+\[
+h=P-N,\qquad T=P+N,\qquad
+u=r+s,\qquad v=r-s.
+\]
+A direct calculation gives
+\[
+\boxed{
+A=\frac{h^2-v^2}{4},\qquad
+B=\frac{h^2-u^2}{4},\qquad
+C=\frac{T^2-h^2}{4}.
+} \tag{29}
+\]
+The fixed scalar level is
+\[
+\boxed{
+16\tau
+=
+3hT^2+6Tuv+h^3+16\kappa h+3h(u^2+v^2).
+} \tag{30}
+\]
+
+### Fixed \((A,B)\)
+
+If \(A\ne0\), then
+\[
+(h-v)(h+v)=4A
+\]
+gives divisor-many integer pairs \((h,v)\).  For each, \(B\) fixes \(u^2=h^2-4B\), and (30) is a quadratic equation in \(T\) when \(h\ne0\).  If \(h=0\), (30) reduces to
+\[
+6uvT=16\tau,
+\]
+so \(T\) is unique whenever a solution exists.
+
+If \(A=0\) but \(B\ne0\), interchange \(u,v\).  If \(A=B=0\), then \(u=\pm h,\ v=\pm h\).  The case \(h=0\) would force \(\tau=0\), impossible.  Hence
+\[
+16\tau
+=
+h\left(3T^2+6\sigma hT+7h^2+16\kappa\right),
+\qquad \sigma\in\{\pm1\},
+\]
+so \(h\mid16\tau\); there are divisor-many \(h\), followed by at most two \(T\)'s.
+
+Thus
+\[
+\boxed{
+m_{\tau,A,B}\ll_{P,\eta}M^\eta.
+} \tag{31}
+\]
+
+### Fixed \((A,C)\) and \((B,C)\)
+
+If \(A\ne0\), the same factorization fixes \((h,v)\) divisor-many ways, while
+\[
+(T-h)(T+h)=4C
+\]
+fixes \(T\) up to two choices once \(h\) is known.  Equation (30) is then quadratic in \(u\) (or linear if \(h=0\)).
+
+If \(A=0\) but \(C\ne0\), use the divisor factorization of \(4C\) first and then \(v=\pm h\).  If \(A=C=0\), then \(v=\pm h,\ T=\pm h\); again \(h=0\) contradicts \(\tau\ne0\), and (30) shows \(h\mid16\tau\), after which \(u\) satisfies a quadratic equation.
+
+Therefore
+\[
+\boxed{
+m_{\tau,A,C}+m_{\tau,B,C}\ll_{P,\eta}M^\eta
+} \tag{32}
+\]
+uniformly, with the two terms understood separately.
+
+Equivalently, for every marked family on one nonzero level,
+\[
+\max_{A,B}m_{A,B},
+\quad
+\max_{A,C}m_{A,C},
+\quad
+\max_{B,C}m_{B,C}
+\ll M^\eta. \tag{33}
+\]
+
+This kills the one-parameter homogeneous norm resonances automatically: a resonant line for one product cannot remain a high-multiplicity fibre after any second product coordinate is prescribed.
+
+The associated pair-projection collision budgets are
+\[
+\sum_{A,B}m_{A,B}^2
++\sum_{A,C}m_{A,C}^2
++\sum_{B,C}m_{B,C}^2
+\ll M^\eta m_\tau. \tag{34}
+\]
+Hence a bad fixed level is not only broad in each coordinate separately; every two-coordinate projection is also almost collision-free.
