@@ -1097,3 +1097,67 @@ and
 So superlinearity itself already creates a polynomial physical scale.  The
 earlier self-scaled density alternative remains a stronger upgrade when the
 root distribution is locally uniform.
+
+
+## UPDATE — reciprocal two-scale annulus for every bad level
+
+The unconditional integer residual now has a simultaneous excess-scale
+normal form.
+
+For one bad level of mass \(m\), choose
+\[
+H=\frac{m}{M^\varepsilon n},
+\qquad
+U=\frac{M}{H}.
+\]
+After \(o(m)\) deletion one may impose at once:
+\[
+\min_{i<j}|u_i-u_j|>H,
+\]
+\[
+|s|,|r|>H,\qquad
+|a|,|b|,|A_1|,|B_1|\gg H^2,
+\]
+\[
+|s_0|,|r_0|,|a_0|,|b_0|>H,
+\]
+\[
+g=(s,r)<U,\qquad
+(s,a),(r,b)<U,
+\]
+and
+\[
+|R|>H^4.
+\]
+
+The only new tail needed to combine the previous theorems is
+\[
+\#\{g=(s,r)\ge G\}
+\ll M^\eta n(1+M/G),
+\]
+proved by \(g\mid\tau\), one residue class for the partner root modulo \(g\),
+and binary same-sign completion.
+
+At \(M\asymp n^2\), \(m\ge n^{1+\delta}\),
+\[
+H=n^{\delta-o(1)},\qquad
+U=n^{2-\delta+o(1)},\qquad HU=M.
+\]
+
+Durable:
+- notes/a07-excess-scale-balanced-normal-form.md
+- checkpoints/a07-excess-scale-balanced-normal-form.md
+
+### Current NEXT
+
+The no-prime branch is now genuinely narrow.  In particular for
+\(\tau=\pm1\),
+\[
+g=h=1,\qquad
+s a-r b=\pm1,
+\]
+with all four primitive entries \(>H\), all six physical root distances
+\(>H\), and both derivative conductors \(<U=M/H\).
+
+Attack this unimodular annulus directly; do not revert to another
+near-injective label.
