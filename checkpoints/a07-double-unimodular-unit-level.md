@@ -77,6 +77,23 @@ and analogously for the two exterior chords.
 
 
 
+
+
+Moreover the exterior gaps satisfy the strict orientation
+\[
+\boxed{r<p,\qquad h=r-p<0.}
+\]
+If \(r\ge p\), replacing the right chord by an equal-length \(p\)-chord
+still leaves an increment excess
+\[
+3p(c-a)(c+a+p)\ge3,
+\]
+contradicting the unit defect.
+
+Consequently the outer-inner gap-norm resonance, when specialized to a unit
+level, can only occur at \(h=-1\); its remaining gap \(p\) is then fixed by
+one coefficient-dependent square equation.
+
 The ordinary lower-moment coordinates are also primitive.  If
 \[
 \mathfrak q=a^2-b^2-c^2+d^2,
