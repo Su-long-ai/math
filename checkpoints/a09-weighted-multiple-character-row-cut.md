@@ -1,54 +1,46 @@
-# A09 checkpoint — support-sensitive multiple-character cut
+# A09 checkpoint — multiple-character theorem reduces to a modular-energy barrier
 
-Shkredov--Shparlinski's \(\nu=1\) proof can be used in a support-sensitive
-form:
+**Correction.** The exact-integer divisor-Sidon energy of
+\(\phi(A)\) cannot be inserted directly into a multiplicative-character
+argument modulo the first prime \(p\).  Since \(\phi(A)\) has height
+\(O(M^2)\) and \(p\asymp M\), nonzero \(p\)-carries can create additional
+modular collisions.
+
+The valid support-sensitive Shkredov--Shparlinski reduction is:
 \[
 |S|
 \le
 p^{1/2}\|\alpha\|_2
 \left(\sum_\lambda K(\lambda)^2\right)^{1/2}.
 \]
-
-For the physical potential \(\phi(u)=3au^2+2bu\),
+For the physical three-root composite label,
 \[
-\Delta A
-=
-\phi(w_1)-\phi(w_0)
-+(x_1-x_0)(3a(x_1+x_0)+2b).
-\]
-After singling out \(w_1\), the remaining three-root label is
-\[
-\lambda=-\phi(w_0)+\phi(x_1)-\phi(x_0).
-\]
-The divisor-Sidon energy of \(\phi(A)\) implies
-\[
-\sum_\lambda r_3(\lambda)^2\ll M^\eta n^4.
-\]
-
-Therefore for arbitrary joint three-root weights \(|\beta|\le1\),
-\[
-\left|\sum
-\alpha_{w_1}\beta_{w_0,x_1,x_0}\chi(\Delta A)
-\right|
-\ll
-M^\eta p^{1/2}n^{5/2}
-\ll
-M^\eta n^{7/2+o(1)}.
-\]
-This gains \(n^{-1/2}\) over the four-root trivial scale.
-
-Consequently every low \(1|3\) projective-slice component of the current
-character correlation is power-small.  The same \(\nu=1\) proof has an exact
-Hilbert-valued form
-\[
-\left|\sum_{s,\lambda}
-\langle A_s,B_\lambda\rangle\chi(s+\lambda)\right|
+\sum_\lambda K(\lambda)^2
 \le
-\sqrt p\,
-\|A\|_{\ell^2(H)}\|B\|_{\ell^2(H)}.
+T_3^+(\phi(A'_p))
+\le
+n^{2+o(1)}E^+_{\mathbf F_p}(\phi(A'_p)).
+\]
+Therefore
+\[
+|S|
+\ll
+p^{1/2}n^{3/2+o(1)}
+E^+_{\mathbf F_p}(\phi(A'_p))^{1/2}.
 \]
 
-**Next:** store the A01 score-row index \(g\) in the Hilbert coordinate with
-weight \(N_g^{-1/2}\), and combine this inequality with the exact reciprocal
-row contraction / partial-permutation structure.  This is now the highest
-value A09 adaptation target.
+At \(p=n^{2+o(1)}\), a power saving follows exactly if
+\[
+E^+_{\mathbf F_p}(\phi(A'_p))
+\le n^{3-\varepsilon}.
+\]
+The generic bound \(n^3\) is precisely critical and gives no saving.
+
+Hence the correct successor is to retain A01's exact-score coordinate:
+\((T,\Phi)\) has modular fibre at most \(6\), fixed exact switching
+frequencies are already \(\sqrt p\)-bounded, and the positive switching
+distribution has a fourth-moment gain.
+
+**Next:** seek/adapt a joint score--potential character theorem that
+controls modular \(\Phi\)-aliases across many exact switching frequencies.
+Do not treat exact integer potential energy as modular energy.
