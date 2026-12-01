@@ -1310,3 +1310,85 @@ coordinate.
 
 A candidate is useful only if it controls many exact quotient lifts
 simultaneously; a fixed-(t) complex incidence bound is no longer relevant.
+
+
+### PROVED 21 — Lai--Wu 2026 gives a fixed-power gain in the live ((t,h)) projection
+
+Lai--Wu, arXiv:2611.32210v1, Theorem 1.1 proves
+[
+I_8(b)ll_arepsilon
+N^{1/2-1/47500+arepsilon}
+left(sum|b_n|^2ight)^4.
+]
+
+For any fixed integral cubic
+[
+P(X)=aX^3+bX^2+cX+d,
+]
+the affine integer coordinate (m=3aX+b) satisfies
+[
+27a^2P(X)=m^3+3(3ac-b^2)m+C_P.
+]
+Once the linear sums are equal, the extra linear term cancels, so the
+repository's simultaneous ((P(X),X)) collision system is exactly the
+((m^3,m)) cubic-curve system.  Zero-filling the fixed-step progression
+transfers Lai--Wu with no exponent loss.
+
+Hence every marked four-root family has
+[
+sum_{t,h}m_{t,h}^2
+ll_{P,arepsilon}
+M^{1/2-1/47500+arepsilon}n^4.
+]
+At (Masymp n^2), with
+[
+ho=rac1{23750},
+]
+this becomes
+[
+oxed{
+sum_{t,h}m_{t,h}^2
+ll n^{5-ho+o(1)}.
+}
+]
+
+Therefore the fixed-ratio heavy branch can be trimmed so that every retained
+heavy level satisfies
+[
+oxed{
+{mathsf H}(t)ge n^{delta/2+ho-o(1)}
+}
+]
+instead of only (n^{delta/2-o(1)}), and the global occupied projection
+improves to
+[
+oxed{
+#{(t,h):m_{t,h}>0}ge n^{3+ho-o(1)}.
+}
+]
+
+The gain is fixed and survives (delta	o0).
+
+This does not yet directly bound A01's normalized colored energy because its
+positive atoms contain first-prime conditioning and reciprocal row weights
+(1/N_g), which do not factor as one coefficient sequence.  The immediate
+next use is to recompute A01/A02/A04 modular/fan thresholds with this stronger
+budget and to test whether Lai--Wu Proposition 2.8 can be localized after the
+row projection.
+
+Durable files:
+- notes/a09-lai-wu-l8-defect-dispersion.md
+- checkpoints/a09-lai-wu-l8-defect-dispersion.md
+
+Commits:
+- fa3ccef428454a0aae85864d4e0f34ceba768ff4
+- 51abf99a542f70cd19c11844518c719360f6ec9f
+
+## NEXT — updated after checkpoint 21
+
+1. Recompute the live A01/A02/A04 exponent deficits using the fixed
+   (ho=1/23750) gain.
+2. Audit a row-projected/localized version of Lai--Wu's hereditary short-chord
+   difference-set Proposition 2.8.
+3. Continue external search only where it can exploit the exact first-prime
+   projection or the newly stronger broad-(h) support.
