@@ -1,0 +1,191 @@
+# Fixed nonzero levels are almost injective in the two-chord product
+
+**Status: PROVED.**  This is an A07 pointwise fixed-level theorem.  It does not prove the full bound \(c_t\ll M^\eta n\), but it adds a new near-injective arithmetic coordinate on every nonzero level.
+
+Let \(P(X)=aX^3+bX^2+cX+d\), \(a\ne0\), and put
+\[
+z=3ax+b,\qquad f(z)=z^3+\kappa z,
+\]
+so balanced scalar differences for \(P\) become fixed nonzero scalar differences for \(f\), up to the fixed factor \(27a^2\).
+
+Work in transformed integer coordinates \(u_i\) and use the sign pattern
+\[
+\tau=f(u_1)-f(u_2)-f(u_3)+f(u_4)\ne0.
+\]
+For a four-distinct record put
+\[
+d_1=u_1-u_2,\qquad d_2=u_3-u_4,
+\]
+\[
+s_1=u_1+u_2,\qquad s_2=u_3+u_4,
+\]
+and define the two-chord product
+\[
+J=d_1d_2\ne0. \tag{1}
+\]
+In the original physical coordinates this is just the fixed nonzero scalar multiple
+\[
+J=(3a)^2(x-y)(z-w),
+\]
+so cardinality and multiplicity conclusions transfer unchanged.
+
+## 1. Exact chord-product fibre equation
+
+The binary cubic identity
+\[
+4(f(x)-f(y))
+=(x-y)\bigl((x-y)^2+3(x+y)^2+4\kappa\bigr)
+\]
+gives
+\[
+4\tau
+=d_1(d_1^2+3s_1^2+4\kappa)
+-d_2(d_2^2+3s_2^2+4\kappa). \tag{2}
+\]
+For fixed ordered gaps \(d_1,d_2\), define
+\[
+K=4\tau-d_1^3+d_2^3-4\kappa(d_1-d_2). \tag{3}
+\]
+Then every record satisfies the binary quadratic norm equation
+\[
+3d_1s_1^2-3d_2s_2^2=K. \tag{4}
+\]
+
+Fix \(J\ne0\).  There are only divisor-many ordered pairs
+\[
+d_1d_2=J,
+\]
+uniformly \(O_\eta(M^\eta)\), because all transformed coordinates have polynomial height in \(M\).
+
+If \(K\ne0\), the uniform quadratic norm estimate from pair-sum-norm-bands.md applies directly to (4): for each fixed gap pair there are
+\[
+O_{P,\eta}(M^\eta)
+\]
+integer pairs \((s_1,s_2)\) in the physical box.  The gaps and sums recover the four endpoints uniquely, subject only to parity and membership restrictions.
+
+Therefore, for the **nonresonant** subfamily \(K\ne0\),
+\[
+\boxed{
+m^{\rm nr}_{\tau,J}\ll_{P,\eta}M^\eta
+} \tag{5}
+\]
+uniformly in every nonzero scalar level \(\tau\) and every nonzero chord product \(J\).
+
+This remains true for an arbitrary marked subfamily because its multiplicities are pointwise dominated by the full ones.
+
+## 2. The homogeneous norm exception is globally thin on one nonzero level
+
+The only failure of the norm argument is
+\[
+K=0. \tag{6}
+\]
+This exception is much thinner than it first appears.
+
+Put
+\[
+h=d_1-d_2,\qquad g=d_1+d_2.
+\]
+From (3) and \(K=0\),
+\[
+4\tau=(d_1-d_2)(d_1^2+d_1d_2+d_2^2+4\kappa). \tag{7}
+\]
+Since \(\tau\ne0\), \(h\ne0\).  Equivalently,
+\[
+\boxed{
+16\tau=h(3g^2+h^2+16\kappa).
+} \tag{8}
+\]
+Hence
+\[
+h\mid16\tau. \tag{9}
+\]
+For each signed divisor \(h\), equation (8) fixes \(g^2\), and therefore gives at most two integer values of \(g\).  Since \(|\tau|\ll_P M^3\), the divisor bound shows that only
+\[
+O_{P,\eta}(M^\eta) \tag{10}
+\]
+ordered gap pairs \((d_1,d_2)\) can be resonant anywhere on the entire fixed nonzero level.
+
+For one resonant gap pair, (4) becomes
+\[
+d_1s_1^2=d_2s_2^2. \tag{11}
+\]
+If \(d_1d_2<0\), only \(s_1=s_2=0\) can occur.  If \(d_1d_2>0\), either there is no nonzero rational solution, or (11) is the union of at most two rational lines in the \((s_1,s_2)\)-plane.  Along either line, fixing one actual endpoint \(u_1\) fixes \(s_1\) and hence the whole record.  Thus each line contributes at most \(n\) actual records.
+
+Consequently the complete resonant part of one nonzero level satisfies
+\[
+\boxed{
+\sum_J m^{\rm res}_{\tau,J}\ll_{P,\eta}M^\eta n.
+} \tag{12}
+\]
+These are precisely fixed-gap one-parameter affine-line components.  The estimate is pointwise in \(\tau\); it does not require the global line-pair bound.
+
+## 3. Chord-product dispersion on every superlinear fixed level
+
+Let
+\[
+m_\tau^{\rm nr}=\sum_Jm^{\rm nr}_{\tau,J}.
+\]
+From (5),
+\[
+\sum_J (m^{\rm nr}_{\tau,J})^2
+\le \bigl(\max_Jm^{\rm nr}_{\tau,J}\bigr)m_\tau^{\rm nr}
+\ll M^\eta m_\tau^{\rm nr}. \tag{13}
+\]
+Hence both ordinary and effective support obey
+\[
+\boxed{
+\#\{J:m^{\rm nr}_{\tau,J}>0\}
+\gg M^{-\eta}m_\tau^{\rm nr}.
+} \tag{14}
+\]
+
+Thus if a nonzero scalar fibre has a fixed-power superlinear excess,
+\[
+m_\tau\ge n^{1+\delta},
+\]
+then after deleting the target-sized resonant part (12), it realizes
+\[
+\boxed{
+n^{1+\delta-o(1)}
+}
+\]
+distinct nonzero chord products \(J\).  In this coordinate the nonlinear remainder is nearly injective: it cannot concentrate on a short chord-product menu.
+
+There is also a global nonresonant collision budget.  Since the total number of four-root records is at most \(n^4\),
+\[
+\boxed{
+\sum_{\tau,J}(m^{\rm nr}_{\tau,J})^2
+\ll_{P,\eta}M^\eta n^4.
+} \tag{15}
+\]
+This has the same strength, on the nonlinear part, as the existing fixed-resultant collision budget.
+
+## 4. Interface with the latest main-branch smooth secants
+
+For the two chords define
+\[
+\Delta=d_1d_2(s_2-s_1)=J(s_2-s_1).
+\]
+The exact identity already checked in generic-first-prime-smooth-secants.md is
+\[
+\boxed{
+\Delta^2=J(Jh^2+4R),
+} \tag{16}
+\]
+where \(R\) is the four-point resultant.
+
+The latest first-prime cleanup keeps the heavy secants away from the zero loci of the two chord gaps, \(h\), \(R\) and \(\Delta\) modulo the retained prime.  Equation (14) now says that, at a genuinely superlinear fixed level, the nonlinear records are broad not only in the previously known resultant coordinate but also in the internal chord product \(J\).
+
+This gives a new two-coordinate arithmetic interface:
+\[
+(J,R)\quad\text{linked by the square constraint (16)}.
+\]
+A future argument can therefore try to show that a very large family cannot be simultaneously near-injective in \(J\) and \(R\) while satisfying (16) and the quartic \((h,q,R)\) identity.
+
+## 5. What is still open
+
+This theorem does **not** bound the number of distinct \(J\)'s.  Indeed a hypothetical bad level is now forced to use almost one new chord product per nonlinear record.  Summing (5) over all possible \(J\) would simply lose the target.
+
+The successor is therefore not another fixed-\(J\) fibre estimate.  It is a cross-\(J\) incidence/energy statement using (16), ideally together with the broad resultant support and the smooth first-prime mark.
+
+Exact finite regressions are in experiments/fixed_level_chord_product_checks.py.
