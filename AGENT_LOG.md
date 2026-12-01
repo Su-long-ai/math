@@ -1321,3 +1321,66 @@ Also \((h,6)=1\) from \(u^3\equiv u\pmod{2,3}\).  Hence
 
 So \(\tau=\pm1\) lives in a genuinely primitive \((h,q,R)\) sector; common
 ordinary/resultant gcd cannot be its obstruction.
+
+
+## UPDATE — outer-inner adjacent-gap norm fibres
+
+A new pointwise low-codegree coordinate is proved for every nonzero
+outer-inner fixed level.
+
+With ordered roots
+\[
+a<b<c<d,
+\]
+adjacent gaps
+\[
+p=b-a,\quad q=c-b,\quad r=d-c,
+\]
+ordinary defect
+\[
+h=r-p,
+\]
+and
+\[
+X=2p+h,\qquad Y=2(p+q)+h,
+\]
+the resultant factorization and lower-moment identity give
+\[
+3(X^2-h^2)Y^2-12\mathfrak q^2
+=
+h(3hX^2+h^3+16\kappa h-16\tau).
+\]
+
+For fixed \((\tau,h,p)\), a nonzero right side is a binary quadratic norm
+in \((Y,\mathfrak q)\), so
+\[
+m_{\tau,h,p}\ll M^\eta.
+\]
+
+The homogeneous resonance is target-sized.  If \(h=0\),
+\[
+\tau=3p(c-a)(c+a+p),
+\]
+so the whole sector is divisor-sized.  If \(h\ne0\), resonance requires
+\[
+h(3X^2+h^2+16\kappa)=16\tau,
+\]
+leaving only divisor-many \((h,p)\) pairs; each has at most \(O(n)\)
+records.
+
+Thus after deleting \(M^\eta n\) records, every exact ordered gap code
+\[
+(h,p)
+\]
+has subpower multiplicity.
+
+Durable:
+- notes/a07-outer-inner-gap-norm-fibres.md
+- checkpoints/a07-outer-inner-gap-norm-fibres.md
+- experiments/a07_outer_inner_gap_norm_checks.py
+
+### Current NEXT
+
+On unit levels every record is outer-inner, so this theorem applies to the
+entire residual.  Add \(p\) as another proper cycle color and combine its
+near-injectivity with the double-unimodular / primitive \((h,q,R)\) sector.
