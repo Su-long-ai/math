@@ -1,0 +1,31 @@
+name: a07-regressions
+
+on:
+  push:
+    paths:
+      - "experiments/generic_fixed_level_linear_obstruction_checks.py"
+      - "experiments/fixed_level_chord_product_checks.py"
+      - "experiments/a07_rooted_fixed_level_factorization.py"
+      - "experiments/a07_corrected_tangent_excess.py"
+      - "experiments/a07_central_hyperplane_checks.py"
+      - ".github/workflows/a07-regressions.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Affine-linear obstruction checks
+        run: python experiments/generic_fixed_level_linear_obstruction_checks.py
+      - name: Product-coordinate checks
+        run: python experiments/fixed_level_chord_product_checks.py
+      - name: Rooted factorization checks
+        run: python experiments/a07_rooted_fixed_level_factorization.py
+      - name: Corrected tangent-excess checks
+        run: python experiments/a07_corrected_tangent_excess.py
+      - name: Central-degeneracy checks
+        run: python experiments/a07_central_hyperplane_checks.py
