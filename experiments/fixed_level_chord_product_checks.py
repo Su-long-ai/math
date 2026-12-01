@@ -80,3 +80,54 @@ if __name__ == "__main__":
     for A, kappa in fixtures:
         print("PASS", "kappa=", kappa, audit(A, kappa))
     print("fixed-level chord-product regressions: PASS")
+
+
+def audit_side_sum_product(A, kappa):
+    """Check the same norm identity after grouping the two positive and two negative slots."""
+    fibres = defaultdict(int)
+    resonant = defaultdict(set)
+    zero_factor = 0
+
+    for u1, u2, u3, u4 in product(A, repeat=4):
+        if len({u1, u2, u3, u4}) != 4:
+            continue
+        tau = f(u1, kappa)-f(u2, kappa)-f(u3, kappa)+f(u4, kappa)
+        if tau == 0:
+            continue
+
+        p1 = u1+u4
+        p2 = u2+u3
+        r1 = u1-u4
+        r2 = u2-u3
+        if p1 == 0 or p2 == 0:
+            zero_factor += 1
+            continue
+
+        C = p1*p2
+        K = 4*tau-p1**3+p2**3-4*kappa*(p1-p2)
+        assert 4*tau == (
+            p1*(p1*p1+3*r1*r1+4*kappa)
+            - p2*(p2*p2+3*r2*r2+4*kappa)
+        )
+        assert 3*p1*r1*r1-3*p2*r2*r2 == K
+        fibres[(tau, C)] += 1
+
+        if K == 0:
+            h = p1-p2
+            g = p1+p2
+            assert h != 0
+            assert 16*tau == h*(3*g*g+h*h+16*kappa)
+            assert (16*tau) % h == 0
+            resonant[tau].add((p1, p2))
+
+    return {
+        "max_fixed_C_fibre": max(fibres.values(), default=0),
+        "max_resonant_side_sum_pairs": max((len(v) for v in resonant.values()), default=0),
+        "zero_factor_records": zero_factor,
+    }
+
+
+if __name__ == "__main__":
+    print("side-sum product checks")
+    for A, kappa in fixtures:
+        print("PASS-C", "kappa=", kappa, audit_side_sum_product(A, kappa))
