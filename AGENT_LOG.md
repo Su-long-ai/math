@@ -283,6 +283,181 @@ Durable:
 - `checkpoints/a04-critical-height-prime-diagonal-obstruction.md`
 - `experiments/a04_critical_prime_diagonal_obstruction.py`
 
+
+
+### 12. Physical scalar quotient dispersion
+
+Write the genuine first-prime quotient
+[
+k=t/p.
+]
+Using the absolute physical fixed-score interval and progression square-mean
+theorems:
+
+- the same-prime colored reservoir may be trimmed to
+  [
+  |t/p|>n^{3delta/2-o(1)};
+  ]
+- every fixed squarefree quotient (k) costs only (n^{5+o(1)});
+- a prescribed (n^{delta/2-arepsilon})-sized squarefree quotient menu
+  is negligible;
+- general (k) has cost controlled by the cubic effective pitch
+  (Q_0(k)).
+
+Durable:
+- `notes/a04-physical-scalar-quotient-dispersion.md`
+- `checkpoints/a04-physical-scalar-quotient-dispersion.md`
+- `experiments/a04_scalar_quotient_exponents.py`
+
+### 13. Quotient CRT fibre on a rich triple fan
+
+For a fixed rich outer triple and one fixed quotient triple
+((k_0,k_1,k_2)), the common inner pair score satisfies three simultaneous
+congruences.  Hence
+[
+oxed{
+operatorname{fibre}(k_0,k_1,k_2)
+ll
+M^{o(1)}
+left(
+1+
+rac{P_0min|k_i|}
+{operatorname{lcm}(|k_0|,|k_1|,|k_2|)}
+ight).
+}
+]
+
+A high-fibre quotient triple is therefore strongly pairwise commensurate,
+with
+[
+gcd(k_i,k_j)
+ge
+max(|k_i|,|k_j|)/n^{o(1)}
+]
+and each gcd dividing the fixed outer score difference
+(T(U_i)-T(U_j)).
+
+Durable:
+- `notes/a04-rich-fan-scalar-quotient-crt.md`
+- `checkpoints/a04-rich-fan-scalar-quotient-crt.md`
+- `experiments/a04_rich_fan_quotient_crt.py`
+
+### 14. Physical rich fans have broad, almost-linear quotient lifts
+
+For one fixed outer pair (U) and one fixed quotient value (k), the
+possible inner pair scores
+[
+T(V)=T(U)-kp
+]
+lie in an arithmetic progression of (O(n^2)) terms.
+
+The fixed-cubic progression intersection bound gives
+[
+oxed{
+#{V:k_U(V)=k}
+ll n^{5/3+o(1)}.
+}
+]
+
+Hence every (n^{2-o(1)})-neighbor rich fan has, on each of its three outer
+rows,
+[
+oxed{
+|operatorname{supp}k_i|
+ge n^{1/3-o(1)}.
+}
+]
+
+Moreover
+[
+#{V:|k_i(V)|le K}
+ll
+n^{5/3+o(1)}K^{1/3}.
+]
+Thus one may trim a genuine rich fan to
+[
+oxed{
+min_i|k_i(V)|ge n^{1-o(1)}.
+}
+]
+
+Durable:
+- `notes/a04-rich-fan-quotient-support.md`
+- `checkpoints/a04-rich-fan-quotient-support.md`
+- `experiments/a04_rich_fan_quotient_support_exponents.py`
+
+### 15. Commensurate quotient fans force a physical root lane
+
+If the quotient-LCM ratio is subpower on a near-full rich subfan, divisor
+pigeonholing fixes
+[
+D=gcd(k_i,k_j)ge n^{1-o(1)}
+]
+on (n^{2-o(1)}) common neighbors.
+
+Since (Dmid k_i),
+[
+P(y)+P(z)equiv T(U_i)pmod D.
+]
+
+Let
+[
+Q_0(D)
+=
+prod_{ell^eVert D}
+ell^{max(0,lceil(e-v_ell(a))/3ceil)}
+]
+be the fixed-cubic congruence pitch.  The physical pair-score congruence
+bound is
+[
+oxed{
+#{(y,z)in A^2:
+P(y)+P(z)equiv Tpmod D}
+ll
+M^{o(1)}n
+left(1+rac{M}{Q_0(D)}ight).
+}
+]
+
+Therefore a near-full fan congruence forces
+[
+oxed{
+Q_0(D)le n^{1+o(1)}
+}
+]
+and one actual root lane modulo (Q_0(D)) contains
+[
+oxed{
+n^{1-o(1)}
+}
+]
+roots.
+
+So the quotient-commensurate branch has become a concrete
+**large-modulus / near-linear physical root-lane inverse**.
+
+Durable:
+- `notes/a04-commensurate-quotient-root-lane.md`
+- `checkpoints/a04-commensurate-quotient-root-lane.md`
+- `experiments/a04_commensurate_root_lane_exponents.py`
+
+### 16. Common-potential obstruction: do not weaken physical provenance
+
+A separate critical-height construction shows that even one common
+mod-(p)-injective integer score set can have (n^2) tiny rows synchronized
+at one exact carry, with
+[
+W_p(p)gg1.
+]
+Thus a common vertex lift potential by itself is still insufficient.  The
+positive quotient/root-lane results above work because they use the actual
+fixed-cubic progression/congruence theorems.
+
+Durable:
+- `notes/a04-common-potential-row-obstruction.md`
+- `checkpoints/a04-common-potential-row-obstruction.md`
+- `experiments/a04_common_potential_row_obstruction.py`
+
 ## ABSORBED CROSS-WORKSTREAM RESULTS
 
 ### A02
@@ -363,12 +538,26 @@ The critical-height prime-diagonal obstruction proves that every formulation
 treating the (n^2) pair-score vertices as arbitrary bounded-height
 potentials is false.
 
-Immediate successor: exploit identities and energy/incidence bounds specific
-to the cubic two-root image (P(x)+P(w)), especially the outer moment
-surface
+Immediate successor: continue the quotient-commensurate physical lane
+branch.  On a near-full subfan we now have a fixed
 [
-(x,w)\mapsto(x+w,x^2+w^2,P(x)+P(w)).
+Dge n^{1-o(1)},qquad Q_0(D)le n^{1+o(1)},
 ]
+and (n^{1-o(1)}) roots in one (Q_0(D))-lane.
+
+Refine this by splitting according to
+[
+g=gcd(D,P'(x))
+]
+and using the stronger derivative-dependent congruence pitch
+[
+Q(D,g)=operatorname{lcm}(Q_0(D),D/g).
+]
+The goal is to show that any surviving dense lane is forced into genuine
+prime-power ramification (or, for nonsingular derivative, into finitely many
+fixed bad primes), then connect that sector to the existing
+root-progression / prime-power cuts.
+
 Do not return to generic graph extraction, height-only arguments, or another
 free-potential model.
 
