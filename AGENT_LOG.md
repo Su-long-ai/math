@@ -1384,3 +1384,22 @@ Durable:
 On unit levels every record is outer-inner, so this theorem applies to the
 entire residual.  Add \(p\) as another proper cycle color and combine its
 near-injectivity with the double-unimodular / primitive \((h,q,R)\) sector.
+
+
+### Unit-level gap orientation
+
+The double-unimodular unit sector has a fixed physical orientation:
+\[
+r<p,\qquad h=r-p<0.
+\]
+If \(r\ge p\), the right cubic chord increment dominates the equal-length
+\(p\)-chord at the later base point, and that equal-length increment already
+exceeds the left chord by
+\[
+3p(c-a)(c+a+p)\ge3.
+\]
+Thus defect \(\pm1\) is impossible.
+
+Together with the adjacent-gap norm resonance equation and the unit
+coprimalities, the only possible nonzero homogeneous resonance has
+\(h=-1\), with \(p\) fixed by one coefficient-dependent square equation.
