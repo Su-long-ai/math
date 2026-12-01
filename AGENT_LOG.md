@@ -591,3 +591,81 @@ finite-field quadratic-distance energy theorems **without discarding the
 record graph**.  A useful theorem must improve the modular \(W\)-collision
 energy for one genuine \((p,t)\) layer; generic Cartesian-product
 sum-product estimates are not enough.
+
+
+### PROVED 12 — support-sensitive multiple-character theorem gains \(n^{-1/2}\)
+
+A09 adapted the \(\nu=1\) proof of Shkredov--Shparlinski's multiple
+character theorem rather than using only its cardinality corollary.
+
+For a nonprincipal character and a coupled composite label \(\lambda\),
+\[
+|S|
+\le
+p^{1/2}\|\alpha\|_2
+\left(\sum_\lambda K(\lambda)^2\right)^{1/2}.
+\]
+The physical quadratic potential satisfies
+\[
+\phi(x_1)-\phi(x_0)
+=
+(x_1-x_0)(3a(x_1+x_0)+2b),
+\]
+and after singling out \(w_1\),
+\[
+\Delta A
+=
+\phi(w_1)+\lambda,\qquad
+\lambda=-\phi(w_0)+\phi(x_1)-\phi(x_0).
+\]
+
+The divisor-Sidon energy of \(\phi(A)\) gives
+\[
+\sum_\lambda r_3(\lambda)^2\ll M^\eta n^4.
+\]
+Therefore, even for an **arbitrary joint three-root weight**
+\(|\beta_{w_0,x_1,x_0}|\le1\),
+\[
+\boxed{
+\left|\sum
+\alpha_{w_1}\beta_{w_0,x_1,x_0}\chi(\Delta A)
+\right|
+\ll
+M^\eta p^{1/2}n^{5/2}
+\ll
+M^\eta n^{7/2+o(1)}.
+}
+\]
+This is a full \(n^{-1/2}\) saving against the four-root trivial scale.
+
+Consequently every low \(1|3\) projective-slice component of the current
+character tensor is power-small.  More importantly, the same \(\nu=1\)
+argument has an exact Hilbert-valued form:
+\[
+\left|\sum_{s,\lambda}
+\langle A_s,B_\lambda\rangle_H\chi(s+\lambda)\right|
+\le
+\sqrt p\,
+\|A\|_{\ell^2(H)}\|B\|_{\ell^2(H)}.
+\]
+This is the correct external interface for storing the first-prime score row
+as an orthogonal Hilbert coordinate instead of paying an \(\ell^1\) slice
+rank.
+
+Durable files:
+- notes/a09-weighted-multiple-character-row-cut.md
+- checkpoints/a09-weighted-multiple-character-row-cut.md
+
+## NEXT — updated after checkpoint 12
+
+Build the Hilbert vectors directly from A01's exact partial-permutation
+decomposition
+\[
+\Lambda_{g,t}=(n^2N_g)^{-1}P_{g,t}.
+\]
+Use the row coordinate \(e_g\) with \(N_g^{-1/2}\) normalization and test
+whether the grouped three-root vector energy is bounded by the already
+proved potential energy plus the reciprocal-row contraction.  If this
+works, the coherent many-\(\tau\) character alignment receives a fixed
+power saving.  If it fails, record the exact row cross-energy term rather
+than retreating to scalar Kloosterman or positive incidence estimates.
