@@ -1546,3 +1546,42 @@ Combine this signed \((U,V)\) annulus with the double-unimodular reciprocal
 gap congruences and the physical provenance of the four derivative
 conductors.  Do not spend another round merely proving nonzero pair-code
 coordinates.
+
+
+### Unique physical provenance of unit-level conductor primes
+
+The two unimodular matrices carry four derivative conductors
+\[
+C_{ad}=(S,A),\ C_{bc}=(T,B),\ D_{ab}=(p,L),\ D_{cd}=(r,R).
+\]
+Within each determinant the two conductors are coprime.
+
+Their four cross gcds
+\[
+G_a=(C_{ad},D_{ab}),\quad
+G_b=(C_{bc},D_{ab}),\quad
+G_c=(C_{bc},D_{cd}),\quad
+G_d=(C_{ad},D_{cd})
+\]
+are pairwise coprime, and
+\[
+G_x\mid f'(x)
+\]
+for the corresponding physical endpoint.
+
+Thus every prime shared by two conductor lanes has exactly one endpoint
+provenance.  After deleting the full shared prime-primary parts, the four
+private conductor supports are pairwise disjoint.  This supplies the
+correct CRT decomposition for the four reciprocal square-modulus
+congruences.
+
+The exterior conductor tails also satisfy
+\[
+\#\{D_{ab}\ge C\}+\#\{D_{cd}\ge C\}
+\ll M^\eta n(1+M/C),
+\]
+so a bad unit level may impose all four conductor lanes
+\[
+<C U=M/H
+\]
+simultaneously (with the obvious correction: each conductor is \(<U\)).
