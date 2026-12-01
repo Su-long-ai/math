@@ -48,8 +48,8 @@ has
 [
 oxed{deg_xF=3,qquad deg_sF=2.}
 ]
-Indeed the generic fibre over (x) has three (s)-values and the generic
-fibre over (s) has two (x)-values.
+Indeed the generic fibre over (x) has two (s)-values and the generic
+fibre over (s) has three (x)-values.
 
 All coefficients have polynomial height by the standard bounded-degree A06
 elimination/minor argument.
