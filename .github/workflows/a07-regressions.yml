@@ -12,6 +12,7 @@ on:
       - "experiments/a07_short_crossing_fixed_level_checks.py"
       - "experiments/a07_first_prime_padic_depth_checks.py"
       - "experiments/a07_double_unimodular_unit_level_checks.py"
+      - "experiments/a07_outer_inner_gap_norm_checks.py"
       - ".github/workflows/a07-regressions.yml"
   workflow_dispatch:
 
@@ -43,3 +44,5 @@ jobs:
         run: python experiments/a07_first_prime_padic_depth_checks.py
       - name: Double-unimodular unit-level checks
         run: python experiments/a07_double_unimodular_unit_level_checks.py
+      - name: Outer-inner adjacent-gap norm checks
+        run: python experiments/a07_outer_inner_gap_norm_checks.py
