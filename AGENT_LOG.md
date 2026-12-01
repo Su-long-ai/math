@@ -1580,8 +1580,7 @@ The exterior conductor tails also satisfy
 \#\{D_{ab}\ge C\}+\#\{D_{cd}\ge C\}
 \ll M^\eta n(1+M/C),
 \]
-so a bad unit level may impose all four conductor lanes
+so a bad unit level may impose all four conductor lanes simultaneously:
 \[
-<C U=M/H
+C_{ad},C_{bc},D_{ab},D_{cd}<U=M/H.
 \]
-simultaneously (with the obvious correction: each conductor is \(<U\)).
