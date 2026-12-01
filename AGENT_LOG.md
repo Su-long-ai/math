@@ -557,3 +557,232 @@ The only high-value A02 successor is now the missing signed \(n^{-1}\).
 
 Do not return to bounded residue menus, zero-feature deletions, raw resultant
 energy, or additional positive conditioning.
+
+
+## 2026-12-02 later continuation — exact shifts, dual scaling, and hybrid \(n^{-2}\)
+
+### 11. Fixed-color exact centered fibres improve to second scale
+
+For a fixed exact scalar level \(t\) and nonzero exact centered label
+\(W_\square\),
+
+\[
+\boxed{N_t(W_\square)\ll M^\eta n^2.}
+\]
+
+Reason: factor \(W_\square=-\xi\zeta\), choose the outer pair-pair with fixed
+potential increment \(\xi\) in \(M^\eta n^2\) ways, then fixed \(t\) pins both
+inner cubic pair sums individually, each with \(M^{o(1)}\) binary lifts.
+
+Hence one heavy \((p,t)\) cell of size
+\(m\ge n^{1+\delta/2-o(1)}\) already has
+
+\[
+\#\operatorname{supp}_{\mathbb Z}(W_\square)
+\ge n^{\delta-o(1)}.
+\]
+
+### 12. Fixed exact \((\tau,W_\square)\) fibre is linear
+
+Let
+
+\[
+\tau=\Delta T_{\rm outer}=\Delta T_{\rm inner}.
+\]
+
+A03 gives \(A(\tau,\xi)\ll M^\eta n\) for \(\tau\xi\ne0\).
+Again fixed \(t\) pins both inner cubic pair sums, so
+
+\[
+\boxed{
+N_t(\tau,W_\square)\ll M^\eta n,
+\qquad \tau W_\square\ne0.
+}
+\]
+
+Thus a heavy color cell has
+
+\[
+\boxed{
+\#\operatorname{supp}_{\mathbb Z^2}(\tau,W_\square)
+\ge n^{1+\delta-o(1)}.
+}
+\]
+
+The exact shift \(\tau\) is the genuine integer Fourier frequency in A01's
+shared-weight factorization and should not be reduced modulo \(p\) before it
+is used.
+
+### 13. Dual-hyperbola scaled potential geometry is rigid
+
+Center the quadratic potential:
+
+\[
+\Psi(u)=3a\phi(u)+b^2=(3au+b)^2.
+\]
+
+For dual-frequency scaling
+\((r',s')=(\lambda r,\lambda^{-1}s)\), matching two oriented chords
+\((y+j,y)\), \((y'+k,y')\) gives
+
+\[
+\Psi(y+j)=\lambda\Psi(y'+k),
+\qquad
+\Psi(y')=\lambda\Psi(y).
+\]
+
+After \(X=3ay+b,\ Y=3ay'+b,\ J=3aj,\ K=3ak,\ \mu^2=\lambda\),
+
+\[
+Y=\varepsilon\mu X,\qquad
+(1-\delta\varepsilon\lambda)X=\delta\mu K-J.
+\]
+
+Therefore:
+
+- \(\lambda\ne\pm1\): at most four solutions;
+- a positive-dimensional fibre is possible only for
+  \(\lambda=1,\ j^2=k^2\), or
+  \(\lambda=-1,\ j^2=-k^2\).
+
+For any fixed modular gap ratio \(j=\mu k\), the cleaned root core has at most
+\(n^3\) actual chord pairs, since three endpoints determine the fourth modulo
+\(p\).  Hence every exceptional scaling direction saves one full factor
+against the \(n^4\) unrestricted chord-pair count.
+
+### 14. Why direct cofactor-chirp insertion is not legitimate
+
+The Gauss-expanded chord phase is exactly
+
+\[
+\rho\phi(y+j)+\sigma\phi(y)
+=
+\frac{\rho+\sigma}{2}(2q_j(y)+aj^2-2c)
++
+\frac{\rho-\sigma}{2}j(3a(2y+j)+2b).
+\]
+
+Complete-field gap chirps are orthogonal, but the true coefficient carries
+
+\[
+1/N_{j q_j(y)},
+\]
+
+which depends on the base root \(y\) through the physical score row.
+Therefore A01's scalar complete-field orthogonality cannot be inserted after
+pretending the row coefficient depends only on \(j\).
+
+The remaining obstruction is the four-row reciprocal-weight coupling.
+
+### 15. Hybrid exact-\(\tau\) / modular-\(W\) energy reaches \(n^{-2}\)
+
+Inside one exact \((p,t)\) cell, fixing one record and exact \(\tau\) fixes the
+target outer and inner cubic pair sums.  Each has only \(M^{o(1)}\) binary
+representations:
+
+\[
+\boxed{\deg_\tau(r)\ll M^\eta.}
+\]
+
+For complex record coefficients \(|a_r|\le b_r\le\beta\), total positive mass
+\(\mu=\sum b_r\), and **any** secondary label \(\rho\),
+
+\[
+\nu(\tau,\rho)
+=
+\sum_{\Delta T=\tau,\ \rho(r,r')=\rho}
+a_r\overline{a_{r'}}
+\]
+
+satisfies
+
+\[
+\boxed{
+\sum_{\tau,\rho}|\nu(\tau,\rho)|^2
+\ll M^\eta\beta\mu^3.
+}
+\]
+
+For genuine conditional atoms \(\beta=n^{-2}\).  Summing the exact \(t\)-cells
+for one prime, whose positive masses total at most one, yields
+
+\[
+\boxed{
+\sum_{t,\tau,\rho}
+|\nu_{p,t}(\tau,\rho)|^2
+\ll M^\eta n^{-2},
+}
+\]
+
+in particular for \(\rho=W_\square\bmod p\).
+
+This recovers the entire factor lost by folding \(\tau\) modulo \(p\).
+
+### 16. Exact remaining boundary: the auxiliary zero frequency
+
+Define the hybrid Fourier--Mellin transform
+
+\[
+\mathcal H_{p,t,\chi}(\beta)
+=
+\sum_{\tau,\rho}
+\nu_{p,t}(\tau,\rho)\chi(\rho)e(\beta\tau).
+\]
+
+Parseval/Mellin gives
+
+\[
+\sum_t\int_{\mathbb T}\sum_\chi
+|\mathcal H_{p,t,\chi}(\beta)|^2\,d\beta
+\ll M^\eta p/n^2
+=
+n^{o(1)}
+\]
+
+at \(p=n^{2-o(1)}\).
+
+But the physical same-level signed coefficient is the single evaluation
+
+\[
+\beta=0.
+\]
+
+The outer/inner exact \(-\tau,+\tau\) phases cancel there.  An \(L^2(d\beta)\)
+bound does not control this point for free.
+
+So the live A02/A01 problem is now precisely:
+
+> transfer the hybrid \(n^{-2}\) energy to the physical \(\beta=0\)
+> evaluation, or prove that \(\beta=0\) coherence forces a paid
+> shared-root/row-aligned structure.
+
+No further local fibre, positive marker, bounded residue-menu, or generic
+dual-hyperbola geometry argument should be restarted.
+
+## NEW DURABLE FILES
+
+- \`notes/a02-fixed-color-centered-second-scale.md\`
+- \`checkpoints/a02-fixed-color-centered-second-scale.md\`
+- \`notes/a02-fixed-exact-shift-centered-linear-fibre.md\`
+- \`checkpoints/a02-fixed-exact-shift-centered-linear-fibre.md\`
+- \`notes/a02-scaled-potential-gram-classification.md\`
+- \`experiments/a02_scaled_potential_gram.py\`
+- \`checkpoints/a02-scaled-potential-gram-classification.md\`
+- \`notes/a02-exceptional-gap-direction-sparsity.md\`
+- \`checkpoints/a02-exceptional-gap-direction-sparsity.md\`
+- \`notes/a02-hybrid-exact-shift-modular-energy.md\`
+- \`checkpoints/a02-hybrid-exact-shift-modular-energy.md\`
+
+## UPDATED NEXT — \(\beta=0\) only
+
+Use the full fixed-\(t\) physical record graph before any modular compression.
+A fixed outer pair has only \(M^{o(1)}\) inner partners on level \(t\), and
+vice versa.  Test whether this almost-matching provenance plus the genuine
+row normalization turns \(\beta=0\) coherence into:
+
+1. a target-scale shared-endpoint/shared-pair contribution already paid by
+   A05; or
+2. a row-aligned rectangle family that A04/A09's near-injective codes can
+   count.
+
+Do not replace this by another ambient character/Kloosterman bound.
