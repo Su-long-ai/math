@@ -363,3 +363,145 @@ their own prime colors.
 Highest-value next step: combine checkpoint 8's third-scale exact W fibre
 with A01's row-normalized determinant/cofactor orthogonality. Do not return
 to generic resultant energy, quotient energy, gcd, or uncolored incidence.
+
+
+## CHECKPOINT 9 — A04 second eliminant saturates by the original scalar square
+
+Files:
+- notes/a03-a04-eliminant-saturation-audit.md
+- experiments/a03_a04_eliminant_saturation_audit.py
+- checkpoints/a03-a04-eliminant-saturation-audit.md
+
+For A04's root-free second eliminant K(D1,D2), pulled back through the two
+actual achieved row-resultant differences, the score polynomial
+
+G(Y,Z)=P(Y)+P(Z)-T0
+
+satisfies
+
+G(Y,Z)^2 | K(D1(Y,Z),D2(Y,Z)).
+
+On the score curve, each first eliminant has both Y and Z as roots, so the
+second Sylvester matrix has corank at least two modulo every height-one
+factor of the squarefree polynomial G.
+
+Hence on an actual edge K=t^2 L. The raw implication p|K contains the
+original p|t information twice and is not an independent modulus transfer.
+
+Exact fixture:
+P=X^3, U0=(1,4), U1=(2,6), U2=(3,8), V=(5,7),
+t=-403=-13*31, D1=87, D2=48,
+v_31(K)=2 and K/t^2=24 mod 31.
+
+So p need not divide the saturated quotient.
+
+## CHECKPOINT 10 — pointwise harmonic-row subpower target is false at critical height
+
+Files:
+- notes/a03-critical-harmonic-row-obstruction.md
+- experiments/a03_critical_harmonic_row_obstruction.py
+- checkpoints/a03-critical-harmonic-row-obstruction.md
+
+The sufficient target
+
+H_p(t)=sum_{g:C_g(t)>0} 1/N_g << n^o(1)
+
+is false even with
+
+p~n^2, M~n^2,
+
+globally injective root scores, locally generic first-prime secants and
+injective exact (t,j,j') cells.
+
+Use Choudhry's full (P,Q) identity with a prime Eisenstein norm
+
+p=P^2-PQ+Q^2.
+
+Then t=(P+Q)p.  A short p^(1/4) parameter interval, bounded-degree
+hypergraph deletion, and a cube-score filler independent set give
+
+H_p(t) >> p^(1/8) ~ n^(1/4).
+
+The remaining concentration is h_-=P+Q fixed. Thus the countermodel does
+not enter main's broad-h high branch, but it decisively kills the pointwise
+harmonic-row route from row-local data.
+
+## CHECKPOINT 11 — exact (t,A,B,h) physical code has fibre at most 8
+
+Files:
+- notes/a03-exact-tab-h-code.md
+- experiments/a03_exact_tab_h_code.py
+- checkpoints/a03-exact-tab-h-code.md
+
+With phi(u)=3au^2+2bu,
+
+A=phi(x)+phi(w),
+B=phi(y)+phi(z),
+h=x-y-z+w,
+
+every fixed nonzero exact (t,A,B,h) has at most eight ordered actual record
+lifts.
+
+Let s=x+w, r=s-h. Fixed A,B determine the two pair products from s,r. The
+exact scalar equation becomes a quadratic in s with leading coefficient
+-9a^2h.  If h=0 and t!=0 it becomes linear.
+
+Thus the algebraic lifting problem disappears completely once h is retained.
+
+## CHECKPOINT 12 — constant modular (A,B,h) code and Delta h cleanup
+
+Files:
+- notes/a03-modular-tab-h-code.md
+- experiments/a03_modular_tab_h_code.py
+- checkpoints/a03-modular-tab-h-code.md
+
+If p does not divide 6a, p|t and p does not divide h, every fixed modular
+(A,B,h) code has at most eight residue quadruple lifts. On the injective
+first-prime root core this is also a physical record bound.
+
+For the checkpoint-5 selected-prime same-level reservoir, pairs with
+
+p_t | h-h'
+
+are fifth scale. At one level t only n^o(1) exact h-shifts are multiples of
+p_t, each costs at most E_t=sum_h m_{t,h}^2, and sum_t E_t << M^eta n^5.
+
+Therefore the retained same-(p,t) reservoir may impose simultaneously
+
+Delta A !=0 mod p,
+Delta B !=0 mod p,
+Delta h !=0 mod p.
+
+## UPDATED LIVE BARRIER AFTER CHECKPOINT 12
+
+Two tempting successors are now explicitly dead:
+
+1. A04's unsaturated p|K eliminant is not a second modulus;
+2. pointwise H_p(t)<<n^o(1) is false even at critical height.
+
+A08 additionally shows that broad h alone is locally insufficient at
+polynomial height, although its broad-h obstruction has M<<p^8 rather than
+the critical M~n^2 geometry.
+
+The genuinely untested intersection is therefore:
+
+critical density + broad h + quantitative shared-root/common-neighbor reuse
++ the signed assigned-prime phase.
+
+A03 now has the right physical coordinate system for that intersection:
+the modular (A,B,h) code has constant fibres and surviving pair differences
+are nonzero in all three coordinates.
+
+## NEXT
+
+Do not return to generic energy, pointwise harmonic rows, or another
+elimination of the same score equation.
+
+Highest-value successor:
+
+1. carry h through the A01 row-normalized signed transform;
+2. isolate the zero h-frequency from the nonzero h-frequencies;
+3. use shared-root/common-neighbor provenance to attack the zero
+   h-frequency, since broad h by itself is not enough;
+4. test any claimed modulus transfer only after saturating by the original
+   scalar score.
