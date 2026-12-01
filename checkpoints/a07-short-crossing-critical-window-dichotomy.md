@@ -63,6 +63,32 @@ critical bins of occupancy at least \(n^{\delta-\xi}\). Thus the
 concentrated branch is an actual bad-level window-reuse statement, not merely
 the existence of an unrelated dense interval.
 
+
+
+There is also a self-scaled form.  If the bad level has mass \(m>n\), choose
+\[
+H_\xi=m n^{-\xi}.
+\]
+At \(M\asymp n^2\), either:
+
+1. at least half the level is short-crossing, in which case
+   \[
+   \sum_jm_j(H_\xi)^2\ge M^{-o(1)}m
+   =n^{\xi-o(1)}H_\xi,
+   \]
+   an \(n^{\xi-o(1)}\) excess over the uniform bin-energy baseline; or
+2. at least half the level has every cross gap \(>H_\xi\), and hence
+   \[
+   |A_1|,|B_1|>H_\xi^2,\qquad |R|>H_\xi^4.
+   \]
+
+For \(m=n^{1+\delta}\), the two outcomes are respectively a width
+\(n^{1+\delta-\xi}\) window containing \(n^{\delta-o(1)}\) roots, or a
+positive-mass long-gap family with
+\[
+|R|>n^{4+4\delta-4\xi}.
+\]
+
 This also locates A08's new critical-height affine taxicab construction:
 its roots occupy finitely many (O(n))-width dense bands, and in the pure
 cube it is already in the paid rational-line / commensurate-template sector.
