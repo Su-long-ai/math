@@ -528,3 +528,66 @@ A01 cofactor chirp, derive the many-prime signed (L^2) saving.  If not,
 record the surviving four-row phase and search only for an external theorem
 matching that kernel.  Do not return to generic scalar Kloosterman,
 sum-product, raw resultant energy, or positive conditioning.
+
+
+### PROVED 11 — Mellin expansion lands on an exact physical chirp
+
+Using the A03 endpoint potential
+\[
+\phi(u)=3au^2+2bu
+\]
+and a physical chord \((y+j,y)\), define
+\[
+G_j^{r,s}(y)=r\phi(y+j)+s\phi(y).
+\]
+Then
+\[
+G_j^{r,s}(y)-G_k^{r,s}(y)
+=
+r(j-k)(6ay+3a(j+k)+2b).
+\]
+Hence for every good prime \(p\nmid6a\), \(r\ne0\), and \(j\ne k\),
+\[
+\sum_{y\in\mathbf F_p}
+e_p(G_j^{r,s}(y)-G_k^{r,s}(y))=0.
+\]
+
+Thus the dual-hyperbola Mellin-to-Gauss expansion reaches exactly the same
+complete-field orthogonal-chirp mechanism already present in A01.
+
+The reciprocal score-row normalization is also an exact contraction:
+\[
+\sum_gN_g^{-1}\left|\sum_{e\in E_g}z_e\right|^2
+\le\sum_e|z_e|^2.
+\]
+So \(1/N_g\) is not itself a loss.  The only surviving analytic obstruction
+is the coupling of two physical row factors
+\[
+N_g^{-1}L_gL_{-g}
+\]
+whose coefficients depend jointly on gap and endpoint.
+
+Durable files:
+- notes/a09-endpoint-potential-chirp-orthogonality.md
+- checkpoints/a09-endpoint-potential-chirp.md
+
+The attempted arithmetic bypass
+\[
+p\mid t,\qquad p\mid(W-W')
+\]
+does not currently create a new large-gcd divisor theorem: the first
+condition primarily fixes the score row, while A02's natural-coordinate
+identity does not combine the two divisibilities into one nonzero
+polynomial factor.  Treat direct \(\gcd(t,W-W')\) counting as low priority.
+
+## NEXT — updated after checkpoint 11
+
+The signed row-coupled route remains live.  In parallel, reinterpret
+\[
+W_\square=-(A-A')(B-B')
+\]
+as a split quadratic distance on the actual planar \((A,B)\)-code and test
+finite-field quadratic-distance energy theorems **without discarding the
+record graph**.  A useful theorem must improve the modular \(W\)-collision
+energy for one genuine \((p,t)\) layer; generic Cartesian-product
+sum-product estimates are not enough.
