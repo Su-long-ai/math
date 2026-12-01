@@ -1051,3 +1051,79 @@ Feed the four-coordinate exact difference code into A01/A04/A09.  Any
 coherent contribution must align broad exact switching data with broad
 genuine prime colors simultaneously; it can no longer be attributed to
 repeated \((\Delta T,\Delta S,\Delta D,W_\square)\) labels.
+
+
+### 20. Fixed outer same-level switching code has absolute fibre at most eight
+
+For fixed outer pairs \(U_0,U_1\), put
+\[
+a=\Delta s_{\rm outer},\qquad
+c=\Delta Q_{\rm outer},\qquad
+\Delta=\Delta T_{\rm outer}.
+\]
+For inner pairs use A02's convention
+\[
+b=s(V_0)-s(V_1),\qquad
+d=Q(V_0)-Q(V_1).
+\]
+
+On the live nondegenerate branch \(abc\ne0\), prescribe exact
+\[
+(b,\Delta_\square R,W_\square).
+\]
+
+The pure-cubic identities
+\[
+6\Delta_\square R
+=
+abK(h,a,b)+2\Delta(a-b)+3cd,
+\]
+\[
+W_\square=9cd
+\]
+first fix \(d\), then give at most two values of the base ordinary defect
+\(h\).
+
+One \(h\) fixes both inner sums
+\[
+S_0=s(U_0)-h,\qquad S_1=S_0-b.
+\]
+Writing \(Q_1=Q_0-d\), the same-level condition
+\[
+T(V_1)-T(V_0)=\Delta,
+\qquad
+T=(3SQ-S^3)/2
+\]
+is linear in \(Q_0\), with coefficient \(-3b\ne0\).  Hence \(Q_0,Q_1\) are
+fixed.
+
+Each prescribed pair \((S,Q)\) has at most two ordered endpoint lifts.
+Therefore
+\[
+\boxed{
+\#\{(V_0,V_1):
+(b,\Delta_\square R,W_\square)=(b_0,D_0,W_0)\}
+\le8.
+}
+\]
+
+This is an absolute algebraic completion theorem on the true scalar-diagonal
+slice, stronger than the averaged near-diagonal shift bound.
+
+### NEW DURABLE FILES
+
+- \`notes/a02-fixed-outer-eight-fibre-switching-code.md\`
+- \`experiments/a02_fixed_outer_eight_fibre.py\`
+- \`checkpoints/a02-fixed-outer-eight-fibre-switching-code.md\`
+
+### UPDATED NEXT
+
+On each fixed generic outer pair, any large same-level switch family must
+traverse a comparably large exact set of
+\[
+(b,\Delta_\square R,W_\square).
+\]
+The remaining task is therefore entirely cross-prime / reciprocal-row
+coherence.  Combine this constant-fibre scalar-diagonal code with the
+near-injective prime-triple and two-resultant rich-fan codes before taking
+absolute values.
