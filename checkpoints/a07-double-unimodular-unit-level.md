@@ -75,6 +75,31 @@ SA\equiv\epsilon\pmod{(T,B)^2},
 \]
 and analogously for the two exterior chords.
 
+
+
+The ordinary lower-moment coordinates are also primitive.  If
+\[
+\mathfrak q=a^2-b^2-c^2+d^2,
+\qquad
+\mathcal R=(a-b)(a-c)(d-b)(d-c),
+\]
+then
+\[
+\boxed{
+(h,\mathfrak q)=(h,\mathcal R)=1.
+}
+\]
+More precisely,
+\[
+\mathfrak q\equiv2p(p+q)\pmod h,
+\qquad
+\mathcal R\equiv p^2(p+q)^2\pmod h,
+\]
+and \((h,6)=1\).
+
+So the unit residual sits in the primitive \((h,q,R)\) sector of A03's
+fixed-level resultant surface, not in any common-gcd degeneration.
+
 This double-unimodular structure is compatible with the excess-scale annulus
 and homogeneous-cycle normal forms.
 
