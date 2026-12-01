@@ -1,4 +1,4 @@
-# Parallel Research Program — 10 Agents + Integrator
+# Parallel Research Program — 9 Agents + Integrator (10 total)
 
 Baseline: `f49a418` and later `main`.
 
@@ -42,7 +42,6 @@ Branch convention:
 - `research/a07-generic-fixed-level`
 - `research/a08-counterexample-lab`
 - `research/a09-external-tools`
-- `research/a10-formal-audit`
 
 Each branch keeps `AGENT_LOG.md` with current theorem, failed candidates, exact next move, and dependencies on other agents.
 
@@ -220,29 +219,17 @@ For every candidate theorem:
 
 No literature-summary-only commits.
 
-## A10 — Formal audit, Lean-ready interfaces and regression
-
-Continuously audit the strongest new claims from all branches.
-
-Tasks:
-- verify normalization for general (P=aX^3+bX^2+cX+d);
-- detect marked-vs-full multiplicity mistakes;
-- check exponent losses;
-- formalize stable algebraic identities in Lean;
-- build randomized/exhaustive exact regressions for analytic reductions;
-- maintain a dependency graph of proved lemmas versus heuristic inputs.
-
-A10 should actively challenge A01–A07 rather than merely formalize them.
-
 ## Integrator (main ChatGPT)
 
 Owns:
 - the A01/A02 interface;
+- formal audit, Lean-ready interfaces and regression across all branches;
 - merge decisions;
 - global exponent ledger;
 - cross-agent dependency resolution;
 - `STATUS.md` / `HANDOFF.md`;
-- choosing the next global highest-yield target after each batch.
+- choosing the next global highest-yield target after each batch;
+- verifying general-cubic normalization, marked-vs-full multiplicities, exponent losses, stable Lean identities, and exact regressions before global integration.
 
 Priority order for integration:
 1. a theorem reducing unrestricted high-branch mass;
