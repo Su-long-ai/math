@@ -165,3 +165,79 @@ The rooted factorization is complementary to the three-product coordinate theore
 Thus a genuine superlinear fixed level must be broad both globally in the quadratic product coordinates and locally, around every high-degree root, in the linear defect coordinate.
 
 No final pointwise bound is claimed.
+
+
+## 6. Rooted fibres are also divisor-sized in each resultant factor
+
+There is a second direct root-incidence interface with the A07 product coordinates.
+
+Fix the first root \(u_1=x\), the nonzero scalar level \(\tau\), and
+\[
+A=(u_1-u_2)(u_4-u_3).
+\]
+On the four-distinct branch,
+\[
+A\ne0.
+\]
+For every signed divisor
+\[
+d=u_1-u_2\mid A,
+\]
+the root
+\[
+u_2=x-d
+\]
+is fixed, and the second gap
+\[
+e=u_4-u_3=A/d
+\]
+is fixed.  Write \(u_4=u_3+e\).  The scalar equation becomes
+\[
+f(u_3+e)-f(u_3)
+=
+\tau-f(x)+f(x-d).
+\tag{6}
+\]
+Since \(e\ne0\), the left side is a genuine quadratic polynomial in \(u_3\), with leading coefficient \(3e\).  Thus there are at most two possible \(u_3\)'s for each signed divisor \(d\).
+
+Consequently
+\[
+\boxed{
+d_{\tau,A}(x)\ll_{P,\eta}M^\eta.
+}
+\tag{7}
+\]
+
+Swapping the two negative slots gives the same conclusion for
+\[
+B=(u_1-u_3)(u_4-u_2):
+\qquad
+\boxed{
+d_{\tau,B}(x)\ll_{P,\eta}M^\eta.
+}
+\tag{8}
+\]
+
+Hence every high-degree root is simultaneously broad in ordinary defect and in both internal resultant factors:
+\[
+\#\{h:d_{\tau,h}(x)>0\},
+\quad
+\#\{A:d_{\tau,A}(x)>0\},
+\quad
+\#\{B:d_{\tau,B}(x)>0\}
+\gg M^{-\eta}d_\tau(x).
+\tag{9}
+\]
+
+Equivalently, each of the rooted collision energies satisfies
+\[
+\sum_h d_{\tau,h}(x)^2,
+\quad
+\sum_A d_{\tau,A}(x)^2,
+\quad
+\sum_B d_{\tau,B}(x)^2
+\ll M^\eta d_\tau(x).
+\tag{10}
+\]
+
+This makes the A05 interface more rigid: a high physical vertex cannot be supported by repeated use of one ordinary-defect row **or** repeated use of one resultant-factor row.  It must spread in all three rooted projections.
