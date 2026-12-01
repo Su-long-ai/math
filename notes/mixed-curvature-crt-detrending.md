@@ -1,0 +1,26 @@
+# Removing separable drift before incidence: the CRT product can be below the root range
+
+Use the hypotheses, physical dyadic tail [X,2X], actual root residues modulo q₁ and q₂, Q=q₁q₂, cubic P, physical error Δ=|d₃|H, and stride subdivision S,T of the [two-face CRT pseudoline bound](rank-three-two-face-crt-pseudolines.md). The improved formula here does not require Q≥X. Write θ(t)=P⁻¹(t) on the extended selected branch with |θ′|≪X⁻² where true edges occur and |θ″|≈X⁻⁵ of fixed sign everywhere in the continuation, and put
+     
+    e₀ = C_P Δ/X²,       K = C_P |d₁d₂| I J / X⁵,
+    B₀ = 1+(K+e₀)/Q,     C₀ = 1+e₀/Q.
+
+Under ST ≫_P 1+ΔX³/|d₁d₂| (or its exact small-error version) the marked root count is at most
+     
+    O_P( C₀ [ (I J B₀)^(2/3) (S T)^(1/3) + I T + J S B₀ ] ).     (1)
+
+The same with the roles of I,J and S,T interchanged is available independently. One may take the better of these bounds and the earlier O(1+X/Q) bound. Constants and the admissible residue-state losses in the composite version of the linked note apply as stated there.
+
+**Two subtractions** rather than assuming a generic CRT period. Put f(i,j)=θ(B+d₁i+d₂j) and choose the fixed base corner (0,0) in its extended smooth coordinates. Let a_i=f(i,0), b_j=f(0,j)−f(0,0). The mixed residual ψ(i,j)=f(i,j)−a_i−b_j has absolute value at most K by integrating its mixed derivative twice. The quadratic continuation of θ outside the true branch interval has both uniform upper and lower second-derivative bounds, so this statement also applies if the base corner itself is unoccupied. The size of each separate one-variable drift is irrelevant.
+
+Actual CRT representatives give x=U_i+V_j+eQ. Reduce the real numbers U_i−a_i and V_j−b_j separately to [0,Q), calling the results U'_i,V'_j. This shifts e by integers depending only on i or j. The resulting integer e' satisfies, at the true edge,
+     
+    |ψ(i,j)−U'_i−V'_j−e'Q| ≤ e₀.
+     
+All e' now lie in one common interval containing O(B₀) integers, regardless of X/Q. Moreover at each (i,j) the difference between e' and the nearest integer to (ψ(i,j)−U'_i−V'_j)/Q belongs to an integer menu of O(C₀); break ties by a fixed rule. Assign the edge this difference as its colour. For fixed (i,j) and colour, e' and therefore the original integer x are unique. We still use one presentation per distinct true x, not multiple counts from a chosen recentering.
+
+For a single colour, use as column points all (j,V'_j+e'Q) in the common menu, at most O(JB₀) points. The row curve is ψ(i,t)−U'_i, NOT one curve per wrap. In each S,T subgrid change its sampled value at a true edge to its target column point; the colour ensures at most one assignment per row/column, so the change is ≤e₀. On consecutive columns of that subgrid the difference between two *distinct* unadjusted rows changes monotonically by at least c_P |d₁d₂|ST/X⁵. Subtracting separable functions did not change that mixed difference. By the imposed bound it exceeds 4e₀ on genuine variable subgrids. Interpolate the adjusted points linearly between columns; two row curves have at most one crossing. Multiple height levels in a single column do not violate the pseudoline hypotheses. The [crossing-number incidence theorem of Székely](https://www.cs.tau.ac.il/~michas/szekely.pdf) used in the companion note and summation over residue subgrids and colours yield (1), including subgrids with only one row or column. The wrap loss in its main term is B₀^(2/3), and B₀ depends on the *mixed* curvature rather than the full physical range.
+
+**A proper balanced example passing the raw-wrap calculation.** Set n large, M≈n² and I=J=H≈n^(2/3). Choose distinct primes q₁,q₂≈n^(3/4), and let d₁=q₂u≈n^(16/3), d₂=q₁v≈n^(9/2), d₃=q₁q₂w≈n³, with u,v,w distinct appropriately sized primes not dividing the others. Then Q≈n^(3/2), below the physical high-root scale, and Δ≈n^(11/3). The presentations are proper, since reduction modulo q₁ (respectively q₂) recovers i (respectively j) in its index range. They remain proper under dilation by n^a for fixed 0<a<1/12, so their full sets cannot lie in any rank-two progression of volume n^(2+o(1)): their m-fold cardinality grows like m³n² for m=n^a, exceeding the rank-two upper O(m² n^(2+o(1))). This is an example of a *carrier*, not a construction of a near-linear population of cubic roots.
+
+For each high dyadic X≥n^(29/15) with X≪n² one has K≪Q, e₀≪Q and ΔX³/|d₁d₂|≪n^(−1/6). A fixed bounded S,T suffices, and (1) gives O(n^(8/9)) roots per such dyadic block. For the initial x≤O(n^(29/15)), the localized Hughes–Wooley eighth bound is O(M^ε n^(29/15) m⁴) on its m actual roots. The fourfold sumset of the box has volume O(n²), so Cauchy gives m⁸/O(n²) as a lower bound; hence m≪M^ε n^(59/60). Together these give a true global O_ε(n^(59/60+ε)) root count for every translate of this box. The prior raw wrap estimate at X≈n² incurs n^(1/2); lifting all column points without removing separable drift still incurs n^(1/3) in its main term, both too expensive. The tightest of the elementary one-face physical tests has actual f=31/6, above its exclusion cutoff 61/12. The conclusion strictly adds a joint congruence-and-curvature regime; no assertion is made that arbitrary rank-three boxes have such two moduli.

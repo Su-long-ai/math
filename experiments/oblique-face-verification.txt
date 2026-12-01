@@ -1,0 +1,8 @@
+actual integer congruence-volume checks: 960
+oblique parameter certificate (prime, R shift, unweighted regular-face occupancy expression / n): (2, 1, 0.37770312)
+oblique parameter certificate (prime, R shift, unweighted regular-face occupancy expression / n): (3, 2, 0.0475418)
+oblique parameter certificate (prime, R shift, unweighted regular-face occupancy expression / n): (5, 3, 0.00359738)
+oblique parameter certificate (prime, R shift, unweighted regular-face occupancy expression / n): (7, 6, 0.00067818)
+oblique parameter certificate (prime, R shift, unweighted regular-face occupancy expression / n): (11, 6, 7.171e-05)
+oblique parameter certificate (prime, R shift, unweighted regular-face occupancy expression / n): (17, 2, 1.083e-05)
+oblique parameter certificate (prime, R shift, unweighted regular-face occupancy expression / n): (31, 6, 4.6e-07)

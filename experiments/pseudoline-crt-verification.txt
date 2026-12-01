@@ -1,0 +1,6 @@
+actual anchored rank-3 CRT boxes: 308 verified edges: 315 maximum same-residue-pair/wrap graph edges: 1
+adversarial perturbed inverse-cubic grids: 140 exact snapping incidences: 1387 pairwise monotonic gaps: 46807
+prime witness: 2 ; near-parallel ratio exponent 0.166667 ; sqrt-coarsening exponent 0.296291
+prime witness: 3 ; near-parallel ratio exponent 0.178969 ; sqrt-coarsening exponent 0.223813
+prime witness: 5 ; near-parallel ratio exponent 0.185644 ; sqrt-coarsening exponent 0.184509
+dense broad-box CRT-only validation (not a thin-graph claim): 584 exact actual edges; largest single index/wrap group: 107
