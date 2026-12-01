@@ -457,3 +457,57 @@ There are now two live, genuinely different routes:
 
 The second route is currently higher-value because A01/A02 have just
 removed the fixed-(delta) character-operator obstruction.
+
+
+## UPDATE — exact switching-frequency / centered-label code
+
+A02's latest fixed-exact-shift theorem is now absorbed pointwise into A07.
+
+For two records on one fixed nonzero level, put
+\[
+\delta=\Delta T_{\rm outer}=\Delta T_{\rm inner},
+\qquad
+W_\square=-\xi\zeta.
+\]
+A07's side-score and side-potential fibre theorems already give
+\[
+\#\{\delta=0\}+\#\{W_\square=0\}\ll M^\eta m.
+\]
+A02 proves
+\[
+N_t(\delta,W_\square)\ll M^\eta n
+\qquad(\delta W_\square\ne0).
+\]
+Hence
+\[
+\#\operatorname{supp}_{\mathbf Z^2}(\delta,W_\square)
+\gg M^{-\eta}m^2/n,
+\]
+and
+\[
+\sum_{\delta W\ne0}N_t(\delta,W)^2
+\ll M^\eta n\,m^2.
+\]
+
+For \(m\ge n^{1+\delta_0}\), exact \((\delta,W)\)-support is at least
+\(n^{1+2\delta_0-o(1)}\).
+
+The key interface is analytic: \(\delta\) is the genuine real Fourier
+frequency.  A first-prime/signed argument should keep it exact through
+real Fourier orthogonality and only Mellin-transform the centered coordinate
+modulo its assigned prime.
+
+This still does not prove the positive pointwise fibre: A01's useful coupled
+operator uses the real conditional first-prime weights, while A07 must also
+cover levels such as \(t=\pm1\).
+
+Durable:
+- notes/a07-exact-switch-centered-code.md
+- checkpoints/a07-exact-switch-centered-code.md
+
+### Current NEXT
+
+Try to couple \((\delta,W)\) with A07's exact raw compressed shift and
+outer/inner near-Sidon codes.  If no pointwise fibre improvement appears,
+continue the rooted-colored cycle route rather than accumulating another
+one-coordinate support theorem.
