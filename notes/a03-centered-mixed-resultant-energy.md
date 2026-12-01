@@ -272,3 +272,86 @@ with the modular energy upper (25)?
 If yes, centered mixed-resultant dispersion is already strong enough for a
 prime-scale signed/incidence gain.  If not, the obstruction is purely the
 colored-rectangle transfer exponent, not resultant energy.
+
+
+## 9. Stronger same-level cross-switch corollary
+
+A02 starts not from an arbitrary marked rectangle but from two diagonal
+four-root records on the same exact scalar level.  On that subfamily the
+centered-zero branch improves from n^6 to fourth scale.
+
+Let
+
+Psi(U)=P(x)+P(w)
+
+for U=(x,w).  For the one-root cubic difference profile
+
+r_P(d)=# {(x,y) in A^2: P(x)-P(y)=d},
+
+the same divisor argument as for phi gives
+
+sum_d r_P(d)^2 << M^eta n^2.                                (27)
+
+Indeed, for d!=0, x-y divides d and after fixing it the residual equation is
+quadratic in one endpoint; for d=0 a fixed cubic has only boundedly many
+preimages per value.
+
+Consequently the pair-potential difference profile
+
+D_P(lambda)
+=
+# {(U_0,U_1): Psi(U_1)-Psi(U_0)=lambda}
+
+obeys uniformly
+
+D_P(lambda) << M^eta n^2.                                   (28)
+
+Now suppose two diagonal records (U_0,V_0) and (U_1,V_1) satisfy the same
+scalar level:
+
+Psi(U_0)-Psi(V_0)=Psi(U_1)-Psi(V_1).                         (29)
+
+If xi=0, there are at most O(M^eta n^2) outer pair-pairs by (18).  Once one
+such outer pair-pair is fixed, (29) prescribes the exact inner pair-potential
+difference
+
+Psi(V_1)-Psi(V_0)=Psi(U_1)-Psi(U_0),
+
+which has at most O(M^eta n^2) solutions by (28).  Hence
+
+# {same-level cross-switches: xi=0} << M^eta n^4.            (30)
+
+The same argument applies to zeta=0.  Therefore
+
+boxed:
+# {same-level cross-switches: W_square=0} << M^eta n^4.      (31)
+
+For W!=0, the ambient bound (19) already gives the same fourth-scale fibre
+bound.  Thus for every exact integer W,
+
+boxed:
+N_same(W) << M^eta n^4.                                     (32)
+
+If T is the total same-level scalar collision mass after the standard
+distinct-root/marked reductions, then
+
+sum_W N_same(W)^2 << M^eta n^4 T,                            (33)
+
+and
+
+# {W_square attained by same-level cross-switches}
+>> M^(-eta) T/n^4.                                           (34)
+
+In particular, on a genuine excess branch
+
+T >= n^(5+delta),
+
+the same-level cross-switches force
+
+boxed:
+at least n^(1+delta-o(1)) distinct exact centered mixed values. (35)
+
+This is the directly relevant version for A02's first-prime bridge.  It says
+that the scalar excess itself already carries a power-large exact
+quadratic-direction product support; no appeal to the larger uncolored A04
+rectangle reservoir is needed for this corollary.
