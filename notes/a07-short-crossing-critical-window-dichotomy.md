@@ -256,6 +256,80 @@ cross gaps exceed }n.
 This is a physical inverse statement, not just another algebraic label
 support bound.
 
+
+
+## 3.1. Self-scaled dichotomy at the bad-level mass
+
+The estimate (10b) is useful at every physical scale, not just \(H\asymp n\).
+Let the bad level have mass \(m>n\), fix \(\xi>0\), and set
+\[
+H_\xi=m\,n^{-\xi},
+\tag{19}
+\]
+provided \(1\le H_\xi\le M\).  At the critical ambient height \(M\asymp n^2\),
+a uniform distribution of \(n\) roots among length-\(H_\xi\) bins has
+bin-energy scale
+\[
+E_{\rm base}(H_\xi)
+\asymp
+\frac{n^2}{M/H_\xi}
+\asymp H_\xi.
+\tag{20}
+\]
+
+Split the fixed-level records according to whether at least one cross gap is
+at most \(H_\xi\).
+
+* If the short-cross part contains at least \(m/2\) records, (10b) gives
+  \[
+  \sum_jm_j(H_\xi)^2
+  \ge M^{-o(1)}m
+  =
+  n^{\xi-o(1)}H_\xi.
+  \tag{21}
+  \]
+  Thus the **actual root distribution has an \(n^{\xi-o(1)}\) excess over
+  the uniform \(L^2\) baseline at exactly the scale \(H_\xi\)**.  In
+  particular
+  \[
+  \max_jm_j(H_\xi)
+  \ge
+  M^{-o(1)}\,m/n.
+  \tag{22}
+  \]
+  If \(m=n^{1+\delta}\), one such interval of width
+  \(n^{1+\delta-\xi}\) contains \(n^{\delta-o(1)}\) actual roots.
+
+* Otherwise at least \(m/2\) records have all four cross gaps greater than
+  \(H_\xi\).  On this retained subfamily
+  \[
+  |A_1|,|B_1|>H_\xi^2,
+  \qquad
+  |R|>H_\xi^4.
+  \tag{23}
+  \]
+  For \(m=n^{1+\delta}\),
+  \[
+  |A_1|,|B_1|
+  >
+  n^{2+2\delta-2\xi},
+  \qquad
+  |R|>
+  n^{4+4\delta-4\xi}.
+  \tag{24}
+  \]
+
+Hence a fixed-power superlinear level cannot remain physically uniform and
+simultaneously keep small cross products: its excess exponent is converted
+either into a same-scale \(L^2\) density increment or directly into larger
+absolute resultant factors.
+
+This self-scaled form is stronger than fixing \(H\asymp n\) when
+\(\delta>0\).  It is designed for iteration: on the concentrated branch one
+can re-run the argument inside the dense physical windows, while on the
+long-gap branch the absolute product lower bounds increase with the actual
+bad-level mass.
+
 ## 4. Interaction with current A07 / A08 geometry
 
 The long-gap side (18) strengthens the existing A07 generic-pair normal form:
