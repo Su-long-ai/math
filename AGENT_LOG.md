@@ -1257,3 +1257,56 @@ determinant-method rigidity theorems directly on the polynomial provenance
 above.  A theorem is useful only if it controls many rows and many exact
 carries simultaneously or classifies the exceptional composition; one-fixed-
 carry and abstract additive-family results are no longer candidates.
+
+
+### PROVED 20 — the exact carry hypersurface is Elekes--Szabó group-related
+
+For fixed nonzero exact carry (t),
+[
+F_t(x_1,y_1,x_2,y_2)
+=
+P(x_1)-P(y_1)-P(x_2)+P(y_2)-t
+]
+is explicitly an additive-group configuration:
+[
+F_t=0
+iff
+P(x_1)-P(y_1)-P(x_2)+(P(y_2)-t)=0.
+]
+Hence the Raz--Sharir--de Zeeuw four-dimensional Elekes--Szabó theorem
+places the direct carry incidence in its exceptional group-related class.
+Makhul's 2026 geometric degeneracy criterion detects this exception rather
+than removing it.
+
+The only genuinely non-group information is the first-prime row condition
+[
+P(x_i)-P(y_i)=G+pk_i,
+qquad
+t=p(k_1-k_2).
+]
+Treating (G,k_i) as ordinary complex variables and eliminating them returns
+to the same additive exceptional hypersurface.  Their integral/residue-lift
+meaning is essential.
+
+Therefore direct higher-dimensional Elekes--Szabó, generic polynomial
+expansion of the carry graph, and purely complex Cartesian-product incidence
+are rejected for the zero mode.
+
+Durable files:
+- notes/a09-elekes-szabo-group-exception-audit.md
+- checkpoints/a09-elekes-szabo-group-exception-audit.md
+
+Commits:
+- 39c738b60190d306fda2d76b00b98bb0c7f84715
+- bbed29d6cb8332681d42f905a9056f7c33b8d379
+
+## NEXT — updated after checkpoint 20
+
+Audit only arithmetic-algebraic tools that retain the genuine congruence/lift
+data ((G,p,k)): determinant method for congruence-restricted polynomial
+families, polynomial congruence energy with varying targets, and
+large-sieve-for-varieties results where the modulus remains an active
+coordinate.
+
+A candidate is useful only if it controls many exact quotient lifts
+simultaneously; a fixed-(t) complex incidence bound is no longer relevant.
