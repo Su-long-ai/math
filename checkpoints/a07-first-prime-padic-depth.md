@@ -19,6 +19,14 @@ Since \(|D|\ll M^3\),
 \boxed{e=v_p(D)=v_p(\tau)\in\{1,2,3\}.}
 \]
 
+Moreover
+\[
+gh\ll M^3/p^e.
+\]
+Thus depth three has \(gh=M^{o(1)}\), while depth two has
+\(gh\le M^{1+o(1)}\).  In particular the depth-three branch has no
+polynomial common gcd rescaling.
+
 All entries are \(p\)-units, so the two primitive row slopes have exact
 contact depth \(e\):
 \[
