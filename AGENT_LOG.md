@@ -786,3 +786,95 @@ row normalization turns \(\beta=0\) coherence into:
    count.
 
 Do not replace this by another ambient character/Kloosterman bound.
+
+
+## 2026-12-02 continuation — two-prime numerator sparsity is false
+
+### 17. The CRT numerator family is complete, not selected
+
+The two-prime fan code
+\[
+(p_0,p_1,D_{01})
+\]
+does **not** automatically produce a sparse Fourier-numerator family.
+
+For the two genuine congruences
+\[
+N=T(V)\equiv C_i=T(U_i)\pmod{p_i},
+\qquad q=p_0p_1,
+\]
+let \(C_\ast\pmod q\) be their CRT target.  The exact Fourier expansion is
+\[
+1_{N\equiv C_\ast\,(q)}
+=
+\frac1q\sum_{A\bmod q}e_q(A(N-C_\ast)).
+\]
+
+The local mode map
+\[
+(a_0,a_1)\mapsto A=a_0p_1+a_1p_0\pmod q
+\]
+is a bijection
+\[
+\mathbf F_{p_0}\times\mathbf F_{p_1}
+\cong \mathbf Z/q\mathbf Z.
+\]
+After deleting the two local zero modes,
+\[
+\mathbf F_{p_0}^{\times}\times\mathbf F_{p_1}^{\times}
+\cong(\mathbf Z/q\mathbf Z)^\times.
+\]
+
+Hence the nonzero two-prime expansion uses the **complete reduced numerator
+system**.  Fixing or Hilbert-labeling the achieved resultant difference
+\(D_{01}\) does not change this numerator set.
+
+Worse, on the physical solution locus
+\[
+N-C_\ast\in q\mathbf Z,
+\]
+so every congruence phase equals one:
+\[
+e_q(A(N-C_\ast))=1.
+\]
+The bare two-prime congruence therefore has no residual oscillation on the
+actual solutions.
+
+### IMPACT
+
+This corrects the successor after the BMS audit.  The near-injective
+\((q,D_{01})\) code is strong physical provenance, but it cannot by itself
+repair BMS by "selecting numerators".
+
+A successful two-prime estimate must instead make \(D_{01}\), the centered
+\(W_\square\) character, the original root weights, or shared-root data enter
+the **phase itself**.
+
+Do not retry:
+
+- scalar/all-numerator BMS;
+- a selected-numerator claim derived only from \((q,D_{01})\) near-injectivity;
+- a merely vector-valued \(D_{01}\) label with the same BMS kernel.
+
+### NEW DURABLE FILES
+
+- \`notes/a02-two-prime-numerator-density-obstruction.md\`
+- \`experiments/a02_two_prime_numerator_density.py\`
+- \`checkpoints/a02-two-prime-numerator-density-obstruction.md\`
+
+### UPDATED NEXT
+
+Return to the signed/shared-root side.  The two viable interfaces are now:
+
+1. use
+   \[
+   \Delta_\square R=D_{01}(V_0)-D_{01}(V_1)
+   \]
+   inside the centered switching character, so the achieved resultant enters
+   the oscillatory phase rather than a passive Hilbert label;
+2. use the rich triple fan, where the same inner pair carries an almost
+   injective triple of genuine first primes and an absolute six-to-one
+   two-resultant code.
+
+Any failure should be converted into the already-classified physical
+hyperbola / norm-bank / shared-root degeneracies, not another local marker.
