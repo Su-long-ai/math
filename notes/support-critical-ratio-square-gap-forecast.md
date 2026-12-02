@@ -34,6 +34,8 @@ In the split case \(A=-B\) the natural norm factor \(k=u(x+y)-v(z+w)\) is anothe
 
 ## 2. A critical native prime ratio genuinely supplies the forecast
 
+**Sharper follow-up:** the [primitive two-seed lattice bound](support-primitive-gap-squareclass-lattice.md) removes the \(n\)-loss here for every nonzero-norm class at critical modulus, including the small classes. The line forecasts above still apply without this additional ratio.
+
 Fix an odd prime \(p\), a common native ratio \((x-y)/(z-w)\equiv\alpha\pmod p\) in \(\mathbf F_p^\times\), and make both actual gaps \(p\)-units. No additional assumption \(p\mid T\) is needed here; it is needed in the earlier main cofactor identity that extracts the ratio from its fixed phase. Fix a signed squareclass \(D=\operatorname{sf}((x-y)(z-w))\), and divide out the actual \(s=\gcd(|x-y|,|z-w|)\mid |T|\). Write
 \[
 x-y=s c_1 u^2,\quad z-w=s c_2 v^2,\quad

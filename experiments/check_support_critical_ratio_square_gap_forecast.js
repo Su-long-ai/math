@@ -138,3 +138,45 @@ for(const k of [0n,6n,-21n]){
   check(rows>0&&primitive>0&&large>0&&classes>0,'missing modular cases');
   console.log('prime-ratio actual rows',String(k),{rows,primitive,large,classes});
 }
+
+function testCenter(k,x,y,z,w){
+  const T=fx(x,k)-fx(y,k)+fx(z,k)-fx(w,k),g1=x-y,g2=z-w;
+  const m1=x+y,m2=z+w,h=g1+g2,C=g1*m1*m1+g2*m2*m2,Xi=4n*T-3n*C;
+  check(T!==0n&&g1!==0n&&g2!==0n,'invalid center source');
+  check(Xi===g1**3n+g2**3n+4n*k*h,'wrong center remainder');
+  if(Xi!==0n){
+    check(h!==0n&&Xi%h===0n,'missing exact signed sum divisor');
+    check(3n*g1*g2===h*h+4n*k-Xi/h,'wrong gap product on center');
+    return C===0n ? 3 : 0;
+  }
+  if(h!==0n){check(g1*g1-g1*g2+g2*g2===-4n*k,'nonpure fixed gap locus');return 1;}
+  check(4n*T===3n*g1*(m1-m2)*(m1+m2),'split center factorization');
+  return 2;
+}
+check(testCenter(-21n,30n,20n,41n,39n)===1,'nonpure fixed gap seed');
+check(testCenter(0n,13n,12n,20n,21n)===2,'opposite gap seed');
+check(testCenter(0n,21n,19n,6n,14n)===3,'zero center seed');
+let recovered=0;
+for(const [q,t0] of [[7n,19n],[17n,19n],[63n,19n],[175n,11n]]){
+  const s=literalFamily(t0), t=literalFamily(t0+2n*q);
+  const D=s.u*t.v-s.v*t.u;
+  check(D!==0n&&D%q===0n&&gcd(s.u*s.v,q)===1n,'invalid independent primitive seeds');
+  for(let j=0n;j<60n;j++){
+    const a=literalFamily(t0+2n*q*j);
+    const E=a.u*s.v-a.v*s.u,F=a.u*t.v-a.v*t.u;
+    check(E%q===0n&&F%q===0n&&gcd(a.u,a.v)===1n,'not same primitive box branch');
+    check(F*s.u-E*t.u===D*a.u&&F*s.v-E*t.v===D*a.v,'two determinants fail to recover');
+    const W=120n*a.u*a.v;
+    check(abs((a.x-a.y)*(a.z-a.w))===W*W,'wrong dual square part');
+    testCenter(a.k,a.x,a.y,a.z,a.w);
+    recovered++;
+  }
+}
+for(const [q,cap] of [[8n,4],[16n,4],[27n,2],[63n,4],[175n,4]]){
+  const roots=new Map();
+  for(let a=1n;a<q;a++)if(gcd(a,q)===1n){
+     const r=mod(a*a,q); roots.set(r,(roots.get(r)??0)+1);
+  }
+  check([...roots.values()].every(x=>x<=cap),'unit CRT root cap');
+}
+console.log('two-seed exact recovery and all center branches',recovered);
