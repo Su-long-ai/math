@@ -89,16 +89,16 @@ def check_parameterization(p, K):
             for eps in (1, -1):
                 slope_y = (eps * u - alpha * inv2) % p
                 intercept = eps * v % p
-                Acoef = (u + alpha * inv2 - 1) % p
-                Bcoef = (u - alpha * inv2) % p
+                Acoef = (eps * u + alpha * inv2 - 1) % p
+                Bcoef = (eps * u - alpha * inv2) % p
                 C = (eps * v - W) % p
                 if C == 0:
                     constant_beta_branches += 1
 
                 beta_values = set()
                 reciprocal_roots = 0
-                m = (u + alpha * inv2) % p
-                n_slope = (u - alpha * inv2) % p
+                m = (eps * u + alpha * inv2) % p
+                n_slope = (eps * u - alpha * inv2) % p
                 assert n_slope != 0
                 assert (pow(m, 3, p) - pow(n_slope, 3, p) - 1) % p == 0
                 slope_identity_checks += 1
