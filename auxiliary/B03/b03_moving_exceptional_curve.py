@@ -36,7 +36,7 @@ def check_parameterization(p, K):
     inv2, inv12 = inv(2, p), inv(12, p)
     exceptional_pairs = split_pairs = nonsplit_pairs = 0
     line_points_checked = reciprocal_roots_max = 0
-    sigma_values_checked = max_sigma_fibre = 0
+    sigma_values_checked = max_sigma_fibre = slope_identity_checks = 0
     max_slopes_per_anchor = constant_beta_branches = 0
 
     for W in range(p):
@@ -98,6 +98,10 @@ def check_parameterization(p, K):
                 beta_values = set()
                 reciprocal_roots = 0
                 m = (u + alpha * inv2) % p
+                n_slope = (u - alpha * inv2) % p
+                assert n_slope != 0
+                assert (pow(m, 3, p) - pow(n_slope, 3, p) - 1) % p == 0
+                slope_identity_checks += 1
                 sigma_fibres = Counter()
                 for r_sigma in range(p):
                     x_sigma = (m * r_sigma + eps * v) % p
@@ -157,6 +161,7 @@ def check_parameterization(p, K):
         "line_points_checked": line_points_checked,
         "sigma_values_checked": sigma_values_checked,
         "max_sigma_fibre": max_sigma_fibre,
+        "slope_identity_checks": slope_identity_checks,
         "reciprocal_roots_max": reciprocal_roots_max,
         "max_slopes_per_anchor": max_slopes_per_anchor,
         "constant_beta_branches": constant_beta_branches,
@@ -259,6 +264,18 @@ def candidate_sets(p):
 
 
 
+
+def check_integer_slope_height():
+    """The only integer solutions to m^3-n^3=1 are the two alpha=1 cases."""
+    solutions = [
+        (m, n)
+        for m in range(-100, 101)
+        for n in range(-100, 101)
+        if m**3 - n**3 == 1
+    ]
+    assert set(solutions) == {(1, 0), (0, -1)}
+    return solutions
+
 def check_two_record_witness():
     """A genuine two-record fixed-carry cell; rules out false uniqueness claims."""
     p, K = 1009, 929
@@ -303,6 +320,7 @@ def main():
         totals.update(result)
     print("FINITE-FIELD TOTALS", dict(totals))
 
+    print("INTEGER SLOPE HEIGHT", check_integer_slope_height())
     print("EXACT TWO-RECORD WITNESS", check_two_record_witness())
 
     print("EXACT ROOT-SET REGRESSION")
