@@ -191,3 +191,39 @@ Durable:
 ### Updated successor
 
 Work component-by-component, not with the giant resultant. Pull the six closing equations into B03/support-integration rooted gap coordinates, eliminate the remaining companion endpoint against the exact cubic-difference equation, and check the rooted tracker hypotheses. Separately classify/pay the three early-resonant prefix resultants. Checkpoint 10 has already removed the all-unity branch from this algebraic workload.
+
+
+## Checkpoint 12 — closing resonance becomes an exact rooted-gap tracker dichotomy
+
+- Root a closing edge at (x=A), with (J=A-B), (R=C-D), (y=D). The exact level becomes the quadratic
+  [
+  E_x(J,R,y)=3aRy^2+R(3aR+2b)y+R(aR^2+bR+c)-G_x(J)=0,
+  ]
+  where (G_x(J)=P(x)-P(x-J)-t).
+- Its y-discriminant is
+  [
+  Delta_y
+  =Rleft(12aG_x(J)+R(4b^2-12ac-3a^2R^2)ight).
+  ]
+  Since (G_x(0)=-t
+e0), the (R)-adic valuation is exactly one. Hence (E_x) is irreducible over (mathbf Q(J,R)).
+- A checkpoint-11 shape factor (F(alpha,L)), degree (dle24), pulls back exactly to
+  [
+  K_x(J,R,y)=R^dF(J/R,(x-J-y)/R),
+  ]
+  of total degree at most (d).
+- Eliminating (y) gives (H_x(J,R)=operatorname{Res}_y(E_x,K_x)). By irreducibility, either (E_xmid K_x) (a genuine resonant rooted component) or (H_x) is a nonzero exact two-gap tracker.
+- Uniform degree:
+  [
+  deg H_xle5dle120.
+  ]
+  Thus each of the six closing curves is either one explicit resonant physical component or a bounded-degree exact tracker.
+- Before invoking the existing divisor tracker, remove any (R)-content and check the primitive (R=0) specialization and nondivisibility by (G_x(J)). These checks are now finite.
+
+Durable:
+- `auxiliary/B04/CHECKPOINT-12-ROOTED-GAP-TRACKER-REDUCTION.md`
+- `auxiliary/B04/experiments/b04_rooted_gap_tracker_reduction.py`
+
+### Updated successor
+
+Compute the six polynomial remainders (K_xmod E_x). Classify exactly when a remainder vanishes identically; in the nonresonant cases, strip (R)-content and verify the rooted zero-gap/non-(G_x) tests. Only after this finite classification should B03's menu avoidance or the divisor tracker be charged globally.
