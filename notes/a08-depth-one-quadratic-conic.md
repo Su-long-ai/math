@@ -247,3 +247,11 @@ The present quadratic family has \(s-r=1\), which forces \(\lambda=1+1/r\) and m
 
 Regression:
 experiments/a08_depth_one_quadratic_conic.py
+
+
+## 8. Reproducibility status
+
+The previously missing regression is now committed. It independently reconstructs the deterministic conflict graph and retained parameter set, scans all \(n(n-1)=2,457,056\) ordered physical chords, computes every nonzero exact carry and the full reciprocal-row-normalized energy, and checks one four-distinct witness in every \(p\)-active row. It also checks all A07 primitive invariants and the A02 lifted-target split.
+
+Run:
+python experiments/a08_depth_one_quadratic_conic.py
