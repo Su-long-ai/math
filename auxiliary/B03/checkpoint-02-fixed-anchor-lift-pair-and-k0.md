@@ -360,12 +360,16 @@ It checks:
 - the signed-divisor completion bounds on every tested
   anchor/endpoint slice.
 
-The finite fixed-lift-pair grid observed maximum label multiplicity
-one (the theorem proves the absolute bound four). The \(K=0\)
-family reached \(0.2192\,n^2\) aggregate records at \(q=75\), but
-only three records in its largest exact-carry fibre. These tests
-validate the identities and constructions; the divisor arguments
-above are the proofs.
+The finite fixed-anchor lift-pair grid observed maximum label
+multiplicity one (the theorem proves the absolute bound four).
+The rooted-color checks observed at most sixteen records per
+(label, physical-root) incidence; the separate cross-anchor witness
+attains multiplicity two at root 40, with the same
+\((k,m,U,V,t)=(1,3,0,-207,292698)\) label across anchors 40 and 61.
+The \(K=0\) family reached \(0.2192\,n^2\) aggregate records at
+\(q=75\), but only three records in its largest exact-carry fibre.
+These tests validate the identities and constructions; the divisor
+and fibre arguments above are the proofs.
 
 ## 6. Updated live frontier and next attack
 
@@ -374,18 +378,21 @@ above are the proofs.
 at one exact nonzero carry.
 
 **Still open:** the unrestricted \(K\ne0\) moving-slope count.
-The exact-lift theorem makes \((w,k,m,U,V)\) a constant-size
-conflict color, but does not bound the number of distinct labels
-or the total number of moving branches that a root set can support.
+The rooted exact-lift theorem gives a genuinely new arithmetic color
+\((k,m,U,V)\) with constant local conflict parameter at most \(15\);
+it does not yet show that the resulting rainbow cycle contradicts
+the A01 signed phase or forces a common tracker.
 
 Next:
-1. Feed \((w,k,m,U,V)\) into A05's conflict/Janzer palette with
-   local parameter \(3\), retaining the exact transition sum
-   \(\Sigma\) and the original \((p,t)\) cell.
-2. For two consecutive cycle records sharing a physical root,
-   derive the cross-anchor compatibility of their two exact lift
-   pairs. Determine whether a closed cycle forces a non-cocyclic
-   relation or a common bounded-degree A03 pinned-resultant tracker.
+1. Rerun A05's conflict/Janzer extraction with
+   \((k,m,U,V)\) as an additional color of local parameter at most
+   \(15\), retaining the exact transition sum \(\Sigma\) and the
+   original \((p,t)\) cell. Do not substitute the anchor-containing
+   label \((w,k,m,U,V)\), which is redundant on fully physical cycles.
+2. On the resulting cycle, derive the cross-record compatibility of
+   exact lift pairs across adjacent edges sharing a graph root.
+   Test whether the cycle sum is a non-cocyclic observable or forces
+   a common bounded-degree A03 pinned-resultant tracker.
 3. On the \(K\ne0\) branch, either prove a charged two-anchor
    window/list estimate for the many distinct \((U,V)\) labels, or
    construct a superlinear root-supported fixed-\(t\) family.
