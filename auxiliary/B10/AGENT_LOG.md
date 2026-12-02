@@ -73,9 +73,13 @@ Thus both \(g_0=\gcd(s,r_0)\) and \(h_0=\gcd(a_-,b_-)\) divide \(t=p^3C_0\). For
 (s,r_0,a_-,b_-)\equiv
 (3097r,\ 2887r,\ 7156873r^2,\ 7677463r^2)\pmod p,
 \]
-so \(p\nmid g_0h_0\). Since \(\tau(|t|)^2=p^{o(1)}\), the A08 root-disjoint family of \(K\gg\sqrt p\) parameters can be pigeonholed to one pair \((g_0,h_0)\) and then one of the three values of \(\eta\), retaining
+so \(p\nmid g_0h_0\). For primes \(p\nmid C_0\), the divisor count is actually constant:
 \[
-K/p^{o(1)}=p^{1/2-o(1)}=n^{1-o(1)}
+\tau(|t|)=\tau(p^3)\tau(|C_0|)=4\tau(|C_0|).
+\]
+Thus there are only \(O_{C_0}(1)\) possible gcd pairs, not merely \(p^{o(1)}\). Pigeonholing one pair and then one of the three values of \(\eta\) retains
+\[
+\gg_{C_0}K\gg_{C_0}\sqrt p\asymp n
 \]
 records with one exact \(T=t/(g_0h_0)\), \(p\mid T\), and one lifted-root shift. The A08 integer \(\Omega\) and row colors remain distinct on this subfamily.
 
