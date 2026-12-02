@@ -58,3 +58,18 @@ const affinePoint=polygon.map(P=>sum(P,chosenShift)).find(P=>P.every((Q,i)=>Q!==
 assert(affinePoint && shifted.has(pkey(H0)) && shifted.has(pkey(affinePoint)),'a pole and a true affine point');
 console.log('q',q,'j',j(a),j(b),'M',u,v,'common branches',common.join(','),
   'base rational points',C.length,'rational translates through two chosen poles',throughTwo.join(','));
+
+// At a finite unramified source point one can read the two invariant
+// differential coordinates from dh_2=M'(h_1) dh_1 on the fiber product.
+const dh=(P,s)=>mod(-24*s*P[1]*inv(mod((P[0]+4*k)**2)));
+const tangent=([P,Q])=>{
+  const den=mod(v*h(P,a)+1);
+  return mod(u*inv(den*den)*dh(P,a)*inv(dh(Q,b)));
+};
+const U0=polygon.find(P=>P[0][1]&&P[1][1]);
+const U1=polygon.find(P=>P[0][1]&&P[1][1]&&tangent(P)!==tangent(U0));
+const V0=U1.map(neg), V1=U0.map(neg);
+assert(pkey(minus(U1,U0))===pkey(minus(V1,V0)),'symmetric pairs give same true product difference');
+assert(tangent(U0)!==tangent(V0) && tangent(V0)===tangent(U1),'pole tangent does not descend');
+console.log('equal product difference with two different pole tangent coordinates:',
+  tangent(U0), tangent(V0));
