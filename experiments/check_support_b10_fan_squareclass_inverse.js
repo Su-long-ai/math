@@ -154,3 +154,42 @@ for(const [p,marks] of assigned){
 }
 check(numberOfMarks===9&&val%lower===0n&&val%(29n**2n)===0n,'missing product divisor on determinant');
 console.log('literal independent determinant',numberOfMarks,lower.toString(),abs(val).toString().length);
+
+function rawCubeRow(s){
+  const z=18n*s**4n;
+  const l=[[2n+18n*s**3n,z+6n*s],[18n*s**6n-3n,18n*s**6n+3n]];
+  return {s,z,l,roots:[z,...l.flat()]};
+}
+const cub=x=>x**3n,bin=([x,y])=>cub(x)-cub(y);
+const base=rawCubeRow(5n),H0=13500n,topA=[10125n,1125n];
+const fixed=[H0,...topA,...base.l.flat()];
+check(new Set(fixed).size===7&&bin(topA)===cub(H0)-cub(base.z),'invalid static true top');
+const ks=base.l.map(x=>bin(x)-bin(topA));
+for(const H of [101n,401n,1601n]){
+  const all=new Set(fixed),fan=[];
+  for(let s=H;20n*s<=21n*H;s++){
+    const r=rawCubeRow(s);
+    check(r.roots.every(x=>x>0n),'nonpositive family root');
+    for(const x of r.roots){check(!all.has(x),'globally private family collision');all.add(x);}
+    check(bin(r.l[0])+cub(r.z)===8n&&bin(r.l[1])+cub(r.z)===-54n,'exact Mahler/second identity');
+    check(r.l.every((xy,i)=>bin(xy)-(cub(H0)-cub(r.z))===ks[i]),'wrong literal top fan shifts');
+    const u=bin(topA)-cub(H0)+cub(r.z);
+    check(u===18n**3n*(s**12n-5n**12n)&&u!==0n,'bad marked score lift');
+    for(const p of [5n,7n,11n,13n,17n,19n,23n,29n,31n,37n,41n,43n,47n,53n,59n,67n,71n,73n])if(u%p===0n){
+      const [x,y]=r.l[1],[X,Y]=base.l[1];
+      check(((x-X)%p===0n&&(y-Y)%p===0n)||((x+Y)%p===0n&&(y+X)%p===0n),'missing actual signed residue collision');
+    }
+    fan.push(r);
+  }
+  let N=0;
+  for(let i=0;i<fan.length;i++)for(let j=0;j<fan.length;j++)if(i!==j){
+    const r=fan[i],s=fan[j],d=cub(s.z)-cub(r.z);
+    for(let l=0;l<2;l++)check(bin(r.l[l])-bin(s.l[l])===d,'literal ten-root nonzero return');
+    const [x,y]=r.l[1],[xx,yy]=s.l[1],g=x-xx,gp=yy-y;
+    check(g!==0n&&gp===-g&&g*gp===-g*g,'signed class is not -1');
+    check(d!==0n&&4n*d-g**3n-gp**3n===4n*d,'center norm lost');
+    N++;
+  }
+  check(N===fan.length*(fan.length-1)&&all.size===5*fan.length+7,'small class family is not dense');
+  console.log('raw squareclass -1 saturation (unmarked)',String(H),fan.length,all.size,N);
+}
