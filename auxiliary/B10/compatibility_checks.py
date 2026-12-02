@@ -419,6 +419,37 @@ assert all(
     for root in B08_root_set for candidate in B08_root_set
 )
 
+# B04's distinct fixed-(alpha,L) slice: hold the normalized shape, vary r.
+# The alternate Delta root is generally NOT the fixed-companion reflection.
+B08_A_mod = {root % B08_p for root in B08_root_set}
+B08_fixed_shape_alternatives = []
+for record in B08_records:
+    x0, y0, z0, w0 = record
+    x, y, z, w = (B08_n*v for v in record)
+    r = (y-x) % B08_p
+    alpha = ((w-z) * pow(r, -1, B08_p)) % B08_p
+    L = ((z-x) * pow(r, -1, B08_p)) % B08_p
+    A1 = (2*alpha*L + alpha*alpha - 1) % B08_p
+    A2 = (3*alpha*L*L + 3*alpha*alpha*L + alpha**3 - 1) % B08_p
+    W = (3*x) % B08_p
+    Delta = (3*(y-x)) % B08_p
+    conic_value = (
+        A2*Delta*Delta + 3*A1*W*Delta
+        + 3*(alpha-1)*W*W
+    ) % B08_p
+    assert A2 != 0 and conic_value == 0
+    Delta_alt = (-3*A1*W*pow(A2, -1, B08_p)-Delta) % B08_p
+    assert Delta_alt != Delta
+    r_alt = (Delta_alt * pow(3, -1, B08_p)) % B08_p
+    alt_roots = (
+        (x+r_alt) % B08_p,
+        (x+L*r_alt) % B08_p,
+        (x+(L+alpha)*r_alt) % B08_p,
+    )
+    assert all(root not in B08_A_mod for root in alt_roots)
+    B08_fixed_shape_alternatives.append((alpha, L, A2, alt_roots))
+assert len(B08_fixed_shape_alternatives) == 8
+
 # ---------------------------------------------------------------------------
 # 10. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
 # ---------------------------------------------------------------------------
@@ -510,6 +541,7 @@ print("A08 Jacobi phase Omega_cofactor/g is constant:", cofactor_ratios[0])
 print("A08 mixed resultant transitions: 105 distinct exact values")
 print("fixed-companion Vieta branch tests: 1000 conics and cycle words PASS")
 print("B08 depth-one cycle: p||t, 8 unique supports, 24 physical roots; reflection has no positive lift")
+print("B08 B04 fixed-(alpha,L) alternative branches: 8/8 have no root-set lift")
 print("A08 physical affine switches: 4950 pairs share one quadratic W_square character")
 print("abstract potential-code model: hybrid L2 =", hybrid_energy, "but beta=0 =", zero_mode)
 print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
