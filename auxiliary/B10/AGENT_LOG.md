@@ -532,7 +532,8 @@ When an edge is reversed, both chord pairs are reversed, so its exact level chan
 \[
 \alpha=(w-z)/(y-x),\qquad L=(z-x)/(y-x),
 \]
-then the second root \(\Delta_*=-3A_1WA_2^{-1}-\Delta\). All eight \(A_2\)'s are nonzero. In the pure-cube split case the three alternative roots are fixed scalar multiples of the anchor. Exhausting all 300 possible anchors \(x=300i\in A\) shows that, for every anchor and every one of the eight shapes, at most one of the three alternative residues lies in \(A\bmod p\): even a pair of new roots cannot simultaneously lift. The multipliers are tabulated in checkpoint 04. This is a finite modular root-set incidence result, not a common exact-\(t\), common-\(T\) A05 cycle and not an asymptotic identity-component exclusion.
+then the second root \(\Delta_*=-3A_1WA_2^{-1}-\Delta\). The same exhaustive scan of the **original** branch, using multipliers \((y/x,z/x,w/x)\), finds exactly one anchor in \(A\) for each shape: its actual oriented cycle vertex. So these eight fixed shapes are individually injective on the physical root set, while the alternate branch has no pairwise physical lift.
+All eight \(A_2\)'s are nonzero. In the pure-cube split case the three alternative roots are fixed scalar multiples of the anchor. Exhausting all 300 possible anchors \(x=300i\in A\) shows that, for every anchor and every one of the eight shapes, at most one of the three alternative residues lies in \(A\bmod p\): even a pair of new roots cannot simultaneously lift. The multipliers are tabulated in checkpoint 04. This is a finite modular root-set incidence result, not a common exact-\(t\), common-\(T\) A05 cycle and not an asymptotic identity-component exclusion.
 
 The regression now checks the eight exact digit identities, \(p\parallel t\), the 8-cycle edge set, all 24 physical roots, the absence of any fixed-companion reflected pair in \(A\), and the exhaustive 300-anchor no-lift check for each of eight B04 fixed-shape alternatives.
 
