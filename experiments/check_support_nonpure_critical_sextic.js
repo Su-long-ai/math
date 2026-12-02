@@ -77,3 +77,35 @@ function dSextic(X,Y,A,B,k){
  ck(negatives>0,'true native pair with different exact sign classes');
 }
 console.log('Verified two actual opposite discriminants and signed-back test on the original p/q fixture.');
+
+{
+ p=103n;
+ const x=1n,y=2n,a=7n,k=1n, bs=[61n,65n,83n];
+ const shapes=['1,2,3','1,5','1,5'];
+ for(let i=0;i<bs.length;i++){
+  const b=bs[i],z=mom(x,y,a,b,k),r=mom(y,x,b,a,k),h=y-x;
+  ck(r.H===-z.H&&r.C===-(z.C-2n*h*z.H)&&r.D===-(z.D-3n*h*z.C+3n*h*h*z.H)&&r.t===-z.t,
+     'literal reverse equals the target-coordinate cubic');
+  ck(fact(poly(r,k))===shapes[i], 'target unramified at each source D root');
+ }
+ p=151n;
+ let targetRoots=[];
+ for(let b=0n;b<p;b++){
+  const r=mom(y,x,b,a,k);
+  if(M(r.D)!==0n)continue;targetRoots.push(b);
+  const Q=tr(poly(r,k).slice(2));
+  ck(M(r.H*r.C*r.t*(b-y))!==0n&&Q.length===5&&Q[0]!==0n&&gcdP(Q,deriv(Q)).length===1,
+     'target three independent simple inertia roots');
+ }
+ ck(targetRoots.join(',')==='57,101,150','target residue cube roots');
+}
+{
+ const k=3n, d=[dSextic(1n,5n,3n,7n,k),dSextic(5n,1n,7n,3n,k),
+   dSextic(2n,18n,31n,29n,k),dSextic(18n,2n,29n,31n,k)];
+ for(const [i,q] of [131n,179n,173n,157n].entries()){
+   p=q;for(const [j,a] of d.entries()){
+    ck(M(a)!==0n&&powN(a,(q-1n)/2n)===(i===j?q-1n:1n),'four exact sign labels distinguished by four fresh diagonal probe bits');
+   }
+ }
+}
+console.log('Verified the target inertia, source–target ramification separation, and four independent actual discriminant labels on one true p/q record.');
