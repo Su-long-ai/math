@@ -1,6 +1,6 @@
 # A05 — finish the reducible affine-center fibres: divisor branches or an affine line
 
-**PROVED local classification.** Combined with the discriminant-sparsity note, this gives a target-scale \(n^{1+o(1)}\) continuation bound for every fixed source and fixed \((u,\Theta_{\mathbf Q})\), except when the target records lie on an affine line. A09 already pays the union of affine-line blocks at the global \(M^{o(1)}n^5\) target scale.
+**PROVED local classification.** Combined with the discriminant-sparsity note, this gives a target-scale \(n^{1+o(1)}\) continuation bound for every fixed source and fixed \((u,\Theta_{\mathbf Q})\), including the affine-line branch by a direct pointwise intersection bound.
 
 ## 1. Factorization when the discriminant is square
 
@@ -99,16 +99,7 @@ possibilities. Each determines at most two ordered pairs, and the other pair has
 
 If one gap polynomial is a square over \(\mathbb C\) but not over \(\mathbb Q\), its integer solutions are confined to the zeros of its nonsquare constant factor, hence contribute \(O(1)\) values of \(H\).
 
-If **both** \(G_U,G_V\) are squares in \(\mathbb Q[H]\), their square roots are affine-linear polynomials. Then
-\[
-x_1,x_4,x_2,x_3
-\]
-are all affine-linear functions of \(H\). The target records lie on a rational affine line in the four-root space. A09's affine-line cubic-level theorem bounds the contribution of all such line pairs globally by
-\[
-O_{P,\eta}(M^\eta n^5).
-\]
-
-Thus every polynomial-graph component contributes at most \(n^{1+o(1)}\) continuations per fixed source, \(u\), and \(\Theta\), unless it is part of the already-paid affine-line stratum.
+If **both** \(G_U,G_V\) are squares in \(\mathbb Q[H]\), their square roots are affine-linear polynomials. Then \(x_1,x_4,x_2,x_3\) are all affine-linear functions of \(H\). At least one coordinate is nonconstant, since \(H\) varies. That coordinate is an injective affine function of \(H\), and can take values in \(A\) at at most \(n\) parameter values. Hence this branch also contributes at most \(O(n)\) target records for the fixed source, \(u\), and \(\Theta\). The global A09 line-pair theorem is not being invoked here: the fixed source need not itself lie on the target line.
 
 ## 4. Uniform per-center conclusion
 
@@ -116,7 +107,7 @@ Combining:
 - the nonsquare-discriminant degree-\(\ge4\) curve bound;
 - the divisor bound for non-polynomial components when the discriminant is square;
 - the two pair-gap conic bounds for polynomial components;
-- A09's global affine-line cut;
+- the direct \(|A|=n\) intersection bound for the affine-line branch;
 
 we obtain the local statement:
 
@@ -126,7 +117,7 @@ we obtain the local statement:
 \ll M^{1/2+o(1)}=n^{1+o(1)}
 }
 \]
-outside the global affine-line stratum.
+including the affine-line branch.
 
 Together with the previous note, the reducible case occurs for at most two \((u,\Theta)\) pairs per source, and is now classified rather than left as a black box.
 
