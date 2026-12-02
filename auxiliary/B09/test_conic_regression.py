@@ -6,7 +6,7 @@ Run: python auxiliary/B09/test_conic_regression.py
 """
 
 from collections import Counter, defaultdict
-from itertools import combinations
+from itertools import combinations, permutations
 from math import isqrt
 import random
 
@@ -252,11 +252,57 @@ def check_paired_bessel_bound():
         if bound:
             max_ratio = max(max_ratio, abs(total)/bound)
 
+    # Full-field stress test exercises nontrivial joint-code fibres.
+    p2, K2 = 11, 1
+    def P2(t):
+        return t**3 + K2*t
+
+    full_groups = defaultdict(list)
+    joint_counts = Counter()
+    full_records = 0
+    for x, y, z, w in permutations(range(p2), 4):
+        if (P2(x)-P2(y)-P2(z)+P2(w)) % p2:
+            continue
+        phase = paired_phase_code(p2, K2, x, y, z, w)
+        if phase is None:
+            continue
+        g0, rho, lam, mu = phase[:4]
+        S = (phase[6]+phase[7]) % p2
+        assert (g0*lam+rho*mu) % p2 == S
+        full_groups[(g0, rho, S)].append((x, y, z, w, lam, mu))
+        joint_counts[phase[:4]] += 1
+        full_records += 1
+
+    coeff2 = {
+        root: complex(1+root, root % 3 - 1)
+        for root in range(p2)
+    }
+    full_max_ratio = 0.0
+    for group in full_groups.values():
+        total = 0j
+        left_energy = 0.0
+        right_energy = 0.0
+        for x, y, z, w, lam, mu in group:
+            weight = (coeff2[x] * coeff2[w]
+                      * coeff2[y].conjugate() * coeff2[z].conjugate())
+            total += (weight * legendre_symbol(lam, p2)
+                      * legendre_symbol(mu, p2))
+            left_energy += abs(coeff2[x])**2 * abs(coeff2[w])**2
+            right_energy += abs(coeff2[y])**2 * abs(coeff2[z])**2
+        bound = (left_energy*right_energy) ** 0.5
+        assert abs(total) <= bound + 1e-9
+        if bound:
+            full_max_ratio = max(full_max_ratio, abs(total)/bound)
+
     return {
         "records": len(records),
         "line_groups": len(groups),
         "max_records_per_line": max(len(group) for group in groups.values()),
         "max_bessel_ratio": max_ratio,
+        "full_field_records": full_records,
+        "full_field_joint_max_fibre": max(joint_counts.values()),
+        "full_field_max_records_per_line": max(len(g) for g in full_groups.values()),
+        "full_field_max_bessel_ratio": full_max_ratio,
     }
 
 
