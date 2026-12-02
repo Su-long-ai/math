@@ -7,6 +7,7 @@ prove the asymptotic scalar-eighth target.
 """
 from math import gcd
 from fractions import Fraction
+import random
 from collections import defaultdict
 
 
