@@ -281,3 +281,38 @@ Continue from the sparse pair image \(\mathcal S_A=\{(x-y,q(x,y)):x,y\in A\}\), 
 - Scope is the original p|t first-prime record. It does not directly cover the nonzero-level crossed B09 conic where delta!=0 and p is only a row modulus. The exact A04 switch on the two full labels remains open.
 
 Durable: auxiliary/B09/checkpoint-10-primitive-carry-determinant.md (section 6).
+
+
+## 2026-12-02 continuation 11 — A04/A01 prime transport through the alternate matching
+
+**PROVED exact generic-atom transport; final Bessel-slice/global normalization audit remains.**
+
+The apparent `delta!=0` obstruction came from using only B09's crossed pair-sum matching. For the same A04 covariance atom
+`c=(x,y), c'=(x',y'), d=(u,v), d'=(u',v')`
+with
+`P(x)-P(y)-P(x')+P(y') = P(u)-P(v)-P(u')+P(v') = pK`,
+use the alternate A01 matching
+`U0=(x,y'), V0=(y,x'), U1=(u',v), V1=(v',u)`.
+Then
+`T(U0)-T(V0)=pK`,
+`T(U1)-T(V1)=-pK`,
+and
+`T(U0)+T(U1)=T(V0)+T(V1)`
+as exact integer identities. Thus the original B09 modulus p is a genuine A01 prime color on both alternate-pairing edges, even though it divides neither crossed B09 level when delta is nonzero.
+
+The covariance coefficient is exactly
+`B(U0)B(U1) conjugate(B(V0)B(V1))`.
+All B09 phase multipliers and the original `1/(N_g N_h)` can be kept inside an arbitrary p-dependent inner coefficient. The positive cubic two-sum fibre bound, O(1) prime overlap, and one-anchor class size n^(1+o(1)) give the vector-valued estimate
+`sum_p |sum_{V:p|T(U0)-T(V)} b_{p,V}|^2 <= n^(3+o(1))`
+for p-dependent coefficients, hence the direct-sum outer bound at the exact n^3 scale. The outer rank-one coefficient norm is exactly `(sum_x |w_x|^2)^4`.
+
+Durable:
+- `auxiliary/B09/checkpoint-11-two-pairing-prime-transport.md`
+- `auxiliary/B09/experiments/b09_two_pairing_prime_transport.py`
+
+Mainline regression mirror:
+- `experiments/integrator_b09_a04_a01_two_pairing_transport.py`
+
+The exhaustive regression checks 952 atoms across p=5,7,11,13,17,19, including 708 generic paired-conic atoms. The p=13 fixture has t=390, delta=1, crossed levels (92,-92), and alternate A01 levels (390,-390).
+
+**Next:** compose the p-dependent one-anchor estimate with the no-loss B09 paired Bessel decomposition over all (delta,S) phase slices; verify exact phase-slice multiplicity and the global Fourier normalization. Do not claim scalar-eighth closure until this final end-to-end sum is checked.
