@@ -501,6 +501,7 @@ def check_asymptotic_depth_one_family():
         assert len(chosen)>=isqrt(p)//20
         rootset=set()
         rows=set()
+        omegas=set()
         for r in chosen:
             X=tuple(B[i]+r*direction[i] for i in range(4))
             assert not (set(X[i]%p for i in range(4)) & rootset)
@@ -515,10 +516,20 @@ def check_asymptotic_depth_one_family():
             assert vcarry == (q(z,w,1,b,cc)-4*q(x,y,1,b,cc))//p
             assert t//p==4*Q-J*vcarry
             assert j%p and J%p and Q%p and Qp%p
-            rows.add((j*Q)%p)
+            g=(j*Q)%p
+            omega=j*Qp-J*Q
+            omega_num=(292578*p**3-190820*p**2*r-81452862*p**2
+                       +13662425*p*r**2+6548803800*p*r+784223466777*p
+                       -23409750*r**3-17641069425*r**2
+                       -4415532388470*r-367121817947205)
+            assert 8575*omega==omega_num
+            assert omega%p and (omega*inv(g,p))%p==(15*inv(4,p))%p
+            rows.add(g)
+            omegas.add(omega)
         # g(r) is a nonconstant cubic over F_p, so each score has <=3
-        # preimages; this is the unconditional support bound used below.
-        assert len(rows)>= (len(chosen)+2)//3
+        # preimages; the integer cofactor determinant is injective by the
+        # monotonicity argument recorded in the checkpoint.
+        assert len(rows)>= (len(chosen)+2)//3 and len(omegas)==len(chosen)
         n=len(rootset)
         M=max(X for r in chosen for X in (B[0]+r,B[1]+9*r,B[2]+10*r,B[3]+12*r))
         assert M < 7*p and n==4*len(chosen)
