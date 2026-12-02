@@ -38,6 +38,8 @@ def check_parameterization(p, K):
     line_points_checked = reciprocal_roots_max = 0
     sigma_values_checked = max_sigma_fibre = slope_identity_checks = 0
     max_slopes_per_anchor = constant_beta_branches = 0
+    branch_counts_theta = Counter()
+    branch_counts_alpha = Counter()
 
     for W in range(p):
         slopes_here = 0
@@ -102,6 +104,10 @@ def check_parameterization(p, K):
                 c_intercept = eps * v % p
                 assert n_slope != 0
                 assert (pow(m, 3, p) - pow(n_slope, 3, p) - 1) % p == 0
+                theta = (m + n_slope) % p
+                assert (pow(alpha, 3, p) + 3*alpha*theta*theta - 4) % p == 0
+                branch_counts_theta[theta] += 1
+                branch_counts_alpha[alpha] += 1
                 assert (c_intercept * (m*m - n_slope*n_slope) - W) % p == 0
                 assert (alpha * (3*c_intercept*c_intercept + K) - (3*W*W + K)) % p == 0
                 slope_identity_checks += 1
@@ -157,6 +163,8 @@ def check_parameterization(p, K):
         max_slopes_per_anchor = max(max_slopes_per_anchor, slopes_here)
 
     assert max_slopes_per_anchor <= 3
+    assert max(branch_counts_theta.values(), default=0) <= 6
+    assert max(branch_counts_alpha.values(), default=0) <= 4
     return {
         "exceptional_pairs": exceptional_pairs,
         "split_pairs": split_pairs,
@@ -168,6 +176,8 @@ def check_parameterization(p, K):
         "reciprocal_roots_max": reciprocal_roots_max,
         "max_slopes_per_anchor": max_slopes_per_anchor,
         "constant_beta_branches": constant_beta_branches,
+        "max_branches_per_theta": max(branch_counts_theta.values(), default=0),
+        "max_branches_per_alpha": max(branch_counts_alpha.values(), default=0),
     }
 
 
