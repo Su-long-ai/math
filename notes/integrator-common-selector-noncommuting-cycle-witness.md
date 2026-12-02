@@ -200,3 +200,52 @@ The quadratic commutator identity factors as
 =728\pmod{20231}.
 \]
 Thus this exact common-selector witness also explicitly shows that the non-unit tangent invariant \(I\) is not forced to be constant by the selectors alone. Its odd-cycle and root-overlap limitations remain as recorded in the witness note.
+
+
+## Even-cycle extension and critical-scale injective core
+
+The same exact selector cell also contains a directed even 4-cycle and a 3-cycle sharing one graph anchor. In B04 edge order ((D,C,A,B)), the cycles are
+
+\[
+\begin{aligned}
+Q={}&((41,48,50,35),(48,37,17,29),\\
+&\quad(37,20,1,13),(20,41,131,129)),\\
+T={}&((41,35,50,48),(35,29,28,2),(29,41,44,6)).
+\end{aligned}
+\]
+
+Every edge has
+\[
+p=20231,\quad t=40462=2p,\quad
+(g_0,h_0)=(1,2),\quad T=t/(g_0h_0)=p,\quad \eta=0,
+\]
+and lifted shift ((p\eta,K-\eta)=(0,2)). Both cycles are simple and individually rainbow in (g), crossed color, (Omega/g), (eta), and tangent slope. Those five label sets are also disjoint between the two cycles.
+
+At the common graph anchor (41), the return germs through degree five are
+\[
+F_Q=(0,4669,14168,11811,15152,19372),\
+F_T=(0,4803,12333,8129,14775,18757),
+\]
+and
+\[
+[F_Q,F_T]=(0,1,15135,12402,5399,1943).
+\]
+In particular, the quadratic commutator coefficient is (15135\ne0\pmod{20231}).
+
+The graph cycles intersect only at (41), but their full physical root sets intersect in
+\[
+\{29,35,41,48,50\}.
+\]
+Their minimum projective height over both switch ratios is (3), below the high-height threshold (sqrt p/4). Thus this is not a high-height or root-private pair.
+
+There is, however, an injective critical-scale core containing both cycles. Their selected root union is
+\[
+A_0=\{1,2,6,13,17,20,28,29,35,37,41,44,48,50,129,131\}.
+\]
+Greedily add 126 residues (u\in[1,p-1]), first taking (p-1), while requiring (u\notin A_0) and (u^3+u\pmod p) unused. This gives (|A|=142), (M=20230=p-1), and (P(A)\pmod p) injective. Hence
+\[
+p/n^2=1.0033\ldots,\qquad M/n^2=1.0033\ldots,\qquad M/p=0.99995\ldots.
+\]
+The extra roots do not change the selected records or their exact selectors.
+
+This improves the previous triangle-only witness: a common-selector noncommuting pair can contain an even cycle and live inside a critical-scale injective core. It still does not supply two even cycles, high projective heights, root-private companions across cycles, or a growing family. The new fixture is added to the mainline regression.

@@ -420,3 +420,12 @@ The unrestricted scalar eighth remains **OPEN**.
 ## 15. Mainline regression status
 
 The main support-regression workflow now includes the B03 fixed-anchor lift-pair checks, B04 pure-cube and common-selector jet controls, B09 nonzero-level paired/tensor Bessel regression (with \(\delta=0\) filtered from that test), and the B10 fixed-shape alternative-root correction. The corrected B09 and B10 scripts were run locally and the latest mainline workflow passed.
+
+
+## 14. B04 common-selector witness now includes an even cycle at critical core scale
+
+A new exact search inside the (P=X^3+X), (p=20231), (t=2p), (T=p), (eta=0) cell found a directed 4-cycle and a directed 3-cycle sharing only graph anchor (41). Their return germs have quadratic commutator coefficient (15135\ne0\pmod p); both cycles are individually rainbow in five labels and their label sets are cross-disjoint. The full physical root intersection is still five roots, and the minimum switch projective height is only (3<\sqrt p/4).
+
+The 16 selected roots can be extended by 126 fillers to an injective root core with (n=142), (M=20230=p-1), and (p/n^2=M/n^2=1.0033\ldots). Thus the witness is now critical-scale and (P(A)\bmod p) is injective, without changing (P=X^3+X) or the selected exact records. It remains a finite low-height, mixed-parity, cross-root-overlapping witness; it is not the required pair of high-height even root-private cycles and gives no asymptotic saving.
+
+The next B04 target is now: find two even cycles in one common ((p,t,T,\eta)) cell with cross-cycle physical-root intersection reduced to the shared graph anchor, and raise every switch height to the critical \\(\sqrt p\\) scale. The current C4/triangle fixture is a permanent positive regression for nonzero holonomy, while the pure-cube identity pair remains the negative control.
