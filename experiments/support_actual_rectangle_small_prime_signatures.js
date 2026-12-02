@@ -12,8 +12,8 @@ const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
 function chi(a,p){let x=mod(a,p),k=(p-1)/2,v=1;while(k){if(k%2)v=v*x%p;x=x*x%p;k=Math.floor(k/2)}return v===p-1?-1:v}
 const ls=[5,7,11,13,17,19,23,29,31];for(const r of o.R){check(r.a-r.b===r.cc-r.d && r.a-r.cc===r.b-r.d && r.t%r.p===0&&r.u%r.q===0,'old p/q live');r.h=BigInt(H(r.p,r.a)*H(r.p,r.cc)*H(r.q,r.a)*H(r.q,r.b));r.bits=ls.map(l=>{let P=((r.x1+l)%3===0)&&((r.z+l)%4<2),s=chi(r.b,l)*chi(r.a,l);return s===0?1:(P?-s:s)})}
 check(new Set(o.R.map(r=>String(r.h))).size>=3,'genuinely nonconstant actual weights');
-const K=o.R.reduce((z,r)=>lcm(z,r.h),1n);for(const r of o.R)r.w=K/r.h;
-let direct=0n,gram=0n;for(let j=0;j<ls.length;j++)for(let k=0;k<ls.length;k++){let a=[0n,0n,0n,0n];for(const r of o.R)a[(r.bits[j]<0?2:0)+(r.bits[k]<0?1:0)]+=r.w;direct+=a.reduce((acc,x)=>acc+x*x,0n)}
-for(const r of o.R)for(const s of o.R){let same=BigInt(r.bits.filter((v,i)=>v===s.bits[i]).length);gram+=r.w*s.w*same*same}check(direct===gram,'weighted two-copy signature identity');
+const K=o.R.reduce((z,r)=>lcm(z,r.h),1n);for(const r of o.R)r.weight=K/r.h;
+let direct=0n,gram=0n;for(let j=0;j<ls.length;j++)for(let k=0;k<ls.length;k++){let a=[0n,0n,0n,0n];for(const r of o.R)a[(r.bits[j]<0?2:0)+(r.bits[k]<0?1:0)]+=r.weight;direct+=a.reduce((acc,x)=>acc+x*x,0n)}
+for(const r of o.R)for(const s of o.R){let same=BigInt(r.bits.filter((v,i)=>v===s.bits[i]).length);gram+=r.weight*s.weight*same*same}check(direct===gram,'weighted two-copy signature identity');
 for(let a of ls)for(let b of ls)if(a<b){let m=a*b;const V=Array.from({length:m},(_,i)=>chi(i,a)*chi(i,b));let norm=V.reduce((s,x)=>s+x*x,0);check(norm===(a-1)*(b-1),'CRT square row norm');for(const shift of [1,a,b])check(V.reduce((s,x,i)=>s+x*V[(i+shift)%m],0)===((shift%a===0)?a-1:-1)*((shift%b===0)?b-1:-1),'complete two-prime correlations')}
 console.log(JSON.stringify({F:X.front.length,G:X.rear.length,originalRecords:o.R.length,distinctPads:new Set(o.R.map(r=>String(r.h))).size,probes:ls.length,weightedCoincidences:String(direct)}));
