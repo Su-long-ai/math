@@ -22,3 +22,22 @@ Search specifically for a colored/weighted conic incidence theorem or a new lift
 3. the physical third-root incidence \(X=Y+\alpha(Z-W)\in A\).
 
 A proposed result must be checked against the construction in checkpoint-1.md. Do not repeat generic Vinh/spectral or weighted cross-code searches already audited by A09.
+
+
+## 2026-12-02 — checkpoint 2
+
+- Recovered the live main frontier before continuing: the scalar eighth remains OPEN; the active main interfaces are the fixed-\(T\), \(p\)-unit primitive-matrix incidence and the signed cofactor-chirp/cycle-trace estimate. A08's fixed-\(\lambda=\Omega/g\) affine family is a sharp linear matching, not a superlinear cycle family.
+- Made the conic dictionary exact: with \(q(u,v)=a(u^2+uv+v^2)+b(u+v)+c\), \(P(u)-P(v)=(u-v)q(u,v)\); the physical conic incidence is the same modular equal-difference count, i.e. the additive energy of the multiset \(P(A_p)\). This explains why the uncolored \(n^3\) exponent is sharp and why an F_p-only theorem cannot close the first-prime branch.
+- Added the p-adic carry expansion for \(x=r+pk\), and connected it to the main exact identity \(t/p=uq(x,y)-j'v\). The residue conic forgets the lift digits; the first-prime mark is an integer roughness condition.
+- Audited Yuhan Chu, arXiv:2510.20104, Theorems 1.1–1.3. The separated-line results do not improve the parallel-line support bound; the non-separated weighted theorem loses at the natural \(k=3\), mass-\(p\) scale, and the two-anchor subtraction only sees common-point pairs, not one-record incidences. The physical anchor-pair weights can be as large as \(n\).
+- Audited Mansfield–Mudgal, arXiv:2310.02950, Theorem 1.3. Its \(J_s(A)\) bound is in the correct \(|A|\le p^{1/2}\) range, but the fixed-slope conic system has a twisted quadratic scaling (homogeneous factor \(\alpha^3\), plus the depressed-cubic constant \(K\)); diagonalization also mixes the Cartesian grid. No direct application.
+- Extended the deterministic regression to verify the exact carry identity and the first p-adic digit formula on all 336 four-distinct records in the \(p=101\) example. Independent local checks also pass for the conic determinant, two-anchor codegrees, and singular-conic counts.
+- Wrote checkpoint-2.md and updated test_conic_regression.py.
+
+## Current decision
+
+No external unweighted conic, generic Möbius-hyperbola, quadratic-VMVT, or generic p-adic point-line theorem presently attaches to the full colored one-record problem. Do not repeat those searches without a new hypothesis or a new exact lifting.
+
+## Next successor
+
+Continue on the lifted/colored conic itself: retain the exact integer quotient \(t/p\), its first-prime row label, and the physical third root simultaneously. Any candidate must survive both the \(\gg n^3\) uncolored obstruction and A08's \(\gg n\) fixed-\(\lambda\) matching.
