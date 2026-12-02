@@ -172,6 +172,60 @@ def check_fixed_anchor_lift_pair_fibre():
     return reports, labels, rooted_records, rooted_labels
 
 
+def affine_exceptional_intersections(p, K, coeffs):
+    """Count moving-exceptional hits on one affine endpoint lane."""
+    A1, A0, B1, B0, W1, W0 = coeffs
+    hits = []
+    for s in range(p):
+        den = (B1*s+B0) % p
+        if den == 0:
+            continue
+        alpha = (A1*s+A0)*inv(den, p) % p
+        if alpha in (0, 1):
+            continue
+        W = (W1*s+W0) % p
+        S = (alpha*alpha+alpha+1) % p
+        if (3*S*W*W-K*(pow(alpha, 3, p)-4)) % p == 0:
+            hits.append(s)
+    alpha_constant = (A1*B0-A0*B1) % p == 0
+    W_constant = W1 % p == 0
+    return hits, alpha_constant, W_constant
+
+
+def check_affine_line_rigidity():
+    """The genus-two parameter curve allows at most five moving hits."""
+    reports = []
+    for p, K in ((101, 29), (103, 29), (107, 29),
+                 (109, 11), (127, 29), (151, 29)):
+        rng = random.Random(p+K)
+        for _ in range(1000):
+            coeffs = tuple(rng.randrange(p) for _ in range(6))
+            hits, alpha_constant, W_constant = affine_exceptional_intersections(
+                p, K, coeffs
+            )
+            if not (alpha_constant and W_constant):
+                assert len(hits) <= 5
+
+        # A constant (alpha,W) point on the curve is the ruling exception.
+        found = None
+        for alpha in range(2, p):
+            S = (alpha*alpha+alpha+1) % p
+            for W in range(p):
+                if (3*S*W*W-K*(pow(alpha, 3, p)-4)) % p == 0:
+                    found = (alpha, W)
+                    break
+            if found is not None:
+                break
+        assert found is not None
+        alpha, W = found
+        hits, alpha_constant, W_constant = affine_exceptional_intersections(
+            p, K, (0, alpha, 0, 1, 0, W)
+        )
+        assert alpha_constant and W_constant and len(hits) == p
+        reports.append((p, K, 1000, "nonconstant_max<=5", len(hits)))
+    return reports
+
+
 def k0_two_branch_family(q):
     """A genuine quadratic-size aggregate family on the K=0 component."""
     p = q*q+q+1
@@ -277,6 +331,7 @@ def main():
     print("same-(w,alpha,t), distinct-(U,V) witness:", witness)
     print("cross-anchor rooted same-label witness:", rooted_records, rooted_labels)
 
+    print("K!=0 affine-line rigidity:", check_affine_line_rigidity())
     print("K=0 W=0 component:", check_k0_horizontal_component())
     q_values = (14, 15, 17, 20, 24, 27, 33, 38, 41, 50, 54, 57, 59, 62, 66, 69, 71, 75)
     family_reports = [k0_two_branch_family(q) for q in q_values]
