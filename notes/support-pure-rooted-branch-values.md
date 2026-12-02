@@ -8,7 +8,7 @@ On a true stored-oriented edge write \(X,Y,A,B\) for the four exact positive pur
 \[
      t=A^3-B^3-Y^3+X^3\ne0.
 \]
-Put \(h=Y-X,\ \alpha=(A-B)/h,\ L=(B-X)/h\), and as in [B04's exact cubic lift](../auxiliary/B04/CHECKPOINT-11-EXACT-CUBIC-HIGH-HIGH-C10-NO-IDENTITY.md) set
+Put \(h=Y-X,\ \alpha=(A-B)/h,\ L=(B-X)/h\), and as in [B04's exact cubic lift](https://github.com/Su-long-ai/math/blob/db4b4fe3b2bc8209db5c532312be7b67013b4bc9/auxiliary/B04/CHECKPOINT-11-EXACT-CUBIC-HIGH-HIGH-C10-NO-IDENTITY.md) set
 \[
  A_1=2\alpha L+\alpha^2-1,\qquad
  A_2=3\alpha L^2+3\alpha^2L+\alpha^3-1.
