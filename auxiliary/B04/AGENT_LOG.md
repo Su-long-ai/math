@@ -227,3 +227,35 @@ Durable:
 ### Updated successor
 
 Compute the six polynomial remainders (K_xmod E_x). Classify exactly when a remainder vanishes identically; in the nonresonant cases, strip (R)-content and verify the rooted zero-gap/non-(G_x) tests. Only after this finite classification should B03's menu avoidance or the divisor tracker be charged globally.
+
+
+## Checkpoint 13 — endpoint elimination is structurally resonant for the rooted tracker
+
+- Corrected checkpoint 12's hoped-for direct tracker use. The physical closing equation has the form
+  [
+  E(J,R,y)=R,Q(J,R,y)-G(J).
+  ]
+  If an exact pre-elimination resonance condition (K(J,R,y)) still has positive (y)-degree (m) at (R=0), then
+  [
+  operatorname{Res}_y(E,K)(J,0)
+  =operatorname{Res}_y(-G(J),K(J,0,y))
+  =(-G(J))^m
+  ]
+  up to a nonzero scalar normalization.
+- Hence direct endpoint elimination automatically creates the exact (G(J))-factor forbidden by the existing rooted divisor tracker. This is structural, not a finite-witness accident.
+- On checkpoint 07, the six checkpoint-11 closing mechanisms have zero-gap endpoint degrees
+  [
+  4,4,8,8,8,16,
+  ]
+  so their direct elimination specializations carry (G^4,G^4,G^8,G^8,G^8,G^{16}), respectively.
+- Therefore stop the route “shape resonance -> eliminate endpoint -> apply the existing rooted tracker.” Do not divide a specialization-only (G)-factor out of the full resultant without a separate divisibility proof.
+- Legitimate successors are:
+  1. derive a genuinely endpoint-free gap invariant **before** using the physical equation; or
+  2. keep the endpoint algebraic and pull the six exact resonance conditions into B03's four-coordinate turn code, using hypersurface avoidance rather than the zero-gap divisor tracker.
+
+Durable:
+- `auxiliary/B04/CHECKPOINT-13-ELIMINATION-TRACKER-NOGO.md`
+
+### Updated successor
+
+Use B03's four-coordinate code on a short common-boundary/theta extraction, where the relevant middle-edge resonance is a bounded-degree algebraic hypersurface before endpoint elimination. In parallel, search for a gap-only invariant. Do not reopen the direct elimination-to-tracker route.
