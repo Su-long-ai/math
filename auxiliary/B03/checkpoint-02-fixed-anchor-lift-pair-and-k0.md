@@ -115,19 +115,26 @@ The label
 \]
 has at most four records in a fixed \((p,t)\) cell. Equality of this
 label is therefore a forbidden-edge relation of local conflict
-parameter at most \(3\). A05's conflict/Janzer cycle extraction can
-include it as another palette color without an \(n^{o(1)}\) loss.
-This is an integration interface, not yet a new cycle contradiction:
-the extraction must still be rerun with this color and the exact
-transition-sum labels retained.
+parameter at most \(3\), compatible with A05's conflict/Janzer
+machinery. **But it is not an additional saving on A05's already fully
+physical cycles:** their six-root rainbow property already makes the
+anchor coordinate \(w\) distinct from edge to edge. Do not count this
+as a new cycle-color gain. Its value is the global recurrence bound
+and the branch-local lift-pair spread below.
 
-Within one fixed \((w,\alpha)\) branch, at least one of the two lift
-coordinates must spread: if only \(L\) values of \(U\) occur among
-\(R\) records, then there are at least \(R/(4L)\) distinct \(V\)'s.
+Summing the fixed-anchor theorem over the at most \(n\) actual
+anchors gives a global fibre bound of \(4n\) for fixed
+\((k,m,U,V,t)\), even when the anchor moves. Thus a superlinear
+fixed-\((p,t)\) family of size \(n^{1+\delta}\) must use at least
+\(n^{\delta}\) distinct direction/lift-pair labels
+\((k,m,U,V)\). Within one fixed \((w,\alpha)\) branch, the
+stronger anchored bound gives at least \(R/4\) distinct \((U,V)\)
+pairs among \(R\) records; if only \(L\) values of \(U\) occur,
+there are at least \(R/(4L)\) distinct \(V\)'s.
+
 The A08.17 and A08.20 controls remain compatible: one has fixed
 direction and first lift but varying second lift; the other has varying
 directions with a fixed lift pair and varying anchors.
-
 The existing genuine two-record cell at \(p=1009,K=929,t=36324\)
 has common \(w=13,\alpha=251\), but its lift pairs are
 \((3,-380)\) and \((2,-666)\). Thus the second lift is genuinely needed;
