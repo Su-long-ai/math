@@ -208,3 +208,23 @@ for(const H of [101n,401n,1601n]){
   check(g===u-v&&4n*T===3n*g*(s0*s0-s1*s1),'same-gap score factor');
   console.log('actual nonlinear simple root and genuine line square exception');
 }
+
+// Three true nonlinear base rows, each with its own odd geometric zero.
+// Mod-13 checks use the nonreal characteristic-zero parametrization analog t -> ζ t.
+{
+  const p=13n,zeta=3n,anchors=[5n,7n,9n].map(rawCubeRow);
+  check(mod(zeta**3n,p)===1n&&zeta!==1n,'invalid cube root');
+  const vals=[];
+  for(let i=0;i<anchors.length;i++){
+    const tau=zeta*anchors[i].s,point=rawCubeRow(tau),[x,y]=point.l[0];
+    const row=[];
+    for(let j=0;j<anchors.length;j++){
+      const [a,b]=anchors[j].l[0],G=(x-a)*(b-y),Gprime=54n*tau*tau*(b-y)-(x-a)*(72n*tau**3n+6n);
+      if(i===j)check(mod(G,p)===0n&&mod(Gprime,p)!==0n,'missing unique simple zero on anchor class');
+      else check(mod(G,p)!==0n,'another true anchor uses the same geometric zero');
+      row.push(i===j?1:0);
+    }
+    vals.push(row);
+  }
+  console.log('three independent actual odd valuations',JSON.stringify(vals));
+}
