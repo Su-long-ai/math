@@ -400,42 +400,36 @@ For fixed internal row/level/phase-sum data, each transition has at most
 \[
 L=24(C+1)^4
 \]
-physical preimages, where \(M\le Cp\). Hence the paired eight-root code has at most \(L^2\) preimages. Partition the physical pairs into at most \(L^2\) classes so that
+physical preimages, where \(M\le Cp\). Hence the paired eight-root code has at most \(L^2\) preimages. More sharply, under the A02 generic fixed-outer hypotheses, its four-coordinate transition code has absolute fibre at most \(8\). Partition the physical pairs into at most eight classes so that
 \[
 (\lambda_+,\lambda_-,K)\longmapsto
 (\mu_+,\mu_-,-K)
 \]
 is injective on each class. This map is a product of two affine permutations and the sign permutation on the integer lift, so its kernel is a partial monomial unitary operator.
 
-Let \(\zeta_+\) and \(\zeta_-\) be the two physical transition coefficients. A04's exact switching identity gives the covariance coefficient as
+Use the A02 pair vertices \(U_0,U_1,V_0,V_1\) defined in §9 and put
 \[
-\zeta_+\zeta_-=A(R_+)\overline{B(R_-)},
-\qquad A=\zeta_+,\quad B=\overline{\zeta_-}.
+A=\mathsf B_\theta(U_0)\mathsf B_\theta(U_1),\qquad
+B=\mathsf B_\theta(V_0)\mathsf B_\theta(V_1).
 \]
-The additive Fourier phases cancel because
-\[
-e(\theta t_+)e(\theta t_-)=1.
-\]
-Consequently, for any unit-modulus phase multipliers \(\Phi_\pm,\Psi_\pm\), the same graph decomposition and Cauchy–Schwarz argument give
+The exact switching identity gives \(\zeta_+\zeta_-=A\overline B\). The additive Fourier phases cancel because \(e(\theta t_+)e(\theta t_-)=1\). Consequently, for any unit-modulus phase multipliers \(\Phi_\pm,\Psi_\pm\), the graph decomposition and Cauchy–Schwarz give
 \[
 \boxed{
 \left|
 \sum_{(R_+,R_-)\in\mathcal P}
-\zeta_+\zeta_-\,
+A\overline B\,
 \Phi_+(\lambda_+)\overline{\Psi_+(\mu_+)}
 \Phi_-(\lambda_-)\overline{\Psi_-(\mu_-)}
 \right|
 \le
-\left(\sum_{\mathcal P}|\zeta_+|^2\right)^{1/2}
-\left(\sum_{\mathcal P}|\zeta_-|^2\right)^{1/2}.
+\left(\sum_{\mathcal P}|A|^2\right)^{1/2}
+\left(\sum_{\mathcal P}|B|^2\right)^{1/2}.
 }
 \tag{7}
 \]
-There is no \(L\) or \(L^2\) loss: after partitioning, apply the tensor-product unitary bound on each class, then Cauchy–Schwarz across the classes. The original covariance normalization \(1/(N_gN_h)\) remains a fixed prefactor throughout; it is not replaced by crossed-row populations.
+There is no \(L\) or eight-to-one loss: after partitioning, apply the tensor-product unitary bound on each class, then Cauchy–Schwarz across the classes. The original covariance normalization \(1/(N_gN_h)\) remains a fixed prefactor throughout; it is not replaced by crossed-row populations.
 
-This gives a local paired Bessel estimate for the exact opposite-residue, zero-sum-lift family, not just for the \(\delta=0\) four-root subcase. It is the strongest current B09 interface to A04/A01.
-
-**What is still open:** (7) has endpoint transition energies on its right-hand side. It does not yet show that summing these energies over all original row pairs and lift values is \(n^{-1+o(1)}\). The global sum must still use A02's exact transition code, A04's quotient-LCM dispersion, and A01's medium/small-row pruning without changing \(1/(N_gN_h)\).
+This is a local paired Bessel estimate for the exact opposite-residue, zero-sum-lift family, not just for the \(\delta=0\) four-root subcase. Its endpoint energies are now explicit A02 outer/inner pair energies. The remaining global step is to sum these energies over the A02 code while preserving the original row normalization.
 
 ## 9. Explicit A04–A02 dictionary for the eight-root covariance
 
