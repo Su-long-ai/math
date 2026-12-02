@@ -308,3 +308,27 @@ Both increments are divisible by the hot divisor 11 of (t), but remain units mod
 The root-class capacity audit also shows why the crude hot-prime argument is insufficient: for (p_sasymp n^{1+delta/2}) and (masymp n^{gamma_1}), a single (Pmod p_sm) class can still hold more than the (n^{gamma_1}) disjoint paths when the two excess parameters are aligned and (delta<1). The hot-divisor proof must use the fixed native selectors, not only ambient root occupancy.
 
 **Next:** test a p_s-divisible turn pair inside the exact ((p_0,t,T,eta)) incidence, and try to rerun p_s-injective root/value/derivative thinning inside one fixed native cell. The cross-witness weighted overlap (W_{m small}(t)) remains OPEN; the two carrier supports are not identified.
+
+
+## 11. Strengthen weighted externality: retain the edge-disjoint cycle family
+
+New checkpoint:
+- `checkpoints/edge-disjoint-cycle-weighted-externality.md`
+
+Correction to checkpoint 09's vertex-disjoint extraction: it is not needed for external reuse. The prescribed-turn theorem already supplies (n^{1+\gamma_1-o(1)}) edge-disjoint physical cycles. A fixed physical root belongs to at most (n^{1+o(1)}) native records in the cell; since the cycles are edge-disjoint, it can therefore occur in at most (n^{1+o(1)}) packed cycles. For any eight-root object (B), at most (8n^{1+o(1)}) cycles meet its roots. Taking one three-edge path per cycle leaves
+[
+n^{1+\gamma_1-o(1)}-8n^{1+o(1)}
+gg n^{1+\gamma_1-o(1)}
+]
+external paths for every B.
+
+Hence the arbitrary nonnegative weighted lower improves from (n^{\gamma_1-o(1)}sum_Bw_B) to
+[
+sum_Bw_B\#\{Q:V(Q)\cap V(B)=\varnothing\}
+\gg n^{1+\gamma_1-o(1)}\sum_Bw_B.
+]
+The two-increment decoder gives the same lower for distinct ordered ((D_1,D_2)) labels. The independent small-prime unit filter survives: subtracting the (n^{1+o(1)}) paths meeting B is still negligible against (n^{1+\gamma_1-o(1)}).
+
+Updated regression `experiments/native_turn_external_path_reuse_checks.py` now checks a deliberately overlapping path family using only a per-root incidence cap, in addition to the earlier vertex-disjoint matching check. Both finite regressions and all five exact turn fixtures pass.
+
+This is a stronger conditional same-layer transfer. It does not resolve the exact-level overlap or the fixed-layer hot-divisor case.
