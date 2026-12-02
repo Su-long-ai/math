@@ -277,3 +277,34 @@ This proves weighted external-endpoint reuse on a shared exact layer. It does no
 Finite regression passes: five exact \(P(X)=X^3\), \(p_0=101\), \(t=187759\) turn fixtures for \(m=2,3,5,7,11\), plus the ten-root path matching/weighted-externality check.
 
 **Remaining interface:** the high-prime native levels and the smaller-p curved-score packet are still different carriers. The latter note does not yet lower-bound its exact-level weight on the native level set \(\mathcal L_{\rm native}\). Also, the small-prime average does not certify a particular small prime forced to divide a fixed \(t\), since there are only \(O(1)\) such divisors. Next attack the exact-level overlap \(W_{\rm small}(t)\) and the hot-divisor/root-class case; do not silently identify the two witnesses.
+
+
+## 10. Exact three-edge prediction and hot-divisor boundary
+
+New checkpoint:
+- `checkpoints/three-edge-prediction-and-hot-divisor-boundary.md`
+- `experiments/three_edge_prediction_checks.py`
+
+The native ten-root path has a more precise interpretation. In native orientation its three records are
+`(X1,X2,a1,b1)`, `(X3,X2,a2,b2)`, `(X3,X4,a3,b3)`, all at the same exact level (t). The first and third records are disjoint and themselves form a genuine eight-root collision at level (t). The middle record is a third same-level bridge. The two actual turn increments are
+[
+D_1=P(b_1)-P(b_2),qquad D_2=P(a_2)-P(a_3),
+]
+and the exact residual identity is
+[
+t=D_1+D_2+R,qquad R=P(X_1)-P(X_4)-P(a_1)+P(b_3).
+]
+Thus the path is a true two-increment/three-edge prediction; it is not falsely promoted to a two-q-chord block with subtotal (t).
+
+For any same-level eight-root object (B), the existing vertex-disjoint family gives (gg n^{gamma_1-o(1)}) completely external ten-root predictions, and the two-increment decoder makes their ordered ((D_1,D_2)) labels distinct up to (M^{o(1)}). The weighted lower (14) is unchanged.
+
+The mandatory hot-divisor fixture is explicit:
+[
+t=187759=11cdot13^2cdot101,quad p_0=101,quad
+m=11,quad (D_1,D_2)=(1896642,908424).
+]
+Both increments are divisible by the hot divisor 11 of (t), but remain units modulo (p_0=101). The new regression checks the ten distinct roots, the outer eight-root identity, the middle same-level record, the exact residual identity, and this hot-divisor countercontrol for (m=2,3,5,7,11); it passes.
+
+The root-class capacity audit also shows why the crude hot-prime argument is insufficient: for (p_sasymp n^{1+delta/2}) and (masymp n^{gamma_1}), a single (Pmod p_sm) class can still hold more than the (n^{gamma_1}) disjoint paths when the two excess parameters are aligned and (delta<1). The hot-divisor proof must use the fixed native selectors, not only ambient root occupancy.
+
+**Next:** test a p_s-divisible turn pair inside the exact ((p_0,t,T,eta)) incidence, and try to rerun p_s-injective root/value/derivative thinning inside one fixed native cell. The cross-witness weighted overlap (W_{m small}(t)) remains OPEN; the two carrier supports are not identified.
