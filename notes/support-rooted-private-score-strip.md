@@ -1,0 +1,54 @@
+# At the fifth-power threshold: coherent, physically private strips on nine true chord scores
+
+Use the actual near-\(n\) double-marked population in [the weighted trace](support-weighted-two-colour-trace.md), with \(T\ge n^{5+\delta}\), native and switched primes \(p\asymp P,\ q\asymp Q\) in disjoint \(n^{1+\mu}\)-sized banks (\(0<\mu<\delta\) with slack). Both use the globally score-injective supports in [the supplier](support-native-switched-prime-rectangle.md): for that prime an eligible endpoint's value has **no other** representative from the chosen source. We use the selected sign/monotonicity sector for \(P\) and its depressed cubic, and \(n\ge M^\sigma\). The fixed-cubic or the simultaneous affine/hereditary extremal formulation may be used under their own stated hypotheses. No numerical evidence is used in any exponent below.
+
+### 1. Native and switched prime predictions on the original normalized scale
+
+A true record consists of nonzero binary scores \(a,b,c,d=b+c-a\), actual endpoints, \(p\mid a-b,\ q\mid a-c\), with \(p\nmid a-c,\ q\nmid a-b\). Write \(H_{p,g}\ge n^2/P,\ H_{q,h}\ge n^2/Q\) for the original padded row masses; each retained lift has product of four inverse masses, one for each native row \(a,c\) and each switched row \(a,b\). Before the common outside \(n^{-4}\), the genuine normalized lower is
+\[
+                   W\gg (PQ)^2 T/n^{8+o(1)} .
+\]
+Fix a rooted pair \(a,c\) (four endpoints), and a matching switched prime \(q\). A menu of at most \(J\) prospective native primes may depend arbitrarily on these data and on the whole original population. For each listed \(p\), sum over actual \(b\) in its \(a\)-row; this costs \(N_{p,a}\le H_{p,a}\), even retaining all original padded denominators. The exact score of \(d\) then has at most \(n^{o(1)}\) lifts. The other three floors give \(P Q^2/n^6\). There are \(n^4\) rooted \(a,c\), and \(a-c\ne0\) determines \(O(1)\) eligible large \(q\). Thus
+\[
+       W_{\rm predicted}\ \ll n^{o(1)} J P Q^2/n^2,
+       \qquad W_{\rm predicted}/W\ \ll J n^{1-\delta+o(1)}/P .
+\]
+Similarly a menu predicting \(q\) from \(a,b,p\) costs relative \(J n^{1-\delta+o(1)}/Q\). These estimates remain true for the best \(J\) possible predictions, independently at each rooted input. For instance when \(P=n^{1+\mu+o(1)}\), except on marginal mass \(O(n^{-\eta+o(1)})W\), the best single-prime conditional probability is at most \(n^{-\delta-\mu+\eta}\). The same raw computation pays any actual equation attaching the other prime to one nonzero polynomial-height integer already determined by the four roots and opposite prime, at divisor cost; its exact-zero branch needs separate proof. This is a two-colour/eight-root statement, not independence of arbitrary new marks from each other.
+
+### 2. Fix one consistent representation before taking a link
+
+The four reciprocal floors and the lower for \(W\) imply at least \(n^{5+\delta-o(1)}\) true marked records. Exact nonzero scores have at most \(n^{o(1)}\) representations and the two nonzero shifts each have \(O(1)\) prime labels in their own bank. First discard repeated corner scores: any equality between different corners either forces \(t=0\), \(u=0\), or an additional nontrivial linear relation, of cost at most \(n^{4+o(1)}\) for the last case. Independently for every exact score choose ONE of its true binary lifts uniformly. For four distinct scores the expected retained fraction is at least \(n^{-o(1)}\). Also choose one eligible divisor index from all possible bank divisors of each native shift and one (independently by bank) for each switched shift. Each admissible record survives with probability bounded below by a constant at the prime step. Fix successful choices. Thus the same score has the same physical endpoints everywhere; a given \(a,b\) always uses the same \(p\), and a given \(a,c\) the same \(q\). There is no choice of a different lift at each cell to fake a grid.
+
+For each \(a\) put an edge between \(b,c\) if the remaining \(d=b+c-a\) is an actual chord and this marked record survived. This is a simple bipartite graph on at most \(n^2\) scores on each side, with \(\sum_a E_a\ge n^{5+\delta-o(1)}\). Every edge keeps its own original frozen eight endpoints, both genuine transverse prime marks, and all cuts originally imposed on that record. Higher link moments below count new glued patterns and do not acquire the original linear Fourier normalization for free.
+
+### 3. Two distinct native primes, two anchors on one axis, polynomially many genuine translated triples
+
+Fix \(a,c\), write \(d_i=b_i+c-a\). Among the potential second edges \(b_2\) adjacent to \(c\), when \(b_1\) is fixed, at most \(O(n)\) possibilities have \(p_2=p_1\): on the \(p_1\)-injective eligible support the \(a\)-row is a physical matching, by choosing one root and recovering the other. At most \(O(n)\) possibilities have the roots of \(b_2,d_2\) meeting the roots of \(b_1,d_1\): a specified physical root in a binary lift gives at most \(2n\) scores, and \(b_2\mapsto d_2\) is injective. Other collisions with \(a,c\) were ruled out on the original individual edges. This count includes possible identical chords and does not need the common neighbor list to be already private.
+
+With \(D_{ac}\) the degree at \(c\) for link \(a\), the number of ordered compatible two-edge paths is at least
+\[
+          \sum_{a,c}D_{ac}^2-O(n)\sum_{a,c}D_{ac}
+          \gg n^{6+2\delta-o(1)}
+\]
+by Cauchy on at most \(n^4\) pairs \(a,c\). Equivalently write \(L(a,b_1,b_2)\) for the number of distinct \(c\) in these paths. The anchors \(a,b_1,b_2\) are three disjoint physical chords with \(p_1\ne p_2\) at the fixed true levels \(a-b_i\). There are at most \(n^6\) choices; for each fixed slack \(\eta>0\), removing anchors with \(L<n^{2\delta-\eta}\) costs only \(n^{6+2\delta-\eta}\). Each surviving \(c\) has the **same** \(q(c)\mid a-c\) across both cells, and all six physical chords
+\[
+                 a,\ b_1,\ b_2,\ c,\ d_1=c+b_1-a,\ d_2=c+b_2-a
+\]
+have twelve distinct roots on that row. Consequently two choices of \(c\) make a genuine nine-score \(3\times3\) additive grid, and \(s\) choices make a \(3\times(s+1)\) strip with its top row \(a,b_1,b_2\). Any other \(c'\) yields a coincident moving score with a given \(c\) for only \(O(1)\) values of \(c'\); thus all displayed exact scores can be made distinct with only a constant loss. For each fixed \(s\), the usual convex lower bound after removing these boundedly many forbidden choices gives at least \(n^{6+2s\delta-o(1)}\) ordered such strips with individual row privacy. This statement before the next refinement does *not* assert that all moving roots or all switched primes of the different rows are distinct.
+
+### 4. A strong true endpoint trichotomy at every rich anchor
+
+To a possible row \(c\) attach seven labels: its switched prime \(q(c)\) (in a separate label namespace) and the six actual roots of \(c,d_1,d_2\). At fixed \(a,b_1,b_2\), **every pair of distinct labels** occurs together in at most \(\Lambda=n^{o(1)}\) rows.
+
+* A prime \(q\) and one root: specify its moving column and which endpoint. Each moving column has prescribed score residue \(a,b_1,b_2\bmod q\) respectively, determined by \(c\equiv a\bmod q\). The other endpoint is unique on the actual globally \(q\)-score-injective support of that cell. Its exact score then fixes \(c\). There are at most six slot possibilities.
+* Two physical roots: there are boundedly many slot assignments. In the same column they immediately determine \(c\). In different columns the fixed exact column-score difference gives **one exact binary equation on the two other roots**: either a difference or a same-sign sum of polynomial values at a fixed level. A nonzero difference is divisor-thin; the zero difference is impossible because \(P\) is injective and the two roots are distinct on the twelve-root row. For a sum, in the integer depressed coordinates it is a fixed nonzero sum of the two depressed scores (constant-sign sector). The identity \(X^3+\kappa X+Y^3+\kappa Y=(X+Y)(X^2-XY+Y^2+\kappa)\) gives divisor-many ordered lifts at that nonzero value: choose \(X+Y\ne0\), then the product \(XY\) is fixed. This is uniform under polynomial-height coefficient drift on the chosen sector. Thus the number of possible exact values of \(c\) is \(n^{o(1)}\). Without the within-row twelve-root privacy the zero-difference argument could fail.
+* Two prime labels never occur in one moving row because only \(q(c)\) was assigned; both fixed \(p_i\) remain on every strip and are not competing moving labels.
+
+A simple greedy argument now does more than the general bounded-uniformity sunflower lemma. If the largest single-label degree \(\Delta\) is less than \(\sqrt{\Lambda L}\), repeatedly select a row and delete rows sharing any label to obtain at least \(L/(7\Delta+1)\) mutually disjoint rows. Otherwise take a label of maximal degree and greedily choose rows containing it whose remaining labels are pairwise disjoint: each of those remaining labels excludes at most \(\Lambda\) rows of that star. At least \(\Delta/(6\Lambda+1)\) remain selectable. If the common label is a root, pigeonhole its slot among six. Thus at every rich anchor one obtains a true strip of length \(n^{\delta-O(\eta)-o(1)}\) in one of the following forms:
+1. all moving roots **and** switched primes are mutually private;
+2. one common switched prime on the entire strip, and all six moving roots of every row are private;
+3. one common physical endpoint in a fixed slot and otherwise all moving roots and all switched primes are private.
+
+The six fixed roots of \(a,b_1,b_2\) are reused by design, never by a moving root. Every column is the *same exact integer translate* of its first column, and the two independent fixed native primes label the two fixed column shifts in all three outcomes. If exact scores must also be distinct, remove the boundedly many coincident candidates per chosen row as in §3, also after the star selection. Interchanging native and switched axes gives the symmetric statement. This pattern is obtained at \(n^{5+\delta}\), not only when the original moment is \(n^{6-o(1)}\). It is a link of full **chord-score** records, not the older graph of individual linear root pairs at a fixed scalar level.
+
+[Finite true-cubic regression](../experiments/support_rooted_score_strip.js). No global upper on all such strips is proved. In particular one may not assume that case 1 always holds, that translations of different elliptic curves coincide, that all four cell primes coincide, or that the same patterns carry an unweighted Fourier sign. The remaining task is an upper/contradiction for these *concurrently labelled, repeating exact translates*, or a proof that a quantitatively sufficient share falls into a paid physical tracker. The unrestricted scalar eighth remains **OPEN**.
