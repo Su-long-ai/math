@@ -210,7 +210,7 @@ def check_a08_linear_calibration():
     assert len(chosen) == 88
     assert len(used) == 4*len(chosen)
 
-    rows = []
+    rows, crossed = [], []
     for r in chosen:
         X = [p*A0[i]+r*direction[i] for i in range(4)]
         x,y,z,w = X
@@ -220,11 +220,24 @@ def check_a08_linear_calibration():
         assert t == p**3*C0
         assert j % p == 211*J % p
         assert Qp % p == 211*Q % p
-        assert J % p and Q % p
+        assert j % p and J % p and Q % p and Qp % p
         u = (j-211*J)//p
         vcarry = (Qp-211*Q)//p
         assert t//p == u*Q-J*vcarry
         rows.append((r,J,Q,u,vcarry,t))
+
+        k, ell = x-z, y-w
+        assert ell % p
+        beta = (k*inv(ell,p)) % p
+        S, Sp = q(x,z,1,0,0), q(y,w,1,0,0)
+        assert (Sp-beta*S) % p == 0
+        U, V = (k-beta*ell)//p, (Sp-beta*S)//p
+        d0 = z-y
+        A_cross = x+y+z
+        B_cross = y+z+w
+        assert p*(U-u) == (211-1)*J-(beta-1)*ell
+        assert p*(vcarry-V) == (beta-211)*Q+d0*(beta*A_cross+B_cross)
+        crossed.append((r,beta,U,V,ell))
 
     assert len({row[1] for row in rows}) == len(rows)
     assert len({row[2] for row in rows}) == len(rows)
@@ -235,12 +248,30 @@ def check_a08_linear_calibration():
     assert all(row[4] == v0+slope*row[0] for row in rows)
     assert rows[0][3] == -16103880
     assert slope == -1806001830360
+    assert all(row[4] == -48810860280*(918120*p+37*row[0]) for row in rows)
     assert len({row[5] for row in rows}) == 1
+
+    # The same affine family is a parabola in the exact mixed labels (J,Q).
+    assert all(row[1] == p*51528+row[0] for row in rows)
+    assert all(row[2] == (
+        112147*row[1]**2-29979860182272*row[1]
+        +6909310765597097212992
+    ) for row in rows)
+    assert len({row[1] for row in crossed}) == 1
+    assert crossed[0][1] == 3080
+    assert all(row[2] == -33536701440+840*row[0] for row in crossed)
+    assert all(row[3] == (
+        -2703324*row[0]**2-60018848141616*row[0]
+        -996363997535636024256
+    ) for row in crossed)
     return {
         "p":p, "K":len(chosen), "records":4*len(chosen),
-        "alpha":211, "u_constant":rows[0][3],
-        "v_slope":slope, "J_Q_support":len(rows),
-        "t":rows[0][5], "M_over_p":max(max(p*A0[i]+r*direction[i] for i in range(4)) for r in chosen)/p
+        "alpha":211, "beta":crossed[0][1],
+        "u_constant":rows[0][3], "v_slope":slope,
+        "J_Q_support":len(rows), "cross_U_slope":840,
+        "cross_V_quadratic":-2703324,
+        "t":rows[0][5],
+        "M_over_p":max(max(p*A0[i]+r*direction[i] for i in range(4)) for r in chosen)/p
     }
 
 
