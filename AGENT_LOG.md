@@ -945,6 +945,39 @@ Durable:
 Exact regression: five valuation patterns pass, including all three
 permutations of the strict ((0,1,2)) pattern.
 
+### 29. Coefficient-prime support splits into fixed outer divisors or prime moduli
+
+For a prime (ellmid c_0c_1c_2):
+
+- if (ell) divides two coefficients (c_i,c_j), then
+  (ellmid T_i-T_j);
+- if (ell) divides only (c_i) and divides neither adjacent outer
+  difference, then the non-cancelling valuation formula forces
+  (ell
+mid r_jr_k).
+
+Partition the coefficient prime support into six classes: three assigned
+to fixed outer differences (D_{ij}=T_i-T_j), and three exclusive-core
+classes.  At least one class product is at least
+(operatorname{rad}(c_0c_1c_2)^{1/6}).
+
+Hence every unequal-coefficient fan has one of:
+1. a large squarefree divisor of a fixed outer score difference;
+2. a large exclusive modulus coprime to the other two cores, modulo which
+   both other first primes lie in explicit residue classes;
+3. a low-radical coefficient remainder.
+
+The second branch is a concrete prime-progression interface; it retains the
+same row parameter and is narrower than a generic shifted-prime-cube
+estimate.
+
+Durable:
+- `notes/a04-exclusive-coefficient-prime-dichotomy.md`
+- `checkpoints/a04-exclusive-coefficient-prime-dichotomy.md`
+- `experiments/a04_exclusive_coefficient_primes.py`
+
+Exact regression checked 210,681 local valuation configurations.
+
 ## ABSORBED CROSS-WORKSTREAM RESULTS
 
 ### A02
