@@ -58,9 +58,10 @@
 
 ## Current status
 
-PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A).  
-OPEN: deriving an affordable input-dependent conductor forest from arbitrary actual high/intermediate Fourier data and paying the uncovered intermediate remainder.
+PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A); exact fixed-cubic normalization to a 2D line slice; beta-thickening transfer; 200-case algebraic/phase regression.  
+OPEN: the exact arbitrary-coefficient 2D high-amplitude eighth-moment theorem announced at Princeton is still unpublished in the sources checked. Its exponent must be tested against (3). If it does not meet the threshold, derive an affordable input-dependent conductor forest and pay the uncovered intermediate remainder.
 
 ## Next
 
-Build a maximal conductor forest from the actual pair-difference multiset. Use true chord support, the exact two-comb gcd decomposition, and the three costs N, Lambda, Gamma*. Keep the uncovered intermediate eighth mass explicit. Do not assume an O(1)-comb inverse.
+Priority 1: obtain the full Maldague 2D theorem statement and verify its dependence on M, V, ||a||_2=sqrt(n), and ||a||_infinity<=1 against the line-slice threshold H_8(V)<=M^epsilon n^2 V at M~n^2. Do not import the seminar abstract as a theorem.  
+Priority 2: in parallel, continue the maximal conductor forest from the actual pair-difference multiset, using true chord support, exact two-comb gcd meets, and the costs N, Lambda, Gamma*. Keep the uncovered intermediate eighth mass explicit. Do not assume an O(1)-comb inverse.
