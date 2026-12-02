@@ -116,56 +116,71 @@ B = sy.Matrix([[a.coeff(Z),a.coeff(t)] for a in U])
 assert M.rank()==3 and B.rank()==2 and M*B==sy.zeros(3,2)
 print('nonpure W-linear translation kernel verified')
 
-# Exact non-pure c=1 boundary: true full 3x2 strip and simultaneous marks.
+
+# Exact non-pure c=1 boundary: genuine off-top 3x3 strip, two
+# private rows on the same smooth chart, and simultaneous marks.
 K=50505
 f=lambda u:u**3+K*u
 l=(15*t+4,-2*t-225,16*t,-9*t)
 U=3367*t**3+353535*t
 assert sy.expand(f(l[0])+f(l[1])-U)==-22552166
 assert sy.expand(f(l[2])+f(l[3])-U)==0
-top=((75,129),(124,241),(128,72))
-row=((1,92),(109,239),(112,63))
-assert tuple(int(L.subs(t,7)) for L in l)==(109,-239,112,-63)
-assert tuple(int(L.subs(t,8)) for L in l)==(124,-241,128,-72)
+top=((507,408),(495,512),(482,470))
+rows=(((493,234),(379,275),(400,225)),
+      ((530,234),(439,283),(464,261)))
+for j,row in zip((25,29),rows):
+    assert tuple(int(L.subs(t,j)) for L in l)==(row[1][0],-row[1][1],row[2][0],-row[2][1])
+assert 15*(top[1][1]-225)!=2*(top[1][0]-4)
+assert 15-2-16+9==6
 ch=lambda xy:f(xy[0])-f(xy[1])
-tp,bt=tuple(map(ch,top)),tuple(map(ch,row))
-u=922558
-assert tuple(x-y for x,y in zip(tp,bt))==(u,u,u)
-k1,k2=bt[1]-f(1),bt[2]-f(1)
-assert (k1,k2)==(-18973046,3579120)
+tp=tuple(map(ch,top))
+vs=tuple(tuple(map(ch,row)) for row in rows)
+us=(-52684522,-83607050)
+for k,bt in enumerate(vs):
+    assert tuple(x-y for x,y in zip(tp,bt))==(us[k],)*3
+k1,k2=vs[0][1]-f(rows[0][0][0]),vs[0][2]-f(rows[0][0][0])
+assert (k1,k2)==(-105826538,-83274372)
+assert (vs[1][1]-f(rows[1][0][0]),vs[1][2]-f(rows[1][0][0]))==(k1,k2)
 assert all((f(x)+k)%p for p,k in ((11,k1),(17,k2)) for x in range(p))
 G=f(Z)+k2-U
 assert list(sy.groebner([G,sy.diff(G,Z),sy.diff(G,t)],t,Z,domain=sy.QQ))==[1]
 # At infinity Z^3−3367t^3 has no repeated root, and never Z=0.
 assert sy.discriminant((Z**3-3367*t**3).subs(t,1),Z)!=0
 assert (Z**3-3367*t**3).subs({Z:0,t:1})!=0
-levels=(tp[0]-tp[1],tp[0]-tp[2],tp[1]-tp[2],u)
-primes=(919,853,197,137)
-allroots=tuple(x for chord in top+row for x in chord)
-assert len(set(allroots))==12 and min(allroots)>0
+levels=(tp[0]-tp[1],tp[0]-tp[2],tp[1]-tp[2],*us)
+assert levels==(81195464,58643298,-22552166,-52684522,-83607050)
+primes=(263,599,197,1097,1051)
+root_seq=tuple(x for chord in top+rows[0]+rows[1] for x in chord)
+allroots=set(root_seq)
+assert len(allroots)==17 and root_seq.count(234)==2
+assert (min(allroots),max(allroots))==(225,530)
 for j,p in enumerate(primes):
     assert sy.isprime(p) and levels[j]%p==0 and levels[j]%(p*p)!=0
     assert all(L%p for i,L in enumerate(levels) if i!=j)
     for feature in (lambda x:x,f,lambda x:3*x*x+K):
-        assert len({feature(x)%p for x in allroots})==12
+        assert len({feature(x)%p for x in allroots})==17
 defs=[]
 maxg=0
-for i,j in combinations(range(3),2):
-    x0,y0=top[i]
-    x1,y1=top[j]
-    a,b=row[i]
-    c,d=row[j]
-    P,N=(x0,y1,b,c),(y0,x1,a,d)
-    assert sum(map(f,P))==sum(map(f,N))
-    defs.append(sum(P)-sum(N))
-    for feature in (lambda x:x,lambda x:x*x,f):
-        assert not ({feature(x)+feature(y) for x,y in combinations(P,2)}
-                    & {feature(x)+feature(y) for x,y in combinations(N,2)})
-    pairs=[(x,y,f(x)-f(y)) for x in P for y in N]
-    maxg=max(maxg,max(gcd(z,w) for (x,y,z),(a,b,w) in combinations(pairs,2)
-                       if x!=a and y!=b))
-assert defs==[24,30,6] and maxg==74074
-print('nonpure c=1 genuine marked 3x2 strip',primes,'crossed-score gcd max',maxg)
+all_P={f(x) for x in range(2*max(allroots)+1)}
+assert f(2*max(allroots))>3*f(max(allroots))
+for row in rows:
+    for i,j in combinations(range(3),2):
+        x0,y0=top[i]
+        x1,y1=top[j]
+        a,b=row[i]
+        c,d=row[j]
+        P,N=(x0,y1,b,c),(y0,x1,a,d)
+        assert sum(map(f,P))==sum(map(f,N))
+        defs.append(sum(P)-sum(N))
+        assert all(sum(map(f,vs)) not in all_P for s in (P,N) for vs in combinations(s,3))
+        for feature in (lambda x:x,lambda x:x*x,f):
+            assert not ({feature(x)+feature(y) for x,y in combinations(P,2)}
+                        & {feature(x)+feature(y) for x,y in combinations(N,2)})
+        pairs=[(x,y,f(x)-f(y)) for x in P for y in N]
+        maxg=max(maxg,max(gcd(z,w) for (x,y,z),(a,b,w) in combinations(pairs,2)
+                           if x!=a and y!=b))
+assert defs==[-39,3,42,-24,-6,18] and maxg==74074
+print('nonpure c=1 genuine off-top marked 3x3 strip',primes,'crossed-score gcd max',maxg)
 
 # The split, zero directional-sum subcase: exact signed roots and
 # constant physical pair sums, with several possible drifts.

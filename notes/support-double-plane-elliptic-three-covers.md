@@ -356,7 +356,7 @@ others determined. The union has \(n^{5+o(1)}\) genuine
 faces, transferable as before. This subcase must not be
 imposed on an arbitrary off-top forecast chart.
 
-### A finite non-pure \(c=1\) limit with all four genuine marks
+### A finite off-top non-pure \(c=1\) limit with two private rows
 
 The remaining non-pure branch is not algebraically empty. Set
 \(f(X)=X^3+50505X\), and use the four signed affine forms
@@ -364,36 +364,50 @@ The remaining non-pure branch is not algebraically empty. Set
  (15t+4,\;-2t-225,\;16t,\;-9t).
 \]
 Their two cubic scores are respectively \(U(t)-22552166,U(t)\),
-where \(U(t)=3367t^3+353535t\). At \(t=7,z=1\) the offsets are
-\(k_1=-18973046,k_2=3579120\); the corresponding \(f(z)+k_i\)
-are irreducible modulo \(11,17\), respectively. The plane cubic
-\(f(z)+k_2=U(t)\) is smooth and the \(z\)-projection has degree
-three. Both target projections give exactly this smooth plane
-cubic by independent linear coordinates, with \(c=1\).
+where \(U(t)=3367t^3+353535t\). At \((t,z)=(25,493)\) and
+\((29,530)\) the offsets are the same,
+\(k_1=-105826538,k_2=-83274372\). The corresponding
+\(f(z)+k_i\) are irreducible modulo \(11,17\), respectively.
+The plane cubic \(f(z)+k_2=U(t)\) is smooth and its \(z\)
+projection has degree three. Both target projections give
+exactly this smooth plane cubic by independent linear
+coordinates, with \(c=1\).
 
-There is a full finite genuine top-to-moving strip:
+There is a finite genuine strip with two moving rows:
 \[
 \begin{array}{c|ccc}
- \text{top} &(75,129)&(124,241)&(128,72)\\
- \text{moving} &(1,92)&(109,239)&(112,63).
+ \text{top} &(507,408)&(495,512)&(482,470)\\
+ t=25 &(493,234)&(379,275)&(400,225)\\
+ t=29 &(530,234)&(439,283)&(464,261).
 \end{array}
 \]
-The common exact score shift is \(922558\). The three native
-horizontal primes are \(919,853,197\), and the transverse
-prime is \(137\); all divide their own shift exactly once, and
-none divides another listed shift. All 12 true roots, their
-\(f\)-values, and their derivative values are individually
-distinct modulo each prime. The three actual eight-root faces
-pass the opposite pairwise ordinary, square, and cubic subtotal
-non-equalities; their whole ordinary defects are \(24,30,6\).
+The rows share exactly the endpoint \(234\) in the anchor
+column. All 17 distinct physical magnitudes lie in \([225,530]\).
+The top target quartet is **not** on the moving affine line
+(the first top target pair already fails its line relation).
+The moving signed quartet's directional ordinary sum is \(6\),
+so neither preceding affine exclusion applies directly.
+
+The three native horizontal levels are
+\(81195464,58643298,-22552166\), marked by \(263,599,197\).
+The vertical shifts are \(-52684522,-83607050\), marked by
+\(1097,1051\) respectively. Each prime divides its own
+shift exactly once, and none divides any other listed shift.
+All 17 true roots, their \(f\)-values, and their derivative
+values are individually distinct modulo each of the five
+primes. All six actual top-to-moving eight-root faces pass the
+opposite pairwise ordinary, square, and cubic subtotal
+non-equalities. No same-side triple subtotal is a single integer
+\(f\)-value, by monotonicity and exact checking through twice the
+maximum root. Their whole ordinary defects are
+\((-39,3,42,-24,-6,18)\).
 The maximum gcd across disjoint opposite signed score pairs
-is \(74074\). The two displayed target quartets happen to
-lie on the same line, so this fixture belongs to the just-paid
-top-on-line subcase. This is **one** finite moving row, not a primitive
-power-sized fan; it does not refute an extremal exclusion via
-a new argument. It does rule out a claim that irreducibility,
-the smooth double-plane three-cover condition, and marked
-transversality alone exclude non-pure \(c=1\).
+is \(74074\). This is **two finite moving rows**, not a
+primitive power-sized fan. It does not refute an extremal
+exclusion via a new argument. It does rule out a claim that
+irreducibility, the smooth double-plane three-cover
+condition, and marked transversality, even in a genuinely
+shared-hub off-top arrangement, exclude non-pure \(c=1\).
 
 [Exact regression](../experiments/check_support_double_plane_three_covers.py)
 checks the binary local valuation rules, a nonalias genuine smooth
