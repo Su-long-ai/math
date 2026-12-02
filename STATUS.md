@@ -1593,3 +1593,30 @@ The support-integration finite-group voltage argument shows that, for every fixe
 4. Do not spend further effort trying to force a nonzero fixed jet on arbitrary long cycles.
 
 No scalar-eighth upper bound or proof closure is claimed.
+
+
+## 2026-12-02 follow-on derivation — external-prime switch dichotomy
+
+For two same-\((p,t)\) records \(e_{00}=(U_0,V_0)\), \(e_{11}=(U_1,V_1)\), write
+\[
+T(U_i)-T(V_i)=t,\qquad
+\Delta=T(U_1)-T(U_0)=T(V_1)-T(V_0).
+\]
+The exact crossed levels are
+\[
+T(U_0)-T(V_1)=t-\Delta,\qquad
+T(U_1)-T(V_0)=t+\Delta.
+\]
+The two switching chords \(U_0\leftrightarrow U_1\) and \(V_0\leftrightarrow V_1\) both have exact difference \(\Delta\). A02's paid feature-equality deletion gives \(p\nmid\Delta\) on the surviving original \(p\)-cell.
+
+This exposes a useful B07/B01 split (not yet a theorem):
+- If an external first-range prime \(r\ne p\) divides \(\Delta\), the two switching chords are genuine \(r\)-marked edges. If also \(r\mid t\), both crossed records \(t\pm\Delta\) are \(r\)-marked as well. This is a candidate route to a second colored rectangle / external-turn reuse.
+- If no useful external prime divides \(\Delta\), the switching offset must remain an exact integer/p-adic coordinate; do not discard it modulo \(p\). Feed this branch to B01's phase-or-lift dichotomy and B03's two-lift true-root windows.
+
+The padded dual-prime inverse supplies \(p,q\mid t\), but it does **not** imply \(q\mid\Delta\). The condition \(q\mid\Delta\) must be proved or the \(q\)-open branch paid separately.
+
+For the global B09-to-A01 fan transfer, the concrete incidence object is the weighted common-neighbor codegree
+\[
+\mathfrak d(V,V')=\sum_U a(U,V)a(U,V')
+\]
+on the exact score anti-diagonal \(T(V)+T(V')=C\). A sufficient bridge would show that a power-scale part of the B09 anti-diagonal mass has large \(\mathfrak d(V,V')\), so one can insert a genuine shared outer anchor and apply A01's one-anchor prime-color inequality. The low-\(\mathfrak d\) branch must be charged by the exact transition code / A09 energy or by the external-prime / lift dichotomy above. No such lower bound has been proved yet.

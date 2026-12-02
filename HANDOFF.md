@@ -524,3 +524,24 @@ A successful global bound should land at \(n^{5+o(1)}\) before the outer \(n^{-4
 On the A05 common exact-selector cell, quantify the union of the two low-height switch branches. If their deletion leaves \(n^{1+\gamma-o(1)}\) edges with the full A05 palette, run the existing Janzer extraction there. Otherwise classify the low-height components and use the exact primitive determinant / lifted shift to pay them. Keep B08's C10 and A08.20 matching as distinct finite controls.
 
 No fixed finite-jet nonflatness claim on arbitrary long-cycle families; no scalar-eighth closure is claimed.
+
+
+## 2026-12-02 follow-on — exact switching-prime split and fan-overlap target
+
+For same-level records \(e_{00}=(U_0,V_0)\), \(e_{11}=(U_1,V_1)\),
+\[
+T(U_i)-T(V_i)=t,\qquad
+\Delta=T(U_1)-T(U_0)=T(V_1)-T(V_0).
+\]
+Then the crossed levels are exactly \(t-\Delta,t+\Delta\), and both switching chords \(U_0\leftrightarrow U_1\), \(V_0\leftrightarrow V_1\) have exact difference \(\Delta\).
+
+Use the following split without assuming its favorable side:
+1. A02 already pays \(p\mid\Delta\), so the original prime \(p\) cannot mark the switching chords.
+2. If some external first-range prime \(r\ne p\) divides \(\Delta\), both switching chords are \(r\)-marked. If \(r\mid t\) too, the crossed records \(t\pm\Delta\) are also \(r\)-marked. This is the B07 external-turn / second-rectangle branch.
+3. If no useful \(r\) divides \(\Delta\), retain \(\Delta\) as an exact lift variable and use B01's phase-or-lift split plus B03's fixed-anchor \((U,V)\) windows. The padded inverse's \(q\mid t\) does not imply \(q\mid\Delta\).
+
+For the remaining global fan transfer, define
+\[
+\mathfrak d(V,V')=\sum_U a(U,V)a(U,V')
+\]
+for the actual A01 weighted graph. Prove that enough of B09's exact anti-diagonal mass \(T(V)+T(V')=C\) lies on pairs with large \(\mathfrak d(V,V')\), or pay the low-codegree part using the exact A02/A09 transition code. Large \(\mathfrak d\) permits insertion of a genuine shared anchor \(U\), after which the arbitrary complex vector from B09 checkpoint 08 can be fed to A01's prime-color large sieve. This is a precise bridge target, not a proved result.
