@@ -1,0 +1,58 @@
+# Oriented midpoint increments: transverse rainbow rows and a three-edge code without an anchor
+
+**Scope.** In the actual bipartite physical graph from [A05, maximal determinant/cycle packing](https://github.com/Su-long-ai/math/blob/1bd2c3dd46/notes/a05-maximal-band-primitive-determinant-and-cycle-packing.md) there are many three-edge paths recoverable, at divisor cost, from only *two differences* of consecutive exact midpoint lifts, without specifying a single absolute midpoint or physical root. The cycle can be made rainbow in the transverse residue as well as in the original row. A sign correction matters when using [the two-transition formula on main at ff0c53f](https://github.com/Su-long-ai/math/blob/ff0c53f90ff3757f384c0ad2d7350ca4671610f3/notes/integrator-two-transition-cycle-code.md). The scalar eighth remains open.
+
+### 1. The native sign is fixed; the traversal sign alternates
+
+Use the physical graph on at most \(n\) actual roots with \(E\ge n^{1+\gamma-o(1)}\) edges, \(\gamma=\delta_*/4>0\), common prime \(p=n^{2-o(1)}\), \(M=n^{2+o(1)}\), common native level \(t\ne0,\ p\mid t\), common native determinant and borrow. Every native record \((x,y,c,d)\) satisfies \(P(x)-P(y)-P(c)+P(d)=t\); every graph edge is directed **left to right** \(x\to y\), and \(c,d\) have the separate physical companion roles. A cycle in this graph is an undirected bipartite cycle. When traversing a native edge backwards change \((x,y,c,d)\) to \((y,x,d,c)\). The true traversal level is then \(-t\). Write the oriented list as \((X_i,X_{i+1},c_i,d_i)\), now with traversal-labelled companions, and \(t_i=(-1)^{i-1}\sigma t,\ \sigma=\pm1\). The native selectors have not changed.
+
+The midpoint \(\Sigma_i=P(X_i)+P(X_{i+1})-P(c_i)-P(d_i)\) is unchanged by reversal. The two cross scores \(P(X_i)-P(c_i)\) and \(P(X_{i+1})-P(d_i)\) interchange; their shared residue \(\rho_i\bmod p\) is unchanged. They are respectively \((\Sigma_i+t_i)/2,(\Sigma_i-t_i)/2\). The universally valid adjacent identity is
+\[
+ 2(P(d_i)-P(c_{i+1}))=\Sigma_{i+1}-\Sigma_i+t_i+t_{i+1}.
+\]
+On this construction **the offsets cancel**, so
+\[
+ D_i:=(\Sigma_{i+1}-\Sigma_i)/2=P(d_i)-P(c_{i+1}).
+\tag{1}
+\]
+Using \(t_i=t_{i+1}=t\) on that traversal would shift every recovered difference by \(t\). The all-\(+t\) specialization is valid for a separately supplied consistently directed path, not for a generic Janzer cycle in this one-way bipartite graph. The one-edge midpoint/quotient formulas and the general adjacent formula on main are unaffected; fixing the native orientation on every edge is equivalent if one glues the two heads or two tails at a turn.
+
+### 2. Separate both sets of row colors on the same high-prime graph
+
+Put \(B=1+M/p=n^{o(1)}\). On the clean fixed-sign depressed tail all nonzero binary differences and nonexceptional binary sums have \(M^{o(1)}\) lifts. Indeed differences factor by the root difference and then a quadratic; a sum of depressed values factors by the sum of the roots, and the zero cofactor on the same-sign tail can be removed below a fixed threshold. These are statements about integers, not bounds for unweighted arbitrary modular curves.
+
+If two distinct positions in a record have equal \(P\)-values modulo \(p\), there are \(O_P(nB)\) choices for these two roots since a cubic residue has at most three root classes, each with \(O(B)\) lifts. The two unknown roots are a fixed binary sum or difference, of subpower multiplicity (zero difference is impossible on the four-distinct, integer-injective tail). All internally colliding records therefore cost \(n^{1+o(1)}\) at fixed \(p,t\). For the remaining records select independently one root per \(P\)-value residue, uniformly: each record survives with probability \(\gg_P B^{-4}\). Thus a support *globally* injective in \(P\bmod p\) retains \(n^{1+\gamma-o(1)}\) edges. In particular there is no need to infer transverse row dispersion from the global normalization on the original rows. If desired, the same applies to root residues and distinct unit \(P'\)-values simultaneously: remove the \(O(B)\) roots with zero derivative residue (each has at most \(nM^{o(1)}\) full records by pinning one more root), and the internally equal derivative-value pairs as above with degree two. The union collision graph on physical roots has maximum degree \(O_P(B)\). Independently sample its vertices with probability \(1/(2+2\Delta)\) and keep isolated sampled vertices. A collision-free four-root record survives with probability \(\gg(1+\Delta)^{-4}\). All arguments allow these thinnings before choosing paths or cycles.
+
+Let \(g=P(x)-P(y)\equiv P(c)-P(d)\) denote the native row, \(\rho=P(x)-P(c)\equiv P(y)-P(d)\) the cross row, and use sign classes \([h]=\{h,-h\}\). Both residues are nonzero. On the residue-injective support \(\rho=g\) would give \(P(y)=P(c)\bmod p\); \(\rho=-g\) would give \(P(x)=P(d)\bmod p\). Thus \([\rho]\ne[g]\) on each edge. Give the nonzero sign classes two random colors and retain an edge when its native sign class is red and its cross sign class is blue. Expected retention is \(1/4\); we can also retain only one native edge per sign class, at cost at most 2 since native rows were globally distinct. This makes the native and cross menus **globally disjoint**.
+
+For any fixed vertex and prescribed cross sign class there are only \(M^{o(1)}\) incident edges. At \(x\), exposing the sign specifies \(P(c)\bmod p\), hence at most one \(c\) on the pruned support; \(P(y)-P(d)=P(x)-P(c)-t\) is a fixed nonzero integer difference. At \(y\) expose \(d\) instead. Counts at fixed companion roles and the existing arithmetic labels also have subpower rooted multiplicity by A05. Make the incident-conflict graph on base edges: two incident edges conflict if any one of the finite labels agrees (or a companion root repeats). Maximum degree is \(n^{o(1)}\); take a largest proper-color class, losing at most a subpower factor. Each retained vertex sees any given value of a given component label at most once. Now every fixed edge has only \(O(1)\) conflicts at any given vertex, including vertices not on that edge (one per component, or a bounded number for cross-role checks).
+
+[Janzer, Theorem 3.1](https://arxiv.org/pdf/2006.01062#page=9) therefore applies exactly with a **fixed** conflict constant to the joint relation. For fixed \(k\) with \(1/k<\gamma\), greedily remove its \(2k\) edges each time a good cycle is found; the threshold \(C_{k,s}n^{1+1/k}\) is negligible even after thinning. There are \(n^{1+\gamma-o(1)}\) pairwise edge-disjoint cycles. On each, all old rainbow conditions survive and the \([\rho_i]\)'s are distinct, nonzero and disjoint from the original row menu. In particular \(p\nmid D_i\) at every turn by (1). Different cycles need not have disjoint cross-row palettes or disjoint physical vertices. Actual row weights remain \(1/N_g\); this does **not** bound the total population \(N_\rho\) or replace \(N_g\) by it.
+
+### 3. The pair of increments anchors itself
+
+Fix \(t,\sigma\) and a pair of exact signed integers \(D_1,D_2\), but **do not fix an absolute midpoint**, lift, or other label. Consider three consecutive oriented edges with all ten distinct physical roots (the mandated shared graph incidences counted once). First solve
+\[
+ P(d_1)-P(c_2)=D_1,\qquad P(d_2)-P(c_3)=D_2 .
+\]
+The two nonzero integer differences recover these four ordered roots at divisor cost. Now **both companion roots** of the middle edge are known. Its exact level gives
+\[
+ P(X_2)-P(X_3)=t_2+P(c_2)-P(d_2)\ne0.
+\]
+Recover \(X_2,X_3\). The left and right exterior edges now impose
+\[
+ \begin{split}
+ P(X_1)-P(c_1)&=t_1+P(X_2)-P(d_1)\ne0,\\
+ P(X_4)-P(d_3)&=P(X_3)-P(c_3)-t_3\ne0 .
+ \end{split}
+\]
+Every nonzero assertion follows from distinct actual roots and integer injectivity of \(P\), not from a modular heuristic. A product of five fixed binary divisor bounds is still \(M^{o(1)}\). Hence the two-increment code has subpower fibres on **all** such paths, without pinning the center of either turn. The \(n\)-loss for a *single* increment in a two-edge path has not been disproved; it has been removed by the next adjacent difference.
+
+This is an actual support lower, not just an injectivity observation. From the thinned graph with \(E\ge n^{1+\gamma-o(1)}\), remove vertices of degree below \(E/(4n)\), losing at most \(E/4\) edges. Extend any surviving oriented edge twice. At the exposed vertex each previously used companion root, row or other component label eliminates at most \(O(1)\) incident edges after properization, and revisiting a graph vertex costs at most one edge. Roles were made disjoint by A05. Thus there are \(\gg E(E/n)^2=n^{1+3\gamma-o(1)}\) genuine, root-private three-edge paths with rainbow labels. Consequently their realized ordered two-increment support has at least \(n^{1+3\gamma-o(1)}\) members; the union of the two increment supports has at least \(n^{(1+3\gamma)/2-o(1)}\) values. In fact any pre-supplied menu of \(S\) ordered pairs costs at most \(SM^{o(1)}\) paths, even if its second coordinate depends on the first. There is a residue version which cannot be obtained just by counting ambient integer pairs. Given an oriented prefix whose last edge has outer companion \(d_i\), prescribing \(D_i\bmod p\) uniquely prescribes \(P(c_{i+1})\bmod p\) by (1), hence specifies at most one physical root \(c_{i+1}\) on the thinned support. The number of incident candidate edges is \(M^{o(1)}\) before properization, bounded after it. Given in advance any collection of at most \(n^{\gamma-\epsilon}\) plane algebraic curves over \(\mathbb F_p\) of uniformly bounded degree defined by nonzero polynomials, one may arrange for \((D_1,D_2)\bmod p\) to avoid their union while retaining \(n^{1+3\gamma-o(1)}\) actual paths: first avoid the \(O_d(1)\) whole vertical fibres per polynomial; with an allowed first coordinate fixed, each polynomial forbids at most \(d\) possible second residues. At both extensions, this rules out \(o(E/n)\) admissible choices. This is for a menu fixed before the paths, not a separate adaptive curve through each completed point; for example \(D_1=\pm D_2\bmod p\) may be forbidden. These bounds do not address an arbitrary large menu of admissible turn increments. A genuine closing step must bound these two-coordinate signs, supports or weights on the same cubic roots, beyond the exact decoder.
+
+### 4. Same-determinant test that detects the sign mistake
+
+Use the actual four-record fixture in [the nonabelian cycle note](support-nonabelian-balanced-jacobi-cycles.md), \(P=x^3,p=101,t=187759\), same native primitive determinant and borrow. In native cyclic edge order the records are
+\((96,32,94,55),(122,32,129,82),(122,57,113,1),(96,57,80,6)\).
+The traversal signs are \(+,-,+,-\). The four exact midpoint half-increments are
+\((-384993,703792,-215,-318584)\); each is the exact companion difference in (1), none is that difference shifted by \(t\). The native sign classes are \(33,26,10,17\) and cross sign classes \(16,35,42,46\). Over candidate roots \([1,129]\), independent enumeration of the five divisor equations recovers the four respective actual three-edge subpaths with fibre sizes \(1,2,1,1\). The [regression](../experiments/support_oriented_midpoint_paths.js) checks these identities and tests that the false \(+t\) offset fails. It is a finite sanity check, not evidence for the missing global upper.
