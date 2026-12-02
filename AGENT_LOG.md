@@ -1674,3 +1674,79 @@ conductor-triangle branch and test whether it can carry superlinear unit
 mass at critical height.  In both cases retain the signed A03 ((U,V))
 annulus and the two gap codes; do not regress to one-coordinate support
 arguments.
+
+
+## UPDATE — large pure-cube conductor triangles are target-sized
+
+The only genuinely non-star conductor branch in the six-lane unit skeleton
+can now be cut at large primes.
+
+For the pure cube, if an odd prime (ell) supports a conductor triangle,
+the three triangle roots are all (0modell).  The missing root (x)
+therefore satisfies
+[
+x^3equivpm1pmod{ell^3}.
+]
+
+Writing
+[
+N_ell=#(Acapellmathbf Z),
+]
+one fixed triangle prime carries at most
+[
+T_ellll M^eta N_ell(1+M/ell^3)
+]
+unit records: choose the missing root from at most three lifted cube-root
+classes, expose one (ell)-divisible triangle root, and complete the other
+two by a fixed binary cubic sum/difference divisor bound.
+
+Since
+[
+sum_ell N_ellll M^eta n,
+]
+for every (Lge5),
+[
+T_{m tri,ge L}
+ll M^eta n(1+M/L^3).
+]
+
+Thus all triangle primes
+[
+ellge M^{1/3}
+]
+are target-sized globally.
+
+More sharply, if (Masymp n^2) and a bad unit level has
+[
+mge n^{1+delta},
+]
+then after (o(m)) deletion every surviving pure-cube triangle prime obeys
+[
+ell
+le
+n^{(2-delta)/3+o(1)}
+=
+M^{1/3-delta/6+o(1)}.
+]
+
+Hence every large surviving conductor prime now has star/private endpoint
+provenance even for the pure cube.  Only genuinely small triangle primes
+remain exceptional.
+
+Durable:
+- notes/a07-pure-cube-triangle-conductor-cut.md
+- checkpoints/a07-pure-cube-triangle-conductor-cut.md
+- experiments/a07_pure_cube_triangle_checks.py
+
+### Current NEXT
+
+Factor the six conductor lanes into:
+1. small triangle-prime support;
+2. vertex-star prime-primary parts;
+3. edge-private prime-primary parts.
+
+The large star/private parts are pairwise endpoint-organized and carry the
+six reciprocal square-modulus congruences.  The next test is whether their
+combined modulus must either exceed the physical height (giving CRT
+rigidity) or leave a genuinely small total conductor product that can be
+absorbed by the primitive/signed A03 annulus.
