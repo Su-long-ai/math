@@ -1,0 +1,19 @@
+// Exact two-true-triple cell, with non-Cartesian qualified pairs and true original row reciprocals.
+'use strict';
+const X={"c":[13,18],"S":33670,"L":37310,"front":[[11,30,39],[17,55,58],[19,94,95],[21,3,29],[25,77,78],[27,20,28],[28,20,27],[29,3,21],[39,30,11],[53,83,77],[58,55,17],[63,105,98],[77,83,53],[78,77,25],[95,94,19],[98,105,63]],"rear":[[1,26,38],[8,47,52],[10,62,65],[11,1,33],[25,14,29],[26,1,27],[27,1,26],[29,14,25],[33,1,11],[38,26,1],[43,70,67],[49,59,50],[50,59,49],[51,67,59],[52,47,8],[59,67,51],[65,62,10],[67,70,43]]};
+function chart(X){const f=x=>x**3+x, fp=x=>3*x*x+1,mod=(x,p)=>(x%p+p)%p,roots=[...new Set([...X.c,...X.front.flat(),...X.rear.flat()])],{S,L,front,rear,c}=X;function primes(n){let a=[];n=Math.abs(n);for(let p=2;p*p<=n;p++)if(n%p===0){a.push(p);while(n%p===0)n/=p}if(n>1)a.push(n);return a}const pool=new Map();function safe(eight,p){if(!pool.has(p)){let maps=[new Map(),new Map()];for(let x of roots)for(let [i,fn] of [f,fp].entries()){let y=mod(fn(x),p);maps[i].set(y,(maps[i].get(y)||0)+1)}pool.set(p,maps)}return eight.every(x=>[f,fp].every((fn,i)=>mod(fn(x),p)!==0&&pool.get(p)[i].get(mod(fn(x),p))===1))}let R=[];for(let [x1,x2,y] of front)for(let [z,v,w] of rear){let eight=[...c,x1,x2,y,z,v,w];if(new Set(eight).size!==8)continue;let a=f(x1)-f(x2),b=f(z)-f(y),cc=f(c[0])-f(c[1]),d=f(v)-f(w),t=a-b,u=a-cc;if(!b||!t||!u)continue;for(let p of primes(t).filter(p=>p>50&&p%4===3))for(let q of primes(u).filter(q=>q>50&&q%4===1)){if(u%p&&t%q&&a%p&&b%q&&cc%q&&cc%p&&safe(eight,p)&&safe(eight,q))R.push({x1,x2,y,z,v,w,a,b,cc,d,t,u,p,q})}}return {rootn:roots.length,R}}
+const o=chart(X),f=x=>x*x*x+x,mod=(a,p)=>(a%p+p)%p;
+const A=[...new Set([...X.c,...X.front.flat(),...X.rear.flat()])],check=(v,m)=>{if(!v)throw Error(m)};
+check(A.length===43 && X.front.length===16 && X.rear.length===18 && o.R.length===14,'original cell sizes');
+for(let [x,y,z] of X.front)check(f(x)-f(y)+f(z)===X.S,'true front');
+for(let [x,y,z] of X.rear)check(f(x)-f(y)+f(z)===X.L,'true rear');
+const cells=new Map(),H=(p,k)=>{if(!cells.has(p)){let a=Array(p).fill(0);for(let x of A)for(let y of A)if(x!==y)a[mod(f(x)-f(y),p)]++;cells.set(p,a)}return Math.max(cells.get(p)[mod(k,p)],Math.ceil(A.length**2/(2**Math.floor(Math.log2(p)))))};
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
+function chi(a,p){let x=mod(a,p),k=(p-1)/2,v=1;while(k){if(k%2)v=v*x%p;x=x*x%p;k=Math.floor(k/2)}return v===p-1?-1:v}
+const ls=[5,7,11,13,17,19,23,29,31];for(const r of o.R){check(r.a-r.b===r.cc-r.d && r.a-r.cc===r.b-r.d && r.t%r.p===0&&r.u%r.q===0,'old p/q live');r.h=BigInt(H(r.p,r.a)*H(r.p,r.cc)*H(r.q,r.a)*H(r.q,r.b));r.bits=ls.map(l=>{let P=((r.x1+l)%3===0)&&((r.z+l)%4<2),s=chi(r.b,l)*chi(r.a,l);return s===0?1:(P?-s:s)})}
+check(new Set(o.R.map(r=>String(r.h))).size>=3,'genuinely nonconstant actual weights');
+const K=o.R.reduce((z,r)=>lcm(z,r.h),1n);for(const r of o.R)r.w=K/r.h;
+let direct=0n,gram=0n;for(let j=0;j<ls.length;j++)for(let k=0;k<ls.length;k++){let a=[0n,0n,0n,0n];for(const r of o.R)a[(r.bits[j]<0?2:0)+(r.bits[k]<0?1:0)]+=r.w;direct+=a.reduce((acc,x)=>acc+x*x,0n)}
+for(const r of o.R)for(const s of o.R){let same=BigInt(r.bits.filter((v,i)=>v===s.bits[i]).length);gram+=r.w*s.w*same*same}check(direct===gram,'weighted two-copy signature identity');
+for(let a of ls)for(let b of ls)if(a<b){let m=a*b;const V=Array.from({length:m},(_,i)=>chi(i,a)*chi(i,b));let norm=V.reduce((s,x)=>s+x*x,0);check(norm===(a-1)*(b-1),'CRT square row norm');for(const shift of [1,a,b])check(V.reduce((s,x,i)=>s+x*V[(i+shift)%m],0)===((shift%a===0)?a-1:-1)*((shift%b===0)?b-1:-1),'complete two-prime correlations')}
+console.log(JSON.stringify({F:X.front.length,G:X.rear.length,originalRecords:o.R.length,distinctPads:new Set(o.R.map(r=>String(r.h))).size,probes:ls.length,weightedCoincidences:String(direct)}));
