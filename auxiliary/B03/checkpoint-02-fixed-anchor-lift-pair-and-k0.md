@@ -147,14 +147,31 @@ Finally \(U=V=0\) is impossible for \(t\ne0\), as shown above.
 \(\square\)
 
 Thus, at any physical root, a fixed label \(\lambda\) has local
-multiplicity at most \(16\) (at most \(8\) when the root is one of
-the graph-edge slots \(x,y\)). Its local conflict parameter is
-therefore at most \(15\). **Unlike the anchor-containing label
-\((w,k,m,U,V)\), this label omits \(w\)** and is not automatically
-rainbow merely because a cycle is physically endpoint-disjoint.
-It is a genuine additional arithmetic color that can be fed into
-A05's conflict/Janzer cycle extraction with constant local
-parameter; the extraction still has to be rerun with this color.
+multiplicity at most \(16\) across all four slots. **Unlike the
+anchor-containing label \((w,k,m,U,V)\), this label omits \(w\)**
+and is not automatically rainbow merely because a cycle is
+physically endpoint-disjoint.
+
+For A05's actual Janzer graph, the four roles are first split into
+four disjoint root classes and the graph vertices are the (x)- and
+(y)-classes. A graph vertex therefore occupies exactly one of the
+two graph-edge slots, not both. The rooted theorem gives at most four
+same-(lambda) records incident to that vertex. Hence the forbidden
+edge relation
+[
+eapprox fquadLongleftrightarrowquad
+(k,m,U,V)_e=(k,m,U,V)_f
+]
+has Janzer local parameter
+[
+oxed{s_{lambda}le4}
+]
+on the A05 graph (rather than the cruder all-slot bound (15)).
+This is a genuine additional arithmetic color: it can be imposed
+globally between any two graph edges with the same label, while the
+rooted theorem supplies exactly the required per-edge/per-vertex
+forbidden-relation bound. The extraction still has to be rerun with
+this color.
 
 A finite cross-anchor witness confirms that the label really can
 repeat across moving anchors: for \(p=101,K=8,t=292698\), the
