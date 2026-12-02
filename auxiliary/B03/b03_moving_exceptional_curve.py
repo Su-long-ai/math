@@ -279,6 +279,101 @@ def candidate_sets(p):
 
 
 
+
+def check_exact_lift_code(p, K):
+    """Full-field exact-integer regression for the p-adic lift-pair fibre code."""
+    roots = square_roots_table(p)
+    inv2, inv12 = inv(2, p), inv(12, p)
+    by_branch, by_theta, by_alpha = Counter(), Counter(), Counter()
+    split_branches = nonsplit_records = 0
+    P = lambda X: X**3 + K*X
+
+    for W in range(p):
+        for alpha in range(2, p):
+            S = (alpha*alpha + alpha + 1) % p
+            den = (pow(alpha, 3, p) - 4) % p
+            if (3*S*W*W - K*den) % p:
+                continue
+            q_u = (4 - pow(alpha, 3, p)) * inv12 * inv(alpha, p) % p
+
+            if W == 0:
+                if den != 0:
+                    continue
+                v2 = (-K * inv(alpha*S, p)) % p
+                vs = roots.get(v2, [])
+                if not vs:
+                    continue
+                u, v = 0, vs[0]
+                branches = [(eps, v) for eps in (1, -1)]
+            else:
+                if den == 0:
+                    continue
+                us = roots.get(q_u, [])
+                if not us:
+                    r0 = 6 * W * inv(den, p) % p
+                    if r0 == 0:
+                        continue
+                    y = -alpha * r0 * inv2 % p
+                    x = (y + alpha*r0) % p
+                    z = (W + r0) % p
+                    if len({x, y, z, W}) < 4 or (P(x)-P(y)) % p == 0:
+                        continue
+                    t = P(x)-P(y)-P(z)+P(W)
+                    if not t or t % p:
+                        continue
+                    j, jp = x-y, z-W
+                    qv = x*x+x*y+y*y+K
+                    qpv = z*z+z*W+W*W+K
+                    assert (j-alpha*jp) % p == 0
+                    assert (qpv-alpha*qv) % p == 0
+                    U = (j-alpha*jp)//p
+                    V = (qpv-alpha*qv)//p
+                    assert U*qv-jp*V == t//p
+                    by_alpha[(t,U,V,alpha)] += 1
+                    nonsplit_records += 1
+                    continue
+                u = us[0]
+                v = W * inv(2*alpha*u, p) % p
+                branches = [(eps, v) for eps in (1, -1)]
+
+            for eps, v0 in branches:
+                split_branches += 1
+                mu = (eps*u + alpha*inv2) % p
+                nu = (eps*u - alpha*inv2) % p
+                theta = (mu + nu) % p
+                for r in range(1, p):
+                    x = (mu*r + eps*v0) % p
+                    y = (nu*r + eps*v0) % p
+                    z = (W+r) % p
+                    if len({x,y,z,W}) < 4 or (P(x)-P(y)) % p == 0:
+                        continue
+                    t = P(x)-P(y)-P(z)+P(W)
+                    if not t or t % p:
+                        continue
+                    j, jp = x-y, z-W
+                    qv = x*x+x*y+y*y+K
+                    qpv = z*z+z*W+W*W+K
+                    assert (j-alpha*jp) % p == 0
+                    assert (qpv-alpha*qv) % p == 0
+                    U = (j-alpha*jp)//p
+                    V = (qpv-alpha*qv)//p
+                    assert U*qv-jp*V == t//p
+                    by_branch[(W,alpha,eps,t,U,V)] += 1
+                    by_theta[(t,U,V,theta)] += 1
+                    by_alpha[(t,U,V,alpha)] += 1
+
+    stats = {
+        "p":p, "K":K, "split_branches":split_branches,
+        "nonsplit_records":nonsplit_records,
+        "max_per_branch_tUV":max(by_branch.values(), default=0),
+        "max_per_theta_tUV":max(by_theta.values(), default=0),
+        "max_per_alpha_tUV":max(by_alpha.values(), default=0),
+    }
+    assert stats["max_per_branch_tUV"] <= 2
+    assert stats["max_per_theta_tUV"] <= 12
+    assert stats["max_per_alpha_tUV"] <= 10
+    return stats
+
 def check_projective_height_exclusion(p):
     """No nontrivial small projective lift of an F_p Fermat-cubic point."""
     H = 0
@@ -353,6 +448,7 @@ def main():
 
     print("INTEGER SLOPE HEIGHT", check_integer_slope_height())
     print("PROJECTIVE HEIGHT CUTS", [check_projective_height_exclusion(p) for p in (101,103,107,109,127,131,137,139,149,151)])
+    print("EXACT LIFT-PAIR CODE", [check_exact_lift_code(p, 29) for p in (101,103,107,109,127,131,137,139,149,151)])
     print("EXACT TWO-RECORD WITNESS", check_two_record_witness())
 
     print("EXACT ROOT-SET REGRESSION")
