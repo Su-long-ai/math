@@ -254,10 +254,61 @@ not merely a low-energy decomposition for its second coordinate.
 
 These theorems concern the image of a consecutive interval under one monic polynomial over \(\mathbb Z_m\). They are relevant to a genuinely interval-parametrized one-dimensional subfamily, but not to arbitrary sparse physical \(A\): the current conic energy mixes four root roles and, in the A08 sharp example, four affine cubic branches. The interval-image hypothesis does not survive arbitrary thinning or replacement by a general sparse root set. This is a scope mismatch, not a contradiction to the paper.
 
-## 7. Current decision and successor
+## 7. Complete-line Jacobi cancellation and its exact limitation
 
-1. The original and switched Jacobi phases are now tied by the exact product identity (1) and the A02 matrix identity (3).
-2. The joint code \((g,\rho,\lambda,\mu)\) has bounded residue fibres, but fixed \((\lambda,\mu)\) fibres can be linear and even root-disjoint.
-3. Do not seek a sublinear fixed-phase theorem or another uncolored conic bound.
-4. Next test whether A02's existing four-coordinate transition code determines the right side of (3), up to bounded multiplicity, on a fixed \((p,t,T)\) cell. If so, transfer it to A01's signed cross-code estimate before absolute values. Otherwise isolate the exact additional pair-difference coordinate needed.
-5. Keep the A08 matching as a mandatory negative control. The target is a superlinear cycle-rich family, not a local record count.
+The paired phases give a classical complete-line identity. Let \(\chi\) be a nontrivial multiplicative character of \(\mathbb F_p^\times\), extended by \(\chi(0)=0\). For nonzero \(g,\rho,S\),
+\[
+\boxed{
+\sum_{\substack{\lambda,\mu\in\mathbb F_p\\g\lambda+\rho\mu=S}}
+\chi(\lambda)\overline{\chi(\mu)}
+=
+-\chi(-1)\chi(\rho)\overline{\chi(g)}.
+}
+\tag{5}
+\]
+Indeed, substitute \(\mu=(S-g\lambda)/\rho\), then \(\lambda=(S/g)u\); the sum becomes
+\[
+\chi(\rho)\overline{\chi(g)}
+\sum_{u\in\mathbb F_p}\chi(u)\overline{\chi(1-u)}
+=
+-\chi(-1)\chi(\rho)\overline{\chi(g)}.
+\]
+This is the Jacobi-sum identity \(J(\chi,\bar\chi)=-\chi(-1)\). The complete sum has modulus one.
+
+The zero line is a genuine resonance:
+\[
+\boxed{
+\sum_{g\lambda+\rho\mu=0}
+\chi(\lambda)\overline{\chi(\mu)}
+=
+(p-1)\overline{\chi(-g/\rho)}.
+}
+\tag{6}
+\]
+For the physical generic conic record, \(S=\Omega+\Omega^\times=a_3(x-w)(y-z)h\) is a \(p\)-unit, so the \(S=0\) resonance is excluded by the current pairwise-difference and \(h\)-unit cleanup.
+
+The product of the two normalized Jacobi phases is exactly the summand:
+\[
+\chi(\lambda)\overline{\chi(\mu)}
+=
+\chi(\Omega)\overline{\chi(g)}
+\overline{\chi(\Omega^\times)}\chi(\rho).
+\]
+This is a potentially useful A01 cross-phase kernel.
+
+**Limitation:** the physical records occupy only a subset
+\[
+\Lambda_{g,\rho,S}\subseteq\mathbb F_p
+\]
+of the complete line \(\mu=(S-g\lambda)/\rho\). The complete Jacobi identity does not bound an arbitrary incomplete weighted sub-sum. The joint-code fibre bound controls multiplicity at each phase point, not the density or pseudorandomness of \(\Lambda_{g,\rho,S}\). A08 remains a mandatory warning against silently replacing the physical support by the whole line.
+
+The Legendre-character regression checks (5) for two nonzero \(S\) values and (6) for \(S=0\), at \(p=101\).
+
+## 8. Current decision and successor
+
+1. The original and switched Jacobi phases are tied by the exact product identity (1), and their sum is constrained by A02's pair-matrix identity (3).
+2. A02's fixed-outer four-coordinate code already determines the square of the paired phase sum up to at most two values; hence the corresponding linear combination \(\lambda g+\mu\rho\) has at most four values on one code fibre.
+3. The joint code \((g,\rho,\lambda,\mu)\) has bounded fibres, but fixed \((\lambda,\mu)\) fibres can be linear and root-disjoint.
+4. The complete Jacobi line sum cancels to modulus one for \(S\ne0\), but the physical line support is incomplete. The next task is to prove a weighted completion/dispersion statement for the actual cycle-rich physical support, not to assume uniformity.
+5. Feed the paired phase kernel into A01's signed cross-code sum before absolute values, using A02's exact transition code to stratify by the at-most-two values of \(S^2\).
+6. Keep the A08 matching as a mandatory negative control. The target is a superlinear cycle-rich family, not a local record count.
