@@ -68,3 +68,6 @@ The 2026-12-02 main integrator's primary residual is now a fixed-T cofactor-chir
 
 The q=1 local theorem already pays every amplitude band V<=n^(2/3). The remaining full scalar eighth is reduced to the explicit 2D high-amplitude criterion (3) in the line-slice checkpoint; this is the single external theorem gate now prioritized.
 
+
+The source local theorem has now been audited in a B05 checkpoint: exact row positivity, short real chord bound, full cubic/weight/modulus quantifiers, and the charged-family limitation are explicit.
+
