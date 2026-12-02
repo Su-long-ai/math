@@ -1,0 +1,182 @@
+# Genus-zero virtual branch-score carriers are thin in the critical nonpure case
+
+This continues the
+[bounded-degree rational-branch inverse](support-collective-rational-branch-virtual-fibre.md).
+It is a deletion of genus-zero exact **label** curves in the stated
+range, not a genus assertion for the curve in a product of original
+modular score fibres and not a bound for the full scalar moment.
+
+Fix the same true canonical \((p,t)\) graph, \(n\) actual roots in
+height \(O_P(M)\), and at most one true edge per exact score \(a\).
+The branch-label curve \(F_0(a,Z)=0\) is irreducible over
+\(\mathbb Q\), has bounded degree and polynomial coefficient
+height, and is nonvertical in \(a\). A true label is a rational point
+\((a,z)\) belonging to an actual edge of the same cell, so
+\(a\in\mathbb Z,\ |a|=O_P(M^3)\) and both label heights are
+polynomial. Let \(e=\deg_Z F_0\), the degree of the rational map
+\(a\) on its normalization. Suppose the geometric normalization
+has genus zero.
+
+**Conclusion.** If the function \(a\) has at least two distinct
+geometric poles, there are only \(M^{o(1)}\) such true labels.
+If it has one pole, there are \(O_\epsilon(M^{3/e+\epsilon})\)
+true labels, uniformly for fixed degree and fixed coefficient/point
+height exponents. In particular, in the critical range
+\(M=n^{2+o(1)}\), any virtual carrier from the nonpure case with
+irrational critical points, outside the previously paid fixed
+levels, has \(e\ge6\) and cannot be a heavy genus-zero carrier.
+For the pure case or rational-critical nonpure case the same bound
+applies, but the one-pole range \(e<6\) is not taken out by this
+critical exponent alone. Genus at least one remains separate.
+
+## 1. Uniform polynomial height for a genus-zero parametrization
+
+The boundedly many singular points can be set aside (any rational
+point on a geometrically reducible \(\mathbb Q\)-irreducible curve is
+such an intersection point). If fewer
+than three smooth true rational label points remain, the claimed
+bound is immediate. Otherwise choose three. A smooth rational
+point identifies the genus-zero normalization with
+\(\mathbb P^1_{\mathbb Q}\); normalize the three chosen actual
+rational points to \(0,1,\infty\). If the plane curve degree is
+\(m\), the pullback of \(\mathcal O(1)\) under normalization has
+degree \(m\). The normalized map is therefore represented by
+three degree-\(m\) binary forms having no common geometric zero.
+
+There is a useful elementary height argument avoiding any uniform
+choice of a coordinate on an unknown genus-zero curve. Introduce
+the coefficients of three degree-\(m\) binary forms as unknowns.
+Impose the polynomial composition giving the plane equation,
+and the cross-product equations for the prescribed three images.
+Invert a nonzero resultant of two bounded linear combinations
+of the forms. Such a choice exists: take a nonzero one of the
+forms first, and use the combination \(f_0+jf_1+j^2f_2\) for the
+second; each of at most \(m\) roots of the first excludes at most
+two integers \(j\). Normalize one nonzero coefficient to one.
+All these equations have bounded degree and polynomial height.
+
+These gates give a basepoint-free map, which cannot be constant
+since \(m\ge1\). Its image is the specified irreducible degree-\(m\)
+curve, so the degree formula for the pullback of \(\mathcal O(1)\)
+makes it birational. Two such maps differ by a \(\mathbb P^1\)
+automorphism, and sending three distinct smooth preimages to the
+same specified positions makes it the identity. The normalized
+coefficient solution is thus unique over the algebraic closure.
+The fixed-degree finite-system height argument in the
+[pre-q catalogue](support-pre-q-arc-source-catalogue.md#2-effective-specialization-with-primes-attached-to-the-reference-arc)
+gives a polynomial-height solution. Equivalently, in a bounded
+finite quotient algebra use multiplication matrices and bounded
+integer minors to obtain univariate annihilators, and then use
+elementary root/denominator bounds. This is uniform with \(F_0\)
+and the three particular small actual points.
+
+For each remaining smooth actual label, the \(\mathbb P^1\)
+preimage is rational and unique. Its coordinates \([u:v]\) in
+lowest terms have polynomial height: use a nonzero equation
+\(f_a(u,v)-a f_{mathrm{den}}(u,v)=0\) giving the actual finite \(a\)-coordinate
+and the rational-root theorem for this bounded-degree binary form.
+The equation is not identically zero because \(a\) is nonconstant;
+\(u=0\) or \(v=0\) has trivial height.
+
+## 2. Two different poles give a divisor bound
+
+In lowest homogeneous terms write \(a=N(u,v)/D(u,v)\) with
+coprime integral binary forms of degree \(e\), of polynomial
+height by the parametrization and bounded-degree factor bounds.
+There is a fixed nonzero homogeneous resultant \(R\).
+Its Bézout identities give \(R\) times a power of \(u\) and
+\(R\) times a power of \(v\) in the ideal generated by \(N,D\);
+since \(\gcd(u,v)=1\), we have
+\(\gcd(N(u,v),D(u,v))\mid R\).
+Thus for a finite integral \(a\) the nonzero \(D(u,v)\) is
+one of \(M^{o(1)}\) signed divisors of \(R\).
+
+With one such value fixed, split \(D\) into linear factors
+over a number field of bounded degree. It may vary with the
+curve. Scale the factors to integral forms with algebraic
+coefficient heights \(M^{O(1)}\). In the product of these
+forms (with their multiplicities), the target is a fixed
+nonzero algebraic integer of polynomial height, after also
+clearing the constant factor. Each evaluated linear form
+therefore generates a divisor ideal of that target. The number
+of ideal divisors is \(M^{o(1)}\) uniformly: every rational
+prime has only boundedly many primes above it and the target
+norm is \(M^{O(1)}\).
+
+For a fixed principal ideal, compare any two evaluated generators.
+Their quotient is a unit. Since the parameter and factor
+coefficients have polynomial height, all embeddings of the
+generators have absolute values bounded above by \(M^{O(1)}\);
+a nonzero integer norm and the other upper bounds give the
+corresponding lower bounds. The logarithmic unit vectors lie
+in a box of size \(O(\log M)\). They are uniformly positively
+spaced apart from bounded torsion at bounded field degree
+(by Northcott, non-torsion units of bounded degree have a
+positive minimum height). A packing bound gives only a
+polylogarithmic number of possibilities. This does not assume
+a field-independent regulator or unique factorization of elements.
+
+At least two distinct geometric poles means at least two
+nonproportional linear factors. The values of those two
+forms determine \(u,v\) uniquely. This gives the asserted
+uniform \(M^{o(1)}\) parameter and actual label bound,
+regardless of conjugacy of the two poles.
+
+## 3. One pole and simultaneous real/congruence intervals
+
+The single geometric pole is rational by Galois invariance.
+Its normalized coordinates have polynomial height by the
+rational-root theorem on \(D\). Move it to infinity by a
+rational polynomial-height Möbius map. The height bounds
+on actual parameters still hold. Write
+\[
+                      a=A(u/v)/R,\qquad \deg A=e,
+\]
+with \(A\) integral of polynomial height, \(R\ne0\) an
+integer of polynomial height, and \(\gcd(u,v)=1\).
+The pole itself is not an actual finite integral \(a\).
+Set
+\[
+  A_v(u)=\sum_{i=0}^e A_i u^i v^{e-i},\quad
+  M_v=|R|\,|v|^e,\quad
+  c_v=\gcd(M_v,\text{coefficients of }A_v).
+\]
+Integrality gives \(M_v\mid A_v(u)\). In particular
+\(v\mid A_e u^e\), so \(|v|\mid |A_e|\), a subpower
+menu, and \(c_v\mid A_e\).
+
+For a fixed denominator \(v\), the congruence after
+dividing by \(c_v\) is primitive prime by prime modulo
+\(M_v/c_v\). At a prime power \(\ell^j\) in this modulus,
+its roots belong to at most \(e\) classes modulo
+\(\ell^{\lceil j/e\rceil}\). Indeed \(e+1\) inequivalent
+roots in that pitch would have Lagrange denominators
+each of valuation at most \(e(\lceil j/e\rceil-1)<j\);
+the reconstructed polynomial would have every coefficient
+divisible by \(\ell\), against a unit coefficient.
+By CRT this gives \(M^{o(1)}\) classes of combined pitch
+at least \((M_v/c_v)^{1/e}\).
+
+On the other hand \(|A_v(u)|\ll_P M^3 M_v\). Factoring
+over \(\mathbb C\), each real \(u\) in this sublevel set
+lies within \(O((M^3M_v/|A_e|)^{1/e})\) of a complex
+root and hence in one of at most \(e\) real intervals of
+that length. Dividing by the combined pitch, the actual
+number in each group is
+\[
+        O\!\left(M^{o(1)}
+          [1+(M^3c_v/|A_e|)^{1/e}]\right)
+        \ll M^{3/e+o(1)} .
+\]
+Here \(c_v\mid A_e\) is necessary to remove all scale
+losses from drifting coefficients and denominators.
+Sum the subpower denominator menu. The result counts
+actual labels (one edge per \(a\)), not arbitrary points
+of a supplied modular graph.
+
+The genuine pole-order threshold is \(e\ge6\) when
+\(M=n^{2+o(1)}\). More generally the quantitative bound
+can be compared to the actual superlinear margin without
+assuming that height regime. No genus-zero classification
+of the remaining virtual carriers is asserted.
+[Exact rational stride and pole regression](../experiments/check_support_rational_virtual_carrier_poles.js).
