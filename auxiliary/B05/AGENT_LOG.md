@@ -47,6 +47,11 @@
 - Derived the import threshold (3): at M~n², the 2D high-amplitude mass must be O(M^epsilon n²V) per dyadic scale to pay the 1D n^5 target.
 - This creates a concrete route to exploit the unpublished theorem if its precise 2D statement matches the expected model.
 
+## 2026-12-02 — regression for the 2D line-slice transfer
+
+- Added and ran a deterministic finite regression with 200 random integer cubics of both leading-coefficient signs.
+- It verifies the exact identity 27a²P(x)=(3ax+b)^3+(9ac-3b²)(3ax+b)+(2b³-9abc+27a²d), the phase identity after the line normalization, and the beta-direction Lipschitz thickening used in (1).
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A).  
