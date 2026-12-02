@@ -437,11 +437,55 @@ This gives a local paired Bessel estimate for the exact opposite-residue, zero-s
 
 **What is still open:** (7) has endpoint transition energies on its right-hand side. It does not yet show that summing these energies over all original row pairs and lift values is \(n^{-1+o(1)}\). The global sum must still use A02's exact transition code, A04's quotient-LCM dispersion, and A01's medium/small-row pruning without changing \(1/(N_gN_h)\).
 
-## 8. Current decision and successor
+## 9. Explicit A04–A02 dictionary for the eight-root covariance
 
-1. The original and switched Jacobi phases are tied by the exact product identity (1), and their sum is constrained by A02's pair-matrix identity (3).
-2. A02's fixed-outer four-coordinate code already determines the square of the paired phase sum up to at most two values; hence the corresponding linear combination \(\lambda g+\mu\rho\) has at most four values on one code fibre.
-3. The joint code \((g,\rho,\lambda,\mu)\) has bounded fibres, but fixed \((\lambda,\mu)\) fibres can be linear and root-disjoint.
-4. The complete Jacobi line sum cancels to modulus one for \(S\ne0\), but the physical line support is incomplete. The next task is to prove a weighted completion/dispersion statement for the actual cycle-rich physical support, not to assume uniformity.
-5. Feed the paired phase kernel into A01's signed cross-code sum before absolute values, using A02's exact transition code to stratify by the at-most-two values of \(S^2\).
-6. Keep the A08 matching as a mandatory negative control. The target is a superlinear cycle-rich family, not a local record count.
+Write A04's two switched transitions as
+\[
+R_+=(x,y,u,v)=(c,d),\qquad
+R_-=(u',v',x',y')=(d',c'),
+\]
+where \(c=(x,y)\), \(d=(u,v)\), \(d'=(u',v')\), and \(c'=(x',y')\). Their exact defects are
+\[
+t_+=P(x)-P(y)-P(u)+P(v)=\delta+pK,
+\]
+\[
+t_-=P(u')-P(v')-P(x')+P(y')=-\delta-pK.
+\]
+
+The A02 pair vertices for these same eight roots are
+\[
+U_0=(x,v),\quad V_0=(y,u),\qquad
+U_1=(u',y'),\quad V_1=(v',x').
+\]
+With \(T(a,b)=P(a)+P(b)\),
+\[
+T(U_0)-T(V_0)=t_+,\qquad
+T(U_1)-T(V_1)=t_-.
+\]
+Thus the A04 opposite-residue, zero-sum-lift atom is exactly an A02 rectangle with fixed outer pair \(U_0,U_1\) and inner pair \(V_0,V_1\).
+
+A02's generic fixed-outer code
+\[
+(\beta,b,\Delta_\square R,W_\square)
+\]
+has absolute fibre at most \(8\) for \((V_0,V_1)\). Therefore it is already an eight-to-one code for the full A04 covariance atom. The two B09 phase sums \(S_+\) and \(S_-\) are functions of \((U_0,V_0)\) and \((U_1,V_1)\), respectively; they are consequently fixed up to at most eight possibilities on one A02 code fibre. The sharper square formula in (4)–(5) gives at most two values per fixed-outer branch.
+
+The A02 generic condition \(abc\ne0\) is the active rich-fan branch. Its \(b=0\) transitions have at most \(n^{3+o(1)}\) total mass against \(n^{4-o(1)}\) generic transitions and are handled separately in A02. Thus the phase-sum stratification does not create a new large multiplicity on the current rich fan.
+
+This dictionary is the exact bridge: B09 supplies the nonzero-level paired phase and Bessel kernel on each four-root transition; A02 supplies the bounded eight-root transition code for the A04 covariance pair.
+
+## 10. Current decision and successor
+
+1. The nonzero-level phase map is now explicit:
+   \[
+   \lambda=\alpha(1-\delta/g)-\alpha^{-1},\qquad
+   \mu=\beta(1+\delta/\rho)-\beta^{-1}.
+   \]
+   Its joint code has at most 24 residue records on the generic cell.
+2. The original and switched defects are \(\delta+pK\) and \(-\delta-pK\), so the A04 zero-sum lift is built into the same four-root geometry.
+3. The no-loss paired Bessel estimate extends to arbitrary unit-modulus phase multipliers and to the tensor pair. The physical coefficient remains rank one, and the original \(1/(N_gN_h)\) normalization is unchanged.
+4. A02's fixed-outer code is exactly an eight-to-one code for the A04 eight-root covariance atom under the dictionary in §9.
+5. The remaining global obstruction is to sum the endpoint transition energies over all A02 code values, original row pairs, and lifts, using A04's quotient-LCM dispersion and A09's weighted surface energy before A01 takes absolute values. The local Bessel bound alone does not yet give the required global saving.
+6. Keep the A08 linear matching as a mandatory negative control: fixed phase ratios and distinct row/cofactor labels do not imply superlinear dispersion or cycle structure.
+
+**Next concrete task:** rewrite the two endpoint energies in (7) entirely in the A02 variables \((U_0,U_1,V_0,V_1)\), then compare their weighted sum over the four-coordinate code with A09's \(n^{4+o(1)}\) hereditary surface-energy bound. The goal is to identify the exact remaining factor between that positive-energy scale and A01's signed endpoint, without changing the original row normalization.
