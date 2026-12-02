@@ -8,7 +8,7 @@ Continue with \(P(X)=X^3\) and
 \[
 A_n=\{n,2n,\ldots,n^2\},\qquad M=n^2.
 \]
-The actual level is \(T=n^3t_0\). Both switch ratios are required to have projective height at least \(\sqrt p/4\); all four gaps, both row colours, and the main local first-prime invariants \(h,q,R,\Delta_{\\rm sec},\Omega\) are required to be \(p\)-units.
+The actual level is \(T=n^3t_0\). Both switch ratios are required to have projective height at least \(\sqrt p/4\); all four gaps, both row colours, and the main local first-prime invariants \(h,q,R,\Delta_{\rm sec},\Omega\) are required to be \(p\)-units.
 
 | \(n\) | \(p\) | base \(t_0\) | \(t_0/p\) | \(M/p\) | high oriented records | unique foursets | joint shapes | min height | qualifying cycles |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -80,3 +80,10 @@ F(A)=T,
 where \(\varepsilon=(1,-1,-1,1)\). A single such line only gives a linear family. The next discriminating test is whether multiple rational directions can be made to share a common finite coordinate set without collapsing to the already-known fixed-ratio affine construction. Any candidate must be checked for both high switch heights, unique four-root supports, exact level equality, and private-companion rainbow cycles before it is promoted.
 
 The positive length-eight cycle and the cycle-free \(n=300\) control from checkpoint 01 remain the regression pair. No main A01–A09 files or global handoff files were changed.
+
+
+## Source pins
+
+- B08 task packet: auxiliary/2026-12-02/B08.md, blob 065c65491a2ed0dc2c5ce65ca3630921eb136355 (branch baseline 792af678b1bfa5c2c870be0521b5771879d0af8f).
+- Proved joint two-switch conic cut: notes/support-two-switch-conic.md, blob 9ff18d6cc5e3b40ef6aa1f3b21135f8ff383b776.
+- Live integrator synthesis read before this pass: checkpoints/integrator-main-agent-synthesis-2026-12-02.md, main blob 0161eab201cb8911f7365708e095e6f4141bb5d4.
