@@ -78,6 +78,14 @@ D_\alpha(W)=K(\alpha^3-4)-3W^2(\alpha^2+\alpha+1).
 \]
 The conic is nonsingular, hence geometrically irreducible, exactly when \(D_\alpha(W)\ne0\). The identically singular case is \(K=0\) and \(\alpha^2+\alpha+1=0\), which is the known split branch.
 
+### Interface with the shared support-ratio note §3
+
+The shared note already proves a stronger *fixed-slope rational-chart* statement: when its \(D_\alpha(w)\ne0\), the conic has no rational branch over the physical radius \(r=z-w\); any independently supplied bounded-degree rational prediction list of size \(J_w\) meets it in \(O_{d_0}(J_w)\) radii, and the identically split fibre \(K=0,\ \alpha^2+\alpha+1=0\) is paid separately by \(O(M^\epsilon nB)\). This is the existing formula (4), not a B09 claim.
+
+The determinant factor above is consistent with that note: its \(D_\alpha(w)\) is \((\alpha-1)\) times the negative of the bracket \(D_\alpha(W)\) used here. B09 is testing whether an external incidence theorem controls the remaining arbitrary sparse points on the nonsplit/irrational branch without assuming a rational tracker. The sharp construction below shows that no *uncolored* theorem can give a power saving at the full \(n^3\) modular scale.
+
+A09's external theorem work is not repeated: checkpoint 1 already audits the sparse-moduli large-sieve attachment, and checkpoint 2 already applies the weighted finite-field dot-product theorem to the resultant rectangle kernel. The present obstruction is specifically the anchored conic family and its first-prime/exact-row information.
+
 ## 3. Mohammadi–Pham–Warren exponent ledger
 
 Set \(n=|A|\), \(p\asymp n^2\), and take the natural physical point set
