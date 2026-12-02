@@ -103,3 +103,17 @@ Do not edit global STATUS/HANDOFF from this branch.
 - **Next:** search for a genuinely nonlinear family that combines the B04 shared-anchor cycle overlap with the A08.20 high-high property, under one exact \((p,t,T,\eta)\) and both q-depth constraints. Do not count orientations as separate supports and do not reuse the disjoint A08.20 packets as a cycle construction.
 - No A01–A09 owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
 
+## 2026-12-02 continuation — high-high common-selector overlap is still acyclic
+
+- Extended the B04 exact-selector search from the six pinned edges to every integer root in \([1,M]\), fixing \(P_0(X)=X^3+X\), \(p=20231\), \(t_0=2p\), \(g_0=1\), \(h_0=2\), \(T=p\), \(\eta=0\), and the full local p-unit package.
+- At \(M=2000\), the exhaustive ordered-pair join has 1,360 oriented records and 340 four-root supports. Of these, 1,060 orientations are high in both switches, representing 265 physical supports. Both projective-height ranges are \(36\ldots141\), above \(\sqrt p/4\).
+- Unlike A08.20, these high-high supports overlap: 359 unordered support pairs share exactly one physical root. But Kahn's exact topological sort shows the full high-high orientation graph is a DAG on 778 vertices, with 1,060 directed orientations. After deduplicating to one orientation per support, it is still a DAG: 265 supports on 417 graph vertices.
+- A deterministic conflict deletion in the five B04 labels \((g,\rho,\Omega/g,\beta,\ell)\) retains 243 fully rainbow supports on 387 vertices; this graph is also acyclic. Thus the result is not merely a lack of colors or disjoint matching supports.
+- Scaling all roots by 24 and using \(P(X)=X^3+576X\) gives exact \(t=559346688\), \(T=p\), \((g_0,h_0)=(24,1152)\), common \(\eta=0\), lift shift \((0,27648)\), \(v_2(t)=10\), and both high-high switch-gap minima in \(\{3,4\}\). The DAG and projective heights are unchanged.
+- Durable files:
+  - \`b04_high_height_common_selector_dag.py\` — exhaustive pair join, exact selectors, two projective heights, DAG tests and five-label rainbow extraction.
+  - \`checkpoint-07-high-high-common-selector-dag.md\` — exact counts, overlap and scope.
+- The exact scan was independently recomputed in Python; the committed regression is reproducible source and has not yet been run by a GitHub Actions workflow.
+- **Next:** find a nonlinear candidate whose high-high common-selector supports are not merely overlapping but contain directed cycles after support deduplication, and whose support count exceeds the endpoint count. The current B04 finite family has neither.
+- No A01–A09 owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
+
