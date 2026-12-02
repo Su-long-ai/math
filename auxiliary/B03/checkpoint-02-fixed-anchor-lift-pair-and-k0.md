@@ -173,6 +173,20 @@ rooted theorem supplies exactly the required per-edge/per-vertex
 forbidden-relation bound. The extraction still has to be rerun with
 this color.
 
+**Common-anchor corollary.** Suppose the A05 extraction has produced
+(mathcal C) edge-disjoint cycles through one graph vertex (v_*).
+Each cycle uses a distinct edge incident to (v_*). Since a fixed
+(lambda=(k,m,U,V)) can occur on at most four edges incident to
+(v_*), the anchor edges of these cycles realize at least
+[
+oxed{|{lambda(C):Cinmathcal C}|ge |mathcal C|/4.}
+]
+Thus the (gg n^{gamma-o(1)}) cycles through a common anchor in the
+main synthesis force (gg n^{gamma-o(1)}) distinct exact lift-pair
+labels *at that same anchor*. This is the precise B03 input for the
+B04 shared-anchor return-jet comparison; it does not by itself imply
+that the return-jet scalar (chi) varies with (lambda).
+
 A finite cross-anchor witness confirms that the label really can
 repeat across moving anchors: for \(p=101,K=8,t=292698\), the
 records
