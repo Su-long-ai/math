@@ -166,7 +166,7 @@ The first ratio has the primitive integer representative \((u+2b,u+2b+1)\). If a
 \[
 p_b\mid k(u+2b+1)-m(u+2b),
 \]
-whose absolute value is less than \(p_b\). It must be zero, so the primitive pair is the displayed one. Hence
+whose absolute value is less than \(p_b\). It must be zero, so the primitive pair is \(\pm(u+2b,u+2b+1)\). But \((u+2b+1)(2u+4b+1)>p_b\), so that pair cannot have height below \(p_b/(2(u+2b)+1)\). Hence
 \[
 H_p(\alpha)\ge\frac{p_b}{2(u+2b)+1}
 \ge\frac{p_b}{6b+1}\ge\frac{\sqrt{p_b}}4
