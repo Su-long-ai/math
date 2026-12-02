@@ -275,6 +275,36 @@ Indeed, substitute \(\mu=(S-g\lambda)/\rho\), then \(\lambda=(S/g)u\); the sum b
 \]
 This is the Jacobi-sum identity \(J(\chi,\bar\chi)=-\chi(-1)\). The complete sum has modulus one.
 
+There is also an operator form. For fixed \(g,\rho,S\ne0\), the map
+\[
+\phi(\lambda)=\frac{S-g\lambda}{\rho}
+\]
+is an affine permutation of \(\mathbb F_p\). Hence the matrix
+\[
+K_{\lambda,\mu}
+=\mathbf 1_{\{g\lambda+\rho\mu=S\}}
+\chi(\lambda)\overline{\chi(\mu)}
+\]
+has exactly one unit-modulus entry in each row and column: it is a monomial unitary matrix. Therefore, for any two vectors \(a,b\in\ell^2(\mathbb F_p)\),
+\[
+\boxed{
+\left|\sum_{g\lambda+\rho\mu=S}
+a(\lambda)\overline{b(\mu)}
+\chi(\lambda)\overline{\chi(\mu)}\right|
+\le \|a\|_2\|b\|_2.
+}
+\tag{5a}
+\]
+This bound also applies when \(a,b\) are supported on incomplete phase sets. What it does *not* cover is a general weight \(w(\lambda,\mu)\) supported on an arbitrary subset of the line; such a weight needs a rank-one decomposition with controlled nuclear norm.
+
+The physical four-root coefficient is rank one in endpoint variables:
+\[
+c_xc_w\overline{c_yc_z}
+=(c_x\overline{c_y})\overline{(c_z\overline{c_w})}
+=\overline{(c_z\overline{c_x})}(c_w\overline{c_y}).
+\]
+But \(\lambda,\mu\) are joint gap-ratio coordinates, not obviously separate functions of the two endpoint pairs. Thus the remaining algebraic task is to determine whether the physical rank-one coefficient factors, or has low rank, after pushing it to the \((\lambda,\mu)\) line. This is the precise condition needed to turn the monomial-unitary kernel into an A04-style paired Bessel estimate without changing the original \(1/(N_gN_h)\) normalization.
+
 The zero line is a genuine resonance:
 \[
 \boxed{
