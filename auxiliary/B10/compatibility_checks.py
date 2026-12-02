@@ -303,7 +303,46 @@ assert hplus10 == 268 and t10 % hplus10 == 96
 assert (x + w) * ap10 - (y + z) * bp10 != t10
 
 # ---------------------------------------------------------------------------
-# 8. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
+# 8. Same-cycle branch stitching: switches can occur only at fixed points.
+# ---------------------------------------------------------------------------
+for _ in range(1000):
+    kappa = random.randrange(P1)
+    alpha = random.randrange(1, P1)
+    radius = random.randrange(1, P1)
+    anchor = random.randrange(P1)
+    y = random.randrange(P1)
+
+    def conic_polynomial(Y):
+        return (
+            3*alpha*Y*Y + 3*alpha*alpha*radius*Y
+            + (alpha**3-1)*radius*radius
+            + kappa*(alpha-1) - 3*anchor*anchor
+            - 3*anchor*radius
+        ) % P1
+
+    y_star = (-alpha*radius-y) % P1
+    x = (y+alpha*radius) % P1
+    x_star = (y_star+alpha*radius) % P1
+    assert conic_polynomial(y_star) == conic_polynomial(y)
+    assert y_star == (-x) % P1 and x_star == (-y) % P1
+
+# A cyclic binary branch word can switch only at a vertex fixed by reflection.
+for ell in range(3, 9):
+    for fixed_count in range(ell+1):
+        fixed_vertices = set(range(fixed_count))
+        valid_words = []
+        for mask in range(1 << ell):
+            bits = [(mask >> i) & 1 for i in range(ell)]
+            transitions = {
+                i for i in range(ell) if bits[(i-1) % ell] != bits[i]
+            }
+            if transitions <= fixed_vertices:
+                valid_words.append(bits)
+        expected = 2 if fixed_count == 0 else 2**fixed_count
+        assert len(valid_words) == expected
+
+# ---------------------------------------------------------------------------
+# 9. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
 # ---------------------------------------------------------------------------
 S = [
     (582162, 28906206),
@@ -391,6 +430,7 @@ print("raw C4 companion labels repeat:", companions)
 print("B02 supplied-coordinate calibration: alpha=211, 15 distinct (J,Q) codes")
 print("A08 Jacobi phase Omega_cofactor/g is constant:", cofactor_ratios[0])
 print("A08 mixed resultant transitions: 105 distinct exact values")
+print("same-cycle Vieta branch tests: 1000 conics and cycle words PASS")
 print("A08 physical affine switches: 4950 pairs share one quadratic W_square character")
 print("abstract potential-code model: hybrid L2 =", hybrid_energy, "but beta=0 =", zero_mode)
 print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
