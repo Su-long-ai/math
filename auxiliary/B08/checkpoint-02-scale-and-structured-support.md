@@ -37,22 +37,31 @@ To test whether the interval's arithmetic structure is hiding a larger family, u
 \]
 and require both projective heights at least \(\sqrt p/4\). These are targeted candidate scans, not exhaustive scans over all possible levels.
 
-| root-set architecture | \(n\) | \(M\) | anchor scores / candidate levels sampled | maximum unique foursets at one sampled \((p,t)\) |
-|---|---:|---:|---:|---:|
-| two interleaved progressions | 90 | 8011 | 5 / 800 | 2 |
-| three interleaved progressions | 90 | 8011 | 5 / 800 | 2 |
-| quadratic sparse set \(ni+i^2+1\) | 90 | 15932 | 5 / 800 | 1 |
-| random sparse set | 90 | 8071 | 5 / 800 | 1 |
-| two separated blocks | 80 | 3240 | 8 / 2000 | 4 |
-| two separated blocks | 100 | 5050 | 8 / 2000 | 3 |
-| two separated blocks | 120 | 7260 | 8 / 2000 | 2 |
-| two-dimensional digit grid | 64 | 4104 | 6 / 1500 | 1 |
-| two-dimensional digit grid | 100 | 10010 | 6 / 1500 | 2 |
-| two-dimensional digit grid | 144 | 20748 | 6 / 1500 | 2 |
+| root-set architecture | \(n\) | \(M\) | anchor scores / candidate levels sampled | witness \((p,t)\) | high records | maximum unique foursets |
+|---|---:|---:|---:|---:|---:|---:|
+| two interleaved progressions | 90 | 8011 | 5 / 800 | (9133, 88444793970) | 8 | 2 |
+| three interleaved progressions | 90 | 8011 | 5 / 800 | (9133, 88444793970) | 8 | 2 |
+| quadratic sparse set \(ni+i^2+1\) | 90 | 15932 | 5 / 800 | (4021, -743800152879) | 4 | 1 |
+| random sparse set | 90 | 8071 | 5 / 800 | (3343, 41565919274) | 4 | 1 |
+| two separated blocks | 80 | 3240 | 8 / 2000 | (5981, -33199962805) | 16 | 4 |
+| two separated blocks | 100 | 5050 | 8 / 2000 | (3499, 127643397535) | 12 | 3 |
+| two separated blocks | 120 | 7260 | 8 / 2000 | (10889, -4538317420) | 8 | 2 |
+| two-dimensional digit grid | 64 | 4104 | 6 / 1500 | (2017, -37499210809) | 4 | 1 |
+| two-dimensional digit grid | 100 | 10010 | 6 / 1500 | (4733, 37056588064) | 8 | 2 |
+| two-dimensional digit grid | 144 | 20748 | 6 / 1500 | (9521, -5099078032864) | 8 | 2 |
 
 The scan measures unique four-root supports after deduplicating the four sign-role orientations. It does not run the cycle-packing audit on these small candidate sets, so no cycle conclusion is claimed. The largest observed non-interval support count is four, far below the linear scale. Because the sampled levels are only a subset of all possible \(t\), this is a failed construction search, not a finite theorem.
 
-## 3. Mathematical interpretation
+## 3. Reproduction of the non-interval scan
+
+The targeted scan is executable with SymPy for integer factorization:
+
+    pip install sympy
+    python auxiliary/B08/noninterval_support_scan.py
+
+The script prints the sampled candidate-level count, the best witness \((p,t)\), the high oriented-record count, and the deduplicated four-root support count for each architecture. It enforces the same root, gap, row-colour, \(h,q,R,\Delta_{\rm sec},\Omega\) unit conditions and both \(\sqrt p/4\) height thresholds. It does not enumerate cycles for these small non-interval candidates.
+
+## 4. Mathematical interpretation
 
 The new data reinforce three separate points:
 
@@ -62,7 +71,7 @@ The new data reinforce three separate points:
 
 This leaves the central B08 target unresolved: a single \((p,T)\) supporting \(n^{1+\delta}\) unique four-root records with both ratios high and with a genuine rainbow cycle structure. Equally, the experiments do not prove that such a family cannot exist.
 
-## 4. Next active construction route
+## 5. Next active construction route
 
 The next search should target a genuinely multi-directional family on the fixed cubic level surface
 \[
