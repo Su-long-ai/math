@@ -5,16 +5,18 @@
 
 ## 1. A valid conductor-forest compression rule
 
-A leaf is a complete translated comb
+A leaf is a complete translated comb. Re-center its interval, without changing the set, as
 \[
-C_i=U(q_i,\beta_i,I_i),\qquad |I_i|=\ell_i.
+C_i=U(q_i,\gamma_i,[-\ell_i/2,\ell_i/2]),\qquad |I_i|=\ell_i,
 \]
-A cluster B of leaves can be replaced by one parent comb whenever their centers fit in one circular interval J_B of length Delta_B. Let
+where gamma_i is the actual center of each child window (the original beta_i plus the midpoint of its original I_i).
+
+A cluster B of leaves can be replaced by one parent comb whenever the actual centers gamma_i fit in one circular interval J_B of length Delta_B. Let
 \[
 Q_B=\operatorname{lcm}_{i\in B}q_i,\qquad
 \ell_B=\Delta_B+\max_{i\in B}\ell_i.
 \]
-Choose beta_B so that every beta_i-beta_B lies in J_B. Since q_i divides Q_B, every child grid beta_i+(1/q_i)Z is a translate of a subgrid of beta_B+(1/Q_B)Z. The parent interval can therefore contain every translated child interval, giving
+Choose beta_B so that every gamma_i-beta_B lies in J_B. Since q_i divides Q_B, every child grid gamma_i+(1/q_i)Z is a translate of a subgrid of beta_B+(1/Q_B)Z. The parent interval can therefore contain every translated child interval, giving
 \[
 \bigcup_{i\in B}C_i\subset U(Q_B,\beta_B,I_B),
 \qquad |I_B|=\ell_B.
