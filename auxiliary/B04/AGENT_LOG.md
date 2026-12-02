@@ -42,3 +42,19 @@ The direct-cycle identity-jet locus, higher jets when \(\Lambda_{\rm cyc}=1\), a
 Lift the shared-anchor commutator to the actual A05 common-\((p,t_0,T)\) cell. Either construct two cycles with the same exact level and primitive determinant and show \(\kappa_2\ne0\) for many pairs, or prove \(\kappa_2=0\) there and compute the first nonzero higher jet. Keep the \(1/N_g\) row normalization, integer \(\Omega\), and common lifted-root shift.
 
 No primary owner files or global STATUS/HANDOFF were edited.
+
+## Checkpoint 05 — common exact selectors do not force commuting return maps
+
+- Found two actual \(P(X)=X^3+X\) physical cycles with the same \(p=20231\), exact \(t=40462=2p\), primitive determinant \(T=20231\), and exact lifted shift \((p\eta,K-\eta)=(0,2)\).
+- The cycles are \(29\to6\to35\to29\) and \(29\to41\to48\to29\). Every edge has \((g_0,h_0)=(1,2)\), all four primitive entries are \(p\)-units, and both cycles are rainbow/disjoint across \(g,\rho,\Omega/g,\beta,\ell\).
+- At the common graph anchor \(29\), the return germs are \(F=4810x+5110x^2+16277x^3+4243x^4+11705x^5\) and \(G=1314x+19291x^2+6896x^3+9485x^4+15904x^5\) modulo \(p\).
+- Their commutator is \(x+728x^2+4855x^3+4554x^4+1035x^5\), so the common exact selectors do not force \(\kappa_2=0\).
+- Scope: both cycles have length three (not the even cycles supplied by A05's Janzer packing), and their full root sets intersect in \(\{6,29,35,41,44\}\), although their graph-vertex sets intersect only at \(29\). This is a finite obstruction to a local commutativity claim, not a global saving.
+
+Durable:
+- \`auxiliary/B04/CHECKPOINT-05-COMMON-EXACT-SELECTORS-COMMUTATOR.md\`
+- \`auxiliary/B04/experiments/b04_common_t_T_two_cycle_commutator.js\`
+
+### Updated successor
+
+Search for even-cycle pairs with the same exact \((p,t,T,\eta)\), one shared graph anchor, and progressively fewer reused companion roots. Then test whether nonzero commutator jets persist across a growing family; any aggregate application must retain the original \(1/N_g\) weights and integer \(\Omega\).
