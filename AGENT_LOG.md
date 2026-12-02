@@ -744,3 +744,66 @@ Attack either:
 2. a row-normalized cofactor-chirp / cycle-trace estimate on the edge-disjoint rainbow cycle packing, retaining \(1/N_g\) and the actual physical coefficients.
 
 Do not return to the fixed-row multi-carry fan as the maximal-band primary route, and do not use carry-only cycle phases.
+## 2026-12-02 integration — square-neutral quadratic mode paid by C-bucket
+
+### PROVED — the exceptional quadratic block is physically sparse
+
+A05's DeltaTau Jacobi operator had one model exception:
+\[
+\chi=\chi_2,\qquad p\mid\Delta\Tau,\qquad
+\Delta\mathcal A+\Delta\mathcal B=0\pmod p.
+\]
+On this line the kernel is the constant phase \(\chi_2(-1)\), so the full unweighted model operator still has eigenvalue \(p-1\).
+
+However, A05's fixed-C three-code fibre gives at most \(M^\eta n\) actual records in a C-bucket. Since every actual coefficient satisfies \(|a_e|\le n^{-2}\), every finer bucket
+\[
+(C,S),\qquad S=\mathcal A+\mathcal B,
+\]
+has positive mass at most \(M^\eta/n\).
+
+For a fixed exact outer shift \(\tau_0=\Delta C_{\mathbf Z}\), every exceptional pair has
+\[
+C_1=C_0+\bar\tau_0,\qquad S_1=S_0.
+\]
+Thus, even summing over **all exact** \(\Delta\Tau\in p\mathbf Z\) at once,
+\[
+\begin{aligned}
+|\mathrm{Exc}_{p,t,\tau_0}|
+&\le \sum_{C,S}\mu(C,S)\mu(C+\bar\tau_0,S)\\
+&\le \left(\max_{C,S}\mu(C,S)\right)W_p(t)\\
+&\ll M^\eta n^{-1}W_p(t).
+\end{aligned}
+\]
+This matches the nonexceptional Jacobi scale
+\[
+\sqrt p\,n^{-2}W_p(t)=n^{-1+o(1)}W_p(t).
+\]
+
+This is a physical weighted bound, not an unweighted operator-norm improvement. It pays the entire exceptional quadratic mode for each fixed exact \(\Delta C\), without a factor for the number of multiples of \(p\).
+
+### EXACT FINITE-FIELD CHECK
+
+The exceptional operator identity was tested for \(p=5,7,11\):
+\[
+\sum_{a\ne0}\overline{f(C,A,B)}\,g(C+\tau,A+a,B-a)
+=
+\overline{F_f(C,S)}F_g(C+\tau,S)
+-\sum_A\overline{f(C,A,S-A)}g(C+\tau,A,S-A),
+\]
+summed over \(C,S\), with
+\[
+F_f(C,S)=\sum_A f(C,A,S-A).
+\]
+The direct and bucket forms agree exactly in the regression.
+
+### DURABLE FILES
+
+- notes/a05-square-neutral-quadratic-mode-paid-by-C-bucket.md
+- checkpoints/a05-square-neutral-quadratic-mode-paid.md
+- experiments/a05_square_neutral_jacobi_check.py
+
+### UPDATED NEXT
+
+The exceptional \(\chi_2,\ p\mid\Delta\Tau\) branch is no longer the blocker. The remaining target is to aggregate the nonexceptional fixed-\((\Delta C,\Delta\Tau)\) square-root bounds across many exact shifts and transfer A02's hybrid exact-shift \(L^2\) energy to the physical \(\beta=0\) evaluation.
+
+Use the exact affine-center degree-six fibre (at most 24 continuations after fixing the source, \(\Delta\Sigma,\Delta\Tau,\Theta_{\mathbf Q}\)) as the next algebraic input. Do not reopen the carry-only cycle phase or the square-neutral quadratic exception.
