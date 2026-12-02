@@ -81,7 +81,7 @@ def main():
         # Both actual switch ratios are fixed, low and nonzero.
         alpha = (x-y, z-w)
         beta = (x-z, y-w)
-        assert alpha == (211*P+211*r, P+r) or (
+        assert (
             alpha[0] == P*(A0[0]-A0[1])+211*r
             and alpha[1] == P*(A0[2]-A0[3])+r
         )
