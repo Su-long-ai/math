@@ -4,7 +4,7 @@ Date: 2026-12-02 (UTC+8)
 Owner branch: research/aux-b10-compatibility-audit  
 Scope: Issue #20 only. This is an independent compatibility audit, not a proof of the unrestricted scalar eighth.
 
-**Status:** the A02/A05 affine-center dictionary is checked on the same records; the A08 constant-character obstruction and the B08 depth-one physical cycle are now permanent negative controls. A scope audit separated the fixed-companion Vieta reflection from B04's fixed-\((\alpha,L)\) correspondence; the earlier implication to B04 is withdrawn. No scalar-eighth closure is claimed. The maximal-band superlinear cycle / exact-lift interface remains the live hinge.
+**Status:** the A02/A05 affine-center dictionary is checked on the same records. A08 constant-character, B08 depth-one, and a new high-height subgroup identity-cycle construction are now permanent negative controls. The subgroup construction shows the pure-cube group-like component can support root-disjoint rainbow modular cycles on a sparse positive set; its edgewise exact (t_i,T_i) vary, so it does not satisfy A05's common exact selectors. The fixed-companion Vieta lemma is explicitly separated from B04's fixed-shape correspondence. No scalar-eighth closure is claimed.
 
 ## 0. Live-state and source reconciliation
 
@@ -35,6 +35,7 @@ Primary source pins:
 - B08 actual high-height cycle fixture: B08 checkpoint-01 blob bf65bae4b6a2759664e1cb0daad80aaadfb8996c.
 - B08 scale / non-interval search: checkpoint-02 blob cd3b9f5ba0833ea216a95fa50ab175e7572f4517.
 - B08 same-anchor line-pencil obstruction: checkpoint-03 blob 41d8247cc315e85ab938ccc329c6e447377c9898.
+- B10 high-height subgroup identity-cycle control: checkpoint-05 blob 4ae978936783bc013c63f820865bcf2e6d9a86cb.
 
 ## 1. Dependency ledger: what is and is not the same witness
 
@@ -537,7 +538,17 @@ All eight \(A_2\)'s are nonzero. In the pure-cube split case the three alternati
 
 The regression now checks the eight exact digit identities, \(p\parallel t\), the 8-cycle edge set, all 24 physical roots, the absence of any fixed-companion reflected pair in \(A\), and the exhaustive 300-anchor no-lift check for each of eight B04 fixed-shape alternatives.
 
-## 12. Cross-workstream compatibility snapshot
+## 12. High-height subgroup model shows why common exact \(t,T\) cannot be dropped
+
+There is now a second, sharper modular negative control beyond B08's arithmetic progression. In
+\[
+p=1009,\quad H=\langle670\rangle,\quad |H|=28,\quad A=H\subset[1,1008],
+\]
+the fixed B04 shape \((\alpha,L)=(836,395)\) has the pure-cube branch multiplier \(\mu=431\) of order \(7\), with companion multipliers \(339,615\). Both switch-ratio heights are high: \(29\) and \(19\), above \(\sqrt p/4\). The 28 anchors split into four root-disjoint \(C_7\)'s; each cycle has 21 distinct roots and is rainbow in both row colors and integer-cofactor residue \(\Omega\). This is a genuine sparse positive root-set realization of the group-like identity component, not an abstract potential code.
+
+The exact edge scalars \(t_i\) are all nonzero with \(p\parallel t_i\), but are pairwise different; the primitive determinants \(T_i=t_i/(g_ih_i)\) are also pairwise different. The complete edge table is in checkpoint 05. Thus the modular geometry, high-height conditions, root-disjointness, row-color rainbow, \(\Omega\)-rainbow, and even edgewise depth one still do not eliminate the identity component. The common exact \(t\) and common primitive \(T\) selectors are the essential remaining restrictions. This does not refute A05, because it fails those common exact selectors.
+
+## 13. Cross-workstream compatibility snapshot
 
 ### A01–A09
 - **A01:** fixed-translation and endpoint-transition chirp frames are proved; the exact ΔC,ΔΤ Jacobi operator has √ p norm off the quadratic ΔΤ≡0 line, and the square-neutral exceptional line is physically paid. Phase-aligned rich-fan transfer is also proved. The remaining issue is the global β=0 / cross-shift aggregation, not a fixed-shift kernel.
@@ -561,10 +572,10 @@ The regression now checks the eight exact digit identities, \(p\parallel t\), th
 - **B08:** has a genuine (p\parallel t) high-height physical 8-cycle at linear support, plus a cycle-free control and failed non-interval scans. It must now search different integral basepoints on one level; the depth-one witness is a negative control, not a superlinear family.
 - **B09:** has audited MPW and Rudnev--Wheeler and constructed a sharp \(n^3\) uncolored modular obstruction. It explicitly lacks the first-prime label and one common exact-\(t\) row, so only a colored/weighted same-record theorem can advance the main route.
 
-## 13. Next discriminating work
+## 14. Next discriminating work
 
 1. Keep the corrected A08 sign, common-\(T\), B02 \((J,Q)\), A02/A05 center, and constant-\(\chi_2(W_\square)\) regressions as permanent negative controls.
-2. B04 must compose its fixed-\((\alpha,L)\) correspondences on one A05 rainbow cycle, with every endpoint and companion root retained. Do not substitute the fixed-companion Vieta slice from §10. The next test must use exact positive lifts and a non-cocyclic coordinate such as integer \(\Omega\), mixed resultant, or a higher-cycle trace.
+2. B04 must compose its fixed-\((\alpha,L)\) correspondences on one A05 rainbow cycle, with every endpoint and companion root retained. Do not substitute the fixed-companion Vieta slice from §10. The subgroup model in §12 is a mandatory modular negative control: it has high heights, root-disjoint cycles, and rainbow Ω but fails common exact (t,T). The next test must use those exact selectors before a non-cocyclic trace.
 3. Search for a theorem that distinguishes the A08 affine phase-coherent **matching** from the A05 superlinear **cycle-rich** family. A useful result must use the cycle's multiple actual records or the exact cubic moment variety; merely proving more fixed-\((\Delta C,\Delta\Tau)\) Weil bounds is insufficient.
 4. Continue B02 on aggregate \((J,Q)\)-support for those same A05 cycle edges. Its fixed-coordinate bound and pivot deletion are already affordable; do not count the crossed expression for \(t/p\) as a second digit.
 5. Transfer A02's hybrid \((\Delta C,W_\square)\) energy to \(\beta=0\) before absolute values, using the exact affine-center relation above. Any proposed argument must survive the A08 constant-character regression.
