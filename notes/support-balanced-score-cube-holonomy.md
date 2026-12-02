@@ -114,3 +114,21 @@ For completeness the true crossed gcd can be kept below \(N^\eta\) for any fixed
 This parametric model simultaneously prevents a formal universal extra score polynomial and gives primitive crossed axes in genuine local data. It does **not** prevent a proof using all sixteen disjoint roots, many cubes on one original pool, or primes at scales outside the independent CRT range stated here. The fully distinct finite witness supplies a different check and must not be combined with the dominance assertion as though it were one asymptotic dense construction.
 
 [Exact finite regression](../experiments/support_balanced_cube_holonomy.py). The unresolved step is a density-to-structure implication preserving original true-root weights: the rank-two score cochain and the existence of one cube or theta are not themselves that implication.
+
+## 5. Divisor-size short lists for physical affine faces with the same center
+
+There is a restricted positive count beyond flat coordinate holonomy. Suppose a score face with nonzero axes \(t,u\), \(|t|\ne|u|\), has two actual affine physical endpoint lists on \(\{-1,1\}^2\), and their common physical center is the same \(A\). Work in an integral depressed cubic representation of polynomial height. Multiplying the depressed roots by a bounded common factor if necessary makes the center and both pairs of slopes integral; adjust the polynomial and score by the corresponding fixed integer scale. This causes no change to a subpower divisor count. We may therefore write
+\[
+ X=A+a_1\sigma+a_2\tau,\qquad Y=A+b_1\sigma+b_2\tau,
+ \qquad A,a_i,b_i\in\mathbb Z,\quad F(Z)=aZ^3+bZ
+\]
+with \(A\ne0\), \(a\ne0\). Let \(T_2,T_3\) be the Walsh coefficients (half the exact increments, in this chosen scale). Mixed quadratic cancellation says \(a_1a_2=b_1b_2\). Put
+\[
+ x=a_1-b_1,\quad y=a_2-b_2,\quad g=\gcd(|x|,|y|),\quad x=g x_0,\ y=g y_0.
+\]
+Both \(x,y\) are nonzero: if one vanishes the corresponding axis vanishes by the product condition and the formula for the cubic coefficients. The product condition is also \((a_1+b_1)y+(a_2+b_2)x=0\). Since \(x_0,y_0\) are coprime, \(a_1+b_1=K x_0,\ a_2+b_2=-K y_0\) for an integer \(K\). The formulas in §3 (with \(k=K/g\)) now give
+\[
+ 4T_2=x\big[12a A^2+4b+
+                a((3K^2+g^2)x_0^2+3(g^2-K^2)y_0^2)\big],
+\]
+and the version for \(4T_3\) interchanging \(x_0,y_0\). Thus \(x\mid4T_2,\ y\mid4T_3\) as exact, polynomial-height integer divisor labels. For each choice of \(x,y\) the difference \(T_2/x-T_3/y\) is \(a(3k^2-1)(x^2-y^2)/2\). If \(x^2=y^2\) then \(|T_2|=|T_3|\), contrary to the hypothesis. Otherwise the difference fixes \(k^2\), and either axis coefficient then fixes \(A^2\). Hence the two true axes admit only \(n^{o(1)}\) such **same-center affine physical faces**, including their roots and base score. This is a short list for any parallel layer and its actual third-axis shift, **if** the layer's physical endpoints have this exact form. An arbitrary score-coordinate affine face does not ensure either affine endpoints or a shared physical center.
