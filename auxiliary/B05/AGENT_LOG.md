@@ -87,6 +87,11 @@
 - Pinned the full critical-point/valuation partition, including distinct and repeated critical points, to the source proof; the theorem's full quantifiers are now recorded in a B05-owned checkpoint.
 - Re-derived the exact family accounting (6)–(7), including the multiplicity divisor and the distinction between a single local comb and a whole-circle theorem.
 
+## 2026-12-02 — repository automation audit
+
+- Checked common contribution/agent/automation policy paths; no separate CONTRIBUTING.md, AGENTS.md, or AUTOMATION.md exists on current main. The auxiliary ownership contract is therefore the operative write boundary.
+- Listed active GitHub Actions workflows: A01, A02, A03, A07, Lean, and six-chord smoke; there is no B05-specific workflow. The two B05 Python regressions were run manually and passed. No workflow outside the owned auxiliary/B05 directory was added.
+
 ## Current status
 
 PROVED: source-audited all-denominator local eighth theorem with exact row positivity and short real chord estimate; charged-cover accounting; corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A); exact fixed-cubic normalization to a 2D line slice; beta-thickening transfer; 200-case algebraic/phase regression and prime-cube finite regression.  
