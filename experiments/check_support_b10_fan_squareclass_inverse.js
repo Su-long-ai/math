@@ -279,3 +279,37 @@ for(const [R,S,k] of [[prior[0],prior[1],6n],[rawCubeRow(5n),rawCubeRow(6n),0n]]
   console.log('actual lower lines horizontal smooth test',String(k),String(L),
     p1.coeff[3].toString(),p2.coeff[3].toString(),good.toString());
 }
+
+// Same literal switched class survives a genuine arithmetic-cell rescaling.
+{
+  const rows=[];
+  for(let s=1501n;s<=1561n;s++){const r=rawCubeRow(s);rows.push(r);}
+  const bins=new Map;
+  const ps=[11n,13n,17n,19n,23n,29n];
+  let commonPairs=0,flaggedPairs=0, best=null;
+  const flags=(i,j)=>i!==j&&((i+j)%3===0);
+  for(const p of ps){
+    for(let i=0;i<rows.length;i++){
+      const [x,y]=rows[i].l[1],key=[p,mod(x,p),mod(y,p)].join('/');
+      if(!bins.has(key))bins.set(key,{p,res:[mod(x,p),mod(y,p)],idx:[]});
+      bins.get(key).idx.push(i);
+    }
+  }
+  for(const {p,res,idx} of bins.values()){
+    let ordered=0;
+    for(const i of idx)for(const j of idx)if(i!==j){
+      const [x,y]=rows[i].l[1],[u,v]=rows[j].l[1];
+      const a=(x-res[0])/p,b=(y-res[1])/p,c=(u-res[0])/p,d=(v-res[1])/p;
+      check((x-u)*(v-y)===p*p*(a-c)*(d-b)&&(a-c)===(b-d)
+           &&(a-c)*(d-b)<0n,'lost switched class in real residue normalization');
+      check((cub(rows[i].z)-cub(rows[j].z))%p===0n,'original actual score not preserved');
+      if(flags(i,j))ordered++;
+    }
+    const pair=idx.length*(idx.length-1);
+    commonPairs+=pair;flaggedPairs+=ordered;
+    if(pair&&(!best||ordered*best.pair>best.flagged*pair))best={p,pair,flagged:ordered,size:idx.length};
+  }
+  check(best&&best.flagged*commonPairs>=flaggedPairs*best.pair&&flaggedPairs>0,'weighted dense real cell averaging');
+  console.log('actual residue class rescaling and marked cells',commonPairs,flaggedPairs,
+    String(best.p),best.size);
+}
