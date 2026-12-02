@@ -126,17 +126,21 @@ At V=n^{2/3}, even the better branch is at least n^{17/3} for eta bounded below,
 
 This failure is informative: pairwise phase coherence alone is too weak. The missing step must compress the many pair constraints using actual additive relations among the cubic differences, or use higher-order intersections while retaining their exact gcd structure. Merely counting coherent pairs and invoking the local theorem loses at least a fixed power.
 
-## 5. Updated cross-workstream interface
+## 5. Updated main-integrator interface
 
-The latest A01–A09 branch logs were re-read. Their primary live object is now the row-normalized exact-lift signed family, with the paired opposite-residue zero-sum condition and the non-cocyclic transition coordinate. In particular:
-- A01 retains the exact quotient lift and reciprocal 1/N_g in a signed row operator.
-- A02 seeks determinant incidence on the fixed-T p-unit physical matrices.
-- A03 supplies the lifted two-transition coordinate (t,Sigma), not just a single chord.
-- A04's live object is the paired opposite-residue, zero-sum-lift covariance with 1/(N_g N_h) retained.
-- A05 has target-scale per-source center fibres, but global signed aggregation remains open.
-- A09's remaining target is signed cross-code correlation before absolute values.
+The latest main integrator synthesis (2026-12-02) places the primary proof route at a more specific point:
+- A maximal-excess counterexample yields one first-prime/exact-carry cell with tiny rows, a fixed primitive determinant T, and a common lifted-root shift.
+- A conflict-graph thinning gives many pairwise edge-disjoint fully rainbow bounded cycles. Carry-only phases telescope and are closed.
+- The live phase is the non-cocyclic cofactor determinant Omega. The new row-color Jacobi bridge gives
+\[
+\Omega/g\equiv j/j'-j'/j\pmod p,
+\]
+so a fixed phase ratio allows at most two gap ratios.
+- A08's affine critical-height example still has linearly many records at one ratio with distinct row colors and distinct integer Omega. The closing target is superlinear reuse exclusion or aggregate signed correlation across many ratio classes, retaining 1/N_g and exact lifts.
 
-B05's H is a single true-chord sum with arbitrary pair weights. It supplies a rigorous local L² tool for a one-chord repeat, but it is **not yet** a bound for the two-transition cross-code covariance above. No integration into the main proof is claimed.
+B05's H is a single true-chord sum with arbitrary pair weights. It supplies a rigorous local L² tool for a one-chord repeat, but it is **not yet** a bound for the main cofactor-chirp/cycle-trace phase or A09's signed cross-code covariance. No integration into the main proof is claimed.
+
+B05 remains a parallel analytic route: the proved 2D line-slice transfer can convert a suitable arbitrary-coefficient high-amplitude estimate for \(\sum a_ke(tk^3+\beta k)\) into a bound for every fixed cubic sparse one-dimensional sum. If the unpublished Maldague estimate meets the explicit threshold in the line-slice checkpoint, it could independently close the scalar high-amplitude bands; otherwise the conductor-forest route remains open.
 
 ## 6. Next discriminating theorem
 
