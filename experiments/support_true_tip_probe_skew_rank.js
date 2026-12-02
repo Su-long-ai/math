@@ -72,6 +72,45 @@ function test() {
     ok(2*(rr+1)>=d-(d%2),"linear binary rank from skew numerator");
     ++diagCases;
   }
-  return {pFixed,skewTips:skew.map(i=>T[i][0]),minRank,diagCases,triCount,quadCount,violating};
+  // Old-anchor all-split countermodel; f, derivative and physical score conventions unchanged.
+  const front=[73,153,3,49,146], rear=[[43,70,67,5711],[500,560,370,113093]], sq=661;
+  const aa=f(front[0])-f(front[1]),cc=f(front[2])-f(front[3]),uu=aa-cc;
+  const ss=f(front[4])+aa,ll=f(front[4])+uu;
+  const rr=front.concat(rear.flatMap(r=>r.slice(0,3)));
+  ok(new Set(rr).size===11&&ss===-80358&&ll===37310&&uu===-3074972&&uu%sq===0,
+     "second genuine original all-split prefix");
+  const attached=rear.map(r=>r[3]);
+  for(const p of attached.concat(sq)){
+    ok(Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).every(d=>p%d!==0),"exact second prime");
+    for(const h of [f,der]) ok(new Set(rr.map(x=>md(h(x),p))).size===11,"all-split whole root residues");
+    chars.set(p,new Set(Array.from({length:p-1},(_,i)=>md((i+1)**2,p))));
+  }
+  const oddFactors=w=>{
+    const V=new Set();
+    if(w<0){V.add(-1);w=-w;}
+    ok(w!==0,"nonzero field height");
+    for(let p=2;p*p<=w;p++)if(w%p===0){let v=0;do{v^=1;w/=p;}while(w%p===0);if(v)V.add(p);}
+    if(w>1)V.add(w);
+    return V;
+  };
+  const squareclasses=[];
+  let allSplitSymbols=0;
+  for(const [z,v,w,p] of rear){
+    const b=f(z)-f(front[4]),d=f(v)-f(w),t=aa-b;
+    ok(f(z)-f(v)+f(w)===ll&&t===cc-d&&uu===b-d&&t%p===0&&t%sq!==0&&uu%p!==0,
+       "nondegenerate actual all-split rectangle");
+    for(const e of front){
+      const up=f(z)-f(e),dn=ss-f(e);
+      const c=oddFactors(up);
+      for(const l of oddFactors(dn)) c.has(l)?c.delete(l):c.add(l);
+      squareclasses.push(c);
+      for(const p of attached){ok(quotient(p,up,dn)===1,"all genuine fields split at both p marks");++allSplitSymbols;}
+    }
+  }
+  ok(attached[0]%4===3&&allSplitSymbols===20,"skew prime itself gives no old-anchor non-splitting");
+  const basis=[...new Set(squareclasses.flatMap(c=>[...c]))];
+  const actualClassRank=rank2(squareclasses.map(c=>basis.map(x=>Number(c.has(x)))));
+  ok(actualClassRank===10&&basis.length===30,"all ten realized signed rational classes independent");
+  return {pFixed,actualClassRank,allSplitSymbols,skewTips:skew.map(i=>T[i][0]),minRank,diagCases,triCount,quadCount,violating};
 }
 if (typeof module!=="undefined" && require.main===module) console.log("PASS",JSON.stringify(test()));

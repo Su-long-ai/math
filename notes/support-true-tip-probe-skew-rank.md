@@ -53,3 +53,17 @@ The [regression](../experiments/support_true_tip_probe_skew_rank.js) uses the \(
  (8,47,52),\ (10,62,65),\ (43,70,67),\ (49,59,50),\ (217,305,263).
 \]
 Their distinct native labels are \(8513,293,2957,239,439\), respectively. The actual input is the union of the five front roots and the 15 rear roots. On this specific input the whole score and derivative residue sets are distinct at all six marks. The fixed skew-prime rank test uses \(p=239\) and omits the true tip \(49\); the mixed-parity test uses all five exact rows. These primes are not claimed to be asymptotic balanced banks. The test verifies real signs and both algebraic constraints, not an upper bound on the original eight-root count. To use these constraints for a deletion one still needs a compatible exact low-rank **prediction on these same pairs of actual tips**, or a transfer from the fixed five original anchors. No such supply is asserted.
+
+
+## 4. Exact all-split old anchors coexist with a skew prime
+
+The distinction between rear probes and the actual five original anchors is not merely formal. A second actual \(f(x)=x^3+x\) fixture has front
+\[
+ (x_1,x_2,x_3,x_4,y)=(73,153,3,49,146),
+ \qquad (S,L)=(-80358,37310),\qquad q=661.
+\]
+Its two genuinely private rear triples and attached native marks are
+\[
+ (43,70,67;\ 5711),\qquad (500,560,370;\ 113093).
+\]
+Their actual \(u=-3074972\ne0\) is divisible by q and not by either p; the true native levels \(-159908,-125080858\) are nonzero, are divisible by their indicated p, and do not vanish mod q. All 11 actual roots have distinct literal score and derivative residues at these three marks. All five original-anchor ratios of each of these **two** true tips have square Legendre symbols at **both** p's. Nevertheless the ten signed rational squareclasses have exact binary rank 10, checked by factoring the real numerator and denominator and working with their signed valuations, with 29 rational prime columns plus the sign slot. Thus both primes split in the entire generated degree-\(2^{10}\) multiquadratic field, even though one is a skew prime \(5711\equiv3\bmod4\). The skew-probe rank concerns different actual root pairs, so there is no conflict. This is only a finite two-leaf non-vacuity example, not a positive proportion of an excessive source or asymptotic lower bound.
