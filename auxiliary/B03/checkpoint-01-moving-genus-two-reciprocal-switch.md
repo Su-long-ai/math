@@ -306,7 +306,7 @@ This is a local charged-window input, not a bound on the number of windows. It i
 \boxed{
 \#\{\text{B03 records}:\Sigma=\Sigma_0\pmod p\}\le21n.
 }
-\tag{B03.13}
+\tag{B03.15}
 \]
 This uses no restriction on the reciprocal list and does not need \(t\) to be fixed beyond \(p\mid t\). It is a slice bound, not a sum over all possible \(\Sigma\). Do not replace A03's exact \(\Sigma\) by its residue in the main signed cancellation; the residue bound is only a local incidence cut.
 
@@ -318,6 +318,41 @@ N_{\rm exc}(\mathcal B,\Sigma_0)
 2\sum_{W\in A_0}\sum_{\alpha\in E_W}
 \min(|\mathcal B_{W,\alpha}|,3)+3n.
 \]
+
+### Global exact-lift-pair fibre bound on one fixed \(t\)-cell
+
+This strengthens (B03.14): no carry-window partition is needed once the exact \(t\) and B01's two lift coordinates are retained. Fix a split branch and a primitive direction \((k,m)\) with \(k\alpha\equiv m\pmod p\). Set
+\[
+U=\frac{kj-mr}{p},\qquad
+V=\frac{kq'-mq}{p},\qquad r=j'=z-w.
+\]
+B01's exact identity is
+\[
+\boxed{Uq-rV=\frac{kt}{p}.}\tag{B03.16}
+\]
+On the B03 branch,
+\[
+q(r)=a(\mu^2+\mu\nu+\nu^2)r^2+O(r),
+\qquad
+\alpha(\mu^2+\mu\nu+\nu^2)=\mu^3-\nu^3=1.
+\]
+Thus \(q(r)\pmod p\) is a genuine quadratic with leading coefficient \(a/\alpha\ne0\).
+
+Let \(e=\min(v_p(U),v_p(V))\), with \(v_p(0)=+\infty\). Since \(t\ne0\), \(U,V\) are not both zero. The exact identity forces \(p^{e+1}\mid kt\), and \(p\nmid k\), so divide by \(p^e\) and reduce modulo \(p\):
+\[
+U_0q(r)-rV_0\equiv \frac{kt}{p^{e+1}}\pmod p,
+\qquad
+(U_0,V_0)=(U,V)/p^e,
+\]
+where at least one of \(U_0,V_0\) is a unit. If \(U_0\) is a unit this is a nonzero quadratic in \(r\), with at most two roots; if \(U_0\equiv0\), then \(V_0\) is a unit and it is linear. Therefore
+\[
+\boxed{\text{for fixed branch, exact }t,U,V,\text{ there are at most two }r\bmod p.}
+\tag{B03.17}
+\]
+
+Combining this with the branch multiplicities above gives bounded codes on the moving exceptional locus. For a fixed \(\theta\), there are at most six rational branches, hence at most twelve modular records with fixed \((t,U,V,\theta)\). For a fixed \(\alpha\), there are at most four split branches (eight records) and at most two nonsplit conic points, hence at most ten modular records with fixed \((t,U,V,\alpha)\). Fix one B01 primitive vector \((k_\alpha,m_\alpha)\) for each \(\alpha\) when comparing the numerical lift labels. If \(B=1+M/p\) is the number of physical representatives per residue, the corresponding actual-root bounds are at most \(12B^4\) and \(10B^4\), respectively.
+
+In particular, the moving-anchor locus cannot hide multiplicity inside B01's second cofactor lift \(V\): on a fixed exact \(t\)-cell, \((k,m,U,V)\) is at most ten-to-one on B03, up to the subpower physical-lift factor. This is the strongest current interface to B01's three-label spread; the remaining issue is to bound the support/overlap cost of these labels globally.
 
 ## 5. Root-supported list bound
 
