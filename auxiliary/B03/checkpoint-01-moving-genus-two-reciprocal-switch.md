@@ -399,15 +399,14 @@ Experiment: \`auxiliary/B03/b03_moving_exceptional_curve.py\` (standard library 
 
 ## 8. Next active subclaim
 
-1. Integrate (B03.14)'s at-most-two exact \((U,V)\) hits per physical carry window with B01's actual-record overlap charge. Determine how often the same lift pair can recur across different windows and price that recurrence.
-2. Transfer the joint center/gap height \(H_p(\alpha,\theta)\gg p^{1/3}\) into B01's charged true-root window framework. Test whether \(\theta\) supplies the missing second direction when the original gap ratio \(\alpha\) is low-height.
-3. Feed the mandatory center-slope spread
+1. Integrate the global exact-lift code (B03.16)--(B03.17) with B01's three-label spread. Quantify how many distinct \((k,m,U,V)\) labels are forced by a superlinear B03 family, and compare this directly with A08.20's fixed-lift high-height obstruction.
+2. Use B01's actual-record overlap charge to control recurrence of the same numerical \((U,V)\) across different anchors and branches. The per-branch p-adic quadratic bound is already global in the radius; the unresolved multiplicity is across branches.
+3. Transfer the joint center/gap height \(H_p(\alpha,\theta)\gg p^{1/3}\) and the mandatory spread
    \[
    |\mathcal R_{\rm exc}|\le6n|\Theta|+3n,\qquad
    |\mathcal R_{\rm exc}|\le4n|\mathcal A|+3n
    \]
-   into B01's phase-or-lift dichotomy. The aim is a paid window cost, not just a support lower bound.
+   into B01's phase-or-lift dichotomy. Test whether \(\theta\) supplies the missing second direction when \(\alpha\) is low-height.
 4. Use the exact \((p,t,\Sigma)\) transition code and reciprocal Möbius parameter to determine whether the A05 rainbow family forces short \(\mathcal B_{W,\alpha}\) lists. Keep exact \(\Sigma\) in signed cancellation; the mod-\(p\) slice bound is only a local incidence cut.
-5. If the height transfer or list bound fails, search for a true four-distinct root set with \(\gg n^{1+\delta}\) records in one exact nonzero carry cell, retaining all endpoints and primitive \(p\)-unit conditions. The current interval/geometric/subgroup tests are not a counterexample. In parallel, test whether the two pinned resultants along (B03.5) force a common A03 degree-\(d\) tracker; use the at-most-nine-row theorem only after common-tracker extraction is proved.
-
+5. If the label-support or height transfer fails, search for a true four-distinct root set with \(\gg n^{1+\delta}\) records in one exact nonzero carry cell, retaining all endpoints and primitive \(p\)-unit conditions. The current interval/geometric/subgroup tests are not a counterexample. In parallel, test whether the two pinned resultants along (B03.5) force a common A03 degree-\(d\) tracker; use the at-most-nine-row theorem only after common-tracker extraction is proved.
 Do not claim B03 complete. Continue from this list-bound/reciprocal-switch reduction, not from the fixed-\(\alpha\) case already treated in the shared note.
