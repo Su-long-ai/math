@@ -120,21 +120,23 @@ Subtracting the two conic equations for the same \(\alpha\) and distinct anchors
 (2\alpha^3+1)Z+3\alpha^2Y
 =(\alpha^3-1)(W+W').
 \]
-For fixed \(\alpha\), these are parallel lines in the \((Z,Y)\)-plane, indexed by \(S=W+W'\). Their physical multiplicity is
+For \(\alpha^3\ne1\), these are parallel lines in the \((Z,Y)\)-plane, indexed by \(S=W+W'\). Their physical multiplicity is
 \[
 r_{A+A}(S)=\#\{(W,W')\in A^2:W+W'=S\}.
 \]
 This is the correct weighted line family; replacing it by the unweighted support of \(A+A\) discards the physical anchor-pair multiplicity.
 
-The separation split is exact:
-- distinct offsets \(S\pmod p\) give 1-separated parallel lines, so Theorem 1.1 or 1.2 can be used for the unweighted support;
-- lines with the same offset modulo \(p\) but different higher digits are not 1-separated in distance, so only the weighted non-separated theorem is available without further structure.
+For fixed \(\alpha\), every point \((Z,Y)\) determines at most one offset \(S\) in this parallel family. Thus the unweighted distinct-line incidence count is already at most \(|A_p\times A_p|=p\); applying Theorem 1.1 or 1.2 to the separated support cannot improve that elementary bound. The issue is entirely the weight \(r_{A+A}(S)\), which can be as large as \(n\). When \(\alpha^3=1\), the coefficient of \(S\) vanishes and the anchor-pair line family collapses; those exceptional slopes are already separately handled.
 
-The point set has \(|A_p\times A_p|=n^2\asymp p\). In the natural \(k=3\) lift, a set of \(p\) points and a set of total line weight \(p\) have the baseline dimensional exponents \(\gamma=\delta=1/3\), hence \(c=1/2\). With bounded spacing constants, Theorem 1.3 gives only
+The separation split is exact:
+- distinct offsets \(S\pmod p\) give 1-separated parallel lines;
+- lines with the same offset modulo \(p\) but different higher digits are not 1-separated in distance, so the non-separated weighted theorem is the only candidate without additional structure.
+
+The point set has \(|A_p\times A_p|=n^2\asymp p\). For the unweighted support of the lifted offsets in \(R_3\), the natural scale dimension is \(\delta=1/3\): there are \(p\) offsets, at most \(n=p^{1/2}\) distinct lifts in a fixed residue class modulo \(p\), and at most one offset in a fixed class modulo \(p^2\) once \(p\gg1\). But the physical weight at one exact offset can be \(n\), so the weighted spacing constant \(K_\delta\) is not \(O(1)\); it can be as large as \(n\). Even under the optimistic false assumption \(K_\delta=O(1)\), taking \(\gamma=\delta=1/3\), \(c=1/2\), \(|\mathcal P|_w=|\mathcal L|_w=p\), Theorem 1.3 gives only
 \[
 I_w\ll p^{3/2+3\varepsilon}\,p=p^{5/2+3\varepsilon},
 \]
-which is worse than the elementary \(p^{3/2}=n^3\) scale. Theorem 1.1 would give a saving for a separated *unweighted* subfamily, but it does not preserve the anchor-pair weights. This is a quantitative mismatch, not a theorem application.
+which is already worse than the elementary \(p^{3/2}=n^3\) weighted scale. The actual \(K_\delta\ge n\) makes it weaker still. Splitting into multiplicity layers does not restore the missing physical pairing. This is a quantitative mismatch, not a theorem application.
 
 There is a more basic scope obstruction: the two-anchor subtraction counts points common to two conics. A one-record conic incidence need not have a second anchor at the same point. Since for fixed \((Z,Y,\alpha)\) the anchor equation is quadratic in \(W\), at most two anchors occur; the common-point line method sees only the two-anchor part and cannot bound the one-anchor records. Theorem 1.3 cannot repair this missing implication.
 
