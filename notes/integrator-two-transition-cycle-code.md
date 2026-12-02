@@ -256,4 +256,10 @@ These are exact finite checks of the displayed construction and selector, not ev
 
 ## 8. Updated live interface
 
-The A05 cycle family may now be taken proper in the additional cross-transition row \(\rho\), as well as in its existing rainbow labels. The next target remains the weighted fixed-lag same-row operator, but its same-row pairs are necessarily disjoint in all four physical roots. B04 may use the proper \(\rho\)-colour when comparing return maps; it must still retain the common exact \((p,t,T)\), the tangent-refined Jacobi colour, and the physical lifts.
+The A05 edge-disjoint cycle packing can now be taken **globally rainbow in the cross-transition row \(\rho\)** on each individual cycle, in addition to its existing rainbow labels. Thus every adjacent companion difference
+\[
+P(d_i)-P(c_{i+1})\equiv \rho_{i+1}-\rho_i\not\equiv0\pmod p
+\]
+is a \(p\)-unit. No same-row pair remains within one extracted cycle. The only remaining \(B_{\rho,\rho}(t/p)\) interactions are between different packed cycles; the conflict thinning makes such equal-row records disjoint in all four physical roots.
+
+B04 may use the globally rainbow \(\rho\)-word when comparing return maps. It must still retain the common exact \((p,t,T)\), the tangent-refined Jacobi colour, and the physical lifts. The weighted fixed-lag same-row operator is not yet bounded, and no signed cancellation or scalar-eighth closure is claimed.
