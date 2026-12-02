@@ -133,3 +133,17 @@ Durable files:
 - auxiliary/B01/b01_exact_line_label_spread_checks.py
 
 Next: pin one physical root shared by two consecutive fully-rainbow cycle records, retain both exact lifts (U,V), and bound the joint true endpoint-window list before summing over anchors. The A08 matching and high-height quadratic family remain mandatory controls. No high-height theorem or scalar-eighth closure is claimed.
+
+
+## 7. Phase-or-lift dichotomy (2026-12-02)
+
+The line-label spread from Section 6 has a direct integration consequence. If D is the number of selected primitive directions and U_count the number of first-lift values, then D*U_count >= n^(sigma-o(1)). The Jacobi phase lambda=alpha-alpha^(-1) is at most two-to-one in alpha, so the number D_phase of cofactor phases satisfies D_phase >= D/2. Hence
+    max(D_phase,U_count) >= n^(sigma/2-o(1)).
+
+This splits any hypothetical superlinear cell into two live interfaces:
+- phase-rich: many distinct cofactor phases, to be fed to A01's cofactor-chirp/cycle-trace estimate;
+- lift-rich: many exact first-lift values, so the integer lift Fourier variable must be retained rather than collapsed at zero frequency.
+
+The A08.20 high-height regression is phase-rich (392 directions and 392 phases) with U=0,V=-1 fixed. A08.17 is phase-poor (one direction/phase) with U fixed and V varying. Both are only linear, so they test the boundary but do not settle either interface.
+
+The dichotomy is proved; the transfer to signed cancellation or a charged two-anchor cycle bound remains OPEN. Next: test the two consecutive records around a shared physical root, keeping both (U,V) pairs and the actual endpoint windows.

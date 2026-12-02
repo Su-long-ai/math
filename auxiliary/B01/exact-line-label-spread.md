@@ -83,6 +83,10 @@ therefore requires
 \]
 If there are \(D\) distinct directions \((k,m)\) and \(U_0\) distinct integer first-lift values, then \(D U_0\ge |\mathcal L|\), so at least one of these two projections has size \(\ge n^{\sigma/2-o(1)}\). If the cofactor phase \(\lambda=\Omega/g\) is fixed, the Jacobi identity leaves at most two gap ratios \(\alpha\), hence at most two chosen directions; in that phase class (3) forces at least \(n^{\sigma-o(1)}\) distinct first lifts \(U\).
 
+There is a useful global dichotomy. Let D_phase be the number of distinct cofactor phases among the selected directions. Since lambda = alpha - alpha^(-1) has fibres of size at most two, D_phase >= D/2. Hence
+    max(D_phase, U_count) >= n^(sigma/2-o(1)).
+Either the phase set is large enough to feed A01's cofactor-chirp/cycle-trace route, or the exact first-lift set is large enough that its integer Fourier variable must be retained. This is a route-selection dichotomy, not yet an estimate for either open endpoint.
+
 This is the precise necessary spread available from the current per-line input. It does not yet exploit cycle overlaps and is not a saving by itself.
 
 ### Fixed-alpha true-root list formulation
@@ -197,13 +201,13 @@ The two constructions are complementary:
 - A08.17: one fixed low-height direction and one fixed first lift can carry \(n^{1-o(1)}\) records, while the second lift varies.
 - A08.20: at genuinely high projective height, both exact lifts can be fixed while the direction varies through \(\asymp n\) values.
 
-Therefore neither lift coordinate alone is forced to spread at the linear scale. The strongest unconditional consequence of the existing line estimate is the **joint** spread (3) in \((k,m,U)\). A superlinear family must use at least \(n^{\sigma-o(1)}\) exact-line labels, but it may realize this through direction spread, lift spread, or both. The A08.20 family also shows why an argument that only counts possible lift pairs \((U,V)\) cannot close the high-height branch.
+Therefore neither lift coordinate alone is forced to spread at the linear scale. The strongest unconditional consequence of the existing line estimate is the **joint** spread (3) in \((k,m,U)\), with the phase-or-lift dichotomy above. A superlinear family must use at least \(n^{\sigma-o(1)}\) exact-line labels, but it may realize this through direction/phase spread, lift spread, or both. The A08.20 family also shows why an argument that only counts possible lift pairs \((U,V)\) cannot close the high-height branch.
 
 ## 6. Next active subclaim
 
 The remaining question is not whether one line or one lift pair can carry linear mass; both behaviors are now tested. It is whether the **superlinear fully-rainbow physical-cycle family** forces a subcritical charged cover when the line labels vary from edge to edge.
 
-Next attack: pin a physical anchor shared by two consecutive cycle records, retain both exact lift pairs \((U,V)\), and bound the joint list of true endpoint windows before summing over anchors. The overlap charge must count actual records, not ambient intervals. The A08.17 matching and A08.20 high-height family are mandatory regressions: neither may acquire a false saving. No high-height theorem or scalar-eighth closure is claimed here.
+Next attack: split the cycle-rich family at the phase-or-lift dichotomy. On the phase-rich side, feed the exact direction classes into A01's cofactor-chirp estimate; on the lift-rich side, retain the integer first-lift Fourier variable rather than evaluating at zero frequency. In either side, pin a physical anchor shared by two consecutive cycle records, retain both exact lift pairs \((U,V)\), and bound the joint list of true endpoint windows before summing over anchors. The overlap charge must count actual records, not ambient intervals. The A08.17 matching and A08.20 high-height family are mandatory regressions: neither may acquire a false saving. No high-height theorem or scalar-eighth closure is claimed here.
 
 ## Sources pinned
 

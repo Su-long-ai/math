@@ -169,6 +169,7 @@ def quadratic_a08_regression():
     assert len({rows[u] for u in chosen}) == len(chosen)
 
     directions = set()
+    phases = set()
     lift_pairs = set()
     anchors = set()
     heights = []
@@ -186,6 +187,7 @@ def quadratic_a08_regression():
         assert (k*alpha - m) % p == 0
         assert alpha not in directions
         directions.add(alpha)
+        phases.add((alpha - pow(alpha, -1, p)) % p)
 
         q = x*x + x*y + y*y
         qp = z*z + z*w + w*w
@@ -224,6 +226,7 @@ def quadratic_a08_regression():
         windows.add((x, dyadic_bin(j, W), dyadic_bin(jp, W)))
 
     assert len(directions) == len(chosen)
+    assert len(phases) == len(chosen)
     assert lift_pairs == {(0, -1)}
     assert len(anchors) == len(chosen)
     assert len(windows) == len(chosen)
@@ -237,6 +240,7 @@ def quadratic_a08_regression():
         "M": M,
         "M_over_n2": M/(len(A)**2),
         "directions": len(directions),
+        "cofactor_phases": len(phases),
         "lift_pairs": sorted(lift_pairs),
         "explicit_height_minmax": (min(heights), max(heights)),
         "proved_height_lower_min": min(lower_bounds),
