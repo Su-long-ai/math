@@ -5,7 +5,7 @@ Standard-library only. This is a deterministic smoke test, not the asymptotic pr
 Run: python auxiliary/B09/test_conic_regression.py
 """
 
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations
 from math import isqrt
 import random
@@ -190,6 +190,74 @@ def check_complete_jacobi_line_sum():
                         * legendre_symbol(-g0*pow(rho0, -1, p), p))
         assert total == expected
     return "PASS"
+
+
+def check_paired_bessel_bound():
+    """Physical rank-one weights obey the paired line-kernel Bessel bound."""
+    p, K = 101, 2
+    def P_int(x):
+        return x**3 + 2*x + 1
+
+    image = {}
+    for r in range(p):
+        image.setdefault(P_int(r) % p, []).append(r)
+    B = None
+    for left in range(0, p, 30):
+        values = sorted(v for v in image if left <= v < min(left+30, p))
+        if len(values) >= 10:
+            B = values[:10]
+            break
+    roots = {b: image[b][0] for b in B}
+    rng = random.Random(0)
+    lifts = {b: rng.randint(1, 6) for b in B}
+    A = {b: roots[b] + lifts[b]*p for b in B}
+
+    records = []
+    Bset = set(B)
+    for b1 in B:
+        for b2 in B:
+            for b3 in B:
+                b4 = (b1+b2-b3) % p
+                if b4 in Bset and len({b1,b2,b3,b4}) == 4:
+                    x, w, y, z = A[b1], A[b2], A[b3], A[b4]
+                    records.append((x, y, z, w))
+
+    coeff = {
+        root: complex(1 + root % 5, root % 7 - 3)
+        for root in A.values()
+    }
+    groups = defaultdict(list)
+    for x, y, z, w in records:
+        phase = paired_phase_code(p, K, x, y, z, w)
+        assert phase is not None
+        g0, rho, lam, mu = phase[:4]
+        S = (phase[6] + phase[7]) % p
+        assert (g0*lam + rho*mu) % p == S
+        groups[(g0, rho, S)].append((x, y, z, w, lam, mu))
+
+    max_ratio = 0.0
+    for (g0, rho, S), group in groups.items():
+        total = 0j
+        left_energy = 0.0
+        right_energy = 0.0
+        for x, y, z, w, lam, mu in group:
+            weight = (coeff[x] * coeff[w]
+                      * coeff[y].conjugate() * coeff[z].conjugate())
+            total += (weight * legendre_symbol(lam, p)
+                      * legendre_symbol(mu, p))
+            left_energy += abs(coeff[x])**2 * abs(coeff[w])**2
+            right_energy += abs(coeff[y])**2 * abs(coeff[z])**2
+        bound = (left_energy * right_energy) ** 0.5
+        assert abs(total) <= bound + 1e-9
+        if bound:
+            max_ratio = max(max_ratio, abs(total)/bound)
+
+    return {
+        "records": len(records),
+        "line_groups": len(groups),
+        "max_records_per_line": max(len(group) for group in groups.values()),
+        "max_bessel_ratio": max_ratio,
+    }
 
 
 def check_a08_joint_phase_matching():
@@ -402,12 +470,14 @@ def main():
     example = sparse_root_modular_example()
     a08 = check_a08_joint_phase_matching()
     jacobi = check_complete_jacobi_line_sum()
+    bessel = check_paired_bessel_bound()
     print("determinant identity: PASS")
     print("two-anchor max codegrees:", concurrency)
     print("singular-incidence maxima:", singular)
     print("sparse-root modular example:", example)
     print("A08 paired-phase matching negative control:", a08)
     print("complete Jacobi line sum:", jacobi)
+    print("paired physical Bessel bound:", bessel)
 
 
 if __name__ == "__main__":
