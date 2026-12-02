@@ -138,6 +138,20 @@ def check_three_pairing_carries():
         assert p*(n-V) == (
             (beta-lam)*S+h2*((z-y-w)-lam*(w-z-x))
         )
+
+        # A02 primitive normalization: the same lift is T/p for det T.
+        if A % p and B % p:
+            g0 = gcd(abs(splus),abs(rplus))
+            h0 = gcd(abs(A),abs(B))
+            assert (g0*h0) % p
+            s0,r0 = splus//g0,rplus//g0
+            a0,b0 = A//h0,B//h0
+            T = t//(g0*h0)
+            assert T == s0*a0-r0*b0 and T % p == 0
+            lam0 = s0*inv(r0,p) % p
+            m0 = (s0-lam0*r0)//p
+            n0 = (b0-lam0*a0)//p
+            assert T//p == m0*a0-r0*n0
         checked += 1
         if checked == 1000:
             break
