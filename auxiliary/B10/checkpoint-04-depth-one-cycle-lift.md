@@ -124,6 +124,12 @@ In the pure-cube split stratum these are fixed scalar multiples of the anchor \(
 | \(7\to21\) | - | (47671,33019) | 42850 | (15118,42921,35080) |
 | \(21\to1\) | + | (23099,35938) | 33141 | (5926,13230,45710) |
 
+For the **original** branch, exhaust the same 300 anchors using the three multipliers
+\[
+(y/x,\ z/x,\ w/x)\pmod p.
+\]
+For each of the eight shapes, the only anchor for which all three images lie in \(A\bmod p\) is the actual cycle vertex \(x=300i\), with \(i\) equal to the left endpoint of the oriented edge in the table. Thus each original fixed-shape correspondence has exactly one physical anchor in \(A\).
+
 For **each** of these eight shapes, exhaust all 300 possible anchors \(x=300i\in A\). For every anchor, at most one of the three alternative residues lies in \(A\bmod p\): no pair of the new endpoint/companion roots can simultaneously be physical. Thus no alternative fixed-\((\alpha,L)\) edge can be realized with all four roots in \(A\), for any anchor in this particular root set.
 
 This is stronger than checking only the original anchor of each edge, but remains a finite incidence result for one root set. The cycle is undirected, and the chosen orientation has edge levels \(\pm t\); this is **not** a common exact-\(t\), common-\(T\) A05 cycle. It is a modular B04-correspondence negative control, not an asymptotic identity-component exclusion.
