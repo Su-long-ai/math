@@ -32,6 +32,13 @@
 - Derived a canonical phase-graph cover from every high-value point. It has N<=n², total charge <=n² eta/pi and multiplicity >=c(V eta)², but its charged eighth and chord costs miss the n^5 / repeat budgets. This rigorously eliminates the naive pair-coherence cover.
 - Re-read latest A01–A09 logs. B05's one-chord L² theorem is not yet a bound for the main two-transition cross-code covariance; no integration claim is made.
 
+## 2026-12-02 — external-theorem audit
+
+- Identified the November 9 Princeton seminar by Dominique Maldague. Its abstract announces an arbitrary-coefficient sharp (ell-infinity,L9) estimate and high-amplitude eighth-moment bounds with ell²/ell-infinity refinements; the work is still described as in preparation.
+- Audited Jeong–Oh arXiv:2611.26581 and its cited Maldague–Oh 2026 short-interval estimate. These are rigorous 3D moment-curve inputs for arbitrary bounded coefficients, but their integration over x1,x2 does not bound the one-dimensional slice x1=x2=0.
+- Tested the direct derivative-thickening transfer and identified its loss n²M³/V² (plus x3 localization), which is too large at M~n². No invalid transfer was imported.
+- Added an exact import gate for the forthcoming arbitrary-coefficient high-amplitude theorem.
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A).  
