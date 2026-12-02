@@ -147,3 +147,21 @@ Do not edit global STATUS/HANDOFF from this branch.
 - Stronger \(\sqrt p/4\) height is still open asymptotically. The exact C10 in checkpoint 08 proves compatibility at that stronger finite threshold. The next improvement target is to exploit the common primitive determinant \(T\), common lifted shift, and two nonzero row colors to improve the low-height count inside the exact selector cell.
 - No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
 
+## 2026-12-02 continuation — the low-height per-line loss is sharp even after common T and eta
+
+- Reused A08.17's exact affine fixed-level family \(X_r=pA_0+rV\), with \(V=(289,78,2809,2808)\), \(F(A_0)=C_0\ne0\), and \(F(X_r)=t=p^3C_0\).
+- Both B08 switches are constant low-height ratios on this family:
+  \[
+  \alpha=(x-y)/(z-w)\equiv211,\qquad
+  \beta=(x-z)/(y-w)\equiv12/13\pmod p.
+  \]
+  Outside a finite exceptional prime set and for \(p\equiv2\pmod3\), both first-prime row colors are nonzero and separately injective in \(r\).
+- A08.17's root-residue conflict graph gives \(K\gg\sqrt p\) parameters with pairwise disjoint four-root supports. A07 gives \(g_0h_0\mid t\); since \(p\nmid g_0h_0\), the product divides the fixed \(C_0\). Thus there are only constantly many \((g_0,h_0)\) possibilities. Pigeonhole these and the three possible borrow values \(\eta\in\{-1,0,1\}\). This leaves \(\gg\sqrt p\) records with one exact \(T=t/(g_0h_0)\), one \(\eta\), and both injective row colors.
+- Hence a low-low root-disjoint matching of linear size persists inside one exact \((p,t,T,\eta)\) cell at \(M\asymp p\asymp n^2\). The per-line \(O(n)\) loss in the shared low-height theorem cannot be improved to \(o(n)\) using only common \(T,\eta\) and the two nonzero row colors.
+- Finite regression at \(p=10007\): 88 residue-disjoint parameters, 48 occupied selector buckets, largest bucket size 14 at \((g_0,h_0,\eta)=(1,37,0)\), with exact \(T=-30093134635108135273963259266560\); both row colors remain injective on the 14-record common bucket.
+- Durable:
+  - \`a08_low_low_common_selector_control.py\`
+  - \`checkpoint-10-low-low-common-selector-matching.md\`
+- This is the linear matching-side control; it does not contradict A05's superlinear row count. The remaining global question is whether a superlinear number of distinct low-height line directions can coexist in one heavy exact cell.
+- No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
+
