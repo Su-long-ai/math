@@ -1493,3 +1493,13 @@ Exact regression: experiments/integrator_adjacent_cross_transition_row_checks.py
 ### Janzer upgrade of the new row colour
 
 The new conflict thinning gives at most one selected edge incident to any graph vertex with a prescribed cross-transition row \(\rho\). Therefore equality of \(\rho\) is an admissible forbidden-edge relation with local parameter \(s=1\) in the Janzer even-cycle theorem used by A05. Running the conflict version with \(\rho\) added to the existing palette makes every extracted cycle globally rainbow in \(\rho\), not only adjacent-edge proper. Repeating after edge deletion preserves the property. Thus same-row pairs remaining in the packed family are necessarily across different cycles and root-disjoint.
+
+
+### Auxiliary branch catch-up (2026-12-02)
+
+- B03: genus-two moving exceptional curve, reciprocal injectivity except four constant branches, fixed-\(\Sigma\bmod p\) slice \(\le21n\), and projective Fermat-cubic height \(\gg p^{1/3}\); transfer to B01's actual gap/window height remains open.
+- B06: one supplied normalized-chord AP has \(O(n^{1+o(1)})\) endpoint pairs; the AP-bank extension remains open.
+- B07: conditional near-\(N\) two-prime open-repeat saving \(N^{3-\delta+o(1)}\) per good pair; the matching/q-bank transfer is missing.
+- B08: square-product plus tangent-generator cube-class criterion for rational affine lines; finite search only, nonlinear families open.
+- B09: current external conic incidence theorems do not directly control the colored one-record lift.
+- B04's projective tangent chart and B10's subgroup identity-cycle negative control are incorporated in the main synthesis. The scalar eighth remains OPEN.

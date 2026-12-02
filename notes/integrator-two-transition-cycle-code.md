@@ -166,14 +166,19 @@ The row \(\rho\) must not be silently treated as a tiny A05 row. A08's common-\(
 
 ## Source pins
 
-- Main synthesis before this update: integrator synthesis at main SHA e37b74885d4fc5d47c09ec40bcd9a8ce9c8b044d.
+- Main integration base before this cycle-code update: main SHA ff0c53 (the later §7–8 updates are on main).
 - A03 transition-sum code: branch research/a03-resultant-energy, head afe6d4f7d0.
 - A04 row covariance: branch research/a04-defect-graph, head d2b2b67954.
 - A05 physical cycle / common determinant: branch research/a05-deterministic-core, head 1bd2c3dd46.
 - B01 line-label phase/lift dichotomy: branch research/aux-b01-height-lattice, head 8f6f122e0e.
-- B02 exact second digit: branch research/aux-b02-conic-lift, head eea72f5e38.
-- B04 same-cycle holonomy: branch research/aux-b04-cycle-monodromy, head 48289b8444.
-- B10 zero-mode and Vieta audits: branch research/aux-b10-compatibility-audit, head 4032ca08fe.
+- B03 moving exceptional locus: branch research/aux-b03-moving-exceptions, head d53b7cb04401c26cef8fa5a1a6afa431df18ab18.
+- B06 large-step chord AP: branch research/aux-b06-chord-progressions, head f4064158d519d9c8c82a625c88d69fd9a8d502a7.
+- B07 near-N two-prime repeat cut: branch research/aux-b07-transverse-open-records, head fca68848c7f4d40639fe155d6df797081269eced.
+- B08 rational line-direction square/cube-class criterion: branch research/aux-b08-switch-extremizers, head f8880a70e094ca7fe807e1d73e6e78a06a99b05d.
+- B09 colored-conic external theorem audit: branch research/aux-b09-anchored-conic-incidence, head 432addd9fd7b6e0120d8c5d3005122e939c22e4f.
+- B02 exact second digit: branch research/aux-b02-conic-lift, head 64e6eb6239bb2b1845fd4bd48e7775b2e57ae7f4.
+- B04 same-cycle holonomy: branch research/aux-b04-cycle-monodromy, head e6a2d6cdde9e731edc3c41abf85726adfe81a051.
+- B10 zero-mode and Vieta audits: branch research/aux-b10-compatibility-audit, head c0cb7d9c42f6fd9197240d3d253d68c91044d158.
 
 
 ## 7. Adjacent cross-transition row collisions are removable at subpower cost
@@ -262,4 +267,4 @@ P(d_i)-P(c_{i+1})\equiv \rho_{i+1}-\rho_i\not\equiv0\pmod p
 \]
 is a \(p\)-unit. No same-row pair remains within one extracted cycle. The only remaining \(B_{\rho,\rho}(t/p)\) interactions are between different packed cycles; the conflict thinning makes such equal-row records disjoint in all four physical roots.
 
-B04 may use the globally rainbow \(\rho\)-word when comparing return maps. It must still retain the common exact \((p,t,T)\), the tangent-refined Jacobi colour, and the physical lifts. The weighted fixed-lag same-row operator is not yet bounded, and no signed cancellation or scalar-eighth closure is claimed.
+The B04 tangent-refined color \((\Omega/g,\ell)\) has its own subpower rooted fibre on both finite and infinite tangent charts. Since its conflict relation and the new \(\rho\)-equality relation each have subpower local parameter, they can be added simultaneously to A05's existing Janzer conflict palette. Thus each packed cycle can be required to be rainbow in both \(\rho\) and \((\Omega/g,\ell)\), as well as the existing A05 labels. B04 may use this joint non-cocyclic cycle code when comparing return maps. It must still retain the common exact \((p,t,T)\) and physical lifts. The weighted fixed-lag same-row operator is not yet bounded, and no signed cancellation or scalar-eighth closure is claimed.

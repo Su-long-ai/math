@@ -447,3 +447,12 @@ Latest branch negative control: B10 checkpoint 05 exhibits four high-height root
 ### Stronger cycle consequence
 
 The same-\(\rho\) conflict thinning gives local forbidden-edge parameter \(s=1\) at every graph vertex. Apply the conflict version of Janzer's even-cycle theorem with equality of \(\rho\) included as a forbidden relation, alongside A05's existing palette. Each extracted cycle is then globally rainbow in \(\rho\); edge deletion preserves the condition, so the packing can be repeated. The remaining same-row operator is supported only on pairs from different cycles, which are root-disjoint.
+
+
+## Latest auxiliary branch snapshot — 2026-12-02
+
+B03's genus-two moving exceptional locus and \(21n\) fixed-\(\Sigma\bmod p\) slice are proved, but the projective height \(H_{\mathcal E}(\mu,\nu)\) is not yet B01's primitive-gap height. B06 proves only one supplied normalized-chord AP bound, not a bank bound. B07's near-\(N\) two-prime saving is conditional on a p-matching and uniform q-bank. B08's line direction criterion is square-product plus cube-class; finite scans are not global. B09's audited incidence theorems do not attach to the exact colored one-record lift. Do not overstate any of these as main closure.
+
+B04 now has both finite and infinite tangent charts for the rooted Jacobi color. B10's high-height subgroup cycles are a modular identity negative control only: they fail common exact \((p,t,T)\). B02's current infinite positive-root depth-one family and \(\Omega\) regression are verified on its branch.
+
+The main integrator has added a cross-transition row \(\rho\) whose equality is a Janzer forbidden-edge relation with local parameter one after thinning. Use it together with B04's \((\Omega/g,\ell)\) tangent color to extract cycles rainbow in both; the remaining weighted same-row operator is cross-cycle and root-disjoint. Keep common exact \((p,t,T)\), midpoint \(\Sigma\), and original row weights. Main proof remains OPEN.
