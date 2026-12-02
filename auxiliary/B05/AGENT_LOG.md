@@ -52,6 +52,10 @@
 - Added and ran a deterministic finite regression with 200 random integer cubics of both leading-coefficient signs.
 - It verifies the exact identity 27a²P(x)=(3ax+b)^3+(9ac-3b²)(3ax+b)+(2b³-9abc+27a²d), the phase identity after the line normalization, and the beta-direction Lipschitz thickening used in (1).
 
+## 2026-12-02 — dyadic support qualification
+
+- The fixed-cubic affine normalization produces an arbitrary sparse support in [1,O_P(M)], not necessarily one dyadic block. The external import gate now explicitly allows O(log M) block decomposition if the announced theorem is block-local; the line-slice transfer is applied blockwise with logarithmic losses.
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A).  
