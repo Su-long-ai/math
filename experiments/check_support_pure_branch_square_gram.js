@@ -26,15 +26,16 @@ function squareTests(X,Y,A,B){
  return {psi,Q:Q1*Q2};
 }
 for(const E of [[49,37,28,45],[1,2,3,13],[55,85,93,87],[9,18,20,5],[1,4,2,3]]) squareTests(...E);
-const C3=new Map(),C4=new Map();
+const T7=(X,Y,A)=>product(T3(X,Y,A),T4(X,Y,A));
+const C3=new Map(),C4=new Map(),C7=new Map();
 for(let X=1;X<=19;X++)for(let Y=1;Y<=19;Y++)for(let A=1;A<=19;A++){
  if(new Set([X,Y,A]).size<3)continue;
- for(const [t,map] of [[T3,C3],[T4,C4]]){
+ for(const [t,map] of [[T3,C3],[T4,C4],[T7,C7]]){
   const key=t(X,Y,A).join();map.set(key,(map.get(key)||0)+1);
  }
 }
-const maxima=[Math.max(...C3.values()),Math.max(...C4.values())];
-check(maxima[0]<=6&&maxima[1]<=24,"actual integer front inverse capacities");
+const maxima=[Math.max(...C3.values()),Math.max(...C4.values()),Math.max(...C7.values())];
+check(maxima[0]<=6&&maxima[1]<=24&&maxima[2]<=210,"actual integer front inverse capacities");
 
 function cmul(a,b,p){return product(a,b).map(x=>mod(x,p));}
 function cpow(a,e,p){let r=1;for(;e;e>>=1,a=mod(a*a,p))if(e&1)r=mod(r*a,p);return r;}
@@ -88,7 +89,18 @@ for(const prime of [p,q]){
 }
 check(squareTests(...C).psi===204**2,"true exact-square switch on same marked eight roots");
 check(squareTests(1,4,2,3).Q===8**2,"exact real rational quadratic score-branch fixture");
-const result={maximum_integer_front_collisions:maxima,complete_CRT_grams:gramSummary,
+// A genuinely common NONRATIONAL branch field on the original same eight roots.
+const E=[20,19,3,8],F=[10,16,26,24],p2=41,q2=223;
+const T2=level(E),u2=score(E)-score(F);
+check(T2===656&&level(F)===T2&&T2%p2===0&&u2===4237&&u2%q2===0,
+  "true common-field original marks");
+const de=squareTests(...E).psi,df=squareTests(...F).psi;
+check(de===5*40**2&&df===5*32**2&&de*df===6400**2,
+  "two genuine distinct physical switches have the same moving quadratic field");
+for(const l of [p2,q2])check(new Set([...E,...F].flatMap(x=>[mod(x**3,l),mod(-(x**3),l)])).size===16,"same-field pair is not a signed-score alias");
+const s0=score(E)+E[2]**3,c0=score(F);
+check(T2===s0-E[3]**3&&u2===s0-c0-E[2]**3,"two original divisor labels genuinely one-sided in resliced cells");
+const result={maximum_integer_front_collisions:maxima,common_nonrational_field_fixture:{p:p2,q:q2,t:T2,field_squareclass:5},complete_CRT_grams:gramSummary,
  original_prime_marks:[p,q],true_native_level:-2177,first_shape_discriminant_square:41616,
  separate_true_score_branch_square:64};
 if(typeof console!=="undefined")console.log(result);

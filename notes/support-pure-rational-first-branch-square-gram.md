@@ -271,6 +271,100 @@ loss rather than a subpower, the same
 comparison needs the corresponding
 slack.
 
+## 3a. Independence of the two exact branch fields on each of the same two blocks
+
+This is another use of the same Gram, not a transfer
+to arbitrary residue-field splitting. On either
+block let \(\Theta\) be its pure cubic-branch class
+and \(\Pi=(3K^2+(m-h)^2)(3K^2+(m+h)^2)\) its
+quadratic-score-branch class. The respective
+nonspecial finite exact branch polynomials
+have discriminants in these square classes.
+The tests may use \(\Theta,\Pi\), or
+the product \(\Theta\Pi\) on the first block.
+
+Indeed \(T_{3,U}T_{4,U}\) is a squarefree
+monic degree-seven front polynomial away
+from the previous gates, with bounded
+coefficient fibres: assign a three-root
+subset to \(T_{3,U}\), then use its
+six-front bound. For the squarefree
+check, its literal root \(A\) is real and
+cannot equal a nonreal \(T_{4,U}\) root
+on the distinct front. Sharing either
+other root with one \(T_4\) factor over
+\(\mathbb Q\) would share its conjugate
+and make the two monic quadratics equal.
+For the \(B-Y\) quadratic, comparing
+sums forces \(A=X\), excluded. For
+the \(B-X\) quadratic it forces
+\(2A+Y=3X\), where the respective
+discriminants are \(-15(A-X)^2\)
+and \(-27(A-X)^2\), different.
+Thus its extra bad-reduction primes
+also attach to nonzero bounded-height
+coefficient tests.
+
+Multiplying each row by an arbitrary
+one-sided sign of its actual front
+does not increase the Gram bound.
+Multiplying by an arbitrary one-sided
+sign of the actual back replaces the
+back histogram by a signed one
+bounded in absolute value by \(G_m\).
+In particular either \(\Theta\), \(\Pi\),
+or both, on the **second** block
+\((C_1,C_2,V,W)\) is a back test:
+\(C_1,C_2\) are public cell data.
+Apply the same exact-square theorem
+to any product of a nonempty subset
+of the four classes on the two blocks,
+swapping the blocks if necessary.
+On the original positive excess
+outside a power-small deletion,
+all four classes are independent
+in \(\mathbb Q^\times/\mathbb Q^{\times2}\).
+For example two moving branch
+quadratic fields cannot be exactly
+the same, even if both are nontrivial.
+Allowed signs with zeros are harmless:
+on the exact nonzero-square event
+the one-sided integer factors and their
+products have polynomial height, and
+only \(O(1)\) test-prime exceptions.
+
+More generally they are independent
+relative to the span of the original
+nonzero \(t,u=a-c,p,q\), in the
+following precise sense: the records where a nonempty
+product of branch classes equals any
+product of those four classes modulo
+rational squares form a power-small
+fraction of the original retained
+labelled mass.
+In this reslicing
+\(t=s_0-P(B)\) is back-only and
+\(u=s_0-c-P(A)\) is front-only.
+The original \(p\) and \(q\) are
+selected from these respective
+one-sided nonzero divisors.
+Index their bounded large-prime
+lists by increasing prime (unused
+indices simply have zero tests).
+For each fixed pair of indices the
+extra factors \(t,u,p,q\) are thus
+one-sided tests in the very same
+calculation. There are boundedly
+many indices at the original
+polynomial prime scales, and
+the finite collection of square
+relations costs the same power
+saving. This does not assert that
+\(t,u,p,q\) themselves are independent
+classes. It also does not assert
+independence of their splitting
+at the originally attached \(q\).
+
 ## 4. Rebuilding permitted native arcs before q
 
 Let \(I=(p,t,R)\) range over the
