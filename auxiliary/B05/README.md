@@ -52,3 +52,8 @@ The cover cost is now explicit, including the true-chord repeat budget and its a
 
 The November 9, 2026 Princeton seminar by Dominique Maldague announces an arbitrary-coefficient sharp (ell-infinity,L9) estimate and high-amplitude eighth-moment bounds; the work is still in preparation and no exact theorem has been imported. The published Jeong–Oh/Maldague–Oh 3D moment-curve estimates are relevant but do not directly bound the one-dimensional slice x1=x2=0.
 
+
+## New 2D-to-1D transfer
+
+A proved beta-thickening lemma reduces every fixed cubic sparse sum to a line slice of a two-dimensional cubic Weyl sum. A dyadic line eighth moment is bounded by (nN/V) times the corresponding 2D high-amplitude eighth mass. At M~n², the external 2D theorem would need high-amplitude mass O(M^epsilon n²V) per scale to close the n^5 target. The theorem announced at Princeton is still unpublished, so this is a conditional route, not an imported result.
+
