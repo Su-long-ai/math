@@ -116,6 +116,15 @@ def edge_data(D, C, A, B):
     Omega = (A-B)*q(C,D) - (C-D)*q(A,B)
     phase = (Omega * inv(g)) % P
 
+    # Full A05 palette coordinates (h is the remaining collision).
+    h = D-C-B+A
+    A05_A = (D-C)*(A-B)
+    A05_B = (D-B)*(A-C)
+    A05_C = (D+A)*(C+B)
+    A05_R = A05_A*A05_B
+    j, k, S, U = D-C, A-B, D+C, A+B
+    A05_N = j*S*S+k*U*U
+
     return {
         "D": D, "C": C, "A": A, "B": B,
         "support": tuple(sorted((A,B,C,D))),
@@ -126,6 +135,8 @@ def edge_data(D, C, A, B):
         "anchor_discriminant": anchor_discriminant,
         "g": g, "cross": cross, "Omega": Omega,
         "phase": phase, "ell": ell,
+        "h": h, "A05_A": A05_A, "A05_B": A05_B, "A05_C": A05_C,
+        "A05_R": A05_R, "A05_N": A05_N,
         "conic_residual": residual, "tangent_denominator": Qp,
     }
 
@@ -213,9 +224,13 @@ def verify_cycle(by_support):
     assert max(physical_roots) == 1367
 
     # Both switch ratios vary on all ten edges; all five colours are rainbow.
-    for key in ("alpha","beta","g","cross","phase","ell","Omega"):
+    for key in ("alpha","beta","g","cross","phase","ell","Omega",
+                "A05_A","A05_B","A05_C","A05_R","A05_N"):
         vals = [e[key] for e in edges]
         assert len(set(vals)) == 10, (key, vals)
+    h_values = [e["h"] for e in edges]
+    assert h_values == [23,203,71,71,71,-109,194,143,-154,-400]
+    assert len(set(h_values)) == 8 and h_values.count(71) == 3
     assert min(e["H1"] for e in edges) == 59
     assert min(e["H2"] for e in edges) == 37
     assert max(e["H1"] for e in edges) == 127
@@ -270,6 +285,12 @@ def verify_cycle(by_support):
         "cross": [e["cross"] for e in edges],
         "phase": [e["phase"] for e in edges],
         "ell": [e["ell"] for e in edges],
+        "A05_h": [e["h"] for e in edges],
+        "A05_A": [e["A05_A"] for e in edges],
+        "A05_B": [e["A05_B"] for e in edges],
+        "A05_C": [e["A05_C"] for e in edges],
+        "A05_R": [e["A05_R"] for e in edges],
+        "A05_N": [e["A05_N"] for e in edges],
         "anchor_discriminants": [e["anchor_discriminant"] for e in edges],
         "Omega": [e["Omega"] for e in edges],
         "turns": turns, "turn_gcd": turn_gcd,
