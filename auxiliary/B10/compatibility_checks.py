@@ -422,10 +422,20 @@ assert all(
 # B04's distinct fixed-(alpha,L) slice: hold the normalized shape, vary r.
 # The alternate Delta root is generally NOT the fixed-companion reflection.
 B08_A_mod = {root % B08_p for root in B08_root_set}
-B08_fixed_shape_alternatives = []
-for record in B08_records:
-    x0, y0, z0, w0 = record
-    x, y, z, w = (B08_n*v for v in record)
+B08_path_shape_data = []
+for edge_index in range(len(B08_path)-1):
+    path_x, path_y = B08_path[edge_index], B08_path[edge_index+1]
+    stored = next(record for record in B08_records
+                  if set(record[:2]) == {path_x, path_y})
+    if stored[:2] == (path_x, path_y):
+        oriented_record, sign = stored, 1
+    else:
+        sx, sy, sz, sw = stored
+        oriented_record, sign = (sy, sx, sw, sz), -1
+    x, y, z, w = (B08_n*v for v in oriented_record)
+    assert score((x, y, z, w)) == sign*B08_t
+    assert score((x, y, z, w)) % B08_p == 0
+
     r = (y-x) % B08_p
     alpha = ((w-z) * pow(r, -1, B08_p)) % B08_p
     L = ((z-x) * pow(r, -1, B08_p)) % B08_p
@@ -438,6 +448,8 @@ for record in B08_records:
         + 3*(alpha-1)*W*W
     ) % B08_p
     assert A2 != 0 and conic_value == 0
+
+    # The other root in B04's fixed-(alpha,L) Delta correspondence.
     Delta_alt = (-3*A1*W*pow(A2, -1, B08_p)-Delta) % B08_p
     assert Delta_alt != Delta
     r_alt = (Delta_alt * pow(3, -1, B08_p)) % B08_p
@@ -447,9 +459,19 @@ for record in B08_records:
         (x+(L+alpha)*r_alt) % B08_p,
     )
     assert all(root not in B08_A_mod for root in alt_roots)
-    B08_fixed_shape_alternatives.append((alpha, L, A2, alt_roots))
-assert len(B08_fixed_shape_alternatives) == 8
 
+    # In the pure-cube split case this alternative branch is homogeneous
+    # in the anchor. Exhaust all 300 possible anchors in A, not only this edge.
+    coeffs = tuple((root*pow(x, -1, B08_p)) % B08_p for root in alt_roots)
+    anchor_hits = []
+    for index in range(1, B08_n+1):
+        anchor = (B08_n*index) % B08_p
+        if all((coefficient*anchor) % B08_p in B08_A_mod
+               for coefficient in coeffs):
+            anchor_hits.append(index)
+    assert not anchor_hits
+    B08_path_shape_data.append((path_x, path_y, sign, alpha, L, A2, coeffs))
+assert len(B08_path_shape_data) == 8
 # ---------------------------------------------------------------------------
 # 10. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
 # ---------------------------------------------------------------------------
@@ -541,7 +563,7 @@ print("A08 Jacobi phase Omega_cofactor/g is constant:", cofactor_ratios[0])
 print("A08 mixed resultant transitions: 105 distinct exact values")
 print("fixed-companion Vieta branch tests: 1000 conics and cycle words PASS")
 print("B08 depth-one cycle: p||t, 8 unique supports, 24 physical roots; reflection has no positive lift")
-print("B08 B04 fixed-(alpha,L) alternative branches: 8/8 have no root-set lift")
+print("B08 B04 fixed-(alpha,L) alternative branches: 8/8 shapes have no lift for any of 300 anchors")
 print("A08 physical affine switches: 4950 pairs share one quadratic W_square character")
 print("abstract potential-code model: hybrid L2 =", hybrid_energy, "but beta=0 =", zero_mode)
 print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
