@@ -846,6 +846,6 @@ The coefficient obstruction and the \(q_0=0\) positivity branch passed an exact-
 
 ### UPDATED NEXT
 
-Classify the at-most-two reducible center curves per source. Their factorization is linear in \(z\): either integer divisibility restricts \(H\) to divisor-many values, or a polynomial branch \(z(H)\) of degree two remains. On that branch \(q_1(H)\) is also quadratic; the two pair-gap squares are quadratic polynomials. If either is nonsquare, the conic point bound is target-scale; if both are squares, all four roots are affine in \(H\), and A09's affine-line cubic-level cut pays the line stratum.
+Classify the at-most-two reducible center curves per source. Their factorization is linear in \(z\): either integer divisibility restricts \(H\) to divisor-many values, or a polynomial branch \(z(H)\) of degree two remains. On that branch \(q_1(H)\) is also quadratic; the two pair-gap squares are quadratic polynomials. If either is nonsquare, the conic point bound is target-scale; if both are squares, all four roots are affine in \(H\). At least one coordinate varies nontrivially with \(H\), so its intersection with \(A\) has at most \(n\) points; this branch is also pointwise target-scale. A09's global line-pair theorem is not used for source-to-target pairs.
 
 Then use the per-source center-fibre estimate with A02's hybrid exact-shift energy. The global \(\beta=0\) aggregation remains OPEN.
