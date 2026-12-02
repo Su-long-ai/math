@@ -1,0 +1,38 @@
+# A q-adaptive arithmetic estimate on an actual six-root prefix of the original eight-root rectangle
+
+For every fixed cubic, fix two actual blocks \(e=(x,y,u,v), e'=(x',y',u',v')\) on the same exact level \(t=f(x)-f(y)-f(u)+f(v)\). Write \(a=f(x)-f(y)\), \(a'=f(x')-f(y')\). Assume the fully distinct eight-root branch; more generally only nonzero fan gaps and an off-diagonal terminal \(v\ne v'\) are needed. Let \([g]\) denote the signed rational squareclass of the nonzero integer gap \(g\). A window of integers is not an input to the following estimate. It is uniform in height up to \(M^{o(1)}\).
+
+For each pair of actual exposed centers \(x,x'\) allow a nonnegative relation \(A_{x,x'}\) on pairs of squareclasses of \((x-y,x'-y')\), with \(\ell^2\)-operator norm at most \(J_1\). After the FOUR actual roots \(x,x',y,y'\) have been exposed, allow another nonnegative relation \(B_{x,x',y,y'}\) on the classes of \((x-u,x'-u')\), with norm at most \(J_2\). These may be unrelated matrices and may test different functions of their own squareclasses. Then the number (or total nonnegative weight) of all such original scalar-equal records, with retention weighted by \(A([x-y],[x'-y']) B([x-u],[x'-u'])\), is at most
+\[
+                           M^{o(1)} n^4 J_1J_2.                    \tag{1}
+\]
+In particular the second kernel can also read **the genuine switched prime \(q\mid a-a'\ne0\)**, without multiplying (1) by the size of the prime bank: once the four actual first-chord roots are known, \(q\) has only divisor-many possible values. This is a stronger timing permission than assigning a different arbitrary kernel after seeing the other six roots. One may leave the native prime \(p\mid t\ne0\) unexposed until the end, where it too has divisor-many choices. Norm bounds are uniform over the permitted prefix, but the kernels need not be reusable across other prefixes.
+
+**Proof.** For \(x\in A\) let \(b_x(c)=\#\{y\in A:y\ne x,[x-y]=c\}\) and \(s_x=\sum_c b_x(c)^2\). Then
+\[
+                              \sum_x s_x\ll M^{o(1)}n^2.
+\]
+Indeed equal tails cost \(n^2\). For distinct \(y,z\) signed-class equality is \(x-y=c r^2,\ x-z=c u^2\) with squarefree \(c\). Thus \(z-y=c(r-u)(r+u)\ne0\). Divisor-many triples determine \(c,r,u\), hence \(x\). The same estimate is the first colored-star input in [the independent one-class energy calculation](support-actual-gap-squareclass-energy.md).
+
+For fixed \(x,x',y,y'\), the total weighted choices of \(u,u'\) are at most \(J_2\sqrt{s_xs_{x'}}\), by the operator norm applied to the two true \(b\)-vectors. This bound does not depend on which values \(y,y'\) were selected. For the other two leaves the corresponding bound is \(J_1\sqrt{s_xs_{x'}}\). There are consequently at most \(J_1J_2 s_xs_{x'}\) weighted length-two stars for the two actual centers. Sum over both centers. For each six-root prefix the scalar-equality equation prescribes \(f(v)-f(v')\). A nonzero prescribed value has divisor-many true chord realizations; if zero, off-diagonal solutions of the fixed cubic have boundedly many actual realizations (after depression \(v^2+vv'+v'^2=-\kappa\)). This proves (1). A common-diagonal terminal on which this last estimate fails is not silently included in (1). Shared roots in an original eight-root problem have the separate seventh/sixth-moment budgets; for a common anchor-independent label dictionary see also the two-label energy argument.
+
+If the FIRST arm is entirely unrestricted, replace its bound at fixed centers by \(n^2\), count the second arm by \(J_2\sqrt{s_x s_{x'}}\) as before and use \((\sum_x\sqrt{s_x})^2\le n\sum_xs_x\). This gives the separate bound
+\[
+                            M^{o(1)} n^5 J_2.                     \tag{2}
+\]
+Here the second relation can still depend on both COMPLETE actual native first chords and their genuine switched prime, not just on their shared color. Multiplication of squareclasses by a given nonzero class (which may be chosen from this prefix) is a permutation of norm one; a list of \(J\) such multipliers has norm at most \(J\). More generally both row and column degrees bounded by \(J\) suffice. Arbitrarily bounding only row degree does not give this Schur estimate.
+
+On the original positive two-color atom all four old inverse pads and the single external \(n^{-4}\) remain: an individual unweighted atom after normalization is at most \(P^2Q^2/n^{12}\). Both marks attached at the stated stages cost only \(M^{o(1)}\). Thus (1) pays the original \(n^{5+\delta}\) excess if \(J_1J_2\le n^{1+\delta-\xi}\), (2) if \(J_2\le n^{\delta-\xi}\). No signed term was dropped before positive extraction. This argument also works after relabeling to let the first four roots attach the native prime instead; do not then assume the other prime is already known to the same second kernel. An extra readable side-information label should be counted if it is not determined by the exposed prefix up to subpower ambiguity. An unconstrained Legendre sign at \(q\) is not a bounded-degree relation on signed integer squareclasses.
+
+**Both primes, but only common data.** There is a complementary weighted bound when a relation instead reads both \(p,q\) and common \(p,t,q,s\) bucket data before comparing full gap classes. Let \(D(e)=[(x-y)(u-v)]\), and split the vector of edges at each \((p,t,q,s)\) by \(D(e)\) and any additional own-edge labels (including its native row \(g=a_e\bmod p\)). Use the actual native weight \(w_e=1/H_{p,g}\) in these vectors and keep \(1/(H_{q,s}H_{q,s-t})\) outside their square. Distinct edges are original physical records; no multiplicities are reset. Before weights, the sum of the corresponding squared column entries over all these cells is at most
+\[
+                  M^{o(1)}(n^5+Q n^4).                           \tag{3}
+\]
+For any pair counted in the square, \(t\) is the same, \(D(e)=D(f)\), and if \(a_e\ne a_f\) the actual \(q\) is a divisor of their nonzero difference while \(p\mid t\ne0\). The [one-class energy theorem](support-actual-gap-squareclass-energy.md) gives \(M^{o(1)}n^5\) such pairs over all levels. If the exact scores agree, fixing \(e\) and its level leaves divisor-many \(f\) with both actual chord scores prescribed, and now all \(Q^{1+o(1)}\) possible \(q\) must be paid. Extra label splits can only shrink the squared sum. Multiplying by both old pad floors and the external normalization shows that any pointwise nonnegative Schur kernel of norm \(J\) on these refined labels, free to vary with the entire common cell, has normalized mass
+\[
+                    \ll M^{o(1)}\,\frac{P^2Q^2}{n^{12}}\,
+                                J(n^5+Q n^4).
+\]
+At \(Q=n^{1+\mu}\), a uniform \(J\le n^{\delta-\mu-\xi}\) therefore pays. For a one-sided *list* of \(J\) labels per first physical record without bounded indegree, weighted Cauchy with (3) instead gives \(\sqrt{J S L_2}\), with \(S\) the full positive squared common-pool sum under consideration and \(L_2\) its squared label-entry bound under the same weight convention; its use requires comparison to that SAME \(S\), not to a smaller unrelated retained subsum. The outer original score collision is never counted twice. These are bounds on forecastable original sectors; a low-complexity relation on arbitrary correlated integer squareclasses has not been forced.
+
+[Exact finite check](../experiments/check_support_adaptive_true_gap_star.js) verifies the true \(p=11783,q=12853\) eight-root and the time at which \(q\) is available, checks an actual second-arm multiplier changing with the first four roots, and recomputes both center-energy bounds on a noninterval support.
