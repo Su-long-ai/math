@@ -61,6 +61,12 @@
 - The Stanford April 16 Maldague lecture explicitly formulates the variable-coefficient problem as a two-dimensional sum over (x1,x2) with phase x1*k+x2*k^3, confirming the natural 2D interpretation of the Princeton/Wooley comparison.
 - Checked the speaker's linked arXiv author search: 22 listed papers, with no public cubic-Weyl manuscript matching the November work-in-preparation at audit time.
 
+## 2026-12-02 — main-integrator cross-check
+
+- Re-read the current main integrator synthesis: its primary route is now the one-prime/one-carry tiny-row cell, fixed primitive determinant T, common lifted-root shift and edge-disjoint fully rainbow cycles; carry-only phases are closed, cofactor-chirp/cycle-trace is live.
+- The row-color Jacobi bridge reduces a fixed Omega/g phase to at most two gap ratios, but A08 gives a linear-size fixed-ratio boundary. The required target is superlinear reuse exclusion or aggregate signed correlation.
+- B05's one-chord H estimate is not yet an estimate for this two-transition cofactor/cross-code object. Keep B05 parallel and do not claim main-proof integration.
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A); exact fixed-cubic normalization to a 2D line slice; beta-thickening transfer; 200-case algebraic/phase regression.  
