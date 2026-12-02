@@ -228,3 +228,54 @@ for(const H of [101n,401n,1601n]){
   }
   console.log('three independent actual odd valuations',JSON.stringify(vals));
 }
+
+function projectedLine(A,B,k){
+  const d=gcd(B[0]-A[0],B[1]-A[1]), a=(B[0]-A[0])/d,b=(B[1]-A[1])/d;
+  const [u,v]=A;
+  const coeff=[u**3n-v**3n+k*(u-v),3n*(a*u*u-b*v*v)+k*(a-b),3n*(a*a*u-b*b*v),a**3n-b**3n];
+  check(a!==0n&&b!==0n&&gcd(a,b)===1n,'nonprimitive/nonvarying actual line');
+  const ev=t=>coeff[0]+coeff[1]*t+coeff[2]*t*t+coeff[3]*t*t*t;
+  check(ev(0n)===A[0]**3n-A[1]**3n+k*(A[0]-A[1])&&
+    ev(d)===B[0]**3n-B[1]**3n+k*(B[0]-B[1]),'projection lost actual score');
+  return {coeff,d,a,b,ev};
+}
+function crit(c,offset,p){
+  const [u,v,w,A]=c,y=u+offset;
+  // Polynomial in W: discriminant of G(T)+offset-W as a polynomial in T.
+  if(A===0n)return [mod(v*v-4n*w*y,p),mod(4n*w,p)];
+  return [
+    mod(w*w*v*v-4n*A*v**3n-4n*w**3n*y-27n*A*A*y*y+18n*A*w*v*y,p),
+    mod(4n*w**3n+54n*A*A*y-18n*A*w*v,p),mod(-27n*A*A,p)];
+}
+function polyRem(a,b,p){
+  const x=a.slice(), degree=t=>{while(t.length&&t[t.length-1]===0n)t.pop();return t.length-1;};
+  const j=degree(b), e=b[j];
+  let inv=1n;while(mod(inv*e,p)!==1n)inv++;
+  while(degree(x)>=j){
+    const i=degree(x),c=mod(x[i]*inv,p);
+    for(let k=0;k<=j;k++)x[i-j+k]=mod(x[i-j+k]-c*b[k],p);
+  }
+  return x;
+}
+function coprimePoly(a,b,p){
+  while(b.length){const c=polyRem(a,b,p);a=b;b=c;}
+  return a.length===1;
+}
+for(const [R,S,k] of [[prior[0],prior[1],6n],[rawCubeRow(5n),rawCubeRow(6n),0n]]){
+  const p1=projectedLine(R.l[0],S.l[0],k),p2=projectedLine(R.l[1],S.l[1],k);
+  const L=p1.ev(0n)-p2.ev(0n);
+  check(L!==0n&&p1.ev(p1.d)-p2.ev(p2.d)===L,'wrong genuine horizontal plane');
+  check(p1.coeff[3]!==0n&&p2.coeff[2]!==0n,'invalid leading scores');
+  if(k===0n)check(p2.coeff[3]===0n&&p2.a===p2.b,'not the genuine mixed cubic/quadratic');
+  let good=0n;
+  for(const p of [5n,7n,11n,13n,17n,19n,23n,29n,31n,37n,41n,43n,47n,53n,59n]){
+    const lc=p2.coeff[3]===0n?p2.coeff[2]:p2.coeff[3];
+    if((p1.coeff[3]*lc)%p===0n)continue;
+    // G1(t1)=W, G2(t2)=W-L on the horizontal equation.
+    const g=crit(p1.coeff,0n,p),b=crit(p2.coeff,L,p);
+    if(coprimePoly(g,b,p)){good=p;break;}
+  }
+  check(good!==0n,'expected a genuine smooth horizontal finite certificate');
+  console.log('actual lower lines horizontal smooth test',String(k),String(L),
+    p1.coeff[3].toString(),p2.coeff[3].toString(),good.toString());
+}
