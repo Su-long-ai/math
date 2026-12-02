@@ -12,7 +12,7 @@ This checkpoint follows the current main conic normal form in \`notes/support-tw
 Primary external sources:
 
 1. Ali Mohammadi, Thang Pham, Audie Warren, *A Point-Conic Incidence Bound and Applications over F_p*, arXiv:2111.04072; final publication in European Journal of Combinatorics, DOI: https://doi.org/10.1016/j.ejc.2022.103596. Relevant statements: Theorems 1.1–1.5, especially 1.1, 1.2, 1.3, 1.4 and 1.5.
-2. Misha Rudnev and Ilya D. Shkredov? **Correction: authors are Misha Rudnev and Ilya D. Shkredov?** The relevant paper is *On incidence bounds with Möbius hyperbolae in positive characteristic*, arXiv:2104.10534, DOI: https://doi.org/10.1016/j.ffa.2021.101978. Relevant statements: Theorems 1.1, 1.3 and 3.2, plus the explicit discussion of the 45-degree rotation obstruction in the introduction. The author line on the arXiv version should be used when preparing any formal bibliography.
+2. Misha Rudnev and James Wheeler, *On incidence bounds with Möbius hyperbolae in positive characteristic*, arXiv:2104.10534. Relevant statements: Theorems 1.1, 1.3 and 3.2, plus the explicit discussion of the 45-degree rotation obstruction in the introduction.
 3. Stevens–de Zeeuw Cartesian-product point-line incidence is used only as a comparison for the two-anchor line family; it is not asserted to close the current count.
 
 The source PDFs/pages were checked against theorem statements, not merely abstracts.
@@ -145,7 +145,7 @@ which is weaker than the direct \(O(n^3)\) bound.
 
 Rudnev–Wheeler Theorem 3.2 treats a Cartesian grid \(A\times A\) and a family of Möbius hyperbolae. Its incidence and rich-curve bounds are stronger in their intended regime. Theorem 1.3 treats translates of a fixed hyperbola, requiring \(|H|>|A|\) and \(|A|<\sqrt p\). The introduction explicitly notes that the Cartesian-product method does not cover even a 45-degree rotation of the hyperbola family.
 
-For fixed \(\alpha\), our conics share two points at infinity and can be made Möbius hyperbolae by one linear change of coordinates. However that change mixes \(Z\) and \(Y\), so
+For fixed \(\alpha\), our conics share two points at infinity and can be made Möbius hyperbolae by one linear change of coordinates. Theorem 3.2's incidence estimate is \(\sigma(A,H)\ll |H||A|^2/p+|A|^{1/2}|H|+\min(|A|^{7/5}|H|^{4/5},p^{1/3}|A|^{4/3}|H|^{2/3})\), with its rich-curve bound \(|H_k|\ll |A|^7/k^5\) for \(k>\sqrt{|A|}\). However that change mixes \(Z\) and \(Y\), so
 \[
 A_p\times A_p\longmapsto
 \{(L_1(Z,Y),L_2(Z,Y)):Z,Y\in A_p\}
