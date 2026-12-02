@@ -1,0 +1,6 @@
+# Peer joint fibres and the true resultant gauge
+
+- [Proof and attribution](../notes/support-peer-joint-fibre-and-resultant-gauge.md), [regression](../experiments/support_peer_resultant_gauge.js).
+- Peer Rev13 and dhw1225 fix the scalar defect and the product \(K\) of four physical cross gaps. This is not \(\Delta\Sigma\). With the first exact \(K\) and one midpoint increment a genuine *two*-edge path has divisor multiplicity. No all-\(K\) estimate follows.
+- On the prescribed-\(q\) clone graph the two transverse factors in \(K/J\) are vertex phases, \(J\) the two native gap product. For any actual signed edge weights, including \(1/N_g\), the \(K\)-character matrix has exactly the same singular values as the \(J\)-character matrix. The finite cycle test has nonconstant character phases and genuine unequal row weights.
+- Positive remaining question: bound the signed genuine \(J\) operator or the exact \(K\) menu for a fixed first block using information not invariant under this vertex multiplication. Do not transfer this independent-\(q\) obstruction to the native high-\(p\) Jacobi phase. Main e922027 still records the unrestricted scalar eighth as OPEN.
