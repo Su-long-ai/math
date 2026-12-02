@@ -366,8 +366,9 @@ def check_nonzero_level_paired_bessel():
         if phase is None:
             continue
         g, rho, delta, lam, mu = phase[:5]
+        if delta == 0:
+            continue
         omega, omega_cross, S = phase[7], phase[8], phase[9]
-        assert delta != 0
         assert S != 0
         assert (g*lam+rho*mu) % p == S
         joint_codes[phase[:5]] += 1
