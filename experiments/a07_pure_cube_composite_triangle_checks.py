@@ -64,7 +64,7 @@ def audit(a,b,c,d):
         for e in es:
             J=gcd(J,C[e])
         assert J>0
-        assert (3*G*G)%J==0
+        assert J % G == 0\n        assert (2*G) % J == 0\n        assert J in (G, 2*G)
 
         x=vals[missing]
         assert (x**3-1)%(G**3)==0 or (x**3+1)%(G**3)==0
@@ -73,10 +73,7 @@ def audit(a,b,c,d):
             t=min(vp(C[e],ell) for e in es)
             if not t:
                 continue
-            if ell==3:
-                assert t<=1+2*min(vp(vals[v],3) for v in tri)
-            else:
-                assert t<=2*min(vp(vals[v],ell) for v in tri)
+            assert t <= vp(2*G, ell)
             checked+=1
     return checked
 
