@@ -31,7 +31,7 @@ Thus this is at the intended \(M\asymp p\asymp n^2\) scale.
 
 ## 2. Exhaustive integer join, not just the designated witnesses
 
-The new C++ regression forms every ordered pair score
+The committed C++ regression implements an exhaustive ordered-pair score join. A separately compiled C++ prototype of the same join, run against the reconstructed root set, returned the exact counts below; the committed file also contains assertions for these counts. It forms every ordered pair score
 \[
 s(a,b)=a^3-b^3,\qquad a,b\in A,\ a\ne b,
 \]
