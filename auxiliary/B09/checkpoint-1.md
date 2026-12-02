@@ -7,7 +7,7 @@ Status: two primary theorem families audited; Cartesian lift and two-anchor pair
 
 ## 1. Scope and source pins
 
-This checkpoint follows the current main conic normal form in \`notes/support-two-switch-conic.md\` (main commit \`792af678b1bfa5c2c870be0521b5771879d0af8f\`). It does not replace the A09 weighted cross-code work or the A01/A03 energy work.
+This checkpoint follows the current main conic normal form in `notes/support-two-switch-conic.md` (main commit `792af678b1bfa5c2c870be0521b5771879d0af8f`). It does not replace the A09 weighted cross-code work or the A01/A03 energy work.
 
 Primary external sources:
 
