@@ -157,6 +157,12 @@ def paired_phase_code(p, K, x, y, z, w):
            * (4*(B-K)-r*r)) % p
     assert lhs == rhs
 
+    # A02's pair-square-sum coordinates Q(U)=x^2+w^2, Q(V)=y^2+z^2.
+    Q_U, Q_V = (x*x+w*w) % p, (y*y+z*z) % p
+    assert (omega + omega_cross)**2 % p == (
+        (s-r)**2 * (2*Q_U-s*s) * (2*Q_V-r*r)
+    ) % p
+
     return (g0, rho, lam, mu, alpha, beta, omega, omega_cross)
 
 
