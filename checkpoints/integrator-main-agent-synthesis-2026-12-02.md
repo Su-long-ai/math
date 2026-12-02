@@ -402,3 +402,8 @@ The \(S=0\) Jacobi resonance is excluded on the current generic cell by the \(h\
 The B10 compatibility script's line-492 assertion that no two of three alternative roots can simultaneously be physical is false. At B08 anchor index 223, the alternative residues are \((49026,21557,17957)\bmod51343\), with physical membership \((0,1,1)\) and lifts 72900, 69300 for the latter two. Exhaustion still finds no anchor with all three alternatives, so only the weaker no-complete-alternate-edge conclusion survives. The main correction note and exact regression record this counterexample. B10 should remove the pairwise assertion and retain the no-full-edge test.
 
 The unrestricted scalar eighth remains **OPEN**.
+
+
+## 15. Mainline regression status
+
+The main support-regression workflow now includes the B09 paired Bessel nonzero-level test (with the zero-level records filtered before the nonzero-level assertion) and the B10 fixed-shape alternative-root correction. Both scripts were run locally and passed. The B09 owner-branch test still needs the same domain-filter correction; the mainline copy is intentionally separate until that branch is repaired.

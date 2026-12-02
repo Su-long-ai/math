@@ -36,6 +36,11 @@ E_8(P,A)\ll_{P,\varepsilon}M^\varepsilon |A|^5.
 
 Do not restart carry-only cycle phases, arbitrary rank-one chirp bounds, generic unweighted conic incidence, or abstract \(L^2\) alone. Main alone updates global HANDOFF/STATUS; owner branches keep their own logs. No local or auxiliary result by itself closes the scalar eighth.
 
+
+## Regression status
+
+Mainline CI now runs the B03 fixed-anchor lift-pair checks, B04 pure-cube and common-selector jet controls, B09 paired Bessel nonzero-level regression, B10 fixed-shape correction, and the existing support-path/turn-modulus checks. The corrected B09 and B10 tests also passed locally.
+
 ---
 
 # HANDOFF — Goldbach cubic-collision residual

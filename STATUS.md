@@ -1,6 +1,6 @@
 # STATUS
 
-## Latest integrator checkpoint — 2026-12-02 (main head 3ff1e74; latest B03/B04/B08/B09/B10 catch-up)
+## Latest integrator checkpoint — 2026-12-02 (main head 8d36fd9; latest B03/B04/B08/B09/B10 catch-up)
 
 [Main-agent synthesis and exact next frontier](checkpoints/integrator-main-agent-synthesis-2026-12-02.md). The unrestricted scalar target
 \[
