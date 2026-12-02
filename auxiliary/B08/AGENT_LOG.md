@@ -173,3 +173,16 @@ Do not edit global STATUS/HANDOFF from this branch.
 - This is the linear matching-side control; it does not contradict A05's superlinear row count. The remaining global question is whether a superlinear number of distinct low-height line directions can coexist in one heavy exact cell.
 - No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
 
+## 2026-12-02 continuation — complete Fermat-surface coordinates for the square/cube line gate
+
+- Found and read Elkies's complete rational parametrization of the Fermat cubic surface \(w^3+x^3+y^3+z^3=0\) (Harvard note: \`https://people.math.harvard.edu/~elkies/4cubes.html\`). This gives a global three-parameter coordinate system for every rational direction \(F(V)=0\), rather than searching four coordinates independently.
+- In symmetric parameters \((A:B:C)\), the four Fermat coordinates are \(G(A,B,C),G(-A,B,-C),G(-A,-B,C),G(A,-B,-C)\) for the explicit cubic \(G\) recorded in checkpoint 11. Under \(V=(w,-x,-y,z)\), the B08 square-product condition is the explicit double-cover equation \(U^2=\prod_{\epsilon}G(\epsilon_1A,\epsilon_2B,\epsilon_3C)\).
+- The tangent-generator cube-class condition from checkpoint 04 becomes a second equation \(Q_\pm^3F(W_\pm(A,B,C,U))=T\). Thus the global rational-line problem is reduced to an explicit double/cube cover over \(\mathbb P^2\); no rational-point classification is claimed.
+- The coordinate lines \(A=0,B=0,C=0\) factor exactly into opposite-pair or repeated-coordinate directions, so they are degenerate square-product components already covered by the paired-coordinate cleanup. The nondegenerate locus has \(ABC\ne0\).
+- The A08 direction corresponds to parameter point \((-559:-37:1470)\); the second known square-product direction corresponds to \((-201799:20461:379308)\). A bounded parameter scan \(\max(|A|,|B|,|C|)\le40\) found 12 nondegenerate square-product directions, all in the signed/projective orbit of the second known direction.
+- Durable:
+  - \`elkies_square_product_param_scan.py\`
+  - \`checkpoint-11-elkies-square-cube-cover.md\`
+- This is a new global coordinate reduction and a finite independent scan, not a proof of finiteness. The asymptotic \(\sqrt p/4\)-high family remains open.
+- No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
+
