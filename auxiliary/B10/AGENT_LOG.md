@@ -272,14 +272,155 @@ Applying this branch to every edge of a closed graph cycle merely gives the refl
 
 The exact physical lift is where this symmetry can break. For a pure cubic and \(A\subset[1,M]\), the integer reflected endpoints \((-y,-x)\) are negative and are not in \(A\). Their positive residues \(p-y,p-x\) are different integer lifts; replacing \(-y,-x\) by those representatives changes the exact cubic carries and must be checked against the same \(t,T\), not only the conic modulo \(p\). This puts the burden precisely on B02's next-digit/lift audit and B04's same-cycle root-membership argument. The committed regression checks the exact pure-cubic identity and confirms that the reflected endpoints leave the positive root set.
 
-## 7. Cross-workstream compatibility snapshot
+## 7. A02's mixed-resultant code and A05's affine center are the same coordinates
+
+Pin the latest same-record inputs:
+- A02 natural coordinates: blob \`ec91e0fb6ff0df5940d742a0fddc55e7a9f132cf\`.
+- A02 fixed-outer eight-fibre theorem: blob \`0e5e1df08a149c0219fa6aea6a7f4ead46e4dc8e\`.
+- A02 hybrid exact-shift energy: blob \`3a5ea24dc2240856891cdcf8435026679477eb75\`.
+- A05 fixed-\((\Delta C,\Delta\Tau)\) Jacobi operator: blob \`e0e64532f985d90335db83f9cfe66fcbe09ec276\`.
+- A05 affine-center fibre: blob \`062b146e9bc5f8bc8258e64a638d7c52c65a4fa5\`.
+- A05 discriminant sparsity / reducible classification: blobs \`00c5a835525e818bf0c916ba3f2b979dfb34477a\` and \`b705ea5d9b4f8bfb32d78e96a228ed6b2c166d41\`.
+- A05 square-neutral exceptional-mode payment: blob \`7d180c9bba93ec715d452f664282cb7e420c7936\`.
+
+For two same-level records, use A02's natural differences
+\[
+u=\Delta\Sigma,\quad v=\Delta h,\quad z=\Delta\Tau,\quad
+y=\Delta q,\quad \omega=\Delta\Omega.
+\]
+Its row/column increments are
+\[
+a_0=(u+v)/2,\quad b_0=(v-u)/2,\quad
+c_0=(z+y)/2,\quad d_0=(y-z)/2.
+\]
+The A05 Jacobi coordinates are exactly
+\[
+\Delta\mathcal A=3c_0,\qquad
+\Delta\mathcal B=-3d_0.
+\]
+Consequently,
+\[
+\Delta\mathcal A+\Delta\mathcal B=3z,\qquad
+-\Delta\mathcal A\Delta\mathcal B=9c_0d_0
+=\frac94(y^2-z^2)=W_\square.
+\]
+Thus A05's fixed Jacobi line \(s=3z\) and A02's secondary code \(W_\square\) are the sum and product of the **same two actual modular increments**. Fixing \((z,W_\square)\) leaves at most two ordered pairs \((\Delta\mathcal A,\Delta\mathcal B)\), the two roots of
+\[
+X^2-3zX-W_\square=0.
+\]
+On each such fibre, the character product is already constant:
+\[
+\chi(\Delta\mathcal A)\chi(\Delta\mathcal B)
+=\chi(-W_\square).
+\]
+The Weil/Jacobi cancellation in A05 therefore occurs across the different \(W_\square\)-fibres on one line \(a+b=3z\); it is not cancellation inside a fixed \(W_\square\)-bucket.
+
+A05's affine center is also exactly an A02 mixed-resultant coordinate:
+\[
+\Theta_{\mathbf Q}
+=\frac{\omega}{2}+\frac{3(y^2-z^2)}{8u}
+=\frac{\omega}{2}+\frac{W_\square}{6u}.
+\]
+A02's exact mixed-resultant identity becomes
+\[
+96\Delta_\square R
+=(v^2-u^2)(24h^2+24hv+u^2+7v^2)
++32u\Theta_{\mathbf Q}.
+\]
+So the affine center is not a fresh independent phase once the source, \(u,v\), and achieved mixed resultant are fixed.
+
+This agrees with A02's fixed-outer theorem: fixing the two actual outer pairs, then prescribing its \(b_0,\Delta_\square R,W_\square\), leaves at most eight inner transitions. The fixed outer pairs determine \(a_0,c_0\); \(b_0\) determines \(u,v\); \(W_\square\) determines \(d_0\) on the generic \(c_0\ne0\) branch, hence \(z,y\); and \(\Delta_\square R\) leaves at most two base \(h\)-values, each with at most four ordered root lifts. The resulting \(\Theta_{\mathbf Q}\) is then determined. This is a same-record refinement of the A05 24-fibre statement, not an independent second source of saving.
+
+**What this does not do:** neither the eight-fibre theorem nor the 24-fibre theorem bounds how many different \((b_0,\Delta_\square R,W_\square)\) / \((u,z,\Theta_{\mathbf Q})\) cells can occur. A02's fourth-scale bound \(N(u,z)\ll M^\eta n^4\) is per exact \((u,z)\); A05's discriminant result says at most two reducible \((u,\Theta)\) buckets per source, and every fixed bucket has \(n^{1+o(1)}\) targets. None gives an \(O(n)\)-size menu of all centers or a signed sum over them. The remaining aggregation is still the physical \(\beta=0\) problem.
+
+## 8. A08's real critical-height family has a constant quadratic \(W_\square\)-phase
+
+This is a stronger same-record stress test than the finite 15-record count. For
+\[
+X_r=pA_0+rv,\qquad
+v=(289,78,2809,2808),
+\]
+write
+\[
+S_v=\sum_i v_i^2=15864950,\qquad
+Q_v=v_1^2-v_2^2-v_3^2+v_4^2=71820.
+\]
+For two parameters \(r_0\ne r_1\), put \(d=r_1-r_0\), \(R=r_1+r_0\). Direct polarization gives
+\[
+\Delta\Tau
+=d\bigl(2p\,S_{A_0,v}+S_vR\bigr),
+\]
+\[
+\Delta q
+=d\bigl(2p\,Q_{A_0,v}+Q_vR\bigr).
+\]
+Since \(W_\square=\frac94((\Delta q)^2-(\Delta\Tau)^2)\), reduction modulo \(p\) yields the exact factorization
+\[
+\boxed{
+W_\square\equiv C_*\,d^2R^2\pmod p,\qquad
+C_*=\frac94(Q_v^2-S_v^2)
+=-566305830877725.
+}
+\]
+Also
+\[
+\Delta\Tau\equiv S_vdR\pmod p.
+\]
+For good primes \(p\) and \(1\le r_0<r_1\le\sqrt p\), both are nonzero, and therefore
+\[
+\boxed{\chi_2(W_\square)=\chi_2(C_*)}
+\]
+for **every** pair of parameters. The character value may depend on \(p\) (\(-1\) at \(p=10007\), \(+1\) at \(p=100019\)), but it is constant across all switches at that prime.
+
+The committed regression checks all \(4{,}950\) pairs among \(r=1,\ldots,100\) at \(p=10007\), including the exact \(W_\square\) and \(\Delta\Tau\) factorizations. On the 15-record root-score-injective subfamily with common \((p,t,T)\) and common lift, the 105 unordered record-pairs additionally have:
+- 105 distinct exact outer-score shifts and 105 distinct residues modulo \(p\);
+- nonzero \(\Delta\Tau\bmod p\);
+- the same quadratic character \(\chi_2(W_\square)=-1\);
+- distinct physical roots across the 15 records.
+
+Thus this is a genuine positive-root, critical-height, common-\(T\), common-lift example in which the nonexceptional quadratic-character phase is perfectly aligned across all available pair switches. It remains only a **linear** family of records (\(K\asymp\sqrt p\), \(n=4K\)); it is not a superlinear maximal-band cell and has no A05 rainbow cycle. It does not refute the main theorem. It does refute any attempt to get the missing global cancellation merely by saying that the quadratic character of \(W_\square\) must vary across exact shifts.
+
+## 9. The \(\beta=0\) gap survives all current local numerical bounds
+
+For clarity, there is also a code-level stress test (not a physical cubic-root counterexample). Take \(n=100\), \(m=n^2=10000\), \(p=10007\), and \(2m\) records of weight \(1/(2m)\), split into source and target copies indexed by \(i\). For each exact shift \(1\le\tau<m\), connect \(i\) to \(i+\tau\) whenever \(i+\tau<m\). Use scalar potentials
+\[
+C_i=\Sigma_i=i,\qquad \mathcal A_i=i,\qquad
+\mathcal B_i=2i,\qquad \Omega_i=0.
+\]
+Then each edge has
+\[
+\Delta C=\Delta\Sigma=\Delta\Tau=\tau,\quad
+W_\square=-2\tau^2,\quad
+\Theta_{\mathbf Q}=-\tau/3.
+\]
+Every source has degree one at each fixed exact shift; every fixed \((\text{source},u,z,\Theta_{\mathbf Q})\) fibre has size one; the code \((C,\mathcal A,\mathcal B)\) is injective; and \(\chi_2(W_\square)=\chi_2(-2)=-1\) on every edge.
+
+The hybrid coefficients are
+\[
+\nu(\tau,W_\square)=\frac{m-\tau}{4m^2}.
+\]
+They satisfy
+\[
+\sum_{\tau,W_\square}|\nu|^2
+=\frac{66656667}{32000000000000}
+< n^{-2},
+\]
+while the zero auxiliary frequency remains
+\[
+\sum_{\tau,W_\square}\nu
+=\frac{m-1}{8m}
+=\frac{9999}{80000}>\frac19.
+\]
+Every fixed-shift contribution is below A05's \(\sqrt p/n^2\) allowance. This proves that the local degree, atom, hybrid \(L^2\), center-fibre, and fixed-shift estimates do not *formally* imply a small \(\beta=0\) value. The missing input must use the exact polynomial relation among physical roots / natural moments, or the superlinear cycle structure. The model is not asserted to lift to actual positive integer cubic records.
+
+## 10. Cross-workstream compatibility snapshot
 
 ### A01–A09
-- **A01:** exact row self-bootstrap, fixed-translation character operator, and positive switching-frequency dispersion are proved; coherent signed alignment across many light exact switching frequencies remains open.
-- **A02:** fixed-pair-sum nonzero-norm fibres are divisor-sized and the zero-norm sector is \(M^{o(1)}n\); the live successor is the fixed-\(T\), \(p\)-unit physical determinant incidence.
+- **A01:** fixed-translation and endpoint-transition chirp frames are proved; the exact ΔC,ΔΤ Jacobi operator has √ p norm off the quadratic ΔΤ≡0 line, and the square-neutral exceptional line is physically paid. Phase-aligned rich-fan transfer is also proved. The remaining issue is the global β=0 / cross-shift aggregation, not a fixed-shift kernel.
+- **A02:** natural-coordinate and fixed-outer eight-fibre codes are proved; the exact-shift / assigned-prime hybrid energy is \(n^{-2+o(1)}\). It still does not control the physical \(\beta=0\) evaluation.
 - **A03:** the pinned-resultant tracker is dominant and a supplied degree-\(d\) tracker contains at most \(d\) complete score-row cubics; no extraction theorem produces such a tracker from the whole fan.
 - **A04:** the full cubic-modulus projector still loses \(K^{1/2+o(1)}\); the same-large-prime shifted-intersection estimate is missing.
-- **A05:** the maximal-band common-\(T\) cycle is the main structural bridge; fixed-\(T\) incidence or a row-normalized signed cycle trace remains open.
+- **A05:** the common-\(T\) rainbow-cycle packing remains available. Newer work proves the \(\Delta C,\Delta\Tau\) Jacobi square-root norm, pays its quadratic exceptional line, and gives a 24-fibre affine-center theorem with at most two reducible center buckets per source. The unresolved step is aggregation across exact outer shifts / centers at \(\beta=0\).
 - **A06:** anisotropic rank-three arithmetic closures concern a separate carrier; no same-record map into the A05 cycle has been established.
 - **A07:** the primitive conductor relation supports the \(T\)-normalization, but same-modulus coupling remains open.
 - **A08:** the two constructions above are sharp local/linear obstructions, not a superlinear cycle-rich counterexample.
@@ -290,18 +431,20 @@ The exact physical lift is where this symmetry can break. For a pure cubic and \
 - **B02:** checkpoint 01 proves the single exact next digit \(\kappa=t/p=uq-Jv\), the fixed-radius pivot/singularity classification, and a supplied-coordinate fibre bound for fixed \((\alpha,J,Q,\kappa)\). It also proves the crossed-pairing expression for \(\kappa\) is dependent, not a second condition. The true zero-pivot records cost \(O(nM^{o(1)})\) across all anchors, so they can be removed from A05's \(n^{1+\gamma-o(1)}\) family without losing superlinearity. The unresolved object is the aggregate support/multiplicity of \((J,Q)\) over a whole \((p,t,\alpha)\)-cell; the fixed-coordinate bound cannot be summed without controlling that support.
 - **B03:** fixed-\(\alpha\) conic bounds do not count the moving exceptional locus with \(\alpha\) varying with the actual anchor; no B03 checkpoint exists yet.
 - **B04:** now has a large supply of actual A05 edge-disjoint rainbow cycles to test, each with its own same-\((p,t,T)\), same-lift, six-root witness and globally distinct integer \(\Omega\) available after thinning. It must compose on one actual cycle at a time; the A08 taxicab raw \(C_4\) still fails companion-root properness. No B04 checkpoint exists yet.
-- **B05:** proves a level-by-level charged-cover inequality with multiplicity and uncovered-remainder costs, and pays all bands \(V\le n^{2/3}\) without a cover. Its prime-cube many-conductor example shows an \(O(1)\)-comb inverse is false even at \(M=n^2\), while the natural \(J\)-comb charge still pays the covered eighth. This is a separate Fourier-frequency carrier, not a same-\((p,t,T)\) physical-record or A05 cycle witness; the open task is an affordable conductor tree for arbitrary intermediate/high spectrum.
+- **B05:** now also proves a conductor-forest parent rule and the mixed local eighth / true-chord \(L^2\) interface with its repeat acceptance exponent. The arbitrary-input forest and uncovered intermediate spectrum remain open; this is still a separate Fourier-frequency carrier with no same-record transfer to A05.
 - **B06:** large-step normalized chord progressions are a different carrier; a bridge must retain the actual endpoints, quotient, and carries.
 - **B07:** its two-modulus open-repeat problem is explicitly not A01's near-\(n^2\) first-prime cell.
 - **B08:** must search variable-ratio, high-height exact integer records and distinguish cycles from matchings; do not duplicate A08's fixed-ratio affine family.
-- **B09:** an external modular-conic theorem must apply to the same arbitrary sparse physical roots at \(M\asymp p\asymp n^2\); generic Cartesian incidence bounds are insufficient.
+- **B09:** has audited MPW and Rudnev--Wheeler and constructed a sharp \(n^3\) uncolored modular obstruction. It explicitly lacks the first-prime label and one common exact-\(t\) row, so only a colored/weighted same-record theorem can advance the main route.
 
-## 8. Next discriminating work
+## 11. Next discriminating work
 
-1. Keep the corrected A08 common-\(T\) regression in B10 as a permanent sign/normalization test.
-2. Take the exact A05 cycle normal form and derive the B04 quadratic correspondence composition with every \(x_i,c_i,d_i\) retained. First test whether the resulting holonomy is an identity forced by \(\sum j_i=0\) and \(t/p\); if so, move to the next non-cocyclic coordinate rather than relabeling the same identity.
-3. Apply B01 high-height windows, B02's supplied-coordinate lift/pivot result, and B03 moving-anchor exceptions to those same edge records. For B02, first prove a power-saving or a superlinear obstruction for the aggregate \((J,Q)\)-support; do not reuse the dependent crossed digit.
-4. Keep B05's conductor-tree/charged-cover work as a separate global Fourier route unless an explicit map to the same physical records and exact \((p,t,T)\) is proved.
-5. Only after the same-record selectors are compatible, couple A01's normalized signed phase with A09's weighted cross-code before taking absolute values.
+1. Keep the corrected A08 sign, common-\(T\), B02 \((J,Q)\), A02/A05 center, and constant-\(\chi_2(W_\square)\) regressions as permanent negative controls.
+2. B04 must compose the actual quadratic correspondences on one A05 rainbow cycle, with every endpoint and companion root retained. The Vieta branch alone is the universal reflection \((x,y)\mapsto(-y,-x)\), and carry-only holonomy is a coboundary; the next test must use a non-cocyclic coordinate such as integer \(\Omega\), mixed resultant, or a higher-cycle trace.
+3. Search for a theorem that distinguishes the A08 affine phase-coherent **matching** from the A05 superlinear **cycle-rich** family. A useful result must use the cycle's multiple actual records or the exact cubic moment variety; merely proving more fixed-\((\Delta C,\Delta\Tau)\) Weil bounds is insufficient.
+4. Continue B02 on aggregate \((J,Q)\)-support for those same A05 cycle edges. Its fixed-coordinate bound and pivot deletion are already affordable; do not count the crossed expression for \(t/p\) as a second digit.
+5. Transfer A02's hybrid \((\Delta C,W_\square)\) energy to \(\beta=0\) before absolute values, using the exact affine-center relation above. Any proposed argument must survive the A08 constant-character regression.
+6. Keep B05's conductor forest separate unless an explicit map to the same physical records and exact \((p,t,T)\) is proved.
+7. Revisit A09's signed cross-code only after the same-record cycle / center aggregation has been established.
 
 No proof of the unrestricted scalar eighth, no signed cancellation theorem, and no closure claim is made.
