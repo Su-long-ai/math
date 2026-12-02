@@ -73,4 +73,26 @@ gives divisor-many nonterminal partners in the rational-root sector, or with sub
 At the zero projected level \(t=0\) the non-pure arithmetic collapses separately:
 \(C_0(h)=-h^2(h^2+4\kappa)\). For \(C_0(h)\ne0\), supplying \(\mathfrak c\) gives the nonzero quadratic norm \(h^2+\mathfrak c u^2=-4\kappa\); thus it recovers \(h\) at divisor cost without any curve theorem. The zero \(C_0(h)\) possibilities were already covered as terminals in the intrinsic note. This is a genuine two-label colored projected chord-pair bound; it does not count arbitrary same-score projected codegrees without the labels.
 
+## 5. An unconditional \(M^{1/4+\eta}\) fallback at every level
+
+The genus-two model itself gives a residual-free power bound even when the cubic class rank is not small. At any separable nonzero level, (1) is absolutely irreducible (its sextic has six simple roots). Its actual box sizes are
+\[
+      B_1\ll (M/|\lambda|)^{1/2},\qquad
+      B_2\ll (M^3/|\nu|)^{1/2},
+\]
+up to constants for the fixed cubic, with bounded coordinates treated directly. Apply the [lopsided Bombieri–Pila theorem, Chow–Dietmann Theorem 2.2](https://wrap.warwick.ac.uk/167876/1/WRAP-Towards-van-der-Waerdens-conjecture-Chow-22.pdf#page=6). The nonzero monomials \(r^6,s^2\) give \(T\ge\max(B_1^6,B_2^2)\), so its bound is
+\[
+   M^\eta\min(B_1^{1/2},B_2^{1/6})
+       \ll M^\eta
+        \min\big((M/|\lambda|)^{1/4},(M^3/|\nu|)^{1/12}\big).
+\]
+This is at most \(M^{1/4+\eta}\) actual ordinary shifts, with no elliptic-rank or class-number hypothesis. Coefficients can have either sign; irreducibility, not a definite real norm, is the determinant-method input. If \(\mathfrak c>0\), the real sign \(C_t(h)>0\) also gives \(|h|\ll_\kappa (1+|t|)^{1/3}\); one may substitute this shorter bound for \(M\) in \(B_1\). Repeated and zero levels already have the separate elementary treatments above.
+
+After the intrinsic cross-product norm is used at each resulting \(h\), the **same** original two-label moving menu now costs
+\[
+              O_{\eta}\!\left(M^\eta
+                    \left[n^4+M^{1/4}\sum J_{\rm actual}\right]\right)
+\]
+without any restriction on the cubic root class group. In particular at \(M\asymp n^2\), a supplied menu of at most \(n^{1/2}\) entries per first block is paid at the raw \(n^{5+o(1)}\) scale for every non-pure fixed cubic, with neither ordinary shift nor an individual recut class supplied. The larger menu allowance in the divisor-sized rational-root/low-class sector remains valid. Arbitrary moving menus and normalized scalar cancellations are not resolved.
+
 For example a true positive block \((x,y,z,w)=(1,3,6,10)\) for \(\kappa=6\) gives \(t=770,h=2\) and \(L_t(14)=0\). Here \((\lambda,r,\nu,s)=(2,1,21,12)\), \(C_t(h)\) has class \(42\), and \(K\) has class \(70\); its ordinary shift is nonterminal even though the level polynomial has a different rational root. [Exact arithmetic regression](../experiments/check_support_nonpure_multiplicative_labels.js) verifies actual positive and signed quartets, both quotient models, torsion roots and the repeated/zero-level norms. The unrestricted scalar eighth remains open.
