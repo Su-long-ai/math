@@ -101,6 +101,12 @@ Thus a fixed \(\Omega/g\) permits at most two gap ratios. This is a direction re
 \]
 is now a concrete candidate for A01's cofactor-chirp / cycle-trace estimate.
 
+A08's critical-height affine taxicab family is a sharp boundary for this coordinate: for its direction \((289,78,2809,2808)\), one has
+\[
+j_r\equiv211r,\qquad j'_r\equiv r\pmod p,
+\]
+so \(\Omega_r/g_r\equiv211-211^{-1}\) is constant across \(\gg n\) records, even though the row colors and the integer cofactor determinants are distinct. Thus a sublinear fixed-\(\Omega/g\) fibre theorem is false. The meaningful target is to exclude **superlinear** reuse or control the signed aggregate across many phase-ratio classes; distinct \((g,\Omega)\) labels alone do not supply cancellation. The exact A08 family is included in the updated regression.
+
 ## 3. Cross-workstream results and exact remaining interfaces
 
 ### A01 — signed dispersion
