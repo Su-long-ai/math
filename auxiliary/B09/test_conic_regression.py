@@ -6,8 +6,9 @@ Run: python auxiliary/B09/test_conic_regression.py
 """
 
 from collections import Counter, defaultdict
+from cmath import exp
 from itertools import combinations, permutations
-from math import isqrt
+from math import isqrt, pi
 import random
 
 
@@ -282,8 +283,10 @@ def check_paired_bessel_bound():
         groups[(g0, rho, S)].append((x, y, z, w, lam, mu))
 
     max_ratio = 0.0
+    max_arbitrary_phase_ratio = 0.0
     for (g0, rho, S), group in groups.items():
         total = 0j
+        arbitrary_total = 0j
         left_energy = 0.0
         right_energy = 0.0
         for x, y, z, w, lam, mu in group:
@@ -291,12 +294,19 @@ def check_paired_bessel_bound():
                       * coeff[y].conjugate() * coeff[z].conjugate())
             total += (weight * legendre_symbol(lam, p)
                       * legendre_symbol(mu, p))
+            phi = exp(2j*pi*((lam*lam + 3*lam + 1) % p)/p)
+            psi = exp(2j*pi*((mu*mu + 7*mu + 2) % p)/p)
+            arbitrary_total += weight * phi * psi
             left_energy += abs(coeff[x])**2 * abs(coeff[w])**2
             right_energy += abs(coeff[y])**2 * abs(coeff[z])**2
         bound = (left_energy * right_energy) ** 0.5
         assert abs(total) <= bound + 1e-9
+        assert abs(arbitrary_total) <= bound + 1e-9
         if bound:
             max_ratio = max(max_ratio, abs(total)/bound)
+            max_arbitrary_phase_ratio = max(
+                max_arbitrary_phase_ratio, abs(arbitrary_total)/bound
+            )
 
     # Full-field stress test exercises nontrivial joint-code fibres.
     p2, K2 = 11, 1
@@ -324,8 +334,10 @@ def check_paired_bessel_bound():
         for root in range(p2)
     }
     full_max_ratio = 0.0
+    full_arbitrary_phase_ratio = 0.0
     for group in full_groups.values():
         total = 0j
+        arbitrary_total = 0j
         left_energy = 0.0
         right_energy = 0.0
         for x, y, z, w, lam, mu in group:
@@ -333,22 +345,31 @@ def check_paired_bessel_bound():
                       * coeff2[y].conjugate() * coeff2[z].conjugate())
             total += (weight * legendre_symbol(lam, p2)
                       * legendre_symbol(mu, p2))
+            phi = exp(2j*pi*((lam*lam + 3*lam + 1) % p2)/p2)
+            psi = exp(2j*pi*((mu*mu + 7*mu + 2) % p2)/p2)
+            arbitrary_total += weight * phi * psi
             left_energy += abs(coeff2[x])**2 * abs(coeff2[w])**2
             right_energy += abs(coeff2[y])**2 * abs(coeff2[z])**2
         bound = (left_energy*right_energy) ** 0.5
         assert abs(total) <= bound + 1e-9
+        assert abs(arbitrary_total) <= bound + 1e-9
         if bound:
             full_max_ratio = max(full_max_ratio, abs(total)/bound)
+            full_arbitrary_phase_ratio = max(
+                full_arbitrary_phase_ratio, abs(arbitrary_total)/bound
+            )
 
     return {
         "records": len(records),
         "line_groups": len(groups),
         "max_records_per_line": max(len(group) for group in groups.values()),
         "max_bessel_ratio": max_ratio,
+        "max_arbitrary_phase_ratio": max_arbitrary_phase_ratio,
         "full_field_records": full_records,
         "full_field_joint_max_fibre": max(joint_counts.values()),
         "full_field_max_records_per_line": max(len(g) for g in full_groups.values()),
         "full_field_max_bessel_ratio": full_max_ratio,
+        "full_field_max_arbitrary_phase_ratio": full_arbitrary_phase_ratio,
     }
 
 
