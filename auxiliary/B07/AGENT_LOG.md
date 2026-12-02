@@ -244,3 +244,36 @@ Finite output (deterministic seeds):
 3. For the next modulus, first test a same-edge q/r contact or a true three-edge prediction. A third near-N prime required on d is ruled out for almost every prime triple by §6.
 
 The accepted conclusion of this round is (9)–(10), conditional on the stated near-N matching/bank input. The unrestricted scalar eighth remains OPEN.
+
+
+## 9. Many native exact levels and weighted external turn-path reuse
+
+Main advanced to \`c5891c893bfd99bab1bbeff465b74a6353b2e360\`; B07 stayed on its own branch and did not merge main. The latest Issue #17 direction was followed: do not seek a third near-N divisor of the same level; compare the high-prime native ring's companion-turn source with the smaller-p eight-root packet.
+
+New checkpoint:
+- \`checkpoints/many-exact-layers-and-external-turn-reuse.md\`
+- \`experiments/native_turn_external_path_reuse_checks.py\`
+
+The proof combines A05's
+\[
+\sum_{p,t}m_{p,t}^2\ge n^{5+\delta_*/2-o(1)}
+\]
+with \(\sum m_{p,t}\ll n^{4+o(1)}\), the exact cell cap \(m_{p,t}\ll n^{2+o(1)}\), and the \(n^{\delta_*/4+o(1)}\) row cap. It yields at least
+\[
+n^{1+\delta_*/2-o(1)}
+\]
+distinct exact levels with a cycle-rich high-prime native cell. Each such level admits a polynomial bank of prescribed independent turn moduli \(m\), without requiring \(m\mid t\).
+
+For each cell and prescribed \(m\), the native cycle packing has \(n^{1+\gamma_1-o(1)}\) edge-disjoint cycles. A fixed physical root occurs in at most \(n^{1+o(1)}\) native records, so greedily selecting vertex-disjoint cycles gives \(n^{\gamma_1-o(1)}\) disjoint three-edge/ten-root paths. Each path has two exact turn increments, both \(m\)-divisible and native-\(p_0\)-units. For all but \(O(n^\eta)\) primes in an independent small-prime bank, all but \(n^{-\eta}\) of the cycles are also small-prime units; this is the explicit hot-prime exponent.
+
+For any eight-root object \(B\) already at the same exact level \(t\), at most eight paths in the vertex-disjoint family meet \(B\). Therefore arbitrary nonnegative weights \(w_B\) satisfy
+\[
+\sum_Bw_B\#\{Q:V(Q)\cap V(B)=\varnothing\}
+\ge (|\mathcal Q|-8)\sum_Bw_B
+\gg n^{\gamma_1-o(1)}\sum_Bw_B.
+\]
+This proves weighted external-endpoint reuse on a shared exact layer. It does not claim that one external path alone is a q-side two-chord block with subtotal \(t\).
+
+Finite regression passes: five exact \(P(X)=X^3\), \(p_0=101\), \(t=187759\) turn fixtures for \(m=2,3,5,7,11\), plus the ten-root path matching/weighted-externality check.
+
+**Remaining interface:** the high-prime native levels and the smaller-p curved-score packet are still different carriers. The latter note does not yet lower-bound its exact-level weight on the native level set \(\mathcal L_{\rm native}\). Also, the small-prime average does not certify a particular small prime forced to divide a fixed \(t\), since there are only \(O(1)\) such divisors. Next attack the exact-level overlap \(W_{\rm small}(t)\) and the hot-divisor/root-class case; do not silently identify the two witnesses.
