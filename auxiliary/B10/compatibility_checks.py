@@ -5,7 +5,7 @@ Standard-library only.  This is a finite regression for the sign convention,
 common (p,t,T), lifted-root shift, and physical-cycle selector.  It does not
 prove the asymptotic scalar-eighth target.
 """
-from math import gcd
+from math import gcd, isqrt
 from fractions import Fraction
 import random
 from collections import defaultdict
@@ -493,7 +493,132 @@ for edge_index in range(len(B08_path)-1):
     B08_path_shape_data.append((path_x, path_y, sign, alpha, L, A2, coeffs))
 assert len(B08_path_shape_data) == 8
 # ---------------------------------------------------------------------------
-# 10. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
+# 10. Modular subgroup identity component: high-height root-disjoint cycles
+#     exist on a sparse positive root set, but exact t and T do not match.
+# ---------------------------------------------------------------------------
+B10_p = 1009
+B10_H_generator = 670
+B10_H = {pow(B10_H_generator, k, B10_p) for k in range(28)}
+assert all(B10_p % d for d in range(2, 32))
+assert len(B10_H) == 28
+assert pow(B10_H_generator, 28, B10_p) == 1
+assert all(pow(B10_H_generator, k, B10_p) != 1 for k in range(1, 28))
+B10_A = B10_H
+B10_M = max(B10_A)
+B10_n = len(B10_A)
+assert B10_M == 1008 and B10_M < B10_p and B10_M < 2*B10_n*B10_n
+
+B10_alpha, B10_L = 836, 395
+B10_mu, B10_lc, B10_ld = 431, 339, 615
+B10_A1 = (2*B10_alpha*B10_L+B10_alpha**2-1) % B10_p
+B10_A2 = (
+    3*B10_alpha*B10_L*B10_L
+    + 3*B10_alpha*B10_alpha*B10_L
+    + B10_alpha**3-1
+) % B10_p
+assert (B10_A1, B10_A2) == (212, 305)
+assert B10_lc == (1+B10_L*(B10_mu-1)) % B10_p
+assert B10_ld == (1+(B10_L+B10_alpha)*(B10_mu-1)) % B10_p
+assert (
+    B10_A2*(B10_mu-1)**2
+    + 3*B10_A1*(B10_mu-1)
+    + 3*(B10_alpha-1)
+) % B10_p == 0
+
+def B10_projective_height(num, den, prime):
+    ratio = (num*pow(den, -1, prime)) % prime
+    best = prime
+    for k in range(1, isqrt(prime)+2):
+        m = (k*ratio) % prime
+        if m > prime//2:
+            m -= prime
+        m = abs(m)
+        if m and gcd(k, m) == 1:
+            best = min(best, max(k, m))
+    return best
+
+B10_beta = ((B10_ld-B10_mu)*pow(B10_lc-1, -1, B10_p)) % B10_p
+assert B10_beta == 514
+assert B10_projective_height(B10_alpha, 1, B10_p) == 29
+assert B10_projective_height(B10_ld-B10_mu, B10_lc-1, B10_p) == 19
+assert 16*29*29 >= B10_p and 16*19*19 >= B10_p
+
+B10_mu_other = (
+    2-3*B10_A1*pow(B10_A2, -1, B10_p)-B10_mu
+) % B10_p
+assert B10_mu_other == 128 and B10_mu_other not in B10_H
+B10_K = {pow(B10_mu, k, B10_p) for k in range(7)}
+B10_C = {B10_lc*k % B10_p for k in B10_K}
+B10_D = {B10_ld*k % B10_p for k in B10_K}
+assert len(B10_K) == len(B10_C) == len(B10_D) == 7
+assert B10_K.isdisjoint(B10_C)
+assert B10_K.isdisjoint(B10_D)
+assert B10_C.isdisjoint(B10_D)
+assert pow(B10_mu, 7, B10_p) == 1
+assert all(pow(B10_mu, k, B10_p) != 1 for k in range(1, 7))
+
+def B10_cycle_for_rep(rep):
+    cycle = [rep]
+    for _ in range(7):
+        cycle.append(cycle[-1]*B10_mu % B10_p)
+    records = [
+        (cycle[i], cycle[i+1],
+         B10_lc*cycle[i] % B10_p,
+         B10_ld*cycle[i] % B10_p)
+        for i in range(7)
+    ]
+    return cycle, records
+
+B10_cycle, B10_records = B10_cycle_for_rep(1)
+assert B10_cycle == [1, 431, 105, 859, 935, 394, 302, 1]
+B10_cycle_support = {root for record in B10_records for root in record}
+assert len(B10_cycle_support) == 21
+B10_exact_t, B10_exact_T = [], []
+B10_g1, B10_g2, B10_omega = [], [], []
+for x, z, c, d in B10_records:
+    assert all(root in B10_A for root in (x, z, c, d))
+    assert len({x, z, c, d}) == 4
+    assert ((d-c)*pow(z-x, -1, B10_p)) % B10_p == B10_alpha
+    assert ((c-x)*pow(z-x, -1, B10_p)) % B10_p == B10_L
+    t_exact = x**3-z**3-c**3+d**3
+    assert t_exact != 0 and t_exact % B10_p == 0
+    assert t_exact % (B10_p**2) != 0
+    s, rr = x+d, z+c
+    aa, bb = x*x-x*d+d*d, z*z-z*c+c*c
+    g0, h0 = gcd(s, rr), gcd(aa, bb)
+    assert all(value % B10_p for value in (s, rr, aa, bb, g0, h0))
+    assert t_exact % (g0*h0) == 0
+    T_exact = t_exact // (g0*h0)
+    assert T_exact % B10_p == 0 and T_exact % (B10_p**2) != 0
+    omega = (d-c)*(z*z+z*x+x*x) - (z-x)*(d*d+d*c+c*c)
+    B10_exact_t.append(t_exact)
+    B10_exact_T.append(T_exact)
+    B10_g1.append((x**3-z**3) % B10_p)
+    B10_g2.append((x**3-c**3) % B10_p)
+    B10_omega.append(omega % B10_p)
+assert len(set(B10_exact_t)) == 7
+assert len(set(B10_exact_T)) == 7
+assert len(set(B10_g1)) == len(set(B10_g2)) == len(set(B10_omega)) == 7
+
+# The 28 anchors split into four K-cosets, each giving a root-disjoint C7.
+B10_remaining = set(B10_H)
+B10_cycle_count = 0
+while B10_remaining:
+    rep = min(B10_remaining)
+    coset = {rep*k % B10_p for k in B10_K}
+    B10_remaining -= coset
+    cyc, recs = B10_cycle_for_rep(rep)
+    support = {root for record in recs for root in record}
+    assert len(coset) == 7 and len(support) == 21
+    assert set(cyc[:-1]) == coset
+    ts = [x**3-z**3-c**3+d**3 for x,z,c,d in recs]
+    assert all(t % B10_p == 0 and t % (B10_p**2) != 0 for t in ts)
+    assert len(set(ts)) == 7
+    B10_cycle_count += 1
+assert B10_cycle_count == 4
+
+# ---------------------------------------------------------------------------
+# 11. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
 # ---------------------------------------------------------------------------
 S = [
     (582162, 28906206),
@@ -584,6 +709,7 @@ print("A08 mixed resultant transitions: 105 distinct exact values")
 print("fixed-companion Vieta branch tests: 1000 conics and cycle words PASS")
 print("B08 depth-one cycle: p||t, 8 unique supports, 24 physical roots; reflection has no positive lift")
 print("B08 B04 fixed-(alpha,L): each original shape has exactly one physical anchor; alternatives have no pairwise lift")
+print("B10 subgroup control: 4 high-height root-disjoint C7s; p divides each edge t, but t/T are not common")
 print("A08 physical affine switches: 4950 pairs share one quadratic W_square character")
 print("abstract potential-code model: hybrid L2 =", hybrid_energy, "but beta=0 =", zero_mode)
 print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
