@@ -2099,3 +2099,76 @@ g_{ad}g_{bc},quad g_{cd}g_{ab},quad g_{bd}g_{ac}.
 Pay any sector where the cubic CRT modulus pins a score; the genuine hard
 core is now the pairwise-primitive / small-gcd sector, where the signed A03
 annulus and both gap codes remain active.
+
+
+## UPDATE — aggregate pair-gcd CRT audit isolates the primitive hard core
+
+The new pair-gcd³ CRT is a strong fixed-cell theorem but does not close a
+superlinear unit level after summing cells.
+
+For one perfect matching and dyadic pair gcds
+[
+gasymp G,qquad hasymp H,
+]
+two independent bounds are
+[
+T_{G,H}
+ll
+M^eta nleft(1+rac{M}{max(G,H)}ight)
+]
+and
+[
+T_{G,H}
+ll
+M^eta
+left(
+GH+rac{M^3}{G^2H^2}
+ight).
+]
+
+At (M=n^2), writing (G=n^x,H=n^y), the CRT-cell-sum exponent is
+[
+max(x+y,6-2x-2y).
+]
+To put both terms below a hypothetical (n^{1+delta}) would require
+simultaneously
+[
+x+y<1+delta,
+qquad
+x+y>rac{5-delta}{2},
+]
+which is impossible for every fixed (0<delta<1).
+
+Thus the cubic CRT alone never pays a whole dyadic gcd box below the
+quadratic endpoint.  The physical tail does pay the extreme region
+[
+max(G,H)>n^{2-delta+o(1)}.
+]
+
+Moreover, after triangle support is removed,
+[
+prod_egamma_ele M^2,
+]
+so one of the three complementary matching products is always at most
+(M^{2/3}).  The three matching CRT moduli therefore cannot be multiplied
+as independent large gains.
+
+This makes the strategic split explicit: pair-gcd³ CRT is a gcd-rich
+cleanup, while the genuine hard core includes the all-pairwise-primitive
+case.
+
+Durable:
+- notes/a07-pair-gcd-cubic-crt-aggregate-audit.md
+- checkpoints/a07-pair-gcd-cubic-crt-aggregate-audit.md
+- experiments/a07_pair_gcd_crt_aggregate_exponents.py
+
+### Current NEXT
+
+Return to the coprime physical-gap determinant
+[
+rR-pL=pm1,qquad (p,r)=1,
+]
+where the moduli (p,r) remain present even when all physical pair gcds
+equal one.  Use the reciprocal quadratic congruences and the already
+near-injective ((h,p)), ((h,u)) codes; do not spend another round on
+unweighted gcd-cell summation.
