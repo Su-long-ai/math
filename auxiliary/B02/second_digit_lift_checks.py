@@ -490,6 +490,11 @@ def check_asymptotic_depth_one_family():
             roots=tuple((B[i]+r*direction[i])%p for i in range(4))
             if len(set(roots))<4:
                 continue
+            xr,yr,zr,wr=(B[i]+r*direction[i] for i in range(4))
+            jr,Jr=xr-yr,zr-wr
+            Qr,Qpr=q(xr,yr,1,b,cc),q(zr,wr,1,b,cc)
+            if any(v % p == 0 for v in (xr,yr,zr,wr,jr,Jr,Qr,Qpr)):
+                continue
             if all(len(set(roots+tuple((B[i]+s*direction[i])%p for i in range(4))))==8
                    for s in chosen):
                 chosen.append(r)
