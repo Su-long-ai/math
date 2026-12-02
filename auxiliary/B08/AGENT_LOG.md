@@ -8,17 +8,18 @@ Output boundary: auxiliary/B08/ only.
 
 This block supersedes any earlier stale summary below.
 
-- **Finite strong-height witness:** checkpoint 08 gives a genuine bipartite \(C_{10}\) at \(P=X^3+X,\ p=20231,\ t=2p,\ T=p,\eta=0\). It has ten distinct four-root supports, 30 distinct physical roots, both switch heights \(H_1\ge59,H_2\ge37>\sqrt p/4\), both ratios \(\alpha,\beta\) injective, and five B04 colors rainbow.
+- **New B03 path-level transfer:** checkpoint 13 pulls each fixed low-height value of either middle-edge switch back to a bounded-degree hypersurface in the four-coordinate code. Since there are \(O(H^2)\) low values, B03 avoids the whole menu at \(H=n^{\gamma/2-\varepsilon}\), retaining \(n^{1+3\gamma-o(1)}\) root-private three-edge paths whose middle edges are high in both switches. This is not yet a cycle-packing improvement: path multiplicity / theta closure remains open.
+ \(C_{10}\) at \(P=X^3+X,\ p=20231,\ t=2p,\ T=p,\eta=0\). It has ten distinct four-root supports, 30 distinct physical roots, both switch heights \(H_1\ge59,H_2\ge37>\sqrt p/4\), both ratios \(\alpha,\beta\) injective, and five B04 colors rainbow.
 - **Asymptotic power-high cycle packing:** checkpoint 09 applies the existing two-switch low-height theorem to both pairings. In A05's maximal-band cell, deleting rows touched by either low branch leaves \(n^{1+\gamma-o(1)}\) rows with both heights \(>n^{\gamma/3-\theta}\), hence A05/Janzer gives \(n^{1+\gamma-o(1)}\) edge-disjoint fully rainbow even cycles. This is a conditional transfer within A05's maximal-band alternative.
 - **Matching-side obstruction:** checkpoint 10 refines A08.17 to one common exact \((p,t,T,\eta)\) cell with two injective nonzero row colors and both switches bounded-height; it remains linear and root-disjoint. Exact selectors alone do not force high height or cycles.
 - **Graph correction:** checkpoint 07's collapsed directed-DAG test was invalid for the A05 bipartite graph. Its DAG conclusion is withdrawn. Keep left/right vertex copies separate.
 - **Remaining gap:** the \(\sqrt p/4\) threshold has a finite \(C_{10}\) witness but no growing superlinear family. The polynomial threshold \(n^{\gamma/3-\theta}\) does have the A05 cycle-packing transfer. The next target is the number of distinct low-height line directions that can coexist in one heavy exact \((p,t,T,\eta)\) cell.
 
-Status: **OPEN** — A05 now yields a superlinear power-high two-switch cycle packing; the stronger asymptotic sqrt(p)/4 threshold remains open.
+Status: **OPEN** — A05 has a superlinear cycle packing at height n^{gamma/3-o(1)} and a stronger n^{gamma/2-o(1)} middle-edge path family; the asymptotic sqrt(p)/4 cycle threshold remains open.
 
 ## Current target
 
-The strongest remaining asymptotic target is one exact \((p,t,T,\eta)\) cell with \(n^{1+\delta}\) distinct physical supports whose two switch heights are both at least a fixed positive multiple of \(\sqrt p\), with distinct rows and actual rainbow cycles. The current A05 transfer proves the weaker but still polynomial threshold \(H_1,H_2>n^{\gamma/3-\theta}\) and yields a superlinear edge-disjoint cycle packing. The finite C10 in checkpoint 08 meets the stronger \(\sqrt p/4\) threshold, but is not yet a growing family.
+The strongest remaining asymptotic target is one exact \((p,t,T,\eta)\) cell with \(n^{1+\delta}\) distinct physical supports whose two switch heights are both at least a fixed positive multiple of \(\sqrt p\), with distinct rows and actual rainbow cycles. The current accepted cycle packing remains at \(H_1,H_2>n^{\gamma/3-\theta}\). Checkpoint 13 raises the middle-edge threshold to \(n^{\gamma/2-\varepsilon}\) in a root-private three-edge path family, but does not yet convert those paths into \(n^{1+\gamma-o(1)}\) distinct high-high edges or cycles. The finite C10 in checkpoint 08 meets the stronger \(\sqrt p/4\) threshold, but is not yet a growing family.
 
 
 ## Latest results
@@ -194,5 +195,14 @@ Do not edit global STATUS/HANDOFF from this branch.
 - This separates the low-low A08 matching (one fixed \((\alpha,\beta)\) per anchor, only \(O(n)\) shape incidences) from the A05 heavy cell, which must use many variable conic branches. The finite C10 supplies a real cycle with ten distinct \(\alpha\)'s and ten distinct \(\beta\)'s.
 - Durable: \`checkpoint-12-joint-shape-entropy.md\`.
 - The shape-entropy lower bound does not by itself force \(\sqrt p\)-height: there are still \(O(p^2)\) possible joint shapes. The remaining problem is to show that the full Jacobi palette moves most shape incidences off the low-height rational grid, or to bound the nonexceptional conic branch over the integers.
+- No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
+
+## 2026-12-02 continuation — B03 low-height code pullback
+
+- Added \`checkpoint-13-b03-high-high-path-transfer.md\`.
+- For a middle edge \((X,X',c,d)\), fixed low ratio \(\alpha=\lambda\) or \(\beta=\lambda\) forces one of the explicit cubic equations \(G_{\alpha,\lambda}(c,d)=0\) or \(G_{\beta,\lambda}(c,d)=0\). Their pullbacks through B03's at-most-12-branch decoder are nonzero bounded-degree hypersurfaces in \((D_1,Q_1,D_2,Q_2)\).
+- The low-height residue menu has size \(O(H^2)\). Taking \(H=n^{\gamma/2-\varepsilon}\) puts both switch menus below B03's \(n^{\gamma-\varepsilon_0}\) capacity. Applying the sequential avoidance separately at each middle anchor leaves \(n^{1+3\gamma-o(1)}\) actual root-private three-edge paths with both middle-edge heights above this threshold.
+- Added \`low_height_switch_code_pullback_checks.py\`; its exact coefficient/exception regression passed over \(p=101,103,107,127\), with three depressed cubics per field and all nonzero \(\lambda\)-slices.
+- Scope is intentionally path-level. It does not assert distinct middle edges, edge-disjoint paths, a theta, or a stronger cycle packing. The immediate remaining work is a path-to-theta/common-boundary multiplicity argument; checkpoint 09 remains the accepted cycle theorem.
 - No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
 
