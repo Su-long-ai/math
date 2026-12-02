@@ -119,13 +119,48 @@ def check_weighted_reuse():
     return len(paths), len(matching), max_degree, weighted_external
 
 
+
+def check_root_incidence_externality():
+    # A deliberately overlapping path family: each of ten hot roots occurs
+    # in ten paths, while the remaining nine roots of each path are private.
+    paths = []
+    for i in range(100):
+        common = i % 10
+        private = [1000 + 9*i + j for j in range(9)]
+        paths.append(tuple([common] + private))
+
+    incidence = Counter(root for path in paths for root in path)
+    max_incidence = max(incidence.values())
+    assert max_incidence == 10
+
+    blocks = (
+        set(range(8)),
+        set(range(2, 10)),
+        set(paths[0][1:]),
+    )
+    weights = (2, 3, 5)
+    lower = len(paths) - 8 * max_incidence
+    assert lower == 20
+
+    weighted_external = 0
+    for weight, block in zip(weights, blocks):
+        external = sum(not (set(path) & block) for path in paths)
+        assert external >= lower
+        weighted_external += weight * external
+
+    assert weighted_external >= lower * sum(weights)
+    return len(paths), max_incidence, lower, weighted_external
+
+
 def main():
     for modulus, records in FIXTURES.items():
         increments = check_turn_fixture(modulus, records)
         print("turn-fixture", modulus, increments)
 
     result = check_weighted_reuse()
-    print("weighted-reuse", result)
+    print("weighted-reuse-vertex-disjoint", result)
+    incidence_result = check_root_incidence_externality()
+    print("weighted-reuse-edge-disjoint", incidence_result)
     print("B07 external-turn regression: PASS")
 
 
