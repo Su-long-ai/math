@@ -104,6 +104,30 @@ have at most two possible chord-gap ratios \(j/j'\) modulo \(p\).
 
 This does **not** yet bound the number of physical records in such a class: the common ratio still permits many absolute gap choices. It is a direction reduction, not a fibre theorem.
 
+### Fixed-ratio correspondence and the exact lift
+
+Choose one of the at most two roots \(r\in\mathbf F_p^\times\) of \(r-r^{-1}=\lambda\). Every record in this phase class then satisfies
+\[
+j\equiv rj',\qquad q'\equiv rq\pmod p.
+\]
+Equivalently, its four roots lie on the degree-two correspondence
+\[
+x-y-r(z-w)=0,\qquad q(z,w)-r q(x,y)=0
+\quad\text{over }\mathbf F_p.
+\]
+For fixed \((x,y)\), substitute \(z=w+(x-y)/r\); the second equation is quadratic in \(w\), with leading coefficient \(3a\ne0\). Thus there are at most two companion chord pairs modulo \(p\) for each first chord. Since \(p\asymp M\), the physical interval contributes only \(O(1)\) lifts per residue, but this correspondence alone still gives only the trivial \(O(n^2)\) record bound.
+
+The missing information is the exact integer lift. With a chosen integer representative of \(r\), write
+\[
+j-rj'=pu,\qquad q'-rq=pv.
+\]
+Then the exact carry is equivalent to
+\[
+\boxed{t/p=uq-j'v.}
+\tag{7}
+\]
+This is a concrete bilinear Diophantine constraint on the lift variables \((u,v)\), not just a finite-field incidence. The A08 affine family is an exact one-parameter solution to this lift equation; the maximal-band problem asks whether a superlinear, cycle-rich family can satisfy it without an additional algebraic structure.
+
 ## 4. A08 shows the fixed-ratio fibre can be linear
 
 The affine critical-height family in
