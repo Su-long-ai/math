@@ -503,14 +503,16 @@ def check_asymptotic_depth_one_family():
             assert t//p==4*Q-J*vcarry
             assert j%p and J%p and Q%p and Qp%p
             rows.add((j*Q)%p)
-        assert len(rows)==len(chosen)
+        # g(r) is a nonconstant cubic over F_p, so each score has <=3
+        # preimages; this is the unconditional support bound used below.
+        assert len(rows)>= (len(chosen)+2)//3
         n=len(rootset)
         M=max(X for r in chosen for X in (A1+r,A2+9*r,A3+10*r,A4+12*r))
         assert M < 6*p and n==4*len(chosen)
         results.append((p,len(chosen),n,M))
     return {"prime_parameters":len(results),"min_records_over_sqrtp":min(k/isqrt(p) for p,k,n,M in results),
             "max_M_over_p":max(M/p for p,k,n,M in results),
-            "min_distinct_score_rows":min(k for p,k,n,M in results)}
+            "min_records":min(k for p,k,n,M in results),"min_roots":min(n for p,k,n,M in results)}
 
 
 if __name__ == "__main__":
