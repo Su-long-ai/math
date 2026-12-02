@@ -466,6 +466,13 @@ def check_asymptotic_depth_one_family():
         mu=3*(494*p*p-50656*p-2505889)//175
         assert 3*(494*p*p-50656*p-2505889)%175==0
         A=(A1,A2,A3,A4)
+        # Translate all four roots into the positive interval. This conjugates
+        # the depressed cubic to a general monic cubic and preserves t.
+        H=max(0,1-A4)
+        B=tuple(a+H for a in A)
+        b=-3*H
+        cc=3*H*H+mu
+        assert min(B)>0
         assert A1-81*A2-100*A3+144*A4==0
         assert A1*A1-9*A2*A2-10*A3*A3+12*A4*A4==2*mu
         D=(A1-A2)-4*(A3-A4)
@@ -480,26 +487,26 @@ def check_asymptotic_depth_one_family():
         # one affine collision equation for each ordered pair of root slots.
         chosen=[]
         for r in range(1,isqrt(p)+1):
-            roots=tuple((A[i]+r*direction[i])%p for i in range(4))
+            roots=tuple((B[i]+r*direction[i])%p for i in range(4))
             if len(set(roots))<4:
                 continue
-            if all(len(set(roots+tuple((A[i]+s*direction[i])%p for i in range(4))))==8
+            if all(len(set(roots+tuple((B[i]+s*direction[i])%p for i in range(4))))==8
                    for s in chosen):
                 chosen.append(r)
         assert len(chosen)>=isqrt(p)//20
         rootset=set()
         rows=set()
         for r in chosen:
-            X=tuple(A[i]+r*direction[i] for i in range(4))
+            X=tuple(B[i]+r*direction[i] for i in range(4))
             assert not (set(X[i]%p for i in range(4)) & rootset)
             rootset.update(X[i]%p for i in range(4))
             x,y,z,w=X
             j,J=x-y,z-w
-            Q,Qp=q(x,y,1,0,mu),q(z,w,1,0,mu)
+            Q,Qp=q(x,y,1,b,cc),q(z,w,1,b,cc)
             assert j-4*J==4*p
             assert (Qp-4*Q)%p==0
             vcarry=(Qp-4*Q)//p
-            assert vcarry == (q(z,w,1,0,mu)-4*q(x,y,1,0,mu))//p
+            assert vcarry == (q(z,w,1,b,cc)-4*q(x,y,1,b,cc))//p
             assert t//p==4*Q-J*vcarry
             assert j%p and J%p and Q%p and Qp%p
             rows.add((j*Q)%p)
