@@ -585,3 +585,29 @@ and
 Keep the row weights, exact lifts, and all A02 code-value multiplicities. The B09 local \(n^{2+o(1)}\) endpoint estimate is not this global theorem.
 
 Current lead: use B08's power-high subgraph, B03's path-code hypersurface avoidance, and B07's external-turn/private-contact interfaces to build a short theta system. In parallel, attack many-direction low-height packing and the exact B09 endpoint sum. The fixed finite-jet voltage no-go still rules out any shortcut based only on a large family of long cycles.
+
+
+## 2026-12-02 late handoff — after the shared-root sector is removed
+
+**Main residual is now explicitly endpoint-disjoint.** A05's row-normalized covariance note proves
+\[
+\sum_x\sum_t\left(\sum_g D_{g,t}(x)/N_g\right)^2\ll n^3.
+\]
+Thus the shared-root portion of the original \(n^{-4}\)-normalized covariance is already \(O(n^{-1})\). Do not spend another pass on positive shared-root counting. The unresolved sum is the different-row, same-level part with eight distinct physical roots.
+
+Latest integrated branch results:
+- **B04 checkpoint 09:** for one exact \(P=X^3+X\), \(p=43,t=-34228,T=-34228,\eta=-1\) fully specified C4, exact rational lifting gives no identity component and a 162 geometric-cycle bound. The exact degree-nine multiplier gcd is \(z-1\), and the remaining all-\(\mu=1\) branch has nonzero \(W^{-2}\) coefficient \(6483878496/124729\). Generalization is conditional on the same gcd/coefficient test; the selector-cell exceptional locus has not been counted.
+- **B07 checkpoint 11:** \(n^{1+\gamma_1-o(1)}\) edge-disjoint native cycles yield almost the same number of external three-edge predictions for every fixed eight-root object on the same exact level. This is weighted for arbitrary nonnegative \(w_B\). The path identity is \(t=D_1+D_2+R\); the hot-divisor and cross-carrier overlap issues remain.
+- **Support triangular strip:** a third independent native prime marks the third physical face, and two nonhomogeneous physical gap ratios each have power-sized ranges. This is a conditional inverse on its own true strip; no energy or algebraic independence is claimed.
+- **B03 checkpoint 03:** four-coordinate internal turn code \((D_1,Q_1,D_2,Q_2)\), with avoidance of a menu of \(n^{\gamma-\epsilon}\) bounded-degree hypersurfaces while retaining \(n^{1+3\gamma-o(1)}\) root-private paths. The middle-edge germ is determined up to at most twelve residue branches. It does not determine outer companion endpoints or a full long-cycle return germ.
+- **A05 theta note:** a different both-open inverse constructs polynomially many true own-\(p\) paths between common endpoints; first crossed \(q\)-labels and last crossed \(s\)-labels are separately distinct, and the common endpoints are CRT-recovered from true hidden mates. This is a candidate source of common-boundary paths, but its carrier/selectors must be matched before combining it with the B03/B04 path-jet route.
+
+### Immediate proof tasks
+
+1. Starting from the endpoint-disjoint eight-root object \(B\), attach B07's external three-edge path on the *same* exact native layer. Derive the weighted count of distinct \((D_1,D_2)\) pairs after preserving the original \(1/(N_gN_h)\) coefficients. Separate \(p_s\mid t\) from \(p_s\nmid t\); the former cannot be dismissed by generic small-prime averaging.
+2. On the A05 theta, choose a common-boundary subfamily where the two outer path maps cancel. Then express one B04 return/commutator jet as a bounded-degree function of B03's four-coordinate code. First prove this function is nonconstant on the retained code component; only then use hypersurface avoidance.
+3. Pull the B04 C4 exact identity criterion to the integer shape variables and count its exceptional resultant locus in the actual common selector cell. A finite no-identity witness alone is not an aggregate saving.
+4. For the support triangular strip, try a joint incidence bound for the two nonzero norm-pair ratios under the fixed exact row levels. The current separate variation does not imply a Cartesian product or algebraic independence.
+5. Continue B06's unit-target prime-square lane and A05/A02's \(\beta=0\) signed aggregation. Keep the hot-divisor, affine matching, and pure-cube identity controls.
+
+No scalar-eighth closure is claimed.

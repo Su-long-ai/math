@@ -1697,3 +1697,65 @@ Mainline regression status: the \(\delta=0\) domain is filtered before the B09 n
 4. **Private-contact route:** test whether the four independent auxiliary primes can be aggregated through B07 external-turn reuse without identifying them with native primes.
 
 The unrestricted scalar eighth remains OPEN.
+
+
+## 2026-12-02 late catch-up — normalized covariance, exact C4 lift, weighted external paths, third native face
+
+Selective integration was completed from the current owner heads (B04 4d74bdb, B07 29965f2, B03 0ed580a, A05 1bd2c3d, support-integration 28227ed). The unrestricted scalar eighth remains **OPEN**.
+
+### 1. A05 has already paid the entire shared-root part at the correct row-normalized scale
+
+The owner note notes/a05-row-normalized-shared-root-covariance.md proves, for the original first-prime rows and exact reciprocal row sizes,
+\[
+S_{\rm sh}:=\sum_x\sum_t\left(\sum_g\frac{D_{g,t}(x)}{N_g}\right)^2\ll n^3.
+\]
+After the outer \(n^{-4}\), every pair of different rows with the same exact level whose two four-root records share any physical root costs \(O(n^{-1})\). This uses the exact \(1/N_g\) normalization, not an unweighted endpoint estimate. Thus the remaining A01/B09 covariance can be restricted to **eight distinct physical endpoints** and \(g\ne h\). This is a real reduction of the global target, not a new estimate for the disjoint part.
+
+### 2. B04 exact cubic C4: the modular identity branch is killed over Q on one fully specified cell
+
+B04 checkpoint 09 is now integrated at auxiliary/B04/CHECKPOINT-09-EXACT-CUBIC-LIFT-NO-IDENTITY.md. For the concrete \(P(X)=X^3+X\) cell
+\[
+(p,t,g_0,h_0,T,\eta)=(43,-34228,1,1,-34228,-1),
+\]
+the four exact rational edge shapes give an exact \((3,3)\) correspondence per edge. Its three leading branches include the extra \(\mu=1\) branch that disappears if one divides only the modular conic by the gap. The full degree-nine pair-product polynomials have gcd exactly \(z-1\); the sole all-\(\mu=1\) branch is then broken by the exact \(W^{-2}\) coefficient
+\[
+6483878496/124729\ne0.
+\]
+So this particular exact C4 composite has no identity component and at most \(162\) geometric closed root cycles counted with multiplicity. The checkpoint also gives a general *conditional criterion* (degree-nine gcd plus the alternating \(W^{-2}\) coefficient), but this is not yet a uniform theorem over A05's selector cell or over longer Janzer cycles.
+
+### 3. B07: almost every packed native cycle is external to every fixed eight-root object
+
+B07 checkpoint 11, auxiliary/B07/checkpoints/edge-disjoint-cycle-weighted-externality.md, strengthens the earlier vertex-disjoint path extraction. In one exact native cell \((p_0,t,T,\eta)\) and a prescribed turn modulus \(m\), there are \(n^{1+\gamma_1-o(1)}\) edge-disjoint physical cycles. A fixed physical root lies in at most \(n^{1+o(1)}\) native records, hence in at most that many packed cycles. Therefore, for **every** eight-root object \(B\) on the same exact level, all but \(O(n^{1+o(1)})\) cycles give external three-edge paths avoiding all eight roots. For arbitrary nonnegative weights \(w_B\),
+\[
+\sum_B w_B\,\#\{Q:V(Q)\cap V(B)=\varnothing\}
+\gg n^{1+\gamma_1-o(1)}\sum_Bw_B.
+\]
+Each path carries two distinct exact turn increments \(D_1,D_2\), both \(m\)-divisible and units at \(p_0\); a good independent small prime can also be a unit on both. B07 checkpoint 10 records the exact identity \(t=D_1+D_2+R\): it is a genuine three-edge prediction, **not** two \(m\)-chords with subtotal \(t\). The hot-divisor case \(p_s\mid t\) and the exact-level overlap with the smaller-prime curved packet remain open.
+
+### 4. Support integration: a third actual native prime closes the third face, but not its energy
+
+The note notes/support-triangular-strip-and-physical-gap-primitivity.md proves, under the same simultaneous affine-height/hereditary power-counterexample hypotheses and the dyadic true-level selection, that:
+- the third rectangle face inherits all already-paid \(Tn^{-c_0}\) cuts;
+- a new independent prime \(r\asymp n^{1+\mu}\) marks the third horizontal physical gap while the two original native primes and the transverse switched prime remain valid;
+- all three faces have long, pairwise primitive physical gaps;
+- after pruning homogeneous norm pairs, two nonzero norm-pair physical gap ratios each vary through a power-sized list.
+
+This eliminates the known two-square-column explanation on the three-column strip. It does **not** prove algebraic independence of the two ratio lists or a signed/positive energy bound for their joint incidence. The finite regression is now in main as experiments/support_triangular_strip.js.
+
+### 5. Exact current residual and next attack
+
+A02's exact-shift / assigned-prime energy is \(n^{-2+o(1)}\) per prime, but its physical \(\beta=0\) signed evaluation remains open. A05's affine-center fibres are now \(n^{1+o(1)}\) for each fixed source, \((u,\Theta)\); only aggregation over all center buckets and sources remains. B09's local no-loss Bessel estimate is valid with the original \(1/(N_gN_h)\), but the global endpoint-energy sum has not been bounded.
+
+The correct remaining covariance is
+\[
+\frac1{n^4}\sum_{g\ne h}\sum_{t\ne0}
+\frac{C_g(t)C_h(t)}{N_gN_h}
+\]
+restricted to pairs of records with eight distinct physical roots. It must be controlled at \(n^{-1+o(1)}\), retaining exact shifts, A02 code-value multiplicities, and the original row weights.
+
+Priority:
+1. Apply B07's weighted external three-edge predictions to the endpoint-disjoint B09/A01 atoms **on the same exact \((p_0,t,T,\eta)\) layer**. The required output is a two-increment weighted incidence bound; do not identify an independent small prime with a divisor of \(t\), and keep the \(m=11\) hot-divisor fixture.
+2. Use the support three-prime strip only after proving that its selected true level, physical roots, and prime labels coincide with the native cell under study. Then attack the joint two-ratio incidence, not merely separate projection sizes.
+3. Pull B04's exact C4 exceptional resultant and \(W^{-2}\) conditions back to actual A05 turn/selector variables. B03's four-coordinate path-code avoidance and A05's common-endpoint theta construction are candidate ways to create a common-boundary system; the two owner constructions are not yet proved to be the same carrier.
+4. On B06, continue only the unit-target \(v_p(C_m)=0\) part of the noncentral prime-square AP problem. The \(v_p(C_m)\ge2\) branch is already sharp \(\Theta(\sqrt n)\), and \(v_p(C_m)=1\) is empty.
+5. Keep the A05/A02 \(\beta=0\) aggregation as the P0 global target. No scalar-eighth closure is claimed.
