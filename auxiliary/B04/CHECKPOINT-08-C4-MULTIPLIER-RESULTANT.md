@@ -100,16 +100,18 @@ Fix the first three edge records and the actual common anchor. The coefficients 
 \]
 gives a bounded-degree algebraic condition on that fourth edge. It is a **superset** of the identity-branch locus: if (4) is nonzero, every branch has \(M\ne1\); if it vanishes, the surviving product branches must still be tested at \(H,J\).
 
-The supplied rooted integer tracker gives a way to count records on a supplied curve, but only after its exact hypotheses are checked. In the fixed-root notation
-\[
-G_x(J)=P(x)-P(x-J)-t,
-\]
-a primitive irreducible bounded-degree tracker \(H_x(J,L)\) is divisor-thin when it depends on \(J\), is not vertical, and \(H_x(J,0)\) is nonzero and not divisible by \(G_x(J)\). The resultant (4) must first be substituted into the actual gap coordinates, denominators cleared, and its irreducible factors inspected. A factor with a resonant zero specialization or a vertical component is not covered by that bound.
+**Crucial limitation:** (4) is presently a congruence over \(\mathbf F_p\), not an exact integer curve. Choosing integer representatives and clearing denominators gives a divisibility statement \(p\mid H_x(J,L)\), not \(H_x(J,L)=0\). The rooted integer tracker cannot be applied to that congruence alone.
 
-This is the key quantifier check: a finite list of branch choices is cheap, but a varying family of shape tuples is not automatically a supplied integer curve. No divisor saving is claimed until the factorization and nonresonance tests are completed.
+The tracker applies to a supplied primitive irreducible bounded-degree integer polynomial \(H_x(J,L)\) only after its exact hypotheses are checked: it must depend on \(J\), not be vertical, and \(H_x(J,0)\) must be nonzero and not divisible by
+\[
+G_x(J)=P(x)-P(x-J)-t.
+\]
+The missing bridge is therefore to use the exact lift digits, common \(T\), and integer transition sums to turn the modular resonance into an exact integer relation, or to prove a separate controlled divisibility-count estimate. Only after that bridge may the resulting integer factors be tested against the tracker. A resonant zero specialization or vertical component is not covered.
+
+This is the key quantifier check: a finite list of branch choices is cheap, but a varying family of shape tuples is not automatically a supplied integer curve. **No divisor saving is claimed from (4) at present.**
 
 ## 4. Scope and successor
 
-This quartic resultant is a local C4 selector, not a global count. The checkpoint 07 example lies on its zero locus but has \(H=10\), so merely deleting \(M=1\) is too crude. The next target is to factor the pulled-back resultant for a fixed actual anchor and level, certify which factors satisfy the rooted tracker hypotheses, and then use the branch lift to test \(H\) on the small surviving set. Preserve the exact \((p,t,T,\eta)\), all physical roots, the \(1/N_g\) row normalization, and integer \(\Omega\).
+This quartic resultant is a local C4 selector, not a global count. The checkpoint 07 example lies on its zero locus but has \(H=10\), so merely deleting \(M=1\) is too crude. The next target is first to lift the modular divisibility in (4) using the exact borrow digits, common \((t,T)\), and integer transition sums; do not treat a residue polynomial as an exact curve. Then factor any resulting integer relation, certify the rooted tracker hypotheses, and use the branch lift to test \(H\) on the small surviving set. Preserve all physical roots, the \(1/N_g\) row normalization, and integer \(\Omega\).
 
 No primary-owner file, global STATUS/HANDOFF, or upstream PR was changed.
