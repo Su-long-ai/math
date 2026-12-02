@@ -259,3 +259,22 @@ Durable:
 ### Updated successor
 
 Use B03's four-coordinate code on a short common-boundary/theta extraction, where the relevant middle-edge resonance is a bounded-degree algebraic hypersurface before endpoint elimination. In parallel, search for a gap-only invariant. Do not reopen the direct elimination-to-tracker route.
+
+
+## Checkpoint 10 — exact Q-level no-identity proof for both mainline alternating C6 cycles
+
+- Lifted both mainline common-selector \(p=20231,t=40462,T=20231,\eta=0\) alternating six-cycles from the reduced conic to the exact rational cubic relation.
+- For each cycle, the three leading branches on every edge are the simple roots of \((\mu-1)Q_i(\mu)\). The odd/even triple-product polynomials have degree 27, exact gcd \(z-1\), and a simple root at 1 on each side. Hence the only \(M=1\) tuple among all 729 branch tuples is the all-\(\mu=1\) tuple.
+- The unique possible unit-multiplier branch has exact alternating \(W^{-2}\) coefficient \(-1087596649827/67184\) for cycle F and \(-5450024497563/478192\) for cycle G, both nonzero. Each exact composite therefore has no identity component over \(\mathbf Q\).
+- Independent physical return derivatives are \(26704053241585448109826312153/121036313046543002083069713988 \) and \(518836341303429336884069713483/2000113939520361601626520662916\), both different from 1.
+- The fixed ordered six-cycle system has exact multihomogeneous bound \(2\cdot3^6=1458\).
+
+Limitations retained: 13 physical roots, four native edges and five graph vertices are shared between the two cycles; each cycle has one repeated A05 \(h\)-color and low switch heights. No aggregate saving is claimed.
+
+Durable:
+- \`auxiliary/B04/CHECKPOINT-10-EXACT-CUBIC-SIX-CYCLE-NO-IDENTITY.md\`
+- \`auxiliary/B04/experiments/b04_exact_cubic_six_cycle_no_identity.py\`
+
+### Updated successor
+
+Search for a fully A05 \(h\)-rainbow exact six-cycle with lower cross-cycle overlap. For any candidate, run the exact cubic leading-branch product-polynomial gcd and the alternating \(\Delta_{-2}\) test. In parallel, formulate the general exceptional locus (a nontrivial common product or vanishing alternating coefficient) in exact rooted integer variables; do not turn finite witnesses into an asymptotic saving.
