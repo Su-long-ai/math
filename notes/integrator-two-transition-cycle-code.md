@@ -231,7 +231,9 @@ Let \(\mathcal R\) be the current fixed-\((p,t)\), nonzero-\(\rho\) record famil
 \]
 If \(|\mathcal R|\ge n^{1+\gamma-o(1)}\) and \(M\asymp p\asymp n^2\), the retained family still has \(n^{1+\gamma-o(1)}\) records.
 
-For any two retained records that share a physical root, their cross-transition rows are different. In particular, when the retained records are viewed as edges of the A05 physical graph, **every simple cycle is properly edge-coloured by \(\rho\)**: consecutive cycle edges have different cross-transition rows. The same is true for any pair of records sharing a companion root.
+For any two retained records that share a physical root, their cross-transition rows are different. More strongly, use equality of \(\rho\) as a **global forbidden edge relation**, even for disjoint records. For a fixed selected edge \(e\) and a graph vertex \(v\), at most one selected edge \(f\) incident to \(v\) can have \(\rho_f=\rho_e\): the independent-set thinning forbids two records of the same \(\rho\) from sharing any of their four roots. Thus the local edge-conflict parameter for this new relation is at most one.
+
+The conflict version of Janzer's rainbow even-cycle theorem used by A05 can therefore be run with this extra relation, alongside the existing physical/arithmetic conflict palette. Every extracted cycle can be required to be **globally rainbow in \(\rho\)**, not merely proper at adjacent edges. The condition survives edge deletion, so the edge-disjoint cycle packing can be repeated with this additional rainbow coordinate. The relevant input is the exact forbidden-relation form in \(\texttt{notes/heavy-fiber-rainbow-cycles.md}\), together with A05's existing conflict palette in \(\texttt{notes/a05-fully-rainbow-active-row-cycle.md}\).
 
 This pays the adjacent collision
 \[
@@ -239,7 +241,7 @@ This pays the adjacent collision
 \iff
 P(d_i)\equiv P(c_{i+1})\pmod p
 \]
-at subpower cost. It does not make \(\rho\) globally rainbow: vertex-disjoint records may still share a row. Thus the remaining \(B_{\rho,\rho}(t/p)\) problem is reduced to root-disjoint same-row pairs, including nonadjacent cycle edges and pairs from different cycles. No signed cancellation or scalar-eighth closure follows from this local separation alone.
+at subpower cost and upgrades it to full \(\rho\)-rainbow on each selected cycle. The packed family as a whole need not be globally injective in \(\rho\): equal-row records may occur in different cycles, but they are then disjoint in all four physical roots. Consequently the remaining \(B_{\rho,\rho}(t/p)\) operator is a **cross-cycle, root-disjoint** same-row problem; no same-row pair lies within one extracted cycle. No signed cancellation or scalar-eighth closure follows from this local separation alone.
 
 ### Exact regression
 

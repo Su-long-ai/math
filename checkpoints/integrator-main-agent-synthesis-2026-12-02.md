@@ -235,3 +235,10 @@ Durable:
 - experiments/integrator_adjacent_cross_transition_row_checks.py
 
 The remaining same-row operator \(B_{\rho,\rho}(t/p)\) is now a root-disjoint-pair problem; the original \(1/N_g\) normalization, exact midpoint \(\Sigma\), and common \((p,t,T,\eta)\) provenance must still be retained. No scalar-eighth closure is claimed.
+
+
+### Janzer upgrade — each packed cycle is rainbow in the cross-transition row
+
+The previous proper-color statement can be strengthened. After the same-\(\rho\)/shared-root independent-set thinning, equality of \(\rho\) is a global forbidden-edge relation whose local parameter at each graph vertex is at most one. The conflict version of Janzer's even-cycle theorem cited in A05 therefore permits adding \(\rho\) to the existing palette: each extracted cycle is globally rainbow in \(\rho\). Repeating after deleting its graph edges gives an edge-disjoint packing with this extra rainbow property. Same-\(\rho\) pairs can remain only across different cycles, and are root-disjoint.
+
+This uses the forbidden-relation formulation in A05's heavy-fibre rainbow-cycle note, not merely the elementary fact that the retained graph is properly edge-coloured.

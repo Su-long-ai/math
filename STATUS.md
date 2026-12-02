@@ -1488,3 +1488,8 @@ After the already-paid \(\rho=0\) deletion, the fixed-root/fixed-\(\rho\) fibre 
 Greedy thinning preserves \(n^{1+\gamma-o(1)}\) records and makes \(\rho\) a proper edge-color on every retained physical cycle (adjacent edges have distinct \(\rho\)). This is not global rainbow; disjoint same-row records remain. The weighted fixed-lag same-row estimate is therefore reduced to root-disjoint pairs, with the original \(1/N_g\), exact \(\Sigma\), and common \((p,t,T,\eta)\) retained.
 
 Exact regression: experiments/integrator_adjacent_cross_transition_row_checks.py (72 records -> 34 and 90 -> 43 on two exhaustive \(X^3\) cells). Main scalar eighth remains OPEN.
+
+
+### Janzer upgrade of the new row colour
+
+The new conflict thinning gives at most one selected edge incident to any graph vertex with a prescribed cross-transition row \(\rho\). Therefore equality of \(\rho\) is an admissible forbidden-edge relation with local parameter \(s=1\) in the Janzer even-cycle theorem used by A05. Running the conflict version with \(\rho\) added to the existing palette makes every extracted cycle globally rainbow in \(\rho\), not only adjacent-edge proper. Repeating after edge deletion preserves the property. Thus same-row pairs remaining in the packed family are necessarily across different cycles and root-disjoint.

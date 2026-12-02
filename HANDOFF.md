@@ -442,3 +442,8 @@ Greedy thinning removes same-\(\rho\) pairs that share any physical root at only
 Regression passed on exhaustive \(X^3\) cells \((p,M,t)=(31,34,3906)\) and \((37,40,30303)\), retaining 34/72 and 43/90 records respectively.
 
 Latest branch negative control: B10 checkpoint 05 exhibits four high-height root-disjoint \(C_7\)'s in a pure-cube subgroup identity component at \(p=1009\), but all seven exact \(t_i\) and primitive \(T_i\) are distinct; exhaustive \(2^{21}\) one-extra-lift assignments do not create a common exact \(t\). Thus common exact \((p,t,T)\) remains essential before using B04 holonomy.
+
+
+### Stronger cycle consequence
+
+The same-\(\rho\) conflict thinning gives local forbidden-edge parameter \(s=1\) at every graph vertex. Apply the conflict version of Janzer's even-cycle theorem with equality of \(\rho\) included as a forbidden relation, alongside A05's existing palette. Each extracted cycle is then globally rainbow in \(\rho\); edge deletion preserves the condition, so the packing can be repeated. The remaining same-row operator is supported only on pairs from different cycles, which are root-disjoint.
