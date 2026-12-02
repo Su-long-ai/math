@@ -3,7 +3,18 @@
 Date: 2026-12-02 (UTC+8)
 Owner branch: research/aux-b08-switch-extremizers
 Output boundary: auxiliary/B08/ only.
-Status: **OPEN** — no superlinear high-height band has been found or ruled out.
+
+## CURRENT CORRECTED FRONTIER — 2026-12-02
+
+This block supersedes any earlier stale summary below.
+
+- **Finite strong-height witness:** checkpoint 08 gives a genuine bipartite \(C_{10}\) at \(P=X^3+X,\ p=20231,\ t=2p,\ T=p,\eta=0\). It has ten distinct four-root supports, 30 distinct physical roots, both switch heights \(H_1\ge59,H_2\ge37>\sqrt p/4\), both ratios \(\alpha,\beta\) injective, and five B04 colors rainbow.
+- **Asymptotic power-high cycle packing:** checkpoint 09 applies the existing two-switch low-height theorem to both pairings. In A05's maximal-band cell, deleting rows touched by either low branch leaves \(n^{1+\gamma-o(1)}\) rows with both heights \(>n^{\gamma/3-\theta}\), hence A05/Janzer gives \(n^{1+\gamma-o(1)}\) edge-disjoint fully rainbow even cycles. This is a conditional transfer within A05's maximal-band alternative.
+- **Matching-side obstruction:** checkpoint 10 refines A08.17 to one common exact \((p,t,T,\eta)\) cell with two injective nonzero row colors and both switches bounded-height; it remains linear and root-disjoint. Exact selectors alone do not force high height or cycles.
+- **Graph correction:** checkpoint 07's collapsed directed-DAG test was invalid for the A05 bipartite graph. Its DAG conclusion is withdrawn. Keep left/right vertex copies separate.
+- **Remaining gap:** the \(\sqrt p/4\) threshold has a finite \(C_{10}\) witness but no growing superlinear family. The polynomial threshold \(n^{\gamma/3-\theta}\) does have the A05 cycle-packing transfer. The next target is the number of distinct low-height line directions that can coexist in one heavy exact \((p,t,T,\eta)\) cell.
+
+Status: **OPEN** — a superlinear power-high two-switch cycle packing is now obtained conditionally from A05; the stronger asymptotic \\(\\sqrt p/4\\) threshold remains open.
 
 ## Current target
 
