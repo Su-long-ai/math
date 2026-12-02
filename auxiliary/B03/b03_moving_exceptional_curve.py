@@ -407,24 +407,31 @@ def check_two_record_witness():
     p, K = 1009, 929
     A = set(range(1, 32))
     records = (
-        (21, 6, 1, 13, 862, 782, -19356, 824),
-        (29, 19, 5, 13, 4, 586, -56796, 717),
+        (21, 6, 1, 13, 862, 782, -19356, 824, 3, -380),
+        (29, 19, 5, 13, 4, 586, -56796, 717, 2, -666),
     )
     P = lambda X: X**3 + K*X
-    for x, y, z, W, beta_expected, g_expected, sigma_expected, sigma_mod in records:
+    for x, y, z, W, beta_expected, g_expected, sigma_expected, sigma_mod, U_expected, V_expected in records:
         assert {x, y, z, W} <= A and len({x, y, z, W}) == 4
         t = P(x) - P(y) - P(z) + P(W)
-        U, V = P(z)-P(x), P(W)-P(y)
-        Sigma = U+V
+        Ucross, Vcross = P(z)-P(x), P(W)-P(y)
+        Sigma = Ucross+Vcross
         alpha = (x-y) * inv(z-W, p) % p
         beta = (x-z) * inv(y-W, p) % p
         S = (alpha*alpha + alpha + 1) % p
+        j, jp = x-y, z-W
+        qv = x*x+x*y+y*y+K
+        qpv = z*z+z*W+W*W+K
+        U = (j-alpha*jp)//p
+        V = (qpv-alpha*qv)//p
         assert t == 36324 == 36*p
         assert (P(x)-P(y)) % p == (P(z)-P(W)) % p == g_expected
         assert alpha == 251
         assert (3*S*W*W - K*(pow(alpha,3,p)-4)) % p == 0
         assert beta == beta_expected
         assert Sigma == sigma_expected and Sigma % p == sigma_mod
+        assert (U,V) == (U_expected,V_expected)
+        assert U*qv-jp*V == t//p
     assert ({21,6,1,13} & {29,19,5,13}) == {13}
     stats, fibres = exact_root_fibres(A, p, K)
     assert fibres[36324] == 2
@@ -434,6 +441,7 @@ def check_two_record_witness():
         "records": [(21,6,1,13), (29,19,5,13)],
         "shared_endpoints": [13], "alpha": 251,
         "beta_values": [862,4], "sigma_values": [-19356,-56796],
+        "exact_lift_pairs": [(3,-380),(2,-666)],
     }
 
 def main():
