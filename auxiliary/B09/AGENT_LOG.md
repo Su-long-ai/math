@@ -213,15 +213,15 @@ Commits:
 The new exact normal form is a weighted hyperplane incidence between the sparse Veronese set and the two-dimensional coefficient surface (5) in checkpoint 9. Continue by testing whether the A02 exact quotient and A01 least-prime row labels can be attached as a nontrivial weight on this surface. Any candidate must beat the sharp \(\gg n^3\) uncolored obstruction while retaining the original \(1/(N_gN_h)\) normalization. Do not restart generic conic, Cartesian-grid, or polynomial-graph estimates.
 
 
-## 2026-12-02 continuation 10 — asymmetric anti-diagonal prime synchronization
+## 2026-12-02 continuation 10A — asymmetric anti-diagonal one-anchor estimate
 
-**PROVED asymmetric local transfer into the A01 one-anchor prime-color operator; global normalization still OPEN.**
+**PROVED asymmetric local estimate for the A01 one-anchor prime-color operator. Prime identification with the B09 conic modulus is proved only on the zero-residue (delta=0) slice; transport on delta!=0 remains OPEN.**
 
 - Refined checkpoint 8's common-fan vector: for a fixed A02 outer pair U0,U1, it is enough to take V in the one-anchor neighborhood of U0 and its score-complementary V' in the one-anchor neighborhood of U1. No common-neighbor condition on both inner endpoints is needed.
-- The exact anti-diagonal gives T(U0)-T(V)=-(T(U1)-T(V')). Choosing the A01 edge-prime selector sign-invariantly in the exact score difference makes the two diagonal edge colors identical to the B09 conic modulus p. This resolves the local prime-identity mismatch for the A02 diagonal pair; it does not identify the other auxiliary colors of a triple fan.
-- The positive cubic two-sum fibre bound gives at most M^{o(1)} complementary V' for each V. Hence the asymmetric vector has ell^2-mass at most n^{2+o(1)}; the one-anchor class size n^{1+o(1)} yields the exact n^{3+o(1)} prime-color endpoint, with the original 1/(N_g N_h) factors inside the arbitrary complex coefficient.
+- The exact anti-diagonal gives T(U0)-T(V)=-(T(U1)-T(V')). On the delta=0 slice, p divides these diagonal defects and a sign-invariant A01 selector gives the same first-prime color on both edges. On the genuinely nonzero-level B09 conic, t_+=delta+pK and t_-=-delta-pK with delta!=0, so p is a row modulus, not a prime divisor; it must not be identified with an A01 edge color. Transport of the original A01 marks through the A04 switch remains open.
+- The positive cubic two-sum fibre bound gives at most M^{o(1)} complementary V' for each V. Hence the asymmetric vector has ell^2-mass at most n^{2+o(1)}; the one-anchor class size n^{1+o(1)} yields the n^{3+o(1)} endpoint for the actual A01 prime-color sum, with the original 1/(N_g N_h) factors inside the arbitrary complex coefficient. This bounds the nonzero-level B09 sum only after the missing prime-transport map is supplied.
 - Direct-summing over outer pairs gives an explicit factor n^{3+o(1)} sum_{U0,U1}|a_{U0,U1}|^2. For the B09 rank-one outer coefficient this norm is exactly (sum_x |w_x|^2)^4; it must be matched to the main Fourier normalization rather than assumed to be one.
-- Added an exact arithmetic regression over four integral cubics and 31,540 anti-diagonal atoms. It verifies both diagonal and crossed opposite-score identities and sign-invariant prime-factor synchronization.
+- Added an exact arithmetic regression over four integral cubics and 31,540 anti-diagonal atoms. It verifies both diagonal and crossed opposite-score identities and sign-invariant prime-factor synchronization; it does not assert that the nonzero-level conic modulus is an A01 first prime.
 
 Durable:
 - auxiliary/B09/checkpoint-10-asymmetric-antidiagonal-prime-synchronization.md
@@ -231,7 +231,7 @@ Regression: PASS (31,540 anti-diagonal atoms).
 
 ## Next
 
-Audit the actual main Fourier normalization of w, then combine the direct-sum bound with B09's outer/inner endpoint energies and the exact original row weights. Do not claim scalar-eighth closure until the remaining sum |a|^2 factor is proved to have the required scale.
+Derive the A04-to-A01 prime-transport map on the delta!=0 switched conic, then audit the global outer-pair normalization and combine the direct-sum bound with the exact original row weights. Do not claim scalar-eighth closure.
 
 
 ## 2026-12-02 continuation 10 — primitive exact-carry determinant
