@@ -173,6 +173,52 @@ def legendre_symbol(a, p):
     return 1 if pow(a, (p-1)//2, p) == 1 else -1
 
 
+def paired_phase_code_level(p, K, x, y, z, w):
+    """Paired cofactor phases on a possibly nonzero conic level delta."""
+    def P(t):
+        return t**3 + K*t
+
+    def q(u, v):
+        return u*u + u*v + v*v + K
+
+    delta = (P(x)-P(y)-P(z)+P(w)) % p
+    g = (P(x)-P(y)) % p
+    g2 = (P(z)-P(w)) % p
+    rho = (P(z)-P(x)) % p
+    rho2 = (P(w)-P(y)) % p
+    j, jp = (x-y) % p, (z-w) % p
+    k, kp = (z-x) % p, (w-y) % p
+    h = (x+w-y-z) % p
+    if 0 in (g, g2, rho, rho2, j, jp, k, kp, h):
+        return None
+
+    alpha = j * pow(jp, -1, p) % p
+    beta = k * pow(kp, -1, p) % p
+    omega = (j*q(z, w) - jp*q(x, y)) % p
+    omega_cross = (k*q(w, y) - kp*q(z, x)) % p
+    lam = omega * pow(g, -1, p) % p
+    mu = omega_cross * pow(rho, -1, p) % p
+
+    assert g2 == (g-delta) % p
+    assert rho2 == (rho+delta) % p
+    assert lam == (alpha*(1-delta*pow(g, -1, p))
+                   - pow(alpha, -1, p)) % p
+    assert mu == (beta*(1+delta*pow(rho, -1, p))
+                  - pow(beta, -1, p)) % p
+    S = (omega+omega_cross) % p
+    assert (g*lam+rho*mu) % p == S
+    assert S == ((x-w)*(y-z)*(x+w-y-z)) % p
+
+    s, r = (x+w) % p, (y+z) % p
+    A = (x*x-x*w+w*w+K) % p
+    B = (y*y-y*z+z*z+K) % p
+    assert 9*(omega+omega_cross)**2 % p == (
+        (s-r)**2*(4*(A-K)-s*s)*(4*(B-K)-r*r)
+    ) % p
+    return (g, rho, delta, lam, mu, alpha, beta,
+            omega, omega_cross, S)
+
+
 def check_complete_jacobi_line_sum():
     """Complete-line cancellation and the S=0 resonance."""
     p = 101
@@ -303,6 +349,61 @@ def check_paired_bessel_bound():
         "full_field_joint_max_fibre": max(joint_counts.values()),
         "full_field_max_records_per_line": max(len(g) for g in full_groups.values()),
         "full_field_max_bessel_ratio": full_max_ratio,
+    }
+
+
+def check_nonzero_level_paired_bessel():
+    """Nonzero delta, opposite exact lift, bounded fibres and Bessel bound."""
+    p, K = 11, 1
+    def P(t):
+        return t**3 + K*t
+
+    records = []
+    joint_codes = Counter()
+    groups = defaultdict(list)
+    for x, y, z, w in permutations(range(p), 4):
+        phase = paired_phase_code_level(p, K, x, y, z, w)
+        if phase is None:
+            continue
+        g, rho, delta, lam, mu = phase[:5]
+        omega, omega_cross, S = phase[7], phase[8], phase[9]
+        assert delta != 0
+        assert S != 0
+        assert (g*lam+rho*mu) % p == S
+        joint_codes[phase[:5]] += 1
+        groups[(g, rho, delta, S)].append(
+            (x, y, z, w, lam, mu)
+        )
+        records.append((x, y, z, w, delta))
+
+    coeff = {
+        root: complex(1+root, root % 3 - 1)
+        for root in range(p)
+    }
+    max_ratio = 0.0
+    for group in groups.values():
+        total = 0j
+        left_energy = 0.0
+        right_energy = 0.0
+        for x, y, z, w, lam, mu in group:
+            weight = (coeff[x]*coeff[w]
+                      * coeff[y].conjugate()*coeff[z].conjugate())
+            total += (weight*legendre_symbol(lam, p)
+                      * legendre_symbol(mu, p))
+            left_energy += abs(coeff[x])**2*abs(coeff[w])**2
+            right_energy += abs(coeff[y])**2*abs(coeff[z])**2
+        bound = (left_energy*right_energy)**0.5
+        assert abs(total) <= bound + 1e-9
+        if bound:
+            max_ratio = max(max_ratio, abs(total)/bound)
+
+    return {
+        "records": len(records),
+        "joint_code_count": len(joint_codes),
+        "max_joint_fibre": max(joint_codes.values()),
+        "line_groups": len(groups),
+        "max_records_per_line": max(len(g) for g in groups.values()),
+        "max_bessel_ratio": max_ratio,
     }
 
 
@@ -517,6 +618,7 @@ def main():
     a08 = check_a08_joint_phase_matching()
     jacobi = check_complete_jacobi_line_sum()
     bessel = check_paired_bessel_bound()
+    nonzero_bessel = check_nonzero_level_paired_bessel()
     print("determinant identity: PASS")
     print("two-anchor max codegrees:", concurrency)
     print("singular-incidence maxima:", singular)
@@ -524,6 +626,7 @@ def main():
     print("A08 paired-phase matching negative control:", a08)
     print("complete Jacobi line sum:", jacobi)
     print("paired physical Bessel bound:", bessel)
+    print("nonzero-level paired Bessel bound:", nonzero_bessel)
 
 
 if __name__ == "__main__":
