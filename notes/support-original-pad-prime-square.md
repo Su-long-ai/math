@@ -55,20 +55,56 @@ To count \(0<|u|\le B\), \(B\) an integer at least one, cover both actual exact 
 \]
 In particular the nonprimitive part beyond the exact diagonal is not a fresh whole large-sieve problem. Its contribution over q, windows, p and t is \(O(Q^{-1}(P/n^2)^2 T)\) before the q pads: the true \(u\ne0\) attaches \(O(1)\) q in a fixed positive polynomial band, two windows suffice, \(t\ne0\) attaches \(O(1)\) p, and \(w_e w_f\ll(P/n^2)^2\). The total physical multiplicity at any fixed exact \(p,t,a_e\) is at most \(D^2\), as both exact scores \(a_e,b_e\) are given. Hence \(\sum_I L_0(I)\le 2D^2 L_{p,t}\).
 
-[Baier–Zhao, Theorem 1, arXiv:math/0512271v3](https://arxiv.org/pdf/math/0512271v3), is an unconditional additive large sieve over reduced fractions with square denominators for arbitrary complex integer-frequency vectors on a translated interval of length \(N\). Take \(N=2B\), delete the composite moduli on its nonnegative side and divide by \(Q^2\) for the primitive term. The translate of \(I\) itself is immaterial to absolute values. Together with the squared-padding estimate and both original q pads \(\ll Q^2/n^4\), this gives
+[Baier–Zhao, Theorem 1, arXiv:math/0512271v3](https://arxiv.org/pdf/math/0512271v3), is an unconditional additive large sieve over reduced fractions with square denominators for arbitrary complex integer-frequency vectors on a translated interval of length \(N\). [Baier–Corrigan–Lynch–Zhao, Theorem 5, arXiv:2611.38704v1](https://arxiv.org/html/2611.38704v1) now gives the additional unconditional term \(Q^{8/5}N^{3/5}\) in place of the two alternatives of Baier–Zhao, with the same \(Q^3+N\) base. It also allows arbitrary translated coefficient support. Take \(N=2B\), delete the composite moduli on its nonnegative side and divide by \(Q^2\) for the primitive term. The translate of \(I\) itself is immaterial to absolute values. Together with the squared-padding estimate and both original q pads \(\ll Q^2/n^4\), this gives
 \[
  \boxed{\quad
  \mathcal W^{(2)}_{\,0<|u|\le B}
  \ll \frac{P^2Q^2}{n^4}\,M^{o(1)}
        \left[Q+\frac{B}{Q^2}
-                    +\min\!\left(\frac{B}{Q^{3/2}},\sqrt B\right)\right]
+                    +\min\!\left(\frac{B}{Q^{3/2}},\sqrt B,Q^{-2/5}B^{3/5}\right)\right]
       +O\!\left(Q^{-1}\frac{P^2Q^2 T}{n^8}\right).
  \quad}
 \]
 Only after counting positive actual atoms was \(1/(H_{q,a}H_{q,b})\) upper-bounded by its original pad floor. No assertion of a **signed** inequality after replacing that denominator is used. The estimate also works with q-dependent masks and cycle choices since the exact numerator upper uses the common unthinned bank. Locally for a fixed p,t cell on one edge dyadic, the corresponding criterion is that the bracket be \(o(E)\) with power slack: the primitive bound is \(M^{o(1)}Q^2n^{-4}L_{p,t}\) times the bracket, and \(L_{p,t}\ll M^{o(1)}B_{p,t}^2/E\) there.
 
-Globally \(\mu<\delta\) ensures the first term in the bracket pays. For example \(B\le n^{1+\delta-c}Q^{3/2}\), with the auxiliary \(B/Q^2\) term then automatic, or \(B\le n^{2+2\delta-c}\) when that branch is stronger and \(B/Q^2\) also has slack. The ordinary interval-and-attachment Schur bound in the same normalization has \(B/Q\) in place of this improvement: for any actual exact a and any q there are \(O(B/Q^2)\) possible unequal \(c\equiv a\bmod q^2\) in the window, and the symmetric row sum over q is \(O(B/Q)\). Neither criterion supplies concentration of the original \(u\) in the required true window.
+Globally \(\mu<\delta\) ensures the first term in the bracket pays. For example \(B\le n^{1+\delta-c}Q^{3/2}\), with the auxiliary \(B/Q^2\) term then automatic, or \(B\le n^{2+2\delta-c}\) when that branch is stronger and \(B/Q^2\) also has slack. The ordinary interval-and-attachment Schur bound in the same normalization has \(B/Q\) in place of this improvement: for any actual exact a and any q there are \(O(B/Q^2)\) possible unequal \(c\equiv a\bmod q^2\) in the window, and the symmetric row sum over q is \(O(B/Q)\). Writing \(n^{1+\delta}=Q^\sigma\), \(\sigma=(1+\delta)/(1+\mu)>1\), and suppressing the strict power margin at an endpoint, the old transition gives width exponent \(\max(\sigma+3/2,2\sigma)\) as long as the baseline \(B/Q^2\) permits it. The new branch gives \((5\sigma+2)/3\), with the same constraint \(B\ll Q^{\sigma+2}\). For \(1<\sigma<2\) this enlarges the actually payable window **only** for \(5/4<\sigma<2\); at \(\sigma=3/2\) the exponent grows from \(3\) to \(19/6\). For arbitrarily small target excess \(\delta\), in particular \(\delta\le1/4\), the actual payable window lies at or below \(Q^{11/4}\) and there is **no improvement of that target window**. Both the \(Q^{11/4}\) and \(Q^4\) transitions agree with the stated scope of Theorem 5. For a localized dyadic cell replace \(n^{1+\delta}\) by its actual \(E\) in the same comparison. No criterion supplies concentration of the original \(u\) in the required true window.
 
-The more recent [Baier 2609.21195v4](https://arxiv.org/html/2609.21195v4) improves the excess \(Q^{1/2}\) at square-sieve interval length \(Q^3\) only under a short Salié-sum hypothesis; no such hypothesis is used here. Even the conjectural ideal \(Q+B/Q^2\) would be too large at critical macro \(B\asymp M^3\), \(M\asymp n^2\), \(Q=n^{1+\mu}\) with \(\mu\) small. The missing useful full-height route is an average bound for the **actual cubic** four-root residue energy in §1 (or a genuinely coupled bound exploiting both old p rows), not a different large sieve applied to an arbitrary macro score vector.
+Separately [Baier 2609.21195v4](https://arxiv.org/html/2609.21195v4) improves the excess \(Q^{1/2}\) at square-sieve interval length \(Q^3\) only under a short Salié-sum hypothesis; no such hypothesis is used here. Even the conjectural ideal \(Q+B/Q^2\) would be too large at critical macro \(B\asymp M^3\), \(M\asymp n^2\), \(Q=n^{1+\mu}\) with \(\mu\) small. The missing useful full-height route is an average bound for the **actual cubic** four-root residue energy in §1 (or a genuinely coupled bound exploiting both old p rows), not a different large sieve applied to an arbitrary macro score vector.
 
 [Exact regression](../experiments/support_original_pad_prime_square.js) checks all true rectangles of a fixed actual eight-root support, the old-pad refined trace upper, the primitive versus nonprimitive decomposition, and a nondegenerate atom with \(p=53,q=23\), \((t,u)=(110664,26979)\). Its four true score pairs use eight distinct roots, all root cubic scores and derivatives are clean at both primes, \(p\nmid u,\ q\nmid t,\ q^2\mid u,\ q^3\nmid u\). The exact finite regression is a non-vacuity and normalization check, not an asymptotic source or obstruction.
+
+## 3. Adaptive first digits and off-centre archimedean windows
+
+There is a direct positive formulation that also allows forecasts of a nonzero switched digit. At each actual \((p,q,t,s)\) let \(z=s-t\bmod q\), and let \(F(j)\) be the total native weight \(w_e\) of the genuine records with \(a_e\equiv s+qj\bmod q^2\), \(j\in\mathbb Z/q\). Use a common enlarged bank on both sides. The actual requested digit \(c=u/q\bmod q\) has exact covariance
+\[
+  [H_{q,s}H_{q,z}]^{-1}\sum_j F(j)F(j-c)
+  \le [H_{q,s}H_{q,z}]^{-1}\sum_j F(j)^2.
+\]
+The equality on the left includes any diagonal permitted by the digit; removal only decreases it. Thus a menu of at most \(J\) digits depending on the **entire** \((p,q,t,s,z)\) is bounded by \(J\) times the full q² refined trace of §1, including the harmless exact diagonal. The menu can be chosen differently in every such cell. This does not allow reading the individual p-row of the first block, much less the partner. All constants claim a whole identical positive bank, not a cancellation of a signed trace.
+
+There is also an off-centre variant of §2. Partition exact scores into disjoint intervals \(I\) of integer width at most \(B\), fixed across q (but they may depend on \(p,t\)). At each \((p,q,t,s)\), let \(R\) be any nonnegative \(0\)-\(1\) relation operator on the occupied **score-interval** pairs \((I,I')\) allowed for \(a_e,a_f\); suppose uniformly \(\|R\|_{\ell^2\to\ell^2}\le K\). Each interval pair can have its own forecast menu of at most \(J\) digits. Group \(F_I(j)\) in that interval. For any chosen digit,
+\[
+   \sum_j F_I(j)F_{I'}(j-c)\le\|F_I\|_2\|F_{I'}\|_2.
+\]
+Summing eligible interval pairs gives \(J K\sum_I\|F_I\|_2^2\). Now the q² diagonal in this last expression can be summed by exactly the primitive projection in §2, **even when the original allowed \(u\) is macro-size**. Regrouping over \(s\) just counts each fine column once. For the nonprimitive bound now include the exact-score diagonal: it adds at most \(M^{o(1)}\sum_{p,t}L_{p,t}\) before q-pads, using \(\sum_{q\sim Q}1/q=O(1)\), and is absorbed by \(Q\) in the bracket. Both original q pads can first be replaced by their upper reciprocal product \(O(Q^2/n^4)\), or left attached through the Cauchy inequalities. The resulting estimate is that of §2 multiplied by \(J K\). In particular one arbitrary width-\(B\) interval for the real \(u\), with its location depending on \((p,q,t,s)\), gives \(K=O(1)\) on the regular partition. If each side of the more general interval relation has degree limits \(D_1,D_2\), then \(K\le\sqrt{D_1D_2}\). No assumption on the signed Fourier phase or the archimedean centre is being averaged here. The cost does not apply to an unconstrained many-to-many score-interval relation.
+
+## 4. Genuine surviving structure of a target-large q² sector
+
+For a whole-q-clean actual bank let \(N_{q^2,z}^{\rm cl}\) count only clean nonzero physical chords. Each fine cell is an actual matching between two copies of the root input, since the scores of actual clean roots are injective already mod q. Form \(K\) using only the clean chords but keep all original \(H\) denominators. The argument of §1 then has \(N^{\rm cl}\) in \(\Lambda\) and its final bound.
+
+Split its columns into light with \(N_{q^2,z}^{\rm cl}\le L\) and the rest. Then \(K_{\rm light}K_{\rm light}^*\preceq O(LQ/n^2)I\). The integrated exact trace with either fine column light is bounded, up to the two order choices, by
+\[
+ \int\operatorname{tr}\big(K_{\rm light}K_{\rm light}^*KK^*\big)
+ \le O(LQ/n^2)\int\|K\|_{\rm HS}^2.
+\]
+All coefficients after integration are nonnegative. As originally \(\int\|K\|_{\rm HS}^2\ll D P Q/n^2\). Summing p,q costs relative \(M^{o(1)}LQ n^4/T\) at the old trace scale. Thus at \(Q=n^{1+\mu}\) it pays to remove both possibilities of a light fine column for \(L=n^{\delta-\mu-c}\) with fixed margin. The remaining original atoms have two truly populated q² matchings, not enlarged coarse denominators.
+
+Independently, if the frozen square sector itself carries at least \(n^{-o(1)}(P Q)^2T/n^8\) old positive weight, §1 implies
+\(\sum_{q,z}(N_{q^2,z}^{\rm cl})^2\ge n^{3+\delta-o(1)}\).
+Remove equal exact scores at cost \(O(DQ n^2)\). Averaging the remaining marked physical chord pairs over the at most \(n^2\) possible actual first chords gives one literal chord of nonzero score \(a\) supplying at least \(n^{1+\delta-o(1)}\) actual marked edges
+\[
+(x,y,q):\qquad F(x)-F(y)\ne a,\quad q^2\mid F(x)-F(y)-a
+\]
+with roots in the corresponding actual clean banks. Each color is a matching, and each physical edge has only \(O(1)\) actual prime marks by nonzero exact attachment. This is a fixed-literal-score, superlinear physical graph consequence of the original q² branch, not the fixed-four-root-level native A05 graph. In particular an appropriate square-prime bound for this graph would close the q² branch.
+
+Three distinct square-prime colors supporting three perfect matchings on the same constant-size left/right root subsets \(X,Y\) would yield a further exact identity: \(q_i^2\) divides \(\sum_{x\in X}F(x)-\sum_{y\in Y}F(y)-|X|a\) for each of the three colors. At \(M\asymp n^2,\ Q=n^{1+\mu}\), their product exceeds its \(O_F(M^3)\) height, forcing zero. A rainbow cycle by itself provides no such three aligned matchings, so this observation does not prove the needed global bound.

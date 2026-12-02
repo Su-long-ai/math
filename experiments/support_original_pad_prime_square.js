@@ -123,7 +123,55 @@ function test() {
   }
   ok(rawShortAtoms>=2&&coveredAtoms>=rawShortAtoms&&coveredAtoms<=2*rawShortAtoms,
        "mixed-sign sliding intervals cover true short differences");
+  // Exact positive shifted covariance, independently adapting to each t and coarse row.
+  let numDigitCells=0, nonzeroDigitCells=0, multipleDigitCells=0, pairChecks=0;
+  let assembledOriginal=0n, assembledFine=0n;
+  for (const bank of native.values()) {
+    const bins=new Map();
+    for (const [a,b] of bank) {
+      const g=md(a,q), z=md(b,q);
+      const d=(md(a,m)-g)/q;
+      const state=bins.get(g)||{z, f:Array(q).fill(0n), windows:new Map()};
+      ok(state.z===z,"same exact t fixes second coarse row");
+      const w=A(a)*BigInt(counts.get(a))*BigInt(counts.get(b));
+      state.f[d]+=w;
+      const j=Math.floor(a/width), v=state.windows.get(j)||Array(q).fill(0n);
+      v[d]+=w; state.windows.set(j,v); bins.set(g,state);
+    }
+    for (const [s,st] of bins) {
+      const {z,f,windows}=st, pads=B(s)*B(z);
+      const cov=(x,y,c)=>x.reduce((v,t,j)=>v+t*y[md(j-c,q)],0n);
+      const zero=cov(f,f,0);
+      let occupied=0;
+      for (let d=0;d<q;d++) {
+        const u=cov(f,f,d);
+        ok(u<=zero,"adaptive true digit dominated by same-cell zero shift");
+        assembledOriginal+=u*pads;
+        if (u) ++occupied;
+      }
+      assembledFine+=zero*pads;
+      if (occupied>1) ++multipleDigitCells;
+      nonzeroDigitCells+=occupied-1; ++numDigitCells;
+      // A displaced interval relation I -> I-shift has row/column degree one.
+      let displaced=0n, freshDiag=0n;
+      for (const [j,x] of windows) {
+        freshDiag+=cov(x,x,0);
+        const y=windows.get(j-1);
+        if (!y) continue;
+        const c=md(j+s+z,q);  // adapt to this particular ordered interval pair
+        const u=cov(x,y,c);
+        ok(u*u<=cov(x,x,0)*cov(y,y,0),"cross-window Cauchy");
+        displaced+=u; ++pairChecks;
+      }
+      ok(displaced<=freshDiag,"degree-one interval operator");
+    }
+  }
+  ok(assembledOriginal===oldExact&&assembledFine===squareExact,
+     "digit disintegration gives the two exact original traces");
+  ok(nonzeroDigitCells>0&&multipleDigitCells>0&&pairChecks>0,
+     "nonvacuous nonzero forecast and displaced exact windows");
   return {p,q,t0,u0,sawFixture,numIdentities,rawShortAtoms,coveredAtoms,
+    numDigitCells,nonzeroDigitCells,multipleDigitCells,pairChecks,
     traceNumerator:String(trace), coarseDenominator:String(unit**4n),
     loewnerNumerator:String(loewnerRhs)};
 }
