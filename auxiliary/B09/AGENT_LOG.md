@@ -271,3 +271,13 @@ Commit:
 ## Next
 
 Continue from the sparse pair image \(\mathcal S_A=\{(x-y,q(x,y)):x,y\in A\}\), not the full determinant box. Seek a weighted incidence estimate for two copies of \(\mathcal S_A\) coupled by \(u q_1-j'v=t/p\), retaining the least-prime condition and \(1/(N_gN_h)\). The exact gcd preservation is the arithmetic input to exploit; generic determinant counts are now a documented dead end.
+
+
+
+## 2026-12-02 continuation 10B — B03 global lift-pair specialization
+
+- Identified B09's exact carry digits with B03's full label at the primitive direction (k,m)=(1,alpha0): U=u and V=v, with the same exact determinant T=uh-j'v.
+- The support-integration theorem now gives M^{o(1)} physical completions across all anchors for fixed (p,t,alpha0,u,v), outside the paid u=0, zero-norm component of total size nM^{o(1)}. This is a genuine sparse-pair-image fibre bound, not a generic determinant-box count.
+- Scope is the original p|t first-prime record. It does not directly cover the nonzero-level crossed B09 conic where delta!=0 and p is only a row modulus. The exact A04 switch on the two full labels remains open.
+
+Durable: auxiliary/B09/checkpoint-10-primitive-carry-determinant.md (section 6).
