@@ -304,7 +304,7 @@ assert hplus10 == 268 and t10 % hplus10 == 96
 assert (x + w) * ap10 - (y + z) * bp10 != t10
 
 # ---------------------------------------------------------------------------
-# 8. Same-cycle branch stitching: switches can occur only at fixed points.
+# 8. Fixed-companion Vieta branch stitching (not B04's fixed-shape correspondence).
 # ---------------------------------------------------------------------------
 for _ in range(1000):
     kappa = random.randrange(P1)
@@ -343,7 +343,84 @@ for ell in range(3, 9):
         assert len(valid_words) == expected
 
 # ---------------------------------------------------------------------------
-# 9. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
+# 9. B08 depth-one physical cycle: exact second digit and reflection lift.
+# ---------------------------------------------------------------------------
+B08_p = 51343
+B08_n = 300
+B08_t0 = 4672213
+B08_t = B08_n**3 * B08_t0
+B08_kappa = B08_t // B08_p
+B08_records = [
+    (8, 1, 69, 171),
+    (8, 100, 251, 278),
+    (158, 100, 155, 176),
+    (158, 123, 34, 138),
+    (123, 181, 9, 206),
+    (181, 7, 292, 287),
+    (21, 7, 121, 186),
+    (21, 1, 63, 170),
+]
+B08_path = [1, 8, 100, 158, 123, 181, 7, 21, 1]
+assert B08_t0 == 91 * B08_p
+assert B08_t == 126149751000000
+assert B08_kappa == 2457000000 and B08_kappa % B08_p == 32078
+assert B08_t % B08_p == 0 and B08_t % (B08_p**2) != 0
+assert B08_p > 2*B08_n and gcd(B08_p, B08_n) == 1
+
+B08_root_set = {B08_n*i for i in range(1, B08_n+1)}
+B08_graph_vertices = {B08_n*i for i in B08_path[:-1]}
+B08_companions = {
+    B08_n*v for record in B08_records for v in record[2:]
+}
+B08_all_roots = {
+    B08_n*v for record in B08_records for v in record
+}
+assert len(B08_all_roots) == 24
+assert len(B08_graph_vertices) == 8
+assert len(B08_companions) == 16
+assert B08_graph_vertices.isdisjoint(B08_companions)
+assert B08_graph_vertices | B08_companions == B08_all_roots
+B08_edges = {frozenset(record[:2]) for record in B08_records}
+B08_path_edges = {
+    frozenset((B08_path[i], B08_path[i+1]))
+    for i in range(len(B08_path)-1)
+}
+assert B08_edges == B08_path_edges
+assert len({tuple(sorted(record)) for record in B08_records}) == 8
+
+B08_alpha, B08_J, B08_Q = [], [], []
+for record in B08_records:
+    x0, y0, z0, w0 = record
+    X = tuple(B08_n*v for v in record)
+    assert score(X) == B08_t
+    x, y, z, w = X
+    j, J = x-y, z-w
+    q, qp = x*x+x*y+y*y, z*z+z*w+w*w
+    assert j % B08_p and J % B08_p
+    assert q % B08_p and qp % B08_p
+    alpha = (j * pow(J, -1, B08_p)) % B08_p
+    u_lift = (j-alpha*J)//B08_p
+    v_lift = (qp-alpha*q)//B08_p
+    assert (j-alpha*J) % B08_p == 0
+    assert (qp-alpha*q) % B08_p == 0
+    assert u_lift*q-J*v_lift == B08_kappa
+    B08_alpha.append(alpha)
+    B08_J.append(J)
+    B08_Q.append(q)
+assert len(set(B08_alpha)) == len(B08_records)
+assert len(set(B08_J)) == len(B08_records)
+assert len(set(B08_Q)) == len(B08_records)
+
+# For X^3, the fixed-companion Vieta alternative is (x,y)->(-y,-x).
+# No reflected positive root belongs to A_n because p>2n and p does not
+# divide n: p | n(i+j) would force 2 <= i+j <= 2n < p.
+assert all(
+    (root + candidate) % B08_p != 0
+    for root in B08_root_set for candidate in B08_root_set
+)
+
+# ---------------------------------------------------------------------------
+# 10. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
 # ---------------------------------------------------------------------------
 S = [
     (582162, 28906206),
@@ -431,7 +508,8 @@ print("raw C4 companion labels repeat:", companions)
 print("B02 supplied-coordinate calibration: alpha=211, 15 distinct (J,Q) codes")
 print("A08 Jacobi phase Omega_cofactor/g is constant:", cofactor_ratios[0])
 print("A08 mixed resultant transitions: 105 distinct exact values")
-print("same-cycle Vieta branch tests: 1000 conics and cycle words PASS")
+print("fixed-companion Vieta branch tests: 1000 conics and cycle words PASS")
+print("B08 depth-one cycle: p||t, 8 unique supports, 24 physical roots; reflection has no positive lift")
 print("A08 physical affine switches: 4950 pairs share one quadratic W_square character")
 print("abstract potential-code model: hybrid L2 =", hybrid_energy, "but beta=0 =", zero_mode)
 print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
