@@ -1127,3 +1127,66 @@ critical-height root sets with many distinct exact carries (t), each
 supported on linearly many medium/small score rows, while retaining the
 mutual-Sidon and first-prime generic package.  Failing that, convert the
 observed affine rigidity into a quantitative multirow carry theorem.
+
+
+## A08.20 — multiplicative-subgroup lifted-carry stress test; affine depth barrier
+
+Absorbed the current A01/A02/A07 frontier. A02 now formulates the exact target as one of three lifted vectors
+\[
+Z_x-Z_y-Z_z+Z_w=(mp,L-m),\quad m\in\{-1,0,1\}.
+\]
+A01's live bad cell requires superlinear many tiny rows in a mutual-Sidon derivative-potential union. A07 leaves only the depth-one/small-pair-sum-gcd branch potentially dangerous.
+
+### Multiplicative subgroup test
+
+For the A08.17 affine family, replace the interval parameter set by a multiplicative subgroup \(H\) of \(\mathbf F_p^\times\).
+
+At \(p=19181,q=137,H=\langle7049\rangle\), the four role cosets are disjoint and the physical root set has \(n=548\), \(M=208943333976\). The full \(n(n-1)\) ordered-chord audit gives:
+- all \(19180\) nonzero score rows;
+- exact row sizes \(7\)--\(23\);
+- \(1146966\) nonzero exact carries;
+- \(R_p(\pm p^3C_0)=n=548\);
+- every other carry has support at most \(4\).
+
+All \(548\) common-level rows have four-distinct witnesses, \(548\) distinct exact gap pairs, \(137\) distinct exact \(h_-\) values, and all checked first-prime generic invariants are nonzero.
+
+A02's folded target split is \(372,92,84\) across \(m=0,1,-1\). The exact normalized energy is
+\[
+\sum_{t\ne0}W_p(t)^2
+=7.975950980858261\cdot10^{-7}
+=0.23952099833556592\,n^{-2}.
+\]
+The common level has \(W_p(t_0)=9/88502\), hence \(nW_p(t_0)=0.05572755417956656\).
+
+Larger subgroup checks:
+- \(p=43889,q=211,n=844\): row sizes \(8\)--\(26\), \(R_p(\pm t_0)=n\), all other carries support at most \(4\).
+- \(p=93329,q=307,n=1228\): row sizes \(5\)--\(28\), \(R_p(\pm t_0)=n\), all other carries support at most \(4\).
+
+### Opposite cube-image structure
+
+At \(p=10007\), choose parameters as inverse cube roots of an interval of 100 residues, then thin root-coset collisions. This leaves \(98\) parameters and \(n=392\). Exact audit: \(10006\) rows of size \(4\)--\(161\), \(R_p(\pm t_0)=390\), all other carries support at most \(8\), and all \(390\) common-level rows have four-distinct generic witnesses.
+
+Thus both multiplicative-subgroup and additively structured cube-image parameter sets fail to produce superlinear support. The latter pushes row sizes up rather than increasing active support.
+
+### Structural affine p-adic obstruction
+
+The square-product polar cone has two rational planes, spanned by \((A_0,v)\) and \((B_1,v)\), with
+\[
+B_1=(89375114,156,761941946,761538024),
+\quad C_1=F(B_1)=10795878628160705404416.
+\]
+On the two planes,
+\[
+F(sA_0+rv)=s^3C_0,\qquad F(sB_1+rv)=s^3C_1.
+\]
+For every prime \(p\nmid C_0C_1\), any nonzero level from this affine architecture has \(v_p(F)=3v_p(s)\). It cannot reach p-adic depth \(1\) or \(2\) outside a fixed finite set. All current subgroup models are therefore depth-three models.
+
+Durable files:
+- \`notes/a08-multiplicative-subgroup-lifted-carry.md\`
+- \`checkpoints/a08-multiplicative-subgroup-lifted-carry.md\`
+- \`experiments/a08_multiplicative_subgroup_lifted_carry.py\`
+- \`experiments/a08_inverse_cube_interval_lifted_carry.py\`
+
+### Updated successor
+
+Do not spend more time varying the parameter set inside this affine plane. The next counterexample must change the root architecture: seek a non-affine critical-height fixed-level family with \(v_p(t)=1\), small pair-sum gcd, globally injective root scores, and superlinear support for one fixed A02 lifted target. If no such family emerges, attack a direct \(n^{1+o(1)}\) upper for the non-cocyclic quotient lift in that depth-one branch.
