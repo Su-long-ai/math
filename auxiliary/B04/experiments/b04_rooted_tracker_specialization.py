@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
-"""Exact rooted-gap tracker specialization for B04's six C4 closing curves.
+"""Exact alternate-anchor rooted trackers for B04's six C4 closing curves.
 
-Requires SymPy. All polynomial operations are exact over QQ, followed by
-small-prime certificates for the six non-divisibility checks.
+Requires SymPy. All polynomial operations are exact over QQ; the final
+non-divisibility checks are certified by reductions modulo 101.
 """
 import sympy as sp
 
-alpha, L, z = sp.symbols("alpha L z")
-ap, lp = sp.symbols("ap lp")
-J, R, y, Z = sp.symbols("J R y Z")
-QQ = sp.QQ
-P = lambda x: x**3 + x
-edges = ((12,32,6,15),(12,36,26,19),(28,36,31,34),(28,32,10,29))
+alpha,L,z=sp.symbols("alpha L z")
+ap,lp=sp.symbols("ap lp")
+J,R,y,Z=sp.symbols("J R y Z")
+QQ=sp.QQ
+P=lambda x:x**3+x
+edges=((12,32,6,15),(12,36,26,19),(28,36,31,34),(28,32,10,29))
 
-def primitive(expr, gens):
-    _, out = sp.Poly(sp.expand(expr), *gens, domain=QQ).clear_denoms(convert=True)
+def primitive(expr,gens):
+    _,out=sp.Poly(sp.expand(expr),*gens,domain=QQ).clear_denoms(convert=True)
     return out
 
 def qdata(edge):
@@ -78,17 +78,18 @@ def main():
         FC,d=to_C(F.as_expr())
         assert d in (6,12,24)
         assert FC.eval({ap:sp.Rational(-4,19),lp:sp.Rational(1,19)})!=0
-        # K mod E, where E=3R*y^2+3R^2*y+R(R^2+1)-G.
         aa,bb,cc=3*R,3*R**2,R*(R**2+1)-G
         E=sp.Poly(aa*y**2+bb*y+cc,y,domain=field)
-        K=sp.Poly(sp.expand(R**d*FC.as_expr().subs(
-            {ap:J/R,lp:(xroot-J-y)/R},simultaneous=True)),y,domain=field)
+        Kexpr=sp.expand(R**d*FC.as_expr().subs(
+            {ap:J/R,lp:(xroot-J-y)/R},simultaneous=True))
+        K=sp.Poly(Kexpr,y,domain=field)
+        Kzero=sp.Poly(sp.expand(Kexpr.subs(R,0)),y,J,domain=QQ)
+        assert Kzero.degree(y)==0 and Kzero.degree(J)==d
         m=K.degree()
-        u=K.rem(E).coeff_monomial(y)
-        v=K.rem(E).coeff_monomial(1)
+        rem=K.rem(E)
+        u=rem.coeff_monomial(y); v=rem.coeff_monomial(1)
         Hrat=sp.cancel(aa**(m-1)*(aa*v**2-bb*u*v+cc*u**2))
-        Hnum=sp.fraction(Hrat)[0]
-        H=primitive(Hnum,(J,R))
+        H=primitive(sp.fraction(Hrat)[0],(J,R))
         rcontent=min(mon[1] for mon,c in H.terms() if c)
         Hprim=primitive(H.as_expr()/R**rcontent,(J,R))
         assert m==2*d//3 and rcontent==m
@@ -96,7 +97,6 @@ def main():
         _,factors=Hprim.factor_list()
         assert len(factors)==1 and factors[0][1]==1
 
-        # Boundary R=s^2, y=Y/s gives K0(J,Y), an even polynomial.
         K0=0
         for (u0,v0),coef in FC.terms():
             k=2*(d-u0-v0)
@@ -109,16 +109,15 @@ def main():
             Qexpr+=coef*J**jpow*Z**(ypow//2)
         q=primitive(sp.expand(Qexpr.subs(Z,G/3)),(J,))
         H0=sp.Poly(Hprim.as_expr().subs(R,0),J,domain=sp.ZZ)
-        assert q.degree()==d
-        assert sp.cancel(H0.as_expr()/q.as_expr()**2)==3**m
+        assert q.degree()==d and sp.cancel(H0.as_expr()/q.as_expr()**2)==3**m
         assert not q.rem(Gp).is_zero
         qmod=sp.Poly(q.as_expr(),J,modulus=101)
-        rem=qmod.rem(sp.Poly(G,J,modulus=101))
-        vec=[int(rem.nth(i))%101 for i in range(3)]
+        rem101=qmod.rem(sp.Poly(G,J,modulus=101))
+        vec=[int(rem101.nth(i))%101 for i in range(3)]
         assert vec==expected[name] and any(vec)
         print(name,"d=",d,"R-content=",m,"tracker-degree=",Hprim.total_degree(),
-              "remainder mod 101=",vec)
-    print("PASS: all six closing curves yield irreducible exact rooted trackers.")
+              "K(J,0,y)-degree=",Kzero.degree(y),"remainder101=",vec)
+    print("PASS: all six alternate-anchor closing curves are rooted trackers.")
 
 if __name__=="__main__":
     main()
