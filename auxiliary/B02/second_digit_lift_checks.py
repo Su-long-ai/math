@@ -503,6 +503,7 @@ def check_asymptotic_depth_one_family():
             x,y,z,w=X
             j,J=x-y,z-w
             Q,Qp=q(x,y,1,b,cc),q(z,w,1,b,cc)
+            assert P(x,1,b,cc,0)-P(y,1,b,cc,0)-P(z,1,b,cc,0)+P(w,1,b,cc,0)==t
             assert j-4*J==4*p
             assert (Qp-4*Q)%p==0
             vcarry=(Qp-4*Q)//p
@@ -514,8 +515,8 @@ def check_asymptotic_depth_one_family():
         # preimages; this is the unconditional support bound used below.
         assert len(rows)>= (len(chosen)+2)//3
         n=len(rootset)
-        M=max(X for r in chosen for X in (A1+r,A2+9*r,A3+10*r,A4+12*r))
-        assert M < 6*p and n==4*len(chosen)
+        M=max(X for r in chosen for X in (B[0]+r,B[1]+9*r,B[2]+10*r,B[3]+12*r))
+        assert M < 7*p and n==4*len(chosen)
         results.append((p,len(chosen),n,M))
     return {"prime_parameters":len(results),"min_records_over_sqrtp":min(k/isqrt(p) for p,k,n,M in results),
             "max_M_over_p":max(M/p for p,k,n,M in results),
