@@ -232,3 +232,42 @@ Regression: PASS (31,540 anti-diagonal atoms).
 ## Next
 
 Audit the actual main Fourier normalization of w, then combine the direct-sum bound with B09's outer/inner endpoint energies and the exact original row weights. Do not claim scalar-eighth closure until the remaining sum |a|^2 factor is proved to have the required scale.
+
+
+## 2026-12-02 continuation 10 — primitive exact-carry determinant
+
+**PROVED exact gcd-preserving lift; fixed-determinant theorem family audited and rejected as a standalone closure.**
+
+- From \(P(x)-P(y)=(x-y)q(x,y)\), define
+  \[
+  j=x-y,\quad j'=z-w,\quad q_1=q(x,y),\quad q_2=q(z,w).
+  \]
+  For \(p\mid t=j q_1-j'q_2\), \(p\nmid j' q_1\), and \(\alpha_0\equiv j(j')^{-1}\pmod p\), the exact carries
+  \[
+  u=(j-\alpha_0j')/p,\qquad v=(q_2-\alpha_0q_1)/p
+  \]
+  satisfy
+  \[
+  t/p=u q_1-j'v.
+  \]
+- Proved exact gcd preservation:
+  \[
+  \gcd(u,j')=\gcd(j,j'),\qquad
+  \gcd(v,q_1)=\gcd(q_2,q_1).
+  \]
+  Hence primitive physical gap/cofactor pairs lift to a doubly primitive integer determinant matrix.
+- Audited Chapman–Mudgal, arXiv:2509.20259, Theorems 1.1–1.2. Their full-box fixed-determinant count forgets the anisotropic row scales and the sparse pair image; the (p)-rough determinant main term remains order (N^2), and Theorem 1.2 shows the error is of the natural order when \(h\ge N^{1+\delta}\).
+- Audited Ganguly–Guria, arXiv:2410.04637v3, Theorems 1.2, 1.4, 1.6. The available weights (one arbitrary entry, two periodic entries for determinant 1, or four smooth profiles) do not cover the nonseparable physical pair-image indicator and original \(1/(N_gN_h)\) row weights.
+- Added exact regression: 168 records at \(p=11,\kappa=2,A=\{1,\ldots,8\}\), checking determinant identity and both gcd equalities. Commit `8a1053c807bfe7c9aa2705be4107d3ca462ca7e8`.
+
+Durable:
+- `auxiliary/B09/checkpoint-10-primitive-carry-determinant.md`
+- `auxiliary/B09/test_conic_regression.py`
+
+Commit:
+- `fe67793b9d0e1bc00afc45271407b4783f8a8efb` — checkpoint 10
+- `8a1053c807bfe7c9aa2705be4107d3ca462ca7e8` — regression
+
+## Next
+
+Continue from the sparse pair image \(\mathcal S_A=\{(x-y,q(x,y)):x,y\in A\}\), not the full determinant box. Seek a weighted incidence estimate for two copies of \(\mathcal S_A\) coupled by \(u q_1-j'v=t/p\), retaining the least-prime condition and \(1/(N_gN_h)\). The exact gcd preservation is the arithmetic input to exploit; generic determinant counts are now a documented dead end.
