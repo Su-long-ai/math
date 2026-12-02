@@ -42,3 +42,6 @@ Larger designated-level check: \(b=1008,p=3045169,n=3984\), with \(M/p\approx1.9
 
 Proof/regression:
 experiments/a08_depth_one_quadratic_conic.py
+
+
+Regression status: the exact pure-Python full audit is committed and reproducible at experiments/a08_depth_one_quadratic_conic.py. The full carry count and exact energy are asserted, not merely printed.
