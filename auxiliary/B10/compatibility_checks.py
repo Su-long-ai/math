@@ -123,6 +123,18 @@ assert len(set(b02_codes)) == 15
 assert len({J for J, q in b02_codes}) == 15
 assert len({q for J, q in b02_codes}) == 15
 
+# The main Jacobi phase Omega_cofactor/g is also constant on this affine line.
+cofactor_ratios = []
+for d in correct:
+    x, y, z, w = d["X"]
+    j, jp = x-y, z-w
+    q = x*x+x*y+y*y
+    qp = z*z+z*w+w*w
+    g = (x**3-y**3) % P1
+    assert g != 0
+    cofactor_ratios.append((d["omega"] * pow(g, -1, P1)) % P1)
+assert set(cofactor_ratios) == {3436}
+
 # ---------------------------------------------------------------------------
 # 4. Same-record compatibility of A02's mixed resultant and A05's center.
 # ---------------------------------------------------------------------------
@@ -158,6 +170,7 @@ def mixed_resultant(X0, X1):
 
 
 center_checks = 0
+delta_R_values = []
 for i in range(len(correct)):
     for j in range(i + 1, len(correct)):
         X0, X1 = correct[i]["X"], correct[j]["X"]
@@ -184,6 +197,7 @@ for i in range(len(correct)):
 
         # A02 mixed-resultant identity is exactly the same center numerator.
         delta_R = mixed_resultant(X0, X1)
+        delta_R_values.append(delta_R)
         lhs = 96*delta_R
         base = (v*v-u*u) * (
             24*h0*h0 + 24*h0*v + u*u + 7*v*v
@@ -193,6 +207,8 @@ for i in range(len(correct)):
         assert lhs == rhs_A02 == rhs_center
         center_checks += 1
 assert center_checks == 105
+assert len(set(delta_R_values)) == 105
+assert len({int(value) % P1 for value in delta_R_values}) == 104
 
 # ---------------------------------------------------------------------------
 # 5. The A08 physical affine family has a constant quadratic W_square phase.
@@ -373,6 +389,8 @@ print("plus-sign false group:", len(wrong_plus), "records; at r=10, gcd=268 but 
 print("A08 taxicab amplifier: 30 common-level records; max common (T,eta) fibre=2")
 print("raw C4 companion labels repeat:", companions)
 print("B02 supplied-coordinate calibration: alpha=211, 15 distinct (J,Q) codes")
+print("A08 Jacobi phase Omega_cofactor/g is constant:", cofactor_ratios[0])
+print("A08 mixed resultant transitions: 105 distinct exact values")
 print("A08 physical affine switches: 4950 pairs share one quadratic W_square character")
 print("abstract potential-code model: hybrid L2 =", hybrid_energy, "but beta=0 =", zero_mode)
 print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
