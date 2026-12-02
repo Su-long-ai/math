@@ -107,6 +107,7 @@ def check_fixed_anchor_lift_pair_fibre():
             records = exceptional_records(A, p, K)
             fibres = Counter()
             rooted = Counter()
+            rooted_slot = Counter()
             for x, y, z, W, alpha, t in records:
                 # (k,m)=(1,alpha) is primitive and represents this slope.
                 k, m = 1, alpha
@@ -120,13 +121,17 @@ def check_fixed_anchor_lift_pair_fibre():
                 assert U*q-jp*V == t//p
                 fibres[(W, k, m, U, V, t)] += 1
                 label = (k, m, U, V, t)
-                for root in {x, y, z, W}:
+                for slot, root in enumerate((x, y, z, W)):
                     rooted[(label, root)] += 1
+                    rooted_slot[(label, slot, root)] += 1
             maximum = max(fibres.values(), default=0)
             rooted_maximum = max(rooted.values(), default=0)
+            slot_maximum = max(rooted_slot.values(), default=0)
             assert maximum <= 4
             assert rooted_maximum <= 16
-            reports.append((p, K, name, len(A), len(records), len(fibres), maximum, rooted_maximum))
+            assert slot_maximum <= 4
+            reports.append((p, K, name, len(A), len(records), len(fibres),
+                            maximum, rooted_maximum, slot_maximum))
 
     # Published genuine two-record cell: same anchor, slope and exact t,
     # but distinct exact lift pairs, so the second lift cannot be discarded.
