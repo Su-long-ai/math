@@ -545,3 +545,14 @@ For the remaining global fan transfer, define
 \mathfrak d(V,V')=\sum_U a(U,V)a(U,V')
 \]
 for the actual A01 weighted graph. Prove that enough of B09's exact anti-diagonal mass \(T(V)+T(V')=C\) lies on pairs with large \(\mathfrak d(V,V')\), or pay the low-codegree part using the exact A02/A09 transition code. Large \(\mathfrak d\) permits insertion of a genuine shared anchor \(U\), after which the arbitrary complex vector from B09 checkpoint 08 can be fed to A01's prime-color large sieve. This is a precise bridge target, not a proved result.
+
+
+## 2026-12-02 latest handoff — power-high even-cycle packing
+
+B08 checkpoint 09 is a proved conditional transfer, not merely a numerical witness. From A05's maximal-band cell and the existing two-switch low-height theorem, deleting every row containing an \(\alpha\)-low or \(\beta\)-low record at threshold \(H=n^{\gamma/3-\theta}\) leaves \(n^{1+\gamma-o(1)}\) rows. Every record in a retained row is high in both switches. One record per row inherits the full A05 palette; Janzer then gives \(n^{1+\gamma-o(1)}\) edge-disjoint physical even cycles in the same \((p,t,T,\eta)\) cell. Keep the exact threshold \(n^{\gamma/3-\theta}\); do not relabel it \(\sqrt p/4\).
+
+Next improve the per-line low-height fibre **inside** the common primitive determinant / common lifted-shift / two-unit-row subcell. The global bound \(O(M^\epsilon n)\) per affine gap line is sharp on A08's affine matching, so any gain must use the extra common-cell selectors and pay exceptional components explicitly. This is now a better route than trying to prove high-high cycle existence from scratch.
+
+The new main regression \`experiments/integrator_b04_alternating_even_commutator_checks.js\` verifies the finite alternating six-cycle pair and exact return-map commutator. It has substantial cross-cycle overlap and a repeated A05 \(h\)-color; it is not an accepted full-palette cycle packing. The workflow step has been added; inspect its run before treating the regression as CI-verified.
+
+The finite-jet voltage obstruction remains in force: power-high cycle packing does not by itself imply a nonzero prescribed finite commutator jet on arbitrary longer cycles.

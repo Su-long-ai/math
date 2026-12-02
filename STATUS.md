@@ -1620,3 +1620,20 @@ For the global B09-to-A01 fan transfer, the concrete incidence object is the wei
 \mathfrak d(V,V')=\sum_U a(U,V)a(U,V')
 \]
 on the exact score anti-diagonal \(T(V)+T(V')=C\). A sufficient bridge would show that a power-scale part of the B09 anti-diagonal mass has large \(\mathfrak d(V,V')\), so one can insert a genuine shared outer anchor and apply A01's one-anchor prime-color inequality. The low-\(\mathfrak d\) branch must be charged by the exact transition code / A09 energy or by the external-prime / lift dichotomy above. No such lower bound has been proved yet.
+
+
+## 2026-12-02 latest continuation — B08 power-high cycle transfer and B04 alternating regression
+
+B08 checkpoint 09 is now in main: \`auxiliary/B08/checkpoint-09-power-high-cycle-transfer.md\`. It applies the already-proved two-switch low-height count
+\[
+N_{\rm low}(H)\ll_{P,\epsilon}M^\epsilon n\left(H^2+H^3M/p\right)
+\]
+inside A05's maximal-band cell. With \(M/p=n^{o(1)}\), \(\gamma=\delta_*/4\), and \(H=n^{\gamma/3-\theta}\), \(0<\theta<\gamma/3\), both low-height branches together cost \(n^{1+\gamma-2\theta+o(1)}\). Delete every score row containing any bad record. The remaining \(n^{1+\gamma-o(1)}\) rows each contain only records high in **both** switch ratios. Choosing one record per row preserves A05's full palette and conflict bounds, so Janzer yields
+\[
+\boxed{\gg n^{1+\gamma-o(1)}}
+\]
+edge-disjoint fully rainbow physical even cycles in one exact \((p,t,T,\eta)\) cell, with both switch heights at least \(n^{\gamma/3-\theta}\) on every edge.
+
+This is a genuine asymptotic high-high cycle theorem conditional on the maximal-band alternative. It does not reach the critical \(\sqrt p/4\asymp n\) threshold; the next gain must improve the per-line \(M^\epsilon n\) fibre inside the common primitive-\(T\), common-lift, two-unit-row cell. The unrestricted scalar eighth remains OPEN.
+
+Main also now has \`experiments/integrator_b04_alternating_even_commutator_checks.js\`: two length-six physical cycles in one exact \((p,t,T,\eta)\) cell, alternating \(\pm t\), exact adjacent-turn identity, turn gcd \(2\), nonzero quadratic commutator, but 13-root overlap, four shared edges, and one repeated A05 \(h\)-color per cycle. This is a finite low-height regression, not a root-private or asymptotic family. The CI workflow now runs it explicitly.
