@@ -1964,3 +1964,70 @@ Hand this exact bilinear-modulus target to A09.  A07 itself should next test
 whether the final binary cubic completion converts the positive
 (N_GC_G) incidence into a lower-dimensional determinant/curve incidence;
 do not spend more time on a one-sided BMS refinement.
+
+
+## UPDATE — triangle common conductor is exactly the physical gcd up to 2
+
+The previous bound
+\[
+J_\Delta\mid3G_\Delta^2
+\]
+was correct but far from sharp.  The triangle linear factors alone give the
+right scale.
+
+For one physical triangle \(\Delta\), let
+\[
+G_\Delta=\gcd\{\text{its three roots}\},
+\qquad
+J_\Delta=\gcd(C_{e_1},C_{e_2},C_{e_3}).
+\]
+
+In the pure cube, every triangle edge has linear factor divisible by
+\(G_\Delta\) and homogeneous quadratic cofactor divisible by
+\(G_\Delta^2\), so
+\[
+G_\Delta\mid J_\Delta.
+\]
+
+Conversely \(J_\Delta\) divides all three triangle linear factors.  After
+dividing the roots by \(G_\Delta\), these factors are two differences and
+one sum of a primitive triple.  Their common gcd divides \(2\).  Therefore
+\[
+\boxed{
+G_\Delta\mid J_\Delta\mid2G_\Delta.
+}
+\]
+Hence
+\[
+J_\Delta/G_\Delta\in\{1,2\}.
+\]
+
+The genuinely non-star conductor modulus is therefore not a new
+\(G^2\)-scale object: it is exactly the same physical triangle-gcd modulus,
+up to one 2-adic bit.
+
+On a critical bad unit level
+\[
+m\ge n^{1+\delta},
+\]
+the existing gcd cutoff now gives
+\[
+J_\Delta
+\le
+2M^{1/3-\delta/6+o(1)}.
+\]
+
+This strengthens the same-modulus interpretation of the rich triangle
+family: the modulus controlling the three zero-class roots, the missing-root
+cubic congruence modulo \(G^3\), and the entire non-star conductor overlap
+is one and the same \(G\) up to factor two.
+
+Updated durable files:
+- notes/a07-pure-cube-composite-triangle-modulus.md
+- checkpoints/a07-pure-cube-composite-triangle-modulus.md
+- experiments/a07_pure_cube_composite_triangle_checks.py
+
+### Current NEXT
+
+Exploit this single-modulus identity in the final cubic completion.  There
+is no longer a separate conductor-modulus entropy to account for.
