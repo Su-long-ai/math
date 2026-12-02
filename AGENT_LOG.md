@@ -2118,3 +2118,62 @@ Search for a signed **cross-code** theorem: the same weighted fan carries
 both a near-injective ordered prime triple and a near-injective exact
 four-coordinate transition.  A useful external result must exploit their
 joint incidence/correlation before absolute values.
+
+
+### PROVED 33 — scalar projected-fiber codegree is only a horizontal-gap support problem
+
+Using the exact Lai--Wu triple-label graph, take two vertices
+[
+P_0=(s,v),qquad P_1=(s+d,v-kappa d),qquad d
+e0,
+]
+in one scalar projected fiber (v+kappa s=mathrm{const}).
+
+A common neighbor gives two positive physical chords with gaps (h,h-d)
+(after choosing the side of the two columns) and equal depressed-cubic
+score.  Writing their endpoint sums as (S,T), the equality is exactly
+[
+3hS^2-3(h-d)T^2
+=
+d(-3h^2+3dh-d^2-4kappa).
+]
+
+Hence:
+- for fixed (d,S,T), the gap (h) has at most two values;
+- for fixed (d,h), this is a binary quadratic norm;
+- unless
+  [
+  3h^2-3dh+d^2+4kappa=0,
+  ]
+  the uniform nonzero norm theorem gives only (M^{o(1)}) physical
+  common neighbors at that gap;
+- the homogeneous resonance has at most two (h)-values for fixed (d),
+  and its split lines contribute only (O(nM^{o(1)})) total;
+- for (kappage0) and same-side positive gaps there is no homogeneous
+  resonance at all.
+
+Therefore
+[
+operatorname{codeg}(P_0,P_1)
+ll
+M^{o(1)}|mathcal H(P_0,P_1)|+nM^{o(1)},
+]
+where (mathcal H) is the set of realized horizontal chord gaps.
+
+This pinpoints exactly what is lost relative to Lai--Wu's same-column
+lemma: there the nonzero vertical displacement forces the horizontal gap
+into a divisor menu; under scalar projection the linear (kappa d) term
+cancels that displacement, so only the number of realized gaps remains.
+
+Durable:
+- `notes/a09-projected-fiber-gap-quadratic.md`
+- `experiments/a09_projected_fiber_gap_quadratic.py`
+
+### NEXT — updated after checkpoint 33
+
+Do not search for another pointwise algebraic fibre theorem.  The local
+multiplicity at fixed horizontal gap is already paid.  Attack the weighted
+average of (|mathcal H(P_0,P_1)|) on the A01/A05 endpoint-disjoint
+row-normalized residual.  A useful result must beat the linear matching
+boundary only on the superlinear/cycle-rich mass, and must survive B08's
+fixed-low-direction and fixed-lift controls.
