@@ -60,3 +60,8 @@ A proved beta-thickening lemma reduces every fixed cubic sparse sum to a line sl
 
 Regression: auxiliary/B05/experiments/cubic_line_slice_transfer_regression.py checks the exact fixed-cubic normalization and beta-thickening inequality (200 deterministic random cases).
 
+
+## Main-proof integration boundary
+
+The 2026-12-02 main integrator's primary residual is now a fixed-T cofactor-chirp/cycle-trace or signed cross-code estimate on rainbow cycles. B05's one-chord L² tool is not yet a bound for that two-transition object. The 2D line-slice route is a parallel analytic possibility, not an integrated main-proof claim.
+
