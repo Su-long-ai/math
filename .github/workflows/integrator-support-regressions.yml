@@ -11,6 +11,7 @@ on:
       - "experiments/integrator_b04_coprime_subgroup_identity_checks.js"
       - "experiments/integrator_b04_common_selector_commutator_checks.js"
       - "experiments/integrator_b04_alternating_even_commutator_checks.js"
+      - "experiments/integrator_b09_a04_a01_two_pairing_transport.py"
       - "auxiliary/B07/experiments/native_turn_external_path_reuse_checks.py"
       - "auxiliary/B07/experiments/three_edge_prediction_checks.py"
       - "experiments/integrator_b04_exact_cubic_c4_no_identity.py"
@@ -45,6 +46,8 @@ jobs:
         run: node experiments/integrator_b04_alternating_even_commutator_checks.js
       - name: B09 paired Jacobi/Bessel nonzero-level regression
         run: python experiments/integrator_b09_paired_bessel_checks.py
+      - name: B09 A04/A01 alternate-pairing prime transport
+        run: python experiments/integrator_b09_a04_a01_two_pairing_transport.py
       - name: B10 fixed-shape alternative-root correction
         run: python experiments/integrator_b10_fixed_shape_lift_audit_correction.py
 
