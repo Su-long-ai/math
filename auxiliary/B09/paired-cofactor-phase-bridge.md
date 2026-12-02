@@ -331,7 +331,7 @@ for its unique record \(r=(x,y,z,w)\) at those phase coordinates. Then its physi
 \left|
 \sum_{r\in\mathcal R_{g,\rho,\delta,S}}
 c_xc_w\overline{c_yc_z}\,
-\chi(\lambda_r)\overline{\chi(\mu_r)}
+\Phi(\lambda_r)\overline{\Psi(\mu_r)}
 \right|
 \le
 \left(\sum_{r\in\mathcal R_{g,\rho,\delta,S}}|c_x|^2|c_w|^2\right)^{1/2}
@@ -339,7 +339,7 @@ c_xc_w\overline{c_yc_z}\,
 }
 \tag{5b}
 \]
-There is no factor 24: the color decomposition is followed by Cauchy–Schwarz, and the two squared norms sum over the original records. Any fixed row normalization, in particular \(1/(N_gN_h)\), factors out unchanged from both sides. More generally the same proof works for any physical coefficient \(U(x,w)\overline{V(y,z)}\).
+Here \(|\Phi|,|\Psi|\le1\); in particular one may take multiplicative characters. There is no factor 24: the color decomposition is followed by Cauchy–Schwarz, and the two squared norms sum over the original records. Any fixed row normalization, in particular \(1/(N_gN_h)\), factors out unchanged from both sides. More generally the same proof works for any physical coefficient \(U(x,w)\overline{V(y,z)}\).
 
 This resolves the earlier separability concern at the level of a fixed \((g,\rho,\delta,S)\) slice: the pushed-forward coefficient need not be globally rank one in \((\lambda,\mu)\); bounded fibres split it into at most 24 graph-supported rank-one pieces. What remains is to sum (5b) over the row/phase slices with the exact \(1/(N_gN_h)\) weights and prove that its endpoint \(\ell^2\) energies are at the required scale.
 
