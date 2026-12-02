@@ -8,7 +8,7 @@ Run: python auxiliary/B09/test_conic_regression.py
 from collections import Counter, defaultdict
 from cmath import exp
 from itertools import combinations, permutations
-from math import isqrt, pi
+from math import gcd, isqrt, pi
 import random
 
 
@@ -429,6 +429,47 @@ def check_nonzero_level_paired_bessel():
     }
 
 
+def check_carry_determinant_gcds():
+    """The exact p-adic determinant lift preserves both row gcds."""
+    p, K = 11, 2
+    A = tuple(range(1, 9))
+    P = lambda x: x**3 + K*x
+    q = lambda x, y: x*x + x*y + y*y + K
+    records = 0
+    max_abs_u = max_abs_v = max_abs_det = 0
+
+    for x, y, z, w in permutations(A, 4):
+        j, jp = x-y, z-w
+        t = P(x)-P(y)-P(z)+P(w)
+        g = P(x)-P(y)
+        if t % p or j % p == 0 or jp % p == 0 or g % p == 0:
+            continue
+
+        alpha0 = (j * pow(jp % p, -1, p)) % p
+        q1, q2 = q(x, y), q(z, w)
+        assert (q2-alpha0*q1) % p == 0
+        u = (j-alpha0*jp)//p
+        v = (q2-alpha0*q1)//p
+
+        assert t//p == u*q1-jp*v
+        assert gcd(u, jp) == gcd(j, jp)
+        assert gcd(v, q1) == gcd(q2, q1)
+        assert q1 % p != 0
+
+        records += 1
+        max_abs_u = max(max_abs_u, abs(u))
+        max_abs_v = max(max_abs_v, abs(v))
+        max_abs_det = max(max_abs_det, abs(t//p))
+
+    assert records > 0
+    return {
+        "records": records,
+        "max_abs_u": max_abs_u,
+        "max_abs_v": max_abs_v,
+        "max_abs_t_over_p": max_abs_det,
+    }
+
+
 def check_veronese_conic_lift():
     """Exact five-coordinate Veronese lift of the anchored conic family."""
     p, K = 101, 2
@@ -706,6 +747,7 @@ def main():
     bessel = check_paired_bessel_bound()
     nonzero_bessel = check_nonzero_level_paired_bessel()
     veronese = check_veronese_conic_lift()
+    carry_gcds = check_carry_determinant_gcds()
     print("determinant identity: PASS")
     print("two-anchor max codegrees:", concurrency)
     print("singular-incidence maxima:", singular)
@@ -715,6 +757,7 @@ def main():
     print("paired physical Bessel bound:", bessel)
     print("nonzero-level paired Bessel bound:", nonzero_bessel)
     print("Veronese point-variety lift:", veronese)
+    print("primitive carry determinant:", carry_gcds)
 
 
 if __name__ == "__main__":
