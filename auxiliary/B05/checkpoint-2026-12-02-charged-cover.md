@@ -152,7 +152,7 @@ At every a modulo q_j, the j-th block contributes exactly m, hence
 F(a/q_j)=m+G_j(a). \tag{6}
 \]
 
-Fix j. The integers y=p_i r, i!=j, 1<=r<=m, are distinct, are units modulo p_j, and satisfy y<4m^2<q_j. The cube map on (Z/p_j^3 Z)^x has kernel size gcd(3,phi(p_j^3))<=3. Thus each residue y^3 mod q_j occurs at most three times. If nu_j(t) is its multiplicity, Parseval gives the exact bound
+Fix j. The integers y=p_i r, i!=j, 1<=r<=m, are distinct, are units modulo p_j, and satisfy y<4m^2<q_j. The cube map on the unit group modulo p_j^3 has kernel size gcd(3,phi(p_j^3))<=3. Thus each residue y^3 mod q_j occurs at most three times. If nu_j(t) is its multiplicity, Parseval gives the exact bound
 \[
 \sum_{a\bmod q_j}|G_j(a)|^2
 =q_j\sum_t\nu_j(t)^2
