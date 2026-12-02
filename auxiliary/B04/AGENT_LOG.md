@@ -124,3 +124,37 @@ Durable:
 ### Updated successor
 
 Derive the general exact C4 exceptional polynomials: extra common roots of the degree-nine pair-product polynomials, and vanishing of the alternating \(W^{-2}\) coefficient. Pull these exact rational equalities back to integer gap variables, clear denominators, factor, verify the rooted tracker’s nonvertical/nonresonant hypotheses, and count exceptional cycles across a growing maximal-band selector cell. Do not substitute mod-\(p\) congruences for exact equalities.
+
+
+## Checkpoint 10 — exact all-unity branch becomes an additive path voltage
+
+- For a native edge (e=(D,C,A,B)), put (r=C-D) and (h=D-C-B+A). On the exact characteristic-zero (mu=1) branch,
+  [
+  W'=W+rac{9a^2t}{W^2}rac r h+O(W^{-3}).
+  ]
+  Reversal changes the sign. Thus every oriented common-(t) path carries the exact rational additive voltage
+  [
+  mathcal V(mathcal P)=sum_earepsilon_e,r_e/h_e.
+  ]
+- Two common-boundary paths (mathcal P,mathcal Q) have all-unity cycle coefficient (9a^2t(mathcal V(mathcal P)-mathcal V(mathcal Q))). This is the exact theta/common-boundary form of the extra branch.
+- On a closed cycle, ordinary graph closure gives (sumarepsilon_e r_e=0), but the weighted voltage need not vanish.
+- Fixing the first (m-1) edges and the closing graph pair fixes (r_m). Vanishing voltage uniquely forces
+  [
+  h_m=-arepsilon_m r_mBig/sum_{i<m}arepsilon_i r_i/h_i.
+  ]
+  If the denominator is zero there is no solution; if the forced value is nonintegral there is no physical closing record. If integral, (A_m-B_m=r_m+h_m) is fixed and the exact cubic level leaves at most two companion pairs.
+- Therefore the all-(mu=1) branch has bounded closing multiplicity and no longer needs the general rooted-resultant tracker. The hard exact identity mechanism is now the **nontrivial** leading-multiplier resonance (extra common roots beyond (z-1) in the degree-nine pair-product polynomials).
+- Checkpoint 07 gives voltage (-21048/124729) and reproduces exactly the checkpoint-09 coefficient (6483878496/124729). Its forced exceptional closing defect is (-5423/7), hence no integer closing record. Both checkpoint-06 C4 controls also have nonintegral exceptional closing defects.
+
+Durable:
+- `auxiliary/B04/CHECKPOINT-10-ALL-UNITY-PATH-VOLTAGE.md`
+- `auxiliary/B04/experiments/b04_all_unity_path_voltage.py`
+
+### Updated successor
+
+Pull only the **extra** common-root condition
+[
+gcd(widehatPi_{13},widehatPi_{24})
+e z-1
+]
+back to exact integer gap/turn variables. In parallel, use the new path voltage in a genuine theta/common-boundary extraction: distinct path voltages automatically kill the all-unity branch for every pairwise cycle. Do not claim this controls the nontrivial multiplier branches or the full scalar eighth.
