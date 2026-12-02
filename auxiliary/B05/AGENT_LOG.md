@@ -76,6 +76,10 @@
 - Combined the existing q=1 translated-comb estimate with the new 2D line-slice lemma: all bands V<=n^(2/3) are already paid at M^epsilon n^5; the entire remaining scalar theorem reduces to the 2D high-amplitude criterion (3).
 - If the external theorem is only block-local, the transformed support can be split into O(log M) dyadic blocks at logarithmic cost via |sum S_j|^8<=L^7 sum|S_j|^8.
 
+## 2026-12-02 — rigorous dyadic-block high-level split
+
+- Replaced the informal block-locality statement by a thresholded inequality: if F=sum_{j<=L}F_j and |F|>=V, then at least one |F_j|>=V/(2L), and the full high-level eighth is bounded by O(L^8) times the sum of block high-level eighths. Thus a theorem stated only on dyadic blocks transfers with logarithmic losses.
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A); exact fixed-cubic normalization to a 2D line slice; beta-thickening transfer; 200-case algebraic/phase regression.  
