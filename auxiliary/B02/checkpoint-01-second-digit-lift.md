@@ -757,3 +757,35 @@ M_p\asymp p,\qquad n_p=4|R_p|\asymp\sqrt p,
 there are \(\gg n_p\) genuine root-disjoint, fixed-\((p,t_p,\alpha)\), smooth-depth-one records with nonzero second digit. This is an asymptotic linear lower-bound family, not a superlinear counterexample. It decisively rules out any \(o(n)\) fixed-slope estimate under just the local B02 hypotheses, even for positive physical roots and \(p\parallel t\). The main successor must use additional cross-row reuse, common-\(T\) determinant structure, or cycle-richness; the linear matching boundary is now asymptotic rather than a one-prime artefact.
 
 The regression was extended to the first 12 primes in this progression. Direct exact-integer evaluation gave respectively 27, 34, 32, 40, 38, 36, 35, 38, 43, 43, 44, and 47 selected records, with four times as many distinct physical roots in each case. The smallest selected count divided by \(\sqrt p\) exceeded \(0.81\) in this finite sample; the proof guarantee above is the weaker uniform \(\gg\sqrt p\). These checks are finite corroboration only; infinitude and the greedy lower bound are proved by Dirichlet and the degree-16 conflict argument.
+
+
+## 15. Compatibility with the main fixed-\(T\) route: this is a matching boundary, not a cycle obstruction
+
+The family in §14 is deliberately sparse in its physical incidence graph. The greedy selector makes all \(4|R_p|\) endpoints globally disjoint, so its four-root records form a matching (a 4-uniform matching if each record is viewed as one hyperedge). It cannot supply a rainbow cycle.
+
+It also survives the common primitive-determinant selection at the expected linear scale. In the depressed coordinates before the common translation, define
+\[
+s=x+w,\quad r_+=y+z,\quad
+A_+=x^2-xw+w^2+\mu,\quad
+B_+=y^2-yz+z^2+\mu,
+\]
+\[
+g_0=\gcd(s,r_+),\qquad h_0=\gcd(A_+,B_+),\qquad
+T=\frac{t_p}{g_0h_0}.
+\]
+Because \(g_0h_0\mid t_p\), there are at most
+\[
+d(t_p)^2=p^{o(1)}
+\]
+possible ordered pairs \((g_0,h_0)\). Pigeonholing the \(\gg\sqrt p\) records leaves
+\[
+\boxed{p^{1/2-o(1)}=n^{1-o(1)}}
+\]
+records with one exact common \((g_0,h_0,T)\). The \(p\)-unit conditions in §14 ensure \(p\nmid g_0h_0\), hence \(p\mid T\), and the fixed switch/carry data remain common after this selection.
+
+This is a useful calibration of the global handoff:
+- a fixed-\(T\), \(p\)-unit, common-lift family can still contain \(n^{1-o(1)}\) records;
+- no contradiction follows, because the physical-root hypergraph is a matching;
+- the main A05 threshold is genuinely superlinear and cycle-rich, so the needed theorem should exploit repeated root use / edge-disjoint rainbow cycles rather than merely count records in one fixed-\(T\) cell.
+
+Thus the new infinite family strengthens the sharp lower boundary but does not weaken the current main-agent priority. It rules out a linear-to-sublinear local shortcut and makes cycle-richness the essential extra hypothesis to isolate.
