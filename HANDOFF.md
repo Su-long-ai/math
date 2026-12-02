@@ -1,3 +1,21 @@
+# HANDOFF — 2026-12-02 integrator takeover
+
+Read first: [integrator synthesis](checkpoints/integrator-main-agent-synthesis-2026-12-02.md), then [cofactor/row-color Jacobi bridge](notes/integrator-cofactor-row-color-jacobi-bridge.md).
+
+The unrestricted target remains OPEN. The live maximal-band route is:
+1. A01: one genuine \((p,t)\) cell, \(p\mid t\ne0\), row sizes \(N_g\le n^{\delta/4+o(1)}\), and at least \(n^{1+\delta/2-o(1)}\) active rows.
+2. A05/A02/A07: after common gcd and residue-borrow selections, retain at least \(n^{1+\delta/4-o(1)}\) rows with one exact primitive determinant \(T=t/(g_0h_0)\), \(p\mid T\), all primitive entries \(p\)-units, and one common lifted-root shift.
+3. A05: use the edge-disjoint fully rainbow cycle packing. Carry-only phases are forbidden as a closing argument; the cofactor determinant \(\Omega\) is the current non-cocyclic candidate.
+4. Integrator: use \(\Omega/g\equiv j/j'-j'/j\pmod p\) as the bridge between the cofactor phase and the first-prime row color. Test high-fibre phase ratios and their interaction with A03's bounded-degree trackers.
+
+Keep three objects separate: the active-row graph, the physical-root graph, and the transition graph in A02/A09. Do not conflate their vertex sets or edge counts. For the rainbow-cycle packing, keep the global \(n^{-o(1)}\) conflict thinning explicit before applying the fixed-conflict cycle theorem.
+
+Next priority: fixed-\(T\) physical primitive-matrix incidence or the signed row-normalized cofactor-chirp/cycle trace; in parallel, couple A01's many-\(\tau\) zero mode to A02's four-coordinate transition code and A09's weighted cross-code data before taking absolute values.
+
+Do not restart carry-only cycle phases, arbitrary-\(A\) rank-one chirp, abstract mutual-Sidon/BSG alone, support-only \(R_p(t)\) energy, generic affine tracking, or additional positive-energy upgrades. Keep all nine workstreams active; a proved/refuted subproblem must immediately move to its highest-value successor. Research branches own their AGENT_LOGs; main alone owns global STATUS/HANDOFF. Do not wholesale-merge divergent branches.
+
+---
+
 # HANDOFF — Goldbach cubic-collision residual
 
 **Latest proof update:** [Heavy levels are broad in ordinary defects and resultants](checkpoints/heavy-level-defect-resultant-dispersion.md): the fixed-ratio heavy-mass inverse, the joint scalar/ordinary moment bound and the fixed-resultant divisor theorem force the retained high branch to spread over n^(3-o(1)) (t,h) cells and n^(4-o(1)) full (t,h,q) cells, with n^(1+delta/2-o(1)) effective resultant support on heavy levels. This rules out the previously listed subpower short-carry forcing as the right successor on the genuine high branch. The next target is a broad resultant/defect incidence or signed large-sieve estimate retaining the first-prime mark. **Main scalar eighth and generic fixed levels remain OPEN.**
