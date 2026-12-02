@@ -262,3 +262,28 @@ The next A04 task is therefore sharply split:
 
 This avoids returning to false label-only DRC or a universal mixed-cycle
 identity.
+
+
+## 7. A03 saturation correction and current status
+
+A03 proved that the pullback of this eliminant has the unavoidable factor
+[
+G(Y,Z)^2,qquad G(Y,Z)=P(Y)+P(Z)-T_0.
+]
+On a marked edge, (t=-G(y,z)) and (pmid t), so the raw
+(pmidmathcal K(D_1,D_2)) is automatic.  The saturated quotient is not
+automatically divisible by (p); A03 gives a generic exact fixture with
+(v_p(mathcal K)=2v_p(t)) and (p
+mid mathcal K/t^2).
+
+The fixed-sum dominance classification in
+`a04-second-eliminant-degeneracy-fixed-sum.md` remains valid: it proves
+that the unsaturated pullback is not identically zero outside the
+(O(n^4)) fixed-sum outer locus.  It does **not** create an independent
+prime modulus.  Do not use this eliminant as a second sparse modulus.
+
+The live successor is the exact A04/A01 switching identity:
+`a04-switching-row-covariance-midpoint.md`.  It rewrites an off-diagonal
+row-covariance atom as two opposite-residue transitions with zero-sum
+quotient lifts and preserves the original row-normalized rank-one
+coefficient product.
