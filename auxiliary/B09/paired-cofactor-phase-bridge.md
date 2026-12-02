@@ -50,6 +50,16 @@ The same Jacobi calculation gives
 \mu=\beta-\beta^{-1},\qquad \beta=k/k'.
 \]
 
+The exact switched defect is
+\[
+t^\times=P(z)-P(x)-P(w)+P(y)=-t.
+\]
+Thus if \(p\) is the first prime of \(t\), it is also the first prime of \(t^\times\), and the two exact quotient lifts satisfy
+\[
+\frac{t}{p}+\frac{t^\times}{p}=0.
+\]
+This realizes the zero-sum-lift part of a paired covariance on the same four physical roots. The two nonzero row labels are \(g\) and \(\rho\); they are generally not negatives of one another, so this is not by itself the full opposite-residue hypothesis in A04.
+
 The two row labels must remain distinct in the notation: \(g\) is the original first-prime score row, while \(\rho\) is the cross-transition row used by the latest main-cycle integration.
 
 ## 2. Exact paired cofactor identity
