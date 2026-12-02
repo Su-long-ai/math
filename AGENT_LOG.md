@@ -1896,3 +1896,71 @@ N_G,C_Gge n^{delta-o(1)}
 against existing sparse-moduli/large-sieve inputs from A04/A09.  The
 modulus here is genuinely physical ((G) and (G^3)), so unlike the old
 achieved-resultant attempt there is no denominator mismatch.
+
+
+## UPDATE — A04 cubic-moduli large sieve audited on the rich triangle family
+
+A04's full exact residue-class large sieve attaches perfectly to the A07
+triangle moduli (G^3).
+
+For one dyadic family
+[
+mathcal Gsubset[R,2R],qquad K=|mathcal G|,
+]
+with coefficient interval ([1,M]), it gives
+[
+sum_{Ginmathcal G}C_G^2
+ll
+rac{M}{R^3}K^{1/2+o(1)}
+left[
+1+left(1+rac{R^6}{M}ight)^{1/4}
+ight]n.
+]
+
+This already includes zero and imprimitive characters, and the denominator
+is the genuine physical modulus (G^3).  There is no old
+resultant-denominator mismatch.
+
+However the exponent ledger shows it is still insufficient by itself.
+
+On the balanced critical rich profile
+[
+M=n^2,quad
+T=n^{1+delta},quad
+K=n^{1-delta},quad
+N_Gasymp C_Gasymp n^delta,quad
+R^3asymp n^{2-delta},
+]
+the A04 upper is
+[
+n^{2+o(1)},
+]
+whereas the forced lower is only
+[
+K C_G^2=n^{1+delta}.
+]
+The exact deficit is
+[
+n^{1-delta},
+]
+the modulus-family entropy.
+
+Thus one-sided cubic-modulus large sieve is now ruled out as a complete
+successor.  The missing theorem must use the simultaneous same-modulus
+coupling
+[
+Gmid y,qquad x^3equivpm1pmod{G^3},
+]
+and preferably the final binary cubic completion as well.
+
+Durable:
+- notes/a07-triangle-cubic-large-sieve-audit.md
+- checkpoints/a07-triangle-cubic-large-sieve-audit.md
+- experiments/a07_triangle_large_sieve_exponents.py
+
+### Current NEXT
+
+Hand this exact bilinear-modulus target to A09.  A07 itself should next test
+whether the final binary cubic completion converts the positive
+(N_GC_G) incidence into a lower-dimensional determinant/curve incidence;
+do not spend more time on a one-sided BMS refinement.
