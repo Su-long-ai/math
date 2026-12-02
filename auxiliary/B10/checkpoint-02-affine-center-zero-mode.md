@@ -94,9 +94,13 @@ Outside a finite bad-prime set and for \(1\le r_0<r_1\le\sqrt p\), both labels a
 \]
 for every parameter pair. At \(p=10007\) this common value is \(-1\); at \(p=100019\) it is \(+1\).
 
-The exact regression checks all 4,950 pairs among \(r=1,\ldots,100\) at \(p=10007\). On the 15-record subfamily with common \((p,t,T)\), common lifted shift, injective root scores, and 60 distinct physical roots, all 105 unordered pair transitions have distinct \(\Delta C\bmod p\), nonzero \(\Delta\Tau\bmod p\), and the same \(\chi_2(W_\square)=-1\).
+The exact regression checks all 4,950 pairs among \(r=1,\ldots,100\) at \(p=10007\). On the 15-record subfamily with common \((p,t,T)\), common lifted shift, injective root scores, and 60 distinct physical roots:
+- all 105 unordered pair transitions have distinct \(\Delta C\bmod p\) and nonzero \(\Delta\Tau\bmod p\);
+- all have the same \(\chi_2(W_\square)=-1\);
+- the record-level cofactor ratio \(\Omega_{\rm cofactor}/g\) is also constant, equal to \(3436\bmod p\);
+- the 105 exact mixed-resultant values \(\Delta_\square R\) are distinct (104 residues modulo \(p\)).
 
-This is a genuine physical critical-height, common-\(T\), common-lift, linearly large obstruction to any claim that quadratic-character phases must decorrelate across shifts. It remains only linear in the number of records and is a matching, not a superlinear cycle-rich maximal-band witness.
+Thus both obvious quadratic-character phases are aligned on a genuine physical critical-height, common-\(T\), common-lift, linearly large family, while the mixed-resultant/affine-center coordinate still varies. The family remains linear in the number of records and is a matching, not a superlinear cycle-rich maximal-band witness.
 
 ## 4. Why the local bounds still do not imply \(\beta=0\)
 
