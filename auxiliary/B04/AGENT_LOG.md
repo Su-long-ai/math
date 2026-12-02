@@ -75,3 +75,21 @@ Durable:
 ### Updated successor
 
 Move to the next allowed even length while retaining the same exact native \((p,t,g_0,h_0,T,\eta)\) and alternating-turn encoding; remove the \(h\)-collision and count the common-selector cycles whose first active commutator jet vanishes. Keep the \(1/N_g\) normalization and integer \(\Omega\) in any aggregate argument. No scalar-eighth closure is claimed.
+
+
+## Checkpoint 07 — fully A05-rainbow common-selector C4 with no identity component
+
+- Found an actual \(P=X^3+X\) four-cycle with exact \((p,t,g_0,h_0,T,\eta)=(43,-34228,1,1,-34228,-1)\) and lift shift \((-43,-795)\). All twelve physical roots are distinct.
+- All seven A05 integer labels \(h,A,B,C,R,\Omega,N\) are injective on the cycle. B04's rooted colors \((\alpha,L)\), \(g\), \(\rho\), \(\beta\), and \((\Omega/g,\ell)\) are also injective; no unpaired claim is made for \(\alpha\) or \(\Omega/g\).
+- The traversal levels alternate \((-t,+t,-t,+t)\); the exact companion turns are \((-3488,-12220,14920,788)\), with common chord modulus \(m=4\).
+- The actual selected local return germ at anchor \(32\) is \(23x+5x^2+23x^3+x^4+4x^5+O(x^6)\pmod{43}\).
+- Checked all 16 leading-branch choices, using inverse Laurent coefficients on the reversed first and third edges. Exactly one branch has \(M=1\), and it has \(H=10,J=24\). Thus no branch satisfies \((M,H,J)=(1,0,0)\), so the fixed-shape composite has no identity component. Multihomogeneous Bézout gives at most 32 geometric closed cycles.
+- Direct homogeneous conic enumeration gives exactly five ordered \(\mathbf F_{43}\)-projective closed cycles, including the physical one \((10,36,22,41)\).
+
+Durable:
+- \`auxiliary/B04/CHECKPOINT-07-FULL-RAINBOW-C4-NO-IDENTITY.md\`
+- \`auxiliary/B04/experiments/b04_full_rainbow_c4_holonomy.py\`
+
+### Updated successor
+
+Do not seek nonflatness in every arbitrary long-cycle packing. Derive the short-\(C_4\) exceptional locus where some branch has \(M=1,H=0\), pull it back to exact \((p,t,T,\eta)\) and rooted gap variables, and count those exceptional selector cells. Check the integer-resultant tracker hypotheses before using its divisor bound; retain the original row normalization and integer \(\Omega\).
