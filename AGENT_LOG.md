@@ -504,3 +504,48 @@ The true remaining r=2 blocker is now sharply the **small effective
 numerator** (A_0<L_u), where the denominator (D_0) can be large.
 Do not call the split r=2 branch closed until this range is paid.
 
+
+
+### 2026-12-02 continuation — split one-place elliptic r=2 is now CLOSED
+
+The small-effective-numerator gap from the previous entry is removed by
+a factor/resultant dichotomy in the normalized integral quartic.  With
+(U=\Psi-G(x)\in\mathbb Z), (R\in\mathbb Z[x]) nonzero of degree
+at most one, and
+[
+U(U+2G(x))=R(x),
+]
+put (V=U+2G(x)).  Then (U\mid R(x)) and (U\mid2G(x)).
+
+* If (\operatorname{Res}(R,2G)\ne0), the integer (U) divides this
+  fixed nonzero resultant.  There are (M^{o(1)}) choices for (U);
+  each fixes a nonzero quadratic in (x) with at most two roots.
+* If the resultant vanishes, (R) is linear and shares a rational root
+  (x_0) with (G).  Squarefreeness of (\mathcal F=G^2+R) makes
+  (R_0=(x_0,0)) a rational simple branch point.  The divisors are
+  [
+  \operatorname{div}(U)=Q+R_0-2P,\
+  \operatorname{div}(x-x_0)=2R_0-P-Q,
+  ]
+  so (3(Q-P)=0).  The already proved torsion-translation unit cut
+  gives (M^{o(1)}) actual points.
+
+Durable: `notes/a06-split-r2-entire-branch-closed.md`.
+
+**Correction to the immediately preceding frontier:** split one-place
+elliptic r=2 is no longer open; the small effective numerator is closed
+by the resultant/torsion dichotomy.  Do not keep it on the active blocker
+list.
+
+### CURRENT A06 FRONTIER AFTER THIS CLOSURE
+
+Issue #7 remains OPEN.  The remaining mathematical targets are:
+- split one-place elliptic r=3 (including its residual lopsided range);
+- ramified elliptic pole patterns;
+- mixed r=3 residual (b\le2u);
+- the global weight-15/18 continuum coverage and its interaction with
+  the remaining weight-16 elliptic cases.
+
+The mixed split r=3 (x^3)-cancellation exception is already ruled out;
+its (b>2u) sector is paid by the (n^{u/3+o(1)}) cut.  No finite
+sample of exponent shapes certifies the global continuum.
