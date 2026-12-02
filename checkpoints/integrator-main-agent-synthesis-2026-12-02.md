@@ -1,0 +1,172 @@
+# Integrator synthesis — 2026-12-02
+
+**Main theorem status: OPEN.** The target remains
+\[
+E_8(P,A)\ll_{P,\varepsilon} M^\varepsilon |A|^5.
+\]
+The results below are structural reductions and proved local tools, not a proof of the unrestricted scalar eighth.
+
+## 1. Maximal-excess geometry now available
+
+Assume a counterexample band with
+\[
+E_8(P,A)=n^{5+\delta+o(1)},\qquad M\asymp n^2.
+\]
+
+A01's global-eighth row self-bootstrap and bad-cell argument give one genuine first-prime/exact-carry cell \((p,t)\), with \(p\asymp n^{2-o(1)}\), \(t\ne0\), \(p\mid t\), such that
+\[
+N_g\le n^{\delta/4+o(1)},\qquad
+R_p(t)\ge n^{1+\delta/2-o(1)}.
+\]
+The same cell has endpoint-disjoint normalized cross-row energy at least
+\[
+E^{\rm disj}_{p,t}\ge n^{-2+\delta-o(1)},
+\]
+and its active-row graph has \(\gg n^{2+\delta-o(1)}\) row-pair edges. The union of all active derivative-potential rows is nevertheless at near-Sidon energy scale:
+\[
+E_+(Z_G)\ll \left(\sum_{g\in G}N_g\right)^2.
+\]
+Thus pairwise or aggregate additive concentration of the derivative-potential cloud is not the missing input.
+
+A05 then performs additional **subpower** selections: nonresonant pair-sum points, common gcd factors \((g_0,h_0)\), one exact primitive determinant
+\[
+T=t/(g_0h_0),\qquad p\mid T,qquad
+s_0a_0-r_0b_0=T,qquad p\nmid s_0r_0a_0b_0,
+\]
+and one of the three residue-borrow values. After these extra selections at least
+\[
+n^{1+\delta/4-o(1)}
+\]
+distinct score rows remain, all realizing one lifted-root shift
+\[
+V_p(x)+V_p(w)-V_p(y)-V_p(z)=(p\eta,K-\eta).
+\]
+
+There are two distinct graphs; do not conflate them:
+
+- the active-row graph has \(\gg n^{2+\delta-o(1)}\) row-pair witnesses;
+- the physical-root graph has at most \(n\) vertices and \(\gg n^{1+\delta/4-o(1)}\) colored edges.
+
+After an explicit global \(n^{-o(1)}\) conflict-graph thinning to make the arithmetic edge colors proper, the fixed-conflict Janzer theorem gives
+\[
+\gg n^{1+\delta/4-o(1)}
+\]
+pairwise edge-disjoint fully rainbow bounded even cycles. Each cycle has distinct row colors and the established rainbow labels \((h,A,B,C,R,\Omega,N)\), with all physical roots distinct **within** that cycle. Cross-cycle vertex disjointness is not claimed. A further subpower thinning using the fixed-\((t,\Omega)\) fibre makes the packed family injective in integer \(\Omega\).
+
+## 2. The carry phase is closed; the cofactor phase is live
+
+For a physical root cycle,
+\[
+\sum_i(P(x_i)-P(x_{i+1}))=0
+\]
+forces
+\[
+\sum_i k_i=-p^{-1}\sum_i g_i.
+\]
+So a phase depending only on the carry sum is a cocycle and gives no independent cancellation.
+
+A05's cofactor determinant
+\[
+\Omega=(x-y)q(z,w)-(z-w)q(x,y)
+\]
+is not a one-root coboundary: its mixed finite difference is
+\[
+a(2z+w-2x-y),
+\]
+which is not identically zero for a genuine cubic.
+
+The new integrator bridge [cofactor/row-color Jacobi identity](../notes/integrator-cofactor-row-color-jacobi-bridge.md) gives, with
+\[
+j=x-y,\quad j'=z-w,\quad
+q=q(x,y),\quad q'=q(z,w),\quad
+t=jq-j'q',\quad \Omega=jq'-j'q,
+\]
+the exact identities
+\[
+t+\Omega=(j-j')(q+q'),\qquad
+t-\Omega=(j+j')(q-q'),
+\]
+and
+\[
+g(j^2-j'^2)\equiv jj'\Omega\pmod p.
+\]
+On the genuine first-prime cell this yields
+\[
+\frac{\Omega}{g}
+\equiv \frac{j}{j'}-\frac{j'}{j}\pmod p.
+\]
+Thus a fixed \(\Omega/g\) permits at most two gap ratios. This is a direction reduction, **not** yet a high-fibre bound or cancellation theorem. The Jacobi-type phase
+\[
+\chi(\Omega)\overline{\chi(g)}
+\]
+is now a concrete candidate for A01's cofactor-chirp / cycle-trace estimate.
+
+## 3. Cross-workstream results and exact remaining interfaces
+
+### A01 — signed dispersion
+
+Proved: row self-bootstrap; fixed-translation character operator norm \(\le6\sqrt p\); fixed-switch cancellation; positive switching-frequency dispersion; and conditional edge-matrix operator bounds. The remaining obstruction is coherent signed alignment across many individually light exact switching frequencies \(\tau\). The all-switch modular kernel has a genuine constant-frequency mode of size \(p(p-1)\); fixed-\(\tau\) bounds cannot simply be summed. Preserve the exact lift Fourier variable before the \(\beta=0\) evaluation.
+
+### A02 — resultant incidence
+
+Proved: for a fixed outer pair, the generic arbitrary-level transition code
+\[
+(\beta,b,\Delta_\square R,W_\square)
+\]
+has absolute fibre at most eight. The fixed-level pair-sum plane equation has divisor-sized nonzero-norm fibres; the full zero-norm sector costs only \(M^{o(1)}n\). A superlinear bad level therefore forces superlinear nonresonant \((s,r)\)-support. Current target: a congruence-restricted determinant/incidence theorem for the fixed-\(T\), \(p\)-unit physical matrices supplied by A05.
+
+### A03 — resultant trackers
+
+Proved: for two distinct anchor chords, the pinned-resultant map \(\Phi_{C,D}:\mathbb A^2\to\mathbb A^2\) is dominant. A nonzero degree-\(d\) tracker can contain at most \(d\) complete score-row cubics; every other row contributes at most \(9d\) points. The row image curves have degree at most nine, and any one such image curve is shared by at most nine row colors. This is an inverse test for a proposed common tracker; no theorem yet extracts one from the whole fan.
+
+### A04 — defect graph
+
+The full cubic-modulus residue projector has a \(K^{1/2+o(1)}\) large-sieve loss, leaving an explicit \(n^{1-\delta}\)-scale gap on the rich triangle family. The highest-yield arithmetic successor is a shifted-intersection estimate for three prime-cube sets using the **same large-prime variable**, rather than treating the lifted modulus as a full interval.
+
+### A05 — deterministic core
+
+The maximal-band primary route is now the one-carry/tiny-row/fixed-\(T\) family above, not the older fixed-row multi-carry branch. Main residual: either the fixed-\(T\) physical primitive-matrix incidence problem or a row-normalized cofactor-chirp/cycle-trace estimate retaining \(1/N_g\), exact integer lifts, and actual physical coefficients.
+
+### A06 — anisotropic rank three
+
+New partial arithmetic closures: the split one-place elliptic \(r=2\) branch has a forced square-pitch progression, and the split mixed \(r=3\) branch cannot lose its \(x^3\) coefficient. Small-numerator \(r=2\), the \(b\le2u\) mixed \(r=3\) range, ramified elliptic patterns, and global weight-15/18 coverage remain open.
+
+### A07 — generic fixed level
+
+For pure cubes, the common triangle conductor is the physical three-root gcd up to a factor two:
+\[
+G_\Delta\mid J_\Delta\mid2G_\Delta.
+\]
+There is no separate non-star conductor entropy. The remaining target is same-modulus coupling between three zero-class roots, the missing-root cubic-unit class modulo \(G^3\), and the fixed cubic completion. The A04 large-sieve estimate alone is too weak on the rich family.
+
+### A08 — counterexample lab
+
+The critical-height affine model reaches linear active-row support and classifies its synchronous nonzero levels; it does not reach the superlinear maximal-band threshold. Any genuine zero-mode obstruction must be asynchronous/multi-parameter or use a different physical root architecture.
+
+### A09 — external tools
+
+The hereditary weighted surface-energy upgrade is complete on the rich fan: actual conditional weights have \(n^{4-o(1)}\) effective exact transition differences, including A02's four-coordinate code. The remaining target is a signed **cross-code** theorem coupling the near-injective prime-triple code and the near-injective weighted transition code before taking absolute values. More positive-energy upgrades are not the next step.
+
+## 4. Main-agent priority
+
+1. **Fixed-\(T\) arithmetic:** count or classify the physical primitive matrices with determinant \(T\), all entries \(p\)-units, many distinct row colors, and common lifted-root provenance.
+2. **Signed cycle trace:** use \(\Omega/g\) or the cofactor determinant as a non-cocyclic phase in the edge-disjoint rainbow-cycle packing; retain \(1/N_g\), exact integer lifts, and actual endpoint coefficients.
+3. **Cross-code zero mode:** combine A01's exact-\(\tau\) signed obstruction, A02's eight-to-one transition code, A03's bounded-degree tracker inverse, and A09's weighted surface dispersion before absolute values.
+4. Use A08 to test asynchronous/multi-parameter countermodels; use A04/A07's same-prime/same-modulus structure where it genuinely intersects the fixed-\(T\) route.
+
+Do not restart: carry-only cycle phases; arbitrary-\(A\) rank-one chirp bounds; abstract BSG/mutual-Sidon alone; support-only \(R_p(t)\) energy; more positive-energy upgrades; affine-lane coefficient searches; raw resultant gcd/quotient cuts; or a generic large sieve that loses the same-large-prime coupling.
+
+## 5. Verification and integration state
+
+- Latest branch CI: A01 run 78 PASS; A02 run 2 PASS; A03 run 10 PASS on its current head; A07 run 32 PASS on its current head.
+- Independent checks in this integrator pass: A05 carry/cofactor phase identities PASS; A03 affine-tracker finite-field regression PASS; A07 large-sieve exponent audit PASS; new cofactor/row-color Jacobi regression PASS.
+- A04/A05/A06/A08/A09 remain active and have durable branch logs; no workstream is closed.
+- The nine research branches are not yet PR-integrated and have diverged independently from main. Do not merge them wholesale. Integrate proved statements selectively through this global checkpoint and review any code/experiment changes before merging.
+
+## 6. Immediate next action
+
+The integrator has added:
+- [cofactor/row-color Jacobi bridge](../notes/integrator-cofactor-row-color-jacobi-bridge.md)
+- [its exact regression](../experiments/integrator_cofactor_row_color_jacobi_checks.py)
+
+Push this bridge into A01/A02/A03/A05/A09 through their issue threads, and make the next research pass test whether high reuse of \(\Omega/g\) forces a bounded-degree tracker or a rigid fixed-\(T\) matrix family. No cancellation is to be claimed until the signed estimate is proved.
