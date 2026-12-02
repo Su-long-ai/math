@@ -1,4 +1,5 @@
 from collections import defaultdict,Counter
+from fractions import Fraction
 
 def run(P,N):
  A=tuple(range(1,N+1))
@@ -51,7 +52,17 @@ def run(P,N):
   roots=[x for d in path for x in chord[d][0]]+[x for e in edges for x in e]
   assert len(set(roots))==16
   assert all(P(e[0])-P(e[1])==x-y for (x,y),e in zip(zip(path,path[1:]+path[:1]),edges))
-  print('scores',path,'bridges',edges,'heat',tuple(Vc[d] for d in path))
+  ratios=[]
+  for (d,s),(e,f) in zip(zip(path,path[1:]+path[:1]),edges):
+   a,b=chord[d][0]; cc,dd=chord[s][0]
+   src,dst=(b,cc,e),(a,dd,f)
+   shifts=tuple(t-z for z,t in zip(src,dst))
+   A3=sum(z**3 for z in shifts);B3=3*sum(z*t*t for z,t in zip(src,shifts))
+   assert A3!=0 and sum(P(z) for z in src)==sum(P(z) for z in dst)
+   rho=-Fraction(B3,A3)-1
+   ratios.append(min(rho,1-rho))
+  assert len(set(ratios))==len(ratios)
+  print('scores',path,'bridges',edges,'heat',tuple(Vc[d] for d in path),'secant representatives',ratios)
  print('N',N,'hot vertices, arcs (all, private), E6',len(F),(rawI,privateI),E6)
  return out
 assert run(lambda x:x**3+6*x,44)
