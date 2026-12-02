@@ -66,6 +66,10 @@ def check_a08_linear_lambda_fibre():
         assert j % p == 211*r % p
         assert jp % p == r % p
         assert (omega*inv(g1,p)) % p == lam
+        u = (j-211*jp)//p
+        v = (qp-211*q)//p
+        assert u == -16103880
+        assert t//p == u*q-jp*v
         rows.add(g1 % p)
         omegas_mod.add(omega % p)
         omegas_int.add(omega)
