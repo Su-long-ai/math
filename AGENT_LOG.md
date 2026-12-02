@@ -417,3 +417,56 @@ Highest-value concrete directions:
    weight-18 ((6,5,3)) cells.
 
 Do not close Issue #7 yet.
+
+
+---
+
+## 2026-12-02 continuation — split elliptic arithmetic refinements
+
+### PROVED — split one-place elliptic r=2 has a square-pitch progression
+
+After scaling the quartic anti-invariant generator so that (G_2,R_1) are integral, write
+[
+\alpha=A/D,\quad \beta=B/D,\quad \gcd(A,B,D)=1,\quad
+m=Ds-B=Au.
+]
+The exact equation gives (m^2\equiv0\pmod A).  With
+[
+A_\sharp=\prod_{p^e\parallel |A|}p^{\lceil e/2\rceil},
+]
+we have (A_\sharp\mid m) and (A_\sharp\ge\sqrt{|A|}).
+The primitive triple condition forces (gcd(A_\sharp,D)=1), so all actual
+short coordinates lie in one residue class modulo (A_\sharp).
+For each such (s), the equation has at most two (x)-roots.  Thus
+[
+\#C(\mathbb Z)_{\rm actual}\ll1+L_u/A_\sharp.
+]
+In particular the numerator range (|A|\ge L_u^2) is closed with (O(1))
+points, with no torsion hypothesis.  The remaining small-numerator range is
+explicitly left open; the denominator quadratic must not be treated as an
+effective modulus until its content is controlled.
+
+Durable: `notes/a06-split-r2-numerator-square-pitch.md`.
+
+### PROVED — split mixed elliptic r=3 has no (x^3)-cancellation exception
+
+For (s=\alpha u+\beta x+\gamma), elimination gives
+[
+(s-\beta x-\gamma)^2+2\alpha G_2(x)(s-\beta x-\gamma)
+-\alpha^2R_1(x)=0.
+]
+Its (x^3)-coefficient is exactly (-2\alpha\operatorname{lc}(G_2)\beta).
+If it vanished, then (eta=0) and (s=\alpha u+\gamma) would have pole
+degree two, contradicting the mixed degree-three branch.  Hence every genuine
+mixed r=3 curve has a nonzero (x^3) term and the existing (n^{u/3+o(1)})
+lopsided cut applies.  This pays the sector (b>2u); (b\le2u) remains open.
+
+Durable: `notes/a06-split-mixed-r3-forced-x3.md`.
+
+### CURRENT FRONTIER
+
+Issue #7 remains OPEN.  The new arithmetic result closes only the large
+numerator portion of split r=2; the small-numerator branch, split r=3
+one-place residual, ramified elliptic patterns, and the global weight-15/18
+continuum coverage still require work.  Do not infer full closure from the
+weight-16 low-genus reductions or from a finite sample of exponent shapes.
