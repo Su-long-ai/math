@@ -78,7 +78,7 @@ This is an **unconditional nonresonance deletion on the selected true cross-cycl
 
 ## 4. One-parameter averaged circle saving, and the unsolved comparison
 
-Write (e_q(x)=exp(2pi i x/q)). Use the true partner profiles in the above lower, with exactly their \(w_e w_f/(H_{q,s}H_{q,s-t})\). For \(r\in\mathbb F_q\) consider the additive twist
+Write \(e_q(x)=\exp(2\pi i x/q)\). Use the true partner profiles in the above lower, with exactly their \(w_e w_f/(H_{q,s}H_{q,s-t})\). For \(r\in\mathbb F_q\) consider the additive twist
 \[
              e_q\!\left(\sum_{m=1}^{2L} r^m(\ell_m(C_e)-\ell_m(C_f))\right).
 \]
