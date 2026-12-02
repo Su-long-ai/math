@@ -30,7 +30,7 @@ A_{01}^2a-A_{02}^2b-A_{03}^2c+A_{04}^2d=0,
 \[
 A_{01}a^2-A_{02}b^2-A_{03}c^2+A_{04}d^2=0.
 \]
-The last two equations are the quadratic and linear Taylor coefficients; omitting either would admit false directions.
+The last two equations are the linear and quadratic Taylor coefficients, respectively; omitting either would admit false directions.
 
 ## 2. Exact elimination in the chart \(a\ne0\)
 
