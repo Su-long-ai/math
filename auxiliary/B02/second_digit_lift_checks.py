@@ -528,6 +528,36 @@ def check_asymptotic_depth_one_family():
             "min_records":min(k for p,k,n,M in results),"min_roots":min(n for p,k,n,M in results)}
 
 
+def check_fixed_direction_line_normal_form():
+    primes=(1087,1297,1367,1787,1997,2137,2207,2347,2417,2557,2767,2837)
+    checked=0
+    for p in primes:
+        D=4*p
+        U0,V0=2258,2333
+        W=-120*U0+108*V0
+        mu=3*(494*p*p-50656*p-2505889)//175
+        t=p*(47*p-4749)*(2717*p-147219)//1225
+        assert mu*8400==4446*D*D+96*D*W-W*W
+        assert t*78400==D*(47*D+W)*(2717*D+31*W)
+        for k in range(-5,6):
+            U=U0+9*k
+            V=(W+120*U)//108
+            A1=(972*D+105*U+11*W)//945
+            A4=(-9*D+1680*U+8*W)//1260
+            assert (W+120*U)%108==0
+            assert (972*D+105*U+11*W)%945==0
+            assert (-9*D+1680*U+8*W)%1260==0
+            A=(A1,U,V,A4)
+            assert A[0]-81*A[1]-100*A[2]+144*A[3]==0
+            assert A[0]**2-9*A[1]**2-10*A[2]**2+12*A[3]**2==2*mu
+            assert A[0]**3-A[1]**3-A[2]**3+A[3]**3+mu*(A[0]-A[1]-A[2]+A[3])==t
+            if k:
+                prev=(A1-k,U-9*k,V-10*k,A4-12*k)
+                assert tuple(A[i]-prev[i] for i in range(4))==(k,9*k,10*k,12*k)
+            checked+=1
+    return checked
+
+
 if __name__ == "__main__":
     print({
         "taylor_and_crossing_cases": check_taylor_and_crossings(),
@@ -539,4 +569,5 @@ if __name__ == "__main__":
         "a08_linear_calibration": check_a08_linear_calibration(),
         "depth_one_affine_family": check_depth_one_affine_family(),
         "asymptotic_depth_one_family": check_asymptotic_depth_one_family(),
+        "fixed_direction_line_normal_form": check_fixed_direction_line_normal_form(),
     })
