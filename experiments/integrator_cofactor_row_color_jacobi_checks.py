@@ -46,6 +46,29 @@ def check_case(coeffs, roots, p):
     assert len(roots_of_ratio) <= 2
     assert j*inv(jp,p) % p in roots_of_ratio
 
+def check_a08_linear_lambda_fibre():
+    p = 10007  # prime, p == 2 (mod 3)
+    base = (5661696, 10893168, 54336, 2808)
+    direction = (289, 78, 2809, 2808)
+    G0 = 289**3 - 78**3
+    Omega0 = 4992784440
+    lam = (211-inv(211,p)) % p
+    assert lam == (Omega0*inv(G0,p)) % p
+
+    rows, omegas_mod, omegas_int = set(), set(), set()
+    for r in range(1, int(p**0.5)+1):
+        x,y,z,w = [p*base[i]+r*direction[i] for i in range(4)]
+        j,jp,q,qp,g1,g2,t,omega = record(x,y,z,w,1,0,0,0)
+        assert t == -1111111014653925143040*p**3
+        assert j % p == 211*r % p
+        assert jp % p == r % p
+        assert (omega*inv(g1,p)) % p == lam
+        rows.add(g1 % p)
+        omegas_mod.add(omega % p)
+        omegas_int.add(omega)
+    assert len(rows) == len(omegas_mod) == len(omegas_int) == int(p**0.5)
+
+
 def run():
     # Each prime divides the exact nonzero carry and avoids both g and Omega.
     cases = [
@@ -56,7 +79,8 @@ def run():
     ]
     for coeffs, roots, p in cases:
         check_case(coeffs, roots, p)
-    print("cofactor/row-color Jacobi bridge: PASS")
+    check_a08_linear_lambda_fibre()
+    print("cofactor/row-color Jacobi bridge and A08 linear-fibre boundary: PASS")
 
 if __name__ == "__main__":
     run()
