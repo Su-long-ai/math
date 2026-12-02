@@ -389,6 +389,62 @@ def check_a08_linear_calibration():
     }
 
 
+def check_depth_one_affine_family():
+    p = 9767
+    base = (40214,2258,2333,2611)
+    direction = (1,9,10,12)
+    mu = 799328841
+    t0 = 95587833434720
+    assert all(p % d for d in range(2,isqrt(p)+1)) and p % 3 == 2
+    assert t0 % p == 0 and t0 % (p*p) != 0
+    assert direction[0]**3-direction[1]**3-direction[2]**3+direction[3]**3 == 0
+    L = base[0]-81*base[1]-100*base[2]+144*base[3]
+    Q = base[0]**2-9*base[1]**2-10*base[2]**2+12*base[3]**2
+    assert L == 0 and Q == 2*mu
+    assert (base[0]-base[1])-4*(base[2]-base[3]) == 4*p
+
+    chosen, used = [], set()
+    for r in range(1,isqrt(p)+1):
+        residues = {(base[i]+r*direction[i]) % p for i in range(4)}
+        if len(residues) == 4 and not (residues & used):
+            chosen.append(r)
+            used |= residues
+    assert len(chosen) == 82 and len(used) == 4*len(chosen)
+
+    rows = []
+    for r in chosen:
+        x,y,z,w = [base[i]+r*direction[i] for i in range(4)]
+        t = P(x,1,0,mu,0)-P(y,1,0,mu,0)-P(z,1,0,mu,0)+P(w,1,0,mu,0)
+        assert t == t0
+        j,J = x-y,z-w
+        q1,q2 = q(x,y,1,0,mu),q(z,w,1,0,mu)
+        assert j-4*J == 4*p
+        assert (q2-4*q1) % p == 0
+        assert j % p and J % p and q1 % p and q2 % p
+        u = (j-4*J)//p
+        vcarry = (q2-4*q1)//p
+        assert u == 4 and vcarry == -945214-182*r
+        assert t//p == u*q1-J*vcarry
+        g = j*q1 % p
+        disc = 9*(21*w*w-20*mu) % p
+        px,py = (3*x*x+mu)%p,(3*y*y+mu)%p
+        assert disc and px and (px-py)%p
+        rows.append((r,j,J,q1,q2,g,disc,px,py))
+
+    assert len({row[5] for row in rows}) == len(rows)
+    assert len({row[2] for row in rows}) == len(rows)
+    assert len({row[3] for row in rows}) == len(rows)
+    M = max(max(base[i]+r*direction[i] for i in range(4)) for r in chosen)
+    return {
+        "p":p,"p_valuation_t":1,"alpha":4,"u":4,
+        "records":len(chosen),"physical_roots":len(used),
+        "M":M,"M_over_p":M/p,"n2_over_p":len(used)**2/p,
+        "t":t0,"t_over_p_mod_p":(t0//p)%p,
+        "distinct_score_rows":len({row[5] for row in rows}),
+        "smooth_conics":len(rows),"nonsingular_lift_pivots":len(rows)
+    }
+
+
 if __name__ == "__main__":
     print({
         "taylor_and_crossing_cases": check_taylor_and_crossings(),
@@ -398,4 +454,5 @@ if __name__ == "__main__":
         "identically_split_checks": check_identically_split_conic(),
         "fixed_fibre_audits": check_fixed_fibre_bound(),
         "a08_linear_calibration": check_a08_linear_calibration(),
+        "depth_one_affine_family": check_depth_one_affine_family(),
     })
