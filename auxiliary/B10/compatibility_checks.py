@@ -600,6 +600,42 @@ assert len(set(B10_exact_t)) == 7
 assert len(set(B10_exact_T)) == 7
 assert len(set(B10_g1)) == len(set(B10_g2)) == len(set(B10_omega)) == 7
 
+# Reconcile the new main-agent two-transition coordinates on this same cycle.
+B10_transitions = []
+for x, z, c, d in B10_records:
+    u = z**3-d**3
+    v = x**3-c**3
+    t_exact = v-u
+    sigma = u+v
+    rho = u % B10_p
+    k = (u-rho)//B10_p
+    kp = (v-rho)//B10_p
+    kappa = t_exact//B10_p
+    theta = k+kp
+    assert v-u == t_exact and u+v == sigma
+    assert kp-k == kappa
+    assert sigma == 2*rho+B10_p*theta
+    B10_transitions.append((u,v,t_exact,sigma,rho,kappa,theta))
+assert len({row[4] for row in B10_transitions}) == 7
+assert len({row[3] for row in B10_transitions}) == 7
+assert len({row[6] for row in B10_transitions}) == 7
+assert len({row[5] for row in B10_transitions}) == 7
+assert [row[4] for row in B10_transitions] == B10_g2
+
+B10_adjacent_residues = []
+for i in range(7):
+    d_i = B10_records[i][3]
+    c_next = B10_records[(i+1) % 7][2]
+    lhs = 2*(d_i**3-c_next**3)
+    rhs = (
+        B10_transitions[(i+1) % 7][3]-B10_transitions[i][3]
+        + B10_transitions[i][2]+B10_transitions[(i+1) % 7][2]
+    )
+    assert lhs == rhs
+    B10_adjacent_residues.append((d_i**3-c_next**3) % B10_p)
+assert all(B10_adjacent_residues)
+assert len(set(B10_adjacent_residues)) == 7
+
 # Exhaust every possible lift r or r+p for the 21 used residue classes.
 # No choice yields one common exact t on the whole directed C7.
 B10_used_residues = sorted(B10_cycle_support)
@@ -733,7 +769,8 @@ print("A08 mixed resultant transitions: 105 distinct exact values")
 print("fixed-companion Vieta branch tests: 1000 conics and cycle words PASS")
 print("B08 depth-one cycle: p||t, 8 unique supports, 24 physical roots; reflection has no positive lift")
 print("B08 B04 fixed-(alpha,L): each original shape has exactly one physical anchor; alternatives have no pairwise lift")
-print("B10 subgroup control: 4 high-height root-disjoint C7s; exhaustive 2^21 lifts have no common second digit t/p mod p")
+print("B10 subgroup control: 4 high-height root-disjoint C7s; cross rows, Sigma, theta and adjacent companion differences are rainbow")
+print("B10 subgroup one-carry audit: no common second digit t/p mod p among 2^21 lifts")
 print("A08 physical affine switches: 4950 pairs share one quadratic W_square character")
 print("abstract potential-code model: hybrid L2 =", hybrid_energy, "but beta=0 =", zero_mode)
 print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
