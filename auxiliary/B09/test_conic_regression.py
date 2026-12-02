@@ -166,6 +166,32 @@ def paired_phase_code(p, K, x, y, z, w):
     return (g0, rho, lam, mu, alpha, beta, omega, omega_cross)
 
 
+def legendre_symbol(a, p):
+    a %= p
+    if a == 0:
+        return 0
+    return 1 if pow(a, (p-1)//2, p) == 1 else -1
+
+
+def check_complete_jacobi_line_sum():
+    """Complete-line cancellation and the S=0 resonance."""
+    p = 101
+    for g0, rho0, S0 in ((3, 5, 7), (11, 29, 47), (2, 9, 0)):
+        total = 0
+        for lam in range(p):
+            mu = (S0-g0*lam) * pow(rho0, -1, p) % p
+            total += legendre_symbol(lam, p) * legendre_symbol(mu, p)
+        if S0:
+            expected = (-legendre_symbol(-1, p)
+                        * legendre_symbol(rho0, p)
+                        * legendre_symbol(g0, p))
+        else:
+            expected = ((p-1)
+                        * legendre_symbol(-g0*pow(rho0, -1, p), p))
+        assert total == expected
+    return "PASS"
+
+
 def check_a08_joint_phase_matching():
     """A08 negative control: fixed two phases, distinct rows, root-disjoint records."""
     p = 10007
@@ -375,11 +401,13 @@ def main():
 
     example = sparse_root_modular_example()
     a08 = check_a08_joint_phase_matching()
+    jacobi = check_complete_jacobi_line_sum()
     print("determinant identity: PASS")
     print("two-anchor max codegrees:", concurrency)
     print("singular-incidence maxima:", singular)
     print("sparse-root modular example:", example)
     print("A08 paired-phase matching negative control:", a08)
+    print("complete Jacobi line sum:", jacobi)
 
 
 if __name__ == "__main__":
