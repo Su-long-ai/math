@@ -89,36 +89,41 @@ The small-prime curved packet and the high-prime native graph are still differen
 
 ## 3. Hot-divisor negative control
 
-The independent-prime averaging in the preceding checkpoint proves that all but \(O(n^\eta)\) primes in an independent bank are good for a fixed native layer and m. It does not certify one of the \(O(1)\) primes \(p_s\) dividing that particular t.
+The independent-prime averaging in the preceding checkpoint proves that all but \\(O(n^\\eta)\\) primes in an independent bank are good for a fixed native layer and m. It does not certify one of the \\(O(1)\\) primes \\(p_s\\) dividing that particular t.
 
 The finite native fixture already shows why no unconditional local statement is possible. For
-\[
-P(X)=X^3,\quad p_0=101,\quad t=187759=11\cdot13^2\cdot101,
-\]
-the published ten-root path for prescribed \(m=11\) has
-\[
-D_1=1896642,\qquad D_2=908424.
-\]
+\\[
+P(X)=X^3,\\quad p_0=101,\\quad t=187759=11\\cdot13^2\\cdot101,
+\\]
+the published ten-root path for prescribed \\(m=11\\) has
+\\[
+D_1=1896642,\\qquad D_2=908424.
+\\]
 Both are divisible by the hot divisor 11 of t, while both are units modulo 101. Thus the native-prime unit conclusion does not imply that a small divisor of t is a unit on the external turns. This is a finite exact countercontrol, not an asymptotic obstruction.
 
-There is also an exponent warning against the simplest root-class argument. If \(p_s\asymp n^{1+\delta/2}\) and \(m\asymp n^{\gamma_1}\), a fixed residue class of \(P\) modulo \(p_sm\) contains at most
-\[
-O\!\left(1+\frac{M}{p_sm}\right)
-=n^{1-\delta/2-\gamma_1+o(1)}
-\]
-physical roots. With the current \(\gamma_1\le\delta/4\), this capacity is still at least \(n^{\gamma_1+1-\delta+o(1)}\), which is larger than the \(n^{\gamma_1}\) vertex-disjoint path family for every fixed \(\delta<1\). Therefore a one-class occupancy bound alone cannot rule out that all paths are hot for a specified divisor of t. A successful hot-divisor argument must use the exact \((p_0,t,T,\eta)\) record incidence, not only the ambient residue-class capacity.
+There is also an exponent warning against the simplest root-class argument. For distinct primes \\(p_s,m\\), a fixed value of P modulo \\(p_sm\\) has at most nine root classes modulo \\(p_sm\\), so it contains at most
+\\[
+O\\!\\left(1+\\frac{M}{p_sm}\\right)
+=n^{1-\\delta/2-\\gamma_1+o(1)}
+\\]
+physical roots when \\(p_s\\asymp n^{1+\\delta/2}\\) and \\(m\\asymp n^{\\gamma_1}\\). When the native and small-prime constructions use the same excess parameter \\(\\delta=\\Delta\\), the current \\(\\gamma_1\\le\\Delta/4\\) gives
+\\[
+1-\\delta/2-\\gamma_1\\ge1-3\\delta/4\\ge1-\\delta+\\gamma_1>\\gamma_1
+\\]
+for every fixed \\(\\delta<1\\). Thus one residue class can still hold more roots than the entire \\(n^{\\gamma_1-o(1)}\\) vertex-disjoint path family. This is only a capacity audit, not a construction of a hot family; it shows that ambient root occupancy alone cannot rule one out. A successful hot-divisor argument must use the exact \\( (p_0,t,T,\\eta) \\) record incidence.
 
 ## 4. Exact-level overlap is not a cardinality consequence
 
-The raw three-way inverse gives at least \\(n^{1+\\delta-o(1)}\\) popular exact levels before its final global packet selection: its filtered pair-difference energy is \\(\\gg n^{5+\\delta-o(1)}\\), the total pair-difference multiplicity is at most \\(n^4\\), and each level has multiplicity at most \\(n^2\\). The final frozen curved-score packet, however, only explicitly retains its selected finite shift clique and its associated pairwise levels. The native argument gives
-\[
-|\mathcal L_{\rm native}|\ge n^{1+\Delta/2-o(1)}.
-\]
-The final frozen curved-score packet, however, only explicitly retains its selected finite shift clique and its associated pairwise levels. Neither result currently supplies a lower bound for
-\[
-\sum_{t\in\mathcal L_{\rm native}}W_{\rm small}(t).
-\]
-Even the raw support cardinalities do not force an intersection: both level sets lie in the same high-fold difference support, whose available upper bound is much larger than either lower bound. The required result is a weighted exact-level overlap, not a comparison of two unweighted cardinalities.
+Before the final global packet selection, the raw three-way inverse has at least \\(n^{1+\\delta-o(1)}\\) popular exact levels. Indeed its filtered pair-difference energy is \\(\\gg n^{5+\\delta-o(1)}\\), the total pair-difference multiplicity is at most \\(n^4\\), and each level has multiplicity at most \\(n^2\\). The final frozen curved-score packet, however, only explicitly retains its selected finite shift clique and its associated pairwise levels. The native argument gives
+\\[
+|\\mathcal L_{\\rm native}|\\ge n^{1+\\Delta/2-o(1)}.
+\\]
+Neither result currently supplies a lower bound for
+\\[
+\\sum_{t\\in\\mathcal L_{\\rm native}}W_{\\rm small}(t).
+\\]
+
+The two carriers are not currently proved to use the same extracted root/score core, so they cannot yet be placed inside one common small difference support. Even under the stronger hypothetical that both level sets lie in one common support \\(D=2S-2S\\) with \\( |D|\\le n^{3-\\Delta/2+o(1)}\\), their separate cardinality lower bounds are much smaller than this ambient upper bound and do not force an intersection. The required result is a weighted exact-level overlap, not a comparison of two unweighted cardinalities.
 
 ## 5. Next discriminating tests
 
