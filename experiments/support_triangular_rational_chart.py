@@ -101,6 +101,28 @@ def rational_chart_checks():
         if x != -1 and (x*x+2)%(x+1) == 0:
             assert 3%(x+1) == 0
     print("integer divisor-chart checks",checked)
+def conic_checks():
+    # Parabola with degree 2 in both physical projections, but integral
+    # linear parameter w = y-2x. Divisibility survives arbitrary top.
+    points = [(w,w*w+w,2*w*w+3*w) for w in range(1,70)]
+    for (w0,x0,y0),(w,x,y) in combinations(points,2):
+        assert w == y-2*x and w0 == y0-2*x0
+        assert (x-x0)%(w-w0) == (y-y0)%(w-w0) == 0
+    checked = 0
+    for a,b,c,d,e,f in ((1,0,-2,0,0,-1),(1,0,-1,0,0,-15),
+                        (1,1,1,0,0,-7),(1,1,-1,3,2,-1)):
+        delta, EE, F0 = b*b-4*a*c, 2*b*d-4*a*e, d*d-4*a*f
+        target = EE*EE-4*delta*F0
+        assert delta != 0 and target != 0
+        for x in range(-70,71):
+            for y in range(-70,71):
+                if a*x*x+b*x*y+c*y*y+d*x+e*y+f == 0:
+                    W = 2*a*x+b*y+d
+                    assert (2*delta*y+EE)**2-delta*(2*W)**2 == target
+                    checked += 1
+    print("implicit conic norm checks",checked)
+
 if __name__ == "__main__":
     rational_chart_checks()
     exact_strip()
+    conic_checks()

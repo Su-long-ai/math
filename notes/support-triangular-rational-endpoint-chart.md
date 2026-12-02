@@ -76,3 +76,21 @@ Despite these genuine properties, **every one of the nine faces is removed by th
 Thus both scored differences share the large integer \(|v_*-v_j|\), in accordance with §1. This obstruction applies to any common affine physical row parameter through the top, and §1 proves a broader rational-chart version. The finite example only negates deductions from the three foreground gaps, nonzero norm and prime labels **without** the full crossed primitive hypothesis. It cannot be used to disprove a statement on the surviving high-density strip.
 
 [Exact finite regression](../experiments/support_triangular_rational_chart.py). The remaining gap is to force a small menu of endpoint charts through the actual top, a different locally paid chart, or a suitable original-measure cut on the genuinely varying fully primitive strips.
+
+## 4. Implicit conics need not be rational graphs in either physical role
+
+The endpoint-chart result also covers an arbitrary **geometrically irreducible plane conic** in the two actual endpoint roles. The conclusion is \(n^{\theta+o(1)}\) rows if the actual top is on that conic. There is a sharper \(n^{o(1)}\) bound without that top assumption when its quadratic homogeneous part has nonzero discriminant. These statements are uniform even if the supplied defining coefficients have no height bound: a conic with at least five distinct actual integer points permits a nonzero rational degree-at-most-two equation by integer minors on the six monomials. By Bézout, two distinct degree-at-most-two curves cannot share five points on a geometrically irreducible conic unless it is their common component. The recovered equation therefore defines that same conic, with polynomial-height integer coefficients. Fewer than five points already give the required bound.
+
+Write the recovered equation as \(a x^2+bxy+cy^2+d x+e y+f=0\). For \(\Delta=b^2-4ac\ne0\), a bounded unimodular coordinate change makes \(a\ne0\) if necessary. With \(W=2ax+by+d,\ E=2bd-4ae,\ F_0=d^2-4af\), completing squares gives
+\[
+       (2\Delta y+E)^2-\Delta(2W)^2= E^2-4\Delta F_0 .
+\]
+The right side cannot be zero on a geometrically irreducible conic, since the invertible affine transform would then factor it over an algebraic closure. All new quantities have polynomial height and the transformation is injective. If \(\Delta\) is a square, ordinary factorization gives divisor-many choices. Otherwise in its quadratic field an element of fixed nonzero norm generates an ideal dividing the ideal of that norm, and there are at most divisor-many such ideals. An imaginary quadratic field has a bounded unit group. In a real quadratic field, distinct nontrivial unit absolute logarithms have absolute positive spacing (use the integral trace and norm \(\pm1\)); the two embeddings of the allowed element have polynomial upper bounds and inverse polynomial lower bounds. Thus each ideal allows only \(O(\log n)\) generators up to sign. This is uniform in the drifting discriminant and gives \(n^{o(1)}\) actual pairs.
+
+If \(\Delta=0\), the quadratic part is a nonzero rational multiple of \(w^2\) for an integer linear form \(w=u x+v y\). The remaining linear coefficients must be independent of \((u,v)\), since otherwise the conic splits into parallel lines over an algebraic closure. The two linear relations solve both \(x,y\) as rational polynomials in \(w\) with a common constant integer denominator \(D\ne0\) of polynomial height. In particular \(w\) is an injective parameter on this conic, and the two true integer points at \(w,w_*\) satisfy
+\[
+       w-w_*\mid D(x-x_*),\qquad w-w_*\mid D(y-y_*).
+\]
+By (1), \(|w-w_*|/\gcd(|w-w_*|,|D|)<n^\theta\). The divisor count is the same as for the rational graph. For example the parabola \(w=y-2x,\ x=w^2+w\) fits this criterion even though neither physical coordinate by itself gives a rational inverse on the whole conic.
+
+For a reducible degree-two chart containing the top, apply a line argument only on the **same** irreducible line as that top. It is false to pass freely between parallel components: \((0,0)\) and \((j,j+1)\) lie on the union \(y=x,\ y=x+1\), with \(\gcd(j,j+1)=1\) for arbitrarily many integers \(j\). This synthetic planar example only explains why the component qualifier is needed; it is not a true cubic example.
