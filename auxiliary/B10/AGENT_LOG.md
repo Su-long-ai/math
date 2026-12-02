@@ -524,21 +524,17 @@ p\mid 300(i+j).
 \]
 Since \(p\nmid300\) and \(2\le i+j\le600<p\), this is impossible. This eliminates that alternate fixed-companion branch for this fixture, not the B04 fixed-\((\alpha,L)\) branches.
 
-A separate, directly B04-aligned test fixes the B04 shape
+A stronger, directly B04-aligned test orients the undirected B08 cycle as
 \[
-\alpha=(w-z)/(y-x),\qquad L=(z-x)/(y-x)
+1\to8\to100\to158\to123\to181\to7\to21\to1.
 \]
-on each of the eight stored records \((x,y,z,w)\), with \((X_i,X_{i+1},c_i,d_i)=(x,y,z,w)\). In the pure-cube correspondence, the actual \(\Delta=3(y-x)\) is one root; the other is
+When an edge is reversed, both chord pairs are reversed, so its exact level changes from \(t\) to \(-t\) but remains zero modulo \(p\). For each oriented edge, compute B04's fixed shape
 \[
-\Delta_*=-3A_1WA_2^{-1}-\Delta.
+\alpha=(w-z)/(y-x),\qquad L=(z-x)/(y-x),
 \]
-All eight \(A_2\)'s are nonzero, and the three alternative residues
-\[
-(x+\Delta_*/3,\ x+L\Delta_*/3,\ x+(\alpha+L)\Delta_*/3)\pmod p
-\]
-are outside \(A\bmod p\) in every case. Thus the second fixed-\((\alpha,L)\) branch has no physical lift on these eight edges. This is an edge-local finite check, not a common directed A05-cycle composition or an asymptotic identity-component exclusion; its exact residue table is in checkpoint 04.
+then the second root \(\Delta_*=-3A_1WA_2^{-1}-\Delta\). All eight \(A_2\)'s are nonzero. In the pure-cube split case the three alternative roots are fixed scalar multiples of the anchor. Exhausting all 300 possible anchors \(x=300i\in A\) shows that none makes all three alternative residues lie in \(A\bmod p\), for any of the eight shapes. The multipliers are tabulated in checkpoint 04. This is a finite modular root-set incidence result, not a common exact-\(t\), common-\(T\) A05 cycle and not an asymptotic identity-component exclusion.
 
-The regression now checks the eight exact digit identities, \(p\parallel t\), the 8-cycle edge set, all 24 physical roots, the absence of any fixed-companion reflected pair in \(A\), and all eight B04 fixed-shape alternate branches outside \(A\bmod p\).
+The regression now checks the eight exact digit identities, \(p\parallel t\), the 8-cycle edge set, all 24 physical roots, the absence of any fixed-companion reflected pair in \(A\), and the exhaustive 300-anchor no-lift check for each of eight B04 fixed-shape alternatives.
 
 ## 12. Cross-workstream compatibility snapshot
 
