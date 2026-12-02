@@ -13,8 +13,10 @@ Read the current main synthesis at main commit e37b74885d4fc5d47c09ec40bcd9a8ce9
 At this audit snapshot:
 - A01–A09 remain separate, diverged research branches; main explicitly says not to merge them wholesale.
 - B01 has one durable file, auxiliary/B01/AGENT_LOG.md, at branch head a3b473db1a8e4717a9422894b8ef43b336cfe3dc.
-- B02–B09 have their task packets and owned branches, but no files yet under their required auxiliary/Bxx/ output directories.
-- B10 was empty before this checkpoint. No other owner's log or global handoff was edited.
+- B02 has now added checkpoint-01-second-digit-lift.md and second_digit_lift_checks.py at branch head 582b3ee62360595fe00b7fa19bb0b31554610e73.
+- B05 has now added AGENT_LOG.md, README.md, checkpoint-2026-12-02-charged-cover.md, and prime_cube_cover_regression.py at branch head 6c18721e55892ef7ce11ee85e72ea3f0b16e3bc4.
+- B03, B04, B06–B09 still have no files under their auxiliary/Bxx/ output directories at this recheck.
+- B10 is writing only under auxiliary/B10/. No other owner's log or global handoff was edited.
 
 Primary source pins:
 - Main integrator synthesis: checkpoints/integrator-main-agent-synthesis-2026-12-02.md, blob 0161eab201cb8911f7365708e095e6f4141bb5d4.
@@ -27,6 +29,8 @@ Primary source pins:
 - A08 six-way taxicab amplifier: A08 branch blob 863278db28c244e763b00cd749200fa36fdc533e.
 - Shared two-switch conic packet: pinned blob 9ff18d6cc5e3b40ef6aa1f3b21135f8ff383b776.
 - B01 current log: B01 branch blob de072f72b2260af0416159cdb5bab72bfb29403c.
+- B02 exact second-digit checkpoint: B02 branch blob 7d2b5ed2d5a7e0229e1b99525eca8ffdc4594763.
+- B05 charged-cover checkpoint: B05 branch blob 0933d788389167f55313033c99356d94c8657c74.
 
 ## 1. Dependency ledger: what is and is not the same witness
 
@@ -37,9 +41,9 @@ Primary source pins:
 | Common primitive determinant | A05 uses \(s=x+w,\ r=y+z,\ a=x^2-xw+w^2,\ b=y^2-yz+z^2\), so \(t=sa-rb\) | Common \(g_0=\gcd(s,r)\), \(h_0=\gcd(a,b)\) give \(T=t/(g_0h_0)\), \(p\mid T\), and \(p\)-unit primitive entries | The sign convention in the main Jacobi bridge's A08 paragraph is wrong; see §2 |
 | Common lifted-root shift | Write \(P(u)=\rho_u+pL_u\), with \(0\le\rho_u<p\); then \(\rho_x+\rho_w-\rho_y-\rho_z=p\eta\), \(\eta\in\{-1,0,1\}\) | Pigeonholing one \(\eta\) preserves a common shift \((p\eta,t/p-\eta)\) | This is only a three-way selector; it does not itself force root reuse |
 | Physical cycle | A05 uses graph edge \((x_g,y_g)\) and companion label \((z_g,w_g)\), one edge per distinct row | Under the superlinear edge lower bound and the subpower local conflict parameter, Janzer gives a fully rainbow \(C_{2k}\) with all \(6k\) physical roots distinct | This is the extra structure absent from the A08 linear family |
-| New selectors | B01–B04 act on actual slope/conic/lift/cycle data; B05–B09 test other carriers or external incidence inputs | They can be applied to the A05 cycle only when the same actual endpoints, anchors, and companion roots are retained | No B02–B09 branch checkpoint yet establishes a saving on that same cycle |
+| New selectors | B01–B04 act on actual slope/conic/lift/cycle data; B05–B09 test other carriers or external incidence inputs | B02 now proves a supplied-coordinate lift theorem; B05 now proves a charged-cover theorem on a separate Fourier carrier | B02 aggregate support and B04 same-cycle composition remain open; no B05-to-A05 record transfer is established |
 
-The shared two-switch note itself warns that its fixed-\(\alpha\) and moving-list bounds do not prove that the unsupplied slopes in the A05 graph lie on the affordable charts, nor do they prove a signed cofactor trace estimate. The selector outputs must be tested on the same actual records, not on independently chosen modular points.
+The shared two-switch note itself warns that its fixed-\(\alpha\) and moving-list bounds do not prove that the unsupplied slopes in the A05 graph lie on the affordable charts, nor do they prove a signed cofactor trace estimate. B02 has since proved the exact next-digit identity and a fixed-coordinate injectivity bound, but explicitly leaves the aggregate support of \((J,Q)\) in one \((p,t,\alpha)\)-cell open. B05 has proved charged-cover accounting for Fourier high-value sets, but its many-conductor construction is not an A05 physical-record family. The selector outputs must be tested on the same actual records, not on independently chosen modular points.
 
 ## 2. Corrected A08 affine compatibility: common \(T\) and lift do survive linearly
 
@@ -215,7 +219,7 @@ and summing the exact carry equation gives
 \sum_i(u_iq_i-j_i'v_i)=\ell\,t/p.
 \]
 
-These are necessary same-record holonomy identities. The first is the automatic telescoping of graph gaps; it is not a new saving. The second is only the sum of the already valid per-edge exact lift equations. B04 must extract a further fixed-point/trace constraint from the actual quadratic correspondences and actual companion roots. It must not count an independent second congruence if it is already forced by \(t/p\), and it must not compose independently sampled conic points.
+These are necessary same-record holonomy identities. The first is the automatic telescoping of graph gaps; it is not a new saving. B02's checkpoint independently proves the per-edge identity \(\kappa=uq-Jv\), and proves that the crossed expression \(\kappa=US-\ell V\) is the same scalar, with their difference identically zero on the same four roots. Therefore summing the per-edge identities around a cycle does not create a second independent digit. B04 must extract a further fixed-point/trace constraint from the actual quadratic correspondences and actual companion roots. It must not count an independent second congruence if it is already forced by \(t/p\), and it must not compose independently sampled conic points.
 
 The carry sum around a closed cycle is a coboundary. The cofactor determinant \(\Omega\), whose mixed finite difference is nonzero for a genuine cubic, remains the available non-cocyclic phase candidate; no cancellation estimate is proved here.
 
@@ -273,10 +277,10 @@ The exact physical lift is where this symmetry can break. For a pure cubic and \
 
 ### B01–B09
 - **B01:** current log proves the low-height union estimate and correctly says the raw high-height split fails; the true-root-window fallback is live. The A08 ratio \(\alpha=211\) is fixed and low, so it does not settle the high-height sector.
-- **B02:** must derive the exact next-digit condition from the same physical lifts and show it is not already forced by \(t/p\); no B02 checkpoint exists yet.
+- **B02:** checkpoint 01 proves the single exact next digit \(\kappa=t/p=uq-Jv\), the fixed-radius pivot/singularity classification, and a supplied-coordinate fibre bound for fixed \((\alpha,J,Q,\kappa)\). It also proves the crossed-pairing expression for \(\kappa\) is dependent, not a second condition. The unresolved object is the aggregate support/multiplicity of \((J,Q)\) over a whole \((p,t,\alpha)\)-cell; the fixed-coordinate bound cannot be summed without controlling that support.
 - **B03:** fixed-\(\alpha\) conic bounds do not count the moving exceptional locus with \(\alpha\) varying with the actual anchor; no B03 checkpoint exists yet.
 - **B04:** must compose the actual correspondences around the same A05 rainbow cycle; the A08 taxicab raw \(C_4\) fails companion-root properness; no B04 checkpoint exists yet.
-- **B05:** a local eighth estimate transfers only with a charged interval/periodic-union cover and overlap budget; no same-record transfer is established.
+- **B05:** proves a level-by-level charged-cover inequality with multiplicity and uncovered-remainder costs, and pays all bands \(V\le n^{2/3}\) without a cover. Its prime-cube many-conductor example shows an \(O(1)\)-comb inverse is false even at \(M=n^2\), while the natural \(J\)-comb charge still pays the covered eighth. This is a separate Fourier-frequency carrier, not a same-\((p,t,T)\) physical-record or A05 cycle witness; the open task is an affordable conductor tree for arbitrary intermediate/high spectrum.
 - **B06:** large-step normalized chord progressions are a different carrier; a bridge must retain the actual endpoints, quotient, and carries.
 - **B07:** its two-modulus open-repeat problem is explicitly not A01's near-\(n^2\) first-prime cell.
 - **B08:** must search variable-ratio, high-height exact integer records and distinguish cycles from matchings; do not duplicate A08's fixed-ratio affine family.
@@ -286,7 +290,8 @@ The exact physical lift is where this symmetry can break. For a pure cubic and \
 
 1. Keep the corrected A08 common-\(T\) regression in B10 as a permanent sign/normalization test.
 2. Take the exact A05 cycle normal form and derive the B04 quadratic correspondence composition with every \(x_i,c_i,d_i\) retained. First test whether the resulting holonomy is an identity forced by \(\sum j_i=0\) and \(t/p\); if so, move to the next non-cocyclic coordinate rather than relabeling the same identity.
-3. Apply B01 high-height windows, B02 next-digit lifts, and B03 moving-anchor exceptions to those same edge records. Any proposed selector must carry its exponent, actual-root support, and overlap cost.
-4. Only after the same-record selectors are compatible, couple A01's normalized signed phase with A09's weighted cross-code before taking absolute values.
+3. Apply B01 high-height windows, B02's supplied-coordinate lift/pivot result, and B03 moving-anchor exceptions to those same edge records. For B02, first prove a power-saving or a superlinear obstruction for the aggregate \((J,Q)\)-support; do not reuse the dependent crossed digit.
+4. Keep B05's conductor-tree/charged-cover work as a separate global Fourier route unless an explicit map to the same physical records and exact \((p,t,T)\) is proved.
+5. Only after the same-record selectors are compatible, couple A01's normalized signed phase with A09's weighted cross-code before taking absolute values.
 
 No proof of the unrestricted scalar eighth, no signed cancellation theorem, and no closure claim is made.
