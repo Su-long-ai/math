@@ -1,5 +1,6 @@
 from collections import defaultdict,Counter
 from fractions import Fraction
+from random import Random
 
 def run(P,N):
  A=tuple(range(1,N+1))
@@ -62,6 +63,27 @@ def run(P,N):
    rho=-Fraction(B3,A3)-1
    ratios.append(min(rho,1-rho))
   assert len(set(ratios))==len(ratios)
+  anchors=set(x for d in path for x in chord[d][0])
+  fixed=[set(x for j,e in enumerate(edges) if j%2==i for x in e) for i in range(2)]
+  assert len(anchors)==8 and not (fixed[0]&fixed[1]) and not (anchors&(fixed[0]|fixed[1]))
+  book_source=range(1,95)
+  extra_chord=defaultdict(list)
+  for l in book_source:
+   for r0 in book_source:
+    if l!=r0:extra_chord[P(l)-P(r0)].append((l,r0))
+  extras=[x for x in book_source if x not in anchors|fixed[0]|fixed[1]]
+  candidate={d:[set(x+y) for z,rs in extra_chord.items() if d-z in extra_chord
+                       for x in rs for y in extra_chord[d-z] if len(set(x+y))==4] for d in path}
+  rng=Random(123); book_counts=None
+  for _ in range(1000):
+   books=[set(fixed[0]),set(fixed[1])]
+   for x in extras:books[rng.randrange(2)].add(x)
+   counts=[[sum(row<=book for row in candidate[d]) for d in path] for book in books]
+   if all(x>0 for row in counts for x in row):
+    book_counts=counts
+    break
+  assert book_counts is not None
+  print('two source books have positive private heat at the same four labels',book_counts)
   print('scores',path,'bridges',edges,'heat',tuple(Vc[d] for d in path),'secant representatives',ratios)
  print('N',N,'hot vertices, arcs (all, private), E6',len(F),(rawI,privateI),E6)
  return out
