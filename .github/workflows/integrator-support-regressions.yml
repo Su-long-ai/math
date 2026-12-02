@@ -9,6 +9,7 @@ on:
       - "experiments/integrator_cycle_commutator_jet_checks.py"
       - "experiments/integrator_b03_fixed_anchor_lift_pair_checks.py"
       - "experiments/integrator_b04_coprime_subgroup_identity_checks.js"
+      - "experiments/integrator_b04_common_selector_commutator_checks.js"
       - "experiments/support_*.js"
       - ".github/workflows/integrator-support-regressions.yml"
   workflow_dispatch:
@@ -32,6 +33,8 @@ jobs:
         run: python experiments/integrator_b03_fixed_anchor_lift_pair_checks.py
       - name: B04 pure-cube shared-anchor identity countercontrol
         run: node experiments/integrator_b04_coprime_subgroup_identity_checks.js
+      - name: B04 common exact-selector noncommuting-cycle witness
+        run: node experiments/integrator_b04_common_selector_commutator_checks.js
       - name: Adjacent cross-transition row fibres
         run: python experiments/integrator_adjacent_cross_transition_row_checks.py
       - name: Oriented midpoint path decoder

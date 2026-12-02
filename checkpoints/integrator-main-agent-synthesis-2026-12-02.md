@@ -321,9 +321,14 @@ N_{K=0}(p,t)\ll_{P,\varepsilon} nB M^\varepsilon+nB^2,
 \]
 hence (n^{1+o(1)}) at the critical scale. Do not sum this over all exact carries: an explicit pure-cube three-role family has (2(q-1)(q-2)\sim(2/9)n^2) records across many carries, while its largest fixed-carry fibre is only three. Exact (t) is essential.
 
-### B04 — a mandatory shared-anchor identity countercontrol
+### B04 — two distinct shared-anchor controls, now including common selectors
 
-The latest B04 checkpoint constructs two high-height, fully rainbow pure-cube five-cycles sharing exactly one physical root, with (M\asymp p\asymp n^2). Both selected local branches are exact scalings and both return maps are the identity. However, the edgewise exact (t_i) and primitive (T_i) are pairwise distinct; an exhaustive (2^{15}) one-extra-carry lift search also fails to make the second digits common. This is not an A05 counterexample. It proves that high height, rainbow labels, and a shared anchor alone do not force nontrivial holonomy; the common exact ((p,t,T,\eta)) selectors must be used before excluding the identity component.
+Two different finite controls must be kept separate.
+
+1. The pure-cube subgroup control has two high-height, fully rainbow five-cycles sharing exactly one physical root. Both selected local branches are exact scalings and both return maps are the identity. Its edgewise exact (t_i,T_i) differ, and an exhaustive (2^{15}) one-extra-carry lift search finds no common second digit. This is not an A05 common-selector cell.
+2. The generic-cubic common-selector witness now has (P(X)=X^3+X), (p=20231), (t=40462=2p), (T=p), ((g_0,h_0)=(1,2)), and exact lifted shift ((p\eta,K-\eta)=(0,2)). Two length-three cycles share graph anchor (29); both are rainbow and disjoint in five edge-label families, and their return-map commutator has quadratic coefficient (728\ne0\pmod p). This disproves the proposed local implication that common exact ((p,t,T,\eta)) selectors force commuting return germs.
+
+The second witness is not yet an A05 cycle-packing witness: the cycles are length three rather than the even cycles from Janzer packing, their full physical root sets intersect in five roots (not only the graph anchor), and the union has (13) roots with (M=50\ll p=20231). It is an exact local noncommutativity witness, not a critical-scale family or an aggregate saving.
 
 ### B02 — fixed-direction rigidity and a positive depth-one boundary
 
@@ -353,3 +358,8 @@ The branch-local controls are now copied selectively into the mainline regressio
 - `experiments/integrator_b04_coprime_subgroup_identity_checks.js` preserves the high-height, fully rainbow, shared-single-anchor pure-cube identity pair and its failure of common exact (t,T) and one-extra-carry selectors.
 
 These are regression controls, not asymptotic proofs. The workflow now runs both alongside the shared-anchor jet ladder and support-integration checks.
+
+
+## 13. Common-selector noncommutativity is now a mainline regression
+
+The B04 common-selector checkpoint is selectively integrated as `notes/integrator-common-selector-noncommuting-cycle-witness.md` and `experiments/integrator_b04_common_selector_commutator_checks.js`. It records the exact (P=X^3+X), (p=20231), (t=2p), (T=p), (eta=0) witness with (kappa_2=728). The CI regression deliberately retains the limitations: length-three cycles, five-root cross-cycle intersection, and (M=50\ll p). The separate pure-cube identity control remains in CI. The next B04 target is now narrower: obtain even A05 cycles, progressively reduce cross-cycle root reuse, and move the common-selector witness to the critical scale while retaining a nonzero commutator jet.
