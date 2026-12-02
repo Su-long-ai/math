@@ -186,3 +186,13 @@ Do not edit global STATUS/HANDOFF from this branch.
 - This is a new global coordinate reduction and a finite independent scan, not a proof of finiteness. The asymptotic \(\sqrt p/4\)-high family remains open.
 - No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
 
+## 2026-12-02 continuation — superlinear joint-shape entropy in the A05 heavy cell
+
+- Applied §2 of the shared \`support-two-switch-conic.md\` to the actual shape lists \(\mathcal L_w\) realized at each anchor in the common exact \((p,t,T,\eta)\) cell.
+- The anchor-dependent fibre bound is \(N(\{\mathcal L_w\})\ll M^\epsilon B(n+\sum_w|\mathcal L_w|)\), with \(B=1+M/p=n^{o(1)}\). Since A05 has \(n^{1+\gamma-o(1)}\) distinct rows, choosing one record per row forces \(\sum_w|\mathcal L_w|\ge n^{1+\gamma-o(1)}\), hence average \(n^{\gamma-o(1)}\) distinct joint shapes per anchor.
+- On the two-unit sector, the two Jacobi colors \(\Omega/g\) and signed crossing analogue determine at most four joint shapes. Therefore their color-pair incidence also has superlinear size.
+- This separates the low-low A08 matching (one fixed \((\alpha,\beta)\) per anchor, only \(O(n)\) shape incidences) from the A05 heavy cell, which must use many variable conic branches. The finite C10 supplies a real cycle with ten distinct \(\alpha\)'s and ten distinct \(\beta\)'s.
+- Durable: \`checkpoint-12-joint-shape-entropy.md\`.
+- The shape-entropy lower bound does not by itself force \(\sqrt p\)-height: there are still \(O(p^2)\) possible joint shapes. The remaining problem is to show that the full Jacobi palette moves most shape incidences off the low-height rational grid, or to bound the nonexceptional conic branch over the integers.
+- No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
+
