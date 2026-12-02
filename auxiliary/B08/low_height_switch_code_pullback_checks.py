@@ -73,19 +73,16 @@ def check_one(p, X, kappa):
                 roots=[d for d in range(p) if evaluate(bc,d,p)==0]
                 assert len(roots)<=2
 
-            # Verify the implication from an actual middle edge to G=0.
+            # Compare the coefficient form with the direct substitution
+            # for every physical radius d. The two Y values are exactly the
+            # middle-edge roots forced by alpha=lam or beta=lam.
             for d in range(p):
-                for Y in range(p):
-                    if (P(X,kappa,p)-P(Y,kappa,p)-P(c,kappa,p)+P(d,kappa,p))%p:
-                        continue
-                    if c==d or Y==d:
-                        continue
-                    alpha=((X-Y)*inv(c-d,p))%p
-                    beta=((X-c)*inv(Y-d,p))%p if Y!=d else None
-                    if alpha==lam:
-                        assert evaluate(ac,d,p)==0
-                    if beta==lam:
-                        assert evaluate(bc,d,p)==0
+                Ya=(X-lam*(c-d))%p
+                Yb=(d+(X-c)*inv(lam,p))%p
+                score_a=(P(X,kappa,p)-P(Ya,kappa,p)-P(c,kappa,p)+P(d,kappa,p))%p
+                score_b=(P(X,kappa,p)-P(Yb,kappa,p)-P(c,kappa,p)+P(d,kappa,p))%p
+                assert evaluate(ac,d,p)==(-score_a)%p
+                assert evaluate(bc,d,p)==(-score_b)%p
             checked += 1
     return checked
 
