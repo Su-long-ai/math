@@ -133,7 +133,7 @@ assert hplus10 == 268 and t10 % hplus10 == 96
 assert (x + w) * ap10 - (y + z) * bp10 != t10
 
 # ---------------------------------------------------------------------------
-# 3. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
+# 4. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
 # ---------------------------------------------------------------------------
 S = [
     (582162, 28906206),
