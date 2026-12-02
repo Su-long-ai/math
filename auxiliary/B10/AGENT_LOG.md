@@ -219,7 +219,46 @@ These are necessary same-record holonomy identities. The first is the automatic 
 
 The carry sum around a closed cycle is a coboundary. The cofactor determinant \(\Omega\), whose mixed finite difference is nonzero for a genuine cubic, remains the available non-cocyclic phase candidate; no cancellation estimate is proved here.
 
-## 6. Cross-workstream compatibility snapshot
+## 6. Vieta involution: the naive quadratic-branch holonomy is trivial
+
+There is a useful exact check on any proposed B04 transfer matrix. Work in the depressed coordinate \(u=X+b/(3a)\), where the cubic is a constant plus a scalar multiple of
+\[
+f(u)=u^3+\kappa u.
+\]
+For one edge, write \(r=z-w\ne0\) and \(x=y+\alpha r\). The modular score equality is
+\[
+f(y+\alpha r)-f(y)=f(w+r)-f(w).
+\]
+After division by \(r\), its conic is the quadratic
+\[
+3\alpha y^2+3\alpha^2 r y
++(\alpha^3-1)r^2+\kappa(\alpha-1)-3w^2-3wr=0.
+\]
+The two roots in \(y\) have sum \(-\alpha r\). If \(y\) is one root, the other is
+\[
+y^*=-\alpha r-y=-x,\qquad x^*=y^*+\alpha r=-y.
+\]
+Thus the second branch is always the same Vieta involution
+\[
+\iota(x,y)=(-y,-x)
+\]
+in depressed coordinates. It is independent of the anchor, radius, and value of \(\alpha\). Since \(f\) is odd,
+\[
+f(x^*)-f(y^*)=f(x)-f(y),\qquad x^*-y^*=x-y,
+\]
+and the depressed cubic cofactor \(x^2+xy+y^2+\kappa\) is unchanged. The companion chord is untouched. Hence the first-prime score, the gap, and the cofactor data are unchanged by this alternate branch.
+
+For a general cubic, this is the same reflection after centering; in the original variable it is
+\[
+(x,y)\longmapsto
+\left(-y-\frac{2b}{3a},\,-x-\frac{2b}{3a}\right)
+\pmod p.
+\]
+Applying this branch to every edge of a closed graph cycle merely gives the reflected/reversed cycle in the reflected residue set. Applying the involution twice returns the original cycle. Therefore a holonomy argument that only composes the two Vieta branches is tautological: it creates no new saving and no contradiction.
+
+The exact physical lift is where this symmetry can break. For a pure cubic and \(A\subset[1,M]\), the integer reflected endpoints \((-y,-x)\) are negative and are not in \(A\). Their positive residues \(p-y,p-x\) are different integer lifts; replacing \(-y,-x\) by those representatives changes the exact cubic carries and must be checked against the same \(t,T\), not only the conic modulo \(p\). This puts the burden precisely on B02's next-digit/lift audit and B04's same-cycle root-membership argument. The committed regression checks the exact pure-cubic identity and confirms that the reflected endpoints leave the positive root set.
+
+## 7. Cross-workstream compatibility snapshot
 
 ### A01–A09
 - **A01:** exact row self-bootstrap, fixed-translation character operator, and positive switching-frequency dispersion are proved; coherent signed alignment across many light exact switching frequencies remains open.
@@ -243,7 +282,7 @@ The carry sum around a closed cycle is a coboundary. The cofactor determinant \(
 - **B08:** must search variable-ratio, high-height exact integer records and distinguish cycles from matchings; do not duplicate A08's fixed-ratio affine family.
 - **B09:** an external modular-conic theorem must apply to the same arbitrary sparse physical roots at \(M\asymp p\asymp n^2\); generic Cartesian incidence bounds are insufficient.
 
-## 7. Next discriminating work
+## 8. Next discriminating work
 
 1. Keep the corrected A08 common-\(T\) regression in B10 as a permanent sign/normalization test.
 2. Take the exact A05 cycle normal form and derive the B04 quadratic correspondence composition with every \(x_i,c_i,d_i\) retained. First test whether the resulting holonomy is an identity forced by \(\sum j_i=0\) and \(t/p\); if so, move to the next non-cocyclic coordinate rather than relabeling the same identity.
