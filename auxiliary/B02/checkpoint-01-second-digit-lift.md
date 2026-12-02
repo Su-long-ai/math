@@ -548,3 +548,96 @@ F(B_1)=10795878628160705404416.
 Both satisfy (21), and \(F(v)=0\). The regression checks (22) for several exact integer \(s,r\), as well as \(p\nmid F(A_0)F(B_1)\) at \(p=10007\).
 
 This is the structural reason the A08 affine model has depth three. It also sharpens the next B02/A08 target: a depth-one counterfamily cannot be obtained by merely changing the basepoint inside either of these two fixed-direction affine planes. It must change the direction across the family, leave the affine-line locus, or use a genuinely non-affine curve on the fixed cubic level.
+
+
+## 13. A genuine depth-one affine stress test when the depressed linear coefficient is nonzero
+
+The pure-cube A08 depth-three obstruction does not extend unchanged to every depressed cubic \(f(X)=X^3+\mu X\). There is an exact fixed-slope example with \(p\parallel t\), a smooth anchored conic, and linearly many root-disjoint records.
+
+Take
+\[
+f(X)=X^3+\mu X,\qquad \mu=799328841,
+\]
+\[
+A=(40214,2258,2333,2611),\qquad v=(1,9,10,12).
+\]
+For \(\epsilon=(1,-1,-1,1)\), the exact line conditions are
+\[
+\sum_i\epsilon_i v_i^3=0,
+\]
+\[
+\sum_i\epsilon_i A_i v_i^2=0,
+\]
+\[
+3\sum_i\epsilon_i A_i^2v_i+\mu\sum_i\epsilon_i v_i
+=3(2\mu)-6\mu=0.
+\]
+Consequently, for every integer \(r\),
+\[
+\boxed{
+f(A_1+r)-f(A_2+9r)-f(A_3+10r)+f(A_4+12r)
+=t_0,
+}
+\]
+where
+\[
+t_0=95587833434720.
+\]
+
+Choose
+\[
+p=9767.
+\]
+It is prime, \(p\equiv2\pmod3\), and
+\[
+t_0/p=9786816160\equiv8684\pmod p,
+\]
+so \(p\parallel t_0\). The first switch is exactly fixed:
+\[
+j=x-y=37956-8r,\qquad J=z-w=-278-2r,
+\]
+\[
+\boxed{j-4J=39068=4p,\quad \alpha=4,\quad u=4.}
+\]
+For \(q(a,b)=a^2+ab+b^2+\mu\), the second carry is
+\[
+\boxed{
+v_{\rm carry}=\frac{q(z,w)-4q(x,y)}p=-945214-182r,
+}
+\]
+and the true second digit is
+\[
+\boxed{
+t_0/p=4q(x,y)-Jv_{\rm carry}.
+}
+\]
+It is nonzero modulo \(p\), as required for a transverse depth-one lift.
+
+Greedily select \(R\subset\{1,\ldots,\lfloor\sqrt p\rfloor\}\) so that the four residues
+\[
+A_i+r v_i\pmod p,\quad i=1,2,3,4,
+\]
+are pairwise disjoint across all selected parameters. The exact scan gives
+\[
+|R|=82,\qquad |\text{physical roots}|=328.
+\]
+All 82 records have:
+- the same exact \(t_0\), the same prime \(p\), and the same slope \(\alpha=4\);
+- four distinct roots modulo \(p\);
+- \(p\)-unit \(j,J,q(x,y),q(z,w)\);
+- 82 distinct nonzero first-prime score rows \(g=j q(x,y)\bmod p\);
+- 82 distinct exact \(J\)'s and 82 distinct exact \(q(x,y)\)'s.
+
+The anchored conic is genuinely smooth on every selected record:
+\[
+D_4(w)=9(21w^2-20\mu)\not\equiv0\pmod p.
+\]
+Both fixed-radius Hensel pivots \(P'(x)\) and \(P'(x)-P'(y)\) are nonzero for all 82 records. Thus this is not a conic-singular or repeated-residue artefact.
+
+The ambient height is \(M=40312\), so
+\[
+M/p=4.127\ldots,\qquad n^2/p=11.015\ldots,\quad n=328.
+\]
+This is a finite critical-height calibration, not an asymptotic counterexample. It proves that, for general depressed cubics with nonzero \(\mu\), the hypotheses “fixed \(\alpha\), smooth conic, \(p\parallel t\), nonzero second digit, and true root separation” still allow linear many records. Therefore B02 must aim at a linear-scale upper bound or at the extra cross-row/cycle structure needed for the global superlinear contradiction; a sublinear fixed-\(\alpha\) fibre claim is false in this generality.
+
+The regression records the full integer construction, all 328 distinct root residues, the 82 score rows, the exact carry, the discriminants, and the nonzero Hensel pivots. The pure-cube case \(\mu=0\) remains distinct: §12 explains why its fixed-direction affine-line families are confined to the depth-three branch.
