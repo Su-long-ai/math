@@ -445,6 +445,74 @@ def check_depth_one_affine_family():
     }
 
 
+def check_asymptotic_depth_one_family():
+    # p == 2 (mod 35) makes every basepoint coordinate and mu integral.
+    # Dirichlet gives infinitely many such primes; exclude the two fixed
+    # exceptional factors and the finitely many small bad primes.
+    tested = []
+    candidate = 2
+    while len(tested) < 12:
+        if candidate % 35 == 2 and all(candidate % d for d in range(2,isqrt(candidate)+1)):
+            if candidate > 1000 and (47*candidate-4749) % candidate and (2717*candidate-147219) % candidate:
+                tested.append(candidate)
+        candidate += 35
+    direction=(1,9,10,12)
+    results=[]
+    for p in tested:
+        A1=2*(72*p+521)//35
+        A2,A3=2258,2333
+        A4=-(p-101152)//35
+        assert 2*(72*p+521)%35==0 and (p-101152)%35==0
+        mu=3*(494*p*p-50656*p-2505889)//175
+        assert 3*(494*p*p-50656*p-2505889)%175==0
+        A=(A1,A2,A3,A4)
+        assert A1-81*A2-100*A3+144*A4==0
+        assert A1*A1-9*A2*A2-10*A3*A3+12*A4*A4==2*mu
+        D=(A1-A2)-4*(A3-A4)
+        assert D==4*p
+        t=p*(47*p-4749)*(2717*p-147219)//1225
+        assert (47*p-4749)%p and (2717*p-147219)%p
+        assert t%p==0 and t%(p*p)!=0
+        assert A1**3-A2**3-A3**3+A4**3+mu*(A1-A2-A3+A4)==t
+
+        # Greedy independent set in the conflict graph on r <= sqrt(p).
+        # Each selected parameter forbids at most 16 further parameters:
+        # one affine collision equation for each ordered pair of root slots.
+        chosen=[]
+        for r in range(1,isqrt(p)+1):
+            roots=tuple((A[i]+r*direction[i])%p for i in range(4))
+            if len(set(roots))<4:
+                continue
+            if all(len(set(roots+tuple((A[i]+s*direction[i])%p for i in range(4))))==8
+                   for s in chosen):
+                chosen.append(r)
+        assert len(chosen)>=isqrt(p)//20
+        rootset=set()
+        rows=set()
+        for r in chosen:
+            X=tuple(A[i]+r*direction[i] for i in range(4))
+            assert not (set(X[i]%p for i in range(4)) & rootset)
+            rootset.update(X[i]%p for i in range(4))
+            x,y,z,w=X
+            j,J=x-y,z-w
+            Q,Qp=q(x,y,1,0,mu),q(z,w,1,0,mu)
+            assert j-4*J==4*p
+            assert (Qp-4*Q)%p==0
+            vcarry=(Qp-4*Q)//p
+            assert vcarry == (q(z,w,1,0,mu)-4*q(x,y,1,0,mu))//p
+            assert t//p==4*Q-J*vcarry
+            assert j%p and J%p and Q%p and Qp%p
+            rows.add((j*Q)%p)
+        assert len(rows)==len(chosen)
+        n=len(rootset)
+        M=max(X for r in chosen for X in (A1+r,A2+9*r,A3+10*r,A4+12*r))
+        assert M < 6*p and n==4*len(chosen)
+        results.append((p,len(chosen),n,M))
+    return {"prime_parameters":len(results),"min_records_over_sqrtp":min(k/isqrt(p) for p,k,n,M in results),
+            "max_M_over_p":max(M/p for p,k,n,M in results),
+            "min_distinct_score_rows":min(k for p,k,n,M in results)}
+
+
 if __name__ == "__main__":
     print({
         "taylor_and_crossing_cases": check_taylor_and_crossings(),
@@ -455,4 +523,5 @@ if __name__ == "__main__":
         "fixed_fibre_audits": check_fixed_fibre_bound(),
         "a08_linear_calibration": check_a08_linear_calibration(),
         "depth_one_affine_family": check_depth_one_affine_family(),
+        "asymptotic_depth_one_family": check_asymptotic_depth_one_family(),
     })
