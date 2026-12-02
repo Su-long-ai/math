@@ -1,4 +1,4 @@
-# B08 checkpoint 08 — a fully rainbow high-high bipartite \(C_{10}\)
+# B08 checkpoint 08 — a five-color high-high bipartite \(C_{10}\) (A05 h-color near-miss)
 
 **Status: exact finite positive witness; superlinear growth remains OPEN.** This corrects checkpoint 07's invalid one-layer DAG interpretation. The same exhaustive \(M\le2000\) exact-selector scan contains a genuine high-high \(C_{10}\) in the A05 bipartite graph, with ten different physical supports and thirty distinct integer roots. It is not a matching and does not count four orientations of one support as four edges.
 
