@@ -47,11 +47,12 @@ def audit(a,b,c,d):
     }
     C={e:gcd(abs(L),abs(Q)) for e,(L,Q,uv) in edges.items()}
     vals={"a":a,"b":b,"c":c,"d":d}
+    # Each entry is (missing vertex, the three edges among the other vertices).
     triangles=[
-        ("a",("ab","ac","ad")),
-        ("b",("ab","bc","bd")),
-        ("c",("ac","bc","cd")),
-        ("d",("ad","bd","cd")),
+        ("a",("bc","bd","cd")),
+        ("b",("ac","ad","cd")),
+        ("c",("ab","ad","bd")),
+        ("d",("ab","ac","bc")),
     ]
     checked=0
     for missing,es in triangles:
