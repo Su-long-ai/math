@@ -138,7 +138,7 @@ The ten values are
 \]
 Thus all ten points lie on nonexceptional geometrically irreducible conic branches, not on the identically split \(K=0,\ \alpha^2+\alpha+1=0\) exceptional branch.
 
-## 4. Five independent rainbow colors and the integer cofactor
+## 4. Five B04 colors, six A05 colors, and the remaining h collision
 
 Across the ten edges, each of the following five B04 colors is separately injective:
 \[
@@ -161,9 +161,25 @@ The ten exact integer cofactor determinants are also distinct:
 &-757286134,285325196,865202774,-495224074,-1118334062).
 \end{aligned}
 \]
-This provides both two-channel ratio variation and a non-cocyclic integer phase on one physical cycle.
 
-The B04 five-color palette is certified here. The full A05 palette \((h,A,B,C,R,\Omega,N)\) has not yet been certified for this witness, so do not present it as an already accepted A05 Janzer-packed cycle.
+We also computed the full A05 palette coordinates. The six labels \(A,B,C,R,\Omega,N\) are individually injective:
+\[
+\begin{aligned}
+A={}&(-3408,-7520,-32780,-23862,-4592,-6342,-8280,-37530,-12027,-288329),\\
+B={}&(-518,-244218,-6396,-26796,-90246,-403436,-152195,-121980,-192096,-39524),\\
+C={}&(65660,1133528,740922,2128880,1498140,4218000,800591,3885644,1931735,1621521),\\
+R={}&(1765344,1836519360,209660880,639406152,414409632,2558591112,1260174600,4577909400,2310338592,11395915396),\\
+N={}&(-28521,-4261357,-2392829,-1759651,-391481,1177049,-3986424,-6287767,3123734,136719416).
+\end{aligned}
+\]
+The sole A05 palette failure is the ordinary color
+\[
+h=A+D-B-C=(23,203,71,71,71,-109,194,143,-154,-400).
+\]
+Thus \(h=71\) repeats on edges 3, 4 and 5; there are eight distinct h-values. The C10 is therefore **not** a fully A05-rainbow cycle, even though it is a genuine root-simple high-high bipartite cycle and is rainbow in the B04 palette plus the other six A05 coordinates.
+
+This is consistent with the main-integrator cross-check: its mixed-height six-cycles also have an h-color defect, while its high-high-only full-A05 scan has not found a physical root-simple cycle. Our C10 does not contradict that result; it isolates the remaining obstruction to the single h-color.
+
 
 ## 5. Correct alternating traversal and genuine turns
 
