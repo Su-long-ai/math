@@ -1637,3 +1637,63 @@ edge-disjoint fully rainbow physical even cycles in one exact \((p,t,T,\eta)\) c
 This is a genuine asymptotic high-high cycle theorem conditional on the maximal-band alternative. It does not reach the critical \(\sqrt p/4\asymp n\) threshold; the next gain must improve the per-line \(M^\epsilon n\) fibre inside the common primitive-\(T\), common-lift, two-unit-row cell. The unrestricted scalar eighth remains OPEN.
 
 Main also now has \`experiments/integrator_b04_alternating_even_commutator_checks.js\`: two length-six physical cycles in one exact \((p,t,T,\eta)\) cell, alternating \(\pm t\), exact adjacent-turn identity, turn gcd \(2\), nonzero quadratic commutator, but 13-root overlap, four shared edges, and one repeated A05 \(h\)-color per cycle. This is a finite low-height regression, not a root-private or asymptotic family. The CI workflow now runs it explicitly.
+
+
+## 2026-12-02 newest branch catch-up — low-low matching, four-coordinate paths, private contacts
+
+Additional owner-branch heads were checked after the previous integration: B08 checkpoint 10, B03 checkpoint 03, and the latest support-integration private-contact inverse.
+
+### B08 checkpoint 10: per-line improvement is impossible
+
+The A08.17 affine taxicab family survives one exact \((p,t,T,\eta)\) cell and two nonzero injective first-prime row colors while both switch heights remain bounded:
+\[
+H_p(\alpha)\le211,\qquad H_p(\beta)\le13.
+\]
+For infinitely many \(p\equiv2\pmod3\), conflict thinning gives \(\gg\sqrt p\) pairwise root-disjoint records, with \(M\asymp p\asymp n^2\) and \(R_p(t)\gg n\). This is a genuine growing physical matching, not a superlinear graph.
+
+Therefore do **not** try to improve the \(O(M^\epsilon n)\) per-fixed-direction low-height fibre using only common \(T\), common lift, or two nonzero row colors. The surviving distinction is the number and interaction of distinct low-height directions in a superlinear exact cell. A05's \(n^{1+\gamma-o(1)}\) alternative is strictly beyond the matching control.
+
+### B03 checkpoint 03: four-coordinate path-code avoidance
+
+For a root-private three-edge path, the two exact internal turns give
+\[
+(D_1,Q_1,D_2,Q_2).
+\]
+B03 proves that a pre-supplied menu of \(S\le n^{\gamma-\epsilon}\) nonzero bounded-degree hypersurfaces can be avoided while retaining \(n^{1+3\gamma-o(1)}\) actual paths. The same code determines the middle-edge physical roots modulo \(p\) with at most twelve residue branches, so the middle-edge tangent/second-jet data are bounded-degree algebraic functions of the code.
+
+Conditional corollary: if a selected middle-edge jet invariant is nonconstant on the retained code component, avoiding its first \(S\) level hypersurfaces forces at least \(S+1\) distinct values. This is a short-path local-jet dispersion tool. It does not determine the two outer companion endpoints, the full three-edge path germ, or a long-cycle return germ.
+
+The next geometric target is a theta / three-common-endpoint path system (or a common-boundary path family) where outer maps cancel, so B03's middle-edge jet variation feeds B04's path-jet determinant. This short-path route is compatible with the finite-jet voltage obstruction for arbitrary long cycles.
+
+### Support-integration private-contact inverse
+
+The newest support note gives an all-density/all-amplitude inverse reduction preserving the full excessive true eight-root energy at two frozen records, while adding four independently private physical contact primes on the two opposite gaps of each record. These auxiliary primes are distinct, divide their owner gap and owner score difference, are units on the other disjoint opposite-sign chords, and do not divide the common exact level \(t\). The records retain common smooth native marks.
+
+This is an inverse witness, not an upper bound. It does not identify the private contact primes with A01's first-prime row colors or B09's conic modulus. The next estimate must sum the four independent owner primes together with their different rows and true \(t\)-levels; fixed-prime intersection bounds alone are insufficient.
+
+### Correct current global B09/A01 target
+
+Use the exact mainline bridge notes/integrator-cofactor-row-color-jacobi-bridge.md. The remaining four-root aggregate is
+\[
+\sum_{g,\rho,S}
+\frac{\sqrt{A_{g,\rho,S}B_{g,\rho,S}}}{N_gN_{-\rho}}
+\ll n^{-1+o(1)},
+\]
+and the full eight-root target is
+\[
+\frac1{n^4}\sum_{g\ne h}\sum_{t\ne0}
+\frac{C_g(t)C_h(t)}{N_gN_h}
+\ll n^{-1+o(1)}.
+\]
+The original row normalizations remain mandatory. This is the exact current target; do not replace it by a local \(n^2\) anti-diagonal bound or silently sum over code values.
+
+Mainline regression status: the \(\delta=0\) domain is filtered before the B09 nonzero-level helper, the B10 pairwise-alternative assertion is weakened to the proved no-complete-edge statement, and the latest mainline support workflow passed. B04's alternating even-cycle regression is included; it remains a finite negative control with substantial root/edge overlap and repeated \(h\)-color.
+
+### Updated priority order
+
+1. **Low-height direction packing:** classify whether more than \(n^{1+\gamma-o(1)}\) low-height records can coexist across many distinct directions in one common \((p,t,T,\eta)\) cell. Use B01 phase-or-lift, B03 affine-lane rigidity / four-coordinate code, and the \(K=0\) fixed-\(t\) bound. The fixed-direction matching shows why a per-line saving is the wrong target.
+2. **Short-path to theta bridge:** apply B03's four-coordinate avoidance on the A05 power-high subgraph; then construct a common-boundary path system so local middle-edge jet variation yields B04's three-path determinant. Do not infer nonflatness of arbitrary long cycles.
+3. **Global B09/A01 endpoint sum:** prove the displayed \(n^{-1+o(1)}\) bound with exact row weights, all lifts, and all A02 code values; use A04/A09 only with their hypotheses checked.
+4. **Private-contact route:** test whether the four independent auxiliary primes can be aggregated through B07 external-turn reuse without identifying them with native primes.
+
+The unrestricted scalar eighth remains OPEN.

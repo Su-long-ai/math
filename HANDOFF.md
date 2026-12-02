@@ -556,3 +556,32 @@ Next improve the per-line low-height fibre **inside** the common primitive deter
 The new main regression \`experiments/integrator_b04_alternating_even_commutator_checks.js\` verifies the finite alternating six-cycle pair and exact return-map commutator. It has substantial cross-cycle overlap and a repeated A05 \(h\)-color; it is not an accepted full-palette cycle packing. The workflow step has been added; inspect its run before treating the regression as CI-verified.
 
 The finite-jet voltage obstruction remains in force: power-high cycle packing does not by itself imply a nonzero prescribed finite commutator jet on arbitrary longer cycles.
+
+
+## 2026-12-02 newest handoff — stop improving a single low-height line
+
+B08 checkpoint 10 is a growing counterexample to any claim that common \((p,t,T,\eta)\) plus two injective nonzero row colors forces power-high switches: the A08.17 affine family has both heights bounded by 211 and 13, is root-disjoint after conflict thinning, and has \(R_p(t)\asymp n\). It is only a matching. The low-height problem is now a **many-direction packing** problem: can \(n^{1+\gamma}\) records occupy many low-height directions in one exact cell, or must their interaction create an obstruction?
+
+B03 checkpoint 03 supplies the main new tool and B04 interface:
+- the four-coordinate internal turn code \((D_1,Q_1,D_2,Q_2)\);
+- avoidance of any pre-supplied \(n^{\gamma-\epsilon}\) menu of bounded-degree hypersurfaces while retaining \(n^{1+3\gamma-o(1)}\) root-private paths;
+- at most twelve residue realizations of the middle edge per code;
+- bounded-degree algebraic dependence of middle-edge tangent/second-jet data on that code.
+
+If a chosen jet invariant is nonconstant on the retained code component, level-set avoidance forces \(n^{\gamma-\epsilon}\) distinct middle-edge jet values. The missing bridge is a theta/common-boundary path system so that outer path maps cancel and the middle-edge jet becomes a path-cycle invariant. The code does not determine the outer companion roots, so do not claim full path-germ or cycle-germ decoding.
+
+The latest support-integration inverse preserves four independent private physical contact primes across two true frozen records, alongside common smooth native marks, for all relevant amplitude/density. These primes are auxiliary owner labels, not automatically A01/B09 native colors. The needed estimate must sum them jointly over rows and exact \(t\).
+
+For B09/A01 use the exact global targets in notes/integrator-cofactor-row-color-jacobi-bridge.md:
+\[
+\sum_{g,\rho,S}\frac{\sqrt{A_{g,\rho,S}B_{g,\rho,S}}}{N_gN_{-\rho}}
+\ll n^{-1+o(1)},
+\]
+and
+\[
+\frac1{n^4}\sum_{g\ne h,t\ne0}\frac{C_g(t)C_h(t)}{N_gN_h}
+\ll n^{-1+o(1)}.
+\]
+Keep the row weights, exact lifts, and all A02 code-value multiplicities. The B09 local \(n^{2+o(1)}\) endpoint estimate is not this global theorem.
+
+Current lead: use B08's power-high subgraph, B03's path-code hypersurface avoidance, and B07's external-turn/private-contact interfaces to build a short theta system. In parallel, attack many-direction low-height packing and the exact B09 endpoint sum. The fixed finite-jet voltage no-go still rules out any shortcut based only on a large family of long cycles.
