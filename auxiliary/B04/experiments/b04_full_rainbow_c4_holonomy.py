@@ -185,7 +185,8 @@ def main():
     print('PASS selectors=(43,-34228,1,1,-34228,-1), lift=(-43,-795)')
     print('A05 full rainbow; B04 rooted colors full rainbow; roots=12; turns=',turns,'gcd=4')
     print('return germ=',F)
-    print('pair-product quartics=',pi13,pi24,'gcd=',common)\n    print('leading roots=',rs,'M=1 branch=',special[0])
+    print('pair-product quartics=',pi13,pi24,'gcd=',common)
+    print('leading roots=',rs,'M=1 branch=',special[0])
     print('F_43 projective cycles=',fixed)
     print('Bezout geometric bound=32; no identity component')
 
