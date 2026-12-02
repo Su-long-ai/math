@@ -142,3 +142,60 @@ Unless \(t=X^3\), choose \(h_0\mid 2(t-X^3)\) (nonzero, and \(-X\) would force \
 Consequently a *supplied* menu of \(J_k\) actual quotients yields \(M^{o(1)} nJ_k\) for a rational-function carrier, or \(M^{o(1)} nJ_k J_V\) with a further \(J_V\) exact denominator menu on a general irreducible carrier. No such small catalogue is given by the common switched colour or by the exact ratio (1). In particular the part with smaller good-gap support in §1 and arbitrary large/moving numerator quotients remains open. None of these estimates substitutes a modular model for the actual root counts or reaches the branch-disjoint part of the original trace.
 
 [Exact BigInt regression](../experiments/check_support_pure_virtual_height_cuts.js) verifies the order-two contact on actual positive pure blocks, one genuine fitted virtual line with a good native-gap prime, the nonzero two-variable resultant at its height gate, the exact two numerator representations, and actual rooted \(D=t\) instances.
+
+
+## 4. Complete squareclass menus on each simple nonzero-slope cell
+
+Retain \(R\ne0\) and let \(K_0\) be the product of the nonzero fixed excluded integers \(6t,F_{0,z}(t,t)\) and the numerator and denominator of \(R\). Here a good prime means any prime not dividing \(K_0\); no unit condition on \(R-1\) is imposed. For a good prime on \(\lambda\) not dividing \(B-Y\), let \(L_\delta\) collect the exponent \(\min(v_\ell(\lambda),v_\ell(\delta))\), including the full exponent if \(\delta=0\). By §1a, \(L_\delta\mid R_B(B)\), whose resultant required no unit \(R-1\) for divisibility. For the shared primes use the exact \(g\mid A,B,Y\) of §1a. Both attach to either literal companion endpoint: \(g\mid A\) and \(L_\delta\mid R_B(A)\) since \(A\equiv B\bmod L_\delta\).
+
+The exact rational discriminant now gives the full factorization
+\[
+                   |\lambda|=\lambda_{\mathrm{bad}}\,g\,L_\delta\,r_\lambda^2,
+                  \qquad r_\lambda\in\mathbb Z_{>0}.                 \tag{2}
+\]
+Here \(\lambda_{\mathrm{bad}}\) is the full positive factor of \(|\lambda|\) supported on primes of \(K_0\). At a good prime on \(\lambda\) but not \(B-Y\), \(\beta\) is a unit, so the valuations of \(\lambda,\delta\) have the same parity and subtraction of their minimum leaves an even exponent; if \(\delta=0\) nothing remains. At shared primes set \(e=v_\ell(\lambda),j=v_\ell(B-Y)\). If \(j\ge e\), \(g\) removes \(e\). Otherwise \(v_\ell(\beta)=j\) and \(\delta\equiv2H^2\bmod\ell\) is a unit, so \(e+j\) is even and \(e-j\) remains even. The two moduli in (2) have disjoint supports.
+
+All bad-supported positive integers of height \(M^{O(1)}\) form a subpower menu, even allowing arbitrary powers of the excluded primes. Indeed the product of the distinct primes dividing a nonzero \(K_0\) of polynomial height is at most \(M^{O(1)}\); the product is at least \(\omega(K_0)!\), hence \(\omega(K_0)=O(\log M/\log\log M)\). Sum of exponents of an integer in the height range is \(O(\log M)\), so the elementary stars-and-bars binomial bound has logarithm \(o(\log M)\). At a genuine nonexceptional B, the other two factors in (2) are chosen from divisors of \(B,R_B(B)\); at A they are chosen from divisors of \(A,R_B(A)\). This forecasts the **signed squareclass of the actual gap** at either companion endpoint with \(M^{o(1)}\) choices. An exceptional literal B with \(R_B(B)=0\) costs \(nM^{o(1)}\) altogether over the \(O(1)\) roots by the positive-sum completion of §1. For exceptional A, selecting actual B instead fixes the nonzero score \(X^3-Y^3\) and also costs just \(nM^{o(1)}\).
+
+This produces two true counts without a large-modulus aperture:
+* If \(r_\lambda^2\le n^\theta\), choose \(r_\lambda\le n^{\theta/2}\), recover the signed true gap, then its other literal endpoint and the fixed nonzero other chord score. The count is \(O_\eta(M^\eta n^{1+\theta/2})\) per supplied exact \((t,F_0)\). In particular it pays **all squarefree literal gaps**, including short ones and ones supported at excluded primes; it also covers any gap whose ordinary squarepart is at most \(n^\theta\).
+* With no squarepart restriction the count is \(O_\eta(M^\eta n^{3/2})\). For \(\mathcal A\) the actual root set, let \(b_c(B)=\#\{A\in\mathcal A:A\ne B,\ \operatorname{sf}(A-B)=c\}\). We have \(\sum_{B,c}b_c(B)^2\ll_\eta M^\eta n^2\): fixing distinct tails \(A,A'\) in the same squareclass gives \(A-A'=c(r^2-s^2)\), with only divisor-many \(c,r,s\), hence B; the repeated-tail count is \(n(n-1)\). Cauchy against the anchored class menu gives \(\sum_{B,c\ {\rm in\ menu}}b_c(B)\ll_\eta M^\eta n^{3/2}\); each actual companion chord then fixes the other at divisor cost. This only pays a postulated \(n^{1+\gamma}\) superlinear cell if \(\gamma>1/2\), not the full small-excess regime.
+
+### Same-root menu for the other adjacent gap
+
+On this very same cell, the true gap \(\beta=A-Y\) also has a subpower class menu at the same literal A, and likewise at Y. Put \(J(a)=F_0(a,t)\), a nonzero polynomial: otherwise irreducibility gives the horizontal carrier \(z=t\), impossible here even without the slope condition (see §5). At a good prime on \(\beta\) with \(\ell\nmid\lambda\), set \(j=v_\ell(\beta)>0\). The leading coefficient of Q is a unit because \(t\) is a unit and \(\gcd(\beta,H)\mid t\), by reduction of the literal score at \(A=Y\). Modulo \(\beta\), \(D\equiv H^3,C\equiv-H^2\), and \((\xi-1)^2\equiv0\bmod\ell\). In fact \(\xi-1\equiv0\bmod\ell^j\): if \(v_\ell(x)<j\), the term \(-27x^2\) dominates the complete quadratic and all higher terms when \(v_\ell(w)\ge j\). Thus \(J(a)\equiv0\bmod\ell^j\). Modulo \(\ell^{j'}\) for \(j'=\min(j,v_\ell(\delta))\), the exact \(\delta\) reduces at \(A=Y\) to \(H(2X+B-3Y)\), so \(X\equiv(3Y-B)/2\). Consequently two fixed integer polynomials in \((B,Y)\) vanish modulo \(\ell^{j'}\):
+\[
+ \widetilde G=(3Y-B)^3-8B^3-8t,\qquad
+ \widetilde J=8^{\deg J} J\!\left(\frac{(3Y-B)^3-8Y^3}{8}\right).
+\]
+Their resultant in B, denoted \(\widetilde R(Y)\), is nonzero. Otherwise a common component over \(\mathbb C\) must fix a root \(a_0\) of J. With \(X=(3Y-B)/2, X=Y+h_1, B=Y-2h_1\), that component would satisfy
+\[
+ t=9h_1(Y^2-Yh_1+h_1^2),\qquad t-3a_0=6h_1^2(h_1-3Y).
+\]
+Here \(h_1\ne0\). Eliminating Y by \(Y=h_1/3-(t-3a_0)/(18h_1^2)\) gives a nonzero Laurent polynomial in \(h_1\) having highest term \(7h_1^3\) in the first equation. Thus only finitely many points, a contradiction. The Bézout property of the resultant justifies modular attachment without any extra prime from its leading coefficient.
+
+Let \(L'_\delta\) collect all these good \(\ell^{j'}\). Then \(L'_\delta\mid\widetilde R(Y)\) and \(L'_\delta\mid\widetilde R(A)\). The shared exponent is still \(\min(v_\ell(\lambda),v_\ell(\beta))=\min(v_\ell(\lambda),v_\ell(B-Y))\), so the same g removes it. Exact square parity and the unit \(\delta\) at shared primes give
+\[
+ |\beta|=\beta_{\rm bad}\,g\,L'_\delta\,r_\beta^2.
+\]
+At a nonexceptional A both true adjacent squareclasses are therefore forecast from \(M^{o(1)}\) menus at that one real root. Exceptional A or Y with \(\widetilde R=0\) costs \(nM^{o(1)}\) after freezing one true opposite-sign endpoint: if A fixed choose B and solve \(X^3-Y^3\); if Y fixed choose B and solve the positive sum \(X^3+A^3\). The same individual short-quotient bound and the square-gap census apply to \(\beta\). These predictions still use the actual common \((t,F_0)\): they cannot be read before t and the carrier are attached, and a distribution of many unrelated carriers has not been bounded.
+
+## 5. The order-two tangent cell closes in full
+
+Suppose now that \(F_0(t,t)=0,F_{0,z}(t,t)\ne0\), and its formal expansion is \(z-t=c_k(a-t)^k+\cdots\) with \(k\ge2,c_k\ne0\). Omit the fixed primes dividing \(6t,F_{0,z}(t,t)\) or the numerator or denominator of \(c_k\). At all remaining primes \(\ell\mid\lambda\) the simple root ensures this power series has integral coefficients (recursive division by the unit first derivative); thus \(v_\ell(x)=k v_\ell(a-t)\). Put \(e=v_\ell(\lambda)>0,j=v_\ell(\beta)\). The derivative-root expression \(2A_Q\xi+B_Q\) has unit-normalized linear part \(-54[x+3(d+2)w]\), with remainders \(O(w^2,xw)\), and its squared value is the exact discriminant of Q.
+
+First \(j\ge e\). If \(j<e\), the valuation of \(3(d+2)w\) is \(e+2j\) (since \(d+2=(\lambda+\beta)/H\)); \(x\) has valuation \(\ge2e\), strictly larger, and the nonlinear remainders also have strictly larger valuation. When \(j=0\), the discriminant square root has valuation at least \(3e/2>e\), impossible. When \(0<j<e\), \(\delta\) is a unit and the square root has valuation \(3(e+j)/2>e+2j\), also impossible.
+
+If \(k=2\) and \(b=v_\ell(B)<e/4\), the actual cubic companion score gives \(v_\ell(a-t)=e+2b\) and \(v_\ell(x)=2e+4b<3e\). But for \(j\ge e\), \(3(d+2)w\), the nonlinear remainders, and the discriminant square root all have valuation at least \(3e\). The sole lower-order term is impossible. It follows for the full good part that \(\lambda_{\rm good}\mid B^4\). Thus once actual B is read, **the exact signed gap \(\lambda\)**, not just its squareclass, is in a subpower menu (bad powers as in §4). The complete order-two tangent carrier at its original fixed t costs \(O_\eta(M^\eta n)\), with no large-gap or numerator-quotient hypothesis.
+
+The horizontal carrier \(z=t\) contains no genuine pure block: exact substitution gives
+\[
+ Q(1)=-27(\lambda\beta)^2\,\big[9(\lambda+\beta)^2-32\lambda\beta\big],
+\]
+whose binary bracket is positive definite on real nonzero \((\lambda,\beta)\). This tests the exact branch, not just a tangent's first jet.
+
+For \(k\ge3\) we also get a partial height bound. Split \(\lambda_{\rm good}=\lambda_1\lambda_2\) according to whether \(j=e\) or \(j>e\) at each prime. In the equal case \(Q'(1)\) has valuation at least \(3e\); using \(Q(1+x)=0\), \(v_\ell(x)\ge ke\) and the displayed \(Q(1)\), we obtain \(\ell^{(k-1)e}\mid 9(\lambda+\beta)^2-32\lambda\beta\). If \(j>e\), \(3(d+2)w\) has valuation \(2e+j\), the discriminant square root has \(3(e+j)/2>2e+j\), and the nonlinear remainders cannot affect the first term: if \(x\) had smaller or larger valuation than \(2e+j\), no cancellation would be possible. Hence \(j=v_\ell(x)-2e\ge(k-2)e\). We conclude \(\lambda_1^{k-1}\) divides the positive bracket, \(\lambda_2^{k-2}\mid\beta\), and
+\[
+                \lambda_{\rm good}\ll M^{\,2/(k-1)+1/(k-2)} .
+\]
+Very high contact order together with a short enough good-gap window thus already pays that branch; this does not close low order \(k\ge3\), or all large residual squareparts in the slope-nonzero branch. All estimates here are for the original true four-root records of one attached carrier, not a proof that such carriers exhaust the original eight-root collision count.

@@ -114,3 +114,49 @@ function oneSlope(X,Y,A,B,zeta,sign){
   'two exact negative-coordinate constraints modulo the full 25');
 }
 console.log('Verified true g=25 shared case and a separate good L_*=25 branch.');
+
+function sf(a){let c=a<0n?-1n:1n;a=abs(a);for(let p=2n;p*p<=a;p++){let e=0;while(a%p===0n){a/=p;e++;}if(e%2)c*=p;}return c*a;}
+{
+ const X=31n,Y=2n,A=26n,B=1n,p=5n;
+ const {H,C,D,t,r,s}=oneSlope(X,Y,A,B,420n,-1n);
+ const d=(A-X)*(B+Y-2n*X)-(B-Y)**2n;
+ fail(C*C-D*H===420n**2n&&d===294n&&(2n*3n*t*H*r*s*(B-Y)*d)%p!==0n,
+  'good native prime with trivial g and L_delta');
+ fail(A-B===p*p&&sf(A-B)===1n,
+  'short squareclass with a genuine nontrivial residual square factor');
+}
+function mul(a,b){const m=Array(a.length+b.length-1).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)m[i+j]+=a[i]*b[j];return m;}
+function sum(...a){return Array.from({length:Math.max(...a.map(x=>x.length))},(_,i)=>a.reduce((r,x)=>r+(x[i]||0n),0n));}
+const scl=(a,c)=>a.map(x=>x*c);
+function ev(a,x){return a.reduce((v,z)=>v*x+z,0n);}
+{
+ // Interpolate a quadratic carrier at (t,t) with unit slope one and at the
+ // true rational branch. The marked beta-good overlap is off lambda.
+ const X=50n,Y=1n,A=26n,B=3n,p=5n,L=25n;
+ const {H,C,D,a,t}=moments(X,Y,A,B);
+ const zeta=1150n,delta=(A-X)*(B+Y-2n*X)-(B-Y)**2n,da=a-t;
+ const [N,V]=normal(-D*D,(-C-zeta)**2n*(C-2n*zeta));
+ const [m,n]=normal(t*(N-V)-V*da,V*da*da);
+ fail((6n*t*H*n*V*da*(A-B))%p!==0n && val(A-Y,p)===2&&val(delta,p)===2,
+  'actual beta-good full-power overlap and carrier integrality');
+ fail(n*t*(N-V)===V*(n*da+m*da*da) && C*C-D*H===zeta*zeta,
+  'actual branch on fitted simple quadratic carrier with unit slope');
+ function pair(y){
+  const G=[-9n,9n*y,-27n*y*y,27n*y**3n-8n*t];
+  const P=[-1n,9n*y,-27n*y*y,19n*y**3n-8n*t];
+  const J=sum([0n,0n,0n,...scl(P,-8n*n)],scl(mul(P,P),-m));
+  return [G,J];
+ }
+ const [G,J]=pair(Y);
+ fail(ev(G,B)%L===0n&&ev(J,B)%L===0n && resultant(G,J)%L===0n &&
+      resultant(...pair(A))%L===0n && resultant(...pair(0n))!==0n,
+  'paired beta resultant attaches to both true endpoints to full depth');
+}
+for(const [X,Y,A,B] of [[31n,2n,26n,1n],[50n,1n,26n,3n],[1n,25n,125n,50n],[7n,9n,16n,2n]]){
+ const {H,C,D}=moments(X,Y,A,B),l=A-B,b=A-Y;
+ const qa=81n*C*C*H*H-108n*D*H**3n,qb=108n*C**3n-162n*D*C*H;
+ const horiz=9n*(l+b)**2n-32n*l*b;
+ fail(horiz>0n && qa+qb-27n*D*D===-27n*(l*b)**2n*horiz,
+  'exact horizontal exclusion independent of a tangent first jet');
+}
+console.log('Verified residual gap square, true beta=25 resultant on fitted unit-slope carrier, and exact horizontal obstruction.');
