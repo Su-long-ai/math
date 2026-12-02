@@ -611,3 +611,28 @@ Latest integrated branch results:
 5. Continue B06's unit-target prime-square lane and A05/A02's \(\beta=0\) signed aggregation. Keep the hot-divisor, affine matching, and pure-cube identity controls.
 
 No scalar-eighth closure is claimed.
+
+
+## 2026-12-02 newest handoff — B09 prime transport recovered by a second pairing
+
+Read `auxiliary/B09/checkpoint-11-two-pairing-prime-transport.md` on `research/aux-b09-anchored-conic-incidence` before touching the old prime-transport issue.
+
+The earlier objection is valid for the **crossed** A04→B09 transitions: when \(\delta=g-h\ne0\), their levels are \(\delta+pK\) and \(-\delta-pK\), so the old prime \(p\) divides neither. Do not try to choose a sign-invariant divisor of those crossed levels and call it the original prime.
+
+The same eight-root atom has a second, covariance-oriented A01 matching:
+\[
+\widehat U_0=(x,y'),\quad \widehat V_0=(y,x'),\quad
+\widehat U_1=(u',v),\quad \widehat V_1=(v',u).
+\]
+Now the exact levels are \(+pK,-pK\), and the pair-score sums satisfy the exact anti-diagonal. This restores the original A01 prime as a true color on both edges while keeping the B09 crossed conic/phase data as arbitrary coefficients of the same eight roots. The rank-one physical coefficient and original \(1/(N_gN_h)\) remain unchanged.
+
+The p-dependent one-anchor Cauchy estimate is valid because a fixed inner pair belongs to only \(O_P(1)\) first-prime divisor classes; the complementary pair-score fibre is \(M^{o(1)}\); and each one-anchor prime class has size \(n^{1+o(1)}\). Exact regression passed in main CI run 46921831909.
+
+### Immediate next proof task
+
+1. Rewrite B09's full nonzero-level paired-Bessel operator in the alternate A01 matching, keeping the crossed B09 phases as coefficients.
+2. Prove that summing all \((\delta,S)\) phase slices and the character/Bessel normalization gives the same p-dependent Hilbert-valued one-anchor bound, with every physical eight-root atom counted only its existing bounded number of times.
+3. Audit the outer \(n^{-4}\), \(1/(N_gN_h)\), exact lift, and \(\ell^2\)-normalization together. The target is still the endpoint-disjoint eight-root contribution at \(n^{-1+o(1)}\), not merely a local \(n^3\) operator estimate.
+4. Keep the zero-score, repeated-root, and shared-root pieces on their already-paid branches; do not merge their normalizations into the generic eight-root atom.
+
+This supersedes the old **prime-transport** part of the common-neighbor fan target for the B09/A04 atom. It does not yet supersede the need to complete the global phase-slice/endpoint sum, and it does not close the scalar eighth.
