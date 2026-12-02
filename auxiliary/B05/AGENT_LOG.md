@@ -17,11 +17,19 @@
 - Combined B05's eighth-mass cover cost with the existing true-chord L2 comb estimate to obtain the exact mixed interface (19) and repeat acceptance exponent (20).
 - The repeat interface covers only the intermediate amplitude bands; low and ultra-high tails retain their separate existing bounds.
 
+## 2026-12-02 — audit and third pass
+
+- Corrected the prime-cube packet's amplitude bookkeeping: its real-frequency intervals span [3m/8,13m/8], so the eighth-mass estimate is summed over three dyadic shells, not incorrectly assigned to one shell.
+- Re-ran the finite regression at m=40, J=4: exact collision checks pass; sampled good primitive fractions are 0.9681, 0.9655, 0.9635, 0.9707.
+- Applied the true-chord theorem to the same multi-conductor family: its L2 cost is M^eta m^(9/5), the covered eighth is M^eta m^5, and the mixed integral is M^eta m^(17/5).
+- Derived the aggregate dyadic repeat criterion (A), which budgets the sum of per-band chord costs and the uncovered intermediate eighth mass separately.
+- Clarified that a lacunary comb can serve at most two conductors at affordable charge, yielding the required Omega(K) lower bound.
+
 ## Current status
 
-PROVED: charged-cover accounting; the stated many-conductor obstruction; conductor-forest compression certificate; the mixed local eighth/true-chord Cauchy interface.  
-OPEN: deriving the leaves/forest from arbitrary actual high-value Fourier data and paying the uncovered intermediate remainder.
+PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A).  
+OPEN: deriving an affordable input-dependent conductor forest from arbitrary actual high/intermediate Fourier data and paying the uncovered intermediate remainder.
 
 ## Next
 
-Attack an input-dependent conductor forest from the actual high spectrum. Use the pairwise-coprime prime-cube family as a mandatory regression, and test whether true pair-difference energy controls the total forest charge. Do not assume an O(1)-comb inverse.
+Build a maximal conductor forest from the actual pair-difference multiset. Use true chord support, the exact two-comb gcd decomposition, and the three costs N, Lambda, Gamma*. Keep the uncovered intermediate eighth mass explicit. Do not assume an O(1)-comb inverse.
