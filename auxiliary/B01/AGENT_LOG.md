@@ -22,11 +22,15 @@ This is an index-p rank-two lattice. Its primitive vectors are rational projecti
 
 No real approximation or rounding is involved.
 
-For primitive (k,m), H=max(|k|,|m|), the shared input proves that the number of records on this exact line is
+For a fixed primitive direction (k,m) and a fixed exact lift u, each exact affine line costs
 
-    << M^eps * n * (1 + H*M/p),
+    << M^eps * n.
 
-and the union over all primitive directions of height at most H is
+A direction of height at most H has O(1+H*M/p) possible u labels, so its full slope fibre costs
+
+    << M^eps * n * (1 + H*M/p).
+
+The union over all primitive directions of height at most H is
 
     << M^eps * n * (H^2 + H^3*M/p).
 
@@ -96,3 +100,36 @@ A window proof cannot simply sum over all x and all dyadic scales: that introduc
 - Shared two-switch input: notes/support-two-switch-conic.md, SHA 792af678b1bfa5c2c870be0521b5771879d0af8f.
 - Live integrator synthesis: checkpoints/integrator-main-agent-synthesis-2026-12-02.md, main SHA e37b74885d4fc5d47c09ec40bcd9a8ce9c8b044d.
 - Exact cofactor/Jacobi bridge and regression: notes/integrator-cofactor-row-color-jacobi-bridge.md and experiments/integrator_cofactor_row_color_jacobi_checks.py, main SHA e37b74885d4fc5d47c09ec40bcd9a8ce9c8b044d.
+
+
+
+## 6. Exact line-label spread and high-height A08 stress tests (2026-12-02)
+
+Rechecked the live source branches: main remains at e37b748; A01 at 7f497bb; A02 at 675a4f6; A05 at 1bd2c3d; A08 at 5d75f13. A05 has now closed every fixed affine-center fibre at target scale, while its global signed-center aggregation remains open. The shared two-switch note already supplies arbitrary-height fixed-alpha moving-forecast bounds; B01 now writes the exact true-root list that those bounds charge.
+
+For a primitive direction (k,m) and fixed exact lift U, the exact-line divisor cut gives O(M^eps n) records. Therefore a sector with n^(1+sigma-o(1)) records must occupy at least n^(sigma-o(1)) distinct triples (k,m,U). If the Jacobi phase Omega/g is fixed, at most two gap ratios alpha remain, so the same mass must spread over at least n^(sigma-o(1)) first-lift values U. This is a necessary spread, not a closing estimate.
+
+The two exact lifts are now kept together:
+    k*j - m*j' = p*U,
+    k*q' - m*q = p*V,
+    k*t = p*(U*q - j'*V).
+
+The fixed-alpha true-root fallback is made explicit by anchoring the actual w and writing
+    y-w = (x-w-p*U) - alpha*(z-w).
+For each actual anchor w, the intercept list L_w(alpha) is the list of x-w-p*U values. The shared conic theorem bounds hits by
+    M^eps*(1+M/p)*(n + sum_w |L_w(alpha)|),
+with its already-paid exceptional anchors/split case. A fixed-alpha superlinear slice therefore needs superlinear total true-root list size; the remaining task is to charge repeated intercepts across a second physical anchor rather than count ambient intervals.
+
+Two complementary A08 regressions were added:
+- A08.17 affine family: one low-height exact line (k,m,U)=(1,211,-16103880) retains n^(1-o(1)) records after gcd/borrow selection; the second lift V varies. The finite p=10007 audit enumerates 352 records on 88 four-root packets and retains 16 on this line with distinct V, row colors and integer Omega.
+- A08.20 quadratic depth-one family: p=478801, 392 parameters, n=1568, M=955205, t=p. For the designated orientation j=rho+1, j'=rho, the primitive direction (k,m)=(rho,rho+1) has height comparable to sqrt(p), while both exact lifts are fixed (U,V)=(0,-1). The 392 directions are distinct. Thus high height does not force lift spread at linear scale; direction spread can carry it instead.
+
+The anchor/window regression returns 16/16 occupied windows for the affine control and 392/392 for the high-height quadratic control, each with maximum overlap one. Neither control is falsely compressed. Regression command:
+    python3 auxiliary/B01/b01_exact_line_label_spread_checks.py
+Result: PASS.
+
+Durable files:
+- auxiliary/B01/exact-line-label-spread.md
+- auxiliary/B01/b01_exact_line_label_spread_checks.py
+
+Next: pin one physical root shared by two consecutive fully-rainbow cycle records, retain both exact lifts (U,V), and bound the joint true endpoint-window list before summing over anchors. The A08 matching and high-height quadratic family remain mandatory controls. No high-height theorem or scalar-eighth closure is claimed.
