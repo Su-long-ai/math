@@ -239,7 +239,20 @@ The joint projective height of \((\alpha,\theta)\) is also \(\gg p^{1/3}\), sinc
 \[
 (\mu,\nu)=((\theta+\alpha)/2,(\theta-\alpha)/2)
 \]
-is an invertible rational linear change of projective coordinates.
+is an invertible rational linear change of projective coordinates. Explicitly, if
+\(\alpha\equiv A/Q,\ \theta\equiv T/Q\pmod p\) with
+\(H=\max(|A|,|T|,|Q|)\), then
+\[
+A^3+3AT^2-4Q^3\equiv0\pmod p.
+\]
+If \(8H^3<p\), this is an integer equality. Set
+\(M=A+T,\ N=T-A\); then
+\[
+M^3-N^3=(2Q)^3.
+\]
+Fermat's exponent-three theorem forces \(M=0\) or \(N=0\), which gives
+\(T=\pm A\) and then \(\alpha=1\). Hence a generic branch has
+\(H\ge(p/8)^{1/3}\).
 
 For a fixed \(\theta\), the cubic \(\alpha^3+3\theta^2\alpha-4=0\) has at most three \(\alpha\)'s; for each \((\alpha,\theta)\), the equation for \(c^2\) gives at most two \(c\)'s and then \(W\) is fixed. Thus at most six rational branches have a given \(\theta\). Similarly, for fixed \(\alpha\), there are at most two \(\theta\)'s and at most two \(c\)'s, so at most four rational branches have a given \(\alpha\).
 
