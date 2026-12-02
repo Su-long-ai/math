@@ -36,6 +36,7 @@ def check_parameterization(p, K):
     inv2, inv12 = inv(2, p), inv(12, p)
     exceptional_pairs = split_pairs = nonsplit_pairs = 0
     line_points_checked = reciprocal_roots_max = 0
+    sigma_values_checked = max_sigma_fibre = 0
     max_slopes_per_anchor = constant_beta_branches = 0
 
     for W in range(p):
@@ -96,6 +97,24 @@ def check_parameterization(p, K):
 
                 beta_values = set()
                 reciprocal_roots = 0
+                m = (u + alpha * inv2) % p
+                sigma_fibres = Counter()
+                for r_sigma in range(p):
+                    x_sigma = (m * r_sigma + eps * v) % p
+                    z_sigma = (W + r_sigma) % p
+                    sigma = (
+                        2 * (
+                            z_sigma**3 + K*z_sigma
+                            - x_sigma**3 - K*x_sigma
+                        )
+                    ) % p
+                    sigma_fibres[sigma] += 1
+                assert len(sigma_fibres) > 1
+                assert max(sigma_fibres.values()) <= 3
+                sigma_values_checked += p
+                max_sigma_fibre = max(
+                    max_sigma_fibre, max(sigma_fibres.values())
+                )
                 for r in range(1, p):
                     Y = (slope_y * r + intercept) % p
                     lhs = 3 * alpha * (Y + alpha * r * inv2) ** 2
@@ -136,6 +155,8 @@ def check_parameterization(p, K):
         "split_pairs": split_pairs,
         "nonsplit_pairs": nonsplit_pairs,
         "line_points_checked": line_points_checked,
+        "sigma_values_checked": sigma_values_checked,
+        "max_sigma_fibre": max_sigma_fibre,
         "reciprocal_roots_max": reciprocal_roots_max,
         "max_slopes_per_anchor": max_slopes_per_anchor,
         "constant_beta_branches": constant_beta_branches,
