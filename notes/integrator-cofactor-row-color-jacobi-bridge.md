@@ -158,7 +158,7 @@ The carry on a closed cycle is a coboundary and cannot be used as a new phase. B
 
 The next falsifiable subgoals are:
 
-1. bound or structurally classify large fibres of \(\lambda=\Omega/g\) on the common-\((p,t,T)\) physical family;
+1. classify the A08-like linear extremizers and rule out superlinear fibres of \(\lambda=\Omega/g\) on the common-\((p,t,T)\) physical family;
 2. test whether such a large fibre forces a bounded-degree tracker in A03's two pinned-resultant coordinates;
 3. otherwise insert the phase \(\chi(\Omega)\overline{\chi(g)}\) into A01's row-normalized cofactor-chirp / cycle-trace problem, retaining \(1/N_g\) and the actual endpoint coefficients.
 
