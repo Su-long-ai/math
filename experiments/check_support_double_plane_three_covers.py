@@ -166,3 +166,25 @@ for i,j in combinations(range(3),2):
                        if x!=a and y!=b))
 assert defs==[24,30,6] and maxg==74074
 print('nonpure c=1 genuine marked 3x2 strip',primes,'crossed-score gcd max',maxg)
+
+# The split, zero directional-sum subcase: exact signed roots and
+# constant physical pair sums, with several possible drifts.
+split=0
+for A,B in combinations(range(1,10),2):
+    for K0 in (-101,-5,0,7,83):
+        ff=lambda u:u**3+K0*u
+        Ls=(B*t+A*A,-B*t+A*A,-A*t-B*B,A*t-B*B)
+        s1,s2=2*A*A,-2*B*B
+        d1,d2=2*B*t,-2*A*t
+        assert sy.expand(s1*d1*d1+s2*d2*d2)==0
+        score=sy.expand(sum(map(ff,Ls)))
+        assert 4*score==(s1+s2)*(s1*s1-s1*s2+s2*s2+4*K0)
+        split+=1
+D1,D2,D3=sy.symbols('D1 D2 D3')
+D4=-(D1+4*D2+9*D3)/16
+Q2=sy.expand(D1**2+2*D2**2+3*D3**2+4*D4**2)
+C3=sy.expand(D1**3+D2**3+D3**3+D4**3)
+rem=sy.div(C3,Q2,D1,D2,D3)[1]
+assert sy.Poly(rem,D1,D2,D3).coeff_monomial(D1*D2**2)==-sy.Rational(4599,2080)
+assert sy.hessian(Q2,(D1,D2,D3)).det()!=0
+print('nonpure zero-direction split tests',split,'and nondegenerate six-lines-through-point tag')

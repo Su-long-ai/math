@@ -279,6 +279,83 @@ apply to such a surface at general primes; this non-pure affine
 configuration remains open here.
 
 
+
+### Two paid non-pure affine subcases
+
+Keep the moving signed quartet as
+\((U_1,U_2,U_3,U_4)=(L_1,L_2,-L_3,-L_4)\),
+and write its nonzero exact level as \(a=\sum f(U_i)\).
+If \(U_i(t)=u_i t+b_i\) on its rational affine line, each
+coordinate varies in the actual private chart.
+
+**Zero ordinary directional sum.** If \(\sum u_i=0\), then
+\(\sum u_i^3=0\) from the cubic coefficient. The identity
+for the sum of four cubes with zero sum factors as three
+linear terms, so there is a pairing with opposite slopes
+in each pair. For a fixed such pairing write its two
+constant signed physical sums as \(s_1,s_2\), and its
+physical differences as \(D_i(t)=A_i t+B_i\) with \(A_i\ne0\).
+Everything takes place in the same signed integral depressed
+coordinates, including the possibly same-sign/same-sign
+pairing. The exact identity is
+\[
+  4a=s_1(s_1^2+3D_1^2+4\kappa)
+        +s_2(s_2^2+3D_2^2+4\kappa).
+\]
+The coefficient of \(t^2\) shows neither \(s_i\) vanishes:
+one zero forces the other zero and \(a=0\). Comparing the
+coefficients of \(t^2,t\) gives
+\(s_1A_1^2+s_2A_2^2=s_1A_1B_1+s_2A_2B_2=0\), so
+\(D_2=(A_2/A_1)D_1\). In particular the apparently
+nonhomogeneous binary norm vanishes identically. Thus
+\[
+  4a=(s_1+s_2)(s_1^2-s_1s_2+s_2^2+4\kappa).
+\]
+For fixed \(a\ne0\), the nonzero \(s_1+s_2\) is a signed
+divisor of \(4a\), then \(s_1\) satisfies a nonconstant
+quadratic. Hence there are only \(n^{o(1)}\) possible pairs
+of sums. One actual endpoint determines its mate by its
+sum, and the other pair has known sum and squared
+difference, up to sign. Choose the exact level from the
+four **top** roots and one moving endpoint freely. This
+costs \(n^{5+o(1)}\) true third faces, uniformly in the
+line and in the actual sign orientation. No top point
+on the line is assumed.
+
+**A true top point on the same line.** This different
+subcase does not require the zero directional sum. At an
+actual signed quartet \(B=(B_i)\) on the level, any line
+through it has projective direction \(d\) satisfying
+\[
+ \sum (3B_i^2+\kappa)d_i=0,\qquad
+ \sum B_i d_i^2=0,\qquad \sum d_i^3=0 .
+\]
+Outside the zero set of a single bounded-degree nonzero
+polynomial in \(B\) (coefficients may depend on \(\kappa\)),
+the first equation is a plane, the second restricts to
+a nonsingular conic and the third does not contain the
+conic. Here is a uniform nonvanishing certificate. Eliminate
+\(d_4\) using \(3B_4^2+\kappa\), and clear denominators.
+Include that denominator, the conic determinant, the leading
+\(d_1^2\) coefficient, and the numerator of the
+\(d_1d_2^2\) coefficient of the cubic remainder on division by
+the conic. On the test \(B=s(1,2,3,4)\), for each fixed
+\(\kappa\), the scaled coefficients tend as \(s\to\infty\)
+to the pure sample with
+\(d_4=-(d_1+4d_2+9d_3)/16\). The conic is then positive
+definite, and the cited remainder coefficient is
+\(-4599/2080\), nonzero. Thus the product defining
+the polynomial tag is not identically zero for any fixed
+\(\kappa\), including drifting coefficients. The exceptional
+tag has \(O(n^3)\) possible actual first quartets by the grid
+zero bound and \(n^{2+o(1)}\) second quartets by the fixed
+nonzero score. Else Bézout gives at most six geometric
+directions through the top quartet, and choosing one
+varying actual root on the line costs \(n\), with the
+others determined. The union has \(n^{5+o(1)}\) genuine
+faces, transferable as before. This subcase must not be
+imposed on an arbitrary off-top forecast chart.
+
 ### A finite non-pure \(c=1\) limit with all four genuine marks
 
 The remaining non-pure branch is not algebraically empty. Set
@@ -310,7 +387,9 @@ distinct modulo each prime. The three actual eight-root faces
 pass the opposite pairwise ordinary, square, and cubic subtotal
 non-equalities; their whole ordinary defects are \(24,30,6\).
 The maximum gcd across disjoint opposite signed score pairs
-is \(74074\). This is **one** finite moving row, not a primitive
+is \(74074\). The two displayed target quartets happen to
+lie on the same line, so this fixture belongs to the just-paid
+top-on-line subcase. This is **one** finite moving row, not a primitive
 power-sized fan; it does not refute an extremal exclusion via
 a new argument. It does rule out a claim that irreducibility,
 the smooth double-plane three-cover condition, and marked
