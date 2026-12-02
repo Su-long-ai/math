@@ -600,6 +600,29 @@ assert len(set(B10_exact_t)) == 7
 assert len(set(B10_exact_T)) == 7
 assert len(set(B10_g1)) == len(set(B10_g2)) == len(set(B10_omega)) == 7
 
+# Exhaust every possible lift r or r+p for the 21 used residue classes.
+# No choice yields one common exact t on the whole directed C7.
+B10_used_residues = sorted(B10_cycle_support)
+B10_residue_index = {r: i for i, r in enumerate(B10_used_residues)}
+B10_cube_choices = [(r**3, (r+B10_p)**3) for r in B10_used_residues]
+B10_record_indices = [
+    tuple(B10_residue_index[r] for r in record)
+    for record in B10_records
+]
+B10_common_t_lift_found = False
+for mask in range(1 << len(B10_used_residues)):
+    edge_levels = []
+    for ia, ib, ic, id0 in B10_record_indices:
+        ca = B10_cube_choices[ia][(mask >> ia) & 1]
+        cb = B10_cube_choices[ib][(mask >> ib) & 1]
+        cc = B10_cube_choices[ic][(mask >> ic) & 1]
+        cd = B10_cube_choices[id0][(mask >> id0) & 1]
+        edge_levels.append(ca-cb-cc+cd)
+    if edge_levels[0] != 0 and all(t == edge_levels[0] for t in edge_levels[1:]):
+        B10_common_t_lift_found = True
+        break
+assert not B10_common_t_lift_found
+
 # The 28 anchors split into four K-cosets, each giving a root-disjoint C7.
 B10_remaining = set(B10_H)
 B10_cycle_count = 0
@@ -709,7 +732,7 @@ print("A08 mixed resultant transitions: 105 distinct exact values")
 print("fixed-companion Vieta branch tests: 1000 conics and cycle words PASS")
 print("B08 depth-one cycle: p||t, 8 unique supports, 24 physical roots; reflection has no positive lift")
 print("B08 B04 fixed-(alpha,L): each original shape has exactly one physical anchor; alternatives have no pairwise lift")
-print("B10 subgroup control: 4 high-height root-disjoint C7s; p divides each edge t, but t/T are not common")
+print("B10 subgroup control: 4 high-height root-disjoint C7s; exhaustive 2^21 lifts below 2p have no common exact t")
 print("A08 physical affine switches: 4950 pairs share one quadratic W_square character")
 print("abstract potential-code model: hybrid L2 =", hybrid_energy, "but beta=0 =", zero_mode)
 print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
