@@ -463,6 +463,19 @@ for edge_index in range(len(B08_path)-1):
     # In the pure-cube split case this alternative branch is homogeneous
     # in the anchor. Exhaust all 300 possible anchors in A, not only this edge.
     coeffs = tuple((root*pow(x, -1, B08_p)) % B08_p for root in alt_roots)
+
+    # The actual branch has exactly its observed anchor as a physical lift.
+    actual_coeffs = tuple(
+        (root*pow(x, -1, B08_p)) % B08_p for root in (y, z, w)
+    )
+    actual_hits = []
+    for index in range(1, B08_n+1):
+        anchor = (B08_n*index) % B08_p
+        if all((coefficient*anchor) % B08_p in B08_A_mod
+               for coefficient in actual_coeffs):
+            actual_hits.append(index)
+    assert actual_hits == [path_x]
+
     anchor_hits = []
     pair_hits = []
     for index in range(1, B08_n+1):
@@ -570,7 +583,7 @@ print("A08 Jacobi phase Omega_cofactor/g is constant:", cofactor_ratios[0])
 print("A08 mixed resultant transitions: 105 distinct exact values")
 print("fixed-companion Vieta branch tests: 1000 conics and cycle words PASS")
 print("B08 depth-one cycle: p||t, 8 unique supports, 24 physical roots; reflection has no positive lift")
-print("B08 B04 fixed-(alpha,L) alternatives: no pair of new roots lifts for any of 300 anchors, across all 8 shapes")
+print("B08 B04 fixed-(alpha,L): each original shape has exactly one physical anchor; alternatives have no pairwise lift")
 print("A08 physical affine switches: 4950 pairs share one quadratic W_square character")
 print("abstract potential-code model: hybrid L2 =", hybrid_energy, "but beta=0 =", zero_mode)
 print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
