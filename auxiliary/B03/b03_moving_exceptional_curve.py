@@ -99,8 +99,11 @@ def check_parameterization(p, K):
                 reciprocal_roots = 0
                 m = (eps * u + alpha * inv2) % p
                 n_slope = (eps * u - alpha * inv2) % p
+                c_intercept = eps * v % p
                 assert n_slope != 0
                 assert (pow(m, 3, p) - pow(n_slope, 3, p) - 1) % p == 0
+                assert (c_intercept * (m*m - n_slope*n_slope) - W) % p == 0
+                assert (alpha * (3*c_intercept*c_intercept + K) - (3*W*W + K)) % p == 0
                 slope_identity_checks += 1
                 sigma_fibres = Counter()
                 for r_sigma in range(p):
