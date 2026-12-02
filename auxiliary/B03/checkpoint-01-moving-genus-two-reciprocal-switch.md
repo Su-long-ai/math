@@ -89,6 +89,30 @@ z_0&=W+r,\qquad w_0=W,
 \qquad \varepsilon\in\{\pm1\}.}\tag{B03.5}
 \]
 
+For one branch set
+\[
+\mu=\varepsilon u+\alpha/2,\quad
+\nu=\varepsilon u-\alpha/2,\quad c=\varepsilon v.
+\]
+The four translated endpoints are
+\[
+x_0=c+\mu r,\quad y_0=c+\nu r,\quad
+z_0=W+r,\quad w_0=W.
+\]
+Writing \(F(X)=X^3+KX\), the exceptional line is exactly the polynomial identity
+\[
+\boxed{F(c+\mu r)-F(c+\nu r)=F(W+r)-F(W)\quad\text{for every }r\in\mathbf F_p.}
+\tag{B03.5a}
+\]
+Its coefficient equations are
+\[
+\mu^3-\nu^3=1,\qquad
+c(\mu^2-\nu^2)=W,\qquad
+\alpha(3c^2+K)=3W^2+K.
+\tag{B03.5b}
+\]
+Thus B03 is a genuine four-endpoint affine pattern with a common intercept, not merely a conic congruence.
+
 Details at the chart boundary:
 - If \(W\ne0\), then \(\alpha^3\ne4\). If \(u^2\) is a nonsquare, (B03.3) has only the single rational point \(r=6W/(\alpha^3-4)\), \(Y=-\alpha r/2\). If \(u^2\) is a square, choose \(u\), put \(v=W/(2\alpha u)\), and (B03.4) follows.
 - If \(W=0\), (B03.1) forces \(\alpha^3=4\), hence \(u=0\). Equation (B03.3) becomes \((Y+\alpha r/2)^2=(1-\alpha)K/(3\alpha)\), which is exactly \(v^2=-K/(\alpha S)\). There are two parallel lines if this is a square and no rational points otherwise. Thus (B03.5) also covers this case.
