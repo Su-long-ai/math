@@ -265,6 +265,24 @@ def candidate_sets(p):
 
 
 
+
+def check_projective_height_exclusion(p):
+    """No nontrivial small projective lift of an F_p Fermat-cubic point."""
+    H = 0
+    while 3 * (H + 1)**3 < p:
+        H += 1
+    checked = 0
+    for M in range(-H, H+1):
+        for N in range(-H, H+1):
+            for Q in range(-H, H+1):
+                if Q == 0 or Q % p == 0:
+                    continue
+                checked += 1
+                if (M**3 - N**3 - Q**3) % p == 0:
+                    alpha = (M-N) * inv(Q, p) % p
+                    assert alpha == 1
+    return {"p":p, "height_cut":H, "triples_checked":checked}
+
 def check_integer_slope_height():
     """The only integer solutions to m^3-n^3=1 are the two alpha=1 cases."""
     solutions = [
@@ -321,6 +339,7 @@ def main():
     print("FINITE-FIELD TOTALS", dict(totals))
 
     print("INTEGER SLOPE HEIGHT", check_integer_slope_height())
+    print("PROJECTIVE HEIGHT CUTS", [check_projective_height_exclusion(p) for p in (101,103,107,109,127,131,137,139,149,151)])
     print("EXACT TWO-RECORD WITNESS", check_two_record_witness())
 
     print("EXACT ROOT-SET REGRESSION")
