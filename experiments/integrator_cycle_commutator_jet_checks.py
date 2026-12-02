@@ -61,7 +61,7 @@ def check_general_quadratic(p, trials=500):
                     + a * (mu - 1) * inv(lam, p)) % p
         assert got[2] == expected
         if lam != 1 and mu != 1 and got[2] == 0:
-            assert (a * lam * (1 - lam) - c * mu * (1 - mu)) % p == 0
+            assert (a * mu * (1 - mu) - c * lam * (1 - lam)) % p == 0
 
 
 def check_mixed_unit_multiplier(p, trials=200):
