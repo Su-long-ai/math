@@ -98,7 +98,14 @@ def check_fibre_component_bound(coeffs, p, degree, trials=200):
     for _ in range(trials):
         terms = random_hypersurface(degree, rng)
         x1, y1 = rng.randrange(p), rng.randrange(p)
-        # Slice F(x1,y1,D2,Q2).
+        # Detect the zero polynomial slice exactly by a (d+1)x(d+1)
+        # interpolation grid; p>d.
+        slice_zero = all(
+            eval_hypersurface(terms, x1, y1, X, Y, p) == 0
+            for X in range(degree+1) for Y in range(degree+1)
+        )
+        if slice_zero:
+            continue
         exceptional_u = []
         for u in range(p):
             all_zero = True
@@ -119,6 +126,51 @@ def check_fibre_component_bound(coeffs, p, degree, trials=200):
     return max(report, default=0), sum(report)
 
 
+def check_explicit_curve_components(coeffs, p):
+    """A product of r distinct turn cubics has exactly those r components."""
+    a, b, c, _ = coeffs
+    for us in ((5,), (5, 9), (5, 9, 13)):
+        terms = curve_coefficients(coeffs, us[0])
+        for u in us[1:]:
+            terms = multiply_plane_polynomials(terms, curve_coefficients(coeffs, u))
+        exceptional = []
+        for u in range(p):
+            if all(
+                plane_value(terms,
+                    (poly_value(coeffs, u, p)-poly_value(coeffs, v, p)) % p,
+                    q_value(coeffs, u, v, p), p) == 0
+                for v in range(p) if v != u
+            ):
+                exceptional.append(u)
+        assert exceptional == list(us)
+    return True
+
+
+def curve_coefficients(coeffs, u):
+    a, b, c, _ = coeffs
+    return {
+        (2, 0): a,
+        (1, 1): -(3*a*u+b),
+        (0, 2): 3*a*u*u+2*b*u+c,
+        (0, 3): -1,
+    }
+
+
+def multiply_plane_polynomials(f, g):
+    out = {}
+    for (i, j), x in f.items():
+        for (k, ell), y in g.items():
+            out[(i+k, j+ell)] = out.get((i+k, j+ell), 0)+x*y
+    return out
+
+
+def plane_value(terms, D, Q, p):
+    return sum(
+        coeff*pow(D, i, p)*pow(Q, j, p)
+        for (i, j), coeff in terms.items()
+    ) % p
+
+
 def main():
     cases = (
         (101, (1, 7, 13, 5)),
@@ -129,7 +181,9 @@ def main():
     for p, coeffs in cases:
         assert p > 3 and coeffs[0] % p
         fibres, maximum = check_turn_map(coeffs, p)
+        assert check_explicit_curve_components(coeffs, p)
         print("turn-map", p, "distinct codes", fibres, "max fibre", maximum)
+        print("explicit distinct cubic components:", p, "PASS")
         for degree in (1, 2, 3, 4, 5, 6):
             max_exceptional, total = check_fibre_component_bound(
                 coeffs, p, degree
