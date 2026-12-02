@@ -807,3 +807,45 @@ The direct and bucket forms agree exactly in the regression.
 The exceptional \(\chi_2,\ p\mid\Delta\Tau\) branch is no longer the blocker. The remaining target is to aggregate the nonexceptional fixed-\((\Delta C,\Delta\Tau)\) square-root bounds across many exact shifts and transfer A02's hybrid exact-shift \(L^2\) energy to the physical \(\beta=0\) evaluation.
 
 Use the exact affine-center degree-six fibre (at most 24 continuations after fixing the source, \(\Delta\Sigma,\Delta\Tau,\Theta_{\mathbf Q}\)) as the next algebraic input. Do not reopen the carry-only cycle phase or the square-neutral quadratic exception.
+## 2026-12-02 integration — affine-center discriminant sparsity
+
+### PROVED — only two reducible center buckets per genuine source
+
+Fix a genuine source record \(r_0=(S_0,h_0,T_0,q_0,\Omega_0)\), a nonzero total-sum shift \(u=\Delta\Sigma\), and a rational affine center \(\Theta\). The target coordinates \(H=h_1,z=\Delta\Tau\) lie on the degree-six plane curve
+\[
+F(H,z)=4u\Delta\Omega+3((\Delta q)^2-z^2)-8u\Theta=0,
+\]
+quadratic in \(z\).
+
+Let \(D(H)\) be its discriminant in \(z\). After multiplying by \((S_0+u)^2\), it is monic degree six with no \(H^5\) term. If it is a square, its square root must be \(H^3+bH+c\). Coefficient comparison forces
+\[
+P_{r_0}(u)=0,
+\]
+where
+\[
+P_{r_0}(u)=88q_0u^2+(3h_0E+80S_0q_0)u
++2S_0h_0E+8q_0(2S_0^2-3T_0),
+\quad E=3S_0^2-6T_0+h_0^2.
+\]
+
+This polynomial is nonzero for every genuine positive four-distinct source:
+- if \(q_0\ne0\), its leading coefficient is \(88q_0\);
+- if \(q_0=0\), write \(\alpha=x+w,\beta=y+z,\gamma=x-w,\delta=y-z\). Positivity and \(q_0=0\) imply \(E>0\); four-distinctness implies \(h_0\ne0\). Then \(P_{r_0}(u)=h_0E(3u+2S_0)\).
+
+Thus at most two \(u\) values per source can have square discriminant. The next coefficient residual has \(\Theta\)-coefficient \(96u\), so for each such \(u\) at most one \(\Theta\) can make all square conditions hold. There are at most two exceptional \((u,\Theta)\) buckets per source.
+
+For every other center bucket, the primitive part of \(F\) is irreducible over \(\mathbb C(H)\). Its content divides \(H^2-(S_0+u)^2\), so after removing impossible boundary fibres \(H=\pm(S_0+u)\), the primitive curve has degree at least four. The uniform affine-curve point bound in the box \(|H|\ll M, |z|\ll M^2\) gives \(O(M^{1/2+o(1)})=n^{1+o(1)}\) physical target records per fixed source, \(u\), and \(\Theta\).
+
+The coefficient obstruction and the \(q_0=0\) positivity branch passed an exact-integer regression on 1,680 genuine positive source tuples (roots 1 through 8).
+
+### DURABLE FILES
+
+- notes/a05-affine-center-discriminant-sparsity.md
+- checkpoints/a05-affine-center-discriminant-sparsity.md
+- experiments/a05_affine_center_discriminant_checks.py
+
+### UPDATED NEXT
+
+Classify the at-most-two reducible center curves per source. Their factorization is linear in \(z\): either integer divisibility restricts \(H\) to divisor-many values, or a polynomial branch \(z(H)\) of degree two remains. On that branch \(q_1(H)\) is also quadratic; the two pair-gap squares are quadratic polynomials. If either is nonsquare, the conic point bound is target-scale; if both are squares, all four roots are affine in \(H\), and A09's affine-line cubic-level cut pays the line stratum.
+
+Then use the per-source center-fibre estimate with A02's hybrid exact-shift energy. The global \(\beta=0\) aggregation remains OPEN.
