@@ -27,7 +27,7 @@ For adjacent edges,
 2(P(d_i)-P(c_{i+1}))
 =\Sigma_{i+1}-\Sigma_i+2t.
 \]
-The distinct companion roots and injective \(P(A)\bmod p\) force adjacent \(\Sigma\)-residues to differ. The cross-transition row \(\rho_i\) is not the original first-prime row \(g_i\); no tiny-row bound for \(\rho_i\) is currently known.
+After removing finitely many small roots, \(P\) is injective on the retained positive support, so the exact companion difference is nonzero and fixed \((\Sigma_i,\Sigma_{i+1})\) has a divisor-sized two-edge fibre. Its residue may still vanish modulo \(p\), so adjacent cross-transition rows may repeat; that two-edge zero-residue branch remains open. A single-edge cross-transition row \(\rho_i=0\) has only \(O(M^{o(1)}n(1+M/p))\) records and can be removed. The cross-transition row \(\rho_i\) is not the original first-prime row \(g_i\); no tiny-row bound for \(\rho_i\) is currently known.
 
 Next priority: prove a weighted fixed-lag same-row transition estimate on these actual cycle edges, retaining \(\theta_i\), the original \(1/N_{g_i}\) normalization, and physical rank-one coefficients. In parallel, couple B01's phase/lift spread, B02's exact digit \(t/p=UQ-JV\), and B04's conic holonomy without replacing actual roots by independent modular lifts. B10's abstract zero-mode example remains a mandatory warning.
 

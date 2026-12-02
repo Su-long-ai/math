@@ -43,7 +43,17 @@ Because \(p\mid t\), the two transitions have the same residue
 This is the **cross-transition row**. It is not the original first-prime row
 \(g_i=P(d_i)-P(c_i)\bmod p\); the two row systems must not be conflated.
 
-The A05 cleanup gives injectivity of \(P(A)\bmod p\). Since the four roots are distinct, both cross-transition scores are nonzero modulo \(p\), so \(\rho_i\ne0\). Choose its canonical representative \(0\le\widetilde\rho_i<p\), and write
+The cross-transition row \(\rho_i\) can be zero; this branch is not silently discarded. It has only linear-scale mass. Put \(B=1+M/p\). For each \(D\in A\), the congruence \(P(Z)\equiv P(D)\pmod p\) has at most three residue roots, hence at most \(3B\) physical lifts. Thus there are \(O(nB)\) pairs \((Z,D)\) with zero cross-transition residue. For each such pair the exact record equation fixes
+\[
+P(X)-P(C)=t+P(Z)-P(D).
+\]
+If this integer is nonzero, the binary cubic-difference divisor bound gives \(M^{o(1)}\) completions. If it is zero, then \(P(Z)-P(D)=-t\ne0\), so there are only \(M^{o(1)}\) such \((Z,D)\), while \(P(X)=P(C)\) has \(O(n)\) ordered solutions because a cubic has at most three preimages of each value. Therefore the entire \(\rho_i=0\) sector costs
+\[
+O(M^{o(1)}nB)=n^{1+o(1)}
+\]
+at the critical scale. It can be deleted from a superlinear maximal-band cell.
+
+Also, after removing the \(O_P(1)\) roots below a fixed threshold, the fixed cubic \(P\) is strictly monotone on the remaining positive integers. The A05 rooted-degree bound \(M^{o(1)}n\) pays records using those finitely many roots. Hence \(P\) is injective as an **integer-valued function on the retained support**. This does not assert injectivity modulo \(p\). Choose the nonzero row's canonical representative \(0\le\widetilde\rho_i<p\), and write
 \[
 u_i=\widetilde\rho_i+pk_i,\qquad
 v_i=\widetilde\rho_i+pk_i'.
@@ -85,11 +95,17 @@ On the common-\(t\) A05 cell this becomes
 \Sigma_{i+1}-\Sigma_i+2t.
 } \tag{4}
 \]
-The companion roots \(d_i,c_{i+1}\) are distinct inside the fully physical cycle. Since \(P(A)\bmod p\) is injective and \(p\mid t\), (4) implies
+The companion roots \(d_i,c_{i+1}\) are distinct. Integer injectivity of \(P\) on the retained support therefore makes
 \[
-\boxed{\Sigma_{i+1}\not\equiv\Sigma_i\pmod p.} \tag{5}
+P(d_i)-P(c_{i+1})\ne0
 \]
-Equivalently, adjacent cross-transition rows \(\rho_i,\rho_{i+1}\) are distinct. This is only a proper coloring of the cycle's adjacent positions; it does not prove that all \(\rho_i\) in a cycle, or across cycles, are distinct.
+as an integer. Thus the fixed-\((\Sigma_i,\Sigma_{i+1})\) divisor argument below is valid. However, this difference may still be divisible by \(p\). In that case adjacent \(\Sigma\)-residues and adjacent cross-transition rows may coincide. The exact identity identifies this collision precisely:
+\[
+\rho_i=\rho_{i+1}
+\iff
+P(d_i)\equiv P(c_{i+1})\pmod p.
+\]
+This is a two-edge zero-residue condition on companion roots. The one-edge \(\rho=0\) deletion above does not pay it, and no adjacent-row rainbow claim is made.
 
 ## 4. Local fibre and the remaining \(n\)-loss
 
@@ -98,7 +114,7 @@ Fix \(t,\Sigma_i,\Sigma_{i+1}\). Equation (4) fixes the nonzero integer
 \Delta=P(d_i)-P(c_{i+1})
 =t+(\Sigma_{i+1}-\Sigma_i)/2.
 \]
-The standard nonzero cubic-difference divisor bound gives \(M^{o(1)}\) choices for \((d_i,c_{i+1})\). For each pair, \(P(X_{i+1})=P(d_i)+u_i\) has at most three roots. The remaining endpoint pairs satisfy the fixed nonzero differences
+Integer injectivity on the retained support and \(d_i\ne c_{i+1}\) make \(\Delta\ne0\). The standard nonzero cubic-difference divisor bound gives \(M^{o(1)}\) choices for \((d_i,c_{i+1})\). For each pair, \(P(X_{i+1})=P(d_i)+u_i\) has at most three roots. The remaining endpoint pairs satisfy the fixed nonzero differences
 \[
 P(X_i)-P(c_i)=v_i,\qquad
 P(X_{i+2})-P(d_{i+1})=u_{i+1},

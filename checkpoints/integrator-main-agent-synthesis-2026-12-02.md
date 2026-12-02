@@ -186,7 +186,7 @@ For consecutive edges, the shared physical root gives the exact identity
 2(P(d_i)-P(c_{i+1}))
 =\Sigma_{i+1}-\Sigma_i+t_i+t_{i+1}.
 \]
-On the common-\(t\) cell, fully distinct roots and injectivity of \(P(A)\bmod p\) force adjacent \(\Sigma\)-residues (equivalently adjacent \(\rho\)-rows) to differ. A fixed pair \((\Sigma_i,\Sigma_{i+1})\) has only \(M^{o(1)}\) two-edge completions by the nonzero cubic-difference divisor bound; fixing only their difference leaves the shared-root factor \(n\).
+After trimming finitely many small roots, \(P\) is injective on the retained positive support, so the exact companion difference is nonzero and a fixed \((\Sigma_i,\Sigma_{i+1})\) has \(M^{o(1)}\) two-edge completions. Its residue may nevertheless vanish modulo \(p\): adjacent cross-transition rows can repeat, and paying this two-edge zero-residue branch is still open. A single-edge cross-transition row \(\rho_i=0\) costs only \(O(M^{o(1)}n(1+M/p))\) records and can be deleted.
 
 The next main-agent target is now sharper: a weighted fixed-lag same-row transition estimate on the actual cycle-selected edges, preserving the midpoint lift, the original \(1/N_g\) weights, and the physical rank-one coefficients. This remains OPEN; no scalar-eighth closure is claimed.
 
