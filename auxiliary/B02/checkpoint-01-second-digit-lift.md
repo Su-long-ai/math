@@ -789,3 +789,13 @@ This is a useful calibration of the global handoff:
 - the main A05 threshold is genuinely superlinear and cycle-rich, so the needed theorem should exploit repeated root use / edge-disjoint rainbow cycles rather than merely count records in one fixed-\(T\) cell.
 
 Thus the new infinite family strengthens the sharp lower boundary but does not weaken the current main-agent priority. It rules out a linear-to-sublinear local shortcut and makes cycle-richness the essential extra hypothesis to isolate.
+
+
+### Executed regression after the infinite-family addition
+
+The complete standard-library script was downloaded from the owned branch and executed locally after the final selector edits. It exited successfully. In addition to the pre-existing checks, the 1,000-record three-chart sample split into 904 depth-one and 96 higher-depth cases. The 12-prime family regression returned:
+\[
+\min |R_p|/\sqrt p=0.7608695652\ldots,\qquad
+\max M_p/p=4.1711131555\ldots,
+\]
+with 27–47 selected records and 108–188 globally distinct roots over the tested primes. All exact root, p-unit, fixed-slope, second-digit, and score-support assertions passed. This is a reproducible finite regression of the construction; the asymptotic lower bound remains the separate Dirichlet + degree-16 greedy argument above.
