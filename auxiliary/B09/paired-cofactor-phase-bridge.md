@@ -318,7 +318,7 @@ The physical coefficient of one record has the exact pair factorization
 =(c_x\overline{c_y})\overline{(c_z\overline{c_w})}
 =\overline{(c_z\overline{c_x})}(c_w\overline{c_y}).
 \]
-For fixed \(g,\rho,S\), the line equation makes \(\mu=\phi(\lambda)\) a bijective function of \(\lambda\). The bounded-fibre proposition gives at most 24 physical records for each \(\lambda\), since \(\mu\) is already determined by the line. Color each such fibre with at most 24 colors, obtaining subfamilies \(\mathcal R_1,\ldots,\mathcal R_{24}\) on which both \(\lambda\) and \(\mu\) are injective.
+For fixed \(g,\rho,S\), the line equation makes \(\mu=\phi(\lambda)\) a bijective function of \(\lambda\). The bounded-fibre proposition with fixed \(\delta\) gives at most 24 physical records for each \(\lambda\), since \(\mu\) is already determined by the line. Color each such fibre with at most 24 colors, obtaining subfamilies \(\mathcal R_1,\ldots,\mathcal R_{24}\) on which both \(\lambda\) and \(\mu\) are injective.
 
 On one subfamily define
 \[
@@ -329,19 +329,19 @@ for its unique record \(r=(x,y,z,w)\) at those phase coordinates. Then its physi
 \[
 \boxed{
 \left|
-\sum_{r\in\mathcal R_{g,\rho,S}}
+\sum_{r\in\mathcal R_{g,\rho,\delta,S}}
 c_xc_w\overline{c_yc_z}\,
 \chi(\lambda_r)\overline{\chi(\mu_r)}
 \right|
 \le
-\left(\sum_{r\in\mathcal R_{g,\rho,S}}|c_x|^2|c_w|^2\right)^{1/2}
-\left(\sum_{r\in\mathcal R_{g,\rho,S}}|c_y|^2|c_z|^2\right)^{1/2}.
+\left(\sum_{r\in\mathcal R_{g,\rho,\delta,S}}|c_x|^2|c_w|^2\right)^{1/2}
+\left(\sum_{r\in\mathcal R_{g,\rho,\delta,S}}|c_y|^2|c_z|^2\right)^{1/2}.
 }
 \tag{5b}
 \]
 There is no factor 24: the color decomposition is followed by Cauchy–Schwarz, and the two squared norms sum over the original records. Any fixed row normalization, in particular \(1/(N_gN_h)\), factors out unchanged from both sides. More generally the same proof works for any physical coefficient \(U(x,w)\overline{V(y,z)}\).
 
-This resolves the earlier separability concern at the level of a fixed \((g,\rho,S)\) slice: the pushed-forward coefficient need not be globally rank one in \((\lambda,\mu)\); bounded fibres split it into at most 24 graph-supported rank-one pieces. What remains is to sum (5b) over the row/phase slices with the exact \(1/(N_gN_h)\) weights and prove that its endpoint \(\ell^2\) energies are at the required scale.
+This resolves the earlier separability concern at the level of a fixed \((g,\rho,\delta,S)\) slice: the pushed-forward coefficient need not be globally rank one in \((\lambda,\mu)\); bounded fibres split it into at most 24 graph-supported rank-one pieces. What remains is to sum (5b) over the row/phase slices with the exact \(1/(N_gN_h)\) weights and prove that its endpoint \(\ell^2\) energies are at the required scale.
 
 The deterministic \(p=101\) regression groups all 336 sparse-root records into 328 \((g,\rho,S)\) lines (maximum two records per line), uses nonconstant complex endpoint coefficients, and verifies (5b) in every group. The maximum observed ratio is \(1\), so the bound is sharp at this local level.
 
