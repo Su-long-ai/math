@@ -71,3 +71,28 @@ The four-coordinate phase code has bounded fibres, but the phase pair alone can 
 ## Next successor
 
 Determine whether A02's exact transition code \((\beta,b,\Delta_\square R,W_\square)\), together with the fixed outer pair and the common \((p,t,T)\) cell, already determines the square of the paired phase sum in (3) up to bounded multiplicity. If not, isolate the minimal additional pair-difference coordinate needed, then test whether the resulting code can be retained before A01's signed character sum takes absolute values.
+
+
+## 2026-12-02 — checkpoint 4: A02 phase transfer and Jacobi kernel
+
+- Refined the A02 connection. Its fixed-outer transition code \((\beta,b,\Delta_\square R,W_\square)\) leaves at most two base-sum values \(h=S_0-S_1\); for each \(h\), it fixes the inner pair sum and square sum. Therefore the square of the paired phase sum \((\Omega+\Omega^\times)^2\) takes at most two values on one fixed-outer code fibre, and \(\lambda g+\mu\rho\) takes at most four values over \(\mathbb F_p\).
+- Rewrote the paired phase sum in A02's square-sum coordinates:
+  \[
+  (\Omega+\Omega^\times)^2
+  =(S_0-S_1)^2(2Q_0-S_0^2)(2Q_1-S_1^2).
+  \]
+  The B09 regression now checks this identity as well as the pair-norm form.
+- Derived the complete-line Jacobi identity, for nontrivial multiplicative \(\chi\) and \(g,\rho,S\ne0\):
+  \[
+  \sum_{g\lambda+\rho\mu=S}\chi(\lambda)\overline{\chi(\mu)}
+  =-\chi(-1)\chi(\rho)\overline{\chi(g)}.
+  \]
+  The zero line \(S=0\) is resonant with magnitude \(p-1\); the generic physical cell has \(S=\Omega+\Omega^\times=a_3(x-w)(y-z)h\ne0\).
+- More generally, the line kernel \(1_{g\lambda+\rho\mu=S}\chi(\lambda)\overline{\chi(\mu)}\) is a monomial unitary matrix because \(\lambda\mapsto(S-g\lambda)/\rho\) is an affine permutation. Thus it has exact \(\ell^2\) operator norm one. This is a candidate paired Bessel estimate.
+- Isolated the actual missing hypothesis: physical coefficients are rank one in endpoint variables \(c_xc_w\overline{c_yc_z}\), but \(\lambda,\mu\) are joint gap-ratio coordinates. A rank-one factorization after pushing the physical weights to the \((\lambda,\mu)\) line is not yet proved. Do not invoke the unitary bound for a general two-variable weight.
+- Added a Legendre-character regression for the nonzero and zero Jacobi lines; it passes at \(p=101\).
+- Updated durable note auxiliary/B09/paired-cofactor-phase-bridge.md; latest test script commit: e50baa487ca276a49d206666e47d733335baae0e.
+
+## Updated next successor
+
+Test whether the physical rank-one endpoint coefficient, after fixing the original and cross row labels and the A02 transition code, admits a bounded-rank decomposition in the two phase variables \((\lambda,\mu)\). If yes, the monomial-unitary line kernel gives an exact paired Bessel bound with the original row normalization. If not, isolate the precise nonseparable factor and derive a weaker bound that still retains the zero-sum lift and the \(S\ne0\) line condition. A08's fixed-\((\lambda,\mu)\) root-disjoint matching remains the mandatory counterexample to any unconditional phase-dispersion claim.
