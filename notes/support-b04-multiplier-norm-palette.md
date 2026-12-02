@@ -154,6 +154,62 @@ count all marked cycles by conditioning a forbidden edge
 on its own remaining path and then pretending its menu
 was supplied by the opposite half.
 
+## 4. Individual end coefficients and a private-prime nonidentity test
+
+At fixed \(D,t\) assume \(D>0\) and the monic cubic
+\(\mathcal G_D(r)=t+f(D+r)-f(D)\) is irreducible over
+\(\mathbb Q\). Then a supplied fixed integer value of
+**either** \(N_D\) or \(N_C\) has \(M^{o(1)}\) rooted
+completions. For either value \(N\), we have \(j\mid
+r^3+N\) by literal evaluation modulo \(j\), and
+\(j\mid\mathcal G_D(r)\). Their resultant is nonzero:
+the first polynomial is monic of degree three with zero
+quadratic coefficient, and \(\mathcal G_D\) has quadratic
+coefficient \(3D\ne0\). By irreducibility they cannot share
+a factor. Thus \(j\) is a divisor of a fixed nonzero
+polynomial-height integer. At fixed \(j\), compare the
+same irreducible score polynomial \(E\) with the end
+coefficient equation. For \(N_D\) the difference
+\(E-4(N_D-N)\) has nonzero \(v\) coefficient \(12Dj\);
+for \(N_C\) the \(rv\) term is nonzero. Their cubic
+\(r^3\) terms fix the only possible proportionality.
+Bézout finishes.
+
+The excluded \(D\)'s are a divisor-sized literal set
+at each fixed nonzero \(t\). A reducible monic cubic
+has an integral root \(r_0\), of polynomial height.
+Then \(f(D)-f(D+r_0)=t\) gives a true nonzero integer
+chord by ordinary-gap divisors, whether or not \(D+r_0\)
+is in the source. This is a per-level anchor statement;
+any aggregate deletion must use the actual rooted degree
+budget. In the full raw fixed-level application the
+marked \(D\)'s have at most \(M^{o(1)}n\) blocks by choosing
+\(C\) and recovering its companion score, so the paired
+eight-root sector is \(M^{o(1)}n^5\).
+
+Suppose an active irreducible edge has one prime \(\ell\)
+with \(v_\ell(N_C/N_D)\ne0\), and no end coefficient
+at any other active edge is divisible by \(\ell\).
+Also require the rational selected multipliers of other
+active edges to be \(\ell\)-units. The latter follows
+from both their integer leading and constant coefficients
+being units: a nonzero root with positive or negative
+valuation cannot solve such a polynomial, even if its
+linear coefficient is divisible by \(\ell\). The norm
+identity of Section 1 is then impossible. This is an exact
+private **end-coefficient** prime criterion, not a private
+ordinary \(h\)-prime claim. At a good rooted \(D\), requiring
+\(\ell\mid N_D\) or \(\ell\mid N_C\) costs at most
+\(M^{o(1)}(1+M^3/\ell)\) possible edges, by the individual
+coefficient lemma and the literal height \(O(M^3)\).
+Thus in a near-regular rooted graph of degree \(d\), a
+supplied prime \(\ell\gg M^3/d^\eta\) gives only
+\(M^{o(1)}d^\eta\) competing rooted edges. This can be
+used in a local forbidden-edge count when its other
+window/multiplicity hypotheses really hold. We do not
+force any such huge prime or an active irreducible
+selection from arbitrary high excess.
+
 [Exact regression](../experiments/check_support_b04_multiplier_norm_palette.js)
 checks literal coefficients, divisor divisibilities and the
 equal-center stratum on actual integer four-root edges.
