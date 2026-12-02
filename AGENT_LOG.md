@@ -1246,3 +1246,42 @@ Durable:
 ### New successor
 
 Stop varying P,Q,u inside the Choudhry two-anchor family. Search a genuinely multi-parameter fixed-level surface, or a union of distinct two-anchor families whose cross-family mixed records create one fixed A02 lifted target with superlinear support. The fixed-T divisor argument controls the number of individual conic families but does not control such mixed records; this is now the discriminating test.
+
+
+## A08.22 — two distinct depth-one Choudhry families still have no mixed records
+
+Built an exact same-level cross-family stress test at
+\[
+p=10711,\quad K=1456,\quad T=Kp=15595216.
+\]
+Two genuinely distinct coefficient pairs,
+\[
+(P,Q,S)=(-1138,1142,4),\qquad(-157,269,112),
+\]
+both give the same fixed level \(P^3+Q^3=T\), with \(v_p(T)=1\).
+
+At scale 3, the deterministic conflict thinning retains 132 parameters (113/19 by family), giving \(n=528\), \(M=883198\), \(M/n^2=3.1680\). All 139,128 unordered cube pair sums are distinct. Exactly 132 pair-pair records differ by \(T\), and **none is mixed-family**: each is one original parameter identity. Four orientations per record give 528 witnesses and \(R_p(T)=522\).
+
+Full ordered-chord audit:
+- 10,710 nonzero score rows, sizes 10--45;
+- 1,805,118 nonzero exact carries;
+- \(R_p(\pm T)=522\), every other carry support at most 8;
+- exact normalized energy
+\[
+\sum_{t\ne0}W_p(t)^2
+=0.14759723881354153\,n^{-2};
+\]
+- A02 split \(m=0,1,-1\) is \(336,76,116\);
+- all A07 generic conditions pass, primitive \(g,h\) are p-units, and \(v_p(D)=1\).
+
+Larger pair-sum scans at scales 5, 10, 20, 40 retain 203, 318, 457, 576 parameters, with \(M/n^2\) between 2.56 and 8.02. At every scale, all \(\binom n2\) cube pair sums are distinct, the number of fixed-\(T\) pair-pair records equals the retained parameter count, and no mixed-family record appears. Maximum active-row multiplicity is at most 4.
+
+This is a finite exact negative control, not an asymptotic theorem. It tests actual mixed-family records and is stronger than merely varying parameters within one conic.
+
+Durable:
+- notes/a08-two-family-cross-record-audit.md
+- checkpoints/a08-two-family-cross-record-audit.md
+- experiments/a08_two_family_cross_record_audit.py
+
+### Successor
+Search for a same-level \(T\) with three or more genuinely distinct coefficient families, then test whether their union can create non-Sidon cube pair sums with a superlinear intersection between the pair-sum set and its \(T\)-translate. The fixed-\(T\) divisor bound controls the number of families but does not yet control mixed records.
