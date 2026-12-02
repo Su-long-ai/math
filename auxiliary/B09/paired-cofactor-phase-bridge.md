@@ -374,6 +374,69 @@ of the complete line \(\mu=(S-g\lambda)/\rho\). The complete Jacobi identity doe
 
 The Legendre-character regression checks (5) for two nonzero \(S\) values and (6) for \(S=0\), at \(p=101\).
 
+## 8. Tensor Bessel form for A04's opposite-residue zero-sum pair
+
+Consider an A04 switched covariance atom, represented by two four-root transitions
+\[
+R_+=(x_+,y_+,z_+,w_+),\qquad
+R_-=(x_-,y_-,z_-,w_-),
+\]
+whose exact defects are
+\[
+t_+=\delta+pK,\qquad t_-=-\delta-pK.
+\]
+Thus their modular conic levels are \(\delta,-\delta\), and their quotient lifts sum to zero. Apply the nonzero-level construction separately to \(R_+\) and \(R_-\), obtaining phase coordinates
+\[
+(\lambda_+,\mu_+),\qquad(\lambda_-,\mu_-),
+\]
+row data \((g_\pm,\rho_\pm)\), and phase sums \(S_\pm\). Each transition lies on its own affine phase line
+\[
+\mu_\pm=\phi_\pm(\lambda_\pm)
+=\frac{S_\pm-g_\pm\lambda_\pm}{\rho_\pm}.
+\]
+The two maps \(\phi_+,\phi_-\) are permutations of \(\mathbb F_p\).
+
+For fixed internal row/level/phase-sum data, each transition has at most
+\[
+L=24(C+1)^4
+\]
+physical preimages, where \(M\le Cp\). Hence the paired eight-root code has at most \(L^2\) preimages. Partition the physical pairs into at most \(L^2\) classes so that
+\[
+(\lambda_+,\lambda_-,K)\longmapsto
+(\mu_+,\mu_-,-K)
+\]
+is injective on each class. This map is a product of two affine permutations and the sign permutation on the integer lift, so its kernel is a partial monomial unitary operator.
+
+Let \(\zeta_+\) and \(\zeta_-\) be the two physical transition coefficients. A04's exact switching identity gives the covariance coefficient as
+\[
+\zeta_+\zeta_-=A(R_+)\overline{B(R_-)},
+\qquad A=\zeta_+,\quad B=\overline{\zeta_-}.
+\]
+The additive Fourier phases cancel because
+\[
+e(\theta t_+)e(\theta t_-)=1.
+\]
+Consequently, for any unit-modulus phase multipliers \(\Phi_\pm,\Psi_\pm\), the same graph decomposition and Cauchy–Schwarz argument give
+\[
+\boxed{
+\left|
+\sum_{(R_+,R_-)\in\mathcal P}
+\zeta_+\zeta_-\,
+\Phi_+(\lambda_+)\overline{\Psi_+(\mu_+)}
+\Phi_-(\lambda_-)\overline{\Psi_-(\mu_-)}
+\right|
+\le
+\left(\sum_{\mathcal P}|\zeta_+|^2\right)^{1/2}
+\left(\sum_{\mathcal P}|\zeta_-|^2\right)^{1/2}.
+}
+\tag{7}
+\]
+There is no \(L\) or \(L^2\) loss: after partitioning, apply the tensor-product unitary bound on each class, then Cauchy–Schwarz across the classes. The original covariance normalization \(1/(N_gN_h)\) remains a fixed prefactor throughout; it is not replaced by crossed-row populations.
+
+This gives a local paired Bessel estimate for the exact opposite-residue, zero-sum-lift family, not just for the \(\delta=0\) four-root subcase. It is the strongest current B09 interface to A04/A01.
+
+**What is still open:** (7) has endpoint transition energies on its right-hand side. It does not yet show that summing these energies over all original row pairs and lift values is \(n^{-1+o(1)}\). The global sum must still use A02's exact transition code, A04's quotient-LCM dispersion, and A01's medium/small-row pruning without changing \(1/(N_gN_h)\).
+
 ## 8. Current decision and successor
 
 1. The original and switched Jacobi phases are tied by the exact product identity (1), and their sum is constrained by A02's pair-matrix identity (3).
