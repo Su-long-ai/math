@@ -1584,3 +1584,93 @@ so a bad unit level may impose all four conductor lanes simultaneously:
 \[
 C_{ad},C_{bc},D_{ab},D_{cd}<U=M/H.
 \]
+
+
+## UPDATE — complete unit three-matching / six-conductor skeleton
+
+The unit-level all-integer normal form now uses all three perfect matchings of
+the sorted roots, not only the previous same-sign and exterior-adjacent
+presentations.
+
+For
+[
+a<b<c<d,qquad
+epsilon=f(a)+f(d)-f(b)-f(c)=pm1,
+]
+the three complementary pairings satisfy
+[
+S(a,d)Q^+(a,d)-S(b,c)Q^+(b,c)=epsilon,
+]
+[
+D(c,d)Q^-(c,d)-D(a,b)Q^-(a,b)=epsilon,
+]
+and the new exact identity
+[
+D(b,d)Q^-(b,d)-D(a,c)Q^-(a,c)=epsilon.
+]
+
+Thus every one of the six unordered physical pairs belongs to a
+determinant-one complementary pair.
+
+For each edge (e={x,y}), its conductor
+[
+C_e=(L_e,Q_e)
+]
+satisfies
+[
+C_e=(L_e,f'(x))=(L_e,f'(y)).
+]
+Complementary/disjoint edges have coprime conductors.  Hence one prime can
+only occupy an intersecting family of edges of (K_4).
+
+- every non-triangular shared prime has a unique physical endpoint
+  provenance;
+- an odd conductor triangle forces its three roots to be (0modell)
+  and therefore (ellmidkappa);
+- so for (kappa
+e0), all triangle-prime support is fixed finite
+  (inside (2kappa));
+- for the pure cube, conductor triangles are a genuine separate branch.
+
+Every one of the six lanes gives a reciprocal congruence modulo (C_e^2)
+and has the uniform tail
+[
+#{C_ege C}ll M^eta n(1+M/C).
+]
+Therefore the excess-scale unit annulus may impose all six conductors
+(<U=M/H) simultaneously.
+
+A second theorem comes from the third matching.  With
+[
+u=c-a=p+q,quad
+Y=2u+h,quad X=2p+h,
+]
+the resultant surface has the symmetric norm form
+[
+3(Y^2-h^2)X^2-12mathfrak q^2
+=
+h(3hY^2+h^3+16kappa h-16	au).
+]
+Hence, outside a target-sized resonance,
+[
+m_{	au,h,u}ll M^eta.
+]
+So a bad unit level is simultaneously near-injective in
+[
+(h,p)quad	ext{and}quad(h,u=p+q).
+]
+
+Durable:
+- notes/a07-complete-unit-matching-conductor-skeleton.md
+- checkpoints/a07-complete-unit-matching-conductor-skeleton.md
+- experiments/a07_complete_unit_matching_checks.py
+
+### Current NEXT
+
+For (kappa
+e0), exploit the star/private six-lane CRT after deleting the
+fixed finite triangle support.  For (kappa=0), isolate the genuine
+conductor-triangle branch and test whether it can carry superlinear unit
+mass at critical height.  In both cases retain the signed A03 ((U,V))
+annulus and the two gap codes; do not regress to one-coordinate support
+arguments.
