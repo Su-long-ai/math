@@ -895,3 +895,8 @@ This extends the integrator's A08 fixed-\(\lambda\) linear boundary into the tra
 - nonzero second digit \(t/p\bmod p\);
 - \(p\)-unit physical roots, gaps and cofactors;
 - \(\gg n\) records and distinct integer cofactor determinants.
+
+
+### Executed Jacobi-phase regression
+
+The updated branch script was downloaded at the exact code SHA and rerun after adding (24). It exited successfully for all 12 progression primes: the integer \(\Omega_r\) polynomial identity, \(\Omega_r/g_r\equiv15/4\pmod p\), nonzero \(\Omega_r\), and pairwise distinct integer \(\Omega_r\) all passed on the selected root-disjoint records. The complete prior suite also remained green, including the 132 fixed-direction normal-form substitutions. This confirms the concrete family against the integrator's cofactor/row-color bridge; it does not prove any cycle cancellation or superlinear upper bound.
