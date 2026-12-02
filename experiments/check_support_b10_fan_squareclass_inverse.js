@@ -193,3 +193,18 @@ for(const H of [101n,401n,1601n]){
   check(N===fan.length*(fan.length-1)&&all.size===5*fan.length+7,'small class family is not dense');
   console.log('raw squareclass -1 saturation (unmarked)',String(H),fan.length,all.size,N);
 }
+
+// The first nonlinear column really has an odd zero after literal anchoring.
+// A nontrivial cube root of unity mod 7 supplies a simple zero in x, not y.
+{
+  const r7=7n, source=rawCubeRow(5n), other=rawCubeRow(2n*5n);
+  const [a,b]=source.l[0],[x,y]=other.l[0];
+  const derivative=54n*(2n*5n)**2n;
+  check((x-a)%r7===0n&&(b-y)%r7!==0n&&(derivative*(b-y))%r7!==0n,
+    'nonlinear actual projection product must have the explicit simple zero mod 7');
+  const [c,d]=source.l[1],[u,v]=other.l[1];
+  check((u-c)*(d-v)===-((u-c)**2n),'line product is exactly negative square');
+  const g=c-d,s0=c+d,s1=u+v,T=bin(source.l[1])-bin(other.l[1]);
+  check(g===u-v&&4n*T===3n*g*(s0*s0-s1*s1),'same-gap score factor');
+  console.log('actual nonlinear simple root and genuine line square exception');
+}
