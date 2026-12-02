@@ -414,74 +414,115 @@ while the zero auxiliary frequency remains
 \]
 Every fixed-shift contribution is below A05's \(\sqrt p/n^2\) allowance. This proves that the local degree, atom, hybrid \(L^2\), center-fibre, and fixed-shift estimates do not *formally* imply a small \(\beta=0\) value. The missing input must use the exact polynomial relation among physical roots / natural moments, or the superlinear cycle structure. The model is not asserted to lift to actual positive integer cubic records.
 
-## 10. Same-cycle Vieta branch gluing has only fixed-point switches
+## 10. Fixed-companion Vieta branch gluing (not B04's fixed-shape monodromy)
 
-This gives a first exact B04 cycle-composition criterion, using the actual shared graph vertices rather than independently sampled conic points.
+There is a valid cycle-gluing lemma for a **different slice** of the two-switch relation. It must not be confused with B04's fixed-shape correspondence.
 
 Let
 \[
 P(X)=aX^3+bX^2+cX+d,\qquad p\nmid 3a,
 \]
-and depress the cubic by \(u=X+b/(3a)\). Up to a constant and a nonzero scalar, the score is
+and depress by \(u=X+b/(3a)\). Up to a nonzero scalar and an irrelevant constant, write
 \[
 f(u)=u^3+\kappa u,
 \]
-which is odd. The Vieta reflection in the original coordinate is
+which is odd. The global Vieta reflection is
 \[
-\sigma(X)=-X-\frac{2b}{3a}\pmod p,
-\qquad
-\xi=-\frac{b}{3a}\pmod p
+\sigma(X)=-X-\frac{2b}{3a}\pmod p,\qquad
+\xi=-\frac b{3a}\pmod p.
 \]
-with fixed point \(\xi\).
 
-For one actual edge, let the companion chord be \(w\to w+r\), and let the graph chord be \(y\to x=y+\alpha r\), with \(r,\alpha\ne0\pmod p\). The modular score equality gives
+**Fixed-companion slice.** Hold the companion chord \(w\to w+r\) and the ratio \(\alpha\ne0\) fixed, and solve for the other chord \(y\to x=y+\alpha r\):
+\[
+f(y+\alpha r)-f(y)=f(w+r)-f(w).
+\]
+The equation in \(y\) is
 \[
 3\alpha y^2+3\alpha^2ry
 +(\alpha^3-1)r^2+\kappa(\alpha-1)-3w^2-3wr=0.
 \]
-Its two roots have sum \(-\alpha r\). Thus the other branch is exactly
+Its two roots sum to \(-\alpha r\). Hence the alternate graph chord is
 \[
-(x,y)\longmapsto(-y,-x)
+(x,y)\mapsto(-y,-x)
 \]
 in depressed coordinates, or
 \[
-(x,y)\longmapsto(\sigma(y),\sigma(x))
+(x,y)\mapsto(\sigma(y),\sigma(x))
 \]
-in the original coordinate. This reflection is independent of the edge's anchor, radius, and \(\alpha\); it preserves the modular score difference, gap, and cubic cofactor.
+in the original coordinate. This keeps the same companion chord and the same \(\alpha\).
 
-Now take one actual physical cycle with graph vertices \(x_1,\ldots,x_\ell\) (indices cyclic) and choose one of the two conic branches on each edge. Branch 0 uses the endpoint pair \(\{x_i,x_{i+1}\}\); branch 1 uses \(\{\sigma(x_i),\sigma(x_{i+1})\}\). At the shared vertex \(x_i\), two adjacent edges with the same branch glue automatically. If their branch choices differ, they can glue only if
+For a cycle whose graph vertices are \(x_1,\ldots,x_\ell\), and whose every edge is considered in this fixed-companion slice, a branch change at a shared vertex is possible only when that vertex is fixed by \(\sigma\):
 \[
-x_i=\sigma(x_i),\quad\text{i.e.}\quad x_i\equiv\xi\pmod p.
+x_i=\sigma(x_i)\iff x_i\equiv\xi\pmod p.
 \]
-Therefore the transition set of the cyclic binary branch word must be contained in
+If \(Z\) cycle vertices lie in that residue class, the number of stitchable cyclic branch words is exactly
 \[
-E_\xi=\{i:x_i\equiv\xi\pmod p\}.
+2\quad(Z=0),\qquad 2^Z\quad(Z\ge1).
 \]
-
-If \(Z=|E_\xi|\), the number of globally stitchable branch words is exactly
+Indeed, the transition set must be an even subset of the \(Z\) fixed vertices, and every such subset determines two branch words. For \(A\subset[1,M]\),
 \[
-\begin{cases}
-2,&Z=0,\\
-2^Z,&Z\ge1.
-\end{cases}
+Z\le\min\!\left(\ell,\left\lfloor\frac{M-1}{p}\right\rfloor+1\right).
 \]
-Indeed, the set of transition vertices must be an even-cardinality subset of \(E_\xi\); each such subset gives two branch words. In particular, if no graph vertex is the reflection fixed point, the only two stitched words are the all-original cycle and the all-reflected reversed cycle. No mixed-orientation monodromy exists.
+This is a correct bounded-pattern statement for the fixed-companion slice.
 
-For physical roots \(A\subset[1,M]\), one residue class modulo \(p\) contains at most
+**Scope correction relative to B04.** B04 instead fixes both
 \[
-\left\lfloor\frac{M-1}{p}\right\rfloor+1
+\alpha,\qquad L=(y-w)/r
 \]
-roots, so
+and lets \(W=3aw+b\) and \(W'=W+3ar\) vary along
 \[
-Z\le \min\!\left(\ell,\left\lfloor\frac{M-1}{p}\right\rfloor+1\right).
+A_2\Delta^2+3A_1W\Delta+3(\alpha-1)(W^2+D)=0.
 \]
-The A05 cycle length is \(O_\delta(1)\), hence the total number of modular branch patterns is \(O_\delta(1)\). If \(p>M\), then \(Z=0\) and only the two global patterns remain. Whether the reflected pattern lifts to \(A\) with the same exact \(t,T\) is a separate integer-carry question; replacing \(\sigma(x)\) by its positive residue representative changes the lift and cannot be treated as the same integer root.
+When a root \(\Delta\) changes, \(r\) changes and so does the companion chord \(w\to w+r\); the fixed \(L\)-shape is retained. The two roots in \(\Delta\) are therefore **not** the two roots in \(y\) from the fixed-companion quadratic above. The fixed-point gluing lemma does not classify B04's \(2^m\) fixed-\((\alpha,L)\) branch choices, does not remove its pure-cube multiplier identity \(\prod_i\mu_i=1\), and does not close the exact-lift problem. The earlier wording that presented it as a B04 monodromy criterion is withdrawn. B04's actual successor remains the exact positive-lift / non-cocyclic cycle trace in its checkpoint.
 
-The regression checks 1,000 random conic polynomials over \(\mathbf F_{10007}\), and enumerates all branch words for cycle lengths \(3,\ldots,8\) and every possible number \(Z\) of fixed-point vertices; the exact count above passes.
+The regression tests 1,000 random fixed-companion conics and all branch words for lengths \(3,\ldots,8\); it tests only the slice stated above.
 
-**B04 consequence:** composing the two Vieta branches alone cannot yield a new trace saving. The only modular branch changes are pinned to actual cycle vertices at the reflection fixed point, with a bounded branch-pattern count. The next nontrivial cycle invariant must therefore involve exact positive lifts/carries or a non-cocyclic label such as \(\Omega\) or \(\Delta_\square R\). This is a criterion on one actual cycle, not a claim that the scalar eighth is closed.
+## 11. B08 supplies a genuine depth-one cycle control, but not an A05 superlinear cell
 
-## 11. Cross-workstream compatibility snapshot
+B08 checkpoint 01 gives an exact \(P(X)=X^3\) fixture
+\[
+n=300,\quad A=\{300,600,\ldots,90000\},\quad
+p=51343,\quad t_0=4672213=91p.
+\]
+The actual scaled scalar level is
+\[
+t=300^3t_0=126149751000000,\qquad
+\kappa=t/p=2457000000\equiv32078\pmod p.
+\]
+Thus \(p\parallel t\), not merely \(p\mid t\). The eight records in the B08 length-eight witness have four distinct roots each, eight distinct four-root supports, a simple graph cycle, and 24 distinct physical roots after shared graph vertices are counted once. Both projective heights are at least \(58>\sqrt{51343}/4\), and the records share the exact level \(t\).
+
+This gives a useful depth-one negative control: \(p\parallel t\) alone does not force the high-height physical record graph to be a forest or matching. It remains a finite, linear-sized witness (76 unique supports in the full fixture), not a superlinear maximal-band cell; it does not establish the common primitive-matrix \(T\) and rainbow labels required by the A05 residual.
+
+For each of the eight records, set
+\[
+j=x-y,\quad J=z-w,\quad q=x^2+xy+y^2,\quad q'=z^2+zw+w^2,
+\]
+\[
+\alpha\equiv jJ^{-1}\pmod p,\quad
+u=(j-\alpha J)/p,\quad v=(q'-\alpha q)/p.
+\]
+The exact B02 digit identity \(t/p=uq-Jv\) holds record by record. The eight \((\alpha,J,q)\) values are pairwise distinct. The finite calibration is:
+
+| record \((x,y,z,w)\) in base units | \(\alpha\) | \(J\) (scaled) | \(q\) (scaled) |
+|---|---:|---:|---:|
+| (8,1,69,171) | 12584 | -30600 | 6570000 |
+| (8,100,251,278) | 1905 | -8100 | 977760000 |
+| (158,100,155,176) | 31781 | -6300 | 4568760000 |
+| (158,123,34,138) | 10367 | -31200 | 5357430000 |
+| (123,181,9,206) | 18244 | -59100 | 6313770000 |
+| (181,7,292,287) | 20572 | 1500 | 3066930000 |
+| (21,7,121,186) | 49763 | -19500 | 57330000 |
+| (21,1,63,170) | 11516 | -32100 | 41670000 |
+
+The fixed-companion Vieta alternative for \(X^3\) is \((x,y)\mapsto(-y,-x)\). It has no positive lift back into this same \(A\): if \(300i,300j\in A\) were related by reflection, then
+\[
+p\mid 300(i+j).
+\]
+Since \(p\nmid300\) and \(2\le i+j\le600<p\), this is impossible. This eliminates that alternate fixed-companion branch for this fixture, not the B04 fixed-\((\alpha,L)\) branches.
+
+The regression now checks the eight exact digit identities, \(p\parallel t\), the 8-cycle edge set, all 24 physical roots, and the absence of any reflected pair in \(A\).
+
+## 12. Cross-workstream compatibility snapshot
 
 ### A01–A09
 - **A01:** fixed-translation and endpoint-transition chirp frames are proved; the exact ΔC,ΔΤ Jacobi operator has √ p norm off the quadratic ΔΤ≡0 line, and the square-neutral exceptional line is physically paid. Phase-aligned rich-fan transfer is also proved. The remaining issue is the global β=0 / cross-shift aggregation, not a fixed-shift kernel.
@@ -498,17 +539,17 @@ The regression checks 1,000 random conic polynomials over \(\mathbf F_{10007}\),
 - **B01:** current log proves the low-height union estimate and correctly says the raw high-height split fails; the true-root-window fallback is live. The A08 ratio \(\alpha=211\) is fixed and low, so it does not settle the high-height sector.
 - **B02:** checkpoint 01 proves the single exact next digit \(\kappa=t/p=uq-Jv\), the fixed-radius pivot/singularity classification, and a supplied-coordinate fibre bound for fixed \((\alpha,J,Q,\kappa)\). It also proves the crossed-pairing expression for \(\kappa\) is dependent, not a second condition. The true zero-pivot records cost \(O(nM^{o(1)})\) across all anchors, so they can be removed from A05's \(n^{1+\gamma-o(1)}\) family without losing superlinearity. The unresolved object is the aggregate support/multiplicity of \((J,Q)\) over a whole \((p,t,\alpha)\)-cell; the fixed-coordinate bound cannot be summed without controlling that support.
 - **B03:** fixed-\(\alpha\) conic bounds do not count the moving exceptional locus with \(\alpha\) varying with the actual anchor; no B03 checkpoint exists yet.
-- **B04:** now has a large supply of actual A05 edge-disjoint rainbow cycles to test, each with its own same-\((p,t,T)\), same-lift, six-root witness and globally distinct integer \(\Omega\) available after thinning. It must compose on one actual cycle at a time; the A08 taxicab raw \(C_4\) still fails companion-root properness. No B04 checkpoint exists yet.
+- **B04:** checkpoint 01 proves the fixed-\((\alpha,L)\) quadratic correspondence, generic non-identity holonomy criterion, and pure-cube identity degeneration. The fixed-companion Vieta lemma in B10 is a different slice and does not resolve B04's branch choices. The live task remains exact-lift / non-cocyclic trace on one actual A05 cycle.
 - **B05:** now also proves a conductor-forest parent rule and the mixed local eighth / true-chord \(L^2\) interface with its repeat acceptance exponent. The arbitrary-input forest and uncovered intermediate spectrum remain open; this is still a separate Fourier-frequency carrier with no same-record transfer to A05.
 - **B06:** large-step normalized chord progressions are a different carrier; a bridge must retain the actual endpoints, quotient, and carries.
 - **B07:** its two-modulus open-repeat problem is explicitly not A01's near-\(n^2\) first-prime cell.
 - **B08:** must search variable-ratio, high-height exact integer records and distinguish cycles from matchings; do not duplicate A08's fixed-ratio affine family.
 - **B09:** has audited MPW and Rudnev--Wheeler and constructed a sharp \(n^3\) uncolored modular obstruction. It explicitly lacks the first-prime label and one common exact-\(t\) row, so only a colored/weighted same-record theorem can advance the main route.
 
-## 12. Next discriminating work
+## 13. Next discriminating work
 
 1. Keep the corrected A08 sign, common-\(T\), B02 \((J,Q)\), A02/A05 center, and constant-\(\chi_2(W_\square)\) regressions as permanent negative controls.
-2. B04 must compose the actual quadratic correspondences on one A05 rainbow cycle, with every endpoint and companion root retained. The Vieta branch alone is the universal reflection \((x,y)\mapsto(-y,-x)\), and carry-only holonomy is a coboundary; the next test must use a non-cocyclic coordinate such as integer \(\Omega\), mixed resultant, or a higher-cycle trace.
+2. B04 must compose its fixed-\((\alpha,L)\) correspondences on one A05 rainbow cycle, with every endpoint and companion root retained. Do not substitute the fixed-companion Vieta slice from §10. The next test must use exact positive lifts and a non-cocyclic coordinate such as integer \(\Omega\), mixed resultant, or a higher-cycle trace.
 3. Search for a theorem that distinguishes the A08 affine phase-coherent **matching** from the A05 superlinear **cycle-rich** family. A useful result must use the cycle's multiple actual records or the exact cubic moment variety; merely proving more fixed-\((\Delta C,\Delta\Tau)\) Weil bounds is insufficient.
 4. Continue B02 on aggregate \((J,Q)\)-support for those same A05 cycle edges. Its fixed-coordinate bound and pivot deletion are already affordable; do not count the crossed expression for \(t/p\) as a second digit.
 5. Transfer A02's hybrid \((\Delta C,W_\square)\) energy to \(\beta=0\) before absolute values, using the exact affine-center relation above. Any proposed argument must survive the A08 constant-character regression.
