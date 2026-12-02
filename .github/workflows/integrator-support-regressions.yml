@@ -1,0 +1,33 @@
+name: Integrator support regressions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "experiments/integrator_shared_anchor_jet_checks.py"
+      - "experiments/integrator_adjacent_cross_transition_row_checks.py"
+      - "experiments/support_*.js"
+      - ".github/workflows/integrator-support-regressions.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Shared-anchor formal jet identities
+        run: python experiments/integrator_shared_anchor_jet_checks.py
+      - name: Adjacent cross-transition row fibres
+        run: python experiments/integrator_adjacent_cross_transition_row_checks.py
+      - name: Oriented midpoint path decoder
+        run: node experiments/support_oriented_midpoint_paths.js
+      - name: Prescribed native turn modulus
+        run: node experiments/support_native_modulus_turns.js
+      - name: Global curved score chart
+        run: node experiments/support_global_curved_scores.js
