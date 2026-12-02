@@ -117,3 +117,14 @@ Test whether the physical rank-one endpoint coefficient, after fixing the origin
 ## Remaining global gap
 
 The local paired Bessel estimate is now proved, but its right-hand side contains endpoint-pair energies. It does not yet show that summing over all \((g,\rho,S)\) slices, with the original reciprocal row normalizations, reaches the required global \(n^{-1+o(1)}\) covariance. The next task is to sum these endpoint energies without replacing \(N_g,N_h\) by crossed-row sizes, and to compare the resulting expression with A04's quotient-LCM-disperse rich fan and A01's medium/small-row cross-carry endpoint.
+
+
+## 2026-12-02 — checkpoint 6: exact A01 row orientation
+
+- Aligned the four-root conic record with A01's chord rows. The original chords \((x,y),(z,w)\) lie in row \(g\) and have exact carry \(t\). The cross chords \((x,z),(y,w)\) lie in row \(h=-\rho\) and also have exact carry \(t\). Reversing both cross chords gives row \(\rho\) and carry \(-t\).
+- This confirms the B09 paired identity is a concrete four-root subconfiguration of the A01 cross-row carry geometry, and its reversed form has the zero-sum quotient lift. It is not the full general eight-root A04 covariance switch; that distinction is recorded explicitly.
+- The physical rank-one endpoint coefficient in the Bessel estimate is the same root product appearing in the original transition coefficient \(w_xw_w\overline{w_yw_z}\). The local bound is valid on each fixed \((g,h,S)\) slice; the global summation over \(t\), rows, and the A04 rich fan remains open.
+
+## Next
+
+Use the A01 definitions \(C_g(K)\), \(N_g\), and the A04 coefficient \(z_c(\alpha)\) to compare the B09 slice Bessel bound term-by-term with the actual off-diagonal covariance atom. Determine exactly which part of the general eight-root covariance is covered by this four-root special configuration, and whether the A02 fixed-outer code can supply the missing multiplicity control for the remaining part. Do not replace \(1/(N_gN_h)\) by crossed-row normalizations.
