@@ -470,3 +470,37 @@ numerator portion of split r=2; the small-numerator branch, split r=3
 one-place residual, ramified elliptic patterns, and the global weight-15/18
 continuum coverage still require work.  Do not infer full closure from the
 weight-16 low-genus reductions or from a finite sample of exponent shapes.
+
+
+### 2026-12-02 continuation — split r=2 upgraded to a full numerator pitch
+
+A stronger normalization argument supersedes the earlier square-root-only
+bound.  In the split rational-infinity quartic, choose a fixed integer
+(c) clearing (cG_2) and (c^2F_4).  At an actual integer pair ((x,s)),
+the relation (s=\alpha u+\beta) makes (psi) rational; hence
+((c\psi)^2=c^2F_4(x)\in\mathbb Z) forces (c\psi\in\mathbb Z).
+Therefore (U=cu=c\psi-cG_2(x)\in\mathbb Z).
+
+If (alpha=A/D,\beta=B/D) is a primitive common-denominator triple,
+put (g_0=\gcd(|A|,c)) and
+[
+A_0=A/g_0,\quad B_0=cB/g_0,\quad D_0=cD/g_0.
+]
+Then (D_0s-B_0=A_0U), the primitive-triple argument forces
+(gcd(A_0,D_0)=1), and all actual (s) lie in one residue class
+modulo the **full** effective numerator (A_0), not merely its
+square-root divisor.  For each (s), the integral quartic equation
+has at most two (x)-roots.  Thus
+[
+\#C(\mathbb Z)_{\rm actual}\ll1+L_u/A_0.
+]
+This closes the entire split r=2 one-place curve whenever (A_0\ge L_u),
+without any torsion assumption.
+
+Durable: `notes/a06-split-r2-integral-quartic-full-pitch.md`.
+The square-root and two-face-resultant notes remain valid intermediate
+derivations, but the full integral-quartic pitch is the bound to use.
+The true remaining r=2 blocker is now sharply the **small effective
+numerator** (A_0<L_u), where the denominator (D_0) can be large.
+Do not call the split r=2 branch closed until this range is paid.
+
