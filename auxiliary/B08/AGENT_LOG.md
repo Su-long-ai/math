@@ -14,15 +14,12 @@ This block supersedes any earlier stale summary below.
 - **Graph correction:** checkpoint 07's collapsed directed-DAG test was invalid for the A05 bipartite graph. Its DAG conclusion is withdrawn. Keep left/right vertex copies separate.
 - **Remaining gap:** the \(\sqrt p/4\) threshold has a finite \(C_{10}\) witness but no growing superlinear family. The polynomial threshold \(n^{\gamma/3-\theta}\) does have the A05 cycle-packing transfer. The next target is the number of distinct low-height line directions that can coexist in one heavy exact \((p,t,T,\eta)\) cell.
 
-Status: **OPEN** — a superlinear power-high two-switch cycle packing is now obtained conditionally from A05; the stronger asymptotic \\(\\sqrt p/4\\) threshold remains open.
+Status: **OPEN** — A05 now yields a superlinear power-high two-switch cycle packing; the stronger asymptotic sqrt(p)/4 threshold remains open.
 
 ## Current target
 
-For one exact nonzero integer level \(T\) and one prime \(p\mid T\), find or obstruct \(n^{1+\delta}\) distinct physical four-root supports whose two switch ratios
-\[
-\alpha=(x-y)/(z-w),\qquad \beta=(x-z)/(y-w)\pmod p
-\]
-both have projective height comparable to \(\sqrt p\). Require four distinct roots, full local first-prime units, distinct row colours, and actual rainbow cycles with private companion roots. Count unordered four-root supports, not the four role orientations.
+The strongest remaining asymptotic target is one exact \((p,t,T,\eta)\) cell with \(n^{1+\delta}\) distinct physical supports whose two switch heights are both at least a fixed positive multiple of \(\sqrt p\), with distinct rows and actual rainbow cycles. The current A05 transfer proves the weaker but still polynomial threshold \(H_1,H_2>n^{\gamma/3-\theta}\) and yields a superlinear edge-disjoint cycle packing. The finite C10 in checkpoint 08 meets the stronger \(\sqrt p/4\) threshold, but is not yet a growing family.
+
 
 ## Latest results
 
