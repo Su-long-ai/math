@@ -267,7 +267,41 @@ In particular, a family of size \(n^{1+\delta}\) must use
 \[
 |\Theta|\gg n^\delta,\qquad |\mathcal A|\gg n^\delta.
 \]
-This supplies B01 with a second direction coordinate: even if the gap ratio \(\alpha\) is low-height, the center slope \(\theta\) cannot be suppressed or reused across many branches. Transferring the joint \((\alpha,\theta)\) height and its charged windows into B01 remains OPEN. Combining at most \(3n\) anchor-slope pairs, at most two lines per pair, and at most one rational point on each nonsplit pair yields the unconditional fixed-transition-sum slice bound
+This supplies B01 with a second direction coordinate: even if the gap ratio \(\alpha\) is low-height, the center slope \(\theta\) cannot be suppressed or reused across many branches. Transferring the joint \((\alpha,\theta)\) height and its charged windows into B01 remains OPEN.
+
+### A two-lift pair cannot freeze inside one physical carry window
+
+Fix a split B03 branch, a primitive B01 direction \((k,m)\) with \(k\alpha\equiv m\pmod p\), and the actual anchor \(w\). On any physical carry window where the integer endpoint lifts are affine in \(r=z-w\), write
+\[
+x_0(r)=Xr+X_0,\qquad y_0(r)=Yr+Y_0,\qquad
+z_0(r)=w_0+r,\qquad w_0=\text{constant},
+\]
+with \(X,Y\in\mathbf Z\) lifting the two branch slopes. Let
+\[
+U(r)=\frac{k(x-y)-m(z-w)}p,\qquad
+V(r)=\frac{kq'-mq}p,
+\]
+where \(q=P[x,y]\) and \(q'=P[z,w]\) are the exact cubic divided differences. On this window \(U(r)\) is affine and \(V(r)\) is quadratic; their relevant coefficients are
+\[
+[r]U=\frac{k(X-Y)-m}{p},\qquad
+[r^2]V=\frac{a\bigl(k-m(X^2+XY+Y^2)\bigr)}p.
+\]
+If one exact pair \((U,V)\) occurred at three distinct radii in the same window, both polynomials would be constant. Hence
+\[
+k(X-Y)=m,\qquad k=m(X^2+XY+Y^2).
+\]
+Since \(m\ne0\), these imply
+\[
+X^3-Y^3=(X-Y)(X^2+XY+Y^2)=1.
+\]
+Fermat's exponent-three theorem leaves only \((X,Y)=(1,0)\) or \((0,-1)\), both with \(X-Y=1\), so \(\alpha=m/k=1\), contrary to the generic B03 chart.
+
+Therefore
+\[
+\boxed{\text{each fixed exact lift pair }(U,V)\text{ occurs at most twice per B03 carry window}.}
+\tag{B03.14}
+\]
+This is a local charged-window input, not a bound on the number of windows. It is compatible with A08.17 (where \(U\) is fixed but \(V\) varies) and isolates why a B03 moving branch cannot imitate a two-lift-frozen line on one window. The remaining cost is to sum the windows with B01's actual-record overlap charge. Combining at most \(3n\) anchor-slope pairs, at most two lines per pair, and at most one rational point on each nonsplit pair yields the unconditional fixed-transition-sum slice bound
 \[
 \boxed{
 \#\{\text{B03 records}:\Sigma=\Sigma_0\pmod p\}\le21n.
