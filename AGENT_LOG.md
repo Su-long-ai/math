@@ -978,6 +978,62 @@ Durable:
 
 Exact regression checked 210,681 local valuation configurations.
 
+### 30. The second-eliminant degeneracy is only the fixed-sum outer locus
+
+The root-free second eliminant
+[
+mathcal K_{012}(D_{01},D_{02})
+]
+is nonzero.  Its pullback can vanish identically only if the map
+[
+Phi:(y,z)mapsto(D_{01}(y,z),D_{02}(y,z))
+]
+is non-dominant.
+
+In inner symmetric coordinates (u=y+z,v=yz), write outer pair
+coordinates ((s_i,p_i)) and
+(alpha_i=s_i-s_0,eta_i=p_i-p_0).  Then
+[
+D_{0i}
+=-eta_i u^2+alpha_iuv+A_i u+B_i v+C_i.
+]
+If the outer coefficient points are non-collinear, the (u^2)
+coefficient of the Jacobian is
+[
+2(alpha_1eta_2-eta_1alpha_2)
+e0.
+]
+If they are collinear, parameterize their line by (t).  The two
+differences are an invertible linear transform of the linear/quadratic
+coefficients (L,Q) of (R(U(t),V)); their Jacobian has (v)-coefficient
+(-alpha^3), nonzero unless the line is vertical in ((s,p)).
+Therefore
+[
+Phi	ext{ non-dominant}iff s_0=s_1=s_2.
+]
+
+Since a nonzero (mathcal K) cannot vanish identically on a dominant
+image, the second-eliminant degeneracy forces all three outer pair sums
+to coincide.  There are at most
+[
+sum_s m_s^3le n^4
+]
+such ordered outer triples, while the marked graph forces
+(n^{6-o(1)}) rich three-row fans.  Thus the degenerate fans are negligible,
+and (n^{6-o(1)}) generic rich fans remain.
+
+This removes the second-eliminant algebraic-degeneracy branch at the full
+forced scale.  The remaining A04/A09 task is now the generic polynomial
+modulus incidence bound.
+
+Durable:
+- `notes/a04-second-eliminant-degeneracy-fixed-sum.md`
+- `checkpoints/a04-second-eliminant-degeneracy-fixed-sum.md`
+- `experiments/a04_second_eliminant_dominance.py`
+
+Exact regression passes for non-collinear, collinear-nonvertical, and
+fixed-sum cases.
+
 ## ABSORBED CROSS-WORKSTREAM RESULTS
 
 ### A02
