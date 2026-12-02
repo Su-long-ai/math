@@ -8,7 +8,7 @@ Continue with \(P(X)=X^3\) and
 \[
 A_n=\{n,2n,\ldots,n^2\},\qquad M=n^2.
 \]
-The actual level is \(T=n^3t_0\). Both switch ratios are required to have projective height at least \(\sqrt p/4\); all four gaps and both switch row colours are required to be \(p\)-units.
+The actual level is \(T=n^3t_0\). Both switch ratios are required to have projective height at least \(\sqrt p/4\); all four gaps, both row colours, and the main local first-prime invariants \(h,q,R,\Delta_{\\rm sec},\Omega\) are required to be \(p\)-units.
 
 | \(n\) | \(p\) | base \(t_0\) | \(t_0/p\) | \(M/p\) | high oriented records | unique foursets | joint shapes | min height | qualifying cycles |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
