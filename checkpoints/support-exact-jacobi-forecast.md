@@ -1,0 +1,8 @@
+# Exact Jacobi coordinates, not modular carry alone
+
+The main theorem remains OPEN. On the support-integration branch, two new tools apply to all nonzero true levels, not only primitive cube-root slopes:
+
+1. [Physical three-label quadric](../notes/support-physical-lorentz-planes.md): after one global O(n M^epsilon) gap resonance, each supplied exact plane is divisor-thin. All fixed nonzero three-coordinate differences are then divisor-thin. A genuinely linear tangent example survives the main first-prime/row/distinct-root criteria before removal.
+2. [Exact score forecasts](../notes/support-rational-score-forecasts.md): a fixed prime-level modular phase ratio and ANY single bounded-degree exact rational function forecasting Omega from the true score V give O(M^epsilon n) records at the critical scale. Degrees >=3 need no modular ratio; a genuine nonsquare nonsymmetric quadratic is the key new local case and uses both exact coordinates and a lopsided determinant bound.
+
+[Exact algebra, tangent sharpness and integral congruence regression](../experiments/support_lorentz_forecast_checks.js). The two notes contain proofs; the finite checks are not the exponent evidence. No general principle extracting the exact forecasting curves from all true records, a second coherent modular label, or a nonzero signed phase follows. Next: use the near-Sidon three-label geometry to test proposed cross-code coincidences, and attempt the irreducible implicit-conic extension on the same modular line (especially a rationally tilted affine parabola). Continue to distinguish first-prime and true-integer labels.
