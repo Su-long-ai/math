@@ -1,5 +1,11 @@
 # STATUS
 
+## Latest integrator checkpoint — 2026-12-02
+
+[Main-agent synthesis and exact next frontier](checkpoints/integrator-main-agent-synthesis-2026-12-02.md). The maximal-excess route is now a one-prime/one-carry cell with tiny rows, a fixed primitive determinant \(T\), a common lifted-root shift, and a packing of edge-disjoint fully rainbow cycles. Carry-only cycle phases telescope and are closed. The new [cofactor/row-color Jacobi bridge](notes/integrator-cofactor-row-color-jacobi-bridge.md) gives \(\Omega/g\equiv j/j'-j'/j\pmod p\), reducing each fixed phase ratio to at most two gap ratios. The scalar eighth remains **OPEN**; the live choices are fixed-\(T\) primitive-matrix incidence and a signed cofactor-chirp/cycle-trace estimate retaining \(1/N_g\) and exact lifts.
+
+Last updated: 2026-12-02 (UTC+8)
+
 ## Latest checkpoint: first-prime heavy marks are smooth generic secants
 
 [Generic first-prime smooth secants](checkpoints/generic-first-prime-smooth-secants.md): the one-prime heavy-mass inverse can be strengthened at no exponent cost. After shrinking only the fixed constant in the first-prime interval, the retained heavy records may be required to satisfy (p\nmid hqR) and a nonzero chord slope determinant (Delta=(x-y)(z-w)((z+w)-(x+y))). The two first chords lie on the same smooth projective finite-field score cubic; at most two singular score residues occur and their total normalized mass is negligible. Thus the remaining A01/A02 interface is a genuine cross-prime dispersion/incidence problem on smooth nondegenerate secants, not a singular/vertical cleanup. **Unrestricted scalar fifth scale and generic nonzero fixed levels remain OPEN.**
