@@ -333,3 +333,88 @@ The next discriminating target is now the genuinely superlinear case that A05/A0
 4. either prove a superlinear-support obstruction under those hypotheses or construct a non-affine depth-one counterfamily.
 
 The live global proof remains open; this checkpoint closes only the B02 local lift and identifies the exact next incidence problem.
+
+
+## 10. Third chart: the A02 primitive determinant is the same exact carry
+
+There is a third useful pairing, distinct from both difference charts. In the depressed coordinates used by A02, let
+\[
+f(X)=X^3+\mu X,\quad
+s_+=x+w,\quad r_+=y+z,
+\]
+\[
+A_+=x^2-xw+w^2+\mu,\qquad
+B_+=y^2-yz+z^2+\mu.
+\]
+Then
+\[
+t=f(x)-f(y)-f(z)+f(w)=s_+A_+-r_+B_+.
+\]
+Assume \(p\nmid r_+\), and put
+\[
+\lambda=s_+/r_+\pmod p,\quad
+m=(s_+-\lambda r_+)/p,\quad
+n=(B_+-\lambda A_+)/p.
+\]
+Since \(p\mid t\), \(n\) is an integer and the same exact next digit is
+\[
+\boxed{\frac tp=mA_+-r_+n.} \tag{13}
+\]
+This is precisely A02's pair-sum / primitive-determinant chart.
+
+The three gap carries are tied by the exact identities
+\[
+\boxed{
+\begin{aligned}
+p(U-u)&=(\alpha-1)J-(\beta-1)\ell,\\
+p(m-u)&=(\alpha-1)J-(\lambda-1)r_+,\\
+p(m-U)&=(\beta-1)\ell-(\lambda-1)r_+.
+\end{aligned}} \tag{14}
+\]
+Thus the three projective slopes satisfy the common residue constraint
+\[
+(\alpha-1)J\equiv(\beta-1)\ell
+\equiv(\lambda-1)r_+\pmod p.
+\]
+The A02 determinant chart is not a third independent \(t/p\) condition.
+
+There are also exact cofactor carry transitions from the two difference charts into the A02 chart. With
+\[
+q_{xy}=x^2+xy+y^2+\mu,\quad
+S_{xz}=x^2+xz+z^2+\mu,
+\]
+one has
+\[
+\boxed{
+p(n-v)
+=(\alpha-\lambda)q_{xy}
++(y+w)\bigl[(y-z-w)-\lambda(w-y-x)\bigr],
+} \tag{15}
+\]
+and
+\[
+\boxed{
+p(n-V)
+=(\beta-\lambda)S_{xz}
++(z+w)\bigl[(z-y-w)-\lambda(w-z-x)\bigr].
+} \tag{16}
+\]
+These follow by direct subtraction of the relevant quadratic chord cofactors. They retain the actual shared endpoints; no independent-root substitution is involved.
+
+### A08 three-chart calibration
+
+On the \(p=10007\), 88-record A08 family above, the A02 sum ratio is fixed as
+\[
+\lambda=8476.
+\]
+Its exact carries are
+\[
+m=-92785379400-2445r,
+\]
+\[
+n=-6061155r^2+106859049318000r
+-2716337518047475822080.
+\]
+For every selected physical record, the original, crossed, and A02 sum charts all return the identical integer \(t/p=p^2C_0\). The regression checks (13)–(16) on 1,000 randomized genuine integer records and on all 88 A08 records.
+
+**Strategic consequence.** B02 now supplies the exact carry transition into A02's physical primitive matrix. This is a useful coordinate bridge, but it must not be advertised as three independent congruences. The only possible gain comes from a theorem about the joint physical support of the three linked charts, especially under the common-\(T\), \(p\)-unit and tiny-row restrictions.
