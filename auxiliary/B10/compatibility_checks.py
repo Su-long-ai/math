@@ -195,7 +195,69 @@ for i in range(len(correct)):
 assert center_checks == 105
 
 # ---------------------------------------------------------------------------
-# 5. Reproduce and diagnose the plus-sign regression in the integrator bridge.
+# 5. The A08 physical affine family has a constant quadratic W_square phase.
+# ---------------------------------------------------------------------------
+Sv = sum(u*u for u in V)
+Qv = V[0]**2 - V[1]**2 - V[2]**2 + V[3]**2
+Cstar = 9 * ((Qv*Qv - Sv*Sv) // 4)
+assert Sv == 15864950 and Qv == 71820
+assert Cstar == -566305830877725
+phase_pairs = 0
+for i in range(len(affine)):
+    for j in range(i + 1, len(affine)):
+        r0, r1 = affine[i]["r"], affine[j]["r"]
+        X0, X1 = affine[i]["X"], affine[j]["X"]
+        _, _, Tau0, q0, _ = natural_record(X0)
+        _, _, Tau1, q1, _ = natural_record(X1)
+        zshift, yshift = Tau1 - Tau0, q1 - q0
+        Wsquare = 9 * ((zshift + yshift)//2) * ((yshift - zshift)//2)
+        dr, Rsum = r1 - r0, r1 + r0
+
+        # Exact polarized moment identities, reduced only after expansion.
+        assert Wsquare % P1 == (Cstar * (dr*Rsum)**2) % P1
+        assert zshift % P1 == (Sv * dr * Rsum) % P1
+        assert zshift % P1 != 0
+        assert pow(Wsquare % P1, (P1-1)//2, P1) == pow(Cstar % P1, (P1-1)//2, P1)
+        phase_pairs += 1
+assert phase_pairs == 4950
+
+# ---------------------------------------------------------------------------
+# 6. Abstract potential-code zero-mode stress test (not a physical counterexample).
+# ---------------------------------------------------------------------------
+n0 = 100
+m0 = n0*n0
+p0 = 10007
+atom0 = Fraction(1, 2*m0)
+mu0 = 2*m0*atom0
+assert mu0 == 1 and atom0 <= Fraction(1, n0*n0)
+
+# Records are indexed by i.  The scalar codes are potentials
+# C_i=i, A_i=i, B_i=2i, Sigma_i=i, Omega_i=0.
+# For every exact shift tau, connect i to i+tau when both are in range.
+# Then DeltaTau=tau, W_square=-2*tau^2, and Theta=-tau/3.
+nu_by_tau = []
+for tau in range(1, m0):
+    edge_count = m0 - tau
+    delta_A, delta_B = tau, 2*tau
+    delta_tau = (delta_A + delta_B)//3
+    Wsquare = -delta_A*delta_B
+    assert delta_tau == tau and Wsquare == -2*tau*tau
+    assert pow(Wsquare % p0, (p0-1)//2, p0) == pow((-2) % p0, (p0-1)//2, p0)
+    u_shift = tau
+    theta = Fraction(Wsquare, 6*u_shift)
+    assert theta == Fraction(-tau, 3)
+    # One target per source for each shift; center fibre is exactly one.
+    assert len({(i, i+tau) for i in range(edge_count)}) == edge_count
+    nu_by_tau.append(edge_count * atom0 * atom0)
+
+hybrid_energy = sum(value*value for value in nu_by_tau)
+zero_mode = sum(nu_by_tau)
+assert hybrid_energy <= Fraction(1, n0*n0)
+assert zero_mode == Fraction(m0-1, 8*m0)
+assert zero_mode > Fraction(1, 9)
+
+# ---------------------------------------------------------------------------
+# 7. Reproduce and diagnose the plus-sign regression in the integrator bridge.
 # ---------------------------------------------------------------------------
 wrong_plus = []
 for r in range(1, 101):
@@ -225,7 +287,7 @@ assert hplus10 == 268 and t10 % hplus10 == 96
 assert (x + w) * ap10 - (y + z) * bp10 != t10
 
 # ---------------------------------------------------------------------------
-# 6. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
+# 8. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
 # ---------------------------------------------------------------------------
 S = [
     (582162, 28906206),
@@ -311,4 +373,6 @@ print("plus-sign false group:", len(wrong_plus), "records; at r=10, gcd=268 but 
 print("A08 taxicab amplifier: 30 common-level records; max common (T,eta) fibre=2")
 print("raw C4 companion labels repeat:", companions)
 print("B02 supplied-coordinate calibration: alpha=211, 15 distinct (J,Q) codes")
+print("A08 physical affine switches: 4950 pairs share one quadratic W_square character")
+print("abstract potential-code model: hybrid L2 =", hybrid_energy, "but beta=0 =", zero_mode)
 print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
