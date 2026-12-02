@@ -318,7 +318,7 @@ The physical coefficient of one record has the exact pair factorization
 =(c_x\overline{c_y})\overline{(c_z\overline{c_w})}
 =\overline{(c_z\overline{c_x})}(c_w\overline{c_y}).
 \]
-For fixed \(g,\rho,S\), the line equation makes \(\mu=\phi(\lambda)\) a bijective function of \(\lambda\). The bounded-fibre proposition with fixed \(\delta\) gives at most 24 physical records for each \(\lambda\), since \(\mu\) is already determined by the line. Color each such fibre with at most 24 colors, obtaining subfamilies \(\mathcal R_1,\ldots,\mathcal R_{24}\) on which both \(\lambda\) and \(\mu\) are injective.
+For fixed \((g,\rho,\delta,S)\), the line equation makes \(\mu=\phi(\lambda)\) a bijective function of \(\lambda\). The bounded-fibre proposition with fixed \(\delta\) gives at most 24 physical records for each \(\lambda\), since \(\mu\) is already determined by the line. Color each such fibre with at most 24 colors, obtaining subfamilies \(\mathcal R_1,\ldots,\mathcal R_{24}\) on which both \(\lambda\) and \(\mu\) are injective.
 
 On one subfamily define
 \[
@@ -368,9 +368,9 @@ This is a potentially useful A01 cross-phase kernel.
 
 **Limitation:** the physical records occupy only a subset
 \[
-\Lambda_{g,\rho,S}\subseteq\mathbb F_p
+\Lambda_{g,\rho,\delta,S}\subseteq\mathbb F_p
 \]
-of the complete line \(\mu=(S-g\lambda)/\rho\). The complete Jacobi identity does not bound an arbitrary incomplete weighted sub-sum. The joint-code fibre bound controls multiplicity at each phase point, not the density or pseudorandomness of \(\Lambda_{g,\rho,S}\). A08 remains a mandatory warning against silently replacing the physical support by the whole line.
+of the complete line \(\mu=(S-g\lambda)/\rho\). The complete Jacobi identity does not bound an arbitrary incomplete weighted sub-sum. The joint-code fibre bound controls multiplicity at each phase point, not the density or pseudorandomness of \(\Lambda_{g,\rho,\delta,S}\). A08 remains a mandatory warning against silently replacing the physical support by the whole line.
 
 The Legendre-character regression checks (5) for two nonzero \(S\) values and (6) for \(S=0\), at \(p=101\).
 
