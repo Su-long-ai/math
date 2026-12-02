@@ -36,7 +36,7 @@ The row colours are
 \[
 g=P(x)-P(y)\pmod p,\qquad g_\times=P(x)-P(z)\pmod p.
 \]
-Retain only records with four distinct roots, all four gaps \(j,j',k,\ell\) nonzero mod \(p\), and both row colours nonzero. Both row equalities are checked exactly modulo \(p\).
+Retain only records with four distinct roots, all four gaps \(j,j',k,\ell\) nonzero mod \(p\), both row colours nonzero, and the full local first-prime package nonzero modulo \(p\):\n\[\nh=x-y-z+w,\quad q=x^2-y^2-z^2+w^2,\quad R=(x-y)(x-z)(w-y)(w-z),\n\]\n\[\n\Delta_{\\rm sec}=(x-y)(z-w)((z+w)-(x+y)),\quad \Omega=(x-y)Q_P(z,w)-(z-w)Q_P(x,y),\n\]\nwhere \(Q_P(u,v)=u^2+uv+v^2\). Both row equalities are checked exactly modulo \(p\).
 
 For a nonzero ratio \(a/b\), its projective height is
 \[
@@ -66,7 +66,7 @@ All records are actual integer quadruples. “high” counts oriented quadruples
 For every row of the table:
 
 - \(p\) is prime and divides the actual scaled level \(T=n^3t_0\);
-- the four actual gaps are \(p\)-units and both row colours are nonzero;
+- the four actual gaps, \(h,q,R,\\Delta_{\\rm sec},\\Omega\), and both row colours are \(p\)-units;
 - the number of joint shapes equals the number of high oriented records;
 - the maximum number of radius residues over one fixed \((\alpha,\beta,w\bmod p)\) shape is **1** (hence within the proved two-radius conic cut);
 - the distinct first-switch and crossed-switch row-colour counts are respectively (80,80), (70,70), (144,144), (222,222), (296,296), (124,124), and (430,430).
@@ -106,7 +106,7 @@ The eight companion pairs \((z,w)\) are
 (69,171),(251,278),(155,176),(34,138),
 (9,206),(292,287),(121,186),(63,170).
 \]
-All eight graph vertices and all sixteen companion roots are mutually distinct. Every edge uses a different four-root support. Both switch ratios on every edge have height at least
+All eight graph vertices and all sixteen companion roots are mutually distinct. Every edge uses a different four-root support. The invariants \(h,q,R,\\Delta_{\\rm sec},\\Omega\) are all nonzero modulo \(p\) on every edge. Both switch ratios on every edge have height at least
 \[
 \sqrt{51343}/4<58.
 \]
