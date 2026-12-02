@@ -60,7 +60,7 @@ for(const h of [2n,4n,10n]){
   eq(bb*U*U-aa*R*R,d*h,"same-role gap norm");
   const s=(bb*u*U-aa*r*R), ell=r*U-u*R;
   eq(s*s-aa*bb*ell*ell,h*h,"norm-one quotient");
-  if(!(ell>0n&&aa*bb*(bb*U*U)<=d*h*h*T))throw Error("ambient class product gate");
+  if(!(ell>0n&&aa*bb*(bb*U*U)*ell*ell<=d*h*h*T))throw Error("ambient class product gate");
   count++;
  }
  if(cls.size<80)throw Error("family does not visibly vary the recut classes");

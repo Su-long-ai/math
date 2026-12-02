@@ -86,9 +86,9 @@ Reducing modulo the coprime factors \(a r^2,b u^2\) gives \(A=a r R,\ B=b u U\) 
 \]
 Multiply each by \(b\) to get two nonzero norms in the same quadratic algebra with \(ab\). Hence the additional class gives a divisor-sized terminal fibre, even with signed roots. Another sufficient substitute is the class of the intrinsic leading discriminator \(\Delta_{\mathrm{lead}}=36K-3h^4\): if it is nonzero its given class yields \((6k)^2-\operatorname{sf}(\Delta_{\mathrm{lead}})v^2=3h^4\), also a nonzero norm. If \(\Delta_{\mathrm{lead}}=0\) then \(K\) is fixed already.
 
-## 4. Ambient fixed-shift terminal count \(M^{2/5+\eta}\) on positive roots
+## 4. Sharp ambient fixed-shift terminal exponent \(1/3\) on positive roots
 
-For fixed \(h\ne0\) the number of all four-distinct terminal rows of positive height \(M\) is \(O_{h,\eta}(M^{2/5+\eta})\). This is a separate small-shift bound, not uniform with a constant independent of growing \(h\). Swap the signed pairs if necessary to take \(h>0\), and orient the two same-side gaps \(A,B>0\); signs/order only cost constants. In the preceding decomposition \(a,b,r,u,R,U>0\). Positivity implies
+For fixed \(h\ne0\) the number of all four-distinct terminal rows of positive height \(M\) is \(O_{h,\eta}(M^{1/3+\eta})\), sharp up to the subpower loss by §3 for each fixed positive even \(h\). This is a separate small-shift bound, not uniform with a constant independent of growing \(h\). Swap the signed pairs if necessary to take \(h>0\), and orient the two same-side gaps \(A,B>0\); signs/order only cost constants. In the preceding decomposition \(a,b,r,u,R,U>0\). Positivity implies
 \[
  B<S_-=d b u^2-h,\quad A<S_+=d a r^2+h,
 \]
@@ -97,15 +97,18 @@ so \(U<du\) and \(R\le dr\) whenever \(ar\ge h\). If \(ar<h\) then \(S_-=d a r^2
  q=\frac{bu+r\sqrt{ab}}{(bU+R\sqrt{ab})/d}
    =\frac{b u U-a r R+(rU-uR)\sqrt{ab}}{h}>1 .
 \]
-The denominator has the same norm as the numerator by the two identities in §3. The inequality follows from \(U<du,R\le dr\). Its integer coefficient \(rU-uR\) cannot vanish: proportionality would force \(R=dr,U=du\) by the two nonzero norms. Thus \(q-q^{-1}\ge 2\sqrt{ab}/h\). Since the numerator is \(\le2bu\), this implies, for \(T=bU^2\),
+The denominator has the same norm as the numerator by the two identities in §3. The inequality follows from \(U<du,R\le dr\). Its integer coefficient \(rU-uR\) cannot vanish: proportionality would force \(R=dr,U=du\) by the two nonzero norms. Put \(\ell=rU-uR>0\) and \(j=b u U-a r R>0\), so the norm identity is
 \[
-                           ab\,T\ll_h S_+\ll M .       \tag{4}
+            j^2-ab\ell^2=h^2,\qquad q-q^{-1}=2\ell\sqrt{ab}/h .
 \]
-If \(T\le2dh\), both \(a,b=O_h(1)\) and both norms cost divisor-many. Otherwise \(aR^2=T-dh\asymp T\), so \(T\gg_h\max(a,b)\). In a dyadic region \(a\asymp A_0,\ b\asymp B_0,\ T\asymp L\), the number of \(R,U\) pairs is \(O(L/\sqrt{A_0B_0})\). For each pair the linear equation \(bU^2-aR^2=dh\) gives \(O_h(1+A_0 B_0/L)\) choices of \(a,b\), using \(\gcd(R,U)^2\mid dh\) in its integer progression. Count **distinct classes \(a,b\)**, not repeated attempts: trivially there are \(O(A_0B_0)\) choices. By (4) the bound per band is therefore
+Since the numerator of \(q\) is \(\le2bu\) and its denominator at least \(bU/d\), this yields the exact useful inequality
 \[
- \ll_h \min\{A_0B_0,\ M/(A_0B_0)^{3/2}+\sqrt{A_0B_0}\}
- \ll_h M^{2/5},
+                  ab\,T\,\ell^2\le d h^2 S_+\ll_h M,\qquad T=bU^2.        \tag{4}
 \]
-because \(A_0B_0\max(A_0,B_0)\ll_h M\). After fixing the class pair, both true norms again leave only \(M^{o(1)}\) records. The logarithmically many dyadic bands can be absorbed. Thus at critical height this exceptional raw dictionary is even sublinear for every fixed \(h\) (for projected \(t=0\) the only nonzero exceptional \(h\) satisfy \(h^2=-4\kappa\), hence are fixed for the given cubic). This still gives no uncolored bound on the nonterminal codegree or original unrestricted scalar eighth.
+If \(T\le2dh\), both \(a,b=O_h(1)\) and both norms cost divisor-many. Otherwise \(aR^2=T-dh\asymp T\), so \(T\gg_h\max(a,b)\).
+
+Let \(J=A_0B_0\) in a dyadic region \(a\asymp A_0,\ b\asymp B_0,\ T\asymp L\). First, the number of \(R,U\) pairs is \(O(L/\sqrt J)\). For each pair the linear equation \(bU^2-aR^2=dh\) gives \(O_h(1+J/L)\) choices of \(a,b\), using \(\gcd(R,U)^2\mid dh\) in its integer progression. This bounds the number of **distinct** class pairs \(a,b\) by \(O_h(L/\sqrt J+\sqrt J)\), irrespective of duplicate witness pairs. Second, (4) restricts \(\ell\ll_h\sqrt{M/(JL)}\). For each such \(\ell\), \(1\le j\ll_h\ell\sqrt J\), and the integer pair \((j,\ell)\) determines \(ab=(j^2-h^2)/\ell^2\), leaving only divisor-many ordered signed-factor choices (positive here). Thus the second class bound is \(M^{o(1)}O_h(M/(\sqrt J L))\). There is also the trivial \(O(J)\) class bound.
+
+When \(L\le\sqrt M\), use the first count to get \(O_h(\sqrt{M/J}+\sqrt J)\); when \(L>\sqrt M\), use the second and get \(M^{o(1)}O_h(\sqrt{M/J})\). Since \(J\max(A_0,B_0)\ll_h M\) by (4), \(\sqrt J\ll_h M^{1/3}\). For \(J\le M^{1/3}\) use the trivial count; for \(J>M^{1/3}\) each remaining bound is \(M^{1/3+o(1)}\). After fixing \(a,b\), both actual norms in §3 leave only \(M^{o(1)}\) records. Sum the logarithmically many dyadic bands. Thus at critical height this exceptional raw dictionary is sublinear for every fixed \(h\) (in projected \(t=0\) the only nonzero exceptional \(h\) satisfy \(h^2=-4\kappa\), so are fixed for the given cubic). This does not bound the uncolored nonterminal codegree or the unrestricted scalar eighth.
 
 [Exact regression](../experiments/check_support_intrinsic_cross_squareclass.js) checks the norm and terminal reconstruction on actual signed roots, the growing positive family, and the direct fourth-scale divisor read-back.
