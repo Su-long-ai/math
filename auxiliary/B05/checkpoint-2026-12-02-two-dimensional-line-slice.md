@@ -26,7 +26,7 @@ Let
 S(t,\beta)=\sum_{1\le k\le N}a_ke(\sigma t k^3+\beta k),
 \qquad \sigma\in\{-1,1\},
 \]
-where at most n coefficients are nonzero, \(|a_k|\le1\), and the support is contained in [1,N]. Fix any real slope lambda and intercept beta_0. Define
+with support contained in [1,N]. Write \(A_1=\|a\|_1\) and \(A_2=\|a\|_2\); in B05, \(A_1\le n\) and \(A_2\le\sqrt n\). Fix any real slope lambda and intercept beta_0. Define
 \[
 \mathcal H_8(W)=
 \int_{\mathbb T^2}1_{\{|S(t,\beta)|\ge W\}}|S(t,\beta)|^8\,dt\,d\beta.
@@ -39,35 +39,31 @@ we have
 \[
 \boxed{
 \int_{B_V^\lambda}|S(t,\lambda t+\beta_0)|^8\,dt
-\ll \frac{nN}{V}\,\mathcal H_8(3V/4).
+\ll \frac{N A_1}{V}\,\mathcal H_8(3V/4).
 }
 \tag{1}
 \]
 
-**Proof.** Since the sum has at most n nonzero terms,
+**Proof.** The transverse derivative obeys
 \[
 |\partial_\beta S(t,\beta)|
-\le2\pi\sum_{k\in\operatorname{supp}a}k|a_k|
-\le2\pi nN.
+\le2\pi\sum_{k\le N}k|a_k|
+\le2\pi N A_1
+\le2\pi N\sqrt n A_2.
 \]
-Choose \(\delta=cV/(nN)\) with a sufficiently small absolute c. For every t in \(B_V^\lambda\) and every \(|h|\le\delta\),
+Choose \(\delta=cV/(NA_1)\) with a sufficiently small absolute c. For every t in \(B_V^\lambda\) and every \(|h|\le\delta\),
 \[
 |S(t,\lambda t+\beta_0+h)-S(t,\lambda t+\beta_0)|
 \le V/4.
 \]
-Hence
-\[
-|S(t,\lambda t+\beta_0+h)|\ge3V/4
-\]
-and, because the line value is below 2V, its eighth power is at least a fixed constant times the eighth power on the line. Integrating h over an interval of length 2delta and then t gives
+Hence the shifted value is at least \(3V/4\), and its eighth power is at least a fixed constant times the eighth power on the line. Integrating h over an interval of length 2delta and then t gives
 \[
 \delta\int_{B_V^\lambda}|S(t,\lambda t+\beta_0)|^8dt
 \ll \mathcal H_8(3V/4).
 \]
-Since delta is comparable to V/(nN), (1) follows. The argument is uniform in the slope and intercept; the line may wrap around the torus.
+Since delta is comparable to V/(NA_1), (1) follows. The argument is uniform in slope and intercept; the line may wrap around the torus.
 
-This proof uses only the derivative in beta, so it does not pay for the slope lambda.
-
+For B05's bounded coefficients, \(A_1\le n\), recovering the factor nN/V. If coefficient amplitudes are smaller, the sharper \(NA_1/V\) loss is available.
 ## 3. Exact reduction of a fixed integer cubic to a line slice
 
 Let
@@ -103,18 +99,19 @@ This is the exact polynomial normalization needed for B05: no unproved assumptio
 Combining (1) and (2), for M~n² and N_P~_P M, a sufficient dyadic bound is
 \[
 \int_{\{|F|\asymp V\}}|F|^8
-\ll_P \frac{nM}{V}\,\mathcal H_8(cV).
+\ll_P \frac{M A_1}{V}\,\mathcal H_8(cV),
+\qquad A_1=\sum_{x\in A}|u_x|\le n.
 \]
 Thus the sum over high dyadic V is paid at the n^5 endpoint if
 \[
-\sum_{V\ge n^{2/3}}\frac{nM}{V}\,\mathcal H_8(cV)
+\sum_{V\ge n^{2/3}}\frac{M A_1}{V}\,\mathcal H_8(cV)
 \ll M^\epsilon n^5. \tag{3}
 \]
 Equivalently, at a single scale V, a sufficient target is
 \[
-\mathcal H_8(cV)\ll M^\epsilon\frac{n^4V}{M}.
+\mathcal H_8(cV)\ll M^\epsilon\frac{n^5V}{M A_1}.
 \]
-At M~n² this is \(M^\epsilon n^2V\).
+At M~n² and A_1~n this is \(M^\epsilon n^2V\). The coefficient-norm refinement can improve the threshold if A_1 is smaller.
 
 If only a 2D L^9 bound is available, then
 \[
@@ -123,10 +120,9 @@ If only a 2D L^9 bound is available, then
 and the line-shell transfer becomes
 \[
 \int_{\{|F|\asymp V\}}|F|^8
-\ll_P \frac{nM}{V^2}\|S\|_{L^9(\mathbb T^2)}^9.
+\ll_P \frac{M A_1}{V^2}\|S\|_{L^9(\mathbb T^2)}^9.
 \]
 This is a weaker fallback; the announced high-amplitude eighth-moment refinement is the more promising input.
-
 ## 5. Import status and next step
 
 - The line-slice transfer (1) and the cubic normalization (2) are proved here.
