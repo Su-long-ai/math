@@ -464,6 +464,29 @@ T(U_1)-T(V_1)=t_-.
 \]
 Thus the A04 opposite-residue, zero-sum-lift atom is exactly an A02 rectangle with fixed outer pair \(U_0,U_1\) and inner pair \(V_0,V_1\).
 
+The physical coefficient also becomes exactly rank one in these A02 variables. Define
+\[
+\mathsf B_\theta(a,b)
+=w_aw_b\,e\!\left(\theta(P(a)+P(b))\right).
+\]
+Then
+\[
+\zeta_+=\mathsf B_\theta(U_0)\overline{\mathsf B_\theta(V_0)},
+\qquad
+\zeta_-=\mathsf B_\theta(U_1)\overline{\mathsf B_\theta(V_1)},
+\]
+and therefore
+\[
+\boxed{
+\zeta_+\zeta_-
+=
+\bigl[\mathsf B_\theta(U_0)\mathsf B_\theta(U_1)\bigr]
+\overline{\bigl[\mathsf B_\theta(V_0)\mathsf B_\theta(V_1)\bigr]}.
+}
+\tag{8}
+\]
+The exact zero-sum lift is what cancels the total \(\theta\)-phase. This is the same physical rank-one coefficient product that A04 requires preserving.
+
 A02's generic fixed-outer code
 \[
 (\beta,b,\Delta_\square R,W_\square)
