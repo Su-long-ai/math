@@ -1,0 +1,10 @@
+'use strict';
+// Rational Taylor/divided-difference test on actual positive cubic rows with a common third prime.
+const G=(a,b)=>b?G(b,a%b):a<0n?-a:a,rat=(a,b=1n)=>{if(!b)throw Error('zero denominator');let g=G(a,b);if(b<0n)g=-g;return [a/g,b/g]},sub=(x,y)=>rat(x[0]*y[1]-x[1]*y[0],x[1]*y[1]),dv=(x,k)=>rat(x[0],x[1]*k),F=z=>-1458n-z**3n,mod=(x,r)=>(x%r+r)%r;
+function mrat(x,r){let a=mod(x[1],r);for(let j=1n;j<r;j++)if(a*j%r===1n)return mod(x[0]*j,r);throw Error('pole')}
+const U=i=>[9n*(6n*i**3n-1n),9n*(6n*i**3n+1n),54n*i*i],V=j=>[4n*(6n*j**3n-1n),4n*(6n*j**3n+1n),24n*j*j],ord=([a,b,c])=>a-b+c;
+function dd(z,A){let a=A;for(let l=1;l<z.length;l++)a=a.slice(1).map((v,i)=>dv(sub(v,a[i]),z[i+l]-z[i]));return a[0]}
+function vp(x,r){let w=0;while(x!==0n&&x%r===0n){w++;x/=r}return x===0n?1e6:w}
+const ck=(b,s)=>{if(!b)throw Error(s)},rs=[23n,31n,37n,43n],m=rs.reduce((a,b)=>a*b,1n),rows=[2n+m,2n+2n*m].map(U),zs=[3n+m,3n+2n*m,3n+3n*m,3n+4n*m,3n+5n*m].map(j=>V(j)[0]),H=rows.map(ord),Y=rows.map(u=>u[2]),g=G(H[0]-H[1],Y[0]-Y[1]),vals=zs.map(z=>sub(rat(F(z)*(z-Y[0]),H[0]-z),rat(F(z)*(z-Y[1]),H[1]-z))),ds=[3,4].map(k=>dd(zs.slice(0,k+1),vals.slice(0,k+1))),log=[];
+for(let r of rs){let h=mod(H[0]-zs[0],r);ck(h!==0n&&mod(F(H[0]),r)!==0n&&mod(H[0]-Y[1],r)!==0n,'input units');let j=mod((H[0]-H[1])/g,r),v=mod((Y[0]-Y[1])/g,r),hc=mod(H[0],r),yc=mod(Y[1],r),btwo=mod(-j*(hc-yc)*F(hc),r),bone=mod((j-v)*F(hc)+j*(hc-yc)*(-3n*hc*hc),r);
+let q=ds.map(d=>mrat(dv(d,g),r));for(let k of [3,4])ck(q[k-3]===mrat(rat(bone*h+BigInt(k+1)*btwo,h**BigInt(k+2)),r),'Hermite divided difference residue');let nval=Math.min(...ds.map(d=>vp(d[0],r)-vp(d[1],r)));ck(nval===vp(g,r),'exact local gcd');log.push([Number(r),vp(g,r),...q.map(Number)])}console.log(JSON.stringify({trueFronts:2,trueRears:5,distinctTrueZ:new Set(zs.map(String)).size,prime_gcd_v3_v4:log}));
