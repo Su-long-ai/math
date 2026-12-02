@@ -524,7 +524,21 @@ p\mid 300(i+j).
 \]
 Since \(p\nmid300\) and \(2\le i+j\le600<p\), this is impossible. This eliminates that alternate fixed-companion branch for this fixture, not the B04 fixed-\((\alpha,L)\) branches.
 
-The regression now checks the eight exact digit identities, \(p\parallel t\), the 8-cycle edge set, all 24 physical roots, and the absence of any reflected pair in \(A\).
+A separate, directly B04-aligned test fixes the B04 shape
+\[
+\alpha=(w-z)/(y-x),\qquad L=(z-x)/(y-x)
+\]
+on each of the eight stored records \((x,y,z,w)\), with \((X_i,X_{i+1},c_i,d_i)=(x,y,z,w)\). In the pure-cube correspondence, the actual \(\Delta=3(y-x)\) is one root; the other is
+\[
+\Delta_*=-3A_1WA_2^{-1}-\Delta.
+\]
+All eight \(A_2\)'s are nonzero, and the three alternative residues
+\[
+(x+\Delta_*/3,\ x+L\Delta_*/3,\ x+(\alpha+L)\Delta_*/3)\pmod p
+\]
+are outside \(A\bmod p\) in every case. Thus the second fixed-\((\alpha,L)\) branch has no physical lift on these eight edges. This is an edge-local finite check, not a common directed A05-cycle composition or an asymptotic identity-component exclusion; its exact residue table is in checkpoint 04.
+
+The regression now checks the eight exact digit identities, \(p\parallel t\), the 8-cycle edge set, all 24 physical roots, the absence of any fixed-companion reflected pair in \(A\), and all eight B04 fixed-shape alternate branches outside \(A\bmod p\).
 
 ## 12. Cross-workstream compatibility snapshot
 
