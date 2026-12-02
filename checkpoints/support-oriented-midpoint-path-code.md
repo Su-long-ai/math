@@ -1,0 +1,8 @@
+# Checkpoint — oriented midpoint path decoding
+
+- Main input audited: ff0c53f90ff3757f384c0ad2d7350ca4671610f3; A05 native physical graph at 1bd2c3dd46.
+- [Proof, assumptions and sign audit](../notes/support-oriented-midpoint-path-code.md). [Reproduce](../experiments/support_oriented_midpoint_paths.js) with Node, no dependencies.
+- Native \(+t\) fixed on left-to-right records, not fixed along traversal: levels alternate. The two adjacent midpoint half-increments are actual companion differences with zero additive offset.
+- At the **native** \(p=n^{2-o(1)}\) (not the independent smaller marked clique prime), thin at subpower cost so \(P\) is globally residue-injective; get nonzero distinct cross rows up to sign on every packed cycle, disjoint from the native row palette. Do not equate the two row populations or their weights.
+- All ten physical roots of a clean three-edge path recover to subpower from its two successive signed midpoint increments and starting sign, **without** any pinned root or absolute midpoint. The same true graph realizes at least \(n^{1+3\gamma-o(1)}\) such ordered pairs of increments, \(\gamma=\delta_*/4\).
+- Next discriminating estimate: control the weighted number of **actual consecutive increment pairs**, equivalently pairs of nonzero companion differences with their two inner companions forming an actual central edge, retaining original \(1/N_g\), not merely the cardinality of an a priori ambient integer menu. Native rows and cross rows cannot be treated as independent; arbitrary full signed trace and the unrestricted scalar eighth remain open.
