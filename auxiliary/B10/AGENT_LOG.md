@@ -4,7 +4,7 @@ Date: 2026-12-02 (UTC+8)
 Owner branch: research/aux-b10-compatibility-audit  
 Scope: Issue #20 only. This is an independent compatibility audit, not a proof of the unrestricted scalar eighth.
 
-**Status:** one key interface is now checked and corrected. The A08 critical-height family really does survive the A05 common-\((p,t,T)\)/common-lift selection at the sharp linear scale, but it is a matching, not a cycle. A second A08 construction has raw graph cycles, but those cycles fail the companion-root rainbow condition and do not survive a common-\((T,\eta)\) selector beyond two records. The maximal-band superlinear cycle implication remains intact and is the live hinge.
+**Status:** the A02/A05 affine-center dictionary is checked on the same records; the A08 constant-character obstruction and the B08 depth-one physical cycle are now permanent negative controls. A scope audit separated the fixed-companion Vieta reflection from B04's fixed-\((\alpha,L)\) correspondence; the earlier implication to B04 is withdrawn. No scalar-eighth closure is claimed. The maximal-band superlinear cycle / exact-lift interface remains the live hinge.
 
 ## 0. Live-state and source reconciliation
 
@@ -15,7 +15,7 @@ At this audit snapshot:
 - B01 has one durable file, auxiliary/B01/AGENT_LOG.md, at branch head a3b473db1a8e4717a9422894b8ef43b336cfe3dc.
 - B02 has now added checkpoint-01-second-digit-lift.md and second_digit_lift_checks.py at branch head 582b3ee62360595fe00b7fa19bb0b31554610e73.
 - B05 has now added AGENT_LOG.md, README.md, checkpoint-2026-12-02-charged-cover.md, and prime_cube_cover_regression.py at branch head 6c18721e55892ef7ce11ee85e72ea3f0b16e3bc4.
-- B03, B04, B06–B09 still have no files under their auxiliary/Bxx/ output directories at this recheck.
+- B04 now has CHECKPOINT-01.md plus its finite-field regression; B08 now has three checkpoints, an agent log, and two search scripts. B03, B06, B07, and B09 still have no files under their auxiliary/Bxx/ output directories at this recheck.
 - B10 is writing only under auxiliary/B10/. No other owner's log or global handoff was edited.
 
 Primary source pins:
@@ -31,6 +31,10 @@ Primary source pins:
 - B01 current log: B01 branch blob de072f72b2260af0416159cdb5bab72bfb29403c.
 - B02 exact second-digit checkpoint: B02 branch blob 7d2b5ed2d5a7e0229e1b99525eca8ffdc4594763.
 - B05 charged-cover checkpoint: B05 branch blob 0933d788389167f55313033c99356d94c8657c74.
+- B04 fixed-shape cycle correspondence: B04 branch blob 651bc45936d226411beb208d0277dacda08d36a0.
+- B08 actual high-height cycle fixture: B08 checkpoint-01 blob bf65bae4b6a2759664e1cb0daad80aaadfb8996c.
+- B08 scale / non-interval search: checkpoint-02 blob cd3b9f5ba0833ea216a95fa50ab175e7572f4517.
+- B08 same-anchor line-pencil obstruction: checkpoint-03 blob 41d8247cc315e85ab938ccc329c6e447377c9898.
 
 ## 1. Dependency ledger: what is and is not the same witness
 
@@ -543,7 +547,7 @@ The regression now checks the eight exact digit identities, \(p\parallel t\), th
 - **B05:** now also proves a conductor-forest parent rule and the mixed local eighth / true-chord \(L^2\) interface with its repeat acceptance exponent. The arbitrary-input forest and uncovered intermediate spectrum remain open; this is still a separate Fourier-frequency carrier with no same-record transfer to A05.
 - **B06:** large-step normalized chord progressions are a different carrier; a bridge must retain the actual endpoints, quotient, and carries.
 - **B07:** its two-modulus open-repeat problem is explicitly not A01's near-\(n^2\) first-prime cell.
-- **B08:** must search variable-ratio, high-height exact integer records and distinguish cycles from matchings; do not duplicate A08's fixed-ratio affine family.
+- **B08:** has a genuine (p\parallel t) high-height physical 8-cycle at linear support, plus a cycle-free control and failed non-interval scans. It must now search different integral basepoints on one level; the depth-one witness is a negative control, not a superlinear family.
 - **B09:** has audited MPW and Rudnev--Wheeler and constructed a sharp \(n^3\) uncolored modular obstruction. It explicitly lacks the first-prime label and one common exact-\(t\) row, so only a colored/weighted same-record theorem can advance the main route.
 
 ## 13. Next discriminating work
