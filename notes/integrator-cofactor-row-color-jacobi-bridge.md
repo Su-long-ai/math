@@ -110,9 +110,9 @@ The affine critical-height family in
 [A08's taxicab obstruction](https://github.com/Su-long-ai/math/blob/research/a08-counterexample-lab/notes/a08-critical-height-affine-taxicab-obstruction.md)
 is a sharp boundary for this bridge.
 
-Its direction is
+Its root-velocity direction is
 \[
-(a,b,c,d)=(289,78,2809,2808),
+v=(v_x,v_y,v_z,v_w)=(289,78,2809,2808),
 \]
 so the two chord gaps satisfy
 \[
