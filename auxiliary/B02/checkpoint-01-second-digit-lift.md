@@ -667,3 +667,93 @@ D=39068=4p,\quad
 The denominator is a \(p\)-unit. Thus \(p\parallel t_0\) is certified directly by the factorization, not inferred numerically. This also shows how the fixed-slope congruence \(j-4J=D\equiv0\pmod p\) coexists with a genuinely nonzero second digit. 
 
 The regression records the full integer construction, all 328 distinct root residues, the 82 score rows, the exact carry, the discriminants, and the nonzero Hensel pivots. The pure-cube case \(\mu=0\) remains distinct: §12 explains why its fixed-direction affine-line families are confined to the depth-three branch.
+
+
+## 14. Infinite positive-root depth-one family (strengthening §13)
+
+The single \(p=9767\) example extends to an explicit infinite family; the modulus need not be held fixed. Let \(p\) run over primes
+\[
+p\equiv2\pmod{35},\qquad p>1000,
+\]
+excluding the finitely many primes dividing \(4749\cdot147219\). There are infinitely many such primes by Dirichlet's theorem.
+
+Set
+\[
+U=2258,\quad V=2333,\quad
+A_1=\frac{2(72p+521)}{35},\quad
+A_2=U,\quad A_3=V,\quad
+A_4=-\frac{p-101152}{35},
+\]
+and
+\[
+\mu=\frac{3(494p^2-50656p-2505889)}{175}.
+\]
+The congruence \(p\equiv2\pmod{35}\) makes all four \(A_i\) and \(\mu\) integers. Direct substitution gives
+\[
+A_1-81A_2-100A_3+144A_4=0,
+\]
+\[
+A_1^2-9A_2^2-10A_3^2+12A_4^2=2\mu,
+\]
+and, for \(v=(1,9,10,12)\),
+\[
+F_\mu(A+rv)=F_\mu(A)=t_p
+\]
+for every integer \(r\), where \(F_\mu(X)=X_1^3-X_2^3-X_3^3+X_4^3+\mu(X_1-X_2-X_3+X_4)\), and
+\[
+\boxed{
+t_p=\frac{p(47p-4749)(2717p-147219)}{1225}.
+}
+\]
+Since \(p\nmid1225(47p-4749)(2717p-147219)\), we have \(p\parallel t_p\).
+
+To put every physical root in the positive integers, translate all four coordinates by
+\[
+H_p=\max(0,1-A_4),\qquad B_i=A_i+H_p.
+\]
+This simply conjugates the depressed cubic to the general monic cubic
+\[
+P_p(X)=(X-H_p)^3+\mu(X-H_p)
+=X^3-3H_pX^2+(3H_p^2+\mu)X+\text{constant};
+\]
+the four-term value \(t_p\), all root differences, and the exact carry identities are unchanged. The height of all selected roots is \(M_p\le 7p\) for sufficiently large \(p\).
+
+Now take \(1\le r\le L=\lfloor\sqrt p\rfloor\). Remove the at most six values where two of the four slots collide modulo \(p\). On the remaining parameters form the conflict graph: \(r\sim s\) if one of the four residues \(B_i+r v_i\) equals one of \(B_j+s v_j\) modulo \(p\). For each fixed \(r\), each ordered slot pair \((i,j)\) excludes at most one \(s\), since every \(v_j\) is a unit modulo \(p\). Thus the graph has maximum degree at most 16, and a greedy independent set \(R_p\) satisfies
+\[
+\boxed{|R_p|\ge (L-6)/17\gg\sqrt p.}
+\]
+The \(4|R_p|\) physical roots are pairwise distinct modulo \(p\).
+
+For every \(r\in R_p\), put
+\[
+(x,y,z,w)=(B_1+r,B_2+9r,B_3+10r,B_4+12r).
+\]
+The fixed switch is exact:
+\[
+j-4J=4p,\quad j=x-y,\quad J=z-w,
+\]
+so \(\alpha=4\) and \(u=4\). For
+\[
+q_p(a,b)=a^2+ab+b^2-3H_p(a+b)+3H_p^2+\mu
+\]
+the second carry
+\[
+v_r=\frac{q_p(z,w)-4q_p(x,y)}p
+\]
+is integral and satisfies
+\[
+\boxed{\frac{t_p}{p}=4q_p(x,y)-Jv_r,\qquad
+\frac{t_p}{p}\not\equiv0\pmod p.}
+\]
+All four roots and both cofactors are \(p\)-units for all sufficiently large \(p\), after discarding at most a bounded number of additional parameter values; the exact affine residue expressions show each excluded condition has at most a bounded number of roots in \(r\). The first-prime score \(g(r)=j q_p(x,y)\pmod p\) is a nonconstant cubic in \(r\) with leading coefficient \(-728\), a unit for \(p\equiv2\pmod{35}\). Hence each score has at most three preimages and
+\[
+|\{g(r):r\in R_p\}|\ge |R_p|/3\gg\sqrt p.
+\]
+
+Therefore, along an infinite sequence with
+\[
+M_p\asymp p,\qquad n_p=4|R_p|\asymp\sqrt p,
+\]
+there are \(\gg n_p\) genuine root-disjoint, fixed-\((p,t_p,\alpha)\), smooth-depth-one records with nonzero second digit. This is an asymptotic linear lower-bound family, not a superlinear counterexample. It decisively rules out any \(o(n)\) fixed-slope estimate under just the local B02 hypotheses, even for positive physical roots and \(p\parallel t\). The main successor must use additional cross-row reuse, common-\(T\) determinant structure, or cycle-richness; the linear matching boundary is now asymptotic rather than a one-prime artefact.
+
+The regression was extended to the first 12 primes in this progression. Direct exact-integer evaluation gave respectively 27, 34, 32, 40, 38, 36, 35, 38, 43, 43, 44, and 47 selected records, with four times as many distinct physical roots in each case. The smallest selected count divided by \(\sqrt p\) exceeded \(0.81\) in this finite sample; the proof guarantee above is the weaker uniform \(\gg\sqrt p\). These checks are finite corroboration only; infinitude and the greedy lower bound are proved by Dirichlet and the degree-16 conflict argument.
