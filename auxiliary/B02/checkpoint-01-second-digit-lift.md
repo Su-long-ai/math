@@ -1,0 +1,260 @@
+# B02 checkpoint 01 — exact second digit on a fixed-slope conic
+
+**Status:** the next-digit identity, its pivot/singularity classification, a fixed-coordinate injectivity bound, and the two-crossing dependency audit are proved. This is a local interface theorem, **not** a closure of the unrestricted scalar eighth.
+
+## Source pin and live context
+
+- Owned branch at start of this round: \`research/aux-b02-conic-lift\`, HEAD \`792af678b1bfa5c2c870be0521b5771879d0af8f\`.
+- Task protocol: \`auxiliary/2026-12-02/B02.md\`, blob \`17b72990be79e6ff362d183f715b27459bb75746\`.
+- Shared two-switch input: \`notes/support-two-switch-conic.md\`, blob \`9ff18d6cc5e3b40ef6aa1f3b21135f8ff383b776\`.
+- Main cofactor/row-colour bridge: \`notes/integrator-cofactor-row-color-jacobi-bridge.md\`, blob \`ce755e7b738a9f963859c08255d0130eecf398c6\`.
+- Current main synthesis: \`checkpoints/integrator-main-agent-synthesis-2026-12-02.md\`, blob \`0161eab201cb8911f7365708e095e6f4141bb5d4\`.
+- Relevant live owner heads read this round: A01 \`7f497bb\`, A02 \`675a4f6\`, A03 \`afe6d4f\`, A04 \`d2b2b67\`, A05 \`1bd2c3d\`, A06 \`8c182fc\`, A07 \`af04906\`, A08 \`5d75f13\`, A09 \`e49ca29\`.
+- Issues #1–#10 and their current branch logs were read. The global residual remains OPEN. A05's current bad cell is superlinear in tiny first-prime rows; A08 rules out a sublinear fixed-slope/fixed-\(\Omega/g\) fibre claim by a genuine linear family. This checkpoint therefore proves only a **supplied-coordinate fibre** statement, not an unconditional fixed-\(\alpha\) saving.
+
+Throughout, \(P(X)=aX^3+bX^2+cX+d\in\mathbb Z[X]\), \(a\ne0\), \(p>3\), \(p\nmid a\), and the physical roots lie in an interval of length \(M\). Write
+\[
+q(u,v)=a(u^2+uv+v^2)+b(u+v)+c,
+\qquad P(u)-P(v)=(u-v)q(u,v).
+\]
+For a record \((x,y,z,w)\), set
+\[
+j=x-y,\quad J=z-w,\quad q=q(x,y),\quad q'=q(z,w),
+\quad t=jq-Jq'.
+\]
+Assume \(p\mid t\), \(jJ\not\equiv0\pmod p\), and fix the canonical representative \(\alpha\in\{1,\ldots,p-1\}\) of \(j/J\bmod p\). Put
+\[
+\kappa=t/p,\qquad
+u=(j-\alpha J)/p,\qquad v=(q'-\alpha q)/p.
+\]
+
+## 1. Exact lift: there is one second digit, not two
+
+Direct expansion gives the integer identity
+\[
+\boxed{\kappa=uq-Jv.} \tag{1}
+\]
+Indeed,
+\[
+jq-Jq'=(\alpha J+pu)q-J(\alpha q+pv)
+=p(uq-Jv).
+\]
+Thus the residue \(\kappa\bmod p\) is the exact next digit of the original \(p\)-divisibility condition. The congruence \(q'\equiv\alpha q\pmod p\) is already forced by \(t\equiv0\pmod p\) and \(J\not\equiv0\pmod p\); it is not a second independent condition to count.
+
+Changing the integer representative \(\alpha\mapsto\alpha+hp\) changes
+\[
+(u,v)\mapsto(u-hJ,\ v-hq)
+\]
+and leaves \(uq-Jv=\kappa\) invariant. The exact carry is therefore representative-independent.
+
+## 2. Diagonalized Taylor lift on the anchored conic
+
+Fix the physical anchor \(w\), and write
+\[
+Y=y-w,\qquad r=z-w,\qquad x=w+Y+\alpha r+pu.
+\]
+The first-digit condition is
+\[
+F_\alpha(w,Y,r):=
+P(w+Y+\alpha r)-P(w+Y)-P(w+r)+P(w)
+\equiv0\pmod p. \tag{2}
+\]
+Choose residue representatives \(Y_0,r_0\) and write
+\[
+Y=Y_0+pv,\qquad r=r_0+ps.
+\]
+Set
+\[
+\bar x=w+Y_0+\alpha r_0,\quad
+\bar y=w+Y_0,\quad
+\bar z=w+r_0,
+\]
+and
+\[
+A=P'(\bar x),\quad B=P'(\bar y),\quad C=P'(\bar z).
+\]
+Since \(F_\alpha(w,Y_0,r_0)\) is divisible by \(p\), cubic Taylor expansion modulo \(p^2\) gives
+\[
+\boxed{
+\kappa\equiv
+\frac{F_\alpha(w,Y_0,r_0)}p
++(A-B)v+(\alpha A-C)s+A u
+\pmod p.
+} \tag{3}
+\]
+This is the full next-digit equation when the three physical lift digits \(v,s,u\) are all allowed to vary. Its coefficient vector is
+\[
+(A-B,\ \alpha A-C,\ A).
+\]
+
+### Fixed-radius chart and its pivot
+
+For the physical chart in which \(w,z\) (hence the actual \(r\)) are supplied, choose \(L\in\mathbb F_p\) and an integer representative, and write
+\[
+Y=Lr+pm,\qquad j=\alpha r+pu.
+\]
+With
+\[
+X=w+(L+\alpha)r,\qquad Y_*=w+Lr,
+\]
+put \(A=P'(X)\), \(B=P'(Y_*)\), and
+\[
+F_L(w,r)=P(X)-P(Y_*)-P(w+r)+P(w).
+\]
+Then the same exact second digit diagonalizes to
+\[
+\boxed{
+\kappa\equiv \frac{F_L(w,r)}p+A u+(A-B)m\pmod p.
+} \tag{4}
+\]
+The two lift variables are now explicit: \(u\) is the \(x\)-lift and \(m\) is the \(y\)-lift.
+
+- If \(A\ne0\), supplying \(w,z,y\) (so \(m\) is known) determines \(u\bmod p\), hence determines the physical \(x\)-lift uniquely whenever its admissible \(u\)-interval has length \(<p\). The interval length is at most \(2(M-1)/p\), so this holds in the critical regime \(p=M^{1-o(1)}\).
+- If \(A-B\ne0\), supplying \(w,z,x\) determines \(m\bmod p\), hence the physical \(y\)-lift uniquely under the same interval condition.
+- If a chosen pivot coefficient vanishes, its corresponding lift is genuinely free: \(A=0\) leaves \(u\) free but the \(m\)-pivot works if \(B\ne0\); \(A-B=0\) leaves \(m\) free but the \(u\)-pivot works if \(A\ne0\).
+- If neither pivot works, then \(A=B=0\). This is the fixed-radius Hensel-singular branch. Since \(P'\) is a nonzero quadratic modulo \(p\) and \(\bar x-\bar y=\alpha r\ne0\), \(\bar x,\bar y\) must be the two distinct critical residues of \(P'\). For fixed \(w,\alpha\), there are at most two ordered choices, hence at most two residue choices of \(r\) and \(L\). At the critical scale, each residue has only \(B_0:=1+M/p=M^{o(1)}\) physical lifts, so this exceptional chart costs at most \(O(B_0^3)\) records per anchor, i.e. \(M^{o(1)}\) per \(w\). If \(P'\) has a double root, this branch is empty because \(\bar x\ne\bar y\).
+
+When \(m,u\) are both unsupplied and \(A(A-B)\ne0\), equation (4) still has a one-dimensional tangent direction:
+\[
+(\Delta m,\Delta u)=(A,\,-(A-B))
+\]
+lies in its kernel. Thus one second digit does **not** determine both physical lifts. This is the free variable that must not be hidden by a dimension count.
+
+### The full three-coordinate singularity
+
+In (3), the entire lift differential vanishes exactly when
+\[
+A=B=C=0.
+\]
+Because \(P'\) has at most two roots and \(\bar x\ne\bar y\), this forces \(\bar z=\bar x\) or \(\bar z=\bar y\): a cross-endpoint collision. If all three residues \(\bar x,\bar y,\bar z\) are distinct, the full lift map is nonsingular and at least one of the three physical lift coordinates is a valid pivot. The fixed-radius singularity \(A=B=0\) can be regularized by allowing the \(r\)-lift \(s\) to vary when \(\alpha A-C=-C\ne0\).
+
+## 3. Geometric conic degeneracy is not the same as lift singularity
+
+Let
+\[
+\sigma=b/(3a),\qquad
+K=c/a-b^2/(3a^2),\qquad
+w_0=w+\sigma,\quad y_0=y+\sigma.
+\]
+After depressing the cubic, (2) is
+\[
+3\alpha(y_0+\alpha r/2)^2
+=(1-\alpha^3/4)r^2+3w_0r+3w_0^2+(1-\alpha)K. \tag{5}
+\]
+Write \(U=y_0+\alpha r/2\), \(A_2=1-\alpha^3/4\), and \(C_0=3w_0^2+(1-\alpha)K\). The discriminant of the quadratic on the right is
+\[
+D_\alpha(w)
+=9w_0^2-4A_2C_0
+=(\alpha-1)\{3(\alpha^2+\alpha+1)w_0^2-(\alpha^3-4)K\}. \tag{6}
+\]
+The projective conic matrix in \((U,r,1)\) has determinant \(-3\alpha D_\alpha(w)/4\). Hence \(D_\alpha(w)\ne0\) gives a smooth conic. For fixed \(\alpha\), \(D_\alpha(w)=0\) has at most two anchor residues unless it vanishes identically; the latter occurs exactly when
+\[
+K=0,\qquad \alpha^2+\alpha+1=0.
+\]
+In that exceptional pure-cubic/cube-root case, (5) splits into the two lines
+\[
+y_0+\alpha r/2=\pm\alpha(w_0+r/2),
+\]
+equivalently
+\[
+(y_0=\alpha w_0,\ x_0=\alpha z_0)
+\quad\text{or}\quad
+(x_0=-\alpha w_0,\ y_0=-\alpha z_0).
+\]
+This is a **geometric** degeneration, not automatically a Hensel-singular lift. In this identically split case \(P'(X)=3aX^2\); since \(\bar x-\bar y=\alpha r\ne0\), \(A,B\) cannot both vanish. Thus the fixed-radius second digit still has a pivot on both split lines. More generally, \(D_\alpha(w)=0\) must not be discarded wholesale: only the actual zero-pivot locus in (3) or (4) is Hensel-singular.
+
+## 4. Supplied-coordinate injectivity theorem
+
+Fix \(\alpha\), a nonzero physical gap \(J=z-w\), an exact first-chord cofactor \(Q=q(x,y)\), and the exact quotient \(\kappa=t/p\). Then every record in this fibre has
+\[
+j=\alpha J+pu,\qquad
+q'=\frac{jQ-p\kappa}{J},
+\qquad
+J\mid uQ-\kappa. \tag{7}
+\]
+Let \(d=\gcd(Q,J)\). If \(d\nmid\kappa\), the fibre is empty. Otherwise \(u\) lies in one residue class modulo \(|J|/d\). Since \(|j|\le M-1\), its admissible interval has length at most \(2(M-1)/p\). Therefore the number of possible \(u\)'s is at most
+\[
+1+\frac{2(M-1)d}{p|J|}.
+\]
+For each \(u\), both \(j\) and \(q'\) are fixed. For fixed \(j,Q\), the equation
+\[
+q(y+j,y)=3ay^2+(3aj+2b)y+(aj^2+bj+c)=Q
+\]
+has at most two integer solutions. For fixed \(J,q'\), the analogous equation for \(w\) also has at most two. Consequently
+\[
+\boxed{
+\#\{(x,y,z,w):(\alpha,J,Q,\kappa)\text{ fixed}\}
+\le
+4\left(1+\frac{2(M-1)\gcd(Q,J)}{p|J|}\right).
+} \tag{8}
+\]
+This is a genuine fixed-coordinate injectivity bound. In particular it is \(O(1+M/p)=M^{o(1)}\) at the live first-prime scale. It does **not** bound the number of distinct \((J,Q)\) fibres in a whole \((p,t,\alpha)\)-cell; that aggregate support is still open. The bound is compatible with A08's sharp linear fixed-slope family.
+
+## 5. Two crossing descriptions: second digits are dependent
+
+The crossed pairing is
+\[
+k=x-z,\quad \ell=y-w,\quad
+S=q(x,z),\quad S'=q(y,w).
+\]
+It has the same exact scalar:
+\[
+t=jq-Jq'=kS-\ell S'. \tag{9}
+\]
+On the finite crossed chart \(\ell\not\equiv0\pmod p\), let \(\beta=k/\ell\bmod p\) and write
+\[
+k=\beta\ell+pU,\qquad S'=\beta S+pV.
+\]
+Then
+\[
+\boxed{\kappa=US-\ell V.} \tag{10}
+\]
+But (10) is **not** a second independent next-digit condition: subtracting (1) and (10) gives exactly
+\[
+uq-Jv-(US-\ell V)
+=\frac{jq-Jq'-(kS-\ell S')}{p}=0.
+\]
+The numerator vanishes identically for the same four roots. Counting (1) and (10) as two independent congruences would double-count the single scalar \(t/p\).
+
+The gap carries are themselves linked by
+\[
+\boxed{p(U-u)=(\alpha-1)J-(\beta-1)\ell.} \tag{11}
+\]
+The cofactor carries obey another exact compatibility. With \(d_0=z-y\),
+\[
+S-q=d_0\{a(x+y+z)+b\},\qquad
+q'-S'=d_0\{a(y+z+w)+b\},
+\]
+so
+\[
+\boxed{
+p(v-V)
+=(\beta-\alpha)q
++d_0\{\beta[a(x+y+z)+b]+a(y+z+w)+b\}.
+} \tag{12}
+\]
+Equations (11)–(12) are root-coordinate compatibility identities, not extra \(t/p\) conditions. The projective chart \(\ell=0\) is handled by swapping the crossed numerator/denominator; the exact identity (9) remains valid.
+
+**Conclusion of the crossing audit:** there is one exact second digit \(\kappa\), with two coordinate descriptions. Any future gain must come from independently supplied physical coordinates or an aggregate incidence theorem, not from counting both expressions for \(\kappa\).
+
+## 6. Regression and exponent ledger
+
+The standard-library regression is in \`second_digit_lift_checks.py\`. It checks the Taylor expansion, both crossing carry identities, the conic discriminant, the full singular-locus classification, the identically split lines, and the supplied-coordinate fibre bound.
+
+Observed exact checks:
+- 239 randomized integer-lift / crossing records;
+- 47,556 conic-discriminant identities;
+- 39,580 finite-field singular-locus checks;
+- 1,570,696 identically-split-line checks;
+- exhaustive physical fibre audits at \((p,M)=(5,5),(7,7),(11,11),(13,13),(7,10),(11,15)\); all tested \((\alpha,J,Q,\kappa)\)-fibres had size \(1\), within (8).
+
+These are regressions, not an asymptotic proof; the proof of (3), (8), and the crossing dependencies is algebraic and exact.
+
+## 7. What remains open and the next test
+
+1. **Aggregate support:** on one fixed \((p,t,\alpha)\)-cell, bound or construct the number of distinct physical mixed labels \((J,Q)\). Equation (8) reduces record multiplicity to this support, but does not bound the support itself.
+2. **A08 calibration:** test the linear affine extremizer against the \((J,Q)\) code; do not seek \(o(n)\) fixed-\(\alpha\) fibres.
+3. **Crossing incidence:** use (11)–(12) jointly with the actual root set and A01/A02's near-injective exact codes. Do not reuse (10) as an independent \(t/p\) constraint.
+4. **Singular/short-gap split:** isolate \(A=B=0\), short \(J\), and large \(\gcd(Q,J)\) explicitly; compare the remaining gcd mass with A07's derivative-conductor and A05's fixed-\(T\) primitive-matrix selections.
+
+The next discriminating experiment is to enumerate/construct critical-height sets with a fixed \((p,t,\alpha)\), and measure the support and multiplicity of \((J,Q)\), while retaining four distinct roots and the genuine first-prime units. A power-saving support theorem or a superlinear counterfamily would decide whether this local lift interface advances the main residual.
