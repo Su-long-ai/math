@@ -58,3 +58,20 @@ Durable:
 ### Updated successor
 
 Search for even-cycle pairs with the same exact \((p,t,T,\eta)\), one shared graph anchor, and progressively fewer reused companion roots. Then test whether nonzero commutator jets persist across a growing family; any aggregate application must retain the original \(1/N_g\) weights and integer \(\Omega\).
+
+
+## Checkpoint 06 — alternating even cycles, common native cell, and nonzero cubic commutator
+
+- Found two native-edge-disjoint \(C_4\)'s for \(P=X^3+X\), both based at graph anchor \(84\), with exact common \(p=59\), \(t=159182=59\cdot2698\), ordered \((g_0,h_0)=(1,2)\), \(T=79591=59\cdot1349\), and \(\eta=0\). Every primitive entry \(s,r,a,b\) is a \(p\)-unit.
+- The traversal signs are exactly \((-t,+t,-t,+t)\) on both cycles. The exact midpoint identity \(D_i=(\Sigma_{i+1}-\Sigma_i)/2\) holds on all eight turns; their common gcd is \(m=2\), and every turn is a \(p\)-unit.
+- All eight physical switch-conic points and local branches are verified. The B04 labels \(g,\rho,\Omega/g,\beta,\alpha\) are rainbow; the tangent-refined pair \((\Omega/g,\ell)\) is rainbow even though \(\ell\) alone repeats once on the second cycle.
+- At the common anchor, \(F=3x+36x^2+39x^3+23x^4+15x^5\) and \(G=3x+36x^2+20x^3+8x^4+16x^5\) modulo \(59\). Here \(\kappa_2=0\), but the first active coefficient is \(\kappa_3=31\), and the commutator is \(x+31x^3+48x^4+9x^5+O(x^6)\).
+- The A05 coordinates \(A,B,C,R,\Omega,N\) are rainbow on each cycle, but \(h\) repeats (F: \(7,7,1,-11\); G: \(19,25,-11,-11\)). This is not yet a full A05-packed cycle pair. The two cycles share graph vertex \(84\) and physical roots \(\{43,71,84,101\}\); they are edge-disjoint.
+
+Durable:
+- \`auxiliary/B04/CHECKPOINT-06-ALTERNATING-EVEN-CYCLE-HIGHER-JET.md\`
+- \`auxiliary/B04/experiments/b04_alternating_even_shared_anchor_higher_jet.js\`
+
+### Updated successor
+
+Move to the next allowed even length while retaining the same exact native \((p,t,g_0,h_0,T,\eta)\) and alternating-turn encoding; remove the \(h\)-collision and count the common-selector cycles whose first active commutator jet vanishes. Keep the \(1/N_g\) normalization and integer \(\Omega\) in any aggregate argument. No scalar-eighth closure is claimed.
