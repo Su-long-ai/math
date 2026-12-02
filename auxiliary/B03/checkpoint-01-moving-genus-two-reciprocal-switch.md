@@ -152,28 +152,49 @@ After the depressed translation,
 \]
 This is a polynomial of degree at most three in \(r\).
 
-It cannot be constant. Indeed, if all its nonconstant coefficients vanished, using (B03.4) and \(v\ne0\) gives
+Put
 \[
-m^3=1,\qquad 2\alpha u=\varepsilon m^2,\qquad
-(\alpha-m)(3-\alpha S)=0.
-\tag{B03.9}
+m=u+\alpha/2,\qquad n_0=u-\alpha/2.
 \]
-For \(\varepsilon=1\), the second equation and \(u=m-\alpha/2\) give \(m=\alpha\), hence \(u=\alpha/2\); (B03.4) then forces \(\alpha^3=1\), so \(\alpha=1\) or \(S=0\), both excluded.
-
-For \(\varepsilon=-1\), if \(m=\alpha\), the second equation gives \(2\alpha^2=0\), impossible for \(p>3\). Otherwise the third equation gives \(\alpha S=3\), hence
+A direct factorization gives the much stronger exact identity
 \[
-\alpha^2+2\alpha+3=0,\qquad u^2=\frac1{4\alpha^2}.
+\boxed{
+m^3-n_0^3
+=\alpha\left(3u^2+\frac{\alpha^2}{4}\right)=1
+\quad\text{in }\mathbf F_p.
+}\tag{B03.9}
 \]
-The second equation now gives \(2\alpha u=-m^2\), so \(m^2=\pm1\). Since \(m^3=1\), \(m^2=-1\) would force \(p=2\); thus \(m=1\), \(u=-1/(2\alpha)\). But \(m=u+\alpha/2=1\) gives \(\alpha^2-2\alpha-1=0\), which together with \(\alpha^2+2\alpha+3=0\) again forces \(p=2\). Contradiction.
+The slope-pair locus \(m^3-n_0^3=1\) is the affine part of the smooth plane cubic \(M^3-N^3=Z^3\), hence has genus one for \(p>3\). Also \(n_0\ne0\): otherwise \(m=\alpha\), \(\alpha^3=1\), and \(\alpha\ne1\) forces \(S=0\), contradicting (B03.1).
 
-Therefore every rational B03 line branch has a nonconstant \(\Sigma(r)\) polynomial of degree at most three. Every prescribed residue \(\Sigma_0\) meets each such branch in at most three radii. Combining at most \(3n\) anchor-slope pairs, at most two lines per pair, and at most one rational point on each nonsplit pair yields the unconditional fixed-transition-sum slice bound
+The leading coefficient of \(\Sigma(r)\) in (B03.8) is
+\[
+2a(1-m^3)=-2a n_0^3\ne0.
+\]
+Thus \(\Sigma(r)\) is always a genuine cubic, not merely a nonconstant polynomial of degree at most three. Every prescribed residue \(\Sigma_0\) meets each rational branch in at most three radii.
+
+There is also an arithmetic height consequence. Choose centered integer lifts \(\widetilde m,\widetilde n_0\) of \(m,n_0\). If
+\[
+2H^3+1<p,\qquad |\widetilde m|,|\widetilde n_0|\le H,
+\]
+then the congruence \(m^3-n_0^3=1\pmod p\) is an integer equality. Factoring gives
+\[
+(\widetilde m-\widetilde n_0)
+(\widetilde m^2+\widetilde m\widetilde n_0+\widetilde n_0^2)=1.
+\]
+The only integer solutions are \((\widetilde m,\widetilde n_0)=(1,0),(0,-1)\), both having \(\alpha=m-n_0=1\), excluded here. Consequently every generic rational B03 branch satisfies the affine slope-height lower bound
+\[
+\boxed{
+\max(|\widetilde m|,|\widetilde n_0|)\gg p^{1/3}.
+}\tag{B03.10}
+\]
+This is an affine height statement for the two line slopes; it is not yet the projective-height theorem for the original gap ratio in B01. Transferring it into B01's charged window covering is the next arithmetic task. Combining at most \(3n\) anchor-slope pairs, at most two lines per pair, and at most one rational point on each nonsplit pair yields the unconditional fixed-transition-sum slice bound
 \[
 \boxed{
 \#\{\text{B03 records}:\Sigma=\Sigma_0\pmod p\}\le21n.
 }
-\tag{B03.10}
+\tag{B03.11}
 \]
-This uses no restriction on the reciprocal list and does not need \(t\) to be fixed beyond \(p\mid t\). It is a slice bound, not a sum over all possible \(\Sigma\).
+This uses no restriction on the reciprocal list and does not need \(t\) to be fixed beyond \(p\mid t\). It is a slice bound, not a sum over all possible \(\Sigma\). Do not replace A03's exact \(\Sigma\) by its residue in the main signed cancellation; the residue bound is only a local incidence cut.
 
 With a reciprocal list as well, each line contributes at most
 \(\min(|\mathcal B_{W,\alpha}|,3)\), so the sharper combined form is
