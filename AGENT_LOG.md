@@ -879,3 +879,79 @@ rainbow cycle, and to test whether any high-reuse alternative forces one
 common bounded-degree tracker in two pinned-resultant coordinates.  Do not
 return to carry-only cycle phases, affine-lane coefficient searches, generic
 sum-product, or raw resultant gcd/quotient cuts.
+
+
+## CHECKPOINT 39 — exact transition-sum lift and non-telescoping cycle code
+
+For a record \(r=(x,y,z,w)\), define the cross-transition scores
+\[
+u=P(z)-P(x),\qquad v=P(w)-P(y),
+\]
+and their exact sum \(\Sigma=u+v\).  The original carry is
+\[
+t=v-u,\qquad
+u=(\Sigma-t)/2,\qquad v=(\Sigma+t)/2.
+\]
+
+On the cleaned first-prime core, \(u,v\ne0\).  Each fixed nonzero cubic
+difference has \(M^{o(1)}\) physical pair lifts, so every exact
+\((t,\Sigma)\) fibre has \(M^{o(1)}\) records; fixing any one physical root
+slot as well leaves at most \(3M^{o(1)}\).  Thus a maximal bad \((p,t)\)
+cell has \(n^{1+\delta/2-o(1)}\) distinct exact transition-sum values.
+
+In A01's endpoint-transition coordinates,
+\[
+t=\tau_{h_2}(\xi_2)-\tau_{h_1}(\xi_1),\qquad
+\Sigma=\tau_{h_2}(\xi_2)+\tau_{h_1}(\xi_1).
+\]
+Because \(p\mid t\), the two chirps agree modulo \(p\), while exact
+\(\Sigma\) retains their common integer lift.  This is the quotient-lift
+coordinate that is lost by reducing to the first-prime residue too early.
+
+For A05's cycle \(r_i=(x_i,x_{i+1},c_i,d_i)\), the labels
+\[
+\Sigma_i=P(c_i)-P(x_i)+P(d_i)-P(x_{i+1})
+\]
+have subpower fibres and can be added to the global rainbow-cycle
+extraction.  Their cycle sum is
+\[
+\sum_i(P(c_i)+P(d_i))-2\sum_iP(x_i),
+\]
+which is not forced by the common carry or by the graph-cycle telescoping.
+This supplies a non-telescoping transition observable.
+
+The same coordinates give the exact resultant/Jacobi identity
+\[
+J^2=9a^2h_1^2h_2^2h^2+36a^2h_1h_2R,
+\qquad J=h_2\xi_1-h_1\xi_2.
+\]
+
+Files:
+- notes/a03-transition-sum-lifted-chirp-code.md
+- checkpoints/a03-transition-sum-lifted-chirp-code.md
+- experiments/a03_transition_sum_lifted_chirp_checks.py
+
+Finite regression passed on a 32-root critical-height fixture over p=101:
+8,640 retained records, maximum fixed nonzero cubic-difference fibre D=2,
+maximum observed \((t,\Sigma)\) fibre 2 (bound 4), and maximum rooted
+\((x,t,\Sigma)\) fibre 2 (bound 6).  All endpoint-chirp and resultant/Jacobi
+identities passed.
+
+## UPDATED LIVE FRONTIER AFTER CHECKPOINT 39
+
+A01's latest continuation closes the arbitrary rank-one chirp shortcut:
+physical weights can cancel the cubic phase, so the complete-field chirp
+frame cannot be applied after discarding the exact first-prime row and
+carry.  The surviving target is the tiny-row, row-normalized, exact-lift
+family.
+
+A03 now supplies an exact coordinate for that lift:
+\[
+(t,\Sigma)\longleftrightarrow
+(P(z)-P(x),\,P(w)-P(y)).
+\]
+Its fibres are subpower, it is rainbow-compatible on A05's fully physical
+cycle, and \(\Sigma\) is not the carry cocycle.  The next work is to build
+the row-conditioned two-transition chirp/Bessel operator with
+\((t,\Sigma)\) and \(1/N_g\) retained inside the signed sum.  Do not replace
+\(\Sigma\) by \(\Sigma\bmod p\) before cancellation.
