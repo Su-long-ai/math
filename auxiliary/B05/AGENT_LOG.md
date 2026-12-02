@@ -39,6 +39,14 @@
 - Tested the direct derivative-thickening transfer and identified its loss n²M³/V² (plus x3 localization), which is too large at M~n². No invalid transfer was imported.
 - Added an exact import gate for the forthcoming arbitrary-coefficient high-amplitude theorem.
 
+## 2026-12-02 — 2D line-slice transfer
+
+- The Wooley ninth-moment comparison in the Princeton abstract points to the two-parameter phase alpha*k^3+beta*k, not automatically to a one-dimensional estimate.
+- Proved a transverse beta-thickening lemma: any dyadic line-slice eighth moment is bounded by (nN/V) times the 2D high-amplitude eighth mass.
+- Reduced every fixed integral cubic P to a line beta=lambda*t of the standard cubic model using the exact identity 27a²P(x)=(3ax+b)^3+(9ac-3b²)(3ax+b)+(2b³-9abc+27a²d).
+- Derived the import threshold (3): at M~n², the 2D high-amplitude mass must be O(M^epsilon n²V) per dyadic scale to pay the 1D n^5 target.
+- This creates a concrete route to exploit the unpublished theorem if its precise 2D statement matches the expected model.
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A).  
