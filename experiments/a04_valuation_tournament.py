@@ -37,7 +37,7 @@ def check(e, a, p, ell):
         other = [i for i in range(3) if i != m]
         vmi = vp(D[tuple(sorted((m, other[0])))], ell)
         vmj = vp(D[tuple(sorted((m, other[1])))], ell)
-        vij = vp(D[tuple(sorted(other)], ell)
+        vij = vp(D[tuple(sorted(other))], ell)
         assert vmi == vmj == w[m]
         assert vij > w[m]
 
