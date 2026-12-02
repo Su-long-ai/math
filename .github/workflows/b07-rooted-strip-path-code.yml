@@ -1,0 +1,20 @@
+name: B07 rooted two-level strip path code
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "auxiliary/B07/experiments/rooted_two_level_strip_path_code.py"
+      - ".github/workflows/b07-rooted-strip-path-code.yml"
+  workflow_dispatch:
+
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Exact two-level rooted strip path code
+        run: python auxiliary/B07/experiments/rooted_two_level_strip_path_code.py
