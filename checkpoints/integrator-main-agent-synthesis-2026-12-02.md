@@ -158,23 +158,56 @@ The critical-height affine model reaches linear active-row support and classifie
 
 The hereditary weighted surface-energy upgrade is complete on the rich fan: actual conditional weights have \(n^{4-o(1)}\) effective exact transition differences, including A02's four-coordinate code. The remaining target is a signed **cross-code** theorem coupling the near-injective prime-triple code and the near-injective weighted transition code before taking absolute values. More positive-energy upgrades are not the next step.
 
-## 4. Main-agent priority
 
-1. **Fixed-\(T\) arithmetic:** count or classify the physical primitive matrices with determinant \(T\), all entries \(p\)-units, many distinct row colors, and common lifted-root provenance, with the A08 linear matching as the sharp boundary and superlinear cycle-rich families as the target.
-2. **Signed cycle trace:** use \(\Omega/g\) or the cofactor determinant as a non-cocyclic phase in the edge-disjoint rainbow-cycle packing; retain \(1/N_g\), exact integer lifts, and actual endpoint coefficients.
-3. **Cross-code zero mode:** combine A01's exact-\(\tau\) signed obstruction, A02's eight-to-one transition code, A03's bounded-degree tracker inverse, and A09's weighted surface dispersion before absolute values.
-4. Use A08 to test asynchronous/multi-parameter countermodels; use A04/A07's same-prime/same-modulus structure where it genuinely intersects the fixed-\(T\) route.
+## 4. Exact two-transition code on the physical rainbow cycle
+
+A new integrator note [exact two-transition cycle code](../notes/integrator-two-transition-cycle-code.md) combines A03's transition sum, A04's quotient-lift covariance, A05's physical cycle, and B02's exact second digit.
+
+For each A05 edge \(r_i=(X_i,X_{i+1},c_i,d_i)\), set
+\[
+u_i=P(X_{i+1})-P(d_i),\quad
+v_i=P(X_i)-P(c_i),\quad
+\Sigma_i=u_i+v_i.
+\]
+Then \(v_i-u_i=t\), so \(\Sigma_i\) is the exact midpoint code of two cross-transition scores in the same residue row \(\rho_i\). Writing
+\[
+u_i=\widetilde\rho_i+pk_i,\qquad
+v_i=\widetilde\rho_i+pk_i',
+\]
+gives
+\[
+k_i'-k_i=t/p,\qquad
+\Sigma_i=2\widetilde\rho_i+p(k_i+k_i').
+\]
+This is the precise same-row fixed-lag atom seen by A04. The cross-transition row \(\rho_i\) is distinct from the original first-prime row \(g_i\), and A05's tiny-row cap does not automatically transfer to it.
+
+For consecutive edges, the shared physical root gives the exact identity
+\[
+2(P(d_i)-P(c_{i+1}))
+=\Sigma_{i+1}-\Sigma_i+t_i+t_{i+1}.
+\]
+On the common-\(t\) cell, fully distinct roots and injectivity of \(P(A)\bmod p\) force adjacent \(\Sigma\)-residues (equivalently adjacent \(\rho\)-rows) to differ. A fixed pair \((\Sigma_i,\Sigma_{i+1})\) has only \(M^{o(1)}\) two-edge completions by the nonzero cubic-difference divisor bound; fixing only their difference leaves the shared-root factor \(n\).
+
+The next main-agent target is now sharper: a weighted fixed-lag same-row transition estimate on the actual cycle-selected edges, preserving the midpoint lift, the original \(1/N_g\) weights, and the physical rank-one coefficients. This remains OPEN; no scalar-eighth closure is claimed.
+
+## 5. Main-agent priority
+
+1. **Two-transition cycle operator:** prove a weighted fixed-lag estimate for the same-row cross-transition pairs \(B_{\rho,\rho}(t/p)\), retaining the exact midpoint \(\theta\), original \(1/N_g\) normalization, and physical rank-one coefficients. Do not assume the cross-transition rows inherit A05's tiny-row cap.
+2. **Exact-lift/holonomy coupling:** combine B01's phase-or-lift dichotomy, B02's \(t/p=UQ-JV\), and B04's same-cycle conic holonomy using the same physical roots and exact \(\Sigma_i\) labels.
+3. **Fixed-\(T\) arithmetic:** continue the primitive-matrix incidence route in parallel, with A08's common-\((p,t,T,\eta)\) linear matching as the sharp boundary and superlinear cycle-rich families as the target.
+4. **Cross-code zero mode:** combine A01's exact-\(\tau\) obstruction, A02's four-coordinate transition code, A03's bounded-degree tracker inverse, and A09's weighted surface dispersion before absolute values.
+5. Use A08/B08 for asynchronous and multi-parameter countermodels; use A04/A07 only where their same-prime/same-modulus hypotheses match the same physical records.
 
 Do not restart: carry-only cycle phases; arbitrary-\(A\) rank-one chirp bounds; abstract BSG/mutual-Sidon alone; support-only \(R_p(t)\) energy; more positive-energy upgrades; affine-lane coefficient searches; raw resultant gcd/quotient cuts; or a generic large sieve that loses the same-large-prime coupling.
 
-## 5. Verification and integration state
+## 6. Verification and integration state
 
 - Latest branch CI: A01 run 78 PASS; A02 run 2 PASS; A03 run 10 PASS on its current head; A07 run 32 PASS on its current head.
 - Independent checks in this integrator pass: A05 carry/cofactor phase identities PASS; A03 affine-tracker finite-field regression PASS; A07 large-sieve exponent audit PASS; new cofactor/row-color Jacobi regression PASS.
 - A04/A05/A06/A08/A09 remain active and have durable branch logs; no workstream is closed.
 - The nine research branches are not yet PR-integrated and have diverged independently from main. Do not merge them wholesale. Integrate proved statements selectively through this global checkpoint and review any code/experiment changes before merging.
 
-## 6. Immediate next action
+## 7. Immediate next action
 
 The integrator has added:
 - [cofactor/row-color Jacobi bridge](../notes/integrator-cofactor-row-color-jacobi-bridge.md)

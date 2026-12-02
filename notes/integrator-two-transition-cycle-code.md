@@ -1,0 +1,160 @@
+# Integrator — exact two-transition code on a physical rainbow cycle
+
+**Status: PROVED exact identities, row-lift interpretation, and local fibre bounds. Main scalar eighth remains OPEN.**
+
+This note joins A03's exact transition-sum coordinate, A04's quotient-lift covariance, A05's physical cycle, and B02's exact second digit. It does not assert the missing weighted estimate.
+
+## 1. Put each A05 edge in the A03 orientation
+
+Write one directed edge of an A05 physical cycle as
+\[
+r_i=(X_i,X_{i+1},c_i,d_i),\qquad X_{\ell+1}=X_1,
+\]
+with
+\[
+t=P(X_i)-P(X_{i+1})-P(c_i)+P(d_i),
+\qquad p\mid t\ne0.
+\]
+B04 reorders the same four roots as \((x,y,z,w)=(d_i,c_i,X_{i+1},X_i)\). Define
+\[
+u_i=P(X_{i+1})-P(d_i),\qquad
+v_i=P(X_i)-P(c_i),
+\]
+and
+\[
+\Sigma_i=P(X_i)+P(X_{i+1})-P(c_i)-P(d_i).
+\]
+These are exactly A03's two transition scores and their sum. Directly,
+\[
+\boxed{v_i-u_i=t,\qquad u_i+v_i=\Sigma_i,}
+\]
+hence
+\[
+\boxed{u_i=(\Sigma_i-t)/2,\qquad v_i=(\Sigma_i+t)/2.} \tag{1}
+\]
+The exact integer \(\Sigma_i\), not merely its residue, records the midpoint of the two cross-transition scores.
+
+## 2. The same-row quotient-lift pair seen by A04
+
+Because \(p\mid t\), the two transitions have the same residue
+\[
+\rho_i:=u_i\bmod p=v_i\bmod p.
+\]
+This is the **cross-transition row**. It is not the original first-prime row
+\(g_i=P(d_i)-P(c_i)\bmod p\); the two row systems must not be conflated.
+
+The A05 cleanup gives injectivity of \(P(A)\bmod p\). Since the four roots are distinct, both cross-transition scores are nonzero modulo \(p\), so \(\rho_i\ne0\). Choose its canonical representative \(0\le\widetilde\rho_i<p\), and write
+\[
+u_i=\widetilde\rho_i+pk_i,\qquad
+v_i=\widetilde\rho_i+pk_i'.
+\]
+If \(\kappa=t/p\), then
+\[
+\boxed{k_i'-k_i=\kappa,\qquad
+\Sigma_i=2\widetilde\rho_i+p\theta_i,\quad
+\theta_i:=k_i+k_i'.} \tag{2}
+\]
+Thus every physical cycle edge contributes a pair of actual chords in one cross-transition row \(\rho_i\), with fixed quotient-lift difference \(\kappa\) and exact midpoint lift \(\theta_i\). This is a concrete atom of A04's same-row transition correlation \(B_{\rho_i,\rho_i}(\kappa)\). The exact \((\rho_i,\theta_i)\) pair is equivalent to \(\Sigma_i\).
+
+A03's subpower \((t,\Sigma)\)-fibre allows \(\Sigma_i\) to be made globally distinct across the packed edges at subpower cost. That does **not** imply that the cross-transition rows \(\rho_i\) are globally distinct: repeated \(\rho_i\) with different midpoint lifts remain possible. Also, A05's tiny-row bound is for the original rows \(g_i\), not automatically for the cross-transition rows \(\rho_i\). Any transfer to A04 must pay this row-size mismatch and preserve the original \(1/N_{g_i}\) normalization.
+
+## 3. A new exact adjacent-edge identity
+
+Two consecutive cycle edges share \(X_{i+1}\). Their transition scores give
+\[
+v_{i+1}-u_i
+=
+(P(X_{i+1})-P(c_{i+1}))
+-(P(X_{i+1})-P(d_i))
+=
+P(d_i)-P(c_{i+1}).
+\]
+Using (1) for both edges, even if their carries are initially denoted \(t_i,t_{i+1}\),
+\[
+\boxed{
+2\bigl(P(d_i)-P(c_{i+1})\bigr)
+=
+\Sigma_{i+1}-\Sigma_i+t_i+t_{i+1}.
+} \tag{3}
+\]
+On the common-\(t\) A05 cell this becomes
+\[
+\boxed{
+2\bigl(P(d_i)-P(c_{i+1})\bigr)
+=
+\Sigma_{i+1}-\Sigma_i+2t.
+} \tag{4}
+\]
+The companion roots \(d_i,c_{i+1}\) are distinct inside the fully physical cycle. Since \(P(A)\bmod p\) is injective and \(p\mid t\), (4) implies
+\[
+\boxed{\Sigma_{i+1}\not\equiv\Sigma_i\pmod p.} \tag{5}
+\]
+Equivalently, adjacent cross-transition rows \(\rho_i,\rho_{i+1}\) are distinct. This is only a proper coloring of the cycle's adjacent positions; it does not prove that all \(\rho_i\) in a cycle, or across cycles, are distinct.
+
+## 4. Local fibre and the remaining \(n\)-loss
+
+Fix \(t,\Sigma_i,\Sigma_{i+1}\). Equation (4) fixes the nonzero integer
+\[
+\Delta=P(d_i)-P(c_{i+1})
+=t+(\Sigma_{i+1}-\Sigma_i)/2.
+\]
+The standard nonzero cubic-difference divisor bound gives \(M^{o(1)}\) choices for \((d_i,c_{i+1})\). For each pair, \(P(X_{i+1})=P(d_i)+u_i\) has at most three roots. The remaining endpoint pairs satisfy the fixed nonzero differences
+\[
+P(X_i)-P(c_i)=v_i,\qquad
+P(X_{i+2})-P(d_{i+1})=u_{i+1},
+\]
+and each has \(M^{o(1)}\) completions. Therefore
+\[
+\boxed{
+\#\{\text{two-edge paths with fixed }(t,\Sigma_i,\Sigma_{i+1})\}
+\le M^{o(1)}.
+} \tag{6}
+\]
+If only the difference \(\Sigma_{i+1}-\Sigma_i\) is fixed, the shared root \(X_{i+1}\) remains free; this divisor argument gives only \(O(M^{o(1)}n)\). Pinning the actual shared root removes that factor. This is the precise true-root-window loss that the B01 fallback must overcome, rather than counting ambient intervals.
+
+## 5. Interface with the existing exact-lift and holonomy work
+
+For the original first-prime chord ratio, B02 proves
+\[
+\kappa=UQ-JV,\qquad
+j-\alpha J=pU,\quad q'-\alpha q=pV,
+\]
+and a fixed \((\alpha,J,Q,\kappa)\)-fibre has at most
+\[
+4\left(1+\frac{2(M-1)\gcd(Q,J)}{p|J|}\right)=O(1+M/p)
+\]
+records at the critical scale. B01's latest branch checkpoint proves a necessary phase-or-lift spread: a superlinear sector must spread jointly over primitive line labels, and either its cofactor phases or its exact first lifts have polynomial support. These are necessary spread statements, not savings.
+
+B04's quadratic-switch correspondence supplies generic finite holonomy after its first three Laurent obstructions, but the split/group-like pure-cube branch still requires exact-lift treatment. B10's \(\beta=0\) stress test confirms that hybrid \(L^2\), local centre fibres, and fixed-shift square-root bounds alone do not control the physical zero frequency.
+
+The new common coordinate package on one actual A05 cycle is therefore
+\[
+(t,T,\eta;\ \alpha_i,L_i,U_i,V_i;\ \rho_i,\theta_i,\Sigma_i),
+\]
+with
+\[
+\kappa=U_iQ_i-J_iV_i,\qquad
+\Sigma_i=2\widetilde\rho_i+p\theta_i,
+\]
+and the adjacent companion identity (4). All variables come from the same physical roots; none may be independently lifted.
+
+## 6. Next discriminating estimate
+
+Prove a weighted bound for the fixed-lag same-row transition atoms \(B_{\rho,\rho}(\kappa)\) **on the actual cycle-selected records**, retaining:
+- the midpoint lift \(\theta\) (equivalently exact \(\Sigma\));
+- the original first-prime row normalization \(1/N_g\);
+- the physical rank-one endpoint coefficients;
+- the common exact \((p,t,T,\eta)\) provenance.
+
+The row \(\rho\) must not be silently treated as a tiny A05 row. A08's common-\((p,t,T,\eta)\) linear matching remains a mandatory negative control; B10's abstract zero-mode model remains a warning that local fibres and \(L^2\) are insufficient. No high-height theorem, signed cancellation theorem, or scalar-eighth closure is claimed.
+
+## Source pins
+
+- Main synthesis before this update: integrator synthesis at main SHA e37b74885d4fc5d47c09ec40bcd9a8ce9c8b044d.
+- A03 transition-sum code: branch research/a03-resultant-energy, head afe6d4f7d0.
+- A04 row covariance: branch research/a04-defect-graph, head d2b2b67954.
+- A05 physical cycle / common determinant: branch research/a05-deterministic-core, head 1bd2c3dd46.
+- B01 line-label phase/lift dichotomy: branch research/aux-b01-height-lattice, head 8f6f122e0e.
+- B02 exact second digit: branch research/aux-b02-conic-lift, head eea72f5e38.
+- B04 same-cycle holonomy: branch research/aux-b04-cycle-monodromy, head 48289b8444.
+- B10 zero-mode and Vieta audits: branch research/aux-b10-compatibility-audit, head 4032ca08fe.

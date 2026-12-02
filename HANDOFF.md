@@ -1,18 +1,37 @@
 # HANDOFF — 2026-12-02 integrator takeover
 
-Read first: [integrator synthesis](checkpoints/integrator-main-agent-synthesis-2026-12-02.md), then [cofactor/row-color Jacobi bridge](notes/integrator-cofactor-row-color-jacobi-bridge.md).
+Read first: [integrator synthesis](checkpoints/integrator-main-agent-synthesis-2026-12-02.md), then [cofactor/row-color Jacobi bridge](notes/integrator-cofactor-row-color-jacobi-bridge.md), then [exact two-transition cycle code](notes/integrator-two-transition-cycle-code.md).
 
-The unrestricted target remains OPEN. The live maximal-band route is:
-1. A01: one genuine \((p,t)\) cell, \(p\mid t\ne0\), row sizes \(N_g\le n^{\delta/4+o(1)}\), and at least \(n^{1+\delta/2-o(1)}\) active rows.
-2. A05/A02/A07: after common gcd and residue-borrow selections, retain at least \(n^{1+\delta/4-o(1)}\) rows with one exact primitive determinant \(T=t/(g_0h_0)\), \(p\mid T\), all primitive entries \(p\)-units, and one common lifted-root shift.
-3. A05: use the edge-disjoint fully rainbow cycle packing. Carry-only phases are forbidden as a closing argument; the cofactor determinant \(\Omega\) is the current non-cocyclic candidate.
-4. Integrator: use \(\Omega/g\equiv j/j'-j'/j\pmod p\) as the bridge between the cofactor phase and the first-prime row color. A08 proves a fixed \(\Omega/g\) class can already contain linearly many records with distinct \(g\) and integer \(\Omega\); do not seek a sublinear fibre bound. A08 also survives common-gcd/borrow selection at \(n^{1-o(1)}\) scale with fixed \(T\) and lift, but its physical graph is a root-disjoint matching; do not seek an \(o(n)\) fixed-\(T\) bound. The superlinear rainbow-cycle structure is the extra feature to exploit. For a fixed ratio, split into at most two \(\alpha\)-correspondences \(j\equiv\alpha j'\), \(q'\equiv\alpha q\); the exact integer lift is \(t/p=uq-j'v\) when \(j-\alpha j'=pu\), \(q'-\alpha q=pv\). A08 realizes one affine orbit of this correspondence at linear scale. Test superlinear reuse or aggregate signed correlation, and its interaction with A03's bounded-degree trackers.
+The unrestricted target remains OPEN:
+\[
+E_8(P,A)\ll_{P,\varepsilon}M^\varepsilon |A|^5.
+\]
 
-Keep three objects separate: the active-row graph, the physical-root graph, and the transition graph in A02/A09. Do not conflate their vertex sets or edge counts. For the rainbow-cycle packing, keep the global \(n^{-o(1)}\) conflict thinning explicit before applying the fixed-conflict cycle theorem.
+The maximal-band route still supplies one genuine \((p,t)\) cell, \(p\mid t\ne0\), with tiny original first-prime rows, a common primitive determinant \(T\), a common lifted-root shift, and a superlinear packing of edge-disjoint fully rainbow physical cycles. Carry-only phases telescope. A08 rules out sublinear fixed-ratio and fixed-\((p,t,T,\eta)\) matching claims; the additional cycle-rich structure is essential.
 
-Next priority: fixed-\(T\) physical primitive-matrix incidence or the signed row-normalized cofactor-chirp/cycle trace; in parallel, couple A01's many-\(\tau\) zero mode to A02's four-coordinate transition code and A09's weighted cross-code data before taking absolute values.
+New exact interface: on an oriented cycle edge \(r_i=(X_i,X_{i+1},c_i,d_i)\),
+\[
+u_i=P(X_{i+1})-P(d_i),\quad
+v_i=P(X_i)-P(c_i),\quad
+\Sigma_i=u_i+v_i,
+\]
+with \(v_i-u_i=t\). Thus the edge is a fixed-lag pair in one cross-transition residue row \(\rho_i\), with exact midpoint lift \(\theta_i\):
+\[
+u_i=\widetilde\rho_i+pk_i,\quad
+v_i=\widetilde\rho_i+pk_i',\quad
+k_i'-k_i=t/p,\quad
+\Sigma_i=2\widetilde\rho_i+p(k_i+k_i').
+\]
+For adjacent edges,
+\[
+2(P(d_i)-P(c_{i+1}))
+=\Sigma_{i+1}-\Sigma_i+2t.
+\]
+The distinct companion roots and injective \(P(A)\bmod p\) force adjacent \(\Sigma\)-residues to differ. The cross-transition row \(\rho_i\) is not the original first-prime row \(g_i\); no tiny-row bound for \(\rho_i\) is currently known.
 
-Do not restart carry-only cycle phases, arbitrary-\(A\) rank-one chirp, abstract mutual-Sidon/BSG alone, support-only \(R_p(t)\) energy, generic affine tracking, or additional positive-energy upgrades. Keep all nine workstreams active; a proved/refuted subproblem must immediately move to its highest-value successor. Research branches own their AGENT_LOGs; main alone owns global STATUS/HANDOFF. Do not wholesale-merge divergent branches.
+Next priority: prove a weighted fixed-lag same-row transition estimate on these actual cycle edges, retaining \(\theta_i\), the original \(1/N_{g_i}\) normalization, and physical rank-one coefficients. In parallel, couple B01's phase/lift spread, B02's exact digit \(t/p=UQ-JV\), and B04's conic holonomy without replacing actual roots by independent modular lifts. B10's abstract zero-mode example remains a mandatory warning.
+
+A01–A09 remain separate owner branches; auxiliary B01–B10 own their own output directories. Main alone updates global HANDOFF/STATUS. Do not merge divergent branches wholesale. The scalar eighth remains OPEN; no auxiliary local result is a global proof by itself.
 
 ---
 
