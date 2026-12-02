@@ -151,3 +151,27 @@ Use the A01 definitions \(C_g(K)\), \(N_g\), and the A04 coefficient \(z_c(\alph
 ## Remaining global problem
 
 The local A04-shaped paired Bessel estimate is now available. The unresolved step is summing its endpoint transition energies over the quotient-LCM dispersed rich fan and over all original \((g,h,K)\) rows, while keeping \(1/(N_gN_h)\). This must be compared directly with A01's medium/small-row cross-carry endpoint; do not replace the original row populations by the crossed residue populations.
+
+
+## 2026-12-02 continuation 8 — exact zero-sum pair-score anti-diagonal
+
+**PROVED local endpoint compression; global fan transfer remains OPEN.**
+
+The exact A04 opposite-residue lift has \(t_++t_-=0\). Under the A02 rectangle dictionary this is
+\[
+T(V_0)+T(V_1)=T(U_0)+T(U_1).
+\]
+A positive cubic two-sum fibre lemma is now proved for every fixed integral cubic on the retained positive tail: the nonexceptional level is divisor-sized via
+\[
+3a(x+y)+2b\mid
+4b^3-18abc+54a^2d-27a^2m,
+\]
+and the unique exceptional depressed level is a fixed positive-definite norm equation. Therefore the full opposite-score anti-diagonal has only \(n^{2+o(1)}\) physical inner pair-pairs for each fixed outer pair. Fixing A02's \(\beta=T(V_1)-T(V_0)\) makes each code fibre \(M^{o(1)}\).
+
+The two Bessel endpoint energies on this slice are consequently \(n^{2+o(1)}\), preserving the original \(1/(N_gN_h)\) factor. On a fixed A01 common-neighbor fan, summing the complementary inner endpoint first produces an arbitrary complex shared-root vector \(b_V\) with \(\|b\|_2^2\le n^{2+o(1)}\). A01's one-anchor prime-color large sieve then gives the desired \(n^{3+o(1)}\) class-square scale.
+
+Durable:
+- \`auxiliary/B09/checkpoint-8-zero-sum-pair-score-antidiagonal.md\`
+- \`auxiliary/B09/experiments/b09_zero_sum_pair_score_fibre.py\`
+
+The remaining bridge is global: the original row-normalized covariance must be transferred into these A01 shared-root class-sums, keeping \(1/(N_gN_h)\) and not identifying B09's conic modulus with A01's three auxiliary prime colors. The new local estimate does not claim the scalar eighth is closed.
