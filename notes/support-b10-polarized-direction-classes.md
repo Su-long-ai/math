@@ -1,0 +1,39 @@
+# Fixed direction squareclasses and an actual two-gap B10 polarization
+
+This supplies a further pre-target label on the **same literal ten-root returns**. It is independent of both the [leading cubic class](support-b10-dependent-cubic-directions.md) and the [angular class](support-b10-angular-direction-classes.md). No detected lines and no prior short switched-gap class are needed for its first form.
+
+## 1. A fixed positive-genus squareclass gives a subpower primitive menu
+
+Let \(F(A,B)\) be a fixed squarefree homogeneous binary form over \(\mathbb Z\) of degree \(2g+2\), \(g\ge1\). Uniformly in any nonzero signed squarefree integer \(d\), there are \(O_{F,\eta}(H^\eta)\) ordered primitive pairs
+\[
+    |a|,|b|\le H,\quad \gcd(a,b)=1,\quad b\ne0,\quad
+    F(a,b)\ne0,\quad \operatorname{sf}(F(a,b))=d.
+\]
+Directions with \(b=0\) or a root of \(F\) consist of only boundedly many primitive pairs; they are not used as labelled nonzero classes.
+
+Let \(C/\mathbb Q\) be the fixed smooth projective model of \(z^2=F(r,1)\) and let \(A=\operatorname{Jac}(C)\). The squarefree binary hypothesis gives \(2g+2\) distinct branch places, possibly including infinity, so \(C\) has genus \(g\). Put \(D=\mathbb Q(\sqrt d)\). A row \(F(a,b)=d v^2\) gives \(P=(a/b,\sqrt d\,v/b^{g+1})\in C(D)\), with conjugation acting as the hyperelliptic involution. These points have \(O_F(\log H)\) logarithmic height in any fixed projective model (both displayed affine coordinates have that height). If the set is nonempty, choose one of its actual points \(P_0\). The fixed algebraic difference map \(C\times C\to A\) gives
+\[
+                              R=[P-P_0]\in A(D).
+\]
+This is injective in \(P\) for a fixed \(P_0\): an equality would give linearly equivalent distinct degree-one points on a positive-genus curve. It has logarithmic height \(O_F(\log H)\) in a fixed symmetric very ample embedding of \(A\), by the height bound for a fixed projective morphism. For \(d\ne1\) these differences are anti-invariant, since the hyperelliptic involution induces \([-1]\) on the Jacobian. They are exactly in the subgroup identified with the rational points of the quadratic \([-1]\)-twist \(A_d\), with the fixed canonical height form of \(A\). Each rational \(r=a/b\) fixes the primitive direction up to sign.
+
+**Fixed-field descent gives a small rank.** Take one fixed splitting field \(K\) for \(A[2]\) (depending only on \(F\)). Then \(A_d[2]\) is rational over that same \(K\), because \([-1]\) acts trivially on \(2\)-torsion. The multiplication-by-two Kummer cokernel over \(K\) embeds into \((K^\times/K^{\times2})^{2g}\), unramified off the fixed bad primes, primes over two and primes over \(d\). Indeed good reduction persists under the locally unramified quadratic twist there, and the inverse image of a local integral point under the finite étale isogeny gives an unramified class. The unramified subgroup has dimension \(O_F(1+\omega(d))\) from the \(S\)-units and the fixed class group \(2\)-torsion. Thus \(\operatorname{rank} A_d(\mathbb Q)\ll_F 1+\omega(d)\). This step does not pay the class group of a field growing with \(d\).
+
+**Uniform minimum height in the same subgroup.** For \(d\ne1\), any nontorsion rational point of \(A_d\) maps to a point \(R\) on \(A(D)\) with \(\sigma R=-R\ne R\). In the fixed rational projective embedding one of the coordinate ratios \(\xi\) must therefore generate \(D\). Its logarithmic height is at most the logarithmic height of \(R\). The primitive quadratic minimal polynomial of \(\xi\) has coefficients \(O(\exp(2h(\xi)))\) by the elementary Mahler-measure height formula; its discriminant is \(\operatorname{Disc}(D)\) times an integral square. It follows that \(\log |d|\le4 h(\xi)+O(1)\). Since the fixed symmetric embedding height differs from its canonical height by \(O_F(1)\), all such nonzero lattice vectors have canonical height \(\gg_F\log(2|d|)\) for large \(d\). The finitely many small \(d\)'s (including \(1\)) use their fixed positive lattice minimum. Torsion has uniformly bounded size by Northcott on the fixed \(A\) at algebraic degree \(\le2\) and bounded projective height.
+
+Pack balls in the canonical height lattice as in [the cubic twist proof](support-b10-dependent-cubic-directions.md#1-an-unconditional-subpower-menu-of-primitive-directions-for-a-fixed-cube-class). With \(L=\log(2H)\), \(s=\log(2|d|)\ll_F L\), the logarithm of the count is at most \(O_F((1+s/\log(2+s))(1+\log^+(L/s)))=o_F(L)\) uniformly. Here \(\omega(d)\ll1+s/\log(2+s)\) by the primorial bound. Hence each supplied class gives a subpower primitive slope list, including for a fixed \(F\) with no rational branch point. The proof keeps the curve \(F\) fixed; it is not a uniform estimate for variable binary form coefficients.
+
+## 2. An intrinsic exact square-polarization class and the original budget
+
+For one true lower switched block at nonzero original scalar \(d_0\), use its actual gaps \(g_1=x-x'\), \(g_2=y'-y\). Write \((g_1,-g_2)=\Delta(a,b)\) with \((a,b)\) primitive and \(\Delta\mid d_0\) by the actual polynomial difference. On the nonconstant case \(a\ne b\), define the signed squareclass
+\[
+                      \mathcal S_1=\operatorname{sf}\bigl(g_1(g_1^3+g_2^3)\bigr)
+                                      =\operatorname{sf}\bigl(a(a^3-b^3)\bigr).
+\]
+The square factor \(\Delta^4\) disappears **on this literal pair**. The fixed quartic \(F(a,b)=a(a^3-b^3)\) is squarefree. Its curve can also be seen directly as the quadratic twist \(y^2=\mathcal S_1 r(r^3-1)\); the change \(x=1/r,w=y/r^2\) gives \(w^2=\mathcal S_1(1-x^3)\). Thus \(\mathcal S_1\) alone gives a subpower primitive direction menu by §1; no \(D=\operatorname{sf}(g_1g_2)\) need be supplied. There is also the symmetric label with \(g_2\), or any fixed binary form with the same nonzero squareclass and at least four geometrically distinct branch places.
+
+A short genuine menu for \((D,\operatorname{sf}(g_1^3+g_2^3))\) is sufficient as well. For each possible actual \(\Delta\mid d_0\), the raw cubic polarization and \(\Delta^3\) give the squareclass of \(a^3-b^3\). Since \(\gcd(a,b)=1\), \(\operatorname{sf}(a)\) is a signed divisor of \(\lvert D\rvert\). Each of the original menu entries expands into only divisor-many possible \(\mathcal S_1\)'s. This uses exact signed products, not independence of physical marks or a residue version of the polarization.
+
+Expose the genuine third chord and other full lower block at its exact \(d_0\), costing at most \(E_6\) choices. For any menu of \(J\) labels fixed **at that exposure**, §1 and \(\Delta\mid d_0\) determine the ordered target gaps in \(J M^{o(1)}\) possibilities. The original [center norm](support-b10-fricke-reduced-denominator.md) recovers the target quartet at divisor cost off its actual zero-terminal case. That case has separate global \(n^{4+o(1)}\) budget, and \(a=b\) is the already paid one constant internal gap. Thus the same native B10 budget is \(M^{o(1)}(J E_6+n^4)\), with the usual relative \( (J/L_0)n^{-1/2-\delta/2+o(1)}\) against \(U E_8\) for \(L_0\) qualified true companions. In particular equality of this label on the two lower blocks pays with \(J=1\), even with just one such private counterpart and even when the earlier angular and cube-class cuts do not apply. There is no claim that an unrestricted short-\(D\) fan forces this new label.
+
+[Exact regression](../experiments/check_support_b10_polarized_direction_classes.js) uses the raw non-pure ten-root return at \(d_0=1386\) for \(f(x)=x^3-x\), with directions \((1,-1),(2,-1)\): both actual \(\mathcal S_1=2\), their leading cubic classes \(2,9\) are independent, and their angular classes \(-1,-6\) genuinely differ. Also checks the square/cube scaling normalization and the composite menu decoder over many literal integral axes. This finite arithmetic witness is not a marked excessive family.
