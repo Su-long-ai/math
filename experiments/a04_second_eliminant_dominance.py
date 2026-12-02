@@ -46,11 +46,16 @@ def check_collinear(s0, p0, alpha, beta, lam, u, v):
     Lv = -alpha*u + 2*s0*alpha - 2*beta
     Qu = -alpha*beta
     Qv = alpha*alpha
+    def jac(vv):
+        Lu_v = 2*beta*u - alpha*vv - (s0*beta + alpha*p0)
+        Lv_v = -alpha*u + 2*s0*alpha - 2*beta
+        return Lu_v*Qv - Lv_v*Qu
+
     J = Lu*Qv - Lv*Qu
-    assert J - (alpha*alpha*beta*u - alpha**3*v
-                + alpha*alpha*s0*beta - alpha**3*p0
-                - 2*alpha*beta*beta) == 0
-    assert (J.sub if False else True)
+    assert J == (alpha*alpha*beta*u - alpha**3*v
+                 + alpha*alpha*s0*beta - alpha**3*p0
+                 - 2*alpha*beta*beta)
+    assert jac(v + 1) - jac(v) == -alpha**3
 
 
 def check_fixed_sum(s0, p0, beta1, beta2, u, v):
