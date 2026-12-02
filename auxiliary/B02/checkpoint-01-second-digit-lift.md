@@ -718,9 +718,9 @@ P_p(X)=(X-H_p)^3+\mu(X-H_p)
 \]
 the four-term value \(t_p\), all root differences, and the exact carry identities are unchanged. The height of all selected roots is \(M_p\le 7p\) for sufficiently large \(p\).
 
-Now take \(1\le r\le L=\lfloor\sqrt p\rfloor\). Remove the at most six values where two of the four slots collide modulo \(p\). On the remaining parameters form the conflict graph: \(r\sim s\) if one of the four residues \(B_i+r v_i\) equals one of \(B_j+s v_j\) modulo \(p\). For each fixed \(r\), each ordered slot pair \((i,j)\) excludes at most one \(s\), since every \(v_j\) is a unit modulo \(p\). Thus the graph has maximum degree at most 16, and a greedy independent set \(R_p\) satisfies
+Now take \(1\le r\le L=\lfloor\sqrt p\rfloor\). Remove the at most six values where two of the four slots collide modulo \(p\), and the at most ten further values where one of the four roots, \(j\), \(J\), \(q_p(x,y)\), or \(q_p(z,w)\) vanishes modulo \(p\). Each is a nonzero polynomial of degree at most two in \(r\), so the total deletion is bounded independently of \(p\). On the remaining parameters form the conflict graph: \(r\sim s\) if one of the four residues \(B_i+r v_i\) equals one of \(B_j+s v_j\) modulo \(p\). For each fixed \(r\), each ordered slot pair \((i,j)\) excludes at most one \(s\), since every \(v_j\) is a unit modulo \(p\). Thus the graph has maximum degree at most 16, and a greedy independent set \(R_p\) satisfies
 \[
-\boxed{|R_p|\ge (L-6)/17\gg\sqrt p.}
+\boxed{|R_p|\ge (L-16)/17\gg\sqrt p.}
 \]
 The \(4|R_p|\) physical roots are pairwise distinct modulo \(p\).
 
@@ -745,7 +745,7 @@ is integral and satisfies
 \boxed{\frac{t_p}{p}=4q_p(x,y)-Jv_r,\qquad
 \frac{t_p}{p}\not\equiv0\pmod p.}
 \]
-All four roots and both cofactors are \(p\)-units for all sufficiently large \(p\), after discarding at most a bounded number of additional parameter values; the exact affine residue expressions show each excluded condition has at most a bounded number of roots in \(r\). The first-prime score \(g(r)=j q_p(x,y)\pmod p\) is a nonconstant cubic in \(r\) with leading coefficient \(-728\), a unit for \(p\equiv2\pmod{35}\). Hence each score has at most three preimages and
+All four roots, both gaps and both cofactors are \(p\)-units by construction. The first-prime score \(g(r)=j q_p(x,y)\pmod p\) is a nonconstant cubic in \(r\) with leading coefficient \(-728\), a unit for \(p\equiv2\pmod{35}\). Hence each score has at most three preimages and
 \[
 |\{g(r):r\in R_p\}|\ge |R_p|/3\gg\sqrt p.
 \]
