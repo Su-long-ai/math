@@ -88,6 +88,63 @@ def check_taylor_and_crossings():
     return cases
 
 
+def check_three_pairing_carries():
+    rng = Random(20261203)
+    checked = 0
+    primes = (5,7,11,13,17,19,23,29,31)
+    for _ in range(200000):
+        p = rng.choice(primes)
+        mu = rng.randint(-4,4)
+        x,y,z,w = (rng.randint(-30,30) for _ in range(4))
+        j,J = x-y,z-w
+        k,ell = x-z,y-w
+        splus,rplus = x+w,y+z
+        if any(v % p == 0 for v in (j,J,k,ell,splus,rplus)):
+            continue
+        t = P(x,1,0,mu,0)-P(y,1,0,mu,0)-P(z,1,0,mu,0)+P(w,1,0,mu,0)
+        if not t or t % p:
+            continue
+        alpha = j*inv(J,p) % p
+        beta = k*inv(ell,p) % p
+        lam = splus*inv(rplus,p) % p
+        if alpha in (0,1) or beta in (0,1) or lam == 0:
+            continue
+
+        qxy,qzw = q(x,y,1,0,mu),q(z,w,1,0,mu)
+        S,Sp = q(x,z,1,0,mu),q(y,w,1,0,mu)
+        A = x*x-x*w+w*w+mu
+        B = y*y-y*z+z*z+mu
+        assert (qzw-alpha*qxy) % p == 0
+        assert (Sp-beta*S) % p == 0
+        assert (B-lam*A) % p == 0
+
+        u,vcarry = (j-alpha*J)//p,(qzw-alpha*qxy)//p
+        U,V = (k-beta*ell)//p,(Sp-beta*S)//p
+        m,n = (splus-lam*rplus)//p,(B-lam*A)//p
+        carry = t//p
+        assert carry == u*qxy-J*vcarry == U*S-ell*V == m*A-rplus*n
+
+        # The three gap carries are compatible, not independent.
+        assert p*(U-u) == (alpha-1)*J-(beta-1)*ell
+        assert p*(m-u) == (alpha-1)*J-(lam-1)*rplus
+        assert p*(m-U) == (beta-1)*ell-(lam-1)*rplus
+
+        # Exact cofactor compatibility between the difference and sum charts.
+        h1 = y+w
+        assert p*(n-vcarry) == (
+            (alpha-lam)*qxy+h1*((y-z-w)-lam*(w-y-x))
+        )
+        h2 = z+w
+        assert p*(n-V) == (
+            (beta-lam)*S+h2*((z-y-w)-lam*(w-z-x))
+        )
+        checked += 1
+        if checked == 1000:
+            break
+    assert checked == 1000
+    return checked
+
+
 def check_conic_discriminant():
     checks = 0
     for p in (5, 7, 11, 13, 17, 19, 23, 29):
@@ -210,7 +267,7 @@ def check_a08_linear_calibration():
     assert len(chosen) == 88
     assert len(used) == 4*len(chosen)
 
-    rows, crossed = [], []
+    rows, crossed, summed = [], [], []
     for r in chosen:
         X = [p*A0[i]+r*direction[i] for i in range(4)]
         x,y,z,w = X
@@ -239,6 +296,16 @@ def check_a08_linear_calibration():
         assert p*(vcarry-V) == (beta-211)*Q+d0*(beta*A_cross+B_cross)
         crossed.append((r,beta,U,V,ell))
 
+        splus,rplus = x+w,y+z
+        lam = (splus*inv(rplus,p)) % p
+        Aplus = x*x-x*w+w*w
+        Bplus = y*y-y*z+z*z
+        assert (Bplus-lam*Aplus) % p == 0
+        m = (splus-lam*rplus)//p
+        n = (Bplus-lam*Aplus)//p
+        assert t//p == m*Aplus-rplus*n
+        summed.append((r,lam,m,n))
+
     assert len({row[1] for row in rows}) == len(rows)
     assert len({row[2] for row in rows}) == len(rows)
     assert len({(row[1],row[2]) for row in rows}) == len(rows)
@@ -264,12 +331,23 @@ def check_a08_linear_calibration():
         -2703324*row[0]**2-60018848141616*row[0]
         -996363997535636024256
     ) for row in crossed)
+
+    assert len({row[1] for row in summed}) == 1
+    assert summed[0][1] == 8476
+    assert all(row[2] == -92785379400-2445*row[0] for row in summed)
+    assert all(row[3] == (
+        -6061155*row[0]**2+106859049318000*row[0]
+        -2716337518047475822080
+    ) for row in summed)
     return {
         "p":p, "K":len(chosen), "records":4*len(chosen),
         "alpha":211, "beta":crossed[0][1],
         "u_constant":rows[0][3], "v_slope":slope,
         "J_Q_support":len(rows), "cross_U_slope":840,
         "cross_V_quadratic":-2703324,
+        "sum_ratio":summed[0][1],
+        "sum_m_slope":-2445,
+        "sum_n_quadratic":-6061155,
         "t":rows[0][5],
         "M_over_p":max(max(p*A0[i]+r*direction[i] for i in range(4)) for r in chosen)/p
     }
@@ -278,6 +356,7 @@ def check_a08_linear_calibration():
 if __name__ == "__main__":
     print({
         "taylor_and_crossing_cases": check_taylor_and_crossings(),
+        "three_pairing_carry_checks": check_three_pairing_carries(),
         "conic_discriminant_checks": check_conic_discriminant(),
         "singular_branch_checks": check_singular_branch(),
         "identically_split_checks": check_identically_split_conic(),
