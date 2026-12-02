@@ -20,12 +20,13 @@ Branch: research/aux-b04-cycle-monodromy
 
 **Source pins:** main \`e37b74885d4fc5d47c09ec40bcd9a8ce9c8b044d\`; A05 \`1bd2c3dd46d22f9faf03736f6622535a50b45d83\`; B02 \`eea72f5e38c4007e0cd82a1256ce86b82ff69cc7\`.
 
-- Proved a fixed-anchor fibre bound for the pair \((\Omega/g,\ell)\): at most 16 modular transition configurations on the generic chart, hence \(O((1+M/p)^3)=M^{o(1)}\) actual records per anchor.
-- The proof reduces fixed \(\alpha,\ell\) to two equations \(F(L,\mu)=0\), \(R(L,\mu)=0\); their resultant is a nonzero quartic in \(L\). The exceptional \(r_1=0\) branch contributes at most two additional \(L\)'s, each with at most two \(\mu\)'s.
-- The nonvanishing proof handles \(\ell=1\) and \(s=(\alpha-1)^{-1}\) explicitly; \(p>3,\alpha\ne0,1\).
-- Projective tangent infinity is handled by reversing the edge; shape-degenerate charts, \(\alpha=1\), and centered-zero endpoints are charged to existing reductions.
+- Proved a fixed-anchor fibre bound for the projective pair \((\Omega/g,\ell)\): at most 16 modular transition configurations on the generic chart, hence \(O((1+M/p)^3)=M^{o(1)}\) actual records per anchor.
+- Finite tangent slopes reduce to \(F(L,\mu)=R(L,\mu)=0\); their resultant is a nonzero quartic in \(L\). The exceptional \(r_1=0\) branch contributes at most two further \(L\)'s, each with at most two \(\mu\)'s.
+- Infinite tangent slope is handled directly by \(\operatorname{Res}_\mu(F,Q')=3A_2H(L)\); on \(A_2\ne0\), the nonzero quadratic \(H\) has at most two roots.
+- The nonvanishing proof handles \(\ell=1\), \(s=(\alpha-1)^{-1}\), and the infinite-slope chart explicitly; \(p>3,\alpha\ne0,1\).
+- Shape-degenerate charts, \(\alpha=1\), and centered-zero anchors are charged to existing reductions.
 - This pair color can be appended to A05's conflict palette without losing the superlinear exponent. It is not yet integrated into A05's owner branch.
-- Added a 256-sample deterministic \(p=101\) regression plus special coefficient-degenerate cases; all pass, maximum observed fibre four.
+- Added a 256-sample deterministic \(p=101\) regression plus special coefficient-degenerate cases; all pass, maximum observed finite-slope fibre four.
 
 ### Remaining
 

@@ -26,7 +26,14 @@ function resultantAt(alpha, s, ell, L) {
   return mod(A2 * r0 * r0 - B * r0 * r1 + C * r1 * r1);
 }
 
-function fibre(alpha, s, ell) {
+function infinityResultantAt(alpha, s, L) {
+  const { A1, A2 } = coefficients(alpha, L);
+  const B = mod(3 * A1 - 2 * A2);
+  const C = mod(A2 - 3 * A1 + 3 * (alpha - 1) * (1 + s));
+  return mod(A2 * B * B - B * B * (2 * A2) + C * (2 * A2) ** 2);
+}
+
+function infinityFibre(alpha, s) {
   const solutions = [];
   let resultantRoots = 0;
   let nonzeroResultantValues = 0;
@@ -34,12 +41,32 @@ function fibre(alpha, s, ell) {
     const { A1, A2, C: disc, E } = coefficients(alpha, L);
     const B = mod(3 * A1 - 2 * A2);
     const C = mod(A2 - 3 * A1 + 3 * (alpha - 1) * (1 + s));
+    const res = infinityResultantAt(alpha, s, L);
+    if (A2 !== 0) { if (res === 0) resultantRoots++; else nonzeroResultantValues++; }
+    if (A2 === 0 || disc === 0 || E === 0) continue;
+    for (let mu = 0; mu < p; mu++) {
+      const Q = mod(A2 * (mu - 1) ** 2 + 3 * A1 * (mu - 1) + 3 * (alpha - 1));
+      const Qp = mod(2 * A2 * (mu - 1) + 3 * A1);
+      const F = mod(Q + 3 * (alpha - 1) * s);
+      if (F === 0 && Qp === 0) solutions.push({ L, mu });
+    }
+  }
+  return { solutions, resultantRoots, nonzeroResultantValues };
+}
+
+function finiteFibre(alpha, s, ell) {
+  const solutions = [];
+  let resultantRoots = 0;
+  let nonzeroResultantValues = 0;
+  for (let L = 0; L < p; L++) {
+    const { A1, A2, C: disc, E } = coefficients(alpha, L);
+    if (A2 === 0 || disc === 0 || E === 0) continue;
+    const B = mod(3 * A1 - 2 * A2);
+    const C = mod(A2 - 3 * A1 + 3 * (alpha - 1) * (1 + s));
     const r1 = mod(2 * A2 * (ell - 1) + 3 * A1);
     const r0 = mod(ell * B + 2 * (A2 - 3 * A1 + 3 * (alpha - 1)));
     const res = resultantAt(alpha, s, ell, L);
     if (res === 0) resultantRoots++; else nonzeroResultantValues++;
-    // These finite-L shape degeneracies are paid separately by the two-switch input.
-    if (A2 === 0 || disc === 0 || E === 0) continue;
     for (let mu = 0; mu < p; mu++) {
       const Q = mod(A2 * (mu - 1) ** 2 + 3 * A1 * (mu - 1) + 3 * (alpha - 1));
       const Qp = mod(2 * A2 * (mu - 1) + 3 * A1);
@@ -64,9 +91,13 @@ for (let i = 0; i < 256; i++) {
   const alpha = 2 + rnd() % (p - 2);
   const s = rnd();
   const ell = rnd();
-  const r = fibre(alpha, s, ell);
-  eq(r.nonzeroResultantValues > 0, 'resultant polynomial is not identically zero');
-  eq(r.resultantRoots <= 4, 'resultant degree at most four');
+  const r = finiteFibre(alpha, s, ell);
+  const ri = infinityFibre(alpha, s);
+  eq(ri.nonzeroResultantValues > 0, 'infinite-slope resultant polynomial is not identically zero');
+  eq(ri.resultantRoots <= 2, 'infinite-slope resultant has at most two generic L roots');
+  eq(ri.solutions.length <= 2, 'at most two (L,mu) solutions per alpha at infinite slope');
+  eq(r.nonzeroResultantValues > 0, 'finite-slope resultant polynomial is not identically zero');
+  eq(r.resultantRoots <= 4, 'finite-slope resultant degree at most four');
   eq(r.solutions.length <= 8, 'at most eight (L,mu) solutions per alpha');
   if (r.solutions.length > maxSolutions) {
     maxSolutions = r.solutions.length;
@@ -79,16 +110,20 @@ for (let i = 0; i < 256; i++) {
 for (const alpha of [2, 7, 17, 100]) {
   const s = mod(inv(alpha - 1));
   for (const ell of [0, 1, 2, 37]) {
-    const r = fibre(alpha, s, ell);
-    eq(r.nonzeroResultantValues > 0, 'special s=(alpha-1)^-1 resultant nonzero');
-    eq(r.resultantRoots <= 4 && r.solutions.length <= 8, 'special branch fibre bound');
+    const r = finiteFibre(alpha, s, ell);
+    const ri = infinityFibre(alpha, s);
+    eq(ri.nonzeroResultantValues > 0 && ri.resultantRoots <= 2 && ri.solutions.length <= 2, 'special infinite-slope fibre bound');
+    eq(r.nonzeroResultantValues > 0, 'special s=(alpha-1)^-1 finite resultant nonzero');
+    eq(r.resultantRoots <= 4 && r.solutions.length <= 8, 'special finite-slope fibre bound');
   }
   const sValues = [0, mod(inv(alpha))];
   if (mod(alpha + 1) !== 0) sValues.push(mod(inv(alpha + 1)));
   for (const s0 of sValues) {
-    const r = fibre(alpha, s0, 1);
-    eq(r.nonzeroResultantValues > 0, 'ell=1 resultant nonzero');
-    eq(r.resultantRoots <= 4 && r.solutions.length <= 8, 'ell=1 fibre bound');
+    const r = finiteFibre(alpha, s0, 1);
+    const ri = infinityFibre(alpha, s0);
+    eq(ri.nonzeroResultantValues > 0 && ri.resultantRoots <= 2 && ri.solutions.length <= 2, 'ell=1 infinite-slope fibre bound');
+    eq(r.nonzeroResultantValues > 0, 'ell=1 finite resultant nonzero');
+    eq(r.resultantRoots <= 4 && r.solutions.length <= 8, 'ell=1 finite-slope fibre bound');
   }
 }
 
