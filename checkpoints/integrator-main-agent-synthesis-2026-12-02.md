@@ -429,3 +429,31 @@ A new exact search inside the (P=X^3+X), (p=20231), (t=2p), (T=p), (eta=0) cell 
 The 16 selected roots can be extended by 126 fillers to an injective root core with (n=142), (M=20230=p-1), and (p/n^2=M/n^2=1.0033\ldots). Thus the witness is now critical-scale and (P(A)\bmod p) is injective, without changing (P=X^3+X) or the selected exact records. It remains a finite low-height, mixed-parity, cross-root-overlapping witness; it is not the required pair of high-height even root-private cycles and gives no asymptotic saving.
 
 The next B04 target is now: find two even cycles in one common ((p,t,T,\eta)) cell with cross-cycle physical-root intersection reduced to the shared graph anchor, and raise every switch height to the critical \\(\sqrt p\\) scale. The current C4/triangle fixture is a permanent positive regression for nonzero holonomy, while the pure-cube identity pair remains the negative control.
+
+
+## 17. Exact alternating six-cycle noncommutator control (mainline, 2026-12-02)
+
+The B04/B08 cross-check found two genuine alternating length-six physical cycles in one exact cell for
+\[
+P(X)=X^3+X,\quad p=T=20231,\quad t=40462=2p,\quad \eta=0.
+\]
+Every native record has \((g_0,h_0)=(1,2)\), common lifted shift \((0,2)\), and all twelve records satisfy the exact same integer level. Each cycle is individually physically simple on 18 roots, and its six traversal levels alternate \(-t,+t\). The six exact turns are nonzero p-units with common gcd 2.
+
+At the common anchor 79, the return germs are
+\[
+F=16723x+8158x^2+7837x^3+17237x^4+1803x^5+O(x^6),
+\]
+\[
+G=9101x+12294x^2+8833x^3+5775x^4+13226x^5+O(x^6),
+\]
+and
+\[
+F^{-1}G^{-1}FG=x+10664x^2+15358x^3+14756x^4+3336x^5+O(x^6)\pmod{20231}.
+\]
+Thus common exact selectors plus alternating even-cycle closure do not force local commutativity.
+
+This is only a negative control: the cycles share four edges, thirteen physical roots and five graph vertices; each repeats one A05 h-color; and their switch-height pairs include values as low as 5, below the high-high threshold 36. It supplies neither root-private packing nor a high-height family or aggregate saving. The exact note and regression are
+- `notes/integrator-b04-alternating-even-commutator.md`;
+- `experiments/integrator_b04_alternating_even_commutator_checks.js`.
+
+The main Integrator support-regression workflow now runs this regression; run 46894542115 completed **successfully**, including the new step. The B04 live target remains two even cycles with cross-cycle physical-root intersection only at the common graph anchor, full A05/B04 colors, and all switch heights in the critical high range.
