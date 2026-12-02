@@ -364,46 +364,59 @@ These are regression controls, not asymptotic proofs. The workflow now runs both
 
 The B04 common-selector checkpoint is selectively integrated as `notes/integrator-common-selector-noncommuting-cycle-witness.md` and `experiments/integrator_b04_common_selector_commutator_checks.js`. It records the exact (P=X^3+X), (p=20231), (t=2p), (T=p), (eta=0) witness with (kappa_2=728). The CI regression deliberately retains the limitations: length-three cycles, five-root cross-cycle intersection, and (M=50\ll p). The separate pure-cube identity control remains in CI. The next B04 target is now narrower: obtain even A05 cycles, progressively reduce cross-cycle root reuse, and move the common-selector witness to the critical scale while retaining a nonzero commutator jet.
 
-## 14. B08/B09/B10 integration and exact next inequality
+## 14. B08/B09/B10 integration and the corrected global endpoint target
 
 ### B08.20 matching-only control
 
-The latest B08 A08.20 exhaustive join yields 392 exact-level supports and 1,568 orientations at \(p=T=478801\). Its high-high subfamily has 223 physical supports, both switch heights at least \(\sqrt p/4\), distinct colours in both channels, and exact lift \((U,V)=(0,-1)\), but the supports are pairwise root-disjoint. This is a matching-only family. Therefore height, fixed exact lifts, and two-channel rainbow colours do not alone force the cycle-rich overlap needed by A05.
+The latest B08 A08.20 exhaustive join yields 392 exact-level supports and 1,568 orientations at \(p=T=478801\). Its high-high subfamily has 223 physical supports, both switch heights at least \(\sqrt p/4\), distinct colours in both channels, and exact lift \((U,V)=(0,-1)\), but the supports are pairwise root-disjoint. This is a matching-only family. Height, fixed exact lifts, and two-channel rainbow colours do not alone force the cycle-rich overlap needed by A05.
 
-### B09.6: the paired Bessel estimate is aligned with A01's actual cross-row carry
+### B09.7–9: the no-loss Bessel estimate now covers A04's full eight-root pair
 
-For a four-root record, B09 identifies the A01 cross chords in original rows \(g\) and \(h=-\rho\) with carry \(t\), and the reversed pair in row \(\rho\) with carry \(-t\). Thus the B09 switch is a genuine four-root A01 cross-row zero-sum lift configuration, not an arbitrary modular line. It is still only the four-root slice; it is not the full eight-root A04 covariance.
-
-The local no-loss estimate on each fixed \((g,\rho,S)\) slice is
+B09 checkpoint 7 extends the phase map to nonzero conic level \(\delta\):
 \[
-|K_{g,\rho,S}|
-\le \sqrt{A_{g,\rho,S}B_{g,\rho,S}},
+\lambda=\alpha(1-\delta/g)-\alpha^{-1},\qquad
+\mu=\beta(1+\delta/\rho)-\beta^{-1}.
 \]
-where
+The joint code \((g,\rho,\delta,\lambda,\mu)\) has at most 24 residue records on the generic cell. The original and switched defects are \(\delta+pK\) and \(-\delta-pK\), so the quotient lifts sum to zero.
+
+The B09 tensor Bessel lemma applies to an A04 pair of four-root transitions \(R_+,R_-\) with these opposite defects. Its phase map is the product of two affine permutations and the lift permutation \(K\mapsto-K\). Bounded-fibre graph decomposition followed by Cauchy gives
 \[
-A_{g,\rho,S}=\sum_{r\in\mathcal R_{g,\rho,S}}|c_x|^2|c_w|^2,\qquad
-B_{g,\rho,S}=\sum_{r\in\mathcal R_{g,\rho,S}}|c_y|^2|c_z|^2.
+\left|\sum_{\mathcal P}\zeta_+\zeta_-\,
+\Phi_+(\lambda_+)\overline{\Psi_+(\mu_+)}
+\Phi_-(\lambda_-)\overline{\Psi_-(\mu_-)}
+\right|
+\le
+\left(\sum_{\mathcal P}|\zeta_+|^2\right)^{1/2}
+\left(\sum_{\mathcal P}|\zeta_-|^2\right)^{1/2},
 \]
-The exact remaining global target, with the original row weights retained, is
+with no \(L\) or \(L^2\) loss. The original covariance normalization \(1/(N_gN_h)\) remains attached to the original rows; it is not replaced by crossed-row populations. Thus B09 now covers the full A04 opposite-residue, zero-sum-lift eight-root atom, not only the four-root special case.
+
+B09 also gives the exact A02 dictionary. The same eight roots form an A02 rectangle with outer pairs \(U_0,U_1\) and inner pairs \(V_0,V_1\); A02's generic fixed-outer code \((\beta,b,\Delta_\square R,W_\square)\) has absolute fibre at most 8 for \((V_0,V_1)\). The two phase sums \(S_+,S_-\) are therefore bounded-multiplicity on a fixed code fibre (the sharper square formula gives at most two values per fixed-outer branch).
+
+### The exact remaining global inequality
+
+A01's medium/small-row endpoint is
 \[
 \boxed{
-\mathcal E_{\rm end}:=
-\sum_{g,\rho,S}
-\frac{\sqrt{A_{g,\rho,S}B_{g,\rho,S}}}{N_gN_{-\rho}}
+\frac1{n^4}
+\sum_{g\ne h}\sum_{t\ne0}
+\frac{C_g(t)C_h(t)}{N_gN_h}
 \ll n^{-1+o(1)}.
 }
 \]
-The \(S=0\) Jacobi resonance is excluded on the current generic cell by the \(h\)-unit cleanup. This endpoint-energy inequality is the next concrete subproblem; the local Bessel estimate already handles incomplete physical support and has no factor 24.
+B09's tensor Bessel estimate reduces the signed A04 contribution to a positive sum of endpoint transition energies over the original row pairs \((g,h)\), exact lifts \(K\), opposite modular levels \((\delta,-\delta)\), A02 code values, and phase sums \((S_+,S_-)\). The next target is to prove that this endpoint-energy majorant, with the same outer \(n^{-4}\) and the original \(1/(N_gN_h)\), is at most \(n^{-1+o(1)}\). A04's quotient-LCM dispersion and A09's weighted surface energy are candidate inputs; no such global bound has yet been proved.
 
-**Regression note:** the latest B09 test script currently feeds \(\delta=0\) records into a helper explicitly testing the nonzero-level case, and fails at that assertion. Adding the zero-level filter before the nonzero-level assertion makes the rest of the regression pass. B09 should update the test to separate the zero and nonzero levels; this is a test-domain bug, not a refutation of the nonzero-level Bessel estimate.
+The zero-line \(p-1\) resonance is excluded on the generic physical cell by the \(h\)-unit cleanup. B09's local estimate handles incomplete physical supports and has no factor 24 or \(L^2\) loss.
+
+**Regression note:** the B09 owner-branch test currently sends \(\delta=0\) records into a helper testing the nonzero-level case and fails at that assertion. The mainline copy filters \(\delta=0\) before the nonzero-level assertion; that corrected test and the B10 correction both pass locally and are in mainline CI. B09 should apply the same domain split in its owner branch.
 
 ### B10 fixed-shape audit correction
 
-The B10 compatibility script's line-492 assertion that no two of three alternative roots can simultaneously be physical is false. At B08 anchor index 223, the alternative residues are \((49026,21557,17957)\bmod51343\), with physical membership \((0,1,1)\) and lifts 72900, 69300 for the latter two. Exhaustion still finds no anchor with all three alternatives, so only the weaker no-complete-alternate-edge conclusion survives. The main correction note and exact regression record this counterexample. B10 should remove the pairwise assertion and retain the no-full-edge test.
+The B10 compatibility script's line-492 assertion that no two of three alternative roots can simultaneously be physical is false. At B08 anchor index 223, the alternative residues are \((49026,21557,17957)\bmod51343\), with physical membership \((0,1,1)\) and lifts 72900, 69300 for the latter two. Exhaustion still finds no anchor with all three alternatives, so only the weaker no-complete-alternate-edge conclusion survives. The main correction note and exact regression record this counterexample; B10 should remove the pairwise assertion and retain the no-full-edge test.
 
 The unrestricted scalar eighth remains **OPEN**.
 
 
 ## 15. Mainline regression status
 
-The main support-regression workflow now includes the B09 paired Bessel nonzero-level test (with the zero-level records filtered before the nonzero-level assertion) and the B10 fixed-shape alternative-root correction. Both scripts were run locally and passed. The B09 owner-branch test still needs the same domain-filter correction; the mainline copy is intentionally separate until that branch is repaired.
+The main support-regression workflow now includes the B03 fixed-anchor lift-pair checks, B04 pure-cube and common-selector jet controls, B09 nonzero-level paired/tensor Bessel regression (with \(\delta=0\) filtered from that test), and the B10 fixed-shape alternative-root correction. The corrected B09 and B10 scripts were run locally and the latest mainline workflow passed.

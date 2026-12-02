@@ -1,6 +1,6 @@
 # STATUS
 
-## Latest integrator checkpoint — 2026-12-02 (main head 8d36fd9; latest B03/B04/B08/B09/B10 catch-up)
+## Latest integrator checkpoint — 2026-12-02 (main head 24167a6; B09 checkpoint 7 integrated)
 
 [Main-agent synthesis and exact next frontier](checkpoints/integrator-main-agent-synthesis-2026-12-02.md). The unrestricted scalar target
 \[
@@ -8,16 +8,18 @@ E_8(P,A)\ll_{P,\varepsilon}M^\varepsilon |A|^5
 \]
 remains **OPEN**.
 
-The current maximal-band route has one exact nonzero \((p,t)\) cell, common primitive determinant \(T\), common lifted-root shift, and a superlinear packing of edge-disjoint fully rainbow even cycles in A05's bipartite graph. Traversal carries alternate \(+t,-t\). Each cycle can be rainbow in the cross-transition row \(\rho\), exact midpoint \(\Sigma\), and tangent-refined \((\Omega/g,\ell)\). B03 now gives a fixed-anchor exact lift-pair fibre of at most four and a fixed-carry pure-cube exceptional bound \(n^{1+o(1)}\); the all-carry aggregate can still be quadratic.
+A05 supplies a superlinear packing of edge-disjoint fully rainbow even cycles in its native bipartite graph; traversal carries alternate \(+t,-t\). Each cycle can be rainbow in cross-transition row \(\rho\), exact midpoint \(\Sigma\), and tangent-refined \((\Omega/g,\ell)\). B03 adds a fixed-anchor exact lift-pair fibre of at most four; its global role is variation across anchors/cycles.
 
-B04 has both controls: a high-height pure-cube identity pair with distinct edgewise \(t_i,T_i\), and a generic-cubic common-selector pair with \(p=20231,t=2p,T=p,\eta=0\) and nonzero commutator \(728\). The latter is only an odd length-three, root-overlapping finite witness, not an A05 even-cycle aggregate. B08.20 shows high-height fixed-lift rainbow supports can still be a matching. B09 aligns its paired switch with A01's cross-row carries and gives a no-loss local Bessel estimate; the remaining target is the global endpoint energy
+B04 has both controls: a high-height pure-cube identity pair with different edgewise \(t_i,T_i\), and a generic-cubic common-selector pair with \(p=20231,t=2p,T=p,\eta=0\) and nonzero commutator \(728\). The latter is an odd, root-overlapping finite witness, not an A05 even-cycle aggregate. B08.20 shows high-height fixed-lift rainbow supports can still be a matching.
+
+B09 now extends its no-loss paired Bessel estimate to A04's full opposite-residue, zero-sum-lift eight-root pair and supplies an exact A02 fixed-outer code dictionary. The local kernel preserves the original \(1/(N_gN_h)\) weights with no fibre loss. The remaining global target is A01's medium/small-row endpoint:
 \[
-\sum_{g,\rho,S}\frac{\sqrt{A_{g,\rho,S}B_{g,\rho,S}}}{N_gN_{-\rho}}
-\ll n^{-1+o(1)}.
+\frac1{n^4}\sum_{g\ne h}\sum_{t\ne0}\frac{C_g(t)C_h(t)}{N_gN_h}
+\ll n^{-1+o(1)},
 \]
-B10's compatibility script has a false pairwise-exclusion assertion; the weaker no-complete-alternate-edge claim survives.
+or the corresponding B09/A02 endpoint-energy majorant at the same scale. B10's pairwise alternative-root assertion is false; main records the exact \((0,1,1)\) witness and a passing correction regression.
 
-**Live priorities:** (1) prove the B09/A01 global endpoint-energy bound; (2) pull the B04 shared-anchor jet invariant back to A05's exact two-increment/turn-cofactor code and force variation on the actual even-cycle family; (3) exploit B03's fixed-anchor lift-pair labels globally; (4) close A05/A02's affine-center \(\beta=0\) aggregation.
+**Live priorities:** (1) sum B09 endpoint energies over original row pairs, exact lifts, and A02 code values with \(n^{-4}/(N_gN_h)\) preserved; (2) pull B04's shared-anchor jet invariant back to A05's exact two-increment/turn-cofactor code on actual even cycles; (3) exploit B03's fixed-anchor lift-pair labels globally; (4) close A05/A02's affine-center \(\beta=0\) aggregation.
 
 Last updated: 2026-12-02 (UTC+8)
 

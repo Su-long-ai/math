@@ -248,3 +248,37 @@ Thus the remaining aggregate to prove is
 \ll n^{-1+o(1)}.
 \]
 This four-root result does not yet bound the full eight-root A04 covariance. The current B09 test script should skip \(\delta=0\) before invoking its nonzero-level helper; after that domain filter, the remaining regression passes.
+
+
+## 8. A04 tensor Bessel and A02 eight-root dictionary (B09 checkpoints 7–9)
+
+For an A04 covariance atom, write the two four-root transitions as \(R_+,R_-\), with exact defects
+\[
+t_+=\delta+pK,\qquad t_-=-\delta-pK.
+\]
+The B09 nonzero-level phase coordinates satisfy
+\[
+\lambda_\pm=\alpha_\pm(1-\delta_\pm/g_\pm)-\alpha_\pm^{-1},\qquad
+\mu_\pm=\beta_\pm(1+\delta_\pm/\rho_\pm)-\beta_\pm^{-1},
+\]
+with modular levels \(\delta,-\delta\). Each phase line is an affine permutation of \(\mathbb F_p\), and the lift map \(K\mapsto-K\) is a permutation. The bounded-fibre graph decomposition and tensor-product monomial-unitary kernel yield
+\[
+\left|
+\sum_{\mathcal P}\zeta_+\zeta_-\,
+\Phi_+(\lambda_+)\overline{\Psi_+(\mu_+)}
+\Phi_-(\lambda_-)\overline{\Psi_-(\mu_-)}
+\right|
+\le
+\left(\sum_{\mathcal P}|\zeta_+|^2\right)^{1/2}
+\left(\sum_{\mathcal P}|\zeta_-|^2\right)^{1/2}.
+\]
+There is no \(L\) or \(L^2\) loss. The original \(1/(N_gN_h)\) normalization remains fixed on the original rows.
+
+The same eight roots form an A02 rectangle with outer pairs \(U_0,U_1\) and inner pairs \(V_0,V_1\). A02's generic fixed-outer code \((\beta,b,\Delta_\square R,W_\square)\) has absolute fibre at most 8 for \((V_0,V_1)\); the two phase sums are bounded-multiplicity on that code fibre, with a sharper square formula giving at most two values per fixed-outer branch.
+
+The remaining global task is to sum the endpoint transition energies over all original row pairs, exact lifts, and A02 code values. The A01 target is
+\[
+\frac1{n^4}\sum_{g\ne h}\sum_{t\ne0}\frac{C_g(t)C_h(t)}{N_gN_h}
+\ll n^{-1+o(1)}.
+\]
+Thus any endpoint-energy majorant must retain the outer \(n^{-4}\) and the original \(1/(N_gN_h)\). Compare this positive sum with A04's quotient-LCM dispersion and A09's weighted surface energy before A01 takes absolute values. B09's local theorem does not itself give this global sum.

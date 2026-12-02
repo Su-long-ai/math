@@ -8,7 +8,7 @@ Read first:
 5. Common-selector noncommuting witness: notes/integrator-common-selector-noncommuting-cycle-witness.md
 6. B03 fixed-anchor lift-pair checks: experiments/integrator_b03_fixed_anchor_lift_pair_checks.py
 7. B04 pure-cube identity control: experiments/integrator_b04_coprime_subgroup_identity_checks.js
-8. B09 paired cofactor phase bridge on research/aux-b09-anchored-conic-incidence
+8. B09 paired cofactor phase bridge, especially its A04 tensor Bessel form and A02 dictionary, on research/aux-b09-anchored-conic-incidence
 9. Main B10 fixed-shape audit correction: notes/integrator-b10-fixed-shape-lift-audit-correction.md
 
 The unrestricted target remains OPEN:
@@ -19,27 +19,22 @@ E_8(P,A)\ll_{P,\varepsilon}M^\varepsilon |A|^5.
 ## Current structural state
 
 - A05 supplies a superlinear packing of edge-disjoint, fully rainbow **even** cycles in its native bipartite graph. Traversal signs alternate, \(t_i=(-1)^{i-1}\sigma t\).
-- Each packed cycle is rainbow in the cross-transition row \(\rho\), exact midpoint \(\Sigma\), and tangent-refined \((\Omega/g,\ell)\). Same-\(\rho\) records across different cycles are disjoint in all four physical roots.
-- B03's fixed-anchor exact lift-pair label \((k,m,U,V)\) has local fibre at most four; this is a new low-conflict label, but its global role is recurrence across anchors/cycles, not an extra colour inside one simple cycle.
-- B04's common-selector triangle pair has exact \((p,t,T,\eta)\) and nonzero commutator, but it is odd, has reused physical roots, and is not at A05 critical scale. Its pure-cube identity pair has high height and one shared root but fails common exact selectors.
+- Each packed cycle is rainbow in the cross-transition row \(\rho\), exact midpoint \(\Sigma\), and tangent-refined \((\Omega/g,\ell)\).
+- B03's fixed-anchor exact lift-pair label \((k,m,U,V)\) has local fibre at most four; the global task is variation across anchors/cycles.
+- B04's common-selector triangle pair has exact \((p,t,T,\eta)\) and nonzero commutator, but is odd and root-overlapping; its pure-cube identity pair has high height but fails common exact selectors.
 - B08.20 is a high-height, fixed-lift, two-channel-rainbow matching; local spread does not force cycles.
-- B09's no-loss paired Bessel estimate is valid on each \((g,\rho,S)\) four-root slice, aligned with A01 rows \(g,-\rho,\rho\) and carries \(t,-t\). The global endpoint-energy sum with \(1/(N_gN_{-\rho})\) remains open.
-- B10's current compatibility script has a false pairwise-exclusion assertion; the weaker no-complete-alternate-edge conclusion survives this finite fixture.
+- B09's tensor Bessel estimate now covers A04's full opposite-residue, zero-sum-lift eight-root pair. A02's fixed-outer code has at most eight inner-pair choices. The remaining global sum must preserve the outer \(n^{-4}\) and original \(1/(N_gN_h)\) row weights.
+- B10's compatibility script has a false pairwise-exclusion assertion; the weaker no-complete-alternate-edge conclusion survives this finite fixture.
 
 ## Next work
 
-1. Prove the B09/A01 global endpoint-energy bound, retaining \(1/(N_gN_{-\rho})\).
-2. Express the shared-anchor return-jet invariant as a bounded-degree function of A05's exact two-increment/turn-cofactor code; use the support curve-avoidance theorem to force a noncollinear triple in the actual even-cycle family.
+1. Sum B09's endpoint energies over original row pairs, exact lifts, and A02 code values at the A01 target scale, keeping \(n^{-4}/(N_gN_h)\) intact.
+2. Express the shared-anchor return-jet invariant as a bounded-degree function of A05's exact two-increment/turn-cofactor code and force variation on the actual even-cycle family.
 3. Use B03's fixed-anchor lift-pair bound to force global variation of \((U,V)\) across cycles through an anchor, keeping exact \(t\) fixed.
 4. Close A05/A02's affine-center \(\beta=0\) aggregation without dropping the exact \(W_\square\) lift.
-5. Correct B10's pairwise alternative-root assertion and B09's nonzero-level test filter.
+5. Keep B08.20 and the B10 subgroup family as matching-only controls; maintain the B10 correction and B09 zero-level test split.
 
 Do not restart carry-only cycle phases, arbitrary rank-one chirp bounds, generic unweighted conic incidence, or abstract \(L^2\) alone. Main alone updates global HANDOFF/STATUS; owner branches keep their own logs. No local or auxiliary result by itself closes the scalar eighth.
-
-
-## Regression status
-
-Mainline CI now runs the B03 fixed-anchor lift-pair checks, B04 pure-cube and common-selector jet controls, B09 paired Bessel nonzero-level regression, B10 fixed-shape correction, and the existing support-path/turn-modulus checks. The corrected B09 and B10 tests also passed locally.
 
 ---
 
