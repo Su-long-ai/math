@@ -90,7 +90,7 @@ def check_taylor_and_crossings():
 
 def check_three_pairing_carries():
     rng = Random(20261203)
-    checked = 0
+    checked = depth_one = tangent_or_higher = 0
     primes = (5,7,11,13,17,19,23,29,31)
     for _ in range(200000):
         p = rng.choice(primes)
@@ -123,6 +123,11 @@ def check_three_pairing_carries():
         m,n = (splus-lam*rplus)//p,(B-lam*A)//p
         carry = t//p
         assert carry == u*qxy-J*vcarry == U*S-ell*V == m*A-rplus*n
+        assert (carry % p != 0) == (t % (p*p) != 0)
+        if carry % p:
+            depth_one += 1
+        else:
+            tangent_or_higher += 1
 
         # The three gap carries are compatible, not independent.
         assert p*(U-u) == (alpha-1)*J-(beta-1)*ell
@@ -155,8 +160,8 @@ def check_three_pairing_carries():
         checked += 1
         if checked == 1000:
             break
-    assert checked == 1000
-    return checked
+    assert checked == 1000 and depth_one and tangent_or_higher
+    return {"checked":checked,"p_exactly_once":depth_one,"p_squared_or_higher":tangent_or_higher}
 
 
 def check_conic_discriminant():
@@ -269,6 +274,7 @@ def check_a08_linear_calibration():
     direction = (289,78,2809,2808)
     C0 = P(A0[0],1,0,0,0)-P(A0[1],1,0,0,0)-P(A0[2],1,0,0,0)+P(A0[3],1,0,0,0)
     assert C0 == -1111111014653925143040
+    assert C0 % p and (p**3*C0) % (p**4) != 0
     assert p % 3 == 2 and all(p % d for d in range(2,isqrt(p)+1))
 
     # Greedy independent set for the four root-residue classes.
@@ -288,7 +294,7 @@ def check_a08_linear_calibration():
         j,J = x-y,z-w
         Q,Qp = q(x,y,1,0,0),q(z,w,1,0,0)
         t = j*Q-J*Qp
-        assert t == p**3*C0
+        assert t == p**3*C0 and (t//p) % p == 0
         assert j % p == 211*J % p
         assert Qp % p == 211*Q % p
         assert j % p and J % p and Q % p and Qp % p
