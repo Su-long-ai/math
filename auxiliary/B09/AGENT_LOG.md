@@ -175,3 +175,39 @@ Durable:
 - \`auxiliary/B09/experiments/b09_zero_sum_pair_score_fibre.py\`
 
 The remaining bridge is global: the original row-normalized covariance must be transferred into these A01 shared-root class-sums, keeping \(1/(N_gN_h)\) and not identifying B09's conic modulus with A01's three auxiliary prime colors. The new local estimate does not claim the scalar eighth is closed.
+
+
+## 2026-12-02 continuation 9 — Veronese lift and recent incidence-theorem audit
+
+**PROVED exact lift; external theorem applications quantitatively rejected.**
+
+- Rewrote the anchored conic exactly as a hyperplane graph on the five-coordinate Veronese lift
+  \[
+  (Z,Y)\mapsto(Z^2,Y^2,Z,Y,ZY)\in\mathbb F_p^5.
+  \]
+  For \(\alpha\ne0\), the graph coefficients are
+  \[
+  \left(
+  \frac{\alpha^3-1}{3\alpha^2},
+  \alpha^{-1},
+  -\frac{(2\alpha^3+1)W}{3\alpha^2},
+  -W,
+  \frac{(\alpha^3-1)W^2+(\alpha-1)\kappa}{3\alpha^2}
+  \right).
+  \]
+  The coefficient map is injective because its second and fourth coordinates recover \(\alpha\) and \(W\).
+- Audited Kong–Tamo, arXiv:2408.10977, Theorem 1.2. The family is a valid exact instance with graph dimension \(n=4,d=1\), but its error is \(p^2\sqrt{|\mathcal P||\mathcal V|}\asymp p^{13/4}=n^{13/2}\), far above the direct \(O(n^3)\) degree bound. It also does not retain exact carry or least-prime weights.
+- Audited Arala–Chow (2026), DOI 10.1017/prm.2026.10130, Theorem 1.3. Its \(|\mathcal P|,|\mathcal Q|\gg p^2\) density requirement fails at \((p,p^{3/2})\); the dual coefficient curves are generically quadratic in the physical anchor coordinate, not a fixed polynomial graph.
+- Added exact regression `check_veronese_conic_lift`: 500 distinct coefficient vectors and 12,500 Veronese identity checks for \(p=101\). An independent arithmetic execution passed (155 incidences in the fixture). The branch test itself is added but has not yet been run by owner-branch CI.
+
+Durable:
+- `auxiliary/B09/checkpoint-9-veronese-hyperplane-theorem-audit.md`
+- `auxiliary/B09/test_conic_regression.py`
+
+Commits:
+- `cf3df89224fa2614572beb0dc922fc717b25df7f` — exact Veronese regression
+- `3aad2ae30f3c5c10d157a2a8621c53fd27f23d6e` — theorem audit checkpoint
+
+## Next
+
+The new exact normal form is a weighted hyperplane incidence between the sparse Veronese set and the two-dimensional coefficient surface (5) in checkpoint 9. Continue by testing whether the A02 exact quotient and A01 least-prime row labels can be attached as a nontrivial weight on this surface. Any candidate must beat the sharp \(\gg n^3\) uncolored obstruction while retaining the original \(1/(N_gN_h)\) normalization. Do not restart generic conic, Cartesian-grid, or polynomial-graph estimates.
