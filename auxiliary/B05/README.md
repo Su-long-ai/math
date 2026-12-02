@@ -46,7 +46,7 @@ for E covered by N complete combs of total nominal charge Lambda.
 
 ## Current frontier
 
-The cover cost is now explicit, including the true-chord repeat budget and its aggregate dyadic form. Pairwise gcd meets and lcm joins give exact overlap/union rules, while the naive phase-graph cover is proved too expensive. The missing theorem is an arithmetic compression of the actual pair-difference constraints so that level-dependent N(V), Lambda(V), Gamma*(V), and uncovered mass meet the charged budget. A bounded-comb inverse is false by the prime-cube family. No unrestricted eighth-moment claim is made.
+The cover cost is explicit, including the true-chord repeat budget and aggregate dyadic form. Pairwise gcd meets/lcm joins give exact overlap rules; the naive phase-graph cover is too expensive. A new beta-thickening lemma reduces every fixed cubic to a line slice of a 2D cubic Weyl sum, with loss nM/V. If Maldague's unpublished arbitrary-coefficient high-amplitude estimate meets H_8(V)<=M^epsilon n^2V at M~n^2, it could close the high-amplitude bands directly. Otherwise the remaining task is an affordable conductor forest and an uncovered-mass bound. No unrestricted eighth-moment claim is made.
 
 ## External theorem lead
 
