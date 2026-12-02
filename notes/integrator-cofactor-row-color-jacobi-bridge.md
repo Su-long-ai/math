@@ -104,7 +104,47 @@ have at most two possible chord-gap ratios \(j/j'\) modulo \(p\).
 
 This does **not** yet bound the number of physical records in such a class: the common ratio still permits many absolute gap choices. It is a direction reduction, not a fibre theorem.
 
-## 4. Why this is relevant to the live maximal-band cell
+## 4. A08 shows the fixed-ratio fibre can be linear
+
+The affine critical-height family in
+[A08's taxicab obstruction](https://github.com/Su-long-ai/math/blob/research/a08-counterexample-lab/notes/a08-critical-height-affine-taxicab-obstruction.md)
+is a sharp boundary for this bridge.
+
+Its direction is
+\[
+(a,b,c,d)=(289,78,2809,2808),
+\]
+so the two chord gaps satisfy
+\[
+j_r\equiv211r,\qquad j'_r\equiv r\pmod p.
+\]
+Consequently every selected parameter has the **same**
+\[
+\boxed{
+\lambda_r=\Omega_r/g_r
+\equiv211-211^{-1}\pmod p.
+}
+\]
+At the same time, for \(p\equiv2\pmod3\), the row colors
+\[
+g_r\equiv r^3(289^3-78^3)\pmod p
+\]
+are distinct for distinct nonzero \(r\). Since \(\lambda_r\ne0\), the residues \(\Omega_r\) are distinct as well. For the displayed base point, the exact integer determinant is
+\[
+\Omega_r=-363720\left(
+30133900119168p^3+
+8720461512p^2r+
+340110954pr^2-
+13727r^3
+\right).
+\]
+Its bracket is strictly increasing on \(1\le r\le\sqrt p\) for sufficiently large \(p\), so these integer \(\Omega_r\) are distinct too.
+
+A08's conflict-graph selection retains \(K\gg\sqrt p\) parameters and has \(n=4K\asymp\sqrt p\). Thus a single \(\lambda\)-fibre can contain \(\gg n\) records while preserving distinct row colors and distinct cofactor determinants. This is consistent with the sharp linear active-row obstruction.
+
+**Consequence:** a sublinear or subpower bound for a fixed \(\Omega/g\) fibre is false. The meaningful target is to control superlinear reuse or the aggregate signed contribution across many \(\lambda\)-classes. A03's bounded-degree tracker theorem alone does not rule out one point per row on the line \(\Omega=\lambda g\).
+
+## 5. Why this is relevant to the live maximal-band cell
 
 A05's current maximal-band reduction supplies, after its stated subpower thinnings:
 
@@ -124,7 +164,7 @@ The next falsifiable subgoals are:
 
 The existing A03 bounded-degree tracker theorem and A01 cofactor-chirp orthogonality are candidate inputs, not automatic consequences of (5).
 
-## 5. Scope
+## 6. Scope
 
 Equations (1)--(6) are exact algebraic identities and require no distribution hypothesis. The two-to-one ratio statement is finite-field algebra. No cancellation estimate, high-fibre bound, near-linear core, or closure of the scalar eighth is claimed.
 
