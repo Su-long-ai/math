@@ -108,3 +108,36 @@ Remove equal exact scores at cost \(O(DQ n^2)\). Averaging the remaining marked 
 with roots in the corresponding actual clean banks. Each color is a matching, and each physical edge has only \(O(1)\) actual prime marks by nonzero exact attachment. This is a fixed-literal-score, superlinear physical graph consequence of the original q² branch, not the fixed-four-root-level native A05 graph. In particular an appropriate square-prime bound for this graph would close the q² branch.
 
 Three distinct square-prime colors supporting three perfect matchings on the same constant-size left/right root subsets \(X,Y\) would yield a further exact identity: \(q_i^2\) divides \(\sum_{x\in X}F(x)-\sum_{y\in Y}F(y)-|X|a\) for each of the three colors. At \(M\asymp n^2,\ Q=n^{1+\mu}\), their product exceeds its \(O_F(M^3)\) height, forcing zero. A rainbow cycle by itself provides no such three aligned matchings, so this observation does not prove the needed global bound.
+
+## 5. Off-centre interval cut with no digit forecast (ordinary q)
+
+The interval relation of §3 can also be used on **all q digits**, so long as the width supported by the ordinary prime large sieve is respected. This is a true depth-one estimate in particular; it is not inferred by summing \(q\) copies of the q² bound. For each \((p,t,q,s)\), group the same true native records by \(I\) and their coarse residue \(s\), total \(F_I(s)\). Allow the relation \(R\), \(\|R\|\le K\), to depend arbitrarily on this full cell. Then
+\[
+ \sum_{I,I'}R_{I,I'} F_I(s)F_{I'}(s)\le K\sum_I F_I(s)^2 .
+\]
+Reciprocal original q pads are the same across this interval sum. With them upper-bounded by \(O(Q^2/n^4)\) after this nonnegative step, the fixed-\(I\) right hand side now uses the **coarse** q projection
+\[
+ \sum_s F_I(s)^2=q^{-1}\sum_{h=1}^{q-1}|S_I(h/q)|^2+q^{-1} B_{p,t,I}^2,
+ \qquad B_{p,t,I}=\sum_{e:a_e\in I}w_e .
+\]
+Here the \(h=0\) term is genuine and has not been discarded. Distinct positive reduced fractions \(h/q\) with primes \(q\sim Q\) are separated by \(\gg Q^{-2}\), so the classical additive large sieve (e.g. [the stated sharp form, Eq. (1.1)](https://arxiv.org/html/2611.38704v1)) handles the primitive part with factor \(Q+B/Q\) after \(q^{-1}\). The same \(\sum_{p,t,I}L_0(I)\ll D^2P^2\) applies. Thus without additional hypotheses the bound is
+\[
+ \mathcal W^{(1)}_R
+ \ll \frac{KQ^2}{n^4}
+   \left[D^2P^2(Q+B/Q)+\sum_{p,t,I}B_{p,t,I}^2\right].
+\]
+
+For an unconditional useful case work on the actual macro-height bank: a designated root \(Y\) of the first chord \(a=F(X)-F(Y)\) satisfies \(|Y|\ge M^{1-\rho}\) for a fixed \(0<\rho<1\), in integral depressed coordinates if needed. Use the corresponding common bank on both sides; a fixed number of one-sign monotone branches is harmless. For sufficiently large M the derivative on each such branch has magnitude \(\gg_F M^{2-2\rho}\). For each actual \(X\) a true score interval of width \(B\) admits \(O_F(1+B/M^{2-2\rho})\) choices of \(Y\). Once \(a\) is given the companion exact score \(b=a-t\) has \(D\) physical choices. Therefore uniformly
+\[
+ B_{p,t,I}\ll D\,\frac Pn(1+B/M^{2-2\rho}),\qquad
+ \sum_{p,t,I} B_{p,t,I}
+ \le\sum_{p,g}\frac{N_{p,g}^2}{H_{p,g}}\ll P n^2 .
+\]
+The upper uses the fixed original common pad, not a new q-conditioned prior. In the original pre-exterior-\(n^{-4}\) scale, the ratio to the two-colour lower is at most
+\[
+ M^{o(1)}K\,\frac{n^4}{T}
+      \left[Q+B/Q+n(1+B/M^{2-2\rho})\right].
+\]
+For example \(K=O(1)\) and \(B\le n^{1+\delta-c}Q\) pay under \(Q=n^{1+\mu}\), \(\mu<\delta\), at critical height for small \(\rho,\delta\) and with power slack. More generally the displayed terms give the individual restrictions. A single arbitrary off-centre interval of width \(B\) for \(u\) in each true \((p,t,q,s,z)\) gives \(K=O(1)\), as in §3; its center may depend on q even though the exact score partition for each p,t does not. A simple divisor bound reading the centre after q would lose a fresh prime factor. This estimate does **not** assert that the complete ordinary two-colour source obeys a bounded-degree interval relation.
+
+The additional actual regression uses the independently located non-square atom \(p=53,\ q=23,\ t=181207,\ u=765693\), with eight different globally clean roots, \(q\mid u,\ q^2\nmid u\). It verifies positive old-pad capture in a prescribed interval around this macro difference, by a bounded-degree window relation and the exact coarse projection. No number in this finite support is intended as an asymptotic threshold.

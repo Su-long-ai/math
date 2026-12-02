@@ -170,7 +170,64 @@ function test() {
      "digit disintegration gives the two exact original traces");
   ok(nonzeroDigitCells>0&&multipleDigitCells>0&&pairChecks>0,
      "nonvacuous nonzero forecast and displaced exact windows");
+  // A second exact atom at q depth one, not a true q² contact.
+  const pair2=[[103,30],[96,6],[67,9],[51,24]], roots2=pair2.flat();
+  const [a2,b2,c2,d2]=pair2.map(([x,y])=>cube(x)-cube(y));
+  const t2=a2-b2, u2=a2-c2, s2=md(a2,q), z2=md(b2,q);
+  ok(t2===181207&&u2===765693&&t2===c2-d2&&u2===b2-d2,"new exact atom");
+  ok(t2%p===0&&t2%q!==0&&u2%q===0&&u2%m!==0&&u2%p!==0,"new open axes");
+  for (const l of [p,q]) for (const f of [x=>x,x=>3*x*x,cube]) {
+    const r=roots2.map(x=>md(f(x),l));
+    ok(r.every(x=>x!==0)&&new Set(r).size===8,"second actual bank clean");
+  }
+  for (const l of [p,q]) {
+    const signed=roots2.map(x=>Math.min(md(cube(x),l),md(-cube(x),l)));
+    ok(new Set(signed).size===8,"second signed score cleaning");
+  }
+  const R2=new Map(), P2=new Map(), Q2=new Map();
+  for (const x of roots2) for (const y of roots2) if (x!==y) {
+    const v=cube(x)-cube(y);
+    add(R2,v,1);add(P2,md(v,p),1);add(Q2,md(v,q),1);
+  }
+  const h2=v=>H(P2,p,v), k2=v=>H(Q2,q,v);
+  let norm=1n;
+  for (const v of R2.keys()) norm=lcm(lcm(norm,h2(v)),k2(v));
+  const raw2=[];
+  for (const [v,r] of R2) if (R2.has(v-t2)&&md(v,q)===s2) {
+    raw2.push([v,norm/h2(v)*BigInt(r*R2.get(v-t2))]);
+  }
+  const width2=2000, uL=u2-3, uH=uL+width2;
+  const coarse2=new Map();
+  for (const [v,w] of raw2) {
+    const j=Math.floor(v/width2);
+    coarse2.set(j,(coarse2.get(j)||0n)+w);
+  }
+  let qWindow=0n, relation=0n, square0=0n, rowMax=0, colMax=0;
+  let coarsePrimitive=0n, coarseDC=0n;
+  for (const [v,w] of raw2) for (const [v1,w1] of raw2) {
+    if (v-v1>=uL&&v-v1<uH) qWindow+=w*w1;
+    if (Math.floor(v/width2)===Math.floor(v1/width2))
+      coarsePrimitive+=BigInt(q-1)*w*w1;  // same s2, exact prime Ramanujan
+  }
+  const coarses=[...coarse2.keys()], edge=(j,j1)=>
+     (j-j1+1)*width2>uL&&(j-j1-1)*width2<uH;
+  for (const j of coarses) {
+    const w=coarse2.get(j);
+    square0+=w*w; coarseDC+=w*w;
+    let dg=0, dh=0;
+    for (const j1 of coarses) {
+      if (edge(j,j1)) { ++dg; relation+=w*coarse2.get(j1); }
+      if (edge(j1,j)) ++dh;
+    }
+    rowMax=Math.max(rowMax,dg); colMax=Math.max(colMax,dh);
+  }
+  const qPads=(norm/k2(s2))*(norm/k2(z2));
+  ok(qWindow*qPads>0n && qWindow<=relation
+     && relation*relation<=BigInt(rowMax*colMax)*square0*square0,
+     "genuine depth-one adaptive off-centre original pad upper");
+  ok(coarsePrimitive+coarseDC===BigInt(q)*square0,"exact coarse projection");
   return {p,q,t0,u0,sawFixture,numIdentities,rawShortAtoms,coveredAtoms,
+    t2,u2,depthOneOldPadNumerator:String(qWindow*qPads),
     numDigitCells,nonzeroDigitCells,multipleDigitCells,pairChecks,
     traceNumerator:String(trace), coarseDenominator:String(unit**4n),
     loewnerNumerator:String(loewnerRhs)};
