@@ -203,6 +203,28 @@ there is no extra positive-dimensional component
 over a fixed starting value. This proves no
 nonconstant identity component on those cycles.
 
+
+The original first-prime support can also be read directly
+from the leading quadratic \(q\), without confusing it with
+an identity claim. Put \(\mu=W'/W,\ h=W'-W\). Exactly
+\[
+              q(\mu)=t/(W^2 h)
+\]
+in the oriented normalized units. For genuine \(p\mid t\)
+and \(p\)-unit \(W,W',h\), this has valuation \(v_p(t)\).
+The first prime can exclude the at most divisor-size physical
+zero-residue roots by the old rooted cut, and physical
+injectivity gives \(p\nmid h\). Thus the actual leading residue
+is one of the **two quadratic** roots, not the unit branch
+\(\mu=1\). With the modular leading gates it is simple;
+its \(p\)-adic Hensel root agrees with the true ratio modulo
+\(p^{v_p(t)}\). On a physical closed cycle their product
+is therefore one modulo that depth. This is honest marked
+support, not independent choices of roots or primes. A
+resultant encoding the quadratic product can vanish in
+characteristic zero on a moving profile, with no
+contradiction to the geometric no-identity proof.
+
 ## 3. The unpriced endpoint codebook
 
 At fixed exact shape tuple and \(t\), the two
