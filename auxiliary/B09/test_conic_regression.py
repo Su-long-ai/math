@@ -429,6 +429,70 @@ def check_nonzero_level_paired_bessel():
     }
 
 
+def check_veronese_conic_lift():
+    """Exact five-coordinate Veronese lift of the anchored conic family."""
+    p, K = 101, 2
+    A = (1, 2, 4, 7, 9)
+    inv = lambda x: pow(x % p, -1, p)
+    inv3 = inv(3)
+    coefficient_vectors = {}
+    checks = 0
+    incidences = 0
+
+    for W in A:
+        for alpha in range(1, p):
+            ia = inv(alpha)
+            i3a2 = inv(3*alpha*alpha)
+            a1 = ((alpha**3 - 1) * i3a2) % p
+            a2 = ia
+            a3 = (-(2*alpha**3 + 1)*W*i3a2) % p
+            a4 = (-W) % p
+            a0 = (((alpha**3 - 1)*W*W + (alpha - 1)*K)*i3a2) % p
+            coeff = (a1, a2, a3, a4, a0)
+
+            # The parameter map is injective: a2=alpha^{-1}, a4=-W.
+            assert coeff not in coefficient_vectors
+            coefficient_vectors[coeff] = (W, alpha)
+
+            # Same coefficient surface, now in coordinates u=alpha^{-1}, v=-W.
+            u, v = ia, (-W) % p
+            graph_coeff = (
+                ((inv(u) - u*u) * inv3) % p,
+                u,
+                (v * (2*inv(u) + u*u) * inv3) % p,
+                v,
+                (v*v*(1-u**3)*inv(3*u) + K*u*(1-u)*inv3) % p,
+            )
+            assert graph_coeff == coeff
+
+            for Z in A:
+                for Y in A:
+                    G = (
+                        alpha**3*(Z-W)**2
+                        + 3*alpha**2*Y*(Z-W)
+                        + alpha*(3*Y**2 + K)
+                        - (Z**2 + W**2 + Z*W + K)
+                    ) % p
+                    lifted = (
+                        Z*Y + a1*Z**2 + a2*Y**2
+                        + a3*Z + a4*Y + a0
+                    ) % p
+                    assert lifted == (G * i3a2) % p
+                    checks += 1
+                    incidences += (G == 0)
+
+    assert len(coefficient_vectors) == len(A)*(p-1)
+    return {
+        "p": p,
+        "root_set_size": len(A),
+        "lifted_point_count": len(A)**2,
+        "coefficient_surface_size": len(coefficient_vectors),
+        "expected_surface_size": len(A)*(p-1),
+        "veronese_identity_checks": checks,
+        "modular_incidences": incidences,
+    }
+
+
 def check_a08_joint_phase_matching():
     """A08 negative control: fixed two phases, distinct rows, root-disjoint records."""
     p = 10007
@@ -641,6 +705,7 @@ def main():
     jacobi = check_complete_jacobi_line_sum()
     bessel = check_paired_bessel_bound()
     nonzero_bessel = check_nonzero_level_paired_bessel()
+    veronese = check_veronese_conic_lift()
     print("determinant identity: PASS")
     print("two-anchor max codegrees:", concurrency)
     print("singular-incidence maxima:", singular)
@@ -649,6 +714,7 @@ def main():
     print("complete Jacobi line sum:", jacobi)
     print("paired physical Bessel bound:", bessel)
     print("nonzero-level paired Bessel bound:", nonzero_bessel)
+    print("Veronese point-variety lift:", veronese)
 
 
 if __name__ == "__main__":
