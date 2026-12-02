@@ -1800,3 +1800,37 @@ The scalar eighth collapses the 2D triple-label plane along the fibers \(v+\kapp
 The new mainline target is a *fiber-codegree* estimate: count chord incidences/common neighbors between two triple-label vertices in the same projected scalar-score fiber \(v+\kappa s=u\), where the two chords have equal \(P\)-difference but may have different root gaps. The existing Lai–Wu divisor argument works for equal horizontal coordinate (same gap), not this projected fiber. B01/B03's exact lift pair \((k,m,U,V)\), B03's rooted multiplicity at most four per graph vertex, and B08's low-low/high-high boundary families are candidate controls. A successful estimate must beat the linear matching controls and apply to a superlinear high-high cell.
 
 The result and this exact transfer warning were posted to issues #10, #15 and #18. Source: arXiv:2611.32210, Xudong Lai and Hongxu Wu, *An improved estimate for discrete \(L^8\) restriction on the cubic curve*.
+
+
+## 2026-12-02 exact scalar/2D moment decomposition — diagonal paid, projected fibers remain
+
+For a fixed integer cubic \(P(x)=ax^3+bx^2+cx+d\), \(a\ne0\), put
+\[
+z=3ax+b,\quad \kappa=9ac-3b^2,\quad \mu=2b^3-9abc+27a^2d.
+\]
+Then \(27a^2P(x)=z^3+\kappa z+\mu\). The transformed support \(Z\) is still an arbitrary sparse subset of an interval of length \(N=O_P(M)\), so the Lai–Wu theorem applies with zero coefficients off \(Z\).
+
+Let
+\[
+R(s,u)=\#\{(z_1,z_2,z_3,z_4)\in Z^4:
+z_1+\cdots+z_4=s,\ z_1^3+\cdots+z_4^3=u\}.
+\]
+The scalar and two-dimensional eighth moments satisfy the exact identity
+\[
+\begin{aligned}
+E_8^{\rm scalar}
+&=\sum_w\left(\sum_sR(s,w-\kappa s)\right)^2\\
+&=\underbrace{\sum_{s,u}R(s,u)^2}_{E_8^{(2D)}}+
+\underbrace{\sum_w\sum_{s\ne s'}
+R(s,w-\kappa s)R(s',w-\kappa s')}_{E_8^{\rm proj,off}}.
+\end{aligned}
+\]
+The first term is precisely the 2D cubic-curve moment. With \(N\asymp M\asymp n^2\) and \(|Z|=n\), Lai–Wu gives
+\[
+E_8^{(2D)}\ll_P n^{5-1/23750+o(1)}.
+\]
+The entire scalar difficulty is therefore the projected off-diagonal \(E_8^{\rm proj,off}\): pairs of four-tuples with different transformed root sums but the same scalar cubic score \(u+\kappa s\).
+
+Important bookkeeping: A05's \(O(n^{-1})\) shared-root result is for the **row-normalized A01/A05 covariance after the prime/lift decomposition**. It is not, without an explicit reduction, an unweighted bound for every raw term in \(E_8^{\rm proj,off}\). The reduction must preserve the \(1/(N_gN_h)\) weights and all row/lift multiplicities. The main residual remains the endpoint-disjoint normalized covariance recorded above.
+
+This gives a precise graph target. The 2D Lai–Wu graph has vertices \((s,u)\), chord edges, and a divisor-based common-neighbor estimate in a fixed \(s\)-column. Scalar projection collapses these vertices along \(u+\kappa s=w\). The missing estimate is a weighted codegree bound between distinct \(s\)-positions in one projected fiber, with the actual physical chord labels retained. B01/B03 exact lifts, B08's matching controls, and B07 external paths are candidate inputs; no such bound is proved yet.

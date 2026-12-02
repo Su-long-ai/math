@@ -657,3 +657,22 @@ Next:
 - In parallel, keep B05's precise high-amplitude line-slice gate. The Lai–Wu total L8 bound is not enough after the \(MA_1/V\) transverse loss.
 
 This is a new structural template and a concrete research subclaim, not an imported proof of the scalar eighth.
+
+
+## 2026-12-02 scalar moment decomposition — use the 2D theorem on the diagonal only
+
+After the exact affine normalization \(27a^2P(x)=z^3+\kappa z+\mu\), define \(R(s,u)\) as the number of ordered four-tuples of transformed roots with sum \(s\) and cube-sum \(u\). Then
+\[
+E_8^{\rm scalar}
+=\sum_w\left(\sum_sR(s,w-\kappa s)\right)^2
+=\sum_{s,u}R(s,u)^2+E_8^{\rm proj,off}.
+\]
+The first term is the 2D cubic L8 moment, and Lai–Wu bounds it by \(n^{5-1/23750+o(1)}\) at \(M\asymp n^2\). The second term is the same-score fiber energy with different root sums. It is the real scalar obstruction.
+
+Do not equate this raw unweighted off-diagonal term with A05's normalized covariance. A05 pays the shared-root sector **after** the A01/A05 row decomposition. Any transfer from \(E_8^{\rm proj,off}\) to the row-normalized target must explicitly account for:
+- the finite choices of pairings/orientations of the four roots;
+- all exact \((p,t,T,\eta)\) cells and A02 code-value multiplicities;
+- the original \(1/(N_gN_h)\) factors;
+- the distinction between a shared physical root and a shared graph/score-fiber vertex.
+
+Next proof subclaim: a weighted projected-fiber codegree bound for distinct \(s,s'\) on \(u+\kappa s=w\), with B01/B03 lift-pair colors and the A05 exact row weights. The 2D Lai–Wu divisor argument is for a fixed horizontal \(s\)-column and does not supply this transposed/projected-fiber estimate. A08.17/A08.20 show that fixed direction or fixed lift pair can each support linear mass, so only a superlinear-cycle or aggregate bound can close the gap.
