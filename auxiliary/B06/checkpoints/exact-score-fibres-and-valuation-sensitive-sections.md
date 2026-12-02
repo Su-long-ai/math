@@ -11,7 +11,7 @@ Combining with the exact-score fibre gives \(W\ll n^\eta\min\{L,n+\sqrt{nL}\}\).
 
 3. **Weighted signed bank bound.** A pre-exposure menu of \(J\) APs in one named bank, with original complex endpoint weights of modulus at most one, has positive fourth energy
 \[
-E_+\ll M^\eta J^3\min\{L,n+\sqrt{nL}\Sigma_{-1/2}(s)\}^{3}.
+E_+\ll M^\eta J^3\min\{L,n+\sqrt{nL}\Sigma_*\}^{3}.
 \]
 Reflection handles either signed orientation; Hölder preserves the exact mixed four-role equality.
 

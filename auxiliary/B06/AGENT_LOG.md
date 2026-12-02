@@ -68,9 +68,9 @@ For prime-power s, the section bound is \(O_P(n+\sqrt{nL})\); for squarefree/smo
 
 For J APs of length at most L in one named bank, and the original complex endpoint weights with modulus at most one, the positive score majorant has fourth energy
 \[
-E_+\ll M^\eta J^3\min\{L,n+\sqrt{nL}\Sigma_{-1/2}(s)\}^{3}.
+E_+\ll M^\eta J^3\min\{L,n+\sqrt{nL}\Sigma_*\}^{3}.
 \]
-This keeps the exact endpoint weights; a signed role is a reflection of the score coordinate, and the exact mixed four-role relation is retained by Hölder. The menu must be fixed before the counted role and other independent collision roles are integrated.
+This keeps the exact endpoint weights; a signed role is a reflection of the score coordinate, and the exact mixed four-role relation is retained by Hölder. For differing menu steps use the maximum \(\Sigma_*=\max_j\sum_{r\mid s_j}r^{-1/2}\). The menu must be fixed before the counted role and other independent collision roles are integrated.
 
 The bank labels do not bound J. One-point APs can encode every distinct score, so a small J must come from a separate structural menu-generation theorem.
 

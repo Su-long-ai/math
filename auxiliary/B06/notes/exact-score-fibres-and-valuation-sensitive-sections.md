@@ -39,7 +39,7 @@ Consequently, for any fixed \(q\) and any finite set \(V\subset\mathbb Z\) of \(
 }
 \tag{3}
 \]
-whenever \(|x|,|y|\le M\) and \(qV\) has polynomial height in \(M\). In the B06 scale \(M\asymp n^2\), the right side is \(n^{o(1)}L\).
+whenever \(|x|,|y|\le M\). Every realized difference \(D=qd=P(x)-P(y)\) is automatically \(O_P(M^3)\), so no separate height restriction on \(q\) or on the unused elements of \(V\) is needed. In the B06 scale \(M\asymp n^2\), the right side is \(n^{o(1)}L\).
 
 So the \(O(n^{1+o(1)})\) conclusion for one length-\(n\) AP follows immediately, with no restriction on its step, no assumption \(q\asymp n\), and no noncentrality assumption. The original quadratic-section argument is still needed for its stronger \(O_P(n)\) prime-power conclusion, and can improve longer APs.
 
@@ -84,17 +84,17 @@ At \(L=n\), (3) already gives the \(n^{1+o(1)}\) bound, while (4) gives the epsi
 
 ## 3. Exact endpoint weights, signed roles, and a pre-exposure menu
 
-Fix one named bank and a menu of at most \(J\) APs, each of length at most \(L\). The menu may depend on the fixed bank and on data exposed before the counted role, but it must be fixed before that role and the other independent collision roles are integrated. Let \(w_e\) be the original complex endpoint weight of a true chord \(e\), with \(|w_e|\le1\). Define the positive score majorant
+Fix one named bank and a menu of at most \(J\) APs, each of length at most \(L\), with steps \(s_1,\ldots,s_J\). Put \(\Sigma_*=\max_j\sum_{r\mid s_j}r^{-1/2}\). The menu may depend on the fixed bank and on data exposed before the counted role, but it must be fixed before that role and the other independent collision roles are integrated. Let \(w_e\) be the original complex endpoint weight of a true chord \(e\), with \(|w_e|\le1\). Define the positive score majorant
 \[
 a(v)=\sum_{e:\,d(e)=v}|w_e|.
 \]
 The endpoint-count estimate gives
 \[
-\|a\|_1\ll M^\eta J\,\min\{L,n+\sqrt{nL}\,\Sigma_{-1/2}(s)\},
+\|a\|_1\ll M^\eta J\,\min\{L,n+\sqrt{nL}\,\Sigma_*\},
 \qquad
 \|a\|_\infty\ll M^\eta,
 \]
-where \(\Sigma_{-1/2}(s)=\sum_{r\mid s}r^{-1/2}\). Therefore
+where \(\Sigma_*\) is the maximum divisor sum over the menu's steps. Therefore
 \[
 E_+(a)=\|a*a\|_2^2
 \le \|a*a\|_\infty\|a*a\|_1
@@ -104,7 +104,7 @@ and hence
 \[
 \boxed{
 E_+(a)\ll M^\eta J^3
-\min\{L,n+\sqrt{nL}\,\Sigma_{-1/2}(s)\}^{\,3}.
+\min\{L,n+\sqrt{nL}\,\Sigma_*\}^{\,3}.
 }
 \tag{6}
 \]
