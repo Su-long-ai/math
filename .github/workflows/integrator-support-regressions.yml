@@ -10,6 +10,7 @@ on:
       - "experiments/integrator_b03_fixed_anchor_lift_pair_checks.py"
       - "experiments/integrator_b04_coprime_subgroup_identity_checks.js"
       - "experiments/integrator_b04_common_selector_commutator_checks.js"
+      - "experiments/integrator_b04_alternating_even_commutator_checks.js"
       - "experiments/integrator_b09_paired_bessel_checks.py"
       - "experiments/integrator_b10_fixed_shape_lift_audit_correction.py"
       - "experiments/support_*.js"
@@ -37,6 +38,8 @@ jobs:
         run: node experiments/integrator_b04_coprime_subgroup_identity_checks.js
       - name: B04 common exact-selector noncommuting-cycle witness
         run: node experiments/integrator_b04_common_selector_commutator_checks.js
+      - name: B04 alternating even-cycle noncommutator witness
+        run: node experiments/integrator_b04_alternating_even_commutator_checks.js
       - name: B09 paired Jacobi/Bessel nonzero-level regression
         run: python experiments/integrator_b09_paired_bessel_checks.py
       - name: B10 fixed-shape alternative-root correction
