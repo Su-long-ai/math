@@ -25,6 +25,13 @@
 - Derived the aggregate dyadic repeat criterion (A), which budgets the sum of per-band chord costs and the uncovered intermediate eighth mass separately.
 - Clarified that a lacunary comb can serve at most two conductors at affordable charge, yielding the required Omega(K) lower bound.
 
+## 2026-12-02 — fourth pass
+
+- Added the exact meet/join conductor calculus: gcd-comb decomposition for overlaps, lcm parent cover for unions, and a level-aware warning not to merge disjoint high packets merely because parent combs intersect.
+- Applied the meet rule to the prime-cube model: two pairwise-coprime combs intersect in one q=1 interval at alpha=0, which captures F(0)=n but not the disjoint primitive nonzero packets.
+- Derived a canonical phase-graph cover from every high-value point. It has N<=n², total charge <=n² eta/pi and multiplicity >=c(V eta)², but its charged eighth and chord costs miss the n^5 / repeat budgets. This rigorously eliminates the naive pair-coherence cover.
+- Re-read latest A01–A09 logs. B05's one-chord L² theorem is not yet a bound for the main two-transition cross-code covariance; no integration claim is made.
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A).  
