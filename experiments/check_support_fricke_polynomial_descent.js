@@ -70,6 +70,26 @@ eq((4n*tbar)%hbar,21n,"class-only fixture not divisible");
 eq(R(2n*7581n,hbar**2n),R(722n,189n),"class-only fixture q");
 eq([R(265n,63n),R(23n,63n),R(-119n,63n)].map(a=>pole(a,3n)),[2,2,2],"balanced prime-three poles");
 eq(pole(R(722n,189n),3n),3,"strict q pole");
-const result={profiles,descents,positive_checks,rational_evaluations,padic_checks,actual_roots:[...A,...B].map(Number),t:124,h:4,physical_signed_squareclass:3,balanced_block:blocked.map(Number)};
+
+let isolated_words=0;
+for(const item of [
+ {z:[R(265n,63n),R(23n,63n),R(-119n,63n)],p:3n,k:R(3n*189n**2n+3n*722n**2n,3n*189n**2n),twoQ:6},
+ {z:[R(17n,5n),R(-11n,5n),R(-7n,5n)],p:5n,k:R(14739n,375n),twoQ:3}
+]){
+ const [x,y,z]=item.z;
+ eq(ap(ap(mp(x,x),mp(y,y)),ap(mp(z,z),sm(mp(x,mp(y,z)),2n))),item.k,"isolated literal Fricke value");
+ eq(pole(item.k,item.p),item.twoQ,"actual pole of K");
+ function branch(v,last,prev,n){
+  if(!n)return;
+  for(let i=0;i<3;i++)if(i!==last){
+   const rest=v.filter((_,j)=>i!==j),w=v.slice();w[i]=ap(sm(mp(...rest),-2n),sm(v[i],-1n));
+   const h=pole(w[i],item.p);
+   if(h<=prev||2*h<=item.twoQ||Math.max(...w.map(a=>pole(a,item.p)))!==h)throw Error("isolation failed");
+   isolated_words++;branch(w,i,h,n-1);
+  }
+ }
+ branch(item.z,-1,Math.max(...item.z.map(a=>pole(a,item.p))),6);
+}
+const result={profiles,descents,positive_checks,rational_evaluations,padic_checks,isolated_words,actual_roots:[...A,...B].map(Number),t:124,h:4,physical_signed_squareclass:3,balanced_block:blocked.map(Number)};
 if(typeof console!=="undefined")console.log(result);return result;
 })()

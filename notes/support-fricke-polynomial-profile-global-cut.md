@@ -198,6 +198,96 @@ nonzero norm in \(\mathbb Q(\sqrt{-3})\) after multiplying
 bound. The extra term \(4\kappa h\) prevents this particular
 fixed norm for actual non-pure scores; isolation avoids it.
 
+## 5. Integer orbit rigidity, even without a polynomial carrier
+
+The local isolation proof needs only the pole of \(K\), not
+its rational squareclass. If \(v_\ell(K)<0\), set
+\(Q=-v_\ell(K)/2\in\frac12\mathbb Z_{>0}\). For an actual rational
+point all coordinate orders still are integers. If all are \(<Q\),
+the same equality \(a+b+c-\tau=2Q\) holds. Since each of the other
+two orders is \(\le\lceil Q\rceil-1\), every order is at least
+\(\tau+1\), enough for the same strict mutation growth. The
+first moved pole is \(2Q-d>Q\), and each later reduced step
+strictly increases the maximum. In particular **a nonempty
+reduced word never returns to the same physical denominator
+ceiling**. This argument includes the half-integral \(Q\) case.
+
+If an actual block has \(h\nmid4t\), choose a prime \(\ell\mid h\)
+with \(e=v_\ell(h)>v_\ell(L)\). Since
+\[
+ D=K-1=4L/(3h^3),\qquad
+ 2Q=3e+v_\ell(3)-v_\ell(4)-v_\ell(L),
+\]
+the value \(K\) has a pole and \(Q>e\) for odd \(\ell\), or
+\(Q>e-1\) for \(\ell=2\). All actual physical coordinates
+are strictly below \(Q\), by Section 2's exact parity ceilings.
+Therefore no nonempty reduced Vieta word can return them to
+any actual integer four-root block at these same exact \(h,t\).
+
+One can allow permutations of \(\xi,S,T\) and simultaneous
+sign changes in an even number of slots: they conjugate the
+named Vieta involutions and preserve poles, so transfer them to
+one end of the word. For positive physical roots and \(h>0\),
+\(\xi\) is positive and strictly larger than both
+\(|S|,|T|\), by comparing the positive total of the four
+roots with their signed differences. A signed permutation
+giving another positive tuple must therefore keep \(\xi\)
+fixed, and the remaining switch and simultaneous sign
+change of \(S,T\) are exactly reordering the two physical
+pairs. Negative \(h\) reduces by reversing both sides.
+Thus **two genuinely different positive blocks related by the
+Fricke group at their same literal \(h,t\) require \(h\mid4t\)**.
+This whole sector has the same global \(M^\epsilon n^5\) bound
+by Section 4, with no supplied polynomial curve. An arbitrary
+cubic correspondence or a modular switch is not automatically a
+Fricke word at the same two literal levels.
+
+For example \((1,10;2,4)\) has \(h=5\),
+\(t=929+5\kappa\), \((\xi,S,T)=(17,-11,-7)/5\),
+\(K=14739/375\). The \(5\)-adic orders are \((1,1,1)<Q=3/2\);
+this is a genuine block to which the broader nonsquare isolation
+applies. It is separate from the squareclass-\(3\) example above.
+
+## 6. Geometric one-place profiles
+
+Degree descent also works for polynomial data over
+\(\overline{\mathbb Q}\) or \(\mathbb C\): squares may now
+cancel on the right of (2), which gives only the required
+upper bound \(\deg w'\le b-a\) and can even yield a zero
+coordinate. The terminal line has one coordinate \(\pm1\)
+or \(c_0^2=K\), exactly as before. Thus for any actual rational
+point on such a profile the preceding orbit argument rules
+out \(h\nmid4t\), even when the polynomial coefficients were
+not rational. The Vieta word itself always has rational
+integer coefficients in the normalized coordinates.
+
+In fact on the positive four-distinct branch such a
+geometric profile's image is already defined over \(\mathbb Q\).
+A terminal line with coordinate \(\pm1\) has its other linear
+constant rational when it contains a rational point. With
+\(c_0^2=K\), a terminal line through a rational point is likewise
+rational unless the point has both moving coordinates zero.
+That apex stays an apex under all mutations and finite
+symmetries. For positive roots it forces \(S=T=0\), i.e. two
+same-side repeats, already paid. This explains the relation
+to the signed class \(3\) without assuming the polynomial
+parameter itself rational.
+
+The same argument works on the normalization of an embedded
+geometrically integral fixed-\((h,t)\) curve with only one
+**geometric** pole among all physical coordinates. Replace
+polynomial degree by the pole order at that place. Every
+nonconstant coordinate must have positive order; (2)
+decreases it exactly as above. At a constant coordinate, the
+two terminal linear factors have constant product. If this
+product were nonzero they would be units with all zeros and
+poles in the sole place, hence constant by the degree of a
+principal divisor. Thus the terminal image is a line, and
+pulling back by the invertible Vieta word makes the original
+embedded image a polynomial curve. This does not claim descent
+when different geometric places can choose different leading
+coordinates.
+
 [Exact BigInt regression](../experiments/check_support_fricke_polynomial_descent.js)
 checks all identities, rational Vieta evaluations at four primes,
 and actual positive integral fixtures including the isolated class-\(3\) block.
