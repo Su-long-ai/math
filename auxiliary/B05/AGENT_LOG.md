@@ -89,7 +89,7 @@
 
 ## Current status
 
-PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A); exact fixed-cubic normalization to a 2D line slice; beta-thickening transfer; 200-case algebraic/phase regression.  
+PROVED: source-audited all-denominator local eighth theorem with exact row positivity and short real chord estimate; charged-cover accounting; corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A); exact fixed-cubic normalization to a 2D line slice; beta-thickening transfer; 200-case algebraic/phase regression and prime-cube finite regression.  
 OPEN: the exact arbitrary-coefficient 2D high-amplitude eighth-moment theorem announced at Princeton is still unpublished in the sources checked. Its exponent must be tested against (3). If it does not meet the threshold, derive an affordable input-dependent conductor forest and pay the uncovered intermediate remainder.
 
 ## Next
