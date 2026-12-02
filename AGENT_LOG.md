@@ -884,3 +884,77 @@ for every center bucket, including the at-most-two reducible buckets per source.
 ### NEXT
 
 Aggregate this per-source, per-center target-scale fibre estimate over all \(u=\Delta\Sigma\) and \(\Theta_{\mathbf Q}\), then over sources, while retaining A02's hybrid exact-shift \(L^2\) energy and the physical \(\beta=0\) evaluation. The local geometry is now closed; the global signed aggregation is still OPEN.
+
+
+## 2026-12-02 continuation — polynomial-arm common-boundary theta in the maximal-band cell
+
+### PROVED — the maximal-band exact-selector graph contains a growing theta
+
+Use the current maximal-band graph after common ((p,t,T,eta)) selection:
+[
+Nle n,qquad e(G)ge n^{1+gamma-o(1)},qquad
+gamma=delta_*/4,
+]
+with local A05 conflict parameter (s=n^{o(1)}).
+
+The quantitative theta form already proved in main's
+`notes/polynomial-native-theta-and-fourth-books.md` gives a conflict-free
+(	heta_{k,L}) whenever
+[
+egg_k sL^2N^{1+1/k}.
+]
+Choose fixed (k) with (1/k<gamma) and any fixed
+[
+0<chi<(gamma-1/k)/2,qquad L=lfloor n^chifloor.
+]
+Then the threshold is power-smaller than the maximal-band edge count. Hence
+there are (n^{chi+o(1)}) length-(k) physical paths with the same two
+graph endpoints.
+
+The theta may simultaneously use the full existing A05 conflict palette.
+Thus all internal graph roots and all companion roots are private across
+different arms; the only intended cross-arm root overlap is the pair of
+common graph endpoints. Score rows and the A05 colours
+(h,A,B,C,R,Omega,N) are globally rainbow across the theta edges.
+The current integrator colours (ho), exact (Sigma), and the B04
+tangent-refined colour ((Omega/g,ell)) may also be included at subpower
+local cost.
+
+Since (k) is any sufficiently large fixed integer, (chi) can approach
+(gamma/2) with fixed margin.
+
+### POWER-HIGH UPGRADE
+
+Apply the same extraction after main/B08 checkpoint 09 deletes all rows
+containing an (alpha)-low or (eta)-low record at
+[
+H=n^{gamma/3-	heta}.
+]
+That deletion retains (n^{1+gamma-o(1)}) rows in the same exact
+((p,t,T,eta)) cell. Therefore the common-boundary theta can be taken with
+**every edge power-high in both switch ratios**.
+
+### B03/B04 INTERFACE
+
+This supplies the exact common-boundary carrier that the main handoff had
+left open. For arms (H_i,H_j), the pairwise cycle return is literally
+(H_i^{-1}circ H_j). B04's exact all-unity path voltage therefore compares
+the two arms by
+[
+mathcal V(H_i)-mathcal V(H_j).
+]
+B03's four-coordinate turn code applies to every root-private three-edge
+segment of every arm.
+
+Durable:
+- `notes/a05-polynomial-arm-common-boundary-theta.md`
+
+### NEXT
+
+Do not spend another round proving existence of common-boundary paths.
+On this theta, prove a subpower fibre for one exact path invariant
+(starting with B04's all-unity voltage), or prove that a B03-coded
+middle-segment invariant is nonconstant after the two common boundaries are
+fixed. Then use the (n^chi) arms to force polynomially many values.
+The nontrivial exact multiplier branch still needs its own exceptional-locus
+count; no scalar-eighth closure is claimed.
