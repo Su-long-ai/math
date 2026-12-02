@@ -80,6 +80,23 @@ function test() {
      "ratio-only plus separable factors obstruction in both discriminants");
   ok(phase[0]===78&&phase[1]===26&&known[1]===6156n**2n,
      "same score distinct old phase plus actual split/non-split");
+  // Test the exact lower-crossed coefficient decoder for each of the two
+  // whole physical rear rows, including the unreversed switched phase.
+  let twoPhaseDecodeChecks=0;
+  for(const [z,v,w] of rear){
+    const Q=(a,b)=>a*a+a*b+b*b;
+    for(const [anchor,g,h,swapped] of [[z,v-w,Q(v,w),false],[w,z-v,Q(z,v),true]]){
+      const den=g*h,A=g,B=anchor*g+(swapped?-h:h);
+      const C=anchor*anchor*g+(swapped?anchor*h:-anchor*h);
+      ok(2n*A*anchor*anchor-B*anchor===C,"actual rear quadratic coefficient decoder");
+      ok(swapped?(A*anchor-B)*g===den:(B-A*anchor)*g===den,"exact rear gap");
+      for(const Y0 of [Y,1n,10n,144n]){
+        const want=swapped?Q(Y0,w)*g-(Y0-w)*h:Q(z,Y0)*g-(z-Y0)*h;
+        ok(A*Y0*Y0+B*Y0+C===want,"unreversed exact quadratic extrapolation");
+        ++twoPhaseDecodeChecks;
+      }
+    }
+  }
   let poleChecks=0;
   for(const [x,y] of front){
     const j=x-y,K0=a/j,s=c0[0]-c0[1],kc=c/s;
@@ -142,6 +159,6 @@ function test() {
       }
     }
   }
-  return {signs,finiteSigns,phase,paddedRows,poleChecks,transforms,convChecks};
+  return {signs,finiteSigns,phase,paddedRows,poleChecks,twoPhaseDecodeChecks,transforms,convChecks};
 }
 if(typeof module!=="undefined"&&require.main===module) console.log("PASS",JSON.stringify(test()));

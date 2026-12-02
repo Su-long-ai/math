@@ -97,3 +97,29 @@ At each of the four actual combinations all eight roots are distinct, all flags 
 At the independent \(\ell=17\) the signs are \(\left(\begin{smallmatrix}-&+\\+&+\end{smallmatrix}\right)\); in the first rear the second leading value is the genuine square \(6156^2\). The actual finite cubic branch at \(W=y=64\) has the known real gap \(z-y\) as a simple root. Dividing its cubic by that true known factor gives a quadratic whose discriminant has exactly the same four independent signs, since the removed derivative factor is a unit square at 17. Hence no universal squareclass identity \([\Delta]=A({\rm front})B({\rm rear})[\Phi(b/a)]\), with arbitrary separable factors and a function fixed on this common cell, can give the leading or this finite branch field: multiplying all four signs cancels each supposed factor twice. This is a tested finite obstruction to an identity, not a dispersion lower bound on the excessive B04 source. And the same first rear has two distinct actual B09 \(\lambda_+\) residues \(78,26\bmod83\), despite its common actual scores, so B09 flags cannot just be replaced by a function of the ratio either.
 
 The exact [regression](../experiments/support_true_ratio_kummer_operator.js) tests the actual grid, its finite-root discriminants, the exact B09 pole relation and a character convolution computation for orders 2 and 3, including the exceptional operator. None of the finite fixtures purport to supply an unrestricted main proof.
+
+
+## 4. Stronger exact replay count for either lower B09 phase, without pole restrictions
+
+The preceding pole arithmetic supplies independent sign mixing even when the front replay is varied polynomially. For an **exact count** there is a more direct rear-side description, which also covers the rational exceptional pole and arbitrary front-only forecasts. In a fixed common cell and on a fixed actual rear row \((z,v,w)\), both lower B09 phases are quadratics in the actual front \(y\):
+\[
+ \begin{split}
+ \lambda_-(Y)&=\frac{Y^2+zY+z^2+\kappa}{Q(v,w)}
+                   -\frac{z-Y}{v-w},\\
+ \mu_-(Y)&=\frac{Y^2+wY+w^2+\kappa}{Q(z,v)}
+                   -\frac{Y-w}{z-v},\qquad
+ Q(x,y)=x^2+xy+y^2+\kappa .
+ \end{split}
+\]
+These are the lower crossed phase in its actual unreversed \(R_-=(v,w,z,y)\) orientation. The exact denominators are nonzero in the original open branch. If the coefficients of the first quadratic are \(A_0,B_0,C_0\), they give
+\[
+     2A_0 z^2-B_0z+A_0\kappa=C_0,\qquad
+     1/(v-w)=B_0-A_0z.
+\]
+Thus at most two \(z\)'s occur at a given quadratic; then a specified nonzero true gap and exact \(f(v)-f(w)=f(z)-L\) give at most two actual companion chords. For the second quadratic the same calculation gives \(2A_0 w^2-B_0w+A_0\kappa=C_0\), then \(1/(z-v)=A_0w-B_0\); its prescribed score is \(f(z)-f(v)=L-f(w)\). Each exact quadratic code has bounded physical multiplicity. For either phase a pair of **different** rear codes can agree at at most two literal \(y\)'s, and any such \(y\) has divisor-many true front triples.
+
+Consequently **any exact front-only** predicted value of either lower phase, even an arbitrary table reading the complete front three-root record in the given common cell, gives \(O(M^{o(1)}(G\sqrt F+F))\) true pairs in that cell. To see the count group the boundedly many identical rear codes and use the two-different-rear common-neighbor estimate, followed by Cauchy on forward degrees. A menu of \(J\) full-front-only values gives the same bound times \(J\) by splitting choice indices. Sum \(G\sqrt F\) using \(\sum FG\le T\), \(\sum G\le n^5\) from the original reslice, and attach the two true old marks after the scalar count. This gives raw
+\[
+                 O\!\left(M^{o(1)}J\big(\sqrt{Tn^5}+n^5\big)\right),
+\]
+with all four original inverse-pad floors applicable. In particular exact affine or polynomial replay with *any* front-only coefficients, or an exact rational forecast at its previously exceptional pole, is already payable for this count if the prediction actually depends only on the front and common cell. For an analytic change of coordinates its pole fibres are a separate issue; §2 gives the precise bounded-polynomial guarantee. None of this gives the old modulo-p replay for free: two arbitrary rear rows on the original source are tested at their own genuinely different native primes, and equality of their predicted values modulo those different primes does not amount to equality of two exact quadratics at \(y\).
