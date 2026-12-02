@@ -6,6 +6,7 @@ on:
     paths:
       - "experiments/integrator_shared_anchor_jet_checks.py"
       - "experiments/integrator_adjacent_cross_transition_row_checks.py"
+      - "experiments/integrator_cycle_commutator_jet_checks.py"
       - "experiments/support_*.js"
       - ".github/workflows/integrator-support-regressions.yml"
   workflow_dispatch:
@@ -23,6 +24,8 @@ jobs:
           node-version: "20"
       - name: Shared-anchor formal jet identities
         run: python experiments/integrator_shared_anchor_jet_checks.py
+      - name: Higher-order shared-anchor unit-jet ladder
+        run: python experiments/integrator_cycle_commutator_jet_checks.py
       - name: Adjacent cross-transition row fibres
         run: python experiments/integrator_adjacent_cross_transition_row_checks.py
       - name: Oriented midpoint path decoder

@@ -107,12 +107,62 @@ def check_tangent_identity(p, trials=500):
             assert (c * u - a * v) % p == 0
 
 
+
+def check_higher_jet_ladder(p, trials=250):
+    rng = random.Random(1604)
+
+    # Equal leading order d: the first commutator coefficient is the
+    # determinant of the degree-d and degree-(d+1) coefficient vectors.
+    for d in (4, 5, 6):
+        n = 2 * d
+        for _ in range(trials):
+            a, b, c, e = [rng.randrange(p) for _ in range(4)]
+            f = [0] * (n + 1)
+            g = [0] * (n + 1)
+            f[1] = g[1] = 1
+            f[d], f[d + 1] = a, b
+            g[d], g[d + 1] = c, e
+            got = commutator(f, g, p, n=n)
+            assert got[2 * d] == (b * c - a * e) % p
+
+    # Different leading orders: the first bracket coefficient occurs at
+    # degree d+r-1 and has coefficient (d-r)ac.
+    for d, r in ((4, 5), (4, 6), (5, 7), (3, 4)):
+        n = d + r - 1
+        for _ in range(trials):
+            a = rng.randrange(1, p)
+            c = rng.randrange(1, p)
+            f = [0] * (n + 1)
+            g = [0] * (n + 1)
+            f[1] = g[1] = 1
+            f[d] = a
+            g[r] = c
+            got = commutator(f, g, p, n=n)
+            assert got[n] == ((d - r) * a * c) % p
+
+    # Common projective first two coefficients force the displayed
+    # commutator jet to vanish; changing the slope makes it nonzero.
+    d = 4
+    n = 2 * d
+    for _ in range(trials):
+        a, c = rng.randrange(1, p), rng.randrange(1, p)
+        slope = rng.randrange(p)
+        f = [0] * (n + 1)
+        g = [0] * (n + 1)
+        f[1] = g[1] = 1
+        f[d], f[d + 1] = a, slope * a % p
+        g[d], g[d + 1] = c, slope * c % p
+        assert commutator(f, g, p, n=n)[n] == 0
+        g[d + 1] = (slope + 1) * c % p
+        assert commutator(f, g, p, n=n)[n] != 0
+
 def run():
     p = 1009
     check_general_quadratic(p)
     check_mixed_unit_multiplier(p)
     check_tangent_identity(p)
-    print("shared-anchor commutator jet rigidity: PASS")
+    check_higher_jet_ladder(p)
+    print("shared-anchor commutator jet rigidity (including higher unit-jet ladder): PASS")
 
 
 if __name__ == "__main__":

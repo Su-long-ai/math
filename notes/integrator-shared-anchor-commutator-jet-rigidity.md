@@ -109,3 +109,55 @@ The next arithmetic task is to prove that the common exact \((p,t,T)\), midpoint
 Run `python experiments/integrator_cycle_commutator_jet_checks.py`.
 
 The regression checks the general quadratic coefficient, the mixed unit/non-unit cubic coefficient, the tangent-to-identity quartic coefficient, and both projective rigidity alternatives over \(\mathbf F_{1009}\).
+
+
+## 5. Higher-order tangent-to-identity ladder
+
+The unresolved branch in §2 has
+\[
+F(x)=x+O(x^4),\qquad G(x)=x+O(x^4).
+\]
+There is an exact next-jet test, and it iterates beyond order four.
+
+For (d\ge3), suppose
+\[
+F(x)=x+a x^d+b x^{d+1}+O(x^{d+2}),\qquad
+G(x)=x+c x^d+e x^{d+1}+O(x^{d+2}).
+\]
+Direct formal inversion and composition give
+\[
+\boxed{
+[F,G](x)=x+(bc-ae)x^{2d}+O(x^{2d+1}).
+}
+\tag{6}
+\]
+If the first nonzero degrees differ, say
+\[
+F(x)=x+a x^d+O(x^{d+1}),\qquad
+G(x)=x+c x^r+O(x^{r+1}),\quad d\ne r,
+\]
+then
+\[
+\boxed{
+[F,G](x)=x+(d-r)ac\,x^{d+r-1}+O(x^{d+r}).
+}
+\tag{7}
+\]
+These formulas hold in characteristic greater than the displayed degrees.
+
+Consequences for an exactly commuting family of nonidentity tangent-to-identity germs:
+
+1. All members have the same first nonzero degree (d); otherwise (7) gives a nonzero first commutator term.
+2. Their first two nonzero coefficients are projectively aligned:
+   \[
+   [a_d:a_{d+1}]
+   \quad\text{is common to the family},
+   \]
+   because (6) is the determinant of the two coefficient vectors.
+3. If the current leading coefficient vanishes for every member, move to the next degree and repeat. For the B04 unit branch, all maps already start at degree four. At degree eight, the test is
+   \[
+   [x^8]([F,G]-x)=a_{5,F}a_{4,G}-a_{4,F}a_{5,G}.
+   \]
+   If every degree-four coefficient vanishes, the next candidate is degree five and the first test moves to degree ten.
+
+Thus the all-zero two-jet branch is not an unstructured escape: it has a recursive projective jet-rigidity ladder. This is still a formal obstruction only; it does not show that the actual common-((p,t,T,\eta)) A05 family varies in these projective jet coordinates.

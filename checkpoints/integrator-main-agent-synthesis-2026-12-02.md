@@ -291,3 +291,56 @@ When both multipliers are nontrivial this factors through
 For three common-endpoint paths with common multiplier, the coefficient is the determinant of the three jet points \((\nu_i,\mu\kappa_i-\nu_i^2)\), divided by \(-\mu^3\). The exact derivation and rational regression are durable.
 
 **Next exact frontier:** show that the actual shared-anchor cycle germs cannot all occupy the commuting jet locus under common \((p,t,T)\), common lifted shift, and physical-root provenance. The two-increment path code may support a bounded-degree elimination, but that map has not yet been proved. The scalar eighth remains OPEN.
+
+
+## 11. Latest B03/B04 and support-integration catch-up
+
+### B03 — global exact-lift recurrence and the pure-cube fixed-carry cut
+
+The latest B03 checkpoint proves an integer theorem, stronger than the earlier per-window moving-branch bound. For a fixed physical anchor (w), primitive direction ((k,m)), nonzero exact carry (t), and exact lift pair
+\[
+U=(kj-mj')/p,\qquad V=(kq'-mq)/p,
+\]
+there are at most four ordered records; if (U=0), at most two. The proof subtracts two records, obtains
+\[
+\Delta j=mr,\quad \Delta j'=kr,\quad
+\Delta q=ks,\quad \Delta q'=ms,
+\]
+and then (Us=Vr). A quadratic in the remaining chord gap gives the four-fibre bound.
+
+Consequences:
+- ((w,k,m,U,V)) is a forbidden-edge label with local conflict parameter at most three.
+- Summing over at most (n) anchors gives fibre at most (4n) for fixed ((k,m,U,V,t)). A superlinear (n^{1+\delta}) fixed-((p,t)) family therefore needs at least (n^\delta) distinct ((k,m,U,V)) labels.
+- Within one fixed anchor/direction branch, (R) records force at least (R/4) distinct ((U,V)) pairs; if only (L) first lifts occur, at least (R/(4L)) second lifts occur.
+- This is not an extra color gain inside an A05 simple cycle: its physical anchors are already distinct. Its value is global recurrence and variation among many cycles through a common anchor.
+
+B03 also closes the (K=0) moving-exceptional component at one fixed nonzero exact carry:
+\[
+N_{K=0}(p,t)\ll_{P,\varepsilon} nB M^\varepsilon+nB^2,
+\qquad B=1+O_P(M/p),
+\]
+hence (n^{1+o(1)}) at the critical scale. Do not sum this over all exact carries: an explicit pure-cube three-role family has (2(q-1)(q-2)\sim(2/9)n^2) records across many carries, while its largest fixed-carry fibre is only three. Exact (t) is essential.
+
+### B04 — a mandatory shared-anchor identity countercontrol
+
+The latest B04 checkpoint constructs two high-height, fully rainbow pure-cube five-cycles sharing exactly one physical root, with (M\asymp p\asymp n^2). Both selected local branches are exact scalings and both return maps are the identity. However, the edgewise exact (t_i) and primitive (T_i) are pairwise distinct; an exhaustive (2^{15}) one-extra-carry lift search also fails to make the second digits common. This is not an A05 counterexample. It proves that high height, rainbow labels, and a shared anchor alone do not force nontrivial holonomy; the common exact ((p,t,T,\eta)) selectors must be used before excluding the identity component.
+
+### B02 — fixed-direction rigidity and a positive depth-one boundary
+
+B02 now classifies its fixed-direction affine-line family: varying the apparent basepoint parameter only reparametrizes the same physical line, and at fixed ((p,t,\alpha,u)) there are at most two such lines. Its positive-root depth-one family has fixed (alpha=4), fixed Jacobi phase (Omega/g=15/4), (p\parallel t), and distinct integer (Omega), but is only a root-disjoint matching. Thus a fixed phase and a nonzero second digit do not by themselves force cycles or yield a sublinear bound.
+
+### Support integration — two increments and prescribed physical turns
+
+The corrected native bipartite traversal has alternating exact signs. The oriented midpoint code now gives:
+- (n^{1+3\gamma-o(1)}) root-private three-edge paths;
+- a subpower-fibre ordered pair of exact midpoint half-increments, without pinning an absolute midpoint or root;
+- avoidance of any pre-supplied menu of (n^{\gamma-\epsilon}) bounded-degree curves by the realized pair of turn cofactors modulo (p);
+- for every prescribed (2\le m\le n^{\gamma-\epsilon}), edge-disjoint physical cycles whose actual consecutive companion turns are all (m)-divisible, with the same native (p)-rows and prior rainbow labels.
+
+The prescribed-(m) witness and the smaller-prime common curved-score chart are different carriers; do not combine their moduli or root sets as if they were one construction.
+
+### Updated cross-workstream target
+
+At a common anchor, the B03 theorem forces the many A05 cycles to use many distinct exact lift-pair labels ((k,m,U,V)). B04 says a commuting family must concentrate on a scalar (chi), or on a projective jet direction, with a higher-order ladder available when the first jets vanish. The support path code can avoid a pre-supplied bounded-degree curve in two turn-cofactor coordinates.
+
+The next discriminating bridge is therefore: **express the shared-anchor return-jet invariant (or the three-common-endpoint jet determinant) as a bounded-degree function of the same exact two-increment/turn-cofactor code on the common ((p,t,T,\eta)) support.** If a constant-jet locus pulls back to a bounded-degree curve, the support curve-avoidance theorem can force a noncollinear triple. This pullback has not been proved; no noncommutativity or scalar-eighth saving is claimed. Keep the B04 pure-cube identity witness, the B02 fixed-phase matching, and the B03 many-carry (n^2) construction as separate negative controls.
