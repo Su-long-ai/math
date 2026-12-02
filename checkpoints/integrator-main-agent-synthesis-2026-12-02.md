@@ -457,3 +457,53 @@ This is only a negative control: the cycles share four edges, thirteen physical 
 - `experiments/integrator_b04_alternating_even_commutator_checks.js`.
 
 The main Integrator support-regression workflow now runs this regression; run 46894542115 completed **successfully**, including the new step. The B04 live target remains two even cycles with cross-cycle physical-root intersection only at the common graph anchor, full A05/B04 colors, and all switch heights in the critical high range.
+
+
+## 18. B09/A04/A01 prime transport via the alternate pair-sum matching (2026-12-02)
+
+B09 checkpoint 11 closes the exact prime-transport obstruction on the generic eight-root A04 covariance atom. This is deliberately **not** the crossed B09 pairing that has nonzero levels modulo the old prime.
+
+For
+\[
+c=(x,y),\ c'=(x',y'),\ d=(u,v),\ d'=(u',v'),\qquad
+P(x)-P(y)-P(x')+P(y')=P(u)-P(v)-P(u')+P(v')=pK\ne0,
+\]
+the crossed B09 transitions are
+\[
+R_+=(x,y,u,v),\qquad R_-=(u',v',x',y'),
+\]
+with exact levels \(t_+\equiv\delta\), \(t_-\equiv-\delta\pmod p\), \(t_++t_-=0\), where \(\delta=g-h\ne0\). Hence \(p\) does not divide either crossed level; the earlier sign-invariant selector on those levels cannot recover the original A01 prime.
+
+Use instead the alternate covariance pairing
+\[
+\widehat U_0=(x,y'),\quad \widehat V_0=(y,x'),\quad
+\widehat U_1=(u',v),\quad \widehat V_1=(v',u).
+\]
+For \(T(a,b)=P(a)+P(b)\), the exact identities are
+\[
+T(\widehat U_0)-T(\widehat V_0)=pK,\quad
+T(\widehat U_1)-T(\widehat V_1)=-pK,
+\]
+and
+\[
+T(\widehat U_0)+T(\widehat U_1)
+=T(\widehat V_0)+T(\widehat V_1).
+\]
+Thus the original first prime is a genuine A01 color on both alternate-pairing edges, while the B09 nonzero-level conic and its phase coordinates remain functions of the same eight roots. The physical coefficient is exactly rank one in this matching:
+\[
+z_c\overline{z_{c'}}\overline{z_d}z_{d'}
+=\mathsf B_\theta(\widehat U_0)\mathsf B_\theta(\widehat U_1)
+\overline{\mathsf B_\theta(\widehat V_0)\mathsf B_\theta(\widehat V_1)}.
+\]
+The original \(1/(N_gN_h)\) stays inside the arbitrary inner coefficient.
+
+The p-dependent one-anchor Cauchy bound now applies: each fixed outer pair has at most \(n^{1+o(1)}\) inner neighbors for a given first prime; each inner pair occurs in only \(O_P(1)\) first-prime divisor classes; and the positive cubic two-sum fibre has at most \(M^{o(1)}\) complementary inner pairs. Therefore the alternate-pairing prime-color operator has the \(n^{3+o(1)}\) endpoint scale, with the outer rank-one norm exactly
+\[
+\sum_{\widehat U_0,\widehat U_1}|a_{\widehat U_0,\widehat U_1}|^2
+=\left(\sum_x|w_x|^2\right)^4.
+\]
+This closes the **prime-transport subclaim**, not the scalar eighth.
+
+Durable B09 result: `auxiliary/B09/checkpoint-11-two-pairing-prime-transport.md`; exact regression mirror: `experiments/integrator_b09_a04_a01_two_pairing_transport.py`. Exhaustive small-cell regression: 952 atoms total, 708 on the fully generic paired-conic chart. Main CI run [46921831909](https://github.com/Su-long-ai/math/actions/runs/46921831909) passed, including the new step.
+
+Next: compose the p-dependent one-anchor operator with the full B09 no-loss paired-Bessel decomposition over all nonzero-level phase slices; prove the phase-slice multiplicity and exact Fourier normalization without losing \(1/(N_gN_h)\). The unrestricted scalar eighth remains OPEN.
