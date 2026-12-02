@@ -106,6 +106,7 @@ def check_fixed_anchor_lift_pair_fibre():
         for name, A in sets.items():
             records = exceptional_records(A, p, K)
             fibres = Counter()
+            rooted = Counter()
             for x, y, z, W, alpha, t in records:
                 # (k,m)=(1,alpha) is primitive and represents this slope.
                 k, m = 1, alpha
@@ -118,9 +119,14 @@ def check_fixed_anchor_lift_pair_fibre():
                 V = (k*qp-m*q)//p
                 assert U*q-jp*V == t//p
                 fibres[(W, k, m, U, V, t)] += 1
+                label = (k, m, U, V, t)
+                for root in {x, y, z, W}:
+                    rooted[(label, root)] += 1
             maximum = max(fibres.values(), default=0)
+            rooted_maximum = max(rooted.values(), default=0)
             assert maximum <= 4
-            reports.append((p, K, name, len(A), len(records), len(fibres), maximum))
+            assert rooted_maximum <= 16
+            reports.append((p, K, name, len(A), len(records), len(fibres), maximum, rooted_maximum))
 
     # Published genuine two-record cell: same anchor, slope and exact t,
     # but distinct exact lift pairs, so the second lift cannot be discarded.
@@ -141,7 +147,29 @@ def check_fixed_anchor_lift_pair_fibre():
         (13, 1, 251, 2, -666, t),
     ]
     assert len(set(labels)) == 2
-    return reports, labels
+
+    # Cross-anchor rooted witness: the same (k,m,U,V,t) label occurs
+    # twice, with root 40 in different slots and different anchors.
+    p, K, t = 101, 8, 292698
+    A = {16, 17, 18, 20, 31, 33, 34, 36, 37, 38, 39, 40, 45, 46,
+         49, 54, 55, 57, 59, 61, 71, 75, 81, 82, 86, 88, 91, 92, 98, 100}
+    rooted_records = ((75, 33, 54, 40), (82, 40, 75, 61))
+    rooted_labels = []
+    for x, y, z, W in rooted_records:
+        alpha = 3
+        j, jp = x-y, z-W
+        q = x*x+x*y+y*y+K
+        qp = z*z+z*W+W*W+K
+        U = (j-alpha*jp)//p
+        V = (qp-alpha*q)//p
+        carry = (x**3+K*x)-(y**3+K*y)-(z**3+K*z)+(W**3+K*W)
+        assert carry == t and carry % p == 0
+        assert len({x, y, z, W}) == 4
+        assert (x**3+K*x-y**3-K*y) % p != 0
+        rooted_labels.append((1, alpha, U, V, carry))
+    assert rooted_labels == [(1, 3, 0, -207, t), (1, 3, 0, -207, t)]
+    assert rooted_records[0][3] == rooted_records[1][1] == 40
+    return reports, labels, rooted_records, rooted_labels
 
 
 def k0_two_branch_family(q):
@@ -243,10 +271,11 @@ def check_k0_horizontal_component():
 
 
 def main():
-    lift_reports, witness = check_fixed_anchor_lift_pair_fibre()
+    lift_reports, witness, rooted_records, rooted_labels = check_fixed_anchor_lift_pair_fibre()
     print("FIXED-ANCHOR EXACT LIFT-PAIR FIBRE <= 4: PASS")
     print("finite root-set reports:", lift_reports)
     print("same-(w,alpha,t), distinct-(U,V) witness:", witness)
+    print("cross-anchor rooted same-label witness:", rooted_records, rooted_labels)
 
     print("K=0 W=0 component:", check_k0_horizontal_component())
     q_values = (14, 15, 17, 20, 24, 27, 33, 38, 41, 50, 54, 57, 59, 62, 66, 69, 71, 75)
