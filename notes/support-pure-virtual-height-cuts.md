@@ -61,6 +61,33 @@ there are \(O(n^\theta M^{o(1)})\) choices for the actual \(Y\) in its true inte
 \]
 true four-blocks. The hypothesis is on the odd good support, not on merely \(|\lambda|\ge M/n^\theta\).
 
+### 1a. Some of the small-\(L_\lambda\) complement is paid by actual shared prime powers
+
+A second part of the *same actual simple virtual cell* can use two coprime moduli together. For the shared-root modulus require \(R\ne0\) and retain only primes where \(2,3,t,F_{0,z}(t,t),R\) are all units. Define
+\[
+ g=\prod_{\ell\ {\rm good}}
+          \ell^{\min(v_\ell(\lambda),v_\ell(B-Y))}.
+\]
+Then \(g\mid A,B,Y\), with these full prime-power exponents. Indeed put \(e=v_\ell(\lambda)>0\), \(j=v_\ell(B-Y)\), and suppose \(b=v_\ell(B)<\min(e,j)\). The actual companion score gives \(v_\ell(a-t)=e+2b\) (3 is a unit and \(b<e\)); the simple virtual derivative, with R a unit, gives the same valuation of \(x=(z-t)/t\). Write \(j'=v_\ell(\beta)\ge\min(e,j)>b\). Then \(v_\ell(w)=e+j'\), and \(v_\ell(d+2)=v_\ell(\lambda+\beta)\ge\min(e,j')>b\). Hence in the order-two square the \(x\) term dominates, giving valuation \(2e+4b\). Every higher term has at least one factor w since the exact polynomial has degree two in x; terms \(w^3,w^2x,wx^2\) and their higher w multiples all have strictly larger valuation because \(e,j'>b\). This contradicts exact vanishing, proving the assertion. If \(B-Y\) or \(\beta\) is zero in the local field, the corresponding valuation comparison only simplifies; actual roots still remain distinct as integers.
+
+It follows that \(g^3\mid t-X^3\). At fixed g, the congruence \(X^3\equiv t\bmod g^3\) has at most \(3^{\omega(g)}\) residue roots by Hensel at the retained unit primes. To count, choose actual B, its divisor g, and one of at most \(M^{o(1)}(1+M/g^3)\) actual X in the box. Then \(A^3-Y^3=t-X^3+B^3\) is nonzero on genuine roots and has divisor-sized completion. Thus the shared sector with \(g\ge G\) costs \(M^{o(1)}n(1+M/G^3)\), without requiring g close to the entire height.
+
+The good-gap resultant can also retain **full powers** when the other factor of the derivative discriminant is divisible. Denote that factor by
+\[
+      \delta=(A-X)(B+Y-2X)-(B-Y)^2,\qquad C^2-DH=\lambda\beta\delta .
+\]
+At a good prime with \(v_\ell(\lambda)=e>0\), \(\ell\nmid B-Y\) and \(j=v_\ell(\delta)>0\), let \(e'=\min(e,j)\). Write \(Q=A_Q\xi^2+B_Q\xi-27D^2\). The branch condition gives \((2A_Q\xi+B_Q)^2=11664(C^2-DH)^3\), with valuation of its square root \(3(e+j)/2\) (or infinite in the zero case). The linear-in-\((x,w)\) part of \((2A_Q(1+x)+B_Q)/H^6\) is
+\[
+             -54[x+3(d+2)w],
+\]
+and the remaining terms have valuation at least \(2e\). It follows that the contact identity after division by \(\lambda\) holds modulo \(\ell^{\min(e,(e+3j)/2)}\), which is at least \(\ell^{e'}\). The earlier linear conclusion \(X\equiv(3B-Y)/2\) also holds mod \(\ell^{e'}\) from \(\delta\bmod\lambda\). Thus \(F(B,Y)=G(B,Y)=0\) holds modulo this prime power, with the same exact resultant. Define \(L_*\) as the product of such \(\ell^{e'}\), also excluding primes at which \(R-1\) is not a unit. At these primes \(B\) is a unit by the contact with \(\beta,t\) both units, and \(F\) then makes Y and its own derivative units. Hensel gives at most two classes per prime power. When \(R=1\) exactly, \(F\) is \(Y^2=0\); one can keep \(\ell^{e'}\) for resultant attachment but use only the contained modulus \(\ell^{\lceil e'/2\rceil}\) on Y. If \(\delta=0\), use \(e'=e\) in this argument.
+
+For a genuine B with \(R_B(B)\ne0\), both \(g\mid B\) and \(L_*\mid R_B(B)\) now attach by divisors. Their prime supports are disjoint, and Y is zero modulo g and belongs to at most \(M^{o(1)}\) classes modulo the indicated effective \(L_*\), hence modulo their product by CRT. The cubic sum completion in §1 applies. Thus in the unit-slope, unit-\((R-1)\) branch the same true \(M^{o(1)}n^{1+\theta}\) cut holds if
+\[
+                 \max(gL_*,g^3)\ge M/n^\theta ,
+\]
+with the above halving of \(L_*\) when \(R=1\). This covers near-full squarefree gap support outside the fixed bad-prime numerators and also some genuinely squarefull cases with large \(\delta\)-overlap or large shared endpoint gcd. It does not cover arbitrary \(\lambda\) with high square part and \(\delta,B-Y\) both \(\lambda\)-coprime, a tangent \(R=0\) with shared primes, or the excluded fixed coefficient primes. It is a true complement slice, not a way to sum the full complement.
+
 ## 2. An exact normalized numerator representation, and the cubic-height no-go
 
 Write the normalized branch \(\xi=N/V\) in lowest terms, \(V>0,N\ne0\). The displayed quadratic gives \(N\mid 27D^2\). Thus

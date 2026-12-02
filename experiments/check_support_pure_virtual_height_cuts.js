@@ -36,6 +36,10 @@ const Qb=pAdd(pScale(pMul(p2(CC),CC),108n),pScale(pMul(DD,CC),-162n));
 const Q=pAdd(pAdd(pMul(Qa,p2(Z)),pMul(Qb,Z)),pScale(p2(DD),-27n));
 const want=pScale(p2(pAdd(x,pScale(pMul(pAdd(d,pScale(one,2n)),w),3n))),-27n);
 fail(pAdd(Q,pScale(want,-1n)).size===0,'symbolic leading square, all lower terms zero');
+const contact=pScale(pAdd(x,pScale(pMul(pAdd(d,pScale(one,2n)),w),3n)),-54n);
+const residue=pAdd(pAdd(pScale(pMul(Qa,Z),2n),Qb),pScale(contact,-1n));
+fail([...residue.keys()].every(k=>k.split(',').slice(0,2).map(Number).reduce((a,b)=>a+b,0)>=2),
+  'exact linear part of critical-pair discriminant derivative');
 function moments(X,Y,A,B){
  const H=A-B-Y+X,C=(A-X)**2n-(B-X)**2n-(Y-X)**2n,D=(A-X)**3n-(B-X)**3n-(Y-X)**3n;
  const a=X**3n-Y**3n,t=a+A**3n-B**3n;
@@ -81,3 +85,32 @@ for(const [X,Y,A,B]of [[1n,4n,7n,6n],[1n,5n,11n,10n]]){
  fail(2n*(t-X**3n)===3n*S*h*(X+h)+2n*h**3n,'exact rooted exceptional formula');
 }
 console.log('Verified symbolic order-two square, 4 exact pure branch values, 2 terminal D=t examples.');
+
+function val(a,p){let e=0;while(a&&a%p===0n){a/=p;e++;}return e;}
+function oneSlope(X,Y,A,B,zeta,sign){
+ const z=moments(X,Y,A,B),{C,D,a,t}=z;
+ const [N,V]=normal(-D*D,(-C+sign*zeta)**2n*(C+2n*sign*zeta));
+ const [r,s]=normal(t*(N-V),V*(a-t));
+ return {...z,r,s};
+}
+{
+ // v_5(lambda)=v_5(B-Y)=2: all three other true roots are multiples of 25.
+ const X=1n,Y=25n,A=125n,B=50n,p=5n,g=25n;
+ const {H,C,D,t,r,s}=oneSlope(X,Y,A,B,7950n,-1n);
+ fail(C*C-D*H===7950n**2n&&val(A-B,p)===2&&val(B-Y,p)===2,
+   'literal shared prime power');
+ fail((2n*3n*t*H*r*s)%p!==0n && A%g===0n && B%g===0n && Y%g===0n
+   && (t-X**3n)%g**3n===0n,'good shared prime power, exact cubic support');
+}
+{
+ // Here the two characteristic conditions hold modulo 25, not just 5.
+ const X=50n,Y=3n,A=26n,B=1n,p=5n,L=25n;
+ const {H,C,D,t,r,s}=oneSlope(X,Y,A,B,1150n,-1n);
+ const delta=(A-X)*(B+Y-2n*X)-(B-Y)**2n;
+ fail(C*C-D*H===1150n**2n && val(A-B,p)===2 && val(delta,p)===2,
+  'actual good derivative overlap power');
+ fail((2n*3n*t*H*r*s*(r-s)*(B-Y))%p!==0n,'all L_* prime-power units');
+ fail((s*Y*Y-3n*(r-s)*B*B)%L===0n&&((3n*B-Y)**3n-8n*Y**3n-8n*t)%L===0n,
+  'two exact negative-coordinate constraints modulo the full 25');
+}
+console.log('Verified true g=25 shared case and a separate good L_*=25 branch.');
