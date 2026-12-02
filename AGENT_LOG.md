@@ -2177,3 +2177,40 @@ average of (|mathcal H(P_0,P_1)|) on the A01/A05 endpoint-disjoint
 row-normalized residual.  A useful result must beat the linear matching
 boundary only on the superlinear/cycle-rich mass, and must survive B08's
 fixed-low-direction and fixed-lift controls.
+
+
+### PROVED 34 — the projected-fiber homogeneous branch is one fixed Eisenstein norm
+
+Checkpoint 33's exceptional condition
+[
+3h^2-3dh+d^2+4kappa=0
+]
+becomes, with the two actual chord gaps (h'=h-d),
+[
+oxed{h^2+hh'+h'^2=-4kappa.}
+]
+
+This is independent of the projected vertices.  Since (P) is fixed,
+(kappa) is fixed.  The left side is the positive-definite Eisenstein
+norm.  Therefore:
+- if (kappage0), there is no nonzero physical resonance;
+- if (kappa<0), the whole theorem has only a fixed finite
+  (O_P(1)) menu of resonant gap pairs.
+
+A05's chord-feature covariance lemma pays any fixed finite ordinary-gap
+menu at (n^{-1+o(1)}).  Thus the homogeneous/split branch may be removed
+globally, not merely bounded by (O(n)) for each projected pair.
+
+Durable:
+- `notes/a09-projected-fiber-eisenstein-resonance.md`
+
+### NEXT — updated after checkpoint 34
+
+The surviving projected-fiber codegree is purely nonresonant:
+[
+operatorname{codeg}(P_0,P_1)
+ll M^{o(1)}|mathcal H_{m nr}(P_0,P_1)|.
+]
+Any linear-sized codegree must therefore spread over linearly many genuinely
+nonresonant horizontal gaps.  Attack only this many-gap support; the
+homogeneous branch is closed.
