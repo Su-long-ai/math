@@ -149,7 +149,7 @@ const shapes52 = [
 
 const H15 = new Set(Array.from({ length: 15 }, (_, k) => pow(7, 156 * k)));
 const H52 = new Set(Array.from({ length: 52 }, (_, k) => pow(7, 45 * k)));
-eq(new Set([2, 3, 5, 13].map(q => pow(7, 2340 / q))).size === 4,
+eq([2, 3, 5, 13].every(q => pow(7, 2340 / q) !== 1),
   "7 is primitive modulo 2341");
 eq(H15.size === 15 && H52.size === 52, "subgroup orders 15 and 52");
 eq([...H15].filter(x => H52.has(x)).join(",") === "1",
@@ -169,6 +169,7 @@ function inspectCycle(path, shapes, subgroup) {
   const row = records.map(r => mod(P(r.d) - P(r.c)));
   const phase = shapes.map(s => mod(s.alpha - inv(s.alpha)));
   const beta = shapes.map(s => mod((s.L + s.alpha - 1) * inv(s.L)));
+  eq(beta.every((v,i) => v === shapes[i].beta), "stored beta agrees with the crossed-ratio formula");
   const tangent = shapes.map((s,i) => localMap(s.alpha,s.L,path[i],path[i+1],2)[1]);
   const alpha = shapes.map(s => s.alpha);
   for (const [label, values] of [["row",row],["phase",phase],["beta",beta],
@@ -211,7 +212,7 @@ function inspectCycle(path, shapes, subgroup) {
     "primitive determinants are pairwise distinct");
 
   const germ = cycleGerm(shapes,path,5);
-  eq(germ.edges.every((e,i) => e.join(",") === [0,shapes[i].mu,0,0,0,0].join(","),
+  eq(germ.edges.every((e,i) => e.join(",") === [0,shapes[i].mu,0,0,0,0].join(",")),
     "each selected branch is exactly the group-like scaling germ");
   eq(germ.germ.join(",") === "0,1,0,0,0,0", "cycle return germ is the identity through order five");
   eq(oneCarryNoCommonDigit(liftedRecords,roots), true,
