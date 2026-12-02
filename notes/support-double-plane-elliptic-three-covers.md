@@ -278,6 +278,44 @@ constant-score surface. The pure cubefree argument in §2 does **not**
 apply to such a surface at general primes; this non-pure affine
 configuration remains open here.
 
+
+### A finite non-pure \(c=1\) limit with all four genuine marks
+
+The remaining non-pure branch is not algebraically empty. Set
+\(f(X)=X^3+50505X\), and use the four signed affine forms
+\[
+ (15t+4,\;-2t-225,\;16t,\;-9t).
+\]
+Their two cubic scores are respectively \(U(t)-22552166,U(t)\),
+where \(U(t)=3367t^3+353535t\). At \(t=7,z=1\) the offsets are
+\(k_1=-18973046,k_2=3579120\); the corresponding \(f(z)+k_i\)
+are irreducible modulo \(11,17\), respectively. The plane cubic
+\(f(z)+k_2=U(t)\) is smooth and the \(z\)-projection has degree
+three. Both target projections give exactly this smooth plane
+cubic by independent linear coordinates, with \(c=1\).
+
+There is a full finite genuine top-to-moving strip:
+\[
+\begin{array}{c|ccc}
+ \text{top} &(75,129)&(124,241)&(128,72)\\
+ \text{moving} &(1,92)&(109,239)&(112,63).
+\end{array}
+\]
+The common exact score shift is \(922558\). The three native
+horizontal primes are \(919,853,197\), and the transverse
+prime is \(137\); all divide their own shift exactly once, and
+none divides another listed shift. All 12 true roots, their
+\(f\)-values, and their derivative values are individually
+distinct modulo each prime. The three actual eight-root faces
+pass the opposite pairwise ordinary, square, and cubic subtotal
+non-equalities; their whole ordinary defects are \(24,30,6\).
+The maximum gcd across disjoint opposite signed score pairs
+is \(74074\). This is **one** finite moving row, not a primitive
+power-sized fan; it does not refute an extremal exclusion via
+a new argument. It does rule out a claim that irreducibility,
+the smooth double-plane three-cover condition, and marked
+transversality alone exclude non-pure \(c=1\).
+
 [Exact regression](../experiments/check_support_double_plane_three_covers.py)
 checks the binary local valuation rules, a nonalias genuine smooth
 plane example for §3, and the translation kernel criterion. It
