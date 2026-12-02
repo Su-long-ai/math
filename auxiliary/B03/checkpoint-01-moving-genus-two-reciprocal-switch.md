@@ -219,7 +219,42 @@ is an exact integer equality. Fermat's exponent-three theorem forces \(M=0\) or 
 \[
 \boxed{H_{\mathcal E}(\mu,\nu)\gg p^{1/3}.}\tag{B03.10}
 \]
-The centered-lift bound is the special case \(Q=1\). This is a projective height obstruction for the two line slopes, stronger than a bound on the least residues separately; it is not yet B01's projective-height theorem for the original gap ratio. Transferring it into B01's charged window covering is the next arithmetic task. Combining at most \(3n\) anchor-slope pairs, at most two lines per pair, and at most one rational point on each nonsplit pair yields the unconditional fixed-transition-sum slice bound
+The centered-lift bound is the special case \(Q=1\). This is a projective height obstruction for the two line slopes, stronger than a bound on the least residues separately; it is not yet B01's projective-height theorem for the original gap ratio.
+
+### Center-slope coordinate and branch multiplicity
+
+Put
+\[
+\theta=\mu+\nu=2\varepsilon u.
+\]
+Then
+\[
+\boxed{
+\alpha=\mu-\nu,\qquad
+\alpha^3+3\alpha\theta^2=4,\qquad
+c^2=-\frac K{\alpha S},\qquad W=\alpha\theta c.
+}\tag{B03.11}
+\]
+The joint projective height of \((\alpha,\theta)\) is also \(\gg p^{1/3}\), since
+\[
+(\mu,\nu)=((\theta+\alpha)/2,(\theta-\alpha)/2)
+\]
+is an invertible rational linear change of projective coordinates.
+
+For a fixed \(\theta\), the cubic \(\alpha^3+3\theta^2\alpha-4=0\) has at most three \(\alpha\)'s; for each \((\alpha,\theta)\), the equation for \(c^2\) gives at most two \(c\)'s and then \(W\) is fixed. Thus at most six rational branches have a given \(\theta\). Similarly, for fixed \(\alpha\), there are at most two \(\theta\)'s and at most two \(c\)'s, so at most four rational branches have a given \(\alpha\).
+
+Each branch contributes at most \(n\) actual records because \(z_0=W+r\in A_0\) determines \(r\). The nonsplit conic points contribute at most \(3n\) in total. Hence for any root-supported exceptional family, with \(\Theta\) its set of center slopes and \(\mathcal A\) its set of gap ratios,
+\[
+\boxed{
+|\mathcal R_{\rm exc}|\le6n|\Theta|+3n,\qquad
+|\mathcal R_{\rm exc}|\le4n|\mathcal A|+3n.
+}\tag{B03.12}
+\]
+In particular, a family of size \(n^{1+\delta}\) must use
+\[
+|\Theta|\gg n^\delta,\qquad |\mathcal A|\gg n^\delta.
+\]
+This supplies B01 with a second direction coordinate: even if the gap ratio \(\alpha\) is low-height, the center slope \(\theta\) cannot be suppressed or reused across many branches. Transferring the joint \((\alpha,\theta)\) height and its charged windows into B01 remains OPEN. Combining at most \(3n\) anchor-slope pairs, at most two lines per pair, and at most one rational point on each nonsplit pair yields the unconditional fixed-transition-sum slice bound
 \[
 \boxed{
 \#\{\text{B03 records}:\Sigma=\Sigma_0\pmod p\}\le21n.
