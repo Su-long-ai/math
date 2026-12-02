@@ -64,7 +64,13 @@ show that |G| remains >=V/2 only in a rectangle of area on the order of
 \]
 around (x_1,x_2)=(0,0). The published estimate controls the integral over the entire [0,1]^2 cross-section, not the mass in this tiny rectangle. Multiplying by the reciprocal area loses \(n^2M^3/V^2\), which is much too large at M~n². A further x_3 thickening costs another factor comparable to M^3 n/V. Thus a direct point-to-volume argument is not an acceptable transfer.
 
-The same issue occurs if one writes F(alpha) as a Fourier functional of G in (x_1,x_2): the associated kernel is a quadratic Weyl sum, and the elementary L^{p'} bound loses at least a square-root factor in M. The current published 3D estimate does not remove that loss.
+The same issue occurs if one writes F(alpha) as a Fourier functional of G in (x_1,x_2):
+\[
+F(\alpha)=\int_{[0,1]^2}G(x_1,x_2,\alpha)K_A(x_1,x_2)\,dx_1dx_2,
+\quad
+K_A=\sum_{k\in A}e(-kx_1-k^2x_2).
+\]
+Here \(\|K_A\|_2=\sqrt n\), so the elementary bound \(\|K_A\|_{8/7}\le\sqrt n\) loses a factor \(n^4\) after taking the eighth power. The resulting estimate is far too weak. The current published 3D estimate does not remove that loss.
 
 ## 4. Exact import gate for future work
 
