@@ -958,3 +958,53 @@ middle-segment invariant is nonconstant after the two common boundaries are
 fixed. Then use the (n^chi) arms to force polynomially many values.
 The nontrivial exact multiplier branch still needs its own exceptional-locus
 count; no scalar-eighth closure is claimed.
+
+
+## 2026-12-02 continuation — row normalization pays bounded-fibre endpoint-feature collisions
+
+### PROVED — modular endpoint aliases are target-scale
+
+The shared-root covariance proof extends to any endpoint feature
+(phi:A	omathcal S) with maximum physical fibre (b_phi).
+
+If (D_{g,t}(s)) counts same-row transitions of exact difference (t)
+containing an endpoint with (phi=s), and (d_g(s)) is the corresponding
+row chord-endpoint incidence, then
+[
+sum_t D_{g,t}(s)le2d_g(s)N_g,
+qquad
+sum_gd_g(s)ll n,a_s,
+]
+where (a_s=|phi^{-1}(s)|). Hence
+[
+sum_ssum_t
+left(sum_grac{D_{g,t}(s)}{N_g}ight)^2
+ll b_phi n^3.
+]
+After the outer (n^{-4}) normalization, all cross-record collisions in
+this feature cost
+[
+ll b_phi/n.
+]
+
+At the maximal-band first-prime scale (pasymp Masymp n^2),
+(B=1+M/p=n^{o(1)}), so the features
+[
+xmod p,qquad P(x)mod p,qquad P'(x)mod p
+]
+have fibres at most (B,3B,2B), respectively.  Any fixed bounded-degree
+nonconstant polynomial endpoint feature has the same subpower fibre bound.
+
+Therefore, after paying only (n^{-1+o(1)}), the endpoint-disjoint residual
+may also be assumed cross-distinct in root residues, score residues, and
+derivative residues modulo the genuine first prime.
+
+Durable:
+- `notes/a05-row-normalized-endpoint-feature-covariance.md`
+
+### NEXT
+
+Rerun the A04/B09 switch dictionary only on this alias-free residual.
+Any remaining obstruction is then a genuine row/lift/code correlation, not
+an endpoint root/score/derivative alias.  Do not pay these aliases again by
+an unnormalized positive count.
