@@ -105,7 +105,7 @@ A08's critical-height affine taxicab family is a sharp boundary for this coordin
 \[
 j_r\equiv211r,\qquad j'_r\equiv r\pmod p,
 \]
-so \(\Omega_r/g_r\equiv211-211^{-1}\) is constant across \(\gg n\) records, even though the row colors and the integer cofactor determinants are distinct. Thus a sublinear fixed-\(\Omega/g\) fibre theorem is false. The meaningful target is to exclude **superlinear** reuse or control the signed aggregate across many phase-ratio classes; distinct \((g,\Omega)\) labels alone do not supply cancellation. The exact A08 family is included in the updated regression.
+so \(\Omega_r/g_r\equiv211-211^{-1}\) is constant across \(\gg n\) records, even though the row colors and the integer cofactor determinants are distinct. Thus a sublinear fixed-\(\Omega/g\) fibre theorem is false. The meaningful target is to exclude **superlinear** reuse or control the signed aggregate across many phase-ratio classes; distinct \((g,\Omega)\) labels alone do not supply cancellation. A08 also survives the common-gcd and borrow selections up to a divisor-function loss: \(g_0=\gcd(s,r)\) and \(h_0=\gcd(a,b)\) both divide its fixed \(t_0\), so one pair and one borrow retain \(n^{1-o(1)}\) records with a common \(T=t_0/(g_0h_0)\), \(p\mid T\), and a common lifted shift. The finite \(p=10007\) regression retains 17/100 records with \((g_0,h_0,\eta)=(1,1,0)\), all \(p\)-unit entries, pairwise distinct roots, and distinct \(g,\Omega\). This physical graph is a matching and has no cycle. Therefore fixed-\(T\)/common-lift incidence is sharp at linear scale; the superlinear rainbow-cycle packing is the additional structure that a closing argument must exploit. The exact A08 family is included in the updated regression.
 
 ## 3. Cross-workstream results and exact remaining interfaces
 
@@ -155,7 +155,7 @@ The hereditary weighted surface-energy upgrade is complete on the rich fan: actu
 
 ## 4. Main-agent priority
 
-1. **Fixed-\(T\) arithmetic:** count or classify the physical primitive matrices with determinant \(T\), all entries \(p\)-units, many distinct row colors, and common lifted-root provenance.
+1. **Fixed-\(T\) arithmetic:** count or classify the physical primitive matrices with determinant \(T\), all entries \(p\)-units, many distinct row colors, and common lifted-root provenance, with the A08 linear matching as the sharp boundary and superlinear cycle-rich families as the target.
 2. **Signed cycle trace:** use \(\Omega/g\) or the cofactor determinant as a non-cocyclic phase in the edge-disjoint rainbow-cycle packing; retain \(1/N_g\), exact integer lifts, and actual endpoint coefficients.
 3. **Cross-code zero mode:** combine A01's exact-\(\tau\) signed obstruction, A02's eight-to-one transition code, A03's bounded-degree tracker inverse, and A09's weighted surface dispersion before absolute values.
 4. Use A08 to test asynchronous/multi-parameter countermodels; use A04/A07's same-prime/same-modulus structure where it genuinely intersects the fixed-\(T\) route.
