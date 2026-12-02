@@ -863,3 +863,35 @@ leaves only \(O(H)\) possible exact \(D\)'s; combining with the at-most-two-\(W\
 ### Executed fixed-direction normal-form regression
 
 After adding §16, the full script was downloaded again from the current branch and rerun. It exited successfully, including 132 exact \((p,k)\) normal-form substitutions across the 12 progression primes and \(k=-5,\ldots,5\). The earlier regression totals were unchanged: 239 Taylor/crossing cases; 1,000 three-chart lift cases (904 depth one, 96 higher depth); 47,556 discriminant checks; 39,580 singular-locus checks; 1,570,696 split-conic checks; six fixed-fibre exhaustive audits; and the 12-prime positive-root family. These computations audit the displayed identities and code paths; the fixed-direction classification itself is the explicit algebraic normal form (23).
+
+
+## 17. The depth-one family also sits in one Jacobi phase class with distinct integer \(\Omega\)
+
+For the family in §14, use the cofactor determinant
+\[
+\Omega_r=j\,q_p(z,w)-J\,q_p(x,y).
+\]
+The exact symbolic expansion in the unshifted depressed coordinates (translation does not change chord gaps or chord cofactors) is
+\[
+\boxed{
+\begin{aligned}
+8575\,\Omega_r={}&292578p^3-190820p^2r-81452862p^2\\
+&+13662425pr^2+6548803800pr+784223466777p\\
+&-23409750r^3-17641069425r^2\\
+&-4415532388470r-367121817947205.
+\end{aligned}}
+\tag{24}
+\]
+The first switch is \(\alpha=4\), so the exact Jacobi identity (5) gives
+\[
+\boxed{\Omega_r/g_r\equiv 4-4^{-1}=15/4\pmod p.}
+\]
+Thus this is a positive-root, depth-one, fixed-\(\lambda\) family, not just a fixed-\(\alpha\) example.
+
+For \(1\le r\le\sqrt p\), differentiate the numerator in (24). Its leading term is \(-190820p^2\); all positive terms are \(O(p^{3/2}+p)\), while the remaining \(r\)-terms are nonpositive. Hence the derivative is strictly negative for all sufficiently large \(p\). Therefore distinct selected parameters give distinct **integer** \(\Omega_r\). The row color \(g_r=j q_p(x,y)\pmod p\) is a nonconstant cubic with leading coefficient \(-728\), so its support on \(R_p\) is at least \(|R_p|/3\).
+
+This extends the integrator's A08 fixed-\(\lambda\) linear boundary into the transverse \(p\parallel t\) branch and positive physical roots. It still produces a matching, not cycles, and therefore does not attack the superlinear A05 cell. The new value is that the depth-one matching boundary survives simultaneously with:
+- fixed \((p,t)\), fixed \(\alpha=4\), fixed \(\lambda=\Omega/g=15/4\);
+- nonzero second digit \(t/p\bmod p\);
+- \(p\)-unit physical roots, gaps and cofactors;
+- \(\gg n\) records and distinct integer cofactor determinants.
