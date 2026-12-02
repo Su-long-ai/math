@@ -1,0 +1,249 @@
+# B10 — same-record compatibility audit
+
+Date: 2026-12-02 (UTC+8)  
+Owner branch: research/aux-b10-compatibility-audit  
+Scope: Issue #20 only. This is an independent compatibility audit, not a proof of the unrestricted scalar eighth.
+
+**Status:** one key interface is now checked and corrected. The A08 critical-height family really does survive the A05 common-\((p,t,T)\)/common-lift selection at the sharp linear scale, but it is a matching, not a cycle. A second A08 construction has raw graph cycles, but those cycles fail the companion-root rainbow condition and do not survive a common-\((T,\eta)\) selector beyond two records. The maximal-band superlinear cycle implication remains intact and is the live hinge.
+
+## 0. Live-state and source reconciliation
+
+Read the current main synthesis at main commit e37b74885d4fc5d47c09ec40bcd9a8ce9c8b044d, the current A01/A05/A08 branch notes, the B01 log, and the B01–B09 task packets pinned at 792af678b1bfa5c2c870be0521b5771879d0af8f.
+
+At this audit snapshot:
+- A01–A09 remain separate, diverged research branches; main explicitly says not to merge them wholesale.
+- B01 has one durable file, auxiliary/B01/AGENT_LOG.md, at branch head a3b473db1a8e4717a9422894b8ef43b336cfe3dc.
+- B02–B09 have their task packets and owned branches, but no files yet under their required auxiliary/Bxx/ output directories.
+- B10 was empty before this checkpoint. No other owner's log or global handoff was edited.
+
+Primary source pins:
+- Main integrator synthesis: checkpoints/integrator-main-agent-synthesis-2026-12-02.md, blob 0161eab201cb8911f7365708e095e6f4141bb5d4.
+- Main cofactor/Jacobi bridge: notes/integrator-cofactor-row-color-jacobi-bridge.md, blob ce755e7b738a9f963859c08255d0130eecf398c6.
+- A01 light-cone factorization: notes/a01-light-cone-factorization.md, A01 branch blob 964267868c6ac061cd194b9c9ab0c47b010b2d85.
+- A02 fixed pair-sum fibres: notes/a02-pair-sum-plane-fibres.md, A02 branch blob 10b7bd904f0f0e4deae2a496feeb34f073e788a6.
+- A05 maximal-band primitive determinant/cycle packing: A05 branch blob a0b208bfe93ac4681a997f1fd9e46d58b9b0e548.
+- A05 fully rainbow active-row cycle: A05 branch blob e2c5e6c073b13706410398e66483e02f7d44949c.
+- A08 critical-height affine family: A08 branch blob e1af866c34f62a61d1d8f0ab2079d6847c467f06.
+- A08 six-way taxicab amplifier: A08 branch blob 863278db28c244e763b00cd749200fa36fdc533e.
+- Shared two-switch conic packet: pinned blob 9ff18d6cc5e3b40ef6aa1f3b21135f8ff383b776.
+- B01 current log: B01 branch blob de072f72b2260af0416159cdb5bab72bfb29403c.
+
+## 1. Dependency ledger: what is and is not the same witness
+
+| Stage | Actual witness / hypothesis | What survives | Remaining interface |
+|---|---|---|---|
+| Public frozen predicate | One actual four-root record \((x,y,z,w)\), exact nonzero level \(t\), first-prime equality of the two chord scores, four distinct roots, and the stated unit/separation cuts | The public predicate is record-local; A08 has explicit genuine integer families satisfying it | Local genericity alone does not create cross-row reuse |
+| Maximal band | A hypothetical scalar-eighth excess band, followed by A01's global row self-bootstrap and A05's tiny-row extraction | One actual \((p,t)\), many active rows, and after further paid trims a superlinear record family | This is conditional on the counterexample band; no explicit asymptotic bad set is known |
+| Common primitive determinant | A05 uses \(s=x+w,\ r=y+z,\ a=x^2-xw+w^2,\ b=y^2-yz+z^2\), so \(t=sa-rb\) | Common \(g_0=\gcd(s,r)\), \(h_0=\gcd(a,b)\) give \(T=t/(g_0h_0)\), \(p\mid T\), and \(p\)-unit primitive entries | The sign convention in the main Jacobi bridge's A08 paragraph is wrong; see §2 |
+| Common lifted-root shift | Write \(P(u)=\rho_u+pL_u\), with \(0\le\rho_u<p\); then \(\rho_x+\rho_w-\rho_y-\rho_z=p\eta\), \(\eta\in\{-1,0,1\}\) | Pigeonholing one \(\eta\) preserves a common shift \((p\eta,t/p-\eta)\) | This is only a three-way selector; it does not itself force root reuse |
+| Physical cycle | A05 uses graph edge \((x_g,y_g)\) and companion label \((z_g,w_g)\), one edge per distinct row | Under the superlinear edge lower bound and the subpower local conflict parameter, Janzer gives a fully rainbow \(C_{2k}\) with all \(6k\) physical roots distinct | This is the extra structure absent from the A08 linear family |
+| New selectors | B01–B04 act on actual slope/conic/lift/cycle data; B05–B09 test other carriers or external incidence inputs | They can be applied to the A05 cycle only when the same actual endpoints, anchors, and companion roots are retained | No B02–B09 branch checkpoint yet establishes a saving on that same cycle |
+
+The shared two-switch note itself warns that its fixed-\(\alpha\) and moving-list bounds do not prove that the unsupplied slopes in the A05 graph lie on the affordable charts, nor do they prove a signed cofactor trace estimate. The selector outputs must be tested on the same actual records, not on independently chosen modular points.
+
+## 2. Corrected A08 affine compatibility: common \(T\) and lift do survive linearly
+
+Let
+\[
+F(x,y,z,w)=x^3-y^3-z^3+w^3,
+\]
+\[
+v=(289,78,2809,2808),\qquad
+A_0=(5661696,10893168,54336,2808),
+\]
+and
+\[
+C_0=F(A_0)=-1111111014653925143040.
+\]
+The exact polar identities in the A08 note give
+\[
+F(X_r)=p^3C_0,\qquad X_r=pA_0+rv
+\]
+for every integer \(r\). For the A05 pair-sum factorization the correct variables are
+\[
+s=x+w,\quad r_0=y+z,\quad
+a_-=x^2-xw+w^2,\quad b_-=y^2-yz+z^2,
+\]
+and the identity is exactly
+\[
+F(x,y,z,w)=s\,a_- - r_0\,b_-.
+\]
+Thus both \(g_0=\gcd(s,r_0)\) and \(h_0=\gcd(a_-,b_-)\) divide \(t=p^3C_0\). For all nonzero parameters outside a finite prime set,
+\[
+(s,r_0,a_-,b_-)\equiv
+(3097r,\ 2887r,\ 7156873r^2,\ 7677463r^2)\pmod p,
+\]
+so \(p\nmid g_0h_0\). Since \(\tau(|t|)^2=p^{o(1)}\), the A08 root-disjoint family of \(K\gg\sqrt p\) parameters can be pigeonholed to one pair \((g_0,h_0)\) and then one of the three values of \(\eta\), retaining
+\[
+K/p^{o(1)}=p^{1/2-o(1)}=n^{1-o(1)}
+\]
+records with one exact \(T=t/(g_0h_0)\), \(p\mid T\), and one lifted-root shift. The A08 integer \(\Omega\) and row colors remain distinct on this subfamily.
+
+This family also passes A02's nonzero pair-sum norm cut for sufficiently large \(p\). In the pure-cube case,
+\[
+N_t(s,r_0)=4t-s^3+r_0^3
+          =3s(x-w)^2-3r_0(y-z)^2.
+\]
+Its leading \(p^3\)-coefficient along \(X_r\) is
+\[
+4C_0-(x_0+w_0)^3+(y_0+z_0)^3
+=-3314164014470344988160\ne0,
+\]
+while \(1\le r\le\sqrt p\) makes the lower-order terms \(O(p^{5/2})\). Hence \(N_t(s,r_0)\ne0\) for all sufficiently large \(p\) throughout this affine window.
+
+### Finite exact regression at \(p=10007\)
+
+The reproducible check in compatibility_checks.py finds the following 15 parameters:
+\[
+r\in\{5,13,17,19,23,29,37,43,47,55,59,65,85,89,97\}.
+\]
+They all have
+\[
+(g_0,h_0,\eta)=(1,37,0),
+\]
+and therefore
+\[
+t=-1113445981499001005136640592862720,
+\]
+\[
+T=t/37=-30093134635108135273963259266560,
+\qquad 10007\mid T.
+\]
+The common lifted shift is
+\[
+(0,K),\qquad K=t/p=-111266711451883781866357608960.
+\]
+All 60 physical roots and their cube residues are distinct; all 15 row colors and all 15 integer \(\Omega\)'s are distinct; every primitive matrix entry is a \(p\)-unit; and all 15 A02 norms are nonzero. Here \(n=60\), \(p/n^2\approx2.78\), and the largest root is \(109007939742\).
+
+Crucially, the 15 graph edges \((x,y)\) are pairwise vertex-disjoint. This is a genuine common-\((p,t,T)\), common-lift, row/\(\Omega\)-rainbow **matching**, not a cycle. It proves that the common determinant and common lift alone cannot replace A05's superlinear edge hypothesis.
+
+### A real sign error in the current main bridge
+
+The A08 paragraph in notes/integrator-cofactor-row-color-jacobi-bridge.md currently writes
+\[
+a_+=x^2+xw+w^2,\qquad b_+=y^2+yz+z^2
+\]
+while claiming \((x+w)a_+-(y+z)b_+=t\). This is false. The sum factorization requires the minus signs \(a_-,b_-\) above. The plus-sign quantities are chord cofactors of a different type and cannot be substituted into A05's primitive determinant.
+
+The old finite count of 17 parameters with \((g_0,h_0,\eta)=(1,1,0)\) is reproduced exactly by the plus-sign gcds, but it is not a fixed-\(T\) witness: for \(r=10\), \(\gcd(a_+,b_+)=268\) while \(t\equiv96\pmod{268}\), so this alleged \(h_0\) does not even divide \(t\); moreover \((x+w)a_+-(y+z)b_+\ne t\). With the correct A05 signs, the valid root-disjoint finite group is 15 records with \((1,37,0)\), as above.
+
+This correction does **not** destroy the asymptotic linear-survival argument: the divisor-pigeonhole proof works with \(a_-,b_-\). It does invalidate the stated 17-record finite certificate and the displayed plus-sign determinant identity. Per the ownership contract, this correction is recorded here only; no primary owner's file was edited.
+
+## 3. Complementary A08 taxicab amplifier: raw cycles do not meet the A05 selector
+
+A08's six-way identity gives six pairs \(S_i=(u_i,v_i)\) with \(u_i^3+v_i^3=T_{\rm tax}\). For \(A=p+31\), \(B=31\), its 30 records
+\[
+C_{ij}=(Au_i,Bu_j,Bv_j,Av_i),\qquad i\ne j,
+\]
+all have the same exact nonzero level \(t=(A^3-B^3)T_{\rm tax}\). At \(p=1000000007\), the exact check confirms 30 distinct first-prime row colors, nonzero A02 norms, and \(p\)-unit pair-sum coordinates. The underlying graph on \(Au_i\) and \(Bu_j\) is \(K_{6,6}\) with its diagonal removed, so it contains raw four-cycles.
+
+But a raw four-cycle such as
+\[
+(0,1),(2,1),(2,3),(0,3)
+\]
+has companion labels
+\[
+(Bv_1,Av_0),\ (Bv_1,Av_2),\
+(Bv_3,Av_2),\ (Bv_3,Av_0).
+\]
+Every companion component repeats. Thus this is not an A05 fully rainbow physical cycle.
+
+The exact \((T,\eta)\)-fibres in this 30-record test have maximum size two. The only repeated cell is
+\[
+(T,\eta)=(931000106134004033092023350411,0)
+\]
+with records \((1,2)\) and \((2,1)\); those two records are themselves root-disjoint and form a matching. So the raw cycles require mixing different primitive determinants/lifts and repeat companion roots. The 315 public eight-root collisions proved in the A08 source are a finite local obstruction, not a critical-height superlinear A05 witness.
+
+The two A08 constructions therefore fail in complementary ways:
+- the critical affine family has common \(T\) and lift at linear scale but is a matching;
+- the taxicab amplifier has raw graph cycles and many public collisions, but its cycles are not companion-rainbow and no large common-\((T,\eta)\) cell exists.
+
+They cannot be fused by simply taking their union: the union would not retain one exact \(t\), one \(T\), and one common lift on the same actual records.
+
+## 4. Highest-value interface: the superlinear threshold is essential
+
+The candidate implication
+\[
+\text{common }(p,t,T)+\text{common lift}+
+\text{distinct row colors}\Longrightarrow\text{physical cycle}
+\]
+is false at linear scale, by §2. A05 does not make this implication. Its maximal-band hypothesis supplies
+\[
+e(G)\ge n^{1+\gamma-o(1)},\qquad \gamma=\delta_*/4>0,
+\]
+on at most \(n\) physical vertices, with subpower local conflict multiplicity. Only then does the conflict version of Janzer's rainbow-cycle theorem force a bounded \(C_{2k}\). A05's fully rainbow extraction retains:
+- one actual common \((p,t,T)\);
+- \(2k\) distinct graph-edge row colors;
+- pairwise distinct companion roots, avoiding graph roots;
+- the full arithmetic label rainbow;
+- all \(6k\) physical roots distinct.
+
+This is the correct cycle input for B04. It is a conditional consequence of the hypothetical maximal-band excess, not a cycle already observed in an explicit asymptotic example. The A08 linear matching is exactly the boundary showing why the power saving in edge count cannot be dropped.
+
+## 5. Exact cycle identities to preserve for B04
+
+For one actual A05 cycle, write its graph vertices \(x_1,\ldots,x_\ell\), \(x_{\ell+1}=x_1\), and the actual companion chord on edge \(i\) as \((c_i,d_i)\). Then
+\[
+P(x_i)-P(x_{i+1})-P(c_i)+P(d_i)=t.
+\]
+Put
+\[
+j_i=x_i-x_{i+1},\quad j_i'=c_i-d_i,\quad
+q_i=q(x_i,x_{i+1}),\quad q_i'=q(c_i,d_i).
+\]
+For a chosen integer representative \(\alpha_i\) of the actual gap ratio modulo \(p\), retain the exact lifts
+\[
+j_i-\alpha_i j_i'=pu_i,\qquad
+q_i'-\alpha_i q_i=pv_i.
+\]
+Then every edge has the exact equation
+\[
+u_iq_i-j_i'v_i=t/p.
+\]
+Because the graph roots form a physical cycle,
+\[
+\sum_i j_i=0
+\quad\Longrightarrow\quad
+\sum_i\alpha_i j_i'=-p\sum_i u_i,
+\]
+and summing the exact carry equation gives
+\[
+\sum_i(u_iq_i-j_i'v_i)=\ell\,t/p.
+\]
+
+These are necessary same-record holonomy identities. The first is the automatic telescoping of graph gaps; it is not a new saving. The second is only the sum of the already valid per-edge exact lift equations. B04 must extract a further fixed-point/trace constraint from the actual quadratic correspondences and actual companion roots. It must not count an independent second congruence if it is already forced by \(t/p\), and it must not compose independently sampled conic points.
+
+The carry sum around a closed cycle is a coboundary. The cofactor determinant \(\Omega\), whose mixed finite difference is nonzero for a genuine cubic, remains the available non-cocyclic phase candidate; no cancellation estimate is proved here.
+
+## 6. Cross-workstream compatibility snapshot
+
+### A01–A09
+- **A01:** exact row self-bootstrap, fixed-translation character operator, and positive switching-frequency dispersion are proved; coherent signed alignment across many light exact switching frequencies remains open.
+- **A02:** fixed-pair-sum nonzero-norm fibres are divisor-sized and the zero-norm sector is \(M^{o(1)}n\); the live successor is the fixed-\(T\), \(p\)-unit physical determinant incidence.
+- **A03:** the pinned-resultant tracker is dominant and a supplied degree-\(d\) tracker contains at most \(d\) complete score-row cubics; no extraction theorem produces such a tracker from the whole fan.
+- **A04:** the full cubic-modulus projector still loses \(K^{1/2+o(1)}\); the same-large-prime shifted-intersection estimate is missing.
+- **A05:** the maximal-band common-\(T\) cycle is the main structural bridge; fixed-\(T\) incidence or a row-normalized signed cycle trace remains open.
+- **A06:** anisotropic rank-three arithmetic closures concern a separate carrier; no same-record map into the A05 cycle has been established.
+- **A07:** the primitive conductor relation supports the \(T\)-normalization, but same-modulus coupling remains open.
+- **A08:** the two constructions above are sharp local/linear obstructions, not a superlinear cycle-rich counterexample.
+- **A09:** weighted surface-energy upgrade is available on the rich fan; the signed cross-code theorem must still couple the prime-triple and weighted-transition codes before absolute values.
+
+### B01–B09
+- **B01:** current log proves the low-height union estimate and correctly says the raw high-height split fails; the true-root-window fallback is live. The A08 ratio \(\alpha=211\) is fixed and low, so it does not settle the high-height sector.
+- **B02:** must derive the exact next-digit condition from the same physical lifts and show it is not already forced by \(t/p\); no B02 checkpoint exists yet.
+- **B03:** fixed-\(\alpha\) conic bounds do not count the moving exceptional locus with \(\alpha\) varying with the actual anchor; no B03 checkpoint exists yet.
+- **B04:** must compose the actual correspondences around the same A05 rainbow cycle; the A08 taxicab raw \(C_4\) fails companion-root properness; no B04 checkpoint exists yet.
+- **B05:** a local eighth estimate transfers only with a charged interval/periodic-union cover and overlap budget; no same-record transfer is established.
+- **B06:** large-step normalized chord progressions are a different carrier; a bridge must retain the actual endpoints, quotient, and carries.
+- **B07:** its two-modulus open-repeat problem is explicitly not A01's near-\(n^2\) first-prime cell.
+- **B08:** must search variable-ratio, high-height exact integer records and distinguish cycles from matchings; do not duplicate A08's fixed-ratio affine family.
+- **B09:** an external modular-conic theorem must apply to the same arbitrary sparse physical roots at \(M\asymp p\asymp n^2\); generic Cartesian incidence bounds are insufficient.
+
+## 7. Next discriminating work
+
+1. Keep the corrected A08 common-\(T\) regression in B10 as a permanent sign/normalization test.
+2. Take the exact A05 cycle normal form and derive the B04 quadratic correspondence composition with every \(x_i,c_i,d_i\) retained. First test whether the resulting holonomy is an identity forced by \(\sum j_i=0\) and \(t/p\); if so, move to the next non-cocyclic coordinate rather than relabeling the same identity.
+3. Apply B01 high-height windows, B02 next-digit lifts, and B03 moving-anchor exceptions to those same edge records. Any proposed selector must carry its exponent, actual-root support, and overlap cost.
+4. Only after the same-record selectors are compatible, couple A01's normalized signed phase with A09's weighted cross-code before taking absolute values.
+
+No proof of the unrestricted scalar eighth, no signed cancellation theorem, and no closure claim is made.
