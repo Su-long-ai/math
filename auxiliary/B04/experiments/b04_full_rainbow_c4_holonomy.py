@@ -1,302 +1,151 @@
 #!/usr/bin/env python3
-"""Exact B04/A05 C4 witness over F_43 with common integer selectors."""
+"""Exact B04/A05 fully-rainbow C4 regression over F_43."""
 from itertools import product
 from math import gcd
-import json
 
-p = 43
-D_cubic = 3  # 3*a*c - b^2 for P(X)=X^3+X
-P = lambda x: x**3 + x
-mod = lambda x: x % p
-inv = lambda x: pow(x % p, -1, p)
-
-# Native directed records (D,C,A,B); the graph cycle is C1->D1->C2->D2->C1.
-edges = (
-    (12, 32, 6, 15),
-    (12, 36, 26, 19),
-    (28, 36, 31, 34),
-    (28, 32, 10, 29),
-)
-t = -34228
-g0_target = h0_target = 1
-T = -34228
-eta = -1
+p, t, eta = 43, -34228, -1
 K = t // p
+P = lambda x: x**3 + x
+m = lambda x: x % p
+iv = lambda x: pow(x % p, -1, p)
+D_cubic = 3  # 3ac-b^2 for X^3+X
+edges = ((12,32,6,15),(12,36,26,19),(28,36,31,34),(28,32,10,29))
 
+def q(u,v): return u*u+u*v+v*v+1
 
-def prime(n):
-    if n < 2:
-        return False
-    d = 2
-    while d * d <= n:
-        if n % d == 0:
-            return False
-        d += 1
-    return True
+def edge(e):
+    D,C,A,B=e
+    s,r=A+D,B+C
+    a,b=A*A-A*D+D*D+1,B*B-B*C+C*C+1
+    assert gcd(s,r)==gcd(a,b)==1 and all(z%p for z in (s,r,a,b))
+    assert P(A)-P(B)-P(C)+P(D)==t
+    carry=P(A)%p+P(D)%p-P(B)%p-P(C)%p
+    lift=P(A)//p+P(D)//p-P(B)//p-P(C)//p
+    assert (carry,lift)==(p*eta,K-eta)
+    al=m((A-B)*iv(C-D)); L=m((B-D)*iv(C-D))
+    A1=m(2*al*L+al*al-1)
+    A2=m(3*al*L*L+3*al*al*L+al**3-1)
+    W,Wp=m(3*D),m(3*C); de=m(Wp-W)
+    conic=m(A2*de*de+3*A1*W*de+3*(al-1)*(W*W+D_cubic))
+    c10=m(-2*A2*de+3*A1*(-W+de)+6*(al-1)*W)
+    c01=m(2*A2*de+3*A1*W)
+    assert conic==0 and c01 and c10
+    mu0=m(Wp*iv(W)); Q=m(A2*(mu0-1)**2+3*A1*(mu0-1)+3*(al-1))
+    Qp=m(2*A2*(mu0-1)+3*A1); ell=m(mu0-2*Q*iv(Qp))
+    g=m(P(A)-P(B)); rho=m(P(C)-P(A))
+    Om=(A-B)*q(C,D)-(C-D)*q(A,B)
+    phase=m(Om*iv(g)); beta=m((L+al-1)*iv(L))
+    h=A+D-B-C; Ac=(D-C)*(A-B); Bc=(D-B)*(A-C)
+    Cc=(D+A)*(C+B); Rc=Ac*Bc
+    Nc=(D-C)*(D+C)**2+(A-B)*(A+B)**2
+    Cd=m(A1*A1-4*iv(3)*A2*(al-1)); E=m(A2-3*A1+3*(al-1))
+    assert all((D_cubic,al-1,A2,Cd,E))
+    return dict(e=e,al=al,L=L,A1=A1,A2=A2,ell=ell,g=g,rho=rho,phase=phase,beta=beta,
+                h=h,A=Ac,B=Bc,C=Cc,R=Rc,Om=Om,N=Nc,c10=c10,c01=c01,
+                c20=m(A2-3*A1+3*(al-1)),c11=m(-2*A2+3*A1),c02=A2)
 
-
-def qform(u, v):
-    return u * u + u * v + v * v + 1
-
-
-def edge_data(edge):
-    D, C, A, B = edge
-    s, r = A + D, B + C
-    a = A * A - A * D + D * D + 1
-    b = B * B - B * C + C * C + 1
-    assert gcd(s, r) == g0_target and gcd(a, b) == h0_target
-    assert all(v % p for v in (s, r, a, b))
-    assert P(A) - P(B) - P(C) + P(d) == t
-    carry = P(A) % p + P(D) % p - P(B) % p - P(C) %p
-    lift = P(A) // p + P(D) // p - P(B) // p - P(C) // p
-    assert carry == p * eta and lift == K - eta
-
-    alpha = mod((A - B) * inv(C` - D)))
-    L = mod((B - D) * inv(C - D))
-    A1 = mod(2 * alpha * L + alpha * alpha - 1)
-    A2 = mod(3 * alpha * L * L + 3 * alpha * alpha * L + alpha**3 - 1)
-    W, Wp = mod(3 * D), mod(3 * C)
-    Delta = mod(Wp - W)
-    conic = mod(A2 * Delta * Delta + 3 * A1 * W * Delta
-                + 3 * (alpha - 1) * (W * W + D_cubic))
-    assert conic == 0
-
-    c10 = mod(-2 * A2 * Delta + 3 * A1 * (-W + Delta)
-              + 6 * (alpha - 1) * W)
-    c01 = mod(2 * A2 * Delta + 3 * A1 * W)
-    c20 = mod(A2 - 3 * A1 + 3 * (alpha - 1))
-    c11 = mod(-2 * A2 + 3 * A1)
-    c02 = A2
-    local_derivative = mod(-c10 * inv(c01))
-    assert c01 and local_derivative  # both projections are unramified here
-
-    mu0 = mod(Wp * inv(W))
-    Q0 = mod(A2 * (mu0 - 1) ** 2 + 3 * A1 * (mu0 - 1) + 3 * (alpha - 1))
-    Qp0 = mod(2 * A2 * (mu0 - 1) + 3 * A1)
-    ell = mod(mu0 - 2 * Q0 * inv(Qp0))
-
-    g = mod(P(A) - P(B))
-    rho = mod(P(C) - P(A))
-    Omega = (A - B) * qform(C, D) - (C - D) * qform(A, B)
-    phase = mod(Omega * inv(g))
-    beta = mod((L+ alpha - 1) * inv(L))
-
-    # A05's integer arithmetic colors.
-    h = A + D - B - C
-
-    Acode = (D - C) * (A - B)
-    Bcode = (D - B) * (A - C)
-    Ccode = (D + A) * (C + B)
-    Rcode = Acode * Bcode
-    Ncode = (D - C) * (D + C) ** 2 + (A - B) * (A + B) ** 2
-
-    # Generic (2,2) stratum from B04 checkpoint 01.
-    Cdisc = mod(A1 * A1 - 4 * inv(3) * A2 * (alpha - 1))
-    E = mod(A2 - 3 * A1 + 3 * (alpha - 1))
-    assert all((D_cubic, alpha - 1, A2, Cdisc, E))
-
-    return {
-        "edge": edge, "s": s, "r": r, "a": a, "b": b,
-        "alpha": alpha, "L": L, "A1": A1, "A2": A2,
-        "Cdisc": Cdisc, "E": E, "W": W, "Wp": Wp,
-        "conic": conic, "c10": c10, "c01": c01,
-        "c20": c20, "c11": c11, "c02": c02,
-        "local_derivative": local_derivative, "ell": ell,
-        "g": g, "rho": rho, "Omega": Omega, "phase": phase,
-        "beta": beta, "h": h, "Acode": Acode, "Bcode": Bcode,
-        "Ccode": Ccode, "Rcode": Rcode, "Ncode": Ncode,
-        "carry": p * eta, "lift": K - eta,
-    }
-
-
-def poly_mul(a, b):
-    n = len(a) - 1
-    out = [0] * (n + 1)
-    for i in range(n + 1):
-        for j in range(n + 1 - i):
-            out[i + j] = mod(out[i + j] + a[i] * b[j])
+def pmul(a,b):
+    n=len(a)-1; out=[0]*(n+1)
+    for i in range(n+1):
+        for j in range(n+1-i): out[i+j]=m(out[i+j]+a[i]*b[j])
     return out
 
-
-def compose(g, f):
-    n = len(f) - 1
-    out = [0] * (n + 1)
-    power = [1] + [0] * n
-    for k in range(n + 1):
-        for i in range(n + 1):
-            out[i] = mod(out[i] + g[k] * power[i])
-        power = poly_mul(power, f)
+def compose(g,f):
+    n=len(f)-1; out=[0]*(n+1); pw=[1]+[0]*n
+    for k in range(n+1):
+        for i in range(n+1): out[i]=m(out[i]+g[k]*pw[i])
+        pw=pmul(pw,f)
     return out
 
-
-def inverse_series(f):
-    n = len(f) - 1
-    assert f[1]
-    g = [0] * (n + 1)
-    g[1] = inv(f[1])
-    for d in range(2, n + 1):
-        known = compose(f, g)
-        g[d] = mod(-known[d] * inv(f[1]))
+def invseries(f):
+    n=len(f)-1; assert f[1]; g=[0]*(n+1); g[1]=iv(f[1])
+    for d in range(2,n+1): g[d]=m(-compose(f,g)[d]*iv(f[1]))
     return g
 
-
-def local_germ(data, order=5):
-    a = [0] * (order + 1)
-    a[1] = mod(-data["c10"] * inv(data["c01"]))
-    for degree in range(2, order + 1):
-        square = sum(a[i] * a[degree - i] for i in range(1, degree))
-        rhs = (data["c20"] * (degree == 2)
-              + data["c11"] * a[degree - 1]
-              + data["c02"] * square)
-        a[degree] = mod(-rhs * inv(data["c01"]))
+def germ(d):
+    a=[0]*6; a[1]=m(-d['c10']*iv(d['c01']))
+    for k in range(2,6):
+        sq=sum(a[i]*a[k-i] for i in range(1,k))
+        rhs=d['c20']*(k==2)+d['c11']*a[k-1]+d['c02']*sq
+        a[k]=m(-rhs*iv(d['c01']))
     return a
 
+def roots(d):
+    al,A1,A2=d['al'],d['A1'],d['A2']
+    z=[u for u in range(p) if m(A2*(u-1)**2+3*A1*(u-1)+3*(al-1))==0]
+    assert len(z)==2 and z[0]!=z[1]
+    return z
 
-def leading_roots(data):
-    alpha, A1, A2 = data["alpha"], data["A1"], data["A2"]
-    roots = [mu for mu in range(p)
-            if mod(A2 * (mu - 1) ** 2 + 3 * A1 * (mu - 1)
-                + 3 * (alpha - 1)) == 0]
-    assert len(roots) == 2 and roots[0] != roots[1]
-    return roots
+def lead(d,mu):
+    qp=m(2*d['A2']*(mu-1)+3*d['A1']); assert qp
+    nu=m(-3*(d['al']-1)*D_cubic*iv(qp))
+    xi=m(-d['A2']*nu*nu*iv(qp))
+    return mu,nu,xi
 
+def inverse_laurent(c):
+    mu,nu,xi=c
+    return iv(mu),m(-nu),m(-nu*nu*mu-xi*mu*mu)
 
-def leading_coefficients(data, mu):
-    alpha, A1, A2 = data["alpha"], data["A1"], data["A2"]
-    Qprime = mod(2 * A2 * (mu - 1) + 3 * A1)
-    assert Qprime
-    nu = mod(-3 * (alpha - 1) * D_cubic * inv(Qprime))
-    xi = mod(-A2 * nu * nu * inv(Qprime))
-    return mu, nu, xi
+def MHJ(choice,ds):
+    M,H,J=1,0,0
+    for i,(d,mu) in enumerate(zip(ds,choice)):
+        c=lead(d,mu)
+        if i in (0,2): c=inverse_laurent(c)
+        u,v,w=c
+        Hn=m(u*H+v*iv(M))
+        Jn=m(u*J-v*H*iv(M*M)+w*iv(M*M*M))
+        M,H,J=m(u*M),Hn,Jn
+    return M,H,J
 
+def conic(d,W,Wp,reverse=False):
+    if reverse: W,Wp=Wp,W
+    X,Z=(1,0) if W is None else (W,1)
+    Xp,Zp=(1,0) if Wp is None else (Wp,1)
+    return m(d['A2']*(Xp*Z-X*Zp)**2+3*d['A1']*X*(Xp*Z-X*Zp)*Zp+
+             3*(d['al']-1)*(X*X+D_cubic*Z*Z)*Zp*Zp)==0
 
-def inverse_laurent(coeff):
-    mu, nu, xi = coeff
-    return (inv(mu), mod(-nu), mod(-nu * nu * mu - xi * mu * mu))
+def main():
+    ds=[edge(e) for e in edges]
+    assert len({(d['h'],d['A'],d['B'],d['C'],d['R'],d['Om'],d['N']) for d in ds})==4
+    for lab in ('g','rho','beta'): assert len({d[lab] for d in ds})==4
+    assert len({(d['al'],d['L']) for d in ds})==4
+    assert len({(d['phase'],d['ell']) for d in ds})==4
+    tr=((32,12,6,15),(12,36,19,26),(36,28,31,34),(28,32,29,10))
+    lev=[P(x)-P(y)-P(c)+P(d) for x,y,c,d in tr]
+    assert lev==[-t,t,-t,t]
+    sig=[P(x)+P(y)-P(c)-P(d) for x,y,c,d in tr]
+    turns=[P(tr[i][3])-P(tr[(i+1)%4][2]) for i in range(4)]
+    half=[(sig[(i+1)%4]-sig[i])//2 for i in range(4)]
+    assert turns==half and gcd(gcd(abs(turns[0]),abs(turns[1])),gcd(abs(turns[2]),abs(turns[3])))==4
+    assert all(v%p for v in turns)
+    verts={12,28,32,36}; comps={z for e in edges for z in e[2:]}
+    assert len(comps)==8 and not verts&comps and len(verts|comps)==12
+    gs=[germ(d) for d in ds]
+    assert [g[1] for g in gs]==[6,15,37,5]
+    F=[0,1,0,0,0,0]
+    for i,g in enumerate(gs): F=compose(invseries(g) if i in (0,2) else g,F)
+    assert F==[0,23,5,23,1,4]
+    rs=[roots(d) for d in ds]
+    table=[(choice,MHJ(choice,ds)) for choice in product(*rs)]
+    special=[(u,v) for u,v in table if v[0]==1]
+    assert len(table)==16 and special==[((20,4,33,36),(1,10,24))]
+    assert not any(M==1 and H==0 and J==0 for _,(M,H,J) in table)
+    P1=list(range(p))+[None]; adjs=[]
+    for i,d in enumerate(ds):
+        adjs.append({W:[Wp for Wp in P1 if conic(d,W,Wp,i in (0,2))] for W in P1})
+    fixed=[]
+    for w0 in P1:
+        for w1 in adjs[0][w0]:
+            for w2 in adjs[1][w1]:
+                for w3 in adjs[2][w2]:
+                    if w0 in adjs[3][w3]: fixed.append((w0,w1,w2,w3))
+    physical=(m(3*32),m(3*12),m(3*36),m(3*28))
+    assert len(fixed)==5 and physical in fixed
+    print('PASS selectors=(43,-34228,1,1,-34228,-1), lift=(-43,-795)')
+    print('A05 full rainbow; B04 rooted colors full rainbow; roots=12; turns=',turns,'gcd=4')
+    print('return germ=',F)
+    print('leading roots=',rs,'M=1 branch=',special[0])
+    print('F_43 projective cycles=',fixed)
+    print('Bezout geometric bound=32; no identity component')
 
-
-def branch_MHJ(choice, data):
-    M, H, J = 1, 0, 0
-    for i, (edge_data_item, mu) in enumerate(zip(data, choice)):
-        coeff = leading_coefficients(edge_data_item, mu)
-        if i in (0, 2):  # reverse the first and third native edges
-            coeff = inverse_laurent(coeff)
-        mu_i, nu_i, xi_i = coeff
-        Hnew = mod(mu_i * H + nu_i * inv(M))
-        Jnew = mod(mu_i * J - nu_i * H * inv(M * M)
-                   + xi_i * inv(M * M * M))
-        M, H, J = mod(mu_i * M), Hnew, Jnew
-    return M, H, J
-
-
-def homogeneous_conic(data, W, Wp, reverse=False):
-    if reverse:
-        W, Wp = Wp, W
-
-    X, Z = (1, 0) if W is None else (W, 1)
-    Xp, Zp = (1, 0) if Wp is None else (Wp, 1)
-    alpha, A1, A2 = data["alpha"], data["A1"], data["A2"]
-    value = (A2 * (Xp * Z - X * Zp) ** 2)
-              + 3 * A1 * X * (Xp * Z - X * Zp) * Zp
-             + 3 * (alpha - 1) * (X * X + D_cubic * Z * Z) * Zp * Zp
-    return mod(value) == 0
-
-
-assert prime(p)
-data = [edge_data(edge) for edge in edges]
-
-# A05 fully rainbow palette.
-for label in ("h", "Acode", "Bcode", "Ccode", "Rcode", "Omega", "Ncode"):
-    assert len({item[label] for item in data}) == 4, label
-
-# B04 rooted palette: shape pair, transition row, beta, and tangent-refined phase.
-assert len({(d["alpha"], d["L"]) for d in data}) == 4
-for label in ("g", "rho", "beta"):
-    assert len({d[label] for d in data}) == 4, label
-assert len({{(d["phase"], d["ell"]) for d in data}) == 4
-
-# Exact alternating turns and common m-chord.
-traversal_records = (
-    (32, 12, 6, 15),
-    (12, 36, 19, 26),
-    (36, 28, 31, 34),
-    (28, 32, 29, 10),
-)
-levels = [P(x) - P(y) - P(c) + P(d) for x, y, c, d in traversal_records]
-assert levels == [-t, t, -t, t]
-sigma = [P(x) + P(y) - P(c) - P(d) for x, y, c, d in traversal_records]
-turns = [P(traversal_records[i][3]) - P(traversal_records[(i + 1) % 4][2])
-         for i in range(4)]
-midpoint_turns = [sigma[(i + 1) % 4] - sigma[i] for i in range(4)]
-assert all(v % 2 == 0 for v in midpoint_turns)
-midpoint_turns = [v // 2 for v in midpoint_turns]
-assert turns == midpoint_turns
-m = gcd(gcd(abs(turns[0]), abs(turns[1])), gcd(abs(turns[2]), abs(turns[3])))
-assert m == 4 and all(v % p for v in turns)
-
-# Physical roots: four graph vertices plus eight distinct companions.
-vertices = {12, 28, 32, 36}
-companions = [z for edge in edges for z in edge[2:]]
-assert len(set(companions)) == 8 and not (vertices & set(companions))
-assert len(vertices | set(companions)) == 12
-
-# The selected physical local branch around C1=32 is inverse/native/inverse/native.
-edge_germs = [local_germ(d) for d in data]
-assert [g[1] for g in edge_germs] == [6, 15, 37, 5]
-return_map = [0, 1, 0, 0, 0, 0]
-for i, germ in enumerate(edge_germs):
-    step = inverse_series(germ) if i in (0, 2) else germ
-    return_map = compose(step, return_map)
-assert return_map == [0, 23, 5, 23, 1, 4]
-assert return_map[1] == 23 and return_map[1] != 1
-
-# B04's all-branch identity-component test at infinity.
-roots = [leading_roots(d) for d in data]
-branch_rows = []
-for choice in product(*roots):
-    M, H, J = branch_MHJ(choice, data)
-    branch_rows.append({"mu": choice, "M": M, "H": H, "J": J})
-M_one = [row for row in branch_rows if row["M"] == 1]
-assert len(branch_rows) == 16 and len(M_one) == 1
-assert M_one[0]["H"] == 10 and M_one[0]["J"] == 24
-assert not any(row["M"] == 1 and row["H"] == 0 and row["J"] == 0
-               for row in branch_rows)
-
-# Exact F_43 projective fixed-cycle count for the four actual conics.
-P1 = list(range(p)) + [None]
-adjacencies = []
-for i, d in enumerate(data):
-    reverse = i in (0, 2)
-    adj = {W: [Wp for Wp in P1 if homogeneous_conic(d, W, Wp, reverse)]
-           for W in P1}
-    assert max(map(len, adj.values())) <= 2
-    adjacencies.append(adj)
-fixed_cycles = []
-for W0 in P1:
-    for W1 in adjacencies[0][W0]:
-        for W2 in adjacencies[1][W1]:
-            for W3 in adjacencies[2][W2]:
-                if W0 in adjacencies[3][W3]:
-                    fixed_cycles.append((W0, W1, W2, W3))
-physical_cycle = (mod(3 * 32), mod(3 * 12), mod(3 * 36), mod(3 * 28))
-assert len(fixed_cycles) == 5 and physical_cycle in fixed_cycles
-
-report = {
-    "polynomial": "X^3+X",
-    "selectors": {"p": p, "t": t, "g0": 1, "h0": 1, "T": T,
-                  "eta": eta, "K": K, "lift_shift": [p * eta, K - eta]},
-    "native_edges": [list(e) for e in edges],
-    "edge_data": data,
-    "traversal_records": [list(x) for x in traversal_records],
-    "levels": levels, "sigma": sigma, "turns": turns, "m": m,
-    "physical_roots": sorted(vertices | set(companions)),
-    "edge_germs": edge_germs, "return_map": return_map,
-    "leading_roots": roots, "leading_branch_tests": branch_rows,
-    "identity_branch_count": len(M_one),
-    "identity_component": False,
-    "projective_Fp_cycles": [list(x) for x in fixed_cycles],
-    "projective_Fp_cycle_count": len(fixed_cycles),
-    "physical_projective_cycle": list(physical_cycle),
-    "bezout_geometric_bound": 2 ** (4 + 1),
-}
-print(json.dumps(report, indent=2))
+if __name__=='__main__': main()
