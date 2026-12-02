@@ -766,3 +766,116 @@ R_p(t)ll n^{1+o(1)}.
 The next A03 work should attack this lifted-root / row-normalized zero-mode
 problem directly. No local resultant, generic sheaf, bounded-cycle or
 support-only refinement can be decisive.
+
+
+## CHECKPOINT 33 — fixed-carry lifted row operator
+
+At fixed nonzero exact carry \(t\), retaining the code \((A,B,h)\) gives
+a normalized row-family operator with squared norm at most
+\(8D/H=M^{o(1)}\) on dyadic row size \(H\le N_g<2H\).  The only
+remaining loss in the earlier physical row-family estimate is the
+projection that forgets \(h\).
+
+File: notes/a03-fixed-carry-lifted-row-operator.md.
+
+## CHECKPOINT 34 — fixed-chord multi-carry fans are resultant-broad
+
+For a fixed anchor chord \(c_*=(x_*,y_*)\), the normalized pinned
+resultant
+\[
+\rho(c)=(x_*-z)(w-y_*)(w-z)
+\]
+has divisor-thin fibres: a fixed \(\rho\) determines a signed
+three-factorization and hence only \(M^{o(1)}\) partner chords.  Therefore
+A05's polynomially many exact carries already give polynomially many
+distinct pinned resultants with near-maximal product/quotient expansion.
+
+Files: notes/a03-fixed-chord-resultant-fibre.md,
+checkpoints/a03-fixed-chord-resultant-fibre.md.
+
+## CHECKPOINT 35 — pairwise separated pinned-resultant core
+
+Greedy thinning leaves \(L^{1/2-o(1)}\) carries whose pinned resultants
+are pairwise separated both additively and by reduced ratio.  This gives a
+square carry-by-partner-row array after combining with A05's row-width
+bound.
+
+Files: notes/a03-pinned-resultant-separated-core.md,
+checkpoints/a03-pinned-resultant-separated-core.md.
+
+## CHECKPOINT 36 — affine two-star tracking rigidity
+
+Two nondegenerate fixed-anchor affine stars whose exact carries and
+normalized pinned resultants both track up to constants must have the same
+moving direction or the trivial swapped/reversed direction.
+
+Files: notes/a03-affine-pinned-tracking-rigidity.md,
+checkpoints/a03-affine-pinned-tracking-rigidity.md.
+
+## CHECKPOINT 37 — affine tracking is impossible at scale inside one score row
+
+Every nonconstant affine chord lane meets a genuine irreducible score-row
+cubic in at most three points.  Thus all affine tracking models from
+checkpoint 36 contribute only O(1) points to A05's fixed-row fan.  A
+positive integral translated-cube fixture confirms that the score-row
+constraint is essential.
+
+Files: notes/a03-affine-tracking-score-row-rigidity.md,
+experiments/a03_affine_tracking_score_row_rigidity.py.
+
+## CHECKPOINT 38 — bounded-degree nonlinear resultant trackers are row-exceptional
+
+For two distinct fixed anchor chords, the map
+\[
+\Phi_{C,D}=(\rho_C,\rho_D):\mathbf A^2\to\mathbf A^2
+\]
+has nonzero Jacobian and is dominant.  A fixed nonzero degree-\(d\)
+polynomial \(Q\) in the two pinned-resultant coordinates therefore pulls
+back to a nonzero polynomial of degree at most \(3d\).  At most \(d\)
+distinct irreducible score-row cubics can divide this pullback; every other
+row contributes at most \(9d\) points by Bézout.  The row-specific image
+curves have degree at most nine and any one image curve is shared by at most
+nine row colors.  In particular, affine resultant-value trackers have at
+most nine points per row (six in the equal-slope case).
+
+Files:
+- notes/a03-bounded-degree-resultant-trackers.md
+- checkpoints/a03-bounded-degree-resultant-trackers.md
+- experiments/a03_bounded_degree_resultant_trackers.py
+
+Finite-field regressions passed for two cubic fixtures over primes 43 and
+47, all nonzero score rows, all tested anchor pairs, and every affine slope.
+
+## UPDATED LIVE FRONTIER
+
+The latest A05 continuation changes priority on the maximal-excess band:
+A01's self-bootstrap forces all live score rows to have
+\[
+N_g\le n^{\delta/4+o(1)},
+\]
+while one exact \((p,t)\) cell has at least
+\[
+n^{1+\delta/2-o(1)}
+\]
+records and hence at least
+\[
+n^{1+\delta/4-o(1)}
+\]
+active rows.  A05 therefore prioritizes the superlinear-many-tiny-rows
+single-carry cell and its bounded fully-rainbow physical cycle; the
+pointwise-linear multi-carry pinned fan remains a useful auxiliary branch,
+not the primary maximal-band branch.
+
+Main's latest carry-cycle audit also proves that carry-only phases telescope:
+the exact carry is a cocycle of the integer vertex scores, so a closed
+physical root cycle has no new cancellation from the carry alone.  The
+nontrivial observable must retain a square-sum/Jacobi coordinate, cofactor
+chirp, or mixed-resultant phase.
+
+A03's new bounded-degree tracker theorem is now an input for the pinned
+resultant side of this cycle problem.  The next task is to derive a
+non-telescoping resultant/mixed-resultant cycle phase on A05's tiny-row
+rainbow cycle, and to test whether any high-reuse alternative forces one
+common bounded-degree tracker in two pinned-resultant coordinates.  Do not
+return to carry-only cycle phases, affine-lane coefficient searches, generic
+sum-product, or raw resultant gcd/quotient cuts.
