@@ -123,10 +123,54 @@ and the line-shell transfer becomes
 \ll_P \frac{M A_1}{V^2}\|S\|_{L^9(\mathbb T^2)}^9.
 \]
 This is a weaker fallback; the announced high-amplitude eighth-moment refinement is the more promising input.
-## 5. Import status and next step
+## 5. Hybrid closure criterion and import status
 
-- The line-slice transfer (1) and the cubic normalization (2) are proved here.
-- The 2D high-amplitude eighth-moment theorem announced at Princeton is not public in this audit, so \(\mathcal H_8\) has no imported bound yet.
-- The published Jeong–Oh/Maldague–Oh 3D estimates remain a separate input and are not substituted for the 2D theorem.
-- Verify whether the theorem is for a full interval [1,N] or a dyadic block [N,2N); the latter can be handled by O(log M) block decomposition, provided the high-amplitude estimate is stable under the resulting logarithmic losses.
-- Once the exact 2D statement is available, test (3) with its full dependence on \(\|a\|_2=\sqrt n\) and \(\|a\|_\infty\le1\). If it passes, B05 can close the high-amplitude bands without constructing a conductor forest there; the existing local/charged-cover machinery remains available for any residual bands.
+The low and high amplitudes now have complementary, exact routes.
+
+**Low amplitudes.** The q=1 case of the translated-comb weak-level estimate gives
+\[
+|B_V|\ll M^\eta(V^{-3}+nV^{-2}),
+\qquad
+\int_{B_V}|F|^8\ll M^\eta(V^5+nV^6).
+\]
+At \(M\asymp n^2\), every dyadic band \(V\le n^{2/3}\) is therefore paid at \(M^\eta n^5\). Summing the O(log n) bands costs only another \(M^{o(1)}\).
+
+**High amplitudes.** After the exact fixed-cubic normalization (2), the line-slice lemma gives
+\[
+\int_{\{|F|\asymp V\}}|F|^8
+\ll_P \frac{M A_1}{V}\,\mathcal H_8(cV),
+\qquad A_1=\sum_{x\in A}|u_x|\le n.
+\]
+Consequently the full scalar endpoint follows if the 2D high-amplitude theorem supplies
+\[
+\boxed{
+\sum_{V\ge n^{2/3}}
+\frac{M A_1}{V}\,\mathcal H_8(cV)
+\ll M^\eta n^5.
+}
+\tag{3}
+\]
+A simple per-band sufficient condition at \(M\asymp n^2\) and \(A_1\asymp n\) is
+\[
+\mathcal H_8(cV)\ll M^\eta n^2V.
+\]
+This is the precise theorem target to test against the unpublished Maldague estimate. If the external theorem has a stronger dependence on \(\|a\|_2\) or \(\|a\|_\infty\), use it before replacing \(A_1\) by n.
+
+If the external theorem is only stated on dyadic blocks [N,2N), split the transformed support into O(log M) blocks. The inequality
+\[
+\left|\sum_{j=1}^L S_j\right|^8\le L^7\sum_{j=1}^L|S_j|^8
+\]
+shows that the block decomposition costs only logarithmic factors, provided the high-amplitude estimate is uniform for each block.
+
+If only a 2D L^9 bound is available, then
+\[
+\mathcal H_8(cV)\le (cV)^{-1}\|S\|_{L^9(\mathbb T^2)}^9,
+\]
+and the line-shell transfer becomes
+\[
+\int_{\{|F|\asymp V\}}|F|^8
+\ll_P \frac{M A_1}{V^2}\|S\|_{L^9(\mathbb T^2)}^9.
+\]
+This is a weaker fallback; the announced high-amplitude eighth-moment refinement is the more promising input.
+
+**Import status.** The line-slice transfer (1), fixed-cubic normalization (2), and hybrid reduction (3) are proved here. The 2D high-amplitude eighth-moment theorem announced at Princeton is not public in this audit, so \(\mathcal H_8\) has no imported bound yet. The published Jeong–Oh/Maldague–Oh 3D estimates remain a separate input and are not substituted for the 2D theorem.
