@@ -507,3 +507,44 @@ t/p=p^2C_0\equiv0\pmod p.
 Its linear \((J,Q)\)-support is a sharp obstruction to sublinear claims in general, but it does **not** obstruct a theorem restricted to \(p\parallel t\). This is exactly the depth-one non-affine regime A08 has identified as the next stress test.
 
 The regression now separates 1,000 randomized records into \(p\parallel t\) and \(p^2\mid t\) cases and checks (18)–(20), alongside the primitive A02 normalization. The observed split is finite evidence only; (18)–(20) are exact determinant identities.
+
+
+## 12. Why the known affine obstruction is trapped at depth three
+
+This can be seen directly from the line-lift equations, rather than treated as an unexplained feature of the A08 example. Put
+\[
+F(X)=X_1^3-X_2^3-X_3^3+X_4^3
+\]
+and fix a direction \(v\) with \(F(v)=0\). Expanding gives
+\[
+F(A+rv)=F(A)
++3r\sum_i\epsilon_i A_i^2v_i
++3r^2\sum_i\epsilon_i A_iv_i^2,
+\quad \epsilon=(1,-1,-1,1).
+\]
+Thus a whole affine line lies on one exact level precisely when
+\[
+\sum_i\epsilon_i A_i^2v_i=0,\qquad
+\sum_i\epsilon_i A_iv_i^2=0. \tag{21}
+\]
+The second equation is a hyperplane in \(A\); on that hyperplane, the first quadratic form has radical containing \(v\), because \(F(v)=0\). Its projective zero locus is therefore a pair of lines over the algebraic closure (two planes in the affine cone). When these two components are rational, choose generators \(A_0,B_1\). Every line-basepoint on either component is of the form \(sA_i+rv\), and homogeneity plus (21) gives
+\[
+\boxed{F(sA_i+rv)=s^3F(A_i).} \tag{22}
+\]
+So, outside the fixed primes dividing \(F(A_0)F(B_1)\), every nonzero level in either rational affine-plane family has \(p\)-adic valuation divisible by three. No member of these fixed-direction affine families can lie in \(p\parallel t\).
+
+For A08's direction \(v=(289,78,2809,2808)\), the two rational plane generators are exactly
+\[
+A_0=(5661696,10893168,54336,2808),
+\]
+\[
+B_1=(89375114,156,761941946,761538024),
+\]
+with
+\[
+F(A_0)=-1111111014653925143040,\quad
+F(B_1)=10795878628160705404416.
+\]
+Both satisfy (21), and \(F(v)=0\). The regression checks (22) for several exact integer \(s,r\), as well as \(p\nmid F(A_0)F(B_1)\) at \(p=10007\).
+
+This is the structural reason the A08 affine model has depth three. It also sharpens the next B02/A08 target: a depth-one counterfamily cannot be obtained by merely changing the basepoint inside either of these two fixed-direction affine planes. It must change the direction across the family, leave the affine-line locus, or use a genuinely non-affine curve on the fixed cubic level.
