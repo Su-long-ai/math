@@ -123,7 +123,13 @@ The proof uses one fixed algebraic hypersurface at a time and then a menu of sub
 
 ## 4. The same code determines the middle-edge local jet
 
-Now fix the middle graph anchor \(X_2=X_*\) and the exact edge level \(t\). The two turn codes determine:
+Now fix the middle graph anchor \(X_2=X_*\) and the exact edge level \(t\). For one turn code \((D,Q)\) with \(Q\ne0\), put \(h=D/Q\).
+The endpoint \(u=d_i\) must satisfy
+\[
+3au^2+(2b-3ah)u+(ah^2-bh+c-Q)=0,
+\]
+so there are at most two choices for \(u\), and then
+\(v=c_{i+1}=u-h\) is fixed. Thus the two turn codes determine:
 - \((d_1,c_2)\) modulo \(p\) with at most two choices from \((D_1,Q_1)\);
 - \((d_2,c_3)\) modulo \(p\) with at most two choices from \((D_2,Q_2)\).
 
