@@ -65,3 +65,6 @@ Regression: auxiliary/B05/experiments/cubic_line_slice_transfer_regression.py ch
 
 The 2026-12-02 main integrator's primary residual is now a fixed-T cofactor-chirp/cycle-trace or signed cross-code estimate on rainbow cycles. B05's one-chord L² tool is not yet a bound for that two-transition object. The 2D line-slice route is a parallel analytic possibility, not an integrated main-proof claim.
 
+
+The q=1 local theorem already pays every amplitude band V<=n^(2/3). The remaining full scalar eighth is reduced to the explicit 2D high-amplitude criterion (3) in the line-slice checkpoint; this is the single external theorem gate now prioritized.
+
