@@ -1,0 +1,184 @@
+# B03 checkpoint 01 — moving genus-two exception and reciprocal-switch rigidity
+
+**Status.** The moving exceptional curve and its rational branches are classified exactly for \(K\ne0\). A root-set bound is proved for any prescribed short reciprocal-switch lists. The unrestricted count after allowing all reciprocal ratios is still OPEN; this checkpoint does not claim the scalar eighth or the full B03 target is closed.
+
+## 1. Live inputs and scope
+
+- Issue: [#13](https://github.com/Su-long-ai/math/issues/13), still OPEN.
+- Owned branch: \`research/aux-b03-moving-exceptions\`.
+- Starter pinned at commit \`792af678b1bfa5c2c870be0521b5771879d0af8f\).
+- Shared conic input: \`notes/support-two-switch-conic.md\`, blob \`9ff18d6cc5e3b40ef6aa1f3b21135f8ff383b776\`.
+- Current A03 tracker theorem: \`notes/a03-bounded-degree-resultant-trackers.md\`, blob \`03f2c217e28569ba64c928eb92161280ffdf95e4\`.
+- Current A08 counterexample frontier: branch log blob \`a64bbffabca4e1bb9e6e4ebdb7c721d07ece0e2e\`.
+- Current main integration synthesis: blob \`0161eab201cb8911f7365708e095e6f4141bb5d4\`.
+
+Let
+\[
+P(X)=aX^3+bX^2+cX+d,\qquad p>3,\quad p\nmid a,
+\]
+and use the depressed translation
+\[
+\delta=\frac b{3a},\quad
+x_0=x+\delta,\ y_0=y+\delta,\ z_0=z+\delta,\ w_0=w+\delta,
+\quad K=\frac ca-\frac{b^2}{3a^2}.
+\]
+Write
+\[
+W=w_0,\quad Y=y_0,\quad r=z_0-w_0,\quad
+\alpha=\frac{x_0-y_0}{z_0-w_0}\in\mathbf F_p.
+\]
+We work on the generic switch chart \(\alpha\ne0,1\). The \(K=0\) branch is kept separate: its discriminant locus is the union \(W=0\) and \(S(\alpha)=0\), precisely the one-anchor and identically split cases already isolated in the shared input.
+
+Put \(S(\alpha)=\alpha^2+\alpha+1\). The moving exceptional condition is
+\[
+\boxed{3S(\alpha)W^2=K(\alpha^3-4).}\tag{B03.1}
+\]
+
+## 2. The moving exceptional locus is geometrically genus two
+
+Assume \(K\ne0\). The smooth projective model of (B03.1) is the double cover
+\[
+W^2=\frac{K(\alpha^3-4)}{3S(\alpha)}
+\]
+of \(\mathbf P^1_\alpha\).
+
+Its branch points are:
+- the three simple roots of \(\alpha^3-4\);
+- the two simple roots of \(S(\alpha)\);
+- the point at infinity, where the rational function has a simple pole.
+
+For \(p>3\), the two finite root sets are disjoint: \(S(\alpha)=0\) implies \(\alpha^3=1\), not \(4\). Both polynomials are separable. Thus there are six distinct simple branch points, so the curve is geometrically irreducible of genus two.
+
+For every fixed anchor \(W\), equation (B03.1) is a cubic in \(\alpha\) with leading coefficient \(K\ne0\). Hence
+\[
+\boxed{\#E_W\le3,\qquad
+E_W=\{\alpha\ne0,1:3S(\alpha)W^2=K(\alpha^3-4)\}.}\tag{B03.2}
+\]
+For an actual root set \(A_0\) of size \(n\), there are at most \(3n\) anchor-slope pairs. In particular, there is no rational component on which one fixed \(\alpha\) persists through a positive proportion of moving anchors.
+
+This is a sparsity statement about the anchor-slope locus, not yet a bound for all four-root records: each anchor-slope pair can still carry a line-sized family.
+
+## 3. Exact line parameterization of every rational branch
+
+The switched conic from the shared input is
+\[
+3\alpha\left(Y+\frac{\alpha r}{2}\right)^2
+=\left(1-\frac{\alpha^3}{4}\right)r^2
++3Wr+3W^2+(1-\alpha)K.\tag{B03.3}
+\]
+The discriminant of its right-hand quadratic in \(r\) is
+\[
+(\alpha-1)\left(3S(\alpha)W^2-(\alpha^3-4)K\right).
+\]
+On (B03.1) it vanishes.
+
+All rational line branches can be written using
+\[
+u^2=\frac{4-\alpha^3}{12\alpha},\qquad
+v^2=-\frac{K}{\alpha S(\alpha)},\qquad
+W=2\alpha uv.\tag{B03.4}
+\]
+For each rational choice of \((u,v)\), the two branches are
+\[
+\boxed{
+\begin{aligned}
+x_0&=(\varepsilon u+\alpha/2)r+\varepsilon v,\\
+y_0&=(\varepsilon u-\alpha/2)r+\varepsilon v,\\
+z_0&=W+r,\qquad w_0=W,
+\end{aligned}
+\qquad \varepsilon\in\{\pm1\}.}\tag{B03.5}
+\]
+
+Details at the chart boundary:
+- If \(W\ne0\), then \(\alpha^3\ne4\). If \(u^2\) is a nonsquare, (B03.3) has only the single rational point \(r=6W/(\alpha^3-4)\), \(Y=-\alpha r/2\). If \(u^2\) is a square, choose \(u\), put \(v=W/(2\alpha u)\), and (B03.4) follows.
+- If \(W=0\), (B03.1) forces \(\alpha^3=4\), hence \(u=0\). Equation (B03.3) becomes \((Y+\alpha r/2)^2=(1-\alpha)K/(3\alpha)\), which is exactly \(v^2=-K/(\alpha S)\). There are two parallel lines if this is a square and no rational points otherwise. Thus (B03.5) also covers this case.
+
+So the exceptional locus is not a mysterious family of conics: on its rational part it is a family of explicitly parameterized affine lines, with at most two lines for each anchor-slope pair.
+
+## 4. Reciprocal-switch rigidity
+
+Use the second switch ratio from the shared input:
+\[
+\beta=[x_0-z_0:y_0-w_0]\in\mathbf P^1(\mathbf F_p).
+\]
+Along (B03.5),
+\[
+\beta(r)=
+\left[
+(u+\alpha/2-1)r+\varepsilon v-W:
+(u-\alpha/2)r+\varepsilon v-W
+\right].
+\]
+The determinant of this projective linear map is
+\[
+(\varepsilon v-W)(\alpha-1).\tag{B03.6}
+\]
+
+If this determinant is nonzero, \(r\mapsto\beta(r)\) is injective on the admissible nonzero radii. Therefore a prescribed second-switch value can hit a given branch at most once.
+
+The zero-determinant case is completely classified. Since \(K\ne0\), \(v\ne0\); if \(W=0\), then \(\varepsilon v-W\ne0\). Thus zero determinant forces \(W\ne0\) and \(\varepsilon v=W\). From \(W=2\alpha uv\),
+\[
+u=\frac{\varepsilon}{2\alpha}.
+\]
+Comparing its square with (B03.4) gives
+\[
+\alpha^4-4\alpha+3
+=(\alpha-1)^2(\alpha^2+2\alpha+3)=0.
+\]
+Since \(\alpha\ne1\),
+\[
+\boxed{\alpha^2+2\alpha+3=0,\qquad W^2=-K/3.}\tag{B03.7}
+\]
+Conversely, (B03.7) gives exactly one constant-\(\beta\) branch for each such pair \((\alpha,W)\). There are at most two \(\alpha\)'s and two \(W\)'s, hence at most four constant-\(\beta\) branches globally. The other branch for each such pair remains injective.
+
+This is the reciprocal-switch classification: all but \(O(1)\) rational branches have a one-to-one second-switch coordinate; the only constant-switch branches sit over the finite set (B03.7).
+
+## 5. Root-supported list bound
+
+Let \(A_0\subset\mathbf F_p\), \(|A_0|=n\), be the translated actual root set. For every \((W,\alpha)\) with \(W\in A_0\), \(\alpha\in E_W\), let \(\mathcal B_{W,\alpha}\subset\mathbf P^1(\mathbf F_p)\) be a prescribed list of allowed second-switch values.
+
+Count actual ordered tuples \((x_0,y_0,z_0,W)\in A_0^4\) satisfying (B03.1), (B03.3), \(r=z_0-W\ne0\), and \(\beta\in\mathcal B_{W,\alpha}\). Then
+\[
+\boxed{
+N_{\rm exc}(\mathcal B)
+\le
+2\sum_{W\in A_0}\sum_{\alpha\in E_W}
+|\mathcal B_{W,\alpha}|+7n.
+}\tag{B03.8}
+\]
+Indeed:
+- each of at most two nonconstant branches contributes at most \(|\mathcal B_{W,\alpha}|\), by (B03.6);
+- each nonsplit anchor-slope pair contributes at most one rational point, and there are at most \(3n\) such pairs;
+- the at most four constant-\(\beta\) branches each contribute at most \(n\) actual radii.
+
+If the list depends only on \(W\), with \(|\mathcal B_W|\le J_W\), then
+\[
+\boxed{N_{\rm exc}\le6\sum_{W\in A_0}J_W+7n.}\tag{B03.9}
+\]
+In particular, one prescribed reciprocal direction per anchor gives \(O(n)\) genuine root tuples; \(J_W=n^{o(1)}\) gives \(n^{1+o(1)}\).
+
+For physical integers in \([1,M]\), a crude lift transfer costs at most \(B^4\), \(B=1+M/p\); at the critical scale \(B=n^{o(1)}\). On the cleaned unique-lift core, no extra factor is needed.
+
+**Important limitation.** Taking every possible \(\beta\) gives \(J_W\) as large as \(n\), so (B03.9) alone does not prove an unconditional \(n^{1+o(1)}\) bound for the entire exceptional locus. The missing theorem is to show that the maximal-band physical family has short reciprocal lists after fixing its exact carry/transition data, or else to construct a large exact-carry family that defeats this.
+
+## 6. Interface to current A03/A08 work
+
+A03 now proves that a fixed degree-\(d\) tracker in two pinned-resultant coordinates can contain at most \(d\) complete score rows, with at most \(9d\) intersections on every other row; the natural row-image curves have degree at most nine and are shared by at most nine row colors. Along each B03 line, the reciprocal coordinate \(\beta\) is a projective parameter, while each pinned resultant is cubic in \(r\). This gives a concrete route to test whether a long reciprocal list forces a common low-degree pinned-resultant tracker. The extraction of such a common tracker from the physical fan is still OPEN.
+
+A08's linear affine families remain the sharp warning: a fixed-ratio fibre can be linear, and no sublinear fixed-ratio theorem should be claimed. B03's new result is different: it classifies the moving discriminant-zero locus and shows that its second-switch coordinate cannot stay constant except on at most four branches.
+
+## 7. Exact regression and exponent ledger
+
+Experiment: \`experiments/b03_moving_exceptional_curve.py\` (standard library only).
+
+- Exhaustive finite-field algebra over \(p=101,103,107,109,127,131,137,139,149,151\), with \(K=29\): 1,153 exceptional anchor-slope pairs; 139,896 rational line points checked; at most three exceptional slopes per anchor; reciprocal quadratic condition had at most two radii per branch; all split-line and constant-\(\beta\) identities passed. The constant-\(\beta\) branch appeared in the expected four-branch total at \(p=131,137,139\).
+- Exact integer-root tests use \(P(X)=X^3+KX\), \(n=\lfloor\sqrt p\rfloor\), and interval, geometric, quadratic-residue-prefix, and deterministic random root sets for \(p=1009,2003,4001,10007,20011\), with nine nonzero \(K\)'s per case. The exact nonzero carry \(t=P(x)-P(y)-P(z)+P(w)\) was retained, with \(p\mid t\), nonzero score row, and four-distinct witnesses separately checked. The largest observed fixed-\(t\) multiplicity was one in every tested case.
+- These finite tests validate the identities and search small structured models; they are not an asymptotic root-count theorem.
+
+## 8. Next active subclaim
+
+1. Fix the exact \((p,t)\) cell and A03's non-telescoping transition-sum \(\Sigma\). Determine whether the actual B03 reciprocal list \(\mathcal B_{W,\alpha}\) is \(n^{o(1)}\) per anchor on the A05 rainbow family.
+2. If not, search for a true four-distinct root set with \(\gg n^{1+\delta}\) records in one exact nonzero carry cell, retaining all endpoints and the primitive \(p\)-unit conditions. The current interval/geometric/subgroup tests are not enough to count as a counterexample.
+3. In parallel, parameterize the two pinned resultants along (B03.5) and test whether superlinear reuse forces one common degree-\(d\) tracker; use A03's at-most-nine-row image-curve theorem only after the common-tracker extraction is proved.
+
+Do not claim B03 complete. Continue from this list-bound/reciprocal-switch reduction, not from the fixed-\(\alpha\) case already treated in the shared note.
