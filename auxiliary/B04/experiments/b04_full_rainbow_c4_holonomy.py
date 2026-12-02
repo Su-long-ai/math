@@ -104,6 +104,39 @@ def conic(d,W,Wp,reverse=False):
     return m(d['A2']*(Xp*Z-X*Zp)**2+3*d['A1']*X*(Xp*Z-X*Zp)*Zp+
              3*(d['al']-1)*(X*X+D_cubic*Z*Z)*Zp*Zp)==0
 
+
+def poly_trim(a):
+    while len(a)>1 and a[-1]%p==0: a.pop()
+    return a
+
+def poly_remainder(a,b):
+    a=a[:]
+    while len(a)>=len(b) and a!=[0]:
+        c=m(a[-1]*iv(b[-1])); shift=len(a)-len(b)
+        for i in range(len(b)): a[i+shift]=m(a[i+shift]-c*b[i])
+        poly_trim(a)
+    return a
+
+def poly_gcd(a,b):
+    while b!=[0]: a,b=b,poly_remainder(a,b)
+    lead=iv(a[-1])
+    return [m(c*lead) for c in a]
+
+def pair_product_poly(d1,d2):
+    def sum_product(d):
+        a2=d['A2']
+        b=m(-2*a2+3*d['A1'])
+        c=m(a2-3*d['A1']+3*(d['al']-1))
+        return m(-b*iv(a2)),m(c*iv(a2))
+    s1,p1=sum_product(d1); s2,p2=sum_product(d2)
+    return [
+        m(p1*p1*p2*p2),
+        m(-p1*p2*s1*s2),
+        m(p2*s1*s1+p1*s2*s2-2*p1*p2),
+        m(-s1*s2),
+        1,
+    ]
+
 def main():
     ds=[edge(e) for e in edges]
     assert len({(d['h'],d['A'],d['B'],d['C'],d['R'],d['Om'],d['N']) for d in ds})==4
@@ -126,6 +159,14 @@ def main():
     for i,g in enumerate(gs): F=compose(invseries(g) if i in (0,2) else g,F)
     assert F==[0,23,5,23,1,4]
     rs=[roots(d) for d in ds]
+    # M=1 iff a product of roots from Q1,Q3 equals one from Q2,Q4.
+    pi13=pair_product_poly(ds[0],ds[2])
+    pi24=pair_product_poly(ds[1],ds[3])
+    common=poly_gcd(pi13,pi24)
+    assert pi13==[21,21,42,35,1] and pi24==[21,4,26,22,1]
+    assert common==[28,1]  # z-15 over F_43
+    assert [(u,w) for u in rs[0] for w in rs[2] if m(u*w)==15]==[(20,33)]
+    assert [(v,z) for v in rs[1] for z in rs[3] if m(v*z)==15]==[(4,36)]
     table=[(choice,MHJ(choice,ds)) for choice in product(*rs)]
     special=[(u,v) for u,v in table if v[0]==1]
     assert len(table)==16 and special==[((20,4,33,36),(1,10,24))]
@@ -144,7 +185,7 @@ def main():
     print('PASS selectors=(43,-34228,1,1,-34228,-1), lift=(-43,-795)')
     print('A05 full rainbow; B04 rooted colors full rainbow; roots=12; turns=',turns,'gcd=4')
     print('return germ=',F)
-    print('leading roots=',rs,'M=1 branch=',special[0])
+    print('pair-product quartics=',pi13,pi24,'gcd=',common)\n    print('leading roots=',rs,'M=1 branch=',special[0])
     print('F_43 projective cycles=',fixed)
     print('Bezout geometric bound=32; no identity component')
 

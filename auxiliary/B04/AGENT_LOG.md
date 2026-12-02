@@ -93,3 +93,18 @@ Durable:
 ### Updated successor
 
 Do not seek nonflatness in every arbitrary long-cycle packing. Derive the short-\(C_4\) exceptional locus where some branch has \(M=1,H=0\), pull it back to exact \((p,t,T,\eta)\) and rooted gap variables, and count those exceptional selector cells. Check the integer-resultant tracker hypotheses before using its divisor bound; retain the original row normalization and integer \(\Omega\).
+
+
+## Checkpoint 08 — C4 multiplier resonance compressed to a quartic resultant
+
+- For inverse/native/inverse/native traversal, \(M=1\) is equivalent to \(\mu_1\mu_3=\mu_2\mu_4\). The pairwise-product quartics \(\Pi_{13},\Pi_{24}\) have a common root exactly when some leading branch has \(M=1\); this is one explicit resultant in the four edge shapes rather than 16 separate branch tests.
+- On checkpoint 07, \(\Pi_{13}=z^4+35z^3+42z^2+21z+21\) and \(\Pi_{24}=z^4+22z^3+26z^2+4z+21\) over \(\mathbf F_{43}\), with gcd \(z-15\). The unique branch lift is \((20,4,33,36)\), and its inverse-aware jet is \((M,H,J)=(1,10,24)\).
+- Added the pair-product quartic and gcd check to the checkpoint 07 regression.
+
+Durable:
+- \`auxiliary/B04/CHECKPOINT-08-C4-MULTIPLIER-RESULTANT.md\`
+- updated \`auxiliary/B04/experiments/b04_full_rainbow_c4_holonomy.py\`
+
+### Updated successor
+
+Pull the quartic multiplier resultant back to the fourth record's actual rooted gap variables. Factor it, check every component against the integer tracker’s nonvertical and nonresonant-specialization hypotheses, and only then count the M=1 candidates. On those candidates, retain the exact branch lifts and test H before J; no saving is claimed from the resultant zero set alone.
