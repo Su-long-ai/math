@@ -57,3 +57,6 @@ The November 9, 2026 Princeton seminar by Dominique Maldague announces an arbitr
 
 A proved beta-thickening lemma reduces every fixed cubic sparse sum to a line slice of a two-dimensional cubic Weyl sum. A dyadic line eighth moment is bounded by (nN/V) times the corresponding 2D high-amplitude eighth mass. At M~n², the external 2D theorem would need high-amplitude mass O(M^epsilon n²V) per scale to close the n^5 target. The theorem announced at Princeton is still unpublished, so this is a conditional route, not an imported result.
 
+
+Regression: auxiliary/B05/experiments/cubic_line_slice_transfer_regression.py checks the exact fixed-cubic normalization and beta-thickening inequality (200 deterministic random cases).
+
