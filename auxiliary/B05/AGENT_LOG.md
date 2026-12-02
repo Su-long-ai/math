@@ -71,6 +71,11 @@
 
 - Sharpened the beta-thickening loss from nN/V to N||a||_1/V, hence also N sqrt(n)||a||_2/V. For B05's bounded sparse coefficients this is at most nN/V, but the sharper form can use any additional coefficient sparsity/amplitude information supplied by the external theorem.
 
+## 2026-12-02 — low/high hybrid closure reduction
+
+- Combined the existing q=1 translated-comb estimate with the new 2D line-slice lemma: all bands V<=n^(2/3) are already paid at M^epsilon n^5; the entire remaining scalar theorem reduces to the 2D high-amplitude criterion (3).
+- If the external theorem is only block-local, the transformed support can be split into O(log M) dyadic blocks at logarithmic cost via |sum S_j|^8<=L^7 sum|S_j|^8.
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A); exact fixed-cubic normalization to a 2D line slice; beta-thickening transfer; 200-case algebraic/phase regression.  
