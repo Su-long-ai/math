@@ -326,6 +326,38 @@ distinct positive-valued anchor, since the only possible values at zero
 are \(0,J,J+1\) and \(J+1\) is already accounted for. This
 finishes every genuinely quadratic linear-center case.
 
+## 5. Intrinsic formulation for a supplied conic
+
+The same theorem applies to a supplied geometrically irreducible
+affine conic of actual four-root coordinates, with no prior height
+or parametrization assumption. In fact a conic with two geometric
+points at infinity is divisor-thin **without** a squareclass tag.
+
+Choose two physical coordinates \(x,y\) whose projection is
+affinely invertible on the plane spanned by the conic. Five distinct
+records determine the primitive conic equation, with polynomial-height
+coefficients by the rank-five evaluation matrix and Bézout. Fewer
+records already satisfy the bound. After a bounded integral change
+of \(x,y\) if necessary, write it
+\[
+ A_2 x^2+B_2 xy+C_2 y^2+D_2 x+E_2 y+F_2=0,\qquad C_2\ne0.
+\]
+Let \(U_2=2C_2y+B_2x+E_2\). Then
+\(U_2^2=\Delta x^2+Kx+L\) with \(\Delta=B_2^2-4A_2C_2\).
+If \(\Delta\ne0\),
+\[
+ (2\Delta x+K)^2-4\Delta U_2^2=K^2-4\Delta L\ne0;
+\]
+a zero right side splits the conic over \(\overline{\mathbb Q}\).
+Section 1's norm bound applies. If \(\Delta=0\), then \(K\ne0\)
+by irreducibility and \(x=(U_2^2-L)/K\), so the four coordinates
+are rational quadratic polynomials in the integer parameter \(U_2\).
+At least seven true scalar records force the literal cubic defect
+\(t\) to be constant on the conic by Bézout \(3\cdot2=6\); the
+ordinary defect \(h\) is even easier. Thus the earlier conclusions
+cover the one-point-at-infinity conic without needing a separately
+supplied polynomial pencil.
+
 [Exact finite regression](../experiments/check_support_full_cross_short_window.js)
 checks the signed paths and exceptional graph enumeration, normal
 forms, anchor-root identities, and the sole free-triangle cubic.
