@@ -174,3 +174,84 @@ The row \(\rho\) must not be silently treated as a tiny A05 row. A08's common-\(
 - B02 exact second digit: branch research/aux-b02-conic-lift, head eea72f5e38.
 - B04 same-cycle holonomy: branch research/aux-b04-cycle-monodromy, head 48289b8444.
 - B10 zero-mode and Vieta audits: branch research/aux-b10-compatibility-audit, head 4032ca08fe.
+
+
+## 7. Adjacent cross-transition row collisions are removable at subpower cost
+
+This closes the two-edge zero-residue branch left open after (4), without claiming that the cross-transition rows are globally rainbow.
+
+For an A05 edge \(r_i=(X_i,X_{i+1},c_i,d_i)\), retain the ordering
+\[
+(x,y,z,w)=(d_i,c_i,X_{i+1},X_i)
+\]
+and define
+\[
+u=P(z)-P(x),\qquad v=P(w)-P(y),\qquad
+v-u=t.
+\]
+Since \(p\mid t\), the cross-transition row is
+\[
+\rho=u\bmod p=v\bmod p.
+\]
+The already-paid \(\rho=0\) sector is deleted. Thus \(u,v\ne0\).
+
+### Rooted row fibre
+
+Assume \(A\subset[1,M]\), \(p\nmid a_3\) for the leading coefficient of the fixed cubic \(P\), and \(B=\lceil M/p\rceil=O(1)\). For every physical root \(r_0\in A\) and every \(\rho\in\mathbf F_p^\times\),
+\[
+\boxed{
+\#\{(x,y,z,w)\in A^4:
+r_0\in\{x,y,z,w\},\
+P(z)-P(x)\equiv\rho\pmod p,\
+P(w)-P(y)\equiv\rho\pmod p,\
+P(x)-P(y)-P(z)+P(w)=t
+\}
+\ll_P B\,M^{o(1)}.
+}
+\tag{7}
+\]
+
+Indeed, for a fixed physical root in either of the slots \(x,z\), the other member of that chord satisfies one cubic congruence modulo \(p\), hence has at most \(3B\) physical lifts. Once that partner is chosen, the exact nonzero difference \(u\) is fixed, and the other chord has the fixed nonzero difference \(v=u+t\). For a fixed root in either of the slots \(y,w\), the same argument starts with the congruence for \(v\), then fixes \(u=v-t\).
+
+For every nonzero integer \(D\), factor
+\[
+P(a)-P(b)=(a-b)Q_P(a,b).
+\]
+The signed gap \(a-b\) divides \(D\); after it is fixed, \(Q_P(a,b)=D/(a-b)\) is quadratic in one endpoint with nonzero leading coefficient \(3a_3\). Therefore
+\[
+\#\{(a,b)\in A^2:P(a)-P(b)=D\}\le 2\tau(|D|)=M^{o(1)}
+\]
+for \(|D|\ll_P M^3\). Summing the four possible slots for \(r_0\) gives the explicit bound \(24B\max_{1\le |D|\ll_P M^3}\tau(|D|)\).
+
+### Proper cross-transition coloring
+
+Let \(\mathcal R\) be the current fixed-\((p,t)\), nonzero-\(\rho\) record family, and join two records in a conflict graph if they share any physical root and have the same \(\rho\). By (7), its maximum degree is \(M^{o(1)}\). A greedy independent set therefore retains
+\[
+\boxed{|\mathcal R'|=|\mathcal R|\,M^{-o(1)}.}
+\]
+If \(|\mathcal R|\ge n^{1+\gamma-o(1)}\) and \(M\asymp p\asymp n^2\), the retained family still has \(n^{1+\gamma-o(1)}\) records.
+
+For any two retained records that share a physical root, their cross-transition rows are different. In particular, when the retained records are viewed as edges of the A05 physical graph, **every simple cycle is properly edge-coloured by \(\rho\)**: consecutive cycle edges have different cross-transition rows. The same is true for any pair of records sharing a companion root.
+
+This pays the adjacent collision
+\[
+\rho_i=\rho_{i+1}
+\iff
+P(d_i)\equiv P(c_{i+1})\pmod p
+\]
+at subpower cost. It does not make \(\rho\) globally rainbow: vertex-disjoint records may still share a row. Thus the remaining \(B_{\rho,\rho}(t/p)\) problem is reduced to root-disjoint same-row pairs, including nonadjacent cycle edges and pairs from different cycles. No signed cancellation or scalar-eighth closure follows from this local separation alone.
+
+### Exact regression
+
+Run python experiments/integrator_adjacent_cross_transition_row_checks.py. The exhaustive \(P(X)=X^3\) checks use \(p=31,M=34,t=3906\) and \(p=37,M=40,t=30303\). They enumerate all ordered four-distinct-root records in the largest nonzero fixed-\(t\) cell with \(\rho\ne0\), verify the divisor fibre bound and the rooted \((r_0,\rho)\) counts, then greedily thin to a family with no same-row shared-root pair.
+
+| \(p,M\) | records | maximum rooted row fibre | retained |
+|---|---:|---:|---:|
+| \(31,34\) | 72 | 5 | 34 |
+| \(37,40\) | 90 | 4 | 43 |
+
+These are exact finite checks of the displayed construction and selector, not evidence for the asymptotic theorem; the asymptotic bound is the divisor/congruence argument above.
+
+## 8. Updated live interface
+
+The A05 cycle family may now be taken proper in the additional cross-transition row \(\rho\), as well as in its existing rainbow labels. The next target remains the weighted fixed-lag same-row operator, but its same-row pairs are necessarily disjoint in all four physical roots. B04 may use the proper \(\rho\)-colour when comparing return maps; it must still retain the common exact \((p,t,T)\), the tangent-refined Jacobi colour, and the physical lifts.

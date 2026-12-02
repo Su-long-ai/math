@@ -214,3 +214,24 @@ The integrator has added:
 - [its exact regression](../experiments/integrator_cofactor_row_color_jacobi_checks.py)
 
 Push this bridge into A01/A02/A03/A05/A09 through their issue threads, and make the next research pass test whether high reuse of \(\Omega/g\) forces a bounded-degree tracker or a rigid fixed-\(T\) matrix family. No cancellation is to be claimed until the signed estimate is proved.
+
+
+## 8. Latest branch catch-up and new integrator result
+
+Since the previous main synthesis, B04 advanced to commit e6a2d6cdde9e731edc3c41abf85726adfe81a051: the projective infinite-tangent chart is now included in its rooted Jacobi fibre bound. The tangent-refined color \((\Omega/g,\ell)\) has subpower rooted fibres on both finite and infinite tangent charts; cycle return-map jets remain open.
+
+B10 advanced to commit c0cb7d9c42f6fd9197240d3d253d68c91044d158 and added checkpoint 05. Its \(p=1009\), order-28 multiplicative subgroup supports four high-height root-disjoint pure-cube \(C_7\)'s in a group-like identity component, with rainbow row colors and \(\Omega\). But the seven exact edge levels \(t_i\) and primitive determinants \(T_i\) are pairwise distinct, and an exhaustive \(2^{21}\) one-extra-lift search cannot make the cycle common-exact-\(t\). This is a mandatory modular negative control, not an A05 counterexample.
+
+B02's current branch head is 64e6eb6239bb2b1845fd4bd48e7775b2e57ae7f4; its current script includes the infinite positive-root depth-one family, fixed-direction normal form, and Jacobi-phase/\(\Omega\) regression. The current branch script was independently executed in this turn and exited 0 (8.64 s).
+
+### New proved integrator lemma — proper cross-transition row coloring
+
+The two-transition cycle note now proves that, after deleting the already-paid \(\rho=0\) sector, a fixed physical root and a fixed nonzero cross-transition row \(\rho\) have only \(M^{o(1)}\) records in one exact \((p,t)\) cell when \(p\asymp M\). The proof combines the at-most-three roots of one cubic congruence with the divisor bound for a fixed nonzero cubic difference.
+
+Greedy thinning therefore retains the full \(n^{1+\gamma-o(1)}\) edge exponent while ensuring that any two retained records sharing any physical root have different \(\rho\). Every retained simple A05 cycle is properly \(\rho\)-edge-coloured. It is not globally rainbow: disjoint same-row records remain possible.
+
+Durable:
+- notes/integrator-two-transition-cycle-code.md §7–8
+- experiments/integrator_adjacent_cross_transition_row_checks.py
+
+The remaining same-row operator \(B_{\rho,\rho}(t/p)\) is now a root-disjoint-pair problem; the original \(1/N_g\) normalization, exact midpoint \(\Sigma\), and common \((p,t,T,\eta)\) provenance must still be retained. No scalar-eighth closure is claimed.

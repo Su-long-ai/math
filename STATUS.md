@@ -1474,3 +1474,17 @@ In particular:
 4. apply Lai--Wu Proposition 5.5 to the vertical diagonal and Proposition 5.9 to force difference-set expansion.
 
 The remaining missing datum is quantitative, not conceptual: the exact pre-`#5737` exponents (set size, difference-set ratio, and (sigma(arepsilon))).
+
+
+## 2026-12-02 integrator update — proper cross-transition row coloring
+
+For the A05 physical cycle edge \(r_i=(X_i,X_{i+1},c_i,d_i)\), reorder its roots as \((x,y,z,w)=(d_i,c_i,X_{i+1},X_i)\) and define
+\[
+u=P(z)-P(x),\quad v=P(w)-P(y),\quad v-u=t,\quad
+\rho=u\bmod p=v\bmod p.
+\]
+After the already-paid \(\rho=0\) deletion, the fixed-root/fixed-\(\rho\) fibre is \(M^{o(1)}\): the partner in one chord has at most \(3\lceil M/p\rceil\) physical lifts, and the other chord has a fixed nonzero cubic difference with at most \(2\tau(|D|)\) completions. Thus same-\(\rho\) records sharing any physical root form a conflict graph of subpower degree.
+
+Greedy thinning preserves \(n^{1+\gamma-o(1)}\) records and makes \(\rho\) a proper edge-color on every retained physical cycle (adjacent edges have distinct \(\rho\)). This is not global rainbow; disjoint same-row records remain. The weighted fixed-lag same-row estimate is therefore reduced to root-disjoint pairs, with the original \(1/N_g\), exact \(\Sigma\), and common \((p,t,T,\eta)\) retained.
+
+Exact regression: experiments/integrator_adjacent_cross_transition_row_checks.py (72 records -> 34 and 90 -> 43 on two exhaustive \(X^3\) cells). Main scalar eighth remains OPEN.

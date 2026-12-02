@@ -425,3 +425,20 @@ Any of the following is useful:
 - Reuse existing notes/Lean code instead of rebuilding.
 - Commit every durable result to this repository.
 - Update `STATUS.md` after a substantive result.
+
+
+## 2026-12-02 — adjacent cross-transition row collision paid
+
+Current integrator source: notes/integrator-two-transition-cycle-code.md, §7–8, with exact regression experiments/integrator_adjacent_cross_transition_row_checks.py.
+
+For a fixed nonzero carry \(t\) divisible by \(p\), and nonzero cross-transition row
+\[
+\rho\equiv P(z)-P(x)\equiv P(w)-P(y)\pmod p,
+\]
+the number of records containing any one prescribed physical root and this \(\rho\) is \(M^{o(1)}\) when \(p\asymp M\). Proof: one partner endpoint has at most three residue roots and \(O(1)\) physical lifts; the other chord has a fixed nonzero exact cubic difference and hence at most \(2\tau(|D|)=M^{o(1)}\) completions.
+
+Greedy thinning removes same-\(\rho\) pairs that share any physical root at only a subpower cost. Therefore every retained A05 simple cycle is properly edge-coloured by \(\rho\) (adjacent edges have different \(\rho\)); this is not global rainbow and does not control root-disjoint same-row pairs. The weighted fixed-lag same-row operator remains open, now restricted to root-disjoint pairs.
+
+Regression passed on exhaustive \(X^3\) cells \((p,M,t)=(31,34,3906)\) and \((37,40,30303)\), retaining 34/72 and 43/90 records respectively.
+
+Latest branch negative control: B10 checkpoint 05 exhibits four high-height root-disjoint \(C_7\)'s in a pure-cube subgroup identity component at \(p=1009\), but all seven exact \(t_i\) and primitive \(T_i\) are distinct; exhaustive \(2^{21}\) one-extra-lift assignments do not create a common exact \(t\). Thus common exact \((p,t,T)\) remains essential before using B04 holonomy.
