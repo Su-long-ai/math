@@ -23,6 +23,16 @@ then setting \(a_k=u_k1_A(k)\) transfers it immediately to every sparse root set
 
 **Current limitation.** The event abstract does not state the theorem's precise domain, normalization, amplitude threshold, or coefficient-norm exponents, and labels the work as "in preparation". No full public manuscript or slides were located in this audit. Therefore no theorem is imported into B05 and no exponent is inferred from the abstract.
 
+The two-dimensional interpretation is reinforced by Maldague's April 16, 2026 Stanford lecture, whose abstract explicitly defines the variable-coefficient sum
+\[
+\sum_{N\le k\le2N}b_ke(x_1k+x_2k^3),\qquad (x_1,x_2)\in[0,1]^2,
+\]
+and identifies it as a 2D cubic Weyl sum. This is the same two-parameter model as S(t,beta), after swapping coordinates. Source:
+https://mrc.stanford.edu/events/cubic-weyl-sums-2-d-fourier-restriction-perspective
+
+The speaker's linked arXiv author search currently lists 22 papers and no new cubic-Weyl manuscript matching the November 9 work-in-preparation. This is a search-status observation, not evidence that no private or forthcoming draft exists:
+https://arxiv.org/search/math?query=Maldague%2C+D&searchtype=author
+
 ## 2. Published companion input: Jeong–Oh, arXiv:2611.26581
 
 Sangwon Jeong and Changkeun Oh, "Amplitude dependent wave envelope type estimates for moment curves and applications", submitted November 19, 2026:
