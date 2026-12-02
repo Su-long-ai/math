@@ -204,17 +204,17 @@ Removing all quadruples with a repeated entry costs only \(O(n^2)\), so there ar
 b_1+b_2=b_3+b_4\pmod p.
 \]
 
-For each \(b\in B\), choose one residue \(r_b\) with \(P(r_b)=b\). Independently choose a lift parameter \(k_b\in\{1,\ldots,L_0\}\), where \(L_0\to\infty\) subpolynomially, and set
+For each \(b\in B\), choose one residue \(r_b\) with \(P(r_b)=b\). Independently choose a lift parameter \(k_b\in\{1,\ldots,6\}\) and set
 \[
 x_b=r_b+k_bp,\qquad A=\{x_b:b\in B\}.
 \]
-Then \(|A|=n\), \(M\le p(L_0+1)=p^{1+o(1)}=n^{2+o(1)}\), and the residues of A are distinct.
+Then \(|A|=n\), \(M\le7p\), and the residues of A are distinct; in particular \(M\asymp p\asymp n^2\).
 
 Each four-distinct additive-energy solution gives
 \[
 p\mid t:=P(x_{b_1})-P(x_{b_3})-P(x_{b_4})+P(x_{b_2}).
 \]
-For any fixed quadruple, after fixing the other three lift parameters, \(t\) is a cubic polynomial in the remaining \(k_{b_1}\), with nonzero leading coefficient \(a p^3\). Hence at most three of the \(L_0\) choices make \(t=0\). Averaging over independent lifts, there is a lift assignment for which all but \(O(1/L_0)\) of the \(\gg n^3\) modular records have **nonzero exact** \(t\).
+For any fixed quadruple, after fixing the other three lift parameters, \(t\) is a cubic polynomial in the remaining \(k_{b_1}\), with nonzero leading coefficient \(a p^3\). Hence at most three of the \(L_0\) choices make \(t=0\). Averaging over independent lifts, the expected number of exact-zero records is at most half the modular record count. Hence some lift assignment leaves at least half of the \(\gg n^3\) modular records with **nonzero exact** \(t\).
 
 For each such record, \(z-w\) and \(x-y\) are nonzero modulo \(p\), so
 \[
