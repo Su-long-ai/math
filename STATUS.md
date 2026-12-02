@@ -7,6 +7,8 @@
 
 New branch catch-up (2026-12-02): B03 now proves a global fixed-anchor exact-lift-pair fibre of at most four and an (n^{1+o(1)}) fixed-carry bound for its pure-cube moving-exceptional component; its all-carry aggregate can still be quadratic, so exact (t) is essential. B04 supplies a high-height shared-anchor pure-cube identity pair, but it fails common exact (t,T,\eta), making the common-selector condition essential. B02's fixed-phase depth-one positive-root family is a matching, not a cycle-rich counterexample. Support integration supplies a two-increment path code, curve avoidance, and prescribed physical turn moduli. The next global target is to pull the shared-anchor return-jet invariant back to a bounded-degree curve in that same exact turn code. The main scalar eighth remains OPEN.
 
+The mainline regression suite now also runs the B03 fixed-anchor lift-pair/K=0 controls and the B04 pure-cube shared-anchor identity negative control; these preserve the exact positive and negative fixtures while the common-selector jet bridge remains open.
+
 Last updated: 2026-12-02 (UTC+8)
 
 ## Latest checkpoint: first-prime heavy marks are smooth generic secants

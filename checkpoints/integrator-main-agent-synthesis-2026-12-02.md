@@ -344,3 +344,12 @@ The prescribed-(m) witness and the smaller-prime common curved-score chart are d
 At a common anchor, the B03 theorem forces the many A05 cycles to use many distinct exact lift-pair labels ((k,m,U,V)). B04 says a commuting family must concentrate on a scalar (chi), or on a projective jet direction, with a higher-order ladder available when the first jets vanish. The support path code can avoid a pre-supplied bounded-degree curve in two turn-cofactor coordinates.
 
 The next discriminating bridge is therefore: **express the shared-anchor return-jet invariant (or the three-common-endpoint jet determinant) as a bounded-degree function of the same exact two-increment/turn-cofactor code on the common ((p,t,T,\eta)) support.** If a constant-jet locus pulls back to a bounded-degree curve, the support curve-avoidance theorem can force a noncollinear triple. This pullback has not been proved; no noncommutativity or scalar-eighth saving is claimed. Keep the B04 pure-cube identity witness, the B02 fixed-phase matching, and the B03 many-carry (n^2) construction as separate negative controls.
+
+
+## 12. Mainline regression consolidation
+
+The branch-local controls are now copied selectively into the mainline regression suite:
+- `experiments/integrator_b03_fixed_anchor_lift_pair_checks.py` checks the fixed-((w,k,m,U,V,t)) fibre bound, the same-anchor distinct-((U,V)) witness, the cross-anchor repeated-label witness, the (K=0), (W=0) divisor cut, and the quadratic all-carry negative control.
+- `experiments/integrator_b04_coprime_subgroup_identity_checks.js` preserves the high-height, fully rainbow, shared-single-anchor pure-cube identity pair and its failure of common exact (t,T) and one-extra-carry selectors.
+
+These are regression controls, not asymptotic proofs. The workflow now runs both alongside the shared-anchor jet ladder and support-integration checks.
