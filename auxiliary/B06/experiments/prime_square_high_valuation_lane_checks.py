@@ -30,12 +30,11 @@ def max_T(n):
 
 def check_lower_family(n):
     assert n >= 17 and n % 2 == 1
-    p = next_prime(n ** 1.5)
-    assert n ** 1.5 < p <= 2 * n ** 1.5
-    assert p > 4 * n
+    p = next_prime(isqrt(n**3) + 1)
     s = p * p
-    assert s > n ** (11 / 5)
-    assert s <= 4 * n**3 <= n**4
+    assert n**3 < s <= 4 * n**3 <= n**4
+    assert p > 4 * n
+    assert s**5 > n**11
 
     y0 = (p - n) // 2
     x0 = y0 + n

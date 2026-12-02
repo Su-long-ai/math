@@ -142,3 +142,54 @@ for a label-summed menu of APs of length at most \(L\). This is a valid safe bou
 ### Live successor
 
 The remaining question is now sharply conditional: determine from the actual mainline use whether AP labels are summed or whether the role is a deduplicated union. If labels are summed, prove a structural upper bound on \(\mathfrak O_{\mathcal D}\) from the menu-generation rule. If unioned, this obstruction is irrelevant to that role and B06 must return to a strict noncentral prime-power saving. No global B06 closure is claimed.
+
+
+## 2026-12-02 continuation 4 — sharp high-valuation prime-square lane
+
+### Exact normal form
+
+For \(P(X)=X^3\), \(q=n\), \(x-y=nm\), \(r=x+y\),
+\[
+4d=m(3r^2+n^2m^2).
+\]
+On \(d=b+p^2j\),
+\[
+3mr^2\equiv C_m:=4b-n^2m^3\pmod{p^2}.
+\]
+For \(p>4n\), \(p>3\), and the root box \(|x|,|y|\le2n^2\), every nonzero \(m\) is a p-unit.
+
+### Proved high-valuation bound
+
+If \(p^2\mid C_m\), then \(p\mid r\). The cubic \(4b-n^2m^3\) has at most three roots modulo \(p^2\) in \(|m|\le4n\): each root modulo p is nonzero and simple, so it has a unique Hensel lift. For each such m, the AP window restricts \(r^2\) to an interval of length \(4p^2(n-1)/(3|m|)\), whose square-root preimage contains \(O(1+\sqrt{n/|m|})=O(\sqrt n)\) multiples of p. Total high-valuation endpoint count is \(O(\sqrt n)\), uniformly in b.
+
+### Matching lower construction
+
+For odd \(n\ge17\), choose \(n^{3/2}<p\le2n^{3/2}\). Let
+\[
+y_0=(p-n)/2,\quad x_0=y_0+n,\quad b=(x_0^3-y_0^3)/n.
+\]
+Then \(x_0+y_0=p\) and \(4b-n^2=3p^2\). With \(T\) maximal such that \(3T(T+1)\le n-1\), the endpoints \(y_t=y_0+pt,\ x_t=y_t+n\) satisfy
+\[
+(x_t^3-y_t^3)/n=b+3p^2t(t+1),\qquad 0\le t\le T.
+\]
+All endpoints lie in the \(O(n^2)\) box and give \(T+1\asymp\sqrt n\) distinct chords in one positive noncentral length-n AP with prime-square step \(p^2\). Thus the high-valuation sector is sharply \(\Theta(\sqrt n)\).
+
+### Valuation split and live gap
+
+- \(v_p(C_m)=1\): impossible.
+- \(v_p(C_m)\ge2\): sharp \(\Theta(\sqrt n)\) lane proved.
+- \(v_p(C_m)=0\): at most two roots modulo \(p^2\) per m, but the present global count is still \(O(n)\). This unit-target lane is the next active subclaim; no full \(O(\sqrt n)\) AP theorem is claimed.
+
+### Mainline AP interface audit
+
+The mainline AP fourth-cut's per-score divisor multiplicity estimate, independent of J, implicitly treats the menu as a deduplicated union. The cross-AP prime-step counterexample applies only if AP labels are summed. Keep the union interpretation explicit; it is not a reason to discard the mainline union estimate.
+
+### Durable files and regression
+
+- auxiliary/B06/notes/prime-square-high-valuation-root-lane.md
+- auxiliary/B06/checkpoints/prime-square-high-valuation-root-lane.md
+- auxiliary/B06/experiments/prime_square_high_valuation_lane_checks.py
+
+The finite exact checks use \(n=17,19,23,31,51,101,201,501\); the proof above, not the finite checks, supplies the asymptotic upper bound.
+
+**OPEN:** prove a strict saving in the unit-target \(v_p(C_m)=0\) sector for noncentral prime-square steps, or construct a matching unit-target family. Keep the high-valuation \(\Theta(\sqrt n)\) family as the sharp negative control.
