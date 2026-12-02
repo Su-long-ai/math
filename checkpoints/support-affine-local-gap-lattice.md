@@ -1,0 +1,9 @@
+# Checkpoint: common prime above n, second digit and fixed gap lattice
+
+[Proof and full budget](../notes/support-affine-local-gap-lattice.md) • [BigInt regression](../experiments/support_affine_local_carry.js).
+
+- Critical \(M\asymp n^2\) scalar-excess inverse; fixed common \(p\asymp n^{1+\delta/2}\), small \(q\asymp n^{.04\delta}\), \(Q=q^2\), real \(pQ^3\)-divisible exact differences and physical \(Q\)-matched gaps.
+- On each edge a single family with \(n^{1+.18\delta-o(1)}\) genuine alternatives has the same raw classes, exact minimum depth \(s\), gap lattice translate of index \(q^{2s}Q^3\), and a fixed nontrivial affine equation on the two actual complementary root-sum digits. No nonunit branch silently dropped.
+- Zero norm costs \(n^{1+o(1)}\) in total; every other gap vector costs a divisor. This pays thin translated gap windows with lattice count \(O(n)\), but not arbitrary endpoint supports. Extra digits cannot exclude more gap vectors just by residual local solubility: every primitive vector in the affine class has all-depth \(\mathbb Z_q\) solutions with moving centers.
+- Independent native high-prime path argument: [oriented midpoint decoder](support-oriented-midpoint-path-code.md). Its first prime and its records should not be substituted for these smaller-prime marked alternatives.
+- Next test: impose actual integer centers in the four rooted subsets of \(A\), and obtain an upper on the off-zero norm lattice points meeting (1), or force actual narrow gap-window concentration. A polynomial-height local solution alone supplies neither. The unrestricted scalar eighth remains open.
