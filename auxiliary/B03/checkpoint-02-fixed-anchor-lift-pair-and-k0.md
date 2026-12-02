@@ -335,7 +335,10 @@ constant.
 
 Conversely, if both are constant and lie on \(\mathcal E_K\), the
 fixed-\((W,\alpha)\) switched conic has zero discriminant and splits
-into the two B03 ruling lines. Therefore:
+into the two B03 ruling lines. If the original affine lane has more
+than five actual exceptional records, its degree-two conic equation
+also vanishes identically along the lane; hence that lane is one of
+the two split components. Therefore:
 
 **Affine-lane rigidity.** Any affine four-root lane with moving
 anchor \(W\) or moving slope \(\alpha\) meets the generic \(K\ne0\)
