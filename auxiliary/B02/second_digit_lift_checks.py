@@ -274,7 +274,23 @@ def check_a08_linear_calibration():
     direction = (289,78,2809,2808)
     C0 = P(A0[0],1,0,0,0)-P(A0[1],1,0,0,0)-P(A0[2],1,0,0,0)+P(A0[3],1,0,0,0)
     assert C0 == -1111111014653925143040
-    assert C0 % p and (p**3*C0) % (p**4) != 0
+    B1 = (89375114,156,761941946,761538024)
+    C1 = P(B1[0],1,0,0,0)-P(B1[1],1,0,0,0)-P(B1[2],1,0,0,0)+P(B1[3],1,0,0,0)
+    assert C1 == 10795878628160705404416
+    assert C0 % p and C1 % p and (p**3*C0) % (p**4) != 0
+    def line_coefficients(A):
+        L = direction[0]**2*A[0]-direction[1]**2*A[1]-direction[2]**2*A[2]+direction[3]**2*A[3]
+        Q = direction[0]*A[0]**2-direction[1]*A[1]**2-direction[2]*A[2]**2+direction[3]*A[3]**2
+        return L,Q
+    assert line_coefficients(A0) == (0,0)
+    assert line_coefficients(B1) == (0,0)
+    assert P(direction[0],1,0,0,0)-P(direction[1],1,0,0,0)-P(direction[2],1,0,0,0)+P(direction[3],1,0,0,0) == 0
+    for s in (-3,-1,0,1,2,7):
+        for r0 in (-5,0,4,11):
+            X0 = [s*A0[i]+r0*direction[i] for i in range(4)]
+            X1 = [s*B1[i]+r0*direction[i] for i in range(4)]
+            assert P(X0[0],1,0,0,0)-P(X0[1],1,0,0,0)-P(X0[2],1,0,0,0)+P(X0[3],1,0,0,0) == s**3*C0
+            assert P(X1[0],1,0,0,0)-P(X1[1],1,0,0,0)-P(X1[2],1,0,0,0)+P(X1[3],1,0,0,0) == s**3*C1
     assert p % 3 == 2 and all(p % d for d in range(2,isqrt(p)+1))
 
     # Greedy independent set for the four root-residue classes.
