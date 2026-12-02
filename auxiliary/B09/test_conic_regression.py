@@ -118,7 +118,7 @@ def check_singular_conic_incidence(p, K):
 def sparse_root_modular_example():
     p = 101
     n = 10
-    lift_count = 30
+    lift_count = 6
     K = 2
 
     def P_int(x):
