@@ -1022,9 +1022,11 @@ such ordered outer triples, while the marked graph forces
 (n^{6-o(1)}) rich three-row fans.  Thus the degenerate fans are negligible,
 and (n^{6-o(1)}) generic rich fans remain.
 
-This removes the second-eliminant algebraic-degeneracy branch at the full
-forced scale.  The remaining A04/A09 task is now the generic polynomial
-modulus incidence bound.
+This removes the second-eliminant algebraic non-dominance branch at the
+full forced scale.  A03's saturation audit shows the raw prime divisibility
+is nevertheless automatic from the original scalar score, so the
+second-eliminant sparse-modulus route is closed unless an independent
+saturated condition is found.
 
 Durable:
 - `notes/a04-second-eliminant-degeneracy-fixed-sum.md`
@@ -1033,6 +1035,49 @@ Durable:
 
 Exact regression passes for non-collinear, collinear-nonvertical, and
 fixed-sum cases.
+
+### 31. Exact A04-to-A01 opposite-row covariance switching
+
+A04 now has the exact row-level form of the off-diagonal A01 covariance.
+
+For chord rows (g,h), take two transitions with equal nonzero lift
+difference (K):
+[
+k(c)-k(c')=k(d)-k(d')=K.
+]
+The corresponding A01 covariance atom is
+[
+z_coverline{z_{c'}}overline{z_d}z_{d'}.
+]
+Cross-switching to ((c,d)) and ((d',c')), with centered residue
+(delta=ho_p(g-h)), gives:
+- opposite residue rows (delta,-delta);
+- quotient lifts (k_+,k_-) satisfying (k_++k_-=0);
+- exact coefficient product
+  [
+  (z_coverline{z_d})(z_{d'}overline{z_{c'}})
+  =z_coverline{z_{c'}}overline{z_d}z_{d'}.
+  ]
+
+The original covariance weight (1/(N_gN_h)) remains attached to the
+switched pair; it must not be replaced by (1/(N_delta N_{-delta})).
+
+The same-orientation collision switch has lift sum (2K); the
+conjugated covariance switch has lift sum zero.  This distinction is
+essential.
+
+Durable:
+- `notes/a04-switching-row-covariance-midpoint.md`
+- `checkpoints/a04-switching-row-covariance-midpoint.md`
+- `experiments/a04_switching_row_covariance.py`
+
+Exact complex/integer regression passes for both switch orientations.
+
+**Next theorem:** a paired opposite-row chirp/Bessel estimate for the
+zero-sum-lift family, retaining the original (1/(N_gN_h)) weights and
+the rank-one coefficient product.  The unrestricted rank-one chirp
+estimate is false; the zero-sum opposite-row structure is the additional
+hypothesis to test.
 
 ## ABSORBED CROSS-WORKSTREAM RESULTS
 
@@ -1122,35 +1167,34 @@ or the equivalent medium/small-row exact-carry zero mode.
 
 ### Highest-yield A04 successor
 
-The maximally ramified sector now has two exact endpoint formulations.
-
-**Analytic formulation.**  The natural cubic moduli (r^3) form a large
-dyadic sparse set with optimal zero/shifted additive energy, and the full
-exact residue projector has a (K^{1/2+o(1)}) large-sieve loss.  The only
-remaining explicit factor is
+The live A04/A01 object is now the **paired opposite-residue,
+zero-sum-lift covariance**:
 [
-N/mathfrak Rasymp p,c.
+(g,h,K)longmapsto(delta,-delta,k_+,-k_-),
+qquad k_++k_-=0,
 ]
+with the original weight (1/(N_gN_h)) and the physical rank-one
+coefficient product preserved exactly.
 
-**Arithmetic formulation.**  After fixing the subpower cube-free
-coefficients, a near-full fan produces a near-(n^2) affine matching among
-three dyadic prime-cube sets
-[
-{p r^3}.
-]
+The next theorem should prove a paired chirp/Bessel estimate for this
+restricted family.  Do not take absolute values separately on the two
+transitions, and do not replace the original row normalization by the
+crossed-row sizes.  The unrestricted rank-one endpoint-chirp bound is
+known false; the paired opposite-row zero-sum condition is the live
+additional structure.
 
-Do not prove a power-saving theorem for arbitrary affine slopes:
-the conditional construction in §27 rules that out.  The next theorem must
-exploit the **actual signed cube-free slope signature** and the physical
-pair-score shifts.  First attack the unequal-cube-free branch through a
-fixed nonzero mod-3 valuation; separately attack the equal-cube-free
-(pm1)-slope branch as a shifted/reflected prime-cube problem with
-pairwise gcds dividing the fixed outer score differences.
+Parallel arithmetic route:
+- retain the actual signed cube-free slopes and physical pair-score shifts;
+- use the valuation/divisor/progression dichotomy from §§28--29 for the
+  unequal-coefficient branch;
+- treat the equal-cube-free (pm1)-slope branch as a shifted/reflected
+  prime-cube problem.
 
-In parallel, keep the effective-pitch-expanded sector separate: there the
-quotient LCM itself reaches exponents up to (1/3), so a quotient-modulus
-large sieve / signed incidence may be more efficient than the cube-core
-reduction.
+The second eliminant's fixed-sum dominance classification in §30 is a
+geometric audit only.  A03 proved the raw pullback has a (G^2) factor, so
+(p\mid\mathcal K) is not an independent modulus.  Do not restart the
+unsaturated eliminant route.
+
 
 ## Integration rule
 
