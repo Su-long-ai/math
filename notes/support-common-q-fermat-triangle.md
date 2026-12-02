@@ -91,3 +91,33 @@ In fact the original true two-axis reservoir and its [third-face transfer](suppo
 Also each particular normalized point of a positive, physically distinct recut pair is nontorsion without any special menu. For \(S=x^3+w^3>0\), view \((x,w)\) on the rational twist \(E_S:X^3+Y^3=S Z^3\). At every good inert prime \(\ell\equiv2\bmod3\), \(\ell\nmid6S\), unique cubing gives \(\#E_S(\mathbb F_\ell)=\ell+1\). The rational torsion order divides the gcd of the \(\ell+1\)'s over these primes avoiding that order. This gcd is 6 by Dirichlet: \(\ell\equiv5\bmod12\) limits the 2-part, \(\ell\equiv2\bmod9\) limits the 3-part, and for every prime \(r>3\) use the Chinese remainder theorem to avoid \(0,-1\bmod r\). On the model \(Y^2=X^3-432 S^2\), an order-three point has \(Y\ne0\) and comparing the \(X\) coordinates of \(2P\) and \(-P\) gives \(3X(X^3-1728S^2)=0\). The \(X=0\) case has no real \(Y\), while the other requires \(S\) itself a rational cube. This contradicts Fermat at exponent three for the two positive nonzero roots. The only remaining possible order is \(2\), which requires \(Y=0\), hence equality of the two original physical roots (since \(Y=36S(x-w)/(x+w)\)). The normalized point is therefore nontorsion. The twist isomorphism over the real cubic field preserves torsion and the original distinctness excludes order two. In particular none of these six classes is trivial.
 
 With the true same-row coincidence trim and the cross-row greedy privacy of §3, all six individual \(\widetilde P_i,\widetilde Q_i\) per private row are in different exact nonzero CM character spaces, across all retained rows and within each one. There is thus rank \(6m'\) over the CM field on \(m'\) retained rows, and rank \(3m'\) for their three \(\widetilde B_i\) everywhere. This strengthening also holds for a private bank with varying \(q\); the exact lift and norm cut did not need a common modular group. As before, the independence is over characteristic zero, and no false uniform lower bound on a nontrivial modular character follows.
+
+## 6. Fully frozen common-prime control and a large-conductor countertest
+
+The second regression uses
+\[
+ (15,111),\ (36,12),\ (186,181)
+\]
+as the three fixed top chords and four truly distinct moving rows
+\[
+\begin{array}{ccc}
+ (57,113)&(76,66)&(86,29)\\
+ (109,170)&(34,131)&(82,132)\\
+ (112,58)&(140,50)&(147,46)\\
+ (171,139)&(176,120)&(164,61).
+\end{array}
+\]
+The common switched prime is \(701\); the native primes on faces \(01,02,12\) are \(233,683,389\), respectively, all inert. All 30 displayed positive roots are distinct and below 189. The 12 faces satisfy the entire public frozen predicate, all respective mark depths are one with cross-units, and the tested own-face modular scores, squares, and ordinary secant features are generic. This strengthens §4's first control; it is still finite, and not a claim of compatibility with every asymptotic hereditary cut.
+
+The native column recut and the switched row recut have canonically comparable order-three characters as exponents of the same algebraic symbol \(\omega\) in the two residue fields. In face order \(01,02,12\), the respective \((\text{native},\text{switch})\) exponent pairs are
+\[
+ \big((1,2),(1,2),(1,2)\big),\
+ \big((2,0),(2,2),(0,1)\big),\
+ \big((0,2),(1,0),(1,2)\big),\
+ \big((1,2),(0,1),(0,0)\big).
+\]
+Thus even those canonical characters do not admit a tautological native-to-switched equality. The third row also has six split phase conductors
+\[
+                   2719,\ 12433,\ 499,\ 1129,\ 7039,\ 27763.
+\]
+Each acts on a distinct actual recut pair and divides its positive recut sum to depth exactly one. It is a unit on the other five recut sums, on the cross shift, and in fact on **all three** native shifts, including the nonincident one in this particular fixture. These primes certify all twelve independent exact Kummer generators of [the positive recut note](support-positive-recut-kummer.md) in that row (six rational and six anti-invariant directions). Their product \(3721833898088164219969>189^6\) demonstrates concretely why a product bound for independent conductors does not itself exceed an allowed height: they divide six separate integers, not one prescribed real subtotal.

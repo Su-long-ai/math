@@ -124,3 +124,83 @@ for row in ROWS:
 assert len(seen[0]&seen[1])==1 and not seen[0]&seen[2] and not seen[1]&seen[2]
 assert all(len(C)==6 and 1 not in C for C in seen)
 print("ok: 3 actual rows with the same switched prime; 24 distinct roots, 3 native marks, exact and modular character checks")
+
+
+# A stronger independent control: the same q on four genuinely private rows,
+# satisfying all public frozen conditions and the stated raw face masks.
+q=701
+TOP=((15,111),(36,12),(186,181))
+ROWS=(
+  ((57,113),(76,66),(86,29)),
+  ((109,170),(34,131),(82,132)),
+  ((112,58),(140,50),(147,46)),
+  ((171,139),(176,120),(164,61)),
+)
+NATIVE=(233,683,389)
+assert all(p%3==2 and all(p%d for d in range(2,isqrt(p)+1)) for p in (q,)+NATIVE)
+assert len(set(sum(TOP+sum(ROWS,()),())))==30
+Q=q
+def secant(a,b,c,d,p):
+    return (a-b-c+d)%p and (a-b+c-d)%p and (a+b-c-d)%p
+def as_eisenstein_tag(P):
+    x,y=theta(P)
+    return {(1,0):0,(0,1):1,(q-1,q-1):2}[x,y]
+for row in ROWS:
+    q=Q
+    u, = {score(T)-score(C) for T,C in zip(TOP,row)}
+    assert u and u%q==0 and u%(q*q)
+    Bs=[]
+    for (x,y),(z,w) in zip(TOP,row):
+        assert score((x,y))%q
+        Bs.append(sub(normalize(x,w),normalize(y,z)))
+    twists=[]
+    for (i,j),p in zip(PAIRS,NATIVE):
+        (x,y),(X,Y)=TOP[i],TOP[j]
+        (z,w),(Z,W)=row[i],row[j]
+        L,R=(x,w,Y,Z),(y,z,X,W)
+        t=score(TOP[i])-score(TOP[j])
+        assert t and t%p==0 and t%(p*p) and t%Q and u%p
+        assert score(row[i])-score(row[j])==t
+        assert sum(v**3 for v in L)==sum(v**3 for v in R)
+        assert sum(L)!=sum(R)
+        for f0 in (lambda x:x,lambda x:x*x,lambda x:x**3):
+            assert not ({f0(a)+f0(b) for a,b in combinations(L,2)}&
+                        {f0(a)+f0(b) for a,b in combinations(R,2)})
+        U=sum(v**3 for v in L[:3])
+        assert all(v**3!=U for v in range(1,2*max(L+R)+1))
+        for p0 in (p,Q):
+            assert len({v*v%p0 for v in L+R})==8
+            assert len({v**3%p0 for v in L+R})==8
+        assert score(TOP[i])%p and score(row[i])%p
+        assert secant(x,y,X,Y,p) and secant(z,w,Z,W,p)
+        assert secant(x,y,z,w,Q) and secant(X,Y,Z,W,Q)
+        q=Q
+        qtag=as_eisenstein_tag(neg(add(Bs[i],Bs[j])))
+        q=p
+        X1,Y1=normalize(x,Y),normalize(y,X)
+        X2,Y2=normalize(w,Z),normalize(z,W)
+        ptag=as_eisenstein_tag(sub(sub(X2,X1),sub(Y2,Y1)))
+        twists.append((ptag,qtag))
+    print("frozen u",u,"native and switched cubic tags",twists)
+    assert any(p0!=q0 for p0,q0 in twists)
+q=Q
+print("ok: common q=701, 4 fully frozen disjoint moving rows, 12 native/switch tag pairs")
+
+
+from math import gcd
+RICH=ROWS[2]
+RAM=(2719,12433,499,1129,7039,27763)
+UV=[uv for (x,y),(z,w) in zip(TOP,RICH) for uv in ((x,w),(y,z))]
+SUMS=[x**3+y**3 for x,y in UV]
+shift=score(TOP[0])-score(RICH[0])
+ts=[score(TOP[i])-score(TOP[j]) for i,j in PAIRS]
+for i,ell in enumerate(RAM):
+    x,y=UV[i]
+    assert ell%3==1 and all(ell%d for d in range(2,isqrt(ell)+1))
+    assert (x*x-x*y+y*y)%ell==0 and x*y%ell
+    assert SUMS[i]%ell==0 and SUMS[i]%(ell*ell)
+    assert all(S%ell for j,S in enumerate(SUMS) if i!=j)
+    assert gcd(ell,prod(ts)*shift)==1
+assert prod(RAM)>189**6
+print("ok: six pairwise private split conductor marks of product",prod(RAM),
+      "all units on all three native levels and the exact switched level")
