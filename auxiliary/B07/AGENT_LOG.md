@@ -332,3 +332,14 @@ The two-increment decoder gives the same lower for distinct ordered ((D_1,D_2)) 
 Updated regression `experiments/native_turn_external_path_reuse_checks.py` now checks a deliberately overlapping path family using only a per-root incidence cap, in addition to the earlier vertex-disjoint matching check. Both finite regressions and all five exact turn fixtures pass.
 
 This is a stronger conditional same-layer transfer. It does not resolve the exact-level overlap or the fixed-layer hot-divisor case.
+
+
+## 2026-12-02 continuation 12 — rooted two-level strip path code
+
+- Read the latest fifth-threshold strip source `notes/support-rooted-private-score-strip.md` (support commit `38a5eb074ebb18893b1d7643bf6feb463d38fc8a`) and the latest Issue #17 direction. Kept the three original strip alternatives separate.
+- Rejected the naive two-row C4 as a two-coordinate code: one turn is the fixed difference (b_1-b_2=t_2-t_1). Instead use three moving rows (r_0,r_1,r_2) with (u_r=a-c_r) and the two exact increments (Delta_1=u_{r_0}-u_{r_1}), (Delta_2=u_{r_1}-u_{r_2}).
+- Refined selected-prime privacy to the FULL admissible switched-bank divisor sets (mathcal Q_r). Each row has (O(1)) such primes. A (sqrt L) degree split gives either a common (q) on (ge L^{1/2}) rows (which forces moving-root privacy by the source pair-codegree bound), or (ge L^{1/2-o(1)}) rows with pairwise disjoint full divisor sets. The latter retains either full moving-root privacy or the one-common-root alternative.
+- Proved the exact prime behavior: common (q) divides both increments and is a unit on both fixed levels; in the private case the adjacent row primes are units on the corresponding increment and both fixed levels. The common-root case turns the increments into genuine binary score differences of the other endpoints in the shared slot.
+- Proved an (M^{o(1)}) rooted fibre bound after fixing the physical middle-row chord and ((Delta_1,Delta_2)). Also proved exact (mathbb Q)-polynomial curve avoidance for any anchor-dependent pre-supplied menu of (S) degree-(le d) curves with (Sdll L_*), where (L_*ge n^{delta/2-o(1)}). No finite-field curve avoidance is claimed.
+- Added `checkpoints/rooted-two-level-strip-path-code.md` and `experiments/rooted_two_level_strip_path_code.py`; exact finite fixture passes all identities and root/prime checks. The unrestricted scalar eighth remains open.
+- Next: test this rooted code against B08's joint-shape/dual-switch map and B04's shared-anchor jet menu, preserving the original four row denominators.
