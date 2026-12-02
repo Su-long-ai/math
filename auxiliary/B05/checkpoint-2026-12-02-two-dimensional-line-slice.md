@@ -88,7 +88,7 @@ For all sufficiently large positive x, z has the sign of a. Put k=|z| and sigma=
 \[
 P(x)=\frac{\sigma k^3+\sigma\lambda k+\mu}{27a^2}.
 \]
-The map x to k is injective on this tail, k<=N_P:=O_P(M), and the transformed coefficient sequence is supported on an arithmetic progression with at most n nonzero terms. The finitely many excluded x depend only on P and contribute O_P(1) to F.
+The map x to k is injective on this tail, k<=N_P:=O_P(M), and the transformed coefficient sequence is supported on an arithmetic progression with at most n nonzero terms. If the external theorem is stated only on dyadic blocks [N,2N), split this support into O(log M) blocks; the line-slice argument applies blockwise, with only logarithmic losses after the usual dyadic pigeonholing. The finitely many excluded x depend only on P and contribute O_P(1) to F.
 
 Writing t=alpha/(27a²), equation (2) gives, up to a constant phase,
 \[
@@ -132,4 +132,5 @@ This is a weaker fallback; the announced high-amplitude eighth-moment refinement
 - The line-slice transfer (1) and the cubic normalization (2) are proved here.
 - The 2D high-amplitude eighth-moment theorem announced at Princeton is not public in this audit, so \(\mathcal H_8\) has no imported bound yet.
 - The published Jeong–Oh/Maldague–Oh 3D estimates remain a separate input and are not substituted for the 2D theorem.
+- Verify whether the theorem is for a full interval [1,N] or a dyadic block [N,2N); the latter can be handled by O(log M) block decomposition, provided the high-amplitude estimate is stable under the resulting logarithmic losses.
 - Once the exact 2D statement is available, test (3) with its full dependence on \(\|a\|_2=\sqrt n\) and \(\|a\|_\infty\le1\). If it passes, B05 can close the high-amplitude bands without constructing a conductor forest there; the existing local/charged-cover machinery remains available for any residual bands.
