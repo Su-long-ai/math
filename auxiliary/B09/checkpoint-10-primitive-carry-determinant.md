@@ -127,3 +127,19 @@ The next target is a **weighted determinant estimate on the sparse pair image**
 \mathcal S_A=\{(x-y,q(x,y)):x,y\in A\},
 \]
 with the two copies of \(\mathcal S_A\) coupled by (1), the least-prime provenance retained, and the original row normalization \(1/(N_gN_h)\) attached. The general fixed-determinant theorem is a benchmark, not a closure. Any useful extension must exploit the pair image and its two primitive row gcds; it cannot treat the four matrix entries as independent box variables.
+
+
+## 6. Cross-workstream specialization: B03's global full-lift norm
+
+The carry digits above are exactly B03's full lift-pair labels on the original p-divisible record. In B03 notation, take
+\[
+(k,m)=(1,\alpha_0),\qquad
+U=(kj-mj')/p=u,\qquad
+V=(kh'-mh)/p=v.
+\]
+The direction is primitive and nonzero because \(p\nmid j j'\), and its height is \(O(p)=M^{O(1)}\). B03's exact identity \(kT=Uh-j'V\) becomes (1) with \(k=1\).
+
+The support-integration global norm theorem therefore gives, for fixed \((p,t,\alpha_0,u,v)\), only \(M^{o(1)}\) physical completions **across all anchors**, except the separately paid \(u=0\), zero-norm component (whose total fixed-\(t\) cost is \(nM^{o(1)}\)). This is a global fibre statement for the sparse pair-image carry label; it is not a bound on the total number of labels or on the weighted sum over them.
+
+Scope matters: this application is on the original \(p\mid t\) first-prime slice. It does not directly apply to B09's nonzero-level crossed conic \(t_+=\delta+pK\), \(\delta\ne0\), where \(p\) is a row modulus rather than a divisor. The next step is to derive the exact A04 switch map on the two original full labels and determine whether the B09 nonzero-level phase code is a bounded/subpower-degree image after adjoining the A02 fixed-outer code.
+
