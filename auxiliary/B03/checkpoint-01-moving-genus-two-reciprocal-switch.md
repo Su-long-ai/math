@@ -259,7 +259,7 @@ This supplies B01 with a second direction coordinate: even if the gap ratio \(\a
 \boxed{
 \#\{\text{B03 records}:\Sigma=\Sigma_0\pmod p\}\le21n.
 }
-\tag{B03.11}
+\tag{B03.13}
 \]
 This uses no restriction on the reciprocal list and does not need \(t\) to be fixed beyond \(p\mid t\). It is a slice bound, not a sum over all possible \(\Sigma\). Do not replace A03's exact \(\Sigma\) by its residue in the main signed cancellation; the residue bound is only a local incidence cut.
 
