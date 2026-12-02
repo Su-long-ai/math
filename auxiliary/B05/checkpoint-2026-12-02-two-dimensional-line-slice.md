@@ -1,0 +1,135 @@
+# B05 new transfer lemma — 2D cubic high-amplitude bounds control every fixed line slice
+
+**Date:** 2026-12-02  
+**Status:** unconditional transfer lemma proved; the external 2D high-amplitude estimate itself remains work in preparation and has not been imported.
+
+## 1. Why the Princeton lead is likely two-dimensional
+
+The Princeton abstract compares the new arbitrary-coefficient result with Wooley's sharp ninth moment for the phase \(\alpha x^3+\beta x\). Wooley's published ninth moment is the two-parameter integral
+\[
+\int_0^1\int_0^1
+\left|\sum_{1\le x\le X}e(\alpha x^3+\beta x)\right|^9\,d\alpha\,d\beta.
+\]
+Thus the natural interpretation of the announced (ell-infinity,L^9) estimate is a two-dimensional cubic Weyl sum
+\[
+S(t,\beta)=\sum_{1\le k\le N}a_ke(tk^3+\beta k),
+\qquad \|a\|_\infty\le1.
+\]
+This interpretation is strongly suggested by the cited comparison, but the Princeton abstract does not state the exact operator domain. We retain that uncertainty.
+
+The important point is that a high-amplitude estimate on this 2D torus *can* control a one-dimensional line slice, with a precise transverse loss. This is different from the failed 3D point-to-volume transfer in the preceding external audit.
+
+## 2. Line-slice thickening lemma
+
+Let
+\[
+S(t,\beta)=\sum_{1\le k\le N}a_ke(\sigma t k^3+\beta k),
+\qquad \sigma\in\{-1,1\},
+\]
+where at most n coefficients are nonzero, \(|a_k|\le1\), and the support is contained in [1,N]. Fix any real slope lambda and intercept beta_0. Define
+\[
+\mathcal H_8(W)=
+\int_{\mathbb T^2}1_{\{|S(t,\beta)|\ge W\}}|S(t,\beta)|^8\,dt\,d\beta.
+\]
+For a dyadic shell on the line,
+\[
+B_V^\lambda=\{t:V\le |S(t,\lambda t+\beta_0)|<2V\},
+\]
+we have
+\[
+\boxed{
+\int_{B_V^\lambda}|S(t,\lambda t+\beta_0)|^8\,dt
+\ll \frac{nN}{V}\,\mathcal H_8(3V/4).
+}
+\tag{1}
+\]
+
+**Proof.** Since the sum has at most n nonzero terms,
+\[
+|\partial_\beta S(t,\beta)|
+\le2\pi\sum_{k\in\operatorname{supp}a}k|a_k|
+\le2\pi nN.
+\]
+Choose \(\delta=cV/(nN)\) with a sufficiently small absolute c. For every t in \(B_V^\lambda\) and every \(|h|\le\delta\),
+\[
+|S(t,\lambda t+\beta_0+h)-S(t,\lambda t+\beta_0)|
+\le V/4.
+\]
+Hence
+\[
+|S(t,\lambda t+\beta_0+h)|\ge3V/4
+\]
+and, because the line value is below 2V, its eighth power is at least a fixed constant times the eighth power on the line. Integrating h over an interval of length 2delta and then t gives
+\[
+\delta\int_{B_V^\lambda}|S(t,\lambda t+\beta_0)|^8dt
+\ll \mathcal H_8(3V/4).
+\]
+Since delta is comparable to V/(nN), (1) follows. The argument is uniform in the slope and intercept; the line may wrap around the torus.
+
+This proof uses only the derivative in beta, so it does not pay for the slope lambda.
+
+## 3. Exact reduction of a fixed integer cubic to a line slice
+
+Let
+\[
+P(x)=a x^3+b x^2+c x+d,\qquad a\ne0,
+\]
+with integer coefficients. Set
+\[
+z=3ax+b,\quad
+\lambda=9ac-3b^2,\quad
+\mu=2b^3-9abc+27a^2d.
+\]
+A direct expansion gives the exact identity
+\[
+27a^2P(x)=z^3+\lambda z+\mu. \tag{2}
+\]
+For all sufficiently large positive x, z has the sign of a. Put k=|z| and sigma=sign(a). Then
+\[
+P(x)=\frac{\sigma k^3+\sigma\lambda k+\mu}{27a^2}.
+\]
+The map x to k is injective on this tail, k<=N_P:=O_P(M), and the transformed coefficient sequence is supported on an arithmetic progression with at most n nonzero terms. The finitely many excluded x depend only on P and contribute O_P(1) to F.
+
+Writing t=alpha/(27a²), equation (2) gives, up to a constant phase,
+\[
+F(\alpha)=S(t,\sigma\lambda t),
+\]
+with the transformed sparse coefficients. The interval in t has fixed length \(1/(27a^2)\), and \(d\alpha=27a^2dt\). Therefore (1) applies to every dyadic shell of the original fixed cubic, up to a constant depending only on P.
+
+This is the exact polynomial normalization needed for B05: no unproved assumption that a general cubic is a pure cube is used.
+
+## 4. What the unpublished high-amplitude theorem would need to deliver
+
+Combining (1) and (2), for M~n² and N_P~_P M, a sufficient dyadic bound is
+\[
+\int_{\{|F|\asymp V\}}|F|^8
+\ll_P \frac{nM}{V}\,\mathcal H_8(cV).
+\]
+Thus the sum over high dyadic V is paid at the n^5 endpoint if
+\[
+\sum_{V\ge n^{2/3}}\frac{nM}{V}\,\mathcal H_8(cV)
+\ll M^\epsilon n^5. \tag{3}
+\]
+Equivalently, at a single scale V, a sufficient target is
+\[
+\mathcal H_8(cV)\ll M^\epsilon\frac{n^4V}{M}.
+\]
+At M~n² this is \(M^\epsilon n^2V\).
+
+If only a 2D L^9 bound is available, then
+\[
+\mathcal H_8(cV)\le (cV)^{-1}\|S\|_{L^9(\mathbb T^2)}^9,
+\]
+and the line-shell transfer becomes
+\[
+\int_{\{|F|\asymp V\}}|F|^8
+\ll_P \frac{nM}{V^2}\|S\|_{L^9(\mathbb T^2)}^9.
+\]
+This is a weaker fallback; the announced high-amplitude eighth-moment refinement is the more promising input.
+
+## 5. Import status and next step
+
+- The line-slice transfer (1) and the cubic normalization (2) are proved here.
+- The 2D high-amplitude eighth-moment theorem announced at Princeton is not public in this audit, so \(\mathcal H_8\) has no imported bound yet.
+- The published Jeong–Oh/Maldague–Oh 3D estimates remain a separate input and are not substituted for the 2D theorem.
+- Once the exact 2D statement is available, test (3) with its full dependence on \(\|a\|_2=\sqrt n\) and \(\|a\|_\infty\le1\). If it passes, B05 can close the high-amplitude bands without constructing a conductor forest there; the existing local/charged-cover machinery remains available for any residual bands.
