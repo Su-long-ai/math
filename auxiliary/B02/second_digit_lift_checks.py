@@ -5,7 +5,7 @@ Run with: python auxiliary/B02/second_digit_lift_checks.py
 Only the Python standard library is required.
 """
 from collections import defaultdict
-from math import gcd
+from math import gcd, isqrt
 from random import Random
 
 RNG = Random(20261202)
@@ -192,6 +192,58 @@ def check_fixed_fibre_bound():
     return audits
 
 
+def check_a08_linear_calibration():
+    p = 10007
+    A0 = (5661696,10893168,54336,2808)
+    direction = (289,78,2809,2808)
+    C0 = P(A0[0],1,0,0,0)-P(A0[1],1,0,0,0)-P(A0[2],1,0,0,0)+P(A0[3],1,0,0,0)
+    assert C0 == -1111111014653925143040
+    assert p % 3 == 2 and all(p % d for d in range(2,isqrt(p)+1))
+
+    # Greedy independent set for the four root-residue classes.
+    chosen, used = [], set()
+    for r in range(1,isqrt(p)+1):
+        residues = {(r*vi) % p for vi in direction}
+        if not (residues & used):
+            chosen.append(r)
+            used |= residues
+    assert len(chosen) == 88
+    assert len(used) == 4*len(chosen)
+
+    rows = []
+    for r in chosen:
+        X = [p*A0[i]+r*direction[i] for i in range(4)]
+        x,y,z,w = X
+        j,J = x-y,z-w
+        Q,Qp = q(x,y,1,0,0),q(z,w,1,0,0)
+        t = j*Q-J*Qp
+        assert t == p**3*C0
+        assert j % p == 211*J % p
+        assert Qp % p == 211*Q % p
+        assert J % p and Q % p
+        u = (j-211*J)//p
+        vcarry = (Qp-211*Q)//p
+        assert t//p == u*Q-J*vcarry
+        rows.append((r,J,Q,u,vcarry,t))
+
+    assert len({row[1] for row in rows}) == len(rows)
+    assert len({row[2] for row in rows}) == len(rows)
+    assert len({(row[1],row[2]) for row in rows}) == len(rows)
+    assert len({row[3] for row in rows}) == 1
+    slope = rows[1][4]-rows[0][4]
+    v0 = rows[0][4]-slope*rows[0][0]
+    assert all(row[4] == v0+slope*row[0] for row in rows)
+    assert rows[0][3] == -16103880
+    assert slope == -1806001830360
+    assert len({row[5] for row in rows}) == 1
+    return {
+        "p":p, "K":len(chosen), "records":4*len(chosen),
+        "alpha":211, "u_constant":rows[0][3],
+        "v_slope":slope, "J_Q_support":len(rows),
+        "t":rows[0][5], "M_over_p":max(max(p*A0[i]+r*direction[i] for i in range(4)) for r in chosen)/p
+    }
+
+
 if __name__ == "__main__":
     print({
         "taylor_and_crossing_cases": check_taylor_and_crossings(),
@@ -199,4 +251,5 @@ if __name__ == "__main__":
         "singular_branch_checks": check_singular_branch(),
         "identically_split_checks": check_identically_split_conic(),
         "fixed_fibre_audits": check_fixed_fibre_bound(),
+        "a08_linear_calibration": check_a08_linear_calibration(),
     })
