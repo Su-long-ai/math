@@ -478,3 +478,49 @@ Do not use \(D_i=t+(\Sigma_{i+1}-\Sigma_i)/2\) on a generic bipartite cycle. The
 4. **Use the support results without gluing witnesses.** The native prescribed-turn-modulus graph has \(p\asymp n^2\), arbitrary \(m\le n^{\gamma-\epsilon}\), and a two-increment path code. The common curved-score packet has a different smaller-prime \(p\asymp n^{1+\delta/2}\) and a different energy-sealed clique. The q-chart blocks physical-vector parallelograms, not arbitrary scalar equalities.
 
 The exact next task is to express the full-cycle jet invariants as bounded-degree functions/varieties of a suitable exact turn-code on the common \((p,t,T)\) support, or to prove a direct subpower bound for cycles with a fixed jet invariant. Keep the original \(1/N_g\) normalization and all physical lifts. Do not report a finite-field B04 witness as an integer counterexample or proof.
+
+
+## 2026-12-02 late handoff — global B09/A01 transfer is now the lead
+
+Read main B08 checkpoint 08, B09 checkpoint 08, support-integration padded dual-prime inverse and finite-jet voltage obstruction, plus current A01/B01/B03/B07/A05 logs.
+
+### Exact new facts to preserve
+
+1. **B08 high-high cycle:** the genuine bipartite \(C_{10}\) in \`auxiliary/B08/checkpoint-08-bipartite-high-high-c10.md\` has common \((p,t,g_0,h_0,T,\eta)=(20231,40462,1,2,20231,0)\), thirty distinct physical roots, both switch heights high, five B04 colors rainbow, integer \(\Omega\) rainbow, and gcd of actual turns \(2\). It is finite and lacks the full A05 \(h,A,B,C,R,\Omega,N\) palette. Checkpoint 07's merged-side DAG conclusion is withdrawn.
+
+2. **B09 exact anti-diagonal:** \(t_++t_-=0\) is an exact integer identity and forces \(T(V_0)+T(V_1)=C\). The cubic pair-score fibre is \(M^{o(1)}\), including its exceptional norm level. For fixed \(C\), there are \(n^{2+o(1)}\) physical pair-pairs; fixed \((C,\beta)\) has \(M^{o(1)}\) fibre. The two Bessel endpoint energies are \(n^{2+o(1)}\), still multiplied by the original \(1/(N_gN_h)\).
+
+3. **A01 color operator:** on a fixed common-neighbor fan, the anti-diagonal produces arbitrary complex \(b_V\) with \(\|b\|_2^2\le n^{2+o(1)}\). The one-anchor genuine-prime partition gives
+\[
+\sum_p\left|\sum_{V:p_i(V)=p}b_V\right|^2\le n^{3+o(1)}.
+\]
+This is the correct local saving. The global covariance-to-fan transfer is still open; B09's conic prime is not automatically any \(p_i(V)\).
+
+4. **Padded dual-prime inverse:** support-integration now supplies excessive true eight-root energy at two independent prime banks for every relevant amplitude/density, with \(pq\mid t\) and both components generic. This is a stronger inverse input, not an upper bound and not proof that \(p,q\asymp M\).
+
+5. **Finite-jet no-go for arbitrary long cycles:** the \(J_d(\mathbb F_p)\) voltage lift plus Janzer extraction can produce many edge-disjoint cycles flat to any fixed \(d\), at a cycle-length cost \(k>(1+2d)/\gamma\). Do not use “many cycles share an anchor” to infer a nonzero fixed commutator jet. Short prescribed cycles or full-series arguments remain possible.
+
+### Next proof task: explicit global linearization
+
+Start from the actual A01 expansion
+\[
+\sum_{p,t}\left|\frac1{n^2}\sum_g\frac{C_g(t)}{N_g}\right|^2
+=
+\frac1{n^4}\sum_{p,t,g,h}\frac{C_g(t)\overline{C_h(t)}}{N_gN_h}.
+\]
+For each surviving A04 opposite-lift atom, apply the exact A02 dictionary to obtain \(T(V_0)+T(V_1)=T(U_0)+T(U_1)\). Group by the exact outer score sum \(C\), retain the B09 conic phase and both exact lifts inside the coefficient, and define the complementary-score vector \(b_V\). Then determine whether the original row-normalized covariance is a controlled sum of the A01 one-anchor prime-color class-squares.
+
+The proof must explicitly account for:
+- multiplicity when the outer pair score \(T(U_1)\) is fixed by \(C-T(U_0)\);
+- which of the three A01 colors \(p_i(V)\) is actually available on the indexed inner vertex;
+- the fact that the B09 conic prime is a separate label unless an exact identification is proved;
+- the original \(1/(N_gN_h)\) factors, never replaced by crossed-row populations;
+- the number of outer \((U_0,U_1,C)\) slices and their overlap, so no uncharged \(n^2\) or \(n^4\) summation loss is hidden.
+
+A successful global bound should land at \(n^{5+o(1)}\) before the outer \(n^{-4}\), matching the A01 target. If the slice count prevents this, isolate the exact missing multiplicity and attack it with B01's phase-or-lift dichotomy or B03's two-lift tracker. Do not claim the local \(n^3\) fan bound already closes the global problem.
+
+### Parallel next task
+
+On the A05 common exact-selector cell, quantify the union of the two low-height switch branches. If their deletion leaves \(n^{1+\gamma-o(1)}\) edges with the full A05 palette, run the existing Janzer extraction there. Otherwise classify the low-height components and use the exact primitive determinant / lifted shift to pay them. Keep B08's C10 and A08.20 matching as distinct finite controls.
+
+No fixed finite-jet nonflatness claim on arbitrary long-cycle families; no scalar-eighth closure is claimed.

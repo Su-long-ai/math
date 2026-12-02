@@ -1544,3 +1544,52 @@ Durable files: notes/integrator-two-transition-cycle-code.md, notes/integrator-s
 Next: use the \(\gg n^\gamma\) actual return germs at one anchor. Prove that their \(\chi\)-values (or, in the tangent branch, their \(\psi\)-values / higher jets) cannot all concentrate on the commuting locus under the common exact \((p,t,T)\), common lifted shift, and actual-root provenance. The two-increment path code is an input, not yet a bounded-degree parametrization of the full-cycle jet. Preserve \(1/N_g\); no scalar-eighth closure is claimed.
 
 B04 has additionally found a common-selector directed 4-cycle/3-cycle pair at (P=X^3+X), (p=20231), (t=2p), (T=p), (eta=0), with nonzero commutator coefficient (15135). The pair sits in an injective critical-scale core (n=142,M=p-1), but remains low-height (minimum projective height 3) and has five-root cross-cycle overlap; two high-height even root-private cycles remain OPEN.
+
+## 2026-12-02 late integration — B08 high-high cycle, B09 anti-diagonal, padded dual-prime inverse
+
+Catch-up was completed against main \`7a518be\`, B04 \`4a7c57e\`, B09 \`3994d61\`, support-integration \`c51a683\`, and the current A01/B01/A05/B07 branch heads. The scalar eighth remains **OPEN**.
+
+### 1. B08: a genuine high-high bipartite \(C_{10}\) now exists
+
+Main now contains \`auxiliary/B08/checkpoint-08-bipartite-high-high-c10.md\`. For \(P(X)=X^3+X\), \(p=20231\), \(t=2p\), \((g_0,h_0,T,\eta)=(1,2,p,0)\), the explicit bipartite \(C_{10}\) has ten distinct physical supports, ten distinct graph endpoints, twenty private companions, and thirty distinct physical roots. Both projective switch heights exceed \(\sqrt p/4\), with minima \(59,37\); both \(\alpha,\beta\) ratios vary injectively; the five B04 colors and integer \(\Omega\) are rainbow; all ten exact turns are \(p\)-units with gcd \(2\). This corrects B08 checkpoint 07: merging the left/right graph copies invalidated its DAG claim.
+
+Scope is still finite. The full A05 palette \((h,A,B,C,R,\Omega,N)\) has not been certified on this \(C_{10}\), and no growing high-high cycle family is proved. The useful next question is to count the two low-height branches inside the actual A05 maximal-band \((p,t,T,\eta)\) cell, then determine whether their removal leaves the Janzer edge-density threshold.
+
+### 2. B09: exact zero-sum anti-diagonal compresses the local endpoint energies
+
+B09 checkpoint 08 proves that the opposite-residue tensor atom has the exact integer relation \(t_++t_-=0\), hence
+\[
+T(V_0)+T(V_1)=T(U_0)+T(U_1)=C.
+\]
+For every fixed cubic pair-score value \(m\), the physical two-sum fibre is \(M^{o(1)}\), including the exceptional depressed level via a positive-definite norm equation. Therefore the full fixed-\(C\) anti-diagonal has only \(n^{2+o(1)}\) inner pair-pairs; fixing \(\beta=T(V_1)-T(V_0)\) gives an \(M^{o(1)}\) fibre.
+
+Consequently both no-loss Bessel endpoint energies on a fixed outer-pair slice are \(n^{2+o(1)}\), with the original \(1/(N_gN_h)\) still outside. On a fixed A01 common-neighbor fan, the complementary-score sum gives an arbitrary complex vector \(b_V\) with \(\sum_V|b_V|^2\le n^{2+o(1)}\); A01's one-anchor genuine-prime color inequality then gives the \(n^{3+o(1)}\) class-square scale.
+
+This is the strongest current local A01/B09 interface. The remaining step is global linearization of the original covariance into these shared-root class-sums, preserving \(1/(N_gN_h)\). B09's conic modulus must not be silently identified with A01's auxiliary prime colors \(p_i(V)\).
+
+### 3. Support integration: an all-density, all-amplitude padded two-prime inverse
+
+The latest support-integration note \`notes/support-padded-all-density-dual-prime-inverse.md\` is an inverse theorem, not an upper bound. It preserves at least \(n^{5+\delta-o(1)}\) distinct true ordered eight-root collisions at two independent prime banks \(p,q\asymp P_0\), with \(pq\mid t\), same native row-size dyadic, smooth generic components at both primes, and original-band positive score/level spectra. It removes the former fixed-ratio amplitude restriction and retains the full excessive energy.
+
+It does **not** prove \(P_0\asymp M\), an upper bound, or scalar-eighth closure. Keep this two-prime witness distinct from the smaller-prime curved-score clique and the native A05 high-prime graph.
+
+### 4. Quantifier correction: fixed finite jets cannot force arbitrary long cycles to be nonflat
+
+The support-integration finite-group voltage argument shows that, for every fixed jet order \(d\), choosing a sufficiently large but still bounded even cycle length \(2k\) (with \(k\gamma>1+c\), in particular \(k>(1+2d)/\gamma\) at \(p\le n^{2+o(1)}\)) permits \(n^{1+\gamma-o(1)}\) edge-disjoint cycles whose actual selected \(d\)-jets compose to the identity. Thus a large shared-anchor family alone cannot force nonzero \(\kappa_2,\kappa_3\), or any other prescribed fixed jet. This does not prove a full formal identity component and does not make every cycle flat. Restrict future jet work to a short prescribed length, an arithmetic subfamily with additional controls, or genuinely full-series information.
+
+### 5. Other branch interfaces caught up
+
+- B01 proved a phase-or-lift dichotomy: a superlinear exact-line family must have either \(n^{\sigma/2-o(1)}\) distinct cofactor phases or that many first-lift values. The transfer to signed cancellation / two-anchor physical windows remains open.
+- B03 now retains the fixed-anchor exact lift pair \((k,m,U,V)\) and a separate \(K=0\) cross-level branch; a common tracker across anchors is not yet proved.
+- B07 has a many-exact-layer / weighted external-turn reuse route. The high-prime native-turn graph and smaller-prime curved-score witness remain separate carriers; no automatic gluing is allowed.
+- A01's rank-one chirp bound is false for arbitrary physical coefficients; the surviving object must retain the quotient lift \(k(c)\), tiny \(N_G\), and \(1/N_G\).
+- A09's positive/weighted surface-energy and generic spectral-incidence routes have reached their known barriers. The new B09 anti-diagonal is sharper locally; the remaining issue is signed cross-code/global transfer, not another positive-energy estimate.
+
+### Main-agent priority
+
+1. Make the B09 exact anti-diagonal into a global A01 covariance identity/inequality before absolute values, and prove the summed endpoint-energy bound at the \(n^{5+o(1)}\) pre-\(n^{-4}\) scale while keeping every \(1/(N_gN_h)\).
+2. Use the padded dual-prime inverse and B07 external-turn reuse only where the exact prime, row, lift, and physical-root roles match; preserve the distinction between the conic modulus and A01 prime colors.
+3. In parallel, quantify the low-height exceptions in the actual A05 selector cell to decide whether B08's high-high \(C_{10}\) can be promoted to a dense high-high subgraph with the full A05 palette.
+4. Do not spend further effort trying to force a nonzero fixed jet on arbitrary long cycles.
+
+No scalar-eighth upper bound or proof closure is claimed.
