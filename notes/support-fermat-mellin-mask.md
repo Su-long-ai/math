@@ -63,3 +63,21 @@ Unweighted one-bin cancellation needs \(b_{\rm bin}\gg M^{o(1)}\sqrt q\); the ho
 A small switched component without global score injection requires paying the largest true ratio fibre or its weighted quadratic mass. The matched-alias hereditary saving by itself does not pay the additional \(\sqrt q\) factor at that scale. There is currently also no unconditional lower of one particular nontrivial elliptic character from the original positive chord covariance. Neither structural step may be silently inferred from the above mean.
 
 [Regression](../experiments/support-fermat-mellin-mask.py) verifies the factorization over seven complete inert groups and checks the numerical singular values and counting normalization. It tests the algebra, not the general square-root theorem.
+
+## 5. A positive alias budget for the whole integrated twist
+
+There is an exact version that does not assume global score injection at the particular switched component. Fix two labels \(p,q\), nonzero \(q\)-score bins \(s,z\) with \(s\ne z\), and consider actual records \(I=(a_I,b_I)\) of ordered nonzero physical chords, with \(a_I\equiv b_I\bmod p\) and respective \(q\)-scores \(s,z\). Exact scores and physical chords are distinguished: each distinct actual lift is counted with its own nonnegative record weight
+\[
+ \psi_I=\frac{1}{H_{p,a_I}\sqrt{H_{q,s}H_{q,z}}}
+\]
+or any nonnegative separable restrictions of these fixed weights. Put \(A_I=a_I-b_I\) for its exact native level and \(r_I\) for the first chord ratio modulo \(q\). For fixed \((s,z)\) define
+\[
+ V_r(\alpha)=\sum_{I:r_I=r}\psi_I e(\alpha A_I).
+\]
+The physical Mellin kernel \(K_\theta(r,k)\) of §1 acts on this vector. The integral of its quadratic pairing is precisely the original weighted one-axis twisted trace: it counts **only** pairs with \(A_I=A_J\), keeping the original \(p,q\) marks and all four actual scores. Its absolute value is at most
+\[
+ 2\sqrt q \int\sum_r|V_r(\alpha)|^2\,d\alpha.
+\]
+The latter integral is exactly the positive weighted original trace with the equality \(r_I=r_J\) on its first slot. In the same nonzero \(q\)-score bin this equality gives both paired first-chord raw endpoint congruences at \(q\), even when there is no global injection. Thus in the four-by-four exact atom the two disjoint nonzero same-role score differences are both divisible by \(q\), unless an actual zero chord causes a separately deterministic alias. This gives a **physical** quantity to estimate, rather than a maximum residue-fibre loss. Positive row weights or a scalar high-band Fourier multiplier on the switched exact difference can be inserted, taking the same positive alias budget and its Fourier total variation. For instance the \(p\)-offdiagonal restriction subtracts the direct sum of the same-\(p\)-row pairs; the corresponding positive integrals summed over the \(p\)-rows are at most the unrestricted positive alias integral. Finite separated feature masks can be handled with the same block projections and Cauchy–Schwarz. This excerpt does not claim a bound for arbitrary pairwise selectors that see the tag itself.
+
+If \(q\)-scores are globally injective, this alias level fixes the entire first physical chord, and exact equality fixes the second exact score; its lifts cost \(D_M\). The total across typical switched \(q\) still pays the freely repeated exact \(u=0\) term, giving precisely the \(Q^{3/2} n^4\) scale. For a small switched component, the old [hereditary paired-divisor cut](hereditary-scalar-gcd-pruning.md) does apply to the nonzero paired physical aliases when the original root rows are cool. Its available power \(n^{-\sigma\kappa/4}\), however, does not by itself pay \(q^{1/2}\) when \(\sigma\le \log_n q\). A stronger original alias estimate or a trace with the exact diagonal already annihilated is needed to use this inequality at the target scale.
