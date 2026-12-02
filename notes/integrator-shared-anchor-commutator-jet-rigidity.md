@@ -34,14 +34,14 @@ If \(\lambda_F,\lambda_G\ne1\), then
 \kappa_2(F,G)=0
 \iff
 \boxed{
-A_F\lambda_F(1-\lambda_F)
-=A_G\lambda_G(1-\lambda_G).
+\frac{A_F}{\lambda_F(1-\lambda_F)}
+=\frac{A_G}{\lambda_G(1-\lambda_G)}.
 }
 \tag{2}
 \]
 Thus, for a family with no unit tangent multiplier, pairwise vanishing of the quadratic commutator jet forces the scalar
 \[
-I(F)=A_F\lambda_F(1-\lambda_F)
+I(F)=\frac{A_F}{\lambda_F(1-\lambda_F)}
 \]
 to be common to every return germ. This is a necessary condition for a commuting family, not a sufficient one.
 
