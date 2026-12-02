@@ -133,3 +133,17 @@ Do not edit global STATUS/HANDOFF from this branch.
 - **Next:** quantify the two low-height branches inside A05's maximal-band exact \((p,t,T,\eta)\) cell. If their union is below the Janzer edge-density threshold, high-high cycle packing follows; otherwise classify/pay the exceptional conic components. Keep this C10 and the A08.20 matching as opposite controls.
 - No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
 
+## 2026-12-02 integration — power-high two-switch cycle packing from the shared low-height theorem
+
+- Read the pinned shared input \`notes/support-two-switch-conic.md\` at commit \`792af678b1bfa5c2c870be0521b5771879d0af8f\`. Its §1 proves
+  \[
+  N_{\rm low}(H)\ll M^\epsilon n\bigl(H^2+H^3M/p\bigr)
+  \]
+  for one projective gap ratio. Its hypotheses are met on the A05 two-unit sector.
+- The second B08 switch is not a new estimate: swapping the two negative variables \(y,z\) leaves \(P(x)-P(y)-P(z)+P(w)=t\) unchanged and turns \(\alpha=(x-y)/(z-w)\) into \(\beta=(x-z)/(y-w)\). The existing cross-transition row cleanup supplies the second nonzero score row; the zero-gap cases are inside the paid zero-row sector.
+- Let \(\gamma=\delta_*/4\), so A05 has \(n^{1+\gamma-o(1)}\) common-\((p,t,T,\eta)\) rows and \(M/p=n^{o(1)}\). For any fixed \(0<\theta<\gamma/3\), set \(H=n^{\gamma/3-\theta}\). Each low branch has at most \(n^{1+\gamma-2\theta+o(1)}\) records (choose the arbitrary \(M^\epsilon\) loss sufficiently small). Their union can therefore contaminate fewer rows than A05 supplies.
+- Delete every row containing a low-height record in either switch. This leaves \(n^{1+\gamma-o(1)}\) distinct rows, every retained record high in both switches at height \(>n^{\gamma/3-\theta}\). The A05 conflict parameter is inherited by edge deletion, so Janzer still extracts \(\gg n^{1+\gamma-o(1)}\) edge-disjoint fully rainbow even cycles from this high-high subgraph.
+- Durable: \`checkpoint-09-power-high-cycle-transfer.md\`. This is a conditional transfer inside the already-proved A05 maximal-band alternative, not a new standalone proof of the scalar eighth.
+- Stronger \(\sqrt p/4\) height is still open asymptotically. The exact C10 in checkpoint 08 proves compatibility at that stronger finite threshold. The next improvement target is to exploit the common primitive determinant \(T\), common lifted shift, and two nonzero row colors to improve the low-height count inside the exact selector cell.
+- No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
+
