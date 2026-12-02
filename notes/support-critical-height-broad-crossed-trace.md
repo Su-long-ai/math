@@ -1,0 +1,39 @@
+# The broad true two-colour obstruction already fits the critical physical height
+
+This strengthens [the broad crossed OT bank](support-broad-crossed-flags-good-trace.md): **the same \(\gg n\) genuine opposite blocks of a fixed true native first block can be chosen with \(M\asymp n^2\)**. More generally fix \(1<\alpha,\beta\le2\), choose disjoint scales \(p\asymp N^\alpha\) and \(q\asymp N^\beta\), and let the physical parameter interval have size \(R\ge C\max(p,Q)\), with \(Q=N^\beta\), \(C\) a sufficiently large fixed constant, and \(R\le N^{O(1)}\). The absolute root height and the span are \(O(R)\); one may take \(R\asymp N^2\) or \(R\asymp\max(p,Q)\). At \(p\asymp R\) the two actual scalar axes can additionally both be of size \(\asymp R^3\). This is still only a **linear, exact-depth-three** obstruction on a fixed native first block, not a counterexample to the scalar target or any assertion specific to superlinear degree.
+
+## 1. Sample from the full actual marked pool, not a short CRT window
+
+Keep exactly the profiles \(L_i(r)=pB_i+V_i r\) and the positive-slot switch in the previous note. Its fixed absolutely irreducible recut cubic \(C(Y)=A(X)\) gives at least \(q/4\) good first residues \(r_0\bmod q\), each with a moving residue satisfying all the indicated whole-atom \(q\)-tests. We use precisely the same Hasse/Bézout argument and finite bad set.
+
+Choose the base parameter \(r_0\) in a positive interval of length \(R\), at height \(O(R)\), **without specifying its residue modulo p**. Reduction modulo each \(q\) is nearly uniform if \(R/Q\) grows, and in any event transfers a fixed positive density when \(R/Q\ge C\). Excluding \(r_0=0\bmod p\) removes only \(O(R/p+1)\) parameters. Thus there is a single true \(r_0\) which has good switched residues for \(\gg Q/\log N\) distinct \(q\)'s. At \(p\), use the actual rescaled parameter \(z=r/r_0\) instead of \(r\). All four crossed phase functions and the nonzero generic conditions of the previous proof are the same functions of \(z\): each physical residue has a common factor \(r_0\), the ratios are homogeneous of weight zero, and the pair differences are homogeneous of their corresponding powers. No coefficient construction or residue fixing for the base is lost.
+
+Define \(\mathcal D\) as all **actual pairs** \((r,q)\), with \(r\) in a positive interval of length \(R\) at height comparable to \(R\), such that \(q\) is one of these eligible good primes, \(r\bmod q\) is one of its actual good partner residues, and the exact switched difference \(u(r)=a-c(r)\ne0\). For each such \(q\) there are at least \(cR/q\) choices of \(r\); removing the at most three exact roots of \(u(r)=0\) still leaves this many if \(R/Q\) is larger than a fixed constant. Consequently
+\[
+                     |\mathcal D|\gg R/\log N .
+\]
+Crucially, every \(r\) occurs in \(O(1)\) pairs by *actual divisor attachment* to \(u(r)\ne0\): its absolute value is \(O(R^3)\) and each \(q\) is of polynomial size \(N^\beta\). Every \(q\) occurs in \(O(1+R/q)\) pairs because the defining cubic has at most three residues. Therefore a uniform \((r,q)\in\mathcal D\) obeys
+\[
+ \Pr(r=h)\ll \frac{\log N}{R},\qquad
+ \Pr(r\equiv h\bmod \ell)\ll \frac{\log N}{\ell}
+       \quad(\ell\in\{p\}\cup\{\hbox{eligible }q\}),\qquad
+ \Pr(q=q_*)\ll \frac{\log N}{Q}.                     \tag{1}
+\]
+In the middle use at most \(1+R/\ell\) integers in the interval. This is real total-pool anticoncentration at the required primes, not a statement that the selected individual integral score is equidistributed among the later marks. It avoids the impossible requirement of filling all \((p,q)\)-residue combinations when \(p q>R\).
+
+Optional long axis: take the moving interval at \([C_1 R,(C_1+1)R]\) for a large fixed \(C_1\), so \(C(r/p)\) is strictly monotone there and \(d(c(r))/dr\gg R^2\). For an appropriate small fixed \(c_1>0\), \(|u(r)|<c_1R^3\) occupies an interval of length at most \(R/4\). Removing it discards at most \(1+R/(4q)\) members from each individual allowed residue class; choosing \(R/Q\) large leaves \(\gg R/q\) per good class. Thus \(\mathcal D\) and (1) also hold with \(|u(r)|\asymp R^3\). After excluding \(p\mid u(r)\), the axes even satisfy \(\gcd(t,u(r))\le |T_0|\), an absolute constant. The native exact \(t=p^3T_0\) automatically has this length if \(p\asymp R\).
+
+## 2. The simultaneous source-level and actual-trace checks
+
+Independently choose \(N\) pairs from \(\mathcal D\). Use all their actual positive roots and the four first roots as the original source \(A_{\rm roots}\); do not reset the row norms after discarding bad records. For a fixed chosen record, conditional on its own pair, (1) gives:
+* probability \(O(N\log N/p+N\log N/Q)=o(1)\) that another chosen group interferes with a physical root up to sign modulo either \(p\) or its own \(q\), or that its \(q\) is assigned to another group. The first block is fixed, and within-atom \(q\) tests were already used in defining \(\mathcal D\); a bad within-atom \(p\) residue has unconditional probability \(O(\log N/p)\);
+* probability \(O(N\log N/p)=o(1)\) that another record repeats **any one** of its four nonzero crossed phase coordinates (each has a bounded-degree chosen value inverse in the one parameter);
+* expected original row population \(O(1+N^2\log N/\ell)\) on either of its two used residues for each \(\ell=p,q\). Here for every non-anchored chord one variable in an independently sampled block obeys (1), and its score test has a nonzero cubic coefficient (if both endpoints come from that block, use the distinct cubic slopes at an inert prime). The \(O(1)\) completely anchored chords are harmless. Since both \(p\) and \(q\) are \(O(N^2)\), Markov at \(O((\log N)^2)\) times the original row pad discards only an expected \(o(N)\) records. The pads refer to the **same full actual source** and are not switched to crossed phase populations.
+
+The exact integer frozen tests have the same proof as before. Any polynomial equality with a moving parameter excludes \(O(1)\) values, and forbidden positive-triple representation costs \(O_\epsilon(R^{1/3+\epsilon})+R^{o(1)}\) actual parameters by the absolutely irreducible cubic and [Bombieri–Pila Theorem 5](https://people.maths.ox.ac.uk/pila/Ovals.pdf), or by the nonzero binary cubic divisor bound. Their failure probability is \(o(1)\) by the **integral** point bound in (1), not by assuming uniformity in a guessed residue fibre. None of these trims conditions on another group's random choice before applying its own estimate.
+
+Some realization therefore has \(\gg N\) good records. Their moving \(p\)-residues are private, hence the entire source has true size \(n\asymp N\). Because all physical parameters are comparable to \(R\) and the four fixed slope values and constants are positive, the actual height is \(M\asymp R\). The sixteen-way pigeonhole gives the retained \(\gg n\) broad same-sign family, with each \(q\) different and usable and with the four original reciprocal pads still governing the weights.
+
+This obtains the same local no-implication at the natural critical height. If \(p\asymp n^2\) the native depth and magnitude are respectively \(v_p(t)=3\) and \(|t|\asymp M^3\) for large good \(p\); depth one is not asserted. Even at critical height this family is only linear about the fixed first block. The original excess forces a larger phase-point budget than this example can meet; no main bound follows.
+
+[Compact integer regression](../experiments/check_support_critical_broad_crossed_trace.py) enumerates 1,042 true marked candidates in the short integer parameter interval \([32400,64800]\), without an artificially long \(pq\)-pitch. It tests 70 true pairs, retains 24 globally clean rows in the original 284-root source, and finds four distinct switched \(q\)'s with all four crossed phase coordinates separately distinct and one common quadratic character vector.
