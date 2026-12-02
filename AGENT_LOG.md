@@ -2031,3 +2031,71 @@ Updated durable files:
 
 Exploit this single-modulus identity in the final cubic completion.  There
 is no longer a separate conductor-modulus entropy to account for.
+
+
+## UPDATE — physical pair gcds give cubic CRT, stronger than conductor squares
+
+On the pure-cube unit branch, let (g_e) be the gcd of the two physical
+roots on edge (e), and (P_e) its positive cubic sum/difference score.
+
+For every complementary perfect-matching pair (e,ar e),
+[
+(g_e,g_{ar e})=1,
+]
+and
+[
+g_e^3mid P_e,qquad
+g_{ar e}^3mid P_{ar e},qquad
+P_e-P_{ar e}=pm1.
+]
+Thus one score lies in one exact CRT class modulo
+[
+(g_eg_{ar e})^3.
+]
+
+Consequently, fixing exact pair gcds (g,h) on one matching gives
+[
+oxed{
+m_{pm1;g,h}^{m(match)}
+ll
+M^eta
+left(1+rac{M^3}{(gh)^3}ight).
+}
+]
+In particular (gh>M^{1+o(1)}) makes the fixed gcd-pair fibre subpower.
+
+The prime support is also exact.  A prime divides pair gcds on:
+- one private edge if exactly two roots are divisible by it;
+- one full triangle if exactly three roots are divisible by it.
+Four roots are impossible on a unit level.  There is no non-triangular
+pair-gcd star.
+
+After deleting all triangle-prime support from the six edge gcds, the
+remaining private gcds (gamma_e) are pairwise coprime.  At each root the
+product of its incident private gcds divides that root, so
+[
+oxed{
+prod_egamma_e^2mid abcd,
+qquad
+prod_egamma_ele M^2.
+}
+]
+
+Thus the pure-cube non-triangle arithmetic is six pairwise-coprime
+edge-private **cubic** moduli with total product budget (M^2), while the
+triangle part is the single physical gcd modulus already isolated above.
+
+Durable:
+- notes/a07-unit-pair-gcd-cubic-crt.md
+- checkpoints/a07-unit-pair-gcd-cubic-crt.md
+- experiments/a07_unit_pair_gcd_cubic_crt_checks.py
+
+### Current NEXT
+
+Dyadically split the three complementary products
+[
+g_{ad}g_{bc},quad g_{cd}g_{ab},quad g_{bd}g_{ac}.
+]
+Pay any sector where the cubic CRT modulus pins a score; the genuine hard
+core is now the pairwise-primitive / small-gcd sector, where the signed A03
+annulus and both gap codes remain active.
