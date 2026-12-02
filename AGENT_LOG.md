@@ -911,6 +911,40 @@ Exact finite regression found 83 primes (pin[101,20000]) with
 (p,p+2,p+8) all prime; the sample (p=101,R=5,C=2,D=3) verifies
 the affine identities and relative-LCM ratio (216).
 
+### 28. Unequal cube-free rows have a rigid p-adic valuation triangle
+
+For (X_i=T_i-S=d_i p_i r_i^3), (d_i=arepsilon_i c_i), fix
+(ellmid c_0c_1c_2).  Since (ell<p_i), write
+[
+e_i=v_ell(c_i)in{0,1,2},qquad
+w_i=e_i+3v_ell(r_i).
+]
+Then (v_ell(X_i)=w_i).  Whenever (e_i
+e e_j), the two valuations
+are distinct modulo 3, so
+[
+v_ell(T_i-T_j)=min(w_i,w_j).
+]
+
+If ((e_0,e_1,e_2)) is a permutation of ((0,1,2)), the three (w_i)
+are pairwise distinct.  The fixed outer score differences must have exactly
+two equal minimal (ell)-adic valuations, on the two edges incident to
+the unique minimum row; the opposite edge has strictly larger valuation.
+The minimum also fixes that row's (v_ell(r_i)).
+
+This is a new exact outer-triple filter for the unequal-cube-free branch.
+It does not itself give a power saving: the next step is to accumulate the
+local patterns over the prime support of (c_0c_1c_2), or reduce to the
+pairwise-coprime coefficient case.
+
+Durable:
+- `notes/a04-cube-free-valuation-tournament.md`
+- `checkpoints/a04-cube-free-valuation-tournament.md`
+- `experiments/a04_valuation_tournament.py`
+
+Exact regression: five valuation patterns pass, including all three
+permutations of the strict ((0,1,2)) pattern.
+
 ## ABSORBED CROSS-WORKSTREAM RESULTS
 
 ### A02
