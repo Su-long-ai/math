@@ -215,3 +215,36 @@ References:
 - [A01 light-cone factorization](https://github.com/Su-long-ai/math/blob/research/a01-signed-dispersion/notes/a01-light-cone-factorization.md)
 - [A03 bounded-degree resultant trackers](https://github.com/Su-long-ai/math/blob/research/a03-resultant-energy/notes/a03-bounded-degree-resultant-trackers.md)
 - [Integrator mutual translation rigidity](https://github.com/Su-long-ai/math/blob/main/notes/integrator-mutual-row-potential-translation-rigidity.md)
+
+
+## 7. B09 paired phase aligned with A01 cross-row carries
+
+For a four-root record in B09's orientation, the original A01 cross chords occupy rows \(g\) and \(-\rho\) with exact carry \(t\); the reversed pair occupies row \(\rho\) with carry \(-t\). This is the precise four-root switch geometry, not the full eight-root A04 covariance.
+
+The paired cofactor phases are
+\[
+\lambda=\Omega/g,\qquad \mu=\Omega^\times/\rho,
+\]
+with
+\[
+\lambda=\alpha-\alpha^{-1},\quad
+\mu=\beta-\beta^{-1},\quad
+\Omega+\Omega^\times=a_3(x-w)(y-z)(x+w-y-z).
+\]
+On every fixed nonzero \((g,\rho,S)\) slice, B09's bounded-fibre colouring and monomial-unitary Jacobi kernel yield
+\[
+|K_{g,\rho,S}|\le\sqrt{A_{g,\rho,S}B_{g,\rho,S}},
+\]
+where
+\[
+A_{g,\rho,S}=\sum_{r\in\mathcal R_{g,\rho,S}}|c_x|^2|c_w|^2,\qquad
+B_{g,\rho,S}=\sum_{r\in\mathcal R_{g,\rho,S}}|c_y|^2|c_z|^2.
+\]
+There is no factor 24 and the estimate remains valid for the incomplete physical support with rank-one endpoint coefficients. The \(S=0\) resonance is excluded on the current generic cell by the \(h\)-unit cleanup.
+
+Thus the remaining aggregate to prove is
+\[
+\sum_{g,\rho,S}\frac{\sqrt{A_{g,\rho,S}B_{g,\rho,S}}}{N_gN_{-\rho}}
+\ll n^{-1+o(1)}.
+\]
+This four-root result does not yet bound the full eight-root A04 covariance. The current B09 test script should skip \(\delta=0\) before invoking its nonzero-level helper; after that domain filter, the remaining regression passes.

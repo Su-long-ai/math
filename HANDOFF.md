@@ -1,37 +1,40 @@
-# HANDOFF — 2026-12-02 integrator takeover
+# HANDOFF — 2026-12-02 main integrator (current)
 
-Read first: [integrator synthesis](checkpoints/integrator-main-agent-synthesis-2026-12-02.md), then [cofactor/row-color Jacobi bridge](notes/integrator-cofactor-row-color-jacobi-bridge.md), then [exact two-transition cycle code](notes/integrator-two-transition-cycle-code.md).
+Read first:
+1. Main synthesis: checkpoints/integrator-main-agent-synthesis-2026-12-02.md
+2. Traversal-signed two-transition cycle code: notes/integrator-two-transition-cycle-code.md
+3. Cofactor / row-color Jacobi bridge: notes/integrator-cofactor-row-color-jacobi-bridge.md
+4. Shared-anchor jet rigidity: notes/integrator-shared-anchor-commutator-jet-rigidity.md
+5. Common-selector noncommuting witness: notes/integrator-common-selector-noncommuting-cycle-witness.md
+6. B03 fixed-anchor lift-pair checks: experiments/integrator_b03_fixed_anchor_lift_pair_checks.py
+7. B04 pure-cube identity control: experiments/integrator_b04_coprime_subgroup_identity_checks.js
+8. B09 paired cofactor phase bridge on research/aux-b09-anchored-conic-incidence
+9. Main B10 fixed-shape audit correction: notes/integrator-b10-fixed-shape-lift-audit-correction.md
 
 The unrestricted target remains OPEN:
 \[
 E_8(P,A)\ll_{P,\varepsilon}M^\varepsilon |A|^5.
 \]
 
-The maximal-band route still supplies one genuine \((p,t)\) cell, \(p\mid t\ne0\), with tiny original first-prime rows, a common primitive determinant \(T\), a common lifted-root shift, and a superlinear packing of edge-disjoint fully rainbow physical cycles. Carry-only phases telescope. A08 rules out sublinear fixed-ratio and fixed-\((p,t,T,\eta)\) matching claims; the additional cycle-rich structure is essential.
+## Current structural state
 
-New exact interface: on an oriented cycle edge \(r_i=(X_i,X_{i+1},c_i,d_i)\),
-\[
-u_i=P(X_{i+1})-P(d_i),\quad
-v_i=P(X_i)-P(c_i),\quad
-\Sigma_i=u_i+v_i,
-\]
-with \(v_i-u_i=t\). Thus the edge is a fixed-lag pair in one cross-transition residue row \(\rho_i\), with exact midpoint lift \(\theta_i\):
-\[
-u_i=\widetilde\rho_i+pk_i,\quad
-v_i=\widetilde\rho_i+pk_i',\quad
-k_i'-k_i=t/p,\quad
-\Sigma_i=2\widetilde\rho_i+p(k_i+k_i').
-\]
-For adjacent edges,
-\[
-2(P(d_i)-P(c_{i+1}))
-=\Sigma_{i+1}-\Sigma_i+2t.
-\]
-After removing finitely many small roots, \(P\) is injective on the retained positive support, so the exact companion difference is nonzero and fixed \((\Sigma_i,\Sigma_{i+1})\) has a divisor-sized two-edge fibre. Its residue may still vanish modulo \(p\), so adjacent cross-transition rows may repeat; that two-edge zero-residue branch remains open. A single-edge cross-transition row \(\rho_i=0\) has only \(O(M^{o(1)}n(1+M/p))\) records and can be removed. The cross-transition row \(\rho_i\) is not the original first-prime row \(g_i\); no tiny-row bound for \(\rho_i\) is currently known.
+- A05 supplies a superlinear packing of edge-disjoint, fully rainbow **even** cycles in its native bipartite graph. Traversal signs alternate, \(t_i=(-1)^{i-1}\sigma t\).
+- Each packed cycle is rainbow in the cross-transition row \(\rho\), exact midpoint \(\Sigma\), and tangent-refined \((\Omega/g,\ell)\). Same-\(\rho\) records across different cycles are disjoint in all four physical roots.
+- B03's fixed-anchor exact lift-pair label \((k,m,U,V)\) has local fibre at most four; this is a new low-conflict label, but its global role is recurrence across anchors/cycles, not an extra colour inside one simple cycle.
+- B04's common-selector triangle pair has exact \((p,t,T,\eta)\) and nonzero commutator, but it is odd, has reused physical roots, and is not at A05 critical scale. Its pure-cube identity pair has high height and one shared root but fails common exact selectors.
+- B08.20 is a high-height, fixed-lift, two-channel-rainbow matching; local spread does not force cycles.
+- B09's no-loss paired Bessel estimate is valid on each \((g,\rho,S)\) four-root slice, aligned with A01 rows \(g,-\rho,\rho\) and carries \(t,-t\). The global endpoint-energy sum with \(1/(N_gN_{-\rho})\) remains open.
+- B10's current compatibility script has a false pairwise-exclusion assertion; the weaker no-complete-alternate-edge conclusion survives this finite fixture.
 
-Next priority: prove a weighted fixed-lag same-row transition estimate on these actual cycle edges, retaining \(\theta_i\), the original \(1/N_{g_i}\) normalization, and physical rank-one coefficients. In parallel, couple B01's phase/lift spread, B02's exact digit \(t/p=UQ-JV\), and B04's conic holonomy without replacing actual roots by independent modular lifts. B10's abstract zero-mode example remains a mandatory warning.
+## Next work
 
-A01–A09 remain separate owner branches; auxiliary B01–B10 own their own output directories. Main alone updates global HANDOFF/STATUS. Do not merge divergent branches wholesale. The scalar eighth remains OPEN; no auxiliary local result is a global proof by itself.
+1. Prove the B09/A01 global endpoint-energy bound, retaining \(1/(N_gN_{-\rho})\).
+2. Express the shared-anchor return-jet invariant as a bounded-degree function of A05's exact two-increment/turn-cofactor code; use the support curve-avoidance theorem to force a noncollinear triple in the actual even-cycle family.
+3. Use B03's fixed-anchor lift-pair bound to force global variation of \((U,V)\) across cycles through an anchor, keeping exact \(t\) fixed.
+4. Close A05/A02's affine-center \(\beta=0\) aggregation without dropping the exact \(W_\square\) lift.
+5. Correct B10's pairwise alternative-root assertion and B09's nonzero-level test filter.
+
+Do not restart carry-only cycle phases, arbitrary rank-one chirp bounds, generic unweighted conic incidence, or abstract \(L^2\) alone. Main alone updates global HANDOFF/STATUS; owner branches keep their own logs. No local or auxiliary result by itself closes the scalar eighth.
 
 ---
 

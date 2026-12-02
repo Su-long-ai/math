@@ -363,3 +363,42 @@ These are regression controls, not asymptotic proofs. The workflow now runs both
 ## 13. Common-selector noncommutativity is now a mainline regression
 
 The B04 common-selector checkpoint is selectively integrated as `notes/integrator-common-selector-noncommuting-cycle-witness.md` and `experiments/integrator_b04_common_selector_commutator_checks.js`. It records the exact (P=X^3+X), (p=20231), (t=2p), (T=p), (eta=0) witness with (kappa_2=728). The CI regression deliberately retains the limitations: length-three cycles, five-root cross-cycle intersection, and (M=50\ll p). The separate pure-cube identity control remains in CI. The next B04 target is now narrower: obtain even A05 cycles, progressively reduce cross-cycle root reuse, and move the common-selector witness to the critical scale while retaining a nonzero commutator jet.
+
+## 14. B08/B09/B10 integration and exact next inequality
+
+### B08.20 matching-only control
+
+The latest B08 A08.20 exhaustive join yields 392 exact-level supports and 1,568 orientations at \(p=T=478801\). Its high-high subfamily has 223 physical supports, both switch heights at least \(\sqrt p/4\), distinct colours in both channels, and exact lift \((U,V)=(0,-1)\), but the supports are pairwise root-disjoint. This is a matching-only family. Therefore height, fixed exact lifts, and two-channel rainbow colours do not alone force the cycle-rich overlap needed by A05.
+
+### B09.6: the paired Bessel estimate is aligned with A01's actual cross-row carry
+
+For a four-root record, B09 identifies the A01 cross chords in original rows \(g\) and \(h=-\rho\) with carry \(t\), and the reversed pair in row \(\rho\) with carry \(-t\). Thus the B09 switch is a genuine four-root A01 cross-row zero-sum lift configuration, not an arbitrary modular line. It is still only the four-root slice; it is not the full eight-root A04 covariance.
+
+The local no-loss estimate on each fixed \((g,\rho,S)\) slice is
+\[
+|K_{g,\rho,S}|
+\le \sqrt{A_{g,\rho,S}B_{g,\rho,S}},
+\]
+where
+\[
+A_{g,\rho,S}=\sum_{r\in\mathcal R_{g,\rho,S}}|c_x|^2|c_w|^2,\qquad
+B_{g,\rho,S}=\sum_{r\in\mathcal R_{g,\rho,S}}|c_y|^2|c_z|^2.
+\]
+The exact remaining global target, with the original row weights retained, is
+\[
+\boxed{
+\mathcal E_{\rm end}:=
+\sum_{g,\rho,S}
+\frac{\sqrt{A_{g,\rho,S}B_{g,\rho,S}}}{N_gN_{-\rho}}
+\ll n^{-1+o(1)}.
+}
+\]
+The \(S=0\) Jacobi resonance is excluded on the current generic cell by the \(h\)-unit cleanup. This endpoint-energy inequality is the next concrete subproblem; the local Bessel estimate already handles incomplete physical support and has no factor 24.
+
+**Regression note:** the latest B09 test script currently feeds \(\delta=0\) records into a helper explicitly testing the nonzero-level case, and fails at that assertion. Adding the zero-level filter before the nonzero-level assertion makes the rest of the regression pass. B09 should update the test to separate the zero and nonzero levels; this is a test-domain bug, not a refutation of the nonzero-level Bessel estimate.
+
+### B10 fixed-shape audit correction
+
+The B10 compatibility script's line-492 assertion that no two of three alternative roots can simultaneously be physical is false. At B08 anchor index 223, the alternative residues are \((49026,21557,17957)\bmod51343\), with physical membership \((0,1,1)\) and lifts 72900, 69300 for the latter two. Exhaustion still finds no anchor with all three alternatives, so only the weaker no-complete-alternate-edge conclusion survives. The main correction note and exact regression record this counterexample. B10 should remove the pairwise assertion and retain the no-full-edge test.
+
+The unrestricted scalar eighth remains **OPEN**.

@@ -179,3 +179,24 @@ No primary-owner files or global \`STATUS.md\`/\`HANDOFF.md\` were edited.
 ## Mainline scale audit
 
 The union of the two displayed cycles' physical roots has 13 elements and maximum root 50, while (p=20231). Thus this is a small exact modular witness, not a critical (M\asymp p\asymp n^2) family. Its full physical root sets intersect in five elements, not only the shared graph anchor. These limitations are part of the regression contract and must not be silently dropped.
+
+
+## 6. Jet-invariant values for the common-selector witness
+
+For the B04 common-selector witness, the return-germ coefficients are
+\[
+(\lambda_F,A_F)=(4810,5110),\qquad
+(\lambda_G,A_G)=(1314,19291)\pmod{20231}.
+\]
+Using the invariant from (2),
+\[
+I(F)=\frac{A_F}{\lambda_F(1-\lambda_F)}=4588,\qquad
+I(G)=\frac{A_G}{\lambda_G(1-\lambda_G)}=17340.
+\]
+The quadratic commutator identity factors as
+\[
+\kappa_2(F,G)
+=(1-\lambda_F)(1-\lambda_G)\bigl(I(G)-I(F)\bigr)
+=728\pmod{20231}.
+\]
+Thus this exact common-selector witness also explicitly shows that the non-unit tangent invariant \(I\) is not forced to be constant by the selectors alone. Its odd-cycle and root-overlap limitations remain as recorded in the witness note.

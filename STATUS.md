@@ -1,13 +1,23 @@
 # STATUS
 
-## Latest integrator checkpoint — 2026-12-02
+## Latest integrator checkpoint — 2026-12-02 (main head 57be862; latest B03/B04/B08/B09/B10 catch-up)
 
-[Main-agent synthesis and exact next frontier](checkpoints/integrator-main-agent-synthesis-2026-12-02.md). The maximal-excess route is now a one-prime/one-carry cell with tiny rows, a fixed primitive determinant \(T\), a common lifted-root shift, and a packing of edge-disjoint fully rainbow cycles. Carry-only cycle phases telescope and are closed. The new [cofactor/row-color Jacobi bridge](notes/integrator-cofactor-row-color-jacobi-bridge.md) gives \(\Omega/g\equiv j/j'-j'/j\pmod p\), reducing each fixed phase ratio to at most two gap ratios. A08's affine critical-height family shows that one such ratio can still support linearly many records with distinct row colors and distinct integer \(\Omega\); only superlinear reuse or aggregate signed correlation is a viable target. A08 also survives the fixed-\(T\)/common-lift selections at \(n^{1-o(1)}\) scale as a root-disjoint matching, so the superlinear rainbow-cycle structure is the additional feature that must be exploited. The scalar eighth remains **OPEN**. The current live interface is the weighted fixed-lag same-row operator \\(B_{\\rho,\\rho}(t/p)\\) on A05's cycle-selected records: retain exact midpoint lift \\(\\theta\\) (equivalently \\(\\Sigma\\)), original \\(1/N_g\\), physical rank-one endpoint coefficients, and common exact \\((p,t,T,\\eta)\\). After conflict thinning and the Janzer upgrade, same-\\(\\rho\\) interactions are only cross-cycle and root-disjoint; each cycle is also rainbow in B04's tangent-refined color \\((\\Omega/g,\\ell)\\). Main added a shared-anchor commutator jet rigidity lemma; the exact common-\\((p,t,T,\\eta)\\) two-cycle lift and signed cancellation remain open. A06 has closed all split rational-infinity elliptic patterns; A08's depth-one \\(g=h=1\\) family still has bounded projective-slope fibres.
+[Main-agent synthesis and exact next frontier](checkpoints/integrator-main-agent-synthesis-2026-12-02.md). The unrestricted scalar target
+\[
+E_8(P,A)\ll_{P,\varepsilon}M^\varepsilon |A|^5
+\]
+remains **OPEN**.
 
+The current maximal-band route has one exact nonzero \((p,t)\) cell, common primitive determinant \(T\), common lifted-root shift, and a superlinear packing of edge-disjoint fully rainbow even cycles in A05's bipartite graph. Traversal carries alternate \(+t,-t\). Each cycle can be rainbow in the cross-transition row \(\rho\), exact midpoint \(\Sigma\), and tangent-refined \((\Omega/g,\ell)\). B03 now gives a fixed-anchor exact lift-pair fibre of at most four and a fixed-carry pure-cube exceptional bound \(n^{1+o(1)}\); the all-carry aggregate can still be quadratic.
 
-New branch catch-up (2026-12-02): B03 now proves a global fixed-anchor exact-lift-pair fibre of at most four and an (n^{1+o(1)}) fixed-carry bound for its pure-cube moving-exceptional component; its all-carry aggregate can still be quadratic, so exact (t) is essential. B04 supplies a high-height shared-anchor pure-cube identity pair, but it fails common exact (t,T,\eta), making the common-selector condition essential. B02's fixed-phase depth-one positive-root family is a matching, not a cycle-rich counterexample. Support integration supplies a two-increment path code, curve avoidance, and prescribed physical turn moduli. The next global target is to pull the shared-anchor return-jet invariant back to a bounded-degree curve in that same exact turn code. B04 has now produced a finite generic-cubic pair of shared-anchor cycles with common exact (p,t,T,eta) and nonzero commutator coefficient 728, but the witness is length three, reuses five physical roots across cycles, and has M much smaller than p; the even-cycle, root-private, critical-scale extension remains OPEN. The main scalar eighth remains OPEN.
+B04 has both controls: a high-height pure-cube identity pair with distinct edgewise \(t_i,T_i\), and a generic-cubic common-selector pair with \(p=20231,t=2p,T=p,\eta=0\) and nonzero commutator \(728\). The latter is only an odd length-three, root-overlapping finite witness, not an A05 even-cycle aggregate. B08.20 shows high-height fixed-lift rainbow supports can still be a matching. B09 aligns its paired switch with A01's cross-row carries and gives a no-loss local Bessel estimate; the remaining target is the global endpoint energy
+\[
+\sum_{g,\rho,S}\frac{\sqrt{A_{g,\rho,S}B_{g,\rho,S}}}{N_gN_{-\rho}}
+\ll n^{-1+o(1)}.
+\]
+B10's compatibility script has a false pairwise-exclusion assertion; the weaker no-complete-alternate-edge claim survives.
 
-The mainline regression suite now also runs the B03 fixed-anchor lift-pair/K=0 controls and the B04 pure-cube shared-anchor identity negative control; these preserve the exact positive and negative fixtures while the common-selector jet bridge remains open.
+**Live priorities:** (1) prove the B09/A01 global endpoint-energy bound; (2) pull the B04 shared-anchor jet invariant back to A05's exact two-increment/turn-cofactor code and force variation on the actual even-cycle family; (3) exploit B03's fixed-anchor lift-pair labels globally; (4) close A05/A02's affine-center \(\beta=0\) aggregation.
 
 Last updated: 2026-12-02 (UTC+8)
 
