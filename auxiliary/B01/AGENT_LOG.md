@@ -147,3 +147,71 @@ This splits any hypothetical superlinear cell into two live interfaces:
 The A08.20 high-height regression is phase-rich (392 directions and 392 phases) with U=0,V=-1 fixed. A08.17 is phase-poor (one direction/phase) with U fixed and V varying. Both are only linear, so they test the boundary but do not settle either interface.
 
 The dichotomy is proved; the transfer to signed cancellation or a charged two-anchor cycle bound remains OPEN. Next: test the two consecutive records around a shared physical root, keeping both (U,V) pairs and the actual endpoint windows.
+
+
+## 8. Low-height exact-line labels acquire a cycle voltage
+
+The old low-height union bound pays (H^2) primitive directions and
+(O(1+HM/p)) exact line lifts (U) per direction.  The difficult
+(H^3M/p) term is therefore exactly the freedom of those integer lifts.
+
+For one native A05 edge put
+[
+r=C-D,qquad j=A-B,qquad h=j-r.
+]
+A chosen primitive low direction ((k,m)) and its exact lift satisfy
+[
+kj-mr=pU.
+]
+Hence
+[
+(k-m)r+kh=pU.
+]
+On an actual bipartite cycle, with traversal signs (arepsilon_i),
+the graph gaps telescope:
+[
+sum_iarepsilon_i r_i=0.
+]
+Therefore the exact line labels obey
+[
+oxed{
+psum_iarepsilon_irac{U_i}{k_i-m_i}
+=
+sum_iarepsilon_irac{k_i h_i}{k_i-m_i}.
+}
+]
+This is an exact rational identity, not a mod-(p) reduction.
+
+In the same-direction case it becomes
+[
+ksum_iarepsilon_i h_i
+=
+psum_iarepsilon_i U_i.
+]
+If the whole even cycle lies on one exact line ((k,m,U)), then
+(sum_iarepsilon_i U=0) and consequently
+[
+sum_iarepsilon_i h_i=0.
+]
+
+This gives the first explicit multi-edge coupling between the line-lift
+variable responsible for the (H^3) loss and A05's already-rainbow exact
+ordinary-defect colour.  It also explains why A08.17 does not refute a
+cycle-based improvement: its sharp common-selector exact-line family is a
+matching.
+
+Durable:
+- `auxiliary/B01/checkpoint-08-low-height-cycle-line-voltage.md`
+- `auxiliary/B01/b01_low_height_cycle_voltage_checks.py`
+
+The exact integer regression fixture has been corrected and independently
+rechecked.
+
+### Next
+
+Do not try to improve the (O(n)) single-line fibre.  Instead test whether
+the small-coefficient cycle relation above gives subpower closing
+multiplicity on the fully-rainbow A05 cycle packing, or construct a genuine
+superlinear cycle-rich low-height family satisfying it.  Preserve (U);
+reducing the line equation modulo (p) erases the variable responsible for
+the current (H^3) threshold.
