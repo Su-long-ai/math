@@ -78,18 +78,19 @@ a contradiction.
 
 Thus the fixed-companion reflection branch has no positive physical lift on this fixture. This statement is deliberately narrower than B04's fixed-\((\alpha,L)\) correspondence: B04 varies the companion chord with its branch and is not classified by this reflection argument.
 
-## 4. B04's fixed-\((\alpha,L)\) alternative branch is also absent from this root set
+## 4. B04's fixed-\((\alpha,L)\) alternative branch has no lift for any anchor in this root set
 
-This is a separate test of B04's actual correspondence, not the fixed-companion reflection above. For each B08 record, orient
+This is a separate test of B04's actual correspondence, not the fixed-companion reflection above. Orient each undirected cycle edge along
 \[
-(X_i,X_{i+1},c_i,d_i)=(x,y,z,w).
+1\to8\to100\to158\to123\to181\to7\to21\to1.
 \]
-Then
+If this reverses a stored record, reverse both chord pairs; its exact scalar becomes \(-t\), but it remains \(0\bmod p\), which is all the modular correspondence uses in this test.
+
+For an oriented edge \((X_i,X_{i+1},c_i,d_i)=(x,y,z,w)\), set
 \[
-r=y-x,\quad
-\alpha=(w-z)/r,\quad L=(z-x)/r
+r=y-x,\quad \alpha=(w-z)/r,\quad L=(z-x)/r.
 \]
-are exactly B04's fixed-shape coordinates. With \(P(X)=X^3\), set
+These are B04's fixed-shape coordinates. With \(P(X)=X^3\), put
 \[
 A_1=2\alpha L+\alpha^2-1,\quad
 A_2=3\alpha L^2+3\alpha^2L+\alpha^3-1,
@@ -97,7 +98,7 @@ A_2=3\alpha L^2+3\alpha^2L+\alpha^3-1,
 \[
 W=3x,\qquad \Delta=3r.
 \]
-All calculations below are modulo \(p=51343\). The actual edge satisfies
+All calculations are modulo \(p=51343\). The actual edge satisfies
 \[
 A_2\Delta^2+3A_1W\Delta+3(\alpha-1)W^2=0,
 \]
@@ -105,26 +106,27 @@ and \(A_2\ne0\) in all eight cases. The other root is
 \[
 \Delta_*=-3A_1WA_2^{-1}-\Delta,\qquad r_*=\Delta_*/3.
 \]
-It produces the same fixed-\((\alpha,L)\) shape at the same anchor, with alternative residues
+It yields the alternative next endpoint and companion roots
 \[
 X_{i+1,*}=x+r_*,\quad c_*=x+Lr_*,
 \quad d_*=x+(\alpha+L)r_*.
 \]
+In the pure-cube split stratum these are fixed scalar multiples of the anchor \(x\). The table records those three multipliers:
 
-| record \((x,y,z,w)\) | \((\alpha,L)\) | \(A_2\) | \((X_{i+1,*},c_*,d_*)\bmod p\) |
-|---|---:|---:|---:|
-| (8,1,69,171) | (36659,7326) | 27702 | (27894,36953,24870) |
-| (8,100,251,278) | (41856,17303) | 37843 | (1203,33281,42417) |
-| (158,100,155,176) | (13278,27442) | 13646 | (10133,16260,28868) |
-| (158,123,34,138) | (26402,39611) | 45212 | (24918,5890,12549) |
-| (123,181,9,206) | (22134,35407) | 11894 | (2859,24138,19169) |
-| (181,7,292,287) | (3836,38064) | 49007 | (25065,10099,49094) |
-| (21,7,121,186) | (47671,21997) | 35007 | (37949,29616,3697) |
-| (21,1,63,170) | (23099,35938) | 33141 | (7439,19311,41456) |
+| oriented edge | sign of exact level | \((\alpha,L)\) | \(A_2\) | alternative multipliers \((X_{i+1,*},c_*,d_*)/x\bmod p\) |
+|---|---:|---:|---:|---:|
+| \(1\to8\) | - | (36659,7359) | 11590 | (38234,48351,19341) |
+| \(8\to100\) | + | (41856,17303) | 37843 | (12387,9277,27422) |
+| \(100\to158\) | - | (13278,10624) | 8898 | (44178,10086,49860) |
+| \(158\to123\) | + | (26402,39611) | 45212 | (189,2134,36782) |
+| \(123\to181\) | + | (22134,35407) | 11894 | (19740,17858,43297) |
+| \(181\to7\) | + | (3836,38064) | 49007 | (894,2087,38997) |
+| \(7\to21\) | - | (47671,33019) | 42850 | (15118,42921,35080) |
+| \(21\to1\) | + | (23099,35938) | 33141 | (5926,13230,45710) |
 
-None of the 24 alternative residues belongs to \(A\bmod p\). Therefore the second fixed-\((\alpha,L)\) branch has no physical root-set lift on any of these eight records. This is a direct B04-correspondence regression on actual integer records, and is stronger than merely testing the fixed-companion reflection.
+For **each** of these eight shapes, exhaust all 300 possible anchors \(x=300i\in A\). There is no \(i\in\{1,\ldots,300\}\) for which all three alternative residues lie in \(A\bmod p\). Thus no alternative fixed-\((\alpha,L)\) edge can be realized with all four roots in \(A\), for any anchor in this particular root set.
 
-It is still only an **edge-local finite control**. The B08 graph cycle is undirected, and this calculation does not produce a common directed A05 cycle or prove that all identity components are excluded in a superlinear maximal-band family. It is a negative control for future B04 exact-lift arguments, not a replacement for composing one actual A05 cycle.
+This is stronger than checking only the original anchor of each edge, but remains a finite incidence result for one root set. The cycle is undirected, and the chosen orientation has edge levels \(\pm t\); this is **not** a common exact-\(t\), common-\(T\) A05 cycle. It is a modular B04-correspondence negative control, not an asymptotic identity-component exclusion.
 
 ## 5. Regression and consequence
 
