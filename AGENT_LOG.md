@@ -846,6 +846,41 @@ The coefficient obstruction and the \(q_0=0\) positivity branch passed an exact-
 
 ### UPDATED NEXT
 
-Classify the at-most-two reducible center curves per source. Their factorization is linear in \(z\): either integer divisibility restricts \(H\) to divisor-many values, or a polynomial branch \(z(H)\) of degree two remains. On that branch \(q_1(H)\) is also quadratic; the two pair-gap squares are quadratic polynomials. If either is nonsquare, the conic point bound is target-scale; if both are squares, all four roots are affine in \(H\). At least one coordinate varies nontrivially with \(H\), so its intersection with \(A\) has at most \(n\) points; this branch is also pointwise target-scale. A09's global line-pair theorem is not used for source-to-target pairs.
+The reducible center curves are now classified and the local per-source, per-\((u,\Theta)\) continuation bound is target-scale in every case. The only remaining issue is aggregation over all center buckets for each source, then over sources, using A02's hybrid exact-shift energy without losing the physical \(\beta=0\) value.
 
-Then use the per-source center-fibre estimate with A02's hybrid exact-shift energy. The global \(\beta=0\) aggregation remains OPEN.
+## 2026-12-02 integration — reducible center curves classified
+
+### PROVED — every fixed center bucket is target-scale
+
+When the center-curve discriminant is square, each nonvertical component is linear in \(z\), and its coefficient divides \(H^2-S^2\). Integer points therefore split into:
+- a divisor branch, where \(H-S\) or \(H+S\) divides a fixed nonzero endpoint remainder; or
+- a polynomial graph \(z=Q(H)\).
+
+The highest-degree part of the exact center equation is
+\[
+\frac{3H^2}{S^2}\left(z-\frac{H^2}{6}\right)^2,
+\]
+so every polynomial branch has
+\[
+Q(H)=H^2/6+aH+b.
+\]
+The cubic terms cancel in \(q_1(H,Q(H))\), making both \(q_1\) and \(\Tau_1\) quadratic. The two physical pair-gap squares are therefore quadratic polynomials \(G_U(H),G_V(H)\).
+
+If either gap polynomial is nonsquare, its conic has \(O(M^{1/2+o(1)})=n^{1+o(1)}\) integer points. If both are rational squares, all four target roots are affine functions of \(H\). At least one is nonconstant; its intersection with \(A\) has at most \(n\) points. Thus this branch is also pointwise target-scale. No global A09 line-pair theorem is used for a source-to-target pair, since the fixed source need not lie on the target line.
+
+Combined with the nonsquare-discriminant degree-\(\ge4\) curve bound, this proves
+\[
+\#\{\text{targets for fixed source},u,\Theta\}\ll n^{1+o(1)}
+\]
+for every center bucket, including the at-most-two reducible buckets per source.
+
+### DURABLE FILES
+
+- notes/a05-affine-center-discriminant-sparsity.md
+- notes/a05-affine-center-reducible-curve-classification.md
+- checkpoints/a05-affine-center-reducible-curve-classification.md
+- experiments/a05_affine_center_branch_checks.py
+
+### NEXT
+
+Aggregate this per-source, per-center target-scale fibre estimate over all \(u=\Delta\Sigma\) and \(\Theta_{\mathbf Q}\), then over sources, while retaining A02's hybrid exact-shift \(L^2\) energy and the physical \(\beta=0\) evaluation. The local geometry is now closed; the global signed aggregation is still OPEN.
