@@ -90,6 +90,14 @@ def build_records(n, p, base_t, max_cycle_length):
             raise AssertionError("first-switch row identity")
         if g2 != (cubes[y] - cubes[w]) % p:
             raise AssertionError("crossed-switch row identity")
+        # Full local first-prime generic package used by the main branch.
+        h = x - y - z + w
+        q = x*x - y*y - z*z + w*w
+        R = (x - y) * (x - z) * (w - y) * (w - z)
+        Delta = j * jp * ((z + w) - (x + y))
+        Omega = j * (z*z + z*w + w*w) - jp * (x*x + x*y + y*y)
+        if any(v % p == 0 for v in (h, q, R, Delta, Omega)):
+            continue
         alpha, ha = projective_height(j, jp, p)
         beta, hb = projective_height(k, ell, p)
         eligible.append({
