@@ -1819,3 +1819,80 @@ If not, freeze/reuse one composite triangle modulus and attach it to the
 existing derivative-conductor/composite-prefix machinery.  If yes, record
 the exact modulus-entropy obstruction and continue on the star/private
 reciprocal lanes.
+
+
+## UPDATE — superlinear pure-cube triangle mass forces rich modulus reuse
+
+The record-dependent composite triangle modulus does not need to be frozen
+one value at a time.
+
+For exact triangle gcd (G), define
+[
+N_G=#{xin A:Gmid x},
+qquad
+C_G=#{xin A:x^3equivpm1pmod{G^3}}.
+]
+The triangle cell satisfies
+[
+m_Gll M^eta N_GC_G,
+]
+and both divisor-incidence marginals have only linear total mass:
+[
+sum_GN_G, sum_GC_Gll M^eta n.
+]
+
+Thus if a retained triangle branch has total mass (T), dyadic
+pigeonholing yields a modulus family (mathcal G) with
+[
+N_Gasymp U,quad C_Gasymp V,
+]
+such that
+[
+|mathcal G|UVgg M^{-eta}T,
+]
+and therefore
+[
+U,Vgg M^{-eta}T/n,
+qquad
+|mathcal G|ll M^eta n^2/T.
+]
+
+For a superlinear
+[
+Tge n^{1+delta},
+]
+this becomes
+[
+N_G,C_Gge n^{delta-o(1)},
+qquad
+|mathcal G|le n^{1-delta+o(1)}.
+]
+Combining with the triple-gcd cutoff also gives
+[
+Gle n^{(2-delta)/3+o(1)}.
+]
+
+So the remaining pure-cube triangle obstruction is not arbitrary
+record-by-record modulus entropy.  It is a sublinear family of small
+composite moduli, each simultaneously rich in:
+- zero roots modulo (G);
+- cubic unit-root classes modulo (G^3).
+
+This also proves that directly freezing one modulus is the wrong use of
+main's composite-prefix theorem.  The correct successor is an aggregated
+modulus incidence / large-sieve theorem on this rich family.
+
+Durable:
+- notes/a07-rich-triangle-modulus-reuse.md
+- checkpoints/a07-rich-triangle-modulus-reuse.md
+
+### Current NEXT
+
+Test the rich family
+[
+|mathcal G|le n^{1-delta+o(1)},quad
+N_G,C_Gge n^{delta-o(1)}
+]
+against existing sparse-moduli/large-sieve inputs from A04/A09.  The
+modulus here is genuinely physical ((G) and (G^3)), so unlike the old
+achieved-resultant attempt there is no denominator mismatch.
