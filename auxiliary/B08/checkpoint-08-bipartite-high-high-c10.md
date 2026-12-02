@@ -128,6 +128,16 @@ Thus the cycle is not a repeated fixed-slope branch.
 
 Every selected physical point \((W,W')=(3D,3C)\) satisfies the actual B04 switch conic. The ten conic residuals are zero, and the tangent denominators \(Q'\) are all nonzero, so the local branches are unramified at these points.
 
+The support two-switch note's anchor discriminant is also nonzero at all ten points. For \(P=X^3+X\), its \(w_0=D,\ K=1\) specialization is
+\[
+D_\alpha(D)=(\alpha-1)\{3(\alpha^2+\alpha+1)D^2-(\alpha^3-4)\}.
+\]
+The ten values are
+\[
+(10169,8290,5603,11359,15571,5467,15565,63,19654,8819)\pmod p.
+\]
+Thus all ten points lie on nonexceptional geometrically irreducible conic branches, not on the identically split \(K=0,\ \alpha^2+\alpha+1=0\) exceptional branch.
+
 ## 4. Five independent rainbow colors and the integer cofactor
 
 Across the ten edges, each of the following five B04 colors is separately injective:
