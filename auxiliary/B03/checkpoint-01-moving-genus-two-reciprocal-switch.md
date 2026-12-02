@@ -172,22 +172,31 @@ The leading coefficient of \(\Sigma(r)\) in (B03.8) is
 \]
 Thus \(\Sigma(r)\) is always a genuine cubic, not merely a nonconstant polynomial of degree at most three. Every prescribed residue \(\Sigma_0\) meets each rational branch in at most three radii.
 
-There is also an arithmetic height consequence. Choose centered integer lifts \(\widetilde m,\widetilde n_0\) of \(m,n_0\). If
+The slope-pair locus is the projective Fermat cubic
 \[
-2H^3+1<p,\qquad |\widetilde m|,|\widetilde n_0|\le H,
+\mathcal E:\quad M^3-N^3=Q^3.
 \]
-then the congruence \(m^3-n_0^3=1\pmod p\) is an integer equality. Factoring gives
+By Fermat's theorem for exponent three (Euler's classical descent), its only rational points are
 \[
-(\widetilde m-\widetilde n_0)
-(\widetilde m^2+\widetilde m\widetilde n_0+\widetilde n_0^2)=1.
+[1:0:1],\quad [0:-1:1],\quad [1:1:0].
 \]
-The only integer solutions are \((\widetilde m,\widetilde n_0)=(1,0),(0,-1)\), both having \(\alpha=m-n_0=1\), excluded here. Consequently every generic rational B03 branch satisfies the affine slope-height lower bound
+The two affine rational points both have \(m-n_0=1\), hence lie on the excluded \(\alpha=1\) chart.
+
+Define the simultaneous projective height of the finite-field direction \((m,n_0)\) by
 \[
-\boxed{
-\max(|\widetilde m|,|\widetilde n_0|)\gg p^{1/3}.
-}\tag{B03.10}
+H_{\mathcal E}(m,n_0)=
+\min\max(|M|,|N|,|Q|),
 \]
-This is an affine height statement for the two line slopes; it is not yet the projective-height theorem for the original gap ratio in B01. Transferring it into B01's charged window covering is the next arithmetic task. Combining at most \(3n\) anchor-slope pairs, at most two lines per pair, and at most one rational point on each nonsplit pair yields the unconditional fixed-transition-sum slice bound
+where \(Q\not\equiv0\pmod p\), \((M,N,Q)\) is primitive, and
+\(m\equiv M/Q,\ n_0\equiv N/Q\pmod p\). If a representative has height \(H\) with \(3H^3<p\), then
+\[
+M^3-N^3-Q^3\equiv0\pmod p
+\]
+is an exact integer equality. Fermat's exponent-three theorem forces \(M=0\) or \(N=0\), and either case gives \(\alpha=m-n_0=1\). Therefore every generic B03 branch has the genuine projective height barrier
+\[
+\boxed{H_{\mathcal E}(m,n_0)\gg p^{1/3}.}\tag{B03.10}
+\]
+The centered-lift bound is the special case \(Q=1\). This is a projective height obstruction for the two line slopes, stronger than a bound on the least residues separately; it is not yet B01's projective-height theorem for the original gap ratio. Transferring it into B01's charged window covering is the next arithmetic task. Combining at most \(3n\) anchor-slope pairs, at most two lines per pair, and at most one rational point on each nonsplit pair yields the unconditional fixed-transition-sum slice bound
 \[
 \boxed{
 \#\{\text{B03 records}:\Sigma=\Sigma_0\pmod p\}\le21n.
