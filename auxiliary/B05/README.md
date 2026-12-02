@@ -47,3 +47,8 @@ for E covered by N complete combs of total nominal charge Lambda.
 ## Current frontier
 
 The cover cost is now explicit, including the true-chord repeat budget and its aggregate dyadic form. Pairwise gcd meets and lcm joins give exact overlap/union rules, while the naive phase-graph cover is proved too expensive. The missing theorem is an arithmetic compression of the actual pair-difference constraints so that level-dependent N(V), Lambda(V), Gamma*(V), and uncovered mass meet the charged budget. A bounded-comb inverse is false by the prime-cube family. No unrestricted eighth-moment claim is made.
+
+## External theorem lead
+
+The November 9, 2026 Princeton seminar by Dominique Maldague announces an arbitrary-coefficient sharp (ell-infinity,L9) estimate and high-amplitude eighth-moment bounds; the work is still in preparation and no exact theorem has been imported. The published Jeong–Oh/Maldague–Oh 3D moment-curve estimates are relevant but do not directly bound the one-dimensional slice x1=x2=0.
+
