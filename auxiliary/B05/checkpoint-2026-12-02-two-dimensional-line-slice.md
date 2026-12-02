@@ -156,11 +156,17 @@ A simple per-band sufficient condition at \(M\asymp n^2\) and \(A_1\asymp n\) is
 \]
 This is the precise theorem target to test against the unpublished Maldague estimate. If the external theorem has a stronger dependence on \(\|a\|_2\) or \(\|a\|_\infty\), use it before replacing \(A_1\) by n.
 
-If the external theorem is only stated on dyadic blocks [N,2N), split the transformed support into O(log M) blocks. The inequality
+If the external theorem is only stated on dyadic blocks [N,2N), split the transformed support into L=O(log M) blocks and write F=sum_j F_j. For E_V={|F|>=V}, let G_j={|F_j|>=V/(2L)}. Then E_V is contained in the union of the G_j, and
 \[
-\left|\sum_{j=1}^L S_j\right|^8\le L^7\sum_{j=1}^L|S_j|^8
+\int_{E_V}|F|^8
+\ll L^8\sum_{j=1}^L\int_{G_j}|F_j|^8.
 \]
-shows that the block decomposition costs only logarithmic factors, provided the high-amplitude estimate is uniform for each block.
+Indeed, use |sum_j F_j|^8<=L^7 sum_j|F_j|^8, split each F_j into G_j and its complement, and bound
+\[
+|E_V|\le\sum_j|G_j|
+\le(2L/V)^8\sum_j\int_{G_j}|F_j|^8
+\]
+to pay the low pieces. Thus block-local high-amplitude estimates transfer with only logarithmic losses.
 
 If only a 2D L^9 bound is available, then
 \[
