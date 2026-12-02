@@ -44,7 +44,15 @@ for(const T of [2n,4n,6n]){
  classes.push(String(sf(K(p,n))));
 }
 eq(classes.join(),"12441,273,465","individual classes vary");
-const result={exact_sign_tables:table,actual_frozen_aliases:3,whole_class:7,internal_classes:classes};
+let oldTerminal=0;
+for(let T=10n;T<=60n;T++) {
+ const x=2n*T+1n,y=2n*T-1n,z=T+4n,w=T-4n;
+ const g=x-y,j=z-w,S=x+y,V=z+w;
+ eq(g*S*S,j*V*V,"noncentered fixed-level old terminal");
+ eq(x**3n-y**3n-z**3n+w**3n,-126n,"true old noncentered score");
+ oldTerminal++;
+}
+const result={exact_sign_tables:table,actual_frozen_aliases:3,whole_class:7,internal_classes:classes,noncentered_terminal_checks:oldTerminal};
 if(typeof console!=="undefined")console.log(result);
 return result;
 })()
