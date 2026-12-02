@@ -221,6 +221,16 @@ and summing the exact carry equation gives
 
 These are necessary same-record holonomy identities. The first is the automatic telescoping of graph gaps; it is not a new saving. B02's checkpoint independently proves the per-edge identity \(\kappa=uq-Jv\), and proves that the crossed expression \(\kappa=US-\ell V\) is the same scalar, with their difference identically zero on the same four roots. Therefore summing the per-edge identities around a cycle does not create a second independent digit. B04 must extract a further fixed-point/trace constraint from the actual quadratic correspondences and actual companion roots. It must not count an independent second congruence if it is already forced by \(t/p\), and it must not compose independently sampled conic points.
 
+### B02's pivot theorem can be paid on the A05 superlinear family
+
+B02's fixed-radius Hensel-singular branch is \(A=B=0\). For each actual anchor \(w\), its classification gives at most two residue choices of the radius/chart; each residue has \(B_0=1+M/p=M^{o(1)}\) physical lifts at the critical scale. Hence the singular records cost at most \(O(B_0^3)=M^{o(1)}\) per anchor, and at most
+\[
+O(nM^{o(1)})
+\]
+over the \(n\) possible physical anchors. A05's candidate family has \(n^{1+\gamma-o(1)}\) edges for fixed \(\gamma>0\), so deleting all these true zero-pivot records still leaves a superlinear family. Every remaining edge has at least one of the two fixed-radius lift pivots.
+
+This is a genuine same-record compatibility result: B02's Hensel-singular branch is affordable inside the A05 maximal-band cycle input. Do not confuse it with the geometric conic discriminant \(D_\alpha(w)=0\), which B02 explicitly says is not automatically Hensel-singular and must not be discarded wholesale. Also, A05's integer root-distinctness does not by itself imply distinct residues modulo \(p\); the cross-endpoint residue collision in B02's full singularity classification must be paid by the stated count, not waved away. The remaining B02 obstruction is aggregate support of the supplied coordinates \((J,Q)\), not the local pivot.
+
 The carry sum around a closed cycle is a coboundary. The cofactor determinant \(\Omega\), whose mixed finite difference is nonzero for a genuine cubic, remains the available non-cocyclic phase candidate; no cancellation estimate is proved here.
 
 ## 6. Vieta involution: the naive quadratic-branch holonomy is trivial
@@ -277,7 +287,7 @@ The exact physical lift is where this symmetry can break. For a pure cubic and \
 
 ### B01–B09
 - **B01:** current log proves the low-height union estimate and correctly says the raw high-height split fails; the true-root-window fallback is live. The A08 ratio \(\alpha=211\) is fixed and low, so it does not settle the high-height sector.
-- **B02:** checkpoint 01 proves the single exact next digit \(\kappa=t/p=uq-Jv\), the fixed-radius pivot/singularity classification, and a supplied-coordinate fibre bound for fixed \((\alpha,J,Q,\kappa)\). It also proves the crossed-pairing expression for \(\kappa\) is dependent, not a second condition. The unresolved object is the aggregate support/multiplicity of \((J,Q)\) over a whole \((p,t,\alpha)\)-cell; the fixed-coordinate bound cannot be summed without controlling that support.
+- **B02:** checkpoint 01 proves the single exact next digit \(\kappa=t/p=uq-Jv\), the fixed-radius pivot/singularity classification, and a supplied-coordinate fibre bound for fixed \((\alpha,J,Q,\kappa)\). It also proves the crossed-pairing expression for \(\kappa\) is dependent, not a second condition. The true zero-pivot records cost \(O(nM^{o(1)})\) across all anchors, so they can be removed from A05's \(n^{1+\gamma-o(1)}\) family without losing superlinearity. The unresolved object is the aggregate support/multiplicity of \((J,Q)\) over a whole \((p,t,\alpha)\)-cell; the fixed-coordinate bound cannot be summed without controlling that support.
 - **B03:** fixed-\(\alpha\) conic bounds do not count the moving exceptional locus with \(\alpha\) varying with the actual anchor; no B03 checkpoint exists yet.
 - **B04:** must compose the actual correspondences around the same A05 rainbow cycle; the A08 taxicab raw \(C_4\) fails companion-root properness; no B04 checkpoint exists yet.
 - **B05:** proves a level-by-level charged-cover inequality with multiplicity and uncovered-remainder costs, and pays all bands \(V\le n^{2/3}\) without a cover. Its prime-cube many-conductor example shows an \(O(1)\)-comb inverse is false even at \(M=n^2\), while the natural \(J\)-comb charge still pays the covered eighth. This is a separate Fourier-frequency carrier, not a same-\((p,t,T)\) physical-record or A05 cycle witness; the open task is an affordable conductor tree for arbitrary intermediate/high spectrum.
