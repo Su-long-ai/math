@@ -1,0 +1,6 @@
+# Checkpoint: hereditary many-prime smooth inverse and independent short-level cut
+
+- [Proof](../notes/support-hereditary-polymark-inverse.md): on a hereditary maximizing actual set and its maximal band, energy-preserving simultaneous genericity now holds at any fixed number of independent prime components, including asymmetric choices with one globally injective prime larger than n. The signed loss is controlled before the positive-spectrum cutoff; one common realization per label survives. The support need not be the originally supplied nonmaximizing A.
+- [Independent Archimedean cut](../notes/support-archimedean-squarefree-level-cut.md): use Hughes–Wooley on the literal low tail, then elementary spacing and squarefree congruence count. The selected true carried levels cannot be covered by the stated affordable AP budget. The step restriction for the raw bound is real.
+- [Arithmetic regression](../experiments/support_hereditary_polymark_fixture.js): four actual primes mark the same two frozen true records, nonzero t. Does not numerically test an asymptotic claim.
+- Main target still **OPEN**. Next: exploit arithmetic plus original multi-row or heavy-label multiplicity; a single locally rich path, finite noncommuting loop, or more open conditions on a product of fixed total size do not settle the signed global estimate.
