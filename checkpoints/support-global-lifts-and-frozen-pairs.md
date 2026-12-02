@@ -1,0 +1,8 @@
+# Two exact accounting improvements: B03 full lifts and genuine frozen octuples
+
+- [Global full lift-pair norm](../notes/support-global-exact-lift-pair-norm.md) and [exact regression](../experiments/support_global_exact_lift_norm.js).
+- [All frozen octuple exclusions on every genuine excessive band](../notes/support-all-band-frozen-pair-cost.md).
+
+For true fixed \(p,t\) and polynomial-height primitive direction, a fixed **full** B03 lift label \((k,m,U,V)\) has \(M^{o(1)}\) actual records globally, with no fixed physical anchor, except the zero-norm/zero-first-lift component whose entire union costs \(nM^{o(1)}\) records. A superlinear cell forces the same superlinear number of distinct full labels, up to divisor factors even after moving across anchors. B01 already gave a global bound for one lift alone; a further universal rational-preimage trim now gives a subpower bound per **root** even for just the first lift (no second carry), hence a shorter genuine path color; varying all four labels is not bounded.
+
+The \(n^{1+\delta-o(1)}\) cell on an arbitrary critical-scale excessive amplitude from [the signed-mean theorem](support-all-amplitude-mean-first-reservoir.md) retains \(n^{2+2\delta-o(1)}\) ordered octuple realizations satisfying every condition of the original frozen predicate, not just eight-distinct and opposite native rows. For each individual prime and dyadic the total weighted cost of the excluded cases is \(M^{o(1)}p/n^3\). The weighted upper for the remaining generic pairs, globally over true varying full labels, remains **OPEN**.
