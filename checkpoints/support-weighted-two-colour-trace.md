@@ -1,0 +1,5 @@
+# Checkpoint: two-prime normalization retained in the actual linear covariance
+
+[Exact lower, trace identity, and missing exponent](../notes/support-weighted-two-colour-trace.md). Starting with the weighted native p-walk, co-bin in the independent switched q residue without discarding either pair of row factors. On a hypothetical excess the genuine eight-root covariance, with a single n^-4 outside and four padded reciprocal row factors inside, is at least (PQ)^2 T/n^12 up to subpower loss. This derives a proper two-prime weighted supplier, not the erroneous identification q=p or a square of two covariance atoms. For the true chord scores this linear eighth sum is the different-row/different-column part of a single integrated 4-cycle matrix trace. Elementary contraction misses exactly one factor n. The needed uniform aggregate upper is not proved.
+
+[Regression](../experiments/support_two_colour_trace.js) compares the two independent exact orderings and the Hilbert–Schmidt bound in common integer units on the actual p=17,q=59 cube example.
