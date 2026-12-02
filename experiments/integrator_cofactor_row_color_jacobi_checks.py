@@ -3,6 +3,8 @@
 Only the Python standard library is required.
 """
 
+import math
+
 def cubic(x, a, b, c, d):
     return a*x**3 + b*x**2 + c*x + d
 
@@ -56,6 +58,7 @@ def check_a08_linear_lambda_fibre():
     assert lam == (Omega0*inv(G0,p)) % p
 
     rows, omegas_mod, omegas_int = set(), set(), set()
+    fixed_family = []
     for r in range(1, int(p**0.5)+1):
         x,y,z,w = [p*base[i]+r*direction[i] for i in range(4)]
         j,jp,q,qp,g1,g2,t,omega = record(x,y,z,w,1,0,0,0)
@@ -66,8 +69,35 @@ def check_a08_linear_lambda_fibre():
         rows.add(g1 % p)
         omegas_mod.add(omega % p)
         omegas_int.add(omega)
+
+        rho = [cubic(X,1,0,0,0) % p for X in (x,y,z,w)]
+        eta = (rho[0]+rho[3]-rho[1]-rho[2]) // p
+        pair_s, pair_r = x+w, y+z
+        pair_a, pair_b = x*x+x*w+w*w, y*y+y*z+z*z
+        g0 = math.gcd(abs(pair_s),abs(pair_r))
+        h0 = math.gcd(abs(pair_a),abs(pair_b))
+        fixed_family.append({
+            "roots":(x,y,z,w), "t":t, "eta":eta,
+            "s":pair_s, "r":pair_r, "a":pair_a, "b":pair_b,
+            "g0":g0, "h0":h0, "g":g1, "omega":omega
+        })
     assert len(rows) == len(omegas_mod) == len(omegas_int) == int(p**0.5)
 
+    # This concrete subfamily survives the A05 gcd/borrow selection:
+    # common (g0,h0,eta)=(1,1,0), hence common T=t and common lifted shift.
+    selected = [
+        e for e in fixed_family
+        if (e["g0"],e["h0"],e["eta"]) == (1,1,0)
+    ]
+    assert len(selected) == 17
+    assert len({root for e in selected for root in e["roots"]}) == 4*len(selected)
+    assert len({e["g"] % p for e in selected}) == len(selected)
+    assert len({e["omega"] for e in selected}) == len(selected)
+    assert all(e["t"] == selected[0]["t"] for e in selected)
+    assert all(all(v % p for v in (e["s"],e["r"],e["a"],e["b"])) for e in selected)
+    T = selected[0]["t"] // (selected[0]["g0"]*selected[0]["h0"])
+    assert T % p == 0
+    assert all(e["t"] // (e["g0"]*e["h0"]) == T for e in selected)
 
 def run():
     # Each prime divides the exact nonzero carry and avoids both g and Omega.
@@ -80,7 +110,7 @@ def run():
     for coeffs, roots, p in cases:
         check_case(coeffs, roots, p)
     check_a08_linear_lambda_fibre()
-    print("cofactor/row-color Jacobi bridge and A08 linear-fibre boundary: PASS")
+    print("cofactor/row-color Jacobi bridge and A08 fixed-T linear boundary: PASS")
 
 if __name__ == "__main__":
     run()
