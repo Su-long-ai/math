@@ -100,46 +100,87 @@ ordered \((x,y)\) pairs. This gives four.
 The argument is over the actual integers. It has no window parameter,
 no height restriction and no finite-field incidence loss. \(\square\)
 
-### Consequences for B03 and the cycle interface
+### Rooted strengthening: the lift-pair label is a genuine local-conflict color
 
-For one B03 moving branch \((W,\alpha,\varepsilon)\), the primitive
-direction \((k,m)\) is fixed. Thus the exact pair \((U,V)\) cannot recur
-more than four times across *all* physical carry windows once the actual
-anchor and exact \(t\) are fixed. This strengthens the earlier
-per-window two-hit statement (B03.14): the recurrence cost is global,
-not merely local to one window.
+The fixed-anchor theorem is only the \(w\)-slot case of a stronger
+statement. Fix \((p,t)\), a primitive direction \((k,m)\), and the
+exact pair \((U,V)\), but **do not fix the anchor**.
 
-The label
+**Rooted theorem.** For any fixed physical integer \(r_0\), and any
+one prescribed slot \(x,y,z,w\), at most four records with label
 \[
-\boxed{\mathfrak c=(w,k,m,U,V)}
+\lambda=(k,m,U,V)
 \]
-has at most four records in a fixed \((p,t)\) cell. Equality of this
-label is therefore a forbidden-edge relation of local conflict
-parameter at most \(3\), compatible with A05's conflict/Janzer
-machinery. **But it is not an additional saving on A05's already fully
-physical cycles:** their six-root rainbow property already makes the
-anchor coordinate \(w\) distinct from edge to edge. Do not count this
-as a new cycle-color gain. Its value is the global recurrence bound
-and the branch-local lift-pair spread below.
+can have that slot equal to \(r_0\). If \(U=0\), the bound is at
+most two. Consequently, allowing \(r_0\) to occur in any of the
+four slots, at most sixteen records of one label contain \(r_0\).
 
-Summing the fixed-anchor theorem over the at most \(n\) actual
-anchors gives a global fibre bound of \(4n\) for fixed
-\((k,m,U,V,t)\), even when the anchor moves. Thus a superlinear
-fixed-\((p,t)\) family of size \(n^{1+\delta}\) must use at least
-\(n^{\delta}\) distinct direction/lift-pair labels
-\((k,m,U,V)\). Within one fixed \((w,\alpha)\) branch, the
+**Proof.** The difference calculation above gives
+\[
+Us=Vr.
+\]
+If \(U\ne0\), it follows that
+\[
+mU\,\Delta q=kV\,\Delta j,\qquad
+kU\,\Delta q'=mV\,\Delta j'. \tag{B03.19}
+\]
+If \(x\) or \(y\) is fixed, \(q\) is a genuine quadratic in
+\(j=x-y\), with leading coefficient \(a\). The first relation
+places \((j,q)\) on a line, so there are at most two possible
+\(j\)'s. For each one, the other endpoint of the first chord is
+fixed; the two lift equations then fix \(j'\) and \(q'\). With
+\(j'\) fixed, \(q'\) is quadratic in the remaining endpoint of
+the second chord, so there are at most two completions.
+
+If \(z\) or \(w\) is fixed, use the second relation instead:
+\(q'\) is quadratic in \(j'\), so there are at most two \(j'\)'s;
+the lift equations then fix \(j,q\), and the first chord has at
+most two completions. This proves the bound four in every
+prescribed slot.
+
+If \(U=0\), then \(V\ne0\) and \(Us=Vr\) forces \(r=0\), hence
+\(\Delta j=\Delta j'=0\). A fixed root in either chord fixes its
+partner in that chord. The second lift then fixes the other
+divided difference, and a fixed gap/divided-difference pair has
+at most two endpoint lifts. The sharper bound two follows.
+Finally \(U=V=0\) is impossible for \(t\ne0\), as shown above.
+\(\square\)
+
+Thus, at any physical root, a fixed label \(\lambda\) has local
+multiplicity at most \(16\) (at most \(8\) when the root is one of
+the graph-edge slots \(x,y\)). Its local conflict parameter is
+therefore at most \(15\). **Unlike the anchor-containing label
+\((w,k,m,U,V)\), this label omits \(w\)** and is not automatically
+rainbow merely because a cycle is physically endpoint-disjoint.
+It is a genuine additional arithmetic color that can be fed into
+A05's conflict/Janzer cycle extraction with constant local
+parameter; the extraction still has to be rerun with this color.
+
+A finite cross-anchor witness confirms that the label really can
+repeat across moving anchors: for \(p=101,K=8,t=292698\), the
+records
+\[
+(75,33,54,40),\qquad (82,40,75,61)
+\]
+have the same \((k,m,U,V,t)=(1,3,0,-207,292698)\). They have
+different anchors \(w=40,61\), and the physical root \(40\) occurs
+in different slots. The regression verifies both records and
+the rooted multiplicity.
+
+Summing the fixed-anchor theorem over the at most \(n\) anchors
+also gives a global fibre bound \(4n\) for fixed
+\((k,m,U,V,t)\). Within one fixed \((w,\alpha)\) branch, the
 stronger anchored bound gives at least \(R/4\) distinct \((U,V)\)
 pairs among \(R\) records; if only \(L\) values of \(U\) occur,
 there are at least \(R/(4L)\) distinct \(V\)'s.
 
-The A08.17 and A08.20 controls remain compatible: one has fixed
-direction and first lift but varying second lift; the other has varying
-directions with a fixed lift pair and varying anchors.
-The existing genuine two-record cell at \(p=1009,K=929,t=36324\)
-has common \(w=13,\alpha=251\), but its lift pairs are
-\((3,-380)\) and \((2,-666)\). Thus the second lift is genuinely needed;
-collapsing to \((w,\alpha,t,U)\) would merge distinct physical records.
-
+The earlier A08.17 and A08.20 controls remain compatible: one has
+fixed direction and first lift but varying second lift; the other
+has varying directions with a fixed lift pair and varying anchors.
+The genuine two-record cell at \(p=1009,K=929,t=36324\) has common
+\(w=13,\alpha=251\), but lift pairs \((3,-380)\) and \((2,-666)\);
+collapsing to \((w,\alpha,t,U)\) would merge distinct physical
+records.
 ## 3. The \(K=0\) component has a fixed-carry root-count bound
 
 Use the integer normalization
