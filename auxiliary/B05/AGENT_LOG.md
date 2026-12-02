@@ -67,6 +67,10 @@
 - The row-color Jacobi bridge reduces a fixed Omega/g phase to at most two gap ratios, but A08 gives a linear-size fixed-ratio boundary. The required target is superlinear reuse exclusion or aggregate signed correlation.
 - B05's one-chord H estimate is not yet an estimate for this two-transition cofactor/cross-code object. Keep B05 parallel and do not claim main-proof integration.
 
+## 2026-12-02 — coefficient-norm sharpening
+
+- Sharpened the beta-thickening loss from nN/V to N||a||_1/V, hence also N sqrt(n)||a||_2/V. For B05's bounded sparse coefficients this is at most nN/V, but the sharper form can use any additional coefficient sparsity/amplitude information supplied by the external theorem.
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A); exact fixed-cubic normalization to a 2D line slice; beta-thickening transfer; 200-case algebraic/phase regression.  
