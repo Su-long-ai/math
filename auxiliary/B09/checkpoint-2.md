@@ -134,9 +134,9 @@ The separation split is exact:
 
 The point set has \(|A_p\times A_p|=n^2\asymp p\). For the unweighted support of the lifted offsets in \(R_3\), the natural scale dimension is \(\delta=1/3\): there are \(p\) offsets, at most \(n=p^{1/2}\) distinct lifts in a fixed residue class modulo \(p\), and at most one offset in a fixed class modulo \(p^2\) once \(p\gg1\). But the physical weight at one exact offset can be \(n\), so the weighted spacing constant \(K_\delta\) is not \(O(1)\); it can be as large as \(n\). Even under the optimistic false assumption \(K_\delta=O(1)\), taking \(\gamma=\delta=1/3\), \(c=1/2\), \(|\mathcal P|_w=|\mathcal L|_w=p\), Theorem 1.3 gives only
 \[
-I_w\ll p^{3/2+3\varepsilon}\,p=p^{5/2+3\varepsilon},
+I_w\le C(p,\varepsilon)\,p^{3/2+3\varepsilon}\,p=C(p,\varepsilon)p^{5/2+3\varepsilon},
 \]
-which is already worse than the elementary \(p^{3/2}=n^3\) weighted scale. The actual \(K_\delta\ge n\) makes it weaker still. Splitting into multiplicity layers does not restore the missing physical pairing. This is a quantitative mismatch, not a theorem application.
+which is already worse than the elementary \(p^{3/2}=n^3\) weighted scale. The actual \(K_\delta\) can be as large as \(n\), which adds another factor \(n^{1/2}=p^{1/4}\); the prime-dependent constant must also be carried explicitly. Splitting into multiplicity layers does not restore the missing physical pairing. This is a quantitative mismatch, not a theorem application.
 
 There is a more basic scope obstruction: the two-anchor subtraction counts points common to two conics. A one-record conic incidence need not have a second anchor at the same point. Since for fixed \((Z,Y,\alpha)\) the anchor equation is quadratic in \(W\), at most two anchors occur; the common-point line method sees only the two-anchor part and cannot bound the one-anchor records. Theorem 1.3 cannot repair this missing implication.
 
