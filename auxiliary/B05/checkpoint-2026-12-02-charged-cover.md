@@ -226,30 +226,54 @@ O\!\left(\Lambda+\frac{\Lambda}{q_jq_k\delta}\right)
 \]
 of E_j, by (13), q_s>=q_jq_k and q_jq_kdelta\asymp J^-1. Therefore, to cover a positive proportion of every E_j, one needs a denominator divisible by q_j but by no other q_k for each j. Such a comb can serve only one j. Hence N must be Omega(J), contradicting N<=J/2. In particular no bounded-number cover can replace the J natural combs at this charge.
 
-### The local eighth cost is still paid
+### The local eighth cost is still paid — with the correct dyadic split
 
-The covered level has V=m/4 and Lambda_0~m^-3. Formula (2) gives
+At a good center, (6) and |G_j(a)|<=m/2 give
 \[
-\int_{\cup_jE_j}|F|^8
-\ll M^\eta
-\min\{m^{-3}m^8,\;Jm^5+(Jm)m^{-3}m^6\}
-\ll M^\eta m^5. \tag{14}
+m/2\le |F(a/q_j)|\le 3m/2.
 \]
-This matches the lower mass from (9)–(10), up to M^eta. Since
+The derivative bound on the radius-delta interval is at most m/8, so throughout E_j
+\[
+3m/8\le |F(\alpha)|\le13m/8.
+\]
+Thus E_j is **not** contained in the single shell [m/4,m/2). It is contained in the union of the three dyadic shells
+\[
+B_{m/4}\cup B_{m/2}\cup B_m,\qquad
+B_V=\{V\le |F|<2V\}.
+\]
+This is the necessary correction to the one-shell presentation in the first draft.
+
+Let Omega=union_j C_j and Lambda_0=sum_j 2q_j delta~m^-3. For each of the three V values, the measure branch of the charged-cover estimate gives
+\[
+\int_{B_V\cap\Omega}|F|^8
+\le (2V)^8|\Omega|
+\le (2V)^8\Lambda_0
+\ll m^5.
+\]
+Summing the three shells proves
+\[
+\int_{\cup_jE_j}|F|^8\ll M^\eta m^5.
+\]
+Conversely (9)–(10) give
+\[
+\int_{\cup_jE_j}|F|^8\gg m^5.
+\]
+So the covered packet has the claimed sharp m^5 scale; the argument does not rely on an invalid single-shell assignment.
+
+Since
 \[
 n^5=J^5m^5=m^2m^5,
 \]
-the covered contribution is far below the target. The whole-circle estimate (5) alone would cost nV^6=Jm^7, which exceeds n^5 by m^(2/5); the small charged multi-comb cover is doing genuine work.
+the packet is far below the global target. The whole-circle estimate (5) alone at V~m costs nV^6=Jm^7, which exceeds n^5 by m^(2/5); the small charged multi-comb cover pays this particular packet.
 
 This is the key obstruction/lesson: the number of denominator families can grow polynomially, while their *total nominal charge* is small enough to pay the scalar eighth. A bounded-comb inverse is false; a level-dependent charged cover is the right replacement.
-
 ## 5. Literal lacunary variant
 
 A geometrically separated version is obtained by choosing K~(1/2)log_2 m primes
 \[
 2^{2j+1}m<p_j<2^{2j+2}m,\qquad 0\le j<K,
 \]
-and again taking A=union_j p_j[1,m]. Bertrand's postulate supplies one prime in each interval. The q_j=p_j^3 now satisfy q_{j+1}>8q_j. With K chosen so p_max<m^2/2, all y=p_i r are below q_min, so (7)–(9) are unchanged with J replaced by K and q_* the largest denominator. The natural total charge is Lambda~q_*delta~1/(Kq_*). A comb aligned with three distinct q_j has denominator at least q_0q_1q_2; by (13) its total possible coverage fraction is O(Lambda+Lambda/(q_0q_1q_2delta))=o(1). Nonaligned combs cost O(Lambda+N/m). Thus a cover at the natural charge still needs Omega(K) combs. This is a genuinely lacunary multi-scale obstruction, not just a collection of comparable denominators.
+and again taking A=union_j p_j[1,m]. Bertrand's postulate supplies one prime in each interval. The q_j=p_j^3 now satisfy q_{j+1}>8q_j. With K chosen so p_max<m^2/2, all y=p_i r are below q_min, so (7)–(9) are unchanged with J replaced by K and q_* the largest denominator. The natural total charge is Lambda~q_*delta~1/(Kq_*). A comb whose denominator is divisible by three distinct q_j has denominator at least q_0q_1q_2; by (13) its total possible coverage fraction is O(Lambda+Lambda/(q_0q_1q_2delta))=o(1). Nonaligned combs cost O(Lambda+N/m). A single comb can therefore serve at most two of the E_j up to an o(1) fraction; covering a positive proportion of all K packets requires N>=K/2-o(K)=Omega(K). This is a genuinely lacunary multi-scale obstruction, not just a collection of comparable denominators.
 
 ## 6. Exact finite regression
 
