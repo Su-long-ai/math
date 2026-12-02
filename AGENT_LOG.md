@@ -861,6 +861,56 @@ Durable:
 - `notes/a04-affine-prime-cube-matching.md`
 - checkpoint / regression
 
+### 27. The affine prime-cube target must retain cube-free slopes
+
+The unrestricted affine matching statement is too broad.  There is a
+conditional Bateman--Horn obstruction even with relative cube-core LCM
+dispersion: for coprime (C,D),
+[
+q_0=pR^3,quad q_1=(p+2)(CR)^3,quad q_2=(p+8)(DR)^3
+]
+satisfy
+[
+q_1=C^3q_0+2C^3R^3,qquad
+q_2=D^3q_0+8D^3R^3,
+]
+and have relative cube-core LCM ((CD)^3).  The admissible prime tuple
+(p,p+2,p+8) is predicted to give (n^{2-o(1)}) examples when
+((CD)^3ge n^{1/9}).
+
+This does **not** attach to the physical A04 fan: its slopes are
+(d_0/d_i=arepsilon_0c_0/(arepsilon_ic_i)) with each (c_i)
+cube-free.  A ratio of signed cube-free integers is a rational cube only
+when it is (+1) or (-1).  Thus the actual slope is either non-cube or
+exactly (pm1); nontrivial cube slopes (C^3,D^3) are excluded.
+
+The actual shifts are also not free: they are the pair-score differences
+(T_0-T_i).  The corrected successor is therefore the
+**cube-free-slope, physical-shift affine matching**:
+[
+T_i-S=d_i p_i r_i^3,qquad d_i=arepsilon_i c_i,quad
+T_i=T(U_i).
+]
+
+Split:
+1. (c_i=c_0): shifted/reflected prime-cube relations with slopes
+   (pm1), and
+   (gcd(r_i,r_j)^3mid T_i-T_j);
+2. (c_i
+e c_0): choose a fixed prime valuation
+   (v_ell(c_0/c_i)
+otequiv0pmod3) and exploit it jointly in the two
+   affine relations.
+
+Durable:
+- `notes/a04-cube-free-slope-affine-target.md`
+- `checkpoints/a04-cube-free-slope-affine-target.md`
+- `experiments/a04_prime_cube_affine_obstruction.py`
+
+Exact finite regression found 83 primes (pin[101,20000]) with
+(p,p+2,p+8) all prime; the sample (p=101,R=5,C=2,D=3) verifies
+the affine identities and relative-LCM ratio (216).
+
 ## ABSORBED CROSS-WORKSTREAM RESULTS
 
 ### A02
@@ -966,10 +1016,13 @@ three dyadic prime-cube sets
 {p r^3}.
 ]
 
-The next theorem should exploit the **same large-prime variable** in this
-affine matching, rather than treating the normalized lift (pc) as a full
-integer interval.  A power-saving shifted-intersection bound for three
-prime-cube sets would close the maximally cube-powerful branch.
+Do not prove a power-saving theorem for arbitrary affine slopes:
+the conditional construction in §27 rules that out.  The next theorem must
+exploit the **actual signed cube-free slope signature** and the physical
+pair-score shifts.  First attack the unequal-cube-free branch through a
+fixed nonzero mod-3 valuation; separately attack the equal-cube-free
+(pm1)-slope branch as a shifted/reflected prime-cube problem with
+pairwise gcds dividing the fixed outer score differences.
 
 In parallel, keep the effective-pitch-expanded sector separate: there the
 quotient LCM itself reaches exponents up to (1/3), so a quotient-modulus
