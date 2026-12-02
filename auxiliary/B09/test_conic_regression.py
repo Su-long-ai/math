@@ -166,6 +166,26 @@ def sparse_root_modular_example():
         x, w, y, z = A[b1], A[b2], A[b3], A[b4]
         t = P_int(x) - P_int(y) - P_int(z) + P_int(w)
         assert t % p == 0
+
+        # Exact lift/carry identity from the main cofactor bridge.
+        j, jp = x - y, z - w
+        alpha0 = (j * pow(jp % p, -1, p)) % p
+        u = (j - alpha0 * jp) // p
+        q1 = x*x + x*y + y*y + K
+        q2 = z*z + z*w + w*w + K
+        assert (q2 - alpha0*q1) % p == 0
+        v = (q2 - alpha0*q1) // p
+        assert t // p == u*q1 - jp*v
+
+        # The first p-adic carry digit is affine in the four lift digits.
+        rx, ry, rz, rw = x % p, y % p, z % p, w % p
+        kx, ky, kz, kw = (x-rx)//p, (y-ry)//p, (z-rz)//p, (w-rw)//p
+        t0 = P_int(rx) - P_int(ry) - P_int(rz) + P_int(rw)
+        assert t0 % p == 0
+        carry_digit = (t0//p + kx*(3*rx*rx+2) - ky*(3*ry*ry+2)
+                       - kz*(3*rz*rz+2) + kw*(3*rw*rw+2)) % p
+        assert carry_digit == (t//p) % p
+
         if t != 0:
             nonzero_exact += 1
 
