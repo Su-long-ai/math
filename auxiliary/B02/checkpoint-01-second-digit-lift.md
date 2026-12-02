@@ -799,3 +799,62 @@ The complete standard-library script was downloaded from the owned branch and ex
 \max M_p/p=4.1711131555\ldots,
 \]
 with 27–47 selected records and 108–188 globally distinct roots over the tested primes. All exact root, p-unit, fixed-slope, second-digit, and score-support assertions passed. This is a reproducible finite regression of the construction; the asymptotic lower bound remains the separate Dirichlet + degree-16 greedy argument above.
+
+
+## 16. Fixed-direction affine-line rigidity: every basepoint is the same line
+
+The infinite family above suggests a useful exact classification. It also explains why trying to create cycles by varying the basepoint while keeping the same affine direction does not work.
+
+Fix the direction
+\[
+v=(1,9,10,12),\qquad F_\mu(X)=X_1^3-X_2^3-X_3^3+X_4^3
++\mu(X_1-X_2-X_3+X_4).
+\]
+Write a basepoint \(A=(A_1,U,V,A_4)\), and put
+\[
+D=(A_1-U)-4(V-A_4).
+\]
+The two nonconstant coefficients in \(F_\mu(A+rv)\) vanish exactly when
+\[
+A_1-81U-100V+144A_4=0,\qquad
+A_1^2-9U^2-10V^2+12A_4^2=2\mu.
+\]
+Solving the linear equation and the definition of \(D\), then setting
+\[
+W=-120U+108V,
+\]
+gives the exact normal form
+\[
+\boxed{
+A_1=\frac{972D+105U+11W}{945},\quad
+V=\frac{W+120U}{108},\quad
+A_4=\frac{-9D+1680U+8W}{1260}.
+}
+\]
+Substitution into the quadratic equation and the constant level gives
+\[
+\boxed{
+\mu=\frac{4446D^2+96DW-W^2}{8400},
+\qquad
+F_\mu(A)=\frac{D(47D+W)(2717D+31W)}{78400}.
+} \tag{23}
+\]
+Crucially, both expressions are independent of \(U\). For fixed \((D,W)\), changing \(U\) through its integrality progression changes \(A\) only by multiples of
+\[
+(1,9,10,12)=v.
+\]
+Indeed \(U\mapsto U+9\) changes \(A\mapsto A+v\). Thus all such basepoints generate the *same physical affine line* \(A+\mathbb Z v\), not a family of distinct parallel lines.
+
+Now impose a fixed first switch \(\alpha=4\) with exact lift \(u=4\). Then
+\[
+D=j-4J=pu=4p.
+\]
+At fixed \(t=F_\mu(A)\), (23) is a quadratic equation in \(W\), so it has at most two rational/integer solutions. Hence there are at most two physical affine lines in this fixed-\((p,t,\alpha,u)\) line-lift locus. The same conclusion holds for any fixed \(D=pu\): at most two lines.
+
+This is stronger than the example-specific factorization in §13. It proves that a fixed-direction affine construction cannot create an unbounded number of distinct lines at one exact \((p,t,u)\); varying the apparent basepoint along the free parameter only reparametrizes the same line. It does **not** bound the number of possible \(u\)'s when \(\alpha\) has large projective height, nor does it cover genuinely varying directions or non-affine curves. Those are the correct successors for B01/B03/B08.
+
+For a bounded integer representative \(|\alpha|\le H\) and \(M\asymp p\), the crude size estimate
+\[
+|u|=\left|\frac{j-\alpha J}{p}\right|\ll 1+H
+\]
+leaves only \(O(H)\) possible exact \(D\)'s; combining with the at-most-two-\(W\) result gives \(O(H)\) affine lines. Thus the fixed-low-height affine branch is completely rigid at critical height. High projective height remains open and must retain the actual endpoint windows and carry, as in B01.
