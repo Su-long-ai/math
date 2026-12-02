@@ -133,6 +133,57 @@ Conversely, (B03.7) gives exactly one constant-\(\beta\) branch for each such pa
 
 This is the reciprocal-switch classification: all but \(O(1)\) rational branches have a one-to-one second-switch coordinate; the only constant-switch branches sit over the finite set (B03.7).
 
+
+### A03 transition-sum is nonconstant on every moving branch
+
+A03's exact transition coordinate is
+\[
+U=P(z)-P(x),\quad V=P(w)-P(y),\quad \Sigma=U+V,\quad t=V-U.
+\]
+On the B03 cell \(p\mid t\), hence \(\Sigma\equiv2U\pmod p\). On (B03.5), put
+\[
+m=u+\alpha/2,\qquad c=\varepsilon v.
+\]
+After the depressed translation,
+\[
+\Sigma(r)\equiv
+2a\left((W+r)^3+K(W+r)-(mr+c)^3-K(mr+c)\right)\pmod p.
+\tag{B03.8}
+\]
+This is a polynomial of degree at most three in \(r\).
+
+It cannot be constant. Indeed, if all its nonconstant coefficients vanished, using (B03.4) and \(v\ne0\) gives
+\[
+m^3=1,\qquad 2\alpha u=\varepsilon m^2,\qquad
+(\alpha-m)(3-\alpha S)=0.
+\tag{B03.9}
+\]
+For \(\varepsilon=1\), the second equation and \(u=m-\alpha/2\) give \(m=\alpha\), hence \(u=\alpha/2\); (B03.4) then forces \(\alpha^3=1\), so \(\alpha=1\) or \(S=0\), both excluded.
+
+For \(\varepsilon=-1\), if \(m=\alpha\), the second equation gives \(2\alpha^2=0\), impossible for \(p>3\). Otherwise the third equation gives \(\alpha S=3\), hence
+\[
+\alpha^2+2\alpha+3=0,\qquad u^2=\frac1{4\alpha^2}.
+\]
+The second equation now gives \(2\alpha u=-m^2\), so \(m^2=\pm1\). Since \(m^3=1\), \(m^2=-1\) would force \(p=2\); thus \(m=1\), \(u=-1/(2\alpha)\). But \(m=u+\alpha/2=1\) gives \(\alpha^2-2\alpha-1=0\), which together with \(\alpha^2+2\alpha+3=0\) again forces \(p=2\). Contradiction.
+
+Therefore every rational B03 line branch has a nonconstant \(\Sigma(r)\) polynomial of degree at most three. Every prescribed residue \(\Sigma_0\) meets each such branch in at most three radii. Combining at most \(3n\) anchor-slope pairs, at most two lines per pair, and at most one rational point on each nonsplit pair yields the unconditional fixed-transition-sum slice bound
+\[
+\boxed{
+\#\{\text{B03 records}:\Sigma=\Sigma_0\pmod p\}\le21n.
+}
+\tag{B03.10}
+\]
+This uses no restriction on the reciprocal list and does not need \(t\) to be fixed beyond \(p\mid t\). It is a slice bound, not a sum over all possible \(\Sigma\).
+
+With a reciprocal list as well, each line contributes at most
+\(\min(|\mathcal B_{W,\alpha}|,3)\), so the sharper combined form is
+\[
+N_{\rm exc}(\mathcal B,\Sigma_0)
+\le
+2\sum_{W\in A_0}\sum_{\alpha\in E_W}
+\min(|\mathcal B_{W,\alpha}|,3)+3n.
+\]
+
 ## 5. Root-supported list bound
 
 Let \(A_0\subset\mathbf F_p\), \(|A_0|=n\), be the translated actual root set. For every \((W,\alpha)\) with \(W\in A_0\), \(\alpha\in E_W\), let \(\mathcal B_{W,\alpha}\subset\mathbf P^1(\mathbf F_p)\) be a prescribed list of allowed second-switch values.
