@@ -1750,3 +1750,72 @@ six reciprocal square-modulus congruences.  The next test is whether their
 combined modulus must either exceed the physical height (giving CRT
 rigidity) or leave a genuinely small total conductor product that can be
 absorbed by the primitive/signed A03 annulus.
+
+
+## UPDATE — pure-cube triangle overlap compressed to one small composite modulus
+
+The remaining small-prime triangle exception is now controlled at the full
+prime-primary level.
+
+For any physical triangle (Delta), let
+[
+G_Delta=gcd{u:uinDelta}.
+]
+The missing fourth root satisfies
+[
+x^3equivpm1pmod{G_Delta^3}.
+]
+Using the binary cubic completion after exposing one (G_Delta)-divisible
+triangle root gives, uniformly for (Lge1),
+[
+#{max_Delta G_Deltage L}
+ll M^eta n(1+M/L^3).
+]
+
+Hence on a bad critical unit level
+[
+mge n^{1+delta},qquad Masymp n^2,
+]
+after (o(m)) deletion every three-root gcd satisfies
+[
+G_Delta
+le
+M^{1/3-delta/6+o(1)}.
+]
+
+Now define the genuinely non-star common triangle conductor
+[
+J_Delta=gcd(C_{e_1},C_{e_2},C_{e_3}).
+]
+For the pure cube (f'(x)=3x^2), so valuation by valuation
+[
+J_Deltamid3G_Delta^2.
+]
+Therefore
+[
+J_Delta
+le
+M^{2/3-delta/3+o(1)}
+]
+on the trimmed bad level.
+
+After removing the common depth (J_Delta), every higher prime-power layer
+is supported on at most two incident edges and is automatically
+star/private with unique endpoint provenance.
+
+Thus the pure-cube non-star obstruction is no longer an uncontrolled cloud
+of small primes: it is compressed into four explicit small composite moduli
+(J_Delta), while all remaining large conductor depth is endpoint-based.
+
+Durable:
+- notes/a07-pure-cube-composite-triangle-modulus.md
+- checkpoints/a07-pure-cube-composite-triangle-modulus.md
+- experiments/a07_pure_cube_composite_triangle_checks.py
+
+### Current NEXT
+
+Audit whether a bad family can make the small (J_Delta)'s vary too freely.
+If not, freeze/reuse one composite triangle modulus and attach it to the
+existing derivative-conductor/composite-prefix machinery.  If yes, record
+the exact modulus-entropy obstruction and continue on the star/private
+reciprocal lanes.
