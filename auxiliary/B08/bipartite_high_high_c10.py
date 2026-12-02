@@ -82,6 +82,11 @@ def edge_data(D, C, A, B):
     alpha = ((A-B) * inv(C-D)) % P
     L = ((B-D) * inv(C-D)) % P
     beta = ((L + alpha - 1) * inv(L)) % P
+    # Support-two-switch-conic §3 discriminant; for P=X^3+X, w0=D and K=1.
+    anchor_discriminant = (
+        (alpha-1) * (3*(alpha*alpha+alpha+1)*D*D-(alpha**3-4))
+    ) % P
+    assert anchor_discriminant != 0
     H1 = projective_height(A-B, C-D)
     H2 = projective_height(A-C, B-D)
     assert 16*H1*H1 >= P and 16*H2*H2 >= P
@@ -118,6 +123,7 @@ def edge_data(D, C, A, B):
         "eta": 0, "lift": (0, quotient),
         "alpha": alpha, "L": L, "beta": beta,
         "H1": H1, "H2": H2,
+        "anchor_discriminant": anchor_discriminant,
         "g": g, "cross": cross, "Omega": Omega,
         "phase": phase, "ell": ell,
         "conic_residual": residual, "tangent_denominator": Qp,
@@ -216,6 +222,7 @@ def verify_cycle(by_support):
     assert max(e["H2"] for e in edges) == 123
     assert all(e["conic_residual"] == 0 for e in edges)
     assert all(e["tangent_denominator"] != 0 for e in edges)
+    assert all(e["anchor_discriminant"] != 0 for e in edges)
 
     # Native exact selector and common lifted shift.
     assert all((e["g0"],e["h0"],e["T"],e["eta"],e["lift"])
@@ -263,6 +270,7 @@ def verify_cycle(by_support):
         "cross": [e["cross"] for e in edges],
         "phase": [e["phase"] for e in edges],
         "ell": [e["ell"] for e in edges],
+        "anchor_discriminants": [e["anchor_discriminant"] for e in edges],
         "Omega": [e["Omega"] for e in edges],
         "turns": turns, "turn_gcd": turn_gcd,
         "traversal_sigmas": sigmas,
