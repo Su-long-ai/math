@@ -117,3 +117,19 @@ Do not edit global STATUS/HANDOFF from this branch.
 - **Next:** find a nonlinear candidate whose high-high common-selector supports are not merely overlapping but contain directed cycles after support deduplication, and whose support count exceeds the endpoint count. The current B04 finite family has neither.
 - No A01–A09 owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
 
+## 2026-12-02 correction and continuation — genuine bipartite high-high C10
+
+- **Correction to checkpoint 07:** its directed-DAG test merged A05's left and right vertex classes and therefore did not test the A05 bipartite graph. A05 cycles alternate native-forward/native-backward traversal. The earlier statement that the high-high graph is a DAG is withdrawn; the raw scan counts and support-overlap count remain valid. The correction is also inserted at the top of checkpoint 07.
+- Re-read A05's current maximal-band integration and exact traversal convention. Its physical graph supplies edge-disjoint rainbow even cycles, with the exact adjacent-turn identity \(D_i=(\Sigma_{i+1}-\Sigma_i)/2=P(d_i)-P(c_{i+1})\); native edge carries must alternate signs under traversal.
+- The same B08 exact-selector scan at \(P=X^3+X\), \(p=20231\), \(t=2p\), \(M_{\rm scan}=2000\) has 1,360 exact-selector oriented records (340 supports) before the height cut, and 1,060 high-high oriented records on 265 physical supports after the cut.
+- Extracted a real high-high bipartite \(C_{10}\), with left endpoints \((117,400,743,633,947)\), right endpoints \((165,549,784,669,890)\), and ten distinct four-root supports. Each edge has two private companions; all 30 physical roots in the cycle are distinct. Thus no four-orientation support is counted more than once.
+- All ten edges share \((p,t,g_0,h_0,T,\eta)=(20231,40462,1,2,20231,0)\) and exact lift \((0,2)\). Both projective heights exceed \(\sqrt p/4\), with minima 59 and 37. The actual switch ratios \(\alpha,\beta\) are each injective on the ten edges.
+- Every physical point lies on the actual switch conic with nonzero tangent denominator. The five B04 colors \((g,\rho,\Omega/g,\beta,\ell)\) are individually rainbow; the ten exact integer \(\Omega\)'s are also distinct.
+- Reconstructed the true alternating A05 traversal. Its signed levels alternate \(+t,-t\), all ten exact turns are nonzero p-units, and their gcd is exactly 2.
+- Durable:
+  - \`bipartite_high_high_c10.py\` — exhaustive high-high scan plus exact C10 regression.
+  - \`checkpoint-08-bipartite-high-high-c10.md\` — full record, exact selectors, roots, switch heights/ratios, colors, conic tangents, and turns.
+- This is a finite positive witness only. It is not a superlinear family, and the full A05 palette \((h,A,B,C,R,\Omega,N)\) has not been certified for this cycle.
+- **Next:** quantify the two low-height branches inside A05's maximal-band exact \((p,t,T,\eta)\) cell. If their union is below the Janzer edge-density threshold, high-high cycle packing follows; otherwise classify/pay the exceptional conic components. Keep this C10 and the A08.20 matching as opposite controls.
+- No primary owner log, global STATUS/HANDOFF, or file outside \`auxiliary/B08/\` was changed.
+
