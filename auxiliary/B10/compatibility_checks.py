@@ -90,7 +90,20 @@ graph_endpoints = [endpoint for d in correct for endpoint in d["X"][:2]]
 assert len(graph_endpoints) == len(set(graph_endpoints)) == 30
 
 # ---------------------------------------------------------------------------
-# 2. Reproduce and diagnose the plus-sign regression in the integrator bridge.
+# 2. The conic's second root is a universal Vieta reflection.
+# ---------------------------------------------------------------------------
+for d in correct:
+    x, y, z, w = d["X"]
+    reflected = (-y, -x, z, w)
+    assert score(reflected) == d["t"]
+    assert reflected[0] - reflected[1] == x - y
+    q = x*x + x*y + y*y
+    q_reflected = reflected[0]**2 + reflected[0]*reflected[1] + reflected[1]**2
+    assert q_reflected == q
+    assert reflected[0] < 1 and reflected[1] < 1  # outside the positive root set
+
+# ---------------------------------------------------------------------------
+# 3. Reproduce and diagnose the plus-sign regression in the integrator bridge.
 # ---------------------------------------------------------------------------
 wrong_plus = []
 for r in range(1, 101):
