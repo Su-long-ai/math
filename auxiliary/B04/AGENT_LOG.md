@@ -278,3 +278,22 @@ Durable:
 ### Updated successor
 
 Search for a fully A05 \(h\)-rainbow exact six-cycle with lower cross-cycle overlap. For any candidate, run the exact cubic leading-branch product-polynomial gcd and the alternating \(\Delta_{-2}\) test. In parallel, formulate the general exceptional locus (a nontrivial common product or vanishing alternating coefficient) in exact rooted integer variables; do not turn finite witnesses into an asymptotic saving.
+
+
+## Checkpoint 11 — exact all-branch no-identity on the critical-height high-high C10
+
+- Reused B08's actual high-high bipartite C10 in the exact common selector cell \((p,t,g_0,h_0,T,\eta)=(20231,40462,1,2,20231,0)\). It has 30 distinct physical roots, all ten edges above the critical \(\sqrt p/4\) threshold in both switch ratios, and turn gcd 2.
+- Lifted every edge to the exact rational \((3,3)\) correspondence. Each edge has three simple leading branches; the alternating C10 has 59,049 branch tuples.
+- Computed the degree-243 odd/even product polynomials modulo three good auxiliary primes \(1013,1031,1039\). Each modular gcd is \(z-1\), with nonzero derivatives at 1. Since the exact monic product polynomials are integral over each local ring \(\mathbf Z_{(q)}\), the modular degree-one gcd proves the exact rational gcd is \(z-1\). The only possible \(M=1\) branch is therefore all ten \(\mu_i=1\).
+- The all-ones branch has exact alternating \(W^{-2}\) coefficient \(528230386923288152787/100241253312200\ne0\). The exact C10 composite has no identity component over \(\mathbf Q\).
+- The selected physical return derivative is the exact rational shown in checkpoint 11 and differs from 1. The multihomogeneous fixed-cycle bound is \(2\cdot3^{10}=118098\).
+
+Limitations retained: the C10 is not fully A05-rainbow because \(h=71\) repeats on edges 3–5; it is one finite cycle and gives no aggregate saving.
+
+Durable:
+- \`auxiliary/B04/CHECKPOINT-11-EXACT-CUBIC-HIGH-HIGH-C10-NO-IDENTITY.md\`
+- \`auxiliary/B04/experiments/b04_exact_cubic_high_high_c10_no_identity.py\`
+
+### Updated successor
+
+Search the exact high-high selector bank for a bounded even cycle with the full seven-label A05 palette. Reuse the degree-\(3^k\) product-polynomial criterion and exact \(\Delta_{-2}\) test. In parallel, use B03 four-coordinate path-code avoidance to vary a short middle-edge jet inside a high-high path family; preserve the finite-jet no-go for arbitrary long cycles and do not claim an aggregate saving from one C10.
