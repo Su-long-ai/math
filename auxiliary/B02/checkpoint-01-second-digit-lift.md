@@ -447,3 +447,63 @@ The exact primitive determinant digit is
 In the unnormalized chart \(m=gm_0,\ n=hn_0\), so (13) is exactly \(t/p=gh(T/p)\). This is the cleanest B02-to-A02 interface: the second digit is the quotient of the primitive determinant by the genuine first prime, not an additional independent equation.
 
 The regression now checks this normalization on randomized genuine integer records with \(p\nmid s_+r_+A_+B_+\). The identity is algebraic and follows directly from the definitions; the regression only audits signs, divisibility and coordinate conventions.
+
+
+## 11. The true second digit is the normal derivative of the rank-one cone
+
+The determinant form exposes exactly what the second digit measures. For the fixed-\(\alpha\) difference chart, form
+\[
+M_-=
+\begin{pmatrix}
+j&J\\
+q'&q
+\end{pmatrix},
+\qquad \det M_-=t.
+\]
+Modulo \(p\), its first column is \(\alpha\) times its second column. With
+\[
+(j,q')=\alpha(J,q)+p(u,v),
+\]
+the exact determinant expansion is
+\[
+\boxed{\frac tp=uq-Jv.} \tag{18}
+\]
+This is the differential of the \(2\times2\) determinant in the lift direction \((u,v)\) at the rank-one matrix modulo \(p\).
+
+The same statement holds for the crossed chart \(M_\times\), with \((\beta,U,V)\), and for the A02 primitive matrix
+\[
+M_+=
+\begin{pmatrix}
+s_0&r_0\\
+b_0&a_0
+\end{pmatrix},
+\qquad \det M_+=T,
+\]
+where
+\[
+(s_0,b_0)=\lambda(r_0,a_0)+p(m_0,n_0),
+\qquad
+\boxed{\frac Tp=m_0a_0-r_0n_0.} \tag{19}
+\]
+
+Consequently the depth-one branch has a clean transversality criterion:
+\[
+\boxed{p\parallel t
+\iff
+uq-Jv\not\equiv0\pmod p
+\iff
+m_0a_0-r_0n_0\not\equiv0\pmod p.} \tag{20}
+\]
+Equivalently, the first-order lift vector is not parallel to the nonzero second column of the rank-one matrix. If \(p^2\mid t\), the second digit vanishes and the lift is tangent to the determinant cone modulo \(p\); a higher digit is then needed. This determinant-cone tangency is distinct from the geometric singularity of the anchored conic classified in §2–3.
+
+This distinction matters for the counterexample search. A08's affine family has
+\[
+t=p^3C_0,\qquad p\nmid C_0
+\]
+outside its finite exceptional prime set. It therefore lies in the higher-tangent branch:
+\[
+t/p=p^2C_0\equiv0\pmod p.
+\]
+Its linear \((J,Q)\)-support is a sharp obstruction to sublinear claims in general, but it does **not** obstruct a theorem restricted to \(p\parallel t\). This is exactly the depth-one non-affine regime A08 has identified as the next stress test.
+
+The regression now separates 1,000 randomized records into \(p\parallel t\) and \(p^2\mid t\) cases and checks (18)–(20), alongside the primitive A02 normalization. The observed split is finite evidence only; (18)–(20) are exact determinant identities.
