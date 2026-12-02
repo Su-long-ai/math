@@ -219,20 +219,49 @@ After deleting them, there remain
 generic rich fans on which the second eliminant is a **nonzero**
 bounded-degree polynomial in the two achieved resultant differences.
 
-## 5. Consequence for the prime-modulus transfer
+## 5. A03 saturation audit: nonvanishing is not an independent modulus
 
-For all but (O(n^4)) rich outer triples, the existing second-eliminant
-argument now gives, for all but (O(n)) inner neighbors,
+A03 subsequently proved that the pullback has an unavoidable square
+factor:
 [
-0
-emathcal K_{012}(D_{01}(V),D_{02}(V))inmathbb Z,
-qquad
-p(V)midmathcal K_{012}(D_{01}(V),D_{02}(V)).
+G(Y,Z)^2mid
+mathcal Q_{012}(Y,Z)
+=mathcal K_{012}(D_{01}(Y,Z),D_{02}(Y,Z)),
 ]
+where (G(Y,Z)=P(Y)+P(Z)-T_0) and the marked scalar score is (t=-G(y,z)).
+Thus
+[
+mathcal Q_{012}=G^2 L_{012}
+]
+for a polynomial quotient (L_{012}).
 
-Thus the algebraic-degeneracy alternative is no longer a live
-power-scale obstruction.  The remaining A04/A09 task is entirely the
-generic polynomial-modulus incidence bound.
+The assigned prime (pmid t) therefore automatically divides
+(mathcal K_{012}(D_{01},D_{02})); in fact (p^2) divides the raw
+pullback up to the fixed coefficient denominator.  A03 also gives a
+generic fixture where
+[
+v_p(mathcal K)=2v_p(t),qquad p
+mid L_{012}(y,z).
+]
+So the raw (pmidmathcal K) relation is **not** an independent
+polynomial-modulus condition.  Do not feed it into a sparse-moduli large
+sieve as a second prime constraint.
+
+The result proved in this note remains useful but has a narrower meaning:
+the *unsaturated pullback* is nonzero for all but (O(n^4)) outer triples.
+Equivalently, after deleting the fixed-sum locus, the saturated quotient
+(L_{012}) is a nonzero bounded-degree polynomial.  This rules out
+identical algebraic collapse, but it does not show (pmid L_{012}).
+
+See A03's exact audit:
+`notes/a03-a04-eliminant-saturation-audit.md`.
+
+**Correct impact.**  The fixed-sum classification closes the algebraic
+non-dominance branch of the eliminant construction.  It does not close the
+prime-modulus transfer.  The live A04/A01 interface is instead the
+opposite-residue, zero-sum-lift switching identity in
+`notes/a04-switching-row-covariance-midpoint.md`, which retains the
+original row weights and physical rank-one coefficient product.
 
 This is stronger than merely saying the degeneracy locus is proper: it
 identifies the entire non-dominant locus and proves that it is negligible
