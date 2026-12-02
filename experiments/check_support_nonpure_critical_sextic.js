@@ -47,3 +47,33 @@ ck(dr.join(',')==='61,65,83','all three split D=0 roots');
      (f(X)-f(Y)-f(other[0])+f(other[1]))%239n===0n,'true 8-root equality with native p=29 switched q=239');
 }
 console.log('Verified S6 specialization cycles, three inertia double roots, and rational nonpure source on real eight-root p,q record.');
+
+function detBareiss(A){
+ A=A.map(r=>r.slice());const n=A.length;let out=1n,prev=1n;
+ for(let i=0;i<n-1;i++){
+  if(A[i][i]===0n){let j=i+1;while(j<n&&A[j][i]===0n)j++;if(j===n)return 0n;[A[j],A[i]]=[A[i],A[j]];out=-out;}
+  const pivot=A[i][i];for(let j=i+1;j<n;j++)for(let k=i+1;k<n;k++){
+   const z=A[j][k]*pivot-A[j][i]*A[i][k];ck(z%prev===0n,'Bareiss exact division');A[j][k]=z/prev;
+  }
+  for(let j=i+1;j<n;j++)A[j][i]=0n;prev=pivot;
+ }
+ return out*A[n-1][n-1];
+}
+function dSextic(X,Y,A,B,k){
+ const {H,C,D,t}=mom(X,Y,A,B,k);
+ const F=[H*t*t,0n,0n,(4n*H*D-6n*C*C)*t,3n*k*H*C*C,0n,D*(4n*H*D-3n*C*C)];
+ const G=F.slice(0,-1).map((z,i)=>z*BigInt(6-i)),S=[];
+ for(let i=0;i<5;i++)S.push(Array.from({length:11},(_,j)=>F[j-i]||0n));
+ for(let i=0;i<6;i++)S.push(Array.from({length:11},(_,j)=>G[j-i]||0n));
+ const res=detBareiss(S);ck(res%F[0]===0n,'integer sextic discriminant');return -res/F[0];
+}
+{
+ const A=dSextic(1n,5n,3n,7n,3n), B=dSextic(2n,18n,31n,29n,3n);
+ ck(A!==0n&&B!==0n,'two actual opposite discriminants are nonzero');
+ const probes=[101n,103n,107n,109n,113n,127n,131n];
+ const c=(a,p)=>!M(a)?0:(powN(a,(p-1n)/2n)===1n?1:-1);
+ let negatives=0;
+ for(const q of probes){p=q;const l=c(A,p),r=c(B,p);ck(c(A*B,p)===l*r,'exact left discriminant times one-sided right sign');if(l*r===-1)negatives++;}
+ ck(negatives>0,'true native pair with different exact sign classes');
+}
+console.log('Verified two actual opposite discriminants and signed-back test on the original p/q fixture.');
