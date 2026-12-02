@@ -106,7 +106,7 @@ This does **not** yet bound the number of physical records in such a class: the 
 
 ### Fixed-ratio correspondence and the exact lift
 
-Choose one of the at most two roots \(r\in\mathbf F_p^\times\) of \(\alpha-\alpha^{-1}=\lambda\). Every record in this phase class then satisfies
+Choose one of the at most two roots \(\alpha\in\mathbf F_p^\times\) of \(\alpha-\alpha^{-1}=\lambda\). Every record in this phase class then satisfies
 \[
 j\equiv \alpha j',\qquad q'\equiv \alpha q\pmod p.
 \]
