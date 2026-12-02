@@ -110,7 +110,7 @@ physical roots. With the current \(\gamma_1\le\delta/4\), this capacity is still
 
 ## 4. Exact-level overlap is not a cardinality consequence
 
-The raw three-way inverse gives many popular small-prime levels before its final global packet selection, while the native argument gives
+The raw three-way inverse gives at least \\(n^{1+\\delta-o(1)}\\) popular exact levels before its final global packet selection: its filtered pair-difference energy is \\(\\gg n^{5+\\delta-o(1)}\\), the total pair-difference multiplicity is at most \\(n^4\\), and each level has multiplicity at most \\(n^2\\). The final frozen curved-score packet, however, only explicitly retains its selected finite shift clique and its associated pairwise levels. The native argument gives
 \[
 |\mathcal L_{\rm native}|\ge n^{1+\Delta/2-o(1)}.
 \]
