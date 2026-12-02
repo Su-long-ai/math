@@ -1,0 +1,228 @@
+# B09 checkpoint 3 — paired cofactor phases and the cross-switch lift
+
+Date: 2026-12-02  
+Branch: \`research/aux-b09-anchored-conic-incidence\`  
+Status: exact paired-phase identity and a bounded joint-code fibre are proved; A08 supplies a sharp linear matching negative control. No signed cancellation or scalar-eighth closure is claimed.
+
+## 1. One conic record carries two paired Jacobi phases
+
+Let
+\[
+P(X)=a_3X^3+a_2X^2+a_1X+a_0,\qquad p>3,\quad p\nmid a_3,
+\]
+and put
+\[
+Q(u,v)=a_3(u^2+uv+v^2)+a_2(u+v)+a_1.
+\]
+Thus \(P(u)-P(v)=(u-v)Q(u,v)\).
+
+Take four pairwise distinct residues \(x,y,z,w\in\mathbb F_p\) satisfying the original conic condition
+\[
+P(x)-P(y)=P(z)-P(w).
+\]
+Define the original gaps and row by
+\[
+j=x-y,\quad j'=z-w,\quad
+g=P(x)-P(y)=P(z)-P(w)\ne0,
+\]
+and its cofactor determinant
+\[
+\Omega=jQ(z,w)-j'Q(x,y).
+\]
+The first Jacobi phase is
+\[
+\lambda=\Omega/g
+=\alpha-\alpha^{-1},\qquad \alpha=j/j'.
+\]
+
+The same four roots have a second, switched pairing:
+\[
+k=z-x,\quad k'=w-y,\quad
+\rho=P(z)-P(x)=P(w)-P(y).
+\]
+The equality defining \(\rho\) is not an extra hypothesis: it follows by rearranging the original conic equation. On the generic cell \(\rho\ne0\), define
+\[
+\Omega^\times=kQ(w,y)-k'Q(z,x),\qquad
+\mu=\Omega^\times/\rho.
+\]
+The same Jacobi calculation gives
+\[
+\mu=\beta-\beta^{-1},\qquad \beta=k/k'.
+\]
+
+The two row labels must remain distinct in the notation: \(g\) is the original first-prime score row, while \(\rho\) is the cross-transition row used by the latest main-cycle integration.
+
+## 2. Exact paired cofactor identity
+
+A direct expansion gives the identity
+\[
+\boxed{\Omega+\Omega^\times
+=a_3(x-w)(y-z)(x+w-y-z).}
+\tag{1}
+\]
+All lower-degree coefficients \(a_2,a_1,a_0\) cancel. This is an exact integer identity before reduction modulo \(p\).
+
+Write
+\[
+h=x+w-y-z.
+\]
+Since \(j+k=j'+k'\), the two slope ratios satisfy
+\[
+\alpha j'+\beta k'=j'+k'.
+\]
+On the generic four-distinct cell with \(\alpha\ne1\), this gives
+\[
+\frac{k'}{j'}=\frac{\alpha-1}{1-\beta},
+\]
+and hence
+\[
+x-w=\frac{1-\alpha\beta}{1-\beta}j',
+\quad
+y-z=-\frac{\alpha-\beta}{1-\beta}j',
+\quad
+h=(\alpha-1)j'.
+\]
+The denominators and numerators here are nonzero: \(\beta=1\) would force \(\alpha=1\); \(\alpha=\beta\ne1\) would force \(y=z\); and \(\alpha\beta=1\) would force \(x=w\).
+
+Substitution into (1) yields
+\[
+\boxed{
+\Omega+\Omega^\times
+=-a_3\frac{(1-\alpha\beta)(\alpha-\beta)(\alpha-1)}
+{(1-\beta)^2}(j')^3.
+}
+\tag{2}
+\]
+Because
+\[
+\lambda=\alpha-\alpha^{-1},\qquad
+\mu=\beta-\beta^{-1},
+\]
+each of \(\lambda,\mu\) has at most two possible slope preimages.
+
+## 3. Bounded fibre of the four-coordinate phase code
+
+**Proposition.** Fix \(p>3\), a cubic \(P\) as above, and a generic cell in which the four root residues are pairwise distinct and \(g,\rho\ne0\). For any fixed
+\[
+(g,\rho,\lambda,\mu)\in\mathbb F_p^4,
+\]
+there are at most \(24\) ordered residue quadruples \((x,y,z,w)\) producing this code.
+
+**Proof.** There are at most two choices for \(\alpha\) from \(\lambda\), and at most two choices for \(\beta\) from \(\mu\). Fix one such pair. By (1),
+\[
+\Omega+\Omega^\times=\lambda g+\mu\rho.
+\]
+The coefficient of \((j')^3\) in (2) is nonzero on the generic cell, so the equation determines at most three values of \(j'\). Then \(j=\alpha j'\), \(k'\), and \(k\) are all determined by the displayed slope relations. Finally \(x=y+j\), and
+\[
+P(y+j)-P(y)=g
+\]
+is a quadratic equation in \(y\), with leading coefficient \(3a_3j\ne0\); it has at most two roots. Thus each slope pair contributes at most \(3\cdot2=6\) records, and there are at most four slope pairs. \(\square\)
+
+If the physical roots lie in \([1,M]\) with \(M\le Cp\), each residue has at most \(C+1\) physical lifts. Therefore a fixed joint code has at most
+\[
+24(C+1)^4
+\]
+physical records. This is a true bounded-fibre statement for the *joint* code, not for either phase separately.
+
+The deterministic \(p=101\) regression now checks (1), the A02 square identity below, both Jacobi phase formulas, and the joint-code bound on all 336 four-distinct records. In this sample all 336 joint codes are distinct.
+
+## 4. Exact bridge to A02's primitive pair matrix
+
+After integral depression, write \(P(X)=X^3+\kappa X+c\), and use A02's pair-sum / pair-norm variables
+\[
+s=x+w,\quad r=y+z,\qquad
+A=x^2-xw+w^2+\kappa,\quad
+B=y^2-yz+z^2+\kappa.
+\]
+Then the exact defect is
+\[
+t=P(x)+P(w)-P(y)-P(z)=sA-rB.
+\]
+Moreover
+\[
+3(x-w)^2=4(A-\kappa)-s^2,\qquad
+3(y-z)^2=4(B-\kappa)-r^2.
+\]
+Squaring (1) gives
+\[
+\boxed{
+9(\lambda g+\mu\rho)^2
+=(s-r)^2\bigl(4(A-\kappa)-s^2\bigr)
+\bigl(4(B-\kappa)-r^2\bigr).
+}
+\tag{3}
+\]
+Thus the sum of the original and switched Jacobi phases is not a free extra coordinate: its square is a polynomial in the same four physical pair-matrix entries whose determinant is the exact defect \(t=sA-rB\).
+
+This is a concrete B09–A02 interface. It does not by itself bound the number of matrices with fixed determinant, but any future determinant theorem can now be tested against the additional phase constraint (3), without discarding the physical root differences.
+
+## 5. A08 negative control: both phase ratios can be fixed on a linear matching
+
+Use A08's square-product direction
+\[
+v=(289,78,2809,2808).
+\]
+For its ordered roots \((x,y,z,w)\), the two gap ratios are fixed:
+\[
+\alpha=\frac{289-78}{2809-2808}=211,
+\qquad
+\beta=\frac{2809-289}{2808-78}=\frac{12}{13}.
+\]
+Hence both phase ratios are fixed:
+\[
+\lambda=211-211^{-1},\qquad
+\mu=12/13-13/12.
+\]
+
+At \(p=10007\equiv2\pmod3\), the A08 family
+\[
+(x,y,z,w)=pA_0+r v,\qquad
+A_0=(5661696,10893168,54336,2808),
+\]
+has exact defect \(t=p^3C_0\), where
+\[
+C_0=-1111111014653925143040.
+\]
+A greedy conflict selection among \(1\le r\le100\) retains 88 parameters with all 352 root residues pairwise distinct. On these 88 records:
+- \(\lambda=3436\) and \(\mu=2245\) are fixed;
+- all 88 original row labels \(g\) are distinct;
+- all 88 cross-transition rows \(\rho\) are distinct;
+- the 88 integer \(\Omega\)'s are distinct;
+- the 88 integer \(\Omega^\times\)'s are distinct;
+- the exact integer defect is common.
+
+The test is in \`check_a08_joint_phase_matching\`. The previous cofactor-bridge checkpoint also records a subpower-loss thinning of this same affine architecture to common primitive determinant / common lift; since \(\alpha,\beta\) are constant and the row maps are injective in \(r\), that thinning preserves the two fixed phase ratios and the row distinctness.
+
+Therefore a sublinear bound for a fixed \((\lambda,\mu)\)-fibre is false, even with distinct \(g,\rho,\Omega,\Omega^\times\) and root-disjoint records. This family is a matching, not a cycle-rich family. The main-cycle rainbow/cycle structure is still the extra ingredient that a closing estimate must exploit.
+
+## 6. New external-theorem audit
+
+### Mohammadi–Stevens, *Low-energy decomposition results over finite fields*, Theorem 1
+
+For \(|A|\le p^{5/8}\) and a non-degenerate quadratic \(f\), their theorem partitions \(A=S\sqcup T\) with
+\[
+\max\{\mathsf E(S),\mathsf E_f(T)\}\lesssim |A|^{14/5}.
+\]
+The sparse-root size \(n\asymp p^{1/2}\) is in range, and the pair norm \(x^2-xy+y^2+\kappa\) is a non-degenerate quadratic for \(p>3\). This is a real nearby tool.
+
+It does not directly bound the present conic energy. The latter is the energy of the cubic bivariate map
+\[
+F(x,y)=P(x)-P(y),
+\]
+or equivalently the fixed-level determinant incidence \(sA-rB=t\). The theorem's \(\mathsf E_f\) counts equality of the quadratic pair norm itself; it does not count the determinant relation with the pair sums attached. In particular, the generic slope \(\alpha\ne1\) is precisely where the conic is not the untwisted quadratic-energy fibre. A usable extension would need a *joint* energy decomposition for the two-coordinate pair map
+\[
+(x,y)\longmapsto (x+y,\ x^2-xy+y^2+\kappa),
+\]
+not merely a low-energy decomposition for its second coordinate.
+
+### Kerr–Mohammadi–Shparlinski, *Additive Energy of Polynomial Images*, Theorems 1.1–1.3
+
+These theorems concern the image of a consecutive interval under one monic polynomial over \(\mathbb Z_m\). They are relevant to a genuinely interval-parametrized one-dimensional subfamily, but not to arbitrary sparse physical \(A\): the current conic energy mixes four root roles and, in the A08 sharp example, four affine cubic branches. The interval-image hypothesis does not survive arbitrary thinning or replacement by a general sparse root set. This is a scope mismatch, not a contradiction to the paper.
+
+## 7. Current decision and successor
+
+1. The original and switched Jacobi phases are now tied by the exact product identity (1) and the A02 matrix identity (3).
+2. The joint code \((g,\rho,\lambda,\mu)\) has bounded residue fibres, but fixed \((\lambda,\mu)\) fibres can be linear and even root-disjoint.
+3. Do not seek a sublinear fixed-phase theorem or another uncolored conic bound.
+4. Next test whether A02's existing four-coordinate transition code determines the right side of (3), up to bounded multiplicity, on a fixed \((p,t,T)\) cell. If so, transfer it to A01's signed cross-code estimate before absolute values. Otherwise isolate the exact additional pair-difference coordinate needed.
+5. Keep the A08 matching as a mandatory negative control. The target is a superlinear cycle-rich family, not a local record count.
