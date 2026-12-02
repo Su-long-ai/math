@@ -41,3 +41,33 @@ No external unweighted conic, generic Möbius-hyperbola, quadratic-VMVT, or gene
 ## Next successor
 
 Continue on the lifted/colored conic itself: retain the exact integer quotient \(t/p\), its first-prime row label, and the physical third root simultaneously. Any candidate must survive both the \(\gg n^3\) uncolored obstruction and A08's \(\gg n\) fixed-\(\lambda\) matching.
+
+
+## 2026-12-02 — checkpoint 3: paired cofactor phase bridge
+
+- Added the switched pairing of the same four roots. The original record has row \(g=P(x)-P(y)=P(z)-P(w)\); the switched pairing has cross-transition row \(\rho=P(z)-P(x)=P(w)-P(y)\). These are different row systems and are not conflated.
+- Proved the exact identity
+  \[
+  \Omega+\Omega^\times
+  =a_3(x-w)(y-z)(x+w-y-z),
+  \]
+  where \(\Omega\) is the original cofactor determinant and \(\Omega^\times\) is the switched one. The corresponding phases satisfy \(\lambda=\Omega/g=\alpha-\alpha^{-1}\) and \(\mu=\Omega^\times/\rho=\beta-\beta^{-1}\).
+- Proved that, on the generic four-distinct cell, a fixed joint code \((g,\rho,\lambda,\mu)\) has at most 24 residue quadruples: each phase has at most two slope preimages; the phase-sum identity fixes \((j')^3\) up to three roots; then \(P(y+j)-P(y)=g\) has at most two roots. For \(M\le Cp\), the physical fibre is at most \(24(C+1)^4\).
+- Connected the identity to A02's exact fixed-T pair matrix. With \(s=x+w,r=y+z,A=x^2-xw+w^2+\kappa,B=y^2-yz+z^2+\kappa\), one has \(t=sA-rB\) and
+  \[
+  9(\lambda g+\mu\rho)^2
+  =(s-r)^2(4(A-\kappa)-s^2)(4(B-\kappa)-r^2).
+  \]
+  This is a new phase constraint on the same physical primitive-matrix data; no determinant-counting saving is claimed yet.
+- Extended auxiliary/B09/test_conic_regression.py. The \(p=101\) sparse-root example has 336 records and 336 distinct joint phase codes (maximum fibre 1); all 336 pass both paired identities.
+- Added an A08 joint-phase negative control at \(p=10007\): a greedy selection gives 88 root-disjoint records with fixed \(\lambda=3436,\mu=2245\), distinct original rows \(g\), distinct cross rows \(\rho\), and distinct integer \(\Omega,\Omega^\times\), all on the same exact \(t=p^3C_0\). This rules out any sublinear fixed-\((\lambda,\mu)\) fibre claim. It is a matching, not a cycle-rich family.
+- Audited Mohammadi–Stevens Theorem 1 and Kerr–Mohammadi–Shparlinski Theorems 1.1–1.3. The first is close in the \(n\le p^{5/8}\) range but controls equality energy of a quadratic pair norm, not the cubic difference/determinant \(sA-rB=t\). The second requires one polynomial image of a consecutive interval, not arbitrary sparse roots or the four-role mixed conic.
+- Durable note: auxiliary/B09/paired-cofactor-phase-bridge.md. Regression code commit: d345337f3cd1b9c657124d73e79ed3a52c7d6c30.
+
+## Current decision
+
+The four-coordinate phase code has bounded fibres, but the phase pair alone can be linear even with distinct rows and integer cofactor determinants. Do not search for a sublinear fixed-phase theorem. The new identity should instead be fed into A02's fixed-T primitive matrix and A01's signed cross-code aggregation.
+
+## Next successor
+
+Determine whether A02's exact transition code \((\beta,b,\Delta_\square R,W_\square)\), together with the fixed outer pair and the common \((p,t,T)\) cell, already determines the square of the paired phase sum in (3) up to bounded multiplicity. If not, isolate the minimal additional pair-difference coordinate needed, then test whether the resulting code can be retained before A01's signed character sum takes absolute values.
