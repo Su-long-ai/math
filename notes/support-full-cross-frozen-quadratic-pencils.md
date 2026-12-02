@@ -53,4 +53,78 @@ For the three-positive-root exclusion, a triple with one moving root and both kn
 
 Thus after trimming there are still \(\gg L\) real frozen eight-tuples with the same first block and whole squareclass, on one positive support of size \(\asymp\sqrt M\). This is a counterexample to any uniform divisor-size bound for that literal whole-tag fibre, even on the explained frozen raw branch. The total count is linear in the actual support, and \(t\) is a fixed nonzero integer (its largest prime divisor is \(67\)); no growing high-native-prime A05 cell, independent q-color bank, or scalar-energy excess is claimed. The obstruction complements, rather than invalidates, the separate intrinsic \(\operatorname{sf}(K_1K_2)\) decoder, which varies over a power-sized set here.
 
+## 4. Why this formal quadratic mechanism stays at bounded native level
+
+This is a classification for a **fixed polynomial pencil of degree at most two** whose four literal moving roots are positive on an unbounded parameter tail. It does not cover varying pencils with downward-opening centers that stay positive only in a finite interval depending on \(M\). Assume the exact moving \(t,h\) are constant and nonzero, the known roots are positive, and the whole cross product is formally squareclass-constant. Interchange the two complete sign sides to put \(h=2H>0\). Write the moving roots as \(A\pm U,\ B\pm V\) with \(B=A-H\), taking positive half-gaps on the tail. Set
+\[
+                C=(t-2\kappa H-2H^3)/6 .
+\]
+The exact moving score equation is
+\[
+                   A U^2-(A-H)V^2+H A(A-H)=C.           \tag{3}
+\]
+
+### Polynomial classification
+
+If the two centers are constant, the nonstatic positive polynomial solutions must have a constant rational gap ratio: factor \(A U^2-B V^2\) over \(\overline{\mathbb Q}\); a nonzero constant product cannot have nonconstant polynomial factors. This is an affine geometric pencil in one actual half-gap, already covered by the [affine classification](support-full-cross-centered-squareclasses.md) when the opposite pair-center resonances are excluded. If \(\deg A=1\), positivity on the unbounded tail gives \(\deg U,\deg V\le1\), again an affine pencil.
+
+Now let \(\deg A=2\). If either gap has degree two, both do by the leading degree-six terms in (3). Choose their common positive leading coefficient. A nonconstant degree-one \(U-V\) would create a degree-five term in \(A(U-V)(U+V)\) with no possible cancellation. Thus \(d=U-V\) is constant. The equation for \((A,V)\) is
+\[
+                   H V^2+2d AV+H A^2+(d^2-H^2)A=C .
+\]
+If \(d^2\ne H^2\), translate its center and factor its degree-two part into two independent linear forms over \(\overline{\mathbb Q}\). A nonzero constant product allows no nonconstant polynomial solution; at zero product the two coordinates are affinely related. If \(d^2=H^2\) the equation is already a single square equal to a constant. In either allowed case the root pencil is geometrically affine in \(A\), with rational affine coefficients from its actual rational polynomial data. It is again in the preceding affine classification.
+
+It remains that \(U,V\) have degree at most one. In
+\[
+       A\left[U^2-V^2+H(A-H)\right]=C-HV^2
+\]
+the bracket is a constant \(k\), since the right side has degree at most two. The case \(k=0\) makes \(V\) constant and gives a negative leading coefficient for \(U^2\); it is impossible for positive \(H,A\). Hence \(V\) is nonconstant and \(k<0\), from \(A=(C-HV^2)/k\) and positivity. Combining both equations gives
+\[
+               U^2-(1+H^2/k)V^2=k+H^2-HC/k .
+\]
+If this quadratic coefficient is negative there is no polynomial solution. If it is positive it lies in \((0,1)\), and the constant-product argument gives \(U=\rho V\), \(0<\rho<1\) rational, with \(C=H^3\rho^2/(1-\rho^2)^2\). If it is zero, \(U\) is constant nonzero, \(k=-H^2\), and \(C=H U^2\). These are the two genuinely quadratic geometric possibilities.
+
+### Proportional gaps: only bounded \(t,h\), and none in the pure case
+
+Put \(c=1-\rho^2\). For \(U=\rho V\), writing \(q=V/H\) gives the actual roots divided by \(H\) as
+\[
+             X/H=cq^2\pm\rho q-\rho^2/c,\qquad
+             Y/H=cq^2\pm q-1/c .
+\]
+In the absolute parameter-root coordinate scaled by \(c\), the internal cross factors have odd magnitudes \(1-\rho,1+\rho\). Each known positive anchor contributes a pair of positive magnitudes differing by \(1\), and each known negative anchor a pair differing by \(\rho\). If \(l\) is the smaller magnitude in one of these pairs, its actual known anchor value divided by \(H\) is respectively
+\[
+                 [l(l+1)-1]/c,\qquad [l(l+\rho)-\rho^2]/c .
+\]
+These are direct constant-coefficient comparisons in the corresponding quadratics, whose roots are nonzero real and have opposite signs before taking magnitudes. Positive anchors give \(l>\varphi=(\sqrt5-1)/2\) or \(l>\rho\varphi\), so \(1-\rho\) cannot be incident to any external edge if \(\rho\ge\varphi\). Thus \(\rho<\varphi<5/8\).
+
+Think of the four pairs of magnitudes as edges in a finite graph. Distinct known roots and the different two lengths prevent repeated edges. Formal parity requires precisely \(1-\rho,1+\rho\) to have odd degree. A simple path between them of length at most two would leave repeated edges or one triangle plus a direct path. A direct edge would require \(2\rho=1\), but at \(\rho=1/2\) the positive edge \([1/2,3/2]\) gives a negative known anchor. A length-three path leaves one nonloop edge, which cannot have even degrees. Hence all four edges form a simple path between the odd endpoints.
+
+Let \(m_1,m_\rho\) be the signed sums of orientations of its two length-\(1\) and two length-\(\rho\) edges. Necessarily \(m_1+(m_\rho-2)\rho=0\). Thus the steps are \(+\rho,+\rho,+1,-1\) in some order, except a possible \(+1,+1,-\rho,-\rho\) at \(\rho=1/2\). The latter cannot start: \(-\rho\) hits zero and \(+1\) gives the forbidden positive anchor \([1/2,3/2]\). The former has only three positive possibilities: adjacent opposite unit steps repeat an edge, and of the remaining six orders, those starting with \(-1\) and the order \(\rho,-1,\rho,+1\) have a nonpositive known anchor. This leaves
+\[
+           (\rho,+1,\rho,-1),\quad (+1,\rho,\rho,-1),\quad (+1,\rho,-1,\rho).
+\]
+The second and third require \(\rho<\varphi^2<2/5\) by the first positive edge. Reading off each anchor as above, the normalized whole score equation is
+\[
+                     H^2 D_3(\rho)+\kappa c^2 D_1(\rho)=0.
+\]
+Here respectively the exact polynomials \(D_3\) are
+\[
+\begin{aligned}
+&-61-84\rho+30\rho^2+80\rho^3+30\rho^4+6\rho^5+\rho^6,\\
+&-124+60\rho^2+60\rho^4+2\rho^6,\\
+&-61+84\rho+30\rho^2-80\rho^3+30\rho^4-6\rho^5+\rho^6.
+\end{aligned}
+\]
+In these expressions the moving cube sum contributes \(2c^3+6\rho^2c\), and \(D_1\) is the corresponding known signed sum in scaled numerators plus \(2c\). The given interval bounds show \(D_3\) stays bounded away from zero on the negative side (bound positive monomials at \(5/8\) or \(2/5\)). Also \(|D_1|\ll1\). Thus \(H^2\ll|\kappa|\); the exact \(t=2\kappa H+2H^3+6C\) is \(O_\kappa(1)\). No such formally constant pure cubic pencil of this type exists. Our \(\rho=1/2\) example realizes the first of those three orders.
+
+### Constant positive gap: no formally constant squareclass
+
+For the other genuinely quadratic case put \(u=U/H>0,\ q=V/H\). The scaled roots are \(q^2-u^2\pm u,\ q^2-u^2-1\pm q\). The internal odd magnitudes are \(a=|1-u|\), \(b=1+u\), except that \(a=0\) does not count as odd. Each known positive anchor contributes two magnitudes at distance \(1\) with smaller value \(l\) satisfying \(l(l+1)>1+u^2\), hence \(l>\varphi\). Each known negative anchor contributes a pair whose **squares** differ by \(2u\); their average square exceeds \(u^2\). Negative radicands cannot pair away: they can occur only in the smaller radicand for a known negative anchor, and distinct such anchors give distinct negative radicands. At \(u=1\) all external magnitudes are strictly positive and cannot yield just one odd vertex \(b\). If \(u>1\), none of the four external edges can touch \(a=u-1\) with a positive anchor: a positive-unit edge has too small a product, and the average square of a negative edge at \(a\) is at most \(a^2+u<u^2\).
+
+So \(0<u<1\), and the two odd vertices are \(1-u,1+u\). Any zero external magnitude would have even degree by parity of the other vertices; it cannot occur twice (only a single smaller radicand can be zero for distinct anchors), so none occurs. The graph has no duplicate edges: a common edge of both types would be \([l,l+1]\) with \(2l+1=2u\), so \(l(l+1)=u^2-1/4\), impossible for a positive anchor. A direct edge would need \(2u=1\) (unit step), giving product \(3/4<1+u^2\), or square difference \(4u=2u\), impossible. As before all four edges must therefore form a simple path between the two odd vertices.
+
+The two negative edges change the squared coordinate by \(2u n\), \(n\in\{-2,0,2\}\), and the total required change is \(4u\). If the unit edges have opposite signs, with lower endpoints \(l_+,l_-\), then \(l_+-l_-=(2-n)u\). For \(n=2\) they repeat the same edge. For \(n\le0\), if the plus edge precedes the minus edge, the intervening negative edges would need to decrease the square by at least \(2u(l_++l_-+2)>4u\), impossible. If the minus edge is first, they need to increase the square; \(n=-2\) is then impossible, and \(n=0\) allows only one \(2u\) increase, less than \(2u(l_++l_-)\). With both unit edges decreasing, their contribution is negative and cannot make \(4u\). With both increasing one needs \(l_1+l_2+1=(2-n)u\); since both \(l_i>\varphi\), only \(n=-2\) is possible and this requires \(u>1/2\). But from \(1-u\) neither a positive-anchor unit up-step nor a square down-step of size \(2u\) can start. This finishes the exclusion.
+
+In particular the fixed-coefficient non-affine positive quadratic formal mechanism is completely confined to the bounded-level proportional case; the general frozen quadratic fiber obstruction above is real but cannot grow its native prime through this same mechanism. This reasoning does not rule out higher-degree or coefficient-varying short-window profiles, nor the arbitrary raw or normalized scalar problem.
+
 [Exact BigInt regression](../experiments/check_support_full_cross_frozen_quadratic.js) checks the factorization, true nonzero levels, absence of actual opposite-pair and triple aliases on a large window, and growth of the hidden internal classes.

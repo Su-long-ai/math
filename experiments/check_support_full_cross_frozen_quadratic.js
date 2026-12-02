@@ -52,7 +52,27 @@ for(let m=90n;m<=450n;m+=3n){
 }
 if(regular<115||classes.size<115)throw Error("growth or actual frozen tests failed");
 eq(all.size,4+4*mcount,"union support");
-const result={tested:mcount,all_frozen:regular,triples_with_alias:triAliases,distinct_internal_classes:classes.size,known_fixed:[4,11,1,19],whole_squareclass:1,polynomial_kappa:5339};
+// Exact path-orientation polynomials for the positive proportional-gap mechanism.
+const add=(a,b)=>{let c=Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]??0n)+(b[i]??0n));while(c.length&&c.at(-1)===0n)c.pop();return c;};
+const sc=(a,b)=>a.map(z=>z*b), sub=(a,b)=>add(a,sc(b,-1n));
+const mul=(a,b)=>{let c=Array(a.length+b.length).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];while(c.length&&c.at(-1)===0n)c.pop();return c;};
+const pow=(a,n)=>{let c=[1n];while(n--)c=mul(c,a);return c;};
+const r=[0n,1n],cs=[1n,0n,-1n],one=[1n],r2=[0n,0n,1n];
+const paths=[["b","+","b","-"],["+","b","b","-"],["+","b","-","b"]];
+const cubicExpected=["-61,-84,30,80,30,6,1","-124,0,60,0,60,0,2","-61,84,30,-80,30,-6,1"];
+for(let i=0;i<paths.length;i++){
+ let w=[1n,-1n],X=[],Y=[];
+ for(const a of paths[i]) {
+   const z=add(w,a==="b"?r:a==="+"?one:[-1n]);
+   const p=mul(w,z);
+   if(a==="b")Y.push(sub(p,r2));else X.push(sub(p,one));w=z;
+ }
+ eq(w.join(),"1,1","true odd endpoints");
+ const D3=add(add(sub(add(pow(X[0],3),pow(X[1],3)),add(pow(Y[0],3),pow(Y[1],3))),
+                     sc(pow(cs,3),2n)),sc(mul(r2,cs),6n));
+ eq(D3.join(),cubicExpected[i],"exact positive path cubic");
+}
+const result={tested:mcount,all_frozen:regular,triples_with_alias:triAliases,distinct_internal_classes:classes.size,known_fixed:[4,11,1,19],whole_squareclass:1,polynomial_kappa:5339,checked_positive_path_polynomials:paths.length};
 if(typeof console!=="undefined")console.log(result);
 return result;
 })()
