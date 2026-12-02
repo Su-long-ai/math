@@ -258,3 +258,78 @@ These are regressions, not an asymptotic proof; the proof of (3), (8), and the c
 4. **Singular/short-gap split:** isolate \(A=B=0\), short \(J\), and large \(\gcd(Q,J)\) explicitly; compare the remaining gcd mass with A07's derivative-conductor and A05's fixed-\(T\) primitive-matrix selections.
 
 The next discriminating experiment is to enumerate/construct critical-height sets with a fixed \((p,t,\alpha)\), and measure the support and multiplicity of \((J,Q)\), while retaining four distinct roots and the genuine first-prime units. A power-saving support theorem or a superlinear counterfamily would decide whether this local lift interface advances the main residual.
+
+
+## 8. A08 calibration: the mixed-label support is genuinely linear and the second switch is still the same carry
+
+The critical-height A08 taxicab family is an exact sharpness test for (8), not merely a modular toy. Take
+\[
+p=10007,\quad
+A_0=(5661696,10893168,54336,2808),\quad
+v=(289,78,2809,2808),
+\]
+and the greedy root-disjoint parameter set
+\[
+R=\{1,\ldots,100\}\setminus\{\text{conflict deletions}\},
+\qquad |R|=88.
+\]
+For \(r\in R\), set \(X_i(r)=pA_{0,i}+rv_i\). Then all 352 roots are pairwise distinct modulo \(p\), and
+\[
+t=P(X_1)-P(X_2)-P(X_3)+P(X_4)=p^3C_0,\qquad
+C_0=-1111111014653925143040.
+\]
+Every record has the same first switch
+\[
+\alpha=211,\quad
+u=\frac{j-211J}{p}=-16103880,
+\]
+and the exact cofactor carry is
+\[
+v_{\rm carry}
+=-48810860280(918120p+37r).
+\]
+Thus \(\kappa=t/p=p^2C_0\) is common. The 88 actual records have 88 distinct \(J\)'s and 88 distinct \(Q=q(x,y)\)'s, with the exact support relation
+\[
+J=51528p+r,
+\]
+\[
+\boxed{
+Q=112147J^2-29979860182272J+6909310765597097212992.
+}
+\]
+Each \((J,Q,\kappa,\alpha)\)-fibre in this selected family has exactly one record. Therefore the aggregate \((J,Q)\)-support at fixed \((p,t,\alpha)\) can be linear in the number of physical roots; no \(o(n)\) support theorem is possible. This calibrates (8) at its natural sharp linear scale rather than contradicting it.
+
+The crossed switch is also fixed throughout this family:
+\[
+\beta=\frac{x-z}{y-w}\equiv \frac{12}{13}\pmod p,
+\]
+which is \(3080\) at \(p=10007\). Its exact carries are
+\[
+U=-33536701440+840r,
+\]
+\[
+V=-2703324r^2-60018848141616r-996363997535636024256.
+\]
+The two crossed carry descriptions satisfy (11)–(12) record by record. Hence even on a family with two distinct fixed switch ratios, the crossed second digit supplies no independent scalar condition: it is the same \(\kappa\) in a different physical coordinate chart.
+
+The exact regression now checks this A08 calibration, both switch ratios, both carry identities, the parabolic \((J,Q)\)-support, and the root-disjointness certificate. Independent local execution of the standard-library checks gave:
+- 239 randomized Taylor/crossing lift cases;
+- 47,556 conic discriminant identities;
+- 39,580 finite-field singular-locus checks;
+- 1,570,696 split-conic checks;
+- six exhaustive fixed-fibre audits, with maximum observed fibre size one;
+- the A08 calibration: \(p=10007\), 88 records, 352 pairwise residue-disjoint roots, 88 distinct \((J,Q)\) labels, \(\alpha=211\), \(\beta=3080\).
+
+These are finite regressions only. The exact identities and fibre bound above are proved algebraically; no asymptotic aggregate support estimate is claimed.
+
+## 9. Updated B02 successor
+
+The local second-digit interface and its crossing dependency audit are complete. Do not try to extract a second independent congruence by counting both switch charts. Do not try to improve the linear support scale to sublinear; A08 rules that out at critical height.
+
+The next discriminating target is now the genuinely superlinear case that A05/A02 need: on one fixed \((p,t)\), determine whether the common-\(\alpha\) cells can support more than \(n^{1+o(1)}\) distinct physical mixed labels \((J,Q)\) while retaining the one-carry, \(p\)-unit primitive-matrix and shared-root conditions. In particular:
+1. split \(v_p(t)=1\) from the A08 affine depth-three model;
+2. preserve the exact \((J,Q,u,v)\) labels and their crossed compatibility (11)–(12);
+3. compare the resulting physical matrix with A02's reduced determinant \(p\mid s_0a_0-r_0b_0\), without replacing the correlated cubic endpoint maps by arbitrary \(2\times2\) matrices;
+4. either prove a superlinear-support obstruction under those hypotheses or construct a non-affine depth-one counterfamily.
+
+The live global proof remains open; this checkpoint closes only the B02 local lift and identifies the exact next incidence problem.
