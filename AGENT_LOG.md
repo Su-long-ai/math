@@ -1285,3 +1285,36 @@ Durable:
 
 ### Successor
 Search for a same-level \(T\) with three or more genuinely distinct coefficient families, then test whether their union can create non-Sidon cube pair sums with a superlinear intersection between the pair-sum set and its \(T\)-translate. The fixed-\(T\) divisor bound controls the number of families but does not yet control mixed records.
+
+
+## A08.23 — three distinct depth-one conics, no mixed records
+
+Found a third same-level coefficient family at
+\[
+p=2053,\quad K=559=13\cdot43,\quad T=Kp=1147627,
+\]
+with three distinct pairs
+\[
+(P,Q,S)=(-618,619,1),\quad(-165,178,13),\quad(-72,115,43).
+\]
+All satisfy \(P^3+Q^3=T\), and \(v_p(T)=1\).
+
+At scale 3, 189 raw parameters reduce to 77 selected (59/15/3 by family), giving \(n=308\), \(M=357666\), \(M/n^2=3.7703\). All 47,278 unordered cube pair sums are distinct. Exactly 77 pair-pair records differ by \(T\), none mixed-family. Four orientations per record give 308 witnesses and \(R_p(T)=286\).
+
+Full exact audit:
+- 2,052 score rows, sizes 28--70;
+- 1,090,128 nonzero exact carries;
+- \(R_p(\pm T)=286\), every other support at most 8;
+- exact normalized energy \(0.08457569142438935\,n^{-2}\);
+- A02 split \(204,44,60\);
+- all A07 generic conditions pass, primitive gcds are p-units, and \(v_p(D)=1\).
+
+Larger scales 5, 10, 20, 40 retain 94, 119, 129, 142 parameters; \(M/n^2\) ranges from 4.65 to 28.33. At every scale all unordered cube pair sums remain distinct and no mixed-family \(T\)-record appears; maximum row multiplicity is at most 3.
+
+Durable:
+- notes/a08-three-family-cross-record-audit.md
+- checkpoints/a08-three-family-cross-record-audit.md
+- experiments/a08_three_family_cross_record_audit.py
+
+### Successor
+Search for four or more distinct \(S=P+Q\) coefficient families at one exact level, then test the pair-sum set for non-Sidon collisions and a superlinear intersection with its \(T\)-translate. The finite three-family no-mixing result is not an asymptotic theorem.
