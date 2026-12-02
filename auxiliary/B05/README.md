@@ -46,4 +46,4 @@ for E covered by N complete combs of total nominal charge Lambda.
 
 ## Current frontier
 
-The cover cost is now explicit. The missing theorem is arithmetic: force the actual intermediate/high spectrum of an arbitrary A to admit a cover whose level-dependent N(V), Lambda(V), and uncovered remainder meet the charged budget. The local estimate alone does not produce that cover. No unrestricted eighth-moment claim is made.
+The cover cost is now explicit, including the true-chord repeat budget and its aggregate dyadic form. The missing theorem is arithmetic: force the actual intermediate/high spectrum of an arbitrary A to admit a cover whose level-dependent N(V), Lambda(V), Gamma*(V), and uncovered remainder meet the charged budget. A bounded-comb inverse is false by the prime-cube family. No unrestricted eighth-moment claim is made.
