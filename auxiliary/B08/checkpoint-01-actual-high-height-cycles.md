@@ -36,7 +36,15 @@ The row colours are
 \[
 g=P(x)-P(y)\pmod p,\qquad g_\times=P(x)-P(z)\pmod p.
 \]
-Retain only records with four distinct roots, all four gaps \(j,j',k,\ell\) nonzero mod \(p\), both row colours nonzero, and the full local first-prime package nonzero modulo \(p\):\n\[\nh=x-y-z+w,\quad q=x^2-y^2-z^2+w^2,\quad R=(x-y)(x-z)(w-y)(w-z),\n\]\n\[\n\Delta_{\\rm sec}=(x-y)(z-w)((z+w)-(x+y)),\quad \Omega=(x-y)Q_P(z,w)-(z-w)Q_P(x,y),\n\]\nwhere \(Q_P(u,v)=u^2+uv+v^2\). Both row equalities are checked exactly modulo \(p\).
+Retain only records with four distinct roots, all four gaps \(j,j',k,\ell\) nonzero mod \(p\), both row colours nonzero, and the full local first-prime package nonzero modulo \(p\):
+\[
+h=x-y-z+w,\quad q=x^2-y^2-z^2+w^2,\quad R=(x-y)(x-z)(w-y)(w-z),
+\]
+\[
+\Delta_{\rm sec}=(x-y)(z-w)((z+w)-(x+y)),\quad
+\Omega=(x-y)Q_P(z,w)-(z-w)Q_P(x,y),
+\]
+where \(Q_P(u,v)=u^2+uv+v^2\). Both row equalities are checked exactly modulo \(p\).
 
 For a nonzero ratio \(a/b\), its projective height is
 \[
@@ -136,3 +144,10 @@ Run with the Python standard library only:
     python auxiliary/B08/two_switch_actual_integer_search.py
 
 The script performs the exact pair-score join, projective-height calculation, four-support deduplication, joint-shape radius audit, and bounded-length rainbow-cycle enumeration. It asserts the prime/level conditions, both switch row identities, four-orientation support multiplicity, and the two-radius ceiling.
+
+
+## Source pins
+
+- B08 task packet: auxiliary/2026-12-02/B08.md, blob 065c65491a2ed0dc2c5ce65ca3630921eb136355 (branch baseline 792af678b1bfa5c2c870be0521b5771879d0af8f).
+- Proved joint two-switch conic cut: notes/support-two-switch-conic.md, blob 9ff18d6cc5e3b40ef6aa1f3b21135f8ff383b776.
+- Live integrator synthesis read before this pass: checkpoints/integrator-main-agent-synthesis-2026-12-02.md, main blob 0161eab201cb8911f7365708e095e6f4141bb5d4.
