@@ -1,5 +1,7 @@
 # B08 checkpoint 07 — high-high common-selector supports overlap but form a DAG
 
+> **Correction (2026-12-02): the DAG conclusion below is withdrawn.** The script collapsed the two bipartite vertex classes \(D_L\) and \(C_R\) into one integer vertex set and tested directed cycles \(D\to C\). That is not the A05 graph-cycle test: an A05 cycle alternates native-forward and native-backward traversal, and its graph vertices are typed left/right copies. The known B04 \(C_4\) already demonstrates why the collapsed directed-DAG test is invalid. The exact scan counts and the 359 shared-root support-pair count remain useful finite data, but neither the claimed DAG nor the claimed rainbow-subgraph acyclicity is evidence that the true bipartite graph is acyclic. See checkpoint 08 for the corrected bipartite \(C_{10}\) certificate.
+
 **Status: exhaustive finite search through root bound 2,000.** This extends the B04 common-selector control. It is stronger than the earlier matching-only examples: after deduplicating orientations, high-high supports do share physical endpoints, and a large subset is rainbow in five labels. Nevertheless the entire high-high directed graph is acyclic. No asymptotic or critical-height theorem is claimed.
 
 The standard-library regression is \`b04_high_height_common_selector_dag.py\`.
