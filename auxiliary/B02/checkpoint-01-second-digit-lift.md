@@ -22,7 +22,7 @@ For a record \((x,y,z,w)\), set
 j=x-y,\quad J=z-w,\quad q=q(x,y),\quad q'=q(z,w),
 \quad t=jq-Jq'.
 \]
-Assume \(p\mid t\), \(jJ\not\equiv0\pmod p\), and fix the canonical representative \(\alpha\in\{1,\ldots,p-1\}\) of \(j/J\bmod p\). Put
+Assume \(p\mid t\), \(jJ\not\equiv0\pmod p\), and fix the canonical representative \(\alpha\in\{1,\ldots,p-1\}\) of \(j/J\bmod p\). The conic and crossing analysis below uses \(\alpha\ne1\), since the diagonal chart \(\alpha=1\) is already paid in shared-input §1; the fibre bound (8) itself also holds at \(\alpha=1\). Put
 \[
 \kappa=t/p,\qquad
 u=(j-\alpha J)/p,\qquad v=(q'-\alpha q)/p.
