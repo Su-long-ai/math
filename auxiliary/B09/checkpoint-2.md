@@ -104,14 +104,14 @@ The regression script now checks both the exact identity \(t/p=uq-j'v\) and the 
 Yuhan Chu, *Point-Line Incidence Estimates in \((\mathbb Z/p^k\mathbb Z)^2\)*, arXiv:2510.20104 (v1 dated 23 October 2025; HTML version dated 22 March 2026). Theorems 1.1–1.3 are the relevant statements.
 
 - Theorem 1.1: if \(|\mathcal P|,|\mathcal L|\le N=p^\gamma\), \(0<\gamma<2\), and every two lines are 1-separated in direction or distance, then \(I(\mathcal P,\mathcal L)\ll N^{3/2-\varepsilon(\gamma)}\).
-- Theorem 1.2: the unbalanced Stevens–de Zeeuw exponent \(I\ll |\mathcal P|^{11/15}|\mathcal L|^{11/15}\) under \(|\mathcal L|^{7/8}<|\mathcal P|<|\mathcal L|^{8/7}\) and \(|\mathcal P|^{-2}|\mathcal L|^{13}\ll p^{15}\), again requiring separated lines.
+- Theorem 1.2: the unbalanced Stevens–de Zeeuw exponent \(I\ll |\mathcal P|^{11/15}|\mathcal L|^{11/15}+|\mathcal P|+|\mathcal L|\) under \(|\mathcal L|^{7/8}<|\mathcal P|<|\mathcal L|^{8/7}\) and \(|\mathcal P|^{-2}|\mathcal L|^{13}\ll p^{15}\), again requiring separated lines.
 - Theorem 1.3: for non-separated weighted point/line sets with dimensional spacing exponents \(\gamma,\delta\), put \(c^{-1}=\max(\gamma+\delta-1,2)\). Its bound is
   \[
   I_w\le C(p,\varepsilon)p^{k(c+\varepsilon)}
   (K_\gamma K_\delta)^c
   |\mathcal P|_w^{1-c}|\mathcal L|_w^{1-c}.
   \]
-  The constant has a substantial \(p^\varepsilon\)-type lower requirement; this is not a scale-free estimate.
+  The implicit constant is stated as \(C(p,\varepsilon)\), so its dependence on the prime must be retained in any numerical exponent comparison.
 
 ### Test against the actual two-anchor line
 
