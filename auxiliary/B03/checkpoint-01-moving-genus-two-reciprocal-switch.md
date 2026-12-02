@@ -103,10 +103,11 @@ Use the second switch ratio from the shared input:
 \]
 Along (B03.5),
 \[
+Put \(\mu=\varepsilon u+\alpha/2\), \(\nu=\varepsilon u-\alpha/2\), and \(c=\varepsilon v\). Then
+\[
 \beta(r)=
 \left[
-(u+\alpha/2-1)r+\varepsilon v-W:
-(u-\alpha/2)r+\varepsilon v-W
+(\mu-1)r+c-W:\nu r+c-W
 \right].
 \]
 The determinant of this projective linear map is
@@ -142,35 +143,33 @@ U=P(z)-P(x),\quad V=P(w)-P(y),\quad \Sigma=U+V,\quad t=V-U.
 \]
 On the B03 cell \(p\mid t\), hence \(\Sigma\equiv2U\pmod p\). On (B03.5), put
 \[
-m=u+\alpha/2,\qquad c=\varepsilon v.
+\mu=\varepsilon u+\alpha/2,\qquad
+\nu=\varepsilon u-\alpha/2,\qquad c=\varepsilon v.
 \]
 After the depressed translation,
 \[
 \Sigma(r)\equiv
-2a\left((W+r)^3+K(W+r)-(mr+c)^3-K(mr+c)\right)\pmod p.
+2a\left((W+r)^3+K(W+r)-(\mu r+c)^3-K(\mu r+c)\right)\pmod p.
 \tag{B03.8}
 \]
 This is a polynomial of degree at most three in \(r\).
 
-Put
-\[
-m=u+\alpha/2,\qquad n_0=u-\alpha/2.
-\]
-A direct factorization gives the much stronger exact identity
+The actual branch slopes satisfy the exact identity
 \[
 \boxed{
-m^3-n_0^3
+\mu^3-\nu^3
+=(\mu-\nu)\left(3u^2+\frac{\alpha^2}{4}\right)
 =\alpha\left(3u^2+\frac{\alpha^2}{4}\right)=1
 \quad\text{in }\mathbf F_p.
-}\tag{B03.9}
+\tag{B03.9}
 \]
-The slope-pair locus \(m^3-n_0^3=1\) is the affine part of the smooth plane cubic \(M^3-N^3=Z^3\), hence has genus one for \(p>3\). Also \(n_0\ne0\): otherwise \(m=\alpha\), \(\alpha^3=1\), and \(\alpha\ne1\) forces \(S=0\), contradicting (B03.1).
+The slope-pair locus \(\mu^3-\nu^3=1\) is the affine part of the smooth plane cubic \(M^3-N^3=Z^3\), hence has genus one for \(p>3\). Also \(\nu\ne0\): otherwise \(\mu=\alpha\), \(\alpha^3=1\), and \(\alpha\ne1\) forces \(S=0\), contradicting (B03.1).
 
 The leading coefficient of \(\Sigma(r)\) in (B03.8) is
 \[
-2a(1-m^3)=-2a n_0^3\ne0.
+2a(1-\mu^3)=-2a\nu^3\ne0.
 \]
-Thus \(\Sigma(r)\) is always a genuine cubic, not merely a nonconstant polynomial of degree at most three. Every prescribed residue \(\Sigma_0\) meets each rational branch in at most three radii.
+Thus \(\Sigma(r)\) is always a genuine cubic. Every prescribed residue \(\Sigma_0\) meets each rational branch in at most three radii.
 
 The slope-pair locus is the projective Fermat cubic
 \[
@@ -180,21 +179,21 @@ By Fermat's theorem for exponent three (Euler's classical descent), its only rat
 \[
 [1:0:1],\quad [0:-1:1],\quad [1:1:0].
 \]
-The two affine rational points both have \(m-n_0=1\), hence lie on the excluded \(\alpha=1\) chart.
+The two affine rational points both have \(\mu-\nu=1\), hence lie on the excluded \(\alpha=1\) chart.
 
-Define the simultaneous projective height of the finite-field direction \((m,n_0)\) by
+Define the simultaneous projective height of the finite-field direction \((\mu,\nu)\) by
 \[
-H_{\mathcal E}(m,n_0)=
+H_{\mathcal E}(\mu,\nu)=
 \min\max(|M|,|N|,|Q|),
 \]
 where \(Q\not\equiv0\pmod p\), \((M,N,Q)\) is primitive, and
-\(m\equiv M/Q,\ n_0\equiv N/Q\pmod p\). If a representative has height \(H\) with \(3H^3<p\), then
+\(\mu\equiv M/Q,\ \nu\equiv N/Q\pmod p\). If a representative has height \(H\) with \(3H^3<p\), then
 \[
 M^3-N^3-Q^3\equiv0\pmod p
 \]
-is an exact integer equality. Fermat's exponent-three theorem forces \(M=0\) or \(N=0\), and either case gives \(\alpha=m-n_0=1\). Therefore every generic B03 branch has the genuine projective height barrier
+is an exact integer equality. Fermat's exponent-three theorem forces \(M=0\) or \(N=0\), and either case gives \(\alpha=\mu-\nu=1\). Therefore every generic B03 branch has the genuine projective height barrier
 \[
-\boxed{H_{\mathcal E}(m,n_0)\gg p^{1/3}.}\tag{B03.10}
+\boxed{H_{\mathcal E}(\mu,\nu)\gg p^{1/3}.}\tag{B03.10}
 \]
 The centered-lift bound is the special case \(Q=1\). This is a projective height obstruction for the two line slopes, stronger than a bound on the least residues separately; it is not yet B01's projective-height theorem for the original gap ratio. Transferring it into B01's charged window covering is the next arithmetic task. Combining at most \(3n\) anchor-slope pairs, at most two lines per pair, and at most one rational point on each nonsplit pair yields the unconditional fixed-transition-sum slice bound
 \[
@@ -252,14 +251,14 @@ A08's linear affine families remain the sharp warning: a fixed-ratio fibre can b
 
 Experiment: \`auxiliary/B03/b03_moving_exceptional_curve.py\` (standard library only).
 
-- Exhaustive finite-field algebra over \(p=101,103,107,109,127,131,137,139,149,151\), with \(K=29\): 1,153 exceptional anchor-slope pairs; 139,896 rational line points checked; at most three exceptional slopes per anchor; reciprocal quadratic condition had at most two radii per branch; all split-line and constant-\(\beta\) identities passed. The constant-\(\beta\) branch appeared in the expected four-branch total at \(p=131,137,139\). The added A03 transition-sum regression checked 140,988 branch/radius values: every branch was nonconstant and every residue fibre had multiplicity at most three. All 1,092 split branches also passed \(m^3-n_0^3=1\) and \(n_0\ne0\); the integer slope-height scan on \([-100,100]^2\) found only the two excluded \(\alpha=1\) solutions. The projective-height cut checked 294 small triples at each of the same ten primes; every modular solution had \(\alpha=1\), as predicted by the Fermat-cubic argument.
+- Exhaustive finite-field algebra over \(p=101,103,107,109,127,131,137,139,149,151\), with \(K=29\): 1,153 exceptional anchor-slope pairs; 139,896 rational line points checked; at most three exceptional slopes per anchor; reciprocal quadratic condition had at most two radii per branch; all split-line and constant-\(\beta\) identities passed. The constant-\(\beta\) branch appeared in the expected four-branch total at \(p=131,137,139\). The added A03 transition-sum regression checked 140,988 branch/radius values: every branch was nonconstant and every residue fibre had multiplicity at most three. All 1,092 split branches also passed \(\mu^3-\nu^3=1\) and \(\nu\ne0\); the integer slope-height scan on \([-100,100]^2\) found only the two excluded \(\alpha=1\) solutions. The projective-height cut checked 294 small triples at each of the same ten primes; every modular solution had \(\alpha=1\), as predicted by the Fermat-cubic argument.
 - Exact integer-root tests use \(P(X)=X^3+KX\), \(n=\lfloor\sqrt p\rfloor\), and interval, geometric, quadratic-residue-prefix, and deterministic random root sets for \(p=1009,2003,4001,10007,20011\), with nine nonzero \(K\)'s per case. The exact nonzero carry \(t=P(x)-P(y)-P(z)+P(w)\) was retained, with \(p\mid t\), nonzero score row, and four-distinct witnesses separately checked; this standard grid had maximum fixed-\(t\) multiplicity one.
 - A targeted genuine two-record cell prevents any false uniqueness claim: \(p=1009\), \(K=929\), \(A=\{1,\ldots,31\}\), \(t=36324=36p\), with records \((21,6,1,13)\) and \((29,19,5,13)\). Both are four-distinct and have the same moving anchor \(W=13\), slope \(\alpha=251\), and nonzero carry; their reciprocal values are \(862\) and \(4\), and their exact transition sums are \(-19356\) and \(-56796\). They share only endpoint 13, so this is a two-edge star, not an endpoint-disjoint cycle or a scale counterexample. The script checks this exact cell.
 - These finite tests validate the identities and search small structured models; they are not an asymptotic root-count theorem.
 
 ## 8. Next active subclaim
 
-1. Transfer the new simultaneous slope-pair height barrier \(H_{\mathcal E}(m,n_0)\gg p^{1/3}\) into B01's charged window/overlap framework. The target is an explicit saving for the moving exceptional branches, not merely a re-statement that \(\alpha\) has at most three values per anchor.
+1. Transfer the new simultaneous slope-pair height barrier \(H_{\mathcal E}(\mu,\nu)\gg p^{1/3}\) into B01's charged window/overlap framework. The target is an explicit saving for the moving exceptional branches, not merely a re-statement that \(\alpha\) has at most three values per anchor.
 2. Use the exact \((p,t,\Sigma)\) transition code and the reciprocal Möbius parameter to determine whether the A05 rainbow family forces short \(\mathcal B_{W,\alpha}\) lists. Keep exact \(\Sigma\) in signed cancellation; the mod-\(p\) slice bound is only a local incidence cut.
 3. If the height transfer or list bound fails, search for a true four-distinct root set with \(\gg n^{1+\delta}\) records in one exact nonzero carry cell, retaining all endpoints and primitive \(p\)-unit conditions. The current interval/geometric/subgroup tests are not a counterexample.
 4. In parallel, parameterize the two pinned resultants along (B03.5) and test whether superlinear reuse forces one common degree-\(d\) tracker; use A03's at-most-nine-row image-curve theorem only after common-tracker extraction is proved.
