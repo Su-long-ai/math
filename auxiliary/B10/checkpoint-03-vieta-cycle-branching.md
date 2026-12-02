@@ -1,6 +1,6 @@
-# B10 checkpoint 03 — Vieta branches on one physical cycle
+# B10 checkpoint 03 — fixed-companion Vieta branches on a physical cycle
 
-**Status:** exact modular branch-stitching criterion proved. It rules out nontrivial mixed-orientation holonomy away from reflection fixed-point vertices. It does not close the exact-lift or scalar-eighth problem.
+**Status:** exact modular branch-stitching criterion proved for the fixed-companion slice only. It does not classify B04's fixed-\((\alpha,L)\) correspondence, and does not close the exact-lift or scalar-eighth problem.
 
 ## 1. One-edge correspondence
 
@@ -66,8 +66,22 @@ The B10 script checks:
 
 The regression is finite support for the algebraic proof, not a substitute for it.
 
+## 4. Scope boundary: this is not B04's fixed-shape correspondence
+
+The proof above fixes the companion chord \(w\to w+r\) and \(\alpha\), then solves for the graph chord \(y\to y+\alpha r\). Its alternate root is the reflection \((x,y)\mapsto(-y,-x)\).
+
+B04 fixes instead both
+\[
+\alpha,\qquad L=(y-w)/r
+\]
+and varies \(W=3aw+b\) and \(W'=W+3ar\) on
+\[
+A_2\Delta^2+3A_1W\Delta+3(\alpha-1)(W^2+D)=0.
+\]
+When its branch changes, \(r\) changes, so the companion chord changes as well. The two roots in \(\Delta\) are not the fixed-companion pair of roots in \(y\). Therefore this checkpoint does **not** classify B04's fixed-shape branch words, does not remove the pure-cube multiplier identity, and must not be used as a B04 monodromy closure.
+
 ## 4. Exact remaining interface
 
-The modular branch composition is now classified. The next B04 test is the exact-lift obstruction: for each reflected endpoint use the actual positive representative in \(A\), retain its exact cubic carry, and test whether the common \((p,t,T)\) survives around the same cycle. If it does not, move to a non-cocyclic cycle label such as the exact mixed resultant or the cofactor determinant. The A08 affine matching remains the mandatory negative control: its \(\chi_2(W_\square)\) and \(\chi_2(\Omega/g)\) phases are both constant, while its exact mixed-resultant differences vary.
+Only the fixed-companion modular branch composition is classified. The B04 fixed-shape branch composition remains open. The next test is the exact-lift obstruction: for each reflected endpoint use the actual positive representative in \(A\), retain its exact cubic carry, and test whether the common \((p,t,T)\) survives around the same cycle. If it does not, move to a non-cocyclic cycle label such as the exact mixed resultant or the cofactor determinant. The A08 affine matching remains the mandatory negative control: its \(\chi_2(W_\square)\) and \(\chi_2(\Omega/g)\) phases are both constant, while its exact mixed-resultant differences vary.
 
 No unrestricted scalar-eighth proof, no signed cancellation theorem, and no workstream closure is claimed.
