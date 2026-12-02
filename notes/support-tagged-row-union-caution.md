@@ -1,0 +1,11 @@
+# Mutually Sidon rows do not give an untagged near-Sidon union
+
+The fixed pair estimates in [A01's tiny-row note](https://github.com/Su-long-ai/math/blob/research/a01-signed-dispersion/notes/a01-bad-cell-tiny-mutual-sidon-rows.md) are valuable. But if \(r_{G,H}(d)\) counts differences from a specified ordered pair of rows, then
+\[
+ \sum_{G,H}\sum_d r_{G,H}(d)^2
+ \quad\hbox{and}\quad
+ \sum_d\bigl(\sum_{G,H}r_{G,H}(d)\bigr)^2
+\]
+are different objects. The first retains the ordered row-pair tag and can be bounded by pairwise estimates. The second includes all cross-row-pair inner products and is the multiplicity-weighted ordinary energy of the aggregate. If rows overlap physically as sets, one must in addition specify whether the union forgets multiplicities. Even assigning a single additive label \(g\) as a new coordinate need not distinguish ordered pairs with the same \(h-g\). No termwise pair estimate alone proves the desired ordinary union bound.
+
+A genuine physical illustration at the critical scale: take primes \(p\equiv2\bmod3\), \(n\asymp\sqrt p\), \(P(X)=X^3\), \(\phi(X)=3X^2\). A cyclic interval of \(O(n)\) residues contains at least \(n\) nonzero values of \(\phi\), by averaging (its image has \((p-1)/2\) nonzero elements). Pick one root in \([1,p-1]\) for each, split these roots into two comparable disjoint roles \(X,Y\). The cubic scores are injective modulo \(p\); all cross-role first chords give nonzero score rows and genuine derivative-potential points \((\phi(x),\phi(y))\). Their ordinary union is the Cartesian product of two sets of size \(\asymp n\) in the same short interval. Its difference support has size \(O(n^2)\), so its additive energy is \(\gg n^6\) by Cauchy, not \(O(n^4)\). The individual row-pair bounds have not changed. This is **not** a counterexample to a conjecture additionally restricted to the active rows of one fixed heavy integral \(t\): the example does not supply that \(t\). It disproves only the unsupported enlargement from the tagged estimate to the untagged conclusion. The [mean-first fixed-level inverse](support-all-amplitude-mean-first-reservoir.md) does not take this step.
