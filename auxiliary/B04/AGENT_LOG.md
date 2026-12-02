@@ -297,3 +297,22 @@ Durable:
 ### Updated successor
 
 Search the exact high-high selector bank for a bounded even cycle with the full seven-label A05 palette. Reuse the degree-\(3^k\) product-polynomial criterion and exact \(\Delta_{-2}\) test. In parallel, use B03 four-coordinate path-code avoidance to vary a short middle-edge jet inside a high-high path family; preserve the finite-jet no-go for arbitrary long cycles and do not claim an aggregate saving from one C10.
+
+
+## Checkpoint 14 — opposite-chord root escapes the zero-gap tracker obstruction
+
+- Checkpoint 13's no-go is correct for the original root at A: the zero-gap pullback retains positive degree in the eliminated endpoint, so the full resultant specializes to a power of the rooted cubic.
+- Re-rooted the same fully A05-rainbow checkpoint-07 closing edge at the opposite chord endpoint C=32. In the new coordinates J=C-D, R=A-B, y=B, t_C=34228, the transformed pullback satisfies K(J,0,y)=c_F J^d, independent of y, for all six closing factors. Thus the checkpoint-13 positive-y-degree degeneration does not apply.
+- The exact resultant has removable physical R-content R^m, with m=4,4,8,8,8,16. Since R=A-B is nonzero on endpoint-distinct records, stripping this factor is legitimate; this is not division by a specialization-only G(J) factor.
+- After stripping R^m, all six trackers are irreducible over Q with degrees 12,12,24,24,24,48. Their zero-gap specializations are exactly 3^m q_F(J)^2. The cubic G_C(J)=J^3-96J^2+3073J-34228 is irreducible mod 29, and each q_F mod G_C is nonzero; the six mod-101 remainder vectors are recorded in CHECKPOINT-14.
+- Hence all six nontrivial closing curves satisfy the rooted integer tracker hypotheses at this fixed physical root, giving M^{o(1)} actual closing completions per fixed three-edge prefix.
+
+Durable:
+- auxiliary/B04/CHECKPOINT-14-ROOTED-TRACKER-ALTERNATE-ANCHOR-ESCAPE.md
+- auxiliary/B04/experiments/b04_rooted_tracker_specialization.py
+
+Regression: PASS locally with SymPy exact arithmetic.
+
+## Updated successor
+
+Pull the six q_F mod G_C coefficients back to the three prefix records, identify the proper algebraic bad-prefix locus, and count it using the actual two-increment path code. In parallel, bound the three early-resonant prefix classes. Do not claim a global C4 exception count or scalar-eighth closure.
