@@ -101,3 +101,10 @@ F(A)=T,
 with \(\varepsilon=(1,-1,-1,1)\). Search for two distinct rational directions based at distinct integral \(A,A'\) with the same \(T\), then test whether their coordinate projections can share one sparse root set without collapsing to the A08 fixed-ratio construction. Any proposed extension must retain both high switch heights and be checked for unique four-root supports and private-companion cycles.
 
 This checkpoint is a side obstruction only; the main B08 target—one fixed \((p,T)\) with superlinear many unique high-height four-root supports—remains OPEN.
+
+
+## Source pins
+
+- B08 task packet: auxiliary/2026-12-02/B08.md, blob 065c65491a2ed0dc2c5ce65ca3630921eb136355.
+- A08 critical-height affine construction supplying \(A_0,V_0\): notes/a08-critical-height-affine-taxicab-obstruction.md, blob e1af866c34f62a61d1d8f0ab2079d6847c467f06 on research/a08-counterexample-lab.
+- Live integrator synthesis read before this pass: checkpoints/integrator-main-agent-synthesis-2026-12-02.md, main blob 0161eab201cb8911f7365708e095e6f4141bb5d4.
