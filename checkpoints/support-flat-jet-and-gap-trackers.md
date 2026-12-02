@@ -1,0 +1,8 @@
+# B04 finite-jet quantifier and B01 rooted implicit tracker
+
+- [Noncommutative jet voltage on actual physical switch cycles](../notes/support-flat-jet-long-cycle-obstruction.md), [finite exact check](../experiments/support_switch_jet_voltage.js).
+- [Implicit integer conic/curve tracker and two-window root budgets](../notes/support-rooted-gap-tracker-resultant.md).
+
+A superlinear bidirectionally regular physical switch graph has, for **any fixed jet order** \(d\), a superlinear edge-disjoint packing of root-clean, inherited-rainbow long cycles with identity \(d\)-jet. For \(p\le n^{2+o(1)}\) it suffices to choose fixed half-length \(k>(1+2d)/\gamma\). In the genuinely non-pure reduction a four-distinct smooth native record always has at least one unramified native chord choice; only endpoint-verified conflicts can be transported to the switched graph. The result rules out demanding low-order jet variation from **every** large long-cycle packing, not existence of a suitably selected noncommuting short pair. B04's genuine common-selector \(C_4\) pair with nonzero higher commutator is consistent.
+
+A supplied irreducible integer gap tracker with specialization coprime to the true irreducible rooted cubic costs divisor-many records per actual root. This includes all bounded-degree irreducible conics depending on the first gap; verticals, resonant components and unsupplied menus require separate work. These are route discriminators, not the unrestricted eighth-moment bound.
