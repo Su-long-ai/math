@@ -34,6 +34,42 @@ eq(A,[39n,33n,43n,25n],"first physical block");
 eq(B,[111n,105n,121n,91n],"second physical block");
 eq(new Set([...A,...B]).size,8,"eight actual physical roots");
 for(const v of [A,B])eq(v[0]**3n+v[1]**3n-v[2]**3n-v[3]**3n,124n,"nonzero pure score");
-const result={profiles,descents,positive_checks,actual_roots:[...A,...B].map(Number),t:124,h:4,physical_signed_squareclass:3};
+
+function abs(a){return a<0n?-a:a}
+function gcd(a,b){return b===0n?abs(a):gcd(b,a%b)}
+function R(n,d=1n){if(d<0n){n=-n;d=-d}const g=gcd(n,d);return [n/g,d/g]}
+function ap(a,b){return R(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}
+function mp(a,b){return R(a[0]*b[0],a[1]*b[1])}
+function sm(a,k){return R(a[0]*k,a[1])}
+function lc(a,b){return a/gcd(a,b)*b}
+function pole(a,p){if(!a[0])return -Infinity;let n=a[0],d=a[1],v=0;while(n%p===0n){n/=p;v--}while(d%p===0n){d/=p;v++}return v}
+let rational_evaluations=0,padic_checks=0;
+function phys([x,s,t]){
+ const v=ap(s,t),w=ap(s,sm(t,-1n)),p=[ap(ap(x,R(1n)),v),ap(ap(x,R(1n)),sm(v,-1n)),ap(ap(x,R(-1n)),w),ap(ap(x,R(-1n)),sm(w,-1n))].map(a=>R(a[0],4n*a[1]));
+ const h0=p.reduce((x,a)=>lc(x,a[1]),1n);return [h0,p.map(a=>(h0/a[1])*a[0])];
+}
+for(const q of [R(1n,2n),R(1n,3n),R(2n,5n),R(3n,7n),R(11n,30n)])for(const s of [R(1n,2n),R(5n),R(11n,3n)]){
+ const start=[R(1n),s,ap(q,sm(s,-1n))];
+ function walk(z,d){
+   for(const p of [2n,3n,5n,7n]){const Q=pole(q,p);if(Q>0){if(Math.max(...z.map(a=>pole(a,p)))<Q)throw Error("Vieta valuation barrier");padic_checks++}}
+   const [h0,vals]=phys(z);
+   for(const k of [-7n,0n,5n]){
+     const t0=vals.reduce((a,u,i)=>a+(i<2?1n:-1n)*(u**3n+k*u),0n);
+     eq((4n*t0)%h0,0n,"integer actual divisibility");
+   }
+   rational_evaluations++;
+   if(d>0)for(let j=0;j<3;j++){const rest=z.filter((_,i)=>i!==j),w=z.slice();w[j]=ap(sm(mp(...rest),-2n),sm(z[j],-1n));walk(w,d-1)}
+ }
+ walk(start,4);
+}
+const blocked=[58n,106n,86n,15n], hbar=63n, tbar=746697n,Lbar=2736741n;
+eq(blocked.reduce((a,u,i)=>a+(i<2?1n:-1n)*u**3n,0n),tbar,"class-only fixture score");
+eq(4n*tbar-hbar**3n,Lbar,"class-only fixture L");
+eq(hbar*Lbar,3n*7581n**2n,"class-only fixture squareclass");
+eq((4n*tbar)%hbar,21n,"class-only fixture not divisible");
+eq(R(2n*7581n,hbar**2n),R(722n,189n),"class-only fixture q");
+eq([R(265n,63n),R(23n,63n),R(-119n,63n)].map(a=>pole(a,3n)),[2,2,2],"balanced prime-three poles");
+eq(pole(R(722n,189n),3n),3,"strict q pole");
+const result={profiles,descents,positive_checks,rational_evaluations,padic_checks,actual_roots:[...A,...B].map(Number),t:124,h:4,physical_signed_squareclass:3,balanced_block:blocked.map(Number)};
 if(typeof console!=="undefined")console.log(result);return result;
 })()

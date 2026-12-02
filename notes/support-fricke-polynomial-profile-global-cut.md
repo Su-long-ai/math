@@ -1,17 +1,16 @@
-# Fricke descent and the global pure-cube polynomial-profile cut
+# Fricke descent and the global polynomial-profile cut for every fixed cubic
 
-**Unconditional for arbitrary actual sets and polynomial profiles of
-any degree.** In a pure-cube eight-root scalar collision on an
-\(n\)-element set of height \(M\), choose a specified balanced
-four-slot block. The contribution in which this block lies on
-some nonconstant \(\mathbb Q\)-polynomial curve at its own literal
-ordinary defect \(h\) and literal scalar defect \(t\) is
-\(O_\epsilon(M^\epsilon n^5)\). The curve can vary arbitrarily:
-no curve menu, coefficient height or degree bound is assumed.
-For non-pure fixed cubics the same descent forces the single
-physical signed squareclass \(3\), but the analogous global upper
-still has an unremoved loss. Arbitrary scalar excess need not
-provide any such profile; the unrestricted theorem remains open.
+**Unconditional for arbitrary actual sets, every fixed cubic, and
+polynomial profiles of any degree.** In an eight-root scalar
+collision on an \(n\)-element set of height \(M\), fix one balanced
+four-slot block. The contribution where this block lies on some
+nonconstant \(\mathbb Q\)-polynomial curve at its own literal
+ordinary and scalar defects \(h,t\) is \(O_{P,\epsilon}(M^\epsilon n^5)\).
+No curve menu, coefficient-height or degree bound is used.
+In integral depressed coordinates the decisive arithmetic is
+**\(h\mid4t\)** when \(h\ne0\); this is stronger than the old
+squareclass-\(3\) conclusion. No assertion is made that arbitrary
+scalar excess supplies these curves. The unrestricted theorem is open.
 
 ## 1. Exact, symmetric normalization
 
@@ -70,14 +69,72 @@ pole, since that pole is rational and can be sent to infinity.
 We do not need to bound the parameter of an individual actual
 record on the image.
 
-## 2. Fixed endpoint completion and zero branches
+## 2. Actual Vieta orbit isolation forces \(h\mid4t\)
+
+Fix \(K=1+q^2\) with rational \(q\ne0\) and a rational point
+on its Fricke cubic. At a prime \(\ell\) with \(Q=-v_\ell(q)>0\),
+write each coordinate's pole order as \(-v_\ell(x)\) (or
+\(-\infty\) at zero), and let \(\tau=v_\ell(2)\).
+If all three orders \(a,b,c\) are \(<Q\), all squares have order
+less than \(2Q\); thus the mixed term has pole order exactly
+\(2Q\) and \(a+b+c-\tau=2Q\). Since the other two orders are
+integers \(\le Q-1\), each is at least \(\tau+2\).
+
+The first Vieta mutation replaces whichever order \(d<Q\)
+was changed by \(2Q-d>Q\), with no cancellation between
+terms of different orders. The just-mutated coordinate is
+now the unique highest. At every next step of a reduced
+word (no adjacent repeated involutions), the moved coordinate
+is not the current highest. Its new pole is the previously
+highest plus the other unchanged pole minus \(\tau\), strictly
+greater than the old highest since all poles are \(>\tau\).
+Thus these words never create a coordinate of pole order \(0\)
+or \(Q\), and the initial point has neither. Any word can be
+reduced by deleting adjacent equal involutions. The orbit
+cannot meet a terminal line of Section 1: the constant
+coordinate \(\pm1\) would have order \(0\), and a constant
+satisfying \(c_0^2=K\) would have order \(Q\).
+
+The degree descent on the entire polynomial profile supplies
+a Vieta word to a terminal line also at every actual integer
+tuple on it. Hence for each prime with \(Q>0\) its tuple must
+have at least one coordinate of order \(\ge Q\). In the
+physical coordinates the integers
+\[
+ h\xi=X_++X_-+Y_++Y_-,\quad
+ hS=(X_+-X_-)+(Y_+-Y_-),\quad
+ hT=(X_+-X_-)-(Y_+-Y_-)
+\]
+all have parity \(h\bmod2\). For \(\ell\mid h\), \(e=v_\ell(h)>0\),
+the poles are at most \(e\) at odd \(\ell\), and at most \(e-1\)
+when \(\ell=2\). These respective bounds also hold for \(Q\)
+if \(Q>0\). With \(L=4t-h^3-4\kappa h\) the exact relation is
+\[
+ q^2=4L/(3h^3),\qquad v_\ell(L)=3e+v_\ell(3)-v_\ell(4)-2Q .
+\]
+It follows that \(v_\ell(L)\ge e\), including both \(\ell=2,3\).
+When \(Q\le0\), the same follows from \(3e-v_\ell(4)\ge e\);
+when \(q=0\), \(L=0\) already. Thus \(h\mid L\) and
+\[
+                              h\mid4t .                   \tag{5}
+\]
+
+The squareclass result alone is strictly weaker. The positive
+four-distinct block \((58,106;86,15)\) has \(h=63\),
+\(t=746697+63\kappa\), \(L=2736741\), and \(hL=3\cdot7581^2\)
+but \(h\nmid4t\). At \(\ell=3\), its normalized coordinates
+\((265/63,23/63,-119/63)\) all have pole \(2\), while
+\(q=722/189\) has pole \(3\). It is an actual isolated point
+with class \(3\), not an eligible polynomial-profile record.
+
+## 3. Fixed endpoint completion and zero branches
 
 The divisor losses below are subpower at the actual polynomial
 heights. At fixed \(h,t\), expose the actual first positive root
 \(x\), write the others \(u;v,w\), then the exact three-cube
 identity gives
 \[
- f(x)-f(x-h)-t=-3(v+w)(u-v)(u-w).                          \tag{5}
+ f(x)-f(x-h)-t=-3(v+w)(u-v)(u-w).                          \tag{6}
 \]
 The right side is nonzero on positive distinct opposite roots.
 The three divisor factors determine \(u,v,w\) by a nonsingular
@@ -110,48 +167,37 @@ Fourier factor by \(n\) and the six remaining factors by
 \(|F|^6\). Since \(E_6\le n^2 E_4\) and the binary divisor bound
 gives \(E_4\ll M^\epsilon n^2\), all repeat cases are at target.
 
-## 3. Pure-cube global counting and general-cubic limitation
+## 4. Global actual counting for every fixed cubic
 
-Take \(\kappa=0\), fixed nonzero \(t\), and
-\(L=4t-h^3\) in the nonzero part of (4).
-Write \(h=\lambda r_0^2,\ L=\nu s_0^2\) with signed squarefree
-\(\lambda,\nu\). The class of \(hL\) is \(3\) and
-\(\gcd(h,L)\mid4t\); hence every prime in either class divides
-\(12t\) and there are divisor-many signed assignments. Now
-\[
-            \lambda^3(r_0^3)^2+\nu s_0^2=4t .
-\]
-Multiply by \(\lambda^3\). Since \(\lambda^3\nu=3d^2\),
-this is the norm of
-\(\lambda^3r_0^3+d s_0\sqrt{-3}\) in the single fixed
-imaginary field \(\mathbb Q(\sqrt{-3})\). The norm is nonzero;
-divisor-many ideals and finitely many units give
-\(O(M^\epsilon)\) possibilities for \(h\) at this exact \(t\).
-Together with (5), **all** eligible profile blocks cost
-\(O(M^\epsilon n)\) per literal \(t\). Pair with the true
-opposite block of score \(-t\), and sum the latter's actual
-multiplicities over \(t\), at most \(n^4\). No summation over
-curves or Vieta words is needed.
+At every \(t\ne0\), (5) gives divisor-many nonzero \(h\)
+simultaneously for all eligible profile blocks. At each \(h,t\),
+(6) and one actual endpoint cost \(O(M^\epsilon n)\).
+Pair with an arbitrary true opposite block of score \(-t\),
+and then sum its multiplicities over \(t\), at most \(n^4\).
+This yields the stated \(O(M^\epsilon n^5)\) without counting
+curves, directions, Vieta words, or extra moduli.
+All zero or repeated-root exceptions of Section 3 are paid.
 
-For \(\kappa\ne0\), the rational descent and fixed class remain
-valid for the actual score \(t\) (not the virtual pure score).
-The constant-norm step is replaced by
-\[
-         \lambda^3r_0^6+4\kappa\lambda r_0^2+\nu s_0^2=4t.
-\]
-The [non-pure two-label analysis](support-nonpure-multiplicative-labels-genus-two.md)
-and [Chow--Dietmann, Theorem 2.2](https://wrap.warwick.ac.uk/167876/1/WRAP-Towards-van-der-Waerdens-conjecture-Chow-22.pdf#page=6)
-give \(M^\epsilon\min((1+M/|\lambda|)^{1/4},
-(1+M^3/|\nu|)^{1/12})\) per class pair, by the unequal boxes
-and pure monomials \(s_0^2,r_0^6\). Irreducibility holds since
-a cubic square with only degrees \(6,2,0\) and nonzero constant
-term is impossible by descending its coefficients. This
-gives only \(O(M^{1/4+\epsilon} n^5)\) in the general fixed
-cubic, not a target-scale conclusion. A sufficient missing
-estimate is divisor-many \(h\) at each fixed nonzero \(t\) in
-this specific physical class, or an adequate weighted average
-against true opposite block multiplicities.
+The usual fixed affine integral depression of an arbitrary
+fixed integral cubic preserves rational polynomial profiles
+and multiplies their balanced scores by a fixed nonzero scalar.
+Clear any fixed denominators first. The fixed finite head outside
+the one-sign positive tail may be deleted at target cost:
+fix one such actual root and bound the seven remaining factors by
+\(nE_6\). The resulting physical height is \(O_P(M)\).
+No non-pure loss remains in this **polynomial stratum**.
+
+For comparison, the earlier squareclass-only proof works in the
+pure case independently of the orbit lemma. At fixed \(t\ne0\),
+write \(h=\lambda r^2,\ 4t-h^3=\nu s^2\) in signed squarefree parts.
+All prime factors of \(\lambda,\nu\) divide \(12t\), by class \(3\)
+and \(\gcd(h,4t-h^3)\mid4t\). Each assignment yields a fixed
+nonzero norm in \(\mathbb Q(\sqrt{-3})\) after multiplying
+\(\lambda^3(r^3)^2+\nu s^2=4t\) by \(\lambda^3\), since
+\(\lambda^3\nu=3d^2\). Ideals and finite units give the divisor
+bound. The extra term \(4\kappa h\) prevents this particular
+fixed norm for actual non-pure scores; isolation avoids it.
 
 [Exact BigInt regression](../experiments/check_support_fricke_polynomial_descent.js)
-checks (1)--(5), polynomial degree descent, and a genuine
-eight-distinct pure example, on the original integral coordinates.
+checks all identities, rational Vieta evaluations at four primes,
+and actual positive integral fixtures including the isolated class-\(3\) block.
