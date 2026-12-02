@@ -96,3 +96,24 @@ Determine whether A02's exact transition code \((\beta,b,\Delta_\square R,W_\squ
 ## Updated next successor
 
 Test whether the physical rank-one endpoint coefficient, after fixing the original and cross row labels and the A02 transition code, admits a bounded-rank decomposition in the two phase variables \((\lambda,\mu)\). If yes, the monomial-unitary line kernel gives an exact paired Bessel bound with the original row normalization. If not, isolate the precise nonseparable factor and derive a weaker bound that still retains the zero-sum lift and the \(S\ne0\) line condition. A08's fixed-\((\lambda,\mu)\) root-disjoint matching remains the mandatory counterexample to any unconditional phase-dispersion claim.
+
+
+## 2026-12-02 — checkpoint 5: no-loss paired Bessel bound
+
+- Identified the exact zero-sum lift in the switched pairing: \(t^\times=P(z)-P(x)-P(w)+P(y)=-t\). Hence the two quotient lifts \(t/p\) and \(t^\times/p\) sum to zero. The two row labels are \(g,\rho\), not generally opposite; this supplies the zero-sum-lift component but not A04's entire opposite-residue hypothesis.
+- Upgraded the monomial-unitary kernel to a physical weighted estimate. For fixed \((g,\rho,S)\), \(\mu=(S-g\lambda)/\rho\) is a permutation of \(\lambda\). The joint-code bound gives at most 24 records per \(\lambda\); partitioning into at most 24 graph classes makes both phase coordinates injective on each class.
+- On each class the original physical coefficient factors exactly as \(c_xc_w\overline{c_yc_z}=a(\lambda)\overline{b(\mu)}\). The unitary line kernel and Cauchy–Schwarz across classes yield
+  \[
+  \left|\sum_{\mathcal R_{g,\rho,S}}c_xc_w\overline{c_yc_z}
+  \chi(\lambda)\overline{\chi(\mu)}\right|
+  \le
+  \left(\sum_{\mathcal R}|c_x|^2|c_w|^2\right)^{1/2}
+  \left(\sum_{\mathcal R}|c_y|^2|c_z|^2\right)^{1/2}.
+  \]
+  There is no factor 24, and any fixed \(1/(N_gN_h)\) normalization factors out unchanged. This is a genuine no-loss paired Bessel estimate for the physical rank-one coefficient.
+- The regression now tests the Bessel bound on the 336-record \(p=101\) sparse-root example (328 line groups, at most two records per line) and on a full-field \(p=11\) stress test with repeated joint-code fibres (480 records, maximum joint fibre 2, maximum line size 4). Both pass; the maximum observed Bessel ratio is 1.
+- Updated the paired-phase note and the regression. Latest regression commit: cb3d110f29b413c06df70bf8cc050e50c72e24cc.
+
+## Remaining global gap
+
+The local paired Bessel estimate is now proved, but its right-hand side contains endpoint-pair energies. It does not yet show that summing over all \((g,\rho,S)\) slices, with the original reciprocal row normalizations, reaches the required global \(n^{-1+o(1)}\) covariance. The next task is to sum these endpoint energies without replacing \(N_g,N_h\) by crossed-row sizes, and to compare the resulting expression with A04's quotient-LCM-disperse rich fan and A01's medium/small-row cross-carry endpoint.
