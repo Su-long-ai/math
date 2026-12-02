@@ -80,6 +80,13 @@
 
 - Replaced the informal block-locality statement by a thresholded inequality: if F=sum_{j<=L}F_j and |F|>=V, then at least one |F_j|>=V/(2L), and the full high-level eighth is bounded by O(L^8) times the sum of block high-level eighths. Thus a theorem stated only on dyadic blocks transfers with logarithmic losses.
 
+## 2026-12-02 — local theorem audit
+
+- Re-read the full main-source proof of the all-denominator translated-comb theorem (blob d77a7aaff166748fd44c83af942c8e55f7fc1668).
+- Independently re-derived the exact positive row identity (2) and the short real chord second-moment bound (3) for arbitrary complex weights.
+- Pinned the full critical-point/valuation partition, including distinct and repeated critical points, to the source proof; the theorem's full quantifiers are now recorded in a B05-owned checkpoint.
+- Re-derived the exact family accounting (6)–(7), including the multiplicity divisor and the distinction between a single local comb and a whole-circle theorem.
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A); exact fixed-cubic normalization to a 2D line slice; beta-thickening transfer; 200-case algebraic/phase regression.  
