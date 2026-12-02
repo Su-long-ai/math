@@ -1774,3 +1774,29 @@ Priority:
 3. Pull B04's exact C4 exceptional resultant and \(W^{-2}\) conditions back to actual A05 turn/selector variables. B03's four-coordinate path-code avoidance and A05's common-endpoint theta construction are candidate ways to create a common-boundary system; the two owner constructions are not yet proved to be the same carrier.
 4. On B06, continue only the unit-target \(v_p(C_m)=0\) part of the noncentral prime-square AP problem. The \(v_p(C_m)\ge2\) branch is already sharp \(\Theta(\sqrt n)\), and \(v_p(C_m)=1\) is empty.
 5. Keep the A05/A02 \(\beta=0\) aggregation as the P0 global target. No scalar-eighth closure is claimed.
+
+
+## 2026-12-02 external cubic L8 theorem — a graph-codegree template, not a scalar import
+
+A new public result was found and audited: Xudong Lai and Hongxu Wu, arXiv:2611.32210 (submitted 2026-11-24), prove for arbitrary complex coefficients
+\[
+\int_{\mathbb T^2}\left|\sum_{k=1}^{N}b_ke(kx+k^3y)\right|^8dx\,dy
+\ll_\epsilon N^{1/2-1/47500+\epsilon}\left(\sum|b_k|^2\right)^4.
+\]
+At \(N\asymp M\asymp n^2\) and \(n\) active coefficients this is \(n^{5-1/23750+o(1)}\) for the **two-dimensional** moment.
+
+The proof's useful structure is more important than that numerical saving. It builds a graph on triple moment labels
+\[
+(s,v)=\left(\sum k_i,\sum k_i^3\right),
+\]
+with physical cubic chords as edges. A fixed \((s,v)\) triple fibre is \(N^{o(1)}\), and a divisor argument bounds common neighbors of two graph vertices in the same horizontal \(s\)-column. This is the mechanism that turns the 2D moment into a graph edge count.
+
+For the depressed scalar cubic \(P(k)=k^3+\kappa k\), the scalar score is the projection
+\[
+u=v+\kappa s.
+\]
+The scalar eighth collapses the 2D triple-label plane along the fibers \(v+\kappa s=u\). Equivalently, its expansion is a sum of Fourier coefficients \(\widehat{|S|^8}(h,-\kappa h)\) along a rational line; the 2D integral controls only the \((0,0)\) coefficient. The B05 line-slice factor \(MA_1/V\asymp n^3/V\) leaves a gap: the total 2D bound above is not the required high-amplitude \(\mathcal H_8(V)\ll M^\epsilon n^2V\). **No scalar eighth closure follows from Lai–Wu.**
+
+The new mainline target is a *fiber-codegree* estimate: count chord incidences/common neighbors between two triple-label vertices in the same projected scalar-score fiber \(v+\kappa s=u\), where the two chords have equal \(P\)-difference but may have different root gaps. The existing Lai–Wu divisor argument works for equal horizontal coordinate (same gap), not this projected fiber. B01/B03's exact lift pair \((k,m,U,V)\), B03's rooted multiplicity at most four per graph vertex, and B08's low-low/high-high boundary families are candidate controls. A successful estimate must beat the linear matching controls and apply to a superlinear high-high cell.
+
+The result and this exact transfer warning were posted to issues #10, #15 and #18. Source: arXiv:2611.32210, Xudong Lai and Hongxu Wu, *An improved estimate for discrete \(L^8\) restriction on the cubic curve*.

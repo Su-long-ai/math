@@ -636,3 +636,24 @@ The p-dependent one-anchor Cauchy estimate is valid because a fixed inner pair b
 4. Keep the zero-score, repeated-root, and shared-root pieces on their already-paid branches; do not merge their normalizations into the generic eight-root atom.
 
 This supersedes the old **prime-transport** part of the common-neighbor fan target for the B09/A04 atom. It does not yet supersede the need to complete the global phase-slice/endpoint sum, and it does not close the scalar eighth.
+
+
+## 2026-12-02 new external-tool handoff — scalar projection fiber codegree
+
+Read Lai–Wu, arXiv:2611.32210, through its main proof. It gives a genuine power-saving 2D L8 estimate for \((k,k^3)\), but do not import it as a scalar line estimate. The scalar cubic \(k^3+\kappa k\) is the projection \(u=v+\kappa s\) of the 2D triple-moment label \((s,v)\). The scalar eighth is the sum of the 2D Fourier coefficients on \((h,-\kappa h)\), while the 2D integral sees only \((0,0)\).
+
+The reusable proof architecture is:
+1. Triple labels \((s,v)=(\sum k_i,\sum k_i^3)\) have \(N^{o(1)}\) representations.
+2. Physical chord vectors are graph edges between these labels.
+3. A divisor lemma gives \(N^{o(1)}\) common neighbors for two vertices in the same horizontal \(s\)-column.
+4. The edge count then controls the 2D eighth.
+
+For the scalar problem, the corresponding vertices collapse along \(v+\kappa s=u\). The missing estimate is the common-neighbor / edge multiplicity bound between vertices in one such **scalar-score fiber**, with distinct root-sum coordinates. This is exactly the two-switch / varying-gap problem; it is not supplied by the published theorem.
+
+Next:
+- Use B03's exact lift-pair label \((k,m,U,V)\) and its rooted local multiplicity \(\le4\) to refine the projected fiber graph.
+- Use B01's phase-or-lift spread to distinguish direction-rich and lift-rich fibers.
+- Test the resulting codegree estimate against B08's fixed-low-height matching (211,13) and high-height fixed-lift family; it must only rule out superlinear cycles, not linear matchings.
+- In parallel, keep B05's precise high-amplitude line-slice gate. The Lai–Wu total L8 bound is not enough after the \(MA_1/V\) transverse loss.
+
+This is a new structural template and a concrete research subclaim, not an imported proof of the scalar eighth.
