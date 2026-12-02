@@ -654,183 +654,82 @@ enough; the gain must come from this shared physical provenance.
 
 ### PRIORITY CORRECTION
 
-The earlier fixed-row multi-carry fan (notes `a05-cross-row-fixed-chord-multicarry-fan.md` and `a05-pinned-carry-row-two-dimensional-fan.md`) remains a valid general auxiliary reduction, but it is **not** the primary route on a maximal excess band.
-
-A01's global-eighth self-bootstrap now forces one exact ((p,t)) cell with
-[
-m_{p,t}ge n^{1+delta_*/2-o(1)},qquad
-N_gle n^{delta_*/4+o(1)},qquad
-R_p(t)ge n^{1+delta_*/4-o(1)}.
-]
-The primary problem is one carry across superlinearly many tiny rows.
-
-### PROVED INTEGRATION — one exact primitive determinant
-
-A02's pair-sum plane theorem shows that the same heavy cell has
-[
-n^{1+delta_*/2-o(1)}
-]
-distinct nonresonant pair-sum points ((s,r)).
-
-After the (p
-mid s r a b) cleanup, set
-[
-g_0=gcd(s,r),quad h_0=gcd(a,b),quad
-s=g_0s_0, r=g_0r_0, a=h_0a_0, b=h_0b_0.
-]
-A07 gives
-[
-g_0h_0mid t,qquad s_0a_0-r_0b_0=t/(g_0h_0).
-]
-There are only (n^{o(1)}) divisor pairs ((g_0,h_0)), so a power-sized subfamily has one common exact determinant
-[
-T=t/(g_0h_0)
-e0,qquad pmid T,qquad
-p
-mid s_0r_0a_0b_0.
-]
-The tiny-row cap ensures this subfamily still has (n^{1+delta_*/4-o(1)}) distinct score rows.
-
-### PROVED INTEGRATION — common lifted shift
-
-For (P(x)=ho_x+pL_x), define (V_p(x)=(ho_x,L_x)). The exact record equation gives
-[
-V_p(x)+V_p(w)-V_p(y)-V_p(z)=(peta,K-eta),
-quad etain{-1,0,1}.
-]
-After selecting one record per active row and pigeonholing (eta), at least
-[
-n^{1+delta_*/4-o(1)}
-]
-distinct score rows realize one common lifted shift. This combines the A01 lifted-root normal form with the maximal-band exponent.
-
-### NEW COMBINATORIAL CONSEQUENCE — edge-disjoint rainbow cycle packing
-
-The active-row graph has (ege n^{1+delta_*/4-o(1)}) edges on at most (n) physical vertices, and its local arithmetic-conflict parameter is (n^{o(1)}).
-
-Fix (k) with (1/k<delta_*/4). Janzer's rainbow-cycle theorem applies to every remaining subgraph above (n^{1+1/k+o(1)}) edges. Repeatedly remove one fully rainbow (C_{2k}) until the residual falls below that threshold. This yields
-[
-gg n^{1+delta_*/4-o(1)}
-]
-pairwise edge-disjoint fully rainbow cycles. The cycles are not asserted vertex-disjoint across the packing.
-
-Using the fixed-((t,Omega)) subpower fibre, first retain one record per exact integer (Omega) at subpower cost; the packed edge family can be globally injective in integer (Omega).
-
-### PHASE NO-GO ABSORBED
-
-Main's exact cycle identity gives
-[
-sum_i k_i=-p^{-1}sum_i g_i
-]
-for every closed physical root cycle. Thus carry-only cycle phases are determined by the row residues and cannot provide independent cancellation.
-
-For the cofactor determinant
-[
-Omega=(x-y)q(z,w)-(z-w)q(x,y),
-]
-the mixed unit finite difference is
-[
-Delta_xDelta_zOmega=a(2z+w-2x-y),
-]
-so (Omega) is not a sum of one-root potentials. It is a legitimate non-cocyclic phase candidate, but no cancellation theorem is claimed.
-
-### DURABLE FILES
-
-- `notes/a05-maximal-band-primitive-determinant-and-cycle-packing.md`
-- `checkpoints/a05-maximal-band-primitive-determinant-and-cycle-packing.md`
-- `experiments/a05_cycle_phase_checks.py`
-
-### UPDATED NEXT
-
-Attack either:
-1. the fixed-(T) physical primitive-matrix incidence problem with many distinct row colors and common lifted-root provenance; or
-2. a row-normalized cofactor-chirp / cycle-trace estimate on the edge-disjoint rainbow cycle packing, retaining (1/N_g) and the actual physical coefficients.
-
-Do not return to the fixed-row multi-carry fan as the maximal-band primary route, and do not use carry-only cycle phases.
-
-
-## 2026-12-02 integration — maximal-band primitive determinant and cycle packing
-
-### PRIORITY CORRECTION
-
 The earlier fixed-row multi-carry fan (notes a05-cross-row-fixed-chord-multicarry-fan.md and a05-pinned-carry-row-two-dimensional-fan.md) remains a valid general auxiliary reduction, but it is **not** the primary route on a maximal excess band.
 
-A01's global-eighth self-bootstrap now forces one exact (p,t) cell with
-[
-m_{p,t}ge n^{1+delta_*/2-o(1)},qquad
-N_gle n^{delta_*/4+o(1)},qquad
-R_p(t)ge n^{1+delta_*/4-o(1)}.
-]
+A01's global-eighth self-bootstrap now forces one exact \((p,t)\) cell with
+\[
+m_{p,t}\ge n^{1+\delta_*/2-o(1)},\qquad
+N_g\le n^{\delta_*/4+o(1)},\qquad
+R_p(t)\ge n^{1+\delta_*/4-o(1)}.
+\]
 The primary problem is one carry across superlinearly many tiny rows.
 
 ### PROVED INTEGRATION — one exact primitive determinant
 
 A02's pair-sum plane theorem shows that the same heavy cell has
-[
-n^{1+delta_*/2-o(1)}
-]
-distinct nonresonant pair-sum points (s,r).
+\[
+n^{1+\delta_*/2-o(1)}
+\]
+distinct nonresonant pair-sum points \((s,r)\).
 
-After the p∤s r a b cleanup, set
-[
-g_0=gcd(s,r),quad h_0=gcd(a,b),quad
-s=g_0s_0, r=g_0r_0, a=h_0a_0, b=h_0b_0.
-]
+After the \(p\nmid s r a b\) cleanup, set
+\[
+g_0=\gcd(s,r),\quad h_0=\gcd(a,b),\quad
+s=g_0s_0,\ r=g_0r_0,\ a=h_0a_0,\ b=h_0b_0.
+\]
 A07 gives
-[
-g_0h_0mid t,qquad s_0a_0-r_0b_0=t/(g_0h_0).
-]
-There are only n^{o(1)} divisor pairs (g_0,h_0), so a power-sized subfamily has one common exact determinant
-[
-T=t/(g_0h_0)
-e0,qquad pmid T,qquad
-p
-mid s_0r_0a_0b_0.
-]
-The tiny-row cap ensures this subfamily still has n^{1+delta_*/4-o(1)} distinct score rows.
+\[
+g_0h_0\mid t,\qquad s_0a_0-r_0b_0=t/(g_0h_0).
+\]
+There are only \(n^{o(1)}\) divisor pairs \((g_0,h_0)\), so a power-sized subfamily has one common exact determinant
+\[
+T=t/(g_0h_0)\ne0,\qquad p\mid T,\qquad
+p\nmid s_0r_0a_0b_0.
+\]
+The tiny-row cap ensures this subfamily still has \(n^{1+\delta_*/4-o(1)}\) distinct score rows.
 
 ### PROVED INTEGRATION — common lifted shift
 
-For P(x)=rho_x+pL_x, define V_p(x)=(rho_x,L_x). The exact record equation gives
-[
-V_p(x)+V_p(w)-V_p(y)-V_p(z)=(peta,K-eta),
-quad etain{-1,0,1}.
-]
-After selecting one record per active row and pigeonholing eta, at least
-[
-n^{1+delta_*/4-o(1)}
-]
+For \(P(x)=\rho_x+pL_x\), define \(V_p(x)=(\rho_x,L_x)\). The exact record equation gives
+\[
+V_p(x)+V_p(w)-V_p(y)-V_p(z)=(p\eta,K-\eta),
+\quad \eta\in\{-1,0,1\}.
+\]
+After selecting one record per active row and pigeonholing \(\eta\), at least
+\[
+n^{1+\delta_*/4-o(1)}
+\]
 distinct score rows realize one common lifted shift. This combines the A01 lifted-root normal form with the maximal-band exponent.
 
 ### NEW COMBINATORIAL CONSEQUENCE — edge-disjoint rainbow cycle packing
 
-The active-row graph has e≥n^{1+delta_*/4-o(1)} edges on at most n physical vertices, and its local arithmetic-conflict parameter is n^{o(1)}.
+The active-row graph has \(e\ge n^{1+\delta_*/4-o(1)}\) edges on at most \(n\) physical vertices, and its local arithmetic-conflict parameter is \(n^{o(1)}\).
 
-Fix k with 1/k<delta_*/4. Janzer's rainbow-cycle theorem applies to every remaining subgraph above n^{1+1/k+o(1)} edges. Repeatedly remove one fully rainbow C_{2k} until the residual falls below that threshold. This yields
-[
-gg n^{1+delta_*/4-o(1)}
-]
+Fix \(k\) with \(1/k<\delta_*/4\). Janzer's rainbow-cycle theorem applies to every remaining subgraph above \(n^{1+1/k+o(1)}\) edges. Repeatedly remove one fully rainbow \(C_{2k}\) until the residual falls below that threshold. This yields
+\[
+\gg n^{1+\delta_*/4-o(1)}
+\]
 pairwise edge-disjoint fully rainbow cycles. The cycles are not asserted vertex-disjoint across the packing.
 
-Using the fixed-(t,Omega) subpower fibre, first retain one record per exact integer Omega at subpower cost; the packed edge family can be globally injective in integer Omega.
+Using the fixed-\((t,\Omega)\) subpower fibre, first retain one record per exact integer \(\Omega\) at subpower cost; the packed edge family can be globally injective in integer \(\Omega\).
 
 ### PHASE NO-GO ABSORBED
 
 Main's exact cycle identity gives
-[
-sum_i k_i=-p^{-1}sum_i g_i
-]
+\[
+\sum_i k_i=-p^{-1}\sum_i g_i
+\]
 for every closed physical root cycle. Thus carry-only cycle phases are determined by the row residues and cannot provide independent cancellation.
 
 For the cofactor determinant
-[
-Omega=(x-y)q(z,w)-(z-w)q(x,y),
-]
+\[
+\Omega=(x-y)q(z,w)-(z-w)q(x,y),
+\]
 the mixed unit finite difference is
-[
-Delta_xDelta_zOmega=a(2z+w-2x-y),
-]
-so Omega is not a sum of one-root potentials. It is a legitimate non-cocyclic phase candidate, but no cancellation theorem is claimed.
+\[
+\Delta_x\Delta_z\Omega=a(2z+w-2x-y),
+\]
+so \(\Omega\) is not a sum of one-root potentials. It is a legitimate non-cocyclic phase candidate, but no cancellation theorem is claimed.
 
 ### DURABLE FILES
 
@@ -841,7 +740,7 @@ so Omega is not a sum of one-root potentials. It is a legitimate non-cocyclic ph
 ### UPDATED NEXT
 
 Attack either:
-1. the fixed-T physical primitive-matrix incidence problem with many distinct row colors and common lifted-root provenance; or
-2. a row-normalized cofactor-chirp / cycle-trace estimate on the edge-disjoint rainbow cycle packing, retaining 1/N_g and the actual physical coefficients.
+1. the fixed-\(T\) physical primitive-matrix incidence problem with many distinct row colors and common lifted-root provenance; or
+2. a row-normalized cofactor-chirp / cycle-trace estimate on the edge-disjoint rainbow cycle packing, retaining \(1/N_g\) and the actual physical coefficients.
 
 Do not return to the fixed-row multi-carry fan as the maximal-band primary route, and do not use carry-only cycle phases.
