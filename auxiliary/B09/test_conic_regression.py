@@ -7,6 +7,7 @@ Run: python auxiliary/B09/test_conic_regression.py
 
 from collections import Counter
 from itertools import combinations
+from math import isqrt
 import random
 
 
@@ -115,6 +116,130 @@ def check_singular_conic_incidence(p, K):
     return maximum
 
 
+
+def paired_phase_code(p, K, x, y, z, w):
+    """Original and switched Jacobi phases for one four-root conic record."""
+    def P(t):
+        return t**3 + K * t
+
+    def q(u, v):
+        return u*u + u*v + v*v + K
+
+    j, jp = (x-y) % p, (z-w) % p
+    k, kp = (z-x) % p, (w-y) % p
+    g0 = (P(x)-P(y)) % p
+    rho = (P(z)-P(x)) % p
+    if 0 in (j, jp, k, kp, g0, rho):
+        return None
+
+    alpha = j * pow(jp, -1, p) % p
+    beta = k * pow(kp, -1, p) % p
+    if alpha == 1 or beta == 1:
+        return None
+
+    omega = (j*q(z, w) - jp*q(x, y)) % p
+    omega_cross = (k*q(w, y) - kp*q(z, x)) % p
+    lam = omega * pow(g0, -1, p) % p
+    mu = omega_cross * pow(rho, -1, p) % p
+
+    assert lam == (alpha - pow(alpha, -1, p)) % p
+    assert mu == (beta - pow(beta, -1, p)) % p
+    assert (omega + omega_cross) % p == (
+        (x-w)*(y-z)*(x+w-y-z)
+    ) % p
+
+    # A02 pair-sum / pair-norm coordinates.
+    s, r = (x+w) % p, (y+z) % p
+    A = (x*x-x*w+w*w+K) % p
+    B = (y*y-y*z+z*z+K) % p
+    lhs = 9 * (omega + omega_cross)**2 % p
+    rhs = ((s-r)**2 * (4*(A-K)-s*s)
+           * (4*(B-K)-r*r)) % p
+    assert lhs == rhs
+
+    return (g0, rho, lam, mu, alpha, beta, omega, omega_cross)
+
+
+def check_a08_joint_phase_matching():
+    """A08 negative control: fixed two phases, distinct rows, root-disjoint records."""
+    p = 10007
+    A0 = (5661696, 10893168, 54336, 2808)
+    direction = (289, 78, 2809, 2808)
+    C0 = -1111111014653925143040
+    assert p % 3 == 2
+
+    L = isqrt(p)
+    selected = []
+    occupied = set()
+    for r in range(1, L+1):
+        residues = {r*v % p for v in direction}
+        if not (residues & occupied):
+            selected.append(r)
+            occupied.update(residues)
+    assert len(selected) >= L // 17
+    assert len(occupied) == 4 * len(selected)
+
+    a, b, c, d = direction
+    alpha = (a-b) * pow(c-d, -1, p) % p
+    beta = (c-a) * pow(d-b, -1, p) % p
+    lam = (alpha - pow(alpha, -1, p)) % p
+    mu = (beta - pow(beta, -1, p)) % p
+    assert alpha == 211
+    assert beta == 3080  # 12/13 in F_10007
+    assert lam == 3436
+    assert mu == 2245
+
+    row_g, row_rho, omega_values, omega_cross_values = [], [], [], []
+    seen_roots = set()
+    for r in selected:
+        X = tuple(p*A0[i] + r*direction[i] for i in range(4))
+        x, y, z, w = X
+        assert min(X) > 0
+        assert x**3-y**3-z**3+w**3 == p**3*C0
+
+        residues = {value % p for value in X}
+        assert len(residues) == 4
+        assert not (residues & seen_roots)
+        seen_roots |= residues
+
+        j, jp = x-y, z-w
+        k, kp = z-x, w-y
+        q = lambda u, v: u*u + u*v + v*v
+        g0 = (x**3-y**3) % p
+        rho = (z**3-x**3) % p
+        omega = j*q(z, w) - jp*q(x, y)
+        omega_cross = k*q(w, y) - kp*q(z, x)
+
+        assert omega * pow(g0, -1, p) % p == lam
+        assert omega_cross * pow(rho, -1, p) % p == mu
+        assert omega + omega_cross == (x-w)*(y-z)*(x+w-y-z)
+
+        row_g.append(g0)
+        row_rho.append(rho)
+        omega_values.append(omega)
+        omega_cross_values.append(omega_cross)
+
+    assert len(set(row_g)) == len(selected)
+    assert len(set(row_rho)) == len(selected)
+    assert len(set(omega_values)) == len(selected)
+    assert len(set(omega_cross_values)) == len(selected)
+
+    return {
+        "p": p,
+        "parameters_tested": L,
+        "root_disjoint_records": len(selected),
+        "fixed_alpha": alpha,
+        "fixed_beta": beta,
+        "fixed_lambda": lam,
+        "fixed_mu": mu,
+        "distinct_g_rows": len(set(row_g)),
+        "distinct_rho_rows": len(set(row_rho)),
+        "distinct_integer_omega": len(set(omega_values)),
+        "distinct_integer_cross_omega": len(set(omega_cross_values)),
+        "common_exact_t": p**3*C0,
+    }
+
+
 def sparse_root_modular_example():
     p = 101
     n = 10
@@ -161,6 +286,7 @@ def sparse_root_modular_example():
     alpha_one = 0
     split_slope = 0
     bad_conic_identity = 0
+    joint_phase_codes = Counter()
 
     for b1, b2, b3, b4 in quadruples:
         x, w, y, z = A[b1], A[b2], A[b3], A[b4]
@@ -186,6 +312,10 @@ def sparse_root_modular_example():
                        - kz*(3*rz*rz+2) + kw*(3*rw*rw+2)) % p
         assert carry_digit == (t//p) % p
 
+        phase = paired_phase_code(p, K, x, y, z, w)
+        assert phase is not None
+        joint_phase_codes[phase[:4]] += 1
+
         if t != 0:
             nonzero_exact += 1
 
@@ -209,6 +339,7 @@ def sparse_root_modular_example():
     assert alpha_one == 0
     assert split_slope == 0
     assert bad_conic_identity == 0
+    assert max(joint_phase_codes.values()) <= 24
 
     return {
         "p": p,
@@ -222,6 +353,8 @@ def sparse_root_modular_example():
         "alpha_eq_1": alpha_one,
         "split_slopes": split_slope,
         "conic_identity_failures": bad_conic_identity,
+        "joint_phase_code_count": len(joint_phase_codes),
+        "joint_phase_max_fibre": max(joint_phase_codes.values()),
     }
 
 
@@ -235,10 +368,12 @@ def main():
             singular[(p, K)] = check_singular_conic_incidence(p, K)
 
     example = sparse_root_modular_example()
+    a08 = check_a08_joint_phase_matching()
     print("determinant identity: PASS")
     print("two-anchor max codegrees:", concurrency)
     print("singular-incidence maxima:", singular)
     print("sparse-root modular example:", example)
+    print("A08 paired-phase matching negative control:", a08)
 
 
 if __name__ == "__main__":
