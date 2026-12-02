@@ -418,3 +418,32 @@ n=-6061155r^2+106859049318000r
 For every selected physical record, the original, crossed, and A02 sum charts all return the identical integer \(t/p=p^2C_0\). The regression checks (13)–(16) on 1,000 randomized genuine integer records and on all 88 A08 records.
 
 **Strategic consequence.** B02 now supplies the exact carry transition into A02's physical primitive matrix. This is a useful coordinate bridge, but it must not be advertised as three independent congruences. The only possible gain comes from a theorem about the joint physical support of the three linked charts, especially under the common-\(T\), \(p\)-unit and tiny-row restrictions.
+
+
+### Primitive normalization of the A02 chart
+
+On the trimmed A02 branch, write
+\[
+g=\gcd(s_+,r_+),\quad h=\gcd(A_+,B_+),\quad
+s_+=gs_0,\ r_+=gr_0,\ A_+=ha_0,\ B_+=hb_0.
+\]
+Then
+\[
+T=s_0a_0-r_0b_0=\frac{t}{gh}.
+\]
+If \(p\nmid gh\) and \(p\mid t\), then \(p\mid T\), and the sum-chart slope is also the primitive slope
+\[
+\lambda\equiv s_0/r_0\equiv s_+/r_+\pmod p.
+\]
+Define
+\[
+m_0=(s_0-\lambda r_0)/p,\qquad
+n_0=(b_0-\lambda a_0)/p.
+\]
+The exact primitive determinant digit is
+\[
+\boxed{\frac Tp=m_0a_0-r_0n_0.} \tag{17}
+\]
+In the unnormalized chart \(m=gm_0,\ n=hn_0\), so (13) is exactly \(t/p=gh(T/p)\). This is the cleanest B02-to-A02 interface: the second digit is the quotient of the primitive determinant by the genuine first prime, not an additional independent equation.
+
+The regression now checks this normalization on randomized genuine integer records with \(p\nmid s_+r_+A_+B_+\). The identity is algebraic and follows directly from the definitions; the regression only audits signs, divisibility and coordinate conventions.
