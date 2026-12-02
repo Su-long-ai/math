@@ -60,6 +60,12 @@ Thus if \(p\) is the first prime of \(t\), it is also the first prime of \(t^\ti
 \]
 This realizes the zero-sum-lift part of a paired covariance on the same four physical roots. The two nonzero row labels are \(g\) and \(\rho\); they are generally not negatives of one another, so this is not by itself the full opposite-residue hypothesis in A04.
 
+For the A01 same-carry orientation, take the cross chords \((x,z)\) and \((y,w)\). Both have row \(h=-\rho\), and
+\[
+(P(x)-P(z))-(P(y)-P(w))=t.
+\]
+The reversed orientation \((z,x),(w,y)\) has row \(\rho\) and exact carry \(-t\). Thus the four roots support both the original row-\(g\) collision and a cross row-\(h\) collision with the same exact carry, while reversal exhibits the zero-sum pair of quotient lifts. This is a four-root special configuration; it is not a claim that every general eight-root A04 covariance atom has this form.
+
 The two row labels must remain distinct in the notation: \(g\) is the original first-prime score row, while \(\rho\) is the cross-transition row used by the latest main-cycle integration.
 
 ## 2. Exact paired cofactor identity
