@@ -158,3 +158,36 @@ gcd(widehatPi_{13},widehatPi_{24})
 e z-1
 ]
 back to exact integer gap/turn variables. In parallel, use the new path voltage in a genuine theta/common-boundary extraction: distinct path voltages automatically kill the all-unity branch for every pairwise cycle. Do not claim this controls the nontrivial multiplier branches or the full scalar eighth.
+
+
+## Checkpoint 11 — nontrivial multiplier resonance factors into six closing curves
+
+- Removed the unavoidable ((z-1)) factor from each exact degree-nine pair-product polynomial:
+  [
+  widetildePi_{ij}=q_iq_jPi_{ij}.
+  ]
+  An extra common leading product is equivalent to
+  [
+  operatorname{Res}(widetildePi_{13},widetildePi_{24})=0.
+  ]
+- Resultant multiplicativity factors this exactly into nine pairwise resultants between
+  ({q_1,q_3,Pi_{13}}) and ({q_2,q_4,Pi_{24}}).
+- After fixing edges 1,2,3, three factors are fixed prefix conditions. If none vanishes, the closing edge lies on one of only six exact shape curves.
+- The raw closing quadratic has coefficient degree at most 3 in ((alpha,L)); after clearing (A_2^2), the closing pair-product quartic has coefficient degree at most 6. Hence the six closing equations have total shape degrees at most
+  [
+  6,6,12,12,12,24.
+  ]
+- Substituting the physical shape
+  [
+  alpha=(A-B)/(C-D),qquad L=(B-D)/(C-D)
+  ]
+  and multiplying by the appropriate power of (C-D) gives an **exact integer polynomial of the same bounded degree**. This is no longer a mod-(p) divisibility statement.
+- On checkpoint 07 all nine exact pairwise resultants are nonzero, and their product equals the direct degree-8 versus degree-8 resultant. The dependency-free Fraction/Sylvester regression passes.
+
+Durable:
+- `auxiliary/B04/CHECKPOINT-11-PAIR-PRODUCT-RESULTANT-FACTORIZATION.md`
+- `auxiliary/B04/experiments/b04_pair_product_resultant_factorization.py`
+
+### Updated successor
+
+Work component-by-component, not with the giant resultant. Pull the six closing equations into B03/support-integration rooted gap coordinates, eliminate the remaining companion endpoint against the exact cubic-difference equation, and check the rooted tracker hypotheses. Separately classify/pay the three early-resonant prefix resultants. Checkpoint 10 has already removed the all-unity branch from this algebraic workload.
