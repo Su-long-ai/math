@@ -259,3 +259,35 @@ The latest auxiliary commits after the prior synthesis were reviewed and their s
 ### Cross-workstream integration
 
 The integrator's new cross-transition row \(\rho\) is now a Janzer forbidden-edge color with local parameter \(s=1\) after conflict thinning. Combined with B04's rooted tangent color \((\Omega/g,\ell)\), both can be appended to A05's existing finite conflict palette. The edge-disjoint A05 cycle packing can therefore be required to be rainbow in both new coordinates. This gives B04 a stronger same-record input than its branch had before; it does not yet provide the return-map commutator jet or signed cancellation.
+
+
+## 9. Latest branch catch-up and corrected cycle orientation
+
+The late A03 transition-sum branch, B03 moving-exception branch, B04 shared-anchor branch, and support-integration branch were re-read. The support results now copied to main include:
+- the exact traversal-signed midpoint path code;
+- a prescribed independent turn modulus \(m\le n^{\gamma-\epsilon}\) on the original \(p\asymp n^2\) graph;
+- a distinct smaller-prime common curved-score chart and its exact regression.
+
+The A05 graph is bipartite, so an undirected cycle alternates native forward/backward edges. Its traversal carries are \(t_i=(-1)^{i-1}\sigma t\). The corrected exact identity is
+\[
+(\Sigma_{i+1}-\Sigma_i)/2=P(d_i)-P(c_{i+1}),
+\]
+not the same-\(+t\) formula. This correction is now applied to the main two-transition note. B04's modular switch equations remain valid; exact lift equations must alternate sign / invert the local correspondence on backwards edges.
+
+## 10. Shared-anchor jet reduction
+
+A05's edge-disjoint cycle packing has \(\gg n^{1+\gamma-o(1)}\) cycles of fixed length on at most \(n\) physical roots, so some anchor lies on \(\gg n^{\gamma-o(1)}\) cycles. The return germs at this anchor form a large actual family with common native \((p,t,T)\) provenance.
+
+For \(F=\lambda_Fx+a_Fx^2+\cdots\), \(G=\lambda_Gx+a_Gx^2+\cdots\), the quadratic coefficient of \(F^{-1}G^{-1}FG\) is
+\[
+\kappa_2=\frac{a_G(1-\lambda_F)}{\lambda_G}
++\frac{a_F(\lambda_G-1)}{\lambda_F}.
+\]
+When both multipliers are nontrivial this factors through
+\(\chi(F)=a_F/(\lambda_F(\lambda_F-1))\). If both multipliers equal one, the first possible term is order four:
+\[
+\kappa_4=ac(c-a)+bc-ad.
+\]
+For three common-endpoint paths with common multiplier, the coefficient is the determinant of the three jet points \((\nu_i,\mu\kappa_i-\nu_i^2)\), divided by \(-\mu^3\). The exact derivation and rational regression are durable.
+
+**Next exact frontier:** show that the actual shared-anchor cycle germs cannot all occupy the commuting jet locus under common \((p,t,T)\), common lifted shift, and physical-root provenance. The two-increment path code may support a bounded-degree elimination, but that map has not yet been proved. The scalar eighth remains OPEN.

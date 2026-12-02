@@ -456,3 +456,22 @@ B03's genus-two moving exceptional locus and \(21n\) fixed-\(\Sigma\bmod p\) sli
 B04 now has both finite and infinite tangent charts for the rooted Jacobi color. B10's high-height subgroup cycles are a modular identity negative control only: they fail common exact \((p,t,T)\). B02's current infinite positive-root depth-one family and \(\Omega\) regression are verified on its branch.
 
 The main integrator has added a cross-transition row \(\rho\) whose equality is a Janzer forbidden-edge relation with local parameter one after thinning. Use it together with B04's \((\Omega/g,\ell)\) tangent color to extract cycles rainbow in both; the remaining weighted same-row operator is cross-cycle and root-disjoint. Keep common exact \((p,t,T)\), midpoint \(\Sigma\), and original row weights. Main proof remains OPEN.
+
+
+## 2026-12-02 late handoff — exact traversal sign and shared-anchor jet frontier
+
+Read the latest main, A03, A05, B03, B04, B06, and support-integration branch heads before continuing.
+
+1. **Use the correct cycle orientation.** A05's stored graph is bipartite; an undirected cycle alternates native forward/backward edges. In traversal coordinates \(t_i=(-1)^{i-1}\sigma t\), and the exact adjacent turn is
+\[
+D_i=(\Sigma_{i+1}-\Sigma_i)/2=P(d_i)-P(c_{i+1}).
+\]
+Do not use \(D_i=t+(\Sigma_{i+1}-\Sigma_i)/2\) on a generic bipartite cycle. The cross-row congruence \(D_i\equiv\rho_{i+1}-\rho_i\pmod p\) remains correct. On backwards edges invert the B04 correspondence and sign every exact lift identity. The mod-\(p\) conic regression is not an exact common-\(t,T\) witness.
+
+2. **Exploit the cycle packing globally.** There are \(\gg n^{1+\gamma-o(1)}\) edge-disjoint fixed-length cycles on at most \(n\) physical vertices. Hence one anchor belongs to \(\gg n^{\gamma-o(1)}\) cycles. They are edge-disjoint but may share further vertices. Their B04 return germs have one common anchor and the same native exact \((p,t,T)\) provenance.
+
+3. **Use the exact jet obstruction.** For nontrivial multipliers, pairwise second-order commutation forces a common \(\chi=a/(\lambda(\lambda-1))\). In the tangent-to-identity case, the fourth-order coefficient is \(ac(c-a)+bc-ad\), or \(ac(\psi(F)-\psi(G))\) with \(\psi=b/a-a\) when both quadratic coefficients are nonzero. For three paths with common multiplier, the fourth-order commutator is the signed area determinant of \((\nu_i,\mu\kappa_i-\nu_i^2)\). Exact rational regression is committed.
+
+4. **Use the support results without gluing witnesses.** The native prescribed-turn-modulus graph has \(p\asymp n^2\), arbitrary \(m\le n^{\gamma-\epsilon}\), and a two-increment path code. The common curved-score packet has a different smaller-prime \(p\asymp n^{1+\delta/2}\) and a different energy-sealed clique. The q-chart blocks physical-vector parallelograms, not arbitrary scalar equalities.
+
+The exact next task is to express the full-cycle jet invariants as bounded-degree functions/varieties of a suitable exact turn-code on the common \((p,t,T)\) support, or to prove a direct subpower bound for cycles with a fixed jet invariant. Keep the original \(1/N_g\) normalization and all physical lifts. Do not report a finite-field B04 witness as an integer counterexample or proof.

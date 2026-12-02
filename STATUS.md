@@ -1503,3 +1503,25 @@ The new conflict thinning gives at most one selected edge incident to any graph 
 - B08: square-product plus tangent-generator cube-class criterion for rational affine lines; finite search only, nonlinear families open.
 - B09: current external conic incidence theorems do not directly control the colored one-record lift.
 - B04's projective tangent chart and B10's subgroup identity-cycle negative control are incorporated in the main synthesis. The scalar eighth remains OPEN.
+
+
+## 2026-12-02 late integration — traversal signs, turn codes, shared-anchor jets
+
+The latest A03, B03, B04, and support-integration branch heads were re-read. The scalar eighth remains OPEN.
+
+**Critical correction:** A05's graph is bipartite and its cycles are undirected. Traversal alternates native forward/backward edges, so the signed exact level is \(t_i=(-1)^{i-1}\sigma t\). The exact adjacent identity is
+\[
+\frac{\Sigma_{i+1}-\Sigma_i}{2}=P(d_i)-P(c_{i+1}),
+\]
+with no \(+t\) offset. The earlier same-\(+t\) specialization was invalid as an integer identity on a generic bipartite cycle. The modular \(\rho\)-difference statement remains valid. The main integrator note now records the corrected signs, quotient-lift alternation, and corrected two-edge fibre proof. B04's mod-\(p\) conic regressions are unaffected, but its exact lift formulas must use the inverse correspondence and signed carry on backwards edges.
+
+**New exact algebraic reduction:** the A05 packing contains \(\gg n^{1+\gamma-o(1)}\) edge-disjoint cycles of fixed length. Pigeonholing their cycle-vertex incidences over at most \(n\) roots gives one physical anchor on \(\gg n^{\gamma-o(1)}\) cycles. For return germs \(F,G\), the second-order commutator is governed by the scalar \(\chi(F)=a_F/(\lambda_F(\lambda_F-1))\) when \(\lambda_F\ne1\). If both multipliers are one, the first possible term is fourth order and is governed by \(\psi(F)=b_F/a_F-a_F\) when \(a_F\ne0\). Three common-endpoint path germs with a common multiplier have a fourth-order determinant criterion. Exact rational regression is in experiments/integrator_shared_anchor_jet_checks.py.
+
+**Independent support results copied from the support-integration branch:**
+- Prescribed turn modulus \(m\le n^{\gamma-\epsilon}\) on the original \(p\asymp n^2\) A05 graph, without requiring \(m\mid t\); each actual turn is an \(m\)-chord and a \(p\)-unit.
+- A traversal-signed three-edge path is determined up to \(M^{o(1)}\) by its two exact midpoint half-increments; its turn-cofactor pair can avoid a pre-supplied subpower menu of bounded-degree curves.
+- A separate curved-score chart on the smaller-prime \(p\asymp n^{1+\delta/2}\) clique gives common quadratic digit charts and physical vector-parallelogram rejection. It is a different witness and is not glued to the native high-prime graph.
+
+Durable files: notes/integrator-two-transition-cycle-code.md, notes/integrator-shared-anchor-jet-invariants.md, notes/support-oriented-midpoint-path-code.md, notes/support-native-prescribed-turn-modulus.md, notes/support-affine-local-gap-lattice.md, notes/support-global-curved-score-packet.md, and the corresponding exact regressions.
+
+Next: use the \(\gg n^\gamma\) actual return germs at one anchor. Prove that their \(\chi\)-values (or, in the tangent branch, their \(\psi\)-values / higher jets) cannot all concentrate on the commuting locus under the common exact \((p,t,T)\), common lifted shift, and actual-root provenance. The two-increment path code is an input, not yet a bounded-degree parametrization of the full-cycle jet. Preserve \(1/N_g\); no scalar-eighth closure is claimed.
