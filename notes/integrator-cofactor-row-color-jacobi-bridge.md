@@ -142,6 +142,17 @@ Its bracket is strictly increasing on \(1\le r\le\sqrt p\) for sufficiently larg
 
 A08's conflict-graph selection retains \(K\gg\sqrt p\) parameters and has \(n=4K\asymp\sqrt p\). Thus a single \(\lambda\)-fibre can contain \(\gg n\) records while preserving distinct row colors and distinct cofactor determinants. This is consistent with the sharp linear active-row obstruction.
 
+More strongly, this affine family survives A05's common-gcd and borrow selections at linear scale up to a divisor-function loss. For the depressed-cubic pair coordinates
+\[
+s=x+w,\quad r=y+z,\quad
+a=x^2+xw+w^2,\quad b=y^2+yz+z^2,
+\]
+one has \(sa-rb=t_0\). The two gcds \(g_0=\gcd(s,r)\) and \(h_0=\gcd(a,b)\) divide \(t_0\), so there are at most \(\tau(|t_0|)^2=p^{o(1)}\) possible gcd pairs. Pigeonholing one pair and then one of the three borrow values leaves \(K/p^{o(1)}=n^{1-o(1)}\) records with common \(T=t_0/(g_0h_0)\), \(p\mid T\), and a common lifted-root shift. The A08 root-conflict thinning preserves root-disjointness.
+
+The finite regression at \(p=10007\) finds 17 of the first 100 parameters with \((g_0,h_0,\eta)=(1,1,0)\); all four primitive entries are \(p\)-units, all roots across the selected records are distinct, and both \(g\) and integer \(\Omega\) remain distinct. The corresponding physical-root graph is a matching, so it has no cycle.
+
+**Integration consequence:** fixed \(T\), a common lift, and a fixed \(\Omega/g\) can all coexist at the sharp linear scale. The fixed-\(T\) incidence route must distinguish linear extremizers from superlinear families; A05's superlinear cycle packing is genuinely additional structure and must be used, not discarded.
+
 **Consequence:** a sublinear or subpower bound for a fixed \(\Omega/g\) fibre is false. The meaningful target is to control superlinear reuse or the aggregate signed contribution across many \(\lambda\)-classes. A03's bounded-degree tracker theorem alone does not rule out one point per row on the line \(\Omega=\lambda g\).
 
 ## 5. Why this is relevant to the live maximal-band cell
