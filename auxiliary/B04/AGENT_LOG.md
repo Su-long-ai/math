@@ -108,3 +108,19 @@ Durable:
 ### Updated successor
 
 Pull the quartic multiplier resultant back to the fourth record's actual rooted gap variables. Factor it, check every component against the integer tracker’s nonvertical and nonresonant-specialization hypotheses, and only then count the M=1 candidates. On those candidates, retain the exact branch lifts and test H before J; no saving is claimed from the resultant zero set alone.
+
+
+## Checkpoint 09 — exact cubic lift proves no identity component for the fully-rainbow C4
+
+- Lifted the physical score identity exactly over \(\mathbf Q\): the native switch relation is \(A_2\Delta^3+3A_1W\Delta^2+3(\alpha-1)(W^2+D_c)\Delta=27a^2t\), a \((3,3)\) correspondence. Its mod-\(43\) reduction, after division by the physical unit \(\Delta\), is the B04 conic; over \(\mathbf Q\) the nonzero \(t\) must be retained.
+- The exact leading polynomial on each edge is \((\mu-1)Q_i(\mu)\). The full degree-nine pair-product polynomials for edges (1,3) and (2,4) have gcd exactly \(z-1\), so the only possible \(M=1\) branch is \(\mu_1=\mu_2=\mu_3=\mu_4=1\).
+- That extra branch has exact \(W^{-2}\) coefficient \(-\delta_1+\delta_2-\delta_3+\delta_4=6483878496/124729\ne0\). Thus the exact C4 composite has no identity component over \(\mathbf Q\), not merely over \(\mathbf F_{43}\).
+- Independent exact derivative check at the physical point gives \(2569818270805357/689277897337\ne1\). The exact \((3,3)\) cycle intersection bound is \(2\cdot3^4=162\) geometric closed cycles.
+
+Durable:
+- \`auxiliary/B04/CHECKPOINT-09-EXACT-CUBIC-LIFT-NO-IDENTITY.md\`
+- \`auxiliary/B04/experiments/b04_exact_cubic_c4_no_identity.py\`
+
+### Updated successor
+
+Derive the general exact C4 exceptional polynomials: extra common roots of the degree-nine pair-product polynomials, and vanishing of the alternating \(W^{-2}\) coefficient. Pull these exact rational equalities back to integer gap variables, clear denominators, factor, verify the rooted tracker’s nonvertical/nonresonant hypotheses, and count exceptional cycles across a growing maximal-band selector cell. Do not substitute mod-\(p\) congruences for exact equalities.
