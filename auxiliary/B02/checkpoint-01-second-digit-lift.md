@@ -858,3 +858,8 @@ For a bounded integer representative \(|\alpha|\le H\) and \(M\asymp p\), the cr
 |u|=\left|\frac{j-\alpha J}{p}\right|\ll 1+H
 \]
 leaves only \(O(H)\) possible exact \(D\)'s; combining with the at-most-two-\(W\) result gives \(O(H)\) affine lines. Thus the fixed-low-height affine branch is completely rigid at critical height. High projective height remains open and must retain the actual endpoint windows and carry, as in B01.
+
+
+### Executed fixed-direction normal-form regression
+
+After adding §16, the full script was downloaded again from the current branch and rerun. It exited successfully, including 132 exact \((p,k)\) normal-form substitutions across the 12 progression primes and \(k=-5,\ldots,5\). The earlier regression totals were unchanged: 239 Taylor/crossing cases; 1,000 three-chart lift cases (904 depth one, 96 higher depth); 47,556 discriminant checks; 39,580 singular-locus checks; 1,570,696 split-conic checks; six fixed-fibre exhaustive audits; and the 12-prime positive-root family. These computations audit the displayed identities and code paths; the fixed-direction classification itself is the explicit algebraic normal form (23).
