@@ -316,3 +316,38 @@ Mainline regression mirror:
 The exhaustive regression checks 952 atoms across p=5,7,11,13,17,19, including 708 generic paired-conic atoms. The p=13 fixture has t=390, delta=1, crossed levels (92,-92), and alternate A01 levels (390,-390).
 
 **Next:** compose the p-dependent one-anchor estimate with the no-loss B09 paired Bessel decomposition over all (delta,S) phase slices; verify exact phase-slice multiplicity and the global Fourier normalization. Do not claim scalar-eighth closure until this final end-to-end sum is checked.
+
+
+## 2026-12-02 — checkpoint 12: phase slices are free; endpoint-energy/class-square mismatch isolated
+
+- Audited the full ((delta,S)) resummation.  If each phase slice obeys the local Bessel estimate
+  [
+  |Z_sigma|le sqrt{E^A_sigma E^B_sigma},
+  ]
+  then
+  [
+  sum_sigma |Z_sigma|
+  le
+  sqrt{sum_sigma E^A_sigma},
+  sqrt{sum_sigma E^B_sigma}.
+  ]
+  Hence no factor equal to the number of (delta)-levels, phase sums (S), A02 code values, or B09 graph-colour classes is lost.  Bounded representation multiplicity only costs the existing absolute constant.
+- Therefore the phase-slice count is **not** the remaining global obstruction.
+- The real mismatch is structural:
+  - paired Bessel outputs a positive atomwise endpoint energy;
+  - checkpoint 11 controls a signed p-dependent one-anchor class-square.
+  The latter cannot simply replace the former after absolute values.
+- Normalization audit: with original root coefficients (u_x), keep the explicit A01 (n^{-4}).  If instead (w_x=u_x/sqrt n), then the eight-root product already absorbs that (n^{-4}).  Do not use both normalizations simultaneously.
+- A finite regression records both facts and also the elementary warning that an outer direct-sum (ell^2) bound does not control a coherent scalar sum without another operator step.
+
+Durable:
+- `auxiliary/B09/checkpoint-12-phase-slice-summation-and-normalization-audit.md`
+- `auxiliary/B09/experiments/b09_phase_slice_normalization_audit.py`
+
+### Next
+
+Do not spend effort counting phase slices.  The next theorem must apply the
+alternate-pairing p-colour projection *inside* the B09 bilinear operator, or
+prove a joint estimate that keeps the signed class-square before positive
+endpoint energies are formed.  The endpoint-alias sectors may be removed
+using A05's new row-normalized bounded-fibre feature lemma.
