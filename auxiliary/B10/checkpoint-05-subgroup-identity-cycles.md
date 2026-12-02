@@ -120,7 +120,11 @@ the primitive determinants \(T_i\) are also pairwise distinct:
 | \(394\to302\) | -17015776 | -16864 | 136 | 4 | -31279 |
 | \(302\to1\) | -75212878 | -74542 | 94 | 1 | -800137 |
 
-The failure is not an artifact of choosing the least positive residue representatives. Exhaust all \(2^{21}=2,097,152\) assignments that independently lift each of the 21 used residues \(r\) to either \(r\) or \(r+p\). No assignment makes the seven exact edge levels equal. Thus even allowing one extra \(p\)-lift per used root (all roots below \(2p\), still \(M=O(n^2)\)) cannot produce a common exact \(t\) on this cycle. The seven unused elements of \(H\) can be lifted arbitrarily.
+The failure is not an artifact of choosing the least positive residue representatives. Exhaust all \(2^{21}=2,097,152\) assignments that independently lift each of the 21 used residues \(r\) to either \(r\) or \(r+p\). No assignment makes the seven second digits
+\[
+\kappa_i=(t_i/p)\bmod p
+\]
+equal. Since equality of the exact edge levels would force equality of these second digits, no assignment produces a common exact \(t\) on this cycle. Thus even allowing one extra \(p\)-lift per used root (all roots below \(2p\), still \(M=O(n^2)\)) cannot pass the common-\(t\) selector. The seven unused elements of \(H\) can be lifted arbitrarily.
 
 Hence this is **not** a common exact-\((p,t,T)\) cycle. It does not refute A05. Rather, it shows that high projective height, sparse positive roots, root-disjointness, rainbow row colors, rainbow \(\Omega\), and even \(p\parallel t_i\) edge by edge do not by themselves remove the pure-cube group-like identity component. The common exact \(t\) and common primitive determinant \(T\) are doing essential work; a proof must use them before claiming any fixed-shape fibre saving.
 
