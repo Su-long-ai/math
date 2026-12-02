@@ -34,7 +34,7 @@ def check_instance(n: int):
     steps = primes_in_interval(n**3, n**4)
     assert steps
     assert len(set(steps)) == len(steps)
-    assert all(s > n ** (11 / 5) and s <= n**4 for s in steps)
+    assert all(s**5 > n**11 and s <= n**4 for s in steps)
 
     # Each distinct AP has n terms, starts at the same noncentral score,
     # and contains the actual chord score at index zero.

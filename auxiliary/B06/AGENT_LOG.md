@@ -97,3 +97,48 @@ The naive coprime shortcut is false: \(m=5,s=4,b=1,j=1\) has \((m,s)=1\) and \(m
 The regression checks exact score fibres, p-adic root pitches for \(p\le11,e\le5\), the coprime-lift counterexample, and exact finite AP occupancies for the pure cubic test bank. The finite search is not an asymptotic theorem.
 
 **OPEN:** prove a power saving for a genuinely noncentral large-step sector beyond \(n^{1+o(1)}\), or construct a matching \(\gg n\) family. Keep \(b=0\), squarefree steps, and high-valuation prime-power targets separate.
+
+
+## 2026-12-02 continuation 3 — exact prime-step cross-AP reuse obstruction
+
+### Exact construction
+
+For \(P(X)=X^3\), \(q=n\), \(y=n^2\), \(x=2n^2\),
+\[
+x-y=qn,\qquad d_0=(x^3-y^3)/q=7n^5.
+\]
+For every prime \(\ell\in[n^3,n^4]\), the distinct length-\(n\) AP
+\[
+I_\ell=d_0+\ell\{0,\ldots,n-1\}
+\]
+is a noncentral positive prime-step progression, and every one contains the same actual endpoint pair at index zero. The menu is determined by \(n\) and \(P\), not by post-exposure inspection of the marked role. By PNT,
+\[
+J=\pi(n^4)-\pi(n^3)\sim n^4/(4\log n).
+\]
+
+If AP labels are summed, the same original endpoint weight is repeated \(J\) times with the same phase. The positive majorant therefore has \(E_+\ge J^4|w_e|^4\), which exceeds the local \(J^3n^3\) scale when \(J>n^3\). This is an exact counterexample to ignoring AP-label multiplicity. It does not refute a deduplicated-union estimate or establish a lower bound after cancellation between different endpoints sharing a score.
+
+### Overlap-sensitive replacement
+
+For realized score support \(\mathcal D\), define
+\[
+\mathfrak O_{\mathcal D}=\sum_{v\in\mathcal D}\mu(v)^2
+=\sum_{\ell,\ell'}|\mathcal D\cap I_\ell\cap I_{\ell'}|.
+\]
+The exact-score divisor-fibre bound \(r(v)\ll n^\eta\), together with Young's inequality, gives
+\[
+E_+\ll n^{4\eta}(JL)^2\mathfrak O_{\mathcal D}
+\]
+for a label-summed menu of APs of length at most \(L\). This is a valid safe bound with original endpoint weights controlled by their positive majorant. It recovers \(J^3L^3\) only when the realized score support has overlap energy \(O(JL)\).
+
+### Regression and correction
+
+- New note: auxiliary/B06/notes/cross-ap-prime-step-reuse-obstruction.md
+- New checkpoint: auxiliary/B06/checkpoints/cross-ap-prime-step-reuse-obstruction.md
+- New regression: auxiliary/B06/experiments/cross_ap_prime_step_reuse.py
+- The finite sieve regression checks \(n=11,13,17,19\), including \(J>n^3\), exact score, root height, AP length, prime-step range, and the \(J^4>J^3n^3\) lower bound.
+- Do **not** carry forward the earlier conversational \(n^{3/5}\) shared-score / \(n^{2/5}\) threshold assertion: it was not backed by a committed exact construction or verified proof. The prime-step common-score construction above is the current verified obstruction.
+
+### Live successor
+
+The remaining question is now sharply conditional: determine from the actual mainline use whether AP labels are summed or whether the role is a deduplicated union. If labels are summed, prove a structural upper bound on \(\mathfrak O_{\mathcal D}\) from the menu-generation rule. If unioned, this obstruction is irrelevant to that role and B06 must return to a strict noncentral prime-power saving. No global B06 closure is claimed.
