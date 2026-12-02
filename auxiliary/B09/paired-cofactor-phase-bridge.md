@@ -4,7 +4,7 @@ Date: 2026-12-02
 Branch: \`research/aux-b09-anchored-conic-incidence\`  
 Status: exact paired-phase identity and a bounded joint-code fibre are proved; A08 supplies a sharp linear matching negative control. No signed cancellation or scalar-eighth closure is claimed.
 
-## 1. One conic record carries two paired Jacobi phases
+## 1. The nonzero-level conic carries two paired Jacobi phases
 
 Let
 \[
@@ -16,81 +16,80 @@ Q(u,v)=a_3(u^2+uv+v^2)+a_2(u+v)+a_1.
 \]
 Thus \(P(u)-P(v)=(u-v)Q(u,v)\).
 
-Take four pairwise distinct residues \(x,y,z,w\in\mathbb F_p\) satisfying the original conic condition
+Take four pairwise distinct residues \(x,y,z,w\in\mathbb F_p\) with
 \[
-P(x)-P(y)=P(z)-P(w).
+t=P(x)-P(y)-P(z)+P(w)\equiv\delta\pmod p.
 \]
-Define the original gaps and row by
+Write the four nonzero row values as
 \[
-j=x-y,\quad j'=z-w,\quad
-g=P(x)-P(y)=P(z)-P(w)\ne0,
+g=P(x)-P(y),\qquad g-\delta=P(z)-P(w),
 \]
-and its cofactor determinant
 \[
-\Omega=jQ(z,w)-j'Q(x,y).
+\rho=P(z)-P(x),\qquad \rho+\delta=P(w)-P(y).
 \]
-The first Jacobi phase is
-\[
-\lambda=\Omega/g
-=\alpha-\alpha^{-1},\qquad \alpha=j/j'.
-\]
+The second line follows by rearranging the first conic equation; it is not an additional incidence hypothesis. Assume all four row values are nonzero.
 
-The same four roots have a second, switched pairing:
+Define
 \[
-k=z-x,\quad k'=w-y,\quad
-\rho=P(z)-P(x)=P(w)-P(y).
+j=x-y,\quad j'=z-w,\quad k=z-x,\quad k'=w-y,
+\qquad
+\alpha=j/j',\quad \beta=k/k'.
 \]
-The equality defining \(\rho\) is not an extra hypothesis: it follows by rearranging the original conic equation. On the generic cell \(\rho\ne0\), define
+For the original pairing set
 \[
-\Omega^\times=kQ(w,y)-k'Q(z,x),\qquad
-\mu=\Omega^\times/\rho.
+\Omega=jQ(z,w)-j'Q(x,y),\qquad \lambda=\Omega/g.
 \]
-The same Jacobi calculation gives
+Since \(P(x)-P(y)=g\) and \(P(z)-P(w)=g-\delta\),
 \[
-\mu=\beta-\beta^{-1},\qquad \beta=k/k'.
+\boxed{\lambda=\alpha(1-\delta/g)-\alpha^{-1}.}
+\tag{1}
 \]
+For the switched pairing set
+\[
+\Omega^\times=kQ(w,y)-k'Q(z,x),\qquad \mu=\Omega^\times/\rho.
+\]
+Since \(P(z)-P(x)=\rho\) and \(P(w)-P(y)=\rho+\delta\),
+\[
+\boxed{\mu=\beta(1+\delta/\rho)-\beta^{-1}.}
+\tag{2}
+\]
+Thus the two phase ratios determine the two gap slopes with at most two choices each:
+\[
+(1-\delta/g)\alpha^2-\lambda\alpha-1=0,
+\qquad
+(1+\delta/\rho)\beta^2-\mu\beta-1=0.
+\]
+The leading coefficients are nonzero precisely because \(g-\delta\) and \(\rho+\delta\) are nonzero.
 
 The exact switched defect is
 \[
 t^\times=P(z)-P(x)-P(w)+P(y)=-t.
 \]
-Thus if \(p\) is the first prime of \(t\), it is also the first prime of \(t^\times\), and the two exact quotient lifts satisfy
+If \(\delta\) is the centered representative of the residue and \(t=\delta+pK\), then
 \[
-\frac{t}{p}+\frac{t^\times}{p}=0.
+t^\times=-\delta-pK.
 \]
-This realizes the zero-sum-lift part of a paired covariance on the same four physical roots. The two nonzero row labels are \(g\) and \(\rho\); they are generally not negatives of one another, so this is not by itself the full opposite-residue hypothesis in A04.
-
-For the A01 same-carry orientation, take the cross chords \((x,z)\) and \((y,w)\). Both have row \(h=-\rho\), and
-\[
-(P(x)-P(z))-(P(y)-P(w))=t.
-\]
-The reversed orientation \((z,x),(w,y)\) has row \(\rho\) and exact carry \(-t\). Thus the four roots support both the original row-\(g\) collision and a cross row-\(h\) collision with the same exact carry, while reversal exhibits the zero-sum pair of quotient lifts. This is a four-root special configuration; it is not a claim that every general eight-root A04 covariance atom has this form.
-
-The two row labels must remain distinct in the notation: \(g\) is the original first-prime score row, while \(\rho\) is the cross-transition row used by the latest main-cycle integration.
+So the original and switched conics have opposite nonzero residues \((\delta,-\delta)\) and quotient lifts \((K,-K)\) summing to zero. This is the local opposite-residue, zero-sum-lift geometry required by A04.
 
 ## 2. Exact paired cofactor identity
 
-A direct expansion gives the identity
+A direct expansion gives
 \[
 \boxed{\Omega+\Omega^\times
 =a_3(x-w)(y-z)(x+w-y-z).}
-\tag{1}
+\tag{3}
 \]
 All lower-degree coefficients \(a_2,a_1,a_0\) cancel. This is an exact integer identity before reduction modulo \(p\).
 
-Write
-\[
-h=x+w-y-z.
-\]
-Since \(j+k=j'+k'\), the two slope ratios satisfy
+Put \(h=x+w-y-z\). Since \(j+k=j'+k'\),
 \[
 \alpha j'+\beta k'=j'+k'.
 \]
-On the generic four-distinct cell with \(\alpha\ne1\), this gives
+On the generic cell with \(h\ne0\) and pairwise distinct roots,
 \[
 \frac{k'}{j'}=\frac{\alpha-1}{1-\beta},
 \]
-and hence
+and
 \[
 x-w=\frac{1-\alpha\beta}{1-\beta}j',
 \quad
@@ -98,37 +97,36 @@ y-z=-\frac{\alpha-\beta}{1-\beta}j',
 \quad
 h=(\alpha-1)j'.
 \]
-The denominators and numerators here are nonzero: \(\beta=1\) would force \(\alpha=1\); \(\alpha=\beta\ne1\) would force \(y=z\); and \(\alpha\beta=1\) would force \(x=w\).
+The denominators and numerators are nonzero: \(\beta=1\) would force \(\alpha=1\) and \(h=0\); \(\alpha=\beta\ne1\) would force \(y=z\); and \(\alpha\beta=1\) would force \(x=w\).
 
-Substitution into (1) yields
+Substitution into (3) yields
 \[
 \boxed{
 \Omega+\Omega^\times
 =-a_3\frac{(1-\alpha\beta)(\alpha-\beta)(\alpha-1)}
 {(1-\beta)^2}(j')^3.
 }
-\tag{2}
+\tag{4}
 \]
-Because
+In particular, on the generic cell
 \[
-\lambda=\alpha-\alpha^{-1},\qquad
-\mu=\beta-\beta^{-1},
+S:=\Omega+\Omega^\times=\lambda g+\mu\rho
 \]
-each of \(\lambda,\mu\) has at most two possible slope preimages.
+is a nonzero residue. This line relation is the key to the paired character kernel below.
 
 ## 3. Bounded fibre of the four-coordinate phase code
 
-**Proposition.** Fix \(p>3\), a cubic \(P\) as above, and a generic cell in which the four root residues are pairwise distinct and \(g,\rho\ne0\). For any fixed
+**Proposition.** Fix \(p>3\), the cubic \(P\), and a generic nonzero-level cell as above. For any fixed
 \[
-(g,\rho,\lambda,\mu)\in\mathbb F_p^4,
+(g,\rho,\delta,\lambda,\mu)\in\mathbb F_p^5,
 \]
 there are at most \(24\) ordered residue quadruples \((x,y,z,w)\) producing this code.
 
-**Proof.** There are at most two choices for \(\alpha\) from \(\lambda\), and at most two choices for \(\beta\) from \(\mu\). Fix one such pair. By (1),
+**Proof.** The two quadratic equations following (1)–(2) give at most two choices for each of \(\alpha,\beta\). Fix one such pair. By (3),
 \[
 \Omega+\Omega^\times=\lambda g+\mu\rho.
 \]
-The coefficient of \((j')^3\) in (2) is nonzero on the generic cell, so the equation determines at most three values of \(j'\). Then \(j=\alpha j'\), \(k'\), and \(k\) are all determined by the displayed slope relations. Finally \(x=y+j\), and
+The coefficient of \((j')^3\) in (4) is nonzero on the generic cell, so there are at most three values of \(j'\). Then \(j=\alpha j'\), \(k'\), and \(k\) are all determined by the displayed slope relations. Finally \(x=y+j\), and
 \[
 P(y+j)-P(y)=g
 \]
@@ -138,9 +136,7 @@ If the physical roots lie in \([1,M]\) with \(M\le Cp\), each residue has at mos
 \[
 24(C+1)^4
 \]
-physical records. This is a true bounded-fibre statement for the *joint* code, not for either phase separately.
-
-The deterministic \(p=101\) regression now checks (1), the A02 square identity below, both Jacobi phase formulas, and the joint-code bound on all 336 four-distinct records. In this sample all 336 joint codes are distinct.
+physical records. The old equal-row conic is the special case \(\delta=0\).
 
 ## 4. Exact bridge to A02's primitive pair matrix
 
