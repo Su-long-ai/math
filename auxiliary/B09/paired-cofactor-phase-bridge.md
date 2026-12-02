@@ -156,6 +156,41 @@ Thus the sum of the original and switched Jacobi phases is not a free extra coor
 
 This is a concrete B09–A02 interface. It does not by itself bound the number of matrices with fixed determinant, but any future determinant theorem can now be tested against the additional phase constraint (3), without discarding the physical root differences.
 
+### Transfer through A02's fixed-outer transition code
+
+Use A02's pair notation
+\[
+U_0=(x,w),\qquad V_0=(y,z),
+\]
+with
+\[
+S_0=s(U_0)=x+w,\quad Q_0=Q(U_0)=x^2+w^2,
+\]
+\[
+S_1=s(V_0)=y+z,\quad Q_1=Q(V_0)=y^2+z^2.
+\]
+Then the same identity is
+\[
+\boxed{
+(\Omega+\Omega^\times)^2
+=(S_0-S_1)^2(2Q_0-S_0^2)(2Q_1-S_1^2).
+}
+\tag{4}
+\]
+The factors \(2Q_0-S_0^2=(x-w)^2\) and \(2Q_1-S_1^2=(y-z)^2\) are the two physical pair-gap squares.
+
+A02's arbitrary-level fixed-outer theorem says that, for fixed outer pair \(U_0,U_1\), the exact transition code
+\[
+(\beta,b,\Delta_\square R,W_\square)
+\]
+first fixes \(d=Q(V_0)-Q(V_1)\), then leaves at most two values of the base sum defect \(h=S_0-S_1\). For each \(h\), it fixes \(S_1\) and then \(Q_1\) linearly. Therefore the right side of (4), and hence
+\[
+(\lambda g+\mu\rho)^2=(\Omega+\Omega^\times)^2,
+\]
+takes at most two values on one fixed-outer, fixed-code fibre. Over \(\mathbb F_p\), the linear combination \(\lambda g+\mu\rho\) itself takes at most four values.
+
+This is stronger than merely appending an arbitrary function to A02's eight-to-one code: it identifies the specific paired Jacobi combination and shows that its *square* is controlled by the two possible base-sum branches. On the main fixed-\((p,t,T)\) cell, the exact level can only further thin these branches. The deterministic B09 regression now also checks (4) in A02's \((S,Q)\) coordinates.
+
 ## 5. A08 negative control: both phase ratios can be fixed on a linear matching
 
 Use A08's square-product direction
