@@ -38,7 +38,7 @@ assert lhs==rhs
 
 # Same exact line: manufacture a closed cycle satisfying (2), then h-balances.
 k,m,U=3,1,2
-rs2=[1,4,6,-9]
+rs2=[2,5,8,5]
 signs2=(1,-1,1,-1)
 assert sum(s*r for s,r in zip(signs2,rs2))==0
 hs2=[]
