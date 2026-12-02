@@ -214,7 +214,7 @@ Each four-distinct additive-energy solution gives
 \[
 p\mid t:=P(x_{b_1})-P(x_{b_3})-P(x_{b_4})+P(x_{b_2}).
 \]
-For any fixed quadruple, after fixing the other three lift parameters, \(t\) is a cubic polynomial in the remaining \(k_{b_1}\), with nonzero leading coefficient \(a p^3\). Hence at most three of the \(L_0\) choices make \(t=0\). Averaging over independent lifts, the expected number of exact-zero records is at most half the modular record count. Hence some lift assignment leaves at least half of the \(\gg n^3\) modular records with **nonzero exact** \(t\).
+For any fixed quadruple, after fixing the other three lift parameters, \(t\) is a cubic polynomial in the remaining \(k_{b_1}\), with nonzero leading coefficient \(a p^3\). Hence at most three of the six choices make \(t=0\). Averaging over independent lifts, the expected number of exact-zero records is at most half the modular record count. Hence some lift assignment leaves at least half of the \(\gg n^3\) modular records with **nonzero exact** \(t\).
 
 For each such record, \(z-w\) and \(x-y\) are nonzero modulo \(p\), so
 \[
