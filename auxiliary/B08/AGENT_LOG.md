@@ -64,3 +64,15 @@ F(V)=0,\quad \sum_i\varepsilon_i A_iV_i^2=0,\quad
 Do not reuse the same-anchor A08 direction. Optimize unique four-root supports \(Q(n)\), and accept a candidate only if it reaches \(Q(n)\ge n^{1+\delta}\) with both heights high, full generic units, distinct row colours, and actual private-companion rainbow cycles. Keep the length-eight witness and the cycle-free control as regressions. If this line-family route fails, derive the strongest surviving parameter obstruction and move to a genuinely nonlinear multi-parameter root architecture.
 
 Do not edit global STATUS/HANDOFF from this branch.
+
+
+## 2026-12-02 continuation — rational line direction square/cube-class criterion
+
+- Proved that a rational affine line A+rV on a nonzero level F=T must satisfy F(V)=0 and the tangent-cone conditions Q_V(A)=L_V(A)=0.
+- Computed the discriminant of Q_V restricted to its tangent plane exactly as (a²d)²(abcd), proving the necessary square-product condition abcd square.
+- When abcd is square, the tangent cone has two rational generators W±. A line on F=T exists exactly when T/F(W±) is a rational cube. Each direction yields at most two geometric lines.
+- Recovered the A08 line exactly: A0=V0+W+, F(W+)=T0; the other tangent branch fails the cube-class test.
+- Found a second nondegenerate square-product direction (243,484,1587,1600), but both tangent-generator level ratios fail the cube test for T0.
+- Exact positive-direction scan through height 10,000 found only the A08 symmetry class and this second nonmatching class. The paired-coordinate degeneracy scan through 10,000 found no T0 cube-class match.
+- This is an exact line-direction theorem plus finite search, not an asymptotic bound. The next route is a nonlinear multi-parameter family or a global rational-point analysis of the square/cube-class locus.
+
