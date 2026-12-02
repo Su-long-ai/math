@@ -1,5 +1,20 @@
 # STATUS
 
+## Latest integrator checkpoint — 2026-12-02 B09/A04/A01 alternate-pairing transport
+
+The unrestricted target
+\[
+E_8(P,A)\ll_{P,\varepsilon}M^\varepsilon |A|^5
+\]
+remains **OPEN**.
+
+B09 checkpoint 11 now proves the missing A04→A01 prime transport on the generic eight-root covariance atom. The crossed B09 transitions have nonzero residues and are not divisible by the original first prime, but a second pair-sum matching of the same eight roots has exact levels \(+pK,-pK\), an exact score anti-diagonal, and the unchanged rank-one covariance coefficient. The original \(1/(N_gN_h)\) stays inside the coefficient. The p-dependent one-anchor operator reaches the required \(n^{3+o(1)}\) endpoint.
+
+Regression: 952 exact atoms checked, 708 generic; main CI run [46921831909](https://github.com/Su-long-ai/math/actions/runs/46921831909) passed.
+
+**Next live task:** compose this p-dependent one-anchor estimate with B09's full no-loss paired-Bessel decomposition over all nonzero-level phase slices, and audit exact Fourier normalization, bounded phase-slice multiplicity, and the original row weights. No scalar-eighth closure is claimed.
+
+
 ## Latest integrator checkpoint — 2026-12-02 (main head 24167a6; B09 checkpoint 7 integrated)
 
 [Main-agent synthesis and exact next frontier](checkpoints/integrator-main-agent-synthesis-2026-12-02.md). The unrestricted scalar target
