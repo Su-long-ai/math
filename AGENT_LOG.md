@@ -1008,3 +1008,48 @@ Rerun the A04/B09 switch dictionary only on this alias-free residual.
 Any remaining obstruction is then a genuine row/lift/code correlation, not
 an endpoint root/score/derivative alias.  Do not pay these aliases again by
 an unnormalized positive count.
+
+
+## 2026-12-02 continuation — row normalization also pays one-chord feature collisions
+
+For any feature (psi(c)) of a single physical chord, let
+[
+m_s=#{c:psi(c)=s}.
+]
+If (D_{g,t}(s)) counts same-row exact-(t) transitions containing a
+chord of feature (s), then
+[
+sum_tD_{g,t}(s)le2d_g(s)N_g,qquad
+sum_gd_g(s)=m_s.
+]
+Therefore the row-normalized same-feature covariance is at most
+[
+4sum_s m_s^2,
+]
+before the single outer (n^{-4}).
+
+For the ordinary oriented gap (h=x-y),
+[
+sum_hm_h^2=E_+(A)le n^3,
+]
+so all cross-record reuse of one physical gap costs only (O(n^{-1})).
+For the exact cubic chord score, binary divisor fibres give
+[
+sum_vm_v^2le n^{2+o(1)},
+]
+hence cost (n^{-2+o(1)}).
+
+This complements the endpoint-feature covariance cleanup.  The endpoint-
+disjoint residual may now also be taken cross-rainbow in ordinary chord gap
+and exact chord score at target cost.
+
+Durable:
+- `notes/a05-row-normalized-chord-feature-covariance.md`
+- `experiments/a05_chord_feature_covariance.py`
+
+### NEXT
+
+A09 checkpoint 33 already pays projected-fiber common-neighbor multiplicity
+at one prescribed gap.  The remaining problem is purely many-gap support:
+bound the row-normalized total number/weight of *distinct* gaps used by one
+projected vertex pair.  Do not pay same-gap reuse again.
