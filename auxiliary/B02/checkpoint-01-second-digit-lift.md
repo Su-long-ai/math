@@ -640,4 +640,30 @@ M/p=4.127\ldots,\qquad n^2/p=11.015\ldots,\quad n=328.
 \]
 This is a finite critical-height calibration, not an asymptotic counterexample. It proves that, for general depressed cubics with nonzero \(\mu\), the hypotheses “fixed \(\alpha\), smooth conic, \(p\parallel t\), nonzero second digit, and true root separation” still allow linear many records. Therefore B02 must aim at a linear-scale upper bound or at the extra cross-row/cycle structure needed for the global superlinear contradiction; a sublinear fixed-\(\alpha\) fibre claim is false in this generality.
 
+There is also an exact factorization behind the chosen depth-one point. Put
+\[
+D=(A_1-A_2)-4(A_3-A_4),\quad U=A_2,\quad V=A_3.
+\]
+On the line-lift locus \(A_1-81A_2-100A_3+144A_4=0\), \(2\mu=A_1^2-9A_2^2-10A_3^2+12A_4^2\), one has
+\[
+A_1=\frac{36D-45U+44V}{35},\qquad
+A_4=-\frac{D-80U-96V}{140},
+\]
+and direct substitution gives
+\[
+\boxed{
+t_0=
+\frac{D(47D-120U+108V)(2717D-3720U+3348V)}{78400}.
+}
+\]
+For the displayed point,
+\[
+D=39068=4p,\quad
+47D-120U+108V=1817200\equiv538\pmod p,
+\]
+\[
+2717D-3720U+3348V=105558880\equiv6911\pmod p.
+\]
+The denominator is a \(p\)-unit. Thus \(p\parallel t_0\) is certified directly by the factorization, not inferred numerically. This also shows how the fixed-slope congruence \(j-4J=D\equiv0\pmod p\) coexists with a genuinely nonzero second digit. 
+
 The regression records the full integer construction, all 328 distinct root residues, the 82 score rows, the exact carry, the discriminants, and the nonzero Hensel pivots. The pure-cube case \(\mu=0\) remains distinct: §12 explains why its fixed-direction affine-line families are confined to the depth-three branch.
