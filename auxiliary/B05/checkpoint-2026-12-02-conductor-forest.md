@@ -16,7 +16,7 @@ A cluster B of leaves can be replaced by one parent comb whenever the actual cen
 Q_B=\operatorname{lcm}_{i\in B}q_i,\qquad
 \ell_B=\Delta_B+\max_{i\in B}\ell_i.
 \]
-Choose beta_B so that every gamma_i-beta_B lies in J_B. Since q_i divides Q_B, every child grid gamma_i+(1/q_i)Z is a translate of a subgrid of beta_B+(1/Q_B)Z. The parent interval can therefore contain every translated child interval, giving
+Choose beta_B as the midpoint of J_B. Then every gamma_i-beta_B lies in the centered interval J_B-beta_B of length Delta_B. Let I_B be the sum of that centered interval and [-max_i ell_i/2,max_i ell_i/2], so |I_B|=ell_B. Since q_i divides Q_B, every child grid gamma_i+(1/q_i)Z is a translate of a subgrid of beta_B+(1/Q_B)Z. The parent interval can therefore contain every translated child interval, giving
 \[
 \bigcup_{i\in B}C_i\subset U(Q_B,\beta_B,I_B),
 \qquad |I_B|=\ell_B.
