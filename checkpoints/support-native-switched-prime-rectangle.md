@@ -1,0 +1,7 @@
+# Checkpoint: correcting the off-diagonal prime, supplying a distinct one, fixed-prime-pair operator
+
+[Proof, index dictionary and scope](../notes/support-native-switched-prime-rectangle.md). In a native off-diagonal p-row collision the switched B09 exact transition has residue g−h, not zero modulo the native p. Sign invariance in B09 §10 synchronizes the *two signs* of the switched transition, not the native modulus. The old anti-diagonal fibre and local class bounds survive.
+
+A new independent divisor supplier preserves full excessive eighth power: co-bin actual records of the same native t by one actual chord score modulo a composite Q and sum over candidate Q before removing the equal-score diagonal. This gives Q|switched u, (Q,t)=1, with any fixed number of smooth recut factors up to total n^(1+δ−ε). Two large globally score-injective primes p,q of comparable n^(1+μ) scale can be used on opposite axes; fixed/subpower amplitudes can retain both carried levels in the same positive spectrum. At a FIXED ordered pair (p,q), a four-coordinate alternating pair-sum cycle gives degree ≤n on both sides and a genuine Schur ≤n bound for the linear eight-root adjacency. The sum over both prime colors under original row weights remains OPEN. Native near-n² first-prime availability at the SWITCHED axis is not proved.
+
+[Finite exact test](../experiments/support_recut_prime_synchronization.js) checks t=7038, u=522504, old p=17, new q=59, genuine rows of size 2, frozen predicates and both generic pairings.
