@@ -102,3 +102,40 @@ function square(n){if(n<0n)return false;let a=0n,b=n+1n;while(a+1n<b){let c=(a+b
 check(!square(c1*c2),'this true small switched class is not score ratio square');
 console.log(JSON.stringify({fronts:frontOf.size,records:rows.length,tests:tests.length,
                             gram:String(gram),switchClass:-1,scoreRatioSquare:false}));
+
+const probe=[11n,19n,23n], smooth=5n*7n*13n;
+const ca=10125n**3n-1125n**3n;
+const cScore=s=>cube(h)-cube(18n*s**4n);
+const modB=(x,p)=>(x%p+p)%p;
+const sign=(x,p)=>chi(Number(modB(x,p)),Number(p));
+const seeds=probe.map(p=>{
+  const map=new Map;
+  for(let s=0n;s<p;s++){
+    const v=sign(cScore(s),p)*sign(ca,p);
+    if(v!==0&&!map.has(v))map.set(v,s);
+  }
+  check(map.size===2,'missing actual score sign at witness prime');
+  return map;
+});
+const CRT=probe.reduce((a,b)=>a*b,smooth), words=new Set(), rootSet=new Set(), many=[];
+for(let bits=0;bits<8;bits++){
+  let m=smooth,s=2n;
+  for(let j=0;j<3;j++){
+    const p=probe[j],v=(bits>>j)&1?-1:1;
+    while(modB(s,p)!==seeds[j].get(v))s+=m;
+    m*=p;
+  }
+  s+=100n*CRT;
+  const a=pair(s), lower1=[2n+18n*s**3n,a.z+6n*s], all=[a.z,a.head,a.tail,...lower1];
+  check(all.every(z=>z>0n)&&new Set(all).size===5,'nonprivate CRT row');
+  for(const z of all){check(!rootSet.has(z),'root collision across CRT test words');rootSet.add(z);}
+  check(chord(a)+cube(a.z)===-54n&&cube(lower1[0])-cube(lower1[1])+cube(a.z)===8n,'not on the actual moving ternary level');
+  words.add(probe.map(p=>sign(cScore(s),p)*sign(ca,p)).join('/'));
+  many.push(a);
+}
+check(words.size===8,'literal CRT score signs not all realized');
+for(const U of many)for(const V of many)if(U!==V){
+  const q=U.head-V.head;
+  check(q%smooth===0n&&V.tail-U.tail===-q&&q!==0n,'physical smooth gcd/squareclass not preserved');
+}
+console.log('actual smooth-gcd CRT witnesses, separate score phase',words.size,rootSet.size,String(smooth));
