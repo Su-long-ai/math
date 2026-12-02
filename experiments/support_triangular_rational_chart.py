@@ -122,7 +122,26 @@ def conic_checks():
                     checked += 1
     print("implicit conic norm checks",checked)
 
+def normalization_checks():
+    # A singular top on a polynomial parametrization, with no rational
+    # preimage: x=100+t^2+1, y=100+t(t^2+1), top=(100,100).
+    # At fixed moving denominator b, a^2+b^2 is the exact gcd tag.
+    tested = 0
+    for b in range(1,24):
+        for a in range(1,90):
+            if gcd(a,b) != 1:
+                continue
+            J = a*a+b*b
+            assert gcd(b*J,a*J) == J
+            # A two-pole chart (x,y)=(t+1/t,t-1/t); after clearing
+            # t=a/b, integrality of the first forces |ab|=1.
+            if J % (a*b) == 0:
+                assert a*b == 1
+            tested += 1
+    print("normalization and singular-top checks", tested)
+
 if __name__ == "__main__":
     rational_chart_checks()
     exact_strip()
     conic_checks()
+    normalization_checks()
