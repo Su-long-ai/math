@@ -297,13 +297,41 @@ a(\lambda)\overline{b(\mu)}
 \]
 This bound also applies when \(a,b\) are supported on incomplete phase sets. What it does *not* cover is a general weight \(w(\lambda,\mu)\) supported on an arbitrary subset of the line; such a weight needs a rank-one decomposition with controlled nuclear norm.
 
-The physical four-root coefficient is rank one in endpoint variables:
+### Physical rank-one weights: bounded-fibre graph decomposition
+
+The physical coefficient of one record has the exact pair factorization
 \[
-c_xc_w\overline{c_yc_z}
+\omega_{x,y,z,w}
+=c_xc_w\overline{c_yc_z}
 =(c_x\overline{c_y})\overline{(c_z\overline{c_w})}
 =\overline{(c_z\overline{c_x})}(c_w\overline{c_y}).
 \]
-But \(\lambda,\mu\) are joint gap-ratio coordinates, not obviously separate functions of the two endpoint pairs. Thus the remaining algebraic task is to determine whether the physical rank-one coefficient factors, or has low rank, after pushing it to the \((\lambda,\mu)\) line. This is the precise condition needed to turn the monomial-unitary kernel into an A04-style paired Bessel estimate without changing the original \(1/(N_gN_h)\) normalization.
+For fixed \(g,\rho,S\), the line equation makes \(\mu=\phi(\lambda)\) a bijective function of \(\lambda\). The bounded-fibre proposition gives at most 24 physical records for each \(\lambda\), since \(\mu\) is already determined by the line. Color each such fibre with at most 24 colors, obtaining subfamilies \(\mathcal R_1,\ldots,\mathcal R_{24}\) on which both \(\lambda\) and \(\mu\) are injective.
+
+On one subfamily define
+\[
+a_j(\lambda_r)=c_xc_w,\qquad
+b_j(\mu_r)=c_yc_z
+\]
+for its unique record \(r=(x,y,z,w)\) at those phase coordinates. Then its physical weighted character sum is exactly a bilinear form for the monomial-unitary kernel. Summing the resulting \(\ell^2\) bounds over the at most 24 colors and applying Cauchy–Schwarz across colors gives the **no-loss paired Bessel estimate**
+\[
+\boxed{
+\left|
+\sum_{r\in\mathcal R_{g,\rho,S}}
+c_xc_w\overline{c_yc_z}\,
+\chi(\lambda_r)\overline{\chi(\mu_r)}
+\right|
+\le
+\left(\sum_{r\in\mathcal R_{g,\rho,S}}|c_x|^2|c_w|^2\right)^{1/2}
+\left(\sum_{r\in\mathcal R_{g,\rho,S}}|c_y|^2|c_z|^2\right)^{1/2}.
+}
+\tag{5b}
+\]
+There is no factor 24: the color decomposition is followed by Cauchy–Schwarz, and the two squared norms sum over the original records. Any fixed row normalization, in particular \(1/(N_gN_h)\), factors out unchanged from both sides. More generally the same proof works for any physical coefficient \(U(x,w)\overline{V(y,z)}\).
+
+This resolves the earlier separability concern at the level of a fixed \((g,\rho,S)\) slice: the pushed-forward coefficient need not be globally rank one in \((\lambda,\mu)\); bounded fibres split it into at most 24 graph-supported rank-one pieces. What remains is to sum (5b) over the row/phase slices with the exact \(1/(N_gN_h)\) weights and prove that its endpoint \(\ell^2\) energies are at the required scale.
+
+The deterministic \(p=101\) regression groups all 336 sparse-root records into 328 \((g,\rho,S)\) lines (maximum two records per line), uses nonconstant complex endpoint coefficients, and verifies (5b) in every group. The maximum observed ratio is \(1\), so the bound is sharp at this local level.
 
 The zero line is a genuine resonance:
 \[
