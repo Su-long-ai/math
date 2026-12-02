@@ -372,13 +372,14 @@ For good primes \(p\) and \(1\le r_0<r_1\le\sqrt p\), both are nonzero, and ther
 \]
 for **every** pair of parameters. The character value may depend on \(p\) (\(-1\) at \(p=10007\), \(+1\) at \(p=100019\)), but it is constant across all switches at that prime.
 
-The committed regression checks all \(4{,}950\) pairs among \(r=1,\ldots,100\) at \(p=10007\), including the exact \(W_\square\) and \(\Delta\Tau\) factorizations. On the 15-record root-score-injective subfamily with common \((p,t,T)\) and common lift, the 105 unordered record-pairs additionally have:
+The committed regression checks all \(4{,}950\) pairs among \(r=1,\ldots,100\) at \(p=10007\), including the exact \(W_\square\) and \(\Delta\Tau\) factorizations. It also independently checks the main Jacobi ratio \(\Omega_{\rm cofactor}/g\equiv3436\pmod{10007}\) on the same 15-record subfamily: both obvious multiplicative-character candidates are constant on this affine line. On the 15-record root-score-injective subfamily with common \((p,t,T)\) and common lift, the 105 unordered record-pairs additionally have:
 - 105 distinct exact outer-score shifts and 105 distinct residues modulo \(p\);
 - nonzero \(\Delta\Tau\bmod p\);
 - the same quadratic character \(\chi_2(W_\square)=-1\);
+- 105 distinct exact mixed-resultant values \(\Delta_\square R\) (104 residues modulo \(p\));
 - distinct physical roots across the 15 records.
 
-Thus this is a genuine positive-root, critical-height, common-\(T\), common-lift example in which the nonexceptional quadratic-character phase is perfectly aligned across all available pair switches. It remains only a **linear** family of records (\(K\asymp\sqrt p\), \(n=4K\)); it is not a superlinear maximal-band cell and has no A05 rainbow cycle. It does not refute the main theorem. It does refute any attempt to get the missing global cancellation merely by saying that the quadratic character of \(W_\square\) must vary across exact shifts.
+Thus this is a genuine positive-root, critical-height, common-\(T\), common-lift example in which the two multiplicative-character phases \(\chi_2(W_\square)\) and \(\chi_2(\Omega_{\rm cofactor}/g)\) are both perfectly aligned across all available pair switches, while the exact mixed resultant still varies injectively over the 105 transitions. It remains only a **linear** family of records (\(K\asymp\sqrt p\), \(n=4K\)); it is not a superlinear maximal-band cell and has no A05 rainbow cycle. It does not refute the main theorem. It does refute any attempt to get the missing global cancellation merely by saying that either of these two quadratic-character phases must vary across exact shifts. The mixed-resultant / affine-center coordinate is now the strongest uncollapsed candidate in this finite stress test.
 
 ## 9. The \(\beta=0\) gap survives all current local numerical bounds
 
