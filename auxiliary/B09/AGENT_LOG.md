@@ -128,3 +128,26 @@ The local paired Bessel estimate is now proved, but its right-hand side contains
 ## Next
 
 Use the A01 definitions \(C_g(K)\), \(N_g\), and the A04 coefficient \(z_c(\alpha)\) to compare the B09 slice Bessel bound term-by-term with the actual off-diagonal covariance atom. Determine exactly which part of the general eight-root covariance is covered by this four-root special configuration, and whether the A02 fixed-outer code can supply the missing multiplicity control for the remaining part. Do not replace \(1/(N_gN_h)\) by crossed-row normalizations.
+
+
+## 2026-12-02 — checkpoint 7: nonzero-level conics and A04 tensor Bessel form
+
+- Extended the paired-phase formulas from the equal-row case \(\delta=0\) to the genuine nonzero conic level
+  \[
+  P(x)-P(y)-P(z)+P(w)\equiv\delta\pmod p.
+  \]
+  With \(g=P(x)-P(y)\), \(g-\delta=P(z)-P(w)\), \(\rho=P(z)-P(x)\), and \(\rho+\delta=P(w)-P(y)\), the two phase ratios satisfy
+  \[
+  \lambda=\alpha(1-\delta/g)-\alpha^{-1},\qquad
+  \mu=\beta(1+\delta/\rho)-\beta^{-1}.
+  \]
+  Each is still quadratic in its gap slope, so the joint code \((g,\rho,\delta,\lambda,\mu)\) has the same at-most-24 residue fibre on the generic cell.
+- The switched defect is exactly \(-t\). Thus the two paired conics have opposite centered residues \(\delta,-\delta\) and quotient lifts \(K,-K\), precisely the local opposite-residue zero-sum-lift pattern needed by A04.
+- Generalized the no-loss Bessel estimate to fixed \((g,\rho,\delta,S)\) slices. The p=11 full-field regression checks 3,944 generic nonzero-level records; maximum joint-code fibre 4, maximum line size 8, and maximum Bessel ratio 1. The p=101 sparse-root \(\delta=0\) regression remains green.
+- Added a tensor-product Bessel lemma for an A04 pair of four-root transitions \(R_+,R_-\) with defects \(\delta+pK\) and \(-\delta-pK\). Each transition has its own affine phase-line permutation; the lift map \(K\mapsto-K\) is also a permutation. The pair code has bounded fibre \(L^2\), and the rank-one coefficient product \(\zeta_+\zeta_-=A(R_+)\overline{B(R_-)}\) is controlled with no \(L^2\) loss after graph decomposition and Cauchy–Schwarz. The original \(1/(N_gN_h)\) normalization stays attached to the original rows.
+- A02's fixed-outer code controls \(S_\pm^2\) up to two values each, hence each \(S_\pm\) has at most four values per code. The required phase-sum stratification is therefore constant-size where that code applies.
+- Durable note: auxiliary/B09/paired-cofactor-phase-bridge.md. Latest nonzero-level regression commit: 488279f1e0375a3d272d28a36a07fb79a40f7d22.
+
+## Remaining global problem
+
+The local A04-shaped paired Bessel estimate is now available. The unresolved step is summing its endpoint transition energies over the quotient-LCM dispersed rich fan and over all original \((g,h,K)\) rows, while keeping \(1/(N_gN_h)\). This must be compared directly with A01's medium/small-row cross-carry endpoint; do not replace the original row populations by the crossed residue populations.
