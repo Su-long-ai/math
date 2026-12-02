@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""Exact regression for B02's fixed-slope second-digit lift.
+
+Run with: python auxiliary/B02/second_digit_lift_checks.py
+Only the Python standard library is required.
+"""
+from collections import defaultdict
+from math import gcd
+from random import Random
+
+RNG = Random(20261202)
+
+
+def P(x, a, b, c, d):
+    return a*x*x*x + b*x*x + c*x + d
+
+
+def Pprime(x, a, b, c):
+    return 3*a*x*x + 2*b*x + c
+
+
+def q(x, y, a, b, c):
+    return a*(x*x + x*y + y*y) + b*(x+y) + c
+
+
+def inv(x, p):
+    return pow(x % p, -1, p)
+
+
+def check_taylor_and_crossings():
+    cases = 0
+    for p in (5, 7, 11, 13, 17, 19, 23, 29):
+        for _ in range(30):
+            a = RNG.choice([v for v in range(-5, 6) if v % p])
+            b, c, d = (RNG.randint(-7, 7) for _ in range(3))
+            alpha = RNG.randrange(2, p)
+            w0 = RNG.randrange(p)
+            points = []
+            for Y0 in range(p):
+                for r0 in range(1, p):
+                    x0, y0, z0 = w0+Y0+alpha*r0, w0+Y0, w0+r0
+                    F0 = P(x0,a,b,c,d)-P(y0,a,b,c,d)-P(z0,a,b,c,d)+P(w0,a,b,c,d)
+                    if F0 % p == 0:
+                        points.append((Y0,r0))
+            if not points:
+                continue
+            Y0, r0 = RNG.choice(points)
+            vY, vr, u = (RNG.randint(-2*p,2*p) for _ in range(3))
+            w = w0
+            Y, r = Y0+p*vY, r0+p*vr
+            x, y, z = w+Y+alpha*r+p*u, w+Y, w+r
+            t = P(x,a,b,c,d)-P(y,a,b,c,d)-P(z,a,b,c,d)+P(w,a,b,c,d)
+            assert t % p == 0
+            T = t // p
+
+            Xbar, Ybar, Zbar = w0+Y0+alpha*r0, w0+Y0, w0+r0
+            Fbar = P(Xbar,a,b,c,d)-P(Ybar,a,b,c,d)-P(Zbar,a,b,c,d)+P(w0,a,b,c,d)
+            rhs = (
+                Fbar//p
+                + vY*(Pprime(Xbar,a,b,c)-Pprime(Ybar,a,b,c))
+                + vr*(alpha*Pprime(Xbar,a,b,c)-Pprime(Zbar,a,b,c))
+                + u*Pprime(Xbar,a,b,c)
+            )
+            assert T % p == rhs % p
+
+            j, J = x-y, z-w
+            Q, Qp = q(x,y,a,b,c), q(z,w,a,b,c)
+            assert (j-alpha*J) % p == 0
+            assert (Qp-alpha*Q) % p == 0
+            u_exact, v_exact = (j-alpha*J)//p, (Qp-alpha*Q)//p
+            assert T == u_exact*Q-J*v_exact
+
+            # The crossed pairing is another representation of the same T.
+            k, ell = x-z, y-w
+            if ell % p:
+                beta = (k*inv(ell,p)) % p
+                S, Sp = q(x,z,a,b,c), q(y,w,a,b,c)
+                assert (Sp-beta*S) % p == 0
+                U, V = (k-beta*ell)//p, (Sp-beta*S)//p
+                assert T == U*S-ell*V
+                assert p*(U-u_exact) == (alpha-1)*J-(beta-1)*ell
+                d0 = z-y
+                A0 = a*(x+y+z)+b
+                B0 = a*(y+z+w)+b
+                assert p*(v_exact-V) == (beta-alpha)*Q+d0*(beta*A0+B0)
+            cases += 1
+    assert cases > 100
+    return cases
+
+
+def check_conic_discriminant():
+    checks = 0
+    for p in (5, 7, 11, 13, 17, 19, 23, 29):
+        for alpha in range(2,p):
+            for w0 in range(p):
+                for K in range(p):
+                    A = (1-alpha**3*inv(4,p)) % p
+                    C = (3*w0*w0+(1-alpha)*K) % p
+                    D = ((alpha-1)*(3*(alpha*alpha+alpha+1)*w0*w0-(alpha**3-4)*K)) % p
+                    assert (9*w0*w0-4*A*C) % p == D
+                    checks += 1
+    return checks
+
+
+def check_singular_branch():
+    checks = 0
+    for p in (5, 7, 11, 13, 17, 19):
+        for a,b,c,d in ((1,0,0,0),(1,2,3,0),(2,1,-1,4)):
+            if a % p == 0:
+                continue
+            for alpha in range(2,p):
+                singular_points = set()
+                for w in range(p):
+                    for Y in range(p):
+                        for r in range(1,p):
+                            x,y,z = (w+Y+alpha*r)%p,(w+Y)%p,(w+r)%p
+                            F = (P(x,a,b,c,d)-P(y,a,b,c,d)-P(z,a,b,c,d)+P(w,a,b,c,d))%p
+                            if F:
+                                continue
+                            A,B,C = Pprime(x,a,b,c)%p,Pprime(y,a,b,c)%p,Pprime(z,a,b,c)%p
+                            if (A-B)%p == 0 and (alpha*A-C)%p == 0 and A%p == 0:
+                                assert A == B == C == 0
+                                assert x == z or y == z
+                                singular_points.add((w,Y,r))
+                            checks += 1
+                # P' has at most two roots; x,y are distinct, z is one of them.
+                assert len(singular_points) <= 4
+    return checks
+
+
+def check_identically_split_conic():
+    checks = 0
+    for p in (7, 13, 19, 31, 37, 43, 61, 73):
+        for alpha in range(2,p):
+            if (alpha*alpha+alpha+1) % p:
+                continue
+            for w0 in range(p):
+                for r in range(p):
+                    for y0 in range(p):
+                        U = (y0+alpha*r*inv(2,p)) % p
+                        lhs = (3*alpha*U*U) % p
+                        rhs = ((1-alpha**3*inv(4,p))*r*r
+                               + 3*w0*r + 3*w0*w0) % p
+                        assert (lhs == rhs) == (
+                            U == alpha*(w0+r*inv(2,p)) % p
+                            or U == -alpha*(w0+r*inv(2,p)) % p
+                        )
+                        checks += 1
+    return checks
+
+
+def check_fixed_fibre_bound():
+    audits = []
+    for p, M in ((5,5),(7,7),(11,11),(13,13),(7,10),(11,15)):
+        a,b,c,d = 1,2,3,0
+        fibres = defaultdict(int)
+        for x in range(1,M+1):
+            for y in range(1,M+1):
+                if x == y:
+                    continue
+                j = x-y
+                if j % p == 0:
+                    continue
+                Q = q(x,y,a,b,c)
+                if Q % p == 0:
+                    continue
+                for z in range(1,M+1):
+                    if z in (x,y):
+                        continue
+                    for w in range(1,M+1):
+                        if w in (x,y,z):
+                            continue
+                        J = z-w
+                        if J % p == 0:
+                            continue
+                        alpha = (j*inv(J,p)) % p
+                        if alpha in (0,1):
+                            continue
+                        Qp = q(z,w,a,b,c)
+                        t = j*Q-J*Qp
+                        if not t or t % p:
+                            continue
+                        T = t//p
+                        fibres[(alpha,J,Q,T)] += 1
+        maximum = max(fibres.values(), default=0)
+        for (alpha,J,Q,T), count in fibres.items():
+            g = gcd(abs(Q),abs(J))
+            # Exact count of u in one class mod |J|/gcd(Q,J),
+            # in an interval of length <= 2(M-1)/p; each u gives <= 2x2 chords.
+            assert count*p*abs(J) <= 4*(p*abs(J)+2*(M-1)*g)
+        audits.append((p,M,sum(fibres.values()),len(fibres),maximum))
+    return audits
+
+
+if __name__ == "__main__":
+    print({
+        "taylor_and_crossing_cases": check_taylor_and_crossings(),
+        "conic_discriminant_checks": check_conic_discriminant(),
+        "singular_branch_checks": check_singular_branch(),
+        "identically_split_checks": check_identically_split_conic(),
+        "fixed_fibre_audits": check_fixed_fibre_bound(),
+    })
