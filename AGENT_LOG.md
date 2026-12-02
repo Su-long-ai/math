@@ -1190,3 +1190,59 @@ Durable files:
 ### Updated successor
 
 Do not spend more time varying the parameter set inside this affine plane. The next counterexample must change the root architecture: seek a non-affine critical-height fixed-level family with \(v_p(t)=1\), small pair-sum gcd, globally injective root scores, and superlinear support for one fixed A02 lifted target. If no such family emerges, attack a direct \(n^{1+o(1)}\) upper for the non-cocyclic quotient lift in that depth-one branch.
+
+
+## A08.21 — exact depth-one regression + global Choudhry slope-fibre obstruction
+
+The unlogged A08 depth-one quadratic conic result is now independently reproducible. Added experiments/a08_depth_one_quadratic_conic.py, which:
+- reconstructs the b=400, p=478801 parameter set and deterministic minimum-current-degree conflict thinning (399 locally admissible parameters, 392 retained);
+- verifies all 2,457,056 ordered physical chords and all 476,040 nonzero score rows (sizes 1--17);
+- enumerates all 3,155,200 nonzero exact carries;
+- verifies R_p(p)=R_p(-p)=1560, with all other carry supports at most 8;
+- verifies every one of the 1,560 p-active rows has a four-distinct-root witness;
+- checks all A07 generic quantities, g=h=1, D=p, and the A02 folded-target split 1060,276,224;
+- reproduces the exact normalized energy
+\[
+\sum_{t\ne0}W_p(t)^2
+=\frac{40163921299623287}{166807788366541136855040}
+=0.5919866320892496\,n^{-2}.
+\]
+
+### New structural result: the whole Choudhry two-anchor architecture has no large fixed-slope fibre
+
+For arbitrary integers P,Q,u, S=P+Q, the two-anchor roots satisfy
+\[
+x^3-y^3-z^3+w^3=T=P^3+Q^3,
+\]
+\[
+\sigma-\rho=S,\quad x-y=S(u+1),\quad z-w=Su,
+\]
+where sigma=x+w, rho=y+z.
+
+For fixed nonzero T, S divides T, and for each signed divisor S the equation
+\[
+T=S(3P^2-3SP+S^2)
+\]
+has at most two P's. Thus at most 2 tau(|T|)=M^{o(1)} coefficient pairs occur.
+
+At a cleaned A07 first prime p=M^{1-o(1)}, p does not divide g h rho a:
+- If p does not divide S, fixing lambda=sigma/rho mod p gives (lambda-1)rho=S, a genuine quadratic in u mod p with at most two roots. Each residue class has O(1+M/p) integer lifts by |x-y|=|S(u+1)|<=2M.
+- If p divides S, then lambda=1 and |u+1|<=2M/p directly.
+- On a fixed (g,h,e,D_*) slice, fixing the first transverse digit is equivalent to fixing rho*a mod p. This is a degree-six polynomial with leading coefficient 16S^3, hence at most six residue classes if p does not divide S; the p-divides-S branch is again short.
+
+Therefore every fixed projective-slope or fixed first-digit fibre in the full integer two-anchor family is
+\[
+O(tau(|T|)(1+M/p))=M^{o(1)}.
+\]
+This closes the suggested slope-fibre search for the entire Choudhry architecture, including all (P,Q) representations of the same exact level. It does not rule out multi-parameter or non-Choudhry physical families.
+
+Durable:
+- notes/a08-depth-one-quadratic-conic.md
+- checkpoints/a08-depth-one-quadratic-conic.md
+- experiments/a08_depth_one_quadratic_conic.py
+- notes/a08-choudhry-fixed-slope-fibre-bound.md
+- checkpoints/a08-choudhry-fixed-slope-fibre-bound.md
+
+### New successor
+
+Stop varying P,Q,u inside the Choudhry two-anchor family. Search a genuinely multi-parameter fixed-level surface, or a union of distinct two-anchor families whose cross-family mixed records create one fixed A02 lifted target with superlinear support. The fixed-T divisor argument controls the number of individual conic families but does not control such mixed records; this is now the discriminating test.
