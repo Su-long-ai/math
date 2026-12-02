@@ -106,20 +106,20 @@ This does **not** yet bound the number of physical records in such a class: the 
 
 ### Fixed-ratio correspondence and the exact lift
 
-Choose one of the at most two roots \(r\in\mathbf F_p^\times\) of \(r-r^{-1}=\lambda\). Every record in this phase class then satisfies
+Choose one of the at most two roots \(r\in\mathbf F_p^\times\) of \(\alpha-\alpha^{-1}=\lambda\). Every record in this phase class then satisfies
 \[
-j\equiv rj',\qquad q'\equiv rq\pmod p.
+j\equiv \alpha j',\qquad q'\equiv \alpha q\pmod p.
 \]
 Equivalently, its four roots lie on the degree-two correspondence
 \[
-x-y-r(z-w)=0,\qquad q(z,w)-r q(x,y)=0
+x-y-\alpha(z-w)=0,\qquad q(z,w)-\alpha q(x,y)=0
 \quad\text{over }\mathbf F_p.
 \]
-For fixed \((x,y)\), substitute \(z=w+(x-y)/r\); the second equation is quadratic in \(w\), with leading coefficient \(3a\ne0\). Thus there are at most two companion chord pairs modulo \(p\) for each first chord. Since \(p\asymp M\), the physical interval contributes only \(O(1)\) lifts per residue, but this correspondence alone still gives only the trivial \(O(n^2)\) record bound.
+For fixed \((x,y)\), substitute \(z=w+(x-y)/\alpha\); the second equation is quadratic in \(w\), with leading coefficient \(3a\ne0\). Thus there are at most two companion chord pairs modulo \(p\) for each first chord. Since \(p\asymp M\), the physical interval contributes only \(O(1)\) lifts per residue, but this correspondence alone still gives only the trivial \(O(n^2)\) record bound.
 
-The missing information is the exact integer lift. With a chosen integer representative of \(r\), write
+The missing information is the exact integer lift. With a chosen integer representative of \(\alpha\), write
 \[
-j-rj'=pu,\qquad q'-rq=pv.
+j-\alpha j'=pu,\qquad q'-\alpha q=pv.
 \]
 Then the exact carry is equivalent to
 \[
@@ -163,6 +163,13 @@ are distinct for distinct nonzero \(r\). Since \(\lambda_r\ne0\), the residues \
 \right).
 \]
 Its bracket is strictly increasing on \(1\le r\le\sqrt p\) for sufficiently large \(p\), so these integer \(\Omega_r\) are distinct too.
+
+For this family, the fixed ratio root is \(\alpha=211\). The exact lift variables are
+\[
+u=(j_r-211j'_r)/p=-16103880,\qquad
+v_r=(q'_r-211q_r)/p=-48810860280(918120p+37r),
+\]
+and they satisfy \(u q_r-j'_r v_r=t_0/p\) identically in the parameter. So this is a one-parameter affine orbit on one fixed-ratio correspondence, not merely a modular coincidence.
 
 A08's conflict-graph selection retains \(K\gg\sqrt p\) parameters and has \(n=4K\asymp\sqrt p\). Thus a single \(\lambda\)-fibre can contain \(\gg n\) records while preserving distinct row colors and distinct cofactor determinants. This is consistent with the sharp linear active-row obstruction.
 
