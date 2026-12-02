@@ -76,3 +76,18 @@ Do not edit global STATUS/HANDOFF from this branch.
 - Exact positive-direction scan through height 10,000 found only the A08 symmetry class and this second nonmatching class. The paired-coordinate degeneracy scan through 10,000 found no T0 cube-class match.
 - This is an exact line-direction theorem plus finite search, not an asymptotic bound. The next route is a nonlinear multi-parameter family or a global rational-point analysis of the square/cube-class locus.
 
+## 2026-12-02 continuation — A08.20 high-height family is matching-only
+
+- Read current B01 source at branch head \`8f6f122e0e4bea417c4b3ad87dba59a8d258d624\`, file \`auxiliary/B01/exact-line-label-spread.md\` blob \`a70e331f7b5a1991ccbea27d0b5c1bb3de0cc8d9\`.
+- Reconstructed its deterministic \(b=400,\ p=478801\) depth-one root set: 392 selected parameters, 1,568 globally distinct physical roots, \(M=955205\), and \(M/p=1.995\).
+- Independently compiled a C++ prototype of the exhaustive ordered-pair-score join over all \(1,568\cdot1,567\) ordered chords at exact \(T=p\). It returned exactly 1,568 four-distinct records, 392 unordered supports, and exactly four sign-role orientations per support. Every support is one original parameter packet; there are no cross-packet records.
+- All 1,568 records pass the checked local first-prime unit package. Of them, 892 orientations (223 supports) have both switch projective heights at least \(\sqrt p/4\).
+- The designated orientation on those 223 supports is separately rainbow in both switch row colours; its height ranges are \(H_\alpha=217\ldots649\), \(H_\beta=173\ldots399\). The exact B01 lifts remain \((U,V)=(0,-1)\).
+- The 392 supports are pairwise root-disjoint. Therefore any graph using one edge per physical support is a matching; the designated high-high subfamily has 223 edges and 446 distinct endpoints. No cycle using distinct supports is possible. The four orientations of one support cannot be counted as four independent edges.
+- Durable files:
+  - \`a08_20_cross_packet_audit.cpp\` — deterministic reconstruction, exhaustive score join, unit/height/lift assertions.
+  - \`checkpoint-05-a08-20-cross-packet-matching.md\` — exact counts, scope and interpretation.
+- This is a finite negative control, not an asymptotic upper bound. It shows that critical scale, both high heights, fixed lifts and two-channel rainbow colours still do not force cycle-rich overlap.
+- **Next:** leave disjoint packets and search asynchronous cross-packet coupling at one exact \((p,T)\). Any successor must create shared physical endpoints between distinct supports while preserving both high heights, the full unit package, and private-companion rainbow cycles. Keep the A08.20 exhaustive join as the negative control.
+- No A01–A09 owner log, main STATUS, global HANDOFF, or file outside \`auxiliary/B08/\` was changed.
+
