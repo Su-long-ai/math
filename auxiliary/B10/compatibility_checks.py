@@ -6,6 +6,7 @@ common (p,t,T), lifted-root shift, and physical-cycle selector.  It does not
 prove the asymptotic scalar-eighth target.
 """
 from math import gcd
+from fractions import Fraction
 from collections import defaultdict
 
 
@@ -103,7 +104,98 @@ for d in correct:
     assert reflected[0] < 1 and reflected[1] < 1  # outside the positive root set
 
 # ---------------------------------------------------------------------------
-# 3. Reproduce and diagnose the plus-sign regression in the integrator bridge.
+# 3. Calibrate B02's supplied (alpha,J,Q,kappa) fibre on the same A08 records.
+# ---------------------------------------------------------------------------
+b02_codes = []
+for d in correct:
+    x, y, z, w = d["X"]
+    j, J = x - y, z - w
+    q = x*x + x*y + y*y
+    qp = z*z + z*w + w*w
+    assert (j * pow(J, -1, P1)) % P1 == 211
+    u_lift = (j - 211*J) // P1
+    v_lift = (qp - 211*q) // P1
+    assert (j - 211*J) % P1 == 0
+    assert (qp - 211*q) % P1 == 0
+    assert d["t"] // P1 == u_lift*q - J*v_lift
+    b02_codes.append((J, q))
+assert len(set(b02_codes)) == 15
+assert len({J for J, q in b02_codes}) == 15
+assert len({q for J, q in b02_codes}) == 15
+
+# ---------------------------------------------------------------------------
+# 4. Same-record compatibility of A02's mixed resultant and A05's center.
+# ---------------------------------------------------------------------------
+def natural_record(X):
+    x, y, z, w = X
+    return (
+        x + y + z + w,
+        x - y - z + w,
+        x*x + y*y + z*z + w*w,
+        x*x - y*y - z*z + w*w,
+        x**3 + y**3 + z**3 + w**3,
+    )
+
+
+def pair_resultant(U, V):
+    x, w = U
+    y, z = V
+    h = x + w - y - z
+    q = x*x + w*w - y*y - z*z
+    t = x**3 + w**3 - y**3 - z**3
+    return Fraction(h**4 + 3*q*q - 4*h*t, 12)
+
+
+def mixed_resultant(X0, X1):
+    x0, y0, z0, w0 = X0
+    x1, y1, z1, w1 = X1
+    U0, U1 = (x0, w0), (x1, w1)
+    V0, V1 = (y0, z0), (y1, z1)
+    return (
+        pair_resultant(U0, V0) - pair_resultant(U0, V1)
+        - pair_resultant(U1, V0) + pair_resultant(U1, V1)
+    )
+
+
+center_checks = 0
+for i in range(len(correct)):
+    for j in range(i + 1, len(correct)):
+        X0, X1 = correct[i]["X"], correct[j]["X"]
+        S0, h0, Tau0, q0, Omega0 = natural_record(X0)
+        S1, h1, Tau1, q1, Omega1 = natural_record(X1)
+        assert score(X0) == score(X1)
+        u, v = S1 - S0, h1 - h0
+        zshift, yshift = Tau1 - Tau0, q1 - q0
+        omega = Omega1 - Omega0
+        assert u != 0
+
+        # A02 row/column increments and centered square product.
+        a, b = (u + v) // 2, (v - u) // 2
+        c, d0 = (zshift + yshift) // 2, (yshift - zshift) // 2
+        Wsquare = 9*c*d0
+        assert Wsquare == Fraction(9*(yshift*yshift-zshift*zshift), 4)
+
+        # A05 affine center, rewritten in A02's W_square coordinate.
+        theta = Fraction(omega, 2) + Fraction(Wsquare, 6*u)
+        theta_direct = Fraction(omega, 2) + Fraction(
+            3*(yshift*yshift-zshift*zshift), 8*u
+        )
+        assert theta == theta_direct
+
+        # A02 mixed-resultant identity is exactly the same center numerator.
+        delta_R = mixed_resultant(X0, X1)
+        lhs = 96*delta_R
+        base = (v*v-u*u) * (
+            24*h0*h0 + 24*h0*v + u*u + 7*v*v
+        )
+        rhs_A02 = base + 16*u*omega + 12*(yshift*yshift-zshift*zshift)
+        rhs_center = base + 32*u*theta
+        assert lhs == rhs_A02 == rhs_center
+        center_checks += 1
+assert center_checks == 105
+
+# ---------------------------------------------------------------------------
+# 5. Reproduce and diagnose the plus-sign regression in the integrator bridge.
 # ---------------------------------------------------------------------------
 wrong_plus = []
 for r in range(1, 101):
@@ -133,7 +225,7 @@ assert hplus10 == 268 and t10 % hplus10 == 96
 assert (x + w) * ap10 - (y + z) * bp10 != t10
 
 # ---------------------------------------------------------------------------
-# 4. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
+# 6. A08 six-way taxicab amplifier: raw graph cycles are not fully rainbow.
 # ---------------------------------------------------------------------------
 S = [
     (582162, 28906206),
@@ -218,3 +310,5 @@ print("distinct row colors / integer Omega:", 15, 15)
 print("plus-sign false group:", len(wrong_plus), "records; at r=10, gcd=268 but 268 does not divide t")
 print("A08 taxicab amplifier: 30 common-level records; max common (T,eta) fibre=2")
 print("raw C4 companion labels repeat:", companions)
+print("B02 supplied-coordinate calibration: alpha=211, 15 distinct (J,Q) codes")
+print("A02/A05 affine-center identity: checked", center_checks, "same-level record pairs")
