@@ -1,0 +1,29 @@
+# A high-arity normalized witness on sub-fifth, full-span, large-doubling inputs
+
+This example is an obstruction to reasoning backwards from the [rich-difference clique](support-global-bloom-rich-difference-clique.md). It is **not** a counterexample to the eighth moment. For each fixed \(0<\tau<1/3\) there are pure-cube inputs \(A\) with size \(n\asymp\sqrt M\) and physical diameter comparable to \(M\) such that, writing \(\Gamma=1-3\tau\),
+\[
+  T_8(A)=n^{4+\Gamma+o(1)}\quad\hbox{but}\quad
+  \frac{\sum_{y\in Y}(1_B*1_X(y))^3}{|X|^2}\ge n^{2+\Gamma-o(1)}.
+\]
+Here \(B\) consists of actual two-root sums and all these centers have high arity \(n^{2-o(1)}\). Also \(|A+A|\gg n^{2-\tau}\); for all subsets \(A'\subset A\) with \(|A'|\ge n^{1-\xi}\), \(|A'+A'|/|A'|\ge n^{\tau-3\xi-o(1)}\). For any putative small positive excess exponent \(\delta<23/50\), take \((4+50\delta)/27<\Gamma<1\). This model **exceeds the normalized Bloom-witness budget** required by that hypothesis although its true scalar eighth lies a fixed power **below** \(n^5\). Keeping full-span, large doubling, or the normalized cubic mass alone is not a substitute for retaining the original energy in the extraction.
+
+## Physical construction and true moment
+
+Take \(L=\lfloor N^{1+\tau}\rfloor\), \(q=\lfloor N^{1-\tau}\rfloor\). Choose independently a uniform \(N\)-point subset \(A_0\) of \([1,L]\) and a uniform \(N\)-point subset \(C\) of an interval of \(L\) integers in \([2L,3L]\). Put \(A_1=qC,\ A=A_0\cup A_1\), so \(n=2N\), \(M=3qL\asymp n^2\), and the two blocks force full physical span. An integer dilation does not affect any equal-sum moment for pure cubes.
+
+For either underlying random block, expand the scalar equality by the bounded number of coincidence partitions of its eight slots. If there are \(z\) distinct variable classes with zero net coefficient and \(s\) with nonzero net coefficient, \(2z+s\le8\). Sampling probability is \(\le(N/L)^{z+s}\) for distinct indices. Bound the ambient unweighted count by \(L^z J_s\), where \(J_s=\int|\sum_{x\in I}e(\alpha x^3)|^s\): use orthogonality for the nonzero integer coefficients, absolute values and Hölder with the measure-preserving maps \(\alpha\mapsto c\alpha\). For \(s=0\) use \(J_0=1\). The standard unrestricted-interval fourth and eighth estimates (the latter also follows from [Hughes–Wooley, Theorem 4.1](https://arxiv.org/abs/1911.12262) on a containing interval of size \(O(L)\)) and interpolation give
+\[
+ J_s\le L^{o(1)}
+ \begin{cases}L^{s/2},&s\le4,\\ L^{3s/4-1},&4\le s\le8.\end{cases}
+\]
+The fourth bound uses the cubic nonzero-difference divisor argument. Thus each partition contributes at most \(N^z (N/L)^s J_s\). For \(s\le4\) the exponent is at most \(4\); for \(s\ge4\) it is at most \(3+s/4-\tau(1+s/4)\le5-3\tau\). Markov with an arbitrarily slowly growing factor gives simultaneous upper \(n^{5-3\tau+o(1)}\) for both blocks along suitable choices. Minkowski combines them, including all mixed collisions. Conversely \(|4P(A_0)|=O(L^3)\); Cauchy gives \(T_8(A)\ge T_8(A_0)\gg N^8/L^3\). This proves the asserted true exponent, without assuming the open sparse-set estimate.
+
+Every residue modulo \(q\) occurs in \(A_0\) with probability tending to one, since each residue contains \(\gg L/q\) possible roots and the probability of missing it is at most \(\exp(-cN/q)\). One such representative from each residue, added to the \(N\) different roots of \(A_1\), gives \(qN\) different sums. A fixed translate of this sumset is also inside \(2A-2A\). For the hereditary assertion the expected ordinary additive energy of each undilated random block is \(O(N^2+N^4/L)\): the four-distinct ambient count is \(O(L^3)\), three-distinct \(O(L^2)\), and the two-or-fewer diagonal terms cost \(O(N^2)\) after sampling. Dilation preserves this ordinary energy as well. Choose both bounds \(N^{3-\tau+o(1)}\) simultaneously by Markov. A subset \(A'\) has at least \(|A'|/2\) roots in one block; apply Cauchy to that subcollection using the full block's energy upper. No claim of maximal hereditary doubling is needed.
+
+## A quantitatively large *actual* high-arity witness
+
+Let \(B_0\) be the scores of unordered distinct pairs from \(A_0\). The divisor bound gives \(|B_0|=N^{2-o(1)}\), and \(B_0\subset[1,2L^3]\). Take \(X=[1,10L^3]\cap\mathbb Z\) and \(Y=[2L^3+1,10L^3]\cap\mathbb Z\). At every \(y\in Y\) all of \(B_0\) occur as tips; no high or mixed score in the full \(B\) can appear, since any root in \(A_1\) has cube exceeding \(10L^3\). Therefore \(r(y)=|B_0|\) **exactly**, in one literal dyadic level. The displayed normalized lower is \(\gg|B_0|^3/L^3=N^{2+\Gamma-o(1)}\), and the previous common-neighbor, disjointness, secant and sunflower extractions apply to this very witness with their strict exponent slack.
+
+There is also a version in which the witness-bearing roots themselves have full physical span: run the identical argument on \(A_1=qC\), using the first-block scoring computations on \(C\) with the constants enlarged to cover \([2L,3L]\), and dilate both auxiliary score sets by \(q^3\). The sample \(C\) meets both end subintervals with probability tending to one. This gives the same normalized lower and arity on that actual positive-density block. The latter witness is supported on a coarse root progression; the first witness need not share it. Neither example is claimed to satisfy an arithmetic condition excluding all such support mechanisms. They deliberately fail the premise of true eighth-moment excess.
+
+Even conditionally forcing bounded additive provenance for \(X\) from the preceding ball argument does not turn its large normalized mass into a proof of excess: take its loss smaller than the strict gap \(\Gamma-(4+50\delta)/27\). What can no longer be dropped is genuine concentration of the **original eight-root equalities**. See the [energy-sealed core and the two superlinear spokes](support-energy-sealed-double-spoke-clique.md).
