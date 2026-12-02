@@ -286,7 +286,84 @@ exact carry. If \(K\ne0\) over \(\mathbb Q\), only finitely many
 primes can make its numerator vanish modulo \(p\); those do not
 affect the asymptotic \(p\to\infty\) branch.
 
-## 4. A quadratic-size aggregate family shows why exact \(t\) is essential
+## 4. A moving affine lane meets the \(K\ne0\) exceptional locus at most five times
+
+This rules out a whole class of moving-anchor / moving-slope
+counterexamples, not merely one fixed parameter line.
+
+Take any affine line of four-root configurations over
+\(\mathbb F_p\):
+\[
+x(s),y(s),z(s),w(s)\quad\text{all affine in }s.
+\]
+In depressed coordinates, put
+\[
+A(s)=x(s)-y(s),\quad
+B(s)=z(s)-w(s),\quad
+W(s)=w(s)+b/(3a).
+\]
+All three are affine polynomials, and on \(B(s)\ne0\) the slope is
+\(\alpha(s)=A(s)/B(s)\).
+
+For \(K\ne0\), the moving exceptional condition is
+\[
+3(\alpha^2+\alpha+1)W^2=K(\alpha^3-4).
+\]
+Clearing the denominator gives the polynomial
+\[
+\boxed{
+G(s)=3\bigl(A(s)^2+A(s)B(s)+B(s)^2\bigr)W(s)^2B(s)
+-K\bigl(A(s)^3-4B(s)^3\bigr).
+}
+\tag{B03.20}
+\]
+Its degree is at most five.
+
+If the affine lane has more than five generic exceptional parameter
+values, then \(G\) vanishes identically. The rational functions
+\(\alpha(s)=A(s)/B(s)\) and \(W(s)\) then define a rational map
+\[
+\mathbb P^1\dashrightarrow
+\mathcal E_K:\quad
+3(\alpha^2+\alpha+1)W^2=K(\alpha^3-4).
+\]
+For \(p>5\) and \(K\ne0\pmod p\), the curve \(\mathcal E_K\) is the
+smooth genus-two curve classified in checkpoint 01. A nonconstant
+map from \(\mathbb P^1\) to a genus-two curve is impossible by
+Riemann--Hurwitz. Hence both \(\alpha(s)\) and \(W(s)\) must be
+constant.
+
+Conversely, if both are constant and lie on \(\mathcal E_K\), the
+fixed-\((W,\alpha)\) switched conic has zero discriminant and splits
+into the two B03 ruling lines. Therefore:
+
+**Affine-lane rigidity.** Any affine four-root lane with moving
+anchor \(W\) or moving slope \(\alpha\) meets the generic \(K\ne0\)
+moving-exceptional locus in at most five parameter values. The only
+affine lanes that can be rich are the already-classified fixed-
+\((W,\alpha)\) ruling lines.
+
+The count is in the generic chart \(B(s)\ne0\),
+\(\alpha(s)\ne0,1\). A pole or one of the excluded switch values is
+handled separately. This result is independent of the exact-carry
+equation, so it is a geometric obstruction before the integer lift
+is imposed.
+
+Regression: 1,000 random affine lanes for each of
+\(p=101,103,107,109,127,151\), with nonzero \(K\), all had at most
+five generic exceptional hits unless both \(W,\alpha\) were constant.
+For each prime a constant ruling-parameter line on \(\mathcal E_K\)
+was also checked and had all \(p\) parameter values. The exact
+regression is in
+\`auxiliary/B03/b03_fixed_anchor_lift_pair_checks.py\`.
+
+**Scope:** this does not bound a union of many distinct fixed-
+\((W,\alpha)\) ruling lines. It says that a single rich affine lane
+cannot move its anchor or slope. The remaining K-nonzero problem is
+to control how many such rulings one root set can support, including
+non-affine cross-anchor reuse.
+
+## 5. A quadratic-size aggregate family shows why exact \(t\) is essential
 
 The \(K=0\) exceptional locus is not small when one sums over all
 exact carries. This has a genuine root-supported construction.
@@ -345,7 +422,7 @@ there are \(10,804\) records across \(10,704\) distinct exact carries,
 with maximum fixed-carry multiplicity \(3\). The two per-anchor
 divisor completions also pass in every tested case.
 
-## 5. Regression and exponent ledger
+## 6. Regression and exponent ledger
 
 New standard-library regression:
 \`auxiliary/B03/b03_fixed_anchor_lift_pair_checks.py\`.
@@ -371,7 +448,7 @@ The \(K=0\) family reached \(0.2192\,n^2\) aggregate records at
 These tests validate the identities and constructions; the divisor
 and fibre arguments above are the proofs.
 
-## 6. Updated live frontier and next attack
+## 7. Updated live frontier and next attack
 
 **Closed in this checkpoint:** global recurrence of a fixed
 \((w,k,m,U,V)\) label across windows; the entire \(K=0\) component
