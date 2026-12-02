@@ -1,0 +1,246 @@
+# B07 checkpoint — near-N independent two-prime repeat cut
+
+**Status: PROVED conditional counting cut; not a closure of the unrestricted eighth moment.**  
+This checkpoint records a new exact-divisor upper for the eight-root open-repeat stratum, together with the precise near-N hypotheses it needs. It deliberately does not promote the near-N prime/matching input to a theorem: that extraction is still the next interface to prove.
+
+## 0. Source pins and ownership
+
+- B07 task packet: commit \`792af678b1bfa5c2c870be0521b5771879d0af8f\`, file \`auxiliary/2026-12-02/B07.md\`, blob \`69c2c71316b9d33adb5b425d4a02ffe9e2a64b2d\`.
+- Live main at this pass: \`e37b74885d4fc5d47c09ec40bcd9a8ce9c8b044d\`.
+- High-fold physical core: \`notes/fixed-ratio-highfold-physical-core.md\`, blob \`f3cf3e311162f4006dccb2a7f6c61144f7b0a7c9\`.
+- Independent actual prime-stride inverse: \`notes/independent-prime-stride-inverse.md\`, blob \`49c7aa75b3c986ee50c6bbffb6e194256d1c1bbd\`.
+- Two-switch seed: \`notes/support-two-switch-conic.md\`, blob \`9ff18d6cc5e3b40ef6aa1f3b21135f8ff383b776\`.
+- Adjacent fifth-scale two-switch cut: \`notes/opposite-axis-two-switch-joint-cut.md\`, blob \`504fcd2fb29ce2d7fd9cc603c6f9f0905cc9a397\`.
+- Pointwise fixed-anchor obstruction: \`notes/open-coherent-crt-fixed-label-obstruction.md\`, blob \`11d72e1396a773ca15b66aa6bafc2d3dfa0419ee\`.
+- A05 matching interface (branch head \`1bd2c3dd46d22f9faf03736f6622535a50b45d83\)): \`checkpoints/a05-rooted-star-and-matching-interface.md\`, blob \`6615447e02fa5c90edbcf18dcc4852e3b25794d4\`.
+- A05 eight-distinct reduction: \`checkpoints/a05-weighted-endpoint-disjoint-reduction.md\`, blob \`c48e12e4e7e8adde806348404aa666783b8d9ffd\`.
+- A08 row-gluing obstruction (branch head \`5d75f132436caabe1030a3c224105e76aada2202\`): \`checkpoints/a08-independent-first-prime-row-gluing.md\`, blob \`9077a6fc546db0e6fe4591dd58c6887dcb5e188d\`.
+
+Only files under \`auxiliary/B07/\` are changed on this branch. No main handoff, A-owner log, or upstream repository is edited.
+
+## 1. Exact model
+
+Let \(C\subset[1,M]\cap\mathbb Z\), \(|C|=N\), and let \(f\in\mathbb Z[X]\) be a fixed cubic with nonzero leading coefficient, injective on \(C\). Put \(S=f(C)\). Assume the high-fold core condition
+
+\[
+             |2S-2S|\le N^{3-\delta},\qquad 0<\delta<1.
+\]
+
+Assume polynomial density/height: \(M\le N^{C_0}\) for a fixed \(C_0\). The standard exact binary cubic-difference bound then gives, for every \(\eta>0\),
+
+\[
+L:=\sup_{c\ne0}\#\{(x,y)\in C^2:f(x)-f(y)=c\}
+       \ll_{f,\eta} M^\eta=N^{o(1)}.
+\tag{1}
+\]
+
+Indeed, for \(h=x-y\ne0\), \(f(x)-f(y)=hQ_h(y)\), where \(Q_h\) is a genuine quadratic. Thus \(h\mid c\), and each signed divisor \(h\) gives at most two values of \(y\). The bound is \(O_f(\tau(|c|))\). Injectivity on \(C\) ensures that every distinct-root chord has nonzero score.
+
+Let \(\mathcal P,\mathcal Q\) be disjoint banks of primes with scales \(P_0,Q_0=N^{1-o(1)}\), each containing \(\gg P_0/\log N\) and \(\gg Q_0/\log N\) primes respectively. Constant-factor bands around \(N\) are the main case. Every nonzero level below has height \(O(M^3)\), so it has only \(O_{C_0}(1)\) prime divisors in either bank.
+
+The records of interest have an exact nonzero subtotal
+
+\[
+d=f(a)-f(b)+f(c)-f(e)\in (2S-2S)\setminus\{0\}.
+\]
+
+A p-side record uses two nonzero actual p-chords, so \(p\mid d\). A q-side record uses two nonzero actual q-chords, so \(q\mid d\). The open conditions require the q-prime to be a unit on the p-side chord lengths/vertical scores and the p-prime to be a unit on the q-side ones. The eight-root repeat is a pair of such four-root records with the same exact \(d\), all eight actual roots distinct.
+
+The open and eight-distinct conditions will be dropped in the upper bounds below. This only enlarges the counted family.
+
+## 2. A near-N transverse difference list
+
+For a prime \(q\in\mathcal Q\), define the *actual score-difference list*
+
+\[
+D_q=\{c\in(S-S)\setminus\{0\}:q\mid c\}.
+\]
+
+Each nonzero \(c\in S-S\) has \(O_{C_0}(1)\) prime divisors in \(\mathcal Q\), since \(|c|\ll M^3\le N^{3C_0}\) and \(q\ge N^{1-o(1)}\). Hence
+
+\[
+                    \sum_{q\in\mathcal Q}|D_q|\ll_{C_0}N^2.
+\tag{2}
+\]
+
+For any fixed \(\varepsilon>0\), the number of primes with
+\[
+                    |D_q|>N^{2+\varepsilon}/Q_0
+\]
+is \(O(Q_0N^{-\varepsilon})\). This is an \(o(1)\) fraction of the prime bank. Thus, for a proportion \(1-o(1)\) of near-N q-primes,
+
+\[
+                    |D_q|\ll N^{2+\varepsilon}/Q_0
+                           =N^{1+\varepsilon+o(1)}.
+\tag{3}
+\]
+
+This choice is global in \(S\), not adapted to a tested record. It can be intersected with any existing positive-density prime restrictions (fixed congruence classes, avoidance of finitely many coefficient primes, etc.). If the upstream lower is uniform over the independent prime bank, this deletion retains a \(1-o(1)\) fraction of its prime pairs.
+
+A useful fixed-prime fallback is already present in the high-fold core: for every integer \(q\) and the prescribed small-sumset core,
+\[
+ |S\bmod q|\cdot |(S-S)\cap q\mathbb Z|
+                 \le N^{3-\delta/2}.
+\]
+So a specified q with \(|S\bmod q|\ge N^{1-\sigma}\) also has
+\[
+ |D_q|\le N^{2-\delta/2+\sigma}.
+\]
+This is weaker than (3), but does not require selecting q from a prime bank.
+
+## 3. The exact-level two-prime divisor budget
+
+Let
+\[
+\mathcal D=(2S-2S)\setminus\{0\},\qquad
+\mathcal D_{p,q}=\{d\in\mathcal D:pq\mid d\}.
+\]
+
+For every \(d\in\mathcal D\), there are \(O_{C_0}(1)\) p-divisors from \(\mathcal P\) and \(O_{C_0}(1)\) q-divisors from \(\mathcal Q\). Therefore
+
+\[
+       \sum_{p\in\mathcal P}\sum_{q\in\mathcal Q}
+                  |\mathcal D_{p,q}|
+            \ll_{C_0}|\mathcal D|
+            \le N^{3-\delta}.
+\tag{4}
+\]
+
+There are \(\gg P_0Q_0/(\log N)^2=N^{2-o(1)}\) independent prime pairs. Markov gives, for every fixed \(\varepsilon>0\), all but an \(o(1)\) fraction of pairs satisfying
+
+\[
+                    |\mathcal D_{p,q}|
+                         \le N^{3-\delta+\varepsilon}/(P_0Q_0)
+                         =N^{1-\delta+\varepsilon+o(1)}.
+\tag{5}
+\]
+
+This is the key joint budget: it counts actual nonzero integer levels divisible by both labelled primes. It does not replace the level by a residue class, and it never assigns prime divisors to \(d=0\).
+
+The good-pair condition (5) and the good-q condition (3) fail on \(o(1)\) fractions of their respective banks. Their intersection still contains \(1-o(1)\) of the independent prime pairs.
+
+## 4. Per-level record bounds and the eight-root repeat cut
+
+Fix a good pair \((p,q)\) and a nonzero \(d\in\mathcal D_{p,q}\).
+
+### p-side matching
+
+Let \(\mathcal M_p\) be an actual endpoint-disjoint matching of nonzero p-chords in \(C\). It has at most \(N/2\) unoriented edges, hence at most \(N\) oriented edges. A p-side four-root record is an ordered pair of distinct oriented matching edges whose exact scores sum to \(d\).
+
+Expose the first oriented edge in at most \(N\) ways. The second chord must have the prescribed nonzero score \(d-c\), so (1) gives at most \(L\) actual lifts. Consequently
+
+\[
+                         K_p(d)\le NL.
+\tag{6}
+\]
+
+This only uses the endpoint-disjoint matching; no residue independence is assumed.
+
+### q-side transverse bank
+
+A q-side record consists of two nonzero actual q-chords with exact score sum \(d\). Expose the first chord score \(c\). Since its actual gap is divisible by q, \(c\in D_q\). For each such \(c\), there are at most \(L\) actual first chords; the second score is the fixed nonzero integer \(d-c\), with at most \(L\) lifts. Thus
+
+\[
+                         K_q(d)\le |D_q|L^2.
+\tag{7}
+\]
+
+The exactness matters: because \(q\mid d\) and \(q\mid c\), the second score is also q-divisible. The open condition on the opposite block is not being silently used as a substitute for this divisibility.
+
+Combining (3), (6), and (7),
+
+\[
+ \#\{(B_p,B_q):d(B_p)=d(B_q)=d\}
+       \le K_p(d)K_q(d)
+       \ll N^{2+\varepsilon+o(1)}.
+\tag{8}
+\]
+
+This counts a superset: it permits internal or cross-block endpoint repeats and ignores the open restrictions. It therefore upper-bounds the genuine eight-distinct open repeats.
+
+Summing over the exact level list (5), for a fixed good pair,
+
+\[
+\boxed{\quad
+\mathcal R_{p,q}^{\rm open,8}
+       \ll N^{3-\delta+2\varepsilon+o(1)}.
+\quad}
+\tag{9}
+\]
+
+Taking \(\varepsilon\) arbitrarily small gives \(N^{3-\delta+o(1)}\) per good near-N pair. If the p-side matching has \(N^{1+\kappa}\) oriented edges rather than \(O(N)\), replace the exponent in (9) by \(3-\delta+\kappa+o(1)\); the saving persists when \(\kappa<\delta\).
+
+For the union over all good labelled pairs, each nonzero \(d\) has only \(O_{C_0}(1)\) possible \((p,q)\) labels, so (8) also gives
+
+\[
+\boxed{\quad
+\mathcal R_{\rm all\ labels}^{\rm open,8}
+       \ll N^{5-\delta+o(1)}.
+\quad}
+\tag{10}
+\]
+
+No extra factor \(N^2\) is paid for the prime labels. Conversely, (9) is a fixed-pair estimate and must not be multiplied by all prime pairs unless one has first returned to the exact per-level label multiplicity in (10).
+
+## 5. What is new, and what is not
+
+The positive exponent is paid in two explicit places:
+
+1. The exact level list is \(N^{1-\delta+o(1)}\), not \(N^{3-\delta}\), for almost every fixed near-N prime pair, by the joint divisor budget (4).
+2. The transverse q-side chord list has only \(N^{1+o(1)}\) distinct exact score differences, by (2)–(3). Each difference has only \(M^{o(1)}\) actual endpoint lifts.
+
+The argument retains the actual nonzero subtotal, both prime labels, and the actual endpoint lifts throughout. It does not multiply independent-label heuristics.
+
+It does **not** prove that the main high-fold core necessarily supplies a near-N p-chord matching and a uniform positive lower over the near-N q-bank. The currently pinned independent-prime inverse is a near-sixth-moment theorem with its displayed scale restriction \(P_j\le N^{1-8\delta}\); it does not by itself provide this near-N/fifth-scale input. The high-fold physical core supplies the small difference set, not the missing prime matching. This is the main remaining interface.
+
+Nor does (9) bound every eight-distinct collision in \(E_8\): it bounds only the labelled two-bank open stratum. A05's weighted endpoint-disjoint reduction says the eight-distinct form is the true global obstruction, but no theorem yet says all its mass enters this B07 stratum.
+
+A pointwise fixed-anchor estimate is also not claimed. Main already has an explicit family with \(\gg N/q\) coherent open paths at one fixed level, one fixed label triple, and one fixed outer block; it refutes the naive per-anchor budget while remaining compatible with averaged estimates. The present count is an averaged exact-level/prime-bank cut, not a pointwise anchor cut.
+
+## 6. Third-modulus audit: a third near-N prime on the same level is usually impossible
+
+Let \(\mathcal R\) be a third disjoint near-N prime bank. For every \(d\in\mathcal D\), it has only \(O_{C_0}(1)\) divisors in each of the three banks. Hence
+
+\[
+ \sum_{p\in\mathcal P,q\in\mathcal Q,r\in\mathcal R}
+       |\{d\in\mathcal D:pqr\mid d\}|
+             \ll_{C_0}|\mathcal D|\le N^{3-\delta}.
+\]
+
+There are \(N^{3-o(1)}\) prime triples. Therefore the fraction of triples admitting even one nonzero exact level divisible by \(pqr\) is \(O(N^{-\delta+o(1)})\). A third independent near-N prime required to divide the *same exact subtotal* is thus absent for almost every triple. It is not legitimate to multiply a third near-N label into the two-prime lower.
+
+If the third scale is \(R_0=N^\kappa\) rather than near N, the average number of exact levels per \((p,q,r)\) is at most \(N^{1-\delta-\kappa+o(1)}\). This leaves room at the level-support stage only for \(\kappa<1-\delta\); the other analytic and repeat-error margins can be stricter. Alternatively, a third prime may be useful if it marks a new actual edge without being required to divide the same subtotal. That requires a genuine two-block/three-edge prediction, not an independent-label product.
+
+## 7. Regression and exponent ledger
+
+The standard-library script \`prime_level_regression.py\` checks:
+
+- exact prime-divisor incidence for a finite \(2S-2S\) support;
+- the exact cubic pair-lift bound on a deterministic root set;
+- the per-level inequalities \(K_p(d)\le NL\) and \(K_q(d)\le |D_q|L^2\);
+- the open and eight-distinct subcounts as subsets of the unrestricted per-level product.
+
+The sample is a finite arithmetic regression only. It is not an asymptotic small-sumset example and is not used as proof.
+
+Finite output (deterministic seeds):
+
+- Level-divisor sample: \(N=30\), 7 p-primes and 13 q-primes; maximum p/q label multiplicities per nonzero level are both 4; total prime-pair/level incidences are 5,040 over 190,530 levels.
+- Chord-lift sample: \(N=80\), \(p=83,q=311\), a 22-edge p-matching, 28 q-divisible distinct score differences, and maximum actual pair-lift multiplicity 1. There are 2 common open levels and 8 open block pairs; this sample has 0 eight-distinct pairs. Every per-level inequality passes. This is a sanity check, not an asymptotic witness.
+
+| Input | Bound |
+|---|---:|
+| \(|2S-2S|\) | \(N^{3-\delta}\) |
+| p-side oriented matching size | \(N^{1+o(1)}\) |
+| good q difference list | \(N^{1+o(1)}\) |
+| repeats per exact level | \(N^{2+o(1)}\) |
+| levels for a good fixed \((p,q)\) | \(N^{1-\delta+o(1)}\) |
+| repeats for a good fixed pair | \(N^{3-\delta+o(1)}\) |
+| all labelled pairs, using \(O(1)\) labels per nonzero d | \(N^{5-\delta+o(1)}\) |
+
+## 8. Next active subclaim
+
+1. Verify that the actual near-N construction supplies an endpoint-disjoint p-chord matching and a q-prime bank with a lower that is uniform enough to discard the \(o(1)\) bad q's and bad \((p,q)\) level lists. This is the missing transfer; do not cite the near-sixth \(N^{1-8\delta}\) result as if it already did it.
+2. If this transfer fails, test whether the mass concentrates on the exceptional prime pairs from (3) or (5). Any obstruction must retain actual roots, exact nonzero d, both prime labels, and the open conditions.
+3. For the next modulus, first test a same-edge q/r contact or a true three-edge prediction. A third near-N prime required on d is ruled out for almost every prime triple by §6.
+
+The accepted conclusion of this round is (9)–(10), conditional on the stated near-N matching/bank input. The unrestricted scalar eighth remains OPEN.
