@@ -64,7 +64,9 @@ def audit(a,b,c,d):
         for e in es:
             J=gcd(J,C[e])
         assert J>0
-        assert J % G == 0\n        assert (2*G) % J == 0\n        assert J in (G, 2*G)
+        assert J % G == 0
+        assert (2*G) % J == 0
+        assert J in (G, 2*G)
 
         x=vals[missing]
         assert (x**3-1)%(G**3)==0 or (x**3+1)%(G**3)==0
