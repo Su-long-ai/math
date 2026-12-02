@@ -31,7 +31,7 @@ function clean(p,R){const F=R.map(x=>mod(f(x),p)),W=R.map(x=>mod(3n*x*x,p)),J=R.
 function row(p,R,idx){const d=C.map(([x,y])=>mod(R[x]-R[y],p)),s=C.map(([x,y])=>mod(R[x]+R[y],p)),v=C.map(([x,y])=>mod(f(R[x])-f(R[y]),p));const [a,b,c,e]=idx;req(v[a]===v[b]&&v[c]===v[e]&&v[a]&&v[c]&&v[a]!==v[c]&&v[a]!==mod(-v[c],p),"distinct true rows");for(const [i,j] of [[a,b],[c,e]])req(d[i]&&d[j]&&d[i]!==d[j]&&d[i]!==mod(-d[j],p)&&s[i]!==s[j],"native gap/sum/square gap");}
 function cubesNoTriple(R,p){const vals=R.map(x=>mod(f(x),p)),sum=vals.reduce((a,b)=>a+b,0n),poss=new Set(Array.from({length:Number(p)},(_,i)=>mod(BigInt(i)**3n,p)));req(vals.every(v=>!poss.has(mod(sum-v,p))),"full triple noncube");}
 function fricke(R,p){const [x,u,y,z]=R,h=x+u-y-z,all=[x+u+y+z,x-u+y-z,x-u-y+z];return all.map(v=>Number(mod(v*inv(h,p),p)));}
-function orbit(R,Q,r){const n=Number(r), key=(a,b,c)=>(a*n+b)*n+c,N=(v)=>((v%n)+n)%n;const goal=key(...Q),seen=new Set([key(...R)]),stack=[key(...R)];for(let j=0;j<stack.length;j++){const w=stack[j];if(w===goal)return j+1;const c=w%n,b=Math.floor(w/n)%n,a=Math.floor(w/(n*n));for(const z of [key(N(-2*b*c-a),b,c),key(a,N(-2*a*c-b),c),key(a,b,N(-2*a*b-c)),key(b,a,c),key(a,c,b)])if(!seen.has(z)){seen.add(z);stack.push(z);}}return 0;}
+function orbit(R,Q,r){const n=Number(r), key=(a,b,c)=>(a*n+b)*n+c,N=(v)=>((v%n)+n)%n;const goal=key(...Q),seen=new Set([key(...R)]),stack=[key(...R)],depth=[0];for(let j=0;j<stack.length;j++){const w=stack[j];if(w===goal)return [j+1,depth[j]];const c=w%n,b=Math.floor(w/n)%n,a=Math.floor(w/(n*n));for(const z of [key(N(-2*b*c-a),b,c),key(a,N(-2*a*c-b),c),key(a,b,N(-2*a*b-c)),key(b,a,c),key(a,c,b)])if(!seen.has(z)){seen.add(z);stack.push(z);depth.push(depth[j]+1);}}return 0;}
 const p=509n,q=521n,r=563n,s=crt([[p,65n],[q,105n],[7n,4n],[19n,3n],[31n,1n],[37n,1n],[r,0n]]),R=actual(s);
 req(R.every(x=>x>0n)&&distinct(R),"eight actual physical distinct roots");
 const vals=C.map(([x,y])=>f(R[x])-f(R[y])),t=vals[0]-vals[1],u=vals[0]-vals[2];eq(t,vals[2]-vals[3],"actual t");eq(u,vals[1]-vals[3],"actual u");
@@ -47,6 +47,8 @@ cubesNoTriple(R.slice(0,4),31n);cubesNoTriple(R.slice(4),37n);
 for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)for(let k=4;k<8;k++)for(let l=k+1;l<8;l++)for(const op of [x=>x,x=>x*x,f])req(op(R[i])+op(R[j])!==op(R[k])+op(R[l]),"all frozen pair comparisons");
 const B1=fricke([R[0],R[1],R[4],R[6]],r),B2=fricke([R[5],R[7],R[2],R[3]],r),steps=orbit(B1,B2,r);
 req(steps,"same modular Fricke orbit by exact search");
-const result={p:Number(p),q:Number(q),r:Number(r),s:String(s),t:String(t),u:String(u),h:[String(h1),String(h2)],exclusive_bad_primes:[19,7],modular_pair:[B1,B2],orbit_vertices_visited:steps,all_frozen:true};
+eq(ep(T,0n)%23n,-21n,"fixed rational orbit separated at 23");
+eq((-253n)%23n,0n,"fixed h0 denominator at 23");
+const result={p:Number(p),q:Number(q),r:Number(r),s:String(s),t:String(t),u:String(u),h:[String(h1),String(h2)],exclusive_bad_primes:[19,7],modular_pair:[B1,B2],orbit_vertices_visited:steps[0],displayed_generator_distance:steps[1],all_frozen:true};
 if(typeof console!=="undefined")console.log(result);return result;
 })()

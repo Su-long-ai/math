@@ -200,6 +200,47 @@ This does not assert simultaneous primes comparable to \(M\),
 the original high-energy mass supply, the four-pad lower bound,
 or a counterexample to the scalar eighth estimate.
 
+## 4. Even the shortest modular connecting word is genuinely long
+
+The preceding example also obstructs a bounded-word or uniformly
+short-word supplier from the pointwise original marks. At every
+\(r\mid s\), the two reduced points are reductions of the **same
+fixed rational points** obtained at parameter \(s=0\).
+There their absolute physical block roots are
+\((157,41;137,314)\) and \((61,46;310,50)\), of common
+\(h_0=-253,\ t_0=-29591683\).
+They are not mere reorderings, and \(23\mid h_0\), \(23\nmid t_0\).
+The [integer Fricke orbit rigidity](support-fricke-polynomial-profile-global-cut.md#5-integer-orbit-rigidity-even-without-a-polynomial-carrier)
+therefore makes these fixed rational points inequivalent by
+any Vieta word, even allowing all finite signed permutations.
+
+For each such reduced word of length at most \(L\), one coordinate
+difference between its image of the first point and the second
+point has a nonzero rational numerator. Its logarithmic height
+is \(O(2^L)\): represent the three coordinates by a common
+denominator; one mutation bounds the numerator and denominator
+heights by three times the square of the previous bound.
+Thus at most \(O(2^L/\log R)\) primes \(r\in[R,2R]\)
+make this particular comparison hold (the fixed denominator
+prime support is harmless). Finite signed permutations conjugate
+the three named involutions, so move them to one end. There
+are \(O(2^L)\) reduced words of length at most \(L\), up to
+that finite factor: the next mutation cannot repeat the
+previous one. Consequently
+\[
+ \#\{r\in[R,2R]:\text{ a connection of length }\le L\}
+       \ll 4^L/\log R .
+\]
+For \(L=\lfloor c\log R\rfloor,\ c<1/\log4\), this is
+\(o(R/\log R)\). Almost all primes in the interval therefore
+have connecting distance \(>c\log R\) in the named mutations
+and finite symmetries, even though for sufficiently large primes
+the generating points are in the same modular orbit by Chen.
+Each selected prime is lifted by the preceding CRT to a real
+frozen eight-root atom. This is a **pointwise non-implication**:
+it does not disprove any stronger short-word assertion with a
+genuinely new positive high-excess supply hypothesis.
+
 The [exact regression](../experiments/check_support_fricke_denominator_transport.js)
 checks the symbolic score identities, irreducibility and rejection
 polynomials, all original prime and frozen conditions and the two
