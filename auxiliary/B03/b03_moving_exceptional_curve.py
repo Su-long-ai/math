@@ -258,6 +258,41 @@ def candidate_sets(p):
     }
 
 
+
+def check_two_record_witness():
+    """A genuine two-record fixed-carry cell; rules out false uniqueness claims."""
+    p, K = 1009, 929
+    A = set(range(1, 32))
+    records = (
+        (21, 6, 1, 13, 862, 782, -19356, 824),
+        (29, 19, 5, 13, 4, 586, -56796, 717),
+    )
+    P = lambda X: X**3 + K*X
+    for x, y, z, W, beta_expected, g_expected, sigma_expected, sigma_mod in records:
+        assert {x, y, z, W} <= A and len({x, y, z, W}) == 4
+        t = P(x) - P(y) - P(z) + P(W)
+        U, V = P(z)-P(x), P(W)-P(y)
+        Sigma = U+V
+        alpha = (x-y) * inv(z-W, p) % p
+        beta = (x-z) * inv(y-W, p) % p
+        S = (alpha*alpha + alpha + 1) % p
+        assert t == 36324 == 36*p
+        assert (P(x)-P(y)) % p == (P(z)-P(W)) % p == g_expected
+        assert alpha == 251
+        assert (3*S*W*W - K*(pow(alpha,3,p)-4)) % p == 0
+        assert beta == beta_expected
+        assert Sigma == sigma_expected and Sigma % p == sigma_mod
+    assert ({21,6,1,13} & {29,19,5,13}) == {13}
+    stats, fibres = exact_root_fibres(A, p, K)
+    assert fibres[36324] == 2
+    assert stats["max_four_distinct_fixed_t_fibre"] == 2
+    return {
+        "p": p, "K": K, "n": len(A), "t": 36324,
+        "records": [(21,6,1,13), (29,19,5,13)],
+        "shared_endpoints": [13], "alpha": 251,
+        "beta_values": [862,4], "sigma_values": [-19356,-56796],
+    }
+
 def main():
     print("FINITE-FIELD ALGEBRA")
     totals = Counter()
@@ -267,6 +302,8 @@ def main():
         print(p, K, result)
         totals.update(result)
     print("FINITE-FIELD TOTALS", dict(totals))
+
+    print("EXACT TWO-RECORD WITNESS", check_two_record_witness())
 
     print("EXACT ROOT-SET REGRESSION")
     for p in (1009, 2003, 4001, 10007, 20011):
