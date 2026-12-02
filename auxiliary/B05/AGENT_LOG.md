@@ -56,6 +56,11 @@
 
 - The fixed-cubic affine normalization produces an arbitrary sparse support in [1,O_P(M)], not necessarily one dyadic block. The external import gate now explicitly allows O(log M) block decomposition if the announced theorem is block-local; the line-slice transfer is applied blockwise with logarithmic losses.
 
+## 2026-12-02 — external-domain confirmation
+
+- The Stanford April 16 Maldague lecture explicitly formulates the variable-coefficient problem as a two-dimensional sum over (x1,x2) with phase x1*k+x2*k^3, confirming the natural 2D interpretation of the Princeton/Wooley comparison.
+- Checked the speaker's linked arXiv author search: 22 listed papers, with no public cubic-Weyl manuscript matching the November work-in-preparation at audit time.
+
 ## Current status
 
 PROVED: charged-cover accounting; the corrected many-conductor obstruction; conductor-forest compression certificate; mixed local eighth/true-chord Cauchy interface; aggregate repeat budget (A); exact fixed-cubic normalization to a 2D line slice; beta-thickening transfer; 200-case algebraic/phase regression.  
