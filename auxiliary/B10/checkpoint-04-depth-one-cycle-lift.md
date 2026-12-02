@@ -142,5 +142,6 @@ The standard-library B10 regression now checks:
 - the cycle edge set, eight unique four-root supports, and 24 distinct physical roots;
 - pairwise distinct \(\alpha,J,q\);
 - absence of any reflected pair inside \(A\).
+- for each of the eight B04 fixed-shape correspondences, the original branch has exactly one physical anchor in \(A\), while the alternate branch has no pair of its three new roots simultaneously in \(A\) for any anchor.
 
 **Next:** B04 must continue on its own fixed-\((\alpha,L)\) correspondence and exact lift identity (9), preferably using an actual A05 same-\((p,t,T)\) cycle. B08 should continue searching for a superlinear family across different integral basepoints on one level; the present depth-one cycle is only a negative control.
