@@ -26,7 +26,12 @@ function data(a,b,x,y,shift,s) {
   const g=2n*fp*h-3n*f*(2n*P*s+Q);
   if (4n*cube(h)-g*g !== 27n*disc*f*f) fail("Cayley identity");
   if (27n*A*A*disc !== 4n*cube(P)-U*U) fail("depressed discriminant");
-  if (P !== 9n*a*b*(a*y-b*x)**2n) fail("fixed line invariant");
+  const d0=a*y-b*x;
+  const S=cube(a)+cube(b);
+  if (P !== 9n*a*b*d0**2n) fail("fixed line invariant");
+  if (U !== -27n*(S*cube(d0)+A*A*shift)) fail("parallel line invariant");
+  if (disc !== -27n*((cube(d0)+S*shift)**2n-4n*cube(a*b)*shift*shift))
+    fail("parallel line discriminant");
   return {f,h,g,disc,P,U};
 }
 let good=0, signed=0, singular=0, translated=0;
