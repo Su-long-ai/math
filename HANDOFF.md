@@ -1190,3 +1190,62 @@ Acceptable outcomes:
 
 On the rainbow branch keep all carry colours pairwise distinct. For (m=0), count genuine additive relations; for (m
 e0), use finite resultant/carrier elimination. Do not count the alternating constant word-label identity as an extra equation.
+
+
+## 2026-12-03 handoff — strip-incidence / exact-carrier extraction is P0
+
+Read first:
+- \`checkpoints/c01-critical-star-broad-absolute-shift-menu.md\`;
+- \`checkpoints/c01-critical-star-port-label-low-doubling.md\`;
+- \`notes/c04-translated-overlap-ambient-dimension-no-go.md\`;
+- \`checkpoints/c01-fixed-target-relative-pair-rank.md\`;
+- \`checkpoints/c08-uniform-exact-pair-score-fibre.md\`;
+- \`checkpoints/c02-terminal-curve-cross-prime-threshold.md\`.
+
+### Exact state
+
+A terminal repeated-\(T_*\) star is physically broad in exact base score \(S\): one fixed \(S\) has only \(M^{o(1)}\) center pairs, with no exceptional score bucket.
+
+Every near-max partner simultaneously has a broad critical-shift menu and large low-doubling physical one-port label subsets on both ports.
+
+However the ambient translated equality
+\[
+F_{e_0}(d)=aF_f(d')
+\]
+is generically a surface. Its near-linear overlap is meaningful only because \(d,d'\) lie in the same synchronized exact-lift strip.
+
+### P0 theorem shape
+
+On one synchronized strip with exact scores
+\[
+S_C=a+b_C+pqL_C,
+\]
+prove:
+
+\[
+|\{(C,C'):F_{e_0}(d_C)=aF_f(d_{C'})\}|
+\ge K^{1-o(1)}
+\]
+for a broad family of \(a\)'s
+
+\[
+\Longrightarrow
+\]
+either a power-rich bounded-degree exact relation among the lift/score variables, or fixed-power expansion of the physical label set.
+
+Any exact bounded-degree power-rich curve is already paid; do not continue with genus-point counting after that point.
+
+### Legal routes
+
+1. **Strip-incidence expansion:** exploit the exact score/lift sampling inside the two-dimensional translated correspondence.
+2. **Broad-shift carrier extraction:** keep \(a\) as an incidence variable and eliminate physical outer witnesses only after a bounded-degree projection theorem.
+3. **Rainbow nonzero holonomy:** use the supersaturated bounded rainbow configurations to force a finite characteristic-zero resultant.
+4. **Zero holonomy:** first use the new high-order energy / popular \(k\)-sum; ordinary BSG is still not automatic.
+
+### No-go list
+
+- CP70 \(a_f\) is not a canonical function.
+- More relative anchors do not recover the absolute state.
+- Native additive \(\gamma\) is a two-sided unitary gauge before the wedge and cancels after it.
+- Naive p/q determinant lifting is short by a factor two at critical height.
+- Ambient translated overlap is generically two-dimensional.
