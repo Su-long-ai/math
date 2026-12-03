@@ -2,21 +2,15 @@
 
 **Branch:** \`research/c03-normalization-audit\`  
 **Issue:** #24  
-**Status:** PROVED interface correction + canonical repair. This invalidates one stated C04 input but salvages the weighted codegree mechanism with a stronger anchored state.
+**Status:** PROVED independent interface audit + canonical direction refinement. An earlier C04 snapshot briefly used an over-strong unanchored fibre; the current C04 branch has already corrected itself to the safe fixed-anchor \(\Delta=4\) formulation. The canonical direction result below is additional.
 
-## 1. The current C04 input is too strong
+## 1. Audit of the B03 fibre hypothesis and concurrent C04 correction
 
-C04 checkpoint 01 states, as arithmetic input, that at fixed nonzero exact carry \(t\) a fixed unanchored full label
+During this C03 pass an earlier C04 checkpoint-01 snapshot instantiated its abstract codegree lemma using an unanchored full label
 \[
 \sigma=(k,m,U,V)
 \]
-is realized by only
-\[
-\Delta=M^{o(1)}
-\]
-physical records across all anchors.
-
-The current B03 theorem does **not** prove this.
+with claimed global degree \(M^{o(1)}\) across all anchors. That statement is stronger than current B03.
 
 B03 checkpoint 02 proves
 \[
@@ -25,23 +19,28 @@ B03 checkpoint 02 proves
 }
 \tag{1}
 \]
-It then explicitly sums over the at most \(n\) physical anchors and records only
+After the anchor is forgotten it records only
 \[
 \boxed{
 \#\{(x,y,z,w):(k,m,U,V,t)\text{ fixed}\}\le4n.
 }
 \tag{2}
 \]
+B03 also gives a genuine cross-anchor repetition witness for the same unanchored label, so the anchor cannot be deleted for free.
 
-Moreover B03 supplies a genuine cross-anchor witness: the same
+While this audit was being written, C04 advanced to commit
 \[
-(k,m,U,V,t)=(1,3,0,-207,292698)
+\texttt{4a9b19eb579dbd5f5ae01f3098a1a251cec81e7d}
 \]
-occurs at two different anchors \(w=40,61\). Thus the anchor cannot simply be deleted from (1).
+and its current checkpoint 01 now uses exactly the safe anchor-refined state
+\[
+\sigma=(w,k,m,U,V),\qquad \Delta=4,
+\]
+explicitly warning that an anchor-free global subpower fibre is unavailable.
 
-Therefore the application of C04 checkpoint 01 with an unanchored state of degree \(M^{o(1)}\) is not currently justified.
+Therefore there is **no current disagreement between C03 and C04** on the B03 fibre theorem. The abstract C04 weighted codegree/C4 lemma remains valid, and its current arithmetic instantiation is also valid.
 
-The abstract weighted codegree/C4 lemma in C04 remains correct; only this arithmetic instantiation of its \(\Delta\) hypothesis needs repair.
+The new contribution of this checkpoint is instead the deterministic canonical choice of the direction \((k,m)\) below, which removes the remaining noncanonical direction-menu duplication on the generic p-unit chart.
 
 ## 2. Canonical projective direction on the generic p-unit chart
 
@@ -195,7 +194,7 @@ Therefore the canonical anchored graph retains all of C04 checkpoint 02's pairwi
 ### Repaired
 
 1. There is no need for a noncanonical direction menu on the generic p-unit chart.
-2. The incorrect unanchored global fibre hypothesis \(M^{o(1)}\) is replaced by the proved anchored fibre bound \(4\).
+2. The current C04 fixed-anchor fibre bound \(4\) is independently confirmed; the earlier unanchored snapshot is recorded only as a superseded audit point.
 3. The weighted C04 low-codegree / genuine-\(C_4\) dichotomy may be run with \(\Delta=4\).
 4. Original \(1/(N_gN_h)\) row weights are unchanged.
 
@@ -232,15 +231,14 @@ No fixed-\(t\) theorem should be summed over all \(t\) without an additional squ
 
 ## 8. Audit verdict
 
-**REFUTED AS STATED**
+**REFUTED AS A B03 CONSEQUENCE**
 \[
 \text{fixed unanchored }(k,m,U,V,t)
 \Longrightarrow M^{o(1)}\text{ records across all anchors}.
 \]
+B03 gives only \(4n\) in this unanchored form and has an explicit cross-anchor repetition witness. The current C04 branch no longer assumes this statement.
 
-Current B03 gives only \(4n\), and has an explicit cross-anchor repetition witness.
-
-**PROVED REPAIR**
+**PROVED / CURRENTLY ALIGNED**
 \[
 \text{canonical anchored }(w,\alpha_0,1,U,V,t)
 \Longrightarrow \le4\text{ records}.
