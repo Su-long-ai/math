@@ -125,15 +125,16 @@ r_{\rm eff}\ll N/n
 
 or a comparable coherent-mode statement.
 
-### S4 — true cubic private \(C_4\)
+### S4 — couple the private \(C_4\) scalar tetrahedron to physical rooted books
 
-Prove
-
-\[
-\mathcal I_2^{\rm hp}(U)\ll M^{o(1)}nU^2
-\]
-
-or route every failure to an already-paid cubic carrier.
+The current switch-closed minimal-bad core already has three simultaneously
+high positive levels, an \(M^{o(1)}n^2\) fixed-three-level fibre, a six-high
+scalar clique condition, and six broad rooted proper books. A cyclic Singer
+difference-set countermodel shows that chord thinness plus the six high
+\(R_\Delta\)'s alone is insufficient: every nonzero scalar shift can be high
+simultaneously. The next theorem must therefore couple the scalar tetrahedron
+to several rooted raw-moment books, the common four-star incidence, actual
+integer/cubic secants, or the variable horizontal Lai--Wu coordinate.
 
 ### S5 — long private mixed-word exactification
 
