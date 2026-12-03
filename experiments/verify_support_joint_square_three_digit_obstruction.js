@@ -63,6 +63,42 @@ for(const p of [101,227,401,601,1009]){
     ck(ns>p/2 && minNg>=2*ns-p && accepted>=rows.length-1,"original nontrivial denominators");
     results.push({K,accepted,distinctExactT:exactLevels.size,n:ns,minNg});
   }
-  fields.push({p,p2,p3,matched:rows.length,results});
+
+  const fourth=[];
+  if(p<=401)for(const K of [1,p2+2]){
+    const modulus=p3,p4=BigInt(p)*BigInt(p3),PP=BigInt(p);
+    const dictionary=new Map,exactLevels=new Set;
+    let accepted=0;
+    for(const a of rows){
+      const bf=x=>x*x*x+x;
+      const base=a.map(x=>BigInt(p2+x));
+      const t0=bf(base[0])+bf(base[1])-bf(base[2])-bf(base[3]);
+      const tinit=mod(Number((t0/PP)%BigInt(modulus)),modulus);
+      const d=a.map(x=>Array.from({length:p},(_,u)=>mod((3*x*x+1+6*p2*x)*u+3*p*x*u*u+p2*u*u*u,modulus)));
+      const stamps=new Map;
+      let sol=null;
+      for(let i=0;i<p;i++)for(let j=0;j<p;j++)stamps.set(mod(d[0][i]+d[1][j],modulus),p*i+j);
+      for(let i=0;i<p&&!sol;i++)for(let j=0;j<p;j++){
+        const s=stamps.get(mod(K-tinit+d[2][i]+d[3][j],modulus));
+        if(s!==undefined){sol=[Math.floor(s/p),s%p,i,j];break;}
+      }
+      if(!sol)continue;
+      const roots=a.map((x,i)=>p2+x+p*sol[i]);
+      const [x,w,y,z]=roots.map(BigInt),T=bf(x)+bf(w)-bf(y)-bf(z);
+      ck(((T%p4)+p4)%p4===PP*BigInt(K)&&T!==0n,"true fourth digit, not exact t");
+      ck(mod(Number((x*x+w*w)%PP),p)===1&&mod(Number((y*y+z*z)%PP),p)===2,"fourth-digit generic bins");
+      a.forEach((x,i)=>{ck(!dictionary.has(fr(x)),"fourth-digit injective true root dictionary");dictionary.set(fr(x),roots[i]);});
+      exactLevels.add(String(T));accepted++;
+    }
+    for(let a=0;a<p;a++)if(!dictionary.has(fr(a)))dictionary.set(fr(a),p2+a);
+    const ns=dictionary.size;
+    let minNg=p;for(const g of usedg){
+      let Ng=0;for(const s of dictionary.keys())if(dictionary.has(mod(s-g,p)))Ng++;
+      minNg=Math.min(minNg,Ng);
+    }
+    ck(accepted>=rows.length/2 && ns>p/2 && minNg>=2*ns-p,"fourth-digit private original pad");
+    fourth.push({K,accepted,distinctExactT:exactLevels.size,n:ns,minNg,p4:String(p4)});
+  }
+  fields.push({p,p2,p3,matched:rows.length,results,fourth});
 }
 console.log(JSON.stringify(fields));
