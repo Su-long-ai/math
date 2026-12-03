@@ -124,29 +124,44 @@ so
 \tag{6}
 \]
 
-If the original row-normalized scalar coefficient is written
+Use the existing physical weight typing. A decorated record vertex in row
+\(g\) has positive mass
+\[
+b_q=\frac1{n^2N_g},
+\]
+and a covariance atom joining rows \(g,h\) has the exact positive measure
+\[
+\boxed{
+d\mu_{\rm atom}
+=
+b_qb_s
+=
+\frac1{n^4N_gN_h}.
+}
+\tag{7}
+\]
+
+For the Hilbert energy embedding choose
 \[
 A_{\rm atom}
 =
-\frac{b_{\rm atom}}{\sqrt{N_gN_h}},
-\tag{7}
+\sqrt{d\mu_{\rm atom}}\,z_{\rm atom},
 \]
-then (6) is exactly
+where \(z_{\rm atom}\) contains the signed/root coefficient and any remaining
+unit phases. Then (6) becomes
 \[
 \boxed{
 \sum_{c,d}\|a_{c,d}\|^2
 =
 \sum_{\rm atoms}
-\frac{|b_{\rm atom}|^2}{N_gN_h}.
+\frac{|z_{\rm atom}|^2}{n^4N_gN_h}.
 }
 \tag{8}
 \]
 
-Thus the original reciprocal rows are retained literally. No crossed-row
-population is introduced.
-
-The same statement holds with the global \(n^{-4}\) root normalization
-included in \(b_{\rm atom}\); it must not be inserted a second time.
+Thus the original reciprocal rows and the global root normalization are
+retained **exactly once**. No crossed-row population is introduced, and the
+factor \(n^{-4}\) must not be inserted again after the spectral estimate.
 
 ## 3. The opposite B09 character is a diagonal unitary
 
@@ -363,7 +378,7 @@ Using (8),
 \le
 \frac{5M^{o(1)}}p
 \sum_{\rm atoms}
-\frac{|b_{\rm atom}|^2}{N_gN_h}.
+\frac{|z_{\rm atom}|^2}{n^4N_gN_h}.
 }
 \tag{20}
 \]
