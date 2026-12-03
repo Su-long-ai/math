@@ -270,3 +270,72 @@ The live issue is solely the **moment order between these two valid theorems**.
 Prove the B09 \(p^{-1}\) gain at the **trace/Schatten moment order before cycle expansion**, or prove a physical effective-rank/coherence theorem which makes the \(L^1\to L^2\) passage lossless enough.
 
 No scalar-eighth closure is claimed.
+
+
+---
+
+## Addendum — the shared-projector barrier further narrows the trace target
+
+Main now proves the stronger closed-word placement theorem: after one
+distinguished physical B09 edge is chosen, every nondistinguished B09,
+graph-gap and carry phase is a diagonal unitary on the same physical Hilbert
+coordinate. This validates the phase placement used above.
+
+But the same theorem also proves an exact recombination barrier.
+
+For one shared finite-group projector,
+\[
+\mathcal B
+=
+\frac1{|G|}
+\sum_{\gamma}
+\langle U_\gamma,V_\gamma\rangle,
+\]
+separate Parseval gives
+\[
+\sum_\gamma\|U_\gamma\|^2
+=
+|G|\sum_r\|u_r\|^2,
+\qquad
+\sum_\gamma\|V_\gamma\|^2
+=
+|G|\sum_r\|v_r\|^2.
+\]
+Cauchy cancels the group size:
+\[
+|\mathcal B|
+\le
+\left(\sum_r\|u_r\|^2\right)^{1/2}
+\left(\sum_r\|v_r\|^2\right)^{1/2}.
+\]
+
+So the schematic \(S_{2k}\) target in Section 4 must **not** be interpreted
+as following from the one-port \(5/p\) square-function estimate plus the
+shared projector alone.
+
+A valid cycle-level gain must add a strict theorem on the complementary
+physical side, for example:
+
+1. a pair/center codegree bound after the shared frequency is fixed;
+2. an effective-rank bound on the complementary synthesis operator;
+3. an independent physical selector already present before the scalar
+   contraction;
+4. a two-port Schatten inequality whose proof uses the literal B09 fibre on
+   one side and new geometry on the other.
+
+The updated signed target is therefore
+
+\[
+\boxed{
+\text{weighted closed-word carrier}
++
+\text{one-port literal B09 fibre}
++
+\text{independent two-port/center geometry}
+}
+\]
+
+before cycle expansion and outer-anchor squaring.
+
+The shared graph-gap projector itself supplies **zero net scalar power** at
+final recombination.
