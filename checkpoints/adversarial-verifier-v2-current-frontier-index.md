@@ -345,3 +345,256 @@ A future full-closure claim is accepted only after independently checking:
 8. whether a prime bank acts on one common physical carrier rather than on prime-dependent choices.
 
 No unrestricted scalar closure is certified at this checkpoint.
+
+
+---
+
+# v2 continuation update — caught up through main \`beb18aadaaaa450a03eacb9d61588d914e8ff9ed\`
+
+The following results were proved after the initial v2 index above.
+
+## A. Exceptional-outer universal factor is eliminated
+
+See
+\[
+\texttt{adversarial-verifier-universal-right-factor-eliminated.md}
+\]
+and
+\[
+\texttt{experiments/adversarial\_verifier\_universal\_right\_factor.py}.
+\]
+
+For the denominator-cleared fixed-outer center Jacobian, the explicit center coefficient
+\[
+H_\kappa(A,V;B,W)
+=
+[X^{11}j_1^3j_2^4]\mathcal F_\kappa
+\]
+has two legal left specializations
+\[
+(A,V)=(11,7),(13,9)
+\]
+whose right polynomials are coprime.
+
+This is checked exactly for both cubic normal forms:
+
+- \(\kappa=0\): \(76\) terms each, \(\gcd=1\), nonzero \(W\)-resultant of degree \(104\);
+- \(\kappa=1\): \(78\) terms each, \(\gcd=1\), nonzero \(W\)-resultant of degree \(104\).
+
+For nonzero \(\kappa\), the scaling
+\[
+P_\kappa(\lambda z)=\lambda^3P_1(z),
+\qquad
+\lambda^2=\kappa,
+\]
+transfers the result.
+
+Hence outside a fixed finite bad-prime set the latest exceptional-outer split has no universal right-factor escape:
+\[
+\boxed{
+\text{dense exceptional outer mass}
+\Longrightarrow
+\text{rich left modular curve + rich right modular curve}.
+}
+\]
+
+The remaining branch is still finite-field and is not automatically exact.
+
+## B. Closed cycles have one shared graph-gap frequency
+
+See
+\[
+\texttt{adversarial-verifier-cycle-shared-frequency-no-multiplicative-projector-gain.md}.
+\]
+
+For a \(2k\)-edge closed word,
+\[
+T
+=
+{1\over p}
+\sum_\xi
+\prod_i\widehat f_i(\varepsilon_i\xi).
+\]
+
+There is one physical closure equation and one shared \(\xi\).  Edgewise synthesis-normalized \(p^{-1}\) square-function gains cannot be multiplied; inverse synthesis returns the missing powers.
+
+The same holds for one physical Mellin holonomy: one shared \(\chi\), not one character per edge.
+
+Therefore longer weighted cycles add physical structure but do not create additional independent projectors.
+
+## C. A center-dependent Latin model saturates both signed four-word bounds
+
+See
+\[
+\texttt{adversarial-verifier-signed-latin-center-pair-simultaneous-sharpness.md}.
+\]
+
+Let \(G\) be cyclic of size \(N\), all record weights equal to \(\rho\), and for every center pair impose only
+\[
+x_1x_2x_3x_4=\Phi(r,\bar r),
+\]
+with arbitrary \(\Phi\).
+
+Then:
+
+- any three outer records uniquely determine the fourth in every position;
+- fixed first pair has exactly \(N\) compatible second pairs;
+- the complete center pair remains an orthogonal state;
+- the total weighted word mass is exactly
+\[
+N^5\rho^8
+=
+A^2J^3
+=
+N J^4.
+\]
+
+Thus both current signed upper branches are simultaneously sharp under all abstract completion/degree/center-label information currently used.
+
+A useful signed successor must be non-Latin/nonseparable across center pairs or exploit cancellation directly on the shared spectral diagonal.
+
+## D. Long necklaces: partial-sum scalar clique
+
+See
+\[
+\texttt{adversarial-verifier-necklace-partial-sum-scalar-clique.md}.
+\]
+
+For a fixed derivative word, put
+\[
+p_0=0,\qquad
+p_i=\delta_0+\cdots+\delta_{i-1}.
+\]
+
+If that word supports \(L\) genuine private codes, then for **every** two distinct partial-sum states
+\[
+p_i\ne p_j
+\]
+one has
+\[
+\boxed{
+R_{p_i-p_j}
+\ge
+M^{-o(1)}L/n^2.
+}
+\]
+
+So a heavy derivative word forces a complete original-scalar clique on all its distinct cross-anchor states.
+
+This sharpens main's statement that one partial-sum difference has high \(R\).
+
+## E. Long necklaces: one-/two-state words are paid on high dyads
+
+See
+\[
+\texttt{adversarial-verifier-necklace-two-state-high-dyad-payment.md}.
+\]
+
+A derivative word whose partial sums visit only \(\{0,D\}\) has only \(O_\ell(1)\) patterns for each \(D\), and
+\[
+N(\boldsymbol\delta)
+\le
+M^{o(1)}n^2R_D.
+\]
+
+Since
+\[
+\sum_DR_D\le n^4,
+\]
+all one-/two-state words contribute only
+\[
+M^{o(1)}n^6.
+\]
+
+Therefore they are target-scale whenever
+\[
+(U/n)^{2\ell-2}\ge n^3,
+\]
+equivalently
+\[
+U\ge n^{1+3/(2\ell-2)}.
+\]
+
+The surviving high-\(U\) heavy-word branch contains at least a genuine high-\(R\) triangle, and four states give a full \(K_4\)-type scalar clique.
+
+## F. Full necklace transition word survives audit
+
+Main \`ec03bd563621e8cf890550f48200722c5387ab60\` proves that
+\[
+L_j
+=
+\Xi_{j+1}-\Xi_j
+\in\mathbf Z^3,
+\qquad
+\Xi_j=(u_j-v_j,u_j^2-v_j^2,P(u_j)-P(v_j)),
+\]
+has a subpower fixed-word fibre.
+
+This verifier rechecked the key point:
+
+- adjacent four witness roots are all distinct;
+- therefore the four-root resultant product attached to one nonzero \(L_j\) is nonzero;
+- integer divisor patterns are subpower;
+- once one \(L_0\)-lift is chosen, the entire \(\Xi\)-stream is forced.
+
+Thus fixed complete transition word \(=M^{o(1)}\) codes is valid.
+
+The remaining issue is exactly the first-two-label startup support; \(t\) is recovered **after** \(L_0,L_1\) are exposed and cannot be used circularly to bound their menus.
+
+## G. Anchored five-root four-state singular locus is entirely fifth-scale
+
+See
+\[
+\texttt{adversarial-verifier-five-root-four-state-singular-fifth-scale.md}.
+\]
+
+For the anchored map
+\[
+(w,s)\mapsto(\tau,z),
+\]
+the singular factors are
+\[
+s=0,\qquad
+f'(w)=0,\qquad
+\alpha(w)=0,\qquad
+s^3=S(w).
+\]
+
+Each branch has only
+\[
+M^{o(1)}n
+\]
+target completions per fixed source quartet, after using the exact nonzero binary cubic-score divisor theorem and keeping the score-zero reflection family explicitly.
+
+Hence the entire singular contribution is
+\[
+\boxed{M^{o(1)}n^5}.
+\]
+
+All unpayable five-root mass therefore lies on the genuine regular two-dimensional \((\tau,z)\) code surface.
+
+## H. C4 Cayley/Ceva critical lanes remain genuinely live
+
+Main's new common Cayley-grid reduction was independently stress-tested.
+
+The algebraic identities are correct:
+
+- tangent-Ceva uses edge products of one-root Cayley variables;
+- switch-grid criticality uses the first Laurent modes \((\zeta,\zeta^{-1})\);
+- pure cube uses \((w,w^2)\).
+
+The earlier verifier sharpness remains relevant: five slopes determine the sixth but the Ceva locus is codimension one, not a short menu.
+
+Finite-field physical score-gradient stress also finds clean 12-distinct-root points on both critical hypersurfaces, so neither lane disappears by generic-position or root-collision cleanup.
+
+A valid count must use the exact integer score rows, six broad rooted books and hollow constraints.
+
+## Updated P0 order
+
+1. **Signed:** prove a genuinely non-Latin/nonseparable multi-edge contraction on the shared \((\xi,\chi)\) diagonal.  Another center-dependent closing relation is insufficient.
+2. **C4:** count/pay the unified Cayley-grid critical branches using exact score rows + rooted books + holes; codimension one alone is insufficient.
+3. **Long necklace:** exploit the new full transition word at startup, and on high dyads combine heavy-word partial-sum scalar cliques with the private-\(C_4\) machinery.
+4. **Five-root:** on the now-regular two-dimensional anchored code surface, find an independent prefix-known measurement or a true low-height selector; singular compression is exhausted.
+5. **Moving denominator:** universal factor is removed; pay the genuine two-sided rich modular-curve branch directly at one prime or supply an independent common-carrier probe bank for determinant exactification.
+
+The unrestricted scalar theorem remains **OPEN**.
