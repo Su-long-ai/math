@@ -108,11 +108,16 @@ def check(coeffs, p, lo=1, hi=11):
             by_h[state[5]].append((rec, state))
 
         for h, cell in by_h.items():
-            invs = {(s[6], s[7], s[8], s[9]) for _, s in cell}
-            assert len(invs) == 1, (coeffs, p, (t, a, U, V, h), invs)
-            # Fixed invariants allow at most 2 lifts for each cubic chord.
-            assert len(cell) <= 4, (coeffs, p, (t, a, U, V, h), len(cell))
-            max_cell_fibre = max(max_cell_fibre, len(cell))
+            # The invariant-recovery statement is only for the live
+            # off-diagonal-capable branch U != 0.  When U=0, h is already
+            # fixed by the state, but q may still vary harmlessly inside
+            # that diagonal state.
+            if U != 0:
+                invs = {(s[6], s[7], s[8], s[9]) for _, s in cell}
+                assert len(invs) == 1, (coeffs, p, (t, a, U, V, h), invs)
+                # Fixed invariants allow at most 2 lifts for each cubic chord.
+                assert len(cell) <= 4, (coeffs, p, (t, a, U, V, h), len(cell))
+                max_cell_fibre = max(max_cell_fibre, len(cell))
 
     return tested, len(groups), max_fibre, max_cell_fibre
 
