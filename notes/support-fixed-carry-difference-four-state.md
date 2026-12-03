@@ -59,6 +59,21 @@ For a bank \(\mathcal P\) with \(|\mathcal P|=n^{2-o(1)}\), all \(p=n^{2-o(1)}\)
 \]
 Exactly equal integer pair scores contribute at most \(M^\epsilon n^2\) per \(p\), by the same divisor bound. Each nonzero polynomial-height score difference has only \(O_P(1)\) prime divisors in this range. Thus Markov makes \(D_2(p)\le M^\epsilon n^2\) typical (with independently shrunken exponents and the bank's subpower losses); the definition of bad primes can use the full root set before choosing the actual records. This is **not** an argument that a marked weighted lower survives deletion of the bad primes. One must be permitted to prescribe a typical subbank in the original high-band prime inverse or prove retention on the already selected primes. Similarly this argument does not change the small-prime regime.
 
+
+### Prescribe the typical bank before the original A01 test
+
+The source of the precise real orthogonality is [the original single-prime inverse, “One Parseval average, rather than another residue conditioning”](https://github.com/Su-long-ai/math/blob/main/notes/one-prime-ell2-heavy-mass-inverse.md), not the later modular three-code average. On its admissible band \(\lambda\ge n^{-\sigma},\ \sigma<1/5\), it first fixes one split giving a **common** real high set \(E'\) and then works pointwise in \(\alpha\in E'\) for every native usable prime. The original root/score deletion is typical by true-divisor counting. In particular the order can be: fix the split and \(E'\); intersect the bank with the independently predeclared \(D_2\)-typical set (both deletions are typical); then build the actual \(V_p\). No claim that typical deletion is free is needed after a coefficient or prime was individually selected by its carry. The smooth-feature cleanup is also per-prime pointwise, paid by the same fixed small prime-range constant.
+
+For \(N\) remaining primes let \(V_p(\alpha)=\sum_{t\ne0} b_{p,t}e(\alpha t)\) be that actual real walk after its pointwise paid masks. If the high-band contribution is \(n^{5+\delta-o(1)}\), then its pointwise \(V_p\gg\lambda^4\) on the common \(E'\) gives
+\[
+ N^2\lambda^8 |E'|\ll \int_0^1\left|\sum_p V_p(\alpha)\right|^2d\alpha
+       =\sum_{t\ne0}\left|\sum_p b_{p,t}\right|^2
+       \ll \sum_{p,t}|b_{p,t}|^2\le \sum_{p,t} W_p(t)^2.       \tag{3}
+\]
+The middle inequality uses the bounded number of actual bank divisors of \(t\); \(b_{p,t}\) is the signed sum and \(W_p(t)\) its exact positive majorant on the same records. The high-band restriction is used only in the leftmost **lower** bound; the middle identity is ordinary full-circle Parseval. At fixed/subpower ratio this yields \(n^{1+\delta-o(1)}\) positive same-carry mass on a bank whose every prime satisfies the fixed-\(d\) estimate. It still provides no bound on its code-support loss. At polynomially small \(\lambda\) the same bank estimate for \(D_2\) includes \(\lambda^{-4}\), not a subpower.
+
+The count in this note is also valid over \(\mathbb Z/m\mathbb Z\) for composite \(m\), since (1)–(2) and the uniqueness of \(D=C+\tau\) are unchanged. In the [padded independent two-prime inverse](support-padded-all-density-dual-prime-inverse.md), §§1, 5, prescribe \(D_2(m)\ll n^{2+o(1)}\lambda^{-4}\) on its \(m=pq\) labels before the true common-band lower bound, by the identical true-divisor average. The marked composite walks have weights \(\le n^{-2}/A_*\), where \(A_*=\lceil n^2/L\rceil\), \(L\asymp\lambda^4n^2/D\); both weights give an additional \(A_*^{-4}\) in the squared correlation. Thus at fixed/subpower ratio the count directly applies to the same doubly marked octuples. For polynomially small \(\lambda\) this crude \(D_2^3\) estimate combined with the padding costs at most \(\lambda^{-12}\lambda^{16}=\lambda^4\), up to subpowers: the squared projected fixed-\(d\) normalized bound is \(n^{-2+o(1)}\lambda^4\) per typical composite label with its **padded** weights, not a bound on the positive same-carry mass. This composite statement is a count, not an assertion of finite-field Mellin identities over a non-field.
+
 ## Exact Fourier interface, not Jensen
 
 For single-state phases \(\eta_e\) of modulus at most one set
