@@ -158,21 +158,37 @@ simultaneously. The next theorem must therefore couple the scalar tetrahedron
 to several rooted raw-moment books, the common four-star incidence, actual
 integer/cubic secants, or the variable horizontal Lai--Wu coordinate.
 
-### S5 — long private necklaces: consecutive-turn operator, not local hollow incidence
+### S5 — long private necklaces: hole-derivative transport
 
 The book-light sector is paid, and the unresolved codes are simultaneously
-high-book on both translated root rosters. Each turn is a true two-book
-hollow corner, but a Singer perfect-difference countermodel shows that
-two huge proper books plus a genuine missing fourth corner can still define
-a macroscopically dense one-turn transition relation. Therefore the target
-operator-norm saving cannot come from local hollow incidence or chord
-thinness alone. It must use the deterministic transport
+high-book on both translated root rosters. A local two-book hollow turn can
+be dense, as the Singer model shows, but that countermodel does **not**
+survive the full private cycle.
+
+Writing
 \[
-c_{i+1}=c_i-H_i+G_{i+1},
+\eta_i=c_i-H_i-G_i\notin V
 \]
-actual integer/cubic secants across several consecutive turns, the two-shore
-scalar-weight cascade, or the genuine mixed witness moment word. Small-\(q\)
-moment congruences remain selection conditions until exactified.
+for the genuine missing corner, consecutive transport gives the exact new
+identity
+\[
+\boxed{H_{i+1}-G_i=\eta_i-\eta_{i+1}}.
+\]
+Equivalently the represented bridge mark satisfies
+\[
+G_i+\eta_i=H_{i+1}+\eta_{i+1}\in V.
+\]
+
+This creates a real dichotomy. If the hole derivatives
+\(\delta_i=\eta_i-\eta_{i+1}\) lie in a short exact menu of size \(K\),
+then after one shore roster and one root on the other shore are fixed the
+second roster has only \(O_{P,\ell}(K^\ell)\) lifts. If the derivatives are
+broad, one has many exact translations between two genuine cubic secant
+streams with both hole endpoints outside the full difference support.
+
+The next theorem should exploit this derivative word together with the
+two-shore high-book weights / private witness moments. A one-turn hollow
+incidence estimate remains insufficient.
 
 ### S6 — generic p-score-unit five-root supplier
 
