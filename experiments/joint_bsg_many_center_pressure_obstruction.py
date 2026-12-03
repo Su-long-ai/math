@@ -80,3 +80,50 @@ def fixture(K, q, p):
 if __name__ == "__main__":
     for args in ((11, 67, 61), (13, 53, 47), (17, 103, 101)):
         fixture(*args)
+
+# The second model uses the full product group, represented by the exponent
+# m in (m mod q, g^m mod q), not by a small multiplicative subgroup.
+def helical_fixture(K, q, p):
+    assert K > 7 and q > 8 * K and p != q and all(map(prime, (K, q, p)))
+    g = next(g for g in range(2, q) if len({pow(g, a, q) for a in range(q-1)}) == q-1)
+    group = lambda a: (a % q, pow(g, a, q))
+    assert len({group(a) for a in range(-2*K, 2*K+1)}) == 4*K+1
+    assert group(q*(q-1)) == (0, 1)
+    assert group(q-1) != (0, 1) and group(q) != (0, 1)
+    A = list(range(K))
+    A[1], A[4] = 0, 3
+    M = [[(A[r]*s*s + r*s) % K for s in range(K)] for r in range(K)]
+    total_pressure = 0
+    for d in range(-K + 1, K):
+        if not d:
+            continue
+        E = [(r, r+d) for r in range(K) if 0 <= r+d < K]
+        words = Counter()
+        maps = {}
+        for e in E:
+            r, v = e
+            B = [M[v][s]-M[r][s] for s in range(K)]
+            maps[e] = B
+            words.update(B[s]-B[t] for s in range(K) for t in range(K))
+            if A[r] != A[v]:
+                assert len({(p*(s-t), group(B[s]-B[t]))
+                            for s, t in permutations(range(K), 2)}) == K*(K-1)
+        pressure = sum(x*x for x in words.values())
+        ideal = len(E)**2 * K**3
+        assert ideal <= 4*pressure and pressure <= 2*ideal
+        total_pressure += pressure
+        for e, f in permutations(E, 2):
+            A1, A2 = maps[e], maps[f]
+            exact = Counter((A1[s]-A2[t],p*(t-s))
+                            for s in range(K) for t in range(K))
+            if all(A[r] == A[v] for r, v in (e, f)):
+                assert all(10*max(x for (a, U), x in exact.items() if a % K == b) >= K
+                           for b in range(K))
+            else:
+                assert len({a % K for (a, U), x in exact.items() if x > 2}) <= 1
+    print(f"helical K={K}, q={q}, p={p}, g={g}, pressure={total_pressure}")
+
+
+if __name__ == "__main__":
+    for args in ((11, 89, 83), (13, 107, 103), (17, 137, 131)):
+        helical_fixture(*args)
