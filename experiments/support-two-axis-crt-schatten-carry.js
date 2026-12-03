@@ -31,4 +31,9 @@ for(const [r,s] of [[0,0],[5,2],[11,3]]) {
  const root=z(u,r,s),other=mul(root,root);
  assert(Math.max(Math.abs(transform[0]-other[0]),Math.abs(transform[1]-other[1]))<1e-6,"actual two-dimensional convolution identity");
 }
-console.log(JSON.stringify({p,q,n:roots.length,rawCRTZeroCarry:direct,strictBothAxes:off,numberOfCarryFrequencies:polynomial.size}));
+const first=[3,5,6,7],second=[2+m,11,14,16];
+const up=a=>P(a[0])+P(a[3]),dn=a=>P(a[1])+P(a[2]);
+const fake=(up(first)-dn(first))-(up(second)-dn(second));
+assert(fake!==0 && fake%m===0,"false shifted rectangle retains masks but lies on nonzero Fourier carry");
+assert(mod(up(first)-up(second),q)===0 && mod(up(first)-up(second),p)!==0,"false source still transverse");
+console.log(JSON.stringify({p,q,n:roots.length,rawCRTZeroCarry:direct,strictBothAxes:off,numberOfCarryFrequencies:polynomial.size,nonzeroFalseCarry:fake}));
