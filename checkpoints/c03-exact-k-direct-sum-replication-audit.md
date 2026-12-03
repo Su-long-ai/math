@@ -2,7 +2,7 @@
 
 **Branch:** \`research/c03-normalization-audit\`  
 **Issue:** #24  
-**Status:** PROVED normalization/operator audit answering the C01 exact-K question. Scalar eighth remains OPEN. C01 checkpoint 09 independently confirms the same incidence-copy obstruction. C04's later pair-code codegree specialization was retracted; §8 below records the corrected interface.
+**Status:** PROVED normalization/operator audit for an arbitrary glued endpoint vector. Scalar eighth remains OPEN. C01 checkpoint 09 independently confirms the same incidence-copy obstruction. **2026-12-03 successor note:** C01 checkpoint 11 later avoids this local copy cost for the actual physical rank-one coefficient by keeping the two moving pair variables separate on the exact anti-diagonal; the present checkpoint remains the correct warning for any argument that glues them first.
 
 C01 now asks whether the exact quotient lift
 \[
@@ -353,7 +353,9 @@ M^{o(1)}\frac n{GH}.
 }
 \]
 
-**NEXT**
+**UPDATED FRONTIER.** C01 checkpoint 11 has now removed the local fan for the actual rank-one coefficient. The remaining loss is its global one-transition row energy, one factor (n) above target after positive summation. Therefore the following determinant-square-function target applies only to approaches that re-glue the endpoint variables; it is no longer the preferred successor for the physical rank-one route.
+
+**ORIGINAL NEXT**
 Use the exact symplectic formula
 \[
 K=A_0B_1-A_1B_0
