@@ -977,3 +977,62 @@ On the common-boundary return theta:
 - \(m\ge9\): continue exact jet classification only if it feeds a real operator/cycle step.
 
 Use higher return coefficients as deterministic conflict colours unless their spectral placement is proved.
+
+
+## 2026-12-03 handoff — character-typing no-go + rooted native Bessel
+
+Read first:
+- `checkpoints/c05-row-carry-b09-commutation.md`;
+- `notes/integrator-a03-vs-opposite-first-phase-typing-no-go.md`;
+- `checkpoints/c01-a03-opposite-quotient-holonomy-gauge-no-go.md`;
+- `checkpoints/c01-fixed-character-shift-angular-row-book.md`;
+- `notes/integrator-rooted-native-split-product-fibre.md`;
+- `checkpoints/c02-critical-joint-label-sidon-threshold.md`.
+
+### Do not reopen / do not use
+
+- exact record-level (t) as an endpoint copy coordinate: **paid** by the legitimate chord-carry Fourier gauge;
+- (W_square) = vertex gauges × opposite first-phase product: **false**;
+- (W_square) = vertex gauges × any natural opposite quotient-holonomy product/conjugate: **false**;
+- a second independent (p^{-1}) from the same rooted ((zeta,
+u)) relative-label space: **normalization-sharp no-go** at the Sidon threshold.
+
+### P0 — fixed-character, fixed-shift cross-row synthesis
+
+A centered cross-row power excess already localizes to
+[
+(chi_*,	au_*),qquad chi_*
+e1,
+]
+with a polynomial angularly coherent original-row-pair book.
+
+Keep the real A03 kernel
+[
+chi_*(W_square)
+=
+chi_*(-Delta ADelta B).
+]
+Do not substitute a B09 phase kernel for it.
+
+The next operator theorem should either:
+
+1. factor the true (W_square)-retaining middle kernel through the legitimate row/cofactor **vertex** Bessel maps at fixed ((chi_*,	au_*)), with no new edge-copy map; or
+2. exhibit the first unavoidable copy map and its exact norm.
+
+### P0 — critical fixed-center/fixed-boundary branch
+
+Once (q_*) and the physical boundary are fixed, the true native label
+[
+(Delta C,Delta ADelta B),qquad Delta ADelta B
+e0,
+]
+has only (M^{o(1)}) physical outer-record fibre and a Hilbert-valued Bessel norm (M^{o(1)}).
+
+This is the correct scalar character coordinate:
+[
+W_square=-Delta ADelta B.
+]
+
+Thus the clean-core critical book is already near-rainbow in the actual A03 native label. The next task is **relative/two-port synthesis of two near-rainbow native ports under the same physical character**, not another single-port fibre theorem.
+
+Any use of a new relative label must be checked against C02's Sidon-threshold warning before counting it as an additional power saving.
