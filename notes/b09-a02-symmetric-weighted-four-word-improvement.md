@@ -1,5 +1,8 @@
 # B09/A02 symmetric weighted four-word — CP33 improves \(J_t^2A_t^3\) to \(J_t^3A_t^2\), and this is sharp from three-edge completion alone
 
+> **Frontier note (2026-12-04): independent rederivation/audit only.**  
+> This checkpoint is equivalent in exponent and mechanism to main-line C04 checkpoint 37, `notes/c04-symmetric-completion-weighted-loomis-whitney.md`. It is retained on this branch as an independent normalization/weight audit, **not** as a new main-line advance.
+
 **Status: PROVED weighted one-character trace upgrade + sharp abstract no-go. Scalar eighth remains OPEN.**
 
 This checkpoint takes the exact scalar typing from C04 checkpoint 36 and uses
