@@ -108,3 +108,24 @@ The same geometry can be phrased as a fixed **two-shape menu modulo \(R'\)**. On
  \tau[3s^2 E_1(v)+3s\tau E_2(v)+\tau^2 E_3(v)+\kappa E_1(v)]=t\pmod {R'} .
 \]
 \(E_1(v)\) is a unit if the original ordinary sign-pair sum difference was taken to be a unit. These are actual modular raw-root shape classes, not a physical affine plane of integer roots.
+
+## Native-\(q\) fixed displacement upper, all carries and depths together
+
+The optional **actual globally injective** \(q\)-mask from [the positive typical-pair supplier](support-native-transverse-excess-at-typical-prime-pairs.md) gives a stronger fixed-displacement cap than the small-prime jet. Use the already supplied masked lower on each chosen typical pair; this is not an assertion that an independently chosen mask preserves individual unmasked octuples. All eight roots are endpoint-private and in one actual root-injective \(B_q\), so \(q\nmid u_i\) in every physical slot. No inert-permutation assumption is needed here.
+
+Fix the full actual displacement \(u=y-x\) and this one \(q\), in normalized \(P(z)=z^3+\kappa z\) coordinates. On either of the two original shores the condition \(q\mid H\) is a binary quadratic congruence
+\[
+ 3\sum_{\text{shore}}u_i (x_i+u_i/2)^2+
+ \sum_{\text{shore}}(u_i^3/4+\kappa u_i)\equiv0\pmod q .
+\]
+For each chosen actual first root in that shore the congruence fixes at most two residues for the other, since its leading quadratic coefficient is a unit. The same actual mask contains at most one root per raw residue, so \(\ll n\) actual base pairs on either shore. A known shore fixes exact \(H\); completing the other uses a binary homogeneous centered quadratic norm with a fixed constant. Whenever this latter norm is nonzero the uniform norm/divisor bound gives \(M^\epsilon\) completions.
+
+If **both** centered quadratic shore norms vanish, then the exact equality of native increments forces
+\(\sum_i e_i(u_i^3+4\kappa u_i)=0\). This exception costs \(M^\epsilon n^5\) over the global positive inventory, still carrying the original native \(p,t,H,q\). To verify it, remove any pair of direction coordinates having a zero signed pair subtotal of \(U^3+4\kappa U\): its factorization gives either a literal signed equality of the two displacement coordinates (fix source tuple and one mate, then complete a binary score; \(M^\epsilon n^5\)) or a fixed bounded list of two displacement coordinates (fix source tuple and complete its other two mates; \(M^\epsilon n^4\)). On the rest, choose a two-by-two partition with nonzero centered quadratic subtotal; such a partition exists because the four centered terms are nonzero and sum to zero. Fix the two corresponding actual chords (\(n^4\)); the other shifts have a fixed nonzero signed \(U^3+4\kappa U\) pair score, so are divisor-bounded, and the exact remaining nonzero quadratic norm then fixes their centered bases at the same cost. Native primes attach by their ordinary bounded divisor multiplicity. For pure cubic this double-zero exception was already included in \(C=0\).
+
+After removing that uniformly paid case, choose the known shore so that the other one's exact quadratic norm is nonzero. Consequently
+\[
+ \#\{\text{true marked records with this }u,q,\ \text{all }t,H\}
+       \ll_\epsilon M^\epsilon n .
+\]
+This includes both nondeep and deep cases, does not need the fresh small prime, and is valid for every fixed cubic under the actual native mask. At a fixed \((p,q)\), if the geometry were to supply a short menu of at most \(n^{2+o(1)}\) such full physical displacements, this bound would pay it at \(n^{3+o(1)}\). No such global displacement menu follows from the known positive scalar excess.
