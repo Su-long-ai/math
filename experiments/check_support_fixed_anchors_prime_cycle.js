@@ -55,7 +55,10 @@ for(let i=0;i<2;i++){
 }
 const delta=scores[0]-scores[1]-scores[2]+scores[3];
 if(delta!==-217908701n)fail("unexpected additive rectangle");
-const result={K:String(K),scores:scores.map(String),alternating:String(delta),
+const vp=(x,p)=>{let n=0;while(x%p===0n){x/=p;n++;}return n;};
+const valuations=[...rows,...cols].map(p=>scores.map(b=>vp(b-a,p)-vp(b-d,p)));
+if(JSON.stringify(valuations)!==JSON.stringify([[1,1,0,0],[0,0,1,1],[-1,0,-1,0],[0,-1,0,-1]]))fail("unmarked prime divides another real shift");
+const result={valuations,K:String(K),scores:scores.map(String),alternating:String(delta),
   actualPrivateRoots:all.length,commonPrimeFanWidth:12,
   distinctProductSquareClasses:new Set(sq.map(String)).size,
   distinctProductCubeClasses:new Set(cb.map(String)).size};
