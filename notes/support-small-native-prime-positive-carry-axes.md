@@ -16,7 +16,7 @@ Set
  P_0=\min(c n^{3/2},c\lambda^4 n^2/D),\qquad
  B=\lceil n^2/P_0\rceil,
 \]
-where \(c>0\) is a sufficiently small absolute constant for the already fixed \(P\). Use primes in \([P_0/2,P_0]\), deleting a vanishing fraction as needed; their number \(N=P_0 n^{-o(1)}\), and \(P_0\ge n^{1+\delta-o(1)}\). The first endpoint can be replaced by any convenient smaller cap \(n^s\) with \(5/4<s\le3/2\): in that branch the pointwise deletion is already small by (1).
+where \(c>0\) is a sufficiently small absolute constant for the already fixed \(P\). Use primes in \([P_0/2,P_0]\), deleting a vanishing fraction as needed; their number \(N=P_0 n^{-o(1)}\), and \(P_0\ge n^{1+\min(\delta,1/2)-o(1)}\). The first endpoint can be replaced by any convenient smaller cap \(n^s\) with \(5/4<s\le3/2\): in that branch the pointwise deletion is already small by (1).
 
 For each native \(p\), delete score-colliding roots before choosing any roles or first row. In depressed coordinates one may delete whenever two distinct roots have equal **or opposite** scores modulo \(p\), so avoiding opposite root residues as well. Indeed polynomial-height nonzero signed score differences/sums have bounded overlap across the bank; the exact sums cannot be zero on the chosen tail. Hence for every typical \(p\) this removes at most \(b_p\le n^{2+o(1)}/P_0\) roots, simultaneously with the two typical moments below. Already injective, the selected root bank loses at most \(O_P(1)\) more roots to any needed bounded list of bad raw residues. Let \(\mu=1_E/|E|\). For the actual deleted root polynomial \(\mathscr B_p\), binary divisor fourth and Hölder give
 \[
@@ -40,7 +40,7 @@ Thus for each retained typical \(p\), the genuine signed \(V_p\), with t-coeffic
  =\sum_{t\ne0}\left|\sum_p b_p(t)\right|^2
  \ll \sum_{p,t\ne0}W_p(t)^2.                                  \tag{4}
 \]
-The first inequality is Cauchy against the original \(1_E\); only the full-circle identity forces exact same \(t\). Since \(W_p(t)\le m_p(t)/(n^2B)\) for the genuine marked record count \(m_p(t)\), (1) and (4) force at least \(n^{5+\delta-o(1)}\) true ordered octuples of two exact-equal-carry records, after the bounded repeated-prime charge. The shared-eight-root exceptional coincidence sector is already below this threshold by choosing five remaining physical roots and solving the last cubic, or using the identical known repeat-sector count when signs agree. None of these steps introduces a new synthetic first-prime label.
+The first inequality is Cauchy against the original \(1_E\); only the full-circle identity forces exact same \(t\). Since \(W_p(t)\le m_p(t)/(n^2B)\) for the genuine marked record count \(m_p(t)\), (1) and (4) force at least \(n^{5+\delta-o(1)}\) true ordered octuples of two exact-equal-carry records, after the bounded repeated-prime charge. The shared-eight-root exceptional sector is below this threshold: an opposite-sign shared root costs (n E_6) after cancellation, and a same-sign shared root replaces two single phases by (F_A(2\alpha)), so costs at most (n\int|F_A|^6) by its pointwise bound. Here (n E_6\ll D n^5); these positive counts use the unweighted root polynomial after removing masks. None of these steps introduces a new synthetic first-prime label.
 
 ## 2. Two positive zero axes can be deleted at raw fifth scale
 
@@ -60,7 +60,7 @@ Hence the union of both axes has total raw size \(\ll N n^{3+o(1)}B\ll n^{5+o(1)
 
 ## 3. One nonlinear genuine difference graph, even prescribed at each exact \(p,t\)
 
-On one shore write \(f_{p,t}(C,A)\) for the nonnegative mass of true records with that exact \(t\) and upper-pair code. For each fixed \(C,A\) the actual \(U\)-fibre is at most six: eliminate the product of the two roots via the quadratic potential, obtaining a cubic in their sum, then at most two orderings. This is the standard [three-code fibre calculation](a01-modular-three-code-dual-hyperbola.md) with \(p\nmid 6a\); residue injection makes it physical. After fixing \(U\), the true opposite-pair score gives at most \(D\) possibilities. Thus the raw \(f_{p,t}\) has pointwise cap \(6D\), or the normalized one cap \(6D/(n^2B)\).
+On one shore write \(f_{p,t}(C,A)\) for the nonnegative mass of true records with that exact \(t\) and upper-pair code. For each fixed \(C,A\) the actual \(U\)-fibre is at most six: eliminate the product of the two roots via the quadratic potential, obtaining a cubic in their sum, then at most two orderings. This is the standard [three-code fibre calculation](https://github.com/Su-long-ai/math/blob/research/a01-signed-dispersion/notes/a01-modular-three-code-dual-hyperbola.md) with \(p\nmid 6a\); residue injection makes it physical. After fixing \(U\), the true opposite-pair score gives at most \(D\) possibilities. Thus the raw \(f_{p,t}\) has pointwise cap \(6D\), or the normalized one cap \(6D/(n^2B)\).
 
 Suppose a polynomial \(G_{p,t}\in\mathbb F_p[X]\) with \(2\le\deg G_{p,t}\le D_0\) is supplied at each fixed \(p,t\), before the unknown pair is chosen. Then the true same-\(t\) mass satisfying \(\sigma_A=G_{p,t}(\tau)\) is the positive Cayley correlation of \(f_{p,t}\) along the graph \((z,G_{p,t}(z))\). On every nonprincipal Fourier character this graph has eigenvalue of modulus \(\le(D_0-1)\sqrt p\) by [Weil's complete one-variable polynomial additive character bound](https://doi.org/10.1073/pnas.34.5.204); for zero coefficient of \(G\) the nonprincipal linear character sums to zero. The degree is unchanged for any nonzero coefficient of \(G\), and \(p>D_0\). On the principal character the eigenvalue is \(p\). Therefore for the raw mass at this \(p,t\) the upper is
 \[
@@ -68,7 +68,14 @@ Suppose a polynomial \(G_{p,t}\in\mathbb F_p[X]\) with \(2\le\deg G_{p,t}\le D_0
        +O_{D_0}(\sqrt p\,\|f_{p,t}\|_2^2)
  \ \ll\ \frac{m_p(t)^2}{p} + n^{o(1)}\sqrt p\,m_p(t).         \tag{5}
 \]
-The same argument applies to the lower shore. The principal term in (5) sums to \(\ll P_0^{-1}E_8(P,A)\) by the bounded overlap of \(p\mid t\), and already \(E_8\le n^4E_4\ll n^{6+o(1)}\) by the pointwise \(|F_A|\le n\). The second term sums to \(\ll N\sqrt {P_0}n^{2+o(1)}B\ll n^{4+o(1)}\sqrt {P_0}\) since the total actual state count at \(p\) is bounded by \(D_2(p)\). Thus a subpower menu of such nonlinear graphs per \(p,t\) is paid at the raw fifth scale. No statement is made for a graph chosen after the unknown two records, or a nonconstant linear graph whose Fourier transform instead has a large exceptional line.
+The same argument applies to the lower shore. In particular let \(L\) be a uniform upper bound for the number of graphs prescribed for each literal pair \(p,t\) after the true root/role/record sets are frozen, but before the two unknown records under comparison are chosen. The choice may depend on \(p,t\), on the whole frozen menu for that cell, or on data external to that comparison. It may not be a different fitting graph for each would-be pair. With \(S=\sum_{p,t\ne0}m_p(t)^2\), the raw bound summed over the specified graphs is
+\[
+ S_{\rm graphs}\ll_{D_0} \frac{L}{P_0}S
+                   +M^{o(1)}L\sqrt {P_0}\, n^4 .              \tag{6}
+\]
+Indeed the principal term is the actual \(S\), and \(\sum_{p,t\ne0}m_p(t)\ll n^4\) directly by \(p\mid t\) and bounded attachment of each nonzero true carry, independently of \(D_2\). This is stronger than evaluating all terms in separate worst-case prime arenas. The weighted analogue has principal term \((L/P_0)\sum W_p(t)^2\) and error at most \(M^{o(1)} L\sqrt{P_0}(n^2B)^{-1}\sum W_p(t)\), by the same pointwise cap.
+
+There are two useful ways to read (6). For an absolute raw fifth-scale cut use \(S\ll E_8\ll n^{6+o(1)}\) (the elementary \(n^4 E_4\) bound), and take \(L\le\min(P_0/n,n/\sqrt{P_0})\) up to subpowers. In particular at a usable \(P_0\asymp n^{4/3}\) this allows \(n^{1/3-o(1)}\) nonlinear graphs **per actual \(p,t\)**. If instead deleting a negligible fraction of the already extracted genuine super-fifth reservoir \(S\ge n^{5+\delta-o(1)}\), absorb its own principal term whenever \(L/P_0\) is power-small, and take \(L\le n^{1+\delta-\eta}/\sqrt{P_0}\) for any fixed \(\eta>0\) for the other term. That use does not need the external crude \(n^6/P_0\) majorant. Linear graphs are not a Weil-saving case; their Fourier transform has a large exceptional line. The estimate still does not supply a small graph cover of the entire physical off-axis population.
 
 ## 4. Projected four-state norm: correct remaining price
 
