@@ -1,5 +1,7 @@
 # C04 checkpoint 01 — B03-refined weighted codegree/C4 dichotomy
 
+> **2026-12-03 supersession.** Checkpoint 06 (`notes/c04-canonical-pair-code-global-codegree-repair.md`) removes the cross-anchor caveat below. The safe global refined state is now the canonical two-representative code `(a,U0,V0,U1,V1)`, whose physical fibre is independently proved `<=4` across all anchors. Therefore the abstract lemma in this file has a valid global specialization with `Delta=4` on the cleaned p-unit branch. The older fixed-anchor specialization is retained below only as the audit trail; no anchor-free **single-label** B03 theorem is assumed.
+
 **Status.** PROVED abstract weighted codegree/C4 lemma, instantiated only with the **main-integrated fixed-anchor B03 fibre**. This does **not** close the projected-fibre off-diagonal energy. It reduces a fixed-anchor refined codegree excess to genuine \(C_4\) mass while preserving the original row normalization by square-root weights. Cross-anchor aggregation remains OPEN.
 
 ## 1. Inputs and scope
