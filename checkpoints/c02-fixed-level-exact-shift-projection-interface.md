@@ -1,3 +1,6 @@
+> **CORRECTION / SUPERSEDED by `c02-exact-shift-beta-zero-correction.md`.**
+> The statement below that the original real \(\alpha\)-integration separates exact \(\Delta T\) inside one fixed scalar level is false. After fixing \(t\), the outer/inner switching phases are \(-\Delta T,+\Delta T\) at the same \(\alpha\) and cancel identically. A02's exact-shift Parseval uses an auxiliary variable \(\beta\); the physical same-level coefficient is precisely \(\beta=0\). The exact-shift arithmetic bound remains valid, but its insertion requires a separate zero-frequency transfer theorem. Use `checkpoints/c02-exact-shift-beta-zero-correction.md` as the current interface.
+
 # C02 checkpoint — fixed t and exact outer shift are both genuine pre-collapse coordinates
 
 **Issue:** #23  
