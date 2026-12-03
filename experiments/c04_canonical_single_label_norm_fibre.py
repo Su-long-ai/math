@@ -109,10 +109,10 @@ def check(coeffs, p, lo=1, hi=11):
 
         for h, cell in by_h.items():
             # The invariant-recovery statement is only for the live
-            # off-diagonal-capable branch U != 0.  When U=0, h is already
-            # fixed by the state, but q may still vary harmlessly inside
-            # that diagonal state.
-            if U != 0:
+            # off-diagonal-capable branch a != 1 and U != 0.  If a=1 or
+            # U=0, h is already fixed by the state, so variation of the
+            # remaining chord invariants stays inside an automatic diagonal.
+            if U != 0 and a != 1:
                 invs = {(s[6], s[7], s[8], s[9]) for _, s in cell}
                 assert len(invs) == 1, (coeffs, p, (t, a, U, V, h), invs)
                 # Fixed invariants allow at most 2 lifts for each cubic chord.
