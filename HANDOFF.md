@@ -676,3 +676,46 @@ Do not equate this raw unweighted off-diagonal term with A05's normalized covari
 - the distinction between a shared physical root and a shared graph/score-fiber vertex.
 
 Next proof subclaim: a weighted projected-fiber codegree bound for distinct \(s,s'\) on \(u+\kappa s=w\), with B01/B03 lift-pair colors and the A05 exact row weights. The 2D Lai–Wu divisor argument is for a fixed horizontal \(s\)-column and does not supply this transposed/projected-fiber estimate. A08.17/A08.20 show that fixed direction or fixed lift pair can each support linear mass, so only a superlinear-cycle or aggregate bound can close the gap.
+
+
+## 2026-12-03 handoff — after first C-pool integration
+
+Read first:
+- `notes/c01-support-refined-b09-a01-joint-operator.md`;
+- `notes/c02-projected-fiber-zero-j-resonance.md`;
+- `checkpoints/c03-normalization-ledger-checkpoint-01.md`;
+- `auxiliary/B09/checkpoint-12-phase-slice-summation-and-normalization-audit.md`.
+
+### What changed
+
+The B09/A01 phase-order problem is no longer the main obstruction. C01 proves that after the existing bounded-fibre coloring, restricting a B09 partial monomial unitary by the alternate A01 prime-color/anchor labels preserves contraction. The A01 one-anchor estimate is Hilbert-valued, so all B09 phase/code/lift coordinates may remain inside the coefficient vector. Do **not** first take positive Bessel endpoint energy and then try to recover A01 cancellation.
+
+C03 fixes the normalization ledger. For the displayed row covariance
+\[
+\mathcal Q_{\rm cov}=\sum_{g\ne h}\sum_{t\ne0}\frac{C_g(t)C_h(t)}{N_gN_h},
+\]
+the target before the explicit \(n^{-4}\) is \(n^{3+o(1)}\), not \(n^{5+o(1)}\). The \(n^5\) scale belongs to the raw scalar eighth. If normalized root coefficients are used, the \(n^{-4}\) has already been absorbed.
+
+C02 pays the entire endpoint-disjoint same-score branch
+\[
+J=4(R-R')-(k^2-k'^2)=0
+\]
+at \(M^\varepsilon n^5\). The direct projected-fiber remainder may therefore assume \(J\ne0\).
+
+### Exact main successor
+
+For C01/main, define the physical coefficient vector before positive Bessel collapse and compute
+\[
+\mathfrak F_{\rm row}=\sum_r\frac{|c_r|^2}{N_{g(r)}N_{h(r)}}
+\]
+with the **original** rows and one consistent root normalization. Express the endpoint-disjoint covariance as the output pairing/square norm of the alternate one-anchor aggregation acting on this vector. If \(\mathfrak F_{\rm row}\) is too large, dyadically isolate the first fan-load multiplicity responsible for the excess and attack that multiplicity; do not return to phase-slice counting.
+
+For C02, work only on \(J\ne0\) and seek an independent arithmetic label that turns the exact quotient
+\[
+\frac{3J}{h-h'}=(h+h')(h^2+h'^2)+4\kappa(h+h')-4D
+\]
+into a genuine divisor/incidence restriction rather than a tautology.
+
+### C04 warning
+
+Do not use C04 checkpoint 01's current statement that a fixed anchor-free B03 full label \((k,m,U,V)\) has global fibre \(M^{o(1)}\). Current B03 proves fixed \((w,k,m,U,V,t)\) fibre \(\le4\), rooted local multiplicity \(\le4\) per prescribed graph slot, and only an \(O(n)\) global bound when the anchor moves. C04 must retain an anchor in its refined state (or pay the true global factor) before integration.
