@@ -41,8 +41,16 @@ reference-column menu \(J(E)\), with \(|J(E)|\ge n^{\delta/2}\) and
 \(L(E,j_0)\ge n^{\delta/2}\) for every \(j_0\in J(E)\).
 
 Some one reference column belongs to the menus of
-\(\gg n^{1+\delta-o(1)}\) different \(E\)'s. The graph on the actual roots
-formed by these \(E\)'s is simple (a pair has only one cell). It admits
+\(\gg n^{1+\delta-o(1)}\) different \(E\)'s. Before using this column, first
+separate its reference arms from all selected interior pairs by a true
+two-role random colouring of the roots. On each edge its common-column
+arm and its interior pair are disjoint, since an eligible strict rectangle
+exists. Both pairs receive the required separate roles with probability
+\(2^{-4}\), so one restriction keeps a constant fraction of the edges.
+This restriction concerns only the arm at the chosen reference column;
+it does not impose a new filter on the other menu options.
+The graph on the actual roots formed by the retained \(E\)'s is simple
+(a pair has only one cell). It admits
 true simultaneous row/column-rainbow \(2k\)-cycles for a fixed
 \(k>1/\delta\), counted edge-disjointly as in §2 of the cited anchored
 cycle theorem, using the conflict relation "same row or same column."
@@ -60,9 +68,14 @@ J(E_\ell)\) is the cell \((i_\ell,j_0)\); its literal score is denoted
 \(a_\ell(j_0)\). Different \(j_0\)'s within this same row have different
 score residues mod \(q\), thus different literal values, and all these
 pairs in a row are physically disjoint. Delete the \(O_k(1)\) arms
-meeting the fixed interior vertices. Colour every other actual root
-independently in \(2k\) roles. For menu \(\ell\), retain only pairs whose
-two roots both have role \(\ell\). Within each menu these pair events
+meeting the fixed interior vertices. The specific arms in the common
+reference column are fully private (that column is a matching and
+its arms have the first frozen role), so preassign the roots of each
+of these arms the role of its edge, and discard any *other* option
+meeting one of these reserved arms, costing only \(O_k(1)\) options
+per row. Colour every nonreserved actual root independently in \(2k\)
+roles. For menu \(\ell\) retain also the other pairs whose two roots
+both have role \(\ell\). Within each menu these pair events
 are independent by its row matching. Chernoff and a union bound over
 the fixed \(2k\) roles show there is one colouring retaining
 \(\gg_k n^{\delta/2}\) choices in **each** menu. Pairs in different retained
@@ -83,9 +96,8 @@ completion pairs. This argument is unaffected by repeated reference
 columns across choices. It uses an actual clean pair array and all
 the choices are from the original exact positive rectangles.
 
-With a fixed common reference column in all the menus before
-role-colouring (or by a separate physical colour choice keeping those
-specific arms), its old exact voltage has
+Using the fixed common reference column now retained in all the menus,
+its old exact voltage has
 \(\gg_k n^{k\delta-o(1)}\) genuinely disjoint-in-each-diagram completions:
 its \(2k\) anchor rows may be independently chosen with
 \(\gg n^{\delta/2}\) possibilities each. Varying only the anchor rows
