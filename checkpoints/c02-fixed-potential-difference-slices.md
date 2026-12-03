@@ -1,284 +1,315 @@
-# C02 checkpoint 02 — every fixed potential-difference slice has the Lai--Wu saving
+# C02 checkpoint 02 — nonzero potential-difference slices are fourth-scale
 
 **Issue:** #23  
-**Branch:** `research/c02-projected-fiber-energy`  
+**Branch:** \`research/c02-projected-fiber-energy\`  
 **Status:** PROVED. The scalar eighth remains open.
 
-This strengthens the earlier zero-(J) resonance cleanup on main.  The
-zero-(J) branch is not special from the energy point of view: **every
-fixed value of (J)** has a fixed-degree defect graph and therefore inherits
-the full Lai--Wu saving from the 2D diagonal moment.
+This strengthens the earlier zero-\(J\) resonance cleanup on main.  The key
+point is that the four-point resultant identity collapses one apparently
+four-root invariant to a quartic potential of the ordinary defect.  For
+\(J\neq0\), its difference also forces a divisor relation, improving a fixed
+\(J\)-slice all the way to the fourth scale at critical density.
 
 Throughout use the depressed cubic
-[
-P_kappa(x)=x^3+kappa x
-]
+\[
+P_\kappa(x)=x^3+\kappa x
+\]
 after the standard fixed affine change.
 
-## 1. Same-score block coordinates
+## 1. Same-score block coordinates and the quartic potential
 
-For an ordered four-root signed block
-[
+For an ordered signed block
+\[
 q=(x_1,x_2;y_1,y_2)
-]
+\]
 put
-[
-D(q)=P_kappa(x_1)+P_kappa(x_2)
-     -P_kappa(y_1)-P_kappa(y_2),
-]
-[
-h(q)=x_1+x_2-y_1-y_2,
-qquad
+\[
+D(q)=P_\kappa(x_1)+P_\kappa(x_2)
+     -P_\kappa(y_1)-P_\kappa(y_2),
+\]
+\[
+h(q)=x_1+x_2-y_1-y_2,\qquad
 k(q)=x_1^2+x_2^2-y_1^2-y_2^2,
-]
+\]
 and
-[
+\[
 R(q)=
 (x_1-y_1)(x_1-y_2)(x_2-y_1)(x_2-y_2).
-]
+\]
 
-For fixed (D,h), let
-[
-c_D(h)
-=
-#{q:D(q)=D, h(q)=h, q	ext{ in the retained block class}}.
-]
-Endpoint-distinctness and any other C02 deletions may be imposed; they only
-decrease all positive counts below.
+For fixed \(D,h\), let
+\[
+c_D(h)=
+\#\{q:D(q)=D,\ h(q)=h,\ q\text{ in the retained block class}\}.
+\]
+Endpoint-distinctness and any further C02 deletions only decrease the
+positive counts below.
 
 The exact four-point identity is
-[
-12R=h^4+4kappa h^2+3k^2-4Dh.
-	ag{1}
-]
-
-Define the single-block potential
-[
-Psi(q):=4R(q)-k(q)^2.
-]
-Then (1) gives the crucial collapse
-[
-oxed{
-Psi(q)=psi_D(h)
-:=rac{h^4+4kappa h^2-4Dh}{3}.
+\[
+12R=h^4+4\kappa h^2+3k^2-4Dh.
+\tag{1}
+\]
+Define
+\[
+\Psi(q):=4R(q)-k(q)^2.
+\]
+Then
+\[
+\boxed{
+\Psi(q)=\psi_D(h)
+:=\frac{h^4+4\kappa h^2-4Dh}{3}.
 }
-	ag{2}
-]
-Thus, once the scalar score (D) is fixed, the resultant-square
-combination (Psi) depends **only** on the ordinary defect (h).
+\tag{2}
+\]
+Thus on one scalar score \(D\), \(\Psi\) depends only on the ordinary defect
+\(h\).
 
-For a same-(D) pair (q,q'), write
-[
-J(q,q'):=Psi(q)-Psi(q').
-	ag{3}
-]
-The earlier main note treated (J=0).  We now keep an arbitrary prescribed
-integer (J_0).
+For a same-\(D\) pair \(q,q'\), write
+\[
+J(q,q'):=\Psi(q)-\Psi(q').
+\tag{3}
+\]
 
-## 2. The diagonal ((D,h)) energy is exactly a 2D cubic eighth subcount
+## 2. The \((D,h)\)-diagonal has the Lai--Wu saving
 
 Put
-[
-mathcal D_2:=sum_{D,h}c_D(h)^2.
-	ag{4}
-]
-
-A pair of signed blocks counted by one term (c_D(h)^2) satisfies
-[
-x_1+x_2-y_1-y_2=x'_1+x'_2-y'_1-y'_2
-]
-and the same equality for (P_kappa).  Rearranging gives a genuine
+\[
+\mathcal D_2:=\sum_{D,h}c_D(h)^2.
+\tag{4}
+\]
+A pair counted in \(c_D(h)^2\) rearranges to a genuine
 four-versus-four equality of first moments and cubic moments:
-[
+\[
 x_1+x_2+y'_1+y'_2
 =
 x'_1+x'_2+y_1+y_2,
-]
-and, after subtracting the common linear (kappa)-term,
-[
+\]
+\[
 x_1^3+x_2^3+(y'_1)^3+(y'_2)^3
 =
 (x'_1)^3+(x'_2)^3+y_1^3+y_2^3.
-]
-
-Hence (mathcal D_2) is a subcount of the 2D cubic (L^8) moment.
-At the critical scale (Masymp n^2), Lai--Wu therefore gives
-[
-oxed{
-mathcal D_2
-ll
-n^{5-sigma+o(1)},
-qquad
-sigma=rac1{23750}.
+\]
+Hence \(\mathcal D_2\) is a subcount of the 2D cubic \(L^8\) moment.  At the
+current critical scale \(M=n^{2+o(1)}\),
+\[
+\boxed{
+\mathcal D_2\ll n^{5-\sigma+o(1)},
+\qquad
+\sigma=\frac1{23750}.
 }
-	ag{5}
-]
+\tag{5}
+\]
 
-This uses no pointwise bound on (c_D(h)).
+As a first consequence, for any prescribed integer \(J_0\), the directed
+defect graph
+\[
+h\to h'
+\iff
+h\ne h',\qquad
+\psi_D(h)-\psi_D(h')=J_0
+\]
+has in- and out-degree at most four, because for fixed \(D,h,J_0\) the
+equation in \(h'\) is quartic.  Therefore
+\[
+A(J_0):=
+\sum_D\sum_{\psi_D(h)-\psi_D(h')=J_0\atop h\ne h'}
+c_D(h)c_D(h')
+\le 4\mathcal D_2
+\ll n^{5-\sigma+o(1)}.
+\tag{6}
+\]
+For \(J_0=0\), after removing \(h'=h\), the degree is at most three.
+This already reproves the old zero-\(J\) payment with a fixed-power saving.
 
-## 3. Fixed (J) gives a degree-four defect graph
+## 3. Nonzero \(J\) forces a divisor-many defect-shift menu
 
-Fix (D), (h), and (J_0).  By (2)--(3), a partner defect (h')
-must satisfy
-[
-h'^4+4kappa h'^2-4Dh'
+Now assume \(J\ne0\) and put
+\[
+\delta=h-h'\ne0.
+\]
+Subtracting (2) at \(h,h'\) gives
+\[
+\boxed{
+3J
 =
-h^4+4kappa h^2-4Dh-3J_0.
-	ag{6}
-]
-This is a genuine quartic polynomial equation in (h').  Therefore there
-are at most four integer values of (h').
+\delta\Big(
+(h+h')(h^2+h'^2+4\kappa)-4D
+\Big).
+}
+\tag{7}
+\]
+In particular,
+\[
+\boxed{\delta\mid 3J.}
+\tag{8}
+\]
 
-Equivalently, for every (D,J_0), let (G_{D,J_0}) be the directed graph
-on integer defects with
-[
-h	o h'
-iff
-h
-e h',
-quad
-psi_D(h)-psi_D(h')=J_0.
-]
-Then
-[
-Delta^+(G_{D,J_0})le4,
-qquad
-Delta^-(G_{D,J_0})le4.
-	ag{7}
-]
-For (J_0=0), after removing the diagonal (h'=h), the difference
-factors by (h-h'), so the off-diagonal degree is at most three.  Thus the
-argument below also reproves the old zero-(J) cut without a separate
-exceptional ((D,h)=(0,0)) analysis.
-
-## 4. Every prescribed (J)-slice inherits the full diagonal saving
-
-Let
-[
-A(J_0)
+Conversely, for fixed nonzero \(J\), one divisor
+\(\delta\mid3J\), and one value of \(h\) (so \(h'=h-\delta\)), equation
+(7) determines the common scalar score uniquely:
+\[
+\boxed{
+4D
 =
-sum_D
-sum_{h	o h'	ext{ in }G_{D,J_0}}
-c_D(h)c_D(h').
-	ag{8}
-]
-Using (2able a^2+b^2),
-[
-egin{aligned}
-A(J_0)
-&le
-rac12
-sum_Dsum_{h	o h'}
-igl(c_D(h)^2+c_D(h')^2igr)\
-&le
-4sum_{D,h}c_D(h)^2.
-end{aligned}
-]
-Together with (5),
-[
-oxed{
-A(J_0)
-ll
-n^{5-sigma+o(1)}
-qquad
-	ext{for every fixed integer }J_0.
+(h+h')(h^2+h'^2+4\kappa)-\frac{3J}{\delta}.
 }
-	ag{9}
-]
+\tag{9}
+\]
 
-For (J_0=0), the constant (4) may be replaced by (3), but the
-exponent is what matters.
+The polynomial height of \(J\) is \(M^{O(1)}\), so
+\[
+\tau(3|J|)=M^{o(1)}.
+\tag{10}
+\]
 
-This is stronger than the previous target-scale (J=0) payment:
-the entire fixed-potential-difference slice has the same fixed-power saving
-as the 2D diagonal theorem.
+## 4. A fixed \((J,\delta)\) slice is fourth-scale
 
-## 5. Any small menu of (J)-values is paid
+The fixed-\((D,h)\) block bound from the direct C02 divisor factorization is
+\[
+c_D(h)\ll M^{o(1)}n
+\tag{11}
+\]
+except at the single thick cell \((D,h)=(0,0)\), where
+\[
+c_0(0)\le n^2+M^{o(1)}n.
+\tag{12}
+\]
 
-For an arbitrary finite set (mathcal Jsubsetmathbb Z),
-positivity and (9) give
-[
-oxed{
-sum_{Jinmathcal J}A(J)
-ll
-|mathcal J|,
-n^{5-sigma+o(1)}.
+Fix \(J\ne0\) and one divisor \(\delta\mid3J\).
+There are only \(O(M)\) possible physical values of \(h\).  For each \(h\),
+equation (9) fixes \(D\), and the generic product is
+\[
+c_D(h)c_D(h-\delta)\ll M^{o(1)}n^2.
+\]
+Therefore
+\[
+\boxed{
+A(J,\delta)
+:=
+\sum_h
+c_{D(h)}(h)c_{D(h)}(h-\delta)
+\ll M^{1+o(1)}n^2.
 }
-	ag{10}
-]
+\tag{13}
+\]
+If one of the two cells is \((0,0)\), the other is nonexceptional because
+\(\delta\ne0\); the exceptional contribution is only
+\(M^{o(1)}n^3\), which is smaller than (13) at critical density.
 
-Consequently any menu
-[
-|mathcal J|le n^{sigma-o(1)}
-]
-is already at the scalar fifth scale (n^{5+o(1)}).
-
-In particular, if for some fixed (delta>0)
-[
-E_8^{m proj,off}ge n^{5+delta},
-]
-then after the already-paid diagonal/degenerate pieces are removed, the
-surviving endpoint-disjoint residual must realize at least
-[
-oxed{
-n^{sigma+delta-o(1)}
+Since \(M=n^{2+o(1)}\),
+\[
+\boxed{
+A(J,\delta)\ll n^{4+o(1)}.
 }
-	ag{11}
-]
-distinct nonzero (J)-values.
+\tag{14}
+\]
 
-This matches the effective-transverse-support inverse from C02 checkpoint
-01: a power excess must be broad both in the root-sum/ordinary-defect
-coordinate and in the exact potential-difference coordinate.
+## 5. Every fixed nonzero \(J\)-slice is fourth-scale
 
-## 6. Local breadth consequence
+Sum (13) over the divisor-many choices (10):
+\[
+\boxed{
+A(J)
+\ll
+M^{1+o(1)}n^2
+=
+n^{4+o(1)}
+\qquad(J\ne0).
+}
+\tag{15}
+\]
 
-For one fixed (D) and one anchor defect (h), the map
-[
-h'longmapsto J=psi_D(h)-psi_D(h')
-]
-has fibres of size at most four.  Hence any set (H) of (K) partner
-defects produces at least
-[
-oxed{K/4}
-	ag{12}
-]
-distinct exact (J)-values from that one anchor.
+This is a full power stronger than the generic fixed-\(J\) consequence (6).
+It is also stronger than the old \(J=0\) theorem, although the divisor step
+does not apply at \(J=0\).
 
-Thus a broad projected fiber cannot hide its transverse support inside a
-short exact potential-difference menu.  This is compatible with the B08
-linear matching controls: a linear matching may simply realize linearly
-many different (J)'s.
+Hence for any finite nonzero menu \(\mathcal J\),
+\[
+\boxed{
+\sum_{J\in\mathcal J}A(J)
+\ll
+|\mathcal J|\,n^{4+o(1)}.
+}
+\tag{16}
+\]
+In particular **any \(n^{1-o(1)}\)-size menu of nonzero \(J\)-values is
+already at the scalar fifth scale**.
 
-## 7. Relation to A02 natural-coordinate dispersion
+If for some fixed \(\eta>0\)
+\[
+E_8^{\rm proj,off}\ge n^{5+\eta},
+\]
+then, after the paid \(J=0\), diagonal, and degenerate pieces are removed,
+the survivor must realize
+\[
+\boxed{
+\#\{J\ne0:A(J)>0\}
+\ge n^{1+\eta-o(1)}.
+}
+\tag{17}
+\]
 
-A02 independently proves
-[
-N(DeltaSigma,DeltaTau)ll n^{4+o(1)}
-]
-for every prescribed natural-coordinate shift, so any menu of at most
-(n) such shifts is fifth-scale.  The present (J)-theorem is different:
-it uses only the scalar score (D), ordinary defect (h), and the
-resultant identity, and it imports the **power-saving** 2D diagonal bound
-instead of the three-moment fourth-scale bound.
+Thus the true counterexample regime is not merely “many \(J\)'s”: it is
+**superlinear exact potential-difference support**.
 
-A genuine power counterexample must therefore be simultaneously broad in:
-1. effective ordinary-defect support;
-2. exact (J)-difference;
-3. A02 natural-coordinate shifts, unless that branch has already been paid.
+## 6. Compatibility with the effective-support checkpoint
 
-This is the correct regime for a many-label/cycle theorem; no fixed-label
-or fixed-direction pointwise bound can close it.
+Checkpoint 01 writes each scalar fiber as
+\[
+F_D=\sum_hc_D(h),\qquad
+D_D=\sum_hc_D(h)^2,\qquad
+m_{\rm eff}(D)=F_D^2/D_D,
+\]
+so
+\[
+E_8^{\rm proj,off}
+=
+\sum_D(m_{\rm eff}(D)-1)D_D.
+\]
+The Lai--Wu bound pays \(m_{\rm eff}(D)\le n^\sigma\), and a fixed-power
+excess \(n^{5+\eta}\) forces a dyadic class with
+\[
+m_{\rm eff}(D)\ge n^{\sigma+\eta-o(1)}.
+\]
+
+The present theorem is an independent orthogonal breadth requirement:
+the same excess must also occupy \(n^{1+\eta-o(1)}\) distinct nonzero
+\(J\)-values globally.  Linear B08 matching controls are compatible with
+both conclusions; they do not approach the required superlinear
+\(J\)-support.
+
+## 7. Relation to A02/B03
+
+A02 gives another fourth-scale slice:
+\[
+N(\Delta\Sigma,\Delta\Tau)\ll n^{4+o(1)}
+\]
+for every prescribed natural-coordinate shift.  Consequently a power
+counterexample also needs \(n^{1+\eta-o(1)}\) such exact shifts unless that
+sector has already been paid.
+
+B03 gives \(M^{o(1)}\) physical lifts for a fixed-length clean path once its
+full exact turn vector is fixed.  The next useful bridge is therefore not a
+pointwise fixed-label theorem.  It is an aggregate statement showing that
+the simultaneous superlinear spread in \(J\) and in A02 natural shifts
+forces many distinct B03 turn vectors on one root-private cycle/theta
+carrier, or else creates a bounded-degree code collision already covered by
+A02.
 
 ## 8. Successor
 
-The next target is an aggregate theorem on the broad-(J) tail.
+Attack the **superlinear-\(J\) aggregate**, retaining first-prime and row
+weights when importing A01/A05 structure.
 
-A useful sufficient statement is that, after retaining the exact first-prime
-and A02/B03 labels, the total diagonal mass attached to (J)-support size
-(ge K) gains (K^{-1}) (or any fixed power strong enough to sum from
-(K=n^sigma)).  Equivalently, show that superlinear reuse across many
-different (J)'s forces a bounded-degree A02/B03 code collision or a
-root-private cycle with near-injective exact turn vector.
+A sharp falsifiable target is:
 
-Do **not** return to the already-closed (J=0) resonance.
+> In one endpoint-disjoint first-prime cell, if the row-normalized mass uses
+> \(n^{1+\eta}\) different nonzero \(J\)-values, then either its contribution
+> is already \(n^{3+o(1)}\) before the outer \(n^{-4}\) covariance
+> normalization, or a root-private fixed-length path family carries
+> \(n^{\eta-o(1)}\) distinct exact B03 turn vectors with a nonconstant A02
+> code.
+
+No such aggregate theorem is claimed here.  Fixed \(J\), fixed
+\((J,\delta)\), and \(J=0\) are now closed and should not be revisited.
