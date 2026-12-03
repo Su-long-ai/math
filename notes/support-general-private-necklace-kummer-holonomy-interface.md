@@ -1,65 +1,59 @@
-# General private necklaces: exact-score Kummer holonomy is a non-gauge long-word interface
+# General private necklaces: exact-score Kummer holonomy interface and the remaining one-power gap
 
 **Branch:** \`research/main-general-induced-necklace-code-budget\`  
 **Date:** 2026-12-04  
-**Status:** PROVED exact trace/holonomy interface; closure is conditional on the current C4 square-root Kummer norm and on a short holonomy menu. No claim that a general necklace has Ceva holonomy \(1\).
+**Status:** CORRECTED exact trace interface + no-go. A general necklace is not automatically Ceva. The current C4 \(O(n)\) Kummer norm alone still misses the long-necklace top-scale target by one factor \(n\).
 
-The local linear moment label of the preceding checkpoint is a useful
-fixed-word code, but its Fourier character is a gauge on a closed physical
-necklace.  The critical-point Kummer ratio from the current private-\(C_4\)
-branch supplies a genuinely nonlinear alternative.
+The local moment word
+\[
+\lambda_j=(\alpha_j,\beta_j)
+\]
+has divisor-thin fixed-label transitions, but its additive Fourier character is
+a gauge on a closed physical necklace.  The critical-point Kummer ratio from
+the private-\(C_4\) branch is genuinely nonlinear and therefore supplies a
+different interface.
 
-For every local score-additive transition
+For every score-additive physical transition
 \[
 e_j\longrightarrow e_{j+1}
-\quad\text{with physical companion }g_j,
+\quad\text{with companion }g_j,
 \qquad
 d_{j+1}=d_j+d(g_j),
 \]
-define the critical-point Kummer ratio
+define, on a modularly clean split Cayley chart,
 \[
 \boxed{
 \rho_j
 =
 \frac{Z_{g_j}-Z_{e_{j+1}}}
-     {Z_{g_j}-Z_{e_j}}
+     {Z_{g_j}-Z_{e_j}}.
 }
 \tag{1}
 \]
-on a modularly clean split Cayley chart.  The long-word holonomy is
+The long-word Kummer holonomy is
 \[
 \boxed{
-\mathcal H
-=
-\prod_{j=0}^{2\ell-1}\rho_j.
+\mathcal H=\prod_{j=0}^{2\ell-1}\rho_j.
 }
 \tag{2}
 \]
 
-Unlike the local linear label, (2) does not telescope in general.  The
-private-\(C_4\) Ceva identity \(\mathcal H=1\) is a special four-position
-critical relation and must not be imposed on an arbitrary induced necklace.
+The \(C_4\) tangent-critical Ceva identity \(\mathcal H=1\) is a special
+four-position geometric relation.  It is **not** a formal consequence of the
+score-additive transition equations and is not asserted for a general
+induced necklace.
 
-What is true is that fixing \(\mathcal H\) turns the long word into the same
-exact-score Kummer operator trace that appears in the \(C_4\) problem.
+## 1. Exact character trace
 
-## 1. Physical transition state spaces
-
-After a fixed role-colouring, let \(\mathscr E_j\) denote the actual ordered
-root-pair states allowed at witness position \(j\).  Keep the exact integer
-score
+After fixed role separation, let \(\mathscr E_j\) be the actual ordered
+witness-chord states at position \(j\), and \(\mathscr G_j\) the actual
+physical shore-chord role space.  Keep the exact integer score
 \[
 d_e=P(y_e)-P(x_e)\ne0
 \]
-and the critical-point Cayley label
-\[
-Z_e=z(x_e)z(y_e)
-\]
-at a split measuring prime \(p\asymp n\), away from the already-paid Cayley
-poles/collisions.
+and the Cayley pair label \(Z_e\).
 
-For a multiplicative character \(\chi\bmod p\), define the rectangular
-transition kernel
+For a multiplicative character \(\chi\bmod p\), define
 \[
 \boxed{
 K_{\chi,j}(e,f)
@@ -67,243 +61,207 @@ K_{\chi,j}(e,f)
 \sum_{\substack{g\in\mathscr G_j\\ d_g=d_f-d_e}}
 \chi\!\left(
 \frac{Z_g-Z_f}{Z_g-Z_e}
-\right),
+\right).
 }
 \tag{3}
 \]
-where \(\mathscr G_j\) is the actual physical shore-chord role space at
-transition \(j\).
+The score equation is over \(\mathbf Z\), not modulo \(p\).
 
-The score equation in (3) is an equality over \(\mathbf Z\), not a congruence.
-Every fixed nonzero score row has only \(M^{o(1)}\) actual root-pair lifts.
-
-The long-private root roles can be separated by a fixed random colouring at
-constant cost because all selected roots are distinct.
-
-## 2. Character-weighted long chains are exact trace products
-
-Expand
-\[
-\operatorname{tr}
-\left(
-K_{\chi,0}K_{\chi,1}\cdots K_{\chi,2\ell-1}
-\right).
-\tag{4}
-\]
-A term chooses an actual closed witness chain
-\[
-e_0,e_1,\ldots,e_{2\ell-1},e_{2\ell}=e_0
-\]
-and one actual physical companion \(g_j\) at every transition with the exact
-score transport
-\[
-d_{j+1}-d_j=d(g_j).
-\]
-Its character weight is exactly
-\[
-\prod_j\chi(\rho_j)
-=
-\chi(\mathcal H).
-\]
-Therefore
+Expanding the cyclic product gives
 \[
 \boxed{
 \operatorname{tr}
 \left(
-\prod_{j=0}^{2\ell-1}K_{\chi,j}
+K_{\chi,0}\cdots K_{\chi,2\ell-1}
 \right)
 =
 \sum_{\text{role-separated exact-score closed chains}}
 \chi(\mathcal H).
 }
-\tag{5}
+\tag{4}
 \]
+This identity is exact on the enlarged score-additive chain space.
 
-The trace contains a larger family than the actual private necklaces because
-it does not require the shore companions to stitch into the two translated
-root rosters and does not impose the off-cycle holes.  This enlargement is
-legal for the principal term and for any conditional absolute trace bound.
+The enlarged trace does not enforce the two physical translated rosters or
+the off-cycle holes.  Therefore it is an upper only after an absolute trace
+estimate; one must not drop those masks inside a complex signed sum and then
+use positivity.
 
-## 3. Fixed holonomy is detected by one character average
+## 2. Fixed holonomy character orthogonality does not itself save \(p\)
 
-For one nonzero target
-\[
-h_*\in\mathbf F_p^\times
-\]
-and on the modularly clean sector,
+For one \(h_*\in\mathbf F_p^\times\),
 \[
 1_{\mathcal H=h_*}
 =
 \frac1{p-1}
-\sum_{\chi\bmod p}
-\chi(\mathcal Hh_*^{-1}).
-\tag{6}
+\sum_{\chi\bmod p}\chi(\mathcal Hh_*^{-1}).
+\tag{5}
 \]
-Hence the number of physical long chains with fixed Kummer holonomy is
-bounded by
-\[
-\frac1{p-1}
-\sum_\chi
-\left|
-\operatorname{tr}
-\left(
-\prod_jK_{\chi,j}
-\right)
-\right|.
-\tag{7}
-\]
+The \(1/(p-1)\) normalization is cancelled by the presence of \(p-1\)
+nonprincipal characters if each is bounded separately.  Thus there is no
+automatic extra factor \(p^{-1}\) in the error term.
 
-This is a family-level measuring prime, chosen before the character average,
-exactly as in the current \(C_4\) Cayley-Ceva argument.
+This is the correction to the earlier version of this note.
 
-## 4. Conditional top-scale terminal from the C4 square-root theorem
+## 3. The C4 square-root norm alone is still short by exactly one \(n\)
 
-The current role-separated \(C_4\) P0 asks for
+The current role-separated C4 target is
 \[
 \boxed{
 \|K_{\chi,j}\|_{2\to2}
 \ll M^{o(1)}n
-\qquad(\chi\ne1)
+\qquad(\chi\ne1),
 }
-\tag{8}
+\tag{6}
 \]
-uniformly for arbitrary six role subsets, while
+with the Hilbert--Schmidt bound
 \[
 \|K_{\chi,j}\|_{HS}\ll M^{o(1)}n^2.
-\tag{9}
+\tag{7}
 \]
 
-If (8) is proved, then for every nonprincipal \(\chi\),
+Assuming (6), for every nonprincipal \(\chi\),
 \[
+\begin{aligned}
 \left|
 \operatorname{tr}
 \left(
-\prod_{j=0}^{2\ell-1}K_{\chi,j}
+K_{\chi,0}\cdots K_{\chi,2\ell-1}
 \right)
 \right|
-\le
+&\le
 \|K_{\chi,0}\|_{HS}
 \|K_{\chi,1}\|_{HS}
-\prod_{j=2}^{2\ell-1}\|K_{\chi,j}\|_{2\to2},
-\]
-so
-\[
-\boxed{
-\left|
-\operatorname{tr}
-\left(
-\prod_jK_{\chi,j}
-\right)
-\right|
-\ll
+\prod_{j=2}^{2\ell-1}\|K_{\chi,j}\|_{2\to2}\\
+&\ll
 M^{o(1)}n^{2\ell+2}.
-}
-\tag{10}
+\end{aligned}
+\tag{8}
 \]
+Averaging (8) over characters via (5) leaves the same
+\(n^{2\ell+2+o(1)}\) error scale.
 
-The principal character has the same crude exact-score scale:
-choose the \(2\ell\) witness states with at most \(n^{4\ell}\) naively, but
-the exact companion rows and the cyclic trace reduce to the corresponding
-unweighted closed-walk count.  For the fixed-holonomy terminal one only needs
-the same \(n^{2\ell+2+o(1)}\) ambient trace scale; any sharper private masks
-can be retained.
-
-Dividing by
-\[
-p-1\asymp n
-\]
-in (7) gives
-\[
-\boxed{
-N_{\mathcal H=h_*}
-\ll
-M^{o(1)}n^{2\ell+1}.
-}
-\tag{11}
-\]
-
-At the top hard dyad
-\[
-U\asymp n^2,
-\]
-the requested necklace budget is exactly
+At the top hard dyad \(U\asymp n^2\), the requested code budget is
 \[
 n^3(U/n)^{2\ell-2}
 \asymp
 n^{2\ell+1}.
+\tag{9}
+\]
+Hence the local Kummer square-root theorem by itself is still short by the
+exact factor
+\[
+\boxed{n.}
+\tag{10}
+\]
+
+This matches the one-power obstruction now isolated independently by the
+score-Hilbert/PGL2 C4 analysis.
+
+## 4. One fixed true local moment label removes exactly that operator factor
+
+Let
+\[
+K_{\chi,j;\lambda}
+\]
+be the same role-separated Kummer kernel restricted to one exact local
+moment label
+\[
+\lambda=(\alpha,\beta).
+\]
+The private-C4 local triangle theorem gives
+\[
+\boxed{
+\|K_{\chi,j;\lambda}\|_{2\to2}
+\ll M^{o(1)}
+}
+\tag{11}
+\]
+because fixed source + fixed label and fixed target + fixed label both have
+subpower degree.
+
+Therefore, if one position \(j_*\) is restricted to one exact local label
+while every other nonprincipal Kummer factor satisfies (6), then
+\[
+\boxed{
+\left|
+\operatorname{tr}
+\left(
+K_{\chi,0}\cdots
+K_{\chi,j_*;\lambda_*}\cdots
+K_{\chi,2\ell-1}
+\right)
+\right|
+\ll
+M^{o(1)}n^{2\ell+1}.
+}
 \tag{12}
 \]
-Thus one fixed Kummer holonomy class is at the correct top-scale budget,
-conditional only on the same square-root operator theorem already isolated
-by the \(C_4\) branch.
+Indeed use two Hilbert--Schmidt factors of size \(n^2\), the fixed-label
+factor of size \(1\), and \(2\ell-3\) remaining operator factors of size
+\(n\).
 
-## 5. Short holonomy menus
+Thus the **nonprincipal trace** reaches the exact top-dyad target as soon as
+one physical transition is fixed in a true local moment label.
 
-If a private long-necklace family is known, before the unread roots are
-exposed, to occupy a menu
-\[
-\mathcal H_0\subset\mathbf F_p^\times
-\]
-of \(J\) possible holonomy values, then summing (11) gives
-\[
-N_{\mathcal H\in\mathcal H_0}
-\ll
-M^{o(1)}J\,n^{2\ell+1}.
-\tag{13}
-\]
+This is a real interaction between B16 and the C4 Kummer operator; it is not
+a new Fourier projector.
 
-Therefore a subpower holonomy menu is harmless at the top dyad once (8) is
-available.
+## 5. Why (12) is not yet a positive necklace closure
 
-A menu selected separately after seeing the full target word is not a legal
-forecast and cannot be inserted here.
+There are two remaining placement issues.
 
-## 6. Why the general necklace is not automatically Ceva
+First, fixed-holonomy character orthogonality still contains the principal
+character.  Its contribution must be estimated on the actual physical
+two-roster/hollow family or represented in a common score-Hilbert state; it
+cannot be replaced by the larger unmasked score-additive chain and then
+declared target-scale.
 
-The private-\(C_4\) identity
-\[
-\mathcal R_{\rm Ceva}=1
-\]
-comes from the four physical positions and their tangent-critical determinant.
-It is not a formal consequence of the local score equations
-\[
-d_{j+1}=d_j+d(g_j).
-\]
+Second, a broad necklace family need not have one preassigned transition
+label.  Summing (12) trivially over all labels at that position loses exactly
+the label-support factor that B16 isolated.
 
-For a general polygon the product (2) is a genuine nonlinear holonomy.  The
-linear witness and shore raw tags telescope, but the Kummer denominators use
-different \(g_j\)'s and do not cancel.
+Therefore the lawful conclusion is:
 
-Accordingly this note does **not** claim
-\[
-\mathcal H=1
-\]
-for a private long necklace.
+> one fixed physical local label pays the last nonprincipal Kummer factor
+> \(n\); the unresolved branch is the broad-label/principal physical
+> placement problem.
 
-The correct residual fork is:
+## 6. General polygon holonomy is a genuine nonlinear variable
 
-1. **holonomy compressed:** a short menu plus the C4 square-root theorem
-   closes the top-scale sector by (13);
-2. **holonomy broad:** exploit distribution of the nonlinear holonomy or
-   derive a multi-turn inverse/carrier theorem.
+The product (2) does not telescope for a generic score-additive polygon.
+Only the linear witness/shore raw tags telescope.  The denominators in (1)
+involve different physical companion states.
 
-## 7. Relation to the local moment-label word
+Accordingly none of the following may be assumed without a separate theorem:
 
-The two interfaces are complementary.
+- \(\mathcal H=1\);
+- \(\mathcal H\) lies in a subpower menu;
+- averaging over \(\mathcal H\) supplies \(p^{-1}\);
+- the C4 Ceva relation extends formally to \(2\ell\)-gons.
 
-- The local moment label
-  \[
-  \lambda_j=(\alpha_j,\beta_j)
-  \]
-  has divisor-thin fixed-label transitions and an \(n^{2+o(1)}\) fixed-word
-  fibre, but its Fourier character is a gauge on closed physical rosters.
-- The Kummer ratio \(\rho_j\) is not a gauge, but a fixed holonomy class needs
-  the still-open square-root operator bound (8).
+If a short physical holonomy menu is later proved before the unread roots are
+exposed, it may be combined with the operator interface, but the menu itself
+is an additional input.
 
-Thus a particularly strong successor is a **joint label/Kummer inverse**:
-on the broad local-moment-label sector, prove either square-root Kummer
-cancellation or force the holonomy into a short menu / bounded-degree exact
-carrier.
+## 7. Correct successor
 
-That successor reuses the current C4 P0 rather than creating a separate long
-necklace operator from scratch.
+The strongest current joint interface is now:
+
+1. fixed local moment label \(\lambda\): subpower sparse transition operator;
+2. broad union of labels: still open;
+3. nonprincipal Kummer norm: \(O(n)\) is the C4 P0;
+4. one fixed label + Kummer \(O(n)\): exact \(n^{2\ell+1+o(1)}\)
+   nonprincipal trace at the top dyad;
+5. the missing positive step is to exploit the **physical broad-label
+   distribution together with two-roster stitching / holes**, rather than
+   sum the fixed-label norms.
+
+A useful next theorem is therefore a label-resolved multi-turn \(TT^*\) or
+return theorem: show that two or three consecutive fixed-label transitions
+with the actual same-shore root stitching have only \(n^{1+o(1)}\) possible
+starting witness states, or else force a bounded-degree exact carrier already
+paid elsewhere.
+
+That theorem would supply the same missing one power without relying on a
+formal polygon-Ceva identity.
