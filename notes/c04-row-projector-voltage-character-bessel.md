@@ -330,16 +330,22 @@ This preserves the exact original reciprocal row weight.
 
 ---
 
-## 6. Physical projector normalization
+## 6. Correct normalization: row Fourier is unitary, not a second saving projector
 
-When the transform is inserted into the actual covariance operator,
+There is one important normalization distinction.
 
-- the voltage equality contributes its projector coefficient \(p^{-1}\);
-- the target-row equality contributes its projector coefficient \(p^{-1}\);
-- the character Hilbert coordinate is normalized by
-  \((p-1)^{-1/2}\).
+The genuine B04 voltage coordinate is inserted in the scalar operator with
+projector coefficient \(p^{-1}\), exactly as in main's theorem c594b063.
+That is where the real squared-energy factor \(p^{-1}\) comes from.
 
-Therefore the correctly normalized analysis components are
+By contrast, the target-row transform in (6) is being used here to
+**orthogonalize an already-present row equality** and remove a slice-copy
+map.  It is a Plancherel change of coordinates.  It must therefore be
+normalized unitarily by \(p^{-1/2}\), not counted as a second independent
+\(p^{-1}\) saving.
+
+The character coordinate is normalized by \((p-1)^{-1/2}\).
+Accordingly set
 \[
 \boxed{
 \widetilde B_{\chi,\xi,\zeta}
@@ -347,7 +353,7 @@ Therefore the correctly normalized analysis components are
 \frac{
 B_{\chi,\xi,\zeta}
 }{
-p^2\sqrt{p-1}
+p^{3/2}\sqrt{p-1}
 }.
 }
 \tag{20}
@@ -359,7 +365,7 @@ Combining (19)--(20),
 \sum_{c,\chi,\xi,\zeta}
 \|\widetilde B_{\chi,\xi,\zeta}(c)\|^2
 \le
-\frac{12}{p^2}
+\frac{12}{p}
 \sum_{c,d}
 \frac{\|\widetilde a_{c,d}\|^2}{N_{h(d)}}.
 }
@@ -370,19 +376,19 @@ At the critical first-prime scale
 \[
 p=n^{2+o(1)},
 \]
-this is
+this is the same genuine
 \[
 \boxed{
-n^{-4+o(1)}
+n^{-2+o(1)}
 }
 \tag{22}
 \]
-at squared-energy level on the target-side transform.
+squared-energy saving as c594b063, but now **without freezing the target
+row or modular ratio \(q\) before the transform**.
 
-The point of (21) is not merely the exponent. It is the typing:
-
-> the target score row has been consumed by a genuine Fourier projector,
-> not by a vertex-to-slice replication map.
+That is exactly the gain of this checkpoint: no extra power is claimed from
+row Fourier.  The row coordinate is consumed by a unitary transform rather
+than a vertex-to-slice replication map.
 
 ---
 
@@ -410,7 +416,8 @@ Thus the potentially large number of rows incident to one source chord is
 not paid by triangle inequality or direct-sum copying.
 
 Equation (21) is an averaged/Bessel substitute for precisely that forward
-row-slice load.
+row-slice load.  It preserves the existing \(12/p\) spectral saving; it
+does not manufacture an additional \(p^{-1}\).
 
 ---
 
@@ -418,23 +425,16 @@ row-slice load.
 
 Reverse the crossed transition orientation.
 
-The same construction applies with source and target interchanged:
+The algebraic construction is orientation-symmetric at the level of the
+crossed B09 transition, but this checkpoint only uses the direction for
+which C08 checkpoint 06 is already stated: **fixed physical source,
+variable target**.
 
-- retain the physical target chord;
-- Fourier-project equality of the two source score rows;
-- use the reversed voltage coordinate;
-- use the same single physical character;
-- apply the fixed-target version of the paired-phase fibre, obtained from
-  C08 checkpoint 06 by reversing the B09 orientation.
+A fully two-sided composition should either invoke the reversed C08 fibre
+as a separately verified lemma or orient the negative crossed transition so
+that its retained endpoint is again the fixed-source side.
 
-Hence the original
-\[
-1/N_g
-\]
-factor also admits the same vertex-attached projector/Bessel treatment.
-
-This is a two-sided structural statement; composing the two maps with the
-exact opposite-level/lift matching still needs to be written carefully.
+Thus no unproved second Bessel map is claimed here.
 
 ---
 
@@ -454,9 +454,10 @@ are:
 All of these are edge/tensor data, so they must either remain inside the
 Hilbert coefficient or be enforced by genuine projectors before Cauchy.
 
-The next task is to write the two-transition eight-root covariance with
-(20) on both physical sides and verify that the exact opposite-lift
-constraint can remain as a Hilbert coordinate without a new power-size copy
-map.
+The next task is to orient the two opposite crossed transitions so that the
+proved fixed-source Bessel map applies to each tensor leg with the **shared
+physical character quantifier handled correctly**, and then verify that the
+exact opposite-lift constraint can remain as a Hilbert coordinate without a
+new power-size copy map.
 
 No global STATUS.md or HANDOFF.md edit is made.
