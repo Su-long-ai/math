@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Exact regressions for C02 projected-fiber zero-J resonance.
+"""Exact regressions for C02 projected-fiber J identities.
 
-Finite checks only; the asymptotic proof is in
-notes/c02-projected-fiber-zero-j-resonance.md.
+Finite checks only; the asymptotic proofs are in
+notes/c02-projected-fiber-zero-j-resonance.md and
+notes/c02-fixed-j-lai-wu-saving.md.
 """
 from collections import defaultdict
 from itertools import permutations, product
@@ -35,7 +36,8 @@ def check_factor_identity():
             assert lhs == rhs
 
 
-def check_resonance():
+def check_resonance_and_fixed_j_divisors():
+    observed_fixed_j_shifts = defaultdict(set)
     for kappa in (-7, -1, 0, 5, 11):
         blocks = []
         for q in permutations(range(-4, 5), 4):
@@ -52,16 +54,29 @@ def check_resonance():
                 if h == hp:
                     continue
                 J = 4*(R-Rp) - (k*k-kp*kp)
+                delta = h-hp
                 lhs = 3*J
-                rhs = (h-hp)*((h+hp)*(h*h+hp*hp) + 4*kappa*(h+hp) - 4*D)
+                rhs = delta*((h+hp)*(h*h+hp*hp) + 4*kappa*(h+hp) - 4*D)
                 assert lhs == rhs
+
                 if J == 0:
                     assert 4*D == (h+hp)*(h*h+hp*hp+4*kappa)
                     neighbors[h].add(hp)
+                else:
+                    # This is the exact arithmetic input of checkpoint 02.
+                    assert (3*J) % delta == 0
+                    observed_fixed_j_shifts[(kappa, J)].add(delta)
 
             # The resonance polynomial is cubic in h'; finite enumeration
             # must therefore never exhibit more than three distinct neighbors.
             assert all(len(v) <= 3 for v in neighbors.values())
+
+    # Every observed delta for a fixed nonzero J is a signed divisor of 3J.
+    for (_, J), shifts in observed_fixed_j_shifts.items():
+        assert J != 0
+        assert all((3*J) % delta == 0 for delta in shifts)
+
+    return len(observed_fixed_j_shifts)
 
 
 def check_exceptional_opposite_cell():
@@ -97,9 +112,10 @@ def check_exceptional_opposite_cell():
 
 def main():
     check_factor_identity()
-    check_resonance()
+    fixed_j_classes = check_resonance_and_fixed_j_divisors()
     check_exceptional_opposite_cell()
-    print("C02 projected-fiber zero-J resonance checks: PASS")
+    print("C02 projected-fiber J checks: PASS")
+    print("observed nonzero fixed-J classes:", fixed_j_classes)
 
 
 if __name__ == "__main__":
