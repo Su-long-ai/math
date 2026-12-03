@@ -372,6 +372,81 @@ problem to the too-large one-phase cubic moment.  The next saving must be a
 actual root-cycle compatibility, and the full-support holes.
 
 
+
+
+### B11. Cross-anchor state compression removes the (n^ell) roster factor
+
+Commit `c466f337902a1ebbb490a89c40e7fe62c70cda24`.
+
+The missing corner itself has the stronger form
+[
+eta_i=t-s_i,qquad
+s_i:=X_{i+1}-Y_{i-1}
+=P(a_{i+1})-P(b_{i-1})
+e0.
+]
+The original cross-pair preparation gives (s_i
+e0), hence
+(r(s_i)le M^{o(1)}).
+
+Moreover
+[
+delta_i=eta_i-eta_{i+1}=s_{i+1}-s_i.
+]
+Thus one (s_0) and the exact derivative word determine every (s_i).
+For fixed numerical (s_i)'s, the (ell) ordered root pairs
+[
+(a_{i+1},b_{i-1})
+]
+partition both complete root rosters and have only
+[
+prod_i r(s_i)le M^{o(1)}
+]
+possible lifts.
+
+Therefore every fixed exact zero-sum derivative word supports only
+[
+M^{o(1)}n^4
+]
+normalized private codes: (n^2) for (s_0), subpower for both root rosters,
+and (n^2) for the represented base center (z).
+
+Consequently
+[
+mathcal I_{ell,mathcal D}^{m priv}(U)
+ll
+M^{o(1)}n^4 Z_ell(mathcal D)
+le
+M^{o(1)}n^4|mathcal D|^{ell-1}.
+]
+Writing (d=U/n), the exact derivative-menu sector is target-scale whenever
+[
+oxed{
+|mathcal D|
+le
+d^2n^{-1/(ell-1)}.
+}
+]
+This supersedes the weaker B9 support threshold for every (ellge3).
+
+More precisely, if
+[
+p_0=0,qquad p_i=sum_{j<i}delta_j,
+]
+then the root-roster count for one derivative word is bounded by
+[
+sum_sprod_i r(s+p_i).
+]
+If two partial sums are distinct,
+[
+sum_sprod_i r(s+p_i)
+ll
+M^{o(1)}R_{p_i-p_j}.
+]
+Hence a large fixed derivative-word family forces high **original**
+(R)-weight on differences of its partial sums.
+
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
