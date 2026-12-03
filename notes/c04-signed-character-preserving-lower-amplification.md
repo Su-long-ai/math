@@ -2,7 +2,7 @@
 
 **Issue:** #25  
 **Branch:** `research/c04-codegree-transfer`  
-**Status:** PROVED conditional signed lower-amplification theorem with the exact surviving diagonal obstruction. Scalar eighth remains OPEN.
+**Status:** PROVED conditional signed lower-amplification theorem with the exact surviving diagonal obstruction. Scalar eighth remains OPEN.\n\n**Normalization warning:** the \(\beta,\mu\) in checkpoint 34 are masses of the *two-port atom edges*, not the C05 record-vertex masses \(b_q\). They must be typed separately before any scalar exponent substitution.
 
 Checkpoint 34 gives the upper theorem
 [
@@ -295,43 +295,56 @@ This is the exact signed replacement for the positive checkpoint-12 condition
 S_+^2/(Dn^2)gg KS_+.
 ]
 
-## 5. Finite port/orientation splitting costs only a constant
+## 5. Random port split preserves the character-averaged signed correlation
 
-The C02 two-port role dictionary has only (O(1)) physical port/orientation types.
+Checkpoint 23 of C02 proves the two-port bridge by assigning every Cartesian
+neighbor of each center record independently to one of two ports.  For a
+fixed ordered pair of distinct neighbors, the indicator that they land on
+different ports has expectation (1/2).
 
-Every ordered cross-code pair in (15) is carried by at least one admissible two-port type after the already-integrated generic/root-conflict cleanup, and the multiplicity of this cover is (O(1)).
+The same statement is valid for the signed correlation because the random
+port indicator is independent of the physical Mellin character and of the
+complex coefficient.
 
-Let
+Let (omega) denote a random port assignment and let
 [
-mathcal C_{chi,j}
+mathcal C_{chi,omega}
 ]
-be the signed cross-code correlation in port type (j), with
+be the cross-code correlation retained by the split, with the deterministic
+finite role/orientation convention fixed first.  For every (chi),
+linearity of expectation gives
 [
-jin{1,dots,J_0},
-qquad
-J_0=O(1).
-]
-
-After fixing the orientation convention, the type decomposition is linear, so
-[
-sum_{j=1}^{J_0}mathcal C_{chi,j}
+mathbf E_omega mathcal C_{chi,omega}
 =
-c_0,mathcal C_chi
+rac12,mathcal C_chi
 	ag{19}
 ]
-with an absolute nonzero multiplicity (c_0).
+(up to the harmless fixed orientation multiplicity).
 
-Averaging (19) over (chi), some fixed type (j_*) satisfies
+Average (19) over the **actual physical character family**:
 [
-oxed{
-mathbb E_chimathcal C_{chi,j_*}
-gg
-Gamma.
-}
+mathbf E_omegamathbf E_chi
+mathcal C_{chi,omega}
+=
+rac12,mathbf E_chimathcal C_chi.
 	ag{20}
 ]
 
-Thus the signed lower mass may be placed in one genuine physical two-port geometry at only constant loss.
+Hence, if (Gamma>0), there exists one deterministic port assignment
+(omega_*), chosen once and for all and independent of (chi), such that
+[
+oxed{
+mathbf E_chimathcal C_{chi,omega_*}
+ge
+rac12Gamma.
+}
+	ag{21}
+]
+
+This is the rigorous signed replacement for the positive probabilistic split
+in C02 checkpoint 23.  It does **not** choose a different port assignment for
+different characters and therefore introduces no hidden character-dependent
+selector.
 
 ## 6. Common-boundary Cauchy is also character-preserving
 
@@ -386,7 +399,7 @@ mathbb E_chimathcal C_{chi,j_*}
 end{aligned}
 ]
 
-Using (20),
+Using (21),
 [
 oxed{
 mathbb E_chi|M_chi|_{HS}^2
