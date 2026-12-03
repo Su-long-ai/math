@@ -2112,3 +2112,104 @@ The edge-uniform/global branch is now reduced to:
 2. **All-distinct-center nontrivial-frequency rectangles:** lift spectral label parallelograms to genuine physical rectangle/theta/supergraph structure and identify an existing spectral return/holonomy coordinate; do not invent a new projector.
 
 In parallel, the edge-concentrated branch remains the genuine small-row phase/lift route. C03 has collapsed the homogeneous-resonance alternative to only \(nM^{o(1)}\) records, forcing a very heavy opposite reciprocal-row mass if that resonance dominates.
+
+
+## 2026-12-03 integrator update — cross-boundary p^{-1} is real; frontier is critical-line saturation + concentrated cross-delta
+
+The unrestricted scalar eighth remains **OPEN**.
+
+### Edge-uniform cross-boundary coherence is now paid
+
+C04's fixed-half-label covariance-edge matching cover and C08's mass-comparison audit prove on the actual retained hard cross-code carrier
+\[
+S_{\rm half}\ll M^{o(1)}K_tP,
+\qquad
+\mathcal E_{\rm C08}\ll M^{o(1)}K_tP^3.
+\]
+On the edge-uniform branch
+\[
+K_t/P\le p^{-1+o(1)}=n^{-2+o(1)},
+\]
+hence
+\[
+\mathcal E_{\rm C08}\ll M^{o(1)}p^{-1}P^4.
+\]
+This is a genuine first-prime structural gain. It does not come from adding another Fourier projector, and it survives boundary forgetting.
+
+Read:
+- \`notes/c04-half-label-walk-matching-cover.md\`;
+- \`checkpoints/c08-cross-boundary-coherence-paid.md\`.
+
+### The p^{-1} reaches the physical-pair critical line, not yet a contradiction
+
+On a dyadic live block, inserting the new p^{-1} into the exact C02 ledger yields the necessary condition
+\[
+\boxed{
+\rho\,S_{G,H}\,GH\ll n^{4+o(1)}.
+}
+\]
+Here \(S_{G,H}GH\) is the physical ordered record-pair count up to dyadic constants. The right side is exactly the ambient physical pair scale.
+
+Thus the former analytic first-prime gap is removed, but a surviving edge-uniform counterexample may still sit at the **critical pair-saturation line**. A closure now needs strict power saving/stability below \(n^4\), or an inverse theorem routing near-saturation into already-controlled rooted/theta/supergraph structure.
+
+Read \`notes/integrator-matching-cover-critical-line-ledger.md\`.
+
+### Short-theta exact-germ exception is at least codimension two
+
+The old degree-16 Jacobian hypersurface for
+\[
+(c_2,c_5,c_8,c_{11})
+\]
+is not a true codimension-one exact-factorization obstruction. Adding \(c_{14}\) gives a second live Jacobian minor with no common hypersurface component. Therefore the five-coordinate map
+\[
+(B_1,L_1,B_2,L_2)\mapsto(c_2,c_5,c_8,c_{11},c_{14})
+\]
+has full rank four off a codimension-at-least-two algebraic set.
+
+Read \`checkpoints/c02-c14-removes-codimension-one-two-edge-critical-locus.md\`.
+
+C04's pair-resultant/codegree theorem remains a useful incidence fallback, but the whole old \(\Delta_2=0\) hypersurface must not be treated as the true exceptional carrier.
+
+### Return-Sidon operator placement: m=2 is solved
+
+For the all-unity B04 path germ, the first differing order below nine can only be \(2,5,8\).
+
+- \(m=2\): the active coefficient is exactly the existing genuine multilevel B04 voltage, up to the fixed unit \(9a^2\). Hence the return-Sidon fourth moment is legally insertable in the existing additive spectral frequency with no new projector.
+- \(m=5\): the active coefficient is the second additive B04 voltage.
+- \(m=8\): it is the Heisenberg central return after the first two additive coordinates agree.
+
+Read:
+- \`checkpoints/c01-low-order-return-voltage-identification.md\`;
+- \`notes/integrator-return-sidon-fourier-moment.md\`;
+- \`checkpoints/c01-return-Bh-weighted-even-moments.md\`.
+
+Only \(m=2\) is currently spectrally typed by the existing additive frequency. For \(m>2\), do not count a new Fourier projector as saving.
+
+### Concentrated small-row branch: fixed-delta work is exhausted
+
+C03 proves the crossed row difference
+\[
+\delta=g-h
+\]
+is a lossless refinement of the generic exact code. C01 proves the full-frequency fixed-\(\delta\) scaled Gram has absolute degree even after summing all Mellin scalings.
+
+But a bare Fourier transform in \(\delta\) is exactly
+\[
+K^{(\eta)}
+=
+D_\eta^{\rm in}K(D_\eta^{\rm out})^*,
+\]
+so every Schatten norm is unchanged. The cross-\(\delta\) problem cannot be solved by another naked large sieve.
+
+Read:
+- \`checkpoints/c03-generic-code-row-difference-refinement.md\`;
+- \`checkpoints/c01-full-frequency-fixed-delta-scaled-gram.md\`;
+- \`checkpoints/c01-row-difference-fourier-gauge-obstruction.md\`;
+- \`checkpoints/c01-row-conditioned-gap-cofactor-sparse-operator.md\`.
+
+### Exact live frontier
+
+1. **Edge-uniform:** rule out or structurally classify near-saturation of the physical \(n^4\) pair-count line.
+2. **Edge-concentrated / small-row:** convert supercritical cross-\(\delta\) coherence into a genuine multi-edge physical carrier, then use a non-coboundary B09/B04/cofactor phase before absolute values.
+3. **Higher-return theta:** \(m=2\) is spectrally legal; \(m=5,8,\ge9\) need an existing spectral/intertwining coordinate or must remain deterministic cycle colours.
+4. **Aggregate-center rank drop:** do not identify one chosen \(3\times3\) Jacobian minor with the full rank-drop set; C08 regression shows that zero set is a strict overapproximation.
