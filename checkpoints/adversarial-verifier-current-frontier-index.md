@@ -180,58 +180,62 @@ five-root adjacencies to control that remaining gradient freedom, or use a
 variable-horizontal incidence theorem. Merely counting the support-level
 holes/books again cannot distinguish the Singer geometry.
 
-### S5 — long private necklaces: broad hole-derivative residual only
+### S5 — long private necklaces: witness-determined code + broad derivative residual
 
-For a genuine consecutive long private necklace define
+The normalized code is not independent of the endpoint-private witness
+stream. If
 \[
-\eta_i=c_i-H_i-G_i\notin V,
+R_j=P(v_j)-P(u_j),
+\]
+then exactly
+\[
+z=-R_0,
+\]
+\[
+H_i=R_{2i+1}-R_{2i},
 \qquad
-\delta_i=\eta_i-\eta_{i+1}.
+G_i=R_{2i-1}-R_{2i},
 \]
-Exact transport gives
+so the entire \((z;h,g)\) code is obtained by integrating these increments.
+The genuine hole derivative is also witness-only:
 \[
-G_i=H_{i+1}-\delta_i.
+\eta_i=R_{2i}-R_{2i-1}-R_{2i+1},
+\qquad
+\delta_i=\eta_i-\eta_{i+1}=H_{i+1}-G_i.
 \]
 
-This now has a target-scale counting theorem. If all derivative values lie
-in one exact menu \(\mathcal D\), \(|\mathcal D|=K\), then the first-shore
-root roster, one true rooted-book mark \(z\), and the derivative word
-determine the entire normalized code. Using
-\(\sum_{a\ne b}B_{a,b}\ll M^{o(1)}n^4\),
-\[
-\boxed{
-\mathcal I_{\ell,\mathcal D}^{\rm priv}(U)
-\ll
-M^{o(1)}K^\ell n^{\ell+2}.
-}
-\]
-Hence this sector is completely paid whenever
-\[
-\boxed{
-K\le U^{2-2/\ell}n^{3/\ell-3}.
-}
-\]
-At \(U\asymp n^2\), the threshold is \(K\le n^{1-1/\ell}\).
+Two sectors are now genuinely paid.
 
-So the remaining long branch is not merely “high-book”: it is simultaneously
-high-book on both shores **and broad in the exact hole derivative**
+**Compressed derivative.**  If every \(\delta_i\) lies in one exact menu of
+size \(K\),
 \[
-\delta=H_{\rm next}-G_{\rm current}.
+\mathcal I_{k,\mathcal D}^{\rm priv}(U)
+\ll M^{o(1)}K^k n^{k+2},
 \]
-The next theorem should attack this broad derivative using the actual cubic
-secants, missing-hole endpoints, two-shore scalar weights, or the genuine
-mixed witness word.
-
-
-Even if post-extraction large-\(q\) pigeonholing exactifies the first two
-witness moments, the exact degree-\((1,2,3)\) witness system plus generic
-cubic VMVT gives only
+hence target scale whenever
 \[
-M^{o(1)}n^{4k-6}
+K\le U^{2-2/k}n^{3/k-3}.
 \]
-witness streams and \(M^{o(1)}n^{4k-4}\) decorated necklaces after two anchor
-seeds. At \(U\asymp n^2\) this remains \(n^{2k-5}\) above the target. Thus
-exact moments are a composition input, not a standalone terminal.
+
+**Exact-moment \(C_6\).**  If post-extraction large-\(q\) selection legally
+exactifies the degree-one and degree-two witness moments, then together with
+the exact cubic closure the witness stream obeys a cubic Vinogradov system.
+Because the code is witness-determined,
+\[
+\mathcal I_k^{\rm exact\ witness}(U)
+\ll M^{o(1)}n^{4k-6}.
+\]
+For \(k=3\), this pays the target whenever
+\[
+\boxed{U\ge n^{7/4+o(1)}}.
+\]
+For \(k\ge4\), generic exact moments alone remain above target in the
+standard \(U\le M^{o(1)}n^2\) range.
+
+Thus the live long branch is now the **broad exact hole-derivative sector**
+after removing the high-dyad exact-moment \(C_6\) terminal. The next theorem
+must use the missing-hole endpoints, two-shore high books / scalar weights,
+or a moment theorem restricted to the actual translated-roster geometry.
 
 ### S6 — generic p-score-unit five-root supplier
 
