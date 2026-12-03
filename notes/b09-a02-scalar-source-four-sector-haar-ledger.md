@@ -470,3 +470,86 @@ A successful closure may pay the three branches by different theorems.
 There is no need to force all signed mass into the mixed quadrant, and there
 is no license to replace one physical Fourier label by another merely to
 fit a convenient operator estimate.
+
+
+## 9. Synchronized \(K\)-book specialization: the two pure axes are negligible
+
+On one root-private synchronized \(K\)-book, a fixed physical boundary fixes
+the actual outer pair and leaves at most \(K-2\) center walks.
+
+Consequently, for every fixed \((b,h)\), the multiplicative fibre contains
+at most \(K\) occupied physical cells. By Cauchy,
+\[
+\left(\sum_qA_b(h,q)\right)^2
+\le
+K\sum_qA_b(h,q)^2.
+\]
+Summing gives
+\[
+\boxed{S_h\le K\mathcal Q.}
+\tag{16}
+\]
+
+Likewise every fixed \((b,q)\) has at most \(K\) additive cells, so
+\[
+\boxed{S_q\le K\mathcal Q.}
+\tag{17}
+\]
+
+Insert these into (5):
+\[
+\boxed{
+\mathcal V_{\rm mix}
+\ge
+\mathcal Q
+\left(
+1-\frac K{p-1}-\frac Kp
+\right).
+}
+\tag{18}
+\]
+
+At the historical first-prime scale
+\[
+p=n^{2+o(1)},
+\qquad
+K\le n,
+\]
+the error is \(n^{-1+o(1)}\). Hence
+\[
+\boxed{
+\mathcal V_{\rm mix}
+=
+(1-o(1))\mathcal Q.
+}
+\tag{19}
+\]
+
+The two pure axes satisfy, separately,
+\[
+\mathcal V_+
+\le
+\frac{K}{p-1}\mathcal Q,
+\qquad
+\mathcal V_\times
+\le
+\frac Kp\mathcal Q,
+\tag{20}
+\]
+up to the subtractive trivial term, so each is \(o(\mathcal Q)\).
+
+This is the sector-by-sector form of the existing double-nontrivial verifier
+on the synchronized book. It is recorded here to make the operator routing
+explicit:
+
+> on the actual book carrier, the signed \(\ell^2\) mass does **not** get
+> trapped on the pure additive or pure Mellin axes. The live normalization
+> loss is the positive-square-to-cell-square ratio
+> \[
+> R_{\rm eff}=\mathcal C/\mathcal Q\le K,
+> \]
+> not an additive-zero or principal-character leakage.
+
+Thus future work on this branch should target the \(K\)-support loss / fixed
+outer center geometry rather than searching for separate pure-axis
+cancellation theorems.
