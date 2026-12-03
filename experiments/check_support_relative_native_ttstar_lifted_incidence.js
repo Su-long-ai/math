@@ -27,6 +27,25 @@ function labels(q,d) {
 }
 const H=(a,b)=>labels(a,b)?.[0], W=(a,b)=>labels(a,b)?.[1];
 const key=(a,b)=>a+":"+b;
+
+function mobius(X,Y) {
+ assert(new Set(X).size===3&&new Set(Y).size===3,"three native graph points in general position");
+ const kx=mod((X[1]-X[2])*I[mod(X[1]-X[0])]);
+ const ky=mod((Y[1]-Y[2])*I[mod(Y[1]-Y[0])]);
+ const [a,b,c,d]=[kx,mod(-kx*X[0]),1,mod(-X[2])];
+ const [e,f,g,h]=[mod(-Y[2]),mod(ky*Y[0]),p-1,ky];
+ const raw=[mod(e*a+f*c),mod(e*b+f*d),mod(g*a+h*c),mod(g*b+h*d)];
+ const N=I[raw.find(x=>x)];
+ return raw.map(x=>mod(x*N));
+}
+function hit(M,P){
+ const den=mod(M[2]*P.a+M[3]);
+ return den!==0&&mod(M[0]*P.a+M[1]-P.b*den)===0;
+}
+const distinct=new Map();for(const a of V)distinct.set(key(a.a,a.b),a);
+const rich=new Map();
+let mobiusChecks=0,lightJoint=0;
+
 let frames=0, Wtests=0, inversionChecks=0, joint=0, incidences=0, maxDegree=0, checkedLiftCap=0, samePointsOccur=0;
 for(let attempt=0;attempt<440 && frames<50;attempt++){
  const q0=V[next()%V.length],d0=V[next()%V.length], base=labels(q0,d0);
@@ -58,7 +77,13 @@ for(let attempt=0;attempt<440 && frames<50;attempt++){
    const IQ=iy(q), ID=iy(d), ID0=iy(d0);
    assert((norm(IQ,ID)===norm(IQ,ID0))===collide,"actual native Mellin-flat equivalent to split-norm isosceles under one-frame inversion");
    inversionChecks++;
+   const M=mobius([d.a,d0.a,q.a],[d0.b,d.b,q.b]);
+   assert(hit(M,q0)===collide,"native W rectangle = single Mobius match with crossed target coordinates");
+   assert(hit(M,q)&&hit(M,{a:d.a,b:d0.b})&&hit(M,{a:d0.a,b:d.b}),"three true positioning constraints");
+   mobiusChecks++;
    if(!collide||mod(z[0]-H(q0,d)-H(q,d0)+base[0]))continue;
+   const Mk=M.join(",");if(!rich.has(Mk))rich.set(Mk,[...distinct.values()].filter(P=>hit(M,P)).length);
+   if(rich.get(Mk)<=10)lightJoint++;
    assert(mod(H(d,q)-H(d0,q)-H(d,q0)+H(d0,q0))===0,"dual physical relative H");
    actualCount++;pre.set(q,1+(pre.get(q)??0));post.set(d,1+(post.get(d)??0));
   }
@@ -70,4 +95,4 @@ for(let attempt=0;attempt<440 && frames<50;attempt++){
  joint+=actualCount;
 }
 assert(frames===50&&Wtests&&joint&&maxDegree<=84&&samePointsOccur,"nonvacuous physical comparison");
-console.log(JSON.stringify({p,M,actualConditionalRecords:Q.length,frames,Wtests,inversionChecks,joint,incidences,maxDegree,checkedLiftCap,samePointsOccur}));
+console.log(JSON.stringify({p,M,actualConditionalRecords:Q.length,frames,Wtests,inversionChecks,mobiusChecks,joint,lightJoint,incidences,maxDegree,checkedLiftCap,samePointsOccur}));
