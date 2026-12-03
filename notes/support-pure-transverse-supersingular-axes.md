@@ -143,3 +143,51 @@ Thus choose, for example,
    0<\gamma<\min(1/100,\sigma_*\chi/(200\theta)).
 \]
 The polynomial saving on marked bad rows is stronger than the \(n^{-12\theta\gamma-o(1)}\) mask loss. Aggregate Markov, or the pointwise lower whose possible \(pR\) size ratio is \(n^{o(1)}\), gives the row-pruned first-stage lower at nearly all \(p,R\). Each surviving row has fewer than \(\epsilon m\) bad primes. Finish §4 with the same \(q,R\) co-bins. This leaves at least \((1-2\epsilon)m\) good prime factors for both rows on every counted octuple and preserves the exact labels on the full \(R\). The remaining global fifth-scale exceptions are negligible since \(\theta<\delta/4\) and \(\gamma\) was chosen small. This supplies genuine power point orders at unboundedly many jointly supersingular primes without asserting how the two high-order points are related inside their common group of size \(r_i+1\).
+
+## 8. Sharp relative-order obstruction with all eight signed slots, native transverse marks, and power local orders
+
+Section 5's elementary fixture lacked signed separation, and its marked points had order two. Here both defects are removed, and one retains independent original \(p,q\) marks as well. **Genuine true-point equality across the two curves at every new supersingular prime is compatible with all these strict local predicates and with geometric nonisogeny of the exact curves.** This is a construction of actual sources of records, not of a fifth-power counterexample.
+
+Start with two rational positive signed rows of exact \(t=0,L=-6,U=-36,K=432\):
+\[
+ A_0=(1,12;\,9,10),\qquad
+ B_0=\left(\frac{27612}{29141},\frac{29141}{2301};
+                 \,\frac{80350}{7059},\frac{78171}{9499}\right).
+\]
+Their eight positive rational magnitudes are distinct. Direct substitution verifies the equal signatures. One way to find the second row is to pin its first root \(x\): then \((y-z)(y-w)=6x\), \((x-z)(x-w)=72/x\) and \((x-z)+(x-w)=x-6-12/x\), so the discriminant is a square precisely when
+\[
+ W^2=x^4-12x^3+12x^2-144x+144.
+\]
+At \(x=1\) take the quadratic Taylor approximation to the square root with value one; it is \(-76x-2897(x-1)^2+77\). Subtracting its square leaves \(-288(x-1)^3(29141x-27612)\), producing the other displayed root and hence its three companions.
+
+Let \(D=67053441\) clear the denominators. For integers \(s\gg u>0\) set
+\[
+ A=D(s A_0+6u),\qquad
+ B=D((s+u)\operatorname{swap}(B_0)-6u),
+\]
+where a scalar added to a row is added to each root, and \(\operatorname{swap}\) exchanges its two sign pairs. For \(s>C u\) with a fixed sufficiently large \(C\), these are eight distinct positive integers. By the cubic translation formula \(t_{\rm new}=t_{\rm old}+3bU_{\rm old}+3b^2L_{\rm old}\), both exact rows have
+\[
+ t=-648D^3s\,u(s+u),\qquad K_A=432D^4s^4,\qquad K_B=432D^4(s+u)^4 .
+\]
+In particular \(t\ne0\) and \(K_A\ne K_B\). At any good prime \(r\mid u\) with \(s\equiv1\bmod r\), the literal reductions are \(D A_0\) and \(D\operatorname{swap}(B_0)\); outside a fixed set the eight residues are nonzero and distinct up to sign. At \(r\equiv11\bmod12\) this is true also of all the cube scores by bijectivity of cubing. The reduced moments of the second row are the simultaneous negatives of \(L,U\) of the first one, with the same \(K,t=0\). The formulas in §3 give the **identical** short-model point on both curves. Upon scaling by \((6D)^2,(6D)^3\), this is the constant rational point
+\[
+ P_*=(16,-80)\quad\text{on}\quad E_*:y^2=x^3+144x .
+\]
+It is nontorsion: doubling gives \(x([2]P_*)=49/100\), contrary to [Lutz–Nagell, Silverman VIII.7.2](https://www.pdmi.ras.ru/~lowdimma/BSD/Silverman-Arithmetic_of_EC.pdf) if \(P_*\) were torsion. For any fixed \(0<\gamma<1/3\) and \(r\in[X,2X]\), all but \(O(X^{3\gamma}/\log X)\) candidate primes have \(\operatorname{ord}(P_*\bmod r)>r^\gamma\). Indeed \([j]P_*\ne O\) has logarithmic height \(O(j^2)\) on this fixed exact curve, and its reduction can be \(O\) at at most \(O(j^2/\log X)\) good primes in the range (the reduced \(x\)-denominator must be divisible by \(r\)); sum over \(j\le(2X)^\gamma\). Thus arbitrary growing banks of the sizes in §1 are available. The exact points on the two varying curves are also nontorsion whenever at least one such order exceeds the rational torsion bound.
+
+The two exact curves are nevertheless geometrically nonisogenous on the fixed congruences \(s=1,u=6\bmod31\), with \(31\nmid D\). Divide \(t\) by \(D^3\) and \(K\) by \(D^4\) for this check. The reduced \((t,K_A,K_B)=(2,29,3)\), with normalized discriminant terms \(64K^3+t^4\) equal to \(0,8\) respectively. Thus \(j_A\) is nonintegral at 31 and \(j_B\) integral; the same potential-good-reduction argument as §5 excludes geometric isogeny.
+
+Finally we can include both independent old transverse selectors, with the all-eight signed root/score privacy at those selectors too. For \(\nu=u/s\), let \(H(\nu)\) be the primitive integral multiple of \(h/(s^3D^3)\), the actual upper pair score difference of the two displayed rows:
+\[
+\begin{split}
+ H(\nu)={}&79884006950514631667065901\,\nu^3
+ +88014214108923458824029201\,\nu^2\\
+ &+19556042665393704074766801\,\nu
+ -91379957566003522801782760 .
+\end{split}
+\]
+It is irreducible modulo 37 (check its 37 values). Each of the 112 polynomials obtained by a signed difference of two of the eight affine raw forms in \(\nu\), or of their cube forms, has nonzero remainder modulo \(H\) over \(\mathbb F_{37}\), so is coprime to \(H\) in characteristic zero. The same check works for both \(64K^3+t^4\) polynomials at \(s=D=1\). Each coordinate is a nonzero affine form and \(H(0)H(-1)\ne0\). Thus outside a finite set of primes, at any root \(\nu\bmod q\), the eight raw residues and cube scores are nonzero and signed-distinct, \(t\not\equiv0\bmod q\) when \(s\) is a unit, and the two reduced quartic models are good. A nonconstant integral polynomial has infinitely many prime divisors of its values: otherwise take a value \(H(a)\ne0\), the product \(M_0\) of all proposed prime factors, and evaluate \(H(a+k M_0 H(a))/H(a)\equiv1\bmod M_0\) for large integer \(k\), a contradiction. This elementary Schur argument supplies arbitrarily large good roots \(q,\nu\) without an appeal to a distribution theorem for splitting fields.
+
+For such \(q\), choose a distinct \(p\equiv11\bmod12\) comparable to \(q\), put \(n\asymp q\), and choose a product \(R=n^{\theta+o(1)}\) of growingly many primes with the base point's order bound above, all disjoint from \(p,q,31\). Set \(u=c\,pR\) with bounded positive \(c\) making \(u\equiv6\bmod31\). Choose \(s\equiv1\bmod31R\), \(s\equiv u/\nu\bmod q\) and increase it by multiples of \(31Rq\) until \(s>C u\) and \(p\nmid s\). This is possible at height \(O((p+q)R)\) since the allowable step is a unit modulo the distinct \(p\). Now \(pR\mid t,\ q\mid h,\ p\nmid h,\ q\nmid t\); the nonzero \(h\) follows by taking \(C\) large (\(H(0)\ne0\)), and \(R\mid K_A-K_B\ne0\). Every new prime has identical true marked points of power order, full signed privacy of **all eight** roots and scores, and smooth common supersingular reduction. All eight actual roots have height \(n^{1+\theta+o(1)}\), below the critical \(n^2\) scale for fixed \(\theta<1\) (one may pad \(A\) harmlessly to cardinality \(n\) for this fixture). This is not a large-energy construction on an arbitrary \(n\)-point set. It proves that a main-proof argument cannot infer relative short-relation exclusion from those local predicates alone; an additional quantitative restriction on their prevalence in the original corpus is necessary.
+
+The exact arithmetic, 112 polynomial nonalias checks modulo 37, and five growing CRT instances with independent \(p,q\) and up to twelve new primes are checked in [this regression](../experiments/check_support_full_private_supersingular_alias.js).
