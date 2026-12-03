@@ -44,7 +44,7 @@ For context, a supplied rational parametrization of polynomial height having at 
 
 ### Four separate affine channels on a common changing score
 
-For the pure cubic, there is also a direct certificate for the prospective *four-channel* chart for one exact score parallelogram. Suppose four independent affine root pairs in a common rational parameter have scores \(S,S+U,S-h,S+U-h\), with the four literal offsets distinct and the common score genuinely cubic in the parameter. This includes all growing affine charts on which every root remains on the same physical sign tail on an unbounded parameter ray. Such a root-private chart does not exist.
+For the pure cubic, there is also a direct certificate for the prospective *four-channel* chart for one exact score parallelogram. Suppose four affine root pairs in a common rational parameter have scores \(S,S+U,S-h,S+U-h\), with the four literal offsets distinct and the common score genuinely cubic in the parameter. The following argument excludes the **fixed-slope translated-channel** case, where the unordered pair of upper slopes is unchanged by translation and the unordered pair of lower slopes is also unchanged. It also excludes any root-private chart with one zero slope.
 
 Indeed take one common parameter translation to remove the quadratic coefficient of the shared nonconstant part. If an upper pair has nonzero slopes \(a,b\) and intercepts \(c,d\), then \(a^2c+b^2d=0\). Write
 \[
