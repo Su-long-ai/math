@@ -59,38 +59,46 @@ records and projection order intact.
 | long mixed-moment word -> \(C_4\) paid | FALSE | long branch assumes \(C_4\) already paid |
 | mixed witness word + full private carrier -> \(n^5\) terminal | OPEN | requires exactification or root-level inverse |
 
-## 4. Edge-uniform collision frontier
+## 4. Edge-uniform / critical-line frontier
 
-Current true aggregate inputs include
-
+The old aggregate boundary-coherence gap has been superseded by the physical
+matching-cover theorem. On the edge-uniform branch, the genuine half-label
+collision now gives
 \[
-K_t/P\lesssim p^{-1},\qquad
-C_{\rm syn}\lesssim K_tP,\qquad
-\Theta\lesssim pK_t^2,\qquad
-\max_{H,\nu}M_{H,\nu}\lesssim K_t^2.
+\mathcal E_{\rm C08}\ll M^{o(1)}p^{-1}P^4.
 \]
+This reaches the **physical-pair critical line** but does not contradict the
+scalar lower.
 
-They imply at best
+Near saturation forces:
+
+- near-quadratic fixed-level record blocks;
+- a near-maximal fixed-center/fixed-boundary rooted book;
+- near-linear \(h\) and \(J\) spread;
+- a critical rooted physical leaf set of size \(K\asymp p\);
+- near-maximal full-series return dispersion.
+
+The rooted physical joint label
 \[
-\mathcal E\lesssim K_t^2\Theta
+(\zeta,\nu)\in
+\mathbf F_p\times\mathbf F_p^\times
 \]
-at scale \(D_t^8/n^{14}\), whereas the scalar target is
-\(D_t^8/n^{16}\).
+has ambient size \(\asymp p^2\), while \(K\asymp p\). This is exactly the
+square-root / Sidon threshold. Consequently the rooted joint-label
+\(p^{-1}\) is **not an independent second first-prime saving**: a near-Sidon
+\(K\)-set can already saturate the unavoidable joint-cell Cauchy lower.
 
-The exact abstract \(p^{-3}\) extremizer simultaneously saturates the two
-natural global insertions and remains one factor \(p\) above the target.
-
-Therefore the missing theorem must see at least
+Therefore the current critical-line target is
 
 \[
 \boxed{
-\text{boundary}\times\text{relative label}\times\text{fixed cell}
+\text{physical anti-Sidon / equality classification}
 }
 \]
 
-jointly, or prove an arithmetic inverse excluding the saturating geometry.
-
-Another walk-label \(L^2\) estimate is not enough.
+using the simultaneous exact-level, \(J\)-rich, full-series return and row
+provenance. Another fixed \((\zeta,\nu)\) fibre theorem cannot change the
+exponent.
 
 ## 5. Highest-value surviving successors
 
