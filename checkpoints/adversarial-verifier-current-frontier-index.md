@@ -28,6 +28,7 @@ records and projection order intact.
 | weighted cycle extraction + two-transition B09 \(5/p\) -> scalar closure | **OPEN** | trace order is necessary but shared-projector Parseval still cancels; needs extra pair/center geometry or effective rank |
 | large positive \(HS^2\) -> strong fourth lower | FALSE | flat-rank Fourier matrix saturates \(HS^4/N\) |
 | local bounded fibre -> global scalar bound | FALSE generically | replication/direct-sum/weighted aggregation must be paid |
+| completed reverse-mixed B09 source correlation at current (p\asymp n^2) | SURVIVES but exponent-neutral | (O(p)) completed correlation gives Gram op norm (\le p\), exactly the trivial square-root shore scale |
 
 The signed P0 has therefore moved. Literal moving-denominator placement,
 reciprocal-row provenance and weighted cycle extraction are no longer the
@@ -152,26 +153,32 @@ r_{\rm eff}\ll N/n
 
 or a comparable coherent-mode statement.
 
-### S4 — private \(C_4\): compatibility inside one four-star, not six large marginals
+### S4 — private \(C_4\): same-root raw-curl atlas beyond Singer incidence
 
-The current switch-closed minimal-bad core already has three simultaneous
-positive levels, a fixed-three-level \(M^{o(1)}n^2\) hollow fibre, six high
-scalar differences, and six broad rooted proper books.
+The support-level frontier has been stress-tested further. A Singer perfect
+difference set can realize, on \(\Theta(n^6)\) scalar tetrahedra:
 
-A strengthened Singer countermodel now shows that even the package
-\[
-r(d)=1,\quad
-R_\Delta\asymp n^2\text{ on all six edges},\quad
-B_{a',a}\asymp n^2\text{ on all six rooted anchors},
-\]
-with all six rooted anchor pairs endpoint-disjoint, can occur on
-\(\Theta(n^6)\) scalar tetrahedra.
+- six high scalar differences;
+- six endpoint-disjoint broad rooted proper books;
+- the exact \(4\times6\) vertex-edge incidence matrix;
+- all twelve nonincident holes;
+- all four induced face \(C_6\)'s;
+- three genuine nonzero opposite-block levels with high \(R\).
 
-Therefore the next theorem must use **compatibility of several rooted-book
-alternatives inside the same physical four-star/hollow switch**, actual
-integer cubic secant geometry, or a variable-horizontal Lai--Wu incidence.
-Neither scalar weights nor the six book cardinalities, even together, can
-supply the missing gain.
+Therefore neither the hidden holes nor the two popular \(K_4\) marginals
+close the branch abstractly.
+
+The strongest surviving new datum is the **same twelve-root raw-curl atlas**.
+For ordinary and quadratic edge cochains, the three Hamiltonian curls from
+the three perfect matchings are genuinely independent over every odd
+characteristic: a \(3\times3\) minor is \(2\). Their common kernel is exactly
+the three-dimensional vertex-gradient space. So three curls determine the
+six-edge cochain modulo a vertex gradient, with no hidden linear dependence.
+
+The next theorem must use the actual integer cubic score incidences /
+five-root adjacencies to control that remaining gradient freedom, or use a
+variable-horizontal incidence theorem. Merely counting the support-level
+holes/books again cannot distinguish the Singer geometry.
 
 ### S5 — long private necklaces: broad hole-derivative residual only
 
@@ -214,6 +221,17 @@ high-book on both shores **and broad in the exact hole derivative**
 The next theorem should attack this broad derivative using the actual cubic
 secants, missing-hole endpoints, two-shore scalar weights, or the genuine
 mixed witness word.
+
+
+Even if post-extraction large-\(q\) pigeonholing exactifies the first two
+witness moments, the exact degree-\((1,2,3)\) witness system plus generic
+cubic VMVT gives only
+\[
+M^{o(1)}n^{4k-6}
+\]
+witness streams and \(M^{o(1)}n^{4k-4}\) decorated necklaces after two anchor
+seeds. At \(U\asymp n^2\) this remains \(n^{2k-5}\) above the target. Thus
+exact moments are a composition input, not a standalone terminal.
 
 ### S6 — generic p-score-unit five-root supplier
 
