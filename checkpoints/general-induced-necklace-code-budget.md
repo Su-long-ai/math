@@ -622,6 +622,77 @@ restricted convolution in the B12 full labels, represented-to-hole coupling,
 or a multi-center exact carrier.
 
 
+
+
+### B15. Two marks plus the true opposite roster pay every remaining column by one root
+
+Commit `bf3ce15c17c9705cc7d0941e4a56fe7e552ff726`.
+
+Fix the complete actual (X)-root roster.  For any two distinct columns
+(p
+e q),
+[
+g_q-g_p=(d_q-d_p)+(h_q-h_p)
+       =P(b_q)-P(b_p)
+e0.
+]
+Thus the two exact rooted-book marks (d_p,d_q) determine the ordered
+physical pair ((b_q,b_p)) with only
+[
+r(g_q-g_p)le M^{o(1)}
+]
+ambiguity.  Once this opposite-roster base is fixed, each remaining actual
+root (b_iin A) determines its mark uniquely:
+[
+d_i=d_p-(h_i-h_p)+P(b_i)-P(b_p).
+]
+
+Therefore, on one fixed (X)-roster,
+[
+#{	ext{private codes}}
+ll
+M^{o(1)}n^{ell-2}min_{p
+e q}B_pB_q.
+]
+In particular, with
+[
+d=U/n,qquad
+T_ell(U):=n^{5-2ell}d^{2ell-2},
+]
+the whole sector
+[
+min_{p
+e q}B_pB_qle T_ell(U)
+]
+is already target-scale:
+[
+ll M^{o(1)}n^3d^{2ell-2}.
+]
+
+Hence every surviving code may be assumed to satisfy, on **both** physical
+translated rosters,
+[
+oxed{B_pB_q>T_ell(U)quad	ext{for every }p
+e q.}
+]
+
+At (Uasymp n^2), (T_ell(U)asymp n^3) for every (ellge3).
+Thus every turn has (Bgg n^{1-o(1)}), and all but possibly the smallest
+turn on each shore have (Bgg n^{3/2-o(1)}).
+
+A concrete global interface is
+[
+mathcal I_ell^{m priv}(U)
+ll
+M^{o(1)}n^{2ell-5}
+sum_aleft(sum_bB_{a,b}ight)^2,
+]
+but the one-center normalization no-go forbids treating this row-load square
+as the missing terminal.  The live successor is genuinely three-turn /
+multi-center: after two marks determine the opposite roster base, the next
+high turn is no longer a free book choice.
+
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
