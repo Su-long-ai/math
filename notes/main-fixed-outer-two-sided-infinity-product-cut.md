@@ -429,11 +429,7 @@ be the fixed finite set of projective target directions consisting of
   \[
   1+T+T^2;
   \]
-- the roots of the numerator
-  \[
-  T^3-T^2+5T+1
-  \]
-  of \(\Lambda(T)\).
+
 
 The preceding argument proves:
 
@@ -447,19 +443,244 @@ The preceding argument proves:
 > is impossible for a positive-dimensional live center carrier
 > \(\Gamma\).
 
-Therefore any surviving nonpure product must satisfy
-
-\[
-\boxed{
-\text{at least one of }C_L,C_R
-\text{ has its entire infinity divisor supported on }\mathcal E.
-}
-\tag{24}
-\]
+Therefore, after Section 6.1 below, any surviving nonpure product must
+satisfy the sharper statement that at least one of (C_L,C_R) has its
+entire infinity divisor supported on the genuinely singular inventory
+(mathcal E_{m sing}) of (42).
 
 This is a fixed finite boundary-direction obstruction, independent of the
 input set \(A\), the book and the observing prime, apart from the fixed
 finite bad-prime exclusions.
+
+---
+
+## 6.1 The double-\(\Lambda=0\) escape is killed by the next mixed jet
+
+Section 5 was deliberately conservative when both ordinary infinity slopes
+satisfy
+
+\[
+\Lambda(\rho)=\Lambda(\sigma)=0.
+\tag{28}
+\]
+
+Write
+
+\[
+N(T)=T^3-T^2+5T+1,
+\]
+
+so (28) is
+
+\[
+N(\rho)=N(\sigma)=0.
+\]
+
+Then the first mixed jet gives only
+
+\[
+X=0,
+\qquad
+C_X=3(j_1^2+j_2^2)+2\kappa=0.
+\tag{29}
+\]
+
+To continue, write the one-port phase expansion one order farther:
+
+\[
+\log\theta
+=
+2\log t-\log Q_\kappa(X,X-j)
++\operatorname{const}_\rho
++\frac{a_\rho}{t}
++\frac{b_\rho}{t^2}
++O(t^{-3}).
+\tag{30}
+\]
+
+In the two-parameter Jacobian, once
+
+\[
+C_X=0,\qquad
+(a_\rho)_X=(a_\sigma)_X=0,
+\]
+
+the mixed coefficients \(t^2/u^2\) and \(u^2/t^2\) force, on the live
+opposite-source-derivative chart,
+
+\[
+\boxed{
+(b_\rho)_X=(b_\sigma)_X=0.
+}
+\tag{31}
+\]
+
+A direct exact expansion of the literal B09 formula gives, at \(X=0\),
+
+\[
+\boxed{
+(b_\rho)_X
+=
+\frac{
+j^2 A(\rho)
++
+3\kappa\rho^2(\rho-1)^3
+}{
+j\,\rho^2(\rho-1)(1+\rho+\rho^2)^2
+},
+}
+\tag{32}
+\]
+
+where
+
+\[
+A(T)
+=
+8T^5+2T^4+26T^3+10T^2+7T+1.
+\tag{33}
+\]
+
+Modulo \(N(T)=0\),
+
+\[
+A(T)\equiv -52T^2+17T+5,
+\tag{34}
+\]
+
+and
+
+\[
+3T^2(T-1)^3
+\equiv
+6(2T^2+11T+2).
+\tag{35}
+\]
+
+The denominator and the reduced numerator factors are nonzero on the
+\(N=0\) roots outside a fixed finite prime set; for example
+
+\[
+\operatorname{Res}(N,-52T^2+17T+5)
+=
+-11178.
+\]
+
+Put
+
+\[
+R(T)
+=
+-\frac{6(2T^2+11T+2)}
+{-52T^2+17T+5}.
+\tag{36}
+\]
+
+Then (31)--(32) imply
+
+\[
+j_1^2=\kappa R(\rho),
+\qquad
+j_2^2=\kappa R(\sigma).
+\tag{37}
+\]
+
+Since \(\kappa\ne0\), equation (29) becomes
+
+\[
+\boxed{
+3(R(\rho)+R(\sigma))+2=0.
+}
+\tag{38}
+\]
+
+Clear denominators in (38) and reduce modulo
+
+\[
+N(\rho)=N(\sigma)=0.
+\]
+
+The reduced numerator is
+
+\[
+\begin{aligned}
+2(&4576\rho^2\sigma^2
++3958\rho^2\sigma
++586\rho^2
++3958\rho\sigma^2\\
+&-3077\rho\sigma
+-716\rho
++586\sigma^2
+-716\sigma
+-155).
+\end{aligned}
+\tag{39}
+\]
+
+Eliminating \(\rho\) gives, up to the nonzero scalar \(-1944\),
+
+\[
+\begin{aligned}
+&11248688\sigma^6
+-40199520\sigma^5
+-64863744\sigma^4
+-49153981\sigma^3\\
+&\qquad
+-16870713\sigma^2
+-2588583\sigma
+-145897.
+\end{aligned}
+\tag{40}
+\]
+
+This polynomial is coprime over \(\mathbf Q[T]\) to
+
+\[
+N(T)=T^3-T^2+5T+1.
+\]
+
+Their resultant is
+
+\[
+\boxed{
+-52956197205290118310425845760
+}
+\tag{41}
+\]
+
+with prime support
+
+\[
+\{2,3,5,7,11,23,269\}.
+\]
+
+Hence after one fixed no-exponent prime refinement, (38) has no pair of
+geometric solutions with
+
+\[
+N(\rho)=N(\sigma)=0.
+\]
+
+Therefore the double-\(\Lambda=0\) branch does not support a
+positive-dimensional live center carrier for a nonpure cubic.
+
+The nonpure exceptional infinity inventory can consequently be sharpened
+to
+
+\[
+\boxed{
+\mathcal E_{\rm sing}
+=
+\{0,1,\infty\}
+\cup
+\{\rho:1+\rho+\rho^2=0\}.
+}
+\tag{42}
+\]
+
+Any surviving nonpure two-sided product must have at least one chord curve
+whose entire infinity divisor is supported on this genuinely singular
+four-direction inventory.
 
 ---
 
