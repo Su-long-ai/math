@@ -12,7 +12,7 @@ line_expr = sp.expand(
     2*(S+h)*A + 2*(h-S)*B
     - (8*D+h**3+3*h*S**2-8*kappa*h)
 )
-assert sp.expand(2*subs_expr-line_expr) == 0
+assert sp.expand(subs_expr-line_expr) == 0
 
 pair_line = sp.expand(
     s*A-r*B-(s-r)*(s**2+s*r+r**2-2*kappa)
