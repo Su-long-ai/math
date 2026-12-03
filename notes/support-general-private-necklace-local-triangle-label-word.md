@@ -492,7 +492,38 @@ later roots are propagated by divisor-thin fixed-source completions.
 
 That is why the natural prefactor in (25) is the desired (n^3).
 
-## 11. Current residual and successor
+
+## 11. Bare Fourier in the local label is a gauge, not a saving
+
+The exact closure (17) must not be counted as an independent spectral phase.
+
+For a Fourier variable \((\theta_1,\theta_2)\), the character on one local
+label factors as
+\[
+e(\theta\cdot\lambda_j)
+=
+e\!\left(\theta\cdot(J_{j+1},Q_{j+1})\right)
+e\!\left(-\theta\cdot(J_j,Q_j)\right)
+e\!\left(-\theta\cdot(J(g_j),Q(g_j))\right).
+\]
+Around a closed physical necklace the witness factors telescope, and the
+shore-chord factors telescope separately on the true (X)- and (Y)-root
+rosters.  Their product is identically one.
+
+Thus a naked Fourier projector onto
+\[
+\sum_j\lambda_j=0
+\]
+is a two-sided diagonal gauge.  It cannot create cancellation on the physical
+closed-word trace.
+
+The fixed-word and short-menu bounds above remain genuine: they use
+divisor-thin label fibres before summing the words.  On the broad-label
+branch, however, the next gain must come from nontrivial distribution of the
+label-resolved sparse operators, a nonlinear carrier, the missing corners, or
+a true multi-center coupling—not from the zero-sum character by itself.
+
+## 12. Current residual and successor
 
 The original target has now been reduced to an exact statement about the
 two-dimensional local moment-label word.
