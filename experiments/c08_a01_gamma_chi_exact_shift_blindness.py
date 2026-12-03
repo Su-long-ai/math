@@ -121,3 +121,48 @@ assert dTC == -dTD
 print("cofactor_ratios", lam_qC, lam_rC)
 print("exact_shifts_with_same_gamma_chi_jacobi_labels", dTC, dTD)
 print("a01_gamma_chi_cofactor_exact_shift_blindness=PASS")
+
+
+# Stronger full paired-B09 quotient-holonomy blindness witness.
+def Q(a, b):
+    return (a*a + a*b + b*b) % p
+
+def theta_chord(source, target):
+    x, y = source
+    z, w = target
+    j = (x-y) % p
+    k = (z-w) % p
+    q = Q(x, y)
+    qd = Q(z, w)
+    assert j and q and (z-x) % p and Q(z, x)
+    lam = (qd * pow(q, -1, p) - k * pow(j, -1, p)) % p
+    N = (((z-x) % p) * Q(w, y) - ((w-y) % p) * Q(z, x)) % p
+    D = (((z-x) % p) * Q(z, x)) % p
+    mu = N * pow(D, -1, p) % p
+    assert lam and mu
+    theta = lam * pow(mu, -1, p) % p
+    return lam, mu, theta
+
+def opposite_b09(record_q, record_d):
+    x, y, xp, yp = record_q["roots"]
+    u, v, up, vp = record_d["roots"]
+    # R_+=(x,y,u,v), R_-=(u',v',x',y')
+    plus = theta_chord((x, y), (u, v))
+    minus = theta_chord((up, vp), (xp, yp))
+    return plus, minus
+
+qE, dE, tauE, prodE, WE, dTE = covariance_atom((2, 44), (7, 21))
+qF, dF, tauF, prodF, WF, dTF = covariance_atom((7, 21), (2, 44))
+
+assert qE["t"] == dE["t"] == qF["t"] == dF["t"] == -55601 == -1183 * p
+assert (tauE, WE) == (tauF, WF) == (0, 17)
+assert dTE ==  21197 ==  451 * p
+assert dTF == -21197 == -451 * p
+
+b09_E = opposite_b09(qE, dE)
+b09_F = opposite_b09(qF, dF)
+assert b09_E == b09_F == ((28, 31, 10), (14, 24, 28))
+
+print("paired_b09_labels", b09_E)
+print("paired_b09_exact_shifts", dTE, dTF)
+print("paired_b09_quotient_exact_shift_blindness=PASS")
