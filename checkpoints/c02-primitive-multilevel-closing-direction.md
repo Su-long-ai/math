@@ -1,3 +1,5 @@
+> **SUPERSEDED as a frontier by checkpoint 31.**  The p-adic reduction below is still a valid modular corollary on the p-unit chart, but the apparent \(p\mid h\) residual is not a real zero-voltage freedom.  Checkpoint 31 works directly with the exact rational voltage and proves a unique closing **exact projective direction** with no p-unit hypothesis whenever the selected B04 edges have nonzero integer \(L,r,h\).  Use checkpoint 31 for existence/uniqueness; use this file only when a residue direction modulo \(p\) is specifically needed for B01/A01 phase analysis.
+
 # C02 checkpoint 30 — zero-tau cleanup and primitive p-adic unique-closing direction for mixed B04 voltage
 
 **Issue:** #23  
