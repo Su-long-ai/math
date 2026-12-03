@@ -79,7 +79,33 @@ The same conflict budget can include **ordinary cubic defects**, not just actual
 \]
 gives divisor-many completions when the product is nonzero. Its only zero factors on the chosen role colours come from the two same-sign roots being reflections in the depressed coordinate. That would have original score sum \(\lambda\) on one side and \(\lambda\pm t\) on the other, already excluded by the whole-row/column cuts above. The other zero factors would identify an anchor with a witness or make the two witness roots equal on a nonzero edge. Thus the local multiplicity of every prescribed \(H_e\) is \(M^{o(1)}\) on either shore. Add an edge conflict whenever \(H_e-H_{e'}\in\mathcal D_t\cup(-\mathcal D_t)\cup\{0\}\), for any menu frozen on that same exact level with \(|\mathcal D_t|\le n^{\delta/2}\). This raises the local Janzer parameter by at most \(M^{o(1)}(1+|\mathcal D_t|)\); since \(d\gg n^\delta\) and \(1/k<\delta/16\), the almost-regular density threshold still has a fixed power to spare. The selected true ordinary defects can therefore all be distinct, or all their pair differences can avoid a predeclared small interval/menu. These are actual cubic-root defects and are not assigned arbitrary colours on the abstract projected support.
 
-## 4. Sharp boundary of the result
+## 4. The same true induced cycles can close a small finite arithmetic word
+
+For this refinement choose a single fixed \(k>1+32/\delta\). Let \(\mathcal B\) be any finite abelian group of size \(J\le n^{\delta/64}\), and, after the preparation in §2, assign one genuine label \(\phi_e\in\mathcal B\) to every working edge, oriented left to right. Then on each of the same typical hard scalars there are
+\[
+ \gg_k J^{-1}M^{-o(1)}(U/n)^{2k}
+\]
+of the length-\(2k\), full-ambient induced and endpoint-private cycles whose alternating \(\mathcal B\) product is the identity. This adds no filter to the graph edges and does not bin the working graph to a single label. One may still enforce the actual ordinary-defect conflict menu in §3.
+
+The quantitative proof must preserve more than a fixed fraction of homomorphisms at the chord/conflict deletion steps. Use the original ambient \((1-\epsilon,\tau)\)-sparseness with \(\epsilon=(256k^2J)^{-1}\). Its needed threshold satisfies
+\[
+ \tau\ll \epsilon^{-1}(B+1)^{1/4}+\epsilon^{-2}
+\]
+where \(B=\#C_4(\Gamma_t)\). To see the explicit dependence on \(\epsilon\), take arbitrary original vertex subsets of sizes \(a,b\ge\tau\) with too many cross edges. One bipartite direction contains \(e\ge \epsilon ab/2\) edges on shore sizes \(a'\le a,b'\le b\). Provided \(\tau\gg\epsilon^{-2}\), the usual common-neighbour and Cauchy count gives \(C_4\gg e^4/(a'b')^2\): the diagonal errors are paid by \(e/a'\gg1\) and \(e^2/(a'b'^2)\gg1\). Thus \(B\gg\epsilon^4 a^2b^2\), proving the same local sparsity statement with the displayed polynomial dependence. With (1) and \(J\le n^{\delta/64}\) this still allows \(\tau\le d n^{-\delta/8}\).
+
+Use the actual working density parameter \(C=e(G)/v(G)^{1+1/k}\gg M^{-o(1)}d n^{-1/k}\) in the almost-regular decomposition (its regularity \(K\) is independent of \(C\) and \(\epsilon\)). On each piece \(d_i\gg Cn_i^{1/k}\). Read the chord bound directly from Lemma 2.6 of the induced paper: each nonadjacent positional pair has a bad homomorphism fraction at most \(\epsilon+2K(\tau^{k-1}n_i/d_i^k)^{1/(k-1)}\). The latter term is
+\[
+ O_k(\tau/C^{k/(k-1)})
+ \le M^{o(1)} n^{-\delta/8+1/(k-1)}=o(J^{-1}).
+\]
+The Janzer bad counts for repeats and for witness/ordinary conflicts are likewise fractions \(O_k(\sqrt{D_{\rm conf}/C})=o(J^{-1})\), where \(D_{\rm conf}\le M^{o(1)}(1+n^{\delta/2})\) includes the allowed ordinary menu. Including all positional pairs, the union of all failures has at most \((4J)^{-1}\) of the unweighted homomorphism count for large \(n\).
+
+For every character \(\chi\) of \(\mathcal B\), twist the actual bipartite incidence matrix of the working piece by \(\chi(\phi_e)\). Its Schatten-\(2k\) moment is nonnegative and expands into the alternating character products around the bipartite closed walks. The complete character average counts exactly the walks with the prescribed identity product, and its principal term alone is the unweighted homomorphism count divided by \(J\). Subtracting the preceding *unweighted* bad counts leaves the claimed \(J^{-1}\)-scale true cycles. Sum the edge-disjoint pieces as before. This argument never assumes that edge phases from different positions are independent or that a single nonprincipal Fourier mode already had a large lower.
+
+For example \(\phi_e=H_e\bmod q\) now gives simultaneous true cubic cancellation and ordinary cancellation **modulo** \(q\) across the privately witnessed alternatives. The ordinary relation is not an exact integer equality unless the modulus exceeds the actual range. Or take a genuine prescribed nonzero cross resultant \(R_e\), and \(\phi_e=(H_e\bmod q, R_e\bmod q)\in\mathbf F_q^+\times\mathbf F_q^\times\) if the working edge's resultant is a unit. With an independent probe \(q\asymp n^\alpha\), \(2\alpha<\delta/64\), nonzero polynomial-height resultants lose \(o(1)\) edges on average over those primes before choosing one. These examples are genuine labels on the original four-root edges of this necklace. This is not a transfer of an eight-root CP47 atom phase to a single four-root edge, and substituting a much larger native prime or many independent probes would have to pay the full group size.
+
+
+## 5. Sharp boundary of the result
 
 An individual induced cycle need not admit private witnesses at all. For example \(f(X)=X^3-3X\), \(A=[2,N]\cap\mathbf Z\) for every \(N\ge29\), \(t=702\notin V\), and root-defined rosters \(X=(f(4),f(16),f(24))\), \(Y=(f(11),f(23),f(19))\), yield the marked grid
 \[
