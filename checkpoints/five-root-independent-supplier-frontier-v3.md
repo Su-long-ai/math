@@ -199,11 +199,34 @@ Thus the high auxiliary-center branch in (2) does not create a new supplier
 problem.  It feeds exactly the already-typed averaged two-port
 Schatten-\(4\) frontier.
 
-The remaining gain there is an averaged port \(S_4\), or mixed
-\(S_4\)-\(S_2\), estimate with the original reciprocal-row weights.
+The one-port signed improvement is already proved:
+\[
+\frac1{p(p-1)}
+\sum_{\xi,\chi}
+\|X_{\xi,\chi}\|_{S_4}^4
+\ll
+M^{o(1)}A_tB_tJ_t^2,
+\]
+and the same holds for \(Y\).  Relative to the phase-blind one-port
+fourth moment this saves
+\[
+A_t/B_t\le n^{-\delta+o(1)}
+\]
+on the C08 hard level.
 
-No more one-port divisor/resultant elimination is needed before that
-operator problem is addressed.
+The live obstruction is therefore narrower: the two ports use the **same**
+physical frequency pair \((\xi,\chi)\).  One must control
+\[
+\frac1{p(p-1)}
+\sum_{\xi,\chi}
+\|X_{\xi,\chi}\|_{S_4}^4
+\|Y_{\xi,\chi}\|_{S_4}^4
+\]
+better than “signed mean on one side × positive supremum on the other”.
+An independent second character/frequency is not available.
+
+No more one-port divisor/resultant elimination or one-port \(S_4\) theorem
+is missing before that diagonal-frequency correlation problem.
 
 ## 6. Stationary \(p q^2\) supplier remains a genuine but subcritical positive source
 
@@ -344,16 +367,20 @@ has effectively been found.
 
 The highest-value continuation is now the **high-center-load side of (2)**:
 
-> prove the required averaged port \(S_4\) / mixed \(S_4\)-\(S_2\) upper for
+> control the same-frequency two-port correlation
 > \[
-> X_{\xi,\chi}D Y_{\xi,\chi}
+> \frac1{p(p-1)}
+> \sum_{\xi,\chi}
+> \|X_{\xi,\chi}\|_{S_4}^4
+> \|Y_{\xi,\chi}\|_{S_4}^4
 > \]
-> on the clean two-port theta carrier, preserving the original
-> reciprocal-row weights.
+> on the clean theta carrier, using the shared center/cross-code geometry
+> rather than a second fictitious projector.
 
-A successful theorem there would pay the only branch on which auxiliary
-center replication prevents direct use of the new q-side five-root
-supplier.
+The one-port averaged \(S_4\) theorem is already available.  A successful
+diagonal-frequency correlation bound would pay the only branch on which
+auxiliary-center replication prevents direct use of the new q-side
+five-root supplier.
 
 Equivalently, any new arithmetic inverse which forces high center load into
 an already-paid characteristic-zero carrier is sufficient.
