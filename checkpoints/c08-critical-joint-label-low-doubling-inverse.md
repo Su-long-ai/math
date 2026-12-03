@@ -459,14 +459,22 @@ The low-doubling branch suggests three legal next routes.
    deterministic conflict colour, but many distinct germs over a
    low-complexity spectral carrier may force a nonidentity terminal return.
 
-3. **Sum-product / curve expansion.**
-   The leaf labels lie on the actual fixed-source rational curve
+3. **Finite-fibre algebraic image / physical-row expansion.**
+   For a fixed source chord, the physical map
    \[
-   d\mapsto(\zeta(d),\nu(d)),
+   d\mapsto(\zeta(d),\nu(d))
    \]
-   whose fibres are \(O_P(1)\).  A large low-doubling subset of that curve is
-   a concrete finite-field expansion problem, substantially sharper than the
-   original scalar moment.
+   has \(O_P(1)\) fibres on the live chart, but the target chord \(d\) can
+   retain two algebraic degrees of freedom unless an additional row/boundary
+   condition is frozen.  Therefore one should not treat the full image as a
+   one-dimensional curve without that extra localization.
+
+   The correct successor is to pull the low-doubling label set back through
+   this finite-fibre algebraic map **together with the actual exact-level /
+   row / boundary constraints** and prove expansion there.  On a genuinely
+   fixed-row or fixed-boundary slice this may reduce to a curve problem; in
+   the all-row setting it is a higher-dimensional finite-fibre image
+   problem.
 
 No new Fourier coordinate is required.
 
@@ -480,6 +488,7 @@ No new Fourier coordinate is required.
 - absence of such a set \(\Rightarrow\) strict power saving: **PROVED by BSG
   contraposition**;
 - remaining critical branch: **physical low-doubling subset of the
-  fixed-source voltage/quotient-phase curve**.
+  fixed-source voltage/quotient-phase image, with its true row/level
+  constraints retained**.
 
 No global \`STATUS.md\` or \`HANDOFF.md\` edit is made.
