@@ -1,0 +1,34 @@
+# A rich pure-cubic physical fan forces large ideal-class 3-torsion on every exposed lower line
+
+This is a **single-column obstruction** in the actual B10 fan. It uses neither a second line nor a small switched-gap class nor critical height. It is not the unrestricted eighth-moment inequality. Its input is the *actual* same top/hub with one known lower affine line. No such line follows just from a large abstract degree. Use the literal parameterization and fixed-slot multiplicity of [the two-line lift, §1](support-b10-fan-two-line-degree-nine-lift.md), now on only one side.
+
+## Exactly which source theorem is being used
+
+[Evertse–Silverman, *Uniform bounds for the number of solutions to Yⁿ=f(X)*, MPCPS 100 (1986), Theorem 1(a), p. 238](https://ir.cwi.nl/pub/1788/1788D.pdf#page=2). For \(K=\mathbb Q\), exponent 3, a squarefree polynomial \(F\in\mathbb Z[X]\) of degree at least two, a set \(S\) of places containing infinity with discriminant an \(S\)-unit, and a number field \(L\) of degree \(d\) containing any two distinct roots of \(F\), their explicit bound in our notation is
+\[
+ \#\{s\in\mathbb Z[S^{-1}]:F(s)\in\mathbb Q^{*3}\}
+ \le 17^{d(6+|S|)}3^{2d|S|}\,|\operatorname{Cl}(L)[3]|.
+\]
+Here \(\mathbb Z[S^{-1}]\) means invert the finite primes of \(S\). This is an **integral-input/all-output-height count**, not a rational-point bound inside a naive-height ball, and the last field factor cannot be dropped. If degrees are bounded and all coefficient heights are polynomial in \(M\), the exceptional-prime factor is \(M^{o(1)}\) by the usual bound on the number of distinct prime divisors of a polynomial-height nonzero integer.
+
+The same conclusion up to \(M^{o(1)}\) works for nonsquarefree \(F\) as long as the two chosen distinct roots have multiplicities **not divisible by 3**. This extension uses the proof's [Proposition 1 and ideal criterion, pp. 239–243](https://ir.cwi.nl/pub/1788/1788D.pdf#page=4), not a claim that the squarefree hypothesis in Theorem 1 was absent. To see it, take \(S\) containing infinity and primes of the leading coefficient, content and discriminant of the primitive squarefree radical (and any rational factor denominators). All occur in one polynomial-height integer for fixed degree. Over \(L=\mathbb Q(\alpha,\beta)\), the roots are integral and their differences are units outside the places \(T\) over \(S\). More precisely this holds for every root and every difference in a splitting overfield, so holds for elements of \(L\) there; this does not require working with the class group of that overfield. At a place of \(L\) outside \(T\), if \(s-\alpha\) has positive order, every other distinct geometric factor is a unit. Since \(F(s)\) is a nonzero cube, \(m_\alpha v(s-\alpha)\equiv0\bmod3\), hence \(v(s-\alpha)\equiv0\bmod3\); likewise for \(\beta\). For one rational integral \(s\) put \(z=(s-\alpha)/(s-\beta)\). Its divisor outside \(T\) is a multiple of 3, and \(v(1-z)=\min(0,v(z))\) there, since \(\alpha-\beta\) is a unit and the two numerator/denominator valuations cannot both be positive. These are precisely Proposition 1's hypotheses with trivial fixed ideal, \(n=3\), over \(L\). Each \(z\) recovers at most one \(s\). The class-group factor is again \(3^{\kappa_3(L)}=|\operatorname{Cl}(L)[3]|\), not the entire class number. Zeros of \(F\) contribute at most its degree separately. This formulation also applies to bounded-degree integral polynomial charts, provided their parameter is really integral (or has a common specified \(S\) of size \(o(\log M)\)) and \(s\) determines the physical row with subpower multiplicity. A different unrestricted rational denominator per row is not covered.
+
+## Exact source-to-field transfer
+
+Pure \(f(z)=z^3\). In one lower column of one same-top/common-hub fan write \(X=x+a s,\ Y=y+b s\), with primitive nonzero direction coefficients. Different fan rows have at most \(M^{o(1)}\) multiplicity at each physical fixed coordinate. Before the new cut, \(a=b\) is already paid by the [single constant internal gap](support-b10-fricke-reduced-denominator.md). On the remaining cubic column
+\[
+ z^3=F(s)=\varepsilon((x+as)^3-(y+bs)^3-C),\qquad a b(a-b)\ne0.
+\]
+The chosen \(s\) is an integer since the literal line direction is primitive and there is a true integer origin. Its leading coefficient is not a rational cube (either sign) by exponent-three Fermat. Thus:
+
+* If \(F\) has a triple root, it is rational, and the noncube leading coefficient gives no nonzero rational \(z\). If \(F\) has a double root and a different simple root, both are rational, so the repeated-root form above with \(L=\mathbb Q\) gives only \(M^{o(1)}\) rows. Fully split squarefree cubics are likewise paid immediately.
+* Otherwise put \(L\) equal to the field of any two distinct roots. Its degree is \(1,2,3\) or 6. A genuine \(K\)-row subfan with \(K\) a fixed power of \(M\) requires
+  \[
+       |\operatorname{Cl}(L)[3]|\ \ge\ K\,M^{-o(1)} .
+  \]
+  In particular one rich physical affine column is impossible for any fixed finite field menu or for **any changing fields of subpower 3-torsion**, without charging for how many such fields there are. With two actual lower lines this requirement holds simultaneously in both of their associated fields. It is a necessity in the same corpus, not a claim that the fields are independent or that high class-group rank produces true rows.
+* For a cubic with precisely one rational root, \(L\) is the quadratic field splitting the remaining quadratic factor. For irreducible \(F\), \(L\) is the actual cubic cyclic or \(S_3\) splitting field (degree 3 or 6); this argument alone does NOT replace it by the quadratic discriminant field. For a completely split cubic use \(L=\mathbb Q\), not a chosen larger number field.
+
+This applies locally as a hard cap on the size of each **real** rich subfan, so no new multiplicity over forgotten tops, anchors or lines is being assumed. For routes requiring dense original provenance, run the original fan extraction on the surviving positive pool. In particular the [global two-companion result](support-b10-pure-two-private-companions.md) still does separate work for two short switched classes with uncontrolled field torsion. A general rich fan may have no affine columns at all; a one-line fan could in principle have high 3-torsion. No uniform subpower bound on class-group 3-torsion in varying quadratic/cubic/Galois fields is being asserted.
+
+[Exact BigInt regression](../experiments/check_support_pure_line_class_torsion.js) constructs smooth and repeated-root examples from literal lower coordinates, verifies the smooth discriminant for three actual ternary triples and tests the two-root ratio at good primes on an actual nonzero cube of the repeated-root polynomial. The asymptotic arithmetic estimate is the cited theorem plus the stated local argument, not a finite-computation extrapolation.
