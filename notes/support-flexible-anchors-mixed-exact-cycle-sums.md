@@ -161,3 +161,59 @@ rectified; one cannot infer sumset growth beyond \(q\) merely by comparing
 the product of the menu sizes to \(q\), since most assignments may
 produce the same exact integer. Nor would existence of a nonzero word
 alone bound the full positive scalar moment without a global count.
+
+
+## 4. A second graph makes the exactly flat alternative a real code-matrix potential
+
+There is also a direct projection that does not require one particular
+interior root-cycle. From §1 we have \(\gg n^{2+\delta-o(1)}\) surviving
+\((E,j_0)\) incidences. Map each to the actual reference cell
+\((i,j_0)\) with \(i=\operatorname{row}(E)\). Each cell has \(O(n)\)
+incidences, since all its possible \(E\)'s lie in row \(i\). Remove
+cells with fewer than \(n^{\delta/2}\) different \(E\) witnesses,
+losing at most \(O(n^{2+\delta/2})\) incidences. This yields
+\(\gg n^{1+\delta-o(1)}\) **different true reference cells**, each with
+polynomially many actual \(E\) choices, then polynomially many actual
+\(\eta\)'s for each choice.
+
+Use the bipartite graph with the \(p\) rows and \(q\) columns as
+vertices and these cells as edges. Declare edges conflicting if their
+true reference pairs share a physical root. At any fixed code vertex,
+its incident pairs are a physical matching, so at most two neighbours
+conflict with any fixed edge. The same conflict form of Janzer
+gives bounded length \(2k\) simple cycles with pairwise private true
+reference pairs, for \(k>1/\delta\); iterative removal still gives
+\(\gg n^{1+\delta-o(1)}\) edge-disjoint cycles. The alternating sum
+of their literal scores \(a_{ij_0}=s_{ij_0}\) is divisible by \(p\)
+and by \(q\), because each code vertex cancels in its own field.
+This is a different graph from the physical-interior-root graph.
+
+For each chosen reference cell, choose one \(E\) in its row from the
+polynomially many true witnesses, excluding all reference roots and every
+other chosen witness root. This costs \(O_k(1)\) candidates because
+that row is a physical matching. Then choose \(\eta\) as in §2,
+avoiding all previous roots by the two column matchings. The exact
+identity \(a_{ij_0}=T(E)-s_{\eta j}+s_{\eta j_0}\) now realizes the
+entire alternating sum a second way by true completed rectangles,
+with all the displayed pairs fully private both within and across
+the two words. In particular a nonflat *short private* cycle in this
+projected graph is another sufficient test for a nonzero common
+integer \(pq\)-multiple, even without a mixed-menu collision in an
+individual physical-interior cycle.
+
+If a full connected component of this marked code graph has zero
+literal alternating sum on **all** its cycles (not only the short,
+private ones), spanning-tree extension gives integer row and column
+potentials \(u_i,v_{j_0}\) with
+\(s_{ij_0}=u_i+v_{j_0}\) on that component. Connectivity and the score
+congruences allow a common shift of the potentials so that simultaneously
+\[
+ u_i\equiv i\bmod p,\quad u_i\equiv0\bmod q,\qquad
+ v_{j_0}\equiv0\bmod p,\quad v_{j_0}\equiv j_0\bmod q .
+\]
+Indeed mod \(p\) all \(v\)'s in the connected component are equal, and
+mod \(q\) all \(u\)'s are equal; choose the shift by CRT. The vertex
+potentials here are *actual row and column lifts*, not potentials on
+the physical interior roots. Ruling out a large such exactly
+separable true score matrix, or promoting short-private flatness to
+this full flatness at a payable loss, remains open.
