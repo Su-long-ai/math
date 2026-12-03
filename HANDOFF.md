@@ -860,3 +860,61 @@ has subpower rooted clean-turn fibre. It may be added to a weight-preserving pat
 1. **Signed route:** retain the true row phase/cofactor chirp before absolute values on the high-direction small-row branch. The corrected A01 scaled-Gram fibre is subpower for one true dual-hyperbola scaling \(\lambda\), but summing all \(\lambda\)'s still needs genuine orthogonality, not support cardinality.
 2. **Cartesian path route:** transfer a polynomial fraction of the broad \((J,\tau,\Delta\Sigma,\Delta\Tau)\) mass into one genuine A05 fixed-\((p,t)\) role-separated graph with the reciprocal row weights intact. Then use the rooted subpower turn-code theorem plus B03 path code. The turn code is only a conflict label; a non-coboundary B04/cofactor voltage is still needed for final contradiction.
 3. **Do not** seek another generic planar-projection or constant-fibre theorem. C02's parabola countermodel proves those hypotheses can miss the target by a full factor \(n\).
+
+
+## 2026-12-03 handoff — after weighted center-codegree insertion and spectral split
+
+Read first:
+- \`notes/integrator-generic-shared-center-kt4.md\`;
+- \`notes/c04-trivial-frequency-split-and-same-frequency-no-go.md\`;
+- \`checkpoints/c01-fixed-order-return-sidon-subtheta.md\`;
+- \`notes/integrator-return-sidon-fourier-moment.md\`.
+
+### Do not reopen
+
+- boundary-diagonal Young/Plancherel: correct but insufficient globally;
+- generic two-state shared-center codegree: already inserted at the true \(K_t^4\) scale;
+- joint trivial frequency: already paid;
+- Droll/Aquila exceptional-set energy as a direct closure route: audited and rejected;
+- another fixed-label/fixed-center companion fibre theorem: no longer the bottleneck.
+
+### P0-A — Jacobian critical locus
+
+C01's generic map
+\[
+(X,j_1,j_2)\mapsto(Z_1,Q_1,Z_2,Q_2)
+\]
+has rank three off a bounded-degree critical locus. Generic shared-center \(S_4\) is closed. The only shared-center local obstruction is concentration on the true rank-drop locus.
+
+Target:
+- replace the single chosen Jacobian minor by the actual full rank-drop ideal if necessary;
+- classify/factor its physical components under fixed-\(t\), endpoint-disjoint, positive-tail constraints;
+- charge them to existing pole/alignment/shared-root/resonant lanes, or prove a weighted \(M^{o(1)}\)-thin bound.
+
+Do not call the zero set of one minor the full critical set unless all \(3\times3\) minors have been checked.
+
+### P0-B — all-distinct-center nontrivial-frequency rectangle
+
+C08's sharp model shows center codegree cannot see this sector. Use the physical cycle machinery.
+
+Current endpoint:
+- C08 gives root-private theta / clean supergraph cycles;
+- C01 gives a polynomial return-Sidon subtheta at one fixed return order \(m\le17\);
+- the weighted Fourier fourth moment on that Sidon coordinate is already optimal.
+
+Target:
+\[
+\text{identify }\Delta=c_m(F_i^{-1}F_j)
+\]
+with an already-retained nontrivial C04/C07 additive frequency, or prove a bounded-multiplicity algebraic/unitary transfer to it.
+
+A new Fourier projector in \(\Delta\) is not allowed.
+
+### P1 — edge-concentrated small-row branch
+
+Use C03's global homogeneous-resonance collapse:
+- only \(M^{o(1)}\) resonant gap pairs;
+- only \(nM^{o(1)}\) resonant records at fixed \(t\);
+- resonance-majority forces the opposite reciprocal-row mass to be at least \(DG/n\) or \(DH/n\).
+
+Combine with C02's centerwise exact-line/phase-or-lift spread. Do not return to conic classification merely to improve the \(O(n)\) fixed-gap record count; that count is qualitatively sharp.
