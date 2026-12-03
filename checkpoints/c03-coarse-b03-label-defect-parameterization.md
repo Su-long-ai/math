@@ -2,7 +2,7 @@
 
 **Branch:** \`research/c03-normalization-audit\`  
 **Issue:** #24  
-**Status:** PROVED exact coarse-state parameterization. Scalar eighth remains OPEN.
+**Status:** PROVED exact coarse-state parameterization. Scalar eighth remains OPEN. **Concurrent strengthening:** C04 checkpoint 07 proves that for the deterministic canonical single full label ((a,U,V)), fixed ((p,t)) and the off-diagonal-capable branch (a\ne1,U\ne0), the entire anchor-free physical fibre is (M^{o(1)}) via a positive-definite norm equation. Thus §§7–10 below remain useful for arbitrary representatives, while the canonical multiplicity problem itself is now stronger than the per-(h) bound proved here.
 
 Checkpoint 08 showed that C04 needs a genuinely coarse shared state: a fine canonical pair-code is too informative because it fixes the projected defect \(h\). The natural candidate is one B03 full label
 \[
@@ -446,9 +446,15 @@ This avoids both invalid extremes:
 - deleting the off-diagonal by using the full pair-code as common state;
 - paying an \(O(n)\) cross-anchor factor by summing the coarse state absolutely.
 
-## 11. Successor
+## 11. Updated successor
 
-Build the actual weighted coarse-state incidence operator on the residual \(GH<n\) box and Fourier transform the one-dimensional lift coordinate supplied by (20) or (21).
+For the **canonical** state, do not spend further effort on pointwise/global fibre counting: C04 checkpoint 07 supplies the (M^{o(1)}) global physical fibre whenever the state can connect distinct projected defects. The unresolved interface is reverse charging/coarsening: interactions carrying different canonical labels are part of the original positive off-diagonal and cannot be discarded.
+
+For noncanonical coarse representations, the lift-line parameterization above remains an exact diagnostic.
+
+The valid next operator question is therefore to keep the canonical single-label coordinate before the positive label coarsening, or prove a bounded/subpower reverse charge from each original off-diagonal pair to a compatible shared coarse label. A bare Fourier transform of the lift coordinate is not sufficient unless a genuine physical conjugate phase is retained.
+
+The earlier exploratory target was to build the weighted coarse-state incidence operator on the residual \(GH<n\) box and Fourier transform the one-dimensional lift coordinate supplied by (20) or (21).
 
 A falsifiable target is a square-function estimate of the form
 \[
