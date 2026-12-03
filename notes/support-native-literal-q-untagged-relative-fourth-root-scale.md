@@ -92,10 +92,10 @@ For each \(G'\) they give at most divisor-many actual records:
    root from \(q\); the actual native row \(G'\) fixes the
    companion root by the old score injection, and the
    exact carry fixes the other true chord score.
-2. Both gaps fixed by \(q\), both midpoints fixed by \(q\),
-   or the opposite-swapped pair \(j'=-k,\ k'=-j\).
-   At each \(G'\) the remaining midpoint equation is
-   quadratic or the gap equation cubic, respectively.
+2. Both gaps fixed by \(q\), or both midpoints fixed
+   by \(q\). At each \(G'\) the remaining midpoint
+   equation is quadratic or the gap equation cubic,
+   respectively.
 3. Both normalized source scores agree:
    \(G'/j'^2=G/j^2,\ (-G')/k'^2=(-G)/k^2\).
    Each \(G'\) gives at most two gaps and then two
@@ -412,15 +412,11 @@ Eliminate \(\ell\) to obtain
 \]
 A finite pole of \(S(R)\) is impossible. Hence the
 Möbius map is affine, \(c_*=1\), and its single simple
-root requires \(S=bR\). The double roots match the
-unordered pairs \(\{j,j'\}\) and \(\{k,k'\}\).
-The graph with \(c_*=1\) has slope
-\(b=-\delta_k/\delta_j\), so only the reversed matching
-\(k'=b j,\ k=b j'\) is possible. Leading coefficients
-then force \(b^3=-1\), hence \(b=-1\) in the inert
-field. The fixed opposite-swapped true source gaps
-\(j'=-k,\ k'=-j\) belong to the paid list in Section 1.
-This exhausts the nine boundary lines.
+root requires \(S=bR\) with nonzero constant \(b\).
+But \(R+\ell^2 S=0\) now forces
+\(\ell^2=-1/b\), contradicting transcendence of the
+boundary-line coordinate. This exhausts the nine
+boundary lines.
 
 Consequently no retained source pair has a
 two-dimensional component of a constant
