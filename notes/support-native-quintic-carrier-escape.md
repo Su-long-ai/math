@@ -1,0 +1,64 @@
+# Native clean fans escape every degree-at-most-five spatial curve
+
+This pays a genuinely new bounded-degree geometric branch on the **same roots** in the [native two matching fans](support-native-two-private-same-carry-matching-fans.md) and the [common exact integer translate](support-native-common-shift-complete-private-score-graph.md). No rationality/genus hypothesis is imposed on the curves, and a curve may be chosen after seeing the fan. The proof removes a canonical modular relation **before** the fan is drawn. It does not force the native residual onto low-degree curves. The scalar theorem and arbitrary high-degree carriers remain open.
+
+## 1. A height-free specialization lemma and the precise low-degree menu
+
+At a good prime \(p>3\), depress/scale the fixed cubic in every slot, and write \(f(x)=x^3+\kappa x\) for its reduction. For each smooth plane cubic
+\[
+ E_C:\quad x^3+w^3+\kappa(x+w)T^2=C T^3
+\]
+take \(O_C=[1:-1:0]\) as group origin (its tangent \(x+w=0\) intersects only there, with multiplicity three). Its three distinct geometric infinity points are \(H_C=E_C\cap\{T=0\}\). Each affine coordinate \(x,w\) has a simple pole at each of the three points and no other pole. Let \(U=(x,w)\), \(V=(y,z)\) denote the same four literal slots as in the native cell; at this prime they satisfy \(U\in E_C,\ V\in E_D\), possibly with \(D=C\). Define the finite **geometric** menu
+\[
+ \mathcal M_{p,C,D}=\{\, U\longmapsto\alpha(U)+b:
+ \alpha:E_C\stackrel{\sim}{\longrightarrow}E_D,\quad
+ \alpha(O_C)=O_D,\quad b\in H_D-\alpha(H_C)\,\}.
+\]
+There are at most \(6\cdot9=54\) maps when \(p>3\), and none if the two geometric \(j\)-invariants differ. It is all right to include maps not defined over \(\mathbb F_p\): only literal residue pairs in their graphs are counted, and each map is a bijection on geometric points. The definition uses only \(p,C,D\), not the exact \(t\) or \(h\), a carrier, or any integer lifts.
+
+Let \(X\subset\mathbb P^4_{\overline{\mathbb Q}}\) be any geometric projective curve of degree at most five, in coordinates \([x:w:y:z:T]\). Every mutually p-private collection of genuine integral four-slot rows on \(X\), on the two indicated smooth score cubics, has at most \(3\deg X\) rows **off** the menu. To prove this, take the projective closure over the integers of a finite extension of \(\mathbb Q_p\) defining \(X\). The saturated closure of an integral component is flat over the DVR (no uniformizer torsion). Its special geometric fibre has one-dimensional components of total degree at most the generic degree, by constancy of the projective Hilbert polynomial; its underlying fibre is pure one-dimensional, by the principal ideal theorem and equidimensionality for this flat closure. One can treat geometric generic components individually even if \(X\) is not defined over \(\mathbb Q\). Every actual reduction lies in their special union, by properness or directly by the saturated integral equations. A pad of extra algebraic coordinates is not introduced.
+
+Consider one special component \(\Gamma\) of positive degree \(d\le5\). A component at infinity gives no actual row. Unless it lies in both score hypersurfaces, it gives at most \(3d\) actual reductions by Bézout. If it lies in both, pass to its smooth projective normalization. Each projection induces a morphism into the respective smooth \(E_C,E_D\) (extend at its finitely many rational-map indeterminacies by properness). If either projection is constant, it contains at most one row of a p-private collection, using a literal raw slot on that shore. Otherwise let \(e_1,e_2\) be the two morphism degrees. Let \(B_1,B_2\) be the pullback divisors of \(H_C,H_D\), with full multiplicities if ramified. The five functions \(1,x,w,y,z\) give the original birational map to \(\Gamma\), with line bundle of divisor
+\[
+ \max(B_1,B_2),\qquad d=\deg\max(B_1,B_2)\ge 3\max(e_1,e_2).
+\]
+Indeed away from poles the section \(1\) has no zeros, and at an actual pole one of the affine coordinates has exactly the maximal pole order, so this linear system in the stated divisor has no basepoint. This verifies the equality even on spatial singular components, and the bound includes inseparable morphisms. Now \(d\le5\) implies \(e_1=e_2=1\). Both maps are isomorphisms. Hence their graph is \(V=\alpha(U)+b\). Its degree is exactly \(|H_C\cup(\alpha+b)^{-1}(H_D)|\), using the infinity sets of three simple geometric points. A degree below six means the two sets meet, which is exactly \(b\in H_D-\alpha(H_C)\). This proves the claimed menu and exception budget after summing \(3d\) over the components. In particular the exception estimate is still valid for an adaptively chosen list of degree-at-most-five curves: use \(3\) times its total degree **after** a carrier-independent menu deletion.
+
+## 2. Non-pure: the menu is bounded in both directions even across all carries
+
+For \(\kappa\ne 0\bmod p\), the smooth \(E_C\) has \(C\ne0\) (at \(C=0\), \(x+w=0\) is a component). Set \(s=x+w,d_0=x-w\). In the chart \(s\ne0\), \(3(d_0/s)^2=4C(T/s)^3-4\kappa(T/s)^2-1\). With \(u=12C(T/s)-4\kappa,\ v=36C(d_0/s)\) the Weierstrass model is
+\[
+ v^2=u^3-48\kappa^2u-128\kappa^3-432C^2.
+\]
+Thus its standard \(j=1728(4A^3)/(4A^3+27B^2)\) is a nonconstant rational function of \(C\) with each geometric fibre of cardinality \(\le4\) on the smooth locus (the numerator is a fixed nonzero constant, and \(B\) is quadratic in \(C\)). For fixed raw \(U\), its carry \(C\) is fixed; there are therefore at most four possible opposite \(D\)'s and at most \(216\) geometric possible raw \(V\)'s. Similarly fixed \(V\) yields at most \(216\) possible \(U\)'s, allowing every distinct or equal carry. This argument does not require \(j\notin\{0,1728\}\). The few primes where a fixed non-pure depressed coefficient vanishes can simply be removed from the native good bank, or handled by the pure calculation below.
+
+Writing \(b_a\) for literal root multiplicities in the raw residue \(a\), let \(m(U)=b_xb_w\). The good prime has \(\sum_a b_a^2\ll n^{1+o(1)}\). The true number of four-slot rows flagged by this menu, with no restriction on their exact \(T_{\mathbb Z}(U)-T_{\mathbb Z}(V)\), is at most
+\[
+ \sum_{(U,V)\ \mathrm{flagged}}m(U)m(V)
+ \ll \sum_{a,b}(b_a b_b)^2\ll n^{2+o(1)}
+\]
+by the bounded degrees in both directions. In particular the calculation is valid for an apparently \(C,D\)-adaptive relation that cannot be inserted into the usual two-single-root trim: here it is one uniformly bounded-fibre relation on actual **ordered pair residues** across all the carries.
+
+## 3. Pure: same carry has no clean flag, different carries pay by true projective directions
+
+For \(\kappa=0\), over \(\overline{\mathbb F}_p\), \(H_C\) is the order-three subgroup fixed by the nontrivial order-three automorphism \([x:w:T]\mapsto[\zeta x:\zeta w:T]\); its fixed locus on the smooth curve is precisely those three points. Every geometric isomorphism \(\alpha\) fixing the origin carries \(H_C\) to \(H_D\): use the scaling isomorphism of the two diagonal cubics, followed by a group automorphism; the group of origin-fixing automorphisms in characteristic greater than three is cyclic and commutes with the displayed automorphism. Hence if the two infinity sets of the graph meet, they are equal. Every allowed graph has degree three, never four or five.
+
+On that graph, \(1,x,w,y,z\) all lie in \(L(H_C)\), which has dimension three by genus-one Riemann–Roch. It follows that \(V=MU+a\) on the affine graph. The affine map is invertible because the two independent projective plane embeddings have the same infinity pullback. Substituting the two cubic equations gives proportional cubics, since \(E_C\) is irreducible. Comparing the homogeneous quadratic coefficients forces the translation \(a=0\) (the two independent row linear forms have independent squares). Comparing the homogeneous cubic cross terms forces \(M\) to be monomial: if its two rows \((r,s),(u,v)\) have all entries nonzero, \(r^2s+u^2v=rs^2+uv^2=0\) forces equal row ratios; if an entry is zero the remaining cross terms force a monomial matrix. Its two nonzero entries satisfy \(\lambda_i^3=D/C\) by the pure cubic constant and diagonal coefficient comparisons. Thus a same-carry flag is forbidden by individual score privacy. For different carries the primitive projective ratios of the two physical shore pairs agree up to a cube root of unity and interchange of slots.
+
+For a nonzero raw ratio \(\rho\), write \(m_\rho=\sum_{a\ne0}b_a b_{\rho a}\). Each \(m_\rho\le\sum_a b_a^2\ll n^{1+o(1)}\); also \(\sum_\rho m_\rho\le n^2\). Multiplication of \(\rho\) by a cube root of unity or inversion is a permutation, so Cauchy bounds the total flag at a good \(p\) by \(O(\sum_\rho m_\rho^2)=O(n^{3+o(1)})\). A zero-slot case forces the corresponding slot on the other shore also to be zero (after any interchange); this cannot be a clean original pair of shores or a clean vertex in the private fan. The both-zero pair is not on a smooth pure score curve. No residue tuple has been identified with a distinct physical tuple in this direction sum.
+
+## 4. Feed both counts back BEFORE drawing the private fans
+
+In the switched integer-translate cells \(g=(p,C,D,h)\) of the [original common-translate argument](support-native-common-shift-complete-private-score-graph.md), every flagged physical vertex \(U,V\) has at most \(n^{1+o(1)}\) actual partner vertices: select its partner \(U'\) in the same physical residue-score level and recover \(V'\) at the literal \(T_{\mathbb Z}(U')-h\) by the true divisor bound. The carry level has at most \(n^{1+o(1)}\) pair lifts by the good-prime raw second moment and the bounded-degree score equation. Each first flagged vertex fixes its own \(C,D,h\); these are **not** extra counting factors. Summing the previous per-prime flags proves that original ordered comparisons affected by either flagged endpoint cost \(n^{4+o(1)}\) in the non-pure case and \(n^{5+o(1)}\) in the pure case. This removes only positive literal octuples and costs \(o(S)\) when \(S\ge n^{5+\delta-o(1)}\). If there is an optional second \(q\), it is still an original divisor of \(t=T_{\mathbb Z}(U)-T_{\mathbb Z}(U')\ne0\); its allowed bank has bounded attachments per comparison. There is no reassignment of \(q\) to \(h\), and no \(p\mid h\) assertion. Declaring comparisons incident to flagged vertices uncertified adds only this paid bad mass in the actual clique extraction; the resulting polynomial-size clique has all \(h\)-vertices off the same fixed menu. Its every degree-\(\le5\) algebraic curve therefore holds at most \(3\deg X\) of those **already private** vertices. Neither the curve nor a list need be known before the fan is drawn.
+
+For the same-carry native fans, let \(a_i\) be the ordinary same-\((p,t,C)\) cell count and \(b_i\) its flagged count. The same powered upper gives \(\sum_i a_i b_i\ll n^{4+o(1)}\) (pure clean flags are already impossible). The original cross-plane mass of pairs incident to one flagged same-carry vertex is at most
+\[
+ 2\sqrt{S\,\sum_{p,t}(\sum_C b_i)^2}
+   \le 2\sqrt{S\;O(n)\sum_i a_i b_i}
+   \ll \sqrt{S\,n^{5+o(1)}} .
+\]
+You may discard cells whose flag fraction exceeds \(1/2\) by the same inequality with \(\sum a_i^2\le2\sum a_i b_i\) on those cells. Inside the remaining cells, normalize to the unflagged sublist (losing at most an absolute factor in conflict probability). The original two-plane private extraction then gives the same fixed-power fans on these cleansed actual rows. The same exercise can delete the bounded number of singular \(C\)'s at each good \(p\): their same-plane self total is at most \(O(n)\cdot O(1)\cdot n^{3+o(1)}\), and the original-pair loss is at most \(\sqrt{S\,n^{5+o(1)}}\). All positive removals leave the original weighted-to-raw implication unchanged.
+
+To exceed this scope, a surviving carrier may have degree at least six. A common component can then have a genuine degree-two projection to an elliptic shore, or two isomorphic shores with disjoint polar sets. The first is not the same finite translation menu, and imposing only p-privacy cannot turn it into one. High-degree single carriers and a growing family of adapted higher-degree curves remain a live bottleneck; this file does not claim an arbitrary-level upper.
+
+[Exact regression](../experiments/check_support_native_quintic_carrier_escape.js) tests the Weierstrass coordinate model, \(j\)-fibres, boundary translations and degree formula over split good fields, and three fully raw- and individual-score-private literal pure/non-pure \(h\)-pairs with a nonzero shared \(t\), including same- and different-carry cases. Those finite examples witness actual flag occurrences before the mandatory deletion, not asymptotically large families or a proof of specialization.
