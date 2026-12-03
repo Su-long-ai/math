@@ -81,4 +81,23 @@ This fixed-field fibre has \(M^{o(1)}\) offsets uniformly: a bounded-height quad
 
 Consequently an independent supplier of many distinct **power-rich exact shifts on one and the same non-origin line** would produce as many high-3-torsion quadratic fields up to a subpower loss. This deduction is not valid when the line also varies. Neither such a supplier at useful density nor an appropriate upper count of fields at their actual sizes is established here. A generic power upper bound for class-group 3-torsion in terms of the field discriminant does not contradict the lower bound in Section 1.
 
-[Exact BigInt regression](../experiments/check_support_single_line_mordell_covariant.js) checks 5,666 genuine smooth triples, the opposite sign, change of integral basepoint, and the genuine singular double-root triple \((X,Y,z)=(115,83,105)\). This verifies the algebra only, not the height or descent theorems.
+## 5. Dual field fibre: parallel lines at one exact shift
+
+Writing \(d_0=ay-bx\) and \(S=a^3+b^3\), use a rational shift of \(s\) to take the basepoint \(x=0,y=d_0/a\) in the translation-invariant \(U\) of Section 4. This gives
+\[
+ U=-27(Sd_0^3+A^2 C_0),\qquad
+ \Delta=-27\bigl[(d_0^3+S C_0)^2-4(ab)^3 C_0^2\bigr].
+\]
+Fix the primitive direction \((a,b)\) and one nonzero exact \(C_0\), now allowing the parallel line label \(d_0\) to vary. At a fixed signed squarefree class \(\delta\) of \(\Delta\ne0\), set \(V=d_0^3+S C_0\). Then
+\[
+ (9V)^2+3\delta w^2=324(ab)^3 C_0^2,\qquad \Delta=\delta w^2.
+\]
+The right side is fixed nonzero. The same norm argument bounds the number of literal parallel lines by \(M^{o(1)}\), because \(V\) determines \(d_0\). One can even fix only \(ab\ne0\) and \(C_0\), since the signed factor pairs of \(ab\) give divisor-many primitive directions. For \(C_0=0\) the discriminant is \(-27d_0^6\); this case is already excluded on nonzero literal triples by Fermat, independently of the class argument.
+
+In either of these two supplied families (one literal line and moving \(C_0\), or one \(ab\) and nonzero \(C_0\) with moving \(d_0\)), the number of carriers with at least \(K\ge M^\nu\) true points and fundamental field discriminant at most \(X\) in absolute value is
+\[
+ \ll_{\nu,B_0,\epsilon} M^\epsilon X K^{-c(B_0,\nu)} .
+\]
+Indeed each field occurs only divisor-many times, and the sum of class 3-torsion sizes over all quadratic fields of discriminant norm up to \(X\) is \(O(X)\) by Davenport–Heilbronn (see [Bhargava–Varma, Theorem 1 and Sections 2–3](https://www.math.toronto.edu/~ila/BV.pdf)). This compares the supplier to the **fundamental** discriminant scale. The polynomial-image subset here is not a family specified by assigning a fixed set of finitely many local conditions. A theorem about the mean over such local specifications therefore does not on its own replace \(X\) by the number of prospective shifts or parallel lines. No supply at a favourable scale \(X\) has been shown.
+
+[Exact BigInt regression](../experiments/check_support_single_line_mordell_covariant.js) checks 5,666 genuine smooth triples, the opposite sign, change of integral basepoint, the parallel-line discriminant identities, and the genuine singular double-root triple \((X,Y,z)=(115,83,105)\). This verifies the algebra only, not the height or descent theorems.
