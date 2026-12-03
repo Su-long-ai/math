@@ -52,7 +52,7 @@ records** ((s,u)), all possible graph boundary pairs lie among at most
 (4cdot4=16) literal root pairs, while the center can vary through
 (asymp K) independent book leaves.
 
-No auxiliary Fourier projector, character, or new exact-level slice is used.
+No auxiliary Fourier projector, character, random port split, or new exact-level slice is used.
 
 ---
 
@@ -89,47 +89,41 @@ is literally one of the four roots of (s).
 
 ---
 
-## 2. Random port split on the complete book
+## 2. Canonical two-port orientation on every ordered triple
 
-For each center (rinmathcal B), independently assign every other leaf
-(s
-e r) a fair port
-[
-chi_r(s)in{1,2}.
-]
-
-For an ordered triple of distinct leaves
-[
+For each ordered triple of distinct leaves
+\[
 (s,r,u)
-]
-retain the orientation
-[
-chi_r(s)=1,qquad chi_r(u)=2.
-	ag{2}
-]
-
-Then the retained two-port walk is
-[
+\]
+use port 1 for the first outer record and port 2 for the second:
+\[
 W_r(s,u)
 =
-u_1(r,s)longrightarrow x(r)longrightarrow u_2(r,u),
-	ag{3}
-]
-where (x(r)) is the chosen common graph root of the center record.
+u_1(r,s)\longrightarrow x(r)\longrightarrow u_2(r,u).
+\tag{2}
+\]
 
-For each ordered triple, (2) has probability (1/4). Therefore
-[
-mathbb E,|mathscr W_{mathcal B}|
-=
-rac14 K(K-1)(K-2)
-=
-Omega(K^3).
-	ag{4}
-]
+This is legitimate because C02 checkpoint 23 constructs the admissible
+crossed edge \(e_i(r,s)\) **separately for each port**
+\(i\in\{1,2\}\).  Its random neighbour split was needed only to retain a
+constant fraction of an earlier cross-code weighted wedge family.  On the
+present complete root-private book, every ordered triple is already a valid
+same-level endpoint-disjoint wedge, so no exclusivity assignment is needed.
 
-This does not require the old cross-code condition; that condition was used
-to inherit the earlier C04 wedge lower, while here the complete
-root-private same-level book is already supplied by the CRT inverse.
+Thus
+\[
+\boxed{
+|\mathscr W_{\mathcal B}|
+=
+K(K-1)(K-2)
+=
+\Theta(K^3).
+}
+\tag{3}
+\]
+
+Each ordered wedge is mapped once under this fixed convention and keeps its
+original reciprocal-row weight.
 
 ---
 
