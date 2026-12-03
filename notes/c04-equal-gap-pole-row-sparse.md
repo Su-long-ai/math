@@ -4,10 +4,9 @@
 **Branch:** \`research/c04-codegree-transfer\`  
 **Status:** PROVED exact-\(t\) record-operator bound for the dense \(j=q\) chart-failure lane. Scalar eighth remains OPEN only through the already-known harmonic-row load / finite graph-voltage lane.
 
-Checkpoint 50 reduced the new same-carry private-fan interface to two possible losses:
+The original checkpoint 50 attempted to transfer CP48 directly to the new independent private fans; that arithmetic specialization has now been retracted. The present theorem does not use it.
 
-1. lack of CP47-clean crossed-edge density;
-2. lack of weighted effective fan size.
+Independently, one genuine CP47 chart failure can be analyzed directly on the actual fixed-row exact-(t) record operator: the equal-gap pole (j=q).
 
 The only CP47 denominator failure which can plausibly carry a large physical family is
 \[
