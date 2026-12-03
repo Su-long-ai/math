@@ -97,4 +97,42 @@ Choose a bounded integer \(j\) so that \(S+jD\) separates the six embeddings ove
 For comparison, a fixed exact coordinate \(Q_\pm\) is divisor-thin by Gaussian norms and its opposite fixed score; \(m=1\) gives fixed signed square defect \(U\) and the existing [one-endpoint moment curve cut](support-uniform-true-moment-plane-curve-escape.md) gives \(O(nM^\varepsilon)\). A genuinely fractional-linear exact relation \(Q_-=(aQ_++b)/(cQ_++d)\), \(c\ne0\), has at most \(M^\varepsilon\) exact labels by
 \((cQ_++d)(cQ_--a)=bc-ad\ne0\), for primitive bounded-height parameters (fixed-degree coefficient saturation by actual labels suffices). None of these exact statements can be applied to congruence-only \(Q\)-bins without an actual exact relation supply.
 
+
+## 6. All exact levels together: sharp deletion in the original stationary pads
+
+There is a stronger positive square-sum deletion if its relation is permitted to depend on the original \(p\) but **not** separately on each original exact level. Fix the genuine \(p\)-raw/score-injective dictionary, with \(N_g\) the old row denominator and original residue \(t_0=0\). If a nonzero \(H(U,V)\) over \(\mathbf F_p\) has total degree \(D\), then
+\[
+ \boxed{\quad
+ \sum_t\sum_{\substack{r\ {\rm actual\ old}\ (p,t)\\
+                    g(r)\ne0,\ H(Q_+(r),Q_-(r))=0}}
+             \frac1{n^2N_{g(r)}}
+     \ll \frac{Dp}{n^2}.
+ \quad}                                                        \tag{7}
+\]
+The same bound holds with any extra deletion or unit weight phase on the retained rows. A union of actual menus \(H_1,\ldots,H_L\), selected however one likes after fixing \(p\), costs the sum of their degrees. One can further replace \(p\) by the number of **nonempty original** \(g\)-rows in the estimate (not by the active \(g\)-count of an arbitrarily conditioned normalized walk).
+
+To prove (7), fix the real first source \((x,y)\) with \(g=f(x)-f(y)\ne0\); its actual opposite target \((w,z)\) satisfies \(f(z)-f(w)=g\) modulo \(p\). The plane cubic \(f(z)-f(w)=g\) is geometrically irreducible. A linear factor cannot be vertical, and on a nonvertical line \(z=\zeta w+b\) the \(w^3\) and \(w^2\) coefficients force \(\zeta^3=1,b=0\), contradicting \(g\ne0\) from the constant term. Its smooth closure at infinity has the three distinct points of slopes \(\zeta\). On normalization \(w,z\) each has a simple pole at each such point.
+
+Its square map is generically birational: the \((A,B)=(w^2,z^2)\) values leave only the four sign choices (and the extension is separable), and the nonzero \(g\) equation picks only one sign combination at a generic point. Indeed negating both changes \(g\) to \(-g\); negating just one can preserve \(g\) only if that score vanishes. Each generic line in the square map's image pulls back to a function with total pole degree six, two at each of the three infinity points. Thus the image has degree exactly six, is geometrically irreducible, and its equation is
+\[
+ {\cal C}_{x,y}(U,V):
+ \ [b_3-a_3]^2-2g^2[b_3+a_3]+g^4=0,\qquad
+ a_3=(U-x^2)(U-x^2+\kappa)^2,\quad
+ b_3=(V-y^2)(V-y^2+\kappa)^2 .
+\]
+This follows as well by eliminating the signs from \(f(z)-f(w)=g\); the displayed polynomial has degree six, so the irreducible image accounts for all of it.
+
+There is no unbounded multiplicity of source sextics. With the displayed leading normalization \((V^3-U^3)^2\), the homogeneous degree-five part is
+\[
+ 2(V^3-U^3)
+   \big[(2\kappa-3y^2)V^2-(2\kappa-3x^2)U^2\big].
+\]
+It recovers \(x^2,y^2\) uniquely. After these shifts are fixed the degree-three part then recovers \(g^2\). In particular a specified sextic comes from at most four ordered true source pairs after raw injectivity; two inequivalent sextics meet in at most \(36\) geometric points.
+
+Unless \({\cal C}_{x,y}\) is a component of \(H=0\), Bézout, applied to the original target cubic and \(H(x^2+w^2,y^2+z^2)\), gives at most \(6D\) targets, each residue reading at most one actual target. In a nonexceptional old row there are at most \(N_g\) sources, so \(1/(n^2N_g)\) cancels that factor exactly. There are at most \(4\lfloor D/6\rfloor\) exceptional sources **in all rows combined**. Give each its complete \(N_g\) target menu; each still costs only \(1/n^2\). This proves (7) with no lower bound on \(N_g\), no thick-vertex assumption, no change of rows, and no inserted additive average. An affine relation in \(Q\) has no exceptional source.
+
+At \(p\asymp n\), bounded \(D\) therefore costs \(O(n^{-1})\) of the original full positive pad, and \(D\le n^{1-c}\) still gives a power. At the historical fixed-ratio scale \(p=n^{2-o(1)}\), (7) alone gives no uniform power. It can delete the full p-only discriminant loci of the preceding joint modular curves, not just their conditional vertices. It does not give a relative cap normalized by an individual \(W_p(t)\), and applying it to many unrelated level-specific \(H_t\) costs their total degree. Those distinctions are necessary for the original positive or signed lower.
+
+The \(p/n^2\) factor is sharp already on real integer data at root scale. Take pure \(f\), primes \(p\equiv2\bmod 3\), and \(A=[1,p]\), so the scores and roots are injective modulo \(p\), \(n=p\), and every nonzero \(N_g=p\). The simple line \(Q_+=1\) has \(p+O(1)\) ordered genuine upper pairs by the finite-field norm count (or the rational conic parametrization). For each, choosing one true lower root determines the other uniquely. Only boundedly many choices repeat a root, and at most \(M^\varepsilon\) have exact \(t=0\) by the divisor bound for positive sums of cubes. Thus there are \((1+o(1))p^2\) actual fully private nonzero exact-level records, each carrying \(p^{-3}\). [Exact stationary replay](../experiments/verify_support_joint_square_source_sextics.js) checks 54,544 generated image points and the reverse physical-lift test over 52,160 sextic values, and at \(p=1019\) reads 1,036,312 literal live integer rows giving \(p\) times exact pad mass \(0.9980266\ldots\). These rows lie on many exact \(t\)'s, as required by the scope of (7), and are not an exact-level obstruction.
+
 [Exact finite replay](../experiments/verify_support_joint_square_fold_native.js) checks the true old fixed-carry square-sum lattice, the nonlinear projection and the honest shifted exceptional pole coefficients, and tests the exact rational-slope discriminant leading form. It is not an asymptotic finite-field-to-integer lift. The remaining target is the cross-\(g\) original weighted fold or a genuinely signed A02 estimate that bypasses it; the unrestricted scalar eighth is open.
