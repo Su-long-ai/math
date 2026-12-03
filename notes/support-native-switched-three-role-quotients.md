@@ -137,4 +137,22 @@ Their actual shared \(h\) is a multiple of \(q\), so \(G_i=G_k=0\bmod q\). The c
 
 Thus the three actual **relative** modular source-role ratios plus a fixed literal relative switched voltage have bounded live target fibres on the clean original set. This removes the line obstruction for this joint signature, rather than asserting that the original signed/positive argument already supplies short menus on all three relative quotient charts. The modular line still can have many points if the voltage is left unpinned.
 
+
+## 6. With the original voltage, a single source needs only two role reads
+
+For one fixed full true source, freeze \(\lambda=\mathcal R_{00}\) and one source-U reordering value \(\mathcal R_{10}=\lambda\rho\), but do not specify \(\mathcal R_{01}\). Keep the actual \(-H_i\) recut voltage as the third coordinate. Section 1 gives \(\rho\ne1\). With \(a_0=S/(\rho-1),a_1=\rho a_0\), the exact q-score formulas are
+\[
+ A=a_0+a_1 L,\quad B=a_1+a_0/L,\quad
+ C=\frac{(1+L)(a_0+a_1 L)}{L+\lambda},\quad D=\frac{\lambda}{L}C.
+\]
+The exceptions \(\lambda=1\) or \(\lambda\rho=1\) are exactly the [unit-ratio same-plane cutoff](support-native-phase-swap-exact-squareclass.md#1-the-actual-quotient-including-both-endpoint-gauges) before or after the specified source-only reordering. Each is paid on the original positive source.
+
+Otherwise at \(L=-\lambda\) the two V-shore scores \(C,D\) have opposite simple poles, while the U-shore scores \(A,B\) are finite. Every positive-dimensional live raw-root component maps nonconstantly to \(L\) (fixed \(L\) fixes all scores and leaves finitely many cubic lifts), so its normalized projective curve has a place above \(L=-\lambda\). There both V roots diverge and both U roots stay finite. Hence \(D_1=f(Y)-f(V)\) has a pole, while \(q_1,q_2\) diverge and the bracket in the exact formula
+\[
+ H_i=(g_i-D_1)\left(\frac{q_1}{q_1-s_i}+\frac{t_i}{q_2-t_i}\right)
+\]
+tends to one. Thus \(H_i\) is not constant on any such component. The common q-score equation has degree three in the physical raw target slots, the two role ratios each clear to degree at most six, and the literal voltage clears to degree at most five. The isolated-intersection bound gives at most \(3\cdot6\cdot6\cdot5=540\) live q-root targets, hence true targets on the injected source.
+
+An actual rooted short menu for these **two** ratio values and the existing voltage therefore uses the same \(n^5\) source/selector budget times the genuine menu cardinality. The modulo-q voltage cannot be treated as fixed if the original operator has actually summed it out. This is a finite-fibre improvement, not a new menu supply.
+
 [Regression](../experiments/check_support_native_three_role_quotients.js) tests 350608 clean q-score target tuples against fixed true \(p=47,q=83\) literal vertices, the at-most-two single-source and at-most-four nondegenerate relative fibres, all 52 actual modular exceptional targets in this test's unique label triple and their exact score-code collinearity, and the rank of the pure infinity valuations. “Actual modular” there means score residues consistent with the formal graph, not additional true integer lifts beyond the specified physical fixtures.
