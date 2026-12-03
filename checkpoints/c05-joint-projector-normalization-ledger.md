@@ -1,3 +1,35 @@
+> **RETRACTED — normalization double count.**
+>
+> The conclusion below that the joint holonomy support bound gains an
+> additional factor \(1/[p(p-1)]\) is false.  The normalized
+> Fourier/character average
+> \[
+> \frac1{p(p-1)}\sum_{\chi,\xi}\|A_{\chi,\xi}\|_{S_4}^4
+> \]
+> expands **exactly** to the weighted rectangle count satisfying
+> \(H_{\mathcal W}=0\) and \(H_\nu=1\).  The sums over the \(p(p-1)\)
+> frequencies cancel the projector normalizations.  Therefore C02's
+> support bound is
+> \[
+> M^{o(1)}\beta\mu^3
+> \]
+> (plus the explicit exceptional term), **not**
+> \(M^{o(1)}\beta\mu^3/[p(p-1)]\).
+>
+> This is confirmed by C02 checkpoint 45, equation (34):
+> \[
+> \frac1{p(p-1)}\sum_{\chi,\xi}
+> \|A_{\chi,\xi}^{\rm multi}\|_{S_4}^4
+> \ll \beta\mu^3+n^2\beta^2\mu^2.
+> \]
+> The genuine target-scale saving comes from the physical atom cap
+> \(\beta=n^{-2+o(1)}\), not from dividing the already-expanded holonomy
+> count by the projector sizes a second time.
+>
+> The useful parts retained from this file are only the exact raw row-weight
+> transport and the identification of the proof-order gap.  Sections 5--7
+> below are superseded by this correction.
+>
 # C05 checkpoint 11 — the genuine joint projectors close the common-boundary exponent ledger
 
 **Status: PROVED normalization/exponent ledger conditional only on character-preserving amplification. Scalar eighth remains OPEN.**
