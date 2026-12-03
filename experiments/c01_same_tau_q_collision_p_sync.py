@@ -1,33 +1,23 @@
 #!/usr/bin/env python3
-"""C01 finite cross-prime regression for CP70 translated-label collisions.
+"""C01 scope-corrected terminal translated-overlap regression.
 
-On the five genuine p=251 literal-integer-h books from C08, build the
-all-boundary relative one-port map F_e(s) for ordered center pairs e and
-outer records s, using exactly the same q-live target-chord selection rule as
-the batch dispersion regression.
+The earlier version counted same-tau q translated-label collisions without
+requiring the two center edges to be vertex-disjoint and without requiring
+both outer leaves to avoid all four center leaves.  Every observed
+"cross-prime synchronized" collision used exactly that forbidden role reuse.
 
-For two center pairs e0,f in the SAME q-native tau matching and the same
-port, group outer-record pairs (s,s') by the q translated label
-    a_q = F_e0(s) F_f(s')^{-1}.
-Whenever two distinct outer pairs collide in a_q and both p-side labels are
-live, test whether their p translated labels also coincide.
+This corrected version imposes the terminal CP73/74 root-private shape:
+  * e0 and f are vertex-disjoint ordered center pairs in one q-native tau
+    matching;
+  * both outer leaves avoid all four center leaves;
+  * the same deterministic q-live target-chord selection is retained.
 
-Observed corpus result after adding two independently reconstructed private books:
-- 18 directed collision cells in total;
-- every one is p-synchronous;
-- no p-asynchronous same-tau q collision occurs.
-
-The two added books are globally root-private and signed cube-score-private at
-both p=251 and q=233, have nonzero distinct upper/lower p-score rows, and a
-common literal nonzero h divisible by q.
-
-This is finite evidence only. It is deliberately a regression for a
-cross-prime conjecture, not a theorem.
+Across the seven genuine/private literal-h books currently in the corpus,
+there are zero repeated q translated-label cells under these live
+restrictions.  This is finite dispersion evidence only.
 """
 
 from collections import defaultdict
-
-P0 = 251
 
 BOOKS = [
     (347, [(91,350,276,331),(7,89,96,238),(106,227,124,291),
@@ -42,7 +32,6 @@ BOOKS = [
            (170,420,287,407),(153,361,212,376),(73,196,42,271)]),
     (233, [(66,412,52,408),(13,152,38,109),(69,132,45,72),
            (46,143,4,95),(62,148,50,106),(174,186,22,212)]),
-    # Independently reconstructed root-private / cube-score-private books.
     (233, [(10,130,114,169),(6,124,57,180),(76,100,16,177),
            (20,94,33,170),(88,118,1,186)]),
     (233, [(1,12,46,209),(26,198,188,218),(6,88,124,200),
@@ -110,38 +99,38 @@ def outer_chords(R):
 
 
 def choose_q(source,R,q):
-    for d in outer_chords(R):
-        if voltage(source,d,q) is not None and theta(source,d,q) is not None:
-            return d
+    for target in outer_chords(R):
+        if voltage(source,target,q) is not None and theta(source,target,q) is not None:
+            return target
     return None
 
 
-def rel_label(records,e,port_i,s,p,choices):
+def relative_label(records,e,port_i,s,q,choices):
     r,rp=e
     target=choices[(r,port_i,s)]
     if target is None:
         return None
     c0=source_ports(records[r])[port_i]
     c1=source_ports(records[rp])[port_i]
-    z0=voltage(c0,target,p)
-    z1=voltage(c1,target,p)
-    t0=theta(c0,target,p)
-    t1=theta(c1,target,p)
+    z0=voltage(c0,target,q)
+    z1=voltage(c1,target,q)
+    t0=theta(c0,target,q)
+    t1=theta(c1,target,q)
     if None in (z0,z1,t0,t1):
         return None
-    return ((z1-z0)%p, t1*inv(t0,p)%p)
+    return ((z1-z0)%q, t1*inv(t0,q)%q)
 
 
-def shift(L0,L1,p):
+def group_shift(L0,L1,q):
     if L0 is None or L1 is None:
         return None
-    return ((L0[0]-L1[0])%p, L0[1]*inv(L1[1],p)%p)
+    return ((L0[0]-L1[0])%q, L0[1]*inv(L1[1],q)%q)
 
 
 def analyze(q,records):
     K=len(records)
-    exact_scores=[R[0]**3+R[1]**3 for R in records]
-    C=[S%q for S in exact_scores]
+    scores=[R[0]**3+R[1]**3 for R in records]
+    C=[S%q for S in scores]
 
     choices={}
     for r in range(K):
@@ -150,8 +139,7 @@ def analyze(q,records):
                 if s!=r:
                     choices[(r,port_i,s)]=choose_q(source,records[s],q)
 
-    Lq={}
-    Lp={}
+    labels={}
     for r in range(K):
         for rp in range(K):
             if r==rp:
@@ -160,80 +148,56 @@ def analyze(q,records):
                 for s in range(K):
                     if s in (r,rp):
                         continue
-                    Lq[(r,rp,port_i,s)]=rel_label(
+                    labels[(r,rp,port_i,s)] = relative_label(
                         records,(r,rp),port_i,s,q,choices)
-                    Lp[(r,rp,port_i,s)]=rel_label(
-                        records,(r,rp),port_i,s,P0,choices)
 
     collision_cells=0
-    p_comparable=0
-    p_synchronous=0
-    bad=[]
-
     keys=[(r,rp,port_i)
           for r in range(K) for rp in range(K) if r!=rp
           for port_i in (0,1)]
 
-    for e0 in keys:
+    for i,e0 in enumerate(keys):
         tau=(C[e0[1]]-C[e0[0]])%q
-        for f in keys:
-            if f==e0 or f[2]!=e0[2]:
+        for f in keys[i+1:]:
+            if f[2]!=e0[2]:
+                continue
+            if set(e0[:2]) & set(f[:2]):
                 continue
             if (C[f[1]]-C[f[0]])%q != tau:
                 continue
 
+            forbidden=set(e0[:2]+f[:2])
             groups=defaultdict(list)
+
             for s in range(K):
-                if s in e0[:2]:
+                if s in forbidden:
                     continue
-                l0q=Lq.get(e0+(s,))
-                l0p=Lp.get(e0+(s,))
-                if l0q is None:
+                L0=labels.get(e0+(s,))
+                if L0 is None:
                     continue
+
                 for sp in range(K):
-                    if sp in f[:2]:
+                    if sp in forbidden:
                         continue
-                    l1q=Lq.get(f+(sp,))
-                    l1p=Lp.get(f+(sp,))
-                    aq=shift(l0q,l1q,q)
-                    if aq is None:
-                        continue
-                    ap=shift(l0p,l1p,P0) if l0p and l1p else None
-                    U=exact_scores[sp]-exact_scores[s]
-                    groups[aq].append((s,sp,ap,U))
+                    L1=labels.get(f+(sp,))
+                    a=group_shift(L0,L1,q)
+                    if a is not None:
+                        groups[a].append((s,sp))
 
-            for aq,edges in groups.items():
-                if len(edges)<2:
-                    continue
-                collision_cells += 1
-                aps=[e[2] for e in edges if e[2] is not None]
-                if len(aps)>=2:
-                    p_comparable += 1
-                    if len(set(aps))==1:
-                        p_synchronous += 1
-                    else:
-                        bad.append((e0,f,tau,aq,edges))
+            collision_cells += sum(1 for edges in groups.values() if len(edges)>=2)
 
-    return collision_cells,p_comparable,p_synchronous,bad
+    return collision_cells
 
 
 def main():
-    totals=[0,0,0]
-    all_bad=[]
+    total=0
     for q,records in BOOKS:
-        row=analyze(q,records)
-        print("q",q,"K",len(records),
-              "collision_cells",row[0],
-              "p_comparable",row[1],
-              "p_synchronous",row[2])
-        for i in range(3):
-            totals[i]+=row[i]
-        all_bad.extend(row[3])
+        c=analyze(q,records)
+        total += c
+        print("q",q,"K",len(records),"terminal_collision_cells",c)
 
-    # Directed counting sees each geometric collision twice.
-    assert totals == [18,18,18], totals
-    assert not all_bad, all_bad
-    print("same_tau_q_collision_p_sync=PASS")
+    assert total == 0, total
+    print("terminal_private_translated_overlap_dispersion=PASS")
 
 
 if __name__=="__main__":
