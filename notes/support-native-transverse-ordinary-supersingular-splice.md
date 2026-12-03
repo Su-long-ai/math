@@ -67,3 +67,35 @@ There are at most \(qRQ\) cells. This produces \(\gg S/(qRQ)\) paired genuine re
 Now sum over the ordinary banks and the \(q\)-bank **for fixed \(p,R\)**. Their logarithmic densities restore the \(qQ\) denominator up to \((\log n)^{O(1)}\), leaving a paired lower \(\gg S/[R(\log n)^{O(1)}]\). Each pair violating the relative cutoff at some chosen \(\lambda_j\) has at most \(O(1)\) eligible independent \(q\)'s by \(q\mid h\ne0\), and at most \(O(1)\) choices of each other \(\lambda_i\) by \(\lambda_i\mid K_x-K_y\ne0\). Hence its total multi-marked bad mass is still bounded by the displayed ordinary short-relation bound times fixed constants. Because \(b<1-2\nu\), this is negligible against the new lower even with the **full** \(1/R\) charge. Pointwise lower scales within a fixed \(p,R\) only differ by constants across these ordinary and transverse banks; Markov gives the clean bound for nearly all their tuples. This order, including \(h,K_x-K_y\ne0\) before bounding attachments, is essential. Applying the root-scale \(q\) condition directly to a fixed \((\lambda_j,t)\) tiny selected subpool would not justify the interpolation bound.
 
 Finally sum \(p,R\) using their already typical first-stage lower; all old true masks of global \(n^{5+o(1)}\) aggregate cost still attach only \(n^{o(1)}\) total labels by the nonzero divisors. The lower over the full label set is \(T{\mathscr R}^{-1-12\gamma-o(1)}=n^{5+\delta-o(1)}\), with the per-label sizes claimed in §1. Each SS-good row had fewer than \(\epsilon m\) bad \(R\)-factors, so at least \((1-2\epsilon)m\) are common good for every resulting genuine octuple. This proves the splice. The earlier explicit supersingular alias examples show why the separate ordinary short-relation test is not interchangeable with a putative relative test at the \(r_i\)'s.
+
+## 5. Optional common binary score at the supersingular axes, and a signed-relative arithmetic sieve
+
+One can also retain \(R\mid h\) in §§1–4, so **all four literal binary pairs** have one nonzero score \(C\bmod r_i\) at each good supersingular prime. Add \(T_\mathbb Z(x_+)\bmod qR\), instead of modulo \(q\), to the final genuine bins, while continuing to use \(K_x\bmod RQ\). This costs one extra \(1/R\) only. All fixed-power and pointwise comparisons above are unchanged: the weighted target against which the ordinary short-relation bound is used becomes \(S/[R^2(\log n)^{O(1)}]\), still much larger than \(S\exp(-c_1(\log n)^{1-2\nu})\). In particular the original independent \(q\)-axis \(q\mid h\), with \(q\nmid t,\ p\nmid h\) after the legacy deletion, is not replaced by this additional common-score condition.
+
+This option gives an exact conditional sieve for **signed equality** \(Z_x=Z_y\bmod r_i\) at a good supersingular prime; it is not a prevalence estimate. Write \(a,b,c,d\) for the actual ordinary binary sums of \((x_+,x_-,y_+,y_-)\), and \(A=T_\mathbb Z(x_+)\) for the exact first binary cube score. Each is positive on this input, and \(a,b,c,d\) are nonzero modulo \(r_i\) since their common cube score \(C\) modulo \(r_i\) is nonzero (\(x^3+y^3\) is divisible by \(x+y\)). For the two exact moment pairs write \((L_x,U_x),(L_y,U_y)\); the good local filters have \(L_x,L_y\ne0\bmod r_i\).
+
+At \(t=0\bmod r_i\), the common moment curve is the smooth quartic \(Y^2=-3L^4+36K\). Equality of the signed marks \([2P-D_\infty]\) is precisely difference of the actual moment points by a rational \(2\)-torsion translation. Besides the identity, its translations are
+\[
+ (L,Y)\mapsto(-L,-Y),\qquad
+ (L,Y)\mapsto(\lambda/L,-\lambda Y/L^2)
+    \quad(\lambda^2=-12K),
+\]
+when the indicated roots \(\lambda\) are in the prime field and include both signs. The rational maps extend to the smooth projective quartic. They are involutions without fixed points: the first switches the poles and cannot be fixed over \(L=0\) since \(K\ne0\); the second exchanges \(L=0\) with the poles, and a potential finite fixed point would have \(L^2=\lambda,Y=0\), inconsistent with \(72K\ne0\). On a genus-one torsor such involutions are translations by nonzero \(2\)-torsion (a nontranslation with linear part \(-1\) has geometric fixed points). They exhaust the possibilities by the size of the \(2\)-torsion or by the explicit \(0,\pm\sqrt{-432K}\) roots on the short model. In particular, a square \(K\) at \(r_i\equiv11\bmod12\) leaves only the first nontrivial translation.
+
+In the identity/simultaneous-sign branch, swap the two sign pairs of \(y\) if appropriate, writing \(c',d'=(c,d)\) or \((d,c)\). The common exact signed-root score modulo \(r_i\) is unchanged by that swap because \(t=0\). Thus \(L=a-b=c'-d'\ne0\) and \(U_x=U'_y\) modulo \(r_i\). On a binary pair of ordinary sum \(a\) and local cube score \(C\), its square sum is \((a^2+2C/a)/3\). It follows that
+\[
+ 3U_x/L=a+b-2C/(ab)=c'+d'-2C/(c'd'),
+\qquad
+ (a-c')\big(ab c'd'+C(a+d')\big)=0\bmod r_i .
+\]
+If the first factor vanishes, then \(a=c'\), \(b=d'\), and the common score and each sum determine the pair product. This is a two-pair raw residue alias between the rows, up to the two unordered-pair orientations. Otherwise \(r_i\) divides the **positive, cubic-height** exact label
+\[
+  \Xi_{d'}=bcd+\big(a^2-3x_1x_2\big)(a+d')>0
+\]
+where \(x_1,x_2\) are the actual upper roots of row \(x\). Indeed \(C\equiv A=a(a^2-3x_1x_2)\) and \(a\) is a unit. In an inverted branch \(L_xL_y=\lambda\); using \(12K=L_x^4+3U_x^2\bmod r_i\) gives instead
+\[
+ r_i\mid\Psi:=L_x^2L_y^2+L_x^4+3U_x^2>0 .
+\]
+This is positive of quartic height since \(L_x\ne0\) on any such good prime. In particular, many signed relative equalities with **no raw alias** force a subproduct of them to divide one of the three specified positive integer labels \(\Xi_d,\Xi_c,\Psi\), by pigeonhole. These are true algebraic restrictions with no identically-zero positive-source escape, but their divisibility is not shown to be statistically independent of \(t,h,K_x-K_y\). The conclusion does not treat the additional hyperelliptic sign in projective \(u\)-coordinate equality \(Z_x=-Z_y\).
+
+There are actual modular common-score examples, so the positive label cannot be turned into an unconditional finite-field impossibility. For instance at \(r=59\), ordered rows \((4,31;8,53)\), \((5,26;17,40)\) have all eight raw and cube residues jointly distinct up to sign, \(C=1,L=33,U=51,K=3\) in both, and identical marked point \((46,22)\) of order \(30\) on the smooth common model. This finite-field fixture is not a claimed real lift at all eligible axes (the fully native real fixtures in the supersingular note did not impose \(r_i\mid h\)). Even with the common-score option, it is the **ordinary** prime cutoff of §4, not this arithmetic sieve, that supplies proven relative separation on the real positive source.
