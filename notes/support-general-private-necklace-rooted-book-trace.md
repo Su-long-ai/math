@@ -288,7 +288,65 @@ exactly the short-rectangle rooted proper-book threshold.  Thus (16)--(18)
 are not a new normalization; they are the literal general-(2\ell)
 extension of the accepted (C_4) pruning.
 
-## 5. Why the same argument must not be applied to the shore roster itself
+## 5. The opposite shore gives a second high cyclic product
+
+The same argument can be run with the (Y)-root roster, and this is not
+redundant bookkeeping.  Put
+
+[
+G_i:=Y_i-Y_{i-1}=P(b_i)-P(b_{i-1}).
+]
+
+At the represented edge (X_iY_i) write
+
+[
+e_i:=t-X_i+Y_i.
+]
+
+The other cycle edge through the same (X_i) is (X_iY_{i-1}), with mark
+
+[
+e_i-G_i=t-X_i+Y_{i-1}.
+]
+
+Endpoint privacy therefore gives the second genuine rooted-book membership
+
+[
+oxed{e_iinmathcal B(b_i,b_{i-1}).}                   	ag{20}
+]
+
+Now the (Y)-root roster fixes every (g_i=Y_i-Y_0), while
+
+[
+e_i=z-h_i+g_i,qquad z=e_0,
+]
+
+so
+
+[
+h_i=z+g_i-e_i.                                           	ag{21}
+]
+
+Thus one canonical (Y)-root roster plus one rooted-book mark per row also
+determines the whole normalized code.  Repeating the proof of (16), the
+codes whose canonical (Y)-book product is at most (K_ell(U)) again cost
+at most the target scale.
+
+After paying the union of the two target-sized light sectors, every
+genuinely unresolved private code may therefore be assumed to satisfy
+**simultaneously**
+
+[
+oxed{
+prod_i B_{a_{i+1},a_i}>K_ell(U),qquad
+prod_i B_{b_i,b_{i-1}}>K_ell(U).
+}                                                        	ag{22}
+]
+
+So an escaping long necklace is high-book on both actual translated
+rosters, not merely on one chosen shore.
+
+## 6. Why the same argument must not be applied to the shore roster itself
 
 A tempting but false strengthening would put the other (X)-roster
 differences into the **proper** book of one fixed (X)-secant.  The natural
@@ -317,14 +375,14 @@ noncubic Sidon control.
 The cross-column marks (d_i), in contrast, use the two endpoint-private
 complementary witness pairs and therefore satisfy (6) genuinely.
 
-## 6. Interpretation as a six-root collision matrix
+## 7. Interpretation as a six-root collision matrix
 
 Membership (d\in\mathcal B(a',a)) gives the exact six-root identity
 
 [
 P(a')-P(a)
 =
-P(u)-P(v)-P(u')+P(v').                                   \tag{20}
+P(u)-P(v)-P(u')+P(v').                                   \tag{23}
 ]
 
 Thus (B) is a rooted, support-level matrix of proper six-root cubic
@@ -332,7 +390,64 @@ collisions.  The long-necklace residual is no longer an arbitrary induced
 graph count: it is supported on root cycles whose product of these genuine
 six-root collision degrees is large.
 
+There is also an exact domination by the **original scalar weights**.
+Let (r(v)) be the original ordered nonzero cubic-difference
+multiplicity.  Grouping the definition of (R_H) by the score difference
+(d=X-Y) gives
+
+[
+R_H=sum_d r(d),r(H-d)
+    =sum_d r(d),r(d-H),                                	ag{24}
+]
+
+using (r(-v)=r(v)).  Every mark in (mathcal B(a',a)), with
+(H=P(a')-P(a)), contributes at least one to one summand on the right.
+Therefore
+
+[
+oxed{B_{a',a}le R_{P(a')-P(a)}.}                      	ag{25}
+]
+
+This is important: the high-book reduction has not introduced a new weight.
+The remaining sector from (22) automatically satisfies the two original
+weight cascades
+
+[
+oxed{
+prod_i R_{P(a_{i+1})-P(a_i)}>K_ell(U),qquad
+prod_i R_{P(b_i)-P(b_{i-1})}>K_ell(U).
+}                                                        	ag{26}
+]
+
+All these secants are genuine nonzero differences from the original integer
+root set.  No assertion is made that their (R)-values lie in the original
+(U)-dyad, or that an old divisor prime survives when the scalar is
+switched.
+
+For later summation one also has the honest global ledgers
+
+[
+sum_{a
+e b}R_{P(a)-P(b)}
+ =sum_{H
+e0}r(H)R_H
+ le Lsum_HR_Hle L n^4,                                	ag{27}
+]
+
+and
+
+[
+sum_{a
+e b}R_{P(a)-P(b)}^2
+ le Lsum_HR_H^2.                                       	ag{28}
+]
+
+The first is unconditional; the second deliberately leaves the unresolved
+scalar energy visible rather than hiding it in a new norm.
+
 This identifies two precise successors.
+
+## 8. Successors
 
 ### Successor A — a Schatten / weighted-cycle estimate
 
@@ -360,7 +475,7 @@ be summed.
 The current (C_4) three-level hollow switch is exactly the (\ell=2)
 model of this mechanism.
 
-## 7. Scope
+## 9. Scope
 
 Everything above is an upper or reduction for the already-extracted private
 long-necklace branch.  It does **not** prove (21), and it does not pay the
