@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Combinatorial regression for the root-private strip -> common-boundary bridge."""
+"""Combinatorial regression for the deterministic root-private strip -> common-boundary bridge."""
 
 def lower(K):
     if K < 4:
         return 0.0
-    return K*(K-1)/16 * (((K-2)**2)/16 - (K-2))
+    return K*(K-1) * (((K-2)**2)/16 - (K-2))
 
 def brute_partition_min(n, bins=16):
     # balanced partition minimizes sum m(m-1)
