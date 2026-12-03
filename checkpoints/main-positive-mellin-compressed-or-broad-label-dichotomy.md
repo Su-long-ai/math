@@ -402,6 +402,60 @@ center labels.
 
 ---
 
+## 6.1 The broad fixed-outer branch is also broad in an exact characteristic-zero score
+
+The repository already proves in
+\`checkpoints/c08-uniform-exact-pair-score-fibre.md\` that, on the physical
+positive integer domain and at one fixed exact nonzero level, a prescribed
+exact center pair-score has only
+
+\[
+M^{o(1)}
+\]
+
+physical center records.  There is no exceptional exact score.
+
+Apply that theorem inside one broad boundary from (15).  Since the boundary
+fixes the actual outer pair and \(R_b\ge L\) forces at least \(L\) distinct
+center walks, their center records use at least
+
+\[
+\boxed{
+L\,M^{-o(1)}
+}
+\tag{23}
+\]
+
+distinct **exact integer** base scores.
+
+Thus the diffuse alternative is not merely broad in a modular Fourier label.
+On a fixed actual outer pair it is simultaneously broad in
+
+\[
+\boxed{
+\bigl(
+S(r),\ Z(W_r),\ Q(W_r)
+\bigr),
+}
+\tag{24}
+\]
+
+where \(S(r)\) is the literal characteristic-zero center pair-score.
+
+This is the absolute scalar that the fixed-target rank audit identifies as
+missing from purely relative templates.  It does not by itself make the
+family finite, because the complete two-port word label has only two group
+coordinates and the synchronized strip still carries exact CRT lift
+provenance.  But it means the large-\(R_b\) branch already lands in the
+repository's existing **strip-incidence / exact-lift** frontier rather than
+requiring another abstract spectral decomposition.
+
+In particular, any future carrier extraction may work with a fixed real
+outer pair and a polynomial menu of exact \(S\)-values; it need not first
+manufacture an absolute score coordinate.
+
+---
+
 ## 7. This is the correct input for the next arithmetic theorem
 
 The one-port relative-Sidon result shows that a broad label image can occur
