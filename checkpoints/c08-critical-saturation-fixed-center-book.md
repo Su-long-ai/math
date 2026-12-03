@@ -59,9 +59,14 @@ actual retained cross-code two-port walks with the **same center record and
 same ordered physical boundary**.
 
 Thus near-saturation of the analytic \(p^{-1}\) inequality automatically
-produces a polynomially huge common-boundary book.  The critical line is
-therefore not a terminal cardinality obstruction: it routes directly into
-the existing C02/C08 root-private/conflict/theta machinery.
+produces a polynomially huge **fixed-center, fixed-boundary rooted book**.
+The critical line is therefore not a terminal cardinality obstruction.
+
+Important typing point: because the center record is fixed, different
+crossed B04 walks reuse the center record's port/companion roots.  Hence this
+book is not yet the C08 theta whose distinct arms are root-private away from
+the two graph boundaries.  A further cross-arm conflict thinning or rooted
+classification is required before invoking the theta/return machinery.
 
 ---
 
@@ -329,15 +334,22 @@ At least one side has size
 Therefore critical saturation routes to one of two already-typed physical
 successors.
 
-### Private book
+### Internally private fixed-center book
 
-There are \(n^{2-2\varepsilon-o(1)}\) root-private two-edge B04 walks with
-one fixed center and one fixed ordered boundary.
+There are \(n^{2-2\varepsilon-o(1)}\) two-edge B04 walks for which the two
+crossed edges of each **individual walk** share only their intended graph
+root.
 
-This is strictly stronger input than the polynomial common-boundary book
-used in the existing C08 theta/return extraction.  The next step is to
-thin across hidden-root conflicts between different arms and invoke the
-fixed-order return / Sidon machinery.
+This does **not** imply pairwise root privacy between different walks.
+Indeed, fixing the center record fixes the center port roots and companion
+roots, so those roots are reused throughout the book.
+
+The correct successor is therefore a rooted-book theorem: either thin the
+book to a large family whose *additional* outer/hidden roots are pairwise
+private after treating the fixed center-root set as an allowed common core,
+or show that cross-arm reuse of some further root has power-large
+multiplicity and route that repeated-root carrier to the existing rooted /
+shared-root machinery.
 
 ### Conflict book
 
@@ -417,12 +429,13 @@ current handoff.
 
 Use (17) immediately.
 
-1. On the private-book branch, run the existing C08
-   common-boundary/root-private theta extraction with the center \(q_*\)
-   fixed from the outset.  The unusually large \(n^{2-o(1)}\) book should
-   make all finite/subpower conflict deletions harmless.
-2. On the conflict-book branch, retain the repeated physical role and
-   compare its reciprocal-row mass with the already-paid shared-root sector.
+1. On the internally-private branch, treat the fixed center-record roots as
+   an allowed common core and run a **cross-arm outer-root conflict
+   dichotomy**.  Only after obtaining pairwise privacy outside that fixed
+   core may the usual theta/return machinery be invoked.
+2. On either the original conflict branch or a cross-arm repeated-root
+   branch, retain the repeated physical role and compare its reciprocal-row
+   mass with the already-paid rooted/shared-root sector.
 3. Preserve the existing physical voltage/character labels before any
    positivity.  Do not introduce a new projector.
 
