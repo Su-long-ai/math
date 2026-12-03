@@ -125,3 +125,8 @@ The scopes in the two B09 checkpoints are essential. Equation (6) is an upper on
 
 
 [Direct finite residue regression](../experiments/check_support_b09_mixed_outer_phase_fibres.js): 273481 live target comparisons with the actual two mixed outer anchors and distinct source-fixed planes, 3542 graph-zero cases, observed maximum 7. [Independent finite Laurent regression](../experiments/check_support_b09_mixed_outer_phase_jets.js): solve the two actual cubic score constraints by formal coefficient recursion; compute the two direct ordered quotient products and compare the first or second true Laurent coefficient in all four limiting regimes. All 6678 branches tested across five fields and both pure/non-pure cubics passed; this includes actual parallel pivots and mixed orientations, not just substitution of a generic rational slope into a parallel case.
+
+
+### Reverse anchor
+
+On the actual \(q\)-native pair, exchanging the two whole switched records replaces the outer \((U_r,V_s)\) by \((V_r,U_s)\), the former inner. Its literal \(Q_q\) is unchanged because the two native exact \(h\)'s are equal and \(q\mid h\) (the whole-record row multiplier is one). The literal recut voltage is also unchanged: reversing each port adds its active level and the two given active levels are opposite. Thus, after applying the same priced outer masks at both ends, the physically labelled anti-diagonal matrix has row **and** column degree at most 630 per \(q\)-label. This strengthens deterministic vector tests on that matrix; neither operator-supremum interchange nor a positive-to-signed B09 lower is asserted.
