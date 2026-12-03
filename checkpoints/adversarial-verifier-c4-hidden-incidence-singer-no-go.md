@@ -318,3 +318,102 @@ two scalar \(K_4\)'s at the support level cannot distinguish the Singer
 geometry.
 
 No scalar-eighth closure is claimed.
+
+
+---
+
+## Addendum — broad rooted books do not amplify compatible hidden-\(K_4\) atlas multiplicity
+
+The Singer model gives an even sharper obstruction to using the six book
+sizes as multiplicity for the coupled-curl critical cut.
+
+Fix one of the scalar tetrahedra from the construction and one physical edge
+\[
+(v_i,v_j),
+\qquad
+h=v_j-v_i\ne0.
+\]
+
+A hidden-\(K_4\) block column compatible with these two physical positions is
+a translate parameter \(b\) such that
+\[
+v_i-b\in S,
+\qquad
+v_j-b\in S.
+\tag{12}
+\]
+
+But then
+\[
+h
+=
+(v_j-b)-(v_i-b)
+\]
+is an ordered difference representation of \(h\) by two roots of the Singer
+set.
+
+Singer uniqueness says there is exactly one ordered pair
+\[
+(s_i,s_j)\in S^2
+\]
+with
+\[
+s_j-s_i=h.
+\]
+
+Hence
+\[
+\boxed{
+b=v_i-s_i=v_j-s_j
+}
+\tag{13}
+\]
+is the **unique** compatible block column for the fixed physical edge.
+
+This is true even though the rooted proper book attached to the same anchor
+secant has
+\[
+B_{a',a}=n^2-O(n)
+\]
+marks.
+
+Therefore:
+
+\[
+\boxed{
+\text{rooted book size }\asymp n^2
+\quad\text{but}\quad
+\text{compatible hidden-block multiplicity }=1.
+}
+\tag{14}
+\]
+
+For the whole scalar tetrahedron, all six compatible block columns are
+therefore uniquely determined. The compatible hidden-\(K_4\) atlas
+multiplicity is one, not the product of the six broad book sizes.
+
+### Verifier consequence
+
+The coupled-curl critical carrier
+\[
+O_P(n^{11})
+\]
+cannot be amplified by simply multiplying by
+\[
+\prod_{e\in E(K_4)}B_e.
+\]
+
+A valid amplification theorem must prove that **physical proper switches**
+from the six rooted books remain jointly compatible with one common
+four-star / hidden-\(K_4\) incidence after the switch.
+
+Marginal book cardinality gives no such statement.
+
+This separates two notions which must not be conflated:
+
+1. a rooted book mark supplies an alternative proper four-root record around
+   one secant;
+2. a compatible hidden-\(K_4\) block must contain the prescribed pair of
+   physical position vertices in the same translate column.
+
+The Singer model has many of the first and exactly one of the second.
