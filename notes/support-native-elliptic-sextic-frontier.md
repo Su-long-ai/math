@@ -41,3 +41,26 @@ This modular threshold is sharp. For any sufficiently large inert \(p\) and nonz
 A separate finite example with genuine exact \(t\) is encoded in the regression. At inert \(p=227\) use the common literal difference \(t=2711969=13\cdot227\cdot919\) and score planes \(C=3,7\). There are five specified literal quartets on each plane, with all forty raw and signed-score residues mutually disjoint up to sign modulo \(227\). The true normalized carry displacement is \(11947\). All ten ordinary pair-sum residues are distinct within each plane, and all twenty quadratic pair-sum residues are distinct across both. In each plane the five actual group translations \(U-V\) on its modular Fermat curve are all different. This finite fixture does not predict growing true fan size or a sextic common to its records.
 
 [Regression](../experiments/check_support_native_elliptic_sextic_frontier.js) computes the modular elliptic group law, the true modular sextic matchings, and the literal exact integer fixture independently. At \(p=5003\) it gives a 434-row private matching on one modular sextic, with 434 different **exact** differences in the canonical integer lifts; this deliberately tests the distinction between modular and true same-carry supply.
+
+## 5. A modular quadric obstruction and a true exact-ratio payment
+
+There is even a degree-six, genus-four modular obstruction inside a **specified quadric surface**. At any fixed nonzero \(C\), fix \(a\in\mathbb F_p^*\) with \(a^3\ne1\). In ordinary sums \(S=x+w,\ S'=y+z\) and gaps \(g=x-w,\ g'=y-z\), require \(S'=aS\). The affine points have \(S\ne0\), so the two genuine modular row equations are equivalent to the cubic and quadric in projective \((S,g,g',T)\):
+\[
+ S^3+3Sg^2=4C T^3,\qquad (a^3-1)S^2+3a(g')^2-3g^2=0 .
+\]
+In the affine chart their function field over the residue closure is the compositum of
+\[
+ g^2=\frac{4C/S-S^2}{3},\qquad
+ (g')^2=\frac{4C/(aS)-a^2S^2}{3}.
+\]
+The two squareclasses are independent: the branch sets are \(S=0\) together with the three roots of \(S^3=4C\) or \(S^3=4C/a^3\), respectively. Their only common branch is zero, and infinity is unramified. The genus of the normalization is four by Riemann–Hurwitz for the degree-four biquadratic cover, with seven inertia-two places. There are only finitely many possible points at infinity in the complete intersection, so there is no additional component there; the affine component has geometrically integral projective degree six.
+
+This gives \(\gg p\) genuinely private modular pairs for large primes. Hasse–Weil supplies \(p+O(\sqrt p)\) points before excluding finitely many aliases. Cross-shore raw-coordinate or signed-score equality cannot be identically true: the two quadratic fields intersect in \(\overline{\mathbb F_p}(S)\), while each raw slot and its cube are not fixed by its own gap-sign involution. For the latter note \(x^3-w^3=g(3S^2+g^2)/4\not\equiv0\), and likewise on the other pair. Within each shore the aliases also occur only at finitely many points. Greedy bounded-degree exclusion of shared root/score residues gives the private matching. This is an independent obstruction to claiming that every *quadric surface reduction* is already paid by the affine-plane statement.
+
+In strong contrast, if \(S'/S\) is one supplied **exact rational number** on a true integer private fan, that class has size \(M^\epsilon\). Write \(S=dk,S'=ek\) with \(\gcd(d,e)=1\), so the literal difference equation
+\[
+ 4t=S(S^2+3g^2)-S'((S')^2+3(g')^2)
+\]
+forces \(k\mid4t\), giving divisor-many \(S,S'\). For every such actual \(S\), \(S\not\equiv0\bmod p\) since \(C\ne0\), and its literal score row determines \(g^2\bmod p\) from \(4C=S(S^2+3g^2)\). This supplies at most two raw ordered \((x,w)\) residues, each at most one private record. There is no terminal-square exception to this last counting step. A short list of exact ratios has this genuine payment; the specified modular ratio alone does not provide that list. Translating and scaling to a fixed depressed cubic adds the common linear term inside the brackets and has the same divisibility implication on any nonzero depressed score row.
+
+The regression now also checks this quadric obstruction with \(a=2,C=1\): at \(p=5003\) it gives 367 fully private modular records and 367 different exact differences for canonical integer representatives. It does not merge this modular test with the independent true five-row fans of Section 4.
