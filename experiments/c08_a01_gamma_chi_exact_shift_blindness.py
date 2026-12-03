@@ -82,3 +82,42 @@ print("rows_B", qB["row"], rB["row"])
 print("native_labels", tauA, WA)
 print("exact_outer_shifts", dTA, dTB)
 print("a01_gamma_chi_exact_shift_blindness=PASS")
+
+
+# Stronger cofactor/Jacobi blindness fixture.
+# Use q=(2,25), r=(24,4); reverse the covariance direction for the
+# second atom. Both records have the same normalized cofactor ratio Omega/g.
+def cofactor_ratio(rec):
+    x, y, z, w = rec["roots"]
+    j = x - y
+    jp = z - w
+    q = x*x + x*y + y*y
+    qp = z*z + z*w + w*w
+    Omega = j*qp - jp*q
+    lam = (Omega % p) * pow(rec["row"], -1, p) % p
+    return Omega, lam
+
+qC, rC, tauC, prodC, WC, dTC = covariance_atom((2, 25), (24, 4))
+Omega_qC, lam_qC = cofactor_ratio(qC)
+Omega_rC, lam_rC = cofactor_ratio(rC)
+
+assert qC["t"] == rC["t"] == 14147
+assert (tauC, WC) == (0, 10)
+assert dTC == -15463 == -329 * p
+assert (lam_qC, lam_rC) == (35, 35)
+
+# Reverse the covariance pair. Native (tau,W) and both per-record
+# normalized cofactor ratios stay unchanged, while DeltaT changes sign.
+qD, rD, tauD, prodD, WD, dTD = covariance_atom((24, 4), (2, 25))
+Omega_qD, lam_qD = cofactor_ratio(qD)
+Omega_rD, lam_rD = cofactor_ratio(rD)
+
+assert (tauD, WD) == (0, 10)
+assert dTD == 15463 == 329 * p
+assert (lam_qD, lam_rD) == (35, 35)
+assert (tauC, WC, lam_qC, lam_rC) == (tauD, WD, lam_qD, lam_rD)
+assert dTC == -dTD
+
+print("cofactor_ratios", lam_qC, lam_rC)
+print("exact_shifts_with_same_gamma_chi_jacobi_labels", dTC, dTD)
+print("a01_gamma_chi_cofactor_exact_shift_blindness=PASS")
