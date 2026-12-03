@@ -71,3 +71,18 @@ This is a useful single-\(q\) upper with no factor from a second projector. It h
 
 
 [Finite regression](../experiments/check_support_switched_prime_two_plane_fibres.js): 185620 actual residue comparisons in the distinct, source-fixed target planes, including pure and non-pure cases and 2279 zero-voltage cases; observed maximum in either direction was 7. The direct ordered quotient, reversal gauge and physically crossed recut quotient/voltage identities are tested, before any aggregation.
+
+
+[Independent Laurent regression](../experiments/check_support_switched_prime_primitive_limit.js): both actual directed quotient products are recomputed from formal cubic recursion in the two **different** target planes. 7416 primitive finite-offset branches gave 14816 nonzero outgoing/incoming values exactly matching (4) (13984 non-field and 832 field-valued), and 16 true zero limits matching the formula. In particular the two gauges may yield two different nonzero field-valued limits at the same formal branch.
+
+### Square-root operator action, not an operator-norm interchange
+
+For the CP28 square-root entries \(M_{\xi,\chi}(r,s)=\sqrt{b(r)b(s)}e_q(\xi H_{rs})\chi(Q_{rs})\) on the genuinely marked matrix, \(b(r)=1/(n^2H_{g(r)})\sim n^{-3+o(1)}\), this fibre theorem also bounds the average action on any vector \(v\) independent of \(\xi,\chi\):
+\[
+ \mathbb E_{\xi,\chi}\|M_{\xi,\chi}v\|_2^2
+ \le 495\sum_{r,s\text{ marked}}b(r)b(s)|v_s|^2
+ \ll n^{-5+o(1)}\|v\|_2^2.
+\]
+Indeed each target's \(J\) bin has at most \(D_0n\) source records from the honest score plane, so \(\sum_{r\text{ adjacent }s} b(r)\ll n^{-2+o(1)}\). This is different from interchanging the spectral supremum and the average. No bound of this strength on \(\mathbb E\|M_{\xi,\chi}\|_{\rm op}^2\) is asserted, and an unknown frequency-dependent input is not a deterministic vector for this purpose.
+
+The original signed \(q\)-selection by upper-score buckets is a different legitimate operation: for any fixed real \(\alpha\), Cauchy gives \(\sum_J|V_J(\alpha)|^2\ge|\sum_JV_J(\alpha)|^2/q\), and its additive Plancherel character acts on the **upper pair score** \(J\). That produces the genuine divisibility \(q\mid h\) after squaring, but does not by itself produce the recut voltage/quotient frequency in this note. Sharing the same prime \(q\) is not an equality of these two operators.
