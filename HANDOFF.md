@@ -1117,3 +1117,18 @@ Any proposed new invariant must be checked for physical provenance and projectio
 
 There is a long-lived advanced history divergent from current main. Draft PR #30 was opened only to test mergeability and is not safe for wholesale merge. The decisive advanced checkpoints above have been selectively copied to current main. Treat main plus these recovered files as canonical; use the advanced branch only as a source for additional individually audited checkpoints.
 
+
+
+## 2026-12-03 handoff addendum — do not use B06 or one-port anti-Sidon as generic closure
+
+New required reading:
+- `notes/integrator-carry-translation-stability-b06-interface.md`;
+- `notes/integrator-fixed-port-relative-sidon.md`.
+
+Two shortcuts are now ruled out.
+
+1. **Critical line -> long B06 AP** is not automatic.  The exact carry identity shows polynomial carry chains require a power-small relative rowwise deficit from the maximum (D_gN_g); the current (n^4) critical-line saturation is only exponent-level.  B06 also fixes a physical root-gap divisor absent from the A01 carry state.
+
+2. **Physical cubic label -> anti-Sidon** is false on one generic fixed-source/fixed-boundary port.  Every nontrivial translate of that port curve intersects it only (O_P(1)) times, so every subset has relative energy (O_P(K^2)).
+
+Therefore any remaining strict saving must exploit coupling between several port curves / rows / exact-level states.  C06 has been tasked to stress-test the genuine synchronized two-port book at the critical scale; a one-port near-Sidon example is no longer informative because it is now a theorem.
