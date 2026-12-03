@@ -1154,3 +1154,39 @@ Highest-value successors:
 4. super-square-root book concentration.
 
 A fully physical curve-poor synchronized model saturating the \(K^2\) line is also valuable: it would kill the signed route cleanly and redirect to integer-carry geometry.
+
+
+## 2026-12-03 handoff — absolute-shift / rainbow-carry frontier
+
+Read first:
+- `checkpoints/c02-fixed-label-multicarry-short-boundary-cycle.md`;
+- `notes/integrator-rainbow-multicarry-cycle-packing.md`;
+- `notes/c04-relative-template-source-recovery-no-go.md`;
+- `notes/c04-fixed-outer-anchor-constant-word-substar.md`.
+
+### Do not reopen
+
+- arbitrary short-cycle extraction: upgraded to bounded **rainbow** carry cycles;
+- repeated carry colours inside the cycle: removed;
+- carry-only cycle phases: exact cocycle, tautological;
+- adding more relative one-port anchors: dimensionally sharp no-go;
+- using the generic center-rank theorem by pretending moving outer target chords are fixed: invalid.
+
+### Current P0
+
+C01 fixes one physical complete word label ((H_*,
+u_*)) across many exact carries. C02 reduces the family to a parallel-boundary configuration or bounded rainbow boundary cycles. C04 shows the remaining free group datum is one **absolute** one-port base label / shift (a_f).
+
+Attack the map
+[
+(	ext{exact carry},	ext{center score},	ext{lift jump},	ext{fixed physical boundary})
+mapsto a_f.
+]
+
+Acceptable outcomes:
+1. bounded/subpower fibre for (a_f);
+2. broad (a_f) forces a bounded-degree characteristic-zero carrier, then use the already-integrated isogeny / cross-prime payments;
+3. an explicit physical counterfamily proving (a_f) is genuinely independent, in which case abandon the spectral source-recovery route and attack the rainbow exact-carry geometry.
+
+On the rainbow branch keep all carry colours pairwise distinct. For (m=0), count genuine additive relations; for (m
+e0), use finite resultant/carrier elimination. Do not count the alternating constant word-label identity as an extra equation.
