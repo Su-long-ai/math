@@ -2,6 +2,28 @@
 
 **Start here:** [checkpoints/main-integrator-synthesis-2026-12-04.md](checkpoints/main-integrator-synthesis-2026-12-04.md), then [checkpoints/adversarial-verifier-current-frontier-index.md](checkpoints/adversarial-verifier-current-frontier-index.md). The unrestricted scalar eighth remains **OPEN**.
 
+
+### P0 refinement — signed branch
+
+The row-normalized weighted physical cycle source is already available; do **not** spend another round proving that \(1/N_g\) survives Janzer extraction. The remaining signed theorem must improve the actual multi-edge contraction beyond
+\[
+\mathbb E_\chi\|M_\chi\|_{HS}^2
+\ll M^{o(1)}\min(A_t^2J_t^3,\ nJ_t^4).
+\]
+The graph-gap Fourier projector is legal but may be normalization-sharp, so it is not an independent \(p^{-1}\) by itself. Seek a two-port / pair-center relation on the same closed physical word, with the original character retained.
+
+### P0 refinement — private C4
+
+Keep the hidden \(K_4\) vertex-edge incidence (12 positive incidences, 12 genuine holes), the six broad rooted proper books, and the three switched atlases. The six raw ordinary/quadratic curls plus physical score positions now recover the whole twelve-root state generically; do not search for another generic vertex-gradient equation. Work either on (i) a true arithmetic/short-menu theorem for the six curl coordinates, or (ii) the bounded-degree coupled-curl critical determinant. A curl menu obtained only after reading neighboring atlas records is still not a five-root prefix supplier.
+
+### P1 refinement — deep-square supplier
+
+Arbitrary rich square primes from the deep-cell root intersection are not enough. For a fixed target scalar the useful squares must be attached to that same \(t\). On the regular branch, after \(q^2s^2\mid t\), failure of equal lift indices forces a distinct-\(s\)-row collision
+\[
+P(a)\equiv P(b)\pmod{s^2}.
+\]
+Count/pay that depth-two collision with the original scalar weights, or force scalar-attached square primes directly.
+
 ### P0 — signed weighted carrier
 
 Do not spend time on another moving-denominator identity, C02 role-mask audit, opposite-B09-character placement, or exact-level placement: those are now typed. On a genuine closed physical word/cycle carrier, the full two-transition literal B09 transform has normalized \(5M^{o(1)}/p\) energy gain while retaining \(1/(n^4N_gN_h)\) exactly once. The missing theorem is:
