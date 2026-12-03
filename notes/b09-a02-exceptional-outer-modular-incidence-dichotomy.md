@@ -369,3 +369,184 @@ The latter remains a separate book-local incidence problem.
 
 No claim is made that a rich modular curve lifts to characteristic zero from
 one prime.
+
+
+## 9. Stability: a dense exceptional-outer relation forces a near-Cartesian modular component
+
+The previous threshold form can be sharpened when the exceptional relation
+actually carries a polynomial fraction of all \(K^2\) ordered outer pairs.
+
+Discard components with \(m_\Gamma=0\).  Let
+\[
+T_*=\max_\Gamma t_\Gamma.
+\]
+
+A weighted version of the same Bézout double count gives
+\[
+\boxed{
+\sum_\Gamma t_\Gamma m_\Gamma
+\ll_D
+K^{3/2}\sqrt{T_*}+K T_*.
+}
+\tag{22}
+\]
+
+Indeed, for each right point \(r\in R\), put
+\[
+s_r=\sum_{\Gamma\ni r}t_\Gamma.
+\]
+Then
+\[
+\sum_r s_r^2
+=
+\sum_\Gamma t_\Gamma^2m_\Gamma
++
+2\sum_{\Gamma<\Gamma'}
+t_\Gamma t_{\Gamma'}
+|R\cap\Gamma\cap\Gamma'|.
+\]
+Use
+\[
+t_\Gamma^2\le T_*t_\Gamma,
+\qquad
+m_\Gamma\le K,
+\qquad
+\sum_\Gamma t_\Gamma\le DK,
+\]
+and Bézout
+\[
+|\Gamma\cap\Gamma'|\le D^2
+\]
+for distinct irreducible components.  Hence
+\[
+\sum_r s_r^2
+\ll_D
+T_*K^2+K^2.
+\]
+Cauchy over \(|R|\le K\) proves (22), with the harmless \(KT_*\) term
+covering the small-\(K\) / diagonal range.
+
+Now suppose the non-vertical exceptional incidence count satisfies
+\[
+I_F(L,R)\ge \delta K^2
+\tag{23}
+\]
+for some
+\[
+0<\delta\le1.
+\]
+
+Choose
+\[
+a=c_D\delta^2
+\]
+with the constant \(c_D>0\) small enough that the total contribution of all
+components with
+\[
+t_\Gamma<aK
+\]
+is at most
+\[
+\frac{\delta}{4}K^2
+\]
+by (22).
+
+The high-multiplicity components satisfy
+\[
+t_\Gamma\ge aK.
+\]
+There are at most
+\[
+D/a=O_D(\delta^{-2})
+\]
+of them because of (6).
+
+If the vertical-exceptional term contributes at most
+\[
+\frac{\delta}{4}K^2,
+\]
+then the high-multiplicity components carry at least
+\[
+\frac{\delta}{2}K^2
+\]
+incidences.  Therefore one irreducible component \(\Gamma\) satisfies
+\[
+t_\Gamma m_\Gamma
+\gg_D
+\delta^3K^2.
+\]
+Since \(t_\Gamma,m_\Gamma\le K\),
+\[
+\boxed{
+t_\Gamma\gg_D \delta^2K,
+\qquad
+m_\Gamma\gg_D \delta^3K.
+}
+\tag{24}
+\]
+
+If instead the vertical-exceptional term is at least
+\[
+\delta K^2/4,
+\]
+then
+\[
+\boxed{
+|L_{\rm vert}|\gg \delta K,
+}
+\tag{25}
+\]
+so a linear-in-\(\delta\) fraction of the actual left target chords lies on
+the bounded-degree modular vertical-exceptional curve.
+
+Thus a \(\delta\)-dense identically-critical outer relation forces one of:
+
+\[
+\boxed{
+\begin{array}{ll}
+\textbf{(V)}&
+\gg\delta K\text{ left target chords on one bounded-degree modular curve};\\[1mm]
+\textbf{(P)}&
+\text{one irreducible right modular curve }\Gamma\text{ with}\\
+&
+\qquad m_\Gamma\gg_D\delta^3K,\\
+&
+\qquad t_\Gamma\gg_D\delta^2K.
+\end{array}
+}
+\tag{26}
+\]
+
+In particular, if the identically-critical branch is not already paid by
+some fixed power
+\[
+I_F(L,R)\le K^{2-\eta},
+\]
+then taking
+\[
+\delta=K^{-\eta}
+\]
+forces
+\[
+t_\Gamma\ge K^{1-2\eta-o(1)},
+\qquad
+m_\Gamma\ge K^{1-3\eta-o(1)}
+\tag{27}
+\]
+or the corresponding vertical curve contains
+\[
+K^{1-\eta-o(1)}
+\]
+actual left chords.
+
+For every fixed
+\[
+\eta<1/6,
+\]
+both occupancies in the popular-component branch are above the
+square-root scale \(K^{1/2+\Omega(1)}\).
+
+So an unpayable identically-critical outer branch is not merely “many
+points on a four-variable hypersurface.”  It is forced arbitrarily close,
+at the exponent level, to a **modular Cartesian low-dimensional factor on
+the two physical ports**.
