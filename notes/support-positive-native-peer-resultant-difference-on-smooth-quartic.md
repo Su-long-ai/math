@@ -1,0 +1,30 @@
+# A positive root-scale prime on the difference of the actual two-by-two resultants (alternative second axis)
+
+**Original unrestricted majorant remains open.** This uses the actual cross-difference product of the [peer's fixed-(D,K) integer fibre, §3.1 at f318a425](https://github.com/Flatseafly/CubicMomentResearch/blob/f318a425e69944d691bdf23b08a985293f305c02/CMR_Community_Release_20261202/02_DK_Fiber.md) in a new positive native-prime supplier. The peer limit is local, not a previously proved global energy estimate. We spell out the L=0 case directly.
+
+In the unweighted one-sign regular tail use real ordered records x=(x1,x2;x3,x4), signed moments L=x1+x2−x3−x4, U=Σe_i x_i², V=Σe_i x_i³, D=Σe_i P(x_i)=aV+bU+cL for P(X)=aX³+bX²+cX+d. Define K=∏_{i≤2,j≥3}(x_i−x_j). At a fixed-power scalar excess n^{5+δ−o(1)} and polynomial height, for nearly every pair from two prescribed disjoint good root-scale prime banks p,q≈n one has ≥n^{3+δ−o(1)} true endpoint-private scalar octuples (x,y) with
+
+    D(x)=D(y)=t ≠ 0 in Z,   p|t,   q∤t,
+    K(x)≠K(y) in Z,         K(x)=K(y)≠0 mod q.
+
+In addition the **same explicit elliptic quartic** below in (L,Y) is smooth mod q, and carries both actual moment points. The two moment points need not be distinct mod q. The second prime here is an alternative to the previous q|transverse pair-score increment: no free simultaneous imposition of both on the same q is claimed.
+
+**Fixed integer labels.** For fixed t and K≠0, each of the four signed inter-pair differences divides K. At most (2τ(|K|))⁴ ordered difference matrices are possible. A consistent one fixes all four roots up to a single common integer translation. Under a translation by z the score t changes by a polynomial of degree ≤2, with leading term 3aLz² if L≠0. If L=0, the linear coefficient is 3aU; it cannot be zero, since two pairs with the same sum and sum of squares are the same unordered pair, contradicting K≠0. Thus each difference matrix has at most two translations, uniformly also at L=0. Since |K|≤M⁴ this costs only M^ε across all roots, for every ε>0.
+
+**The physical curve.** Direct Newton identities, or the resultant of (Z−x1)(Z−x2) and (Z−x3)(Z−x4), give
+\[
+ 12K=L^4+3U^2-4LV .
+\]
+Consequently in integers, before any modular summing, Y=3aU+2bL satisfies
+\[
+ Y^2=-3a^2L^4+(4b^2-12ac)L^2+12atL+36a^2K.
+\]
+For every fixed t, at most three K over the algebraic closure make the quartic have a repeated root in characteristic zero or sufficiently large characteristic: its nonconstant derivative is a cubic independent of K and the constant term shifts by 36a²K. A squarefree quartic gives a smooth projective genus-one model in odd characteristic; over F_q it has legitimate F_q-points from these very records, hence is an elliptic curve after selecting one as origin. This is not an inference of point independence, high rank or positivity from smoothness.
+
+**Preserving the positive lower and removing equal K.** Start with [the positive first marking](support-two-native-root-scale-primes-on-transverse-score-shifts.md), not an independently engineered signed norm. On typical p let r_p(t) be the number of physical four-root records with score t. The unweighted first-prime source has sum over p|t≠0 of r_p(t)² ≥ n^{4+δ−o(1)} and sum of r_p(t) ≤ n^{3+o(1)}. We may restrict to individually endpoint-private records: the shared-root mass with p|t≠0 summed over p has the known fifth-scale budget, hence negligible at the selected p on a fixed-power excess. All four endpoints of each retained record are distinct, so K≠0.
+
+At fixed t, discarded **integer-singular** K-values have O(M^ε) total records by the preceding integer fibre. Pairs using one cost O(M^ε)Σr_p(t) on this p. All remaining quartic discriminants, t and K are nonzero integers of polynomial height. Against the first-marked positive paired inventory, any actual pair has only O(1) bad primes q in its second bank dividing one of these nonzero integers at either endpoint. Thus for almost every candidate q, discarding vertex rows with q dividing t K or the discriminant at their own K retains a constant fraction (in fact 1−o(1) of the regular supply). This deletion is made **before** new binning; the collision mod q is produced by taking the new square, not asserted for every old pair.
+
+Within the same exact-t group, bin rows by their actual K mod q. Cauchy over at most q classes gives ≥n^{3+δ−o(1)} ordered paired records on the actual congruence. The pairs with exactly the same integer K cost at most O(M^ε)Σr_p(t)≤n^{3+o(1)} on *this very p,q*, since the partner is divisor-bounded. With this case gone, the extra attached q divides the nonzero integer K(x)−K(y), so admits only O(1) choices per actual paired record, just as p|t≠0 does. The full known fifth-scale shared-root cost across the original octuples is therefore still only n^{5+o(1)} across both prime banks; by Markov one more negligible fraction of pairs of primes suffices to price it below the displayed fixed-pair excess. All claimed vertex nonsingularities are preserved. Finite independent physical input/lift orientations need only their actual fixed multiplicity. The statement is direct positive scalar supply; it does not assert every formerly p,q-score-injective CRT-array restriction is retained by swapping the second variable.
+
+**Sharp successor.** The common integer t and common K mod q put two *different actual integers K* on the same smooth degree-four modular curve with traceable (L,U) coordinates. The per-(t,K-in-Z) divisor theorem removes the equal-integer fibre, not the ~M⁴/q possible integer K's in a residue class. A missing arithmetic step is to bound weighted distinct-K lifts at near-all such transverse p,q, or use genuinely forced differences of those moment points on their common smooth curve. Hasse bounds or square-root cancellation for complete points do not control the sparse true lifts.
