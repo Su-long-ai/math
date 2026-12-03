@@ -7,6 +7,7 @@ series recursively, composes three germs, and checks the 6x6 determinant of
 """
 
 from fractions import Fraction
+from math import isqrt
 
 
 NVAR = 6
@@ -208,11 +209,7 @@ for K0, Dc0 in [
 
 # The discriminant of A*y^2-B*y-C is not a square.
 disc = B * B + 4 * A * C
-root = int(disc ** 0.5)
-while (root + 1) * (root + 1) <= disc:
-    root += 1
-while root * root > disc:
-    root -= 1
+root = isqrt(disc)
 assert root * root != disc
 
 print("three_edge_exact_composite_jacobian=PASS")
