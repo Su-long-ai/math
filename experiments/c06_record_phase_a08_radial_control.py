@@ -68,7 +68,7 @@ def run(p, R):
     assert max_product_fibre <= 4
     return kratio, max_product_fibre
 
-checks = [(10007,100),(10009,80),(10037,80)]
+checks = [(10007,100),(10067,80),(10079,80)]
 for p,R in checks:
     ratio,maxfib = run(p,R)
     print({"p":p,"records":R,"inverse_phase_constant":ratio,
