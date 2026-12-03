@@ -22,6 +22,7 @@ on:
       - "experiments/c06_global_holonomy_completion_stress.py"
       - "experiments/c06_row_level_synthesis_replication.py"
       - "experiments/c06_a08_harmonic_row_stress.py"
+      - "experiments/c06_rainbow_equal_voltage_jacobi_mask.py"
       - ".github/workflows/integrator-support-regressions.yml"
   workflow_dispatch:
 
@@ -79,3 +80,5 @@ jobs:
         run: python experiments/c06_row_level_synthesis_replication.py
       - name: C06 A08 harmonic-row stress
         run: python experiments/c06_a08_harmonic_row_stress.py
+      - name: C06 rainbow equal-voltage Jacobi mask
+        run: python experiments/c06_rainbow_equal_voltage_jacobi_mask.py
