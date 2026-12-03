@@ -557,12 +557,19 @@ same center record, exact level and CRT provenance**.
 ### 7.1 Root-scale fixed-mode mixed B09 upper
 
 \`notes/support-reverse-mixed-b09-pencil.md\` is pointwise in one shared
-nontrivial additive frequency and one nonprincipal Mellin character on the
-stated thick root-scale shores.
+nontrivial additive frequency and one nonprincipal Mellin character on its
+stated thick root-scale source/target shores.
 
-Therefore (14) is legally compatible with that theorem.
+Equation (14) therefore produces a mode of the **right spectral type**.
+However that note is a one-leg source-pair operator theorem; the present
+\(K_{\xi,\chi}\) is the complete two-port common-boundary operator.  A legal
+closure still needs the already-identified port-factorization/aggregation
+step showing that the same selected mode is controlled after the two genuine
+ports and outer records are composed.  This note does not silently identify
+those two operators.
 
-But the lower inherited from the positive book is only
+Even after such a typed comparison is supplied, the positive lower inherited
+from the book is only
 
 \[
 \|K_{\xi_*,\chi_*}\|_{HS}^2
@@ -571,9 +578,9 @@ But the lower inherited from the positive book is only
 \tag{29}
 \]
 
-So a pointwise signed upper closes this route only if its strict saving is
-stronger than the physical dispersion factor \(R_{\rm eff}\). On the
-unconditional book bound, that means beating one full factor \(K\).
+So the pointwise signed saving would have to beat the physical dispersion
+factor \(R_{\rm eff}\).  On the unconditional book bound, that means beating
+one full factor \(K\).
 
 The currently integrated bounded-codegree / one-port-Sidon estimates are
 critical-line sharp and do not provide this extra \(K\).
@@ -581,13 +588,15 @@ critical-line sharp and do not provide this extra \(K\).
 ### 7.2 Historical full-Haar fourth upper
 
 The old large-prime true-root receiver gives a power saving for a **complete
-Haar averaged fourth** with the original sampling measure.
+Haar averaged fourth** of its original record matrix, with the original
+sampling measure.  That record matrix is not automatically the present
+two-port boundary operator, so a separate typed comparison is required
+before the two inequalities can be combined.
 
-A single selected mode cannot be inserted into that average at unit mass.
-
-For the same operator family, (8) supplies the correctly normalized
-second-moment lower \(\mathcal V_{\rm np}\). By Cauchy/Jensen over the
-nonprincipal mode set,
+The sampling warning is nevertheless exact.  For **any** future comparison
+which identifies the same operator family, a single selected mode cannot be
+inserted into a complete Haar average at unit mass.  From (8), Cauchy/Jensen
+over the nonprincipal mode set gives
 
 \[
 \frac1{p(p-1)}
@@ -598,9 +607,8 @@ nonprincipal mode set,
 \tag{30}
 \]
 
-up to the harmless factor \((p-2)/(p-1)\).
-
-Thus the effective-support loss is squared:
+up to the harmless factor \((p-2)/(p-1)\).  Hence such an averaged fourth
+lower necessarily carries the squared effective-support loss
 
 \[
 \boxed{
@@ -611,8 +619,9 @@ Thus the effective-support loss is squared:
 \tag{31}
 \]
 
-This is the sampling-normalization version of the historical rank gap. It
-cannot be repaired by declaring one large mode to have full Haar measure.
+This is the sampling-normalization form of the historical rank gap.  It does
+not claim that the currently proved record-matrix fourth upper has already
+been transferred to \(K\).
 
 ---
 
