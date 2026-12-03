@@ -97,6 +97,26 @@ whole eight-divisor blocks so that all \(8t\) outside-mask valuation vectors are
 
 For fixed \(B\), there is also a whole-block bounded-coefficient dissociation of size \(t\gg_B\log K\). The exact fibre \(\prod_i|\sigma_i|^{a_i}=C'\), with \(\boldsymbol a\in[-B,B]^8\setminus\{0\}\), is bounded by the same proof using **exact** outside-mask valuations. Even for an arbitrarily high-height \(C'\), its outside-mask support is contained in one true witness product if the fibre is nonempty. At stage \(t\) there are at most \((2B+1)^{8t+8}\) prohibited relations, so choose \(t\le \log K/(64\log(2B+1))\) and sum (4)'s exact analogue. This only prohibits relations with coefficients in the specified box, not all relations at the larger scale. Taking \(B\ge1\) also prohibits repeated divisor magnitudes, so these larger selections still have no repeated original record and are entirely root-private across their blocks.
 
+### Independent power classes for a fixed coefficient prime
+
+The large-\(L\) proof has a constant-prime variant with an explicit density threshold. Fix any prime \(\ell_0\). In the analogue of (4) modulo \(\ell_0\), the same witness confines the support of the prescribed class \(\lambda\) to a polynomial-height mask. Every prime of an active \(\sigma_i\) outside this mask now has valuation **divisible by** \(\ell_0\), not necessarily zero. Indeed it is still the only active coordinate on that prime and its coefficient is nonzero in \(\mathbf F_{\ell_0}\). Therefore
+\[
+ |\sigma_i|=a b^{\ell_0},\qquad
+ a\text{ supported on the fixed witness-augmented mask},\quad
+ 1\le |\sigma_i|\ll_P M .
+\]
+There are at most \(M^{1/\ell_0+o(1)}\) such magnitudes: first choose \(a\) using (3), then choose \(b\ll_P M^{1/\ell_0}\). It follows that each prescribed nonzero linear-combination fibre has size at most
+\[
+ \begin{cases}
+ K^{1/2+o(1)}M^{1/\ell_0+o(1)},&\text{on the original general source},\\
+ M^{1/\ell_0+o(1)},&\text{on the optional transformed-raw signed p-clean source}.
+ \end{cases}
+\]
+If the exponent on the right is smaller than 1 by a fixed margin in units of \(\log K\), then greedily choosing \(t\ll\log K/\log\ell_0\) full blocks still excludes only a power-small part of the original \(K^{1-o(1)}\) bases. In particular, for \(K\ge M^\delta\), any fixed prime \(\ell_0>2/\delta\) suffices on the general source; \(\ell_0>1/\delta\) suffices on the optional p-clean source. The constants in \(t\gg_{\delta,\ell_0}\log K\) may depend on the positive gap. For example \(\ell_0=3\) is allowed on the p-clean source if \(K\ge M^{1/3+\eta}\) with fixed \(\eta>0\). These are conclusions about the actual positive magnitudes; discarding the mask primes only strengthens independence. They do not assert mod-2 or mod-3 independence in an arbitrary low-density strip.
+
+In particular the chosen independent classes remain independent in
+\(\mathbf Q(\zeta_{\ell_0})^\times/\mathbf Q(\zeta_{\ell_0})^{\times\ell_0}\): the degree \(\ell_0-1\) is coprime to \(\ell_0\) and the norm of a rational relation would otherwise give that relation raised to \(\ell_0-1\) already as an \(\ell_0\)-th power in \(\mathbf Q\). Kummer theory gives extension degree \(\ell_0^{8t}\) after adjoining the \(\ell_0\)-th roots of all selected magnitudes. This only rules out a common small-degree field containing these actual roots of the divisor coordinates if such a field is otherwise predicted. It neither supplies the roots as a phase observable nor forbids a rational parametrization of the original magnitudes by itself.
+
 ## 3. A private-prime test for prospective exact carriers
 
 A consequence within each near-full original base family is that an exact monomial identity
