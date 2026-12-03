@@ -10,6 +10,12 @@ In the [crossed-map notation](support-native-relative-ttstar-crossed-mobius-rich
 \(g=M_D^{-1}M_S\) swaps both actual input pairs and has trace zero.
 The four \(A\)'s and, separately, the four \(B\)'s are distinct.
 
+The later [one-corner score theorem](support-native-relative-fourth-one-corner-score-menu.md)
+pays the whole good live relative stratum when just its closing score has
+a genuine short menu, even without rich maps. The fractional proof here
+supplies a separate per-map-pair fibre certificate and a coefficient-surface
+cover that does not have this same score-menu hypothesis.
+
 ## 1. An algebraic coefficient fan cover, without holding a score plane
 
 Let \(\Xi_q\) be a prescribed nonzero homogeneous polynomial of degree \(D\)
