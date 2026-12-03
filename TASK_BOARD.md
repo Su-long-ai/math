@@ -1,5 +1,8 @@
 # Research Task Board
 
+> **Current closure pool:** see [AGENT_TASK_POOL.md](AGENT_TASK_POOL.md) and parent Issue #21 for the live C01–C08 projected-fiber closure slots. These take priority for new agents while the scalar off-diagonal residual is active.
+
+
 Main frontier: https://github.com/Su-long-ai/math/issues/1
 
 Primary target:
