@@ -1,280 +1,369 @@
-# Integrator checkpoint — pure-cubic homogeneous row isomorphisms are divisor-sparse at fixed exact level
+# Integrator checkpoint — pure-cubic exact-score row isomorphisms are divisor-sparse at fixed level
 
-**Status: PROVED exact characteristic-zero payment for the homogeneous graph lane.**  
-This does **not** classify arbitrary elliptic translations/isogenies/correspondences.
+**Status: PROVED exact characteristic-zero payment for the full rational isomorphism lane.**  
+This does **not** classify higher-degree isogenies or arbitrary higher-genus correspondences.
 
 Consider the pure cubic
 \[
 P(x)=x^3
 \]
-after the standard affine normalization, and fix one nonzero exact record level
+after affine normalization and fix one nonzero exact record level
 \[
 h\ne0.
 \]
 
-For an exact upper pair score \(S\), the companion lower pair score is
+For an exact upper pair score \(S\), the companion lower score is
 \[
-S-h.
+T=S-h.
 \]
 Write
 \[
 \mathcal C_S:\ x^3+y^3=S,
 \qquad
-\mathcal C_{S-h}:\ x^3+y^3=S-h.
+\mathcal C_T:\ x^3+y^3=T.
 \]
 
-The most obvious \(j=0\) correspondence is the homogeneous plane scaling
-\[
-(x,y)\longmapsto c(x,y)
-\]
-or the same map followed by the coordinate swap.
-
-If \(c=a/b\in\mathbf Q^\times\) is in lowest terms and this scaling maps
-\(\mathcal C_S\) to \(\mathcal C_{S-h}\), then
+Whenever these genus-one curves have rational points (as every physical
+pair-score row in the book does), their Jacobian / Weierstrass model is the
+standard Mordell cubic
 \[
 \boxed{
-\frac{S-h}{S}
-=
-\left(\frac ab\right)^3.
+E_S:\ Y^2=X^3-432S^2.
 }
 \tag{1}
 \]
 
-Equation (1) forces
+Two such exact-score rows are isomorphic over \(\mathbf Q\) only if
 \[
 \boxed{
-b^3-a^3\mid h.
+\frac{T}{S}=\pm c^3
 }
 \tag{2}
 \]
-
-Consequently the total number of possible rational homogeneous scaling
-ratios, and hence the total number of exact score values \(S\), is
+for one
 \[
-\boxed{|h|^{o(1)}}
-\]
-uniformly for polynomial-height \(h\).
-
-Thus a polynomial-size synchronized exact-\(h\) book cannot be explained by
-many different characteristic-zero homogeneous row scalings.  This pays the
-literal lift of the finite-field pure-cubic row-scaling symmetry once the
-correspondence has been upgraded to a rational homogeneous graph.
-
-The statement is deliberately narrow: an arbitrary graph of an elliptic
-translation or higher-degree isogeny is not assumed to be a coordinate
-homothety and is not paid here.
-
----
-
-## 1. Exact divisibility
-
-Suppose
-\[
-c=\frac ab,
-\qquad
-a,b\in\mathbf Z,
-\qquad
-\gcd(a,b)=1,
-\qquad
-b\ne0.
+c\in\mathbf Q^\times.
 \]
 
-Mapping
-\[
-(x,y)\mapsto (cx,cy)
-\]
-multiplies the pure-cubic pair score by \(c^3\).  Therefore
-\[
-S-h=c^3S.
-\]
-Equivalently
-\[
-S(b^3-a^3)=hb^3.
-\tag{3}
-\]
+Conversely the positive sign is the literal homogeneous Fermat scaling and
+the sign is absorbed by the standard \(j=0\) twist convention.
 
-Because
+If
 \[
-\gcd(a,b)=1,
+c=a/b
 \]
-we have
-\[
-\gcd(b^3-a^3,b)=1,
-\]
-hence
-\[
-\gcd(b^3-a^3,b^3)=1.
-\]
-From (3),
+is in lowest terms, (2) gives one of
 \[
 \boxed{
-b^3-a^3\mid h.
+b^3-a^3\mid h
 }
+\tag{3}
 \]
-
-The coordinate swap does not change \(x^3+y^3\), so the same conclusion
-holds for
+or
 \[
-(x,y)\mapsto c(y,x).
-\]
-
----
-
-## 2. Number of scaling ratios
-
-Put
-\[
-d=b^3-a^3.
-\]
-For every admissible ratio,
-\[
-d\mid h,
-\qquad d\ne0.
-\]
-
-Fix one divisor \(d\) of \(h\).  Factor
-\[
-d=(b-a)(b^2+ab+a^2).
+\boxed{
+b^3+a^3\mid h.
+}
 \tag{4}
 \]
 
-Let
+Therefore, for polynomial-height \(h\), the number of possible rational
+isomorphism classes / ratios and exact scores \(S\) is
 \[
-r=b-a.
-\]
-Then
-\[
-r\mid d
-\]
-and
-\[
-a=b-r.
-\]
-Substitute into the second factor:
-\[
-b^2+b(b-r)+(b-r)^2
-=
-3b^2-3br+r^2
-=
-d/r.
+\boxed{M^{o(1)}}.
 \tag{5}
 \]
 
-For fixed \((d,r)\), equation (5) is quadratic in \(b\), hence has at most
-two integer solutions.
+Hence a polynomial-size synchronized pure-cubic exact-\(h\) book cannot be
+carried by many rational **genus-one isomorphism graphs**, even though all
+nonzero rows become geometrically isomorphic after reduction modulo the
+retained primes.
 
-Therefore
-\[
-\#\{(a,b):\gcd(a,b)=1,\ b^3-a^3=d\}
-\le
-2\tau(|d|).
-\tag{6}
-\]
-
-Summing over signed divisors \(d\mid h\),
-\[
-\#\{a/b:\ b^3-a^3\mid h\}
-\ll
-\sum_{d\mid h}\tau(|d|)
-\ll
-\tau_3(|h|).
-\tag{7}
-\]
-
-For \(|h|\le M^{O(1)}\),
-\[
-\tau_3(|h|)=M^{o(1)}.
-\]
-
-Hence there are only
-\[
-\boxed{M^{o(1)}}
-\]
-rational homogeneous scaling ratios.
+This upgrades the previous homogeneous-plane-scaling statement: arbitrary
+translations of the elliptic curve do not create new row-isomorphism
+classes and are paid by the same twist calculation.
 
 ---
 
-## 3. Exact score is then determined
+## 1. Fermat cubic to Mordell curve
 
-Once \((a,b)\) is fixed, (3) determines
+The standard birational transformation for
+\[
+x^3+y^3=S
+\]
+is
+\[
+X=\frac{12S}{x+y},
+\qquad
+Y=\frac{36S(x-y)}{x+y},
+\]
+on the nonzero \(x+y\) chart.
+
+A direct substitution gives
 \[
 \boxed{
-S=\frac{hb^3}{b^3-a^3}.
+Y^2=X^3-432S^2.
+}
+\tag{6}
+\]
+
+The omitted projective point supplies the usual completion, so a physical
+row with a rational point is a genus-one torsor trivialized over
+\(\mathbf Q\) and hence isomorphic to its Mordell model \(E_S\).
+
+---
+
+## 2. Rational \(j=0\) isomorphism classes
+
+For nonzero
+\[
+B,B'\in\mathbf Q,
+\]
+short Weierstrass curves
+\[
+y^2=x^3+B,
+\qquad
+y^2=x^3+B'
+\]
+are isomorphic over \(\mathbf Q\), preserving the chosen origins, only if
+\[
+B'=u^6B
+\]
+for some
+\[
+u\in\mathbf Q^\times.
+\]
+
+Indeed in characteristic zero an isomorphism between short Weierstrass
+models with \(a_1=a_2=a_3=a_4=0\) has the scaling form
+\[
+x=u^2x',
+\qquad
+y=u^3y'
+\]
+after preserving the point at infinity.
+
+Apply this to
+\[
+B=-432S^2,
+\qquad
+B'=-432T^2.
+\]
+Then
+\[
+T^2=u^6S^2,
+\]
+hence
+\[
+\boxed{
+T/S=\pm u^3.
+}
+\tag{7}
+\]
+
+An arbitrary isomorphism of the underlying genus-one curves may additionally
+translate the chosen origin by a rational point.  Translation does not
+change the elliptic-curve isomorphism class, so (7) remains necessary.
+
+Thus the exact row-isomorphism condition is precisely the cubic-twist
+condition (2).
+
+---
+
+## 3. Fixed exact difference forces a divisor of \(h\)
+
+Put
+\[
+T=S-h,
+\qquad
+u=a/b,
+\qquad
+\gcd(a,b)=1.
+\]
+
+### Positive cubic twist
+
+If
+\[
+T/S=(a/b)^3,
+\]
+then
+\[
+S(b^3-a^3)=hb^3.
+\]
+Since
+\[
+\gcd(b^3-a^3,b^3)=1,
+\]
+\[
+\boxed{
+b^3-a^3\mid h.
 }
 \tag{8}
 \]
 
-Thus the exact upper score also belongs to an \(M^{o(1)}\)-sized menu.
+### Negative cubic twist
 
-For every fixed nonzero exact pair score \(S\), the integer equation
+If
 \[
-x^3+y^3=S
+T/S=-(a/b)^3,
 \]
-has only \(M^{o(1)}\) ordered physical solutions by the standard factorization
+then
 \[
-(x+y)(x^2-xy+y^2)=S
+S(b^3+a^3)=hb^3.
 \]
-and divisor/Eisenstein-norm bounds.
-
-Therefore the entire characteristic-zero homogeneous graph lane contributes
-only subpower many physical pair states per exact \(h\), before any
-root-private or row restriction.
+Again
+\[
+\gcd(b^3+a^3,b^3)=1,
+\]
+so
+\[
+\boxed{
+b^3+a^3\mid h.
+}
+\tag{9}
+\]
 
 ---
 
-## 4. Relation to the finite-field pure-cubic exception
+## 4. Divisor-subpower count
+
+For one signed divisor
+\[
+d\mid h,
+\]
+consider first
+\[
+b^3-a^3=d.
+\]
+Factor
+\[
+d=(b-a)(b^2+ab+a^2).
+\]
+
+Fix
+\[
+r=b-a\mid d.
+\]
+Then
+\[
+a=b-r
+\]
+and
+\[
+3b^2-3br+r^2=d/r,
+\]
+a quadratic equation for \(b\).  Hence there are at most two integer
+solutions for each \(r\mid d\).
+
+Therefore
+\[
+\#\{(a,b):b^3-a^3=d\}
+\ll\tau(|d|).
+\]
+
+For
+\[
+b^3+a^3=d
+\]
+use
+\[
+d=(b+a)(b^2-ab+a^2)
+\]
+and the identical argument.
+
+Summing over divisors of \(h\),
+\[
+\#\{a/b:\ b^3\pm a^3\mid h\}
+\ll
+\sum_{d\mid h}\tau(|d|)
+\ll
+\tau_3(|h|)
+=
+M^{o(1)}.
+\tag{10}
+\]
+
+---
+
+## 5. Exact score is determined
+
+Once the sign and \((a,b)\) are fixed,
+\[
+S
+=
+\frac{hb^3}{b^3-a^3}
+\]
+in the positive case, and
+\[
+S
+=
+\frac{hb^3}{b^3+a^3}
+\]
+in the negative case.
+
+So the exact score menu is also \(M^{o(1)}\).
+
+For fixed nonzero \(S\), the integer equation
+\[
+x^3+y^3=S
+\]
+has \(M^{o(1)}\) ordered physical solutions from
+\[
+(x+y)(x^2-xy+y^2)=S
+\]
+and the standard divisor/Eisenstein-norm count.
+
+Thus the entire rational row-isomorphism lane is subpower at one fixed
+literal \(h\).
+
+---
+
+## 6. Relation to the finite-field \(j=0\) exception
 
 Modulo a retained prime
 \[
 p\equiv2\pmod3,
 \]
-the cube map on \(\mathbf F_p^\times\) is bijective.  Consequently every two
-nonzero residue rows
-\[
-x^3+y^3=\Lambda_1,
-\qquad
-x^3+y^3=\Lambda_2
-\]
-are related by a unique residue scaling
-\[
-c_p^3=\Lambda_2/\Lambda_1.
-\]
+the cube map is bijective.  Hence every two nonzero residue rows are
+geometrically related by a coordinate scaling.
 
-This explains why finite-field \(j\)-invariant/isogeny sparsity completely
-fails when \(\kappa=0\).
+That finite-field fact is real and explains why modular \(j\)-variation
+cannot thin pure-cubic rows.
 
-The present theorem shows that the failure is much smaller after an **exact
-integer lift** is supplied: a rational homogeneous scaling compatible with
-one fixed literal difference \(h\) has only divisor-subpower possibilities.
-
-Thus the finite-field scaling symmetry is not by itself a physical
-polynomial-size exact-\(h\) extremizer.
-
----
-
-## 5. Scope correction
-
-This theorem does **not** prove that every graph-type isomorphism between
-\(\mathcal C_S\) and \(\mathcal C_{S-h}\) is a coordinate homothety.
-
-After choosing origins, isomorphisms of genus-one curves may be composed with
-translations, and higher-degree isogenies are also possible.  Moreover a
-general correspondence in
-\[
-\mathcal C_S\times\mathcal C_{S-h}
-\]
-need not be a graph at all.
-
-Therefore the correct conclusion is only:
+The present theorem shows the exact characteristic-zero situation is much
+more rigid:
 
 \[
 \boxed{
-\text{pure-cubic homogeneous plane-scaling lane is paid.}
+\text{geometric mod-}p\text{ row isomorphism}
+\not\Rightarrow
+\text{many rational exact-}h\text{ row isomorphisms}.
 }
 \]
 
-The remaining pure-cubic inverse must show either that the physical
-synchronized correspondence is forced into this homogeneous graph class, or
-classify the genuinely elliptic translation/isogeny/correspondence lanes.
+The fixed literal difference \(h\) reduces rational twist equivalence to
+the divisor equations (8)--(9).
+
+---
+
+## 7. Remaining pure-cubic frontier
+
+Paid:
+- homogeneous plane scaling;
+- coordinate swap composed with scaling;
+- in fact every rational genus-one **isomorphism graph** between
+  \(\mathcal C_S\) and \(\mathcal C_{S-h}\).
+
+Still open:
+- rational isogenies of degree \(>1\) between the cubic twists;
+- higher-genus correspondences in
+  \[
+  \mathcal C_S\times\mathcal C_{S-h};
+  \]
+- modular correspondences which do not lift to a rational exact carrier.
+
+Thus the next pure-cubic arithmetic question is bounded-degree **twist
+isogeny** sparsity at fixed difference \(h\), not degree-one homogeneity.
 
 No scalar-eighth closure is claimed.
