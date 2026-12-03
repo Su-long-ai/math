@@ -68,6 +68,80 @@ function regression() {
   }
   A(spectra[0][0]+spectra[2][0]===spectra[1][0] &&
     new Set(spectra.map(x=>Math.abs(x[0]))).size===3,"same real carrier and Sidon-distinct triangle");
+
+  const A0=[129n,177n,75n,114n],B0=[138n,226n,64n,201n],A1=[95n,134n,80n,99n],B1=[149n,186n,145n,170n];
+  const P0=comparison(A0,B0),P1=comparison(A1,B1);
+  checkcomp(P0);checkcomp(P1);
+  const xx=[A0,B0,A1,B1].flat();
+  for(const pp of [p,q]){
+    A(new Set(xx.map(x=>mod(x*x,pp))).size===16,"CRT cross-center common live root support");
+    A((xx.every(x=>mod(x,pp)!==0n)),"no zero residue");
+    A(comparison(A0,B0,pp) && comparison(A1,B1,pp),"both literal charts active");
+  }
+  const cr=[];
+  for(const [X,Y,F,h] of [[A0,B0,P0,5788503n],[A1,B1,P1,1781180n]]){
+    const level=([x,y,u,v])=>f(x)+f(y)-f(u)-f(v);
+    A(level(X)===h&&level(Y)===h&&h%q===0n&&h%p!==0n&&F.delta%p===0n&&F.delta%q!==0n,"independent actual prime marks");
+    const ord=([a,b,c,d])=>a+b-c-d,der=([a,b,c,d])=>3n*(a*a+b*b-c*c-d*d);
+    const S=ord(X)-ord(Y),c=mod(-der(X)*der(Y),p);
+    A(F.delta===-6479326n&&mod(S,p)!==0n&&mod(S,q)!==0n&&c!==0n,"same exact t and nonzero ordinary/A02 axes");
+    cr.push([F.delta,h,fp(F.h,p),fp(F.q,p),fp(F.h,q),fp(F.q,q),fp(F.vp,q),fp(F.qp,q),S,mod(h,p),c].map(String));
+  }
+  A(cr[0][2]===cr[1][2]&&cr[0][3]===cr[1][3]&&cr[0][4]!==cr[1][4]&&cr[0][5]!==cr[1][5],"global p-label does not determine CRT lifts");
+
+  const V4=[[72n,135n,39n,99n],[58n,158n,78n,123n],[93n,117n,21n,84n],[33n,129n,45n,66n]];
+  const root4=V4.flat(), h4=1804005n, adj=Array.from({length:4},()=>Array(4).fill(null)),N4=new Map;
+  for(const pp of [p,q]) A(new Set(root4.map(x=>mod(x*x,pp))).size===16 &&
+    new Set(root4.map(x=>mod(f(x),pp))).size===16,"four actual vertices totally private in both fields");
+  for(const a of root4)for(const b of root4)if(a!==b){
+    const color=mod(f(a)-f(b),p);N4.set(color,1+(N4.get(color)||0));
+  }
+  const base=Math.ceil(root4.length**2/Number(p));
+  const weights=new Set, displacements=new Set;
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(i!==j){
+    const F=comparison(V4[i],V4[j]);checkcomp(F);
+    A(comparison(V4[i],V4[j],p)&&comparison(V4[i],V4[j],q),"live four-vertex chart");
+    A(mod(F.delta,p)===0n&&mod(F.delta,q)!==0n&&F.G1+F.G2===h4&&F.D1+F.D2===h4&&h4%q===0n&&h4%p!==0n,"exact old/switch carry");
+    if(i<j)displacements.add(F.delta<0n?-F.delta:F.delta);
+    const g0=mod(f(V4[i][0])-f(V4[j][0]),p),d0=mod(f(V4[i][2])-f(V4[j][2]),p);
+    const w=1/(Math.max(base,N4.get(g0))*Math.max(base,N4.get(d0)));
+    weights.add(w);adj[i][j]={H:fp(F.h,p),Q:fp(F.q,p),T:Number(F.delta),w};
+  }
+  A(displacements.size===6&&weights.size>1,"Sidon levels and truly unequal original padded edge weights");
+  const logs=new Map;
+  for(let a=2n;a<p;a++){
+    logs.clear();for(let k=0n,z=1n;k<p-1n;k++,z=z*a%p)logs.set(z,Number(k));
+    if(logs.size===Number(p-1n))break;
+  }
+  A(logs.size===46,"actual character indexing");
+  const spec=(a,b)=>[mod(a.H-b.H,p),mod(a.Q*pow(b.Q,p-2n,p),p)].join(":");
+  let grouped=0;
+  for(let i=0;i<4;i++)for(let k=0;k<4;k++){
+    const Z=new Map;for(let j=0;j<4;j++){
+      const a=adj[i][j],b=adj[k][j];if(!a||!b)continue;
+      const key=spec(a,b);Z.set(key,(Z.get(key)||0)+a.w*b.w);
+    }
+    for(const v of Z.values())grouped+=v*v;
+  }
+  let avg=[];
+  for(const alpha of [0,.38197]){
+    let avg0=0;
+    for(let X=0;X<Number(p);X++)for(let Y=0;Y<Number(p-1n);Y++){
+      let t0=0;
+      for(let i=0;i<4;i++)for(let k=0;k<4;k++){
+        let a0=0,b0=0;
+        for(let j=0;j<4;j++){
+          const a=adj[i][j],b=adj[k][j];if(!a||!b)continue;
+          const tt=2*Math.PI*(X*Number(a.H-b.H)/Number(p)+Y*(logs.get(a.Q)-logs.get(b.Q))/Number(p-1n)+alpha*(a.T-b.T));
+          a0+=a.w*b.w*Math.cos(tt);b0+=a.w*b.w*Math.sin(tt);
+        }
+        t0+=a0*a0+b0*b0;
+      }
+      avg0+=t0/Number(p*(p-1n));
+    }
+    A(Math.abs(avg0-grouped)<1e-13,"true old weighted fourth trace and exact separate relative labels");
+    avg.push(avg0);
+  }
   let trials=0,maxOut=0,maxIn=0;
   for (const pp of [47n,59n,83n]) {
     const P=Number(pp),L=Array.from({length:P},()=>[]);
@@ -93,7 +167,7 @@ function regression() {
     }
   }
   A(trials>30000&&maxOut<=585&&maxIn<=585,"nontrivial residue count");
-  return {spectra,residue_trials:trials,observed_max_out:maxOut,observed_max_in:maxIn};
+  return {crt_cross_center:cr,trace:avg,weight_types:weights.size,spectra,residue_trials:trials,observed_max_out:maxOut,observed_max_in:maxIn};
 }
 const result=regression();
 if(typeof console!=="undefined")console.log(JSON.stringify(result));
