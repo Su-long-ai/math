@@ -1,0 +1,36 @@
+# An adaptive five-root modular oracle costs only fifth scale plus an absorbable fraction
+
+**Positive original scalar bound, allowing an entire first record, one true target root, and the test prime to decide the prediction.** Write \(\mathcal E=\sum_{t\ne0}T_t^2\) for the original two-record energy with nonzero constituent chords, as in the [raw modular-moment terminal](support-original-scalar-moving-modular-moment-schur-cut.md). Fix any bank of \(J\) primes in \([b,2b]\). For every prime \(p\), every first **actual** four-root record \(r\) at scalar \(t\), and every supplied true boundary root \(x'\) in the second record, give an arbitrary data-dependent menu of at most \(B\) residues of the *ordinary raw defect* of the second record mod \(p\). There is **no reverse-degree restriction**, no fixed menu common to the rows, and no need to guess its quadratic defect. If \(S_p\) counts successful predictions in the original paired mass, then
+\[
+ \frac1J\sum_{p} S_p \ll_{P,\epsilon}
+ (B+1) M^\epsilon n^5
+ + O_P\!\left(\sqrt{\frac{B\log(2M)}{J\log b}}\right)\mathcal E.       \tag{1}
+\]
+All five coordinates and all scalar carries are real; neither a sixth exposed root nor an independent \(t\)-sum is used. Thus for subpower menus and a polynomially large bank, positive-density prediction of a fixed proportion of a putative super-budget mass would **close that branch by absorption**. This is stronger information than a two-way Schur relation between modular tags, at the expense of the absorbable error in place of an unconditional \(n^5\) absolute bound. It does not show that the requisite predictions are present. A single exceptional, data-attached divisor of \(t\) does not meet the independent-bank hypothesis.
+
+### Exact local fibre, including the degenerate cases
+
+For \(P(X)=aX^3+b_2X^2+cX+d\), use \(z=3aX+b_2\); \(27a^2P(X)=z^3+(9ac-3b_2^2)z+\mathrm{const}\). The ordinary defect can be taken as \(h=z_{x'}+z_{u'}-z_{y'}-z_{v'}\); it equals \(3a\) times the ordinary defect in original roots. At any allowed prime not dividing \(3a\) this is an invertible change of the predicted residue.
+
+Fix the original exact \(t\) and \(x'\). For a fixed *integer* \(h\), the three signed quantities \((z_{u'},-z_{y'},-z_{v'})\) have fixed sum \(L_1\) and pure cubic sum \(L_3\). Their three pairwise sums have product \((L_1^3-L_3)/3\), so a nonzero product has only \(M^{o(1)}\) ordered integer factorizations; those three sums recover the triple uniquely. The exact zero-product cases are \(u'=y'\), \(u'=v'\), or \(z_{y'}+z_{v'}=0\). Each condition leaves \(O_P(n^3)\) second records across **all** exact \(t\), since one original root is determined by another (or is its fixed reflected root). Each has at most \(O(L n^2)\) partners, \(L\ll M^{o(1)}\) by the nonzero binary cubic difference. Therefore their total original pair mass is \(O(M^{o(1)}n^5)\) once, even if a predictor always succeeds on them. This is important on signed/non-monotone inputs: one cannot simply assert a universal divisor bound at a zero product. The analogous statement holds for any of the four chosen fifth-root slots by sign and roles.
+
+If the prediction uses the two-component raw integer vector \((h,q)\), \(q=z_{x'}^2+z_{u'}^2-z_{y'}^2-z_{v'}^2\), the exact rooted fibre is at most two on the sign-disjoint domain: two different triples with the same signed data lead, by the three Newton identities, to the same signed integer multiset, leaving only the order of the two negative slots. Alternatively the first-moment divisor cap alone suffices for (1).
+
+### Prime hashing an adaptive menu, without assuming equidistribution
+
+For a fixed \((t,x')\) let \(d_w\) be counts of all nonexceptional completions with exact label \(w=h\), let \(T=\sum_w d_w\) and \(D=\max_w d_w\ll M^{o(1)}\). For \(p\) define \(C_p\) to count ordered pairs of such completions with **different exact labels** but equal reductions. Any two different original integer labels can coincide only at prime divisors of their nonzero difference (absolute value \(O_P(M)\)); for a bounded-dimensional polynomial-height vector use any nonzero coordinate difference. Hence
+\[
+                \sum_{p\in\mathcal P} C_p\ll_P
+                  \frac{\log(2M)}{\log b}\,T^2.                     \tag{2}
+\]
+There is no random model for actual residues here. In a modular bin of height \(v\), pairs coming from identical integer labels count at most \(Dv\); the bin contributes at least \(v(v-D)\) to (2) if \(v>D\). Thus the mass in **any** \(B\) bins is at most \(BD+\sqrt{B C_p}\), by Cauchy on their positive excesses over \(D\). This holds for the worst bins even if they were selected after reading every input and the particular prime; a supplied four-root source may choose a different collection. Jensen in \(p\) bounds the average at this \((t,x')\) by
+\[
+ BD+O_P\!\left(\sqrt{\frac{B\log(2M)}{J\log b}}\right)T.
+\]
+Now sum over at most \(n\) actual choices of \(x'\) for each of the \(T_t\) possible first records. Over the \(x'\) the \(T\)'s sum to at most \(T_t\), while \(\sum_t T_t\le n^4\). Adding the zero-product price proves (1).
+
+**General physical label version.** Exactly this calculation applies if for each fixed first record \(r\) and true fifth root \(x'\) the second records have a *prime-independent* polynomial-height rational or integer label with uniformly \(D\) exact completions per value. The label may depend on \(r\) and \(x'\), not just on \(t\). Distinct rational labels collide only at divisors of a nonzero cleared cross-difference; denominator failures per actual pair cost \(O_P(\log(2M)/(J\log b))\,\mathcal E\) in the average or may be explicitly excluded. Exact exceptional components need a genuine separate price; a merely generic-finite label cannot be inserted without it. The bound holds for an indicator or subunit original mask, not arbitrary reweighting or replacement of the original positive pairs by a fourth trace. In particular, an exact label readback and a modular projection at an adaptively **chosen** single prime are different assertions.
+
+**When it is already an absolute fifth-scale bound.** On dyads \(T_t\asymp U\) one also has \(\mathcal E_{\rm dyad}\le 2U n^4\). Therefore a bank \(J\asymp n^{1+o(1)}\) and subpower \(B\) pay all predictions on \(U\le n^{3/2+o(1)}\) at \(M^{o(1)}n^5\) outright, without absorbing any of the unresolved larger dyads. Conversely for a near-complete unknown energy the relative error in (1) remains a power saving independently of \(U\). The same inequality normalized for a **single** hard \(t\), outside its actually tallied degenerate atoms, gives prediction proportion at most \(BD\, n/T_t+O_P(\sqrt{B\log(2M)/(J\log b)})\).
+
+[Exact integer regression](../experiments/check_support_five_root_prime_prediction.js) reads 86,024 real records of \(x^3-3x\), tests 150,696 actual rooted prime histograms, and checks 452,088 worst-bin menu bounds for one- and two-moment forecasts. It confirms the two-moment exact rooted cap two on these signed samples rather than silently treating the modular fibres as injective.
