@@ -90,6 +90,33 @@ for(const [C,list] of rows){
  }
  hist.push({C,cleanRecords:list.length,carries,ellipticTranslations:shifts.size});
 }
-const result={graphCounts,t,integerOriginalRootCount:seen.size,hist};
+const quadricCounts=[];
+for(const p of [101,227,1019,2003,5003]){
+ const C=1,lam=2, invCube=new Map(),atSum=new Map(),pairs=[];
+ for(let x=0;x<p;x++)invCube.set(cube(x,p),x);
+ for(let x=0;x<p;x++){
+  const w=invCube.get(mod(C-cube(x,p),p)), S=mod(x+w,p);
+  if(!S)continue;
+  const u=[x,w];
+  let a=atSum.get(S);if(!a)atSum.set(S,a=[]);a.push(u);pairs.push(u);
+ }
+ let clean=0,kept=0;const seen=new Set(),deltas=new Set();
+ for(const U of pairs){
+  const S=mod(U[0]+U[1],p);
+  for(const V of atSum.get(mod(lam*S,p))??[]){
+   const r=[...U,...V],D=U[0]-U[1],D1=V[0]-V[1];
+   if(mod((lam**3-1)*S*S+3*lam*D1*D1-3*D*D,p))fail("false quadric residual");
+   const mask=r.map(a=>Math.min(a,p-a));
+   if(mask.includes(0)||new Set(mask).size!==4)continue;
+   clean++;
+   if(mask.some(v=>seen.has(v)))continue;
+   kept++;for(const v of mask)seen.add(v);
+   deltas.add(r[0]**3+r[1]**3-r[2]**3-r[3]**3);
+  }
+ }
+ if(kept<p/200||deltas.size<2)fail("no clean ordinary-sum-ratio matching");
+ quadricCounts.push({p,clean,kept,exactCarryValues:deltas.size});
+}
+const result={graphCounts,quadricCounts,t,integerOriginalRootCount:seen.size,hist};
 if(typeof console!=="undefined")console.log(JSON.stringify(result));
 result;
