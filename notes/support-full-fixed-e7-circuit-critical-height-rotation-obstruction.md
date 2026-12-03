@@ -2,6 +2,8 @@
 
 **Proved sharp scope obstruction, not a counterexample to the main moment bound.** There are true critical-height supports \(A\subset[M,2M]\), \(M\asymp n^2\), containing a pool of \(n^{2/3-o(1)}\) original eight-root collisions at one common four-prime native cell and one real integer scale. The entire pool is disjoint in actual roots, in exact individual score cubeclasses, and in signed root residues at each of the four primes. Both original additive identities hold *exactly*, including **ordinary defect zero**. The short-imbalance source's four-column fixed-E7 circuitry, even with the first native gap keys, really occurs on this pool: all four characteristic-zero sums are nonzero and \(p_1p_2p_3p_4\) divides their four denominator norms. All primitive root-pair heights and gaps can be taken large, and the signed square- and cubeclass menus of raw gap ratios are disjoint between records.
 
+The weighted-centre construction in Section 5 strengthens this to a near-linear pool and distinct nonzero actual square defects, so the obstruction is not confined to the joint (1,2,3) moment diagonal.
+
 Thus the earlier [one-column obstruction](support-fixed-e7-two-erasure-one-column-barrier.md) is not the whole difficulty. A deterministic exclusion of all fully coupled generic local circuits cannot use just these hypotheses. **Two limits:** this constructs the pool and then its sparse support separately for one selected cell; it does not produce \(n^{4+\delta}\) projected records on that support, or one common sparse support over all the rich ambient cells. And it does not refute a new bound that independently eliminates the whole exact-ordinary-zero sector.
 
 ## 1. A three-parameter exact variable-rotation population
@@ -77,3 +79,32 @@ Each true row has its four normalized \(V_j\) on the fixed \(E_7\) over Kummer f
 Apply the [same bounded-size four-place pigeonhole](support-projected-fixed-curve-four-place-private-common-denominator-circuits.md) to a true private pool of the size just proved. It gives complete simultaneous circuits, with the same signed pattern at all sixteen places and with every column's characteristic-zero boundary genuinely nonzero; hence the common \(p_1p_2p_3p_4\) divides all four denominator norms. One may use the [extra first-native-gap key](support-fixed-e7-native-first-gap-two-erasure.md) as well, increasing the fixed word length as there. The quadratic rotation construction, powerclass bounds and raw masks above are intrinsic to these original rows, not to isolated column completions.
 
 [Finite arithmetic regression](../experiments/check_support_fixed_e7_full_variable_rotation.py) checks the auxiliary valuations and two actual rows with different rotations, \(M=10^6\), primes \((563,587,599,647)\), common \(C=99438317611\). Their 16 genuine roots are jointly signed-residue-private, both moment equalities hold exactly, and eight distinct prime-valuation directions certify all eight score Kummer classes jointly independent. It also checks non-torsion by comparing good-reduction orders and disjoint raw ratio classes. The finite example tests preparation of the full cell, not itself a circuit; the growing proof and pigeonhole supply the full circuits.
+
+
+## 5. Stronger weighted-centre variant: nonzero square defect and a near-linear private pool
+
+The preceding unweighted angle construction happens to preserve the second ordinary moment as well. That restriction is **not** necessary. There are growing full cell circuits satisfying all the same privacy conditions and signed ordinary defect zero, but with a **nonzero square defect of size \(\asymp M^2\)**. This avoids the exact joint moments \(1,2,3\) diagonal. The private pool improves to \(Q^{1-o(1)}\) and every primitive root-pair height and gap can be at least \(M^{1-\eta}\), for any fixed \(\eta>0\). The construction still chooses the sparse support only after choosing one cell, so this is not a global excess.
+
+Use the following four opposing pairs, with the order of the right roots as displayed:
+\[
+ \begin{split}
+ &(25u+30v,\ 25u+6V),\qquad (25u-30v,\ 36u+5W),\\
+ &(36u+25w,\ 25u-6V),\qquad (36u-25w,\ 36u-5W),\\
+ &V=3v+4w,\qquad W=-4v+3w .
+ \end{split}
+\]
+The two ordinary sums coincide. The cubic sums coincide because \(25\cdot30^2=36\cdot25^2\), \(25\cdot6^2=36\cdot5^2\), and \(V^2+W^2=25(v^2+w^2)\). But direct expansion of the actual square defect gives
+\[
+ U=\sum_i(x_i^2-y_i^2)=176(v-2w)(2v+w).
+\]
+Take \(u\) in a fixed subinterval of \((M/22,M/20)\), \(v\) a small positive constant fraction of \(M\), and \(w/v\) close to \(2.1\), with independent positive side-lengths \(\asymp M\). Then all eight actual roots lie in \([M,2M]\), with pairwise separations \(\gg M\), and \(U\asymp -M^2\). The four actual ordinary gaps now have forms
+\[
+ 12v-24w,\quad -11u-10v-15w,\quad 11u+18v+49w,\quad -20v-10w .
+\]
+Every two are independent. Thus this variant has neither the fixed-angle proportional-gap issue nor the need for a variable-angle lattice. For cubeclass witnesses take the same auxiliary primes \(r_i=(13,19,31,37)\), but the seeds \((1,0,4),(0,1,0),(0,1,9),(0,1,9)\) in their separate rings modulo \(r_i^2\). Exact substitution as before gives valuation one only on the intended score. These finitely many fixed CRT restrictions leave \(\asymp M^3\) distinct positive actual rows.
+
+For completeness the counting changes are as follows. All 28 pairs of physical root forms have rank two. For \(i<j\), already the three forms \((x_i,y_i,x_j)\) have nonzero determinants \(36000,18420,33420,-1700,-30700,32400\) in lexicographic pair order. Thus a fixed root costs \(O(M^2)\) lifts, a fixed ordered pair \(O(M)\), one fixed exact score \(M^{1+o(1)}\), and two fixed exact scores \(M^{o(1)}\). The all-slot gcd deletion at cutoff \(M^\eta\) costs \(O(M^{3-\eta})\), and the finite torsion-slope cuts cost \(O(M^2)\). A fixed cubeclass costs \(M^{2+o(1)}\); any fixed raw gap ratio class modulo squares or cubes likewise costs \(M^{2+o(1)}\), by the primitive gap-pair count and the independent linear forms. A fixed nonzero exact \(U\) has just \(M^{o(1)}\) possible \(v,w\) from its displayed split product, then \(O(M)\) choices of \(u\). So we may also make every exact \(U\) distinct between rows of the selected pool, and require it be a unit at all four selected primes (preexclude its boundedly many divisors).
+
+Apply the same averaging with \(\asymp M^3=Q^6\) ambient rows. The same \(\mathbf E\sum Z_{\mathbf p}^2\ll Q^{8+o(1)}\) holds. The exact root, cubeclass, ratio and square-defect conflicts cost at most \(Q^{6+o(1)}\) after the four-prime co-bin, with the exact-score-axis coincidences charged separately as before. For a signed-residue collision at one fixed native \(p_i\), the fixed root form and smooth native Fermat-score condition still give \(O(p_i)\) residue triples in \(u,v,w\). Since all actual coordinate lengths are \(O(M)\), this is \(O(M^3/p_i^2)=O(Q^4)\) true lifts for the colliding row. Summing over the specified prime gives \(O(Q^7)\) for these weighted conflicts by the same three-divisor / one-free-mark argument. Thus \(\mathbf E\sum D_{\mathbf p}\ll Q^{7+o(1)}\), and the argument of Section 3 yields a cell with \(Z_{\mathbf p}\ge Q^{2-o(1)}\), \(D_{\mathbf p}\le Q^{3+o(1)}\), and therefore a fully private pool of \(Q^{1-o(1)}\) **true** rows. All subsequent group circuits and the first-gap strengthening run without any change; no grouping across independent completions is involved.
+
+The same linked regression checks the weighted auxiliary certificates and two weighted integer rows on a single scale \(C=973307251\) at primes \((167,179,191,227)\). Their actual signed ordinary defects are both zero while their exact \(U\)'s are the different integers \(-424525020832\) and \(-543728942592\), units at all four primes, and the entire eight-class/sixteen-root privacy checks pass again.
