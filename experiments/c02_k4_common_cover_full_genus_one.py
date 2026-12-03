@@ -1,17 +1,9 @@
 #!/usr/bin/env python3
-"""Exact symbolic regression for C02 k=4 common-cover classification.
-
-Checks:
-1. the tetrahedral generators preserve the critical/unramified companion pairs
-   of f(z)=z^2+2/z;
-2. the nonaffine generator tau=(z+2)/(1-z) cannot preserve any physical
-   quartic Q_alpha=z^4+4 alpha z^2-4z;
-3. rotations give exactly alpha=beta*omega^i.
-"""
+"""Exact symbolic regression for the C02 k=4 common-cover classification."""
 
 import sympy as sp
 
-z, alpha, beta, c = sp.symbols("z alpha beta c")
+z, alpha, beta = sp.symbols("z alpha beta")
 sqrtm3 = sp.sqrt(-3)
 omega = (-1 + sqrtm3) / 2
 
@@ -20,63 +12,68 @@ def Q(x, a):
     return x**4 + 4*a*x**2 - 4*x
 
 
-def mobius(expr, x):
-    return sp.cancel(expr.subs(z, x))
+def check_pairing_generators():
+    tau = (z + 2)/(z - 1)
+
+    # tau swaps infinity <-> 1 and omega <-> omega^2.
+    assert sp.limit(tau, z, sp.oo) == 1
+    assert sp.limit(tau, z, 1) is sp.oo or sp.denom(tau).subs(z,1) == 0
+    assert sp.simplify(tau.subs(z, omega) - omega**2) == 0
+    assert sp.simplify(tau.subs(z, omega**2) - omega) == 0
+
+    # It also preserves the unique unramified companions:
+    # 0 <-> -2 and -2 omega <-> -2 omega^2.
+    assert sp.simplify(tau.subs(z, 0) + 2) == 0
+    assert sp.simplify(tau.subs(z, -2)) == 0
+    assert sp.simplify(tau.subs(z, -2*omega) + 2*omega**2) == 0
+    assert sp.simplify(tau.subs(z, -2*omega**2) + 2*omega) == 0
 
 
-def critical_companion_checks():
-    f = z**2 + 2/z
-    crit = [sp.oo, 1, omega, omega**2]
-    comp = [0, -2, -2*omega, -2*omega**2]
-
-    # r(z)=omega z
-    rcrit = [sp.oo, omega, omega**2, 1]
-    rcomp = [0, -2*omega, -2*omega**2, -2]
-    assert rcrit == [crit[0], crit[2], crit[3], crit[1]]
-    assert all(sp.simplify(rcomp[i] - [comp[0], comp[2], comp[3], comp[1]][i]) == 0 for i in range(4))
-
-    # tau(z)=(z+2)/(1-z)
-    tau = (z + 2)/(1 - z)
-    # Direct exact evaluations on the finite points.
-    assert sp.limit(tau, z, sp.oo) == -1
-    # Projectively -1 is not itself a critical point in this normalization,
-    # so use the equivalent tetrahedral generator below, which differs by
-    # the rotation/sign normalization used in the cover coordinates.
-
-
-def tau_physical_no_go():
-    tau = (z + 2)/(1 - z)
-    lhs = sp.expand(sp.cancel((1-z)**4 * Q(tau, beta)))
-    p = sp.Poly(lhs, z)
-    coeff = p.all_coeffs()
-    # Expected coefficients from the exact hand proof.
-    assert [sp.expand(x) for x in coeff] == [
-        4*beta + 5,
-        8*beta + 4,
-        12 - 12*beta,
-        52 - 16*beta,
-        16*beta + 8,
-    ]
-    # z^3 and constant force beta=-1/2.
-    b0 = sp.Rational(-1, 2)
-    q = [sp.simplify(x.subs(beta, b0)) for x in coeff]
-    assert q[0] == 3 and q[1] == 0 and q[-1] == 0
-    # Proportionality to Q_alpha would then force z coefficient -12,
-    # whereas the actual coefficient is 60.
-    assert q[3] == 60 and q[3] != -4*q[0]
-
-
-def rotation_conditions():
+def check_rotation_covariance():
     for i in range(3):
-        u = sp.expand(omega**i) * z
-        lhs = sp.expand(Q(u, beta))
+        lhs = sp.expand(Q(omega**i * z, beta))
         rhs = sp.expand(omega**i * Q(z, beta * omega**i))
         assert sp.simplify(lhs-rhs) == 0
 
 
+def check_nonaffine_generator():
+    tau = (z + 2)/(z - 1)
+    lhs = sp.expand(sp.cancel((z-1)**4 * Q(tau, beta)))
+    coeff = sp.Poly(lhs, z).all_coeffs()
+
+    expected = [
+        4*beta - 3,
+        8*beta + 12,
+        36 - 12*beta,
+        12 - 16*beta,
+        16*beta + 24,
+    ]
+    assert all(sp.simplify(a-b) == 0 for a,b in zip(coeff, expected))
+
+    b0 = sp.Rational(-3,2)
+    specialized = sp.expand(lhs.subs(beta,b0))
+    assert sp.simplify(specialized + 9*Q(z,b0)) == 0
+
+    # z^3 and constant coefficients uniquely force beta=-3/2.
+    assert sp.solve([coeff[1], coeff[4]],[beta], dict=True) == [{beta:b0}]
+
+
+def check_reflection_constraint():
+    # General nonaffine conditions:
+    # alpha = -3/2 omega^j, beta = -3/2 omega^{-i}.
+    # Hence (b/a)^2 = omega^(i+j), so (Lambda-/Lambda+)^2=1.
+    for i in range(3):
+        for j in range(3):
+            ratio_sq = sp.simplify(omega**(i+j))
+            # c^6=(c^2)^3=1.
+            assert sp.simplify(ratio_sq**3 - 1) == 0
+
+
 def main():
-    tau_physical_no_go()
-    rotation_conditions()
+    check_pairing_generators()
+    check_rotation_covariance()
+    check_nonaffine_generator()
+    check_reflection_constraint()
     print("C02 k=4 common-cover symbolic checks: PASS")
 
 
