@@ -1,5 +1,7 @@
 # Current main continuation — 2026-12-03
 
+**Resume here:** [peer-informed induced scalar necklace and signed raw-alias checkpoint](checkpoints/bare-resultant-and-true-companion-same-edge-index.md). For the positive branch retain the two real translated rosters: attack the hard \(R_t\)-dyad code budget with all genuine represented and missing corners, keeping the possibly dominant \(C_4\) case separate. For the signed branch retain original old weights and seek a sufficiently large coherent mode; legal extra small-prime probes may localize on raw aliases. No unrestricted proof.
+
 Start with the [bare-resultant and genuine companion integration](checkpoints/bare-resultant-and-true-companion-same-edge-index.md), then the [verified native first-prime and exact-closure index](checkpoints/native-first-prime-corrected-sign-and-exact-closure-index.md), then the [two-center exact eight-divisor checkpoint](checkpoints/c01-two-center-eight-divisor-heavy-derivative.md). The unrestricted scalar eighth moment is **open**. These links supplement the detailed historical routes below.
 
 # HANDOFF — 2026-12-02 main integrator (current)
