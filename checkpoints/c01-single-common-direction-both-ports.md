@@ -1,6 +1,6 @@
 # C01 checkpoint — the terminal double-correspondence star is controlled by one common approximate direction across both ports
 
-**Status: PROVED simultaneous stability refinement. Scalar eighth remains OPEN at the physical exact-\(h\) classification of the common direction.**
+**Status: CORRECTED / PROVED marginal common-direction refinement. Scalar eighth remains OPEN. The earlier same-record overlap claim was withdrawn.**
 
 The previous C01 checkpoint proves that, after subpower refinement, terminal
 partners are controlled by one fixed low-doubling direction on the left port
@@ -463,110 +463,185 @@ The same fixed set \(H\) works on both ports and for every
 
 ---
 
-## 7. One translate pair contains a large companion record subfamily
+## 7. Correction: marginal control does not imply same-record overlap
 
-The sets in (29)--(30) are unions of only \(K^{o(1)}\) translates.
+Equations (29)--(30) are **marginal** statements.
 
-For one partner \(f\), pull them back to physical outer records.
+They prove that, for one partner \(f\),
 
-The point-fibre theorem loses only \(M^{o(1)}\), so each port has
-\(K^{1-o(1)}\) actual records mapping into the controlled label union.
+- a \(K^{1-o(1)}\)-sized set of physical outer records has its LEFT label in
+  \(K^{o(1)}\) translates of \(H\);
+- a \(K^{1-o(1)}\)-sized set of physical outer records has its RIGHT label in
+  \(K^{o(1)}\) translates of \(H\).
 
-Partition the physical outer records by the pair of translate indices
+These two record sets need not have power-size intersection.
+
+Indeed two subsets of a \(K\)-element book can each have size
 \[
-(z_L,z_R)\in Z_f^L\times Z_f^R
-\]
-using their two companion labels
-\[
-\bigl(\ell_f(s),\rho_f(s)\bigr).
-\]
-
-There are only
-\[
-K^{o(1)}
-\]
-translate pairs.
-
-Therefore one pair
-\[
-(z_f^L,z_f^R)
-\]
-contains
-\[
-\boxed{
 K^{1-o(1)}
-}
-\tag{31}
 \]
-physical outer records \(s\) satisfying simultaneously
+and still be disjoint.  The exponent notation does not imply positive
+density.
+
+Therefore the earlier inference
+
 \[
-\boxed{
-\ell_f(s)\in z_f^L H,
-\qquad
-\rho_f(s)\in z_f^R H.
-}
-\tag{32}
+\text{large controlled left set}
++
+\text{large controlled right set}
+\Longrightarrow
+\text{large same-record joint set}
 \]
 
-This is now a genuine **joint companion** restriction on the same records,
-not two unrelated marginal statements.
+was invalid.
+
+In particular, one may **not** yet assert the existence of
+\(K^{1-o(1)}\) records satisfying simultaneously
+\[
+\ell_f(s)\in z_LH,
+\qquad
+\rho_f(s)\in z_RH.
+\]
+
+That claim is withdrawn.
 
 ---
 
-## 8. Compatibility with the repeated exact-translation branch
+## 8. What remains proved after the correction
 
-All refinements cost only subpower factors.
+Sections 1--6 are unaffected.
 
-Hence inside the fixed-\(D\) / repeated-\(T_*\) branch one may assume
-simultaneously:
+They prove that after a subpower refinement there is
+
+- one fixed anchor left block \(X_*\);
+- one fixed anchor right block \(Y_*\);
+- one fixed subpower-doubling set
+  \[
+  H=X_*^{-1}X_*\,Y_*^{-1}Y_*,
+  \qquad
+  |H|,|HH|=K^{1+o(1)};
+  \]
+- a partner family
+  \[
+  |\mathcal F_*|=K^{1-o(1)};
+  \]
+- for every \(f\in\mathcal F_*\), a \(K^{1-o(1)}\)-sized LEFT label subset
+  contained in \(K^{o(1)}\) translates of \(H\);
+- for every \(f\in\mathcal F_*\), a \(K^{1-o(1)}\)-sized RIGHT label subset
+  contained in \(K^{o(1)}\) translates of the **same** \(H\).
+
+Thus the left and right marginal approximate directions are genuinely
+commensurate and can be represented by one common \(H\).
+
+What is **not** proved is that the two controlled marginals occur on the
+same physical outer records.
+
+---
+
+## 9. Exact new obstruction: companion-overlap mass
+
+For one partner define the controlled record sets
+\[
+\mathcal S_f^L
+=
+\{s:\ell_f(s)\in \cup_{z\in Z_f^L}zH\},
+\]
+\[
+\mathcal S_f^R
+=
+\{s:\rho_f(s)\in \cup_{z\in Z_f^R}zH\}.
+\]
+
+The proved marginal bounds are
+\[
+|\mathcal S_f^L|,
+|\mathcal S_f^R|
+=
+K^{1-o(1)}.
+\]
+
+The missing quantity is
+\[
+\boxed{
+I_f
+=
+|\mathcal S_f^L\cap\mathcal S_f^R|.
+}
+\tag{31}
+\]
+
+There is now a clean dichotomy.
+
+### Joint-overlap branch
+If
+\[
+I_f=K^{1-o(1)}
+\]
+for \(K^{1-o(1)}\) partners, then the desired genuine companion restriction
+does hold:
+on a subpower refinement one translate pair
+\[
+(z_f^L,z_f^R)
+\]
+contains \(K^{1-o(1)}\) same physical records with both labels controlled by
+\(H\).
+
+### Marginal-separation branch
+If \(I_f\) is power-smaller, then the left and right near-extremal structures
+live on essentially different outer-record populations.
+
+That separation is itself a new inverse obligation.  It cannot be modeled
+by a single translated subgroup measure on the **same** physical records.
+
+The next operator step should therefore keep the actual outer-record
+identity and ask whether CP73's same-shift double correspondence can remain
+near-maximal when the two marginal structured populations are physically
+separated.
+
+---
+
+## 10. Compatibility with the repeated exact-translation branch
+
+All valid refinements above cost only subpower factors.
+
+Hence inside the fixed-\(D\) / repeated-\(T_*\) branch one may still assume
 
 - fixed exact nonzero \(h\);
 - fixed original p-row pair;
 - fixed center translation \(T_*\);
 - fixed CRT wrap/lift jump when available;
 - \(K^{1-o(1)}\) root-private partner center-pairs;
-- one fixed subpower-doubling direction
-  \[
-  H\subset G_q;
-  \]
-- for every partner \(f\), one pair of translates
-  \[
-  z_f^LH,\qquad z_f^RH
-  \]
-  containing the two companion one-port labels of
-  \(K^{1-o(1)}\) **same physical outer records**.
+- one fixed common approximate direction \(H\) controlling large left and
+  right **marginals**.
 
-This is strictly stronger than independent low-doubling marginals.
+But one must carry the companion-overlap statistic \(I_f\) explicitly.
 
 ---
 
-## 9. Exact remaining physical theorem
+## 11. Correct successor
 
-C03's sharp translated model uses one common low-doubling direction whose
-translations disappear under autocorrelation.
+Do not jump directly to a joint companion map.
 
-The terminal C01 inverse is now reduced to precisely that model, but with
-one extra physical constraint which the abstract construction lacks:
+First prove a **same-record overlap theorem** from the actual CP73
+double-correspondence mass, or route the opposite branch.
 
+A sufficient statement is:
+
+> for a near-max CP73 partner, if both left and right one-port correlation
+> energies are carried by \(H\)-controlled marginals, then either
+> \[
+> |\mathcal S_f^L\cap\mathcal S_f^R|
+> =K^{1-o(1)},
+> \]
+> or the double-correlation inner product loses a fixed power.
+
+If the first branch holds, one may legitimately study the joint companion
+map
 \[
-\boxed{
-s\mapsto
-\bigl(\ell_f(s),\rho_f(s)\bigr)
-\in
-z_f^LH\times z_f^RH
-}
-\tag{33}
+s\mapsto(\ell_f(s),\rho_f(s)).
 \]
-for \(K^{1-o(1)}\) **companion records in one exact-\(h\) synchronized CRT
-strip**, simultaneously for \(K^{1-o(1)}\) partner center-pairs.
 
-The highest-value successor is therefore the joint companion map:
-
-> prove that (33) cannot hold at power scale unless the exact score/lift
-> graph of the strip lies on a bounded-degree characteristic-zero carrier;
-> or construct a genuine synchronized counterfamily.
-
-No further marginal one-port fibre theorem or generic approximate-group
-inverse can distinguish the physical problem from the sharp abstract model.
+If the second branch holds, the terminal translated-low-doubling sharpness
+model is already excluded before any new algebraic geometry.
 
 No global STATUS.md / HANDOFF.md edit is made.
