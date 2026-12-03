@@ -2704,3 +2704,128 @@ Longrightarrow
 }
 ]
 or else an explicit sharp countermodel showing those quantities can vary independently under the full fixed-(h), fixed-p-row, root-private constraints.
+
+
+## 2026-12-03 integrator update — synchronized-strip translated-incidence frontier
+
+**The unrestricted scalar eighth remains OPEN.**
+
+The terminal obstruction has now been narrowed past the earlier generic HBL / local-holonomy stage.
+
+### 1. Broad critical absolute shifts are forced, not optional
+
+On every exponent-relevant CP73 partner \(f\), the critical shift set
+\[
+\mathcal A_f\subset G_q=\mathbf F_q\times\mathbf F_q^\times
+\]
+has
+\[
+|\mathcal A_f|=K^{1-o(1)},
+\]
+and every \(a\in\mathcal A_f\) supports near-linear physical correspondences on **both** ports. After fixing one anchor outer pair, one still retains \(K^{1-o(1)}\) partners and \(K^{1-o(1)}\) shifts per partner.
+
+Read:
+- \`checkpoints/c01-absolute-shift-selection-typing-audit.md\`;
+- \`checkpoints/c01-critical-star-broad-absolute-shift-menu.md\`.
+
+The shift is an incidence variable, not a canonical function \(f\mapsto a_f\).
+
+### 2. Broad shifts force simultaneous low-doubling physical label carriers
+
+Asymmetric BSG applied to the genuine one-port label correlations gives, on both companion ports, \(K^{1-o(1)}\)-sized subsets of the physical
+\[
+(\zeta,\nu)
+\]
+label group with subpower quotient doubling.
+
+Read:
+- \`checkpoints/c01-critical-star-port-label-low-doubling.md\`.
+
+This is a real structural inverse, but **not** yet a characteristic-zero carrier.
+
+### 3. Ambient translated overlap is not rigid
+
+For a fixed center pair \(e\), the physical one-port map
+\[
+F_e:d\mapsto(\zeta,\nu)
+\]
+is generically finite dominant from the two-dimensional target-chord space to \(G_q\). Therefore for fixed \(e_0,f,a\),
+\[
+F_{e_0}(d)=aF_f(d')
+\]
+defines generically a two-dimensional translated correspondence.
+
+Hence near-linear translated overlap becomes restrictive only after both targets are sampled from the same synchronized exact-\(h\) CRT strip.
+
+Read:
+- \`notes/c04-translated-overlap-ambient-dimension-no-go.md\`.
+
+### 4. Fixed-target relative state leaves one exact-score parameter on physical points
+
+After both physical targets are fixed, the relative two-port map has generic rank five on the six-dimensional center-pair space; one additional absolute center score makes it generically finite:
+\[
+(C(x),\Psi(x,y))\quad\text{has rank }6.
+\]
+
+More strongly, the exact binary cubic two-sum fibre is uniformly \(M^{o(1)}\) for **every** exact pair score, including the formerly nominal zero-transformed-score exception. Therefore on the repeated-\(T_*\) terminal star,
+\[
+S=S(r)
+\]
+alone indexes physical center pairs with subpower multiplicity.
+
+A bad star of size \(K^{1-\eta-o(1)}\) must therefore use the same number of distinct exact base scores \(S\).
+
+Read:
+- \`checkpoints/c01-fixed-target-relative-pair-rank.md\`;
+- \`checkpoints/c08-uniform-exact-pair-score-fibre.md\`.
+
+The physical terminal unknown is now an exact-score set versus the broad absolute-shift incidence.
+
+### 5. Exact bounded-degree curves are no longer a counting residual
+
+If the terminal family is captured by one bounded-degree characteristic-zero curve with power-rich occupancy, it is already paid:
+- by \`checkpoints/c02-terminal-curve-cross-prime-threshold.md\`, using the existing cross-prime rich-carrier theorem;
+- independently, nonrational exact curves have coefficient-uniform Bombieri--Pila integral-point bounds; genus \(\ge2\) gives at most \(M^{1/4+o(1)}=n^{1/2+o(1)}\) integer root points.
+
+Read:
+- \`checkpoints/c01-bombieri-pila-exact-carrier-payment.md\`.
+
+Thus **carrier extraction**, not point-counting on a supplied carrier, is the P0.
+
+### 6. Multicarry/rainbow branch is quantitative but not yet BSG
+
+The broad carry support admits a mass-compatible split:
+- polynomially many exact carries over one fixed ordered physical boundary; or
+- a bounded rainbow carry cycle.
+
+Using all even-cycle homomorphisms rather than only edge-disjoint packing gives
+\[
+R^{2k}K^{-o(1)}
+\]
+rainbow \(C_{2k}\)'s whenever \(R^k\gg K\). On the zero exact-holonomy branch,
+\[
+E_k^{\rm rb}(\mathcal D)
+\ge
+R^{2k}K^{-1-o(1)},
+\]
+and one exact \(k\)-sum has fixed-power multiplicity. This is stronger than the previous packing but still not automatically ordinary BSG / low doubling.
+
+Read:
+- \`notes/integrator-parallel-bundle-rainbow-dichotomy.md\`;
+- \`checkpoints/c02-rainbow-carry-supersaturation-energy.md\`;
+- \`notes/c04-rainbow-zero-holonomy-energy-threshold-no-go.md\`.
+
+### Exact live P0
+
+Prove a synchronized-strip incidence inverse:
+
+> if one fixed exact-\(h\), fixed-p-row, root-private CRT strip has near-linear translated one-port overlap for \(K^{1-o(1)}\) absolute shifts / terminal partners, then either
+> 1. the exact score/lift graph acquires a bounded-degree characteristic-zero relation on a power-rich subset, or
+> 2. the physical label image expands by a fixed power, contradicting the already-proved low-doubling inverse.
+
+Do not:
+- treat the existential CP70 shift as a deterministic center function;
+- add more relative anchors;
+- promote fixed p/q congruences to exact equations by naive determinant lifting;
+- infer BSG from edge-disjoint rainbow cycles alone;
+- spend effort counting points after an exact power-rich bounded-degree curve has already been supplied.
