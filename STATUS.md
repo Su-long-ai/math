@@ -1,5 +1,29 @@
 # STATUS
 
+**Main-integrator refresh, 2026-12-04 03:xx UTC+8 — unrestricted scalar eighth remains OPEN.** The historical large-first-prime cross-row coherence obstruction is now **paid**. On the full-frequency C01 Gram relation, after fixing one physical input state, all row differences and all Mellin scalings together satisfy
+\[
+T(U_1)=T(V_1)=C,\qquad \Phi(U_1)\Phi(V_1)=K.
+\]
+At the historical \(p\asymp M\asymp n^2\) scale, a fixed pair-score residue has only \(O_P(n)\) physical pairs and a fixed pair-score/potential cell has at most six residue pairs, hence only \(O_P(n)\) physical outputs across **all** \(\delta\). With the true conditional-state atom cap \(n^{-2}\), Schur gives
+\[
+\|K_{\rm all\text{-}\delta}\|\ll_P n^{-1}.
+\]
+This closes C01 checkpoint 12's cross-\(\delta\) aggregation and, on the same historical carrier, removes A3's superlinear rooted-row-fan alternative for broad \(\tau\). Do not transplant this to root-scale \(p\asymp n\).
+
+**Private \(C_4\) critical geometry is no longer opaque.** Zero tangent-bracket lanes and derivative-singular incidence-root lanes are globally fifth-scale. On the remaining derivative-regular chart, the coupled-curl critical determinant factors into a six-tangent Ceva relation; the switched critical carrier further splits into that Ceva branch plus one explicit \(4\times3\) incidence-grid rank drop. For \(\kappa\ne0\), both are expressed on one Cayley grid
+\[
+\zeta(r)=\frac{1+cr}{1-cr},\qquad c^2=-3/\kappa,
+\]
+with Ceva edge labels \(Z_{ij}=\zeta_i\zeta_j\) and switch rank drop governed by the first Laurent modes \(\zeta,\zeta^{-1}\). A1 now completely solves the **label-only** Ceva geometry: the distinct-triple graph is a left translate of the union of the two involution classes in \(PGL_2(\mathbf F_p)\), degree \(p^2\), with every nontrivial singular value \(\le p\). The live short-branch theorem is therefore a **switch-weighted exact-score/Ceva transfer**, not another finite-field label incidence theorem. Completing the Kummer companion row to the whole field is a proved no-go: its norm is \(\asymp p^2\).
+
+**Long-necklace compression has strengthened.** The book-light sector remains paid. On the hard private branch, a full transition label
+\[
+L_j=(\Delta J_j,\Delta Q_j,\Delta d_j)
+\]
+has subpower physical fibre, and a fixed entire transition word has only \(M^{o(1)}\) private codes; the first two labels already recover the true hard scalar and a physical shore prefix up to subpower ambiguity. A one-center startup is normalization-sharp by exactly one factor \(n\), so the next theorem must be genuinely two-center/multi-turn. Fixed-score bounded-degree transition curves are already \(M^{o(1)}n\)-thin.
+
+**Supplier refinement.** The stationary cross-level branch supplies a regular same-slot root class modulo \(pq^2\), not merely singular raw \((H,Q)\) information, but its modulus depth is still subcritical. A3 has also proved the scalar-resultant inert-prime supplier and the three-slot square-plus-score terminal. The generic p-score-unit residual remains open; however the padded broad-\(\tau\) **row-synthesis** obstruction on the historical large-first-prime carrier is now paid by the all-\(\delta\) theorem above. The remaining supplier work is genuine coverage/correlation on the original scalar atoms, not row-pair synthesis.
+
 **Integrator refinement, 2026-12-04.** Weighted closed-cycle provenance is now **paid**: on a hard exact level,
 \[
 \sum_{C_{2k}}\prod_{e\in C}\frac1{N_{g(e)}}
