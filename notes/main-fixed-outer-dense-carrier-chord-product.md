@@ -1,563 +1,403 @@
-# Dense proper outer rank-drop carrier forces a chord-curve product
+# Dense outer rank-drop variety forces a chord-curve product
 
-**Status: PROVED dense two-leaf algebraic inverse. Scalar eighth remains OPEN.**
+**Status: PROVED dense two-leaf algebraic inverse for the full shared-carrier
+outer ideal. Scalar eighth remains OPEN.**
 
-This continues
+This strengthens the first version of this checkpoint and should be used in
+its place.
+
+Continue
 \`notes/main-fixed-outer-rankdrop-common-carrier-inverse.md\`.
+There, near-maximal book-local rank-drop square mass forces either
 
-That note shows that near-maximal critical common-boundary square mass forces
-one of:
+1. polynomially many identically-critical outer states; or
+2. one bounded-degree positive-dimensional center carrier
+   \[
+   \Gamma\subset\mathbf A^3
+   \]
+   with \(K^{1-o(1)}\) actual centers such that
+   \[
+   F_d|_\Gamma\equiv0
+   \]
+   for \(K^{2-o(1)}\) actual outer states \(d\).
 
-1. many identically-critical outer states; or
-2. one positive-dimensional center carrier \(\Gamma\) which is rank-critical
-   for \(K^{2-o(1)}\) actual outer states.
-
-For a fixed shared \(\Gamma\), the outer states lie in the bounded-complexity
-closed set
+For a fixed \(\Gamma\), do **not** keep only one remainder coefficient.
+Define the complete outer critical variety
 
 \[
+\boxed{
 Y_\Gamma
 =
-\{(A,V,B,W):F_{A,V,B,W}|_\Gamma\equiv0\}.
-\]
-
-If \(Y_\Gamma\) is proper, choose one nonzero bounded-degree polynomial
-
-\[
-H(A,V,B,W)
+\{d=(A,V,B,W):F_d|_\Gamma\equiv0\}
+\subset\mathbf A^2_L\times\mathbf A^2_R.
+}
 \tag{1}
 \]
 
-vanishing on all the selected outer states.
-
-The identically-critical specialization branch has exactly the same form,
-with
-
-\[
-H=c_{\alpha_*}.
-\]
-
-This note proves that a proper four-root relation carrying almost
-quadratically many ordered pairs of leaves of one root-private book cannot
-remain a generic two-sided correspondence:
+Using any bounded-degree presentation of \(\Gamma\), reduce
+\(\mathcal F(X,j_1,j_2;A,V,B,W)\) in its coordinate ring.  The finitely many
+remainder coefficients
 
 \[
-\boxed{
-K^{2-o(1)}
-\text{ outer incidences}
-\Longrightarrow
-\text{a bounded-degree chord-curve product}.
-}
-\]
-
----
-
-## 1. Fix the real chord roles
-
-A physical outer state consists of two actual book leaves
-
-\[
-(s,u)
-\]
-
-together with the deterministic finite port/boundary roles.
-
-There are only \(O_P(1)\) possible choices of the selected target chord in
-one leaf.  Starting with at least
-
-\[
-K^{2-\varepsilon}
+H_1(A,V,B,W),\ldots,H_m(A,V,B,W)
 \tag{2}
 \]
 
-outer incidences on (1), refine by these finite roles.
+have bounded degree and cut out \(Y_\Gamma\) set-theoretically after adding a
+bounded list of presentation charts.  Thus \(Y_\Gamma\) has bounded
+complexity depending only on \(P\).
 
-After a constant loss there are subsets
+The same statement applies to the identically-critical specialization
+branch: take the full coefficient ideal of \(F_d\) in the center variables,
+not one chosen coefficient.
 
-\[
-\mathcal L,\mathcal R\subseteq\mathcal B
-\]
-
-and fixed role maps
-
-\[
-s\longmapsto x_s=(A_s,V_s)\in A^2,
-\qquad
-u\longmapsto y_u=(B_u,W_u)\in A^2
-\tag{3}
-\]
-
-such that
-
-\[
-\boxed{
-\#\{(s,u)\in\mathcal L\times\mathcal R:
-H(x_s,y_u)=0\}
-\ge
-K^{2-\varepsilon}/C_P.
-}
-\tag{4}
-\]
-
-Because the book is root-private, two different leaves cannot produce the
-same selected ordered chord.  Thus both maps in (3) are injective.
-
-Write
-
-\[
-L=\{x_s:s\in\mathcal L\},
-\qquad
-R=\{y_u:u\in\mathcal R\}.
-\]
-
-Both are genuine sets of distinct physical chord points.
+The main theorem below is therefore about a bounded-complexity algebraic
+set \(Y\subset\mathbf A^2\times\mathbf A^2\), not a single equation.
 
 ---
 
-## 2. Dense incidence already forces large left and right populations
+## 1. Physical dense bipartite incidence
+
+After the finite real role refinement, every outer state selects one actual
+target chord from each outer record.  Root privacy makes the selected chord
+maps injective:
+
+\[
+s\mapsto x_s=(A_s,V_s),\qquad
+u\mapsto y_u=(B_u,W_u).
+\tag{3}
+\]
 
 Let
 
 \[
-E
-=
-\#\{(x,y)\in L\times R:H(x,y)=0\}.
+L=\{x_s\},\qquad R=\{y_u\},
+\qquad |L|,|R|\le K.
 \]
 
-By (4),
-
-\[
-E\gg K^{2-\varepsilon}.
-\tag{5}
-\]
-
-Since every degree is at most \(K\),
-
-\[
-|L|,|R|
-\ge
-E/K
-\gg
-K^{1-\varepsilon}.
-\tag{6}
-\]
-
-For \(y\in R\), put
-
-\[
-d_R(y)
-=
-\#\{x\in L:H(x,y)=0\}.
-\]
-
-Retain the high-degree right set
-
-\[
-R_{\rm hi}
-=
-\{y:d_R(y)\ge cK^{1-\varepsilon}\}.
-\tag{7}
-\]
-
-Choosing \(c>0\) sufficiently small, the low-degree right points account for
-at most half of (5). Hence
-
-\[
-\sum_{y\in R_{\rm hi}}d_R(y)\gg K^{2-\varepsilon}
-\tag{8}
-\]
-
-and therefore
+Assume
 
 \[
 \boxed{
-|R_{\rm hi}|
-\gg
-K^{1-\varepsilon}.
+E_Y
+:=
+\#\{(x,y)\in L\times R:(x,y)\in Y\}
+\ge K^{2-\varepsilon}.
+}
+\tag{4}
+\]
+
+This is exactly what the common-carrier inverse supplies for
+\(Y=Y_\Gamma\), up to the harmless fixed role factor.
+
+For \(x\in L\), denote the full right fibre
+
+\[
+Y_x=\{y\in\mathbf A^2:(x,y)\in Y\}.
+\tag{5}
+\]
+
+Each \(Y_x\) has bounded algebraic complexity.
+
+---
+
+## 2. One-sided full fibres are already cylinders
+
+Let
+
+\[
+L_{\rm full}
+=
+\{x\in L:Y_x=\mathbf A^2\}.
+\tag{6}
+\]
+
+The condition \(Y_x=\mathbf A^2\) means that every polynomial in the finite
+defining list (2), after specializing \(x\), is identically zero in the
+right variables.  Hence the locus
+
+\[
+X_{\rm full}
+=
+\{x:Y_x=\mathbf A^2\}
+\tag{7}
+\]
+
+is a bounded-complexity Zariski-closed subset of the left chord plane.
+
+If
+
+\[
+|L_{\rm full}|\ge K^{1-O(\varepsilon)},
+\]
+
+then either \(X_{\rm full}=\mathbf A^2\), so
+
+\[
+\boxed{
+\mathbf A^2\times\mathbf A^2\subset Y,
+}
+\tag{8}
+\]
+
+or one bounded-degree curve \(C_L\subset X_{\rm full}\) contains
+\(K^{1-O(\varepsilon)}\) actual left chords and
+
+\[
+\boxed{
+C_L\times\mathbf A^2\subset Y.
 }
 \tag{9}
 \]
 
-Every retained right chord has almost linear left degree.
+The right-full case is symmetric.
+
+Below discard the non-dominant full fibres.  The remaining right fibres are
+proper algebraic subsets of \(\mathbf A^2\), each a union of
+\(O_P(1)\) bounded-degree curves and \(O_P(1)\) points.
 
 ---
 
-## 3. Two left fibres share polynomially many right chords
+## 3. Dense incidence forces two left fibres to share a right curve
 
-For a fixed left chord \(x\), let
-
-\[
-H_x(B,W)=H(x,B,W).
-\]
-
-First remove any left chord for which
+After removing low-degree right points exactly as in the previous version,
+there is a set
 
 \[
-H_x\equiv0.
+R_{\rm hi}\subset R,
+\qquad
+|R_{\rm hi}|\ge K^{1-O(\varepsilon)},
 \tag{10}
 \]
 
-If there are already \(K^{1-O(\varepsilon)}\) such left chords, then the
-coefficient equations of \(H\) as a polynomial in \((B,W)\) give a
-one-sided bounded-degree left carrier; this is one of the conclusions
-recorded in Section 6 below.
-
-So suppose the identically-zero left fibres are not exponent-dominant.
-
-Count pairs of non-identically-zero left fibres through high right points:
+such that every \(y\in R_{\rm hi}\) is incident to
 
 \[
-\sum_{y\in R_{\rm hi}}
-\binom{d_R(y)}2
-\gg
-K^{3-3\varepsilon}.
-\tag{11}
+\ge K^{1-O(\varepsilon)}
 \]
 
-There are at most \(K^2\) ordered pairs of left chords. Hence two distinct
-physical left chords
+non-full left fibres.
 
-\[
-x_1,x_2
-\]
-
-satisfy
+Count pairs of left fibres through one high right point.  Some two distinct
+left chords \(x_1,x_2\) have
 
 \[
 \boxed{
-\#\{y\in R_{\rm hi}:
-H_{x_1}(y)=H_{x_2}(y)=0\}
-\gg
-K^{1-3\varepsilon}.
+|R_{\rm hi}\cap Y_{x_1}\cap Y_{x_2}|
+\ge K^{1-O(\varepsilon)}.
+}
+\tag{11}
+\]
+
+The intersection of two bounded-complexity proper subsets of the plane is
+bounded unless they share a one-dimensional irreducible component.
+Therefore there is a bounded-degree irreducible right chord curve
+
+\[
+\boxed{
+C_R\subset Y_{x_1}\cap Y_{x_2}
 }
 \tag{12}
 \]
 
-Each \(H_{x_i}=0\) is a nonzero plane curve of degree at most
-\(\deg H=O_P(1)\).
-
-Two bounded-degree plane curves with no common irreducible component have
-only \(O_P(1)\) common geometric points.
-
-Therefore (12) forces a common irreducible plane curve
-
-\[
-\boxed{
-C_R\subset\mathbf A^2_{B,W},
-\qquad
-\deg C_R=O_P(1),
-}
-\tag{13}
-\]
-
-and one component contains
+with
 
 \[
 \boxed{
 |C_R\cap R_{\rm hi}|
-\gg
-K^{1-3\varepsilon}.
+\ge K^{1-O(\varepsilon)}.
 }
-\tag{14}
+\tag{13}
 \]
 
-Thus a polynomial fraction of the actual right outer chords lies on one
-bounded-degree curve.
+This curve is contained in the **full** fibre variety for both \(x_1,x_2\):
+every defining equation of \(Y\) vanishes on it.
 
 ---
 
-## 4. Almost linearly many left chords contain the same right curve
+## 4. Almost linearly many left fibres contain the same full right curve
 
-Every point in (14) has left degree at least \(cK^{1-\varepsilon}\).
-Consequently the incidence mass between
+Let
 
 \[
-C_R\cap R_{\rm hi}
+R_0=C_R\cap R_{\rm hi}.
 \]
 
-and all left chords is at least
+The total \(Y\)-incidence mass between \(R_0\) and left chords is
 
 \[
-\gg K^{2-4\varepsilon}.
+\ge K^{2-O(\varepsilon)}.
+\tag{14}
+\]
+
+If a proper left fibre \(Y_x\) does not contain \(C_R\), then each of its
+boundedly many curve components meets \(C_R\) in only \(O_P(1)\) points.
+Hence
+
+\[
+|Y_x\cap C_R|=O_P(1).
 \tag{15}
 \]
 
-If a left fibre \(H_x\) does not vanish identically on \(C_R\), Bézout gives
-
-\[
-\#(C_R\cap V(H_x))
-=
-O_P(1).
-\tag{16}
-\]
-
-All such non-containing left chords contribute only \(O_P(K)\) incidences.
-
-For \(\varepsilon<1/8\), (15) dominates that error. Hence
+All non-containing left fibres together contribute only \(O_P(K)\)
+incidences to (14).  Therefore
 
 \[
 \boxed{
-\#\{x\in L:H_x|_{C_R}\equiv0\}
-\ge
-K^{1-O(\varepsilon)}.
+|\{x\in L:C_R\subset Y_x\}|
+\ge K^{1-O(\varepsilon)}.
 }
-\tag{17}
+\tag{16}
 \]
-
-One may safely record the explicit exponent \(1-5\varepsilon\).
 
 Define
 
 \[
 X_{C_R}
 =
-\{x\in\mathbf A^2:
-H_x|_{C_R}\equiv0\}.
+\{x:C_R\subset Y_x\}.
+\tag{17}
+\]
+
+Again this is a bounded-complexity Zariski-closed subset of the left chord
+plane: reduce every defining polynomial of \(Y\) modulo a bounded
+presentation of \(C_R\) and set all remainders to zero.
+
+If \(X_{C_R}=\mathbf A^2\), then
+
+\[
+\boxed{
+\mathbf A^2\times C_R\subset Y.
+}
 \tag{18}
 \]
 
-This is a bounded-complexity Zariski-closed subset of the left chord plane:
-reduce \(H(x,\cdot)\) in the bounded-degree coordinate ring of \(C_R\);
-all remainder coefficients must vanish.
-
-Equation (17) gives polynomially many physical left chord points in
-\(X_{C_R}\).
-
----
-
-## 5. Product curve or one-sided cylinder
-
-There are now two possibilities.
-
-### 5.1 Right-universal cylinder
-
-If
-
-\[
-X_{C_R}=\mathbf A^2,
-\]
-
-then
-
-\[
-\boxed{
-H(x,y)=0
-\quad
-\text{for every }x\in\mathbf A^2
-\text{ and every }y\in C_R.
-}
-\tag{19}
-\]
-
-Equivalently,
-
-\[
-\boxed{
-\mathbf A^2\times C_R
-\subset V(H).
-}
-\tag{20}
-\]
-
-This is a genuine one-sided algebraic degeneracy: the right chord curve
-alone forces the outer rank-drop relation independently of the left chord.
-
-### 5.2 Proper left carrier
-
-If
-
-\[
-X_{C_R}\ne\mathbf A^2,
-\]
-
-then \(X_{C_R}\) has dimension at most one.
-
-It contains \(K^{1-O(\varepsilon)}\) distinct physical left chord points by
-(17), so one irreducible component
+Otherwise one irreducible bounded-degree curve
 
 \[
 C_L\subset X_{C_R}
 \]
 
-has
+contains \(K^{1-O(\varepsilon)}\) actual left chord points, and
 
 \[
 \boxed{
-\deg C_L=O_P(1),
-\qquad
-|C_L\cap L|
-\ge
-K^{1-O(\varepsilon)}.
+C_L\times C_R\subset Y.
+}
+\tag{19}
+\]
+
+So the product/cylinder conclusion holds for the **entire shared rank-drop
+outer variety**.
+
+---
+
+## 5. Full-variety product theorem
+
+> **Theorem.**
+> Let \(Y\subset\mathbf A^2\times\mathbf A^2\) be any fixed
+> bounded-complexity Zariski-closed set.  Let \(L,R\) be injective physical
+> chord sets of size at most \(K\).  If
+> \[
+> |Y\cap(L\times R)|\ge K^{2-\varepsilon},
+> \]
+> then, for sufficiently small fixed \(\varepsilon\), at least one of:
+>
+> 1. \(Y=\mathbf A^4\);
+> 2. \(C_L\times\mathbf A^2\subset Y\);
+> 3. \(\mathbf A^2\times C_R\subset Y\);
+> 4. \(C_L\times C_R\subset Y\);
+>
+> occurs, where each present chord curve has bounded degree and contains
+> \(K^{1-O(\varepsilon)}\) actual physical chord points.
+
+Applied to \(Y_\Gamma\),
+
+\[
+\boxed{
+C_L\times C_R\subset Y_\Gamma
+}
+\tag{20}
+\]
+
+means the strong identity
+
+\[
+\boxed{
+F_{x,y}|_\Gamma\equiv0
+\quad
+\text{for every }(x,y)\in C_L\times C_R,
 }
 \tag{21}
 \]
 
-By the definition of \(X_{C_R}\),
+not merely the vanishing of one auxiliary outer polynomial.
+
+Likewise a right cylinder means
 
 \[
 \boxed{
-C_L\times C_R
-\subset
-V(H).
+F_{x,y}|_\Gamma\equiv0
+\quad
+\forall x\in\mathbf A^2,\ y\in C_R.
 }
 \tag{22}
 \]
 
-Thus the original almost-quadratic four-root relation contains a genuine
-Cartesian product of two bounded-degree chord curves, each carrying a
-polynomial fraction of the actual root-private book.
+This stronger typing is the correct input for target-direction
+transversality.
 
 ---
 
-## 6. Symmetric one-sided exceptional branch
+## 6. Consequence for the local normalization frontier
 
-The left-fibre deletion (10) is itself algebraic.
+Combine the common-center-carrier inverse with this full-variety theorem.
 
-Write
+If the critical common-boundary square remains at
+\(K^{4-o(1)}G^{-8}\), then after finite role refinement one reaches one of:
 
-\[
-H(A,V,B,W)
-=
-\sum_\beta
-a_\beta(A,V)B^{\beta_1}W^{\beta_2}.
-\]
-
-Then
-
-\[
-H_x\equiv0
-\]
-
-means
-
-\[
-a_\beta(x)=0
-\quad\text{for every }\beta.
-\]
-
-Hence if \(K^{1-O(\varepsilon)}\) physical left chords have identically zero
-right fibres, they lie on the bounded-complexity left carrier
-
-\[
-X_{\rm univ}
-=
-\bigcap_\beta V(a_\beta).
-\tag{23}
-\]
-
-Either \(X_{\rm univ}\) contains a bounded-degree curve \(C_L\) with
-\(K^{1-O(\varepsilon)}\) actual chords, in which case
-
-\[
-\boxed{
-C_L\times\mathbf A^2
-\subset V(H),
-}
-\tag{24}
-\]
-
-or the number of such physical chords is \(O_P(1)\).
-
-The symmetric statement holds with left and right interchanged.
-
-So all dense branches are of the same type: a one-sided cylinder or a
-two-sided product of chord curves.
-
----
-
-## 7. Dense outer-carrier inverse
-
-We may summarize Sections 1--6 as follows.
-
-> **Theorem (dense proper outer carrier).**
-> Let \(H(A,V,B,W)\) be a fixed nonzero bounded-degree polynomial.
-> On a root-private \(K\)-book, after finite physical role refinement,
-> suppose
-> \[
-> \#\{(s,u):H(x_s,y_u)=0\}
-> \ge K^{2-\varepsilon}.
-> \]
-> Then, for sufficiently small fixed \(\varepsilon>0\), one of:
->
-> 1. **left cylinder**
->    \[
->    C_L\times\mathbf A^2\subset V(H);
->    \]
-> 2. **right cylinder**
->    \[
->    \mathbf A^2\times C_R\subset V(H);
->    \]
-> 3. **two-sided product**
->    \[
->    C_L\times C_R\subset V(H);
->    \]
->
-> holds for bounded-degree physical chord curves with
-> \[
-> |C_L\cap L|,
-> |C_R\cap R|
-> \ge
-> K^{1-O(\varepsilon)}
-> \]
-> whenever the corresponding side is present.
-
-Thus
-
-\[
-\boxed{
-\text{near-quadratic proper outer rank-drop carrier}
-\Longrightarrow
-\text{near-Cartesian chord-curve structure}.
-}
-\tag{25}
-\]
-
-This uses only the actual root-private chord points and Bézout.  No random
-model, Fourier projector, or ambient point-count assumption is inserted.
-
----
-
-## 8. Consequence for the positive-to-signed diffuse branch
-
-Combine this theorem with the common-center-carrier inverse.
-
-If the critical boundary-square remains near the full \(K^4G^{-8}\) scale,
-then the broad-label branch now has only the following possibilities:
-
-1. a universal center-critical carrier;
-2. a one-sided bounded-degree chord curve which forces rank drop against
-   arbitrary opposite target chord;
-3. a product
+1. **full universal rank drop**
    \[
-   C_L\times C_R
+   Y_\Gamma=\mathbf A^4;
    \]
-   of two bounded-degree chord curves, each populated by
-   \(K^{1-o(1)}\) actual root-private outer records.
+2. **one-sided cylinder**
+   \[
+   C_L\times\mathbf A^2\subset Y_\Gamma
+   \quad\text{or}\quad
+   \mathbf A^2\times C_R\subset Y_\Gamma;
+   \]
+3. **two-sided product**
+   \[
+   C_L\times C_R\subset Y_\Gamma;
+   \]
+4. the analogous outer-specialization coefficient-ideal branch.
 
-The previous arbitrary four-variable outer correspondence has disappeared.
+In every nontrivial case the populated chord curves contain
+\(K^{1-o(1)}\) genuine root-private book leaves.
 
-This is the strongest current algebraic form of the failed lossless
-positive-to-mixed transfer.
+Therefore the previous arbitrary boundary-dependent Jacobian surfaces and
+the arbitrary four-variable outer correspondence have both disappeared.
 
 ---
 
-## 9. Exact next target
+## 7. Exact successor
 
-The next task is now finite and physical:
+The next theorem can now legitimately ask for **target-parametric
+transversality** of the actual universal Jacobian:
 
-> classify the one-sided and product chord-curve branches under the same
-> fixed exact nonzero book level \(h\), fixed CRT rows, and original outer
-> record provenance.
+> classify positive-dimensional center carriers \(\Gamma\) for which
+> \[
+> F_{x,y}|_\Gamma\equiv0
+> \]
+> on a product of positive-dimensional target-chord families.
 
-A useful terminal theorem would prove one of:
+A one-sided cylinder is especially rigid because one target chord is
+arbitrary.  If the only such \(\Gamma\) lie in the already-paid
+denominator/source-alignment/repeated-root charts, the cylinder branches
+are removed.
 
-1. a one-sided cylinder is contained in an already-paid denominator,
-   repeated-score, or source/target alignment lane;
-2. two populated chord curves \(C_L,C_R\) force a bounded-degree exact
-   four-root carrier for the corresponding outer records, hence enter the
-   cross-prime rich-carrier payment;
-3. an explicit synchronized cubic counterfamily realizes such a product,
-   proving that the present rank-drop route is genuinely sharp.
+If a genuine live product \(C_L\times C_R\) survives, it is an explicit
+algebraic sharpness model and should be attacked using the synchronized
+exact-level/CRT lift data rather than another Fourier projector.
 
-No further global Schwartz--Zippel estimate can improve this branch; the
-remaining issue is the exact physical lift of these chord-curve products.
+No scalar theorem is claimed here.
