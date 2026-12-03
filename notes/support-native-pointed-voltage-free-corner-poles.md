@@ -74,3 +74,19 @@ The [regression](../experiments/true_pointed_voltage_native_poles.py) checks (1)
 ## 4. Precise scope of the cancellation
 
 Equation (2) applies to **separable row/column weights**, or any given bounded sum of products with the corresponding norm bound. The original physical allowed set of \((y,z)\) is not a priori a product: on a fixed original \((p,q)\) row pair, each selected \(y\) determines a q-column and its possible \(z\) through the actual singleton array. Extending an individual physical matching to the complete field and applying (2) can lose the entire wanted scale. Even without \(p\) the exact mate difference gives an integral rank-one representation but naïve Cauchy gives only the usual \(M^\epsilon n^2\) per anchored shore. The cut in §2 uses actual physical companions and does retain the original markings. No independent q phase or complete-column replacement is claimed for the general pointed theta or fixed relative-word fan.
+
+## 5. A paired-label forecast may depend on the extra original prime
+
+The map
+\[
+ (y,z)\longmapsto(\zeta_y(z),\theta_y(z))
+\]
+over the live two-coordinate chart is dominant and generically finite for each fixed actual \(a,x,q\). On the true divisor \(z=x+y-a\), \(\zeta\) has a pole and \(\theta\) has generic finite nonzero residue
+\[
+ -\,\frac{(x+y)Q(-y,x)}{(y-a)Q(x,x+y-a)}.
+\]
+The residue has a pole in its own rational variable at \(y=a\): \(x+a\) and \(Q(-a,x)\) are units by the actual signed mask; if \(Q(x,x)=0\), it only increases pole order. Thus the residue is nonconstant. Distinct powers of \(\zeta\) in any polynomial relation in the two functions would have different valuations at this divisor, because any nonzero polynomial in the residue of \(\theta\) is nonzero there. This proves independence.
+
+The image of the positive-fibre-dimension locus has dimension zero, since the domain has dimension two and the map is generically finite. Its cardinality is \(O_P(1)\) by fixed-degree elimination, so there are only boundedly many *exceptional paired output labels*, depending on \(a,x,q\) alone. On any other output label the two cleared polynomial equations have \(O_P(1)\) live solutions by Bézout. For the exceptional output labels, use their bounded menu of first voltage coordinates after choosing the remaining actual \(y\), as in §2. That argument costs \(M^\epsilon n^5\) globally and does **not** need to enumerate the transverse \(p\) for this exceptional subfamily.
+
+Consequently, on the nonexceptional part it is enough to supply a subpower menu of simultaneous **elementary** \((\zeta,\theta)\) labels after freezing only the two whole q-native chords. Unlike a single-label forecast, this paired forecast may freely depend on the original transverse \(p\): enumerate \(O(n)\) choices of root-scale \(p\), recover boundedly many *both* \(y,z\) by the original \(q\)-mask, and finish the remaining two actual mates by the binary exact difference. The combined weighted positive removal remains \(M^\epsilon n^5\). Dependence on further free roots/independently selected outer words is not paid; the currently supplied fixed **relative word** label is not this paired elementary forecast.
