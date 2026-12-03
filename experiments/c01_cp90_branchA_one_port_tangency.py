@@ -22,10 +22,10 @@ c1 = sp.expand(poly_Y).coeff(j,1)
 assert sp.factor(c2-r) == r*(A-1)*(A+1)
 
 # A=1 forces Y=X.
-assert sp.factor((c1-r*(r-3*X)).subs(A,1)) == -3*r*(Y-X)
+assert sp.factor((c1-r*(r-3*X)).subs(A,1)) == 3*r*(X-Y)
 
 # A=-1 forces X+Y=2r.
-assert sp.factor((c1-r*(r-3*X)).subs(A,-1)) == 3*r*(X+Y-2*r)
+assert sp.factor((c1-r*(r-3*X)).subs(A,-1)) == -3*r*(-X-Y+2*r)
 
 # Pole residue condition on A=-1.
 f=lambda T:(T-z)*(T+z-r)
