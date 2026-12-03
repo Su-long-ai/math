@@ -50,3 +50,15 @@ same(10368 * F.nth(1).subs(sol), expr)
 qqu = ((c - 2 * h) * (2 * c**2 - R) + c * h**2) / 216 + 2 * c / R**2
 same(expr.subs(y, h * R / 36).subs(q, qqu), 0)
 print("Exact separated-sextic contradictions and coupled trace elimination verified.")
+
+# Further boundary modes of the coupled eliminated system.
+[sol[k]] = sp.solve(F.nth(0).subs(sol), k)
+Q2, Q1 = [sp.factor(G.nth(j).subs(sol)) for j in (2, 1)]
+u_q = sp.solve(expr, q)[0]
+y0 = sp.factor(Q2.subs(q, u_q).subs(y, 0))
+same(y0, c * (R**6 + 2592 * R**3 - 186624) / (373248 * R**2))
+p0x0 = sp.factor(Q1.subs(q, u_q).subs({p: 0, y: c**3 / 72}))
+same(p0x0,
+     (c**2 + 12) * (5 * c**6 + 1728) * (c**2 - 6 * c + 12) * (c**2 + 6 * c + 12)
+     / 644972544)
+print("Coupled y-zero and pure centered mode elimination verified.")
