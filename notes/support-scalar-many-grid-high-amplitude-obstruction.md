@@ -50,12 +50,12 @@ For \(q\ge M^3\) this is \(O(n^{-2})\), independently of the gcd. Otherwise at m
 
 ## 3. Why this does not block the genuine scalar method
 
-The family **is** paid by a polynomial collection of its own original alpha combs. In [the translated-comb weak-level estimate](translated-comb-local-restriction.md), take \(N=L\), \(V\asymp m\), and total nominal width \(\Lambda\asymp Lm^{-3}\). The level bound is
+All the displayed alpha projections **are** paid by a polynomial collection of their own original alpha combs. In [the translated-comb weak-level estimate](translated-comb-local-restriction.md), take \(N=L\), \(V\asymp m\), and total nominal width \(\Lambda\asymp Lm^{-3}\). The level bound is
 \[
  M^\epsilon(NV^5+nV^6\Lambda)
        \ll M^\epsilon(Lm^5+nLm^3),
 \]
-well within \(M^\epsilon n^5\), even uniformly for the true coefficients modulated by any fixed beta. (The family was only used to lower bound a two-dimensional shell, not to assert scalar mass outside that shell.) This distinguishes a viable **amplitude-dependent polynomial comb cover** from either ad hoc deletion of a few structured subblocks or a global \(n^3\) sparse high-tail bound. A true theorem supplying a cover with the old \(N,\Lambda\) budget for all root sets is not obtained.
+well within \(M^\epsilon n^5\), even uniformly for the true coefficients modulated by any fixed beta. (No claim is made about the rest of the scalar integral outside these combs.) This distinguishes a viable **amplitude-dependent polynomial comb cover** from either ad hoc deletion of a few structured subblocks or a global \(n^3\) sparse high-tail bound. A true theorem supplying a cover with the old \(N,\Lambda\) budget for all root sets is not obtained.
 
 Regression: \(\texttt{node experiments/verify\_support\_scalar\_many\_grid.js}\).
 
