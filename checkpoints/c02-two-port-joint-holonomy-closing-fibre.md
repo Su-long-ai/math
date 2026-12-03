@@ -412,3 +412,77 @@ If that ledger does not match, the mismatch—not graph/chord realignment—is
 the next obstruction.
 
 No global STATUS.md or HANDOFF.md edit is made.
+
+
+## 13. Reverse fixed-edge book bound on the genuine joint-holonomy subfamily
+
+The closing argument is cyclically symmetric: any choice of three decorated
+edges of the four-edge word determines the remaining source-port menu by
+the same fixed-\(t_0\) binary cubic-difference argument, while the two
+holonomies determine the remaining \((\zeta,\nu)\).
+
+Hence (10) holds with **any** one of the four edge positions designated as
+the closing edge.
+
+Fix one decorated physical edge
+\[
+e_*.
+\]
+Define its joint-holonomy book load by
+\[
+L_{\rm hol}(e_*)
+=
+\sum_{\substack{
+C\ni e_*\\
+H_\zeta(C)=0,\ H_\nu(C)=1}}
+\prod_{e\in C}w(e).
+\tag{13}
+\]
+
+Choose any two of the other three edge positions freely. Their total
+weighted mass is at most
+\[
+\mu^2.
+\]
+For each such pair, the last missing edge has only \(M^{o(1)}\)
+completions and therefore total weight at most
+\[
+M^{o(1)}\beta.
+\]
+
+Thus
+\[
+\boxed{
+L_{\rm hol}(e_*)
+\le
+M^{o(1)}\,w(e_*)\,\beta\,\mu^2
+\le
+M^{o(1)}\,\beta^2\mu^2.
+}
+\tag{14}
+\]
+
+So the power-large fixed-edge book from C01's abstract prefix-load
+dichotomy **cannot survive unchanged after both genuine spectral
+holonomies are imposed**, unless the atom cap/total-mass normalization
+itself is too weak.
+
+This is stronger than the forward-provenance theorem: it controls genuine
+prefix extension inside the physical spectral selector, not merely the
+number of original encodings of \(e_*\).
+
+### Scope
+
+Equation (14) does not bound the full positive common-boundary family.
+It applies only after:
+- the real zero-voltage projector is present; and
+- the actual single B09 character imposes \(H_\nu=1\).
+
+Therefore it does not contradict the existence of a large positive
+fixed-edge book before the spectral split. It says that the book cannot be
+the remaining replication obstruction **inside the legitimate
+zero-voltage/one-character trace**.
+
+The next task remains the exact normalization ledger converting the
+physical scalar zero-voltage branch into this weighted spectral
+four-edge form.
