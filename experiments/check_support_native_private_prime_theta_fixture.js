@@ -115,4 +115,27 @@ function reducedOrder(p){
 }
 const auxiliaryOrders=[reducedOrder(5n),reducedOrder(11n)];
 ok(auxiliaryOrders[0]===5&&auxiliaryOrders[1]===4,'two good elliptic reductions certify nontorsion');
-console.log(JSON.stringify({auxiliaryOrders,pure:theta(primesPure,0n),nonpure:theta(primesNonpure,3n)}));
+function pairTrace(c,p){
+ const chi=new Set();for(let i=0n;i<p;i++)chi.add(mod(i*i,p));
+ const c0=mod(16n*mod(c,p)**2n*inv(27n,p),p);let t=0n;
+ for(let i=0n;i<p;i++) {const y=mod(cub(i)-4n*i*i-c0,p);
+  if(y)t+=chi.has(y)?-1n:1n;}
+ return t;
+}
+function squarefree(n){
+ let s=n<0n?-1n:1n;if(n<0n)n=-n;
+ for(let p=2n;p*p<=n;p++){let k=0;while(n%p===0n){n/=p;k++;}if(k%2)s*=p;}
+ return s*n;
+}
+const nonpureEll3=a=>cub(a)+3n*a;
+const aa=nonpureEll3(anchor[0])+nonpureEll3(anchor[1]), dd=nonpureEll3(anchor[2])+nonpureEll3(anchor[3]);
+const differentEllipticFields=primesNonpure.map(([P])=>{
+ const p=BigInt(P),t=pairTrace(aa,p),u=pairTrace(dd,p);
+ const A=squarefree(t*t-4n*p),B=squarefree(u*u-4n*p);
+ ok((t===0n)!==(u===0n)||(t!==0n&&u!==0n&&A!==B),
+    'anchored score curves geometrically nonisogenous in this reduction');
+ return [P,String(t),String(u),String(A),String(B)];
+});
+ok(differentEllipticFields[0].join(',')==='643,-22,-5,-58,-283','Chebotarev seed profile');
+console.log(JSON.stringify({auxiliaryOrders,pure:theta(primesPure,0n),nonpure:theta(primesNonpure,3n),
+  differentEllipticFields}));
