@@ -11,7 +11,7 @@ Use the original positive pure-cubic support \(A\subset[M,2M]\), \(M\asymp n^2\)
 \]
 Assume the four exact nonzero score classes are pairwise different modulo rational cubes, one of the absolute deletions available before marking. Equivalently, the four \(c_i\) have pairwise different classes, since the scale multiplies each score by \(k_i^3\). Orientation signs are part of these actual chords; \(-1\) is itself a rational cube.
 
-Let \(p_i\) be the four distinct native primes of [the actual four-place supplier](support-projected-fixed-curve-four-place-private-common-denominator-circuits.md), with the true residues from the same scale \(C\), \(p_i\nmid 7C\). Thus \(c_i k_i^3\equiv7C^3\bmod p_i\), and \(c_i,k_i\) are units at \(p_i\). The inert primes give one unit scale residue \(k_i\equiv r_i\bmod p_i\). In fact the theorem below only needs those four given unit residues, not their origin. Require \(P=\prod_i p_i>2M\).
+Let \(p_i\) be the four distinct native primes of [the actual four-place supplier](support-projected-fixed-curve-four-place-private-common-denominator-circuits.md), with the true residues from the same scale \(C\), \(p_i\nmid 7C\). If the native selector uses a fixed orientation sign \(\sigma_i\), then \(\sigma_i c_i k_i^3\equiv7C^3\bmod p_i\); the signs of \(c_i,h_i\) in the exact equations remain those of the original opposing matching. In either convention \(c_i,k_i\) are units at \(p_i\). The inert primes give one unit scale residue \(k_i\equiv r_i\bmod p_i\). In fact the theorem below only needs those four given unit residues, not their origin. Require \(P=\prod_i p_i>2M\).
 
 Write \(k_i=r_i+p_i z_i\), \(z_i\in\mathbf Z\), and \(L_i=1+2M/(p_i H_i)\). The actual constraints are
 \[
