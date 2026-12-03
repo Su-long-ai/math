@@ -60,3 +60,31 @@ The two anchor cubeclasses are independent: \(a/m^6=2^3\cdot41\cdot751\), \(d/m^
 The [exact integer regression](../experiments/check_support_parabolic_private_crt_matching.js) finds one literal \(m=700003\), one true \(K=29378181323616866854323541531248084434216\), and five genuinely disjoint middle pairs of pairs. Its native label list is \((503,1619),(647,2141),(839,1901),(1013,2207),(1319,2477)\). It checks exact native valuations, score rank four over \(\mathbb F_3\) by actual prime valuations, literal crossing first/second moments and absent anchor ternary cubes. It also checks a stronger finite property: all 24 chosen roots have distinct signed raw and cubic-score residues at **every** indicated prime.
 
 With only these retained roots the matching is linear in their count, the primes have scale \(n^{1+o(1)}\), and \(M=n^{2+o(1)}\). One may pad to \(n\asymp X\) and ignore padding in the corresponding root masks if exact constant comparability \(p,q\asymp n\) is desired; then \(M\ll n^2(\log n)^6\). No claim is made for both constant-comparability \(M\asymp n^2\) and \(p,q\asymp n\) simultaneously. The example's primitive root graph and its prime incidence graph can both be a matching, so it does not show that a growing cycle avoiding the fixed-sum carrier is possible. It refutes sublinear payment from two private native labels and raw genericity alone, even with exactly four independent score classes.
+
+
+## 5. One fully marked physical C4 can stay in the same paid carrier
+
+For a second specialization put \(\delta=(W-L)/(W+L)\) and normalize by \((W+L)/2\). The parabolic coordinates become
+\[
+ X(u)=1+\delta^2-u^2+u,\quad Y(u)=1+\delta^2-u^2-u,\quad
+ Z(u)=u^2-\delta-\delta^2,\quad W'(u)=u^2+\delta-\delta^2 .
+\]
+Take \(u_\pm=\tfrac12\pm\tfrac{\delta}{5}\), \(v_\pm=\tfrac12\pm\tfrac{7\delta}{5}\). Then
+\[
+ X(u_+)=X(u_-),\quad X(v_+)=X(v_-),\quad
+ Y(u_+)=W'(v_-),\quad Y(u_-)=Z(v_+)
+\]
+exactly. Use \((X,Y)\) on \(u_\pm\), \((X,Z)\) on \(v_+\), and \((X,W')\) on \(v_-\). In the order \(u_+,u_-,v_+,v_-\) these four \(B\) pairs form a real square on four genuine integer vertices after clearing denominators. The two \(X\) vertices differ in a nonzero quadratic term, and the two \(Y\) vertices differ in their linear terms. The remaining eight complementary roots have distinct linear coefficients near their common value \(1/4\), distinct also from those of the non-\(X\) cycle vertices, so all complementary roots are private for sufficiently small positive \(\delta\). The four exact \(b\)'s have alternating sum zero by the repeated literal \(B\) vertices.
+
+A finite example has both inert marks per edge and full cross-divisor privacy. Take \(\delta=1/2238\), factor \((10\cdot2238)^2\) and anchor parameter \(u=1/2+12/(10\cdot2238)\). The anchors are \(A=(626080456,124678936)\), \(D_0=(125260904,125708504)\), with exact \(K=251298993372905820384000000\).
+
+| True \(B\) | True \(C\) | \(p\mid b-a\) | \(q\mid b-d\) |
+| --- | --- | ---: | ---: |
+| (626080596,125126676) | (125036964,125484564) | 827 | 1187 |
+| (626080596,125305716) | (124947444,125395044) | 941 | 4877 |
+| (626080404,125305716) | (124589364,125753316) | 6473 | 647 |
+| (626080404,125126676) | (125842644,124679076) | 4241 | 11519 |
+
+Each displayed prime has valuation one in its own shift and divides none of the other seven exact shifts. All sixteen distinct literal roots have pairwise distinct nonzero signed raw and cubic-score residues at every used prime. There are no aliases within any actual octuple and the only literal repetitions across rows are the intended shared \(B\) vertices. Crossed original first and second ordinary pair moments are unequal; no anchor ternary score is a cube. All **ten** exact score classes \((a,d,b_0,\dots,b_3,c_0,\dots,c_3)\) are independent modulo cubes: the [integer regression](../experiments/check_support_parabolic_marked_true_c4.js) checks a full-rank valuation minor at \(2,3,5,7,11,13,17,19,29,661\).
+
+This is separate from §3's growing matching. These finite marks are not claimed to be in prescribed asymptotic root-scale banks. It shows that one actual native \(C_4\) with full score-class rank and two-axis privacy is consistent with a known paid fixed-total carrier, not that a growing family of sufficiently weighted contours can be confined to it.
