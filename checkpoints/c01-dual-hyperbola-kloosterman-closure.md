@@ -1,6 +1,6 @@
-# C01 checkpoint 14 — the dual-hyperbola Gram is already at the missing \(n^{-1}\) scale by projection flatness + Weil
+# C01 checkpoint 14 — joint-label dual-hyperbola Gram at the \(n^{-1}\) scale
 
-**Status: PROVED harmonic upper bound.**  
+**Status: PROVED joint-label harmonic upper; NOT a scalar/C01 closure.**  
 Branch: \`research/c01-global-endpoint-sum\`  
 Issue: #22
 
@@ -26,11 +26,17 @@ The coordinate-axis Fourier blocks are smaller:
 \boxed{O(p^{-1}+ (pn)^{-1})=O(n^{-2+o(1)})}.
 \]
 
-This proves the harmonic upper asked for in A01 checkpoint
-\`a01-modular-three-code-dual-hyperbola.md\`.  The remaining integration
-task is to verify that the existing lower-bound pipeline uses exactly this
-joint-label Gram with no additional loss; no new row-incidence theorem is
-needed for the harmonic side.
+This proves the harmonic upper for the **joint modular difference label**
+\((\Delta C,\Delta A\Delta B)\) asked for in A01 checkpoint
+\`a01-modular-three-code-dual-hyperbola.md\`.
+
+**Integration audit correction.**  The normalized scalar lower
+\(\sum_{p,t}W_p(t)^2\) does **not** keep \(\Delta C\).  Summing the
+switching coordinate projects exactly to the \(\gamma=0\) Fourier mode.
+Therefore the estimate below cannot be substituted directly for the scalar
+target.  The theorem is a strict intermediate result: it closes the
+three-code joint-label Gram while leaving the already-known zero-score
+projection obstruction intact.
 
 ## 1. First-prime three-code measure
 
@@ -557,41 +563,63 @@ Likewise the bountiful/gallant trace-sheaf bilinear theorems audited in
 A03 do not attach to the natural induced monomial row sheaf.  The proof
 above avoids that attachment entirely.
 
-## 8. Impact and exact successor
+## 8. Integration audit: why this does not yet close C01
 
 **PROVED.**
-The highest-value harmonic residual stated in
-\`a01-modular-three-code-dual-hyperbola.md\` satisfies the target-scale
-upper
+For the full three-code measure, retaining the switching residue
+\(\Delta C\), the product-fibre collision energy obeys
 \[
-E_{\rm product}\ll n^{-1+o(1)}
+E_{\rm joint}(\Delta C,\Delta A\Delta B)
+\ll n^{-1+o(1)}
 \]
 per genuine first prime.
 
-**NO LONGER NEEDED for this block.**
-- a cross-row large sieve for the induced row sheaves;
+**THE IRREVERSIBLE PROJECTION.**
+The scalar same-level energy
+\[
+\sum_tW_p(t)^2
+\]
+is the total mass of same-\(t\) record pairs. It sums over their switching
+offsets. In the three-code Fourier representation this is the projection
+\[
+\sum_{\Delta C}\quad\Longleftrightarrow\quad \gamma=0.
+\]
+Thus the scalar target does not average the \(\gamma\)-slices appearing in
+(18).
+
+For the projected measure \(m(A,B)=\sum_Cf(C,A,B)\), the same Kloosterman
+calculation has first positive term
+\[
+p^{-2}\sum_\kappa S_{0,\kappa}^2.
+\]
+With only
+\[
+\|m\|_2^2\ll n^{-1},\qquad \|m\|_1\le1,
+\]
+the Weil estimate gives only the natural \(O(1)\) scale at
+\(p\asymp n^2\), not \(O(n^{-1})\). This is exactly A01's
+all-switch zero-score spectral obstruction.
+
+So checkpoint 14 does **not** refute that obstruction; it pinpoints it:
+all nonzero \(C\)-frequencies are collectively at target scale, and the
+only remaining harmonic loss is the \(\gamma=0\) switching projection.
+
+**NO LONGER NEEDED for the joint-label block.**
+- a cross-row large sieve for nonzero \(\gamma\);
 - summing fixed-\(\delta\) Gram slices by absolute values;
 - a bare Fourier transform in \(\delta\).
 
-**NEXT INTEGRATION CHECK.**
-Trace the A01/A03 lower-bound pipeline from
+**LIVE SUCCESSOR.**
+Destroy or re-code the \(\gamma=0\) mode using a coordinate that is not a
+coboundary of the row/pair-score endpoints. The existing exact candidate
+is A01/A02's affine-center identity
 \[
-\sum_{p,t}W_p(t)^2
+W_\square=-6L(\Delta_{\rm sw}-\Theta),
 \]
-to the modular joint difference labels
-\[
-(\Delta_{\rm sw},W_\square)
-\]
-and verify that:
-
-1. the nonzero-axis deletions are already power-negligible at the
-   super-fifth scale;
-2. the exact-to-mod-\(p\) passage introduces no factor larger than
-   \(n^{o(1)}\);
-3. summing the per-prime bound (30) over the actual first-prime pool gives
-   exactly the normalized global threshold \(n^{1+o(1)}\).
-
-If those three ledger items match the existing A01/A02 reductions, the
-fixed-ratio harmonic branch closes.
+or equivalently a cofactor / cycle-voltage coordinate retained before the
+switching sum. A valid theorem must use the dependence of
+\((L,\Theta)\) on the physical records; another uncentered hyperbola
+restriction on the projected \((A,B)\)-measure cannot supply the missing
+power.
 
 No global STATUS/HANDOFF file is edited.
