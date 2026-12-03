@@ -68,3 +68,34 @@ while True:
 assert live == set(corners)
 assert sum(weights[e] for e in live)==55
 print("6 genuine p,q rectangles; two private length-three branches; closing score absent:", predicted)
+
+# All six edges are also live on the signed B04 voltage chart at both
+# original primes in this particular fixture, with B09 half-label units.
+from fractions import Fraction
+def cofactor(u,v):
+    return u*u+u*v+v*v
+def reduce(a,prime):
+    return a.numerator*pow(a.denominator,-1,prime)%prime
+ref_root = anchor[0]
+role_x = [pair[0] for pair in rows]
+role_y = [pair[0] for pair in cols]
+edge_voltage={}
+edge_quotient={}
+for (i,j),pair in corners.items():
+    x,y,z=role_x[i],role_y[j],pair[0]
+    c=(x,z)
+    d=(-y,-ref_root)
+    j0,r=x-z,ref_root-y
+    t=x**3+y**3-z**3-ref_root**3
+    H=j0-r
+    assert all(t%prime and H%prime and r%prime for prime in (P,Q))
+    lam=Fraction(cofactor(*d),cofactor(*c))-Fraction(r,j0)
+    mu=Fraction(cofactor(d[1],c[1]),cofactor(d[0],c[0]))-Fraction(d[1]-c[1],d[0]-c[0])
+    assert all(reduce(lam,prime) and reduce(mu,prime) for prime in (P,Q))
+    edge_voltage[i,j]=Fraction(t*r,H)
+    edge_quotient[i,j]=lam/mu
+path_voltage=[sum((-1)**k*edge_voltage[e] for k,e in enumerate(path)) for path in paths]
+path_quotient=[edge_quotient[path[0]]*edge_quotient[path[2]]/edge_quotient[path[1]] for path in paths]
+assert [(reduce(v,P),reduce(v,Q),reduce(w,P),reduce(w,Q)) for v,w in zip(path_voltage,path_quotient)]==[(69,11,25,48),(36,187,205,146)]
+assert all(reduce(path_voltage[0]-path_voltage[1],prime) for prime in (P,Q))
+print("both signed graph routes have live B04/B09 labels and unequal return voltage")
