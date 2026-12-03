@@ -90,3 +90,23 @@ The phase/carry CRT combination has an exact but limited interpretation. Combine
  \quad \text{in }(\mathbb Z/pq,+)\times(\mathbb Z/pq)^\times.
 \]
 A complete Haar projector on that class is normalized by \(pq(p-1)(q-1)\), so calling it one CRT character does not turn two independent local projections into one cheaper original projection. At the level of the true old signed row weights there is a genuine exception: if the original lower is already an \(\ell^2\) sum **separately at each full source and fixed shared list**, and the actual support is globally residue-clean at \(p\), each retained \(p\)-label has at most 585 physical targets. Splitting it further by the switched \(q\)-label costs at most 585 in the squared norm, by Cauchy, with arbitrary complex amplitudes on the old physical edges. In contrast, a \(p\)-label originally summed over multiple independent source vertices, or over lists, has no such implication. The one-source fibre cannot be promoted across this summation without proving a genuine refinement or inverse result.
+
+
+## 5. Dual-prime physical regression and a same-exact-carry CRT obstruction
+
+The [updated regression](../experiments/check_support_shared_translate_phase_fibres.js) verifies the relative-character trace on a genuinely shared four-vertex graph with \(p=47,q=83,h=1804005\), with all 16 roots and their signed scores mutually distinct in both fields. The vertices \((U;V)\) in their active port order are
+\[
+ (72,135;39,99),\quad (58,158;78,123),\quad
+ (93,117;21,84),\quad (33,129;45,66).
+\]
+All six absolute old carries are distinct multiples of \(p\) and not \(q\); all directed ports are live in both orientations. Three genuinely different original padded coefficient products occur. The actual direct fourth matrix trace averaged over \(47\cdot46\) additive/character frequencies at each of two real carrier values equals the relative-label grouping with those unchanged coefficients.
+
+There is also a clean real obstruction to **unconditioned** CRT descent even at a fixed exact old \(t\). The two independent comparisons \(i\to j\) with \((U;V)\) vertex notation are
+\[
+\begin{array}{c|cc}
+ &i&j\\\hline
+1&(129,177;75,114)&(138,226;64,201)\\
+2&(95,134;80,99)&(149,186;145,170).
+\end{array}
+\]
+Take \(p=47,q=83\) and the common old exact \(t=-6479326=-137858p\). The switched carries are \(5788503=69741q\) and \(1781180=21460q\). The crossed prime is nondividing in each opposite direction. All 16 roots and their signed scores are distinct simultaneously mod both primes, all active ports are live, and both ordinary differences and A02 axes are nonzero. The old native \((H^{\rm gr},Q)_p\) is \((31,3)\) in both, whereas reduction of the same rational labels at \(q\) gives respectively \((4,61),(60,32)\). In literal switched notation \((H^{\rm rc,\times},Q^\times)_q\) these are \((79,49),(23,13)\). Thus a projection which has already combined these independent sources by old exact \(t\) and the \(p\)-label does not determine even the individual CRT lift. This finite example does **not** rule out a bounded refinement after more conditioning: the two exact \(h\)'s and old \((\tau,c_{\rm A02})=(30,39),(21,21)\) are different. No unbounded multiplicity is inferred from it.
