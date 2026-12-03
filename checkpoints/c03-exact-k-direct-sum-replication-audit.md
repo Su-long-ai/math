@@ -2,7 +2,7 @@
 
 **Branch:** \`research/c03-normalization-audit\`  
 **Issue:** #24  
-**Status:** PROVED normalization/operator audit answering the current C01 checkpoint-08 question. Scalar eighth remains OPEN.
+**Status:** PROVED normalization/operator audit answering the C01 exact-K question. Scalar eighth remains OPEN. C01 checkpoint 09 independently confirms the same incidence-copy obstruction. C04's later pair-code codegree specialization was retracted; §8 below records the corrected interface.
 
 C01 now asks whether the exact quotient lift
 \[
@@ -300,13 +300,30 @@ This is useful because the replication set \(\mathcal K(V)\) is now the image of
 
 But another fixed-\(K\) fibre theorem cannot improve (10); fixed \(K\) was already harmless. What is needed is a square-function or determinant-energy estimate that controls the whole replication map using the variation of the canonical lifts before absolute values.
 
-## 8. Consequence for C04 codegree
+## 8. Corrected consequence for C04 codegree
 
-C04's canonical pair-code refinement has global physical fibre at most four and gives a valid \(\Delta=4\) codegree graph.
+C04's canonical two-representative pair-code remains a valid deterministic physical tag and has global physical fibre at most four. However C04 has now **retracted** the attempt to use that fine code as the common state of the projected-fibre codegree graph.
 
-Retaining the canonical code and \(K\) as Hilbert coordinates is free **after an atom has been created**.
+The reason is normalization/combinatorial rather than a defect in the code itself. The pair-code recovers
+\[
+(j,j',q,q'),
+\]
+hence it also fixes
+\[
+D=jq-j'q',
+\qquad
+h=j-j'.
+\]
+The live projected-fibre term compares the same \(D\) at two different defects \(h\ne h'\). Therefore a common state refined all the way to the canonical pair-code cannot occur at both vertices: it erases the off-diagonal cross-product instead of upper-bounding it.
 
-The remaining high-\(Q\) rectangle problem is therefore consistent with (13): a large rectangle mass represents repeated reuse of endpoint vectors across many different canonical states / exact areas. The canonical code prevents one state from carrying the excess, but only a signed/orthogonal estimate can reduce the replication norm.
+This is exactly compatible with the present checkpoint:
+
+- for a **linear** atom operator, adding a deterministic fine tag is safe because support restriction preserves contraction;
+- for a **quadratic/codegree** positive form, splitting a coarse state into fine states discards cross-fine-state products unless a reverse charging/reconstruction estimate is proved.
+
+Thus the canonical pair-code and exact \(K\) may be retained as atom tags, but they cannot simply replace the coarse shared state in a positive codegree argument.
+
+The next C03 checkpoint makes this coarse/fine identity explicit.
 
 ## 9. Audit verdict
 
