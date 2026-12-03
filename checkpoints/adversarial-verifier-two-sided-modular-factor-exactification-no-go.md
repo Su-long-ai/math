@@ -333,3 +333,22 @@ A factorization audit of the fixed polynomial over \(\mathbf Q\) does not rule o
 Prove cross-prime/low-height factor coherence, a subpower prefix-visible factor menu, or a direct weighted modular-carrier bound.
 
 No scalar-eighth closure is claimed.
+
+
+---
+
+## 8. Exact finite regression
+
+`experiments/adversarial_verifier_two_sided_modular_factor.py` replays the concrete fixture
+[
+q=41,qquad a=24,qquad K=16.
+]
+It verifies:
+
+- (a^2equiv2pmod{41});
+- all (16) integer points satisfy the modular line and conic;
+- every integer value (y^2-2x^2) is nonzero;
+- the largest exact same-slope lift (y-24x=-41k) contains only (2) points;
+- all (16^2) left/right pairs satisfy the fixed polynomial incidence modulo (41).
+
+Local exact replay: PASS.
