@@ -513,3 +513,21 @@ The following shortcuts remain invalid:
 
 The moving denominator itself is no longer the blocker. The live blocker is
 the physical-mask / outer-anchor placement of the exact scalar Fourier kernel.
+
+
+## 12. Finite-field regression
+
+The independent regression
+\`experiments/check_b09_a02_moving_denominator_scalar_fourier.py\`
+checks the algebra and normalization without using floating-point character sums.
+
+A local replay of the committed script passed with:
+
+- 53,001 single-edge depressed-cubic resultant/scalar identities;
+- 48,000 arbitrary-level rectangle switching identities;
+- 13,200 genuine same-level moving-denominator identities;
+- 1,432 exact two-dimensional quotient-Fourier identities in the cyclotomic group ring;
+- 16,906 complete Fourier-kernel Gram orthogonality checks;
+- 540 nonzero pair-state fibre buckets across the sampled fields, with maximum fibre exactly 2.
+
+These are finite algebra/normalization checks, not an asymptotic proof.
