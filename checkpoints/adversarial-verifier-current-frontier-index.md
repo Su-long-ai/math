@@ -163,37 +163,47 @@ simultaneously. The next theorem must therefore couple the scalar tetrahedron
 to several rooted raw-moment books, the common four-star incidence, actual
 integer/cubic secants, or the variable horizontal Lai--Wu coordinate.
 
-### S5 — long private necklaces: hole-derivative transport
+### S5 — long private necklaces: broad hole-derivative residual only
 
-The book-light sector is paid, and the unresolved codes are simultaneously
-high-book on both translated root rosters. A local two-book hollow turn can
-be dense, as the Singer model shows, but that countermodel does **not**
-survive the full private cycle.
-
-Writing
+For a genuine consecutive long private necklace define
 \[
-\eta_i=c_i-H_i-G_i\notin V
+\eta_i=c_i-H_i-G_i\notin V,
+\qquad
+\delta_i=\eta_i-\eta_{i+1}.
 \]
-for the genuine missing corner, consecutive transport gives the exact new
-identity
+Exact transport gives
 \[
-\boxed{H_{i+1}-G_i=\eta_i-\eta_{i+1}}.
-\]
-Equivalently the represented bridge mark satisfies
-\[
-G_i+\eta_i=H_{i+1}+\eta_{i+1}\in V.
+G_i=H_{i+1}-\delta_i.
 \]
 
-This creates a real dichotomy. If the hole derivatives
-\(\delta_i=\eta_i-\eta_{i+1}\) lie in a short exact menu of size \(K\),
-then after one shore roster and one root on the other shore are fixed the
-second roster has only \(O_{P,\ell}(K^\ell)\) lifts. If the derivatives are
-broad, one has many exact translations between two genuine cubic secant
-streams with both hole endpoints outside the full difference support.
+This now has a target-scale counting theorem. If all derivative values lie
+in one exact menu \(\mathcal D\), \(|\mathcal D|=K\), then the first-shore
+root roster, one true rooted-book mark \(z\), and the derivative word
+determine the entire normalized code. Using
+\(\sum_{a\ne b}B_{a,b}\ll M^{o(1)}n^4\),
+\[
+\boxed{
+\mathcal I_{\ell,\mathcal D}^{\rm priv}(U)
+\ll
+M^{o(1)}K^\ell n^{\ell+2}.
+}
+\]
+Hence this sector is completely paid whenever
+\[
+\boxed{
+K\le U^{2-2/\ell}n^{3/\ell-3}.
+}
+\]
+At \(U\asymp n^2\), the threshold is \(K\le n^{1-1/\ell}\).
 
-The next theorem should exploit this derivative word together with the
-two-shore high-book weights / private witness moments. A one-turn hollow
-incidence estimate remains insufficient.
+So the remaining long branch is not merely “high-book”: it is simultaneously
+high-book on both shores **and broad in the exact hole derivative**
+\[
+\delta=H_{\rm next}-G_{\rm current}.
+\]
+The next theorem should attack this broad derivative using the actual cubic
+secants, missing-hole endpoints, two-shore scalar weights, or the genuine
+mixed witness word.
 
 ### S6 — generic p-score-unit five-root supplier
 
