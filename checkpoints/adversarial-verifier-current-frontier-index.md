@@ -25,22 +25,18 @@ records and projection order intact.
 | original \(1/(n^4N_gN_h)\) measure through two-transition B09 transform | **SURVIVES** | coefficient is inserted by square root and returned once by Parseval |
 | row-normalized weighted physical cycle extraction | **SURVIVES** | dyadic reciprocal row weight cancels against graph-density denominator |
 | weighted cycle \(L^1\) mass -> B09 quadratic energy by cyclewise orthogonalization | **FALSE** | complete-bipartite model loses \(n^{2k}\) cycle-support factor |
-| weighted cycle extraction + two-transition B09 \(5/p\) -> scalar closure | **OPEN** | must compose at trace/Schatten moment order before cycle expansion |
+| weighted cycle extraction + two-transition B09 \(5/p\) -> scalar closure | **OPEN** | trace order is necessary but shared-projector Parseval still cancels; needs extra pair/center geometry or effective rank |
 | large positive \(HS^2\) -> strong fourth lower | FALSE | flat-rank Fourier matrix saturates \(HS^4/N\) |
 | local bounded fibre -> global scalar bound | FALSE generically | replication/direct-sum/weighted aggregation must be paid |
 
-The signed P0 has therefore moved. The literal moving-denominator placement and
-reciprocal-row provenance are no longer the blockers. The live theorem is a
-moment-order composition:
-\[
-\boxed{
-\text{weighted closed-cycle trace}
-\quad\Longrightarrow\quad
-\text{literal B09 }p^{-1}\text{ gain}
-}
-\]
-without first separating cycles into orthogonal \(L^2\) coefficients or
-squaring outer anchors.
+The signed P0 has therefore moved. Literal moving-denominator placement,
+reciprocal-row provenance and weighted cycle extraction are no longer the
+blockers. The shared graph-gap projector itself gives no net scalar power
+after the complementary port is synthesized. The live theorem must combine
+the correctly ordered closed-word trace with **additional physical
+pair/center geometry or an effective-rank gain**. It must not first separate
+cycles into orthogonal \(L^2\) coefficients, square outer anchors, or count
+the shared projector twice.
 
 ## 2. Prime / decoder frontier
 
