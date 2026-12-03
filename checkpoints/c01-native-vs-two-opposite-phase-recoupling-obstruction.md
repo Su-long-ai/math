@@ -1,35 +1,44 @@
-# C01 checkpoint — native A03 product character is not a vertex-gauge copy of the two-opposite first-B09 phase product
+# C01 checkpoint — native A01 product character is not a vertex-gauge copy of the two-opposite first-B09 phase product
 
-**Status: PROVED exact typing obstruction by a fully generic finite-field witness. Scalar eighth remains OPEN.**
+**Status: CORRECTED / PROVED exact typing obstruction by a fully generic finite-field witness. Scalar eighth remains OPEN.**
 
-The previous C01/C05 interface left one algebraic question:
+**Correction record.** The first version of this checkpoint accidentally computed
+\(W_\square\) from the *cross-switched A02 pair vertices* rather than from
+A01's actual single-record three-code.  That was a pairing error.  The
+strategic conclusion survives, but the formula and finite witness below are
+the corrected ones.  The regression file was corrected in the same commit.
 
-> Is the native A03 product
+The exact question is:
+
+> Is A01's native product
 > \[
-> W_\square=-\xi\zeta
+> W_\square(q,d)
+> =-(A_d-A_q)(B_d-B_q)
 > \]
 > equal to the product of the two opposite first-B09 phases
 > \[
-> \lambda_+\lambda_-
+> \lambda_+(q,d)\lambda_-(q,d)
 > \]
-> up to a separable nonzero factor \(F(q)G(d)\) attached to the two original record vertices?
+> up to a separable nonzero factor \(F(q)G(d)\) attached to the two
+> original record vertices?
 
-If yes, the already-proved same-character two-axis forward Bessel theorem would apply directly to the exact centered native variance.
+If yes, the already-proved same-character two-axis forward Bessel theorem
+would apply directly to the centered native variance.
 
 The answer is **NO**.
 
-On the generic eight-root chart there is no factorization
+There is no identity
 \[
 \boxed{
 W_\square(q,d)
 =
-F(q)G(d)\,\lambda_+(q,d)\lambda_-(q,d)
+F(q)G(d)\lambda_+(q,d)\lambda_-(q,d)
 }
 \tag{1}
 \]
-valid for all physical record pairs.
+on the generic eight-root chart.
 
-Equivalently, the quotient
+Equivalently,
 \[
 \boxed{
 \mathfrak R(q,d)
@@ -39,235 +48,286 @@ Equivalently, the quotient
 }
 \tag{2}
 \]
-is a genuine edge-attached **recoupling scalar**, not a removable vertex gauge.
+is a genuine edge-attached **recoupling scalar**, not a removable vertex
+gauge.
 
-This is the first exact obstruction between the native centered-variance operator and C05's two-axis Bessel kernel.
+---
 
-## 1. Exact coordinates
+## 1. Correct native A01 coordinates
 
 Work with the depressed cubic
 \[
 P(X)=X^3+X
 \]
-over \(\mathbf F_{23}\).
-
-Let a source record be
-\[
-q=(c,c'),
-\qquad
-c=(x,y),\quad c'=(x',y'),
-\]
-with one common nonzero row
-\[
-P(x)-P(y)=P(x')-P(y')=g.
-\]
-Let a target record be
-\[
-d=(d_0,d_1),
-\qquad
-d_0=(u,v),\quad d_1=(u',v'),
-\]
-with
-\[
-P(u)-P(v)=P(u')-P(v')=h.
-\]
-
-C05's two opposite first phases are
-\[
-\lambda_+
-=
-\frac{j_0}{k_0}\frac hg-\frac{k_0}{j_0},
-\qquad
-j_0=x-y,\ k_0=u-v,
-\tag{3}
-\]
-and
-\[
-\lambda_-
-=
-\frac{k_1}{j_1}\frac gh-\frac{j_1}{k_1},
-\qquad
-j_1=x'-y',\ k_1=u'-v'.
-\tag{4}
-\]
-
-The exact B09/A02 eight-root dictionary is
-\[
-U_0=(x,v),\qquad V_0=(y,u),
-\]
-\[
-U_1=(u',y'),\qquad V_1=(v',x').
-\tag{5}
-\]
-
-For the depressed cubic, use
+over \(\mathbf F_{23}\), and put
 \[
 \phi(z)=3z^2.
 \]
-Then A03's two native switching-potential differences are
+
+Write one original conditional record as
 \[
-\xi
-=
-\phi(u')+\phi(y')-\phi(x)-\phi(v),
-\tag{6}
+q=((x,y),(x',y'))
 \]
+with the two chords in the same nonzero first-prime row
 \[
-\zeta
-=
-\phi(v')+\phi(x')-\phi(y)-\phi(u),
-\tag{7}
+P(x)-P(y)=P(x')-P(y')=g.
 \]
-and
+
+Under A01's standard four-root ordering
+\[
+(x,y,z,w)=(x,y,x',y'),
+\]
+the genuine three-code is
 \[
 \boxed{
-W_\square=-\xi\zeta.
+C_q=P(x)+P(y')=P(y)+P(x'),
 }
+\tag{3}
+\]
+\[
+\boxed{
+A_q=\phi(x)+\phi(y'),
+\qquad
+B_q=\phi(y)+\phi(x').
+}
+\tag{4}
+\]
+
+For a target record
+\[
+d=((u,v),(u',v'))
+\]
+in row \(h\),
+\[
+A_d=\phi(u)+\phi(v'),
+\qquad
+B_d=\phi(v)+\phi(u').
+\tag{5}
+\]
+
+Hence the exact native A01 product label is
+\[
+\boxed{
+W_\square(q,d)
+=
+-\Delta A\,\Delta B,
+}
+\tag{6}
+\]
+where
+\[
+\Delta A
+=
+\phi(u)+\phi(v')-\phi(x)-\phi(y'),
+\tag{7}
+\]
+\[
+\Delta B
+=
+\phi(v)+\phi(u')-\phi(y)-\phi(x').
 \tag{8}
 \]
 
-## 2. A generic \(2\times2\) physical witness
+These are the \(\Delta A,\Delta B\) entering the exact nonprincipal
+variance identity
+\[
+\mathcal Q_{\rm np}
+=
+\frac1{p-1}
+\sum_{\chi\ne1,\tau}
+\left|
+\sum_c\chi(c)N_{\tau,c}
+\right|^2.
+\]
 
-Take the two source records
+They must not be replaced by the potentials of the cross-switched A02
+pairing.
+
+---
+
+## 2. The two opposite first-B09 phases
+
+Put
+\[
+j_0=x-y,\qquad j_1=x'-y',
+\]
+\[
+k_0=u-v,\qquad k_1=u'-v'.
+\]
+
+C05 proves
+\[
+\boxed{
+\lambda_+
+=
+\frac{j_0}{k_0}\frac hg-\frac{k_0}{j_0},
+}
+\tag{9}
+\]
+and, on the opposite transition,
+\[
+\boxed{
+\lambda_-
+=
+\frac{k_1}{j_1}\frac gh-\frac{j_1}{k_1}.
+}
+\tag{10}
+\]
+
+Equivalently, with vertex-attached normalized ratios
+\[
+r_i=\frac g{j_i^2},
+\qquad
+s_i=\frac h{k_i^2},
+\]
+\[
+\boxed{
+\lambda_+\lambda_-
+=
+F_0(q)G_0(d)
+(s_0-r_0)(r_1-s_1),
+}
+\tag{11}
+\]
+where
+\[
+F_0(q)=\frac{j_1}{j_0r_0},
+\qquad
+G_0(d)=\frac{k_0}{k_1s_1}.
+\tag{12}
+\]
+
+---
+
+## 3. A fully generic \(2\times2\) physical witness
+
+Take the source records
 \[
 q_1:
 \quad
-g=13,\quad
-c=(12,1),\quad
-c'=(8,19),
-\tag{9}
+g=6,\qquad
+((x,y),(x',y'))=((14,12),(17,9)),
+\tag{13}
 \]
 \[
 q_2:
 \quad
-g=14,\quad
-c=(7,8),\quad
-c'=(3,20),
-\tag{10}
+g=5,\qquad
+((x,y),(x',y'))=((5,2),(14,20)),
+\tag{14}
 \]
-and the two target records
+and the target records
 \[
 d_1:
 \quad
-h=8,\quad
-d_0=(10,21),\quad
-d_1=(17,0),
-\tag{11}
+h=1,\qquad
+((u,v),(u',v'))=((13,19),(15,18)),
+\tag{15}
 \]
 \[
 d_2:
 \quad
-h=15,\quad
-d_0=(0,17),\quad
-d_1=(21,14).
-\tag{12}
+h=17,\qquad
+((u,v),(u',v'))=((3,21),(4,7)).
+\tag{16}
 \]
 
-For every one of the four pairs
-\[
-(q_i,d_j),
-\]
-all eight roots are distinct, all four chord gaps are nonzero, both row
-values are nonzero, both B09 first phases are nonzero, and
-\[
-\xi\zeta\ne0.
-\]
+For each of the four pairs \((q_i,d_j)\):
 
-The exact values are:
+- all eight physical roots are distinct;
+- \(g,h,j_0,j_1,k_0,k_1\) are nonzero;
+- \(\lambda_+,\lambda_-\ne0\);
+- \(\Delta A,\Delta B,W_\square\ne0\).
 
+The exact values in \(\mathbf F_{23}\) are
 \[
-\begin{array}{c|cc|cc|c}
+\begin{array}{c|cc|cc|c|c}
 (i,j)
 &\lambda_+&\lambda_-
-&\xi&\zeta
-&\mathfrak R=W_\square/(\lambda_+\lambda_-)
+&\Delta A&\Delta B
+&W_\square
+&\mathfrak R
 \\ \hline
-(1,1)&11&17&11&4&16\\
-(1,2)&15&1&3&18&1\\
-(2,1)&1&5&22&18&22\\
-(2,2)&5&6&14&9&5
+(1,1)&17&10&4&22&4&3\\
+(1,2)&4&4&10&3&16&1\\
+(2,1)&18&12&20&8&1&18\\
+(2,2)&20&11&3&12&10&22
 \end{array}
-\tag{13}
+\tag{17}
 \]
-in \(\mathbf F_{23}\).
 
 If (1) held, the quotient matrix
 \[
-(\mathfrak R(q_i,d_j))_{i,j}
+\bigl(\mathfrak R(q_i,d_j)\bigr)_{i,j}
 \]
-would have rank one multiplicatively, so necessarily
+would be multiplicatively rank one:
 \[
 \mathfrak R(q_1,d_1)\mathfrak R(q_2,d_2)
 =
 \mathfrak R(q_1,d_2)\mathfrak R(q_2,d_1).
-\tag{14}
+\tag{18}
 \]
 
 But
 \[
-16\cdot5
-\equiv11\pmod{23},
+3\cdot22\equiv20\pmod{23},
 \]
-whereas
+while
 \[
-1\cdot22
-\equiv22\pmod{23}.
+1\cdot18\equiv18\pmod{23}.
 \]
-Thus
+Therefore
 \[
-\boxed{11\ne22\pmod{23},}
-\tag{15}
-\]
-contradicting separability.
-
-Hence (1) is false.
-
-## 3. Structural reason: the two tensors use different pairings
-
-The failure is not accidental.
-
-The native A03 factors are attached to the **crossed A02 pair vertices**
-\[
-(U_0,U_1;V_0,V_1)
-=
-((x,v),(u',y');(y,u),(v',x')).
-\tag{16}
+\boxed{20\ne18\pmod{23}.}
+\tag{19}
 \]
 
-By contrast, C05's two-axis phase product is built from the two original
-record chord axes
+This disproves (1).
+
+---
+
+## 4. Structural meaning
+
+The two quantities use different pairings of the same eight roots.
+
+A01's native three-code is attached to each **original record vertex**
+through
 \[
-((x,y),(x',y')),\qquad
-((u,v),(u',v')).
-\tag{17}
+(x,y')\ \text{and}\ (y,x')
+\]
+on the source, and analogously on the target.
+
+The two opposite first-B09 phases instead compare the two original chord
+axes
+\[
+(x,y)\leftrightarrow(u,v),
+\qquad
+(u',v')\leftrightarrow(x',y').
 \]
 
-Thus the two character arguments are two different recouplings of the same
-eight physical roots.
+Thus passing from \(W_\square\) to
+\(\lambda_+\lambda_-\) is a nontrivial recoupling of the eight-root tensor.
+It is not diagonal conjugation.
 
-The existing statement
+This does not contradict the earlier statement that the native product
+Mellin character and the A03/B09 character are the **same character
+variable**.  It only refutes the stronger shortcut that its argument is the
+product of the two opposite *first-phase arguments* up to vertex units.
 
-> native product character = A03/B09 character
+---
 
-is still correct at the level of the **one physical character variable**.
-What fails is the stronger statement that the native character argument can
-be replaced by the product of the two opposite **first** B09 phase arguments
-using only separable vertex gauges.
+## 5. Correct middle kernel
 
-So there is no contradiction with the earlier character-typing audit.
-
-## 4. Exact corrected factorization target
-
-C05 proves
+From (11),
 \[
-\lambda_+\lambda_-
+W_\square
 =
 F_0(q)G_0(d)
-\,(s_0-r_0)(r_1-s_1),
-\tag{18}
+(s_0-r_0)(r_1-s_1)\mathfrak R(q,d).
+\tag{20}
 \]
-with \(F_0,G_0\) nonzero vertex factors.
 
-Therefore the native character may be written exactly as
+Hence, for the one genuine nonprincipal character,
 \[
 \boxed{
 \chi(W_\square)
@@ -276,77 +336,122 @@ Therefore the native character may be written exactly as
 \chi(s_0-r_0)\chi(r_1-s_1)
 \chi(\mathfrak R(q,d)).
 }
-\tag{19}
+\tag{21}
 \]
 
-The first two factors are removable vertex gauges.
-
-The next three factors show the precise live middle kernel:
+The first two factors are removable vertex gauges.  The true nonseparable
+middle kernel is
 \[
 \boxed{
 K_\chi(q,d)
 =
-\chi(s_0-r_0)\,
-\chi(r_1-s_1)\,
+\chi(s_0-r_0)
+\chi(r_1-s_1)
 \chi(\mathfrak R(q,d)).
 }
-\tag{20}
-\]
-
-The previously proved two-axis forward Bessel theorem controls (20) only
-when the final recoupling factor is absent, or when it can be absorbed into
-a legitimate target-attached orthogonal coordinate.
-
-## 5. Consequence for proof routing
-
-Do **not** claim that c01-same-character-two-axis-forward-bessel already
-bounds the native centered variance.
-
-The exact remaining question is now:
-
-> after fixing a source record \(q\) and retaining the target vertex
-> coordinate \(s_1(d)\), understand the combined one-character label
-> \[
-> \boxed{
-> L_q(d)
-> =
-> (s_0(d)-r_0(q))\,\mathfrak R(q,d).
-> }
-> \tag{21}
-> \]
-
-Indeed the other difference
-\[
-r_1(q)-s_1(d)
-\]
-is a common scalar unit on one \(s_1\)-block.
-
-If one proves the genuine weighted fibre bound
-\[
-\sup_{q,\sigma,\rho}
-\sum_{\substack{d:\ s_1(d)=\sigma\\L_q(d)=\rho}}
-b_d
-\le n^{-1+o(1)},
 \tag{22}
 \]
-then the same one-character Bessel proof goes through verbatim and yields
-the missing forward \(n^{-1+o(1)}\) gain for the **actual native**
-nonprincipal kernel.
 
-This target uses no second character and no edge-label direct sum.
+Therefore the existing same-character two-axis forward Bessel theorem does
+**not** by itself bound the native centered variance.
 
-## 6. Highest-value successor
+---
 
-Compute \(L_q(d)\) explicitly in the eight physical roots and classify its
-fixed-\((q,s_1,L)\) fibre.
+## 6. A useful simplification of the recoupled label
 
-There are two possible outcomes:
+For the forward Bessel proof, fix the source \(q\) and retain the target
+vertex coordinate
+\[
+s_1(d)=\sigma.
+\]
 
-1. **bounded/subpower physical fibre:** combine with the original
-   row-normalized atom mass to prove (22), closing the forward native
-   replication;
-2. **growing fibre:** identify its algebraic component and test it against
-   the A08 linear matching controls.  That component is then the true
-   recoupling obstruction, replacing the false separable typing shortcut.
+On the live block
+\[
+r_1(q)-\sigma\ne0.
+\]
+
+Define
+\[
+L_q(d)
+=
+(s_0(d)-r_0(q))\mathfrak R(q,d).
+\tag{23}
+\]
+
+Using (11)--(12), the \(s_0-r_0\) factor cancels:
+\[
+\boxed{
+L_q(d)
+=
+\frac{
+W_\square(q,d)\,
+j_0r_0\,k_1s_1
+}{
+j_1k_0\,(r_1-s_1)
+}.
+}
+\tag{24}
+\]
+
+Thus, for fixed \(q\) and fixed \(s_1=\sigma\),
+\[
+\boxed{
+L_q(d)
+=
+\mathrm{const}_{q,\sigma}\,
+W_\square(q,d)\,
+\frac{k_1}{k_0}.
+}
+\tag{25}
+\]
+
+This is the exact scalar that replaces the false separable shortcut.
+
+---
+
+## 7. Correct successor
+
+The additive \(\gamma\)-Parseval in the native variance already keeps the
+score difference
+\[
+\tau=C_d-C_q
+\]
+orthogonal.  Therefore, after \(q\) and \(\tau\) are fixed, the target
+three-code score
+\[
+C_d=C_q+\tau
+\]
+is fixed **without any new copy map**.
+
+The next local target should therefore retain this existing vertex
+coordinate and prove a fibre/mass bound for
+\[
+\boxed{
+(q,\ C_d,\ s_1(d),\ L_q(d)).
+}
+\tag{26}
+\]
+
+This is stronger and better typed than fixing only \((q,s_1,L)\).
+
+A sufficient forward estimate is
+\[
+\boxed{
+\sup_{q,D,\sigma,\rho}
+\sum_{\substack{
+d:\ C_d=D,\ s_1(d)=\sigma,\\
+L_q(d)=\rho
+}}
+b_d
+\le n^{-1+o(1)}.
+}
+\tag{27}
+\]
+
+If the physical fibre in (26) is \(M^{o(1)}\), (27) follows immediately
+from the atom bound \(b_d\le n^{-2}\), with room to spare.
+
+If a positive-dimensional component survives, it is the genuine
+recoupling resonance that must be classified next.
 
 No global STATUS.md / HANDOFF.md edit is made.
