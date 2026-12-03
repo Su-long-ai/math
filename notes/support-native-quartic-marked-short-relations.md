@@ -124,3 +124,41 @@ Now put \(H_0=\max(1,\lfloor c_*(\log n/\log\log n)^{1/4}\rfloor)\). In §3 take
  \rho\ll k n^{-1/4}+\exp(-c_1\log n/H_0^4),
 \]
 for a fixed \(c_1>0\). For sufficiently small \(c_*\), this is \(O((\log n)^{-10})\), and the exponent 10 can be replaced by any other fixed constant by reducing \(c_*\). Summing over \(O(H_0^2)\) relations and the ordinary root-scale prime density in prescribed fixed progressions still leaves the original \(\gg n^{-1}\sum_t m_t^2\) positive mass at nearly every \(p,q\). If operating in a specified bank thinner than a fixed progression, the same proof applies provided its logarithmic density loss is bounded by a fixed power of \(\log n\), with \(c_*\) decreased. A statement only of \(n^{-o(1)}\) density would not by itself justify this endpoint growing range.
+
+## 6. Use the already-common low-height axis: square-root logarithmic range and adaptive projective menus
+
+The fourth-root range of §5 spent two high-height interpolation coordinates. The native co-binning already gives a low-height coordinate \(K\bmod q\). Use that coordinate and just **one** projective \(u\)-coordinate on the marked Jacobian, \(\xi_i=u([i]Z)\in\mathbb P^1\), treating the origin as infinity. The image of the rational map
+\[
+ (L,U)\longmapsto (K,\xi_i)\in\mathbb A^1\times\mathbb P^1
+\]
+is dense for every nonzero \(i\): \(K\) is a nonconstant base coordinate and \(u\circ[i]\circ[2]\) is nonconstant on its smooth geometric generic fibre. Degrees are polynomial in \(i\), and the logarithmic height of the exact rational \(\xi_i\) is \(O(i^2\log M)\). This produces a stronger rejection and permits arbitrary comparator-adaptive algebraic menus of bounded height.
+
+**Adaptive statement.** In each actual \(p,t\) pool let every comparator row \(y\) carry a nonzero primitive homogeneous \(G_y(X,Y)\in\mathbb Z[X,Y]\), of degree \(e_y\le E\), encoding candidate projective \(u\)-values. It may depend on \(p,t\), the full current \(A\) or the actual true comparator roots and moments, but must be fixed **before the second bank prime \(q\) is inspected**. The target is one fixed \(i\ne0\), with \(|i|\le H_0\). Allow coefficient logarithmic height at most \(H_G\log M\) uniformly. The forbidden relation on true distinct-\(K\) pairs is
+\[
+ K_x\equiv K_y\bmod q,\qquad G_y(\bar\xi_i(x))=0\bmod q .
+\]
+When \(H_0^2E+H_G\le c_0\log n/\log\log n\) with small fixed \(c_0>0\), all these pairs together can be removed from the positive lower at nearly all typical \(p,q\), for the same logarithmic-density prime banks as in §5. This applies to a single family of comparator-dependent menus, not to an unbounded family of such assignments. Constant \(G_y=1\) offers no candidate; a union of finitely many algebraic candidates can be encoded in their primitive product, with the actual resulting degree and height budget. No factoring modulo \(q\) or degree stability modulo \(q\) is assumed.
+
+To prove the adaptive statement, recall the graph of §3 retaining a single witnessing \(q\) for each true pair and excluding the same few large-bin primes in each pool. Only the interpolation changes. Use \(F(K;X,Y)\) of degree \(\le D\) in \(K\), homogeneous of degree \(d\) in \((X,Y)\), so \(N=(D+1)(d+1)\) independent coefficients, and sample \(R=\lfloor N/(2E)\rfloor\) comparator rows (one may take \(E\ge1\)). Impose exact polynomial identities
+\[
+ F(K_y;X,Y)=G_y(X,Y)Q_y(X,Y)
+\]
+using a separate unknown homogeneous quotient \(Q_y\) of degree \(d-e_y\) for each sample, with repetitions treated as separate sample slots. This gives \(r=R(d+1)\) linear equations and \(N+Z_0\) unknowns, \(Z_0=\sum_{y}(d-e_y+1)\); the dimension slack is \(N-\sum_y e_y\ge N/2\).
+
+Here it is important not to give both classes of unknown coefficients the same box. Put \(U_0=(D+1)\max(1,\max_y|K_y|)^D\), rounded up to an integer, and \(G_0=\max(1,\max_y\|G_y\|_\infty)\). Let the \(F\) coefficients range in \(\{0,\ldots,B_1\}\) and each quotient coefficient in \(\{0,\ldots,B_1 U_0\}\). Outputs have at most \((C B_1 U_0(d+1)G_0)^r\) different vectors, whereas inputs number at least \(B_1^{N+Z_0}U_0^{Z_0}\). Thus choose \(B_1\) with
+\[
+ (N+Z_0-r)\log B_1>(r-Z_0)\log U_0+r\log(C(d+1)G_0).
+\]
+In particular \(\log B_1\ll \log U_0+(d/E)\log(C(d+1)G_0)\). A collision gives a nonzero integral kernel vector, necessarily with \(F\ne0\), since otherwise all \(G_y Q_y=0\) in an integral domain and all quotients are zero. The exact integral quotient identities are valid at every prime; primitiveness ensures the actual supplied \(G_y\) does not become the zero polynomial on reduction. A neighbor sample \(y\) at witnessing \(q\) therefore gives \(q\mid F(K_x;\xi_i(x))\), evaluating the latter in true primitive projective coordinates.
+
+Choose \(d=L E\) for a sufficiently large fixed \(L\), \(D\asymp H_0^2d+(d/E)H_G+1\), and choose \(k\asymp D\) distinct witnessing prime hits to force the evaluated integer to be zero. To see the parameters can be taken in this order, \(\log B_1/\log M\ll D+(d/E)H_G+(d/E)\log(C(d+1))/\log M=O(D)\) with an absolute implicit factor from the displayed pigeonhole inequality (and the fixed bound for the height of \(K\)); target evaluation adds \(O(D+H_0^2d)\). Hence \(k=C_1D\) with \(C_1\) independent of \(L=d/E\) after fixing the constants in \(D\) and the height scales, and \(R\asymp DL/2\ge k\) once \(L\) is large. The pulled-back polynomial is nonzero by density and has polylogarithmic degree. Its height can be arbitrary by the first part of §5. The probability estimate now gives
+\[
+ \rho\ll k n^{-1/4}+\exp\!\left(-c_1\log n/(H_0^2 E+H_G+1)\right).
+\]
+Choose \(c_0\) small relative to the prescribed logarithmic density and any desired inverse log-power. The summation and transfer from §4 then hold on the same source. In particular all \(q\)-independent bounded-complexity algebraic comparator predictions are power-small, even if every row's menu is different.
+
+**Marked-point consequence.** For \([i]\bar Z_x=[j]\bar Z_y\) (or either sign), let \(G_y\) be the primitive linear form defining the true projective \(\xi_j(y)\). Then \(E=1\), \(H_G\ll H_0^2\). Summing over the \(O(H_0^2)\) pairs \((i,j)\) now gives the stronger simultaneous range
+\[
+ 1\le |i|,|j|\le c_*\sqrt{\log n/\log\log n}
+\]
+on nearly all root-scale \(p,q\) of the original hereditary source (thus any fixed power \(<1/2\) of \(\log n\) is admissible). Equality of projective \(u\)-coordinates is slightly stronger than the one signed equality initially requested; on a smooth short Weierstrass fibre it is precisely equality up to sign. For the original unmultipled marked point, the adaptive result allows algebraic menus with total degree and coefficient-height exponent each as large as a suitably small multiple of \(\log n/\log\log n\). Neither statement excludes using a menu chosen after seeing \(q\), nor does it infer that an arbitrary large subgroup or long-coefficient field relation has a short description of the permitted type.
