@@ -62,3 +62,24 @@ For \(c\ne0\), \(R=0\) is impossible over \(\mathbb Q\) because \(3y^2+1\ne0\). 
  q=\big[(c-2h)(2c^2-R)+c h^2\big]/216+2c/R^2 .
 \]
 The last two equations are the \(S^2,S\) coefficients of \(Q_S+N(Y)\). Thus the genuine remaining carrier shapes have a concrete two-equation moduli model in \(c,R,h\); the fixed physical \(\kappa\) rescales as \(\kappa=a^2k,\ T=a^3T_*\). No arithmetic finiteness assertion for this coupled moduli curve is made. The [exact rational symbolic regression](../experiments/check_support_ternary_sextic_trace.py) verifies the coefficient eliminations in §§1–2 and the \(R,q\) formula in §3.
+
+
+## 4. Two further coupled exits and an exact resolvent consequence
+
+Keep \(c\ne0\). The coefficient \(y\) in \(b_1=-3S+y\) cannot vanish over \(\mathbb Q\): after substituting \(y=0\) in the exact \(q\) above, the coefficient of \(S^2\) in \(Q_S+N(Y)\) requires
+\[
+ R^6+2592R^3-186624=0 .
+\]
+Equivalently \(w=4(R/12)^3\) satisfies \(w^2+6w-1=0\), impossible rationally.
+
+If the actual label \(f(Z)-T\) is irreducible, the polynomial \(S=t^3+pt+q\) is an irreducible cubic and its root field is that of \(f(Z)-T\). Thus \(q\ne0\). For the nonpure fixed \(\kappa\ne0\), \(p=0\) makes that field a pure cubic field, with discriminant class \(-3\). Hence \(4\kappa^3+27T^2=3r^2\) for a rational \(r\); its denominator squared divides 3, so \(r\) is integer. The exact nonzero norm
+\[
+ 3(r-3T)(r+3T)=4\kappa^3
+\]
+gives only finitely many such actual \(T\) for fixed \(\kappa\). More generally any supplied exact quadratic discriminant-class menu for these irreducible cubic fields can be paid by the analogous nonzero quadratic norm, but no finite menu for the entire coupled sector is inferred here.
+
+For pure \(\kappa=0\), the same \(p=0\) branch is also impossible over \(\mathbb Q\). In the cubic field at \(S=0\) the form of the root is \(x t+y t^2\) with \(t^3=-q\ne0\). The requirement that its cube is rational forces \(xy=0\) by comparing the \(t,t^2\) components. The first cut gives \(y\ne0\); then \(x=0\), and the coefficient equation of §3 gives \(y=c^3/72\). Under this substitution and \(p=0\), the coefficient of \(S\) in \(Q_S+N(Y)\), after the indicated eliminations, is a nonzero rational constant times
+\[
+ (c^2+12)(5c^6+1728)(c^2-6c+12)(c^2+6c+12),
+\]
+strictly nonzero over the reals. Thus the still-open coupled rational sextic must have \(c,p,q,y\ne0\) in the irreducible-label branch; in the nonpure case \(p=0\) was paid independently of the full moduli classification.
