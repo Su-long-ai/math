@@ -302,3 +302,36 @@ The real witness roots also satisfy the degree-one/two modular word and exact cu
 The operator-norm gain must come from **compatibility across consecutive physical turns**, actual cubic/integer secants, the two-shore scalar-weight cascade, or the mixed witness word. A one-turn hollow incidence theorem cannot supply the target norm.
 
 No scalar-eighth closure is claimed.
+
+
+---
+
+## Addendum — scope correction after consecutive-turn transport
+
+The dense Singer construction above is a countermodel only to a **one-turn**
+hollow-incidence/operator estimate.
+
+For a genuine consecutive private necklace define
+\[
+\eta_i=c_i-H_i-G_i.
+\]
+Then the exact transport gives
+\[
+H_{i+1}-G_i=\eta_i-\eta_{i+1}.
+\]
+
+In the Singer model the complement of \(V\) is only \(\{0\}\), so every
+hollow turn has \(\eta_i=0\). Hence every concatenated turn would force
+\[
+G_i=H_{i+1}.
+\]
+Unique ordered difference representation then identifies the corresponding
+two shore anchor pairs, violating endpoint privacy.
+
+Therefore the Singer model does **not** refute a theorem that genuinely uses
+consecutive-turn transport plus two-roster privacy. The separate
+hole-derivative transport checkpoint records the exact surviving statement.
+
+The valid no-go is narrower and still useful:
+local two-book membership plus one missing corner alone cannot yield the
+desired operator norm.
