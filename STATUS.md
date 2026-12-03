@@ -2560,3 +2560,44 @@ The surviving global obstruction is now even more specific:
 - **positive/CRT order:** obtain a legal gain on the synchronized two-port / broad-native-code zero-integer-curl family.
 
 Neither pure row-translation stability nor one-port label algebraicity can supply the missing power.
+
+
+## 2026-12-03 integrator update — synchronized two-port strictness gate
+
+The unrestricted scalar eighth remains **OPEN**.
+
+A canonical zero-curl CRT source can now be reduced, at constant/subpower loss, to polynomial-size globally root-private synchronized books on two fixed p-rows and one exact nonzero q-level. The exact reduction is in notes/integrator-zero-curl-heavy-strip-inverse.md.
+
+For a K-leaf root-private book, C02 checkpoint 23 can be used deterministically on every ordered triple: the first outer record uses port 1 and the second uses port 2. For fixed ordered outers, the two graph boundary roots are literal roots of those two outer records, hence the varying center sees at most 16 ordered boundary pairs. Therefore
+\[
+\boxed{\Theta_{\mathcal B}\gg K^4}
+\]
+clean common-boundary four-edge B04/B09 words are forced. After dyadic q-row refinement \(N_g\asymp G\), the original reciprocal-row word mass is
+\[
+\Theta_{\mathcal B}^{\rm wt}\gg K^4G^{-8}n^{-o(1)}.
+\]
+Read notes/integrator-crt-strip-to-clean-two-port-theta.md. No further path/gluing or common-boundary extraction theorem is needed.
+
+C01 also closes the projection-order issue on sub-square-root strips. For ordered leaf-pair atoms with genuine labels \((\tau,H,c)\), the legal joint family \((\gamma,\xi_H,\chi)\) has exact nonprincipal variance. In weighted form, with
+\[
+P=\sum_e a_e,\qquad Q=\sum_e a_e^2,\qquad N_{\rm eff}=P^2/Q,
+\]
+one has
+\[
+\mathcal V_{\rm np}\ge Q\left(1-\frac{N_{\rm eff}}{q-1}\right).
+\]
+Thus when \(N_{\rm eff}<q\), the spectral lower survives without a field-size loss, but intrinsically at the pair-\(\ell^2\) scale \(Q\), not the positive linear mass \(P\).
+
+The companion TT* audit shows the current bounded relative-H/native codegree upper is exactly critical-line sharp:
+\[
+\text{lower}\asymp m^2,\qquad \text{upper}\ll M^{o(1)}m^2.
+\]
+Another smaller local fibre cannot create a fixed-power saving.
+
+Current exact P0 is therefore **strictness/stability on the complete synchronized two-port reservoir**. A successful route must use at least one of:
+1. whole-strip algebraic coupling forcing an above-threshold bounded-degree exact carrier, payable by cross-prime incidence;
+2. true scalar-weight concentration making \(Q\) power-large relative to \(P\);
+3. a strict spectral norm estimate for the nonseparable synchronized multi-port kernel, beyond Schur/codegree;
+4. the super-square-root branch \(m\gg q^{1/2}\), treated as a positive exact-carrier/stability concentration.
+
+Do not return to another fixed-h fibre, common-boundary extraction, or bounded TT* codegree theorem.
