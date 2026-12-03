@@ -89,3 +89,26 @@ function qmark(a,b){
  return {r0,sourceAlias:rr(rs[0],r0),S:rs.map(String),q:Q,roots:W.map(a=>a.map(String))};
 })();
 console.log(JSON.stringify({alias}));
+
+const exactAmbient=(()=>{
+ const rr=23, frequencies=[7,11,19],m=x=>(x%rr+rr)%rr;
+ const cubes=new Map;for(let x=0;x<rr;x++)cubes.set(m(x*x*x),x);
+ if(cubes.size!==rr)throw Error("cubic is not bijective");
+ for(let a=0;a<rr;a++)for(let b=0;b<rr;b++)for(let c=0;c<rr;c++){
+  const d=cubes.get(m(a*a*a+b*b*b-c*c*c-5));
+  if(m(a*a*a+b*b*b-c*c*c-d*d*d)!==5)throw Error("wrong fixed residue level");
+ }
+ let checks=0,maxOff=0;
+ for(const z of frequencies)for(let x=0;x<rr;x++)for(let y=0;y<rr;y++){
+  let re=0,im=0;
+  for(let a=0;a<rr;a++){
+   const ph=2*Math.PI*m(z*((x-a)**2-(y-a)**2))/rr;
+   re+=Math.cos(ph);im+=Math.sin(ph);
+  }
+  if(x===y){if(Math.abs(re-rr)+Math.abs(im)>1e-9)throw Error("lost diagonal");}
+  else{maxOff=Math.max(maxOff,Math.hypot(re,im));if(maxOff>1e-9)throw Error("off-diagonal chirp Gram");}
+  checks++;
+ }
+ return {r:rr,types:rr**3,checks,maxOff,exactTrace:"1/"+(rr**3)};
+})();
+console.log(JSON.stringify({exactAmbient}));
