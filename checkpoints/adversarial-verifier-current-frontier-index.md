@@ -121,16 +121,25 @@ without factorizing them into source/target gauges. A valid alternative is an
 arithmetic inverse showing that near-correlation of the two phases forces an
 already-paid characteristic-zero carrier.
 
-### S2 — physical rank-drop classification for the fixed-outer center map
+### S2 — push the fixed-outer \(n^{-1}\) rank-drop cut through the true weights
 
-The legitimate native state \((\tau,Z,Q)\) already contains the center score
-\(C\), and the map \((X,j_1,j_2)\mapsto(C,Z,Q)\) is generically finite.
-Therefore the generic broad-label center codegree is paid. The live task is
-only the bounded-degree Jacobian critical locus \(\mathfrak J=0\), plus the
-standard denominator/role-degenerate charts. Prove that polynomial physical
-mass cannot concentrate there, or charge a rich critical component to an
-already-paid characteristic-zero carrier; do not lift a modular critical
-equation to an integer equation for free.
+The legal state \((\tau,Z,Q)\) already contains the center score, and the
+center map is generically finite. The remaining Jacobian critical locus is
+not merely a vague algebraic exception anymore: after clearing denominators
+the universal Jacobian numerator is a fixed nonzero polynomial in the seven
+actual root variables. Weighted Schwartz--Zippel gives
+\[
+\boxed{
+\#\{\text{raw physical rank-drop tuples}\}
+\ll_P(1+M/p)n^6.
+}
+\]
+At the historical critical scale \(p\asymp M\asymp n^2\), this is one full
+\(n^{-1}\) power below the \(n^7\) raw ambient.
+
+The live task is therefore to transport that raw occupancy saving through
+the exact reciprocal-row / outer-record weights. Do not exactify the modular
+Jacobian equation; it is unnecessary.
 
 ### S3 — old-prime effective-rank theorem
 
