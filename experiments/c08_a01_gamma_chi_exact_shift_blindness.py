@@ -166,3 +166,26 @@ assert b09_E == b09_F == ((28, 31, 10), (14, 24, 28))
 print("paired_b09_labels", b09_E)
 print("paired_b09_exact_shifts", dTE, dTF)
 print("paired_b09_quotient_exact_shift_blindness=PASS")
+
+
+# Literal B04/C04 graph voltage DOES distinguish the paired-B09 blindness fixture.
+def graph_voltage(record_q, record_d):
+    x, y, z, w0 = record_q["roots"]
+    a, b, c, d0 = record_d["roots"]
+    g = record_q["row"]
+    h = record_d["row"]
+    den1 = ((x-y) - (a-b)) % p
+    den2 = ((z-w0) - (c-d0)) % p
+    assert den1 and den2
+    W1 = ((a-x) * (g-h)) % p * pow(den1, -1, p) % p
+    W2 = ((c-z) * (g-h)) % p * pow(den2, -1, p) % p
+    return (W1-W2) % p
+
+H_E = graph_voltage(qE, dE)
+H_F = graph_voltage(qF, dF)
+assert H_E == 27
+assert H_F == 20 == (-H_E) % p
+assert H_E != H_F
+
+print("literal_graph_voltages", H_E, H_F)
+print("graph_voltage_separates_exact_shift_blindness_fixture=PASS")
