@@ -42,3 +42,17 @@ Substitute into the score equation \( (S^3+3S)/4+Z^3+(3/4)(a^2 S+b^2 Z)W^2-LW^3=
 If there are no opposite pairs, the affine bound supplies at most two nodes, and at most one for three pairwise distinct shifts. Exactly one opposite pair makes the three components distinct, hence at most one affine plus one infinity node. Two opposite pairs force a permutation of \((a,a,-a)\) or its negative. Singleton \(A=a^3\) then gives \(B=0\); \(A=-a^3,B=2a^3\) has quadratic discriminant \(73a^6\) and no rational \(r\). Thus in that case there are precisely two infinity nodes and no affine nodes. By adjunction the complete intersection has arithmetic genus four, proving the geometric genus statements.
 
 For fixed normalized \(u\) and normalized ratio of \(L\) to the cube of its common scale, the resulting genus-\(\ge2\) curve has only finitely many rational points by Faltings, so simply scaling one such parameter pair cannot generate an unbounded multiplicity. No height-uniform genus-\(\ge2\) bound is inferred from that theorem, and no physical shift compression is inferred from scalar equality.
+
+## Rational denominator forces a stronger smooth short-shift window
+
+Let \(H=\max_i|u_i|\) be the **actual** absolute shift size (not primitive direction height). At any affine node with integral \(L\), write \(t=a/b\) with coprime integers \(a,b\), \(ab\ne0\). Set \(U=a^2(3a^2+b^2)\), \(V=b^2(a^2+3b^2)\), \(e=\gcd(U,V)\). Then \(e\mid12\): an odd common prime dividing one of \(a,b\) can only be \(3\), with valuation at most one in the other factor; an odd prime dividing neither cannot divide both \(3a^2+b^2,a^2+3b^2\) since their determinant is \(8\); at 2, only odd \(a,b\) contribute and both factors then have valuation exactly two. As \(B/A=-U/V\), write \(A=\ell V/e\), \(B=-\ell U/e\) for \(\ell\in\mathbf Z\setminus\{0\}\). The exact second formula for \(L\) becomes
+\[
+ 8L=\frac{\ell(a^2-b^2)^3}{e a b}.
+\]
+Since \(\gcd(ab,a^2-b^2)=1\), integrality of \(L\) gives \(ab\mid\ell\). If \(Z=\max(|a|,|b|)\), then \(\max(|A|,|B|)\gg |\ell|Z^4\gg Z^5\), whence \(Z\ll H^{3/5}\). Using \(T=|a/b|+|b/a|\ll Z\) from the preceding identity for \(|L/C|\), we obtain
+\[
+ \boxed{\ L\ll H^{18/5}\quad\text{at an affine singularity.}\ }
+\]
+At a macro level \(L\asymp M^3\), all truly short shifts \(H=o(M^{5/6})\) therefore have no affine singularities; unless there is an opposite pair they give smooth genus-four shift sections. Infinity singularities are exactly the explicit nodes above.
+
+There is also a scale-free balance test. For a genuine positive shift \(L\ge\max(|A|,|B|)\), since each is a subtotal of signed displacement cubes and \(L\) is at least the sum of positive (or negative absolute) displacement cubes by either endpoint. If \(r\ge1\), then \(|L/B|=(r-1)^3/[8r^{3/2}(3r+1)]<\sqrt r/24\); hence \(r>576\) and \(|B/A|=f(r)>1720\). For \(r\le1\) interchange the groups. An affine node cannot occur unless its two cube subtotals are so unbalanced. Neither exclusion is a substitute for a uniform integral-point estimate on the smooth genus-four curves.
