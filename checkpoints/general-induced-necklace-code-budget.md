@@ -325,6 +325,53 @@ Do not identify this score-level hole derivative with C02's raw ordinary
 defect (h-h').
 
 
+
+
+### B10. Exact derivative scalar-convolution ledger
+
+Commit `ed699d3414307dd0fc7e0504d67f8765a4b294e9`.
+
+Because
+[
+delta_i=H_{i+1}-G_i
+]
+is the difference of two genuine shore secants, fixing one exact
+(delta_i) has at most
+[
+R_{delta_i}=sum_Hr(H)r(H-delta_i)
+]
+independent ordered root-pair realizations.  After forgetting only the
+adjacent-root compatibility, one obtains the exact original-weight upper
+[
+mathcal I_{ell,mathcal D}^{m priv}(U)
+le
+n^2
+sum_{substack{delta_iinmathcal D\sum_idelta_i=0}}
+prod_iR_{delta_i}.
+]
+
+Combining this pointwise with the canonical (X)-roster encoding gives
+[
+mathcal I_{ell,mathcal D}^{m priv}(U)
+le
+n^2
+sum_{substack{delta_iinmathcal D\sum_idelta_i=0}}
+min!left(n^ell,prod_iR_{delta_i}ight).
+]
+
+If all physical compatibility is discarded, the unrestricted weighted
+zero-sum sum is
+[
+(R^{*ell})(0)
+=
+int_{mathbb T}left|sum_{ain A}e(alpha P(a))ight|^{4ell},dalpha.
+]
+Thus a proof that simply sums the (R_{delta_i}) weights has collapsed the
+problem to the too-large one-phase cubic moment.  The next saving must be a
+**restricted convolution** estimate retaining high rooted-book products,
+actual root-cycle compatibility, and the full-support holes.
+
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
