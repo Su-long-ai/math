@@ -2,7 +2,7 @@
 
 **Issue:** #23  
 **Branch:** \`research/c02-projected-fiber-energy\`  
-**Status:** PROVED center-pair-retained strictness on the canonical CRT two-port reservoir. Scalar eighth remains OPEN at the remaining native-\(\tau\) center-pair synthesis.
+**Status:** PROVED center-pair-retained strictness on the canonical CRT two-port reservoir. Scalar eighth remains OPEN at the signed-lower / center-pair synthesis interface.
 
 Main now supplies a canonical root-private same-level strip
 \[
@@ -383,70 +383,110 @@ while the scalar later synthesizes those center-pair components. Declaring this 
 
 ---
 
-## 8. Native \(\tau\) identifies the exact remaining synthesis
+## 8. Projection-order correction: native \(\tau\) is not yet a free direct sum here
 
-The latest checkpoint \`c02-heavy-strip-native-shift-matching-removes-sqrt-threshold.md\` proves that every strip leaf has distinct
+The latest C02 checkpoint
 \[
-C(R_j)=j.
+\texttt{c02-heavy-strip-native-shift-matching-removes-sqrt-threshold.md}
 \]
-For the center pair put
+proves an important fact on the **original q-native leaf-pair transform**:
+
+- every strip leaf has distinct \(C(R_j)=j\);
+- for fixed
+  \[
+  \tau_{r,r'}=C(R_{r'})-C(R_r),
+  \]
+  the center-pair relation is a directed matching;
+- \(\tau\) is seen by the genuine native additive frequency \(\gamma\).
+
+However, the present checkpoint uses the later physical two-port word label
 \[
-\tau_{r,r'}=C(R_{r'})-C(R_r).
+(H,\nu)
+\]
+built from B04 voltage and the one-character B09 phase on crossed transitions.
+
+These two transforms are not automatically the same Hilbert direct sum.
+
+In particular, the valid native identity
+\[
+\frac1q\sum_\gamma e_q(\gamma(\tau-\tau'))
+=
+1_{\tau=\tau'}
+\]
+does **not** by itself license inserting a \(\tau\)-projector after the positive CRT-to-two-port amplification.  Doing so without a proof that the original \(\gamma\) survives through the amplification would repeat the projection-order error already excluded elsewhere.
+
+Therefore the only unconditional conclusion here is the center-pair-retained estimate
+\[
+\mathcal E_{\rm cp}
+\le
+M^{o(1)}K^{-1}\mathcal B_{\rm cp}.
 \tag{30}
 \]
 
-For each fixed \(\tau\), this relation is a directed matching: given \(r\), there is at most one \(r'\), and conversely. Moreover \(\tau\) is already seen by the genuine additive native frequency \(\gamma\).
-
-So after the legal \(\tau\)-resolution the remaining synthesis is
-\[
-\boxed{
-\sigma_\tau
-=
-\sum_{(r,r'):\tau_{r,r'}=\tau}\sigma_{r,r'}.
-}
-\tag{31}
-\]
-
-A fixed \(\tau\)-matching has at most \(K\) edges, hence crude Cauchy gives
-\[
-\boxed{
-\sum_\tau\|\sigma_\tau\|_2^2
-\le
-K
-\sum_{r\ne r'}\|\sigma_{r,r'}\|_2^2.
-}
-\tag{32}
-\]
-
-Equation (32) costs exactly the \(K\) gained in (28). Therefore the new theorem plus black-box matching Cauchy lands exactly on the critical line, not below it.
-
-This sharply localizes the remaining obstruction.
+The deterministic matching property of \(\tau\) remains a promising decoration for the successor, but no orthogonality across \(\tau\) is claimed in this checkpoint.
 
 ---
 
-## 9. Updated strictness frontier
+## 9. Exact interface with the current native heavy-strip lower
 
-The canonical synchronized two-port residual is now
+The newest native all-strip theorem gives a legal signed lower in the original joint variables
+\[
+(\tau,H_{\rm nat},c)
+\]
+with spectral family
+\[
+(\gamma,\xi_H,\chi).
+\]
+
+The present strictness theorem gives a positive collision upper in the physical two-port word variables
+\[
+(H_{\rm B04},\nu_{\rm B09})
+\]
+after the complete CRT-strip-to-two-port amplification.
+
+The next bridge must therefore prove one of the following **before** these results can be multiplied:
+
+1. **native-retained amplification:** repeat the deterministic all-triple two-port amplification while keeping the original \((\tau,c)\) character factor as a genuine atom phase, and identify the resulting relative word coordinate without replacing it by B09;
+
+2. **common physical kernel:** show that the actual signed TT* kernel used by the native heavy-strip lower factors through the same center-pair Cartesian two-port convolution of Sections 1--6;
+
+3. **positive inverse:** if neither signed placement survives, use near saturation of the center-pair synthesis to force an exact bounded-degree carrier and pay it by the existing cross-prime incidence theorem.
+
+What is **not** allowed is to identify the native product character with the B09 quotient phase; the existing typing no-go against that substitution remains in force.
+
+---
+
+## 10. Updated strictness frontier
+
+The durable result is
 \[
 \boxed{
-\text{root-private strip}
-\to
-\text{center-pair Cartesian convolution}
-\to
-K^{-1+o(1)}\text{ relative-label saving}
-\to
-\text{one native-}\tau\text{ matching synthesis}.
+\text{complete root-private two-port reservoir}
+\Longrightarrow
+K^{-1+o(1)}
+\text{ center-pair-retained relative-label collision saving}.
 }
 \]
 
-Everything before the last arrow is paid.
+This is a real synchronized multi-port strictness mechanism beyond bounded local codegree.
+
+The unresolved proof-order interface is now:
+\[
+\boxed{
+\text{native signed lower}
+\quad\longleftrightarrow\quad
+\text{two-port strict collision}
+\quad+\quad
+\text{center-pair synthesis}.
+}
+\]
 
 Highest-value successors:
 
-1. prove a strict matching-frame norm for the actual signed kernel \(\chi(\nu)e_q(\xi H)\) on (31);
-2. show near equality in (32) forces a bounded-degree exact carrier above the existing cross-prime richness threshold;
-3. build a fully physical curve-poor synchronized model saturating both (28) and (32), which would kill this signed route cleanly.
+1. carry the actual native \((\tau,c)\) phase through the all-triple two-port map without introducing a second spectral copy;
+2. derive the corresponding center-pair convolution theorem directly for the native product / literal graph-voltage kernel;
+3. if the synthesis remains critical, classify its near-extremizers and route any rich exact carrier to cross-prime incidence.
 
-Do not reopen fixed-\(h\) fibres, another bounded TT* codegree theorem, one-port Sidon geometry, or a second character/projector.
+Do not reopen fixed-\(h\) fibres, another bounded TT* codegree theorem, one-port Sidon geometry, or any native-product/B09 phase identification.
 
 No global STATUS/HANDOFF edit is made.
