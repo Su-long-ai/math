@@ -1,4 +1,51 @@
-# Current main continuation — 2026-12-03
+# Current main continuation — 2026-12-04
+
+**Start here:** [checkpoints/main-integrator-synthesis-2026-12-04.md](checkpoints/main-integrator-synthesis-2026-12-04.md), then [checkpoints/adversarial-verifier-current-frontier-index.md](checkpoints/adversarial-verifier-current-frontier-index.md). The unrestricted scalar eighth remains **OPEN**.
+
+### P0 — signed weighted carrier
+
+Do not spend time on another moving-denominator identity, C02 role-mask audit, opposite-B09-character placement, or exact-level placement: those are now typed. On a genuine closed physical word/cycle carrier, the full two-transition literal B09 transform has normalized \(5M^{o(1)}/p\) energy gain while retaining \(1/(n^4N_gN_h)\) exactly once. The missing theorem is:
+
+\[
+\boxed{\text{extract a polynomial fraction of the original reciprocal-row weighted bad mass into genuine closed words/cycles}}
+\]
+
+before any outer-anchor square / fan-load collapse. If this fails, retain the resulting fixed-outer broad family in exact \(S(r)\) and joint \((Z,Q)\) labels and attack it arithmetically.
+
+### P0 — private \(C_4\)
+
+Use the switch-closed minimal bad core. The surviving object simultaneously has:
+
+- \(R_{t_0}\asymp U,\ R_{t_1},R_{t_2}\ge U\);
+- fixed-\((t_0,t_1,t_2)\) hollow fibre \(M^{o(1)}n^2\);
+- six high pairwise scalar differences on any high-multiplicity triple;
+- six rooted proper books \(>M^{-o(1)}U/\sqrt n\).
+
+The next theorem must couple the **six-scalar high-\(R\) clique** to the **six broad rooted books**. Another one-book cap or one extra switch is not the bottleneck.
+
+### P0 — long private necklaces
+
+The book-light sector is already paid at the exact target scale. Work only on the two-shore high-book sector. Each long turn has
+\[
+c_i,c_i-H_i,c_i-G_i\in V,\qquad c_i-H_i-G_i\notin V,\qquad
+c_{i+1}=c_i-H_i+G_{i+1},
+\]
+with \(c_i\) lying in two genuine rooted proper books. A reusable target is a physical hollow-transition operator \(\mathcal H_U\) with
+\[
+\|\mathcal H_U\|_{HS}^2\ll M^{o(1)}nU^2,\qquad
+\|\mathcal H_U\|\ll M^{o(1)}(U/n)^2.
+\]
+These two bounds would close every fixed \(2\ell\) by Schatten interpolation. They are targets, not proved facts.
+
+### P1 — generic five-root supplier
+
+The \(p\)-active historical strip is paid. On the generic score-unit strip, seek a prefix-visible low-height exact selector carrying several genuine prime factors, or a second measurement with the exact-score diagonal removed. Do not iterate the same transverse Cauchy and do not treat answer-selected primes as prefix-known.
+
+### Hard no-go list
+
+Do not multiply separate numerator/denominator operator bounds; do not identify the A02 reciprocal-\(\Delta\Sigma\) quotient with literal B09 holonomies by vertex gauges; do not count the same A02 quotient once additively and once Mellin-wise as an independent saving; do not upgrade positive \(HS^2\) to a strong fourth lower without effective-rank control; do not count the small-\(q\) mixed-word congruences as a second \(q^{-2}\) gain.
+
+---
 
 **Next proof entry, 2026-12-03:** read [the current same-root index](checkpoints/bare-resultant-and-true-companion-same-edge-index.md) before using the older bullets. Continue on the heavy genuine private-rectangle/long-cycle count or on a true original-weight supplier, not by assuming a raw moment menu from one clean divisor. The first five true roots admit a polynomial-size obstruction even at \(M\asymp n^2\); the two independent CP20 outer records must not be identified. Positive original CRT recovery and true three-matching reorientation are scoped terminals, not the main theorem.
 
