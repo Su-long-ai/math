@@ -38,4 +38,35 @@ Here \(L'\) is a rational rescaling by a cube. If \(v=0\), then \(h^3\in\overlin
 \[
  10935c^8-18360c^6+9936c^4-1152c^2-256=0.
 \]
-See [the exact regression](../experiments/ternary_noncube_sextic_v0.py). No rational root is possible: the leading coefficient is a 7-unit, so a rational root has 7-integral denominator, but no residue mod 7 is a root. For \(v\ne0\) this exact reduction by itself does not exclude rational parameters; in particular checks over small finite fields of an integral reduction alone do not bound rational denominators. This is a genuine scope cut, not global closure.
+See [the exact regression](../experiments/ternary_noncube_sextic_v0.py). No rational root is possible: the leading coefficient is a 7-unit, so a rational root has 7-integral denominator, but no residue mod 7 is a root. For \(v\ne0\) use the full elimination below; a direct small-field check in the initial variables would not bound rational denominators.
+
+## Closure of \(v\ne0\) and the bounded-degree consequence
+
+The separate [exact regression](../experiments/ternary_noncube_sextic_v_nonzero.py) closes the other branch. Its arithmetic is over \(\mathbf Q\) until the final univariate test; there is no assumption that the original parameters are \(11\)-integral.
+
+Substitute \(t=vT\), \(S=v^3 s\), \(h=v^5 h_1\), \(B_0=v^6 B_1\) in the final normal form. Relabel scaled coefficients and then \(T\) as \(t\). This gives
+\[
+s=6t^3+bt+c,\quad h_1=-18t^5+\cdots,\quad B_1=s^2+us+h_1+w,\quad
+4h_1^3+3sB_1^2+\lambda s^3=4L_1
+\]
+with \(\lambda=v^{-6}\ne0\) and \(L_1\ne0\). Put \(k=c+u\), \(\beta=b/6,\gamma=(s-c)/6\). Comparison of the top five coefficients in the last identity gives \(H=h_1+s/4=A(s)t+B(s)(t^2+2\beta/3)\) in the cubic field \(\mathbf Q(s)[t]/(t^3+\beta t-\gamma)\), where
+\[
+A=s+k/3+b^2/18-7/216,\qquad B=-3s+b/3-2k+5/18.
+\]
+As \(h_1\) has pole order five at infinity it is not in \(\mathbf Q(s)\), and hence \(H\)'s minimal polynomial is genuinely cubic. In this field the characteristic polynomial is \(H^3+Q_1H-Q_0\), with
+\[
+Q_1=(3A^2\beta-9AB\gamma-B^2\beta^2)/3,\quad
+Q_0=(27A^3\gamma+18A^2B\beta^2-27AB^2\beta\gamma+2B^3\beta^3+27B^3\gamma^2)/27 .
+\]
+The exact input relation after replacing \(h_1\) by \(H-s/4\), with \(R=s^2+(u-1/4)s+w\), gives the coefficient identities
+\[
+R_1=(3/16)s^2+(3/2)sR-Q_1=0,\qquad
+R_2=3sR^2+(\lambda-1/16)s^3-4L_1+4Q_0=0 .
+\]
+The regression verifies the leading reconstruction, the cubic resultant, and the following small exact elimination.
+
+* If \(b=0\), then \(R_1(0)=c(36k-5)(72k-7)/7776\). On \(c=0\) the positive-degree coefficient relations force \(\lambda=0\); on each of \(k=5/36,7/72\) those relations and \(R_1=0\) give the unit ideal. Here forcing \(\lambda=0\) suffices independently of the zero-degree relation determining \(L_1\).
+* If \(b\ne0\), then \(R_1(0)=0\) forces \(A(0),B(0)\) either both nonzero or both zero. In the latter case \(s\mid h_1\) and \(L_1=0\), impossible. Write \(j=A(0)/B(0)\ne0\); then \(c=b^2/(54j)-bj/3\) and \(A(0)+B(0)/6=(2b+1)^2/72\). If \(j=-1/6\) this forces \(b=-1/2\); eliminating \(w\) by the coefficient of \(s\) in \(R_1\), the coefficients of \(s,s^2\) in \(R_2\) have gcd \((k-1/18)^2\) up to a constant. But then \(A(0)=B(0)=0\).
+* In the generic branch \(j\ne-1/6\), necessarily \(b\ne-1/2\). Solve \(A(0)=jB(0)\) for \(k\), and the coefficient of \(s\) in \(R_1\) for \(w\). Insert these and the expression for \(c\) into the \(s,s^2\) coefficients of \(R_2\). Strip powers of the known nonzero \(2b+1\); the resultant in \(j\) is a nonzero rational constant times \(b^{14}(2b+1)^{16}P_{20}(b)\). The primitive degree-20 factor has \(11\)-unit leading coefficient and no residue root modulo \(11\), both shown by the regression. Any rational root would be \(11\)-integral by the rational root theorem, a contradiction.
+
+This proves there is no positive one-place rational degree-six curve on a pure noncube level. In combination with height-uniform multipole counting and the Picard degree restriction, every specified geometric rational carrier of degree at most eight is now \(O_\epsilon(M^\epsilon)\) on physical positive triple points. The next geometric rational case is degree nine (a cubic section); the smooth genus-one plane remainder and an arbitrary unstructured true hub remain open.
