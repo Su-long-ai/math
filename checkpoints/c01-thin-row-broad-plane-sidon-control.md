@@ -1,244 +1,284 @@
 # C01 checkpoint — thin original rows and two broad pair-score planes are physically compatible
 
-**Status: PROVED control family / no-go for any purely positive row-size closure of the four-state remainder. Scalar eighth remains OPEN.**
+**Status: CORRECTED / PROVED control family. Scalar eighth remains OPEN.**
 
-The current four-state MPSS transfer closes every dyadic score-plane pair except the corner
+This file corrects the first construction in commit `020f1e2`.
+That version reused the same Sidon set (B) in both reflected blocks
+(R-B) and (T-B). Then
 [
-GG' < J^{3/13},
+(T-b)-(R-b)=T-R
 ]
-where (G,G') are the original A01 score-row populations and (Hge J) are the two alternate pair-score-plane occupancies.
+for every (bin B), so the nonzero row (T-R) had multiplicity
+(asymp |B|). The claimed uniform bound (N_g=O(1)) did not hold.
 
-A tempting shortcut would be to prove that two broad alternate score planes force at least one original row population to be large.
-
-That statement is false even on an actual critical pure-cubic first-prime core.
-
-There are arbitrarily large physical score sets (S=P(A)subsetmathbf F_p) with
-[
-oxed{max_{g
-e0}N_g=O(1)}
-	ag{1}
-]
-but with two distinct pair-score values (C
-e D) satisfying
-[
-oxed{d_C,d_Dasymp |S|.}
-	ag{2}
-]
-Here
-[
-N_g=#{(a,a-g)in S^2},
-qquad
-d_C=#{(a,b)in S^2:a+b=C}.
-]
-
-Because the A01 pair code ((C,Phi)) has fibre at most six, the corresponding two potential sets also have cardinality (asymp n).
-
-Thus the exact residual regime
-[
-G,G'=O(1),qquad H,Jasymp n
-]
-is physically realizable at (pasymp n^2). The factor (J^{6/13}) left by the positive MPSS envelope cannot be removed by another positive row-population inequality.
-
-The remaining theorem must use the signed nonprincipal Mellin mode, the negative rank-one correction, or another genuinely nonseparable physical phase.
+The control-family conclusion itself survives after one necessary repair:
+use **two disjoint halves of one larger Sidon set** for the two broad
+pair-score planes.
 
 ---
 
-## 1. Sidon score core
+## 1. Corrected Sidon score core
 
-Let (Bsubsetmathbf Z) be a Sidon set of size (m) contained in an interval of length (O(m^2)). This is the same classical input already used in the A01 static row-kernel sharpness construction.
-
-Choose two integer shifts (R,T), separated by a sufficiently large fixed multiple of the diameter of (B), and put
+Let
 [
-S=Bcup(R-B)cup(T-B).
-	ag{3}
+B=B_1sqcup B_2subsetmathbf Z
+]
+be a Sidon set of size (2m), split into two disjoint subsets
+[
+|B_1|=|B_2|=m,
+]
+and contained in an interval of length (O(m^2)).
+
+Choose two large separated shifts (R,T), and define
+[
+oxed{
+S
+=
+B_1cup B_2cup(R-B_1)cup(T-B_2).
+}
+	ag{1}
 ]
 
-Choose a prime
+Take the shifts far enough apart that these four blocks are disjoint and,
+after choosing
 [
-pequiv2pmod3,qquad pasymp m^2
+pequiv2pmod3,qquad pasymp m^2,
 ]
-large enough that all three blocks and all their pairwise differences embed without modular wraparound.
+all relevant sums and differences embed without modular wraparound.
 
 Then
 [
-|S|=3m+O(1)=:n.
+|S|=4m=:n.
 ]
 
-Because the cube map is a permutation of (mathbf F_p), the score set (S) is realized by an actual pure-cubic root core
+Because the cube map is a permutation of (mathbf F_p), this score set is
+realized by an actual pure-cubic first-prime root core
 [
-A={xinmathbf F_p:x^3in S}.
+A={xinmathbf F_p:x^3in S},
 ]
-Taking standard representatives places it in the critical-height regime (Masymp pasymp n^2).
+at the critical scale
+[
+pasymp n^2.
+]
 
 ---
 
-## 2. Every nonzero original score row has bounded population
+## 2. Every nonzero original row is bounded
 
-Each block in (3) has the form
+Every block in (1) is of the form
 [
-epsilon B+ho,qquad epsilonin{pm1}.
+epsilon B_i+ho,
+qquad
+epsilonin{pm1},
+quad
+iin{1,2}.
 ]
 
-Fix two block types and a nonzero difference (g). A representation
-[
-(epsilon b+ho)-(epsilon'b'+ho')=g
-]
-reduces, after subtracting the fixed shift, to either a prescribed difference (b-b') or a prescribed sum (b+b'), up to sign.
+Fix two ordered block types and one nonzero score difference (g).
+After removing the fixed block shift, the equation is one of
 
-The Sidon property gives (O(1)) ordered solutions in either case. There are only nine ordered block pairs. Therefore
+[
+b-b'=d,
+qquad
+b+b'=d,
+]
+with (b,b'in B).
+
+For a Sidon set:
+
+- every nonzero difference has (O(1)) ordered representations;
+- every prescribed sum has (O(1)) ordered representations.
+
+The only dangerous high-multiplicity case would be the **zero internal
+difference**
+[
+b-b'=0
+]
+inside two equally oriented translated copies of the same underlying
+elements.
+
+That is exactly what the incorrect construction allowed between
+(R-B) and (T-B).
+
+In the corrected construction, the only two distinct negative translated
+blocks are
+[
+R-B_1,qquad T-B_2,
+]
+and (B_1cap B_2=arnothing). Therefore (b=b') is impossible across
+those blocks.
+
+Inside one block, zero internal difference produces only the actual score
+difference (g=0), which is outside the nonzero-row claim.
+
+Since there are only sixteen ordered block pairs,
 [
 oxed{
-N_g=|Scap(S+g)|le C_0
+max_{g
+e0}N_g=O(1).
 }
-	ag{4}
+	ag{2}
 ]
-for every (g
-e0), with an absolute (C_0).
 
-Hence every nonzero A01 conditional row lies in a constant dyadic row bin:
+Thus every nonzero original A01 row lies in a constant dyadic bin:
 [
 G,G'=O(1).
 ]
 
 ---
 
-## 3. Two distinct broad pair-score planes
+## 3. Two broad alternate pair-score planes remain
 
-For every (bin B),
+For every (bin B_1),
 [
 b+(R-b)=R.
 ]
-Both ordered orientations occur, so
+Both orientations occur, so
 [
-d_Rge2m-O(1).
+d_Rge2m=rac n2.
 ]
 
-Likewise
+Likewise, for (bin B_2),
 [
-b+(T-b)=T
+b+(T-b)=T,
 ]
-gives
+and
 [
-d_Tge2m-O(1).
+d_Tge2m=rac n2.
 ]
 
-Since (R
-e T),
+Hence
 [
 oxed{
-d_R,d_Tasymp n.
+d_R,d_Tasymp n
 }
-	ag{5}
+	ag{3}
 ]
+for two distinct pair-score planes (R
+e T), while all nonzero original
+difference rows remain (O(1)).
 
-Thus two distinct alternate score planes are simultaneously broad while all original difference rows remain bounded. The switching difference (	au=T-R) is nonzero.
+This is precisely the dyadic regime
+[
+H,Jasymp n,qquad G,G'=O(1)
+]
+left open by the positive MPSS estimate.
 
 ---
 
-## 4. The potential coordinates are broad as well
+## 4. Potential coordinates are broad
 
-On the A01 injective first-prime core, the ordered pair code
+The A01 pair code
 [
 Ulongmapsto(T(U),Phi(U))
 ]
-has fibre at most six.
+has fibre at most six on the cleaned first-prime core.
 
-Therefore the (d_Rasymp n) ordered pair representations of (R) occupy at least (d_R/6asymp n) distinct potential values. The same holds for (T).
-
-If
-[
-S_R^Phi={Phi(U):T(U)=R},
-qquad
-S_T^Phi={Phi(U):T(U)=T},
-]
-then
+Therefore the (asymp n) ordered pair representations in each of the two
+planes occupy (asymp n) distinct potential values:
 [
 oxed{
 |S_R^Phi|,|S_T^Phi|asymp n.
 }
+	ag{4}
+]
+
+So the two alternate potential planes really are broad in the corrected
+physical family.
+
+---
+
+## 5. Conditional-state support is dense inside each broad plane
+
+Take two ordered pair vertices (U,V) with the same pair score (R).
+Equality of their pair scores implies that the two physical chords obtained
+from the alternate pairing lie in one common original score row (g).
+
+Except for (U=V), this row is nonzero.
+
+By (2),
+[
+N_g=O(1),
+]
+so every such conditional state has genuine base weight
+[
+rac1{n^2N_g}asymprac1{n^2}.
+	ag{5}
+]
+
+Thus the physical conditional support in the (R)-plane is
+constant-factor comparable to the full off-diagonal Cartesian product of
+its pair representations. The same holds in the (T)-plane.
+
+Therefore no polynomial gain can come merely from the reciprocal original
+row weights.
+
+---
+
+## 6. Signed remainder
+
+Let
+[
+X=S_R^Phi,qquad Y=S_T^Phi.
+]
+
+In the equal-weight Cartesian model, for nonprincipal multiplicative
+character (chi),
+[
+sum_{substack{A,Bin X\A',B'in Y}}
+chi!left((A'-A)(B'-B)ight)
+=
+left(
+sum_{Ain X, A'in Y}chi(A'-A)
+ight)^2.
 	ag{6}
 ]
 
-Thus the MPSS parameters really can satisfy (H,Jasymp n) in the same physical example for which (G,G'=O(1)).
-
----
-
-## 5. The conditional state support is genuinely dense in the two planes
-
-Take two ordered pair vertices (U,V) with the same pair score (R). Their first score coordinates differ by some row color (g), and equality of pair scores forces the second coordinates to differ by the opposite row color.
-
-Therefore, except for the exact diagonal (U=V), every ordered pair
-[
-(U,V)inmathcal P_R	imesmathcal P_R
-]
-is an actual A01 conditional state in a nonzero score row.
-
-By (4), its genuine positive base weight is
-[
-lambda_{U,V}=rac1{n^2N_g}asymprac1{n^2}
-	ag{7}
-]
-up to an absolute factor.
-
-The same statement holds in the (T)-plane.
-
-Hence the broad Cartesian envelopes used in the positive four-state MPSS argument are not artifacts of forgetting huge row populations: in this control family the physical conditional measure itself is already constant-factor comparable to a dense product measure on two broad pair-score planes.
-
-No power saving can be extracted merely from the reciprocal row weights.
-
----
-
-## 6. Exact signed object left after the positive envelope
-
-Let (X=S_R^Phi), (Y=S_T^Phi). In the ideal equal-weight Cartesian model, for a nonprincipal multiplicative character (chi),
-[
-sum_{substack{A,Bin X\A',B'in Y}}
-chi((A'-A)(B'-B))
-=
-left(
-sum_{Ain X, A'in Y}
-chi(A'-A)
-ight)^2.
-	ag{8}
-]
-
-Thus the centered nonprincipal four-state energy is the mixed Paley fourth moment
+Hence the nonprincipal four-state contribution is governed by
 [
 oxed{
-rac1{p-1}sum_{chi
+rac1{p-1}
+sum_{chi
 e1}
 left|
 sum_{Ain X, A'in Y}chi(A'-A)
 ight|^4.
 }
-	ag{9}
+	ag{7}
 ]
 
-The genuine row weights in the Sidon control family only distort the individual state weights by an absolute factor. They do not contribute a polynomial small parameter.
+The bounded original row weights in the corrected control family only
+change individual coefficients by absolute factors. They do not supply a
+power saving.
 
-Equation (9) is therefore the correct analytic core of the live thin-row/broad-plane remainder.
-
-The negative rank-one term in A01's exact dual-hyperbola Gram removes the principal coherent mode; it does not remove the nonprincipal moment (9).
+Thus the live (J^{6/13}) gap is genuinely a signed/harmonic problem, not a
+hidden positive row-population contradiction.
 
 ---
 
-## 7. Consequence for C01
+## 7. What the correction changes
 
-The support four-state product-of-differences theorem gives, on the broadest planes,
+**Withdrawn:** the specific three-block example
 [
-n^{-2+o(1)}rac{J^{6/13}}{(GG')^2}.
+Bcup(R-B)cup(T-B)
 ]
+from commit `020f1e2`.
 
-This checkpoint proves that the adverse parameter regime
+**Still proved:** there are actual critical pure-cubic inputs with
 [
-G,G'=O(1),qquad Jasymp n
+G,G'=O(1),
+qquad
+H,Jasymp n,
 ]
-cannot be dismissed by physical row counting.
+using the four-block disjoint-half construction (1).
 
-Therefore the remaining (n^{6/13}) loss is genuinely signed/harmonic.
+Therefore the strategic conclusion of the checkpoint is unchanged:
 
-A valid C01 successor must improve (9) for the **actual cubic pair-potential sets**, or retain another already-present nonseparable physical phase before the positive MPSS majorization.
+- broad alternate score planes do not force the original weighted rows to
+  be polynomially large;
+- another positive Schur/row-count argument cannot close the remaining
+  corner;
+- the next gain must use the native signed variance or another already
+  physical nonseparable phase.
 
-Do not spend another pass on forcing (G) or (G') large from broad (d_C,d_D), another fixed-code fibre, or another positive row Schur estimate. Those mechanisms are sharp on the control family above.
-
-No global STATUS.md or HANDOFF.md edit is made.
+No global `STATUS.md` or `HANDOFF.md` edit is made.
