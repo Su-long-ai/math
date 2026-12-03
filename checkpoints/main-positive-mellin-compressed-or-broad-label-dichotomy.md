@@ -505,7 +505,7 @@ Then either
 \ge
 n^{-c}\mathcal C_{\rm pos}/4,
 }
-\tag{23}
+\tag{25}
 \]
 
 or more than half of the positive square mass lies on boundaries satisfying
@@ -518,13 +518,13 @@ R_b\ge n^c,
 \le
 n^{-c/2}P_b.
 }
-\tag{24}
+\tag{26}
 \]
 
 Thus one may tune \(c\) to the available fixed-mode operator saving:
 
-* if the signed upper saves more than \(n^{-c}\), use branch (23);
-* otherwise branch (24) gives a polynomially broad fixed-outer physical
+* if the signed upper saves more than \(n^{-c}\), use branch (25);
+* otherwise branch (26) gives a polynomially broad fixed-outer physical
   family for the arithmetic carrier route.
 
 This is the sharp way to combine the signed and positive strategies without
