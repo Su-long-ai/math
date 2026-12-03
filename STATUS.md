@@ -1,5 +1,9 @@
 # STATUS
 
+## Verified current proof frontier — 2026-12-03
+
+The unrestricted scalar eighth moment remains **OPEN**. [Current main synthesis](checkpoints/bare-resultant-and-true-companion-same-edge-index.md): all nonzero additive and all nonprincipal multiplicative frequencies of the literal four-root resultant now have true weighted bounds; the original moving-denominator B09/A02 phase is still different. [Actual B09 port](https://github.com/Su-long-ai/math/blob/b8b5d81f5b319290a27edb6d43a7f96fdab92992/notes/support-actual-b09-port-numerator-and-additive-denominator.md): the full two-factor Mellin numerator and the full additive denominator separately have square-root-scale operators, not their quotient. The [native-weight audit](https://github.com/Su-long-ai/math/commit/ed28a21ae8b01dfaf1989ce94a99c6f63c37ea7c) distinguishes the older \(p\asymp n^2\) first prime from the newer root-scale \(p\asymp n\) cells. A conditional one-prime gain is not the global scalar conclusion.
+
 ## Latest integrator checkpoint — 2026-12-02 B09/A04/A01 alternate-pairing transport
 
 The unrestricted target
