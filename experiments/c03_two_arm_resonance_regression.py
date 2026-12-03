@@ -42,15 +42,13 @@ def check_instance(x0, w0, x1, w1, a, p0, p1, U0, U1, zs):
 
 def main():
     # Nonresonant equal-slope coincident-line fixture.
-    p0, p1, a = 13, 17, 2
-    x0, w0 = 8, 3
-    x1, w1 = 5, 7
-    # choose U0, then solve U1 from coincident-line condition
-    U0 = 1
-    rhs = x0-x1 + a*(w0-w1)
-    num = p0*U0 - rhs
-    assert num % p1 == 0
-    U1 = num // p1
+    p0, p1, a = 11, 19, 2
+    x0, w0 = 2, 2
+    x1, w1 = 2, 3
+    # Exact coincident-line fixture:
+    # x0+a*w0-p0*U0 = x1+a*w1-p1*U1 = -49.
+    U0 = 5
+    U1 = 3
     out = check_instance(x0,w0,x1,w1,a,p0,p1,U0,U1,[1,2,4])
     assert out is not None
     pred, vals = out
