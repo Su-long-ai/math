@@ -1,3 +1,10 @@
+> **SUPERSEDED by checkpoint 16.**  The phase fibre calculation below is
+> algebraically correct, but the claimed local frontier is no longer the right
+> one.  After repairing the (U=0) multiplicity issue, checkpoint 16 proves a
+> stronger fixed-((p,t,g)) **all-slope/all-phase** row-normalized operator
+> bound.  The live obstruction is coherent aggregation across different rows
+> and across exact edge levels (t), not phase-off-diagonal inside one row.
+>
 # C02 checkpoint 15 — equal cofactor phase is also subpower; the live lane is phase-off-diagonal
 
 **Issue:** #23  
