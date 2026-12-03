@@ -25,3 +25,21 @@ Projection of these bounded-degree parameter curves through the bounded-degree r
 ## 3. What may be applied to an old physical carrier
 
 With \(K_i\) supplied actual values of any one of these labels in a fixed-centre, fixed-boundary closing bank, its full literal image has an \(O(K_i)\) roster satisfying the two-phase hypotheses. In the genuine shared-eight-leaf count, the existing two-leaf theorem costs \(O(K_7K_8)\); a power-short menu may still pay if its cost is smaller than the available leaf-load saving. The menu can differ between the two arms; no relation between prime fields is involved. This works only when the menus are actually supplied by the same old physical masks and normalized weights. Summing all native gaps or all norms at cost \(p\), or reusing a heavy word-level sum-voltage as fixed individual chord data, gives no such consequence. The original arbitrary hard carrier is not shown to lie in these short menus, and the [native modular obstruction](support-native-modular-double-leaf-shift-obstruction.md) explains why no unconditional short roster can follow from the clean native score equations alone. Scalar eighth remains **OPEN**.
+
+## 4. A genuinely retained A03 alternate target pair-score is another roster
+
+An older actual score label also suffices when it is **already** fixed on the original leg: the alternate target score \(C=f(a)+f(d)=f(b)+f(c)\), not the first oriented chord score \(D=f(a)-f(b)\). With fixed true boundary \(a\), the original good prime's score injection uniquely fixes the true endpoint \(d\) if it exists. The remaining target residues \((b,c)\) lie on \(f(b)+f(c)=C\), which is irreducible for \(C\ne0\) by negating one variable and using the nonzero-score gap equation. The \(C=0\) branch is excluded by the usual signed score injection and privacy (or must be treated on its existing separate branch). At any common pole of \(b,c\), they have the same pole order, \(Z_1\to0\), \(Z_2\to-1\) and \(H\) has a genuine cubic pole.
+
+Here the leading degrees in \(Q\) can cancel, so verify its nonconstancy differently. The actual label factors as \(Q=F(b)J(c)\): \(F(b)=\theta(P_1,(a,b))\), while the second-port factor and \(-G/D=-G/(f(c)-f(d))\) depend only on \(c\). In the function field of the curve,
+\[
+ \bar k(b)\cap\bar k(c)=\bar k(f(b)).
+\]
+Indeed each one-variable field has degree three over the latter common score field, so their intersection is either the common field or the two fields coincide. Coincidence would give degree one of the generic projection of the irreducible cubic to \(b\), whereas its equation is irreducible of degree three in \(c\).
+
+For \(P_1=(X,Y)\) and \(j=X-Y\), \(F\) is a rational function of degree at most two. Comparing the two leading coefficients of its numerator and denominator shows that it can be constant only if
+\[
+ (a-X)(a-Y+G/j^2)+B_f(a,X)=0 ;
+\]
+this is a genuine quadratic in \(a\) of leading coefficient two. Outside those at most two real native boundary values, \(F(b)\) is nonconstant and cannot lie in \(\bar k(f(b))\), since the degree of a nonconstant function factoring through the cubic is a multiple of three. Thus \(Q\) cannot be constant on the curve. For the exceptional \(a\), at fixed actual \(C\) the two roots \(a,d\) are already fixed and the genuine *exact* scalar level determines the complementary exact pair sum, costing only its ordinary divisor-many lifts on the nonzero monotone branch. This pays those exceptions without inventing any smooth curve.
+
+This is a CP47 literal image curve on a genuinely retained old A03 **score** tag. It neither identifies \(Q\) with A03's native \(W_\square\) character variable nor permits one to make the target score \(C\) an orthogonal output solely by inserting its additive row/column gauge. A historical common-boundary expansion which does not keep that score as a true state still needs to pay the score refinement.
