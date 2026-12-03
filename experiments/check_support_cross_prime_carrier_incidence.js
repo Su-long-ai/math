@@ -51,4 +51,12 @@ for(const L of lines)for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){
   pairCount.set(key,(pairCount.get(key)||0)+1);
 }
 ck(planeSize===g*g && pairCount.size===planeSize*(planeSize-1)/2 && Math.max(...pairCount.values())===1,'abstract square-root packing boundary');
-console.log(JSON.stringify({p,q,h,t,J,actualPrivateRoots:roots.length,K,a,assigned,maxOverlap,thresholdPairPacking:pairCount.size}));
+const polyCoeffs=t=>[t*t+8,6*t+1,t+3];
+const cert=1-6*3;
+let resultantChecks=0;
+for(const r of [5,7,11,13,17,19,23,29,31,37,41,43])for(let carry=0;carry<r;carry++){
+ const zero=polyCoeffs(carry).every(x=>!mod(x,r)); 
+ if(zero)ck(!mod(cert,r)&&r===17&&carry===14,'common vanishing carries divide a fixed nonzero resultant');
+ resultantChecks++;
+}
+console.log(JSON.stringify({p,q,h,t,J,actualPrivateRoots:roots.length,K,a,assigned,maxOverlap,thresholdPairPacking:pairCount.size,cert,resultantChecks}));
