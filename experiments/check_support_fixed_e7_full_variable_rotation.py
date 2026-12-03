@@ -113,3 +113,53 @@ if __name__=="__main__":
     assert rank3([[v(g,p)%3 for g in allg] for p in witness])==8
     print(f"same scale {C}, p={PRIMES}, 16 fully signed-private roots, 8 independent score classes")
     print(rows)
+
+
+def weighted_rows(u,v,w):
+    V,W=3*v+4*w,-4*v+3*w
+    return ((25*u+30*v,25*u+6*V),(25*u-30*v,36*u+5*W),
+            (36*u+25*w,25*u-6*V),(36*u-25*w,36*u-5*W))
+
+def weighted_check():
+    seeds=((1,0,4),(0,1,0),(0,1,9),(0,1,9))
+    for i,(r,seed) in enumerate(zip(AUX,seeds)):
+        gs=[x**3-y**3 for x,y in weighted_rows(*seed)]
+        assert v(gs[i],r)==1 and all(v(g,r)==0 for j,g in enumerate(gs) if j!=i)
+    qs=(167,179,191,227)
+    C0=973307251
+    B0=10**7
+    args=((467288,13689,28448),(461564,15028,32290))
+    rows=[weighted_rows(*a) for a in args]
+    xx=[z for row in rows for pair in row for z in pair]
+    assert len(set(xx))==16 and all(B0<=x<=2*B0 for x in xx)
+    assert all(primality(p) and p%12==11 for p in qs)
+    assert all(len({0,*(s*x%p for s in (-1,1) for x in xx)})==33 for p in qs)
+    allg=[]; squares=[]; profile={}
+    for (u,a,b),row in zip(args,rows):
+        gs=[x**3-y**3 for x,y in row]; hs=[x-y for x,y in row]
+        assert sum(gs)==sum(hs)==0
+        U=sum(x*x-y*y for x,y in row)
+        assert U==176*(a-2*b)*(2*a+b) and all(U%p for p in qs)
+        squares.append(U); allg.extend(gs)
+        for k in (2,3):
+            A={rclass(Fraction(x,y),k) for x,y in combinations(hs,2)}
+            assert (False,()) not in A and not (profile.get(k,set())&A)
+            profile[k]=A
+        for i,((x,y),g) in enumerate(zip(row,gs)):
+            assert (g-7*C0**3)%qs[i]==0
+            orders=[]
+            for p in qs:
+                assert all((q+1)%p for q in qs if q!=p)
+                theta=pow(g*pow(7,-1,p)%p,pow(3,-1,p-1),p)
+                X,Y=84*theta*pow(x-y,-1,p)%p,252*(x+y)*pow(x-y,-1,p)%p
+                assert theta and (Y*Y-X**3+432*49)%p==0
+                orders.append(order((X,Y),p))
+            assert len(set(orders))>1
+    assert squares[0]!=squares[1]
+    witness=(601,29,997,103,163,263,3464959,10391)
+    assert all(primality(p) and p!=7 for p in witness)
+    assert rank3([[v(g,p)%3 for g in allg] for p in witness])==8
+    print(f"weighted-centre check: p={qs}, C={C0}, distinct nonzero square defects={squares}")
+
+if __name__=="__main__":
+    weighted_check()
