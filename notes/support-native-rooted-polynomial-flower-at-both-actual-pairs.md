@@ -1,0 +1,22 @@
+# Polynomially many independent true replacement paths through the SAME original edge and pair of binary scores
+
+Work inside one fixed physical four-root diagonal A,D (integer scores a,d), K=a+d. Use exactly the frozen role-colored, subpower-properized actual B-root graph of [the transposed theta](support-fixed-K-true-root-theta-with-independent-prime-ratios.md), with each edge carrying four auxiliary typed labels: its two genuine complementary roots and its two real transverse bank primes. At an arbitrary B vertex, each such auxiliary label occurs at most once. Distinguish the input marked edge e itself: its endpoints are two actual roots x,y, its companion consists of actual roots z,w, and its two marks are p,q. We do not get to choose a convenient new diagonal or a pair of theta endpoints unrelated to e.
+
+**Rooted packing lemma.** Fix r>=2 and L>=1. In any such fixed graph on at most n B vertices the number of edges which fail to lie in L clean cycles of length 2r, pairwise disjoint outside their common central edge in both B vertices and auxiliary labels (the two endpoint vertices x,y and the auxiliary labels of e are the allowed common objects), is
+
+    O_r((L+1)^6 n^(1+1/r)).
+
+Here 'clean' means a simple cycle with all its auxiliary labels distinct, which follows from the edge-conflict form of [Janzer, Theorem 3.7](https://arxiv.org/pdf/2006.01062#page=11) with two paths of length r and at most four conflicts in each prescribed star. For a bad edge take a maximal compatible family of fewer than L clean cycles containing it. All other candidate cycles through e must meet the union of its noncentral labels/vertices, a blocker set of size O(rL), disjoint from the six typed objects of e. (For vertices, x,y are excluded; for auxiliary objects, all four central labels are excluded.) Select every vertex and every auxiliary label in its respective ground set independently with probability 1/(2+L); keep an edge iff its six objects survive. Each bad edge survives while every object in its blocker set is discarded with probability >=c_r (1+L)^(-6). It then belongs to no clean 2r-cycle in the selected graph. The edges lying in no such cycle form a graph with at most O_r(n^(1+1/r)) edges by the same extremal theorem. Taking expectations proves the bound. The power six counts the marks actually used; there is no dependence on an unspecified theta constant with growing width.
+
+Return to the full aggregate: private-divisor thinning, binary-role coloring, and preliminary proper-color choice retain each original marked edge with probability n^(-o(1)). Across <=n^4 physical diagonals the number not admitting such a packing in **any single realization** is at most
+
+    (L+1)^6 n^(5+1/r+o(1)).
+
+In particular on an n^(5+delta-o(1)) excess choose 1/r<delta and L=floor(n^gamma) for any 0<gamma<(delta-1/r)/6. Almost every original marked edge has a polynomial-width actual flower on its SAME x,y,z,w at the original a,d,p,q: delete e from its cycles and each path has length 2r-1 and joins x to y. Distinct paths are internally vertex-disjoint; their complementary physical pairs are all globally disjoint and avoid both central pairs; all their two-axis bank primes are distinct. Only the central edge is reused, and its primes occur on no other edge. The original premark private-divisor thinning guarantees every marked prime divides no shift of any other edge of this combined family. Thus **all** its distinct edge ratios (b-a)/(b-d) have independent classes modulo a fixed prime power exponent ell greater than the possible bank valuations.
+
+Both endpoint identities hold on *each physical path*, not only on an unrooted cycle with unknown endpoint score. In its order e1,...,e_(2r-1),
+
+    b1-b2+...+b_(2r-1) = P(x)+P(y),
+    (K-b1)-(K-b2)+...+(K-b_(2r-1)) = P(z)+P(w).
+
+All scores K-bi in the second identity are on actual pairs of fresh physically distinct roots. Every proper contiguous even arc on the first shore has nonzero alternating difference between its two genuine endpoint scores; odd arcs have a sum on the chosen one-sign tail. Consequently arbitrary super-fifth input forces the same two honest binary scores of an original marked rectangle to have polynomially many simultaneously available replacements with independent prime certificates. This does not bound how many such higher-order representations a cubic root set can actually sustain; neither those identities nor field degree growth is a contradiction to the height bound alone.
