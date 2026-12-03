@@ -1,0 +1,25 @@
+# Propagate a flat native code coset across the same two-port transport
+
+Status: positive same-edge refinement on the concentrated-translation branch. The two port records remain independent. No same-record product, exact-total selection, or new signed lower is asserted.
+
+Input: the actual paired critical shifts of [C02's two-port autocorrelation checkpoint](../checkpoints/c02-two-port-lift-shift-autocorrelation.md), and the edge-retaining product-group graph used in [the joint cube note](support-native-multicube-two-center-divisor-supply.md#5-edge-retaining-joint-bsg-gives-full-joint-cubes-and-generic-phase-directions-or-a-flat-code-coset). Work in one fixed true book, one pair of centers \(e_0,f\), and its original modulus \(q\). A retained left color \(a\) has a fixed original exact translation \(U_a\) and an actual near-linear right correspondence of color \(a^{-1}\). Discard colors not satisfying the right lower **before** the current argument. The left graph has \(K^{2-o(1)}\) genuine edges, at most \(K^{1+o(1)}\) possible centers' leaves on either shore and at most \(K^{1+o(1)}\) colors. At fixed \(a\), exact score injectivity makes the \(U_a\)-translation edges into a matching between the two role copies, hence at most \(K^{1+o(1)}\) edges.
+
+## 1. Same-role transfer of the same subgroup
+
+Write the q-reduced joint code as \(X_e(s)=(S(s)\bmod q,\ell_e(s))\) in \(\mathbf G_a^2\times\mathbf G_m\). First discard only low-degree vertices on the left, choosing the degree threshold as a sufficiently smaller subpower fraction of the mean. Thus each remaining left point has \(K^{1-o(1)}\) **real edges** to the retained right shore (the other center's record in the same role). Suppose a near-full subset of these left points lies on one coset \(x+H\) for a native algebraic subgroup \(H\), as can happen after the stabilizer descent. All these left points still supply \(K^{2-o(1)}\) original edges.
+
+Each original color \(a\) has fixed joint difference \(w_a=(U_a\bmod q,a^{-1})\), in the orientation of the left graph. Therefore all its right endpoints lie in the *same* coset \(x+w_a+H\). Keep only colors with near-linear surviving edges (the threshold may be chosen a sufficiently smaller subpower fraction of their mean). Such a color sees near-linearly many distinct right endpoints, so at most \(K^{o(1)}\) cosets can occur among these colors. Choose one right coset \(y+H\) keeping \(K^{2-o(1)}\) original edges. Then every retained color's original joint shift lies in \(y-x+H\), and there are \(K^{1-o(1)}\) such genuine colors.
+
+This is a way to transfer the **same** subgroup through the actual graph. It is not intersection of two independently chosen near-full small-doubling subsets. It requires extracting the first flat coset from the degree-trimmed original graph, not from an unrelated near-full subset of the book.
+
+## 2. A fixed multiplicative shift forces constant multiplicative fibres in the other physical role
+
+If \(H\) has trivial multiplicative projection, the actual multiplicative component \(a_\times\) of each retained critical color is one fixed value. For every one of those colors the independent right relation still has \(K^{1-o(1)}\) real edges by the prefilter. Different colors are disjoint as edge sets (a fixed actual role pair determines its full quotient uniquely). There are therefore \(K^{2-o(1)}\) actual ordered right-role pairs satisfying one fixed multiplicative quotient
+\[
+ \nu_{e_0,R}(u)\,\nu_{f,R}(u')^{-1}=a_\times^{-1}.
+\]
+Partition those pairs by the first right-role value \(\nu_{e_0,R}(u)\); the corresponding other value is forced. If a value has fewer than \(T\) right vertices on either shore, its contributions, summed over all such values, are at most \(2T K^{1+o(1)}\). With \(T\) a sufficiently small subpower fraction of the mean scale \(K\), discard at most half the original pairs. At most \(K^{o(1)}\) heavy values remain, so one fixed pair of right multiplicative values retains \(K^{2-o(1)}\) original ordered edges, and \(K^{1-o(1)}\) actual colors still have near-linear edges there. Restrict to precisely those colors in the already refined left graph (one may pretrim all left surviving colors to be rich before doing the right selection). This transfer is valid with rooted positive counts and with any uniform dyadic original weight replacement, not with a claim about unchanged arbitrary signed cancellation.
+
+The same proof with the additive projection works when \(H\) has trivial additive-phase projection. If \(H\) instead gives a nonzero affine slope between score and additive phase, it predicts the additive part of \(a\) from the **left** exact translation \(U_a\), not the right translation; do not identify these two translations.
+
+The two obtained role subsets need not coincide as sets of actual records. No word atom of the form \(\ell(s)\rho(s)\) has been inserted. The result only puts fixed phase fibres on the already supplied independent port correspondences through the same critical shift colors.
