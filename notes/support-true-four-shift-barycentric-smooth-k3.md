@@ -86,3 +86,25 @@ For the fixed-address color count in this general case, the Jacobian proof uses 
 It can be added with the same Schwartz–Zippel exact-zero cost and fresh-prime averaging; it is a nonzero polynomial. If the cubic gradient were dependent on the first two, multiplying its component by \(x_i\) and taking the sum would force this exact displayed residue to vanish. The same \(O(R')\) true colors and coefficient-height-uniform affine upper then hold.
 
 The infinity singular cuts of the pure proof also pay the nonpure infinity exception: proper subsets use the same pure directional cubic at infinity. For the full \(C=0\) exception, the centered sum of the quadratic terms need not vanish, but some remaining pair has nonzero subtotal (not all six sums of two nonzero terms can vanish). Fix the complementary two actual chords, determine the other two shifts by the same nonzero signed binary cube divisor, and use the nonzero binary quadratic norm with the known \(\kappa\) constant included. The all-deep **nonpure affine** singularity classification is not claimed here.
+
+## Sparse-A fixed-address improvement from two unramified projections
+
+This is a genuine counted improvement over the ambient box bound, for nondeep jets at fixed actual \(u,t\). Retain the polynomial unary exclusions used above (including the Euler weighted value for nonpure). Write \(\mu_i=e_i u_i/r^a\) and \(R'=r^{2h-a}\). The raw color system is the same one, two lower moments and the exact signed cubic, with all four base residues distinct mod \(r\).
+
+Fix one coordinate \(x_j=s\) modulo \(r\) and translate the others by \(s\). Since \(\sum\mu_i=0\), the two lower equations become homogeneous linear and quadratic equations in the other three coordinates. Their solution is at most two lines through the origin over \(\overline{\mathbf F_r}\): on the two-dimensional linear kernel the quadratic is nondegenerate, as \(\sum_{i\ne j}\mu_i=-\mu_j\ne0\). On each line, the signed score at its origin, where all four original coordinates equal \(s\), is zero. The exact address \(t\ne0\bmod r\) therefore intersects each line in at most three points. In particular each one-coordinate fibre of actual colors modulo \(r\) has size at most six.
+
+The three-by-four full Jacobian has rank three at each true color as proved above. Its tangent cannot have support in only one or two coordinates: the lower two derivative equations and the distinct \(x_i\)'s give a unit two-column Vandermonde on such a support. At least three of the four coordinate projections are therefore unramified. Partition the true colors by a choice of two good slots \(i,j\). For a fixed lift of either good coordinate modulo \(R'\), each of its at most six residue points modulo \(r\) lifts uniquely by the three-variable invertible Jacobian. Hence each good coordinate projection has multiplicity at most six also at precision \(R'\).
+
+For one such raw color, fixing the two genuine roots in the good slots leaves a fixed nonzero signed binary score in the other two (actual roots disjoint, and both signs on a one-sign tail), so only \(M^\epsilon\) actual completions, even before asking that the translates be in \(A\). If \(A_c=|A\cap(c+R'\mathbf Z)|\), Cauchy on the two bounded-multiplicity projections now gives the true sparse-input estimate
+\[
+ \#\{x\in A^4:\text{actual nondeep pair }x,x+u\text{ at }t\}
+ \ll M^\epsilon\sum_{c\bmod R'} A_c^2 .
+\]
+This preserves both native marks; imposing them further does not increase this fixed-address count. For \(1-o(1)\) of the same fresh primes \(r\asymp n^\alpha\),
+\(\sum_{c\bmod R'}A_c^2\le n+M^\epsilon n^2/r\), simultaneously for all \(R'\) divisible by \(r\). This follows by summing the second collision count at modulus \(r\) over \(r\): each distinct true root difference has only \(O(1)\) such prime divisors, then use Markov over the bank. It is an actual small-prime saving at fixed addresses over the trivial \(n^{2+o(1)}\), not a global accounting of how many different \(u,t\) occur.
+
+The same geometry can be phrased as a fixed **two-shape menu modulo \(R'\)**. On the three-dimensional linear kernel of \(\sum\mu_i x_i\), the quadratic has exactly the diagonal vector as radical, and its quotient has rank two. A true color away from this diagonal gives an isotropic line modulo \(r\), so the two distinct lines split and lift over the local ring. Away from the diagonal every solution lies in one of them (the other linear factor is a unit). Thus \(x=s\,\mathbf 1+\tau v\) modulo \(R'\), with \(\tau\) a unit and \(v\) one of two residue shapes depending only on the actual normalized displacement. With \(E_j(v)=\sum e_i v_i^j\), the scalar equation is exactly
+\[
+ \tau[3s^2 E_1(v)+3s\tau E_2(v)+\tau^2 E_3(v)+\kappa E_1(v)]=t\pmod {R'} .
+\]
+\(E_1(v)\) is a unit if the original ordinary sign-pair sum difference was taken to be a unit. These are actual modular raw-root shape classes, not a physical affine plane of integer roots.
