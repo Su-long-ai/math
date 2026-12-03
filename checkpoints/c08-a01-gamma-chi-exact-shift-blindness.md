@@ -501,3 +501,128 @@ Expected terminal line:
 - remaining possible zero-mode remover: **must use a further physical nonseparable coordinate or structural inverse**.
 
 No global `STATUS.md` or `HANDOFF.md` edit is made.
+
+
+---
+
+## 9. Stronger statement: the one-record Jacobi/cofactor ratio is blind too
+
+The same fixture can be strengthened so that the obvious record-level
+cofactor/Jacobi phase does not distinguish the two exact lifts either.
+
+For a pure-cubic record with original chords ((x,y)), ((z,w)), write
+
+$$
+j=x-y,qquad j'=z-w,
+$$
+
+$$
+q=x^2+xy+y^2,qquad q'=z^2+zw+w^2,
+$$
+
+$$
+gequiv jqpmod p,qquad
+Omega=jq'-j'q.
+$$
+
+The integrator bridge gives the normalized Jacobi coordinate
+
+$$
+lambda=Omega/g
+equiv j/j'-j'/jpmod p.
+$$
+
+Now take
+
+$$
+q_C=q_{2,25}=(2,25,3,31),
+$$
+
+$$
+r_C=q_{24,4}=(24,4,5,8).
+$$
+
+Both records lie on the same exact level
+
+$$
+t=14147.
+$$
+
+For (q_C),
+
+$$
+(j,j',q,q',Omega,g)=(-23,-28,679,1063,-5437,34),
+$$
+
+and for (r_C),
+
+$$
+(j,j',q,q',Omega,g)=(20,-3,688,129,4644,36).
+$$
+
+Direct reduction modulo (47) gives
+
+$$
+oxed{
+Omega(q_C)/g(q_C)
+=
+Omega(r_C)/g(r_C)
+=
+35.
+}
+$$
+
+The covariance atom (q_C	o r_C) has
+
+$$
+(	au,W_square)=(0,10),
+qquad
+Delta T=-15463=-329p.
+$$
+
+Reverse the covariance pair, (r_C	o q_C).  Then
+
+$$
+(	au,W_square)=(0,10),
+$$
+
+the two record-level Jacobi ratios are still
+
+$$
+(35,35),
+$$
+
+but
+
+$$
+Delta T=15463=329p.
+$$
+
+Hence the complete label tuple
+
+$$
+oxed{
+(	au,W_square,Omega(q)/g(q),Omega(r)/g(r))
+}
+$$
+
+is identical in the two orientations, while the exact outer shift changes
+sign.
+
+Therefore even augmenting the native ((gamma,chi)) state by the
+**individual record cofactor/Jacobi ratios** does not recover the missing
+exact-shift lift.
+
+This is consistent with the A08 affine family, where (Omega/g) may remain
+fixed along a growing exact-lift family.  The useful cofactor/B09 successor,
+if any, must therefore be a genuinely **paired/nonseparable** phase or a
+multi-edge relation; a single-record Jacobi colour is not an exact-shift
+Fourier coordinate.
+
+Updated verifier ledger:
+
+- A01 ((gamma,chi)) distinguishes exact lifts: **FALSE**;
+- adding individual (Omega/g) record colours distinguishes exact lifts:
+  **FALSE**;
+- paired B09/cofactor/voltage relation may distinguish the zero mode:
+  **STILL OPEN and must be proved as a nonseparable operator statement**.
