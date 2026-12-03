@@ -107,7 +107,16 @@ for(let i=0;i<threeOffsets.length;i++){
    fail("translated leading-normalized pair aliases");
  }
 }
+const a0=3n,b0=2n,Dsw=-6n,w0=1n;
+if((a0-b0)**2n-4n*Dsw*w0*w0!==(a0+b0)**2n ||
+   (a0+b0)**2n+4n*Dsw*w0*w0!==(a0-b0)**2n)
+ fail("switched class sum/gap norms");
+for (const [x1,y1,Z1] of [Q,R]) {
+ const gap=x1-y1,dg=gap-(X-Y),sx=X+Y+dg*(2n*a0-1n);
+ if(sx!==x1+y1 || gap*(gap*gap+3n*sx*sx)-4n*sum1!==4n*cube(Z1))
+  fail("true fixed ordinary gap formula");
+}
 const stats={firstFixtureTruePoints:3,forwardBoundaryCubicIrreducibleMod:sCert,
-  secondFixtureTruePoints:3,reverseBoundaryCubicIrreducibleMod:lCert,sFreeCert,translatedFamilyCubicIrreducibleMod:11,delta:String(delta)};
+  secondFixtureTruePoints:3,reverseBoundaryCubicIrreducibleMod:lCert,sFreeCert,translatedFamilyCubicIrreducibleMod:11,trueGapSections:2,delta:String(delta)};
 if(typeof console!=="undefined")console.log(stats);
 stats;
