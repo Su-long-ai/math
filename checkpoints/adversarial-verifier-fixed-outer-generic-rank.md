@@ -150,3 +150,36 @@ If yes, the rich critical locus is itself a bounded-degree carrier to analyze/ch
 **UPDATED P0**
 
 Classify/charge the physical rank-drop locus with exact lifts and original weights retained. The next useful result is no longer another label or another generic Jacobian computation.
+
+
+---
+
+## Addendum — modular critical occupancy can be counted directly
+
+The earlier warning that
+\[
+\mathfrak J\equiv0\pmod p
+\]
+cannot simply be replaced by the integer equation
+\[
+\mathfrak J=0
+\]
+remains true.
+
+However, exactification is **not needed** for raw occupancy.
+
+After clearing the rational denominators, the universal Jacobian numerator is
+one fixed nonzero polynomial in the seven actual root variables. The explicit
+degree-28 specialization proves universal nonvanishing. Therefore weighted
+Schwartz--Zippel over \(\mathbf F_p\) gives
+\[
+O_P((1+M/p)n^6)
+\]
+physical seven-root tuples on the rank-drop carrier for all sufficiently
+large good primes.
+
+See the dedicated rank-drop Schwartz--Zippel checkpoint.
+
+So the live fixed-outer question has moved from algebraic classification to
+pushing this full \(n^{-1}\) raw occupancy saving through the original row
+weights and outer-record normalization.
