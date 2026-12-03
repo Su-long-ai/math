@@ -56,3 +56,22 @@ for(let j=0;j<V.length;j++)for(let i=0;i<V.length;i++)for(let k=0;k<V.length;k++
 }
 ck(denomTypes.size>1,'nonuniform literal padding values');
 console.log(JSON.stringify({actualVertices:V.length,orderedRatios:phaseRatio.size,twoCentre,padTypes:denomTypes.size,p:String(p),q:String(q),h:String(h)}));
+
+{
+const p=29n,q=23n,h=1494954n,I=[7n,132n,10n,93n],J=[8n,133n,43n,92n];
+const A=cube(J[0])-cube(I[0]),B=cube(J[1])-cube(I[1]),C=cube(J[2])-cube(I[2]),D=cube(J[3])-cube(I[3]),T=A+B;
+const gi=cube(I[0])-cube(I[2]),gj=cube(J[0])-cube(J[2]),bi=cube(I[1])-cube(I[3]),bj=cube(J[1])-cube(J[3]);
+ck(h===gi+bi&&h===gj+bj&&T===C+D&&T===52838n,'true shared levels');
+for(const pp of [p,q]){
+ const X=[...I,...J];
+ ck(new Set(X.map(r=>norm(r*r,pp))).size===8&&new Set(X.map(r=>norm(cube(r),pp))).size===8,'both primitive root and score residues');
+}
+ck(norm(T,p)===0n&&norm(T,q)!==0n&&norm(h,q)===0n&&norm(h,p)!==0n,'strict original axis marks');
+ck(gi!==gj&&A*D-B*C===T*(gj-gi),'nonzero exact switched defect');
+const Rr=div(Q(sw(I),sw(J)),Q(I,J));
+ck(eq(Rr,R(bi*gj*A*D,gi*bj*B*C)),'exact quotient on original actual pairs');
+ck(Q(I,J,p) && Q(sw(I),sw(J),p),'old native p charts live');
+ck(modR(Rr,q)===1n&&norm(gi,q)===norm(-bi,q)&&norm(gi,q)===norm(gj,q)&&norm(gi,q)===norm(-bj,q),'paid switched same-plane label');
+console.log(JSON.stringify({p:String(p),q:String(q),h:String(h),t:String(T),switchDefect:String(gi-gj),paidClass:Number(modR(Rr,q))}));
+
+}
