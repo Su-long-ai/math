@@ -17,16 +17,27 @@ records and projection order intact.
 | Mellin-nonprincipal mass -> mixed B09 mode | FALSE as originally typed | additive zero mode may carry all mass |
 | positive source -> \(\xi\ne0,\chi\ne1\) mass | SURVIVES when \(R_{\rm eff}\le p/4\) | exact inclusion--exclusion |
 | failed mixed transfer -> broad fixed-outer labels | SURVIVES | corrected double-nontrivial/broad-label dichotomy |
-| broad modular labels -> spectral compression | OPEN | broad branch may instead be genuinely diffuse |
-| broad fixed-outer labels -> broad exact center score | SURVIVES on current main | exact-score fibre is subpower |
-| large positive \(HS^2\) -> strong fourth lower | FALSE | flat-rank Fourier matrix saturates \(HS^4/N\) |
-| true-root relative fourth upper -> scalar contradiction | OPEN | needs effective-rank/coherent-mode lower on same operator |
 | additive scalar difference frequency -> new Schatten saving | FALSE | diagonal unitary gauge |
 | shared projector on two ports -> two independent savings | FALSE | same projector normalization counts once |
 | separate numerator and denominator square-root bounds -> quotient bound | FALSE | Fourier--Hadamard countermodel |
-| literal opposite B09 holonomies -> A02 reciprocal-\(\Delta\Sigma\) quotient up to vertex gauges | FALSE | exact live \(2\times2\) physical fixture fails multiplicative rank-one test in all four orientations |
-| A02 centered quotient \(\chi(\Delta A\Delta B/\Delta\Sigma)\) | SURVIVES | complete \(p^{3/2}\) Mellin operator on its stated state |
+| natural opposite B09 holonomies -> A02 reciprocal-\(\Delta\Sigma\) quotient up to vertex gauges | FALSE | live \(2\times2\) physical fixture fails rank-one gauge test |
+| full two-transition literal B09 phase on a supplied closed carrier | **SURVIVES** | opposite B09 / graph-gap / carry phases are Hilbert diagonal unitaries |
+| original \(1/(n^4N_gN_h)\) measure through two-transition B09 transform | **SURVIVES** | coefficient is inserted by square root and returned once by Parseval |
+| row-normalized weighted physical cycle extraction | **SURVIVES** | dyadic reciprocal row weight cancels against graph-density denominator |
+| weighted cycle \(L^1\) mass -> B09 quadratic energy by cyclewise orthogonalization | **FALSE** | complete-bipartite model loses \(n^{2k}\) cycle-support factor |
+| weighted cycle extraction + two-transition B09 \(5/p\) -> scalar closure | **OPEN** | trace order is necessary but shared-projector Parseval still cancels; needs extra pair/center geometry or effective rank |
+| large positive \(HS^2\) -> strong fourth lower | FALSE | flat-rank Fourier matrix saturates \(HS^4/N\) |
 | local bounded fibre -> global scalar bound | FALSE generically | replication/direct-sum/weighted aggregation must be paid |
+| completed reverse-mixed B09 source correlation at current (p\asymp n^2) | SURVIVES but exponent-neutral | (O(p)) completed correlation gives Gram op norm (\le p\), exactly the trivial square-root shore scale |
+
+The signed P0 has therefore moved. Literal moving-denominator placement,
+reciprocal-row provenance and weighted cycle extraction are no longer the
+blockers. The shared graph-gap projector itself gives no net scalar power
+after the complementary port is synthesized. The live theorem must combine
+the correctly ordered closed-word trace with **additional physical
+pair/center geometry or an effective-rank gain**. It must not first separate
+cycles into orthogonal \(L^2\) coefficients, square outer anchors, or count
+the shared projector twice.
 
 ## 2. Prime / decoder frontier
 
@@ -59,38 +70,46 @@ records and projection order intact.
 | long mixed-moment word -> \(C_4\) paid | FALSE | long branch assumes \(C_4\) already paid |
 | mixed witness word + full private carrier -> \(n^5\) terminal | OPEN | requires exactification or root-level inverse |
 
-## 4. Edge-uniform collision frontier
+## 4. Edge-uniform / critical-line frontier
 
-Current true aggregate inputs include
-
+The old aggregate boundary-coherence gap has been superseded by the physical
+matching-cover theorem. On the edge-uniform branch, the genuine half-label
+collision now gives
 \[
-K_t/P\lesssim p^{-1},\qquad
-C_{\rm syn}\lesssim K_tP,\qquad
-\Theta\lesssim pK_t^2,\qquad
-\max_{H,\nu}M_{H,\nu}\lesssim K_t^2.
+\mathcal E_{\rm C08}\ll M^{o(1)}p^{-1}P^4.
 \]
+This reaches the **physical-pair critical line** but does not contradict the
+scalar lower.
 
-They imply at best
+Near saturation forces:
+
+- near-quadratic fixed-level record blocks;
+- a near-maximal fixed-center/fixed-boundary rooted book;
+- near-linear \(h\) and \(J\) spread;
+- a critical rooted physical leaf set of size \(K\asymp p\);
+- near-maximal full-series return dispersion.
+
+The rooted physical joint label
 \[
-\mathcal E\lesssim K_t^2\Theta
+(\zeta,\nu)\in
+\mathbf F_p\times\mathbf F_p^\times
 \]
-at scale \(D_t^8/n^{14}\), whereas the scalar target is
-\(D_t^8/n^{16}\).
+has ambient size \(\asymp p^2\), while \(K\asymp p\). This is exactly the
+square-root / Sidon threshold. Consequently the rooted joint-label
+\(p^{-1}\) is **not an independent second first-prime saving**: a near-Sidon
+\(K\)-set can already saturate the unavoidable joint-cell Cauchy lower.
 
-The exact abstract \(p^{-3}\) extremizer simultaneously saturates the two
-natural global insertions and remains one factor \(p\) above the target.
-
-Therefore the missing theorem must see at least
+Therefore the current critical-line target is
 
 \[
 \boxed{
-\text{boundary}\times\text{relative label}\times\text{fixed cell}
+\text{physical anti-Sidon / equality classification}
 }
 \]
 
-jointly, or prove an arithmetic inverse excluding the saturating geometry.
-
-Another walk-label \(L^2\) estimate is not enough.
+using the simultaneous exact-level, \(J\)-rich, full-series return and row
+provenance. Another fixed \((\zeta,\nu)\) fibre theorem cannot change the
+exponent.
 
 ## 5. Highest-value surviving successors
 
@@ -103,16 +122,25 @@ without factorizing them into source/target gauges. A valid alternative is an
 arithmetic inverse showing that near-correlation of the two phases forces an
 already-paid characteristic-zero carrier.
 
-### S2 — physical rank-drop classification for the fixed-outer center map
+### S2 — push the fixed-outer \(n^{-1}\) rank-drop cut through the true weights
 
-The legitimate native state \((\tau,Z,Q)\) already contains the center score
-\(C\), and the map \((X,j_1,j_2)\mapsto(C,Z,Q)\) is generically finite.
-Therefore the generic broad-label center codegree is paid. The live task is
-only the bounded-degree Jacobian critical locus \(\mathfrak J=0\), plus the
-standard denominator/role-degenerate charts. Prove that polynomial physical
-mass cannot concentrate there, or charge a rich critical component to an
-already-paid characteristic-zero carrier; do not lift a modular critical
-equation to an integer equation for free.
+The legal state \((\tau,Z,Q)\) already contains the center score, and the
+center map is generically finite. The remaining Jacobian critical locus is
+not merely a vague algebraic exception anymore: after clearing denominators
+the universal Jacobian numerator is a fixed nonzero polynomial in the seven
+actual root variables. Weighted Schwartz--Zippel gives
+\[
+\boxed{
+\#\{\text{raw physical rank-drop tuples}\}
+\ll_P(1+M/p)n^6.
+}
+\]
+At the historical critical scale \(p\asymp M\asymp n^2\), this is one full
+\(n^{-1}\) power below the \(n^7\) raw ambient.
+
+The live task is therefore to transport that raw occupancy saving through
+the exact reciprocal-row / outer-record weights. Do not exactify the modular
+Jacobian equation; it is unnecessary.
 
 ### S3 — old-prime effective-rank theorem
 
@@ -125,21 +153,89 @@ r_{\rm eff}\ll N/n
 
 or a comparable coherent-mode statement.
 
-### S4 — true cubic private \(C_4\)
+### S4 — private \(C_4\): same-root raw-curl atlas beyond Singer incidence
 
-Prove
+The support-level frontier has been stress-tested further. A Singer perfect
+difference set can realize, on \(\Theta(n^6)\) scalar tetrahedra:
 
+- six high scalar differences;
+- six endpoint-disjoint broad rooted proper books;
+- the exact \(4\times6\) vertex-edge incidence matrix;
+- all twelve nonincident holes;
+- all four induced face \(C_6\)'s;
+- three genuine nonzero opposite-block levels with high \(R\).
+
+Therefore neither the hidden holes nor the two popular \(K_4\) marginals
+close the branch abstractly.
+
+The strongest surviving new datum is the **same twelve-root raw-curl atlas**.
+For ordinary and quadratic edge cochains, the three Hamiltonian curls from
+the three perfect matchings are genuinely independent over every odd
+characteristic: a \(3\times3\) minor is \(2\). Their common kernel is exactly
+the three-dimensional vertex-gradient space. So three curls determine the
+six-edge cochain modulo a vertex gradient, with no hidden linear dependence.
+
+The next theorem must use the actual integer cubic score incidences /
+five-root adjacencies to control that remaining gradient freedom, or use a
+variable-horizontal incidence theorem. Merely counting the support-level
+holes/books again cannot distinguish the Singer geometry.
+
+### S5 — long private necklaces: witness-determined code + broad derivative residual
+
+The normalized code is not independent of the endpoint-private witness
+stream. If
 \[
-\mathcal I_2^{\rm hp}(U)\ll M^{o(1)}nU^2
+R_j=P(v_j)-P(u_j),
+\]
+then exactly
+\[
+z=-R_0,
+\]
+\[
+H_i=R_{2i+1}-R_{2i},
+\qquad
+G_i=R_{2i-1}-R_{2i},
+\]
+so the entire \((z;h,g)\) code is obtained by integrating these increments.
+The genuine hole derivative is also witness-only:
+\[
+\eta_i=R_{2i}-R_{2i-1}-R_{2i+1},
+\qquad
+\delta_i=\eta_i-\eta_{i+1}=H_{i+1}-G_i.
 \]
 
-or route every failure to an already-paid cubic carrier.
+Two sectors are now genuinely paid.
 
-### S5 — long private mixed-word exactification
+**Compressed derivative.**  If every \(\delta_i\) lies in one exact menu of
+size \(K\),
+\[
+\mathcal I_{k,\mathcal D}^{\rm priv}(U)
+\ll M^{o(1)}K^k n^{k+2},
+\]
+hence target scale whenever
+\[
+K\le U^{2-2/k}n^{3/k-3}.
+\]
 
-Inside the zero \((h,k)\bmod q\) word class, obtain a genuine extra saving
-using attached factors, a characteristic-zero inverse, or a true modular
-moment theorem on the full private carrier.
+**Exact-moment \(C_6\).**  If post-extraction large-\(q\) selection legally
+exactifies the degree-one and degree-two witness moments, then together with
+the exact cubic closure the witness stream obeys a cubic Vinogradov system.
+Because the code is witness-determined,
+\[
+\mathcal I_k^{\rm exact\ witness}(U)
+\ll M^{o(1)}n^{4k-6}.
+\]
+For \(k=3\), this pays the target whenever
+\[
+\boxed{U\ge n^{7/4+o(1)}}.
+\]
+For \(k\ge4\), generic exact moments alone remain above target in the
+standard \(U\le M^{o(1)}n^2\) range.
+
+Thus the live long branch is now the **broad exact hole-derivative sector**
+after removing the high-dyad exact-moment \(C_6\) terminal. The next theorem
+must use the missing-hole endpoints, two-shore high books / scalar weights,
+or a moment theorem restricted to the actual translated-roster geometry.
 
 ### S6 — generic p-score-unit five-root supplier
 
