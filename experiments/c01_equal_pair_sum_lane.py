@@ -12,7 +12,7 @@ H_X=sp.expand(P(X)+P(s-X))
 H_Z=sp.expand(P(Z)+P(s-Z))
 
 diff=sp.factor(H_X-H_Z)
-assert diff == 3*s*(X-Z)*(X+Z-s)
+assert sp.simplify(diff-3*s*(X-Z)*(X+Z-s)) == 0
 
 u,v=sp.symbols("u v")
 solX=sp.simplify((s+u+v)/2)
