@@ -64,6 +64,23 @@ function regression() {
   assert(chis(u.ports[0].theta,p)===1 && chis(v.ports[0].theta,p)===-1,"Legendre phase depends on more than whole polynomials");
   assert(u.inverseWeight===9 && v.inverseWeight===4,"physical old-row weights");
 
+
+  const q0=4397, T0=64723840;
+  const rawOff=[[546,342,226,502],[540,486,406,520],[402,348,208,322],[468,420,280,448]],
+    AO=rawOff.flat(),NO=counts(AO,q0);
+  liveRoots(AO,q0);
+  for(let k=2;k*k<=q0;k++)assert(q0%k!==0,"old native prime");
+  const zz=crossedData(rawOff[0],rawOff[1],q0,T0,NO), ww=crossedData(rawOff[2],rawOff[3],q0,T0,NO);
+  for(const z of [zz,ww]){
+    assert(String(z.PM)==="-69482232,-338148,-414" &&
+      String(z.QM)==="-69482232,-396468,-594","full exact outer translation profiles");
+    assert(z.PM[2]!==z.QM[2] && String(z.state)==="3559,2908","nonzero ordinary and modular axes");
+    assert(z.inverseWeight===4,"same old row dyadic");
+  }
+  assert(String(zz.ports.map(x=>x.theta))==="1951,2274" &&
+    String(ww.ports.map(x=>x.theta))==="1127,515","live ordinary-off-diagonal native and reciprocal phases");
+  assert(chis(zz.ports[0].theta,q0)===-1 && chis(ww.ports[0].theta,q0)===1,"opposite actual quadratic signs off the 2D diagonal");
+
   const P=491,T=2502136;
   const Aplus=[[8,136],[60,132]],Aminus=[[4,152],[41,151]],
     Bplus=[[2,24],[18,20]],Bminus=[[50,96],[59,93]];
@@ -73,7 +90,7 @@ function regression() {
   for(let i=0;i<2;i++)for(let j=0;j<2;j++){
     const r=[...Aplus[i],...Bplus[j]],s=[...Aminus[i],...Bminus[j]];
     const res=crossedData(r,s,P,T,NN);
-    assert(res.PM[0]===-995904 && res.state[0]===335 && res.state[1]!==0,"same nonzero crossing and code flags");
+    assert(res.PM[0]===-995904 && res.state[0]===335 && res.state[1]!==0 && res.PM[2]!==res.QM[2],"same nonzero crossing and code flags");
     assert(Sum(Aplus[i],3)===2515968 && Sum(Bplus[j],3)===13832 &&
       Sum(Aminus[i],3)===3511872 && Sum(Bminus[j],3)===1009736,"even absolute scores fixed");
     W.push(res.inverseWeight); Q.push(res.ports[0].theta);
@@ -86,7 +103,7 @@ function regression() {
   for(const k of [-7,0,12])for(let x=1;x<=7;x++)for(let y=8;y<=14;y++)for(let a=15;a<=21;a++)for(let v=22;v<=28;v++)
     if(crossing(x,y,a,v,p,k))tests++;
   assert(tests>4000,"broader reciprocal test sample");
-  return {both_physical_obstructions:true,reciprocal_generic_tests:tests,phase_cross_ratio:q};
+  return {true_ordinary_off_diagonal:true,both_physical_obstructions:true,reciprocal_generic_tests:tests,phase_cross_ratio:q};
 }
 const result=regression();
 if(typeof console!=="undefined") console.log(JSON.stringify(result));
