@@ -43,7 +43,7 @@ For \(k=0,1\) these coprimality claims over \(\mathbf Q[s]\) are checked by exac
 
 For the \(a,c\) target family, the first port with fixed target endpoint \(a\) and variable other endpoint \(B(u)\) has its usual nonzero denominator test, with leading coefficient proportional to \(a-a'\), a unit. Its target-first score contrast with the source anchor is also nonzero. In the second port the source and target gaps are \(-2c'\) and \(-2c\); their difference is a unit. For its crossed cofactor denominator in the target companion centre \(M\), the polynomial is
 \[
- 2[(c'-c)(M^2+Mm_0+m_0^2+c^2+cc'+c'^2)
+ 2[(c'-c)(M^2+Mm_0+m_0^2+c^2+cc'+c'^2+\kappa)
    +(M-m_0)((2c+c')M+(c+2c')m_0)] .
 \]
 Its \(M^2\) coefficient is \(2(c+2c')\); in the possible zero case the \(M\) coefficient is \(12c'm_0\ne0\). This proves the denominator is not identically dead. The companion numerator has its genuine quadratic leading coefficient from \(j_2^2 B_f(M-c,M+c)\); every other old unit flag removes only \(O(1)\) parameters. The source-to-target/target-to-source directions are exactly the two ports of the [original literal phase ledger](support-full-graph-hq-fixed-physical-boundary-fibre.md), with no new gauge condition.
