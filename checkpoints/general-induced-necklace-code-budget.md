@@ -535,6 +535,164 @@ carrier.  After startup, all later transitions carry real physical
 (t)-graph provenance.
 
 
+
+
+### B13. Fixed-score transition curves are thin in the true raw plane
+
+Commit `21d5132b8c8ba8218755fd128df6fc436ffac35f`.
+
+For a rooted full transition
+[
+L=(A,B,D)=Xi'-Xi
+]
+the cubic coordinate (D) is the genuine nonzero physical shore secant
+((-H) on an even turn, (G) on an odd turn).  Import the existing
+fixed-score ordinary--square curve theorem before exposing the four transition
+roots.  For every supplied bounded-degree curve
+[
+F_e(A,B)=0
+]
+depending on the already exposed physical anchor and exact (D(e)),
+[
+oxed{
+#{	ext{actual private transition blocks over }e:F_e(A,B)=0}
+ll M^{o(1)}n.
+}
+]
+A list of (J) supplied curves costs (M^{o(1)}Jn).
+
+On a surviving high rooted book of size
+[
+gg M^{-o(1)}U/sqrt n,
+]
+a short (J)-curve list therefore cannot cover the book once
+[
+Ugg M^{o(1)}J,n^{3/2}.
+]
+Thus the high-(U) residual may be assumed curve-poor in the genuine
+((Delta J,Delta Q)) plane at every retained physical shore secant.
+
+This is only a local carrier cut; it does not by itself pay the translated
+startup center.
+
+### B14. One-center positive startup is normalization-sharp
+
+Commit `ba8b57399c53036cd4420efc635aebaa9bf0d7fd`.
+
+At one exact hard scalar (t), define the real right-center load
+[
+A_t(y)
+=
+sum_x r(t-P(x)+P(y))
+]
+with the same zero/role/private exclusions as the retained hard graph.
+Then
+[
+sum_yA_t(y)=R_tasymp U,
+]
+so the positive two-edge wedge mass at one physical center obeys
+[
+oxed{
+sum_yA_t(y)^2ge R_t^2/nasymp U^2/n=n d^2,
+qquad d=U/n.
+}
+]
+The floor is attained at the normalization level when the hard mass is
+uniform over the (n) centers.
+
+Equivalently, with the genuine signed-triple center function
+[
+T(C)=#{(x,u,v):P(x)+P(u)-P(v)=C},
+]
+one has (A_t(y)=T(t+P(y))) and therefore
+[
+sum_yT(t+P(y))^2ge R_t^2/n.
+]
+
+The desired long-necklace startup behaves as (d^2=U^2/n^2).  Hence any
+positive strategy that conditions on only one shared physical center misses
+the target by the exact factor (n), even before arithmetic losses.
+Another one-center divisor theorem, centered sixth moment, positive
+shared-center Schatten bound, or local curve theorem cannot remove this
+factor.
+
+Therefore every valid successor must couple at least two distinct physical
+centers/turns before positivity: a true two-center (TT^*), a multi-turn
+restricted convolution in the B12 full labels, represented-to-hole coupling,
+or a multi-center exact carrier.
+
+
+
+
+### B15. Two marks plus the true opposite roster pay every remaining column by one root
+
+Commit `bf3ce15c17c9705cc7d0941e4a56fe7e552ff726`.
+
+Fix the complete actual (X)-root roster.  For any two distinct columns
+(p
+e q),
+[
+g_q-g_p=(d_q-d_p)+(h_q-h_p)
+       =P(b_q)-P(b_p)
+e0.
+]
+Thus the two exact rooted-book marks (d_p,d_q) determine the ordered
+physical pair ((b_q,b_p)) with only
+[
+r(g_q-g_p)le M^{o(1)}
+]
+ambiguity.  Once this opposite-roster base is fixed, each remaining actual
+root (b_iin A) determines its mark uniquely:
+[
+d_i=d_p-(h_i-h_p)+P(b_i)-P(b_p).
+]
+
+Therefore, on one fixed (X)-roster,
+[
+#{	ext{private codes}}
+ll
+M^{o(1)}n^{ell-2}min_{p
+e q}B_pB_q.
+]
+In particular, with
+[
+d=U/n,qquad
+T_ell(U):=n^{5-2ell}d^{2ell-2},
+]
+the whole sector
+[
+min_{p
+e q}B_pB_qle T_ell(U)
+]
+is already target-scale:
+[
+ll M^{o(1)}n^3d^{2ell-2}.
+]
+
+Hence every surviving code may be assumed to satisfy, on **both** physical
+translated rosters,
+[
+oxed{B_pB_q>T_ell(U)quad	ext{for every }p
+e q.}
+]
+
+At (Uasymp n^2), (T_ell(U)asymp n^3) for every (ellge3).
+Thus every turn has (Bgg n^{1-o(1)}), and all but possibly the smallest
+turn on each shore have (Bgg n^{3/2-o(1)}).
+
+A concrete global interface is
+[
+mathcal I_ell^{m priv}(U)
+ll
+M^{o(1)}n^{2ell-5}
+sum_aleft(sum_bB_{a,b}ight)^2,
+]
+but the one-center normalization no-go forbids treating this row-load square
+as the missing terminal.  The live successor is genuinely three-turn /
+multi-center: after two marks determine the opposite roster base, the next
+high turn is no longer a free book choice.
+
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
