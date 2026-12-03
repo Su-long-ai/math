@@ -67,3 +67,6 @@ jobs:
         run: node experiments/support_native_modulus_turns.js
       - name: Global curved score chart
         run: node experiments/support_global_curved_scores.js
+
+      - name: Positive-to-nonprincipal normalization transfer
+        run: node experiments/check_main_positive_to_nonprincipal_transfer.js
