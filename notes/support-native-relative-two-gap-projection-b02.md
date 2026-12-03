@@ -366,3 +366,143 @@ replace an already attached prime, or to infer that
 the original signed trace has such a ratio agreement.
 In the \(p\equiv5\bmod12\) case retain the stated
 bounded exceptional slope list.
+
+## 7. The tangent and endpoint directions do not require a slope exclusion
+
+Within this two-gap forecast, all slopes except \(a^2=-1\)
+can in fact be used. (The zero slope uses the one-gap
+theorem and the two unit slopes were handled in Section 5.)
+Here we remove the remaining three algebraic tests (1).
+All earlier two-freeze and native-source requirements remain.
+
+At a nonbase root, \(\eta=0\) gives
+\(P_{a,\rho}'(\gamma)=-3(1-\rho)\gamma^2\ne0\),
+since \(\gamma\ne0\) for the retained nonunit slopes.
+Thus the two true gap rates are still nonzero and the
+constant-order calculation is the simple-root one.
+There is no fractional branch caused by \(\eta=0\)
+in this two-gap problem: the linear gap relation
+already determines \(w=(\rho+a^{-1})y-a^{-1}x+\mu/a+O(x^{-1})\).
+If the top coefficient of the degree-three equation
+vanishes, the quadratic factor after removing the base
+point is then linear with nonzero leading coefficient:
+\(D^3=1-\rho=\rho D^2\) would imply \(D=\rho\), impossible.
+Any root with \(\gamma\) diverging relative to this
+normalizing \(x\) was excluded by the true dominating-root
+orientation. Thus this case also has a simple nonbase
+determination. Only the double nonbase tangent remains.
+
+At a tangent, \(\gamma,\eta\ne0,\ \gamma^3\ne1\), and
+the base root is separate and simple. If \(\mu\ne0\),
+division of the native cubic equality by \(x^3\) gives
+a double root with nonzero \(x^{-1}\) term
+\(3\eta^2\mu/a\). Hence
+\(y=\gamma x+\theta x^{1/2}+y_0+O(x^{-1/2})\).
+The first two corrections \(\theta,y_0\) are determined
+by the orders \(x^{-1},x^{-3/2}\) of the divided equation.
+The bounded opposite potential \(B_\infty=M_D(\infty)\)
+enters the divided equation only at order \(x^{-2}\).
+Thus the target gap/midpoint expansions through their
+constant orders are known from \(a,\mu,\rho,\gamma,\eta\),
+without the unknown matrix. If the voltage is constant,
+the first relative bracket coefficients in \(x^{-1}\),
+\(x^{-3/2}\), \(x^{-2}\) must all vanish. It is enough
+to use the first and last of these. The first is the
+same source linear constraint as in Section 2. The
+last's top homogeneous quadratic in the unknown source
+is unchanged: the target \(x^{1/2}\) corrections introduce
+only target-dependent linear terms in that source.
+In fact the same source-infinity calculation below
+then proves that it cuts a proper source curve.
+
+If \(\mu=0\), put \(y=\gamma x+\theta+o(1)\).
+The order \(x^{-2}\) of the divided cubic determines
+\(\theta^2=\mathcal D(B_\infty)\), an affine function of
+the actual \(B_\infty\) with algebraic coefficients
+determined by the fixed cubic and leading slopes. This
+comes from \(P''_{a,\rho}(\gamma)\theta^2/2\) and the
+order-\(x^{-1}\) correction \(B_\infty/(6\rho y)\) of
+\(z-\rho y\), plus the linear cubic coefficient.
+The source first bracket equation is independent of
+\(\theta\). The second is \(F_2+\theta F_3=0\), with
+\(F_2\) quadratic and \(F_3\) of degree at most one in
+the unknown source variables: terms quadratic in
+target-only constants cancel on source subtraction.
+It suffices to cut by
+\[
+                   F_2^2-\mathcal D(B_\infty)F_3^2=0 .
+ \tag{2}
+\]
+Here \(B_\infty\) is the actual rational function of the
+crossed map determined by \(q,q_0,d_0\), not a freely
+chosen parameter supplied by the unknown source.
+
+We check nonidentity on **each** dimension-two component
+of the source locus given by the first relative bracket
+equation and the native row. In projective leading source
+coordinates \((x',y',z',w')\), the linear equation is
+\[
+         -\gamma x'+y'+a^2(\eta z'-\rho\gamma w')=0 .
+ \tag{3}
+\]
+No component of the leading native cubic on (3) is
+contained in either isotropic potential divisor.
+For example at \(A'=0\) set \(w'=\sigma x'\),
+\(\sigma^2=-1\). Then (3) gives \(y'=C x'+E z'\)
+with \(E=-a^2\eta\ne0\). Restriction of the cubic is
+\((1-\sigma)(x')^3-(C x'+E z')^3-(z')^3\).
+Its mixed coefficients force \(C=0\) if it vanishes
+identically, but then its \(x'^3\)-coefficient
+\(1-\sigma\) is nonzero. At \(B'=0\) set \(z'=\sigma y'\)
+and solve (3) for \(x'\), now using \(\gamma\ne0\) and
+its nonzero \(w'\)-coefficient; the same reasoning applies.
+It follows that at a generic infinity place of every
+such source component both actual potentials \(A',B'\)
+grow quadratically in the source scale.
+
+The top quadratic of \(F_2\) on the source first-equation
+hyperplane is \(Z(j'-a s')/a_1^2\), where
+\(Z=m'-(c_1/a_1)j'\) at leading order.
+The leading native cubic in \((Z,j',s')\) has no component
+contained in \(Z=0\): its \(j'^3\) coefficient on this
+plane is
+\((\gamma^2+\gamma+1)/(1-\gamma)^2\ne0\).
+Nor is there a component contained in \(j'=a s'\):
+the coefficient of \(Z^2 s'\) there is proportional
+to \(a-a^{-2}\ne0\). These nonidentity checks on the
+leading homogeneous cubic apply to every factor of the
+affine native equation after the linear constraint; the
+top homogeneous part of each such factor divides that
+leading cubic.
+
+Thus \(F_2\) has genuine quadratic growth at a generic
+infinity place of every two-dimensional source component,
+which already pays the \(\mu\ne0\) case. In the
+\(\mu=0\) case \(B_\infty\) stays finite at these places.
+Indeed for fixed \(q,d_0\),
+\(\mathcal R=W(q,d_0)/W(q_0,d_0)\to0\) because both
+\(A',B'\) diverge, and
+\[
+               B_\infty=(B_q-\mathcal R B_{q_0})/(1-\mathcal R)
+                   \longrightarrow B_q .
+\]
+Therefore the order-four leading pole of \(F_2^2\)
+cannot cancel against order at most two in
+\(\mathcal D(B_\infty) F_3^2\). Equation (2) is a
+nonidentity after clearing its known denominators
+on every such source component. Hence it gives a
+bounded-degree proper source potential curve, exactly
+the adaptive kind usable with the same two freezes
+as before. This completes the removal of the tangent
+exclusion, not a removal of the forecast requirement.
+
+The [tangent regression](../experiments/check_support_native_relative_two_gap_tangent.js)
+fits actual double directions and tests both isotropic
+source restrictions and true residue bucket fibres,
+including zero offset and nonzero offsets on pure and
+non-pure examples. The remaining \(a^2=-1\) case can
+have loss of the cubic active leading term; this note
+does not assume its nonconstancy. In the actual
+\(p\equiv11\bmod12\) bank that slope is absent; at
+\(p\equiv5\bmod12\) these are the only remaining
+nonnull slopes excluded here.
