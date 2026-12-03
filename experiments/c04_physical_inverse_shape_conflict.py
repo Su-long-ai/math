@@ -44,6 +44,7 @@ res=sp.factor(sp.resultant(f2,f3,y))
 assert res == x**2*(3*x**2+2*x+3)
 
 G=sp.groebner([f2,f3,3*x**2+2*x+3],y,x,order="lex")
-assert x+2*y-1 in list(G.polys)[0].as_expr(), "unexpected Groebner ordering"
+assert sp.expand(list(G.polys)[0].as_expr() - (x + 2*y - 1)) == 0
+assert sp.expand(list(G.polys)[1].as_expr() - (3*x**2 + 2*x + 3)) == 0
 
 print("PASS: physical inverse-shape exact-level factorization and exception menu")
