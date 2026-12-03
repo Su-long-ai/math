@@ -1,0 +1,8 @@
+'use strict';function verify(){let ans={};for(const k of [0,-1]){const n=17,f=x=>x*x*x+k*x,rows=[],bins=new Map();for(let x=1;x<=n;x++)for(let u=x+1;u<=n;u++)for(let a=1;a<=n;a++)for(let b=a+1;b<=n;b++){const rr=[x,u,a,b];if(new Set(rr).size<4)continue;const j=f(x)+f(u),h=j-f(a)-f(b);if(!h)continue;if(!bins.has(h))bins.set(h,[]);bins.get(h).push([j,rr]);}for(const [h,grp] of bins)for(const [j,r] of grp)for(const [m,s] of grp){let roots=r.concat(s);if(new Set(roots).size===8&&j!==m)rows.push([h,j-m,roots.reduce((m,x)=>m|(1<<x),0)]);}
+ let seen=0,unbiased=0,grid=0;for(const p of [3,5,7])for(const q of [11,13,17]){let bs=new Map(),mod=(v,z)=>(v%z+z)%z;for(let i=0;i<rows.length;i++){let [h,t]=rows[i],key=mod(h,q)*p+mod(t,p);if(!bs.has(key))bs.set(key,[]);bs.get(key).push(i)}
+ let col=0, witnesses=0;const freqSquare=(z,key)=>{const m=new Map();for(const i of z){const k=key(rows[i]);m.set(k,1+(m.get(k)||0))}return [...m.values()].reduce((a,v)=>a+v*v,0)};
+ for(const z of bs.values()){col+=z.length*z.length;unbiased+=z.length*z.length-freqSquare(z,r=>r[0])-freqSquare(z,r=>r[1])+freqSquare(z,r=>r[0]+','+r[1]);if(witnesses>=8)continue;
+ search:for(const i of z)for(const j of z){const A=rows[i],B=rows[j];if(A[0]===B[0]||A[1]===B[1]||(A[2]&B[2]))continue;if(mod(A[0]-B[0],q)||mod(A[1]-B[1],p))throw Error('invalid full anchor');witnesses++;if(witnesses>=8)break search;}}
+ seen+=witnesses;
+ if(col*p*q<rows.length**2)throw Error('Cauchy');grid++;}
+ ans[k]=[rows.length,grid,unbiased,seen];}return ans;}if(typeof module!=='undefined'&&require.main===module)console.log(JSON.stringify(verify()));
