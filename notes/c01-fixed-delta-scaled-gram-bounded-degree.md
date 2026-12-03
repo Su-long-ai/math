@@ -1,3 +1,5 @@
+> **2026-12-03 AUDIT / SUPERSESSION.** Sections 1–3 through equation (11) contain a valid **one-chord** algebraic lemma: for one input chord and prescribed output score, the union over all one-chord A02 scaled-potential parameters has at most 24 outputs. **Sections 4–6 and equations (12)–(18) are withdrawn as an application to the actual A01 conditional-state Fourier kernel.** The real kernel is (L_g(r,s)L_g(s,r)): its two chord factors share the same frequency pair. After scaled Gram orthogonality one gets two equations for **sums of endpoint potentials**, not four independent one-chord matching equations, so the claimed (24^2) product-degree bound does not follow. See `notes/c01-shared-frequency-scaled-gram-repair.md` for the corrected kernel and the valid fixed-scaling fibre theorem. Checkpoints 01–03 are unaffected.
+
 # C01 checkpoint 04 — fixed row difference makes the full scaled-Gram union bounded-degree
 
 **Status: PROVED new finite-field operator lemma + row-normalized weighted bound.**  
