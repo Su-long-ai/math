@@ -87,6 +87,11 @@ print({
 
 # This fixture is intended only as a boundary stress, not an asymptotic proof.
 # It must exhibit many distinct active rows at the same exact nonzero level.
-assert len(active) >= len(selected_rows)
-assert sumC_selected >= len(selected_rows)
+assert len(active) == 68
+assert all(C == 1 for N,C in active.values())
+assert (minN_selected, maxN_selected) == (2,4)
+assert sumC_selected == 17
+assert abs(H_selected - 91/12) < 1e-12
+assert abs(H_all - 91/3) < 1e-12
+assert abs(W_all - 91/3) < 1e-12
 print("PASS c06 A08 harmonic-row stress")
