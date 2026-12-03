@@ -300,6 +300,71 @@ form a true zero-curl rectangle.
 
 This proves (2).
 
+
+
+---
+
+## 5A. Weighted and phase-aligned extraction loses only a constant
+
+The degree-four conflict graph gives a stronger statement than (15).
+
+Let
+\[
+\omega_j\ge0,\qquad V_j\in\mathcal V
+\]
+be arbitrary nonnegative physical weights.  A graph of maximum degree at
+most four is properly colorable with at most five colors.  Write
+\[
+\mathcal V=\mathcal V_1\sqcup\cdots\sqcup\mathcal V_5
+\]
+with every \(\mathcal V_a\) root-private.  Then one color satisfies
+\[
+\boxed{
+\sum_{V_j\in\mathcal V_a}\omega_j
+\ge
+\frac15\sum_{V_j\in\mathcal V}\omega_j.
+}
+\tag{15a}
+\]
+
+Thus the root-private reduction preserves a constant fraction of **positive
+physical mass**, not merely cardinality.
+
+There is also a signed version.  Let \(b_j\in\mathbb C\) be arbitrary
+coefficients and suppose
+\[
+Z=\sum_{V_j\in\mathcal V}b_j\ne0.
+\]
+Rotate by the phase of \(Z\).  Partition the complex plane into a fixed
+number \(M_0=O(1)\) of angular sectors of width \(<\pi/3\).  At least one
+sector \(\mathcal S\) has projected real mass
+\[
+\sum_{j\in\mathcal S}\operatorname{Re}(e^{-i\arg Z}b_j)
+\gg |Z|.
+\]
+Color the induced conflict graph on \(\mathcal S\) with five colors.  One
+root-private color \(\mathcal F_{\rm ph}\) then satisfies
+\[
+\boxed{
+\left|
+\sum_{j\in\mathcal F_{\rm ph}}b_j
+\right|
+\gg |Z|
+}
+\tag{15b}
+\]
+up to an absolute constant depending only on the fixed angular partition.
+
+Equivalently:
+
+> any large coherent same-\(h\) column sum contains, at constant loss, a
+> phase-aligned family of pairwise root-disjoint genuine q-native records.
+
+This is the form needed by a later signed/cofactor/B09 argument.  The
+root-private extraction itself creates no power loss and does not take
+absolute values prematurely.
+
+
 ---
 
 ## 6. Native interpretation
