@@ -226,3 +226,81 @@ three crossed projective constraints explicitly. It includes
 eight joint \(H,W\) agreements in the finite light menu of
 size ten. This checks the physical alignment and scopes,
 not the asymptotic richness estimate.
+
+
+## 4. The entire literal integer-ratio-flat branch is thin, with no fan menu
+
+Keep the same good off-axis physical vertices. Lift their potential
+coordinates to the **actual integer quadratic potentials** (use one
+fixed shared normalization if it is needed to clear denominators).
+If the native Mellin equality
+\[
+              W(q,d)W(q_0,d_0)=W(q,d_0)W(q_0,d)
+\]
+holds **over the integers**, not only in the native residue field,
+then the crossed map (1) exists over \(\mathbb Q\). This branch
+has a target-scale upper even without the additive \(H\) restriction.
+The point is an arithmetic dichotomy on the same literal four corners,
+not a preassigned family of maps.
+
+* If this rational \(M_S\) is affine, fixing the two actual straight
+  source points \(q,q_0\) determines its slope and intercept.
+  Fix also \(d\). Then \(B_{d_0}=M_S(A_d)\) and
+  \(A_{d_0}=M_S^{-1}(B_d)\) are fixed **literal integer potentials**
+  for the remaining vertex. Each exact potential is a ternary-free
+  sum of two squares with fixed affine root normalization and a
+  fixed additive constant. Its real roots, ordered and signed,
+  have \(M^{o(1)}\) possibilities by the ordinary sum-of-two-squares
+  divisor bound (zero forces both normalized roots to zero and
+  cannot increase this estimate). Both ordered potential values
+  together therefore have \(M^{o(1)}\) true physical record lifts.
+* If the rational \(M_S\) is nonaffine, fix \(q,d,d_0\), which
+  gives its three straight/crossed constraints and determines
+  the rational map. Choose a polynomial-height integer matrix
+  \((a,b;c,e)\) for this rational map (three linear equations
+  and bounded-size minors suffice). Then for every exact
+  integer potential point on its graph,
+  \[
+                     (cA+e)(cB-a)=bc-ae\ne0.
+  \]
+  Thus the whole exact graph has \(M^{o(1)}\) possible ordered
+  integer potential points at the allowed height, by the
+  divisor bound; each again has \(M^{o(1)}\) physical lifts.
+  The missing \(q_0\) is in this thin exact family.
+
+Accordingly the literal branch costs
+\[
+ M^{o(1)}\big(\beta_D B_Q^2 B_D+\beta_Q B_Q B_D^2\big)
+\]
+in the positive relative TT* expansion with the native old weights.
+The two cases are counted after their respective genuine three
+vertices are fixed; the proof does not claim simultaneous
+four-direction closure on either case separately.
+An actual exact equality of these two products is sufficient
+for both crossed projective maps over \(\mathbb Q\), so no
+separate lift of the second map is needed.
+
+In particular let
+\[
+              D_W=W(q,d)W(q_0,d_0)-W(q,d_0)W(q_0,d).
+\]
+On the surviving modular-only branch this is a **nonzero actual
+integer** divisible by the original native \(p\).
+It is, up to sign, the corresponding determinant with four
+crossed rows \((A_iB_i,A_i,B_i,1)\), as seen by multiplying the
+two ratio denominators. The determinant from the transposed
+crossed map expresses the **same** cross-ratio identity, up to
+sign; they must not be used as independent congruences.
+If the four true \(A\)-potentials lie in an interval of length
+\(L_A\) and all four true \(B\)-potentials in one of length \(L_B\),
+then \(|D_W|\le2 L_A^2 L_B^2\).
+For \(2 L_A^2 L_B^2<p\), native modular flatness therefore
+already belongs to the paid literal branch.
+No such terrain of short **actual** potential intervals is
+asserted from merely knowing the residues or the capped
+Möbius fan size. In general the new nonzero determinant is
+a polynomial in the actual quadratic potentials of
+four native records, not an independent bounded-menu
+polynomial in the three scalar chord scores of the older
+composite corner sieve. Its \(p\)-divisor attachment alone
+does not control the remaining relative trace.
