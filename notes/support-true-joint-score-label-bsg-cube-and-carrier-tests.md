@@ -41,6 +41,23 @@ For polynomial height relative to \(n\) and \(K\ge n^\delta\) fixed, choose \(\e
 
 For context, a supplied rational parametrization of polynomial height having at least two *distinct geometric poles in the collection of its four coordinates* gives only \(M^\epsilon\) actual points, not a polynomial-size exception. In each coordinate use a homogeneous coprime numerator and denominator at a primitive parameter pair. Integrality forces the nonzero integer denominator value to divide a fixed nonzero resultant by the two homogeneous Bézout identities; each denominator thus has divisor-many values. If some denominator has two distinct geometric roots, any nonzero fixed value gives divisor-many parameters of polynomial height by the binary form norm/divisor bound (irreducible factors of degree at least two use ideals and bounded-degree logarithmic unit packing, while two distinct rational linear factors give two linear equations after divisor choice). If the distinct poles only arise across denominator coordinates, two different rational linear-power denominators give two independent fixed linear values. A single geometric pole is rational and moving it to infinity reduces to the polynomial case. This version still requires a supplied rational parameterization and polynomial heights, not arbitrary algebraic curves of unbounded genus or any asserted consequence of BSG.
 
+
+### Four separate affine channels on a common changing score
+
+For the pure cubic, there is also a direct certificate for the prospective *four-channel* chart for one exact score parallelogram. Suppose four independent affine root pairs in a common rational parameter have scores \(S,S+U,S-h,S+U-h\), with the four literal offsets distinct and the common score genuinely cubic in the parameter. This includes all growing affine charts on which every root remains on the same physical sign tail on an unbounded parameter ray. Such a root-private chart does not exist.
+
+Indeed take one common parameter translation to remove the quadratic coefficient of the shared nonconstant part. If an upper pair has nonzero slopes \(a,b\) and intercepts \(c,d\), then \(a^2c+b^2d=0\). Write
+\[
+ L=a^3+b^3,\quad R=ac^2+bd^2,\quad C=c^3+d^3.
+\]
+Two affine score representations of the upper pair of translates have the same \(L,R\); to turn this comparison into a slope restriction one does not assume their slopes equal in advance. If they do have the same unordered slopes, their intercept pairs are the two signs and their constant scores are \(\pm C\). For such a slope type,
+\[
+ \frac{C^2}{R^3}=\frac{L}{a^3b^3}-\frac4L,\qquad C\ne0
+\]
+whenever \(R\ne0\), after substituting \(d=-a^2c/b^2\). Thus **if both translated channels independently retain their unordered affine slope pairs**, matching the same nonzero translation \(U\) on the two shores forces \(C^2=U^2/4\), the same slopes by \(L,R\), and consequently only the two constant offsets \(\pm C\). This directly excludes a fixed-slope affine translate chart for all four distinct scores. If some pair has one zero slope, all other pairs must also by exponent-three Fermat and the common cubic coefficient; the common quadratic coefficient then forces the same growing affine raw root in each, contradicting root privacy.
+
+The arbitrary four-affine-channel case can have different slope pairs within one translated edge; the displayed invariant does not exclude this by itself. It is not needed for the stronger quantitative conclusion (2) about every single actual affine chart and a small union of them. Neither conclusion infers a chart from a Boolean cube.
+
 ## 3. If even a modular code hypersurface is supplied, joint nonexpansion forces a flat code coset
 
 There is a separate result genuinely using **all** displayed phases. Reduce the score modulo the original \(q\) and let
