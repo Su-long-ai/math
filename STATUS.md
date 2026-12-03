@@ -2483,3 +2483,80 @@ Do not return to:
 - private ratio power-class independence alone;
 - generic bounded-degree fibre theorems with no global aggregation.
 
+
+
+## 2026-12-03 integrator refinement — two tempting stability routes are now sharply scoped
+
+The scalar eighth remains **OPEN**.
+
+Two new exact checks prevent overclaiming from the current physical-pair critical line.
+
+### 1. Carry-translation stability is exact, but the current saturation is too weak for B06
+
+For one genuine A01 row, write
+[
+P(x)-P(y)=ar g+p,m(c),
+]
+and for (t=pT) let
+[
+a_m=#{c:m(c)=m},qquad D_g=max_m a_m.
+]
+Then
+[
+oxed{
+D_gN_g-C_g(t)
+=
+sum_m a_m(D_g-a_m)
++
+rac12sum_m(a_m-a_{m-T})^2.
+}
+]
+
+Thus true rowwise near-equality
+[
+C_g(t)ge(1-arepsilon)D_gN_g
+]
+would force both nearly maximal exact-score fibres and long (T)-translation chains; one component has at least
+[
+(arepsilon D_g^2)^{-1}
+]
+carry levels.  Since (D_g=M^{o(1)}), a polynomial chain follows from a power-small **relative** deficit (arepsilonle n^{-c}).
+
+The current critical-line statement is only exponent-level saturation at the ambient (n^4) physical-pair scale.  It does not imply this (1-n^{-c}) rowwise density.  Moreover B06's AP variable fixes a physical root-gap divisor and studies ((P(x)-P(y))/q), while the A01 carry is ((P(x)-P(y)-ar g)/p).  A root-gap localization is additionally missing.
+
+Read `notes/integrator-carry-translation-stability-b06-interface.md`.  Do not route the whole critical line to B06 without both the density and root-gap bridges.
+
+### 2. One generic physical port curve is uniformly relative-Sidon, not anti-Sidon
+
+Fix one live physical source chord and one crossed target boundary.  The exact B04/B09 label curve
+[
+vmapsto(zeta(v),
+u(v))
+]
+is birational on the generic chart.  Its voltage coordinate has one order-three pole at infinity and one finite simple pole.
+
+On the active prime class (pequiv11pmod{12}), a nontrivial group translate
+[
+(H,Q)cdot(z,u)=(z+H,Qu)
+]
+cannot stabilize the curve: the induced (mathbf F_p)-rational automorphism must fix both poles, its affine slope satisfies (A^3=1), hence (A=1), and then (H=0,Q=1).
+
+Consequently every nonidentity relative-label fibre has (O_P(1)) points by Bézout.  For **every** finite live subset (A) of one such port curve,
+[
+oxed{
+E_{mathbf F_p	imesmathbf F_p^	imes}(A)asymp_P |A|^2.
+}
+]
+
+So cubic algebraicity of one port curve forces Sidon-scale energy, not a power-larger anti-Sidon energy.  Any physical anti-Sidon closure must use synchronized **multi-port / exact-level / cross-boundary coupling**, not one fixed port.
+
+Read `notes/integrator-fixed-port-relative-sidon.md`.
+
+### Updated strict frontier
+
+The surviving global obstruction is now even more specific:
+
+- **signed order:** obtain strictness in the cross-row shared-character × voltage middle operator beyond the physical-pair critical line;
+- **positive/CRT order:** obtain a legal gain on the synchronized two-port / broad-native-code zero-integer-curl family.
+
+Neither pure row-translation stability nor one-port label algebraicity can supply the missing power.
