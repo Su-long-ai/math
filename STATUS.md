@@ -2601,3 +2601,106 @@ Current exact P0 is therefore **strictness/stability on the complete synchronize
 4. the super-square-root branch \(m\gg q^{1/2}\), treated as a positive exact-carrier/stability concentration.
 
 Do not return to another fixed-h fibre, common-boundary extraction, or bounded TT* codegree theorem.
+
+
+## 2026-12-03 integrator update — fixed-label multicarry fan reduced to absolute-shift arithmetic
+
+The unrestricted scalar eighth remains **OPEN**.
+
+### Broad-carry fan now has a bounded physical carrier
+
+C01's no-saving inverse produces one fixed
+[
+(	au_*,H_*,
+u_*)
+]
+across fixed-power many distinct literal exact carries, with a nearly linear common-boundary outer reservoir for every selected carry.
+
+C02 now converts this into a finite-complexity physical object:
+- either two distinct exact carries use the same ordered physical boundary-root pair;
+- or the union of the carry matchings contains a bounded even boundary-root cycle.
+
+Read:
+- `checkpoints/c01-fixed-word-label-multicarry-fan.md`;
+- `checkpoints/c02-fixed-label-multicarry-short-boundary-cycle.md`.
+
+### Proper edge colouring upgrades the cycle to rainbow
+
+After the parallel-boundary branch is removed, the carry support is a simple properly edge-coloured graph: every exact carry colour is a matching.
+
+Kim--Lee--Liu--Tran's published rainbow-cycle theorem therefore applies. For any fixed
+[
+k>2/eta,
+]
+the graph contains a rainbow (C_{2k}), and iterative deletion yields
+[
+K^{1+eta/2-o(1)}
+]
+edge-disjoint bounded rainbow cycles.
+
+Thus on every such cycle the exact carries
+[
+D_1,ldots,D_{2k}
+]
+are pairwise distinct and
+[
+D_1-D_2+cdots-D_{2k-1}-D_{2k}=pq,m.
+]
+
+If (m=0), this is a genuine bounded additive relation among pairwise distinct exact carries; repeated-colour degeneracy is no longer available.
+
+Read `notes/integrator-rainbow-multicarry-cycle-packing.md`.
+
+### Relative multi-anchor interpolation is exhausted
+
+C04 proves that fixing any finite relative one-port label template does **not** recover the partner source. Writing
+[
+b=F_c(d_1)in mathbf F_q	imesmathbf F_q^	imes,
+]
+all relative anchor equations only prescribe
+[
+F_c(d_i)=g_i b.
+]
+The free parameter space remains ((c,b)), of generic dimension four, independent of the number of relative anchors.
+
+Therefore the missing datum is the partner-dependent **absolute one-port shift / base label**
+[
+a_f 	ext{or equivalently }b.
+]
+
+Read:
+- `notes/c04-fixed-outer-anchor-constant-word-substar.md`;
+- `notes/c04-multi-anchor-relative-label-template.md`;
+- `notes/c04-relative-template-source-recovery-no-go.md`.
+
+### Exact live frontier
+
+Do **not** use carry-only cycle phase as a contradiction: carry is an exact cocycle and telescopes. Do **not** add more relative anchors expecting source recovery.
+
+P0 is now the arithmetic coupling between the absolute one-port shift and the literal exact carry / center score / lift jump.
+
+Three terminal branches:
+
+1. **Parallel boundary:** fixed
+   [
+   (	au_*,H_*,
+u_*,a,b)
+   ]
+   with at least two distinct exact carries.
+2. **Rainbow nonzero holonomy:** bounded rainbow cycle with
+   [
+   Omega=pq,m,qquad m
+e0.
+   ]
+   Need a characteristic-zero resultant/carrier equation retaining the moving outer companions.
+3. **Rainbow zero holonomy:** a power-sized packing of bounded rainbow cycles with pairwise-distinct carries satisfying exact additive relations. Quantify whether this forces the existing exact-score BSG/rich-carrier threshold.
+
+The highest-value theorem is:
+[
+oxed{
+	ext{exact carry / center score / lift}
+Longrightarrow
+	ext{bounded control of the absolute one-port shift}
+}
+]
+or else an explicit sharp countermodel showing those quantities can vary independently under the full fixed-(h), fixed-p-row, root-private constraints.
