@@ -447,6 +447,94 @@ Hence a large fixed derivative-word family forces high **original**
 (R)-weight on differences of its partial sums.
 
 
+
+
+### B12. Full ((1,2,3))-moment transition word has subpower fixed-word fibre
+
+Commit `ef738288f8d7a9e18f4a1f5e6742000b91b6c095`.
+
+For the actual complementary witness pair on cycle edge (j), retain the
+complete true-root tag
+[
+Xi_j=(u_j-v_j, u_j^2-v_j^2, P(u_j)-P(v_j)).
+]
+Its cyclic transition label is
+[
+L_j:=Xi_{j+1}-Xi_jinmathbf Z^3,qquad sum_jL_j=0.
+]
+The cubic coordinate of (L_j) is a genuine physical shore secant:
+[
+[L_{2i}]_3=-H_i,qquad [L_{2i+1}]_3=G_{i+1}.
+]
+
+On the endpoint-private branch every adjacent four-root block is all-distinct.
+For one fixed nonzero
+[
+L=(A,B,D),
+]
+the three signed moment equations of degrees (1,2,3) have only
+(M^{o(1)}) true four-root solutions.  The usual identity
+[
+A^4+3B^2-4AC
+=
+12(u'-u)(u'-v')(v-u)(v-v')
+e0
+]
+gives divisor-many cross-difference patterns, and the fixed quadratic/cubic
+moment fixes the common translation.
+
+Hence one exact complete transition word
+[
+(L_0,ldots,L_{2ell-1}),qquad sum_jL_j=0,
+]
+supports only
+[
+oxed{M^{o(1)}}
+]
+normalized private necklace codes.  Once one adjacent witness-pair transition
+is lifted, every later (Xi_j) is forced by the word.
+
+For exact adaptive menus (K_0,ldots,K_{2ell-2}),
+[
+mathcal I_{ell,mathrm{menus}}^{m priv}(U)
+ll
+M^{o(1)}prod_{j=0}^{2ell-2}K_j.
+]
+For one global exact label set (mathcal L), (|mathcal L|=K),
+[
+mathcal I_{ell,mathcal L}^{m priv}(U)
+ll
+M^{o(1)}
+Z_{2ell}(mathcal L)
+le
+M^{o(1)}K^{2ell-1}.
+]
+Writing (d=U/n), this sector is target-scale whenever
+[
+oxed{
+Kle n^{3/(2ell-1)}d^{(2ell-2)/(2ell-1)}.
+}
+]
+
+The projection-order gain is equally important.  The first two labels already
+recover, with only (M^{o(1)}) ambiguity,
+[
+X_0,X_1,quad Y_0,Y_1,quad d_0,d_1,d_2,
+]
+and therefore the original scalar
+[
+oxed{t=d_0+X_0-Y_0.}
+]
+So after two full labels the continuation is genuinely inside one original
+hard (Gamma_t), with no guessed translate or target-selected prime.
+
+This turns the long-necklace residual into a **startup-support problem**:
+control the support of the first two full transition labels, or prove that a
+super-target support forces a paid bounded-degree characteristic-zero
+carrier.  After startup, all later transitions carry real physical
+(t)-graph provenance.
+
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
