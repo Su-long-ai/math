@@ -55,6 +55,41 @@ while(eq(alternating(arms.map(x=>S(x[0]))),frac(0n))) {
  }
  assert(hit,"nonzero variation");
 }
+
+/* Move off the ordinary diagonals at both primes without changing either
+ * of the target arm scores modulo either prime. Two explicit secants. */
+const Dbase=[12n,1n,-9n,-10n].map(z=>frac(z));
+const perms=[[1,2,3,0],[0,1,3,2],[0,3,1,2],[1,0,2,3]];
+const wp=[92n,86n,35n,19n], wq=[42n,69n,99n,101n];
+function sum(xs){return xs.reduce(add,frac(0n));}
+function dot(xs,ys){return sum(xs.map((x,i)=>mul(x,ys[i])));}
+function involute(zz,K){
+ const den=dot(zz,K.map(sq));
+ for(const m of [p,q])assert(residue(den,m),"involution denominator unit");
+ const t=neg(div(dot(zz.map(sq),K),den));
+ return zz.map((z,i)=>add(z,mul(t,K[i])));
+}
+for(let i=0;i<4;i++){
+ const Wden=P*10n**3n+1n, wcrt=crt(wp[i],wq[i]);
+ const Wtarget=-1730062036858501n*Wden/10n**15n;
+ const w=frac(Wtarget+mod(wcrt-Wtarget,P),Wden);
+ const rawdir=[frac(1n),sub(frac(-144n),mul(frac(81n),w)),w,frac(0n)];
+ const D=perms[i].map(j=>Dbase[j]), direction=perms[i].map(j=>rawdir[j]);
+ assert(eq(dot(D.map(sq),direction),frac(0n)),"direction tangent at infinity");
+ const ell=div(mul(frac(-3n),dot(D,direction.map(sq))),sum(direction.map(f)));
+ const E=D.map((x,i)=>add(x,mul(ell,direction[i])));
+ assert(eq(sum(D.map(f)),frac(0n))&&eq(sum(E.map(f)),frac(0n)),"both infinity points lie on Fermat cubic");
+ const old=arms[i].flat(), move=involute(involute(old,D),E);
+ assert(move.every(z=>z[0]>0n),"positive after secant composition");
+ assert(eq(sum(old.map(f)),sum(move.map(f))),"secant composition preserves literal cubic level");
+ const row=move.slice(0,2),col=move.slice(2);
+ for(const m of [p,q]) {
+  assert(residue(sum(old),m)!==residue(sum(move),m),"ordinary off-diagonal in both fields");
+  assert(residue(S(row),m)===residue(S(arms[i][0]),m)&&residue(S(col),m)===residue(S(arms[i][1]),m),"preserves exact pair-score cells at both primes");
+ }
+ arms[i]=[row,col];
+}
+
 const rationalRoots=[...anchor,x1,x2,y1,y2,...arms.flat(2)];
 const scale=rationalRoots.reduce((u,[a,b])=>u*b/gcd(u,b),1n);
 assert(gcd(scale,P)===1n,"scale prime-to-both");
@@ -75,8 +110,9 @@ let vv=0n,ww=0n;
 for(let i=0;i<4;i++){
  const t=interiorS[i],A=SI(arms[i][0].map(Z)),B=SI(arms[i][1].map(Z));
  assert(aS+t===A+B,"literal integer carry identity");
+ for(const m of [p,q])assert(residue(sub(sum([...anchor,...interiors[i]]),sum(arms[i].flat())),m),"an actual strict rectangle survives ordinary-diagonal trims");
  assert((t-A)%p===0n && (t-B)%q===0n && (t-A)%q!==0n && (t-B)%p!==0n,"two nonzero native marks");
  const eps=i===0||i===3?1n:-1n; vv+=eps*A;ww+=eps*B;
 }
 assert(vv===-ww&&vv!==0n&&vv%P===0n,"nonzero exact cycle voltage");
-console.log(JSON.stringify({p:String(p),q:String(q),rawRoots:roots.length,occupiedCells:13,scaleDigits:String(scale).length,negativeVoltage:vv<0n,voltageDigits:String(vv<0n?-vv:vv).length,quotientLow12:String(mod(vv/P,10n**12n))}));
+console.log(JSON.stringify({p:String(p),q:String(q),rawRoots:roots.length,occupiedCells:13,ordinaryOffDiagonalAtBothPrimes:4,scaleDigits:String(scale).length,negativeVoltage:vv<0n,voltageDigits:String(vv<0n?-vv:vv).length,quotientLow12:String(mod(vv/P,10n**12n))}));
