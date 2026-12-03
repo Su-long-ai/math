@@ -1,6 +1,6 @@
 # Fixed true diagonal anchors: exact powerclass exclusion and a nonadditive CRT prime cycle
 
-This uses the actual anchors and exact values of the [single-pair CRT arrays](support-native-crt-single-pair-matrix.md) and [per-prime-pair positive source](support-root-scale-prime-pair-thickness.md), not an arbitrary residue matrix. A genuinely supplied short exact class menu can be paid. A prime cycle, even with all of its own roots genuinely private, does not itself make such a menu or a carry rectangle between different prime pairs.
+This uses the actual anchors and exact values of the [single-pair CRT arrays](support-native-crt-single-pair-matrix.md) and [per-prime-pair positive source](support-native-transverse-excess-at-typical-prime-pairs.md), not an arbitrary residue matrix. A genuinely supplied short exact class menu can be paid. A prime cycle, even with all of its own roots genuinely private, does not itself make such a menu or a carry rectangle between different prime pairs.
 
 Use the positive pure cube input. For opposite actual binary pairs \(A,D\), let \(a=T(A),d=T(D)\), \(K=a+d>0\), and \(\Delta=d-a\). For actual middle pairs \(B,C\) write
 \[
