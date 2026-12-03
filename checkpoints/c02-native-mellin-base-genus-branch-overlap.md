@@ -36,7 +36,9 @@ Hence:
     k=2 -> genus 2
     k=3 -> genus 1.
 
-The k=3 lane is exactly the three-branch-value alignment / genus-one lane already routed by main to bounded-degree isogeny. The pure-cubic rational genus-one exact-score lane is paid by `c02-pure-cubic-rational-isogenies-all-paid.md`. The unresolved quotient carriers are therefore only k=0,1,2.
+The k=3 lane has **base quotient genus one**. This must not be confused with the genus of the full physical carrier in E_+ x E_-: pulling back the two degree-2 pair-swap covers can raise the genus. Main's bounded-isogeny payment applies only when the **full normalization** is genus one. Thus k=3 is only a necessary quotient condition for that lane, not an automatic payment.
+
+For k=4 the transported branch sets are identical. The two degree-3 covers can then be isomorphic, the degree-9 fibre product is reducible, and the connected formula below does not apply. One graph component is the explicit common-cover/scaling relation; its full lift must be classified separately. No claim that the entire k=4 physical carrier is paid is made here.
 
 ## 1. Branch values
 
@@ -64,7 +66,7 @@ At an unmatched simple branch value, the ramified point of one cover pairs with 
 
 At a common simple branch value, ramified-ramified locally gives u^2=v^2, hence two normalized index-2 branches (contribution 2); ramified-unramified and unramified-ramified contribute one each. Total contribution: 4.
 
-With k common branch values there are 8-2k unmatched values, so
+For k<=3 common branch values there are 8-2k unmatched values, so
 
     R = 3(8-2k) + 4k = 24 - 2k.
 
