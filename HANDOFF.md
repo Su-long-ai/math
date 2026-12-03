@@ -1,4 +1,37 @@
-# Current main continuation — 2026-12-04
+# Current main continuation — 2026-12-04 03:xx UTC+8
+
+**Unrestricted scalar eighth remains OPEN. Read this block before older handoff text.**
+
+### P0-A — private C4: switch-weighted score-Ceva transfer
+
+The finite-field critical geometry is now solved. After globally paying tangent-slope collisions and derivative-singular roots, the genuine Ceva label graph on ordered distinct triples is the \(PGL_2(\mathbf F_p)\) involution-class expander: degree \(p^2\), all nontrivial singular values \(\le p\). The three actual switched levels read the forgotten exact score base:
+\[
+t_i=h+\alpha_i.
+\]
+Do **not** search for another generic Ceva incidence theorem, complete the Kummer row to all of \(\mathbf F_p\), or identify the Cayley self-label with literal B09 by gauges; all three routes are now settled/no-go. The live theorem must keep the common integer base \(h\) and the three switch weights while using the centered \(PGL_2\) spectrum.
+
+The other switched critical lane is the derivative-regular \(4\times3\) Cayley incidence-grid rank drop
+\[
+\det\begin{pmatrix}\mathscr L(\zeta)\\ \mathscr L(\zeta^{-1})\end{pmatrix}=0
+\]
+(or \([\mathscr L(w^2);\mathscr L(w)]\) for the pure cube). It is a separate explicit arithmetic carrier, not an opaque 9-variable determinant.
+
+### P0-B — long necklaces: two-center/full-transition-word aggregation
+
+A fixed complete degree-\((1,2,3)\) transition word has only \(M^{o(1)}\) true private codes; its first two labels recover the original hard scalar and physical prefix. One-center startup is proved normalization-sharp and misses by exactly one factor \(n\). Therefore work on two consecutive centers/turns, a TT* of the full transition labels, or a multi-turn restricted convolution retaining both shore rosters and holes. Do not multiply one-turn fibres independently around the necklace.
+
+### P0-C — signed root-scale carrier
+
+The historical \(p\asymp M\) cross-\(\delta\) coherence problem is closed:
+\[
+\deg_{\rm all\text{-}\delta}\ll n,\qquad
+\|K_{\rm all\text{-}\delta}\|\ll n^{-1}.
+\]
+This also pays the broad-\(\tau\) row synthesis on that historical carrier. Do **not** count this as a root-scale \(p\asymp n\) theorem. The live signed P0 remains the root-scale/nonseparable two-port contraction or effective-rank gain on the genuine weighted closed physical carrier.
+
+### P1 — generic five-root supplier
+
+The p-active historical strip is paid; stationary cancellation now gives a regular same-slot \(pq^2\) root class, and square-plus-score is a complete terminal once the modulus product exceeds \(M\). The unresolved generic score-unit route needs a genuinely attached extra measurement/selector on the same atoms. Answer-selected primes, many scalar factors without resultant contact, and complete-field phase depth are not prefix suppliers.
 
 **Start here:** [checkpoints/main-integrator-synthesis-2026-12-04.md](checkpoints/main-integrator-synthesis-2026-12-04.md), then [checkpoints/adversarial-verifier-current-frontier-index.md](checkpoints/adversarial-verifier-current-frontier-index.md). The unrestricted scalar eighth remains **OPEN**.
 
