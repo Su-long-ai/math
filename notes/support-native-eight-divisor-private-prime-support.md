@@ -1,0 +1,84 @@
+# Private new prime support in the genuine eight-divisor heavy derivative family
+
+Status: proved exact arithmetic refinement of the aligned eight-divisor P0, conditional only on its actual small score-difference set. Excludes fixed-sum menus and a class of characteristic-zero carriers on a near-full sample. A modular derivative identity at the native prime alone does not meet the exact carrier premise; scalar eighth remains open.
+
+The input is the genuine same-book aligned family of main [911d8732](https://github.com/Su-long-ai/math/commit/911d8732), with a fixed \(h,U,V\), \(q\mid h\) and four distinct upper \(q\)-columns. Work over a fixed integral cubic \(P\) and height parameter \(M\). The \(K^{1-o(1)}\) physical base records have injective exact upper pair score \(S\). Their canonical lift/column code has difference set of size \(K^{1+o(1)}\); the exact score is affine in that code. Consequently the set \(\mathcal S\) of exact base scores obeys \(|\mathcal S-\mathcal S|\le K^{1+o(1)}\).
+
+Write \(c_i=r-\epsilon h\) for the eight fixed distinct offsets, where \(r\in\{0,U,V,U+V\}\), \(\epsilon\in\{0,1\}\). For each base and each offset let \(\sigma_i\ne0\) be its actual transformed binary root sum, and \(D_i\) the actual transformed root gap. In the common depressed-cubic normalization
+\[
+ \Lambda(T)=A T+B_0,\qquad
+ 4\Lambda(S+c_i)
+   =\sigma_i^3+4\kappa\sigma_i+3\sigma_i D_i^2.
+ \tag{1}
+\]
+All arithmetic quantities have polynomial height, and \(|\sigma_i|\ll_P M\). The isolated zero-\(\Lambda\) values may be removed, as in the input. Put
+\[
+ D_* = |A|\prod_{i<j}|c_i-c_j|.
+\]
+The input proves that outside \(D_*\) the eight \(\sigma_i\) have disjoint prime support **within each base**. One may place any fixed polynomial-height additional product, in particular original native primes, into \(D_*\).
+
+## 1. Exact fixed-sum bound inside the small-difference sample
+
+For any fixed index \(i\) and fixed nonzero integer \(b\), let \(\mathcal S_i(b)\) be the bases with \(\sigma_i=b\), identified with their exact scores \(S\). Subtract (1) for two distinct scores, to get
+\[
+ (D_i-D_i')(D_i+D_i')
+    =\frac{4A(S-S')}{3b}\ne0.
+\]
+For each fixed nonzero exact difference \(S-S'\), the right side is either not an integer (no representations), or a nonzero polynomial-height integer. Factoring it and allowing the finite ordered root orientations determines the two gaps and hence the two scores. There are \(M^{o(1)}\) options uniformly, by the elementary divisor bound. Thus
+\[
+ |\mathcal S_i(b)|(|\mathcal S_i(b)|-1)
+      \le M^{o(1)}|\mathcal S-\mathcal S|,
+ \qquad
+ |\mathcal S_i(b)|\le K^{1/2+o(1)}M^{o(1)} .
+ \tag{2}
+\]
+An identical bound holds for fixed \(|\sigma_i|\). The fixed index need not be the base upper pair: a fixed lower or translated upper/lower sum uses the same exact subtraction. No relative modular phase or repeated-record substitution is used.
+
+## 2. Smooth-support pruning and simultaneous new primes
+
+For any nonzero integer \(Q\), the number of positive \(b\le C M\) all of whose prime divisors divide \(Q\) is, for \(0<\eta<1\), at most
+\[
+ (CM)^\eta\prod_{\ell\mid Q}(1-\ell^{-\eta})^{-1}
+ \le C_{\eta,P}M^\eta
+     \exp\!\left(C_\eta(1+\log (2|Q|))^{1-\eta}\right).
+ \tag{3}
+\]
+The first inequality is Rankin's elementary trick. For the second, order the distinct prime divisors of \(Q\); the \(j\)-th is at least \(j+1\), and their number is \(O(\log (2|Q|))\). This is uniform over the values and exponents of the primes. For polynomial-height \(Q\), take any fixed \(\eta>0\), then let \(\eta\) be arbitrarily small: the count is \(M^{o(1)}\). Combining with (2), the \(i\)-th divisor is supported on primes of a fixed polynomial-height mask at at most \(K^{1/2+o(1)}M^{o(1)}\) bases. A union bound works for any subpower menu of such masks, without multiplying their heights.
+
+In particular each base in a near-full subfamily has a new prime at every one of its eight positions, simultaneously, relative to a pre­given polynomial-height mask containing \(D_*\). Each witness is private among the eight positions of its base.
+
+The statement can be iterated with an explicit growing bound. Assume \(K\ge M^\delta\) for fixed \(\delta>0\) in the fixed-power branch. Put \(\eta=\min(\delta/16,1/4)\) and \(\theta=\eta/2\). After selecting \(L\le(\log M)^\theta\) bases, let \(Q\) be the product of \(D_*\), any pre­given polynomial-height mask, and all \(8L\) previously chosen divisor magnitudes. Then
+\[
+ \log(2|Q|)\ll_P(1+L)\log M,\qquad (1+\theta)(1-\eta)<1.
+\]
+The exponential factor in (3) is \(M^{o(1)}\), so the forbidden bases at this step, across all eight positions, number at most \(K^{1/2+o(1)}M^{\eta+o(1)}\ll K^{9/16+o(1)}\). This is much less than the original \(K^{1-o(1)}\) true bases. Greedily obtain \(\lfloor(\log M)^\theta\rfloor\) actual base records whose \(8L\) divisor magnitudes are multiplicatively independent in \(\mathbf Q^\times\) modulo numbers supported on \(D_*\) and the pre­given mask. For a nontrivial putative relation, choose its last participating base; in it, a nonzero exponent on any coordinate is detected by that coordinate's prime private against all earlier blocks and the seven other coordinates in the base.
+
+This argument concerns ordinary multiplicative independence, **not** independence modulo squares/cubes: a witness prime can enter to a power divisible by 2 or 3. It also places no unpredictable new-prime congruence in the original physical labels.
+
+There is a sharper rank statement that need not select mutually new primes block by block. For any coordinate \(i\), the rank \(r\) over \(\mathbf Q\) of the outside-mask valuation vectors across a near-full subfamily satisfies
+\[
+ r \gg \frac{\log K}{\log\log M}
+\]
+in the fixed-power branch. Indeed choose \(r\) pivot primes so these \(r\) valuations determine the vector in its (finite-support) span. Nonnegative integer valuations on \(|\sigma_i|\ll_P M\) give at most \((1+O_P(\log M))^r\) possible vectors; mask-supported factors give \(M^{o(1)}\) magnitudes per vector by (3). Then use (2). The same counting proof works for a pre­given \(r\)-dimensional subspace and shows that its incidence with one coordinate is at most \((1+O_P(\log M))^r K^{1/2+o(1)}M^{o(1)}\).
+
+## 3. A private-prime test for prospective exact carriers
+
+A consequence within each near-full original base family is that an exact monomial identity
+\[
+ \prod_i|\sigma_i|^{a_i}=C,\qquad a_i\in\mathbf Z,
+\]
+with fixed polynomial-height \(C\in\mathbf Q^\times\) and some \(a_i\ne0\), can hold at only \(K^{1/2+o(1)}M^{o(1)}\) bases. Include numerator and denominator of \(C\) in the mask and take the valuation at the private outside prime for coordinate \(i\). The estimate unions over a subpower menu of such identities, even when applied with signs. Coefficients are not allowed to depend on that base's unobserved exact score.
+
+There is an effective score-coupled extension. Fix a polynomial \(F(S,\boldsymbol{\sigma})\in\mathbf Q[S,\sigma_1,\ldots,\sigma_8]\) of bounded degree and polynomial-height coefficients. For a position \(i\), divide away the greatest common monomial power of \(\sigma_i\) from its terms, and call the quotient \(F_i\). Set
+\[
+ s_i=-B_0/A-c_i .
+\]
+If the exact specialization
+\[
+ F_i(s_i,\sigma_1,\ldots,\sigma_{i-1},0,\sigma_{i+1},\ldots,\sigma_8)
+\]
+is a single nonzero monomial in the other coordinates (a nonzero constant is allowed), then the exact equation \(F(S,\boldsymbol{\sigma})=0\) holds at at most \(K^{1/2+o(1)}M^{o(1)}\) bases.
+
+Indeed put the polynomial denominators, \(A\), and numerator and denominator of the specialized monomial's coefficient in the mask. At an outside prime \(\ell\mid\sigma_i\), (1) gives \(S\equiv s_i\pmod\ell\), and every other \(\sigma_j\) is an \(\ell\)-unit. Thus \(F_i(S,\boldsymbol{\sigma})\) is a unit modulo \(\ell\) and cannot vanish. Since \(\sigma_i\ne0\), \(F=0\) would imply \(F_i=0\) exactly. The bound follows from (2)–(3) for bases missing that outside prime. Again bounded-degree polynomial-height subpower menus can be unioned. The test gives no conclusion if every relevant specialization has more than one monomial or vanishes identically.
+
+These can be used directly to reject prospective exact rational/torus lifts of the genuine heavy derivative family. They cannot be used to treat \(\ell_e(s)\) or its derivative, defined modulo the original \(q\), as though its rational formula were an exact equality: the private outside prime \(\ell\) is unrelated to that modulus. In particular this does not yet eliminate the actual fixed two-center derivative from the main theorem.
