@@ -328,3 +328,41 @@ is fully compatible with the relative native charge.
 No forecast of that defect from the original heavy input
 is asserted. The same regression has been extended to
 both unit slopes and these leading coefficients.
+
+## 6. A legal moving slope when the closing vertex also reads it
+
+A slope supplied by the actual three-corner record can
+also be used if the *same* slope is readable in the
+exception payment after fixing only \(q,d_0\).
+More precisely the forward freeze needs a short actual
+menu of \((a,\mu)\). The reverse freeze may use its own
+short menu for \(a\) from \(q,d_0\) alone, and then
+\(\mu=r(d_0)-a\,t(d_0)\) is read without either missing
+corner. On the exception branch take the union of the
+bounded-degree coefficient surfaces over this second
+short menu. This changes only the respective menu factors
+in the two positive charges. One does not have to use
+the original forward forecast in the reverse freeze.
+
+In particular an *actual* equality of B02 native ratios
+\(r(d_0)/t(d_0)=j(q_0)/s(q_0)\) is a legitimate case:
+with three fixed corners the slope is read from the
+true \(q_0\) and the offset is zero; with \(q,d_0\) fixed
+it is read from the true \(d_0\). Thus no globally
+preselected ratio or agreement with an invented colour
+is required on this conditional piece.
+
+If the already actual bank is \(p\equiv11\bmod12\), the
+remaining finite slope exclusions (1) and \(a^2=-1\)
+are empty in \(\mathbb F_p^\times\). In fact
+\(\rho\notin\mathbb F_p\), so the quartic discriminant
+cannot vanish there because its \(\rho\)-coefficient is
+\(6e^2\ne0\). Expanding \((\rho+e)^3=1-\rho\) and
+comparing the \(\rho\)-coefficient would force \(e=0\);
+expanding \((1+a\rho)^3=1-\rho\) and comparing the
+constant would force \(a=0\). The two unit slopes
+are proved in Section 5. This is not license to
+replace an already attached prime, or to infer that
+the original signed trace has such a ratio agreement.
+In the \(p\equiv5\bmod12\) case retain the stated
+bounded exceptional slope list.
