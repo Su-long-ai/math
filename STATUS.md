@@ -2315,3 +2315,171 @@ Read:
 2. **Critical fixed-boundary book:** the true native split-product coordinate is now a no-power-loss Hilbert label. Use it inside the physical character/common-boundary trace, or classify the sharp linear global fibres which remain before boundary localization.
 3. **Do not multiply delocalization gains from the same ((zeta,
 u)) group.** The C02 Sidon model is sharp at the critical scale.
+
+
+## 2026-12-03 superseding integrator update — recover the true dual-prime integer-carry frontier
+
+**The unrestricted scalar eighth remains OPEN.** This section supersedes the older fixed-(H) TT* / single-prime local-fibre frontier as the P0 global target. Those results remain valid local inputs.
+
+### Recovered four-state input
+
+The advanced integration line has now been selectively recovered onto main.
+
+For the genuine four-state A01/A02 difference state, MPSS Theorem 4.3 gives on typical critical primes
+[
+sum_{	au
+e0,c
+e0}|mathcal N_{	au,c}|^2
+ll n^{-20/13+o(1)},
+]
+and the all-good-prime interpolation gives (n^{-14/13+o(1)}). The sufficient target is (n^{-2+o(1)}). On dyadic score populations (Hge J) and original rows (G,G'), the refined upper is
+[
+n^{-2+o(1)},rac{J^{6/13}}{(GG')^2}.
+]
+Thus broad alternate-score planes with thin original rows are the true hard stratum.
+
+Read:
+- `notes/support-four-state-products-of-differences.md`;
+- `notes/support-four-state-all-prime-true-state-interpolation.md`.
+
+### Two genuinely independent native primes and the exact integer curl
+
+A fixed-power scalar excess supplies two independent root-scale native primes
+[
+p,qasymp n
+]
+on the two literal integer rectangle increments:
+[
+pmid t,qquad qmid h,qquad p
+mid h,qquad q
+mid t.
+]
+
+After score/root-injective masking and one-real-pair-per-CRT-cell sparsification, every occupied ((p,q))-cell contains one actual unordered binary pair. Rows and columns are physical-root matchings.
+
+Choose additive CRT lifts and write
+[
+L_{ij}=rac{s_{ij}-a_i-b_j}{pq}.
+]
+Then the original scalar rectangle equality is exactly
+[
+oxed{
+L_{ij}-L_{ij'}-L_{i'j}+L_{i'j'}=0.
+}
+]
+
+Moreover a hypothetical
+[
+E_8(P,A)ge n^{5+delta-o(1)}
+]
+forces, for a (1-o(1)) density of typical root-scale prime pairs, at least
+[
+oxed{n^{3+delta-o(1)}}
+]
+true zero-integer-curl rectangles per ((p,q)).
+
+Read:
+- `notes/support-two-native-root-scale-primes-on-transverse-score-shifts.md`;
+- `notes/support-bank-equalized-global-root-injective-two-prime-supply.md`;
+- `notes/support-native-crt-single-pair-matrix.md`;
+- `notes/support-native-transverse-excess-at-typical-prime-pairs.md`.
+
+### Exact projection-order fault line
+
+For two fixed (p)-rows (i,i'), every common (q)-column gives a genuine vertical (q)-record
+[
+R_j=(U_{ij},U_{i'j}),qquad h_j=s_{ij}-s_{i'j},qquad qmid h_j.
+]
+The integer-curl row-pair contribution is exactly
+[
+sum_hleft|sum_{j:h_j=h}b_jight|^2.
+]
+
+At fixed (h), group comparisons by the genuine (q)-native difference code
+[
+(	au,z)=(Delta C,-Delta A,Delta B).
+]
+If (H_h(	au,z)) denotes the corresponding pair sum, then
+[
+left|sum_{j:h_j=h}b_jight|^2
+=
+sum_{	au,z}H_h(	au,z).
+]
+
+Hence the scalar source is **linear / (ell^1)** in the native difference code, while the legitimate fixed-(d=0) four-state theorem controls the **(ell^2)** quantity
+[
+sum_{h,	au,z}|H_h(	au,z)|^2.
+]
+
+Unique CRT cells, row/column matchings, and the second native prime do not make this (ell^1	oell^2) step free.
+
+The original (p)-native character is also only a source/target diagonal gauge after this (q)-transpose; it cannot be counted as a second independent character saving.
+
+Read:
+- `checkpoints/c01-dual-prime-crt-integer-curl-s4.md`;
+- `checkpoints/c01-dual-prime-vertical-record-projection-order.md`;
+- `checkpoints/c01-dual-prime-native-product-transpose-gauge.md`.
+
+### What is already paid on the broad-code side
+
+A same-(h) common-translate list can genuinely be polynomially large; **fixed (h) does not give a subpower column fibre**.
+
+However, if a fixed-power portion of such a cell lies on geometrically integral exact curves of bounded degree and the curve occupancy is above the square-root threshold, the recovered cross-prime incidence theorem pays the entire sector:
+[
+ll n^{o(1)}igl(n^{-
+u}E_8+n^5igr).
+]
+
+So a surviving broad-code counterexample must be **curve-poor / below the rich bounded-degree carrier threshold**, unless a new argument itself forces such a carrier.
+
+Read:
+- `notes/support-cross-prime-rich-carrier-incidence.md`;
+- `notes/support-native-ratio-sextic-exact-carry-straightening.md`.
+
+### Private-prime ratios are not by themselves a contradiction
+
+For fixed opposite true anchors with scores (a,d), the advanced prime forest gives
+[
+r_e=rac{b_e-a}{b_e-d}
+]
+whose power classes are independent on selected forests/thetas. But the same genuine fixed-(K) true-root theta also has exact even-cycle relation
+[
+sum_earepsilon_e b_e=0.
+]
+Since
+[
+b_e=d+rac{a-d}{1-r_e},
+]
+this is exactly
+[
+sum_earepsilon_erac1{1-r_e}=0.
+]
+
+Thus multiplicative private-prime independence and additive zero carry coexist in a real physical family. Do not claim a contradiction unless a **physically supplied multiplicative return invariant** is proved to depend on these same ratios.
+
+Read:
+- `notes/support-native-fixed-diagonal-anchor-prime-forest.md`;
+- `notes/support-fixed-anchors-exact-powerclasses-and-prime-cycle.md`;
+- `notes/support-native-prime-theta-with-private-physical-roots.md`;
+- `notes/support-fixed-K-true-root-theta-with-independent-prime-ratios.md`;
+- `notes/integrator-private-ratio-additive-cycle-no-go.md`.
+
+### Exact P0 frontier
+
+The current global problem is now:
+
+> control the zero-integer-curl CRT rectangle mass in the curve-poor broad-code regime, equivalently supply a legal gain converting the scalar linear native-code sum into the available four-state square energy.
+
+Acceptable closure mechanisms are:
+
+1. a genuine signed/nonprincipal **linear** upper which exists before the positive scalar code sum;
+2. a theorem showing broad native code forces a rich bounded-degree exact carrier, after which the cross-prime incidence theorem applies;
+3. a new arithmetic upper for the curve-poor true cubic same-level / zero-curl family at (n^{3+o(1)}) per typical ((p,q)).
+
+Do not return to:
+- fixed-(h) fibre counting;
+- arbitrary matching/Sidon bounds on the CRT matrix;
+- a second (p/q) character refund;
+- private ratio power-class independence alone;
+- generic bounded-degree fibre theorems with no global aggregation.
+
