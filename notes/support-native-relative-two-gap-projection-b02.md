@@ -213,3 +213,118 @@ native cubic records, the precise leading factor/discriminant
 and the finite-gap expansion at the base direction.
 It is not evidence for an exact common nonzero integer
 carry or a global signed splice. The scalar eighth is open.
+
+## 5. The unit slopes, including the actual ordinary four-root defect
+
+The temporary exclusions \(a=1,-1\) in the generic proof can
+be removed. This matters particularly for \(a=1\), since
+\(r-t=x+w-y-z\) is the actual ordinary defect. No change in
+the cost or freeze orders is needed. Here are the special
+pole arguments; all source-potential curves obtained below
+are attached to the actual \(q,d_0\) as in Section 4.
+
+**The ordinary defect, \(a=1\).** For \(A=\infty\), the
+leading cubic at \(\rho^2=-1\) reduces to
+\[
+                      3(\rho-1)\gamma(\gamma-1)(\gamma+\rho)=0 .
+\]
+The base \(\gamma=1\) is treated by Section 3 (only
+possible if \(\mu\ne0\)); \(a=1\) does not affect that
+argument. For the nonbase \(\gamma=\eta=-\rho\), the
+ordinary first two coefficient argument still applies
+with \(a_1=a_2,c_1=c_2\) and \(b_1-b_2=\mu\).
+In the no-pole source reduction \(j'=s'+\mu\), so the
+native \(Z^2\) coefficient is nonzero if \(\mu\ne0\).
+If \(\mu=0\), both gaps agree and \(m'-n'\) is constant.
+The native condition \((m')^2=(n')^2\) either cuts a
+proper curve or would give identical true ordered chords
+internally, not live.
+
+For the remaining \(\gamma=0,\eta=-1\) the negative pair
+must stay bounded. Otherwise \(z/y\to\rho\) and
+\(x+w=\mu+y+z\) is of order \(y\), so
+\(f(x)+f(w)\) has leading order \(x^2y\), strictly larger
+than the order \(y^3\) of \(f(y)+f(z)\). At this bounded
+negative branch \(w=-x+O(x^{-2})\), and the genuine
+relative bracket has \(1/x\)-coefficient
+\(\Delta y_i-\Delta z_i\), where \(\Delta\) denotes the
+difference between the two true source records.
+This follows from the target gaps both \(\sim x\), and
+the two midpoints \(\sim x/2,-x/2\). Thus constancy
+forces the two negative-side source root shifts to agree.
+If necessary go to a pole of \(B\) on the **same** component,
+swapping positive and negative roles of every vertex.
+This preserves the true voltage, sends \(\mu\) to \(-\mu\),
+and in the bounded-positive case forces
+\(\Delta x_i=\Delta w_i\). If either of the two poles has
+another leading branch we already have its adaptive source
+curve. Otherwise \(q_0\) is obtained from \(q\) by two
+separate fixed-role shifts \(d_+,d_-\). The exact native
+identity requires
+\[
+ f(x_q-d_+)+f(w_q-d_+)-f(y_q-d_-)-f(z_q-d_-)=0 .
+\]
+Its top cubic is \(-2d_+^3+2d_-^3\), nonzero. The genuine
+source potential image is again a bounded-degree curve,
+without knowing the finite limits of the opposite shore
+or the matrix value at infinity. This finishes \(a=1\).
+
+**The opposite unit slope, \(a=-1\).** The only nonbase
+root of the leading polynomial is simple:
+its quadratic factor is
+\(v[(1+3\rho)v+3(1+\rho)]\). For the nonbase root
+the elementary excluded-direction checks are automatic
+(\(\gamma,\eta\ne0,\ \gamma^3\ne1\)); for example
+\(\eta=0\) would give \((1-\rho)^2=1\), impossible
+in the present characteristics. The nonbase proof of
+Section 2 applies since \(a^3=-1\).
+
+At the base root both gaps are \(o(x)\) and their sum is
+\(\mu\). For \(\mu=0\), the actual native equality gives
+\(A+B=2r^2-4\kappa\), while
+\(A-B=6r(u+v)\) with \(u+v\sim(1+\rho)x\).
+If \(r\) is bounded the first identity cannot give a pole
+at \(A=\infty\) and \(B\) finite. If \(r\) has a pole,
+the second has strictly higher order than the first
+since \(r=o(x)\), again impossible. For \(\mu\ne0\),
+the exact next native score balance is
+\[
+  3\mu x^2+3(1+\rho)r^2x
+            +O(xr+x+r^3)=0 .
+\]
+It forces \(r\) of order \(x^{1/2}\), with
+\(r^2/x\to R_*^2=-\mu/(1+\rho)\ne0\);
+\(t=\mu-r\). This is a genuinely fractional branch,
+not a fixed finite-gap expansion.
+
+The leading true relative bracket term is
+\((-\Delta j+\rho\Delta s)x/r^2\).
+After this vanishes, the next order \(1/r\) is zero only if
+\[
+   \Delta m+\Delta n+(1-\rho)\Delta s/2
+      -\big(\Delta(j_i^2)+\rho\Delta((s_i-\mu)^2)\big)/R_*^2=0 .
+\]
+To compute it, use \(u=x-r/2\),
+\(v=\rho x+(1/2-\rho)r-\mu/2+O(x^{-1})\), and expand
+the actual two denominators \(j_i-r\), \(s_i-\mu+r\) in \(1/r\).
+The individual brackets are at most order \(x^{1/2}\),
+whereas multiplication of these relative terms by the
+true active cubic difference has positive orders
+\(5/2\) and \(2\). Source score terms cannot cancel them.
+Thus the two equalities above are necessary for constancy.
+They give \(j'=\rho s'+\text{constant}\) and
+\(m'+n'\) a specified polynomial in \(s'\).
+In the native source equation the \((n')^2\) coefficient
+is proportional to \(j'-s'\), not identically zero since
+\(\rho\ne1\). At exceptional values the midpoint equation
+is still a proper line. So this branch also gives the
+required bounded-degree source curve, without a restriction
+on whether \(\rho\) is in the native field.
+
+Together these arguments remove \(a=\pm1\) from the
+exclusion list for both the zero and nonzero offset
+versions. Thus a genuinely predicted ordinary defect
+is fully compatible with the relative native charge.
+No forecast of that defect from the original heavy input
+is asserted. The same regression has been extended to
+both unit slopes and these leading coefficients.
