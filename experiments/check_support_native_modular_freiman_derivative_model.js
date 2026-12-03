@@ -32,12 +32,15 @@ function runOne(q,p,L) {
   const P=x=>BigInt(x)**3n, score=r=>P(r[0])+P(r[2]), h=r=>score(r)-P(r[1])-P(r[3]);
   const lift=(u,v)=>u+q*G.div(v-u,q);
   const qComplete=(a,v,S)=>[a,v,F.root[F.m(S-F.cube(a))],F.root[F.m(S-F.cube(v))]];
-  const qUsed=new Set(U0), CUsed=new Set(), centres=[];
+  const norms=r=>[F.m((r[0]+r[2])*(r[0]-r[2])**2),F.m((r[1]+r[3])*(r[1]-r[3])**2)];
+  const newNorms=(ns,U)=>ns[0]!==ns[1]&&ns.every(x=>x!==0&&!U.has(x));
+  const qUsed=new Set(U0), CUsed=new Set(), NormsUsed=new Set(), centres=[];
   for(const e of E) {
     let qR;
     for(let S=0;S<q;S++){
       const r=qComplete(...e,S);
-      if(!CUsed.has(S)&&F.free(r.slice(2),qUsed)){qR=r;CUsed.add(S);F.add(r.slice(2),qUsed);break;}
+      const ns=norms(r);
+      if(!CUsed.has(S)&&F.free(r.slice(2),qUsed)&&newNorms(ns,NormsUsed)){qR=r;CUsed.add(S);F.add(r.slice(2),qUsed);ns.forEach(x=>NormsUsed.add(x));break;}
     }
     check(qR,"centre row completion");centres.push(qR);
   }
@@ -45,7 +48,7 @@ function runOne(q,p,L) {
     const alpha=1+rng(q-1),r=1+rng(q-1),pw=[1];
     for(let d=1;d<=2*L;d++)pw.push(F.m(pw[d-1]*r));
     if(pw.slice(1).includes(1))continue;
-    const touched=new Set(qUsed), cols=new Set(CUsed),shores=[],offset=[];
+    const touched=new Set(qUsed), cols=new Set(CUsed),colours=new Set(NormsUsed),shores=[],offset=[];
     for(let e=0;e<2;e++){
       const A=rng(q),B=1+rng(q-1),S0=rng(q),arr=[];
       offset.push([A,B,S0]);
@@ -53,8 +56,9 @@ function runOne(q,p,L) {
         const S=F.m(S0+tau*j),v=tables[e][F.m(A+alpha*j)*q+F.m(B*pw[j])];
         if(!v||cols.has(S))continue;
         const rec=qComplete(Math.floor(v/q),v%q,S);
-        if(!F.free(rec,touched))continue;
-        F.add(rec,touched);cols.add(S);arr.push({j,S,rec});
+        const ns=norms(rec);
+        if(!F.free(rec,touched)||!newNorms(ns,colours))continue;
+        F.add(rec,touched);cols.add(S);ns.forEach(x=>colours.add(x));arr.push({j,S,rec});
       }
       shores.push(arr);
     }
@@ -96,7 +100,7 @@ function runOne(q,p,L) {
     }
     check(F.free(all,new Set())&&G.free(all,new Set()),"global signed injection");
     check(exactLevels.size>1&&exactShifts.size>1,"scope: integer scores are not the proxies");
-    return {q,p,L,shoreLengths:shores.map(x=>x.length),commonDirections:common,nonidenticalExactLevels:exactLevels.size,nonidenticalExactShifts:exactShifts.size};
+    return {q,p,L,shoreLengths:shores.map(x=>x.length),commonDirections:common,distinctModQGapNorms:colours.size,nonidenticalExactLevels:exactLevels.size,nonidenticalExactShifts:exactShifts.size};
   }
   throw Error("sample");
 }
