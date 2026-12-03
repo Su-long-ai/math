@@ -918,3 +918,62 @@ Use C03's global homogeneous-resonance collapse:
 - resonance-majority forces the opposite reciprocal-row mass to be at least \(DG/n\) or \(DH/n\).
 
 Combine with C02's centerwise exact-line/phase-or-lift spread. Do not return to conic classification merely to improve the \(O(n)\) fixed-gap record count; that count is qualitatively sharp.
+
+
+## 2026-12-03 handoff — after matching-cover p^{-1} and fixed-delta exhaustion
+
+Read first:
+- \`notes/c04-half-label-walk-matching-cover.md\`;
+- \`checkpoints/c08-cross-boundary-coherence-paid.md\`;
+- \`notes/integrator-matching-cover-critical-line-ledger.md\`;
+- \`checkpoints/c03-generic-code-row-difference-refinement.md\`;
+- \`checkpoints/c01-row-difference-fourier-gauge-obstruction.md\`;
+- \`checkpoints/c01-low-order-return-voltage-identification.md\`.
+
+### Do not reopen
+
+- boundary-retained vs boundary-forgotten half-label coherence on the edge-uniform branch: **paid**;
+- the missing first-prime \(p^{-1}\) placement: **paid by physical matching cover**;
+- fixed-\(\delta\) Mellin-scaling fibre counts: **paid**;
+- bare Fourier in \(\delta=g-h\): **ruled out as gauge**;
+- treating the old two-edge \(J_{11}=0\) hypersurface as the true exact-germ exceptional set: **superseded** by the \(c_{14}\) codimension-two result;
+- \(m=2\) return coefficient as a new spectral coordinate: **false framing**; it is exactly the existing multilevel voltage.
+
+### P0-A — critical pair saturation
+
+The new p^{-1} reduces the edge-uniform dyadic comparison to
+\[
+\rho S_{G,H}GH\ll n^{4+o(1)}.
+\]
+This is the physical maximum line. Seek a **strict** saving or a stability/inverse theorem for near-saturation under:
+- fixed exact nonzero level;
+- endpoint-disjointness;
+- cross-code;
+- cleaned phase chart;
+- true row weights.
+
+A mere bounded local fibre cannot give the needed strictness.
+
+### P0-B — concentrated cross-delta carrier
+
+The phase-rich small-row generic measure may be refined by
+\[
+(c,\delta),\qquad\delta=g-h,
+\]
+with no \(L^2\) cost, and each fixed-\(\delta\) full-frequency Gram relation has absolute degree. Yet \(\delta\)-Fourier is only a diagonal conjugation.
+
+Therefore a power-large union over many \(\delta\)'s must first be converted to:
+- a rooted multi-row/multi-carry carrier; or
+- a petal-disjoint/root-private multi-edge family.
+
+Only then apply a non-coboundary coordinate such as the paired B09 phase, B04 multilevel voltage, or centered-residue holonomy.
+
+### P0-C — higher return order
+
+On the common-boundary return theta:
+- \(m=2\): existing voltage spectrum; weighted Sidon fourth moment is ready.
+- \(m=5\): second additive voltage \(E\); check whether it is already present in an existing physical spectral/intertwining state.
+- \(m=8\): Heisenberg central coordinate \(Z\); it is non-coboundary but not currently a legal new projector.
+- \(m\ge9\): continue exact jet classification only if it feeds a real operator/cycle step.
+
+Use higher return coefficients as deterministic conflict colours unless their spectral placement is proved.
