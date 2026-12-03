@@ -1036,3 +1036,84 @@ W_square=-Delta ADelta B.
 Thus the clean-core critical book is already near-rainbow in the actual A03 native label. The next task is **relative/two-port synthesis of two near-rainbow native ports under the same physical character**, not another single-port fibre theorem.
 
 Any use of a new relative label must be checked against C02's Sidon-threshold warning before counting it as an additional power saving.
+
+
+## 2026-12-03 latest handoff — dual-prime integer carry is the canonical P0 frontier
+
+Read first:
+- `notes/support-native-transverse-excess-at-typical-prime-pairs.md`;
+- `notes/support-native-crt-single-pair-matrix.md`;
+- `checkpoints/c01-dual-prime-vertical-record-projection-order.md`;
+- `notes/support-cross-prime-rich-carrier-incidence.md`;
+- `notes/integrator-private-ratio-additive-cycle-no-go.md`.
+
+### Canonical source
+
+A fixed-power scalar excess forces, for almost every typical pair of independent root-scale native primes
+[
+p,qasymp n,
+]
+a true one-pair-per-CRT-cell physical matrix with
+[
+n^{3+delta-o(1)}
+]
+zero integer mixed-carry rectangles. The scalar equality is literally
+[
+L_{ij}-L_{ij'}-L_{i'j}+L_{i'j'}=0.
+]
+
+### Canonical transpose
+
+Fix p-rows (i,i'). Common q-columns are genuine q-native records at exact levels
+[
+h_j=s_{ij}-s_{i'j}.
+]
+Zero curl means two such records have the same exact (h).
+
+After resolving a same-(h) pair by the true q-native difference code
+[
+(	au,z)=(Delta C,-Delta A,Delta B),
+]
+the scalar source is
+[
+sum_{	au,z}H_h(	au,z),
+]
+while the existing four-state theorem controls
+[
+sum_{	au,z}|H_h(	au,z)|^2.
+]
+
+This is the precise projection-order gap. Do not hide it behind cell uniqueness or Cauchy over an ambient code of polynomial size.
+
+### Paid sectors
+
+- fixed (h) is **not** a small fibre; polynomial common-translate lists are real;
+- matching/Sidon CRT support is insufficient;
+- the original p-character becomes only a diagonal gauge after the q transpose;
+- private large-prime power classes of
+  [
+  (b-a)/(b-d)
+  ]
+  do not contradict additive zero-carry cycles;
+- rich fixed-degree exact carriers above square-root cell occupancy are already paid by cross-prime incidence:
+  [
+  n^{o(1)}(n^{-
+u}E_8+n^5).
+  ]
+
+### Highest-value successor
+
+Attack only the surviving curve-poor broad-code regime.
+
+A useful theorem must do one of:
+
+1. obtain a signed/nonprincipal upper for the **linear** native-code mass before positivity;
+2. force a rich bounded-degree characteristic-zero carrier from broad code/coherence;
+3. prove directly an (n^{3+o(1)}) upper for true cubic zero-curl rectangles on a positive-density family of typical ((p,q)).
+
+Any proposed new invariant must be checked for physical provenance and projection order before being counted as an independent saving.
+
+### Repository integration note
+
+There is a long-lived advanced history divergent from current main. Draft PR #30 was opened only to test mergeability and is not safe for wholesale merge. The decisive advanced checkpoints above have been selectively copied to current main. Treat main plus these recovered files as canonical; use the advanced branch only as a source for additional individually audited checkpoints.
+
