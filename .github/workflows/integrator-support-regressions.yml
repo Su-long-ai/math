@@ -19,6 +19,7 @@ on:
       - "experiments/integrator_b10_fixed_shape_lift_audit_correction.py"
       - "experiments/support_*.js"
       - "experiments/c06_zeta_color_character_stress.js"
+      - "experiments/c06_global_holonomy_completion_stress.py"
       - ".github/workflows/integrator-support-regressions.yml"
   workflow_dispatch:
 
@@ -70,3 +71,5 @@ jobs:
         run: node experiments/support_global_curved_scores.js
       - name: C06 z-eta color replication and global-character stress
         run: node experiments/c06_zeta_color_character_stress.js
+      - name: C06 global holonomy completion stress
+        run: python experiments/c06_global_holonomy_completion_stress.py
