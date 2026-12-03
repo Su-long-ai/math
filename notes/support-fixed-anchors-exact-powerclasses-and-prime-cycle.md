@@ -98,3 +98,30 @@ If even **one** of the literal cofactors, say \(u\), is supported in a supplied 
 and include both signs. Given \(u\), its marked prime \(p\), and the bounded true exponent \(e\), the exact score \(b\) is recovered. The original fixed-anchor incidence then costs only \(n^{1+\epsilon}\), for any fixed final \(\epsilon>0\) by choosing small enough \(\eta\).
 
 Likewise if the **exact** multiplicative rank of \(u/v\) or \(uv\) is \(r\), choose a basis from the actual numbers. Its total prime support is \(O(r\log M/\log\log M)\). Since \(\gcd(u,v)\mid\Delta\), outside the fixed primes of \(\Delta\) that support already contains every prime of either cofactor. Thus fixed or \(o(\log\log M)\) cofactor rank pays as above; this is not merely the automatic complexity of the marked primes. Quantitatively, ordering a support of size \(s\) by its primes improves the Euler exponent to \(O_\eta((1+s)^{1-\eta})\). A true fixed-anchor family with \(n^{1+\delta-o(1)}\) incidences therefore has \(s\gg(\log M)^{1/(1-\eta)}\), taking \(\eta>0\) suitably small depending on the excess and polynomial height. It follows that the rank \(r\) of either exact cofactor family must be \(\gg\log\log M\cdot(\log M)^{\eta/(1-\eta)}\) for such a fixed choice. This does not claim the analogous bound modulo squares/cubes for the cofactors; extra primes at divisible valuations would disappear in that quotient.
+
+
+## 6. A genuine total ordinary-sum profile pays independently of the prime graph
+
+For fixed actual \(K=a+d>0\) let \(\Sigma=x+w+y+z\) be the ordinary total on its true four middle roots, where \(b=x^3+w^3\) and \(c=y^3+z^3=K-b\). If a bounded-degree plane condition \(F(b,\Sigma)=0\) is supplied, this whole subset has at most \(nM^\epsilon\) actual middle rows, even before imposing any prime labels. In contrast to Section 4, the supplied plane relation need not predict **any individual raw root slot**.
+
+Keep one true first root \(x\) of \(B\) fixed and write \(u=y+z>0\). Define
+\[
+ H_x(W)=K-x^3-W^3,\qquad G_x(W)=F(x^3+W^3,x+W).
+\]
+The true row satisfies \(u\mid H_x(w)\) by the two-cube factorization, and \(u\mid G_x(w)\) by reducing the true equation \(F(b,x+w+u)=0\) modulo \(u\). Use integral coefficients and discard any factor \(B_0-K\), since \(b<K\) on positive true rows. Then \(F(K,\Sigma_0)\) is not identically zero. If \(H_x,G_x\) share a root over the algebraic closure (including the case \(G_x\equiv0\)), some \(S=x+W\) has \(F(K,S)=0\) and \(x^3+(S-x)^3=K\). Each possible \(S\) is nonzero, since \(K\ne0\), and then this is a nonconstant quadratic in \(x\). Hence only \(O_{\deg F}(1)\) actual first roots \(x\) are exceptional in this step. Pay those by all \(n\) possible mates \(w\) and the usual exact complementary score bound.
+
+For any other \(x\), the genuine \(u\) divides the fixed nonzero resultant of \(H_x,G_x\); this gives divisor-many true companion sums. For a known \(x,u\), the true \(w\) is a root of the bounded-degree polynomial
+\[
+ F(x^3+W^3,x+W+u).
+\]
+If this polynomial is nonzero there are only boundedly many mates \(w\). If it is identically zero, the supplied \(F\) contains the graph
+\[
+ B_0=x^3+(\Sigma_0-x-u)^3 .
+\]
+This graph is irreducible, and different \((x,u)\) give different graphs by comparing the quadratic coefficient and then the remaining constant. Thus there are only \(O_{\deg F}(1)\) exceptional pairs \((x,u)\) of this kind across the whole fixed \(K\), and each can be paid by all \(n\) possible \(w\). Finally, once actual \(w,u\) and the exact complementary score are fixed the companion pair is uniquely bounded up to ordering (or use the divisor-sized score bound). Summing gives the asserted \(nM^\epsilon\) budget.
+
+Polynomial-height coefficients suffice by the resultant bound; if needed use actual \((b,\Sigma)\) evaluations and Bézout to recover the primitive equation of each irreducible supplied component, as in Section 4. A component with at most its degree-squared many true projections already costs only divisor-many actual rows. The same argument works for \(F(b,\alpha(x+w)+\beta(y+z))\) with nonzero fixed rational \(\alpha,\beta\) of polynomial height, after rescaling the integer coefficients and working with the fixed denominator cleared; the two branches of the proof compare \(\alpha(x+w)\) modulo \(u\), and the exceptional graphs compare \(\alpha x+\beta u\). A fixed ordinary total (or a rational or polynomial proposed profile of that total from \(b\)) is a special case.
+
+There is therefore an \(L n^{5+o(1)}\) payment in the positive marked sum whenever each pair of genuine anchors has a supplied \(L\)-menu of these bounded-degree profiles. This is a true scalar-slot condition, not a condition on the geometry of a freely parameterized hidden CRT cell. The genuine root-theta's own alternating **B**-sum identity alone constrains only one shore; its private complementary roots do not automatically determine the total \(\Sigma\). No such profile supply is asserted.
+
+[Exact trace checks](../experiments/check_support_fixed_anchor_ordinary_trace_profiles.js) verify specialization modulo the true complementary ordinary sum and the exceptional graph identities on the literal prime-cycle rows.
