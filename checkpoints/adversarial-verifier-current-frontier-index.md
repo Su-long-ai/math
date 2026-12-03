@@ -17,16 +17,30 @@ records and projection order intact.
 | Mellin-nonprincipal mass -> mixed B09 mode | FALSE as originally typed | additive zero mode may carry all mass |
 | positive source -> \(\xi\ne0,\chi\ne1\) mass | SURVIVES when \(R_{\rm eff}\le p/4\) | exact inclusion--exclusion |
 | failed mixed transfer -> broad fixed-outer labels | SURVIVES | corrected double-nontrivial/broad-label dichotomy |
-| broad modular labels -> spectral compression | OPEN | broad branch may instead be genuinely diffuse |
-| broad fixed-outer labels -> broad exact center score | SURVIVES on current main | exact-score fibre is subpower |
-| large positive \(HS^2\) -> strong fourth lower | FALSE | flat-rank Fourier matrix saturates \(HS^4/N\) |
-| true-root relative fourth upper -> scalar contradiction | OPEN | needs effective-rank/coherent-mode lower on same operator |
 | additive scalar difference frequency -> new Schatten saving | FALSE | diagonal unitary gauge |
 | shared projector on two ports -> two independent savings | FALSE | same projector normalization counts once |
 | separate numerator and denominator square-root bounds -> quotient bound | FALSE | Fourier--Hadamard countermodel |
-| literal opposite B09 holonomies -> A02 reciprocal-\(\Delta\Sigma\) quotient up to vertex gauges | FALSE | exact live \(2\times2\) physical fixture fails multiplicative rank-one test in all four orientations |
-| A02 centered quotient \(\chi(\Delta A\Delta B/\Delta\Sigma)\) | SURVIVES | complete \(p^{3/2}\) Mellin operator on its stated state |
+| natural opposite B09 holonomies -> A02 reciprocal-\(\Delta\Sigma\) quotient up to vertex gauges | FALSE | live \(2\times2\) physical fixture fails rank-one gauge test |
+| full two-transition literal B09 phase on a supplied closed carrier | **SURVIVES** | opposite B09 / graph-gap / carry phases are Hilbert diagonal unitaries |
+| original \(1/(n^4N_gN_h)\) measure through two-transition B09 transform | **SURVIVES** | coefficient is inserted by square root and returned once by Parseval |
+| row-normalized weighted physical cycle extraction | **SURVIVES** | dyadic reciprocal row weight cancels against graph-density denominator |
+| weighted cycle \(L^1\) mass -> B09 quadratic energy by cyclewise orthogonalization | **FALSE** | complete-bipartite model loses \(n^{2k}\) cycle-support factor |
+| weighted cycle extraction + two-transition B09 \(5/p\) -> scalar closure | **OPEN** | must compose at trace/Schatten moment order before cycle expansion |
+| large positive \(HS^2\) -> strong fourth lower | FALSE | flat-rank Fourier matrix saturates \(HS^4/N\) |
 | local bounded fibre -> global scalar bound | FALSE generically | replication/direct-sum/weighted aggregation must be paid |
+
+The signed P0 has therefore moved. The literal moving-denominator placement and
+reciprocal-row provenance are no longer the blockers. The live theorem is a
+moment-order composition:
+\[
+\boxed{
+\text{weighted closed-cycle trace}
+\quad\Longrightarrow\quad
+\text{literal B09 }p^{-1}\text{ gain}
+}
+\]
+without first separating cycles into orthogonal \(L^2\) coefficients or
+squaring outer anchors.
 
 ## 2. Prime / decoder frontier
 
