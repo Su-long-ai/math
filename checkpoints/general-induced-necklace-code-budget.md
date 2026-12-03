@@ -260,6 +260,193 @@ sum_i(K_i,L_i)=0
 is automatic telescoping.  It is not new holonomy.  A short-menu supplier
 for one turn, or a genuine multi-turn operator estimate, is still needed.
 
+
+
+### B9. Cyclic hole-derivative compression removes one full menu factor
+
+Commit `de1e9c51088ee4e98fd3e0dc3c1b687cf9399653`.
+
+For the genuine witness stream (R_j=P(v_j)-P(u_j)),
+[
+z=-R_0,qquad
+H_i=R_{2i+1}-R_{2i},qquad
+G_i=R_{2i-1}-R_{2i}.
+]
+The true missing score at turn (i) is
+[
+eta_i=R_{2i}-R_{2i-1}-R_{2i+1}
+otin V,
+]
+and its cyclic derivative is
+[
+delta_i=eta_i-eta_{i+1}=H_{i+1}-G_i.
+]
+Because this is an exact cyclic derivative,
+[
+sum_idelta_i=0.
+]
+
+Hence one canonical actual (X)-root roster, one represented center (zin V),
+and only the first (ell-1) derivative values determine the entire normalized
+code.  If the successive exact derivative menus have sizes
+(K_0,ldots,K_{ell-2}), then
+[
+mathcal I_{ell,mathrm{menus}}^{m priv}(U)
+ll
+M^{o(1)}n^{ell+2}prod_{i=0}^{ell-2}K_i.
+]
+
+For one global exact derivative set (mathcal D), define
+[
+Z_ell(mathcal D)
+=
+#{(delta_0,ldots,delta_{ell-1})inmathcal D^ell:
+sum_idelta_i=0}.
+]
+Then
+[
+mathcal I_{ell,mathcal D}^{m priv}(U)
+ll
+M^{o(1)}n^{ell+2}Z_ell(mathcal D)
+le
+M^{o(1)}n^{ell+2}|mathcal D|^{ell-1}.
+]
+
+Writing (d=U/n), the whole compressed sector is therefore target-scale as
+soon as
+[
+oxed{|mathcal D|le d^2/n=U^2/n^3.}
+]
+This threshold is independent of (ell).  The surviving broad derivative
+branch must also be additively rich in the exact zero-sum pattern above; mere
+support breadth is no longer the sharp residual.
+
+Do not identify this score-level hole derivative with C02's raw ordinary
+defect (h-h').
+
+
+
+
+### B10. Exact derivative scalar-convolution ledger
+
+Commit `ed699d3414307dd0fc7e0504d67f8765a4b294e9`.
+
+Because
+[
+delta_i=H_{i+1}-G_i
+]
+is the difference of two genuine shore secants, fixing one exact
+(delta_i) has at most
+[
+R_{delta_i}=sum_Hr(H)r(H-delta_i)
+]
+independent ordered root-pair realizations.  After forgetting only the
+adjacent-root compatibility, one obtains the exact original-weight upper
+[
+mathcal I_{ell,mathcal D}^{m priv}(U)
+le
+n^2
+sum_{substack{delta_iinmathcal D\sum_idelta_i=0}}
+prod_iR_{delta_i}.
+]
+
+Combining this pointwise with the canonical (X)-roster encoding gives
+[
+mathcal I_{ell,mathcal D}^{m priv}(U)
+le
+n^2
+sum_{substack{delta_iinmathcal D\sum_idelta_i=0}}
+min!left(n^ell,prod_iR_{delta_i}ight).
+]
+
+If all physical compatibility is discarded, the unrestricted weighted
+zero-sum sum is
+[
+(R^{*ell})(0)
+=
+int_{mathbb T}left|sum_{ain A}e(alpha P(a))ight|^{4ell},dalpha.
+]
+Thus a proof that simply sums the (R_{delta_i}) weights has collapsed the
+problem to the too-large one-phase cubic moment.  The next saving must be a
+**restricted convolution** estimate retaining high rooted-book products,
+actual root-cycle compatibility, and the full-support holes.
+
+
+
+
+### B11. Cross-anchor state compression removes the (n^ell) roster factor
+
+Commit `c466f337902a1ebbb490a89c40e7fe62c70cda24`.
+
+The missing corner itself has the stronger form
+[
+eta_i=t-s_i,qquad
+s_i:=X_{i+1}-Y_{i-1}
+=P(a_{i+1})-P(b_{i-1})
+e0.
+]
+The original cross-pair preparation gives (s_i
+e0), hence
+(r(s_i)le M^{o(1)}).
+
+Moreover
+[
+delta_i=eta_i-eta_{i+1}=s_{i+1}-s_i.
+]
+Thus one (s_0) and the exact derivative word determine every (s_i).
+For fixed numerical (s_i)'s, the (ell) ordered root pairs
+[
+(a_{i+1},b_{i-1})
+]
+partition both complete root rosters and have only
+[
+prod_i r(s_i)le M^{o(1)}
+]
+possible lifts.
+
+Therefore every fixed exact zero-sum derivative word supports only
+[
+M^{o(1)}n^4
+]
+normalized private codes: (n^2) for (s_0), subpower for both root rosters,
+and (n^2) for the represented base center (z).
+
+Consequently
+[
+mathcal I_{ell,mathcal D}^{m priv}(U)
+ll
+M^{o(1)}n^4 Z_ell(mathcal D)
+le
+M^{o(1)}n^4|mathcal D|^{ell-1}.
+]
+Writing (d=U/n), the exact derivative-menu sector is target-scale whenever
+[
+oxed{
+|mathcal D|
+le
+d^2n^{-1/(ell-1)}.
+}
+]
+This supersedes the weaker B9 support threshold for every (ellge3).
+
+More precisely, if
+[
+p_0=0,qquad p_i=sum_{j<i}delta_j,
+]
+then the root-roster count for one derivative word is bounded by
+[
+sum_sprod_i r(s+p_i).
+]
+If two partial sums are distinct,
+[
+sum_sprod_i r(s+p_i)
+ll
+M^{o(1)}R_{p_i-p_j}.
+]
+Hence a large fixed derivative-word family forces high **original**
+(R)-weight on differences of its partial sums.
+
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
