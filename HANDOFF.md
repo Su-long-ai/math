@@ -719,3 +719,81 @@ into a genuine divisor/incidence restriction rather than a tautology.
 ### C04 warning
 
 Do not use C04 checkpoint 01's current statement that a fixed anchor-free B03 full label \((k,m,U,V)\) has global fibre \(M^{o(1)}\). Current B03 proves fixed \((w,k,m,U,V,t)\) fibre \(\le4\), rooted local multiplicity \(\le4\) per prescribed graph slot, and only an \(O(n)\) global bound when the anchor moves. C04 must retain an anchor in its refined state (or pay the true global factor) before integration.
+
+
+## 2026-12-03 handoff — small-row box + broad-J residual
+
+New integrated inputs:
+- \`checkpoints/c01-dyadic-reverse-degree-medium-row-closure.md\`;
+- \`checkpoints/c01-small-row-abstract-sharpness.md\`;
+- \`checkpoints/c02-fixed-potential-difference-slices.md\`;
+- \`checkpoints/c03-all-level-rooted-row-load-factorization.md\`;
+- \`notes/c04-anchor-absorption-via-c01-direct-sum.md\`;
+- \`notes/integrator-fixed-j-row-normalized-transfer.md\`.
+
+### C01 row box
+
+For a fixed compressed alternate inner endpoint and dyadic original-row sizes \(N_g\asymp G\), \(N_h\asymp H\),
+\[
+D_{G,H}(V)
+\ll
+M^{o(1)}\frac{n^2}{GH\max(G,H)}.
+\]
+Hence every block with
+\[
+GH\max(G,H)\ge n^{2+o(1)}
+\]
+is paid. With \(G\ge H\), the live box is
+\[
+\boxed{G^2H<n^{2+o(1)}}.
+\]
+The bound is sharp for the abstract information used; another fixed-\(t\) fibre/Cauchy/row-budget argument cannot improve it.
+
+### C03 all-level factorization
+
+Before using the exact-\(t\) matching, the all-level reverse load factorizes as
+\[
+D_{G,H}(V)
+\ll
+M^{o(1)}
+\frac{r_G^-(y)\,r_H^+(u)}{GH},
+\]
+where \(r_G^-(y)\) and \(r_H^+(u)\) are rooted counts of original chords incident to the two relevant physical roots. Thus the cross-\(t\) obstruction is exactly a product of rooted reciprocal-row loads.
+
+### C04 anchor repair
+
+Choose the B03 physical anchor \(r_0\) as a deterministic endpoint already present in C01's alternate outer pair \(\widehat U_0\). Retain
+\[
+\sigma=(r_0,k,m,U,V,\text{slot}).
+\]
+The rooted B03 theorem gives fibre \(\le4\), and \(r_0\) costs no new factor \(n\) because it lives inside C01's existing outer-anchor Hilbert direct sum. The low-codegree C04 branch is therefore safe. Only the high refined-\(C_4\) mass remains nonlinear.
+
+### Exact-J pruning
+
+For
+\[
+\Psi(q)=4R(q)-k(q)^2=\psi_t(d),
+\qquad
+J(q,q')=\Psi(q)-\Psi(q'),
+\]
+C02 proves every fixed exact \(J\)-slice is
+\[
+O(n^{5-1/23750+o(1)}).
+\]
+The integrator transfer shows this survives the true \(1/(N_gN_h)\) row weights and first-prime average:
+\[
+\|\overline V\|_{2,J}^2
+\ll
+n^{-3-1/23750+o(1)}.
+\]
+Therefore every exact-\(J\) menu of size at most \(n^{1/23750-o(1)}\) is already paid in the actual A01 normalization.
+
+### Current common residual
+
+A surviving counterexample must simultaneously:
+1. lie in the small-row box \(G^2H<n^{2+o(1)}\);
+2. have large rooted row loads across many exact carries;
+3. have exact \(J\)-support larger than \(n^{1/23750-o(1)}\);
+4. after anchored B03 refinement, either generate high genuine \(C_4\) mass across many full labels or enter B01's phase/lift-rich branch.
+
+Do not return to phase-slice counting, fixed-\(J\) bounds, or anchor-free B03 fibres. The immediate high-value target is a charged/canonical map from the C03 rooted incidences to anchored B03 full labels, followed by a square-function/orthogonality estimate on the phase-rich or lift-rich side.
