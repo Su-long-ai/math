@@ -304,3 +304,68 @@ four native records, not an independent bounded-menu
 polynomial in the three scalar chord scores of the older
 composite corner sieve. Its \(p\)-divisor attachment alone
 does not control the remaining relative trace.
+
+## 5. Very-rich branch without a thin-potential assumption, after true block decomposition
+
+For the actual coherent positive Schatten majorant, the thinness hypothesis
+in Section 3 can be avoided on the very-rich branch by **redefining its
+richness on the actual multiplicity blocks**. This is not a claim that any
+pre-existing globally rich map remains rich in every block.
+
+Partition each shore dyadically by its actual record multiplicity at a
+potential point. Write \(P_i,Q_j\) for the physical vertex projections.
+For each actual shared \(\xi,\chi\), the original matrix is
+\(\sum_{i,j}P_iK_{\xi,\chi}Q_j\), so the Schatten triangle inequality
+and fourth-power Hölder give
+\[
+ \mathbb E_{\xi,\chi}\|K_{\xi,\chi}\|_{S_4}^4
+ \le L^3\sum_{i,j}\mathbb E_{\xi,\chi}
+                  \|P_i K_{\xi,\chi}Q_j\|_{S_4}^4 ,
+\]
+where \(L\) is the logarithmic number of nonempty blocks. This is an
+upper bound for whole *operators*, before separating positive terms in
+their expansions, not projection of four adaptively chosen corner menus.
+All native \(\xi,\chi\), \(H,W\), incidence flags and weights stay in place.
+
+Fix a block with \(X,Y\) distinct source and target potentials and
+multiplicities in \([m_Q,2m_Q)\), \([m_D,2m_D)\). Assume the whole shore
+inventories have size \(O(N)\), and \(N\le p^{1+o(1)}\), so in particular
+\(m_Q X,m_D Y\ll N\). Let richness mean distinct points in these
+palettes. For \(s\ge X^{21/41}, t\ge Y^{21/41}\) and both richness
+at least three, the *potential* rectangle count is
+\[
+                         O(\min(X,Y)\max(X,Y)^2).
+ \tag{5}
+\]
+Indeed use the separate rich-map bounds \(T_s(X),T_t(Y)\) from (4).
+The two orientations of the polar incidence bound, including its
+line terms, are majorized by
+\[
+ st\left[T_s(X)(\sqrt{T_t(Y)}+Y/t)
+          +T_t(Y)(\sqrt{T_s(X)}+X/s)\right].
+\]
+Either point inventory is \(O(N^{54/41})<p^2\), from (4) at
+its own threshold; for tiny palettes the trivial bound suffices.
+If \(X\le Y\), the largest mixed-variable exponents after substituting the
+thresholds are \((75/41,48/41)\) and its transpose, with sum 3.
+Every other term has both exponents at least 1 and sum at most 3.
+Thus all are \(O(XY^2)\). If one palette has at most a fixed number
+of points, one of the genuine light-map arguments pays its contribution.
+
+For a potential quadruple, fix three *physical* corners and use the
+true 84 bound for the remaining potential. Reversing the physical
+shores is legitimate for the same relative \(H\) and symmetric \(W\).
+Taking the better direction gives at most
+\[
+                       O(Km_Qm_D\min(m_Q,m_D))
+\]
+true quadruple lifts, not the product of four whole point multiplicities.
+If \(X\le Y\), (5) times this bound is
+\(O(K(m_QX)(m_DY)^2)=O(KN^3)\); reverse if \(Y\le X\).
+Therefore the actual weighted branch costs \(O(KN^3\beta_Q^2\beta_D^2)\),
+up to the displayed dyadic logarithms. With \(\beta_Q,\beta_D\ll 1/N\)
+this is the \(N^{-1+o(1)}\) scale. The same block has the original
+light-map payment and its own *remaining* intermediate richness range.
+No residual block has been replaced by a separately postulated score
+plane or an absolute \(H\) tag. There is a sharper exponent in the
+[separately held fixed-score setting](support-native-mobius-algebraic-fans-and-fractional-fixed-score.md).
