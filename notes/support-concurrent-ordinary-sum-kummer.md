@@ -101,4 +101,26 @@ or replace \(H\) by \(1+H/m\) as just described. This is a genuine count in whic
 
 When the physical roots have height \(O(M)\), an additional per-line richness \(K\ge M^\nu\) in unrestricted ordinary sums bounds \(H\ll_\epsilon M^{1+\epsilon}K^{-3}\): a primitive integral line parameter fits in a box of length \(O(1+M/H)\), and the smooth \(z^3=F(s)\) gives \(K\ll_\epsilon M^\epsilon(1+(M/H)^{1/3})\) by the same unequal-box estimate. For fixed \(\nu>0\), take \(r\) with \(3^{-r}\) sufficiently small; the \(\delta\)+shape count is then \(M^{1/2-c_\nu}\) at \(W=O(M)\) after choosing small \(\epsilon\). This is below the critical \(n\asymp M^{1/2}\) budget *if those exact data are supplied*. A congruence on only a freely chosen forecast or a collection of unrelated per-line patterns does not provide this supply.
 
+## 6. Use the actual B10 switched class instead of a direction-discriminant field
+
+The directional budget in Section 5 has a much cheaper option when a *switched product class* is supplied. Write \(D_{\rm sw}=\operatorname{sf}(-ab)\) for the class of the literal switched gap product: if the row-parameter difference is \(v\), the two switched gaps are \(av,-bv\), so the product has this precise class. This is a different label from \(\delta=\operatorname{sf} D(a,b)\).
+
+For a given nonzero sum offset \(d\) of the translated shape one already has \(s_*=a+b\mid d\). If \(ab=D_s w^2\), with \(D_s=-D_{\rm sw}\) supplied, then
+\[
+ (a-b)^2+4D_s w^2=s_*^2\ne0.
+\]
+The right side is fixed for each of the divisor-many choices of \(s_*\). The uniform nonzero quadratic norm count (including the split case) therefore supplies only \(M^\epsilon\) directions per class, not \(H^{1/2}\). A menu of \(J\) switched classes gives a genuine total bound \(J M^\epsilon(1+W^{1/3^r})\) on (line, base sum), with no direction-discriminant field required. This charges only lines actually having the supplied switched class and the supplied translated shape. It does not justify choosing the \(J\)-menu after exposing a hidden block.
+
+One can also use **ordinary gaps** \(G_i=X_i-Y_i\) instead of ordinary sums, aligning the offset with the exact B10 switched ordinary difference. Set \(G_0=X-Y\), \(S_0=X+Y\), \(d_i=G_i-G_0\ne0\) and use direction \([u:u-1]\). The genuine equation for the section at \(G_i\) is now
+\[
+ z_i^3=\tfrac14 G_i\bigl[G_i^2+3(S_0+d_i(2u-1))^2\bigr]-C_0.
+\]
+It is a quadratic rather than a cubic in \(u\). The literal \(G_i=0\) diagonal is excluded, and at most one \(G_i^3=4C_0\) gives a repeated root. Otherwise if reducible over \(\mathbb Q\) it yields a rational boundary point of polynomial height on \(U^3-V^3=C_0\); Section 3 pays such exceptional gap labels at subpower cost. The normalized linear coefficients in \(2u-1\) are \(2S_0/d_i\), distinct since the center has \(S_0\ne0\). Thus different good gap sections again give mutually coprime Kummer classes, exactly as in the sum orientation. In the reverse orientation the polynomial at a fixed direction in moving gap displacement \(d\) is still a cubic, with leading coefficient \(u^3-(u-1)^3\ne0\). Distinct directions have distinct linear coefficients \(3[(X^2-Y^2)u+Y^2]\); the same boundary menu and Kummer argument apply.
+
+For a translated gap pattern use any nonzero offset \(d\) to get \(s_*=a-b\mid d\). A supplied switched class now prices directions by
+\[
+ (a+b)^2-4D_s w^2=s_*^2\ne0 .
+\]
+After the direction is fixed, the common translated-shape bound follows from coprime translates of its good cubic. In particular the known small B10 switched classes can replace the new direction-discriminant label in both versions, **once actual common offset shapes are provided**. The [existing B10 reduced denominator decoder](support-b10-fricke-reduced-denominator.md) knows \(h=(a-b)v\) on a real moving pair only after the target block is exposed, or when separately supplied from allowed data. The existence of an actual \(h\) for every pair supplies neither a short prior list of its possible shapes nor common relative offsets across independent carriers. This note neither assumes nor proves that extra supply.
+
 [Exact regression](../experiments/check_support_concurrent_ordinary_sum_kummer.js) uses nine physically distinct positive roots per fixture: one true line at two different ordinary sums for \(C_0=-46682\), and two distinct true lines at the same second ordinary sum for \(C_0=-4122\). It checks the appropriate irreducibility certificates, the three true translated offsets of the first line, and squarefree projected sextic reductions. It does not claim a two-by-two synchronized supplier.
