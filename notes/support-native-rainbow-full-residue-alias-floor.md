@@ -70,3 +70,17 @@ One precise nonalias object is
 It is nonnegative, and it discards exactly the source-alias blocks. Neither the old full Schatten lower nor a large deterministic vector action \(\|Mv\|_2\) proves a lower for it: quite generally \(MM^*\) may be block diagonal with a large action on a chosen vector. Inserting a source-type projection here must be justified as a new piece of the work, not claimed as a consequence of the earlier full trace. One can analogously identify the target alias floor; the current argument does not say the nonalias complement is empty.
 
 [Concrete original-root control](../experiments/check_support_rainbow_multiphase_projection.js): the old-prime-preserving CRT fixture produces exact distinct physical source rows equal in all four slots at \(r=199\), with both targets live and four genuine old primes. The weighted incidence proof above, not the finite fixture, gives the lower in every dense admissible cell.
+
+## 4. Sharp finite local control: the off-block Gram can vanish identically
+
+There is a particularly simple model showing that the missing-image and conditional-fibre ingredients alone do not give an off-block lower. Take \(r\equiv2\bmod3,\ r\equiv1\bmod11\), e.g. \(23\), and the complete pure-cubic residue level
+\[
+ a_1^3+a_2^3-a_3^3-a_4^3=t \pmod r .
+\]
+The cube is a permutation, so the first three raw coordinates index exactly \(r^3\) types, with a uniquely determined fourth coordinate. Take one row and one column per type with uniform weights, and the complete product graph in these local types. Each additive label \(H_j=(x_j-a_j)^2\) has its image in the squares, missing about half of the field. If one wants the one-dimensional rooted support analog, fix the two target slot tags \((a_2,a_3)\) and use \(H_1\) as the distinguished additive coordinate; it then has fibres of size at most two, and a constant multiplicative label meets the multiplicative support inequality. These are abstract model tags, not a substitution for the old actual \((L,U)\) target tags.
+
+For any three primitive additive frequencies \(\xi_j\ne0\), the kernel is the product of three one-dimensional chirps
+\[
+ z(x,a)=e_r\!\left(\sum_{j=1}^3\xi_j(x_j-a_j)^2\right).
+\]
+For \(x\ne x'\), one coordinate pair \(x_j,x'_j\) differs, and summing the row correlation in that \(a_j\) gives the complete nonzero linear character \(e_r(2\xi_j(x'_j-x_j)a_j)\), hence zero. Thus every off-block Gram entry is exactly zero and the normalized fourth trace is exactly \(r^{-3}\), wholly its alias floor. This holds despite the additive missing-image property. The finite calculation is also in the above regression. It is not an actual integer-root or fixed-power-excess counterexample; it shows precisely that a new arithmetic input, not local support geometry alone, is needed to force the off-block Gram.
