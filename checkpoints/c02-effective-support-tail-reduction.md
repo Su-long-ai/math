@@ -1,232 +1,247 @@
 # C02 checkpoint 01 — effective-support tail reduction for projected scalar fibers
 
 **Issue:** #23  
-**Branch:** `research/c02-projected-fiber-energy`  
+**Branch:** \`research/c02-projected-fiber-energy\`  
 **Status:** PROVED REDUCTION; scalar eighth remains open.
 
 ## 1. Exact projected-fiber notation
 
 After the affine cubic normalization, write
-[
-R(s,u)=#{(x_1,x_2,x_3,x_4)in A^4:
-          sum_i x_i=s, sum_i x_i^3=u}.
-]
-For the scalar projection (w=u+kappa s), put
-[
-q_w(s):=R(s,w-kappa s),qquad
-F_w:=sum_s q_w(s),qquad
-D_w:=sum_s q_w(s)^2.
-]
+\[
+R(s,u)
+=
+\#\{(x_1,x_2,x_3,x_4)\in A^4:
+\textstyle\sum_i x_i=s,\ \sum_i x_i^3=u\}.
+\]
+For the scalar projection \(w=u+\kappa s\), put
+\[
+q_w(s):=R(s,w-\kappa s),\qquad
+F_w:=\sum_s q_w(s),\qquad
+D_w:=\sum_s q_w(s)^2.
+\]
 Thus
-[
-E_8^{m scalar}=sum_w F_w^2,qquad
-D:=sum_wD_w=sum_{s,u}R(s,u)^2,
-]
+\[
+E_8^{\rm scalar}=\sum_wF_w^2,\qquad
+D:=\sum_wD_w=\sum_{s,u}R(s,u)^2,
+\]
 and
-[
-E_8^{m proj,off}
- =sum_w(F_w^2-D_w).
-]
+\[
+E_8^{\rm proj,off}
+=
+\sum_w(F_w^2-D_w).
+\]
 
-For every occupied scalar fiber define its **effective transverse support**
-[
-m_{m eff}(w):=rac{F_w^2}{D_w}.
-]
+For every occupied scalar fiber define its effective transverse support
+\[
+m_{\rm eff}(w):=\frac{F_w^2}{D_w}.
+\]
 By Cauchy,
-[
-1le m_{m eff}(w)le |{s:q_w(s)>0}|.
-]
+\[
+1\le m_{\rm eff}(w)\le|\{s:q_w(s)>0\}|.
+\]
 Most importantly,
-[
-oxed{
-E_8^{m proj,off}
- =sum_wigl(m_{m eff}(w)-1igr)D_w.
+\[
+\boxed{
+E_8^{\rm proj,off}
+=
+\sum_w\bigl(m_{\rm eff}(w)-1\bigr)D_w.
 }
-	ag{1}
-]
-
-This is an identity, not an estimate.
+\tag{1}
+\]
+This is an identity.
 
 ## 2. What Lai--Wu already pays
 
-At the current critical scale (Masymp n^2), the imported 2D cubic restriction input gives
-[
-Dll n^{5-sigma+o(1)},
-qquad
-sigma=rac1{23750}.
-	ag{2}
-]
+At the current critical scale \(M=n^{2+o(1)}\), the imported 2D cubic
+restriction input gives
+\[
+D\ll n^{5-\sigma+o(1)},
+\qquad
+\sigma=\frac1{23750}.
+\tag{2}
+\]
 
-Let
-[
-K_0=n^sigma.
-]
-The contribution of fibers with (m_{m eff}(w)le K_0) is, by (1),
-[
-sum_{m_{m eff}le K_0}
- (m_{m eff}-1)D_w
-le K_0D
-ll n^{5+o(1)}.
-	ag{3}
-]
-
-Hence **all low-effective-support projected fibers are already at target
-scale**.  No pointwise sublinear fiber theorem is needed there.
+Let \(K_0=n^\sigma\).  The contribution of fibers with
+\(m_{\rm eff}(w)\le K_0\) is
+\[
+\sum_{m_{\rm eff}\le K_0}
+(m_{\rm eff}-1)D_w
+\le K_0D
+\ll n^{5+o(1)}.
+\tag{3}
+\]
+Hence all low-effective-support projected fibers are already at target
+scale.  No pointwise sublinear fiber theorem is needed there.
 
 ## 3. Exact remaining tail lemma
 
-For dyadic (Kge K_0), define
-[
-mathcal W_K
- ={w:Kle m_{m eff}(w)<2K},
-qquad
-D(K)=sum_{winmathcal W_K}D_w.
-]
-Since (s) is a sum of four physical roots,
-[
-m_{m eff}(w)le O(M)=n^{2+o(1)}
-]
-in the critical regime, so there are only (O(log n)) relevant dyadic
-bins.
+For dyadic \(K\ge K_0\), define
+\[
+\mathcal W_K
+=
+\{w:K\le m_{\rm eff}(w)<2K\},
+\qquad
+D(K):=\sum_{w\in\mathcal W_K}D_w.
+\]
+Since \(s\) is a sum of four physical roots,
+\[
+m_{\rm eff}(w)\le O(M)=n^{2+o(1)},
+\]
+so there are only \(O(\log n)\) relevant bins.
 
 From (1),
-[
-E_8^{m proj,off}
-le n^{5+o(1)}
-   +2sum_{Kge K_0}^{m dyadic} K,D(K).
-	ag{4}
-]
+\[
+E_8^{\rm proj,off}
+\le
+n^{5+o(1)}
++
+2\sum_{K\ge K_0}^{\rm dyadic}K\,D(K).
+\tag{4}
+\]
 
-Therefore the entire C02 target follows from the single aggregate statement
-[
-oxed{
-D(K)ll rac{n^{5+o(1)}}K
-quad
-	ext{for every dyadic }Kge n^{1/23750}.
+Therefore the entire C02 target follows from
+\[
+\boxed{
+D(K)\ll\frac{n^{5+o(1)}}K
+\qquad
+\text{for every dyadic }K\ge n^{1/23750}.
 }
-	ag{TAIL}
-]
+\tag{TAIL}
+\]
 
 This is strictly weaker than bounding every fiber individually.  It asks
 only that the 2D diagonal mass carried by fibers with large transverse
-effective support decays like (K^{-1}).
+effective support decays like \(K^{-1}\).
 
-The known B08 linear matching controls are compatible with (TAIL): a single
-fiber may have (m_{m eff}asymp n) and (D_wasymp n), far below the
-allowed aggregate budget (n^5/Kasymp n^4) at (Kasymp n).
+The known B08 linear matching controls are compatible with (TAIL): one
+fiber may have \(m_{\rm eff}\asymp n\) and \(D_w\asymp n\), far below the
+allowed aggregate budget \(n^5/K\asymp n^4\) at \(K\asymp n\).
 
 ## 4. Power-excess inverse consequence
 
-Suppose, for some fixed (delta>0),
-[
-E_8^{m proj,off}ge n^{5+delta}.
-]
-After absorbing the (O(log n)) dyadic count, (3)--(4) imply that some
-dyadic (K) satisfies
-[
-K D(K)ge n^{5+delta-o(1)}.
-	ag{5}
-]
-But (D(K)le D), and (2) gives
-[
-Kge n^{sigma+delta-o(1)}.
-	ag{6}
-]
-
-Thus a fixed-power scalar excess cannot be produced by fibers whose
-effective number of distinct root-sum slices is merely
-(n^{sigma+o(1)}).  It forces a genuinely broader projected fiber:
-[
-oxed{
-m_{m eff}(w)gtrsim n^{1/23750+delta-o(1)}
+Suppose for some fixed \(\delta>0\),
+\[
+E_8^{\rm proj,off}\ge n^{5+\delta}.
+\]
+After absorbing the \(O(\log n)\) dyadic count, (3)--(4) imply that some
+dyadic \(K\) satisfies
+\[
+K D(K)\ge n^{5+\delta-o(1)}.
+\tag{5}
+\]
+Since \(D(K)\le D\), (2) gives
+\[
+\boxed{
+K\ge n^{\sigma+\delta-o(1)}.
 }
-]
-on a dyadic class carrying the excessive contribution.
-
-This is the useful inverse form of the reduction.
+\tag{6}
+\]
+Thus a fixed-power scalar excess forces a genuinely broad projected fiber;
+it cannot come from effective support \(n^{\sigma+o(1)}\).
 
 ## 5. Uniform pointwise multiplicity of a 2D four-root label
 
-There is a separate elementary bound that will be useful when attacking
-(TAIL):
-[
-oxed{R(s,u)ll_arepsilon M^arepsilon n.}
-	ag{7}
-]
-
-Indeed fix the fourth root (din A).  The remaining triple has prescribed
-[
-S=s-d,qquad V=u-d^3.
-]
-For a positive triple ((a,b,c)),
-[
+There is also the elementary bound
+\[
+\boxed{
+R(s,u)\ll_\varepsilon M^\varepsilon n.
+}
+\tag{7}
+\]
+Fix the fourth root \(d\in A\).  The remaining triple has prescribed
+\[
+S=s-d,\qquad V=u-d^3.
+\]
+For a positive triple \((a,b,c)\),
+\[
 S^3-V=3(a+b)(a+c)(b+c)>0.
-]
-The right-hand side has only (M^{o(1)}) factorizations, and the three pair
-sums recover (a,b,c).  Hence each (d) gives (M^{o(1)}) triples and
-(7) follows.
+\]
+The right side has \(M^{o(1)}\) factor triples, and the three pair sums
+recover \(a,b,c\).  Hence each \(d\) gives \(M^{o(1)}\) triples, proving
+(7).
 
 Consequently
-[
-D_wle M^{o(1)}nF_w.
-	ag{8}
-]
-This does **not** close (TAIL), but it prevents a bad fiber from hiding its
-mass in one giant 2D label.
+\[
+D_w\le M^{o(1)}nF_w.
+\tag{8}
+\]
+This does not close (TAIL), but a bad fiber cannot hide its mass in one
+giant 2D label.
 
-## 6. Effective support means genuinely many (s)-slices
+## 6. Effective support means genuinely many transverse slices
 
-Let (S_0) be any set of (s)-values carrying at least half of (F_w):
-[
-sum_{sin S_0}q_w(s)ge F_w/2.
-]
+Let \(S_0\) be any set of \(s\)-values carrying at least half of \(F_w\):
+\[
+\sum_{s\in S_0}q_w(s)\ge F_w/2.
+\]
 Cauchy gives
-[
-F_w/2le |S_0|^{1/2}D_w^{1/2},
-]
+\[
+F_w/2\le |S_0|^{1/2}D_w^{1/2},
+\]
 so
-[
-oxed{|S_0|ge m_{m eff}(w)/4.}
-	ag{9}
-]
+\[
+\boxed{
+|S_0|\ge m_{\rm eff}(w)/4.
+}
+\tag{9}
+\]
 
-Therefore a bad dyadic class from (5) cannot be explained by many formal
-labels of negligible weight.  Every half-mass core of such a fiber uses at
-least
-[
-n^{1/23750+delta-o(1)}
-]
+Therefore a bad dyadic class from (5) cannot be explained by formal labels
+of negligible weight.  Every half-mass core uses at least
+\[
+n^{1/23750+\delta-o(1)}
+\]
 distinct physical root-sum slices.
 
-This is exactly the regime where B01 phase/lift spread, B03 lift-pair
-labels, or a projected-fiber cycle/codegree theorem can plausibly act.
+## 7. Equivalent signed-block form
 
-## 7. Normalization / scope audit
+After the usual two-pair regrouping, the same transverse coordinate is the
+ordinary defect
+\[
+h=x_1+x_2-y_1-y_2
+\]
+at fixed scalar block score
+\[
+D=P_\kappa(x_1)+P_\kappa(x_2)
+  -P_\kappa(y_1)-P_\kappa(y_2).
+\]
+Writing \(c_D(h)\) for the number of physical blocks in that cell,
+\[
+F_D=\sum_hc_D(h),\qquad
+D_D=\sum_hc_D(h)^2,
+\]
+and (1) becomes
+\[
+E_8^{\rm proj,off}
+=
+\sum_D\left(F_D^2-D_D\right)
+=
+\sum_D\bigl(m_{\rm eff}(D)-1\bigr)D_D.
+\]
+This is the form used in checkpoint 02 for the resultant potential
+difference \(J\).
 
-This checkpoint is a **direct raw projected-energy route**.  It does not
-identify the raw quantity with A05's row-normalized covariance.  Instead it
-targets the stronger statement (E_8^{m proj,off}ll n^{5+o(1)})
-before the A01/A05 row decomposition.  If (TAIL) is proved for the raw
-(R(s,u)), the original scalar eighth is closed directly and the
-(1/(N_gN_h)) row factors do not need to be discarded or altered: that
-decomposition is simply bypassed by a stronger upstream estimate.
+## 8. Normalization / scope audit
 
-For any later use of A01/A05/B01/B03 labels to prove (TAIL), the original
-row weights, exact first-prime colors, exact lifts/A02 code multiplicities,
-finite pair/orientation multiplicity and endpoint-disjoint restriction must
-be retained.  No such transfer is claimed here.
+This checkpoint is a direct raw projected-energy route.  It does **not**
+identify \(E_8^{\rm proj,off}\) with A05's row-normalized covariance.
 
-## 8. Successor
+If (TAIL) is proved directly, it closes the scalar eighth upstream of the
+A01/A05 row decomposition.  If A01/A05/B01/B03 structure is imported to
+prove (TAIL), the original reciprocal row weights, exact first-prime
+colors, exact lifts/A02 code multiplicities, finite pairing/orientation
+multiplicity, and endpoint-disjoint restriction must be retained.  No such
+transfer is claimed here.
 
-Attack (TAIL), not a false pointwise fiber bound.
+## 9. Successor
 
-The clean next target is a weighted codegree statement of the following
-form: for (Kge n^sigma), the 2D diagonal mass of scalar fibers whose
-half-mass core occupies (gg K) distinct (s)-slices is
-[
-ll n^{5+o(1)}/K.
-]
-A proof may use B03 rooted lift-pair multiplicity, B01 phase-or-lift spread,
-or endpoint-disjoint cycle extraction.  A counterexample must produce a
-**growing aggregate family** violating the (K^{-1}) tail, not merely one
-linear matching fiber.
+Checkpoint 02 now proves that every fixed nonzero potential difference
+\(J\) contributes only \(n^{4+o(1)}\).  Hence a power counterexample must
+simultaneously have:
+
+- effective transverse support at least
+  \(n^{1/23750+\delta-o(1)}\) on a bad dyadic class; and
+- at least \(n^{1+\delta-o(1)}\) distinct nonzero \(J\)-values globally.
+
+The next target is the aggregate broad-\(J\) / broad-support regime, not a
+pointwise fiber bound.
