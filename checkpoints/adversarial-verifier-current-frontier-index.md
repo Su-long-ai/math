@@ -158,11 +158,21 @@ simultaneously. The next theorem must therefore couple the scalar tetrahedron
 to several rooted raw-moment books, the common four-star incidence, actual
 integer/cubic secants, or the variable horizontal Lai--Wu coordinate.
 
-### S5 — long private mixed-word exactification
+### S5 — long private necklaces: consecutive-turn operator, not local hollow incidence
 
-Inside the zero \((h,k)\bmod q\) word class, obtain a genuine extra saving
-using attached factors, a characteristic-zero inverse, or a true modular
-moment theorem on the full private carrier.
+The book-light sector is paid, and the unresolved codes are simultaneously
+high-book on both translated root rosters. Each turn is a true two-book
+hollow corner, but a Singer perfect-difference countermodel shows that
+two huge proper books plus a genuine missing fourth corner can still define
+a macroscopically dense one-turn transition relation. Therefore the target
+operator-norm saving cannot come from local hollow incidence or chord
+thinness alone. It must use the deterministic transport
+\[
+c_{i+1}=c_i-H_i+G_{i+1},
+\]
+actual integer/cubic secants across several consecutive turns, the two-shore
+scalar-weight cascade, or the genuine mixed witness moment word. Small-\(q\)
+moment congruences remain selection conditions until exactified.
 
 ### S6 — generic p-score-unit five-root supplier
 
