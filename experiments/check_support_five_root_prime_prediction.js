@@ -1,0 +1,8 @@
+'use strict';function test(){
+const A=Array.from({length:19},(_,i)=>i-9),P=x=>x*x*x-3*x,ps=[5,7,11,13,17,19,23],md=(x,p)=>(x%p+p)%p,raw=new Map();let maxExact=0;
+for(const x of A)for(const u of A)for(const y of A)for(const v of A){if(new Set([x,u,y,v]).size<4||y+v===0)continue;let t=P(x)+P(u)-P(y)-P(v);if(!t||P(x)===P(y)||P(u)===P(v))continue;let key=x+','+t,h=x+u-y-v, q=x*x+u*u-y*y-v*v,m=raw.get(key);if(!m)raw.set(key,m=[]);m.push([h,q]);}
+let checked=0,primes=0,base=0,total=0,collisions=0;
+for(const list of raw.values()){total+=list.length;for(const kind of [1,2]){const hist=new Map();for(const a of list){let k=a.slice(0,kind).join(',');hist.set(k,1+(hist.get(k)||0))}const D=Math.max(...hist.values());if(kind===2&&D>2)throw Error('rooted ordinary+quadratic exact cap');maxExact=Math.max(maxExact,kind===1?D:0);for(const p of ps){let bins=new Map();for(const [key,count]of hist){let k=key.split(',').map(x=>md(+x,p)).join(','),box=bins.get(k);if(!box)bins.set(k,box=[]);box.push(count)}
+let popular=[...bins.values()].map(b=>b.reduce((x,y)=>x+y,0)).sort((x,y)=>y-x);let c=0;for(const b of bins.values()){let z=b.reduce((x,y)=>x+y,0);c+=z*z-b.reduce((x,y)=>x+y*y,0)}for(const B of [1,2,4]){let z=popular.slice(0,B).reduce((x,y)=>x+y,0);if(z>B*D+Math.sqrt(B*c)+1e-10)throw Error('adaptive list recovery');checked++}collisions+=c;primes++}
+base++}}
+return {realRecords:total,physicalAnchorsAndLabelChoices:base,primewiseExactCollisionChecks:primes,adversarialMenuChecks:checked,observedDistinctExactLabelCollisions:collisions,maxExactOrdinaryMultiplicity:maxExact};}if(typeof module!=='undefined'&&require.main===module)console.log(JSON.stringify(test()));
