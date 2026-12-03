@@ -56,3 +56,30 @@ Since \(\gcd(ab,a^2-b^2)=1\), integrality of \(L\) gives \(ab\mid\ell\). If \(Z=
 At a macro level \(L\asymp M^3\), all truly short shifts \(H=o(M^{5/6})\) therefore have no affine singularities; unless there is an opposite pair they give smooth genus-four shift sections. Infinity singularities are exactly the explicit nodes above.
 
 There is also a scale-free balance test. For a genuine positive shift \(L\ge\max(|A|,|B|)\), since each is a subtotal of signed displacement cubes and \(L\) is at least the sum of positive (or negative absolute) displacement cubes by either endpoint. If \(r\ge1\), then \(|L/B|=(r-1)^3/[8r^{3/2}(3r+1)]<\sqrt r/24\); hence \(r>576\) and \(|B/A|=f(r)>1720\). For \(r\le1\) interchange the groups. An affine node cannot occur unless its two cube subtotals are so unbalanced. Neither exclusion is a substitute for a uniform integral-point estimate on the smooth genus-four curves.
+
+## Affine singular shifts as a whole are divisor-paid (also mixed levels)
+
+This separate statement counts displacement vectors, rather than points in one section. Let the two positive noncube integer levels be \(L,L'\), let \(D=L'-L\), and assume all three \(u_i\ne0\). At an affine singular point the uncentered endpoint gradients are proportional, so
+\[
+ x_i+u_i=\epsilon_i s x_i,\qquad \epsilon_i\in\{1,-1\}
+\]
+with one nonzero \(s\). No \(x_i\) is zero and \(s\ne\pm1\): otherwise a corresponding \(u_i=0\), or all endpoints are negatives and \(L'=-L\). Write \(A,B\) for the sums of \(u_i^3\) in the plus and minus groups, \(C=A+B\), and \(S=s^2\). Solving the two score equations gives
+\[
+ A=\tfrac12(s-1)^3(L+L'/s^3),\quad
+ B=\tfrac12(s+1)^3(L'/s^3-L),
+\]
+\[
+ C=D-3LS+3L'/S,\qquad 2A-C=s\left[L(S+3)-L'\left(3/S+1/S^2\right)\right].
+\]
+Here \(A\ne B\): for two groups use the exponent-three Fermat theorem on a singleton cube and the sum of two cubes; for one group use \(C\ne0\). The two roots of \(3L S^2+(C-D)S-3L'=0\) are real with opposite signs. Squaring the last identity gives a positive rational number \(S\) times the square of a real nonzero rational function of \(S\). Thus \(S>0\). If its quadratic conjugate were distinct, it would be negative and yield a negative value for the same rational square. Hence \(S\in\mathbf Q\), and the unsquared identity gives \(s\in\mathbf Q\).
+
+It follows that
+\[
+ W=3(LS+L'/S)\in\mathbf Q,\qquad
+ W^2=(C-D)^2+36LL' ,
+\]
+and \(W\) is an integer. Hence \(W\pm(C-D)\) are divisors with fixed product \(36LL'\), leaving only \(M^\epsilon\) possible values of \(C\) for levels and coordinate bounds polynomial in \(M\). Given \(C\), the positive \(S\) is unique, the sign choices \(s=\pm\sqrt S\) give at most two choices, and \(A,B\) are fixed. In the two-group case one is a singleton cube, fixing its physical displacement, and the complementary sum is a nonzero signed two-cube divisor problem. If that other sum were zero, the first identities would imply \(s^3=L'/L\) after swapping the group signs if necessary, and the singleton would be \((s-1)^3 L\), violating noncube \(L\). Consequently the two-group case yields \(M^\epsilon\) actual displacements in total. In particular for \(L=L'\) the one-group case is impossible (it would force \(s=1\) after sign choice), so the total is \(M^\epsilon\) without exception.
+
+If \(L'\ne L\) and all signs are uniform, the branch is possible only if \(s^3=L'/L\) for positive rational \(s\) after changing signs, and then \(\sum u_i^3=(s-1)^3L\). This is a genuine degree-three displacement surface, already quadratic-energy-paid by the [dimension-two incidence cut](support-true-ternary-noncube-physical-displacement-incidence.md#bounded-parameter-incidence-improvement-and-exact-one-dimensional-menus). Thus in any same-level analysis affine-singular shifts have total mass \(O_\epsilon(M^\epsilon m)\) and energy \(O_\epsilon(M^\epsilon m^2)\); infinity singulars are the union of the three physical planes \(u_i+u_j=0\), also quadratic-energy-paid. Geometrically split sections have bounded rational multiplicity. All genuinely superquadratic displacement energy must therefore come from smooth genus-four shift sections, not from singular or rational geometric degeneracies. In the mixed case the corresponding affine exceptions are divisor-many plus at most the one displayed physical surface.
+
+For a same-level true positive pair, we additionally have \(|C|<L\). If \(s=a/b\) in lowest terms, \(W\pm C\) are \(6Ls^2\) and \(6L/s^2\), so \(a^2b^2\mid 6L\) after discarding signs and \(s^2\) is in \(((\sqrt{37}-1)/6,(\sqrt{37}+1)/6)\). In particular **squarefree** \(L\) has no affine singular shift: then \(|a|,|b|\) divide \(6\), and the interval forces \(|a|=|b|\), the excluded \(s=\pm1\). This is a structural sieve, without implying that the native large levels must be squarefree.
