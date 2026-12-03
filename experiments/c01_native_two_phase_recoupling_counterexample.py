@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact F_23 witness: native W_square / (lambda_+ lambda_-) is not separable."""
+"""Corrected F_23 witness: native A01 W_square/(lambda_+ lambda_-) is not separable."""
 P=23
 KAPPA=1
 
@@ -18,7 +18,7 @@ def check_record(rec):
     xp,yp=c1
     assert (poly(x)-poly(y))%P==g
     assert (poly(xp)-poly(yp))%P==g
-    assert x!=y and xp!=yp
+    assert len({x,y,xp,yp})==4
 
 def data(q,d):
     g,(x,y),(xp,yp)=q
@@ -35,27 +35,29 @@ def data(q,d):
     lp=((j0*inv(k0))*h*inv(g)-k0*inv(j0))%P
     lm=((k1*inv(j1))*g*inv(h)-j1*inv(k1))%P
 
-    xi=(phi(up)+phi(yp)-phi(x)-phi(v))%P
-    zeta=(phi(vp)+phi(xp)-phi(y)-phi(u))%P
-    W=(-xi*zeta)%P
+    # A01 single-record three-code:
+    # A_q=phi(x)+phi(y'), B_q=phi(y)+phi(x')
+    dA=(phi(u)+phi(vp)-phi(x)-phi(yp))%P
+    dB=(phi(v)+phi(up)-phi(y)-phi(xp))%P
+    W=(-dA*dB)%P
 
-    assert lp and lm and xi and zeta and W
+    assert lp and lm and dA and dB and W
     R=W*inv(lp*lm)%P
-    return lp,lm,xi,zeta,W,R
+    return lp,lm,dA,dB,W,R
 
-q1=(13,(12,1),(8,19))
-q2=(14,(7,8),(3,20))
-d1=(8,(10,21),(17,0))
-d2=(15,(0,17),(21,14))
+q1=(6,(14,12),(17,9))
+q2=(5,(5,2),(14,20))
+d1=(1,(13,19),(15,18))
+d2=(17,(3,21),(4,7))
 
 for rec in (q1,q2,d1,d2):
     check_record(rec)
 
 expected={
-    (0,0):(11,17,11,4,2,16),
-    (0,1):(15,1,3,18,15,1),
-    (1,0):(1,5,22,18,18,22),
-    (1,1):(5,6,14,9,12,5),
+    (0,0):(17,10,4,22,4,3),
+    (0,1):(4,4,10,3,16,1),
+    (1,0):(18,12,20,8,1,18),
+    (1,1):(20,11,3,12,10,22),
 }
 
 qs=(q1,q2)
@@ -69,11 +71,11 @@ for i,q in enumerate(qs):
 
 lhs=R[0][0]*R[1][1]%P
 rhs=R[0][1]*R[1][0]%P
-assert lhs==11
-assert rhs==22
+assert lhs==20
+assert rhs==18
 assert lhs!=rhs
 
 print("generic_record_checks=PASS")
-print("native_vs_two_opposite_phase_values=PASS")
+print("correct_native_three_code_values=PASS")
 print("multiplicative_rank_one_test=FAIL_AS_REQUIRED")
 print("lhs=",lhs,"rhs=",rhs)
