@@ -1132,3 +1132,25 @@ Two shortcuts are now ruled out.
 2. **Physical cubic label -> anti-Sidon** is false on one generic fixed-source/fixed-boundary port.  Every nontrivial translate of that port curve intersects it only (O_P(1)) times, so every subset has relative energy (O_P(K^2)).
 
 Therefore any remaining strict saving must exploit coupling between several port curves / rows / exact-level states.  C06 has been tasked to stress-test the genuine synchronized two-port book at the critical scale; a one-port near-Sidon example is no longer informative because it is now a theorem.
+
+
+## 2026-12-03 latest handoff — complete synchronized two-port reservoir
+
+Required reading:
+- notes/integrator-zero-curl-heavy-strip-inverse.md
+- notes/integrator-crt-strip-to-clean-two-port-theta.md
+- checkpoints/c01-heavy-strip-joint-nonprincipal-parseval-lower.md
+- checkpoints/c01-heavy-strip-weighted-joint-parseval-effective-support.md
+- checkpoints/c01-heavy-strip-joint-ttstar-critical-line-audit.md
+
+The CRT zero-curl source now yields polynomial-size globally root-private synchronized books. A K-leaf book deterministically yields \(\Theta(K^3)\) genuine two-port walks and \(\Omega(K^4)\) clean common-boundary words with the original row weights. This is exactly the existing C01/C02/C04/C08 two-port carrier.
+
+For \(K^2\lesssim q\), the genuine joint nonprincipal transform retains the pair-atom \(\ell^2\) mass with no field-size loss. The weighted lower is \(Q=\sum a_e^2\), while the positive source is \(P=\sum a_e\). Current TT* codegree is only critical-line sharp, so projection order and local incidence are no longer the bottleneck.
+
+Highest-value successors:
+1. whole-book rich exact carrier -> cross-prime incidence payment;
+2. scalar-weight inverse forcing large \(Q/P\);
+3. strict synchronized multi-port spectral norm;
+4. super-square-root book concentration.
+
+A fully physical curve-poor synchronized model saturating the \(K^2\) line is also valuable: it would kill the signed route cleanly and redirect to integer-carry geometry.
