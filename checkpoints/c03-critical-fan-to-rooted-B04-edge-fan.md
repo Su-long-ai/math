@@ -44,12 +44,14 @@ such that:
 
 1. the common root \(x_*\) is always the **same graph-anchor coordinate**
    \(D\);
-2. the B04 exact level is exactly \(t\);
+2. the B04 exact level is one fixed signed value \(\sigma t\), with
+   \(\sigma\in\{\pm1\}\) depending only on the fixed record role of
+   \(x_*\);
 3. the B04 ordinary defect
    \[
    h_{\rm B04}=(A-B)-(C-D)
    \]
-   is exactly the original record defect \(h(q)\);
+   is the same signed value \(\sigma h(q)\);
 4. the map is bijective on the four physical roots, so root privacy is
    preserved;
 5. all original reciprocal-row weights remain attached to the same record.
@@ -69,9 +71,9 @@ with
 }
 \tag{2}
 \]
-all edges incident to the same graph root \(D=x_*\), all at the same exact
-nonzero level \(t\), pairwise private away from \(D\), and rainbow in the
-native B04 defect \(h_{\rm B04}\).
+all edges incident to the same graph root \(D=x_*\), all at one common
+exact nonzero signed level \(\sigma t\), pairwise private away from \(D\),
+and rainbow in the native B04 defect \(h_{\rm B04}=\sigma h(q)\).
 
 No pigeonhole over B04 roles and no new multiplicity loss is required.
 
@@ -149,7 +151,7 @@ h(q).
 
 Take
 \[
-(D,C,A,B)=(y,x,z,w).
+(D,C,A,B)=(y,w,z,x).
 \tag{9}
 \]
 
@@ -157,39 +159,47 @@ Then
 \[
 \mathcal L
 =
-P(z)-P(w)-P(x)+P(y)
+P(z)-P(x)-P(w)+P(y)
 =
--t.
+-t,
 \tag{10}
 \]
-
-To preserve \(+t\), reverse the native B04 orientation:
+and
 \[
-(D,C,A,B)=(y,x,w,z)
-\]
-does not have the right sign in general, so instead use the fixed global
-orientation convention
-\[
-\widetilde e_q=(C,D,B,A)
-\]
-on this role class after starting from (5)-type identification.  Native edge
-reversal sends
-\[
-t\mapsto -t,\qquad
-h\mapsto-h.
-\]
-
-Because the common record role is fixed throughout the fan, this orientation
-choice is fixed once and for all.  Thus the fan has one common exact signed
-level \(\pm t\) and one common sign relation
-\[
-h_{\rm B04}=\pm h(q).
+(A-B)-(C-D)
+=
+(z-x)-(w-y)
+=
+-h(q).
 \tag{11}
 \]
 
 ### Common root is \(z\)
 
-The same fixed reversal argument applies.
+Take
+\[
+(D,C,A,B)=(z,w,y,x).
+\tag{15}
+\]
+
+Then
+\[
+\mathcal L
+=
+P(y)-P(x)-P(w)+P(z)
+=
+-t,
+\tag{16}
+\]
+and
+\[
+(A-B)-(C-D)
+=
+(y-x)-(w-z)
+=
+-h(q).
+\tag{17}
+\]
 
 Therefore for every one of the four possible fixed record roles, there is a
 single deterministic native B04 role/orientation convention under which
@@ -201,7 +211,7 @@ h_{\rm B04}=\sigma h(q),
 \qquad
 \sigma\in\{\pm1\}
 }
-\tag{12}
+\tag{15}
 \]
 with the same \(\sigma\) for the entire rooted fan.
 
@@ -233,7 +243,7 @@ Hence
 \boxed{
 e_q\cap e_{q'}=\{D\}
 }
-\tag{13}
+\tag{16}
 \]
 as physical-root sets.
 
@@ -261,7 +271,7 @@ q\ne q'
 \Longrightarrow
 h_{\rm B04}(e_q)\ne h_{\rm B04}(e_{q'}).
 }
-\tag{14}
+\tag{17}
 \]
 
 So the large fan is already rainbow in the denominator coordinate that
