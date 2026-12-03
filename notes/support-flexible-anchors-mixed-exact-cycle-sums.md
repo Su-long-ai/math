@@ -262,3 +262,58 @@ So the entire *same* peeled genuine witness family has collapsed
 outer endpoint, new modulus, or independent weight was substituted.
 This statement conditions on flatness of the actual component;
 it does not deduce it from a supply of some zero-voltage cycles.
+
+
+### A limited genuinely cross-prime obstruction, not available from sparse codegrees
+
+Fix \(p\), two different actual \(p\)-score rows, and the same two
+literal row inventories \(S,T\subset\mathbb Z\) of equal size \(N_0\)
+for an entire bank of \(q\)'s. These inventories must not be changed
+with \(q\), though a particular \(q\) may use a subset of either
+inventory. Suppose at one \(q\) an exactly flat component contains
+at least \(m\) different columns with one entry from each of these
+two inventories. Then the row-potential difference \(h_q\) is a
+fixed nonzero integer in that \(q\) component, the two literal
+entries in every such column differ by \(h_q\), and \(q\mid h_q\).
+It follows that
+\[
+ r_{S-T}(h_q)\ge m.
+\]
+This conclusion is not true for arbitrary different flat components
+sharing only one of the two rows in question; both rows must
+participate together in the component for these matches.
+
+For \(1\le b<m\le N_0\), an elementary truncated-difference bound
+gives
+\[
+ \#\{h:r_{S-T}(h)\ge m\}
+            \le \frac{(N_0-b)^2}{m-b}.                       \tag{3}
+\]
+Indeed write the addition table of increasingly ordered \(S\) and
+\(-T\). In it take \(b\) disjoint strictly increasing chains: for
+\(\ell=1,\ldots,b\), use row \(\ell\) from column \(1\) to
+\(N_0-\ell+1\), then continue down that last column to row \(N_0\).
+Their combined size is \(b(2N_0-b)\) with each value occurring at
+most \(b\) times. Hence \(\sum_h\min(r(h),b)\ge b(2N_0-b)\), and
+subtracting from the total \(N_0^2\) proves (3). In the near-full
+case \(m\ge(1-\epsilon)N_0\), \(0<\epsilon<1/2\), choose \(b\)
+near \((1-2\epsilon)N_0\) (or use \(b=N_0-1\) if \(m=N_0\)).
+The number of plausible integer shifts is \(O(1+\epsilon N_0)\).
+For exact full matches this is even immediate: the single shift
+is determined by the difference of the two literal row means.
+
+Let \(K_0=\max_h\#\{q \text{ in the bank}:q\mid h\}\) over the
+nonzero polynomial-height differences in question. This is \(O(1)\)
+at actual root-count-scale banks in the nontrivial polynomial-height
+regime; it may also be kept explicit. The number of compatible
+\(q\)'s above is at most
+\[
+                   O\bigl(K_0(1+\epsilon N_0)\bigr).
+\]
+This is a cross-prime restriction on an actual recurring dense
+pair of rows, unlike the single-array obstruction. The present
+super-fifth supply does not furnish these near-complete common
+row inventories and may allow different useful rows/masks at
+different \(q\)'s. In particular replacing \(m\) by only a
+polynomially growing sparse codegree in (3) supplies no such
+cross-prime contradiction.
