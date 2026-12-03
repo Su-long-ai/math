@@ -1,3 +1,14 @@
+# NORMALIZATION CORRECTION — 2026-12-03
+
+The finite-field spectral calculation below is correct: for nontrivial chi, the raw two-axis kernel K_chi has norm p and p^{-1} K_chi is a partial unitary.
+
+However, the physical one-character Mellin inversion by itself does NOT supply that p^{-1}. The factor 1/(p-1) only normalizes the number of character summands; after Cauchy/Plancherel over chi the raw factor p remains. Therefore any sentence below suggesting that the Mellin average itself cancels the Paley Gauss norm is superseded by this correction.
+
+A genuine extra p^{-1} must already come from the physical expansion. Main commit c594b06 provides exactly such an energy gain on the legitimate voltage-Fourier branch, because voltage Parseval is performed before the shared character. Outside a branch with such a real projector, the theorem below is only a spectral identification, not a scalar closure.
+
+Scalar eighth remains OPEN.
+
+---
 # C02 checkpoint — the shared-character two-axis Paley kernel is an exact partial unitary
 
 **Issue:** #23  
