@@ -1,0 +1,86 @@
+/* A genuine exact cubic theta, with all marked prime residues. Node.js. */
+'use strict';
+function ok(x,m){if(!x)throw new Error(m);}
+const X=48n, anchor=[51n,52n,45n,44n], t0=[3n,4n], R=25n;
+const cub=x=>x*x*x, pair=(x,y)=>cub(x)+cub(y), mod=(x,p)=>((x%p)+p)%p;
+function inv(a,p){let r=p,s=mod(a,p),x=0n,y=1n;while(s){let q=r/s;[r,s]=[s,r% s];[x,y]=[y,x-q*y];}ok(r===1n,'invertible denominator');return mod(x,p);}
+function gcd(a,b){while(b){[a,b]=[b,a%b];}return a;}
+function crt(rs,ms){let a=0n,m=1n;for(let i=0;i<rs.length;i++){const p=ms[i];a+=m*mod((rs[i]-a)*inv(m,p),p);m*=p;}return a;}
+const local=[
+ [137, [85,91], [104,124], [18,48], [6,20]],
+ [641, [45,397], [235,598], [140,217], [6,98]],
+ [839, [285,448], [452,486], [327,62], [1,139]],
+ [1217,[185,695], [431,1116], [307,56], [2,268]],
+ [1367,[160,691], [726,1150], [162,504], [1,511]],
+ [1847,[289,1422], [902,1074], [484,559], [1,714]],
+ [2111,[22,1634], [124,324], [478,259], [1,635]],
+ [2309,[686,827], [1461,1637], [396,128], [1,136]]
+].map(([p,...x])=>[BigInt(p),...x.map(a=>a.map(BigInt))]);
+const shape=[];
+for(let i=1;i<=3;i++){
+ shape.push({ends:[0,4+i],central:i===1});
+ shape.push({ends:[i,4+i],central:false});
+ shape.push({ends:[i,4],central:i===1});
+}
+const rootForm=(u,v,central)=>central?[X+u,X-u,X+v,X-v]:[X+u,X+v,X-u,X-v];
+function rawParam(u,v,p){
+ const cos=mod((u*t0[0]+v*t0[1])*inv(R,p),p);
+ const sin=mod((v*t0[0]-u*t0[1])*inv(R,p),p);
+ return mod(sin*inv(1n+cos,p),p);
+}
+function coordinates(t,prime){
+ const w=1n+t*t;
+ let u=(1n-t*t)*t0[0]-2n*t*t0[1],v=2n*t*t0[0]+(1n-t*t)*t0[1];
+ if(prime){u=mod(u*inv(w,prime),prime);v=mod(v*inv(w,prime),prime);}
+ return [u,v,w];
+}
+const a0=pair(anchor[0],anchor[1]), d0=pair(anchor[2],anchor[3]);
+let residues=shape.map(()=>[]);
+for(let j=0;j<local.length;j++){
+ const [p,f1,f2,cent,safe]=local[j], cr=[f1,f2];
+ for(let i=0;i<shape.length;i++){
+  const {ends,central}=shape[i], inc=ends.includes(j);
+  let u,v;
+  [u,v]=inc?(central?cent:cr.shift()):safe;
+  if(j>=4&&inc){if(central)[u,v]=[v,u];else [u,v]=[-u,-v];}
+  let t=rawParam(u,v,p);
+  const [u1,v1]=coordinates(t,p);ok(u1===mod(u,p)&&v1===mod(v,p),'rational circle parameter');
+  if(inc){
+   const target=j<4?a0:d0;
+   const bAt=(T,P)=>{const [U,V]=coordinates(T,P),F=rootForm(U,V,central);return mod(pair(F[0],F[1]),P);};
+   ok(bAt(t,p)===mod(target,p),'right anchored score residue');
+   if(bAt(t,p*p)===mod(target,p*p))t+=p;
+   ok(bAt(t,p*p)!==mod(target,p*p),'primitive power-one native label');
+  }
+  residues[i].push(t);
+ }
+}
+const ts=residues.map(r=>crt(r,local.map(x=>x[0]*x[0])));
+const full=ts.map(t=>coordinates(t)), L=full.reduce((l,[, ,w])=>l*w/gcd(l,w),1n);
+const scaledAnchor=anchor.map(x=>x*L);
+const a=a0*cub(L),d=d0*cub(L),K=a+d;
+const data=full.map(([u,v,w],i)=>{
+ const k=L/w, x=X*L;
+ const roots=shape[i].central?[x+u*k,x-u*k,x+v*k,x-v*k]:[x+u*k,x+v*k,x-u*k,x-v*k];
+ ok(roots.every(z=>z>0n)&&roots.reduce((s,r)=>s+cub(r),0n)===K,'same genuine positive four-cube anchor level');
+ return {...shape[i],roots,b:pair(roots[0],roots[1])};
+});
+const values=new Set(data.map(e=>e.b));ok(values.size===data.length&&!values.has(a)&&!values.has(d),'literal distinct middle scores');
+ok(new Set(scaledAnchor.concat(data.flatMap(e=>e.roots))).size===4*(data.length+1),'all physical roots private');
+for(let j=0;j<local.length;j++){
+ const p=local[j][0];ok(L%p!==0n,'all marked primes survive common denominators');
+ const inc=data.filter(e=>e.ends.includes(j)),non=data.filter(e=>!e.ends.includes(j));
+ const ref=scaledAnchor.concat(inc.flatMap(e=>e.roots)); const side=j<4?a:d;
+ const key=x=>{x=mod(x,p);return x< p-x ? x:p-x;};
+ const sig=x=>key(cub(x));
+ for(const F of [key,sig]){
+   const taken=ref.map(F);ok(new Set(taken).size===taken.length,'incident and anchor directed-private');
+   for(const e of non)ok(e.roots.every(x=>!taken.includes(F(x))),'foreign signed-residue privacy');
+ }
+ for(const e of inc)ok((e.b-side)%p===0n&&(e.b-side)%(p*p)!==0n,'exact prime valuation on appropriate difference');
+ for(const e of non)ok((e.b-a)%p!==0n&&(e.b-d)%p!==0n,'no extraneous native prime label');
+}
+console.log(JSON.stringify({shape:'theta_3,3',edges:data.length,activePrimes:local.map(v=>String(v[0])),
+  distinctRealRoots:4*(data.length+1),anchorLevelDigits:String(K).length,
+  maximumRootDigits:Math.max(...data.flatMap(e=>e.roots).map(x=>String(x).length)),
+  allNativeMarkerValuations:1,directedRawAndScorePrivacy:true}));
