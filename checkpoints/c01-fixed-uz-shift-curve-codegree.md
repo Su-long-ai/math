@@ -583,17 +583,26 @@ be any exact shift-pair menu in \((y,\tau)\), all at the same fixed
 (u,z),\qquad u\ne0.
 \]
 
-After collapsing constant-size source clusters, the standard
-\(K_{2,17}\) codegree estimate gives
+After collapsing constant-size source clusters, double-count
+two-source common neighbours.  If \(d_\ell\) is the number of source
+curves incident to one shift vertex \(\ell\in\mathcal L\), then
 \[
+\sum_{\ell\in\mathcal L}\binom{d_\ell}{2}
+\le
+16\binom{|\mathcal Q|}{2}.
+\]
+Convexity/Cauchy therefore gives the correctly oriented
+\(K_{2,17}\) estimate
+\[
+\boxed{
 E
 \ll
-|\mathcal Q|
+|\mathcal L|
 +
-|\mathcal L|\sqrt{|\mathcal Q|},
+|\mathcal Q|\sqrt{|\mathcal L|}.
+}
 \tag{28}
 \]
-with an absolute implied constant.
 
 Restoring the at-most-\(16\) source cluster size and at-most-\(12\)
 physical target multiplicity changes only the absolute constant.
@@ -611,7 +620,7 @@ D(q_0)=D(q_1),\\
 \end{array}
 \right\}
 \ll
-|\mathcal Q|+|\mathcal L|\sqrt{|\mathcal Q|}.
+|\mathcal L|+|\mathcal Q|\sqrt{|\mathcal L|}.
 }
 \tag{29}
 \]
