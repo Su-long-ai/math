@@ -1,3 +1,12 @@
+> **CORRECTION / SUPERSEDED by checkpoint 16.**  The historical proof below
+> treated the physical multiplicity of a fixed `(a,U,V,h)` cell as (O(1))
+> uniformly.  That is only automatic on the (U\ne0) divisor-thin branch.
+> For (U=0), the state fixes (h) but may leave the cofactor (q) free
+> globally.  Retaining the genuine score row repairs this: checkpoint 16 proves
+> the (U=0) row fibre is (M^{o(1)}), and in fact proves a stronger
+> **all-slope** fixed-((p,t,g)) operator bound.  Use checkpoint 16, not the
+> standalone Schur argument below, in subsequent charging/normalization work.
+>
 # C02 checkpoint 13 — the row-resolved same-slope full-label operator has subpower norm
 
 **Issue:** #23  
