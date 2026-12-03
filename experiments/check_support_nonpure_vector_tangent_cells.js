@@ -42,3 +42,24 @@ for(const h of [4n,8n,9n,25n,27n])for(let j=0n;j<40n;j++){
   check(count===h*rho,"exact plane lattice tangent index");
 }
 console.log(tests+" exact nonpure shifted quadrics, "+cases+" genuine positive raw-cell volume checks, and 200 tangent lattice indices.");
+
+const roles={X:189n,Y:3843n,Z:4620n,O:7168n,A:7936n,B:2560n,C:128n,D:1920n};
+const keys=Object.keys(roles),v=5376n**3n;
+let match=[];
+for(let i=0;i<keys.length;i++)for(let j=i;j<keys.length;j++)for(let k=j;k<keys.length;k++){
+  const names=[keys[i],keys[j],keys[k]];
+  if(sum(names.map(z=>roles[z]**3n))===v)match.push(names.join(""));
+}
+check(match.join(",")==="XYZ","only one-of-each true star slot multiset at center");
+const anchor=[roles.A,roles.B,roles.C,roles.D], inner=[roles.X,roles.Y,roles.Z,roles.O];
+check(sum(anchor.map(v=>v**3n))===sum(inner.map(v=>v**3n)),"literal diagonal root prototypes at common K");
+function moments(U,k){const P=[];for(let i=0;i<U.length;i++)for(let j=i+1;j<U.length;j++)P.push(U[i]**k+U[j]**k);return P;}
+for(const k of [1n,2n])check(moments(anchor,k).every(b=>!moments(inner,k).includes(b)),"no crossed first or second true pair moment");
+const V=Array.from({length:50},(_,t)=>mahler(840000000n,210000000n+BigInt(t)));
+const D=new Set();
+for(let i=0;i<V.length;i++)for(let j=0;j<V.length;j++)if(i!==j){
+  const u=V[j].map((x,k)=>x-V[i][k]).join(",");
+  check(!D.has(u),"true Mahler vector difference unique");
+  D.add(u);
+}
+console.log("True anchor slot identities and "+D.size+" unique nonzero physical differences verified.");
