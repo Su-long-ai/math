@@ -1,192 +1,187 @@
-# C04 checkpoint 06 — canonical pair-code repairs the global codegree specialization
+# C04 checkpoint 06 — RETRACTION of pair-code as a projected-codegree state
 
-**Status.** PROVED audit repair. The abstract weighted codegree/\(C_4\) lemma from checkpoint 01 now has a fully justified **anchor-free global specialization** on the cleaned p-unit branch, without using any anchor-free single-B03-label fibre theorem.
+**Status.** **RETRACTED APPLICATION / PROVED OBSTRUCTION.**  
+The canonical two-representative code from checkpoint 04 is mathematically correct and has absolute physical fibre at most four. However, using that code as the **common state** in checkpoint 01's projected-fibre codegree graph is invalid: it over-refines the state until it determines the projected vertex itself, so it deletes rather than bounds the live off-diagonal.
 
-This supersedes the arithmetic specialization that main previously placed on audit hold.
+This note corrects the earlier version of checkpoint 06. No claim of an anchor-free global \(\Delta=4\) specialization remains.
 
-## 1. Use a canonical pair-code state, not one full label
+## 1. What the canonical pair-code really determines
 
-For each physical four-root transition \(r\) at first prime \(p\), checkpoint 04 attaches
+For a four-root record in the B03 orientation write
 \[
-\mathfrak L_p(r)
-=
-(a,U_0,V_0,U_1,V_1),
+j=x-y,\qquad j'=z-w,
 \]
-coming from the two deterministic primitive directions
+\[
+q=P[x,y],\qquad q'=P[z,w].
+\]
+Checkpoint 04 attaches
+\[
+\mathfrak L_p(r)=(a,U_0,V_0,U_1,V_1)
+\]
+using the deterministic directions
 \[
 (1,a),\qquad(1,a-p).
 \]
 
-The exact lift differences recover
+The exact identities are
 \[
 j'=U_1-U_0,\qquad q=V_1-V_0,
 \]
-and then
 \[
-j=a j'+pU_0,\qquad q'=a q+pV_0.
-\]
-A cubic chord with fixed \((j,q)\) has at most two ordered lifts, and likewise for \((j',q')\). Therefore
-\[
-\boxed{
-\#\{r:\mathfrak L_p(r)=\ell\}\le4
-}
+j=a(U_1-U_0)+pU_0,
+\qquad
+q'=a(V_1-V_0)+pV_0.
 \tag{1}
 \]
-**across all physical anchors**.
-
-No statement about the fibre of a single
+Hence the pair-code determines
 \[
-(k,m,U,V)
-\]
-label is used.
-
-Include the finite physical orientation/pairing label in \(\mathfrak L_p\) whenever needed. This preserves (1) up to an absolute factor, or exactly preserves the bound if orientations are treated as separate states.
-
-## 2. Global refined incidence graph
-
-Let \(v\) denote the projected-fibre vertex used by the scalar-score graph, and define an incidence amplitude
-\[
-a_{\ell v}\ge0
-\]
-by summing only physical records having canonical state
-\[
-\ell=\mathfrak L_p(r).
-\]
-
-A physical record in one fixed orientation contributes to one projected vertex. Hence (1) implies
-\[
-\boxed{
-|\{v:a_{\ell v}>0\}|\le4.
-}
+(j,j',q,q')
 \tag{2}
 \]
+and has physical fibre at most four.
 
-Thus checkpoint 01's abstract parameter is globally
+All of this remains valid.
+
+## 2. But it also fixes the C02 projected vertex
+
+In the C02 normalization, order the same physical block as
 \[
-\boxed{\Delta=4.}
+(x,w;y,z).
+\]
+Its scalar cubic score is
+\[
+D
+=
+P(x)+P(w)-P(y)-P(z)
+=
+P(x)-P(y)-P(z)+P(w).
+\]
+Therefore
+\[
+\boxed{
+D=jq-j'q'.
+}
 \tag{3}
 \]
 
-Define
+Its ordinary projected defect is
 \[
-H=\sum_{\ell,v}a_{\ell v}^2,
-\qquad
-d(v,v')=\sum_\ell a_{\ell v}a_{\ell v'},
+h
+=
+x+w-y-z
+=
+(x-y)-(z-w),
 \]
-and the two-state rectangle mass
-\[
-Q=
-\sum_{v<v'}\sum_{\ell<\ell'}
-a_{\ell v}a_{\ell v'}
-a_{\ell'v}a_{\ell'v'}.
-\]
-
-The abstract lemmas now give globally
+so
 \[
 \boxed{
-\sum_{v<v'}d(v,v')
-\le\frac32H,
+h=j-j'.
 }
 \tag{4}
 \]
-and for every
+
+By (1), one canonical pair-code therefore determines **both**
 \[
-\Lambda\ge2\mu,
-\qquad
-\mu=\max_{\ell,v\ne v'}a_{\ell v}a_{\ell v'},
-\]
-\[
-\boxed{
-\sum_{v<v'}d(v,v')^2
-\le
-\frac{3\Lambda}{2}H+4Q.
-}
+\boxed{(D,h).}
 \tag{5}
 \]
 
-If
+The live C02 residual is precisely the same-\(D\), different-\(h\) off-diagonal:
 \[
-\sum d^2\ge3\Lambda H,
-\]
-then
-\[
-\boxed{
-Q\ge\frac18\sum d^2.
-}
+D=D',\qquad h\ne h'.
 \tag{6}
 \]
 
-## 3. Original row normalization still survives
-
-Use the same square-root insertion as checkpoint 01:
+Thus if the checkpoint-01 incidence state is replaced by
 \[
-a_{\ell v}
+\sigma=\mathfrak L_p(r),
+\]
+then a fixed \(\sigma\) can only be incident to one projected defect \(h\). Consequently
+\[
+d(h,h')
 =
-\frac{\widetilde a_{\ell v}}{\sqrt{N_g}}.
-\]
-A cross term from original rows \(g,h\) carries
-\[
-\left(\frac1{\sqrt{N_gN_h}}\right)^2
+\sum_\sigma a_{\sigma h}a_{\sigma h'}
 =
-\frac1{N_gN_h}.
+0
+\qquad(h\ne h').
+\tag{7}
 \]
-Therefore refining by \(\mathfrak L_p\) does not replace the original row populations or erase the C03 normalization.
 
-The only remaining interface is to identify the exact C01 endpoint-disjoint coefficient vector with the corresponding canonical-code incidence amplitudes before any positive collapse. C01's support-restriction theorem allows the canonical code to be retained as an atomwise Hilbert coordinate.
+Equation (7) is **not** a proof that the original off-diagonal is zero. It says only that the state has been refined so far that two interacting physical blocks now live in different state coordinates.
 
-## 4. Why this removes the audit hold
+## 3. Why arbitrary refinement is not monotone for this quadratic energy
 
-Main's audit objection was specific:
+C01/B09 support restriction is safe for a **linear operator norm**: restricting a partial monomial unitary to an atomwise label remains a contraction.
 
-> a fixed anchor-free **single** full label \((k,m,U,V)\) had been used as if its global physical fibre were \(M^{o(1)}\), while the integrated B03 theorem only gave a fixed-anchor/rooted bound.
-
-Checkpoint 06 makes no such inference.
-
-Instead:
-1. every physical transition is assigned **two deterministic nonparallel integer representatives** of its mod-\(p\) slope;
-2. their four exact lifts recover the actual chord invariants;
-3. the resulting pair-code has an independently proved absolute global fibre \(\le4\).
-
-Thus the valid global state is
+Checkpoint 01 is different. Its codegree quantity contains products
 \[
-\boxed{
-\text{canonical two-label code}
-}
+a_{\sigma h}a_{\sigma h'}
 \]
-rather than
+that require the **same coarse state** \(\sigma\) to be shared by two distinct projected vertices.
+
+Splitting one coarse state into fine states
 \[
-\text{one arbitrary B03 full label}.
+\sigma\rightsquigarrow(\sigma,\rho)
 \]
+can only reduce such cross-products, and may reduce them all the way to zero. Therefore a fine-state codegree cannot be substituted as an upper bound for the original positive off-diagonal unless one proves a reconstruction/charging inequality in the reverse direction.
 
-This is stronger for the codegree application because it is both canonical and globally bounded-fibre.
+No such reverse inequality was proved for the canonical pair-code.
 
-## 5. What remains after the repair
+This is the precise flaw in the earlier version of checkpoint 06.
 
-The low-codegree part of the projected-fibre refinement is now globally at the Hilbert-mass scale.
+## 4. Correct use of the canonical pair-code
 
-Any fixed-power excess must enter the genuine rectangle term \(Q\), whose monomials contain:
-- two distinct projected vertices \(v,v'\);
-- two distinct canonical pair-codes \(\ell,\ell'\);
-- hence two genuinely different physical arithmetic states.
+The canonical pair-code remains useful in three ways:
 
-Because each canonical state already has physical fibre at most four, \(Q\) cannot be large by repeated use of one physical state. It must spread over many **different** canonical states.
+1. **Physical tagging / charging.** It gives a deterministic, bounded-fibre code for one actual transition and removes arbitrary direction selection from C01 fan bookkeeping.
+2. **Two-label rigidity.** It is an explicit determinant-\(p\) realization of checkpoint 02 and recovers all chord invariants.
+3. **Counterexample diagnostics.** If a proposed argument tries to make a projected-codegree state globally bounded by adding enough lift coordinates, check whether those coordinates already determine \(h\). If they do, the argument has likely erased the off-diagonal instead of controlling it.
 
-A02's arbitrary-level transition code is also \(8\)-to-\(1\) once the relevant outer pair is fixed. Therefore another constant-fibre argument can only force further code dispersion; it cannot by itself cancel a positive \(Q\).
+It is **not** a valid replacement for the coarse shared state in the projected-fibre codegree graph.
 
-## 6. Exact successor
+## 5. What a valid C04 state must preserve
 
-The live C04 target is now clean:
+A useful common state must satisfy both:
 
-> Bound the high-\(Q\) canonical-state rectangle mass, or transfer it to a signed/orthogonal coordinate before absolute values.
+- it is coarse enough that the same state can occur at two different ordinary defects \(h\ne h'\);
+- its global or charged multiplicity is still controlled strongly enough to estimate codegree.
 
-Use the already proved split from checkpoint 05:
-- phase-rich canonical states \(\to\) A01 cofactor-chirp / exact-level partial-permutation;
-- first-lift-rich states \(\to\) retain integer \(U\)-frequency;
-- fixed-line second-lift/carry-rich stars \(\to\) retain the exact carry and the endpoint-disjoint other-row witness, using the synchronized identity
-  \[
-  Uq-j'V
-  =
-  \widetilde U\widetilde q-\widetilde j'\widetilde V.
-  \]
+A single full B03 label
+\[
+(k,m,U,V)
+\]
+has exactly this qualitative feature: it does not determine \(j,j'\) separately, so \(h=j-j'\) may vary. But its anchor-free global fibre is not currently integrated at subpower scale; the safe theorem is fixed-anchor/rooted \(\le4\).
 
-**Do not** return to single-label global fibre counting. The audited local/global mismatch is removed by changing the refined state itself.
+Therefore the live C04 interface returns to:
+
+> retain a coarse single B03 label (plus a legitimate physical anchor/charge), or construct a charged mixture over such labels, and prove the reverse map from the original C01/C02 off-diagonal into that coarse incidence energy before applying checkpoint 01.
+
+This is consistent with main's current live target.
+
+## 6. Interaction with the newest C01 direction-height theorem
+
+Main now proves, for fixed compressed endpoint \(V\), that outside the finite split-slope lane:
+- fixed projective slope \(\alpha\) has only \(M^{o(1)}\) live atoms;
+- low canonical height \(H(\alpha)\le (GH)^{1/2}\) is paid in the small-row box;
+- any surviving pointwise obstruction is high-direction and phase-rich.
+
+The canonical pair-code may tag those atoms, but it cannot replace the coarse label used to compare different projected defects.
+
+The highest-value successor is therefore **signed/charged**:
+- low-height coarse labels are already paid by C01;
+- high-height families must retain the genuine cofactor phase or first-lift variable before absolute values;
+- any C04 \(C_4\) transfer must keep a coarse shared label that still allows \(h\)-variation.
+
+## 7. Durable correction
+
+**WITHDRAWN:** “canonical pair-code gives a valid global \(\Delta=4\) specialization of checkpoint 01.”
+
+**RETAINED:** “canonical pair-code is deterministic and physical-fibre \(\le4\).”
+
+**NEW PROVED OBSTRUCTION:** any refinement that recovers \((j,j')\) fixes
+\[
+h=j-j'
+\]
+and therefore cannot itself represent the different-\(h\) projected-fibre off-diagonal.
+
+This correction should be used in any integrator audit of C04 checkpoint 01.
