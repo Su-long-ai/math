@@ -1,418 +1,278 @@
-# C02 checkpoint — CP94 companion dispersion is already typed to the existing joint two-port Fourier average
+# C02 correction — CP94 companion dispersion is an auxiliary same-record transform, not the existing CP20 walk Fourier coordinate
 
 **Issue:** #23  
-**Branch:** research/c02-projected-fiber-energy  
-**Status:** PROVED operator-typing lemma for CP94 Branch B. Scalar eighth remains OPEN at the remaining global normalization / rank-drop branches.
+**Branch:** \`research/c02-projected-fiber-energy\`  
+**Status:** CORRECTION / PARTIAL RETRACTION. The same-record Fourier/Parseval identity below is algebraically correct, including its weighted form. The earlier claim that it is already the scalar CP20 two-port joint Fourier average is false.
 
-Fix the CP94 data
+## Correct typing
 
+Fix one CP94 heavy first-port fibre
 \[
 e,\qquad d\ne0,\qquad b\in G,
 \]
-
-where \(G\) is the actual physical one-port label group
-
+with
 \[
-G=\mathbf F_r\times \mathbf F_r^\times
+A=\{s:s,s+d\in\mathcal B,\ \partial_d\ell_e(s)=b\}.
 \]
 
-at the live native prime.
-
-Let
-
-\[
-A
-=
-\{s:
-s,s+d\in\mathcal B,\ 
-\partial_d\ell_e(s)=b\}.
-\]
-
-On the same ordered physical record pair define
-
+On the **same ordered physical record pair** define
 \[
 c(s)=\partial_d\rho_e(s).
 \]
 
-CP94 Branch B gives
-
+The auxiliary same-record product
+\[
+W_e^{\rm aux}(s)
+=
+\ell_e(s)^{\varepsilon_L}\rho_e(s)^{\varepsilon_R}
+\]
+does satisfy
 \[
 \boxed{
-\sum_{c\in G} n(c)^2
-\le
-K^{-\delta}|A|^2,
-\qquad
-n(c)=\#\{s\in A:c(s)=c\}.
+\partial_dW_e^{\rm aux}(s)
+=
+b^{\varepsilon_L}c(s)^{\varepsilon_R}.
 }
 \tag{1}
 \]
 
-The important operator fact is that this is not a second-port auxiliary statistic.
-
-For the fixed two-port orientation used by the physical word, write the genuine half-word label as
-
+Hence the collision energy of \(c(s)\) is exactly the collision energy of
+the auxiliary complete same-record derivative, and ordinary Fourier
+orthogonality on
+\[
+G=\mathbf F_r\times\mathbf F_r^\times
+\]
+gives the valid identity
 \[
 \boxed{
-W_e(s)
+\frac1{|G|}
+\sum_{\xi,\chi}
+\left|
+\sum_{s\in A}
+\gamma_{\xi,\chi}
+\bigl(\partial_dW_e^{\rm aux}(s)\bigr)
+\right|^2
 =
-\ell_e(s)^{\varepsilon_L}
-\rho_e(s)^{\varepsilon_R},
-\qquad
-\varepsilon_L,\varepsilon_R\in\{\pm1\}.
+\sum_c n(c)^2.
 }
 \tag{2}
 \]
 
-Then on \(A\),
+The weighted dyadic analogue is also valid.
 
+However, **(2) is not automatically a scalar operator estimate.**
+
+C08 CP20 defines the genuine two-port walk using two independent outer
+leaves:
 \[
 \boxed{
-\partial_dW_e(s)
+W=(s,e,u),
+}
+\]
+with
+\[
+\boxed{
+W_e^{\rm CP20}(s,u)
 =
-b^{\varepsilon_L}
-c(s)^{\varepsilon_R}.
+\ell_e(s)^{\varepsilon_L}
+\rho_e(u)^{\varepsilon_R}.
 }
 \tag{3}
 \]
 
-Multiplication by the fixed element \(b^{\varepsilon_L}\) and inversion are bijections of \(G\). Therefore the companion collision energy is **exactly** the collision energy of the already-physical complete two-port derivative:
+The right leaf \(u\) is not the same physical record as the left leaf
+\(s\). On the actual polarized cross-code carrier the diagonal \(u=s\) is
+not part of the generic support.
 
+Therefore
 \[
-\boxed{
-\sum_g
-\#\{s\in A:\partial_dW_e(s)=g\}^2
-=
-\sum_c n(c)^2.
-}
-\tag{4}
+W_e^{\rm aux}(s)
+\ne
+W_e^{\rm CP20}(s,u)
 \]
+as operator states.
 
-Hence Branch B supplies a genuine fixed-power \(L^2\) saving in the complete two-port word coordinate itself.
+So the former conclusion
 
-Moreover (4) is seen by the **existing** joint Fourier family on \(G\):
+> CP94 Branch B is already typed to the existing scalar joint Fourier
+> family
 
-\[
-\gamma_{\xi,\chi}(z,u)
-=
-e_r(\xi z)\chi(u),
-\]
-
-with one additive voltage frequency \(\xi\) and the one physical B09 multiplicative character variable \(\chi\). Parseval gives
-
-\[
-\boxed{
-\frac1{|G|}
-\sum_{\xi,\chi}
-\left|
-\sum_{s\in A}
-\gamma_{\xi,\chi}(\partial_dW_e(s))
-\right|^2
-=
-\sum_c n(c)^2
-\le
-K^{-\delta}|A|^2.
-}
-\tag{5}
-\]
-
-Thus no second multiplicative character, no auxiliary projector, and no new spectral coordinate is needed to charge CP94 Branch B.
-
-After the standard reciprocal-row dyadic refinement, the same statement is stable under the true scalar weights. If
-
-\[
-w_s\asymp K^{o(1)}w_0
-\qquad(s\in A)
-\]
-
-on one retained dyadic physical class, set
-
-\[
-N_w(c)
-=
-\sum_{\substack{s\in A\\c(s)=c}}w_s.
-\]
-
-Then
-
-\[
-\boxed{
-\sum_c N_w(c)^2
-\le
-K^{-\delta+o(1)}
-\left(\sum_{s\in A}w_s\right)^2.
-}
-\tag{6}
-\]
-
-Equivalently,
-
-\[
-\boxed{
-\frac1{|G|}
-\sum_{\xi,\chi}
-\left|
-\sum_{s\in A}
-w_s\,
-\gamma_{\xi,\chi}(\partial_dW_e(s))
-\right|^2
-\le
-K^{-\delta+o(1)}
-\left(\sum_{s\in A}w_s\right)^2.
-}
-\tag{7}
-\]
-
-This is exactly the local weighted spectral saving required at the joint two-port layer.
+is withdrawn.
 
 ---
 
-## 1. Complete derivative identity
+## 1. Algebraic auxiliary identity
 
-The group law on \(G\) is additive in the voltage coordinate and multiplicative in the quotient-phase coordinate.
-
-For every physical label-valued function \(F\),
-
+For any label-valued function \(F\),
 \[
-\partial_dF(s)
-=
-F(s+d)F(s)^{-1}.
+\partial_dF(s)=F(s+d)F(s)^{-1}.
 \]
 
-Apply this to (2):
-
+Thus
 \[
 \begin{aligned}
-\partial_dW_e(s)
+\partial_dW_e^{\rm aux}(s)
 &=
 \ell_e(s+d)^{\varepsilon_L}
 \rho_e(s+d)^{\varepsilon_R}
 \ell_e(s)^{-\varepsilon_L}
 \rho_e(s)^{-\varepsilon_R}\\
 &=
-\bigl(
-\ell_e(s+d)\ell_e(s)^{-1}
-\bigr)^{\varepsilon_L}
-\bigl(
-\rho_e(s+d)\rho_e(s)^{-1}
-\bigr)^{\varepsilon_R}.
+(\partial_d\ell_e(s))^{\varepsilon_L}
+(\partial_d\rho_e(s))^{\varepsilon_R}.
 \end{aligned}
 \]
-
 On \(A\),
-
 \[
-\partial_d\ell_e(s)=b,
-\qquad
-\partial_d\rho_e(s)=c(s),
+\partial_d\ell_e=b,
 \]
-
-which proves (3).
-
-No commutation issue arises because \(G\) is abelian.
-
----
-
-## 2. Collision equality
-
-Define
-
-\[
-m(g)
-=
-\#\{s\in A:\partial_dW_e(s)=g\}.
-\]
-
-Equation (3) says
-
-\[
-m(g)
-=
-n\!\left(
-\bigl(b^{-\varepsilon_L}g\bigr)^{\varepsilon_R}
-\right)
-\]
-
-with the obvious interpretation of exponent \(-1\).
+giving (1).
 
 The map
-
 \[
-c\longmapsto b^{\varepsilon_L}c^{\varepsilon_R}
+c\mapsto b^{\varepsilon_L}c^{\varepsilon_R}
 \]
+is a bijection of \(G\), so the two collision energies are equal.
 
-is a permutation of \(G\). Therefore
-
-\[
-\sum_gm(g)^2=\sum_cn(c)^2.
-\]
-
-This proves (4).
+Nothing in this algebra is retracted.
 
 ---
 
-## 3. Existing joint Fourier transform sees exactly this energy
+## 2. Auxiliary Fourier identity
 
-The Pontryagin dual of
-
+Let
 \[
-G=\mathbf F_r\times\mathbf F_r^\times
+\gamma_{\xi,\chi}(z,u)=e_r(\xi z)\chi(u).
 \]
 
-is parameterized by
+Parseval on the finite abelian group \(G\) gives (2).
 
+If the physical pair weights are dyadically comparable, then with
 \[
-(\xi,\chi)
-\in
-\mathbf F_r
-\times
-\widehat{\mathbf F_r^\times},
+N_w(c)=\sum_{s:c(s)=c}w_s
 \]
-
-with characters
-
-\[
-\gamma_{\xi,\chi}(z,u)
-=
-e_r(\xi z)\chi(u).
-\]
-
-Fourier orthogonality gives
-
+one similarly has
 \[
 \frac1{|G|}
 \sum_{\xi,\chi}
 \left|
-\sum_{s\in A}
-\gamma_{\xi,\chi}(\partial_dW_e(s))
+\sum_s
+w_s\gamma_{\xi,\chi}
+(\partial_dW_e^{\rm aux}(s))
 \right|^2
 =
-\sum_gm(g)^2.
+\sum_cN_w(c)^2.
+\tag{4}
 \]
 
-Insert (4) and CP94 Branch B (1) to obtain (5).
-
-This is the same joint additive-voltage / one-character Fourier family used in the genuine two-port collision operator. The calculation does not create a second B09 character.
+Thus CP94 companion dispersion remains a genuine arithmetic \(L^2\)
+delocalization statement.
 
 ---
 
-## 4. Weighted version
+## 3. Why this is not CP20
 
-On one standard dyadic reciprocal-row class assume
-
+The CP20 word is two-argument:
 \[
-w_{\min}\le w_s\le w_{\max},
-\qquad
-\frac{w_{\max}}{w_{\min}}
+W_e^{\rm CP20}(s,u)
 =
-K^{o(1)}.
+\ell_e(s)^{\varepsilon_L}
+\rho_e(u)^{\varepsilon_R}.
 \]
 
-Then
-
+Its derivative under a synchronized pair of actual left/right moves is
 \[
-N_w(c)
-\le
-w_{\max}n(c),
+\partial_{d_L,d_R}
+W_e^{\rm CP20}(s,u)
+=
+(\partial_{d_L}\ell_e(s))^{\varepsilon_L}
+(\partial_{d_R}\rho_e(u))^{\varepsilon_R}.
+\tag{5}
 \]
 
-so
+Equation (5) is a legal scalar word coordinate only when the second factor
+comes from an actual right-role leaf \(u\).
 
+CP94 instead evaluates the alternate port on the same left record
 \[
-\sum_cN_w(c)^2
-\le
-w_{\max}^2
-\sum_cn(c)^2
-\le
-w_{\max}^2K^{-\delta}|A|^2.
+u=s.
 \]
 
-Also
+No theorem currently identifies this diagonal auxiliary state with the
+actual CP20 support, and C08 explicitly verifies that the generic
+cross-code carrier excludes that diagonal.
 
-\[
-\sum_{s\in A}w_s
-\ge
-w_{\min}|A|.
-\]
-
-Therefore
-
-\[
-\sum_cN_w(c)^2
-\le
-K^{-\delta+o(1)}
-\left(\sum_sw_s\right)^2,
-\]
-
-which is (6).
-
-Weighted Parseval gives (7).
-
-The dyadic refinement is already part of the reciprocal-row normalization ledger; no new exponent loss is introduced.
+Therefore the same character family is **not** sufficient typing.  The
+physical arity must also match.
 
 ---
 
-## 5. Exact operator placement
+## 4. What would make the dispersion usable
 
-C08's genuine two-port collision factorization uses a half-word invariant
+Any one of the following would repair the typing:
 
+1. an intertwining/lower theorem retaining the joint same-record vertex
+   label
+   \[
+   (\ell_e(s),\rho_e(s))
+   \]
+   before the left/right role projection;
+2. a bounded-copy deterministic map from the same-record companion
+   \(\rho_e(s)\) to an already-retained actual right leaf;
+3. a synchronization theorem producing actual independent right leaves
+   \(u\) with a fixed relation to \(s\), after which (5) applies.
+
+C04 CP92 is an example of option 3:
 \[
-(Z(W),Q(W))
+\partial_{d_L}\ell_f(x)=c,
+\qquad
+\partial_{d_R}\rho_f(x+t)=c^{-1},
 \]
-
-and twists one two-port walk by
-
-\[
-e_r(\xi Z(W))\chi(Q(W)).
-\]
-
-For two physical states separated by the fixed canonical translation \(d\), the ratio of these twists is exactly
-
-\[
-\gamma_{\xi,\chi}(\partial_dW_e(s)).
-\]
-
-Therefore the left side of (7) is not an external transform of a later positive quantity. It is a local second moment of the **same twist already present before the common-boundary square**.
-
-So CP94 Branch B can be charged at the joint two-port Fourier layer provided the structural localization to the fixed \((e,d,b)\) fibre is retained as support decoration up to that layer.
-
-If a later implementation loses the saving, the loss must occur at a concrete support-synthesis map after this point; it cannot be blamed on “needing a second character”.
+with \(x\) and \(x+t\) genuine distinct role-correct leaves.
 
 ---
 
-## 6. Consequence for the CP94 split
+## 5. Surviving CP94 dichotomy
 
-The heavy first-port derivative branch now has:
+CP94 remains useful arithmetically.
 
 ### Branch A — companion concentration
-
+One
+\[
+c_*
+\]
+occurs on a near-linear family of the same ordered record pairs. Then fixed
 \[
 (d,b,c_*)
 \]
-
-is fixed on \(K^{1-\delta-o(1)}\) same physical pairs.
-
-This remains the two-record curve/rank-drop branch.
+is the legitimate companion-complete two-record curve-scale object and is
+routed to the terminal-curve/cross-prime theorem.
 
 ### Branch B — companion dispersion
-
-The complete physical derivative
-
 \[
-\partial_dW_e(s)
+\sum_c n(c)^2
+\le
+K^{-\delta}|A|^2.
 \]
 
-has the exact weighted collision saving
+This is real same-record arithmetic delocalization, but no scalar saving is
+claimed until one of the three typing bridges above is proved.
 
+---
+
+## 6. Current successor
+
+Do not use (2) or (4) as the CP20 scalar Fourier norm.
+
+The type-correct successor is the synchronized two-port CP92 object:
 \[
-K^{-\delta+o(1)}
+\ell_f(x+d_L)\rho_f(x+t+d_R)
+=
+\ell_f(x)\rho_f(x+t),
 \]
+where the two factors use genuine left/right leaves.
 
-under the already-legitimate joint two-port Fourier family.
+Alternatively prove a bounded-copy intertwiner from the same-record
+companion to an actual CP20 right leaf.
 
-Thus the local arithmetic/operator-typing part of Branch B is complete.
-
-The remaining global task for Branch B is only the normalization/synthesis ledger showing that the fixed-\((e,d,b)\) support localization is not duplicated by a power before the existing joint Fourier second moment is used.
-
-No new local algebraic theorem is required there.
-
-No global STATUS.md / HANDOFF.md edit is made.
+No global \`STATUS.md\` / \`HANDOFF.md\` edit is made.
