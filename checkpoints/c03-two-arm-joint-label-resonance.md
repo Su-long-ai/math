@@ -2,7 +2,7 @@
 
 **Branch:** \`research/c03-normalization-audit\`  
 **Issue:** #24  
-**Status:** PROVED exact two-arm elimination. Scalar eighth remains OPEN.
+**Status:** PROVED exact pre-CRT two-arm elimination. Scalar eighth remains OPEN. **Superseded on the live distinct-prime upper band by C03 checkpoint 17:** the two second-lift integrality congruences and (p_0p_1>M) reduce even the explicit resonance below to at most four physical common neighbours.
 
 C03 checkpoints 13--15 produce a polynomial collision-biased theta with two fixed outer pair vertices and many common inner pair vertices. Each arm is canonically B03-labelled and is full-label-rich.
 
