@@ -74,12 +74,28 @@ Hence for every fixed non-pure cubic, all sufficiently large canonical
 primes may be restricted to heavy strips whose two p-score elliptic curves
 are **not connected by any bounded-degree isogeny**.
 
-This is the exact carrier inverse desired by the current whole-book
-stability program:
+This is a carrier payment only for **actual bounded-degree isogeny /
+graph-type genus-one relations**.  It must not be applied to an arbitrary
+bounded-degree correspondence in the product of the two elliptic rows.
 
-> if Young-critical synchronized two-port energy forces a bounded-degree
-> algebraic correspondence between the two p-score rows, then the
-> non-pure-cubic branch is already paid at the cubic baseline.
+A general fixed-bidegree curve
+[
+Gammasubset E_1	imes E_2
+]
+may have finite projections to both non-isogenous elliptic curves while its
+normalization has genus (>1).  Thus the valid use of this checkpoint
+requires an extra condition such as:
+
+- one projection has degree one / the relation is graph-type;
+- the normalization has genus one;
+- the relation is a coset of an elliptic subgroup;
+- or the physical equations otherwise produce a genuine isogeny.
+
+Main's native-Mellin fibre-product bridge supplies exactly such a legal
+split: its live components have projection degrees at most six; genus zero
+is impossible; and a genus-one component yields a row isogeny of degree at
+most (36), so that branch is paid here.  The genus-(ge2) component is
+not paid by this theorem.
 
 The pure cubic
 \[
@@ -286,13 +302,17 @@ m\le D
 \]
 gives (2).
 
-A general nonconstant morphism between smooth genus-one curves is a
-translation composed with an isogeny; a bounded-degree algebraic
-correspondence with generically finite projections likewise yields a
-bounded-degree isogeny after passing to the induced Jacobian maps.
+A general nonconstant **morphism between smooth genus-one curves** is a
+translation composed with an isogeny.
 
-Thus the conclusion applies to every fixed-degree elliptic carrier relation
-that could arise from a bounded-degree whole-book stability inverse.
+This does **not** extend automatically to an arbitrary bounded-degree
+correspondence with generically finite projections.  Such a correspondence
+may have normalization of genus (>1), and maps from its Jacobian to both
+elliptic rows do not imply a homomorphism between the two rows.
+
+Therefore the conclusion of this section applies only when the carrier has
+been shown independently to be graph-type / genus one / elliptic-subgroup
+type, or otherwise to induce a genuine bounded-degree isogeny.
 
 ---
 
@@ -389,12 +409,20 @@ The non-pure cubic branch is now sharply reduced:
 }
 \]
 
-Therefore a whole-book inverse theorem only needs to prove:
+Therefore the safe whole-book target is:
 
-> Young-critical companion-aware word energy forces a bounded-degree
-> correspondence between the two row elliptic curves.
+> Young-critical companion-aware word energy forces either
+> (i) a graph-type / genus-one bounded-degree carrier, or
+> (ii) a bounded-degree higher-genus carrier that must be handled by a
+> separate arithmetic argument.
 
-If that theorem holds, (12) supplies the missing strictness immediately.
+Case (i) is paid immediately by (12).  Case (ii) is not covered by this
+checkpoint.
+
+For the already-integrated native-Mellin ratio fibre, main proves precisely
+this split: the fibre product has projection degrees at most six, genus zero
+is impossible, and genus one gives a degree-(le36) row isogeny.  Hence
+only its genus-(ge2) branch remains on the non-pure cubic side.
 
 For the pure cubic, the correct replacement must use the common Fermat
 homogeneity / \(\mu_3\) structure, not row-isogeny sparsity.
