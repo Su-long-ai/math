@@ -129,3 +129,15 @@ After removing that uniformly paid case, choose the known shore so that the othe
        \ll_\epsilon M^\epsilon n .
 \]
 This includes both nondeep and deep cases, does not need the fresh small prime, and is valid for every fixed cubic under the actual native mask. At a fixed \((p,q)\), if the geometry were to supply a short menu of at most \(n^{2+o(1)}\) such full physical displacements, this bound would pay it at \(n^{3+o(1)}\). No such global displacement menu follows from the known positive scalar excess.
+
+## Two genuinely weaker sufficient displacement menus
+
+A short menu of full exact \(u\)'s is not necessary. First, for the whole positive source and any fixed exact **directional scalar**
+\[
+ C_0=\sum_i e_i u_i^3
+\]
+there are \(O_\epsilon(M^\epsilon n^4)\) original pairs (including the divisor-bounded attachments of their actual \(p,q\)). Choose two slots with the same sign of \(e_i u_i\) as the pair to be completed; both their signed cube sum and their midpoint quadratic subtotal are then nonzero, since the actual midpoint coordinates are on one sign tail. Fix the other two true physical chords, \(n^4\) possibilities. The displayed scalar equation fixes a nonzero signed binary cube sum for the remaining shifts, with divisor-many possibilities. Now with \(u\) fixed, the exact equal-score difference fixes a nonzero binary midpoint quadratic norm, including the normalized \(\kappa\) constant. The norm budget gives \(M^\epsilon\) completions. This works for arbitrary \(C_0\), not just the infinity exception \(C_0=0\), and for any fixed normalized cubic. Thus a global \(n^{1+o(1)}\)-element menu of actual directional cubics reaches the fifth scale, irrespective of the number of underlying four-vectors.
+
+Second, for each base tuple one may instead use an adaptive bounded-degree **projective curve of directions** in \(\mathbf P^3\), independently of the freely variable native \(q\). Its affine cone is two-dimensional. On every component not contained in the directional homogeneous cubic, the exact endpoint-score equality cuts a curve of bounded degree (the highest term on each cone ray is the directional cubic, and prevents identity on the component). Intersecting this actual curve with the translate of \(A^4\) gives \(O(n)\) possibilities by choosing any nonconstant coordinate on each component and using Bézout. The cones wholly inside the directional cubic correspond to \(C_0=0\), already paid above. Menus may depend on the fixed base tuple and on its divisor-many \(p\)'s, or on a fixed fresh \(r\); \(q\) attaches afterward as a divisor of the true nonzero \(H\). Such an adaptive projective curve menu would therefore give \(M^\epsilon n^5\) globally with no assumption of bounded full displacement support.
+
+Neither weaker menu is currently forced by the true small-prime jet: it gives a line in **modular normalized direction** for each base, not characteristic-zero directions on a curve, and a local valuation of \(C_0\), not a short menu of its exact values.
