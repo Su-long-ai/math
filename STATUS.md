@@ -1,5 +1,25 @@
 # STATUS
 
+**Integrator refinement, 2026-12-04.** Weighted closed-cycle provenance is now **paid**: on a hard exact level,
+\[
+\sum_{C_{2k}}\prod_{e\in C}\frac1{N_{g(e)}}
+\ge M^{-o(1)}(A_t/n)^{2k},
+\]
+after physical slot/conflict/rainbow thinning. The remaining signed gap is not cycle existence or row-weight loss; a shared graph-gap projector can be normalization-sharp, so one still needs a genuinely nonseparable multi-edge/two-port contraction beyond the current
+\[
+\min(A_t^2J_t^3,\ nJ_t^4)
+\]
+four-word bounds.
+
+**C4 refinement, 2026-12-04.** The three ordinary and three quadratic Hamiltonian curls of the twelve-root atlas are independently real, but their two vertex-gradient freedoms are generically coupled away by the six physical cubic score equations. Outside one bounded-degree critical determinant, the six curls plus the four physical score positions modulo translation determine the entire six-edge raw \((J,Q)\) state, hence all twelve incidence roots, with \(O_P(1)\) fibre. Thus the generic short-branch entropy is in the **six curl coordinates**, not in extra gradient variables; the remaining saving must use the induced holes, rooted-book popularity or modular arithmetic.
+
+**Deep-square correction, 2026-12-04.** A second square matching on a target is scalar-attached: a \(q^2\)-matching already forces \(q^2\mid t\), and on the clean cofactor branch equal \(q^2\)-lift indices satisfy
+\[
+k=\ell\iff q^2s^2\mid t.
+\]
+The rich \(q,s\) produced by the common-depth-two root-cell inverse are not automatically square factors of the same hard scalar. On a derivative-regular scalar-attached branch, a nonzero lift-index escape is exactly a distinct-\(s\)-row same-score collision modulo \(s^2\). The supplier P0 is therefore **scalar-attached square selection plus this depth-two collision**, not generic rich-cell mate-index overlap.
+
+
 **Canonical frontier, 2026-12-04: main theorem OPEN.** Read [main integrator synthesis](checkpoints/main-integrator-synthesis-2026-12-04.md) and [adversarial frontier index](checkpoints/adversarial-verifier-current-frontier-index.md) before older entries. The signed route is now typed through the full two-transition literal B09 coefficient: on a genuine closed physical word/cycle, opposite B09 phase, graph-gap phase and exact carry are Hilbert diagonal unitaries, so the normalized \(5M^{o(1)}/p\) energy gain retains the original \(1/(n^4N_gN_h)\) weight exactly once. The live signed obstruction is therefore **weighted closed-word/cycle extraction before outer-anchor squaring**, not denominator freezing, role selection, or second-transition placement.
 
 **Positive frontier, 2026-12-04.** The private \(C_4\) residual is switch-closed: on a minimal bad dyad all three genuine scalar levels are high, every fixed exact level triple has only \(M^{o(1)}n^2\) hollow lifts, high triple fibres force all six differences of \(\{0,t_0,t_1,t_2\}\) to have high scalar mass, and all six physical secants carry broad rooted proper books. For general \(2\ell\), the entire book-light sector already satisfies the desired \(M^{o(1)}n^3(U/n)^{2\ell-2}\) code budget; the remaining long branch has simultaneously high rooted-book cyclic products on both translated rosters and every turn is a genuine two-book hollow corner with deterministic center transport.
