@@ -1,375 +1,329 @@
-# C01 checkpoint 10 — the Fourier–Mellin/B09 fixed-\(\delta\) kernel is exactly a subrelation of the scaled-Gram correspondence
+# C01 checkpoint 10 — correction: the true shared-frequency Gram is an alternate-pair potential kernel
 
-**Status: PROVED finite algebraic/operator identity. Scalar eighth remains OPEN.**
+**Status: CORRECTED / PROVED true kernel. Scalar eighth remains OPEN.**
 
-This executes the successor from the integrated fixed-\(\delta\) scaled-Gram
-checkpoint.
+This file **withdraws the previous product-\(24^2\)/fixed-\(\delta\) argument** in its
+earlier version.  That argument incorrectly treated the two chord factors of
+one A01 conditional state as if they carried independent Fourier frequency
+pairs.  They do not.
 
-The conclusion is positive but local:
-
+The correct A01 row factor is
 \[
-\boxed{
-\text{after retaining }\delta=g-h,\text{ every nonzero Fourier--Mellin Gram
-term in the B09 switched covariance lies inside }\mathcal R_\delta.
-}
+A_g(\gamma,r,s)
+=
+\frac1{N_g}
+L_g(\gamma,r,s)L_g(\gamma,s,r),
+\tag{1}
 \]
+so the two physical chords share the same \((r,s)\).  After a dual-hyperbola
+comparison
+\[
+(r',s')=(\lambda r,\lambda^{-1}s),
+\qquad \lambda\in\mathbf F_p^\times,
+\tag{2}
+\]
+orthogonality imposes two equations on **sums of endpoint potentials**, not
+two independent one-chord scaled-potential systems.
 
-Therefore the degree-\(576\) and weighted \(O(n^{-2})\) bounds proved for
-\(\mathcal R_\delta\) are valid for the actual transformed B09 kernel on
-each fixed nonzero \(\delta\)-slice.
-
-The remaining issue is global: \(\delta\), like exact \(t\), is an edge
-label between two original row states.  Direct-summing \(\delta\) copies an
-endpoint state into all output rows it can meet.  B09's lossless restriction
-of one atom slice does not make that incidence-copy map isometric.
+The corrected kernel nevertheless has a useful exact form in the same
+alternate pair vertices used by C01/B09, and at one fixed true A01 scaling
+\(\lambda\) it has only \(M^{o(1)}\) reverse physical fibre.
 
 ---
 
-## 1. Original A01 row states and the B09 switch
+## 1. Original row states
 
-Write one first A01 conditional state as
+Let
 \[
-e=(c_0,c_1),
-\qquad
-c_0=(x,y),\quad c_1=(x',y'),
+e=((x,y),(x',y'))
 \]
-in score row
+be a row-\(g\) conditional state and
 \[
-G(c_0)\equiv G(c_1)\equiv g\pmod p,
+e'=((u,v),(u',v'))
 \]
-and a second state as
+a row-\(h\) state:
 \[
-e'=(d_0,d_1),
-\qquad
-d_0=(u,v),\quad d_1=(u',v'),
+P(x)-P(y)\equiv P(x')-P(y')\equiv g\pmod p,
+\tag{3}
 \]
-in score row
 \[
-G(d_0)\equiv G(d_1)\equiv h\pmod p.
-\]
-
-The covariance cell has a common exact nonzero carry
-\[
-G(c_0)-G(c_1)=G(d_0)-G(d_1)=t,
-\qquad p\mid t.
-\tag{1}
+P(u)-P(v)\equiv P(u')-P(v')\equiv h\pmod p.
+\tag{4}
 \]
 
 Put
 \[
-\boxed{\delta=g-h\ne0.}
-\tag{2}
-\]
-
-B09's two crossed four-root transitions are exactly
-\[
-R_+=(c_0,d_0)=(x,y,u,v),
-\tag{3}
-\]
-and
-\[
-R_-=(d_1,c_1)=(u',v',x',y').
-\tag{4}
-\]
-
-Their modular defects are
-\[
-\delta,\qquad-\delta.
-\tag{5}
-\]
-
-Thus the two chord comparisons that appear when the row covariance is
-squared are precisely the two physical factors on which B09 acts.
-
----
-
-## 2. Fourier–Mellin scaling forces the scaled-potential Gram equations
-
-Use the centered potential
-\[
-\Psi(z)=(3az+b)^2
-\tag{6}
+\phi(z)=3az^2+2bz
 \]
 for
 \[
 P(z)=az^3+bz^2+cz+d.
 \]
 
-For one oriented chord
+The shared-frequency row transform is
 \[
-c=(A,B),
-\]
-the A01/A02 row transform uses the complete potential character
-\[
-e_p\!\left(r\Psi(A)+s\Psi(B)\right).
-\tag{7}
-\]
-
-After the Mellin square, equality of dual products
-\[
-rs=r's'
-\]
-allows the parametrization
-\[
-(r',s')=(\lambda r,\lambda^{-1}s),
-\qquad
-\lambda\in\mathbf F_p^\times.
-\tag{8}
+L_g(\gamma,r,s)
+=
+\sum_{(x,y)\in\mathcal R_g}
+c_{x,y}\,
+e_p\!\left(-\gamma P(x)-r\phi(x)-s\phi(y)\right).
+\tag{5}
 \]
 
-Compare
-\[
-c=(A,B)
-\]
-with
-\[
-d=(A',B').
-\]
-Summing over the complete additive frequencies \(r,s\) imposes, exactly,
-\[
-\Psi(A)=\lambda\Psi(A'),
-\tag{9}
-\]
-\[
-\Psi(B')=\lambda\Psi(B).
-\tag{10}
-\]
-
-These are exactly A02's scaled-potential Gram equations.
-
-After the harmless centered affine change, writing the potential as
-\(Z^2\), equations (9)--(10) become
-\[
-A^2=\lambda A'^2,
-\qquad
-B'^2=\lambda B^2,
-\tag{11}
-\]
-which is the relation used in the fixed-\(\delta\) bounded-degree theorem.
-
-No inequality or majorization occurs in this step; it is additive
-orthogonality.
+The second chord factor uses the same \((r,s)\), with \(r,s\) exchanged,
+as in (1).
 
 ---
 
-## 3. Apply the same calculation to both chord factors
+## 2. Exact orthogonality equations
 
-Apply (9)--(10) first to
+Expand
 \[
-(c_0,d_0).
+A_g(\gamma,r,s)\,
+\overline{A_h(\gamma,\lambda r,\lambda^{-1}s)}
 \]
-Because
-\[
-G(c_0)=g,\qquad G(d_0)=h=g-\delta,
-\]
-this chord comparison lies in the one-chord relation used to define
-\(\mathcal R_\delta\).
+and sum over \(r,s\).
 
-Apply the transform to the second factor.  Depending on the conjugation
-convention, the frequency scaling is either
-
-- the same \(\lambda\), or
-- the reciprocal \(\lambda^{-1}\).
-
-The B09 switch orders the second crossed transition as
-\[
-(d_1,c_1),
-\]
-rather than
-\[
-(c_1,d_1).
-\]
-But the scaled-potential relation is invariant under reversing input and
-output while replacing \(\lambda\) by \(\lambda^{-1}\).  Therefore the
-second factor also lies in the union over all scaled-Gram parameters used
-by \(\mathcal R_\delta\).
-
-Hence every actual transformed covariance pair obeys
+The coefficient of \(r\) gives
 \[
 \boxed{
-(e,e')\in\mathcal R_\delta.
+\phi(x)+\phi(y')
+=
+\lambda\bigl(\phi(u)+\phi(v')\bigr).
+}
+\tag{6}
+\]
+The coefficient of \(s\) gives
+\[
+\boxed{
+\phi(y)+\phi(x')
+=
+\lambda^{-1}\bigl(\phi(v)+\phi(u')\bigr).
+}
+\tag{7}
+\]
+
+These are the true shared-frequency scaled-Gram equations.
+
+They are **not** equivalent to requiring separately
+\[
+\phi(x)=\lambda\phi(u),\qquad
+\phi(v)=\lambda\phi(y),
+\]
+and the analogous equations for the second chord.  Consequently the old
+product of two one-chord \(24\)-fibre bounds, and its \(24^2=576\) degree
+conclusion, are withdrawn.
+
+---
+
+## 3. Exact alternate-pair formulation
+
+Use the C01/B09 alternate vertices
+\[
+U_0=(x,y'),\qquad V_0=(y,x'),
+\]
+\[
+U_1=(u',v),\qquad V_1=(v',u).
+\tag{8}
+\]
+
+Define the pair potential
+\[
+\Phi(a,b)=\phi(a)+\phi(b).
+\tag{9}
+\]
+
+Then (6)--(7) become
+\[
+\boxed{
+\Phi(U_0)=\lambda\Phi(V_1),
+\qquad
+\Phi(U_1)=\lambda\Phi(V_0).
+}
+\tag{10}
+\]
+
+Thus the true Fourier--Mellin Gram acts directly on the same alternate
+pair vertices used in the B09 realignment, but it **crosses** the two inner
+pair vertices.
+
+The scaling \(\lambda\) here is the A01 dual-hyperbola scaling.  It is not
+the B01/B09 cofactor phase \(a-a^{-1}\).
+
+---
+
+## 4. Pair-score residues from the row constraints
+
+From (3),
+\[
+P(x)-P(y)\equiv P(x')-P(y')\pmod p,
+\]
+hence
+\[
+\boxed{
+T(U_0)\equiv T(V_0)\pmod p,
+}
+\tag{11}
+\]
+where
+\[
+T(a,b)=P(a)+P(b).
+\]
+
+Likewise (4) gives
+\[
+\boxed{
+T(U_1)\equiv T(V_1)\pmod p.
 }
 \tag{12}
 \]
 
-If the two chord factors are required to share one \(\lambda\), or use
-reciprocal scalings, that only makes the actual kernel a **subrelation** of
-the product relation whose degree was bounded by \(24^2=576\).
-
----
-
-## 4. All B09/A02 physical labels only thin the relation
-
-The actual endpoint-disjoint B09 kernel additionally fixes or restricts:
-
-- common exact carry \(t\);
-- opposite B09 modular defects \(\pm\delta\);
-- exact quotient lifts;
-- B09 phase sums and graph colours;
-- A02 transition-code branch;
-- endpoint-disjointness and genericity;
-- the original first-prime selector.
-
-None of these can add an output chord to a scaled-Gram fibre.
-
-Therefore the integrated degree theorem applies verbatim:
+Therefore after fixing the compressed inner endpoint
+\[
+V=(V_0,V_1)
+\]
+and one true scaling \(\lambda\), the two outer pair vertices must satisfy
 \[
 \boxed{
-\deg_{\rm actual,\delta}(e)\le576,
-\qquad
-\deg_{\rm actual,\delta}^{\rm rev}(e')\le576.
+\bigl(T(U_0),\Phi(U_0)\bigr)
+=
+\bigl(T(V_0),\lambda\Phi(V_1)\bigr),
 }
 \tag{13}
 \]
-
-With genuine conditional weights
-\[
-\omega_e=\frac1{n^2N_g},
-\tag{14}
-\]
-the fixed-\(\delta\) transformed collision mass satisfies
 \[
 \boxed{
-\sum_{e\mathcal K_\delta e'}
-\omega_e\omega_{e'}
-\le
-576\,n^{-2},
+\bigl(T(U_1),\Phi(U_1)\bigr)
+=
+\bigl(T(V_1),\lambda\Phi(V_0)\bigr)
+}
+\tag{14}
+\]
+modulo \(p\).
+
+---
+
+## 5. Fixed true scaling has bounded reverse fibre
+
+A01's genuine modular pair-code theorem gives, uniformly on good primes,
+\[
+\boxed{
+\#\{(a,b)\in\mathbf F_p^2:
+T(a,b)=C,\ \Phi(a,b)=A\}\le6.
 }
 \tag{15}
 \]
-where
+
+Applying (15) independently to (13) and (14),
 \[
-\mathcal K_\delta\subseteq\mathcal R_\delta
+\#U_0\le6,\qquad \#U_1\le6.
 \]
-is the actual Fourier--Mellin/B09 support.
-
-Thus the finite identity requested by the previous checkpoint is proved.
-
----
-
-## 5. Why this does not yet sum all \(\delta\)'s for free
-
-The row difference
-\[
-\delta=g-h
-\]
-is not a label of \(e\) alone and not a label of \(e'\) alone.  It is an
-edge label of the row-pair incidence.
-
-To turn the fixed-\(\delta\) kernels into an endpoint direct sum one needs
-the copy map
-\[
-(J_{\rm out}f)_{e,\delta}
-=
-f_e\,
-1_{\{\exists e':(e,e')\in\mathcal K_\delta\}}.
-\tag{16}
-\]
-Exactly,
+Thus
 \[
 \boxed{
-\|J_{\rm out}f\|_2^2
-=
-\sum_e d_\delta(e)|f_e|^2,
+\#\{(U_0,U_1):
+\text{the true Gram equations hold for fixed }(V,\lambda)\}
+\le36
+}
+\tag{16}
+\]
+at residue level.
+
+At the critical first-prime scale, the residue-to-physical lifting costs
+only \(M^{o(1)}\); on the injective A01 root core that loss is already
+absorbed. Hence
+\[
+\boxed{
+\#\{\text{live outer configurations at fixed }(p,V,\lambda)\}
+\le M^{o(1)}.
 }
 \tag{17}
 \]
-where
+
+Exact carry, B09 phase/lift labels, A02 codes, endpoint-disjointness and
+orientation restrictions can only thin this fibre.
+
+---
+
+## 6. Genuine row weights
+
+On a dyadic original-row block
 \[
-d_\delta(e)
-=
-\#\{\delta:\exists e',(e,e')\in\mathcal K_\delta\}.
+N_g\asymp G,\qquad N_h\asymp H,
+\]
+each covariance atom retains
+\[
+\frac1{N_gN_h}\asymp\frac1{GH}.
 \]
 
-Hence
+Therefore the reverse weighted degree at one fixed true A01 scaling obeys
 \[
-\|J_{\rm out}\|^2=\sup_e d_\delta(e).
+\boxed{
+D^{\rm Gram}_{G,H}(V;\lambda)
+\ll
+\frac{M^{o(1)}}{GH}.
+}
 \tag{18}
 \]
 
-A fixed-\(\delta\) degree bound does not control (18), because changing
-\(\delta\) changes the prescribed output score row
-\[
-h=g-\delta.
-\]
-The polynomial argument that eliminated the Gram scaling at fixed output
-score does not bound the number of different output scores.
-
-This is the exact analogue of the exact-\(t\) edge-label audit.
+So a fixed dual-hyperbola scaling is never the small-row fan-load
+obstruction.
 
 ---
 
-## 6. What B09 checkpoint 12 really permits
+## 7. Why this still does not close the scaling sum
 
-B09 checkpoint 12 proves that after an atom has been placed in its genuine
-\((\delta,S,\text{lift},\text{code})\) slice, the phase-line operator in
-that slice is a partial monomial contraction and the deterministic slice
-decomposition itself does not introduce an artificial cardinality factor.
-
-That statement is compatible with (17).
-
-It does **not** say that one original endpoint state can be embedded into
-all incident \(\delta\)-slices with unit norm.  If the same state is used
-in many row-pair slices, its endpoint energy is repeated in precisely the
-incidence degree (17).  This is part of the positive endpoint-energy /
-fan-load obstruction already integrated in C01.
-
-Therefore one may safely use (15) inside one \(\delta\)-slice, but one may
-not simply write
+The scaling
 \[
-\sum_\delta O(n^{-2})=O(n^{-2}).
+\lambda
 \]
+is again a comparison/edge label, not a label of either physical endpoint
+alone.  A large reverse fan can range over many distinct \(\lambda\)'s.
+
+Making \(\lambda\) an orthogonal endpoint coordinate requires an incidence
+copy map, exactly as in the exact-\(t\) and exact-\(K\) audits.  Its norm is
+controlled by the number of true scaling values incident to an endpoint,
+which is not known to be subpower.
+
+Therefore (17)--(18) are a local fibre theorem, not a free global
+square-function theorem.
 
 ---
 
-## 7. Relation to the current broad-\(J\) residual
+## 8. Relation to B09 and current residual
 
-The newest integrator cut proves that every fixed exact C02 potential
-difference \(J\) has a power saving and every sub-\(n^{1/23750}\) exact
-\(J\)-menu is paid in the true row-normalized prime average.
+The exact advantage of (10) is that no artificial change of physical
+variables is needed: the true Gram kernel already lives on the alternate
+pair vertices of C01/B09.
 
-Checkpoint 10 now shows that on a fixed \(\delta\), the transformed Gram
-geometry is already bounded-degree.
+Consequently a valid closing route may retain the A01 scaling \(\lambda\)
+inside the B09 outer/inner realignment and try to exploit Mellin
+orthogonality **before** the endpoint copy is squared.
 
-Thus a surviving positive excess must exploit variation in the labels that
-are **not simultaneously endpoint labels**:
+What is now known is:
 
-- many row differences \(\delta\);
-- many exact C02 potential differences \(J\);
-- many exact carries / lift determinants;
-- and the rooted/canonical B03 states from C03/C04.
+1. prime-projector insertion is free;
+2. fixed exact carry is locally thin but exact carry is an edge label;
+3. fixed true A01 scaling is locally thin by (17);
+4. broad scaling support cannot be paid by another positive fibre theorem;
+5. the current small-row counterexample must also be broad in exact C02
+   potential difference \(J\), by the integrated fixed-\(J\) Lai--Wu cut.
 
-This is consistent with the current small-row broad-\(J\) handoff.
+The next target is therefore a genuine \((\lambda,J)\) square-function /
+rectangle estimate with rooted B03 states retained.
 
 ---
 
-## 8. Exact successor
+## 9. Correction record
 
-The next C01 target is an averaged incidence-copy estimate, not another
-fixed-slice fibre theorem.
+The previous version of this file claimed that the true A01 kernel was a
+subrelation of a product of two independent one-chord scaled-Gram
+correspondences at fixed row difference \(\delta\), giving degree
+\(24^2\).
 
-A useful object is
-\[
-\boxed{
-\mathcal D(e)
-=
-\sum_{\delta}
-1_{\{\exists e':(e,e')\in\mathcal K_\delta\}}
-\,m_\delta(e),
-}
-\tag{19}
-\]
-where \(m_\delta(e)\) is the genuine reciprocal-row / rooted load rather
-than the unweighted indicator.
+That claim is **withdrawn**.
 
-One should combine:
-
-1. the fixed-\(\delta\) degree \(576\);
-2. C03's exact all-level rooted factorization;
-3. the canonical pair-code global fibre \(\le4\);
-4. the fixed-\(J\) Lai--Wu saving.
-
-A fixed-power failure must then create a high-\(C_4\) family broad in
-\(J\), or a phase/lift-rich square-function branch.
+The correct equations are (6)--(7), equivalently (10), and the correct
+proved local fibre is the fixed-\((V,\lambda)\) bound (17).
 
 No global STATUS.md or HANDOFF.md edit is made.
