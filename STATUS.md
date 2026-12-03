@@ -2213,3 +2213,105 @@ Read:
 2. **Edge-concentrated / small-row:** convert supercritical cross-\(\delta\) coherence into a genuine multi-edge physical carrier, then use a non-coboundary B09/B04/cofactor phase before absolute values.
 3. **Higher-return theta:** \(m=2\) is spectrally legal; \(m=5,8,\ge9\) need an existing spectral/intertwining coordinate or must remain deterministic cycle colours.
 4. **Aggregate-center rank drop:** do not identify one chosen \(3\times3\) Jacobian minor with the full rank-drop set; C08 regression shows that zero set is a strict overapproximation.
+
+
+## 2026-12-03 integrator update — native character typing repaired; fixed-center split-product Bessel
+
+The unrestricted scalar eighth remains **OPEN**.
+
+### Exact-level placement is paid
+
+C05's row-carry/B09 commutation theorem is now integrated. The genuine equal exact record level can be imposed by Fourier in the integer chord carry **before** the paired B09 transform; the carry factors are diagonal source/target gauges. Therefore exact-(t) refinement creates no endpoint-to-level copy norm.
+
+Read:
+- `checkpoints/c05-row-carry-b09-commutation.md`.
+
+### Two tempting A03/B09 gauge identifications are false
+
+On a clean exact-level fixture with
+[
+P(X)=X^3+X,qquad p=47equiv11pmod{12},qquad t=940=20p,
+]
+the physical A03 centered-residue argument
+[
+W_square=-Delta A,Delta B
+]
+is **not** a source-unit times target-unit gauge of:
+
+1. the product of the two opposite first B09 phases; or
+2. any of the four natural product/conjugate choices built from the two opposite quotient holonomies.
+
+Therefore do not type the scalar A03 character by replacing it with a B09 first-phase or opposite quotient product.
+
+Read:
+- `notes/integrator-a03-vs-opposite-first-phase-typing-no-go.md`;
+- `checkpoints/c01-a03-opposite-quotient-holonomy-gauge-no-go.md`.
+
+### Cross-row synthesis localizes losslessly to one real spectral cell
+
+C01 proves that any centered native row-pair synthesis excess localizes, by ratio-of-sums rather than a (p)-cost pigeonhole, to one genuine nonprincipal character and one native score shift:
+[
+oxed{(chi_*,	au_*),qquad chi_*
+e1.}
+]
+At that cell a polynomial family of original row-pair amplitudes is comparable and angularly coherent.
+
+Thus the remaining cross-row problem may freeze ((chi_*,	au_*)) from the start. Character selection, score-shift selection, and exact-level placement are no longer independent losses.
+
+Read:
+- `checkpoints/c01-fixed-character-shift-angular-row-book.md`.
+
+### The actual A03 native split-product is a legal rooted Bessel coordinate
+
+After the critical inverse fixes one physical center (q_*), write the outer record's rooted difference code as
+[
+(Delta C,Delta A,Delta B).
+]
+On the nonzero sector, fixing
+[
+(c,w)=(Delta C,Delta ADelta B),qquad w
+e0,
+]
+and one prescribed physical root in one prescribed target role leaves only (O_P(1)) records. Hence
+[
+#{s:(Delta C,Delta ADelta B)=(c,w)}
+ll nM^{o(1)}
+]
+for a fixed center, while after one physical boundary root is retained the fibre is only (M^{o(1)}).
+
+Equivalently the rooted analysis map has norm
+[
+|mathcal A_*|_{2	o2}le n^{1/2+o(1)},
+]
+and on the fixed-center/fixed-boundary critical book,
+[
+oxed{|mathcal A_{*,eta}|_{2	o2}le M^{o(1)}.}
+]
+
+Crucially this coordinate is typed to the **actual** scalar character:
+[
+W_square=-w,qquad
+chi(W_square)=chi(-1)chi(w).
+]
+
+Therefore the critical fixed-boundary clean-core port is automatically near-rainbow, up to subpower multiplicity, in the true native label ((Delta C,Delta ADelta B)). No B09 gauge substitution is needed.
+
+Read:
+- `notes/integrator-rooted-native-split-product-fibre.md`.
+
+### Same-label double-saving is forbidden
+
+C02's critical joint-label audit shows the rooted physical ((zeta,
+u)) state space has size (p(p-1)), while the critical book has (Kasymp p), exactly the square-root/Sidon threshold. An optimal near-Sidon (K)-set can saturate the Cauchy lower.
+
+Hence the matching-cover (p^{-1}) and a second (p^{-1}) claimed from the **same** two-coordinate relative-label space are not independent gains. A strict closure needs genuinely new physical structure.
+
+Read:
+- `checkpoints/c02-critical-joint-label-sidon-threshold.md`.
+
+### Updated live frontier
+
+1. **Cross-row centered variance:** work at one fixed ((chi_*,	au_*)). Bound the genuinely nonseparable (W_square)-retaining middle kernel after the legitimate row/cofactor vertex Bessel maps; do not identify it with an opposite B09 phase kernel.
+2. **Critical fixed-boundary book:** the true native split-product coordinate is now a no-power-loss Hilbert label. Use it inside the physical character/common-boundary trace, or classify the sharp linear global fibres which remain before boundary localization.
+3. **Do not multiply delocalization gains from the same ((zeta,
+u)) group.** The C02 Sidon model is sharp at the critical scale.
