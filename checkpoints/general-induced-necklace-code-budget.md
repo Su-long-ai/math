@@ -1,0 +1,313 @@
+# Checkpoint: general induced-necklace true code budget
+
+**Branch:** `research/main-general-induced-necklace-code-budget`  
+**Date:** 2026-12-04  
+**Main target:** prove or replace
+[
+mathcal I_ell(U)
+ll M^{o(1)}n^3(U/n)^{2ell-2}
+]
+without replacing the true integer roots, full-support missing corners, common
+translated rosters, or original scalar weights.
+
+**Current verdict:** OPEN, but reduced to substantially narrower arithmetic
+objects.  Do not restart from abstract induced-cycle counting.
+
+## A. Inputs that are frozen and legal
+
+Use the existing full-support induced-necklace reduction and, on the paid
+short-(C_4) contradiction branch, the exact-length endpoint-private long
+cycle extraction.
+
+Every retained long cycle has:
+
+- actual root anchors (a_i,b_iin A);
+- actual endpoint-private complementary witness roots on every edge;
+- all off-cycle cross marks missing from the full original (V);
+- both common translated score rosters;
+- the original hard scalar (t) and its (R_t)-weight.
+
+## B. New proved reductions on this branch
+
+### B1. Fixed-level natural-coordinate lift and raw-moment word
+
+Commit `8d30886ccb08f904734152454a2f357446120b35`.
+
+Every necklace edge is literally a four-root record
+
+[
+(a,b,v,u)
+]
+
+on the exact same fixed level (D=t), so the C02 natural-coordinate fibre
+and rooted-turn theorem apply without surrogate roots.
+
+The local turn code is a coboundary and must not be multiplied around the
+cycle.
+
+On the paid-(C_4) long branch, genuine witness labels give a finite-group
+word whose anchor contributions cancel.  The witness stream has:
+
+- first raw moment closed modulo the selected modulus;
+- second raw moment closed modulo the selected modulus;
+- cubic moment closed exactly over the integers.
+
+### B2. Rooted proper-book trace
+
+Commits
+`e2f9c4d4b4bca51dcf010a480fdc947220d0c0fd` and
+`10a2be49d75810e14b9a30b488b21c785a4368c1`.
+
+For actual consecutive (X)-roots define (B_{a',a}) as the number of
+proper marks (d) for which (d) and
+(d-{P(a')-P(a)}) have four endpoint-private witness roots.
+
+A canonical (X)-root roster plus one book mark per column determines the
+whole normalized code, hence
+
+[
+mathcal I_ell^{m priv}(U)
+le C_elloperatorname{tr}(B^ell).
+]
+
+Let (d=U/n) and
+
+[
+K_ell(U)=n^{3-ell}d^{2ell-2}.
+]
+
+The sector with
+
+[
+prod_i B_{a_{i+1},a_i}le K_ell(U)
+]
+
+already costs exactly the target scale.  The same is true from the
+(Y)-shore.  Therefore an unresolved code may be assumed to satisfy both
+cyclic high-book product inequalities.
+
+The books are dominated by the **original** scalar weights:
+
+[
+B_{a',a}
+le R_{P(a')-P(a)}.
+]
+
+Thus the residual has high cyclic products of actual (R)-weights on both
+physical shore secant cycles.  No surrogate degree was introduced.
+
+### B3. Every long turn is a two-book hollow corner
+
+Commit `9f061bd6317f69b1abeb226bfc068ad0b6c3b598`.
+
+For (ellge3), at the diagonal mark (c_i),
+
+[
+c_i, c_i-H_i, c_i-G_iin V,
+qquad
+c_i-H_i-G_i
+otin V.
+]
+
+The same (c_i) lies in both actual rooted proper books attached to the
+(X)- and (Y)-shore secants.  Consecutive centers obey the exact
+transition
+
+[
+c_{i+1}=c_i-H_i+G_{i+1}.
+]
+
+The aggregate count of one hollow L is bounded only by the original energy,
+so selecting one turn and stopping is circular.  A multi-turn saving is
+necessary.
+
+### B4. Scalar high-(R) clique reduction
+
+Commit `ba4b38ca835a2656167c93cbd5aa4bb54d8c241f`.
+
+Define the (2ell) cycle offsets
+
+[
+A_i=h_i-g_i,qquad B_i=h_{i+1}-g_i.
+]
+
+The ordered offset word determines both translated rosters:
+
+[
+h_{i+1}=h_i+B_i-A_i,qquad g_i=h_i-A_i.
+]
+
+For a fixed offset word (Q), let (Z(Q)) be the number of real induced
+(z)-fibres.  Then for every distinct pair (q,q'in Q),
+
+[
+Z(Q)le R_{q-q'}.
+]
+
+Hence (Z(Q)ge K) forces all pairwise differences among the distinct
+offset vertices into the scalar superlevel set
+
+[
+mathcal H_K={Delta:R_Deltage K}.
+]
+
+For (ell=2) this is exactly the six-scalar (K_4) phenomenon on the
+current short-(C_4) branch.  The general successor is a weighted
+high-(R) clique count carrying the two physical alternating rosters.
+
+### B5. Exact high-fibre triangle ledger
+
+Commit `e789b70e8a913c043536650a431b3a6257616eff`.
+
+Put
+
+[
+C(u,v)=sum_dr(d)r(d-u)r(d-v).
+]
+
+If a (z)-fibre has size at least (K), then at every physical turn
+
+[
+C(H_i,G_i)ge K.
+]
+
+The exact weighted global ledger is
+
+[
+sum_{u,v}r(u)r(v)C(u,v)
+=
+sum_dr(d)R_d^2
+le M^{o(1)}sum_dR_d^2.
+]
+
+Therefore a one-turn use of this identity is circular: it returns the
+original scalar energy.  The required new estimate must use several
+compatible turns sharing the same centers / rosters.
+
+### B6. Variable-horizontal Lai--Wu interface
+
+Commit `a3109b7c21d5b596c38fb26e500c337ad47c649d`.
+
+At one rooted turn, the two actual witness chord points have exact cubic
+vertical difference equal to the physical anchor chord, while their ordinary
+and quadratic displacements have genuine defects (D_i,E_i).
+
+Those defects have global raw-witness closure.  On the old identity-word
+refinement they close modulo a legal small modulus.  This gives a
+type-correct interface to the November 2026 Lai--Wu chord method, but the
+published theorem does not itself give the needed variable-horizontal wheel
+bound.
+
+Do not project away the ordinary chord coordinate and then quote Lai--Wu.
+
+### B7. Post-extraction fixed-word pigeonhole removes the small-group artefact
+
+Commit `78fcc9d1e1f3bdfda9c77b803e7944fd4c84c4df`.
+
+After the actual induced/private cycles have already been extracted, assign
+any genuine edge label in any finite abelian group (mathcal B), size
+(J).  Partition the **good cycles themselves** by their alternating word.
+Some residue (w_t) contains
+
+[
+J^{-1}M^{-o(1)}d^{2k}
+]
+
+cycles.
+
+There is no structural (Jle n^{delta/64}) restriction when an arbitrary
+fixed residue (w_t), possibly depending on (t), is sufficient.
+
+For the witness label
+
+[
+(u-v,u^2-v^2)pmod q
+]
+
+this leaves (q^{-2}M^{-o(1)}d^{2k}) cycles in one residue class.  If
+(q>C_kM^2), the first and second alternating witness moments become fixed
+**exact integers**.  This is quantitatively useful whenever the cycle
+entropy can pay (q^2), for example (d^{2k}gg M^{4+eta}).
+
+This does not by itself count the resulting exact-moment cycles.
+
+### B8. Central-edge cancellation: useful 8-root terminal, but a coboundary
+
+Commit `3b0e3942b71be89b425a54c66c9f7735ad02236b`.
+
+At each hollow turn, cancel the central edge.  The two neighbouring
+off-diagonal four-root records give an actual eight-root signed cubic
+equality.  Fixing their ordinary/quadratic tag difference ((K_i,L_i))
+puts the turn in an inhomogeneous (p=8) degree-((1,2,3)) moment fibre:
+
+[
+#{	ext{such eight-root records at fixed }(K_i,L_i)}
+ll M^{o(1)}n^4.
+]
+
+However
+
+[
+(K_i,L_i)=Theta_i-Theta_{i-1}
+]
+
+for the two same-(t) off-edge raw tags, hence
+
+[
+sum_i(K_i,L_i)=0
+]
+
+is automatic telescoping.  It is not new holonomy.  A short-menu supplier
+for one turn, or a genuine multi-turn operator estimate, is still needed.
+
+## C. Two current highest-value successors
+
+### C1. High-(U): two-shore high-book / scalar-clique switching
+
+Attack the residual where both shore book products are high.
+
+Use simultaneously:
+
+- every turn is a two-book hollow corner;
+- every high (z)-fibre is a scalar high-(R) clique;
+- the C4 branch now has exact three-level/four-star and six-scalar-clique
+  machinery.
+
+The desired statement is a weighted clique / multi-turn transition bound,
+not a pointwise cap on one rooted book.
+
+### C2. Lower/middle hard dyads: variable-horizontal private wheel
+
+Keep actual chord coordinates until after several turns.
+
+Use:
+
+- the exact private wheel / high-fibre triangle ledger;
+- post-extraction large-word pigeonhole if a fixed residue is enough;
+- Lai--Wu only with the ordinary chord coordinate retained.
+
+A power saving for the private cubic wheel, or a prefix-measurable
+short-menu theorem for one true turn tag difference, would feed directly
+into the existing fifth-scale terminals.
+
+## D. Explicit no-go list
+
+Do **not**:
+
+1. multiply the C02 rooted-turn fibres around the cycle;
+2. use the identity-word small-group restriction when an arbitrary residue
+   class suffices;
+3. treat a small modular residue as an exact moment without paying lift
+   widths;
+4. count one hollow L and claim progress after obtaining
+   (sum R_t^2);
+5. infer a pointwise near-linear rooted-book bound from Lai--Wu after
+   summing out the horizontal chord coordinate;
+6. use the telescoping eight-root tag differences as a new cycle equation;
+7. replace the full-support holes by deletions in a working subgraph.
+
+## E. Current branch head
+
+The branch is intentionally independent of `main`.  All notes above are
+durable there.  Continue from C1 or C2; do not restart the original
+induced-cycle extraction.
