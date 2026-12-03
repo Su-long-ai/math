@@ -35,7 +35,7 @@ function compute(pr,r,s) {
  const H=m(e+div(e*c.u,c.d)+div(e*d.u,d.d)),L=div(-e*c.v,c.d);
  const Q=m(div(d.G,d.D)*div(f(v)-f(B),f(u)-f(w))*c.theta*d.theta),
        R=div(m(c.G)*m(d.D),m(c.D)*m(d.G));
- return {H,L,Q,R};
+ return {H,L,Q,R,R1:div(c.G,c.D)};
 }
 const rr=[UP[0].concat(VP[0]),UP[1].concat([...VP[1]].reverse())],
       ss=[UM[0].concat(VM[0]),UM[1].concat(VM[1])];
@@ -49,4 +49,5 @@ function delta(M,k){return mod(M[0][k]-M[1][k]-M[2][k]+M[3][k],q);}
 assert(delta(old,'H')===0&&delta(old,'L')===127,'one-port additive not an old paired additive coboundary');
 assert(hol(old,'R')===1&&hol(old,'Q')===75&&pow(75,(q-1)/2)===1,'old R and native quadratic phase close');
 assert(hol(cross,'R')===140&&pow(140,(q-1)/2)===q-1,'same R is not a crossed-row coboundary even quadratically');
-console.log({p,q,bias,old,cross,oldHol:[delta(old,'H'),delta(old,'L'),hol(old,'Q'),hol(old,'R')],crossR:hol(cross,'R')});
+assert(hol(old,'R1')===1&&hol(cross,'R1')===28&&pow(28,(q-1)/2)===q-1,'first-port R1 has the same frame-specific gauge obstruction');
+console.log({p,q,bias,old,cross,crossR1:hol(cross,'R1'),oldHol:[delta(old,'H'),delta(old,'L'),hol(old,'Q'),hol(old,'R')],crossR:hol(cross,'R')});
