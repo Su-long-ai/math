@@ -1,6 +1,6 @@
 # C01 checkpoint 08 — the canonical two-lift determinant is exactly the B09 quotient lift
 
-**Status: PROVED exact interface + fixed-inner fibre theorem. Scalar eighth remains OPEN.**
+**Status: PROVED exact interface + corrected fixed-inner fibre theorem. Scalar eighth remains OPEN.**
 
 This identifies the precise arithmetic link between C04's canonical
 two-representative code and the exact B09/A01 lift coordinate.
@@ -48,8 +48,7 @@ B_1-B_0=q.
 \tag{5}
 \]
 
-The new point is that the B09 quotient lift itself is the symplectic
-determinant of these two canonical lift vectors:
+The key interface is
 
 \[
 \boxed{
@@ -143,10 +142,10 @@ integer lattice family, not an arbitrary cloud of code values.
 
 ---
 
-## 3. Fixed compressed inner pair: fixed first lift vector and \(K\) have constant fibre
+## 3. Correct fixed-inner fibre: retain the canonical slope \(a\)
 
-Now specialize to the C01 alternate fan.  Fix the compressed physical
-inner pair
+Specialize to the C01 alternate fan and fix the compressed physical inner
+pair
 \[
 V_0=(y,z).
 \tag{12}
@@ -156,48 +155,54 @@ Here \(z\) is the first endpoint of the second original chord, so
 j'=z-w.
 \]
 
-Fix also
+Fix the **canonical exact-line data**
 \[
-(A_0,B_0,K).
-\]
-
-For the fixed physical anchor \(z\), the cubic divided difference of the
-second chord is
-\[
-q'=P[z,w],
-\]
-while
-\[
-q=P[z,w]\ \text{or}\ P[x,y]
-\]
-depends on the chosen orientation.  In the orientation of (1), the
-quantity needed in (7) is the divided difference \(q=P[z,w]\) associated
-to the \(j'\)-chord after the canonical C04 relabelling.  Equivalently,
-after swapping the names of the two chord factors if necessary, one has
-a genuine quadratic polynomial
-\[
-Q_z(j')
-=
-P[z,z-j']
-=
-\frac{P(z)-P(z-j')}{j'}
+(a,A_0,B_0,K).
 \tag{13}
 \]
-for \(j'\ne0\).  Its leading coefficient is the nonzero cubic leading
-coefficient of \(P\).
+The slope \(a\) is essential in this statement.
 
-Equation (7) becomes
+For fixed \(y\), define the cubic divided-difference polynomial
 \[
-\boxed{
-K=A_0Q_z(j')-B_0j'.
-}
+Q_y(j)=P[y+j,y].
 \tag{14}
 \]
+For a cubic
+\[
+P(X)=c_3X^3+c_2X^2+c_1X+c_0,\qquad c_3\ne0,
+\]
+this is
+\[
+Q_y(j)
+=
+c_3(j^2+3yj+3y^2)+c_2(j+2y)+c_1,
+\tag{15}
+\]
+a genuine quadratic in \(j\).
 
-If \(A_0\ne0\), (14) is a genuine quadratic equation in \(j'\), hence has
-at most two integer solutions.
+From (3),
+\[
+j=a j'+pA_0.
+\tag{16}
+\]
+Equation (7) therefore becomes
+\[
+\boxed{
+K
+=
+A_0Q_y(a j'+pA_0)-B_0j'.
+}
+\tag{17}
+\]
 
-If \(A_0=0\), then \(K\ne0\) forces \(B_0\ne0\), and (14) gives
+If \(A_0\ne0\), the right side is a genuine quadratic in \(j'\): its
+leading coefficient is
+\[
+A_0c_3a^2\ne0.
+\]
+Hence (17) has at most two integer solutions \(j'\).
+
+If \(A_0=0\), then \(K\ne0\) forces \(B_0\ne0\), and (17) gives
 \[
 j'=-K/B_0,
 \]
@@ -206,91 +211,106 @@ so there is at most one solution.
 Therefore
 \[
 \boxed{
-\#\{j': V_0,A_0,B_0,K\text{ fixed}\}\le2.
+\#\{j':V_0,a,A_0,B_0,K\text{ fixed}\}\le2.
 }
-\tag{15}
+\tag{18}
 \]
 
-Once \(j'\) is fixed, \(w=z-j'\) is fixed.  Equations (3) and the fixed
-inner endpoint \(y\) determine \(j\) and hence \(x=y+j\).  Consequently,
-after the finite role/orientation choices,
+Once \(j'\) is fixed,
+\[
+w=z-j',
+\]
+and (16) fixes \(j\), hence
+\[
+x=y+j.
+\]
+Thus, after the finite role/orientation choices,
 \[
 \boxed{
 \#\{\text{physical transitions with fixed }
-(V_0,A_0,B_0,K)\}
+(V_0,a,A_0,B_0,K)\}
 =O(1).
 }
-\tag{16}
+\tag{19}
 \]
 
-At critical physical lifting \(M/p=n^{o(1)}\), the same statement is
-\(M^{o(1)}\) under the looser residue-to-integer convention.
+Under the looser residue-to-physical-lift convention at
+\(M/p=n^{o(1)}\), replace \(O(1)\) by \(M^{o(1)}\).
 
 ---
 
-## 4. A fixed first lift vector forces exact-\(K\) spread
+## 4. One canonical exact line forces exact-\(K\) spread
 
-Keep \(V_0,A_0,B_0\) fixed but allow the fan to vary.
+Keep
+\[
+V_0,\ a,\ A_0,\ B_0
+\]
+fixed but allow the fan to vary.
 
-Equation (14) shows that the map
+Equation (17) shows that the map
 \[
 j'\longmapsto K
 \]
 has fibres of size at most two. Hence a family of \(R\) physical
-transitions with fixed \((V_0,A_0,B_0)\) realizes
+transitions on one fixed canonical exact line \((a,A_0,B_0)\) realizes
 \[
 \boxed{
 \gg R\,M^{-o(1)}
 }
-\tag{17}
+\tag{20}
 \]
-distinct exact quotient lifts \(K=t/p\).
+distinct exact quotient lifts
+\[
+K=t/p.
+\]
 
 This is important because \(K\) is already a legitimate B09 direct-sum
-coordinate.  A linear exact-line family with fixed first canonical lift
-vector therefore cannot remain coherent inside one B09 \(K\)-slice.
+coordinate. A large fixed-line family cannot remain coherent inside one
+B09 \(K\)-slice.
 
-The A08.17 matching remains compatible: its varying second lift is
-accompanied by variation of the exact physical anchor/inner data; (17)
-only applies after the C01 compressed inner pair has been fixed.
+The A08.17 matching remains compatible: its large exact-line family moves
+the physical anchor/inner data, while (20) fixes the C01 compressed inner
+pair.
 
 ---
 
-## 5. Relation to the phase/lift dichotomy
+## 5. Refined phase / canonical-line / exact-\(K\) trichotomy
 
 Checkpoint 07 proved that a fixed-inner fan is linearly rich in either
 
 - cofactor phases \(\lambda=a-a^{-1}\), or
 - canonical lift differences \(A_1-A_0=j'\).
 
-Equation (6) upgrades the second branch.  The lift difference is coupled to
-the exact B09 coordinate by
-\[
-K=A_0(B_1-B_0)-(A_1-A_0)B_0.
-\tag{18}
-\]
+The determinant identity refines the second alternative.
 
-Therefore a lift-rich fan admits the further split:
+For a fixed-inner family of \(R\) records, one of the following must carry
+\(R\,M^{-o(1)}\) scale:
 
-1. **many first lift vectors \((A_0,B_0)\):** genuine C04/B01 lift-code
-   spread;
-2. **one/few first lift vectors:** by (17), the fan is linearly rich in
-   exact \(K\)-values.
+1. **phase spread:** many values of \(a\), hence many
+   \(\lambda=a-a^{-1}\) up to two-to-one fibres;
+2. **canonical-line spread:** many triples
+   \[
+   (a,A_0,B_0);
+   \]
+3. **exact-\(K\) spread:** after restricting to one/few canonical lines,
+   (20) forces many values of
+   \[
+   K=t/p.
+   \]
 
-The second case is not a new positive multiplicity: exact \(K\) can be
-retained as a Hilbert/direct-sum coordinate throughout the B09 partial
-unitary.
+This trichotomy has no arbitrary direction choice: all labels are the
+canonical C04 labels of the physical transition.
 
 ---
 
 ## 6. Operator consequence and the next audit
 
 This checkpoint does **not** by itself prove that exact-\(K\) spread gives
-a scalar saving.  One must verify where the C01 compression map is allowed
+a scalar saving. One must verify where the C01 compression map is allowed
 to retain \(K\) (equivalently exact \(t=pK\)) as an output Hilbert
 coordinate before the A01 class-sum map is applied.
 
-The next exact question is now sharply posed:
+The next exact question is:
 
 > Can the endpoint compression be defined as
 > \[
@@ -302,9 +322,9 @@ The next exact question is now sharply posed:
 > block-diagonally in \(K\) while still reproducing the original
 > \(\sum_{p,t}W_p(t)^2\) target?
 
-If yes, the supposed “aggregation over many exact \(t\)” in the older C01
-checkpoint is artificial: the target already square-sums \(t\), and
-fixed-\((V,K)\) reverse fibres are subpower.
+If yes, the old “aggregation over many exact \(t\)” obstruction is
+artificial: the target already square-sums \(t\), and
+fixed-\((V,a,A_0,B_0,K)\) reverse fibres are subpower.
 
 If no, the first precise map that collapses \(K\) must be exhibited; that
 map is then the genuine remaining source of fan-load coherence.
