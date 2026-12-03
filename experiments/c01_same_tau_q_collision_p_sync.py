@@ -12,10 +12,14 @@ port, group outer-record pairs (s,s') by the q translated label
 Whenever two distinct outer pairs collide in a_q and both p-side labels are
 live, test whether their p translated labels also coincide.
 
-Observed corpus result:
-- 8 directed collision cells, all in the K=8 book;
+Observed corpus result after adding two independently reconstructed private books:
+- 18 directed collision cells in total;
 - every one is p-synchronous;
 - no p-asynchronous same-tau q collision occurs.
+
+The two added books are globally root-private and signed cube-score-private at
+both p=251 and q=233, have nonzero distinct upper/lower p-score rows, and a
+common literal nonzero h divisible by q.
 
 This is finite evidence only. It is deliberately a regression for a
 cross-prime conjecture, not a theorem.
@@ -38,6 +42,11 @@ BOOKS = [
            (170,420,287,407),(153,361,212,376),(73,196,42,271)]),
     (233, [(66,412,52,408),(13,152,38,109),(69,132,45,72),
            (46,143,4,95),(62,148,50,106),(174,186,22,212)]),
+    # Independently reconstructed root-private / cube-score-private books.
+    (233, [(10,130,114,169),(6,124,57,180),(76,100,16,177),
+           (20,94,33,170),(88,118,1,186)]),
+    (233, [(1,12,46,209),(26,198,188,218),(6,88,124,200),
+           (95,105,8,224),(40,76,90,208)]),
 ]
 
 
@@ -222,7 +231,7 @@ def main():
         all_bad.extend(row[3])
 
     # Directed counting sees each geometric collision twice.
-    assert totals == [8,8,8], totals
+    assert totals == [18,18,18], totals
     assert not all_bad, all_bad
     print("same_tau_q_collision_p_sync=PASS")
 
