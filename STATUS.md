@@ -1992,3 +1992,123 @@ Any surviving fixed-power counterexample must simultaneously:
 6. preserve the original \(1/(N_gN_h)\) weights while transferring these broad exact codes into a signed/cofactor-chirp or root-private path/cycle estimate.
 
 Generic planar projection energy, bounded physical state fibres, and static positive kernels are known insufficient. The next theorem must use the Cartesian cubic origin together with signed row phase / cofactor information, or a weight-preserving root-private path/theta extraction.
+
+
+## 2026-12-03 integrator update — generic shared-center S4 paid; live residual is critical locus + all-distinct rectangles
+
+The scalar eighth remains **OPEN**, but the edge-uniform/global-coherence frontier has narrowed again.
+
+### 1. Generic shared-center sector reaches the exact \(K_t^4\) scale
+
+For the true covariance-edge energy
+\[
+K_t=\sum_{(r,s)\in E_t}(m_rm_s)^2
+=\sum_r m_r^2j_r,
+\qquad
+m_q=1/N_{g(q)},
+\]
+a two-port walk \(W=(s-r-u)\) has weight
+\[
+\omega(W)=m_r^2m_sm_u.
+\]
+
+Let \(a\) be a fully decorated physical two-port state and
+\[
+x_{r,a}=\sum_{W\in\mathcal W_r(a)}\omega(W).
+\]
+The fixed-center state fibre is \(M^{o(1)}\), so
+\[
+d_r:=\sum_a|x_{r,a}|^2
+\le M^{o(1)}m_r^4j_r^2.
+\]
+Hence
+\[
+\sum_rd_r^2\le M^{o(1)}K_t^4.
+\]
+
+C01's two-independent-walk Jacobian theorem gives, away from its critical locus,
+\[
+\#\{r:x_{r,a}x_{r,b}\ne0\}\le M^{o(1)}
+\qquad(a\ne b).
+\]
+The weighted off-diagonal Gram/Schatten lemma therefore gives
+\[
+\sum_{a\ne b}
+\left|
+\sum_r\overline{x_{r,a}}x_{r,b}
+\right|^2
+\le M^{o(1)}K_t^4.
+\]
+Thus **generic shared-center cross-boundary coherence is target-safe**. No code/direct-sum projector is used.
+
+Read:
+- \`notes/integrator-weighted-center-codegree-s4.md\`;
+- \`notes/integrator-generic-shared-center-kt4.md\`;
+- \`checkpoints/c01-two-outer-state-aggregate-center-generic-fibre.md\`.
+
+### 2. This does not close all cross-boundary coherence
+
+C08's sharp model shows that zero cross-boundary common-center codegree can coexist with the full boundary-copy loss: four physical states may have unrelated centers while their projected relative labels align.
+
+Therefore center codegree only pays the shared-center sectors. The all-distinct-center spectral rectangle must be converted to a genuine physical rectangle/path/cycle.
+
+### 3. Trivial joint frequency is already paid
+
+C04 splits
+\[
+\mathcal E_{H,\nu}
+=
+\mathcal E_{\rm triv}
++
+\mathcal E_{\rm nt}.
+\]
+The joint trivial frequency \((0,\mathbf1)\) is exactly the positive common-boundary carrier, and on the near-uniform branch
+\[
+\mathcal E_{\rm triv}
+\ll
+M^{o(1)}D_t^8n^{-16+o(1)},
+\]
+which is already the required collision scale.
+
+Thus the live spectral target is only the **nontrivial joint-frequency** part. Do not use the trivial-frequency correlation example as an obstruction after this split.
+
+Read:
+- \`notes/c04-trivial-frequency-split-and-same-frequency-no-go.md\`.
+
+### 4. All-distinct-center route now has a return-Sidon endpoint
+
+C08 supplies a root-private common-boundary theta with a fixed first nonzero return order \(2\le m\le17\). C01 thins it to a polynomial subtheta whose arm coefficients \(a_i\in\mathbf F_p\) have unique directed nonzero differences.
+
+For arbitrary coefficients \(c_a\) on this Sidon support,
+\[
+\frac1p\sum_\xi
+\left|
+\sum_ac_ae_p(\xi a)
+\right|^4
+\le
+2\left(\sum_a|c_a|^2\right)^2.
+\]
+So once the return coefficient is **legitimately identified with an already-existing physical additive spectral coordinate**, its nontrivial-frequency fourth moment is automatically target-safe. A new projector in the return coefficient is forbidden.
+
+Read:
+- \`checkpoints/c01-fixed-order-return-sidon-subtheta.md\`;
+- \`notes/integrator-return-sidon-fourier-moment.md\`;
+- \`checkpoints/c08-germ-theta-fixed-order-return-fan.md\`.
+
+### 5. External exceptional-set energy does not supply the missing saving
+
+Droll/Aquila hereditary/additive-energy arguments require a pointwise sign/size gap in a convolution on every bad target; for Goldbach exceptions that gap comes from missing prime-pair representations plus prime-specific major-arc/GRH machinery.
+
+Our projected-fibre bad set is defined by excessive collision, not vanishing representation. Constructing the analogous pointwise Fourier gap would already be the missing theorem, so direct transfer is circular. At \(X\asymp n^2\), Droll's headline \(X^{-29/225}\) factor is only \(n^{-58/225+o(1)}\), and it is an energy lower bound rather than the upper/control estimate needed here.
+
+Read:
+- \`notes/c07-droll-aquila-energy-no-transfer.md\`.
+
+### Exact live residual
+
+The edge-uniform/global branch is now reduced to:
+
+1. **Jacobian critical locus:** pay the bounded-degree locus where C01's two-state center map loses rank.
+2. **All-distinct-center nontrivial-frequency rectangles:** lift spectral label parallelograms to genuine physical rectangle/theta/supergraph structure and identify an existing spectral return/holonomy coordinate; do not invent a new projector.
+
+In parallel, the edge-concentrated branch remains the genuine small-row phase/lift route. C03 has collapsed the homogeneous-resonance alternative to only \(nM^{o(1)}\) records, forcing a very heavy opposite reciprocal-row mass if that resonance dominates.
