@@ -1,6 +1,6 @@
-# Fixed-shift center synthesis for the actual quotient phase, with a pure-cube common-chord supplier
+# Fixed-shift center synthesis for the actual quotient phase and a common-chord supplier
 
-This note addresses an original word operator rather than a same-leaf auxiliary phase. The first theorem synthesizes **all matched center pairs at one fixed native score shift** before squaring, on two independent outer leaves and with the original reciprocal-row atom weights. The second theorem supplies compatible chord choices at the original positive stage for pure cubes at primes \(q\equiv11\bmod12\). It is not a transfer from an already-established lower on a different signed/port selector.
+This note addresses an original word operator rather than a same-leaf auxiliary phase. The first theorem synthesizes **all matched center pairs at one fixed native score shift** before squaring, on two independent outer leaves and with the original reciprocal-row atom weights. The second theorem supplies compatible chord choices at the original positive stage for every fixed cubic on the original inert native score-private strip. It is not a transfer from an already-established lower on a different signed/port selector.
 
 Work on a root/score-private native strip at a good inert measuring prime \(q\), with the exact cubic, the original two true source ports per full center and the old live quotient \(\nu\). One fixed native center-score translation \(\tau\ne0\) defines a matching of actual ordered center pairs: each end score column, and hence each actual center record, occurs only once on each shore. All original weights and root roles remain attached. A bounded matching multiplicity only costs bounded factors below. Denote its size by \(B\) and the sizes of the two independent target books by \(L,R\).
 
@@ -45,11 +45,18 @@ and corresponding measure, a deletion of \(\mu_f^L*\mu_f^R\), where \(\|\mu_f^R\
  w_*^2 B^2L^2R^2\big(L^{-1/2}+B^{-1/2}\big).}
  \tag{3}
 \]
-Here \(0\le w_{f;s,u}\le w_*\) are the exact old positive word coefficients; the uniform envelope is used only by domination of the original cell masses. A scalar outer normalization survives as the same factor on both sides. Fixed reciprocal-row dyadic shelves are allowed, in particular the center weights remain squared as in the original four-edge word. Absolute domination also covers a bounded unit edge multiplier on the upper side. Keeping \(H\) as well as \(Q\) only reduces the energy. No estimate here sums different values of \(\tau\) before the square.
+Here \(0\le w_{f;s,u}\le w_*\) are the exact old positive word coefficients; the uniform envelope is used only by domination of the original cell masses. A scalar outer normalization survives as the same factor on both sides. Fixed reciprocal-row dyadic shelves are allowed, in particular the center weights remain squared as in the original four-edge word. Absolute domination also covers a bounded unit edge multiplier on the upper side. Keeping \(H\) as well as \(Q\) only reduces the energy. No orthogonality across different values of \(\tau\) is being asserted. The same proof, however, works on any actual admissible ordered center-pair graph of \(B\) edges and maximum endpoint degree \(\Delta\): every bounded exceptional head slice of the target-curve theorem now meets the graph in \(O(\Delta)\) edges, rather than \(O(1)\). Thus (1) has upper \(B^2 L+B\Delta L^2\), and the actual **fully untagged** synthesis over that graph has upper
+\[
+ \boxed{\displaystyle
+ E^{Q}_{\rm graph}\ll w_*^2 B^2L^2R^2
+       \left(L^{-1/2}+\sqrt{\Delta/B}\right).}
+ \tag{3a}
+\]
+For all live pairs of an approximately \(K\)-center cohort, \(B\asymp K^2\), \(\Delta\ll K\), and \(L,R\asymp K\), this is a genuine \(K^{-1/2}\) gain over the coherent \(K^8\) scale; no \(\tau\)-coordinate was inserted. For a sparse matching, use \(\Delta=O(1)\).
 
-## 2. A near-full common-chord supplier on pure cubes, \(q\equiv11\bmod12\)
+## 2. A near-full common-chord supplier for the original native strip
 
-This part explains when the explicit premise of §1 can be built at the **positive** stage. Let \(P=X^3\) in the native field and assume all four signed raw root residues and all four signed score residues are distinct units in the actual target record. Its signed four-root level is divisible by \(q\), so for the true positives \(a_1,a_2\) and negatives \(v_1,v_2\) one has
+This part explains when the explicit premise of §1 can be built at the **positive** stage. Use \(P=X^3+\kappa X\) in the native field and assume all four signed raw root residues and all four signed score residues are distinct units in the actual target record. In addition use the canonical strip's bounded number of actual records per native upper score column (normally one). Its signed four-root level is divisible by \(q\), so for the true positives \(a_1,a_2\) and negatives \(v_1,v_2\) one has
 \[
  P(a_1)+P(a_2)=P(v_1)+P(v_2)\quad\bmod q.
  \tag{4}
@@ -74,20 +81,57 @@ For a remaining source, its forbidden choices from the first three tests of (5) 
 
 - The genuine \(D_{ij}\) are all distinct. Opposite score differences are negatives by (4); any opposing equality forces zero, while same-row or same-column equalities contradict score privacy. Thus the score type deletes at most one chord.
 - The \(r_{ij}\)'s admit at most one repeated opposing pair of choices. No adjacent equalities are possible; two different opposite equalities together would force a repeated positive or negative root.
-- The \(A_{ij}\) cannot agree on two opposing choices: their score differences are opposite, so equality would make \(-1\) a square. Thus at most two choices can have one common \(A\), and a repeated pair is adjacent.
+- The normalized values \(A_{ij}\) can repeat at some primes, so simply treating their opposite choices as always different would be false. The exceptional repeat patterns which could obstruct a physical common choice are instead payable by a fixed-label incidence.
 
-The only way two regular source chords could have disjoint good-chord sets is for their forbidden sets to be complementary pairs of size two. Two gap-type opposite pairs cannot complement, and an opposite gap pair cannot complement an adjacent normalized-score pair. Two complementary adjacent normalized-score pairs must be both rows or both columns of the \(2\times2\) chart, which is also impossible here. For instance if both rows repeat, put \(s=a_1+a_2,\ t=v_1+v_2,\ B_+=a_1a_2,\ B_-=v_1v_2\). The two negative roots on a fixed row solve
+**Three equal normalized scores.** By row and column swaps, suppose \(A_{11}=A_{12}=A_{22}=\alpha\ne0\). Fix the threatening source label \(\alpha\), scale the target raw roots by \(1/\alpha\), and in these normalized variables put \(s=a_1+a_2,\ t=v_1+v_2,\ K_0=\kappa/\alpha^2\). The normalized target derivative cofactor is \(X^3+K_0X\); the three specified normalized scores equal \(1\). Comparing the two roots in each repeated row and column gives the four normalized raw roots
 \[
- v^2+(a_i+A_{i1})v+a_i^2+\kappa-a_i A_{i1}=0.
+ (-t-1,\ s+t+1;\ s+t-1,\ 1-s).
 \]
-Thus \(B_-=2a_i^2+a_it+\kappa\) for both positive heads, giving \(t=-2s\) and \(B_-=\kappa-2B_+\). The true score equality (4), for \(s\ne0\), then gives \(B_+=\kappa/3-s^2,\ B_-=\kappa/3+2s^2\). In the pure case the squared negative gap would be \(t^2-4B_-=-4s^2\), impossible when \(-1\) is nonsquare and \(s\) nonzero by signed privacy. Both column repeats are ruled out by interchanging the two physical shores and inverting the orientation. Hence, after the first three tests of (5), every remaining pair of source legs has at least one common good choice.
+The normalized slope constraint is
+\[
+ F=s^2+st+t^2-2s+2t+3+K_0=0.
+\]
+The exact native score condition is the cubic \(H=0\) obtained by summing the two positive normalized cubes plus \(K_0\) times their sum and subtracting the negative equivalents. Directly
+\[
+ H-(s-t)F=5s^2+8st+5t^2 .
+\]
+A nondegenerate \(F\) is geometrically irreducible, and the quadratic correction is not a scalar multiple of it in characteristic greater than three. If \(K_0=1\), then \(F\) is the homogeneous nondegenerate quadratic form centered at \((2,-2)\); neither of its two geometric lines passes through the origin, whereas the nonzero homogeneous correction factors through the origin. So in every case the two equations have boundedly many solutions. For a fixed actual \(\alpha\) there are therefore \(O(1)\) possible target raw residue quartets, hence upper score columns. Delete the pair–leaf incidence whenever one of its sources attempts this triple repeat with its normalized score. Since each source carries just one such \(\alpha\), over the actual matching this costs \(O(B)\), with the bounded native upper-column multiplicity. This does not delete all physical targets on one of these scaling families.
+
+After this deletion, regular-source forbidden sets from any type have size at most two. Only complementary two-sets can obstruct the existence of a common choice. Two gap-type pairs cannot complement. The remaining possibilities are as follows.
+
+**Two complementary opposing normalized pairs are impossible.** Opposing score differences are negatives by (4). If \(-1\) is a nonsquare, no opposing normalized repeat occurs. Otherwise write \(r_{11}=\epsilon i r_{22},\ r_{12}=\eta i r_{21}\) with \(i^2=-1\) and \(\epsilon,\eta=\pm1\). The equality \(r_{11}+r_{22}=r_{12}+r_{21}\) forces \(r_{22}=r_{21}\) if \(\eta=\epsilon\), or \(r_{11}=r_{21}\) otherwise. Each would repeat a physical raw residue, forbidden.
+
+**Two complementary adjacent normalized pairs.** These are both rows or both columns. For both rows, write \(s=a_1+a_2,\ t=v_1+v_2,\ B_+=a_1a_2,\ B_-=v_1v_2\) without scaling. The true two mates on row \(i\) solve
+\[
+ v^2+(a_i+A_{i1})v+a_i^2+\kappa-a_i A_{i1}=0 .
+\]
+Thus \(B_-=2a_i^2+a_i t+\kappa\) for both heads, giving \(t=-2s,\ B_-=\kappa-2B_+\). Because \(s\ne0\) by signed privacy, (4) gives
+\[
+ B_+=\kappa/3-s^2,\qquad B_-=\kappa/3+2s^2.
+\]
+For either repeated source value \(A=\alpha\) one head is \(a_i=2s-\alpha\). Plugging this and the other head \(s-a_i\) into \(B_+\) gives \(s^2-3\alpha s+\alpha^2+\kappa/3=0\). Thus a fixed threatening source value \(\alpha\) hits only boundedly many target raw residue quartets and score columns. Both columns follow by exchanging shores and reversing signs of the normalized values. Delete just these common-slot obstructing \(A\)-incidences, costing \(O(B)\).
+
+**A gap pair and the complementary normalized pair.** After reordering the roles, a gap repeat is \(r_{11}=r_{22}=r\ne0\), hence \(a_i=v_i+r\). Put \(t=v_1+v_2,\delta=v_1-v_2\). The opposing normalized pair can repeat only if
+\[
+ (r+\delta)^2+(r-\delta)^2=0,\qquad\delta^2=-r^2.
+\]
+The true native equality (4) for the two translated pairs gives
+\[
+ 3(t+r)^2+3\delta^2+r^2+4\kappa=0,
+\]
+so \(3(t+r)^2-2r^2+4\kappa=0\). For fixed threatening source gap \(r\), the bounded menus of \(t,\delta\) fix the actual residue quartet and upper score column. Delete incidences with the gap-reacting source here, again \(O(B)\). An adjacent normalized pair could not complement an opposing gap pair in the first place.
+
+This exhausts the complementary obstructions. The first three tests of (5) now leave at least one common good choice for the two sources in every remaining comparison.
 
 ### The remaining bracket exceptions are power-small before positivity
 
-For fixed distinct source chords the plane curves \(C_c(a,v)=0\) are geometrically irreducible distinct cubics, as in the branch-value proof for the relative pencil. Two such source curves have at most nine common target chord points. From the actual \(L\)-leaf list there are at most \(4L\) targets under the four finite dictionaries. With bounded native chord multiplicity, Cauchy on target degrees gives \(O(L+B\sqrt L)\) incidences for the \(O(B)\) live source legs belonging to the matching. Throwing away even **every** pair–leaf incidence where either left source has any such forbidden candidate therefore removes only \(O(L+B\sqrt L)\) pair–leaf incidences. Add the \(O(L)\) cross-type exceptional deletions. The identical argument on the right costs \(O(R+B\sqrt R)\). The left deletions cost \(O((L+B\sqrt L)R)\), and the right cost \(O((R+B\sqrt R)L)\), together \(O(K^{5/2})\). Arbitrary existing physical masks may be retained; a positive lower already comparable to \(B L R\) on a dyadic weight shelf survives these deletions.
+For fixed distinct source chords the plane curves \(C_c(a,v)=0\) are geometrically irreducible distinct cubics, as in the branch-value proof for the relative pencil. Two such source curves have at most nine common target chord points. From the actual \(L\)-leaf list there are at most \(4L\) targets under the four finite dictionaries. With bounded native chord multiplicity, Cauchy on target degrees gives \(O(L+B\sqrt L)\) incidences for the \(O(B)\) live source legs belonging to the matching. Throwing away even **every** pair–leaf incidence where either left source has any such forbidden candidate therefore removes only \(O(L+B\sqrt L)\) pair–leaf incidences. Add the \(O(L)\) cross-type and \(O(B)\) fixed-label exceptional deletions. The identical argument on the right costs \(O(R+B\sqrt R+B)\). The left deletions cost \(O((L+B\sqrt L+B)R)\), and the right cost \(O((R+B\sqrt R+B)L)\), together \(O(K^{5/2})\) when \(B,L,R\asymp K\). Arbitrary existing physical masks may be retained; a positive lower already comparable to \(B L R\) on a dyadic weight shelf survives these deletions.
 
 Choose a common valid actual chord before extracting the actual quotient on each surviving port comparison. No root, exact score, prime, or original weight is replaced. Both independent genuine leaves are still present. This produces a near-full eligible physical reservoir for (3), without treating the old left/right role diagonal as live. If the old signed phase has already been fixed by a different chord selector, a lower for it must not be transferred after the fact; instead (3) applies to the newly chosen legitimate old-role comparison when the positive supplier is rebuilt before signing.
 
+
+
+The supplier also applies to the general graph in (3a), with left loss \(O(\Delta L+B\sqrt L+B)\) among old partner–leaf incidences (and the corresponding right loss). Cross-type bad source chords cost \(O(1)\) per target and thus \(O(\Delta L)\); each fixed-label pattern costs \(O(1)\) per source chord, so weighted by original graph degree their total is \(O(B)\). For bracket exceptions give each source curve weight equal to its actual graph degree, at most \(\Delta\), with total \(O(B)\). The weighted incidence \(I\) obeys \(I^2\ll L(\Delta I+B^2)\) because distinct source curves meet in boundedly many native target chord points. This proves the quoted bracket part and no sparse-to-dense extrapolation is needed. When \(B\asymp K^2,\Delta\ll K,L,R\asymp K\), the discarded full word count is \(O(K^{7/2})\) out of approximately \(K^4\), again a power-small fraction before signing.
 
 ## 3. If the old matched center pairs themselves lie on a bounded-degree native curve
 
@@ -106,6 +150,6 @@ At comparable \(B,L,R\asymp K\), (6) yields \(K^{-1}\), rather than \(K^{-1/2}\)
 
 ## 4. Scope
 
-The pure \(11\bmod12\) hypothesis in the common-choice supplier is used twice, for the absence of opposing normalized-score repeats and for the ordinary-sum complement discriminant. Other prime classes, or nonpure \(\kappa\), retain explicit exceptional target patterns rather than being covered by this argument. The arithmetic synthesis bound (3) itself is more general, at an inert prime whenever the common-chord premise and original matching/root dictionary hold. It does not identify CP20’s quotient with CP50’s extra source-target gauges, and does not prove that the hard scalar failure supplies a signed lower above (3).
+The common-choice supplier uses the original native nonzero score and raw-root masks and bounded native upper-column population, to charge each fixed exceptional source label only boundedly many actual target leaves. It is not a uniform assertion that all individual modular target patterns are absent. The earlier pure \(11\bmod12\) shortcut is not required. It does not identify CP20’s quotient with CP50’s extra source-target gauges, and does not prove that the hard scalar failure supplies a signed lower above (3).
 
-[Exact identities and exhaustive native quartet regression](https://github.com/Su-long-ai/math/blob/4affbe67671b4b4899056b85d7434626b465136c/experiments/check_native_fixed_tau_common_chord_supply.py).
+[Exact identities and exhaustive native quartet regression](https://github.com/Su-long-ai/math/blob/f03847c406a89de722f9d8d9869e13ce538e3cfc/experiments/check_native_fixed_tau_common_chord_supply.py).
