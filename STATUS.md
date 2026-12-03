@@ -1834,3 +1834,16 @@ The entire scalar difficulty is therefore the projected off-diagonal \(E_8^{\rm 
 Important bookkeeping: A05's \(O(n^{-1})\) shared-root result is for the **row-normalized A01/A05 covariance after the prime/lift decomposition**. It is not, without an explicit reduction, an unweighted bound for every raw term in \(E_8^{\rm proj,off}\). The reduction must preserve the \(1/(N_gN_h)\) weights and all row/lift multiplicities. The main residual remains the endpoint-disjoint normalized covariance recorded above.
 
 This gives a precise graph target. The 2D Lai–Wu graph has vertices \((s,u)\), chord edges, and a divisor-based common-neighbor estimate in a fixed \(s\)-column. Scalar projection collapses these vertices along \(u+\kappa s=w\). The missing estimate is a weighted codegree bound between distinct \(s\)-positions in one projected fiber, with the actual physical chord labels retained. B01/B03 exact lifts, B08's matching controls, and B07 external paths are candidate inputs; no such bound is proved yet.
+
+
+## 2026-12-03 integrator update — C01/C02/C03 first closure batch
+
+The unrestricted scalar eighth remains **OPEN**, but three closure-pool results are now integrated.
+
+1. **C01 joint B09→A01 operator lemma.** After B09's bounded-fibre coloring, every phase block is a partial monomial unitary. Arbitrary restriction by deterministic physical labels — including the alternate A01 first-prime color and outer-anchor labels — remains a contraction. Therefore the genuine A01 prime-color aggregation can be inserted before the B09 norm is collapsed to positive endpoint energy. No phase-slice, code-value, lift-sign, or projection-commutator power loss remains. The live quantity is now the row-weighted physical coefficient mass/fan load with the original \(1/(N_gN_h)\).
+2. **C02 zero-\(J\) projected-fiber branch paid.** For normalized \(P_\kappa(z)=z^3+\kappa z\), blocks with the same scalar score \(D\), different ordinary defect \(h\), and \(J=4(R-R')-(k^2-k'^2)=0\) lie on a cubic-degree defect graph and contribute \(O(M^\varepsilon n^5)\). Any surviving direct projected-fiber counterexample may assume \(J\ne0\).
+3. **C03 normalization ledger.** The raw full scalar target is \(n^{5+o(1)}\), whereas the displayed row-covariance object before its explicit \(n^{-4}\) normalization has target \(n^{3+o(1)}\). These scales must not be conflated. Fixed-\(C\) anti-diagonal compression is local: summing all exact score sums can recover an \(n^4\) pair-pair mass.
+
+**Immediate live target:** reconstruct the exact C01 physical coefficient vector from the original endpoint-disjoint covariance and bound its row-weighted \(\ell^2\) mass at the row-covariance target scale, under one normalization convention. In parallel, C02 continues only on the nonresonant \(J\ne0\) projected-fiber remainder.
+
+**Audit hold:** C04 checkpoint 01 is not integrated. Its abstract weighted codegree/C4 lemma is sound, but its arithmetic specialization currently cites an unsupported anchor-free B03 fibre \(M^{o(1)}\). Existing B03 proves fibre \(\le4\) only after fixing the physical anchor (and \(O(n)\) globally without it). C04 has been asked to repair the state by retaining an anchor or paying the actual global factor.
