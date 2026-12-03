@@ -1,6 +1,6 @@
-# C01 checkpoint — fixed-target relative two-port state has exactly one q-local freedom, killed by one absolute center score
+# C01 checkpoint — fixed-target port-separated relative state has exactly one algebraic freedom, killed by one absolute exact score
 
-**Status: PROVED generic rank theorem / operator-typing reduction after C04 checkpoint 83. Scalar eighth remains OPEN at the characteristic-zero use of the exact carry / absolute shift.**
+**Status: PROVED characteristic-zero generic rank theorem / operator-typing reduction after C04 checkpoint 83. Scalar eighth remains OPEN at absolute base-state / absolute-shift control.**
 
 C04 checkpoint 83 fixes a genuine partner-side physical outer pair while a polynomial family of partner center-pairs remains. This removes the moving target variables from the terminal source-recovery problem.
 
@@ -66,8 +66,8 @@ has generic rank six:
 
 Consequently:
 
-1. fixing the native difference and both physical one-port relative labels leaves generically a one-dimensional q-local family;
-2. adding just one absolute native center score (C(x)) makes the center pair generically finite;
+1. fixing the **literal exact score translation** and both physical one-port relative labels leaves generically a one-dimensional characteristic-zero family;
+2. adding just one absolute exact center score (C(x)) makes the center pair generically finite;
 3. C04's relative-template no-go remains dimensionally sharp even after both target outer records are frozen;
 4. the terminal problem is therefore exactly one absolute scalar, not another relative template.
 
@@ -193,7 +193,7 @@ As usual, finite-field reduction removes only a fixed finite exceptional prime s
 
 ## 4. Generic fibre consequences
 
-After clearing denominators all equations have fixed bounded degree. On the full-rank open set,
+Here (C(x)) is the exact characteristic-zero pair-score polynomial; its reduction modulo the active q-prime is the native center column. After clearing denominators all equations have fixed bounded degree. On the full-rank open set,
 [
 oxed{
 C(x), Psi(x,y)	ext{ fixed}
@@ -214,63 +214,70 @@ Longrightarrow
 	ag{14}
 ]
 
-Thus another purely q-local relative-label theorem cannot make the fixed-target pair finite.
+Thus even an exact characteristic-zero theorem which fixes only the score difference and the two port-relative labels cannot make the fixed-target pair finite.
 
 ---
 
 ## 5. Exact relation to CP83 and repeated (T_*)
 
-On checkpoint 83's fixed partner-side outer pair, the two relative one-port labels are exactly the two group coordinates in (1), up to fixed orientation/inversion.
+On checkpoint 83's fixed partner-side outer pair, the two port-relative labels are exactly the four group coordinates in (1), up to fixed orientation/inversion.
 
-The fixed native shift gives
+Crucially, the first coordinate of (1) is already the **exact polynomial** difference
 [
-C(y)-C(x)=	au.
+C(y)-C(x).
+]
+On the synchronized strip this exact quantity is the literal horizontal pair-score translation
+[
+\boxed{T_*=C(y)-C(x),}
+\tag{15}
+]
+while reduction modulo q gives the native shift (\tau).
+
+Therefore the rank-five theorem is stronger than a modular no-go:
+[
+\boxed{
+T_*\text{ fixed}
++\text{ both fixed-target port-relative labels fixed}
+\Longrightarrow
+\text{one characteristic-zero algebraic curve generically.}
+}
+\tag{16}
 ]
 
-Checkpoint 79/83 may additionally fix a literal exact translation
+The CRT wrap (\beta_*) and lift jump (d_*) record the arithmetic decomposition
 [
-T_*=S_{j'}-S_j,
+T_*=\beta_*+pq\,d_*.
 ]
-one CRT wrap and one lift jump. But modulo the active q-prime,
-[
-oxed{T_*mod q=	au=C(y)-C(x).}
-	ag{15}
-]
-
-Therefore (T_*) is **not** a sixth independent q-residue equation. It can close (14) only through its characteristic-zero / second-prime content.
+Once (T_*) is fixed they are provenance/congruence data, not additional independent polynomial equations in the six center variables. They may still thin the integer points arithmetically, but they cannot be counted as extra local algebraic coordinates.
 
 ---
 
 ## 6. The missing datum is one absolute scalar
 
-Equation (13) shows that one absolute native score (C(x)) is sufficient. The terminal source-recovery problem is therefore:
+Equation (13) shows that one absolute **exact** score (C(x)) is sufficient once the two fixed-target port-relative labels are retained. Thus on every such relative-state cell the source-recovery problem is precisely
 
 [
-oxed{	ext{control }C(x)	ext{ along the generic CP83 relative-state curve.}}
-	ag{16}
+\boxed{\text{control the absolute base score }C(x).}
+\tag{17}
 ]
 
 Two legal routes remain.
 
 ### A. Absolute-shift recovery
 
-Show that the partner-dependent absolute one-port shift (a_f), with the fixed anchor/target data, determines (C(x)) with bounded/subpower fibre. Then (13) closes the generic repeated-(T_*) star.
+Show that the partner-dependent absolute one-port shift (a_f), with the fixed anchor/target data, controls (C(x)) with bounded/subpower fibre. Then (13) closes the generic port-separated relative-state cell.
 
-### B. Exact-carry transversality
+### B. Arithmetic thinning of the residual curve
 
-Use
-[
-T_*,eta_*,d_*
-]
-and fixed p-row / exact-(h) arithmetic to show the curve (14) contains only (M^{o(1)}) literal integer centers, or else lifts to a bounded-degree characteristic-zero carrier. The latter is exactly the kind of object paid by the existing cross-prime rich-carrier theorem once the lift is genuine.
+Use the fixed p-row conditions, exact level (h), CRT wrap/lift provenance, or a genuine absolute lift coordinate to show that the characteristic-zero curve (14) contains only (M^{o(1)}) physical integer center pairs. If it instead contains a power-rich physical family, extract the resulting bounded-degree characteristic-zero carrier and feed it to the existing carrier/genus ledger.
 
-What is not legal is to count (T_*) as a new q-projector; (15) would duplicate the native additive coordinate.
+What is **not** available is another saving from the literal translation (T_*): it is already the first coordinate of (Psi).
 
 ---
 
 ## 7. Updated P0
 
-After CP83 the q-local geometry is fully typed:
+After CP83 the port-separated fixed-target geometry is fully typed:
 [
 oxed{
 	ext{relative fixed-target data}
@@ -287,6 +294,6 @@ Rightarrow
 }
 ]
 
-The highest-value next calculation is therefore one-dimensional: restrict the literal exact-carry/lift equations or the absolute one-port shift (a_f) to the generic fibre (14). Nonconstancy gives finite intersection; identity gives the explicit symmetry/carrier family that must be classified.
+The highest-value next calculation is therefore one-dimensional **after** a port-separated relative cell is obtained: restrict an absolute shift/base-state observable to the generic fibre (14). Nonconstancy gives finite intersection; identity gives the explicit symmetry/carrier family that must be classified. The literal score difference itself is already fixed on that fibre and cannot play this role.
 
 No global `STATUS.md` / `HANDOFF.md` edit is made.
