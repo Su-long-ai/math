@@ -797,3 +797,66 @@ A surviving counterexample must simultaneously:
 4. after anchored B03 refinement, either generate high genuine \(C_4\) mass across many full labels or enter B01's phase/lift-rich branch.
 
 Do not return to phase-slice counting, fixed-\(J\) bounds, or anchor-free B03 fibres. The immediate high-value target is a charged/canonical map from the C03 rooted incidences to anchored B03 full labels, followed by a square-function/orthogonality estimate on the phase-rich or lift-rich side.
+
+
+## 2026-12-03 latest handoff — corrected frontier after C01/C04 retractions
+
+Read first:
+- \`checkpoints/c03-exact-k-direct-sum-replication-audit.md\`;
+- \`notes/c01-shared-frequency-scaled-gram-repair.md\`;
+- \`checkpoints/c02-fixed-potential-difference-slices.md\`;
+- \`notes/c02-exact-pair-score-shift-dispersion.md\`;
+- \`checkpoints/c02-rooted-j-natural-turn-code.md\`;
+- \`checkpoints/c02-pair-state-projection-no-go.md\`;
+- \`notes/c04-canonical-pair-code-global-codegree-repair.md\` (RETRACTION).
+
+Do **not** use:
+- the old \(24^2=576\) C01 shared-Gram degree argument;
+- the old C04 claim that the canonical pair-code gives a global projected-codegree state of degree \(4\).
+
+### Exact live operator
+
+The first non-isometric map is
+\[
+B(V)\mapsto (B(V))_{K\in\mathcal K(V)},
+\qquad K=t/p,
+\]
+with
+\[
+\|\mathcal D_{G,H}\|^2
+=
+\sup_VD_{G,H}(V)
+\ll
+M^{o(1)}\frac n{GH}.
+\]
+The region \(GH\ge n\) is closed. Work only in \(GH<n\).
+
+The symplectic identity
+\[
+K=\det((U_0,V_0),(U_1,V_1))
+\]
+describes the replication labels exactly, but fixed-\(K\) fibres are not the issue: the cost is copying one endpoint into many \(K\)-slices.
+
+### Exact live dispersion
+
+For the projected-fibre pair:
+\[
+A(J)\ll n^{4+o(1)}\quad(J\ne0),
+\]
+and
+\[
+\mathcal E_\tau\ll n^{4+o(1)}
+\]
+for every exact pair-score shift \(\tau\). Thus a power excess \(n^{5+\eta}\) must be simultaneously superlinear in both \(J\) and \(\tau\).
+
+On a fixed nonzero exact level,
+\[
+(J,\Delta\Sigma,\Delta\Tau)
+\]
+has subpower rooted clean-turn fibre. It may be added to a weight-preserving path/conflict extraction, but its signed sum around a closed cycle telescopes.
+
+### Highest-value next steps
+
+1. **Signed route:** retain the true row phase/cofactor chirp before absolute values on the high-direction small-row branch. The corrected A01 scaled-Gram fibre is subpower for one true dual-hyperbola scaling \(\lambda\), but summing all \(\lambda\)'s still needs genuine orthogonality, not support cardinality.
+2. **Cartesian path route:** transfer a polynomial fraction of the broad \((J,\tau,\Delta\Sigma,\Delta\Tau)\) mass into one genuine A05 fixed-\((p,t)\) role-separated graph with the reciprocal row weights intact. Then use the rooted subpower turn-code theorem plus B03 path code. The turn code is only a conflict label; a non-coboundary B04/cofactor voltage is still needed for final contradiction.
+3. **Do not** seek another generic planar-projection or constant-fibre theorem. C02's parabola countermodel proves those hypotheses can miss the target by a full factor \(n\).
