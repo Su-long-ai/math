@@ -317,3 +317,67 @@ row inventories and may allow different useful rows/masks at
 different \(q\)'s. In particular replacing \(m\) by only a
 polynomially growing sparse codegree in (3) supplies no such
 cross-prime contradiction.
+
+
+### Extra independent small divisor labels on an already-flat matrix
+
+On a whole exactly flat actual component, write
+\(s_{ij}=u_i+v_j\) as above. Let \(A\) denote its 0--1 occupied-cell
+matrix (or a nonnegative matrix with a genuine factorized per-cell
+weight). Every compatible score rectangle on this component is
+an exact integer collision. For positive integers \(r,s\), partition
+its columns by \(v_j\bmod r\) and its rows by \(u_i\bmod s\).
+Writing \(A_{bc}\) for the block matrices gives the purely
+positive inequality
+\[
+             \sum_{b,c}\|A_{bc}\|_{S_4}^{\,4}
+                 \ge \frac1{rs}\|A\|_{S_4}^{\,4}.              \tag{4}
+\]
+For a proof, split columns first, \(AA^*=\sum_c A_cA_c^*\).
+The squared Hilbert--Schmidt norm of the sum is at most \(r\)
+times the sum of the squared norms. In each \(A_c\) do the same
+for its row blocks using \(A_c^* A_c\). Each retained four-cycle is
+in its one block, and now its **same two literal carries** satisfy
+\(r\mid t,\ s\mid h\), besides their original independent
+\(p\mid t,\ q\mid h\). There is no use of a newly substituted real phase.
+
+On an unweighted array, the row/column diagonals contribute
+\(O(n^3)\) to the aggregate across all blocks, not \(O(rs\,n^3)\).
+The same is true of four-cell diagrams with an unwanted shared
+physical root: each row and column is a physical matching, so
+only opposite-cell pairs can collide; the two actual pairs sharing
+one root determine the four cells in at most one way and there
+are \(O(n^3)\) such choices. Ordinary strict rectangles here
+mean distinct rows and columns and all eight roots distinct;
+different additional masks must be accounted for separately.
+In particular if the flat component supplied
+\(\gg n^{3+\delta}\) genuine original rectangles, choosing
+\(rs\ll n^\delta\) with power slack pays the above degeneracies
+while still producing the expected positive marked yield.
+
+Over a bank of such genuinely flat components with total
+\(\gg n^{5+\delta}\), summing (4) over *independent* additional
+prime banks \(r\asymp n^\rho,s\asymp n^\sigma\),
+\(\rho+\sigma<\delta\), restores this scale up to subpower losses.
+One may use independent bounded-size products instead if they
+give the corresponding number of distinct comparable moduli.
+Each physical atom has only subpower multiplicity in these
+additional attachments, since \(t,h\) are actual nonzero
+polynomial-height integers. Other global paid positive sectors
+can be removed after attachment using the same divisor bound.
+This observation does not prove (4) for arbitrary hole-punched
+rectangle families or nonfactorable original signed coefficients:
+the PSD proof uses the whole selected cell matrix. An unweighted
+application can compare to uniformly comparable original padded
+positive coefficients, but may not claim an exact signed identity.
+
+Taking \(r=s\) to aim at a large *common* divisor is **not** an
+immediate contradiction. The two partitions still cost \(r^2\);
+summing one additional bank only returns one \(r\) factor.
+For \(r\asymp n^\rho\) it guarantees just a relative
+\(n^{-\rho-o(1)}\) mass with this shared factor. The older
+[primitive-axes sieve](support-primitive-rectangle-axes.md)
+does not give a relative exponent proved to beat \(\rho\)
+at this threshold. Independent small divisibility marks are
+therefore a legitimate further supply, not a payment for the
+whole exactly flat case.
