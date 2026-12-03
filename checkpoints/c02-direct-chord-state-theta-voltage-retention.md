@@ -126,12 +126,15 @@ Adjacent transitions share exactly the intended internal chord \(c\).
 
 ## 2. Arm voltage is the triangle voltage minus one fixed constant
 
-Orient the path in (8) from \(c_2\) to \(c_1\). Its exact multi-level
+The native role-switched edge \(e_{ij}\) runs from chord state \(c_j\)
+to chord state \(c_i\) and contributes \(\Phi(c_i,c_j)\).  Therefore,
+when the arm in (8) is oriented from \(c_2\) to \(c_1\), both of its
+role-switched edges are traversed in reverse.  Its exact multi-level
 all-unity voltage is
 \[
 \mathcal V_{\rm arm}(c)
 =
-\Phi(c_2,c)+\Phi(c,c_1).
+-\Phi(c_2,c)-\Phi(c,c_1).
 \tag{9}
 \]
 
@@ -140,7 +143,7 @@ By (2),
 \boxed{
 \mathcal V_{\rm arm}(c)
 =
-\mathcal H(c_1,c_2,c)-\Phi(c_1,c_2).
+\Phi(c_1,c_2)-\mathcal H(c_1,c_2,c).
 }
 \tag{10}
 \]
