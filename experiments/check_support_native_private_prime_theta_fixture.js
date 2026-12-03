@@ -80,7 +80,23 @@ for(let j=0;j<local.length;j++){
  for(const e of inc)ok((e.b-side)%p===0n&&(e.b-side)%(p*p)!==0n,'exact prime valuation on appropriate difference');
  for(const e of non)ok((e.b-a)%p!==0n&&(e.b-d)%p!==0n,'no extraneous native prime label');
 }
-console.log(JSON.stringify({shape:'theta_3,3',edges:data.length,activePrimes:local.map(v=>String(v[0])),
+function reducedOrder(p){
+ const a=-16n,c=-3742803456n, X0=1561n,Y0=4683n;
+ ok(Y0*Y0===cub(X0)+a*X0*X0+c,'rational point on auxiliary elliptic curve');
+ for(let x=0n;x<p;x++)ok(mod(cub(x)+a*x*x+c,p)!==0n||mod(3n*x*x+2n*a*x,p)!==0n,'good elliptic reduction');
+ const P=[mod(X0,p),mod(Y0,p)];
+ function add(A,B){
+  if(!A)return B;if(!B)return A;
+  const [x,y]=A,[z,w]=B;
+  if(x===z&&mod(y+w,p)===0n)return null;
+  const t=x===z?mod((3n*x*x+2n*a*x)*inv(2n*y,p),p):mod((w-y)*inv(z-x,p),p);
+  const r=mod(t*t-a-x-z,p);return [r,mod(-y+t*(x-r),p)];
+ }
+ let q=P,k=1;while(q&&k<100){q=add(q,P);k++;}ok(!q,'finite elliptic table');return k;
+}
+const auxiliaryOrders=[reducedOrder(5n),reducedOrder(11n)];
+ok(auxiliaryOrders[0]===5&&auxiliaryOrders[1]===4,'two good elliptic reductions certify nontorsion');
+console.log(JSON.stringify({auxiliaryOrders,shape:'theta_3,3',edges:data.length,activePrimes:local.map(v=>String(v[0])),
   distinctRealRoots:4*(data.length+1),anchorLevelDigits:String(K).length,
   maximumRootDigits:Math.max(...data.flatMap(e=>e.roots).map(x=>String(x).length)),
   allNativeMarkerValuations:1,directedRawAndScorePrivacy:true}));
