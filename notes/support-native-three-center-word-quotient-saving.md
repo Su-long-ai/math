@@ -1,4 +1,4 @@
-# The genuine old quotient phase has a three-center collision saving on canonical target chords
+# The genuine old two-port quotient phase has a three-center collision saving
 
 This is a **multiplicative-only** bound for the original \(\nu\) on actual CP20 legs. Its two target arguments remain genuinely independent. Canonical dictionaries are an intermediate proof device only: the final upper allows each physical center to choose different actual target chords. The outstanding old positive-to-signed lower is not assumed resolved.
 
@@ -13,16 +13,16 @@ Use the old live phase itself,
  =\frac{j}{G}\frac{(P(a)-P(x))(Q(a,v)-A_c r)}{C_c}.
  \tag{1}
 \]
-All rows and leaves below are actual native root-private objects with the usual raw-root, score and live phase masks. In particular source heads are injective across the retained rows in a bank, and prescribed target head or mate binds only boundedly many leaves on a shore. The additional \(P'(x)\ne0\) is a fixed unary deletion. Atoms with a nonunit phase are deleted, not reset to a phase value.
+All rows and leaves below are actual native root-private objects with the usual raw-root, score and live phase masks. The theorem uses multiplicities of complete ordered native chords, not injectivity of single heads. We exclude cross-role native root contacts on each used leg, in particular \(y=a\) and \(x=v\). The additional \(P'(x),P'(a)\ne0\) exclusions are fixed unary deletions. Atoms with a nonunit phase are deleted, not reset to a phase value.
 
-## 1. Proportionality to one reference phase on a curve has only boundedly many possible source heads
+## 1. Proportionality to one reference phase on a curve has only boundedly many possible source chords
 
-Fix a bounded-degree geometrically irreducible plane target curve \(\mathcal C\) with both coordinates nonconstant, defined over \(\mathbf F_q\), and a source \(c_0\) whose phase is not identically zero or undefined on \(\mathcal C\). Among live source chords \(c=(x,y)\), the property
+First suppose \(\mathcal C\) is a bounded-degree geometrically irreducible plane target curve with both coordinates nonconstant, defined over \(\mathbf F_q\), and \(c_0\) is a source whose phase is not identically zero or undefined on \(\mathcal C\). Among live source chords \(c=(x,y)\), the property
 \[
  \nu_c(a,v)/\nu_{c_0}(a,v)\text{ is constant as a rational function on }\mathcal C
  \tag{2}
 \]
-with nonzero constant, and with the original \(j-r\) not identically zero there, allows only \(O_D(1)\) possible actual \(x\)'s, where \(D\) bounds the plane degree. The algebraic locus expressing (2) has bounded complexity: equate the two values at two generic points of \(\mathcal C\), clear the denominators, expand in the bounded monomial list in \(x,y\), and take a basis for the resulting coefficient functions on \(\mathcal C^2\). Thus there are only boundedly many coefficient equations of bounded degree. Conditions that the phase, reference and denominators are not identically zero on the curve are constructible open conditions of the same bounded complexity. It suffices to exclude a component of this locus where \(x\) varies.
+with nonzero constant, and with the original \(j-r\) not identically zero there, allows only \(O_D(1)\) possible complete native source chords, where \(D\) bounds the plane degree. The algebraic locus expressing (2) has bounded complexity: equate the two values at two generic points of \(\mathcal C\), clear the denominators, expand in the bounded monomial list in \(x,y\), and take a basis for the resulting coefficient functions on \(\mathcal C^2\). Thus there are only boundedly many coefficient equations of bounded degree. Conditions that the phase, reference and denominators are not identically zero on the curve are constructible open conditions of the same bounded complexity. We exclude both components with varying \(x\) and components with fixed \(x\) but varying \(y\).
 
 At a generic preimage of \(a=x\), the numerator of (1) vanishes. On this vertical line \(C_c=-(v-y)P'(x)\). A generic \(x\) avoids the finite projected divisor of the fixed \(\nu_{c_0}\) and the finite exceptional points/poles of the curve projection. Hence every preimage of \(a=x\) must have \(v=y\); otherwise (2) would have a zero at that place. The map from the normalization of \(\mathcal C\) to the \(a\)-line has degree bounded by \(D<q\), so is separable, and distinct generic preimages have distinct \(v\). Therefore \(\mathcal C\) is the rational graph \(v=V(a)\), with \(V\in\mathbf F_q(a)\), and the allegedly moving source family must have \(y=V(x)\). If \(\mathcal C\) were not defined over \(\mathbf F_q\), its rational points would instead be uniformly bounded by intersection with its distinct Frobenius conjugate; this is how it will be discarded in the application.
 
@@ -63,23 +63,47 @@ The original expansion forces \(\beta=0\). Applying the same argument at both fi
 \[
  C_c(a,a)=2(y-x)a^2+(y^2-x^2)a+xy(x-y)
 \]
-and \(v=a+O(a^{-2})\). It is nonconstant along \(y=x+K/x^2\). This excludes every moving source component and proves the bounded-head claim.
+and \(v=a+O(a^{-2})\). It is nonconstant along \(y=x+K/x^2\). This excludes every source component with moving head \(x\).
+
+### Fixed source head and the two axis kinds of target curve
+
+Write
+\[
+ \mathfrak c(U,V)=Q(U,V)/(U-V),\qquad
+ F(Y;u,A)=Y^2+(u+A)Y+u^2+\kappa-uA.
+\]
+For a fixed source head \(x\), after removing one factor depending only on the source and one only on the target, (1) as a rational function of its source mate \(y\) is exactly
+\[
+ \frac{F(y;x,\mathfrak c(a,v))}
+ {F(y;v,\mathfrak c(a,x))}.
+ \tag{1a}
+\]
+This follows by multiplying \(Q(a,v)-A_cr\) by \(x-y\), and expanding \(C_c\) in \(y\). If a moving mate family were proportional on \(\mathcal C\), the ratio in (1a), as a rational function in \(y\), would have the same zero and pole divisor for generic target points of \(\mathcal C\).
+
+If \(\mathfrak c(a,v)\) moves on \(\mathcal C\), the monic numerator quadratics have no fixed root: subtract two of them to force a fixed root to be \(y=x\), where the value is \(P'(x)\ne0\). Thus both moving numerator roots must cancel in the monic denominator. Equality of the two polynomials, with common first coefficient \(T\), gives \((x-v)(2(x+v)-T)=0\). At generic \(v\ne x\) this forces \(\mathfrak c(a,v)=x+2v\) and \(\mathfrak c(a,x)=2x+v\); their two cleared cubic-cofactor equations differ by \(3(v^2-x^2)=0\). This is impossible on a varying mate curve. On a horizontal target line \(v=v_0\), \(\mathfrak c(a,v_0)\) moves with \(a\); if \(v_0\ne x\), the first displayed constraint would make it constant, again impossible, and \(v_0=x\) is the excluded source-head/target-mate contact. If \(\mathfrak c(a,v)\) is constant instead, the numerator is fixed, and constancy of the quotient divisor forces the monic denominator to be fixed. The coefficients \(T=v+\mathfrak c(a,x)\) and \(2v^2-Tv+\kappa\) then force \(v\) constant, impossible for a varying mate.
+
+For a horizontal target line and moving source head \(x\), the vertical-zero argument at \(a=x\) forces \(y=v_0\), precisely the excluded same-mate native contact. For a vertical target line \(a=a_0\), the phase, after separating target and source factors as above, is a quotient of monic quadratics **in the target mate \(v\)**:
+\[
+ \frac{F(v;a_0,A_c)}{F(v;y,-\mathfrak c(a_0,x))}.
+ \tag{1b}
+\]
+Indeed this is obtained by expanding (1) in \(v\). A moving source family of proportional rows with varying \(A_c\) again must cancel both numerator roots, since \(P'(a_0)\ne0\) excludes a fixed numerator root. If \(y=a_0\) this is the excluded source-mate/target-head native contact. Otherwise equality of the two monic polynomials forces \(A_c=a_0+2y\), \(-\mathfrak c(a_0,x)=2a_0+y\). The two true cofactor equations now differ by \(3(y^2-a_0^2)=0\), forcing \(y\) and \(A_c\) constant, a contradiction. If \(A_c\) is constant on the allegedly moving family, the denominator in (1b) must be fixed, which fixes \(y\) up to a bounded menu and then fixes \(x\) up to the quadratic equation defining \(A_c\). This covers both axis kinds and proves the bounded full-source assertion.
 
 ## 2. Center-aggregated one-port quotient collisions
 
-Let \(L\) be the number of actual left target leaves and \(B\) the number of true centers, with one source port per center. Fix a canonical **physical** target chord for each actual left leaf independently of the center, with arbitrary deletion of inadmissible edges. For distinct centers \(i,j\) the map \(d\mapsto\nu_j(d)/\nu_i(d)\) is nonconstant on the active plane: the vertical line \(a=x_j\) gives a simple zero of \(\nu_j\) and no zero/pole for the other source at a generic point there (their head scores differ). Thus a fixed unit value \(m\) cuts a bounded-degree target curve. Vertical/horizontal components have boundedly many actual targets by native root privacy; non-descended geometric components also have boundedly many native points. For each of the remaining components §1 supplies \(O(1)\) exceptional third center heads. Against every other \(k\), each fixed value of \(\nu_k/\nu_i\) gives only \(O(1)\) intersections on the first-level cell, by Bézout. Edge deletions only improve this cap.
+Let \(L\) be the number of actual left target leaves and \(B\) the number of true centers, with one source port per center. Fix a canonical **physical** target chord for each actual left leaf independently of the center, with arbitrary deletion of inadmissible edges. For distinct full source chords, the map \(d\mapsto\nu_j(d)/\nu_i(d)\) is nonconstant on the active plane. If their heads differ, the limit as \(v\to\infty\) is a fixed nonzero scalar times \(Q(a,x_j)/Q(a,x_i)\), nonconstant because the two monic quadratics have different linear coefficients. If the heads agree but the mates differ, the ratio specialized after removing the common vanishing factor \(P(a)-P(x)\) on \(a=x\) is a fixed nonzero scalar times the ratio of the different linear forms \(v+x+y_i+A_{c_i}\). These are different because \(x+y+A_c=(2x^2+xy+\kappa)/(x-y)\) is a Möbius function of \(y\) with nonzero determinant \(P'(x)\). Thus a fixed unit value \(m\) cuts a bounded-degree target curve unless the source chords coincide. Non-descended geometric components have boundedly many native points. For each of the remaining components on the original live chart §1 supplies \(O(1)\) exceptional full third-source chords. Against every other \(k\), each fixed value of \(\nu_k/\nu_i\) gives only \(O(1)\) intersections on the first-level cell, by Bézout. Edge deletions only improve this cap.
 
 Write \(M_m\) for the number of leaves in the actual first-level cell \(\nu_j/\nu_i=m\) on which the two legs are live. The sum over all third centers \(k\) of the left two-coordinate collision counts inside this cell is
 \[
  \ll B M_m+M_m^2,
 \]
-since the good centers have bounded fibres, and there are only boundedly many exceptions. Native center-head privacy is used exactly in converting the head exceptions to center exceptions. Summing over \(m\) and over ordered \(i,j\), including repeated \(i=j\) by the crude bound, gives
+since the good centers have bounded fibres, and there are only boundedly many exceptions. The complete native source-chord multiplicity is used exactly in converting these exceptions to center exceptions. Summing over \(m\) and over ordered \(i,j\), including repeated \(i=j\) by the crude bound, gives
 \[
  \boxed{\displaystyle
  \sum_{i,j,k=1}^{B} E^L_{i,j,k}\ll B^3L+B^2L^2 ,
  }\tag{3}
 \]
-where \(E^L_{i,j,k}\) is the collision count of the actual directed two-ratio code \((\nu_j/\nu_i,\nu_k/\nu_i)\) on the same left leaf and the three corresponding true legs. This is an actual same-boundary statement on canonical target chords, not a group table with free entries. If old source-head scores are not already injective, the at most three centers per given head-score residue (with the native raw-head injection) can be charged just like the repeated \(i=j\) pairs. More generally, with raw-head multiplicity \(h_B\) among centers and per-fixed-head-or-mate multiplicity \(h_L\) among leaves, (3) holds with \(h_L B^3 L+h_B B^2 L^2\).
+where \(E^L_{i,j,k}\) is the collision count of the actual directed two-ratio code \((\nu_j/\nu_i,\nu_k/\nu_i)\) on the same left leaf and the three corresponding true legs. This is an actual same-boundary statement on canonical target chords, not a group table with free entries. Repeated copies of one source chord are charged just like repeated \(i=j\) pairs. More generally, with complete source-chord multiplicity \(g_B\) among centers and complete target-chord multiplicity \(g_L\) among leaves, (3) holds with \(g_L B^3 L+g_B B^2 L^2\).
 
 ## 3. The genuine two-port word, with **independent** left and right leaves
 
@@ -101,7 +125,7 @@ For a fixed ordered pair \(w,w'\) of actual two-leaf states, let \(m_\lambda(w,w
  \ll B^2L^2R^2\big(L^{-1/2}+B^{-1/2}\big).
  }\tag{5}
 \]
-Equivalently this sums, over ordered center pairs, collisions of their actual relative phase \(Q=W_i/W_j\). Keeping the corresponding additive \(H\) can only decrease this count. In the stated bounded-multiplicity version the factor is \(\sqrt{h_L/L}+\sqrt{h_B/B}\). For \(B,L,R\asymp K\), (5) is \(O(K^{11/2})\) against the completely coherent \(K^6\) scale. It is **not** claimed to improve the stronger known \(O(K^5)\) upper for the *joint* \((H,Q)\) label on its separate normalization and charts.
+Equivalently this sums, over ordered center pairs, collisions of their actual relative phase \(Q=W_i/W_j\). Keeping the corresponding additive \(H\) can only decrease this count. In the stated bounded-multiplicity version the factor is \(\sqrt{g_L/L}+\sqrt{g_B/B}\). For \(B,L,R\asymp K\), (5) is \(O(K^{11/2})\) against the completely coherent \(K^6\) scale. It is **not** claimed to improve the stronger known \(O(K^5)\) upper for the *joint* \((H,Q)\) label on its separate normalization and charts.
 
 On any old dyadic shelf with original atom coefficients comparable to \(w_*\), or arbitrary subsets with envelope \(w_*\), its corresponding collision bound is the RHS of (5) times \(w_*^2\); this counts the exact original weights without renormalization. 
 ## 4. Arbitrary deterministic physical chord selection in the original words
@@ -120,4 +144,4 @@ Cauchy over triples and (4) for each *separate* catalogue give the unchanged bou
 
 In particular the upper is type-correct for two independent real leaves on the full original deterministic choice inventory. No new label has been inserted in the resulting second moment, and it does not manufacture the missing original global signed lower. The bound keeps ordered center pairs orthogonal at the final collision stage; synthesizing over different center-pairs before the square would require another estimate or an explicit Cauchy factor.
 
-[Exact symbolic pole regression](https://github.com/Su-long-ai/math/blob/f2ae8aacc2da66a6efaf63012f4122a3e7813fcf/experiments/check_native_three_center_quotient_phase_poles.py).
+[Exact symbolic pole regression](https://github.com/Su-long-ai/math/blob/e117a07ee730be779ae7d24a812099795a8a3416/experiments/check_native_three_center_quotient_phase_poles.py).
