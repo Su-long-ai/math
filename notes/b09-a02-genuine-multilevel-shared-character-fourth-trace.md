@@ -51,9 +51,11 @@ live B09/B04 chart. Give each chord a nonnegative weight
 \[
 0\le b_c\le \beta,
 \qquad
-\mu:=\sum_{c\in\mathcal C}b_c\le1.
+\mu:=\sum_{c\in\mathcal C}b_c<\infty.
 \tag{2}
 \]
+No normalization \(\mu\le1\) is needed; the estimate below is homogeneous in
+the physical masses.
 
 For the scalar application,
 \[
@@ -282,6 +284,64 @@ This is the target fourth-trace scale.
 
 No second multiplicative character, no denominator freeze, no target-score
 replacement and no uniformized row pad is used.
+
+---
+
+## 5A. Asymmetric source/target weights
+
+The same proof works when the source and target chord families carry
+different masses.
+
+Let
+\[
+0\le b_c^{S}\le\beta_S,\qquad
+\mu_S=\sum_cb_c^{S},
+\]
+and
+\[
+0\le b_d^{T}\le\beta_T,\qquad
+\mu_T=\sum_db_d^{T}.
+\]
+
+Use the edge amplitude
+\[
+\sqrt{b_c^{S}b_d^{T}}
+\]
+in (4).
+
+For \(c_1\ne c_2\), the joint fibre theorem leaves
+\(M^{o(1)}\) possibilities for \(d_2\), so the \(d_2\)-mass is at most
+\(M^{o(1)}\beta_T\). Summing \(d_1\) and the ordered source pair gives
+\[
+M^{o(1)}\beta_T\mu_T\mu_S^2.
+\]
+
+For the source diagonal,
+\[
+\sum_c(b_c^S)^2\le\beta_S\mu_S,
+\]
+while the unrestricted target-pair mass is \(\mu_T^2\). Therefore
+\[
+\boxed{
+\mathfrak T_{\rm true}^{S,T}
+\ll
+M^{o(1)}
+\left(
+\beta_T\mu_T\mu_S^2
++
+\beta_S\mu_S\mu_T^2
+\right).
+}
+\tag{17A}
+\]
+
+Interchanging the two sides gives the same statement with the corresponding
+physical orientation.  When the masses coincide this reduces to (15), up
+to an absolute factor.
+
+This asymmetric form is the one used by the two-port center-state
+factorization, where one port retains full center records while the opposite
+port is kept as a Hilbert-valued physical decoration.
 
 ---
 
