@@ -1,6 +1,6 @@
 'use strict';
 const assert=(x,m)=>{if(!x)throw Error(m)};
-function verify(p,k,givenT,roots,givenJ,givenR,givenDW){
+function verify(p,k,givenT,roots,givenJ,givenR,givenDW,secondary){
  const r=x=>(x%p+p)%p,inv=a=>{for(let b=1;b<p;b++)if(r(a*b)===1)return b;throw Error('inverse')},
   H2=inv(2), f=x=>x**3+k*x, flat=roots.flat();
  const distinct=A=>new Set(A).size===A.length,
@@ -20,9 +20,20 @@ function verify(p,k,givenT,roots,givenJ,givenR,givenDW){
    R=r(Number(a%BigInt(p))*inv(Number(b%BigInt(p)))),R0=r(Number(c%BigInt(p))*inv(Number(e%BigInt(p)))),
    J=r(H(Q,D)-H(Q0,D)),J0=r(H(Q,D0)-H(Q0,D0)),DW=a*e-c*b;
  assert(R===R0&&R===givenR&&J===J0&&J===givenJ&&DW===BigInt(givenDW)&&DW!==0n,'not genuinely mod-only joint flat');
- return {p,k,t:givenT,relative:[J,R],DW:String(DW),native_ratios:q.map(x=>x.alpha),native_ordinary:q.map(x=>x.ordinary),native_scores:q.map(x=>x.C)};
+ let marks=null;
+ if(secondary){
+   const Q=secondary, SS=flat.map(x=>x%Q).map(x=>Math.min(x,Q-x)),
+         FP=flat.map(f).map(x=>x%Q).map(x=>Math.min(x,Q-x));
+   assert(Q!==p&&givenT%Q!==0&&distinct(SS)&&distinct(FP)&&!SS.includes(0)&&!FP.includes(0),'false second-prime cleanliness');
+   const C0=roots.map(([x,y,z,w])=>f(x)+f(w)),
+       literal=[C0[0]-C0[2],C0[0]-C0[3],C0[1]-C0[2],C0[1]-C0[3]];
+   assert(literal.every(x=>x!==0&&x%Q===0&&x%p!==0),'false secondary marked shifts');
+   marks={q:Q,upper_scores:C0,literal_paired_shifts:literal};
+ }
+ return {p,k,t:givenT,marks,relative:[J,R],DW:String(DW),native_ratios:q.map(x=>x.alpha),native_ordinary:q.map(x=>x.ordinary),native_scores:q.map(x=>x.C)};
 }
 console.log([
  verify(743,0,374472,[[106,9,96,41],[18,48,32,80],[67,82,74,101],[142,3,141,68]],422,71,"-595139420023820784"),
- verify(761,5,191772,[[31,12,23,56],[61,67,21,65],[41,157,30,159],[83,133,94,141]],668,728,"112943306587418496")
+ verify(761,5,191772,[[31,12,23,56],[61,67,21,65],[41,157,30,159],[83,133,94,141]],668,728,"112943306587418496"),
+ verify(743,0,1414672,[[121,148,34,143],[9,93,31,131],[89,4,41,92],[102,1,151,156]],86,444,"7471385470843767540",281)
 ]);
