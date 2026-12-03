@@ -41,7 +41,7 @@ def verify(primes):
         for y in range((M+3)//4,M//2+1):
             g=x**3-y**3; h=x-y; s=x+y
             if g%p0!=7 or any(g%p==0 for p in primes): continue
-            if x//gcd(x,y)<=p0: continue
+            if gcd(x,y)!=1: continue
             vs=[]
             for p in primes:
                 theta=pow(g*pow(7,-1,p)%p,pow(3,-1,p-1),p)
@@ -83,5 +83,5 @@ def verify(primes):
     raise AssertionError((primes,M,len(cols),max(map(len,bins.values()))))
 
 if __name__ == "__main__":
-    verify((17,23,29,41))
     verify((23,29,41,47))
+    verify((29,41,47,53))
