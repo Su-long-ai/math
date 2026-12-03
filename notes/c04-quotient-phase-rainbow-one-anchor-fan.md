@@ -355,35 +355,73 @@ already-paid zero mode.
 
 ---
 
-## 7. Immediate successor
+## 7. Port-compatibility audit and corrected successor
 
-Use the fan (18) before any positive phase collapse.
+The fan above was extracted after fixing **one deterministic B09 transition
+role**.  It must not be silently identified with the two-port walk from C02
+checkpoint 23.
 
-For \(S,U\in\mathcal F_R\), the two edges through the same full center \(R\)
-form a genuine two-port walk.  Its physical quotient holonomy is
+C02's two-port bridge uses two distinct center ports
 \[
-Q(S,U)
-=
-\theta(R,S)\theta(R,U)^{-1},
+\pi_1=(x,y_1),\qquad \pi_2=(x,y_2)
 \]
-and its genuine B04 multilevel voltage is already available on the same
-walk.
+and assigns different Cartesian neighbors to different ports.  Although
+every neighbor has a valid crossed transition at each port, changing the
+port changes the physical B09 quotient phase.
 
-The next target is therefore:
+Therefore the conclusion
+\[
+\theta_{\pi_1}(R,S)\ne\theta_{\pi_1}(R,U)
+\]
+on the one-role fan does **not** imply
+\[
+\theta_{\pi_1}(R,S)\ne\theta_{\pi_2}(R,U),
+\]
+nor does it imply that two members of the fan already form the exact
+phase-rainbow two-port object used by the signed \(XDY\) factorization.
 
-> exploit the root-private phase-rainbow fan to obtain a weighted
-> two-port family whose **joint**
-> \[
-> (Z,Q)
-> \]
-> labels have subpower cell mass while retaining polynomial reciprocal-row
-> mass.
+So the safe output of this checkpoint is exactly the one-anchor fan
+(18), and nothing stronger.
 
-C02's fixed-center walk theorem already gives constant physical fibre for a
-fixed boundary and fixed \((Z,Q)\).  What remains is to control the moving
-boundary pair on the fan without paying \(n^2\).
+There are now two legitimate successors.
 
-This is a strictly smaller successor than the original global phase-rich
-branch.
+### Successor A — one-port use
+
+Insert the fan directly into the physical one-port Mellin analysis map.
+Because its quotient phases are pairwise distinct,
+\[
+\frac1{p-1}\sum_\chi
+\left|
+\sum_{S\in\mathcal F_R}
+a_S\chi(\theta(R,S))
+\right|^2
+=
+\sum_{S\in\mathcal F_R}|a_S|^2
+\tag{20}
+\]
+for arbitrary coefficients \(a_S\).
+
+This is a genuine physical Plancherel identity, not a new projector.
+The remaining issue is whether the scalar lower supplies enough
+\(\ell^2\)-mass on this thinned fan.
+
+### Successor B — two-port-compatible rainbow
+
+Run the extraction with the **ordered pair of port phases**
+\[
+\bigl(\theta_{\pi_1}(R,S),\theta_{\pi_2}(R,S)\bigr)
+\]
+retained from the start, and prove a bounded conflict degree for equality of
+the cross-port quotient
+\[
+\theta_{\pi_1}(R,S)\,
+\theta_{\pi_2}(R,U)^{-1}.
+\]
+
+Only after such a theorem may the phase-rainbow fan be fed into the exact
+two-port \(XDY\) walk.
+
+This correction preserves every proved statement in Sections 1--6 and
+prevents a false one-role-to-two-port transfer.
 
 No global \`STATUS.md\` or \`HANDOFF.md\` edit is made.
