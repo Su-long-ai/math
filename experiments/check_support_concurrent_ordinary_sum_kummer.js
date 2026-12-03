@@ -95,7 +95,19 @@ const sFreeCert=[
  squarefreePrime(projectedDisc(X,Y,Q[0]+Q[1]-X-Y,sum1)),
  squarefreePrime(projectedDisc(xa,ya,dx+dy,sum2))
 ];
+const base=[cube(Z),3n*(3n*X*X-2n*Y*Y),3n*(9n*X-4n*Y),19n];
+const threeOffsets=[0n,5n,24n];
+const naturalPrime=11n;
+if(cert(base)!==11)fail("shifted line irreducibility certificate");
+const actualZ=[P[2],Q[2],R[2]];
+for(let i=0;i<threeOffsets.length;i++){
+ if(evaluate(base,threeOffsets[i])!==cube(actualZ[i]))fail("false shifted count");
+ for(let j=0;j<i;j++){
+  if(mod(3n*base[3]*(threeOffsets[i]-threeOffsets[j]),naturalPrime)===0n)
+   fail("translated leading-normalized pair aliases");
+ }
+}
 const stats={firstFixtureTruePoints:3,forwardBoundaryCubicIrreducibleMod:sCert,
-  secondFixtureTruePoints:3,reverseBoundaryCubicIrreducibleMod:lCert,sFreeCert,delta:String(delta)};
+  secondFixtureTruePoints:3,reverseBoundaryCubicIrreducibleMod:lCert,sFreeCert,translatedFamilyCubicIrreducibleMod:11,delta:String(delta)};
 if(typeof console!=="undefined")console.log(stats);
 stats;
