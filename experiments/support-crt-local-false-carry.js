@@ -1,0 +1,15 @@
+"use strict";
+const p=47,r=17,M=p*r*r,c=4;
+const x=[199,62,1375,1350],y=[1287,351,1664,4835];
+const m=(x,d)=>(x%d+d)%d, cube=x=>x**3;
+const need=(s,msg)=>{if(!s)throw Error(msg)};
+const t=([a,b,c,d])=>cube(a)-cube(b)-cube(c)+cube(d);
+const all=[...x,...y], fold=(a,d)=>(k=>Math.min(k,d-k))(m(a,d));
+need(new Set(all).size===8&&all.every(z=>z>0&&z<=M),"physical CRT representatives inside one transversal-height box");
+need(new Set(all.map(z=>m(z,p))).size===8&&new Set(all.map(z=>fold(cube(z),p))).size===8,"eight true p score labels, including sign");
+need(x.every((u,i)=>m(u-y[i],r)===0),"exact positional congruence");
+need(new Set(x.map(u=>fold(cube(u),r))).size===4&&x.every(u=>m(3*u*u,r)!==0),"each small-prime shore is q-regular and sign-clean");
+need(t(x)!==t(y)&&t(x)&&t(y)&&!(t(x)%(p*r))&&!(t(y)%(p*r))&&(t(y)-t(x))%(p*r*r)===0,"true native divisors but only a congruent carry");
+const sgn=[1,-1,-1,1],jet=x.reduce((s,u,i)=>s+sgn[i]*3*u*u*((y[i]-u)/r),0);
+need(jet%r===0,"first divided Taylor jet holds exactly modulo r");
+console.log(JSON.stringify({p,r,M,t:[t(x),t(y)],liftDifference:(t(y)-t(x))/M,jetRemainder:m(jet,r),pLabels:all.map(z=>m(z,p)),qLow:x.map(z=>m(z,r))}));
