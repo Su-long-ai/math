@@ -269,3 +269,168 @@ The next theorem must couple at least one genuinely physical datum to the scalar
 Another scalar \(R_t\)-only inequality cannot rule out the Singer geometry.
 
 No scalar-eighth closure is claimed.
+
+
+---
+
+## Addendum — Singer also saturates the six rooted proper-book sizes
+
+The earlier scalar-only countermodel can be strengthened.
+
+Let
+\[
+S\subset G,\qquad |S|=n,\qquad |G|=v=n^2-n+1
+\]
+be a cyclic Singer difference set, so every nonzero difference has a unique
+ordered representation by roots in \(S\).
+
+For a directed anchor pair
+\[
+(a',a),\qquad H=a'-a\ne0,
+\]
+define the same rooted proper book as in the physical \(C_4\) route:
+\(c\) belongs when
+\[
+c=u-v,\qquad c-H=u'-v'
+\]
+and the six roots
+\[
+a',a,u,v,u',v'
+\]
+are pairwise distinct.
+
+Exactly as in the long-necklace Singer audit, only \(O(n)\) marks fail
+properness:
+
+- witness pairs meeting one of the two anchor roots contribute \(O(n)\);
+- equal corresponding witness endpoints reduce to the unique representation
+  of \(H\);
+- crossed endpoint coincidences are controlled by the Sidon sum property and
+  contribute \(O(n)\).
+
+Hence uniformly in every nonzero anchor,
+\[
+\boxed{
+B_{a',a}
+=
+v-O(n)
+=
+n^2-O(n).
+}
+\tag{8}
+\]
+
+At the Singer scalar scale
+\[
+U\asymp n^2,
+\]
+the physical \(C_4\) high-book threshold is
+\[
+U/\sqrt n\asymp n^{3/2}.
+\]
+Therefore every Singer anchor is not merely high-book but satisfies
+\[
+\boxed{
+B_{a',a}\gg n^2\gg U/\sqrt n.
+}
+\tag{9}
+\]
+
+### Six disjoint rooted anchors occur for almost every scalar tetrahedron
+
+Normalize a scalar tetrahedron as
+\[
+(0,t_1,t_2,t_3)\in G^4
+\]
+with all four vertices distinct.
+
+Its six oriented edge differences are the six nonzero linear forms
+\[
+t_1,\ t_2,\ t_3,\ t_2-t_1,\ t_3-t_1,\ t_3-t_2.
+\]
+
+Each difference has one unique directed anchor pair in \(S^2\).
+
+Count tetrahedra for which two of those six anchor pairs share a root.
+
+The number of ordered pairs of nonzero Singer differences whose directed
+representations share at least one root is
+\[
+O(n^3):
+\]
+choose the shared root and the other two endpoints.
+
+For any fixed pair of distinct tetrahedron edge forms, the map
+\[
+(t_1,t_2,t_3)\mapsto(d_1,d_2)
+\]
+has rank two with a unimodular \(2\times2\) minor, so every prescribed pair
+\((d_1,d_2)\) has exactly \(v\) choices for the remaining scalar coordinate.
+
+Thus one pair of edge roles contributes at most
+\[
+O(n^3v)=O(n^5)
+\]
+bad scalar triples.
+
+There are only \(\binom62=15\) role pairs. Hence the total number of
+tetrahedra with any shared anchor root is
+\[
+O(n^5).
+\]
+
+But the total number of distinct scalar triples is
+\[
+v^3-O(v^2)=\Theta(n^6).
+\]
+
+Therefore
+\[
+\boxed{
+\Theta(n^6)
+}
+\tag{10}
+\]
+normalized scalar tetrahedra have **six pairwise endpoint-disjoint rooted
+anchor secants**.
+
+For every one of them:
+
+- all six nonzero scalar differences have
+  \[
+  R_\Delta=n^2+n-1\asymp U;
+  \]
+- all six rooted proper books have
+  \[
+  B\asymp n^2\gg U/\sqrt n;
+  \]
+- the six chosen anchor pairs are mutually endpoint-disjoint.
+
+## Sharpened no-go
+
+Consequently the following abstract package is still insufficient:
+
+\[
+\boxed{
+\begin{array}{c}
+\text{nonzero chord fibre }1,\\
+\text{six high scalar differences},\\
+\text{six broad rooted proper books},\\
+\text{six endpoint-disjoint rooted anchor pairs}.
+\end{array}}
+\]
+
+All four properties coexist on \(\Theta(n^6)\) scalar tetrahedra in the
+Singer model.
+
+This does **not** refute the physical cubic \(C_4\) theorem. The Singer model
+does not encode the exact common four-star / hollow switch which couples the
+six book alternatives inside one integer cubic lift.
+
+So the surviving physical datum has now been isolated more sharply:
+
+> the next \(C_4\) theorem must use **compatibility of several book choices
+> inside the same four-star/hollow lift**, actual integer cubic geometry, or
+> a variable-horizontal incidence theorem.
+
+Book cardinalities and scalar weights alone cannot close the branch.
