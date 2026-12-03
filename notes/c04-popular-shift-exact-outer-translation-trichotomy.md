@@ -414,9 +414,9 @@ This is much narrower than the ambient two-dimensional correspondence from check
 
 ---
 
-## 6. Right-port synchronization
+## 6. Two-port refinement: fixed translation pair or broad pair menu
 
-Repeat the same decomposition for
+Repeat the exact-shift decomposition on the right-port correspondence
 \[
 \mathcal B_f
 =
@@ -424,66 +424,112 @@ Repeat the same decomposition for
 \rho_{e_0}(u)\rho_f(u')^{-1}=a_f^{-1}\}.
 \]
 
-For the same partner \(f\), define
+For every partner on which both ports are non-broad, choose popular shifts
 \[
-V(u,u')=S(u')-S(u).
+U_f,\qquad V_f
 \]
-
-After one finite trichotomy refinement, one obtains either:
-
-1. broad exact-shift support on a port;
-2. the exact-score low-doubling Branch B;
-3. fixed translations
-   \[
-   U_*,V_*
-   \]
-   on a polynomial partner substar, with
-   \[
-   K^{1-\epsilon-o(1)}
-   \]
-   left/right correspondence edges per partner.
-
-Hence the hardest surviving branch may assume
+with
 \[
-\boxed{
-T_*,U_*,V_*
-}
+m_f^L(U_f),m_f^R(V_f)
+\ge
+K^{1-\epsilon-o(1)}.
 \tag{19}
 \]
-all fixed simultaneously, together with the CP73 common shifts \(a_f\).
+
+There are still \(K^{1-o(1)}\) such partners unless the broad exact-shift branch already occurs on one port.
+
+Fix another small constant
+\[
+0<\delta<1.
+\]
+
+Let
+\[
+\mathcal P
+=
+\{(U_f,V_f)\}.
+\]
+
+Then exactly one of the following holds.
+
+### C1. Fixed two-port exact translation pair
+
+If
+\[
+|\mathcal P|
+\le
+K^{1-\delta},
+\]
+pigeonhole gives one pair
+\[
+\boxed{(U_*,V_*)}
+\]
+used by at least
+\[
+\boxed{K^{\delta-o(1)}}
+\tag{20}
+\]
+different partner center-pairs.
+
+For every one of these partners, both correspondence graphs retain
+\[
+K^{1-\epsilon-o(1)}
+\]
+physical edges at the fixed exact translations \(U_*,V_*\).
+
+This is the genuine simultaneous triple-translation branch when combined with a repeated center translation \(T_*\).
+
+### C2. Broad two-port translation-pair menu
+
+If instead
+\[
+|\mathcal P|>
+K^{1-\delta},
+\tag{21}
+\]
+the absolute-shift star carries a near-linear menu of distinct exact outer-translation pairs
+\[
+(U_f,V_f).
+\]
+
+This is a genuine two-coordinate exact-lift dispersion branch.
+
+It is **not** automatically an additive-energy / BSG branch: many distinct pairs may project to substantially smaller menus in either coordinate, and the partner count has not been squared.
+
+If either coordinate projection itself has
+\[
+K^{1-\epsilon-o(1)}
+\]
+distinct popular values, Section 2 applies and yields the exact-score low-doubling Branch B. Otherwise (21) is retained as a separate two-port arithmetic output.
+
+This correction is important: after first pigeonholing a fixed \(U_*\), the partner family may already have shrunk to a polynomial substar, so one cannot repeat the same exponent argument on the right port and silently keep \(K^{1-o(1)}\) partners.
 
 ---
 
 ## 7. Exact successor
 
-The frontier has now moved from a vague “absolute shift versus lift” question to a finite source/target translation problem.
+The absolute-shift frontier is now reduced to four legally separated arithmetic outputs:
 
-On the hardest branch fix:
+1. **one-port broad exact-shift overlap:** \(R_f^{\rm eff}\ge K^\epsilon\) on many partners;
+2. **exact-score low doubling:** (3)--(4);
+3. **fixed two-port translation pair:** on a \(K^{\delta-o(1)}\) partner substar,
+   \[
+   \boxed{T_*,U_*,V_*}
+   \]
+   may all be fixed, while each partner still carries near-linear left/right translated-label correspondences;
+4. **broad translation-pair menu:** (21).
 
-- anchor center pair \(e_0\);
-- partner center translation \(T_*\);
-- left outer translation \(U_*\);
-- right outer translation \(V_*\);
+Branch 3 is the narrowest characteristic-zero target. It couples:
+
+- one center exact translation \(T_*\);
+- one left outer exact translation \(U_*\);
+- one right outer exact translation \(V_*\);
 - exact level \(h\);
-- original p-row pair;
-- CP73 popular group shift \(a_f\).
+- fixed original p-rows;
+- the same CP73 popular group shift \(a_f\) on both ports.
 
-Every retained partner \(f\) supports
-\[
-K^{1-\epsilon-o(1)}
-\]
-physical left edges and
-\[
-K^{1-\epsilon-o(1)}
-\]
-physical right edges satisfying these exact translations.
+The next algebraic/arithmetic theorem should classify this triple-translation translated-label correspondence. Rational/genus-one quotient carriers are already paid by CP76 and the rational \(k=4\) divisor theorem.
 
-The next algebraic/arithmetic theorem should classify this **triple-translation translated-label correspondence**.
-
-A valid closure is now much more plausible:
-
-- rational/genus-one quotient carriers are already paid by CP76 and the rational \(k=4\) divisor theorem;
-- a remaining positive-dimensional component must be genuinely higher-genus or finite-field-only;
-- broad exact-shift alternatives have been isolated explicitly rather than hidden inside \(a_f\).
+Branches 1 and 4 must remain explicit dispersion alternatives; they are not to be collapsed into BSG without an additional energy argument.
 
 No global \`STATUS.md\` / \`HANDOFF.md\` edit is made.
