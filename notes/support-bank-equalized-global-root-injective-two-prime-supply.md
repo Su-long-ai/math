@@ -1,0 +1,41 @@
+# Globally injective physical supports for both transverse native primes, with the original first-band lower
+
+The root-scale prime \(p\asymp n\) need not leave a few very heavy residue buckets in the *actual source*. For every original amplitude band one can freeze actual unweighted subsets \(A_p\), one per typical \(p\), on which both the signed cubic score and the signed raw root are globally injective (meaning no two distinct selected roots have the same class up to sign). The lower is an **aggregate on the same original band**, not necessarily one per \(p\). Separately choose independent \(B_q\) for the switched \(q\asymp n\). The true linear \(p\mid t,q\mid h\) source survives on \(A_p\cap B_q\) with only subpower loss. No synthetic product label or second signed-character identity follows.
+
+### Bank shuffling with equal root marginals (no inflated output coefficients)
+
+Use either typical bank of [the transverse-prime theorem](support-two-native-root-scale-primes-on-transverse-score-shifts.md), \(N\gg n/\log n\) after retaining a fixed positive proportion; as usual \(M\le n^{O(1)}\) on a fixed-power counterexample. Remove boundedly many roots to be on the one-sign strict score-injective tail. For \(x\in A\), other roots in its \(\{\pm x\}\) bucket and in its \(\{\pm P(x)\}\) bucket have total count \(O(n)\) summed over primes: each nonzero physical difference or sum has \(O(1)\) such divisors. Put \(K=\lceil(\log(2n))^3\rceil\). Call \(x\) admissible at \(p\) when both of its original buckets have size \(\le K\). It is admissible at \(G_x\ge N-O(n/K)\ge N/2\) bank primes. One may additionally rule out a fixed finite list of unary bad residue equations with boundedly many exact roots already removed.
+
+At a given \(p\) take the admissible roots only, and for each of the two signed partitions independently select one uniform genuine root per nonempty class. Take the intersection of the two selections. If \(x\) belongs to classes of sizes \(b_1,b_2\) on the admissible set, this has probability \(1/(b_1 b_2)\). For a selected \(x\) use an extra independent coin with acceptance probability
+\[
+ b_1 b_2\,N/(2G_x K^2)\le1.
+\]
+This gives a subset \(A_p\) with global injectivity for both partitions and with original unit coefficients. If \(p\) is uniform on its bank, the unconditional inclusion probability of **each** \(x\), with no \(x\)-dependence whatever, is
+\[
+ \vartheta=1/(2K^2).
+\]
+Shuffling the masks *over the bank* is essential. No individual prime need have the same inclusion probability for different roots, or keep the original band alone.
+
+### Same-band first-row source on the globally clean sets
+
+For the original \(F(\alpha)=\sum_x u_x e(\alpha P(x))\), \(|u_x|\le1\), the mask expectation pooled over \(p\) is exactly \(\vartheta F(\alpha)\). Thus the bank/coin mean of \(|F_{A_p}(\alpha)|^2\) is at least \(\vartheta^2|F(\alpha)|^2\), by Jensen **pointwise**. Independently split the surviving roots into two true roles, with signed polynomials \(F_+,F_-\). Conditional on \(A_p\) the mean real part of \(F_+\overline{F_-}\) is \((|F_{A_p}|^2-\sum_{x\in A_p}|u_x|^2)/4\). On the original high band \(|F|\ge\lambda n\), \(\lambda^4 n\ge n^{\delta-o(1)}\), so this bank/coin mean real part is \(\gg \vartheta^2\lambda^2 n^2\).
+
+Form the genuine first-row two-role chord sums \(S_g\), with \(\sum_gS_g=F_+\overline{F_-}\). Freeze the original positive pads \(H_g=\max(N_g,\lceil n^2/p\rceil)\) before any Fourier test; \(N_g\) may be the full untrimmed physical row count (dominating this subset). Their sum is \(O(n^2)\), their minimum is \(\gg n\), and the typical root-score second moment gives \(H_g\le n^{1+o(1)}\). Row Cauchy per sample, then Jensen over the bank and masks, give
+\[
+ \mathbb E_{p,\text{coins}}\sum_g |S_g(\alpha)|^2/(n^2H_g)
+       \gg \vartheta^4\lambda^4
+\]
+at every band point. Delete the exact-zero chord-difference part at cost \(\le n^{-1+o(1)}\): the full unweighted exact fourth moment is \(O(Dn^2)\), independent of how many zero chord differences lie in an individual row. This is strictly below the displayed lower for fixed \(\delta>0\). Optional additional row degeneracies may be removed only if their own upper has this scale. Integrate against the *original* uniform band measure and freeze one simultaneous set of masks/roles for which the lower holds. By full-circle Parseval on the sum over \(p\), the bounded number of divisors \(p\mid t\ne0\), and \(\vartheta^{-1}=n^{o(1)}\), the retained positive true ordered same-\(t\) corpus is \(\ge n^{5+\delta-o(1)}\). The signed coefficient is majorized by the actual positive row weight \(1/(n^2H_g)\); we are not independently granting arbitrary phases after applying a positive count. A nonzero-\(t\) two-role record here has four distinct roots: same-role repetition forces its other chord endpoint to repeat by score injectivity and hence \(t=0\), and the opposite roles are disjoint. If only raw count is needed, an alternative shorter proof is to average exact eight-root tuples through these masks before the one-prime nonnegative subgroup projector in the preceding theorem.
+
+### An independent, *simultaneously* globally injective switched support
+
+For each second-bank \(q\), generate an independent signed-root/signed-score clean mask \(B_q\) by the same procedure on \(A\), independently of all first-stage frozen sets/roles. For any fixed four distinct physical roots, all but \(O(n/K)+O(1)\) candidate \(q\)'s make all four admissible and put them in four **distinct** classes of each signed partition; any cross-pair equality has only \(O(1)\) available divisors. At such a \(q\) the four selection events are independent (different random class draws in both partitions); each root has probability at least \(1/(2K^2)\). Thus averaged over the whole \(q\) bank and coins the four-root survival probability is \(\gg K^{-8}\), uniformly for every already fixed original four-root record.
+
+For each fixed first-stage \(p,t\), let \(a\) be its actual nonnegative weighted record mass or its raw mass, and \(a_{q,j}\) the surviving masses by the upper pair score \(j\bmod q\) after masking by \(B_q\). The preceding four-root bound, then Cauchy/Jensen over \(q,j\) and the coins, imply
+\[
+ \mathbb E\sum_{q,j} a_{q,j}^2
+ \ \ge\  (N_q/q_{\max})\,\Omega(K^{-16})a^2 .
+\]
+Hence there is a single frozen family \(B_q\), shared across *all* \(p,t\), for which the resulting actual raw corpus on \(A_p\cap B_q\) has size \(\ge n^{5+\delta-o(1)}\). The previous bounded-attachment fifth-scale estimates remove \(h=0,\ p\mid h,\ q\mid t\) and repeated actual roots. If the transverse record representation needs its own honest split, now split each \(B_q\) randomly into two true roles. Each retained eight-root actual tuple has a fixed positive probability to place each of its four physical binary pairs across opposite \(q\)-roles, because all eight roots are distinct. Freeze the roles attaining this average. The two roots of a binary pair can be sorted into the needed order separately for the two source tests; this changes only bounded order multiplicity. Every corner of the resulting marked rectangle therefore uses an actual pair split in both first and second native supports. The pad charges at the second bank are again comparable to \(n\) up to subpowers; introducing them in an operator still requires using that operator's own normalizing prefactor.
+
+For the fixed \((p,q,C,D_0,h\ne0)\) common-translate list, one may take all such paired-score vertices from the *single* doubly clean source \(A_p\cap B_q\), with the two role eligibility tests on each pair. The source still includes the lower just proved and costs at most the previous full-list raw upper; each \(h\ne0\) attaches to boundedly many \(q\). Thus the complete-score-graph extraction may keep all original distinguished clique vertices on this same globally injective source. It is not asserted that alternative edge witnesses selected in an unmasked one-prime graph survive this exact double mask. An application that needs such surviving alternatives must prove their own two-prime source comparison.
