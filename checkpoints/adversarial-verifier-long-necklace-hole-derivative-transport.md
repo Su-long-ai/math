@@ -273,3 +273,202 @@ This is a real dichotomy that the local two-book formulation alone does not
 show.
 
 No scalar-eighth closure is claimed.
+
+
+---
+
+## 6. Target-scale theorem for a compressed exact hole-derivative menu
+
+The normalized code is
+\[
+(z;h_1,\ldots,h_{\ell-1};g_1,\ldots,g_{\ell-1}),
+\qquad
+h_0=g_0=0.
+\]
+
+Recall
+\[
+H_i=h_{i+1}-h_i,
+\qquad
+G_i=g_i-g_{i-1},
+\]
+with cyclic indices, and
+\[
+G_i=H_{i+1}-\delta_i,
+\qquad
+\delta_i:=\eta_i-\eta_{i+1}.
+\tag{10}
+\]
+
+Fix one exact integer menu
+\[
+\mathcal D,
+\qquad
+|\mathcal D|=K,
+\]
+and count only private codes in the hard dyad for which
+\[
+\delta_i\in\mathcal D
+\qquad
+\text{for every }i.
+\]
+
+### Encoding
+
+Choose the canonical first-shore actual root roster
+\[
+(a_0,\ldots,a_{\ell-1}).
+\]
+This fixes every \(h_i\) and \(H_i\).
+
+Choose the first represented cycle mark
+\[
+z=d_0.
+\]
+By endpoint privacy,
+\[
+z\in\mathcal B(a_1,a_0).
+\tag{11}
+\]
+
+Finally choose the derivative word
+\[
+(\delta_0,\ldots,\delta_{\ell-1})
+\in\mathcal D^\ell.
+\]
+
+Equation (10) fixes all \(G_i\). Since \(g_0=0\), the recurrence
+\[
+g_i=g_{i-1}+G_i
+\]
+fixes every \(g_i\).
+
+Therefore
+\[
+\boxed{
+\text{X-root roster}
++
+z
++
+\text{hole-derivative word}
+\Longrightarrow
+\text{the entire normalized code}.
+}
+\tag{12}
+\]
+
+Invalid derivative words, noncyclic words and words with no genuine
+second-shore lift are simply discarded. Thus using all \(K^\ell\) words is
+a valid upper bound.
+
+### Sum over the first rooted book
+
+The rooted-book trace note proves
+\[
+B_{a',a}
+\le
+R_{P(a')-P(a)}
+\]
+and
+\[
+\sum_{a\ne b}
+R_{P(a)-P(b)}
+\le
+M^{o(1)}n^4.
+\tag{13}
+\]
+
+Hence
+\[
+\begin{aligned}
+\mathcal I_{\ell,\mathcal D}^{\rm priv}(U)
+&\le
+K^\ell
+\sum_{a_0,\ldots,a_{\ell-1}}
+B_{a_1,a_0}\\
+&=
+K^\ell n^{\ell-2}
+\sum_{a_0,a_1}B_{a_1,a_0}\\
+&\le
+\boxed{
+M^{o(1)}K^\ell n^{\ell+2}.
+}
+\tag{14}
+\end{aligned}
+\]
+
+This bound counts distinct normalized codes across **all scalar values in the
+dyad**, exactly as \(\mathcal I_\ell(U)\) does. The scalar level is not
+silently fixed: once a code and one genuine base lift are given, the original
+induced-necklace recovery determines \(t\).
+
+## 7. Exact menu threshold for the target budget
+
+The required private-necklace target is
+\[
+\mathcal I_\ell(U)
+\ll
+M^{o(1)}
+n^3(U/n)^{2\ell-2}.
+\tag{15}
+\]
+
+The compressed derivative sector (14) is therefore completely paid whenever
+\[
+K^\ell n^{\ell+2}
+\le
+n^3(U/n)^{2\ell-2},
+\]
+that is
+\[
+\boxed{
+K
+\le
+U^{\,2-2/\ell}\,
+n^{\,3/\ell-3}.
+}
+\tag{16}
+\]
+
+At the critical high dyad
+\[
+U\asymp n^2,
+\]
+this becomes the especially clean threshold
+\[
+\boxed{
+K\le n^{1-1/\ell}.
+}
+\tag{17}
+\]
+
+Examples:
+
+- \(\ell=3\): \(K\le n^{2/3}\);
+- \(\ell=4\): \(K\le n^{3/4}\);
+- large fixed \(\ell\): \(K\le n^{1-o(1)}\).
+
+Thus the unresolved long branch may now be assumed to have a genuinely broad
+exact hole-derivative word beyond (16).
+
+This is stronger than merely saying the hole values themselves are broad:
+the invariant object is their **cyclic derivative**, which is exactly what
+couples the two physical shore secant streams.
+
+## 8. Updated dichotomy
+
+For every fixed long length \(2\ell\), the private branch splits into:
+
+1. **compressed derivative:** all \(\delta_i\) lie in an exact menu of size
+   at most (16); this sector is target-scale by (14);
+2. **broad derivative:** the code mass necessarily uses a larger exact menu
+   of values
+   \[
+   \delta=H_{i+1}-G_i
+   \]
+   formed from two genuine cubic secants while both adjacent hole values are
+   outside the full difference support.
+
+The second branch is the correct next arithmetic inverse target.
+
+No signed character, extra prime or synthetic root has been introduced.
