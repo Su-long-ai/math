@@ -626,3 +626,145 @@ Updated verifier ledger:
   **FALSE**;
 - paired B09/cofactor/voltage relation may distinguish the zero mode:
   **STILL OPEN and must be proved as a nonseparable operator statement**.
+
+
+---
+
+## 10. Even the complete opposite paired-B09 quotient phase is blind to the exact lift
+
+The previous sections rule out the native A01 ((\gamma,\chi)) pair and
+the individual record Jacobi colours as replacements for the missing
+exact-shift Fourier variable.  One could still hope that the **complete**
+opposite B09 phase package on the eight-root covariance atom,
+[
+(lambda_+,mu_+,	heta_+;lambda_-,mu_-,	heta_-),
+qquad 	heta_pm=lambda_pm/mu_pm,
+]
+distinguishes exact lifts.
+
+It does not.
+
+Take again
+[
+P(X)=X^3,qquad p=47.
+]
+
+Use the two physical records
+[
+q=q_{2,44}=(2,44,6,31),
+]
+[
+d=q_{7,21}=(7,21,46,37).
+]
+
+Their eight physical roots are pairwise distinct and nonzero.  Both records
+have the same exact nonzero level
+[
+oxed{
+t=-55601=-1183p.
+}
+]
+
+Their original rows are
+[
+g(q)=35,qquad g(d)=12,
+]
+and their genuine three-codes are
+[
+mathfrak c(q)=(1,28,41),
+qquad
+mathfrak c(d)=(1,24,10).
+]
+
+Hence in either covariance orientation
+[
+oxed{
+	au=0,qquad W_square=17.
+}
+]
+
+For the orientation (q	o d), the literal outer exact score shift is
+[
+oxed{
+Delta T
+=
+50996-29799
+=
+21197
+=
+451p.
+}
+]
+
+Using the exact physical B09 formulas from
+`notes/c04-single-character-quotient-holonomy.md`,
+the two opposite crossed transitions have
+[
+oxed{
+(lambda_+,mu_+,	heta_+)
+=
+(28,31,10),
+}
+]
+[
+oxed{
+(lambda_-,mu_-,	heta_-)
+=
+(14,24,28).
+}
+]
+
+Now reverse the covariance orientation, (d	o q).  Then
+[
+oxed{
+Delta T=-21197=-451p,
+}
+]
+while a direct evaluation gives **the same complete phase package**
+[
+oxed{
+(lambda_+,mu_+,	heta_+;lambda_-,mu_-,	heta_-)
+=
+(28,31,10;14,24,28).
+}
+]
+
+Thus the full local label tuple
+[
+oxed{
+(	au,W_square,
+lambda_+,mu_+,	heta_+,
+lambda_-,mu_-,	heta_-)
+}
+]
+is pointwise identical for two fully physical endpoint-disjoint covariance
+atoms whose exact outer shifts are opposite nonzero multiples of (p).
+
+This proves the stronger no-go
+[
+oxed{
+	ext{complete local paired-B09 quotient data}
+
+otRightarrow
+	ext{exact-}Delta T	ext{ resolution}.
+}
+]
+
+In particular, the B09 quotient phase remains useful for row/cofactor
+cancellation and multi-edge holonomy, but it cannot itself be identified
+with the auxiliary exact-shift frequency (eta).
+
+The only surviving zero-mode mechanisms are therefore genuinely
+**nonlocal/multi-edge**:
+
+1. literal B04 graph/path voltage after a legitimate two-port or path
+   extraction;
+2. a root-private cycle/theta relation;
+3. a structural inverse for coherent exact-shift synthesis;
+4. an exact integer-lift observable not determined by the local modular
+   covariance phase package.
+
+The paired-B09 regression is included in
+`experiments/c08_a01_gamma_chi_exact_shift_blindness.py` and ends with
+[
+	exttt{paired\_b09\_quotient\_exact\_shift\_blindness=PASS}.
