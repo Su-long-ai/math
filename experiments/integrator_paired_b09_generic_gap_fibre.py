@@ -60,7 +60,16 @@ expected = (
 )
 assert sp.factor(Qexc-expected) == 0
 
+# Even the apparent C=0 paired-phase resonance remains finite:
+# after S=-(r+rx), the quartic F becomes a genuine quadratic in j.
+Fexc = sp.factor(F.subs(l, -r-rx-j))
+expected_Fexc = (r+rx)**2 * (
+    3*j**2 + 6*j*rx + 3*kappa + r**2 + 4*r*rx + 4*rx**2
+)
+assert sp.factor(Fexc-expected_Fexc) == 0
+
 print("paired_b09_F_degree4=PASS")
 print("paired_b09_G_degree6=PASS")
 print("paired_b09_proper_exceptional_locus=PASS")
 print("paired_b09_denominator_resonance=PASS")
+print("paired_b09_denominator_fibre_le4=PASS")
