@@ -17,7 +17,7 @@ function run(){
       B=m((a-x)*Q(b,y)-(b-y)*Q(a,x)), N=m(Q(a,b)-g*r*I(m(j*j))),
       A=m(P(a)-P(x));
     if(!j||!r||!h||!g||!d||g===d||!B||!N||!A)return null;
-    const Q0=m(j*I(g)*A*N*I(B)), H=m((a-x)*(g-d)*I(h)),
+    const Q0=m(m(m(j*I(g))*A)*m(N*I(B))), H=m((a-x)*(g-d)*I(h)),
       ang=2*Math.PI*(sgn*xi*H/p+chi*log[Q0]/(p-1));
     return [Math.cos(ang),Math.sin(ang)];
   };
