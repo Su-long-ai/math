@@ -103,18 +103,16 @@ without factorizing them into source/target gauges. A valid alternative is an
 arithmetic inverse showing that near-correlation of the two phases forces an
 already-paid characteristic-zero carrier.
 
-### S2 — fixed-outer broad-label arithmetic inverse
+### S2 — physical rank-drop classification for the fixed-outer center map
 
-On a boundary fixing the two actual outer records, use simultaneous breadth
-in
-
-\[
-(S(r),Z(W_r),Q(W_r))
-\]
-
-to force either a paid characteristic-zero carrier or a strict mixed
-operator gain. The exact score is now available; the missing theorem is a
-relation, not another coordinate.
+The legitimate native state \((\tau,Z,Q)\) already contains the center score
+\(C\), and the map \((X,j_1,j_2)\mapsto(C,Z,Q)\) is generically finite.
+Therefore the generic broad-label center codegree is paid. The live task is
+only the bounded-degree Jacobian critical locus \(\mathfrak J=0\), plus the
+standard denominator/role-degenerate charts. Prove that polynomial physical
+mass cannot concentrate there, or charge a rich critical component to an
+already-paid characteristic-zero carrier; do not lift a modular critical
+equation to an integer equation for free.
 
 ### S3 — old-prime effective-rank theorem
 
