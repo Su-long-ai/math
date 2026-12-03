@@ -260,6 +260,71 @@ sum_i(K_i,L_i)=0
 is automatic telescoping.  It is not new holonomy.  A short-menu supplier
 for one turn, or a genuine multi-turn operator estimate, is still needed.
 
+
+
+### B9. Cyclic hole-derivative compression removes one full menu factor
+
+Commit `de1e9c51088ee4e98fd3e0dc3c1b687cf9399653`.
+
+For the genuine witness stream (R_j=P(v_j)-P(u_j)),
+[
+z=-R_0,qquad
+H_i=R_{2i+1}-R_{2i},qquad
+G_i=R_{2i-1}-R_{2i}.
+]
+The true missing score at turn (i) is
+[
+eta_i=R_{2i}-R_{2i-1}-R_{2i+1}
+otin V,
+]
+and its cyclic derivative is
+[
+delta_i=eta_i-eta_{i+1}=H_{i+1}-G_i.
+]
+Because this is an exact cyclic derivative,
+[
+sum_idelta_i=0.
+]
+
+Hence one canonical actual (X)-root roster, one represented center (zin V),
+and only the first (ell-1) derivative values determine the entire normalized
+code.  If the successive exact derivative menus have sizes
+(K_0,ldots,K_{ell-2}), then
+[
+mathcal I_{ell,mathrm{menus}}^{m priv}(U)
+ll
+M^{o(1)}n^{ell+2}prod_{i=0}^{ell-2}K_i.
+]
+
+For one global exact derivative set (mathcal D), define
+[
+Z_ell(mathcal D)
+=
+#{(delta_0,ldots,delta_{ell-1})inmathcal D^ell:
+sum_idelta_i=0}.
+]
+Then
+[
+mathcal I_{ell,mathcal D}^{m priv}(U)
+ll
+M^{o(1)}n^{ell+2}Z_ell(mathcal D)
+le
+M^{o(1)}n^{ell+2}|mathcal D|^{ell-1}.
+]
+
+Writing (d=U/n), the whole compressed sector is therefore target-scale as
+soon as
+[
+oxed{|mathcal D|le d^2/n=U^2/n^3.}
+]
+This threshold is independent of (ell).  The surviving broad derivative
+branch must also be additively rich in the exact zero-sum pattern above; mere
+support breadth is no longer the sharp residual.
+
+Do not identify this score-level hole derivative with C02's raw ordinary
+defect (h-h').
+
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
