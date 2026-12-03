@@ -1,45 +1,219 @@
-# Adversarial verifier — exact degree-\((1,2,3)\) witness moments are still not a long-necklace terminal
+# Adversarial verifier — exact witness moments determine the normalized code; the \(C_6\) high-dyad sector is paid
 
-**Status:** exactification is legal when the cycle entropy pays the \(q^2\) residue cost, but even full exact first/second/cubic witness moments plus standard moment-curve restriction remain above the target. The holes/books/translated-roster geometry is still essential.
+**Status:** CORRECTED theorem.  
+**Correction:** an earlier version of this checkpoint incorrectly paid two
+extra anchor seeds \(a_0,b_0\). The normalized induced-necklace code is
+already determined by the actual complementary witness stream. The corrected
+count is \(M^{o(1)}n^{4k-6}\), not \(M^{o(1)}n^{4k-4}\).
 
-Assume a private exact-\(2k\) necklace, \(k\ge3\), has actual complementary
-witness roots
+This correction materially improves the first long case \(k=3\).
+
+---
+
+## 1. Literal code and actual witness records
+
+Orient the normalized induced \(2k\)-cycle exactly as in the repository:
 \[
-(u_0,v_0),\ldots,(u_{2k-1},v_{2k-1})\in A^2
+X_iY_i,\qquad X_iY_{i-1},
+\qquad i\pmod k,
 \]
-and that the post-extraction modulus is large enough to turn the two modular
-relations into exact integer equalities.
-
-Together with the already exact cubic closure, the witness stream satisfies
+and keep
 \[
-\sum_{j=0}^{2k-1}(-1)^j(u_j^r-v_j^r)=0
-\qquad(r=1,2,3),
+z=t-X_0+Y_0,\qquad
+h_i=X_i-X_0,\qquad
+g_i=Y_i-Y_0,
+\qquad h_0=g_0=0.
 \tag{1}
 \]
-after the fixed depressed cubic linear term is removed using the \(r=1\)
-identity.
 
-## 1. Equation (1) is exactly a cubic Vinogradov moment system
-
-Move all positive-sign variables to the left and all negative-sign variables
-to the right.
-
-For each degree \(r=1,2,3\),
+The endpoint-private physical edge records are
 \[
-\sum_{\substack{j\ {\rm even}}}u_j^r
-+
-\sum_{\substack{j\ {\rm odd}}}v_j^r
-=
-\sum_{\substack{j\ {\rm even}}}v_j^r
-+
-\sum_{\substack{j\ {\rm odd}}}u_j^r.
+e_{2i}=(a_i,b_i,v_{2i},u_{2i}),
+\qquad
+e_{2i+1}=(a_{i+1},b_i,v_{2i+1},u_{2i+1}),
 \tag{2}
 \]
+all at the same exact level \(t\).
 
-Each side has exactly \(2k\) actual roots.
+Put
+\[
+X_i=P(a_i),\qquad Y_i=P(b_i),
+\]
+and define the **actual witness score difference**
+\[
+\boxed{
+R_j:=P(v_j)-P(u_j).
+}
+\tag{3}
+\]
 
-Therefore the number of possible exact witness streams is the cubic
-moment-curve energy
+The level equation
+\[
+D(e_j)=t
+\]
+is
+\[
+X-Y-R_j=t
+\]
+for the corresponding graph anchors \(X,Y\). Therefore
+\[
+X_i-Y_i=t+R_{2i},
+\tag{4}
+\]
+\[
+X_{i+1}-Y_i=t+R_{2i+1}.
+\tag{5}
+\]
+
+---
+
+## 2. The normalized code is a deterministic image of the witness score word
+
+From (1) and (4),
+\[
+\boxed{
+z=t-X_0+Y_0=-R_0.
+}
+\tag{6}
+\]
+
+The left-shore increment is
+\[
+H_i:=X_{i+1}-X_i.
+\]
+Subtracting (4) from (5),
+\[
+\boxed{
+H_i=R_{2i+1}-R_{2i}.
+}
+\tag{7}
+\]
+
+Hence
+\[
+\boxed{
+h_i
+=
+\sum_{j=0}^{i-1}(R_{2j+1}-R_{2j}).
+}
+\tag{8}
+\]
+
+For the right shore,
+\[
+G_i:=Y_i-Y_{i-1}.
+\]
+Use
+\[
+X_i-Y_{i-1}=t+R_{2i-1}
+\]
+and (4):
+\[
+\boxed{
+G_i=R_{2i-1}-R_{2i}.
+}
+\tag{9}
+\]
+
+Therefore
+\[
+\boxed{
+g_i
+=
+\sum_{j=1}^{i}(R_{2j-1}-R_{2j}).
+}
+\tag{10}
+\]
+
+Equations (6), (8), (10) prove the exact factorization
+\[
+\boxed{
+(R_0,\ldots,R_{2k-1})
+\Longrightarrow
+(z;h_1,\ldots,h_{k-1};g_1,\ldots,g_{k-1}).
+}
+\tag{11}
+\]
+
+No anchor root seed is required.
+
+Equivalently, the represented cycle marks themselves are
+\[
+c_i=t-X_i+Y_i=-R_{2i},
+\tag{12}
+\]
+\[
+c_i-H_i=-R_{2i+1},
+\tag{13}
+\]
+so the literal code is visibly a quotient of the true witness-score word.
+
+Different witness streams may map to the same normalized code; that only
+helps an upper bound:
+\[
+\#\{\text{codes}\}
+\le
+\#\{\text{admissible witness streams}\}.
+\tag{14}
+\]
+
+---
+
+## 3. The hole-derivative identity is also witness-only
+
+The genuine missing corner is
+\[
+\eta_i=c_i-H_i-G_i.
+\]
+Using (7), (9), (12),
+\[
+\boxed{
+\eta_i
+=
+R_{2i}-R_{2i-1}-R_{2i+1}.
+}
+\tag{15}
+\]
+
+Thus
+\[
+\delta_i:=\eta_i-\eta_{i+1}
+\]
+equals
+\[
+\boxed{
+\delta_i
+=
+R_{2i}-R_{2i-1}-R_{2i+2}+R_{2i+3}.
+}
+\tag{16}
+\]
+
+This agrees identically with the previously proved transport
+\[
+\delta_i=H_{i+1}-G_i.
+\]
+
+So the broad/compressed hole-derivative dichotomy is itself a statement
+about the same physical witness-score stream.
+
+---
+
+## 4. Exact degree-\((1,2,3)\) moments give a cubic Vinogradov system
+
+Suppose a post-extraction modulus is large enough to exactify the genuine
+degree-one and degree-two witness congruences.
+
+Together with the always-exact cubic closure, the actual witness roots obey
+\[
+\sum_{j=0}^{2k-1}(-1)^j(u_j^r-v_j^r)=0
+\qquad(r=1,2,3).
+\tag{17}
+\]
+
+Move positive-sign variables to one side and negative-sign variables to the
+other. Each side contains exactly \(2k\) actual roots. Therefore the number
+of ordered witness streams is the cubic Vinogradov moment
 \[
 J_{2k,3}(A)
 =
@@ -49,234 +223,178 @@ J_{2k,3}(A)
 e(\alpha_1a+\alpha_2a^2+\alpha_3a^3)
 \right|^{4k}
 d\alpha.
-\tag{3}
+\tag{18}
 \]
 
-## 2. Standard restriction gives \(M^{o(1)}n^{4k-6}\)
-
-The same weighted cubic moment-curve restriction already used in the
-repository gives the critical twelfth-moment bound
+The repository's cubic moment-curve restriction gives the critical
+twelfth-moment estimate
 \[
 \int_{\mathbb T^3}|F(\alpha)|^{12}\,d\alpha
 \ll
 M^{o(1)}n^6.
-\tag{4}
+\tag{19}
 \]
 
-Since
-\[
-|F(\alpha)|\le n,
-\]
-for every fixed \(k\ge3\),
+Since \(|F|\le n\), for every fixed \(k\ge3\),
 \[
 \boxed{
 J_{2k,3}(A)
 \ll
 M^{o(1)}n^{4k-6}.
 }
-\tag{5}
+\tag{20}
 \]
 
-For \(k=3\), this is the critical \(n^6\) bound; for larger \(k\), it is the
-critical-moment estimate followed by trivial \(L^\infty\) interpolation.
-
-This already incorporates all three exact witness moments. There is no
-further generic moment-curve saving available from (1) alone.
-
-## 3. Two anchor seeds reconstruct the whole anchor score rosters
-
-Write the genuine necklace edge records as
-\[
-e_{2i}=(a_i,b_i,v_{2i},u_{2i}),
-\qquad
-e_{2i+1}=(a_{i+1},b_i,v_{2i+1},u_{2i+1}),
-\]
-all on the same exact scalar level \(t\).
-
-Put
-\[
-R_j=P(v_j)-P(u_j).
-\]
-The level equation gives
-\[
-P(a_i)-P(b_i)=t+R_{2i},
-\]
-\[
-P(a_{i+1})-P(b_i)=t+R_{2i+1}.
-\]
-
-Subtracting cancels \(t\):
+By (11)--(14),
 \[
 \boxed{
-P(a_{i+1})-P(a_i)
-=
-R_{2i+1}-R_{2i}.
-}
-\tag{6}
-\]
-
-Likewise,
-\[
-\boxed{
-P(b_{i+1})-P(b_i)
-=
-R_{2i+1}-R_{2i+2}.
-}
-\tag{7}
-\]
-
-Hence the exact witness stream fixes all score increments on both anchor
-rosters.
-
-After choosing one actual root
-\[
-a_0\in A
-\]
-and one actual root
-\[
-b_0\in A,
-\]
-equations (6)--(7) determine every anchor score.
-
-A fixed cubic score has \(O_P(1)\) integer preimages, so for fixed \(k\) the
-whole pair of root rosters has only \(O_{P,k}(1)\) lifts.
-
-Finally
-\[
-t
-=
-P(a_0)-P(b_0)-R_0
-\tag{8}
-\]
-is determined as well.
-
-Therefore
-\[
-\boxed{
-\text{exact witness stream}
-+
-(a_0,b_0)
-\Longrightarrow
-O_{P,k}(1)\text{ decorated physical necklaces}.
-}
-\tag{9}
-\]
-
-## 4. The resulting bound is still above target
-
-Combining (5) and (9),
-\[
-\boxed{
-\mathcal N_{k}^{\rm exact\ moments}
+\mathcal I_{k}^{\rm exact\ witness}(U)
 \ll
-M^{o(1)}n^{4k-4}.
+M^{o(1)}n^{4k-6}.
 }
-\tag{10}
+\tag{21}
 \]
 
-The required normalized code budget is
+This is the corrected code bound.
+
+---
+
+## 5. Exact target threshold
+
+The required code budget is
 \[
+\mathcal I_k(U)
+\ll
+M^{o(1)}
 n^3(U/n)^{2k-2}.
-\tag{11}
+\tag{22}
 \]
 
 Write
 \[
-d=U/n.
+d:=U/n.
 \]
-For (10) to imply (11) one would need
+The exact-moment sector is target-scale whenever
 \[
-n^{4k-4}
+n^{4k-6}
 \le
 n^3d^{2k-2},
 \]
-or
+that is
 \[
 \boxed{
 d
 \ge
-n^{(4k-7)/(2k-2)}.
+n^{(4k-9)/(2k-2)}.
 }
-\tag{12}
+\tag{23}
 \]
 
-For every \(k\ge3\),
-\[
-\frac{4k-7}{2k-2}>1.
-\]
-
-In the natural hard range
-\[
-U\lesssim n^2,
-\qquad
-d\lesssim n,
-\]
-condition (12) is impossible.
-
-At the top scale \(U\asymp n^2\), the exact-moment upper is
-\[
-n^{4k-4}
-\]
-against target
-\[
-n^{2k+1}.
-\]
-The gap is
-\[
-\boxed{n^{2k-5}.}
-\tag{13}
-\]
-
-Already at the first long case \(k=3\), exact moments remain one full power
-of \(n\) above target.
-
-## 5. What the large-word theorem is still good for
-
-This is not a no-go for the post-extraction large-modulus idea.
-
-Exactifying (1) can be useful **after** another physical reduction has already
-removed the missing \(n^{2k-5}\) degrees of freedom.
-
-What fails is the shortcut
+Equivalently,
 \[
 \boxed{
-\text{large }q
-\to
-\text{exact three moments}
-\to
-\text{generic VMVT}
-\to
-\text{target}.
+U
+\ge
+n^{\,1+(4k-9)/(2k-2)}.
 }
+\tag{24}
 \]
 
-The remaining savings must come from information excluded from (3):
+### First long case: \(C_6\), \(k=3\)
 
-- full-support missing corners;
-- two translated anchor rosters;
-- two-shore high rooted-book products;
-- the exact hole-derivative word;
-- endpoint-private witness placement;
-- a variable-horizontal cubic-wheel theorem.
+Equation (23) becomes
+\[
+d\ge n^{3/4},
+\]
+or
+\[
+\boxed{
+U\ge n^{7/4+o(1)}.
+}
+\tag{25}
+\]
 
-## 6. Verifier verdict
+Therefore:
 
-**SURVIVES**
+> **Exact-moment \(C_6\) terminal.**  
+> On every private \(C_6\) hard dyad with
+> \[
+> U\ge n^{7/4+o(1)},
+> \]
+> once the true degree-one and degree-two witness moments have been
+> exactified, the normalized code budget is paid by the cubic moment-curve
+> theorem.
 
-- post-extraction arbitrary large finite-group word selection;
-- exactification of degree-one/two moments when \(q\) exceeds their integer
-  widths and the \(q^2\) entropy cost is paid;
-- exact cubic witness closure;
-- standard cubic moment-curve restriction.
+At the top critical scale \(U\asymp n^2\),
+\[
+n^{4k-6}=n^6
+\]
+for \(k=3\), while the target is
+\[
+n^3(n^2/n)^4=n^7.
+\]
+So the terminal has a full spare factor \(n\).
 
-**FALSE TERMINAL**
+### Longer fixed necklaces
 
-- exact moments plus generic VMVT alone close the long private necklace.
+For \(k=4\),
+\[
+\frac{4k-9}{2k-2}
+=
+\frac76>1.
+\]
+For every \(k\ge4\), the exponent in (23) is \(>1\).
 
-**LIVE COMPOSITION**
+In the standard nonzero cubic-difference hard range
+\[
+U\le M^{o(1)}n^2,
+\]
+generic exact moments alone therefore do not pay the target for \(k\ge4\).
 
-Use exact moments only after the broad hole-derivative / high-book physical
-carrier has been reduced, or prove a moment theorem that explicitly uses
-those missing-corner and translated-roster restrictions.
+So the correction closes a real \(C_6\) sector but does **not** trivialize
+the general long branch.
+
+---
+
+## 6. Relation to the large-word extraction
+
+The post-extraction large finite-group theorem is useful exactly as follows.
+
+If the retained cycle entropy allows a modulus \(q\) large enough that the
+actual integer widths of
+\[
+\sum(-1)^j(u_j-v_j)
+\]
+and
+\[
+\sum(-1)^j(u_j^2-v_j^2)
+\]
+are smaller than \(q\), then the selected zero residue word becomes the exact
+system (17).
+
+The \(q^2\) selection price must still be paid before using (21).
+
+Nothing in this checkpoint makes a small-\(q\) congruence exact for free.
+
+---
+
+## 7. What remains after the correction
+
+The unresolved long branch can now be split more sharply:
+
+1. **compressed exact hole derivative:** paid by
+   \[
+   \mathcal I_{k,\mathcal D}^{\rm priv}(U)
+   \ll
+   M^{o(1)}|\mathcal D|^k n^{k+2};
+   \]
+2. **exact-moment \(C_6\), \(U\ge n^{7/4+o(1)}\):** paid by (21);
+3. **remaining broad-derivative / nonexact or \(k\ge4\) branch:** still
+   requires the full missing-corner, high-book, translated-roster or
+   variable-horizontal geometry.
+
+The witness-score factorization (11) should be retained in every successor:
+the normalized code positions are not independent variables once the true
+endpoint-private witness stream is known.
 
 No scalar-eighth closure is claimed.
