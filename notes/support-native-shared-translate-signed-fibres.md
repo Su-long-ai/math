@@ -1,6 +1,6 @@
 # Native shared-translate comparison graph: bounded genuine signed-label fibres, and exact dual-prime switch
 
-**Scope.** This proves a two-port, fixed-source result on the actual [shared-translate graph](https://github.com/Su-long-ai/math/blob/ddd7ded9782c2211ebfff0947304705ac2f75e0f/notes/support-native-translated-score-clique.md) (see the commit if the checkpoint path moves). It retains the original directed B09 character including its row gauge. It is not a deduction from the single-port theorem: fixing just the two source ports and a relative label does not, in general, prescribe either of the unknown target ports. The key additional equations come from the two actual shared score planes. The unrestricted scalar moment remains **OPEN**.
+**Scope.** This proves a two-port, fixed-source result on the actual [shared-translate graph](https://github.com/Su-long-ai/math/commit/ddd7ded9782c2211ebfff0947304705ac2f75e0f). It retains the original directed B09 character including its row gauge. It is not a deduction from the single-port theorem: fixing just the two source ports and a relative label does not, in general, prescribe either of the unknown target ports. The key additional equations come from the two actual shared score planes. The unrestricted scalar moment remains **OPEN**.
 
 ## 1. Exact graph transport, including both Fourier axes
 
