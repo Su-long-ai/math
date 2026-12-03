@@ -29,8 +29,11 @@ projection.  Then, already on **one** physical port, the fixed translated
 one-port correspondence must have a two-dimensional component on which its
 label-hypersurface normal is shared.
 
-Using the exact source-varying one-port formulas, this forces the two source
-chords to be identical, except for a finite rooted reflection-resonance menu.
+Using the exact source-varying one-port formulas, this forces each port into
+one of only two algebraic possibilities: the literal port diagonal or a
+reflection reparameterization.  The reflection possibility by itself fixes
+only a bounded q-root-residue menu; it is **not** paid by root privacy alone.
+The second companion port is what removes it on a two-dimensional component.
 
 More precisely, for one fixed physical target chord
 
@@ -73,13 +76,17 @@ The only second affine reparameterization possibility forces
 \boxed{
 X+Y=2r,
 \qquad
-(X-r)^2=z(z-r),
+(X-r)^2=z(z-r).
 }
 \]
 
-so \(X\) belongs to a fixed menu of at most two roots for the fixed target
-chord.  On a globally root-private synchronized book, such a fixed-root menu
-contains only \(O(1)\) center records and cannot support a power family.
+This is only a bounded **residue** menu for one port and is not, by itself,
+a physical-count bound.  However a full two-dimensional Branch-A component
+must also leave one free parameter on the companion port.  Applying the same
+one-port classification there forces either a companion diagonal or a second
+reflection.  The diagonal gives a zero-coordinate target lane; two
+reflections force the two target chords to be signed reflections of one
+another.  Both are outside the retained live tail.
 
 Therefore:
 
@@ -438,7 +445,7 @@ physical roots, so global root privacy removes this branch.
 
 ---
 
-## 6. The branch \(A=-1\) is only a finite rooted resonance
+## 6. The branch \(A=-1\) and why one port alone is not enough
 
 If
 
@@ -499,65 +506,182 @@ Using \(Y=2r-X\), exact simplification gives
 \tag{14}
 \]
 
-For one fixed target chord this is a quadratic equation in \(X\).
+For one fixed target chord this is a quadratic equation in the **field
+coordinate** \(X\).
 
-Therefore the whole reflected branch is supported on at most two physical
-center-root values \(X\).
+This proves that a source-dominant reflected one-port tangency cannot vary
+freely in \(X\), but it does **not** by itself bound the number of literal
+physical roots lifting one residue.  Root privacy must not be used as a
+residue-to-integer injectivity statement here.
 
-It cannot be a source-dominant two-dimensional component.
-
-On the globally root-private synchronized book, a fixed physical root occurs
-in at most one center record.  So the physical mass on (14) is \(O(1)\),
-before any further phase or score restriction.
+The reflected lane is removed only after the second companion port is used.
 
 ---
 
-## 7. Rooted phase-reduction exceptions are also paid
+## 7. A two-dimensional full Branch-A component would need two free ports
 
-The source-varying port curve theorem has an additional absolute-size menu
-of \(X\)-values where numerator/denominator cancellation can reduce the
-generic phase degree.
+Return to the full CP90 pair with fixed left and right target chords
 
-That menu contains only \(O_P(1)\) fixed physical roots per fixed target
-chord.
+\[
+d_L=(z_L,z_L-r_L),
+\qquad
+d_R=(z_R,z_R-r_R).
+\]
 
-Again, global strip root privacy allows at most \(O_P(1)\) retained center
-records on those rooted slices.
+Suppose a Branch-A component has two-dimensional endpoint projection on the
+live one-port-immersion charts.
 
-Thus the exceptional rooted menu cannot support a two-dimensional physical
-endpoint projection either.
+If the left port is diagonal, Section 5 already gives a complete shared
+physical source chord, which is the known root-private port-diagonal lane.
 
-The same applies to the already-separated local one-port degeneration
-\(J=0\), which remains on C08's local critical-locus ledger.
+So consider the only other generic possibility: the left port is reflected.
+Then
+
+\[
+X+Y=2r_L,
+\qquad
+(X-r_L)^2=z_L(z_L-r_L).
+\tag{15}
+\]
+
+The left free parameter is the source gap \(j_1\).
+
+For the **full** component still to have dimension two, the right fixed-label
+correspondence must contribute another free source-gap parameter.  On its
+live birational chart, Sections 2--6 apply verbatim to the right port.
+
+Thus the right port is either diagonal or reflected.
+
+### 7.1 Right port diagonal
+
+The right diagonal gives
+
+\[
+Y=X.
+\]
+
+Together with \(X+Y=2r_L\),
+
+\[
+X=Y=r_L.
+\]
+
+Insert this into the left residue relation in (15):
+
+\[
+0=z_L(z_L-r_L).
+\]
+
+Hence one endpoint of the fixed left target chord is zero.
+
+This is the already-separated zero-coordinate / denominator chart, not a
+live two-dimensional component.
+
+### 7.2 Right port reflected
+
+The right reflected branch gives
+
+\[
+X+Y=2r_R.
+\]
+
+Comparing with the left relation,
+
+\[
+\boxed{r_L=r_R=:r.}
+\tag{16}
+\]
+
+The two residue identities are then
+
+\[
+(X-r)^2=z_L(z_L-r)
+\]
+
+and
+
+\[
+(X-r)^2=z_R(z_R-r).
+\]
+
+Subtracting,
+
+\[
+\boxed{
+(z_L-z_R)(z_L+z_R-r)=0.
+}
+\tag{17}
+\]
+
+The literal target chords in the clean two-port word are distinct, so
+\(z_L\ne z_R\).  Therefore
+
+\[
+\boxed{
+z_L+z_R=r.
+}
+\tag{18}
+\]
+
+But then
+
+\[
+d_R
+=
+(z_R,z_R-r)
+=
+(r-z_L,-z_L),
+\]
+
+while
+
+\[
+d_L=(z_L,z_L-r).
+\]
+
+So the two fixed target chords are exactly signed reflections of one
+another.
+
+After the standard tail cleanup in depressed coordinates, all but
+\(O_P(1)\) physical roots have one sign.  A signed-reflection target pair
+cannot lie in the retained endpoint-disjoint one-sign tail.  The bounded
+initial sign exceptions remain on their existing baseline ledger.
+
+Hence the two-reflection case is also non-live.
 
 ---
 
 ## 8. Consequence for the full two-port Branch A
 
-Return to the full fixed-relative-output CP90 pair.
+On the generic one-port birational / nonzero-phase chart, every
+two-dimensional Branch-A endpoint component must therefore enter one of:
 
-If a Branch-A component has two-dimensional endpoint projection, then its
-projection to at least one one-port source correspondence must be
-source-dominant two-dimensional; otherwise the full component already has
-endpoint projection dimension at most one after the second port's fixed
-relative-label equations are imposed.
+1. a complete source-port diagonal;
+2. a zero-coordinate target lane;
+3. a signed-reflection target pair.
 
-Sections 2--7 show that every source-dominant one-port Branch-A component is
-either
+All three are already excluded from the retained live synchronized book.
 
-1. the complete-port diagonal, physically impossible by root privacy; or
-2. a finite rooted resonance, physically \(O_P(1)\).
+If a one-port projection is not source-dominant two-dimensional, then its
+image already has dimension at most one; imposing the second port cannot
+increase that endpoint dimension, so the component is on the existing
+terminal-curve ledger.
 
-Hence no unpaid two-dimensional endpoint component exists.
+The finite phase-reduction / \(J_LJ_R=0\) one-port charts are **not** folded
+into this argument; they remain exactly where C08 placed them, on the
+separate local-degeneration ledger.
 
 Therefore
 
 \[
 \boxed{
-\text{CP90 Branch A is completely paid on the live synchronized book.}
+\text{CP90 Branch A has no new live two-dimensional endpoint component.}
 }
-\tag{15}
+\tag{19}
 \]
+
+This closure uses both physical ports and does not assume residue-to-literal
+root injectivity.
 
 ---
 
