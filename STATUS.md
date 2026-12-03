@@ -1871,3 +1871,124 @@ E\ll |\mathcal R|+|\mathcal L|\sqrt{|\mathcal R|}.
 Thus a supercritical fan cannot repeatedly recycle one small pair of full labels; it must spread across many labels/directions. This theorem is integrated independently of C04 checkpoint 01, whose anchor-free single-label fibre specialization remains on audit hold.
 
 **Live integrator target:** construct a canonical or charged B03 direction/full-label assignment for each endpoint-disjoint fan transition. Then combine (i) A01's exact-level partial-permutation/subpower-degree structure with (ii) C04's \(K_{2,5}\) two-label rigidity. If a bounded direction menu persists, this should bound fan load; if the direction menu is power-large, route it to B01's phase-or-lift spread instead of taking absolute values.
+
+
+## 2026-12-03 superseding integrator checkpoint — corrected small-row / broad-code frontier
+
+**The unrestricted scalar eighth remains OPEN.** This section supersedes the earlier C04 pair-code \(\Delta=4\) specialization and the C01 \(24^2\) fixed-\(\delta\) Gram claim; both applications have now been retracted on main.
+
+### Reliable C01 normalization frontier
+
+The endpoint-disjoint B09/A01 operator-order issue is resolved at atom level, but exact level/carry labels are not free after endpoint compression. For the exact quotient
+\[
+K=t/p
+\]
+the atom space is genuinely orthogonal in \(K\), while the useful endpoint factorization introduces the diagonal replication map
+\[
+B(V)\longmapsto (B(V))_{K\in\mathcal K(V)}.
+\]
+Its row-weighted norm is exactly the C01 reverse fan load. On a dyadic block
+\[
+N_g\asymp G,\qquad N_h\asymp H,
+\]
+C01 gives
+\[
+\|\mathcal D_{G,H}\|^2
+=
+\sup_VD_{G,H}(V)
+\ll
+M^{o(1)}\frac n{GH}.
+\]
+Hence
+\[
+\boxed{GH\ge n^{1+o(1)}}
+\]
+is paid. The live pointwise box is
+\[
+\boxed{GH<n^{1+o(1)}}.
+\]
+
+Inside this box, after restricting the first-prime pool to
+\[
+p\equiv11\pmod{12},
+\]
+the finite split-slope lane disappears on the cleaned generic cell. The unpaid C01 branch is high canonical direction / phase-rich. Fixed compressed endpoint plus one true A01 dual-hyperbola scaling \(\lambda\) has only \(M^{o(1)}\) physical completions, by the corrected shared-frequency pair-potential equations
+\[
+\Phi(U_0)=\lambda\Phi(V_1),\qquad
+\Phi(U_1)=\lambda\Phi(V_0).
+\]
+No lossless sum over all \(\lambda\) is claimed.
+
+### Stronger C02 dispersion
+
+For a same-score pair of four-root blocks, define
+\[
+\Psi(q)=4R(q)-k(q)^2
+=
+\frac{h^4+4\kappa h^2-4Dh}{3},
+\qquad
+J=\Psi(q)-\Psi(q').
+\]
+For every fixed nonzero exact \(J\),
+\[
+\boxed{A(J)\ll n^{4+o(1)}}.
+\]
+The proof uses
+\[
+(h-h')\mid 3J
+\]
+plus the fixed-\((D,h)\) divisor bound. Thus any menu of at most \(n^{1-o(1)}\) nonzero \(J\)-values is already scalar fifth-scale. A fixed-power excess \(n^{5+\eta}\) must use
+\[
+\boxed{n^{1+\eta-o(1)}}
+\]
+distinct nonzero \(J\)'s.
+
+Independently, for the exact pair-score shift
+\[
+\tau=T(U_1)-T(U_0)=T(V_1)-T(V_0),
+\]
+binary cubic two-sum rigidity gives
+\[
+\boxed{\mathcal E_\tau\ll n^{4+o(1)}}.
+\]
+Hence the same counterexample must also use \(n^{1+\eta-o(1)}\) distinct exact \(\tau\)-values.
+
+On one fixed nonzero exact level \(D\), the joint turn code
+\[
+(J,\Delta\Sigma,\Delta\Tau)
+\]
+has \(M^{o(1)}\) rooted clean-turn fibre for a prescribed physical root and graph role. This is a valid local conflict/path label; it is a coboundary, not a new cycle holonomy.
+
+### Canonical lift code: valid and invalid uses
+
+The deterministic canonical pair-code
+\[
+\mathfrak L_p=(a,U_0,V_0,U_1,V_1)
+\]
+is valid, has physical fibre at most four, and yields the exact symplectic carry identity
+\[
+\boxed{
+K=t/p=U_0V_1-U_1V_0.
+}
+\]
+It is useful as an atom tag and for determinant-energy bookkeeping.
+
+However it also recovers \((j,j',q,q')\), hence fixes
+\[
+D=jq-j'q',\qquad h=j-j'.
+\]
+Therefore it cannot be used as the common coarse state of the different-\(h\) projected-fibre codegree graph: doing so erases the off-diagonal rather than upper-bounding it. The previous global \(\Delta=4\) codegree specialization is RETRACTED.
+
+Likewise the former C01 \(24^2\) fixed-\(\delta\) shared-Gram argument is RETRACTED. The two chords in the genuine A01 conditional state share the same \((r,s)\) frequency pair; only the corrected shared-frequency pair-potential fibre theorem survives.
+
+### Current common residual
+
+Any surviving fixed-power counterexample must simultaneously:
+1. lie in \(GH<n^{1+o(1)}\);
+2. create a large endpoint-to-\(K\) replication norm;
+3. be high-direction / phase-rich after the \(11\bmod12\) prime restriction;
+4. use superlinearly many nonzero \(J\)-values;
+5. use superlinearly many exact pair-score shifts \(\tau\);
+6. preserve the original \(1/(N_gN_h)\) weights while transferring these broad exact codes into a signed/cofactor-chirp or root-private path/cycle estimate.
+
+Generic planar projection energy, bounded physical state fibres, and static positive kernels are known insufficient. The next theorem must use the Cartesian cubic origin together with signed row phase / cofactor information, or a weight-preserving root-private path/theta extraction.
