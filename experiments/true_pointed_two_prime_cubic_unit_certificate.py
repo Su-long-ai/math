@@ -51,3 +51,25 @@ for d in constants.values():
     bad.update(s.factorint(d))
 assert {p for p in bad if p>17 and p%12==5}==set()
 print("cube slice types and eight exact degree-six integer certificates verified")
+
+# A genuine physical rectangle on both requested bank congruence classes.
+anchor,row,col,opposite=((150,174),(58,129),(94,179),(43,57))
+pairs=(anchor,row,col,opposite)
+score=lambda pair:sum(x**3 for x in pair)
+S0,SR,SC,SO=map(score,pairs)
+p,q=41,53
+actual=[x for pair in pairs for x in pair]
+assert p%12==q%12==5 and p*q>4*max(actual)
+assert S0+SO==SR+SC
+assert (SR-S0)%q==(SC-S0)%p==0 and (SR-S0)%p and (SC-S0)%q
+for prime in (p,q):
+    assert len({sg*x%prime for x in actual for sg in (-1,1)})==16
+    assert len({pow(sg*x,3,prime) for x in actual for sg in (-1,1)})==16
+assert sum(row)+sum(col)-sum(anchor)-sum(opposite)==36
+live=0
+for a,x,y,z in product(*pairs):
+    h=x+y-a-z
+    t=x**3+y**3-a**3-z**3
+    live+=all(h%prime and t%prime for prime in (p,q))
+assert live==13
+print("actual pure CRT rectangle with both primes 5 mod 12 and pq>4M verified")
