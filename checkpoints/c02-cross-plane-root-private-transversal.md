@@ -26,15 +26,22 @@ A_G\le n^{2+o(1)},
 \max_CU_C\le n^{1+o(1)},
 \tag{1}
 \]
-and, after removing the unique zero-sum exact pair-score vertex, every
-individual broad plane \(C\) contains a pairwise root-disjoint physical
-record matching of size
+and there is at most one residue plane \(C_*\) containing the unique
+zero-sum exceptional exact pair-score.  For every other plane \(C\ne C_*\),
+the fixed-\((C,t)\) record hypergraph is entirely on the clean binary
+pair-score branch and contains a pairwise root-disjoint physical record
+matching of size
 \[
 \boxed{
 M_C\ge U_C/M^{o(1)}.
 }
 \tag{2}
 \]
+
+The exceptional plane itself is **not** claimed to have subpower carry-edge
+multiplicity; it may contain up to \(n^{1+o(1)}\) records.  Under the
+power-concentration hypothesis below its whole \(L^2\) contribution is
+negligible and we delete that one plane before the transversal extraction.
 
 This checkpoint combines those plane-wise matchings.
 
@@ -116,6 +123,20 @@ to \(Q_G\).  Hence
 \tag{7}
 \]
 
+Let \(C_*\) be the (possible) residue plane of the unique exceptional exact
+pair-score.  By the absolute cap \(U_{C_*}\le n^{1+o(1)}\),
+\[
+U_{C_*}^2\le n^{2+o(1)}
+=o(Q_G)
+\]
+under \(Q_G\ge n^{2+\kappa-o(1)}\).  Delete \(C_*\) if it is present.
+After this deletion the surviving broad planes still carry
+\[
+Q_G/2-o(Q_G)
+\]
+square mass, and every one of them is completely clean for the carry-edge
+multiplicity theorem.
+
 Using the pointwise cap
 \[
 U_C\le n^{1+o(1)},
@@ -148,9 +169,11 @@ population of each broad plane.
 Use
 \`c02-broad-plane-carry-path-endpoint-inverse.md\`.
 
-After separating the at-most-two carry edges touching the unique exceptional
-exact pair-score value, the fixed \((C,t)\) record hypergraph has physical
-root degree
+After the single exceptional residue plane \(C_*\) has been deleted in
+Section 1, no remaining \((C,t)\)-plane contains the exceptional exact
+pair-score value at all.  Hence every active carry edge in every retained
+broad plane has subpower physical multiplicity, and the fixed
+\((C,t)\) record hypergraph has physical root degree
 \[
 M^{o(1)}.
 \]
@@ -178,8 +201,9 @@ C\in\mathcal C_{\rm broad},
 \tag{10}
 \]
 
-The exceptional carry edges removed from one plane contribute only
-\(M^{o(1)}\) physical records and are negligible against (10).
+No claim that an exceptional carry edge itself is subpower is used.  Its
+entire residue plane was removed before (10), at an \(o(Q_G)\) cost in the
+power-concentrated regime.
 
 ---
 
