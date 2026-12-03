@@ -71,6 +71,14 @@ After summing the edge-disjoint pieces and losing only the fixed orientation cou
 \]
 **length exactly \(2k\) induced** original score necklaces with endpoint-private true witnesses. They have both common translates and all actual missing nonzero marks, as in the original note. We did **not** assert that a rainbow long cycle stays rainbow when shortened to an induced subcycle, or that deleting ineligible edges from the working subgraph makes them arithmetic holes. The separate ambient-graph chord bound solves exactly that problem on the paid-rectangle branch. Applying the original two-base divisor lift bound also gives the corresponding private-code count across the hard dyad.
 
+
+The same conflict budget can include **ordinary cubic defects**, not just actual witness identities. If \(P(X)=aX^3+bX^2+cX+d\), use integral depressed root coordinate \(z=3aX+b\). Then \(27a^2P(X)=z^3+\kappa z+\mathrm{const}\) with \(\kappa=9ac-3b^2\). For a selected true edge define its ordinary defect \(H_e=z_X+z_u-z_Y-z_v\). At fixed true \(t\), one fixed graph vertex, and prescribed \(H_e\), the three remaining signed raw roots \((\alpha,\beta,\gamma)\) have fixed sum \(S_0\) and fixed cubic sum \(T_0\). The identity
+\[
+ (\alpha+\beta+\gamma)^3-(\alpha^3+\beta^3+\gamma^3)
+     =3(\alpha+\beta)(\alpha+\gamma)(\beta+\gamma)
+\]
+gives divisor-many completions when the product is nonzero. Its only zero factors on the chosen role colours come from the two same-sign roots being reflections in the depressed coordinate. That would have original score sum \(\lambda\) on one side and \(\lambda\pm t\) on the other, already excluded by the whole-row/column cuts above. The other zero factors would identify an anchor with a witness or make the two witness roots equal on a nonzero edge. Thus the local multiplicity of every prescribed \(H_e\) is \(M^{o(1)}\) on either shore. Add an edge conflict whenever \(H_e-H_{e'}\in\mathcal D_t\cup(-\mathcal D_t)\cup\{0\}\), for any menu frozen on that same exact level with \(|\mathcal D_t|\le n^{\delta/2}\). This raises the local Janzer parameter by at most \(M^{o(1)}(1+|\mathcal D_t|)\); since \(d\gg n^\delta\) and \(1/k<\delta/16\), the almost-regular density threshold still has a fixed power to spare. The selected true ordinary defects can therefore all be distinct, or all their pair differences can avoid a predeclared small interval/menu. These are actual cubic-root defects and are not assigned arbitrary colours on the abstract projected support.
+
 ## 4. Sharp boundary of the result
 
 An individual induced cycle need not admit private witnesses at all. For example \(f(X)=X^3-3X\), \(A=[2,N]\cap\mathbf Z\) for every \(N\ge29\), \(t=702\notin V\), and root-defined rosters \(X=(f(4),f(16),f(24))\), \(Y=(f(11),f(23),f(19))\), yield the marked grid
