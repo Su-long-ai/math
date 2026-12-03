@@ -1,6 +1,6 @@
 # Current main continuation — 2026-12-03
 
-Start with the [verified native first-prime and exact-closure index](checkpoints/native-first-prime-corrected-sign-and-exact-closure-index.md), then the [two-center exact eight-divisor checkpoint](checkpoints/c01-two-center-eight-divisor-heavy-derivative.md). The unrestricted scalar eighth moment is **open**. These links supplement the detailed historical routes below.
+Start with the [bare-resultant and genuine companion integration](checkpoints/bare-resultant-and-true-companion-same-edge-index.md), then the [verified native first-prime and exact-closure index](checkpoints/native-first-prime-corrected-sign-and-exact-closure-index.md), then the [two-center exact eight-divisor checkpoint](checkpoints/c01-two-center-eight-divisor-heavy-derivative.md). The unrestricted scalar eighth moment is **open**. These links supplement the detailed historical routes below.
 
 # HANDOFF — 2026-12-02 main integrator (current)
 
