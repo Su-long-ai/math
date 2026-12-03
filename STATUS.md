@@ -1847,3 +1847,27 @@ The unrestricted scalar eighth remains **OPEN**, but three closure-pool results 
 **Immediate live target:** reconstruct the exact C01 physical coefficient vector from the original endpoint-disjoint covariance and bound its row-weighted \(\ell^2\) mass at the row-covariance target scale, under one normalization convention. In parallel, C02 continues only on the nonresonant \(J\ne0\) projected-fiber remainder.
 
 **Audit hold:** C04 checkpoint 01 is not integrated. Its abstract weighted codegree/C4 lemma is sound, but its arithmetic specialization currently cites an unsupported anchor-free B03 fibre \(M^{o(1)}\). Existing B03 proves fibre \(\le4\) only after fixing the physical anchor (and \(O(n)\) globally without it). C04 has been asked to repair the state by retaining an anchor or paying the actual global factor.
+
+
+## 2026-12-03 integrator update — fan-load is the exact positive blocker
+
+C01 now identifies the global circularity exactly. On the endpoint-disjoint generic atom set,
+\[
+\mathfrak F=
+\sum_{g\ne h}\sum_{t\ne0}\frac{C_g(t)C_h(t)}{N_gN_h}
+\]
+is simultaneously the raw positive row-covariance residual and, with unnormalised roots, the B09 endpoint energy. With \(\ell^2\)-normalised roots the endpoint energy is exactly \(n^{-4}\mathfrak F\). Therefore atomwise Bessel contraction is globally tautological: it cannot itself supply the missing saving.
+
+The remaining positive obstruction is **outer-anchor / fan-load duplication before the one-anchor square is formed**. Equivalently, for fixed exact carry the unresolved mass is the coherent square of many tiny endpoint-disjoint rows. A closing theorem must control a fan load of the form
+\[
+L(p,V,\xi)=\#\{\widehat{\mathbf U}:\ (\widehat{\mathbf U},V)\text{ realizes residual label }\xi\},
+\]
+or give an equivalent weighted codegree/cancellation theorem. The desired threshold is effectively \(n^{1+o(1)}\) coherent row/fan reuse; known linear matching controls remain allowed.
+
+C04 also supplies a valid independent rigidity theorem: two distinct normalized B03 full lift labels \((k,m,U,V)\), with nonparallel primitive directions, determine the exact chord invariants \((j,j',q,q')\); hence they have at most four common physical records. The full-label/record incidence graph is \(K_{2,5}\)-free on the label side, giving
+\[
+E\ll |\mathcal R|+|\mathcal L|\sqrt{|\mathcal R|}.
+\]
+Thus a supercritical fan cannot repeatedly recycle one small pair of full labels; it must spread across many labels/directions. This theorem is integrated independently of C04 checkpoint 01, whose anchor-free single-label fibre specialization remains on audit hold.
+
+**Live integrator target:** construct a canonical or charged B03 direction/full-label assignment for each endpoint-disjoint fan transition. Then combine (i) A01's exact-level partial-permutation/subpower-degree structure with (ii) C04's \(K_{2,5}\) two-label rigidity. If a bounded direction menu persists, this should bound fan load; if the direction menu is power-large, route it to B01's phase-or-lift spread instead of taking absolute values.
