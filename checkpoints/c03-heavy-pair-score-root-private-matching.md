@@ -1,4 +1,4 @@
-# C03 checkpoint 103 — a heavy modular pair-score residue forces a polynomial root-private matching, then exact-score spread or one exceptional exact-score matching
+# C03 checkpoint 103 — a heavy modular pair-score residue forces a polynomial root-private exact-score progression
 
 **Branch:** research/c03-normalization-audit  
 **Issue:** #24  
@@ -31,58 +31,63 @@ M=n^{2+o(1)},
 p=n^{2+o(1)},
 \tag{2}
 \]
-the modular binary-cubic score graph has subpower root degree.
+the modular binary-cubic score graph has subpower root degree. Hence (1) contains a polynomial-size endpoint-disjoint matching.
 
-Hence (1) cannot be a high-degree star phenomenon. It contains a polynomial-size endpoint-disjoint matching.
-
-Combining that matching with the exact integer pair-score theorem yields the sharp dichotomy:
-
+More strongly, the auxiliary two-sum theorem in
+\[
+\texttt{notes/quadratic-projection-lines.md}
+\]
+gives, uniformly for **every** exact score actually attained by a fixed integral cubic on the positive domain,
 \[
 \boxed{
-\begin{array}{ll}
-\textbf{spread branch:}
-&
-n^{\varepsilon-o(1)}
-\text{ distinct exact integer pair scores all } \equiv C_*\pmod p,
-\\[1mm]
-\textbf{exceptional branch:}
-&
-n^{\varepsilon-o(1)}
-\text{ endpoint-disjoint pairs with one common exceptional exact score }S_*.
-\end{array}}
+r(S)
+:=
+\#\{(u,v)\in A^2:P(u)+P(v)=S\}
+\le
+M^{o(1)}.
+}
 \tag{3}
 \]
 
-Thus the successor to checkpoint 102 is no longer a generic modular-curve count.
+Therefore there is no exceptional exact-score branch on the present positive physical domain.
 
-It is either:
+Combining (1)--(3):
 
-1. a many-exact-score / second-prime CRT problem; or
-2. the unique exact-score matching obstruction already allowed by the binary-cubic two-sum theorem.
+\[
+\boxed{
+\text{checkpoint 102 heavy residue}
+\Longrightarrow
+n^{\varepsilon-o(1)}
+\text{ endpoint-disjoint pairs carrying }
+n^{\varepsilon-o(1)}
+\text{ distinct exact scores }
+S\equiv C_*\pmod p.
+}
+\tag{4}
+\]
+
+Thus the heavy modular residue is automatically an exact-score progression / CRT-ready object.
 
 ## 1. The fixed-residue pair graph has subpower degree
 
-Define the ordered pair-score graph
+Define
 \[
 \mathcal G_C
 =
 \{(u,v)\in A^2:
 P(u)+P(v)\equiv C\pmod p\}.
-\tag{4}
-\]
-
-Fix one first endpoint \(u\in A\).
-
-Then \(v\) satisfies
-\[
-P(v)\equiv C-P(u)\pmod p.
 \tag{5}
 \]
 
-For all sufficiently large retained primes, the leading coefficient of the fixed cubic \(P\) is nonzero modulo \(p\). Therefore (5) has at most three residue classes
+Fix one first endpoint \(u\in A\). Then \(v\) satisfies
+\[
+P(v)\equiv C-P(u)\pmod p.
+\tag{6}
+\]
+
+For every sufficiently large retained prime, the leading coefficient of \(P\) is nonzero modulo \(p\), so (6) has at most three residue classes
 \[
 v\bmod p.
-\tag{6}
 \]
 
 Each residue class contains at most
@@ -92,9 +97,7 @@ Each residue class contains at most
 n^{o(1)}
 \tag{7}
 \]
-integers in \([1,M]\), because of (2).
-
-Hence
+integers in \([1,M]\). Hence
 \[
 \boxed{
 \deg^+_{\mathcal G_C}(u)
@@ -118,8 +121,6 @@ n^{o(1)}.
 \tag{9}
 \]
 
-The same estimate holds after restricting to the actual sparse set \(A\).
-
 ## 2. Diagonal pairs are already subpower
 
 A diagonal pair
@@ -132,51 +133,36 @@ satisfies
 \tag{10}
 \]
 
-This is again one cubic congruence, so it has at most three residue classes modulo \(p\), hence at most
+Again this is one cubic congruence, so there are only
 \[
 \boxed{
-O(1+M/p)=n^{o(1)}
+n^{o(1)}
 }
 \tag{11}
 \]
-physical roots.
+physical diagonal pairs.
 
-Therefore a polynomial heavy residue (1) cannot be supported mainly by diagonal pairs.
-
-After deleting all diagonal pairs,
+Thus a fixed-power heavy fibre has
 \[
-\boxed{
 d_C^{\rm off}
 =
-d_C-n^{o(1)}
-=
-d_C\,n^{-o(1)}
-}
+d_C\,n^{-o(1)}.
 \tag{12}
 \]
-on every fixed-power heavy branch.
 
 ## 3. Greedy endpoint-disjoint matching
 
-Forget the orientation of the off-diagonal graph.
-
-Its ordinary root degree is at most
+Forget orientation on the off-diagonal graph. Its ordinary root degree is at most
 \[
 \Delta_C
 \le
 6(1+M/p)
 =
-n^{o(1)},
+n^{o(1)}.
 \tag{13}
 \]
-where the factor \(2\) allows either orientation.
 
-A maximal matching in a graph of maximum degree \(\Delta_C\) has size at least
-\[
-\frac{|E|}{2\Delta_C}.
-\]
-
-Thus
+A maximal matching therefore has size
 \[
 \boxed{
 \nu_C
@@ -186,11 +172,9 @@ d_C\,n^{-o(1)}.
 \tag{14}
 \]
 
-In particular checkpoint 102's heavy residue contains an endpoint-disjoint family
+Hence checkpoint 102's heavy residue contains an endpoint-disjoint family
 \[
-\mathcal M_C
-\subseteq
-\mathcal G_C
+\mathcal M_C\subseteq\mathcal G_C
 \]
 with
 \[
@@ -202,79 +186,65 @@ n^{\varepsilon-o(1)}.
 \tag{15}
 \]
 
-Every pair in \(\mathcal M_C\) uses two roots not used by any other pair in the family.
+Every pair in \(\mathcal M_C\) uses two roots unused by every other pair.
 
-This is stronger than mere support cardinality and is stable under deleting a subpower number of residue/denominator exceptions.
+## 4. Uniform exact two-sum multiplicity
 
-## 4. Refine the matching by exact integer pair score
-
-For an exact integer
-\[
-S,
-\]
-write
+For an exact integer score \(S\), write
 \[
 r(S)
 =
 \#\{(u,v)\in A^2:P(u)+P(v)=S\}.
-\tag{16}
 \]
 
-The exact binary-cubic two-sum theorem used in checkpoint 83 gives:
-
-- for all exact scores except at most one exceptional score \(S_*\),
-  \[
-  r(S)\le M^{o(1)};
-  \tag{17}
-  \]
-- for the exceptional score,
-  \[
-  r(S_*)\le nM^{o(1)}.
-  \tag{18}
-  \]
-
-Every pair in \(\mathcal M_C\) has exact score
+The auxiliary theorem in
 \[
-S\equiv C\pmod p.
-\tag{19}
+\texttt{notes/quadratic-projection-lines.md}
 \]
-
-Split
-\[
-\mathcal M_C
-=
-\mathcal M_C^{\rm exc}
-\sqcup
-\mathcal M_C^{\rm reg},
-\]
-where \(\mathcal M_C^{\rm exc}\) consists of pairs of exact score \(S_*\) if such an exceptional score exists and satisfies
-\[
-S_*\equiv C\pmod p.
-\]
-
-At least one side has at least half the matching.
-
-### Regular exact-score spread
-
-If
-\[
-|\mathcal M_C^{\rm reg}|
-\ge
-\frac12|\mathcal M_C|,
-\]
-then every exact score occurring there has at most \(M^{o(1)}\) pair representations.
-
-Therefore the number of distinct exact integer scores represented in the matching is at least
+proves
 \[
 \boxed{
-\frac{|\mathcal M_C^{\rm reg}|}{M^{o(1)}}
-\ge
-d_C\,n^{-o(1)}.
+r(S)\ll_{P,\eta}M^\eta
 }
-\tag{20}
+\tag{16}
+\]
+uniformly for every attained \(S\).
+
+For completeness, after the standard depression/linear change
+\[
+U=3A_3u+B_2,\qquad V=3A_3v+B_2,
+\]
+one obtains
+\[
+27A_3^2S-2J
+=
+(U+V)(U^2-UV+V^2+K).
+\tag{17}
 \]
 
-On checkpoint 102's heavy branch:
+If the left side is nonzero, choose the signed divisor \(U+V\) and solve a quadratic. If it is zero, either
+\[
+u+v=-\frac{2B_2}{3A_3},
+\]
+which has \(O_P(1)\) positive solutions, or a fixed positive-definite binary quadratic form takes one fixed value, again \(O_P(1)\).
+
+Thus there is **no exceptional exact score** on the positive physical domain.
+
+The weaker “at most one exceptional exact score” formulation used in checkpoint 83 is therefore superseded for this successor by (16).
+
+## 5. Heavy modular residue forces exact-score spread
+
+Every pair in \(\mathcal M_C\) has an exact score
+\[
+S=P(u)+P(v)
+\]
+with
+\[
+S\equiv C\pmod p.
+\tag{18}
+\]
+
+One exact \(S\) can support at most \(M^{o(1)}\) pairs by (16). Therefore
 \[
 \boxed{
 \#\{S:
@@ -283,137 +253,133 @@ S\equiv C\pmod p,\
 P(u)+P(v)=S
 \}
 \ge
+|\mathcal M_C|M^{-o(1)}.
+}
+\tag{19}
+\]
+
+Combining with (15),
+\[
+\boxed{
+\#\{S\}
+\ge
 n^{\varepsilon-o(1)}.
+}
+\tag{20}
+\]
+
+So the heavy modular residue contains polynomially many distinct exact scores in the single progression
+\[
+\boxed{
+S=C+kp.
 }
 \tag{21}
 \]
 
-These scores are distinct integers of height \(O_P(M^3)\), all in one arithmetic progression modulo \(p\).
-
-### Exceptional exact-score matching
-
-Otherwise
+Because
 \[
-|\mathcal M_C^{\rm exc}|
-\ge
-\frac12|\mathcal M_C|.
+|S|\ll_P M^3,
 \]
-
-Then necessarily the unique exceptional exact score exists and
+the progression index satisfies
 \[
-S_*\equiv C\pmod p,
-\]
-and
-\[
-\boxed{
-\#\{(u,v)\in\mathcal M_C:
-P(u)+P(v)=S_*
-\}
-\ge
-n^{\varepsilon-o(1)}.
-}
+|k|\ll_P M^3/p=M^{2+o(1)}.
 \tag{22}
 \]
 
-Because \(\mathcal M_C\) is a matching, (22) is a polynomial family of pairwise endpoint-disjoint exact-score representations.
+## 6. Root-private exact-score representatives
 
-This is precisely the linear-matching obstruction which the exact two-sum theorem leaves open; it is no longer a modular ambiguity.
-
-## 5. Why the matching extraction is normalization-safe
-
-Checkpoint 102 uses only the positive pair-score population
+Choose one pair
 \[
-d_C
+U_S=(u_S,v_S)
 \]
-to identify a heavy modular residue.
+from the matching for each distinct score \(S\) retained in (20).
 
-The matching extraction above does not alter any scalar coefficient or replace any row weight.
+Then:
 
-It only selects a subset of physical pair endpoints.
+- the \(S\)'s are pairwise distinct;
+- all satisfy \(S\equiv C\pmod p\);
+- all \(2|\mathcal S|\) roots are pairwise distinct;
+- for distinct \(S,S'\),
+  \[
+  \boxed{
+  p\mid S-S',
+  \qquad
+  0<|S-S'|\ll_P M^3.
+  }
+  \tag{23}
+  \]
 
-Thus it may be used as an inverse-structure consequence before deciding how to return to the full record operator.
+This is the exact root-private progression object needed for any second-prime/CRT refinement.
 
-In particular:
+## 7. Divisor budget for a second large prime
 
-- no new prime is inserted;
-- no character is inserted;
-- no pair-score residue is declared orthogonal beyond the already-legal fixed-\(C\) block;
-- no \(1/N_g\) factor is modified.
-
-## 6. The spread branch is a genuine CRT-ready object
-
-On the spread branch, take two distinct matching pairs
+For one nonzero exact difference
 \[
-U_i=(u_i,v_i),\qquad U_j=(u_j,v_j),
+\Delta=S-S',
 \]
-with exact scores
+the number of prime divisors in any polynomial large-prime band is
 \[
-S_i\ne S_j,
-\qquad
-S_i\equiv S_j\equiv C\pmod p.
+M^{o(1)}
 \]
-
-Then
+(and \(O_{P,\theta}(1)\) in a fixed \(p\ge M^\theta\) band), because
 \[
-\boxed{
-p\mid S_i-S_j,
-\qquad
-0<|S_i-S_j|\ll_P M^3.
-}
-\tag{23}
+0<|\Delta|\ll_P M^3.
 \]
 
-Each nonzero exact difference has only \(M^{o(1)}\) prime divisors in any polynomial large-prime band.
+Hence a second-prime concentration on many score pairs cannot be attributed to a single difference carrying many eligible large primes.
 
-Thus a second-prime refinement, if it appears on a power fraction of pairs, has genuine divisor control and can be applied to a root-private family.
-
-The matching is essential here: it prevents a second-prime concentration from being explained by repeated reuse of one root.
-
-## 7. The exceptional branch is exactly the A08-type negative control
-
-Equation (22) is not automatically contradictory.
-
-A fixed exact binary-cubic score can support a long physical matching on the exceptional component allowed by the exact two-sum theorem.
-
-Therefore one must not claim a subpower bound for (22).
-
-The correct next move is to use the existing classification/negative controls for the exceptional exact-score component and test whether such a matching can simultaneously support the **full checkpoint-102 fixed-\(C\) record operator**:
-
-- two same-sign score pairs in one record;
-- the original nonzero exact scalar level;
-- endpoint-disjointness;
-- the fixed native shift;
-- the actual B09/cofactor modulation.
-
-This is a much narrower compatibility problem than the original heavy modular residue.
-
-## 8. Exact successor split
-
-Checkpoint 102's successor may now be sharpened to:
-
-### Branch A — many exact scores
-
-Use the root-private matching and the exact progression
+The next inverse may therefore use the exact graph
 \[
-S=C+kp
+S\sim_q S'
+\iff
+q\mid S-S'
 \]
-to seek a second genuine large prime / CRT refinement or an exact-score additive-energy contradiction.
+on the root-private score set without a hidden divisor multiplicity loss.
 
-### Branch B — one exceptional exact score
+## 8. Why this is normalization-safe
 
-Classify the unique exact-score component and prove either:
+Checkpoint 102 uses only the positive pair-score population \(d_C\) to locate the heavy block.
 
-1. it cannot furnish both same-sign pairs of a live fixed-\(C\) record at the nonzero scalar level; or
-2. its full record carrier has subpower matching-cover / Schur complexity after the original row and B09 labels are restored.
+The matching and exact-score refinement:
 
-No generic modular cubic-curve estimate is needed before this split is resolved.
+- do not alter any scalar coefficient;
+- do not replace any reciprocal row weight;
+- do not insert a new character;
+- do not declare the exact score \(S\) an orthogonal scalar coordinate.
 
-## 9. Verdict
+They are inverse-structure consequences inside the already legal fixed-\(C\) block.
+
+## 9. Exact successor
+
+The checkpoint-102 successor is now single-branch:
+
+> From a root-private set of
+> \[
+> n^{\varepsilon-o(1)}
+> \]
+> distinct exact pair scores in one progression
+> \[
+> S=C+kp,
+> \]
+> extract either a second genuine large-prime/CRT structure with bounded physical fibres, or prove that the exact-score set is sufficiently additively dispersed that the fixed-\(C\) native operator is target-scale.
+
+Useful existing inputs are:
+
+1. checkpoint 83's cross-prime first-moment budget;
+2. exact nonzero score-difference divisor bounds;
+3. target-scale two-prime/CRT notes already in the repository;
+4. C01's broad-score native-product mixing, now applied to an exact root-private score family.
+
+No exceptional exact-score component remains to classify.
+
+## 10. Verdict
 
 **PROVED:** every fixed modular pair-score fibre at the critical assigned prime has root degree \(n^{o(1)}\).
 
 **PROVED:** checkpoint 102's polynomial heavy residue contains a polynomial endpoint-disjoint pair matching.
 
-**PROVED:** that matching either spreads over polynomially many distinct exact scores or lies polynomially on the unique exceptional exact score.
+**PROVED:** the positive-domain exact binary-cubic two-sum multiplicity is \(M^{o(1)}\) at every exact score.
 
-**NEXT:** CRT/exact-score dispersion on the spread branch; exact exceptional-component compatibility on the exceptional branch.
+**CONSEQUENCE:** the heavy residue necessarily contains \(n^{\varepsilon-o(1)}\) distinct exact scores in one progression modulo \(p\).
+
+**NEXT:** second-prime/CRT or exact-score dispersion on this root-private progression.
