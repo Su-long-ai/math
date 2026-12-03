@@ -1,0 +1,151 @@
+# Support — flexible true anchor menus and a sharp mixed integer-sum cut for physical CRT cycles
+
+**Exact alternative, not a scalar proof.** On any one of the actual
+[singleton CRT arrays](support-crt-anchored-dual-rainbow-carry-cycles.md)
+with \(R\gg n^{3+\delta-o(1)}\) retained strict exact rectangles, one can
+choose many true double-rainbow root cycles each edge of which has
+polynomially many genuine reference columns and, for every such column,
+polynomially many genuine anchor rows. If the mixed integer sum of the
+chosen reference-arm menus is not injective on reduction modulo \(q\), the
+cycle supplies a **nonzero** common integer divisible by \(pq\), on wholly
+private physically realized arms. The complementary condition is an
+exact mixed-sum rectification on these actual menus, not merely a condition
+on separately recovered or translated residues.
+
+## 1. Two lists from the same actual positive rectangles
+
+Fix \(p,q\asymp n\), the actual doubly clean roots and one singleton array.
+Every occupied cell \((i,j)\) has one true unordered pair of distinct
+roots of literal score \(s_{ij}\). Each row and each column is a matching
+of true physical pairs, by the retained score injectivity at its prime.
+Count only the original retained strict exact zero-carry rectangles; any
+other inherited masks can be kept unchanged.
+
+For a potential true interior pair \(E\) at \((i,j)\), and a reference
+column \(j_0\ne j\), let \(\mathcal H(E,j_0)\) be the list of different
+anchor rows \(\eta\ne i\) for which the four displayed cells of this
+rectangle are present and genuinely retained. Set \(L(E,j_0)=|\mathcal
+H(E,j_0)|\). For all choices in that list, the equality is
+\[
+ s_{ij}-s_{ij_0}=s_{\eta j}-s_{\eta j_0}.                       \tag{1}
+\]
+Counting four corners per rectangle only changes constants. Hence
+\(\sum_{E,j_0}L(E,j_0)\gg n^{3+\delta-o(1)}\). There are \(O(n^3)\)
+possible \((E,j_0)\) and each list length is \(O(n)\).
+Remove the terms with \(L(E,j_0)<n^{\delta/2}\): their weight is
+\(O(n^{3+\delta/2})\). The number of remaining \((E,j_0)\) incidences is
+\(\gg n^{2+\delta-o(1)}\). Now remove all \(E\)'s with fewer than
+\(n^{\delta/2}\) remaining reference columns, costing \(O(n^{2+\delta/2})\)
+incidences. What remains is a family in which every used \(E\) has a true
+reference-column menu \(J(E)\), with \(|J(E)|\ge n^{\delta/2}\) and
+\(L(E,j_0)\ge n^{\delta/2}\) for every \(j_0\in J(E)\).
+
+Some one reference column belongs to the menus of
+\(\gg n^{1+\delta-o(1)}\) different \(E\)'s. The graph on the actual roots
+formed by these \(E\)'s is simple (a pair has only one cell). It admits
+true simultaneous row/column-rainbow \(2k\)-cycles for a fixed
+\(k>1/\delta\), counted edge-disjointly as in §2 of the cited anchored
+cycle theorem, using the conflict relation "same row or same column."
+No single anchor row is frozen here. The common reference column
+guarantees honest cycles in the same graph; the larger \(J(E)\)'s are
+retained as actual choices, not taken from a different mask or from a
+field model.
+
+## 2. Independent completion, despite reusing the common geometry
+
+Let the true interior edges be \(E_\ell=(i_\ell,j_\ell)\),
+\(\ell=1,\ldots,2k\), along one such cycle. The \(2k\) physically different
+interior roots are now frozen. The true reference arm for \(j_0\in
+J(E_\ell)\) is the cell \((i_\ell,j_0)\); its literal score is denoted
+\(a_\ell(j_0)\). Different \(j_0\)'s within this same row have different
+score residues mod \(q\), thus different literal values, and all these
+pairs in a row are physically disjoint. Delete the \(O_k(1)\) arms
+meeting the fixed interior vertices. Colour every other actual root
+independently in \(2k\) roles. For menu \(\ell\), retain only pairs whose
+two roots both have role \(\ell\). Within each menu these pair events
+are independent by its row matching. Chernoff and a union bound over
+the fixed \(2k\) roles show there is one colouring retaining
+\(\gg_k n^{\delta/2}\) choices in **each** menu. Pairs in different retained
+menus are now physically disjoint for all future choices.
+
+For any choice of one or two retained references per edge, freeze
+all selected arms, merging an identical selection on the same edge.
+The two remaining cells needed for \((E_\ell,j_0)\) are
+\((\eta,j_\ell),(\eta,j_0)\) for \(\eta\in\mathcal H(E_\ell,j_0)\).
+As \(\eta\) varies these candidates lie in two fixed \(q\)-column
+matchings. Any single already reserved root rules out at most two
+values of \(\eta\), even when its residues were not themselves in these
+two matchings. These two pairs are already disjoint from each other
+within a true retained rectangle. Greedily making all the completions
+therefore has at least \(L(E_\ell,j_0)-O_k(1)\) choices at each step.
+It simultaneously avoids all frozen roots and all roots of other
+completion pairs. This argument is unaffected by repeated reference
+columns across choices. It uses an actual clean pair array and all
+the choices are from the original exact positive rectangles.
+
+With a fixed common reference column in all the menus before
+role-colouring (or by a separate physical colour choice keeping those
+specific arms), its old exact voltage has
+\(\gg_k n^{k\delta-o(1)}\) genuinely disjoint-in-each-diagram completions:
+its \(2k\) anchor rows may be independently chosen with
+\(\gg n^{\delta/2}\) possibilities each. Varying only the anchor rows
+does **not** change that exact voltage. Indeed the literal modular
+\(p\) carry on one edge is
+\[
+ t_\ell(j_0)=s_{i_\ell j_\ell}-a_\ell(j_0)
+            =s_{\eta j_\ell}-s_{\eta j_0}                     \tag{2}
+\]
+for every allowable \(\eta\). The other native carry is
+\(s_{i_\ell j_\ell}-s_{\eta j_\ell}=a_\ell(j_0)-s_{\eta j_0}\),
+divisible by \(q\), and both complementary nondivisibilities are
+the strict row and column conditions. The phrase "many completions"
+does not assert these diagrams are mutually disjoint across choices.
+
+## 3. A sufficient and necessary exact collision on the mixed menus
+
+For the independently thinned menus of §2 let
+\[
+ \mathcal S_{\rm exact}=
+ \left\{\sum_{\ell=1}^{2k}(-1)^\ell a_\ell(j_{0,\ell}):
+           j_{0,\ell}\in J(E_\ell)\text{ retained}\right\}\subset\mathbb Z.
+\]
+Every element of this set is a multiple of \(p\): each \(a_\ell\)
+has the residue of its interior pair score at \(p\), and those
+interior scores alternate to zero **over the integers**. If two
+different integers \(S,S'\) from this set have the same \(q\)
+residue, choose one actual assignment for each and delete identical
+reference selections on the same edge. Then \(L=S-S'\) is a nonzero
+multiple of \(pq\) on one literal difference of private reference-arm
+words. The second exact realization is the negative difference of
+the two \(t_\ell\) alternating words, since in either assignment the
+alternating interior score is literally zero. Use (2) and the greedy
+procedure above to realize that complementary word on private pairs
+\((\eta,j_\ell),(\eta,j_0)\), disjoint also from all reference arms.
+Both words now use the same **nonzero exact integer**. The two
+original assignments need not each be a multiple of \(q\).
+
+Thus \( |\mathcal S_{\rm exact}|>q\) is one simple sufficient criterion,
+but the precise no-collision alternative is stronger than
+\(|\mathcal S_{\rm exact}|\le q\): reduction mod \(q\) is **injective on the
+whole exact mixed sumset**. Equivalently *every* congruence between two
+full choices is an exact identity (different assignments can still
+have the same exact integer). This imposes exact carry-free lifting
+of all mixed sums of the \(2k\) true cubic pair-score menus. It is not
+enough that each single menu separately has distinct \(q\) residues,
+as it always does. One further sufficient test is that the residues
+of the sum of all menus except one already fill \(\mathbb F_q\).
+Under supposed injectivity, adding either of two different values in
+the remaining menu gives two exact finite translates with the same
+complete residue set; these translates would have to be equal, which
+is impossible. This test is optional and does not follow just from
+the polynomial menu sizes.
+
+The notes on the [genuinely flat](support-anchored-flat-exact-crt-cycle.md)
+and [genuinely nonflat](support-anchored-nonzero-exact-crt-voltage.md)
+single-anchor cycles show why a local signed-label identity is not a
+replacement for testing this bulk exact mixed-sum alternative. No
+contradiction is currently known when the whole mixed sumset is
+rectified; one cannot infer sumset growth beyond \(q\) merely by comparing
+the product of the menu sizes to \(q\), since most assignments may
+produce the same exact integer. Nor would existence of a nonzero word
+alone bound the full positive scalar moment without a global count.
