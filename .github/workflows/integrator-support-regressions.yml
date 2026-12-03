@@ -23,6 +23,7 @@ on:
       - "experiments/c06_row_level_synthesis_replication.py"
       - "experiments/c06_a08_harmonic_row_stress.py"
       - "experiments/c06_rainbow_equal_voltage_jacobi_mask.py"
+      - "experiments/c06_record_phase_a08_radial_control.py"
       - ".github/workflows/integrator-support-regressions.yml"
   workflow_dispatch:
 
@@ -82,3 +83,5 @@ jobs:
         run: python experiments/c06_a08_harmonic_row_stress.py
       - name: C06 rainbow equal-voltage Jacobi mask
         run: python experiments/c06_rainbow_equal_voltage_jacobi_mask.py
+      - name: C06 exact-record phase sign
+        run: python experiments/c06_record_phase_a08_radial_control.py
