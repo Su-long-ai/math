@@ -73,6 +73,39 @@ for(const p of [7n,101n,227n])for(const a of [2n,3n,5n])for(let r=1n;r<=4n;r++){
    fail("wrong exact p-adic expansion");exact++;
  }
 }
-const result={chartStats,exact};
+let projectionStats=[];
+for(const p of [101,227,1019]){
+ const C=3,eta=2,A3=-7,B3=12,D3=-6;
+ const at=new Map(),roots=new Map();
+ for(let x=0;x<p;x++)roots.set(cubes(x,p),x);
+ for(let x=0;x<p;x++){
+  const w=roots.get(m(C-cubes(x,p),p)),s=m(x+eta*w,p);
+  let rr=at.get(s);if(!rr)at.set(s,rr=[]);rr.push(w);
+ }
+ const pts=[];
+ for(const [s,rr]of at)for(let i=0;i<rr.length;i++)for(let j=0;j<rr.length;j++)if(i!==j){
+  const h=rr[i],h1=rr[j],Q=A3*(h*h+h*h1+h1*h1)+B3*s*(h+h1)+D3*s*s;
+  if(m(Q,p))fail("false conjugate projection quadric");pts.push([s,h,h1,1]);
+ }
+ for(const L of [0,7]){
+  const mu=m(L*inv(C,p),p),i3=inv(3,p);
+  const rows=pts.map(([s,h,h1,T])=>{
+   const Fs=m(3*s*s+2*D3*s*h1+B3*h1*h1,p);
+   const lin=[s,h,h1,T].map(v=>m(-Fs*v,p));
+   const quad=[s*s,h*h,h1*h1,T*T,s*h,s*h1,s*T,h*h1,h*T,h1*T].map(v=>m(-(h-h1)*v,p));
+   return [...lin,...quad,L];
+  });
+  const {A,pivots}=rref(rows,p);
+  if(pivots.length!==12)fail("expected two conjugate-section carry choices");
+  for(const [k,val]of [[0,m(-mu*i3,p)],[3,0]]){
+   const j=pivots.indexOf(k);
+   if(j<0||A[j].slice(0,14).some((x,i)=>i!==k&&x)||A[j][14]!==val)fail("conjugate affine p-digit wrong");
+  }
+  const test=[m(-mu*i3,p),1,-1,0,-3,0,m(-B3+2*A3*mu*i3,p),0,0,m(-2*D3+B3*mu*i3,p),0,m(A3*mu*i3,p),0,0];
+  if(rows.some(r=>m(r.slice(0,14).reduce((v,c,i)=>v+c*test[i],0)-r[14],p)))fail("false conjugate carry representative");
+  projectionStats.push({p,L,rows:pts.length,rank:pivots.length});
+ }
+}
+const result={chartStats,projectionStats,exact};
 if(typeof console!=="undefined")console.log(JSON.stringify(result));
 result;
