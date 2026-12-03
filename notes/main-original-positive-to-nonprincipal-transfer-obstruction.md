@@ -560,7 +560,7 @@ same center record, exact level and CRT provenance**.
 nontrivial additive frequency and one nonprincipal Mellin character on its
 stated thick root-scale source/target shores.
 
-Equation (14) therefore produces a mode of the **right spectral type**.
+Equation (14) produces a genuine Mellin-nonprincipal mode, but it may have additive frequency \(\xi_*=0\).  The root-scale mixed B09 theorem requires **both** \(\xi\ne0\) and \(\chi\ne1\).  Use `checkpoints/adversarial-verifier-double-nontrivial-transfer.md`: exact inclusion--exclusion shows that when \(R_{\rm eff}\le p/4\), the same \(\mathcal C_{\rm pos}/(2R_{\rm eff})\) lower survives on the double-nontrivial sector \(\xi\ne0,\chi\ne1\).  Outside that regime the additive-zero slice must be paid separately.
 However that note is a one-leg source-pair operator theorem; the present
 \(K_{\xi,\chi}\) is the complete two-port common-boundary operator.  A legal
 closure still needs the already-identified port-factorization/aggregation
@@ -721,3 +721,33 @@ Parseval inequality.
 So the unrestricted scalar theorem remains open, but the transfer problem is
 no longer ambiguous: **one full center-support factor is the exact surviving
 obstruction.**
+
+
+---
+
+## 10. Mechanical normalization regression
+
+The exact finite-Haar identities, nonprincipal subtraction, flat-cell
+sharpness model, and the \(K\)-book support count are checked by
+
+\`experiments/check_main_positive_to_nonprincipal_transfer.js\`.
+
+GitHub Actions **Integrator support regressions**, run
+\`47164214855\`, passed this new step together with the existing integrator
+suite.  The regression printed
+
+\[
+\texttt{fullAverage}=8.375=\texttt{Q},
+\qquad
+\texttt{npAverage}=6.6875
+=\texttt{Q}-\texttt{principalSlice},
+\]
+
+and the flat sharpness test gave
+
+\[
+\texttt{flatV}=1.5=\texttt{predictedFlatV}.
+\]
+
+These finite checks validate the normalization algebra only; they are not
+evidence for the unresolved synchronized two-port compression theorem.
