@@ -221,3 +221,67 @@ Equivalently, prove a scalar-coupled incidence theorem in which the selected ric
 If that cannot be forced, the generic rich-square intersection should not be advertised as being one mate-index collision away from the five-root terminal.
 
 **Main theorem remains open.**
+
+
+## 8. The regular-derivative escape is actually depth-two
+
+There is a sharper form of the singular branch.
+
+Assume the scalar-attached condition
+\[
+q^2s^2\mid t
+\]
+and put
+\[
+m=\ell-k,\qquad
+D=\mathcal D_\kappa(y+\ell q^2,\ y+kq^2).
+\]
+Then
+\[
+s^2\mid mD.
+\tag{13}
+\]
+
+Suppose the base point is derivative-regular,
+\[
+s\nmid P'(y+kq^2).
+\tag{14}
+\]
+
+If \(m\ne0\) and \(s\mid m\), then \(\ell\equiv k\pmod s\), hence
+\[
+D\equiv
+\mathcal D_\kappa(y+kq^2,\ y+kq^2)
+=
+P'(y+kq^2)
+\not\equiv0\pmod s,
+\]
+contradicting (13).
+
+Therefore every nonzero lift-index escape on the derivative-regular branch satisfies
+\[
+\boxed{
+s\nmid(\ell-k),
+\qquad
+s^2\mid
+\mathcal D_\kappa(y+\ell q^2,\ y+kq^2).
+}
+\tag{15}
+\]
+
+Equivalently, if
+\[
+a=y+\ell q^2,\qquad b=y+kq^2,
+\]
+then
+\[
+a\not\equiv b\pmod s,
+\qquad
+P(a)\equiv P(b)\pmod{s^2}.
+\tag{16}
+\]
+
+So after scalar attachment the only generic obstruction to the desired second square matching is a **depth-two same-score collision between distinct \(s\)-rows**.  The derivative-critical rows remain a separately payable exceptional bank.
+
+This is a much narrower successor than arbitrary overlap of the lift-index sets:
+count the physical collisions (16), with the original scalar/witness weights retained.  If they are power-small, the scalar-attached deep-square branch closes by the exact \(k=\ell\) alternative.
