@@ -4,7 +4,7 @@ This closes the remaining \(a^2=-1\) slopes **at zero offset**
 of the true relative two-gap forecast. This is exactly the
 slice \(r/t=a\) of the real B02 gap ratio, not a change of
 voltage or a second character. The residual \(a^2=-1\)
-with nonzero offsets is not claimed. Use the same genuine
+with nonzero offsets is handled on the score-clean stratum in Section 4 below. Use the same genuine
 native fixed nonzero exact-carry/injectivity hypotheses and
 old physical weights as the [two-gap argument](support-native-relative-two-gap-projection-b02.md).
 
@@ -191,3 +191,170 @@ a short ratio menu in the scalar excess, or a signed
 lower of the right original operator. In particular
 none of the above adds a ratio-agreement constraint to
 an untagged trace. The scalar eighth is open.
+
+## 4. Nonzero offsets on the actual score-clean source
+
+The same conclusion holds for \(a^2=-1,\ \mu\ne0\)
+provided the two source **active native scores are nonzero**.
+This is automatic on the true score-injective
+[common-mask stratum](https://github.com/Su-long-ai/math/commit/2fd3d0c8db04b2c226a504b5822635ef23462eea)
+with distinct chord endpoints. We keep this condition explicit;
+unlike the zero-offset proof, a candidate pole in the following
+case can have the opposite target gap zero. Such a geometric
+boundary pole is tested on the algebraic curve, even though the
+actual counted target rows have both native gaps nonzero.
+
+Write \(P_+=u+\mu,\ N_+=u\) on the closing target, which is
+exactly its observed \(r-at=\mu\). Put \(v=P_-,z_*=N_-\)
+for two free isotropic coordinates, using a subscript so that
+\(z_*\) is not an individual physical root. The native row is
+\[
+ G(u+\mu,v)-G(u,z_*)=0,\qquad
+ G(U,V)=(1-a)V^3+3(1+a)UV^2+3(1-a)U^2V+(1+a)U^3
+                  +4\kappa((1+a)V+(1-a)U).
+ \tag{3}
+\]
+This affine cubic surface is geometrically irreducible.
+Its top part is the \(\mu=0\) factorization into \(v-z_*\)
+and the nondegenerate homogeneous conic of (1). The latter
+is irreducible (determinant \(9/2\) in the \(r,u,S\) variables).
+If the cubic were reducible, a linear factor would therefore
+have leading part \(v-z_*\), giving a plane \(v=z_*+h\) for
+constant \(h\). The two quadratic coefficients of
+\(G(u+\mu,z_*+h)-G(u,z_*)\) would require
+\[
+ (1+a)\mu+(1-a)h=0,\qquad
+ (1-a)\mu+(1+a)h=0 .
+\]
+Their determinant is \(4a\ne0\), impossible for \(\mu\ne0\).
+The live open keeps \(A=3(u+\mu)v\ne0,\ B=3u z_*\ne0\).
+On it the map to \((A,B)\) is finite and dominant:
+substitution in (3) and multiplication by \(u^3(u+\mu)^3\)
+give a polynomial in \(u\) of degree eight with leading
+coefficient \(3(1+a)\mu\ne0\). Neither \(u=0\) nor
+\(u=-\mu\) is a root at nonzero \(A,B\). Thus fibres
+are finite there and the image contains the two-dimensional torus.
+
+**The passing-through-\(d_0\) condition is essential.** Fix
+the actual \(d_0\) as well as the actual source \(q\),
+so \(\mu=r(d_0)-a\,t(d_0)\) is known. Map (3) to the
+Segre surface \([AB:A:B:1]\subset\mathbf P^3\) and
+project from the actual potential point of \(d_0\).
+Off its finite fibre the resulting projective-plane
+map still has two-dimensional image.
+Apply the morphism version of Bertini irreducibility
+[Jouanolou, Theorem 6.3(4), stated precisely in Charles--Poonen §1.2](https://www.imo.universite-paris-saclay.fr/~francois.charles/bertini_irred.pdf),
+over the infinite **algebraic closure** of the native field.
+It gives geometric irreducibility for a generic line in
+this \(\mathbf P^2\), hence for a generic \(M_D\) in
+the actual matrix plane through \(d_0\).
+We are not invoking a density-one theorem about native
+field choices. The finite base fibre cannot supply extra
+one-dimensional components; a nonzero hyperplane cut on
+the irreducible affine surface has pure dimension one on
+the live chart. Thus geometric irreducibility holds there
+for a nonempty open subset of the desired matrix plane,
+not merely an open of full matrix space that could miss
+this particular plane.
+
+The bad family is contained in a hypersurface of bounded
+degree **not containing this plane**. To detail uniformity,
+the parameters \((a,\kappa,\mu,A_{d_0},B_{d_0})\), the
+matrix coordinates and the defining equations above form
+one fixed finite-type family over \(\mathbf Z[1/6]\).
+The count of geometric fibre components is constructible
+by [Stacks, Tag 055B](https://stacks.math.columbia.edu/tag/055B).
+Write its bad locus as a finite union of locally closed
+pieces in affine patches. After specializing the actual
+parameters, any nonempty piece has proper closure in the
+matrix plane by the generic Bertini claim. It therefore
+has at least one surviving polynomial equality not
+identically zero on that plane. A product of one such
+equality per nonempty piece, made homogeneous on the
+projective patches with their patch boundaries, gives a
+nonzero bounded-degree surface containing every bad
+matrix in the actual plane. Equivalently use a single
+matrix affine chart containing a dense open of the plane
+and add the chart boundary as a linear factor.
+The finite presentation fixes the degree bound. This is
+a geometric open-condition payment on the old carrier,
+not a new matrix or score tag.
+
+**Genuine source poles on this new target.** On the held
+nonzero-offset chart \(t=(r-\mu)/a\), the actual source
+labels are \(j\) and \(\mu+a s\). As before the second
+bracket is written using \(a s+\mu-r\), and if the
+labels coincide its combined numerator is still
+\(S/2-m+a n=u_1-a v_1-m+a n\), with
+\(S=P_-+N_-\). For a fixed label \(r_0\), the true
+target midpoints satisfy their fixed-gap conic at
+\((r_0,t_0=(r_0-\mu)/a)\). We claim at least one of
+its components has a generically nonzero numerator
+for the true source pole and has nonconstant \(A,B\).
+
+For \(r_0,t_0\) both nonzero, each of the two midpoints
+is nonconstant on every conic component. A single-port
+numerator then does not vanish identically:
+\(g-h\) is the nonconstant quadratic difference
+at that port, and the midpoint-minus-source factor is
+linear and nonconstant. In the merged-label case the
+extra combined linear factor cannot vanish identically
+on every component; the conic's two leading directions
+are distinct, even when it splits. If one target gap
+is zero, the other is a nonzero source gap at a single
+pole label, so \(h=0\) on the fibre and the actual
+source score \(g\ne0\) ensures both the prefactor and
+the relevant midpoint-minus-source numerator are nonzero.
+In this case the other midpoint is free on each line.
+
+Also both \(A\) and \(B\) are nonconstant on the chosen
+component. If \(r_0,t_0\) are nonzero and \(r_0+t_0\ne0\),
+both potentials have their common quadratic pole at infinity.
+If \(r_0+t_0=0\), \(A+B\) is constant but
+\(A-B=6r_0(u_1+v_1)\) is nonconstant, even on either
+possible isotropic split line. If one gap is zero,
+both potentials are nonconstant quadratics in the free
+midpoint. Thus projection of this component's Segre image
+from the actual \(d_0\) stays a curve: only the two rulings
+through \(d_0\) are contracted, and each ruling would
+hold one of \(A,B\) constant. A generic line in the
+projective-plane image therefore meets this curve in
+the good open where the numerator and live potential
+coordinates are nonzero. This gives a genuine pole on
+the generic irreducible target section through \(d_0\).
+The failure locus is constructible by eliminating
+geometric existence of the point (Chevalley), and the
+same bounded-complexity argument gives a bounded-degree
+coefficient surface not containing the \(d_0\) matrix
+plane. No positive finite-field incidence lower is
+needed for this pole argument.
+
+Apply the construction to each actual source, with
+\(q,d_0\) or \(q_0,d_0\) respectively fixed, and pay
+the proper surfaces by the legal target-dependent
+coefficient-surface argument. Outside these cuts,
+constancy of the relative voltage implies equality
+of the label sets
+\[
+                     \{j,\mu+a s\}
+                     =\{j',\mu+a s'\};
+\]
+otherwise the unmatched genuine pole cannot cancel.
+With \(q,d_0\) fixed this gives a finite menu of
+actual \(q_0\) gap pairs, and by the native conic
+a proper source-potential curve. Those surfaces are
+paid as in the zero-offset proof. The remaining
+relative fixed-offset fibre has the same degree
+84 upper. This completes **all prescribed two-gap slopes
+and offsets on the actual score-clean source**, with the
+same two-freeze menu rules. No additional scalar signed
+supplier is assumed.
+
+The [nonzero-offset regression](../experiments/check_support_native_relative_isotropic_nonzero_offset.js)
+checks the actual affine isotropic coordinates, the
+finite potential fibre bound of eight, the leading-plane
+nonidentity and the true nonzero-offset native buckets.
+It is not a finite-field proof of the geometric open
+claim. Together with the zero-offset test above, this
+gives separate direct checks on the two distinct
+geometric branches.
