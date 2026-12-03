@@ -69,3 +69,25 @@ This does not force the two profiles to agree modulo \(q\). If the raw signed ma
  (p,q,r)=(83,683,23),
 \]
 with actual \(t=5642069669,\ H=23642045\). The eight roots are all distinct; the four native CRT cells are literal singletons in their binary root pool, and raw and cubed scores are signed-injective on it at both native primes. The r-jet is nondeep, the true ordinary increments are even *exactly equal* \(h_1=h_2=115\), and the cubic, ordinary, square, and quartic product congruences above hold. Nevertheless the two exact profiles are \((A,C)=(549,437472)\) and \((-72,69840)\), with distinct resultants \(5785567200\) and \(923634000\). This isolates a genuine gap between residue matching and exact-profile matching even at a finite true sparse CRT cell. No polynomially dense family, aggregate saving or unrestricted all-depth conclusion follows from this example.
+
+## Polynomial-height non-lifting for unbounded fresh primes (one fragment)
+
+There is also an elementary symbolic family, not just a coincidence at one auxiliary prime. Take
+\[
+ x=(37r,44r+4,79r+8,155r+16),\qquad
+ y=(25r,76r+4,103r+8,151r+16).
+\]
+The eight linear functions are pairwise distinct and positive for all sufficiently large \(r\). Their common signed score and transverse score are
+\[
+ t=-4081077r^3-1279752r^2-132096r-4544,\qquad
+ H=-4r(79691r^2+11520r+384);
+\]
+the exact equality of the two signed scores follows by expansion. Slope displacements are \(4r(-3,8,6,-1)\), and on the base residues \(4(0,1,2,4)\) the signed normalized direction is proportional to the actual inverse Vandermonde. Thus the \(h_{\rm jet}=1\) nondeep jet holds, with all unit and subset exclusions for primes \(r\equiv11\bmod12\) outside a fixed finite set. The exact ordinary increments on both shores are \(20r\), and the exact two computed profile differences are
+\[
+ A_{\rm up}-A_{\rm low}=-6r/5,\qquad
+ C_{\rm up}-C_{\rm low}=-24r(195r+16)/25,\qquad
+ W_{\rm up}-W_{\rm low}=-384r^3(195r+16).
+\]
+Thus the valuation of the nonzero resultant difference is precisely three for all sufficiently large primes in this family. The matched residue depth cannot be upgraded to an exact profile even with exact shared ordinary increment.
+
+If genuine native labels and singleton cells are desired in this symbolic test, at \(r=23\) the values \(p=10903,\ q=62477\) divide the correct nonzero scores and not the wrong ones, roots are signed-raw and signed-cube injective at both, and the four CRT cells are singleton in the eight-root pool (verify directly by the \(28\) unordered pairs). All these finite modular data persist on \(r\equiv23\bmod 12pq\), which contains infinitely many primes. This is one genuine fragment at height \(O(r)\) for each such auxiliary prime. The native primes here are fixed, not jointly growing root-count-scale banks, and this neither supplies a growing positive excess nor dispenses with the main scale assumptions.
