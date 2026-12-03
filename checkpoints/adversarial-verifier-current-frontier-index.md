@@ -24,7 +24,7 @@ records and projection order intact.
 | additive scalar difference frequency -> new Schatten saving | FALSE | diagonal unitary gauge |
 | shared projector on two ports -> two independent savings | FALSE | same projector normalization counts once |
 | separate numerator and denominator square-root bounds -> quotient bound | FALSE | Fourier--Hadamard countermodel |
-| literal B09 quotient -> A02 \(\overline{\chi(\Delta\Sigma)}\) quotient | OPEN | exact same-atom denominator/role intertwiner not proved |
+| literal opposite B09 holonomies -> A02 reciprocal-\(\Delta\Sigma\) quotient up to vertex gauges | FALSE | exact live \(2\times2\) physical fixture fails multiplicative rank-one test in all four orientations |
 | A02 centered quotient \(\chi(\Delta A\Delta B/\Delta\Sigma)\) | SURVIVES | complete \(p^{3/2}\) Mellin operator on its stated state |
 | local bounded fibre -> global scalar bound | FALSE generically | replication/direct-sum/weighted aggregation must be paid |
 
@@ -94,11 +94,14 @@ Another walk-label \(L^2\) estimate is not enough.
 
 ## 5. Highest-value surviving successors
 
-### S1 — same-atom B09/A02 joint quotient
+### S1 — genuinely joint B09/A02 nonseparable kernel
 
-Prove or refute an exact intertwiner which places the literal B09
-non-coboundary character on the A02 reciprocal moving denominator before
-outer-anchor aggregation, with original reciprocal row weights retained.
+The natural diagonal-gauge intertwiner is already false on a live physical
+fixture. Any surviving bridge must therefore keep the literal B09 character
+and the A02 reciprocal-denominator structure jointly on the same atoms,
+without factorizing them into source/target gauges. A valid alternative is an
+arithmetic inverse showing that near-correlation of the two phases forces an
+already-paid characteristic-zero carrier.
 
 ### S2 — fixed-outer broad-label arithmetic inverse
 
