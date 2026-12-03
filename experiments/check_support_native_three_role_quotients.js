@@ -27,7 +27,9 @@ function rawRat(B,A){
 }
 const U=A=>[A[1],A[0],A[2],A[3]],Vv=A=>[A[0],A[1],A[3],A[2]];
 const codes=X=>[m(su(X)),mul(X[0],X[1]),mul(X[2],X[3])], I=codes(X),J=codes(Y);
-const first=new Map, relative=new Map, exceptional=new Map;
+const first=new Map, relative=new Map, exceptional=new Map, voltage=new Map;
+const rootInQ=[];for(let x=0;x<q;x++)rootInQ[m(sc(x))]=x;
+function Hnative(I,Z){const [x,u,a,b]=I,[Y,W,V,Z0]=Z.map(y=>rootInQ[y]),s=m(x-a),t=m(u-b),q1=m(Y-V),q2=m(W-Z0);if(!m(q1-s)||!m(q2-t))return null;return mul(m(sc(x)-sc(a)-sc(Y)+sc(V)),quotient(q1*q2-s*t,(q1-s)*(q2-t)));}
 let count=0, degenerate=0;
 const blocked=new Set([...X,...Y]);
 for(let a1=0;a1<q;a1++)for(let a2=0;a2<q;a2++)for(let b1=0;b1<q;b1++){
@@ -51,7 +53,7 @@ for(let a1=0;a1<q;a1++)for(let a2=0;a2<q;a2++)for(let b1=0;b1<q;b1++){
  const put=(G,key)=>G.set(key,(G.get(key)||0)+1);
  put(first,[rho,tau,lambda].join(','));
  put(degen?exceptional:relative,[rho,tau,rel].join(','));
- count++;if(degen)degenerate++;
+ count++;if(degen){degenerate++;const h0=Hnative(V[0],W),h1=Hnative(V[1],W);if(h0!==null&&h1!==null)put(voltage,m(h0-h1));}
 }
 const mx=A=>{let v=0;for(const x of A.values())v=Math.max(v,x);return v;};
 ck(count>100000&&degenerate>0&&mx(first)<=2&&mx(relative)<=4&&exceptional.size===1,'uniform nondegenerate fibres and one genuine exceptional relative value');
@@ -63,4 +65,21 @@ for(const leftZero of [false,true])for(const rightZero of [false,true]){
   if(m(M[x][i]*M[y][j]-M[x][j]*M[y][i],3))independent=true;
  ck(independent,'two independent cubic pole witnesses in every pure infinity shape');
 }
-console.log(JSON.stringify({q,targets:count,maxSingleSource:mx(first),maxNondegenerateRelative:mx(relative),degenerate,exceptionalSignatures:exceptional.size}));
+const roots2=[[13,35,1,63],[20,108,31,113]],p2=29,q2=23,hh=-204976;
+for(const r of [p2,q2]){
+ const X=roots2.flat();ck(new Set(X.map(x=>m(x*x,r))).size===8&&new Set(X.map(x=>m(sc(x),r))).size===8,'actual double-gap source pair is clean in both prime fields');
+}
+ck(roots2.map(arr).every(X=>su(X)-sv(X)===hh),'actual common h for equal-gap exception');
+const tt=su(arr(roots2[1]))-su(arr(roots2[0]));
+ck(tt===1222640&&!m(tt,p2)&&m(tt,q2)&&!m(hh,q2)&&m(hh,p2),'true marks for equal-gap exception');
+const [[x0,u0,a0,b0],[x1,u1,a1,b1]]=roots2,
+      k0=x0-a0,k1=u0-b0;
+ck(!m(k0-(x1-a1),q2)&&!m(k1-(u1-b1),q2)&&k0!==(x1-a1),'same raw modular gaps, not exact gaps');
+ck(m(sc(x0-x1)+sc(u0-u1),q2)!==0,'nonexceptional quadratic meets the cubic properly');
+let twinFibre=0;
+for(let s=0;s<q2;s++)for(let t=0;t<q2;t++){
+ const F=(x,u)=>m(sc(x)+sc(u)-sc(x-s)-sc(u-t),q2);
+ if(!F(x0,u0)&&!F(x1,u1))twinFibre++;
+}
+ck(twinFibre<=6 && mx(voltage)>0 && mx(voltage)<=756,'true double-gap and relative voltage fibre checks');
+console.log(JSON.stringify({q,targets:count,maxSingleSource:mx(first),maxNondegenerateRelative:mx(relative),degenerate,exceptionalSignatures:exceptional.size,maxExceptionalVoltage:mx(voltage),twinFibre}));
