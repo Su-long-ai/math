@@ -1,239 +1,204 @@
-# C01 — B09/A01 realignment obstruction and the exact four-cycle successor
+# C01 checkpoint 01 — class-sum realignment obstruction and weighted four-cycle successor
 
-**Status: PROVED functional-analytic obstruction + exact operator reduction.**  
-Branch: `research/c01-global-endpoint-sum`  
+**Status: PROVED abstract obstruction, corrected after C03 checkpoint 02.**  
+Branch: \`research/c01-global-endpoint-sum\`  
 Issue: #22
 
-This checkpoint starts from B09 checkpoint 12 on
-`research/aux-b09-anchored-conic-incidence`: phase-slice resummation is
-lossless, and the remaining issue is to combine the A01 first-prime
-class-square with the crossed B09 partial-unitary/Bessel structure.
+This checkpoint should be read together with C03's
+\`checkpoints/c03-alternate-prime-projector-bessel-compatibility.md\`.
 
-The first conclusion here is negative but sharp:
+## 0. Correction after C03
 
-> a partial monomial unitary in the B09/A02 matricization need not remain a
-> contraction after the alternate A01 pairing.  The change of pairing is a
-> tensor realignment, and realignment can enlarge operator norm by a full
-> polynomial factor.
+C03 proved an important exact compatibility which sharpens the statement of
+the obstruction here.
 
-Therefore no proof that uses only "B09 is unitary" plus the size of an A01
-prime class can close C01.  A genuinely arithmetic bound on the realigned
-support/codegrees is required.
+For the B09/A02 tensor split
+\[
+O=(x,v,u',y'),\qquad I=(y,u,v',x'),
+\]
+the alternate A01 pairs
+\[
+\widehat U_0=(x,y'),\quad \widehat U_1=(u',v)
+\]
+use only roots in \(O\), while
+\[
+\widehat V_0=(y,x'),\quad \widehat V_1=(v',u)
+\]
+use only roots in \(I\).  Consequently
+\[
+1_{p\mid T(\widehat U_0)-T(\widehat V_0)}
+=
+\frac1p\sum_{\xi\in\mathbf F_p}
+e_p(\xi T(\widehat U_0))
+\overline{e_p(\xi T(\widehat V_0))}
+\]
+is a rank-one Fourier average across the existing B09 outer/inner split,
+with total coefficient \(\ell^1\)-mass one.  The same is true for the
+second alternate edge.
 
-## 1. Lifted atom space: the prime label itself is not the commutator
+Therefore:
 
-Let (mathcal R) be any fixed generic endpoint-disjoint physical atom
-family after all deterministic B09 slice labels and bounded-fibre colors
-have been added.  On the lifted Hilbert space
-[
-mathcal H_{m atom}=ell^2(mathcal R),
-]
-the original first-prime label is a diagonal function of the physical atom.
-For a first prime (p), let
-[
-(P_p f)(r)=1_{{p(r)=p}}f(r).
-]
+> **the divisibility projector itself is not the C01 obstruction.**
 
-All B09 character/phase multipliers are also diagonal on the physical atom,
-and the sign/lift map is only a permutation of the refined phase labels.
-Consequently the literal support projection (P_p) commutes on
-(mathcal H_{m atom}) with these lifted phase multipliers.
+It can be inserted before the B09 partial-unitary/Bessel decomposition at
+zero exponent cost.  No commutator estimate is needed merely to preserve
+the genuine prime divisibility condition.
 
-So the open step in checkpoint 12 is **not** caused by the prime label being
-destroyed by the B09 phase.  The loss appears when the same atom is pushed
-to two different endpoint matricizations:
+The obstruction isolated below applies instead to the **many-to-one
+prime-class sum / endpoint coalescence** after that projector is inserted,
+and to the all-\(C\) aggregation of those class sums.  This is exactly the
+remaining operation identified by C03.
 
-* the B09/A02 outer--inner pairing used by the monomial-unitary Bessel bound;
-* the alternate A01 pairing
-  [
-  (widehat U_0,widehat U_1)mid(widehat V_0,widehat V_1)
-  ]
-  from B09 checkpoint 11, where the genuine first prime is visible.
+## 1. Lifted atom space versus the class-sum pushforward
 
-Pushforward coalesces many atoms into one endpoint coordinate.  Coalescence
-and tensor realignment are the actual obstruction.
+Let \(\mathcal R\) be one refined generic endpoint-disjoint atom family
+after the deterministic B09 slice labels and bounded-fibre colors have
+been inserted.
 
-## 2. A sharp abstract counterexample
+On \(\ell^2(\mathcal R)\), all B09 phase multipliers and the indicator
+\(1_{p\mid t(r)}\) are diagonal or partial-permutation data.  C03 shows
+that the divisibility indicator factors harmlessly across the B09
+outer/inner split.
 
-Let (dge2), and consider the four-index tensor
-[
-T_{ab,cd}=1_{{a=c}}1_{{b=d}},
-qquad a,b,c,din[d].
-]
+The non-isometric operation is the A01 class sum.  Schematically it sends
+atom coefficients to
+\[
+b\longmapsto
+\left(
+\sum_{V:\;p\mid T(U)-T(V)\ne0} b_{U,V}
+\right)_{U,p}.
+\tag{1}
+\]
+Many physical atoms are coalesced into one \((U,p)\) coordinate.  The
+operator norm of this pushforward depends on prime-class multiplicities;
+it is not controlled merely by the fact that the B09 phase-line kernel is
+unitary.
 
-In the B09-style matricization ((a,b)mid(c,d)), this is the identity
-matrix (I_{d^2}), hence
-[
-|T|_{mathrm{op}}=1.
-]
+## 2. Sharp abstract warning: a unitary tensor can become a coherent block after coalescence/realignment
 
-Now realign the same tensor as
-[
+Let \(d\ge2\) and define
+\[
+T_{ab,cd}=1_{\{a=c\}}1_{\{b=d\}},
+\qquad a,b,c,d\in[d].
+\]
+In the matricization \((a,b)\mid(c,d)\), \(T=I_{d^2}\), hence
+\[
+\|T\|_{\rm op}=1.
+\]
+
+Realign the same four-index tensor by
+\[
 R_{(a,c),(b,d)}:=T_{ab,cd}.
-]
-Only rows with (a=c) and columns with (b=d) survive, and on those
-(d) rows and (d) columns every entry equals (1).  Thus the nonzero
-block of (R) is exactly the all-ones matrix (J_d), so
-[
-oxed{|R|_{mathrm{op}}=d.}
-]
+\]
+The only nonzero rows have \(a=c\), the only nonzero columns have \(b=d\),
+and the surviving \(d\times d\) block is the all-ones matrix \(J_d\).
+Thus
+\[
+\boxed{\|R\|_{\rm op}=d.}
+\tag{2}
+\]
 
-Hence a perfect permutation/monomial-unitary tensor in one pairing can be a
-maximally coherent rank-one block in the crossed pairing.  This remains
-true with arbitrary unit-modulus row/column phases.
+This is **not** a counterexample to C03's Fourier factorization of the
+actual divisibility projector.  It is a counterexample to the stronger
+and false functional-analytic shortcut:
 
-This refutes the following possible C01 shortcut:
+> a contraction before a many-to-one endpoint regrouping must remain a
+> contraction after that regrouping.
 
-> "the B09 partial permutation has norm one, therefore after the alternate
-> A01 pairing one may insert the first-prime class-square without any new
-> arithmetic input."
+The A01 class sum is precisely such a regrouping and therefore needs its
+own multiplicity/orthogonality input.
 
-The statement is false even before any number-theoretic restrictions are
-added.
+## 3. The physical class-sum matrix
 
-## 3. Exact realigned operator for the physical C01 atom
-
-For one refined physical family, define the alternate-pairing matrix
-[
-mathcal K(X,Y)
+After inserting the prime divisibility projector, define the
+alternate-pairing class-sum matrix
+\[
+\mathcal K(X,Y)
 =
-sum_{substack{rinmathcal R\
-A(r)=X, B(r)=Y}}
-omega_r,
-]
+\sum_{\substack{r\in\mathcal R\\A(r)=X,\ B(r)=Y}}
+\omega_r,
+\tag{3}
+\]
 where
-[
-X=(widehat U_0,widehat U_1),qquad
-Y=(widehat V_0,widehat V_1),
-]
-and (omega_r) contains
+\[
+X=(\widehat U_0,\widehat U_1),\qquad
+Y=(\widehat V_0,\widehat V_1).
+\]
+The coefficient \(\omega_r\) retains
 
-* the B09 unit-modulus phase multiplier;
-* the exact lift/code color;
-* the original row factor, split in any fixed symmetric convention,
-  e.g. (1/sqrt{N_{g(r)}N_{h(r)}}) on each endpoint side.
+* the B09 phase multiplier;
+* the exact lift and A02 code;
+* the original row normalization \(1/(N_gN_h)\), split symmetrically if
+  desired;
+* the genuine first-prime divisibility already inserted by C03.
 
-The full joint step is a bound for this **realigned** matrix (or its direct
-sum over the deterministic phase/code labels).  B09 checkpoint 12 already
-shows that direct-summing the labels creates no cardinality loss.
+B09 checkpoint 12 pays the deterministic phase/code slicing.  What remains
+is to control the coalescence in (3), first at fixed outer score sum \(C\)
+and then after all \(C\) are combined.
 
-Thus the remaining question is not the number of ((delta,S)) slices:
-it is the operator norm of (mathcal K) in the alternate A01
-matricization.
+## 4. Schatten-4 identity: a sufficient successor is weighted four-cycle control
 
-## 4. Schatten-4 identity: the missing quantity is a weighted four-cycle energy
-
-For every finite matrix (mathcal K),
-[
-|mathcal K|_{m op}^4
-le
-|mathcal K|_{S_4}^4
+For every finite matrix \(\mathcal K\),
+\[
+\|\mathcal K\|_{\rm op}^4
+\le
+\|\mathcal K\|_{S_4}^4
 =
-operatorname{tr}igl((mathcal Kmathcal K^*)^2igr).
-]
-Expanding gives the exact identity
-[
-oxed{
-|mathcal K|_{S_4}^4
+\sum_{X,X'}
+\left|
+\sum_Y \mathcal K(X,Y)\overline{\mathcal K(X',Y)}
+\right|^2.
+\tag{4}
+\]
+Equivalently,
+\[
+\|\mathcal K\|_{S_4}^4
 =
-sum_{X,X'}
-left|
-sum_Y
-mathcal K(X,Y)overline{mathcal K(X',Y)}
-ight|^2.
-}
-	ag{1}
-]
+\sum_{X,X'}\sum_{Y,Y'}
+\mathcal K(X,Y)\overline{\mathcal K(X',Y)}
+\overline{\mathcal K(X,Y')}\mathcal K(X',Y').
+\tag{5}
+\]
 
-Expanding once more,
-[
-|mathcal K|_{S_4}^4
+For \(0/1\) support this is the ordered \(C_4\) count of the
+class-sum incidence graph.  With B09 phases and the square-root row weights
+it is the corresponding signed/weighted four-cycle energy.
+
+Thus a valid sufficient route is to show that the endpoint-disjoint
+off-diagonal part of (4) is at target scale.  This is exactly the
+interface exposed independently by C04's weighted B03-refined codegree
+dichotomy.
+
+## 5. Paid and live pieces
+
+For
+\[
+\mathfrak c(X,X')
 =
-sum_{X,X'}sum_{Y,Y'}
-mathcal K(X,Y)overline{mathcal K(X',Y)}
-overline{mathcal K(X,Y')}mathcal K(X',Y').
-	ag{2}
-]
+\sum_Y\mathcal K(X,Y)\overline{\mathcal K(X',Y)},
+\]
+split:
 
-For a (0/1) support this is exactly the number of ordered four-cycles in
-the alternate-pairing bipartite graph, with diagonal/backtracking terms
-included.  With the physical B09 phases and row factors it is the
-corresponding signed/weighted four-cycle energy.
+1. \(X=X'\): diagonal endpoint energy;
+2. \(X\ne X'\) with a shared physical root: already paid by A05's
+   shared-root covariance theorem;
+3. \(X\ne X'\), endpoint-disjoint: the live residual.
 
-Therefore a sufficient joint-operator route is:
+C04 proves abstractly that after refining by B03's full lift label, any
+fixed-power excess in the codegree square of the last sector must create
+genuine two-state \(C_4\) mass while preserving the exact
+\(1/(N_gN_h)\) row normalization.
 
-> bound the row-normalized four-cycle energy (1) of the alternate
-> prime-preserving pairing at the exponent required by the A01 covariance.
+## 6. Impact
 
-This is precisely the arithmetic information absent from the abstract
-B09 unitary theorem.  It is also the natural interface to C04's
-projected-fiber codegree work.
+**PROVED.** The prime divisibility projector is Bessel-compatible (C03);
+phase-slice multiplicity is not the gap (B09 checkpoint 12).
 
-## 5. Why this is strictly sharper than a degree/Schur bound
+**OBSTRUCTION.** The remaining many-to-one class-sum pushforward can have
+large coherent blocks; contraction of the pre-pushforward B09 operator
+alone does not provide the A01 \(n\)-saving.
 
-Checkpoint 11 gives, for one fixed outer A01 anchor and one first prime,
-at most (n^{1+o(1)}) admissible first-prime neighbors, with only
-(M^{o(1)}) complementary-score choices after the anti-diagonal is fixed.
-Thus an absolute-value Schur estimate only sees degree
-[
-Dle n^{1+o(1)}.
-]
-It gives
-[
-|mathcal K|_{m op}le n^{1+o(1)}
-]
-(up to the retained row weights), which is exactly the kind of bound that
-the realignment example shows can be sharp without extra arithmetic.
-
-To improve this, one must show that two different alternate outer vertices
-cannot share a large coherent set of inner vertices, or that the B09 phases
-cancel on such common-neighbor sets.  In other words, the missing saving is
-a **codegree/four-cycle** saving, not another one-vertex degree bound.
-
-## 6. Physical successor
-
-For the actual C01 atom define
-[
-mathfrak c(X,X')
-=
-sum_Y
-mathcal K(X,Y)overline{mathcal K(X',Y)}.
-]
-The next target is to split:
-
-1. (X=X'): diagonal terms, paid by the already-known endpoint energy and
-   exact row normalization;
-2. (X
-e X'), shared physical endpoint: paid by A05's shared-root
-   covariance theorem and must not be counted again;
-3. (X
-e X'), endpoint-disjoint: the true residual.
-
-On the last sector, insert the A02 exact code and B09 phase coordinates
-before absolute values and prove either
-
-[
-sum_{X
-e X'}|mathfrak c(X,X')|^2
-le 	ext{target scale},
-]
-
-or a stronger dyadic codegree estimate implying it.
-
-The identity-tensor counterexample proves that some arithmetic hypothesis
-of exactly this kind is necessary.
-
-## 7. Impact
-
-**CLAIM.** Phase-slice multiplicity is not the remaining issue, and the
-literal first-prime label is not lost on the lifted atom space.  The
-unresolved operation is tensor realignment/coalescence between the B09/A02
-pairing and the alternate A01 pairing.
-
-**OBSTRUCTION.** A monomial unitary can realign to an operator of norm
-(d).  Hence no generic Hilbert-space argument can combine checkpoint 11
-and checkpoint 12.
-
-**SUCCESSOR.** Bound the row-normalized alternate-pairing weighted
-four-cycle/codegree energy, using the exact A02 code, B09 phase labels,
-endpoint-disjointness, and existing A05 shared-root payment.
+**SUCCESSOR.** Quantify the class-sum blocks at fixed \((C,p)\), then
+control their all-\(C\) weighted \(C_4\)/codegree energy using B09 phases,
+A02 exact code values, B03 lift labels, endpoint-disjointness, and A05's
+already-paid shared-root sector.
