@@ -40,3 +40,13 @@ has \(r\)-valuation \(+1\) or \(-1\), so cannot be a square or any other rationa
 A further useful local baseline is that at fixed \(t_0\) and fixed nonzero exact \(R\), the full physical record fibre has size \(M^{o(1)}\): the four signed divisors of \(R\) reconstruct all roots up to a common translation, and the exact cubic equation in that translation has degree at most two. It can be constant only if the positive and negative raw pairs have the same ordinary sum and square sum, hence are the same unordered pair, excluded here. Thus fixed small exact resultant menus and collision/value differences can also be added to the genuine edge conflicts. This is distinct from the large-divisor partner proof, which controls potentially many resultant values.
 
 This gives an honest arithmetic feature even on very smooth branches (no near-height **common squarefree divisor**), but does not force any gap to have a near-height prime at all. Even if a full product is square, a smooth factor can share its different primes with many different factors, all below this pairwise common-divisor threshold. A future application must identify the actual exact power condition or another arithmetic requirement on the same necklaces, and separately handle smooth spread. The main scalar eighth remains **OPEN**.
+
+**An actual boundary example for sound use of a putative exact power identity.** Even without the conditional large-factor branch, a genuine endpoint-private induced \(C_6\) need not have square resultant holonomy. For \(f(x)=x^3-3x\), \(A=[4,N]\cap\mathbf Z\) for every \(N\ge54\), take \(t=4048\notin V\) and raw rosters \(X=(10,14,18)\), \(Y=(9,17,47)\). The cross-score grid is
+\[
+\begin{pmatrix}
+3780&7940&106760\\
+2048&6208&105028\\
+-1028&3132&101952
+\end{pmatrix}.
+\]
+Exactly the six cyclic marks are represented by the unique witnesses in \((i,i),(i,i-1)\) row order \((22,19),(54,37),(46,45),(13,5),(49,25),(15,6)\). All eighteen roots are distinct; the ordinary defects are \(4,-20,-2,13,-5,10\) and the respective resultants are \(-351,118881,2697,1440,9744,-216\), separately distinct. The rational alternating word has \(37\)-valuation \(-1\). There is no exact square condition forced just by these true holes, private roots, distinct ordinary defects and distinct resultants. The [finite certificate](../experiments/check_support_induced_necklace_raw_overlap_and_nonsquare_word.js) also checks the independent forced-witness-reuse example; enumeration of the positive whole score set through root 200 suffices for this certificate, since every larger consecutive difference exceeds every mark. This is not a construction at hard dyadic density.
