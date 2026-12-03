@@ -1,0 +1,36 @@
+"use strict";
+const P=x=>x**3,phi=x=>3*x*x, p=47,q=11,m=p*q;
+const L=[3,4,17,11],R=[2,12,16,13],roots=[...L,...R];
+const z=(x,k=p)=>(x%k+k)%k;
+const ok=(b,s)=>{if(!b)throw Error(s)};
+const inv=x=>{for(let i=1;i<p;i++)if(z(i*x)===1)return i;throw Error("no inverse")};
+const score=r=>P(r[0])-P(r[1])-P(r[2])+P(r[3]);
+const code=r=>{const [x,y,u,w]=r;return [P(x)+P(w),phi(x)+phi(w),phi(y)+phi(u),(P(x)+P(w))**2].map(v=>z(v));};
+ok(score(L)===-3619&&score(R)===-3619&&score(L)%m===0,"true asymmetric composite carry");
+ok(new Set(roots.map(x=>z(P(x)))).size===8,"p cleaned");
+ok(new Set(roots.map(x=>z(P(x),q))).size<8,"literal q mark does not imply q cleanliness");
+const a=code(L),b=code(R),Delta=b.map((v,i)=>z(v-a[i]));
+const tau=Delta[0];ok(tau!==0,"actual affine chart");
+const u=z(Delta[1]*inv(tau)),v=z(Delta[2]*inv(tau)),w=z(Delta[3]*inv(tau));
+const points2=[];
+const norm=z(u*u+v*v);
+for(let x=0;x<p;x++)for(let y=0;y<p;y++)if(z(x*x+y*y)===norm)points2.push([1,x,y]);
+ok(norm!==0&&points2.some(s=>s[1]===u&&s[2]===v),"actual two-shore direction on smooth non-graph conic");
+const K=z(v-u*u),J=z(w-u*u*u),points3=[];
+for(let x=0;x<p;x++)points3.push([1,x,z(x*x+K),z(x*x*x+J)]);
+points3.push([0,0,0,1]);
+ok(points3.some(s=>s[1]===u&&s[2]===v&&s[3]===w),"true extra observable on projective twisted cubic");
+const dot=(a,b)=>z(a.reduce((s,x,i)=>s+x*b[i],0));
+function check(Pts, char,D){
+  const c=Array(p).fill(0);
+  const k=Pts.filter(s=>dot(char,s)===0).length;
+  for(const s of Pts)for(let r=1;r<p;r++)c[z(r*dot(char,s))]++;
+  ok(c.slice(1).every(v=>v===c[1]) && c[0]-c[1]===p*k-Pts.length,"exact projective cone Fourier multiplier");
+  ok(k<=D,"proper hyperplane section");
+  return c[0]-c[1];
+}
+const e2=check(points2,[1,2,3],2);
+const e3=check(points3,[0,1,2,0],3);
+ok(points3.find(x=>x[0]===0)[3]===1,"genuine vertical projective direction retained separately");
+ok(points3.every(x=>x[0]||x[1]===0&&x[2]===0),"one projective point at infinity, not whole plane");
+console.log(JSON.stringify({p,q,m,t:score(L),Delta,conicPoints:points2.length,twistedPoints:points3.length,conicEigenvalue:e2,twistedEigenvalue:e3}));
