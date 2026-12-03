@@ -721,3 +721,33 @@ Parseval inequality.
 So the unrestricted scalar theorem remains open, but the transfer problem is
 no longer ambiguous: **one full center-support factor is the exact surviving
 obstruction.**
+
+
+---
+
+## 10. Mechanical normalization regression
+
+The exact finite-Haar identities, nonprincipal subtraction, flat-cell
+sharpness model, and the \(K\)-book support count are checked by
+
+\`experiments/check_main_positive_to_nonprincipal_transfer.js\`.
+
+GitHub Actions **Integrator support regressions**, run
+\`47164214855\`, passed this new step together with the existing integrator
+suite.  The regression printed
+
+\[
+\texttt{fullAverage}=8.375=\texttt{Q},
+\qquad
+\texttt{npAverage}=6.6875
+=\texttt{Q}-\texttt{principalSlice},
+\]
+
+and the flat sharpness test gave
+
+\[
+\texttt{flatV}=1.5=\texttt{predictedFlatV}.
+\]
+
+These finite checks validate the normalization algebra only; they are not
+evidence for the unresolved synchronized two-port compression theorem.
