@@ -1,0 +1,68 @@
+# Fixed true diagonal anchors: exact powerclass exclusion and a nonadditive CRT prime cycle
+
+This uses the actual anchors and exact values of the [single-pair CRT arrays](support-native-crt-single-pair-matrix.md) and [per-prime-pair positive source](support-root-scale-prime-pair-thickness.md), not an arbitrary residue matrix. A genuinely supplied short exact class menu can be paid. A prime cycle, even with all of its own roots genuinely private, does not itself make such a menu or a carry rectangle between different prime pairs.
+
+Use the positive pure cube input. For opposite actual binary pairs \(A,D\), let \(a=T(A),d=T(D)\), \(K=a+d>0\), and \(\Delta=d-a\). For actual middle pairs \(B,C\) write
+\[
+ b=T(B),\quad T(C)=K-b,\qquad p\mid b-a,\quad q\mid b-d,
+ \quad p\nmid b-d,\quad q\nmid b-a .
+\]
+All transitions used here are nonzero; the cross conditions in particular imply \(\Delta\ne0\). The signs of the two transitions need not be the same. The exact positive binary-score fibres are divisor-sized, uniformly at polynomial height. A fixed actual nonzero transition attaches to \(O(1)\) labels in its root-scale prime bank, not to all its divisors counted with multiplicity.
+
+## 1. Exact product/ratio classes of the middle or transverse labels
+
+For fixed true anchors, any one prescribed exact squareclass or cubeclass of
+\[
+ (b-a)(b-d),\quad (b-a)/(b-d),\quad b(K-b),\quad\text{or}\quad b/(K-b)
+\]
+allows at most \(M^\epsilon\) actual middle records, including their available prime labels. The assertion is independent of which graph of \((p,q)\)'s was found.
+
+For the transverse forms use \(\gcd(b-a,b-d)\mid \Delta\); for the middle-score forms use \(\gcd(b,K-b)\mid K\). Outside primes dividing this fixed integer and the specified class, each nonzero valuation belongs to just one factor. Hence it must be divisible by \(m=2\) or \(3\), as appropriate; the sign for a squareclass is included. There are only \(M^{o(1)}\) possibilities for the two individual powerclasses. After fixing them one obtains a nonzero uniform binary quadratic or cubic norm equation, for example
+\[
+ \lambda u^m-\mu v^m=\Delta .
+\]
+The nonzero value, all coefficients and variables have polynomial height. This gives \(M^{o(1)}\) solutions by the bounded-degree ideal-divisor/unit count, or by factoring directly in split cases. A resulting \(b\) specifies both binary scores literally, giving only divisor-many actual physical pairs. None of this argument treats a residual class after dividing by the unknown labels \(pq\) as the same class.
+
+The same decoder applies if one supplies the \(m\)-power class of \(F(b)\), where \(F\) is a fixed bounded-degree polynomial of polynomial height with **two distinct rational linear factors** each of multiplicity prime to \(m\). Outside the primes from the class, the coefficients and the nonzero resultants of distinct factors, those two linear values each have valuations divisible by \(m\). Once their individual classes are fixed, eliminating \(b\) between the two literal linear values gives a nonzero quadratic/cubic norm. Literal zeros of \(F\) give only boundedly many \(b\)'s and are counted separately. This covers, for instance, exact mixed products built from the four displayed linear factors, but not a hidden mod-\(p\) or mod-\(q\) substitute for that product.
+
+It follows that a true fixed-anchor middle graph of power-superlinear size must use almost that many distinct classes for each of the four specified products or ratios (up to arbitrary subpower loss). Conversely a menu of \(L\) such exact classes specified **for each actual pair of anchors** pays at most \(L n^{4}M^\epsilon\) original marked tuples across all anchor choices. This is a branch payment, not proof that the actual graph concentrates on a short menu. Even on a single shore, an actual cubeclass \((b-a)\in\lambda\mathbb Q^{*3}\) forces \(p^3\mid b-a\) unless \(p\) belongs to the support of \(\lambda\); thus treating one marginal class as bounded without further data moves to a genuinely different higher-valuation branch.
+
+## 2. One anchor orbit already pays the whole corresponding \(n^5\) stratum
+
+A different useful menu specifies at most \(L\) rational cubeclasses of the **diagonal ratio \(d/a\)** for each known actual \(A\), without guessing the other anchor. Write \(d=\lambda u^3\) in one such class, with \(\lambda\) the positive cubefree representative of the actual score class of \(d\). Any nonempty class has a representative of polynomial height. If \(D=(x,w)\), then
+\[
+ (x/u)^3+(w/u)^3=\lambda .
+\]
+By the [uniform rational-point count on a fixed Fermat diagonal](support-concurrent-ordinary-sum-kummer.md#3-reverse-supplied-true-lines-constrain-moving-shared-ordinary-sums), there are \(M^\epsilon\) possible bounded-height rational pairs \((x/u,w/u)\). For each such pair, one actual root \(x\in A_{\rm source}\) fixes the scale and hence \(D\), since the ratio is nonzero on the positive tail. Thus there are at most \(LnM^\epsilon\) true \(D\)'s for each actual \(A\). Choose \(A\) in at most \(n^2\) ways and, given the two anchors, choose \(B\) freely in at most \(n^2\) ways and \(C\) by its fixed exact binary score at divisor cost. Including the bounded independent prime attachments therefore gives
+\[
+ \ll_\epsilon L n^5 M^\epsilon
+\]
+actual marked original tuples. The \(L\)-menu can vary with the already named actual \(A\), but may not depend on the hidden \(D\) or an unknown middle pair without a new budget. In particular the fixed-power scalar excess cannot come from rationally cubic-related opposite anchors.
+
+This pays an **honest rational elliptic isogeny of the two diagonal Fermat anchor curves**, if one is independently obtained. Let \(E_a:X^3+W^3=aT^3\) and \(E_d:X^3+W^3=dT^3\), with the common rational infinity point as origin. If \(d/a\) is a rational cube, the curves are rationally isomorphic by scaling the two affine coordinates. Conversely over \(\overline{\mathbb Q}\) such a scaling by \(\beta\), \(\beta^3=d/a\), identifies them. Their characteristic-zero endomorphism rings are \(\mathbb Z[\zeta_3]\), since the visible cube-unit automorphism generates the maximal imaginary quadratic order; all these endomorphisms are defined over \(\mathbb Q(\zeta_3)\). If \(d/a\) is not a rational cube, its cube root does not belong to the quadratic field either (its minimal polynomial over \(\mathbb Q\) has degree three). A nonidentity automorphism of the cyclic cubic extension of \(\mathbb Q(\zeta_3)\) sends \(\beta\) to \(\zeta_3 \beta\), and so sends the chosen isomorphism to its composition with a nontrivial order-three automorphism. It fixes all endomorphisms of the source. Hence it cannot fix any nonzero homomorphism between the two curves (a nonzero elliptic homomorphism is surjective, so the nonidentity order-three automorphism cannot fix it). Thus the nonzero rational Hom case is exactly the cubic-related case.
+
+A modular isomorphism does not imply this. For example at any inert prime \(p\equiv2\bmod3\) not dividing the scores, every unit \(d/a\) is a cube modulo \(p\), so these two twists are modularly isomorphic irrespective of their rational cubeclasses. An arbitrary high-genus correspondence dominating both anchors likewise need not give a nonzero homomorphism of their Jacobians. This cut uses true characteristic-zero nonzero Hom, not the existence of two separate modular projections.
+
+## 3. A genuine finite prime cycle that is not an additive carry rectangle
+
+Take the actual opposite root pairs
+\[
+ A=(385,558),\qquad D=(707,872),
+\]
+so \(a=230807737,\ d=1016448091,\ K=1247255828\). Use the true first-prime rows \(p=53,89\) and second-prime columns \(q=113,179\), all inert for pure cubing. The four actual middle choices, in row-major order, are
+\[
+\begin{array}{c|c|c|r}
+p&q&B;C&b\\ \hline
+53&113 &(404,817);(270,851)&611277777\\
+53&179 &(837,854);(167,322)&1209212117\\
+89&113 &(193,509);(335,1023)&139061286\\
+89&179 &(622,653);(239,894)&519086925
+\end{array}
+\]
+All twenty literal roots are distinct. On each leg (both edges at one fixed prime, with both anchors included), the twelve signed raw and signed-score residues are distinct up to sign modulo that very prime. Every native edge satisfies the exact sum \(b+T(C)=K\), the two stated transverse divisibilities, and both cross exclusions. Nevertheless
+\[
+ b_{11}-b_{12}-b_{21}+b_{22}=-217908701\ne0 .
+\]
+Thus cyclicity of the **prime label graph across different CRT arrays** does not make its real scores additive, even in a fully clean literal cycle. The four coupled product squareclasses and the four coupled product cubeclasses of the transverse shifts are also different. This is not a contradiction inside one fixed native array: each edge already is one genuine fixed-\((p,q)\) rectangle. Nor is it a growing superlinear counterexample or a claim that the four increments are all of the same sign. It refutes only an automatic cross-prime additive relation or automatic repetition of these literal classes on a prime cycle.
+
+[Regression](../experiments/check_support_fixed_anchors_prime_cycle.js) recomputes every exact cube and native congruence, the prime-leg privacy checks, and the four different exact product classes. The proof above pays a **given** short class menu. It does not show that the larger actual fixed-anchor prime graph must have one.
