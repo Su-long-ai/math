@@ -61,3 +61,73 @@ Indeed let a hypothetical curve project nonconstantly to the positive pair cubic
 where \((y,v),(y',v')\) are the source minus pairs. To check the coefficient, write the two bracket terms in the usual forward-chord convention: after their leading \(-1\) terms, the source-dependent coefficients are \((y-V)/A\) and \((v-B)/W\); the common active difference grows as \(-A^3\). Since \(\rho\notin\mathbb F_q\), the displayed coefficient cannot vanish unless the ordered minus pairs coincide, excluded. This contradicts a fixed relative voltage. If the positive projection is constant, choose the analogous non-field pole \(\sigma\) of the negative projection; the leading coefficient is then a nonzero multiple of \((x-x')+(u-u')/\sigma\) from the two source plus pairs. This proves the uniform claim by isolated Bézout.
 
 The same argument covers \(R_*=1\) if **exactly one** of the two source potential differences is zero: the ratio equation then forces the opposite target potential to be a fixed constant, so one of the two pair projections is constant on a putative curve. When both source potential differences are nonzero, \(R_*=1\) is a genuine affine relation between both target potentials; a putative fibre can project nonconstantly to both cubics. That exceptional identity-ratio case is not the already-paid case where both source potentials are equal and is not ruled out here.
+
+
+## 5. The identity-ratio branch on the native score plane
+
+This section closes the remaining geometric ratio-one branch **on the same score-plane-tagged native operator**, up to a finite list of bounded-degree source pairs and a finite list of target planes. It is complementary to fixing target potentials rather than target **scores**.
+
+For \(R=1\) and both source potential differences nonzero, the affine relation between target potentials can be written
+\[
+                   T_B=mT_A+b,\qquad m\ne0 ,
+\]
+over \(\mathbb F_q\). In this paragraph the true pair-potential coordinate is normalized by \(T_A=3(A^2+W^2)+2\kappa\), and similarly \(T_B\); it differs from a convention using \(3\) times the sum of squares by a fixed additive constant and has the same differences. For \(f(A)+f(W)=D\), set \(s=A+W\). Then
+\[
+      s^3-T_As+2D=0,\qquad
+       (A-W)^2=(2T_A-3s^2-4\kappa)/3.                         \tag{5}
+\]
+
+### 5.1 Which affine maps can give a reducible fibre product?
+
+There are two finite triples of branch values in the pair potential \(T\):
+\[
+ \mathcal S_1:\ T^3=27D^2,\qquad
+ \mathcal S_2:\ (T-2\kappa)(T+4\kappa)^2=54D^2.                \tag{6}
+\]
+The first is the discriminant of the cubic in (5). For the second, the three roots of \(s^3+4\kappa s-4D=0\) are the finite pair-diagonal branch parameters and \(T=3s^2/2+2\kappa\) there. Equivalently the norm of \((2T-3s_i^2-4\kappa)/3\) over the three cubic roots \(s_i\) is a degree-three polynomial with exactly these zeros: its leading term at infinity is \(2T^3/27\), since two roots have \(s_i^2\sim T\) and the third has \(s_i\sim 2D/T\). Away from the finitely many singular plane scores and \(D=0\), each triple consists of distinct points. The additional possible overlap imposes
+\[
+ 2(3u+4\kappa)^3-27u(u+4\kappa)^2=0,\qquad u=s^2,
+\]
+whose leading coefficient is \(27\); this gives only finitely many further \(D\), uniformly. Remove these finite planes at the same positive fifth-scale cost as in §3.
+
+For the remaining planes, the cubic has \(S_3\) Galois group over \(\bar k(T)\) (it is the degree-three map \(s\mapsto s^2+2D/s\), with a nonsquare cubic discriminant). The full normal closure of the degree-six pair cover is a subgroup of the signed-permutation group \(\mathbb F_2^3\rtimes S_3\) surjecting onto \(S_3\). Its sign kernel is \(S_3\)-invariant. The invariant dual of any such kernel has dimension at most one: the permutation module is the direct sum of the trivial all-ones line and the simple even-sum two-dimensional module (the three nonzero even vectors are transitive). More directly, the possible invariant kernels are \(0\), the all-ones line, the even subspace, and the full module. The discriminant square-root gives the first quadratic subfield; the product of the three ordering square-roots gives the second, independent because their finite branch sets \(\mathcal S_1,\mathcal S_2\) are disjoint. Thus the only nontrivial quadratic subfields have finite branch sets \(\mathcal S_1,\mathcal S_2,\mathcal S_1\cup\mathcal S_2\).
+
+A nontrivial common subextension of the two affine-related **Galois closures** would have a nontrivial solvable quotient of the signed-permutation group. Such a quotient has a nontrivial cyclic prime-order quotient, necessarily of order \(2\): a quotient of order \(3\) would kill the \(2\)-kernel and then factor through \(S_3\), which has no such quotient. Thus some quadratic subfield would coincide. Its finite branch set must match under the affine coordinate transformation. Since each of the three possible sets has at least three distinct finite points, there are only \(O(1)\) exceptional affine maps \((m,b)\) (choose images of any two distinct points from the matching sets). Off this explicit set of affine matches the two Galois closures are linearly disjoint, and hence their pair-cover fibre product on the line \(T_B=mT_A+b\) is irreducible.
+
+### 5.2 On an irreducible line fibre product the relative voltage cannot be constant
+
+At each infinity point of the pair-score cubic, \(T\) has pole order two. For each of the two cubic factors the three leading pair slopes are the three roots of \(-1\). On the normal completion of the irreducible product over the potential line, all pairs \((\rho,\sigma)\) of these slopes occur, and both local leading choices of \(V/A\) occur for each pair. This follows either from local Hensel branches or from the tensor product of the two tame quadratic completed fields over \(\bar k((1/T_A))\): both have ramification degree two and the tensor product splits into the two relative signs. For \(\rho=\sigma\) this gives \(V/A\to\lambda=\pm\sqrt m\).
+
+Use a non-field \(\rho=\sigma\) (at a prime \(q\equiv2\bmod3\)). If \(m\ne1\), both signs have \(\lambda\ne1\) and \(\lambda^3\ne1\) (a nontrivial cube root's square would not lie in the original field). For the old forward source chords \((x,y),(u,v)\), the leading order-two coefficient of \(H(r,d)-H(r',d)\), up to nonzero factors, is
+\[
+    \Delta y-\lambda\Delta x+
+          (\Delta v-\lambda\Delta u)/\rho .
+\]
+This follows by expanding the bracket \(1+(A-x)/(j-(A-V))+(W-u)/(k-(W-B))\) to its first source-dependent coefficient; the common active score has a cubic pole. If \(H(r,d)-H(r',d)\) were constant, both signs would make these coefficients zero. The sum and difference then give \(\Delta y+\Delta v/\rho=0,\Delta x+\Delta u/\rho=0\), so all differences are zero over the original field, excluded.
+
+If \(m=1\), take \(\lambda=-1\), also nonparallel and with cubic active order. Its vanishing forces both source chord midpoints to agree with their primed midpoints over the original field. Put those midpoints \(M_1,M_2\) and their forward gaps \(j,k\), \(j',k'\). Since \(m=1\), the two source potential differences sum to zero, so \(j^2+k^2=j'^2+k'^2\). Because their native score plane is the same, equality of the sum of the two pair scores gives
+\[
+       M_1(j^2-j'^2)+M_2(k^2-k'^2)=0.
+\]
+If \(M_1\ne M_2\), the two gaps individually agree up to signs, so the two records have shared roots. If \(M_1=M_2=M_0\), the conditional zero sum of the two forward chord scores gives
+\[
+ (j+k)\left[3M_0^2+\kappa+(j^2-jk+k^2)/4\right]=0.
+\]
+The branch \(j=-k\) is already an internally repeated-root record. Otherwise the fixed \(j^2+k^2\) and this factor fix \(jk\) as well, so the two gaps are again the same up to common sign and interchange. The source pairs cannot be physically private. Thus a live relative fibre with \(R=1\) is zero-dimensional also in this case, outside the exceptional affine matches.
+
+### 5.3 The exceptional source pairs have bounded row/column degree, not just an algebraic label
+
+For a fixed source potential pair \((A_r,B_r)\), if the actual ratio-one line for another source \((A_{r'},B_{r'})\) coincides with one of the finite affine maps \(B=mA+b\), the \(A\)-quadratic products have the same unordered roots:
+\[
+  \{A_r,(B_r-b)/m\}=\{A_{r'},(B_{r'}-b)/m\}.
+\]
+Either both potentials are the same, or the ordered opposite source potentials are uniquely \(((B_r-b)/m,\ m A_r+b)\). On the actual fixed source score plane \(C\), any specified pair potential determines at most six ordered pair residues (the cubic for its ordinary sum, then the quadratic for the roots), hence both potentials together give at most 36 records. The equal-potential case itself is bounded by the same count there. On a true globally residue-clean support these bounds are physical, not averaged. Likewise if two native records at one fixed exact \(h\) and score plane \(C\) share one actual root, that root fixes its entire pair through the score injection, and the complementary true pair score is fixed by \(h\), giving only \(M^{o(1)}\) matching source records, even if the sharing is between opposite shores. This also pays the non-private source alternatives in the pole argument. Apply the same argument on both sides of the native graph.
+
+Thus the block \(C\to D\), legitimately fixed by an existing \(\tau\)-tag, has a relative one-character/additive Schatten-fourth upper without introducing an absolute \(H\)-tag. Use generic bounded four-corner completion from the relative fibres, and pay rectangles incident to an exceptional source pair by its bounded degree times the unrestricted target weights. With actual separable square-root vertex amplitudes and \(b_*=\max b_r\), the result is
+\[
+ \mathbb E_{\xi,\chi}\|K_{\xi,\chi;C,D}\|_{S_4}^4
+ \ll M^{o(1)}b_*
+ \big[(\mu_C\mu_D)^{3/2}+\mu_C\mu_D^2+\mu_C^2\mu_D\big],
+ \quad \mu_C=\sum_{r\text{ in plane }C}b_r .
+\]
+The symmetric weighted Loomis--Whitney bound handles the good rectangle relation, exactly as in C01's fixed-voltage theorem. For example for the deterministic tester \(\sqrt b\), summing its squared bilinear forms over authentic \(\tau\) tags by Minkowski and the ordinary convolution Young inequality gives the upper \(M^{o(1)}(b_*\mu_{\max})^{1/2}\mu_{\rm tot}^{3}\), where \(\mu_{\max}=\max_C\mu_C,\ \mu_{\rm tot}=\sum_C\mu_C\). This bound intentionally keeps the authentic \((\xi,\chi)\) averages and exact native record level throughout. It cannot be read as introducing either \(\xi\) or \(\tau\) into an untagged positive lower. The older positive-versus-signed placement question is still separate.
