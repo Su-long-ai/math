@@ -28,6 +28,7 @@ function rawRat(B,A){
 const U=A=>[A[1],A[0],A[2],A[3]],Vv=A=>[A[0],A[1],A[3],A[2]];
 const codes=X=>[m(su(X)),mul(X[0],X[1]),mul(X[2],X[3])], I=codes(X),J=codes(Y);
 const first=new Map, relative=new Map, exceptional=new Map, voltage=new Map;
+const twoRoleVoltage=new Map;
 const rootInQ=[];for(let x=0;x<q;x++)rootInQ[m(sc(x))]=x;
 function Hnative(I,Z){const [x,u,a,b]=I,[Y,W,V,Z0]=Z.map(y=>rootInQ[y]),s=m(x-a),t=m(u-b),q1=m(Y-V),q2=m(W-Z0);if(!m(q1-s)||!m(q2-t))return null;return mul(m(sc(x)-sc(a)-sc(Y)+sc(V)),quotient(q1*q2-s*t,(q1-s)*(q2-t)));}
 let count=0, degenerate=0;
@@ -52,6 +53,11 @@ for(let a1=0;a1<q;a1++)for(let a2=0;a2<q;a2++)for(let b1=0;b1<q;b1++){
  ck(degen===col,'double-constant locus is literal score-code collinearity');
  const put=(G,key)=>G.set(key,(G.get(key)||0)+1);
  put(first,[rho,tau,lambda].join(','));
+ if(lambda!==1&&m(lambda*rho)!==1){
+  ck(C===quotient((1+L)*(a0+a_1*L),L+lambda),'two-role meromorphic score formula');
+  const hSingle=Hnative(V[0],W);
+  if(hSingle!==null)put(twoRoleVoltage,[lambda,rho,hSingle].join(','));
+ }
  put(degen?exceptional:relative,[rho,tau,rel].join(','));
  count++;if(degen){degenerate++;const h0=Hnative(V[0],W),h1=Hnative(V[1],W);if(h0!==null&&h1!==null)put(voltage,m(h0-h1));}
 }
@@ -81,5 +87,5 @@ for(let s=0;s<q2;s++)for(let t=0;t<q2;t++){
  const F=(x,u)=>m(sc(x)+sc(u)-sc(x-s)-sc(u-t),q2);
  if(!F(x0,u0)&&!F(x1,u1))twinFibre++;
 }
-ck(twinFibre<=6 && mx(voltage)>0 && mx(voltage)<=756,'true double-gap and relative voltage fibre checks');
-console.log(JSON.stringify({q,targets:count,maxSingleSource:mx(first),maxNondegenerateRelative:mx(relative),degenerate,exceptionalSignatures:exceptional.size,maxExceptionalVoltage:mx(voltage),twinFibre}));
+ck(twinFibre<=6 && mx(voltage)>0 && mx(voltage)<=756 && mx(twoRoleVoltage)>0 && mx(twoRoleVoltage)<=540,'true double-gap and relative voltage fibre checks');
+console.log(JSON.stringify({q,targets:count,maxSingleSource:mx(first),maxNondegenerateRelative:mx(relative),degenerate,exceptionalSignatures:exceptional.size,maxExceptionalVoltage:mx(voltage),maxTwoRoleVoltage:mx(twoRoleVoltage),twinFibre}));
