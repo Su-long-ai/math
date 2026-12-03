@@ -27,7 +27,7 @@ function labels(q,d) {
 }
 const H=(a,b)=>labels(a,b)?.[0], W=(a,b)=>labels(a,b)?.[1];
 const key=(a,b)=>a+":"+b;
-let frames=0, Wtests=0, joint=0, incidences=0, maxDegree=0, checkedLiftCap=0, samePointsOccur=0;
+let frames=0, Wtests=0, inversionChecks=0, joint=0, incidences=0, maxDegree=0, checkedLiftCap=0, samePointsOccur=0;
 for(let attempt=0;attempt<440 && frames<50;attempt++){
  const q0=V[next()%V.length],d0=V[next()%V.length], base=labels(q0,d0);
  if(!base)continue;
@@ -53,6 +53,11 @@ for(let attempt=0;attempt<440 && frames<50;attempt++){
    const z=labels(q,d);if(!z)continue;
    Wtests++;
    assert((mod(z[1]*base[1]-W(q0,d)*W(q,d0))===0)===collide,"exact physical native W cross-ratio equals point-line equation");
+   const iy=t=>[I[mod(t.a-q0.a)],I[mod(t.b-q0.b)]];
+   const norm=(e,g)=>mod((e[0]-g[0])*(e[1]-g[1]));
+   const IQ=iy(q), ID=iy(d), ID0=iy(d0);
+   assert((norm(IQ,ID)===norm(IQ,ID0))===collide,"actual native Mellin-flat equivalent to split-norm isosceles under one-frame inversion");
+   inversionChecks++;
    if(!collide||mod(z[0]-H(q0,d)-H(q,d0)+base[0]))continue;
    assert(mod(H(d,q)-H(d0,q)-H(d,q0)+H(d0,q0))===0,"dual physical relative H");
    actualCount++;pre.set(q,1+(pre.get(q)??0));post.set(d,1+(post.get(d)??0));
@@ -65,4 +70,4 @@ for(let attempt=0;attempt<440 && frames<50;attempt++){
  joint+=actualCount;
 }
 assert(frames===50&&Wtests&&joint&&maxDegree<=84&&samePointsOccur,"nonvacuous physical comparison");
-console.log(JSON.stringify({p,M,actualConditionalRecords:Q.length,frames,Wtests,joint,incidences,maxDegree,checkedLiftCap,samePointsOccur}));
+console.log(JSON.stringify({p,M,actualConditionalRecords:Q.length,frames,Wtests,inversionChecks,joint,incidences,maxDegree,checkedLiftCap,samePointsOccur}));
