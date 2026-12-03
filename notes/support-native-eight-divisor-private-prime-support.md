@@ -61,6 +61,30 @@ There is a sharper rank statement that need not select mutually new primes block
 \]
 in the fixed-power branch. Indeed choose \(r\) pivot primes so these \(r\) valuations determine the vector in its (finite-support) span. Nonnegative integer valuations on \(|\sigma_i|\ll_P M\) give at most \((1+O_P(\log M))^r\) possible vectors; mask-supported factors give \(M^{o(1)}\) magnitudes per vector by (3). Then use (2). The same counting proof works for a pre­given \(r\)-dimensional subspace and shows that its incidence with one coordinate is at most \((1+O_P(\log M))^r K^{1/2+o(1)}M^{o(1)}\).
 
+### Whole-block independence at the larger logarithmic scale
+
+There is a stronger whole-block result, using a finite field for **valuation coefficients**, not a new congruence on the cubic roots. Let \(L\) be a prime with
+\[
+ \log_2(CM)<L\le 2\bigl(\lceil\log_2(CM)\rceil+1\bigr),
+\]
+using Bertrand's postulate and \(C\) bounding every \(|\sigma_i|/M\). Let \(w_i\) be the vector of valuations of the original \(|\sigma_i|\) at primes outside the fixed polynomial-height mask, reduced modulo \(L\). Each nonzero valuation is strictly smaller than \(L\), so no existing prime disappears on reduction.
+
+For **every** nonzero \(\boldsymbol a\in\mathbf F_L^8\) and every finitely supported prescribed vector \(\lambda\), uniformly,
+\[
+ \#\left\{S:\sum_i a_i w_i(S)=\lambda\right\}
+ \le K^{1/2+o(1)}M^{o(1)} .
+ \tag{4}
+\]
+If the fibre is empty this is immediate. Otherwise fix just one true base in it. The support of \(\lambda\) lies in the union of the prime supports of the eight true divisor magnitudes at that base. This new support is carried by their polynomial-height product; one does **not** take the full height of the valuation representative of \(\lambda\), which could be much larger. At any other base in the fibre, choose a coordinate \(a_i\ne0\). Every outside-mask prime of \(\sigma_i\) contributes a nonzero coordinate to \(\lambda\): there is no contribution from another \(\sigma_j\) by the within-base disjointness, and the valuation is nonzero in \(\mathbf F_L\). Hence this \(\sigma_i\) has all its prime factors in the old mask and the one fixed witness product. Equations (2)–(3) now prove (4).
+
+After choosing \(t\) bases, there are at most \(L^{8t+8}\) prohibited events of the form (4) for a relation involving the next block and the span of the previous \(8t\) vectors. For \(t\le \lfloor\log K/(64\log L)\rfloor\), their union excludes at most \(K^{5/8+o(1)}M^{o(1)}\) bases, much fewer than the \(K^{1-o(1)}\) available in the fixed-power branch. Thus from the **same physical sample** one can choose
+\[
+ t\gg\log K/\log\log M
+\]
+whole eight-divisor blocks so that all \(8t\) outside-mask valuation vectors are linearly independent over \(\mathbf F_L\). They are consequently independent over \(\mathbf Q\): any rational relation would give a primitive integral relation, not all coefficients divisible by \(L\), contradicting independence after reduction. This increases the earlier private-prime scale, at the cost of not assigning a fresh individual prime to every new divisor. It gives no independence in the square or cube class group.
+
+For fixed \(B\), there is also a whole-block bounded-coefficient dissociation of size \(t\gg_B\log K\). The exact fibre \(\prod_i|\sigma_i|^{a_i}=C'\), with \(\boldsymbol a\in[-B,B]^8\setminus\{0\}\), is bounded by the same proof using **exact** outside-mask valuations. Even for an arbitrarily high-height \(C'\), its outside-mask support is contained in one true witness product if the fibre is nonempty. At stage \(t\) there are at most \((2B+1)^{8t+8}\) prohibited relations, so choose \(t\le \log K/(64\log(2B+1))\) and sum (4)'s exact analogue. This only prohibits relations with coefficients in the specified box, not all relations at the larger scale.
+
 ## 3. A private-prime test for prospective exact carriers
 
 A consequence within each near-full original base family is that an exact monomial identity
