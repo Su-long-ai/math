@@ -80,4 +80,24 @@ The odd endpoint pair \((i_*,j_*)\) need not itself be an edge, and its predicte
 
 The [exact same-native regression](../experiments/true_pointed_two_axis_theta_missing_closure.py) goes beyond omitting an existing cell. It uses pure cubes, (p=251,q=257), 26 actual roots with both signed raw and signed cube injectivity at both primes, one fixed anchor, and six genuine zero-curl rectangles forming two root-private length-three paths. Both paths give the exact closing score (1,803,879,441), which is **not represented by any pair of these actual roots**, even permitting a repeated root. Thus an individual real arithmetic fan does not force the closing cell to be available at all. This is a bounded fixture, not an asymptotic obstruction to the quantitative same-weight test.
 
+## 6. A genuine signed B04 theta on exactly these physical edges
+
+For this refinement use the actual original root and cubic-score injective signed mask at the chosen native prime \(q\). Work in the fixed normalized odd polynomial \(P(X)=X^3+\kappa X\), retaining the original slots and weights. Fix once for each anchored link one anchor root \(a\). Choose one role \(x_i\) on each physical row arm, one role \(y_j\) on each physical column arm, and, when admissible, one root \(z_{ij}\) in its actual opposite pair. For one true edge put
+\[
+ c=(x_i,z_{ij}),\qquad d=(-y_j,-a),\qquad
+ t_e=P(x_i)+P(y_j)-P(a)-P(z_{ij}),\qquad
+ H_e=x_i+y_j-a-z_{ij}.
+\]
+This gives the actual B04 graph edge \(x_i\longleftrightarrow -y_j\) with common companion \(-a\) and physically private second companion \(z_{ij}\). In the notation \(j_c=x_i-z_{ij}\), \(r_d=a-y_j\), this is \(t_e=G(c)-G(d)\), \(H_e=j_c-r_d\). The crossed complementary four-root term from the original genuine rectangle has **exact** score \(-t_e\), by zero integer curl, not merely a residue equality.
+
+The signed role refinement costs a fixed factor before the extremal argument. For a fixed edge and fixed \(x_i,y_j\), each of \(t_e,H_e\) can vanish modulo \(q\) for at most one of the two possible actual \(z_{ij}\), by the signed raw/cube injectivity. If all four arm role pairs had no usable \(z_{ij}\), each of their values \(x_i+y_j-a\) would belong to the at most two distinct opposite root residues, because a separate \(H_e=0\) witness would be required for each arm-role pair. But the sum of two distinct-residue two-element sets in this odd prime field has at least three elements. This is impossible. Thus random choices of one role on each arm preserve every original edge with probability at least \(1/4\) before deterministic selection of an admissible opposite slot. Both \(j_c\) and \(r_d\) are also units by the same root mask. This refinement is independent of the three root-role separation above. Consequently the same earliest-deletion proof, with a different absolute constant, yields a theta on these admissible B04 edges through every relevant corner in the final weighted core. The graph equalities are unchanged, because the selected physical arm root at a vertex is fixed across its edges. No return voltage is asserted to vanish.
+
+The actual voltage of one such oriented graph edge is
+\[
+ \zeta_e=t_e\frac{a-y_j}{H_e}.
+\]
+Along an odd branch from a row vertex to a column vertex, the true B04 voltage is \(\sum_\ell (-1)^{\ell-1}\zeta_{e_\ell}\) and the path endpoints are exactly the two selected arm roots \(x_{i_*},-y_{j_*}\). The anchor companion is physical and common, not an extra root-private slot. These B04 expressions use signed arms; an outside estimate requiring a one-sign input cannot inherit this auxiliary chart without respecting that sign convention. The general refinement has only one prescribed native prime \(q\); simultaneous p/q phase units and nonzero B09 quotient factors are not supplied by its proof. In the finite missing-endpoint fixture, all six edges happen to be live even at both native primes and have B09 quotient units. The two branch voltage residues are \((69,11)\) and \((36,187)\) under \((p,q)\), respectively, which also shows that equal exact closing-score prediction in (2) does not force equal return voltage, even on this signed graph.
+
+A sharpened quantified arithmetic test is to compare the two actual B04 returns after freezing one anchor root and the original weights, while charging all variable opposite physical companions. The exact score formula (2) alone cannot be substituted for this return condition.
+
 No proof of the unrestricted eighth moment is claimed.
