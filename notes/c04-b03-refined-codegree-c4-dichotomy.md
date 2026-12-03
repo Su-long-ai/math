@@ -1,23 +1,30 @@
 # C04 checkpoint 01 — B03-refined weighted codegree/C4 dichotomy
 
-**Status.** PROVED combinatorial transfer lemma on the live fixed-nonzero-\(t\) bank, using the latest global B03 full-lift fibre theorem as arithmetic input. This does **not** close the projected-fibre off-diagonal energy. It reduces every fixed-power codegree excess to genuine repeated-label \(C_4\) mass while preserving the original row normalization by square-root weights.
+**Status.** PROVED abstract weighted codegree/C4 lemma, instantiated only with the **main-integrated fixed-anchor B03 fibre**. This does **not** close the projected-fibre off-diagonal energy. It reduces a fixed-anchor refined codegree excess to genuine \(C_4\) mass while preserving the original row normalization by square-root weights. Cross-anchor aggregation remains OPEN.
 
 ## 1. Inputs and scope
 
 The scalar residual is the endpoint-disjoint projected-fibre off-diagonal term. The 2D Lai–Wu theorem pays only the diagonal \((s,u)=(s',u')\) term; its horizontal-column common-neighbour divisor lemma does not directly survive the projection \(u+\kappa s=w\).
 
-For C04 we use the stronger current B03 input. At one fixed nonzero exact carry \(t\), write the primitive direction and full exact lift label as
+For C04 we use only the B03 statement currently integrated by main. At one fixed nonzero exact carry \(t\), retain a **physical anchor** \(w\), a primitive direction, and the exact lift pair:
 \[
-\sigma=(k,m,U,V),\qquad
-U=(kj-mj')/p,\quad V=(kh'-mh)/p.
+\sigma=(w,k,m,U,V),\qquad
+U=(kj-mj')/p,\quad V=(kq'-mq)/p.
 \]
-The global exact-lift norm theorem proves, after removing its explicitly \(nM^{o(1)}\)-payable zero-norm component, that each fixed full label \(\sigma\) is realized by only
+B03 proves
 \[
-\Delta=M^{o(1)}
+\boxed{
+\#\{\text{ordered records with }(w,k,m,U,V,t)\text{ fixed}\}\le4,
+}
 \]
-true physical records **across all anchors**, not merely at one anchor.
+with the sharper bound \(2\) when \(U=0\). Thus for one fixed-anchor refined state we may take
+\[
+\Delta=4.
+\]
 
-This is the correct arithmetic analogue of the divisor-thin ingredient in Lai–Wu for the present projected problem. It does not say a projected fibre is sublinear, and it is compatible with the A08/B08 linear matching controls.
+B03 also proves rooted local multiplicity \(\le4\) per prescribed graph slot for the anchor-free color \((k,m,U,V)\), but main's current HANDOFF explicitly warns that this does **not** justify replacing the anchor-refined state by an anchor-free global \(M^{o(1)}\) fibre. A newer branch-level global-norm proposal exists, but it is not used here until integrator audit.
+
+This fixed-anchor input is the safe arithmetic analogue of a divisor-thin local common-neighbour ingredient. It does not say a projected fibre is sublinear, and it is compatible with the A08/B08 linear matching controls.
 
 We now isolate what this input gives for arbitrary nonnegative weights.
 
@@ -78,12 +85,14 @@ Finally put
 \]
 by \(2x_ix_j\le x_i^2+x_j^2\). Sum over \(\sigma\). \(\square\)
 
-Thus the **first** codegree moment is already divisor-thin:
+For a B03 fixed-anchor state \(\Delta=4\), this becomes the absolute bound
 \[
-\sum_{v<v'}d(v,v')\le M^{o(1)}H
+\boxed{
+\sum_{v<v'}d(v,v')\le \frac32 H.
+}
 \tag{2.7}
 \]
-on the B03 bank.
+The unresolved issue is not this local two-path load but how the endpoint-disjoint residual decomposes into, and then sums over, legitimate anchor-refined slices.
 
 ### Lemma 2.2 — low-codegree / true-\(C_4\) split
 
@@ -144,7 +153,7 @@ Q\ge\frac18
 \tag{2.10}
 \]
 
-Hence with \(\Delta=M^{o(1)}\) and bounded incidence amplitudes, every \(n^\gamma\) fixed-power excess over the Hilbert mass is forced into genuine refined \(C_4\)'s. There is no need, and in view of B08 there is no possibility, to prove that every projected fibre or every fixed direction/lift class is sublinear.
+Hence on each legitimate B03 fixed-anchor refined slice, where \(\Delta=4\), every fixed-power excess over the Hilbert mass is forced into genuine refined \(C_4\)'s. There is no need, and in view of B08 there is no possibility, to prove that every projected fibre or every fixed direction/lift class is sublinear.
 
 ## 3. Unweighted sharpening
 
@@ -202,18 +211,20 @@ n^{1+\delta_*/4-o(1)}
 \]
 distinct score rows.
 
-Consequently a fixed-power counterexample is not a single dense projected fibre. It is a many-tiny-row problem. Once its endpoint-disjoint covariance is represented in the refined graph above, the B03 global fibre bound gives \(\Delta=M^{o(1)}\), and (2.8) says:
+Consequently a fixed-power counterexample is not a single dense projected fibre. It is a many-tiny-row problem. On **each fixed-anchor refined slice**, B03 gives \(\Delta=4\), and (2.8) says:
 
-* the low-codegree part is at the natural \(M^{o(1)}H\) scale;
-* any remaining fixed-power excess must contribute a comparable amount of **two-distinct-full-label \(C_4\) mass**.
+* the low-codegree part is at an absolute constant multiple of \(H\);
+* any remaining fixed-power excess on that slice must contribute a comparable amount of **two-distinct refined-state \(C_4\) mass**.
 
-This is the scalar-fibre replacement for the part of Lai–Wu where divisor-thin common neighbours prevent large graph reuse.
+What is **not** yet proved is that the global endpoint-disjoint covariance is a controlled sum of these anchor-refined squares. Summing a local estimate over all \(w\) with no charge would reintroduce a factor as large as \(n\), precisely the loss forbidden by main's C04 warning.
+
+Thus the scalar-fibre analogue of Lai–Wu is only partially transferred: the local codegree mechanism is exact, while the cross-anchor charging/orthogonality is still the live interface.
 
 ## 6. What is now the exact arithmetic successor
 
 The remaining branch is not “prove codegrees are small.” It is:
 
-> **C04-C4 successor.** On one fixed nonzero \(t\), count/refine the genuine endpoint-disjoint rectangles contributing to \(Q\), with their two distinct full B03 labels, exact A02 code values, first-prime colors, and original square-root row amplitudes. Prove \(Q\le M^{o(1)}H\), or reduce a supercritical \(Q\) to an A05 theta/even-cycle family with a bounded-degree B01/B03 invariant.
+> **C04-C4 successor.** On one fixed nonzero \(t\), count/refine the genuine endpoint-disjoint rectangles contributing to \(Q\), with their two distinct **anchor-refined B03 states**, exact A02 code values, first-prime colors, and original square-root row amplitudes; then prove a cross-anchor charge before summing in \(w\). Prove \(Q\le M^{o(1)}H\), or reduce a supercritical \(Q\) to an A05 theta/even-cycle family with a bounded-degree B01/B03 invariant.
 
 The next useful interface is exact because a large \(Q\) already supplies two distinct arithmetic states on the same pair of projected vertices. This is stronger than an abstract high-codegree statement and is the right place to insert A02's bounded fixed-outer code fibres or B01's phase/lift spread.
 
@@ -221,10 +232,10 @@ A finite regression in experiments/c04_weighted_codegree_c4_checks.py checks (2.
 
 ## 7. Claim / impact / obstruction
 
-**CLAIM.** B03 global full-lift divisor-thinness implies the weighted projected-fibre codegree inequality (2.8); every fixed-power codegree excess is quantitatively rectangle-rich.
+**CLAIM.** The main-integrated B03 fixed-anchor fibre \(\le4\) plugs into the weighted codegree inequality (2.8); every fixed-power excess on a legitimate fixed-anchor refined slice is quantitatively rectangle-rich.
 
-**IMPACT.** The direct pointwise projected-fibre analogue of Lai–Wu is unnecessary. C04 can move immediately to genuine refined \(C_4\)/theta arithmetic while preserving \(1/(N_gN_h)\).
+**IMPACT.** The local pointwise part of the projected-fibre analogue is now reduced to genuine refined \(C_4\)/theta arithmetic while preserving \(1/(N_gN_h)\). The global cross-anchor step is not silently absorbed.
 
-**OBSTRUCTION.** No bound for \(Q\) is proved here. The precise remaining issue is the arithmetic multiplicity of two-distinct-full-label endpoint-disjoint rectangles after A02/B01 refinement.
+**OBSTRUCTION.** No global bound for \(Q\) is proved here. The precise remaining issues are (i) a charged/orthogonal cross-anchor summation and (ii) the arithmetic multiplicity of two-distinct-state endpoint-disjoint rectangles after A02/B01 refinement.
 
-**NEXT.** Attack \(Q\) by exact A02 code fibres first; if their outer data do not determine the B03 labels, isolate the missing label multiplicity and feed it to the B01 phase-or-lift spread rather than taking absolute values.
+**NEXT.** First construct the anchor charge: use the A01/C01 Hilbert-valued one-anchor operator or an A05 common-anchor cycle decomposition so that summing over \(w\) costs no free factor \(n\). Inside each charged slice, attack \(Q\) by A02 exact codes and B01 phase-or-lift spread rather than taking absolute values.
