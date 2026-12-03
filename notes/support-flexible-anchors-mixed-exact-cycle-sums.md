@@ -217,3 +217,48 @@ potentials here are *actual row and column lifts*, not potentials on
 the physical interior roots. Ruling out a large such exactly
 separable true score matrix, or promoting short-private flatness to
 this full flatness at a payable loss, remains open.
+
+
+### Peeling all four original corners together
+
+The projected carrier can be chosen self-consistently, not just by
+a one-sided mark. Keep a dynamic collection of the original true
+strict rectangles, and encode any removed rectangle as removed in
+all four orientations. Set \(\tau=n^{\delta/4}\). Repeatedly delete
+an entire rectangle incident to any failing live key of these
+types, until every live key passes:
+
+- An oriented \((E,j_0)\) has fewer than \(\tau\) possible
+  actual anchor rows \(\eta\); delete all its remaining rectangles.
+  There are \(O(n^3)\) such keys, each deleting \(O(\tau)\) rectangles
+  when processed.
+- An actual \(E\) has fewer than \(\tau\) active \(j_0\)'s
+  or a reference cell has fewer than \(\tau\) actual \(E\)'s;
+  delete all its remaining corresponding orientations. There
+  are \(O(n^2)\) keys of either type. For each already failing key
+  there are fewer than \(\tau\) surviving options at that stage,
+  each lying in at most \(O(n)\) rectangles.
+
+Degrees can only decrease, so each failed key is charged only at
+its first removal, even though one physical deletion updates
+several other orientations. The total cost is \(O(n^3\tau)\).
+This can be done simultaneously with the transposed versions
+exchanging rows and columns, since only a constant number of key
+types has been added. At the end every corner of a surviving
+rectangle is in the same marked reference graph (and all four
+are in one of its connected components). All counts here are
+unweighted true orientations; if initial positive weighted mass
+is used to obtain the quoted raw rectangle lower, do not
+reapply that normalization to the peeling inequalities.
+
+In the full exactly flat case on a component, its two actual
+primitive integer labels on every rectangle with columns \(j,j_0\)
+and rows \(i,\eta\) now satisfy
+\[
+ t=v_j-v_{j_0},\qquad h=u_i-u_\eta.
+\]
+So the entire *same* peeled genuine witness family has collapsed
+\(t\) to the column pair, and \(h\) to the row pair; no mixed
+outer endpoint, new modulus, or independent weight was substituted.
+This statement conditions on flatness of the actual component;
+it does not deduce it from a supply of some zero-voltage cycles.
