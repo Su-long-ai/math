@@ -1,8 +1,25 @@
-# C04 checkpoint 28 — shared-character opposite-transition tensor compression closes the row-block replication norm
+# C04 checkpoint 28 — shared-character tensor typing is valid, but the true scalar normalization leaves a row-count obstruction
 
 **Issue:** #25  
 **Branch:** research/c04-codegree-transfer  
-**Status:** PROVED operator theorem on the cleaned generic opposite-B09 covariance carrier. Scalar eighth remains OPEN only at the final scalar coefficient/input-mass ledger.
+**Status:** PROVED structural tensor/row-block theorem + CORRECTED normalization audit. Scalar eighth remains OPEN.
+
+> **Correction to the first version of this checkpoint.**
+>
+> The original writeup placed the full positive covariance atom weight on
+> **each** crossed chord leg before tensoring. That proves a valid theorem for
+> a more strongly downweighted operator, but it is not the operator that
+> scalarizes \(W_p(t)^2\).
+>
+> The correct scalar operator uses the **square root** of the record-pair
+> atom weight. After this correction, the row-block tensor construction is
+> still legitimate and introduces **no extra row-copy loss**, but its global
+> averaged operator norm is only \(O(n^{o(1)})\), not
+> \(n^{-4+o(1)}\).
+>
+> Thus checkpoint 28 closes a typing/replication question, not the final
+> saving. The remaining saving is now localized to the **combined
+> shared-character holonomy on the exact-\(t\) record subspaces**.
 
 This checkpoint combines three facts already proved in the repository:
 
@@ -18,35 +35,13 @@ This checkpoint combines three facts already proved in the repository:
    \]
    row normalization.
 
-The shared character is not an obstruction.
+The shared character is not itself an obstruction: a fixed row-pair block is a compression of a tensor product of the two crossed chord-phase operators, and Cauchy in the **same** character index is legitimate.
 
-After splitting the original row factor symmetrically between the two crossed legs, each fixed row-pair block is a compression of a tensor product of two one-character chord matrices.  Cauchy in the **same** character index and the fixed-row \(S_4\) theorem give a square-summable block norm.
-
-Globally,
-\[
-\boxed{
-\frac1{p-1}
-\sum_{\chi}
-\|\mathcal T_{\chi,t}\|_{\rm op}^2
-\ll
-n^{-4+o(1)}
-}
-\tag{1}
-\]
-in the normalized-root convention \(w_x=n^{-1/2}u_x\), on the cleaned generic sector at one good prime and one exact nonzero level \(t\).
-
-Equivalently, before absorbing the explicit outer \(n^{-4}\), the same theorem says that the row-block tensor operator has only \(n^{o(1)}\) normalized cost.
-
-The important structural point is:
-
-> original-row matching does not require a vertex-to-row copy map.  
-> It is an orthogonal **record-vertex restriction** inside the tensor product, and the row blocks are square-summable after the physical one-character \(S_4\) estimate.
-
-No independent second character and no voltage projector is used.
+What fails is the stronger normalization claim from the first version.
 
 ---
 
-## 1. Chord rows and the two crossed legs
+## 1. Original record weights
 
 Fix one retained prime
 \[
@@ -66,297 +61,235 @@ g(c)=\omega(c)\bmod p.
 
 Let
 \[
-\mathcal R_g
-=
-\{c:g(c)=g\},
+\mathcal R_g=\{c:g(c)=g\},
 \qquad
 N_g=|\mathcal R_g|.
 \]
 
-An original four-root record at exact level \(t\) is
-\[
-q=(c,c'),
-\qquad
-g(c)=g(c')=g,
-\qquad
-\omega(c)-\omega(c')=t.
-\]
-
-Write the exact record set
+At one exact nonzero level \(t\), define the original record set
 \[
 \mathcal E_g(t)
 =
 \{(c,c')\in\mathcal R_g^2:
 \omega(c)-\omega(c')=t\}.
+\tag{1}
+\]
+
+The genuine positive conditional atom attached to
+\[
+q=(c,c')\in\mathcal E_g(t)
+\]
+is
+\[
+\boxed{
+b(q)=\frac1{n^2N_g}.
+}
 \tag{2}
 \]
 
-A covariance atom between
+Hence
 \[
-q=(c,c')\in\mathcal E_g(t),
-\qquad
-d=(d,d')\in\mathcal E_h(t)
+\boxed{
+W_p(t)
+=
+\sum_q b(q)
+=
+\frac1{n^2}
+\sum_g\frac{C_g(t)}{N_g}.
+}
+\tag{3}
 \]
-has the two B09 crossed transitions
+
+For two record vertices
+\[
+q\in\mathcal E_g(t),
+\qquad
+d_{\rm rec}\in\mathcal E_h(t),
+\]
+the positive covariance atom is
+\[
+\boxed{
+b(q)b(d_{\rm rec})
+=
+\frac1{n^4N_gN_h}.
+}
+\tag{4}
+\]
+
+This is the normalization that must be matched exactly.
+
+---
+
+## 2. Two crossed B09 legs and reversal
+
+Write
+\[
+q=(c,c'),
+\qquad
+d_{\rm rec}=(d,d').
+\]
+
+The two crossed transitions are
 \[
 \boxed{
 R_+=(c,d),
 \qquad
 R_-=(d',c').
 }
-\tag{3}
+\tag{5}
 \]
-
-The original row pair \((g,h)\) is therefore attached to the two **record vertices** \(q,d\), not to a copied edge slice.
-
----
-
-## 2. One physical B09 quotient phase and reversal
 
 On the clean nonzero-phase chart define
 \[
-\theta(c,d)
-=
-\frac{\lambda(c,d)}{\mu(c,d)}.
-\tag{4}
+\theta(c,d)=\frac{\lambda(c,d)}{\mu(c,d)}.
+\tag{6}
 \]
 
 For
 \[
-c=(x,y),\qquad d=(z,w)
+c=(x,y),\qquad d=(z,w),
 \]
-write
-\[
-g=P(x)-P(y),
-\qquad
-h=P(z)-P(w)
-\]
-modulo \(p\).
-
-The first B09 phase obeys
-\[
-\lambda(d,c)
-=
--\frac gh\,\lambda(c,d).
-\tag{5}
-\]
-
-The second phase is exactly symmetric:
+with original rows \(g,h\), direct algebra gives
 \[
 \boxed{
-\mu(d,c)=\mu(c,d).
+\mu(d,c)=\mu(c,d),
 }
-\tag{6}
+\tag{7}
 \]
-
-Indeed its numerator is
 \[
-N(c,d)
+\boxed{
+\lambda(d,c)
 =
-(z-x)Q(w,y)-(w-y)Q(z,x),
+-\frac gh\,\lambda(c,d),
+}
+\tag{8}
 \]
-and swapping \(c,d\) changes both numerator and denominator sign.
-
-Hence
+and therefore
 \[
 \boxed{
 \theta(d,c)
 =
 -\frac gh\,\theta(c,d).
 }
-\tag{7}
-\]
-
-For every multiplicative character,
-\[
-\chi(\theta(d,c))
-=
-\chi(-1)\chi(g)\overline{\chi(h)}
-\chi(\theta(c,d)).
-\tag{8}
-\]
-
-Thus reversal is only a source/target diagonal unitary gauge.  It does not change any singular value.
-
----
-
-## 3. The normalized chord matrices
-
-Use one normalization convention throughout:
-
-\[
-w_x=\frac{u_x}{\sqrt n}.
-\]
-
-Thus one four-root crossed coefficient has modulus at most
-\[
-n^{-2}
-\]
-before row normalization, and the product of the two crossed legs already contains the eight-root factor \(n^{-4}\).  There is no additional outer \(n^{-4}\) in this convention.
-
-For one ordered row pair \((g,h)\), define the positive-leg matrix
-\[
-M_{\chi;g,h}:
-\ell^2(\mathcal R_h)\to\ell^2(\mathcal R_g)
-\]
-by
-\[
-\boxed{
-M_{\chi;g,h}(c,d)
-=
-A^+_{c,d}\,
-\chi(\theta(c,d)),
-}
 \tag{9}
 \]
-with
-\[
-|A^+_{c,d}|
-\le
-\frac{n^{-2}}{\sqrt{N_gN_h}}.
-\tag{10}
-\]
 
-The scalar factor
-\[
-(N_gN_h)^{-1/2}
-\]
-is exactly one symmetric half of the original covariance normalization.
-
-Define the negative-leg matrix, after transposing its physical orientation so that it also maps \(h\)-row chords to \(g\)-row chords,
-\[
-L_{\chi;g,h}(c',d')
-=
-A^-_{c',d'}\,
-\chi^{\sigma}(\theta(c',d')),
-\qquad
-\sigma\in\{+1,-1\},
-\tag{11}
-\]
-where the sign depends only on the harmless convention used to place conjugations in the A03 factorization.
-
-By (7), the actual \(d'\to c'\) B09 phase differs from (11) only by row-diagonal character units.
-
-Therefore
-\[
-\|L_{\chi;g,h}\|
-\]
-is the correct singular norm of the negative crossed leg.
-
-The same fixed-row holonomy theorem applies to both \(M\) and \(L\).
+Thus reversing one crossed transition changes the quotient phase only by a
+source/target row-diagonal unitary gauge. Singular values are unchanged.
 
 ---
 
-## 4. Fixed-row one-character fourth trace with exact row sizes
+## 3. The correct square-root scalar operator
 
-Checkpoint 25 was stated with the coarse \(O(n)\) row bound.  Keep the actual row populations.
+Suppose the centered-residue/Mellin phase on one record pair is
+\[
+\Phi_\chi(q,d_{\rm rec}),
+\qquad
+|\Phi_\chi|=1
+\]
+on the generic chart.
 
-For distinct source chords
+The scalar atom sum
 \[
-c_1\ne c_2\in\mathcal R_g
+\sum_{q,d_{\rm rec}}
+b(q)b(d_{\rm rec})\Phi_\chi(q,d_{\rm rec})
+\tag{10}
 \]
-and one fixed
-\[
-d_1\in\mathcal R_h,
-\]
-the one-character holonomy condition leaves at most
-\[
-24
-\]
-choices for
-\[
-d_2\in\mathcal R_h.
-\]
-
-Hence the off-diagonal surviving rectangles are at most
-\[
-24N_g(N_g-1)N_h.
-\]
-
-For
-\[
-c_1=c_2,
-\]
-the holonomy is automatic, giving at most
-\[
-N_gN_h^2
-\]
-rectangles.
-
-Therefore
+is represented by the weighted record operator
 \[
 \boxed{
-\#\mathcal R_{g,h}^{\rm hol}
-\le
-24N_g^2N_h+N_gN_h^2.
+\mathcal A_\chi(q,d_{\rm rec})
+=
+\sqrt{b(q)b(d_{\rm rec})}\,
+\Phi_\chi(q,d_{\rm rec})
 }
+\tag{11}
+\]
+tested against the vector
+\[
+x(q)=\sqrt{b(q)}.
+\]
+
+Indeed,
+\[
+\langle x,\mathcal A_\chi x\rangle
+=
+\sum_{q,d_{\rm rec}}
+b(q)b(d_{\rm rec})\Phi_\chi(q,d_{\rm rec}).
 \tag{12}
 \]
 
-With the atom cap (10), multiplicative-character orthogonality gives
+Also
 \[
-\begin{aligned}
-\frac1{p-1}
-\sum_\chi
-\|M_{\chi;g,h}\|_{S_4}^4
-&\le
-\frac{n^{-8}}{N_g^2N_h^2}
-\left(
-24N_g^2N_h+N_gN_h^2
-\right)
-\\
-&\le
 \boxed{
-25n^{-8}
-\left(
-\frac1{N_g}+\frac1{N_h}
-\right).
+\|x\|_2^2=W_p(t).
 }
-\end{aligned}
 \tag{13}
 \]
 
-The same estimate holds for
+For a row pair \((g,h)\), the record-level entry size in (11) is
 \[
-L_{\chi;g,h}.
+\boxed{
+\sqrt{b(q)b(d_{\rm rec})}
+=
+\frac1{n^2\sqrt{N_gN_h}}.
+}
 \tag{14}
 \]
 
-All exact-level, endpoint, A02-code, or clean-chart deletions inside one crossed leg only thin the physical matrix and are already allowed by the checkpoint-25 counting proof.
+This is where the first version of checkpoint 28 over-normalized.
 
 ---
 
-## 5. Exact record spaces are orthogonal tensor subspaces
+## 4. Correct tensor splitting across the two crossed chord legs
 
-Let
-\[
-\mathcal H_g=\ell^2(\mathcal R_g).
-\]
-
-The exact record space
-\[
-\ell^2(\mathcal E_g(t))
-\]
-is the coordinate subspace of
-\[
-\mathcal H_g\otimes\mathcal H_g
-\]
-spanned by basis tensors
-\[
-e_c\otimes e_{c'}
-\]
-satisfying (2).
-
-Let
-\[
-P_{g,t}
-\]
-be its orthogonal coordinate projection.
-
-For one row pair \((g,h)\), the full two-transition generic operator has the form
+To realize (14) as a tensor product of two crossed chord matrices, each
+single chord leg must carry the **fourth root** of the row-pair atom:
 \[
 \boxed{
-\mathcal T_{\chi;g,h,t}
+\alpha_{g,h}
+=
+\frac1{n\,(N_gN_h)^{1/4}}.
+}
+\tag{15}
+\]
+
+Indeed
+\[
+\alpha_{g,h}^2
+=
+\frac1{n^2\sqrt{N_gN_h}},
+\]
+which is exactly (14).
+
+Define
+\[
+M_{\chi;g,h}(c,d)
+=
+\alpha_{g,h}\,
+\chi(\theta(c,d)),
+\tag{16}
+\]
+and define the negative-leg matrix \(L_{\chi;g,h}\) analogously after
+transposing the physical orientation. By (9), the actual negative crossed
+phase differs only by diagonal character units.
+
+The exact record spaces
+\[
+\ell^2(\mathcal E_g(t))
+\subset
+\ell^2(\mathcal R_g)\otimes\ell^2(\mathcal R_g)
+\tag{17}
+\]
+are coordinate subspaces. Let \(P_{g,t}\) denote the corresponding
+orthogonal projection.
+
+Then the genuine square-root weighted record operator is, up to the fixed
+B09/A02 tensor-coordinate permutations and bounded orthogonal code
+multiplicity,
+\[
+\boxed{
+\mathcal A_{\chi;g,h,t}
 =
 P_{g,t}
 \left(
@@ -364,56 +297,75 @@ M_{\chi;g,h}
 \otimes
 L_{\chi;g,h}
 \right)
-P_{h,t},
+P_{h,t}.
 }
-\tag{15}
+\tag{18}
 \]
-up to:
-
-- a fixed permutation of the two tensor coordinates;
-- row-diagonal unitary gauges from (8);
-- the exact sign permutation on the B09 quotient lift;
-- finite orientation/A02-code coordinates carried orthogonally in the coefficient Hilbert space.
-
-Every one of these operations has norm one or \(n^{o(1)}\) finite multiplicity.
 
 Therefore
 \[
 \boxed{
-\|\mathcal T_{\chi;g,h,t}\|_{\rm op}
+\|\mathcal A_{\chi;g,h,t}\|_{\rm op}
 \le
 n^{o(1)}
 \|M_{\chi;g,h}\|_{\rm op}
 \|L_{\chi;g,h}\|_{\rm op}.
 }
-\tag{16}
+\tag{19}
 \]
 
-This is precisely the B09 tensor partial-monomial statement written in the original-row record Hilbert spaces.
-
-The exact level \(t\) is a vertex restriction here.  It is not an endpoint copy map.
+This structural factorization from the first version survives unchanged.
 
 ---
 
-## 6. The shared character is handled by Cauchy, not duplicated
+## 5. Fixed-row one-character fourth trace at the correct amplitude
 
-The two legs carry the same physical character \(\chi\).
-
-From (16),
+Checkpoint 25 gives the row-size-sensitive holonomy count
 \[
-\|\mathcal T_{\chi;g,h,t}\|_{\rm op}^2
+\boxed{
+\#\mathcal R_{g,h}^{\rm hol}
 \le
-n^{o(1)}
-\|M_{\chi;g,h}\|_{\rm op}^2
-\|L_{\chi;g,h}\|_{\rm op}^2.
+24N_g^2N_h+N_gN_h^2.
+}
+\tag{20}
 \]
 
-Average over the **same** \(\chi\) and use Cauchy:
+Since
+\[
+\alpha_{g,h}^4
+=
+\frac1{n^4N_gN_h},
+\]
+multiplicative-character orthogonality gives
 \[
 \begin{aligned}
 \frac1{p-1}
 \sum_\chi
-\|\mathcal T_{\chi;g,h,t}\|_{\rm op}^2
+\|M_{\chi;g,h}\|_{S_4}^4
+&\le
+\frac{
+24N_g^2N_h+N_gN_h^2
+}{
+n^4N_gN_h
+}
+\\
+&\le
+\boxed{
+25n^{-4}(N_g+N_h).
+}
+\end{aligned}
+\tag{21}
+\]
+
+The same estimate holds for \(L_{\chi;g,h}\).
+
+The two legs carry the **same** physical character. Cauchy in that same
+index is legitimate:
+\[
+\begin{aligned}
+\frac1{p-1}
+\sum_\chi
+\|\mathcal A_{\chi;g,h,t}\|_{\rm op}^2
 &\le
 n^{o(1)}
 \left(
@@ -422,243 +374,249 @@ n^{o(1)}
 \|M_{\chi;g,h}\|_{\rm op}^4
 \right)^{1/2}
 \\
-&\qquad\qquad\times
+&\qquad\times
 \left(
 \frac1{p-1}
 \sum_\chi
 \|L_{\chi;g,h}\|_{\rm op}^4
-\right)^{1/2}.
-\end{aligned}
-\tag{17}
-\]
-
-Since
-\[
-\|X\|_{\rm op}\le\|X\|_{S_4},
-\]
-(13)--(14) imply
-\[
-\boxed{
-\frac1{p-1}
-\sum_\chi
-\|\mathcal T_{\chi;g,h,t}\|_{\rm op}^2
-\le
-25n^{-8+o(1)}
-\left(
-\frac1{N_g}+\frac1{N_h}
-\right).
-}
-\tag{18}
-\]
-
-No independent character index appears anywhere.
-
----
-
-## 7. Global row-block operator is square-summable
-
-The total exact-level operator is the block matrix
-\[
-\mathcal T_{\chi,t}
-=
-\big(
-\mathcal T_{\chi;g,h,t}
-\big)_{g,h}.
-\tag{19}
-\]
-
-For any Hilbert block matrix \(T=(T_{gh})\),
-\[
-\boxed{
-\|T\|_{\rm op}^2
-\le
-\sum_{g,h}\|T_{gh}\|_{\rm op}^2.
-}
-\tag{20}
-\]
-
-Indeed, for \(x=(x_h)\),
-\[
-\begin{aligned}
-\|Tx\|^2
-&=
-\sum_g
-\left\|
-\sum_hT_{gh}x_h
-\right\|^2
+\right)^{1/2}
 \\
 &\le
-\sum_g
-\left(\sum_h\|T_{gh}\|^2\right)
-\left(\sum_h\|x_h\|^2\right)
-\\
-&=
-\left(\sum_{g,h}\|T_{gh}\|^2\right)\|x\|^2.
+\boxed{
+25n^{-4+o(1)}(N_g+N_h).
+}
 \end{aligned}
-\]
-
-Average (20) in \(\chi\), then apply (18):
-\[
-\frac1{p-1}
-\sum_\chi
-\|\mathcal T_{\chi,t}\|_{\rm op}^2
-\le
-25n^{-8+o(1)}
-\sum_{g,h}
-\left(
-\frac1{N_g}+\frac1{N_h}
-\right).
-\tag{21}
-\]
-
-Let
-\[
-R_p
-=
-\#\{g:N_g>0\}.
-\]
-
-Since
-\[
-N_g\ge1,
-\qquad
-\sum_gN_g\le n^{2+o(1)},
-\]
-we have
-\[
-R_p\le n^{2+o(1)}
-\]
-and
-\[
-\sum_g\frac1{N_g}\le R_p.
-\]
-
-Thus
-\[
-\sum_{g,h}
-\left(
-\frac1{N_g}+\frac1{N_h}
-\right)
-=
-2R_p\sum_g\frac1{N_g}
-\le
-2R_p^2
-\le
-2n^{4+o(1)}.
 \tag{22}
 \]
 
-Substituting into (21),
+No independent second character is introduced.
+
+---
+
+## 6. Row blocks do not replicate, but they also do not yet save a power
+
+Let
+\[
+R_p=\#\{g:N_g>0\}.
+\]
+
+The total record operator is a row-block matrix
+\[
+\mathcal A_{\chi,t}
+=
+\big(
+\mathcal A_{\chi;g,h,t}
+\big)_{g,h}.
+\]
+
+For every Hilbert block matrix,
 \[
 \boxed{
-\frac1{p-1}
-\sum_\chi
-\|\mathcal T_{\chi,t}\|_{\rm op}^2
-\ll
-n^{-4+o(1)}.
+\|\mathcal A_{\chi,t}\|_{\rm op}^2
+\le
+\sum_{g,h}
+\|\mathcal A_{\chi;g,h,t}\|_{\rm op}^2.
 }
 \tag{23}
 \]
 
-This is (1).
-
----
-
-## 8. Shared-root and zero-phase lanes
-
-Equation (15) describes the cleaned generic crossed-transition support.
-
-Two kinds of deletions require care.
-
-### Zero B09 phase / denominator lanes
-
-These are already two-sided Schur-paid in C01/C03.  They may be added back by triangle inequality at the target scale.
-
-### Cross-leg shared physical roots
-
-Endpoint-disjointness between the two original four-root records is not itself a product mask in the two crossed legs.
-
-Do **not** claim that arbitrary cross-leg deletion preserves the tensor norm.
-
-Instead use the existing A05 theorem: the shared-root sector of the original row-normalized covariance is already
+Therefore (22) gives
 \[
-O(n^{-1+o(1)})
-\]
-after the scalar normalization.
-
-Thus the endpoint-disjoint generic operator may be written as
-
-\[
-\text{full clean tensor-compression}
--
-\text{shared-root pieces},
-\]
-
-and the already-paid shared-root operators are handled separately.
-
-No unproved Schur-mask monotonicity is used.
-
----
-
-## 9. Why this removes the row-replication obstruction
-
-Earlier operator routes copied one endpoint into every incident row/phase slice and paid a forward degree.
-
-Checkpoint 28 never does that.
-
-- \(g\) is the row of the original record vertex \(q\);
-- \(h\) is the row of the original record vertex \(d\);
-- exact \(t\) defines the coordinate subspaces \(\mathcal E_g(t),\mathcal E_h(t)\);
-- the two crossed B09 phases live inside the tensor block;
-- the same physical character is averaged only once.
-
-The global aggregation is the square sum (20), not triangle inequality over row slices.
-
-Thus no factor equal to the number of active rows or the number of incident edge colors is introduced.
-
----
-
-## 10. Relation to C05's current operator threshold
-
-C05 checkpoint 02 asks for a legitimate row-weighted kernel factorization without an uncontrolled edge-copy map.
-
-Checkpoint 28 provides a different but compatible realization:
-
-\[
-\boxed{
-\text{row-normalized record space}
-\hookrightarrow
-\bigoplus_g(\mathcal H_g\otimes\mathcal H_g)
-\xrightarrow{\ M_\chi\otimes L_\chi\ }
-\bigoplus_g(\mathcal H_g\otimes\mathcal H_g)
-}
+\begin{aligned}
+\frac1{p-1}
+\sum_\chi
+\|\mathcal A_{\chi,t}\|_{\rm op}^2
+&\le
+25n^{-4+o(1)}
+\sum_{g,h}(N_g+N_h)
+\\
+&=
+50n^{-4+o(1)}
+R_p\sum_gN_g.
+\end{aligned}
 \tag{24}
 \]
 
-with exact-level coordinate projections on both sides.
+Since
+\[
+\sum_gN_g\le n^{2+o(1)},
+\qquad
+R_p\le n^{2+o(1)},
+\]
+we obtain only
+\[
+\boxed{
+\frac1{p-1}
+\sum_\chi
+\|\mathcal A_{\chi,t}\|_{\rm op}^2
+\ll
+n^{o(1)}.
+}
+\tag{25}
+\]
 
-The row normalization has already been split symmetrically into the two chord matrices.
+This is the correct global consequence of the current fixed-row
+single-character theorem.
 
-The phase cancellation is supplied by the **actual one-character** fixed-row \(S_4\) theorem, not by a hypothetical second Mellin variable and not by an auxiliary voltage coordinate.
+It is still useful:
+
+> the original row blocks aggregate with **no power loss**.
+
+But it is not yet the missing \(n^{-1}\)-scale saving needed for the final
+row covariance.
+
+The first version's \(n^{-4+o(1)}\) conclusion came from assigning
+\[
+n^{-2}(N_gN_h)^{-1/2}
+\]
+to **each** chord leg. Tensoring then inserted the full covariance atom
+weight twice. That stronger downweighted operator is real, but it is not
+the scalar operator (11).
 
 ---
 
-## 11. What remains before a scalar closure claim
+## 7. Why the corrected estimate is not yet a scalar closure
 
-Checkpoint 28 is an operator theorem, not yet the final scalar ledger.
+Using (13) and (25),
+\[
+\left|
+\langle x,\mathcal A_{\chi,t}x\rangle
+\right|
+\le
+\|\mathcal A_{\chi,t}\|_{\rm op}
+W_p(t).
+\tag{26}
+\]
 
-The remaining task is finite and exact:
+At the present \(O(1)\) operator scale this gives no improvement over the
+positive estimate.
 
-1. identify the scalar A01/A03 coefficient vector that enters
-   \(\mathcal T_{\chi,t}\) under the normalized-root convention;
-2. compute its \(\ell^2\) mass across exact nonzero \(t\) and usable first primes;
-3. use bounded first-prime divisor overlap for one nonzero exact \(t\);
-4. verify that the \(n^{-4+o(1)}\) averaged operator bound in (23), together with those input norms, implies
-   \[
-   \sum_{p,t}W_p(t)^2\ll n^{1+o(1)}
-   \]
-   or identify the first remaining scalarization factor.
+So the remaining factor is not a normalization bookkeeping issue. It is a
+real geometric/analytic saving.
 
-No further phase geometry, row-slice placement, or independent-character construction is needed for this route.
+The row target remains
+\[
+\boxed{
+\sum_{p,t}W_p(t)^2
+\ll
+n^{1+o(1)}.
+}
+\tag{27}
+\]
+
+Per prime this is the familiar
+\[
+n^{-1+o(1)}
+\]
+variance scale.
+
+---
+
+## 8. The exact place where another saving can enter
+
+The estimate (22) deliberately ignored the exact-\(t\) record restrictions
+when applying the chord-level \(S_4\) theorem. It only used
+\[
+P_{g,t},P_{h,t}
+\]
+as norm-decreasing coordinate projections **after** the tensor product.
+
+That is now the unique obvious place where a full power can still be
+recovered.
+
+For nonzero \(t\),
+\[
+\boxed{
+C_g(t)=|\mathcal E_g(t)|
+\le
+D N_g,
+\qquad
+D=M^{o(1)}.
+}
+\tag{28}
+\]
+
+Thus an exact-\(t\) record space is only linear, not quadratic, in its row
+population.
+
+The current chord \(S_4\) count used
+\[
+N_g^2N_h+N_gN_h^2.
+\]
+
+A successful **record-level shared-character holonomy theorem** should use
+the exact record constraints on both tensor coordinates before the fourth
+trace and replace this quadratic row-pair count by a scale controlled by
+\[
+C_g(t),\qquad C_h(t).
+\]
+
+The most valuable concrete target is:
+
+> for fixed nonzero \(t\), count the surviving \(C_4\)'s of the **record
+> phase**
+> \[
+> \Phi(q,d_{\rm rec})
+> =
+> \theta(c,d)\,
+> \theta(d',c')^{\pm1},
+> \]
+> with
+> \[
+> q=(c,c')\in\mathcal E_g(t),
+> \qquad
+> d_{\rm rec}=(d,d')\in\mathcal E_h(t),
+> \]
+> under the one actual character.
+>
+> Exploit both exact carry equations before discarding either tensor
+> coordinate.
+
+If that count gains one factor comparable to the active row scale, then
+(25) drops to the required variance scale.
+
+This is strictly narrower than the original C04 codegree problem.
+
+---
+
+## 9. Shared-root and zero-phase lanes
+
+The tensor typing above concerns the cleaned generic crossed-transition
+support.
+
+- zero B09 phase / denominator lanes are already two-sided Schur-paid in
+  C01/C03;
+- shared-root sectors are already paid by A05 at the target normalized
+  scale.
+
+Endpoint-disjointness is not treated as an arbitrary Schur mask. The
+generic tensor operator is compared to the full clean tensor compression,
+and the already-paid overlap pieces are separated.
+
+---
+
+## 10. Corrected verdict
+
+**PROVED**
+
+- opposite crossed transitions form a legitimate tensor compression on the
+  original exact-\(t\) record spaces;
+- reversal changes the quotient phase only by row-diagonal gauge;
+- the same physical character on both legs is handled by Cauchy, without a
+  fictitious second character;
+- row blocks square-sum with no vertex-to-row replication factor.
+
+**WITHDRAWN FROM THE FIRST VERSION**
+
+- the claim that the true scalar square-root weighted operator has averaged
+  norm squared \(n^{-4+o(1)}\).
+
+That number applies only to an over-normalized operator carrying the full
+record-pair atom on each tensor leg.
+
+**LIVE SUCCESSOR**
+
+Use the exact carry restrictions inside the shared-character record-level
+fourth trace, rather than only after the chord tensor norm is taken.
 
 No global STATUS.md or HANDOFF.md edit is made.
