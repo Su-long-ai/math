@@ -91,6 +91,35 @@ Here \((\cdot/p)\) denotes the quadratic character. The last column counts the l
 
 Therefore a scalar sign or an exact signed point mass cannot be recovered merely as a function of the complete paired A02 translation profiles, even without reducing their coefficients mod \(p\). This does not rule out cancellation or a strong estimate after summing *within* those profiles, and is not asserted on every more narrowly filtered support.
 
+The \(p=1307\) example is on the already paid ordinary-diagonal because its two quadratic coefficients are equal. It is only a preliminary orientation/weight control. The following stronger example, rather than that preliminary one, transfers this obstruction to the actual ordinary-off-diagonal residual.
+
+**Ordinary-off-diagonal upgrade.** Take \(p=4397,\ t_0=64723840=14720p\), and use these ordered records, on their union of 16 true positive roots:
+\[
+\begin{array}{c|cc}
+ &r&s\\\hline
+1&(546,342;226,502)&(540,486;406,520)\\
+2&(402,348;208,322)&(468,420;280,448).
+\end{array}
+\]
+All original/crossed secants and both modular A02 axes are live; all 16 roots and their squares/cubes are distinct mod \(p\). In both atoms the full exact profiles are
+\[
+  L_+(Z)=-69482232-338148Z-414Z^2,\qquad
+  L_-(Z)=-69482232-396468Z-594Z^2 .
+\]
+In particular the **native ordinary-defect difference is \(+60\ne0\)** (the original record defects are \(160,100\) and \(220,160\)), and \((\tau,c_{\rm A02})=(3559,2908)\) is the same. The old phase values are \(1951,1127\) and the crossed phase values \(2274,515\), respectively. Their quadratic signs are \(-1,+1\); both original weight products are \(1/4\), so this distinction does not come from separate original row dyadics. This is still not a claim that arbitrary extra cuts or an equality of the *individual* old records' ordinary defects preserve the examples.
+
+For reproducibility beyond an unstructured search, use the four pairs
+\[
+ (P-a,P+a),\quad(P+k-u,P+k+u),\quad
+ (P-k-u,P-k+u),\quad(P-b,P+b).
+\]
+If \(a^2+b^2=2(k^2+u^2)\), the first and fourth pairs together have the same first three moments as the second and third together. Between two such templates with parameters \((P,k,u,a,b)\), \((N,\ell,v,e,f)\), the first vs. second and first vs. third exact cubic differences match simultaneously if
+\[
+ P(a^2-b^2)=N(e^2-f^2),\qquad
+ k(3P^2+k^2+3u^2)=\ell(3N^2+\ell^2+3v^2).
+\]
+Indeed the two first-template differences are \(3P(a^2-b^2)\mp2k(3P^2+k^2+3u^2)\). Hence all four original records (one row from either template in the appropriate opposite sign slots) lie at one common exact \(t_0\), while the full two crossed translation profiles are independent of which atom was used. Different \(k,\ell\) give unequal ordinary differences. The actual parameters here are \((364,99,57,138,84)\), \((444,69,27,102,24)\), with the second template put in the positive slots. The designated endpoint order in the table, not the increasing order inside each pair, is the choice of original port.
+
 ## 4. Non-rank-one inherited coefficients in a genuine crossed exact-score rectangle
 
 The weight issue is independent of profile descent. Take \(p=491\), \(f(X)=X^3\) and the following disjoint pairs, specifying the two crossed vertices per side:
@@ -110,7 +139,7 @@ All crossed vertices have the identical exact level \(t_1=-995904\). Each of the
 \[
  ((U_i^+;V_j^+),(U_i^-;V_j^-))
 \]
-at the same old exact level \(t_0=2502136=5096p\). Its eight roots are distinct, its native and crossed secants are live, and its A02 axes are nonzero. In fact the absolute score planes are literally pinned, not just mod \(p\). On the support of these 16 distinct true roots the native score-color pairs are
+at the same old exact level \(t_0=2502136=5096p\). Its eight roots are distinct, its native and crossed secants are live, its A02 axes are nonzero, and all four are genuinely off the ordinary diagonal (their plus-side ordinary differences lie in ({-12,0}) and minus-side ones in ({-120,-114})). In fact the absolute score planes are literally pinned, not just mod \(p\). On the support of these 16 distinct true roots the native score-color pairs are
 \[
  \begin{pmatrix}(13,269)&(81,414)\\(443,386)&(20,40)\end{pmatrix}.
 \]
@@ -124,4 +153,4 @@ The reciprocal positive coefficient matrix is not rank one. The phase cross rati
 
 In general at fixed crossed level the original-level membership is the relation \(t_0=S(U_i^+)-S(V_j^+)\); it is not unconstrained Cartesianness. This fixture makes even those exact scores constant, so the nonseparability is genuine rather than a residue-level or exact-level mismatch. It does **not** preclude a finite sum of product kernels, a bounded-degree relation majorant already priced by loss, or a new signed estimate on the pullback coefficients; it rules out a noise-free substitution by one crossed rank-one weight. A positive envelope is not a statement about the native signed lower.
 
-The [regression](../experiments/check_support_c08_cross_partition_phase.js) checks the old and crossed levels, live flags, exact translation profiles, word orientation, original row counts, Legendre signs, and both non-rank-one statements. It separately tests the reciprocal algebra on 6495 generic ordered four-root charts for three cubics. The two physical examples have finite scope; they neither grow to a fixed-power excess nor refute the desired global bound.
+The [regression](../experiments/check_support_c08_cross_partition_phase.js) checks the old and crossed levels, live flags, exact translation profiles, word orientation, original row counts, Legendre signs, and both non-rank-one statements. It separately tests the reciprocal algebra on 6495 generic ordered four-root charts for three cubics. The physical examples have finite scope; they neither grow to a fixed-power excess nor refute the desired global bound.
