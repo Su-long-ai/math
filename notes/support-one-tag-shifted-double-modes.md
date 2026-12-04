@@ -127,3 +127,21 @@ When expanded, this is the actual signed sum around length \(2b\) closed alterna
 Repeated raw roots within or across the \(2b\) real positions can be removed **without** conditioning on their phase. Internal aliases were already deleted. At one fixed actual \(t\), if a specified raw root is imposed in a row, its mate has at most \(n\) choices and the other chord has divisor-many exact lifts, so the total weight of such rows is \(\ll\mathcal L n\). Fix all but one conflicting position, including the competing raw root at the other position, and ignore adjacency to upper-bound the absolute error by \(O_b(\mathcal L n\,m^{2b-1})\) per actual bin. Since every used bin has \(m\gg n^{1+\delta-\sigma-o(1)}\) times the original common dyadic row weight (the same weight cancels in this error ratio), the error bears a fixed-power saving relative to \(q^{-4b-2}\sum m^{2b}\) under the chosen tiny \(\sigma\). Thus the real part of the fully root-private signed closed sum still has that lower, with one and the same nonprincipal auxiliary frequency and character.
 
 This is an actual positive-to-signed **loop** supply with no gauge left in its signed observable. It is nevertheless only the auxiliary **one-port** stock. Neither the large-native-prime operator upper nor the signed **two-port** angular trace upper has the same states, modulo operation and weighting. In particular (7) gives an exponent loss proportional to the fixed loop length, so it is not by itself a comparison to a local operator upper with a weaker \(q\)-power.
+
+
+**Native-state floor and limitation.** Physical root privacy is not auxiliary-native-state privacy. In fact there is a larger purely state-repeat floor in these walks, for **every** mixed mode. The native state is \((j,k)\bmod q\) in this fixed true \(t,q,\Lambda\) bin; it specifies the entire raw reduction under the common sign palette, so it has at most \(q^2\) values. The phase of \(C(E,F)\) is a function of these two states alone. Keep the good rows of original degree at least \(0.9m\) (after decreasing the allowed fixed relative edge loss if necessary); they carry \(\gg m\) weight. For two such rows \(E,E'\) of the same native state, their phases against any common regular recipient agree, so
+\[
+ (C C^*)_{E,E'}=
+     \sqrt{w_Ew_{E'}}\sum_{F:\ E F,E'F\ {\rm regular}}w_F
+                      \ \gg\ m\sqrt{w_Ew_{E'}}
+\]
+is real nonnegative. If all \(b\) consecutive left-side states in
+\[
+       \sum_{E_1,F_1,\ldots,E_b,F_b}
+          \prod_{i=1}^{b} C_{E_i F_i}\,
+                               \overline{C_{E_{i+1} F_i}},
+          \qquad E_{b+1}=E_1 ,
+\]
+are the same state \(s\), all alternating phases cancel, while the right-side states can vary. Their total genuine nonnegative contribution for good left rows is \(\gg_b m^b\sum_s u_s^b\gg_b m^{2b}/q^{2b-2}\), with \(u_s\) their genuine weights. Equivalently this is a genuine **lower bound for the full nonnegative trace**: pinch the positive semidefinite matrix \(C C^*\) to its native-state diagonal blocks (an average of unitary conjugates by independent phases on those blocks), and use convexity of the Schatten \(b\)-norm. One may also compress to the good rows without increasing that norm. The same uniform absolute actual-root collision bound removes these repeats at negligible cost, both for the full lower and for this positive subfamily; the statement does **not** remove repeated native states or reflected native shapes.
+
+Consequently the lower in (7) can be numerically accounted for by such native repetitions, despite fully distinct physical roots and genuine nongauge rectangles elsewhere in the bin. It is not a lower on the native-state-injective or two-port alternating loops of a different operator theorem.
