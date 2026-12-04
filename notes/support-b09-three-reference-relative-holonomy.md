@@ -235,3 +235,35 @@ relative bins are \(5,9,11,14,18,27\) for \(p=11,13,17,19,23,29\).
 These are not proofs of the uniform dimension claim. The bank-level
 physical and full-support-hole C4 regression is separate in the linked
 high marked dyad note.
+
+## 5. The quotient also survives a rational true-score gauge per origin
+
+There is no need to prefreeze the candidate's true chord score modulo
+the native prime. In (1) let \(\lambda_2,\lambda_3\) be any nonzero
+rational functions of bounded degree in \(d(c)\); their coefficients
+can depend arbitrarily on the three references. Work on their live
+domain. The same \(O(Ln)\) conclusion holds. In the specialization
+\(u=\alpha\), \(d(c)\) becomes \(f(x_1)-f(v)\), transcendental, so these
+functions have nonzero unit residues. Step A and the forcing of
+\(D_1=0\) are unchanged. At the last step their ratio belongs to
+\(\bar k(f(v))\) and therefore to \(K\). The same field intersection
+and nonzero \(v^{-1}\) coefficient give the contradiction, with the
+same clean-triple budget. The degree for projection is still uniform
+in coefficients for every fixed bound on the degrees of the gauges.
+
+Consequently all of §§3–4 remain valid for the **actual twisted**
+phase
+\[
+ \widetilde H(E,F)=H(E,F)/A_E(d(c_F)),
+\]
+where \(A_E\) is any per-origin bounded-degree nonzero rational
+function of one field variable. Poles or zeros of \(A_E\) on the
+candidate score cost only \(O(Ln)\) lost neighbours per origin: their
+boundedly many score residues each give at most \(3n\) actual first
+chords (fix one raw root, solve the other cubic over the field and
+use injection), then lift the complementary true exact score.
+In particular the twisted-phase geometry does not have to pay a new
+factor \(p\) for summing every value of this physical score coordinate.
+This is not valid for arbitrary \(\lambda_i\) depending on one of
+\(u,v,z,w\) separately; for example a factor \(f(u)-f(x_i)\) can
+cancel exactly the valuation used at \(u=\alpha\).
