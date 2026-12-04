@@ -714,3 +714,105 @@ This route keeps:
 No numerator/denominator operator savings are multiplied, and no A02 scalar gauge is counted as a new cancellation axis.
 
 **Main scalar theorem remains OPEN.**
+
+
+---
+
+## 12. One-sided fixed-gap cut already gives the full one-power count
+
+There is a simpler physical count which should be imposed before any finer
+principal-minor algebra.
+
+Fix the clean first transition
+\[
+a\to b,\qquad d(b)-d(a)=D\ne0.
+\]
+
+Suppose a candidate second transition
+\[
+a'\to b',\qquad d(b')-d(a')=D
+\]
+preserves only the left ordinary gap:
+\[
+\boxed{j(a')=j(a)=j.}
+\tag{51}
+\]
+
+A physical chord of fixed oriented ordinary gap \(j\) has the form
+\[
+(x,x-j)
+\]
+with both roots in the original set \(A\).  Hence there are at most
+\[
+\boxed{n}
+\tag{52}
+\]
+such physical chords \(a'\), with no modular or algebraic argument.
+
+Once \(a'\) is fixed, the exact score of \(b'\) is fixed:
+\[
+\boxed{
+d(b')=d(a')+D.
+}
+\tag{53}
+\]
+
+On the clean one-sign tail this score is nonzero.  If it were zero, the
+injectivity of \(P_\kappa\) on the retained tail would force the two roots of
+\(b'\) to coincide, which is outside the live chord core.
+
+Therefore the binary cubic-difference divisor theorem gives
+\[
+M^{o(1)}
+\]
+physical choices for \(b'\) at the exact score (53).  Summing over the at most
+\(n\) choices in (52),
+\[
+\boxed{
+j(a')=j(a)
+\Longrightarrow
+\#\{a'\to b':d(b')-d(a')=D\}
+\ll
+M^{o(1)}n.
+}
+\tag{54}
+\]
+
+The same argument with the two sides reversed gives
+\[
+\boxed{
+j(b')=j(b)
+\Longrightarrow
+\#\{a'\to b':d(b')-d(a')=D\}
+\ll
+M^{o(1)}n.
+}
+\tag{55}
+\]
+
+These bounds do **not** use the principal B09 equation at all.  They are
+pure physical same-level counts and preserve every original row weight by
+restriction.
+
+Consequently the genuinely unclosed fixed-first-transition principal family
+may be reduced, at the target one-power scale, to
+\[
+\boxed{
+j(a')\ne j(a)
+\quad\textbf{and}\quad
+j(b')\ne j(b).
+}
+\tag{56}
+\]
+
+So the live residual is not merely “at least one gap moves.”  **Both vertical
+ordinary-gap coordinates must move simultaneously.**
+
+This strengthens the successor after (50).  The gap-matched Bézout/Mellin
+theorem remains useful because it gives a norm-controlled character interface,
+but for the raw one-power population count the one-sided physical cut
+(54)--(55) is already sufficient.
+
+The next gap-moving theorem should therefore be formulated only on the
+two-sided moving sector (56), where the eight-gap outside-mask private-prime
+system is genuinely active.
