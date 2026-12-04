@@ -1,5 +1,12 @@
 # STATUS
 
+**Main-integrator update, 2026-12-04 — B09 principal-population inverse.** On one fixed genuine parallel-ladder cell at nonzero transition level (D), thin the canonical full-label chains by local physical transition at only (M^{o(1)}) cost.  For two reference transitions, their simultaneous principal-holonomy equations together with the exact fixed-level equation have only (O_P(n)) physical common neighbours unless they share a live bounded-degree characteristic-zero surface.  Hence, outside the exceptional branch, the principal graph on (N) distinct physical transitions satisfies
+\[
+e(G_{\rm prin})\ll_P M^{o(1)}(N^{3/2}n^{1/2}+N).
+\]
+The exceptional surface is also sharply typed: any one-sided low-dimensional source/target projection already has only (M^{o(1)}n) physical transitions, and a universal fixed-level holonomy component is impossible on the clean nonzero-score chart.  Therefore the only new algebraic escape is a **two-way dominant dimension-2 exact B09 correspondence** shifting chord score by (D).  See [principal graph codegree inverse](notes/integrator-parallel-b09-principal-codegree-inverse.md).  This is a principal-population reduction, not yet a nonprincipal scalar lower; the literal character must still be retained before positivity/Cauchy.
+
+
 **Canonical main-integrator update, 2026-12-04 — unrestricted scalar eighth remains OPEN.** The long-necklace one-power gap now has an exact two-center normalization audit. A positive TT* over two hard levels produces
 [
 mathcal C_U=sum_{t,t'inmathcal T_U}R_{t'-t},
