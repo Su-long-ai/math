@@ -48,8 +48,16 @@ function verifyRecut(){
     group(B,[L.a,L.b,R.a,R.b].join(),F);group(B0,[L.a,R.a].join(),F);
  }
  const hist=new Map();let inversions=0,words=0,old=0,crossCompanions=0,refined=0;
+ let oldLabelEnergy=0,exactAdditiveAxis=0,exactMellinAxis=0;
  for(const Y of B0.values()){
     old+=Y.reduce((s,z)=>s+z.w,0)**2;
+    const joint=new Map(),Z=new Map(),Q=new Map();
+    const insert=(M,key,w)=>M.set(key,(M.get(key)??0)+w);
+    for(const W of Y){
+      insert(joint,W.z*p+W.q,W.w);insert(Z,W.z,W.w);insert(Q,W.q,W.w);
+    }
+    const sq=M=>[...M.values()].reduce((s,x)=>s+x*x,0);
+    oldLabelEnergy+=sq(joint);exactAdditiveAxis+=sq(Q)/p;exactMellinAxis+=sq(Z)/(p-1);
     for(const X of Y)for(const W of Y)if(X.r!==W.r&&(X.L.b!==W.L.b||X.R.b!==W.R.b))crossCompanions++;
  }
  for(const Y of B.values()){
@@ -86,7 +94,10 @@ function verifyRecut(){
     }
     assert(oldHS<=4*HS+1e-13,"pointwise old Hilbert-Schmidt Cauchy with literal companion refinement");
  }
- return {p,t,K,walks:[...B.values()].reduce((s,x)=>s+x.length,0),words,inversions,distinctBins:hist.size,crossCompanions,refinedPositiveFraction:refined/old,normalizedFullHaarFourth:[...hist.values()].reduce((s,x)=>s+x*x,0)};
+ const oldMixed=oldLabelEnergy-exactAdditiveAxis-exactMellinAxis+old/(p*(p-1));
+ assert(oldLabelEnergy+1e-14>=old/K,"exact old boundary effective labelling cap");
+ assert(oldMixed>=old/K-old/p-old/(p-1)-1e-14,"unchanged joint Haar axes budget");
+ return {p,t,K,oldEffectiveSupport:old/oldLabelEnergy,oldMixedFraction:oldMixed/old,walks:[...B.values()].reduce((s,x)=>s+x.length,0),words,inversions,distinctBins:hist.size,crossCompanions,refinedPositiveFraction:refined/old,normalizedFullHaarFourth:[...hist.values()].reduce((s,x)=>s+x*x,0)};
 }
 
 function algebraChecks(){
