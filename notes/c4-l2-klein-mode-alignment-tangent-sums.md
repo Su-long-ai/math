@@ -414,3 +414,108 @@ would pay the entire mode-alignment branch without touching the three-column hol
 A proof that first discards the exact switched level returns to a two-equation four-root surface and should not be expected to save the missing root power.
 
 **Main scalar theorem remains OPEN.**
+
+
+---
+
+## 9. Nonzero mode alignment has a two-valued last-root fibre
+
+The original Klein coordinates also give a useful exact finite-prefix statement.
+
+Fix one mode (m).  Write
+[
+V_{u_m,m}=(S,T),
+]
+and suppose
+[
+(S,T)
+e(0,0).
+	ag{18}
+]
+By the preceding section this is exactly the surviving nonzero aggregate-vector branch.
+
+In the other matching column (v_m), expose three of its four one-root Cayley values.  Let the unread value be
+[
+z=zeta(r),
+]
+and let its Klein sign be
+[
+arepsilonin{pm1}.
+]
+Write the already-exposed partial sums as
+[
+S_0,qquad T_0,
+]
+so that
+[
+V_{v_m,m}
+=
+left(
+S_0+arepsilon z,,
+T_0+arepsilon z^{-1}
+ight)
+	ag{19}
+]
+up to the fixed convention of whether the second coordinate is written with the global minus sign; changing that convention multiplies the final polynomial by (-1) and has no effect on the conclusion.
+
+The alignment equation
+[
+[V_{u_m,m},V_{v_m,m}]=0
+]
+is
+[
+S(T_0+arepsilon z^{-1})
+-
+T(S_0+arepsilon z)
+=0.
+]
+Multiplying by (z
+e0),
+[
+oxed{
+-arepsilon T z^2
++
+(ST_0-TS_0)z
++
+arepsilon S
+=0.
+}
+	ag{20}
+]
+
+This polynomial is identically zero in (z) only if
+[
+S=T=0,
+]
+which is excluded by (18).  Therefore it has at most two roots over the algebraic closure.
+
+Since the Cayley map
+[
+rmapstozeta(r)=rac{1+cr}{1-cr}
+]
+is Möbius and injective on the live affine chart,
+[
+oxed{
+	ext{one full compared column + three roots of the other column + mode alignment}
+Longrightarrow
+O(1)
+	ext{ choices for the last physical root.}
+}
+	ag{21}
+]
+
+The pure-cube chart is identical after replacing (z) by (w(r)=1/r): the alignment equation is again quadratic in the unread nonzero reciprocal coordinate.
+
+This is a true physical-root finite fibre, not a residue-count statement.
+
+---
+
+## 10. What the last-root fibre does and does not pay
+
+Equation (21) is useful when another exact condition has already fixed the remaining score degree of freedom, for example inside a switch-weighted fibre or a multi-constraint critical intersection.
+
+It must **not** by itself be advertised as the global missing (n^{-1}).  The two compared matching columns contain four physical edge states.  Before mode alignment, their physical score compatibility already consumes one completion constraint, and a naive reordering of the eight roots can spend the quadratic last-root recovery on that same degree of freedom.
+
+Thus a global fifth-scale use of (21) must retain an additional independent datum—most naturally one genuine switched level or the three-column holonomy condition—before summing the corresponding scalar coordinate.
+
+The correct successor is therefore not another dimension count, but a weighted fixed-switch use of the two-valued fibre (21).
