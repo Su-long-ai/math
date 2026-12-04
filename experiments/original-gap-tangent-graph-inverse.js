@@ -1,0 +1,7 @@
+'use strict';const ok=(v,s)=>{if(!v)throw Error(s)},vp=(a,q)=>{if(!a)return 50;let n=0;a=Math.abs(a);while(a%q===0){a/=q;n++}return n};
+let count=0,kept=0,inh=0;
+const curves=[[ (u,v)=>v-u*u,(u,v)=>-2*u,(u,v)=>1],[(u,v)=>u+v-7,()=>1,()=>1],[(u,v)=>u*v-12,(u,v)=>v,(u,v)=>u],[(u,v)=>v-u*u+1,(u,v)=>-2*u,(u,v)=>1]];
+for(let q of [3,5,7,11])for(let j=1;j<25;j++)for(let k=1;k<25;k++)if(j%q&&k%q)for(let a=-4;a<=4;a++)if(a)for(let b=-4;b<=4;b++)if(b){const r=j+q*a,s=k+q*b,w=vp(j-r,q),z=vp(k-s,q);if(vp(j*k-r*s,q)<w+z)continue;count++;ok(w===z,'equal depths');for(let [F,X,Y]of curves){if(F(r,s))continue;kept++;if(F(j,k)){ok(F(j,k)%q===0,'off-carrier name');continue}const T=j*X(j,k)-k*Y(j,k);if(T===0)inh++;ok(T%q===0,'tangent name')}}
+const f=x=>x*x*x;const R=[[22,162],[42,163],[10,63],[33,67]],g=([x,y])=>f(x)-f(y);const [j,k,r,s]=R.map(([x,y])=>x-y);ok(g(R[0])-g(R[1])===g(R[2])-g(R[3]),'real t');ok((j*k-r*s)===18*29*29&&j!==r&&k!==s,'real nonzero changed product');
+const F=(u,v)=>(v-u*u)*(u*v-12)*(u+v-7)**2,strip=(u,v)=> (v-u*u)*(u*v-12);ok(F(3,4)===0&&strip(2,5)!==0&&F(2,5)===0,'component product after removing the unique line');
+console.log(JSON.stringify({actualSameLevel:g(R[0])-g(R[1]),squareContact:29,latticeContactCases:count,curveHits:kept,invariantOrCritical:inh}));
