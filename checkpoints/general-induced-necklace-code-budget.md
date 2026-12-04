@@ -693,6 +693,58 @@ multi-center: after two marks determine the opposite roster base, the next
 high turn is no longer a free book choice.
 
 
+
+### B16. Two-mark startup plus local-label propagation removes all later free-root factors
+
+Commit `5dd0d02dd6d4432c41f31768f47667aba8faa98f`.
+
+Fix three consecutive actual roots on one shore and two adjacent rooted-book
+marks. The two marks determine the first opposite-shore root pair and the
+original scalar with only (M^{o(1)}) ambiguity. After that, the genuine
+local six-root triangle labels propagate the two true rosters alternately:
+[
+lambda_3ightsquigarrow b_2,quad
+lambda_4ightsquigarrow a_3,quad
+lambda_5ightsquigarrow b_3,quadldots
+]
+because a fixed source witness chord and one exact local label have
+(M^{o(1)}) physical continuation fibre.
+
+Hence, over fixed startup data, exact prefix menus (K_j) give
+[
+#{	ext{private codes}}
+ll M^{o(1)}prod_{j=3}^{2ell-3}K_j.
+]
+After summing the two startup marks,
+[
+#{	ext{codes over fixed }(a_0,a_1,a_2)}
+ll
+M^{o(1)}
+B_{a_1,a_0}B_{a_2,a_1}
+prod_{j=3}^{2ell-3}K_j.
+]
+
+On an actual almost-regular carrier, once startup has recovered (t), every
+next label menu is bounded by the physical row/column degree up to subpower
+witness multiplicity. Thus if those degrees are (ll M^{o(1)}d),
+(d=U/n), the target scale is already reached whenever
+[
+oxed{
+B_{a_1,a_0}B_{a_2,a_1}le M^{o(1)}d^3.
+}
+]
+By cyclic re-rooting, a surviving almost-regular counterfamily may therefore
+be assumed to satisfy
+[
+B_{a_{i+1},a_i}B_{a_{i+2},a_{i+1}}
+>
+M^{-o(1)}d^3
+]
+for every adjacent pair on both translated rosters.
+
+This is a replacement closure for the extracted long branch, not a claim
+that the unrestricted full hard graph has maximum degree (d).
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
