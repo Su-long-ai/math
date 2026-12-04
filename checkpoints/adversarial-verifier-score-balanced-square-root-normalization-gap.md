@@ -346,3 +346,59 @@ The true chord-leg amplitude is (6).
 Prove the row-sensitive balanced trace (12), or prove a row-population inverse showing that all exponent-relevant ladder mass lies on near-maximal rows.
 
 Until then the branch does not yet provide the claimed uniform (n^{-2}) normalized scalar upper.
+
+
+---
+
+## 11. Scope correction: fixed exact (D) repairs the upper at true normalization
+
+The normalization objection above remains valid against the **stated proof**
+which inserts a uniform
+[
+alphale n^{-2+o(1)}
+]
+into the chord-level support theorem.
+
+However, the actual parallel-chain carrier has an additional exact datum:
+on one fixed cubic increment word and one local ladder position,
+[
+d(b)-d(a)=d(b')-d(a')=D
+]
+for one fixed nonzero integer (D).
+
+The separate verifier checkpoint
+`adversarial-verifier-fixed-D-row-normalized-ladder-upper.md`
+proves directly, with the true square-root chord-leg weights,
+[
+mathfrak T_D^{m abs}
+le
+M^{o(1)}p^2n^{-4}.
+]
+At the current root-scale prime (p=n^{1+o(1)}),
+[
+oxed{
+mathfrak T_D^{m abs}
+le n^{-2+o(1)}.
+}
+]
+
+Thus the **upper exponent survives on the real fixed-word carrier**, but for a different reason:
+
+- not a uniform (n^{-2}) edge atom;
+- rather the row-normalized fixed-(D) transition sum
+  [
+  sum_g C_g(D)/sqrt{N_gN_{g+ar D}}
+  le M^{o(1)}p.
+  ]
+
+Accordingly, the current verifier verdict is:
+
+[
+oxed{
+	ext{original normalization derivation: invalid;}
+qquad
+	ext{fixed-}D	ext{ normalized upper: repaired/proved.}
+}
+]
+
+The live obstruction moves entirely to lower/placement and any later aggregation over (D).
