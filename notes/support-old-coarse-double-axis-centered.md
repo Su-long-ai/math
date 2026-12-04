@@ -64,3 +64,23 @@ All difference coefficients of \(Y\) are nonnegative and their sum is \(\gg P_0\
 up to absolute constants and the established dyadic losses, where \(W_t\) is the pre-box genuine pair mass at \(t\) in this stock. The final inequality is Cauchy in the true old \(S\)'s. This is a **positive double-axis centered old lower at coarse tag**; it is neither a linear signed lower comparable to \(W\), nor the differently polarized CP20 outer expression. The \(p^{-2}\) loss from the native difference group is real in the argument. The unrestricted scalar eighth remains open.
 
 [Exact and native-field regression](../experiments/support-old-coarse-double-axis-centered.js): two actual old \(p=41\) edges share native gap-sum \(17\), with \(H=26,18\), literal \(V=3,23\), and actual full reversal quotients \(W=34,18\). 24,913 formal Laurent-division and finite graph comparisons check (2) and the intersection bound separately from the proof.
+
+## 4. In fact the extra \(S\)-tag can be removed
+
+The two fixed-\((j,r)\) \(K_{2,C}\) arguments in §§1–2 give the same small largest-atom bound after summing **all** \(j,r\) at a fixed old \(t\). Drop the light upper-gap classes as before. If \(W_t\) is the retained true weighted old mass, the largest \(H\) atom and the largest reversal quotient \(W\) atom are both \(\le\epsilon W_t\) with a power-small \(\epsilon\) (absorbing the dyadic comparability). No hypothesis about a particular \(S\) is needed. Independently \(\epsilon\)-small \(H,W\) atoms imply that almost all ordered pairs of old edges in this exact \(t\), with no sum constraint, differ in both of those labels. Since \(H^-=-H\) and \(W=V/V^-\), one native reversal choice captures a constant share with both literal \(H,V\) different, as before.
+
+There is also a direct pure-\(V\) largest-atom trim in one of the two **literal** old charts. Call an atom of either \(V\) or \(V^-\) heavy if it carries more than \(\epsilon^{1/3} W_t\). Each chart has fewer than \(\epsilon^{-1/3}\) such labels. The edges simultaneously belonging to a heavy \(V\) atom and heavy \(V^-\) atom occupy at most \(\epsilon^{-2/3}\) fixed \(W\) values; their total mass is at most \(\epsilon^{1/3} W_t\) by the literal quotient atom bound. Hence in at least one fixed orientation a constant fraction has old literal \(V\) atom mass \(O(\epsilon^{1/3}W_t)\) after this extra static trim. Its literal \(H\) atom bound remains small. This retains the same true weights; weighting and splitting among the two fixed orientations costs only constants.
+
+Now take \(s=t\) rather than \((t,S)\) in §3. The **unaugmented old test** at this \(p\) is
+\[
+          {\cal F}_{\xi,\chi}^{\,0}
+              =\sum_t\left|\sum_{(E,F)\ {\rm at\ actual}\ t}
+                   \widetilde w(E,F)e_p(\xi H(E,F))\chi(V(E,F))
+                      \right|^2 .
+\]
+The genuine old weights and the same native \((\xi,\chi)\) are shared over the true \(t\) bins. There is no sum-tag frequency or other new phase gauge. The same static bounded-size box union and dual short-support argument give, for some \(\xi\ne0,\chi^{\gcd(6,p-1)}\ne1\),
+\[
+              (1-\Pi_\xi)(1-\Pi_\chi){\cal F}_{\xi,\chi}^{\,0}
+                             \gg p^{-2}\sum_t W_t^2 .
+\]
+Here boxes can instead be chosen from the raw-coordinate phase labels *before* the selected mode; a box calibrated to a nominated character would not provide a pervasive Haar lower. The power \(p^{-2}\) and the distinction between a centered squared test and a linear signed test are still essential. This untagged strengthening does not bridge the original power-gap or identify the separately polarized independent-outer expression.
