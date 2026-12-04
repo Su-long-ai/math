@@ -140,6 +140,13 @@ be one typical bank, with
 |\mathcal P|\gg n/\log n.
 \]
 
+Before the mask is sampled, restrict this bank to the fixed B09-good
+congruence class (for example the already-used \(p\equiv11\pmod{12}\)
+sub-bank) and delete the finite cubic-dependent exceptional primes.  The
+root-injective supply theorem explicitly permits such a predeclared
+positive-density sub-bank, so the same lower \(|\mathcal P|\gg n/\log n\)
+survives up to constants.
+
 Write
 
 \[
@@ -278,7 +285,14 @@ O_P(1).
 \tag{11}
 \]
 
-Combining (10)--(11), every fixed canonical chain is **good** at
+The same divisor argument also removes, for this fixed chain, the finitely
+many bank primes dividing any of its three nonzero cubic increments
+\(D_0,D_1,D_2\) or any of its four nonzero witness scores
+\(d_0,d_1,d_2,d_3\).  Thus the local fixed-level B09 state remains
+nonzero modulo the selected prime.
+
+Combining these exclusions with (10)--(11), every fixed canonical chain is
+**good** at
 
 \[
 \boxed{
@@ -289,10 +303,12 @@ Combining (10)--(11), every fixed canonical chain is **good** at
 
 bank primes, uniformly in the chain.
 
-Standard finite B09 zero-denominator / derivative exceptional conditions may
-be added to the bad-prime list whenever they are represented by a nonzero
-polynomial-height integer on the fixed chain. The already-separated exact
-degenerate charts remain on their existing ledgers.
+Standard finite B09 zero-denominator / derivative exceptional conditions
+which depend only on one fixed chain may likewise be added to the bad-prime
+list whenever they are represented by a nonzero polynomial-height integer.
+Pair-dependent B09 denominator failures are not claimed to disappear from
+the whole ladder graph; they remain on the repository's already-separated
+degenerate-chart ledgers.
 
 ---
 
