@@ -56,6 +56,8 @@ so the difference of its squared norm and (2) is the genuine positive cross-\(\O
 \]
 It is not an algebraic zero. An operator already summing over boundaries has a deletion/forgetting map here, not a diagonal unitary; a refinement cannot be claimed isometric solely from the earlier gauge.
 
+In fact at the actual upstream path stage there is an even stronger cancellation of the proposed gauge. A native path matrix entry is a sum of crossed paths \(W_r(s,u)\) at one common boundary. Replacing it by its diagonal-gauged entry multiplies *each* \(W_r(s,u)\) by the same \(e_q(\beta\Omega(s,u))\), independent of the center. The relative word was obtained by pairing \(W_r(s,u)\overline{W_{r'}(s,u)}\); the boundary phases thus cancel **inside every genuine word**, before any synthesis. One can obtain a nontrivial \(\Omega\) phase by imposing *different* boundary gauges on the two path matrices in a cross inner product, but that is a changed bilinear form rather than diagonal-unitary invariance of one native norm. It is not the old \(\Sigma_{\tau,H,\nu}\) scalar selector unless an independent same-carrier identity supplies it.
+
 A literal counterexample is in `experiments/support_outer_contrast_gauge_and_entropy.js`: take \(P(X)=X^3\), \(q=47\), literal row mark \(p=5\), and the following five actual records at exact \(h=3214988\):
 \[
  (113,139;76,78),\quad (59,183;87,135),\quad (86,165;57,120),\quad
