@@ -344,3 +344,91 @@ The fixture (1)--(8) is hereditary-private and hollow but has no twelve-score-di
 **LIVE**
 
 Pay the anchor/witness score-collision short (C_4) sector globally before claiming the three-scalar reduction for all hereditary-private rectangles.
+
+
+---
+
+## 11. Global-proof repair: use the already-proved fully anchor-private short gate
+
+The counterexample above invalidates the **notation-level** implication
+[
+mathcal I_2^{m hp}
+Longrightarrow
+	ext{twelve-score-distinct lift}.
+]
+
+It does **not** create a new unavoidable global short branch.
+
+The historical support theorem
+`support-hereditary-private-rectangles-two-arc-blockers.md`
+proves a stronger branch split:
+
+> the short-rectangle hypothesis used to trigger the long fully induced
+> extraction may be strengthened to require fully anchor-private rectangles,
+> with the same target-scale short budget.
+
+Concretely, one may require simultaneously:
+
+1. the four graph anchor scores lie in pairwise distinct reflection classes;
+2. the full witness-class set (W(d(e))) of every edge avoids every anchor class;
+3. the four edge witness-class sets are pairwise disjoint.
+
+The support theorem proves that if this **stronger** short family is target-scale, the same long induced-necklace extraction still follows. It does not need a bound for the discarded anchor-collision rectangles.
+
+On the complementary branch where the stronger short family is super-target, every witness choice has twelve distinct actual scores. Therefore the C4 machinery may legally choose a canonical twelve-score-distinct lift.
+
+Hence the global proof can be repaired by changing the short branch definition:
+
+[
+oxed{
+mathcal I_2^{m fa}(U)
+:=
+	ext{fully anchor-private short C4 count}
+}
+]
+instead of using all hereditary-private
+[
+mathcal I_2^{m hp}(U).
+]
+
+Then the dichotomy is
+
+[
+oxed{
+mathcal I_2^{m fa}(U)
+lesssim nU^2
+Rightarrow
+	ext{long induced branch},
+}
+]
+
+[
+oxed{
+mathcal I_2^{m fa}(U)
+gg nU^2
+Rightarrow
+	ext{twelve-score-distinct C4 branch}.
+}
+]
+
+So the anchor-collision complement need not be paid separately.
+
+---
+
+## 12. Corrected verdict
+
+**COUNTERMODEL REMAINS VALID**
+
+Hereditary-private/hollow does not imply twelve-score-distinct.
+
+**BUT GLOBAL ROUTING SURVIVES**
+
+The repository already has a stronger fully anchor-private rectangle gate sufficient for the long extraction.
+
+Therefore the necessary repair is:
+
+- restate every later three-scalar / hollow-twelve-root C4 theorem on
+  (mathcal I_2^{m fa}), or explicitly import the fully anchor-private gate;
+- do not claim it for all (mathcal I_2^{m hp}).
+
+Under that scope correction, the three-scalar recovery remains a valid global contradiction branch and the anchor-collision fixture is routed to the alternate long-extraction side rather than becoming a new residual.
