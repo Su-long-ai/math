@@ -63,4 +63,38 @@ Indeed an interval indicator on the cyclic group of order h has Fourier coeffici
 
 This result applies to a bounded auxiliary test in the same physical stock, and to the **full coupled** words in the oriented three-cut combination. It neither licenses choosing a new static physical pair mask from the observed old phase nor isolates a comparable linear signed lower for any single cut. As with the quadratic hexagon, one cannot substitute an unrelated conductor or assume that the two switched levels are divisible by the original prime. The scalar proof remains open.
 
-[Exact finite check](../experiments/support-oriented-three-recut-characters.py): original \(p=30029\), \(q=37\), \(t=-43992485\) true nongauge fixture, all 12 ordered pairs of the four actual sixteen-root records, 72 native character checks including primitive and quadratic powers, and 24 alternative-cut levels genuinely **not** divisible by the original p. The arithmetic test checks (1) as a rational equality before comparing its native character exponents.
+## 4. Exact additive companion of the third cut (no operator bound claimed)
+
+The genuine third complete additive word \(H_3\) does have a translation-invariant formula in **joint raw and score differences of the original rows**. This does not make it a unary gauge or a kernel on the two head scores alone. In one original row write its raw cube entries \(x,a,b,c\), put \(u=x-a,v=x-b,d=x-a-b+c\), and write \(R=f(x),P=f(a),Q=f(b)\). Use \(\Delta\) for first minus second original row values. On the live four-gap chart put
+\[
+ A=\frac{\Delta a}{\Delta u}+\frac{\Delta c}{\Delta u-\Delta d},
+ \qquad
+ B=\frac{\Delta b}{\Delta v}+\frac{\Delta c}{\Delta v-\Delta d}.
+\]
+Then the **literal** third-cut word, in the cyclic orientation of \(V_3\), is
+\[
+           H_3=\Delta(R-Q)B-\Delta(R-P)A+\Delta(P-Q).                 \tag{2}
+\]
+The last term is an actual original unary gauge. To check signs, on any two-chord face let \(\ell\) be its exact score difference times the second chord's raw gap, divided by the difference of the two raw gaps. The literal H is its two horizontal \(\ell\)'s minus its two vertical \(\ell\)'s plus its first horizontal score difference minus the true level. For chord direction 3, the horizontal faces use direction 2 and the vertical faces direction 1. In the original \(E,F\) coordinates, these transposed face gaps are literal differences between the original raw vertices. Equality of the two original exact \(t\)'s gives \(\Delta(f(b)-f(c))=\Delta(R-P)\) and \(\Delta(f(a)-f(c))=\Delta(R-Q)\), which proves (2) over the rationals, even before choosing a prime. Its native denominator holes are actual fixed raw-gap matches across rows and can each be charged at \(Ln\) per original source (choose one actual target chord endpoint and read the other from its isolated raw gap residue, then the exact opposite score).
+
+Combining (1) and (2), the phase stripped of original unary factors is a true difference kernel
+\[
+       e_p\!\big(\xi[(B-A)\Delta R+A\Delta P-B\Delta Q]\big)
+                         \overline\chi(\Delta P)\chi(\Delta Q).
+\]
+For **fixed actual raw differences only**, its Fourier transform in the three formal score-difference coordinates is exactly
+\[
+ p\,1_{\alpha=\xi(B-A)}
+        G_{\bar\chi}(\xi A-\beta)G_\chi(-\xi B-\gamma),
+ \qquad G_\chi(\lambda)=\sum_z\chi(z)e_p(\lambda z).
+\]
+Here \((\alpha,\beta,\gamma)\) is the Fourier frequency for \((\Delta R,\Delta P,\Delta Q)\). This is just one additive delta and two true Gauss factors; it does not treat the old actual score coordinates as independent of their raw roots.
+
+For example, the coefficient of \(\Delta c\) in \(A-B\) vanishes on the live denominators exactly when
+\[
+ (\Delta v-\Delta u)
+       \{2\Delta u\Delta v-\Delta d(\Delta u+\Delta v)+(\Delta d)^2\}=0 .
+\]
+The first alternative fixes the difference of the two actual antidiagonal raw heads, with again \(Ln\) partners per original source. The second is a real homogeneous cone in those raw differences; it is absent on the live chart if the two raw ordinary defects already agree modulo p, but no such defect-equal source is inferred here. Crucially, the formal complete score-factor transform above is **not** an upper on the kernel restricted to the true sparse cubic row graph. A restriction bound on that graph, or a different summation of the raw cone and the score factors, would still be needed to extend the fixed-character result of §2 to a nonzero old additive frequency.
+
+[Exact finite check](../experiments/support-oriented-three-recut-characters.py): original \(p=30029\), \(q=37\), \(t=-43992485\) true nongauge fixture, all 12 ordered pairs of the four actual sixteen-root records, 72 native character checks including primitive and quadratic powers, and 24 alternative-cut levels genuinely **not** divisible by the original p. The arithmetic test checks (1) and (2) as rational equalities before comparing its native character exponents.
