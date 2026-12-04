@@ -1,0 +1,5 @@
+'use strict';const R=[[225,465],[33,447],[51,24],[10,19]], [e,i,c,d]=R, f=x=>x*x*x,g=([x,y])=>f(x)-f(y),gap=([x,y])=>x-y, [j,k,r,s]=R.map(gap),t=g(e)-g(i),h=g(e)-g(c),q=89,pa=1223,pb=353,Q=(x,y)=>x*x+x*y+y*y,N=([x,y],[u,v])=>(x-y)*Q(u,v)-(u-v)*Q(x,y),D=([x,y],[u,v])=>(u-x)*Q(v,y)-(v-y)*Q(u,x),vp=(x,p)=>{if(!x)throw Error('zero');let a=0;while(x%p===0){a++;x/=p}return a},vpPhi=(a,b,p)=>vp(f(b[0])-f(a[0]),p)+vp(N(a,b),p)-vp(D(a,b),p),ok=x=>{if(!x)throw Error('fail')};ok(t===g(c)-g(d)&&(j-r)%q===0);
+const Hterms=[[h*r,j-r],[h*k,k-s],[t*k,k-j],[t*r,s-r]],frac=Hterms.reduce(([a,b],[x,y])=>[a*BigInt(y)+BigInt(x)*b,b*BigInt(y)],[0n,1n]),vpb=(x,p)=>{if(!x)throw Error('zero bigint');let a=0;while(x%BigInt(p)===0n){a++;x/=BigInt(p)}return a};
+ok(vpb(frac[0],q)-vpb(frac[1],q)===-1);for(let p of [pa,pb])ok(vpPhi(e,c,p)+vpPhi(i,d,p)-vpPhi(e,i,p)-vpPhi(c,d,p)<0);
+let ct=0;for(let P of [3,5,7,11])for(let J=1;J<P;J++)for(let K=1;K<P;K++)for(let a=1;a<=P;a++)for(let b=1;b<=P;b++){let rr=J+P*a,ss=K+P*b,v=J*K-rr*ss;ok((v%(P*P)===0)===((K*a+J*b)%P===0));ct++}
+console.log(JSON.stringify({raw:R,t,h,poles:[pa,pb,q],twoGapSquareTests:ct}));
