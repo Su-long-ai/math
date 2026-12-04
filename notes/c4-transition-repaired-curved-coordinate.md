@@ -442,3 +442,249 @@ forces a bounded crossed-gap product relation; any broad two-dimensional
 image is a natural input for the crossed-principal B09 rank-two theorem.
 
 **Main scalar theorem remains OPEN.**
+
+
+---
+
+## 10. Stronger: the re-pairing defect difference alone is near-injective at fixed D
+
+The factorization (11) gives more than the bounded algebraic code
+((D,A,C,widetilde C)).
+
+Put
+[
+oxed{
+Psi:=widetilde C-C.
+}
+	ag{22}
+]
+
+On the four-distinct transition chart define the three integer differences
+[
+A=(x_0-x_1)-(a_0-a_1),
+]
+[
+u=a_0-x_1,
+qquad
+v=a_1-x_0.
+	ag{23}
+]
+
+Then (11) is
+[
+oxed{
+Psi=-Auv.
+}
+	ag{24}
+]
+
+Because the four physical roots are pairwise distinct,
+[
+u
+e0,qquad v
+e0.
+]
+Therefore
+[
+Psi=0
+Longrightarrow
+A=0.
+	ag{25}
+]
+
+So on the live unequal-gap branch (A
+e0), the coordinate (Psi) is
+automatically nonzero.
+
+### Divisor enumeration fixes all relative root coordinates
+
+Fix one exact nonzero integer (Psi).
+
+Equation (24) leaves only
+[
+M^{o(1)}
+]
+ordered divisor triples
+[
+(A,u,v).
+	ag{26}
+]
+
+For one such triple, put
+[
+m=u-v,
+qquad
+q=-(u+v).
+	ag{27}
+]
+
+These are exactly
+[
+m=(a_0-a_1)+(x_0-x_1),
+qquad
+q=(x_0+x_1)-(a_0+a_1).
+]
+
+Hence the two original ordinary gaps are fixed:
+[
+j=a_0-a_1=rac{m-A}{2},
+qquad
+k=x_0-x_1=rac{m+A}{2}.
+	ag{28}
+]
+
+The only remaining continuous coordinate is the common center sum
+[
+p=(a_0+a_1)+(x_0+x_1).
+	ag{29}
+]
+
+Writing
+[
+S=rac{p-q}{2},
+qquad
+T=rac{p+q}{2},
+]
+recovers all four roots from (p).
+
+### The exact increment is quadratic in the remaining translation
+
+Using the gap-center form of the transition increment,
+[
+oxed{
+16D
+=
+A^3+16kappa A
++3A(m^2+p^2+q^2)
++6mpq.
+}
+	ag{30}
+]
+
+For fixed
+[
+D,A,m,q,
+]
+this is a quadratic equation in (p) with leading coefficient
+[
+3A
+e0.
+]
+
+Therefore it has at most two solutions over the algebraic closure.
+
+Combining with the divisor enumeration (26),
+[
+oxed{
+(D,Psi),quad
+Psi
+e0
+Longrightarrow
+M^{o(1)}
+	ext{ physical four-root transition states}.
+}
+	ag{31}
+]
+
+This is an integer divisor theorem, stronger than a generic Bézout fibre.
+
+The zero-(Psi) lane is exactly the equal-gap lane (A=0) on the
+root-private chart and is already separated by the derivative-boundary
+ledger.
+
+---
+
+## 11. A new near-injective vertex coordinate and proper edge color
+
+For fixed nonzero (D), define
+[
+Psi(E)=widetilde C(E)-C(E).
+]
+
+Equation (31) says that on the generic transition family
+[
+oxed{
+#{Einmathcal E_D:Psi(E)=psi}
+le M^{o(1)}
+qquad(psi
+e0).
+}
+	ag{32}
+]
+
+Thus a hard fixed-(D) transition set of size (M^{-o(1)}U) occupies
+(M^{-o(1)}U) distinct exact nonzero (Psi)-values.
+
+For a C4 edge (E	o F), put
+[
+Xi
+=
+Psi(F)-Psi(E).
+	ag{33}
+]
+
+Since
+[
+Psi=widetilde C-C,
+]
+[
+oxed{
+Xi
+=
+widetildeOmega-Omega.
+}
+	ag{34}
+]
+
+Fixing (E) and (Xi) fixes (Psi(F)), hence by (32)
+[
+oxed{
+deg(E;Xi)le M^{o(1)}.
+}
+	ag{35}
+]
+
+So the superwide fixed-(D) C4 graph has yet another exact proper edge
+color:
+[
+oxed{
+Xi=widetildeOmega-Omega.
+}
+]
+
+Unlike the two curved colors separately, (Xi) is a literal difference of
+a **divisor-coded vertex coordinate**.
+
+---
+
+## 12. Interface with native B09 geometry
+
+In the gap-center notation of Section 4,
+[
+Psi
+=
+-rac A4(q^2-m^2).
+	ag{36}
+]
+
+The native B09 symmetric coordinate is
+[
+mu
+=
+rac{4(q/A)}{(q/A)^2-1}.
+]
+
+Thus (Psi) and (mu) measure complementary combinations of the same
+ordinary-gap defect (A), gap sum (m), and center shift (q):
+
+- (mu) is projective in (q/A) modulo the native prime;
+- (Psi) is an exact integer product measuring (q^2-m^2).
+
+A modular principal escape which is broad in (mu) but concentrated in
+(Psi), or vice versa, is therefore already a thin fixed-coordinate lane.
+
+The remaining generic escape must be broad simultaneously in a native
+projective coordinate and in this exact divisor coordinate.
+
+This is a stronger characteristic-zero constraint on the superwide
+principal correspondence than broadness in (C) alone.
