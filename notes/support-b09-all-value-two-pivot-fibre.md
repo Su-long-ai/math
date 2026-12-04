@@ -472,3 +472,48 @@ argument in §1 complete the stated upper.
 This extension controls these structured endpoint
 predictions; it does not treat an arbitrary score
 table after seeing \(F\).
+
+
+## 7. The sticky \(v\)-bounded branch also excludes pure source-plane dominance
+
+For constant labels (3), and also the balanced rational
+head forecasts of §6, there is no live component dominating
+the original \((s,y)\) plane. The proof of (1) already
+handles a component dominating **both** named planes;
+in the putative remaining source-dominant component
+only \(k=R\) in (11) can occur. On its generic
+curve \(v\) has no pole by §§2–3, and the bounded-tail
+leading forward coefficient at a \(y\)-pole gives
+\[
+             v(s)=w-C_h(s)Q(s,r).
+\]
+Here \(C_h\) is a fixed nonzero constant times \(h\);
+it has unit limit at s-infinity also for the
+forecasts of §6. Thus \(v(s)\) has order 2 at \(s=\infty\).
+The entire geometric generic curve must be
+\(f(u)+f(y)=f(s)+f(v(s))\), an integral plane cubic
+by its nonzero right side (pole order six at s-infinity):
+a linear component would have \(u=\lambda y+b\),
+\(\lambda^3=-1\), then \(b=0\) from the quadratic
+coefficient, impossible at the nonzero constant.
+
+Choose an alternate \(u=\zeta\ne z\) with
+\(f(\zeta)=f(z)\) on this whole curve. Then \(\Phi\)
+has zero head and switch unit, since \(v(s)\) is
+nonconstant. At s-infinity choose the pole-order-2
+\(y\) root with \(v(s)/y\) a primitive cube root
+(\(f(y)=f(s)+f(v(s))-f(z)\)). The \(A_0\) switch
+is nonzero by its dominating \((s-r)Q(y,x)\).
+Formula (5) has nonzero pole order 5 in \(s\)
+at this branch: \(D,J+K,u-s,v-y\) have orders
+\(6,2,1,2\), while \(J,K,u+v-s-y\) have orders
+\(2,2,2\); the primitive phase ensures all their
+stated leading terms are nonzero. Thus \(W F_0\)
+does not vanish but \(h A_0\Phi\) vanishes,
+contradicting the exact forward identity on the
+whole generic curve. The receiver's actual source
+chords therefore lie in a bounded-degree curve
+in \((s,y)\). Fixed \(s\) then permits boundedly
+many \(y\)'s outside the bounded vertical-component
+list for that particular receiver; no free
+conditioning on the exceptional heads is asserted.
