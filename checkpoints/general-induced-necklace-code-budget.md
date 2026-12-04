@@ -996,6 +996,58 @@ physical ladder: exploit the nonlinear B09/Kummer holonomy, or force a paid
 characteristic-zero carrier.  Do not replace this with a linear raw-moment
 projector.
 
+
+### B24. Adjacent ordinary-defect support products are paid below a two-turn Lai--Wu threshold
+
+Commit \`5e75aa92fe5a396f9d94309e9fc4f2e7eb27af0e\`.
+
+For a rooted pair \(e\), let
+\[
+E_e=\sum_Jc_e(J)^2,\qquad
+s_e=|\operatorname{supp}c_e|.
+\]
+Then \(B_e^2\le s_eE_e\), while B22 gives
+\[
+\sum_eE_e\ll n^{5-\sigma+o(1)},
+\qquad \sigma=1/23750,
+\]
+at \(M=n^{2+o(1)}\).
+
+For two adjacent physical rooted pairs \(e=(a_1,a_0)\) and
+\(f=(a_2,a_1)\), the sector \(s_es_f\le S_2\) obeys
+\[
+\sum B_eB_f
+\ll
+\sqrt{S_2}\,n^{6-\sigma+o(1)}
+\]
+after summing the shared actual root \(a_1\).  Propagating the remaining
+local labels at the physical degree scale \(d=U/n\) gives
+\[
+\mathcal I_{\ell,\mathrm{adj\text{-}ord}\le S_2}^{\rm priv}(U)
+\ll
+\sqrt{S_2}\,n^{6-\sigma+o(1)}d^{2\ell-5}.
+\]
+Hence this whole two-turn sector is target-scale whenever
+\[
+\boxed{
+S_2\le d^6/n^{6-2\sigma-o(1)}.
+}
+\]
+
+At the top dyad, every surviving code may therefore be required to satisfy
+\[
+\boxed{
+s_i s_{i+1}>n^{2\sigma-o(1)}
+}
+\]
+for every adjacent pair on both true translated rosters.  In particular the
+geometric mean of the ordinary-defect supports on either roster exceeds
+\(n^{\sigma-o(1)}\).
+
+The live residual is now jointly high in rooted-book size and jointly broad
+in the genuine horizontal defect at every adjacent turn; a one-turn
+fixed-column estimate cannot describe it.
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
