@@ -4,7 +4,7 @@
 
 ## 1. Setup in exactly the original edge weights
 
-Take a finite simple weighted bipartite graph \(G=(L,R,E)\) with the original physical edge weights \(b_e\ge0\). Write \(B(x,y)=b_{xy}\) on edges and 0 otherwise. With the usual maps \(I_X(e,x)=\sqrt{b_e}\mathbf1_{x=X(e)}\) (or the transposed orientation), let \(P_X=I_X^*I_X\) on physical edge states. Its entry is
+Take a finite simple weighted bipartite graph \(G=(L,R,E)\) with the original physical edge weights \(b_e\ge0\). Write \(B(x,y)=b_{xy}\) on edges and 0 otherwise. With the usual maps \(I_X(x,e)=\sqrt{b_e}\mathbf1_{x=X(e)}\), let \(P_X=I_X^*I_X\) on physical edge states. Its entry is
 \[
  P_X(e,f)=\mathbf1_{X(e)=X(f)}\sqrt{b_eb_f}.
 \]
