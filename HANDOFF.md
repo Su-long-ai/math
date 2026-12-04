@@ -1,8 +1,23 @@
-# Current main continuation — 2026-12-04 03:xx UTC+8
+# Current main continuation — 2026-12-04 08:xx UTC+8
 
 **Unrestricted scalar eighth remains OPEN. Read this block before older handoff text.**
 
-### P0-A — private C4: switch-weighted score-Ceva transfer
+### New A1/A2 bridge — three-transition full-label block
+
+For the true witness tags (Xi_j) and exact full transition labels (L_j=Xi_{j+1}-Xi_j), fix only the cubic coordinates (D_j=[L_j]_3). If (p_j=sum_{a<j}D_a), then every realizable bounded full-label block satisfies
+[
+#{	ext{exact label subwords with this cubic word}}
+ll M^{o(1)}
+min_{a<b, p_a
+e p_b}R_{p_b-p_a}.
+]
+Therefore a broad three-transition label block gives either (i) a proper exact short return (D_0+D_1=0), (D_1+D_2=0), or (D_0+D_1+D_2=0); or (ii) a four-vertex original scalar high-(R) clique on the four partial sums. Use this to route A2's broad full-label residual into the same **scalar-clique arithmetic** that appears in A1.
+
+**Guardrail:** this is not yet a genuine private (C_4). Long-necklace inducedness makes the local fourth cross corner a true hole. The next useful theorem must show that the many alternate representations supplied by the high-(R) clique either create a legal alternate private rectangle/switch, or concentrate on a paid root-collision / bounded-degree carrier.
+
+### Existing P0-A — private C4: switch-weighted score-Ceva transfer
+
+
 
 The finite-field critical geometry is now solved. After globally paying tangent-slope collisions and derivative-singular roots, the genuine Ceva label graph on ordered distinct triples is the \(PGL_2(\mathbf F_p)\) involution-class expander: degree \(p^2\), all nontrivial singular values \(\le p\). The three actual switched levels read the forgotten exact score base:
 \[
