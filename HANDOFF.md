@@ -1,3 +1,9 @@
+# Current main continuation — root-injective ladder source is now same-carrier
+
+**Main theorem OPEN.** Do not spend another round localizing globally injective masks onto preselected hard scalars.  The bank-first dyad theorem now freezes the native root-injective mark first and then selects the hard ((p,t)) cell; on the long branch it retains (U=M^{-o(1)}R_t), full-original ambient holes and all physical roots in the same (A_p).  Therefore the corrected modular B09 principal graph has legal (O(n)) two-reference codegree on the actual excess-carrying parallel ladder.
+
+The live continuations are now downstream: (i) insert that modular principal/diffuse information into the **centered literal one-character** Hilbert ledger without inferring a signed lower from pair sparsity alone; (ii) classify/pay the dimension-two modular rank-one B09 correspondence, preferably using the inherited eight-gap divisor system or an independent native mark; (iii) on the C4 side retain A1's physical six-root Fourier placement—abstract exact-level synthesis has norm (n^{1-o(1)}) and cancels the Ceva (p^{-1}).
+
 # Current main continuation — root-injective density-retention gate
 
 **Main theorem OPEN.** The induced-hole/witness-privacy compatibility issue is solved conditionally: if a hard ((p,t)) cell retains an (n^{-delta/32+o(1)}) fraction of its eligible edges inside a globally (p)-root-injective subset, rerun the existing private-necklace extraction with that masked graph as the working subgraph and the full original (Gamma_t) as ambient. All full-support holes remain genuine, all selected roots stay (p)-injective, and the modular B09 principal-graph (O(n)) codegree becomes legal on the same parallel ladder. The live task is to derive this retained-edge localization from the bank-equalized global root-injective source, or replace it by a weighted version of the long-necklace extraction. Do not again exactify a one-prime B09 congruence.
