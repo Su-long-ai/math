@@ -1,4 +1,34 @@
-# Current main continuation — canonical 2026-12-04
+# Current main continuation — post-12:xx 2026-12-04
+
+**Main theorem OPEN. Read this block first.**
+
+### P0-A — D-free labeled superwide C4
+
+Use the superwide hard-hard sector only.  On the high nonzero-curved lane, the exact triple
+\[
+(t,\ell,\ell^+)
+\]
+has \(M^{o(1)}\) full-C4 fibre and recovers the original hard switch \(D\).  The target is therefore a support/inverse theorem for this three-label code with the real B09/Cayley/switch data retained.  Do not spend another round on unlabeled \(\mathcal R(D,t)\) energy or generic Ceva incidence.
+
+### P0-B — supplier aggregation after local closure
+
+For a fixed nonexact physical base pair, high center reuse can occur at only \(O_P(1)\) bank primes.  At one such prime, one absolute B04 voltage plus the relative additive derivative generically fixes the center up to \(M^{o(1)}\); only one explicit modular cubic-difference curve remains.  The bank-uniform escape is the exact target-resultant carrier.  Work on those explicit residuals or on the stationary weighted extraction loss; do not search for another five-root prime/decoder.
+
+### P0-C — closed-word copy/trace gate
+
+On the bank-first root-injective root-scale carrier the all-\(\delta\) full-frequency Gram already has \(O(n)\) forward/reverse physical degree and \(n^{-1}\) weighted Schur norm, even with arbitrary Hilbert contraction/unitary decorations.  Character placement, opposite B09 phase, carry and row aggregation are therefore typed.
+
+A2's alternating closed-ladder identity gives
+\[
+\mathcal H_{\rm alt}(\mathcal C,\mathcal C')
+=\mathfrak h(\mathcal C)\mathfrak h(\mathcal C'),
+\]
+so principal excess has an exact nonprincipal one-character closed-word Fourier interpretation.  The only remaining non-isometric step is copying one physical state into many closed-word prefixes, or avoiding that map by a direct multi-edge trace/Schatten contraction.  Existing joint-holonomy closing theorems already bound the fixed-edge book after both genuine selectors are imposed; the unresolved issue is the normalization/physical synthesis before positive collapse.  Do not count \((1/p)(1/n)\) as two independent gains without proving the intermediate incidence map contractive.
+
+### Long branch
+
+Use the six-direction induced-domino carrier: one pair of parallel three-transition chains lies in all six hard-hard rectangle directions and carries four genuine holes.  Any future hard-hard theorem stable under these restrictions can treat the short and long positive residuals together.
+
 
 **Main theorem OPEN.  Read this block first; it supersedes older continuation blocks below.**
 
