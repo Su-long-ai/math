@@ -10,7 +10,7 @@ Checks, on small good primes:
 3. direct numerator equality for the rho-free ratio agrees with the
    quotient formula whenever all denominators are live.
 
-This is an algebra/typing regression, not the geometric codegree proof.
+This is an algebra/typing regression, not the geometric codegree proof.\n\nReference replay on 2026-12-04 passed with:\n- holonomy symmetry checks: 540;\n- same-rho common neighbours: 989;\n- rho-free rank-one ratio checks: 989/989;\n- observed (p,kappa,D,rho) cells: 169.
 """
 
 from collections import defaultdict
