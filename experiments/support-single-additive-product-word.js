@@ -36,4 +36,11 @@ const hL=rat(S.j,S.r),hR=rat(S.s,S.k);
 ok(vr(sub(hL,hR),P)>0,'re-cut true two reciprocal gap profiles');
 const hc=mul(rat(-S.j,1),hL),he=add(mul(rat(S.k,1),hR),hc);
 ok(vr(he,P)>0,'literal cleared rational sample evaluation');
+
+const roots4=[[459,157],[281,120],[225,29],[103,396]],B4=roots4.flat(),W=word(...roots4),p4=47,p5=163,Q4=13;
+ok(iso(B4.slice(0,4),p4,B4)&&iso(B4.slice(4),p5,B4)&&iso(B4,q,B4),'all actual even-small valuation root masks');
+ok(mod(W.j-W.k,p4)===0&&mod(W.r-W.s,p5)===0&&mod(W.j-W.r,q)===0&&mod(W.k-W.s,q)&&mod(W.Del,Q4)===0,'even valuation record has all actual marks');
+ok([W.j,W.k,W.r,W.s,W.t,W.j-W.k,W.r-W.s,W.j-W.r,W.k-W.s].every(x=>mod(x,Q4)),'even Q is a genuine score/numerator mark, not a denominator');
+ok(vr(W.Z,p4)===-1&&vr(W.Z,p5)===-1&&vr(W.Z,q)===-1&&vr(W.Z,Q4)===2,'exact squareclass loses a real Q label, larger prime-power class does not');
+console.log(JSON.stringify({evenQ:{Q:Q4,valuation:vr(W.Z,Q4),actualWord:W.Z.map(String),ordinaryAndLarge:[p4,p5,q]}}));
 console.log(JSON.stringify({singleProduct:R.Z.map(String),clean:[p,p1,q,Q].map(l=>[l,vr(R.Z,l)]),verticalAlias:[q,vr(F.full,q),vr(F.Hv,q),vr(F.Z,q)],horizontalAlias:[P,vr(S.full,P),vr(S.Hh,P),vr(S.Z,P)],recutExactDelta:S.Del}));
