@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 let equal=0, unequal=0, competitors=0, fibreTests=0, knownNonsplit=0;
 const primes=[5,7,11,13,17,19,23,29,31,37,43], alphas=[-8,-3,-1,0,1,5,11];
-let maxFibre=0,maxExceptions=0;
+let maxFibre=0,maxExceptions=0,equalScoreRationalChecks=0,nonTranslationZeroSamples=0;
 for (const p of primes) {
   const md=x=>(x%p+p)%p;
   const pow=(x,n)=>{let r=1; for(;n;n>>=1,x=md(x*x)) if(n&1)r=md(r*x);return r;};
@@ -16,6 +16,17 @@ for (const p of primes) {
     const B=(x,y,z,w)=>md((z-x)*q(w,y)-(w-y)*q(z,x));
     const N=(x,y,z,w)=>md((x-y)*q(z,w)-(z-w)*q(x,y));
     for(let T=1;T<p;++T) for(const [X,Y] of C[T]) {
+      // Check the rationally cancelled same-score expression, including some
+      // live-denominator zeroes on the opposite-gap correspondence.
+      for(const [z,w] of C[T]){
+        const J=md(X-Y), h0=md(z-w), sd=md(z+w-X-Y);
+        const bb=B(X,Y,z,w), dx=md(z-X),dy=md(w-Y),v=md(f(z)-f(X));
+        if(bb&&sd&&dx&&dy&&v){
+          assert.equal(md(N(X,Y,z,w)*v*J*h0*sd),md(-T*(J+h0)*dx*dy*bb));
+          ++equalScoreRationalChecks;
+          if(md(J+h0)===0 && (df(z)||df(w))) ++nonTranslationZeroSamples;
+        }
+      }
       for(let S=1;S<p;++S) {
         if((X+7*Y+11*S+13*T)%5===0) {
           const h=new Map();
@@ -65,9 +76,9 @@ for (const p of primes) {
     }
   }
 }
-assert(equal>500&&unequal>500&&knownNonsplit>500);
+assert(equal>500&&unequal>500&&knownNonsplit>500&&nonTranslationZeroSamples>500);
 console.log({equal,unequal,explicitGeometricWitnessChecks:equal+unequal,
-  nonsplitDeferredToBoundaryProof:knownNonsplit,competitors,fibreTests,maxExceptions,maxFibre});
+  nonsplitDeferredToBoundaryProof:knownNonsplit,competitors,fibreTests,maxExceptions,maxFibre,equalScoreRationalChecks,nonTranslationZeroSamples});
 
 // Source/receiver identity with genuine old paired prefix starts plus additional weights
 // on different residue classes, including the last (third-color) class.
