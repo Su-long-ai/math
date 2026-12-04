@@ -1,6 +1,6 @@
 # Weighted alternating half-traces allow arbitrary local phases without a common Gram dilation
 
-**Status: proved positive-majorant Schatten bound for a typed alternating edge-state path and one literal closure. The unrestricted scalar eighth remains OPEN.** This is a supplement to `integrator-weighted-overlapping-cycle-incidence.md` and `support-general-private-necklace-overlapping-cycle-schatten-trace.md`. No new signed lower or representation of the actual original scalar is claimed.
+**Status: proved positive-majorant Schatten bound for a typed alternating edge-state path and one literal closure. The unrestricted scalar eighth remains OPEN.** This is a supplement to [weighted incidence](https://github.com/Su-long-ai/math/blob/3591c10c/notes/integrator-weighted-overlapping-cycle-incidence.md) and [overlapping-cycle Schatten trace](https://github.com/Su-long-ai/math/blob/3591c10c/notes/support-general-private-necklace-overlapping-cycle-schatten-trace.md). No new signed lower or representation of the actual original scalar is claimed.
 
 ## 1. Setup in exactly the original edge weights
 
