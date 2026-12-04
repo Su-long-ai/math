@@ -5,8 +5,9 @@ Verifies at p=79, kappa=-1:
 - 12 distinct roots;
 - four equal native transition residues;
 - both root-disjoint B09 pairings are clean and principal;
-- incidence Jacobian rank = 3;
-- incidence + two literal principal residuals rank = 5;
+- free-level incidence Jacobian rank = 3 and free-level incidence + principal rank = 5;
+- actual native-level incidence Jacobian rank = 4;
+- native incidence + two literal principal residuals rank = 6;
 - one 3x3 and one 5x5 pivot minor are nonzero.
 
 No external packages.
@@ -245,32 +246,39 @@ def main():
     t03 = score_ad(e03) - score_ad(c03)
     t12 = score_ad(e12) - score_ad(c12)
 
-    equations = [
-        t13 - t02,
-        t03 - t02,
-        t12 - t02,
-        principal_ad(c02, e02, c13, e13),
-        principal_ad(c03, e03, c12, e12),
-    ]
-    assert [f.val for f in equations] == [0, 0, 0, 0, 0]
+    principal1 = principal_ad(c02, e02, c13, e13)
+    principal2 = principal_ad(c03, e03, c12, e12)
 
-    jac = [f.grad for f in equations]
-    r3, p3 = rank_mod(jac[:3])
-    r5, p5 = rank_mod(jac)
-    assert r3 == 3
-    assert r5 == 5
+    # Free-common-level ambient system.
+    ambient = [t13 - t02, t03 - t02, t12 - t02, principal1, principal2]
+    assert [f.val for f in ambient] == [0, 0, 0, 0, 0]
+    jac_ambient = [f.grad for f in ambient]
+    r3, p3 = rank_mod(jac_ambient[:3])
+    r5, p5 = rank_mod(jac_ambient)
+    assert (r3, r5) == (3, 5)
     assert p3 == [0, 2, 4]
     assert p5 == [0, 1, 2, 3, 4]
+    d3 = det_mod([[row[c] for c in p3] for row in jac_ambient[:3]])
+    d5 = det_mod([[row[c] for c in p5] for row in jac_ambient])
+    assert (d3, d5) == (39, 77)
 
-    d3 = det_mod([[row[c] for c in p3] for row in jac[:3]])
-    d5 = det_mod([[row[c] for c in p5] for row in jac])
-    assert d3 == 39
-    assert d5 == 77
+    # Actual native carrier: p divides t0, so T02=0 as well.
+    native = [t02, t13 - t02, t03 - t02, t12 - t02, principal1, principal2]
+    assert [f.val for f in native] == [0, 0, 0, 0, 0, 0]
+    jac_native = [f.grad for f in native]
+    r4, p4 = rank_mod(jac_native[:4])
+    r6, p6 = rank_mod(jac_native)
+    assert (r4, r6) == (4, 6)
+    assert p4 == [0, 1, 2, 4]
+    assert p6 == [0, 1, 2, 3, 4, 5]
+    d4 = det_mod([[row[c] for c in p4] for row in jac_native[:4]])
+    d6 = det_mod([[row[c] for c in p6] for row in jac_native])
+    assert (d4, d6) == (6, 43)
 
     print("PASS: 12 distinct clean residues")
     print("PASS: both B09 pairings principal")
-    print(f"PASS: incidence rank={r3}, pivot minor={d3}")
-    print(f"PASS: full principal rank={r5}, pivot minor={d5}")
+    print(f"PASS: ambient incidence/principal ranks={r3}->{r5}, minors={d3},{d5}")
+    print(f"PASS: native incidence/principal ranks={r4}->{r6}, minors={d4},{d6}")
 
 
 if __name__ == "__main__":
