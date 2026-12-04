@@ -106,6 +106,20 @@ At the top scale \(N_{t_0}\asymp n^2\) this is the desired one-power reduction r
 
 The switched choice of graph matters. This proves a per-fixed-\(E\) degree bound for the **selected derivative relation** on its own pairing and a bound for the complete critical population; it does not assert that all completions charged via the other pairing have small degree on the first pairing. No extra factor is gained by interpreting the other pairing as a fresh large rooted book. Also, generic regular double-principal points that dominate source- or switched-label projections need not be on either rank-drop locus; this proof does not pay those points or supply any signed lower.
 
+
+## 5. Intrinsic rank-drop Schur bound and the regular source projection
+
+The intrinsic rank-drop locus is smaller than the chosen-seven-minor locus. It forces at least one pairing to have **both** target tangent derivatives zero: a nonzero tangent from each of the two pairings supplies differential rank two. After removal of the separately paid critical raw roots, the first and second fixed-transition results of §2 give both forward and reverse degree \(D_*=M^{o(1)}n\) for that pairing. If an edge has multiplicity at most \(M^{o(1)}\) from real auxiliary completions, absorb it into \(D_*\). The usual Schur bound now gives, for arbitrary nonnegative transition weights \(u_E,v_F\),
+\[
+\sum_{(E,F)} \sqrt{u_E v_F}
+ \le D_*
+ \left(\sum_E u_E\right)^{1/2}
+ \left(\sum_F v_F\right)^{1/2}.
+\]
+This uses weight factorization on that same opposite pair. A zero of just the particular selected minor need not have both derivatives zero, so this Schur conclusion is not asserted for the entire selected-minor locus.
+
+Conversely, at any clean double-principal point where these two **selected** target tangent derivatives are nonzero and every target score has a live raw derivative, projection of the fixed-\((t_0,h)\) double-principal locus to the source quartet is a submersion. First lift any source tangent variation preserving \(h\) by matching the four resulting target-score increments using an arbitrary live derivative on each target chord. Next use the two selected score-constant target tangents to independently cancel the changes in the two holonomies. The same proof applies to actual double principal at the native prime, with all these nonvanishing tests made in that field. Thus, on its usual rank-two source-\(\mu\) chart, the regular double-principal locus projects dominantly to the source-\(\mu\) coordinates. This is **not** a consequence that this regular branch is sparse: the expected two geometric equations can spend both ranks in the target directions while leaving the full source projection intact. A non-dominating source projection saving cannot be credited to this regular branch merely from codimension two.
+
 ## Reproducibility
 
 Run [the independent BigInt dual-arithmetic regression](../experiments/c4_fixed_transition_rank_drop.mjs) with Node (standard library, no dependencies). It reproduces both published rational seven-minors (pure and normalized nonpure), the factorization on those and the genuine double-principal \(p=41\) fixture, and independent numerator-specialization checks. On the genuine \(p=41\) fixture it obtains \(J_7=17\), \(T_{e_{02}}H_1=21\) and \(T_{e_{03}}H_2=14\) modulo \(41\): that fixture is correctly **not** counted as rank-drop.
