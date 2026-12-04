@@ -475,3 +475,76 @@ M^{-o(1)}(U/n)^2.
 ]
 
 This is the exact target-scale centered scalar lower forced by the genuine full-support holes.
+
+
+---
+
+## 12. Dyad-wide centered-moment upper for the entire long code budget
+
+The same argument gives a useful upper interface, not only the fixed-(t) lower.
+
+Let
+[
+mathcal I_ell(U)
+]
+be the distinct normalized private-necklace codes admitting at least one genuine base lift at some scalar
+[
+Ule R_t<2U.
+]
+
+Assign every distinct code to one canonical witnessing scalar (t) in that dyad.
+
+Let
+[
+mathcal N_ell^{m asg}(t)
+]
+be the number assigned to (t).
+
+Then
+[
+mathcal N_ell^{m asg}(t)
+le
+mathcal N_ell(t)
+le
+|v_t^circ|_2^{2ell}
+]
+by (13).
+
+Summing,
+[
+oxed{
+mathcal I_ell(U)
+le
+sum_{substack{t
+e0\Ule R_t<2U}}
+|v_t^circ|_2^{2ell}.
+}
+	ag{18}
+]
+
+Thus the repository's long-code target
+[
+mathcal I_ell(U)
+ll
+M^{o(1)}
+n^3(U/n)^{2ell-2}
+]
+is implied by the centered scalar moment theorem
+[
+oxed{
+sum_{R_tsim U}
+left(
+R_0-rac{R_t^2}{R_0}
+ight)^ell
+ll
+M^{o(1)}
+n^3(U/n)^{2ell-2}.
+}
+	ag{19}
+]
+
+Equation (19) is a purely characteristic-zero scalar statement.
+
+It uses the exact principal projection and no harmonic character synthesis.
+
+This gives a common analytic target for the long branch and the new C4 centered-degree-square program.
