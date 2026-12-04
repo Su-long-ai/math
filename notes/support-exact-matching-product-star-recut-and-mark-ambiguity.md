@@ -83,3 +83,57 @@ If the first quartet predicts an actual endpoint window \(w\in[W-R,W+R]\), the d
 This supplies a combined height/modulus sufficient test when the right side, plus \(|h|\) times its square root, is \(O(Dn)\). The center and window must be real and supplied in the needed reading order. Merely knowing the ordinary defect is small does not supply them.
 
 Executable exact regression: [paired carry, signed prime privacy, two nonresonant products and the interval identity](../experiments/support-exact-matching-product-star-recut.mjs).
+
+## 5. Critical-height obstruction, even on inert score banks
+
+The preceding fourth-degree family was not necessary for the height loss. In pure cubes there is the exact quadratic family
+\[
+(x,y,z,w)=(r^2-9r+19,\ r^2-11r+19,\ r^2-5r-5,\ r^2-7r+11),\qquad r\ge20.
+\]
+It has \(x^3-y^3-z^3+w^3=1456\), ordinary difference \(16\), and two nonzero integer matching products
+\[
+q_1=4r(r-8),\qquad q_2=16(r-6)(r-2).
+\]
+Both are strictly increasing and both norm right hand sides are \(N_i=48(36-q_i)\ne0\). The family can also be obtained by one exact polynomial Pell step at fixed \(h=16\): with \(j=2r,\ k=j-16\), start with \(X=2j-26,\ Y=2j-6\) in \(jX^2-kY^2=16(36-jk)\), and put
+\[
+X'=\big((2j-16)X+2kY\big)/16,\qquad
+Y'=\big(2jX+(2j-16)Y\big)/16 .
+\]
+The equation is preserved since \((2j-16)^2-4jk=16^2\), and the four roots are \((X'\pm j)/2,(Y'\pm k)/2\) in the stated order.
+
+Fix the entirely different physical first quartet \(G=((1,4),(22,23))\). Its two chord scores are \(-63,-1519\), their recut level is also \(1456\), and its ordinary difference is \(-2\), not \(16\). The old matched level is
+\[
+t_0=d(G_0)-d(x,y)=d(G_1)-d(z,w)=-F(r),\quad
+F(R)=6R^5-120R^4+830R^3-2280R^2+2166R+63.
+\]
+In particular the difference of the ordinary defects of the **two old** quartets is \(-18\), so this example does not require a genuine equal-ordinary-defect eight-root identity.
+
+Here is a finite certificate for the marked construction. Modulo \(37\), \(R^{37^2}\) reduces modulo \(F\) to \(35+18R+16R^2+4R^3+33R^4\); subtracting \(R\) gives a polynomial coprime to \(F\). A reducible quintic has a factor of degree one or two. Hence \(F\) is irreducible over \(\mathbf Q\). The same certificate checks that each of the 128 signed raw/score collision and zero polynomials for the eight actual roots is coprime to \(F\) modulo \(37\) (including the constant polynomials from \(G\)). Therefore their integral resultants with \(F\) are all nonzero and exclude only finitely many primes.
+
+There are \(\gg P/\log P\) primes \(p\in[2P,4P]\) for which \(p\equiv2\bmod 3\) and \(F\) has a root modulo \(p\). Indeed take the Galois compositum of the splitting field of \(F\) with \(\mathbf Q(\sqrt{-3})\). A fixed root \(\alpha\) of \(F\) has odd degree \(5\), so \(\mathbf Q(\alpha)\) does not contain \(\mathbf Q(\sqrt{-3})\). The subgroup fixing \(\alpha\) therefore contains an element acting nontrivially on \(\mathbf Q(\sqrt{-3})\). Its conjugacy class fixes some root and acts nontrivially on that quadratic subfield. By the fixed-field Chebotarev theorem (for example, the stated asymptotic (1–1) in [Thorner–Zaman 2019, §1](https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf)), this class has positive prime density in the dyadic interval. For unramified primes away from the leading coefficient/discriminant, a Frobenius-fixed root gives a root of the reduction. The quadratic action imposes the inert cubic-score prime. This proof does not need any claim about the full quintic Galois group.
+
+Exclude the finite bad primes above, also those dividing \(1456\), and choose one lifted representative \(r\in[p,2p)\) at every remaining prime. Then \(t_0\ne0\), \(p\mid t_0\), \(p\nmid1456\), and each chosen atom is fully signed raw- and score-private at its actual prime. Every true \(r\ll P\) has only \(O(1)\) such distinct marks since \(0<|F(r)|\ll P^5\). Include all actual roots plus \([1,P]\) in a physical palette. Its cardinality is \(n\asymp P\) and its height is now \(M\asymp P^2\asymp n^2\). Each legitimate \(A_p\) may include the eight required roots and the filler with at most 16 signed modular raw conflicts deleted; since \(p\) is inert, this is also a signed score-injective dictionary. Thus with a **fixed first entire quartet** and **both receiver matchings nonresonant**, there are \(\gg n/\log n\) exact target products on **each** matching at critical height, spread across genuinely different legal inherited primes. The full first quartet nonetheless has small roots in this construction. The example proves a linear-size read-order obstruction, not a superlinear menu, not a counterexample to a wholly macro-only restriction, and not a positive scalar excess.
+
+[Critical-height exact regression](../experiments/support-critical-height-matching-product-mark-ambiguity.mjs) checks the polynomial/Pell identities through their output, the mod-\(37\) certificate, and finite marked fixtures including *both* nonresonant products and the two distinct actual ordinary differences.
+
+## 6. When a genuine ordinary side tag or two physical short windows are available
+
+For clarity a supplied exact ordinary tag \(h\) alone costs at most \(Ln\) genuine quartet lifts at a given \(t\), whenever the factors in §4 are nonzero: choose the real \(w\) from \(A\), then factor the exact integer \(t-f(w)+f(w-h)\) to get \(y+z,u,v\) at divisor cost. A zero factor is either the parallel reflected exception \(y+z=0\) or a cross-sign root alias; positive macro and private roots exclude it. Thus the following modular refinement is useful chiefly for beating \(Ln\), not for claiming a new fifth-scale bound from the exact ordinary tag alone.
+
+If \(h\) is supplied from a total of \(B_h\) exact choices and a matching-product residue modulo a squarefree \(D\) is actually given, then the same matching product \(u(u-h)\) has
+\[
+O\!\left(B_h\,2^{\omega(D)}(1+U/D)\right)
+\]
+eligible exact values when the corresponding physical gap \(u\) ranges over an interval of length \(O(U)\). Each prime component of the monic quadratic has at most two residues, and CRT then applies to the **gap**, not to its product. On macro roots a predicted gap interval of length \(O(M)\) gives the fifth-scale \(U/D\le n\) already at \(D\gtrsim M/n\). If the residue is supplied on both original matching choices, the short branch of §4 uses \(U\asymp1+\sqrt B\) instead. A projected argument needing \(O(1)\) rather than \(O(n)\) opposite completions needs \(D\gtrsim U\) and bounded \(B_h,2^{\omega(D)}\) (or permits subpower factors). The old \(p\mid t_0\) is not a product congruence. If a modular tag merely measures an ordinary value constrained to a known window of width \(J\), one must separately account for its \(O(1+J/D)\) integer lifts.
+
+No ordinary tag is necessary in the following supplied-window case. Suppose for one of the actual matchings both endpoints of each of its respective chords lie in known windows centered at \(A_1,A_2\) of radii \(R_1,R_2\), determined after the first whole quartet. Orient the gaps \(j,k\) with sign convention \(t=d_1-d_2\). Taylor's formula applied to the two true score differences on positive macro intervals gives
+\[
+t=f'(A_1)j-f'(A_2)k+O(M(R_1^2+R_2^2)).
+\]
+If \(|f'(A_2)|\gg M^2\), for each one of the \(O(1+R_1)\) integers \(j\) the possible integers \(k\) lie in an interval with \(O(1+(R_1^2+R_2^2)/M)\) candidates. This supplies that product of the two candidate counts as an **actual integer** menu, including when the two true directed scores nearly cancel. For \(M\asymp n^2,\ R_i\lesssim n\), it is \(O(n)\). The windows have to be one-sided predictors; summing freely over all possible window-center pairs is not the same bound.
+
+Alternatively the absolute locations may move if the first side supplies a real midpoint ratio \(R_0=O(1)\) to physical precision \(1/R\). With true midpoints \(S_1,S_2\asymp M\), \(|S_1/S_2-R_0|\lesssim R^{-1}\), gaps \(|j|,|k|\le R\), and \(|t|+R^3\lesssim M^2\), the exact formula
+\[
+t=3jS_1^2-3kS_2^2+(j^3-k^3)/4+\kappa(j-k)
+\]
+gives \(k=R_0^2j+O(1)\). Thus \(O(R)\) products again suffice with no raw congruence. No result here derives a real midpoint ratio from a finite-field phase, or buys these windows on a comparable fraction of the original marked weights.
