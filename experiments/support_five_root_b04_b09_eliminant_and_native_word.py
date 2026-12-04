@@ -59,3 +59,35 @@ assert gcd(words[0][1],words[1][1])==1
 assert len({x for _,_,c in words for chord in c for x in chord})==12
 print("Two disjoint specialization menus, degree six, no cyclotomic root;",
       "exact same-word path has no common native prime.")
+
+# The physically different graph voltage has a separate elimination certificate.
+
+w_graph,s_graph,V_graph=S.symbols("w_graph s_graph V_graph")
+w,s,V=w_graph,s_graph,V_graph
+F=lambda x:x**3
+Q=lambda x,y:x*x+x*y+y*y
+def N(U,W):
+ x,y=U; a,v=W
+ return (F(a)-F(x))*((x-y)*Q(a,v)-(a-v)*Q(x,y))
+def B(U,W):
+ x,y=U; a,v=W
+ return (a-x)*Q(v,y)-(v-y)*Q(a,x)
+def spec(root,sgn):
+ a0,a1,b0,c0,c1=map(S.Integer,root)
+ a=(a0,a1);b=(b0,w);c=(c0,c1)
+ j=a0-a1;k=b0-w;r=c0-c1
+ lam=-sgn*(c0-a0)/(j-r)
+ x=b0-lam*(k-s);d=(x,x-s)
+ g=F(a0)-F(a1); h=F(c0)-F(c1)
+ E=S.expand(F(d[0])-F(d[1])-h)
+ L=S.expand(N(a,c)*N(b,d)*B(a,b)*B(c,d)-V*N(a,b)*N(c,d)*B(a,c)*B(b,d))
+ G=F(w)-F(b0)+g
+ return S.Poly(S.resultant(G,S.resultant(E,L,s),w),V)
+for sign in (1,-1):
+ A=spec((2,1,6,5,3),sign)
+ B0=spec((4,1,6,7,5),sign)
+ assert A.degree()==B0.degree()==9 and S.gcd(A,B0).degree()==0
+
+opp_only=spec((2,1,6,5,3),0)
+assert opp_only.degree()==9 and list(opp_only.as_dict())==[(9,)]
+print("Graph-voltage joint polynomial: disjoint degree-nine menus at both signs, opposite-only V^9.")
