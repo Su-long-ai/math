@@ -150,7 +150,111 @@ four-root positive witness already counted by \(R_q\).
 
 ---
 
-## 2. Fixed \(H\) is bounded by the three-fold curve energy
+## 2. The self-high witness reservoir may be made fully root-private
+
+The six-root interpretation above is useful only if the positive \(R_q\)
+mass is not secretly carried by repeated-root configurations.  On the
+current hard branch this can be removed at ordinary fifth-scale cost.
+
+Fix one actual anchor chord
+
+\[
+(a,b),\qquad P(a)-P(b)=q\ne0.
+\tag{10}
+\]
+
+Consider the ordered four-root witnesses counted by \(R_q\),
+
+\[
+P(x)-P(y)-P(u)+P(v)=q.
+\tag{11}
+\]
+
+For any prescribed equality between one witness root and one anchor root,
+the number of such witnesses is only
+
+\[
+M^{o(1)}n.
+\tag{12}
+\]
+
+For example, if \(x=a\), then (10)--(11) give
+
+\[
+P(v)-P(u)=P(y)-P(b).
+\tag{13}
+\]
+
+Choose \(y\in A\).  If \(y\ne b\), the right side is one fixed nonzero
+cubic chord score, which has only \(M^{o(1)}\) actual ordered lifts
+\((u,v)\).  If \(y=b\), then \(u=v\), giving only \(n\) choices.  Hence
+
+\[
+\#\{R_q\text{-witnesses}:x=a\}
+\le M^{o(1)}n.
+\]
+
+The other seven anchor/witness role equalities are identical after
+permuting signs.
+
+The same estimate removes internal repetitions among
+\((x,y,u,v)\).  For instance \(x=y\) reduces (11) to the fixed nonzero
+chord equation
+
+\[
+P(v)-P(u)=q,
+\]
+
+with \(n\) choices for the repeated value and only \(M^{o(1)}\) choices for
+\((u,v)\).  Every other internal equality is handled in the same way;
+equalities which force the nonzero scalar \(q\) to vanish are impossible.
+
+There are only \(O(1)\) repetition patterns.  Therefore
+
+\[
+\boxed{
+\#\{\text{non-private }R_q\text{-witnesses relative to }(a,b)\}
+\le M^{o(1)}n.
+}
+\tag{14}
+\]
+
+Consequently, whenever
+
+\[
+R_q\ge V,\qquad
+V\gg M^{o(1)}n,
+\]
+
+every actual self-high anchor chord carries
+
+\[
+\boxed{
+\gg V
+}
+\tag{15}
+\]
+
+ordered four-root witnesses for which all six roots
+
+\[
+a,b,x,y,u,v
+\]
+
+are pairwise distinct.
+
+The current hard dyads satisfy exactly this regime:
+\(V\ge n^{1+\delta-o(1)}\) for a fixed \(\delta>0\).
+Hence the Cushman--Demeter--Wu defect decomposition below may be imposed on
+a genuinely private six-root reservoir without losing exponent-scale mass.
+
+No random thinning is needed, and the selected witness remains an original
+positive \(R_q\) record.
+
+
+---
+
+## 3. Fixed \(H\) is bounded by the three-fold curve energy
 
 Let
 
@@ -225,7 +329,7 @@ shifted form needed here and follows formally from its collision bound.
 
 ---
 
-## 3. Exact decomposition of the old sixth-moment stock by \(H\)
+## 4. Exact decomposition of the old sixth-moment stock by \(H\)
 
 Let
 
@@ -291,7 +395,7 @@ one \(H\)-fibre has been exposed.
 
 ---
 
-## 4. Consequence for self-high chords
+## 5. Consequence for self-high chords
 
 On \(\mathcal K_V\),
 
@@ -387,7 +491,7 @@ self-high chord population with a fixed positive share of its actual
 
 ---
 
-## 5. Weighted defect distribution and entropy alternative
+## 6. Weighted defect distribution and entropy alternative
 
 Put
 
@@ -475,7 +579,7 @@ than eight-root arity.
 
 ---
 
-## 6. Relation to the current ordinary-curl frontier
+## 7. Relation to the current ordinary-curl frontier
 
 The coordinate \(H\) in (8) is not the Hamiltonian ordinary curl of one
 hollow \(C_4\).
@@ -506,7 +610,7 @@ No compatibility is claimed here.
 
 ---
 
-## 7. Why this does not immediately improve \(E^+(\mathcal K_V)\)
+## 8. Why this does not immediately improve \(E^+(\mathcal K_V)\)
 
 The pure scalar energy bound at the top scale is short by one root factor.
 
@@ -537,7 +641,7 @@ normal form.
 
 ---
 
-## 8. External reference and version
+## 9. External reference and version
 
 The theorem used above is from:
 
