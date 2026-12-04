@@ -1,7 +1,7 @@
-# Heavy-strip A03 split-product Bessel map has a strict Schatten-\(4\) bound
+# Heavy-strip transverse-\(p\) split-product label has a strict Schatten-\(4\) bound
 
 **Branch:** \`research/incidence-closure-no-prime-menu\`  
-**Status:** proved a pre-Mellin rooted Schatten-\(4\) strictness theorem from the pinned Minkowski energy. The unrestricted scalar eighth remains **OPEN**.
+**Status:** proved a rooted Schatten-\(4\) strictness theorem for the true integer split-product reduced modulo the **transverse** prime \(p\). **Typing correction:** this is not yet the physical A03 Mellin coordinate of the vertical \(q\)-record two-port system. The unrestricted scalar eighth remains **OPEN**.
 
 The heavy-strip pinned-distance theorem gives
 \[
@@ -13,15 +13,11 @@ r_j(w)=\#\{k\ne j:W_{jk}=w\}.
 \tag{1}
 \]
 
-This has an exact operator interpretation for the repository's genuine A03
-split-product label
+The integer polynomial
 \[
-w_{\rm A03}
-=
-\Delta A\,\Delta B
-=
--W_\square.
+w=\Delta A\,\Delta B=-W_\square
 \]
+is the same split-product expression that becomes the genuine A03 label **after reduction at the native prime of the chosen record orientation**. In this note, however, it is reduced modulo the perpendicular CRT prime \(p\), while the synchronized heavy-strip leaves are native \(q\)-records. Thus the resulting \(p\)-label is a real deterministic physical decoration, but it is not automatically a physical Mellin coordinate of the vertical \(q\)-record operator.
 
 The right object is the **rooted Bessel relabelling before Mellin Fourier
 transform**. Its Schatten-\(4\) norm gains a fixed power over the critical
@@ -281,57 +277,40 @@ normalization.
 
 No uniform replacement across unrelated rows is made.
 
-## 5. Mellin transform is unitary on the whole label Hilbert space
-
-The physical A03 character coordinate is precisely the multiplicative
-Fourier transform of
-\[
-w=\Delta A\,\Delta B
-\]
-on \(\mathbf F_p^\times\).
+## 5. Fourier transform of the transverse \(p\)-label is only an auxiliary unitary
 
 Let
 \[
-\mathcal U_{\rm Mell}
-:
-\ell^2_{j,w}
-\longrightarrow
-\ell^2_{j,\chi}
+\mathcal U_p:\ell^2_{j,w(\bmod p)}\to\ell^2_{j,\chi_p}
 \]
-be the normalized Mellin transform
-\[
-(\mathcal U_{\rm Mell}F)(j,\chi)
-=
-\frac1{\sqrt{p-1}}
-\sum_{w\ne0}
-\chi(w)F(j,w).
-\tag{14}
-\]
-
-It is unitary. Therefore
+be the normalized multiplicative Fourier transform in the **transverse**
+\(p\)-residue label.  As a Hilbert-space operation it is unitary, so
 \[
 \boxed{
-\|\mathcal U_{\rm Mell}\mathsf A D_a\|_{S_4}
+\|\mathcal U_p\mathsf A D_a\|_{S_4}
 =
 \|\mathsf A D_a\|_{S_4}.
 }
 \tag{15}
 \]
 
-Thus the strictness (13) may be carried into the **full actual character
-Hilbert space** with no loss.
+This is a valid operator identity, but it is **not a scalar-placement
+theorem**.  The vertical heavy-strip records have native prime \(q\) and
+exact level \(h\).  Their physical A03 character is the transform of the
+same integer split-product **modulo \(q\)**, not modulo \(p\).
 
-This is exactly the correct order already required by the repository:
-
+The repository's exact transpose audit
 \[
-\text{physical rooted label}
-\longrightarrow
-\text{Bessel relabelling}
-\longrightarrow
-\text{actual Mellin transform}.
+\texttt{checkpoints/c01-dual-prime-native-product-transpose-gauge.md}
 \]
+also shows that the genuinely \(p\)-native product character from the
+horizontal orientation becomes a vertex gauge after transposition to the
+\(q\)-record pair.  Therefore no \(p\)-character saving may be claimed from
+(15).
 
-No character is reconstructed after positive collapse.
+What survives lawfully is the pre-Fourier statement (8)--(13): the
+transverse \(p\)-residue split-product is a deterministic physical label
+with strict rooted collision energy.
 
 ## 6. Character-quantifier guardrail
 
@@ -357,11 +336,9 @@ the already-audited two-character error.
 
 The lawful conclusions are:
 
-1. pre-Mellin rooted A03 Bessel strictness (8);
-2. the identical full-character-Hilbert strictness (15);
-3. any further projection/compression has norm no larger than the
-   corresponding full operator, but a lower-bound transfer to one selected
-   physical \(\chi\) requires its own argument.
+1. rooted transverse-\(p\) label strictness (8)--(13);
+2. unitary invariance under an **auxiliary** Fourier transform of that label;
+3. no physical Mellin saving until one proves a bridge from this \(p\)-residue geometry to the genuine \(q\)-native A03 label or keeps the \(p\)-label as a non-oscillatory Hilbert decoration through a legal contraction.
 
 ## 7. Relation to the existing rooted native fibre theorem
 
@@ -396,23 +373,12 @@ This is precisely the information discarded by a maximum-fibre Schur bound.
 The current operator frontier can now be phrased sharply.
 
 The complete common-boundary / two-port construction already accepts
-Hilbert-valued physical decorations. Insert the rooted split-product label
-space before the A03 Mellin transform and retain it through the deterministic
-port split.
+Hilbert-valued physical decorations. Keep the transverse \(p\)-split-product label as a deterministic Hilbert decoration through the vertical \(q\)-record construction.  The next valid bridge must prove one of:
 
-Then prove one of:
+1. an anti-collapse theorem transferring the \(p\)-residue collision gain to the genuine \(q\)-residue split-product;
+2. a joint \((p,q)\) integer-lift contraction using the label without introducing a new character; or
+3. an inverse theorem showing that failure of such transfer forces a paid exact carrier.
 
-1. a diagonal-character Schatten Hölder inequality which converts the
-   full-character \(S_4\) strictness (15) on both ports into a bound for the
-   one-shared-character two-port operator; or
-2. a character-preserving lower amplification which lands directly in the
-   full Mellin Hilbert space before selecting the coherent character; or
-3. an inverse statement: failure to exploit (15) forces the two ports to
-   concentrate on a common \(w\)-fibre, which is then constant-fibre after
-   the genuine common-boundary root is fixed.
-
-The required \(K^{-2/3}\) gain is now present in a real physical Schatten
-quantity. The remaining issue is its **diagonal shared-character
-placement**, not another incidence count.
+The \(K^{-2/3}\) gain is real, but it currently lives on the **transverse \(p\)-label**, not on the scalar Mellin coordinate.
 
 **Main scalar eighth remains OPEN.**
