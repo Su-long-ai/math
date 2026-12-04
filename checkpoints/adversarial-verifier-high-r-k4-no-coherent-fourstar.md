@@ -312,3 +312,18 @@ Longrightarrow
 **LIVE P0**
 
 Use the retained full ((1,2,3))-labels, true witness-chain adjacency, two-roster geometry and hollow condition to synchronize the pairwise alternate representations.
+
+
+---
+
+## 10. Scope correction recorded after full-bridge audit
+
+The finite regression in this note remains a valid sharpness example for the scalar marginal implication
+[
+(R_{Delta})_{Deltain Q-Q}
+Longrightarrow T_Q.
+]
+
+It is **not** a countermodel to `integrator-full-label-block-high-r-clique.md`, because that theorem retains the chain count (mathcal C(mathbf D)). A family with broad full-label support cannot have (T_Q=0).
+
+Accordingly the verifier now marks the complete full-label-block bridge **SURVIVES**. The countermodel is retained only as a guardrail against discarding the chain state and later attempting to reconstruct coherence from the six (R)-values.
