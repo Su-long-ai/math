@@ -358,3 +358,21 @@ Do not claim a better-than-(p) centered Ceva bound from positivity, principal su
 **NEXT**
 
 Attack the switch-weighted Vandermonde-squareclass correlation before moving to higher-dimensional (p)-eigenblocks.
+
+
+---
+
+## 10. Finite projective regression
+
+`experiments/adversarial_verifier_ceva_sign_mode.py` directly enumerates all ordered distinct triples of
+[
+mathbf P^1(mathbf F_p)
+]
+for (p=5,7), uses projective brackets for the Ceva relation, and defines the sign vector by the projective Vandermonde squareclass.
+
+Exact replay gives:
+
+- (p=5): (120) ordered triples, every star has degree (25), sign eigenvalue (+5);
+- (p=7): (336) ordered triples, every star has degree (49), sign eigenvalue (+7).
+
+So both the degree (p^2) and the exact sign eigenvalue magnitude (p) are mechanically verified on the full projective state space.
