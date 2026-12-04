@@ -220,3 +220,13 @@ assumed trivial.
 
 The unrestricted scalar eighth and the original complete
 positive-to-signed transfer remain OPEN.
+
+
+[Exact BigInt regression](../experiments/check_support_fresh_cofactor_prime_poles.js):
+two genuine private original two-axis score rectangles, pure and
+nonpure, four distinct fresh prime names in each. The source-first
+and source-second opposite interactions were both checked against
+both target chords, in exact rational orientation; in all sixteen
+tests the owner forward valuation is \(-1\) and the reverse is
+zero. This verifies the integer phase convention, not a uniform
+off-port product unit.
