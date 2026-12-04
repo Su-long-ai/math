@@ -254,7 +254,94 @@ positive \(R_q\) record.
 
 ---
 
-## 3. Fixed \(H\) is bounded by the three-fold curve energy
+## 3. The quadratic defect may be retained or summed out for free
+
+For the same six roots define the signed quadratic defect
+
+\[
+\boxed{
+K
+=
+x^2+v^2+b^2-y^2-u^2-a^2.
+}
+\tag{16}
+\]
+
+Together with (7)--(9), the full degree-\((1,2,3)\) signed moment vector is
+
+\[
+\boxed{
+(H,K,0).
+}
+\tag{17}
+\]
+
+Equivalently, if the \(R_q\) witness is regarded as the original four-root
+row with lower raw moments
+
+\[
+D_1=x+v-y-u,
+\qquad
+D_2=x^2+v^2-y^2-u^2,
+\]
+
+and the anchor chord has
+
+\[
+J_0=a-b,
+\qquad
+Q_0=a^2-b^2,
+\]
+
+then
+
+\[
+\boxed{
+H=D_1-J_0,
+\qquad
+K=D_2-Q_0.
+}
+\tag{18}
+\]
+
+Thus the six-root coordinate lives in exactly the same ordinary/quadratic
+lower-moment plane as the current rooted face labels, but with a different
+physical provenance: it is the difference between a genuine \(q\)-level
+four-root row and its genuine self-high binary anchor.
+
+For a fixed pair \((H,K)\), the usual degree-three Vinogradov mean-value
+bound would already give an \(n^{3+o(1)}\) six-root cap.
+
+The Cushman--Demeter--Wu theorem is stronger in precisely the direction
+needed here:
+
+\[
+\boxed{
+\sum_K
+N_6(H,K)
+=
+N_6(H)
+\ll_\varepsilon n^{3+\varepsilon}.
+}
+\tag{19}
+\]
+
+So after the ordinary defect \(H\) is fixed, the quadratic defect may be
+
+- retained as an additional genuine Hilbert/incidence label, or
+- summed out completely,
+
+with **no further root-power cost**.
+
+This is the useful bridge to the current \((H,K)\) rooted face-label plane.
+It does not identify the two physical labels, but it removes any analytic
+penalty for keeping the six-root quadratic coordinate until a later
+same-carrier coupling is available.
+
+
+---
+
+## 4. Fixed \(H\) is bounded by the three-fold curve energy
 
 Let
 
@@ -329,7 +416,7 @@ shifted form needed here and follows formally from its collision bound.
 
 ---
 
-## 4. Exact decomposition of the old sixth-moment stock by \(H\)
+## 5. Exact decomposition of the old sixth-moment stock by \(H\)
 
 Let
 
@@ -395,7 +482,7 @@ one \(H\)-fibre has been exposed.
 
 ---
 
-## 5. Consequence for self-high chords
+## 6. Consequence for self-high chords
 
 On \(\mathcal K_V\),
 
@@ -491,7 +578,7 @@ self-high chord population with a fixed positive share of its actual
 
 ---
 
-## 6. Weighted defect distribution and entropy alternative
+## 7. Weighted defect distribution and entropy alternative
 
 Put
 
@@ -579,7 +666,7 @@ than eight-root arity.
 
 ---
 
-## 7. Relation to the current ordinary-curl frontier
+## 8. Relation to the current ordinary-curl frontier
 
 The coordinate \(H\) in (8) is not the Hamiltonian ordinary curl of one
 hollow \(C_4\).
@@ -610,7 +697,7 @@ No compatibility is claimed here.
 
 ---
 
-## 8. Why this does not immediately improve \(E^+(\mathcal K_V)\)
+## 9. Why this does not immediately improve \(E^+(\mathcal K_V)\)
 
 The pure scalar energy bound at the top scale is short by one root factor.
 
@@ -641,7 +728,7 @@ normal form.
 
 ---
 
-## 9. External reference and version
+## 10. External reference and version
 
 The theorem used above is from:
 
