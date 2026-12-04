@@ -420,14 +420,14 @@ Thus
 \boxed{
 \text{new joint-Jacobian rank-drop}
 \Longrightarrow
-\text{paid }O(n)\text{ fibre}
+\text{one-pair target-critical }O(n)\text{ fibre}
 \quad\text{or}\quad
-\text{old one-pair rank-one escape}.
+\text{one-pair identically-principal component}.
 }
 \tag{22}
 \]
 
-There is no additional mysterious two-pair rank-drop carrier to factor.
+There is no additional mysterious *joint-Jacobian* rank-drop carrier to factor. This statement is only about the critical locus. It does **not** count the generic rank-six double-principal locus, which may still have a two-dimensional source projection.
 
 ---
 
@@ -461,18 +461,92 @@ On the actual native root-injective C4 carrier:
 - joint rank-drop with no one-pair dimension-two escape has fixed-source \(O(nM^{o(1)})\) completion count;
 - the only power-dangerous principal branch is the already-typed one-pair modular rank-one correspondence.
 
-Hence the short-branch principal problem can now be organized as
+Hence the short-branch **Jacobian** problem can now be organized as
 \[
 \boxed{
-\text{generic two-principal cut}
+\text{generic rank-six double-principal locus}
 \;\sqcup\;
 \text{one-pair target-critical }O(n)
 \;\sqcup\;
-\text{old modular rank-one escape}.
+\text{one-pair identically-principal component}.
 }
 \tag{23}
 \]
 
-The remaining global scalar issue is still the weighted positive-to-signed / closed-carrier transfer. This note does not infer a nonprincipal lower.
+The first term is still genuinely live for counting. In particular, the known source-\(\mu\)-dominance fixture shows that the generic double-principal tangent may project with full rank two to the source-\(\mu\) plane. Therefore this note does **not** close the generic principal population. Its value is narrower: it removes joint Jacobian rank-drop as an additional source of excess and leaves the target-horizontal connector coupling as the live generic residual.
+
+The remaining global scalar issue also still includes the weighted positive-to-signed / closed-carrier transfer. No nonprincipal lower is inferred here.
 
 **Main scalar eighth remains OPEN.**
+
+
+---
+
+## 11. Compatibility check against the genuine source-mu-dominating double-principal fixture
+
+The independent branch fixture
+\`successor-c4-double-principal-source-mu-dominance.md\`
+uses
+\[
+P(x)=x^3-x,\qquad p=41,
+\]
+source roots
+\[
+(a_0,a_1,a_2,a_3)=(-8,-6,9,1),
+\]
+and targets
+\[
+e_{02}=(15,18),\quad e_{13}=(-11,5),\quad
+e_{03}=(-18,-16),\quad e_{12}=(-13,-3).
+\]
+
+Its common exact transition increment is
+\[
+1230,
+\qquad
+41\mid1230,
+\]
+so it is an actual native-level test for the present theorem.
+
+Re-evaluating the literal principal residuals in the native system gives
+\[
+\boxed{
+\operatorname{rank}_{\mathbf F_{41}}
+D(G_{02},G_{13},G_{03},G_{12})=4,
+}
+\tag{24}
+\]
+\[
+\boxed{
+\operatorname{rank}_{\mathbf F_{41}}
+D(G_{02},G_{13},G_{03},G_{12},\Pi_1,\Pi_2)=6.
+}
+\tag{25}
+\]
+
+Even more directly, freeze the source quartet. In the four target variables of the first pairing,
+\[
+\boxed{
+\operatorname{rank}_{\mathbf F_{41}}
+D_{(e_{02},e_{13})}(G_{02},G_{13},\Pi_1)=3,
+}
+\tag{26}
+\]
+and for the second pairing,
+\[
+\boxed{
+\operatorname{rank}_{\mathbf F_{41}}
+D_{(e_{03},e_{12})}(G_{03},G_{12},\Pi_2)=3.
+}
+\tag{27}
+\]
+
+Thus the genuine source-\(\mu\)-dominating double-principal point is **not** in either target-critical carrier (15)--(16).
+
+This resolves a possible confusion:
+
+- source-\(\mu\) dominance is a real generic placement obstruction;
+- target-critical rank-drop is a different, narrower exceptional locus;
+- the present theorem pays only the latter.
+
+Therefore the correct generic successor remains the target-horizontal connector coupling from the main handoff.
