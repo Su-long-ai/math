@@ -289,3 +289,32 @@ Hence any fixed-power centered/signed excess larger than that threshold survives
 **LIVE SCALAR CHECK**
 
 Only verify that the contradiction ledger's actual centered excess exponent lies above this explicit leftover threshold after all earlier dyadic/role refinements. If so, the long signed packing provenance is fully closed.
+
+
+---
+
+## 9. Scope correction after the weighted-cycle-moment audit
+
+Main commit `b9466349b285600937c5234ea402cdbbc2f77766` identifies a different quantity which the theorem above does **not** preserve.
+
+The estimates in Sections 1--8 concern edge-weight quadratic forms of the shape
+[
+sum_{e,e'}a_ea_{e'}u_{e,e'}.
+]
+They are correct.
+
+The long closed-word lower, however, may be supplied by the multiplicative (2k)-cycle moment
+[
+mathcal M_{m full}
+=
+sum_{C_{2k}}
+prod_{ein C}a_e.
+]
+
+An edge-disjoint packing contains only (O(m)) cycles, while the full dense graph may contain (m^{Theta(k)}) overlapping cycles.  Preserving almost all edge (L^1) mass therefore does not imply preserving a subpower fraction of (mathcal M_{m full}).
+
+Consequently this checkpoint may be used only after the scalar/centered lower has already been represented as a bounded-phase quadratic form on physical edges.
+
+It does **not** close the cross-word cycle-moment lower by itself.
+
+The updated long P0 is exactly main's corrected gate: retain the complete overlapping weighted cycle moment while obtaining a subpower copy/trace norm, or prove sufficient concentration in exact cubic words.
