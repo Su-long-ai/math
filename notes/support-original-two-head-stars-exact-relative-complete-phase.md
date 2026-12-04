@@ -284,3 +284,15 @@ common old finite-field mode, and its \(r\) may depend on the
 unknowable recipient. The short exact-class vector forecast
 does not follow from these stars or from a completed native
 operator estimate. The global scalar eighth remains OPEN.
+
+
+[Exact BigInt regression](../experiments/check_support_two_head_full_phase.js):
+two real same-carry Mahler stars of four records each, with
+heads 167 and 228, plus a true independent recipient from
+the third representation of the actual taxicab level 87539319.
+All 30 raw roots and signed cube residues are private at the
+same real native prime 223, all literal ports are live, and the
+complete product valuation contrasts at their two distinct fresh
+crossed primes are exactly \((1,1,1,1;0,0,0,0)\) and its reverse.
+The finite example tests the original orientation and dyad,
+not the eventual quantitative selection argument.
