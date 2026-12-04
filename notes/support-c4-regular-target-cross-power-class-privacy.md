@@ -124,3 +124,49 @@ In both fixtures, the exact switches, all twelve genuine holes, the raw and scor
 have rank eight in both \(\mathbf Q^\times/\mathbf Q^{\times2}\) and \(\mathbf Q^\times/\mathbf Q^{\times3}\). In the \(p=17\) fixture they in fact have an integral valuation minor of determinant \(\pm1\) at primes \(1723,43,67,7,13,3739,23,619\), so the same holds modulo every prime exponent. This is a finite counterexample to any universal nontrivial exact power-class relation among these eight scores based solely on regular native double principal on this clean chart. It does not refute an implication using wide hard-level or high-book population hypotheses, for which these finite examples provide no supply.
 
 **What remains:** use extra original topology or arithmetic to force a sufficiently restrictive exact cross relation on the actual excess-carrying family; bare native double principal plus the already-known circuit score equalities cannot force a universal power-class identity.
+
+## 5. Direct target-horizontal \(\mu\) and literal B09 kernel squareclasses
+
+The arithmetic receiver also sees the actual B09 factor, not just a score used in it. Fix a complete reference transition with target \(A_i=(x_i,y_i)\), fix candidate target head \(z\), and leave candidate target tail \(w\) unknown. Use the displayed literal form in §1, so
+\[
+\mu_i=\frac{N_i(w)}{X_i},\quad X_i=P(z)-P(x_i),\qquad
+N_i=(z-x_i)(w^2+y_iw+y_i^2+\kappa)-(w-y_i)Q(z,x_i).
+\]
+As a quadratic in \(k=w-y_i\), \(N_i=(z-x_i)k^2+(3y_i(z-x_i)-Q(z,x_i))k+(z-x_i)P'(y_i)\). Its discriminant is a degree-four polynomial of \(z\) with leading coefficient one. Apart from \(O(1)\) values of \(z\), every fixed exact signed squareclass of \(\mu_i\) is a nonzero quadratic norm condition on \(w\), as in §2. The exceptional \(O(1)\) possible heads each give only \(nM^{o(1)}\) transitions by completing the target chord and reading the exact source. Thus one can pay any fixed or pivot-adaptive exact \(\mu_i\)-squareclass menu of size \(J\) at \(J nM^{o(1)}\) genuine rooted degree.
+
+For the exact literal kernel there is one further quadratic:
+\[
+\varphi_i=\frac{D_i(w)X_i}{N_i(w)},\quad
+D_i=(x_i-y_i)Q(z,w)-(z-w)Q(x_i,y_i),\quad
+D_i/(x_i-y_i)=w^2+(z+c_i)w+z^2-c_i z+\kappa,\quad
+c_i=\frac{Q(x_i,y_i)}{x_i-y_i}.
+\]
+The discriminant of the latter is \(-3z^2+6c_i z+c_i^2-4\kappa\), nonzero as a polynomial. As \(z\) tends to infinity, the homogeneous limiting slopes \(w/z\) of \(D_i\) are the two primitive cube roots of unity, whereas those of any \(N_j\) are \(0,1\). Thus \(D_i,N_j\) are coprime in \(w\) over \(\overline{\mathbf Q}(z)\). An explicit equivalent check is that after replacing \(w=zv\) and clearing the leading powers of \(z\), their leading forms in \(v\) are \(v^2+v+1\) and \(v^2-v\), which are coprime. Outside a bounded resultant set of \(z\) one can therefore split any prescribed squareclass of \(\varphi_i\) into a squareclass of one individual quadratic up to \(M^{o(1)}\) choices. This also proves the same rooted degree bound for the exact literal \(\varphi_i\)-squareclass, not only \(\mu_i\).
+
+## 6. Two-reference simultaneous exact squareclass receiver
+
+Fix two physical reference transitions \(E_i\) whose target heads \(x_i\) have distinct scores and whose target tails \(y_i\) have distinct scores. Assume \(P'(x_i)P'(y_i)\ne0\), both \(N_j(x_i,y_i)\ne0\) for \(j\ne i\) (the mutual target \(\mu\) numerators), and \(c_1\ne c_2\). These reference-pair gates are all graph-cheap: apart from the O(n M^{o(1)}) total references containing fixed critical roots, coincident scores (boundedly many raw roots), a mutual target numerator zero, or \(Q(x_j,y_j)-c_i(x_j-y_j)=0\) have \(O(nM^{o(1)})\) candidate second references per fixed first one, using the elementary raw grid degree bound and the exact companion chord. For the mutual numerator, nonvanishing as a polynomial in the unknown two roots follows by setting its first raw variable equal to the fixed first raw root, where the specialization is minus the other raw gap times the fixed nonzero derivative.
+
+Write \(Y_i(w)=P(w)-P(y_i)\). The polynomials
+\[
+N_1,N_2,D_1,D_2,Y_1,Y_2
+\]
+are pairwise coprime in \(\overline{\mathbf Q}(z)[w]\). In detail:
+
+- \(N_i,N_j\): specialize \(z=x_i\). Then \(N_i\) becomes a nonzero linear multiple of \(w-y_i\), and its other projective root is at infinity. The quadratic \(N_j\) still has nonzero leading coefficient at this value and does not vanish at \(y_i\) by the mutual numerator gate. Hence the projective resultant is nonzero there.
+- \(D_i,D_j\): after dividing by the gaps their difference is \((c_i-c_j)(w-z)\), which cannot share a root generically since evaluation at \(w=z\) gives \(3z^2+\kappa\).
+- \(N_i,D_j\): the distinct slope proof was given in §5.
+- \(N_i,Y_j\): a common root would be a constant \(w_0\). The coefficient of \(z^2\) forces \(w_0=y_i\), whereas \(N_i(z,y_i)=(z-x_i)P'(y_i)\ne0\).
+- \(D_i,Y_j\): no constant \(w_0\) can annihilate \(D_i\), because its normalized \(z^2\) coefficient is one. The \(Y_i\) are pairwise coprime by their different fixed scores.
+
+After deleting \(O(1)\) \(z\)-values the same coprimality holds over \(\mathbf Q\) upon fixing the actual \(z\), with polynomial-height numerical resultants. Pick any nontrivial squareclass relation on the eight exact quantities
+\[
+X_1,X_2,Y_1,Y_2,\mu_1,\mu_2,\varphi_1,\varphi_2 .
+\]
+If it involves any \(Y_i,\mu_i,\varphi_i\), fix \(z\). Modulo squares the exponents of \(D_i\) are those of \(\varphi_i\), and the exponents of \(N_i\) are the sums of those of \(\mu_i,\varphi_i\). Thus one specified factor among the displayed six remains to an odd power. Arbitrary numerical common prime factors of distinct polynomial values divide their resultants, so the exact squared class of this selected factor is fixed outside a polynomial-height support set, giving \(M^{o(1)}\) possible classes. The quadratic norm or §2 now pays \(w\). If the relation involves only \(X_1,X_2\), fix \(w\) and use the anchored-score class lemma on \(z\) in the same way. The final physical source chord always comes from its exact nonzero score. This proves a bound of \(nM^{o(1)}\) actual candidates per prescribed relation, including arbitrary supplied RHS classes. An unrealizable RHS gives the empty set; if it is realized all selected factor classes have polynomial-height representatives. There is no implicit bound on the height of a proposed input class.
+
+As a consequence, if two such references have at least \(n^{1+\gamma}\) genuine common completed transitions, one can greedily choose \(\gg_\gamma\log n\) of them with all the resulting eight quantities simultaneously independent over \(\mathbf F_2\) in \(\mathbf Q^\times/\mathbf Q^{\times2}\). A new linear dependence against a span of dimension \(d\) costs at most \(255\cdot 2^d\) choices of relation times \(nM^{o(1)}\). Start with an empty span or any fixed span of suitably small dimension. This implication holds whenever the common transition supply is large, even if it is required to satisfy both native principal equations. For instance, a graph with \(e\gg N^{3/2}n^{1/2+\varepsilon}\) forces such a pair by the wedge count: the bad reference pairs above contribute only \(N^2 nM^{o(1)}\) wedges, smaller than \(e^2/N\). This does not improve the regular KST threshold by itself and does not give any statement about relations mixing independently unread **source** and **target** horizontal factors. In particular the native two-reference holonomy equation couples both sides; one may not supply an exact target-side class by freezing the other side after the transition is already chosen.
+
+## 7. Extended finite no-go
+
+In each fixture of §4 the eight integer scores plus the two target-horizontal \(\mu\) and two target-horizontal \(\varphi\) classes have exact rank twelve over both \(\mathbf F_2\) and \(\mathbf F_3\). The \(p=17\) fixture further has rank twenty after including the two source-horizontal \(\mu\), the two source-horizontal \(\varphi\), and the four original vertical \(\varphi\) factors. Thus even the whole list of original horizontal and vertical B09 rational values on that regular double-principal example has no universal exact square or cube-class dependence on these scores. The modular identities are unchanged. The finite no-go does not entail a uniform result about the count of regular principal edges.
