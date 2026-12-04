@@ -39,3 +39,20 @@ For original atom weights with \(\omega_e\le n^{-2}\), the same nonforced-scalin
 **Possible native word typing and actual missing equation.** If \(p\) is the original prime of two genuine parallel paths, their level in the original anchor graph is divisible by \(p\); for each one its original reciprocal atom can use the score row of its physical witness chord. Pairing the corresponding witness chords gives a state in rows \(g,g-T_0\), where \(T_0\) is the reduction of the genuine common vertical integer displacement. Its natural paired-atom geometric weight \(\sqrt{b_e b_{e'}}=1/(n^2\sqrt{N_g N_{g-T_0}})\) then meets the cap, with no claim that a different old source normalizes this way. But the shared local center \(C_-\) in (2) is an **additional orthogonality output** of (1). A closed actual parallel word has successive centers \(C^-_j=P(v'_j)+P(u_j)\) and at most the telescoping identity \(\sum_j(C^-_{j+1}-C^-_j)=0\); it does not force their consecutive equality. Thus the new typed algebra removes a restriction \(T_0=0\) of the receiver when its precise packet is present, not the requirement of placing the old centered source in that receiver.
 
 The [finite regression](../experiments/check_c01_shifted_row_gram.mjs) gives an actual eight-distinct-root nonzero \(T_0=7\pmod{17}\) example with fixed two different centers, the exact common Fourier phase for all variables, and a genuine private parallel-prefix pair with four different native vertical centers despite a common exact displacement.
+
+## Carry drift tied to an actual row difference
+
+A slightly wider **conditional** receiver tolerates a prescribed bounded-degree native polynomial drift
+\[
+ T_{\rm out}=T_{\rm in}+G(\delta),\qquad \delta=g-h,
+\tag{4}
+\]
+provided for a linear \(G(s)=A+bs\) one has \((1+b)^2\ne-1\) in the field. This can describe an actually fixed second-row difference \(\delta'=A\) with arbitrary first-row \(\delta\), since \(T_{\rm out}-T_{\rm in}=\delta'-\delta\) (slope \(b=-1\)). It does not add (4) to any unsupported original comparison.
+
+Orthogonality still fixes the actual \(S(U_1)=C_-\). Fix one such true \(U_1=(u',v)\) in \(O(n)\) ways. If its potential is not zero, (3) fixes the potential of \(V_1=(v',u)\). These latter roots obey
+\[
+ P(v')+P(u)=C_-+T_{\rm in}+G\big(g+P(v)-P(u)\big)
+\]
+and the fixed quadratic potential equation. On a positive-dimensional common component, both \(v',u\) have the same genuinely positive pole order (from the potential equation, neither is constant) and their leading ratio is \(\pm\sqrt{-1}\). If \(G\) has degree at least two the highest pole order of \(G(g+P(v)-P(u))\) is strictly larger than either cubic pole and cannot cancel. If \(G\) is linear, leading cancellation requires \(1+b=\pm\sqrt{-1}\), the excluded case. Constant \(G\) is immediate. Bounded-degree Bézout again gives bounded \(V_1\) fibres for each chosen \(U_1\), including zero potential. When \(K=0\) and \(V(U_1)=0\), there are only six \(U_1\)'s; without knowing the other potential, choose \(u\) and use the cubic equation for \(v'\), again \(O(n)\). Reverse degree follows by reversing the drift, \(G_{\rm rev}(\delta')=-G(-\delta')\), with the same restrictions. Thus the all-\(\delta\) bound still holds. The exceptional slopes may indeed share a line in the complete potential-zero conic for pure cubes; they are not discarded by falsely treating every conic as geometrically irreducible.
+
+This is still a receiver for the genuine **shared** frequencies, not a means of acquiring the \(\gamma\) phase independently from a local carry. For example if a physical comparison shares its whole second chord and its first tail, then it trivially has the \(\gamma\) center equality, but on the original same-exact-scalar layer the first score and tail already recover the same first chord, making that the repeated state rather than a new off-diagonal lower.
