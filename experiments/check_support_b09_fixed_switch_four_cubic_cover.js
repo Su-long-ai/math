@@ -66,8 +66,14 @@ for(const p of [7,13,19,31,43]){
   if(new Set([0,m(-d1),L,m(L-d2)]).size<4)continue;
   const q=d1!==d2?lead(d1,d2,L,1,w,w,1):lead(d1,d2,L,1,w,w,w2);
   assert(q.N&&q.B&&q.H&&q.T,"order two");
-  const v=[lead(d1,d2,L,1,w,1,w2),lead(d1,d2,L,1,w2,1,w)];
-  assert(v.some(a=>a.N&&a.B&&!a.H&&a.T),"order five");
+  const v=[lead(d1,d2,L,1,w,1,w2),lead(d1,d2,L,1,w,w2,w)];
+  assert(v.some(a=>a.N&&a.B&&(!a.H||!a.T)),"order five over same fixed first place");
+  assert(v.every(a=>a.H||a.T),"one, not both, coalescent phases");
+  if(d1===d2){
+    assert(m(L*(w2-w))&&m(-2*d1*L),"matched internal ratios, order-five residue");
+  }
+  const j=m(1-w);
+  assert(m(3*j)&&m(-3*j),"parallel target, N and B both of pole order three");
   for(const c of [1,m(2),m(3)]){
    const incidence=new Set;
    const offsets=[0,m(-d1),L,m(L-d2)];
