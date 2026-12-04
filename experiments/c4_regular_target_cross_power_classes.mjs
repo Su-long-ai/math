@@ -78,7 +78,20 @@ for(const record of fixtures) {
   const F=labels.map(fac);
   for(const l of [2,3])check(rank(F,l)===8,"class independence");
   if(privateMinor)check(Math.abs(det(F.map(q=>privateMinor.map(j=>q[j]||0))))===1,"unit valuation minor");
-  console.log({p,t,T:tors,rank2:rank(F,2),rank3:rank(F,3),labels});
+  const addVal=(a,b)=>{const out={...a};for(const [q,t] of Object.entries(b))out[q]=(out[q]||0)+t;return out;};
+  const negVal=a=>Object.fromEntries(Object.entries(a).map(([q,t])=>[q,-t]));
+  const mu=({L,R})=>addVal(fac(L),negVal(fac(R)));
+  const phiV=({D,L,R})=>addVal(fac(D),addVal(fac(R),negVal(fac(L))));
+  const hor=[[A1,B1],[A2,B2],[C1,D1],[C2,D2]].map(([A,B])=>data(A,B));
+  const vt=[[C1,A1],[D1,B1],[C2,A2],[D2,B2]].map(([A,B])=>data(A,B));
+  const T12=[...F,...hor.slice(0,2).map(mu),...hor.slice(0,2).map(phiV)];
+  const T20=[...F,...hor.map(mu),...hor.map(phiV),...vt.map(phiV)];
+  const rnk=(U,m)=>rank(U.map(x=>Object.fromEntries(Object.entries(x).map(([q,e])=>[q,(e%m+m)%m]))),m);
+  for(const m of [2,3]) {
+    check(rnk(T12,m)===12,"12 simultaneous native values");
+    if(p===17)check(rnk(T20,m)===20,"20 original score/phase classes");
+  }
+  console.log({p,t,T:tors,rank2:rank(F,2),rank3:rank(F,3),target12:[rnk(T12,2),rnk(T12,3)],all20:[rnk(T20,2),rnk(T20,3)],labels});
 }
 let count=0;
 for(let k=-12;k<=12;++k)for(let y=-12;y<=12;++y)for(let w=-16;w<=16;++w) {
