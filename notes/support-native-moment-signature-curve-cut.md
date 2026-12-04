@@ -42,23 +42,30 @@ Reducing modulo \(|U|\) and cancelling the unit \(B\) proves
 \]
 This computation does not cancel \(d\) or \(3\) modulo \(U\). It is valid also at their nonunit primes.
 
-## 2. A resultant for every prescribed exact plane curve
+## 2. A true integer cross-product and a resultant for every exact plane curve
+
+There is an even stronger integral pivot than \(U\). Put
+\[
+ c=d(2x-d)-Q=-2(v-y)(v-u)\ne0 .
+\]
+The equality follows by substituting \(2x-d=x-v+y+u\). The first shifted product gives, on substitution of \(\rho=2x-d-c/d\),
+\[
+   3c(v-d+x)=2F_x(d).
+\]
+Hence \(c\mid 2F_x(d)\) without reference to the projective denominator. Moreover fixing true \(x,c\) costs just divisor-many actual completions: enumerate the ordered integer factors \(r=v-y,\ s=v-u\) of \(-c/2\); for each pair, \(f(x)+f(v)-f(v-r)-f(v-s)=t\) is a cubic in \(v\) with leading coefficient \(-1\). This directly pays even the exact reciprocal hyperbola from fixing \(x,c\).
 
 If the given \(\Gamma\) has arbitrary height or complex coefficients, use all actual rational signature points on it as rational linear evaluation equations on the degree-\(D\) monomial vector. The rank is smaller than the number of monomials. Clearing the denominators from a maximal independent set and taking integer minors gives a nonzero integer equation of degree at most \(D\), coefficient height \(M^{O_D(1)}\), through all those points. Indeed the homogeneous point is \([dB:A_0:B]=[d^2:Q:d]\) of height \(O(M^2)\). We work with this resulting equation.
 
 The polynomial \(R(d,z)\) is absolutely irreducible when \(t\ne0\): as a quadratic in \(z\) over \(\mathbb C(d)\) its squareclass has a simple pole at \(d=0\), and the polynomial is primitive over \(\mathbb C[d]\). Delete any \(R\)-factor of \(\Gamma\), since it contains no allowable rows (\({\cal N}\ne0\)). This division preserves bounded height; \(R\) is monic in \(d\). We can discard the empty curve if the quotient is constant.
 
-Since \(B\) is a unit modulo \(U\), \(\Gamma(d,A_0/B)=0\) implies \(U\mid\Gamma(d,2x-d)\). The resultant
+Let \(m=\deg_\rho\Gamma\). The expression \(d^m\Gamma(d,2x-d-c/d)\) is integral polynomial in \(x,d,c\), and vanishes at the actual signature. Its reduction modulo \(c\) is \(d^m\Gamma(d,2x-d)\). It follows that
 \[
- {\cal S}(X)=\operatorname{Res}_{d}\bigl(R(d,2X-d),\Gamma(d,2X-d)\bigr)
+ c\mid {\cal S}(x),\qquad
+ {\cal S}(X)=\operatorname{Res}_{d}\bigl(2F_X(d),d^m\Gamma(d,2X-d)\bigr).
 \]
-is nonzero as a polynomial in \(X\). A common factor over \(\mathbb C(X)\) would come from the common plane component \(R\) by the invertible shear \(z=2X-d\), already deleted. Also \(R(d,2X-d)\) has degree \(3\) in \(d\) with nonzero constant leading coefficient; it cannot become a factor depending on \(X\) alone. The Sylvester resultant identity is integral in \(X\), so \(U\mid {\cal S}(x)\), including evaluations where the degree of the second polynomial drops. Both degree and height of the resultant are bounded by constants depending on \(D\) and the original height exponent.
+The resultant is nonzero as a polynomial in \(X\). The factor \(d\) does not divide \(F_X(d)\), since \(F_X(0)=-t\). Otherwise a common factor over \(\mathbb C(X)\) would come from the common plane component \(R\) by the invertible shear \(z=2X-d\), already deleted. The first polynomial has nonzero constant leading coefficient in \(d\), so there is no spurious factor depending on \(X\) alone. The Sylvester resultant identity is integral in \(X\), including evaluations where the degree of the second polynomial drops. Both degree and height of the resultant are bounded by constants depending on \(D\) and the original height exponent.
 
-Outside \(O_D(1)\) exceptional \(x\) from \({\cal S}(x)=0\), the choices of \(U\) and \(g\) for each actual head \(x\) are therefore divisor-many. With \(c=Ug\ne0\) fixed, the signature lies on
-\[
- d\rho+d^2-2xd+c=0 .
-\]
-The curve is irreducible (linear primitive in \(\rho\)). It meets \(\Gamma\) in \(O_D(1)\) points unless it is a component. Distinct pairs \((x,c)\) give distinct normalized irreducible graphs, so the set of exceptional heads from *all* graph components is again \(O_D(1)\), not one exception for each divisor choice. For the good heads each fixed \(d,\rho\) reads \(v\) from the first product and \(y,u\) from their sum and square sum, at constant cost.
+Outside the \(O_D(1)\) actual heads where \({\cal S}(x)=0\), there are divisor-many \(c\)'s and therefore \(O_D(L_D)\) actual completions **per such head**. This per-head calculation also allows an equation chosen adaptively for each given head \(x\) if its corresponding specialization \({\cal S}(x)\) is nonzero and its coefficient heights have a uniform polynomial bound. It does not control adaptively chosen vanishing specializations.
 
 For any exceptional head \(x\), enumerate \(v\) in \(A\). The remaining pair satisfies \(f(y)+f(u)=f(x)+f(v)-t\). For nonzero right side its actual sum divides it by the binary cubic identity; fixing that sum fixes the product, or the right side is zero. There are at most three \(v\) giving the zero right side, each with \(O(n)\) pairs. Thus the exceptional heads also contribute \(O_D(nL_D)\). The \(d=0\) rows are separately \(O(nL)\) per nonzero \(t\): common sum divides \(t\), and choosing the first actual root reads the other sum/product data. No \(t=0\) budget is used.
 
@@ -68,6 +75,6 @@ Given \(t\) and the residues of \(d,\rho\) with \(d\ne0\), the norm \({\cal N}\)
 
 Conversely, over an algebraic closure a general pair \((d,\rho)\) with \(d\,{\cal N}\ne0\) admits arbitrary \(x\) outside the pivot zero, then \(v\) by the shifted product and \(y,u\) from the quadratic. Their reconstructed score is \(t\) by the reversible cubic identity. Thus the two signatures are algebraically independent on the native score surface; a single prescribed residue \(\rho\) does not prescribe \(d\).
 
-[The regression](../experiments/support-native-moment-signature-curve-cut.js) checks 335,896 smaller exact rows across pure and nonpure \(\kappa\), including signed coordinates, the norm identity, divisor moduli, and direct native decoding. At \(t=11339\), the actual positive pure-cubic rows \(E=(2,165,238,262)\), \(F=(76,81,91,95)\) have \((d,Q)=(-139,-15221),(-1,-41)\), respectively. At the genuine native prime \(23\mid t\), both have \((d,\rho)=(22,18)\) in the field, and all eight roots and their scores are signed-isolated in their common actual ambient set. Both exact signatures differ. This warns against a one-prime identity argument; it asserts nothing about asymptotically positive double-signature mass.
+[The regression](../experiments/support-native-moment-signature-curve-cut.js) checks 335,896 smaller exact rows across pure and nonpure \(\kappa\), including signed coordinates, the norm identity, both integer divisor pivots, and direct native decoding. At \(t=11339\), the actual positive pure-cubic rows \(E=(2,165,238,262)\), \(F=(76,81,91,95)\) have \((d,Q)=(-139,-15221),(-1,-41)\), respectively. At the genuine native prime \(23\mid t\), both have \((d,\rho)=(22,18)\) in the field, and all eight roots and their scores are signed-isolated in their common actual ambient set. Both exact signatures differ. This warns against a one-prime identity argument; it asserts nothing about asymptotically positive double-signature mass.
 
 A true old \(p\mid t\) bin can be split by \(\rho\) with its ordinary one-coordinate pigeonhole cost. Splitting simultaneously by \(d\) is a second constraint, not an automatic consequence of own \(\lambda\)-marks, of the same prime, or of isolation. In particular the proof does not replace the original positive source with a completed native surface, and no fifth-power estimate follows from this local cut alone.

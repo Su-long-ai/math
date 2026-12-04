@@ -24,6 +24,10 @@ for(let u=-7;u<=12;u++) for(let v=-7;v<=12;v++) {
   assert.equal(3*d*mon(y,-d,A,B)*mon(u,-d,A,B)-norm,0);
   assert.notEqual(norm,0);
   assert.equal(mod(2*t,Math.abs(g)),0);
+  const c=d*(2*x-d)-Q;
+  assert.equal(c,-2*(v-y)*(v-u));
+  assert.notEqual(c,0);
+  assert.equal(3*c*(v-d+x)-2*(f(x,k)-f(x-d,k)-t),0);
   assert.equal(gcd(U,B),1);
   assert.equal(mod(4*(f(x,k)-f(x-d,k)-t),Math.abs(U)),0);
   // An adaptive nonzero polyheight quadratic predictor passing through this row.
