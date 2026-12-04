@@ -1,19 +1,19 @@
-# Canonical heavy-strip positive lower survives a nontrivial exact secant-Haar refinement
+# Canonical heavy-strip positive lower survives complete-projector rational Haar
 
 **Branch:** research/global-secant-code-pricing  
 **Date:** 2026-12-04  
-**Status:** proved same-atom positive-to-signed refinement on the canonical
-root-private heavy strip. The existing genuine q-native nonprincipal lower
-may be refined by the exact characteristic-zero secant code without losing
-its pair-\(\ell^2\) scale. Thus one obtains a joint mode carrying both the
-physical nonprincipal B09/A01 character and a nontrivial rational secant
-Haar character.
+**Status:** proved same-atom positive-to-signed refinement and simultaneous
+good-character selection on the canonical root-private heavy strip.  The
+existing genuine q-native nonprincipal lower may be refined by the exact
+complete-projector code without losing its pair-\(\ell^2\) scale, and one
+may choose the **same** rational-Haar tuple to satisfy the near-square-root
+complete-projector operator upper.
 
 This is a bridge between C01's canonical heavy-strip nonprincipal lower and
-this branch's complete-projector/canonical-secant Haar upper. It keeps the
-same ordered leaf-pair atoms, the same reciprocal-row weights, the same
-native prime, and the same projection order. No extra pair population is
-copied.
+this branch's complete-projector full-valuation Haar upper.  It keeps the
+same ordered leaf-pair atoms, reciprocal-row weights, native prime,
+physical q-native labels, and fixed projection order.  No extra pair
+population is copied.
 
 Let \(L=M^{o(1)}\).
 
@@ -37,24 +37,22 @@ Hence
 \]
 
 Let \(\mathcal P\) be the live ordered pair atoms after the existing
-coordinate-axis deletions. Give each atom \(e\in\mathcal P\) its genuine
+coordinate-axis deletions.  Give each atom \(e\in\mathcal P\) its genuine
 nonnegative coefficient
 \[
                 a_e\ge0,
 \qquad
                 Q_2:=\sum_{e\in\mathcal P}a_e^2 .
 \]
-On the reciprocal-row dyadic source these are the actual pair atoms up to
-the already-fixed common scalar factor.
+The canonical strip is already taken inside the standard reciprocal-row
+dyad, so the underlying row atoms are comparable up to \(L\).
 
 Each pair has the genuine q-native labels
 \[
        \tau_e\in\mathbf F_q,\qquad
        H_e\in\mathbf F_q,\qquad
-       c_e\in\mathbf F_q^\times ,
+       c_e\in\mathbf F_q^\times .
 \]
-where \(c\) is the native multiplicative/B09 product label.
-
 C01's matching-refined Parseval theorem proves
 \[
 \boxed{
@@ -65,49 +63,72 @@ C01's matching-refined Parseval theorem proves
 }                                                                       \tag{2}
 \]
 
-## 2. Add the exact characteristic-zero secant label on the same pair atoms
+## 2. Put the complete true projectors on the same pair atoms
 
-Every ordered pair \(e=(R_j,R_k)\) is also one pair of genuine fixed-level
-moment rows. Remove the already-paid vertical branch
+For a genuine fixed-level moment row \(E\), write
 \[
-                d(R_j)=d(R_k).
+ d_E,\qquad Q_E,\qquad \rho_E=Q_E/d_E.
 \]
-Define its exact rational moment secant
-\[
- s_e
- =
- {\rho(R_j)-\rho(R_k)\over d(R_j)-d(R_k)}.
-\]
-
-Fix the global projector tuple
-\[
-                \Lambda=(\lambda_1,\ldots,\lambda_J)
-\]
-used by the canonical secant theorem, and define
+For two distinct rows \(E,F\), and for one fixed global projector label
+\(\lambda\), define the complete cleared projector integer
 \[
  \boxed{
- Z_e=\mathcal S_\Lambda(s_e)
-     :=\prod_{\ell=1}^J(s_e+\lambda_\ell)
-     \in\mathbf Q^\times .
+ N_\lambda(E,F)
+ =
+ Q_Ed_F-Q_Fd_E
+ +\lambda d_Ed_F(d_E-d_F).
  }                                                                      \tag{3}
 \]
-
-The finitely many exact slope classes
+Exactly,
 \[
-                s_e=-\lambda_\ell
+ N_\lambda(E,F)
+ =
+ d_Ed_F
+ \bigl[
+  (\rho_E+\lambda d_E)-(\rho_F+\lambda d_F)
+ \bigr].                                                               \tag{4}
 \]
-are removed before (3). Each is one exact secant class with rooted physical
-degree \(L\). On a polynomial canonical dyadic heavy strip their total
-pair mass is \(K^{-1+o(1)}\) of the full square; globally they are already
-in the exact-line fifth-scale ledger. Thus this deletion does not alter the
-exponent-scale positive source.
 
-Let
+Fix an even moment \(2k\) and choose the same ordered global labels
 \[
- \eta:\mathbf Q^\times\to S^1
+             \lambda_0,\ldots,\lambda_k
 \]
-be a full rational Haar character, chosen independently of the q-native
-Fourier/Mellin variables.
+as in the complete-projector upper theorem.  Remove:
+
+1. the already-paid vertical branch \(d_E=d_F\);
+2. the finitely many exact projector-zero branches
+   \(N_{\lambda_j}(E,F)=0\).
+
+For one current source row, each such zero branch has only \(L\) physical
+targets by the exact affine-line receiver.  Hence if these branches carry
+an exponent-relevant portion of the positive source they are already in
+the exact-line fifth-scale ledger.  Otherwise delete them and retain the
+same exponent-scale heavy-strip source.  Below we work on the latter
+branch.
+
+Put the exact complete-projector label
+\[
+ \boxed{
+ Z_e=
+ \bigl(
+ N_{\lambda_0}(e),\ldots,N_{\lambda_k}(e)
+ \bigr)
+ \in(\mathbf Z\setminus\{0\})^{k+1}.
+ }                                                                      \tag{5}
+\]
+
+Choose independently full rational circle-Haar characters
+\[
+ \boldsymbol\eta=(\eta_0,\ldots,\eta_k),
+ \qquad
+ \eta_j:\mathbf Q^\times\to S^1,
+\]
+and define
+\[
+ \eta(Z_e)
+ :=
+ \prod_{j=0}^k\eta_j(N_{\lambda_j}(e)).                                 \tag{6}
+\]
 
 For
 \[
@@ -115,24 +136,22 @@ For
  \qquad
  \chi\in\widehat{\mathbf F_q^\times},
 \]
-put
+set
 \[
  \boxed{
- S_{\gamma,\xi,\chi,\eta}
+ S_{\gamma,\xi,\chi,\boldsymbol\eta}
  =
  \sum_{e\in\mathcal P}
  a_e\,
  e_q(\gamma\tau_e+\xi H_e)\,
  \chi(c_e)\,
  \eta(Z_e).
- }                                                                      \tag{4}
+ }                                                                      \tag{7}
 \]
 
-No observable in (4) is auxiliary at the level of its argument:
-\(\tau,H,c\) are the already-physical C01 pair labels and \(Z_e\) is an
-exact characteristic-zero function of the genuine two-row secant.
+All factors in (7) are attached to the unchanged physical pair atom.
 
-## 3. Full joint Parseval after the secant refinement
+## 3. Complete-projector refinement preserves the positive Parseval floor
 
 For exact label values write
 \[
@@ -141,23 +160,22 @@ For exact label values write
  \sum_{\substack{e\in\mathcal P\\
        (\tau_e,H_e,c_e,Z_e)=(\tau,H,c,Z)}} a_e .
 \]
-All these cell masses are nonnegative.
+These masses are nonnegative.
 
-Finite Fourier orthogonality in \((\tau,H,c)\) and full rational Haar
-orthogonality in \(Z\) give
+Finite Fourier orthogonality in \((\tau,H,c)\) and independent full
+rational Haar orthogonality in the \(k+1\) projector coordinates give
 \[
  \boxed{
- \mathbb E_\eta\,
+ \mathbb E_{\boldsymbol\eta}
  {1\over q^2(q-1)}
  \sum_{\gamma,\xi}\sum_\chi
- |S_{\gamma,\xi,\chi,\eta}|^2
+ |S_{\gamma,\xi,\chi,\boldsymbol\eta}|^2
  =
  \sum_{\tau,H,c,Z}A_{\tau,H,c,Z}^2 .
- }                                                                      \tag{5}
+ }                                                                      \tag{8}
 \]
 
-Because the \(a_e\)'s are nonnegative, every cell square contains its
-diagonal atom squares, so
+Every cell square contains its diagonal atom squares, so
 \[
  \boxed{
  \sum_{\tau,H,c,Z}A_{\tau,H,c,Z}^2
@@ -165,24 +183,24 @@ diagonal atom squares, so
  \sum_ea_e^2
  =
  Q_2 .
- }                                                                      \tag{6}
+ }                                                                      \tag{9}
 \]
 
-Thus adjoining the exact secant code does not destroy the positive
+Thus complete-projector Haar refinement does not reduce the positive
 pair-\(\ell^2\) floor.
 
-## 4. The principal native-character subtraction can only decrease
+## 4. The native principal subtraction can only become smaller
 
-For the principal q-native multiplicative character \(\chi=1\), (5)
-becomes
+For the principal q-native multiplicative character \(\chi=1\),
+orthogonality gives
 \[
- \mathbb E_\eta\,
+ \mathbb E_{\boldsymbol\eta}
  {1\over q^2(q-1)}
  \sum_{\gamma,\xi}
- |S_{\gamma,\xi,1,\eta}|^2
+ |S_{\gamma,\xi,1,\boldsymbol\eta}|^2
  =
  {1\over q-1}
- \sum_{\tau,H,Z}A_{\tau,H,Z}^2,                                        \tag{7}
+ \sum_{\tau,H,Z}A_{\tau,H,Z}^2,                                        \tag{10}
 \]
 where
 \[
@@ -190,165 +208,280 @@ where
 \]
 
 For fixed \((\tau,H)\), splitting a nonnegative mass by the extra exact
-label \(Z\) can only reduce its square:
+projector label \(Z\) only decreases its square:
 \[
  \sum_ZA_{\tau,H,Z}^2
  \le
  \left(\sum_ZA_{\tau,H,Z}\right)^2
  =
- A_{\tau,H}^2.                                                          \tag{8}
+ A_{\tau,H}^2.                                                          \tag{11}
 \]
 
-Hence the refined principal term is at most the unrefined principal term
-used in C01:
-\[
- \boxed{
- \mathbb E_\eta\,
- {1\over q^2(q-1)}
- \sum_{\gamma,\xi}
- |S_{\gamma,\xi,1,\eta}|^2
- \le
- {1\over q-1}\sum_{\tau,H}A_{\tau,H}^2.
- }                                                                      \tag{9}
-\]
-
-The fixed-native-shift matching theorem gives
+The fixed-native-shift matching theorem already gives
 \[
  {1\over q-1}\sum_{\tau,H}A_{\tau,H}^2
  \le
- {K\over q-1}\,Q_2.                                                     \tag{10}
+ {K\over q-1}\,Q_2.                                                     \tag{12}
 \]
 
-No new estimate is required: exact secant refinement only helps the
-principal subtraction.
-
-## 5. Same-strength joint nonprincipal lower with secant Haar
-
-Subtract (9)--(10) from (5)--(6). Then
+Subtracting (10)--(12) from (8)--(9),
 \[
 \boxed{
- \mathbb E_\eta\,
+ \mathbb E_{\boldsymbol\eta}
  {1\over q^2(q-1)}
  \sum_{\gamma,\xi}
  \sum_{\chi\ne1}
- |S_{\gamma,\xi,\chi,\eta}|^2
+ |S_{\gamma,\xi,\chi,\boldsymbol\eta}|^2
  \ge
  Q_2\left(1-{K\over q-1}\right).
-}                                                                      \tag{11}
+}                                                                      \tag{13}
 \]
-
-Using (1),
+By (1),
 \[
 \boxed{
- \mathbb E_\eta\,
+ \mathbb E_{\boldsymbol\eta}
  {1\over q^2(q-1)}
  \sum_{\gamma,\xi}
  \sum_{\chi\ne1}
- |S_{\gamma,\xi,\chi,\eta}|^2
+ |S_{\gamma,\xi,\chi,\boldsymbol\eta}|^2
  \ge
  \left({3\over4}-o(1)\right)Q_2.
-}                                                                      \tag{12}
+}                                                                      \tag{14}
 \]
 
-This is exactly the old positive-to-nonprincipal lower, now with the
-canonical exact secant Haar character present on the **same atoms**.
+So the genuine positive-to-native-nonprincipal lower survives the complete
+projector rational-Haar refinement at constant efficiency.
 
-The rational Haar space is a product torus over the finitely many prime
-valuations occurring in the finite source. The trivial character is a
-single Haar-null point. Therefore (12) yields at least one genuinely
-nontrivial rational character \(\eta_*\), together with a genuine
+## 5. Pointwise cap for the refined nonprincipal energy
+
+Define
 \[
-       \chi_*\ne1,\qquad
-       \gamma_*,\xi_*\in\mathbf F_q,
+ F(\boldsymbol\eta)
+ :=
+ {1\over q^2(q-1)}
+ \sum_{\gamma,\xi}
+ \sum_{\chi\ne1}
+ |S_{\gamma,\xi,\chi,\boldsymbol\eta}|^2.                              \tag{15}
 \]
-for which the joint mode is nonzero at the normalized pair-\(\ell^2\)
-scale. In averaged form no choice/pigeonhole loss is needed.
 
-## 6. Why this is not the forbidden zero-mode inference
+For a fixed native shift \(\tau\), the canonical strip relation is a
+partial matching on the \(K\) leaves.  Hence every
+\((\tau,H,c)\)-cell contains at most \(K\) ordered pair atoms.
 
-The previous guardrail was:
+For fixed \(\boldsymbol\eta\), ordinary finite Fourier Parseval and Cauchy
+therefore give
+\[
+\begin{aligned}
+ F(\boldsymbol\eta)
+ &\le
+ \sum_{\tau,H,c}
+ \left|
+   \sum_{\substack{e:\,
+    (\tau_e,H_e,c_e)=(\tau,H,c)}}
+   a_e\eta(Z_e)
+ \right|^2                                                        \\
+ &\le
+ K\sum_ea_e^2.
+\end{aligned}
+\]
+Thus
+\[
+ \boxed{
+       0\le F(\boldsymbol\eta)\le KQ_2
+       \quad\text{for every }\boldsymbol\eta .
+ }                                                                      \tag{16}
+\]
 
-> large positive row-principal mass does not force a nontrivial secant Haar
-> coefficient merely because the secant code is broad.
+This cap is the ingredient needed to make the lower-mode choice compatible
+with the operator upper; mere existence of two unrelated good characters
+would not suffice.
 
-Equation (12) uses strictly more physical input. It starts **after** the
-canonical root-private heavy-strip extraction, where C01 has already proved
-a genuine q-native nonprincipal variance by a matching-refined Parseval
-identity.
+## 6. Simultaneous good-character selection
 
-We do not infer secant oscillation from code entropy. Instead we refine an
-already-positive collision identity by an exact label. Positivity of the
-cell masses preserves the diagonal floor, while the existing principal
-subtraction does not increase.
+Give each heavy-strip row its genuine positive operator atom \(b_E\), and
+put
+\[
+        B=\sum_Eb_E,\qquad
+        \beta=\max_Eb_E,\qquad
+        R={B\over\beta}.                                                \tag{17}
+\]
+Because the strip is already inside a standard row-weight dyad,
+\[
+ \boxed{
+        R\ge K/L .
+ }                                                                      \tag{18}
+\]
 
-Thus the proof order is legal:
+For the same Haar tuple \(\boldsymbol\eta\), let
+\[
+ K_{\boldsymbol\eta}(E,F)
+ =
+ {\bf1}_G(E,F)
+ \sqrt{b_Eb_F}\,
+ \eta(Z_{(E,F)})
+\]
+with the fixed q-native unit phases from (7), and any other deterministic
+physical decorations, retained in the amplitude.
+
+The complete-projector original-weight theorem gives, for the same
+\(2k\),
+\[
+ \boxed{
+ \mathbb E_{\boldsymbol\eta}
+ \|K_{\boldsymbol\eta}\|_{S_{2k}}^{2k}
+ \le
+ L_k B^{k+1}\beta^{k-1}.
+ }                                                                      \tag{19}
+\]
+
+Fix any \(\varepsilon>0\).  Declare a Haar tuple bad if
+\[
+ \|K_{\boldsymbol\eta}\|_{2\to2}
+ >
+ L_\varepsilon
+ \sqrt{B\beta}\,
+ R^\varepsilon .                                                        \tag{20}
+\]
+Since operator norm is at most the Schatten norm, Markov applied to (19)
+gives, after absorbing fixed-\(k\) subpower factors,
+\[
+ \boxed{
+ \Pr(\boldsymbol\eta\text{ bad})
+ \le
+ L_\varepsilon R^{\,1-2k\varepsilon}.
+ }                                                                      \tag{21}
+\]
+
+Choose the fixed moment order so large that
+\[
+                  2k\varepsilon>5.                                    \tag{22}
+\]
+Then, using (18),
+\[
+ \Pr(\text{bad})\,K
+ \le
+ L_\varepsilon R^{-4}K
+ \le
+ L_\varepsilon L R^{-3}
+ =
+ o(1).                                                                 \tag{23}
+\]
+
+By the pointwise cap (16), the entire bad-character set contributes at
+most
+\[
+        o(Q_2)                                                          \tag{24}
+\]
+to the Haar average of \(F\).
+
+But (14) says
+\[
+        \mathbb E F
+        \ge
+        \left({3\over4}-o(1)\right)Q_2.
+\]
+Therefore the **good-operator** Haar tuples alone still carry
+\[
+ \boxed{
+ \mathbb E\!\left[
+ F(\boldsymbol\eta)
+ {\bf1}_{\{\boldsymbol\eta\ {\rm good}\}}
+ \right]
+ \ge
+ \left({3\over4}-o(1)\right)Q_2.
+ }                                                                      \tag{25}
+\]
+
+Consequently there exists one and the same nontrivial Haar tuple
+\(\boldsymbol\eta_*\) such that
+
+\[
+ \boxed{
+ F(\boldsymbol\eta_*)\gg Q_2
+ }                                                                      \tag{26}
+\]
+and
+\[
+ \boxed{
+ \|K_{\boldsymbol\eta_*}\|_{2\to2}
+ \le
+ L_\varepsilon
+ \sqrt{B\beta}\,
+ R^\varepsilon .
+ }                                                                      \tag{27}
+\]
+
+The trivial Haar tuple is a Haar-null point in the full rational circle
+character space, so \(\boldsymbol\eta_*\) may be taken genuinely
+nontrivial.
+
+Finally, from (26), some actual
+\[
+       \gamma_*,\xi_*\in\mathbf F_q,\qquad
+       \chi_*\ne1
+\]
+has the corresponding joint mode at the same normalized pair-\(\ell^2\)
+scale.
+
+This fixes the quantifier issue:
+the positive lower and the near-square-root upper are not merely true for
+possibly different Haar choices; they hold for one common physical
+complete-projector Haar tuple.
+
+## 7. Why this does not violate the principal zero-mode guardrail
+
+The forbidden inference was
+\[
+ \text{large positive row-principal mass}
+ \Longrightarrow
+ \text{large nontrivial secant mode}
+\]
+from code entropy alone.
+
+The present proof uses an additional physical theorem before inserting the
+projector characters: C01's matching-refined q-native nonprincipal
+Parseval lower on a root-private heavy strip.  The lawful order is
 \[
 \boxed{
 \text{positive heavy-strip pair source}
 \to
-\text{native nonprincipal Parseval}
+\text{genuine native nonprincipal variance}
 \to
-\text{exact secant-Haar refinement}.
+\text{complete-projector Haar refinement}
+\to
+\text{simultaneous high-moment selection}.
 }
-\tag{13}
+\tag{28}
 \]
 
-It is not
-\[
-\text{positive zero mode}
-\to
-\text{nontrivial secant mode}.
-\]
+So this is not a Fourier transfer out of the row-principal zero mode.
 
-## 7. Interface with the canonical secant operator upper
+## 8. What is now closed and what remains
 
-For fixed \((\gamma,\xi,\chi)\), the factor
-\[
- e_q(\gamma\tau_e+\xi H_e)\chi(c_e)
-\]
-is a deterministic unit-modulus physical decoration of the secant-signed
-pair kernel.
+On the canonical heavy-strip branch the following former mismatch is now
+closed:
 
-Therefore this branch's complete-projector/canonical-secant Haar operator
-upper applies without changing the original weights:
-\[
- \boxed{
- \|K_{\eta_*}\|_{2\to2}
- \le
- L_\varepsilon
- \sqrt{B\beta}
- \left({B\over\beta}\right)^\varepsilon
- }                                                                      \tag{14}
-\]
-for the relevant exact row population, with all native decorations retained.
+> choose a nontrivial record-dependent secant/projector mode which both
+> receives target-strength positive pair energy and obeys the
+> near-square-root global code-pricing upper.
 
-Equations (12) and (14) now live on the same physical ordered-pair atoms
-and use the same rational secant observable. This removes the earlier
-**observable-selection mismatch on canonical heavy strips**.
+Equations (26)--(27) provide exactly that common mode.
 
-It does not by itself finish the scalar theorem: one must still insert the
-joint lower into the particular two-port/covariance operator in which
-(14)'s near-square-root norm produces the required global exponent, rather
-than merely bounding an all-ones scalar matrix coefficient.
+This still does **not** by itself finish the unrestricted scalar eighth.
+The remaining issue is narrower and genuinely downstream:
 
-## 8. New residual
+> **operator strictness / placement:** insert the joint
+> \((\gamma_*,\xi_*,\chi_*,\boldsymbol\eta_*)\) pair source into the same
+> two-port/covariance composition so that the operator bound (27) pays the
+> scalar contribution without losing the gain when center/outer states are
+> synthesized.
 
-After this refinement, the heavy-strip branch no longer has to prove that a
-nontrivial secant-Haar observable exists on the positive source. It exists
-jointly with the already-genuine q-native nonprincipal mode at full
-pair-\(\ell^2\) scale.
-
-The remaining question is narrower:
-
-> **operator strictness / placement:** show that the joint
-> \((\gamma_*,\xi_*,\chi_*,\eta_*)\) pair source enters the same
-> two-port/covariance composition on which the canonical secant Haar
-> near-square-root operator estimate is multiplicative rather than only an
-> all-ones matrix coefficient bound.
-
-This is downstream of global code pricing and downstream of mode selection.
+In particular, the current center-score placement audit still forbids
+treating a pair-level additive frequency as a free centerwise orthogonal
+coordinate, and the tensor-square warning still forbids counting the same
+projector phase twice after it becomes a covariance-state gauge.
 
 **Global prime/secant code pricing upper: CLOSED.**  
-**Canonical heavy-strip secant mode selection: CLOSED.**  
-**Unrestricted scalar eighth: OPEN at the final operator-placement/strictness
-step.**
+**Canonical heavy-strip projector-mode selection: CLOSED.**  
+**Unrestricted scalar eighth: OPEN at the final operator
+placement/strictness step.**
