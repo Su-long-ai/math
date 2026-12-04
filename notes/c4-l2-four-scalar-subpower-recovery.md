@@ -790,3 +790,143 @@ cancellation returns to the factor-(n) barrier.
 
 Thus the next legal theorem is a **label-valued centered degree-square**
 estimate on the actual three-scalar carrier ((h,t_1,t_2)).
+
+
+---
+
+## 18. The scalar principal piece is already target-scale below (n^{3/2}) hard-level support
+
+Let
+[
+H=|mathcal T_U|.
+]
+On a dyadic hard set,
+[
+sum_{tinmathcal T_U}R_t
+ll HU.
+]
+Hence
+[
+a_U
+ll
+rac{HU}{R_0}.
+]
+
+The localized principal score contribution in (40) satisfies
+[
+egin{aligned}
+a_U^2|M_{H_U}r|_2^2
+&le
+a_U^2R_0\
+&ll
+rac{H^2U^2}{R_0}.
+end{aligned}
+	ag{42}
+]
+
+For the nonzero cubic difference multiplicity,
+[
+R_0=sum_d r(d)^2
+ge
+sum_d r(d)
+gg n^2
+	ag{43}
+]
+after the bounded diagonal/root-multiplicity convention is restored.
+
+Therefore
+[
+oxed{
+a_U^2|M_{H_U}r|_2^2
+ll
+M^{o(1)}
+rac{H^2U^2}{n^2}.
+}
+	ag{44}
+]
+
+Consequently if
+[
+oxed{
+Hle n^{3/2}M^{-o(1)},
+}
+	ag{45}
+]
+then
+[
+oxed{
+a_U^2|M_{H_U}r|_2^2
+ll
+M^{o(1)}nU^2,
+}
+	ag{46}
+]
+exactly the short-code target.
+
+So the scalar rank-one obstruction does **not** survive on a moderately
+supported hard dyad.
+
+---
+
+## 19. The remaining score-only dichotomy
+
+Equation (39) and the elementary inequality
+[
+|x+y|_2^2le2|x|_2^2+2|y|_2^2
+]
+give
+[
+mathcal I_2^{m hp}(U)
+ll
+M^{o(1)}
+left(
+rac{H^2U^2}{n^2}
++
+|F_U^circ|_2^2
+ight).
+	ag{47}
+]
+
+Therefore the whole score-only short branch is closed whenever
+[
+Hle n^{3/2-o(1)}
+]
+and
+[
+oxed{
+|F_U^circ|_2^2
+ll
+M^{o(1)}nU^2.
+}
+	ag{48}
+]
+
+If (48) fails, the same nonprincipal coherent hard-level vector isolated by
+main is large:
+[
+left|
+sum_{tinmathcal T_U}v_t^circ
+ight|_2^2
+gg
+nU^2M^{-o(1)}.
+	ag{49}
+]
+
+If instead
+[
+H>n^{3/2-o(1)},
+	ag{50}
+]
+then the hard scalar support itself is genuinely super-(n^{3/2}).
+This is a separate broad-support inverse branch; the Singer model lives here.
+
+Thus the exact next split for (ell=2) is:
+
+1. **moderate hard support:** principal paid; only the main centered covariance
+   (49) can obstruct;
+2. **superwide hard support:** attack the (>n^{3/2}) exact hard-level set
+   using the twelve connector chords / Cayley labels / characteristic-zero
+   inverse machinery.
+
+This removes the scalar principal term from the generic moderate-support
+regime without invoking Ceva.
