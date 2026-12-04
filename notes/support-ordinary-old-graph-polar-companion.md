@@ -52,4 +52,20 @@ At the same q, the upper matched gap makes \(D(e,c)=-N(e,c)\bmod q\), and so \(\
 \]
 This contracts a true upper head-score difference, not the moving lower denominator. For \(\kappa=0\), on the nonzero native upper heads the sole upper factor's nontrivial Mellin kernel is, after the vertex factor \(\chi(x^2)\), multiplicative convolution by \(\chi(1+T+T^2)\), \(T=z/x\). Any multiplicative twist has complete eigenvalue \(O(\sqrt q)\) by the [Weil multiplicative sum bound](https://www.math.ksu.edu/~cochrane/research/stepmix.pdf): the two distinct primitive cube roots of \(1+T+T^2\) have nontrivial Kummer exponents and a raw \(T\)-twist cannot cancel their branch. This applies for \(q>3\), for split as well as inert cubic progression, with bounded zero masks. It is an upper only for that upper factor; multiplying entrywise by the actual lower \(\phi(i,d)\) and sparse physical mask is not multiplication of operators. Also \(\chi(\gamma_{\rm o}/\gamma_{\rm g})\) is an extra literal mixed twist, not one of the original old single additive modes. These are the remaining two transfer obstacles.
 
+## 4. Exact raw prime-square Fourier interpretation of the two polar digits
+
+This is a transform identity for the same physical point indices, not an assumption of a dense Fourier support. Work in the depth-one bin \(j\equiv r=j_0\bmod q\), put \(A=(j-j_0)/q,\ B=(r-j_0)/q\), and set \(U=B-A,\ T=G-D_1,\ Z=z-x\) (these variables are unrelated to the previous row coefficients). The literal graph polar exponent \(-TZ/U\) is a translation kernel on the three true differences. On \(\mathbb F_q^3\) extend by zero at \(U=0\), and absorb the harmless sign into a nonzero \(\xi\). In the unnormalized Fourier convention the exact multiplier is
+\[
+ \sum_{U\ne0,T,Z} e_q(\xi TZ/U-\lambda U-\mu T-\nu Z)
+       =q^2\mathbf1_{\lambda+\mu\nu/\xi=0}-q.
+\]
+Indeed the \(T\) sum fixes \(Z=\mu U/\xi\), leaving the elementary \(U\ne0\) sum. The frequency locus is a hyperbolic paraboloid in the genuine carry, score and head coordinates. On the physical rows the second coordinate itself is constrained by the actual native matched gap, \(G\equiv 3j_0(x^2-j_0x)+j_0(j_0^2+\kappa)\), rather than a freely sampled coordinate.
+
+For the ordinary exponent, absorbing its minus sign into the test gives \(e_q(\xi j_0T/U)\), hence the two-dimensional multiplier \(q\,e_q(-\lambda \xi j_0/\mu)\) for \(\mu\ne0\), and zero for \(\mu=0\) (again use the frequency sign convention above). For either kernel, its carry modulation does not require a synthetic high digit:
+\[
+ \mathbf1_{q\mid r-j}\ e_q\!\left(\lambda\frac{r-j}{q}\right)
+      =\frac1q\sum_{b\bmod q}e_{q^2}\big((\lambda+bq)(r-j)\big).
+\]
+Thus these spectra can be placed on the actual raw prime-square Fourier variable, together with differences of original score and head slots. The complete Fourier multiplier is **not** a positive lower for its restriction to actual sparse roots. In fact the affine/quadratic carry examples make the two physical restrictions vertex gauges, even though the complete paraboloid identity holds unchanged. A transfer still has to produce the proper spectral support and actual native phases, not only calculate the complete Fourier transform.
+
 [Regression](../experiments/support-ordinary-old-graph-polar-companion.js) checks the complete rational graph-quotient gauge and both normalized digits on the actual positive three-pole fixture \((p_E,p_F,q)=(167,311,53)\). At \(q=53\) the exact graph polar digit is 33, the ordinary one 26, the old \(Q_+\) is 29, and the contracted quotient is 27. Their ratio recovers the true head \(31\). There is no assertion of a high-energy input or of the main scalar eighth.

@@ -47,3 +47,23 @@ function doOne(input,q){
     nativeCubicCandidates:ghCand.map(String)};
 }
 console.log(JSON.stringify(doOne([[59,12],[362,148],[31,355],[129,142]],53n)));
+
+{
+ const P=7n,M=3n,v=2n,N=Number(P), e=(a,b=P)=>{const t=2*Math.PI*Number(mod(a,b))/Number(b);return [Math.cos(t),Math.sin(t)];};
+ const add=(u,v)=>[u[0]+v[0],u[1]+v[1]],err=(a,b)=>Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]));
+ for(let U=0n;U<P;U++)for(let D=0n;D<P;D++)for(let Z=0n;Z<P;Z++){
+  let L=[0,0];
+  for(let u=1n;u<P;u++)for(let d=0n;d<P;d++)for(let z=0n;z<P;z++)L=add(L,e(M*d*z*inv(u,P)-U*u-D*d-Z*z));
+  assert(err(L,[mod(U+D*Z*inv(M,P),P)===0n?N*(N-1):-N,0])<1e-10);
+ }
+ for(let U=0n;U<P;U++)for(let D=0n;D<P;D++){
+   let L=[0,0];
+   for(let u=1n;u<P;u++)for(let d=0n;d<P;d++)L=add(L,e(M*v*d*inv(u,P)-U*u-D*d));
+   assert(err(L,D?e(-U*M*v*inv(D,P)).map(z=>z*N):[0,0])<1e-10);
+ }
+ for(let a=-10n;a<10n;a++)for(let k=0n;k<P;k++){
+   let L=[0,0];for(let y=0n;y<P;y++)L=add(L,e((k+y*P)*a,P*P));
+   assert(err(L.map(x=>x/N),a%P===0n?e(k*a/P):[0,0])<1e-10);
+ }
+ console.log(JSON.stringify({smallPrime:N,graphModes:N**3,ordinaryModes:N**2,squareLiftTests:20*N}));
+}
