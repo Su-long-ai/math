@@ -1048,6 +1048,63 @@ The live residual is now jointly high in rooted-book size and jointly broad
 in the genuine horizontal defect at every adjacent turn; a one-turn
 fixed-column estimate cannot describe it.
 
+
+### B25. Fixed-score curve thinness forces strong pointwise ordinary-defect breadth
+
+Commit \`7720c68eba8899a690b358aa09aaf709e7b11242\`.
+
+For one rooted book over the physical shore pair \(e=(a',a)\), the rooted
+ordinary defect is
+\[
+J_e(d)
+=(a'-a)-\big((u-v)-(u'-v')\big).
+\]
+Orienting the corresponding full witness transition gives
+\[
+L=(A,B,D),\qquad D=-\{P(a')-P(a)\},
+\]
+and
+\[
+J_e(d)=(a'-a)+A.
+\]
+Thus fixing \(J_e\) is exactly one affine line \(A=\mathrm{const}\) in the
+true fixed-score transition plane.
+
+Main's fixed-score transition-curve theorem therefore gives the pointwise
+slice cap
+\[
+\boxed{
+c_e(J)\ll M^{o(1)}n.
+}
+\]
+Consequently
+\[
+s_e:=|\operatorname{supp}c_e|
+\ge M^{-o(1)}B_e/n.
+\]
+
+Combining with B16's adjacent high-book condition
+\[
+B_iB_{i+1}>M^{-o(1)}d^3
+\]
+yields, on every surviving adjacent pair on both rosters,
+\[
+\boxed{
+s_i s_{i+1}>
+M^{-o(1)}d^3/n^2.
+}
+\]
+
+At the top dyad \(d\asymp n\),
+\[
+\boxed{s_i s_{i+1}>n^{1-o(1)}}.
+\]
+Hence the geometric mean of the ordinary-defect supports around either
+physical roster exceeds \(n^{1/2-o(1)}\).  This pointwise breadth is much
+stronger than the bare fixed-power breadth obtained from Lai--Wu alone;
+B22/B24 remain useful as collision-energy controls inside these broad
+supports.
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
