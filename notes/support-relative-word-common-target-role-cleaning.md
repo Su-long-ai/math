@@ -42,7 +42,7 @@ This proves a large **positive** role-compatible word carrier, not a critical Fo
  \le 2(\max M)\sum M_{\rm bad}
  \ll M^{o(1)} B_{\rm bad}K^4G^{-16}. \tag{2}
 \]
-The last is a fixed-power negligible term compared with \(K^6G^{-16}\) on the pretrimmed book. The usual single-selected-target all-boundary fibre theorem gives such a cell cap on the **aligned** carrier, by one port's point bound and \(m_\tau\le K\). It should not be applied to different companion choices by fiat. Absent an independent cap on the larger carrier, make the (still missing) critical lower directly on the already aligned positive carrier. This avoids assuming the very interface being audited.
+The last is a fixed-power negligible term compared with \(K^6G^{-16}\) on the pretrimmed book. The usual single-selected-target all-boundary theorem only supplied this cap on the **aligned** carrier. The complementary ambient result in `support-relative-word-mismatched-companion-cap.md` now establishes the same point cap even when the two arms choose different companions on the strict live original CP22/23 chart; hence (2) is unconditional on that chart. This transfers a genuinely supplied near-critical norm but cannot supply it from the positive census.
 
 ## 4. Remaining gates
 
