@@ -1,6 +1,10 @@
-# Adversarial closure verifier — fresh vertical primes lie on a modular hyperbola with a thin exact terminal
+# Adversarial closure verifier — fresh vertical primes give a modular hyperbola, but not a CRT exactification
 
-**Status:** proved a physical refinement of the fresh-denominator carrier.  This note starts from the genuine cubic row and does not introduce an anonymous modulus.  The unrestricted scalar eighth remains OPEN.
+**Audited / corrected after self-stress-test.**
+
+**Status:** the modular identity and fixed-prime carrier bound below are correct.  The earlier version of this checkpoint incorrectly promoted repeated fresh divisors of one row to a characteristic-zero exactification.  That promotion is impossible on this source: every fresh prime already divides the same integer \(d\), and the purported exactification polynomial has \(d\) as an exact factor.
+
+The unrestricted scalar eighth estimate remains **OPEN**.
 
 Let
 
@@ -28,7 +32,7 @@ and
 Q=a^2+v^2-b^2-u^2.
 \]
 
-The previous verifier note shows that a fresh prime factor of \(d\) is forced into suitable reduced secant denominators.  Here we identify the exact modular geometry carried by such a prime.
+The previous verifier note shows that a fresh prime factor of \(d\) is forced into suitable reduced secant denominators.  Here we identify exactly what such a prime does — and, crucially, what it does **not** do.
 
 ---
 
@@ -97,30 +101,22 @@ Therefore
 
 Because \(r\nmid2t\), both \(Z\) and \(Q\) are units modulo \(r\).
 
-Thus a fresh vertical prime does not merely put the row on \(d=0\).  It places the same actual row on the explicit modular hyperbola
+Thus a fresh vertical prime places the actual row on
 
 \[
 \boxed{
-3ZQ=2t
-\quad\text{in }\mathbf F_r.
+d\equiv0,\qquad 3ZQ\equiv2t\pmod r.
 }
 \tag{6}
 \]
 
-Equivalently,
-
-\[
-B-A\equiv \frac{t}{3Z}\pmod r.
-\tag{7}
-\]
-
-So modulo \(r\), once the common pair sum \(Z=S\) and the positive pair product \(A\) are known, the negative pair product is fixed.
+This modular statement is genuine.
 
 ---
 
-## 2. The same identity follows from the exact Newton formula
+## 2. Critical correction: the hyperbola congruence is absorbed by the same factor \(d\)
 
-The main true-secant note records the exact identity
+The exact Newton identity from the true-secant note is
 
 \[
 2t
@@ -130,78 +126,93 @@ d\Bigl(
 \Bigr)
 +
 3ZQ.
-\tag{8}
+\tag{7}
 \]
 
-Thus every prime \(r\mid d\) automatically divides
+Put
+
+\[
+\Phi(R)
+=
+3(a^2+v^2)+2\kappa-(S^2+SZ+Z^2)
+\]
+
+and
+
+\[
+H(R)=2t-3ZQ.
+\]
+
+Then (7) is the exact factorization
 
 \[
 \boxed{
-H(R):=2t-3ZQ.
+H(R)=d(R)\,\Phi(R).
 }
-\tag{9}
+\tag{8}
 \]
 
-The fresh condition \(r\nmid2t\) only guarantees that (6) is nondegenerate.
+Therefore every prime \(r\mid d\) divides \(H\) for the completely tautological reason that \(d\) is an exact factor.
 
-This form is useful for cross-prime exactification because \(H(R)\) is one fixed polynomial-height integer attached to the actual row.
+This kills the earlier proposed CRT exactification.
 
----
-
-## 3. Several fresh primes on the same row exactify the hyperbola
-
-Suppose one actual row \(R\) carries distinct fresh primes
+If
 
 \[
-r_1,\ldots,r_J
-\]
-
-with
-
-\[
-r_j\mid d,
-\qquad
-r_j\nmid2t.
-\]
-
-Then every \(r_j\) divides the same integer \(H(R)\).
-
-Consequently, if
-
-\[
-\prod_{j=1}^J r_j
->
-|H(R)|,
-\tag{10}
+r_1,\ldots,r_J\mid d,
 \]
 
 then
 
 \[
+\prod_{j=1}^J r_j
+\le |d|
+\tag{9}
+\]
+
+for distinct fresh primes, while if \(H\ne0\),
+
+\[
+|H|=|d||\Phi|\ge |d|.
+\tag{10}
+\]
+
+Hence
+
+\[
 \boxed{
-H(R)=0,
-\qquad
+\prod_j r_j>|H|
+}
+\]
+
+cannot occur when \(H\ne0\).  The condition that would have forced \(H=0\) is therefore vacuous on the actual fresh-prime source.
+
+So:
+
+\[
+\boxed{
+\text{many fresh divisors of }d
+\not\Rightarrow
 2t=3ZQ
+\text{ in characteristic zero}.
 }
 \tag{11}
 \]
 
-as an exact characteristic-zero identity.
-
-This is a genuine CRT exactification because the primes divide one fixed physical integer.  It does not interchange any prime-dependent carrier quantifiers.
+This is exactly the kind of common-factor absorption that a cross-prime closure must audit before multiplying prime moduli.
 
 ---
 
-## 4. The exact hyperbola terminal is thin
+## 3. The exact terminal \(H=0\) is thin, but fresh primes do not reach it
 
-At fixed nonzero \(t\), the exact relation
+For reference, if the exact relation
 
 \[
 2t=3ZQ
 \tag{12}
 \]
 
-contains only
+is supplied by some **independent** mechanism, then at fixed nonzero \(t\) it contains only
 
 \[
 \boxed{
@@ -212,83 +223,15 @@ O(n^{1+o(1)})
 
 genuine rows.
 
-### Proof
+Indeed \(Z\mid2t\), giving only subpower many \(Z\).  For fixed \(Z\) there are at most \(n\) negative pairs \((b,u)\).  Then \(Q\) is fixed.  Since \(d\ne0\), (7) and (12) force \(\Phi=0\), a quadratic equation for \(S\); the positive pair \((a,v)\) is then determined up to swapping.
 
-Since \(Z,Q\in\mathbf Z\) and \(t\ne0\), (12) implies \(Z\ne0\) and
+This terminal remains potentially useful if a second, \(d\)-independent physical measurement forces it.
 
-\[
-Z\mid 2t.
-\tag{14}
-\]
-
-Thus there are only \(n^{o(1)}\) possible exact values of \(Z\).
-
-Fix one such \(Z\).  There are at most \(n\) actual ordered choices of the negative pair \((b,u)\) with
-
-\[
-b+u=Z.
-\]
-
-For one such pair, (12) fixes
-
-\[
-Q=\frac{2t}{3Z},
-\]
-
-hence fixes
-
-\[
-R_+:=a^2+v^2
-=
-Q+b^2+u^2.
-\tag{15}
-\]
-
-Now set
-
-\[
-\Phi
-=
-3(a^2+v^2)+2\kappa-(S^2+SZ+Z^2).
-\]
-
-Equation (8) and (12) give
-
-\[
-d\Phi=0.
-\]
-
-On the live secant rows \(d\ne0\), so
-
-\[
-\Phi=0.
-\tag{16}
-\]
-
-With \(Z\) and \(R_+\) fixed, (16) is the quadratic equation
-
-\[
-S^2+ZS+Z^2
-=
-3R_++2\kappa
-\tag{17}
-\]
-
-for the integer \(S\).  Thus there are at most two values of \(S\).
-
-For each \(S\) and \(R_+\), the pair \((a,v)\) is determined up to swapping because
-
-\[
-av=\frac{S^2-R_+}{2}.
-\]
-
-Therefore one negative pair has only \(O(1)\) positive completions.
-
-Summing over the \(n^{o(1)}\) possible \(Z\)'s and at most \(n\) negative pairs per \(Z\) proves (13).
+But it is **not** a consequence of accumulating the fresh divisors already contained in \(d\).
 
 ---
 
-## 5. Fixed-prime vertical carrier also has an elementary size bound
+## 4. Fixed-prime vertical carrier bound survives
 
 Let
 
@@ -300,9 +243,7 @@ Let
 
 inside one exact-\(t\) roster.
 
-Assume the physical root height is \(O(M)\), hence \(|d|=O(M)\).
-
-There are
+Assume \(|d|=O(M)\).  There are
 
 \[
 O(1+M/r)
@@ -310,7 +251,7 @@ O(1+M/r)
 
 possible nonzero exact multiples \(d=kr\).
 
-For each fixed exact \(d\), the existing all-degree moment-plane/vertical-line receiver gives at most
+For each fixed exact \(d\), the existing moment-plane vertical-line receiver gives at most
 
 \[
 O(n^{1+o(1)})
@@ -326,16 +267,16 @@ Hence
 \le
 n^{1+o(1)}(1+M/r).
 }
-\tag{18}
+\tag{14}
 \]
 
-This does not close the root-scale case, but it shows that very large fresh primes cannot support an arbitrarily large vertical carrier.
+This is a real fixed-prime incidence bound.  It does not use the spurious exactification.
 
 ---
 
-## 6. Consequence for a denominator-multiple menu at one fresh scale
+## 5. Denominator-menu anti-compression consequence also survives
 
-Fix an anchor row and \(N\) companions whose reduced secant denominators are each divisible by at least one fresh prime
+Fix an anchor and \(N\) companions whose reduced secant denominators each contain at least one fresh prime
 
 \[
 r\in[R_0,2R_0],
@@ -343,13 +284,9 @@ r\in[R_0,2R_0],
 R_0\ge n^c.
 \]
 
-Suppose a menu of \(K\) polynomial-height integers \(B\) covers those denominators.
+Suppose \(K\) polynomial-height denominator multiples cover those companions.
 
-One such \(B\) contains only \(O(1)\) primes from this scale.
-
-For every fixed \(r\), the number of possible companion rows is at most (18).
-
-Therefore
+Each menu integer contains only \(O(1)\) primes from this scale, and for each fixed \(r\) the number of possible companions is bounded by (14).  Therefore
 
 \[
 \boxed{
@@ -359,7 +296,7 @@ K\,
 n^{1+o(1)}
 (1+M/R_0).
 }
-\tag{19}
+\tag{15}
 \]
 
 Equivalently,
@@ -371,154 +308,126 @@ K
 \frac{N}
 {n^{1+o(1)}(1+M/R_0)}.
 }
-\tag{20}
+\tag{16}
 \]
 
-Thus a subpower denominator menu on a high-degree anchor can only be dominated by fresh-prime scales satisfying roughly
+Thus the fresh-prime recurrence / menu-entropy dichotomy remains valid.
 
-\[
-R_0
-\lesssim
-\frac{nM}{N}
-\]
-
-up to subpower factors, unless \(R_0\gg M\) makes the \(+1\) term dominant.
-
-At the critical-height heuristic \(M\asymp n^2\), an anchor with \(N\asymp n^2\) companions can only obtain a subpower menu from essentially root-scale-or-smaller fresh factors.
-
-This is a scale localization, not scalar closure.
+What is withdrawn is only the claim that recurrence across several fresh primes exactifies the modular hyperbola.
 
 ---
 
-## 7. Cross-prime common-subset exactification
+## 6. Why common-subset synchronization alone also fails here
 
-For a bank \(\mathcal R\) of fresh primes, define
-
-\[
-S_r
-=
-\{R:\ r\mid d(R),\ r\nmid2t\}.
-\]
-
-Every row in \(S_r\) satisfies
+Suppose a fixed physical subset \(S_*\) lies in
 
 \[
-H(R)\equiv0\pmod r.
+S_r=\{R:r\mid d(R)\}
 \]
 
-If a fixed actual subset \(S_*\) lies in \(S_r\) for primes
+for several primes \(r\).
+
+For every row \(R\in S_*\), the product of all those common primes divides the same \(d(R)\).  Hence their product is still bounded by \(|d(R)|\).
+
+Applying higher-order primewise subset intersection therefore gives a common **divisibility packet**, but not an exact characteristic-zero carrier beyond the already-known fact that those rows have \(d\) divisible by that packet.
+
+This is another form of the same obstruction:
 
 \[
-r_1,\ldots,r_J
+\boxed{
+\text{cross-prime recurrence of one factor}
+\ne
+\text{cross-prime exactification of an independent relation}.
+}
+\tag{17}
 \]
 
-whose product exceeds the height of \(H\), then every row in \(S_*\) lies on the exact terminal
-
-\[
-H=0.
-\]
-
-By Section 4,
-
-\[
-\boxed{|S_*|\le n^{1+o(1)}.}
-\tag{21}
-\]
-
-Therefore a power-large common physical subset cannot recur across enough fresh primes.
-
-This is exactly the kind of statement that may be combined with the verifier's existing higher-order primewise-subset intersection theorem:
-
-\[
-\text{primewise rich vertical subsets}
-\Longrightarrow
-\text{common subset at several primes}
-\Longrightarrow
-H=0
-\Longrightarrow
-n^{1+o(1)}\text{ terminal}.
-\]
-
-The missing quantifier is again the same one: the rich subsets must live in one common physical universe with enough weighted recurrence.
+An evaluation-determinant theorem only helps when the modular relations are not all consequences of one common low-height factor already known to vanish modulo every selected prime.
 
 ---
 
-## 8. Relation to the current incidence branch
+## 7. What a valid cross-prime successor must supply
 
-The current incidence branch correctly shows that a pure two-row secant-line incidence theorem is saturated: generic thin secants can number \(U^{2-o(1)}\).
-
-The fresh-prime carrier is different.
-
-It is a **one-row modular state**
+To turn fresh-prime recurrence into a characteristic-zero payment, one needs a second physical integer
 
 \[
-d\equiv0,\qquad 3ZQ\equiv2t\pmod r,
+J(R,\text{other records})
 \]
 
-which arises before forgetting the physical row.
+such that:
 
-So a denominator failure can create exactly the kind of shared modular carrier that two-row secant incidence lacked.
+1. every recurrent fresh prime \(r\) divides \(J\);
+2. \(J\) is **not** identically divisible by \(d\) on the relevant physical component;
+3. the same \(J\) is attached to the same actual records before the prime is selected;
+4. its height is low enough that a product of recurrent primes can exceed the primitive quotient
+   \[
+   J/\gcd(J,d^\infty)
+   \]
+   or an appropriate resultant after the common \(d\)-factor is removed.
 
-However this carrier is not automatically one of the already-paid native one-port affine profiles: \(d,Q,Z\) use the complete row, not one prescribed raw chord plane.  A new physical pushforward or a common-carrier theorem is still required.
+This points directly to the incidence branch's three-record successor: keep a base row and two companions, combine the fresh divisor with the synchronized secant / transverse marks, and form the first determinant or resultant whose primitive part is not swallowed by the individual row defects.
+
+A one-row hyperbola is insufficient.
 
 ---
 
-## 9. Weight and outer-record guardrails
+## 8. Prime-scale audit
 
-The bounds above count genuine physical rows.
+The correction is strongest at exactly the scales where a naive CRT argument looks most attractive.
 
-A weighted scalar application must either retain the original positive multiplicities as actual occurrences or dyadically regularize before converting weight into support.
+Even if there are many candidate fresh primes in a dyadic bank, the primes **actually attached to one row through \(r\mid d\)** have total product at most \(|d|\).
 
-Nothing in this note identifies the independent outer records of the signed closed walk.
+Thus bank cardinality cannot be substituted for the product of genuine same-row divisors.
 
-Thus the hyperbola is an arithmetic/incidence terminal, not automatically a nonprincipal spectral mode.
+This is the same quantifier discipline already required for record-dependent secant names.
+
+---
+
+## 9. Weight, outer-record, projection-order and gauge audit
+
+The surviving fixed-\(r\) bound (14) is a physical support statement.  Weighted use requires the original multiplicities or dyadic regularization.
+
+Nothing here identifies the independent outer records of the signed closed walk.
+
+No projection is reordered, and no character is used.
+
+Therefore the correction does not affect the spectral tensor-square theorem; it only prevents an invalid arithmetic shortcut from the fresh-denominator branch into characteristic zero.
 
 ---
 
 ## 10. Verifier verdict
 
-**PROVED**
+**SURVIVES**
 
-A fresh prime \(r\mid d,\ r\nmid2t\) forces the actual row onto
+- fresh \(r\mid d,\ r\nmid2t\) implies
+  \[
+  d\equiv0,\qquad 3ZQ\equiv2t\pmod r;
+  \]
+- the exact identity
+  \[
+  2t-3ZQ=d\Phi;
+  \]
+- fixed-\(r\) carrier size
+  \[
+  n^{1+o(1)}(1+M/r);
+  \]
+- denominator-menu anti-compression based on fresh-prime recurrence.
 
-\[
-\boxed{
-d\equiv0,\qquad 3ZQ\equiv2t\pmod r.
-}
-\]
-
-Enough such primes on the same row exactify to
-
-\[
-\boxed{
-2t=3ZQ,
-}
-\]
-
-and the exact terminal has only
+**RETRACTED SHORTCUT**
 
 \[
 \boxed{
-n^{1+o(1)}
+\text{many fresh primes dividing the same }d
+\Longrightarrow
+2t=3ZQ
+\text{ exactly}.
 }
 \]
 
-physical rows at fixed \(t\).
-
-A fixed fresh prime also supports at most
-
-\[
-n^{1+o(1)}(1+M/r)
-\]
-
-rows.
-
-**SURVIVING OBSTRUCTION**
-
-One fresh prime per row is not enough.  Primewise rich subsets may vary with \(r\), and the signed outer-record placement is still absent.
+It is impossible: their product is absorbed by \(d\), and \(2t-3ZQ=d\Phi\).
 
 **LIVE P0**
 
-Exploit denominator failure by proving weighted/common-physical recurrence of the modular hyperbola carrier across a sufficiently large fresh-prime bank, or by directly paying the fixed-\(r\) carrier on the original positive stock.
+Construct a multi-record primitive determinant/resultant whose recurrent prime divisibility is not inherited solely from the already-known factor \(d\).  Only then can cross-prime product growth yield a characteristic-zero carrier.
 
-The scalar eighth estimate remains OPEN.
+The unrestricted scalar eighth estimate remains OPEN.
