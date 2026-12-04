@@ -1,3 +1,33 @@
+# Current main continuation — canonical 2026-12-04
+
+**Main theorem OPEN. Read this block first.**
+
+### P0 unified centered one-power problem
+
+Do not try to bound the bare positive hard-level correlation
+[
+sum_{t,t'inmathcal T_U}R_{t'-t}
+]
+at the startup target scale; hard-level membership itself forces its rank-one principal part to be larger. Use instead the exact Hilbert decomposition
+[
+R_{t'-t}
+=
+rac{R_tR_{t'}}{R_0}
++
+K^circ(t,t'),
+qquad
+K^circ(t,t')
+=
+R_0,operatorname{Cov}_mu(e(-alpha t),e(-alpha t')),
+]
+with (dmu=|S|^4dalpha/R_0). The principal piece must be separately paid/routed before any subtraction. A1's switch-weighted score--Ceva Fourier measure is exactly the same (mu).
+
+At the top A2 dyad, every unclosed three-transition word is already in the high-support regime (Kgg n): it carries (i) an original six-edge high-(R) scalar (K_4), (ii) the two full-support holes, (iii) broad adjacent ordinary-defect supports, and (iv) (K^{2-o(1)}) genuine parallel S4 ladder cells/common-level bundles. Pointwise holes do not exclude principal B09 holonomy. The next theorem must therefore be a **centered aggregate two-position/multi-edge contraction** or an inverse theorem forcing a paid characteristic-zero carrier.
+
+### P1 supplier
+
+A3 fixed-outer derivative colours are now generically finite in the source chord; polynomial same-colour concentration is forced onto an explicit bounded-degree modular source-Jacobian critical locus. On the equal-target-gap subbranch this exceptional locus is an explicit target polynomial (mathcal E_kappa(a_1,a_2,r)); either (qmidmathcal E_kappa) gives a genuine attached divisor or (mathcal E_kappa=0) is already a characteristic-zero carrier. Generic p-score-unit global coverage remains open.
+
 # Current main continuation — 2026-12-04 08:xx UTC+8
 
 **Unrestricted scalar eighth remains OPEN. Read this block before older handoff text.**
