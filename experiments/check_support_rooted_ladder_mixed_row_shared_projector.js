@@ -121,7 +121,33 @@ function test() {
       if(Number.isInteger(s)&&(s-h)%2===0&&s>h)lifts.push([(s+h)/2,(s-h)/2]);
     }
     check(shift===5041862&&lifts.length===0,'do not claim same exact old level at the common boundary of this fixture');
-    return {p:101,witnessRoots:16,roots:S.length,oldLevels:ts,oldRows,oldPops,codes:[A1,A2],lambda:17,signedHolonomies:[h1,h2],gauge:F.gauge()};
+    const ordered=[];
+    for(const c of cells){
+      const [a,b,ap,bp]=c.flat();
+      for(const z of [[a,b,ap,bp],[b,a,bp,ap],[ap,bp,a,b],[bp,ap,b,a]]){
+        const [a,b,ap,bp]=z, I=[[ap,a],[b,bp]], J=[[b,a],[ap,bp]];
+        const code=(H)=>{
+          const one=([c,d])=>[P(c[0])+P(d[1]),3*(c[0]**2+d[1]**2),3*(c[1]**2+d[0]**2)];
+          const A=one(H[0]),B=one(H[1]);return A.map((x,i)=>mod(x+B[i]));
+        };
+        const vertical=[F.f(I[1][0])-F.f(I[0][1]),F.f(I[0][0])-F.f(I[0][1])],
+              horizontal=[F.f(J[0][0])-F.f(J[0][1]),F.f(J[1][0])-F.f(J[0][1])];
+        check(eq(vertical,horizontal)&&vertical.every(Boolean),'actual exact shift recovered on each native side');
+        ordered.push({I,J,vertical,horizontal,cI:code(I),cJ:code(J)});
+      }
+    }
+    let kept=0,crossShiftRemoved=0;
+    for(const I of ordered)for(const J of ordered){
+       const [C1,A1,B1]=I.cI,[C2,A2,B2]=J.cJ;
+       if(C1!==C2||mod(A1*B1)!==mod(A2*B2))continue;
+       if(!eq(I.vertical,J.horizontal)){crossShiftRemoved++;continue;}
+       const [D,Delta]=I.vertical;
+       check(F.f(J.J[0][0])-F.f(J.J[0][1])===D&&F.f(J.J[1][0])===F.f(J.J[0][1])+Delta&&
+          F.f(J.J[1][1])===F.f(J.J[0][0])+Delta,'actual two directions read exact final witness scores, not residues');
+       kept++;
+    }
+    check(kept===16&&crossShiftRemoved===48,'true marked (D,Delta)-block diagonal, not bare code coincidence');
+    return {p:101,kept,crossShiftRemoved,witnessRoots:16,roots:S.length,oldLevels:ts,oldRows,oldPops,codes:[A1,A2],lambda:17,signedHolonomies:[h1,h2],gauge:F.gauge()};
   })();
   return {rooted:{t,tp,rows,populations:pz,onceWeightDenominator:String(wden),middleDifference:w,cell:c},openScoreCells:cells,mixedRowGaugeChecks:gauge,distinctCells:inter};
 }

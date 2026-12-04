@@ -114,4 +114,35 @@ The distinction is structural. With the actual two boundary pairs and \(D,\Delta
 
 There is also a limited same-slot uniqueness worth making explicit. Requiring the horizontal and vertical aggregate alignments to select the **same** physical slots amounts to choosing one head and one tail across every edge of the four-chord square. The two choices are exactly its checkerboard colouring and its complement, which keeps the same aggregate \(\Gamma\) and merely exchanges \(U,V\). The third perfect matching connects same-colour vertices and cannot share that slot selector. An additional equality involving that matching might occur for arithmetic reasons, but does not follow from relabelling the four actual chords. Thus the first genuine shared projection cannot be counted twice by invoking another formal matching.
 
+## 7. All physically matching exact shift pairs can enter the receiver at once
+
+The fixed-shift clause at the end of §2 can be improved for this genuine switch compatibility. From a vertical input
+\[
+ I=((a',a),(b,b'))
+\]
+one reads \(\Delta_I=d(a')-d(a)=d(b')-d(b)\) and \(D_I=d(b)-d(a)\), the latter also equal to \(d(b')-d(a')\). Likewise a horizontal output
+\[
+ J=((\widetilde b,\widetilde a),(\widetilde a',\widetilde b'))
+\]
+reads both \(D_J,\Delta_J\) from its own slots. Keep the actual exact shift compatibility
+\[
+ (D_I,\Delta_I)=(D_J,\Delta_J).
+\]
+Then the two-shift labels are **state labels on both shores**, not a choice of an untracked modulus or another average. The union of kernels is a true weighted direct sum over these labels.
+
+There is also a sharper physical receiver on this same union. Fix \(I\). The first output record \((\widetilde b,\widetilde a)\) lies on the now identified exact \(D_I\)-level, with at most \(R_{D_I}\) actual choices. After reading this one real record, the second output's two individual witness scores are fixed:
+\[
+ d(\widetilde a')=d(\widetilde a)+\Delta_I,\qquad
+ d(\widetilde b')=d(\widetilde b)+\Delta_I.
+\]
+They are nonzero on the original active chart and each has divisor-many actual binary lifts. Thus the genuine forward degree is \(M^{o(1)}R_{D_I}\), even before testing \(\Gamma\) and the scaled potential constraints. Likewise fixing \(J\) gives reverse degree \(M^{o(1)}R_{\Delta_J}\). For example in reverse one first chooses \((a',a)\) on exact \(\Delta_J\); the two scores of \(b,b'\) are known after adding \(D_J\). This is an extra **exact** shift equation, not a residue approximation to the prior \(O(n)\) last-state receiver.
+
+Keep one unit-bounded coefficient per supported entry (including a genuinely normalized scaling average, if that is the chosen physical projection). With the four actual native witness-edge factors \(\Omega\le n^{-8}\), at fixed \((D,\Delta)\) the directional-block norm is at most
+\[
+ M^{o(1)}n^{-8}\sqrt{R_D R_\Delta}.
+\]
+The norm on the full floating-\((D,\Delta)\) union is the supremum, hence \(M^{o(1)}n^{-6}\). No \(D\)- or \(\Delta\)-frequency summation penalty is needed for **this operator with both exact guards**. With unnormalized \(\lambda\)-count the all-zero aggregate potential axis can still multiply its bound by \(p-1\) (thus \(M^{o(1)}n^{-5}\) at root scale), absent an actual phase/axis estimate; do not identify the original B09 Mellin character with a character of this scaling variable just to cancel it. One can if needed use the finer block estimate by applying Cauchy in the true weighted input/output masses of these state blocks instead of taking the maximum.
+
+This direct sum neither manufactures admissible different cells nor improves a purely positive expectation of a catalog already supported on its one-cell diagonal. In particular fixed \(D\) determines both pairs of original outer boundary roots to \(M^{o(1)}\) by the real binary divisor bound (each pair represents the same nonzero \(D\)). Therefore the fixed-\(t,t'\) and fixed-\(\tau=t'-t\) catalogue caps in §6 actually hold **without separately freezing the outer boundaries** if \(D\) is kept fixed. A source which is supposed to be thick must genuinely release a label that it is entitled to release. The operator bound detects common two-shift support of a true inter-cell correlation, not its lower.
+
 [Exact regression](../experiments/check_support_rooted_ladder_mixed_row_shared_projector.js). The unrestricted scalar eighth is still open.
