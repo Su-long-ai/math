@@ -249,13 +249,16 @@ fourth, low rank, or an original signed lower.
 The raw positive scalar count does not by itself
 supply any small joint label list.
 
-[Verified exact regression](https://github.com/Su-long-ai/math/blob/a3d539087533d08f53c2127cc5c7cbf0e084f9a9/experiments/check_support_native_cp50_two_raw_port_fibres.js):
+[Verified exact regression](https://github.com/Su-long-ai/math/blob/eeca07075488e49eff53a57c4d5ada3788fe4c25/experiments/check_support_native_cp50_two_raw_port_fibres.js):
 replay the two actual \(\theta\) products against (1)
 on all live field completions of the two fixed test
 records. The genuine integer nonpure source at
 \(p=67,t_0=16080\) and the independent geometric pure
 test at \(p=61\) have enumerated raw two-label
-maxima 53 and 26. The actual real pair and its signed
+maxima 53 and 28, with 144447 and 52402 complete live raw
+cells respectively. This regression does not require reverse-pivot
+holonomies to be live. The true nonpure integer pair has raw
+CP50 labels (49,63). The actual real pair and its signed
 raw/score distinctness are checked separately;
 the field-completed records are not relabelled as
 physical integer witnesses.
