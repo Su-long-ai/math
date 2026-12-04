@@ -1,5 +1,25 @@
 # STATUS
 
+**Main-integrator correction/update, 2026-12-04 — unrestricted scalar eighth remains OPEN.**
+
+**Short private C4.**  The generic crossed-principal geometry is now paid at the top dyad.  For every depressed cubic, the two literal root-disjoint B09 principal holonomies have differential rank two even after fixing the original switch (t_0) and one exact connector score (h).  Together with the exact source-(mu) / three-scalar recovery, every principal component whose image in the ((M_1,M_2)) source-(mu) plane is at most one-dimensional contributes only
+[
+M^{o(1)}n^5
+]
+at (Uasymp n^2).  The surviving principal branch is therefore a **dominating / characteristic-zero Jacobian-rank-drop carrier** on which both principal equations fail to cut the source-(mu) support.  Do not spend more work on generic principal incidence.
+
+**Long signed branch.**  The fixed-word copy gate is genuinely closed: for every fixed true cubic increment word, one physical state belongs to only (M^{o(1)}) true private necklaces, and sandwiching the root-injective all-(delta) physical Schur operator gives a chain-level
+[
+M^{o(1)}n^{-1}
+]
+contraction with original reciprocal-row weights and literal B09/carry decorations intact.  However the stronger claim that a global edge-disjoint cycle packing closes the cross-word gate is **withdrawn**.  In a dyadic block with (m) physical edges and row scale (G), an edge-disjoint (2k)-cycle packing carries only (asymp mG^{-2k}) multiplicative cycle weight, while the full weighted cycle moment is (gtrsim(m/(Gn))^{2k}).  Their ratio is
+[
+M^{o(1)}rac{n^{2k}}{m^{2k-1}},
+]
+a large negative fixed power on the true long branch.  Edge-(L^1) preservation is not cycle-moment preservation.  The live cross-word task is therefore word concentration, a weighted fractional packing, or a direct overlapping-cycle trace.
+
+**Positive-to-nonprincipal / A4.**  Generic center fibres are already finite once the correct two outer states and genuine labels are retained, but this does not close the scalar exponent.  The exact C08 normalization audit still shows that even a perfect cleanup of every bounded-degree exceptional centre locus leaves the generic joint-collision upper short by (n^{10-8delta-o(1)}) for small excess.  The broad fixed-outer ((S,Z,Q)) alternative therefore remains a higher-order/operator problem, not a missing local fibre theorem.
+
 **Main-integrator refresh, 2026-12-04 — unrestricted scalar eighth remains OPEN.**  The current frontier has tightened in all three live directions.
 
 **P0-A / superwide private C4.**  A1's two curved layers remove the original hard direction from the code: on the nonzero curved-increment branch, fixing
