@@ -2,6 +2,16 @@
 
 **Unrestricted scalar eighth remains OPEN. Read this block before older handoff text.**
 
+### New A2→signed carrier — parallel full-label chains
+
+Fix a cubic increment word and let (K) be the number of realized exact full-label subwords. Canonically select one true endpoint-private witness chain per word. A fixed root occurs in only (nM^{o(1)}) selected chains, while a fixed initial cubic score supports only (M^{o(1)}) chains. Therefore if (Kgg nM^{o(1)}), almost all ordered chain pairs are root-disjoint and have nonzero constant score displacement (Delta). A pair produces (m+1) endpoint-disjoint four-root records at the **same exact nonzero level (Delta)**, with relative raw-state increments (L'_j-L_j). For three transitions this is a four-record common-level bundle.
+
+Use this only as a carrier. Do **not** infer a nonprincipal Fourier/Mellin lower merely from the (K^2) positive pair count, and do not orthogonalize varying (Delta) for free. The next test is whether the distribution of these bundles over (Delta) and their relative raw-state words supplies effective rank/coherence for the existing true-root common-frequency fourth or literal B09 transform.
+
+# Current main continuation — 2026-12-04 08:xx UTC+8
+
+**Unrestricted scalar eighth remains OPEN. Read this block before older handoff text.**
+
 ### New A1/A2 bridge — three-transition full-label block
 
 For the true witness tags (Xi_j) and exact full transition labels (L_j=Xi_{j+1}-Xi_j), fix only the cubic coordinates (D_j=[L_j]_3). If (p_j=sum_{a<j}D_a), then every realizable bounded full-label block satisfies
