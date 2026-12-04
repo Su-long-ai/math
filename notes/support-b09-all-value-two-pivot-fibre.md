@@ -422,3 +422,53 @@ the real integer binary divisor, not these samples.
 
 The original positive-to-centered signed inference and
 the arbitrary-set scalar eighth remain OPEN.
+
+
+## 6. Balanced rational forecasts of the unread physical head
+
+The same proof allows (3) with
+\[
+                 h=h_E(s),\qquad k=k_E(s),
+\]
+where both are fixed nonzero rational functions of bounded
+degree in the **actual unread source head** \(s\), and each
+has a finite nonzero limit at \(s=\infty\).
+Their coefficients may be chosen from the fixed complete
+original \(E\) and the original \((p,t_0)\); they are not
+read from the second raw roots of \(F\).
+Only finite defined nonzero forecast values are tested.
+The conclusion remains \(O_{P,D}(nM^{o(1)})\) actual
+partners, for one such bounded-degree forecast pair.
+This includes degree-balanced rational functions of the
+genuine head score \(f(s)\) whenever their limits are
+nonzero.
+
+Indeed a component dominating both planes once again
+gives a geometric generic curve over
+\(\overline{k_0(s)}\). At every curve pole with \(s\)
+fixed, \(h_E(s),k_E(s)\) are nonzero constants for the
+valuation. The primitive cases and unmatched growth
+comparisons are literally unchanged. In the bounded
+\(y\), parallel large-\(u,v\) case of §2, the formulas
+now give \(x-y_0=C(s)Q(s,r)\) with \(C(s)\) a fixed
+nonzero constant times \(h_E(s)k_E(s)\).
+Both factors have unit limits at s-infinity, so
+\(y_0\asymp s^2\) still contradicts
+\(A_0((s,y_0))=W/h_E(s)\), a unit at s-infinity.
+In the bounded \(u\) parallel case of §3, \(C_h(s)\)
+in (7) has unit limit, so the two possible \(s\)-orders
+of \(u_0\) remain \(2,1/2\). The residue (8) still
+tends to zero, contradicting the unit limit of
+\(k_E(s)\). These are the only two uses of a second
+\(s\)-infinity valuation in the proof.
+
+Every \(y\)-pole surviving §3 therefore forces
+\(k_E(s)=R\) or \(k_E(s)=R\gamma_b\), as an identity
+over \(k_0(s)\). If \(k_E(s)\) is nonconstant there
+cannot be a dominant component at all, since \(y\)
+would have no pole. If it is constant, §4 is unchanged.
+The real projections and integer binary divisor
+argument in §1 complete the stated upper.
+This extension controls these structured endpoint
+predictions; it does not treat an arbitrary score
+table after seeing \(F\).
