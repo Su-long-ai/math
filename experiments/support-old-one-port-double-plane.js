@@ -22,13 +22,19 @@ function good(x,y,p,c){
  if(!mod(K*K+6*K*y-3*y*y-4*c,p)||!mod(K*K-6*K*x-3*x*x-4*c,p))return false;
  return gcd([-f(x,c),c,0,1],[K*K-4*c,6*K,-3],p).length===1;
 }
-let gramPairs=0, peaks=[0,0,0],charts=0;
+let gramPairs=0, peaks=[0,0,0],charts=0,mellinChecks=0,mellinPeak=0;
 for(const p of [47,61,103,139,211])for(const c of [0,-1,2]){
  const L=Array(p).fill(-1);L[0]=0;for(let x=1;x<p;x++)L[x*x%p]=1;
  const rr=[];
  for(let u=1;u<p;u++)for(let v=1;v<p;v++)if(good(u,v,p,c))rr.push([u,v]);
  assert(rr.length>p);
  const refs=Array.from({length:16},(_,i)=>rr[Math.floor(i*(rr.length-1)/15)]);
+ let g=2;while(new Set(Array.from({length:p-1},(_,i)=>pow(g,i,p))).size!==p-1)g++;
+ const logs=new Int16Array(p);
+ for(let i=0,a=1;i<p-1;i++,a=a*g%p)logs[a]=i;
+ const degLogs=refs.map(a=>{const out=new Int16Array(p*p);out.fill(-1);for(let z=0;z<p;z++)for(let w=0;w<p;w++){
+   const d=mod(D(a,[z,w],c),p);if(d)out[z*p+w]=logs[d];
+ }return out;});
  charts+=refs.length;
  const rows=refs.map(([x,y])=>{
   let out=Array.from({length:3},()=>new Int8Array(p*p));
@@ -44,6 +50,12 @@ for(const p of [47,61,103,139,211])for(const c of [0,-1,2]){
  for(let a=0;a<refs.length;a++)for(let b=a+1;b<refs.length;b++){
   if(refs[a][0]===refs[b][1]&&refs[a][1]===refs[b][0])continue;
   gramPairs++;
+  const h=new Int32Array(p-1),aa=degLogs[a],bb=degLogs[b];
+  for(let j=0;j<p*p;j++)if(aa[j]>=0&&bb[j]>=0)h[mod(aa[j]-bb[j],p-1)]++;
+  for(let k=1;k<p-1;k++){
+   let re=0,im=0;for(let u=0;u<p-1;u++){const x=2*Math.PI*(u*k%(p-1))/(p-1);re+=h[u]*Math.cos(x);im+=h[u]*Math.sin(x);}
+   const v=Math.hypot(re,im);mellinChecks++;mellinPeak=Math.max(mellinPeak,v/p);assert(v<=40*p+1e-6);
+  }
   for(let z=0;z<3;z++){
    let v=0;for(let j=0;j<p*p;j++)v+=rows[a][z][j]*rows[b][z][j];
    peaks[z]=Math.max(peaks[z],Math.abs(v)/p);
@@ -68,4 +80,4 @@ for(let j=0;j<physical.length;j++)for(let k=j+1;k<physical.length;k++)if(physica
  }live++;
 }
 assert(live>=1);
-console.log(JSON.stringify({charts,gramPairs,peaks,physical:p,oldLiveActualPairs:live}));
+console.log(JSON.stringify({charts,gramPairs,peaks,mellinChecks,mellinPeak,physical:p,oldLiveActualPairs:live}));
