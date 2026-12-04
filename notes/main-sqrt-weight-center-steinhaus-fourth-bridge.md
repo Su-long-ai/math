@@ -532,37 +532,100 @@ with square-root port weights.
 
 ---
 
-## 8. Exact successor theorem
+## 8. Sharp no-go: a phase-uniform strict upper is impossible
 
-A theorem of the following form would close the transfer obstruction.
-
-Uniformly in every center diagonal unitary \(U_\zeta\), prove on the same
-root-private synchronized reservoir
+The first draft of this note suggested seeking a bound of the form
 
 \[
-\boxed{
 \frac1{p(p-1)}
 \sum_{\xi\ne0,\chi\ne1}
 \sum_b
 |\widetilde K_{\xi,\chi}^{\zeta}(b)|^4
 \le
-n^{-\eta+o(1)}
-\mathcal C_{\rm pos}
-}
+n^{-\eta+o(1)}\mathcal C_{\rm pos}
 \tag{15}
 \]
 
-for some fixed \(\eta>0\) on the hypothetical excessive branch.
+uniformly in the center diagonal unitary \(U_\zeta\).
 
-Equation (11) would then contradict (15) immediately.
+That target is **impossible**.
 
-More realistically, it is enough to show that the left side of (15) is
-bounded by a paid fifth-scale scalar quantity while the positive source is
-super-fifth.
+Indeed (10) states
 
-Because checkpoint 19 already pays the eighth-edge closing multiplicity,
-the only possible power loss in such an upper is again the repeated
-center/prefix aggregation.
+\[
+\mathbb E_\zeta
+\frac1{p(p-1)}
+\sum_{\xi\ne0,\chi\ne1}
+\sum_b
+|\widetilde K_{\xi,\chi}^{\zeta}(b)|^4
+\ge
+\frac{p-2}{p}\mathcal C_{\rm pos}.
+\tag{16}
+\]
+
+Therefore
+
+\[
+\boxed{
+\sup_\zeta
+\frac1{p(p-1)}
+\sum_{\xi\ne0,\chi\ne1}
+\sum_b
+|\widetilde K_{\xi,\chi}^{\zeta}(b)|^4
+\ge
+\frac{p-2}{p}\mathcal C_{\rm pos}.
+}
+\tag{17}
+\]
+
+So no theorem which is blind to the inserted center unitary can beat the
+original positive square by a fixed power.
+
+This is not a weakness of the available B09 upper. It is a literal
+diagonal obstruction.
+
+The fourth-moment lift has changed the old normalization problem
+
+\[
+\text{positive }L^1\text{ mass}
+\to
+\text{signed }L^2\text{ mass}
+\]
+
+into the critical-line identity
+
+\[
+\text{positive square}
+\leftrightarrow
+\text{fourth-moment diagonal}.
+\]
+
+A Sidon-perfect joint label set already saturates this line.  Better local
+closing fibres cannot remove it.
+
+Hence the square-root lift is a **diagnostic theorem, not a closure theorem**.
+
+A useful signed successor must instead do one of the following.
+
+1. keep the **actual physical** center phase (no auxiliary Steinhaus
+   randomization) and prove a centered/nonprincipal lower from the scalar
+   source;
+2. subtract the normalization-forced diagonal/principal component at the
+   Hilbert stage and estimate the resulting centered covariance;
+3. use extra physical holes, switch weights, or nonlinear B09 holonomy to
+   force off-diagonal structure beyond the Sidon diagonal;
+4. derive an arithmetic inverse from near-saturation of the diagonal line.
+
+This is exactly consistent with the current main centered kernel
+
+\[
+K^\circ(t,t')
+=
+R_{t'-t}-\frac{R_tR_{t'}}{R_0},
+\]
+
+where the forced principal component is removed before seeking the missing
+one-power contraction.
 
 ---
 
@@ -632,6 +695,4 @@ the square-root-lift fourth-moment upper for
 \widetilde X_{\xi,\chi}U_\zeta D\widetilde Y_{\xi,\chi}.
 \]
 
-This is a strictly different frontier from the previous
-positive-to-second-moment transfer: the lower-side one-power obstruction is
-removed rather than merely quantified.
+The lower-side one-power homogeneity loss can be removed, but only by moving the problem onto an exactly sharp fourth-moment diagonal.  Therefore this bridge does not supersede the centered/physical transfer problem; it proves why a phase-uniform fourth-moment shortcut cannot close it.
