@@ -608,3 +608,193 @@ The bridge is
 The old \(R_{\rm eff}\) obstruction remains sharp for the original-weight
 second moment, but it is **not** an obstruction to this square-root-weight
 fourth-moment lift.
+
+
+---
+
+## 13. Existing eighth-edge closing gives a legal but very crude upper
+
+The square-root fourth moment is not disconnected from the existing C08
+collision machinery.
+
+Use the proved theorem in
+
+\`checkpoints/c08-equal-hnu-eight-edge-closing-fibre.md\`.
+
+A term of the boundarywise fourth expansion in (5) is four two-port walks
+with one common graph boundary.  Pair them into two physical four-edge words
+
+\[
+C=(W_1,W_2),
+\qquad
+C'=(W_4,W_3),
+\]
+
+with the orientation chosen so that the Fourier constraints in (5) are
+exactly
+
+\[
+H(C)=H(C'),
+\qquad
+\nu(C)=\nu(C').
+\tag{20}
+\]
+
+Thus the square-root fourth expansion is a **subfamily** of the genuine
+equal-\((H,\nu)\) eighth-edge collision family.
+
+For one decorated transition \(e\), let its original two-port edge weight be
+
+\[
+\omega_e\ge0
+\]
+
+and put
+
+\[
+v(e)=\sqrt{\omega_e}.
+\tag{21}
+\]
+
+Then the product of the eight \(v(e)\)'s in the pair \((C,C')\) is exactly
+
+\[
+\sqrt{\omega(W_1)\omega(W_2)\omega(W_3)\omega(W_4)},
+\tag{22}
+\]
+
+the coefficient appearing in (5).
+
+Consequently checkpoint 19, applied with
+
+\[
+\beta_{1/2}
+=
+\max_e \sqrt{\omega_e},
+\qquad
+\mu_{1/2}
+=
+\sum_e\sqrt{\omega_e},
+\tag{23}
+\]
+
+gives the legal sandwich
+
+\[
+\boxed{
+\mathcal C_{\rm pos}
+\le
+\frac1{p(p-1)}
+\sum_{\xi,\chi}
+\sum_b|\widetilde K_{\xi,\chi}(b)|^4
+\le
+M^{o(1)}
+\beta_{1/2}\mu_{1/2}^7.
+}
+\tag{24}
+\]
+
+So no new eighth-edge algebra is needed for the square-root lift.
+
+However, (24) is far too crude for scalar closure because it frees seven
+decorated transitions independently and destroys the shared-center / fixed
+outer-boundary geometry.
+
+### Dyadic complete-book audit
+
+On a dyadic complete root-private \(K\)-book with
+
+\[
+N_{g(R)}\asymp G,
+\]
+
+one crossed transition has original edge weight
+
+\[
+\omega_e\asymp G^{-2},
+\qquad
+v(e)\asymp G^{-1}.
+\]
+
+There are \(\Theta(K^2)\) center--outer transitions, so
+
+\[
+\beta_{1/2}\asymp G^{-1},
+\qquad
+\mu_{1/2}\asymp K^2G^{-1}.
+\tag{25}
+\]
+
+Checkpoint 19 therefore gives only
+
+\[
+M^{o(1)}\beta_{1/2}\mu_{1/2}^7
+\asymp
+M^{o(1)}K^{14}G^{-8}.
+\tag{26}
+\]
+
+But the actual positive source is only
+
+\[
+\mathcal C_{\rm pos}
+\asymp
+K^4G^{-8}.
+\tag{27}
+\]
+
+Thus the generic seven-free-edge closing bound is loose by
+
+\[
+\boxed{K^{10}}
+\tag{28}
+\]
+
+on the canonical complete book.
+
+This is not a defect of the eighth-edge closing theorem.  It is exactly the
+cost of forgetting that the four walks in (5)
+
+- use one common physical boundary;
+- hence fix the same two actual outer records on a root-private book;
+- and differ primarily in their center records.
+
+Therefore the square-root route does **not** ask for another closing-fibre
+theorem.  It asks for a center-coupled operator estimate which uses the
+common-boundary geometry before the first seven edges are released.
+
+---
+
+## 14. Sharpened successor
+
+The precise next target is now the same-center/fixed-outer version of (18):
+
+\[
+\boxed{
+\frac1{p(p-1)}
+\sum_{\xi,\chi}
+\sum_b
+\left|
+\sum_{\partial W=b}
+\sqrt{\omega(W)}
+e_p(\xi Z(W))\chi(Q(W))
+\right|^4
+}
+\tag{29}
+\]
+
+with the two actual outer records kept fixed inside every \(b\)-block.
+
+The lower is already \(\mathcal C_{\rm pos}\).
+
+A useful upper must gain from one of:
+
+1. a genuine two-center B09 contraction before either port is separated;
+2. a fixed-outer arithmetic inverse for large additive--multiplicative
+   energy of the center label map;
+3. a noncommutative port \(S_4\) estimate which retains the common center
+   Hilbert axis.
+
+The global \(\beta\mu^7\) eighth-edge bound, phase-blind separate-port
+Hilbert--Schmidt bounds, and another bounded single-label fibre theorem are
+all exponent-insufficient.
