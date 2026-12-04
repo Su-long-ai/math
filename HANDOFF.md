@@ -1,3 +1,11 @@
+# Current main continuation — B09 principal graph inverse
+
+**Main theorem OPEN. Read this block first.** On any fixed ladder cell of the broad A2 parallel carrier, first thin canonical chains to distinct local physical transitions (subpower loss only).  Let principal adjacency mean literal B09 ladder holonomy (=1).  Two reference transitions have (O_P(n)) common physical principal neighbours unless their two holonomy divisors share an exact characteristic-zero surface inside the fixed-(D) transition threefold.  Thus
+\[
+e(G_{\rm prin})\ll M^{o(1)}(N^{3/2}n^{1/2}+N)
+\]
+on the generic branch.  If this fails, all one-sided projection cases are already (M^{o(1)}n)-thin and universal fixed-level degeneracy is impossible; the only surviving inverse object is a **two-way dominant dimension-2 exact B09 correspondence**.  Continue by either (i) inserting the generic principal sparsity into the centered one-character Hilbert ledger before any positive collapse, or (ii) classifying/paying that exact correspondence using the inherited high-(R) clique, holes, and eight-gap divisor separation.  Do not restart target-fibre counting: C04's rooted (O(n)) theorem is already subsumed here at the source-pair level.
+
 # Current main continuation — canonical 2026-12-04
 
 **Main theorem OPEN. Read this block first.**
