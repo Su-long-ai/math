@@ -1650,3 +1650,40 @@ Do **not**:
 The branch is intentionally independent of `main`.  All notes above are
 durable there.  Continue from C1 or C2; do not restart the original
 induced-cycle extraction.
+
+
+### B35. Normalization correction: B33/B34 are geometric only, not a global cycle-moment closure
+
+Main commit `b9466349b285600937c5234ea402cdbbc2f77766` audits the
+edge-disjoint packing argument.
+
+In one dyadic row block with (m) edges and (w_easymp G^{-1}),
+the full weighted (2k)-cycle source has scale
+[
+mathcal M_{m full}
+gtrsim
+M^{-o(1)}left(rac{m}{Gn}ight)^{2k},
+]
+whereas any pairwise edge-disjoint cycle packing has at most
+[
+mathcal M_{m pack}ll_k mG^{-2k}.
+]
+Hence
+[
+oxed{
+rac{mathcal M_{m pack}}{mathcal M_{m full}}
+ll
+M^{o(1)}rac{n^{2k}}{m^{2k-1}},
+}
+]
+a fixed-power-small ratio on the fixed-power long branch.
+
+Therefore B33/B34 remain correct about geometry, provenance and partial
+isometries **on the selected packing**, but their claim of a global
+word-free replacement closure is withdrawn.
+
+B32 (fixed-word copy/Schur) is unaffected because it retains the complete
+overlapping physical chain family.  The exact live cross-word gate is now:
+construct a weighted fractional packing / overlapping trace / word
+decomposition that keeps the multiplicative cycle moment while maintaining
+subpower (ell^2) prefix load.
