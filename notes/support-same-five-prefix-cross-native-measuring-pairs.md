@@ -4,7 +4,7 @@
 
 ## 1. The literal same-prefix variables and actual weights
 
-On the usual strict common-sign score-injective macro, fix a \(3|2\) visible prefix \(P=(a,c,z)\), with both actual roots of original chords \(a,c\) and the actual head \(z\) of the original chord \(b\). The three unread actual roots are \((w,u,v)=(b_{\rm tail},d_{\rm head},d_{\rm tail})\). On every fully private original genuine marked atom,
+On the usual strict common-sign score-injective macro, with signed raw classes taken in the fixed depressed root coordinate, fix a \(3|2\) visible prefix \(P=(a,c,z)\), with both actual roots of original chords \(a,c\) and the actual head \(z\) of the original chord \(b\). The three unread actual roots are \((w,u,v)=(b_{\rm tail},d_{\rm head},d_{\rm tail})\). On every fully private original genuine marked atom,
 \[
  t=D(a)-D(b)=D(c)-D(d),\qquad 
  W=f(z)-D(a),\quad K=D(c)+W,\qquad
@@ -34,3 +34,6 @@ The two new triples have the same true \(K\). With the original measuring \(p\),
 There is no tautological private eight-root checkerboard using both new triples. The two original exact linear score equations have the same five-root visible part, and disjoint three-root unread parts. In their formal span, a combination using both triples either cancels the whole visible part (six distinct roots) or has all eleven roots. The only eight-root relations in that span are the two original atoms separately. An accidental further arithmetic relation is not ruled out, but requires new evidence. Likewise in the most direct aligned mixed ladder, \(b_E=(z,w_E),b_F=(z,w_F)\) share their literal head. The old vertical B09 factor is not a live nonzero phase on that edge. Re-pairing only those two chords creates the zero chord \((z,z)\), not a private replacement.
 
 Even the genuine mixed-row single-state C01 comparison on those two **first** records does not reinstate the old projector for free. The correct opposite alternate sum \(f(a_{\rm tail})+f(z)\) is indeed common, but the other shared potential \(B=\phi(a_{\rm tail})+\phi(z)\) is fixed as well. If \(B\ne0\), its true scaling equation forces the scale to be 1; the remaining potential equality would require \(\phi(w_E)=\phi(w_F)\bmod p\). In the common depression this forces a signed raw alias, excluded by §2. The \(B=0\) axis is a visible nonzero polynomial condition, separate from this no-go. Thus this supplier is appropriate for developing an actual aggregate or shifted interface, not for declaring an independent old same-level Gram occurrence.
+
+
+The [integer regression](../experiments/support_same_five_prefix_cross_native_measuring_pairs.py) uses \(P(x)=x^3\), visible chords \(a=(6,14),c=(33,18)\) and visible head \(z=25\). The two real completions are \((2,45,35)\) at \((p,t)=(191,-18145)\), and \((7,59,54)\) at \((137,-17810)\). All eleven actual roots are signed raw/score-injective at the measuring 191 (and at 137); their exact common score is 48258, while the second true old row shift modulo 191 is 47 and the common opposite potential is 171. The states really use different old native marks and the same actual visible root coordinates.
