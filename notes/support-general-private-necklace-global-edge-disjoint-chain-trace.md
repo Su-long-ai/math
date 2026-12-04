@@ -2,7 +2,7 @@
 
 **Branch:** \`research/main-general-induced-necklace-code-budget\`  
 **Date:** 2026-12-04  
-**Status:** PROVED a global, word-free copy/trace closure for the signed centered long-cycle route. The proof uses the already-proved row-weight-preserving edge-disjoint physical cycle packing as the primary Hilbert state and never attaches a cycle after seeing a target edge.
+**Status:** **NORMALIZATION CORRECTION — NOT A GLOBAL CLOSURE.** The partial-isometry geometry below is correct, but an edge-disjoint packing preserves edge (L^1) mass rather than the multiplicative (2k)-cycle moment required by the closed-word lower. Main commit `b9466349b285600937c5234ea402cdbbc2f77766` shows the packing may lose a fixed power. The fixed-word copy/Schur theorem remains valid.
 
 This closes the remaining cross-word concern in the fixed-word copy theorem.
 
@@ -381,3 +381,33 @@ block survives, so no such loss is presently visible.
 If that final bookkeeping matches, P0-C is closed on the long physical
 carrier and the main theorem's remaining work moves to the separate positive
 superwide-\(C_4\) / supplier P0s rather than the general-necklace code budget.
+
+
+## 12. Correction after main normalization audit
+
+Main commit `b9466349b285600937c5234ea402cdbbc2f77766`
+computes the exact loss.  In one dyadic row block with (m) edges and
+(w_easymp G^{-1}), the full weighted cycle theorem supplies
+[
+mathcal M_{m full}gtrsim M^{-o(1)}(m/(Gn))^{2k},
+]
+whereas every edge-disjoint (C_{2k})-packing has at most
+[
+mathcal M_{m pack}ll_k mG^{-2k}.
+]
+Therefore
+[
+rac{mathcal M_{m pack}}{mathcal M_{m full}}
+ll
+M^{o(1)}rac{n^{2k}}{m^{2k-1}},
+]
+which is a fixed-power-small ratio on the long fixed-power branch.
+
+So Sections 2--8 remain valid statements about the selected packing
+(partial-isometry incidence and preservation of the physical (n^{-1})
+operator norm **conditional on restricting to that packing**), but Section 9's
+claim that this represents the original weighted cycle source is withdrawn.
+
+The live global gate is again: preserve the full overlapping weighted cycle
+moment while controlling the cross-word copy norm.  Fixed-word B32 remains
+unaffected.
