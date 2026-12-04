@@ -1,3 +1,7 @@
+# Current main continuation — root-injective density-retention gate
+
+**Main theorem OPEN.** The induced-hole/witness-privacy compatibility issue is solved conditionally: if a hard ((p,t)) cell retains an (n^{-delta/32+o(1)}) fraction of its eligible edges inside a globally (p)-root-injective subset, rerun the existing private-necklace extraction with that masked graph as the working subgraph and the full original (Gamma_t) as ambient. All full-support holes remain genuine, all selected roots stay (p)-injective, and the modular B09 principal-graph (O(n)) codegree becomes legal on the same parallel ladder. The live task is to derive this retained-edge localization from the bank-equalized global root-injective source, or replace it by a weighted version of the long-necklace extraction. Do not again exactify a one-prime B09 congruence.
+
 # Current main continuation — corrected B09 principal graph gate
 
 **Main theorem OPEN. Read this block first.** Do not use the earlier unconditional (O(n)) common-neighbour/KST claim on the raw A2 parallel ladder. The B09 holonomy selector is modular. For one good prime the two-reference common-neighbour variety gives
