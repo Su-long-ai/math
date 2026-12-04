@@ -1,6 +1,6 @@
 # The ordinary carry on the original prime–pivot ring is not a deterministic readout
 
-Use the exact original records and weights of [the prime/root ring construction](original-crossed-five-native-rings-and-anchor-crt.md), not a new near-ordinary projected corpus. Let \(B=(a,b;c,d)\) be the four fixed true roots, \(G=d(a,b)\), \(H=d(c,d)\), \(\Delta=G-H\ne0\), and \(W=(x,y;u,v)\) the true witness recut. A marked record has
+Use the exact original records and weights of [the prime/root ring construction](https://github.com/Su-long-ai/math/blob/f701382fd8c49fd1afe6b5be3424b437019f2bbf/notes/original-crossed-five-native-rings-and-anchor-crt.md), not a new near-ordinary projected corpus. Let \(B=(a,b;c,d)\) be the four fixed true roots, \(G=d(a,b)\), \(H=d(c,d)\), \(\Delta=G-H\ne0\), and \(W=(x,y;u,v)\) the true witness recut. A marked record has
 \[
  t=G-d(x,y)=H-d(u,v)\ne0,\qquad p\mid t ,
 \]
