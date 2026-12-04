@@ -143,3 +143,28 @@ assert all(Dstar%p for p in old)
 assert all(val(Hd,p)==val(Vd,p)==0 for p in old)
 print("five physically visible roots, balanced-only:",len(ans),sorted(ans))
 print("original four curvature marks absent:",[(p,Dstar%p) for p in old])
+
+def candidates_crossed(Dstar,e1,x2,a,b,A):
+    # 3|2 true prefix: e1's complete upper chord, E2's upper head,
+    # and the two original lower heads. The exact t is not given.
+    bank=[p for p in range(41,370) if prime(p) and Dstar%p==0]
+    out=set()
+    for q0 in bank:
+        for w in A:
+            e2=(x2,w)
+            if not gap(e2) or (gap(e2)-gap(e1))%q0 or not all(clean(x,q0) for x in e1+e2):
+                continue
+            d=g(e1)-g(e2)-a**3+b**3
+            if not d:  # forbidden coincident unseen mates on the clean sector
+                continue
+            for z,y in product(A,repeat=2):
+                if z**3-y**3!=d:
+                    continue
+                for row2,rb,rf,marksout in candidates(Dstar,(e1,(a,y)),x2,A):
+                    if row2==(e2,(b,z)) and marksout[0]==q0:
+                        out.add(((e1,(a,y)),row2,rb,rf,marksout))
+    return out
+
+cross=candidates_crossed(Dstar,E1[0],E2[0][0],E1[1][0],E2[1][0],A)
+assert cross=={(E1,E2,B,L,actual[3])},cross
+print("3|2 crossed roots, balanced-only:",len(cross),sorted(cross))
