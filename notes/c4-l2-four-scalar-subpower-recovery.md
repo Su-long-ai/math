@@ -610,3 +610,183 @@ the positive collapse (31)--(34).
 
 This gives an exact score-side bridge between the short private-C4 branch and
 the long two-center branch.
+
+
+---
+
+## 14. Exact centered decomposition of the localized degree-square
+
+Let
+[
+mathcal T_U={t:R_tge U},
+qquad
+F_U(s)=sum_{tinmathcal T_U}r(s-t).
+]
+
+In the ordinary chord Hilbert space (ell^2(mathbf Z)), main's canonical
+centering gives
+[
+v_t=r(,cdot-t,),
+qquad
+v_t^circ
+=
+v_t-rac{R_t}{R_0}r.
+]
+Summing over (tinmathcal T_U),
+[
+oxed{
+F_U
+=
+a_U,r
++
+F_U^circ,
+}
+	ag{35}
+]
+where
+[
+a_U
+=
+rac{sum_{tinmathcal T_U}R_t}{R_0},
+	ag{36}
+]
+and
+[
+F_U^circ
+=
+sum_{tinmathcal T_U}v_t^circ
+perp r.
+]
+
+Moreover
+[
+oxed{
+|F_U^circ|_2^2
+=
+sum_{t,t'inmathcal T_U}
+K^circ(t,t').
+}
+	ag{37}
+]
+
+Let
+[
+H_U
+=
+{h:R_hge M^{-o(1)}U/sqrt n}
+]
+and let (M_{H_U}) be multiplication by its indicator.
+
+The score-only C4 bound (32) is
+[
+mathcal I_2^{m hp}(U)
+le
+M^{o(1)}
+|M_{H_U}F_U|_2^2.
+	ag{38}
+]
+
+Substituting (35),
+[
+oxed{
+M_{H_U}F_U
+=
+a_U M_{H_U}r
++
+M_{H_U}F_U^circ.
+}
+	ag{39}
+]
+
+Thus the short branch has exactly the same two-center principal/centered
+split as main, but after one physical high-(R_h) localization.
+
+---
+
+## 15. The principal term is the Singer obstruction and cannot be dropped
+
+The pure principal contribution is
+[
+a_U^2
+|M_{H_U}r|_2^2.
+	ag{40}
+]
+
+Since
+[
+|M_{H_U}r|_2^2le R_0,
+]
+its global upper is only
+[
+rac{
+(sum_{tinmathcal T_U}R_t)^2
+}{R_0},
+	ag{41}
+]
+the same normalization-forced rank-one scale as in the long two-center
+audit.
+
+In the perfect-difference model this term accounts for essentially the full
+factor-(n) excess in (33).
+
+Therefore the high-(R_h) mask does **not** by itself pay the scalar
+principal direction.
+
+The principal C4 mass has to be routed through the physical label/hole
+operator before it can be discarded or cancelled.
+
+---
+
+## 16. The centered term is literally the main centered hard-level energy
+
+The second term in (39) satisfies
+[
+|M_{H_U}F_U^circ|_2
+le
+|F_U^circ|_2.
+]
+By (37), this is exactly the centered hard-level quantity already isolated on
+the long branch.
+
+Hence no new scalar estimate is needed merely because the C4 centre is
+popular.
+
+The unresolved C4 theorem is instead an **operator-valued localization** of
+(39):
+
+- attach the genuine hollow/Ceva labels to the physical realizations of
+  (F_U(h));
+- route the rank-one scalar piece (a_Ur) separately;
+- apply the centered physical operator to (F_U^circ) before taking the
+  positive square.
+
+This is the precise short-branch instance of the unified centered P0.
+
+---
+
+## 17. Updated minimal target
+
+The three-scalar theorem and (39) reduce the entire short branch to the
+following dichotomy.
+
+### Scalar-principal labelled term
+
+Control the physical configurations represented by
+[
+a_U M_{H_U}r
+]
+after the nontrivial Ceva / switch-critical label is retained.
+
+### Scalar-centered labelled term
+
+Control the configurations represented by
+[
+M_{H_U}F_U^circ
+]
+using the same physical operator.
+
+A proof which first squares either scalar vector and only then asks for label
+cancellation returns to the factor-(n) barrier.
+
+Thus the next legal theorem is a **label-valued centered degree-square**
+estimate on the actual three-scalar carrier ((h,t_1,t_2)).
