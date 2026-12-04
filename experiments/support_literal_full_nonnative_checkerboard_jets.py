@@ -117,3 +117,57 @@ ba=Fraction(AA[0]-zz-j0)-Fraction(q0(*AA),j0)-Fraction(q0(zz,AA[0]),zz-AA[0])
 bc=Fraction(CC[0]-3*zz)+Fraction(q0(*CC),r0)+Fraction(q0(-zz,CC[1]),zz+CC[1])
 assert (2*ba-j0)**2!=3*r0*j0 and ba!=bc
 print("formal small/aligned/reflected jets and four real nonnative full mixed observations verified")
+
+# An actual local decoder: each cross-measuring prime takes the *full* mixed
+# label, while the recipient's own old q is used only through q | t_F.
+def abq(e,g0):
+    a,b=e
+    x,y=g0
+    return ((x-a)*q0(y,b)-(y-b)*q0(x,a),
+            (F(x)-F(a))*(g(e)*q0(x,y)-g(g0)*q0(a,b)))
+
+field={}
+for p,*_ in pivots:
+    nonzero=[j0,r0,DEL,zz-AA[0],zz-CC[0],zz+CC[1],AA[0]+CC[1],
+             q0(zz,AA[0]),q0(zz,CC[0]),3*AA[0]**2,
+             (2*ba-j0)**2-3*r0*j0,ba-bc]
+    assert all(red(x,p) for x in nonzero)
+    Hq,Nq=red(h1h,p),red(nu,p)
+    sqr={}
+    for y in range(p):
+        sqr.setdefault(y*y%p,[]).append(y)
+    candidates=set()
+    for k in range(1,p):
+        if k in (j0%p,r0%p):
+            continue
+        w=(zz-k)%p
+        t=(F(w)-F(zz)+D(AA))%p
+        for s in range(1,p):
+            if s in (r0%p,k):
+                continue
+            if (DEL*k*pow(k-s,-1,p)+t*(k*pow(k-j0,-1,p)+r0*pow(s-r0,-1,p)))%p!=Hq:
+                continue
+            ds=(D(CC)-t)%p
+            xval=((4*ds-s**3)*pow(3*s,-1,p))%p
+            for uu in sqr.get(xval,[]):
+                u=(uu+s)*pow(2,-1,p)%p
+                v=(u-s)%p
+                bb=(zz,w)
+                d=(u,v)
+                raw=[abq(e,gg) for e,gg in [(AA,CC),(bb,d),(AA,bb),(CC,d)]]
+                if any(not B%p or not N%p for B,N in raw):
+                    continue
+                pv=[N*pow(B,-1,p)%p for B,N in raw]
+                if (pv[0]*pv[1]-Nq*pv[2]*pv[3])%p==0:
+                    candidates.add((w,u,v))
+    assert tuple(y%p for y in target[1:]) in candidates
+    field[p]={x[0] for x in candidates}
+assert field=={311:{61,129},107:{38,61},179:{27,52,61,72},139:{61}}
+q=target[0]
+q_read={w for w in range(q) if (F(w)-F(zz)+D(AA))%q==0}
+assert q_read=={61} and DEL%q
+support=range(1,438)
+assert [w for w in support if w%311 in field[311] and w%q in q_read]==[61]
+assert [w for w in support if w%311 in field[311] and w%107 in field[107]]==[61]
+assert (b[0]-b[1])*(dd[0]-dd[1])==270 and (b[0]-dd[0])*(b[1]-dd[1])==18252
+print("CRT recovered w=61 and exact matching products 270, 18252; no own-q mixed label read")
