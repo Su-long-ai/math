@@ -2,7 +2,7 @@
 
 **Branch:** \`research/c4-crossed-principal-jacobian-20261204\`  
 **Base:** main \`8e124039f34c5d2681c9b504c5bd59b1f1700ba1\`  
-**Status:** PROVED an exact clean simultaneous-principal rank witness. The unrestricted scalar eighth remains OPEN; the remaining exceptional branch is the principal-Jacobian rank-drop carrier.
+**Status:** PROVED an exact clean simultaneous-principal rank witness, including the actual native-level strengthening from codimension 4 to codimension 6. The unrestricted scalar eighth remains OPEN; the remaining exceptional branch is the principal-Jacobian rank-drop carrier.
 
 Main already proves that the two bare horizontal \(\mu\)-products have a genuinely two-dimensional image on the hollow \(C_4\) incidence variety. This note checks the stronger and directly relevant statement: the two **actual B09 principal equations** themselves are independent on a clean simultaneous-principal point.
 
@@ -400,3 +400,80 @@ The next exact target is now:
 No new projector, second character, or characteristic-zero exactification of a one-prime equality is used.
 
 **Main scalar eighth remains OPEN.**
+
+
+---
+
+## 9. Native-level strengthening: rank \(4\to6\)
+
+The ambient calculation above lets the common transition residue \(t_0\bmod p\) vary. On the actual bank-first native carrier one has
+\[
+p\mid t_0,
+\]
+so modulo the measuring prime every transition is individually same-score:
+\[
+\boxed{
+T_{02}=T_{13}=T_{03}=T_{12}=0.
+}
+\tag{21}
+\]
+
+Thus the correct native incidence system is
+\[
+\boxed{
+G_0=T_{02},\quad
+G_1=T_{13}-T_{02},\quad
+G_2=T_{03}-T_{02},\quad
+G_3=T_{12}-T_{02}.
+}
+\tag{22}
+\]
+
+At the same twelve-root witness (5)--(7),
+\[
+\boxed{
+\operatorname{rank}_{\mathbf F_{79}}
+D(G_0,G_1,G_2,G_3)=4,
+}
+\tag{23}
+\]
+while
+\[
+\boxed{
+\operatorname{rank}_{\mathbf F_{79}}
+D(G_0,G_1,G_2,G_3,\Pi_1,\Pi_2)=6.
+}
+\tag{24}
+\]
+
+A convenient native-incidence \(4\times4\) pivot minor uses columns
+\[
+(0,1,2,4)
+\]
+and has determinant
+\[
+\boxed{6\pmod{79}.}
+\tag{25}
+\]
+
+A convenient full \(6\times6\) pivot minor uses columns
+\[
+(0,1,2,3,4,5)
+\]
+and has determinant
+\[
+\boxed{43\pmod{79}.}
+\tag{26}
+\]
+
+Therefore the two literal principal equations remain independent **after the true native constraint \(t_0\equiv0\pmod p\) is imposed**.
+
+This is the version relevant to the bank-first \(p\mid t_0\) C4 carrier. The earlier \(3\to5\) statement should be read as the corresponding free-\(t_0\) ambient calculation.
+
+The exceptional locus to classify is therefore the saturated rank-drop carrier for the six-equation native system
+\[
+(G_0,G_1,G_2,G_3,\Pi_1,\Pi_2),
+\]
+not merely the ambient five-equation system.
+
+The regression has been strengthened accordingly.
