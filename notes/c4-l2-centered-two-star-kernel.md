@@ -854,3 +854,102 @@ The remaining difficulty is therefore no longer a conjectural scalar spectral ga
 > route the true four-star, switch-weighted, hollow physical count into the product/compression of the already-normalized centered scalar operator (P^circ) and the already-normalized centered Ceva operator, while preserving the actual score and root-role masks.
 
 This is strictly sharper than asking for an additional (n^{-1}) estimate on either side separately.
+
+
+---
+
+## 16. Double-centering has a four-term ledger; one cross term must not be skipped
+
+The phrase “double-centered contraction” must be interpreted literally.
+
+On the scalar two-star side,
+[
+C=C_{m prin}+C^circ,
+qquad
+C_{m prin}(t,u)=rac{S_tS_u}{S_0}.
+	ag{43}
+]
+
+On the normalized label side,
+[
+mathsf A_{m Ceva}
+=
+Pi_{m lab}
++
+mathsf A_{m Ceva}^circ,
+	ag{44}
+]
+where (Pi_{m lab}) is the trivial-representation projector and
+[
+|mathsf A_{m Ceva}^circ|le p^{-1}.
+]
+
+Any exact physical placement of the product has four contributions:
+[
+oxed{
+egin{array}{c|c}
+	ext{scalar} & 	ext{label}\ hline
+C_{m prin} & Pi_{m lab}\
+C^circ & Pi_{m lab}\
+C_{m prin} & mathsf A_{m Ceva}^circ\
+C^circ & mathsf A_{m Ceva}^circ
+end{array}
+}
+	ag{45}
+]
+
+The first two rows have **label-principal** output.  The existing exact
+score--Ceva factorization already pays the whole label-principal physical
+count at fifth scale before any scalar centering.  Therefore no new estimate
+is required for those two pieces.
+
+The last row is the desired genuinely double-centered term and is compatible
+with the norm product (42), once the physical axes are correctly placed.
+
+The third row,
+[
+oxed{
+C_{m prin}	imesmathsf A_{m Ceva}^circ,
+}
+	ag{46}
+]
+is a distinct normalization-sensitive cross term.
+
+It may be easier than the fully centered term because (C_{m prin}) is
+rank one in the two switch variables, but it is **not** automatically zero
+and is not paid merely by saying that the scalar principal direction has been
+identified.
+
+Thus a complete short-branch closure needs either:
+
+1. a direct target-scale bound for (46); or
+2. an operator placement in which the scalar rank-one projector commutes with
+   / is orthogonal to the centered Ceva output; or
+3. an exact physical inverse showing that a large (46) component lies on an
+   already-paid characteristic-zero carrier.
+
+This is the remaining principal/centered bookkeeping obligation.
+
+---
+
+## 17. Why the Singer diagnostic still supports this ledger
+
+In the perfect-difference model,
+[
+C^circ
+]
+is essentially identity scale, while
+[
+C_{m prin}
+]
+contains almost the whole (N)-sized two-star mass.
+
+Therefore a proof which controlled only
+[
+C^circ	imesmathsf A_{m Ceva}^circ
+]
+but ignored (46) could still leave the entire support-level Singer
+obstruction in the scalar-principal direction.
+
+The four-term ledger (45) is therefore not cosmetic: it is required by the
+known adversarial model.
