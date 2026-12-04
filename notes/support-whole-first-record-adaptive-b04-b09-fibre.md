@@ -87,3 +87,5 @@ including the triple-root limit. For \(S=0\) this requires \(H_0=g\) and the qua
  2R+S=3A,\quad S^2-3AS+3A^2+\kappa=0,\quad g=R^2(S-j).
 \]
 This is a bounded-degree finite locus of \(A\): on any component dominant over \(A\), a place over \(A=\infty\) gives \(S/A\) a root of \(X^2-3X+3\), neither zero nor 3. Then \(R\) and \(S\) have full pole order and \(R^2(S-j)\) cannot be the fixed \(g\). This proves the claimed \(O(1)\) exceptional actual \(A\)'s. Outside them the fixed-\(A\) relative field equality cuts a bounded-degree one-variable curve in finitely many points. This is a genuine forecast for already-defined physical labels, not the manufacture of a numerical label menu.
+
+The [formal Laurent regression](../experiments/support_whole_first_record_adaptive_b04_b09_fibre.py) checks the leading horizontal cubic coefficient and the pinned odd coefficient with both conjugate sheets retained.
