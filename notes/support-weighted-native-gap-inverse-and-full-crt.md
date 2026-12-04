@@ -50,3 +50,26 @@ There is also a subpower global copy bound with the original weights: choose eac
 The \(s/2\) good auxiliaries have product exceeding the complete physical \(q\)-interval for sufficiently large \(M\). Keeping the corresponding **actual comparison product residues** then recovers the hub's exact product by CRT. At each slot the true comparison can have a different exact product and a genuinely different ordinary residue. This gives full-height independent readings on the **same whole first quartet**, improving the shared-base-only formulation; it does not identify those readings as a one-sided function of \(F\). They are recorded from additional genuine counterparts. Counting or paying this extra sequence without losing the original excess is still needed.
 
 [Exact same-first regression](../experiments/support-weighted-native-gap-inverse-and-full-crt.mjs) has one full first quartet \((24,58;60,57)\), true old \(t=-212095\), a single signed raw- and score-private original bank at \(251\), and a hub plus six physically private actual counterparts at the same exact \(t\). Their respective auxiliary primes \(5,7,11,13,17,19\) have product \(1616615>2\cdot627^2\); each counterpart has different exact product and different ordinary residue, and CRT recovers the hub's exact product \(-106\). The finite case tests the native/private reading claims, not the asymptotic inverse-sieve lower.
+
+## 4. Power-size auxiliary primes and growing (almost full-row) avoidance menus
+
+There is no need to restrict the genuine auxiliary prime selection to polylogarithmic primes when a fixed-power scalar excess is given. Write \(\delta\) for the full corpus excess, choose
+\[
+0<\beta\le\min(\delta/16,1/16),\qquad
+P=\lfloor n^\beta\rfloor,\qquad
+K=\lfloor P/(\log(2M))^4\rfloor .
+\]
+Use the same fixed constants for permitted losses as in §§2–3. The weighted inverse statement continues to hold for the original rich \(W_F\ge n^{1+\delta/2}\) and this growing \(K\) in the interval \([P,2P]\).
+
+Indeed draw \(m=\lceil KP\rceil\) true weighted sample points instead of \(m=\lceil P\rceil\). Within any menu of at most \(Kp\) joint values carrying a fixed fraction of actual weight, at least half of that fraction lies in classes of mass \(\gg 1/(KP)\). Such classes are still hit with probability bounded away from zero. The same average over primes gives a sample list and a positive actual weight matching primes with product at least \(\exp(cP)\). The interpolant now has degree
+\[
+D=O(\sqrt{KP})=O(P/(\log(2M))^2)
+\]
+and logarithmic value \(O(D\log M)=o(P)\); hence it still vanishes **exactly** on that positive fraction. The potentially growing number of curve factors can genuinely be paid against this fixed-power excess: on degrees up to \(\lceil2C\rceil+1\), recover polynomial-height equations from the actual true gaps as in §1, and pay \(DnM^\epsilon\); on higher degrees, the affine curve estimate gives at most
+\[
+ D^4(1+\log M)n^{1/2}M^\epsilon
+\]
+weighted occurrences, since \(M^{1/d}\le n^{1/2}\) there. These two costs are \(n^{1+\beta+o(1)}+n^{1/2+4\beta+o(1)}=o(n^{1+\delta/2})\), after choosing the divisor exponent sufficiently small. No bound polynomial in the coefficients of the large-degree original interpolant is used. Thus even adaptive joint menus of order \(p^2/(\log M)^4\) do not capture a fixed fraction on a fixed positive fraction of the auxiliary primes in a rich original first-quartet cell.
+
+Repeat §3 with the same heavy product-cell threshold \(n^{1+\delta/4}\); the sum of light-cell weights is now \(O(Pn^{1+\delta/4})=o(W_F)\). The other two averaged deletions and the true root-private greedy comparison remain valid. One can now choose a single fixed number \(s>4C/\beta\) of auxiliary primes, selected from \([P,2P]\) without replacement. Any \(s/2\) good primes already give modulus \(>2M^2\) asymptotically. The good-slot pattern and the global helper load are bounded by fixed constants. In each good native product cell one may forbid any \(K=n^{\beta-o(1)}\) ordinary residue labels, or the corresponding number of prescribed relative gap ratios, possibly chosen using the previously exposed genuine companions; no synthetic ambient points enter. This is a near-full-sized **escape menu**, not a statement that the full joint distribution is Haar. It still does not pay for the resulting sequence of true comparison product readings after the first quartet.
+
