@@ -735,3 +735,159 @@ The next strict theorem should therefore classify simultaneous
 near-rank-one mixed B09/voltage matrices, rather than prove another averaged
 one-port estimate.  The already-proved cyclic modular rank-one escape is a
 natural candidate normal form for the exact-rank-one limit.
+
+
+---
+
+## 10. Critical rooted-book specialization: near-rank-one is a gauge tautology
+
+The near-rank-one conclusion above is useful only before one freezes enough
+physical coordinates to make the character phase separable.
+
+On the current critical fixed-center rooted book this warning is decisive.
+
+Fix one physical source chord \(c\) and let the decorated leaves be
+\[
+d_1,\ldots,d_K,
+\qquad
+g_i=(\zeta_i,\nu_i)\in
+G=\mathbf F_p\times\mathbf F_p^\times .
+\]
+
+For an oriented rooted return from leaf \(i\) to leaf \(j\), the genuine
+relative label is
+\[
+g_jg_i^{-1}.
+\]
+
+For every physical Fourier--Mellin character
+\[
+\omega=(\xi,\chi)\in\widehat G,
+\]
+\[
+\boxed{
+\omega(g_jg_i^{-1})
+=
+\omega(g_j)\overline{\omega(g_i)}.
+}
+\tag{47}
+\]
+
+Hence if the rooted walk coefficient factors as the genuine product of
+leaf amplitudes \(w_iw_j\), the complete rooted phase matrix is
+\[
+M_\omega(i,j)
+=
+w_iw_j\,
+\omega(g_j)\overline{\omega(g_i)}
+=
+v_\omega(j)\overline{v_\omega(i)}
+\tag{48}
+\]
+with
+\[
+v_\omega(i)=w_i\omega(g_i).
+\]
+
+Thus
+\[
+\boxed{\operatorname{rank}M_\omega=1}
+\tag{49}
+\]
+for **every** frequency, independently of the geometry or additive energy
+of the label set \(\{g_i\}\).
+
+This is exactly the diagonal-gauge/Schatten-invisibility mechanism already
+audited elsewhere on this branch.
+
+### Off-diagonal rooted returns
+
+Physical returns usually delete \(i=j\).  Then
+\[
+M_\omega^\circ
+=
+v_\omega v_\omega^*
+-
+\operatorname{diag}(w_i^2).
+\tag{50}
+\]
+
+On an equal-amplitude \(K\)-leaf block, \(w_i=\beta\),
+\(M_\omega^\circ\) is unitarily conjugate for every \(\omega\) to
+\[
+\beta^2(J-I).
+\]
+
+Its eigenvalues are
+\[
+\beta^2(K-1),\qquad
+-\beta^2\quad(K-1\text{ times}).
+\tag{51}
+\]
+
+Therefore
+\[
+\|M_\omega^\circ\|_{HS}^2
+=
+\beta^4K(K-1),
+\tag{52}
+\]
+and
+\[
+\|M_\omega^\circ\|_{S_4}^4
+=
+\beta^8\big((K-1)^4+(K-1)\big).
+\tag{53}
+\]
+
+Consequently
+\[
+\frac{\|M_\omega^\circ\|_{S_4}^4}
+{\|M_\omega^\circ\|_{HS}^4}
+=
+\frac{(K-1)^4+(K-1)}
+{K^2(K-1)^2}
+=
+1-O(K^{-1}).
+\tag{54}
+\]
+
+So a large complete rooted book is automatically near rank one at **all**
+physical frequencies.
+
+This remains compatible with a near-Sidon label set of size
+\(K\asymp |G|^{1/2}\).  Sidon dispersion concerns the multiplicities of
+the relative labels \(g_jg_i^{-1}\); equation (47) concerns the separability
+of one character evaluated on those labels.  The two facts do not conflict.
+
+### Consequence
+
+The simultaneous near-rank-one inverse from Sections 8--9 must **not** be
+used as a physical anti-Sidon theorem after fixing the source/center.
+
+In particular, the route
+\[
+\text{critical rooted book}
+\Longrightarrow
+\text{many near-rank-one modes}
+\Longrightarrow
+\text{non-Sidon label structure}
+\]
+is false.
+
+The only place where near-rank-one can still carry new information is a
+genuinely nonseparable operator in which the center/source remains mobile
+and the literal two-transition coefficient cannot be written as one
+relative group difference.
+
+This sharpens the surviving spectral target to:
+
+\[
+\boxed{
+\text{retain moving-center / full two-transition geometry before the
+character becomes a vertex gauge.}
+}
+\]
+
+That is precisely the regime singled out by the current main-integrator and
+adversarial-verifier frontiers.
