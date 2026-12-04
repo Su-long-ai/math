@@ -61,10 +61,17 @@ The source-\(\mu\) map
 \mathbb A^2_{M_1,M_2}
 \tag{2}
 \]
-has bounded physical fibres on the root-injective carrier by (1).
+must be interpreted in two different senses.
 
-Algebraically it is a generically finite bounded-degree map after deleting
-the standard denominator and discriminant divisors.
+On the **actual integer-root physical carrier**, (1) gives a subpower fibre
+for every realized pair \((M_1,M_2)\): global root injectivity recovers the
+source roots from their residues, then the resulting exact nonzero target
+scores have only \(M^{o(1)}\) integer chord lifts.
+
+Over the algebraic closure, however, a fixed cubic score row is still a
+curve.  Thus no generically-finite algebraic-map assertion is made or needed
+below.  We use algebraic projection only to bound the set of possible
+\((M_1,M_2)\)-values, and then use (1) separately for the physical fibre.
 
 ## 2. One crossed-principal equation
 
@@ -103,8 +110,9 @@ Let
 
 ## 3. Image dichotomy under a finite map
 
-Because \(\pi\) is finite of bounded degree on the live chart, every
-irreducible component \(Y\) of \(\mathscr P_1\) has one of two behaviours.
+For every irreducible component \(Y\) of the algebraic principal locus
+\(\mathscr P_1\), consider only the Zariski closure of its image under
+\(\pi\).  There are two behaviours.
 
 ### Non-dominating principal component
 
@@ -141,11 +149,14 @@ If
 \dim\overline{\pi(Y)}=2,
 \tag{7}
 \]
-then, because \(\pi|_Y\) is generically finite, \(Y\) itself is
-two-dimensional and the principal equation has failed to cut the source
-coordinate plane on this component.
+then the principal locus projects dominantly to the two-dimensional
+source-\(\mu\) coordinate plane.  We make no claim about the dimension of
+\(Y\) itself; target score-curve directions may still be present
+algebraically.
 
-This is the only exceptional branch.
+For the physical count this is exactly the exceptional branch: the single
+principal equation has supplied no algebraic restriction on the realized
+\((M_1,M_2)\)-support.
 
 Thus, for fixed \((t_0,h)\),
 \[
@@ -285,13 +296,11 @@ The pair
 \[
 (M_1,M_2)
 \]
-varies over a two-dimensional open set and determines the opposite source
-connector up to \(O_P(1)\).  Therefore
-\[
-\mathcal H_1\equiv1
-\]
-is an algebraic identity tying the target-horizontal B09 factor to the
-finite Kummer/lambda cover over the entire source-\(\mu\) plane.
+varies over a two-dimensional Zariski-dense support and determines the
+opposite source connector up to \(O_P(1)\) on the physical root-injective
+carrier.  Therefore the surviving principal relation ties the
+target-horizontal B09 factor to the Kummer/lambda data throughout a
+two-dimensional source-\(\mu\) projection.
 
 If both equations dominate, both target-horizontal factors are algebraically
 slaved in this way.
