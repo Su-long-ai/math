@@ -132,3 +132,52 @@ a higher valuation. The statement holds separately on any fixed
 finite list of exponents. It neither supplies a short class menu on the
 genuine excess nor confuses the matching-gap product with the
 shared scalar level itself. The unrestricted scalar eighth remains open.
+
+
+### Two true diagonal chords: one determinant powerclass now reads the missing two
+
+The two superlinear marked axes on the original array satisfy
+\[
+         t+h=G-J,\qquad GJ-IH=t h .
+\]
+For fixed complete actual opposite diagonal chords of scores \(G,J\),
+with \(G-J\ne0\), one exact \(d\)-powerclass of \(th\) already
+gives at most \(L\) possible true opposite completions. More generally
+one can prescribe the \(d\)-powerclass of \(t^a h^b\) for any fixed
+integer exponents \(a,b\) individually coprime to \(d\). In particular
+the literal score ratio \(t/h\) works for every fixed \(d\).
+Gauges determined by the already read diagonal may be absorbed
+into the class. These are the **exact cubic
+scores**, not the integer raw-gap matching products.
+
+Indeed \(g=\gcd(|t|,|h|)\) divides the already read nonzero \(G-J\).
+Divide by \(g\); the two quotients are relatively prime. For fixed
+\(g\), the prescribed class of \((t/g)^a(h/g)^b\) has a signed
+canonical power-free representative of polynomial height. Each prime
+in its support occurs in just one of the two quotients, and the
+nonzero valuation remainder there is determined by the appropriate
+inverse of \(a\) or \(b\) modulo \(d\). A prime not in its support
+can only occur to a \(d\)-multiple valuation. Thus the possible
+two power-free representatives \(\alpha,\beta\) in
+\(t/g=\alpha u^d,\ h/g=\beta v^d\) form a divisor-sized menu
+(allow both possible sign assignments when \(d\) is even).
+Then \(\alpha u^d+\beta v^d=(G-J)/g\ne0\) is the exact uniform
+binomial norm above. The answers read both \(t\) and \(h\), hence
+\(I,H\) and their true binary lifts. In particular an arbitrary
+per-diagonal menu of \(B\) classes costs \(\ll L Bn^4\), allowing
+\(B\le Ln\) at fifth scale. If an actual mark \(p\mid t,p\nmid h\)
+or \(Q\mid h,Q\nmid t\) has valuation not multiple of \(d\), its
+prime name already divides the supplied class representative;
+this extra observation is not needed for the fibre bound.
+
+If the diagonal scores coincide, there are only \(L n^2\) actual
+source diagonal pairs and, for each, at most \(Ln^2\) choices
+for the other diagonal (one true chord fixes the other's score).
+This entire case is already globally paid. The present terminal is
+compatible with the
+[ambient superlinear two-axis array](../notes/original-superlinear-two-axis-ambient-exactification.md),
+but the supplied \(p\mid t,Q\mid h\) alone do **not** give such
+an integer class or a short class menu. In fact the
+[fixed-diagonal growing fixture](support-fixed-diagonal-superlinear-prime-names.md)
+must spread over near-linearly many exact determinant classes
+by this uniform fibre bound.
