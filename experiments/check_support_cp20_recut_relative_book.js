@@ -134,5 +134,51 @@ function algebraChecks(){
  assert(sameGap>2000&&align>5000,"nonvacuous Laurent elimination checks");
  return {sameGap,align,maxSame,maxAlign};
 }
-function recutTest(){return {book:verifyRecut(),algebra:algebraChecks()};}
+
+function primitiveJet(){
+  let checks=0,zeros=0;
+  for(const p of [11,23,47,59,71,83,107]){
+    const {m,div}=field(p);
+    const E=(a,b=0)=>[m(a),m(b)], add=(x,y)=>E(x[0]+y[0],x[1]+y[1]), neg=x=>E(-x[0],-x[1]), sub=(x,y)=>add(x,neg(y));
+    const mul=(x,y)=>E(x[0]*y[0]-x[1]*y[1],x[0]*y[1]+x[1]*y[0]-x[1]*y[1]);
+    const R=E(0,1),I=E(1),IminusR=sub(I,R),eq=(x,y)=>x.join()===y.join();
+    function vd(x,y){
+      const adj=E(y[0]-y[1],-y[1]), norm=mul(y,adj);
+      assert(norm[1]===0&&norm[0]!==0,"quadratic extension inverse");
+      const z=mul(x,adj);return E(div(z[0],norm[0]),div(z[1],norm[0]));
+    }
+    function prod(f,g){return [mul(f[0],g[0]),add(mul(f[0],g[1]),mul(f[1],g[0]))];}
+    function quot(f,g){const u=vd(f[0],g[0]);return [u,vd(sub(f[1],mul(u,g[1])),g[0])];}
+    for(let q=1;q<=14;q++){
+      const x=m(2*q+3),y=m(q*q+1),j=m(x-y),C=m(x*x+x*y+y*y+q);
+      if(!j||!C)continue;
+      for(let X=0;X<p;X++)for(let Y=0;Y<p;Y++){
+        const J=m(X-Y);if(!J||J===j||m(X*X+X*Y+Y*Y+q)!==C)continue;
+        for(const t of [0,1,5,m(C+q),m(7*q-2),div(-C,2)]){
+          function theta(x,y,j){
+            const Qx=[I,E(x)],Qby=[mul(R,R),mul(R,E(y))];
+            const mm=[R,sub(mul(R,E(x)),E(y))];
+            const mqx=prod(mm,Qx);
+            const B=[sub(Qby[0],mqx[0]),sub(Qby[1],mqx[1])];
+            return prod(quot(Qx,B),[E(div(-C,j)),vd(E(t),IminusR)]);
+          }
+          const rel=quot(theta(x,y,j),theta(X,Y,J));
+          assert(eq(rel[0],E(div(J,j))),"primitive leading actual native theta ratio");
+          const c1=mul(IminusR,vd(rel[1],rel[0]));
+          const pred=E(m(-x+X+div(t*(J-j),C)),m(-x+X-y+Y));
+          assert(eq(c1,pred),"primitive first relative coefficient independently expanded");
+          if(eq(c1,E(0))){
+            assert(X===y&&Y===x,"vanishing primitive jet only source chord reversal");
+            zeros++;
+          }
+          checks++;
+        }
+      }
+    }
+  }
+  assert(checks>10000&&zeros>10,"nonvacuous primitive jet checks including reversals");
+  return {checks,zeros};
+}
+
+function recutTest(){return {book:verifyRecut(),algebra:algebraChecks(),primitiveJet:primitiveJet()};}
 if(typeof require!=="undefined"&&require.main===module)process.stdout.write(JSON.stringify(recutTest(),null,2)+"\n");

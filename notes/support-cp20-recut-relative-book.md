@@ -101,3 +101,37 @@ For the original unrefined CP20 matrix, retain the literal phases and simply wri
 Square this inequality and take the genuine complete Haar average: the **original** fourth moment and hence its original joint collision energy are \(O(K^7G^{-16})\) as well. This uses no comparison of individual old label bins to individual refined label bins. The same upper applies when restricting this *nonnegative frequency moment* to actual nonprincipal subbanks without renormalizing, but (8) is **not a nonprincipal lower**. A \(K^{-1}\) uniform density ceiling for the weighted label bins is still above the uniform \(1/[p(p-1)]\) density on the physical \(K\lesssim p\) ranges.
 
 The [regression](../experiments/check_support_cp20_recut_relative_book.js) uses thirteen disjoint actual positive cube records at \(p=167,t=73647\), 1,716 true candidate walks and 15,640 distinct-center common refined-boundary words. It checks 31,060 exact relative-recut score inversions, twenty original shared additive/Mellin evaluations before the weighted boundary square (including the original/companion-refined coefficient comparison), 3,700 equal-gap and 6,588 shared-head eliminant checks, and 1,520 real center pairs with a common old boundary but different companions, which must not be identified pointwise. It is a finite control, not a supplier of the unrestricted root-private book or a claim of final scalar closure.
+
+## 5. Stronger different-gap cut: genuine per-port averaged \(S_4\)
+
+At the same good primes \(p\equiv2\bmod3\), the candidate exceptional different-gap label (5) itself cannot occur for two non-reversed, different actual source chords. Indeed put \(C=G/j=G'/j'\ne0\) and let \(T=\lim_{r\to\infty}D/r\). Equation (3) shows \(T\in\mathbb F_p\). At a pole of \(r\), \(b/a\to\rho\) is a nontrivial cube root of unity and so is **not** in \(\mathbb F_p\). Boundedness of \(Q(a,b)\) improves the earlier slope approximation to
+\(b=\rho a+O(a^{-1})\), since in \(b=\rho a+\varepsilon\) the linear term \(a_0(1+2\rho)a\varepsilon\) cannot be balanced by \(\varepsilon^2=o(a\varepsilon)\).
+
+Rewrite (4) at this candidate:
+\[
+ \theta(c,d)=
+ \frac r C\,\frac{Q(a,x)}{Q(b,y)-mQ(a,x)}
+                  (D/r^2-C/j).
+\]
+Using \(m=\rho+(\rho x-y)/a+O(a^{-2})\), the first-order relative coefficient of
+\(Q(a,x)/(Q(b,y)-mQ(a,x))\) is
+\((\rho+1)(\rho\Delta x-\Delta y)/[\rho(\rho-1)a]\), where \(\Delta x=x-x'\), \(\Delta y=y-y'\). Indeed the linear coefficient of the denominator before division is \(a_0[(\rho+1)y-2\rho x]\), with quadratic coefficient \(a_0(\rho^2-\rho)\). The \((D/r^2-C/j)\)-ratio has first coefficient \(T(j'-j)/(Cr)\). After converting \(1/a=(1-\rho)/r+O(r^{-3})\), the total \(1/r\) coefficient of the ratio, following its nonzero constant \(j'/j\), is therefore
+\[
+ -\frac{\rho+1}{\rho}(\rho\Delta x-\Delta y)
+           +\frac{T(j'-j)}C
+ =-\Delta x-\rho(\Delta x+\Delta y)+\frac{T(j'-j)}C .
+\]
+Constancy would force \(\Delta x+\Delta y=0\) since the other terms are in \(\mathbb F_p\). Then the two chords have the same midpoint, and their equal \(Q(x,y)=C\) forces equality of their squared gaps. With \(j'\ne j\) this is precisely reversal of the actual chord. Raw injectivity makes a reversed residue chord an actual reversal, not a new distinct record with disjoint roots. Thus all different-gap fibres are bounded except the single reversed source chord. No simultaneous two-port alignment theorem is needed for this stronger prime-restricted proof of (8).
+
+It also gives the **actual one-port** averaged Schatten bound. Let \(X_{\xi,\chi}\) be one genuine coherent port matrix on actual chosen target chords and actual centers, with the same \(\zeta,\theta\) from (1), original coefficient \(a_e b_d=1/(N_eN_s)\) when chord \(d\) belongs to real outer record \(s\), and any prescribed physical mask or frequency-independent unit decoration. The original cross-code intermediate spaces \((e,0),(e,\sigma)\) are allowed: each physical edge is present once at the plain index and once at its actual \(\sigma\), so a four-edge Schatten expansion has only a fixed number of copies of each physical term. Write \(A_2=\sum_e a_e^2,\ A_4=\sum_e a_e^4,\ B_2=\sum_d b_d^2,\ B_\infty=\max_d|b_d|\). Then
+\[
+ \frac1{p(p-1)}\sum_{\xi,\chi}\|X_{\xi,\chi}\|_{S_4}^4
+ \ll A_2^2 B_2 B_\infty^2+A_4B_2^2.                       \tag{9}
+\]
+Here expansion and the single actual Haar orthogonality compare **two common target chords** \(d,d'\) at the same relative \((\zeta,\theta)\) for a fixed source pair. For a good source pair, reading \(d\) leaves \(O(1)\) choices of \(d'\) and costs \(B_2 B_\infty^2\). The repeated source, reversed source, and equal-gap exceptional source pairs form a graph of bounded degree in either direction by §2 and the preceding paragraph (the property of having a positive-dimensional fibre is symmetric). Their source weight sum is \(O(A_4)\) by \(a_e^2a_{e'}^2\le(a_e^4+a_{e'}^4)/2\), and their target weight is bounded by \(B_2^2\). This proves (9), including original nonuniform row weights without reusing \(N_e\) as a selectable phase tag. If several physical occurrences share a target chord, its column count must be charged before applying this ledger.
+
+On a true root-private dyadic \(K\)-book (9) is \(O(K^3G^{-8})\) on each port. This is also an independent route back to the joint fourth bound: for each actual \((\xi,\chi)\), \(\|X_{\xi,\chi}DY_{\xi,\chi}\|_{HS}^4\le\|X_{\xi,\chi}\|_{S_4}^4\|Y_{\xi,\chi}\|_{S_4}^4\). The first factor is always \(O(K^4G^{-8})\) by its genuine Hilbert–Schmidt bound, and (9) averaged on the other gives \(O(K^7G^{-16})\). This factorization uses the actual independent leaves and the same \((\xi,\chi)\), not an independently resampled second port.
+
+Outside a root-private source inventory but still at fixed exact \(t\), a prescribed directed source chord has \(M^{o(1)}\) complete center lifts by the exact opposite binary score bound on the ordinary clean sector. Thus bounded exceptional **chord** degree can alternatively be implemented with that subpower occurrence cost. The corresponding statement for a boundary that forgets many physical outer companions still requires a real merge/load bound; a factor of four in §4 was specific to the root-private outer book.
+
+The regression independently expands this primitive first jet in \(\mathbb F_p[\rho]/(\rho^2+\rho+1)\): all 31,092 trials agree, and each vanishing trial is the exact chord reversal, not a new clean source.
