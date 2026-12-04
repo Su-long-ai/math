@@ -1,0 +1,35 @@
+# Large common prime power in the ordinary and scalar defects of one actual quartet
+
+Write \(P\in\mathbf Z[X]\) for a fixed cubic, \(A\subset[-M,M]\), \(n=|A|\), \(f(X)=X^3+\kappa X\) for its depressed model. For an ordered quartet \(x,y;u,v\) define \(h=x+y-u-v\) and \(t=P(x)+P(y)-P(u)-P(v)\). Let \(R(t)\) count all quartets, \(E=\sum R(t)^2\), and \(U(t)\) count (as a union, not with prime multiplicity) quartets for which **some prime power** \(D=p^k\ge D_0\) divides **both \(h,t\)**. Put \(H=1+M/D_0,\ L=M^{o(1)}\), with \(M\ge2,\ 2\le D_0\le O_P(M)\). Then
+\[
+ \boxed{\|U\|_2\ll_P L\,[n^{3/2}H+n^2\sqrt H].}
+\]
+No second raw moment, common four-root residue or prescribed matching is assumed. One marked side against its unrestricted original partner costs at most the boxed quantity times \(\sqrt E\); two separately marked sides (their primes and powers may differ) cost at most its square. Thus for \(D_0\ge M/n\) the two-sided contribution is at most \(Ln^5\); if \(E\ge n^{5+\delta}\) the one-sided contribution is an \(Ln^{-\delta/2}\) fraction. At \(M\asymp n^2,D_0\asymp n^{1+2\beta}\), \(0<\beta<1/2\), the one-/two-side thresholds improve by at least \(n^{-\beta},n^{-2\beta}\) respectively (relative to \(n^{5/2}\sqrt E,n^5\)). As usual powers of \(n\) dominate \(L\) when height is polynomial in \(n\).
+
+**Pair-sum foliation.** Let \(B\) be any subset of the depressed root palette \(A'\cup -A'\), with \(A'=\{3a x+b:x\in A\}\) when \(P=ax^3+bx^2+cx+d\); \(\kappa=9ac-3b^2\). Its diameter is \(O_P(M)\). The transformed \(h,t\) are \(3a h,27a^2t\), respectively, so original divisibility persists, all counts inject and the constant coefficient drops out. Work now in these depressed coordinates. Delete pairs with binary score \(q=f(x)+f(y)=0\). For fixed \(D,r\) take the genuine pair catalogue \(V=\{(x,y)\in B^2:x+y\equiv r\bmod D,\ q\ne0\}\), \(S=|V|\), with two coordinates \(q\) and \(j=(x+y-r)/D\). The latter lies in an interval of length \(O_P(H)\). For the histogram \(R_V(t)=\#\{v,w\in V:q(v)-q(w)=t\}\),
+\[
+ \|R_V\|_2^2\ll L H S^2. \tag{1}
+\]
+Indeed write \(F(\alpha,\beta)=\sum_{v\in V} e(\alpha q(v)+\beta j(v))\). Decompose the fourth moment \(\int |F(\alpha,0)|^4\,d\alpha\) by all \(O_P(H)\) integer differences in \(j\); each coefficient of \(|F(\alpha,\beta)|^2 |F(\alpha,0)|^2\) is bounded in modulus after integration by its zero-frequency coefficient, by nonnegativity. The zero coefficient equals \(\sum_t C(t)R_V(t)\), with \(C(t)\) imposing equal exact sums \(x+y=u+v=s\). For \(t\ne0\),
+\[
+ t=3s(x-u)(x-v).
+\]
+Each factor is nonzero; the three factors recover \(x\) since \(2x=s+(x-u)+(x-v)\), and then all four roots. Thus \(C(t)\ll L\). As \(q\ne0\) implies \(s\ne0\), each pair has at most two equal-sum/equal-score partners; \(C(0)\le2S\). A prescribed nonzero value of \(q=(x+y)(x^2-xy+y^2+\kappa)\) admits at most \(L\) ordered pairs (choose the divisor \(x+y\), then solve a quadratic). Thus \(R_V(0)\ll LS\). This proves (1) since \(\sum_tR_V(t)=S^2\). Summing over disjoint catalogues \(r\bmod D\) by Minkowski gives norm \(\ll L\sqrt H\,|B|^2\) for all such pairs of nonzero-score pairs, provided \(D\mid h\), with no condition on \(t\).
+
+**Arithmetic split.** First work with \(t,h\ne0\) and \(p>3\), \(D\mid h,t\). Modulo \(D\) we have
+\[
+ 0\equiv t\equiv 3(x+y)(x-u)(x-v).
+\]
+If \(D\) divides either cross gap, the other cross gap in its matching is divisible by \(D\). If \(D\mid x+y\), also \(D\mid u+v\); orient the two chords as \((x,-y)\) and \((u,-v)\): the signed scalar is \([f(x)-f(-y)]-[f(u)-f(-v)]\). The three cases reduce to the original [two separately matched raw gaps](two-matched-chords-varying-moduli.md) on a palette of size at most \(2n\), giving norm \(\ll Ln^{3/2}H\) for their union when the two oriented chord scores are nonzero. This is a histogram bound, so we still pair with the *original* unrestricted \(\sqrt E\), not the symmetrized eighth moment.
+
+Otherwise at least two of \(x+y,x-u,x-v\) are multiples of \(p\). If both cross gaps are, all four roots already lie in one \(p\)-class. For \(p\mid (x+y),(x-u)\) use \((x,-v;u,-y)\); for \(p\mid(x+y),(x-v)\) use \((x,-u;v,-y)\). In either case all four transformed roots lie in one \(p\)-class, and *both* integer defects are exactly unchanged by the re-signing. Denote the size of each such bin in the symmetrized palette by \(m_{p,r}\). A one-element bin contributes only \(t=0\). For \(h\ne0\), necessarily \(p^k\le |h|=O_P(M)\). For each remaining \(p,k,r\), the pair-sum foliation (1) bounds the norm by \(L\sqrt H m_{p,r}^2\), using the **full** condition \(p^k\mid h\), not merely its first digit. Now
+\[
+ \sum_{p,r:m_{p,r}\ge2}m_{p,r}^2\ll L n^2
+\]
+by charging each ordered pair of distinct palette roots to the prime divisors of its **nonzero integer** difference. Each \(p\) has \(O_P(\log (2M))\) possible exponents. Minkowski proves the second term in the box. The finite primes \(2,3\) (one may set aside all primes dividing \(6a\)) obey the same second term: use (1) on the whole palette with \(D\mid h\) and sum at most logarithmically many \(k\) for each prime. No \(p\)-adic unit assumption on \(a\) is needed.
+
+**Exceptional histograms, counted once outside all modulus sums.** At \(t=0\) even the unrestricted histogram has \(R(0)\ll Ln^2\) by the binary-score divisor bound, since a zero binary score has \(O_P(n)\) representations (fix one root, solve a cubic). At \(t\ne0,h=0\) the exact three-factor formula gives \(O(L)\) first quartets per \(t\), total at most \(n^4\), hence norm \(O(Ln^2)\). In any of the finitely many orientations, one indicated binary score may vanish; then its pair has \(O_P(n)\) choices, the other pair has \(O(L)\) choices at prescribed \(t\ne0\), and the set of such \(t\) has cardinal \(O(n^2)\). This entire histogram has norm \(O(Ln^2)\). These bounds apply to both the matched and clustered branches even after signs or repeated roots. Including all exceptions proves the statement.
+
+**Scope.** This pays a property of one genuine original scalar quartet. It does not say that arbitrary \(t\) comes with \(p^k\mid h\) or that \(\gcd(h,t)\ge D_0\) has a prime-power factor at least \(D_0\). Nor does it turn six-root stationary input or Haar mass into a count in the original eight-root space. The stationary two-gap source already satisfies a stronger hypothesis and is not counted twice. Most valuable next supplier: retain one ordinary raw congruence and the shared *actual* scalar congruence on the original positive source, at prime-power scale \(M/n\); two raw Newton sums are not needed for this terminal.
+
+[Exact finite regression](../experiments/prime-power-ordinary-scalar-sieve.js). Both the three matched cases and the three genuinely non-full-gap cases occur. In the two fixtures the unrestricted eighths are 384660 and 1496293; the marked nonzero-\(h,t\) unions against the unrestricted partner give 31736 and 143912, and the squared marked unions give 31736 and 114268. These test the modular classification, signs, and actual ordered multiplicities, not the asymptotic inequality by extrapolation.
