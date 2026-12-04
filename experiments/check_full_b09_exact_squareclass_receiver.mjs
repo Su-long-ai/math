@@ -94,3 +94,42 @@ assert(good>0&&live>0&&alg>0);
 console.log("true t =",String(T),"matched source pairs =",good,"real targets =",targets.length);
 console.log("full literal relative values and weighted-fibre keys:",relative,"finite max at (a,h,[Q]) =",max);
 console.log("moving-denominator infinity coefficient checks:",alg);
+
+// A genuine old p|T full-projector collision, not merely one Legendre bit.
+const p=2281n;
+for(let i=2n;i*i<=p;i++)assert(p%i);
+assert.equal(T,32n*p);
+const src=sources[0], ref=sources[1], nativeTargets=[
+  [429n,505n,134n,374n],
+  [76n,75n,136n,137n]
+];
+const all=[...src.c,...src.c1,...ref.c,...ref.c1,...nativeTargets.flat()];
+assert.equal(new Set(all).size,16);
+const M=x=>((x%p)+p)%p;
+const signed=x=>{const r=M(x);return r<p-r?r:p-r;};
+assert.equal(new Set(all.map(x=>signed(f(x)))).size,16);
+assert(all.every(x=>M(f(x))));
+assert.equal(new Set(all.map(signed)).size,16);
+const inv=x=>{let a=M(x),b=p-2n,c=1n;assert(a);
+    while(b){if(b&1n)c=M(c*a);a=M(a*a);b>>=1n;}return c;};
+const red=a=>M(M(a[0])*inv(a[1]));
+const data=nativeTargets.map(([a,b,c,d])=>{
+ const o={a,b,c,d,D:f(a)-f(b)};
+ assert.equal(o.D-score([c,d]),T);
+ assert(M(o.D)&&M(o.D-T));
+ for(const s of [src,ref]){
+   assert(M(s.G)&&M(s.G1)&&M(s.G-o.D));
+   for(const [r,x,y] of [[s.c,a,b],[s.c1,c,d]]){
+     const [xx,yy]=r,j=xx-yy,g=x-y;
+     assert([j,g,j-g,f(x)-f(xx),f(y)-f(yy),
+        sw(r,x,y),j*Q(x,y)-g*Q(xx,yy)].every(v=>M(v)));
+   }
+ }
+ const u=phases(src,o),v=phases(ref,o);
+ return [sub(u.h,v.h),div(u.q,v.q)];
+});
+for(const [h,q] of data){assert.equal(red(h),1110n);assert.equal(red(q),1468n);}
+assert.notEqual(key(data[0][0]),key(data[1][0]));
+assert(!sameclass(data[0][1],data[1][1]));
+assert(data[0][1][0]<0n&&data[1][1][0]>0n);
+console.log("genuine old p=2281 shared full (H,Q) collision, exact H and [Q] both different");

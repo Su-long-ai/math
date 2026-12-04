@@ -109,3 +109,8 @@ This keeps the target-scale receiver bound while replacing full exact \(Q\) equa
 
 
 [Exact regression](../experiments/check_full_b09_exact_squareclass_receiver.mjs): use the genuine two-domino four-record bundle as sources at \(T=72992\) (both physical ports), and 200 fully distinct target records on that same exact level in \([2,90]\). It checks 2,072 live relative phase placements and 136 separate moving-denominator leading coefficient identities. The finite maximum at fixed \((a,h,[Q])\) is one in this experiment, not the asserted uniform bound.
+
+
+### Native-prime boundary: a true full-projector collision
+
+The same regression verifies one case where even **full** shared finite-field \((H,Q)\) agrees while both exact labels used here differ. At \(f=X^3-3X\) take prime \(p=2281\) and true \(T=72992=32p\), with source ports \(((38,22),(47,51))\) and \(((56,52),(39,46))\). The two independent targets are \(((429,505),(134,374))\) and \(((76,75),(136,137))\). All sixteen raw roots are distinct, the full signed raw and signed score dictionaries are injective mod \(p\), and all original port factors are live. Their native relative pair is exactly \((1110,1468)\) in both cases, but the exact additive values are \(-5110121556671/274940\) and \(2316203/5\). Their exact relative multiplicative values even have **opposite signs**, so their exact squareclasses are distinct. No old prime, roots, or weights have been replaced. This disproves the identity of the two projections on genuine original records; it is not a high-mass counterexample or a statement that no transfer can be obtained by additional arithmetic.
