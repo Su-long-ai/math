@@ -54,3 +54,21 @@ At every selected prime choose an allowed residue \(s\), then choose an integer 
 For fixed \(r,s\), the exact nonzero \(t_0\) is \(O(P^5)\) and has only \(O(1)\) prime divisors in \([2P,4P]\). Thus for each frozen \(r\) the many marks give \(\gg P/\log P\) distinct true parameters \(s\), and strict increase gives that many products on **each of the two original matching choices** for the opposite recut. This remains a linear read-order obstruction with all physical roots in the critical macro range. It imposes a fixed **nonzero** ordinary-defect difference and does not purport to survive a pruning of all bounded ordinary differences, or to provide a lower of order \(n^{5+\delta}\) under any old spectral weights. In particular it neither rules out a global \(O(n)\) product list nor turns the inherited \(p\) into a predictor given only \(U_1(r)\).
 
 [Executable regression](../experiments/support-all-macro-matching-product-mark-ambiguity.mjs) checks the two exact polynomial level identities, both distinct ordinary defects, the mod-\(17\) critical-value certificate, a fixed genuinely macro first quartet, and its actual marked opposite witnesses and four nonresonant products.
+
+## Height-preserving homogeneous upgrade: both products and the ordinary mismatch are macro-size
+
+The preceding version kept \(h_1-h_2\) fixed. The same construction can make it of order \(M\) without giving up critical height, signed privacy, or the one fixed entire first quartet. For **each** \(P\), put \(c=P\) and replace each root polynomial \(u_i(R)=a_iR^2+b_iR+d_i\) by
+\[
+\widetilde u_i(U)=c^2u_i(U/c)=a_iU^2+b_i cU+d_i c^2.
+\]
+Use \(U\in[1000P,1004P]\) on the first side and \(V\in[883P,907P]\) on the second. These are true integer roots. They still all lie in the *same* displayed dyadic interval: now their normalized parameters are in the fixed intervals \([1000,1004]\) and \([883,907]\), and the roots are scaled by \(P^2\). The ordinary defects are \(c^2h_i\), their difference is \(5040c^2\asymp M\), and the common exact recut score is \(c^6\Delta\asymp M^3\). The two old quartets' ordinary defects differ by this same nonzero macro quantity.
+
+In either shore the two true matching products are \(c^4 q_i(U/c)\asymp M^2\), and likewise at \(V/c\). They increase strictly: the unscaled polynomials are \(h^2R(R-1)\) and \(h^2[A^2(2R-1)^2-1]/4\). For \(R\ge 2\) each is larger than \([h(A^2-1)/(4A)]^2\) at the two displayed slopes. This verifies nonresonance everywhere in the fixed normalized windows, not by sending a normalized parameter to infinity. The integer receiver norm scales by \(c^6\). The relevant short gap has size of order \(M\), not a power-short gap on either matching.
+
+At every \(p\in[2P,4P]\), \(c=P\) is a unit. The new old mark curve
+\[
+c^6 F_1(U/c)-c^6 F_2(V/c)=0 \pmod p
+\]
+is exactly the old smooth quintic after scaling its two coordinates; all signed raw collision cuts and the inert score-private banks are preserved by multiplying the roots by the unit \(c^2\). Also \(p\nmid c^6\Delta\) and \(p\nmid c^2(h_1-h_2)\) away from the same fixed exceptions. Repeat the averaging over the same actual integer windows. The only new mark-count change is \(0<|t_0|\ll P^6\) in place of \(P^5\), still giving \(O(1)\) high prime factors per true pair. We again get \(\gg n\) possible fixed first quartets, each with \(\gg n/\log n\) physical targets with different exact products on **both** matchings and read-order ambiguity of the inherited prime. The entire palette may still be taken in the same dyadic window and \(M\asymp n^2\). In particular this version does not rest on a bounded ordinary difference or an unusually small recut level/product. The actual families are prescribed low-degree carriers, of size only \(O(n)\) per first quartet; the main arbitrary-input upper and any positive spectral transfer are unaffected.
+
+The regression runs both the original \(c=1\) and the new \(c=P\) construction on finite banks, checking actual integer roots, distinct ordinary defects, exact old nonzero carries, native signed privacy, and both receiver norms at their scaled height.
