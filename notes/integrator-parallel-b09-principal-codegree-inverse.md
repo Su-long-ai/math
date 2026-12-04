@@ -767,3 +767,111 @@ end{cases}
 
 There is no universal fixed-(D) holonomy-degenerate branch on the clean
 nonzero-score B09 chart.
+
+
+---
+
+## 13. In a fixed-power top-dyad excess, the support automatically has polynomial slack
+
+The top-dyad support threshold should be combined with the principal graph at
+the **contradiction scale**, not merely at the bare target scale.
+
+At
+[
+Uasymp n^2,qquad d=U/nasymp n,
+]
+the startup target is
+[
+n^3d^3asymp n^6.
+]
+
+Suppose a contradiction branch carries a fixed-power excess
+[
+mathfrak S_{m top}
+ge
+n^{6+delta-o(1)}
+	ag{31}
+]
+for some fixed (delta>0).
+
+There are at most
+[
+n^5
+]
+physical cubic increment words
+[
+mathbf D=(D_0,D_1,D_2).
+]
+For one word, the canonical startup count is at most
+[
+M^{o(1)}K(mathbf D),
+]
+where (K(mathbf D)) is its exact full-label support.
+
+Therefore all words with
+[
+K(mathbf D)le n^{1+delta/2}
+]
+contribute together at most
+[
+M^{o(1)}n^5n^{1+delta/2}
+=
+n^{6+delta/2+o(1)},
+	ag{32}
+]
+which is power-smaller than (31).
+
+Hence a fixed positive fraction of any (delta)-excess must lie on words
+satisfying
+[
+oxed{
+K(mathbf D)
+ge
+n^{1+delta/2-o(1)}.
+}
+	ag{33}
+]
+
+Apply the principal graph theorem to such a word.  Outside the exact
+two-way-correspondence branch,
+[
+rac{m_{m prin}}{K^2}
+ll
+M^{o(1)}sqrt{rac nK}
+le
+oxed{
+n^{-delta/4+o(1)}.
+}
+	ag{34}
+]
+
+Thus the generic B09-principal population on every excess-carrying top word
+has a genuine fixed-power deficit.
+
+This is the scale relevant to the usual contradiction scheme for
+[
+E_8(P,A)ll M^arepsilon n^5.
+]
+One does **not** need a uniform full (n^{-1}) principal-graph saving at the
+bare threshold (Kasymp n) in order to rule out a fixed (n^delta)
+excess.
+
+What remains before claiming closure is proof order / normalization:
+the (n^{-delta/4}) pair deficit must be inserted into the literal
+one-character centered Hilbert/TT* ledger before positive synthesis.  The
+combinatorial principal population itself is now power-small on the generic
+excess branch.
+
+Therefore the top-dyad inverse has sharpened to
+[
+oxed{
+delta	ext{-excess}
+Longrightarrow
+egin{cases}
+	ext{generic principal mass has }n^{-delta/4+o(1)}	ext{ deficit},\
+	ext{or}\
+	ext{a rich two-way dominant exact B09 correspondence occurs}.
+end{cases}
+}
+	ag{35}
+]
