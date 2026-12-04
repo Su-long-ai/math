@@ -1,5 +1,7 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**Original positive marks (current).** [Large prime divisors of the ordinary defects on both true rows](notes/original-both-ordinary-marks-and-shared-cubic-axis.md) can be supplied on the same original eight roots as a shared smaller cubic prime and a distinct large transverse cubic mark. The two ordinary primes need not agree and do not divide the shared cubic level on the private tail. Separately, [the original Fourier band at a superlinear cubic-native prime](notes/original-superlinear-first-band-and-two-prime-rings.md) supplies the old reciprocal rows and genuine two-prime rings. Neither result pays the cost of the prime names after a shorter prefix, or closes the scalar eighth.
+
 **New positive supplier:** [two superlinear actual prime axes and ambient CRT score isolation](notes/original-superlinear-two-axis-ambient-exactification.md). In a hypothetical fixed-power excess the same genuine eight-root records carry both primes, and two actual diagonal chords plus their prime names decode the opposite chords even below cubic height. The missing budget includes the two names when only the diagonal is exposed. The unrestricted scalar eighth remains **OPEN**.
 
 
