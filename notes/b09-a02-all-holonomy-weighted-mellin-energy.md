@@ -1,7 +1,7 @@
 # B09/A02 all-holonomy codegrees — weighted Mellin energy before positive collapse
 
 **Branch:** \`research/b09-a02-all-holonomy-mellin-energy-20261204\`  
-**Status:** PROVED uniform generic codegree for every prescribed B09 holonomy value, a bounded exceptional-value rank-one inverse, and a row-preserving weighted Mellin-energy bound. The unrestricted scalar eighth remains OPEN at the modular rank-one / centered scalar lower interface.
+**Status:** PROVED uniform all-holonomy codegrees on the genuinely generic physical branch, a rich modular rank-one common-neighbour inverse when that branch fails, and a row-preserving weighted Mellin-energy bound. The unrestricted scalar eighth remains OPEN at the modular rank-one / centered scalar lower interface.
 
 This checkpoint starts from the same-carrier root-injective hard dyad now proved on main.
 
@@ -213,7 +213,7 @@ This is stronger than treating the principal value \(1\) in isolation.
 
 ---
 
-## 5. Root-injective physical codegree for every nonexceptional value
+## 5. Correct global dichotomy: uniform physical codegree or a rich modular correspondence
 
 On the bank-first marked ladder we now have
 \[
@@ -221,18 +221,57 @@ On the bank-first marked ladder we now have
 \]
 for physical roots.
 
-For every nonexceptional \(\rho\), all live common-neighbour components have dimension at most one.  The corrected finite-field projection argument therefore gives
+Section 4 is a statement for **fixed reference transitions**.  The exceptional values for different reference pairs must not be unioned and declared globally \(O_P(1)\).
 
+The correct global formulation is instead physical.
+
+Fix a sufficiently large constant \(C_P\). Exactly one of the following holds.
+
+### Generic all-holonomy branch
+
+For every
+\[
+\rho\in\mathbf F_p^\times
+\]
+and every two distinct physical references,
 \[
 \boxed{
-\max_{e_1\ne e_2}
 |N_{G_\rho}(e_1)\cap N_{G_\rho}(e_2)|
-\ll_P n.
+\le C_P n.
 }
 \tag{10}
 \]
 
-The bound is uniform in \(\rho\).
+### Rich correspondence branch
+
+There exist
+\[
+(e_1,e_2,\rho)
+\]
+for which
+\[
+\boxed{
+|N_{G_\rho}(e_1)\cap N_{G_\rho}(e_2)|
+> C_P n.
+}
+\tag{11}
+\]
+
+Then the common-neighbour variety cannot be supported only on its dimension-\(\le1\) components, because root injectivity bounds those components by \(O_P(n)\).  Hence more than \(C_Pn\) actual physical candidate transitions lie on a dimension-two modular component.
+
+By Sections 3--4 that component satisfies the genuine rank-one relation
+\[
+\boxed{
+U(a)V(b)=w_1/w_2
+}
+\tag{12}
+\]
+and one constant holonomy value
+\[
+\mathcal R(a,b)=\rho.
+\]
+
+Thus failure of the uniform codegree theorem already supplies a **physically rich** modular correspondence; mere geometric existence of an unoccupied dimension-two component is not counted as an obstruction.
 
 No characteristic-zero exactification is used.
 
@@ -262,7 +301,64 @@ w_ew_f
 \]
 be the ordered weighted pair mass.
 
-The weighted codegree lemma gives
+On the generic all-holonomy branch, the following weighted codegree lemma applies.
+
+> **Weighted codegree lemma.** Let \(G\) be a simple graph with
+> \[
+> |N(u)\cap N(v)|\le L\qquad(u\ne v).
+> \]
+> For arbitrary nonnegative vertex weights \(w_v\), put
+> \[
+> W=\sum_vw_v,\qquad \beta=\max_vw_v,
+> \qquad
+> \mathcal P=\sum_{\{u,v\}\in E(G)}w_uw_v.
+> \]
+> Then
+> \[
+> \boxed{
+> \frac{2\mathcal P}{W^2}
+> \le
+> \frac\beta W+
+> \sqrt{\frac{L\beta}{W}}.
+> }
+> \tag{13}
+> \]
+
+For completeness, normalize
+\[
+p_v=w_v/W,\qquad r=\max_vp_v=\beta/W
+\]
+and let
+\[
+q_v=\sum_{u\in N(v)}p_u.
+\]
+The ordered weighted edge probability is
+\[
+S=\sum_vp_vq_v=2\mathcal P/W^2.
+\]
+Cauchy gives
+\[
+S^2\le\sum_vp_vq_v^2.
+\]
+After expanding by common neighbours, the diagonal part is at most
+\[
+rS,
+\]
+while the off-diagonal part is at most
+\[
+Lr.
+\]
+Hence
+\[
+S^2\le rS+Lr,
+\]
+so
+\[
+S\le r+\sqrt{Lr}.
+\]
+This proves the lemma.
+
+Apply it to \(G_\rho\), where \(L\ll_P n\). Since \(\mu(\rho)\) is the ordered weighted edge mass,
 \[
 \boxed{
 \frac{\mu(\rho)}{W^2}
@@ -271,14 +367,13 @@ R_\infty^{-1}
 +
 \sqrt{\frac{n}{R_\infty}}.
 }
-\tag{13}
+\tag{14}
 \]
 
 This is the exact weighted analogue of the unweighted
 \[
-K^{3/2}n^{1/2}
+K^{3/2}n^{1/2}.
 \]
-KST count.
 
 No dyadic replacement of \(1/N_g\) is required.
 
@@ -351,9 +446,9 @@ This performs the character operation **before** any positive collapse.
 
 ---
 
-## 8. Generic holonomy fibres give a direct Mellin-energy saving
+## 8. Uniform generic codegree gives a direct Mellin-energy saving
 
-Suppose first that all holonomy values carrying the selected pair mass are nonexceptional.
+Work on the generic all-holonomy branch (10).
 
 By (14),
 \[
@@ -485,53 +580,35 @@ If (24) fails, that failure is itself an original-weight heavy-transition invers
 
 ---
 
-## 10. Exceptional holonomy values are a bounded modular rank-one inverse
+## 10. Failure of the generic energy theorem is a rich physical rank-one inverse
 
-For fixed reference transitions, Section 4 gives only \(O_P(1)\) exceptional holonomy values.
+The all-holonomy Plancherel estimate requires the uniform physical codegree branch (10).
 
-Let
+If it fails, there is a concrete triple
 \[
-\mathcal E_{\rm hol}
-\subset\mathbf F_p^\times
+(e_1,e_2,\rho)
 \]
-be their union on the selected reference cell.
+with more than \(C_Pn\) **actual root-injective physical transitions** simultaneously satisfying the two prescribed-holonomy equations.
 
-Split
-\[
-C=C_{\rm gen}+C_{\rm exc}.
-\]
-
-The generic part obeys (21)--(22).
-
-If the exceptional fibres have small weighted mass,
-\[
-\sum_{\rho\in\mathcal E_{\rm hol}}\mu(\rho)
-\le
-\eta W^2,
-\]
-they contribute at most \(O(\eta W^4)\) to the Plancherel energy.
-
-Otherwise a positive fraction of the original weighted pair mass lies on a bounded family of modular surfaces satisfying
-
-\[
-U(a)V(b)=w_1/w_2
-\tag{26}
-\]
-together with a constant value of the rational function (7).
-
-Thus the exact inverse is:
-
+As proved in Section 5, those transitions lie on a dimension-two modular component satisfying
 \[
 \boxed{
-\text{large one-character ladder energy}
-\Longrightarrow
-\begin{cases}
-\text{small weighted effective support},\\
-\text{or a rich modular rank-one B09 correspondence.}
-\end{cases}
+U(a)V(b)=w_1/w_2,
+\qquad
+\mathcal R(a,b)=\rho.
 }
-\tag{27}
+\tag{28}
 \]
+
+So the inverse branch is not “some algebraic component exists somewhere.” It is a rich physical modular correspondence with more than one full root-set power of actual common neighbours.
+
+This is the exact downstream object to attack with:
+
+- inherited eight-gap private-prime separation;
+- a second independent native prime;
+- or a direct bounded-degree occupancy theorem on the root-injective carrier.
+
+There is no global claim that only \(O_P(1)\) holonomy values are exceptional across all reference pairs.
 
 No characteristic-zero carrier is inferred from one prime.
 
