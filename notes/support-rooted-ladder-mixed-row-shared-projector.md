@@ -92,4 +92,26 @@ with respective witness pairs
 \]
 Their literal carries are \(-2375290,-5150383\), both divisible by 173, while \(D=728,\ \Delta=-213731\) are both units. All 14 positive roots are signed raw/score injective on their own complete support. The original four marked rows are \(161,125,64,28\), with actual multiplicities \(2,3,3,4\). The shared three-coordinate integral aggregate is \((380114,19614,21726)\). The old checkerboard phase (quotient, recut voltage, graph voltage) is \((171,136,18)\pmod{173}\); the switch gives \((171,136,155)\). All denominators are live, and (3) really reads a nonzero integer. This is a genuine pair of rooted **two-edge paths**, not an assertion that these two paths already extend to a prescribed pair of private induced closed cycles or carry a large centered trace.
 
+## 6. Distinct actual cells can meet the shared projector without agreeing on the signed holonomy
+
+The relation is not limited algebraically to the same-cell permutation. Here is an off-diagonal **rooted** control at \(p=101\). Use \(P(x)=x^3\), common literal \(D=90909,\ \Delta=2402848\). In each row of this table the first two chords belong to the left path and the last two to the right path:
+\[
+\begin{array}{c|cc|cc}
+ & a&b&a'&b'\\\hline
+ {\rm A}&(116,179)&(131,185)&(112,147)&(193,207)\\
+ {\rm B}&(114,85)&(158,144)&(198,165)&(150,24)
+\end{array}
+\]
+The two actual graph paths for A are \((102,89,99)\), \((48,22,27)\); for B they are \((102,39,99)\), \((48,67,27)\). The old common **boundary** pairs are the same on corresponding shores, and the four middle roots are different. Across the two cells all sixteen witness roots are distinct; all 24 occupied true roots (including boundary and middles) are nonzero and signed raw/score-injective modulo the same old prime. In the full ambient support there is exactly one ordered representation for each of the eight nonzero witness scores in this oriented table. The four true old levels are \(-3818204,-1671651,1869308,3080096\). They are all nonzero multiples of 101 and are absent from the full actual difference set. The old rows in the four paths are \((12,3),(55,46),(70,61),(12,3)\); their literal \(N_g\)'s in this common 24-root support are \((9,7),(7,7),(7,9),(9,7)\). No one-to-one weight substitution is made between A and B.
+
+Their genuine aggregate codes reduce respectively to
+\[
+ (28,79,53),\qquad (28,70,93) \pmod {101}.
+\]
+So the actual shared \((\gamma,r,s)\) orthogonality retains the different-cell interaction at \(\lambda=17\): \(17\cdot70=79,\ 17^{-1}\cdot93=53\) in the same field. Both literal holonomies are live, but their quotient phase values are 64 and 42 respectively, a square and a nonsquare. The single quadratic character is therefore not a deterministic function of this common scaled aggregate class. This is not a claim that the full actual scalar selects \(\lambda=17\) or that these finite cells give an above-baseline lower. In particular they do **not** share exact old ancestor levels on their corresponding paths; their known boundary sharing is not sixteen new independent graph-anchor slots.
+
+The distinction is structural. With the actual two boundary pairs and \(D,\Delta\) fixed, if one fixes **both** old levels, (3) leaves only divisor-many fully private cells. Even if the common old level \(t\) is released but its difference \(t'-t\) remains fixed, (3) still fixes the middle pair up to divisor cost. On the same raw-injective first-prime dictionary with \(p\mid t,t'\), each of the four witnesses now has one prescribed score **residue**, because the actual graph ends are fixed. At most \(3n\) true choices of any one selected witness remain (choose its actual first root, use raw injectivity for the cubic mate), and its exact score fixes \(t\); the three remaining actual chord lifts are then divisor-thin. Thus this *released-\(t\) fixed-boundary* fibre has only \(O(nM^{o(1)})\) actual cells. The positive catalogue would have to release a further physical anchor or change a legally imposed modulus to meet a superlinear root-scale spectral threshold.
+
+There is also a limited same-slot uniqueness worth making explicit. Requiring the horizontal and vertical aggregate alignments to select the **same** physical slots amounts to choosing one head and one tail across every edge of the four-chord square. The two choices are exactly its checkerboard colouring and its complement, which keeps the same aggregate \(\Gamma\) and merely exchanges \(U,V\). The third perfect matching connects same-colour vertices and cannot share that slot selector. An additional equality involving that matching might occur for arithmetic reasons, but does not follow from relabelling the four actual chords. Thus the first genuine shared projection cannot be counted twice by invoking another formal matching.
+
 [Exact regression](../experiments/check_support_rooted_ladder_mixed_row_shared_projector.js). The unrestricted scalar eighth is still open.

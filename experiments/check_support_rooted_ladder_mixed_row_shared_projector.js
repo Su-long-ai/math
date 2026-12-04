@@ -88,6 +88,41 @@ function test() {
     for(let j=0;j<3;j++){F.testCell(chain[j],chain[j+1],cp[j],cp[j+1]);cells++;}
     gauge+=F.gauge();
   }
-  return {rooted:{t,tp,rows,populations:pz,onceWeightDenominator:String(wden),middleDifference:w,cell:c},openScoreCells:cells,mixedRowGaugeChecks:gauge};
+  const inter=(()=>{
+    const cells=[
+       [[[116,179],[131,185]],[[112,147],[193,207]]],
+       [[[114,85],[158,144]],[[198,165],[150,24]]]
+    ];
+    const path=[[102,89,99],[48,22,27],[102,39,99],[48,67,27]],
+      ts=[-3818204,-1671651,1869308,3080096];
+    const witness=cells.flat(3),S=[...new Set([...witness,...path.flat()])],F=setup(101,0,S);
+    const {P,red,mod,map,pop}=F;
+    check(new Set(witness).size===16&&S.length===24&&new Set(S.map(red)).size===24&&new Set(S.map(x=>red(P(x)))).size===24,'all cross-cell actual witness roots independent and signed-root clean');
+    const oldRows=[],oldPops=[];
+    for(let i=0;i<4;i++){
+      const [a,b]=cells.flat()[i],[X0,Y,X1]=path[i],t=ts[i];
+      check(t&&t%101===0&&!map.has(t),'four genuinely rooted old exact levels');
+      const s=F.f(a),z=F.f(b);
+      check(P(X0)-P(Y)+s===t&&P(X1)-P(Y)+z===t,'same true two-edge path, exact level');
+      check(map.get(s).length===1&&map.get(z).length===1,'unique full-support original score witnesses');
+      const rr=[mod(-s),mod(-z)],nn=rr.map(g=>pop.get(g));
+      oldRows.push(rr);oldPops.push(nn);
+    }
+    check(eq(oldRows.flat(),[12,3,55,46,70,61,12,3])&&eq(oldPops.flat(),[9,7,7,7,7,9,9,7]),'real common dictionary old reciprocal rows');
+    const out=cells.map(c=>F.testCell(...c.flat()));
+    check(out.every(h=>h.D===90909&&h.Delta===2402848),'fixed exact cross-physical levels');
+    const [A1,A2]=out.map(h=>h.aggregate.map(mod));
+    check(eq(A1,[28,79,53])&&eq(A2,[28,70,93])&&mod(17*A2[1])===A1[1]&&mod(6*A2[2])===A1[2]&&mod(17*6)===1,'actual distinct-cell shared aggregate support with common scaling 17');
+    const [h1,h2]=out.map(a=>a.old[0]),sq=new Set(Array.from({length:100},(_,i)=>mod((i+1)**2)));
+    check(h1===64&&h2===42&&sq.has(h1)&&!sq.has(h2),'genuine common aggregate with opposite old quadratic signs');
+    const shift=F.f(cells[1][0][0])-F.f(cells[0][0][0]), lifts=[];
+    for(let h=1;h**3<=shift;h++)if(shift%h===0){
+      const sa=(4*shift/h-h*h)/3, s=Math.sqrt(sa);
+      if(Number.isInteger(s)&&(s-h)%2===0&&s>h)lifts.push([(s+h)/2,(s-h)/2]);
+    }
+    check(shift===5041862&&lifts.length===0,'do not claim same exact old level at the common boundary of this fixture');
+    return {p:101,witnessRoots:16,roots:S.length,oldLevels:ts,oldRows,oldPops,codes:[A1,A2],lambda:17,signedHolonomies:[h1,h2],gauge:F.gauge()};
+  })();
+  return {rooted:{t,tp,rows,populations:pz,onceWeightDenominator:String(wden),middleDifference:w,cell:c},openScoreCells:cells,mixedRowGaugeChecks:gauge,distinctCells:inter};
 }
 if(typeof module!=='undefined'&&require.main===module) console.log(JSON.stringify(test(),null,2));
