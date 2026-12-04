@@ -330,3 +330,99 @@ The next useful resultant/Jacobian is only the one involving the two
 **target-horizontal** factors after this source inversion.
 
 **Main scalar eighth remains OPEN.**
+
+
+---
+
+## 8. One connector plus the two crossed source-mu values recovers the full C4 up to subpower multiplicity
+
+The inversion above can be combined with the exact original switch.
+
+Fix
+[
+t_0,
+qquad
+c_{01}=(a_0,a_1),
+qquad
+M_1,M_2.
+]
+
+By (8)--(13), the opposite matching connector
+[
+c_{23}=(a_2,a_3)
+]
+has only (O_P(1)) possibilities.
+
+Now put
+[
+h=P(a_1)-P(a_0).
+	ag{18}
+]
+The source connector (c_{02}=(a_0,a_2)) satisfies
+[
+P(a_2)-P(a_0)=h+r-t_0,
+]
+hence
+[
+oxed{
+r=P(a_2)-P(a_0)+t_0-h.
+}
+	ag{19}
+]
+Likewise
+[
+oxed{
+s=P(a_3)-P(a_0)+t_0-h.
+}
+	ag{20}
+]
+
+Therefore all six exact physical edge scores are determined:
+[
+oxed{
+h,quad h+r,quad h+s,quad r,quad s,quad s-r.
+}
+	ag{21}
+]
+
+The four target physical chords
+[
+e_{02},e_{03},e_{12},e_{13}
+]
+have respectively the fixed nonzero exact scores
+[
+h+r,quad h+s,quad r,quad s.
+]
+
+For a fixed nonzero cubic score, the true ordered physical chord fibre is
+(M^{o(1)}) by the standard binary cubic-difference divisor theorem.
+Consequently
+[
+oxed{
+(t_0,c_{01},M_1,M_2)
+Longrightarrow
+M^{o(1)}
+	ext{ complete twelve-root hollow C4 states}.
+}
+	ag{22}
+]
+
+All hollow/private/distinct-root conditions only delete completions.
+
+Since fixed exact nonzero (h) itself has only (M^{o(1)}) possible
+ordered connector lifts, one also has
+[
+oxed{
+(t_0,h,M_1,M_2)
+Longrightarrow
+M^{o(1)}
+	ext{ full C4 states}.
+}
+	ag{23}
+]
+
+Thus the source-horizontal pair ((M_1,M_2)), together with one ordinary
+exact connector score, is already a complete physical code for the short
+carrier.
+
+This should be used before introducing any further target-side raw labels.
