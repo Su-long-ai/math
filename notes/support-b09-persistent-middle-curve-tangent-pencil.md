@@ -170,7 +170,99 @@ For orientation, these statements suffice on some combinations, but not on every
 which is not identically zero if \(b_-\ne b_+\) and both \(\alpha_i\ne0\). If just one \(a_i=0\), levels of pole orders differ. If both vanish, compare the unequal two leading numerators of the simple \(t^{-1}\) poles; their nonconstant common part and different constants again yield nonzero directional determinant.
 - A nonrational finite-head boundary (matched cubic or primitive conjugate head) cannot be affine homologous to a rational-boundary finite tail, rational alias, or both-comparable finite-leading side: its first coordinate is not rational over \(z\). A nonrational opposite degree two versus degree three similarly cannot be homologous. This uses the actual degree of the normalized nonconstant functions, not distinct partial-score residues.
 
-The residual is a **true affine homothety of full two-dimensional normalized jet maps** on a finite one-reference cover, including all combinations not explicitly excluded above. In particular, same-anchor-constant high diagonals, combinations of rational boundaries, and special equal-offset paired finite heads still require control. There is no implication yet that every excess-carrying candidate's references avoid those covers. A valid next step is to force unequal raw anchor poles of the two jet maps on a single such cover, or to project the remaining equal-offset coefficient relations to a bounded-degree curve in two actual distinct candidate roots so the exact opposite scores can be read by divisors.
+The residual is a **true affine homothety of full two-dimensional normalized jet maps** on a finite one-reference cover, including all combinations not explicitly excluded above. In particular, same-anchor-constant high diagonals, combinations of rational boundaries, and some aliased finite-head pairs still require control (the matched/matched sector is proved in §6). There is no implication yet that every excess-carrying candidate's references avoid those covers. A valid next step is to force unequal raw anchor poles of the two jet maps on a single such cover, or to project the remaining equal-offset coefficient relations to a bounded-degree curve in two actual distinct candidate roots so the exact opposite scores can be read by divisors.
+
+
+## 6. The two matched-cubic finite-head branches cannot be homologous
+
+This is a further true component cut within §5, not a claim about the rational/conjugate aliases or same-constant large branches. The only additional removals below again have \(O(nL)\) **candidate-word** cost, not a factor charged after a reference-pair exposure.
+
+For a given leaf use \(X,Y\) for its base raw roots and \(Z=X_M\) for the base middle head. Write \(q=Q(z,Z)\), \(c=3j_i j_M/(2w_i)\), \(b=c f'(X)\) and
+\[
+G_X(z)=f(z)+b q-f(X).
+\]
+The boundary field is the irreducible cubic \(F(u,z)=0\) in §4. Its normalized leading vector is
+\[
+\left(\frac{B_0-b_i^0}{A_i(u)},\frac{C_i^\infty}{A_i(u)}\right),
+\quad
+A_i(u)=a_i+f'(Y)\frac{u+2X}{Q(u,X)} ,
+\]
+where \(b_i^0\) is the fixed middle tangent subtraction and \(C_i^\infty\) is the fixed leading score numerator. The first transverse score numerator is also constant, say \(\Gamma_i\), and the second is \(C_{2,i}(u)+C_{2,M}(z)\), as in §4.
+
+Suppose that both leaves have the matched cubic boundary and there is an affine homothety. If exactly one \(C_i^\infty\) is zero, the score coordinates on the boundary cannot agree affinely. If both are nonzero, eliminating the two normalized coordinates would make \(A_-(u)\) rational over \(\bar k(z)\), unless \(C_-^\infty=C_+^\infty\) and \(b_-^0=b_+^0\). Indeed, in the nonmatching case the substitution of the affine relation between the score components into that between the tangent components gives a nonzero affine function of \(B_0(z)\) times the first score coordinate equal to a rational function of \(z\). In the remaining equal-offset case the affine translation is zero (the boundary slopes are nonconstant), and \(A_+(v)\) is proportional to \(A_-(u)\). If both \(C_i^\infty\) are zero, the affine translation in the score coordinate is zero; unequal orders of its first nonzero transverse term are impossible. If both \(\Gamma_i\ne0\), comparison of the first transverse terms likewise gives proportionality of the two \(A_i\).
+
+Such proportionality itself pays the candidate. The cubic equation is
+\[
+(u-X-cq)Q(u,X)=f(z)-f(X).
+\]
+At \(z=\infty\) its one unramified branch has \(u=cq+X+O(z^{-1})\), and the other two Puiseux branches have \(u\sim\pm\sqrt{-z/c}\). The function \(H_X(u)=(u+2X)/Q(u,X)\) has the respective jets
+\[
+H_X(u)=\frac1{cq}-\frac{f(z)}{c^4 q^4}
+                  -\frac{f'(X)}{c^3 q^3}+O(z^{-7}),\qquad
+H_X(u)\sim\pm\sqrt{-c/z}.
+\]
+Because \(H_X\) is nonconstant of degree at most two, it generates the irreducible cubic subfield over \(\bar k(z)\). Proportionality of the \(A_i\) identifies those fields. Subtracting the finite limits at infinity and comparing the square of the ramified leading coefficient with the square of the unramified one gives \(c_+^3=c_-^3\). The unramified coefficient at order \(z^{-6}\) then gives \(f'(X_+)=\zeta^2 f'(X_-)\) for some \(\zeta^3=1\). For every actual outer head \(X_-\) there are boundedly many native \(X_+\), and the exact outer score displacement fixes the nonzero actual tail-score difference. This gives \(O(nL)\) true candidate words.
+
+It remains to consider \(C_i^\infty=\Gamma_i=0\) for both sides. Here there is a separate exact candidate exclusion.
+
+### A critical-value condition when \(G_X(Z)=0\)
+
+The condition \(G_X(Z)=0\) says \(b=(f(X)-f(Z))/f'(Z)\). Put \(R=f(Z)-f(X)\), \(g=Z-X\), \(k=W-Y\), \(T=d(M)-d(C_i)\), and \(S=f(W)-f(Y)=R-T\) for the **base** tails \(Y,W=Y_M\). Then
+\[
+\mu=\frac{S}{R}\frac{g}{k}-\frac{k}{g},\qquad
+\mathcal F=\frac{\varphi(C_i,M)}{(X-Y)(Z-W)}
+=\frac{Q(Z,W)/(Z-W)-Q(X,Y)/(X-Y)}{\mu}.
+\]
+The asserted \(G_X(Z)=0\) is precisely
+\[
+\mathcal F=\Lambda=-3 f'(X)f'(Z)/(2R).
+\]
+Also \(C_i^\infty=0\) is the vanishing of the derivative of \(\log\mathcal F\) on the tail score curve with heads fixed: its tangent is the simultaneous score lift on the two candidate chords. Thus \(\Lambda\) must be a critical value of \(\mathcal F\) on \(f(W)-f(Y)=R-T\) in its live chart.
+
+For fixed \(Z,T\) over \(\bar k\), no such critical locus dominates \(X\). Extend the valuation \(X\to\infty\) and consider the possible tail scales. Here \(\Lambda\) has scale \(X^{-1}\), as \(f'(Z)\ne0\).
+ 
+* On scaling \(Y=Xy,\ W=Xw\) with both limits finite, the leading curve is \(w^3-y^3=-1\), and (on its simple regular chart)
+\[
+\frac{\mathcal F}{X}\longrightarrow
+\frac{w(w-y)(1-y-w)}{(1-y)^2(1-w+y)} .
+\]
+This follows by canceling \(1+(w-y)\) in \(1-(w-y)^2\); the cancellation points themselves are checked below. Its allowed zeros with \(w=0,y\ne1\) are simple in \(w\). The other regular zeros satisfy \(1-y-w=0\), \(2y^2-y+2=0\); they are simple because the line meets the cubic transversely there in characteristic greater than five. Such zeros cannot carry a specializing critical point. Points with \(w-y=1\) are genuine poles of this leading phase. The excluded cancellation / zero-denominator points with finite normalized roots are \((y,w)=(0,-1)\) and \((1,0)\).
+* At \((0,-1)\) we have \(Y=o(X)\), \(W=-X+O((|Y|^3+1)/X^2)\) in valuation scale. Except when \(Y\to-Z\), the numerator of \(\mathcal F\) is asymptotic to \(-2(Y+Z)\), while \(\mu\) is asymptotic to \(-2(Y+Z)/X\) up to the harmless common sign. Thus the phase has order \(X\). If \(Y\to-Z\), the derivative along the tail curve with coordinate \(Y\) of
+\[
+Q(Z,W)/(Z-W)-Q(X,Y)/(X-Y)-\Lambda\mu
+\]
+tends to \(-2\): \(dW/dY=f'(Y)/f'(W)=O(X^{-2})\), the two normalized cofactors start as \(-W-2Z\) and \(X+2Y\), and \(d\mu/dY=O(X^{-1})\). Any live point solving the equation is therefore noncritical regardless how small \(\mu\) becomes.
+* At \((1,0)\), \(Y\sim X\) and \(W=o(X)\). If \(W\) diverges, \(X-Y\) is of order \(W^3/X^2\), \(\mu\) is of order \(W/X\), and the numerator of \(\mathcal F\) has order \(X^4/W^3\). The phase has order \(X^5/W^4\), too large. If \(W\) is finite with limit not \(Z\), its cofactor is bounded while the other grows at least as \(X^4\), again impossible. If \(W\to Z\) and \(T=0\), use the equal nonzero scores: the numerator contributions have order \(f'(Z)^2/d(M)\) and \(X^4/d(M)\), so cannot cancel. If \(T\ne0\) finite, \(X-Y\sim -T/(3X^2)\), giving the normalized leaf cofactor of order \(X^4\). The only possible cancellation requires \(Z-W\) of order \(X^{-4}\). In the coordinate \(W\), the middle cofactor derivative then has order \(X^8\), the leaf cofactor derivative at most \(X^4\) (as \(dY/dW=f'(W)/f'(Y)\) has order \(X^{-2}\)), and \(\Lambda\mu'\) smaller. The point is noncritical.
+* If the tails are faster than \(X\), primitive leading ratio again gives \(\mathcal F\) of order \(X\). At the faster diagonal put \(Y\sim W\): \(k\sim -X^3/(3Y^2)\), the normalized cofactor difference is asymptotic to \(2X\), and \(\mathcal F\) is of order \(X^3/Y^2\). Matching \(\Lambda\) forces \(Y\) of order \(X^2\). Its logarithmic derivative along the tail curve is \(-2/Y+o(Y^{-1})\), nonzero: \(dk/dY\sim -2k/Y\), the cofactor difference has relative derivative \(O(X/Y^2)\), and the neglected term in \(\mu\) is smaller by \(O(k^2/X^2)\).
+
+This covers the valuation extensions, including \(T=0\) in the field. Non-dominance and bounded-degree elimination give boundedly many possible \(X\) for each actual native \(Z\). The two true heads fix the nonzero exact complementary tail score, proving \(O(nL)\) candidate-word cost. No denominator has been counted at a zero phase.
+
+### Matching poles when \(C_i^\infty=\Gamma_i=0\)
+
+We may now discard \(G_X(Z)=0\) on either actual matched leaf. A triple root of \(G_X\) is graph-cheap by the quadratic coefficient comparison in §4. For a repeated root \(r\ne Z\), we may also discard the simultaneous \(F_u=F_z=0\) at \(u=X,z=r\). Indeed eliminating \(c\) gives
+\[
+f(r)=-2X^3-\kappa X-\kappa^2/(3X),\qquad
+q(r)^2+(f(X)-f(Z))q'(r)=0.
+\]
+For fixed \(Z\ne0\), a dominant \(X\to\infty\) branch would have \(r=\rho X+O(X^{-1})\), \(\rho^3=-2\); the leading \(X^4\) coefficient of the second relation cancels but the \(X^3\) coefficient is \(-3Z\ne0\). Hence this too gives bounded native \(X\) per \(Z\), then actual tail divisor lifts.
+
+Write \(F_i^0(z)=B_0(z)-b_i^0\) for the leading first-coordinate numerator and \(G_i^2=C_{2,i}(u_i)+C_{2,M}(z)\) for the first nonzero transverse score numerator. The affine homothety identities imply
+\[
+\frac{G_+^2}{F_+^0}
+=\frac{\lambda G_-^2}{\lambda F_-^0+\beta A_-(u_-)}
+\]
+for some constant tangent translation \(\beta\). At every root \(z_0\) of \(G_{X_-}\), consider the left boundary lift \(u_-=X_-\) (the boundary cubic is irreducible, so the identity holds on all such branches). The right side has a pole of at least the order of \(u_--X_-\)'s zero, since the numerator has the genuine simple \(u_-\)-pole and the denominator is regular there (\(z_0\ne Z,\ q(z_0)\ne0\)). Unless \(F_+^0\) can account for this order, the opposite numerator must also have a pole, forcing \(u_+=X_+\), hence \(G_{X_+}(z_0)=0\).
+
+The function \(F_+^0\) has form \(\beta_1+\pi(z+2Z)/q,\ \pi\ne0\). On roots of \(G_{X_-}\),
+\[
+q=\frac{f(X_-)-f(Z)}{z-Z+b},\qquad
+\frac{z+2Z}{q}=\frac{(z+2Z)(z-Z+b)}{f(X_-)-f(Z)}.
+\]
+Two distinct roots giving the same \(F_+^0\) value would therefore make the third root \(Z\), which was removed. A double zero of \(F_+^0\) at a repeated \(G_{X_-}\)-root would similarly force the remaining root \(Z\), either by differentiating the displayed identity or comparing the two quadratics. Thus among three distinct roots at most one is lost. At a double root with \(F_u\ne0\), \(u_--X_-\) has zero order two in \(z-r\), so a simple \(F_+^0\) zero does not lose it. The simultaneous singular case was paid above. In every case at least two distinct roots are forced to be common to the two \(G_X\)'s.
+
+But two distinct-head \(G_X\)'s share at most one distinct root: their difference is a scalar multiple of \(q\) plus a nonzero constant; if two roots have equal \(q\), they have sum \(-Z\), and their equal \(f\)-values then force their product \(Z^2+\kappa\). They would both satisfy \(q=0\), incompatible with the different native head scores. This contradiction pays the full matched/matched boundary sector after the explicitly stated \(O(nL)\) candidate deletions.
+
+This is genuinely a same-word arithmetic/geometry cut: the final small candidate sets use actual opposite tail-score divisors. It does **not** settle every combination of rational/primitive aliases or the remaining other boundary homotheties.
 
 ## Reproducibility
 
