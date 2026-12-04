@@ -97,3 +97,40 @@ for(const p of [7,13,19,31,43,61,67,73,101,103,109])for(const kappa of [0,-3,7])
   // fields may make a chosen finite-head matching score zero; the checks skip it.
   console.log(test(p,kappa));
 }
+
+for(const p of [7,11,13,17,19,31,43,61,101]) {
+  const red=x=>(x%p+p)%p, iv=t=>{for(let g=1;g<p;++g)if(red(t*g)===1)return g;throw new Error("zero denominator")};
+  let cuts=0,zeros=0,groots=0;
+  const eq=(a,b,m)=>{if(red(a-b))throw new Error(m);};
+  for(let y=0;y<p;++y)for(let w=0;w<p;++w)if(red(w*w*w-y*y*y+1)===0) {
+    const j=red(1-y), J=red(-w),d=red(1-y*y*y), k=red(w-y);
+    if(!j||!J||!k||!red(k*k-1))continue;
+    const mu=red(k-iv(k)),diff=red(d*(iv(J*J)-iv(j*j)));
+    const L=red(w*k*(1-y-w)*iv((1-y)*(1-y)*(1-k)));
+    eq(L*mu,diff,"critical-value homogeneous limit");
+    if(L===0) {
+      // Tangent to w^3-y^3=-1.
+      const dy=red(w*w),dw=red(y*y),dd=red(dw-dy);
+      const der=dw*k*(1-y-w)+w*dd*(1-y-w)-w*k*(dy+dw);
+      if(!red(der))throw new Error("non-simple matched critical-value zero");
+      ++zeros;
+    }
+    ++cuts;
+  }
+  for(const k of [0,-3,7])for(let Z=1;Z<=Math.min(7,p-1);++Z) {
+    const f=t=>red(t*t*t+k*t), q=v=>red(v*v+Z*v+Z*Z+k);
+    if(!q(Z))continue;
+    const roots=[];
+    for(let X=1;X<=Math.min(7,p-1);++X)if(f(X)!==f(Z))for(let b=1;b<=Math.min(7,p-1);++b)
+      roots.push({X,b,rs:Array.from({length:p},(_,i)=>i).filter(v=>red(f(v)+b*q(v)-f(X))===0)});
+    for(const {X,b,rs} of roots)for(let i=0;i<rs.length;++i)for(let j=i+1;j<rs.length;++j) {
+      const a=rs[i],v=rs[j];
+      if(!q(a)||!q(v))throw new Error("impossible head cofactor zero");
+      if(red((a+2*Z)*iv(q(a))-(v+2*Z)*iv(q(v)))===0 && !rs.includes(Z))throw new Error("shared cutoff root");
+      ++groots;
+    }
+    for(const L of roots)for(const R of roots)if(f(L.X)!==f(R.X))
+      if(L.rs.filter(v=>R.rs.includes(v)).length>1)throw new Error("two common cubic boundary roots");
+  }
+  console.log({p,criticalLimitChecks:cuts,simpleRegularZeros:zeros,boundaryRootPairs:groots});
+}
