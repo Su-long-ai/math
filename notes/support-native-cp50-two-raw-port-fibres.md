@@ -262,3 +262,90 @@ CP50 labels (49,63). The actual real pair and its signed
 raw/score distinctness are checked separately;
 the field-completed records are not relabelled as
 physical integer witnesses.
+
+
+## 6. Extra exact target score: bounded algebraic fibre, not just root scale
+
+If the **actual native first target chord score**
+\(D=f(s)-f(y)\ne0\) is genuinely fixed in addition
+to both raw phases, the target residue fibre is
+zero-dimensional, of bounded size: no exceptional
+\(D\)'s are needed on the clean chart.
+Both actual chords \((s,y),(u,v)\) now lie on the
+same fixed directed score curve \(C_D\).
+Suppose there were a live curve. At a pole of
+\(s\) (equivalently a pole of \(y\)), the horizontal
+\(A\) has pole order 1 for a primitive leading ratio,
+or pole order 3 for parallel raw heads. In fact
+\(Q(s,y)=D/(s-y)\) puts the ordinary determinant
+on its nonzero gap branch if \(y/s\) is primitive,
+and on its \(Q\)-term branch if parallel; the two
+switch orders are respectively 3 and 2. Thus the
+first relation \(A\Phi/D=c\ne0\) forces \(\Phi\)
+to vanish. This implies both \(u,v\) finite, since
+a pole of either would make the actual \(\Phi\)
+have pole 1 or 3 by the same exact calculation.
+Now \(P=\phi((r,z),(s,u))\) and
+\(T=\phi((x,w),(y,v))\) each have pole at least 3:
+their ordinary and head orders are 2 and 3 and their
+switched denominators have order at most 2
+when the respective tails are finite. A possible
+switch cancellation only raises the pole.
+But \(L=f(u)-f(s)\) has pole 3, so \(PT/L\)
+has a pole, contradicting the second fixed value.
+If instead \(s,y\) are constant and \(u,v\) vary,
+a pole of the latter contradicts fixed \(A\Phi/D\)
+directly. All four coordinates would be constant
+on a projective normalized live fibre curve.
+Bézout gives the bounded residue count, with the
+same original exact root lifts and weight cap as above.
+This is conditional on the actual \(D\) already
+being read; arbitrary \(D\)-provision is not inferred.
+
+## 7. Stronger physical projection for constant labels
+
+For the original constant labels in (2) the live
+receiver has **no component dominating \((s,y)\)**,
+not merely no component simultaneously dominating
+\((s,y),(s,v)\). Indeed in a putative source-dominant
+component, §§3–4 already show that \(v\) is constant
+on its geometric generic curve over \(k_0(s)\).
+At a \(y=Y\) pole, §4 forces \(u\sim aY\) with
+\(a^3=-1\). The forward \(\Phi\) then has leading
+\((z-w) f(u)/(w-v_0)\), and \(v_0=w\) is impossible
+because the switch order would drop below 2.
+With \(A\to(r-x)Q(s,r)\), the first equation in
+(2) gives the explicit nonconstant polynomial
+\[
+              v(s)=w-C Q(s,r),\qquad C\in k_0^\times.
+\]
+Hence the generic curve must be the entire plane cubic
+\(f(u)+f(y)=f(s)+f(v(s))\) over \(k_0(s)\), which
+is geometrically integral. Indeed its nonzero right
+side has pole order six at s-infinity; a linear
+component of such a plane cubic must have the form
+\(u=\lambda y+b\) with \(\lambda^3=-1\); its quadratic
+coefficient forces \(b=0\), inconsistent with
+a nonzero constant right side. There is no line
+at infinity.
+
+Choose an alternate \(u=\zeta\ne z\) with
+\(f(\zeta)=f(z)\). The \(\Phi\) head factor is zero,
+with switch unit because \(Q(v(s),w)\) is not identically
+zero. The three \(y\) roots have growth \(s^2\)
+at s-infinity, so \(A\)'s switch has nonzero
+dominant term \((s-r)Q(y,x)\) and no pole on
+the generic chosen branch. Also
+\(D=f(s)-f(y)=f(z)-f(v(s))\ne0\).
+Thus \(A\Phi/D=0\) on this locus of the **full**
+geometric generic curve, contradicting the fixed
+nonzero label. The projected actual partner
+chords therefore lie in a bounded-degree curve
+in their original source raw coordinates themselves.
+For a fixed \(s\) away from its bounded vertical
+components this gives boundedly many \(y\)'s,
+then the old exact divisor. Such vertical
+exceptions are not discarded under a source-head
+condition without a separate check. The assertion
+for arbitrary rational forecasts in §4 retains its
+original \((s,y)\)-or-\((s,v)\) projection form.
