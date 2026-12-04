@@ -53,3 +53,23 @@ actual pairs \((w_0,k)\), both of raw height \(O(M)\), before divisor-lifting th
 These statements give precise candidate exits at the actual graph-edge reading order. They do not manufacture an exact phase by reusing native \(H_1=H_2=1\). The [prefix obstruction](support-c4-fixed-transition-principal-squareclass.md) explains why the already-known modular equations alone do not impose such a score relation. The honest next problem is a strong exact/native phase supplier or arithmetic control of the divisor-thin integer witness subset, not another free second book.
 
 [Exact literal regression](../experiments/check_support_c4_exact_literal_lambda_forecast.js) (3a57e78e01eb0f82906236ba208316b1974d92d0) verifies 462,144 four-root transitions, the arithmetic divisor and discriminant identity, actual \(\Psi=\pm T\) cases, and the affine split identity.
+
+## 4. A stronger arithmetic receiver for the actual cofactor cross ratio
+
+Still fix one actual source anchor, and assume \(v=U(a)=3a^2+\kappa\ne0\). Regard its gap \(j\) as the raw variable, so \(U=j^2+u j+v\) for fixed \(u\) (equal to \(3a\) or \(-3a\) depending on the orientation), \(G=jU,\ D=jU+T\). The **actual** normalized source and target cofactors are \(C_s=G/j^2=U/j\) and \(C_t=D/k^2\).
+
+A bounded-degree, polynomial-height rational forecast \(C_t=f(C_s)\) gives **subpower actual partners for every such rational \(f\)**. To see this, take reduced numerator \(N\) and denominator \(M_0\), and homogenize both to \(e=\max(\deg N,\deg M_0)\):
+\[
+ A=j^e N(U/j),\qquad B=j^e M_0(U/j),\qquad k^2=D B/A.
+\]
+Both are polynomials and they are coprime: away from \(j=0\) this is reducedness of \(f\); at \(j=0\) one homogenized leading form is nonzero because \(U(0)=v\ne0\) and one has degree \(e\). Clear the fixed rational coefficients. Integer \(k^2\) and true \(k^2\mid D^2\) separately give a fixed nonzero resultant unless \(A\mid D\) and the residual numerator \(B(D/A)\) divides \(D^2\) as polynomials over \(\mathbf Q\). This is the same exact value-gcd cancellation as in §2: if either remaining divisor polynomial is nonconstant, its nonzero values divide a fixed nonzero resultant and hence give a subpower \(j\) menu. All actual evaluations being divided are nonzero.
+
+If \(\deg N<e\) then \(j\mid A\) but \(j\) does not divide \(D\), since \(D(0)=T\ne0\). Otherwise \(\deg A=2e\), so \(A\mid D\) forces \(e\le1\). The constant forecast is a fixed target normalized cofactor and is paid by the positive norm in §2. In the genuinely Möbius case \(A=a_0U+b_0j,\ B=c_0U+d_0j\) with \(a_0\ne0\) and \(a_0d_0-b_0c_0\ne0\). Modulo \(A\), the score is \(D\equiv T-(b_0/a_0)j^2\). If \(b_0=0\), divisibility is impossible; otherwise comparing linear and constant terms with \(A/a_0\) forces \(b_0/a_0=-u,\ T=uv\). Then \(D=(j+u)(j^2+v)\), \(A\) is proportional to \(j^2+v\), and the residual numerator is proportional to \((j+u)B\). Since \(B\) is coprime to \(A\), for it to divide \(D^2\) it must divide \((j+u)^2\). If \(c_0=0\) this contradicts \(j\nmid D\). Otherwise \(B\) is proportional to \((j+u)^2\), whose constant coefficient gives \(v=u^2\). Here \(u\ne0\) because \(T=uv\ne0\), so \(j+u\) is simple in \(D\), whereas the remaining numerator \((j+u)B\) has a triple factor there and cannot divide \(D^2\). All exceptional algebraic polynomial possibilities are thereby paid.
+
+On the **actual crossed principal pairing** \((c_{03},e_{03}),(c_{12},e_{12})\), freeze \(E_{02}\) and the full right entry as before. Denote the true normalized cofactors of those four actual chords by \(\alpha,\beta,C_s,C_t\), respectively. The determinant-only part of the old B09 holonomy is exactly
+\[
+ {\mathcal R}=
+ \frac{(\beta-\alpha)(C_t-C_s)}
+      {(C_s-\alpha)(C_t-\beta)} .
+\]
+This follows from \(j_iQ_j-j_jQ_i=j_i j_j(C_j-C_i)\) with all four gaps canceling. The literal full holonomy multiplies this by its original two switched horizontal factors divided by its two original one-step switched factors. If an **exact** scalar selector supplies a short menu for \(\mathcal R\) at this prefix, each value is one Möbius relation \(C_t=f(C_s)\). In the genuinely live \(\alpha\ne\beta\) chart the fractional-linear determinant is \((\beta-\alpha)^2(1-\mathcal R)\). At the degenerate value \(\mathcal R=1\) the equation instead factors as \((\beta-C_s)(C_t-\alpha)=0\), a constant normalized cofactor on one actual chord, also paid. Consequently a subpower exact menu for this actual determinant cross ratio would give the full \(M^{o(1)}n\) partners per \(E_{02}\) on this chart, without any trace-generator substitution. A unit native congruence for the full holonomy, whose switched factors still vary, is not such an exact menu.
