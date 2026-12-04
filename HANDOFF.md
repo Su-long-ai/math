@@ -1,4 +1,32 @@
-# Current main continuation — post-12:xx 2026-12-04
+# Current main continuation — corrected post-integration frontier
+
+**Main theorem OPEN. Read this block first.**
+
+### P0-A — short superwide C4 critical carrier only
+
+At the top dyad, generic two-principal C4 components are already fifth-scale.  Use the fixed-((t_0,h)) codimension-two theorem and the source-(mu)/three-scalar recovery.  Work only on components where the two principal equations fail to cut the ((M_1,M_2)) plane, equivalently the explicit characteristic-zero B09 Jacobian/rank-drop carrier (plus already-separated denominator/lambda charts).  A second native prime on the companion switch would be powerful, but the old transverse-prime Cauchy cannot be restricted to the hollow C4 graph without a new marked-completion theorem.
+
+### P0-B — supplier aggregation
+
+Keep the current finite-prime / exceptional-curve / exact-resultant split.  Local decoding is already sufficient.  The unresolved small-excess stationary branch is weighted positive extraction/aggregation, not modulus depth.
+
+### P0-C — long signed cross-word synthesis
+
+For every fixed cubic increment word the copy map is (M^{o(1)}) and the complete closed-chain Schur contraction is (M^{o(1)}n^{-1}).  This part is safe.
+
+Do **not** use the newer global edge-disjoint packing as a word-free closure.  It preserves almost all edge (L^1) mass but may retain only
+[
+M^{o(1)},rac{n^{2k}}{m^{2k-1}}
+]
+of the required multiplicative weighted cycle moment, which is a fixed-power loss on the long branch.  The correct global exits are:
+1. show a subpower number of cubic words carries a subpower fraction of the weighted cycle moment;
+2. construct a weighted fractional cycle packing with subpower per-edge (ell^2) load and subpower loss of cycle moment;
+3. prove the overlapping-cycle trace directly.
+
+### A4 broad branch
+
+Do not spend another round proving generic ((S,Z,Q)) fibres are finite.  That is known and, by the C08 exponent audit, insufficient by itself.  Any useful successor must improve the higher-order two-port/Schatten ledger or exploit a genuinely global arithmetic correlation of the broad fixed-outer family.
+
 
 **Main theorem OPEN. Read this block first.**
 
