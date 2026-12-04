@@ -1536,6 +1536,69 @@ does not prove the standalone unrestricted positive code inequality
 I_\ell(U)\ll M^{o(1)}n^3(U/n)^{2\ell-2}.
 \]
 
+
+### B34. The global partial-isometry packing can be made from true induced private necklaces
+
+Commit \`587f66944075fbdeba8b0c75e49c363ea8b1ca9a\`.
+
+On the paid-short-\(C_4\) branch, dyadically localize the original reciprocal
+row weights and run the private induced-cycle theorem **iteratively**.
+After selecting one true private \(C_{2k}\), delete only its working edges.
+The theorem may then be reapplied to the remaining working graph whenever it
+is still above threshold because:
+
+- ambient \((1-\epsilon,\tau)\)-sparsity belongs to the fixed full
+  \(\Gamma_t\), not to the working edge set;
+- deleting working edges cannot create a full-support arithmetic hole;
+- prechosen witness / true-edge-mark / ordinary-defect conflict degrees only
+  decrease;
+- one may rerun the almost-regular decomposition after every deletion.
+
+Since the stopping threshold is
+\[
+n^{1+1/k+o(1)}=o(n^{1+\delta-o(1)})
+\]
+for the fixed \(k>32/\delta\), the iteration covers
+\[
+m_0-o(m_0)
+\]
+edges of the retained dyadic block by pairwise edge-disjoint cycles.  Because
+all edge weights in that block are within a factor two,
+\[
+\boxed{
+\sum_{e\in E(\mathscr P_{\rm priv})}\frac1{N_{g(e)}}
+\ge
+M^{-o(1)}
+\sum_{e\in E(G^{(0)})}\frac1{N_{g(e)}}.
+}
+\]
+
+Every packed cycle remains:
+
+- induced in the **full original** score graph;
+- endpoint-private in actual integer witnesses;
+- equipped with both true translated root rosters;
+- full-support hollow at every off-cycle cross position;
+- on the same bank-first root/score-injective carrier;
+- weighted by the original \(1/N_g\).
+
+Therefore the position incidence maps for this true private-necklace packing
+are genuine partial isometries,
+\[
+\boxed{\|J_j\|\le1,}
+\]
+and the global cross-word chain-primary contraction
+\[
+\boxed{
+\|K_{\rm closed}^{\rm priv}\|
+\le M^{o(1)}n^{-1}
+}
+\]
+retains **all** data required by the original general-necklace task.
+
+Thus B33's signed replacement closure does not rely on dropping holes,
+translated rosters, physical roots or original weights.
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
