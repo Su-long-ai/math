@@ -82,3 +82,10 @@ additive–multiplicative operator.
 
 The arbitrary-set cubic scalar eighth bound and the
 positive-to-coherent-signed transfer remain open.
+
+
+[Exact BigInt regression](../experiments/check_support_checkerboard_exact_class.js)
+uses the original 29-root pure-cube fixture, extracts only its
+order-47 exact class support, and recovers the genuine transverse
+14813 and both true opposite chords by the actual decoder.
+The finite menu may include other candidates, as the theorem allows.
