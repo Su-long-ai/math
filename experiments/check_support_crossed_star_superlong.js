@@ -3,7 +3,7 @@
 const {field}=require("./check_support_shifted_native_gamma_shared_voltage.js");
 const assert=(v,m)=>{if(!v)throw Error(m);};
 function run(){
- let phases=0, equal=0, strict=0, anchors=0;
+ let phases=0, equal=0, strict=0, doubleTransparent=0, fractionalFirstOnly=0, anchors=0;
  for(const p of [13,19,31,37,43,61,67,73,79,97,103,127,157]){
  const {m,exp,div}=field(p);const C=x=>m(x)?new Map([[0,m(x)]]):new Map(), T=(j,x)=>m(x)?new Map([[j,m(x)]]):new Map();
  function put(w,j,x){const z=m((w.get(j)||0)+x);if(z)w.set(j,z);else w.delete(j);}
@@ -35,6 +35,25 @@ function run(){
     assert(pole(diff(quo(pa,norm),corr))< -e,"literal normalized phase agrees through first source correction");
     if(d>2*e){assert(pole(diff(quo(pa,norm),[C(1),C(1)]))< -e,"no source correction at z^-1 for strict size");strict++;}
     else {assert(pole(diff(quo(pa,norm),[C(1),C(1)]))===-e,"nonzero z^-1 source correction at equality");equal++;}
+    if(2*d>5*e){
+      assert(pole(diff(quo(pa,norm),[C(1),C(1)]))< -2*e,"strict long partner transparent through second jet");
+      doubleTransparent++;
+    }
+    if(d>2*e&&2*d<5*e){
+      assert(pole(diff(quo(pa,norm),corr))< -2*e,"fractional first long correction is the only term through second order");
+      fractionalFirstOnly++;
+    }
+    if(d===2*e){
+      if(rho===1){
+        const sec=[add(corr[0],add(scale(mul(gap,gap),div(1,4*(x-y)*(x-y))),T(-d,div(-(x+y),2)))),corr[1]];
+        assert(pole(diff(quo(pa,norm),sec))< -2*e,"parallel literal second jet");
+      } else {
+        const t2=T(-d,div(-(1+rho)*(y-rho*x),rho*(rho-1)));
+        assert(pole(diff(quo(pa,norm),[add(corr[0],mul(t2,corr[1])),corr[1]]))< -2*e,"primitive literal second jet");
+        const ell=m(y-rho*x),u=1-rho;
+        assert(q(x,y)===m(div(3*ell*ell,u*u)+kappa+div(3*(1+rho)*ell*(x-y),u*u)),"primitive rational source coefficient cancels r^2");
+      }
+    }
     phases++;
   }
   const i=x,k=y,j=m(7*t+5), z=T(1,1);
@@ -47,6 +66,6 @@ function run(){
  }
  }
  assert(phases>10000&&equal>2000&&strict>6000&&anchors>600,"nonvacuous cases");
- return {phases,equal,strict,anchors};
+ return {phases,equal,strict,doubleTransparent,fractionalFirstOnly,anchors};
 }
 if(typeof require!=="undefined"&&require.main===module)process.stdout.write(JSON.stringify(run(),null,2)+"\n");
