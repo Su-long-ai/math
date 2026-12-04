@@ -155,22 +155,32 @@ score has \(M^\epsilon\) cubic-difference lifts, and there
 are \(O(1+V)\) integer scores in the window. The long root
 condition precludes zero score in these nonempty windows.
 
-## 3. Direct count for the corresponding original short-score sector
+## 3. Scope on the sparse eighth-moment source
 
-In a true eighth-moment score rectangle with \(t=G-I=H-J\),
-allow, for each one actual \(G\)-chord, any interval of width
-\(O(V)\) for \(t\). Require the \(I\)-chord to be macro long
-as in (A), but do not require either chord of the opposite
-row to be macro long. For each \(G\)-chord the condition on
-\(I\) is exactly a score window as in (A). Once a true
-\((G,I)\) pair has been read, its exact \(t\) is fixed;
-there are at most \(M^\epsilon n^2\) opposite true
-\((H,J)\) lifts by reading one chord and then the exact
-binary score of the other. Standard zero-score rows can
-be put back at their usual separate cost. Therefore the
-entire specified sector costs \(M^\epsilon n^4\) times
-the minimum in (A), also with its divisor-attached marks.
-In particular at \(M=n^{2+o(1)}\), \(V=M\), this is
-\(n^{26/5+o(1)}\), not \(n^5\).
-Neither the forecast interval nor the macro-long carrier is
-claimed to cover arbitrary heavy levels.
+The improvement in (A) is for the **full integer lattice**. In the
+critical sparse regime \(n\asymp\sqrt M\) it is not a new improvement
+over the direct original-score decoder. In fact for any one fixed
+actual raw endpoint from \(A\), a score window of width \(V\ll M^2\)
+contains only \(O(1)\) choices for the other endpoint if that other
+endpoint lies in a positive macro range \(\asymp M\). This follows
+immediately from the real derivative \(f'(x)\asymp M^2\).
+Thus with either endpoint macro one has \(O(n)\) actual chords in
+such an interval, without a long-gap requirement. The other endpoint
+can be arbitrary in the original palette.
+
+On a true eighth-moment score rectangle with \(t=G-I=H-J\), allow
+for each one actual \(G\)-chord any interval of width \(O(M^2)\) for
+\(t\), and require one endpoint of the \(I\)-chord to be macro.
+Choose the source chord in at most \(n^2\) ways, then read one
+actual endpoint of the \(I\)-chord and recover the other within
+\(O(1)\) choices. This fixes \(t\); the opposite pair has at most
+\(M^\epsilon n^2\) true lifts (one whole chord free, the other's
+exact score fixed). The specified short-score sector already
+costs \(M^\epsilon n^5\), also with divisor-attached marks.
+The same argument applies to a predicted interval for the exact
+diagonal score sum \(G+J\) or the transverse difference \(G-H\).
+No approximate determinant is needed for these sparse conclusions.
+When \(n\) is larger than the lattice bound in (A), one may use
+the minimum of the two bounds at the level of each physical
+score-window lookup. Neither a short-interval forecast nor a
+macro carrier is supplied unconditionally on all excess levels.
