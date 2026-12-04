@@ -75,3 +75,25 @@ assert abs(coef[0]-len(allowed)/h)<1e-13
 assert all(abs(sum(coef[k]*e(k*r) for k in range(h))-(r in allowed))<1e-12 for r in range(h))
 print("true t,p,q",t,p,q,"12 exact rational quotients,",N,"native character checks")
 print("alternative genuinely non-divisor orientations",nondivisor)
+
+def HH(E,F):
+ (e,i),(c,d)=E,F
+ score=lambda u:u[0]**3-u[1]**3
+ j,k,r,s=e[0]-e[1],i[0]-i[1],c[0]-c[1],d[0]-d[1]
+ t3=score(e)-score(i);assert t3==score(c)-score(d)
+ D=score(e)-score(c)
+ return D*(Fr(r,j-r)+Fr(k,k-s))-t3*(Fr(k,j-k)+Fr(r,r-s))
+additive=0
+for i,j in product(range(4),repeat=2):
+ if i==j:continue
+ e,T=rows[i],rows[j]
+ row1, row2=((e[0],T[0]),(e[1],T[1])),((e[2],T[2]),(e[3],T[3]))
+ x,a,b,c=[y-z for y,z in zip(e,T)]
+ R,P,Q_=(f(e[m])-f(T[m]) for m in (0,1,2))
+ U,V_,d=x-a,x-b,x-a-b+c
+ AX=Fr(a,U)+Fr(c,U-d)
+ BX=Fr(b,V_)+Fr(c,V_-d)
+ assert HH(row1,row2)==(BX-AX)*R+AX*P-BX*Q_+P-Q_
+ assert lift(Fr(1,U)) and lift(Fr(1,V_)) and lift(Fr(1,U-d)) and lift(Fr(1,V_-d))
+ additive+=1
+print("same physical H3 additive difference convolutions",additive)
