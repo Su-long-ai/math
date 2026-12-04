@@ -269,3 +269,173 @@ The most exposed composition claim remains the short-(C_4) Ceva route:
 3. therefore the missing (n^{-1}) must be proved inside the **switch-weighted six-frequency contraction**, not inferred from PGL2 expansion or positivity.
 
 No scalar-eighth closure is claimed.
+
+
+---
+
+# Frontier refresh — 2026-12-04 10:xx Beijing, parallel-ladder stage
+
+## A2 parallel ladder: upper side
+
+**SURVIVES / REPAIRED**
+
+The branch-level support theorem
+[
+#{	ext{score-balanced rectangles}}le M^{o(1)}n^6
+]
+is correct.
+
+Its published substitution
+[
+alphale n^{-2+o(1)}
+]
+is not the true scalar square-root chord-leg normalization.
+
+The true leg is
+[
+alpha_{g,h}
+=
+[n(N_gN_h)^{1/4}]^{-1}.
+]
+
+Nevertheless the actual fixed cubic increment word supplies one exact horizontal increment (D), and the row-normalized fixed-(D) sum satisfies
+[
+sum_g
+rac{C_g(D)}
+{sqrt{N_gN_{g+ar D}}}
+le M^{o(1)}p.
+]
+
+Therefore
+[
+oxed{
+mathfrak T_D^{m abs}
+le M^{o(1)}p^2n^{-4}.
+}
+]
+
+On the current root-scale B09 prime (p=n^{1+o(1)}),
+[
+oxed{
+mathfrak T_D^{m abs}le n^{-2+o(1)}.
+}
+]
+
+So the ladder upper is target-scale for a correct reason.
+
+## A2 parallel ladder: principal B09 population
+
+Main's new common-neighbour/KST theorem survives:
+
+- generic principal graph:
+  [
+  e(G_{m prin})
+  ll
+  M^{o(1)}
+  (N^{3/2}n^{1/2}+N);
+  ]
+- super-KST population:
+  exact two-way dimension-2 B09 correspondence;
+- universal dimension-3 fixed-level degeneracy:
+  excluded.
+
+The verifier supplied the missing premise that the nonzero fixed-level threefold
+[
+P(z)-P(w)-P(x)+P(y)=D
+]
+is absolutely irreducible.
+
+**FOURIER GUARDRAIL**
+
+Sparse principal mass does not force a large nonprincipal character.
+
+For total holonomy mass (Omega) and principal mass (W_1),
+[
+sum_{chi
+e1}|S_chi|^2
+ge
+rac{((p-1)W_1-Omega)^2}{p-2},
+]
+sharply.
+
+The obstruction is the uniform baseline
+[
+W_1=Omega/(p-1).
+]
+
+Even (W_1=0) can leave every nonprincipal coefficient only
+[
+Omega/(p-2).
+]
+
+Thus the KST theorem is an inverse/structural theorem, not the missing signed lower.
+
+## A2 centered hard-level transfer
+
+Main's centered kernel
+[
+K^circ(t,t')
+=
+R_{t'-t}-R_tR_{t'}/R_0
+]
+is correctly typed and PSD as a Gram matrix.
+
+But hard-level positivity alone does not force a polynomial centered fraction.
+
+The exact interval multiplicity countermodel
+[
+r=1_{[1,N]},
+qquad
+mathcal T={1,ldots,T},
+quad Tll N
+]
+has
+[
+R_t=N-t=(1-o(1))R_0
+]
+for every hard level, while
+[
+mathcal C^circ/mathcal Casymp T/N	o0.
+]
+
+So any centered lower must use actual cubic/full-label/hole/B09 structure.
+
+## A2 deterministic voltage
+
+For the genuine ladder side voltage:
+
+- nonresonant fixed
+  [
+  (D,Delta,u,u',e,V)
+  ]
+  has only
+  [
+  O(n)
+  ]
+  physical ladders even without fixing the absolute score base (s);
+- resonance has at most two (e)-values for fixed
+  [
+  (D,Delta,u,u').
+  ]
+
+This is a real collision theorem.
+
+It is **not yet a projector**: the A2 shore chord (g_j) is not automatically the B04 two-port ordered graph boundary. Fixing the physical shore chord at subpower cost does not by itself create the C02/B04 common-boundary record word.
+
+## Exact current A2 gate
+
+The current top-scale route is therefore:
+
+[
+oxed{
+	ext{positive fixed-word parallel carrier}
+	o
+	ext{principal scalar part separately paid}
++
+	ext{centered signed fixed-}D	ext{ ladder placement}
+}
+]
+
+followed by the already-proved true-normalization upper.
+
+What is still missing is the **lower/placement**, not the upper exponent.
