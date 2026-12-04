@@ -1,457 +1,607 @@
-# Adversarial closure verifier — current four-route frontier after latest parallel catch-up
+# Adversarial closure verifier — current frontier after complete-projector / Hilbert upper closure
 
 **Branch:** \`research/adversarial-closure-latest-four-route-20261204\`  
-**Base main:** \`6f4ee8bbd60a533a17164ab74b234fac13d524a4\`  
+**Audited main:** \`6f4ee8bbd60a533a17164ab74b234fac13d524a4\`  
 **Scalar eighth:** **OPEN**
 
-This index reconciles the latest main with the parallel branches
+This checkpoint supersedes the earlier prime/secant-pricing frontier.
 
-- \`research/global-secant-code-pricing\`,
-- \`research/multi-prime-entropy-denominator\`,
-- \`research/incidence-closure-no-prime-menu\`,
-- \`research/spectral-signed-positive-transfer\`,
+The decisive change is that the latest parallel work has essentially closed the **upper** side:
 
-and records the adversarial corrections proved on this verifier branch.
+- complete-projector / canonical-secant full-valuation Haar has near-square-root operator strength with the exact original weights;
+- the tensor/covariance state has been type-corrected;
+- the all-\(\delta\) \(n^{-1}\) contraction is fully Hilbert-valued;
+- exact pair-code / prime-name entropy is therefore no longer the primary upper bottleneck.
 
-The common conclusion is now unusually sharp:
-
-\[
-\boxed{
-\text{all four routes have small local fibres;}
-\qquad
-\text{the remaining obstruction is a broad image on the same physical source.}
-}
-\]
-
-No further decoder by itself can close the estimate.
+The remaining proof problem is now predominantly a **source / observable / coherent-principal** problem.
 
 ---
 
-## 1. Global-pricing route
+## 1. Global pricing and multi-prime entropy: upper problem closed
 
-### Survives
-
-For the true two-row secant
+For one genuine pair,
 
 \[
-\sigma
+N_\lambda
 =
-\frac{Qd'-Q'd}{dd'(d-d')},
-\]
-
-the actual fixed-projection prime vector and \(\sigma\) determine one another up to subpower multiplicity.
-
-At one polynomial prime scale the verifier sharpens this to fixed multiplicity:
-
-\[
-\#\{\text{actual name vectors compatible with fixed }\sigma\}=O_J(1).
-\]
-
-Likewise the repeated-quadratic own-name vector is equivalent, up to subpower/fixed multiplicity, to the exact row ratio
-
-\[
-\rho=Q/d.
-\]
-
-Therefore the remaining global code is the **exact rational direction**, not the prime names.
-
-The parallel pricing branch also proves:
-
-- any menu of at most \(n\) exact secants per exact level is globally \(M^{o(1)}n^5\);
-- taking the \(n\) heaviest secants leaves only a diffuse tail;
-- multiplicatively close reduced row denominators are globally paid by the critical GCD-matrix estimate.
-
-### Adversarial obstruction
-
-The exact line receiver gives
-
-\[
-|\Sigma(R)|
-\ge
-\frac{\deg(R)}{M^{o(1)}}.
-\]
-
-Hence a dense hard roster is forced to be secant-broad.  A short-menu theorem for the entire hard branch is not merely missing; it is incompatible with the receiver.
-
-### Current residual
-
-A diffuse exact-secant population with a directed fresh denominator quotient that cannot be absorbed by the already-paid GCD-close sector.
-
----
-
-## 2. Multi-prime / denominator entropy route
-
-### Survives
-
-For reduced row denominators \(w,w'\), the parallel entropy branch proves the exact p-adic law: if
-
-\[
-a=v_\ell(w),\qquad
-b=v_\ell(w'),\qquad
-c=v_\ell(d-d')
-\]
-
-and \(a\ne b\), then the reduced secant denominator \(z\) satisfies
-
-\[
-v_\ell(z)=\max(a,b)+c.
-\]
-
-Thus the full asymmetric denominator packet divides the true secant denominator.
-
-The directed quotient
-
-\[
-r_*(R\to R')
+D+\lambda C_1
 =
-\frac{|d'|}
-{\gcd(|d'|,2|t|w)}
+C_1(s+\lambda),
 \]
 
-is an even smaller sufficient code: fixed \(r_*\) leaves only \(M^{o(1)}n\) physical companions for a fixed anchor.
-
-A subpower previsible menu of such values therefore closes at fifth scale.
-
-### Adversarial obstruction 1: fresh names are not the existing CRT names
-
-The actual secant-projector primes are units on
+where
 
 \[
-dd'(d-d'),
+s=D/C_1.
 \]
 
-hence cannot supply denominator factors.
-
-### Adversarial obstruction 2: large quotient does not imply a large prime
-
-There are arithmetic packets with
+Any two distinct projector labels recover exactly
 
 \[
-r_*\asymp n^\varepsilon
+(C_1,s).
 \]
 
-made entirely from primes \(O(\log n)\).
+The complete projector tuple therefore has only two algebraic pair coordinates.
 
-Therefore the large-\(r_*\) residual must split into
-
-\[
-\boxed{
-\text{rough new-prime}
-\;|\;
-\text{deep prime-power}
-\;|\;
-\text{smooth many-prime}.
-}
-\]
-
-Only the first is automatically a prime-field incidence input.
-
-Very-smooth values supported on primes below \((\log n)^\alpha,\ \alpha<1\), form a subpower global menu and are already cheap.  The intermediate smooth and p-adic sectors remain live.
-
----
-
-## 3. Incidence route
-
-### Survives
-
-The parallel incidence branch proves a rigorous two-row saturation no-go.
-
-A generic fixed-\(t\) moment point set can carry \(U^{2-o(1)}\) different thin secant lines.  Characteristic-zero point-line incidence and the finite-field marked collisions are both sharp at that scale.
-
-Hence
+The newest Haar moment theorem gives
 
 \[
-\boxed{
-\text{pure two-row secant incidence cannot close the diffuse tail}.
-}
-\]
-
-A viable incidence theorem must reuse a physical carrier across at least three original records, or otherwise introduce a real global code bound.
-
-### Fresh-prime carrier
-
-If a genuine fresh prime satisfies
-
-\[
-r\mid d,\qquad r\nmid2t,
-\]
-
-then the true row satisfies
-
-\[
-d\equiv0,\qquad
-3ZQ\equiv2t\pmod r.
-\]
-
-For fixed \(r\), the vertical carrier has the unconditional support bound
-
-\[
-\boxed{
-\#\{R:r\mid d(R)\}
+\mathbb E
+\|K_{\boldsymbol\chi}\|_{S_{2k}}^{2k}
 \le
-n^{1+o(1)}(1+M/r).
-}
+L_k B^{k+1}\beta^{k-1},
 \]
 
-This is a valid incidence target.
-
-### Critical adversarial correction
-
-The modular hyperbola does **not** exactify by accumulating those same fresh primes.
-
-The exact Newton identity is
+and hence a mode of near-square-root size
 
 \[
-\boxed{
-2t-3ZQ=d\,\Phi.
-}
+\|K_{\boldsymbol\chi}\|
+\le
+L_\varepsilon
+\sqrt{B\beta}
+(B/\beta)^\varepsilon.
 \]
 
-Every fresh prime divides the left side only because it already divides \(d\).  The product of all same-row fresh primes is at most \(|d|\), so it can never beat the height of a nonzero \(d\Phi\).
+This uses the actual original row weights; no selected-name or dyadic-equal-weight substitution is needed.
 
-Thus the shortcut
+**Routing rule:** do not reopen prime-name menus, secant menus, denominator menus, or pairwise ST merely to improve this upper.
 
-\[
-\text{many fresh primes}
-\Longrightarrow
-2t=3ZQ\text{ exactly}
-\]
-
-is retracted and permanently blocked.
-
-### Current incidence P0
-
-Construct a **multi-record primitive determinant/resultant**
-
-\[
-J(E,F,G)
-\]
-
-such that the relevant recurrent modulus divides \(J\), but the primitive quotient of \(J\) is not identically swallowed by the already-known row factors \(d_E,d_F,d_G\).
-
-Only then can a cross-prime product force a new characteristic-zero carrier.
+The fresh-denominator arithmetic remains useful only as physical provenance for a stronger multi-record/source theorem.
 
 ---
 
-## 4. Spectral / signed-to-positive route
+## 2. Complete projector observables still do not determine native B09
 
-### Survives
+The verifier strengthened the earlier secant/B09 independence theorem.
 
-The newest spectral branch fixes the correct state space.
-
-For the genuine one-chain trace
-
-\[
-S(\chi)=\operatorname{tr}(T_\chi^k),
-\]
-
-the correct covariance object is
+At a genuine clean fixed-level fixture,
 
 \[
 \boxed{
+\operatorname{rank}d(C_1,s,H_{\rm B09})=3.
+}
+\]
+
+Since the complete projector tuple is algebraically equivalent to \((C_1,s)\),
+
+\[
+\boxed{
+\text{complete projector tuple}
+\not\Rightarrow
+\text{literal B09 observable}.
+}
+\]
+
+So retaining the common scale \(C_1\) does not repair the observable mismatch.
+
+A same-source extra physical equation or a source theorem bypassing deterministic recoding is necessary.
+
+Regression:
+
+\[
+\texttt{experiments/adversarial\_complete\_projector\_b09\_rank3.py}.
+\]
+
+---
+
+## 3. Row centering: large rows are automatically nonprincipal
+
+For one original score row \(g\), write
+
+\[
+N_g=|\mathcal R_g|
+\]
+
+and let
+
+\[
+\mathcal E_g(t)
+\]
+
+be the genuine fixed-level pair support.
+
+The exact fibre theorem gives
+
+\[
+m_g(t):=|\mathcal E_g(t)|
+\le
+L N_g.
+\]
+
+For any arbitrary Hilbert-valued continuation \(f\) supported on this physical level,
+
+\[
+\boxed{
+\frac{\|P_gf\|^2}{\|f\|^2}
+\le
+\frac{m_g(t)}{N_g^2}
+\le
+\frac{L}{N_g}.
+}
+\]
+
+Thus
+
+\[
+N_g\ge n^\eta
+\Longrightarrow
+\text{row-principal fraction}
+\le n^{-\eta+o(1)}.
+\]
+
+This is fully compatible with outer records, tensor factors, characters and carries.
+
+So a fixed-power coherent row-principal obstruction can survive only on tiny rows.
+
+---
+
+## 4. Tiny rows are a sharp obstruction
+
+The large-row theorem cannot simply be extrapolated.
+
+If
+
+\[
+N_g=1,
+\]
+
+then the row Hilbert space has one state and
+
+\[
+\boxed{
+P_g=I.
+}
+\]
+
+Every continuation vector on that row is 100% principal.
+
+Therefore many tiny rows can carry arbitrary Hilbert-valued coherent source mass.
+
+The unit-indicator absolute estimate
+
+\[
+\sum_g\|P_g1_{\mathcal E_g(t)}\|^2
+\le n^{-1+o(1)}
+\]
+
+is correct for literal unit coefficients, but cannot be reused as an arbitrary Hilbert continuation bound.
+
+**Global principal P0:** tiny-row one-state aggregation.
+
+Pair-code dispersion is irrelevant on the extremal one-state row.
+
+---
+
+## 5. Centered projector Haar lower is still too small automatically
+
+Even after exact row centering, projector-Haar orthogonality alone only forces the diagonal pair-code collision floor.
+
+For row weights \(b_E\), put
+
+\[
+B=\sum_Eb_E,
+\qquad
+C_2=\sum_Eb_E^2.
+\]
+
+The centered projector coefficient satisfies
+
+\[
+\mathbb E_\chi|F_\chi|^2
+\ge
+C_2^2-\sum_Eb_E^4.
+\]
+
+For a diffuse complete projector code this scale is sharp.
+
+In a \(U\)-row comparable-weight model,
+
+\[
+b_E=B/U,
+\]
+
+so the automatic Haar RMS is
+
+\[
+\boxed{
+B^2/U.
+}
+\]
+
+The newest operator upper permits
+
+\[
+\boxed{
+B^2/\sqrt U.
+}
+\]
+
+Thus the automatic source lower misses by
+
+\[
+\boxed{\sqrt U}.
+\]
+
+At \(U\asymp n^2\), the remaining factor is exactly \(n\).
+
+So
+
+\[
+\text{row centering}
++
+\text{Haar orthogonality}
+\]
+
+still does not manufacture the target-strength signed lower.
+
+---
+
+## 6. Spectral upper: type and normalization objections are largely removed
+
+The tensor-square correction gives
+
+\[
 |S(\chi)|^2
 =
 \operatorname{Tr}
 \left(
 (T_\chi\otimes\overline{T_\chi})^k
-\right).
-}
+\right)
 \]
 
-This keeps
+on genuine covariance atoms with exact product weights.
 
-- the exact \(b_eb_f\) covariance atom;
-- the exact \(B_CB_{C'}\) pair-cycle weight;
-- independent physical cycles \(C,C'\);
-- the original outer records;
-- the same native character;
-- gauge-invariant closed holonomy;
-- Gramization before absolute values.
+The all-\(\delta\) contraction is stable under arbitrary norm-one Hilbert decorations.
 
-The old normalization / copy / moment-order objection is therefore removed.
+The row-centered hard-level source can be kept through the full-frequency Gram.
 
-### Exact spectral obstruction
-
-Let \(W(z)\) be positive cycle mass at native holonomy \(z\in\mathbf F_p^\times\) and
+The remaining native lower obstruction is still near-full holonomy dispersion:
 
 \[
-R_{\rm cyc}
-=
-\frac{(\sum_zW(z))^2}{\sum_zW(z)^2}.
+R_{\rm cyc}\ge n^{1-o(1)}.
 \]
 
-Then
+Uniform holonomy is an exact abstract extremizer and kills every nonprincipal character.
+
+Therefore the spectral issue is no longer row-copy / moment-order / gauge normalization.  It is genuine source coherence.
+
+---
+
+## 7. Short-C4 finite-field route: moving-q hyperbola exactification is blocked
+
+For the two root-disjoint C4 rectangles,
 
 \[
-\sum_{\chi\ne1}|S(\chi)|^2
-=
-M^2
-\left(
-\frac{p-1}{R_{\rm cyc}}-1
-\right).
-\]
-
-Uniform holonomy
-
-\[
-W(z)=M/(p-1)
-\]
-
-gives
-
-\[
-S(\chi)=0
+\Delta_1=d_{23}-h,
 \qquad
-(\chi\ne1)
+\Delta_2=-(h+d_{23}).
 \]
 
-despite full positive pair-cycle mass \(M^2\).
+The crossed source-\(\mu\) identity is
 
-Thus correct tensorization does not itself produce a signed lower.
+\[
+M_1^2-M_2^2=-4d_{23}/h.
+\]
 
-### Live operator gate
+Hence exactly
 
-The raw tensor adjacency is not the all-\(\delta\) relation.  The shared full-frequency Gram must still be placed on the same covariance trace before absolute values and decomposed into the already-controlled all-\(\delta\) physical kernels.
+\[
+M_1^2-M_2^2+4
+=
+-4\Delta_1/h
+\]
 
-### Live arithmetic gate
+or
 
-Even after that placement, a near-full holonomy branch
+\[
+M_1^2-M_2^2-4
+=
+4\Delta_2/h.
+\]
+
+So a transverse prime
+
+\[
+q\mid\Delta_i
+\]
+
+forces the fixed-\(q\) hyperbola, but the congruence is inherited from the same exact factor \(\Delta_i\).
+
+The product of all such same-state q's is bounded by \(|\Delta_i|\).
+
+Therefore
 
 \[
 \boxed{
-R_{\rm cyc}\ge n^{1-o(1)}
+\text{many transverse }q
+\not\Rightarrow
+\text{characteristic-zero crossed-}\mu\text{ hyperbola}.
 }
 \]
 
-can survive.
+The previously proposed multi-\(q\) exactification exit is permanently blocked in that form.
 
-It must be paid arithmetically or linked to another same-source structural residual.
+Fixed-\(q\) hyperbola incidence remains valid.
 
 ---
 
-## 5. Unified adversarial picture
+## 8. Literal q-principality is the correct primitive second equation
 
-The surviving four-route state is:
+Unlike the crossed-\(\mu\) hyperbola, the literal B09 principal equation is not absorbed by the transverse increment.
+
+The verifier constructed a genuine pure-cube twelve-root hollow C4 with
+
+\[
+\Delta_1=0
+\]
+
+but
+
+\[
+H_{\rm B09}
+=
+-\frac{1036507437}{796843840}
+\ne1.
+\]
+
+Stronger still, on the actual hollow tangent space at this fixture,
 
 \[
 \boxed{
-\begin{array}{c|c}
-\text{route}&\text{broad residual}\\
-\hline
-\text{global pricing}
-&\text{diffuse exact rational secants}\\
-\text{entropy}
-&\text{diffuse fresh/asymmetric denominator packets}\\
-\text{incidence}
-&\text{many thin pair-dependent carriers}\\
-\text{spectral}
-&\text{near-uniform native cycle holonomy}
-\end{array}
+\operatorname{rank}
+d(\Delta_1,H_{\rm B09})
+=
+2.
 }
 \]
 
-Every individual label has a small fibre.
-
-No current theorem controls the simultaneous broadness of these labels on the **same original atoms**.
-
-This is now the central closure problem.
-
----
-
-## 6. Permanent no-go ledger
-
-Do not reuse any of the following shortcuts.
-
-1. **Decoder-to-menu**
-   \[
-   \text{names decode a row/secant}
-   \not\Rightarrow
-   \text{few names/secants}.
-   \]
-
-2. **Bank-size entropy**
-   after the exact rational object is fixed, only bounded/subpower many actual polynomial-scale prime names remain.
-
-3. **Dense-to-short-secants**
-   the exact receiver forces the opposite: dense hard rosters are secant-broad.
-
-4. **Large fresh quotient-to-large prime**
-   a polynomially large quotient may be smooth.
-
-5. **Fresh-prime CRT exactification**
-   the modular hyperbola congruence is absorbed by the exact factor \(d\).
-
-6. **Two-row incidence closure**
-   generic thin secants saturate point-line incidence.
-
-7. **Tensorization-to-signed lower**
-   uniform holonomy kills every nonprincipal character.
-
-8. **Local fibre-to-global image**
-   small fibres do not make the global code/holonomy image small.
-
-9. **Support-to-weight**
-   any conversion from physical support to scalar mass must keep original multiplicities or an explicit dyadic regularization.
-
-10. **Cross-space composition**
-    broad secants, denominator packets and B09 holonomy live in different projections; their savings cannot be multiplied without a same-atom intertwiner.
-
----
-
-## 7. Highest-value successors
-
-### P0 — primitive three-record determinant
-
-Retain a genuine base record \(E\) and two companions \(F,G\) **before** collapsing their secant codes.
-
-Use simultaneously:
-
-- the true secant data of \((E,F)\) and \((E,G)\);
-- any recurrent fresh divisor / fresh prime-power packet;
-- the separated transverse physical mark already present on the positive source.
-
-Eliminate only after forming the first determinant/resultant whose primitive part remains nonzero after dividing all forced factors from
+One tangent preserves every edge score and \(\Delta_1\) but has
 
 \[
-d_Ed_Fd_G.
+dH_{\rm B09}
+=
+-\frac{24102628528351}{5855208536320}
+\ne0.
 \]
 
-If its primitive part is nonzero, recurrent moduli can pay it by divisor attachment.  If it vanishes identically, its characteristic-zero zero set is the desired shared carrier.
-
-### P1 — same-source spectral/arithmetic inverse
-
-On the exact tensor pair-cycle covariance atoms, prove:
+A second lawful hollow tangent has
 
 \[
-R_{\rm cyc}\ge n^{1-o(1)}
+d\Delta_1=1.
 \]
 
-forces either
+Thus the same-\(q\) system
 
-- a recurrent fresh/asymmetric denominator carrier on a power fraction of the same mass; or
-- an exact rational-direction collision / characteristic-zero carrier already payable by the global-incidence ledger.
+\[
+q\mid\Delta_1,
+\qquad
+H_{\rm B09}\equiv1\pmod q
+\]
 
-Separate pigeonholes in unrelated projections do not suffice.
+passes the full hollow-C4 primitive-independence test.
 
-### P2 — smooth / p-adic fresh packet
+Regressions:
 
-After the very-smooth menu is removed, attack the remaining large \(r_*\) values with no polynomial-scale new prime by either
+- \`experiments/adversarial_hollow_c4_transverse_principal_primitive.py\`;
+- \`experiments/adversarial_hollow_c4_transverse_b09_rank2.py\`.
 
-- a p-adic prime-power incidence/lattice theorem;
-- a multiplicative inverse theorem;
-- or the P0 primitive multi-record determinant.
+**The algebraic second measurement has now been found.**
 
 ---
 
-## 8. Current verdict
+## 9. Short-C4 remaining gate is source supply / q retention
 
-The proof has advanced past the stage where another local decoder is likely to matter.
+The global two-native source is very strong:
 
-The two most exposed genuine mathematical gaps are now
+for almost every typical root-scale prime pair \((p,q)\), a hypothetical scalar excess supplies
+
+\[
+n^{3+\delta-o(1)}
+\]
+
+genuine positive rectangles with
+
+\[
+p\mid t,
+\qquad
+q\mid h,
+\]
+
+and all standard aliases/cross-divisibilities removed.
+
+But this theorem is proved on the full positive rectangle source.
+
+A restricted hollow-C4 edge family can in principle avoid same-\(q\) residue classes.  Density alone does not transfer the q mark after the hollow restriction.
+
+Therefore the live short-C4 gate is
 
 \[
 \boxed{
-\text{primitive multi-record arithmetic reuse}
+\text{restricted positive marked completion / q retention}.
+}
+\]
+
+Once q is retained:
+
+- nonprincipal q-B09 gives a genuine same-edge signed observable;
+- principal q-B09 gives the now-verified primitive rank-two pair
+  \[
+  (\Delta_i,H_{\rm B09}-1).
+  \]
+
+So the algebraic search for a second equation is no longer P0.
+
+---
+
+## 10. Tiny-row successor A: low-doubling core is not yet paid by itself
+
+The repository has a strong theorem:
+
+if a cubic eighth collision is supplemented by a genuine quadratic moment law and the underlying root set has doubling constant \(K\), then
+
+\[
+\int
+\left|
+\sum_{x\in A}
+e(\alpha P(x)+\beta Q(x))
+\right|^8
+\ll
+M^\eta K^{10}n^4.
+\]
+
+For \(K=M^{o(1)}\) this is an excellent fourth-power bound.
+
+But the theorem explicitly requires the additional quadratic equation.
+
+Without it, the translation kernel has a free square-defect coordinate and its fourth moment is too large at the required scale.
+
+Therefore
+
+\[
+\boxed{
+\text{low doubling}
+\not\Rightarrow
+\text{the existing quadratic--cubic cut applies automatically}.
+}
+\]
+
+A tiny-row inverse which outputs only a low-doubling cubic-score core must still supply a quadratic/potential law or a different scalar theorem.
+
+---
+
+## 11. Tiny-row successor B: aligned multicarry fans are structurally strong but arithmetically open
+
+The latest deterministic inverse upgrades a no-saving zero-curl source to polynomial root-private synchronized strips.
+
+The multicarry branch then yields a properly carry-coloured graph with a power-sized packing of bounded rainbow cycles.
+
+Every rainbow cycle has pairwise distinct exact carries
+
+\[
+D_1,\ldots,D_{2k}.
+\]
+
+Its exact alternating holonomy is
+
+\[
+\Omega
+=
+D_1-D_2+\cdots+D_{2k-1}-D_{2k}
+=
+pq\,m.
+\]
+
+The live branches are still:
+
+1. \(m\ne0\): nonzero exact holonomy;
+2. \(m=0\): genuine additive relation among pairwise distinct carries;
+3. parallel-boundary reuse with multiple carries.
+
+Carry-only phases telescope, so none is yet a scalar payment.
+
+Thus multicarry is a powerful inverse output, not a completed terminal.
+
+---
+
+## 12. Current permanent no-go ledger
+
+Do not reuse:
+
+1. decoder \(\Rightarrow\) short menu;
+2. bank size \(\Rightarrow\) independent name entropy;
+3. dense roster \(\Rightarrow\) few secants;
+4. large fresh quotient \(\Rightarrow\) polynomial-scale prime;
+5. fresh-divisor CRT exactification when all primes are absorbed by one row defect;
+6. two-row thin-carrier incidence as a global closure;
+7. correct tensorization \(\Rightarrow\) nonprincipal lower;
+8. local bounded fibre \(\Rightarrow\) small global image;
+9. complete projector tuple \(\Rightarrow\) B09 observable;
+10. row centering + Haar orthogonality \(\Rightarrow\) target-strength signed lower;
+11. transverse-q crossed-\(\mu\) hyperbola \(\Rightarrow\) multi-q characteristic-zero exactification;
+12. large-row principal suppression \(\Rightarrow\) tiny rows are cheap;
+13. low doubling \(\Rightarrow\) the quadratic--cubic theorem without an actual quadratic law.
+
+---
+
+## 13. Highest-value P0s now
+
+### P0-A — tiny-row one-state aggregation
+
+Aggregate many
+
+\[
+N_g<n^\eta
+\]
+
+rows before the principal square.
+
+Use real one-state coordinates:
+
+- row score;
+- C01 potential/cofactor;
+- exact carry;
+- low-doubling score structure;
+- multicarry fan / boundary data.
+
+Do not return to pair secants.
+
+### P0-B — restricted transverse-q supply on hollow C4
+
+Prove that a power-rich lawful hollow-C4 edge family retains a transverse root-scale mark
+
+\[
+q\mid\Delta_i
+\]
+
+on a target-scale subsource.
+
+The algebraic principal branch after this mark now has a verified rank-two same-q measurement.
+
+### P0-C — same-source centered lower
+
+On large rows, exploit the fact that almost all positive source norm is already centered.
+
+Either inject that source directly into the legal all-\(\delta\) Hilbert Gram, or prove a power excess above the diagonal projector-code / native-holonomy collision floors.
+
+---
+
+## 14. Current verdict
+
+The proof search has moved materially.
+
+The old question
+
+\[
+\text{“how do we globally price record-dependent prime/secant names?”}
+\]
+
+is no longer the main bottleneck.
+
+The live questions are now
+
+\[
+\boxed{
+\text{tiny-row one-state coherence}
 }
 \]
 
@@ -459,10 +609,10 @@ and
 
 \[
 \boxed{
-\text{same-source transfer between near-uniform holonomy and arithmetic broadness}.
+\text{same-source positive marked / centered transfer}.
 }
 \]
 
-Everything else above is either already paid, quantitatively compressed, or protected by an explicit countermodel/no-go.
+On the short-C4 side, the required primitive second finite-field equation has been found and rank-verified; only its positive q-supply / aggregation remains.
 
-No scalar-eighth closure is claimed.
+The unrestricted scalar eighth estimate remains OPEN.
