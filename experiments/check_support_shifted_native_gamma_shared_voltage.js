@@ -89,3 +89,5 @@ function test(){
   };
 }
 if(typeof require!=="undefined"&&require.main===module)process.stdout.write(JSON.stringify(test(),null,2)+"\n");
+
+if(typeof module!=="undefined")module.exports={field,test};
