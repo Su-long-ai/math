@@ -744,3 +744,279 @@ This formulation is compatible with the existing broad exact-translation,
 low-doubling, resultant, and conic-carrier tools: those tools can now be
 applied to a literal three-edge physical shift-energy rather than to an
 abstract operator norm.
+
+
+---
+
+## 14. Nonzero endpoint-shift fibres are subpower
+
+Fix one star edge position \(j\) and its Cayley label \(Z_j\).
+
+Consider two physical edge states
+
+\[
+e=(x,y),\qquad e'=(x',y')
+\]
+
+with the same retained label \(Z_j\), and define
+
+\[
+\Delta
+=
+P(y')-P(y).
+\tag{34}
+\]
+
+Assume first
+
+\[
+\Delta\ne0.
+\]
+
+The ordinary binary cubic difference theorem gives
+
+\[
+\boxed{
+\#\{(y,y')\in A^2:
+P(y')-P(y)=\Delta\}
+\le
+M^{o(1)}.
+}
+\tag{35}
+\]
+
+For the non-pure cubic, on the live Cayley chart
+
+\[
+Z_j=z(x)z(y),
+\]
+
+and the one-root Cayley map \(z\) is injective.  Thus fixed \(y,Z_j\)
+determines \(x\) uniquely on the chart:
+
+\[
+z(x)=Z_j z(y)^{-1}.
+\]
+
+The same holds for \(x'\).
+
+For the pure cube the retained label is
+
+\[
+W_j=x^{-1}+y^{-1},
+\]
+
+and fixed \(y,W_j\) likewise determines \(x\) uniquely away from the
+already-paid zero-root chart.
+
+Therefore
+
+\[
+\boxed{
+\#\{(e,e'):
+\ell(e)=\ell(e')=Z_j,\ 
+P(y')-P(y)=\Delta\}
+\le
+M^{o(1)}
+\qquad(\Delta\ne0).
+}
+\tag{36}
+\]
+
+This is a global physical fibre bound; the exact edge scores are allowed to
+vary.
+
+---
+
+## 15. A zero endpoint shift is exactly the same-base diagonal
+
+Now suppose
+
+\[
+\Delta=0.
+\]
+
+On the fixed positive monotone tail,
+
+\[
+P(y')=P(y)
+\Longrightarrow
+y'=y.
+\]
+
+Faithfulness of the Cayley/reciprocal label then gives
+
+\[
+x'=x.
+\]
+
+So the two physical edge states are identical and have the same exact edge
+score.
+
+For one star edge that score is \(h+\text{fixed offset}\). Hence
+
+\[
+\boxed{
+\Delta_j=0
+\Longrightarrow
+h'=h.
+}
+\tag{37}
+\]
+
+Conversely \(h=h'\) does not force the two bounded physical lifts to be
+identical, but fixed exact score and fixed label have only \(O_P(1)\) lifts.
+
+Therefore the union of all pairs in (31) for which at least one
+\(\Delta_j=0\) is exactly a bounded-multiplicity same-base diagonal.
+
+Since there are at most \(O(n^2)\) realized exact edge scores,
+
+\[
+\boxed{
+\#\{(\sigma,\sigma'):
+\ell_{\rm star}(\sigma)=\ell_{\rm star}(\sigma'),
+\ \exists j:\Delta_j=0\}
+\le
+M^{o(1)}n^2.
+}
+\tag{38}
+\]
+
+This is the critical diagonal which a centered proof must pay separately.
+
+---
+
+## 16. Off-diagonal star \(\mu^3\)-energy has an exact Hölder bound
+
+Restrict (31) to
+
+\[
+h\ne h'.
+\]
+
+By (37),
+
+\[
+\Delta_0,\Delta_1,\Delta_2\ne0.
+\]
+
+For unit-bounded physical coefficients, Hölder gives
+
+\[
+\begin{aligned}
+\mathcal E_{\rm star}^{\rm off}
+&\le
+\prod_{j=0}^2
+\left(
+\sum_{\sigma,\sigma':\,h\ne h'}
+\left(
+\frac{R_{\Delta_j}}{R_0}
+\right)^3
+\right)^{1/3}.
+\end{aligned}
+\tag{39}
+\]
+
+By (36), for each \(j\) every fixed nonzero \(\Delta_j\) occurs with only
+\(M^{o(1)}\) physical multiplicity. Hence
+
+\[
+\sum_{\sigma,\sigma':\,h\ne h'}
+R_{\Delta_j}^3
+\le
+M^{o(1)}
+\sum_{\Delta\ne0}R_\Delta^3.
+\]
+
+Thus
+
+\[
+\boxed{
+\mathcal E_{\rm star}^{\rm off}
+\le
+M^{o(1)}
+\frac{
+\sum_{\Delta\ne0}R_\Delta^3
+}{R_0^3}.
+}
+\tag{40}
+\]
+
+This is a genuine strict replacement for the abstract
+\(n^{1-o(1)}\)-norm synthesis on the off-diagonal star sector.
+
+Using
+
+\[
+\sum_\Delta R_\Delta^2=E_8(P,A)
+\]
+
+and
+
+\[
+R_\Delta\le R_0,
+\]
+
+we get
+
+\[
+\boxed{
+\mathcal E_{\rm star}^{\rm off}
+\le
+M^{o(1)}
+\frac{E_8(P,A)}{R_0^2}.
+}
+\tag{41}
+\]
+
+On the physical one-sign tail,
+
+\[
+R_0=n^{2+o(1)},
+\]
+
+so under a contradiction-scale hypothesis
+
+\[
+E_8(P,A)=n^{5+\delta+o(1)}
+\]
+
+the off-diagonal star energy is at most
+
+\[
+\boxed{
+n^{1+\delta+o(1)}.
+}
+\tag{42}
+\]
+
+The uncentered same-base diagonal from (38) is of order at most
+\(n^{2+o(1)}\), exactly one root power larger.
+
+---
+
+## 17. Structural consequence
+
+The former star-side \(n\)-loss is now localized to one literal sector:
+
+\[
+\boxed{
+h=h'.
+}
+\tag{43}
+\]
+
+Away from (43), the actual cubic endpoint arithmetic already supplies a
+strict power improvement through (40)--(42).
+
+Therefore the short C4 centered problem can be sharpened again.
+
+A successful final one-power contraction does **not** need a new global
+star Bessel theorem.  It only needs to show that the same-base diagonal
+(43) is precisely part of the scalar-principal / already-paid ledger, or
+that after the canonical scalar centering its residual contribution is
+subcritical.
+
+All genuinely off-diagonal base interactions are already controlled by the
+physical nonzero endpoint-shift fibre theorem.
