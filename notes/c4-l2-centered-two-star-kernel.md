@@ -417,3 +417,191 @@ A proof that centers only one side still permits the other normalization-forced 
 This target is compatible with the latest unified centered main frontier and, unlike an abstract score-support estimate, it already destroys the Singer no-go at the correct Hilbert level.
 
 **Main scalar theorem remains OPEN.**
+
+
+---
+
+## 9. Fourier form: the centered two-star kernel is a covariance on a triangle measure
+
+Let
+[
+widehat r(alpha)
+=
+sum_d r(d)e(alpha d)
+=
+|S(alpha)|^2,
+qquad
+S(alpha)=sum_{xin A}e(alpha P(x)).
+	ag{18}
+]
+
+Because (r(d)=r(-d)), (widehat r) is real and nonnegative.
+
+Fourier inversion in (1) gives
+[
+oxed{
+C(t,u)
+=
+int_{mathbb T^2}
+widehat r(alpha)
+widehat r(eta)
+widehat r(alpha-eta),
+e(-alpha t),
+e(+eta u),
+dalpha,deta.
+}
+	ag{19}
+]
+
+At (t=u=0), the right side is
+[
+S_0=sum_d r(d)^3.
+]
+Hence define the probability measure
+[
+oxed{
+d
+u(alpha,eta)
+=
+rac{
+|S(alpha)|^2
+|S(eta)|^2
+|S(alpha-eta)|^2
+}{S_0}
+,dalpha,deta.
+}
+	ag{20}
+]
+
+Then
+[
+oxed{
+rac{C(t,u)}{S_0}
+=
+mathbb E_
+u
+left[
+e(-alpha t),
+overline{e(-eta u)}
+ight].
+}
+	ag{21}
+]
+
+By symmetry of (
+u) in (alpha,eta),
+[
+a_t=rac{S_t}{S_0}
+=
+mathbb E_
+u e(-alpha t)
+=
+mathbb E_
+u e(-eta t).
+	ag{22}
+]
+
+Define the centered coordinate characters
+[
+psi_t^{(1)}(alpha,eta)
+=
+e(-alpha t)-a_t,
+]
+[
+psi_t^{(2)}(alpha,eta)
+=
+e(-eta t)-a_t.
+	ag{23}
+]
+
+Equation (5) is therefore exactly
+[
+oxed{
+rac{C^circ(t,u)}{S_0}
+=
+mathbb E_
+u
+left[
+psi_t^{(1)}
+overline{psi_u^{(2)}}
+ight].
+}
+	ag{24}
+]
+
+So the literal C4 two-star centered kernel is a centered cross-covariance under the **triangle spectral measure** (20).
+
+The positivity in (7) is already guaranteed by the physical Gram representation. Equivalently, the integral kernel
+[
+widehat r(alpha)^{1/2}
+widehat r(eta)^{1/2}
+widehat r(alpha-eta)
+]
+is positive in the required paired Fourier geometry because its Fourier coefficients are the nonnegative multiplicities (r(d)).
+
+---
+
+## 10. Relation to the main (mu)-measure
+
+Main's centered hard-level kernel uses
+[
+dmu(alpha)
+=
+rac{|S(alpha)|^4}{R_0},dalpha.
+]
+
+The C4 measure here is genuinely different:
+[
+d
+u(alpha,eta)
+propto
+|S(alpha)|^2|S(eta)|^2|S(alpha-eta)|^2,dalpha deta.
+]
+
+This is not a defect.  It records one extra physical chord multiplicity in the two-star factorization.
+
+The two measures are linked by the same basic cubic exponential sum and should be viewed as the one-edge and triangle-level spectral measures:
+
+- (mu) controls one translated chord vector against itself;
+- (
+u) controls two translated chord vectors with one common physical chord.
+
+Thus a unified centered proof should not force (C^circ) into the (mu)-covariance formula.  It should retain the natural triangle measure (
+u) on the short branch.
+
+---
+
+## 11. Operator target in triangle-frequency form
+
+The double-centered C4 successor can now be stated more concretely.
+
+After paying the principal (PGL_2) label mode and the weighted scalar rank-one mode, seek a contraction in which the remaining switch variables enter through
+[
+psi_{t_i}^{(1)},qquad
+psi_{t_j}^{(2)}
+]
+in (L^2(
+u)), while the Cayley labels are acted on by
+[
+mathcal A_{m Ceva}^circ.
+]
+
+The target is therefore a **triangle-frequency / centered-Ceva bilinear estimate**, not an independent finite-field incidence theorem:
+[
+oxed{
+	ext{centered scalar covariance under }
+u
+quad	imesquad
+	ext{centered }PGL_2	ext{ Ceva operator}.
+}
+	ag{25}
+]
+
+This formulation simultaneously keeps
+
+- the exact cubic score provenance through (|S|^2);
+- the common physical chord through the (|S(alpha-eta)|^2) factor;
+- the scalar principal subtraction;
+- the nonprincipal Ceva label geometry.
+
+It is the first centered formulation in which the Singer support model is already small on the scalar side and the (PGL_2) trivial representation is already removed on the label side.
