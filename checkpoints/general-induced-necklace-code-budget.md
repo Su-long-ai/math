@@ -1457,6 +1457,85 @@ it does not assert the standalone unrestricted positive combinatorial
 inequality for arbitrary code families and must not be multiplied by a
 second formal (1/p) projector gain.
 
+
+### B33. Global edge-disjoint chain-primary packing removes the cross-word copy gate
+
+Commit \`c50cd86165b267c67bd2996b492cb177c07395ee\`.
+
+The fixed-word copy theorem B32 is not needed to localize weighted excess to
+one cubic word.  The older row-weight-preserving cycle-carrier theorem already
+gives, after one dyadic \(N_g\)-localization, a global family
+\[
+\mathscr P
+\]
+of pairwise **edge-disjoint** bounded physical cycles covering
+\(M^{-o(1)}\) of the original row-normalized mass.  It also proves that the
+endpoint-disjoint cross-row covariance on the covered set remains
+\[
+\boxed{
+n^{-4}W^2(1-o(1))
+}
+\]
+with the original \(1/(N_gN_h)\) product.
+
+Freeze this packing before choosing any distinguished B09 edge, character or
+graph-gap frequency, and canonically orient each selected cycle.  For every
+physical position \(j\), the incidence
+\[
+J_j:\text{physical state}\to\text{selected cycle at position }j
+\]
+is then a partial isometry, because each physical edge belongs to at most one
+cycle:
+\[
+\boxed{\|J_j\|\le1.}
+\]
+
+This is different from the forbidden attached-cycle proof order.  No cycle is
+chosen after seeing a target and the other edge phases are never collapsed
+into a target-dependent coefficient.  All physical cycle edges remain
+separate operator factors.
+
+Main's root-injective all-\(\delta\) block-Schur theorem therefore composes
+globally:
+\[
+K^{\rm pack}_{ij}
+=
+J_iK_{\rm all-\delta}^{(i,j)}J_j^*,
+\qquad
+\boxed{
+\|K^{\rm pack}_{ij}\|\ll n^{-1}.
+}
+\]
+A bounded sum over positions, with all literal B09/graph-gap/carry
+decorations retained as Hilbert contractions/unitaries, still has
+\[
+\boxed{
+\|K^{\rm pack}_{\rm closed}\|
+\le M^{o(1)}n^{-1}.
+}
+\]
+
+The physical atom remains
+\[
+\omega_e=1/(n^2N_{g(e)})
+\]
+exactly once, so the packing/copy operation introduces no row
+renormalization.  Because the weighted carrier theorem already preserves the
+full cross-row covariance at exponent level, this supplies precisely the
+single missing physical \(n^{-1}\) contraction identified in current main
+P0-C.
+
+Crucially, this is **word-free**: one global packing may contain all cubic
+increment words, but edge orthogonality keeps the copy norm \(1\).  Hence no
+factor equal to the \(n^5\) number of startup words and no word pigeonhole is
+needed.
+
+This is a signed replacement closure of the P0-C copy/trace gate.  It still
+does not prove the standalone unrestricted positive code inequality
+\[
+I_\ell(U)\ll M^{o(1)}n^3(U/n)^{2\ell-2}.
+\]
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
