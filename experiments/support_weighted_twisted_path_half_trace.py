@@ -2,6 +2,7 @@
 """Exact HS domination for real edge weights, genuinely local complex phases."""
 
 from itertools import product
+from fractions import Fraction
 
 EDGES = [(0,0,1),(0,1,2),(0,2,1),(1,0,1),(1,1,1),(2,1,2),(2,2,1)]
 N = len(EDGES)
@@ -40,8 +41,9 @@ def hs2(a):
 
 P = [[[((EDGES[i][2]*EDGES[j][2],0) if EDGES[i][s]==EDGES[j][s] else ZERO)
        for j in range(N)] for i in range(N)] for s in (0,1)]
-D = [max(sum(e[2]**2 for e in EDGES if e[s]==v)
-         for v in {e[s] for e in EDGES}) for s in (0,1)]
+DL = [{v:sum(e[2]**2 for e in EDGES if e[s]==v)
+       for v in {e[s] for e in EDGES}} for s in (0,1)]
+D = [max(x.values()) for x in DL]
 T = [None] + [trace(pp([P[0],P[1]]*k)) for k in range(1,8)]
 
 def twist(a, k):
@@ -55,8 +57,13 @@ for start, length in product((0,1), range(2,8)):
     mats = [twist(P[s], 4+j) for j,s in enumerate(sides)]
     plain = [P[s] for s in sides]
     bound = D[sides[0]]*D[sides[-1]]*T[length-1]
-    assert hs2(pp(mats)) <= hs2(pp(plain)) <= bound
-    checks += 1
+    twisted,positive = pp(mats),pp(plain)
+    assert hs2(twisted) <= hs2(positive) <= bound
+    def normalized_hs2(x):
+        return sum(Fraction(a*a+b*b, DL[sides[0]][EDGES[i][sides[0]]]*DL[sides[-1]][EDGES[j][sides[-1]]])
+                   for i,row in enumerate(x) for j,(a,b) in enumerate(row))
+    assert normalized_hs2(twisted) <= normalized_hs2(positive) == T[length-1]
+    checks += 2
 
 for m in (5,6,7,8):
     j = (m+1)//2
