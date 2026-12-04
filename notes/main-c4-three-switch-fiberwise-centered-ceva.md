@@ -1,0 +1,550 @@
+# C4 three-switch fiberwise centered Ceva placement
+
+**Status: PROVED exact three-switch phase separation and companion-side Bessel bound. Main scalar eighth remains OPEN at the centered star analysis / scalar-principal cross term.**
+
+The current short-branch placement problem asks whether the centered two-star
+scalar operator and the centered PGL2 Ceva operator act on compatible axes
+before the already-paid bounded completion to the full twelve-root state.
+
+A literal tensor-product assumption is unnecessary.
+
+Once all three genuine switched levels are Fourier retained, their phase
+factorizes exactly across the physical Ceva bipartition, for every fixed pair
+of companion score offsets \((r,s)\). Therefore the centered Ceva expander
+may be applied **pointwise in the three switch frequencies**.
+
+The companion half has a uniform \(O_P(1)\) analysis norm on the regular
+role-separated chart, because its three exact scores are fixed and every
+fixed exact score / Cayley-label edge state has \(O_P(1)\) physical lifts.
+
+Thus the only nontrivial analytic norm left by this placement is the star
+half. That star half is precisely the side carrying the common base \(h\),
+hence it is the correct place for the already-established centered triangle
+Markov operator \(P^\circ\).
+
+No product independence of scalar and label coordinates is assumed.
+
+---
+
+## 1. Exact physical state
+
+Work on the derivative-regular role-separated tangent-Ceva lane.
+
+Use the exact score coordinates
+
+\[
+d_{01}=h,\qquad
+d_{02}=h+r,\qquad
+d_{03}=h+s,
+\]
+\[
+d_{12}=r,\qquad
+d_{13}=s,\qquad
+d_{23}=s-r.
+\tag{1}
+\]
+
+Write the six actual Cayley labels as
+
+\[
+(A,B,C)=(Z_{01},Z_{02},Z_{03}),
+\qquad
+(X,Y,Z)=(Z_{12},Z_{13},Z_{23}).
+\tag{2}
+\]
+
+The physical Ceva relation is
+
+\[
+(A,B,C)\sim_{\rm Ceva}(X,Y,Z).
+\tag{3}
+\]
+
+The three actual switched levels are
+
+\[
+t_0=h+r+P(x_{01})-P(x_{23}),
+\tag{4}
+\]
+\[
+t_1=h+P(x_{02})-P(x_{13}),
+\tag{5}
+\]
+\[
+t_2=h+P(x_{03})-P(x_{12}).
+\tag{6}
+\]
+
+All roots and labels here are literal physical coordinates of the same
+twelve-root hollow object.
+
+---
+
+## 2. Three switch frequencies separate the two Ceva shores
+
+Take three torus frequencies
+
+\[
+\gamma,\alpha,\beta.
+\]
+
+From (4)--(6),
+
+\[
+\begin{aligned}
+-\gamma t_0-\alpha t_1-\beta t_2
+={}&
+-\gamma r
+-(\gamma+\alpha+\beta)h \\
+&-\gamma P(x_{01})
+-\alpha P(x_{02})
+-\beta P(x_{03})\\
+&+\gamma P(x_{23})
++\alpha P(x_{13})
++\beta P(x_{12}).
+\end{aligned}
+\tag{7}
+\]
+
+Therefore
+
+\[
+\boxed{
+e(-\gamma t_0-\alpha t_1-\beta t_2)
+=
+e(-\gamma r)
+\,U_{\gamma,\alpha,\beta}(\sigma)\,
+V_{\gamma,\alpha,\beta}(\tau),
+}
+\tag{8}
+\]
+
+where the star state is
+
+\[
+\sigma=(e_{01},e_{02},e_{03};h,r,s)
+\]
+
+and
+
+\[
+U_{\gamma,\alpha,\beta}(\sigma)
+=
+e\!\left(
+-(\gamma+\alpha+\beta)h
+-\gamma P(x_{01})
+-\alpha P(x_{02})
+-\beta P(x_{03})
+\right),
+\tag{9}
+\]
+
+while the companion state is
+
+\[
+\tau=(e_{12},e_{13},e_{23};r,s)
+\]
+
+and
+
+\[
+V_{\gamma,\alpha,\beta}(\tau)
+=
+e\!\left(
+\gamma P(x_{23})
++\alpha P(x_{13})
++\beta P(x_{12})
+\right).
+\tag{10}
+\]
+
+Every multiplier in (9)--(10) has modulus one.
+
+The factor \(e(-\gamma r)\) depends only on the fixed companion score offset
+and is harmless.
+
+Equation (8) is the exact replacement for an abstract tensor-product
+assumption.
+
+---
+
+## 3. Frequency-dependent Ceva shore vectors
+
+Fix \(r,s\) and a switch-frequency triple
+\(\lambda=(\gamma,\alpha,\beta)\).
+
+Let \(a_\sigma\) and \(b_\tau\) be arbitrary physical coefficient vectors
+already carrying any exact scalar weights, role masks, and Hilbert
+decorations which do not alter the six Cayley labels.
+
+Define the star label vector
+
+\[
+F_{r,s,\lambda}(A,B,C)
+=
+\sum_{\substack{\sigma:\\
+(Z_{01},Z_{02},Z_{03})=(A,B,C)}}
+a_\sigma U_\lambda(\sigma),
+\tag{11}
+\]
+
+and the companion label vector
+
+\[
+G_{r,s,\lambda}(X,Y,Z)
+=
+\sum_{\substack{\tau:\\
+(Z_{12},Z_{13},Z_{23})=(X,Y,Z)}}
+b_\tau V_\lambda(\tau).
+\tag{12}
+\]
+
+Let \(\mathsf A_{\rm Ceva}\) be the normalized Ceva operator of degree
+\(p^2\),
+
+\[
+\mathsf A_{\rm Ceva}
+=
+\Pi_{\rm lab}
++
+\mathsf A_{\rm Ceva}^\circ,
+\qquad
+\|\mathsf A_{\rm Ceva}^\circ\|_{2\to2}\le p^{-1}.
+\tag{13}
+\]
+
+Then the exact centered-label contribution at this fixed
+\((r,s,\lambda)\) is
+
+\[
+\boxed{
+\left\langle
+F_{r,s,\lambda},
+\mathsf A_{\rm Ceva}^\circ
+G_{r,s,\lambda}
+\right\rangle.
+}
+\tag{14}
+\]
+
+Consequently
+
+\[
+\boxed{
+\left|
+\left\langle
+F_{r,s,\lambda},
+\mathsf A_{\rm Ceva}^\circ
+G_{r,s,\lambda}
+\right\rangle
+\right|
+\le
+p^{-1}
+\|F_{r,s,\lambda}\|_2
+\|G_{r,s,\lambda}\|_2.
+}
+\tag{15}
+\]
+
+The \(p^{-1}\) gain is therefore available **before summing the switch
+frequencies**.
+
+No completion map, score-base summation, or label aggregation can remove
+this gain at the level of (15).
+
+---
+
+## 4. Companion-side label fibres are bounded
+
+Fix \(r,s\).
+
+The three companion edges have exact nonzero scores
+
+\[
+r,\qquad s,\qquad s-r.
+\tag{16}
+\]
+
+On the retained derivative-regular Cayley chart, main already proves that a
+fixed exact score and fixed Cayley label
+
+\[
+(d,Z)
+\]
+
+have only \(O_P(1)\) physical ordered root-pair lifts.
+
+Therefore a fixed companion label triple
+
+\[
+(X,Y,Z)
+\]
+
+has at most
+
+\[
+\boxed{O_P(1)}
+\tag{17}
+\]
+
+physical companion states
+
+\[
+(e_{12},e_{13},e_{23})
+\]
+
+with scores (16).
+
+This conclusion survives all role-separated, root-distinct, hollow, and
+private restrictions because those only delete states.
+
+---
+
+## 5. Uniform companion Bessel estimate
+
+For arbitrary coefficients \(b_\tau\), (17) and Cauchy on each label fibre
+give
+
+\[
+\begin{aligned}
+\|G_{r,s,\lambda}\|_2^2
+&=
+\sum_{X,Y,Z}
+\left|
+\sum_{\tau\mapsto(X,Y,Z)}
+b_\tau V_\lambda(\tau)
+\right|^2\\
+&\le
+O_P(1)
+\sum_\tau |b_\tau|^2.
+\end{aligned}
+\tag{18}
+\]
+
+Hence
+
+\[
+\boxed{
+\sup_{r,s,\lambda}
+\|G_{r,s,\lambda}\|_2
+\ll_P
+\left(\sum_\tau|b_\tau|^2\right)^{1/2}.
+}
+\tag{19}
+\]
+
+There is no \(n\), \(p\), score-row, or label-support loss on the companion
+shore.
+
+This is stronger than merely saying that the companion shore has
+subpower total support: it is a genuine Hilbert Bessel bound.
+
+---
+
+## 6. The star shore is the only remaining large analysis map
+
+The star edges have scores
+
+\[
+h,\qquad h+r,\qquad h+s,
+\tag{20}
+\]
+
+so their common base \(h\) remains free.
+
+For a fixed label triple \((A,B,C)\), fixed \(h\) again gives only
+\(O_P(1)\) physical star lifts. Thus all polynomial growth of
+
+\[
+\|F_{r,s,\lambda}\|_2
+\]
+
+comes from coherent aggregation in \(h\), not from a thick fixed
+score/label fibre.
+
+This is exactly the scalar direction isolated by the centered two-star
+kernel
+
+\[
+C^\circ(t,u)
+=
+C(t,u)-\frac{S_tS_u}{S_0}
+\tag{21}
+\]
+
+and its triangle Markov representation \(P^\circ\).
+
+So the unresolved norm is no longer an unspecified tensor-axis issue. It is
+
+\[
+\boxed{
+\text{the centered star-side physical analysis map in the common base }h.
+}
+\tag{22}
+\]
+
+---
+
+## 7. Completion to all twelve roots does not re-couple the frequency estimate
+
+Main already proves that the seed consisting of
+
+* the six triangle roots;
+* the exact coordinates \(r,s,t_0\);
+
+has \(O_P(1)\) full twelve-root completions.
+
+The corresponding incidence map \(J\) has
+
+\[
+\|J\|_{2\to2}=O_P(1).
+\tag{23}
+\]
+
+The hollow/private masks are orthogonal diagonal projections.
+
+Equation (8) is established **before** applying \(J\). Therefore applying
+the centered Ceva estimate (15), then the bounded completion, gives at most
+
+\[
+O_P(p^{-1})
+\]
+
+times the star and companion analysis norms.
+
+In particular, the former relation
+
+\[
+P(x_{23})
+=
+h+r+P(x_{01})-t_0
+\]
+
+is not an obstruction after the genuine \(t_0\)-frequency \(\gamma\) is
+retained: it has already separated into the \(x_{01}\) and \(x_{23}\)
+factors of (9)--(10).
+
+---
+
+## 8. Exact remaining analytic target
+
+Combining (15) and (19), the centered-label contribution is bounded by
+
+\[
+\boxed{
+p^{-1}
+\|F_{r,s,\lambda}\|_2
+\left(\sum_\tau|b_\tau|^2\right)^{1/2}.
+}
+\tag{24}
+\]
+
+Thus the short tangent-Ceva branch is reduced to proving a lossless
+physical star-side inequality of the form
+
+\[
+\boxed{
+\sum_{r,s}
+\int_{\lambda}
+\|F^\circ_{r,s,\lambda}\|_2^2
+\,d\lambda
+\ll
+M^{o(1)}
+\operatorname{tr}
+\left(
+C^\circ|_{\mathcal T_U}
+\right)
+\times
+(\text{already-paid scalar factors}),
+}
+\tag{25}
+\]
+
+where \(F^\circ\) means the canonical scalar-principal component in the
+common base \(h\) has been removed **before** the label contraction.
+
+Main already has
+
+\[
+\operatorname{tr}
+(C^\circ|_{\mathcal T_U})
+\le
+M^{o(1)}n^4.
+\tag{26}
+\]
+
+At \(p\asymp n\), (24)--(26) would place the double-centered part at the
+missing \(n^{-1}\) scale.
+
+---
+
+## 9. Scalar-principal × label-centered term remains separate
+
+The four-term centering ledger contains
+
+\[
+C_{\rm prin}\times\mathsf A_{\rm Ceva}^\circ
+\tag{27}
+\]
+
+in addition to the fully centered term.
+
+The exact phase separation (8) applies equally to (27), but the star
+coefficient then lies in the rank-one scalar direction rather than in
+\(F^\circ\).
+
+Therefore this note does **not** declare the short branch closed.
+
+The remaining obligations are now exactly:
+
+1. prove the star-side centered Bessel estimate (25);
+2. bound or route the rank-one cross term (27).
+
+Both are one-shore scalar normalization questions. The companion shore,
+Ceva spectrum, three-switch phase placement, and twelve-root completion are
+already paid.
+
+---
+
+## 10. Verdict
+
+**PROVED**
+
+\[
+\boxed{
+\text{three genuine switch frequencies}
+\Longrightarrow
+\text{fiberwise star/companion phase separation}
+}
+\]
+
+and, at every fixed frequency,
+
+\[
+\boxed{
+\text{centered Ceva contraction}
+\le
+p^{-1}
+\times
+\text{star analysis norm}
+\times
+\text{companion analysis norm}.
+}
+\]
+
+The companion analysis norm is \(O_P(1)\)-Bessel after the original
+physical coefficient \(\ell^2\) norm.
+
+Thus the previous vague question
+
+\[
+\text{“do the centered scalar and Ceva axes tensorize?”}
+\]
+
+is superseded by the precise star-side centered Bessel target (25).
+
+**OPEN**
+
+the centered star analysis and scalar-principal × label-centered cross term.
+
+**Main scalar eighth remains OPEN.**
