@@ -332,3 +332,165 @@ M^{o(1)}p^{-1}.
 At (pasymp n), this is exactly the missing one power.
 
 **Main scalar theorem remains OPEN.**
+
+
+---
+
+## 9. The physical completion relation has bounded Schur norm
+
+The finite-fibre statement (15) is stronger at the operator level than a bare counting lemma.
+
+Let (mathscr S) be the seed state space consisting of
+[
+sigma=
+igl(
+x_{01},y_{01},x_{02},x_{13},x_{03},x_{12};
+r,s,t_0
+igr)
+	ag{16}
+]
+on the retained role-separated live chart.
+
+Let (mathscr F) be the full twelve-root physical state space, retaining the six ordered edge pairs, exact score-gradient closure and the three switched levels.  Every
+[
+Finmathscr F
+]
+has one unique seed
+[
+pi(F)inmathscr S
+]
+obtained by reading the six displayed roots and the exact integers
+[
+r=d_{12},qquad
+s=d_{13},qquad
+t_0.
+	ag{17}
+]
+
+Conversely, Section 5 shows that a fixed seed has at most
+[
+C_Ple 3^6
+	ag{18}
+]
+algebraic full completions before the hollow/private/live cuts; the actual physical set has no more.
+
+Define the incidence operator
+[
+oxed{
+(Jf)(F)=f(pi(F)),
+}
+	ag{19}
+]
+equivalently the (0)-(1) matrix
+[
+J_{F,sigma}=1_{pi(F)=sigma}.
+]
+
+Every full-state row has exactly one nonzero entry and every seed column has at most (C_P) nonzero entries.  Hence
+[
+|J|_{infty	oinfty}=1,
+qquad
+|J|_{1	o1}le C_P.
+]
+Schur interpolation gives
+[
+oxed{
+|J|_{2	o2}le sqrt{C_P}=O_P(1).
+}
+	ag{20}
+]
+
+The adjoint satisfies the same bound.
+
+If bounded score multiplicities or a finite affine-depression denominator are restored, the right side becomes only
+[
+M^{o(1)}.
+	ag{21}
+]
+
+Thus the completion requested in Section 8 is already a bounded Hilbert-space embedding.
+
+---
+
+## 10. Exact scalar coordinates and positive masks are diagonal through the completion map
+
+The three integers
+[
+r,qquad s,qquad t_0
+]
+are seed coordinates.  Therefore every bounded weight
+[
+w(r,s,t_0)
+]
+acts as a diagonal multiplier (D_w) on (ell^2(mathscr S)), and on full states
+[
+D_{wcircpi},J
+=
+J,D_w.
+	ag{22}
+]
+
+In particular:
+
+- the hard-(t_0) dyad indicator;
+- the positive majorant (R_{t_0}/U);
+- fixed/nonzero (r,s,s-r) score masks;
+- any bounded exact-score role selector depending only on these three coordinates
+
+pass through (J) without norm loss.
+
+The hollow/private/twelve-distinct masks live on (mathscr F).  They are diagonal projections of norm at most one and can be inserted after (J):
+[
+Pi_{m hollow}J.
+	ag{23}
+]
+Hence they also cannot enlarge the operator norm.
+
+This removes the tuple-mask objection for these physical restrictions.
+
+---
+
+## 11. The completion multiplicity is no longer the placement obstruction
+
+Combining (20)--(23), every factor in the route
+[
+ell^2(mathscr S)
+overset{J}{longrightarrow}
+ell^2(mathscr F)
+overset{Pi_{m hollow}}{longrightarrow}
+ell^2(mathscr F)
+]
+has norm (M^{o(1)}) or (1).
+
+Therefore the missing one-power cannot be lost in
+
+- completing the other six roots;
+- restoring the exact score-gradient edges;
+- imposing the third switch (t_0);
+- imposing hollowness, privacy or twelve-root distinctness.
+
+The remaining placement question is now strictly narrower:
+
+[
+oxed{
+	ext{do the centered triangle scalar operator }P^circ
+	ext{ and the centered Ceva operator act on compatible tensor axes}
+}
+	ag{24}
+]
+before the bounded completion (J)?
+
+If yes, then
+[
+Pi_{m hollow}J
+igl(P^circotimesmathsf A_{m Ceva}^circigr)
+J^*Pi_{m hollow}
+]
+has norm
+[
+ll
+M^{o(1)}p^{-1}.
+	ag{25}
+]
+
+So the finite-completion part of the physical placement theorem is **proved**.  Only the tensor-axis/type compatibility remains open.
