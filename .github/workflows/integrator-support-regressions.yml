@@ -70,3 +70,6 @@ jobs:
 
       - name: Positive-to-nonprincipal normalization transfer
         run: node experiments/check_main_positive_to_nonprincipal_transfer.js
+
+      - name: Square-root two-port fourth-moment lift
+        run: node experiments/check_main_square_root_two_port_fourth_lift.js
