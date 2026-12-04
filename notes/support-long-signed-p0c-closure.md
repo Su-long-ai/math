@@ -2,7 +2,7 @@
 
 **Branch:** research/main-general-induced-necklace-code-budget  
 **Date:** 2026-12-04  
-**Status:** **P0-C CLOSED as a branch of the main scalar-eighth proof.** This does not close the unrestricted scalar eighth theorem; the remaining main work is in the short positive / supplier / other explicitly open branches.
+**Status:** **CORRECTED — P0-C NOT YET CLOSED.** Commits through `e993f6ec1a6463bb4123cfacfc0a8f028e36e8ca` close the weight/copy/state-space/shared-projector placement, but leave one genuine lower/coherence gate: prove that the positive two-cycle source has sufficient mass on the clean covariance-state pair-cycle sector used by the all-delta/B09 quadratic form. The previous claim that structural placement alone closed P0-C was too strong.
 
 The latest main handoff reduces the long signed branch to exactly one
 structural check:
@@ -310,3 +310,50 @@ Those are alternative normalizations/descriptions of the same centered
 physical synthesis.
 
 The legal branch saving is exactly the one \(n^{-1}\) in (11).
+
+
+## 8. Correction after the covariance-state pair-cycle lift
+
+Main commit \`e993f6ec1a6463bb4123cfacfc0a8f028e36e8ca\`
+identifies the correct physical state space: the all-\(\delta\) operator acts
+on covariance states
+\[
+s=(e,f)
+\]
+made from **pairs** of same-level record-edges, with native atom
+\[
+\omega_s=b_eb_f.
+\]
+
+The correct cycle lift is therefore the pair-cycle space
+\[
+\ell^2(\mathscr C_{2k}\times\mathscr C_{2k},\,B_CB_{C'}).
+\]
+
+The weighted incidence is contractive and reproduces the exact same-pair
+coefficient \(B_CB_{C'}\).  Hence the normalization and state-space problems
+are indeed solved.
+
+However, the all-\(\delta\)/B09 block is applied only on the retained clean
+covariance sector:
+- distinct original rows;
+- eight distinct physical endpoints;
+- live B09 denominators;
+- bank-first root-injective provenance.
+
+An orthogonal projection to this clean sector is harmless for an **upper**
+bound, but may remove a large part of the positive two-cycle lower.
+
+Therefore the actual remaining P0-C gate is:
+\[
+\boxed{
+\text{clean-pair coherence/lower concentration on the complete pair-cycle source}.
+}
+\]
+
+The structural recombination theorem remains valid as an upper/placement
+theorem.  It does not supply this lower.
+
+So Sections 4--5 above should be read conditionally: P0-C closes once the
+positive hard-level source is shown to put a target-scale fraction of its
+two-cycle mass into the same clean pair-cycle/projector sector.
