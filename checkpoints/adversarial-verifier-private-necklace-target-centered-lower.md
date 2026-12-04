@@ -548,3 +548,95 @@ Equation (19) is a purely characteristic-zero scalar statement.
 It uses the exact principal projection and no harmonic character synthesis.
 
 This gives a common analytic target for the long branch and the new C4 centered-degree-square program.
+
+
+---
+
+## 13. Exact autocorrelation gap forced by the same holes
+
+The reflection-overlap set
+[
+O_t
+=
+{sin V:t-sin V}
+]
+is invariant under
+[
+sleftrightarrow t-s.
+]
+
+Pair the terms in
+[
+R_t
+=
+sum_{sin O_t}r(s)r(t-s).
+]
+
+On every two-cycle use
+[
+2able a^2+b^2;
+]
+on a fixed point (s=t/2) equality is automatic.
+
+Therefore
+[
+oxed{
+R_t
+le
+sum_{sin O_t}r(s)^2.
+}
+	ag{20}
+]
+
+But
+[
+O_t=Vsetminus H_t,
+]
+so
+[
+sum_{sin O_t}r(s)^2
+=
+R_0-B_t.
+]
+
+Hence
+[
+oxed{
+R_0-R_t
+ge
+B_t.
+}
+	ag{21}
+]
+
+Combining with the private-necklace lower,
+[
+oxed{
+R_0-R_t
+ge
+B_t
+ge
+mathcal N_ell(t)^{1/ell}
+ge
+M^{-o(1)}(U/n)^2.
+}
+	ag{22}
+]
+
+Since
+[
+|r-v_t|_2^2
+=
+2(R_0-R_t),
+]
+we also get
+[
+oxed{
+|r-v_t|_2^2
+ge
+M^{-o(1)}(U/n)^2.
+}
+	ag{23}
+]
+
+So a hard scalar supporting the long private branch cannot be an arbitrarily near translation-stability extremizer. The full-original holes enforce the exact target-scale gap from perfect autocorrelation.
