@@ -83,3 +83,38 @@ The raw ratio is legitimate since \(\chi(N/D)=\chi(ND)\) on live points. The ent
 At comparable original dyadic weights, normalized testing against a bounded table of rank \(R\) costs \(L\sqrt R(p/b+\sqrt{p/b})\) for the quadratic kernel just proved. In particular any auxiliary state conditioning gives \(R\le q^2\) and error \(\ll Lq\sqrt{p/b}\) when \(b\ge p\). The sign indicator at a zero needs a separate \(Ln/b\) error: for \(U=0\) fix one of the bounded native heads and choose the mate; for a fixed source \(N=0,D=0\) each native head allows at most two native mates (the conic has fixed leading \(w^2\) coefficient; the smooth cubic has no vertical line). Actual raw lifting, original physical collision deletion, and exact \(t\) completion each cost only the earlier \(L\). The unary screen of §1 also costs \(Ln/b\). Applying the same edge-conditioning and sign expansion as in the old Paley test now permits any one of these actual old diagnostics on each edge of an arbitrary fixed simple auxiliary-state pattern. At \(b\ge U n^{-\varepsilon_1}/Q,\ p\asymp n^{1+\beta},Q=n^\sigma\) it is power-small if \(3\sigma+\beta+\varepsilon_1<\delta\). No arbitrary static pair mask is hidden in the norm.
 
 The [exact finite regression](../experiments/support-old-one-port-double-plane.js) checks (1), chart geometry predicates, 1,800 full \(p^2\) quadratic Gram sums for all three completions (15 field/coefficient cases), and the original live sixteen-root \(p=509,q=47\) physical fixture. This does not derive the uniform estimate from numerical data. The old full two-port \(V=\phi(e,c)\phi(i,d)/[\phi(e,i)\phi(c,d)]\) requires controlling a coupled Schur product on actual linked chords, not applying the above norm twice or calling the second factor a unary gauge.
+
+
+## 4. All nonprincipal Mellin orders for the individual denominator \(D\)
+
+The above **individual \(D\)** bound is in fact uniform in every nonprincipal multiplicative character of the old field, with no dependence on its order. The full \(\phi\) and \(N/D\) statements above remain quadratic. For distinct live native \(a,b\), let \(\chi\) have order \(m\mid p-1\). The completed relative entry is
+\[
+                \sum_{\substack{z,w\\D_aD_b\ne0}}
+                         \chi\big(D_a(z,w)/D_b(z,w)\big).
+\]
+At this step the reversed reference may be included, since its own cubic is still geometrically distinct.
+
+Blow up the intersections of the two smooth plane cubics \(D_a,D_b\) until their strict transforms \(B_a,B_b\) are disjoint. At each point both branches have multiplicity one, so each geometric blowup lowers their intersection number by exactly one; by Bézout there are exactly nine, including infinitely near ones. The centres are intrinsic and Galois compatible. On the resulting rational surface \(Y\) both strict transforms have the same divisor class
+\[
+          L=3H-\sum_{\nu=1}^9 E_\nu^\ast=-K_Y,\qquad L^2=0.
+\]
+Here \(E_\nu^\ast\) denotes total transforms. No exceptional divisor contributes to the valuation of the ratio: at every common centre the two strict-transform multiplicities agree. Thus the reduced zero and pole divisors of \(D_a/D_b\) on \(Y\) are exactly the disjoint smooth genus-one \(B_a,B_b\), each with multiplicity one.
+
+Normalize \(Y\) in the tame connected cyclic extension \(s^m=D_a/D_b\). Its smooth projective surface \(S\) is ramified completely at the two disjoint divisors, and nowhere else; this follows locally from a parameter to exponent \(1\) or \(-1\). The \(\mu_m\)-eigensheaves of \(\pi_\ast\mathcal O_S\) are \(\mathcal O_Y\) for the trivial character and the same \(\mathcal O_Y(-L)\) for each nontrivial character. Indeed for the usual numerator \(D_aD_b^{m-1}\) in \(mL\), the degree-\(j\) eigensheaf in the normalization is
+\[
+       \mathcal O_Y(-jL+\lfloor j(m-1)/m\rfloor B_b)=\mathcal O_Y(-L)
+                      \quad (1\le j<m);
+\]
+equivalently, the local integer part counts the pole removed when normalizing each generator. Thus \(H^1(\mathcal O_S)=0,\ \chi(\mathcal O_S)=m\), since \(Y\) is rational and \(-L=K_Y\). The tame canonical formula gives \(K_S=\pi^\ast((1-2/m)L)\) in the rational divisor class group, so \(K_S^2=0\). Algebraic Noether's formula and the étale Euler characteristic now give \(b_2(S)=12m-2\), with \(b_1=b_3=0\).
+
+For **every** nonidentity deck transformation its fixed locus is precisely the two ramified genus-one curves: all inertia is full on them and the action is free outside. Their Euler characteristic is zero. The tame automorphism trace formula [Deligne–Lusztig, *Representations of reductive groups over finite fields*, Theorem 3.2](https://publications.ias.edu/sites/default/files/Number27.pdf#page=18) therefore gives trace \(-2\) on \(H^2(S)\) for every nonidentity deck element. Since \(m\mid p-1\), the entire group acts over \(\mathbf F_p\) and commutes with Frobenius. Fourier decomposition of its representation now gives exactly
+\[
+                 \dim H^2(S)_\theta
+                     =\frac{(12m-2)+2}{m}=12
+                    \quad\text{for every nontrivial }\theta.
+\]
+This fixed dimension, **not** a total \(O(m)\) Betti bound, is what makes the estimate uniform in all orders \(m\).
+
+By the finite pushforward and the trace formula, the projective weighted sum on \(Y\setminus(B_a\cup B_b)\) is the Frobenius trace on the relevant \(H^2(S)_\theta\) (up to the immaterial inverse convention on \(\theta\)); ramified fibres give zero on its nontrivial eigensheaf, and other cohomological degrees contribute nothing. The Weil bound is at most \(12p\). Restricting to the original affine plane removes at most \(O(p)\) **base points** lying on the transformed infinity line and over the nine blowup centres, each of absolute weight at most 1. Thus the completed \(D\)-Gram remains \(O(p)\) uniformly in \(\chi\). Applying the same physical incidence pullback and rank bound as before proves the same actual \(L(p+\sqrt{pb})\) operator bound for the old fixed \(\chi(D)\). In particular it tests a prescribed primitive character, not a Haar-dependent one.
+
+The extended [finite regression](../experiments/support-old-one-port-double-plane.js) computes exact discrete-log histograms of completed denominator ratios and tests all nonprincipal Fourier characters of those histograms in 198,360 cases. The all-order uniform bound is the geometric argument, not the numeric Fourier comparison.
