@@ -2,7 +2,7 @@
 
 **Branch:** research/main-general-induced-necklace-code-budget  
 **Date:** 2026-12-04  
-**Status:** PROVED the structural recombination theorem required by the current long signed handoff. Once the scalar expansion is in the already-proved closed-word Hilbert placement form, the complete overlapping weighted-cycle lift turns every shared character / graph-gap / carry block into a bounded cycle-space quadratic form with the same root-scale \(n^{-1}\) physical operator norm. The shared projector is a normalized average and contributes no additional formal \(1/p\) or \(1/n\).
+**Status:** PROVED as an **upper/placement theorem**, not a complete P0-C closure. The shared projector and weighted overlapping cycle lift preserve the correct measure and one physical (n^{-1}) contraction. Main commit `e993f6ec1a6463bb4123cfacfc0a8f028e36e8ca` shows the remaining task is lower/coherence on the clean pair-cycle covariance sector.
 
 This note combines two main theorems without adding a new arithmetic input:
 
@@ -397,3 +397,30 @@ Do not:
 
 The theorem gives exactly one centered physical one-power contraction and no
 more.
+
+
+## 12. Scope correction after the covariance-state pair-cycle theorem
+
+The correct all-\(\delta\) physical state is a covariance pair
+\[
+s=(e,f),
+\qquad
+\omega_s=b_eb_f,
+\]
+not a single edge.
+
+Main now lifts the complete pair-cycle family to this covariance space with
+no copy or moment-order loss.  The same shared-projector recombination above
+applies on that pair-cycle space.
+
+What is **not** automatic is that the positive pair-cycle lower survives the
+projection to covariance states which are clean at the distinguished
+position (and, if required, along the full ladder).
+
+Thus this note closes:
+- weight placement;
+- shared character/projector normalization;
+- state-space lifting;
+- all-\(\delta\) operator upper.
+
+It does **not** close the clean-pair lower/coherence gate.
