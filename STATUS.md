@@ -1,5 +1,29 @@
 # STATUS
 
+**Main-integrator update, 2026-12-04 — unrestricted scalar eighth remains OPEN.**
+
+**Long signed cross-word normalization is now repaired without thinning the cycle family.**  Let
+[
+b_e=rac1{n^2N_{g(e)}},qquad B_C=prod_{ein C}b_e
+]
+on the complete overlapping true weighted (2k)-cycle family.  Put the physical edge space in (ell^2(E,b)) and the cycle space in (ell^2(mathscr C,B)).  The ordinary position pullback
+[
+(mathsf P_jf)(C)=f(e_j(C))
+]
+then has
+[
+|mathsf P_j|^2
+le
+sup_erac1{b_e}sum_{C:e_j(C)=e}B_C
+ll_k n^{-2k}.
+]
+Equivalently, in counting coordinates the incidence coefficient is the square root of the product of the other (2k-1) physical atom weights.  Composing with the physical all-(delta) block inserts every distinguished atom exactly once:
+[
+sqrt{B_C/b_i},sqrt{b_ib_j},sqrt{B_{C'}/b_j}
+=sqrt{B_CB_{C'}}.
+]
+For (C=C') this is exactly (B_C).  Hence the full overlapping weighted cycle moment is retained with no fixed-word localization, edge-disjoint packing, or fractional-packing loss.  The previous edge-disjoint normalization correction remains valid; it is simply bypassed by using the correct weighted Hilbert incidence.  The only remaining signed check is structural: identify the centered literal-B09/scalar contribution as a bounded sum of the already-typed physical blocks on this weighted cycle Hilbert space.  No additional copy/moment normalization loss remains.
+
 **Main-integrator correction/update, 2026-12-04 — unrestricted scalar eighth remains OPEN.**
 
 **Short private C4.**  The generic crossed-principal geometry is now paid at the top dyad.  For every depressed cubic, the two literal root-disjoint B09 principal holonomies have differential rank two even after fixing the original switch (t_0) and one exact connector score (h).  Together with the exact source-(mu) / three-scalar recovery, every principal component whose image in the ((M_1,M_2)) source-(mu) plane is at most one-dimensional contributes only
