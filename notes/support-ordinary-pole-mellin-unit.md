@@ -12,7 +12,7 @@ At the actual additive-pole \(q\), the raw gap equality \(j=r\bmod q\) and old s
 \[
  v_q(V(E,F))=v_q\big(N(i,d)\big)-v_q\big(D(i,d)\big).
 \]
-Because the lower raw gap difference \(k-s\) is nonzero modulo \(q\), its \(N+D\) identity and true cross-root privacy rule out simultaneous lower \(N,D\) zeros. The lower numerator alternative is exactly \(K(i)=K(d)\bmod q\), \(K=Q(\cdot)/\operatorname{gap}(\cdot)\) the actual curvature tag; this is the mixed projected tag on \((j,K(i))\) in the parallel fixed-level receiver. There is no use here of the separate upper-curvature Cauchy or its positive numerator conclusion.
+Because the lower raw gap difference \(k-s\) is nonzero modulo \(q\), its \(N+D\) identity and true cross-root privacy rule out simultaneous lower \(N,D\) zeros. The lower numerator alternative is exactly \(K(i)=K(d)\bmod q\), \(K=Q(\cdot)/\operatorname{gap}(\cdot)\) the actual curvature tag; this is the mixed projected tag on \((j,K(i))\) in the [mixed fixed-level receiver](https://github.com/Su-long-ai/math/blob/474dbb8d2bf204b1ee328e8aeedb9e72c727b4dd/notes/support-first-chord-additive-pole-receivers.md#3-mixed-first-order-curvature-aliases-also-cost-the-fifth-power-budget). There is no use here of the separate upper-curvature Cauchy or its positive numerator conclusion.
 
 For the lower denominator, use the **actual** graph from [the irreducible lower-denominator comparison](support-transverse-true-denominator-graph.md), now on the original bins \(j\bmod q\), not the upper \(K\bmod q\) bins of that note. Its proof only uses the two lower chords \(i=(x,y),d=(z,w)\):
 \[
