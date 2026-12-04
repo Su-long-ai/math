@@ -471,3 +471,123 @@ The fixed-(D) row-normalized upper
 M^{o(1)}p^2/n^4
 ]
 does **not** use residue injectivity and survives unchanged.
+
+
+---
+
+# Frontier refresh — bank-first and three-scalar C4 scope audit
+
+## Root-injective long branch
+
+Main's bank-first marked hard-dyad theorem is accepted for the localization step:
+
+[
+oxed{
+	ext{aggregate bank source}
+	o
+	ext{excess-carrying marked }(p,t)	ext{ dyad with }
+R^{inj}_{p,t}=M^{-o(1)}R_t.
+}
+]
+
+The masked private-necklace extraction is then type-correct and retains full-original holes.
+
+But a later fixed-(p) KST application still needs quantitative support inside one prime fibre.
+
+For an excess-carrying cubic word (mathbf D), bare marked counting permits
+[
+K_p(mathbf D)=n^{Delta-o(1)}
+]
+for every (p), even when total marked startup mass is (n^{6+Delta-o(1)}).
+
+Thus:
+
+[
+oxed{
+	ext{hard-dyad root-injective localization: CLOSED;}
+}
+]
+[
+oxed{
+	ext{fixed-}p	ext{ word breadth sufficient for KST: OPEN.}
+}
+]
+
+This gate is not needed by the verifier's fixed-(D) absolute row-normalized upper.
+
+## C4 twelve-score-distinct scope
+
+A real cubic regression proves:
+[
+	ext{hereditary-private + hollow}
+
+otRightarrow
+	ext{twelve-score-distinct lift}.
+]
+
+For
+[
+P(x)=x^3-3x,quad A={2,ldots,14},
+]
+the fixture
+[
+(X_0,X_1,Y_0,Y_1;t)=(2,18,52,322;162)
+]
+has four hereditary-private unique witness differences
+[
+212, 482, 196, 466,
+]
+is genuinely hollow, but two unique witnesses reuse anchor scores (322) and (2).
+
+So the latest three-scalar recovery is not valid for all (mathcal I_2^{hp}).
+
+However the historical support theorem already proves a stronger short gate using **fully anchor-private** rectangles. If that stronger family is small, the same long induced extraction follows; if it is large, every witness choice has twelve distinct scores and the C4 recovery applies.
+
+Therefore the global repair is simply to define the short branch as
+[
+mathcal I_2^{fa}
+]
+rather than all hereditary-private rectangles.
+
+Under this scope:
+[
+oxed{
+(h,t_1,t_2)Longrightarrow M^{o(1)}
+	ext{ full twelve-root state}
+}
+]
+survives.
+
+The anchor-collision complement is routed to the alternate long-extraction side and need not be globally paid as a separate short residual.
+
+## C4 operator placement
+
+The bounded seed-to-full completion map has (O(1)) Schur norm.
+
+This pays completion multiplicity but does **not** prove
+[
+K_{m phys}
+=
+	ext{compression of }
+P^circotimes A_{m Ceva}^circ.
+]
+
+A true source/target intertwining identity or conditional label-kernel theorem is still required.
+
+The scalar-principal (	imes) Ceva-centered cross term also remains live.
+
+## Current common core
+
+Across short C4 and long A2, the remaining obstruction is increasingly the same:
+
+[
+oxed{
+	ext{large positive scalar correlation}
+	o
+	ext{correctly normalized centered/label-valued physical operator}
+}
+]
+
+before any final (L^1) synthesis.
+
+Local fibres, fixed-word encodings, fixed-(D) absolute uppers, and generic completion multiplicities are no longer the main weakness.
