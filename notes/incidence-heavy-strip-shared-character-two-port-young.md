@@ -1,7 +1,7 @@
-# Rooted Minkowski energy survives the true shared-character two-port product
+# Rooted Minkowski energy survives an auxiliary transverse-\(p\) two-port product label
 
 **Branch:** \`research/incidence-closure-no-prime-menu\`  
-**Status:** proved a one-shared-character two-port collision/HS upper on every heavy synchronized strip. The unrestricted scalar eighth remains **OPEN**.
+**Status:** proved a positive/auxiliary-Fourier two-port collision upper for the transverse \(p\)-residue split-product label. **Typing correction:** this is not the physical shared A03 character of the vertical \(q\)-record system. The unrestricted scalar eighth remains **OPEN**.
 
 The previous checkpoint gives, for one \(K\)-leaf root-private heavy strip,
 the genuine A03 split-product rooted energy
@@ -24,19 +24,9 @@ r_j(w)=\#\{k:W_{jk}=w\},
 w_{\rm A03}=-W_{jk}.
 \]
 
-The immediate operator question is whether this gain survives the fact that
-the scalar branch carries **one shared multiplicative character** across the
-two physical ports.
+The collision gain survives **as a positive deterministic label calculation** through a two-port product of the transverse \(p\)-residue labels.  Young's inequality transfers the \(K^{-2/3}\) rooted gain to that auxiliary product-label distribution.
 
-It does.
-
-The reason is elementary but important: before Mellin transform, a
-two-port walk multiplies the two genuine A03 labels. Thus the walk-label
-distribution is a multiplicative convolution of the two rooted one-port
-distributions. Young's inequality transfers the \(K^{-2/3}\) rooted
-collision gain to the full two-port walk family.
-
-No second character is introduced.
+However, the heavy-strip leaves are native \(q\)-records. Their physical A03 Mellin coordinate is the split-product modulo \(q\). The \(p\)-residue Fourier transform below is therefore only an auxiliary unitary on a deterministic label; it is not a physical character supplied by the scalar identity.
 
 Moreover, retaining an ordered common boundary, exact C02 code, or any
 other physical decoration only **refines** the walk-label cells and cannot
@@ -89,7 +79,7 @@ and trivially
 
 The already-paid zero-product edges are omitted throughout.
 
-## 2. One shared character means one product label
+## 2. The auxiliary transverse-\(p\) product label
 
 For one two-port walk
 \[
@@ -97,16 +87,7 @@ For one two-port walk
 \qquad
 k\in L_j,\quad u\in R_j,
 \]
-the true A03 character contributes
-\[
-\chi(W_{jk})\,\chi(W_{ju})^{\varepsilon},
-\qquad
-\varepsilon\in\{+1,-1\},
-\tag{6}
-\]
-depending only on the fixed orientation convention.
-
-Thus the physical walk has the single multiplicative label
+we may deterministically form, in \(\mathbf F_p^\times\), the auxiliary product/ratio label
 \[
 \boxed{
 q_{\rm walk}
@@ -117,7 +98,7 @@ W_{jk}\,W_{ju}^{\varepsilon}
 \tag{7}
 \]
 
-There are not two independent character coordinates.
+This is a genuine function of the physical walk, but no scalar Mellin transform at \(p\) is inferred from it.
 
 Let
 \[
@@ -239,15 +220,15 @@ Thus common-boundary extraction introduces no loss in this upper.
 The full center record \(j\) remains an explicit Hilbert coordinate; no
 prefix flattening is used.
 
-## 5. The one-shared-character HS identity
+## 5. Auxiliary Fourier identity on the transverse \(p\)-label
 
-For one physical multiplicative character
+For an auxiliary Fourier character
 \[
-\chi\in\widehat{\mathbf F_p^\times},
+\chi_p\in\widehat{\mathbf F_p^\times},
 \]
-define the refined common-boundary amplitude
+define the refined common-boundary transform
 \[
-M_\chi(j,\beta,\sigma)
+M_{\chi_p}(j,\beta,\sigma)
 =
 \sum_q
 c_{j,\beta,\sigma}(q)\chi(q).
@@ -256,15 +237,15 @@ c_{j,\beta,\sigma}(q)\chi(q).
 
 Use the normalized character average
 \[
-\mathbb E_\chi
+\mathbb E_{\chi_p}
 =
 \frac1{p-1}\sum_\chi.
 \]
 
 Multiplicative orthogonality gives exactly
 \[
-\mathbb E_\chi
-|M_\chi(j,\beta,\sigma)|^2
+\mathbb E_{\chi_p}
+|M_{\chi_p}(j,\beta,\sigma)|^2
 =
 \sum_q
 c_{j,\beta,\sigma}(q)^2.
@@ -274,22 +255,16 @@ c_{j,\beta,\sigma}(q)^2.
 Sum the physical center and boundary/code coordinates. By (12),
 \[
 \boxed{
-\mathbb E_\chi
+\mathbb E_{\chi_p}
 \sum_{j,\beta,\sigma}
-|M_\chi(j,\beta,\sigma)|^2
+|M_{\chi_p}(j,\beta,\sigma)|^2
 \ll
 K^{13/3+o(1)}.
 }
 \tag{15}
 \]
 
-This is a genuine **one-character** Hilbert--Schmidt upper.
-
-The same character \(\chi\) appears on both ports through the product
-(7). Character orthogonality is used only after the two port labels have
-already been multiplied into the one physical walk label.
-
-There is no diagonal-character quantifier gap.
+This is a valid Fourier/Parseval identity for the auxiliary \(p\)-label. It is **not** the physical one-character Hilbert--Schmidt upper of the vertical \(q\)-record scalar branch. The exact transpose audit shows that the truly \(p\)-native character becomes a vertex gauge after the \(q\)-transpose, while the nonseparable A03 character of the vertical system lives modulo \(q\).
 
 ## 6. Comparable original reciprocal-row weights
 
@@ -341,8 +316,8 @@ K^2e_j.
 Summing as above,
 \[
 \boxed{
-\mathbb E_\chi
-\|M_\chi^{\rm wt}\|_{HS}^2
+\mathbb E_{\chi_p}
+\|M_{\chi_p}^{\rm wt}\|_{HS}^2
 \ll
 u_*^2v_*^2
 K^{13/3+o(1)}.
@@ -376,57 +351,20 @@ one-character common-boundary object.
 This does not identify A03 \(W_\square\) with any B09 quotient phase; the
 latter is merely retained as a unit decoration.
 
-## 8. What has been gained
+## 8. What has actually been gained
 
-Before this theorem, the pinned Minkowski result lived on rooted one-port
-edges and there was a possible character-placement concern.
+The pinned Minkowski gain survives deterministic port splitting, multiplicative convolution of the **transverse \(p\)-labels**, and common-boundary/code refinement.  What is *not* proved is the final scalar placement into the vertical \(q\)-native Mellin character.
 
-That concern is gone for the **upper**:
-
-\[
-\boxed{
-\text{rooted }W\text{-energy}
-\to
-\text{two-port multiplicative convolution}
-\to
-\text{same physical character}
-\to
-\text{common-boundary HS}
-}
-\]
-costs no power.
-
-The \(K^{-2/3}\) gain survives all four arrows.
-
-No second Mellin variable, no post-hoc projector, and no graph/chord
-realignment is used.
+Thus the \(K^{-2/3}\) gain is a real positive/Hilbert-label constraint, but at present it is not a signed scalar saving.
 
 ## 9. Exact remaining interface
 
-Equation (16) is an upper on the A03-character-retained synchronized-strip
-two-port object.
+Equation (16) is only an auxiliary \(p\)-label Fourier upper.  The exact remaining bridge is **prime/orientation alignment**:
 
-The scalar theorem still requires a lower of comparable type on a
-full-exponent portion of the original excess.
+- either transfer the transverse \(p\)-residue collision strictness to the genuine \(q\)-native split-product without losing its fixed power;
+- or use the \(p\)-label purely as a deterministic Hilbert decoration inside a joint \((p,q)\) contraction;
+- or prove that failure of such transfer forces a paid characteristic-zero carrier.
 
-The existing C04 signed-character-preserving amplification shows that a
-one-character lower can be propagated through Cauchy and common-boundary
-extraction once the original scalar Mellin covariance energy is large
-enough. What remains is to verify that the heavy two-native zero-curl
-source selected here is the same physical subsource on which that lower
-retains a polynomial fraction.
-
-Thus the next task is **source alignment / lower transfer**, not another
-incidence or character upper.
-
-A sufficient next statement is:
-
-> from a fixed-power fraction of the two-native zero-curl scalar source,
-> retain a fixed-power fraction of the synchronized heavy strips for which
-> the C04 signed A03 covariance lower is supported on the same
-> \(W_\square\)-labelled port atoms.
-
-If this alignment holds with no loss exceeding \(K^{2/3-o(1)}\), combine it
-immediately with (16).
+A direct appeal to C04's signed A03 lower is not yet legal, because that lower is tied to the native prime of its fixed-level record orientation.
 
 **Main scalar eighth remains OPEN.**
