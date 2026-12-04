@@ -1,0 +1,95 @@
+# A rooted B09 ladder switch preserves the shared aggregate projector and both literal phase channels
+
+**Exact scoped transfer, not a signed lower.** On one parallel true two-transition cell, the two vertical four-root records and the two horizontal ones can be oriented so that their **aggregate C01 code is exactly the same**, although their individual carry levels usually differ and neither new level need be divisible by the old prime. Their literal quotient ratio and the two additive voltages are the original checkerboard B09 holonomies (one sign convention for the graph voltage below). The four original row factors are read on the old physically used edges, not on the new mixed rows. This provides a real local input for the [one-projector aggregate Gram](support-native-covariance-shared-projector-arity.md), distinct from the impossible adjacent single-cycle substitution. The same-cell switch is a permutation, however; by itself it supplies no centered cancellation or above-diagonal inter-cell lower.
+
+## 1. Two actual paths and four literal witness chords
+
+Use the standard orientation of a [true parallel ladder cell](integrator-parallel-ladder-s4-b09-holonomy.md), with witness chords \(a,b\) along one path and \(a',b'\) along the other. Write \(d(c)=P(u)-P(v)\) for the score of an ordered witness chord \(c=(u,v)\), with first coordinate its head, second its tail. Assume the eight witness roots are distinct, and
+\[
+ d(b)-d(a)=d(b')-d(a')=D\ne0,\qquad
+ d(a')-d(a)=d(b')-d(b)=\Delta\ne0 .
+\]
+For the anchored version let the true graph paths be \(X_0-Y-X_1\) and \(X'_0-Y'-X'_1\) with literal old levels \(t,t'\). Thus \(d(a)=t-P(X_0)+P(Y)\), \(d(b)=t-P(X_1)+P(Y)\), and the analogous two identities hold in the other path. All carries and slopes are on these same roots.
+
+For a true transition record \(e=(c,d)\) of two ordered chords with score difference \(T=d(c)-d(d)\), define
+\[
+ \Gamma(e)=P(u_c)+P(v_d),\quad U(e)=\phi(u_c)+\phi(v_d),\quad
+ V(e)=\phi(v_c)+\phi(u_d),\qquad \phi(X)=3a_3X^2+2a_2X
+\]
+for \(P(X)=a_3X^3+a_2X^2+a_1X+a_0\). The opposite pair-sum is \(P(v_c)+P(u_d)=\Gamma(e)-T\) exactly. Compare the actual pair states
+\[
+ I=((a',a),(b,b')),\quad \text{levels }(+\Delta,-\Delta),\qquad
+ J=((b,a),(a',b')),\quad \text{levels }(+D,-D).                       \tag{1}
+\]
+For the **plus** aggregate, \(I\) and \(J\) select exactly the same four slots for \(\Gamma,U\):
+\[
+ u_{a'},\quad u_b,\quad v_a,\quad v_{b'},
+\]
+and the complementary four for \(V\). Their three aggregate codes agree identically over the integers. The order reversal on one record of each orientation is important; the two same-directed vertical records would not select these slots. A legitimate full shared \((\gamma,r,s)\) projective factor at the common scaling \(\lambda=1\) therefore equals one on this switch. This uses the genuine same-root arithmetic closure, not a claim of two componentwise projector equalities.
+
+The reference row weights are old. If \(p\mid t,t'\), then each old graph edge with witness chord \(c\) has first row \(g_{\rm old}=-d(c)\pmod p\) in the displayed companion orientation, so its old \(b_c=(n^2N_{g_{\rm old}})^{-1}\) is read directly from the actual chord and its known role. More generally at known original carry \(t\pmod p\) the row is \(t-d(c)\) in that convention. Thus both descriptions (1) have precisely
+\[
+ \Omega_I=\Omega_J=b_a b_b b_{a'} b_{b'}
+\]
+from the four already used graph edges. Reopen another orientation only with these same pulled-back weights; they are not the newer populations \(N_g\) for the recut rows. All other true cycle-edge factors, if present, remain outside these four slots.
+
+## 2. The genuine mixed-row Haar code requires no new divisor prime
+
+For a transition of exact level \(T\), write \(\tau=T\bmod p\), \(g=d(c)\bmod p\). Its chord rows are the literal \(g,g-\tau\). The phase obtained from
+\[
+ e_p(\gamma(g-\tau))\,L_{g}(\gamma,r,s)\,L_{g-\tau}(\gamma,s,r)
+\]
+on these slots is precisely \(e_p(-\gamma\Gamma(e)-r U(e)-s V(e))\), in the conventions of [the four-root C01 expansion](../checkpoints/c01-full-frequency-fixed-delta-scaled-gram.md). Indeed \((g-\tau)-P(u_c)-P(u_d)=-P(u_c)-P(v_d)\). The fixed row multiplier matters: using \(e_p(\gamma g)\) instead assigns the other pair-sum, which differs by \(\tau\); in the *plus aggregate* of (1) the two known offsets cancel because its two carries sum to zero. This is a new mixed-row identity, not a claim that the equal-row C01 input already includes these switches. Entry weights are as specified in §1.
+
+For completeness the aggregate norm proof persists with distinct **fixed exact** levels on input and output. Once \(e'\) of one output level is fixed, the aggregate \(C\) determines \(\Gamma(f')\) in the remaining output record of fixed level \(T'\). Its two alternate pair-sums are now \(\Gamma(f')\) and \(\Gamma(f')-T'\pmod p\), both fixed. The shifted two-potential argument uses only those fixed sums, not their equality. It again gives \(O(n)\) genuine \(f'\) on the regular union and \(O(1)\) when all aggregate potentials vanish and the \(p-1\) shared scalings must all be counted. At root scale the true degree with multiplicity is \(O((n+p)R_D)\) forward and \(O((n+p)R_\Delta)\) reverse, with \(R_D,R_\Delta\ll n^2 M^{o(1)}\) the fixed *exact* transition counts (orientation sign does not affect this upper). With the pulled-back four old factors \(\Omega\le n^{-8}\), rectangular Schur consequently gives
+\[
+ O_P\!\left(n^{-8}(n+p)\sqrt{R_D R_\Delta}\right).
+\]
+At the historical scale use normalized scaling or unit per-entry union weight as in the earlier theorem, or separately pay that all-zero axis. This is a genuine \((D,\Delta)\)-fixed upper; summing over independently varying levels needs an additional argument. Its extra weight factors are normalization, not extra power savings. It applies with the actual one-\(\chi\) phase and any held fixed \(\xi\) or carry frequencies **independent of the averaged Haar triple**.
+
+## 3. Literal additive and multiplicative ratios
+
+On the original B09 live chart use the literal rational quotient \(\theta(c,d)\), with reversal
+\(\theta(d,c)=-[d(c)/d(d)]\theta(c,d)\). Define
+\[
+ Q_I=\theta(a',a)\theta(b,b'),\qquad Q_J=\theta(b,a)\theta(a',b').
+\]
+Reversing both factors in each list introduces the same unit
+\(d(a)d(b')/[d(a')d(b)]\) in numerator and denominator. Hence
+\[
+ Q_J/Q_I
+ =\frac{\theta(a,b)\theta(b',a')}{\theta(a,a')\theta(b',b)}
+ =\mathcal H_{\mathrm{B09}} .                                        \tag{2}
+\]
+This is one physical character of the literal quotient; no modulus or denominator has been frozen.
+
+For source \(c=(x,y)\), target \(d=(a_0,b_0)\), gaps \(j=x-y,\ q=a_0-b_0\), and score difference \(L=d(c)-d(d)\), write the two original additive forms
+\[
+ Z_1(c,d)=\frac{qL}{j-q},
+ \qquad Z_2(c,d)=\frac{(a_0-x)L}{j-q}.
+\]
+They obey \(Z_1(d,c)=Z_1(c,d)+L\) and \(Z_2(d,c)=-Z_2(c,d)\) by direct substitution. Let \(H_i\) be the checkerboard horizontal sum minus vertical sum (same orientations as the numerator and denominator of (2)). The reversed lists (1) have exactly the same difference \(H_1\), because the \(L\)-corrections in each list are opposite true levels and cancel. Their graph voltage difference is \(-H_2\). Thus a single actual additive–Mellin phase is preserved, with the fixed sign change of the graph-frequency convention only. This is different from freezing \((j-q)^{-1}\) or paying a second Fourier averaging.
+
+## 4. The precise remaining obstruction to a lower
+
+On the actual **same-cell** subgraph the correspondence \(I\mapsto J\) in (1) is a permutation of the eight true root slots, hence one-to-one. With the weights in §1 its compressed kernel in counting coordinates is a phase-decorated partial permutation, with nonzero singular values exactly the physical atom weights \(\Omega_I\), independently of \(\chi,\xi\) on the live chart. A direct trace against the permutation back to \(I\) correctly counts the weight once. Bounding only by a norm, or by the nuclear norm \(\sum\Omega_I\), permits the whole positive mass. Similarly a squared-frequency pairing with weighted-constant inputs counts two atom weights, not the singly weighted trace term. Thus (2) does not by itself force a nonprincipal mode or turn that positive trace into a decorrelated off-diagonal matrix. A useful next step must compare genuinely **different** physical cells or expose an actual varying complementary coordinate, at the needed original weights.
+
+There is a second simple guardrail if the complementary Hilbert coordinates contain the entire outside of both circles and one plans to fix \(\Delta\). The outside then knows \(X_0,X_1,X'_0,X'_1,t,t'\). The only two missing graph vertices satisfy exactly
+\[
+ P(Y')-P(Y)=\Delta-t'+t+P(X'_0)-P(X_0).                               \tag{3}
+\]
+On fully cross-root-private paths and an integer score-injective macro this known right side is nonzero. The actual binary difference divisor bound therefore fixes both readers \(Y,Y'\) to \(M^{o(1)}\) possibilities; all four witness scores and their true ordered chord lifts are then divisor-thin as well. If the paths allow the same middle physical root, the zero right side may have \(n\) choices and is not included in this claim. In particular one cannot freeze *all* outside data, exact \(\Delta\), and cross privacy and still assume a broad independent live local-cell summation. This is the same original physical constraint, not an invented orthogonal coordinate.
+
+## 5. True rooted fixture
+
+For \(P(x)=x^3,\ p=173\), take the two actual graph paths
+\[
+ (12,133,10),\qquad (9,170,1),
+\]
+with respective witness pairs
+\[
+ a=(2,29),\quad b=(30,37),\qquad a'=(6,62),\quad b'=(45,69).
+\]
+Their literal carries are \(-2375290,-5150383\), both divisible by 173, while \(D=728,\ \Delta=-213731\) are both units. All 14 positive roots are signed raw/score injective on their own complete support. The original four marked rows are \(161,125,64,28\), with actual multiplicities \(2,3,3,4\). The shared three-coordinate integral aggregate is \((380114,19614,21726)\). The old checkerboard phase (quotient, recut voltage, graph voltage) is \((171,136,18)\pmod{173}\); the switch gives \((171,136,155)\). All denominators are live, and (3) really reads a nonzero integer. This is a genuine pair of rooted **two-edge paths**, not an assertion that these two paths already extend to a prescribed pair of private induced closed cycles or carry a large centered trace.
+
+[Exact regression](../experiments/check_support_rooted_ladder_mixed_row_shared_projector.js). The unrestricted scalar eighth is still open.
