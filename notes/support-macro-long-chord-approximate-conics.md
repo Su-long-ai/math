@@ -73,7 +73,7 @@ can be chosen of size \(M^{O(1)}\) by minors of the integer
 evaluation matrix; no uniform coefficient of the real
 score centre is needed. This is the approximate determinant
 principle of
-[Heath-Brown's near-curve method](https://doi.org/10.1016/j.jnt.2008.11.008),
+[Heath-Brown's near-curve method](https://arxiv.org/abs/0806.4330),
 with the small six-column bound above kept explicit.
 
 ## 2. Each auxiliary conic costs only \(M^\epsilon\)
