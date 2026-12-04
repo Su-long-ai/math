@@ -429,3 +429,88 @@ K_p(mathbf D)gg n.
 Bare counting only gives (K_p(mathbf D)ge n^{Delta-o(1)}).
 
 The root-injective density gate and the root-injective parallel-word gate must not be conflated.
+
+
+---
+
+## 12. Audit after main's bank-first hard-dyad theorem
+
+Main commit
+`e67930cb5ea87d0edd22a9f03630255a2e8ceff9`
+correctly improves Part I of this checkpoint.
+
+By freezing the bank masks first and then dyadizing the marked square source in
+[
+(p,t,R_t,R^{m inj}_{p,t},R^{m inj}_{p,t}/R_t),
+]
+one can retain an excess-carrying marked cell with
+[
+R^{m inj}_{p,t}=M^{-o(1)}R_t
+]
+through the standard diagonal-exponent normalization.
+
+Therefore the **per-preselected-(t) density-retention localization problem is closed**.
+
+The conditional private-necklace extraction can indeed be run in the marked working graph while testing holes in the full original ambient graph.
+
+This agrees with Part I above.
+
+### What the bank-first theorem does not prove
+
+The marked hard-dyad cell is still a union over many first primes (p).
+
+Later, after choosing a cubic increment word (mathbf D), let
+[
+K_p(mathbf D)
+]
+denote the selected exact full-label support carrying that same prime.
+
+The bank-first theorem supplies root injectivity **objectwise**:
+every chain remembers one legal (p).
+
+It does not prove a concentration statement
+[
+exists p:quad
+K_p(mathbf D)ge n^{1+o(1)}
+]
+for an excess-carrying word.
+
+The modular B09 KST theorem is fixed-prime: two ladder states must live in the same (mathbf F_p) and the same root-injective (A_p).
+
+Thus the later assertion
+[
+	ext{“parallel-chain pairing preserves the same first-prime provenance”}
+]
+is a typing statement only if the pairing is restricted within each (p)-fiber.
+
+Once it is so restricted, the quantitative usefulness of KST still depends on the sizes (K_p(mathbf D)).
+
+If
+[
+K_p(mathbf D)ll n,
+]
+the generic KST upper
+[
+K_p(mathbf D)^{3/2}n^{1/2}+K_p(mathbf D)
+]
+is not smaller than the trivial (K_p(mathbf D)^2) scale.
+
+So the fixed-prime word-support entropy isolated in Sections 6--10 remains a downstream gate.
+
+### Correct updated split
+
+[
+oxed{
+	ext{bank-first marked hard dyad localization: CLOSED}
+}
+]
+
+but
+
+[
+oxed{
+	ext{fixed-}p	ext{ broad full-label word for useful KST: OPEN}.
+}
+]
+
+This does not affect the verifier's fixed-(D) absolute row-normalized upper, which needs neither root injectivity nor KST.
