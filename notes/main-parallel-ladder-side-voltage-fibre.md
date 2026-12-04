@@ -424,6 +424,81 @@ exception, not a Fourier-normalization artefact.
 
 ---
 
+## 4.1 The resonance has at most two vertical-gap offsets per horizontal packet
+
+For fixed
+
+\[
+D,\Delta,u,u'
+\]
+
+regard the resonance polynomial as a polynomial in the left vertical
+displacement \(e\).
+
+Expanding (14),
+
+\[
+\boxed{
+\begin{aligned}
+\mathscr R(e)
+={}&
+-D(u+u')e^2
+\\
+&+
+\bigl[
+D(u+u')(u-u')
+-
+2\Delta uu'
+\bigr]e
+\\
+&+
+\Delta uu'(u-u').
+\end{aligned}
+}
+\tag{17a}
+\]
+
+On the clean long branch
+
+\[
+D\Delta uu'\ne0
+\]
+
+and in characteristic different from \(2\), the polynomial (17a) cannot
+vanish identically.
+
+Indeed, if its quadratic coefficient vanished then
+
+\[
+u'=-u.
+\]
+
+But the linear coefficient would then be
+
+\[
+-2\Delta u(-u)=2\Delta u^2\ne0.
+\]
+
+Therefore
+
+\[
+\boxed{
+\#\{e:\mathscr R(D,\Delta,u,u',e)=0\}\le2
+}
+\tag{17b}
+\]
+
+over every good field, and likewise over the integers.
+
+So once the two horizontal \(J\)-transition labels and the two exact score
+increments are fixed, the resonant branch has only a two-element menu for
+the vertical \(J\)-offset.
+
+This is an actual reduction of the two-center raw-state entropy.  It does
+not require fixing a voltage value and does not use Fourier analysis.
+
+---
+
 ## 5. Equal-horizontal-increment special case
 
 If the two full-label transitions happen to have the same ordinary
