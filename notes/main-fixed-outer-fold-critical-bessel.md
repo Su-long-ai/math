@@ -663,3 +663,29 @@ plus the already-separated denominator/role carriers.
 The unrestricted scalar theorem remains open, but the fixed-outer
 rank-drop problem has been reduced from an arbitrary critical hypersurface
 to an explicit contracted/cusp locus.
+
+
+---
+
+## 12. Regression status
+
+GitHub Actions **Integrator support regressions** run
+
+\[
+\texttt{47237926475}
+\]
+
+completed successfully on this branch.  The fold step printed live witnesses
+at seven good primes; for example at \(p=31\),
+
+\[
+(X,j_1,j_2)=(0,1,15),
+\qquad
+v=(4,11,19),
+\qquad
+D_v(\det D\Phi)=21\ne0.
+\]
+
+The workflow also reran the existing positive-to-nonprincipal normalization
+regression successfully.  These checks certify the finite formulas and
+witnesses only; the fold/quasi-finite argument above is the proof.
