@@ -602,3 +602,58 @@ edge-disjoint thinning, or fractional packing.
 
 No second formal (1/p), (1/n), or (n^{-k}) factor may be counted after
 this identification.
+
+
+---
+
+## 15. Same-cycle matrix elements reproduce B_C exactly
+
+There is a useful direct check of the moment order.
+
+Take one retained cycle (C) and two physical positions (i,j).  In the
+counting-space realization, the two weighted incidence coefficients are
+[
+left(rac{B_C}{b_{e_i(C)}}ight)^{1/2},
+qquad
+left(rac{B_C}{b_{e_j(C)}}ight)^{1/2}.
+]
+
+The physical block contributes
+[
+sqrt{b_{e_i(C)}b_{e_j(C)}}.
+]
+
+Therefore the scalar coefficient of the same-cycle matrix element is
+[
+oxed{
+left(rac{B_C}{b_i}ight)^{1/2}
+sqrt{b_ib_j}
+left(rac{B_C}{b_j}ight)^{1/2}
+=
+B_C.
+}
+	ag{30}
+]
+
+So a same-cycle physical relation is weighted by the original cycle product
+**exactly once**.
+
+For two different cycles (C,C'), the identical computation gives
+[
+oxed{sqrt{B_CB_{C'}}.}
+	ag{31}
+]
+
+Equations (30)--(31) are the precise reason the weighted Hilbert formulation
+matches both:
+
+- the one-cycle moment lower (sum_CB_C);
+- the two-cycle/covariance quadratic forms naturally produced by the
+  physical Schur/B09 operator.
+
+No extra Cauchy step is needed merely to translate between edge atoms and
+cycle atoms.
+
+What may still require a separate argument is positivity/coherence of the
+specific centered physical block being paired.  That is an operator
+structure issue, not a cycle-weight normalization issue.
