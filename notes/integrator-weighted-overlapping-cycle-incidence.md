@@ -408,3 +408,197 @@ Equation (15) proves that this is exactly the normalization compatible with the 
 Thus this theorem repairs the cross-word normalization gate but does not by itself announce the unrestricted scalar eighth.
 
 **Main scalar eighth remains OPEN.**
+
+
+---
+
+## 12. Equivalent weighted-Hilbert formulation (preferred normalization)
+
+The cleanest way to read Sections 2--7 is as a change of Hilbert measure.
+
+Define the physical weighted space
+[
+oxed{
+mathsf H_E
+=
+ell^2(E,b),
+qquad
+|f|_{mathsf H_E}^2
+=
+sum_e b_e|f(e)|^2,
+}
+	ag{21}
+]
+and the complete overlapping-cycle weighted space
+[
+oxed{
+mathsf H_C
+=
+ell^2(mathscr C_{2k},B),
+qquad
+|F|_{mathsf H_C}^2
+=
+sum_C B_C|F(C)|^2.
+}
+	ag{22}
+]
+
+In these weighted spaces the position incidence needs **no explicit scalar
+coefficient**:
+[
+oxed{
+(mathsf P_j f)(C)
+=
+U_{C,j}f(e_j(C)).
+}
+	ag{23}
+]
+
+Indeed
+[
+|mathsf P_j f|_{mathsf H_C}^2
+le
+sum_e
+|f(e)|^2
+sum_{C:e_j(C)=e}B_C.
+]
+Therefore
+[
+oxed{
+|mathsf P_j|^2
+le
+sup_e
+rac1{b_e}
+sum_{C:e_j(C)=e}B_C
+=
+sup_e
+sum_{C:e_j(C)=e}
+prod_{r
+e j}b_{e_r(C)}.
+}
+	ag{24}
+]
+
+This is exactly the rooted weighted load (6).
+
+Conjugating (23) by the unitary maps
+[
+f(e)mapsto b_e^{1/2}f(e),
+qquad
+F(C)mapsto B_C^{1/2}F(C)
+]
+gives the counting-space incidence (4).  Thus (4) is not an extra weighting
+choice; it is simply the matrix of the ordinary physical incidence between
+the natural weighted Hilbert spaces.
+
+Likewise the physical all-(delta) kernel
+[
+sqrt{b_eb_{e'}},1_{esim e'}u_{e,e'}
+]
+on counting (ell^2(E)) is unitarily equivalent to the integral operator
+[
+(mathsf Kf)(e)
+=
+sum_{e'}1_{esim e'}u_{e,e'},b_{e'}f(e')
+	ag{25}
+]
+on (mathsf H_E), with the same
+[
+|mathsf K|ll n^{-1}.
+]
+
+Hence
+[
+oxed{
+mathsf K_{ij}^{m cyc}
+=
+mathsf P_imathsf Kmathsf P_j^*
+}
+	ag{26}
+]
+acts directly on (mathsf H_C) and has
+[
+|mathsf K_{ij}^{m cyc}|
+le
+|mathsf P_i|,|mathsf K|,|mathsf P_j|.
+	ag{27}
+]
+
+Most importantly, the constant chain vector
+[
+mathbf 1_Cequiv1
+]
+has norm
+[
+oxed{
+|mathbf 1_C|_{mathsf H_C}^2
+=
+sum_CB_C,
+}
+	ag{28}
+]
+which is **exactly** the full weighted cycle moment from the extraction
+theorem.
+
+So there is no moment-order mismatch caused by the incidence normalization:
+the complete cycle moment is the native (ell^2(B)) mass of the chain
+space itself.
+
+This weighted-space formulation supersedes any ambiguous reading of Section
+7 in which (B_C^{1/2}) is inserted a second time into an already weighted
+chain vector.
+
+---
+
+## 13. Uniform rooted-load bound with only the physical root count
+
+For completeness, (24) needs no almost-regular hypothesis.
+
+After one oriented simple graph edge is fixed, a simple (2k)-cycle has at
+most (2k-2) further free graph vertices.  Each lies in the physical
+(n)-point root set (up to the fixed bipartite role copy), so
+[
+#{C:e_j(C)=e}le C_k n^{2k-2}.
+]
+Since every nondistinguished atom is at most (n^{-2}),
+[
+rac1{b_e}sum_{C:e_j=e}B_C
+le
+C_k n^{2k-2}n^{-2(2k-1)}
+=
+C_k n^{-2k}.
+]
+Therefore
+[
+oxed{
+|mathsf P_j|
+ll_k n^{-k}.
+}
+	ag{29}
+]
+
+The small size in (29) should not be advertised as a new independent
+(n^{-k}) analytic saving: it contains the actual scalar normalization of
+the other (2k-1) edges.  Its role is to prove that the overlapping-cycle
+lift is contractive and loses no positive power.
+
+---
+
+## 14. Correct remaining scalar check
+
+With (21)--(29), the former **cross-word copy/moment normalization** problem
+is removed.
+
+The remaining check is narrower and purely structural:
+
+> verify that the centered scalar/B09 contribution to be contradicted is
+> represented by a bounded sum of quadratic/trace forms on
+> (mathsf H_C=ell^2(mathscr C_{2k},B)) whose physical edge block is the
+> already-proved all-(delta) / two-port operator.
+
+If that identification is made, (27)--(28) compares the upper and the
+weighted cycle lower in the same moment order without any word localization,
+edge-disjoint thinning, or fractional packing.
+
+No second formal (1/p), (1/n), or (n^{-k}) factor may be counted after
+this identification.
