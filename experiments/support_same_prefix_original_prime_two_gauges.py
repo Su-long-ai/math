@@ -27,6 +27,9 @@ def gap(a):
 def zeta(a,b):
     return Fraction((score(a)-score(b))*gap(b),gap(a)-gap(b))
 
+def zeta2(a,b):
+    return Fraction((score(a)-score(b))*(b[0]-a[0]),gap(a)-gap(b))
+
 j,r=gap(a),gap(c)
 delta=score(a)-score(c)
 W=f(z)-score(a)
@@ -51,13 +54,17 @@ def phases(row):
     assert full==h+Fraction(t*k,k-j)+Fraction(t*r,s-r)
     assert s*Fraction(k,gcd(k,s))==k*Fraction(s,gcd(k,s))
     assert delta%gcd(k,s)==0
-    return h,full
+    h2=delta*(Fraction(c[0]-a[0],j-r)+Fraction(b[0]-d[0],k-s))
+    full2=zeta2(a,c)+zeta2(d,b)-zeta2(a,b)-zeta2(d,c)
+    assert full2==h2-Fraction(t*(b[0]-a[0]),j-k)+Fraction(t*(c[0]-d[0]),s-r)
+    assert delta%gcd(b[0]-d[0],b[1]-d[1])==0
+    return h,full,h2,full2
 
 def labels(row):
     _,w,u,v=row
     m=w+u-v
     assert f(m)-K==3*(w+u)*(w-v)*(u-v)!=0
-    return (m,(z-w)*(u-v),(z-u)*(w-v),phases(row)[0])
+    return (m,(z-w)*(u-v),(z-u)*(w-v),phases(row)[0],phases(row)[2])
 
 def res(x,p):
     x=Fraction(x)
@@ -87,9 +94,10 @@ def product_terminal(row,i):
 
 for row in rows:
     p,b,d,t=binary(row)
-    h,g=phases(row)
+    h,g,h2,g2=phases(row)
     assert live(PREFIX+row[1:],p)
     assert res(h,p)==res(g,p)
+    assert res(h2,p)==res(g2,p)
     product_terminal(row,1)
     product_terminal(row,2)
 target=rows[4]
@@ -106,7 +114,7 @@ assert res(labels(rows[0])[1],139)==res(labels(rows[7])[1],139)
 idx=(2,4)
 A=[17,11,5,3,2,7,13,19]
 test=[]
-for l in (0,1,2,3):
+for l in range(5):
     accum=0
     for i,jj in product(idx,repeat=2):
         p,q=rows[i][0],rows[jj][0]
@@ -135,7 +143,7 @@ for l in (0,1,2,3):
 # Explicit weighted exact-alias / prime-attachment census over all 8 atoms.
 sizes=Counter(row[0] for row in rows)
 assert sizes[2689]==2
-for label in range(4):
+for label in range(5):
     cls=Counter(labels(row)[label] for row in rows)
     assert max(cls.values())<=2
     for F,G in product(rows,repeat=2):
