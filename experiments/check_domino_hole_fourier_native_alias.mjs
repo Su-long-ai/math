@@ -9,10 +9,11 @@ const rows = [
   { t:-53100, Y:[29,5,42], w:[[47,51],[39,46],[12,40],[87,90],[34,33],[37,31]] },
   { t: 19892, Y:[29,5,10], w:[[38,22],[56,52],[32,28],[14,6], [34,33],[37,31]] },
 ];
+const leavesLeak = [2,7,8,18,19,25,43,49,50,54];
 const cells = [[0,0],[1,0],[1,1],[2,1],[2,2],[0,2]];
 const holes = [[0,1],[2,0],[1,2]];
 const priv = rows.flatMap(row => row.w.slice(0,4).flat());
-const ambient = [...new Set([...X,...rows.flatMap(row => [...row.Y,...row.w.flat()]),...rootsExtra])];
+const ambient = [...new Set([...X,...rows.flatMap(row => [...row.Y,...row.w.flat()]),...rootsExtra,...leavesLeak])];
 const bank = [...priv,3,21,...rootsExtra];
 assert.equal(new Set(priv).size,16);
 assert.equal(new Set(bank).size,bank.length);
@@ -82,6 +83,13 @@ for(const A of [ambient,bank]) {
   assert.equal(val(D,starts[0])*val(D,starts[1]),1);
 
   const coat = s=>corr(W,s);
+  if(A===ambient) {
+    assert.deepEqual([delta,delta+b,delta-b,delta+c,delta-c,delta+b+c,delta+b-c,delta-b+c,delta-b-c].map(coat),
+       [4,8,2,0,2,4,0,0,0]);
+    assert.equal(corr(D,delta),-2);
+    assert.equal(corr(DD,delta),-4);
+    assert.equal(val(DD,starts[0])*val(DD,starts[1]),1);
+  }
   for (const s of [0,delta,-delta,b,c,b+c,12,3*p]) {
     assert.equal(corr(D,s),2*coat(s)-coat(s+b)-coat(s-b));
     let rhs=4*coat(s);
