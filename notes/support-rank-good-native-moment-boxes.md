@@ -151,6 +151,22 @@ In particular
 For \(d\) prime \(\ge5\) (or any \(d\) coprime to six)
 this is at least \(3d\), and avoids inferring the old
 \(M^{1/6}\) ceiling for a genuinely high-degree curve.
+A further parity option, pointed out in the independent
+trace-decoupling audit, is available if **one exact branch
+of the target at infinity has odd intersection multiplicity**
+(for instance a simple intersection, or odd total \(d\)).
+Indeed \(q^*W_{\rm tar}=2W\) as divisors on each normalization.
+Every ramification index above that one branch is even,
+so \(\deg(C^\nu\to{\cal D}^\nu)\) is even. It follows that
+\(d\mid3m\), giving the better lower degree
+\(3d/\gcd(d,3)\). A simple intersection at the selected
+native rank-good pivot suffices for this refinement:
+the degree-\(d\) binary form defining the target
+infinity intersection is preserved in the primitive
+reduction, and a simple reduced root has to come from
+one simple geometric factor (coalescing repeated factors
+cannot create it). This parity option does not require
+changing the rank-good construction or adding a prime.
 Nonfixed components only contribute among bounded
 intersections with conjugates, and the total
 degree of the pullback is at most \(6d\).
@@ -161,7 +177,9 @@ on the actual \(O(M)\) affine gap box consequently gives
        T_d \ll_d L b_*\, M^{\gcd(d,6)/(3d)}
                       (\log(2M))^{C_d}
 \]
-for the old weight of this **exact degree-\(d\)** curve.
+for the old weight of this **exact degree-\(d\)** curve;
+under the odd-infinity option one can replace \(\gcd(d,6)\)
+in the exponent by \(\gcd(d,3)\).
 Neither the curve nor any approximating rational coefficients
 were provided in the original data.
 
