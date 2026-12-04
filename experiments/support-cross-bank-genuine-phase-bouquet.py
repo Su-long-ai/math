@@ -122,3 +122,18 @@ assert (F1[0],F1[1],qh[0],qh[2],qv[0]) in out
 assert (F2[0],F2[1],qh[1],qh[3],qv[1]) in out
 print("True 20-root bouquet:",t,qh,qv,"absolute token bits",token.bit_length())
 print("Support-only decode list:",sorted(out))
+
+def negswap(R):
+    return R[1][::-1],R[0][::-1]
+for E,F_,q,knd in [(E1,F1,qh[0],"upper raw"),(B,F1,qv[0],"upper curvature")]:
+    R=V(E,F_)/H(E,F_)
+    EL,FL=negswap(E),negswap(F_)
+    assert H(EL,FL)==-H(E,F_)
+    RL=V(EL,FL)/H(EL,FL)
+    assert val(R,q)>0 and val(RL,q)==val(R,q)
+    assert red(R,q)==red(RL,q)==0
+    if knd=="upper raw":
+        assert (gap(EL[1])-gap(FL[1]))%q==0
+    else:
+        assert red(K(EL[1])-K(FL[1]),q)==0
+    print(knd,"and its paired lower variant:",q,"valuation",val(R,q),val(RL,q))
