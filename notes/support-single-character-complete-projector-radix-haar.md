@@ -355,3 +355,119 @@ observable transfer on the row-centered physical source.
 
 **Multi-prime / multi-divisor entropy upper remains CLOSED.**  
 **Unrestricted scalar eighth remains OPEN.**
+
+
+## 8. Refinement: deterministic sign tags reduce the label count back to (k+1)
+
+The (2k+1) labels above were used only because absolute values lose the
+sign of each projector product.  One can encode those signs inside the same
+ordinary rational Haar character without using another character.
+
+Now choose only
+[
+J=k+1
+]
+distinct projector labels
+[
+lambda_0,ldots,lambda_k.
+]
+Keep the same polynomial-height bound
+[
+|N_{lambda_j}(E,F)|le M^{C_*}
+]
+and the same radix
+[
+R>2kV_*+1.
+]
+
+Choose (k+1) distinct deterministic auxiliary primes
+[
+pi_0,ldots,pi_k>M^{C_*}.
+]
+By Bertrand, they may all be chosen at polynomial height.  In particular no
+(pi_j) divides any nonzero physical projector integer used in the
+argument.
+
+Put
+[
+epsilon_j(E,F)
+=
+{f1}_{N_{lambda_j}(E,F)<0}
+]
+and define the tagged packed observable
+[
+oxed{
+mathfrak T_k(E,F)
+=
+prod_{j=0}^{k}
+ |N_{lambda_j}(E,F)|^{R^j}
+ pi_j^{epsilon_j(E,F)}.
+}
+	ag{14}
+]
+
+Use one full Haar character of (mathbf Q_{>0}^{	imes}) on
+(mathfrak T_k).
+
+For every physical prime (ell
+otin{pi_0,ldots,pi_k}), the same
+balanced-radix argument gives coordinatewise equality of the **absolute**
+projector valuations.  At the tag prime (pi_j), Haar survival gives
+[
+sum_{i=1}^{k}epsilon_j(E_i,F_i)
+=
+sum_{i=1}^{k}epsilon_j(E_{i+1},F_i),
+	ag{15}
+]
+because the tag primes occur nowhere else.
+
+Therefore, for every (j),
+[
+oxed{
+prod_{i=1}^{k}
+ N_{lambda_j}(E_i,F_i)
+=
+prod_{i=1}^{k}
+ N_{lambda_j}(E_{i+1},F_i).
+}
+	ag{16}
+]
+
+The signed (d_Ed_F) prefactors cancel exactly on the alternating word, so
+(16) yields
+[
+P_+(lambda_j)=P_-(lambda_j)
+qquad(0le jle k).
+]
+Since (P_+-P_-) has degree at most (k), the (k+1) distinct labels give
+[
+oxed{P_+equiv P_-}.
+	ag{17}
+]
+
+Hence the exact secant multisets coincide, and the weighted traversal gives
+the same estimate
+[
+oxed{
+mathbb E_chi|K_chi|_{S_{2k}}^{2k}
+le
+L_k B^{k+1}eta^{k-1}
+}
+	ag{18}
+]
+with
+
+- one ordinary rational Haar character;
+- only (k+1) complete physical projector labels;
+- full projector valuations;
+- exact original weights.
+
+The auxiliary tag primes are fixed deterministic bookkeeping constants,
+not record-dependent prime names and not extra sampled physical marks.
+They are used only to encode the signs lost by passing to positive packed
+integers.
+
+This refinement supersedes the (2k+1)-label count in §§1--4 when the
+shortest projector tuple is desired.  The same guardrail remains: the radix
+(R=O_k(log M)) makes the packed observable unsuitable as a fixed-degree
+B09 intertwiner.
