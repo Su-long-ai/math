@@ -1,4 +1,32 @@
-# Current main continuation — corrected post-integration frontier
+# Current main continuation — weighted overlapping-cycle normalization
+
+**Main theorem OPEN. Read this block first.**
+
+### Long signed P0
+
+Do not return to fixed-word pigeonholing or edge-disjoint cycle packing merely to control copy load.  On the complete overlapping true cycle family use the natural weighted spaces
+[
+ell^2(E,b),qquad
+b_e=(n^2N_{g(e)})^{-1},
+]
+and
+[
+ell^2(mathscr C,B),qquad
+B_C=prod_{ein C}b_e.
+]
+The position incidence has subunit norm because its rooted load is
+[
+b_e^{-1}sum_{C
+i e}B_C,
+]
+and a fixed edge lies in at most (O_k(n^{2k-2})) simple (2k)-cycles.  Same-cycle matrix elements reproduce (B_C) exactly, so the complete weighted cycle moment and the physical all-delta) Schur block are now in the same moment order.
+
+The remaining theorem is **not another copy/weight estimate**.  It is to identify the centered literal-B09/scalar contribution with a bounded sum of these weighted chain quadratic/trace forms, retaining the genuine shared character/projector and without counting a second formal (1/p) or (1/n).
+
+### Short C4
+
+Generic crossed-principal components are already paid.  Continue only on the real dominating source-(mu) / target-horizontal critical carrier.  A1's native-repair reciprocity now ties the literal B09 vertical factor directly to the exact block-offset/repaired score coordinate; exploit that bridge or an exact curved selector, not another source-(mu) image theorem.
+
 
 **Main theorem OPEN. Read this block first.**
 
