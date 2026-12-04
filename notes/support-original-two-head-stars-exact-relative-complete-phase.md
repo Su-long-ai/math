@@ -296,3 +296,27 @@ complete product valuation contrasts at their two distinct fresh
 crossed primes are exactly \((1,1,1,1;0,0,0,0)\) and its reverse.
 The finite example tests the original orientation and dyad,
 not the eventual quantitative selection argument.
+
+
+### Exact splice to the original fully gauge-free checkerboard
+
+On the independently retained
+[exact moving checkerboard](original-positive-primes-in-exact-moving-checkerboard.md)
+source, let
+\(V(E,F_i)=\phi(e,c_i)\phi(i,d_i)/(\phi(e,i)\phi(c_i,d_i))\)
+with the original true physical rows \(E=(e,i),F_i=(c_i,d_i)\).
+In the **relative** quotient against another already selected
+reference \(F_0\), the unknown actual source vertical
+\(\phi(e,i)\) cancels identically over the rationals, and the two
+opposite vertical factors are known from the true reference
+rows. The proof above is then read with **unreversed** target
+second-chord coordinates: the offsource form remains \(U N B\)
+and the crossed first-port argument is unchanged. Thus the same
+relative exact squareclass-vector receiver applies directly to the
+full checkerboard, with no artificial second chord or lost
+denominator gauge. This is a relative multi-reference receiver.
+On the narrower positive prime-marked numerator source, a
+[separate single-label receiver](support-original-checkerboard-bounded-order-class-decoder.md)
+handles one **large fixed order** exact absolute class of \(V\)
+by decoding its real transverse prime. Neither gives such a
+short exact class forecast from the original unsigned weight.
