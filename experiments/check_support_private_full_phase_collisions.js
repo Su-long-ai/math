@@ -52,3 +52,24 @@ hard({data:[[[19,630],[776,380]],[[94,854],[346,99]],[[646,716],[829,168]],[[433
 hard({data:[[[260,1020],[596,234]],[[578,1046],[722,440]],[[27,1077],[79,193]],[[129,1082],[649,666]]],
  q:31n,p:2671n,t:-1242527832n,m:25n,L:5n,a:1n,j:[15n,28n,4n,8n],h:1n,full:4n,V:24n,mirror:false});
 console.log('private literal collision checks: authentic opposite state mirror and authentic four distinct gap states; both larger-p charts live');
+
+{
+ const rows=[[[118n,139n],[1039n,719n]],[[641n,1075n],[857n,950n]],[[732n,1042n],[372n,341n]],[[1005n,774n],[1096n,242n]]];
+ const q=47n,p=509n,t=-750969947n,a=1n,m=35n,L=1n;
+ const raw=rows.flat(2); assert.equal(new Set(raw).size,16);
+ for(const r of [p,q])assert.equal(new Set(raw.flatMap(x=>[mod(x,r),mod(-x,r)])).size,32);
+ assert.equal(new Set(raw.flatMap(x=>[mod(f(x),p),mod(-f(x),p)])).size,32);
+ assert.equal(t%p,0n);
+ for(const [e,i]of rows){assert.equal(G(e)-G(i),t);assert.equal(mod(gap(e)-gap(i),q),m);assert.equal(R(G(e),(gap(e)-a)**2n,q),L);}
+ const edges=[[0,1],[2,3],[0,3],[2,1]];
+ for(const [prime,expected,expectedH,expectedV] of [
+   [q,['36,18','36,18','17,27','12,10'],43n,20n],
+   [p,['372,375','28,436','12,371','307,198'],81n,406n]
+ ]){
+   const z=edges.map(([i,k])=>phases(rows[i],rows[k],prime,t).slice(1));
+   z.forEach((pair,k)=>assert.equal(pair.join(','),expected[k]));
+   assert.equal(mod(z[0][0]+z[1][0]-z[2][0]-z[3][0],prime),expectedH);
+   assert.equal(R(z[0][1]*z[1][1],z[2][1]*z[3][1],prime),expectedV);
+ }
+}
+console.log('q47 live rectangle: genuine opposite nonmirror phase collision, both q and p rectangular holonomies nevertheless nontrivial');
