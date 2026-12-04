@@ -548,3 +548,199 @@ is superseded by the precise star-side centered Bessel target (25).
 the centered star analysis and scalar-principal × label-centered cross term.
 
 **Main scalar eighth remains OPEN.**
+
+
+---
+
+## 11. Exact \(\mu^3\)-energy of the star analysis map
+
+The switch-frequency measure is not Haar.  The hard-level Fourier identity is
+
+\[
+d\mu(\theta)
+=
+\frac{|S(\theta)|^4}{R_0}\,d\theta,
+\qquad
+\mathbb E_\mu e(-\theta t)
+=
+\frac{R_t}{R_0}.
+\tag{27}
+\]
+
+Therefore one must evaluate the star analysis norm in \(L^2(\mu^3)\), not
+in flat Fourier measure.
+
+For one star state \(\sigma\), define the three star phase coordinates
+
+\[
+q_0(\sigma)=h+P(x_{01}),
+\]
+\[
+q_1(\sigma)=h+P(x_{02}),
+\]
+\[
+q_2(\sigma)=h+P(x_{03}).
+\tag{28}
+\]
+
+Then (9) is simply
+
+\[
+U_{\gamma,\alpha,\beta}(\sigma)
+=
+e(-\gamma q_0(\sigma))
+e(-\alpha q_1(\sigma))
+e(-\beta q_2(\sigma)).
+\tag{29}
+\]
+
+Using the oriented edge score equations,
+
+\[
+P(y_{01})-P(x_{01})=h,
+\]
+\[
+P(y_{02})-P(x_{02})=h+r,
+\]
+\[
+P(y_{03})-P(x_{03})=h+s,
+\]
+
+we have
+
+\[
+\boxed{
+q_0(\sigma)=P(y_{01}),
+\quad
+q_1(\sigma)=P(y_{02})-r,
+\quad
+q_2(\sigma)=P(y_{03})-s.
+}
+\tag{30}
+\]
+
+Thus, for two star states \(\sigma,\sigma'\) with the same Cayley-label
+triple, the fixed \(r,s\) disappear from the phase differences:
+
+\[
+q_j(\sigma)-q_j(\sigma')
+=
+P(y_{0j})-P(y'_{0j}),
+\qquad j=1,2,
+\]
+
+and analogously for \(j=0\).
+
+Expand (11), square, and integrate with respect to
+\(\mu(\gamma)\mu(\alpha)\mu(\beta)\).  Exact Fourier covariance gives
+
+\[
+\boxed{
+\begin{aligned}
+&\int
+\|F_{r,s,\lambda}\|_2^2
+\,d\mu(\gamma)d\mu(\alpha)d\mu(\beta)
+\\
+&=
+\sum_{\substack{\sigma,\sigma'\\
+\ell_{\rm star}(\sigma)=\ell_{\rm star}(\sigma')}}
+a_\sigma\overline{a_{\sigma'}}
+\prod_{j=0}^2
+\frac{
+R_{P(y_{0j})-P(y'_{0j})}
+}{R_0}.
+\end{aligned}
+}
+\tag{31}
+\]
+
+This is the exact star-side norm.  No abstract copy-map bound remains.
+
+The same-label constraint means that the three exact edge scores of
+\(\sigma\),
+
+\[
+h,\ h+r,\ h+s,
+\]
+
+and those of \(\sigma'\),
+
+\[
+h',\ h'+r,\ h'+s,
+\]
+
+differ by one common exact shift
+
+\[
+\delta=h'-h.
+\tag{32}
+\]
+
+Hence (31) is a **three-edge fixed-Cayley-label common-score-shift energy**.
+
+---
+
+## 12. Why flat Parseval would be an invalid shortcut
+
+With flat Haar measure on the three torus frequencies, (29) would force the
+three exact coordinates \(q_j\) to agree and the resulting fibre would be
+bounded on the regular physical chart.
+
+That argument cannot be used for the real switch weights.
+
+The physical switch weight is
+
+\[
+W(t)=\frac{R_t}{U},
+\]
+
+whose Fourier measure is
+
+\[
+\widehat W(\theta)d\theta
+=
+\frac{R_0}{U}\,d\mu(\theta).
+\tag{33}
+\]
+
+Thus replacing \(\mu\) by flat Haar would delete the exact scalar
+normalization that created the hard switch in the first place.
+
+Equation (31), not a Haar delta constraint, is the lawful star-side target.
+
+This explains precisely why the abstract synthesis map can have norm
+\(n^{1-o(1)}\): the \(\mu\)-correlations \(R_\Delta/R_0\) retain the hard
+scalar directions.
+
+---
+
+## 13. New physical form of the remaining one-power theorem
+
+Combining (15), (19), and (31), the double-centered short-branch problem is
+now reduced to the following concrete statement.
+
+> **Fixed-Cayley triple shift-energy target.**
+> Uniformly in fixed nonzero \(r,s,s-r\), show that the physical star family
+> with common Cayley labels \((A,B,C)\) has
+> \[
+> \sum_{\sigma,\sigma':\,\ell_{\rm star}(\sigma)=\ell_{\rm star}(\sigma')}
+> |a_\sigma a_{\sigma'}|
+> \prod_{j=0}^2
+> \frac{
+> R_{P(y_{0j})-P(y'_{0j})}
+> }{R_0}
+> \]
+> at the target scale after the canonical scalar-principal piece is removed;
+> or else force an already-paid characteristic-zero carrier.
+
+The obstruction is no longer arbitrary score-Ceva coupling.
+
+It is the simultaneous occurrence, on three distinct fixed Cayley-label
+edge curves and with the **same exact score shift \(\delta\)**, of three
+endpoint score differences whose scalar correlations \(R_\Delta\) are
+jointly large.
+
+This formulation is compatible with the existing broad exact-translation,
+low-doubling, resultant, and conic-carrier tools: those tools can now be
+applied to a literal three-edge physical shift-energy rather than to an
+abstract operator norm.
