@@ -60,3 +60,23 @@ for(const p of [7,13,19,31,43,59,101]){
  }
 }
 console.log({p,readouts,allPrivateRoots:roots.length,switched});
+
+const C={x:[12,9],y:[159,110],t:-4114719,states:[[24,48],[55,64],[87,151]]};
+const G={x:[50,47],y:[45,6],t:973736,states:[[98,11],[99,21],[105,66]]};
+const box=[C,G].flatMap(E=>[...E.x,...E.y,...E.states.flat()]);
+expect(new Set(box.map(x=>red(x))).size===20&&new Set(box.map(x=>red(cube(x)))).size===20,"native chart fixtures private");
+for(const E of [C,G]){
+ const {x:[x0,x1],y:[y0,y1],t,states}=E;
+ expect(t%p===0&&t!==0&&red(x0-x1)===3,"shared native ordinary raw label");
+ expect(states.every((v,i)=>d(v)===t-cube([x0,x1,x1][i])+cube([y0,y0,y1][i])),"actual native-only-port witness scores");
+ expect(red(d(states[1])-d(states[0]))===55&&red(d(states[2])-d(states[1]))===10,"shared native increments");
+ expect(new Set(states.map(d)).size===3,"no exact return in native-only-port fixture");
+}
+expect(cube(C.x[0])-cube(C.x[1])!==cube(G.x[0])-cube(G.x[1]),"left exact increments really differ");
+expect(cube(C.y[1])-cube(C.y[0])!==cube(G.y[1])-cube(G.y[0]),"right exact increments really differ");
+expect(phi(C.states[1],G.states[1])===37,"native-port middle literal phase");
+for(const [i,expected] of [[0,[1,48,30]],[2,[5,36,24]]]){
+ const v=[phi(C.states[i],C.states[1]),phi(G.states[i],G.states[1]),phi(C.states[i],G.states[i])];
+ expect(v.every((q,j)=>q===expected[j])&&red(v[0]*v[1]-37*v[2])===0,"both literal native-only-port principal tests");
+}
+console.log({p,pureNativePort:[55,10,3],left:[999,21177],right:[-2688679,-90909],allPrivate:box.length});
