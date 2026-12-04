@@ -7,6 +7,8 @@ After one more payable single-row screen, the literal horizontal additive word \
  \mathbb E_{\xi,\chi}\left\|\left[W_{EF}e_q(\xi H(E,F))\chi(V(E,F))\right]\right\|_{S_4}^4
        \ll \sqrt B\,m^{7/2}. \tag{1}
 \]
+Here \(B\) may always be replaced by the maximum **actual** upper-native-gap multiplicity on a bin (enlarge by a fixed constant as needed), instead of its ambient estimate. Every use below is just such a one-upper-gap/one-state real lift. Therefore (1) and (2) also hold on the [arbitrarily small auxiliary bank extension, §4](https://github.com/Su-long-ai/math/blob/193f2c75f7da110e2664322e20434b81aa0518a9/notes/support-one-tag-shifted-double-modes.md), where the globally paid upper-gap clone norm lets us discard only a power-small full-exponent mass of bins before imposing \(B/m\le n^{-c_\sigma}\). In detail, if a bin's \(\sum_j b_j^2\) in actual upper-gap multiplicities exceeds \(n^{-c_\sigma}m^2\), summing the already paid global clone bound directly pays these bins after common dyadic scaling; on the rest \(\max_j b_j/m\le n^{-c_\sigma/2}\). The unit chart and weighted roster do not change.
+
 The two modes are independent Haar but each is **shared** over the entire bin; static nonedges are zero. In particular the expected bilinear test with arbitrary unit-bounded whole-record source/target gauges (even selected after the mode) is at most \(m^2(B/m)^{1/8}\). This is a power saving relative to a bin's total complete pair scale on the main dyad, since \(m\ge n^{-\varepsilon_1}U/q\), \(Uq\gg n^{2+c}\).
 
 There is also a pointwise, **combinatorial** statement for a common \(\xi\ne0\) and a fixed \(\chi\) with \(h=|\ker\chi|\): the number of actual rectangles on which the corresponding single phase is exactly gauge-flat is
