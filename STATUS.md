@@ -1,5 +1,7 @@
 # STATUS
 
+**Latest: [all-prime principal curves and two true modulus contacts](checkpoints/all-prime-principal-and-physical-matching.md).** At every good native prime the exceptional plane-dominant two-reference principal component is excluded; this proves the full clean \(N^{3/2}\sqrt n\) graph upper, not \(nN\). Two separately matched raw chords on one half suffice for the varying \(D\ge M/n\) cut, with the opposite half unrestricted. The scalar eighth remains **OPEN**.
+
 **Current audited checkpoint: [regular transition and one-sided physical modulus](checkpoints/regular-transition-and-one-sided-modulus.md).** The explicit short-C4 rank-drop component is now paid at target scale; the regular component remains open, and two authentic fixtures rule out forcing even a single prescribed relative sign from the two principal tests alone. A true large raw modulus on only one quartet is absorbable at \(D\ge M/n\) on fixed-power excess; downstream stationary coverage is not a comparable positive lower. The long-cycle aggregate upper is separate from the missing weighted lower. **Main theorem OPEN.**
 
 **Main-integrator correction, 2026-12-04 — unrestricted scalar eighth remains OPEN.**
