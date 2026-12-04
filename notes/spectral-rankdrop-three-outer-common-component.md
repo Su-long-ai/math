@@ -625,3 +625,118 @@ The important normalization point is already closed:
 > independent outer specializations must share algebraic center geometry.
 
 The unrestricted scalar eighth remains OPEN.
+
+
+---
+
+## 11. The three outer pairs may be chosen on six distinct book leaves
+
+The conclusion in Section 5 can be strengthened in a way that matters for
+the next algebraic step.
+
+A boundary is an ordered outer pair
+\[
+b=(s,u),
+\qquad s\ne u.
+\]
+
+Call an ordered boundary triple
+\[
+(b_1,b_2,b_3)
+\]
+**outer-disjoint** if its six outer slots are six distinct leaves of the
+root-private synchronized book.
+
+The number of ordered boundary triples which are not outer-disjoint is
+\[
+\boxed{O(K^5).}
+\tag{29}
+\]
+
+Indeed, choose which two of the six slots are equal in \(O(1)\) ways and
+then choose the remaining at most five leaf values in \(O(K^5)\) ways.
+
+Every boundary triple has at most \(K\) common center leaves.  Therefore the
+total contribution to the triple-incidence sum
+\[
+\sum_r d_r^3
+\]
+from non-outer-disjoint boundary triples is at most
+\[
+\boxed{O(K^6).}
+\tag{30}
+\]
+
+On the bad square branch, Section 4 gives
+\[
+\sum_r d_r^3
+\ge
+K^{7-3\alpha}.
+\tag{31}
+\]
+
+For every
+\[
+\alpha<1/3,
+\]
+\[
+7-3\alpha>6.
+\]
+
+Hence (30) is lower order at the exponent scale.  Consequently the triple
+in Sections 5--7 may be chosen so that
+\[
+\boxed{
+b_1=(s_1,u_1),\quad
+b_2=(s_2,u_2),\quad
+b_3=(s_3,u_3)
+}
+\tag{32}
+\]
+with
+\[
+\boxed{
+s_1,u_1,s_2,u_2,s_3,u_3
+\text{ all distinct.}
+}
+\tag{33}
+\]
+
+The same averaging gives
+\[
+\boxed{
+\#\bigl(
+N(b_1)\cap N(b_2)\cap N(b_3)
+\bigr)
+\gg
+K^{1-3\alpha-o(1)}.
+}
+\tag{34}
+\]
+
+Because a center used by a walk is distinct from both outer leaves of that
+walk, any center common to all three boundaries is also distinct from all
+six leaves in (33).
+
+Thus the exceptional configuration contains
+
+- six pairwise distinct outer book leaves;
+- one polynomial family of additional center leaves;
+- all seven leaf roles lying in the same root-private synchronized book;
+- hence pairwise disjoint physical root sets between every distinct leaf;
+- the same exact nonzero strip level and the same original two-row CRT
+  provenance.
+
+For \(\alpha=1/4\), the common component contains
+\[
+K^{1/4-o(1)}
+\]
+centers while the six outer leaves are completely independent at the book
+level.
+
+This removes a potential false explanation of the common component:
+it cannot be caused merely by reusing one outer record across the three
+specializations.
+
+The properness/classification successor should therefore use the
+**six-outer-leaf specialization** from the start.
