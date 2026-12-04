@@ -421,3 +421,104 @@ locates the missing (n^{-1}) entirely in the arithmetic correlation
 (mathcal C_U).
 
 **Main scalar theorem remains OPEN.**
+
+
+---
+
+## 9. Normalization correction: the bare positive correlation target (3) is impossible on an excessive hard dyad
+
+The reduction (2) is correct, but the sufficient target (3) cannot be the next
+theorem in the genuinely excessive regime.  The hard-level definition itself
+forces a large lower bound for the same positive correlation.
+
+Put
+[
+F_U(s)=sum_{tinmathcal T_U}r(s-t).
+]
+Then by (22),
+[
+mathcal C_U=sum_sF_U(s)^2.
+	ag{23}
+]
+Also
+[
+sum_s r(s)F_U(s)
+=
+sum_{tinmathcal T_U}R_t
+asymp
+U|mathcal T_U|.
+	ag{24}
+]
+Cauchy gives
+[
+left(U|mathcal T_U|ight)^2
+ll
+left(sum_sr(s)^2ight)mathcal C_U
+=
+R_0,mathcal C_U.
+	ag{25}
+]
+Since every nonzero exact cubic difference has multiplicity
+(r(s)le M^{o(1)}) and (sum_sr(s)ll n^2),
+[
+R_0=sum_sr(s)^2le M^{o(1)}n^2.
+	ag{26}
+]
+Therefore
+[
+oxed{
+mathcal C_U
+ge
+M^{-o(1)},d^2|mathcal T_U|^2.
+}
+	ag{27}
+]
+
+On an excess-carrying dyad with
+[
+|mathcal T_U|U^2
+gtrsim n^{5+delta-o(1)},
+qquad U=nd,
+]
+one has
+[
+|mathcal T_U|
+gtrsim
+n^{3+delta-o(1)}d^{-2}.
+	ag{28}
+]
+At the top scale (dasymp n),
+[
+|mathcal T_U|gtrsim n^{1+delta-o(1)},
+]
+and (27) gives
+[
+mathcal C_U
+gtrsim
+n^{4+2delta-o(1)},
+]
+whereas the sufficient target (3) would demand only (n^{4+o(1)}).
+
+Thus (3) is generally incompatible with the very excess we are trying to
+contradict.
+
+### Correct lesson
+
+The two-center identity (2) remains a useful exact audit: it shows precisely
+where a **positive** TT* loses the missing power.  But one may not close the
+startup by bounding (mathcal C_U) after forgetting the induced holes and
+nonlinear physical phases.
+
+A successful two-center theorem must act **before** the positive collapse in
+(19)--(22), using at least one of:
+
+1. the two genuine full-support holes in each common path;
+2. the nonlinear B09/Kummer holonomy on the genuine parallel S4 ladder;
+3. the broad ordinary-defect / Lai--Wu structure retained by A2;
+4. an exact characteristic-zero carrier forced by near-saturation.
+
+Equivalently, the live object is a **centered / hole-sensitive refinement** of
+(mathcal C_U), not its positive mass.
+
+This correction supersedes target (3) as a proposed successor.  No theorem
+above (1)--(2), (7)--(22) is withdrawn.
