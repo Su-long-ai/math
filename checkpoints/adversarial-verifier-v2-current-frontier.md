@@ -162,3 +162,110 @@ Do not convert five exact jet coordinates into five fictitious independent proje
 5. **Five-root:** audit the pullback of (J_{11},J_{14}) to the actual shortest-theta component and look for a common component/countermodel.
 
 No scalar-eighth closure is claimed.
+
+
+---
+
+## 7. Refresh after main `278b561` and latest active branches
+
+### A1/A2 full-label block bridge — SURVIVES, stronger than bare clique data
+
+For a fixed bounded cubic-increment word with partial sums (p_j),
+[
+|mathscr L(mathbf D)|
+le
+mathcal C(mathbf D)
+le
+sum_dprod_j r(d+p_j)
+le
+M^{o(1)}
+min_{a<b}R_{p_b-p_a}.
+]
+
+Therefore broad full-label support simultaneously gives:
+
+1. a high-(R) clique on the distinct partial sums; and
+2. a large **coherent multi-score translate correlation** on the same offsets.
+
+The verifier countermodel with six high pairwise (R)-values but zero fourfold translate applies only if one first forgets the full-label witness-chain state. It is not a countermodel to the complete bridge.
+
+The live missing arrow is now root-level:
+[
+	ext{coherent witness-score blocks}
+Longrightarrow?
+	ext{root-compatible private switch / hollow four-star}.
+]
+
+### Five-root five-jet pullback — GENERIC PHYSICAL NONIDENTITY PROVED
+
+The clean shortest-path (p=47) decoder witness
+[
+X_0=0, X_1=2, X_2=1,quad
+(A_1,B_1)=(4,42), (A_2,B_2)=(5,39)
+]
+maps to live B04 shapes
+[
+(27,21;33,10)
+]
+and gives
+[
+J_{11}=40,qquad J_{14}=19pmod{47}.
+]
+
+All four forward/reverse edge-orientation variants also have both minors nonzero.
+
+Hence the universal genuine length-two decoder component is not contained in the five-jet critical ideal.
+
+Taking the field norm of (J_{11}) down to the augmented code produces a nonzero bounded-degree code polynomial generically in the boundary parameters. C02 length-two hypersurface avoidance may pre-delete it. Only the proper boundary-parameter specializations on which that norm polynomial vanishes identically remain.
+
+So the five-root critical P0 is now:
+[
+oxed{
+	ext{proper exceptional boundary/outer carrier}
+}
+]
+rather than ambient codimension-two shape geometry.
+
+### Long necklace two-mark/local-label propagation — SURVIVES
+
+After
+[
+(a_0,a_1,a_2;m_0,m_1)
+]
+is fixed, the first opposite-roster pair, the original scalar and the initial witness prefix are determined up to (M^{o(1)}). Exact local labels then alternately propagate the two true rosters with subpower continuation fibre.
+
+On an actual almost-regular degree-(d) carrier, post-startup label menus are genuinely prefix-measurable and satisfy
+[
+K_jle M^{o(1)}d.
+]
+
+Thus the target is paid whenever
+[
+B_{a_1,a_0}B_{a_2,a_1}le M^{o(1)}d^3.
+]
+
+A surviving long counterfamily is adjacent-high-book on both shores at every cyclic root.
+
+### High-center derivative spectrum — TYPE-CORRECT
+
+On the five-root high-center branch, the two-port ((Z,Q)) arm difference is exactly the same group derivative
+[
+partial_{d_*}F_e(R)
+]
+used by the heavy-derivative inverse, up to a fixed group automorphism.
+
+Therefore:
+- derivative dispersion gives a genuine weighted collision saving in the already-physical selector;
+- derivative concentration routes to the C01 two-center eight-divisor exact parallelogram.
+
+Global signed-lower placement is still required on the dispersed side; eight-divisor elimination is still required on the concentrated side.
+
+### Current top verifier P0
+
+The most exposed composition claim remains the short-(C_4) Ceva route:
+
+1. the unweighted score-Hilbert (n^6) ledger has the unresolved common-base (h)-copy map;
+2. the centered label operator has an exact sign eigenmode of magnitude (p);
+3. therefore the missing (n^{-1}) must be proved inside the **switch-weighted six-frequency contraction**, not inferred from PGL2 expansion or positivity.
+
+No scalar-eighth closure is claimed.
