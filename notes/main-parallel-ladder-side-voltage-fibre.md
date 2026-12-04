@@ -247,6 +247,109 @@ No equality \(u=u'\) is required.
 
 ---
 
+## 3.1 Two-corner slope-defect normal form
+
+The expanded formula (12) has a much cleaner intrinsic form.
+
+Put
+
+\[
+e_1=e+u'-u
+\]
+
+as in (4), and define the two corner defects
+
+\[
+\boxed{
+\kappa_0
+=
+\frac{D}{u}
++
+\frac{\Delta}{e}
+=
+\frac{De+\Delta u}{ue},
+}
+\tag{13a}
+\]
+
+\[
+\boxed{
+\kappa_1
+=
+\frac{D}{u'}
++
+\frac{\Delta}{e_1}
+=
+\frac{De_1+\Delta u'}{u'e_1}.
+}
+\tag{13b}
+\]
+
+Then direct regrouping of the four side terms gives the exact identity
+
+\[
+\boxed{
+\mathscr V_\square
+=
+J(a)\,\kappa_0
++
+J(b')\,\kappa_1.
+}
+\tag{13c}
+\]
+
+Since
+
+\[
+J(a)=A,
+\qquad
+J(b')=A+e+u',
+\]
+
+this is
+
+\[
+\boxed{
+\mathscr V_\square
+=
+A(\kappa_0+\kappa_1)
++
+(e+u')\kappa_1.
+}
+\tag{13d}
+\]
+
+Thus the coefficient of the missing absolute base gap is simply the sum of
+two local corner defects.
+
+Equivalently,
+
+\[
+\mathscr R
+=
+-\,euu'e_1\,(\kappa_0+\kappa_1).
+\tag{13e}
+\]
+
+So the polynomial resonance below has the geometric normal form
+
+\[
+\boxed{
+\kappa_0+\kappa_1=0.
+}
+\tag{13f}
+\]
+
+Each \(\kappa_i\) is a sum of the horizontal exact-score slope and the
+vertical exact-score slope in the corresponding \(J\)-coordinates.  No
+absolute chord position appears in it.
+
+This is useful for the current affine-Kummer/tangent-defect frontier: the
+exception is a cancellation of two true local slope defects, not an
+unstructured high-degree equation.
+
+---
+
 ## 4. Exact resonance
 
 The coefficient of the absolute base gap \(A\) is the polynomial
@@ -304,6 +407,13 @@ If
 \[
 \boxed{\mathscr R=0,}
 \tag{17}
+\]
+
+equivalently
+
+\[
+\boxed{\kappa_0+\kappa_1=0,}
+\tag{17'}
 \]
 
 then \(\mathscr V_\square\) is independent of the absolute base gap \(A\).
