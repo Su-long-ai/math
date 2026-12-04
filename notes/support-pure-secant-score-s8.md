@@ -64,7 +64,7 @@ Let \(C_\gamma,C_\delta\) be smooth geometrically integral projective curves of 
       {\phi(b_\gamma(P),b_\delta(Q))}
          \quad\hbox{is a square up to separate rational factors of }P,Q,   \tag{1}
 \]
-where \(\phi=U N/D\) is the unchanged pure port. Then the two map degrees on each shore agree, say both \(d\) on the \(\gamma\)-shore and \(d'\) on the \(\delta\)-shore. If at least one degree is not divisible by eight, (1) reduces to a Möbius relation of the two head **scores**. If additionally at least one degree is not divisible by three, it forces an exact clean-score alias and hence is impossible on the clean chart. In particular this excludes supplied degree-one and degree-two correspondences, and the same holds for degrees four, five, or seven on either shore.
+where \(\phi=U N/D\) is the unchanged pure port. Then the two map degrees on each shore agree, say both \(d\) on the \(\gamma\)-shore and \(d'\) on the \(\delta\)-shore. If at least one degree is not divisible by eight, (1) reduces to a Möbius relation of the two head **scores**. Section 4 removes this degree qualification. If additionally at least one degree is not divisible by three, it forces an exact clean-score alias and hence is impossible on the clean chart. In particular this excludes supplied degree-one and degree-two correspondences, and the same holds for degrees four, five, or seven on either shore.
 
 First the degree equality is the moving odd-fibre count of the rational gauge proof: generic mixed fibres avoid the finite ramification loci of each supplied map, and the moving parity divisor is nonempty. Its three upper components \(u=\zeta x\), \(\zeta^3=1\), are genuinely odd. Along them \(U\) vanishes simply. The numerator \(N\) cannot vanish identically: vanishing would make the target gap a constant multiple \(c\) of the source gap, hence \(v=c y+(\zeta-c)x\); the cubic basis \(1,y,y^2\) forces \(c=\zeta\) and then \(\delta=\gamma\). For \(D\), at \(\zeta=1\) it is \(-3x^2(v-y)\); at primitive \(\zeta\) the second quadratic \(Q(\zeta x,x)\) is zero, so \(D=(\zeta-1)x Q(v,y)\ne0\) because \(v^3-y^3=\gamma-\delta\). None of these mixed components is a unary divisor.
 
@@ -84,3 +84,60 @@ Finally \(y_b^3=S(x_a^3)-\gamma\) also is a cube in \(k(E_\gamma)\) when \(3\nmi
 For genus \(\le2\) supplied separable correspondences, (1) forces equal projection degrees. If at least one degree is not a multiple of 8, it forces the lower and upper head scores to be globally Möbius-related as above; if at least one degree is also not a multiple of 3 (possibly the other shore), then the scores actually agree and the clean old chart rules it out. Taking degree two meets both conditions. The result is an exact rational parity obstruction for *supplied* algebraic relations only. It makes no claim for arbitrary finite-field same-character hits, an extraction from the real scalar source, a proof of both-port dispersion, or the full scalar eighth moment.
 
 [Exact two-specialization regression](../experiments/support-pure-secant-score-s8.js) computes both squarefree critical parameter polynomials and their distinct-score quotient polynomials at \(p=1009\), and verifies their normalized traces differ. It does not substitute for the tame monodromy or branch-independence proofs.
+
+
+## 4. The genuine mixed secant has genus 41: no degree qualification for genus at most two
+
+In the above fixed independent score geometry the normalized mixed \(D\)-curve has genus 41. This gives a clean genus obstruction to the only remaining case in which an upper head component was mapped into the lower denominator, independently of simultaneous irreducibility under arbitrary base change.
+
+Write \(s=1/x,\ t=1/u\) near the two infinite chord points, using local parameters
+\[
+        y=\frac{\alpha}{s}(1-\gamma s^3)^{1/3},\qquad
+        v=\frac{\beta}{t}(1-\delta t^3)^{1/3},\qquad
+            \alpha^3=\beta^3=1.
+\]
+Each coordinate pole is simple. Viewed as a section of \(\mathcal O(3)\boxtimes\mathcal O(3)\) on the product, the literal \(D\) has one full fibre along each equal-root infinity \(P_\infty^{\alpha=1}\), \(Q_\infty^{\beta=1}\): for example its pole in \(s\) there has order exactly two, the leading coefficient a nonzero multiple of \(u-v\). At primitive \(\alpha\) the pole order is exactly three and the leading coefficient is nonzero. The same holds for the other factor. There are no other whole fibres (the generic target cubic homogeneous part \(uv(v-u)\) is nonzero on the two primitive target infinities). The mixed divisor after removing these two fixed fibres is therefore of line-bundle type of degree eight on **each** elliptic factor. Its self-intersection is \(2\cdot8^2\), and adjunction on the product with trivial canonical gives arithmetic genus 65.
+
+There are no singular points generically in the affine chart. Indeed the total affine hypersurface \(D=0\) is smooth where the two literal scores are different. Away from \(u=x\) and \(v=y\), divide by \((u-x)(v-y)\); the result is \( \mathscr B_y(v)-\mathscr B_x(u)\), and the gradient of \(\mathscr B_x(u)\) in the two variables \((x,u)\) never vanishes there. To see it, vanishing of both partials would force the homogeneous degree-one function itself to be zero by Euler. But \(\partial_u\mathscr B_x(u)=0\) when \(x\ne0\) implies \(u-x=\pm\sqrt3 x\) and \(\mathscr B_x(u)=(3\pm2\sqrt3)x\ne0\); if \(x=0\) the derivative is 1. At \(u=x\), \(v\ne y\), the equation forces \(x=u=0\); the derivative in \(u\) is then \(Q(v,y)\ne0\) because its vanishing with \(v\ne y\) would give equal scores. The other case is symmetric, and both aliases would give equal scores. Apply generic smoothness in characteristic zero to projection to the two independent scores. The same generic-fibre statement holds outside finitely many characteristics by elimination in the relative Jacobian equations (the polynomial equations and a nonzero cleared polynomial of the score parameters excluding their image are fixed). There are also no points of the mixed divisor with only one endpoint at infinity: at primitive infinity the nonzero leading-pole coefficient is constant in the other finite point, and at equal-root infinity its order-two coefficient is a nonzero multiple of the other gap, nonzero on the nonzero score chart.
+
+It remains to calculate the nine corners. Before dividing the fixed fibres, the degree-three leading part of \(s^3t^3D\) is
+\[
+ L_{\alpha,\beta}=
+  \beta(\beta-1)s^3-(\beta-\alpha)(1+\beta)s^2t
+          -(\beta-\alpha)(1+\alpha)s t^2-\alpha(\alpha-1)t^3.              \tag{2}
+\]
+This follows either by substituting the leading pole terms or from
+\[
+ D=F(u,v)-F(x,y)-(x+y+u+v)(xv-yu),\qquad F(x,y)=xy(y-x).
+\]
+When necessary divide (2) by \(s\) or \(t\) for the fixed infinity fibre as above.
+
+* If \(\alpha=\beta\ne1\), (2) is a nonzero multiple of \(s^3-t^3\), giving two ordinary triple points, each with genus drop 3.
+* If \(\alpha,\beta\ne1\) and \(\alpha\ne\beta\), necessarily \(\beta=\alpha^2\), and
+\[
+             L_{\alpha,\beta}=(\alpha-\beta)(s-\alpha t)^2(s+\alpha t).
+\]
+There is one double tangent and one simple tangent. On the double tangent's blowup chart \(s=(\alpha+\eta)t\), the strict transform has quadratic initial term nonzero in \(\eta^2\). The first perturbation in \(t\) is of order three, with coefficient at \(\eta=0\)
+\[
+                         \frac{(1-\beta)(\beta+2)(\delta-\gamma)}{3}\ne0 .
+\]
+For this coefficient, on \(s=\alpha t\) write the raw coordinates after multiplying by \(t\) as \((\beta,1-\gamma t^3/3+\cdots)\), \((1,\beta(1-\delta t^3/3+\cdots))\). The second factor \(Q(1,\beta)\) in \(D\) is identically zero, while the first quadratic \(Q(v,y)\) has the displayed first perturbation after multiplying by \(1-\beta\). Thus the strict transform at the double tangent is a cusp: prepare in \(\eta\), complete the square, and obtain \(\eta^2+t^3\) times units because the linear coefficient in the prepared quadratic is divisible by \(t^3\). The simple tangent is smooth. The genus drop at each of these two original corners is \(\binom 32+1=4\).
+* At a mixed corner with \(\alpha=1,\beta\ne1\), dividing by \(s\) leaves leading quadratic proportional to \(\beta s^2-(1+\beta)st-2t^2\), discriminant \(9\beta\ne0\). The symmetric cases behave identically. The four such ordinary nodes each have drop 1.
+* At \(\alpha=\beta=1\), divide by \(st\). Using \(F(x,y)=((x-y)^3-\gamma)/3\) and the expansions above, the first nonzero form, multiplied by 3, is
+\[
+              -2\gamma s^4-2\gamma s^3t+(\gamma-\delta)s^2t^2
+                         +2\delta s t^3+2\delta t^4 .
+\]
+It has four distinct tangents generically; the exact specialization \((\gamma,\delta)=(1,2)\) modulo \(1009\) is the squarefree quartic with ascending coefficients \((4,4,-1,-2,-2)\). This ordinary quadruple point has drop 6.
+
+The total drop is \(2\cdot3+2\cdot4+4\cdot1+6=24\), giving genus \(65-24=41\) of the actual normalized mixed curve. The divisor is irreducible by the \(S_8\) proof; here genus refers to that normalization, not the ambient arithmetic genus at the corner singularities.
+
+For the conclusion of section 3, let \(W\) be the normalization of any of the three irreducible pulled-back upper head components. It is the fibre product of the two degree \(3d,3d'\) head maps to the line. The tame different under normalized base change is at most the pullback different, so Riemann–Hurwitz yields
+\[
+             2g(W)-2\le 18dd'+6(d+d') .
+\]
+For example, at a point of local indices \(m,n\) on the two source curves over the same line puncture, the normalized product has \(\gcd(m,n)\) branches and contributes \(m-\gcd(m,n)\le m-1\) to ramification over the shore of index \(n\); summing this and allowing both source genera up to two gives the displayed bound. If \(W\) mapped dominantly to the lower \(D\)-divisor, its separable degree over that divisor would be exactly \(3dd'/8\) by the projection to \(E_\gamma\). Section 3 already gives \(8\mid d,d'\). Riemann–Hurwitz would then give \(2g(W)-2\ge (3dd'/8)\cdot80=30dd'\), impossible since \(d+d'\le dd'/4\). This is the required contradiction for the denominator, with no hypothesis of simultaneous irreducibility of its two cover pullbacks.
+
+The curvature branch of section 3 was already impossible, and its remaining head case is excluded by the genus-ten Kummer or signed-score argument there. In sum (1) cannot hold on a clean native pure chart for any supplied, separately defined, bounded-degree separable genus-at-most-two multisections on the two shores. We still do not know that actual whole-port character concentration supplies any such multisections, and a finite-sample quadratic correlation is not a parity-divisor identity.
+
+The same [regression](../experiments/support-pure-secant-score-s8.js) also checks the exact opposite-primitive tangent factor over a split prime, and the ordinary equal/equal quartic specialization.
