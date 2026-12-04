@@ -1,38 +1,39 @@
-# Adversarial closure verifier — current frontier after complete-projector / Hilbert upper closure
+# Adversarial closure verifier — current frontier after projector-upper closure and heavy-strip A03 strictness
 
 **Branch:** \`research/adversarial-closure-latest-four-route-20261204\`  
 **Audited main:** \`6f4ee8bbd60a533a17164ab74b234fac13d524a4\`  
 **Scalar eighth:** **OPEN**
 
-This checkpoint supersedes the earlier prime/secant-pricing frontier.
+This checkpoint supersedes the earlier frontier versions.
 
-The decisive change is that the latest parallel work has essentially closed the **upper** side:
+The proof search has moved materially.  The broad prime/secant pricing problem is no longer the main upper-side obstruction.  The newest operator theorems are already strong enough on their natural signed sources.
 
-- complete-projector / canonical-secant full-valuation Haar has near-square-root operator strength with the exact original weights;
-- the tensor/covariance state has been type-corrected;
-- the all-\(\delta\) \(n^{-1}\) contraction is fully Hilbert-valued;
-- exact pair-code / prime-name entropy is therefore no longer the primary upper bottleneck.
+The remaining problem is now almost entirely:
 
-The remaining proof problem is now predominantly a **source / observable / coherent-principal** problem.
+\[
+\boxed{
+\text{original positive source}
+\longrightarrow
+\text{the correct centered / character-retained physical source}
+}
+\]
+
+without losing the final fixed power.
+
+Three source-coherence gates remain visible:
+
+1. **heavy-strip cross-strip exact-level coherence**;
+2. **long-necklace uniform physical-anchor direction**;
+3. **short-C4 restricted transverse-q supply**.
 
 ---
 
-## 1. Global pricing and multi-prime entropy: upper problem closed
+## 1. Complete projector / secant upper is no longer P0
 
-For one genuine pair,
-
-\[
-N_\lambda
-=
-D+\lambda C_1
-=
-C_1(s+\lambda),
-\]
-
-where
+For one genuine row pair,
 
 \[
-s=D/C_1.
+N_\lambda=D+\lambda C_1=C_1(s+\lambda).
 \]
 
 Any two distinct projector labels recover exactly
@@ -41,40 +42,34 @@ Any two distinct projector labels recover exactly
 (C_1,s).
 \]
 
-The complete projector tuple therefore has only two algebraic pair coordinates.
-
-The newest Haar moment theorem gives
+The complete-projector full-valuation rational Haar theorem gives, with the exact original row weights,
 
 \[
 \mathbb E
-\|K_{\boldsymbol\chi}\|_{S_{2k}}^{2k}
+\|K_{\boldsymbol\eta}\|_{S_{2k}}^{2k}
 \le
-L_k B^{k+1}\beta^{k-1},
+L_kB^{k+1}\beta^{k-1},
 \]
 
-and hence a mode of near-square-root size
+hence one mode with
 
 \[
-\|K_{\boldsymbol\chi}\|
+\|K_{\boldsymbol\eta}\|
 \le
 L_\varepsilon
 \sqrt{B\beta}
 (B/\beta)^\varepsilon.
 \]
 
-This uses the actual original row weights; no selected-name or dyadic-equal-weight substitution is needed.
+Do not reopen prime-name menus or secant menus merely to strengthen this upper.
 
-**Routing rule:** do not reopen prime-name menus, secant menus, denominator menus, or pairwise ST merely to improve this upper.
-
-The fresh-denominator arithmetic remains useful only as physical provenance for a stronger multi-record/source theorem.
+The remaining pair-code facts are useful only as physical coordinates inside a source theorem.
 
 ---
 
-## 2. Complete projector observables still do not determine native B09
+## 2. Complete projector coordinates still do not identify native B09
 
-The verifier strengthened the earlier secant/B09 independence theorem.
-
-At a genuine clean fixed-level fixture,
+The verifier proves on a genuine clean fixed-level fixture
 
 \[
 \boxed{
@@ -88,222 +83,503 @@ Since the complete projector tuple is algebraically equivalent to \((C_1,s)\),
 \boxed{
 \text{complete projector tuple}
 \not\Rightarrow
-\text{literal B09 observable}.
+\text{literal B09}.
 }
 \]
 
-So retaining the common scale \(C_1\) does not repair the observable mismatch.
+So the observable mismatch is real even after retaining the projector scale \(C_1\).
 
-A same-source extra physical equation or a source theorem bypassing deterministic recoding is necessary.
-
-Regression:
-
-\[
-\texttt{experiments/adversarial\_complete\_projector\_b09\_rank3.py}.
-\]
+A multi-record/source relation is required.
 
 ---
 
-## 3. Row centering: large rows are automatically nonprincipal
+## 3. Row-principal source is largely paid; root-scale C08 rebase is dead
 
-For one original score row \(g\), write
-
-\[
-N_g=|\mathcal R_g|
-\]
-
-and let
+The exact Hilbert-valued row-principal fraction obeys
 
 \[
-\mathcal E_g(t)
-\]
-
-be the genuine fixed-level pair support.
-
-The exact fibre theorem gives
-
-\[
-m_g(t):=|\mathcal E_g(t)|
-\le
-L N_g.
-\]
-
-For any arbitrary Hilbert-valued continuation \(f\) supported on this physical level,
-
-\[
-\boxed{
 \frac{\|P_gf\|^2}{\|f\|^2}
 \le
-\frac{m_g(t)}{N_g^2}
-\le
-\frac{L}{N_g}.
-}
+\frac{M^{o(1)}}{N_g}.
 \]
 
-Thus
+The flexible-bank theorem can choose the first-prime scale in the current inverse range so that the aggregate actual row-principal bank is fifth-scale while the root-injective centered upper remains available.
+
+Thus the old “tiny-row principal” discussion is not the main live global residual.
+
+At the same time, the historical root-scale C08 normalization cannot be revived:
 
 \[
-N_g\ge n^\eta
-\Longrightarrow
-\text{row-principal fraction}
-\le n^{-\eta+o(1)}.
-\]
-
-This is fully compatible with outer records, tensor factors, characters and carries.
-
-So a fixed-power coherent row-principal obstruction can survive only on tiny rows.
-
----
-
-## 4. Tiny rows are a sharp obstruction
-
-The large-row theorem cannot simply be extrapolated.
-
-If
-
-\[
-N_g=1,
-\]
-
-then the row Hilbert space has one state and
-
-\[
-\boxed{
-P_g=I.
-}
-\]
-
-Every continuation vector on that row is 100% principal.
-
-Therefore many tiny rows can carry arbitrary Hilbert-valued coherent source mass.
-
-The unit-indicator absolute estimate
-
-\[
-\sum_g\|P_g1_{\mathcal E_g(t)}\|^2
-\le n^{-1+o(1)}
-\]
-
-is correct for literal unit coefficients, but cannot be reused as an arbitrary Hilbert continuation bound.
-
-**Global principal P0:** tiny-row one-state aggregation.
-
-Pair-code dispersion is irrelevant on the extremal one-state row.
-
----
-
-## 5. Centered projector Haar lower is still too small automatically
-
-Even after exact row centering, projector-Haar orthogonality alone only forces the diagonal pair-code collision floor.
-
-For row weights \(b_E\), put
-
-\[
-B=\sum_Eb_E,
+A_t\ll M^{o(1)}p,
 \qquad
-C_2=\sum_Eb_E^2.
+D_t\ll M^{o(1)}p^2.
 \]
 
-The centered projector coefficient satisfies
+At \(p\asymp n\), the old supercritical \(D_t\) lower is impossible.
 
-\[
-\mathbb E_\chi|F_\chi|^2
-\ge
-C_2^2-\sum_Eb_E^4.
-\]
-
-For a diffuse complete projector code this scale is sharp.
-
-In a \(U\)-row comparable-weight model,
-
-\[
-b_E=B/U,
-\]
-
-so the automatic Haar RMS is
-
-\[
-\boxed{
-B^2/U.
-}
-\]
-
-The newest operator upper permits
-
-\[
-\boxed{
-B^2/\sqrt U.
-}
-\]
-
-Thus the automatic source lower misses by
-
-\[
-\boxed{\sqrt U}.
-\]
-
-At \(U\asymp n^2\), the remaining factor is exactly \(n\).
-
-So
-
-\[
-\text{row centering}
-+
-\text{Haar orthogonality}
-\]
-
-still does not manufacture the target-strength signed lower.
+The legal long source must remain in the weighted necklace / pair-cycle Hilbert framework.
 
 ---
 
-## 6. Spectral upper: type and normalization objections are largely removed
+## 4. Long branch: centered physical anchor is contractive
 
-The tensor-square correction gives
+For the exact physical common-anchor edge indicators,
 
 \[
-|S(\chi)|^2
+m(t,t')
 =
-\operatorname{Tr}
-\left(
-(T_\chi\otimes\overline{T_\chi})^k
-\right)
+\frac{A_tA_{t'}}{N_\Omega}
++
+m^\circ(t,t').
 \]
 
-on genuine covariance atoms with exact product weights.
-
-The all-\(\delta\) contraction is stable under arbitrary norm-one Hilbert decorations.
-
-The row-centered hard-level source can be kept through the full-frequency Gram.
-
-The remaining native lower obstruction is still near-full holonomy dispersion:
+The normalized centered Gram
 
 \[
-R_{\rm cyc}\ge n^{1-o(1)}.
+G_{\rm anc}(t,t')
+=
+\frac{m^\circ(t,t')}
+{\sqrt{A_tA_{t'}}}
 \]
 
-Uniform holonomy is an exact abstract extremizer and kills every nonprincipal character.
+is positive semidefinite with diagonal at most one and is therefore a completely contractive Schur multiplier on arbitrary Hilbert blocks.
 
-Therefore the spectral issue is no longer row-copy / moment-order / gauge normalization.  It is genuine source coherence.
+The all-\(\delta\) \(n^{-1}\) contraction is itself fully Hilbert-valued and stable under literal B09 / carry / outer-data unit decorations.
+
+So the long branch has been narrowed to
+
+\[
+\boxed{
+\text{uniform physical-anchor rank-one direction}
+\times
+\text{nonprincipal literal-B09/full-frequency block}.
+}
+\]
+
+The centered common-anchor covariance is no longer an operator-loss source.
 
 ---
 
-## 7. Short-C4 finite-field route: moving-q hyperbola exactification is blocked
+## 5. Heavy synchronized strips: boundary / copy / character upper gates are closed
 
-For the two root-disjoint C4 rectangles,
+On one canonical globally root-private synchronized \(K\)-strip with row dyad \(N_g\asymp G\):
+
+### Boundary aggregation
+
+The physical boundary root \(a(r,s)\) belongs to the outer record \(s\).
+
+Root privacy gives
 
 \[
-\Delta_1=d_{23}-h,
+\boxed{
+(r,s)\mapsto(a(r,s),r)
+}
+\]
+
+injective in \(s\).
+
+Hence
+
+\[
+|E_{a,r}|\le1,
 \qquad
-\Delta_2=-(h+d_{23}).
+R_{a,r}^{\rm port}=1.
 \]
 
-The crossed source-\(\mu\) identity is
+The general C08 boundary effective-support loss is absent.
+
+### Complete-projector strict two-port upper
+
+Using the same good Haar tuple on the finite root-role masks,
 
 \[
-M_1^2-M_2^2=-4d_{23}/h.
+\|X\|,
+\|Y\|
+\le
+M^{o(1)}
+\frac{\sqrt K}{G^2},
 \]
 
-Hence exactly
+and
+
+\[
+\|Y\|_{HS}^2
+\le
+M^{o(1)}
+\frac{K^2}{G^4}.
+\]
+
+Therefore
+
+\[
+\boxed{
+\|XDY\|_{HS}^2
+\le
+M^{o(1)}
+\frac{K^3}{G^8}.
+}
+\]
+
+The positive common-boundary reservoir has scale
+
+\[
+\boxed{
+\Theta_{\rm pos}
+\gg
+M^{-o(1)}
+\frac{K^4}{G^8}.
+}
+\]
+
+The exact missing factor in this comparison is one center-coherence factor \(K\).
+
+---
+
+## 6. A03 p-product has a genuine \(K^{-2/3}\) strictness
+
+For the actual first-prime centered product
+
+\[
+W_{jk}
+=
+-(A_k-A_j)(B_k-B_j),
+\]
+
+the pinned Minkowski theorem gives
+
+\[
+\boxed{
+\sum_{j,w}r_j(w)^2
+\ll
+K^{7/3+o(1)}.
+}
+\]
+
+Verifier consequence:
+
+\[
+m(w)=\sum_jr_j(w)
+\]
+
+satisfies
+
+\[
+\boxed{
+\sum_wm(w)^2
+\ll
+K^{10/3+o(1)},
+}
+\]
+
+hence
+
+\[
+\boxed{
+|\operatorname{supp}W|
+\gg
+K^{2/3-o(1)}.
+}
+\]
+
+This improves the old \(K^{1/2}\) support lower.
+
+The rooted Bessel map has
+
+\[
+\|A\|_{S_4}^4
+=
+\sum_{j,w}r_j(w)^2
+\ll
+K^{7/3+o(1)}.
+\]
+
+The Mellin transform is unitary on the full actual character Hilbert space.
+
+---
+
+## 7. The \(K^{-2/3}\) gain survives the true one-shared-character two-port word
+
+This is now a proved parallel theorem.
+
+For one center \(j\), split the two ports and let
+
+\[
+a_j(w),b_j(w)
+\]
+
+be the genuine A03 label distributions.
+
+A one-shared-character two-port walk has the single physical multiplicative label
+
+\[
+q_{\rm walk}
+=
+W_{jk}W_{ju}^{\pm1}.
+\]
+
+Its distribution is the multiplicative convolution
+
+\[
+c_j
+=
+a_j*_\times b_j^{(\pm)}.
+\]
+
+Young gives
+
+\[
+\|c_j\|_2^2
+\le
+K^2e_j.
+\]
+
+Summing centers,
+
+\[
+\boxed{
+\sum_{j,q}c_j(q)^2
+\ll
+K^{13/3+o(1)}.
+}
+\]
+
+Retaining common boundary, C02 code and original reciprocal-row weights only refines cells.
+
+Therefore
+
+\[
+\boxed{
+\mathbb E_{\chi_p}
+\|M_{\chi_p}^{\rm wt}\|_{HS}^2
+\ll
+u_*^2v_*^2
+K^{13/3+o(1)}.
+}
+\]
+
+There is one real A03 character on both ports; no two-character error remains.
+
+Thus the heavy-strip **upper** side has a real \(K^{-2/3}\) fixed-power gain.
+
+---
+
+## 8. But one heavy strip can never activate the old C04 signed lower
+
+C04's character-preserving lower uses
+
+\[
+\Gamma
+=
+\frac{
+\mathbb E_\chi|\mathcal S_\chi|^2
+}{
+Dn^2
+}
+-
+K_0S_+.
+\]
+
+Since
+
+\[
+|\mathcal S_\chi|\le S_+,
+\]
+
+necessarily
+
+\[
+\Gamma
+\le
+S_+
+\left(
+\frac{S_+}{Dn^2}
+-K_0
+\right).
+\]
+
+Thus activation requires
+
+\[
+S_+>DK_0n^2.
+\]
+
+But one root-private strip has
+
+\[
+K\le n/4
+\]
+
+and every reciprocal-row atom is at most one, so
+
+\[
+S_+<K^2\le n^2/16.
+\]
+
+On a \(G\)-dyad,
+
+\[
+S_+\asymp K^2G^{-2}
+\]
+
+is even smaller.
+
+Therefore
+
+\[
+\boxed{
+\Gamma<0
+}
+\]
+
+for every isolated canonical strip, regardless of phase coherence.
+
+So the A03 \(K^{-2/3}\) two-port upper **cannot** be paired with C04 checkpoint 35 strip-by-strip.
+
+---
+
+## 9. Cross-strip aggregation is itself blocked by exact-level dispersion at the current ledger level
+
+One might aggregate many heavy strips before C04's first Cauchy.
+
+But the current heavy-strip ledgers do not force concentration at one exact leaf level \(h\).
+
+Verifier countermodel:
+
+- take
+  \[
+  D\asymp n^{(1+\delta)/2}
+  \]
+  occupied p-rows;
+- take
+  \[
+  K\asymp n
+  \]
+  common q-columns;
+- choose Sidon row labels \(a_i\);
+- set abstract lifted scores
+  \[
+  s_{ij}=a_i+b_j.
+  \]
+
+Then each ordered row pair has one different exact level
+
+\[
+h_{ii'}=a_i-a_{i'}
+\]
+
+with strip size \(K\).
+
+The ledgers are
+
+\[
+Z\asymp D^2K^2
+\asymp n^{3+\delta},
+\]
+
+\[
+W\asymp D^2K
+\asymp n^{2+\delta}
+\le n^3,
+\]
+
+yet every exact level has only
+
+\[
+S_+(h)\asymp K^2\lesssim n^2,
+\]
+
+below the strict C04 activation threshold.
+
+This is an abstract frozen-array countermodel, not a physical cubic construction.
+
+It proves:
+
+\[
+\boxed{
+\text{current }Z,W\text{ ledgers}
+\not\Rightarrow
+\text{one C04-activating }h.
+}
+\]
+
+The missing theorem must use genuine cubic/two-native/root-sharing structure to rule out or pay this additive row-plus-column / Sidon exact-level dispersion.
+
+---
+
+## 10. The missing common-translate theorem is real
+
+The old two-native note cites a
+
+\[
+\texttt{support-native-common-shift-complete-private-score-graph.md}
+\]
+
+for a fixed-q shared-translate clique.
+
+Repository audit shows that file does not exist in main or the inspected history.
+
+So the theorem which would most naturally exclude the additive score-grid extremizer is **not currently durable**.
+
+This same missing physical common-translate interface controls both:
+
+1. cross-strip C04 source alignment;
+2. short-C4 restricted transverse-q retention.
+
+The two proof routes are attacking the same missing arithmetic object from opposite sides.
+
+---
+
+## 11. Short-C4 q-principal algebraic branch is ready once q is supplied
+
+The verifier found a genuine twelve-root hollow C4 with
+
+\[
+\Delta_1=0
+\]
+
+but
+
+\[
+H_{\rm B09}\ne1.
+\]
+
+More strongly,
+
+\[
+\boxed{
+\operatorname{rank}
+d(\Delta_1,H_{\rm B09})
+=2
+}
+\]
+
+on the actual hollow-C4 tangent space.
+
+Therefore, if a lawful transverse prime
+
+\[
+q\mid\Delta_1
+\]
+
+is retained on the hollow edge, the q-principal equation
+
+\[
+H_{\rm B09}\equiv1\pmod q
+\]
+
+is a genuine primitive second physical equation.
+
+The algebraic second measurement is no longer missing.
+
+The short-C4 gate is purely **positive q supply / restricted same-residue edge mass**.
+
+Density alone cannot supply it.
+
+---
+
+## 12. Moving-q crossed-\(\mu\) exactification remains permanently blocked
+
+The exact identities are
 
 \[
 M_1^2-M_2^2+4
@@ -319,300 +595,116 @@ M_1^2-M_2^2-4
 4\Delta_2/h.
 \]
 
-So a transverse prime
+Thus the transverse primes are absorbed by the same exact increment.
 
-\[
-q\mid\Delta_i
-\]
+Many q's cannot exactify the hyperbola in characteristic zero.
 
-forces the fixed-\(q\) hyperbola, but the congruence is inherited from the same exact factor \(\Delta_i\).
-
-The product of all such same-state q's is bounded by \(|\Delta_i|\).
-
-Therefore
-
-\[
-\boxed{
-\text{many transverse }q
-\not\Rightarrow
-\text{characteristic-zero crossed-}\mu\text{ hyperbola}.
-}
-\]
-
-The previously proposed multi-\(q\) exactification exit is permanently blocked in that form.
-
-Fixed-\(q\) hyperbola incidence remains valid.
+Do not reuse that route.
 
 ---
 
-## 8. Literal q-principality is the correct primitive second equation
+## 13. Cyclic-selector prime counting also requires a primitive quotient
 
-Unlike the crossed-\(\mu\) hyperbola, the literal B09 principal equation is not absorbed by the transverse increment.
-
-The verifier constructed a genuine pure-cube twelve-root hollow C4 with
+On the long rank-one cyclic selector branch, a low-height prefix-visible integer
 
 \[
-\Delta_1=0
+\mathcal E
 \]
 
-but
+is obtained.
 
-\[
-H_{\rm B09}
-=
--\frac{1036507437}{796843840}
-\ne1.
-\]
-
-Stronger still, on the actual hollow tangent space at this fixture,
-
-\[
-\boxed{
-\operatorname{rank}
-d(\Delta_1,H_{\rm B09})
-=
-2.
-}
-\]
-
-One tangent preserves every edge score and \(\Delta_1\) but has
-
-\[
-dH_{\rm B09}
-=
--\frac{24102628528351}{5855208536320}
-\ne0.
-\]
-
-A second lawful hollow tangent has
-
-\[
-d\Delta_1=1.
-\]
-
-Thus the same-\(q\) system
-
-\[
-q\mid\Delta_1,
-\qquad
-H_{\rm B09}\equiv1\pmod q
-\]
-
-passes the full hollow-C4 primitive-independence test.
-
-Regressions:
-
-- \`experiments/adversarial_hollow_c4_transverse_principal_primitive.py\`;
-- \`experiments/adversarial_hollow_c4_transverse_b09_rank2.py\`.
-
-**The algebraic second measurement has now been found.**
-
----
-
-## 9. Short-C4 remaining gate is source supply / q retention
-
-The global two-native source is very strong:
-
-for almost every typical root-scale prime pair \((p,q)\), a hypothetical scalar excess supplies
-
-\[
-n^{3+\delta-o(1)}
-\]
-
-genuine positive rectangles with
+But the native source already has
 
 \[
 p\mid t,
-\qquad
-q\mid h,
 \]
 
-and all standard aliases/cross-divisibilities removed.
-
-But this theorem is proved on the full positive rectangle source.
-
-A restricted hollow-C4 edge family can in principle avoid same-\(q\) residue classes.  Density alone does not transfer the q mark after the hollow restriction.
-
-Therefore the live short-C4 gate is
-
-\[
-\boxed{
-\text{restricted positive marked completion / q retention}.
-}
-\]
-
-Once q is retained:
-
-- nonprincipal q-B09 gives a genuine same-edge signed observable;
-- principal q-B09 gives the now-verified primitive rank-two pair
-  \[
-  (\Delta_i,H_{\rm B09}-1).
-  \]
-
-So the algebraic search for a second equation is no longer P0.
-
----
-
-## 10. Tiny-row successor A: low-doubling core is not yet paid by itself
-
-The repository has a strong theorem:
-
-if a cubic eighth collision is supplemented by a genuine quadratic moment law and the underlying root set has doubling constant \(K\), then
-
-\[
-\int
-\left|
-\sum_{x\in A}
-e(\alpha P(x)+\beta Q(x))
-\right|^8
-\ll
-M^\eta K^{10}n^4.
-\]
-
-For \(K=M^{o(1)}\) this is an excellent fourth-power bound.
-
-But the theorem explicitly requires the additional quadratic equation.
-
-Without it, the translation kernel has a free square-defect coordinate and its fourth moment is too large at the required scale.
+and one fixed \(t\) itself has only \(O(1)\) root-scale prime divisors.
 
 Therefore
 
 \[
+\text{“}\mathcal E\text{ has only }O(1)\text{ bank prime divisors”}
+\]
+
+does not give any new bank saving.
+
+One must first remove every already-native common factor and prove a primitive resultant/gcd statement relative to \(t\).
+
+---
+
+## 14. Current three P0 source theorems
+
+### P0-A — physical common-translate grid / cross-strip A03 lower
+
+Prove that a full-exponent genuine cubic frozen array cannot realize the additive-Sidon exact-level dispersion
+
+\[
+s_{ij}=a_i+b_j
+\]
+
+on a large root-private \(D\times K\) submatrix, unless it lies on an already-payable characteristic-zero / cross-prime carrier.
+
+Equivalently, produce enough exact-level recurrence to activate the global C04 A03 lower **before** strip decomposition.
+
+This would simultaneously advance short-C4 q retention.
+
+### P0-B — long uniform-anchor signed placement
+
+The nonuniform physical common-anchor covariance is contractive.
+
+Pay the remaining
+
+\[
 \boxed{
-\text{low doubling}
-\not\Rightarrow
-\text{the existing quadratic--cubic cut applies automatically}.
+\text{uniform physical anchor}
+\times
+\text{nonprincipal B09/full-frequency}
 }
 \]
 
-A tiny-row inverse which outputs only a low-doubling cubic-score core must still supply a quadratic/potential law or a different scalar theorem.
+term before positive collapse.
+
+### P0-C — restricted transverse-q supply on lawful hollow C4
+
+Prove a genuine within-q-score-class weighted edge lower on the completed hollow transition graph, or construct the q-marked complete family before hollow restriction.
+
+Once q is supplied, the principal same-q algebraic branch is rank-two and ready.
 
 ---
 
-## 11. Tiny-row successor B: aligned multicarry fans are structurally strong but arithmetically open
-
-The latest deterministic inverse upgrades a no-saving zero-curl source to polynomial root-private synchronized strips.
-
-The multicarry branch then yields a properly carry-coloured graph with a power-sized packing of bounded rainbow cycles.
-
-Every rainbow cycle has pairwise distinct exact carries
-
-\[
-D_1,\ldots,D_{2k}.
-\]
-
-Its exact alternating holonomy is
-
-\[
-\Omega
-=
-D_1-D_2+\cdots+D_{2k-1}-D_{2k}
-=
-pq\,m.
-\]
-
-The live branches are still:
-
-1. \(m\ne0\): nonzero exact holonomy;
-2. \(m=0\): genuine additive relation among pairwise distinct carries;
-3. parallel-boundary reuse with multiple carries.
-
-Carry-only phases telescope, so none is yet a scalar payment.
-
-Thus multicarry is a powerful inverse output, not a completed terminal.
-
----
-
-## 12. Current permanent no-go ledger
+## 15. Permanent no-go ledger
 
 Do not reuse:
 
 1. decoder \(\Rightarrow\) short menu;
-2. bank size \(\Rightarrow\) independent name entropy;
+2. bank size \(\Rightarrow\) independent prime-name entropy;
 3. dense roster \(\Rightarrow\) few secants;
-4. large fresh quotient \(\Rightarrow\) polynomial-scale prime;
-5. fresh-divisor CRT exactification when all primes are absorbed by one row defect;
-6. two-row thin-carrier incidence as a global closure;
+4. large fresh quotient \(\Rightarrow\) large prime;
+5. same-factor prime product \(\Rightarrow\) characteristic-zero exactification;
+6. pure two-row thin-carrier incidence as global closure;
 7. correct tensorization \(\Rightarrow\) nonprincipal lower;
-8. local bounded fibre \(\Rightarrow\) small global image;
-9. complete projector tuple \(\Rightarrow\) B09 observable;
-10. row centering + Haar orthogonality \(\Rightarrow\) target-strength signed lower;
-11. transverse-q crossed-\(\mu\) hyperbola \(\Rightarrow\) multi-q characteristic-zero exactification;
-12. large-row principal suppression \(\Rightarrow\) tiny rows are cheap;
-13. low doubling \(\Rightarrow\) the quadratic--cubic theorem without an actual quadratic law.
+8. local small fibre \(\Rightarrow\) small global image;
+9. complete projector tuple \(\Rightarrow\) B09;
+10. row centering + Haar orthogonality \(\Rightarrow\) target-strength lower;
+11. moving-q crossed-\(\mu\) \(\Rightarrow\) exact hyperbola;
+12. bounded cyclic selector prime count \(\Rightarrow\) bank saving;
+13. one heavy strip \(\Rightarrow\) C04 signed lower activation;
+14. total zero-curl strip mass \(\Rightarrow\) one heavy exact level;
+15. p-product broadness × q-increment broadness \(\Rightarrow\) product-sized joint support.
 
 ---
 
-## 13. Highest-value P0s now
+## 16. Current verdict
 
-### P0-A — tiny-row one-state aggregation
+The proof is no longer waiting for a better pairwise upper.
 
-Aggregate many
+On the heavy-strip route, a real fixed-power signed **upper** is already present on the correct one-shared-character physical object.
 
-\[
-N_g<n^\eta
-\]
+The obstruction is now unequivocally a **positive source-coherence theorem across strips/exact levels**.
 
-rows before the principal square.
+On the long route, all centered Hilbert pieces are legal contractions; only one uniform physical-anchor direction remains.
 
-Use real one-state coordinates:
-
-- row score;
-- C01 potential/cofactor;
-- exact carry;
-- low-doubling score structure;
-- multicarry fan / boundary data.
-
-Do not return to pair secants.
-
-### P0-B — restricted transverse-q supply on hollow C4
-
-Prove that a power-rich lawful hollow-C4 edge family retains a transverse root-scale mark
-
-\[
-q\mid\Delta_i
-\]
-
-on a target-scale subsource.
-
-The algebraic principal branch after this mark now has a verified rank-two same-q measurement.
-
-### P0-C — same-source centered lower
-
-On large rows, exploit the fact that almost all positive source norm is already centered.
-
-Either inject that source directly into the legal all-\(\delta\) Hilbert Gram, or prove a power excess above the diagonal projector-code / native-holonomy collision floors.
-
----
-
-## 14. Current verdict
-
-The proof search has moved materially.
-
-The old question
-
-\[
-\text{“how do we globally price record-dependent prime/secant names?”}
-\]
-
-is no longer the main bottleneck.
-
-The live questions are now
-
-\[
-\boxed{
-\text{tiny-row one-state coherence}
-}
-\]
-
-and
-
-\[
-\boxed{
-\text{same-source positive marked / centered transfer}.
-}
-\]
-
-On the short-C4 side, the required primitive second finite-field equation has been found and rank-verified; only its positive q-supply / aggregation remains.
+On the short-C4 route, the primitive same-q second equation is found; only the q-mark supply remains.
 
 The unrestricted scalar eighth estimate remains OPEN.
