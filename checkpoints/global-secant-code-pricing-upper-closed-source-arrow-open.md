@@ -319,6 +319,113 @@ The highest-value successors are therefore:
   observable and the existing B09 signed observable acquire a genuine
   algebraic relation.
 
-**Conclusion:** global prime/secant code pricing itself is no longer the
-main obstruction; the scalar theorem is now blocked by source/intertwining
-rather than by code entropy.
+
+## 9. Subsequent strengthening: canonical one-character observable and type-correct tensor lift
+
+Two later parallel theorems strengthen the upper-side conclusion beyond the
+actual-name formulation above.
+
+### 9.1 One canonical rational observable
+
+On a constant-loss global bank-role coloring, the complete signed observable
+may be taken to be the characteristic-zero secant polynomial
+[
+oxed{
+mathcal S_Lambda(s)
+=
+prod_{j=1}^J(s+lambda_j)
+inmathbb Q^	imes.
+}
+	ag{23}
+]
+
+A fixed sufficiently high finite-order **single rational-prime Haar
+character** of (23) has, for every fixed (arepsilon>0),
+[
+oxed{
+|K_eta|_{2	o2}
+le
+L_arepsilon
+sqrt{Beta}
+left(rac Betaight)^arepsilon
+}
+	ag{24}
+]
+with the genuine original row weights
+[
+B=sum_Eb_E,qquad eta=max_Eb_E.
+]
+
+The proof retains all bank valuations exactly by choosing the fixed
+character order above the bounded bank-prime valuation range. Haar survival
+forces enough selected witnesses to reappear in the same globally colored
+shift slots, CRT-exactifying equality of the exact secant slopes.
+
+Thus the upper is no longer representation-dependent on the selected
+prime packet.
+
+### 9.2 Sign before tensor, not after it
+
+If the record-pair operator is signed first and only then tensor-squared,
+[
+K_eta(E,F)
+=
+{f1}_G(E,F)sqrt{b_Eb_F},
+eta(mathcal S_Lambda(s(E,F))),
+]
+then on covariance states ((E,F)) the tensor kernel is
+[
+(K_etaotimesoverline{K_eta})
+((E,F),(E',F'))
+]
+with the exact transition phase
+[
+oxed{
+eta!left(
+rac{mathcal S_Lambda(s(E,E'))}
+     {mathcal S_Lambda(s(F,F'))}
+ight).
+}
+	ag{25}
+]
+
+Its transition weight is exactly
+[
+sqrt{b_Eb_Fb_{E'}b_{F'}},
+]
+the same native covariance product atom used by the spectral tensor-square
+framework, and
+[
+oxed{
+|K_etaotimesoverline{K_eta}|
+=
+|K_eta|^2.
+}
+	ag{26}
+]
+
+So the former record/covariance type mismatch and post-tensor diagonal-gauge
+problem are both removed.
+
+The native spectral tensor and the canonical secant tensor now differ only
+in their transition observables:
+[
+rac{ararphi(E,E')}{ararphi(F,F')}
+quad	ext{versus}quad
+rac{mathcal S_Lambda(s(E,E'))}
+     {mathcal S_Lambda(s(F,F'))}.
+	ag{27}
+]
+
+The remaining problem is therefore literally **mode
+selection / observable intertwining on the same covariance transition
+space**.
+
+The generic fixed-level pair variety has rank two in
+((s,H_{m B09})), so no unrestricted one-variable algebraic
+identification is possible. Any closing relation must use an additional
+physical selector such as a hollow/grid relation, same-prime second
+equation, or outer-record resultant.
+
+
+**Conclusion:** global prime/secant code pricing itself is no longer the main obstruction; the scalar theorem is now blocked by same-state mode selection/intertwining rather than by code entropy, character type, tensor state, or normalization.
