@@ -2,7 +2,7 @@
 
 **Branch:** \`research/main-general-induced-necklace-code-budget\`  
 **Date:** 2026-12-04  
-**Status:** PROVED a conditional two-curve reduction on the top-dyad high-book sector. If the literal principal equation and the Jacobian-critical equation both remain nonzero after the lawful prefix exposures described below, the critical crossed-principal population gains a full \(n^{-1+o(1)}\) relative to the unrestricted two-book choices. The only survivor is an explicit norm/resultant-identically-zero characteristic-zero carrier.
+**Status:** **CORRECTED / NOT A TWO-CURVE CLOSURE.** The second cut using the characteristic-zero Jacobian carrier is lawful. The first proposed cut from the literal principal equation is only a congruence modulo the frozen native prime and cannot be fed into the characteristic-zero fixed-score curve theorem. Therefore the claimed product \(n^{-1/2}\times n^{-1/2}\) is withdrawn. This note is retained as an audit of the exact proof-order obstruction.
 
 This note combines four already-proved facts:
 
@@ -343,3 +343,46 @@ The curve saving is legal only after:
 - the resulting raw-plane polynomial is verified to be nonzero.
 
 If it is identically zero, route to (15) rather than claiming a curve cut.
+
+
+## 9. Correction: the first cut is modular, not an exact integer curve
+
+The literal principal equation
+\[
+H_1=1
+\]
+is imposed only in \(\mathbf F_p\) at the native root-scale prime.
+
+After elimination over the finite moment cover one obtains at best
+\[
+F_T(A',B')\equiv0\pmod p,
+\]
+not an exact characteristic-zero equality
+\[
+F_T(A',B')=0\quad\text{in }\mathbb Z.
+\]
+
+The fixed-score transition-curve theorem used in Sections 1 and 4 counts
+actual integer transition blocks on a supplied **exact** bounded-degree raw
+curve.  It does not turn one modular curve into \(O(n)\) integer lifts:
+the raw moment coordinates may have many integer lifts of one residue.
+
+Therefore equations (4)--(5) and the product saving (14) are not justified
+by that theorem and are withdrawn.
+
+The lawfully surviving part is Section 3:
+
+- \(\mathfrak J_{\rm hol}=0\) is a genuine characteristic-zero polynomial
+  carrier;
+- after all prefix data and one exact nonzero transition score are fixed,
+  elimination of \(\mathfrak J_{\rm hol}\) to that transition's exact raw
+  plane gives either a nonzero exact curve, which the fixed-score curve theorem
+  can pay, or an identically-zero stricter characteristic-zero carrier.
+
+So one \(n^{-1/2+o(1)}\) high-book saving remains available from the
+Jacobian-critical equation when its norm polynomial is nonzero.
+
+The other half-power must come from a **lawful modular count on the
+root-injective carrier** (for example the corrected two-reference B09
+codegree/codimension-two theorem), not by pretending the principal
+congruence is characteristic zero.
