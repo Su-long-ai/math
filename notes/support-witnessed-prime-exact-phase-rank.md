@@ -54,3 +54,26 @@ All sixteen roots are genuinely signed raw/score-private at their old prime. The
 but its numerator is divisible by \(59\). Algebraically, in this actual native field the source pairs \((j,k)\) agree as residues but the two source upper score labels differ; both target upper score labels are the same modulo \(p\). Since \(t=0\bmod p\), the additive phase equals \((G_E-G_F)\) times the horizontal gap quotient, and these two nonzero rows are proportional in the native field. Neither true transverse pole prevents that. This example does not by itself assert collapse of every nonlinear character matrix. Produce such a collapse only from actual congruences of its alternating additive sum **and** its multiplicative cross ratio, not from a determinant of \(H\) alone.
 
 Neither the exact rank results nor this native-prime limitation produces a coherent nonprincipal lower or proves the main scalar eighth.
+
+## 4. Genuine collapse of every mode, even with nonzero native value determinant
+
+At exact \(t=5309056\), take the actual old common prime \(p=59\mid t\) and the two true transverse diagonal prime names \(q_1=269,q_2=107\). Use the rows
+\[
+\begin{split}
+ E_1&=((4,10),(104,186)),\quad E_2=((87,134),(119,206)),\\
+ F_1&=((33,308),(78,327)),\quad F_2=((184,124),(24,100)).
+\end{split}
+\]
+All sixteen roots are genuinely signed raw- and cubic-score-private at \(p\); each diagonal's roots are so private against the full palette at its specified \(q_i\). At that prime its \(H\) has a pole and the other three entries are integral. The ordered exact \(H\) entries are
+\[
+ -55238082191973/583999,\quad -9682008920/187,\quad
+ -684903403927/7410,\quad -3541894319709/100045.
+\]
+Their exact determinant is \(-4785490364331059245958729771/3330292257435\). All four original \(H,V\) entries are units at the same attached old \(p\), and the literal (unrecentered) reductions there are
+\[
+  H\bmod59=\begin{pmatrix}49&23\\22&55\end{pmatrix},
+ \qquad V\bmod59=\begin{pmatrix}48&56\\40&27\end{pmatrix}.
+\]
+Here the value determinant of \(H\bmod59\) is nonzero, equal to \(6\). Nevertheless the alternating additive sum is exactly zero in \(\mathbb F_{59}\) (the integer representative is \(59\)), and the multiplicative cross ratio is exactly one in \(\mathbb F_{59}\). Consequently for **every** additive parameter \(\xi\) and **every** multiplicative character \(\chi\), including simultaneous nonprincipal choices, this same \(2\times2\) minor of \(e_{59}(\xi H)\chi(V)\) vanishes. This follows directly by dividing the product of the two diagonal entries by the product of the two off-diagonal entries. No gauge, weight change or frequency selection is involved. This finite witness does not assert that an entire thick native field cohort is rank one. It rules out the particular transfer of a true witnessed-prime rational minor to a same-corner original-mode minor, even when the rational determinant is a unit at that old prime.
+
+Both reductions and every physical and prime check above are reproduced in [the exact arithmetic regression](../experiments/support-witnessed-prime-exact-phase-rank.py).
