@@ -34,4 +34,16 @@ if(gcd(V,dd(V)).join()!=="1")throw Error("repeated critical score");
 return {x,y,prime:p,criticalParameterR:R,criticalScoreTwice:V,criticalScoreValueInParameter:val};}
 const S2=certify(1,2),S3=certify(1,3),c2=S2.criticalScoreTwice[10],c3=S3.criticalScoreTwice[10];
 if(mod(c2*(1-27)-c3*(1-8))===0)throw Error("all critical scores might be constant relative to gamma");
-console.log(JSON.stringify({S2,S3,scaledTraceDifference:mod(c2*(1-27)-c3*(1-8))}));
+// Corner expansion certificate: test the universal cyclotomic factor in one split prime,
+// and the equal/equal quartic at gamma=1,delta=2 in the existing arithmetic mod 1009.
+const q=109,qr=x=>(x%q+q)%q;let tangentTests=0;
+for(const [alpha,beta] of [[45,63],[63,45]]){
+ if(qr(alpha**3)!==1||qr(beta**3)!==1||qr(alpha*beta)!==1)throw Error("bad cube root test");
+ const L=s=>beta*(beta-1)*s**3-(beta-alpha)*(1+beta)*s**2-(beta-alpha)*(1+alpha)*s-alpha*(alpha-1);
+ const factor=s=>(alpha-beta)*(s-alpha)**2*(s+alpha);
+ for(let s=0;s<q;s++){if(qr(L(s)-factor(s)))throw Error("bad opposite tangent factor");tangentTests++}
+ if(!qr((1-beta)*(beta+2)))throw Error("lost the first cusp term");
+}
+const Q4=[4,4,-1,-2,-2];
+if(gcd(tr(Q4),dd(Q4)).join()!=="1")throw Error("equal/equal generic quartic not ordinary");
+console.log(JSON.stringify({S2,S3,scaledTraceDifference:mod(c2*(1-27)-c3*(1-8)),tangentTests,quarticAtGamma1Delta2:Q4}));
