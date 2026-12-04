@@ -471,7 +471,7 @@ K_p(\mathbf D)
 =
 \#\{
 \mathcal C\in\mathscr L(\mathbf D):
-\operatorname{Root}(\mathcal C)\subset A_p
+\operatorname{Root}_\star(\mathcal C)\subset A_p
 \},
 \]
 
