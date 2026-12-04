@@ -816,3 +816,163 @@ but for the raw one-power population count the one-sided physical cut
 The next gap-moving theorem should therefore be formulated only on the
 two-sided moving sector (56), where the eight-gap outside-mask private-prime
 system is genuinely active.
+
+
+---
+
+## 13. Exact projective gap-direction spread on every fixed-\(D\) transition family
+
+The two-sided moving sector has another exact arithmetic restriction which does
+not use the B09 phase.
+
+Let a candidate second transition have chord gaps
+\[
+j'=j(a'),
+\qquad
+k'=j(b'),
+\]
+and exact transition level
+\[
+d(b')-d(a')=D\ne0.
+\tag{57}
+\]
+
+Because each chord score is divisible by its ordinary gap,
+\[
+j'\mid d(a'),
+\qquad
+k'\mid d(b'),
+\]
+every common divisor of \(j'\) and \(k'\) divides their score difference.
+Hence
+\[
+\boxed{
+\gcd(j',k')\mid D.
+}
+\tag{58}
+\]
+
+This is a characteristic-zero statement on the actual integer chords.
+
+### Fixed ordered gap pair
+
+Fix one nonzero ordered gap pair
+\[
+(j',k').
+\]
+There are at most \(n\) physical chords \(a'\) with gap \(j'\).
+
+For each such \(a'\), equation (57) fixes the exact score
+\[
+T=d(a')+D
+\]
+of \(b'\).  Requiring the already-fixed gap \(k'\) gives
+\[
+T
+=
+\frac{k'(k'^2+3v^2+4\kappa)}4,
+\]
+where \(v\) is the sum coordinate of \(b'\).  Thus
+\[
+\boxed{
+3k'v^2
+=
+4T-k'(k'^2+4\kappa).
+}
+\tag{59}
+\]
+There are at most two residue/integer values of \(v\), and \((k',v)\)
+determines the ordered roots of \(b'\).
+
+Therefore
+\[
+\boxed{
+\#\{a'\to b':d(b')-d(a')=D,\,
+(j(a'),j(b'))=(j',k')\}
+\le 2n
+}
+\tag{60}
+\]
+on the clean physical core.
+
+### Fixed primitive direction
+
+Write
+\[
+j'=cr,\qquad k'=cs,
+\qquad
+\gcd(r,s)=1,
+\tag{61}
+\]
+with the orientation/sign convention fixed.
+
+Then
+\[
+|c|=\gcd(|j'|,|k'|),
+\]
+so (58) gives
+\[
+\boxed{c\mid D}
+\tag{62}
+\]
+up to the fixed sign convention.
+
+The nonzero integer \(D\) has only
+\[
+M^{o(1)}
+\]
+divisors at the current polynomial height.  Combining (60)--(62),
+\[
+\boxed{
+\text{one fixed primitive gap direction }[r:s]
+\Longrightarrow
+O(M^{o(1)}n)
+\text{ physical fixed-}D\text{ transitions}.
+}
+\tag{63}
+\]
+
+Again, the principal B09 condition only thins this family.
+
+### Spread inverse
+
+Let \(\mathcal P(a,b)\) be any physical principal-partner family for the fixed
+first transition \(a\to b\), and let
+\[
+\mathrm{Dir}(\mathcal P)
+=
+\left\{
+\left[
+\frac{j(a')}{g}:
+\frac{j(b')}{g}
+\right]:
+g=\gcd(j(a'),j(b'))
+\right\}
+\]
+be its set of primitive ordered gap directions.
+
+Equation (63) gives
+\[
+\boxed{
+|\mathrm{Dir}(\mathcal P)|
+\gg
+\frac{|\mathcal P|}
+{M^{o(1)}n}.
+}
+\tag{64}
+\]
+
+Thus a super-one-power principal population necessarily has polynomially
+broad projective gap direction.
+
+In particular:
+
+- the equal-gap branch \([1:1]\) is automatically one-power;
+- any fixed finite/subpower menu of rational gap directions is one-power;
+- after the one-sided fixed-gap cuts (54)--(55), an unpayable family must be
+  simultaneously two-sided gap-moving **and** direction-broad.
+
+This gives a more precise input for the eight-gap private-prime theorem.
+The remaining family cannot be explained by one common gap scale or one short
+projective gap pencil; its exact divisor coordinates must vary across many
+primitive directions while the B09 holonomy ratio remains correlated.
