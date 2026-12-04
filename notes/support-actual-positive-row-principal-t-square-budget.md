@@ -404,3 +404,98 @@ Only the exact outer prime-pool integration / placement into the scalar
 source remains before declaring the row-principal branch globally paid.
 
 The multi-prime/complete-projector entropy upper itself remains CLOSED.
+
+
+## 10. Prime-row cardinality gives a scale-sensitive strengthening
+
+For a fixed first prime \(p\), the original score-row index is a residue
+
+\[
+                         g\in\mathbf F_p.
+\]
+
+Therefore
+
+\[
+ \boxed{
+ R_p=\#\{g:N_g>0\}\le \min(p,n^2).
+ }
+ \tag{18}
+\]
+
+Returning to the sharper estimate (11) rather than discarding the row
+cardinality,
+
+\[
+ \boxed{
+ \sum_tP_p(t)^2
+ \le
+ D^3\,{\min(p,n^2)^2\over n^4}.
+ }
+ \tag{19}
+\]
+
+In particular, on one fixed-ratio prime bank
+
+\[
+                         p\asymp P\le n^2,
+\]
+
+\[
+ \boxed{
+ \sum_tP_p(t)^2
+ \le
+ M^{o(1)}{P^2\over n^4}.
+ }
+ \tag{20}
+\]
+
+If the bank contains \(M^{o(1)}P\) primes, even the completely
+**unnormalized** bank sum obeys
+
+\[
+ \boxed{
+ \sum_{p\asymp P}\sum_tP_p(t)^2
+ \le
+ M^{o(1)}{P^3\over n^4}.
+ }
+ \tag{21}
+\]
+
+Thus the row-principal source is automatically at the scalar target
+
+\[
+ \sum_{p,t}P_p(t)^2\le n^{1+o(1)}
+\]
+
+throughout every bank with
+
+\[
+ \boxed{
+ P\le n^{5/3-o(1)}.
+ }
+ \tag{22}
+\]
+
+For a selectable superlinear bank
+
+\[
+ P=n^{1+\beta},
+\]
+
+the principal contribution is
+
+\[
+ M^{o(1)}n^{-1+3\beta},
+\tag{23}
+\]
+
+so any fixed \(\beta<2/3\) is far below the fifth-scale allowance.
+
+This scale statement uses no prime averaging.  If the surrounding
+one-prime inverse carries its genuine normalized prime average, (20)
+becomes still stronger.
+
+For banks above \(n^{5/3}\), equation (19) remains the correct starting
+point; no claim of automatic global payment is made without the actual
+prime-sampling normalization or further row-population information.
