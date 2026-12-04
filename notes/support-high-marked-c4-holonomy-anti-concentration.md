@@ -17,7 +17,7 @@ For either pairing, conditioning on its **first complete true transition**
 under the uniform law on the selected actual C4 family, the average largest
 atom of its holonomy has the \(K=1\) bound. This is not a lower on a coherent
 nonprincipal character, nor an assertion that an excess must occur in this
-high band. The unrestricted eighth moment remains OPEN.
+high band. For the two fixed principal values (H_1=H_2=1), the newer constant-value three-reference bound and the sharpened privacy ledger below give double nonprincipal extraction already for (Uge n^{12/7+eta}). The unrestricted eighth moment remains OPEN.
 
 ### 1. Input and a global live-chart deletion
 
@@ -101,15 +101,23 @@ at one index. We still have \(m\gg U/L\) selected true edges.
 
 The ordered bipartite C4 homomorphism count is at least \((m/n)^4\):
 the top singular value of the adjacency matrix is at least \(m/n\).
-Repeated same-shore anchors cost \(O(nm)\); cross-shore repeated anchor
-scores cost at most \(O(n^3)\). Two edges with intersecting full \(W\)'s
+Repeated same-shore anchors cost \(O(nm)\); cross-shore equal anchor
+scores cannot occur, because all four cross edges are present and every
+\(X=Y\) edge was deleted. If a bounded-degree raw/signed-score conflict
+relation is required as well as ordinary equality, delete the \(O(n)\)
+conflicting cross edges before extraction. For opposite anchors \(X,X'\)
+in such a relation the number of rectangles is bounded by
+\(\sum_{X\sim X'}\operatorname{codeg}(X,X')^2
+ \le n\sum_{X\sim X'}\min(\deg X,\deg X')=O(nm)\), and similarly on
+the other shore. These are working-edge/rectangle deletions only.
+Two edges with intersecting full \(W\)'s
 cost \(O(L^2 n m)\): fix the first edge, choose the endpoint at the other
 edge's specified opposite row if needed (at most \(n\) choices), use the
 incident conflict bound, and for adjacent edges instead use this last
 \(n\) for the unexposed cycle vertex. A pool touching a nonincident anchor
 costs \(O(Lnm)\) by first choosing its edge, then the possible offending
 anchor, then the last vertex. The loss relative to the lower is
-\(M^{o(1)}(n^5/U^3+n^7/U^4)=o(1)\). Every remaining ordered rectangle
+\(M^{o(1)}n^5/U^3=o(1)\) already for \(U\ge n^{5/3+\eta}\). Every remaining ordered rectangle
 has four distinct matching roots and eight private witness roots, all in
 the old \(A_p\); witness pools and anchor privacy are checked in \(S\)
 before masking.
@@ -222,3 +230,16 @@ all genuine witness pools and the full \(\pm S\) holes, the prescribed
 unit rescaling for every nonzero value in both fields, and 302688
 same-level field chord pairs; the largest observed vertical bad fibre
 is 14. These finite checks are not used as proof of the uniform bounds.
+
+### Fixed-value improvement after the all-prime three-reference theorem
+
+The separate [constant-holonomy incidence theorem](https://github.com/Su-long-ai/math/blob/94e65813c01f82fd5e746d200e0a98e657f23737/notes/b09-three-reference-principal-incidence.md)
+gives \(M^{o(1)}(N^{5/3}+nN)\) actual ordered pairs at **each separately
+fixed** value, instead of the general per-row-list bound. In the same
+unmodified extraction the relative loss for such a value is now
+\(M^{o(1)}(n^4/U^{7/3}+n^5/U^3)\). Using it separately in each
+opposite pairing, both fixed principal values can therefore be excluded
+at \(U\ge n^{12/7+\eta}\). This makes no claim about origin-dependent
+lists at that stronger exponent. Changing a fixed value in either
+pairing costs only the same one application; selecting \(K\) globally
+fixed values costs at most \(K\) such applications.
