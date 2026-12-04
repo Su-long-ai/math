@@ -1,3 +1,37 @@
+# Current main continuation — canonical 2026-12-04
+
+**Main theorem OPEN.  Read this block first; it supersedes older continuation blocks below.**
+
+### P0-A — superwide hard-hard rectangle sector
+
+The ordinary private-\(C_4\) count is already paid unless
+\[
+H:=|\{t:R_t\ge U\}|>\sqrt{nU}\,M^{-o(1)}.
+\]
+Work only on this superwide branch.  The short carrier is exactly a labeled hard-hard sector of
+\[
+\mathcal R(D,t)=\sum_q r(q)r(q+D)r(q+t)r(q+D+t),
+\qquad
+\sum_t\mathcal R(D,t)=R_D^2.
+\]
+It also has: four-scalar subpower recovery, a bank-first native root-injective prime on all twelve roots, two root-disjoint parallel B09 cells, twelve exact connector chords, broad true local moment labels and the centered hard-level covariance.  Do not prove another unlabeled rectangle estimate: Singer-type support saturates that.  Seek one fixed-power gain that retains a physical cubic label on this superwide hard-hard kernel.
+
+### P0-B — supplier aggregation
+
+Local geometry/decoding is no longer the supplier bottleneck.  The high-center derivative route converts almost every generic base-pair edge to a literal q-gap / q-\(\lambda\) five-root terminal, and all remaining boundary cancellation charts are globally fifth-scale.  The stationary \(q^2\) route is also locally fifth-scale after scalar-assisted exactification; its projection back to derived eight-root pairs is subpower.
+
+The live task is to control **reuse**:
+\[
+\text{one paid derived/base eight-root pair}
+\longleftarrow
+\text{how many original centers / fixed-outer books / weighted source atoms?}
+\]
+Keep original reciprocal-row weights.  A local bounded target fibre by itself does not solve this; fixed targets plus relative port labels still leave a generic one-dimensional center family unless one absolute center score is controlled.
+
+### P0-C — centered literal B09 proof order
+
+On the bank-first root-injective long/short carriers the modular principal graph has legal \(O(n)\) two-reference codegree outside its dimension-two modular rank-one branch.  Principal-pair sparsity is **not** by itself a nonprincipal signed lower.  Insert any saving before the positive collapse, through the exact centered literal one-character Hilbert ledger.  Do not multiply dual-prime character savings; the first-prime multiplicative state becomes a vertex gauge after transpose.
+
 # Current main continuation — root-injective ladder source is now same-carrier
 
 **Main theorem OPEN.** Do not spend another round localizing globally injective masks onto preselected hard scalars.  The bank-first dyad theorem now freezes the native root-injective mark first and then selects the hard ((p,t)) cell; on the long branch it retains (U=M^{-o(1)}R_t), full-original ambient holes and all physical roots in the same (A_p).  Therefore the corrected modular B09 principal graph has legal (O(n)) two-reference codegree on the actual excess-carrying parallel ladder.
