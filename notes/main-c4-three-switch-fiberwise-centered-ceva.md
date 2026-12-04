@@ -249,8 +249,9 @@ p^{-1}
 The \(p^{-1}\) gain is therefore available **before summing the switch
 frequencies**.
 
-No completion map, score-base summation, or label aggregation can remove
-this gain at the level of (15).
+Equation (15) is a valid ambient Ceva estimate **only after** the physical
+coefficient has been factorized into the two shore vectors (F,G).
+A later arbitrary edgewise completion mask need not preserve it.
 
 ---
 
@@ -385,34 +386,42 @@ So the unresolved norm is no longer an unspecified tensor-axis issue. It is
 
 ---
 
-## 7. Completion to all twelve roots does not re-couple the frequency estimate
+## 7. Bounded completion does not by itself preserve the Ceva spectral gain
 
 Main already proves that the seed consisting of
 
 * the six triangle roots;
 * the exact coordinates \(r,s,t_0\);
 
-has \(O_P(1)\) full twelve-root completions.
-
-The corresponding incidence map \(J\) has
+has \(O_P(1)\) full twelve-root completions, and the incidence map \(J\)
+has
 
 \[
 \|J\|_{2\to2}=O_P(1).
 \tag{23}
 \]
 
-The hollow/private masks are orthogonal diagonal projections.
+This pays **replication**.  It does not pay **spectral restriction**.
 
-Equation (8) is established **before** applying \(J\). Therefore applying
-the centered Ceva estimate (15), then the bounded completion, gives at most
+Indeed take any regular bipartite graph with normalized centered adjacency
+norm \(p^{-1}\), and choose one perfect matching inside it.  Regard that
+matching as a completion relation.  Every seed then has exactly one
+completion, so both forward and reverse completion fibres are one.  But the
+matching operator has norm one on its own physical support.  The ambient
+\(p^{-1}\) cancellation has disappeared.
+
+Therefore the implication
 
 \[
-O_P(p^{-1})
+\text{bounded completion fibre}
+\Longrightarrow
+\text{centered Ceva }p^{-1}\text{ survives}
 \]
 
-times the star and companion analysis norms.
+is false in general.
 
-In particular, the former relation
+What (8) does prove is narrower and still useful: the switch phases
+themselves do not re-couple the two shores.  In particular
 
 \[
 P(x_{23})
@@ -420,9 +429,16 @@ P(x_{23})
 h+r+P(x_{01})-t_0
 \]
 
-is not an obstruction after the genuine \(t_0\)-frequency \(\gamma\) is
-retained: it has already separated into the \(x_{01}\) and \(x_{23}\)
-factors of (9)--(10).
+is not the phase obstruction after the \(t_0\)-frequency is retained.
+
+The remaining completion theorem must instead show one of:
+
+1. the physical coefficient factorizes into Hilbert-valued shore vectors
+   **before** the Ceva contraction;
+2. the completion mask has a nontrivial Schur-multiplier bound on the
+   centered Ceva operator;
+3. aggregation over the exact scalar coordinates restores enough of the
+   \(p^2\)-regular Ceva neighbourhood before the sparse mask is applied.
 
 ---
 
