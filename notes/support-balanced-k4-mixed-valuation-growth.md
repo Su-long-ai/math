@@ -42,3 +42,41 @@ true completions with the old short-relation cut. Without the cut retain its ori
 On a hard genuine fixed-\(t\) stock with at least \(U^4/L\) packets and the old forward and reverse named degrees \(Ln\), the previous coloring can retain this scale before selecting a heavy triple of actual rows \(E_1,E_2,B\). On some such triple there are \(U/L\) possible actual \(F\)'s; fixed decorations on the two constant H-edges and constant V-edge can be frozen at bounded cost. Any specified H-name in either of the two varying positions \(FE_2,FB\) allows at most \(Ln\) actual \(F\)'s, by the original ambient raw \(q\)-injection and exact complementary score. Greedily pick \(\gg U/(Ln)\) \(F\)'s whose varying H-name pairs are pairwise disjoint. In the red valuation group this selected family is linearly independent over \(\mathbf F_\ell\): each vector has its own private nonzero H-coordinate. It therefore stays of rank at least \(\gg U/(Ln)-1\) if one subtracts one selected base class from the other classes, so it is not a common offset artifact. This uses the exact genuine old reverse degree, not a continuous completion count or an unrelated second book.
 
 [Exact BigInt regression](../experiments/support-balanced-k4-mixed-valuation.js) retains the published private sixteen-root packet, with actual five-root prefix \((165,127,177,6,3)\). For \(d=9,\ell=101\) its true signed valuation vector is \((-9,-9,-9,-9,1,1)\), at the same six selected H/V names, and none of the old four own marks occurs. The original physical decoder finds the unique genuine packet from that class support and the five roots alone. The bound for arbitrary h-fold growth is the above finite-support argument, not an extrapolation from this fixture.
+
+
+## 4. Maximal growth for the natural additive–Mellin group, without taking \(\mathcal H^d\)
+
+There is a legitimate stronger variant for the exact original pair of words, with one extra static filter. Keep the same red mixed-class mask. At any **unmarked** red prime both \(\mathcal H\) and \(\mathcal V\) have zero valuation: if \(v_q(\mathcal H)\ne0\) then \(d>B_0\) gives \(d v_q(\mathcal H)+v_q(\mathcal V)\ne0\); and if \(v_q(\mathcal H)=0\) the assertion is immediate. In either case the integer cannot be a nonzero multiple of \(\ell\) by the fixed valuation bound. Thus the red H-pole support and the red V-zero support separately consist precisely of their respectively witnessed names. At the two marked V-primes the positive V valuation and integrality of \(\mathcal H\) are as above.
+
+Choose an integer \(h_0\ge2\), up to the smallest red H-prime minus 1. It may grow with \(n\). For each red H-prime \(q\) take one independent uniformly random unit \(b_q\in\mathbf F_q^\times\), shared by the entire actual stock. Retain a packet when at each of its four H-primes
+\[
+ b_q\big(q^{a_q}\mathcal H\bmod q\big)
+       \ \in\ \{1,\dots,\lfloor(q-1)/h_0\rfloor\},
+       \qquad a_q=-v_q(\mathcal H)>0 .
+\]
+The four marks are genuine different primes, and every displayed leading residue is nonzero. Hence each actual packet survives with probability at least \((2h_0)^{-4}\), uniformly. Freeze the \(b_q\)'s retaining at least that fraction of the old positive weighted measure. There is no re-square or reweight on this mask. One can take \(h_0\) fixed, polylogarithmic, or a sufficiently small power when the original exponent has room to pay \(h_0^4\). If \(h_0\) grows, the earlier class modulus can be a fixed prime \(>2 B_1\) for this variant; one does **not** need its value \(>2h_0 B_1\), since the natural sum below is taken over rationals, not in that quotient.
+
+Fix \(1\le h\le h_0\). For the natural exact group operation on the actual pair of words, form
+\[
+              (H_\Sigma,V_\Pi)=
+              \left(\sum_{j=1}^{h}\mathcal H_j,\
+                    \prod_{j=1}^{h}\mathcal V_j\right)
+                   \in \mathbb Q\times\mathbb Q^\times.
+\]
+At a red H-prime in any of the \(h\) supports, take the **deepest actual** pole \(a=\max_j a_{q,j}>0\). Multiplying \(H_\Sigma\) by \(q^a\), all terms other than those of deepest pole vanish mod \(q\). The remaining leading residues, after multiplying by the same frozen \(b_q\), are positive integers with sum at most \(h\lfloor(q-1)/h_0\rfloor<q\). They cannot cancel. If the prime lies in none of the H supports, it is integral in every term. Hence the red H-pole support of \(H_\Sigma\) is exactly the union of the true H-mark sets; in particular its additive component cannot be zero. At a red V-bank prime all individual \(v_q(\mathcal V_j)\) are nonnegative, and are strictly positive exactly on true V marks, so the red V-zero support of \(V_\Pi\) is exactly their union. This uses the natural additive and multiplicative operations on the two original words and handles arbitrary different depths without fake constant angular normalization.
+
+At the same five physical roots let \(B_{\rm fib}\) be the original five-root, given-six-names packet completion bound (such as \(L(1+W/R+W^2/X_H)\) above). Each fixed natural \(h\)-product now allows at most
+\[
+                  (C h)^{6h} B_{\rm fib}^{\,h}
+\]
+ordered actual \(h\)-tuples of packets: choose each component's four H and two V names from the two now-known unions and run the old decoder independently on each component. In particular for the unchanged weights \(w_\pi\) of actual packets at that prefix,
+\[
+ \sum_{(x,y)}
+  \left(\sum_{\substack{\pi_1,\dots,\pi_h:\\(\sum_j\mathcal H_{\pi_j},\prod_j\mathcal V_{\pi_j})=(x,y)}}
+        \prod_j w_{\pi_j}\right)^2
+ \ \le\ (C h)^{6h}B_{\rm fib}^{\,h}
+          \left(\sum_\pi w_\pi^2\right)^h .
+\]
+This is exact Cauchy over finitely many physical tuples. For a transversal with one true packet per original six-name support at the prefix, remove the factor \(B_{\rm fib}^{\,h}\): the possible supports per component already identify the one packet in that transversal. Thus \(K\) such genuine supports have natural \(h\)-fold product-set size at least \((K/(C h)^6)^h\). This is an upper on the exact natural mixed collision count, not an upper on the Haar test at a single \(q\) (where exact rational equality is replaced by a much coarser residue collision).
+
+Recognition of a low-fold exact mixed product-set from the original positive scalar source would therefore contradict this spread for a sufficiently large admissible prefix and appropriate \(h\). No such supplier is asserted; naive multiplicative combination of \(\mathcal H^d\) does not by itself model an *additive* word, which is why this filter works on actual pole digits instead.
