@@ -1,0 +1,7 @@
+'use strict';const A=[15,54,6,39,52,34,58,23,36,64,66,73,106,156,169,225,447,465,249,327,369,276,214,313,24,33,51,19,10],E=[39,73,156,447],F=[327,24,19,369],P=z=>z**3,m=r=>r[0]-r[1]-r[2]+r[3],t=r=>P(r[0])-P(r[1])-P(r[2])+P(r[3]),g=r=>P(r[0])-P(r[1]),mod=(a,b)=>(a%b+b)%b,ok=(v,k)=>{if(!v)throw Error(k)};
+const shared=307, p=257, q=653, cross=35281657;
+ok(new Set([...E,...F]).size===8&&m(E)===p&&m(F)===q&&t(E)===t(F)&&t(E)===85188509&&t(E)%shared===0&&(g(E)-g(F))%cross===0,'literal marks');
+for(let [r,v]of [[E,p],[F,q],[E,cross],[F,cross]])for(let f of [P,z=>z])for(let z of r){ok(mod(f(z),v)!==0&&A.every(w=>w===z||mod(f(w)-f(z),v)&&mod(f(w)+f(z),v)),'ambient isolation')}
+ok(![p,q].some(y=>t(E)%y===0)&& m(E)%q&&m(F)%p,'not the same native divisor');
+const mu=new Map;for(let a=1;a<=12;a++)for(let b=1;b<=12;b++)if(a!==b)for(let x=1;x<=12;x++)for(let y=1;y<=12;y++)if(x!==y&&a-b===x-y){let d=P(a)-P(b)-P(x)+P(y);if(!d)continue;ok(d===3*(a-b)*(a-x)*(b+x),'foliation');mu.set(d,(mu.get(d)||0)+1)}
+console.log(JSON.stringify({oldLevel:t(E),ownOrdinary:[p,q],sharedCubic:shared,transverseCubic:cross,trueAmbient:A.length,nonzeroFoliatedLevels:mu.size,diagonalFoliationLargestInTinyBox:Math.max(...mu.values())}));
