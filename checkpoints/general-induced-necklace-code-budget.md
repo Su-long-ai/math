@@ -1381,6 +1381,82 @@ transverse to the native scalar condition, an independent native
 measurement, or a weighted bank argument that uses more than mere divisor
 multiplicity.
 
+
+### B32. Fixed cubic words have subpower closed-prefix copy load
+
+Commit `bfe625e4352c63c110bd023dd0109fbe5ee7359d`.
+
+Fix one true even cubic increment word
+[
+mathbf D=(D_0,ldots,D_{2ell-1}),
+qquad
+D_j
+e0,qquad
+sum_jD_j=0,
+]
+and write
+[
+p_0=0,qquad p_j=sum_{a<j}D_a.
+]
+A true witness chain has exact scores
+[
+d(c_j)=s+p_j
+]
+for one common integer (s).
+
+If one physical witness chord (c_j) is fixed, then (s) is fixed exactly.
+Every other witness score row has at most
+[
+r(s+p_i)le M^{o(1)}
+]
+physical lifts.  The two translated shore rosters also have only
+(M^{o(1)}) lifts because their complete nonzero secant streams are the
+fixed cubic coordinates (D_j).  Hence one fixed physical chord, local
+transition, or corresponding physical Gram state belongs to only
+[
+oxed{M^{o(1)}}
+]
+complete endpoint-private physical necklaces with the prescribed cubic
+word.
+
+Therefore the actual closed-prefix incidence map of main P0-C satisfies
+[
+oxed{
+sup_e
+sum_{piinPi_{mathbf D}(e)}
+|a_{e,pi}|^2
+le M^{o(1)},
+qquad
+|J_{mathbf D}|le M^{o(1)}.
+}
+]
+The original reciprocal row normalization remains in the physical atom
+[
+omega_e=1/(n^2N_{g(e)}),
+]
+so no weight is copied or renormalized.
+
+This is not the forbidden target-dependent attached-cycle choice: the whole
+fixed-word chain family is selected before a distinguished B09 edge,
+character or graph-gap frequency is chosen.
+
+Main's root-injective all-(delta) block-Schur theorem therefore composes
+legally:
+[
+oxed{
+|mathbb K_{m all-delta}J_{mathbf D}|
+le M^{o(1)}n^{-1}.
+}
+]
+All literal B09 phases, alternating one-chain holonomy, carries and
+deterministic masks remain Hilbert contractions/unitaries.
+
+Thus the **P0-C copy/trace gate is paid on every fixed cubic increment word**.
+This is a replacement closure for the signed centered bank-first long branch;
+it does not assert the standalone unrestricted positive combinatorial
+inequality for arbitrary code families and must not be multiplied by a
+second formal (1/p) projector gain.
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
