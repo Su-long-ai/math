@@ -6,12 +6,15 @@ Checks:
    exactly (F_j(s)-F_j(t))/8;
 2. the four-state principal minor factorizes into the two crossed cubic
    differences;
-3. sample vertically gap-matched same-level conics have only bounded live
-   principal fibres.
+3. sample vertically gap-matched same-level conics have bounded principal
+   fibres;
+4. on the same samples the full multiplicative ratio has bounded fibres, as
+   required by the centered Mellin square-function interface.
 
 This is a regression/normalization check, not the Bezout proof.
 """
 
+from collections import Counter
 from itertools import product
 
 
@@ -80,6 +83,19 @@ def principal_live(j, s, k, t, u, v, kappa, p):
     return (ab * a2b2 - aa2 * bb2) % p == 0
 
 
+def ratio_value(j, s, k, t, u, v, kappa, p):
+    values = (
+        phi_gap(j, u, k, v, kappa, p),
+        phi_gap(j, s, j, u, kappa, p),
+        phi_gap(k, t, k, v, kappa, p),
+    )
+    if any(value is None or value == 0 for value in values):
+        return None
+
+    a2b2, aa2, bb2 = values
+    return a2b2 * inv(aa2, p) * inv(bb2, p) % p
+
+
 def check_fixed_gap_identity():
     checks = 0
     for p in (101, 103):
@@ -137,7 +153,8 @@ def check_gap_matched_samples():
     )
 
     tested = 0
-    max_fibre = 0
+    max_principal_fibre = 0
+    max_ratio_fibre = 0
 
     for p in (101, 103):
         for kappa in (0, 1, 5, 17):
@@ -152,37 +169,54 @@ def check_gap_matched_samples():
                 if D == 0:
                     continue
 
-                count = 0
+                principal_count = 0
+                ratio_counts = Counter()
+
                 for u, v in product(range(p), repeat=2):
                     if (
                         j * (u * u - s * s)
                         - k * (v * v - t * t)
                     ) % p:
                         continue
-                    if principal_live(j, s, k, t, u, v, kappa, p):
-                        count += 1
 
-                # The proof gives an absolute Bezout constant off the
-                # exceptional carrier.  These concrete regular samples are
-                # much smaller; keep a loose regression ceiling.
-                assert count <= 64
-                max_fibre = max(max_fibre, count)
+                    if principal_live(j, s, k, t, u, v, kappa, p):
+                        principal_count += 1
+
+                    ratio = ratio_value(j, s, k, t, u, v, kappa, p)
+                    if ratio not in (None, 0):
+                        ratio_counts[ratio] += 1
+
+                sample_max_ratio = max(ratio_counts.values(), default=0)
+
+                # The proof gives absolute Bezout constants off the exceptional
+                # carrier. These concrete regular samples are much smaller;
+                # keep loose ceilings to catch normalization/algebra errors.
+                assert principal_count <= 64
+                assert sample_max_ratio <= 16
+
+                max_principal_fibre = max(
+                    max_principal_fibre, principal_count
+                )
+                max_ratio_fibre = max(
+                    max_ratio_fibre, sample_max_ratio
+                )
                 tested += 1
 
-    return tested, max_fibre
+    return tested, max_principal_fibre, max_ratio_fibre
 
 
 def main():
     fixed = check_fixed_gap_identity()
     factored = check_principal_factorization()
-    tested, max_fibre = check_gap_matched_samples()
+    tested, max_principal, max_ratio = check_gap_matched_samples()
 
     print(
         "PASS gap-matched B09 principal minor:",
         f"fixed_gap_identities={fixed},",
         f"minor_factorizations={factored},",
         f"gap_matched_samples={tested},",
-        f"max_live_sample_fibre={max_fibre}",
+        f"max_live_principal_fibre={max_principal},",
+        f"max_live_ratio_fibre={max_ratio}",
     )
 
 
