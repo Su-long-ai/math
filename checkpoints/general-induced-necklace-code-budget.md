@@ -1105,6 +1105,49 @@ stronger than the bare fixed-power breadth obtained from Lai--Wu alone;
 B22/B24 remain useful as collision-energy controls inside these broad
 supports.
 
+
+### B26. Two genuine startup holes do not force nonprincipal B09 ladder holonomy
+
+Commits
+\`e783f31c0de4c7c7bf25250c8218a68a3f508c8e\` and
+\`bdb6cd667db59c7e79dfcbb9c208771ffcf675d4\`.
+
+A finite exact cubic fixture for
+\[
+P(x)=x^3+2x,\qquad
+A=\{-15,\ldots,-1,1,\ldots,15\}
+\]
+has two mutually root-disjoint parallel four-chord witness chains with the
+same rainbow cubic increment word
+\[
+(-300,-735,-456),
+\]
+the same genuine translated shore rosters, and two full-support missing cross
+scores on **each** startup.
+
+All five shore roots and all sixteen witness roots are pairwise distinct.
+Nevertheless, on the first checkerboard ladder cell at the clean prime
+\[
+p=661,
+\]
+the literal physical B09 holonomy is exactly
+\[
+\boxed{\mathcal H_{\rm B09}=1}.
+\]
+
+Therefore the tempting pointwise shortcut
+\[
+\text{startup holes}\Longrightarrow
+\text{nonprincipal B09 ladder mode}
+\]
+is false even with the real integer roots and translated rosters retained.
+
+The surviving signed target is aggregate: prove a counting/energy deficit for
+principal-holonomy ladders under the broad-\(J\), original-weight and
+multi-cell constraints, or show that a power-large principal population
+forces an already-paid characteristic-zero carrier.  Do not discard the
+principal mode pointwise merely because the two holes are present.
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
