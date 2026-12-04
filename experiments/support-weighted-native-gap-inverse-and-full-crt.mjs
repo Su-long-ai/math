@@ -61,3 +61,22 @@ const M2=all2.reduce((a,b)=>a>b?a:b);
 if(v2>D2/2n)v2-=D2;
 ck(D2>2n*M2*M2&&v2===H2.q,'all-aux-private CRT uniquely reads the same actual hub');
 console.log(JSON.stringify({allAuxPrivate:true,M2,D2,decoded:v2},(_,x)=>typeof x==='bigint'?String(x):x));
+
+function oldMixed([z,w,u,v]){
+  const a=F.slice(0,2),b=F.slice(2),c=[z,w],e=[u,v],gap=ch=>ch[0]-ch[1];
+  const [j,k,r,s]=[a,b,c,e].map(gap),g=mod(d(...a),P),h=mod(d(...c),P);
+  ck(g&&h&&g!==h&&mod(d(...b),P)===g&&mod(d(...e),P)===h,'two live distinct old native score rows');
+  const div=(n,m)=>mod(n*inv(m,P),P), Q=(a,b)=>a*a+a*b+b*b;
+  const phi=([x,y],[A,B])=>{
+    const den=(A-x)*Q(B,y)-(B-y)*Q(A,x);
+    const num=d(A,x)*((x-y)*Q(A,B)-(A-B)*Q(x,y));
+    ck(mod(den,P)&&mod(num,P),'literal B09 numerator and denominator unit');
+    return div(num,den);
+  };
+  const H=div((g-h)*(j*k-r*s),(j-r)*(k-s));
+  const nu=div(phi(a,c)*phi(b,e),phi(a,b)*phi(c,e));
+  return [H,nu];
+}
+const tags=[oldMixed(hub2),...refs2.map(([,w])=>oldMixed(w))];
+ck(tags.map(x=>x.join(":")).join(",")==="231:22,214:129,22:81,70:57,248:53,243:45,245:5",'actual paired B04/B09 labels all different in the common old chart');
+console.log(JSON.stringify({actualOldTags:tags},(_,x)=>typeof x==='bigint'?String(x):x));
