@@ -9,7 +9,7 @@ for(const [p,k] of [[101,0],[103,-1]]){
    seen=new Set(),A=[];
  for(let r=1;r<p;r++){
   const d=m(3*r*r+k),j=m(f(r)),tag=sg(j);
-  if(!d||!j||seen.has(tag))continue;
+  if(!d||!j||!m(6*r)||seen.has(tag))continue;
   seen.add(tag);
   const t=m(((j-f(r))/p)*pow(d,p-2,p)),x=r+p*t;
   assert(x>=1&&x<p*p&&m(f(x),p*p)===j,"true middle score digit");
@@ -30,5 +30,24 @@ for(const [p,k] of [[101,0],[103,-1]]){
   assert(q!==p||energy===n*n);
   sameMid.push([q,energy]);
  }
- console.log(JSON.stringify({p,k,n,sumset:H.size,moment:String(moment),midDigitMaxOther:Math.max(...sameMid.filter(x=>x[0]!==p).map(x=>x[1])),sameMid}));
+ const top=Array.from({length:p},()=>[]);let worstSquare=0;
+ for(const x0 of A){
+  const r=m(x0),local=new Map();
+  for(let t=0;t<p;t++){
+   const x=r+p*t,j=Math.floor(m(f(x),P)/(p*p));
+   if(!local.has(j))local.set(j,[x,0]);
+   local.get(j)[1]++;
+  }
+  const sq=[...local.values()].reduce((a,b)=>a+b[1]*b[1],0);
+  assert(sq<=7*p,"actual top-cell linear difference bound");
+  worstSquare=Math.max(worstSquare,sq);
+  for(const [j,[x]] of local)top[j].push(x);
+ }
+ const best=top.reduce((a,b)=>a.length>=b.length?a:b),K=best.length,bestPairs=[];
+ for(const x of best)for(const y of best)bestPairs.push(m(f(x)+f(y),P));
+ const Th=new Map;
+ for(const x of bestPairs)for(const y of bestPairs){const z=m(x+y,P);Th.set(z,(Th.get(z)||0)+1);}
+ const topMoment=[...Th.values()].reduce((a,b)=>a+BigInt(b)*BigInt(b),0n);
+ assert(K>=n/7&&Th.size<=4*p*p&&topMoment*BigInt(4*p*p)>=BigInt(K)**8n);
+ console.log(JSON.stringify({p,k,n,sumset:H.size,moment:String(moment),topN:K,topSumset:Th.size,topMoment:String(topMoment),worstSquare,midDigitMaxOther:Math.max(...sameMid.filter(x=>x[0]!==p).map(x=>x[1])),sameMid}));
 }
