@@ -605,3 +605,252 @@ This formulation simultaneously keeps
 - the nonprincipal Ceva label geometry.
 
 It is the first centered formulation in which the Singer support model is already small on the scalar side and the (PGL_2) trivial representation is already removed on the label side.
+
+
+---
+
+## 12. The triangle measure defines a reversible positive Markov operator
+
+Write
+[
+h(alpha)=widehat r(alpha)=|S(alpha)|^2
+]
+and
+[
+q(alpha)
+=
+int_{mathbb T}
+h(eta)h(alpha-eta),deta.
+	ag{26}
+]
+By Fourier convolution,
+[
+q=widehat{r^2}.
+]
+Since (r) is positive definite and (r^2) is its Schur square, (qge0).
+
+The first marginal of (
+u) is
+[
+oxed{
+dpi(alpha)
+=
+rac{h(alpha)q(alpha)}{S_0},dalpha.
+}
+	ag{27}
+]
+
+On the support (q(alpha)>0), define
+[
+oxed{
+(Pf)(alpha)
+=
+rac1{q(alpha)}
+int_{mathbb T}
+h(eta)h(alpha-eta)f(eta),deta.
+}
+	ag{28}
+]
+On the null set (q=0), define (P) arbitrarily.
+
+Then
+[
+P1=1.
+]
+Moreover
+[
+pi(alpha)P(alpha,deta)
+=
+rac{
+h(alpha)h(eta)h(alpha-eta)
+}{S_0}
+,dalpha,deta
+=
+d
+u(alpha,eta),
+	ag{29}
+]
+which is symmetric in (alpha,eta).
+
+Hence
+[
+oxed{
+P
+	ext{ is a reversible self-adjoint Markov operator on }L^2(pi).
+}
+	ag{30}
+]
+
+---
+
+## 13. Positivity and exact spectral normal form
+
+Conjugate (P) from (L^2(pi)) to ordinary Haar (L^2).
+Its symmetric kernel is
+[
+widetilde P(alpha,eta)
+=
+h(alpha-eta)
+sqrt{
+rac{h(alpha)h(eta)}
+{q(alpha)q(eta)}
+}.
+	ag{31}
+]
+
+Let (C_h) be convolution by the kernel (h(alpha-eta)).
+Its Fourier eigenvalues are exactly
+[
+r(d)ge0.
+]
+Therefore
+[
+C_hge0.
+]
+
+Equation (31) gives the operator factorization
+[
+oxed{
+widetilde P
+=
+D_{sqrt{h/q}},
+C_h,
+D_{sqrt{h/q}}.
+}
+	ag{32}
+]
+
+Consequently
+[
+oxed{
+Pge0.
+}
+	ag{33}
+]
+
+Since (P) is also Markov and self-adjoint,
+[
+oxed{
+sigma(P)subset[0,1].
+}
+	ag{34}
+]
+
+The constant function is the principal eigenfunction:
+[
+P1=1.
+]
+Let
+[
+Pi f=left(int f,dpiight)1.
+]
+Then the centered Markov operator
+[
+oxed{
+P^circ=P-Pi
+}
+	ag{35}
+]
+satisfies
+[
+oxed{
+0le P^circle I
+quad	ext{on }1^perp.
+}
+	ag{36}
+]
+
+No spectral-gap claim is made; the point is the exact normalization and positivity.
+
+---
+
+## 14. The centered two-star kernel is the character compression of (P^circ)
+
+For
+[
+chi_t(alpha)=e(alpha t),
+]
+detailed balance gives
+[
+langlechi_t,Pchi_uangle_{L^2(pi)}
+=
+rac{C(t,u)}{S_0}
+	ag{37}
+]
+with the fixed Fourier convention of (19).
+
+Also
+[
+langlechi_t,1angle_pi=a_t.
+]
+Therefore
+[
+oxed{
+leftlangle
+chi_t-a_t,,
+P^circ(chi_u-a_u)
+ightangle_pi
+=
+rac{C^circ(t,u)}{S_0}.
+}
+	ag{38}
+]
+
+Thus (C^circ) is not merely some PSD matrix attached to the hard levels.
+It is the compression, to the exact scalar characters, of one canonical positive contraction (P^circ).
+
+This gives the sharp operator normalization
+[
+oxed{
+|P^circ|_{2	o2}le1.
+}
+	ag{39}
+]
+
+---
+
+## 15. Why this is the right partner for centered Ceva
+
+Normalize the distinct-triple (PGL_2) Ceva adjacency by its degree (p^2).
+Its principal eigenvalue is (1), while every nontrivial singular value is
+[
+le rac1p.
+]
+
+After removing the trivial representation, write the normalized label operator as
+[
+mathsf A_{m Ceva}^circ,
+qquad
+|mathsf A_{m Ceva}^circ|le p^{-1}.
+	ag{40}
+]
+
+The scalar two-star side now has the equally canonical centered contraction
+[
+P^circ,
+qquad
+|P^circ|le1.
+	ag{41}
+]
+
+Therefore, **if** the physical hollow/Ceva count can be routed without loss into the tensor/composed double-centered operator
+[
+P^circotimesmathsf A_{m Ceva}^circ
+]
+(or a compression thereof), its normalized nonprincipal norm is automatically
+[
+oxed{
+|P^circotimesmathsf A_{m Ceva}^circ|
+le
+p^{-1}.
+}
+	ag{42}
+]
+
+At the root-scale measuring prime (pasymp n), (42) is exactly the missing one-power scale.
+
+The remaining difficulty is therefore no longer a conjectural scalar spectral gap.  It is a **placement theorem**:
+
+> route the true four-star, switch-weighted, hollow physical count into the product/compression of the already-normalized centered scalar operator (P^circ) and the already-normalized centered Ceva operator, while preserving the actual score and root-role masks.
+
+This is strictly sharper than asking for an additional (n^{-1}) estimate on either side separately.
