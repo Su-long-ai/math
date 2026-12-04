@@ -341,6 +341,168 @@ physical alternate edge into several full-transition colors.
 
 ---
 
+## 4.1 The full transition label is an exact additive difference of alternate-pair absolute coordinates
+
+Define the absolute alternate-pair map
+
+\[
+\boxed{
+\Sigma(r,s)
+=
+\bigl(
+r+s,\ r^2+s^2,\ P(r)+P(s)
+\bigr).
+}
+\tag{16a}
+\]
+
+For
+
+\[
+U=(x,w),
+\qquad
+V=(y,z),
+\]
+
+equations (4)--(5) and the score identity give
+
+\[
+[\Sigma(V)-\Sigma(U)]_1
+=
+(y+z)-(x+w)
+=
+u,
+\]
+
+\[
+[\Sigma(V)-\Sigma(U)]_2
+=
+(y^2+z^2)-(x^2+w^2)
+=
+k,
+\]
+
+and
+
+\[
+\begin{aligned}
+[\Sigma(V)-\Sigma(U)]_3
+&=
+P(y)+P(z)-P(x)-P(w)
+\\
+&=
+[P(z)-P(w)]-[P(x)-P(y)]
+\\
+&=
+D.
+\end{aligned}
+\]
+
+Therefore
+
+\[
+\boxed{
+L(a,b)
+=
+\Sigma(V)-\Sigma(U).
+}
+\tag{16b}
+\]
+
+So the full raw transition color is not an arbitrary three-coordinate edge
+label.  It is the exact additive difference of one absolute physical
+three-coordinate map on the alternate-pair vertices.
+
+This explains both the bounded decoder and a crucial normalization
+guardrail.
+
+### Raw full-label characters are only diagonal gauges
+
+For any additive character \(\eta\) of the ambient label group,
+
+\[
+\eta(L(a,b))
+=
+\eta(\Sigma(V)-\Sigma(U))
+=
+\eta(\Sigma(V))
+\overline{\eta(\Sigma(U))}.
+\tag{16c}
+\]
+
+Hence multiplying an alternate-pair matrix by a raw full-label character is
+exactly left/right multiplication by diagonal unitaries.
+
+It changes no singular value:
+
+\[
+\boxed{
+\|(\eta\circ L)\odot A\|_{S_r}
+=
+\|A\|_{S_r}.
+}
+\tag{16d}
+\]
+
+Thus a Fourier transform in the complete raw transition label cannot by
+itself supply the missing one-power cancellation.
+
+This is the same gauge phenomenon already seen for the raw hard-level phase.
+
+### Exact link to the centered hard-level phase
+
+The third coordinate of (16b) is
+
+\[
+D=T(V)-T(U),
+\qquad
+T(r,s)=P(r)+P(s).
+\]
+
+For a scalar frequency \(\alpha\),
+
+\[
+e(-\alpha D)
+=
+e(-\alpha T(V))
+\overline{e(-\alpha T(U))},
+\tag{16e}
+\]
+
+so the raw hard-level phase is again a diagonal conjugation.
+
+Current main instead uses
+
+\[
+\psi_D(\alpha)
+=
+e(-\alpha D)-m_D,
+\qquad
+m_D=\frac{R_D}{R_0}.
+\]
+
+The first term in \(\psi_D\) is the gauge (16e); the subtraction of the
+principal mean is exactly what prevents the centered kernel from collapsing
+to a pure unitary conjugation.
+
+Therefore the decoder and the canonical centered covariance are perfectly
+compatible:
+
+\[
+\boxed{
+\text{raw full label = bounded-degree physical color but spectral gauge;}
+\quad
+\text{centered }D\text{ covariance = genuinely nonprincipal scalar piece.}
+}
+\tag{16f}
+\]
+
+The remaining cancellation must come from coupling this centered piece to a
+non-gauge physical coordinate such as the literal B09/Kummer holonomy or the
+induced-hole structure.
+
+---
+
 ## 5. Operator norm on one full-transition color
 
 Let
