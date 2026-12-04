@@ -1,5 +1,25 @@
 # STATUS
 
+**Main-integrator refresh, 2026-12-04 — unrestricted scalar eighth remains OPEN.**  The current frontier has tightened in all three live directions.
+
+**P0-A / superwide private C4.**  A1's two curved layers remove the original hard direction from the code: on the nonzero curved-increment branch, fixing
+\[
+(t,\ell,\ell^+)
+\]
+determines the full hollow C4 with \(M^{o(1)}\) multiplicity, and the original switch \(D\) is recovered rather than supplied.  Thus the surviving superwide short branch is a D-free three-label physical code, with the zero-layer lanes already paid for \(U\ge n^{3/2}\).  The same carrier retains the hard-hard block-offset model, native root injectivity, switched levels and B09/Cayley data.  Do not return to unlabeled rectangle estimates; the missing theorem must cut the support in at least one of the real curved/B09/switch labels.
+
+**P0-B / supplier aggregation.**  Local five-root decoding is not the bottleneck.  Two new aggregation cuts are available.  First, for a fixed nonexact physical high-center base pair, polynomial center reuse can occur at only \(O_P(1)\) root-scale bank primes: otherwise the exact target-resultant coefficient vector vanishes over \(\mathbf Z\).  Second, at one such exceptional prime, retaining one absolute B04 voltage together with the already-present additive derivative makes the generic center fibre \(M^{o(1)}\); the only unequal-gap escape is one explicit modular cubic-difference curve.  Hence the nonstationary reuse residual is localized to finitely many prime channels, one explicit exceptional curve, and the exact target-resultant carrier.  The stationary common-cell branch is locally exactified already; its remaining small-excess issue is positive extraction/weighted aggregation, not another decoder.
+
+**P0-C / signed centered closed-word contraction.**  Bank-first global root injectivity extends the historical all-\(\delta\) full-frequency Gram theorem to the current root-scale \(p\asymp n\) carrier:
+\[
+\deg^\pm_{\rm all-\delta}\ll_P n,
+\qquad
+\|K_{\rm all-\delta}\|\ll_P n^{-1}.
+\]
+This remains true for arbitrary contraction-valued Hilbert decorations, so literal one-character B09 phases, opposite transitions, exact carry, voltage and deterministic masks do not reintroduce a row-aggregation loss when each physical state is embedded once.  A2 also proves that on an even parallel closed ladder the alternating local B09 holonomies factor exactly into two one-chain invariants; the principal selector has an exact trivial \(p^{-1}\) term and a genuine nonprincipal closed-word Fourier remainder.  The remaining non-isometry is the physical-state \(\to\) closed-word-prefix incidence/copy map, or equivalently a direct trace/Schatten formulation which avoids that copy.  Do not multiply the local \(1/p\) B09 energy factor and the all-\(\delta\) \(n^{-1}\) Schur factor unless this intermediate map is proved contractive.
+
+**A2 bridge.**  Parallel three-transition private chains are simultaneously hard-hard rectangles in all six interval directions and retain four genuine full-support holes.  This puts the long top branch inside a six-direction induced-domino hard-hard carrier; score-only Singer saturation is not a valid model for the hole-preserving carrier.
+
 **Canonical main-integrator frontier, 2026-12-04 — unrestricted scalar eighth remains OPEN.  This block supersedes the older root-injective-localization and generic-C4 descriptions below.**
 
 **Private \(C_4\): only the superwide hard-level branch remains.**  On a hollow \(C_4\) at original switch \(D=t_0\), re-pairing a physical fixed-\(D\) transition is an exact involution.  If
