@@ -61,3 +61,25 @@ are positive and strictly increasing for integer $r\ge2$. Neither belongs to the
 A true $r\le4P+1$ can be marked by only $O(1)$ primes of this bank since $0<|t_0|\ll P^9$. The prime number theorem in the progression $2\pmod 3$ thus gives \(\gg P/\log P\) true witness quartets and that many different products **on each matching**, all attached to the same fixed first exact quartet. To realize a common physical root set, use the union of all roots and $[1,P]$, which has $n\asymp P$, height $M\ll P^4$. For each marked $p\ge2P$ take its eight specified roots and the filler interval after deleting signed residue aliases; this is a score- and raw-injective bank of size \(\asymp n\) at that prime. We make no demand that this constructed collection be the output of any earlier spectral extraction.
 
 This is a lower obstruction to reading the inherited prime (or either exact product) in divisor-many ways from the first quartet. It **does not refute an $O(nL)$ all-prime menu**, is not a construction at the critical height $M\asymp n^2$, and is not a positive weighted excess. The actual residual is to buy such a globally priced integer menu, or a genuine large enough modulus with a short enough product interval, from the original excess after reading-order and weight transfer.
+
+## 4. Small ordinary-defect interval on at least one original matching, including cancellation
+
+For a true opposed quartet write \(t=f(x)+f(w)-f(y)-f(z)\), \(h=x+w-y-z\), \(u=x-y\), and \(v=x-z\). Use \(w-h\) only as a formal argument for the identity (it need not belong to the physical root set). The equal ordinary sums now give
+\[
+t-\big[f(w)-f(w-h)\big]=3(y+z)uv.
+\]
+The two physical signed matching products themselves are \(u(u-h)\) and \(v(v-h)\). When \(|y+z|>0\), put
+\[
+B=\frac{|t-f(w)+f(w-h)|}{3|y+z|}.
+\]
+Since \(\min(|u|,|v|)\le\sqrt{|uv|}\), at least one of the two original matchings has product bounded in absolute value by \(B+|h|\sqrt B\). This estimate does not need a sign or derivative condition.
+
+On positive macro windows with \(|y+z|\gg M\), \(w\) and \(w-h\) of size \(O(M)\), we have \(B\ll |t|/M+M|h|\). For example, with \(|h|\ll n,\ |t|\ll M^2 n,\ n\le M\), at least one product lies in an interval of length \(O(Mn)\). An **actually supplied** product residue modulo \(D\asymp M\) on that matching would therefore suffice for the \(O(n)\) menu (the generic height-\(M^2\) threshold is \(M^2/n\)). There is no conclusion that the old carry prime marks a product, or that two independent prime residues have already been supplied. One may split by which of the two matchings is shorter; this is a fixed factor only if the appropriate product residue really is available on that case.
+
+If the first quartet predicts an actual endpoint window \(w\in[W-R,W+R]\), the derivative of \(f(w)-f(w-h)\) with respect to \(w\) is \(3h(2w-h)\). In the same macro range replace the bound for \(B\) by
+\[
+ B\ll \frac{|t-f(W)+f(W-h)|}{M}+|h|R.
+\]
+This supplies a combined height/modulus sufficient test when the right side, plus \(|h|\) times its square root, is \(O(Dn)\). The center and window must be real and supplied in the needed reading order. Merely knowing the ordinary defect is small does not supply them.
+
+Executable exact regression: [paired carry, signed prime privacy, two nonresonant products and the interval identity](../experiments/support-exact-matching-product-star-recut.mjs).
