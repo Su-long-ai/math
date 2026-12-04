@@ -137,6 +137,8 @@ for p,*_ in pivots:
     for y in range(p):
         sqr.setdefault(y*y%p,[]).append(y)
     candidates=set()
+    alternatives=[set(),set(),set()]
+    expected_mu,expected_q1,expected_q2=(55,270,18252)
     for k in range(1,p):
         if k in (j0%p,r0%p):
             continue
@@ -155,12 +157,17 @@ for p,*_ in pivots:
                 bb=(zz,w)
                 d=(u,v)
                 raw=[abq(e,gg) for e,gg in [(AA,CC),(bb,d),(AA,bb),(CC,d)]]
+                readings=(w+u-v,(zz-w)*(u-v),(zz-u)*(w-v))
+                for ii,expected in enumerate((expected_mu,expected_q1,expected_q2)):
+                    if (readings[ii]-expected)%p==0:
+                        alternatives[ii].add((w,u,v))
                 if any(not B%p or not N%p for B,N in raw):
                     continue
                 pv=[N*pow(B,-1,p)%p for B,N in raw]
                 if (pv[0]*pv[1]-Nq*pv[2]*pv[3])%p==0:
                     candidates.add((w,u,v))
     assert tuple(y%p for y in target[1:]) in candidates
+    assert all(tuple(y%p for y in target[1:]) in menu and len(menu)<=36 for menu in alternatives)
     field[p]={x[0] for x in candidates}
 assert field=={311:{61,129},107:{38,61},179:{27,52,61,72},139:{61}}
 q=target[0]
