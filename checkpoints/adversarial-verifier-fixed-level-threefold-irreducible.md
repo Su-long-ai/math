@@ -234,3 +234,21 @@ The lemma is characteristic-zero / sufficiently good characteristic.
 It does not classify the remaining dimension-2 two-way B09 correspondences.
 
 It only supplies the missing irreducibility premise needed for the universal-component exclusion.
+
+
+---
+
+## 7. Scope correction after the modular-prime audit
+
+Main has since correctly withdrawn the step which treated one B09 principal congruence modulo a chosen prime as a characteristic-zero equality.
+
+The irreducibility theorem above is therefore **not** a bypass of the new prime-scale gate.
+
+Its lawful use is conditional:
+
+- after a modular B09 correspondence has been independently exactified to characteristic zero, or
+- in a genuinely characteristic-zero B09 equation supplied before reduction,
+
+the fixed nonzero level hypersurface has only one dimension-3 component, so the universal-component specialization argument is valid.
+
+At one prime alone, a dimension-2 or dimension-3 modular component must still be handled in finite-field language with the physical residue multiplicity (ho_p), or exactified using additional prime/selector information.
