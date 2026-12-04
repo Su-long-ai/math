@@ -1,5 +1,29 @@
 # STATUS
 
+**Canonical main-integrator update, 2026-12-04 — unrestricted scalar eighth remains OPEN.** The long-necklace one-power gap now has an exact two-center normalization audit. A positive TT* over two hard levels produces
+[
+mathcal C_U=sum_{t,t'inmathcal T_U}R_{t'-t},
+]
+but this quantity is **forced large** by hard-level membership:
+[
+mathcal C_Uge rac{(sum_{tinmathcal T_U}R_t)^2}{R_0}.
+]
+So the missing (n^{-1}) cannot come from a bare positive common-level correlation bound. The canonical correction is the centered Gram
+[
+K^circ(t,t')=R_{t'-t}-rac{R_tR_{t'}}{R_0},
+]
+obtained by projecting the translated chord vectors away from the original chord vector. Under
+[
+dmu(alpha)=|S(alpha)|^4R_0^{-1},dalpha,
+]
+this is exactly
+[
+K^circ(t,t')/R_0=operatorname{Cov}_mu(e(-alpha t),e(-alpha t')).
+]
+A1's three switch Fourier factors satisfy (widehat W_i(alpha)dalpha=(R_0/U)dmu(alpha)), so the C4 centered score--Ceva residual and the A2 two-center residual now live on the **same (|S|^4) probability space**. This identifies a genuine common P0: retain the physical Ceva/ladder operator and prove the missing one-power contraction only after the forced principal scalar mode has been separately paid. See [centered hard-level two-center kernel](notes/integrator-centered-hard-level-two-center-kernel.md) and the corrected [two-center TT* audit](notes/integrator-long-startup-two-center-ttstar.md).
+
+**Top-dyad A2 refinement.** Low three-transition full-label support is already target-scale; every unclosed top word has (Kgg nM^{-o(1)}), hence automatically supplies the original six-edge high-(R) (K_4), two genuine startup holes, and (K^{2-o(1)}) endpoint-disjoint parallel common-level bundles. Surviving adjacent rooted books also have strongly broad ordinary-defect supports, with product (>n^{1-o(1)}), while the same-defect square multiplicity has the Lai--Wu fixed-power (L^8) saving. The two holes do **not** pointwise force nonprincipal B09 holonomy; a true integer counterexample is integrated. Thus the top long branch is now a weighted centered multi-position problem, not a support/existence problem.
+
 **Main-integrator update, 2026-12-04 08:xx UTC+8 — unrestricted scalar eighth remains OPEN.** A second A2 bridge now turns broad parallel full-label support into a genuine same-level physical carrier. Fix a bounded cubic increment word and choose one actual endpoint-private witness chain per exact full-label word. If the support size is (K), then a fixed physical root lies in only (nM^{o(1)}) selected chains and a fixed initial witness score supports only (M^{o(1)}) chains. Hence for (Kge n^{1+eta}), all but (O(KnM^{o(1)})) of the (K^2) ordered chain pairs are root-disjoint and have distinct initial scores. Every such parallel pair yields, position by position, (m+1) pairwise root-disjoint four-root records on one common exact nonzero level (Delta); for a three-transition block this is a four-record same-level bundle. The relative raw-state word is exactly the difference of the two full-label words. Thus the surviving broad long-necklace sector now produces **both** an original high-(R) clique and (K^{2-o(1)}) genuine common-level record bundles. This is a legal carrier for fixed-level/B09 tests, but it is not yet a coherent nonprincipal lower. See [parallel full-label common-level bundles](notes/integrator-parallel-full-label-common-level-bundles.md).
 
 **Main-integrator update, 2026-12-04 08:xx UTC+8 — unrestricted scalar eighth remains OPEN.** The long-necklace full-moment branch now has a genuine multi-center bridge back to the original scalar weights. For any bounded consecutive cubic-increment word (D_0,dots,D_{m-1}), with partial sums (p_j), the number of actual full ((1,2,3))-transition label subwords is
