@@ -93,3 +93,21 @@ The conditioning can be reversed without changing any atom or weight. Let \(L=(\
  =\frac{\mathfrak A}{\|\Sigma\|_2^2}.
 \]
 If the original unrefined word norm is genuinely near \(K^6G^{-16}\), this is \(\ll M^{o(1)}K^{-\theta}\) by (2). Thus such a survivor is broad in **literal outer contrast conditional on the actual old exact group labels**, on its own original squared-mass weighting. Any per-old-cell menu of \(L_0\) actual contrasts captures squared mass at most \(L_0\mathfrak A\), and the full paired-word bound for a bounded relation between contrasts is (6) of the prior collision note. In particular any map that recovers the old unrefined norm from the refinement on such a genuinely critical input must amplify its \(\ell^2\) norm by \(K^{\theta/2-o(1)}\); a lossless contraction is impossible there. This is not the same conditional law as the full-group label entropy on new \((\tau,\Omega)\) cells above. Neither entropy assertion gives independent uniformity of an existing selected signed phase.
+
+
+## 5. A positive mixed-phase entropy exit at genuinely high character order
+
+The same on-carrier collision law does distinguish a literal **exact rank-one output phase** of high-order Mellin from the low-order fixture. Fix a nonzero native additive frequency \(\xi\) and an already supplied multiplicative character \(\chi\) of order \(d\). Equality of two observed values \(e_q(\xi H)\chi(\nu)\) forces equality of \(H\) and equality of \(\chi(\nu)\) separately: their two possible ratios have the coprime orders \(q\) and a divisor of \(d\mid q-1\). Conversely this pair fixes the observed value. Hence each **exact** phase value has only \((q-1)/d\) joint \((H,\nu)\) labels. Cauchy in the genuine original joint cells gives the absolute squared-mass bound
+\[
+ \sum_{\tau,\Omega}\ \sum_{\phi}
+ \left(\sum_{(H,\nu):\,e_q(\xi H)\chi(\nu)=\phi}
+       \Lambda_{\tau,\Omega}(H,\nu)\right)^2
+ \ \le\ \frac{q-1}{d}\,\mathfrak A. \tag{4}
+\]
+In particular fully adaptive exact-phase rank-one concentration on the original \(\tau,\Omega\) cells is power-small if \(d/(q-1)\) exceeds \(K^{-(\theta-2\xi_0)+o(1)}\) with a fixed margin, where \(\xi_0\) is the column-energy loss exponent in (1). Several already supplied characters tested simultaneously give the same assertion with the least common multiple of their orders (and with at least one nonzero additive frequency to read \(H\)); this is a conditional support statement, not permission to add new tests. An arc of normalized circle length \(\omega\) contains only \(O(1+\omega qd)\) exact observed phases, hence its adaptive squared-mass bound is \(O((1+\omega qd)(q-1)\mathfrak A/d)\).
+
+If the original q-native protocol already averages over its actual character bank, summing only (4) on those existing modes costs little. The average of \((q-1)/d\) over the full native \(\widehat{\mathbf F_q^\times}\) is exactly
+\[
+ \sum_{d\mid q-1}\frac{\varphi(d)}d\le\tau(q-1)=M^{o(1)}.
+\]
+On a uniform actual character subbank of size at least \((q-1)K^{-\rho}\) it is at most \(K^\rho M^{o(1)}\). All estimates keep the same original \(\tau,\Omega\) weights; no outer gauge or additional Haar variable is used. This treats *exact* output phase collisions (or very short arcs). It does not convert them into a small uniform complex Fourier coefficient at a fixed nonprincipal mode. The mixed physical fixture is of order two, exactly where (4) cannot force a saving.
