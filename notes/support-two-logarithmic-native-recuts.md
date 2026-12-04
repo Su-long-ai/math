@@ -81,4 +81,33 @@ Expand \(S_4^4=\sum_{E_0,E_1}|\sum_F K(E_1,F)\overline{K(E_0,F)}|^2\). Integrati
 
 These four-cycle budgets prove (2) on the unchanged rows and any indicated weights. The same \(\lambda,\mu\) can be chosen by averaging for a weighted sum of the nonnegative fourth traces over original bins, rather than choosing a different test on every edge. In the critical case an operator bound of size \(Lb^{3/4}\) holds for many such choices on any fixed bin by Markov. This does **not** select an old finite-field mode, supply a large comparable signed linear coefficient in that mode, or show the original scalar eighth bound. Positive Archimedean coherence of the original source at these measured words is likewise not proved. No implication for a specified narrow bank of primes, or odd valuation in that bank, is being used.
 
+## 5. One real parameter gives any fixed finite angular pattern at a power resolution
+
+Here is an explicit same-stock positive use of the real logarithmic ensemble; it still does not supply a nonprincipal mode at \(p\). Fix a harmonic cutoff \(2\le J\le M^A\), a fixed number \(r\) of angles, and a fixed simple graph with \(v\) vertices and \(e\) edges. Choose distinct powers \(\alpha_j=\vartheta^{j-1}\) of \(\vartheta=2^{1/r}\) for \(r\ge2\), and \(\alpha_1=1\) for \(r=1\). There are rational \(c_j\in[1,2]\), of polynomial denominator, **chosen using only the height bound and \(J,r\)**, such that the single real time \(\tau\) gives the \(r\) actual characters
+\[
+ X_j(E,F)=
+ \exp\big(i\tau[\alpha_j\log|B_+(E,F)|+c_j\log|B_-(E,F)|]\big).
+ \tag{6}
+\]
+No independent time per edge or bin is required. In fact for every nonzero integer vector \(\mathbf k\) with \(|k_j|\le J\), every old edge decoration \(w\) fixed before the choice of \(\tau\), and a common interval \([-T_1,T_1]\) of polynomial length, the fourth average for \(w\prod_j X_j^{k_j}\) is bounded by (2). To see this, write \(Z_\pm\) for exact rational holonomies. If \(Z_-=1,Z_+\ne1\), the log form is separated by a polynomial inverse: \(|\sum_j k_j\alpha_j|\gg_r J^{1-r}\) by the algebraic norm, and \(|\log Z_+|\) has polynomial inverse separation. If \(Z_-\ne1\), the bad set of \((c_j)\) where
+\[
+ \left|(\textstyle\sum_j k_j\alpha_j)\log Z_+
+       +(\textstyle\sum_j k_jc_j)\log Z_-\right|\le M^{-B}
+\]
+is a strip of measure \(O(M^{-B}/|\log Z_-|)\), by varying any coordinate with \(k_j\ne0\). There are only polynomially many pairs of rational numbers of the permitted height and only polynomially many \(\mathbf k\). Choose \(B\) large, and take \((c_j)\) outside all these strips. A uniform rational grid of polynomially fine mesh also works: the conditional interval occupies at most its length plus two grid spacings on each coordinate fibre, so the same union bound applies. The only forced zero log form is \(Z_+=Z_-=1\). The one-dimensional average in \(\tau\) now gives exactly the same formula as §4, after increasing \(T_1=M^{O_{A,r}(1)}\).
+
+For example, on a critical bin as in (2), place a fixed nonnegative live weight \(w_f\le1\) on each graph edge \(f\). Allow a further nonnegative weight \(a\le1\) that is an arbitrary function of the actual recorded vertex states, with at most \(D\) distinct states at each vertex. For an atom \(\mathbf E\in\mathcal B^v\), let \(W(\mathbf E)=a(\mathbf E)\prod_f w_f(\mathbf E)\). For a positive fraction of the choices of the **same** \(\tau\), uniformly in the arc endpoints \(I_{fj}\subset\mathbb R/\mathbb Z\) and in this state function \(a\), one has
+\[
+ \left|\sum_{\mathbf E}W(\mathbf E)\prod_{f,j}
+               {\bf1}_{I_{fj}}\big(\arg X_j(\mathbf E_f)/(2\pi)\big)
+       -\left(\prod_{f,j}|I_{fj}|\right)\sum_{\mathbf E}W(\mathbf E)\right|
+ \ll_{e,r} b^v\left[J^{-1}
+       + L D^{1/2} b^{-1/4}\big(\log(2J)\big)^{er}\right].             \tag{7}
+\]
+For other heights replace \(Lb^{-1/4}\) by \(b^{-1}\) times the fourth root of the right side of (2). For the proof let \(\omega(\mathbf k)=\prod_j (1+|k_j|)^{-1}\). By the just-proved average and Hölder, the expectation of
+\(\sum_f\sum_{\mathbf k\ne0} \omega(\mathbf k)\|w_f\prod_j X_j^{k_j}\|_{\rm op}\)
+is \(O_{e,r}(L b^{3/4}(\log(2J))^r)\). Choose a time with this bound by Markov. Comparison is to the original fixed edge weights, not to weights chosen after seeing those character values. In a nonconstant graph harmonic, hold all vertices except the two of one edge with a nonzero harmonic. Because the graph is simple, the other edge factors become unary at those two vertices. The actual state matrix on them has rank at most \(D\) and Frobenius norm at most \(b\). Its trace norm is at most \(D^{1/2}b\), so the sum is bounded using the operator norm of that nonconstant original edge. For the arc indicator use degree-\(J\) trigonometric upper and lower interval approximants with mean error \(O(J^{-1})\) and coefficient moduli \(O(1/(1+|k|))\) (the periodic Selberg bounds from [Vaaler](https://doi.org/10.1090/S0273-0979-1985-15349-2)). For lower bounds on a product use the telescoping estimate between the product of nonnegative majorants and the product of indicators, using each upper-minus-lower in the corresponding summand. The constant term is the stated arc product up to \(O(J^{-1})\); sum the remaining coefficients choosing one nonconstant edge. This gives (7). Weighted averaging of the nonnegative norm sum also chooses one time for the corresponding aggregate over multiple original bins.
+
+Thus wherever the unsigned original stock has comparable mass on the graph and the proposed arc product exceeds this error, the original full words achieve the prescribed real angular pattern together. In particular this works for fixed arcs on a genuinely weighted old small-state stock with \(D^{1/2}\ll b^{1/4}/L\). It is a positive *Archimedean* pattern, not a large linear signed coefficient, not a preset odd prime valuation, and not a substitute for the old additive--Mellin transfer.
+
 [Exact regression](../experiments/support-two-logarithmic-native-recuts.js): two actual old levels, including \(\kappa=-21\), \(p=83621\), \(t=1170694\), with genuinely live full native words and a same-index one-overlap reference pair \((16,47,86,124),(88,44,110,124)\). It forms all original numerators/denominators, verifies (3)--(5) on 1,184 supported ordered trace terms, and exercises 50 one-overlap terms. It is not a finite surrogate for the asymptotic point bound.
