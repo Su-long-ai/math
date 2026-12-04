@@ -56,4 +56,22 @@ for(let z=-5n;z<=7n;z++)for(let w=-5n;w<=7n;w++)for(let h=-5n;h<=7n;h++){
  ok(mod(cOuter-h*h*(h-1n),t)===0n,'infinity collision outer single root');
  c++;
 }
-console.log(JSON.stringify({discriminantZ2:D2.map(String),discriminantZ3:D3.map(String),certificatePrime:String(p),exactRadialAndBoundaryChecks:c}));
+// Group-polynomial identities behind the extra U branch factors: reduce h^2+h+1.
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]-a[1]*b[1]];
+const plus=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const scl=(a,c)=>[a[0]*c,a[1]*c];
+const polyCubeRoot=(z,w,h)=>plus(plus([w*(w-1n)-z*(z-1n),0n],scl(cm(h,h),-(1n+w)*(w-z))),scl(h,-(1n+z)*(w-z)));
+let extra=0;
+for(let w=-7n;w<=9n;w++){
+ for(const h of [[0n,1n],[-1n,-1n]]){
+    const a=polyCubeRoot(2n,w,h),b=polyCubeRoot(1n,w,h),d=polyCubeRoot(0n,w,h);
+    ok(plus(plus(a,scl(b,-2n)),d).join(',')===scl(plus(h,[-1n,0n]),2n).join(','),'D–U common branch no constant w for a nonidentity cube root');
+    extra++;
+ }
+ for(let z=-5n;z<=8n;z++){ok(pol(z,w,1n)===-3n*(w-z),'D at the identity cube root, including its outer transverse collision');extra++;}
+}
+for(let z=-5n;z<=8n;z++){
+ const h=3n,w=z;
+ ok(pol(z,w,h)===z*(z-1n)*(h**3n-1n),'exact exceptional Mellin diagonal');
+}
+console.log(JSON.stringify({extraUChecks:extra,discriminantZ2:D2.map(String),discriminantZ3:D3.map(String),certificatePrime:String(p),exactRadialAndBoundaryChecks:c}));
