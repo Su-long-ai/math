@@ -204,7 +204,38 @@ This sharpens the previous deterministic finite-field ledger
 in every regime where the one-dimensional (Delta_mu) support is
 substantially below (p).
 
-## 4. Exact residual
+
+## 4. Guardrail: (h) is an edge/C4 label, not a transition-vertex label
+
+There is no additional bound (Hle U) available from the corrected
+transition-graph formulation.
+
+The lawful short-C4 graph has complete fixed-(t_0) transitions as
+vertices.  One opposite transition pair
+[
+(E_{02},E_{13})
+]
+determines the full hollow state up to (L), and only **after both
+transitions are known** does one recover
+[
+h=P(a_1)-P(a_0)
+]
+from the four matching-0 source roots carried jointly by that pair.
+
+A single transition (E_{02}) contains (a_0,a_2), not the missing
+(a_1), so it does not determine (h). Thus (h) is naturally an
+edge-level label on the corrected transition graph.
+
+Consequently one must not replace the physical bound (Hle n^2), or a
+more refined edge-support estimate proved separately, by the unsupported
+vertex bound (Hle U). Such a replacement would falsely close the whole
+hard range (Ugg n).
+
+This is exactly why the residual in (12) is a **joint edge entropy**
+problem for ((h,Delta_mu)).
+
+
+## 5. Exact residual
 
 A short-C4 population which defeats (12) must be simultaneously broad in
 
@@ -227,7 +258,7 @@ The analogy is structural but not an identification: (Delta_mu) is not
 the long closed-word holonomy, and a quadratic character of
 (d_{23}/h) is largely a chord-score gauge. No signed lower is claimed.
 
-## 5. Why this does not yet close
+## 6. Why this does not yet close
 
 At worst
 [
