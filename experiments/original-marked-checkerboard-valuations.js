@@ -1,0 +1,8 @@
+'use strict';
+const A=[15,54,6,39,52,34,58,23,36,64,66,73,106,156,169,225,447,465,249,327,369,276,214,313,24,33,51,19,10], [e,i,c,d]=[[249,34],[54,52],[36,369],[327,465]],p=7517,q=58511;
+const f=x=>x**3,Q=(a,b)=>a*a+a*b+b*b,N=([x,y],[u,v])=>(x-y)*Q(u,v)-(u-v)*Q(x,y),D=([x,y],[u,v])=>(u-x)*Q(v,y)-(v-y)*Q(u,x),g=([x,y])=>f(x)-f(y),assert=b=>{if(!b)throw Error('failed')},vp=(x,p)=>{assert(x);let k=0;while(x%p===0){x/=p;k++}return k},phiVal=(a,b,p)=>vp(f(b[0])-f(a[0]),p)+vp(N(a,b),p)-vp(D(a,b),p),prime=x=>{for(let j=2;j*j<=x;j++)if(x%j===0)return false;return x>1},factor=x=>{let z=[],a=Math.abs(x);for(let i=2;i*i<=a;i++)if(a%i===0){z.push(i);while(a%i===0)a/=i}if(a>1)z.push(a);return z},iso=(r,p)=>r.every(z=>[x=>x,f].every(h=>h(z)%p&&A.every(y=>y===z||(h(z)-h(y))%p&&(h(z)+h(y))%p)));const raw=[...e,...i,...c,...d], t=g(e)-g(i);assert(t===g(c)-g(d)&&new Set(raw).size===8);
+for(let l of [p,q]){assert(prime(l)&&iso(raw,l)&&t%l);assert(phiVal(e,c,l)===0&&phiVal(i,d,l)===0)}
+assert(phiVal(e,i,p)>0&&phiVal(c,d,p)===0&&phiVal(e,i,q)===0&&phiVal(c,d,q)>0);
+for(let x=1;x<=11;x++)for(let y=1;y<=11;y++)for(let u=1;u<=11;u++)for(let v=1;v<=11;v++)assert(N([x,y],[u,v])+D([x,y],[u,v])===(u-y)*(x-v)*(u+y-x-v));
+const aQ=factor(N(e,c)).filter(l=>prime(l)&&l!==p&&l!==q&&iso(raw,l)&&phiVal(e,c,l)>0&&phiVal(i,d,l)===0&&phiVal(e,i,l)===0&&phiVal(c,d,l)===0);
+console.log(JSON.stringify({t,own:[p,q],mixedValuations:[p,q].map(l=>phiVal(e,c,l)+phiVal(i,d,l)-phiVal(e,i,l)-phiVal(c,d,l)),crossCandidatePrimeFactors:factor(N(e,c)),crossClean:aQ,ambient:A.length}));
