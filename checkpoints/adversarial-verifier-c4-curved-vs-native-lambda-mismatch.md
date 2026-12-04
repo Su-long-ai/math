@@ -403,3 +403,89 @@ Lambda_{m rep}=1.
 **SCOPE CORRECTION**
 
 Commit `0c970b...` proves a Kummer bridge to the **re-paired** lambda ratio. It does not yet bridge curved-gap labels to the native B09 side ratio appearing in the C4 principal holonomy cross-ratio.
+
+
+---
+
+## 9. The mismatch occurs on the repository's genuine twelve-root hollow C4 fixture
+
+The abstract four-root fixture above is not an artefact.
+
+Use the exact pure-cube hollow C4 from
+`8832d4d3c9279d16840436b6eedf1ed15b865394`:
+
+[
+P(x)=x^3,
+qquad
+p=113,
+qquad
+t_0=15255,
+qquad
+113mid t_0.
+]
+
+For the matching-(0) orientation (01|23), the four connector roots are
+[
+(a_0,a_1,a_2,a_3)=(39,32,27,26),
+]
+and the four target cross-edge chords are
+[
+e_{02}=(29,2),
+quad
+e_{13}=(1,4),
+quad
+e_{03}=(30,8),
+quad
+e_{12}=(3,13).
+]
+
+For each cross edge (ij), compare
+
+- the **native** transition
+  [
+  c_{ij}=(a_i,a_j)	o e_{ij};
+  ]
+- its endpoint **re-pairing**
+  [
+  (a_i,x_i)	o(a_j,x_j)
+  ]
+  using the two endpoints (e_{ij}=(x_i,x_j)).
+
+All chord gaps and lambda denominators are nonzero modulo (113).
+
+Direct evaluation gives
+[
+oxed{
+egin{array}{c|c|c}
+ij&
+Lambda_{m native}&
+Lambda_{m rep}\
+hline
+02&56&77\
+13&4&83\
+03&30&85\
+12&85&36
+end{array}
+}
+	ag{15}
+]
+
+The repaired inverses are
+[
+77^{-1}=91,quad
+83^{-1}=64,quad
+85^{-1}=4,quad
+36^{-1}=22
+pmod{113}.
+]
+
+None equals the corresponding native ratio.
+
+Therefore the failure
+[
+Lambda_{m native}
+eLambda_{m rep}^{pm1}
+]
+holds simultaneously on **all four native fixed-(t_0) transitions of one genuine twelve-root hollow C4**.
+
+This directly blocks insertion of the curved re-paired Kummer label into the native B09 cross-ratio on the current target carrier without an additional four-root bridge theorem.
