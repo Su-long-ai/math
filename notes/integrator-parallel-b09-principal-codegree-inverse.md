@@ -506,3 +506,120 @@ The lawful successor is now sharper:
 * on the inverse branch, classify or pay the exact carrier (Sigma), now simultaneously carrying the inherited high-(R) clique, holes, and eight-gap divisor separation.
 
 No claim of scalar-eighth closure is made.
+
+
+---
+
+## 11. Projection refinement of the exceptional surface
+
+The exceptional branch in Section 5 can be narrowed further before any new
+arithmetic input is used.
+
+Let
+[
+pi_{m src}:Sigma	o mathbb A^2,qquad
+(a,b)mapsto a,
+]
+and
+[
+pi_{m tgt}:Sigma	o mathbb A^2,qquad
+(a,b)mapsto b
+]
+be the two physical chord projections.
+
+Suppose first that
+[
+dim overline{pi_{m src}(Sigma)}le1.
+]
+The image is a bounded-degree characteristic-zero curve (or a finite set) in
+the source chord plane. Exactly as in Section 4, it contains only
+[
+O_P(n)
+]
+actual source chords from (A^2).
+
+For each actual source chord (a), the fixed-level equation
+[
+d(b)=d(a)+D,qquad D
+e0,
+]
+puts (b) on one prescribed nonzero binary cubic-difference row. The standard
+divisor theorem gives only
+[
+M^{o(1)}
+]
+actual target chords on that row. Therefore
+[
+oxed{
+dim pi_{m src}(Sigma)le1
+Longrightarrow
+#(Sigmacap (A^2	imes A^2))
+ll M^{o(1)}n.
+}
+	ag{21}
+]
+
+The same argument with the roles reversed gives
+[
+oxed{
+dim pi_{m tgt}(Sigma)le1
+Longrightarrow
+#(Sigmacap (A^2	imes A^2))
+ll M^{o(1)}n.
+}
+	ag{22}
+]
+
+Hence neither one-sided low-dimensional projection can support the missing
+one-power population.
+
+The only genuinely unpayable exceptional branch is therefore
+[
+oxed{
+dim overline{pi_{m src}(Sigma)}
+=
+dim overline{pi_{m tgt}(Sigma)}
+=2.
+}
+	ag{23}
+]
+
+If (dimSigma=2), both projections are then generically finite, with degree
+(O_P(1)). Thus after deleting bounded branch loci, (Sigma) is a
+**two-way bounded-degree algebraic correspondence**
+[
+alongleftrightarrow b
+]
+between physical chord states satisfying the exact score translation
+[
+oxed{d(b)=d(a)+D.}
+	ag{24}
+]
+
+It simultaneously lies in the two principal-holonomy divisors determined by
+the fixed references (e_1,e_2).
+
+If a live component of dimension (3) occurs, then one of the cleared
+principal equations vanishes on an entire component of the fixed-level
+threefold. This is an even stronger universal-degeneracy branch and should be
+audited separately; it is not part of the generic correspondence case.
+
+So the inverse branch from (20) may be sharpened to:
+
+[
+oxed{
+	ext{super-KST principal population}
+Longrightarrow
+egin{cases}
+	ext{already-paid }M^{o(1)}n	ext{ one-sided carrier},\
+	ext{or}\
+	ext{two-way dominant exact B09 correspondence},\
+	ext{or}\
+	ext{universal fixed-level holonomy degeneracy}.
+end{cases}
+}
+	ag{25}
+]
+
+The first alternative is at the desired local one-power scale. The last two
+are the only new algebraic objects that still require classification.
