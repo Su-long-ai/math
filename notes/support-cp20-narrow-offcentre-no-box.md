@@ -64,3 +64,34 @@ If a subsequent genuine bound gives one-axis-equal off-centre mass \(O(D)\), one
 One may choose a deterministic smaller book of \(k\) genuine leaves before sampling any modes. It is still root-private with a legitimate native level, distinct native rows, all real original ports, and the same old \(G\)-weights computed on the original dictionary; the complete CRT argument gives \(\Theta_k\asymp k^4G^{-8}\). This legitimately reaches the narrow cutoff when the initial book is larger, but the retained positive scale loses \((k/K)^4\). Summing one best mode separately over different books therefore does **not** prove a common-mode lower at their combined full positive scale.
 
 The [real input check](../experiments/support-cp20-narrow-offcentre.js) uses true leaves of exact \(t=1681624\), old \(p=30029\), and the original full raw dictionary \(A=[1,420]\) for the native row populations. On the \(K=6,8,10\) chosen genuine nested books it verifies \(\xi\ne0\), primitive Mellin order, actual graph boundary/centre/walk physics and respectively \(F/D\approx1.298,1.289,1.216\), without a box. The \(K=10\) check has 5,040 distinct-centre words; its contribution remains positive after dropping its two one-axis equal words. A four-flag finite difference in each book verifies the exact one-physical-packet Walsh coefficient used above. These finite calculations illustrate the actual signed object, not the asymptotic cutoff or the unrestricted scalar theorem.
+
+
+## 4. Physical Walsh hypercontractivity reaches the cutoff \(\eta K^2\ll1\)
+
+With the **same** three independent physical Bernoulli role masks of §2, there exists a fixed mask retaining \(\Theta_{\rm mask}\asymp\Theta\) and at least \(c p(p-1)/K^2\) unexcluded old modes at which
+\[
+                      F_{\rm mask}(\xi,\chi)-D_{\rm mask}
+                               \ge c'\Theta/K^2 .                       \tag{2}
+\]
+Here it suffices that \(\eta K^2\) be sufficiently small. In particular one can remove the additive principal axis and Mellin orders at most \(L\) provided \(L^2K^2\ll p\). There is still no phase box, frequency-calibrated prefix choice, or replacement of the actual physical diagonal.
+
+For a mode \(\omega=(\xi,\chi)\) write \(P_\omega=X_{\rm mask}(\omega)\) as a polynomial of degree at most four in the independent fair role signs. Put \(\mu_\omega=\mathbb E_{\rm mask}P_\omega\), \(Y_\omega=P_\omega-\mu_\omega\), and \(V_4(\omega)\) for the square norm of its degree-four Walsh component. The exact physical-coefficient calculation in §2 gives both
+\[
+        0\le V_4(\omega)\ll \Theta^2/K^4
+       \quad\hbox{pointwise},\qquad
+        \mathbb E_{\rm good}V_4\gg\Theta^2/K^4 .
+\]
+The pointwise upper uses at most \(O(K^4)\) packets and comparable actual weights; the lower is the true off-centre packet variance, not an aggregation of masks chosen per mode. Hence \(\mathbb E_{\rm good}\sqrt{V_4}\gg\Theta/K^2\).
+
+For a real mean-zero Walsh polynomial \(Y\) of degree at most four, \(\|Y\|_4\le9\|Y\|_2\). For clarity this follows by tensorization: for the one-bit noise scale \(\rho=1/\sqrt3\), if the noisy partial polynomials are \(A,B\), then averaging \((A+\rho\varepsilon B)^4\) over the last bit gives \(A^4+2A^2B^2+B^4/9\le(A^2+B^2)^2\). Take \(L^2\) triangle and induct to get \(\|T_\rho F\|_4\le\|F\|_2\) in any number of bits. Invert \(T_\rho\) on the degree-at-most-four Walsh coefficients with factor at most \(\rho^{-4}=9\). By \(L^1,L^4\) interpolation, \(\mathbb E|Y|\gg \|Y\|_2\), and thus \(\mathbb E Y_+=\mathbb E|Y|/2\gg\|Y\|_2\). Cauchy–Schwarz on the above-constant-threshold positive part now gives
+\[
+      \mathbb P_{\rm mask}(Y_\omega\ge c\sqrt{V_4(\omega)})\ge c_0
+\]
+unless the variance is zero, in which case the weak inequality is automatic.
+
+Since the unrestricted mean of \(X_{\rm mask}\) is nonnegative for every mask, \(\mathbb E_{\rm good}\mu_\omega\ge-2\eta\Theta\). It follows that
+\[
+      \mathbb E_{\rm good}\big(\mu_\omega+c\sqrt{V_4(\omega)}\big)
+                                       \gg \Theta/K^2 .
+\]
+The expression is bounded above by \(C\Theta\); therefore at least \(c'/K^2\) of the good modes have \(\mu_\omega+c\sqrt{V_4(\omega)}\ge c''\Theta/K^2\). At each such mode at least a constant fraction of the **independently generated** physical masks satisfies (2). The joint independent product measure of success is consequently \(\gg K^{-2}\). Throwing away the exponentially rare masks with a small input role loses negligibly; by Fubini one may freeze one remaining physical mask that already satisfies (2) for the stated number of good modes. No mask is reselected across those modes. This proves the improvement with the same original root roles and weights.
