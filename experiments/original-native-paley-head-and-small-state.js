@@ -1,0 +1,6 @@
+'use strict';
+function primitive(p){for(let z=2;z<p;z++){let a=1,k=0;do{a=a*z%p;k++;}while(a!==1);if(k===p-1)return z;}}
+let tests=0,worst=0;for(const p of [7,11,17,23,29,37,53]){const z=primitive(p),lg=new Array(p);let a=1;for(let j=0;j<p-1;j++){lg[a]=j;a=a*z%p;}for(let n=1;n<p-1;n++){const m=x=>(x%p+p)%p;for(let h=0;h<p;h++){let x=0,y=0;for(let u=0;u<p;u++){if(!u||!m(u+h))continue;let t=2*Math.PI*n*(lg[m(u+h)]-lg[u])/(p-1);x+=Math.cos(t);y+=Math.sin(t);}const err=Math.hypot(x-(h?-1:p-1),y);worst=Math.max(worst,err);if(err>1e-7)throw Error('wrong normal Gram');tests++;}}}
+const ph=[[195,272,416,344],[91,290,336,260],[106,340,348,331],[687,271,800,547]],p=30029,q=37,m=(x,d)=>(x%d+d)%d;
+const f=x=>x**3,g=ph.map(([x,y,u,v])=>[m(f(x),p),m(f(u),p)]),states=ph.map(([x,y,u,v])=>[m(x-y,q),m(u-v,q)]),set=new Set(g.map(JSON.stringify));if(set.size!==4||states.length!==4)throw Error('head compression');
+console.log(JSON.stringify({tests,worst,largePrime:p,smallPrime:q,nativeHeads:g,shiftedStates:states}));
