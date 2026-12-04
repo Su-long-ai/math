@@ -1,0 +1,27 @@
+# A polynomial-width modular countermodel to automatic native moment incidence
+
+This is a finite-field obstruction to a specific implication, **not** a counterexample to the integer scalar eighth, to the exact integer curve terminal, or to the [conditional independent-mark theorem](support-independent-native-moment-boxes.md). It shows that the literal two native cubic equations, a real marked pivot in their modular model, and global signed injection in its palette do not by themselves force any prescribed positive mass on a short menu of curves in the two matching products. The genuine integer exact equality and independent original primes remain extra input.
+
+Fix \(d\in\{1,2,3\}\) and \(J=\binom{d+2}{2}\). For arbitrarily large primes \(p\equiv2\pmod3\), take the pure cubic in \(\mathbb F_p\). There exist a fixed five-root prefix, a genuine *modular* pivot whose two native scalar differences vanish at this \(p\), and \(\gg_d p^{1/(J-1)}\) other true modular petals sharing the original fixed crossed score. All roots are signed-private (apart from the shared prefix) inside one signed raw/score-injective dictionary of size \(\asymp p\), and **every** \(J\) of their actual two-product points have full interpolation rank over \(\mathbb F_p\). Thus a menu of \(B\) nonzero degree-\(\le d\) native polynomials hits at most \(B(J-1)\) of them.
+
+### Construction and proof
+
+The map \(z\mapsto z^3\) is a permutation of \(\mathbb F_p\). Choose two nonzero chord scores \(G,H\). Each binary equation \(a^3-b^3=G\) has \(p\) ordered solutions, one for each second root; the same holds for \(H\). Select two ordered pairs \((a,b),(x,y_E)\) of score \(G\), and two \((c,d),(u_E,v_E)\) of score \(H\). Sequentially exclude zero, any repeated signed root from the earlier choices, and the two members of a pair being signed-aliases: each excludes only boundedly many pairs by cubing injectivity, and the score is nonzero. Also exclude the boundedly many \(x\)'s for which \(F=H-G+x^3=0\). Thus
+\[
+        G-x^3+y_E^3=H-u_E^3+v_E^3=0
+\]
+are the exact two native equations for the one modular pivot, and it is private in the common prefix \(Z=(a,b,x;c,d)\). Enlarging its signed-injective palette will not change that.
+
+For any potential other petal, impose the crossed score
+\[
+                        y^3+u^3-v^3=F .
+\]
+This surface has exactly \(p^2\) affine points: choose \(y,u\) arbitrarily, then the permutation reads \(v\). In the genuine gap coordinates the actual moment map is \([W^2:q_1^h:q_2^h]\). The modular proof of finiteness is the same as the [exact conic note](support-integer-moment-conics.md): \(W=0\) is the Fermat cubic, its \(q_1=q_2=0\) alternatives force all homogeneous coordinates zero, and the morphism pulls a line back to \(2H\), hence cannot contract a curve. A point fibre meets two pulled-back plane lines and the score cubic; with no positive-dimensional fibre its size is at most 12 by Bézout. Thus the preimage of the zero set of any one nonzero bivariate polynomial of degree at most \(d\) has size at most \(12dp\), by the ordinary finite-field polynomial grid bound.
+
+Greedily choose petals, starting with the pivot if desired. Exclude any signed repeat against the prefix or earlier petals, any internal zero or signed repeat, and the score equivalents. Cubing injectivity makes the signed score exclusions the same as raw exclusions. Each specified signed coordinate value excludes at most \(p\) surface points; each internal signed coincidence likewise at most \(p\). These exclusions collectively cost \(O(Kp)\). Keep the actual evaluation rows \((q_1^i q_2^j)_{i+j\le d}\) with every subset of at most \(J\) independent. After \(K\) steps, for each subset of at most \(J-1\) previous rows choose one nonzero linear functional annihilating its span. Its forbidden \(q\)-points obey a true nonzero degree-\(\le d\) polynomial. By the proved preimage bound the union costs \(O_d(p K^{J-1})\). Taking \(K=\lfloor c_d p^{1/(J-1)}\rfloor\) with sufficiently small \(c_d\) leaves admissible points at every step.
+
+The selected raw roots can finally be extended to a dictionary of \(\lfloor p/3\rfloor\) representatives from the nonzero signed classes (never use both \(u\) and \(-u\)). Cubing is odd and injective, so this is also signed-score-injective and \(p\) is genuinely comparable to the dictionary size. The modular pivot is a native mark for itself; we never prescribe \(p\mid t_I\) for all other leaves, which would collapse their \(y\)-coordinates. Any native degree-\(\le d\) graph hits at most \(J-1\) rows by construction.
+
+**Scope.** This uses the genuine cubic polynomial and genuine crossed product functions on \(\mathbb F_p\), not the exact integer equation among all lifted petals. It models one measuring prime, not many distinct original primes carrying exact integer records with the same score. Its purpose is to identify the precise limit of a purely modular forcing argument. See the separate [seven-petal true integer fixture](support-independent-native-moment-boxes.md) for a finite exact original example; that finite fixture and this growing modular example do not establish a growing exact integer obstruction.
+
+[Regression](../experiments/check_support_native_moment_modular_no_go.js) constructs one actual modular palette for each of degrees 1, 2 and 3, verifies every interpolation subset and original pivot equation, and reads no data from an integer or signed-mode supplier.
