@@ -341,3 +341,27 @@ The sharp Fourier statement from principal mass alone is (7).
 **LIVE**
 
 Produce a genuine holonomy-collision / joint-coordinate energy theorem, or exploit the exact correspondence inverse. Principal sparsity by itself is not the missing signed lower.
+
+
+---
+
+## 9. Scope correction after main's modular principal-graph audit
+
+The sharp Fourier no-go above does not require any exactification and remains valid.
+
+However the principal KST input itself is now only conditional:
+
+[
+deg_{m phys}^{(2)}
+ll_P |A_p|ho_p^4
+]
+outside a modular dimension-(ge2) component.
+
+Only on a root-injective/subpower-lift carrier does this recover the (O(n)) codegree/KST scale.
+
+Accordingly there are now **two independent gates** before a principal-population argument could influence the scalar proof:
+
+1. the prime-scale/root-lift gate for the modular principal graph;
+2. even after that gate, the Fourier baseline obstruction proved above.
+
+Passing gate 1 does not pass gate 2.
