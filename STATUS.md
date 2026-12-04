@@ -1,5 +1,59 @@
 # STATUS
 
+**Canonical main-integrator frontier, 2026-12-04 — unrestricted scalar eighth remains OPEN.  This block supersedes the older root-injective-localization and generic-C4 descriptions below.**
+
+**Private \(C_4\): only the superwide hard-level branch remains.**  On a hollow \(C_4\) at original switch \(D=t_0\), re-pairing a physical fixed-\(D\) transition is an exact involution.  If
+\[
+w_D(q)=r(q)r(q+D),
+\qquad
+\mathcal R(D,t)=\sum_q w_D(q)w_D(q+t),
+\]
+then
+\[
+\sum_t\mathcal R(D,t)=R_D^2,
+\qquad
+\mathcal R(D,t)\le M^{o(1)}R_D.
+\]
+The companion switched level is exactly the vertical displacement in this re-paired transition space.  Consequently, with
+\[
+H=|\{t:R_t\ge U\}|,
+\]
+the entire short branch satisfies
+\[
+\mathcal I_2^{\rm hp}(U)
+\le M^{o(1)}H^2U,
+\]
+and is already at the target \(M^{o(1)}nU^2\) whenever
+\[
+\boxed{H\le M^{-o(1)}\sqrt{nU}}.
+\]
+Thus every surviving short counterexample is **superwide**:
+\[
+\boxed{H>M^{-o(1)}\sqrt{nU}}.
+\]
+The same carrier is bank-first globally root/score injective at one native \(p\asymp n,\ p\mid t_0\), contains two root-disjoint parallel B09 transition cells, twelve switch-shifted connector chords, and has subpower full-state recovery from one physical edge score plus the three switched levels.  The hard-hard rectangle kernel is an exact sector of the original scalar eighth, so positivity alone cannot improve it; the next theorem must retain one real cubic label on this superwide sector.
+
+**Five-root supplier: the remaining obstruction is global aggregation, not local decoding.**  The high-center cross-base derivative route now pays every local algebraic branch: vertical components give a q-gap five-root terminal; nonvertical split or nonsplit components give the q-side
+\[
+\lambda_q(d)=Q_\kappa(d)/\operatorname{gap}(d)
+\]
+five-root terminal; internal \(\lambda_q\) collisions are the same terminal; self-high-order, cross-denominator and tangent boundary cancellations have absolute \(M^{o(1)}n^5\) global cost.  Independently, the stationary \(q^2\)-cell branch is now locally complete: the known exact scalar recovers the exact ordinary defect through the genuine q-adic Taylor identity, repeated derived endpoints are five-root thin, and forgetting the stationary anchors/levels has only \(M^{o(1)}\) projection fibre.  Hence no extra prime or raw-moment decoder is missing on those clean local branches.
+
+The live supplier P0 is:
+\[
+\boxed{
+\text{convert the dense locally-paid base-pair / stationary-pair corpus back to the original weighted high-center positive mass}
+}
+\]
+without losing center/outer-book overlap multiplicity or reciprocal-row weights.
+
+**Bank-first root-injective localization is closed.**  Freeze the globally root-injective native-prime masks before hard-dyad selection, normalize a counterexample subsequence by its actual excess exponent, and dyadize in \((p,t,R_t,R^{\rm inj}_{p,t})\).  An excess-carrying band has
+\[
+R^{\rm inj}_{p,t}=M^{-o(1)}R_t.
+\]
+Therefore the private long-necklace extraction and the short \(C_4\) branch may both be run on the marked working graph while inducedness/privacy is checked in the full original ambient graph.  The corrected modular B09 \(O(n)\) two-reference codegree is legally available on the same physical carrier.  Do not restart the old per-\(t\) density-retention problem.
+
+
 **Main-integrator update, 2026-12-04 — bank-first root-injective hard dyad closes the localization gate.** Normalize a counterexample subsequence by its actual excess exponent
 \[
 \sum_{t\ne0}R_t^2=n^{5+\Delta+o(1)}.
