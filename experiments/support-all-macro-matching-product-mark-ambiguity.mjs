@@ -36,24 +36,26 @@ const Delta=t1[0], H=[65520n,60480n];
 const C1=discr(P1,17n),C2=discr(P2,17n);
 check(C1.join(",")==="14,4,15,11,16"&&C2.join(",")==="14,10,14,9,10","exact critical value resultant mod 17");
 check(gcd(C1,C2,17n).length===1,"disjoint critical value sets mod 17");
-const localroots=(R,r)=>R.map(f=>val(f,r));
+const physical=(F,r,c,degree)=>F.reduce((s,a,i)=>s+a*r**BigInt(i)*c**BigInt(degree-i),0n);
+const localroots=(R,r,c)=>R.map(f=>physical(f,r,c,2));
 const score=(x,y)=>x**3n-y**3n;
 const sClass=(x,p)=>{x=mod(x,p);return x*2n<=p?x:p-x;};
 const clean=(v,p)=>{const vs=v.map(x=>sClass(x,p));return !vs.includes(0n)&&new Set(vs).size===v.length;};
 function prime(n){for(let d=2;d*d<=n;d++)if(!(n%d))return false;return n>1;}
 const P=300n, first=1000n*P,last=1004n*P, snd=883n*P;
-const banks=new Map(), anchors=new Map();
+function run(c){
+const delta=Delta*c**6n, banks=new Map(), anchors=new Map();
 for(let q=Number(2n*P);q<=Number(4n*P);q++)if(q%3===2&&prime(q)){
-  const p=BigInt(q);if(Delta%p===0n)continue; const bucket=new Map();
+  const p=BigInt(q);if(delta%p===0n)continue; const bucket=new Map();
   for(let s=0n;s<p;s++) {
-    const v=mod(val(P2,s),p), state=bucket.get(v)||[];
+    const v=mod(physical(P2,s,c,6),p), state=bucket.get(v)||[];
     state.push(s);bucket.set(v,state);
   }
   const left=new Map();
   for(let r=0n;r<p;r++){
-    const a=localroots(root1,r);
-    for(let s of bucket.get(mod(val(P1,r),p))||[]){
-      const b=localroots(root2,s);
+    const a=localroots(root1,r,c);
+    for(let s of bucket.get(mod(physical(P1,r,c,6),p))||[]){
+      const b=localroots(root2,s,c);
       if(clean([...a,...b],p)){left.set(r,s);break;}
     }
   }
@@ -63,27 +65,29 @@ for(let q=Number(2n*P);q<=Number(4n*P);q++)if(q%3===2&&prime(q)){
   }
 }
 const [r,best]=[...anchors].reduce((a,b)=>a[1]>b[1]?a:b);
-const Aroots=localroots(root1,r), used=new Set(), example=[];
+const Aroots=localroots(root1,r,c), used=new Set(), example=[];
 let nmarks=0;
 for(const [p,table] of banks)if(table.has(r%p)){
   let s=snd+mod(table.get(r%p)-snd,p);
-  if(val(P1,r)===val(P2,s))s+=p;
-  const Broots=localroots(root2,s), all=[...Aroots,...Broots];
+  if(physical(P1,r,c,6)===physical(P2,s,c,6))s+=p;
+  const Broots=localroots(root2,s,c), all=[...Aroots,...Broots];
   const t=score(...Aroots.slice(0,2))-score(...Broots.slice(0,2));
-  check(t!==0n&&t===score(...Aroots.slice(2))-score(...Broots.slice(2))&&t%p===0n&&Delta%p!==0n,"exact two old carries");
+  check(t!==0n&&t===score(...Aroots.slice(2))-score(...Broots.slice(2))&&t%p===0n&&delta%p!==0n,"exact two old carries");
   check(new Set(all).size===8&&clean(all,p)&&clean(all.map(x=>x**3n),p),"signed raw and cube privacy");
   check(all.every(x=>x>=170000000000n*P*P&&x<=340000000000n*P*P),"same dyadic actual macro window");
   let both=[];
   for(const [at,[x,y,z,w]] of [Aroots,Broots].entries()){
-    check(x+w-y-z===H[at],"sole exact ordinary difference");
+    check(x+w-y-z===H[at]*c*c,"sole exact ordinary difference");
     const I=[[x-y,z-w],[x-z,y-w]];
-    for(const [j,k] of I){const q=j*k,N=4n*Delta-(j-k)*(j*j+j*k+k*k);
-      check(q>0n&&N!==0n,"each true product is nonresonant");both.push(q);
+    for(const [j,k] of I){const q=j*k,N=4n*delta-(j-k)*(j*j+j*k+k*k);
+      check(q>c**4n&&N!==0n,"each true product is nonresonant");both.push(q);
     }
   }
   if(example.length<2)example.push([p,s,t,both]);
   used.add(s);nmarks++;
 }
 check(best===nmarks&&nmarks>=20&&used.size>=20,"one actual macro first quartet retains a large other-product roster");
+return {homogeneousScale:c, r,Aroots,markedPrimes:nmarks,distinctS:used.size,example};
+}
 const stringify=x=>JSON.stringify(x,(_,v)=>typeof v==="bigint"?String(v):v);
-console.log(stringify({r,Aroots,markedPrimes:nmarks,distinctS:used.size,example}));
+console.log(stringify([run(1n),run(P)]));
