@@ -1,0 +1,60 @@
+function field(p,kappa){
+ const m=x=>((x%p)+p)%p;
+ function pow(a,e){let x=1;for(a=m(a);e;e>>=1,a=m(a*a))if(e&1)x=m(x*a);return x;}
+ const inv=x=>m(x)?pow(x,p-2):0;
+ const P=x=>m(x*x*x+kappa*x);
+ const Q=(x,y)=>m(x*x+x*y+y*y+kappa);
+ function parts([x,y],[z,w]){
+  const d0=m((z-x)*Q(w,y)-(w-y)*Q(z,x)),
+   d1=m((x-y)*Q(z,w)-(z-w)*Q(x,y)),d2=m(P(z)-P(x));
+  return [d0,d1,d2];
+ }
+ function phi(c,e){const [d0,d1,d2]=parts(c,e);return d0?m(d1*d2*inv(d0)):0;}
+ function hol(c,e,c1,e1){const a=phi(c,e),b=phi(c1,e1),c0=phi(c,c1),d0=phi(e,e1);return a*b*c0*d0?m(a*b*inv(m(c0*d0))):0;}
+ return {m,P,Q,phi,hol,parts};
+}
+
+function assert(x,msg){if(!x)throw Error(msg||"assertion")}
+const p=521,t=9899,r=11,s=35,
+ star=[[17,[7,24],[31,12]],[22,[38,42],[62,60]],[32,[82,84],[6,2]],[43,[21,46],[5,36]],[74,[49,81],[10,72]]],
+ {m,hol,phi,Q}=field(p,0), pow=x=>x**3,matrix=[], inv=Array(p).fill(0);
+for(let a=1;a<p;a++)for(let b=1;b<p;b++)if(m(a*b)===1){inv[a]=b;break;}
+for(const [x,a,b] of star)assert(pow(a[1])-pow(a[0])===pow(x)-pow(r)+t&&pow(b[1])-pow(b[0])===pow(x)-pow(s)+t);
+function source(x,y,r,s,kappa,ctx,inv){
+ const {m,Q,phi}=ctx,J=y-x,K=s-r,A=x+y,B=r+s,
+    F=A*A+A*B+2*kappa-2*r*s,G=2*x*y-A*B-B*B-2*kappa,
+    num1=m(J*G-K*F),den1=m(J*G+K*F),
+    num2=m(J*Q(r,s)-K*Q(x,y)),den2=m(J*Q(r,s)+K*Q(x,y));
+ return m(num1*inv[den1]*num2*inv[den2]);
+}
+for(let i=0;i<5;i++){
+ matrix[i]=[];
+ for(let j=0;j<5;j++){
+  if(i===j){matrix[i][j]=1;continue;}
+  const [x,a,b]=star[i],[y,c,d]=star[j];
+  const H1=hol([r,x],a,[s,y],d),H2=hol([r,y],c,[s,x],b);
+  assert(H1&&H2,"original two pair charts");
+  const Vx=m(phi([r,x],a)*inv[phi([s,x],b)]),Vy=m(phi([r,y],c)*inv[phi([s,y],d)]);
+  const S=source(x,y,r,s,0,{m,Q,phi},inv);
+  const T=m(-phi(b,c)*inv[phi(a,d)]);
+  const val=m(H1*inv[H2]);assert(val===m(m(Vx*inv[Vy])*S*T),"real fixed-left oriented crossed ratio");
+  matrix[i][j]=val;
+ }
+}
+const labels=[];
+for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let k=0;k<5;k++)for(let l=k+1;l<5;l++){
+ if(new Set([i,j,k,l]).size!==4)continue;
+ labels.push(m(m(matrix[i][k]*matrix[j][l])*inv[m(matrix[i][l]*matrix[j][k])]));
+}
+assert(labels.length===30&&new Set(labels).size===30&&!labels.includes(1),"actual sample four-boxes");
+let algebra=0;
+for(let pp of [7,11,13,17,23,29])for(let kp of [0,-3,7]){
+ const ctx=field(pp,kp),{m,phi}=ctx; const inv=Array(pp).fill(0);
+ for(let i=1;i<pp;i++)for(let j=1;j<pp;j++)if(m(i*j)===1){inv[i]=j;break;}
+ for(let x=0;x<pp;x++)for(let y=0;y<pp;y++)if(x!==y)for(let r=0;r<pp;r++)for(let s=r+1;s<pp;s++){
+  const q=phi([x,s],[y,r]),z=phi([x,r],[y,s]);
+  if(!q||!z)continue;
+  const v=source(x,y,r,s,kp,ctx,inv);assert(v===m(q*inv[z]));algebra++;
+ }
+}
+console.log(JSON.stringify({p,t,boxes:labels.length,algebra,min:Math.min(...labels),max:Math.max(...labels)}));
