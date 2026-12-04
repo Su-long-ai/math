@@ -102,3 +102,28 @@ These two clone estimates replace the upper-directed \(n^6/Q\) count and the lar
 * For a rank-two midpoint defect, apply the odd-support test in both directions: \(S\in O_A\cup O_{B_m}\) and \(S\in O_A\cup O_{B_{m'}}\), where \(O\) denotes the finite odd support and \(A_0\) is common. The \(O(1)\) values in \(O_A\) are matchings \(j+r=S\) costing only the upper clone. For \(S\notin O_A\), a fixed \(m\) supplies only \(O(1)\) possible \(S\)'s, and a fixed \(S\) comes from only \(O(1)\) possible \(m\)'s (either \(m=S\) or the displayed numerator of \(B_m(S)\), a nonzero cubic in \(m\), vanishes). Put \(z_{S,j}=\sum_{m:S\in O_{B_m}} c_{m,j}\), with \(S\notin O_A\). Then \(\sum_{S,j}z_{S,j}^2\ll\sum_{m,j}c_{m,j}^2\), and the rank-two weight is at most \(\sum_{S,j}z_{S,j}z_{S,S-j}\le \sum_{S,j}z_{S,j}^2\). This pays it by the true full clone, without a factor \(Q\).
 
 The lower gap, lower curvature, lower head-score and raw aliases use the same actual fixed-roster rival mask directly. All original gates thus hold on full-exponent regular bins for arbitrarily small fixed \(\sigma>0\), and the five-coordinate projection of §3 is unchanged. This replaces a global clone-moment heuristic by a real conditional roster-degree estimate at the actual old level, introduced at the permissible pre-pair location. It does not change the reciprocal gauge caveat or supply a comparable old-\(p\) signed gain.
+
+
+## 5. A fully private closed-loop lower at one common auxiliary mode
+
+There is also a genuine signed **closed** lower, with no residual endpoint gauges, on this same one-port shifted-\(K\) stock. It must not be identified with the different two-port angular loop trace. Take any fixed loop half-length \(b\ge2\), and make the auxiliary exponent \((4b+3)\sigma\) smaller than the original excess exponent with slack. If desired keep only bins with the true non-gauge rectangle from the [reciprocal-profile exclusion](https://github.com/Su-long-ai/math/blob/b071fa249a3c02dfba1808a9004f0c9297cccaff/notes/support-true-nongauge-shifted-one-key.md); their positive exponent is unchanged.
+
+At one bin let \(m=\sum_E w_E\), and after discarding bins with a large **relative** regular-edge loss retain \(W\gg m^2\). The original cap-rescaled row weights are the same \(w_E\). Define the actual matrix
+\[
+ C_{\xi,\chi}(E,F)
+   =\sqrt{w_E w_F}\,1_{\rm regular}(E,F)\,
+                           e_q(\xi H(E,F))\chi(V(E,F)).
+\]
+No row or column calibration is part of \(C\). The legal one-sided gauge lower of §3 is a bilinear test with two vectors of norm \(\sqrt m\) after putting the remaining square roots of the real weights in them. It implies that for one genuine \(\xi\ne0,\chi^{\gcd(6,q-1)}\ne1\),
+\[
+         \|C_{\xi,\chi}\|_{\rm op}\gg m/q^2,\qquad
+         \operatorname{Tr}\big((C_{\xi,\chi}C_{\xi,\chi}^*)^b\big)
+                                  \gg_b m^{2b}/q^{4b}.            \tag{7}
+\]
+The trace is nonnegative for every mode, so for each fixed \(q\) sum (7) over the actual bins and over the \(O(q^2)\) possible genuine nonprincipal modes. There is a **single** such common mode for this \(q\), all its retained original \(p,t,\Lambda\) bins, and every walk position, with summed trace \(\gg_b q^{-4b-2}\sum_{\rm bins}m^{2b}\).
+
+When expanded, this is the actual signed sum around length \(2b\) closed alternating row/column walks on the same shifted-\(K\) port. Each actual row occurs with its exact original \(w_E\) at each occurrence, since each incident step contributes its square root. The additive horizontal phase is the alternating sum of the unchanged literal \(H\)'s, and the Mellin phase is the character of the alternating product of the unchanged \(V\)'s in this mode. Any one-sided gauges used to prove (7) cancel from this closed word; they are not weights on the actual walk. The original vertical additive pieces likewise cancel as genuine row and column gauges.
+
+Repeated raw roots within or across the \(2b\) real positions can be removed **without** conditioning on their phase. Internal aliases were already deleted. At one fixed actual \(t\), if a specified raw root is imposed in a row, its mate has at most \(n\) choices and the other chord has divisor-many exact lifts, so the total weight of such rows is \(\ll\mathcal L n\). Fix all but one conflicting position, including the competing raw root at the other position, and ignore adjacency to upper-bound the absolute error by \(O_b(\mathcal L n\,m^{2b-1})\) per actual bin. Since every used bin has \(m\gg n^{1+\delta-\sigma-o(1)}\) times the original common dyadic row weight (the same weight cancels in this error ratio), the error bears a fixed-power saving relative to \(q^{-4b-2}\sum m^{2b}\) under the chosen tiny \(\sigma\). Thus the real part of the fully root-private signed closed sum still has that lower, with one and the same nonprincipal auxiliary frequency and character.
+
+This is an actual positive-to-signed **loop** supply with no gauge left in its signed observable. It is nevertheless only the auxiliary **one-port** stock. Neither the large-native-prime operator upper nor the signed **two-port** angular trace upper has the same states, modulo operation and weighting. In particular (7) gives an exponent loss proportional to the fixed loop length, so it is not by itself a comparison to a local operator upper with a weaker \(q\)-power.
