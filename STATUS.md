@@ -1,11 +1,18 @@
 # STATUS
 
-**Main-integrator update, 2026-12-04 — B09 principal-population inverse.** On one fixed genuine parallel-ladder cell at nonzero transition level (D), thin the canonical full-label chains by local physical transition at only (M^{o(1)}) cost.  For two reference transitions, their simultaneous principal-holonomy equations together with the exact fixed-level equation have only (O_P(n)) physical common neighbours unless they share a live bounded-degree characteristic-zero surface.  Hence, outside the exceptional branch, the principal graph on (N) distinct physical transitions satisfies
-\[
-e(G_{\rm prin})\ll_P M^{o(1)}(N^{3/2}n^{1/2}+N).
-\]
-The exceptional surface is also sharply typed: any one-sided low-dimensional source/target projection already has only (M^{o(1)}n) physical transitions, and a universal fixed-level holonomy component is impossible on the clean nonzero-score chart.  Therefore the only new algebraic escape is a **two-way dominant dimension-2 exact B09 correspondence** shifting chord score by (D).  See [principal graph codegree inverse](notes/integrator-parallel-b09-principal-codegree-inverse.md).  This is a principal-population reduction, not yet a nonprincipal scalar lower; the literal character must still be retained before positivity/Cauchy.
-
+**Main-integrator correction, 2026-12-04 — B09 principal graph has a prime-scale gate.** The literal one-character ladder condition is a congruence in the chosen good (mathbf F_p^	imes), not a characteristic-zero equality. The earlier unconditional promotion to an exact B09 correspondence is withdrawn. The valid two-reference theorem is finite-field: if
+[
+ho_p=max_{ar x}#{xin A:xequivar xpmod p},
+]
+then outside a dimension-(ge2) modular common component the physical common-principal degree is
+[
+O_P(|A_p|ho_p^4).
+]
+Hence on a globally (p)-root-injective / bounded-lift carrier one recovers the desired (O_P(n)) codegree and
+[
+e(G_{p,m prin})ll_P N^{3/2}n^{1/2}+N.
+]
+At a generic root-scale prime this does **not** follow for the raw A2 ladder. The dimension-two escape is only a **modular rank-one B09 correspondence**; one prime does not exactify it. The live bridge is therefore: rerun the A2 long-necklace/parallel-ladder extraction inside the already-proved globally root-injective marked positive corpus, prove a same-carrier (M^{o(1)}) residue-lift bound directly, or exactify the modular correspondence using independent prime/selector information. See [corrected principal graph audit](notes/integrator-parallel-b09-principal-codegree-inverse.md). The scalar eighth remains OPEN.
 
 **Canonical main-integrator update, 2026-12-04 — unrestricted scalar eighth remains OPEN.** The long-necklace one-power gap now has an exact two-center normalization audit. A positive TT* over two hard levels produces
 [
