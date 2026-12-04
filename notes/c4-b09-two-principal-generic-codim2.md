@@ -371,3 +371,117 @@ The remaining short-branch algebraic task is now sharply isolated:
 All generic crossed-principal geometry is now settled.
 
 **Main scalar theorem remains OPEN.**
+
+
+---
+
+## 8. The codimension two survives after fixing the original switch and one connector score
+
+For counting the superwide short branch, it is important that the two
+principal equations do not obtain their apparent independence merely by
+moving the original scalar or the physical score base.
+
+Keep the same physical matching (01mid23).  Define
+[
+h=d_{01}
+]
+and
+[
+oxed{
+t_0
+=
+d_{02}-P_kappa(x_{23})+P_kappa(x_{01}),
+}
+	ag{13}
+]
+which is exactly
+[
+b_{23}-b_{01}
+]
+on the selected hollow incidence lift.
+
+Consider the seven functions
+[
+oxed{
+(g_1,g_2,g_3,t_0,h,H_1,H_2).
+}
+	ag{14}
+]
+
+On the same universal root configuration (5), use the seven root coordinates
+[
+(x_{01},y_{01},x_{02},y_{02},x_{03},y_{03},x_{12}).
+]
+
+### Pure cube
+
+At (kappa=0), the corresponding seven-by-seven Jacobian minor is
+[
+oxed{
+-rac{
+880104173897543543046719622107022339000000
+}{
+3771535443793113010510198225922399
+}
+
+e0.
+}
+	ag{15}
+]
+
+### Normalized nonzero coefficient
+
+At (kappa=1), the same minor is
+[
+oxed{
+-rac{
+1475728638201403982654248646656
+}{
+5740469119296909546875
+}
+
+e0.
+}
+	ag{16}
+]
+
+The scaling argument of Section 3 again transfers the second certificate to
+every nonzero (kappa).
+
+Therefore
+[
+oxed{
+operatorname{rank}
+d(t_0,h,H_1,H_2)
+igm|_{mathcal V_kappa}
+=4
+}
+	ag{17}
+]
+generically.
+
+Equivalently, on a generic fixed-((t_0,h)) fibre,
+[
+oxed{
+operatorname{rank}
+d(H_1,H_2)
+igm|_{mathcal V_kappa, t_0,h}
+=2.
+}
+	ag{18}
+]
+
+Thus the crossed-principal codimension is not supplied by variation of the
+original switch or the physical connector score.  Even after both are fixed,
+the two literal principal equations remain genuinely independent.
+
+Any component of
+[
+t_0=t_*,qquad
+h=h_*,qquad
+H_1=H_2=1
+]
+with larger than expected dimension must lie on the corresponding
+seven-by-seven Jacobian rank-drop carrier.
+
+This is the form needed for the superwide hard-hard counting ledger.
