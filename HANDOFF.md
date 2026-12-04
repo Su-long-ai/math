@@ -1,10 +1,12 @@
-# Current main continuation — B09 principal graph inverse
+# Current main continuation — corrected B09 principal graph gate
 
-**Main theorem OPEN. Read this block first.** On any fixed ladder cell of the broad A2 parallel carrier, first thin canonical chains to distinct local physical transitions (subpower loss only).  Let principal adjacency mean literal B09 ladder holonomy (=1).  Two reference transitions have (O_P(n)) common physical principal neighbours unless their two holonomy divisors share an exact characteristic-zero surface inside the fixed-(D) transition threefold.  Thus
-\[
-e(G_{\rm prin})\ll M^{o(1)}(N^{3/2}n^{1/2}+N)
-\]
-on the generic branch.  If this fails, all one-sided projection cases are already (M^{o(1)}n)-thin and universal fixed-level degeneracy is impossible; the only surviving inverse object is a **two-way dominant dimension-2 exact B09 correspondence**.  Continue by either (i) inserting the generic principal sparsity into the centered one-character Hilbert ledger before any positive collapse, or (ii) classifying/paying that exact correspondence using the inherited high-(R) clique, holes, and eight-gap divisor separation.  Do not restart target-fibre counting: C04's rooted (O(n)) theorem is already subsumed here at the source-pair level.
+**Main theorem OPEN. Read this block first.** Do not use the earlier unconditional (O(n)) common-neighbour/KST claim on the raw A2 parallel ladder. The B09 holonomy selector is modular. For one good prime the two-reference common-neighbour variety gives
+[
+deg_{m phys}^{(2)}ll_P |A_p|ho_p^4
+]
+outside a dimension-two modular component. Thus the useful (O(n)) codegree and (N^{3/2}n^{1/2}) principal-graph bound require the **same physical ladder carrier** to be globally root-injective (or otherwise have subpower residue multiplicity) at that B09 prime. The repository has a separate globally root-injective two-prime positive supply, but its compatibility with the A2 long-necklace/parallel-chain extraction has not yet been proved.
+
+The next highest-value bridge is therefore one of: (i) rerun A2 extraction inside that marked root-injective corpus while retaining first-prime provenance; (ii) prove the relevant ladder prime already has (ho_p=M^{o(1)}); or (iii) cross-prime exactify/pay the dimension-two **modular rank-one B09 correspondence**. Only after this gate is crossed may the conditional fixed-power principal deficit be inserted into the centered character ledger.
 
 # Current main continuation — canonical 2026-12-04
 
