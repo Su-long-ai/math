@@ -217,24 +217,57 @@ Q_1Q_2^{-1}Q_3Q_4^{-1}=1
 
 Every surviving coefficient in (5) is nonnegative.
 
-Now retain only the diagonal subfamily
+For the **live common-boundary word** interpretation, retain the crossed
+word-diagonal subfamily
 
 \[
-W_1=W_2,
+W_1=W_4,
 \qquad
-W_3=W_4.
+W_2=W_3.
 \tag{6}
 \]
 
-It always satisfies the two Fourier constraints.  Its contribution is
+It always satisfies the two Fourier constraints.  Under the pairing
 
 \[
-\sum_{W_1,W_3:\ \partial W_i=b}
-\omega(W_1)\omega(W_3)
+C=(W_1,W_2),
+\qquad
+C'=(W_4,W_3),
+\]
+
+this is exactly
+
+\[
+C'=C.
+\]
+
+Thus, whenever \(W_1\ne W_2\), the diagonal contribution is one genuine
+off-diagonal common-boundary word collided with itself, not a self-walk
+degeneracy.
+
+Its full contribution is
+
+\[
+\sum_{W_1,W_2:\ \partial W_i=b}
+\omega(W_1)\omega(W_2)
 =
 P_b^2.
 \tag{7}
 \]
+
+If the physical carrier deletes the center diagonal \(W_1=W_2\), the same
+argument gives the exact live lower
+
+\[
+\sum_{\substack{W_1,W_2:\ \partial W_i=b\\W_1\ne W_2}}
+\omega(W_1)\omega(W_2)
+=
+P_b^2-\sum_{\partial W=b}\omega(W)^2.
+\tag{7'}
+\]
+
+On a polynomial root-private book this differs from \(P_b^2\) by the usual
+lower-order diagonal term.
 
 Therefore
 
@@ -421,16 +454,23 @@ operator on the same center Hilbert space.
 
 ## 7. Compatibility with the scalar measure
 
-A diagonal term in (5) has weight
+A live word-diagonal term in (5) has
 
 \[
-\sqrt{\omega(W)\omega(W)\omega(W')\omega(W')}
+(W_1,W_2,W_3,W_4)=(W,W',W',W),
+\]
+
+and therefore weight
+
+\[
+\sqrt{\omega(W)\omega(W')\omega(W')\omega(W)}
 =
 \omega(W)\omega(W').
 \tag{17}
 \]
 
-That is exactly the original four-edge common-boundary word weight.
+For \(W\ne W'\), that is exactly the original clean four-edge
+common-boundary word weight.
 
 Thus (10) does **not** claim that the scalar problem itself has square-root
 weights.  Square roots appear only in the Hilbert amplitude; the diagonal
@@ -798,3 +838,149 @@ A useful upper must gain from one of:
 The global \(\beta\mu^7\) eighth-edge bound, phase-blind separate-port
 Hilbert--Schmidt bounds, and another bounded single-label fibre theorem are
 all exponent-insufficient.
+
+
+---
+
+## 15. Sharp Sidon saturation: the lossless fourth lower can be entirely word-diagonal
+
+The lower (9)--(10) is normalization-correct, but it does **not** by itself
+produce a nontrivial signed surplus.
+
+This is sharp.
+
+Fix one boundary and suppose the genuine walk labels
+
+\[
+x_i=(Z_i,Q_i)\in G_p
+\]
+
+form a Sidon set in the difference sense:
+
+\[
+x_i x_j^{-1}=x_k x_\ell^{-1}
+\]
+
+with \(i\ne j\), \(k\ne\ell\) implies
+
+\[
+(i,j)=(k,\ell).
+\]
+
+Let the physical walk weights be arbitrary \(w_i>0\), and use square-root
+amplitudes \(\sqrt{w_i}\).
+
+The fourth Fourier energy is
+
+\[
+\mathfrak E_4
+=
+\frac1{|G_p|}
+\sum_{\rho\in\widehat G_p}
+\left|
+\sum_i\sqrt{w_i}\rho(x_i)
+\right|^4.
+\tag{30}
+\]
+
+Under the Sidon hypothesis, every surviving quadruple belongs to one of the
+two trivial pairings
+
+\[
+i=j,\ k=\ell
+\]
+
+or
+
+\[
+i=\ell,\ j=k.
+\]
+
+Their intersection is \(i=j=k=\ell\). Hence
+
+\[
+\boxed{
+\mathfrak E_4
+=
+2\left(\sum_iw_i\right)^2
+-
+\sum_iw_i^2.
+}
+\tag{31}
+\]
+
+Thus
+
+\[
+\mathfrak E_4
+\asymp
+P_b^2
+\]
+
+with no nontrivial additive--multiplicative collision at all.
+
+For equal weights \(w_i=w\) on \(K\) walks,
+
+\[
+\mathfrak E_4
+=
+(2K^2-K)w^2,
+\qquad
+P_b^2=K^2w^2.
+\tag{32}
+\]
+
+So the square-root fourth lower can be saturated, up to the unavoidable
+factor two from the two Wick pairings, by a maximally dispersed Sidon label
+set.
+
+This is fully compatible with the repository's proved one-port
+relative-Sidon geometry.
+
+Therefore
+
+\[
+\boxed{
+\text{square-root fourth moment removes the homogeneity loss, but not the
+structural diagonal floor.}
+}
+\tag{33}
+\]
+
+A scalar closure cannot follow merely from (10) plus an upper of the same
+order.
+
+One needs either
+
+1. a lower for the **connected/off-word-diagonal** fourth energy;
+2. a theorem that a hard scalar excess forces many nontrivial equal-label
+   word collisions beyond (31);
+3. or the original second-moment/coherent-mode route with an arithmetic
+   inverse controlling \(R_{\rm eff}\).
+
+This sharpens the role of the square-root lift: it is a useful
+normalization-preserving reformulation, not a free replacement for the
+coherent signed transfer.
+
+---
+
+## 16. Corrected verdict
+
+**PROVED**
+
+- the live off-diagonal positive common-boundary weight embeds losslessly
+  into the square-root-weight fourth Fourier collision form through the
+  physical word-diagonal \(C=C'\);
+- the exact two-port square-root factorization survives;
+- checkpoint 19 applies as a legal, though very crude, global upper;
+- a Sidon label family saturates the fourth lower at diagonal scale.
+
+**NOT PROVED, and not implied by the lift**
+
+- a nontrivial/off-diagonal spectral fourth surplus;
+- a coherent nonprincipal mode without the old effective-support loss;
+- a scalar contradiction from the full fourth moment alone.
+
+So the square-root route does not erase the main arithmetic problem.  It
+moves it to the precise question of **connected two-word energy beyond the
+word-diagonal floor**.
