@@ -1148,6 +1148,239 @@ multi-cell constraints, or show that a power-large principal population
 forces an already-paid characteristic-zero carrier.  Do not discard the
 principal mode pointwise merely because the two holes are present.
 
+
+### B27. Parallel three-transition pairs are six-direction induced hard-hard rectangles
+
+Commit `88830833e4fe238e7107fdd42b97ad996df9577a`.
+
+For one rainbow cubic word ((A,B,C)), put
+[
+P={0,A,A+B,A+B+C}.
+]
+Two parallel canonical chains with initial-score displacement (Delta)
+give represented translates
+[
+d+P,qquad d+Delta+Psubset V,
+]
+while the inherited induced startup holes give
+[
+d+{B,A+C},qquad
+d+Delta+{B,A+C}subset V^c.
+]
+
+If (Pi(Delta)) is the ordered pair multiplicity, then
+[
+Pi(Delta)le mathcal R_{m dom}(A,B,C;Delta),
+]
+and for every
+[
+Din{A,B,C,A+B,B+C,A+B+C},
+]
+[
+oxed{
+Pi(Delta)le M^{o(1)}mathcal R(D,Delta).
+}
+]
+Thus one long parallel pair lies simultaneously in six copies of the
+short-branch hard-hard rectangle kernel while retaining four genuine
+full-support holes.  Also
+[
+R_Deltage M^{-o(1)}Pi(Delta),
+]
+so every popular parallel displacement is itself an original popular scalar.
+
+### B28. Alternating B09 ladder holonomy factorizes into two one-chain invariants
+
+Commit `d29771f931539fe32ea4b6767a6286a991f8889a`.
+
+For the gauge-free antisymmetric kernel
+[
+arphi(c,d)=d(c)	heta(c,d),
+]
+let two closed parallel chains be
+[
+mathcal C=(e_j),qquad mathcal C'=(e'_j),
+]
+of even length.  The local ladder holonomy is
+[
+mathcal H_j
+=
+rac{
+arphi(e_j,e_{j+1})
+arphi(e'_j,e'_{j+1})
+}{
+arphi(e_j,e'_j)
+arphi(e_{j+1},e'_{j+1})
+}.
+]
+Taking the alternating product cancels every cross-chain factor:
+[
+oxed{
+prod_jmathcal H_j^{(-1)^j}
+=
+mathfrak h(mathcal C)mathfrak h(mathcal C'),
+}
+]
+where
+[
+mathfrak h(mathcal C)
+=
+prod_jarphi(e_j,e_{j+1})^{(-1)^j}.
+]
+
+Hence the alternating global principal selector is exactly
+[
+mathfrak h(mathcal C')
+=
+mathfrak h(mathcal C)^{-1}.
+]
+With the original nonnegative chain weights this has an exact
+multiplicative-Fourier expansion before Cauchy.  The character
+(chi(mathfrak h)) is the literal closed-word B09 character up to a
+diagonal physical-score gauge.  Orthogonality alone remains
+shared-projector sharp; the six-direction/hole masks must be used in the
+two-port contraction.
+
+### B29. Two-reference all-cell principal neighbours reduce to a cyclic rank-one escape
+
+Commit `9e0ac04c39939e76191c19f50dc6121a450ebcfa`.
+
+Fix two reference canonical closed chains with the same cubic increment word
+on the bank-first root-injective prime carrier.  A third chain which is
+B09-principal to both references in every ladder cell has only
+[
+O(nM^{o(1)})
+]
+possibilities as soon as one cell is on the generic corrected-codegree
+branch, because one local transition has (O(n)) common choices and a fixed
+local transition supports only (M^{o(1)}) canonical chains.
+
+Therefore every larger all-cell common-principal family must lie in the
+dimension-two modular rank-one escape at **every** position:
+[
+oxed{
+U_j(c_j)V_j(c_{j+1})=kappa_jpmod p.
+}
+]
+Multiplying around the closed chain gives the vertex-local cyclic law
+[
+oxed{
+prod_j W_j(c_j)=prod_jkappa_j,
+qquad
+W_j(c)=U_j(c)V_{j-1}(c),
+}
+]
+while all chord scores retain one common exact translation
+[
+d(c_j)=s+p_j.
+]
+The alternating B09 invariant also factorizes vertex-locally on this escape.
+
+### B30. Fixed-score B09 ratio fibres are bounded; only a cyclic integrable component can escape
+
+Commit `d73305604965ed54b44646ad1c2f3f0d17667d5a`.
+
+For a chord with gap/center coordinates
+[
+j=x-y,qquad s=(x+y)/2,
+]
+[
+d(c)=rac j4(j^2+4kappa+12s^2).
+]
+For two distinct clean reference chords define
+[
+U(c)=rac{arphi(c_1,c)}{arphi(c_2,c)}.
+]
+
+After clearing the standard B09 denominators, the Jacobian of
+[
+cmapsto(d(c),U(c))
+]
+is not identically zero on the bank-first one-sign carrier.  At candidate
+center (t=0), its cleared numerator has leading coefficients
+[
+-8j_1j_2(s_1-s_2)k^{14}
+]
+when (s_1
+e s_2), and
+[
+8j_1j_2s(j_1-j_2)k^{13}
+]
+when (s_1=s_2=s
+e0).  The only center-zero residual factor is
+[
+4kappa+j_1^2+j_1j_2+j_2^2,
+]
+which is exactly the equal-score condition for two distinct center-zero
+chords and is absent on the one-sign carrier.
+
+Therefore
+[
+(	ext{score},U)
+]
+and likewise ((	ext{score},V)) are generically finite of bounded degree.
+Only (O(1)) score residues per reference pair can support a
+positive-dimensional fibre; those exceptional score rows already give only
+(O(nM^{o(1)})) canonical chains.
+
+Outside them, each local rank-one escape has bounded continuation once the
+score row is retained.  Closing the whole cycle therefore gives
+[
+oxed{
+O(nM^{o(1)})
+}
+]
+all-cell two-reference common-principal chains unless the composed
+correspondence has a genuine **two-dimensional cyclic integrable modular
+fixed component**.  That component also lies in one fixed alternating
+holonomy class.
+
+### B31. Cyclic integrability has a prefix-visible low-height selector
+
+Commit `0f6a0983255313eb23d0b45d081284887d1d1f4d`.
+
+The cyclic integrable condition is a fibre-dimension/rank-drop condition in
+a fixed bounded-degree universal polynomial family obtained by clearing the
+literal B09 denominators and retaining the exact score-transport equations.
+
+Effective elimination therefore supplies a fixed finite list
+[
+E_1,ldots,E_J
+]
+of bounded-degree integer polynomials in the two already exposed reference
+chains such that cyclic integrability modulo a sufficiently good native
+prime forces
+[
+E_
+u(mathbf r)equiv0pmod p
+qquadorall
+u.
+]
+
+For actual integer reference roots,
+[
+|E_
+u(mathbf r)|le M^{O(1)}.
+]
+Hence either all selectors vanish in characteristic zero, producing a
+bounded-degree exact cyclic-integrable carrier, or
+[
+oxed{
+pmidmathcal E(mathcal C^{(1)},mathcal C^{(2)}),
+qquad
+0<|mathcal E|le M^{O(1)},
+}
+]
+for a prefix-visible selector independent of the unread third chain.
+
+**Guardrail.**  This attached-prime statement is not yet a saving by itself:
+the bank-first native prime already satisfies (pmid t), and each fixed
+nonzero hard scalar has only bounded/subpower many eligible root-scale prime
+divisors.  To pay the modular-only branch one still needs either a selector
+transverse to the native scalar condition, an independent native
+measurement, or a weighted bank argument that uses more than mere divisor
+multiplicity.
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
