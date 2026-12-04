@@ -144,3 +144,68 @@ The multi-prime entropy problem has a clean handoff:
 What is **still not proved** is that the original positive scalar excess supplies a comparable lower for this particular Haar observable, or that the already existing signed B09/checkerboard trace can be rewritten as a bounded combination of these three-shift secant characters.  Artificially inserting the random signs into the positive count would not be legitimate.
 
 This is therefore a strong spectral/signed interface for the separate positive-to-signed transfer line, not the scalar theorem itself.  The unrestricted scalar eighth remains OPEN.
+
+
+## 6. One single Haar character works globally across all exact levels
+
+The roster statement can be summed before choosing the rational character.  Let U_t be the number of retained physical rows at exact level t.  Physical provenance gives
+
+\[
+                  \sum_t U_t \le n^4
+\]
+
+before the usual subpower tag multiplicity.  For one exact secant s, Section 2 applied separately at every t gives
+
+\[
+                  \sum_t e_t(s) \le L\sum_t U_t \le L n^4.             \tag{13}
+\]
+
+A fixed squareclass Delta of Xi contains only L exact secants by Section 1.  Enlarging L,
+
+\[
+                  \boxed{\sum_t e_t(\Delta)\le L n^4.}                 \tag{14}
+\]
+
+This estimate is for the same exact rational observable at every level; no level-dependent character is selected.
+
+Let G_all be any retained physical marked corpus across all t, of total edge mass E_all in the unweighted count.  For the same single random rational quadratic character chi, put
+
+\[
+  S_\chi^{\rm all}
+   =\sum_{e\in G_{\rm all}} a_e\,
+       \chi\!\left(\prod_{i=1}^3(s_e+\lambda_i)\right).
+\]
+
+The exact rational-Haar orthogonality groups all cross-level terms by the same squareclass.  With unit coefficients, or with arbitrary static vertex/edge phases of modulus at most one,
+
+\[
+ \mathbb E_\chi |S_\chi^{\rm all}|^2
+   \le L n^4 E_{\rm all}.                                               \tag{15}
+\]
+
+For the original comparable-weight dyads the same bound holds after the standard subpower weight-comparability loss.  Thus
+
+\[
+ \boxed{
+ \left(
+   {\mathbb E_\chi |S_\chi^{\rm all}|^2\over
+        (\sum_e |a_e|)^2}
+ \right)^{1/2}
+   \le L\sqrt{\,n^4/E_{\rm all}\,}.
+ }                                                                      \tag{16}
+\]
+
+In particular, if the unconditional secant supplier retains
+\(E_{\rm all}\ge T/L\) from a hypothetical scalar excess
+\(T\ge n^{5+\delta-o(1)}\), then one **single global** rational quadratic Haar character satisfies
+
+\[
+ \boxed{
+   {|S_\chi^{\rm all}|\over \sum_e|a_e|}
+      \le n^{-(1+\delta)/2+o(1)}.
+ }                                                                      \tag{17}
+\]
+
+The estimate is stable under arbitrary static row/column gauges because they only alter the phases inside each squareclass atom; absolute atom mass still bounds every grouped sum in (9).  It is therefore stronger than choosing a different good character independently on each t-roster.
+
+Equation (17) is an upper only.  A contradiction still requires the positive/signed synthesis to show that the actual scalar excess forces nonnegligible correlation with this same three-shift rational-Haar observable (or with a bounded combination of such observables).  That is now the precise remaining transfer interface.
