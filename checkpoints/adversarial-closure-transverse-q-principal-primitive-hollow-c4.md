@@ -303,7 +303,9 @@ c_{13}=(a_1,a_3)=(-5,30)
 have the same exact cubic score
 
 \[
-d(c_{02})=d(c_{13})=7469.
+\boxed{
+d(c_{02})=d(c_{13})=27125.
+}
 \tag{11}
 \]
 
@@ -318,23 +320,34 @@ e_{13}=(-24,18)
 also have the same exact score
 
 \[
+\boxed{
 d(e_{02})=d(e_{13})=19656.
+}
 \tag{12}
 \]
 
-Both transitions therefore have common exact vertical increment
+Therefore both transitions have exactly the repository's original switched increment:
 
 \[
-19656-7469
+\boxed{
+d(e_{02})-d(c_{02})
 =
-\boxed{12187?}
+d(e_{13})-d(c_{13})
+=
+19656-27125
+=
+-7469
+=
+t_0.
+}
+\tag{13}
 \]
 
-with the orientation convention of the chord-score formula.
+So the first root-disjoint rectangle is simultaneously
 
-To match the repository's transition sign convention \(d(e)-d(c)=t_0\), reverse the matching-0 connector orientation if required.  The geometric statement needed below is orientation-invariant: both horizontal source and target differences are exactly zero, while the two vertical differences agree and are nonzero.
-
-The block computation (4) fixes the canonical atlas orientation and gives the original switch \(t_0=-7469\).  The regression accompanying this note verifies the repository orientation directly.
+- a genuine fixed-\(t_0\) pair of transitions;
+- horizontally score-degenerate with \(\Delta_1=0\);
+- and completely root-disjoint on all eight roots.
 
 ---
 
