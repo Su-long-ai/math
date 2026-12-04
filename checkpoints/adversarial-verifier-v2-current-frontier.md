@@ -591,3 +591,179 @@ Across short C4 and long A2, the remaining obstruction is increasingly the same:
 before any final (L^1) synthesis.
 
 Local fibres, fixed-word encodings, fixed-(D) absolute uppers, and generic completion multiplicities are no longer the main weakness.
+
+
+---
+
+# Frontier refresh — hole-centered long branch compressed to an absolute local C02 state
+
+## Long private branch: positive-to-centered source is now paid
+
+For one hard scalar (t), let
+[
+r(s)=#{P(a)-P(b)=s},
+qquad
+v_t(c)=r(t-c).
+]
+
+The full-original hole projection
+[
+Q_{m hole}=1_{mathbf Zsetminus V}
+]
+satisfies
+[
+Q_{m hole}r=0,
+qquad
+Q_{m hole}v_t=Q_{m hole}v_t^circ.
+]
+
+If a fixed (t) supports (mathcal N_ell(t)) genuine private (2ell)-necklaces, then the cross-anchor states
+[
+s_i=X_{i+1}-Y_{i-1}
+]
+lie in
+[
+H_t={sin V:t-s
+otin V}
+]
+and their actual root pairs partition both rosters.
+
+Hence
+[
+oxed{
+mathcal N_ell(t)
+le
+left(
+sum_{sin H_t}r(s)^2
+ight)^ell
+=
+|Q_{m hole}v_t|_2^{2ell}.
+}
+]
+
+The induced extraction gives
+[
+mathcal N_ell(t)ge M^{-o(1)}(U/n)^{2ell},
+]
+therefore
+[
+oxed{
+|Q_{m hole}v_t|_2^2
+ge
+M^{-o(1)}(U/n)^2.
+}
+]
+
+So the exact missing one-center (n^{-1}) scale is forced by the genuine holes.
+
+The same holes give
+[
+R_0-R_tge M^{-o(1)}(U/n)^2.
+]
+
+## Word replication is bypassed
+
+Naively copying one raw hole score into every derivative-word block has polynomial operator norm and is invalid.
+
+Instead use actual cross-anchor pair states
+[
+q=(a,b),
+qquad
+P(a)-P(b)in V,
+quad
+t-P(a)+P(b)
+otin V,
+]
+with amplitude
+[
+u_t(q)=sqrt{r(P(a)-P(b))}.
+]
+
+This is an exact isometric lift of the scalar hole vector.
+
+A private necklace becomes an induced directed pair-state cycle with
+[
+E_t(q_i,q_j)in V
+iff
+j=i+1	ext{ or }i+2.
+]
+
+Every represented pair-state bridge is a literal original fixed-(t) four-root record with only (M^{o(1)}) witness decoration.
+
+## Target-scale local hollow-turn state
+
+Degree-normalize the real hollow-turn occurrences around each occurring pair state.
+
+This gives an isometric positive occurrence vector.
+
+Two consecutive full transition labels
+[
+(L_{2i-1},L_{2i})
+]
+subpower-decode the entire L-shaped hollow turn, including the central pair state and exact (t).
+
+Therefore a positive local two-label vector has
+[
+oxed{
+|z_t|_2^2
+ge
+M^{-o(1)}(U/n)^2,
+qquad
+|operatorname{supp}z_t|
+ge
+M^{-o(1)}(U/n)^2.
+}
+]
+
+## De-gauged C02 state
+
+The C02 absolute one-edge colour
+[
+mathcal C(e)=(Psi,Sigma,Tau)
+]
+has global fibre at most (16) at fixed nonzero exact level.
+
+For three consecutive records
+[
+e_-,e_0,e_+
+]
+retain
+[
+oxed{
+widehatOmega
+=
+(c_{m hole};
+mathcal C(e_0),
+lambda_-,
+lambda_+).
+}
+]
+
+This determines all three absolute C02 colours, has (O_P(1)) physical fibre, keeps the literal principal-free hole tag, and inherits
+[
+oxed{
+|z_t^{m abs}|_2^2
+ge
+M^{-o(1)}(U/n)^2,
+qquad
+|z_t^{m abs}|_infty=O_P(1).
+}
+]
+
+Thus the long branch is no longer blocked by:
+
+- creation of a centered scalar source;
+- selection of one Mellin character;
+- derivative-word copy;
+- physical turn decoding;
+- coboundary gauge.
+
+## Exact long-branch P0
+
+Attach a genuinely non-coboundary local invariant/operator to the **same**
+three physical records encoded by (widehatOmega), before final scalar
+synthesis.
+
+The next useful theorem is an operator/inverse bound on this broad absolute
+three-edge C02 state.  Any first-prime/character saving must be explicitly
+scale-tagged and must act on this same physical state.
