@@ -1,5 +1,21 @@
 # STATUS
 
+**Main-integrator correction, 2026-12-04 — unrestricted scalar eighth remains OPEN.**
+
+**Short-C4 enumeration guardrail.**  A complete opposite transition pair
+[
+(E_{02},E_{13})
+]
+already fixes all four matching roots, the six exact physical edge scores, and hence the remaining target chords (e_{03},e_{12}) up to (M^{o(1)}) fixed-score cubic lifts. Therefore
+[
+(E_{02},E_{13})
+Longrightarrow M^{o(1)}
+	ext{ full hollow C4 completions}.
+]
+The recent sequential “first opposite pair, then a second (n^{3/2})-size unread transition book” exponent ledger was a variable-order mismatch and is withdrawn.  In particular, do not use the claimed extra (n^{-1/2}) or (n^{-3/2}) factors in `integrator-c4-regular-codegree-critical-curve-two-half-powers.md` or `integrator-c4-exact-critical-modular-principal-bezout.md` as completed counting arguments.  Their algebraic observations remain usable only after reparametrization at the correct transition-graph edge level.
+
+The lawful short-C4 object is the graph on complete fixed-(t_0) transitions: a graph edge is one opposite transition pair and determines the full C4 up to subpower multiplicity.  The root-injective B09 principal graph theorem still gives a genuine (n^{-1/2+o(1)}) regular-sector saving at top scale; generic double-principal geometry is still codimension two; oversized simultaneous-principal components still lie on the exact Jacobian carrier (mathfrak J_{m hol}=0).  The next theorem must cut **transition graph edges ((E,F))** directly, not a fictitious post-edge high book.
+
 **Main-integrator update, 2026-12-04 — unrestricted scalar eighth remains OPEN.**
 
 **Long signed cross-word normalization is now repaired without thinning the cycle family.**  Let
