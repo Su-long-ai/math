@@ -224,3 +224,61 @@ five-thirds survivor.
 
 The next highest-value task is therefore an end-to-end normalization and
 routing audit, not another finite-field incidence theorem.
+
+
+---
+
+## 7. Routing audit correction: the two C4 objects are not automatically the same carrier
+
+The exponent comparison in Sections 1--5 is valid, but it is only a
+**conditional splice** until a carrier map is proved.
+
+C01/A05 produce a common-boundary theta in the physical root graph.  For
+\(k=2\), two arms give a root-private four-edge B04 word.  The existing
+placement audit proves that this carrier supplies only the two diagonal
+physical B04 edges
+\[
+(c_1,d_1),\qquad(c_2,d_2).
+\]
+
+By contrast, the genuine hollow/private-C4 source-mu theorem acts on a
+twelve-root score-incidence state whose B09/transition geometry contains a
+full opposite-pair/rectangle structure.  A Cartesian fourth-trace or hollow
+transition argument would require the cross edges
+\[
+(c_1,d_2),\qquad(c_2,d_1)
+\]
+as actual atoms with their physical coefficients.
+
+Those cross edges are **not** supplied by the root-graph path carrier.
+Algebraically writing their B04 formula is not a valid support enlargement.
+
+Moreover, A05 root privacy says that the selected graph/companion roots do
+not repeat.  It does not assert the full-ambient hollow condition that every
+nonincidence score cell is absent from \(P(A)\).  An unselected ambient root
+can create an extra score incidence without violating the A05 finite
+conflict palette.
+
+Therefore the implication
+\[
+\boxed{
+\text{C01 root-private }C_4
+\Longrightarrow
+\text{twelve-root hollow private }C_4
+}
+\]
+is currently unproved and must not be used.
+
+The correct conclusion of this note is only:
+
+> if a scalar branch has already been routed into the genuine bank-first
+> hollow/private-C4 ledger, then any level which simultaneously satisfies
+> the C01 five-thirds lower lies safely above the new source-mu
+> \(U\ge n^{3/2}\) terminal.
+
+For the canonical C01/A05 root-path branch, the live target remains the
+direct physical path-label collision problem from the placement audit:
+control the genuine two-edge state without Cartesian completion.
+
+This correction prevents the exponent overlap from being mistaken for an
+end-to-end proof.
