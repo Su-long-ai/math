@@ -583,6 +583,139 @@ second independent Mellin character is unnecessary on this carrier.
 
 ---
 
+## 9.1 Pointwise character and centered-\(\mu\) strengthening
+
+The support proof of (19) did not use character orthogonality except to
+interpret the surviving principal-holonomy subset.
+
+In fact it gives a stronger pointwise statement.
+
+For every fixed multiplicative character \(\chi\), define
+
+\[
+\mathfrak T_{\rm bal}(\chi)
+\]
+
+by the same score-balanced rectangle sum as (9), without averaging in
+\(\chi\).
+
+Every B09 factor has unit modulus. Therefore exactly the same support count
+gives
+
+\[
+\boxed{
+|\mathfrak T_{\rm bal}(\chi)|
+\le
+M^{o(1)}\alpha^4n^6
+\qquad
+\text{for every fixed }\chi.
+}
+\tag{22a}
+\]
+
+In particular this includes the principal character \(\chi=1\).
+
+So the aggregate principal-B09 population on the score-balanced ladder
+carrier is already at the same \(n^6\) support scale.  The pointwise
+counterexample showing that individual holes do not forbid
+\(\mathcal H_{\rm B09}=1\) does not obstruct this aggregate upper.
+
+### Arbitrary centered scalar factors
+
+Now let \((\Omega,\mu)\) be any probability space.  For each physical edge
+or ladder role allow a scalar multiplier
+
+\[
+c_e(\omega)
+\]
+
+with
+
+\[
+|c_e(\omega)|\le B
+\]
+
+pointwise.
+
+Replace the four edge coefficients in the score-balanced rectangle by
+
+\[
+A_e\,c_e(\omega).
+\]
+
+For every fixed \(\omega\) and fixed \(\chi\), the same proof gives
+
+\[
+\boxed{
+|\mathfrak T_{\rm bal}(\chi;\omega)|
+\le
+B^4M^{o(1)}\alpha^4n^6.
+}
+\tag{22b}
+\]
+
+Integrating,
+
+\[
+\boxed{
+\int_\Omega
+|\mathfrak T_{\rm bal}(\chi;\omega)|
+\,d\mu(\omega)
+\le
+B^4M^{o(1)}\alpha^4n^6.
+}
+\tag{22c}
+\]
+
+Apply this to the canonical hard-level probability space
+
+\[
+d\mu(\alpha)
+=
+\frac{|S(\alpha)|^4}{R_0}\,d\alpha
+\]
+
+and the centered phases
+
+\[
+\psi_t(\alpha)
+=
+e(-\alpha t)-m_t.
+\]
+
+Since
+
+\[
+|\psi_t(\alpha)|\le2,
+\]
+
+any correctly placed product of a bounded number of these centered factors
+inside the genuine score-balanced ladder trace keeps the same exponent:
+
+\[
+\boxed{
+\text{centered }\mu\text{-decorated balanced B09 upper}
+\ll
+M^{o(1)}\alpha^4n^6.
+}
+\tag{22d}
+\]
+
+Thus the centered hard-level normalization and the score-balanced
+one-character **upper** do not have a commutator problem.
+
+The only unresolved issue is whether the original positive startup source
+can be decomposed, at the Hilbert/operator stage, into
+
+1. a separately paid principal scalar part; and
+2. a centered part whose actual physical coefficients enter the balanced
+   rectangle form.
+
+Once that placement is supplied, the upper is already target-scale
+pointwise in the scalar frequency and pointwise in the B09 character.
+
+---
+
 ## 10. Exact remaining gap
 
 The positive long-necklace source is not already the signed form (9).
