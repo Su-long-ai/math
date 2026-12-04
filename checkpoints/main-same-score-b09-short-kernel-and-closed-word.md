@@ -302,10 +302,55 @@ Write one heavy-book leaf as
 R_j=(a_j,b_j),
 \]
 
-where all \(a_j\)'s lie in one fixed native score row and all \(b_j\)'s lie
-in the other fixed native score row.
+where the upper chords \(a_j\) all lie in one fixed **native \(p\)-score
+residue row**, and the lower chords \(b_j\) all lie in the other fixed
+native \(p\)-score residue row.
 
-For two leaves, the literal local checkerboard is
+In general their exact integer cubic scores need not be equal.  Therefore
+(4)--(14) must **not** be applied over \(\mathbf Q\) to the heavy book
+unless an additional exact-score refinement has first been made.
+
+What is automatic is their reduction modulo the native prime \(p\).
+
+On the root/score-injective live chart, the upper chord scores satisfy
+
+\[
+P_\kappa(a_j)\equiv g_+\pmod p
+\]
+
+and the lower chord scores satisfy
+
+\[
+P_\kappa(b_j)\equiv g_-\pmod p
+\]
+
+with the same respective row residues for every leaf.  Hence the algebraic
+identity (4), reduced modulo \(p\), gives
+
+\[
+\phi(a_j,a_k)
+\equiv
+-g_+\Psi(a_j,a_k)
+\pmod p,
+\tag{15}
+\]
+
+\[
+\phi(b_j,b_k)
+\equiv
+-g_-\Psi(b_j,b_k)
+\pmod p
+\tag{16}
+\]
+
+whenever the native B09 denominators are units.
+
+Thus the short-kernel formula is a valid **native finite-field identity** on
+the synchronized book.
+
+## 7. Closed native B09 holonomy
+
+For two leaves the local checkerboard is
 
 \[
 H_{jk}
@@ -315,7 +360,7 @@ H_{jk}
 }{
 \phi(a_j,a_k)\phi(b_j,b_k)
 }.
-\tag{15}
+\tag{17}
 \]
 
 Take an even cyclic leaf chain
@@ -331,20 +376,19 @@ and form
 =
 \prod_{a=0}^{2m-1}
 H_{a,a+1}^{(-1)^a}.
-\tag{16}
+\tag{18}
 \]
 
 Every cross-row vertex factor
 \[
 \phi(a_j,b_j)
 \]
-occurs in the two adjacent cells with opposite exponents.  Hence it cancels
-exactly.
+occurs in the two adjacent cells with opposite exponents, so it cancels
+**exactly already over characteristic zero**.
 
-Thus
+Therefore
 
 \[
-\boxed{
 \mathcal H_{\rm alt}
 =
 \left[
@@ -353,33 +397,37 @@ Thus
 \left[
 \prod_a\phi(b_a,b_{a+1})^{(-1)^a}
 \right]^{-1}.
-}
-\tag{17}
+\tag{19}
 \]
 
-Apply (14) separately on the two fixed score rows:
+Now reduce at the native prime \(p\).  Applying (15)--(16), and using the
+even alternating exponent sum, the row residues \(g_+,g_-\) cancel:
 
 \[
 \boxed{
 \mathcal H_{\rm alt}
-=
+\equiv
 \left[
 \prod_a\Psi(a_a,a_{a+1})^{(-1)^a}
 \right]^{-1}
 \left[
 \prod_a\Psi(b_a,b_{a+1})^{(-1)^a}
-\right]^{-1}.
+\right]^{-1}
+\pmod p.
 }
-\tag{18}
+\tag{20}
 \]
 
-So the complete alternating B09 holonomy of the synchronized book is
-described by two copies of one universal short rational kernel \(\Psi\).
+So the complete **native-\(p\)** alternating B09 holonomy of the synchronized
+book is described by two copies of one universal short rational kernel
+\(\Psi\).
 
-The moving cross-row B09 factors responsible for the pairwise rank-three
-obstruction have disappeared.
+This is the form relevant to the native spectral/nonprincipal branch.
 
-## 7. Why this escapes the pairwise no-go
+It is not, without an extra exact-score theorem, an identity for the exact
+rational characteristic-zero holonomy.
+
+## 8. Why this still escapes the pairwise no-go
 
 The fixed-row rank-three theorem concerns one pair of records and the
 observable
@@ -394,19 +442,18 @@ Its independent degree is carried partly by the two cross-row factors
 \phi(a_j,b_j),\qquad \phi(a_k,b_k).
 \]
 
-Equation (17) shows that an even alternating closed word cancels every such
-factor before any estimate is taken.
+Equation (19) shows that an even alternating closed word cancels every such
+factor before any estimate is taken.  Equation (20) then compresses the
+remaining same-native-row factors modulo the actual measuring prime.
 
-Therefore the previous differential-rank obstruction does **not** imply
-that the closed heavy-book holonomy is independent of the secant/switching
-structure.
+Therefore the previous differential-rank obstruction does **not** imply that
+the native closed heavy-book holonomy is independent of the
+secant/switching structure.
 
-The correct multi-record object is (18), not a product of unrelated
-pairwise B09 values after absolute values.
+The correct multi-record object is the native reduction (20), not a product
+of unrelated pairwise B09 values after absolute values.
 
-## 8. Updated algebraic successor
-
-The short kernel (13) makes the next resultant finite and explicit.
+## 9. Updated algebraic successor
 
 For the minimal four-leaf cycle
 
@@ -414,28 +461,29 @@ For the minimal four-leaf cycle
 R_0,R_1,R_2,R_3,R_0,
 \]
 
-the row invariant is
+the native row invariant is
 
 \[
 \frac{
 \Psi(c_0,c_1)\Psi(c_2,c_3)
 }{
 \Psi(c_1,c_2)\Psi(c_3,c_0)
-}.
-\tag{19}
+}
+\pmod p.
+\tag{21}
 \]
 
-A useful next theorem is now:
+A useful next theorem is now one of two properly typed statements.
 
-> combine the exact four leaf-pair secant/switching data with (19), clear
-> only the visible gap/sum denominators, and test whether fixing the
-> secant/switching closed-word data leaves (19) with bounded algebraic
-> degree.  If not, identify the first surviving primitive resultant.
+1. **Finite-field/spectral route:** combine the actual four leaf-pair
+   switching data with (21) and classify native-\(p\) near-extremizers or
+   principal fibres.
+2. **Characteristic-zero route:** first refine to a family on which the
+   relevant chord scores are equal as integers, or keep the exact lift
+   variables explicitly; only then clear denominators and form an exact
+   resultant.
 
-Unlike the original literal B09 formula, (19) is small enough for exact
-symbolic elimination and direct countermodel search.
-
-This is the current highest-value multi-record bridge on the synchronized
-heavy book.
+Do not apply (21) as a characteristic-zero exact identity merely from
+membership in one native score residue row.
 
 No scalar-eighth closure is claimed.
