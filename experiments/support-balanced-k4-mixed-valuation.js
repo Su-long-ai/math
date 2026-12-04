@@ -65,3 +65,19 @@ for(const q0 of hBank)for(const y2 of raw){
 }
 assert.deepEqual(decode,[[E2,B,F,[113n,131n,149n,167n,839n,479n]].flat(Infinity).join(',')]);
 console.log(JSON.stringify({physicalPrefix:[...givenE1.flat(),givenX].map(String),signedValuations:marks.map(q=>val(Z,q)),decodedActualK4:decode.length}));
+
+{
+ const h0=7n;
+ const colors=h.map(q=>{const a=-val(A,q);const lead=mod(A[0]*pow(A[1]/q**BigInt(a),q-2n,q),q);return pow(lead,q-2n,q);});
+ let addWord=rat(0n,1n),mulWord=rat(1n,1n);
+ for(let j=1n;j<=h0;j++){
+   addWord=add(addWord,A);mulWord=mul(mulWord,V);
+   h.forEach((q,k)=>{
+    const a=-val(A,q);
+    const leading=mod(addWord[0]*pow(addWord[1]/q**BigInt(a),q-2n,q),q);
+    assert.equal(mod(colors[k]*leading,q),j);
+   });
+   v.forEach(q=>assert.equal(val(mulWord,q),Number(j)*val(V,q)));
+ }
+ console.log('actual natural additive–Mellin powers: all four pole digits and both zero valuations survive through h=7');
+}
