@@ -320,3 +320,192 @@ The value of (5)--(9) is to identify the only centered two-center object worth
 feeding into a **signed/operator** proof.
 
 **Main scalar theorem remains OPEN.**
+
+
+---
+
+## 9. Fourier form: the centered kernel is covariance under the exact switch measure
+
+Let
+[
+S(alpha)=sum_{xin A}e(alpha P(x)).
+]
+The chord multiplicity sequence has Fourier transform
+[
+widehat r(alpha)=|S(alpha)|^2,
+]
+and hence
+[
+R_t
+=
+int_{mathbb T}|S(alpha)|^4e(-alpha t),dalpha.
+	ag{10}
+]
+
+Since
+[
+R_0=int_{mathbb T}|S(alpha)|^4,dalpha,
+]
+define the probability measure
+[
+oxed{
+dmu(alpha)
+=
+rac{|S(alpha)|^4}{R_0},dalpha.
+}
+	ag{11}
+]
+
+Then for every exact scalar (t),
+[
+oxed{
+m_t:=rac{R_t}{R_0}
+=
+mathbb E_mu e(-alpha t).
+}
+	ag{12}
+]
+
+Moreover
+[
+egin{aligned}
+rac{K^circ(t,t')}{R_0}
+&=
+rac{R_{t'-t}}{R_0}
+-rac{R_tR_{t'}}{R_0^2}\
+&=
+mathbb E_mu
+left[
+e(-alpha t)overline{e(-alpha t')}
+ight]
+-
+m_toverline{m_{t'}}.
+end{aligned}
+]
+Thus
+[
+oxed{
+rac{K^circ(t,t')}{R_0}
+=
+operatorname{Cov}_mu
+left(
+e(-alpha t),e(-alpha t')
+ight).
+}
+	ag{13}
+]
+
+For a hard level set (T),
+[
+oxed{
+rac1{R_0}sum_{t,t'in T}K^circ(t,t')
+=
+operatorname{Var}_mu
+left(
+sum_{tin T}e(-alpha t)
+ight).
+}
+	ag{14}
+]
+
+So the centered two-center problem is literally a weighted Fourier variance,
+not merely an abstract Gram subtraction.
+
+---
+
+## 10. Exact match with the A1 switch-weighted Ceva measure
+
+The current private-C4 switch-weighted score--Ceva checkpoint inserts
+[
+W_i(t)=R_t/U.
+]
+Its Fourier transform is
+[
+widehat W_i(alpha)
+=
+rac{|S(alpha)|^4}{U}.
+]
+
+Using (11),
+[
+oxed{
+widehat W_i(alpha),dalpha
+=
+rac{R_0}{U},dmu(alpha).
+}
+	ag{15}
+]
+
+Therefore the three switch-frequency integrations in A1's centered
+(PGL_2) contraction are three copies of **exactly the same measure (mu)**
+whose covariance kernel is (13).
+
+This gives a precise A1/A2 identification:
+
+* A1's three real switch weights sample phases under (mu);
+* A2's hard-level principal component is the (mu)-mean (m_t);
+* A2's corrected two-center kernel is the (mu)-covariance after that mean
+  is removed.
+
+Thus the repeated one-power gap on the two branches is governed by the same
+weighted Fourier probability space.
+
+No equality between the remaining physical operators is claimed, but any
+unified theorem should now be formulated over ((mathbb T,mu)), not with
+independent ad hoc scalar frequencies.
+
+---
+
+## 11. Centered phase variables
+
+For each exact scalar (t), define
+[
+oxed{
+psi_t(alpha)
+=
+e(-alpha t)-m_t.
+}
+	ag{16}
+]
+Then
+[
+mathbb E_mupsi_t=0
+]
+and
+[
+oxed{
+K^circ(t,t')
+=
+R_0,
+mathbb E_mu
+left[
+psi_t(alpha)overline{psi_{t'}(alpha)}
+ight].
+}
+	ag{17}
+]
+
+This is the canonical phase to retain when a hard-level/switch weight is fed
+into a centered physical operator.
+
+The raw phase (e(-alpha t)) contains the already-forced principal
+projection.  Counting that principal part a second time is precisely the
+normalization error exposed by the positive TT* correction.
+
+---
+
+## 12. Updated unified target
+
+The most economical common formulation of the A1/A2 residual is now:
+
+> keep the physical score/Ceva or parallel-ladder operator intact, replace
+> the scalar switch factors by the centered variables (psi_t) only after
+> the corresponding principal contribution has been separately paid, and
+> prove the missing one-power contraction in (L^2(mu)).
+
+On the C4 branch the principal (PGL_2) mode is already fifth-scale.
+On the long branch the positive principal scalar projection is known to be
+large and cannot be discarded; it must be routed to a separately paid
+positive/principal term before (17) can be used.
+
+This is a normalization-correct bridge between the two P0s.
