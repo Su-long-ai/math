@@ -745,6 +745,105 @@ for every adjacent pair on both translated rosters.
 This is a replacement closure for the extracted long branch, not a claim
 that the unrestricted full hard graph has maximum degree (d).
 
+
+### B17. All long lengths reduce to one two-center startup bound
+
+Commit `41b6e408000158edc79082bc10433de3838b847a`.
+
+Let (mathfrak S_U) count the canonical true four-edge prefixes
+[
+X_0-Y_0-X_1-Y_1-X_2
+]
+on the original hard (R_tasymp U) carrier, retaining the two rooted
+(X)-books, the true opposite secant, endpoint-private witnesses and the two
+full-support missing cross cells.  By B16, on an almost-regular carrier of
+degree scale (d=U/n),
+[
+mathcal I_{ell,mathrm{carrier}}^{m priv}(U)
+ll
+M^{o(1)}mathfrak S_U d^{2ell-5}.
+]
+Thus every fixed long length closes simultaneously from the single
+length-independent estimate
+[
+oxed{mathfrak S_Ull M^{o(1)}n^3d^3.}
+]
+Pure almost-regular graph counting gives only
+[
+mathfrak S_Ull M^{o(1)}n^4d^3,
+]
+exactly one factor (n) too large.  Hence the remaining loss is already
+present in the first two physical centers; no later root/label entropy is
+responsible.
+
+### B18. True-edge-score rainbow extraction removes the short-return branch
+
+Commit `335eb0fdf9f65573f2831367ad48c0d67580334b`.
+
+At fixed (t), the real edge mark
+[
+c(X,Y)=t-X+Y
+]
+is matching-like: fixing either endpoint and (c) determines the other
+endpoint uniquely.  Therefore equal-mark conflict has Janzer local parameter
+(1) and may be added to the existing endpoint-private conflict palette at
+no exponent cost.
+
+The exact-length long cycles can consequently be chosen with all (2k)
+integer edge marks pairwise distinct.  If
+[
+D_j=d_{j+1}-d_j,qquad
+p_r=sum_{a<r}D_a,
+]
+then every proper block has pairwise distinct partial sums (p_r).  Hence the
+new main-integrator three-transition bridge has no partial-sum-collision lane
+on this private carrier: broad support always yields a genuine original
+high-(R) (K_4).
+
+For the startup, writing
+[
+A=D_0=-H_0,quad B=D_1=G_1,quad C=D_2=-H_1,
+]
+the same full-ambient inducedness gives the stronger exact pattern
+[
+d_0+{0,A,A+B,A+B+C}subset V,
+]
+while
+[
+d_0+B,quad d_0+A+C
+otin V.
+]
+Thus the long-branch (K_4) arrives with two inherited global holes, not as
+an abstract support clique.
+
+### B19. Latest main bridges now apply type-correctly to the rainbow carrier
+
+Main commits
+`bdd072140561ec3f37d69c5be426210e4a6a0401` and
+`824b9c98de46d7e3b7e3cb74e0a77afa1da4d925` are compatible with B18.
+
+For fixed cubic increment word, exact full-label support (K) forces the
+partial cubic sums to form a high-(R) clique at level (M^{-o(1)}K).
+On the present carrier all proper partial sums are distinct, so this
+conclusion is unconditional.
+
+Moreover, if (Kgg nM^{o(1)}), pairing canonical parallel chains produces
+(K^{2-o(1)}) endpoint-disjoint four-record bundles on one common exact
+nonzero level.  The inherited startup holes remain properties of each
+constituent chain.  This yields the current strongest residual:
+[
+oxed{
+	ext{two-center one-power gap}
++
+	ext{high-}R K_4
++
+	ext{two true holes}
++
+	ext{common-level four-record carrier}.
+}
+]
+No coherent nonprincipal lower is inferred from the positive pair count.
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
