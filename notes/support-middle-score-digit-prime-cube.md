@@ -178,3 +178,60 @@ exact integer ones. The missing inverse is to extract
 the stated short score cells from a hypothetical
 broad modular or exact high moment. The original
 scalar theorem remains OPEN.
+
+
+## 4. A different genuine obstruction: one top interval
+
+Middle-digit-zero is **not the only** real prime-cube obstruction.
+With the same signed-injective residue roster, also choose each
+\(r\) with \(f'(r)\) and \(f''(r)\) units (finitely many residues
+removed). Let all its \(p\) actual lifts \(r+p t\), \(0\le t<p\),
+compete for the \(p\) intervals of length \(p^2\) partitioning
+\(\mathbb Z/p^3\mathbb Z\). For a given nonzero integer
+\(h=t-t'\), two lifts in the same cyclic top interval require
+\[
+ \frac{f(r+p(t'+h))-f(r+p t')}{p}
+   \equiv h f'(r)+p f''(r)(h t'+h^2/2)\pmod{p^2}
+\]
+to be at circular distance at most \(p\) from zero.
+The coefficient \(h f''(r)\) is a unit modulo \(p\), so as
+\(t'\bmod p\) varies this expression runs through one complete
+coset of \(p\mathbb Z/p^2\mathbb Z\).
+At most three choices meet the stated distance.
+The within-one-top-interval pair count over this residue's
+\(p\) lifts is therefore \(O(p)\), including the diagonal.
+Cauchy shows each actual raw residue hits \(\gg p\)
+distinct top intervals. Summing over \(\gg p\) old signed
+residues, one top interval meets \(\gg p\) of them.
+Choose one actual lift per such residue for that interval.
+Its four score sums live in a cyclic interval of length
+\(4p^2\), giving again genuine \(E_8\bmod p^3\gg n^6\).
+This requires no middle-digit restriction and shows why
+an inverse directed only at the middle digit is inadequate.
+
+The independent-prime argument §§2–3 generalizes to any
+fixed digit \(j-1\): replace \(D/m^2\) by \(D/m^j\)
+and use top cells of length \(O(p^{j-1})\) modulo \(p^j\).
+The elementary small-range term goes up to
+\(N^{j+1/20}\), and in the oscillatory range choose
+derivative index \(\lfloor\log_N |D|\rfloor-j+2\).
+It gives the same fixed power saving after replacing
+the near-score term by \(nN^{(j-1)/3}\); if roots
+are all at height at least \(H\), this latter term
+can be refined to \(O(n(1+N^{j-1}/H^2))\) by the
+actual real cubic derivative. In particular for the
+top intervals modulo \(p^3\) the near term is
+\(nN^{2/3}\), still below \(n^2\) at \(N\asymp n\).
+This covers arbitrary positions of short cells in the
+**untransformed** scores, not arbitrary prime-dependent
+multiplicative dilations of those scores.
+A general inverse for high modular energy could require
+such dilations or a more complicated approximate group;
+none is suppressed here.
+
+[Actual top-interval regression](https://github.com/Su-long-ai/math/blob/767aa654239e97862b86bfec46ca69f684f407d1/experiments/check_support_middle_score_digit_prime_cube.js):
+pure \(p=101\) has 40 distinct actual roots in one top
+interval with congruence eighth \(337,477,368\);
+nonpure \(p=103\) has 30 with congruence eighth
+\(52,978,634\). These are independent integer lift
+choices from the middle-digit examples in §1.
