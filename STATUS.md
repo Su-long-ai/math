@@ -1,5 +1,16 @@
 # STATUS
 
+**Main-integrator update, 2026-12-04 — bank-first root-injective hard dyad closes the localization gate.** Normalize a counterexample subsequence by its actual excess exponent
+\[
+\sum_{t\ne0}R_t^2=n^{5+\Delta+o(1)}.
+\]
+Freeze the bank-equalized globally root-injective first-prime masks **before** fixing the hard dyad, then dyadize simultaneously in the native mark (p\mid t), the original mass (R_t\asymp V), the marked mass (R^{\rm inj}_{p,t}\asymp U), and the ratio (U/V).  For every fixed power (n^{-c}), the sector (U/R_t<n^{-c}) is power-smaller than the raw marked same-(t) source; after the standard diagonal exponent normalization one retains
+\[
+U=M^{-o(1)}V
+\]
+on an excess-carrying cell.  The original paid private-(C_4) theorem therefore gives full-ambient (\Gamma_t) sparsity at the same marked scale, while the working graph uses only (A_p)-roots.  Hence the private long-necklace extraction, full-support holes, full transition words, parallel ladders and the corrected modular B09 principal graph all live on the **same globally (p)-root-injective carrier**.  The old per-(t) density-retention P0 is removed.  See [bank-first root-injective hard dyads](notes/integrator-bank-first-root-injective-hard-dyad.md).  Remaining: centered/nonprincipal proof order and the dimension-two modular rank-one B09 escape.  Main scalar eighth OPEN.
+
+
 **Main-integrator update, 2026-12-04 — root-injective mask / private-necklace compatibility is now typed.** Once a hard scalar (t) and genuine prime (p) have a globally (p)-root-injective physical subset whose eligible working graph retains at least (n^{-delta/32+o(1)}) of the original hard edges, the existing private-long-necklace proof runs unchanged: its working graph was already allowed to be non-induced, while every chord/hole test is made in the full original ambient (Gamma_t). Thus the mask cannot create fake holes; witness conflicts only improve; all (6k) selected roots remain in the same (A_p); and the corrected modular B09 principal graph legitimately has (O(n)) two-reference codegree on the resulting ladder. The remaining gate is now purely **density-retention localization**: show the global root-injective bank lower supplies that retained-edge fraction on enough of the same excess-carrying hard scalar fibres. See [root-injective private-necklace compatibility](notes/integrator-root-injective-private-necklace-compatibility.md).
 
 
