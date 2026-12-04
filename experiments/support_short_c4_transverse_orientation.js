@@ -73,3 +73,21 @@ const det=m(C[0][0]*C[1][1]-C[0][1]*C[1][0],p);
 assert.equal(det,11);
 out.push({fixedMark:p,fixedSwitch:1855,ratio:C,det});
 console.log(JSON.stringify(out));
+
+const A=Array.from({length:24},(_,i)=>i+1);
+const Qm=107,Qp=167,D=Qm*Qp;
+const root=A.map(k=>{
+ for(let x=1;x<D;x++)if(m(P(x),D)===k)return x;
+ throw Error('missing simultaneous cube root');
+});
+for(const p of [Qm,Qp]){
+ assert(new Set(root.flatMap(x=>[m(x,p),m(-x,p)])).size===2*root.length);
+ assert(new Set(root.flatMap(x=>[m(P(x),p),m(-P(x),p)])).size===2*root.length);
+}
+const bins=new Set();
+for(const x of root)for(const y of root)if(x!==y){
+ const key=[m(P(y)-P(x),Qm),m(P(y)+P(x),Qp)].join(',');
+ assert(!bins.has(key));bins.add(key);
+}
+assert.equal(bins.size,552);
+console.log(JSON.stringify({Qm,Qp,trueRoots:root.length,bins:bins.size,maxHeight:Math.max(...root)}));

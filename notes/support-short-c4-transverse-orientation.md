@@ -70,3 +70,24 @@ The 16 actual roots are jointly signed raw/score-injective, all combinations are
 Thus no row times column factor produces the exact ratio; a faithful primitive Mellin character also detects this multiplicative rectangle obstruction. These four graph edges are genuine transitions used only to falsify a kernel gauge identity, not asserted as four positive hollow C4 completions.
 
 Conclusion for the current same-polynomial route: the untouched pairings cannot both use one transverse prime on score-private records; a legitimate alternative reorientation can share one prime, but requires its own proof of a positive *and signed* transfer with the new phase. The existing original regular graph upper, the p-native stored simultaneous principal tests, and the original reciprocal-row normalization do not establish that transfer. [Run the exact physical regression](../experiments/support_short_c4_transverse_orientation.js) with Node.
+
+
+## 4. The exact two-distinct-prime sampling threshold, even at a complete stage
+
+There is a useful exact splitting on a fixed stored opposite full-transition pair \(E|F\). Write \(L(E)\) for the difference of the two source endpoint scores, \(S(E)\) for their sum, and similarly for \(F\); then
+\[
+ h-k=L(E)-L(F),\qquad h+k=S(F)-S(E).
+\]
+If the available source were the **complete Cartesian square** of a size-\(N\) true transition roster, the appropriate first sampler for \(Q_-,Q_+\) would put each transition into the bin \((L\bmod Q_-,S\bmod Q_+)\). Cauchy gives \(N^2/(Q_-Q_+)\) including diagonal. Exactly equal stored \(L\) or \(S\) values have subpower physical fibres away from the standard zero or reflection score (binary divisor bound and the other fixed-score witness). Nonetheless the inevitable \(N\) exact self-pairs are counted again for *each* prime tuple. A refund from summing over two independent prime banks of sizes comparable to the moduli therefore does not automatically retain any off-diagonal mass unless \(Q_-Q_+\ll N\) with an adequate slack. In the natural fixed-switch transition roster \(N\le Ln^2\); two superlinear primes exceed this threshold. A hollow C4 completion filter additionally restricts which two transitions may be paired at all, so one cannot silently use this complete-square Cauchy at that filtered step.
+
+There is the analogous complete-root-square Fourier identity. For root scores on the two shores, let \(r_X,r_Y\) be their ordered score-difference distributions modulo \(D=Q_-Q_+\), and let \(\sigma\) act by \(+1\) on the \(Q_-\) coordinate and \(-1\) on the \(Q_+\) coordinate. Then
+\[
+ \sum_x r_X(x)r_Y(\sigma x)
+ = D^{-1}\sum_\xi
+ \left|\sum_{u\in X} e_D(\xi P(u))\right|^2
+ \left|\sum_{v\in Y} e_D(\sigma\xi P(v))\right|^2
+ \ge |X|^2|Y|^2/D.
+\]
+The exact repeated-root term \(|X||Y|\) meets the same diagonal threshold. Nonnegative Fourier coefficients here come from the **two full independent autocorrelations**, not from an arbitrary original hard edge mask.
+
+Even a completely genuine ambient cubic chord dictionary can saturate the diagonal. For two primes \(Q_\pm\equiv2\bmod 3\) greater than \(4n\), use the actual simultaneous inverse cube roots of \(1,\ldots,n\) modulo \(D\), lifted to \([1,D)\). They give a positive actual root set of height \(\le D\), globally signed raw/score-injective at both marks. For every actual chord its two native scores are represented by the same ordinary index difference, and its two native score sums by the same ordinary index sum. Thus equal \(L\bmod Q_-\) and equal \(S\bmod Q_+\) for two actual chords force their two endpoint indices equal, and all \(n(n-1)\) ordered nonzero chords lie in distinct joint bins. The replay tests 552 true chords at \(n=24,Q_-=107,Q_+=167\). This is a real ambient endpoint obstruction to a deterministic complete-dictionary joint selector at fixed marks, **not** a realization of a full nonzero-\(T\) witness graph, a contradiction to averaging over all independently chosen banks, or an example of excess scalar energy.
