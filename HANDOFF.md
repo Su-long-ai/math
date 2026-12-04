@@ -1,4 +1,26 @@
-# Current main continuation — weighted overlapping-cycle normalization
+# Current main continuation — corrected short-C4 graph-edge enumeration
+
+**Main theorem OPEN. Read this block first.**
+
+### Short C4
+
+Use complete fixed-(t_0) transitions as vertices.  One opposite transition pair ((E,F)) already determines the full twelve-root hollow C4 with (M^{o(1)}) ambiguity.  Do not expose a full first pair and then charge a second rooted-book factor; that factor is no longer free.
+
+The generic principal graph on the bank-first root-injective carrier still has
+[
+e(G_{m prin})
+ll
+M^{o(1)}(N^{3/2}n^{1/2}+N),
+qquad Nle M^{o(1)}U,
+]
+so at (Uasymp n^2) the regular principal sector gains (n^{-1/2+o(1)}).
+
+The exact Jacobian critical carrier is still real, but any further gain must be formulated as an **edge-level restriction on ((E,F))** before the graph edge is selected.  A useful target is: fixed (E), only (M^{o(1)}n) critical partners (F), unless (E) lies on a stricter exact prefix carrier.  Any elimination must respect that the two auxiliary target chords in the C4 completion are arithmetic divisor-thin fibres, not a finite algebraic cover.
+
+### Long/signed
+
+The weighted overlapping-cycle/cycle-pair Hilbert normalizations remain valid and are unrelated to the short-C4 correction.  The live signed issue remains coherence / A4 broad-label transfer, not copy or cycle-weight bookkeeping.
+
 
 **Main theorem OPEN. Read this block first.**
 
