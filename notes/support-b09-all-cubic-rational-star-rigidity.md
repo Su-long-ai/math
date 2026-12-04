@@ -313,3 +313,39 @@ three nonzero depressed coefficients, including 576 nonconstant
 sampled charts and 198 crossed private field pairs. It does
 not stand in for the geometric dominance proof or for a
 true integer counterexample.
+
+## 6. Finite rational-chart unions: the inter-chart blocks need no new theorem
+
+Neither the cofactor/head argument nor the switch degeneration
+required that the rational \(x\)-chart and rational \(y\)-chart
+be the same. In each target phase there is one allowed
+bounded-degree \(r\)-section from one chart and one allowed
+\(s\)-section from the other. Section 4 already treats the
+entire product of these bounded-degree section parameter
+spaces, including both orders, when projecting the exceptional
+anchor pairs. Irreducibility and the source mixed divisor
+depend only on the original two anchors and the variable
+heads. Thus every **rational-to-rational** block has the
+same fixed-character \(S_4^4\) bound, even when the two
+true sides are different rational witness charts.
+
+By §2 there are only \(J=O_D(1)\) possible full rational
+star charts for fixed good \(r,s\), since each combines
+two of their rigid finite witness sections. Assign an
+actual star occurring on more than one chart to one
+chart only. Do not alter its true original weight.
+For original star weight vectors \(w^{(a)}\) on these
+disjoint parts, the fixed-character sum on their whole union
+is bounded before the genuine full-pool deletions by
+\[
+ O_D(p^{3/4})\left(\sum_{a\le J}\|w^{(a)}\|_2\right)^2
+ \ll_D p^{3/4}\sum_a\|w^{(a)}\|_2^2 .
+\]
+All true cross-chart boxes here still use one old anchor pair
+and the same \((p,t)\). The old full-pool conflict estimate
+is on these true rows themselves and needs no completion
+outside their union. Thus the previous weighted gain works
+on any supplied diffuse union of the bounded-degree
+rational charts, not just on a selected single chart.
+Blocks involving a chart whose head projection has degree
+greater than one remain outside this argument.
