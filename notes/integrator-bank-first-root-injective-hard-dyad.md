@@ -1,382 +1,325 @@
 # Bank-first root-injective hard dyads remove the private-necklace density-retention gate
 
-**Status: PROVED reduction from the raw bank-equalized root-injective source.**
+**Status: PROVED reduction from the raw bank-equalized root-injective source, after normalizing by the actual excess exponent.**  
 This closes the localization gap left in
-`notes/integrator-root-injective-private-necklace-compatibility.md`:
+\`notes/integrator-root-injective-private-necklace-compatibility.md\`:
 one need not prove edge retention separately for each preselected original
-hard scalar.  Instead freeze the global root-injective prime masks first and
-dyadize the resulting marked same-level corpus in ((p,t)).
+hard scalar. Instead freeze the global root-injective prime masks first,
+then dyadize the resulting marked same-level corpus in \((p,t)\).
 
-The conclusion is a power-dense marked hard cell with
-[
-R^{m inj}_{p,t}ge M^{-o(1)}R_t,
-]
-so the retained-edge threshold required by the private-necklace theorem is
-automatic.  The unrestricted scalar eighth remains OPEN because the resulting
-root-injective parallel ladders still require the centered/nonprincipal B09
-contraction (or the modular rank-one escape to be paid).
+The unrestricted scalar eighth remains **OPEN**. The output is a
+same-carrier root-injective private-necklace / parallel-ladder source; the
+centered/nonprincipal B09 contraction and its modular exceptional branch
+remain downstream.
 
----
+## 1. Normalize by the actual excess exponent
 
-## 1. Input: raw-count form of the bank-equalized theorem
+Let \(\mathcal R_t\) be the true ordered four-root records on exact nonzero
+scalar level \(t\), after the standard fixed-role/nonzero/subpower
+refinements, and put
+\[
+R_t=|\mathcal R_t|.
+\]
 
-Let
-[
-mathcal R_t
-]
-be the set of true ordered four-root records on exact nonzero scalar level
-(t), and put
-[
-R_t=|mathcal R_t|
-]
-after the standard fixed role / nonzero / bounded-multiplicity refinements.
-Up to the repository's (M^{o(1)}) comparison factors,
-[
-sum_{t
-e0}R_t^2
-]
-is the positive scalar eighth corpus.
-
-Assume a fixed-power contradiction
-[
-oxed{
-sum_{t
-e0}R_t^2
-ge n^{5+delta}
+Pass to a counterexample subsequence on which the logarithmic excess exponent
+converges:
+\[
+\boxed{
+\sum_{t\ne0}R_t^2=n^{5+\Delta+o(1)}
 }
-	ag{1}
-]
-for fixed (delta>0).
+\tag{1}
+\]
+for one fixed \(\Delta>0\).
 
-The raw-count alternative in
-`notes/support-bank-equalized-global-root-injective-two-prime-supply.md`
-may be applied **before** the one-prime nonnegative subgroup projector:
-average the actual eight-root ordered same-(t) tuples through the bank
-masks.
+This loses nothing in a fixed-power contradiction. If the original assumption
+was only \(\sum R_t^2\ge n^{5+\delta}\), then \(\Delta\ge\delta\) after
+passing to a subsequence.
 
-For every typical root-scale first prime (p), freeze one actual subset
-[
-A_psubseteq A
-]
-which is globally injective for the signed physical root and signed cubic
-score classes modulo (p).  The bank/coin construction has equal root
-marginals
-[
-artheta=M^{-o(1)}
-]
-and, on four distinct physical roots in distinct clean classes, joint
-survival probability (M^{-o(1)}).  Applied to an ordered pair of
-four-root records, this is still (M^{-o(1)}).
+## 2. Raw-count root-injective bank source
 
-The first-prime source is native:
-[
-pmid t,qquad t
-e0.
-]
+Use the raw-count alternative in
+\`notes/support-bank-equalized-global-root-injective-two-prime-supply.md\`.
+
+For each typical first-bank root-scale prime \(p\), freeze an actual subset
+\[
+A_p\subseteq A
+\]
+on which the signed physical-root and signed cubic-score classes are globally
+injective modulo \(p\). The first-prime mark is native:
+\[
+p\mid t,\qquad t\ne0.
+\]
 
 Define
-[
-mathcal R^{m inj}_{p,t}
+\[
+\mathcal R^{\rm inj}_{p,t}
 =
-{Rinmathcal R_t:
-	ext{all four physical roots of }R	ext{ lie in }A_p},
-]
-with the fixed first-prime role/clean masks retained, and put
-[
-R^{m inj}_{p,t}=|mathcal R^{m inj}_{p,t}|.
-]
+\{R\in\mathcal R_t:
+\text{all four physical roots of }R\text{ lie in }A_p\},
+\]
+with the same first-prime clean/role masks, and write
+\[
+R^{\rm inj}_{p,t}=|\mathcal R^{\rm inj}_{p,t}|.
+\]
 
-The raw bank theorem gives one frozen family of masks for which
-[
-oxed{
-sum_{p}sum_{substack{t
-e0\pmid t}}
-igl(R^{m inj}_{p,t}igr)^2
-ge
-M^{-o(1)}
-sum_{t
-e0}R_t^2.
+For every fixed \(\varepsilon>0\), apply the bank theorem with excess
+parameter \(\Delta-\varepsilon\). Its raw eight-root formulation gives a
+frozen family of masks with
+\[
+\boxed{
+\sum_p\sum_{\substack{t\ne0\\p\mid t}}
+\bigl(R^{\rm inj}_{p,t}\bigr)^2
+\ge
+n^{5+\Delta-\varepsilon-o(1)}.
 }
-	ag{2}
-]
+\tag{2}
+\]
 
-This is exactly the meaning of the retained positive true ordered
-same-(t) corpus in its raw-count formulation; no signed coefficient is
-introduced.
+No proportionality statement stronger than (2) is assumed.
 
----
+## 3. Native-prime attachment is subpower
 
-## 2. Native-prime attachment multiplicity is subpower
-
-On the fixed polynomial-height contradiction regime,
-[
-|t|le M^{O_P(1)},qquad pasymp n,
-qquad Mle n^{O(1)}.
-]
-Hence every nonzero integer (t) has only
-[
-oxed{
+In the fixed polynomial-height regime,
+\[
+|t|\le M^{O_P(1)},\qquad p\asymp n,\qquad M\le n^{O(1)}.
+\]
+Hence every nonzero \(t\) has only
+\[
 M^{o(1)}
+\]
+eligible first-bank primes dividing it:
+\[
+\boxed{
+\sum_{p:p\mid t}1\le M^{o(1)}.
 }
-	ag{3}
-]
-eligible root-scale bank primes dividing it (in fact (O_P(1)) at a fixed
-comparable prime scale).
-
-Therefore
-[
-sum_{p:pmid t}1le M^{o(1)}
-	ag{4}
-]
-uniformly in the live scalar levels.
+\tag{3}
+\]
 
 Also
-[
-0le R^{m inj}_{p,t}le R_t.
-	ag{5}
-]
+\[
+0\le R^{\rm inj}_{p,t}\le R_t.
+\tag{4}
+\]
 
----
+## 4. A power-dense marked part has no fixed-power retention loss
 
-## 3. A power-dense part has subpower retention ratio
+Put
+\[
+\eta_{p,t}=\frac{R^{\rm inj}_{p,t}}{R_t}.
+\]
 
-For a marked pair ((p,t)), define
-[
-eta_{p,t}
-=
-rac{R^{m inj}_{p,t}}{R_t}
-in[0,1].
-]
-
-Fix any constant (c>0).  The total marked square mass from cells with
-[
-eta_{p,t}<n^{-c}
-]
-is, by (4)--(5),
-[
-egin{aligned}
-sum_{eta_{p,t}<n^{-c}}
-igl(R^{m inj}_{p,t}igr)^2
-&le
+For fixed \(c>0\), the sector \(\eta_{p,t}<n^{-c}\) satisfies
+\[
+\begin{aligned}
+\sum_{\eta_{p,t}<n^{-c}}
+\bigl(R^{\rm inj}_{p,t}\bigr)^2
+&\le
 n^{-2c}
-sum_t R_t^2
-sum_{p:pmid t}1\
-&le
-M^{o(1)}n^{-2c}
-sum_tR_t^2.
-end{aligned}
-	ag{6}
-]
+\sum_t R_t^2\sum_{p:p\mid t}1\\
+&\le
+n^{5+\Delta-2c+o(1)}
+\end{aligned}
+\tag{5}
+\]
+by (1) and (3).
 
-Compare with (2). Since the loss there is only (M^{-o(1)}), (6) is
-power-smaller for every fixed (c>0).
-
-Consequently the marked square mass is concentrated on cells satisfying
-[
-oxed{
-eta_{p,t}=M^{-o(1)}.
+Choose \(0<\varepsilon<c\) in (2). Then the marked total has exponent
+\(5+\Delta-\varepsilon\), while the entire bad-ratio sector (5) has exponent
+at most \(5+\Delta-2c\). Thus a power-dense part of the marked source obeys
+\[
+\boxed{
+\eta_{p,t}\ge n^{-c}.
 }
-	ag{7}
-]
+\tag{6}
+\]
 
-More explicitly, after a dyadic decomposition in (eta), one may retain
-an (M^{-o(1)}) fraction of the total marked excess on one ratio band
-[
-oxed{
-M^{-o(1)}
-le
-eta_{p,t}
-le1.
+Since this holds for every fixed \(c>0\), one may diagonalize the
+counterexample subsequence and dyadize the ratio to retain the contradiction
+on a band with
+\[
+\boxed{
+\eta_{p,t}=n^{-o(1)}=M^{-o(1)}.
 }
-	ag{8}
-]
+\tag{7}
+\]
 
-This is much stronger than the sufficient threshold
-[
-n^{-delta/32+o(1)}
-]
-from the compatibility theorem.
+Equivalently, one may keep a fixed sufficiently small \(c\ll\Delta\)
+throughout; (7) is only a convenient exponent normalization.
 
----
+## 5. Simultaneous marked/original hard dyad
 
-## 4. Dyadize the marked scalar mass, not the unmarked mass
+Dyadize
+\[
+R_t\asymp V,\qquad
+R^{\rm inj}_{p,t}\asymp U,\qquad
+\eta=U/V.
+\]
+Only \(O(\log^2 n)\) cells occur.
 
-Now dyadize simultaneously
-[
-R_tasymp V,qquad
-R^{m inj}_{p,t}asymp U,qquad
-eta=U/V.
-]
-
-There are only (O(log^2 n)) relevant dyadic cells.
-By (2), (7), and the fixed-power contradiction, one cell retains
-[
-oxed{
-sum_{(p,t)inmathcal T_{m inj}}
-igl(R^{m inj}_{p,t}igr)^2
-ge
-M^{-o(1)}n^{5+delta},
+Using (2), (6)--(7), one cell retains fixed-power excess:
+\[
+\boxed{
+\sum_{(p,t)\in\mathcal T_{\rm inj}}
+\bigl(R^{\rm inj}_{p,t}\bigr)^2
+\ge
+n^{5+\Delta-o(1)},
 }
-	ag{9}
-]
-with
-[
-oxed{
-Uge M^{-o(1)}V,
-qquad
-R_tasymp V.
+\tag{8}
+\]
+after the harmless diagonal normalization, and on that cell
+\[
+\boxed{
+U=M^{-o(1)}V.
 }
-	ag{10}
-]
+\tag{9}
+\]
 
-Since
-[
-sum_tR_tle M^{o(1)}n^4
-]
-and each (t) has only subpower many attached (p)'s,
-[
-sum_{p,t}R^{m inj}_{p,t}
-le
+Moreover
+\[
+\sum_{p,t}R^{\rm inj}_{p,t}
+\le
+M^{o(1)}\sum_tR_t
+\le
 M^{o(1)}n^4.
-	ag{11}
-]
+\tag{10}
+\]
+Therefore the usual small-\(U\) disposal in the induced-necklace reduction
+works on the marked \((p,t)\) family. For the large marked cell,
+\[
+d_{\rm inj}:=U/n
+\]
+has the same fixed-power lower margin used in the ordinary hard-dyad proof.
 
-Thus the standard small-(U) disposal in the induced-necklace reduction
-works verbatim on the marked ((p,t)) family.  After choosing the usual
-large fixed (k), every excess-carrying marked cell satisfies
-[
-oxed{
-d_{m inj}:=U/n
-ge n^{delta-o(1)}.
-}
-	ag{12}
-]
+## 6. The paid short-\(C_4\) branch controls the full ambient graph at the marked scale
 
----
+We are on the long-necklace branch, so the original private-\(C_4\) target
+has already been paid on every relevant original hard dyad.
 
-## 5. The paid short-(C_4) bill remains valid after marking
-
-Fix a marked cell ((p,t)).
-Build its working score graph only from records in
-(mathcal R^{m inj}_{p,t}), but keep the ambient graph for inducedness
-equal to the full original (Gamma_t).
-
-Every marked physical (C_4) is also an original physical (C_4) at the
-same exact scalar (t).  The code/base-lift map used in the original
-private-(C_4) budget is unchanged.
-
-When summing over attached primes, one original nonzero scalar/code can
-occur for only (M^{o(1)}) eligible (p)'s by (3).  Therefore the paid
-short-rectangle upper acquires only a subpower factor.
-
-Moreover (10) says the original hard scale (V) differs from the marked
-scale (U) by only (M^{o(1)}).  Hence
-[
-M^{o(1)}nV^2
-=
-M^{o(1)}nU^2.
-	ag{13}
-]
-
-Thus on the marked hard cell the same average-(C_4) pruning yields
-[
-#C_4(G_{p,t})
-ll
-M^{o(1)}d_{m inj}^4 n^{-delta},
-	ag{14}
-]
-for all but a fixed small fraction of the marked excess.
-
-The full ambient (Gamma_t) therefore has the same usable local-sparsity
-margin as in the unmarked proof, while the working graph uses only
-(A_p)-roots.
-
----
-
-## 6. Private long necklaces on one globally injective prime
-
-Apply
-`notes/integrator-root-injective-private-necklace-compatibility.md`
-to the marked hard cell.
-
-Because
-[
-eta_{p,t}=U/V=M^{-o(1)}
-]
-on the selected ratio band, its retained-edge hypothesis is satisfied with
-a fixed power to spare.
-
-Therefore each typical excess-carrying marked ((p,t)) produces the
-usual number of exact-length endpoint-private induced necklaces, now with:
-
-- every graph anchor in (A_p);
-- every selected complementary witness root in (A_p);
-- all (6k) physical roots globally injective modulo the **same** (p);
-- every off-cycle hole still absent from the **full original** difference
-  support;
-- the original exact scalar (t) and both translated rosters retained.
-
-All deterministic later operations—full transition labels, canonical chain
-selection, parallel pairing—preserve this first-prime provenance.
-
-Thus every resulting parallel B09 ladder is on a physically
-(p)-root-injective carrier.
-
----
-
-## 7. The modular principal-graph theorem is now unconditional on the marked excess branch
-
-On those ladders,
-[
-ho_p=1.
-]
-Hence the corrected theorem in
-`notes/integrator-parallel-b09-principal-codegree-inverse.md`
-gives, outside its dimension-two modular rank-one correspondence branch,
-[
-oxed{
-	ext{two-reference principal codegree}ll_P n
-}
-	ag{15}
-]
-and for (N) transition-distinct ladder vertices
-[
-oxed{
-e(G_{p,m prin})
-ll_P
+For \(t\) in the selected cell, \(R_t\asymp V\). The existing
+few-rectangles theorem therefore gives, for all but a fixed small fraction
+of the original \(V\)-dyad mass,
+\[
+\#C_4(\Gamma_t)
+\ll
 M^{o(1)}
-left(N^{3/2}n^{1/2}+Night).
+\left(\frac Vn\right)^4
+n^{-\Delta_0},
+\tag{11}
+\]
+for some fixed positive slack \(\Delta_0\) inherited from the contradiction
+bookkeeping.
+
+Because \(V=M^{o(1)}U\), (11) is equally
+\[
+\boxed{
+\#C_4(\Gamma_t)
+\ll
+M^{o(1)}
+d_{\rm inj}^{\,4}
+n^{-\Delta_0}.
 }
-	ag{16}
-]
+\tag{12}
+\]
 
-No per-(t) root-injective localization remains to be proved:
-the prime mark was frozen before the hard-dyad extraction.
+The prime attachment multiplicity (3) is subpower, so pruning the bad
+original \(t\)'s still removes only a fixed small fraction of the **marked**
+square mass.
 
----
+Thus the ambient graph used for inducedness remains the full original
+\(\Gamma_t\), and it has exactly the local-sparsity margin required at the
+marked working density.
 
-## 8. What this closes and what remains
+No marked \(C_4\) count is substituted for the ambient one.
 
-This closes the previous P0:
+## 7. Marked working graph and genuine full-support holes
 
-[
-oxed{
-	ext{global root-injective bank}
-Longrightarrow
-	ext{same-carrier root-injective private necklaces / parallel ladders}.
+For one retained \((p,t)\), take as working edges only those original
+four-root records in \(\mathcal R^{\rm inj}_{p,t}\). Every anchor and every
+chosen complementary witness root therefore lies in \(A_p\).
+
+As proved in
+\`notes/integrator-root-injective-private-necklace-compatibility.md\`, the
+private-necklace argument already permits its working graph to be a
+non-induced subgraph, while every chord/hole test is made in the full
+ambient \(\Gamma_t\).
+
+The retained-edge ratio is
+\[
+\eta_{p,t}=M^{-o(1)},
+\]
+which is stronger than the explicit fixed-power threshold required there.
+Hence the Jiang--Yepremyan / Janzer extraction runs with the same fixed-power
+slack.
+
+The output consists of exact-length endpoint-private induced necklaces for
+which:
+
+- all graph anchors are actual roots in \(A_p\);
+- all selected complementary witness roots are in \(A_p\);
+- all \(6k\) physical roots are globally \(p\)-injective;
+- every off-cycle cross mark is absent from the **full original** difference
+  support;
+- the original exact scalar \(t\), both translated rosters, and original
+  arithmetic holes are retained.
+
+All later deterministic operations—full transition labels, canonical chain
+selection, and parallel-chain pairing—preserve this same first-prime
+provenance.
+
+## 8. Corrected modular B09 principal graph now applies on the same carrier
+
+On every resulting parallel ladder,
+\[
+\rho_p=1.
+\]
+
+Therefore
+\`notes/integrator-parallel-b09-principal-codegree-inverse.md\`
+legally gives, outside its dimension-two modular rank-one correspondence
+branch,
+\[
+\boxed{
+\text{two-reference principal codegree}\ll_P n
 }
-]
+\tag{13}
+\]
+and, for \(N\) transition-distinct ladder states,
+\[
+\boxed{
+e(G_{p,\rm prin})
+\ll_P
+M^{o(1)}
+\bigl(N^{3/2}n^{1/2}+N\bigr).
+}
+\tag{14}
+\]
 
-The remaining top-ladder obstruction is now genuinely downstream:
+This is now a same-carrier statement; no one-prime congruence has been
+promoted to characteristic zero.
 
-1. **generic modular branch:** insert the principal-graph sparsity (16) into
-   the centered literal one-character Hilbert ledger without committing the
-   false positive-to-signed inference;
-2. **exceptional modular branch:** classify/pay the dimension-two modular
-   rank-one B09 correspondence, potentially using the inherited eight-gap
-   divisor separation or an independent prime;
-3. keep the exact character-synthesis normalization barrier from A1 in
-   force—an abstract level-character tensor product is still normalization
-   sharp.
+## 9. What is closed and what remains
 
-The main scalar eighth remains OPEN.
+The previous localization gate is closed in the long-necklace branch:
+\[
+\boxed{
+\text{bank-equalized root-injective source}
+\Longrightarrow
+\text{root-injective hard dyad}
+\Longrightarrow
+\text{root-injective private necklaces / parallel ladders}.
+}
+\]
+
+The live top-ladder tasks are now downstream:
+
+1. insert the generic principal-graph sparsity (14) into the **centered
+   literal one-character** Hilbert ledger without making the false
+   positive-to-signed inference;
+2. classify/pay the dimension-two **modular** rank-one B09 correspondence,
+   possibly using the inherited eight-gap divisor separation or an
+   independent native prime;
+3. respect A1's character-synthesis barrier: collapsing physical root roles
+   to an abstract exact-level character map loses exactly the desired
+   root-scale \(p^{-1}\).
+
+The unrestricted scalar eighth remains **OPEN**.
