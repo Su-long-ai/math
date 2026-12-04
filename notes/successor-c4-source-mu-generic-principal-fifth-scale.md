@@ -2,7 +2,7 @@
 
 **Branch:** \`research/main-general-induced-necklace-code-budget\`  
 **Date:** 2026-12-04  
-**Status:** PROVED a top-dyad generic-principal counting terminal after importing the latest crossed-source \(\mu\) inversion. The only surviving principal branch is a bounded-degree modular component on which the chosen crossed-principal equation dominates the entire \((M_1,M_2)\) source-coordinate plane.
+**Status:** PROVED only for the explicitly non-dominating projection sector. **Not a closure of the generic double-principal branch.** The later genuine fixture in `successor-c4-double-principal-source-mu-dominance.md` shows that the double-principal locus can project with full tangent rank two to \((M_1,M_2)\); the dominating sector is real and may be generic.
 
 This is a successor of the general-necklace project because the long branch is
 conditional on the paid private-\(C_4\) branch.
@@ -321,3 +321,24 @@ It is the classification/payment of the dominating component:
 
 Any proof of that statement closes the top-dyad private-\(C_4\) principal
 branch.  The generic principal population is already fifth-scale by (11).
+
+
+## 9. Later correction: the dominating sector is genuinely live
+
+Commit \`19d888c55a12263ed8b4a635248f11cbec245222\` gives a genuine
+twelve-root hollow fixture at \(p=41\) on which both crossed B09 holonomies
+are principal and
+\[
+\rank d(F,H_1,H_2)=5,
+\qquad
+\rank d(F,H_1,H_2,M_1,M_2)=7.
+\]
+Therefore the source-\(\mu\) map restricted to the double-principal tangent
+has rank two.
+
+So Sections 3--4 of this note remain a valid **conditional count for
+non-dominating source-\(\mu\) projection components**, but one must not infer
+that most or all principal states lie in that sector.
+
+The current live successor is target-horizontal connector coupling, not a
+source-\(\mu\) curve bound.
