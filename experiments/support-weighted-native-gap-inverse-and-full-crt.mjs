@@ -39,3 +39,25 @@ if(v>D/2n)v-=D;
 ck(v===H.q,'exact CRT has recovered the true hub matching product');
 const output={bank:P,t,rootCount:roots.length,M,data:W.map(([r,w])=>[r,w.q,w.h]),D,decoded:v};
 console.log(JSON.stringify(output,(_,x)=>typeof x==='bigint'?String(x):x));
+
+const hub2=[15n,18n,67n,45n],
+      refs2=[
+        [47n,[26n,52n,50n,33n]],[53n,[83n,171n,170n,209n]],
+        [71n,[115n,232n,499n,513n]],[83n,[12n,186n,48n,185n]],
+        [89n,[93n,211n,116n,215n]],[101n,[21n,268n,721n,733n]]
+      ];
+const all2=[...F,...hub2,...refs2.flatMap(([,w])=>w)];
+ck(all2.length===32&&signed(all2)&&signed(all2.map(x=>x**3n)),'second example old all-roots bank');
+const H2=read(hub2);
+function signAt(xs,r){const ys=xs.map(x=>{let y=mod(x,r);return 2n*y>r?r-y:y;});return !ys.includes(0n)&&distinct(ys);}
+let D2=1n,v2=0n;
+for(const [r,U] of refs2){
+  const pool=[...F,...hub2,...U], W2=read(U);
+  ck(r%3n===2n&&signAt(pool,r)&&signAt(pool.map(x=>x**3n),r),'all 12 true roots also signed-injective in this auxiliary bank');
+  ck(W2.q!==H2.q&&mod(W2.q-H2.q,r)===0n&&mod(H2.q,r)!==0n&&mod(W2.h-H2.h,r)!==0n,'true nonidentical q with different ordinary residue on each clean prime');
+  v2+=D2*mod((W2.q-v2)*inv(D2,r),r);D2*=r;
+}
+const M2=all2.reduce((a,b)=>a>b?a:b);
+if(v2>D2/2n)v2-=D2;
+ck(D2>2n*M2*M2&&v2===H2.q,'all-aux-private CRT uniquely reads the same actual hub');
+console.log(JSON.stringify({allAuxPrivate:true,M2,D2,decoded:v2},(_,x)=>typeof x==='bigint'?String(x):x));
