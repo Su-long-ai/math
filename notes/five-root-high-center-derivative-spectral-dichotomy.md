@@ -1,403 +1,266 @@
-# High-center spectral concentration is exactly heavy-derivative concentration
+# High-center heavy-derivative / two-port spectral comparison — arity correction
 
 **Branch:** \`research/five-root-multiprime-raw-supplier\`  
-**Status:** proved type-correct spectral/arithmetic dichotomy on the high auxiliary-center branch.  The scalar eighth remains OPEN at the eight-divisor elimination / signed lower placement.
+**Status:** **CORRECTED / SUPERSEDES the original version of this note.** The earlier identification of one-port heavy-derivative collisions with the existing CP20 two-port spectral collisions was not type-correct. The pure heavy-derivative arithmetic route remains valid if a common derivative value is supplied independently. Scalar eighth remains OPEN.
 
-This sharpens
-\`five-root-high-center-full-correspondence-routing.md\`.
+## 0. Correction
 
-The key point is that the “heavy derivative” and the legitimate two-port
-arm spectrum are not two different labels.  They are the same
-additive--multiplicative group difference, up to the fixed orientation
-convention.
-
-Therefore the high-center branch has an exact alternative:
-
-* derivative values are dispersed, in which case the genuine
-  \((\xi,\chi)\)-selected center-pair mass is small;
-* or one derivative value is heavy across many centers, in which case any
-  two such centers enter the already-proved C01 **two-center eight-divisor
-  exact parallelogram**.
-
-No new projector and no unit-germ identification is needed for this split.
-
-## 1. One-port label group and heavy derivative
-
-On the synchronized q-side strip, the physical one-port label against a
-center \(e\) is
+The previous version asserted
 \[
-             F_e(R)
-       =
-             \bigl(\zeta_e(R),\nu_e(R)\bigr)
-       \in
-             G_q
-       :=
-             \mathbf F_q\times\mathbf F_q^\times,
-\tag{1}
+\partial_{d_*}F_e(R)=\partial_{d_*}F_f(R)
+\iff
+(Z(W_e),Q(W_e))=(Z(W_f),Q(W_f)).
+\tag{0.1}
 \]
-with group law
+That implication is **not available in the actual polarized two-port carrier**.
+
+The reason is the same arity issue isolated by C08 in
+\`c08-cp94-companion-joint-fourier-arity-no-go.md\`.
+
+A heavy derivative is a derivative of **one physical one-port map**:
 \[
-             (z,u)(z',u')=(z+z',uu').
-\tag{2}
+\partial_{d_*}\ell_e(R)
+=
+\ell_e(R+d_*)\ell_e(R)^{-1},
+\tag{0.2}
+\]
+or, on the other role,
+\[
+\partial_{d_*}\rho_e(R)
+=
+\rho_e(R+d_*)\rho_e(R)^{-1}.
+\tag{0.3}
 \]
 
-Here
-
-* \(\zeta\) is the genuine level-weighted B04 voltage coordinate;
-* \(\nu\) is the genuine physical B09 quotient phase.
-
-For one fixed nonzero canonical strip direction \(d_*\), the heavy
-derivative is, by definition,
+The genuine CP20 two-port half-word uses two independently polarized outer
+records
 \[
- \boxed{
-       \partial_{d_*}F_e(R)
-       =
-       F_e(R+d_*)F_e(R)^{-1}.
- }
-\tag{3}
+R\in L_e,\qquad S\in R_e
+\]
+and has label
+\[
+\mathcal W_e(R,S)
+=
+\ell_e(R)^{\varepsilon_L}
+\rho_e(S)^{\varepsilon_R}.
+\tag{0.4}
 \]
 
-Write
-\[
-             S=R+d_*.
-\]
-Then
-\[
- \partial_{d_*}F_e(R)
- =
- \bigl(
-       \zeta_e(S)-\zeta_e(R),
-       \nu_e(S)\nu_e(R)^{-1}
- \bigr).
-\tag{4}
-\]
+Even when \(S=R+d_*\) as an exact strip translation, (0.4) is **not**
+the one-port derivative (0.2) unless an additional physical intertwining
+theorem identifies the right-port factor with the appropriate translate of
+the left-port factor.
 
-This is exactly the additive--multiplicative relative label carried by the
-two-edge arm joining the two fixed outer records through center \(e\).
+Therefore the earlier spectral equality (0.1), and all conclusions that
+derived a free CP20 collision saving from one-port derivative dispersion,
+are withdrawn.
 
-Depending on the fixed port orientation, the common-boundary convention may
-replace (4) by
+## 1. What remains exactly true
+
+The heavy-derivative arithmetic itself is unchanged.
+
+On the structured synchronized strip, C01/integrator prove the existence of
+
+* two distinct physical centers \(e_0,f\);
+* one fixed nonzero canonical lift direction \(d_*\);
+* one fixed genuine one-port derivative value \(b_*\in G_q\);
+
+with near-linear base sets
 \[
-             (-Z,Q^{-1}),\quad (Z,Q^{-1}),
-             \quad\text{or}\quad(-Z,Q).
+A_{e_0},A_f
 \]
-These are fixed automorphisms/inversions of \(G_q\), independent of \(e\).
-Hence equality is unchanged:
-
+satisfying
 \[
- \boxed{
- \partial_{d_*}F_e(R)
- =
- \partial_{d_*}F_f(R)
- \iff
- (Z(W_e),Q(W_e))
- =
- (Z(W_f),Q(W_f)).
- }
-\tag{5}
+\partial_{d_*}F_{e_0}(R)=b_*
+\quad(R\in A_{e_0}),
+\]
+\[
+\partial_{d_*}F_f(T)=b_*
+\quad(T\in A_f).
+\tag{1.1}
 \]
 
-Thus the high-center joint spectral collision is literally a heavy
-derivative collision.
+This is a deterministic arithmetic statement on actual record pairs. It
+does not require any CP20 spectral interpretation.
 
-## 2. Weighted derivative classes
+## 2. The two-center eight-divisor route remains valid
 
-Fix one ordered outer pair
-\[
-                         (R,S=R+d_*)
-\]
-and one of the finitely many common-boundary / port refinements from the
-high-center attachment theorem.
+C01 checkpoint
+\`c01-two-center-eight-divisor-heavy-derivative.md\`
+starts from exactly (1.1), plus the small-difference property of the
+canonical CRT carrier.
 
-Let
-\[
-                         \mathcal C
-\]
-be the physical centers attached to this outer pair.  Give center \(e\)
-its genuine nonnegative arm weight
-\[
-                         w_e.
-\]
-Put
-\[
-                         A=\sum_{e\in\mathcal C}w_e.
-\tag{6}
-\]
+It produces
 
-For \(b\in G_q\), define
-\[
- \mathcal C_b
- =
- \{e\in\mathcal C:
-       \partial_{d_*}F_e(R)=b\},
-\qquad
- A_b
- =
- \sum_{e\in\mathcal C_b}w_e .
-\tag{7}
-\]
+* one exact translation \(v\);
+* a near-linear family of root-private score parallelograms
+  \[
+  R,\ R+d_*,\ R+v,\ R+v+d_*;
+  \]
+* the same derivative value \(b_*\) on the two horizontal edges;
+* eight literal divisor coordinates
+  \[
+  \{\sigma_r,\tau_r:r\in\{0,U,V,U+V\}\};
+  \]
+* one fixed polynomial-height mask \(\mathfrak M\) such that outside
+  \(\mathfrak M\) those eight divisor coordinates have pairwise disjoint
+  prime support.
 
-By (5), the weighted center-pair mass satisfying the legitimate
-two-port additive and multiplicative equality is exactly
-\[
- \boxed{
-             \mathcal E_{\rm spec}
-       =
-             \sum_{b\in G_q} A_b^2
- }
-\tag{8}
-\]
-including the center diagonal, and
-\[
-             \mathcal E_{\rm spec}^{\rm off}
-       =
-             \sum_b A_b^2-\sum_e w_e^2
-\tag{9}
-\]
-off the diagonal.
+This arithmetic P0 is unaffected by the operator-typing correction.
 
-Equation (8) is not an auxiliary energy.  Finite-group Plancherel rewrites
-it using exactly the already-existing physical voltage frequency and the
-single B09 character.
+Hence:
 
-## 3. Spectral-dispersion alternative
-
-Fix a small constant \(\eta>0\).
-
-If
 \[
-                         \max_b A_b
-          \le
-                         K^{-\eta}A,
-\tag{10}
-\]
-where \(K\) is the ambient synchronized-book scale, then
-\[
- \boxed{
- \mathcal E_{\rm spec}
- \le
- K^{-\eta} A^2.
- }
-\tag{11}
+\boxed{
+\text{common heavy one-port derivative on two centers}
+\Longrightarrow
+\text{eight-divisor exact arithmetic normal form}.
+}
+\tag{2.1}
 \]
 
-Indeed
+What is withdrawn is only the claim that **large CP20 two-port spectral
+collision mass automatically supplies the hypothesis on the left of
+(2.1)**.
+
+## 3. Why the fixed outer pair does not repair the arity by itself
+
+In the high-center attachment branch one fixes an ordered outer pair
 \[
- \sum_b A_b^2
- \le
- (\max_b A_b)\sum_bA_b.
+(R,S)
 \]
+and varies the center \(e\).
 
-So on this branch the genuine same-frequency two-port collision mass has a
-fixed-power saving relative to the fully coherent center-pair reservoir
-\(A^2\).
-
-No assumption about Sidon behaviour of an abstract \((Z,Q)\)-set is needed;
-(11) is the direct weighted statement in the physical derivative classes.
-
-## 4. Spectral concentration produces many centers with one fixed derivative
-
-Suppose (10) fails.  Then there is a
+The fact that \(R,S\) are both genuine physical records does not turn
 \[
-                         b_*\in G_q
+\ell_e(R),\ \rho_e(S)
 \]
-with
-\[
- \boxed{
-                         A_{b_*}
-       >
-                         K^{-\eta}A.
- }
-\tag{12}
-\]
+into two evaluations of the same one-port function.
 
-After the ordinary dyadic localization of center-arm weights, (12) gives a
-power-sized set of distinct physical centers
+The deterministic port polarization remains part of the scalar carrier:
+one outer record is used on the left port and the other on the right port.
+
+Thus a two-port arm label
 \[
-                         e
+(Z(W_e),Q(W_e))
+\]
+is a relative label of the **two-port product**
+\[
+\ell_e(R)^{\varepsilon_L}\rho_e(S)^{\varepsilon_R},
+\]
+not a derivative of \(\ell_e\) or \(\rho_e\) alone.
+
+This distinction is structural, not a sign convention.
+
+## 4. Legal ways to reconnect the two objects
+
+The heavy-derivative arithmetic can enter the actual CP20 spectrum only
+after proving one of the following type-correct interfaces.
+
+### A. Actual right-neighbor synchronization
+
+Produce real two-port walk pairs
+\[
+(R,e,S),\qquad(R+d_L,e,S+d_R)
 \]
 for which
 \[
- \boxed{
-             \partial_{d_*}F_e(R)=b_*.
- }
-\tag{13}
+\partial_{d_L}\ell_e(R)
+\quad\text{and}\quad
+\partial_{d_R}\rho_e(S)
 \]
+are the two genuine factors of the same physical walk derivative.
 
-Every center retained in the **heavy-derivative** attachment set comes from
-a genuine heavy derivative carrier: for its derivative value \(b_e\), the
-base set
+This is the CP92-style route.
+
+### B. Bounded-copy intertwiner
+
+Prove a physical bounded-fibre map from the heavy one-port pair to an
+actual independent opposite-port pair, with original reciprocal-row
+weights preserved.
+
+### C. Companion-complete concentration
+
+Inside one heavy first-port fibre, if the alternate same-pair derivative
 \[
- A_e
- =
- \{T:
-       \partial_{d_*}F_e(T)=b_e\}
+\partial_d\rho_e(R)
 \]
-has the near-linear size supplied by the heavy-derivative inverse, after the
-same subpower/dyadic refinements.
+concentrates on one value, the pair is companion-complete and the existing
+two-record characteristic-zero curve machinery applies arithmetically.
+No spectral placement is needed.
 
-Thus for any two distinct centers
-\[
-                         e_0,f\in\mathcal C_{b_*}
-\]
-we have two power-large genuine base sets
-\[
-                         A_{e_0},A_f
-\]
-with the **same** fixed derivative value
-\[
-                         b_*.
-\tag{14}
-\]
+### D. Pure arithmetic elimination
 
-This is exactly the hypothesis of C01 checkpoint
-\`c01-two-center-eight-divisor-heavy-derivative.md\`.
+Ignore CP20 and attack the one-port heavy derivative directly in the
+four-/eight-divisor normal form.  This remains completely legal.
 
-## 5. Invoke the two-center exact score parallelogram
+## 5. Relation to the high-center full-correspondence routing
 
-C01 proves that from (14), together with the small-difference property of
-the physical canonical CRT carrier, one obtains
+The preceding note
+\`five-root-high-center-full-correspondence-routing.md\`
+remains valid:
 
-* one fixed nonzero canonical direction \(d_*\);
-* one exact translation \(v\);
-* a near-linear family of base records \(T\);
+* one prescribed full exact two-edge B04 correspondence has only
+  \(M^{o(1)}\) physical path realizations;
+* therefore a polynomial fixed-outer high-center book is automatically
+  full-correspondence rainbow;
+* the crude generic four-edge \(\beta\mu^3\) closing bound is too weak by
+  one center-load factor.
 
-such that
-\[
- T,\quad T+d_*,\quad T+v,\quad T+v+d_*
-\tag{15}
-\]
-are four genuine root-private strip records and
-\[
- \boxed{
- \partial_{d_*}F_{e_0}(T)
- =
- \partial_{d_*}F_f(T+v)
- =
- b_*.
- }
-\tag{16}
-\]
+The present correction only says that the one-port heavy derivative cannot
+be used as the missing CP20 arm spectral coordinate for free.
 
-Their upper exact pair scores are
-\[
-                         S,\ S+U,\ S+V,\ S+U+V,
-\tag{17}
-\]
-with four distinct q-columns.
+## 6. Correct high-center frontier
 
-After depressing the cubic, the four records yield eight literal divisor
-coordinates
-\[
- \boxed{
- \{\sigma_r,\tau_r:
-       r\in\{0,U,V,U+V\}\}.
- }
-\tag{18}
-\]
-
-Every pairwise gcd among the eight coordinates is supported on one fixed
-nonzero polynomial-height mask
-\[
-                         \mathfrak M.
-\]
-Consequently, outside the prime support of \(\mathfrak M\),
-
-\[
- \boxed{
- \text{the eight divisor coordinates have pairwise disjoint prime support.}
- }
-\tag{19}
-\]
-
-The two equations (16) remain genuine bounded-degree equations in those
-eight divisor coordinates and their square-root signs.
-
-Thus a high-center spectral concentration is not an unstructured
-near-Sidon exception.  It is forced into the strongest currently known
-eight-divisor arithmetic normal form.
-
-## 6. Exact high-center dichotomy
-
-Combining §§3--5 gives:
+The legal routing is now
 
 \[
 \boxed{
-\begin{array}{c}
-\text{fixed-outer high-center carrier}\\
-\Downarrow\\[1mm]
-\text{derivative-dispersed}
-\quad\text{or}\quad
-\text{derivative-concentrated}\\
-\Downarrow\hspace{28mm}\Downarrow\\
-\mathcal E_{\rm spec}
-\le K^{-\eta}A^2
-\quad
-\text{two-center eight-divisor exact parallelogram}.
-\end{array}
+\text{high center load}
+\Longrightarrow
+\begin{cases}
+\text{full-correspondence-rainbow two-port book},\\
+\text{and independently a one-port heavy-derivative arithmetic carrier.}
+\end{cases}
 }
-\tag{20}
+\tag{6.1}
 \]
 
-This split uses only the genuine physical
-\[
-                         (\xi,\chi)
-\]
-spectrum already present in the scalar operator.
+These two structures coexist on the same synchronized input, but they are
+not yet identified operator-theoretically.
 
-There is no second character, no synthetic native-score projector, and no
-new return-germ Fourier variable.
-
-## 7. Relation to the full-correspondence rainbow
-
-The preceding checkpoint proves that the same high-center family is
-full-correspondence rainbow up to subpower fibres.
-
-Equation (20) is stronger for spectral placement.
-
-* Full-correspondence rainbow says concentration cannot be explained by
-  repeatedly using one exact B04 correspondence.
-* The present theorem says concentration in the **actual scalar spectral
-  selector** forces equality of the heavy derivative and therefore enters
-  the two-center eight-divisor arithmetic system.
-
-So the unit-germ merge problem is no longer the first branch to attack when
-the legitimate spectral collision is large.
-
-It remains relevant only after one has chosen to study the eight-divisor
-system through exact return germs.
-
-## 8. What remains open
-
-The dispersed side of (20) gives a genuine power saving **if the signed
-scalar lower has already been placed in the same character/voltage
-collision object**.  The global signed-lower transfer remains the operator
-normalization frontier identified on main.
-
-The concentrated side is now an arithmetic problem:
-
-> eliminate or classify a power-rich family in the eight-divisor normal
-> form (18)--(19) satisfying the two fixed derivative equations (16).
-
-Acceptable terminal outcomes are exactly those already listed by C01:
-
-1. a derivative numerator forces one outside-mask prime into two divisor
-   codes, contradicting (19);
-2. only reflection/backtrack/score-swap factors survive and are paid;
-3. a bounded-degree characteristic-zero carrier survives and is sent to the
-   cross-prime/terminal-curve ledger;
-4. an explicit genuine eight-divisor symmetry remains, becoming the true
-   new obstruction.
-
-Thus the generic p-score-unit supplier has been reduced one step further:
+The live bridge is precisely:
 
 \[
 \boxed{
-\text{five-root paid}
-\quad\text{or}\quad
-\text{spectrally dispersed}
-\quad\text{or}\quad
-\text{eight-divisor arithmetic structured}.
+\text{one-port heavy derivative}
+\longrightarrow
+\text{actual opposite-port / two-port walk derivative}
 }
-\tag{21}
+\tag{6.2}
 \]
+
+with bounded copy norm and original weights.
+
+Failing such a bridge, continue the heavy derivative through the
+eight-divisor arithmetic elimination rather than claiming a spectral
+saving.
+
+## 7. Durable verdict
+
+**RETRACTED**
+
+* one-port derivative equality \(\iff\) CP20 two-port label equality;
+* derivative dispersion \(\Rightarrow\) free same-frequency CP20 saving;
+* CP20 spectral concentration \(\Rightarrow\) two-center eight-divisor
+  carrier without an intertwiner.
+
+**SURVIVES**
+
+* the one-port heavy derivative theorem itself;
+* the two-center common-\(b_*\) arithmetic synchronization;
+* the eight-divisor outside-mask disjoint-prime normal form;
+* the full-correspondence-rainbow high-center theorem;
+* CP92 / bounded-copy / companion-complete routes as type-correct bridges.
+
+The next work must keep this arity distinction explicit.
