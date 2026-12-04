@@ -206,6 +206,37 @@ petals, and heights \(M\asymp n^4\) and \(n^3\),
 respectively. The marked roster of one prefix has order
 \(n/\log n\), not scalar-eight excess.
 
+## 4. Uniformly sparse low-degree hits at the *other* actual primes
+
+The same degree arguments work over the algebraic closure of
+every sufficiently large observing field. In the first case
+\(Q_2\) and \(Q_1-Q_2^2/9\) still have coprime degrees \(4,7\);
+in the second, \(Q_2\) and \(Q_1-Q_2^3/48\) still have coprime
+degrees \(2,5\). Hence the corresponding plane image degrees
+are still eight and six, respectively. This does not use
+rational reconstruction from one mark. A nonzero native
+polynomial of degree \(D<8\) or \(D<6\), respectively, pulled
+back along the parametrization, is a nonzero one-variable
+polynomial of degree at most \(8D\) or \(6D\). Because the
+actual parameter interval has length \(O(p)\) for every
+original observing \(p\), each field root allows only \(O(1)\)
+actual selected recipients. Thus **any first-pivot-adaptive
+native conic** hits only \(O(1)\) of the real petals at its
+own measuring mark, even among recipients carrying their
+own different nonnative primes. A subpower-size native curve
+menu of the indicated degrees has hit fraction \(O(L/W)\)
+on the unit-weight roster of size \(W\asymp n/\log n\).
+
+In the Mahler case the relative ratio image likewise stays
+a plane cubic over the measuring prime, by the coprime
+degrees of \(S_2,S_3\). The dead denominator
+\(m^4-m_0^4\) has only \(O(1)\) parameter residues and can be
+separately excluded. A native affine or conic ratio menu has
+only divisor-scale hits. This reinforces the purely
+source/mark obstruction, not an assertion about the
+untrimmed critical-height scalar problem. Both preceding
+arithmetic caveats continue to apply.
+
 ## Regression
 
 Run `python3 -B experiments/verify_native_polynomial_petals.py`.
