@@ -64,7 +64,7 @@ def reconstruct_first_two(e,i,raw,h,Pbank):
                     if obs==h:
                         ans.add((c,d,q))
     return ans
-def check(R,p,P,q,cancel):
+def check(R,p,P,q,cancel,exact_product=False):
     e,i,c,d=R
     raw=sum(R,())
     assert len(raw)==len(set(raw))==8
@@ -82,19 +82,47 @@ def check(R,p,P,q,cancel):
     Hup=F(de*r,j-r)-t*(F(k,j-k)+F(r,r-s))
     H=Hup+F(de*k,k-s)
     assert -v(Hup,q)==v(j-r,q)
-    assert (H==0)==cancel
     if cancel:
+        assert v(H,q) is None or v(H,q)>=0
         assert (k-s)%q==0 and (j*k-r*s)%q**2==0
         A,B=(r-j)//q,(s-k)//q
-        assert (k*A+j*B) and (k*A+j*B)%q==0 and j*k==r*s
+        assert (k*A+j*B) and (k*A+j*B)%q==0
+        assert (j*k==r*s)==exact_product
     else:
-        assert v(H,q)<0
+        assert H and v(H,q)<0
     Pbank=[p for p in range(5,180) if prime(p)]
     decoded=reconstruct_first_two(e,i,raw,Hup,Pbank)
     assert (c,d,q) in decoded, decoded
     print(t,(p,P,q),Hup,H,(v(V,p),v(V,P)),sorted(decoded))
 check(((225,465),(33,447),(51,24),(10,19)),1223,353,89,False)
-check(((136,148),(164,199),(208,173),(179,167)),227,19717,47,True)
+check(((136,148),(164,199),(208,173),(179,167)),227,19717,47,True,exact_product=True)
+check(((10,188),(28,147),(40,103),(135,1)),257,1114943,23,True)
+
+# A true nonzero square-contact row can use the curve receiver, but a
+# deliberately tangent curve through the same row pair does not identify q.
+j,k,r,s,q=-178,-119,-63,134,23
+assert (j-r)%q==0 and (j-r)  # off-curve polynomial F=x-r
+a,b=(r-j)//q,(s-k)//q
+assert a==5 and b==11
+assert b*(r-j)-a*(s-k)==0  # through both: non-tangent line
+W=j*b+k*a
+assert W==-2553 and W%q==0
+T=k*(r-j)+j*(s-k)
+Ftan=lambda x,y:(r-j)**2*(k*(x-j)+j*(y-k))-T*(x-j)**2
+assert T and Ftan(j,k)==Ftan(r,s)==0
+dx,dy=(r-j)**2*k,(r-j)**2*j
+assert j*dx-k*dy==0  # tangent; W identically zero at first point only
+
+# The very same scalar witness also permits the alternative own-ordinary marks.
+e,i,c,d=(10,188),(28,147),(40,103),(135,1)
+clean(e+i+c+d,59,range(4));clean(e+i+c+d,197,range(4,8))
+assert (j-k)%59==(r-s)%197==0
+t=score(e)-score(i)
+de=score(e)-score(c)
+H=de*(F(r,j-r)+F(k,k-s))-t*(F(k,j-k)+F(r,r-s))
+assert H==F(311463750528,127853) and v(H,23)==0
+assert v(H,59)==v(H,197)==-1
+print("True nonzero square-product branch and real curve receiver:",t,W,T,H)
 
 # Exact tangent form is independent of the auxiliary denominator (small broad grid).
 cnt=0
