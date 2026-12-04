@@ -450,3 +450,288 @@ near-extremizer classification** with all original weights and projection
 order intact.
 
 The unrestricted scalar eighth remains OPEN.
+
+
+---
+
+## 8. Near-ceiling \(S_4\) forces a near-rank-one physical port
+
+There is a second exact stability statement which does not inspect the
+individual trace phases.
+
+Let \(A\) be any finite matrix, let its singular values be
+\[
+\sigma_1\ge\sigma_2\ge\cdots\ge0,
+\]
+and put
+\[
+H=\|A\|_{HS}^2=\sum_i\sigma_i^2,
+\qquad
+F=\|A\|_{S_4}^4=\sum_i\sigma_i^4.
+\tag{28}
+\]
+
+Then
+\[
+\boxed{
+H^2-F
+=
+2\sum_{i<j}\sigma_i^2\sigma_j^2.
+}
+\tag{29}
+\]
+
+By Cauchy--Binet, the right side is also exactly twice the total squared
+\(2\times2\) minor energy:
+\[
+\boxed{
+H^2-F
+=
+2\sum_{\substack{I,J\\|I|=|J|=2}}
+|\det A_{I,J}|^2.
+}
+\tag{30}
+\]
+
+Suppose
+\[
+F\ge(1-\eta)H^2.
+\tag{31}
+\]
+Since
+\[
+F
+=
+\sum_i\sigma_i^4
+\le
+\sigma_1^2\sum_i\sigma_i^2
+=
+\sigma_1^2H,
+\]
+we obtain
+\[
+\boxed{
+\sigma_1^2\ge(1-\eta)H.
+}
+\tag{32}
+\]
+
+Therefore the best rank-one approximation \(A_1\) satisfies
+\[
+\boxed{
+\|A-A_1\|_{HS}^2
+=
+H-\sigma_1^2
+\le
+\eta H.
+}
+\tag{33}
+\]
+
+At the same time,
+\[
+\boxed{
+\sum_{|I|=|J|=2}
+|\det A_{I,J}|^2
+\le
+\frac{\eta}{2}H^2.
+}
+\tag{34}
+\]
+
+Apply this to one physical port matrix \(X_\omega\).  Its phase-blind
+Hilbert--Schmidt theorem gives
+\[
+\|X_\omega\|_{HS}^4\le U.
+\tag{35}
+\]
+If
+\[
+x_\omega
+=
+\frac{\|X_\omega\|_{S_4}^4}{U}
+\ge1-\eta,
+\tag{36}
+\]
+then
+\[
+(1-\eta)U
+\le
+\|X_\omega\|_{S_4}^4
+\le
+\|X_\omega\|_{HS}^4
+\le U.
+\tag{37}
+\]
+
+Thus the Hilbert--Schmidt ceiling itself is also saturated, and
+\[
+\frac{\|X_\omega\|_{S_4}^4}
+{\|X_\omega\|_{HS}^4}
+\ge1-\eta.
+\]
+Equations (32)--(34) apply.  The identical conclusion holds for
+\(Y_\omega\).
+
+So a frequency where \(x_\omega,y_\omega\) are both near one is not merely
+a large fourth-moment frequency:
+
+\[
+\boxed{
+\text{both genuine physical port matrices are simultaneously near rank one.}
+}
+\tag{38}
+\]
+
+The statement keeps the full center record as the matrix coordinate; no
+flattening to gap counts is used.
+
+### A large simultaneous near-rank-one set under near saturation
+
+Under (16), let
+\[
+\tau=\sqrt{\varepsilon}.
+\]
+On the set \(x<1-\tau\),
+\[
+x(1-x)\ge\tau x,
+\]
+so by (20),
+\[
+\left\langle
+x\,1_{\{x<1-\tau\}}
+\right\rangle
+\le
+\frac{2\varepsilon\mu}{\tau}
+=
+2\sqrt{\varepsilon}\,\mu.
+\tag{39}
+\]
+The same bound holds for \(y\).
+
+Hence the product mass outside
+\[
+\Omega_{\rm r1}
+=
+\{\omega:x_\omega\ge1-\sqrt\varepsilon,\
+y_\omega\ge1-\sqrt\varepsilon\}
+\tag{40}
+\]
+is at most
+\[
+4\sqrt\varepsilon\,\mu.
+\]
+Using (16),
+\[
+\boxed{
+\frac{|\Omega_{\rm r1}|}{P}
+\ge
+(1-\varepsilon-4\sqrt\varepsilon)\mu
+}
+\tag{41}
+\]
+whenever the right side is positive.
+
+Every mode in \(\Omega_{\rm r1}\) makes both ports
+\(O(\sqrt\varepsilon)\)-close to rank one in relative Hilbert--Schmidt
+energy and makes their total \(2\times2\) minor energies
+\(O(\sqrt\varepsilon)\) of the Hilbert--Schmidt-square ceiling.
+
+This is the precise matrix stability form of the obstruction.
+
+---
+
+## 9. The coordinate axes are too small to host a polynomial critical set
+
+The common native spectrum has
+\[
+P=p(p-1)
+\]
+modes.
+
+The union of the two one-coordinate axes
+\[
+\mathcal A
+=
+\{(\xi,\chi):\xi=0\}
+\cup
+\{(\xi,\chi):\chi=\mathbf1\}
+\tag{42}
+\]
+has at most
+\[
+(p-1)+p
+<
+2p
+\]
+modes.  Therefore
+\[
+\boxed{
+\frac{|\mathcal A|}{P}
+<
+\frac{2}{p-1}.
+}
+\tag{43}
+\]
+
+Consequently the simultaneous near-rank-one set from (41) contains a
+genuinely double-nontrivial subset
+\[
+\Omega_{\rm mix}
+=
+\Omega_{\rm r1}
+\cap
+\{\xi\ne0,\ \chi\ne\mathbf1\}
+\]
+of density
+\[
+\boxed{
+\frac{|\Omega_{\rm mix}|}{P}
+\ge
+(1-\varepsilon-4\sqrt\varepsilon)\mu
+-\frac{2}{p-1}.
+}
+\tag{44}
+\]
+
+In particular, whenever
+\[
+\mu p\to\infty
+\tag{45}
+\]
+at a polynomial rate, a near-critical same-frequency obstruction cannot
+hide on the additive-zero or principal-character axes.  A polynomial
+fraction of the obstruction consists of modes satisfying simultaneously
+\[
+\boxed{
+\xi\ne0,\qquad \chi\ne\mathbf1,
+}
+\tag{46}
+\]
+and on those same modes both physical ports are near rank one.
+
+This is exactly the spectral type isolated independently by the current
+double-nontrivial inclusion--exclusion checkpoint.  It also explains why
+paying only the joint trivial mode is not the final issue: the two axes are
+small enough to discard only after their normalization is accounted for,
+while any polynomial critical bad set must extend into the genuinely mixed
+spectrum.
+
+### Guardrail
+
+Equation (44) is a **cardinality/stability** theorem, not yet an operator
+upper.  At the historical sparse-prime scale \(p=n^{2+o(1)}\), the completed
+reverse-mixed B09 correlation theorem has the same exponent as the
+phase-blind port norm on \(p\times p\) shores, so mere membership in
+\(\Omega_{\rm mix}\) does not by itself close the old C08 branch.
+
+What (44) adds is sharper:
+
+> any near-critical failure must produce polynomially many
+> double-nontrivial modes on which two synchronized physical port matrices
+> are simultaneously almost rank one.
+
+The next strict theorem should therefore classify simultaneous
+near-rank-one mixed B09/voltage matrices, rather than prove another averaged
+one-port estimate.  The already-proved cyclic modular rank-one escape is a
+natural candidate normal form for the exact-rank-one limit.
