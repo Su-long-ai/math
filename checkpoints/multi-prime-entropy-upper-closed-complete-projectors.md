@@ -354,3 +354,31 @@ The radix is (O_k(log M)), so the packed observable is not a fixed
 bounded-degree B09 rational function.  This removes a representation-level
 multi-character objection but does not supply the remaining positive-to-
 signed observable transfer.
+
+
+### 9.1 Shortest single-character packing
+
+A further refinement restores the original (k+1) projector labels while
+keeping one ordinary Haar character.  Choose deterministic auxiliary tag
+primes (pi_j) larger than every physical (|N_{lambda_j}|), and encode
+the sign of each projector in the exponent of its own tag prime.  The
+positive packed observable
+[
+mathfrak T_k(E,F)
+=
+prod_{j=0}^{k}
+ |N_{lambda_j}(E,F)|^{R^j}
+ pi_j^{{f1}_{N_{lambda_j}(E,F)<0}}
+]
+has the property that one-character Haar survival recovers both
+
+- coordinatewise full valuation balance by radix uniqueness, and
+- coordinatewise sign balance from the distinct tag primes.
+
+Thus one gets the signed projector product identity at all (k+1) labels,
+hence the same degree-(k) interpolation and the same original-weight
+moment bound.  See the refinement in
+`notes/support-single-character-complete-projector-radix-haar.md`.
+
+So the strongest full-valuation interface now needs only (k+1) complete
+projectors and one ordinary rational Haar character.
