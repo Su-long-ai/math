@@ -1,5 +1,13 @@
 # STATUS
 
+**Main-integrator update, 2026-12-04 08:xx UTC+8 — unrestricted scalar eighth remains OPEN.** The long-necklace full-moment branch now has a genuine multi-center bridge back to the original scalar weights. For any bounded consecutive cubic-increment word (D_0,dots,D_{m-1}), with partial sums (p_j), the number of actual full ((1,2,3))-transition label subwords is
+[
+ll M^{o(1)}
+min_{a<b, p_a
+e p_b} R_{p_b-p_a}.
+]
+Thus polynomially broad exact label support forces **every** difference of distinct partial sums into the corresponding original high-(R) superlevel. For three consecutive transitions, either a proper partial-sum collision gives an explicit short cubic return, or the four partial sums form an original scalar (K_4) with all six pairwise differences high. This is the first exact A2 full-label (	o) A1 six-scalar bridge. It does **not** turn the long induced hole into a genuine private (C_4): the local fourth corner is still absent, so the next theorem must use alternate representations / hollow transfer rather than relabel the clique as a switchable rectangle. See [integrator full-label block high-(R) clique](notes/integrator-full-label-block-high-r-clique.md); finite regression checks 128,290 nonzero three-step increment words.
+
 **Main-integrator refresh, 2026-12-04 03:xx UTC+8 — unrestricted scalar eighth remains OPEN.** The historical large-first-prime cross-row coherence obstruction is now **paid**. On the full-frequency C01 Gram relation, after fixing one physical input state, all row differences and all Mellin scalings together satisfy
 \[
 T(U_1)=T(V_1)=C,\qquad \Phi(U_1)\Phi(V_1)=K.
