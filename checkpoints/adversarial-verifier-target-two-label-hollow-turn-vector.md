@@ -377,3 +377,57 @@ The live task is:
 > prove a target-scale operator upper for the genuine two-label hollow-turn vector (z_t), retaining the original row/scalar normalization, or show that excessive norm concentration in these local cells forces a paid short carrier / exact algebraic inverse.
 
 This is a much smaller local two-center problem.
+
+
+---
+
+## 10. Exact label-pair support is also target-scale
+
+For one exact label pair (Lambda), the two-label decoder gives at most
+[
+F=M^{o(1)}
+]
+physical hollow turns.
+
+Every occurrence amplitude in (y) satisfies
+[
+0<y(T)=m(q(T))^{-1/2}le1.
+]
+
+Therefore
+[
+z_t(Lambda)
+=
+sum_{T:Lambda(T)=Lambda}y(T)
+le
+F,
+]
+so
+[
+oxed{
+|z_t|_infty
+le
+M^{o(1)}.
+}
+	ag{14}
+]
+
+Combining with
+[
+|z_t|_2^2
+ge
+M^{-o(1)}d^2,
+]
+we obtain
+[
+oxed{
+|operatorname{supp}z_t|
+ge
+M^{-o(1)}d^2.
+}
+	ag{15}
+]
+
+Thus every fixed hard scalar on the long branch carries at least target-scale many distinct exact two-label hollow-turn cells.
+
+The residual is not a high-multiplicity concentration on a short exact label menu.
