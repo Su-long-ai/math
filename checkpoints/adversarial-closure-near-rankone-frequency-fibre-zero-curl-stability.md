@@ -333,10 +333,10 @@ Therefore (9) implies
 
 So a repeated near-rank-one frequency fibre forces two independent pieces of structure:
 
-1. most weighted rectangle mass has additive curl zero;
+1. most weighted rectangle mass has **B04-voltage** additive curl zero;
 2. the physical amplitude cross-products are almost balanced.
 
-The first is the heavy-strip input; the second prevents the conclusion from being created purely by wildly unequal row weights.
+The first is a genuine spectral physical carrier, but it is **not yet** the frozen CRT integer-score zero-curl input of the heavy-strip inverse. The second prevents the conclusion from being created purely by wildly unequal row weights.
 
 ---
 
@@ -527,25 +527,38 @@ This limitation is structural, not a proof artifact.
 
 ---
 
-## 8. Relation to the zero-curl heavy-strip inverse
+## 8. Coordinate-typing gate before any heavy-strip use
 
 When (14) makes the nonzero-curl four-amplitude mass power-small, the remaining physical rectangle source has
 
 \[
-z_R=0
+z_R=\Delta\zeta_{\rm B04}=0
 \]
 
 on a fixed-power weighted share.
 
-This is precisely the additive zero-curl input used by the deterministic heavy-strip inverse.
+This is the curl of the **B04 graph/voltage coordinate** in the mixed spectral matrix.
 
-What still has to be checked in a full splice is that:
+The deterministic heavy-strip inverse instead starts from the alternating curl of frozen CRT integer binary-score lifts \(s_{ij}\).
 
-1. the matrix rectangle weight \(x_Ry_R\) matches or dominates the positive zero-curl weight required by the frozen CRT array;
-2. endpoint conflicts and q-native/private masks are retained;
-3. the selected \(\chi_*\) and additive-frequency fibre are chosen before the heavy-strip deterministic extraction.
+The existing strip-to-two-port theorem explicitly warns that
 
-Those are now normalization/provenance checks, not a missing spectral inequality.
+\[
+\text{zero CRT integer curl}
+\not\Rightarrow
+\text{zero B04 word voltage}.
+\]
+
+No reverse implication has been established.
+
+Therefore a full splice still requires, before any weight comparison:
+
+1. a same-atom identity/inverse relating B04-voltage curl to CRT score-lift curl, **or** a direct inverse theorem for B04-voltage-zero rectangles;
+2. only after that, comparison of the four-amplitude weight \(x_Ry_R\) with the positive source weight;
+3. retention of endpoint conflicts and native/private masks;
+4. correct proof order for the selected \(\chi_*\) and additive-frequency fibre.
+
+The spectral inequality itself is proved; the remaining obstruction is now a coordinate/provenance theorem, not merely normalization.
 
 ---
 
@@ -577,6 +590,6 @@ For a common mode set of density \(d\),
 
 **LIVE P0**
 
-Bridge the matrix four-amplitude measure to the actual zero-curl scalar/CRT source, and handle the intermediate non-near-extremal same-frequency regime where the port matrices are large but not close to rank one.
+Resolve the B04-voltage-curl versus CRT-score-curl typing gate (or prove a direct B04-voltage-zero inverse), then bridge the four-amplitude measure to the corresponding positive source. Separately handle the intermediate non-near-extremal same-frequency regime where the port matrices are large but not close to rank one.
 
 The unrestricted scalar eighth remains OPEN.
