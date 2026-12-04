@@ -371,3 +371,73 @@ Longrightarrow
 The exact missing normalization variable is the **outer/chain copy load over a physical B09 edge**.
 
 This is the current placement gate.
+
+
+---
+
+## 10. Scope correction after the fixed-word chain-fibre audit
+
+The generic copy warning above is real, but on the **specific canonical fixed-cubic-word carrier currently used by main**, the state-copy half of the gate is already paid.
+
+Fix the bounded cubic increment word
+[
+mathbf D=(D_0,ldots,D_{m-1})
+]
+and the canonical one-chain representative for each realized full-label word.
+
+At position (j), a physical witness chord (c_j) has exact score
+[
+d(c_j)=d_0+p_j,
+qquad
+p_j=sum_{a<j}D_a.
+]
+Therefore fixing (c_j) fixes the initial score
+[
+d_0=d(c_j)-p_j.
+]
+
+Main proves that one fixed initial score supports at most
+[
+L^{m+1}=M^{o(1)}
+]
+selected chains, because every position then has a prescribed nonzero cubic score and each such score row has only (L=M^{o(1)}) physical chord lifts.
+
+Hence, after also paying the bounded position/orientation menu,
+[
+oxed{
+#{	ext{canonical selected chain-context copies over one physical chord}}
+le M^{o(1)}.
+}
+	ag{20}
+]
+
+Consequently the decorated version of the score-balanced support theorem remains
+[
+oxed{
+M^{o(1)}n^6
+}
+]
+on the canonical selected fixed-word carrier. There is no additional polynomial copy loss there.
+
+So the current main placement problem is sharper than Sections 3--8 suggested:
+
+[
+oxed{
+	ext{copy load on canonical selected support: PAID;}
+qquad
+	ext{original weighted mass surviving canonical selection: OPEN.}
+}
+	ag{21}
+]
+
+The unresolved issue is precisely the existing weighted gate:
+broad unweighted full-label support and (K^{2-o(1)}) good canonical pairs do not imply that a power fraction of the original positive/reciprocal-row mass lands on those selected pairs.
+
+If one avoids canonical selection in order to preserve all original multiplicity, then the generic copy-vs-weight warning from Sections 3--8 becomes active again.
+
+Thus the exact dichotomy is:
+
+1. **canonical selected carrier:** low copy is proved, but prove a weighted lower/transfer;
+2. **uncollapsed original carrier:** weight is retained, but pay/square-sum the context copy before applying the chord-level (n^6) bound.
+
+This scope correction should be used in place of any statement that copy multiplicity is still an independent obstruction on the canonical selected branch.
