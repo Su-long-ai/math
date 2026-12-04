@@ -77,25 +77,45 @@ let
 be the exact full-label support from
 notes/integrator-parallel-full-label-common-level-bundles.md.
 
-For every exact full-label word choose the already-defined canonical actual
-endpoint-private witness chain
+For every exact full-label word choose one of its already-existing canonical
+actual private startups, including
+
+* the endpoint-private witness chain
+  \[
+  \mathcal C
+  =
+  ((u_0,v_0),\ldots,(u_3,v_3));
+  \]
+* the five physical shore roots which realize the fixed cubic word
+  \(\mathbf D\).
+
+This is only a bounded canonical refinement: the top-support theorem already
+records that the shore-root lift and all role choices have subpower
+multiplicity.
+
+Let
 
 \[
-\mathcal C
-=
-((u_0,v_0),\ldots,(u_3,v_3)).
+\operatorname{Root}_\star(\mathcal C)
 \]
 
-Every selected chain contains exactly eight pairwise distinct physical roots:
+be the set of **all distinct physical roots needed by that startup**, shore
+roots and witness roots together.  Its size is bounded by one absolute
+constant for the three-transition block; write
 
 \[
 \boxed{
-|\operatorname{Root}(\mathcal C)|=8.
+R_\star
+:=
+|\operatorname{Root}_\star(\mathcal C)|
+=O(1).
 }
 \tag{1}
 \]
 
-Nothing below changes this canonical choice.
+In particular it contains the eight pairwise distinct witness roots.
+Nothing below changes the startup, its holes, or its canonical full-label
+word.
 
 Put
 
@@ -220,15 +240,18 @@ partition, hence in particular
 
 ## 3. A fixed canonical chain is good at almost every bank prime
 
-Fix one canonical chain \(\mathcal C\) with its eight distinct roots.
+Fix one canonical startup \(\mathcal C\) with its
+\(R_\star=O(1)\) distinct required roots.
 
 There are two kinds of bad bank primes.
 
 ### 3.1 Inadmissible-root primes
 
-By (5), the union over the eight roots has size at most
+By (5), the union over the \(R_\star=O(1)\) roots has size at most
 
 \[
+O(R_\star n/B)
+=
 O(n/B).
 \tag{9}
 \]
@@ -276,7 +299,7 @@ nonzero whenever it occurs as a relevant distinct signed class comparison.
 All have polynomial height \(n^{O(1)}\).
 
 A nonzero polynomial-height integer has only \(O_P(1)\) prime divisors in a
-fixed root-scale interval. Since the chain has only \(O(1)\) root pairs,
+fixed root-scale interval. Since the startup has only \(O(1)\) distinct root pairs,
 the total number of bank primes producing any signed class collision inside
 \(\mathcal C\) is
 
@@ -316,20 +339,20 @@ degenerate-chart ledgers.
 
 Fix a good prime \(p\) for \(\mathcal C\).
 
-Its eight roots lie in eight distinct classes in **both** signed partitions.
-Therefore all class-representative draws involved by those eight roots are
-independent, and the final acceptance coins are also independent.
+Its distinct required roots lie in distinct classes in **both** signed
+partitions. Therefore all class-representative draws involved by those roots
+are independent, and the final acceptance coins are also independent.
 
 Using (7),
 
 \[
 \boxed{
 \Pr\bigl(
-\operatorname{Root}(\mathcal C)\subset A_p
+\operatorname{Root}_\star(\mathcal C)\subset A_p
 \mid p\text{ good for }\mathcal C
 \bigr)
 \ge
-(2B^2)^{-8}.
+(2B^2)^{-R_\star}.
 }
 \tag{13}
 \]
@@ -340,10 +363,10 @@ Average also over \(p\in\mathcal P\). By (12),
 \boxed{
 \Pr_{p,\mathrm{mask}}
 \bigl(
-\mathcal C\subset A_p
+\operatorname{Root}_\star(\mathcal C)\subset A_p
 \bigr)
 \ge
-(1-o(1))(2B^2)^{-8}
+(1-o(1))(2B^2)^{-R_\star}
 =
 n^{-o(1)}.
 }
@@ -352,8 +375,8 @@ n^{-o(1)}.
 
 The bound is uniform over all canonical A2 chains.
 
-For a bounded \(m\)-transition block the same proof gives exponent
-\(2(m+1)\) in place of \(8\).
+For any bounded block length the same proof applies with the bounded number
+of all physical roots needed by the canonical startup.
 
 ---
 
@@ -382,7 +405,7 @@ For one sampled \((p,A_p)\), let
 W_p
 =
 \sum_{\substack{\mathcal C\in\mathscr C\\
-\operatorname{Root}(\mathcal C)\subset A_p}}
+\operatorname{Root}_\star(\mathcal C)\subset A_p}}
 w(\mathcal C).
 \]
 
@@ -716,7 +739,53 @@ available on the actual excess-carrying A2 carrier.
 
 ---
 
-## 13. Fixed-arity simultaneous root-injective placement
+## 13. Relation to the pre-mask density-retention theorem
+
+The main branch now also contains
+notes/integrator-root-injective-private-necklace-compatibility.md.
+
+That theorem studies the opposite proof order:
+
+\[
+\text{mask a hard graph first}
+\to
+\text{rerun the induced-necklace extraction}.
+\]
+
+It correctly needs a retained-edge fraction of about
+\(n^{-\delta/32+o(1)}\).
+
+The present theorem does **not** require that localization.  Its order is
+
+\[
+\text{extract the genuine private startup in the full original graph}
+\to
+\text{freeze one canonical finite-root realization}
+\to
+\text{apply the root-injective mask only as a final thinning}.
+\]
+
+All holes were already certified against the full original difference set
+before the mask was sampled.  Deleting other chains or roots cannot create a
+new arithmetic assertion.
+
+Because \(\operatorname{Root}_\star(\mathcal C)\) includes both the
+witness roots and the physical shore roots, every retained startup, its
+holes, and every later parallel B09 ladder use roots from the same
+root-injective set.
+
+Thus the two results are complementary:
+
+* pre-mask extraction needs a hard-graph density-retention theorem;
+* post-extraction thinning needs only the bounded-root survival lemma proved
+  here.
+
+For the already-established top A2 canonical startup family, the latter
+bypasses the remaining density-retention gate.
+
+---
+
+## 14. Fixed-arity simultaneous root-injective placement
 
 The same argument is not restricted to one prime.
 
@@ -756,7 +825,7 @@ Therefore the probability that the same chain survives **all** \(J\) masks is
 
 \[
 \boxed{
-(1-o(1))(2B^2)^{-8J}
+(1-o(1))(2B^2)^{-R_\star J}
 =
 n^{-o(1)}
 }
@@ -808,7 +877,7 @@ root-injective at every prime in the fixed tuple.
 
 ---
 
-## 14. Legal multi-prime exactification interface for a fixed selector
+## 15. Legal multi-prime exactification interface for a fixed selector
 
 Let
 
