@@ -88,3 +88,15 @@ If \(\xi\ne0\) is a genuine B04 frequency and \(\chi\) has multiplicative kernel
  \quad\Longleftrightarrow\quad H=0,\ \nu^J=1
 \]
 because the two finite orders are coprime. A \(p\)-adaptive kernel size at most \(B\) costs at most \(O(B^2)\) in (5) by summing the possible integers \(J\). This is an **exact phase-value deletion** on the original eight-root atoms, not an angular concentration result; it neither supplies a shared \(\xi\) in the old scalar nor assumes the old one-character synthesis was a joint principal selector. In particular the separable graph-gap character is not substituted for the literal checkerboard \(H\) of (1).
+
+
+## 5. The elementary live-axis deletions on this same original corpus
+
+The live chart can be pretrimmed at original fifth scale. In general a fixed nonzero bounded-degree condition on at most these five actual prefix roots, reduced modulo the original bank prime, is paid by the same split used in §3, whether or not it came from a resultant. The horizontal score alias \(g=h\), a horizontal gap collision, or either horizontal \(B\)- or \(N\)-zero test is a nonzero polynomial in the endpoints of one chord from each original record; choose the actual \(3|2\) prefix to contain all those endpoints. Nonidentity is immediate from the two unequal pure chords used in §2 and their highest-degree pure terms. Individual chord gaps/scores and cross score differences of distinct actual roots are units on the bank's signed raw/score injection.
+
+For the vertical same-native-score turns, set \(\xi=b_{\rm head}-a_{\rm head}\), \(\eta=b_{\rm tail}-a_{\rm tail}\). The original native carry equality gives \(f(b_{\rm head})-f(a_{\rm head})=f(b_{\rm tail})-f(a_{\rm tail})\). Directly,
+\[
+ \frac{B_{ab}}{f(b_{\rm head})-f(a_{\rm head})}
+ =\frac{(\xi-\eta)(\xi+\eta)}{\xi\eta}.
+\]
+Thus \(B_{ab}=0\) is a vertical gap or sum alias. The vertical determinant part of \(N_{ab}\) vanishes only at \(j^2=k^2\) since \(g\ne0\) and \(j,k\ne0\). A vertical gap/sum alias is a linear relation in the four old chord endpoints with unit coefficient on the missing mate; use it to substitute for that root in the genuine \(p\mid t\) equation. The result is a **nonzero** cubic in the three actually exposed roots. For instance in pure coordinates \(a=(1,0),\,b_{\rm head}=2\), the forced fourth root for the equations \(j=k,\ j=-k,\ a_{\rm head}+a_{\rm tail}=b_{\rm head}+b_{\rm tail}\) is respectively \(1,3,-1\); the native carry polynomial there is \(-6,20,-8\). Nonzero pure top degree therefore persists for fixed \(\kappa\). Add any two slots of the opposite record to give the true \(3|2\) prefix and pay by the same modular-polynomial rule. The second vertical turn is symmetric, interchanging the two original records. No diagonal or auxiliary phase-zero axis is subtracted from a signed lower here: these are unconditional absolute deletions in the original positive marked population.
