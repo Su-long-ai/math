@@ -2,7 +2,7 @@
 
 **Branch:** \`research/main-general-induced-necklace-code-budget\`  
 **Date:** 2026-12-04  
-**Status:** PROVED a weighted edge-disjoint packing version of the private long-necklace extraction on the paid-\(C_4\) branch. The selected cycles remain induced in the full original \(\Gamma_t\), endpoint-private in actual integer witnesses, and retain both translated root rosters and every full-support missing corner.
+**Status:** PROVED **geometric/edge-(L^1) packing only**; **not** a cycle-moment-preserving replacement. The selected cycles remain induced in full original (Gamma_t), endpoint-private, and retain translated rosters/holes, but main commit `b9466349b285600937c5234ea402cdbbc2f77766` shows an edge-disjoint family can carry only a fixed-power-small fraction of the multiplicative weighted (2k)-cycle moment.
 
 This closes the provenance gap in the global chain-primary copy/trace argument:
 the global packing can be made from the **same true private induced necklaces**
@@ -335,3 +335,22 @@ It proves a stronger-for-the-main-proof **replacement**:
 > the already-proved physical \(n^{-1}\) Schur gain survives globally.
 
 The purely positive code-budget problem may continue independently.
+
+
+## 11. Quantitative correction
+
+The greedy theorem above really proves (and retains) almost all dyadic
+**edge count / edge (L^1) weight**.  It does not prove that the selected
+cycles retain a subpower fraction of
+[
+sum_Cprod_{ein C}N_{g(e)}^{-1}.
+]
+
+For (m) dyadic edges of weight (G^{-1}), every edge-disjoint packing has
+weighted cycle mass at most (mG^{-2k}), while the full overlapping cycle
+moment can be (M^{-o(1)}(m/(Gn))^{2k}).  Their ratio may be a negative fixed
+power.
+
+Thus the provenance result remains useful if a future **fractional** packing
+or overlapping trace can retain the cycle moment, but it cannot by itself
+close P0-C.
