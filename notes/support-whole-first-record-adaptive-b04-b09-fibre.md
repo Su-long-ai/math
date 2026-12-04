@@ -89,3 +89,49 @@ including the triple-root limit. For \(S=0\) this requires \(H_0=g\) and the qua
 This is a bounded-degree finite locus of \(A\): on any component dominant over \(A\), a place over \(A=\infty\) gives \(S/A\) a root of \(X^2-3X+3\), neither zero nor 3. Then \(R\) and \(S\) have full pole order and \(R^2(S-j)\) cannot be the fixed \(g\). This proves the claimed \(O(1)\) exceptional actual \(A\)'s. Outside them the fixed-\(A\) relative field equality cuts a bounded-degree one-variable curve in finitely many points. This is a genuine forecast for already-defined physical labels, not the manufacture of a numerical label menu.
 
 The [formal Laurent regression](../experiments/support_whole_first_record_adaptive_b04_b09_fibre.py) checks the leading horizontal cubic coefficient and the pinned odd coefficient with both conjugate sheets retained.
+
+
+## 5. Other true pins: both literal voltages, no extra prime
+
+The whole-first five-root result also holds for the graph voltage \(i=2\), with at most \(O(1)\) exceptional **pinned heads** per whole first record. Moreover one may choose to pin \(c_{\rm tail}\) for either voltage; on that orientation there are no exceptional pinned roots. The finite characteristic exclusions in this section are \(2,3,5,7,17\). All exceptional sets are independent of the adaptive value \(H_0,V_0\).
+
+### Graph voltage with \(c_{\rm head}=A\)
+
+Use the cubic in \(s\) in §2. For two nonzero arms put \(\sigma=\eta_1/\eta_2\in\{1,-1\}\), \(x=a_{\rm head},z=b_{\rm head}\). At \(r=\infty\),
+\[
+ u\sim-r,\quad h\sim r^3,\quad
+ \lambda\sim\sigma(A-x)/r,\quad s/r\to\zeta,\quad \zeta^3=1.
+\]
+These leading roots in \(s/r\) are simple. Then \(d_{\rm head}\to M_\zeta=z+\sigma\zeta(A-x)\). If \(\zeta\ne1\), discard the finitely many \(A\) with \(M_\zeta=A\). The horizontal phases are bounded (the fixed heads are distinct from their corresponding source heads in the limits; the second difference is \(\sigma\zeta(A-x)\ne0\)). In (1) the target-tail difference and \(v-u\) have full order \(r\) and the head difference tends a unit, so \(\varphi(c,d)\) has order \(r^2\). Hence such a branch gives \(\nu\to0\), impossible for a constant unit.
+
+It remains to compare the \(\zeta=1\) limit with a place over \(r=j\). At infinity put \(M=z+\sigma(A-x)\) and exclude the bounded set with \(M=A\) or \(f(M)=f(A)\). The same exact \(h\) gives
+\[
+ d_{\rm tail}-c_{\rm tail}
+ =\frac{f(d_{\rm head})-f(A)}{Q(d_{\rm tail},c_{\rm tail})}
+ \sim \frac{f(M)-f(A)}{3r^2}.
+\]
+Using (1) and the fixed-head horizontal limits, the holonomy therefore tends
+\[
+ L_\infty(A)=
+ -\,\frac{3jk Q(A,x)Q(M,z)}
+          {2\varphi(a,b)\,[f(M)-f(A)]}. \tag{4}
+\]
+The excluded conditions in this calculation are nonzero polynomial conditions on \(A\) of bounded degrees. In particular for \(\sigma=1\), \(M-A=z-x\ne0\) by four-root privacy.
+
+At \(r=j\) the coefficient \(\lambda\) has a genuine simple pole, since \(h(j)-g=3j(A-x)(A+a_{\rm tail})\ne0\). The cubic for \(s\), divided by \(\lambda^2\), has leading polynomial \(3s(s-k)^2\). Hence \(s\) is bounded and tends \(0\) or \(k\). The equal-gap horizontal limit is exactly \(\varphi(a,c)\to-[f(A)-f(x)]\) (cancel the common factor in its literal numerator and denominator; \(h(j)\ne g\)). If \(s\to0\), the \(d\) sum tends to infinity and the two phases \(\varphi(b,d),\varphi(c,d)\) have the same leading coefficient \(-3/16\) times its cube, by (2). The limit is \(-[f(A)-f(x)]/\varphi(a,b)\). If \(s\to k\), \(d_{\rm head}\to U\) is finite with \(D(U,U-k)=D(A,A-j)\), and the second horizontal phase similarly tends \(-[f(U)-f(z)]\); the vertical phase is (1) at \(r=j,s=k\).
+
+For each of these \(r=j\) limits, agreement with (4) occurs only at boundedly many \(A\). For the first this follows by degree: at \(A=\infty\) its order is \(A^3\), and (4) has order \(A^2\) for \(\sigma=1\) (the shift \(z-x\ne0\)) or \(A\) for \(\sigma=-1\). For the second consider the bounded-degree curve in \(A,U\) defined by their same score. At an infinity over \(A\), \(U\sim\pm\sqrt{j/k}\,A\), with leading ratio different from 1 because \(j\ne k\). The same-score vertical limit thus has order \(A^3\), with nonzero coefficient since \(j+k\ne0\) on \(\varphi(a,b)\ne0\). Together with the two horizontal cubes the holonomy has order \(A^3\), again different from (4). Any isolated degeneracy of this limiting formula occurs at boundedly many \(A\), because the same nonzero leading limits exclude it on every component dominant in \(A\). These bounded-degree exceptional projections depend only on the first record and the fixed signs, not the adaptive labels \(H_0,V_0\). A constant field unit on a dominant \(r\)-component must agree at infinity and at \(r=j\), so no such component remains.
+
+With only the opposite graph voltage and \(H_0\ne0\), \(\lambda\asymp r^{-3}\), \(s/r\to\zeta\), \(d_{\rm head}\to z\). Its horizontal phase tends to zero: the proof of the opposite-only case in §2 applies with \(d_{\rm head}-z\asymp r^{-2}\), \(d_{\rm tail}\asymp r\). At \(\zeta\ne1\) the vertical phase has order \(r^2\) since \(z\ne A\); at \(\zeta=1\) it tends \(-2(f(z)-f(A))/3\ne0\) by the native score injection. Hence \(\nu\to0\) on every branch. The forward-only voltage directly fixes \(r\) up to a bounded set by its cubic equation with \(A-x\ne0\), and the other actual chord is read by its exact nonzero score.
+
+### Recuts with other signs and a pinned actual head
+
+For \(i=1\) with opposite nonzero signs, \(s\to2k\) and \(v^2\) has a genuine pole of odd order 3 over \(r=\infty\), so the square cover does not split. The same leading odd term \(u/v\) in §4 now has order \(r^{-1/2}\) (the horizontal correction is \(O(r^{-3/2})\), and the squared gap term \(O(r^{-1})\)), again ruling out a constant unit in either conjugate sheet. With just the opposite arm, \(s,v\asymp r^3\) for \(H_0\ne0\); \(\varphi(a,c)\) stays bounded, \(\varphi(b,d)\asymp s\), and \(\varphi(c,d)\asymp hs/r\). The quotient tends zero. The forward-only voltage fixes \(r\) up to boundedly many by its nonzero polynomial; no further forecast is needed.
+
+### Pin the actual \(c_{\rm tail}=A\) instead
+
+Now \(c_{\rm head}=A+r\), \(u\sim r,\ h\sim r^3\). In the literal \(\varphi(a,c)\) its numerator has order \(r^5\) and its denominator's leading term is \(-(A-a_{\rm tail})r^2\), a unit coefficient by raw injection. So this horizontal phase has order \(r^3\). For the two recut arms, \(s\sim jk/r\) or \(s\to2k\) according to the sign ratio, and (1),(2) give the same order for \(\varphi(b,d)\) and \(\varphi(c,d)\), hence a strict pole. For recut opposite-only, their ratio has order \(r^{-2}\) as just explained, still leaving a pole for \(\nu\).
+
+For two graph voltage arms \(\lambda\to\sigma=\eta_1/\eta_2\). If \(\sigma=1\), \(s/r\to\zeta\) with \(\zeta^3=1\), \(d_{\rm head}\asymp r\), and \(d_{\rm tail}=O(1)\) since \(\lambda-1=O(r^{-1})\). The second horizontal phase has order at least \(r^3\) (numerator order five, denominator at most two). If \(\zeta\ne1\), (1) gives order at most \(r^2\) for the vertical. If \(\zeta=1\), equality of the native score gives \(\Delta{\rm head}/\Delta{\rm tail}=O(r^{-2})\) by taking the two actual divided differences; the tail difference is bounded and the large-head divided difference has an invertible leading term. If the tail difference vanishes identically then the two chords coincide on this branch, not live. Hence \(\Delta{\rm head}+\Delta{\rm tail}\) cannot have a new cancellation, and (1) is \(O(1)\). Either way \(\nu\) has a pole. If \(\sigma=-1\), \(d_{\rm head}\sim-s,\ d_{\rm tail}\sim-2s,\ 7s^3\sim r^3\); the second horizontal phase has order \(r^2\) and the vertical order \(r^3\). Here the leading \(v-u\ne0\) except in characteristic 17 (if \(s/r=-1/3\) then \(7(s/r)^3=1\) requires \(p\mid34\)). The resulting holonomy has a pole. With only the opposite graph voltage and \(H_0\ne0\), \(d_{\rm head}\to z\), \(s/r\to\zeta\), and \(\varphi(b,d)\to0\) as in the opposite-only case; both \(\varphi(a,c),\varphi(c,d)\) have order \(r^3\), since \(v-u\sim-(1+\zeta)r\ne0\). The quotient tends zero. For the forward-only graph or recut arm the visible \(A\) again gives a single bounded-degree nonzero polynomial in \(r\).
+
+These proofs use actual strict live charts and bounded-degree counting. When a component of the \(r\)-curve could be contained in a removed denominator its points do not describe the original labels. For the same-sign recut, the simultaneous swap \(a\leftrightarrow b,c\leftrightarrow d\) leaves both labels unchanged; for the graph voltage it exchanges the signs with their negatives and preserves the same labels. Thus \(d_{\rm tail}\) may be used in place of \(c_{\rm tail}\) in those two cases.
