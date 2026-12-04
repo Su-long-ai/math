@@ -439,3 +439,35 @@ The current top-scale route is therefore:
 followed by the already-proved true-normalization upper.
 
 What is still missing is the **lower/placement**, not the upper exponent.
+
+
+## Correction after main prime-scale audit (10:09 Beijing)
+
+Main has withdrawn the unconditional characteristic-zero reading of the B09 principal selector.
+
+The literal condition
+[
+mathcal H_{m B09}=1
+]
+is a congruence in the chosen (mathbf F_p^	imes).
+
+For two references, outside a dimension-(ge2) modular component the correct physical common-neighbour bound is
+[
+oxed{
+O_P(|A_p|ho_p^4),
+qquad
+ho_p=max_{ar x}#{xin A:xequivar xpmod p}.
+}
+]
+
+Thus the (O(n)) KST theorem is conditional on a same-carrier root-injective/subpower-lift gate.
+
+The exceptional branch is currently a **modular rank-one B09 correspondence**, not an exact characteristic-zero surface.
+
+This strengthens the relevance of the verifier's cross-prime/common-physical-subset exactification program.
+
+The fixed-(D) row-normalized upper
+[
+M^{o(1)}p^2/n^4
+]
+does **not** use residue injectivity and survives unchanged.
