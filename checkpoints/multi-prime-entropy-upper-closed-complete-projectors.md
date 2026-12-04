@@ -305,3 +305,52 @@ same-prime incidence arguments.
 
 **Multi-prime / multi-divisor entropy upper: CLOSED.**  
 **Unrestricted scalar eighth: OPEN.**
+
+
+## 9. Subsequent strengthening: one ordinary rational Haar character suffices
+
+The independent-character formulation above is no longer the strongest
+representation.
+
+For fixed (2k), take (2k+1) complete projector labels and let
+[
+V_*=max_{ell,j,E,F}v_ell(|N_{lambda_j}(E,F)|)
+=O_k(log M)
+]
+on the retained polynomial-height physical population.  Choose a radix
+[
+R>2kV_*+1
+]
+and form the single positive integer
+[
+mathfrak P_k(E,F)
+=
+prod_{j=0}^{2k}|N_{lambda_j}(E,F)|^{R^j}.
+]
+
+One full Haar character of (mathbf Q_{>0}^{	imes}) applied to
+(mathfrak P_k) is enough.  In a surviving (2k)-word, primewise radix
+uniqueness recovers the full valuation balance of every projector
+coordinate separately.  The absolute-value ambiguity is removed by
+squaring the two degree-(k) interpolation polynomials: (2k+1) labels
+force
+[
+P_+^2equiv P_-^2,
+]
+hence the same exact secant multiset on the two alternating halves.
+
+Therefore the original-weight estimate remains
+[
+mathbb E_chi|K_chi|_{S_{2k}}^{2k}
+le
+M^{o(1)}B^{k+1}eta^{k-1}
+]
+with **one ordinary rational Haar character** and no selected names, slot
+coloring, or independent character tuple.
+
+See `notes/support-single-character-complete-projector-radix-haar.md`.
+
+The radix is (O_k(log M)), so the packed observable is not a fixed
+bounded-degree B09 rational function.  This removes a representation-level
+multi-character objection but does not supply the remaining positive-to-
+signed observable transfer.
