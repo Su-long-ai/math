@@ -1,0 +1,30 @@
+# At bank scale the raw heavy bin retains reciprocal weight; an independently inserted single-edge Gram hits few cycle pairs
+
+**Purpose.** This is an honest *upper* and an obstruction to a positive-lower shortcut, not a signed synthesis. At an actual first bank prime \(p\asymp n\), the historical sufficient hypothesis \(A_t\ge n^{1+\delta}\) for the [weighted cycle extraction](integrator-row-normalized-weighted-cycle-extraction.md) is unavailable for fixed \(\delta>0\) at polynomial height. A **raw** near-maximal fixed level nevertheless supplies a bin that is simultaneously dense and retains a subpower fraction of the original reciprocal weight. On the resulting ordinary independent cycle-pair measure, putting one full-frequency Gram relation between two designated edges retains at most \(n^{-1+o(1)}\) at the top. This explains why contraction is not an automatic lower. It neither forbids structured parallel *conditioned* pairs nor replaces their source comparison.
+
+Let \(N_g\) be the ambient number of actual chords in native score row mod p, and on the bank-first root-injective support let \(C_g^*(t)\) count the retained actual four-root records of exact nonzero t in that row. Retain the ambient denominators, even if many ambient chords are absent from the mask. We use only:
+\[
+ \sum_g N_g\le n^2,\quad C_g^*(t)\le L N_g,\quad C_g^*(t)\le L O(n)
+\]
+with \(L=M^{o(1)}\). The first counts all oriented input chords; the second freezes one chord and reads the other by the exact nonzero score (zero-score partner cut or deleted); the third follows since the first chord on a root-injective good-prime support has only \(O_P(n)\) choices at prescribed row g (choose its first root, solve the cubic congruence for the second), then use the same divisor bound. These assertions concern the usual live chart with nonzero chord scores; if t is not 0 mod p the same-row chart is empty. Thus \(W_t=\sum_g C_g^*(t)/N_g\le Lp\) at root scale. This does not contradict the old conditional theorem at \(p\asymp M\).
+
+Put \(U=\sum_g C_g^*(t)\). Select a dyadic ambient-size bin \(B\le N_g<2B\) with raw mass \(m_0\gg U/\log(2n)\), **not** the bin with most normalized weight unless they coincide. There are \(\gg m_0/(Ln)\) contributing rows in this bin, so \(B\ll Ln^3/m_0\) by the first inequality. Its reciprocal weight obeys
+\[
+ W_0\ge m_0/(2B)\gg m_0^2/(Ln^3),
+ \qquad W_0/W_t\gg L^{-1}(U/n^2)^2
+\]
+at \(p\asymp n\), absorbing logs and finitely many L factors. Choose one real complementary label per graph edge; there are at most L per edge at exact t with nonzero complementary score. Finite role colors and legitimate locally bounded arithmetic conflict selections retain a raw \(m\ge U/L\) on this bin by the prior extraction in its stated regime; all retained weights are within a factor two, so the same operations retain the corresponding weight fraction up to L. If a stronger hollow / induced requirement is imposed, its required lower must be justified on the original graph (do not delete chords and then declare their slots empty).
+
+**Single-edge marginal principle.** Let \(\mathcal C\) be any proven physical family of oriented simple \(2k\)-cycles on such a simple dyadic graph, no duplicate decoration unless already paid by L, and law proportional to its original product of reciprocal weights \(B_C=\prod_{e\in C}(n^2N_{g(e)})^{-1}\). If the geometry at hand genuinely supplies \(|\mathcal C|\ge L^{-1}(m/n)^{2k}\), then for any position i its normalized single-edge marginal \(\pi_i(e)\) satisfies
+\[
+ \|\pi_i\|_\infty\ll_k L\,n^{4k-2}/m^{2k}.
+\]
+Indeed fixing a physical edge fixes two ordered cycle vertices; choose the remaining \(2k-2\) among \(O(n)\) each, which determines the full cycle in a simple graph. Each product of weights differs from every other by at most \(2^{2k}\). This statement also applies directly to any other genuinely supplied cycle lower of this size, without invoking an unavailable weight threshold.
+
+For two **independent** such cycle laws, possibly in different bins/levels of the same bank, let R be any relation on individual edges with forward and backward degree at most d. The fraction of their true positive product measure meeting \((e_i,e'_j)\in R\) is at most
+\[
+ \min\{d\|\pi_i\|_\infty,\ d\|\pi'_j\|_\infty,\ d\|\pi_i\|_2\|\pi'_j\|_2\}.
+\]
+This uses the actual matrix entry between two individual edges. It is just summation followed by the row/column Schur bound on the unweighted support; any bounded correlated phase can only reduce its absolute value. In particular [the true root-injective all-delta physical relation](integrator-root-injective-all-delta-root-scale.md) has \(d=O_P(n)\) across the union of scalings. Near the top \(m=n^{2-\zeta-o(1)}\), the bound is \(L n^{-1+2k\zeta}\) for the indicated position, meaningful when \(2k\zeta<1\); at \(m=n^{2-o(1)}\) it is \(n^{-1+o(1)}\) when \(M=n^{O(1)}\). Testing a fixed finite number of positions costs only their number by a union bound.
+
+**Limit.** This result bounds what would be retained by taking an *independent* positive cycle product and inserting physical full-frequency orthogonality afterward. It does not say the actual correlated scalar source was independent; it does not provide the needed lower on a prescribed intercycle mask. In particular it does not convert an original one-copy diagonal trace into a two-independent-cycles matrix coefficient. For an [actual ladder's mixed-row reassociation](https://github.com/Su-long-ai/math/blob/f229469ea240e6c3075e0db6df89fd0f86ea7ea0/notes/support-rooted-ladder-mixed-row-shared-projector.md) the aggregate sums match identically on the same physical slots, which is a different statement. Genuine signed progress requires the original measure to retain inter-cell variation with one shared projector/phase and the old row weights.
