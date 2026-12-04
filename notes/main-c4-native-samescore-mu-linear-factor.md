@@ -479,3 +479,198 @@ single-transition fibre of either lambda or mu.
 Any surviving double-principal C4 escape must therefore use a genuine
 correlation among the four bounded-fibre transition labels across two
 root-disjoint pairings.
+
+
+---
+
+## 8. The full antisymmetric native B09 kernel is also bounded-fibre
+
+The same argument applies to the complete vertical kernel
+
+\[
+\varphi(c,d)
+=
+j k\,
+\frac{\lambda(d)-\lambda(c)}{\mu(c,d)}.
+\tag{22}
+\]
+
+Keep the fixed source midpoint/gap \((s,j)\), and put
+
+\[
+A=j^2+3s^2+4\kappa.
+\]
+
+The source score is nonzero, so
+
+\[
+jA\ne0.
+\tag{23}
+\]
+
+For the target \((t,k)\), same-score means
+
+\[
+k(k^2+3t^2+4\kappa)=jA.
+\tag{24}
+\]
+
+Also
+
+\[
+\lambda(c)=\frac{A}{4j},
+\qquad
+\lambda(d)=\frac{k^2+3t^2+4\kappa}{4k}.
+\]
+
+Using (24),
+
+\[
+\boxed{
+jk\bigl(\lambda(d)-\lambda(c)\bigr)
+=
+\frac{A(j^2-k^2)}{4k}.
+}
+\tag{25}
+\]
+
+Insert the native \(\mu\) factorization (4).  Up to the harmless fixed
+normalization convention,
+
+\[
+\boxed{
+\varphi(c,d)
+=
+\frac{
+A(j^2-k^2)(z-x)Q(z,x)
+}{
+2k(s-t)\bigl(j(2s+t)+k(s+2t)\bigr)
+}.
+}
+\tag{26}
+\]
+
+Now prescribe
+
+\[
+\varphi(c,d)=m.
+\]
+
+After clearing denominators,
+
+\[
+\boxed{
+H_m(t,k)
+=
+A(j^2-k^2)(z-x)Q(z,x)
+-
+2mk(s-t)\bigl(j(2s+t)+k(s+2t)\bigr)
+=
+0.
+}
+\tag{27}
+\]
+
+This polynomial has total degree at most five.
+
+The same-score cubic is
+
+\[
+F(t,k)
+=
+k^3+3kt^2+4\kappa k-jA.
+\tag{28}
+\]
+
+Section 6 proves \(F\) absolutely irreducible.
+
+To rule out an identity component, inspect the degree-five homogeneous part
+of (27).  Since
+
+\[
+z-x=\frac{t+k-s-j}{2}
+\]
+
+and
+
+\[
+Q(z,x)_2=\frac{(t+k)^2}{4},
+\]
+
+while the second term of (27) has degree at most three,
+
+\[
+\boxed{
+(H_m)_5
+=
+-\frac{A}{8}\,k^2(t+k)^3.
+}
+\tag{29}
+\]
+
+If \(F\mid H_m\), then its top homogeneous part
+
+\[
+F_3=k(k^2+3t^2)
+\]
+
+would divide (29).  This is impossible: the quadratic
+\(k^2+3t^2\) does not divide \(k(t+k)^3\) in characteristic outside the
+fixed bad set.
+
+Therefore \(F\) is not a component of \(H_m=0\) for **any** prescribed
+kernel value \(m\).
+
+Bézout gives
+
+\[
+\boxed{
+\#\{(t,k):
+F(t,k)=0,\ \varphi(c,d)=m\}
+\le 15
+}
+\tag{30}
+\]
+
+over the algebraic closure, counting multiplicity, on the clean chart.
+
+Hence on the bank-first root-injective carrier,
+
+\[
+\boxed{
+\text{fixed native source transition chord}
++
+\text{fixed literal antisymmetric B09 value}
+\Longrightarrow
+O_P(1)\text{ native target chords}.
+}
+\tag{31}
+\]
+
+This is stronger than separate bounded fibres for \(\lambda\) and \(\mu\):
+the **actual literal vertical B09 kernel** is finite-to-one.
+
+---
+
+## 9. Consequence for the dimension-two escape
+
+The modular rank-one escape on main cannot be explained by a thick fibre of
+
+\[
+b\longmapsto\bar\varphi(a,b)
+\]
+
+for fixed native source \(a\).
+
+Any two-dimensional principal component must instead correlate the varying
+source \(a\) and target \(b\) through the genuinely separable laws
+
+\[
+U(a)V(b)=c,
+\qquad
+\bar\varphi(a,b)=A(a)B(b).
+\]
+
+Thus the residual is now a true **two-variable rank-one correspondence**.
+All one-transition vertical degeneracies of the literal B09 label have been
+removed at bounded cost.
