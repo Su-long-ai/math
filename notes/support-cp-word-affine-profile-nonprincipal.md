@@ -1,0 +1,85 @@
+# The original double affine-score word patch is strict in an intermediate native-width range
+
+On the original synchronized four-root strip of \(K\) records, fix two actual CP word port roles and an affine chord-score profile on each. Each selected centre **and** its selected target port must be on the appropriate profile; the two independent outer leaves are not required to lie on a common complete-record curve. Write \(q\) for the same old native column prime, \(m_R=N_{g(R)}^{-1}\asymp G^{-1}\) for the actual row reciprocal dyad, and \(L=M^{o(1)}\). The **whole original positive label collision** on the patch is at most
+\[
+ \boxed{L G^{-16}\left(K^5+qK^4+q^{1/2}K^5+K^7/q\right).} \tag{1}
+\]
+In particular, for fixed \(\eta>0\) and \(K^{1+\eta}\le q\le K^{2-\eta}\), it is \(O(L K^{6-\eta/2}G^{-16})\), in place of the critical \(L K^6G^{-16}\). This works with the original arbitrary additional **positive** masks, not by applying a signed operator estimate to arbitrary edge masks. No new sampling axis or lower is needed for this scoped upper. The narrow-strip regime \(K\ll\sqrt q\), the principal multiplicative branch at \(q\asymp K\), and the genuine broad/diffuse complement are not closed.
+
+## 1. Same native phases, unchanged weights and masks
+
+Use the actual marks, common true nonzero level and global signed-raw and score injection of the [synchronized physical strip](https://github.com/Su-long-ai/math/blob/main/notes/integrator-zero-curl-heavy-strip-inverse.md). The center pairs \(e=(R,R')\) have the old common shift \(\tau\); the set of pairs for any \(\tau\) is a matching in each ordered coordinate, of size \(m_\tau\le K\), because the actual native column labels are distinct. In particular \(\sum_\tau m_\tau\le K^2\) and \(\sum_\tau m_\tau^2\le K^3\), with no assumption about the total number of shifts.
+
+On either shore write \(P(z)=z^3+\kappa z\), \(Q(a,c)=a^2+ac+c^2+\kappa\), \(E=(x,y),d=(a,c)\), \(j=x-y,r=a-c,G_E=P(x)-P(y)\), \(g=P(a)-P(c)\). The genuinely designated same physical target chord for the two centres uses the [literal original Mellin function](https://github.com/Su-long-ai/math/blob/a8c86612aabe3d081166b8199a293b9d1232d31e/notes/support-cp102-abundant-flat-rectangles.md#1-notation-and-the-one-curve-statement)
+\[
+ \varphi(E,d)=\frac{[P(a)-P(x)]\,N_E(d)}{B_E(d)},\quad
+ N_E(d)=jQ(a,c)-rQ(x,y),\quad
+ B_E(d)=(a-x)Q(c,y)-(c-y)Q(a,x).
+\]
+The actual Mellin one-port \(\nu_E=\varphi(E,d)/G_E\) has only a source normalization. The original relative label is \(M_e=\nu_{E'}/\nu_E\), or its inverse in a selected orientation; treat the finitely many actual orientations separately. All live denominators/factors are retained. The two shores may have different profiles \((\alpha,\beta)\), each of the form
+\[
+                 g=\alpha r+\beta,\qquad G_E=\alpha j+\beta.
+\]
+For the [actual graph numerator](https://github.com/Su-long-ai/math/blob/e44c5e9a19918a99756dce3af1f8532ceb9bce48/notes/support-cp-word-graph-voltage-rich-profiles.md), the single-port additive voltage equals \(\alpha(a-x)\). Thus the relative port voltage is a centre-only scalar. For the different literal chord-gap numerator the single-port voltage equals \(\alpha r\), so the relative port voltage is zero. In either case the same original combined additive label \(H_e\) is independent of both selected leaves on this patch. We do not exchange the two numerators off the patch.
+
+The original single word with two leaves \(s,u\) has weight \(m_R^2m_{R'}^2m_s^2m_u^2\), as in [C02 (15)–(16)](https://github.com/Su-long-ai/math/blob/0201998857bce39cbeebf6c1a95eca0425052bcf/checkpoints/c02-crt-strip-center-pair-relative-young-saving.md) and the [all-shift audited ledger](https://github.com/Su-long-ai/math/blob/1630c9702821d85c41fe9f9accf6a4299700d0f6/notes/support-cp102-global-exact-translation-dispersion.md). For this *full positive energy*, enlarge the per-centre two-leaf choices to the full product of the two actual role rosters on their profiles, keeping the same weight, still setting functions to zero at every nonlive native factor. All old cross-code, distinctness and lexicographic restrictions merely removed terms from this enlargement; they are not being regarded as Schur multipliers. After the labels \((\tau,H,\nu)\) are formed, the original nonnegative array is entrywise dominated by the enlarged nonnegative array, so its full squared norm is smaller. This comparison would not justify removing masks in a nonprincipal spectral projection alone. If a room of words is split into finitely many fixed source/target roles or components, use the norm triangle inequality before squaring.
+
+## 2. A simple divisor on the complete target curve
+
+For each port the target curve is \(r(Q(a,c)-\alpha)=\beta\), on \(r\ne0\). If \(\beta\ne0\), it is absolutely irreducible: in \(r,a+c\) it is the double cover
+\[
+             (a+c)^2=(4\beta+4(\alpha-\kappa)r-r^3)/(3r),
+\]
+and the right side has a simple pole. Its projection to \(a\) has generic degree three, since the affine equation is cubic monic up to sign in \(c\) and is geometrically irreducible. If \(\beta=0\), the live curve is \(Q=\alpha\); \(\alpha=0\) has \(g=0\) and is dead. The conic is smooth unless \(\alpha=\kappa\), in which case its live components are \(c=\omega a\), \(\omega^3=1\), \(\omega\ne1\). A non-defined-over-\(\mathbf F_q\) component meets rational points only in boundedly many of them (intersect its conjugate), hence costs no more than a bounded target roster; it suffices to use the \(\mathbf F_q\)-defined geometric components separately. Characteristics below a fixed absolute constant are irrelevant.
+
+For a source \(E\) satisfying the same profile, outside \(O(1)\) exceptional heads \(x\), exhibit a point of the normalized target component above \(a=x\) where \(\varphi(E,\cdot)\) has **order exactly one**:
+
+* If \(\beta\ne0\), projection is unramified with three distinct tails over \(a=x\), all with nonzero \(r\). Choose one different from the actual \(y\), and avoid the one further possible root of
+\[
+                N_E=(j-r)\bigl(\alpha+\beta(1/j+1/r)\bigr)
+\]
+different from \(r=j\). This displayed factor has at most one additional root in \(r\ne0\), including the case \(\alpha+\beta/j=0\). Then \(P(a)-P(x)\) is simple when \(P'(x)\ne0\), while \(N_E\) and \(B_E=-(c-y)P'(x)\) are units.
+* For the smooth conic, take the other unramified tail, with the same denominator argument and \(N_E=\alpha(j-r)\).
+* On an isotropic target line \(c=\omega a\), necessarily \(\kappa=\alpha\ne0,\beta=0\). If \(y\ne\omega x\), the same direct unit argument works. If \(y=\omega x\), \(N_E\) has a simple zero and
+\[
+ B_E=(a-x)\{(\omega^2-\omega)(a^2+ax+x^2)+\kappa(1-\omega)\}
+\]
+has a simple zero away from a bounded exceptional set. Again the quotient has order one.
+
+The exceptional heads come from fixed-degree equations (including genuine projection ramification and the finitely many critical heads); raw injection means only \(O(1)\) actual source records per fixed role. The selected witness points of distinct actual source heads are distinct. A generically live fixed source factor spoils only \(O(1)\) such witnesses on the normalized target curve, by its bounded divisor degree. The direct witness proof also ensures that outside the stated exceptional heads the individual functions and their factors are generically nonzero. Removing \(O(K)\) pairs \(e\) across all shifts suffices to ensure one unspoiled designated witness on each shore for every remaining pair. In the original masked array the discarded pairs cost \(L K^5G^{-16}\): use its original all-boundary per-pair cap of \(LK\) leaves of a prescribed full word label, hence squared norm \(LK^3G^{-16}\), and at most \(K\) matching partners per pair; triangle/Cauchy also pays the cross term when using the stated squared-norm bound. Equivalently one can work with the good/bad arrays separately and square their norm triangle with factor 2.
+
+Fix one shift and another good pair \(f\). Either constituent of \(f\) spoils just \(O(1)\) witnesses. The first constituent of \(e\) and its fixed shift determine the second constituent of \(e\), so this gives \(O(1)\) bad refs \(e\) at each \(f\). For all other \(e\), the ratio \(M_e/M_f\) has order \(1\) or \(-1\) at the designated witness of \(e\), so no nontrivial multiplicative character can have geometrically constant Kummer pullback. This includes characters of composite order: one simple order suffices. The symmetric actual geometrically trivial relation has bounded degree even though the witness certificate was directed.
+
+With each row set to zero on its bounded complement of the literal live region, the complete-curve Gram over the good \(\mathbf F_q\) points of the normalization thus has diagonal \(O(q)\), all but boundedly many entries per row \(O(\sqrt q)\), and those exceptions \(O(q)\). This is the rank-one curve case of [Deligne, Weil II, Thm. 3.3.1](https://www.numdam.org/item/PMIHES_1980__52__137_0/) and the trace formula: the simple geometric order kills \(H^2_c\), and tame conductor and genus are bounded independently of character order. Actual target raw chords give distinct affine points by the original privacy, and singular affine points cost only \(O(1)\) or a bounded lift. Consequently the restriction to the actual target roster of the actual fixed-\(\chi\) matrix has squared operator norm \(O(q+m_\tau\sqrt q)\) for every \(\chi\ne1\). Nothing here replaces a short selected roster by a complete one in a lower statement.
+
+## 3. Whole original Fourier energy
+
+On the enlarged actual product of the designated role rosters, the transform for a fixed shift is
+\[
+ \Sigma_\tau(\xi,\chi)=\sum_e (m_Rm_{R'})^2 e_q(\xi H_e) A_e(\chi)B_e(\chi),
+\]
+where \(A_e,B_e\) are the two sums of the original \(m_s^2\) or \(m_u^2\) times their literal one-port characters. Absorb the centre scalars, including \(1/G_E\), without changing the row norms. On the left, apply the complete-curve Gram to get
+\(\sum_e |A_e(\chi)|^2\ll L G^{-4}(q+m_\tau\sqrt q)K\) uniformly for \(\chi\ne1\). On the right, each \(M_e\) is nonconstant by its simple divisor, so any one value has at most boundedly many actual target points on the fixed degree normalized curve. Exact multiplicative Plancherel gives
+\((q-1)^{-1}\sum_\chi\sum_e|B_e(\chi)|^2\ll L G^{-4} K m_\tau\). Cauchy over \(e\), averaging the same old \(\xi,\chi\) with factor \(1/(q(q-1))\), then summing over shifts gives the first three terms of (1), including the paid \(O(K)\) discarded pairs. In this calculation the left bound is pointwise in \(\chi\) and the right is averaged in **that same** \(\chi\). No spectral estimates for two independent sampling axes were multiplied.
+
+For the principal character, use \(|\Sigma_\tau|\ll L G^{-8}m_\tau K^2\) and the \(1/(q-1)\) share of the actual Haar average. Summing yields \(L G^{-16}K^7/q\), the last term of (1). This justifies monotone return to every original positive mask by §1. If rich affine profile menus have cardinalities \(J_L,J_R\), the norm triangle costs at most the square of the number \(J_LJ_R\) of retained patches; a menu with \(J_LJ_R\le K^{\epsilon}\) thus preserves the intermediate width saving when \(2\epsilon<\eta/2\).
+
+## 4. When the old CRT can instead produce an exact carrier
+
+For a genuine subbook \(\mathcal D\) in one original \((p,q,h)\) cell, let \(R_0\) be a product of distinct **actually present same-record** good primes. If one prescribed physical port's \((r,g)\) lie on some affine score line modulo each such prime, allowing coefficients to change across primes, then every triple determinant of \((1,r,g)\) on \(\mathcal D\) is divisible by \(R_0\). If
+\[
+                      R_0>2\,\operatorname{diam}(r)\operatorname{diam}(g)
+ \tag{2}
+\]
+all these triple determinants vanish over \(\mathbb Z\), proving a true exact rational affine line (provided two actual gaps are distinct). The same proof for a raw-affine profile replaces \((r,g)\) by its actual raw pair \((x,y)\). Subtracting any integer affine function of \(r\) from \(g\) is a determinant-preserving improvement in (2). For example on a genuine \((x,r)\) box of head width \(W\), gap width \(D\), and \(|r|\le J\), subtract \(Q(x_0,x_0-r_0)r\) for a real integer reference in the box; the remaining diameter is \(O_P(MJ(W+D))\) by the explicit cofactor formula. Thus \(R_0\gg_P MJD(W+D)\) suffices on that piece. The globally constant-gap degeneracy instead requires a direct score-difference CRT lift or another actual profile.
+
+Two lifted profiles on **distinct designated physical port chords of the same complete vertex** and the exact fixed \(h\) put those vertices on a bounded-degree characteristic-zero curve. For a shared raw head or tail this follows by solving the two monic cubics for the two other roots, then the fixed level for the remaining root; all projections to the common root have bounded fibres. For a raw-affine line, use its nonvertical graph in the relevant direction, as constant raw coordinates cannot carry a large private list. For complementary disjoint ports whose two scores add to \(h\), if both slopes are nonzero, fix one chord score and solve both finite gap-and-tail fibres. If either slope is zero, its nonzero fixed exact score and the other exact score fixed by \(h\) give subpower many actual complete rows by binary divisors, excluding an exact zero score on the live lane. For two distinct intersecting ports in the shared-head CP source here there is no need to assume a slope nonzero. If both forecasts constrain the *same* physical raw chord this argument cannot turn them into two independent equations. Nor can separate forecasts on independent outer leaves manufacture a complete physical vertex in their intersection.
+
+If one such bounded-degree exact curve has a fixed-power occupancy above the original square-root threshold in the complete cell (e.g. \(K^{1-\epsilon}\) for fixed \(\epsilon<1/2\) inside a \(K\)-cell), select a geometric irreducible component with a bounded proportional occupancy and apply the [actual cross-prime rich-carrier payment](https://github.com/Su-long-ai/math/blob/main/notes/support-cross-prime-rich-carrier-incidence.md). It uses the same original positive comparisons, with \(p\mid\Delta S\ne0\), \(q\mid h\), and yields the fifth-scale plus a power-small portion of the original eighth. This is a precise conditional splice, not a supply of that exact curve.
+
+In fact the **same** \(h\) forces every existing native column prime to divide \(h\), so the product of all distinct eligible column marks is at most \(|h|\ll_P M^3\) whereas the general score/gap determinant bound is \(O_P(M^4)\). The old \(p\) only fixes the true **total upper score** \(S\bmod p\); it supplies no row of the single-port affine determinant. If an additional first-prime \(p'\asymp n\) is proposed for the same true \(K\) upper scores, let \(b_{p',c}\) be the actual bin sizes. Then
+\(\sum_{p',c} b_{p',c}(b_{p',c}-1)\ll K^2\), since each nonzero true difference attaches \(O_P(1)\) such primes. Therefore only \(O((K/A)^2)\) candidate first primes can have an \(A\)-row common-residue subbook. This precludes treating a near-full same-book congruence as common over an independent bank. Several marks attached to fixed individual root differences elsewhere do not automatically supply common ranks on this entire selected book.
+
+Finally, \(pq>2\operatorname{diam}(S)\) only makes each exact \(U,V\) individually retrievable from its old residue once the first-prime factor is divided out. It doesn't constrain them jointly. For a supplied homogeneous integer relation of degree \(d\), the direct no-wrap bound instead compares \(q\) with \(\|F\|_1(\operatorname{diam}(S)/p)^d\), since \(p^d\) is invertible modulo \(q\). The [already proved native thin-relation receiver](https://github.com/Su-long-ai/math/blob/e385d9d8014d8c0c8182d0b833f9e23331283164/notes/support-cp102-thin-translation-relations.md) can pay a genuinely supplied bounded-degree modular relation without lifting, but neither individual score retrievability nor the two old prime names provides such a relation.
+
+[Regression](../experiments/check_support_cp_word_affine_profile_nonprincipal.py) checks the literal simple-order formulas, the full Gram and old Haar normalization on a complete finite-curve algebraic fixture, and actual true native-but-not-exact affine CRT profiles. The non-lift example has three genuinely signed-raw and score-private physical records at both \(p=71,q=29\), with exact \(h=6264\) and common first-prime upper score \(30\). Both actual same-head port families are affine in (gap,score) mod \(q\) with all their pairwise literal factors live; their two determinants \(9373020516,-11743328208\) are nonzero and not divisible by \(p\). This is a finite CRT-profile fixture, not a large word sum or a claim about the canonical lexicographic first target choice. The finite normalizations are exact checks, not a numerical verification of Deligne or an asymptotic scalar claim.
