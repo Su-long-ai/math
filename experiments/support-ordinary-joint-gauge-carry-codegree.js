@@ -25,4 +25,27 @@ for(const mode of ['linear','quadratic']){
   assert.equal(m(carry(x)-carry(z)),W(x,z,c,d));
  }
 }
-console.log(JSON.stringify({prime:p,j0,genericCases:cases,genericComparisons:matches,exceptionalShapes:['affine','quadratic']}));
+
+const R=Array.from({length:p-1},(_,i)=>i+1).filter(x=>x!==j0&&x<m(j0-x));
+const pts=R.map(x=>({x,A:m(x*x*x+2*x*x+1)}));
+let pairlabels=0, exlabels=0;
+function labels(U,V){const dx=m(U.x-V.x), da=m(U.A-V.A), a=m(P(U.x)-P(V.x));
+ if(!dx||!da||!a)return null;const S=m(a*inv(da));return [S,m(dx*S)];}
+for(let i=0;i<pts.length;i++)for(let j2=i+1;j2<pts.length;j2++){
+ const a=pts[i],b=pts[j2],bins=new Map;
+ for(const Z of pts){const L=labels(a,Z),R=labels(b,Z);if(!L||!R)continue;
+  const h=m(L[0]-R[0]),t=m(L[1]-R[1]),key=h+':'+t;
+  if(!bins.has(key))bins.set(key,[]);bins.get(key).push(Z);
+ }
+ let exc=0;
+ for(const [key,ls] of bins){const [h,t]=key.split(':').map(Number),c=m(h*inv(a.x-b.x)),
+ d=m((t-b.x*h)*inv(a.x-b.x)-c*a.x);pairlabels++;
+ if(c&&m(d+c*j0))assert(ls.length<=2);
+ else {
+  exc++; exlabels++;
+  for(const z of ls)assert.equal(z.A,c?m(a.A+(z.x-a.x)*inv(c)):m(a.A+(P(z.x)-P(a.x))*inv(d)));
+ }
+ }
+ assert(exc<=2);
+}
+console.log(JSON.stringify({prime:p,j0,genericCases:cases,genericComparisons:matches,pairlabels,exlabels,exceptionalShapes:['affine','quadratic']}));

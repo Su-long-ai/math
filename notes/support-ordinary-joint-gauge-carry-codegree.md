@@ -62,4 +62,27 @@ For a fixed pair of original source references the compatible q **attaches** to 
 \]
 is \(0\bmod q^2\). The analogous quadratic expression uses \(P_0(x)-P_0(x')\) in place of \(x-x'\) and \(P_0(z)-P_0(x)\) in place of \(z-x\). These congruences do not force zero as integers at the full critical physical height. The template cap is a genuine gain only on unusually populous raw bins; a typical lower \(\sim U/X\) need not exceed \(M/X\) at critical height. Neither this codegree classification nor the diagonal row action gives a positive original coherent lower, or a bound for a graph with only one of the two gauges.
 
+## 3. The same codegree gives an actual two-additive-frequency fourth upper
+
+One need not assume gauges on a whole graph to use the calculation. Fix two distinct actual source upper heads \(x,x'\) and their carries. A given relative pair
+\[
+ S(x,z)-S(x',z)=h,\qquad T(x,z)-T(x',z)=\tau
+\]
+already forces \(S(x,z)=[\tau-(x'-z)h]/(x-x')\). Thus \(S(x,z)=c(x+z)+d\), \(S(x',z)=c(x'+z)+d\) with \(c=h/(x-x')\) and common \(d\) read from the two given levels. The same calculation of \(F_{c,d}(x,z)-F_{c,d}(x',z)\) gives at most two native heads in a generic fibre. For the two forbidden shapes there are now **at most two exceptional relative pairs per fixed source pair**: when \(c=0\), \(d\) is pinned by
+\[
+            d(A_x-A_{x'})=P_0(x)-P_0(x'),
+\]
+and when \(c\ne0,d=-cj_0\), \(c\) is pinned by
+\[
+                  c(A_x-A_{x'})=x-x'.
+\]
+The right sides are units for two distinct heads in the actual signed-private raw bin (equal midpoint squares at a fixed raw gap would give signed-reflected chords). If \(A_x-A_{x'}=0\) the respective exception cannot occur. In either permitted exception all true common targets are on their stated single carry curve. 
+
+Let \(w_{xz}\) be any actual old edge weights bounded by \(w_*\), and \(a_{xz}\) any fixed coefficients of modulus at most one, including a fixed literal native Mellin twist. Set \(B_{\xi,\zeta}(x,z)=w_{xz}a_{xz}e_q(\xi S(x,z)+\zeta T(x,z))\) on the actual physical matrix. Expanding the fourth trace and applying genuine Haar orthogonality over the two additive frequencies groups each actual source pair by the preceding relative labels. Generic fibre count \(\le 2L\) costs \(L m_R\) per source pair after taking absolute values of the unchanged edge weights; the two exceptional labels cost at most \(2C_*^2\). Pairs sharing a source head have \(L\)-bounded multiplicity and cost \(L m_L m_R^2\). Therefore
+\[
+ \mathbb E_{\xi,\zeta}\|B_{\xi,\zeta}\|_{S_4}^4
+ \ \ll Lw_*^4\big(m_L^2m_R+m_Lm_R^2+m_L^2 C_*^2\big).
+\]
+Restricting both additive frequencies to nonprincipal with their usual average changes this upper by only a bounded factor, by positivity of the Schatten moment. In a true balanced \(m\)-row dense block it is a power upper relative to the positive fourth scale unless some genuinely native carry line has occupancy nearly \(m\). This is an upper in the **joint** two-additive-frequency family: no matching lower is asserted there, and it cannot be substituted for the old single additive frequency. There is also no claim that the exceptional native line gives an exact integer chart at this height.
+
 [Regression](../experiments/support-ordinary-joint-gauge-carry-codegree.js) checks both exceptional algebraic forms and the exact finite-field codegree calculation in 6,120 generic tests. The two normalized formulas used here are separately checked on the genuine integer ordinary-three-pole fixture in [the polar companion regression](../experiments/support-ordinary-old-graph-polar-companion.js); the finite-field exceptional templates in the new regression are not represented as high-density physical fixtures.
