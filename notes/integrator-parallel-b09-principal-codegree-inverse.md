@@ -875,3 +875,122 @@ end{cases}
 }
 	ag{35}
 ]
+
+
+---
+
+## 14. The two-way exceptional surface is a rank-one B09 correspondence
+
+The remaining dimension-(2), two-way dominant branch has an additional exact
+factorization which is useful for arithmetic classification.
+
+Let the two reference transitions be
+[
+e_i=(a_i,b_i),qquad i=1,2,
+]
+and put
+[
+w_i=arphi(a_i,b_i)
+e0.
+]
+On their common principal-neighbour locus a candidate transition
+[
+e=(a,b)
+]
+satisfies
+[
+oxed{
+w_iarphi(a,b)
+=
+arphi(a_i,a)arphi(b_i,b),
+qquad i=1,2.
+}
+	ag{36}
+]
+
+Assume we are on the only unpayable projection branch from Section 11, so
+both source and target projections are two-dimensional. In particular the two
+reference source chords are distinct and the two reference target chords are
+distinct; if, say, (a_1=a_2), dividing the two equations in (36) would
+force one bounded-degree equation in (b) alone, making the target projection
+one-dimensional and hence already paid by (22). The same argument applies to
+(b_1=b_2).
+
+Define the one-chord rational functions
+[
+U(a)
+=
+rac{arphi(a_1,a)}{arphi(a_2,a)},
+qquad
+V(b)
+=
+rac{arphi(b_1,b)}{arphi(b_2,b)}.
+	ag{37}
+]
+The rooted one-character nonconstancy theorem implies that both (U) and
+(V) are nonconstant on the clean chord plane: replacing (arphi) by
+(d(	ext{source})	heta) changes the old quotient only by a nonzero
+reference-dependent constant.
+
+Dividing the two equations in (36) gives the **separable product law**
+[
+oxed{
+U(a)V(b)=rac{w_1}{w_2}.
+}
+	ag{38}
+]
+
+Moreover either equation in (36) gives the rank-one factorization
+[
+oxed{
+arphi(a,b)
+=
+rac{arphi(a_1,a)arphi(b_1,b)}{w_1}
+=
+rac{arphi(a_2,a)arphi(b_2,b)}{w_2}.
+}
+	ag{39}
+]
+
+Thus every dangerous exceptional component is contained in the exact
+characteristic-zero system
+[
+oxed{
+egin{cases}
+d(b)-d(a)=D,\
+U(a)V(b)=w_1/w_2,\
+arphi(a,b)=arphi(a_1,a)arphi(b_1,b)/w_1.
+end{cases}
+}
+	ag{40}
+]
+The first two equations already define a generically two-way finite
+bounded-degree correspondence.  The third says that the genuinely nonlinear
+antisymmetric B09 kernel becomes **rank one on that correspondence**.
+
+This is much more rigid than an unspecified algebraic surface.
+
+### Consequence for the inverse branch
+
+The super-KST alternative (35) may now be sharpened to
+[
+oxed{
+delta	ext{-excess}
+Longrightarrow
+egin{cases}
+	ext{generic B09-principal pair density }
+le n^{-delta/4+o(1)},\
+	ext{or}\
+	ext{a rich exact score-shifting correspondence on which }
+arphi	ext{ factorizes rank one}.
+end{cases}
+}
+	ag{41}
+]
+
+The second branch is the only algebraic object that still needs to survive
+the inherited full-support holes, high-(R) clique and eight-gap
+outside-mask divisor separation.
+
+No claim is made here that every rank-one correspondence is impossible.
+Equation (40) is the exact normal form to use for that classification.
