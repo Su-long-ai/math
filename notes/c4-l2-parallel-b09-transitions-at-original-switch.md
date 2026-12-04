@@ -319,3 +319,218 @@ A successful route would give:
 This is now a same-carrier problem.
 
 **Main scalar theorem remains OPEN.**
+
+
+---
+
+## 10. One opposite parallel transition pair determines the full C4 up to subpower multiplicity
+
+Take the pair
+[
+E_{02}=(c_{02},e_{02}),
+qquad
+E_{13}=(c_{13},e_{13}).
+]
+
+Knowing these two complete transitions means knowing:
+
+- the four matching-0 roots
+  [
+  a_0,a_1,a_2,a_3,
+  ]
+  because
+  [
+  c_{02}=(a_0,a_2),qquad
+  c_{13}=(a_1,a_3);
+  ]
+- the four target roots on physical edges
+  [
+  e_{02},e_{13};
+  ]
+- their common exact increment
+  [
+  t_0.
+  ]
+
+From the matching-0 roots,
+[
+oxed{
+h=P(a_1)-P(a_0),
+}
+	ag{11}
+]
+and
+[
+oxed{
+s-r=P(a_3)-P(a_2).
+}
+	ag{12}
+]
+
+From the target edge (02),
+[
+d_{02}=h+r,
+]
+so
+[
+oxed{
+r=d(e_{02})-h.
+}
+	ag{13}
+]
+
+From target edge (13),
+[
+oxed{
+s=d(e_{13}).
+}
+	ag{14}
+]
+
+Thus all six physical edge scores are determined:
+[
+h,quad h+r,quad h+s,quad r,quad s,quad s-r.
+	ag{15}
+]
+
+The only missing physical edge pairs are
+[
+e_{03},qquad e_{12}.
+]
+Their exact nonzero scores are respectively
+[
+h+s,qquad r.
+]
+
+Each nonzero cubic chord fibre has only
+[
+M^{o(1)}
+]
+actual ordered root-pair lifts. Therefore
+[
+oxed{
+(E_{02},E_{13})
+Longrightarrow
+M^{o(1)}
+	ext{ full twelve-root hollow C4 states.}
+}
+	ag{16}
+]
+
+The same proof gives
+[
+oxed{
+(E_{03},E_{12})
+Longrightarrow
+M^{o(1)}
+	ext{ full states.}
+}
+	ag{17}
+]
+
+All switch levels and all Cayley/raw labels of the completed state are then
+determined with the same subpower ambiguity.
+
+---
+
+## 11. C4 count as a parallel-transition graph edge count
+
+For fixed exact (t_0), let
+[
+mathscr E_{t_0}
+]
+be the retained transition set of clean physical chord transitions
+[
+(a,b),qquad d(b)-d(a)=t_0,
+]
+on the bank-first root-injective carrier.
+
+Build a graph
+[
+mathscr G_{t_0}^{02|13}
+]
+whose vertices are transitions in (mathscr E_{t_0}), and join
+[
+E_{02}sim E_{13}
+]
+whenever they occur as the opposite pair in a retained hollow C4.
+
+Equation (16) gives
+[
+oxed{
+#{	ext{retained C4s at }t_0}
+le
+M^{o(1)}
+e(mathscr G_{t_0}^{02|13}).
+}
+	ag{18}
+]
+
+Conversely every graph edge has only subpower many C4 completions, so the two
+counts are equivalent up to (M^{o(1)}).
+
+Moreover
+[
+|mathscr E_{t_0}|
+le
+R_{t_0}
+	ag{19}
+]
+up to the fixed role/orientation convention, because a transition is exactly
+an ordered pair of true chord states whose exact scores differ by (t_0).
+
+On the hard dyad,
+[
+|mathscr E_{t_0}|le M^{o(1)}U.
+	ag{20}
+]
+
+Therefore the short private-C4 population is literally a family of sparse or
+dense graphs on at most (M^{o(1)}U) fixed-increment physical transitions.
+
+---
+
+## 12. Correct use of the B09 principal graph theorem
+
+The literal B09 principal relation is now a relation on exactly the same
+vertices as (mathscr G_{t_0}^{02|13}).
+
+Hence
+[
+mathscr G_{t_0}^{02|13}
+=
+mathscr G_{t_0,m prin}
+sqcup
+mathscr G_{t_0,m nonprin}
+]
+after the standard denominator charts are removed.
+
+On the bank-first globally (p)-root-injective carrier, the corrected
+two-reference B09 theorem applies to the **principal** subgraph:
+outside its dimension-two modular rank-one correspondence,
+[
+oxed{
+e(mathscr G_{t_0,m prin})
+ll
+M^{o(1)}
+left(
+N_{t_0}^{3/2}n^{1/2}
++
+N_{t_0}
+ight),
+qquad
+N_{t_0}=|mathscr E_{t_0}|.
+}
+	ag{21}
+]
+
+This does not by itself sum to the global (nU^2) target over all (t_0),
+and no such claim is made.
+
+The genuine gain is that the principal/nonprincipal B09 split is now
+performed **before** any C4 completion or scalar squaring: no extra physical
+multiplicity remains after the graph edge is chosen.
+
+Thus any future centered aggregation can work directly with the C4 graph
+edge coefficient.
+
