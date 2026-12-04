@@ -230,3 +230,121 @@ both target chords, in exact rational orientation; in all sixteen
 tests the owner forward valuation is \(-1\) and the reverse is
 zero. This verifies the integer phase convention, not a uniform
 off-port product unit.
+
+
+## 5. Crossed owner prime: a gauge-free same-source star
+
+There is a separate positive exact-arithmetic phenomenon which
+does **not** disappear under the source-score gauge. Read the
+whole opposite row and now trial the **tail** \(y\) of the moving
+\(c=(x,y)\). For a fixed finite list of known opposite actual
+chords \(d_j=(a_j,v_j)\), with distinct regular true head scores,
+consider their exact source-gauge-free phases
+\[
+  \phi_j=\phi(c,d_j)=G\theta(c,d_j),\qquad
+     G=f(x)-f(y).
+\]
+Assume the pertinent true scores and physical cross differences
+with \(y\) are nonzero, as when the \(d_j\)'s are the two
+different chords of the original opposite row under the usual
+raw/score privacy. The list need not share a target head.
+
+For a chosen owner \(i\), read \(a=a_i\) and consider a prime
+\(r\mid Q(a,x)\) outside a known product depending only on
+the exposed opposite data and the trial \(y\).
+The measured cofactor now joins two **different** original rows.
+At \(r\) the integer \(f(x)\) reduces to \(f(a)\).
+The source and target raw gaps and chord scores are units
+by excluding known factors \(Q(a,a_j),Q(a,y),v_j-y\),
+\(f(a)-f(y)\), and \(f(a_j)-f(v_j)\), along with the analogue
+of the trial-root factors of §2 for the root \(a\).
+The actual inter-port ordinary-cap equality \(x-y=a_j-v_j\)
+can be excluded with the known \(Q(a,y+a_j-v_j)\).
+For \(j\ne i\), the head factor \(f(a_j)-f(x)\) reduces
+to the nonzero known \(f(a_j)-f(a)\), pre-excluded.
+For \(j=i\), that factor is the exact
+\((a-x)Q(a,x)\), with \(a-x\) a unit.
+
+To keep every remaining literal factor a unit simultaneously,
+evaluate it at the two geometric complex roots \(X\) of
+the monic \(Q(a,X)\) over characteristic zero and take its
+known integer resultant. The numerator bracket is
+\[
+        Q(a_j,v_j)(X-y)^2
+                      -(f(a)-f(y))(a_j-v_j).
+\]
+Its remainder modulo \(Q(a,X)\) has linear coefficient
+\(-Q(a_j,v_j)(a+2y)\ne0\). For the denominator multiply the
+ordinary bracket by both cross gaps. Its remainder comes from
+\[
+ (a_j-X)^2[f(v_j)-f(y)]-(v_j-y)^2[f(a_j)-f(a)],
+\]
+and its linear coefficient is
+\(-(2a_j+a)[f(v_j)-f(y)]\ne0\). Both linear forms therefore
+have strictly positive resultant by the same completed-square
+calculation in §3. All exact resultants and their heights are
+available before exposing \(x\); the finite list of their prime
+divisors may be included in the known product. If one wants
+both actual axis levels and all four chord scores to be units
+at \(r\) in the original two-row array, their needed reductions
+are also known once \(f(x)\) is replaced by \(f(a)\).
+A zero exact trial value in these additional tests is a
+specified \(f(y)\) given the opposite row and owner; at most
+one actual \(y\) per data, again globally \(Ln^5\).
+
+Thus for every prime \(r\) outside the known product,
+\[
+ v_r(\phi_i)=v_r Q(a_i,x),\qquad v_r(\phi_j)=0\quad(j\ne i)
+                   \qquad\hbox{when }r\mid Q(a_i,x).       \tag{C}
+\]
+The distinction from (P) is that (C) is a **numerator zero in
+the actual crossed quadratic cofactor** and \(G\) is a unit.
+This is a valuation of the gauge-free factor itself.
+It applies to a same-source ratio \(\phi_i/\phi_j\) without
+requiring an unknown vertex gauge to factor.
+
+All the counting remains at fifth scale. Given the whole
+opposite quartet and trial \(y\), \(a_i\) is already known.
+Use the same squareclass/Pell receiver on the known-anchor
+binary quadratic \(Q(a_i,x)\), which gives only divisor-many
+physical \(x\)'s per exact class. The other chord of the source
+quartet now has its old **exact** score read from \(t,G\).
+Thus except for globally \(Ln^5\) mass (or the small Rankin
+enlargement of §1) there is a fresh odd prime \(r_i\) for every
+member of this same-source star. The marks for distinct
+target heads on the star are distinct, since their simultaneous
+head cubic residue equality would divide the excluded exact
+\(f(a_i)-f(a_j)\). The exact squareclasses of the \(\phi_j\)'s
+are independent on this same-source star. More quantitatively,
+an arbitrary menu of \(B\) exact squareclasses of a fixed
+monomial \(\prod_j\phi_j^{e_j}\) with an odd \(e_i\)
+costs \(Ln^5B\) on the original positive source. Indeed
+(C) forces the odd support of \(Q(a_i,x)\) into the known
+product and the predicted class; §1 then reconstructs \(x\).
+The monomial and the menu may be chosen by the already read
+data from a fixed finite family. This receiver extends to
+rational gauges whose prime support is already known from
+those data, and to the actual nonzero source/target score
+factors when their unit reductions are imposed above.
+
+For the pure cube, the exact fixed-\(d\) refinement in §4
+gives the same receiver for every exponent vector nonzero in
+\((\mathbb Z/d\mathbb Z)^k\). At a coordinate \(e_i\not\equiv0
+\bmod d\), the argument confines the
+\(d/\gcd(d,e_i)\)-power-free part of \(Q(a_i,x)\) to the
+known support. Finite exclusion then gives independence
+in the full exponent box, without falsely assuming a single
+fresh valuation at each coordinate is a unit modulo
+composite \(d\).
+
+The [expanded exact regression](../experiments/check_support_fresh_cofactor_prime_poles.js)
+checks all 32 same-source owner/off-owner valuations across the
+two actual original fixtures. It also records an important
+genuine **off-source** interference: in the pure fixture a
+valid owner crossed prime 409 gives \(+1\) at its owner
+\(\phi_{22}\), 0 at the other same-source \(\phi_{21}\), and
+\(-1\) at \(\phi_{12}\) on the other true source chord.
+Thus the full gauge-free checkerboard quotient has valuation
+2, not odd, at this prime. As promised, (C) is not an
+ungauged two-source product theorem and is not a lower for
+a prescribed finite-field primitive character.
