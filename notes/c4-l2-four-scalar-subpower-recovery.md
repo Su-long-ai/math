@@ -389,3 +389,224 @@ stronger arithmetic recovery (19), but still needs a correlated count of its
 four scalar coordinates.
 
 **Main scalar theorem remains OPEN.**
+
+
+---
+
+## 10. Strengthening: (t_0) is not needed for root recovery
+
+Section 5 used (t_0) to recover the last matching column.  That is
+unnecessary once the uniform nonzero cubic chord fibre is used directly.
+
+From Sections 2--4,
+[
+(h,t_1,t_2)
+]
+already determine, with (M^{o(1)}) multiplicity,
+
+- all eight roots in columns (1,2);
+- the physical scores
+  [
+  r=d_{12},qquad s=d_{13};
+  ]
+- hence the remaining matching-(0) edge scores
+  [
+  d_{01}=h,qquad d_{23}=s-r.
+  ]
+
+Both are nonzero on the four-distinct physical-position carrier.
+
+Therefore the ordered edge (01) has only
+[
+M^{o(1)}
+]
+true root-pair lifts, and independently edge (23) has only
+[
+M^{o(1)}
+]
+true root-pair lifts.
+
+Once those four roots are chosen, the third switched level is no longer free:
+[
+oxed{
+t_0
+=
+h+r+P(x_{01})-P(x_{23}).
+}
+	ag{25}
+]
+
+Hence
+[
+oxed{
+(h,t_1,t_2)
+Longrightarrow
+M^{o(1)}
+	ext{ full twelve-root hollow states, including }t_0.
+}
+	ag{26}
+]
+
+So the genuine minimal scalar coordinate set is only **three exact integers**.
+
+---
+
+## 11. Exact one-center degree-square reduction
+
+Let
+[
+mathcal T_U
+=
+{t:R_tge U}
+]
+for the two switched levels retained on the minimal bad core, and put
+[
+T= M^{-o(1)}U/sqrt n.
+]
+
+Choose edge (01) as the physical score (h).  Every surviving code has
+[
+R_hge T.
+	ag{27}
+]
+
+Moreover (5) and (7) imply the literal chord incidences
+[
+oxed{
+h-t_1in V,
+qquad
+h-t_2in V,
+}
+	ag{28}
+]
+where (V) is the full nonzero genuine cubic difference support.
+
+Define
+[
+d_U(h)
+=
+#{tinmathcal T_U:h-tin V}.
+	ag{29}
+]
+
+By (26), each scalar triple ((h,t_1,t_2)) has only (M^{o(1)}) physical
+lifts.  Therefore
+[
+oxed{
+mathcal I_2^{m hp}(U)
+le
+M^{o(1)}
+sum_{h:R_hge T}
+d_U(h)^2.
+}
+	ag{30}
+]
+
+This is a purely scalar sufficient upper which nevertheless came from the
+full twelve-root arithmetic.
+
+Using
+[
+1_V(v)le r(v),
+]
+put
+[
+F_U(h)
+=
+sum_{tinmathcal T_U}r(h-t).
+	ag{31}
+]
+Then
+[
+d_U(h)le F_U(h),
+]
+so
+[
+oxed{
+mathcal I_2^{m hp}(U)
+le
+M^{o(1)}
+sum_{h:R_hge T}
+F_U(h)^2.
+}
+	ag{32}
+]
+
+Thus the short positive target follows from the localized two-center estimate
+[
+oxed{
+sum_{h:R_hge U/sqrt n}
+left(
+sum_{t:R_tge U}r(h-t)
+ight)^2
+ll
+M^{o(1)}nU^2.
+}
+	ag{33}
+]
+
+The threshold constants/dyadic upper cut can be restored without changing
+the scale.
+
+---
+
+## 12. Why (33) is exactly the support-level obstruction
+
+The Singer perfect-difference model has
+
+- (r(v)=1) on every nonzero difference;
+- (R_tasymp n^2) on every nonzero scalar;
+- (Uasymp n^2).
+
+Then
+[
+F_U(h)asymp n^2
+]
+for (asymp n^2) values of (h), so the left side of (33) is
+[
+asymp n^6,
+]
+whereas
+[
+nU^2asymp n^5.
+]
+
+Thus (33) fails by exactly the already-known factor (n) in the abstract
+perfect-difference model.
+
+This is useful: the entire Singer no-go has now been localized to one explicit
+degree-square quantity.  There is no additional hidden root multiplicity.
+
+---
+
+## 13. Relation to the centered hard-level kernel
+
+The function in (31) is exactly the hard-level/chord convolution appearing in
+the main two-center audit:
+[
+F_U(s)=sum_{tinmathcal T_U}r(s-t).
+]
+
+Its full square norm is
+[
+sum_sF_U(s)^2
+=
+sum_{t,t'inmathcal T_U}R_{t'-t},
+	ag{34}
+]
+whose rank-one principal part is normalization-forced.
+
+Equation (32) shows that the private-(C_4) short branch requires the same
+correlation, but **localized to physical scores (h) which themselves have
+large (R_h)**.
+
+Therefore the latest unified centered main frontier is not merely analogous
+to the C4 problem.  After the three-scalar recovery it is literally the same
+hard-level/chord convolution, with one extra physical high-(R_h) mask.
+
+A purely positive proof of (33) cannot work in the Singer model.  The missing
+gain must come from the real cubic labels/holes/centered Ceva structure before
+the positive collapse (31)--(34).
+
+This gives an exact score-side bridge between the short private-C4 branch and
+the long two-center branch.
