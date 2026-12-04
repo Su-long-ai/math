@@ -1,5 +1,8 @@
 # STATUS
 
+**Main-integrator update, 2026-12-04 — root-injective mask / private-necklace compatibility is now typed.** Once a hard scalar (t) and genuine prime (p) have a globally (p)-root-injective physical subset whose eligible working graph retains at least (n^{-delta/32+o(1)}) of the original hard edges, the existing private-long-necklace proof runs unchanged: its working graph was already allowed to be non-induced, while every chord/hole test is made in the full original ambient (Gamma_t). Thus the mask cannot create fake holes; witness conflicts only improve; all (6k) selected roots remain in the same (A_p); and the corrected modular B09 principal graph legitimately has (O(n)) two-reference codegree on the resulting ladder. The remaining gate is now purely **density-retention localization**: show the global root-injective bank lower supplies that retained-edge fraction on enough of the same excess-carrying hard scalar fibres. See [root-injective private-necklace compatibility](notes/integrator-root-injective-private-necklace-compatibility.md).
+
+
 **Main-integrator correction, 2026-12-04 — B09 principal graph has a prime-scale gate.** The literal one-character ladder condition is a congruence in the chosen good (mathbf F_p^	imes), not a characteristic-zero equality. The earlier unconditional promotion to an exact B09 correspondence is withdrawn. The valid two-reference theorem is finite-field: if
 [
 ho_p=max_{ar x}#{xin A:xequivar xpmod p},
