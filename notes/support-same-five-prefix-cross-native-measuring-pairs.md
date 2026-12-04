@@ -37,3 +37,28 @@ Even the genuine mixed-row single-state C01 comparison on those two **first** re
 
 
 The [integer regression](../experiments/support_same_five_prefix_cross_native_measuring_pairs.py) uses \(P(x)=x^3\), visible chords \(a=(6,14),c=(33,18)\) and visible head \(z=25\). The two real completions are \((2,45,35)\) at \((p,t)=(191,-18145)\), and \((7,59,54)\) at \((137,-17810)\). All eleven actual roots are signed raw/score-injective at the measuring 191 (and at 137); their exact common score is 48258, while the second true old row shift modulo 191 is 47 and the common opposite potential is 171. The states really use different old native marks and the same actual visible root coordinates.
+
+
+## 4. A whole globally measuring-injective fan inside a fixed prefix/pivot block
+
+The preceding 11-root test extends from one opposite state to a polynomial fan. Fix a broad literal prefix \(P\) with \(m\) original marked completions of comparable actual coefficients, and view an original completion \(E\) as carrying its own native \(p_E\). For each \(E\), put a conflict edge between two opposite candidate positions \(F,G\) if their **new actual roots** intersect or have a signed raw/score alias at \(p_E\). After summing over pivots, the number of such conflicts is \(O(Lm^2)\), with \(L=M^{o(1)}\):
+
+* For a fixed actual new root, the original fixed exact \(K\) leaves only \(L\) opposite completions, including their own prime marks. Hence only \(O(Lm)\) pairs of completions share a new actual root before even choosing the pivot.
+* For two completions with disjoint new roots, any raw/score alias is witnessed by a fixed nonzero actual integer difference or sum. Only subpower many original bank primes divide it, and the original fixed prefix plus a prime gives at most \(L\) pivots. This bounds the sum of alias edge counts, not a hypothetical independent random choice of \(p\).
+
+The sum over pivots of candidates failing the individual tests in §2 is \(O(Lm)\). If \(m\) has fixed-power size, Markov therefore leaves a fixed fraction of the original pivot count, each with \(\gg m\) candidates after individual trimming and \(O(Lm)\) total genuine conflicts. The usual greedy rank bound (or the independent-set bound \(v^2/(2e+v)\)) gives at least \(m/L\) actual opposite completions whose **entire new witness dictionary** is globally signed raw/score-injective at that single already-known \(p_E\). Include the visible prefix and the pivot's own new roots: the individual trimming has already removed all their aliases. On the comparable original-weight dyad both pivot and retained fan populations keep their unchanged weights at only subpower loss. No claim is needed about averaging arbitrary highly heterogeneous records through an unweighted coloring; one should first take a true weight dyad or prove its own weighted conflict budget.
+
+The fan's original old marks are the authentic \(q\)'s of its members, and all old levels \(t_F\) are units modulo the pivot's \(p_E\). This globally measuring-injective dictionary is built for one fixed visible prefix and one actual pivot. It is not a common global dictionary at \(p_E\) across arbitrary prefixes.
+
+## 5. One actual transverse reuse of the same entire fan
+
+Independently of any native congruence, write \(\Delta=D(a)-D(c)\). The actual transverse re-pairing sends each original two-record atom \(((a,b),(c,d))\) to
+\[
+ ((a,c),(b,d)),\qquad
+ D(a)-D(c)=D(b)-D(d)=\Delta .
+\]
+Thus the whole new fan has **one fixed actual first four-root record** \((a,c)\), a constant true exact level, and a fixed head \(z\) in every target \((b,d)\). Its measuring dictionary at the pivot \(p_E\) is the actual one in §4. Here \(p_E\mid t_E\), not necessarily \(p_E\mid\Delta\), and certainly not \(p_E\mid t_F\).
+
+For the literal checkerboard on the four original chords, this transpose exchanges the horizontal and vertical pairs. The additive checkerboard changes sign and the antisymmetric B09 quotient inverts; these are identities on the same atoms (the two vertical reversal signs cancel). This is **not** the different simultaneous inner recut of the two records, whose voltages need not be preserved. The payable axes \(\Delta=0\) or \(p_E\mid\Delta\), if needed, are visibly determined from the two complete chords in the original prefix and attach by their actual nonzero difference or its exact-score divisor fiber.
+
+This constructs an actual mixed-row, fixed-exact-level target fan at one measuring prime, with original native weights still attached to their original atoms. It does not itself supply a true centered mode or a narrow observed \(H,\nu\) label. If a receiver requires \(p_E\mid\Delta\) or one frozen root mask over all prefixes, it is not this receiver.
