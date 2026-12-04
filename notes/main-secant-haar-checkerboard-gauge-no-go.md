@@ -267,6 +267,135 @@ This no-go is stronger than observing that the two formulas look
 different: row/column gauges are exactly the ambiguity invisible to a
 Schatten norm, and the rectangle test removes that ambiguity.
 
+
+---
+
+## 4A. The complete checkerboard word is already the paired-B09 quotient holonomy up to endpoint gauges
+
+There is no separate escape by multiplying in the already-existing paired
+B09 quotient phase.  It is already contained in the checkerboard word.
+
+For a source chord
+\[
+c=(a,b)
+\]
+and target chord
+\[
+d=(x,y),
+\]
+put
+\[
+j=a-b,\qquad q=Q(a,b),\qquad
+k=x-y,\qquad q_d=Q(x,y).
+\]
+The first and switched B09 phases are
+\[
+\lambda(c,d)
+=
+\frac{j q_d-kq}{jq},
+\]
+\[
+\mu(c,d)
+=
+\frac{
+(x-a)Q(y,b)-(y-b)Q(x,a)
+}{
+(x-a)Q(x,a)
+}.
+\]
+Write
+\[
+\theta(c,d)=\lambda(c,d)/\mu(c,d).
+\]
+
+The complete phase used by
+\`support-single-full-word-rational-haar-fans.md\` is
+\[
+\phi(a,b;x,y)
+=
+[f(x)-f(a)]
+\frac{
+j q_d-kq
+}{
+(x-a)Q(y,b)-(y-b)Q(x,a)
+}.
+\]
+Since
+\[
+jq=f(a)-f(b),
+\qquad
+(x-a)Q(x,a)=f(x)-f(a),
+\]
+we obtain the exact identity
+\[
+\boxed{
+\phi(a,b;x,y)
+=
+\bigl(f(a)-f(b)\bigr)\,
+\theta((a,b),(x,y)).
+}
+\tag{11}
+\]
+
+For
+\[
+E=(a,b,c,d),
+\qquad
+F=(x,y,z,w),
+\]
+the complete checkerboard word is
+\[
+V(E,F)
+=
+\frac{
+\phi(a,b;x,y)\phi(c,d;z,w)
+}{
+\phi(a,b;c,d)\phi(x,y;z,w)
+}.
+\]
+Substituting (11),
+\[
+\boxed{
+V(E,F)
+=
+\frac{f(c)-f(d)}{f(x)-f(y)}
+\,
+\frac{
+\theta((a,b),(x,y))
+\theta((c,d),(z,w))
+}{
+\theta((a,b),(c,d))
+\theta((x,y),(z,w))
+}.
+}
+\tag{12}
+\]
+
+The first factor in (12) is exactly a source-only times target-only gauge.
+Therefore the rational squareclass of \(V\), modulo endpoint gauges, is
+already the genuine paired-B09 quotient holonomy.
+
+Combining (12) with the nonsquare rectangle (8) proves the stronger no-go
+\[
+\boxed{
+\Xi(s)
+\text{ is not the existing paired-B09 quotient holonomy
+up to endpoint gauges.}
+}
+\tag{13}
+\]
+
+Thus adding the already-known B09 quotient word cannot repair the
+positive-to-sec\-ant-Haar transfer: that candidate is not independent of
+the checkerboard word tested above.
+
+The remaining existing spectral coordinate with genuinely different
+typing is the additive B04 voltage/full-frequency state.  It may still be
+used as an orthogonal Hilbert coordinate or a physical projector, but it is
+not a rational-squareclass factor that can algebraically turn (12) into
+\(\Xi\).
+
+
 ---
 
 ## 5. What survives
