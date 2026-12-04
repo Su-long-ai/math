@@ -44,3 +44,18 @@ Remove also all cross pairs of edges that share any actual root. After averaging
 The remaining allowed-frequency Haar cross mean therefore satisfies \(\ge(1-o(1))D>0\) on genuinely **sixteen independent physical raw roots** with original padded weights, common exact \(t,p\), and distinct ordered native state pairs. In particular some \(\eta,\xi,\chi\) give a positive signed contribution on this actual private set, with \(\xi\ne0\), \(\chi\ne1\), and one unchanged lawful \(\eta(j+r)\) gauge. There is no general claim that the two unordered state pairs differ, or that this cross contribution transfers to any signed operator at the old \(p\).
 
 The previous [two exact sixteen-root fixtures](../experiments/check_support_private_full_phase_collisions.js) also have equal \(S\) and full literal pair labels; the \(q=31\) one even has distinct unordered state pairs. They check the demanded physical meaning of the labels independently of this new all-excess extraction.
+
+
+## 3. The genuine two-edge cross is not a four-live-edge signed trace
+
+In the quantitative proof the mirror physical representatives can be fully distinct, but their **cross edges** have identical native upper gap states within each side: in the mirror arrangement \(E'\) has \(F\)'s q state and \(F'\) has \(E\)'s. Cross edges \(E,F'\) and \(E',F\) therefore have the actual \(j-r\bmod q\) pole and leave the small-q regular chart. They cannot be inserted as unrelated live rectangle edges merely because all sixteen integers are physically distinct.
+
+Even when the unordered pair of states is different and all four crossed edges independently happen to be live, equality of two opposite labels does not force four-edge phase flatness. The [stronger BigInt regression](../experiments/check_support_private_full_phase_collisions.js) gives an actual positive 16-root configuration with \(q=47,p=509,t=-750969947\). In the order \(E_1F_1,E_2F_2,E_1F_2,E_2F_1\), the live full literal q labels are
+\[
+          (\mathfrak H,V)=(36,18),(36,18),(17,27),(12,10)
+\]
+with nonzero alternating additive value \(43\) and multiplicative holonomy \(20\) (not one). The old p labels in the exact same order are
+\[
+          (372,375),(28,436),(12,371),(307,198),
+\]
+giving alternating value \(81\) and holonomy \(406\). All old and new horizontal and vertical charts used by these statements are units, and all sixteen physical roots are signed-raw-isolated at both primes (and signed-score-isolated at the older one). This genuine example disproves formal rectangle or conductor transport; it does not preclude a further distribution theorem on the original actual double collisions.
