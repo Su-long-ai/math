@@ -588,3 +588,107 @@ large \(R_c^{\rm port}\), or a strict same-frequency mixed-B09 theorem on
 the simultaneous near-rank-one set.
 
 The unrestricted scalar eighth remains OPEN.
+
+
+---
+
+## 11. Current root-private CRT specialization: the aggregation fibre collapses to one
+
+The obstruction in Sections 2--10 is a real obstruction for a general
+fixed-level two-port family.  It is **not** automatically the live
+obstruction on the newest CRT heavy-strip carrier.
+
+Let
+\[
+\mathcal B^\circ
+\]
+be a globally root-private synchronized strip from
+\`integrator-zero-curl-heavy-strip-inverse.md\`, and use the deterministic
+two-port construction of
+\`integrator-crt-strip-to-clean-two-port-theta.md\`.
+
+For every port transition \(e_i(r,s)\), its graph boundary root
+\[
+u_i(r,s)
+\]
+is literally one of the four physical roots of the outer record \(s\).
+
+Because distinct leaves of \(\mathcal B^\circ\) have disjoint physical root
+sets, a physical root \(a\) belongs to at most one outer leaf \(s\) of the
+book.  Consequently, for a fixed center \(r\),
+\[
+\boxed{
+a(r,s)=a
+\quad\Longrightarrow\quad
+s\text{ is unique inside }\mathcal B^\circ.
+}
+\tag{47}
+\]
+
+Hence every current book cell
+\[
+c=(a,r)
+\]
+contains at most one physical port edge:
+\[
+\boxed{|E_c|\le1.}
+\tag{48}
+\]
+
+In the notation of (6),
+\[
+L_c=
+\begin{cases}
+\alpha_e,&E_c=\{e\},\\
+0,&E_c=\varnothing,
+\end{cases}
+\]
+and the local effective label support satisfies
+\[
+\boxed{
+R_c^{\rm port}=1
+}
+\tag{49}
+\]
+on every occupied current-book port cell.
+
+Thus on the root-private CRT reservoir the edge-to-boundary map does **not**
+produce the historical \(R_c^{\rm port}\) loss.
+
+This does not identify the common-boundary graph word with an ordinary
+chord-transition \(S_4\) rectangle.  C02's coordinate-correction theorem
+still applies:
+\[
+\text{graph common-boundary word}
+\ne
+\text{ordinary chord }S_4\text{ rectangle}.
+\]
+The correct upper remains the genuine two-port graph-word / \(XDY\)
+operator.
+
+The point is narrower and important:
+
+> on the current root-private reservoir, the remaining signed-to-positive
+> loss cannot be blamed on port-edge replication into one boundary cell.
+
+The live loss occurs one level later, when many distinct **center walks**
+with the same outer/boundary state occupy many genuine relative
+\((H,\nu)\)-labels.  Equivalently, it is the weighted
+\[
+P=\sum a_e
+\quad\text{versus}\quad
+Q=\sum a_e^2
+\]
+homogeneity/effective-support problem in the current heavy-strip
+Parseval checkpoint.
+
+Therefore Sections 2--10 should be used as a type guardrail for arbitrary
+families, while the current CRT successor is:
+
+1. preserve root-private fibre-one aggregation;
+2. retain the genuine joint \((\gamma,\chi,\xi_H)\) labels;
+3. classify or pay the large effective-support branch of the center-pair
+   weights.
+
+This specialization supersedes the earlier “diffuse boundary cell” wording
+as the highest-value successor on the newest main carrier.
