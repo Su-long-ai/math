@@ -205,3 +205,59 @@ dictionaries, plus verified discriminant and
 rank-drop counts. The old eight roots are not
 replaceable by the completed tangent test.
 The original scalar eighth remains OPEN.
+
+
+## 5. Robustness under affine carries and bounded-complexity dual modes
+
+The same pointwise signed upper survives an affine first tangent carry
+\(L_{\rm glob}^t v=c\), with a dual linear twist \(P^t v\). Precisely,
+for a chosen degree bound \(d\) allow \(c\) and the eight components of
+\(P\) to be rational functions of \(\kappa\) of degree at most \(d\).
+They can depend arbitrarily on the fixed original pair and on \(s\).
+The coefficient \(\lambda\ne0\) of the quadratic is independent of
+\(\kappa\) (but may depend on the pair and \(s\)). Omit places where
+any coefficient is undefined. At a regular point put \(D=D_{\rm glob}\),
+\(L=L_{\rm glob}\), \(\Delta=L^tD^{-1}L\). The stationary point on the
+affine hyperplane, for \(\Delta\ne0\), is
+\[
+   v_*=-\frac{D^{-1}P}{2\lambda}
+        +D^{-1}L\frac{L^tD^{-1}P+2\lambda c}{2\lambda\Delta}.
+\]
+It has \(L^tv_*=c\), and \(2\lambda Dv_*+P\) is proportional to \(L\).
+Hence for \(L^tu=0\) the phase at \(v_*+u\) is
+\[
+  \lambda u^tDu+\Theta,\qquad
+  \Theta=-\frac{P^tD^{-1}P}{4\lambda}
+       +\frac{(L^tD^{-1}P+2\lambda c)^2}{4\lambda\Delta}.
+\]
+The old normalized rank-7 sign therefore gains the factor
+\(e_p(\Theta)\). At rank drop, cancellation on the radical may give zero;
+the absolute bound \(\sqrt p\) still holds by the elementary rank-6
+quadratic sum, including empty affine rows. If \(L=0\), the earlier
+eight-variable bound still applies when the row is not empty.
+
+Outside \(O(1)\) values of \(s\) the nonzero \(\Delta(\kappa)\) is linear
+or has simple roots and degree two (omit also the bounded zero set of
+\(R(s)\) if convenient). The mixed sum in \(\kappa\) of
+\(\chi_2(\Delta)e_p(\Theta)\) is \(O_d(\sqrt p)\), by the one-variable
+mixed Weil bound (Kummer and Artin–Schreier sheaves, e.g.
+[Katz, Estimates for Mixed Character Sums, intrinsic sheaf construction and references](https://web.math.princeton.edu/~nmk/charsum15.pdf)).
+The needed nontriviality is unconditional here: at a simple geometric
+root of \(\Delta\), the Kummer factor has nontrivial tame inertia of
+order two; the Artin–Schreier rank-one factor has monodromy of
+\(p\)-power order and cannot cancel it. Total conductor is \(O_d(1)\)
+since the crude degree of \(\Theta\) is bounded in \(d\), even if some
+poles coincide. The exceptional \(s\) and rank-drop terms cost as in
+§2. Thus the pointwise \(O_d(p^{-1/2})\) average, the absolute average
+\(1+O(p^{-1/2})\) on good pairs, and the total old-pair estimate in §3
+all survive these dual modes. If \(\lambda\) were allowed to depend
+arbitrarily on \(\kappa\), its rank-7 determinant factor could cancel
+the quadratic sign; that case is not claimed.
+
+This is a complete tangent statement, not a sparse-to-complete theorem.
+In any expansion of an old sparse weight into such dual modes the
+normalization and Fourier coefficient mass still have to be paid.
+For example a single allowed tangent atom has average contribution
+\(p^{-7/2}\) before any conversion to its original weight, so a bounded
+Fourier coefficient mass for its raw indicator cannot justify that
+conversion on the original normalization.
