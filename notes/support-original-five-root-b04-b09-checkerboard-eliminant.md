@@ -100,3 +100,22 @@ For the vertical same-native-score turns, set \(\xi=b_{\rm head}-a_{\rm head}\),
  =\frac{(\xi-\eta)(\xi+\eta)}{\xi\eta}.
 \]
 Thus \(B_{ab}=0\) is a vertical gap or sum alias. The vertical determinant part of \(N_{ab}\) vanishes only at \(j^2=k^2\) since \(g\ne0\) and \(j,k\ne0\). A vertical gap/sum alias is a linear relation in the four old chord endpoints with unit coefficient on the missing mate; use it to substitute for that root in the genuine \(p\mid t\) equation. The result is a **nonzero** cubic in the three actually exposed roots. For instance in pure coordinates \(a=(1,0),\,b_{\rm head}=2\), the forced fourth root for the equations \(j=k,\ j=-k,\ a_{\rm head}+a_{\rm tail}=b_{\rm head}+b_{\rm tail}\) is respectively \(1,3,-1\); the native carry polynomial there is \(-6,20,-8\). Nonzero pure top degree therefore persists for fixed \(\kappa\). Add any two slots of the opposite record to give the true \(3|2\) prefix and pay by the same modular-polynomial rule. The second vertical turn is symmetric, interchanging the two original records. No diagonal or auxiliary phase-zero axis is subtracted from a signed lower here: these are unconditional absolute deletions in the original positive marked population.
+
+
+## 6. Prime-uniform joint labels, including the physical graph voltage
+
+In fact the fixed height of the prescribed values in (4) is unnecessary on the bank mask. The two pure specialization polynomials in §2 have a rational Bézout identity. Clear denominators to get a fixed nonzero integer; then at every sufficiently large good prime \(p\) and **every** field value \(V_0\) the pure polynomial \(\mathcal P(X,0,0,V_0)\) is not identically zero in \(X\). Its top root-degree is also the top root-degree at any field constants \(\kappa,H_0\). Because the actual five roots are raw-injective modulo \(p\) on \(A_p\), the grid zero bound now works directly in \(\mathbf F_p\): at most \(O_P(n^4)\) prefixes for that \(p\), each with divisor-many actual completions. Consequently
+\[
+ \#\{\text{actual atoms at original }p:(H,\nu)=(H_0(p),V_0(p))\}
+ \ll M^{o(1)}n^4. \tag{6}
+\]
+This is uniform even if the two target values are chosen differently at every prime, so the full bank bound is again \(M^{o(1)}n^5\). Any menu of joint label pairs fixed at each \(p\), with at most \(J\) members, costs at most \(J\), including a \(p\)-adaptive exact character kernel of size at most \(J\) from §4. A menu that instead depends on each five-root prefix is not this fixed-label grid bound. The preceding elementary live axes are also given by fixed nonzero polynomial tests modulo \(p\), hence have the same per-prime \(M^{o(1)}n^4\) deletion. The original integer-divisor certificate in §§3–4 remains useful as a literal attached-prime statement; it is not needed for (6).
+
+The physically different graph voltage \(Z_2(u,v)=(v_{\rm head}-u_{\rm head})(D(u)-D(v))/(j_u-j_v)\) also admits (6), with its own polynomial, not by reusing \(Z_1\) as a graph gap. For \(H_2=\eta_1 Z_2(a,c)+\eta_2 Z_2(d,b)\) and \(\eta_2\ne0\), the actual fixed \(H_2=H_0\) equation forces
+\[
+ d_{\rm head}=b_{\rm head}-\lambda(k-s),\quad
+ d_{\rm tail}=d_{\rm head}-s,\qquad
+ \lambda=\frac{H_0(j-r)-(g-h)\eta_1(c_{\rm head}-a_{\rm head})}
+               {(g-h)\eta_2(j-r)} .
+\]
+All denominators are live units and depend only on the visible prefix and fixed label. Thus \(D(d)=h\) is cubic in \(s\); combine it with the same literal holonomy polynomial for \(V\), then take the resultant in \(s\) and the missing \(b\)-mate. The \(V\)-degree is at most nine. The pure \(H_0=0\) resultants at \(((2,1),6,(5,3))\) and \(((4,1),6,(7,5))\) have degree nine and are coprime for each \(\eta_1/\eta_2=\pm1\), as verified exactly by the regression. The denominators at the specializations are nonzero. The native cubic in \(s\) retains its degree there (its leading coefficient is proportional to \(3\lambda^2-3\lambda+1\)), hence no specialization artificially discards a common factor. For \(\eta_1=0\) the pure specialization at the first prefix is a nonzero multiple of \(V^9\), which suffices on the native multiplicative group \(V\ne0\). For \(\eta_2=0,\eta_1\ne0\) the lone graph voltage is already a nonconstant visible-prefix rational function, and the single additive equality alone is a nonzero polynomial after clearing its live denominator. Weighted homogeneity and the same grid argument prove (6) in these cases. A plain telescope depending only on the graph endpoints, or a multiplicative-only phase with **no** visible additive voltage, is not covered.
