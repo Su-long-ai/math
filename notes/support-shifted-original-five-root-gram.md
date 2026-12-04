@@ -82,3 +82,30 @@ Finally over the actual bank support injectivity makes the allowed residues of t
 The exact regression includes two fully actual root-disjoint same-level atoms inside the signed score-injective pure-cube dictionary \([1,41]\) modulo 83. For \(Z_1\) the old true level is 46646; the native alternate scores are \(70,11\), the common potential product is 46, and the actual two voltage terms are \(17,42\). For \(Z_2\) the old true level is 50713; the scores are \(41,80\), the common product is 31, and the two voltage terms are \(62,65\). Both satisfy the shifted equality with signs \(+,+\) on live gates; neither satisfies the unshifted score equality. Thus one cannot simply call the shifted kernel a mask inside the unshifted one.
 
 Equation (2) concerns genuine **two** four-root states, with original native \(p\), known score divisor, old row normalization, and the explicit single-state code. It is not an estimate for the different \((8+8)\)-root mixed-row aggregate Gram, nor does it claim a signed lower or that the old scalar contains this shifted Haar. If an actual source supplies the shifted shared Haar, its support is now directly priced at the original fifth scale and does not require the missing inference from a positive cycle to a coherent B09 frequency.
+
+
+## 5. Stronger adaptive form: a complete first record and one true target head may be fixed
+
+The real label menu in (1) may depend upon the **entire** first record and one actual root \(A=c_{\rm head}\) of the second record at the original \(p\). With that full prefix fixed the **native field fiber itself is uniformly bounded** on the live chart, for both literal voltages and signs; no root-scale divisor forecast of another prime is required. This gives the same global \(M^{o(1)}Jn^5\) upper for \(J\) permitted shifted pairs per full prefix, stronger in its allowed dependence than (2).
+
+Indeed \(c_{\rm tail}=A-r,\ h(r)=f(A)-f(A-r)\). For each given \(r\), the equations \(D(d)=h,\ \Pi_f=\Pi_e-K_0\) give a bounded-degree finite fiber in the two actual coordinates of \(d\). On any possible curve of \(f(d_{\rm head})-f(d_{\rm tail})=h\) both coordinates would have poles of the same positive order at infinity (the leading cubes cancel), so both quadratic potential factors, and then their product, would have a genuine pole. Thus the constant-product condition kills every such curve. It remains to rule out a curve over the variable \(r\) obeying the actual additive shift. Take any place over \(r=\infty\) on a putative dominant component, so \(h\sim r^3,\ c_{\rm tail}\sim-r\). Along the true native score relations
+\[
+ \Gamma_f=f(c_{\rm tail})+f(d_{\rm head})=f(A)+f(d_{\rm tail})
+\]
+is an exact equality of rational functions on this curve.
+
+If \(d_{\rm tail}\) is bounded at the place, then \(d_{\rm head}\asymp r,\ s\sim d_{\rm head}\), and \(\Gamma_f\) is bounded. The recut \(Z_1\) forward term has order \(r^3\) if it occurs and its opposite term has nonzero order \(r^2\); the graph \(Z_2\) forward term has nonzero order \(r^2\) (the fixed \(A-a_{\rm head}\) is a unit by actual root privacy) and its opposite term has order \(r^3\) if present. No additive cancellation is possible if at least one arm is used. If neither is used, \(\Gamma_f=U_0+\Gamma_e\) instead directly fixes the score of the actual \(d_{\rm tail}\) and hence that root up to a constant; its physical completion with the already fixed \(A\) is paid by the native exact score and the prescribed potential. More directly, for a single fixed \(r\), \(d_{\rm tail}\) has at most three choices; on a putative infinite curve with \(d_{\rm tail}\) fixed, the product condition forces \(d_{\rm head}^2\) to track the growing \(c_{\rm tail}^2\) unless the first potential factor is zero. This last case is a genuine raw exceptional zero when both arms are absent, as explained below.
+
+If \(d_{\rm tail}\) has a pole, its pair potential has a true pole. Hence the other pair potential must vanish at infinity and
+\[
+ d_{\rm head}/r\to z,\qquad z^2=-1.
+\]
+The cubic relation then forces \(d_{\rm tail}/r\to z'\), with \((z')^3=z^3-1=-1-z\ne0\). In particular \(s\sim(z-z')r\) and \(z\ne z'\). The leading coefficient of the shifted additive equality after division by \(r^3\) for \(Z_1\) is \(-1+z^3+\eta_1\), nonzero for \(p>5\). For \(Z_2\) it is
+\[
+ (z')^3-\eta_2 z/(z-z').
+\]
+When \(\eta_2=0\) this is nonzero. Otherwise cancellation would require \(z'=z+\eta_2(z+1)/2\). If \(\eta_2=1\), substituting into \((z')^3=-1-z\) forces \(9+5z=0\), impossible outside characteristics \(2,53\). If \(\eta_2=-1\), it forces \(5(1+z)=0\), impossible for \(p>5\). Thus none of these branches can be dominant.
+
+This proves a uniformly bounded field fiber for **at least one nonzero voltage arm** (omit the finitely many additional small primes 5 and 53). In the completely unshifted \(\eta_1=\eta_2=0\) case, the fixed target root and \(\Gamma_f\) give the exact native mate score in \((c_{\rm head},d_{\rm tail})\). If its potential is nonzero then \(\Pi_f\) fixes the other potential and again gives a uniformly bounded fiber. If it is zero, the second loop can only have \(O(1)\) possible pinned heads \(A\) **provided \(\Gamma_f\) is held fixed while scanning \(A\)**. For a prefix-adaptive \(\Gamma_f\), this exception need not be a short list; the fully unshifted case is deliberately *not* claimed for the extra pin. Equation (2) for the unshifted **whole-first-record** receiver remains valid by the simpler prefix grid argument above.
+
+On the nonzero-arm branch summing the bounded fiber over the original \(M^{o(1)}n^4\) marked first records and \(n\) actual pinned target heads gives \(M^{o(1)}n^5\). This relies on the original known nonzero \(t\) attaching its bank primes to each first record, not on an independent sampling of new primes.
