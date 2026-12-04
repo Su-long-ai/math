@@ -281,4 +281,83 @@ What remains is a positive-to-signed statement for this same
 four-difference physical kernel, or an arithmetic theorem showing that
 failure of such a transfer forces an already-paid low-dimensional carrier.
 
+
+## 7. Guardrail: four factors are not four independent geometric dimensions
+
+The wording “four-difference kernel” refers to the four multiplicative
+**factors** in (8), not to four independent coordinates of the positive
+row geometry.
+
+Indeed
+[
+r_i=ho+lambda_i d
+]
+implies, for every pair (i,j),
+[
+oxed{
+r_i-r_j=(lambda_i-lambda_j)d.
+}
+	ag{13}
+]
+Thus the row map (Phi) in (9) has only the original two-dimensional
+moment-plane image ((d,ho)); the three projected coordinates are
+affinely dependent once (d) is known.
+
+For an edge put
+[
+X=d-d',qquad Y=ho-ho'.
+]
+Then (5) is simply
+[
+oxed{
+Xi(s(E,F))
+=
+left[
+Xprod_{i=1}^3(Y+lambda_iX)
+ight].
+}
+	ag{14}
+]
+The polynomial
+[
+F_Lambda(X,Y)
+=
+Xprod_{i=1}^3(Y+lambda_iX)
+	ag{15}
+]
+is a homogeneous binary quartic.  Scaling
+[
+(X,Y)mapsto(cX,cY)
+]
+multiplies (F_Lambda) by (c^4), a square.  Therefore its squareclass
+depends only on the projective direction
+[
+[Y:X]=[s:1].
+	ag{16}
+]
+
+This is exactly consistent with the original definition of (Xi(s)):
+the Haar colour is a one-dimensional projective **edge-direction** code,
+even though it admits the useful four-factor physical factorization (8).
+
+Consequently this note does **not** compress, identify with, or refund the
+four-dimensional native support
+[
+(j,k,r,s)
+]
+in `spectral-one-key-four-dimensional-native-entropy.md`.  That (q^4)
+carrier consists of four genuinely independent row-gap variables; the
+present four factors are evaluations of one affine function of the two
+moment differences.
+
+The lawful gain from (8) is therefore structural/provenance:
+
+* it exposes the nonseparable edge kernel;
+* it places the three genuine projector names on ordered physical
+  difference factors;
+* it removes row-only squareclass gauges.
+
+It is **not** an auxiliary-support compression theorem.
+
+
 **Main scalar eighth remains OPEN.**
