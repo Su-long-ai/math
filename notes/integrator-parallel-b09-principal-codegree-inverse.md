@@ -623,3 +623,147 @@ end{cases}
 
 The first alternative is at the desired local one-power scale. The last two
 are the only new algebraic objects that still require classification.
+
+
+---
+
+## 12. Universal fixed-level holonomy degeneracy is impossible on the clean chart
+
+The dimension-(3) escape left open in Section 11 can be removed.
+
+Fix one clean reference transition
+[
+e_i=(a_i,b_i)inmathcal E_D,
+qquad
+d(b_i)-d(a_i)=D,
+]
+and write
+[
+w_i=arphi(a_i,b_i)
+e0.
+]
+
+Its principal equation for a candidate
+[
+e=(a,b)inmathcal E_D
+]
+is
+[
+H_i(a,b)
+=
+w_iarphi(a,b)
+-
+arphi(a_i,a)arphi(b_i,b)
+=
+0.
+	ag{26}
+]
+
+Suppose (H_i) vanished identically on a full component of the fixed-level
+threefold
+[
+d(b)-d(a)=D.
+]
+
+Specialize the candidate source chord to
+[
+a=a_i.
+]
+Then the fixed-level equation becomes
+[
+d(b)=d(a_i)+D=d(b_i),
+]
+while antisymmetry gives
+[
+arphi(a_i,a_i)=0.
+]
+Hence (26) reduces to
+[
+oxed{
+H_i(a_i,b)
+=
+w_iarphi(a_i,b).
+}
+	ag{27}
+]
+
+It remains only to note that (arphi(a_i,b)) is not identically zero on
+the target score curve
+[
+d(b)=d(b_i).
+]
+
+Write the reference source chord as
+[
+a_i=(x,y),
+qquad
+j=x-y,
+qquad
+q=Q_kappa(x,y),
+]
+so
+[
+g=d(a_i)=jq
+e0.
+]
+For a variable target chord
+[
+b=(z,w),
+qquad
+k=z-w,
+qquad
+r=Q_kappa(z,w),
+]
+put
+[
+h=d(b)=kr=d(b_i)
+e0.
+]
+
+The numerator of (arphi(a_i,b)) is the determinant
+[
+N(a_i,b)=jr-kq.
+]
+On the fixed target score row (kr=h),
+[
+N(a_i,b)
+=
+rac{j^2h-k^2g}{jk}.
+	ag{28}
+]
+
+If this vanished identically on the whole score curve, then the ordinary gap
+(k) would have to satisfy
+[
+k^2=rac{j^2h}{g}
+	ag{29}
+]
+identically. Equation (29) allows at most two gap values, whereas the
+nonzero cubic score curve
+[
+P_kappa(z)-P_kappa(w)=h
+]
+is a genuine one-dimensional algebraic curve and its gap (z-w) is not
+constant. Therefore (N(a_i,b)), and hence (arphi(a_i,b)), is not
+identically zero.
+
+Thus (H_i) is not identically zero on the fixed-level threefold. In
+particular the simultaneous system with two reference holonomies cannot have
+a live three-dimensional component.
+
+So the exceptional branch in (25) sharpens to
+[
+oxed{
+	ext{super-KST principal population}
+Longrightarrow
+egin{cases}
+	ext{already-paid }M^{o(1)}n	ext{ one-sided carrier},\
+	ext{or}\
+	ext{a two-way dominant, dimension-2 exact B09 correspondence}.
+end{cases}
+}
+	ag{30}
+]
+
+There is no universal fixed-(D) holonomy-degenerate branch on the clean
+nonzero-score B09 chart.
