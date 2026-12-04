@@ -52,18 +52,16 @@ for(const row of fixtures){
   for(const v of bin[m(P(u)+P(y)-P(s))]){
    if(!v||new Set([...E,s,y,u,v].map(P)).size!==8)continue;
    const H=hol([r,x],[z,w],[s,y],[u,v]),J=hol([z,u],[r,s],[w,v],[x,y]);
-   if(!H||!J)continue;
-   live++;
-   const code=H*p+J;hist.set(code,(hist.get(code)||0)+1);
+   if(H&&J){live++; const code=H*p+J;hist.set(code,(hist.get(code)||0)+1);}
    const sc=([a,b])=>m(P(a)-P(b)),theta=(a,b)=>m(phi(a,b)*pow(sc(a),p-2));
    const qF=m(theta([r,x],[s,y])*theta([u,v],[z,w]));
    const qA=m(theta([r,z],[s,u])*theta([y,v],[x,w]));
    const fF=m(-phi([r,x],[s,y])*phi([z,w],[u,v])*pow(m(sc([r,x])*sc([s,y])),p-2));
    const fA=m(-phi([r,z],[s,u])*phi([x,w],[y,v])*pow(m(sc([r,z])*sc([s,u])),p-2));
-   assert(qF&&qA&&qF===fF&&qA===fA,"literal CP50 port formula, same old records");
-   const qid=qF*p+qA;qhist.set(qid,(qhist.get(qid)||0)+1);
+   assert(qF===fF&&qA===fA,"literal CP50 port formula, same old records");
+   if(qF&&qA){const qid=qF*p+qA;qhist.set(qid,(qhist.get(qid)||0)+1);}
   }
- let truePair;
+ let truePair,trueRaw;
  if(known){
   const [s,y,u,v]=row.F;
   assert(m0(w)-m0(z)-m0(x)+m0(r)===t);
@@ -72,6 +70,10 @@ for(const row of fixtures){
   const h=hol([r,x],[z,w],[s,y],[u,v]),j=hol([z,u],[r,s],[w,v],[x,y]);
   assert(h===1&&j!==0&&hist.has(h*p+j),"true old paired holonomies");
   truePair=[h,j,hist.get(h*p+j)];
+  const sc=([a,b])=>m(P(a)-P(b)),theta=(a,b)=>m(phi(a,b)*pow(sc(a),p-2));
+  const a=m(theta([r,x],[s,y])*theta([u,v],[z,w])),
+        b=m(theta([r,z],[s,u])*theta([y,v],[x,w]));
+  assert(a&&b&&qhist.has(a*p+b));trueRaw=[a,b,qhist.get(a*p+b)];
  }
- console.log(JSON.stringify({p,k,E,rFactor,B,live,labels:hist.size,max:Math.max(...hist.values()),qLabels:qhist.size,qMax:Math.max(...qhist.values()),truePair}));
+ console.log(JSON.stringify({p,k,E,rFactor,B,live,labels:hist.size,max:Math.max(...hist.values()),qLabels:qhist.size,qMax:Math.max(...qhist.values()),qLive:[...qhist.values()].reduce((a,b)=>a+b,0),truePair,trueRaw}));
 }
