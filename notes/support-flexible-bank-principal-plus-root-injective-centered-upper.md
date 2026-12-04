@@ -28,8 +28,10 @@ On the same bank:
 - the row-centered full-frequency physical relation still has the target
   \(n^{-1+o(1)}\) weighted Schur upper once it is legally placed.
 
-Thus the remaining obstruction is purely the already-known centered
-literal-B09 **proof-order / character-placement** interface.
+Thus the remaining obstruction is the newer, narrower closed-word
+**physical-state-to-prefix copy map** (or an equivalent direct chain-trace
+formulation).  The latest Hilbert-valued composition theorem has already
+removed literal-B09 character placement itself as a separate loss.
 
 The unrestricted scalar eighth remains OPEN.
 
@@ -249,5 +251,6 @@ Thus lowering the first-prime scale is compatible with the strongest
 current all-\(\delta\) geometry and removes the principal-bank concern at
 the same time.
 
-This does not close the unrestricted scalar eighth; it removes a possible
-normalization/scale obstruction from the centered spectral route.
+This does not close the unrestricted scalar eighth; it removes the
+normalization/scale/principal-source obstructions from the centered
+spectral route while leaving the single known non-isometric copy-map gate.
