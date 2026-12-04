@@ -712,3 +712,179 @@ available on the actual excess-carrying A2 carrier.
 - centered/Haar-normalized nonprincipal transfer;
 - the dimension-two modular rank-one correspondence branch;
 - the final scalar eighth theorem.
+
+
+---
+
+## 13. Fixed-arity simultaneous root-injective placement
+
+The same argument is not restricted to one prime.
+
+Fix an integer
+
+\[
+J=O_P(1).
+\]
+
+Choose \(J\) distinct primes
+
+\[
+p_1,\ldots,p_J
+\]
+
+from \(J\) disjoint positive-density sub-banks of the same root-scale
+interval (or sample without replacement from one bank), and generate the
+globally injective masks
+
+\[
+A_{p_1},\ldots,A_{p_J}
+\]
+
+independently.
+
+For one fixed canonical chain, Section 3 shows that in each bank all but an
+\(o(1)\)-fraction of primes are good.  Conditional on good primes, Section 4
+gives whole-chain survival probability at least
+
+\[
+(2B^2)^{-8}
+\]
+
+per mask.
+
+Therefore the probability that the same chain survives **all** \(J\) masks is
+
+\[
+\boxed{
+(1-o(1))(2B^2)^{-8J}
+=
+n^{-o(1)}
+}
+\tag{26}
+\]
+
+because \(J\) is fixed.
+
+Apply linearity of expectation exactly as in Section 5.  On the fixed-power
+top contradiction branch there exist \(J\) distinct root-scale primes and
+\(J\) masks such that the common intersection
+
+\[
+A^\star
+=
+A_{p_1}\cap\cdots\cap A_{p_J}
+\tag{27}
+\]
+
+retains
+
+\[
+n^{6+\delta-o(1)}
+\]
+
+total canonical-chain support.  Repeating Section 7 yields a single cubic
+word satisfying
+
+\[
+\boxed{
+K^\star(\mathbf D)
+\ge
+n^{1+\delta/2-o(1)}
+}
+\tag{28}
+\]
+
+inside \(A^\star\).
+
+For every \(i\),
+
+\[
+\boxed{\rho_{p_i}(A^\star)=1.}
+\tag{29}
+\]
+
+Thus the **same physical A2 word and the same canonical chains** are
+root-injective at every prime in the fixed tuple.
+
+---
+
+## 14. Legal multi-prime exactification interface for a fixed selector
+
+Let
+
+\[
+\mathcal H_{\mathbf Z}(\mathcal A)
+\]
+
+be any fixed cleared integer B09 principal / rank-one selector evaluated on
+one fixed physical atom tuple \(\mathcal A\), after all denominators have
+been retained as nonzero.
+
+Because the cubic is fixed and all physical roots have polynomial height,
+
+\[
+\boxed{
+|\mathcal H_{\mathbf Z}(\mathcal A)|
+\le
+M^{C_P}
+=
+n^{O_P(1)}
+}
+\tag{30}
+\]
+
+for one constant \(C_P\) depending only on the fixed rational formula and
+the polynomial-height regime.
+
+Suppose the **same physical tuple** \(\mathcal A\subset A^\star\) satisfies
+the modular selector at every chosen prime:
+
+\[
+\mathcal H_{\mathbf Z}(\mathcal A)
+\equiv0\pmod{p_i}
+\qquad
+(1\le i\le J).
+\tag{31}
+\]
+
+The primes are distinct, hence
+
+\[
+\prod_{i=1}^Jp_i
+\mid
+\mathcal H_{\mathbf Z}(\mathcal A).
+\]
+
+Choose \(J\) once and for all large enough that, in the fixed polynomial
+height regime,
+
+\[
+\prod_{i=1}^Jp_i
+>
+2M^{C_P}.
+\tag{32}
+\]
+
+Then (30)--(32) force
+
+\[
+\boxed{
+\mathcal H_{\mathbf Z}(\mathcal A)=0
+}
+\tag{33}
+\]
+
+as an exact characteristic-zero equality.
+
+This is the legal form of cross-prime exactification.
+
+It does **not** assert that a dimension-two modular component selected at
+\(p_1\) automatically contains the same physical tuples at
+\(p_2,\ldots,p_J\).  That common-tuple incidence is still an arithmetic
+question.
+
+What (26)--(33) remove is the carrier-placement obstruction: if a later
+argument supplies repeated modular rank-one incidence on the same physical
+atoms at a fixed number of independent primes, all those primes can now be
+taken on one common root-injective A2 carrier and the resulting selector can
+be exactified without changing the chains.
