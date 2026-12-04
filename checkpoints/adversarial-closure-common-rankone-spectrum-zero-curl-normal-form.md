@@ -344,32 +344,43 @@ on every live physical rectangle.
 
 ---
 
-## 6. Relation to the heavy-strip inverse
+## 6. Typing correction: this is B04-voltage curl, not the frozen CRT score-lift curl
 
-The additive conclusion
+The additive conclusion is
 
 \[
-\Delta\zeta=0
+\Delta\zeta_{\rm B04}=0,
 \]
 
-is exactly the type of zero-curl condition from which the deterministic heavy-strip inverse starts.
+where \(\zeta\) is the genuine B04 graph/voltage coordinate appearing in the mixed spectral port.
 
-So the spectral exact-extremizer route and the zero-curl positive route are not unrelated proof searches.
+This must **not** be identified with the zero-curl variable in
+\`integrator-zero-curl-heavy-strip-inverse.md\`, which is the alternating curl of the frozen CRT **integer binary-score lifts** \(s_{ij}\).
 
-At the exact critical limit,
+The existing strip-to-two-port bridge explicitly records the non-implication
 
 \[
 \boxed{
-\text{common moving-center rank-one spectrum}
-\Longrightarrow
-\text{zero-curl physical rectangle source}.
+\text{zero integer CRT curl / same exact }h
+\not\Rightarrow
+\text{zero B04 word voltage}.
 }
 \tag{13}
 \]
 
-The heavy-strip machinery then extracts polynomial synchronized root-private strips.
+No converse intertwiner
 
-This supplies a rigorous conceptual bridge between the long same-frequency obstruction and the heavy-strip frontier.
+\[
+\Delta\zeta_{\rm B04}=0
+\Longrightarrow
+\Delta s_{\rm CRT}=0
+\]
+
+has been proved either.
+
+Therefore the exact spectral extremizer theorem currently yields a genuine **B04-voltage zero-curl carrier**, not yet a heavy-strip source.
+
+A lawful bridge would need an additional same-atom physical identity or a new inverse theorem for B04-voltage-zero rectangles.
 
 ---
 
@@ -454,9 +465,9 @@ A quantitative version of Sections 3--5 should therefore aim to show:
 
 2. if the same \(\xi\) supports many \(\chi\)'s, then the remaining multiplicative rectangle labels concentrate on low-order subgroups;
 
-3. after deleting the resulting small error, the zero-curl heavy-strip inverse applies to a fixed-power share of the original source.
+3. after deleting the resulting small error, either prove a same-atom intertwiner from B04-voltage curl to the frozen CRT score-lift curl, or develop a direct inverse/payment theorem for the B04-voltage-zero carrier.
 
-This is now a precise stability theorem, not a generic “classify near rank-one matrices” request.
+This is now a precise stability theorem, but it is **not yet** a heavy-strip splice.
 
 ---
 
@@ -486,6 +497,6 @@ If one additive fibre contains \(\mu(p-1)\) characters, then additionally
 
 **LIVE P0**
 
-Quantify this exact argument using the existing total \(2\times2\) minor-energy stability theorem and route the resulting near-zero-curl source into the heavy-strip inverse.
+Quantify this exact argument using the existing total \(2\times2\) minor-energy stability theorem, then resolve the remaining **coordinate-typing gate** between B04-voltage curl and the frozen CRT score-lift curl.
 
 The unrestricted scalar eighth estimate remains OPEN.
