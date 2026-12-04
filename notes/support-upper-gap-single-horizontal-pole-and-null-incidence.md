@@ -62,8 +62,17 @@ For each actual first gap point \((j,k)\), equation (4) defines one distinct rea
 \]
 The actual \(q\) is attached only afterwards as a prime divisor of \(j-r\ne0\), with at most \(L\) options; other old marks retain their divisor prices. This is on the actual original once-counted positive corpus. Summing over the same hard roster dyad is power-saving relative to the bank-summed lower \(\sum U^2/L\) whenever \(U\gg n\). In particular there is no \(M^{2/3}\) threshold for the exact-null branch. This argument is for the exact real equation \(kA+jB=0\), not an estimate pretending that a mod-\(q\) incidence already lives on these same real lines.
 
+The separate **exact product collision** \(jk=rs\) is also subquadratic, even when \(kA+jB\ne0\): each nonzero first product gives only \(L\) exact target gap pairs by divisor factorization, then only \(L\) actual rows after the same norm-resonance removal. The actual \(q\) attaches to its nonzero true gap difference, for \(LU\) total.
+
 For \(kA+jB\ne0\) the original independent \(LU(1+M/X)^2\) count still applies. Thus the total bound there improves to
 \[
                  L\big[U(1+M/X)^2+U^{4/3}+U\big].
 \]
 The low-\(U\) nonzero cofactor branch is not closed. A positive transfer into a short exact three-edge value menu or an aligned nonprincipal mode also remains unsupplied. Main scalar eighth OPEN.
+
+The [integer regression](../experiments/support-upper-gap-single-horizontal-pole.py) reads the true recipients and the transverse names just from the exact proposed three-edge value and the full first row. It checks the existing \(t=124686,\ q=89\) source and, crucially, a different genuine case
+\[
+ e=(136,148),\ i=(164,199),\ c=(208,173),\ d=(179,167),\quad
+ t=2743319,\quad (p_E,p_F,q)=(227,19717,47).
+\]
+All true curvature own-raw/score unit tests hold; \(V\) has simple poles at both genuine curvature primes. At the genuine transverse \(q\), the full additive voltage is **exactly zero**, while \(\mathcal H_\uparrow=159163585/47\), and the four-root decoder recovers \((c,d,q)\). Both original horizontal differences are \(-47\), and \(kA+jB\ne0\); this finite fixture falls in the cheap exact-product subbranch \(jk=rs\), so is not a negative result about the surviving nonzero product family. The arithmetic equivalence behind (4) is independently checked in 47,628 signed small grid cases.
