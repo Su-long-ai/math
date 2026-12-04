@@ -294,3 +294,188 @@ exact normal form (4) plus bounded fibres for both numerator-zero branches.
 The next highest-value calculation is the intersection of the two
 root-disjoint ladder principal equations after substituting (4) on their
 native sides.
+
+
+---
+
+## 6. Fixed nonzero mu value also has bounded target fibre
+
+The linear-factor formula is strong enough to control an arbitrary prescribed
+switched value, not only its zeros.
+
+Fix one native source chord \(c\), hence fix \((s,j)\), and write its
+nonzero score as
+
+\[
+S
+=
+j(j^2+3s^2+4\kappa).
+\tag{15}
+\]
+
+The harmless factor \(4\) has been absorbed into \(S\).
+
+The same-score target locus in variables \((t,k)\) is
+
+\[
+\boxed{
+F(t,k)
+=
+k^3+3kt^2+4\kappa k-S
+=
+0.
+}
+\tag{16}
+\]
+
+Because \(S\ne0\), this cubic is absolutely irreducible.
+
+Indeed any reducible plane cubic over the algebraic closure has a linear
+factor.
+
+* A nonvertical line \(t=ak+b\) could divide \(F\) only if
+  \[
+  F(k,ak+b)\equiv0.
+  \]
+  Its constant term is \(-S\ne0\), impossible.
+* A vertical line \(k=k_0\) could divide \(F\) only if
+  \(F(k_0,t)\equiv0\).  The \(t^2\)-coefficient forces \(k_0=0\), and then
+  the constant is again \(-S\).
+
+Thus \(F\) has no linear factor.
+
+Now prescribe one value
+
+\[
+\mu(c,d)=m.
+\]
+
+Using (4) and clearing the standard denominator gives
+
+\[
+\boxed{
+G_m(t,k)
+=
+(s-t)\bigl(j(2s+t)+k(s+2t)\bigr)
+-
+2m(z-x)Q(z,x)
+=
+0.
+}
+\tag{17}
+\]
+
+This has degree at most three.
+
+For \(m=0\), \(G_m\) has degree at most two and therefore cannot contain
+the irreducible cubic \(F\).
+
+For \(m\ne0\), compare degree-three homogeneous parts.  Since
+
+\[
+z-x=\frac{t+k-s-j}{2}
+\]
+
+and
+
+\[
+Q(z,x)
+=
+\frac14
+\left(
+k^2+2kt+t^2+\text{lower-degree terms in }t,k
+\right),
+\]
+
+we have
+
+\[
+\boxed{
+(G_m)_3
+=
+-\frac m4(t+k)^3.
+}
+\tag{18}
+\]
+
+By contrast,
+
+\[
+\boxed{
+F_3
+=
+k^3+3kt^2.
+}
+\tag{19}
+\]
+
+These two homogeneous cubics are not proportional: \((t+k)^3\) has
+nonzero \(t^3\) and \(k^2t\) coefficients, while \(F_3\) has neither.
+
+Hence \(G_m\) is not a scalar multiple of \(F\), so the irreducible cubic
+\(F\) is not a component of \(G_m=0\).
+
+Bézout gives
+
+\[
+\boxed{
+\#\{(t,k):
+F(t,k)=0,\ \mu(c,d)=m\}
+\le 9
+}
+\tag{20}
+\]
+
+over the algebraic closure, counting multiplicity, outside the already
+removed denominator chart.
+
+Therefore on the root-injective physical carrier,
+
+\[
+\boxed{
+\text{fixed native source chord + fixed switched value }\mu
+\Longrightarrow
+O_P(1)\text{ physical target chords}.
+}
+\tag{21}
+\]
+
+So \(\mu(c,d)\) itself is a bounded-fibre native transition label on the
+same-score B09 direction.
+
+---
+
+## 7. Updated lambda-mu reading
+
+Main already proves that the native lambda ratio
+
+\[
+\Lambda_E=\lambda(\text{target})/\lambda(\text{source})
+\]
+
+is bounded-fibre at fixed source.
+
+Equation (21) shows the same for the genuinely pair-dependent switched
+factor.
+
+Thus both native ingredients in
+
+\[
+\varphi(c,d)
+=
+\frac{
+j_cj_d(\lambda(d)-\lambda(c))
+}{
+\mu(c,d)
+}
+\]
+
+are individually finite-to-one in the target once the source is fixed.
+
+This does not make the four-edge principal cross-ratio decomposable.  It
+does, however, rule out a dimension-two escape produced merely by a thick
+single-transition fibre of either lambda or mu.
+
+Any surviving double-principal C4 escape must therefore use a genuine
+correlation among the four bounded-fibre transition labels across two
+root-disjoint pairings.
