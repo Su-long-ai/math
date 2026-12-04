@@ -38,4 +38,27 @@ for(const [kap,p,t,S,E,F] of cases){
   diagrams.push({kap,p,t,S,H,V0,Vr});
  }
 }
-console.log(JSON.stringify(diagrams));
+// The exact score fold does not make the single full native word a quadratic row gauge.
+const barrier={p:191,t:88433,S:152,rows:[[1,34,48,62],[11,38,51,65],[25,12,22,44],[23,19,20,45]]};
+{
+ const {p,t,S,rows}=barrier,m=x=>((x%p)+p)%p;
+ const f=x=>x**3,Q=(x,y)=>x*x+x*y+y*y;
+ const inv=x=>{let a=m(x),b=1;assert.notEqual(a,0);for(let k=p-2;k;k>>=1,a=m(a*a))if(k&1)b=m(b*a);return b};
+ const rev=([x,y,u,v])=>[y,x,v,u];
+ const phi=(x,y,u,v)=>m(m(f(u)-f(x))*m((x-y)*Q(u,v)-(u-v)*Q(x,y))*inv((u-x)*Q(v,y)-(v-y)*Q(u,x)));
+ const W=([x,y,u,v],[X,Y,U,V])=>m(phi(x,y,X,Y)*phi(u,v,U,V)*inv(phi(x,y,u,v)*phi(X,Y,U,V)));
+ assert.equal(t%p,0);
+ assert.equal(new Set(rows.flat()).size,16);
+ assert.equal(new Set(rows.flat().flatMap(x=>[m(f(x)),m(-f(x))])).size,32);
+ for(const [x,y,u,v] of rows){assert.equal(f(x)-f(y)-f(u)+f(v),t);assert.equal(m(f(x)+f(v)),S);}
+ const vals=[];
+ for(const E of rows.slice(0,2))for(const F of rows.slice(2)){
+  const w=W(E,F);assert(w);assert.equal(W(rev(E),rev(F)),w);vals.push(w);
+ }
+ const cross=m(vals[0]*vals[3]*inv(vals[1]*vals[2]));
+ let legendre=1;for(let k=0;k<(p-1)/2;k++)legendre=m(legendre*cross);
+ assert.equal(JSON.stringify(vals),JSON.stringify([135,146,158,100]));assert.equal(cross,148);assert.equal(legendre,p-1);
+ Object.assign(barrier,{literalV:vals,holonomy:cross,quadratic:-1});
+}
+
+console.log(JSON.stringify({diagrams,barrier}));
