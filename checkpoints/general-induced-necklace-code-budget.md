@@ -844,6 +844,158 @@ constituent chain.  This yields the current strongest residual:
 ]
 No coherent nonprincipal lower is inferred from the positive pair count.
 
+
+### B20. Parallel common-level carrier is pointwise raw-state dispersed
+
+Commit \`ec3c7ae1a2274d15857865e43283f90094675b47\` (integrated to main as
+\`06bd540f9b012bb174dcd0ff713c7e13b6eed361\`).
+
+For a good ordered pair of parallel witness chains, every bundle position is
+one true four-distinct-root record with exact raw state
+\[
+\Omega_j=(\Delta J_j,\Delta Q_j,\Delta),\qquad \Delta\ne0.
+\]
+A prescribed \(\Omega_j\) has only \(M^{o(1)}\) physical lifts by the exact
+four-root moment identity.  Since one canonical chain was selected per
+full-label word, a fixed physical chord pair at one position belongs to only
+\(M^{o(1)}\) selected chain pairs.
+
+Hence, if the fixed cubic word has support \(K\),
+\[
+\max_\Omega
+\#\{(\mathcal C,\mathcal C'):\Omega_j=\Omega\}
+\le M^{o(1)},
+\]
+and when \(K\gg n\),
+\[
+|\operatorname{supp}\Omega_j|\ge K^{2-o(1)}
+\]
+at every position.  The same holds for \((\Delta J,\Delta Q)\) inside one
+fixed nonzero common level \(\Delta\).
+
+So the \(K^2\) positive parallel-pair reservoir cannot be converted by a
+pigeonhole into one polynomially heavy exact raw mode.  Any signed successor
+must use the joint multi-position word / nonlinear B09 holonomy.
+
+### B21. Top-dyad low three-transition support is already target-scale
+
+Commit \`ba1efb636a78e2067b7ddde94184282620636ea3\`.
+
+For the startup three-transition cubic word
+\[
+\mathbf D=(-H_0,G_1,-H_1),
+\]
+there are at most \(n^5\) numerical words, since it is determined by the
+five actual shore roots \((a_0,a_1,a_2,b_0,b_1)\).  Let
+\(K_U(\mathbf D)\) be the exact full-label support on the hard \(U\)-dyad.
+Fixed full words have subpower physical fibre, so
+\[
+\mathfrak S_U\ll M^{o(1)}\sum_{\mathbf D}K_U(\mathbf D).
+\]
+
+Writing \(d=U/n\), the entire sector
+\[
+K_U(\mathbf D)\le K_*(d):=d^3/n^2
+\]
+costs at most
+\[
+M^{o(1)}n^5K_*(d)=M^{o(1)}n^3d^3,
+\]
+the exact startup target.
+
+At the top dyad \(d\asymp n\), \(K_*(d)\asymp n\).  Thus every unclosed
+top-dyad word automatically satisfies \(K\gg nM^{-o(1)}\), exactly the
+threshold where the root-disjoint parallel-chain theorem applies.  The top
+long branch therefore has no intermediate support range:
+\[
+\boxed{
+\text{target-paid low support}
+\quad\text{or}\quad
+\text{high-}R\ K_4+\text{two holes}+\text{common-level }S_4\text{ ladder}.
+}
+\]
+
+### B22. Lai--Wu controls the global square mass of rooted-book ordinary-defect slices
+
+Commit \`be7f7f1870e45eb4d12619936ebfd5e1d8da439a\`.
+
+For a rooted book mark with canonical proper witnesses
+\[
+d=P(u)-P(v),\qquad d-h=P(u')-P(v'),
+\quad h=P(a')-P(a),
+\]
+put
+\[
+J_{a',a}(d)
+=(a'-a)-\big((u-v)-(u'-v')\big)
+\]
+and
+\[
+c_{a',a}(J)
+=\#\{d\in\mathcal B(a',a):J_{a',a}(d)=J\}.
+\]
+
+Two marks in the same rooted book with the same \(J\) give an eight-root
+equality of both first and cubic moments.  The common nonzero cubic shore
+difference \(h\) has only \(M^{o(1)}\) possible anchor lifts.  Therefore the
+2026 Lai--Wu \(L^8\) theorem gives
+\[
+\boxed{
+\sum_{a'\ne a}\sum_Jc_{a',a}(J)^2
+\ll
+M^{o(1)}
+M^{1/2-1/47500+\varepsilon}n^4.
+}
+\]
+
+At \(M=n^{2+o(1)}\), with \(\sigma=1/23750\),
+\[
+\sum_{a'\ne a,J}c_{a',a}(J)^2
+\ll n^{5-\sigma+o(1)}.
+\]
+
+If a rooted book uses at most \(S\) exact ordinary-defect values, then
+\[
+\sum_{s_{a',a}\le S}B_{a',a}^2
+\ll
+S\,n^{5-\sigma+o(1)}.
+\]
+Inserted into B16, the compressed-defect long sector is target-scale whenever
+\[
+\boxed{
+S\le d^3/n^{3-\sigma}.
+}
+\]
+In particular, at \(d\asymp n\), all surviving high books may be required to
+have ordinary-defect breadth
+\[
+s_{a',a}>n^{1/23750-o(1)}
+\]
+unless already paid by another sector.
+
+This is a genuine horizontal-coordinate \(L^8\) use; it does not assert a
+pointwise near-linear cap on one rooted book.
+
+### B23. Latest signed placement: parallel chains form genuine S4 ladders, but nonlinear holonomy remains free
+
+Main commit \`98738742eeb3601fadcf823ca262c1d98502983f\`.
+
+A good parallel-chain pair makes every adjacent pair of columns a true
+checkerboard \(S_4\) rectangle with eight distinct roots and exact side
+levels
+\[
+D,\Delta,-D,-\Delta.
+\]
+Its complete linear \((J,Q,d)\) raw curl is identically zero, so additive
+linear projectors add no new saving.  The literal B09 quotient holonomy is
+not forced to one; an explicit true-root fixture realizes nontrivial
+holonomy.
+
+Thus the top residual is now a genuine two-center \(TT^*\) problem on the
+physical ladder: exploit the nonlinear B09/Kummer holonomy, or force a paid
+characteristic-zero carrier.  Do not replace this with a linear raw-moment
+projector.
+
 ## C. Two current highest-value successors
 
 ### C1. High-(U): two-shore high-book / scalar-clique switching
