@@ -348,3 +348,89 @@ independently, and the branch discriminant formula
 is verified at all native values on these sources.
 This is a regression of the exact receiver, not
 the proof by itself. The scalar eighth remains OPEN.
+
+
+## 6. Source-plane-only refinement on the actual relative fibre
+
+For the constant relative labels (3), the good-reference
+receiver in fact has **no component dominating the original
+source-chord plane \((s,y)\)**. The weighted estimate (1)
+did not need this strengthening.
+
+Otherwise take the same geometric generic curve over
+\(\overline{k_0(s)}\). The pole exclusions of §4 imply \(v\)
+is constant on this curve, and some \(y\)-pole is present.
+At it \(u\sim a y\), \(a^3=-1\), and \(v=v_0\ne w_i\)
+for both references: at \(v_0=w_i\) that reference's
+\(\Phi_i\) would have exponent strictly higher than 3
+while the other's has exponent 3, contradicting the fixed
+nonzero relative forward value. The usual bounded-tail
+leading coefficients give
+\[
+ \frac{w_2-v}{w_1-v}
+    =C\frac{Q(s,r_2)}{Q(s,r_1)}.
+\]
+Thus
+\[
+ v(s)=\frac{w_2Q(s,r_1)-Cw_1Q(s,r_2)}
+                  {Q(s,r_1)-C Q(s,r_2)}.
+\]
+It is a nonconstant rational function because
+\(w_1\ne w_2\), \(C\ne0\), and the old \(r_1,r_2\)
+score ratio is nonconstant. At s-infinity \(v(s)\)
+is either finite (\(C\ne1\)) or of order 1
+(\(C=1\), distinct \(r_1,r_2,w_1,w_2\)).
+
+The geometric generic curve must be the whole cubic
+\(f(u)+f(y)=f(s)+f(v(s))\). Its right side is not
+identically zero on the original live component,
+since \(f(u)=-f(y)\) is a signed-score collision of
+two different raw slots. With a nonzero right side
+the plane cubic is integral: any line factor has
+\(u=\lambda y+b\), \(\lambda^3=-1\), then the quadratic
+coefficient forces \(b=0\), incompatible with its
+nonzero constant right side. It has no line at infinity.
+
+Take an alternate \(u=\zeta\ne z_1\) with
+\(f(\zeta)=f(z_1)\). The first \(\Phi_1\) has zero
+head and a nonzero switch by nonconstancy of \(v(s)\).
+The other \(\Phi_2\) is a unit generically: its head
+is nonzero by distinct source scores, and its ordinary
+and switched determinants are nonzero quadratics in
+the nonconstant \(v(s)\).
+We can choose a \(y\) root of \(f(y)=f(s)+f(v(s))-f(z_1)\)
+for which \(A_1\) has nonzero switched denominator
+and \(A_2\) nonzero ordinary numerator:
+* If \(v(s)\) is finite at s-infinity, choose a
+  primitive \(y/s\to\omega\ne1\). Then the switch
+  has nonzero primitive leading coefficient and
+  \(Q(s,y)=O(s^{-1})\), so the ordinary gap term
+  dominates in \(A_2\).
+* If \(v(s)\sim a s\), \(a\ne0\), and \(1+a^3\ne0\),
+  each leading \(y/s=\rho\) has
+  \(\rho^3=1+a^3\), so it is neither zero, 1, nor
+  a primitive cube root of unity. Both needed
+  leading coefficients are nonzero.
+* If \(1+a^3=0\), \(y\) grows below the scale of \(s\),
+  or is finite. In the former case the term
+  \(-(y-x_1)Q(s,r_1)\) is the nonzero dominant
+  \(A_1\) switch term, and \(Q(s,y)\sim s^2\).
+  In the latter choose a limiting \(y\ne x_1\),
+  possible because the fixed old \(x_1\) is
+  derivative-regular and the cubic cannot have
+  all three roots equal to it. The same leading
+  switch and ordinary terms are then nonzero.
+
+Both head factors of \(A_1,A_2\) are nonzero functions
+of the transcendental \(s\). Thus on this actual
+algebraic point of the whole generic curve the
+relative forward function vanishes, contradicting
+its prescribed nonzero value. This proves the
+source-plane strengthening. In particular each
+fixed source-head residue has boundedly many true
+source-tail residues except for the bounded
+list of vertical components of this particular
+relative-value receiver. The bounded list may
+depend on the actual labels read from \(F_0\);
+one must not drop these exceptional heads for
+free inside a head-conditioned trace.
