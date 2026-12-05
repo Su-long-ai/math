@@ -73,3 +73,20 @@ for(const plus of [false,true]){
 }
 const witness=[4,12],w=data(...witness,0);
 console.log(JSON.stringify({models,paid:13,genusTwoWords:mtypes.filter(t=>t.degree===5).map(t=>({mask:t.m,leadingPolynomialValue:w.raw[0]**t.r0*w.raw[1]**t.r1*w.fac[0]*w.fac[1]})),tables:[0,5,-12].map(counts),realRawCounterfamilies:2}));
+function rawAggregate(N,sg){
+ const X=Array.from({length:N},(_,i)=>i+2), nd=new Map(), yclass=new Map(), cx=new Map();let live=0,sq=0;
+ for(const y of X){
+  const A=[];
+  for(const x of X)if(x!==y&&x+sg*y){const d=sf(x+sg*y);nd.set(d,(nd.get(d)??0)+1);const k=y+':'+d;yclass.set(k,(yclass.get(k)??0)+1);A.push([x,d]);live++;}
+  for(const [x,d] of A)for(const [x1,d1] of A)if(x!==x1&&d===d1){
+   const u=Math.sqrt((x+sg*y)*(x1+sg*y)),a=x+x1+2*sg*y-2*u,b=x+x1+2*sg*y+2*u;
+   req(Number.isInteger(u)&&a*b===(x-x1)**2&&((a+b)/2-x-x1)/(2*sg)===y,'read actual common neighbor despite arbitrary df');
+   const k=x+':'+x1;cx.set(k,(cx.get(k)??0)+1);sq++;
+  }
+ }
+ const s=m=>[...m.values()].reduce((a,b)=>a+b*b,0);
+ req(s(yclass)===live+sq,'aggregate shape includes precisely every class and literal diagonal');
+ req(s(nd)<=N*s(yclass),'lower word aggregate Cauchy');
+ return {N,sg,live,allClassOff:sq,maximumAcrossClassesPerDistinctPair:Math.max(...cx.values()),sumNd2:s(nd)};
+}
+console.log(JSON.stringify({rawAggregate:[-1,1].map(v=>rawAggregate(37,v))}));
