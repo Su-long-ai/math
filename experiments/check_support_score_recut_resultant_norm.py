@@ -71,5 +71,37 @@ def main():
     print("PASS repeated integer-score branch; actual polar torsion exclusion",ns)
 
 
+    # Even if the actual score cut and the early target slot are both
+    # chosen adaptively, every resulting genuine polar curve in this
+    # fixture has trivial rational torsion.
+    from sympy import primerange
+    checks=0
+    for I in combinations(range(8),4):
+        _, vv, PP, QQ = rows(I)
+        RR=PP-QQ
+        assert RR.degree()==2 and RR.discriminant()!=0
+        DD=RR.discriminant()
+        for t0 in vv:
+            SS=4*PP.eval(t0)*PP+Poly(DD*(X-t0)**2,X)
+            cert=[]
+            for p in primerange(5,100):
+                if SS.LC()%p==0:continue
+                FF=SS.set_modulus(p)
+                if FF.gcd(FF.diff()).degree()>0:continue
+                def chi(z):
+                    z=int(z)%p
+                    if not z:return 0
+                    return 1 if pow(z,(p-1)//2,p)==1 else -1
+                N=p+sum(chi(FF.eval(z)) for z in range(p))+1+chi(FF.LC())
+                if any(gcd(N,N0)==1 and N0%p and N%p0 for p0,N0 in cert):
+                    checks+=1
+                    break
+                cert.append((p,N))
+            else:
+                raise AssertionError((I,t0,cert))
+    assert checks==280
+    print("PASS",checks,"genuine polar curves, all oriented cuts and early target slots")
+
+
 if __name__ == "__main__":
     main()
