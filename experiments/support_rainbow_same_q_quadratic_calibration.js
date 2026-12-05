@@ -45,7 +45,7 @@ for(let j=0n;j<47n;j++){
 check(choices[1]&&choices[46],"both actual old-cell calibration signs");
 const Ks=[K0,choices[46],choices[1]];
 const scale=Ks.map(K=>F(1n,K**3n)).reduce(plus);
-let edges=0;
+let edges=0,highOrder=0,airySign=0;
 for(let i=0;i<2;i++)for(let j=0;j<2;j++){
  const b=[b1,b2][i],c=[c1,c2][j],e=es[2*i+j];
  const D=a-b,t=a-c,s=a+e, Vs=Ks.map(K=>V(K,a,b,c,e));
@@ -57,6 +57,11 @@ for(let i=0;i<2;i++)for(let j=0;j<2;j++){
    check(eq(Vs[j],div(J(K,a,D),J(K,c,D)))&&eq(Vs[j],div(J(K,a,t),J(K,b,t)))&&eq(Vs[j],div(J(K,a,s),J(K,b,s))),"three literal recut identities");
  }
  const W=Vs.reduce(mul);
+ const twoWeighted=mul(Vs[1],mul(Vs[0],Vs[0]));
+ let order=1;for(let z=res(twoWeighted);z!==1;z=mod(z*res(twoWeighted),q))order++;
+ check(order===46&&pow(res(Vs[1]),23,q)===46,"exact 2P sign on single calibration");highOrder++;
+ const B0=-(Ks[1]**2n), scorePair=(x,y)=>(B0+x*x)*(B0+y*y);
+ check(pow(res(F(scorePair(a,b),scorePair(c,e))),23,q)===pow(res(Vs[1]),23,q),"literal negative-base Airy bridge");airySign++;
  check(pow(res(W),46,q)===1&&pow(res(W),23,q)===46,"bare nonsquare composite mark");
  check(round(div(div(minus(W,F(1n)),plus(W,F(1n))),scale))===D*t*s,"exact Dts integral consensus");
  edges++;
@@ -78,4 +83,4 @@ for(const [q,primitive,ks] of [[7,3,[2,6]],[11,2,[2,10]],[19,2,[2,6,18]],[47,5,[
   }
  }
 }
-console.log({poles,aliasPoles,projections,edges,oldQ:q,oldV:6,calibrationResidues:Ks.map(bigMod)});
+console.log({poles,aliasPoles,projections,edges,highOrder,airySign,oldQ:q,oldV:6,calibrationResidues:Ks.map(bigMod)});
