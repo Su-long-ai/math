@@ -10,7 +10,7 @@ const stocks = [
 ];
 const seq=p=>Array.from({length:p},(_,i)=>i);
 const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
-let certificates=0, ramifiedCenters=0, maxRatio=0;
+let certificates=0, ramifiedCenters=0, maxRatio=0, opposite=0, distinctCenters=0;
 for(const {k,S,X,Y,p} of stocks){
   const I=seq(p), mod=x=>((x%p)+p)%p, f=x=>x*x*x+k*x;
   for(const [a,b,c] of X) assert.equal(f(a)+f(b)-f(c),S);
@@ -73,8 +73,28 @@ for(const {k,S,X,Y,p} of stocks){
     }
     assert(Math.abs(diag-rawCuts[2])<1e-5);
     maxRatio=Math.max(maxRatio,Math.abs(comp)/p**1.5,Math.abs(rawComp)/p**1.5);
+    if(mod(2*S)!==0){
+      const total=I.reduce((z,h)=>z+U[h]*V[mod(2*S-h)],0);
+      const totalWithLifts=I.reduce((z,h)=>z+G(h)*U[h]*V[mod(2*S-h)],0);
+      let check=0;
+      for(const i of I){
+        const z=2*Math.PI*mod(2*S*i)/p;
+        const value=mul(mul(ah[i],dh[i]),mul(ch[mod(-i)],eh[mod(-i)]));
+        check+=mul(value,[Math.cos(z),Math.sin(z)])[0]/p;
+      }
+      assert(Math.abs(check-total)<1e-5);
+      if(p===17){
+        let lhs=0,rhs=0;
+        for(const s of I)for(const u of I)for(const v of I){
+          const q=a[u]*d[v]*c[mod(u+s+S)]*e[mod(v-s+S)];
+          lhs+=q;rhs+=gamma[s]*q;
+        }
+        assert.equal(lhs,total);assert.equal(rhs,totalWithLifts);
+      }
+      opposite+=1;distinctCenters+=mod(-S)!==mod(S);
+    }
     certificates+=1;
   }
 }
-assert(ramifiedCenters>0);
-console.log("PASS:",certificates,"exact true-subtotal/Fourier-pairing fixtures;",ramifiedCenters,"non-unit-size center lifts; max observed centered size/p^1.5",maxRatio.toFixed(4));
+assert(ramifiedCenters>0);assert.equal(opposite,distinctCenters);
+console.log("PASS:",certificates,"exact true-subtotal/Fourier-pairing fixtures;",ramifiedCenters,"non-unit-size center lifts; max observed centered size/p^1.5",maxRatio.toFixed(4),";",opposite,"opposite-middle true shifted Fourier fixtures");
