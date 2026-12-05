@@ -84,3 +84,35 @@ for(const p of [11,17,23,29]){
   console.log("field",p,"triple fibre max",max3,"two-coordinate fibre max",max2);
 }
 console.log("verified",logs,"literal identity products on",fixtures.length,"genuine same-score pairs and",rows,"separated finite-field rows");
+
+const splitFixtures=[
+ [17,-9554,[2,20,1,26],[4,11,7,22],true],
+ [23,-1656,[1,9,6,13],[2,4,3,12],false],
+ [29,-417890,[1,12,36,72],[2,3,47,68],true],
+ [41,-48380,[1,53,13,58],[2,3,21,34],false]
+];
+let split=0;
+for(const [p,t,P,Q,first] of splitFixtures){
+ const m=x=>mod(x,p),mask=x=>Math.min(m(x),p-m(x));
+ const e=[[1,1,-1,-1],[1,-1,1,-1],[1,-1,-1,1]];
+ A.equal(new Set([...P,...Q].map(mask)).size,8);
+ const got=[];
+ for(const X of [P,Q]){
+  const row=[X[0],X[1],-X[2],-X[3]],h=row.reduce((z,r)=>z+r,0);
+  A.equal(row.reduce((z,x)=>z+x**3-3*x,0),t);A.equal(m(t),0);
+  let bad=false;
+  for(const eps of e)for(const w of [1,-1]){
+   const M=row.reduce((s,x,j)=>s+eps[j]*x*x,0),y=row.map((x,j)=>x-eps[j]*w);
+   A.equal(y.reduce((s,x,j)=>s+eps[j]*x*x,0),M-2*w*h);
+   A.equal(y.reduce((s,x)=>s+x**3,0),t-3*w*(M-2*w*h));
+   if(m(M-2*w*h)===0){
+    bad=true;split++;
+    A.equal(m(y.reduce((s,x,j)=>s+eps[j]*x*x,0)),0);
+    A.equal(m(y.reduce((s,x)=>s+x**3,0)),0);
+   }
+  }
+  got.push(bad);
+ }
+ A.equal(got[0],first);A.equal(got[1],!first);
+}
+console.log("verified literal split-node cut on",splitFixtures.length,"more genuine same-level pairs and",split,"live node identities");
