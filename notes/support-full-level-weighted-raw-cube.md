@@ -72,7 +72,7 @@ Combining gives (1). For full unmasked product weights one can also retain \(\si
 
 ## 3. Full-level rich real lines: pure and nonpure statements differ
 
-For pure cubes, the existing [whole rational affine-line classification, §4](affine-line-cubic-fibre-cut.md#4-pointwise-meta-n-for-the-entire-pure-cube-line-stratum-at-nonzero-level) pays the complete rational-line part at \(\ll Ln\) per nonzero \(t\). Then every remaining actual line has at most two (in particular \(O(1)\)) points: a real contained line with two integer points is rational, and a noncontained line meets the cubic at at most three. Here \(m=O(1)\) in (2) follows from that **whole-level pure-cube** classification, not from the fixed-defect line argument.
+For pure cubes, the existing [whole rational affine-line classification, §4](affine-line-cubic-fibre-cut.md#4-pointwise-meta-n-for-the-entire-pure-cube-line-stratum-at-nonzero-level) pays the complete rational-line part at \(\ll Ln\) per nonzero \(t\). Then the residual real line occupancy is \(O(1)\): any real **contained** line with two integer points is rational and was removed, and any *noncontained* line meets the cubic at at most three points. Here \(m=O(1)\) in (2) follows from that **whole-level pure-cube** classification, not from the fixed-defect line argument.
 
 For general fixed \(\kappa\), one can always take \(m=n\). It is false that merely deleting fixed-\(d\) lines makes \(m=O(1)\). An explicit positive whole-level line for \(\kappa=10374\) is
 \[
