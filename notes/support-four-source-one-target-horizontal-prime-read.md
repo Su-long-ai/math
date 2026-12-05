@@ -55,3 +55,19 @@ For the positive source use the [true short-window supplier](https://github.com/
 on those stars. At a polylogarithmic scale this is a full-exponent positive result; at a sufficiently small polynomial scale the loss is below any fixed hypothesized excess. No off-chart Pell/field candidate is sold as an actual target; all five records in the star are from the given physical roster.
 
 This improves the arity on the target side over a same-value \(4\)-by-\(3\) determinant approach, and allows all four selected \(h_i\) to differ. Its output is still a name read **conditional on four genuine source records**. No argument here says that their record-dependent tuples can be enumerated globally within \(n^5\), nor that a prescribed signed character is positive on the supplied stars.
+
+
+## 4. True nonnative fixture with four different tests
+
+[Exact BigInt regression](../experiments/support-four-source-one-target-horizontal-prime-read.js) uses pure cubes, original \(t=-43992485\), native \(p=30029\), the four actual sources
+\[
+ (2,290;270,43),\quad (3,362;118,172),\quad
+ (9,384;111,241),\quad (11,326;236,156),
+\]
+and actual common target \((106,340;348,331)\). All 20 roots are physically distinct and all 40 signed raw and cube-score residues are distinct at the native \(p\). At the true measuring \(q=23\nmid t\) the four exact test integers \((1000002,1000004,1000008,1000005)\) reduce to \((8,10,14,11)\), all live, and each is realized only as a modular test on this atom, not as its actual exact horizontal value.
+
+The test gives an independent explicit elimination read. Regard \(P=rs,C=GP\) as temporary auxiliaries. Expanding each \(D_{h_i}=0\) gives the affine-linear equation
+\[
+ C+h_i k_i r+h_i j_i s-P_iG-(g_i+h_i)P+(g_i-h_i)P_i=0 .
+\]
+Subtract the first from the other three to eliminate \(C\). The \(3\times3\) coefficient determinant in \(r,s,G\) is the nonzero integer \(-22097322203574148920\), a unit at 23. Cramer's rule makes \(r,s,G\) affine functions of \(P\) with that denominator. Substitution of \(P=rs\) and \(C=GP\) now gives two quadratics in \(P\), whose **nonzero exact** Sylvester resultant is divisible by 23. Thus this fixture reads the measuring prime from the four true sources and the four stated tests alone, with exactly one unseen true target and no same-value assumption.
