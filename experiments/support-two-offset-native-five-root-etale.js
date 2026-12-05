@@ -56,7 +56,7 @@ function receiver(q, qpow, a, Ks, obs){
   return ans;
 }
 
-let tuples=0, menus=0, branches=0;
+let tuples=0, menus=0, branches=0, symmetricPairs=0;
 for(const q of [17,19,23,29,31,47]){
   const Ks=[2,5], X=4,Y=25, maps=new Map(), one=new Map();
   for(let a=1;a<q;a++)for(let e=1;e<q;e++)for(let c=1;c<q;c++){
@@ -64,6 +64,15 @@ for(const q of [17,19,23,29,31,47]){
     if(!live([a,e,c,d],Ks,q))continue;
     const D=mod(c*d-a*e,q),s=mod(a+e,q),u=mod(a*e,q);
     const [m1,m2]=Ks.map(K=>{const v=phase([a,e,c,d],K,q);return mod(K*(v+1)*inv(v-1,q),q);});
+    const F1=mod((m1-a)*inv(X-a*a,q),q),F2=mod((m2-a)*inv(Y-a*a,q),q);
+    const lam=mod((X-Y)*inv(F1-F2,q),q), B=mod(lam*F1-X,q), C=mod(lam-a*B,q);
+    check(mod(C-e*c*d,q)===0&&mod(B+e*c+e*d-c*d,q)===0,"one reconstructed signed multiset");
+    const alpha=mod((m1-m2)*inv(X-Y,q),q), beta=mod((X*m2-Y*m1)*inv(X-Y,q),q);
+    for(const z of [a,e,-c,-d])
+      check(mod((z*z-X)*(z*z-Y)+lam*(alpha*z*z-z+beta),q)===0,"one shared quartic pencil");
+    const other=[a,mod(-c,q),mod(-e,q),d];
+    check(live(other,Ks,q)&&Ks.every(K=>phase(other,K,q)===phase([a,e,c,d],K,q)),"signed permutation has identical phases");
+    symmetricPairs++;
     const L1=mod(X+u-m1*s,q),L2=mod(Y+u-m2*s,q);
     check(mod(L1*D-(X-a*a)*(e*e-X),q)===0&&mod(L2*D-(Y-a*a)*(e*e-Y),q)===0,"exact cleared score equations");
     const pp=mod(2*e*((X-a*a)*L2-(Y-a*a)*L1)+(X-a*a)*(e*e-X)*(a-m2)-(Y-a*a)*(e*e-Y)*(a-m1),q);
@@ -120,4 +129,4 @@ for(let mask=0;mask<256;mask++){
   N56++;
 }
 check(N56===56,"all true five-slot layouts");
-console.log(JSON.stringify({tuples,menus,branches,N56,q,Ks,witness}));
+console.log(JSON.stringify({tuples,menus,branches,symmetricPairs,N56,q,Ks,witness}));

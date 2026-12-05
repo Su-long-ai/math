@@ -71,3 +71,44 @@ Now partition this actual positive stock by **the two actual phase values at eac
 Neither averaging nor peeling pays \(R^2\) with \(R\) above the ambient height for arbitrary tiny excess. Nor does it produce a single fixed exact label in the **old large-\(P\)** calibrated product, where only a subgroup order might be given. [The actual Mahler prefix book](https://github.com/Su-long-ai/math/blob/1fb3ad58e9ac01b416e6c8e181ffdf213c15c3d7/notes/support-mahler-native-five-prefix.md) illustrates why known prime and order are not enough. The present result specifies a different literal value receiver and its honest positive sampling price, not the missing global inequality.
 
 The [exact test](../experiments/support-two-offset-native-five-root-etale.js) checks the cleared equations, differentiated Jacobian, and simple-root condition on 72,960 live field tuples, including one-offset opposite-shore palettes and higher-digit lifts. It checks each of the 56 actual raw layouts on the same genuine eight-distinct scalar record, at both supplied values mod \(47^2\). No finite test supplies the global price or a proved scalar excess.
+
+
+## 5. One shared signed cubic, one common quartic pencil, and an exact compression obstruction
+
+The receiver has a simpler symmetric interpretation, strengthening "at most six" to "one multiset with at most six assignments." Use the signed scores \(z=(a,e,-c,-d)\), so their sum is zero and the entire actual offset response is \({\cal V}_K=\prod_j\rho_K(z_j)\). Let \(B,C\) be the second and third elementary symmetric functions of the other three signed scores \((e,-c,-d)\). Their first symmetric function is \(-a\). The full signed elementary triples are \(\sigma_2=B-a^2,\ \sigma_3=C+aB,\ \sigma_4=aC\). In any measuring ring of the unit chart,
+\[
+ F_i:=\frac{m_i-a}{X_i-a^2}
+     =\frac{X_i+B}{C+aB}.
+\]
+So \(A=C+aB=(X_1-X_2)/(F_1-F_2)\) is forced, then \(B=A F_1-X_1\), \(C=A-aB\). In particular the signed three-score cubic
+\[
+ Z^3+aZ^2+B Z-C
+\]
+is known and has three distinct native roots. This gives a direct symmetric proof of unique prime-power lifting of its roots and can also be used instead of (2)–(3) when no coordinates of the receiver are ordered. The Jacobian in (3) describes that ordering in the actual cross variables.
+
+Even without giving \(a\), a single frozen two-value label shared by the entire stock selects one common quartic pencil for the **four signed scores**. With \(\lambda=\sigma_3\), put
+\[
+ \alpha=\frac{m_1-m_2}{X_1-X_2},\qquad
+ \beta=\frac{X_1m_2-X_2m_1}{X_1-X_2}.
+\]
+The scores are then the four roots of
+\[
+ Q_\lambda(Z)=(Z^2-X_1)(Z^2-X_2)+\lambda(\alpha Z^2-Z+\beta). \tag{4}
+\]
+This follows by interpolating \(m_i\lambda=X_i^2+\sigma_2 X_i+\sigma_4\). Any one actual score fixes \(\lambda\) by evaluating this very pencil, because the first product is a unit at each live score; \(\lambda\) and the displayed denominator are both units on the true support. This is one shared residue relation across *all* cuts, not a new curve fitted to every prefix. For a fixed number of measuring primes, if it is useful to remove the ordering ambiguity on the positive stock, independently color the signed residue classes by the four original slot colors at each prime; the fully private unit inputs survive with constant probability, with colors chosen once. The full two-shore uncolored Fourier fourth-power positivity should not be assumed **after** assigning those distinct role masks.
+
+There is an explicit native obstruction to compressing these two observations (or even the whole offset response) to a single scalar with uniformly subpower mate ambiguity on the **uncharted ordered field support**. Fix a legal \(a\) and consider almost every unordered pair of field values \(e,f\). Put \(B_*=a+e+f\). The two true-field scalar quadruples
+\[
+ (a,e;-f,B_*),\qquad (a,f;-e,B_*)
+\]
+have the same signed multiset \(\{a,e,f,-B_*\}\). Hence their actual phase functions coincide at **every** common admissible offset, not merely at the two measured values. Except on a bounded number of lines in \((e,f)\), the signed scores are all private up to sign and live at the two offsets. There are \(\gg q^2\) such unordered pairs, and a single label comprising a function of the observations and \(a\) must admit both mates \(e,f\) from *each* of its pairs. If there are at most \(q\) labels and every label admits at most \(C_0\) distinct mates, then
+\[
+ q\binom{C_0}{2}\ \gg q^2.
+\]
+Thus even an arbitrary (not necessarily rational) such compression has \(\Omega(\sqrt q)\) ambiguity at some label, before supplied order/two-chord masks. These are real native scalar score tuples, and for primes \(q\equiv2\bmod3\) arbitrary signed scores can be realized by the pure-cube raw residues with given other endpoints. This statement does **not** provide pairs of actual integer octets with the same held five roots and exact scalar equality; nor does it rule out compression using further raw side information or role coloring.
+
+One stronger quantitative distinction holds for a fixed bounded-degree nonconstant rational compression \(R(F_1,F_2;a)\) on this receiver plane. At fixed \(e\), varying \(D\) traverses the line
+\[
+ (F_1,F_2)=\frac{(1,1)}{a+e}+t(X_1-e^2,X_2-e^2),\quad t=1/(SD).
+\]
+The family is not a pencil: plugging a hypothetical common point into \((X_2-e^2)F_1-(X_1-e^2)F_2=(X_2-X_1)/(a+e)\) gives an impossible polynomial identity. A rational function constant on a generic member must itself be constant: otherwise two generic distinct constant-value lines have their intersection in its finite base locus, which would force concurrency (if pair intersections swept only a curve, infinitely many distinct lines would be components of that curve). Hence the restriction is nonconstant for all but \(O_{\deg R}(1)\) field values of \(e\), by the coefficient minors of the restriction's numerator and denominator. At each such legal \(e\), varying \(c\), \(d=a+e-c\), gives at least \(q/2-O(1)\) actual live field \(D\)'s. After omitting the rational pole locations, their image under \(R\) has \(\gg_{\deg R}q\) labels, since this restriction has bounded degree. Double counting incidences of labels and distinct \(e\) gives a scalar label allowing \(\gg_{\deg R}q\) mates. This geometry diagnoses why replacing the two symbol values by a single bounded-degree rational summary cannot be justified using only the full native plane. It is not an assertion about arbitrary sparse actual integer support.
