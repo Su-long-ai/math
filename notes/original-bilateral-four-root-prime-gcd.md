@@ -47,3 +47,24 @@ The first four columns have determinant \(69\bmod101\), and the first three test
 ## Correct incidence interface and remaining cost
 
 For an unweighted row roster \(\mathcal R\) write \(\mathcal R(q)=\{R\in\mathcal R:q\mid N_{\boldsymbol h}(R)\}\); same construction for weights. The mark is covered by \(\bigcup_q\mathcal R(q)\times\mathcal R(q)\), with \(\sum_q\mathrm{mass}(\mathcal R(q))=O_{C,\sigma}(\mathrm{mass}(\mathcal R))\). Inside these products the original four edge conditions must still be retained. Neither cover nor the mean alone bounds their contribution below the \(Q^{-3}\)-cost benchmark. This is not a universal bounded prime list across all rows, a root-scale mark, a global positive-to-signed transfer, or a replacement for unrestricted scalar pricing. A single small \(q\) does not generally determine actual missing integers. The primary question is whether genuine stock beats this algebraic/averaging benchmark, or allows its **row-dependent but edge-independent** gcd bins to be recoupled with other exact evidence.
+
+## A true four-observation nonprincipal lower above its own literal zero mode
+
+Fix the single successful four-tuple in the theorem. Omit the \(O(1)\) measured primes dividing any of its coordinates if necessary (an actual nonzero four-hit already avoids them). At each remaining \(q\) restrict each original row by the **unary** condition \(q\mid N_{\boldsymbol h}(R)\), and keep the same original outer roster weights, native tags and entire genuine common unit chart as in the positive peak. Define
+\[
+ S_q(\xi)=\sum_{\text{original outer rosters}}\ \sum_{E,F}
+       b_q(E)b_q(F)\,1_{\rm common\,live}(E,F)
+       e_q\!\left(\sum_{i=1}^4 \xi_iH(E_i,F)\right),\qquad \xi\in\mathbb F_q^4,
+\]
+where each \(b_q\) is the original row weight times its unary divisor selector (the original outer multiplicative weight is implicit). In particular the sum is **not** restricted to pairs already known to match the four forecast values. The bounded per-row bank lists imply \(\sum_q S_q(0)\ll_{C,\sigma} B\) by reversing the order of summation over original pairs. The true total of marked pairs with multiplicity \(J_q(\boldsymbol h)\) satisfies \(\sum_q J_q(\boldsymbol h)\gg B/(Q^3\log Q)\). Fourier inversion on **the same measure** gives
+\[
+ \sum_q\left[J_q(\boldsymbol h)-q^{-4}S_q(0)\right]
+  =\sum_q q^{-4}\sum_{\xi\ne0}
+     \operatorname{Re}\big[e_q(-\xi\cdot\boldsymbol h)S_q(\xi)\big]
+  \gg B/(Q^3\log Q),
+\]
+since the literal principal total is \(O(B/Q^4)\). Equivalently the sum over \(q\) of the positive parts of the largest nonprincipal phase-aligned term at each \(q\) is at least the same lower bound. This is genuinely larger than the **zero Fourier mode on the selected original unary bins**; it is not a claim that the zero mode on an unrelated or unweighted measure would work.
+
+The frequencies may depend on \(q\), may have support in just one of the four entries, and are neither prescribed old-prime characters nor the B09 phase. The common unit mask remains attached to this statement. In particular, conditioning on both unary polynomial relations can itself produce a lower-dimensional distribution of the four observations: the zero-mode comparison is **not** a surplus over a baseline that already conditions on the geometry of their joint residue image. A matching upper, cancellation after this stronger centering, or an independent way of paying that geometry is still missing.
+
+A further [bilinear residue receiver](https://github.com/Su-long-ai/math/blob/b3cdaa6783f193bb0c5cedcd06c0eaf52621df75/notes/support-native-recut-bilinear-residue-decoder.md) uses the actual complementary recuts: given a complete shore and a measured prime, three forecasts allow at most four living gap/score triples on the stated good charts, and four yield at most two after a global exact degeneracy payment and good-prime exclusions. These are residues, not integer tails: a [critical-height true counterexample](https://github.com/Su-long-ai/math/blob/8a866ae2e8b0f41e5d24750f39fa3821ad705c4c/notes/support-single-fresh-prime-critical-obstruction.md) has many physical lifts even when a single literal residue triple survives. No such true counterexample to the full energy target is claimed.
