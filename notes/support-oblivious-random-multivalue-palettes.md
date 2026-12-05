@@ -1,0 +1,36 @@
+# Oblivious random palettes synchronize over-height packets on the same true pairs
+
+This is a separate, relaxed-alphabet complement to the [fixed consecutive multivalue mark](https://github.com/Su-long-ai/math/blob/c6a1f54821cc8c85823be297de27c5b036685d00/notes/support-native-multivalue-crt.md). Here the integer test values need not be consecutive or small. Independent out-of-range values give simultaneous over-height prime products on an arbitrarily large **fraction of the same original exact pairs**, even after any previously fixed genuine edge mask. The proof is arithmetic and applies to *any* bounded-height rational responses. It does not supply same-label prime multiplicity, a short list of prime names, or the scalar eighth-moment bound.
+
+## 1. Bounded-difference log mass
+
+Assume \(n\le M\le n^C\); fix \(0<\alpha<\beta\) and the bank of primes \(\mathcal Q=[n^\alpha,n^\beta]\). A reduced rational response \(u=a/b\) has \(|a|,b\le M^D,\ b>0\). Choose independent integers \(h_1,\ldots,h_L\) uniformly in one interval \([H_0,2H_0]\), for a fixed polynomial-scale \(H_0\) exceeding \(M^D\) and \(n^{2\beta}\). For each actual response define
+\[
+ Z(u)=\sum_{\substack{q\in\mathcal Q\\q\nmid b}}
+    (\log q)\,1_{\exists i:\ a-bh_i\equiv0\bmod q}.
+\]
+Each prime is counted once, even when several labels coincide at it. No numerator here vanishes as a rational integer because all tests are outside the real response range. Changing a single test can remove or add only primes dividing one such nonzero integer, so its bounded difference in \(Z\) is \(O_{C,D}(\log M)\), uniformly in the response and alphabet size. The available label choices per individual pair still come from actual prime divisors of the actual numerators.
+
+For a prime unit denominator, one test hits with probability \(1/q+O(1/H_0)\). Independence **of the chosen tests** (not of the actual marks or the primes) gives a union probability \(\gg L/q\), provided \(L=o(n^\alpha)\). An actual denominator rules out only \(O_{C,D,\alpha}(1)\) available primes. By the prime log-weight estimate \(\sum_{q\in\mathcal Q}(\log q)/q=(\beta-\alpha)\log n+O(1)\), the mean satisfies
+\[
+                \mathbb E Z(u)\gg_{\alpha,\beta,C,D} L\log M .
+\]
+Removing an arbitrary fixed number of actual marked names costs at most that number times \(\beta\log n\), so the same statement can be made robust to any pair-dependent deletion of at most \(K\) primes, with \(K\) fixed.
+
+Fix any height threshold \(M^A\), expected tolerated proportion \(\epsilon>0\) and any fixed \(K\). Choose \(L\) larger than a fixed constant depending on \(A,K,\alpha,\beta,C,D,\epsilon\) so that the desired threshold plus the maximum erasure cost is less than half the mean. The independent bounded-difference inequality (or the Doob martingale and Hoeffding's lemma) gives
+\[
+ \Pr\left[Z(u)\le A\log M+K\beta\log n\right]\le \exp(-c L) .
+\]
+The constants are uniform in \(u\). This gives a product \(>M^A\) even after removing \(K\) actual names, with probability at least \(1-\epsilon\). If desired, at least a fixed number \(s\) of different labels must be used by increasing the threshold by \(s C_0\log M\), where \(M^{C_0}\) bounds the absolute numerator for one label: that one label can contribute at most \(C_0\log M\). Coinciding integer labels can be omitted since they do not change the covered set.
+
+By weight-averaging, one common palette works on at least \(1-\epsilon\) of **any specified weighted population of original responses**, including an already fixed original edge substock. It is not a new pair-selection assumption. More strongly, take \(L=O_{A,K,\alpha,\beta,C,D}(\log M)\) with a sufficiently large fixed multiplier. There are polynomially many possible reduced rationals of this bounded height, so a union bound gives an **oblivious** palette covering all of them, even after arbitrary \(K\) named erasures. The primes of an assigned packet still vary with the response; the union bound is over response possibilities only and does not charge their names in the original problem.
+
+For \(A>2D+\varepsilon\), the CRT residues from the palette uniquely determine \(u\) at its true height. Indeed another \(a'/b'\) in that box would have \(R\mid ab'-a'b\) for the actual prime packet product \(R>2M^{2D}\). Nothing requires equality \(a=bh_i\) for one tested value. In fact those exact equalities are deliberately impossible here.
+
+## 2. Simultaneously on the original four recuts and beside the fresh Fourier peak
+
+For a bounded list of actual rational recuts, use disjoint broad polynomial banks (and independent palettes) for the separate observations. At a true pair whose rational live gates are nonzero, for each recut all but \(O(1)\) primes in its bank preserve the actual numerator/denominator, gap and score conditions: the excluded primes divide a fixed product of polynomial-height nonzero integer data. The same is true of the old conductor, which can simply be erased. The preceding erasure allowance therefore applies. For sufficiently large fixed test palettes, with probability \(1-\epsilon\) on **each** fixed actual live pair all the original literal responses have their own simultaneous over-height, genuinely disjoint \(q\)-name packets. Weight-averaging yields at least \(1-\epsilon\) of the *same* physical stock with all its original endpoints and exact scalar level. In the actual four-recut case this reconstructs all four real rational horizontal observations, not just one. The deterministic palette heights may be chosen before a particular hard exact-\(t\) dyad and its weights.
+
+This can coexist with the [bilateral small-prime nonprincipal peak](https://github.com/Su-long-ai/math/blob/866bf328f0c8694f194f4f17720ad51dcd85a3db/notes/support-bilateral-recut-image-intersection.md) without inserting its new packet predicate into a signed product. First fix these (larger-bank) palettes and their near-full **positive** true substock. Then draw the separate independent common four-forecast tuple from the bilateral theorem at the smaller fresh bank. The expected actual full hit on just the packet-good positive substock is still \(\gg(1-\epsilon)B/(Q^3\log Q)\), and the proper marginal upper bounds and principal budget may be computed on the whole original weight measure. Consequently one obtains the same signed lower on the whole original unary-mask trace, with a certifying positive hit subcollection carrying the simultaneous over-height packets. This does **not** assert the harmonic inequality on a pair-product measure with the over-height predicate imposed; that predicate is not unary. In particular a reverse/forward residue decoder given these names is still not a bound on their aggregate price. The unrestricted scalar target remains open.
+
+[Exact CRT experiment](../experiments/support-random-multivalue-palettes.js) reconstructs literal rationals on two different prime banks after erasing named primes. The experiment is arithmetic only; the weighted coverage assertion follows from the independent label estimate above, not from its finite parameters.
