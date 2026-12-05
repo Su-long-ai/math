@@ -1,0 +1,33 @@
+# A nominated mixed native mode on full unbinned physical products
+
+Continuation of [7b87b95](https://github.com/Su-long-ai/math/commit/7b87b95bdea3f07f7feb14110976b758c5724735) and [the physical three-recut native sign](https://github.com/Su-long-ai/math/blob/8e2d1ccbdb3997e2f5ea448b119db1a1313b481a/notes/support-native-transpose-mixed-nonprincipal.md).
+
+**Proposition (fixed additive frequency AND nonprincipal quadratic local-unit compound, with no final co-bin).** Assume the same affine-hereditary fixed-power excess T >= n^(5+delta), polynomial height and regenerated binary raw/score screens of those notes. Use a positive-density bank p == 3 mod 4, p ~ P=n^beta, p | t != 0, with beta chosen small after delta. Keep the original unrenormalized weights, exact t, whole original products, and the same fixed target transpose F^top. Write W0=sum B_(p,t)^2 >> T/log P for the screened mass as in 7b87b95; if using the weaker subpower form in the earlier supplier the argument below retains that same loss.
+
+For a source E=(x,y;u,v) write j=x-y, k=u-v, g=f(x)-f(y), h=j-k, S=f(y)+f(u). Write r,s,G for the *transposed* target. Both h and S are invariant under that physical transpose. Set c_lambda(E)=g-lambda*j and c_lambda(F^top)=G-lambda*r. Let H=(g-G)(jk-rs)/((j-r)(k-s)), the actual literal horizontal on the crossed screen. Let V1,V2,V3 denote the three complete physical checkerboards of the same cube in the six-middle-edge identity, and J_E,J_(F^top) its four unary score factors, with their exact increasing-bit signs. Define the normalized genuine quadratic local-unit compound
+    X_p(E,F) = chi_tilde_p(V1 V2 V3/(J_E J_(F^top))),
+where chi_tilde_p(w)=Legendre(p^(-v_p(w))*w mod p). This is a nonprincipal character on Q_p^*, not a zero-extended field character at poles.
+
+There exist **single integers** 1<=lambda<=ceil(2P), 0<=A,B,C<=ceil(P^6), common to all actual primes, levels and rows, such that at the nominated nonzero additive frequency xi=1,
+    Re sum_(p,t,E,F) w_E w_F [-X_p(E,F)]
+          e_p(H-lambda*(k+r)
+              + A*(h(E)-h(F^top))
+              + B*(c_lambda(E)-c_lambda(F^top))
+              + C*(S(E)-S(F^top)))
+       >> W0/P^3.
+The sum is over the original screened products with only exact undefined-word holes removed. In particular there are no final h,c,S coincidence masks, no choice of frequency per prime and no sign-conditioned pair selection. The unary overall minus sign just fixes the orientation of the real lower. With 3 beta<delta (and small additional slack for the inherited subpower losses), this is a fixed-power signed excess over n^5. This is a *compound* mode, not the single literal unreversed B09 word.
+
+**Proof.** Before choosing lambda, partition the genuine original rows at each (p,t) by the pair (h,S) mod p. These labels are unchanged under target transpose, so the same original partition is used on both shores. Cauchy gives sum_b B_b^2 >= B_(p,t)^2/p^2. On this stock all differences j-r,k-s,g-G are units by the actual crossed raw/score screens. Each pair has exactly one slope residue lambda=(g-G)/(j-r), necessarily nonzero. Average a single integer lambda over [1,ceil(2P)] and choose one that keeps weighted mass W >= W0/(C0 P^3). For this lambda the condition c_lambda(E)=c_lambda(F^top) is a pair of genuine unary labels, possibly with different distributions on the two shores. No Cauchy over these asymmetric c labels is used. The kept edges are complete bipartite products in the (h,S,c) bins, with their actual source and target weights.
+
+On every kept edge w=j-r=k-s and g-G=lambda*w. The literal H therefore reduces to lambda*(k+r) exactly mod p, by the algebra in 7b87b95. At the same time the six-middle-edge rational squareclass identity of the three complete checkerboards gives
+    V1 V2 V3/(J_E J_(F^top)) = D_y D_u * R^2,
+    D_y=f(u_F)-f(y_E), D_u=f(y_F)-f(u_E),
+with R in Q^*. The score screens make D_y,D_u units on the entire original crossed product, not just the selected bins. The S coincidence gives D_y+D_u=0 mod p, hence X_p=chi_p(-1)=-1 on the kept product. Importantly no P_E=P_F gap-product bin is needed: the earlier note uses that bin to force H nonzero for its off-zero additive average, whereas the present gauge identity replaces that argument.
+
+The inherited exact undefined-face/score-hole cost is L n^5 (L=n^o(1)) on the original unnormalized marked measure, by the exact plane-curve/divisor argument in section 3 of the earlier native transpose note. This uses the true t and boundedly many p|t, not any of our new co-bins. For clarity one can first extend X_p to the holes by chi_p(D_y D_u), which is bounded and defined everywhere on the crossed product, perform the argument with that extension, and subtract the exact-hole mass only at the end. The remaining equality with the literal rational compound is exact.
+
+Average A,B,C independently uniformly over F_p at each p formally. Orthogonality returns precisely the three coincidences h,c,S. On those coincidences the total integrand is +1. To realize the same average using one global integer coefficient triple, draw each from [0,ceil(P^6)] independently. At each p its reduction is O(P^-5) in total variation from uniform; the joint three-coordinate error is O(P^-5) by telescoping. Linearity over the physical (p,t) weights now makes the real full-stock average W+O(P^-5 W0); no independence of different prime reductions is needed. Choose one triple attaining at least this average, then subtract O(L n^5) exact holes. For 3 beta<delta and inherited slack this proves the claimed lower.
+
+**Upper-bound interface / obstacle.** All calibrations above are products of genuine unary phases (source and target may differ). This matters for operator norms uniform in independent unary weights: multiplying by the gauges is unitary on each physical shore. A hypothetical upper on the *same small native p, same original weights and full three-recut local-unit compound* that is o(W0/P^3), uniformly in these unary decorations, would contradict the excess. The existing large-prime root-isolated Paley tensor upper does not apply at this small p. Nor can the single unreversed V replace the three-recut product. The initial W0/P^3 is an ordinary label-coincidence cost, so a proof of a lower of this size alone is not a scalar theorem. Do not normalize by the selected bins' own masses or replace native p by a separately sampled prime.
+
+**Successor.** Seek a same-conductor upper controlling the compound on the original weighted physical support (or find a genuine fifth-scale obstruction), and separately consider recovering the single-word Mellin mode. The unrestricted scalar E8 remains OPEN.
