@@ -37,7 +37,7 @@ for(const bin of bins.values())for(const x of bin)for(const y of bin){
 const Pmode=phaseHist.filter((x,j)=>j%((q-1)/P)===0).reduce((a,b)=>a+b,0);
 const cap=24*16*L*A.length**3;
 check(Math.max(...classes.values())<=cap,"four native score classes exceptional size");
-let maxErr=0, maxPrivate=0;
+let maxErr=0, maxPrivate=0, allModes=0, weakModes=0;
 for(let k=0;k<q-1;k++){
   const angle=2*Math.PI*k/(q-1);
   let byTraceR=0,byTraceI=0,bySquare=0,pR=0,pI=0;
@@ -46,6 +46,7 @@ for(let k=0;k<q-1;k++){
     byTraceI+=phaseHist[j]*Math.sin(angle*j);
     pR+=privateHist[j]*Math.cos(angle*j);pI+=privateHist[j]*Math.sin(angle*j);
   }
+  if(k){allModes+=byTraceR;if(k%P===0)weakModes+=byTraceR;}
   if(k)maxPrivate=Math.max(maxPrivate,Math.hypot(pR,pI));
   for(const bin of bins.values()){
     let R=0,I=0;
@@ -57,5 +58,7 @@ for(let k=0;k<q-1;k++){
   if(k===P)check(Math.abs(Pmode-0.5*(mass+bySquare))<1e-7,"subgroup exact projector");
 }
 check(maxErr<1e-7 && chiprivate>0,"Fourier exact Fourier/positivity");
+const center=Pmode-phaseHist[0]-(P-1)/(q-1)*mass;
+check(Math.abs(center-(P/(q-1)*weakModes-allModes/(q-1)))<1e-7,"centered exact-order projector");
 console.log(JSON.stringify({q,P,n:A.length,physical:mass,private:chiprivate,
-  supportClasses:classes.size,characters:q-1,maxErr,maxPrivate,Pmode}));
+  supportClasses:classes.size,characters:q-1,maxErr,maxPrivate,Pmode,center}));

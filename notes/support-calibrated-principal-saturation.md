@@ -76,3 +76,22 @@ The uniform bounds of §2 fail with polynomially small probability, and (4) allo
 The saturation identity (3) is specifically for the **original full unary-gated product prior to adaptive pair erasures**, and the arbitrary signed upper (1) is for **pre-frozen** weights. The final projection onto the marked stock is not an input on which (1) can be applied with the same independence: choosing coefficients using these same offsets can restore any chosen sign by construction. Nothing here forbids an argument using a different independently justified signed lower. It rules out assuming that the positive progression/70-cut data alone give a \(\gg T/(\log n)^A\) literal nonprincipal sample: the same admissible calibration is compatible with all of those uncut native modes being polynomially smaller.
 
 The [integer/Fourier test](../experiments/support-calibrated-principal-saturation.js) checks (2) by both a direct phase histogram and exact-score bins, all 46 characters at \(q=47\), the unsigned-support class bound, and the subgroup projector. Floating-point checks concern only the Fourier realization of exact integer counts; no exponent is inferred from this finite example.
+
+
+## 5. Centering the actual exact-order projector with fixed old weights
+
+A stronger direct estimate retains the **actual mark itself** in front of an arbitrary pre-frozen old signed input. At fixed \(q,P\) let \(p_*=(P-1)/(q-1)\), \(U_E^{\rm live}\) be the unit indicator for all offsets, and \(I_E\) the actual exact-order-\(P\) indicator including that unit gate. On the same score-private universe as (1), for any pre-frozen \(b_E\),
+\[
+ \mathbb E_K\left|\sum_E b_E\big(I_E-p_*U_E^{\rm live}\big)\right|^2
+  \ll p_* Ln^3 B_2
+   +\big((C_*q^{-1/2})^r+O_r(q/n^{B_0})\big)B_1^2. \tag{5}
+\]
+In the exact centered finite-field expansion of \(\mu_P-\{1\}\), the principal term is \(p_*U_E^{\rm live}\), not a constant \(p_*\) at singular pairs. The centered expansion therefore has only nonprincipal factors, with absolute coefficient sum at most two. For two **different** unsigned support sets, each has a simple private divisor because the sets have the same size. For every product of two nonprincipal factors, including when their orders differ, use a single generating character of \(\mathbb F_q^*\); the valuation at a private divisor is the nonzero exponent of its own factor. The Weil bound and independence apply after both unit gates, as before. For the **same** support set, the single-row expansion gives \(\mathbb E I_E\ll p_*\), hence \(\mathbb E|I_E-p_*U_E^{\rm live}|^2\ll p_*\), and Cauchy gives the same bound for every exceptional pair. Use the \(\ll Ln^3\) actual class size. This proves (5). The same statement for the weak subgroup uses \(P/(q-1)\) and absolute coefficient sum at most one.
+
+In particular, for unit or bounded moduli of old weights with \(B_2(q)\le T\), the expected **sum of absolute centered errors**, over a fixed \(P\)-bank and on the score-private stock, is
+\[
+ \ll \sqrt{Ln^3 T}\sum_{q\in\mathcal Q_P}\sqrt{p_*(q)}
+ \ll \sqrt{Ln^3 T}\sqrt{1+Q/H}
+ \ll T n^{-0.798+o(1)}. \tag{6}
+\]
+The tiny uniform errors have been absorbed by choosing the fixed \(r,B_0\) large. The last exponent uses \(T\gg n^5\) and \(Q=n^{1.01}\). Exact or nonexact score aliases must still be separately paid if restoring the uncut product; (6) does not waive that payment. Unlike assuming a signed lower from positive mass, (5) says the new exact-order sampling reproduces an **already-present, pre-frozen** weighted old sum times its own sampling density, with explicitly small discrepancy whenever its effective size pays \(Ln^3\). This can include a literal B09 signed edge factor fixed before drawing the calibration, but neither the estimate nor the gate manufactures a large old signed input. It also does not assert that an old factor defined *from those same new offsets* is pre-frozen.
