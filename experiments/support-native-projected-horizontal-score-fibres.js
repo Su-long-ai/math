@@ -50,6 +50,14 @@ function nsolve(A,B,C){
  }
  return (sq[mod(B*B-4*A*C)]||[]).map(x=>mul(x-B,inv(2*A)));
 }
+let degenerateSliceChecks=0;
+for(const k of [0,1,-3,7]) for(let X=0;X<71;X++)for(let V=0;V<71;V++){
+ const md=x=>(x%71+71)%71, c=X+V,A=X*X+V*V;
+ if(md(c*c-3*A-2*k)===0){
+  ok(md(X**3+V**3+k*c)===0,'lambda=1/3 exceptional slice removed by signed score isolation');
+  degenerateSliceChecks++;
+ }
+}
 const receipts=[];
 for(let e=0;e<2;e++)for(let j=2;j<4;j++){
  const E=R[e],F=R[j],a=moment(E),b=moment(F),o=liveQ(E,F);
@@ -79,5 +87,5 @@ for(let e=0;e<2;e++)for(let j=2;j<4;j++){
  receipts.push({source:E,target:F,l,z,H:o.H,J:o.J,considered,completeNativeResults:results.length});
 }
 ok(receipts.length>0,'at least one nonexceptional actual example');
-console.log(JSON.stringify({p,t:-43992485,receipts}));
+console.log(JSON.stringify({p,t:-43992485,degenerateSliceChecks,receipts}));
 
