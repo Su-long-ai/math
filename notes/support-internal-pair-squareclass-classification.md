@@ -2,6 +2,8 @@
 
 This concerns the original positive scalar eighth, not an independent character experiment. Fix any five actual visible raw positions. On either selected pair of the three still unknown raw roots, there are four literal pair ports \(x-y,x+y,f(x)-f(y),f(x)+f(y)\). Thirteen of their fifteen nonempty parity words have uniformly paid original known-five squareclass forecasts, for any fixed \(f(x)=x^3+\kappa x\). The only two not covered are the single raw difference and single raw sum. Both have a genuine local counterfamily to per-level arbitrary-stock mixing. Multiple-pair internal words and the main unrestricted theorem are not proved here.
 
+The [aggregate raw-port successor](https://github.com/Su-long-ai/math/blob/8fca77c1bcebfe5f15b4a925cde4d92a4b4ff146/notes/support-all-fifteen-internal-pair-squareclasses.md) pays those two global forecasts as well, without claiming the false local per-level statements.
+
 ## 1. A true weighted Gram for any thin squareclass graph
 
 Keep fixed original signs of the actual missing triple and write
