@@ -70,3 +70,45 @@ On the original signed subtotal this implies
 The attachment is to an **actual hidden centre of two edges**. Each parity collision prime may be assigned to one such centre and sign, including when all three edges share it. Unrestricted use of these divisors is permitted only after that centre is read: \(S\) comes from five known roots but \(z\) does not. The exact-zero relation \(S=c f(z)\) costs \(Ln^5\) globally: each known quintuple fixes \(S\), there are at most three actual \(z\)'s, and their complementary exact signed binary score lifts at divisor cost on the distinct one-sign chart. After deleting that branch, every packet in (4) is a divisor of a nonzero integer of polynomial height. No small global menu of these late centre-dependent divisors follows.
 
 [Regression](https://github.com/Su-long-ai/math/blob/9f1392db172998ced44b88ea73b4f206475648cd/experiments/support-exact-hidden-triangle-and-overlap.js) checks all 16 primitive two-edge type choices, all eight sign patterns, pure and nonpure cubics, totaling 698,880 actual triples, with 179,648 overlap-prime attachments. On the true eight-root cube equality with hidden triple \((4,18;11)\), visible quintuple \((26,27;10,24,30)\), \(S=4565\), the raw path word \((4-11)(11-18)=49\) has squareclass 1 but shared packet 7 from two actual edge kernels. The central nonzero remainder is \(S-f(11)=3234\), divisible by 7 as required. Thus shared support cannot simply be removed as an algebraic nonevent even on private original roots.
+
+## 5. An exact raw slope gives a second pure-cube receiver
+
+This section concerns a raw two-edge path. By independently negating the three actual raw coordinates and their true scalar signs, any choices of plus/minus on the two tree edges can be written as differences \(x-z,y-z\); distinct absolute values are unchanged and the cubic is odd. Let the supplied exact slope be
+\[
+                              \rho=\frac{x-z}{y-z}=\frac p q ,
+                   \qquad \gcd(p,q)=1,\quad p,q,0\text{ distinct}.
+\]
+Then \(x=z+p r,\ y=z+q r\) with an actual nonzero integer \(r\). For pure cubes put
+\[
+                    F(Z,R)=\epsilon_x(Z+pR)^3+
+                             \epsilon_y(Z+qR)^3+\epsilon_z Z^3 .
+\]
+The true scalar equation is \(F(z,r)=S\). This homogeneous binary cubic is squarefree for **every admissible rational slope**. The point \(R=0\) is not a zero because the sum of the three signed coefficients is an odd integer. A repeated nonreal zero would have a repeated complex conjugate, impossible in degree three. At a repeated real zero with \(R=1\), simultaneous vanishing of \(F,\partial_ZF\) is impossible in the all-same-sign case by the sum of squares. In a mixed orientation, after permutation and reversal it would require
+\[
+                       A^2+B^2=C^2,\qquad A^3+B^3=C^3
+\]
+for the three distinct real shifted coordinates. If both \(A,B\) are nonzero, \(|A^3+B^3|< (A^2+B^2)^{3/2}\); if one is zero, the other equals \(C\). The latter violates distinct offsets \(p,q,0\).
+
+For \(S\ne0\), if \(F\) has a linear factor, Gauss's lemma gives an integral primitive linear factor whose nonzero value divides \(S\). Along each of its affine levels the complementary quadratic is nonconstant, since \(F\) is squarefree and therefore its top restriction to the homogeneous linear kernel is nonzero. If \(F\) is irreducible, let \(\theta\) be a root of \(F(T,1)\) and \(c_0=\epsilon_x+\epsilon_y+\epsilon_z\). Then \(c_0\theta\) is integral and
+\[
+             \mathrm{Nm}_{\mathbb Q(\theta)/\mathbb Q}(c_0 z-c_0\theta r)
+                          =c_0^2 S.
+\]
+There are \(L\) possible principal ideals dividing the target, and only \(L\) generators of polynomial height per ideal by bounded-degree unit packing. As \(\theta\) is irrational, a generator fixes \(z,r\). Thus fixed exact \((S,\rho)\) reads the entire raw triple at cost \(L\), **without exact path value \(W\)**. The pure level \(S=0\) has no private nonzero triple by Fermat's exponent-three theorem.
+
+For the two-raw-difference word \(W=(x-z)(y-z)\), its signed squareclass is that of \(pq\), since the unknown gcd factor \(r\) occurs twice. On the genuine large-gcd branch \(|r|\ge G\), one has \(|p|,|q|\le 2M/G\). Given the signed squareclass \(d\) from the true five-known menu, the coprime integers \(p,q\) have squarefree parts partitioning \(|d|\). After a divisor choice, their remaining factors are squares, so there are
+\[
+                              \ll L\frac{M}{G\sqrt{|d|}}
+\tag{5}
+\]
+possible exact slopes; if either compulsory squarefree part exceeds \(2M/G\), that branch is empty. Signs and ordering cost constants. Thus an arbitrary known-five class menu on this genuine two-edge raw sector and \(|r|\ge G\) costs at most \(L\sum_Y\sum_{d\in\mathcal D(Y)} M/(G\sqrt{|d|})\), with the same true raw projections. This can pay sufficiently large shared gaps, not the merely positive-power overlaps forced in §3.
+
+For \(\kappa\ne0\), one complementary exact receiver remains. A rational root of \(F(Z,1)\) has a zero shifted slot by Fermat's exponent-three theorem, and the other two must have the **same scalar sign** and opposite raw values (equal raw values would violate distinct slopes). Thus the zero slot is the midpoint, the three slopes form an arithmetic progression, and \(\rho\in\{-1,2,1/2\}\) with the corresponding orientation. In coordinates \(w,w\pm d_0r\) for that midpoint, the full nonpure scalar polynomial factors as
+\[
+       w\big((2\epsilon_o+\epsilon_c)w^2+
+                       6\epsilon_o d_0^2 r^2+
+                       \kappa(2\epsilon_o+\epsilon_c)\big),
+\]
+where \(\epsilon_o\) is the common outer sign and \(\epsilon_c\) the midpoint sign. Nonzero \(S\) pays by \(w\mid S\) and a quadratic; for \(S=0\), the actual midpoint \(w\ne0\) and the definite quadratic makes all three raw heights bounded in terms of \(\kappa\). This does not give an \(L\) bound for the generic nonhomogeneous, irreducible-at-infinity nonpure equation.
+
+The proof of the exact decoder in §1 also works for a common polynomial \(f\) of any fixed degree if the two chosen forms are raw sums/differences or literal score sums/differences: along a hypothetical dominant branch each outer limit is bounded and has \(d\)-th power \(\pm1\) (for a raw form its slope is already \(\pm1\)). Dividing the true \(f\)-subtotal by the same \(z^d\) again gives an odd sum of three signs. The cubic cofactor variant is exactly as stated in §1. This observation concerns the exact decoder, not the squareclass result for an arbitrary polynomial. [Additional slope audit](https://github.com/Su-long-ai/math/blob/9945c8b1e8c75d2166f755db3a3c336862787f69/experiments/support-exact-hidden-triangle-and-overlap.js) checks 15,440 physical primitive slope/sign patterns and all 24 rational splits by the whole rational-root divisor menu.
