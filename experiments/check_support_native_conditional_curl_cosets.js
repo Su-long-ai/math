@@ -2,7 +2,7 @@
 const FIX=[{"p":17,"k":0,"t":4879,"E":[[1,2,3,17],[4,31,11,33]]},{"p":19,"k":7,"t":152,"E":[[1,2,4,6],[10,23,25,30]]},{"p":29,"k":0,"t":10614,"E":[[1,2,3,22],[9,20,32,37]]},{"p":31,"k":7,"t":29946,"E":[[1,2,3,31],[9,18,25,37]]},{"p":37,"k":0,"t":777,"E":[[1,2,6,10],[9,23,26,31]]},{"p":43,"k":7,"t":15738,"E":[[1,2,3,25],[9,18,31,37]]},{"p":53,"k":0,"t":1378,"E":[[1,2,7,12],[4,14,25,27]]},{"p":61,"k":0,"t":10614,"E":[[1,2,3,22],[9,20,32,37]]},{"p":71,"k":7,"t":4970,"E":[[1,2,3,17],[5,10,24,27]]},{"p":73,"k":0,"t":3577,"E":[[1,2,8,16],[19,26,11,25]]},{"p":97,"k":7,"t":12222,"E":[[1,2,4,23],[10,6,25,30]]},{"p":101,"k":0,"t":15554,"E":[[1,2,4,25],[7,12,14,27]]},{"p":109,"k":7,"t":218,"E":[[1,2,5,7],[4,21,31,34]]}];
 
 const ck=(q,m)=>{if(!q)throw Error(m)};
-let pairs=0,indices=0,raw=0,live=0,privateHead=0,privateLabels=0,cosets2=0,cosets3=0,identity0=0,undone=0,maxQError=0;
+let pairs=0,indices=0,raw=0,live=0,privateHead=0,privateLabels=0,cosets2=0,cosets3=0,identity0=0,rank8=0,maskedRows=0,maskedSlots=0,numMasks=0,maxQError=0;
 let minComplete=1,maxScale=0;
 for(const {p,k,t,E} of FIX) {
  const m=z=>((z%p)+p)%p,f=x=>x*x*x+k*x; 
@@ -30,6 +30,16 @@ for(const {p,k,t,E} of FIX) {
  const lifts=Array.from({length:p},()=>Array.from({length:p},()=>[]));
  for(let x=0;x<p;x++)for(let y=0;y<p;y++)lifts[m(x-y)][m(f(x)-f(y))].push([x,y]);
  const caches=Array.from({length:4},(_,i)=>Array.from({length:p},(_,x)=>Array.from({length:p},(_,y)=>value(port(E[i>>1][(i&1)*2],E[i>>1][(i&1)*2+1],x,y)))));
+ const basis=Array.from({length:p},()=>[]), add=(h,z)=>{
+   const B=basis[h]; if(B.length===8)return;
+   let v=z.slice();for(const [w,i] of B){let s=v[i];v=v.map((a,j)=>m(a-s*w[j]));}
+   let i=v.findIndex(x=>x!==0);if(i<0)return;
+   let c=inv(v[i]);B.push([v.map(x=>m(x*c)),i]);
+ };
+ const Iwidth=Math.max(2,Math.floor(p/3)),heads=x=>m(x-Math.floor(p/2))<Iwidth,tails=x=>m(x)<Iwidth;
+ const rawMask=(x,y,u,v)=>heads(m(2*x+1))&&heads(m(2*y+1))&&tails(m(2*u+1))&&tails(m(2*v+1));
+ const scMask=(x,y,u,v)=>heads(m(5*f(x)+3))&&heads(m(5*f(y)+3))&&tails(m(5*f(u)+3))&&tails(m(5*f(v)+3));
+ const bb=Array.from({length:p},()=>[0,0]);
  const b2=Array.from({length:p},()=>[0,0]),b3=Array.from({length:p},()=>[0,0,0]),pr=new Set(),gCounts=new Array(p).fill(0);
  for(let r=1;r<p;r++)for(let s=1;s<p;s++){
    if(pair.some(z=>r===z.j||s===z.l))continue;
@@ -49,11 +59,16 @@ for(const {p,k,t,E} of FIX) {
        if(!H0||!H1||!N0||!N1||!N2||!N3)continue;
        const W=m(N0*N1*inv(N2)*inv(N3));ck(W,"complete ratio unit");
        b2[h][Qn[W]]++;if(rt!==1)b3[h][Tn[W]]++;live++;
+       add(h,[1,X,Y,U,V,m(f(X)),m(f(Y)),m(f(U)),m(f(V))]);
+       if(rawMask(X,Y,U,V)&&scMask(X,Y,U,V)){bb[h][Qn[W]]++;maskedRows++;}
      }
    }
  }
  ck(gCounts.every(n=>n>0),"all h appear on full native level");
  indices+=p;privateLabels+=pr.size;
+ rank8+=basis.filter(b=>b.length===8).length;
+ ck(basis.every(b=>b.length===8),"the sole constant linear direction is the true level");
+ if(bb.flat().some(x=>x)){numMasks++;maskedSlots+=bb.flat().filter(x=>x).length;}
  const tot=b2.flat().reduce((a,b)=>a+b,0),S=b2.flat().reduce((a,b)=>a+b*b,0),mean=tot/(2*p),R=b2.flat().reduce((a,b)=>a+(b-mean)**2,0);
  ck(Math.abs(S-tot*tot/(2*p)-R)<0.00005*tot,"birthday linear error cancels exactly");
  maxScale=Math.max(maxScale,R/tot**2*p*p);minComplete=Math.min(minComplete,tot/p**3);
@@ -66,4 +81,4 @@ for(const {p,k,t,E} of FIX) {
  pairs++;
 }
 ck(pairs>=10&&live>1e6&&privateLabels>400&&cosets3>400,"native h and relative Kummer coverage");
-console.log(JSON.stringify({pairs,indices,raw,live,privateHead,privateLabels,cosets2,cosets3,identity0,minComplete:+minComplete.toFixed(4),maxQError:+maxQError.toFixed(4),maxScale:+maxScale.toFixed(4),status:"PASS"}));
+console.log(JSON.stringify({pairs,indices,raw,live,privateHead,privateLabels,cosets2,cosets3,identity0,rank8,maskedRows,maskedSlots,numMasks,minComplete:+minComplete.toFixed(4),maxQError:+maxQError.toFixed(4),maxScale:+maxScale.toFixed(4),status:"PASS"}));
