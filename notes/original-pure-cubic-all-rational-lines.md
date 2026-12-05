@@ -1,5 +1,7 @@
 # Paying all rational lines in every original nonzero pure-cubic level
 
+**Archive comparison.** The pointwise pure line theorem was already obtained by diagonal cubic arithmetic in [the original line cut](affine-line-cubic-fibre-cut.md), and [the direction note](quadratic-directions-in-cubic-fibres.md) covers even quadratic directions. This is an independent proof and a reusable subpower height menu for the **whole** fixed Fermat Albanese over cubic scaling fields, not a new elimination of the line stratum.
+
 **Statement.** Let \(A\subset[-M,M]\cap\mathbb Z\), \(|A|=n\), and put
 \(V_t:x^3-y^3-u^3+v^3=t W^3\) in homogeneous coordinates (the four affine roots have \(W=1\)). For every \(0<|t|\le4M^3\), the number of true four-root rows on **any** \(\mathbb Q\)-line geometrically contained in \(V_t\), with no line supplied in advance, is
 \[
