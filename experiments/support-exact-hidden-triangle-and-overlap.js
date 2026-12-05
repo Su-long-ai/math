@@ -110,3 +110,27 @@ assert(cr.t===-cr.S-f(21,5)&&cr.t%cr.p===0,'critical prime is early from true ot
 assert(cr.X.every(v=>(3*v*v+cr.k)%cr.p===0),'all three actual roots critical at p');
 assert(Array.from({length:cr.p},(_,j)=>cr.H+cr.p*j).every(h=>(h**3+cr.k*h-cr.S)%(cr.p*cr.p)===0),'all p^2 lifts show simple Hensel cannot be claimed on this real branch');
 console.log(JSON.stringify({nonpureEarlyCritical:cr,p2RootLifts:17}));
+let foldedMenus=[];
+for(const k of [0,5])for(const g of [x=>x*x,x=>f(x,k)**2]){
+ const GS=new Set();let equalPairs=0;
+ for(const a of A)for(const b of A)if(a!==b){
+   const P=primes(g(a)-g(b));let ds=[1];
+   for(const p of P)ds=ds.concat(ds.map(t=>t*p));
+   for(const d of ds)if(d>1){GS.add(d);equalPairs++;}
+ }
+ let sum=0,thin=0,biggest=0;
+ for(const G of GS){
+   const bins=new Map();
+   for(const x of A)add(bins,mod(g(x),G));
+   for(const m of bins.values()){
+     sum+=m*(m-1);
+     if(m<=4)thin+=m*(m-1)*(m-2);
+     biggest=Math.max(biggest,m);
+   }
+ }
+ assert(sum===equalPairs&&thin<=4*sum,'full late squarefree divisor menu from nonzero folded exact pair differences');
+ foldedMenus.push({k,moduli:GS.size,orderedPairs:sum,thinTriples:thin,biggest});
+}
+assert(new Set(pure.X.map(x=>mod(x*x,7))).size===3&&
+ new Set(pure.X.map(x=>mod(f(x,0)**2,7))).size===1,'scorefold needed for actual cofactor overlap');
+console.log(JSON.stringify({lateFolded:foldedMenus}));
