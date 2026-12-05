@@ -19,3 +19,23 @@ The difference of the two equations is a nonzero degree-two polynomial with lead
 There are two other independent boundaries. The known signed lower uses a leading-unit quadratic character of a rational product of three true recuts; its individual factors need not lie in the finite-field unit chart for one unreversed word. More basically, after exact square cancellation that compound sign is a constant on these particular bins. The known lower comes from the exact identity \(\sum_{\xi\ne0} e_p(\xi H)=-1\) when \(H\ne0\). On a stock of total mass \(W\) it forces one real coefficient of order \(W/p\), with no implication of a growing variance above this unavoidable off-zero bias. None of those distinctions is removed by the tuple support estimate.
 
 [Exact all-residue check](https://github.com/Su-long-ai/math/blob/f6ec2a76f72ff61782af3f49ff0886ea7a85b67c/experiments/check_support_colored_lower_curvature_guard.js) includes \(\kappa=0\) with split and inert primitive slopes, and two fixed nonpure cubics. It tests every carry, product and inside-score bin at the displayed primes.
+
+## An exact physical P-only rectangle with all coherent coefficients zero
+
+The preceding counting argument does not itself rule out a new sign lower on a single P-bin. However the bare P/color/native predicates do not give one on a general positive **rectangular product**. Take the actual positive pure-cubic rows
+\[
+\begin{aligned}
+E_0&=(235,1161,874,1070),&E_1&=(19,951,517,155),\\
+F_0&=(470,174,1109,647),&F_1&=(254,11,1692,1565).
+\end{aligned}
+\]
+All sixteen roots are distinct, and all four literal exact levels are \(t=-994543030\). The genuinely native \(p=47\mid t\) has common \(P\equiv29\) on these four original rows. The raw affine screen \(15z+28\) and score affine screen \(17z+27\) place every original head in \([23,32)\), every original tail in \([0,9)\) in both modes. Use the stipulated fixed transpose \(F^\top=(X,U,Y,V)\) on the target shore, no residue alias as an integer replacement. The exact rational words, with live original horizontal units at \(p\), have
+\[
+ (H(E_i,F_j^\top)\bmod47)_{i,j}=
+   \begin{pmatrix}29&29\\41&41\end{pmatrix},\qquad
+ \left(\widetilde\chi_{47}\!\left(\frac{V_0V_1V_2}{J_{E_i}J_{F_j^\top}}\right)\right)_{i,j}=
+   \begin{pmatrix}-1&1\\1&-1\end{pmatrix}.
+\]
+The three words are genuinely evaluated, not zero-extended on native angular poles. All six underlying physical face determinants and their actual transposes are nonzero over the rationals for each edge; the signed six-edge ratio is checked to be a square and its leading-unit character computed directly. With the original constant weights on the two physical shores, the sum of the actual mixed compound is **zero for every** \(\xi\), including every nonprincipal mode. Rowwise signs cancel since the two target transpose continuations have the same native \((J',K',G')\); explicitly an opposite midpoint reflection gives the same original \(P=(m-l)^2-(J'-K')^2/4\). The original \(\Sigma\)'s are \(32,15\) for the two types, so the extra bin of the known lower discards precisely the positive off-type entries of this example. There is no deletion of a physical diagonal: the two whole-row rosters are disjoint.
+
+[Exact 16-root check](https://github.com/Su-long-ai/math/blob/a4120e537905b273c438f68d46b03aecc06a5be2/experiments/check_support_true_p_only_angular_zero.js) evaluates all four integer cubes and the actual rational three-recut words with integer arithmetic. This rejects a universal local P-only rectangular lower; it does not reject a new positive supplier on a **full same-roster** product, a fixed-power-excess stock, or a sharp theorem on higher-dimensional native support. 
