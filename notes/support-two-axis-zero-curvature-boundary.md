@@ -42,3 +42,28 @@ For \(f(X)=X^3\), use the true row \((3,6;8,1)\), with \((j,k,G,t,U,V)=(-3,7,-18
 vanishes on the row, contains both lines \(K=0,G=t\) and \(J=0,G=0\), and has \(P(J,K,0)=-490J^3K\), as in §1. It is irreducible over \(\mathbb Q\): as a degree-one polynomial in \(K\) its coefficient \(J(G-490J^2)\) is coprime to \(G(G-t)\). This is a genuine mixed-bidegree example, not a single \((U,V)\)-curve in different notation. In this row the prime-to-\(t\) part of \(U\) is \(9\), and lies in the \(J\)-quadratic resultant support, not just the coefficient support.
 
 What remains for general two-axis surfaces is a genuinely multivariable lowest-curvature boundary, e.g. \(A(J,K,V)\) restricted to \(KV=-t\) whose dependence on \(K\) cannot be removed by a monomial. The evaluated gcd then need not be supported on a fixed exact integer after exposing \(x\). A high-degree one-variable boundary with large coefficient height likewise does not automatically give a subpower-size resultant support. The two claims above do not dispose of these cases.
+
+
+## 4. A separate real-size criterion and an exact first post-boundary quotient
+
+Let a characteristic-zero irreducible integer surface \(F(J,K,G)\) genuinely contain both original lines \(J=G=0\) and \(K=0,G=t\), with \(t\ne0\). Write
+\[
+ F=J B(J,K)+G C(J,K,G),
+ \qquad B(J,K)=F(J,K,0)/J.
+\]
+On the physical nonzero-score chart \(B\not\equiv0\): otherwise irreducibility would give \(F=G\). Every actual row has the **integer** quotient
+\[
+                        c=B(j,k)/U=-C(j,k,G).                       \tag{4}
+\]
+No gcd loss from the extra \(J\) is needed; substitute \(G=jU\) into the exact identity before dividing by \(j\).
+
+Suppose the actual values of \(c\) lie in a menu of size \(T_0\), without regard to how many possible \(j,k\) remain. If \(c=0\), the actual gap pair is on \(B(J,K)=0\). For any nonzero gap-plane equation, remove powers of \(K\) and apply the [one-boundary physical estimate](https://github.com/Su-long-ai/math/blob/20228363936d405a50e5ac5240575d23d4200ac0/notes/original-two-chord-surface-boundaries.md). If \(c\ne0\), substitute \(G=J B(J,K)/c\) in \(F\), obtaining a nonzero plane polynomial: otherwise \(F\) would have the irreducible factor \(cG-JB\), which does **not** contain \(K=0,G=t\), as is seen at \(J=0\) on that line. Handle this gap curve the same way. Thus the physical row count at fixed \(t\) is \(M^{o(1)}n T_0\) at fixed degree. In particular on a true macro positive tail \(U\asymp M^2\), if \(B(j,k)\) is uniformly \(M^{o(1)}M^2\), this is another \(Ln\) cut independent of valuation-slope multiplicity.
+
+There is an exact refinement if the first coefficient along \(K=0\) is small. The second original axis yields \(J B(J,0)+t C(J,0,t)\equiv0\). Consequently \(B(J,0)=t B_0(J)\) for \(B_0\in\mathbb Z[J]\). Write \(B=tB_0+KB_1\). Since the true \(G\equiv t\bmod k\), (4) gives \(c\equiv j B_0(j)\bmod k\) (the identity \(C(J,0,t)=-J B_0(J)\) is exact). Thus
+\[
+        s_0=\frac{c-jB_0(j)}k\in\mathbb Z,
+        \qquad s_0U=B_1(j,k)-B_0(j)V,                              \tag{5}
+\]
+where the last identity uses the unchanged \(jU-kV=t\). In particular, if all coefficients of \(B(J,0)\) are smaller in magnitude than \(|t|\), then \(B_0=0\), and \(U\mid B_1(j,k)\) exactly. For a cubic surface \(B_1\) has degree at most one. On a macro true tail, \(B_1\) with coefficients \(o(M)\) then forces the nonzero genuine gap-plane equation \(B_1(j,k)=0\) for every row; this is stronger than needing the whole face \(B\) to have subpower-degree coefficient height. Interchanging the actual upper and lower pairs gives the opposite versions.
+
+These are conditional **real-height** cuts. They do not follow for an arbitrary interpolated Walsh surface of degree or logarithmic coefficient height growing with \(M\); nor does the integrality of (4) imply its values lie in a small menu without the stated real bound.
