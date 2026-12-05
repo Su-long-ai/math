@@ -51,3 +51,36 @@ Fix \(\delta>0\), suppose \(T_8(A)\ge n^{5+\delta}\), and take \(0<\eta<2\delta/
  \ll L N^{(5+11\eta/2)/8},
 \]
 using \(\sum_j |B_j|^{5/8}\le J^{3/8}(\sum_j|B_j|)^{5/8}\) with \(J=O(N^{\eta/2})\). Summing geometrically in the dyads gives a power-small eighth norm relative to \(T_8(A)^{1/8}\). Thus the final actual subset \(B\) retains \(T_8(B)\ge(1-o(1))T_8(A)\), and when measured at its **own** size it satisfies both \(E_+(B)\le |B|^{3-\eta}\) and \(E_\times((B-c)\setminus\{0\})\le |B|^{3-\eta}\) for every real \(c\). The removed center of a multiplicative test can be left behind; its one missing root has no effect on the polynomial BSG constants. Only disjoint extracted pieces are counted, not the number of possible adaptive centres. This does not make the raw set Sidon or imply a positive original raw-shift collision.
+
+
+The [exact integer regression](../experiments/support-all-translated-ratio-cubic-banks.js) checks 14,506 true directed chord pairs, including both singular quartic branches, in addition to the smooth 2-torsion map.
+
+## 4. An exact two-port positive receiver for rich affine raw profiles
+
+Here is a consequence on a residual set from §3 (or one of the large cores in the hereditary form below). For a genuine nonidentity real affine map \(M(x)=a x+b\) with \(a\ne0\), write \(r_M=|\{x\in A:M(x)\in A\}|\). It is rich if \(r_M\ge H\ge2\). Coefficients are rational of polynomial height, since two actual points determine the map. Assume the two upper physical raw roots of one original comparison are transported by a single rich \(M\), and its two lower physical roots by a possibly different rich \(N\). For each map one may choose in advance either its real slope or its finite fixed centre as its key. Open translations have no finite centre but can use their slope. Suppose the two key values lie on a prescribed finite-fibre real relation, with at most \(D\) key partners for every first key (or every second key).
+
+For fixed \(M,N\), original score equality of the two complete true rows implies
+\[
+ G_M(x_1)+G_M(x_2)=G_N(x_3)+G_N(x_4),\qquad G_M=P\circ M-P.
+\]
+Both are nondegenerate cubics when the slopes differ from 1, and genuine quadratics for nonidentity translations. The real raw domain for each is the actual \(r_M\) or \(r_N\) inputs. For a cubic, after integer scaling/depression every exact binary sum except the one central scalar factors by the ordinary sum of the two shifted roots, giving divisor-many fibres. The central scalar has at most a constant partner count for each fixed first root, so its squared fibre costs \(O(r_M^2)\). For a quadratic complete to a definite binary sum of squares, with the one zero value constant-sized. Hence Hölder on the actual two scalar polynomials gives at most \(Lr_Mr_N\) original choices for fixed \(M,N\), even before the old private masks. True boundedly many nonfree divisor marks attach at subpower cost.
+
+For every fixed centre \(c\), the affine map parameter ratios in \(A-c\) have total energy \(\le n^{3-\eta}\). For every fixed nonzero slope \(a\), the affine intercept counts have equally small energy: equality of two intercepts is \(y-y'=a(x-x')\), so Cauchy on the raw difference function gives at most \(E_+(A)\le n^{3-\eta}\). Thus for either key under consideration,
+\[
+ \max_k\sum_{M:\operatorname{key}(M)=k,\ r_M\ge H}r_M
+ \le n^{3-\eta}/H
+\]
+(up to a constant factor for a centre root; for \(H\ge2\) that single root changes counts by at most a factor two). The [Szemerédi–Trotter theorem](https://trotter.math.gatech.edu/papers/38.pdf) on the genuine integer grid \(A^2\) gives \(\sum_{M:r_M\ge H}r_M\ll L n^4/H^2\) by dyadic summation up to \(n\). Combining the maximum key mass, the total rich mass, and the finite-fibre relation gives
+\[
+ \#\{\text{actual original eight-root comparisons in this class}\}
+ \ll L D\,n^{7-\eta}/H^3.
+\]
+In particular fixed \(D\) pays the fifth-power scale when \(H\ge n^{(2-\eta)/3}\). A relation between two modular slopes is **not** this real raw receiver, and none of the original scalar source arguments currently forces such a rich real carrier.
+
+## 5. Hereditary form for future large physical cores
+
+One may instead allow §3's peeling step whenever any subset of the current remainder of size at least \(n^{1-\theta}\) violates either threshold at its own size. At the dyadic size \(N\) of that offending subset each disjoint extracted piece has \(\gg N^{1-\eta/2}\) true roots. There are at most \(O(n/N^{1-\eta/2})\) such pieces and their total cardinality is at most \(n\). The same Minkowski calculation now costs \(L n N^{-3/8+11\eta/16}\) in eighth norm on this dyad. When \(\eta<6/11\), the geometric dyad sum is dominated by \(N=n^{1-\theta}\). The union of all deleted pieces has scalar eighth moment at most
+\[
+ L n^{5+3\theta+(11\eta/2)(1-\theta)}.
+\]
+Thus if \(3\theta+(11\eta/2)(1-\theta)<\delta\), the survivor still has \((1-o(1))T_8(A)\), and every future actual root subset of the survivor with size \(\ge n^{1-\theta}\) obeys both raw energy cuts, uniformly in every real translated centre. Smaller cores are not asserted to obey this preconditioning.
