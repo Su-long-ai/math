@@ -15,7 +15,7 @@ Fix one actual full direction \(d\). The necessary leading condition is \(\sum_i
 \]
 The restriction of \(Q_d\) to \(H_d\) has radical exactly \(\mathbb R d\): its ambient diagonal matrix is invertible and \(H_d=(\mathbb R d)^\perp\) for its bilinear form. So the quotient \(H_d/\mathbb R d\) has a nondegenerate binary quadratic form. Take a linear section of the quotient, and evaluate \(F\) there. This is an **odd** cubic-plus-linear function, well-defined on the chosen quadratic level because \(F\) is constant along each associated line. Consequently there are at most six lines in direction \(d\) at this \(t\): over \(\mathbb C\) the nonzero-level quadratic is an irreducible centrally invariant conic, and the zero-level quadratic factors as two invariant lines. None can be contained in the nonzero level of an odd function, and Bézout applies.
 
-The [genuine whole-level line pair lift](support-full-level-weighted-raw-cube.md#4-a-whole-level-line-cap-is-not-a-fixed-d-line-cut) at threshold two yields
+The [genuine whole-level line pair lift](support-full-level-weighted-raw-cube.md#3-full-level-rich-real-lines-pure-and-nonpure-statements-differ) at threshold two yields
 \[
  \sum_{t\ne0}\sum_{\ell\ {\rm rich}\subset S_t} N_\ell^2\ll L n^4,\qquad
  N_\ell=|\ell\cap A_{\rm signed}^4|_{\rm private}.
@@ -39,7 +39,7 @@ This is for **every** fixed cubic, including fixed nonpure cubics with actual va
 
 ## 3. A pointwise arithmetic proof on two independent full exact shifts
 
-Let \(u,v\) be linearly independent nonzero actual shifts, every coordinate of both nonzero. Any four true corners \(x,x+u,x+v,x+u+v\) have center \(y=x+(u+v)/2\). Their four scalar equations give, by their mixed difference, twice the mean directional difference, and the mean,
+Let \(u,v\) be linearly independent nonzero actual shifts, every coordinate of both nonzero. Any four true corners \(x,x+u,x+v,x+u+v\) have center \(y=x+(u+v)/2\). Their four scalar equations give, by their mixed difference, the two mean directional differences, and the mean,
 \[
  \sum_i u_i v_i y_i=0, \quad
  Q_u=\sum_i u_i\bigl(3y_i^2+\kappa+(u_i^2+3v_i^2)/4\bigr)=0,\quad
