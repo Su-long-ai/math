@@ -58,3 +58,34 @@ assert(S===4565&&f(Y[0],0)+f(Y[1],0)-f(Y[2],0)-f(Y[3],0)-f(Y[4],0)===-S,'actual 
 const W=(4-11)*(11-18),overlap=7;
 assert(W===49&&sf(W)===1&&(S-f(11,0))%overlap===0&&S!==f(11,0),'true overlapping squareclass, nonzero receiver remainder');
 console.log(JSON.stringify({cases,checked,maximumFactorFibre,maximumExactWordFibre,overlapChecks,fixture:{hidden,Y,S,W,overlap,remainder:S-f(11,0)}}));
+let slopeChecks=0,rationalSplits=0;
+const gcf=(a,b)=>b?gcf(b,a%b):Math.abs(a);
+for(let p=-28;p<=28;p++)for(let q=-28;q<=28;q++){
+ if(!p||!q||p===q||gcf(p,q)!==1)continue;
+ for(let mask=0;mask<8;mask++){
+  const e=[0,1,2].map(i=>mask>>i&1?1n:-1n),P=BigInt(p),Q=BigInt(q);
+  const a=e[0]+e[1]+e[2],b=3n*(e[0]*P+e[1]*Q),
+        c=3n*(e[0]*P*P+e[1]*Q*Q),d=e[0]*P**3n+e[1]*Q**3n;
+  const delta=b*b*c*c-4n*a*c*c*c-4n*b*b*b*d-27n*a*a*d*d+18n*a*b*c*d;
+  assert(delta!==0n,'pure binary cubic always squarefree on distinct slopes');
+  const slots=[p,q,0];
+  let wanted=false;
+  for(let i=0;i<3;i++){
+   const j=(i+1)%3,k=(i+2)%3;
+   if(2*slots[i]===slots[j]+slots[k]&&e[j]===e[k])wanted=true;
+  }
+  let realSplit=false;
+  if(!d)realSplit=true;
+  else for(let k=1n;k<=3n&&!realSplit;k++)if(a%k===0n){
+   for(let j=-2*28;j<=2*28;j++){
+     const v=BigInt(j);
+     if(d%vSafe(v)===0n&&a*v**3n+b*v*v*k+c*v*k*k+d*k**3n===0n){realSplit=true;break;}
+   }
+  }
+  assert(realSplit===wanted,'rational infinity iff true arithmetic progression with correct cancelling signs');
+  if(realSplit)rationalSplits++;
+  slopeChecks++;
+ }
+}
+function vSafe(x){return x===0n?1n:x;}
+console.log(JSON.stringify({slopeChecks,rationalSplits,actualSlope:{p:1,q:-1,commonGap:7,S:4565}}));
