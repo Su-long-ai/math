@@ -76,16 +76,15 @@ for(let p=-28;p<=28;p++)for(let q=-28;q<=28;q++){
   }
   let realSplit=false;
   if(!d)realSplit=true;
-  else for(let k=1n;k<=3n&&!realSplit;k++)if(a%k===0n){
-   for(let j=-2*28;j<=2*28;j++){
-     const v=BigInt(j);
-     if(d%vSafe(v)===0n&&a*v**3n+b*v*v*k+c*v*k*k+d*k**3n===0n){realSplit=true;break;}
-   }
+  else {
+    const ad=d<0n?-d:d,nums=[];
+    for(let j=1n;j*j<=ad;j++)if(ad%j===0n)nums.push(j,-j,ad/j,-ad/j);
+    for(let k=1n;k<=3n&&!realSplit;k++)if(a%k===0n)
+      for(const v of nums)if(a*v**3n+b*v*v*k+c*v*k*k+d*k**3n===0n){realSplit=true;break;}
   }
   assert(realSplit===wanted,'rational infinity iff true arithmetic progression with correct cancelling signs');
   if(realSplit)rationalSplits++;
   slopeChecks++;
  }
 }
-function vSafe(x){return x===0n?1n:x;}
-console.log(JSON.stringify({slopeChecks,rationalSplits,actualSlope:{p:1,q:-1,commonGap:7,S:4565}}));
+console.log(JSON.stringify({slopeChecks,rationalSplits,actualSlope:{outer:[18,4],centre:11,p:1,q:-1,commonGap:7,S:4565}}));
