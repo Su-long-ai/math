@@ -66,11 +66,46 @@ function targets(Z,J){
   }
  }return all;
 }
+// The fixed exceptional-row forecasts: κ=0 on this actual regression.
+const trim0=a=>{while(a.length&&!a[a.length-1])a.pop();return a;};
+const add0=(a,b)=>trim0(Array.from({length:Math.max(a.length,b.length)},(_,i)=>m((a[i]||0)+(b[i]||0))));
+const sc0=(a,b)=>trim0(a.map(x=>m(x*b)));
+const mul0=(a,b)=>a.reduce((s,x,i)=>add0(s,[...Array(i).fill(0),...sc0(b,x)]),[]);
+function gcd0(a,b){while(b.length){let d=a;while(d.length>=b.length&&d.length){
+ const x=m(-d[d.length-1]*inv(b[b.length-1]));d=add0(d,[...Array(d.length-b.length).fill(0),...sc0(b,x)]);
+ }[a,b]=[b,d];}return a;}
+function power0(a,k){let b=[1];for(let i=0;i<k;i++)b=mul0(a,b);return b;}
+const eval0=(p,x)=>p.reduceRight((a,b)=>m(a*x+b),0);
+function forecastFree(F,Z){
+ const r=m(F[0]-F[1]),s=m(F[2]-F[3]),g=m(r*inv(s));
+ if(!Z||m(r+s)===0)return false;
+ const C=m(3*Z*Z),B=m(1+3*lambda*lambda);
+ const Ps=mul0([C,m(-6*Z*lambda),B],[Z,m(1-lambda)]),Pr=mul0([C,m(6*Z*lambda),B],[Z,m(lambda-1)]);
+ if(!eval0(Ps,r)||!eval0(Pr,s))return false;
+ let T=[];for(let i=0;i<Pr.length;i++)T=add0(T,sc0(mul0(power0([0,m(-s)],i),power0([r,p-1],3-i)),Pr[i]));
+ if(gcd0(Ps,T).length>1)return false;
+ const disc=m(36*m(Z*lambda)**2*m(g-1)**2-4*m(B*m(g-1)**2+3*g)*C);
+ return disc!==0;
+}
+function lineStats(F,Z,arr){
+ let c=new Map(),flat=0,okN=0;
+ const r0=m(F[0]-F[1]),s0=m(F[2]-F[3]);
+ for(const [v] of arr){
+  if(!forecastFree(v,Z))continue;
+  okN++;
+  const dr=m(v[0]-v[1]-r0), ds=m(v[2]-v[3]-s0);
+  if(!dr&&!ds){flat++;continue;}
+  const line=ds?m(dr*inv(ds)):-1;c.set(line,(c.get(line)||0)+1);
+ }
+ return {goodRows:okN,maxGapLine:Math.max(0,...c.values())+flat,identicalGaps:flat};
+}
+
 for(const F of FF){
  const Z=m(M(F)[1]+lambda*M(F)[0]),o=ob(F);
  ok(Z&&rec(a,F)&&rec(b,F)&&m(rec(a,F)*inv(rec(b,F)))===o.J,'actual four-recut quotient on two true sources');
- const r=targets(Z,o.J).filter(v=>v[1]===o.H);ok(r.some(v=>v[0].every((x,i)=>x===F[i])),'real target recovered');
- console.log(JSON.stringify({actual:F,zSource:z,zTarget:Z,Jrel:o.J,Hrel:o.H,count:r.length}));
+ const whole=targets(Z,o.J);ok(forecastFree(F,Z),'genuine physical target on fixed raw forecast complement');
+ const r=whole.filter(v=>v[1]===o.H);ok(r.some(v=>v[0].every((x,i)=>x===F[i])),'real target recovered');
+ console.log(JSON.stringify({actual:F,zSource:z,zTarget:Z,Jrel:o.J,Hrel:o.H,count:r.length,gapLineFibre:lineStats(F,Z,whole)}));
 }
 const zTest=1, rr=targets(zTest,1);ok(rr.length,'complete finite affine old test');
 const count=rr.filter(v=>v[1]===rr[0][1]).length;

@@ -82,3 +82,81 @@ The first term fixes the two actual good source rows and one actual target, then
 **Scale warning.** If one simply folds a superlinear native bank into a single \(z\)-residue, the true source projected roster can have \(U\ll n\), so the last error gives no gain there. The current step closes the literal geometric relative fibre at given two real projected shores, not that global sourcing or normalization problem.
 
 [Exact finite regression](../experiments/support-native-projected-relative-horizontal-score.js): genuine \(q=30029,t=-43992485\) old sources with common native \(z=2594\), two true opposite rows with their own native projections, and both full four-native compounds directly evaluated. The two actual relative fibres each retain their true row and have cardinality two even on the larger complete horizontal/score unit chart. A separate \(\mu=1\) field-only affine receiver tests the \(K=1\) branch and fresh nonaffine complement (finite cell cardinality four); it is not reported as another physical integer comparison.
+
+
+## 5. Thin projected shores: remove the bad-source term without a wide-roster assumption
+
+This refinement keeps the same true old \(q\mid t\), \(H,J\) and actual weights. After removing a fixed native *single-row forecast set* at the original global \(O(Ln^5)\) comparison price, one has on any two remaining native projected shores, even thin ones,
+\[
+ \mathbb E_{\xi,\chi}\|M_{\xi,\chi}\|_{S_4}^4
+ \ll L\left(B^2 C_1 b_*+B a_* C_1^2\right),                    \tag{5}
+\]
+where \(a_*,b_*\) are the two maximum original row atoms. The averaging remains that of §4, not a pointwise fixed-\(\chi\) statement or a scalar signed lower. Both \(z\)'s must be nonzero on the retained chart. This section **replaces** the coarse \(Ln/U\) bound for the bad source block, by jointly using the two real source/target pairs rather than requiring either to be typical by itself.
+
+### 5.1. Four fixed raw forecasts and a gap-line decoder
+
+Use (4) for the actual target with gaps \(r,s'\) and \(z\). The fixed \(\lambda\) is nonexceptional as before. In this section write \(s=s'\). Put
+\[
+ A_r(u)=u^2+4\kappa+3(z+\lambda u)^2,\quad
+ A_s(u)=u^2+4\kappa+3(z-\lambda u)^2
+\]
+and set \(P_r(u)=A_r(u)[z+(\lambda-1)u]\), \(P_s(u)=A_s(u)[z+(1-\lambda)u]\). Delete the following single-row forecast zeros, always at the same actual old measuring \(q\):
+
+1. \(z(4\kappa+3z^2)(r+s)=0\); the old units already remove \(rs(r-s)=0\).
+2. \(P_s(r)P_r(s)=0\).
+3. The bounded resultant forecasting that there exist \(r_0,s_0\) with \(P_s(r_0)=P_r(s_0)=0\) and \(r s_0+s r_0=r_0s_0\). For instance take the two successive univariate resultants of those equations, with leading term units checked by \(1+3\lambda^2\ne0,\lambda\ne1\).
+4. The discriminant of the squared-through-origin curve below, with \(\gamma=r/s\) and powers of \(s\) cleared.
+
+**Every supplied single gap line** now has a uniform bounded cell after also fixing any genuine relative \(J\) coming from two true sources with distinct ordered positive-score pairs. This includes the case that one native positive score is shared.
+
+For a line \(r=\gamma s+c\) with \(\gamma,c\ne0\), its two nonzero axis intersections are \((r_0,0)\) and \((0,s_0)\), where \(r_0=c,\ s_0=-c/\gamma\). Exclusion 3 ensures at least one good contact \(P_s(r_0)\ne0\) or \(P_r(s_0)\ne0\). At a good contact \(r=0,s=s_0\) the quadratic (4) has a simple pole; on its normalization with parameter of order \(\sqrt r\) the positive root \(X=(\rho+r+sw)/2\) has a simple pole, while \(V=(\rho-s+rw)/2\) is finite with nonzero first-order variation. Its limit is \((z+(\lambda-1)s_0)/2\ne0\). It follows that the variation order of \(f(V)\) from its limit is 1 or 2, since a zero of \(f'\) there is simple; it cannot be 3. The same assertion holds with the roles reversed at a good contact \(s=0\). Thus no affine relation with nonzero slope between the two positive scores can hold, nor a nonaffine Möbius relation: a pole of a Möbius function of the bounded score has order at most two, versus pole order three of the other score. Neither positive score is constant. For a vertical or horizontal gap line the one relevant axis contact is good by exclusion 2. This proves the required nonconstancy also when the relative score relation fixes just one positive score (one shared source head). The line constructions use algebraic boundary tests, never a replacement of an actual target root.
+
+For a through-origin line \(r=\gamma s\), put \(b=s w\), \(L_0=\lambda(\gamma-1)\), \(A_0=\gamma-L_0,\ B_0=-1-L_0\). The target positive roots have twice their values
+\[
+ X_2=z+A_0s+b,\qquad V_2=z+B_0s+\gamma b.
+\]
+Here
+\[
+ b^2= A_2s^2+A_1s+C_0,\quad
+ A_2=\frac{(1+3\lambda^2)(\gamma-1)^2+3\gamma}{3\gamma},\quad
+ A_1=-\frac{2zL_0}{\gamma},\quad C_0=\frac{4\kappa+3z^2}{3\gamma}.
+\]
+The conic is integral by exclusion 4, so \(1,b\) are independent over \(k(s)\). A constant affine score relation \(f(X)-K f(V)=C\) would require the coefficients of \(b\) in \(X_2^3+4\kappa X_2-K(V_2^3+4\kappa V_2)\) to vanish. Its constant coefficient in \(s\) gives
+\[
+             3\gamma+1=K\gamma^2(\gamma+3)
+\]
+since \(4\kappa+3z^2\ne0\); \(\gamma=-3\) is impossible directly. Its linear coefficient, divided by \(2z\), gives
+\[
+             3A_0-L_0/\gamma=K\gamma(3B_0-\gamma L_0).
+\]
+Substitution cancels the \(L_0\) terms, leaving \(3(\gamma+1)^3=0\), excluded by \(r+s\ne0\). For a nonaffine Möbius relation, the two conic infinity branches when \(A_2\ne0\) have \(b/s\to\pm\sqrt{A_2}\). To avoid both \(X_2,V_2\) having poles at one of these places, their leading coefficients would have to vanish at opposite places. That requires
+\[
+ B_0+\gamma A_0=(\gamma+1)(\gamma-1)(1-\lambda)=0,
+\]
+all factors nonzero. If \(A_2=0\), irreducibility gives \(A_1\ne0\) and \(s\) has twice the pole order of \(b\); both positive roots have poles, whether or not \(A_0\) or \(B_0\) is zero. Neither score is constant: a constant score forces a constant root, and either of the displayed linear formulas would make \(b\) rational in \(s\), contrary to irreducibility. This proves the same decoder on all retained through-origin lines. Bounded degrees turn all nonconstancy assertions into bounded fibre counts.
+
+### 5.2. Price the single-row forecasts at the original \(q\mid t\)
+
+These are nonzero bounded-degree polynomials in \(r,s,z\) after denominators are cleared, with polynomial-height coefficients for a common bounded-height integer \(\lambda\) and the fixed original cubic. For exclusion 3 at generic \(z\) the two finite nonzero axis lists produce only finitely many nonzero linear forms \(r s_0+s r_0-r_0s_0\), so their product/resultant is nonzero. For exclusion 4 the coefficient of \(z^2\) in the discriminant multiplied by \(9\gamma^2\) is \(-12[(\gamma-1)^2+3\gamma]\), which is nonzero. At small \(q\le3\) the native chart is not being used. This arithmetic is uniform before any individual target is read.
+
+Substitute the actual \(z=(Q+\lambda d^2)/d\) and clear its denominators, retaining the original unit \(d\). Over characteristic zero the score-zero hypersurface \(f(X)+f(V)-f(Y)-f(U)=0\) is irreducible and dominates the \((r,s,z)\) plane coordinates on its live chart: (4) identifies it with the integral double cover having a simple generic \(r=0\) pole. There is no additional component contained in \(rs(r-s)=0\), as none of those three linear polynomials divides the score polynomial. Thus the fixed forecast polynomial remains nonzero on the score hypersurface. Eliminating the fourth native root between it and the native zero-score equation gives a nonzero integer polynomial in the first three real roots, of fixed degree and polynomial height.
+
+At a nonzero value of that resultant, choose the three actual roots and only divisor-many true \(q\)'s can divide it; native score isolation at the true \(q\mid t\) reads at most a constant number of final real roots. Its integer zero slice has \(O(n^2)\) original triples, so choose the fourth real root before attaching divisor-many original \(q\)'s to the exact nonzero \(t\). Hence the exceptional physical marked rows over all original levels cost \(O(Ln^3)\). The unrestricted exact complementary row count is \(O(Ln^2)\), giving the stated \(O(Ln^5)\) original marked comparisons, not a cost times a free auxiliary bank. This deletion is made **before** any positive \(z\)-projection, not by subtracting \(n^5\) from a subselected \(T/q\) live layer. It is a raw physical payment; applying it to a different normalized scalar stream would require that stream's original comparison weights.
+
+### 5.3. Why good/bad are symmetric without freezing unknown score ratios
+
+Consider a genuine positive term surviving the relative character and additive orthogonality in the fourth moment. Its two relative \(J\)-ratios on the opposite shores are part of the same four corners. If one pair passes the generic receiver of §§1–3 for its actual relative value, fix that pair and the physical third row and use the bounded final fibre. A repeated ordered pair of positive score heads on either shore is already diagonal-scale: its true positive pair reads at most divisor-many rows by the original exact \(t\) complementary binary sum.
+
+For a single shared source positive head, (2) degenerates to fixing the other target positive score (rather than a nonaffine Möbius relation). The good-pair pole proof still applies: the other target positive coordinate is the unbounded one, so the same finite nonaffine leading-slope menu suffices. If \(G'\) were constant, the irreducible chord cubic on the unbounded side (upper or lower as appropriate) gives a nonidentity leading cube-root branch and contradicts fixed \(z\) just as in §3. This single-head lane is therefore included in the same good/bad dichotomy, without paying \(n\) candidates inside a thin bin.
+
+It remains to count the terms where both opposite pairs are bad. Fix actual \(E_1,E_2,F_1\) and count \(F_2\). Write \(R(E,F)=(f(X)-f(x))/(f(V)-f(v))\), with its true live denominator. If the **reverse** relative square value is not \(1\), a bad pair \(F_1,F_2\) can only have one of the bounded nonaffine leading contrast slopes (including vertical/horizontal), hence one of \(O(1)\) supplied gap lines through \(F_1\). Along each, the fixed forward relative \(J\) reads finitely many \(F_2\) by §5.1.
+
+If the reverse relative square value is \(1\), then
+\[
+ R(E_i,F_2)=\pm R(E_i,F_1),\qquad i=1,2 .
+\]
+If both signs are negative, the two known score lines locate the target positive score pair at their intersection. If parallel, they are distinct: equal initial slopes put \(E_1,E_2,F_1\) on their original line with nonzero slope, so the opposite lines through the two distinct source score pairs are parallel and disjoint. Positive scores read the positive target roots; the fixed \(z\) moment and (1) give at most bounded native negative mates on the live chart. If at least one sign is positive, \(E_i,F_1,F_2\) are collinear in the true positive score plane, and the affine \(K_0\) of the reverse receiver is one of the already determined \(R(E_i,F_1)\). Its bad leading contrast menu is now of bounded size. In addition to the same nonaffine menu, this once again puts \(F_2\) in finitely many gap lines through \(F_1\). Use §5.1 with the fixed forward relative score on each. These cases do not assume that a square ratio has a fixed sign simultaneously on unrelated edges.
+
+Thus in the double-bad sector too, fixing the two sources and one target leaves at most bounded true targets, except the already paid repeated positive-pair atoms. Summing original weights, and using the symmetric argument when the reverse rather than forward pair was good, proves (5). This is a genuine order-four upper for the earlier compound four-native relative phase on the projected shores, not yet a way to acquire a comparable representative signed lower from the unprojected scalar excess.
+
+The extended regression above also checks the fixed raw forecast complement and the gap-line fibre sizes among **all** native target residues for the actual two relative-score cells. Across each of their roughly 60,000 residue candidates, no gap line through the actual target has more than 11 retained native tuples, including its identical-gap fibre. This is a finite check for those genuine values, not the bounded-degree proof of §5.1.
