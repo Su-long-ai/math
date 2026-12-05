@@ -52,3 +52,14 @@ For separate source and tester weights of modulus \(\le1\), apply Hölder to the
                           +p^{1+\eta}p^{-k(1-\eta)} .
 \]
 The three terms are good tuples, tuple relation failures with an isolated tester, and no isolated tester. Original modular unit failures removed before the argument have power-small total mass (including untested ports). The bound is uniform in the characters because every discarded tester condition was fixed independently of the character values. In particular it does not need a union bound over the characters. For one active column, the one-slot raw cap and direct one-variable Weil at an isolated tester suffice; for two or three active columns the two-slot cap extends to the projected tuple and direct completion costs \(p^{h/2}\), \(h=2,3\), instead of the four-column calculation. The same no-isolated ledger absorbs the trivial \(p^h\) term. Thus the same fresh prime tests all four source columns and all actual native ports. Different source phases may not be transferred to a genuinely adaptive old \(p\) (where in particular the nonzero \(t\) resonance premise fails), nor does this turn a fresh-prime signed upper into a matching lower.
+
+### Other cap exponents and regression
+
+If one only starts with pair-cell mass \(\ll p^{-b+\eta}\) for some \(3/2<b\le2\), the same argument instead has one-slot marginal cap \(\ll p^{1-b+\eta}\). The three terms in the all-active \(2k\)-th moment are
+\[
+ p^{3/2-b+\eta},\quad p^{2-b+\eta-c_0},\quad
+ p^{3-b+\eta-k(b-1-\eta)} .
+\]
+The bank-average \(p^{-1+o(1)}\) bad-relation bound permits any fixed \(c_0<1\) after declaring a suitable power-small fraction of primes and \(t\)-weight exceptional. In particular \(b=7/4\), \(c_0=3/8\) and fixed sufficiently small \(\eta\) suffice. This form does not require an undocumented \(p^{-2-c}\) four-slot cap.
+
+[Runnable regression](../experiments/check_support_native_same_prime_cubic_hyperplane_four_columns.py) contains two true eight-tester fixtures, one pure and one nonpure. Each has 32 private real roots, 992 distinct directed score differences and precisely eight forced same-tester resonances. It also independently compares the raw cubic hyperplane sum with its single-parameter Fourier expansion and the correction for a literal raw hole on six test patterns. These are finite provenance/normalization checks, not numerical substitutes for the stationary phase or monodromy proof.
