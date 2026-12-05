@@ -1,0 +1,54 @@
+# The eight calibration offsets can themselves be one actual scalar octet: an unmasked physical-to-physical mixing bound
+
+**Scope.** Let \(\mathcal A\) be a genuine cleaned testing stock of at least \(n^{5+\delta}\) original scalar octets, with nonzero distinct signed subtotal classes as in [the 127-cut construction](https://github.com/Su-long-ai/math/blob/bc9b2a742855b9ea733544bc4b827f83bfbe31d6/notes/original-all-127-subtotals-conditional-character-colors.md). An independent calibration stock \(\mathcal B\) may be any set of at least \(n^{4+\gamma}\) actual ordered eight-root records, including a previously specified **scalar** stock with old algebraic constraints. One globally selected \(q\asymp n^{1+\mu}\), \(4\mu<\gamma\), suffices. For all but a power-small fraction of \(\mathcal B\), the **single actual scalar octet** \(F\), using its own eight signed cubic values as offsets, gives cancellation of every nonprincipal 127-cut mode on the original testing measure. There is no independent choice of its eight offsets, no post-sign mask, and no fourth-power complete-field bound misreported as an integer estimate.
+
+We again use the chart \(f(x)=x^3+\kappa x\), \(M\le n^C\), and \(L=M^{o(1)}\); the source \(F\) may have the same sign layout as the tester. The two stock hypotheses refer to real populations, not an assertion that a particular thin prescribed old \(p,t\) admission is that large. More generally the explicit bound below applies at a given prime to a smaller or larger q-injective stock.
+
+### The eight-dimensional trace and its true-source large sieve
+
+Use a measuring prime as in the preceding note, \(d\mid q-1\) a small growing prime. Besides cleaning the tester \(\mathcal A\), ensure that \((1-o(1))\) of \(\mathcal B\)'s actual records have their raw \(f\)-values isolated inside \(A\bmod q\). This is possible even if \(\mathcal B\) was specified before \(q\) by a different arithmetic condition: each record excludes \(O_C(n)\) broad primes, and the available prime bank has \(\gg n^{1+\mu}/(\log n)^2\) members. Thus \((\epsilon_j f(z_j)\bmod q)_{j=1}^8\) identifies its ordered physical record in the cleaned source. If \(\mathcal B\) was prescribed **after** seeing \(q\), use only its actual q-injective cardinality; do not claim the averaging removed its collisions.
+
+For a tester \(E\), write \(s_I(E)\) for its 127 canonically oriented true subtotals. Let \(\chi\) be the order-\(d\) character and \(m=(m_I)\not\equiv0\bmod d\). For \(F\) write \(z_j^*=\epsilon'_j f(z_j)\). The actual kernel is
+\[
+ W_m(E,F)=\prod_{j=1}^8\prod_{I:\,m_I\ne0}
+      \chi\!\left(\frac{z_j^*+s_I(E)}{z_j^*-s_I(E)}\right)^{m_I},
+\]
+zero-extended at nonunits. One may equivalently impose unit gates at **all** 127 ports; the estimates below are unchanged (zero extension at the extra \(O(127)\) exceptional points per offset). A previously fixed tester baseline contributes only a bounded factor depending on \(E\) for each mode. Fix any complex tester weights \(|w_E|\le1\) before measuring \(F\). Write \(A_0=|\mathcal A|,\ B_0=|\mathcal B|\) after the specified cleanups. For every fixed \(k\),
+\[
+ \frac1{B_0}\sum_{F\in\mathcal B}\left|
+     \frac1{A_0}\sum_{E\in\mathcal A}w_E W_m(E,F)\right|^{2k}
+ \ll_k \frac{q^8}{B_0}\left[\left(\frac{Ln^5}{A_0}\right)^k+q^{-4}\right].
+ \tag{1}
+\]
+This also bounds bilinear averages against arbitrary \(|v_F|\le1\) by taking the \(2k\)-th root. It is stronger than counting only pairs selected to have a desired sign.
+
+**Proof.** For every fixed cut \(I\) choose five positions so its other three straddle the cut, with one unknown on one side and two on the other (reverse the sides if necessary). Knowing these five positions and a signed subtotal residue reads the lone unknown's true raw \(f\)-value by q-isolation; the two others cost \(L\) by the nonzero integral binary divisor equation. Thus any prescribed \(\pm\)-residue at any one cut occurs in at most \(O(Ln^5)\) complete testing records; this is not an injection on the whole scalar level. Color the graph on testing records that share any active \(\pm\)-subtotal between them. Its maximum degree is \(O(Ln^5)\), so it has \(J=O(1+Ln^5)\) classes with disjoint active support.
+
+Only as an **upper bound for a nonnegative moment**, first sum over a full cube \(k_1,\ldots,k_8\in\mathbb F_q\). For a conflict-free class of size \(a\), expand its \(2k\)-th absolute moment. If a tester appears just once, some nonzero exponent on that tester's active cut has its own simple zero or pole in the function of each \(k_j\), so the normalized multiplicative Weil bound is \(O_k(q^{-1/2})\) in each of the eight independent complete coordinates. Deleted extra unit points affect this by \(O_k(1/q)\). Such terms altogether cost \(O_k(a^{2k}q^{-4})\). Terms without an unrepeated tester cost \(O_k(a^k)\). Therefore the normalized \(L^{2k}\)-norm on the full cube is \(O_k(\sqrt a + a q^{-2/k})\). Minkowski across color classes, with \(\sum\sqrt a\le\sqrt{J A_0}\), gives the square-bracket bound on the full cube. Finally the actual \(\mathcal B\) injects into the cube, so restricting the nonnegative \(2k\)-th power and changing normalization costs exactly \(q^8/B_0\). This last step, rather than pretending its eight true roots are independent, is why the \(n^{4+\gamma}\) source threshold matters.
+
+When \(A_0\ge n^{5+\delta}, B_0\ge n^{4+\gamma}\), choose \(k\) large in terms of \(\delta,\gamma\). The first term is a power saving and the second is \(q^4/B_0\ll n^{4\mu-\gamma}\). Markov then gives a small fixed-power pointwise saving for all but a power-small fraction of individual true \(F\). The constants are uniform in the nonzero mode and in the chosen character of the indicated order. In particular choose \(d\asymp n^\alpha\) with \(\alpha\) sufficiently small *after* these parameters, so a union over \(d^{127}\) modes still leaves a power saving and the sum of their absolute normalized contributions tends to zero. For \(w_E=1\), the principal coefficient loses at most \(O(Ln^5)\) testing records **for every fixed \(F\)**, by the same single-cut residue count. Fourier inversion now gives each of the \(d^{127}\) full coloring patterns its \((1+o(1))A_0/d^{127}\) count on the tested stock for almost every single physical \(F\). Unlike the previous random long calibration, this paragraph proves the global statement, not a simultaneous per-five-prefix assertion for one octet.
+
+### A physical resultant that is both symmetric and positive in one full scalar direction
+
+For the special character mode multiplying the eight singleton factors with signs absorbed by orienting each actual singleton, set \(Y_i=\epsilon_i f(x_i)\), \(Z_j=\epsilon'_j f(z_j)\). Its raw rational factor is
+\[
+ W(E,F)=\chi\!\left(\prod_{i,j=1}^8\frac{Z_j+Y_i}{Z_j-Y_i}\right).
+\]
+It is invariant under interchanging the two actual signed octets: the 64 denominator signs cancel. This is the ratio of the two root-polynomial resultants with the second signed root set reflected or unreflected. It is not an old *two-root* resultant or the old nominated mode under a new name.
+
+For fixed \(F\), on the **whole unweighted additive scalar product** with only the natural singleton units, \(W(E,F)\) is a product of unary phases and their conjugates across the four plus and four minus endpoints. Therefore its sum over that full scalar product equals the nonnegative eighth moment of the original cubic sum with those actual unary phases attached. Arbitrarily deleting edges from the testing product does not preserve this positivity. Equally, nonnegative is not a lower bound comparable to \(T\): the diagonal \(n^4\) scale does not match a hypothetical \(n^{5+\delta}\) excess. Equation (1) supplies genuine unmasked *cancellation* between two large physical record stocks; it does not supply a contradiction by silently asserting that positivity gives an above-principal matching lower.
+
+### Several true calibration octets recover conditional universality
+
+For completeness, the stronger conditional 96-port extension property can also use a bounded sequence of genuine calibrating octets rather than independent arbitrary far offsets. Here take the tester of size \(>n^{5+\delta}\); for a clean statement the calibration corpus may be a second actual scalar stock of size \(\ge n^{5+\delta}\) such as the tester itself. More generally the same reasoning works for \(B_0\ge n^{4+\gamma}\) with \(\mu\) sufficiently small and \(\alpha,\tau\) further reduced. For \(b\) independent choices from this **true corpus**, their \(r=8b\) eight-value offset tuple occupies a fraction \((B_0/q^8)^b\) of the full \(\mathbb F_q^r\), by raw injection. Write \(B_0/q^8\ge q^{-(4-\lambda)}\) for some \(\lambda>0\), i.e. \(B_0\ge q^{4+\lambda}\). The centered high-moment calculation in the previous note bounds the full-cube probability of failure at relative accuracy \(n^{-\tau}\), including the union over all five-prefixes and variable pattern values, by a constant (depending on the fixed parameters) times
+\[
+ n^{5+96\alpha+o(1)}
+ \left[n^{-k(\beta-96\alpha-2\tau)+o(1)}
+       +n^{2k(96\alpha+\tau)}q^{-r/2}\right],
+ \qquad \beta=\delta/2 .
+\]
+The \(o(1)\) exponents absorb the divisor factors for fixed \(k,r\); harmless dyadic constants are allowed. This failure is \(o(q^{-(4-\lambda)b})\): first fix a small positive \(b/k\) so the first term absorbs the density cost, then take \(\alpha,\tau\) small relative to \(\lambda b/k\) for the second term, and finally take \(k,b\) large in that fixed ratio to absorb the union overhead. Consequently a tuple **from** \(\mathcal B^b\) has all the conditional extension properties. For each such actual tuple the global nonunit deletion is at most \(O_b(Ln^5)\) deterministically, so this step does not assume uniform single-root marginals of \(\mathcal B\). All 127 colors now come from products of true ratios \((\epsilon'_j f(z_j)+s_I)/(\epsilon'_j f(z_j)-s_I)\); every calibration root has physical provenance. The fixed integer offsets are no longer far-separating tags, so do not import an unrelated height-rounding decoder.
+
+[Exact two-stock regression](../experiments/original-physical-calibrator-octet.py): on 64 genuine integer cube collisions the program checks reciprocity on every ordered pair (832 live), and recomputes 816 raw-disjoint multi-cut values in two ways. The analytic estimate is proved by the moment argument, not inferred from this example.
+
+**Still missing:** an old-source or integer argument supplying a lower at the same physical-to-physical normalization, or a direct global bound on the true ternary multiplicities. Arbitrarily selected positive cells and the automatic nonnegativity of one full resultant moment do not give that missing lower.
