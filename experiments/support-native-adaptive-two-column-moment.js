@@ -53,3 +53,38 @@ for(const p of [11,17,23,29,47,59]){
 }
 check(goodTriples>100&&pairOnlyFail>0,"regression coverage");
 console.log(JSON.stringify({goodPairs,goodTriples,pairOnlyFail,identityChecks,fixture}));
+
+
+// The second budget is counted on exact matching four-root rows, not on field tuples.
+const A=Array.from({length:17},(_,i)=>i+1), ps=[7,11,13], rows=new Map();
+for(const a of A)for(const b of A)for(const c of A)for(const d of A){
+  if(new Set([a,b,c,d]).size!==4)continue;
+  const t=a**3+b**3-c**3-d**3;
+  if(!t||!ps.some(p=>t%p===0))continue;
+  if(!rows.has(t))rows.set(t,[]);rows.get(t).push([a,b,c,d]);
+}
+let exact=0,fold=0,w=null,binaryMax=0;
+const binary=new Map();
+for(const a of A)for(const b of A)if(a!==b){
+ const score=a**3-b**3;binary.set(score,(binary.get(score)||0)+1);
+}
+binaryMax=Math.max(...binary.values());
+for(const [t,rs] of rows){
+ const p=ps.find(v=>t%v===0);
+ for(const L of rs)for(const R of rs){
+  if((L[0]-R[0])%p||(L[2]-R[2])%p)continue;
+  if(L[0]===R[0]&&L[2]===R[2]){exact++;continue;}
+  fold++;
+  const j=L[0]!==R[0]?0:2;
+  check((L[j]-R[j])%p===0&&L[j]!==R[j],"old p attaches a true nonzero raw difference");
+  check((R[1]**3-R[3]**3+R[0]**3-R[2]**3)%p===0,"right native binary score fixed by p|t");
+  check(binary.has(t-L[0]**3+L[2]**3),"left exact complementary binary score");
+  if(!w&&L[0]!==R[0]&&L[2]!==R[2])w={p,t,L,R};
+ }
+}
+const pred=2*binaryMax*ps.reduce((acc,p)=>{
+ const D=A.reduce((a,x)=>a+A.filter(y=>(x-y)%p===0).length,0);
+ return acc+3*(D-A.length)*D*D;
+},0);
+check(w&&fold>0&&fold<=pred,"real two-fold collision budget");
+console.log(JSON.stringify({exact,fold,binaryMax,upper:pred,w}));

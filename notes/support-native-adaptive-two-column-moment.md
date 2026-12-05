@@ -60,3 +60,41 @@ If \(U,V\ge p L\,n^\gamma\) on root-scale \(p\) and \(M=n^{O(1)}\), choose \(k\)
 - The original combined CP11/CP47 two-port \(H,Q\) uses the other two independent target raw coordinates in its other literal port. Fixing those coordinates first fixes the remaining target chord's **exact** score and leaves only \(L\) lifts, not the thick two-column projection in (1). A product of two one-port upper bounds is not an upper bound with the original combined phase and given lower; the required two-port transfer remains unresolved.
 
 The [finite triple-chart regression](../experiments/support-native-adaptive-two-column-moment.js) checks the actual local \(N,B\) quadratics and finite AS poles over the quadratic extension, gives an explicit triple that passes all pairwise tests but not the common-reference triple test, and verifies the genuine AS polynomial coefficients by exact modular division. It does not substitute a finite example for the Leray calculation.
+
+
+## 5. The same literal moment accepts the actual folded two-slot bounds
+
+The residue-plane argument does not intrinsically require whole-bank raw injection. At fixed \(t,p\) push each original physical row with its own positive unit counting mass onto the two **active raw chord residue coordinates**, obtaining subprobability measures \(\mu(b),\nu(a)\) on \(\mathbb F_p^2\) for the respective shores. Complex bounded old vertex factors aggregate to weights of absolute value at most these masses; do not replace them by uniform residues. Suppose
+\[
+ \max_b\mu(b),\ \max_a\nu(a)\le p^{-1}n^{-\omega}
+\tag{5}
+\]
+after optional genuine row removals, where \(p\) is polynomial in \(n\). Any intrinsic bad reference residue cells are \(O(p)\), hence now cost \(O(n^{-\omega})\). This version does not assert global injection of \(f(A)\) modulo \(p\), nor require it to impose a vertical character divisor within one native geometric calculation.
+
+Split the remaining positive source masses into dyadic boxes; there are \(O(\log n)\) since the original row weights here were normalized physical counts and \(A_t\le n^4\). A box with at most \(p n^{\omega/2}\) distinct residue chords has mass at most \(n^{-\omega/2}\) by (5) and can be omitted in absolute norm. In a larger box with \(N\) distinct residue cells and total mass \(m_N\), its complex factors divided by \(m_N\) are bounded by \(2/N\). Apply the same pair/triple coloring and high moment proof to these \(N\) residue cells; now the conflict costs are \(O(p)\) rather than \(O(Lp)\), because rows have already been aggregated by residue. The actual target restriction factor is \(p^2\max\nu\). For any large box its relative contribution therefore has \(2k\)-th power
+\[
+ \ll_k p^2\max\nu\left[\left(\frac{(p+\sqrt{Np})\log(2N)}{N}\right)^k+p^{-1}\right].
+\]
+The second term is \(O(n^{-\omega})\), and the first is paid with fixed large \(k\). Sum with the original masses \(m_N\). This extends the literal one-port upper to the two-coordinate folded rectangles covered by [the adaptive-native-sign marginal test](https://github.com/Su-long-ai/math/blob/d8c428ea778c44a2af86e930588fc105758ab6b8/notes/original-adaptive-old-prime-two-by-two-native-signs.md), without its one-coordinate hypothesis (the literal one-port proof always uses two active columns). Optional removals are charged relative to the true pretrim weight, not silently renormalized.
+
+## 6. The native \(p\mid t\) relation pays genuine two-slot modular collisions
+
+Here is a positive global sufficient condition for (5) on the **same adaptive old-prime assignment**. It improves on requiring every individual raw residue class of \(A\) to be small. For a broad bank \(p\asymp P\), write
+\[
+ D_p=\sum_{a\bmod p}\#\{x\in A:x\equiv a\bmod p\}^2 .
+\]
+Let \(p(t)\) range in this bank, with \(p(t)\mid t\ne0\). Choose any pair of physical raw positions in a four-root shore, and denote their two-coordinate folded marginal by \(m_{ij,t}\). Remove internally repeated roots in each real quartet, a separate vertex condition so that nonzero exact binary complements have their divisor bound. Cross-row repeats do not have to be removed from this marginal calculation. If \(A_t\) is the physical pretrim row count, then
+\[
+ \sum_t A_t^2\sum_{a,b}m_{ij,t}(a,b)^2
+ \ \ll L n^4+
+     L\sum_{p\asymp P}(D_p-n)D_p^2. \tag{6}
+\]
+This is a count of original actual matching row pairs with the two designated coordinates congruent across them, not a heuristic about folding.
+
+For the term where **both** coordinate equalities are literal integers, expose the two common roots (at most \(n^2\)). The original equality on the other two roots per shore is a fourth moment \(\ll L n^2\), so the exact part is \(\ll Ln^4\). For a nonexact modular collision select one of the two designated slots having different actual integers \(x,y\); its old \(p\) divides the nonzero ordinary difference \(x-y\), and is now a true pre-revealed divisor. At fixed \(p\) there are exactly \(D_p-n\) such ordered pairs. The congruence in the other marked slot allows at most \(D_p\) ordered raw pairs. With these four marked roots chosen, expose the remaining two raw roots of the **right** row. Since \(p\mid t\), their signed cubic sum modulo \(p\) is prescribed by that row's already chosen two roots. Write \(\rho_p(u)=\#\{x\in A:f(x)\equiv u\bmod p\}\). By Cauchy, a prescribed signed binary cubic residue has at most \(\sum_u\rho_p(u)^2\le 3D_p\) physical lifts (a degree-three map has at most three *raw* residues at each \(u\)). This step is the genuine native constraint \(p\mid t\), not merely two pointwise residue aliases. The right row now determines the exact integer \(t\); the remaining two left roots have a specified exact signed binary score. They cost \(L\); the zero opposite-sign score would give an internally repeated root and a same-sign positive score is nonzero. This proves (6), counting both options for the first nonexact slot. Different fixed sign layouts cause no change, and independent true vertex subclasses only reduce the count.
+
+Because a nonzero raw difference of polynomial height has only \(O_C(1)\) prime divisors in such a broad polynomial bank, \(\sum_p(D_p-n)\ll n^2\). Thus \(D_p\le n^{1+\rho+o(1)}\) on the selected primes gives (6) \(\ll Ln^{4+2\rho+o(1)}\). When \(P\le n^{1+\mu}\), the normalized energy-weighted cost of trimming every pair cell heavier than \(p(t)^{-1}n^{-\omega}\) is at most \(n^{\omega}P/T\) times (6); it is power-small on \(T\ge n^{5+\delta}\) if \(2\rho+\mu+\omega<\delta\). The resulting **actual** pair-subprobabilities meet (5), giving the adaptive literal one-port cancellation with no prime-name charge. This also applies on any genuinely thick independently masked old stock if the denominator in that trim payment is its verified retained mass instead of \(T\); arbitrary rare reweights get an absolute estimate only.
+
+A useful limitation: \(p\asymp M\asymp n^2\) makes \(D_p=O(n)\) automatically, but the multiplier \(P\) in the target two-coordinate restriction still takes this budget up to \(n^6\). The result therefore does not solve the critical large-\(p\) regime. It likewise does not pay single-slot folded collisions at the square-root threshold, or mixed four-column CP11. The extra two-slot incidence route and its application to the actual **one-port** literal denominator are the claims here.
+
+The same finite test also counts two-slot modular collisions directly on genuinely internally distinct **integer** quartets at a common exact nonzero \(t\) with its selected \(p(t)\), verifies the ordered recovery in (6), and exhibits a nonexact collision in both designated slots.
