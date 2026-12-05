@@ -39,3 +39,52 @@ for(const q of [127n,157n,173n,197n,211n,239n,269n,283n,307n,331n]){
 }
 assert(special>0);assert(conic>0);assert(torsion>0);
 console.log({cases,pairs,cuts,special,conic,torsion});
+
+
+// Complete F_q projective plane scans for literal raw multi-shift pencils.
+const mf=(x,q)=>(x%q+q)%q;
+function power(x,k,q){let r=1;while(k){if(k&1)r=mf(r*x,q);x=mf(x*x,q);k>>=1;}return r;}
+const determinant=[];
+for(const [q,K,indices] of [
+ [197,[15,28,72],[5,6,7]],
+ [197,[15,28,72,85],[0,4,7]],
+ [211,[13,17,46,83],[2,3,6]]
+]){
+ if(K.some(k=>raw.some(x=>!mf(k*k-Number(x%BigInt(q))**2,q))))continue;
+ const s=indices.reduce((a,i)=>a+Number(raw[i]%BigInt(q)),0),scores=indices.map(i=>Number(raw[i]%BigInt(q)));
+ const e=mf(scores[0]*scores[1]+scores[0]*scores[2]+scores[1]*scores[2],q);
+ const d=mf(scores[0]*scores[1]*scores[2],q);
+ const array=K.map(k=>[mf(k*k*k+k*k*s,q),mf(k*k*k-k*k*s,q)]);
+ const deg=K.length;
+ function P(e,d,w,sign){
+   const z=K.map((k,i)=>mf(k*e+sign*d+array[i][sign===1?0:1]*w,q));
+   const F=z.reduce((p,v)=>mf(p*v,q),1), G=[0,0,0];
+   for(let i=0;i<deg;i++){
+    let g=1;for(let j=0;j<deg;j++)if(i!==j)g=mf(g*z[j],q);
+    G[0]=mf(G[0]+K[i]*g,q);G[1]=mf(G[1]+sign*g,q);G[2]=mf(G[2]+array[i][sign===1?0:1]*g,q);
+   }
+   return [F,G];
+ }
+ const actual=[P(e,d,1,1)[0],P(e,d,1,-1)[0]], cActual=mf(actual[0]*power(actual[1],q-2,q),q);
+ const exceptional=new Set(); let affineBase=0;
+ function check(e,d,w){
+   const [P0,Pg]=P(e,d,w,1), [Q0,Qg]=P(e,d,w,-1);
+   if(!P0&&!Q0){
+     assert(w);affineBase++;
+     for(let c=1;c<q;c++)assert(Pg.some((v,i)=>mf(v-c*Qg[i],q)));
+     return;
+   }
+   if(!P0||!Q0)return;
+   const c=mf(P0*power(Q0,q-2,q),q);
+   if(Pg.every((v,i)=>!mf(v-c*Qg[i],q)))exceptional.add(c);
+ }
+ for(let u=0;u<q;u++){for(let v=0;v<q;v++)check(u,v,1);check(1,u,0);}
+ check(0,1,0);
+ assert(cActual);
+ assert(!exceptional.has(cActual));
+ assert(affineBase>0&&affineBase<=deg*deg);
+ assert(exceptional.size<=3*((2*deg-1)+(2*deg-1)**2));
+ determinant.push({q,deg,affineBase,exceptional:[...exceptional],cActual});
+}
+assert(determinant.length>=2);
+console.log({determinant});
