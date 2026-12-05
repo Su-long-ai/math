@@ -103,3 +103,10 @@ f(8,0)+f(2,0)-f(4,0)===pure.S&&f(7,0)+f(21,0)-f(9,0)-f(11,0)-f(20,0)===-pure.S,'
 assert(mod(hGauge**3-pure.S,g)===0&&mod(rawH**3-pure.S,g)!==0,'genuine norm-congruence gauge cannot be replaced by ordinary h');
 assert(pure.Q.every(v=>sf(v)===pure.p),'both odd natural cofactor packet labels');
 console.log(JSON.stringify({rawSquareContacts,cofactorGauge:{...pure,rawH,gaugeLift:mod(hGauge,g)}}));
+const cr={k:5,X:[2,36,19],Y:[18,21,3,4,38],S:39900,p:17,H:19,t:-49266};
+assert(new Set([...cr.X,...cr.Y]).size===8&&f(2,5)+f(36,5)-f(19,5)===cr.S&&
+ f(18,5)+f(21,5)-f(3,5)-f(4,5)-f(38,5)===-cr.S,'nonpure critical eight original roots');
+assert(cr.t===-cr.S-f(21,5)&&cr.t%cr.p===0,'critical prime is early from true other four-score subtotal');
+assert(cr.X.every(v=>(3*v*v+cr.k)%cr.p===0),'all three actual roots critical at p');
+assert(Array.from({length:cr.p},(_,j)=>cr.H+cr.p*j).every(h=>(h**3+cr.k*h-cr.S)%(cr.p*cr.p)===0),'all p^2 lifts show simple Hensel cannot be claimed on this real branch');
+console.log(JSON.stringify({nonpureEarlyCritical:cr,p2RootLifts:17}));
