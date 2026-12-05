@@ -88,3 +88,31 @@ const pred=2*binaryMax*ps.reduce((acc,p)=>{
 },0);
 check(w&&fold>0&&fold<=pred,"real two-fold collision budget");
 console.log(JSON.stringify({exact,fold,binaryMax,upper:pred,w}));
+
+
+// Split references: the AS leading coefficient can vanish at one branch,
+// so demonstrate why the other already-clean branch must be available.
+let quadraticDrops=0,linearDrops=0;
+for(const p of [13,19,31,37,43,61]){
+  const mod=x=>(x%p+p)%p;
+  const inv=x=>{for(let i=1;i<p;i++)if(mod(i*x)===1)return i;throw Error("unit");};
+  for(let X=1;X<p;X++){
+    const roots=[];
+    for(let z=0;z<p;z++)if(mod(z*z+X*z+X*X)===0&&z!==X)roots.push(z);
+    if(roots.length!==2)continue;
+    const [h,k]=roots;
+    if(h!==1&&h!==2){
+      const b=mod((h-1)*inv(2-h));
+      const v=z=>mod(z-1+b*(z-2));
+      check(v(h)===0&&v(k)!==0,"two roots control affine w² drop");quadraticDrops++;
+    }
+    if(![1,2,3].includes(h)){
+      const d=mod(h+((h-1)*(h-4)-2*(h-2)*(h-5))*inv(h-3));
+      const w=z=>mod((z-1)*(z-4)-2*(z-2)*(z-5)+(z-3)*(z-d));
+      check(w(h)===0,"w coefficient tuning");
+      if(d!==6){check(w(k)!==0,"two roots control affine w drop");linearDrops++;}
+    }
+  }
+}
+check(quadraticDrops>100&&linearDrops>100,"split-branch coverage");
+console.log(JSON.stringify({quadraticDrops,linearDrops}));
