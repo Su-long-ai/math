@@ -92,9 +92,9 @@ console.log(JSON.stringify({A,t:W.t,oldPrime:W.p,probes:W.witnesses.map(w=>w.s),
 // native data, but fresh actual odd valuations of two literal labels.
 {
   const pf=x=>x**3n+x, pQ=(x,y)=>x*x+x*y+y*y+1n;
-  const E=[1n,21n,53n,55n], F=m=>{m=BigInt(m);return [m+16n,m-16n,4n*m+1n,4n*m-1n];}, C=m=>[...E,...F(m)];
+  const E=[17n,25n,33n,38n], F=m=>{m=BigInt(m);return [m+16n,m-16n,4n*m+1n,4n*m-1n];}, C=m=>[...E,...F(m)];
   const level=row=>[1n,-1n,-1n,1n].reduce((s,e,i)=>s+e*pf(row[i]),0n);
-  const pp=137n,T=8220n;
+  const pp=137n,qq=139n,T=8220n;
   const mod=(a,q)=>(a%q+q)%q;
   const rootChart=(x,y,u,v)=>[pf(u)-pf(x),(x-y)*pQ(u,v)-(u-v)*pQ(x,y),(u-x)*pQ(v,y)-(v-y)*pQ(u,x)];
   const face=(A,a,b,c,h)=>{
@@ -117,28 +117,37 @@ console.log(JSON.stringify({A,t:W.t,oldPrime:W.p,probes:W.witnesses.map(w=>w.s),
     return z;
   };
   const hex=m=>hexEdges(m).reduce((z,e)=>z*e,1n);
-  const old=vals(C(22));
+  const old=vals(C(31));
+  const otherCut=m=>{const [a,b,c,d]=F(m);return [[E[0],E[1],a,b],[E[2],E[3],c,d]];};
+  const upper=E=>pf(E[0])-pf(E[1]);
+  const g=E=>[E[0]-E[1],E[2]-E[3]];
+  const cutLive=(E,F,p)=>g(E).concat(g(F),g(E)[0]-g(F)[0],g(E)[1]-g(F)[1],upper(E)-upper(F)).every(x=>x%p!==0n);
+  assert(old.every(a=>a%qq!==0n)&&T%qq!==0n,"full old second-prime unit chart");
+  assert(otherCut(31).every(E=>level(E)===-111200n)&&-111200n%qq===0n&&-111200n%pp!==0n,"genuine crossed native q, only that old level");
+  assert(cutLive(E,F(31),pp)&&cutLive(...otherCut(31),qq),"two literal nonzero mixed-chart directions");
   assert(old.every(a=>a%pp!==0n)&&T%pp===0n&&level(E)===T,"same true old p and t");
-  assert([-20n-32n,-2n-2n,(pf(1n)-pf(21n))-(pf(38n)-pf(6n))].every(a=>a%pp!==0n),"live old gap and score differences");
-  const gm=C(-15);
-  const ghostOther=[...face(gm,0,2,1,0).slice(1),...face(gm,0,2,1,1),...face(gm,0,1,2,0),...face(gm,0,1,2,1),4n];
-  assert(ghostOther.every(Boolean)&&word(-15)[0]===0n&&hex(-15)!==0n,"first ghost has simple V-only zero");
-  assert(word(37)[0]!==0n&&hexEdges(37).filter(x=>!x).length===1&&3*21*21+1===1324,"second ghost has hexagon-only zero");
-  const [n37,d37]=word(37);
-  const okPrime0=r=>ghostOther.every(a=>a%r)&&hex(-15)%r!==0n;
-  const okPrime1=r=>1324n%r!==0n&&n37%r!==0n&&d37%r!==0n&&hexEdges(37).filter(Boolean).every(v=>v%r!==0n);
+  assert([-8n-32n,-5n-2n,(pf(17n)-pf(25n))-(pf(47n)-pf(15n))].every(a=>a%pp!==0n),"live old gap and score differences");
+  const gm=C(1);
+  const ghostOther=[...face(gm,0,2,1,0).slice(1),...face(gm,0,2,1,1),...face(gm,0,1,2,0),...face(gm,0,1,2,1),868n];
+  assert(ghostOther.every(Boolean)&&word(1)[0]===0n&&hex(1)!==0n,"first ghost has simple V-only zero");
+  assert(word(41)[0]!==0n&&hexEdges(41).filter(x=>!x).length===1&&3*25*25+1===1876,"second ghost has hexagon-only zero");
+  const [n37,d37]=word(41);
+  const okPrime0=r=>ghostOther.every(a=>a%r)&&hex(1)%r!==0n;
+  const okPrime1=r=>1876n%r!==0n&&n37%r!==0n&&d37%r!==0n&&hexEdges(41).filter(Boolean).every(v=>v%r!==0n);
   function pick(r,mstar,L){
     assert(r>L,"unit quotient");
-    let u=1;while(u<=L&&mod(mstar+r*u-22,L)!==0)u++;
+    let u=1;while(u<=L&&mod(mstar+r*u-31,L)!==0)u++;
     assert(u<=L,"CRT parameter");
     return mstar+r*u;
   }
   let both=0;const good=[];
-  for(let r=1009;r<1450;r++)if(factors(r).length===1&&factors(r)[0][0]===r&&okPrime0(BigInt(r))&&okPrime1(BigInt(r))){
-    let a=pick(r,-15,137),b=pick(r,37,137);
+  for(let r=20011;r<20700;r++)if(factors(r).length===1&&factors(r)[0][0]===r&&okPrime0(BigInt(r))&&okPrime1(BigInt(r))){
+    let a=pick(r,1,19043),b=pick(r,41,19043);
     for(const m of [a,b]){
-      assert(level(F(m))===T&&C(m).every((v,i)=>mod(v-C(22)[i],pp)===0n),"same exact t and all old input residues");
-      assert(vals(C(m)).every((v,i)=>mod(v-old[i],pp)===0n),"same actual old tokens");
+      assert(level(F(m))===T&&C(m).every((v,i)=>mod(v-C(31)[i],pp)===0n),"same exact t and all old input residues");
+      assert(vals(C(m)).every((v,i)=>mod(v-old[i],pp*qq)===0n),"same actual old tokens in both native primes");
+      const [U,V]=otherCut(m);
+      assert(level(U)===level(V)&&level(U)%qq===0n&&level(U)%pp!==0n&&cutLive(U,V,qq),"same actual crossed membership and live gate");
     }
     let [n,d]=word(a), [m,v]=word(b);
     assert(vp(n,r)-vp(d,r)===1&&vp(hex(a),r)===0,"fresh odd single-word prime");
@@ -147,15 +156,15 @@ console.log(JSON.stringify({A,t:W.t,oldPrime:W.p,probes:W.witnesses.map(w=>w.s),
   }
   assert(both>40,"nonvacuous range of genuine fresh-prime checks");
   const [r1,r2]=good;
-  let candidate=22;
-  while(mod(candidate+15,r1))candidate+=137;
-  while(mod(candidate-37,r2))candidate+=137*r1;
+  let candidate=31;
+  while(mod(candidate-1,r1))candidate+=19043;
+  while(mod(candidate-41,r2))candidate+=19043*r1;
   let rounds=0;
-  while(mod(candidate+15,r1*r1)===0||mod(candidate-37,r2*r2)===0){
-    candidate+=137*r1*r2;rounds++;
+  while(mod(candidate-1,r1*r1)===0||mod(candidate-41,r2*r2)===0){
+    candidate+=19043*r1*r2;rounds++;
     assert(rounds<=2,"two independent second-digit avoidances");
   }
   const [cn,cd]=word(candidate), ch=hex(candidate);
   assert(vp(cn,r1)-vp(cd,r1)===1&&vp(ch,r1)===0&&vp(cn,r2)-vp(cd,r2)===0&&vp(ch,r2)===1,"two independent same-octet exact classes");
-  console.log("same known E,t and old p: "+both+" fresh primes tested in both physical charts");
+  console.log("same known E,t and both genuinely native primes: "+both+" fresh primes tested in both physical charts");
 }
