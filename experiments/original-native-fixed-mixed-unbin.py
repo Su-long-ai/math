@@ -75,3 +75,29 @@ scores=[sum(w*z*exp(2j*pi*(d+A*a+B*b+C*c)/p) for a,b,c,d,z,w in edges)
         for A,B,C in product(range(p),repeat=3)]
 assert abs(sum(scores)/p**3-W)<1e-8 and max(x.real for x in scores)>=W-1e-8
 print("Physical cube squareclass, nominated frequency, and weighted three-slot unbinning verified.")
+
+# Nontrivial three-row physical product: p=11, t=1232, unequal weights,
+# selected mass 25 out of 100. Every off-bin edge is actually evaluated.
+p=11;rows=[(5,2,6,11),(38,24,50,44),(71,112,126,145)];weights=[2,3,5]
+E,F=rows[:2];lam=8
+assert all(level(e)==1232 for e in rows) and 1232%p==0
+for x,y,u,v in rows:
+    assert x%p in (5,6,7) and u%p in (5,6,7) and y%p in (0,1,2) and v%p in (0,1,2)
+    assert (7*f(x)+1)%p in (5,6,7) and (7*f(u)+1)%p in (5,6,7)
+    assert (7*f(y)+1)%p in (0,1,2) and (7*f(v)+1)%p in (0,1,2)
+assert len(set(E+F))==8 and leg(compound(E,F),p)==-1
+edges=[]
+for (i,e),(l,v0) in product(enumerate(rows),repeat=2):
+    v=tr(v0);j,k,g,S=labels(e);r,s,G,T=labels(v)
+    assert (j-r)*(k-s)*(g-G)%p
+    H=Q((g-G)*(j*k-r*s),(j-r)*(k-s))
+    D=(f(v0[2])-f(e[1]))*(f(v0[1])-f(e[2]))
+    assert D%p
+    edges.append(((j-k-r+s)%p,(g-lam*j-G+lam*r)%p,(S-T)%p,
+                  (res(H,p)-lam*(k+r))%p,-leg(Q(D),p),weights[i]*weights[l]))
+W=sum(w for a,b,c,d,z,w in edges if a==b==c==0)
+scores=[sum(w*z*exp(2j*pi*(d+A*a+B*b+C*c)/p) for a,b,c,d,z,w in edges)
+        for A,B,C in product(range(p),repeat=3)]
+assert W==25<sum(weights)**2
+assert abs(sum(scores)/p**3-W)<1e-8 and max(x.real for x in scores)>=W-1e-8
+print("Nontrivial physical three-row product: selected weight 25/100; all 1331 Fourier coefficients checked.")
