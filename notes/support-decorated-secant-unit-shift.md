@@ -142,3 +142,29 @@ for any \(J\ge1\). The first term is paid as in §1 by incorporating the fixed \
       \left(\sum_q\sum_u |C_q^M(u;\lambda)-T_q^M/q|^2\right)^{1/2},
 \]
 and average its square over \(\lambda\) by (1),(6). This is power-saving even for one shift. Thus arbitrary one-coordinate adaptive gauges of this kind cannot rescue the centered coherent transfer through the same projected phase. This claim is not an assertion that the zero-frequency line in this difference variable is the zero line of a distinct B09 observable, nor does it cover arbitrary tests of two separately projected row features or of the independent original outer leaves.
+
+
+## 5. Conditioning the constant on the actual right row allows bivariate adaptive gauges
+
+There is an additional extension which keeps a genuine independently named right row. Allow a bounded \(g_{q,\lambda,F}(u)\) for each actual \(F\), chosen before the new shifts, with \(g_{q,\lambda,F}(0)\) fixed before \(\lambda\). It may otherwise depend on \(F,\lambda,u\), hence on *both* separately projected row values \(z_F,z_F+u\). For example an arbitrary new \(q\)-additive slope chosen from the actual right record is allowed in \(g_F(u)=e_q(\xi_{q,\lambda,F}u)\). Here subtract the genuine constant of \(K_q(\mathbf a;u)g_{q,\lambda,F}(u)\) **conditional on that actual \(F\)**. A single unrelated global Fourier zero would not give the following identity.
+
+For fixed \(F\) let \(\mu_F(s)=\sum_{E:z_E=s} b_E M_q(E,F)\), \(A_F=\sum_E b_E M_q(E,F)\), with the same two old eligible masks. After this precisely conditioned constant subtraction the aggregate coefficient for the shared shift law is
+\[
+ H_q(u;\lambda)=
+   \sum_F b_F \big(\mu_F(z_F+u)-A_F/q\big)\,g_{q,\lambda,F}(u).
+ \tag{8}
+\]
+No right row has been copied or filled in after the shift: all occur with their original \(b_F\); the single identical shift kernel is still applied to the sum (8). Weighted Cauchy in the actual \(F\)'s and translation in \(u\) give
+\[
+ \sum_u |H_q(u;\lambda)|^2
+ \le B\sum_F b_F \sum_s|\mu_F(s)-A_F/q|^2 .
+\]
+Average in \(\lambda\bmod q\) separately for each actual fixed \(F\). The row atoms \(b_E M_q(E,F)\) are fixed, so the same two-coordinate projection identity gives \(\mathbb E_\lambda\sum_s|\mu_F(s)-A_F/q|^2\le E_q(Z)\); its potentially complex equal-point weights are dominated by the original positive ones. Therefore
+\[
+ \sum_q\mathbb E_\lambda \sum_u |H_q(u;\lambda)|^2
+   \ll B^2\sum_q E_q(Z)\ll L B^4 n^{-\gamma}.
+ \tag{9}
+\]
+Here one can avoid a separate pair-difference estimate altogether. In the earlier identical undressed row case there is also the same immediate finite Young inequality \(E_q(V)=\|\mu_q*\mu_q^\vee\|_2^2\le B_q^2 E_q(Z)\) (the preceding note's exact rational difference bound is an independent stronger arithmetic statement).
+
+The Fourier mean term in (8) is \(H_q(0;\lambda)=D_q^{M'}(\lambda)\) with \(M'_q(E,F)=M_q(E,F)g_{q,\lambda,F}(0)\), which is fixed before the sampled \(\lambda\). The rest of the mean and covariance use (9) exactly as at the end of §4, by replacing \(h\) with \(H_q\). Thus the decorated RMS bound survives arbitrary bivariate state tests **off the true coincidence**, and arbitrary predetermined actual-right-row weighting on that coincidence, with the stated conditional principal removal. It does not permit a new arbitrary \(\lambda\)-dependent value on the diagonal \(z_E=z_F\). That would weight the centered coincidence by a prime-by-prime adaptive selector and forfeits the mean cancellation in (2). Nor is this conditional Fourier zero a replacement for any differently defined zero-frequency sector in an original B09 operator.
