@@ -41,3 +41,7 @@ const S=sum(H,0),d1=sqf(f(4,0)+f(5,0)),d2=sqf(-f(6,0)-f(8,0));
 const overlap=ov(d1,d2);
 assert(sum(Y,0)===S&&new Set([...H,...Y]).size===8&&overlap===7&&S%overlap===0,'true original complementary shared packet');
 console.log(JSON.stringify({treeTests,momentTests,packetTests,maxTree,fixture:{H,Y,S,d1,d2,overlap}}));
+const U=[4,11,10,17],V=[3,24,14,25],bad=sum(U,0);
+assert(new Set([...U,...V]).size===8&&sum(V,0)===bad&&bad%7!==0,'real unaligned pair-squareclass overlap cannot be read from t');
+assert((U[0]-U[1])===-7&&(U[2]-U[3])===-7&&sqf((U[0]-U[1])*(U[2]-U[3]))===1,'two genuine squares in wrong score orientation');
+console.log(JSON.stringify({unaligned:{H:U,Y:V,S:bad,d1:-7,d2:-7,overlap:7}}));
