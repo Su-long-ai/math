@@ -54,3 +54,22 @@ Every \(P_l\) divides the known-height product \(\prod_a|r_l-J_a|\), with the ex
 The missing price is the **actual prime product name**, or a sufficiently rich agreed subset of genuinely pre-named primes. (1) alone does not imply overlap with a previously fixed measuring bank or with the earlier three-raw-slot CRT references. In fact a single gap can have plentiful exterior prime divisors of its four or six shifted comparisons without any short early prime menu, so one should not substitute arbitrary tests at primes outside these actual comparisons.
 
 [Exact signed recut denominator incidence regression](../experiments/check_support_six_recut_denominator_gap_height.py).
+
+
+## 3. Anchored star: one reduced denominator radical already reads both target gaps
+
+This special receiver is stronger in its **readout** than the [full unanchored private-pole graph code](https://github.com/Su-long-ai/math/blob/82f168523f5975ebe03a6c8fe5a7ef9ca5d375af/notes/support-additive-pole-graph-lattice.md), not in its supplied menu. Use that theorem's genuine private two-axis packets, but choose a fixed number \(k_0\) of entire reference rows \(E_i(t)\) before reading a focal original row \(F\). These can be fixed once for each original exact \(t\): sample from its actual independent reference distribution in the theorem and average over the original \(t,F\) stock (and over the independent original other shore if counting ordered octets). This keeps the same squared-level weights and a near-full aggregate set of main records. In particular no new local extremizer or target-dependent choice of references is used. A star is a subgraph of the supplied fixed complete graph; its private packets remain private in the star. Choose fixed \(k_0\) with \(k_0\alpha\) larger than the raw height exponent with a strict margin. The products of its private packets on **each** axis separately exceed \(4M\).
+
+For fixed nonzero integer coefficients \(c_i\), consider the genuine exact word \(W(F)=\sum_i c_i H(E_i(t),F)\) with no coefficient-prime overlap. All private poles of the involved edges survive in its reduced denominator. Now supply **only** \(R=\operatorname{rad}\operatorname{den}W(F)\), not its numerator, full denominator or \(p\)-adic angular units. Allocate each prime divisor of this one polynomial-height integer to at most one anchor port or junk, costing \((2k_0+1)^{\omega(R)}=L\). On the genuine allocation, the upper assigned primes read \(r(F)\equiv j(E_i(t))\pmod p\) and the lower assigned primes read \(s(F)\equiv k(E_i(t))\pmod p\). CRT on the two separate overheight products gives each raw gap from its fixed exact interval. The signs and identities are those of the actual original level, not a predictor of unobserved anchored gaps.
+
+At fixed \(r,s\ne0,t\), for \(f(z)=a z^3+bz\), use the two genuine raw sums \(X,Y\):
+\[
+ 3a(rX^2-sY^2)=N,\qquad N=4t-a(r^3-s^3)-4b(r-s).
+\]
+If \(N\ne0\), the integral solutions at polynomial height cost \(L\), by ordinary factorization if the resulting quadratic splits and otherwise by the quadratic norm \( (3arX)^2-9a^2rsY^2=(3ar)N\), ideal divisors, and logarithmic unit packing. This bound is uniform when the quadratic field varies. The zero branch is paid **once**, independently of the menu: \(r-s\mid 4t\) and \(r=s\) is impossible since \(t\ne0\); at fixed \(r-s\), the remaining gap equation is nonconstant quadratic in \(r\). Thus there are \(L\) pairs \(r,s\) per level and at most \(Ln\) genuine rows on this branch (choose one endpoint for the first chord and at most two mates for the other by its square equation). Ordinary zero gaps were excluded by the original live chart.
+
+An arbitrary early menu of \(J\) candidate radicals may depend on the original source row and its level, or just on that level and the fixed references. Since there are at most \(n^4\) genuine early source rows, the exact total is
+\[
+                  O(LJ n^4 + L n^5).
+\]
+Compared with the one-gap receiver this allows a genuinely larger menu, e.g. \(J\le n^{1+\delta-\eta}\) at \(T\ge n^{5+\delta}\) and fixed \(\eta>0\). It does not prove that such a menu of reduced-denominator radicals is supplied by the early references. In particular the large product named by this decoder is still late.
