@@ -1,0 +1,60 @@
+# On the true adaptive-prime rectangle, two raw folds already pay every relative sign
+
+This is an original-weight refinement of the [two-by-two folded native law](https://github.com/Su-long-ai/math/blob/d8c428ea778c44a2af86e930588fc105758ab6b8/notes/original-adaptive-old-prime-two-by-two-native-signs.md) and the [genuine two-fold incidence estimate](https://github.com/Su-long-ai/math/blob/bbd7c01d717e3655ef64be2de689c9a41ad285fc/notes/support-native-adaptive-two-column-moment.md#6-the-native-pmid-t-relation-pays-genuine-two-slot-modular-collisions). The one-fold collision hypothesis is unnecessary for all relative signs, all curl signs, and every mode that uses two or more different edges. It remains relevant for a fixed isolated edge. This is not a polynomial-excess supplier of an old nonprincipal lower or the unrestricted scalar result.
+
+## 1. The exact rectangle and its quotient
+
+At each actual integer subtotal \(t\), draw the two original physical signed four-root rows independently from their true rosters. Keep their unnormalized subprobabilities \(\mu,\nu\) after any separately accounted physical vertex trims. Both are normalized by their respective **initial** roster sizes, not by the retained sizes. The two marked original slots per shore yield a fixed literal crossing rectangle. Reduce those raw coordinates modulo its actual prime \(p(t)\), potentially with \(p(t)\mid t\). Here \(p=p(t)\) grows as a fixed power, \(f(x)=x^3+\kappa x\) is the original fixed cubic in good characteristic, and \(n\) is the size of the integer root set. For **both** marked pairs assume only
+\[
+ b_2=\max\big(\|\mu_{\rm pair}\|_\infty,\|\nu_{\rm pair}\|_\infty\big)
+               \ll p^{-1}n^{-\omega} \quad (\omega>0).
+\tag{1}
+\]
+Here the marginals sum actual physical roots, not one representative per residue. No raw or value injection of the whole ambient set is assumed. From (1) the two corresponding unary folded marginals are merely bounded by \(p b_2\ll n^{-\omega}\); they need not meet the stronger \(p^{-1/2}n^{-\omega}\) one-slot hypothesis.
+
+On each crossing edge record the four quadratic signs of the literal raw sum and difference and the literal cubic-value sum and difference. Write the four vectors as \(Y_e\in G=\{\pm1\}^4\), \(e=1,2,3,4\). Let any two bounded complex **separate physical row** weights multiply the product measure. Then the joint law of the twelve relative signs
+\[
+                   (Y_1Y_4,\ Y_2Y_4,\ Y_3Y_4)\in G^3
+\tag{2}
+\]
+is uniform up to absolute error \(O(n^{-c})\) relative to the original product mass, for a fixed \(c>0\). The baseline is the actual integral of those weights, including the stated trims. This includes the four simultaneous rectangle products \(Y_1Y_2Y_3Y_4\). More generally every edge-linear quotient of \(G^4\) whose dual subspace has block minimum distance at least two has this property. Such a quotient has at most 12 independent bits: projection of its dual away from any one four-bit block must be injective.
+
+### Proof of the analytic saving
+
+A mode chooses some of the four ports independently on each edge. Suppose it uses at least **two distinct physical edges**. By transposing source and tester shores if necessary, those two edges meet both source columns. That choice does not change prime, exact level, physical roots or original weights; a transposition of a difference introduces only a fixed factor \(\chi_p(-1)\) for each port it reverses.
+
+Take the complete two-coordinate source moment from the previous [adaptive native rectangle proof](https://github.com/Su-long-ai/math/blob/d8c428ea778c44a2af86e930588fc105758ab6b8/notes/original-adaptive-old-prime-two-by-two-native-signs.md#folded-marginal-test) before restriction to the actual folded source cells. Intrashore unit/critical-value gates remove only \(O(p)\) two-coordinate cells and \(O(1)\) unary cells; (1) and \(pb_2\) suffice. Cross-shore zeros cost \(O(pb_2)\) on each bounded-degree raw/score condition by the independence of the actual shores at the exact level. Expand \(2k\) independent tester draws. If a tester has raw and signed-score support disjoint from the others, each source column has a genuine simple Kummer branch. In a mixed mode a raw factor may remove its matching cubic preimage, but cannot remove the other two; all roots at that score were required simple by the critical-value gate. Nontrivial coefficients from other tester supports cannot cancel these private poles. One-variable Weil in **both** independent source variables gives normalized cost \(O_k(p^{-1})\). Otherwise the collision graph on the tester draws has a spanning forest with at least \(k\) edges. Each edge fixes one participant in \(O(1)\) unary raw residues (including the at most three cubic preimages), so the probability is \(O_k((pb_2)^k)\), without charging any global maximum integer fibre separately.
+
+Restricting the resulting nonnegative moment to the physical source costs \(p^2 b_2\), exactly as for the original two-slot law. Hence
+\[
+  |\text{mode}|^{2k}\ll_k p^2 b_2\big(p^{-1}+(pb_2)^k\big),
+\]
+plus the already charged unit errors on the signed sum. The \(p^{-1}\) term saves \(n^{-\omega}\); fixed sufficiently large \(k\) pays the other. Bounded complex separate row weights are harmless throughout. No h=1 complete norm is invoked. A nonzero character of (2) uses at least two edge blocks: its fourth block is the sum of the first three in the four-dimensional binary dual of \(G\). Finite Fourier inversion proves the result.
+
+In particular the genuine adaptive collision estimate of [the two-column companion, §6](https://github.com/Su-long-ai/math/blob/bbd7c01d717e3655ef64be2de689c9a41ad285fc/notes/support-native-adaptive-two-column-moment.md#6-the-native-pmid-t-relation-pays-genuine-two-slot-modular-collisions) already pays (1) whenever \(T\ge n^{5+\delta}\), the actual primes \(p(t)\mid t\ne0\) are in a broad bank of size \(P\le n^{1+\mu}\), and \(D_p\le n^{1+\rho+o(1)}\) on those selected primes with \(2\rho+\mu<\delta\). Indeed the true two-fold count is \(L n^{4+2\rho+o(1)}\), and its energy-weighted trim cost at threshold \(p^{-1}n^{-\omega}\) is at most \(L P n^\omega n^{4+2\rho}/T=o(1)\). Sum the relative-word errors with the **initial actual** \(A_t^2\) weights. This is stronger for these observables than assuming the simultaneous one-/two-fold [aggregate profile](support-adaptive-fold-profile-and-primitive-obstruction.md), but does not assert either occupancy bound for arbitrary adaptive names. It says nothing about internal signs at \(p\mid t\) or the full moving rational CP phase.
+
+## 2. What remains of the fixed sixteen-bit law
+
+For probability rows with unit gates (fill arbitrary signs on the power-small removed unit stock), let \(\mathsf P\) be the original positive four-edge joint probability and \(\mathsf P_e\) its marginal on edge \(e\). Put \(r_e=16\mathsf P_e\). The same proof gives
+\[
+ 16^4\mathsf P(\mathbf y)=1+\sum_e(r_e(y_e)-1)+O(n^{-c}).
+\tag{3}
+\]
+Let \(b_e=1-\min r_e\ge0\). Positivity at the tuple of the four marginal minimizers gives \(\sum_e b_e\le1+O(n^{-c})\). At distance \(O(n^{-c})\) in total variation, (3) is therefore a mixture in which **at most one edge is exceptional and the other three are mutually independent uniform**. Explicitly the uniform component has weight \(1-\sum b_e\), and exceptional-edge component \(e\) has weight \(b_e\) and density \((r_e-\min r_e)/b_e\) on its own block. If \(\sum b_e>1\) by the allowed error, normalize the exceptional weights to sum to 1 and use zero uniform weight, changing the claim only by that error. This statement uses positivity; the weighted cancellation for (2) does not.
+
+Deleting an edge of maximal \(b_e\) leaves a uniform component of weight at least \(1/4-o(1)\) on the other three. On an unweighted symmetric choice of two same-sign physical positions on each shore with permutation-invariant trims, all four \(b_e\)'s agree; then any three specified literal edges enjoy the same \(1/4\) positive lower for every requested joint pattern, and each single edge has density at least \(3/4-o(1)\) of uniform on each pattern. This is not a lower for one fixed Fourier coefficient. The abstract exact sign distribution proportional to the number of nonzero blocks has uniform relative quotient and vanishing multiedge modes, but the all-zero pattern is absent and one-edge coefficients are nonzero. Thus the full sixteen-bit law cannot be read from only those periodic Fourier coefficients.
+
+One can also choose genuine light physical slots without asserting fixed-slot uniformity. If (1) has been established for all six slot-pairs of a shore, label a residue in slot \(i\) heavy when its normalized marginal exceeds \(p^{-1/2} n^{-\eta}\), \(0<2\eta<\omega\). There are at most \(p^{1/2}n^\eta\) heavy residues per slot, so actual rows with two heavy slots have total normalized mass \(O(n^{2\eta-\omega})\) by pair caps. On the other rows select two light original slots, choosing one of each polarity on a 2+2 row if desired. Split only into the finitely many possible chosen pairs, with their original subprobabilities unchanged. The original one-/two-slot moment proves the full conditional sixteen-bit cancellation **with absolute errors** across these chosen physical rectangles; it need not give relative errors on a rare subclass. No new coordinates, sampled prime, or free extra row selection was used.
+
+## 3. Why a residue-plane argument alone cannot simply supply the isolated edge
+
+There is a direct reduction to the quadratic case of the [Paley character-sum conjecture, Kim–Yip–Yoo Conjecture 2.12](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/multiplicative-structure-of-shifted-multiplicative-subgroups-and-its-applications-to-diophantine-tuples/6B2287DA5C0E21824226536C45516473), if one were to prove full fixed-slot cancellation for **arbitrary field distributions** from (1) and the cubic modular equation alone. This is a scope obstruction, not an integer counterexample.
+
+Indeed for an arbitrary subset \(H\subset\mathbb F_p\), \(|H|\ge p^\alpha\) with any fixed \(0<\alpha<1/2\), choose \(x_1\) uniform in \(H\). Conditional on it, choose \((x_2,x_3,x_4)\) uniformly subject to the actual modular equation \(f(x_1)+f(x_2)-f(x_3)-f(x_4)=0\). Its number of choices is \(p^2+O(p^{3/2})\), uniformly in \(x_1\), by additive orthogonality and the ordinary cubic Weil bound. Any pair cell including \(x_1\) has mass \(O(1/(p|H|))\), since fixing one more variable leaves at most \(3p\) choices. Any pair excluding \(x_1\) has mass \(O(p^{-2})\), since for each fixed \(x_1\) the last variable has at most three choices. So the complete six-pair caps hold with room at every \(\omega<\alpha\) and \(n\asymp p\), while the first-slot marginal is still exactly uniform in arbitrary \(H\). All fixed bounded-degree unit gates remove \(O(p^{-\alpha})\) or less. Draw the other shore with arbitrary \(H'\) in place of \(H\). A saving on the single first-to-first raw-minus edge would give
+\[
+ \left|\sum_{x\in H,\,y\in H'}\chi_p(x-y)\right|
+     \ll p^{-c(\alpha)}|H|\,|H'|
+\]
+for arbitrary such \(H,H'\), the quadratic Paley problem. One may also embed both shores as bounded separate masks of the common distribution with \(H\cup H'\) when they are of comparable sizes. The field construction does not assert that such distributions arise on a true integer level with \(p\mid t\), and leaves open using precisely that additional arithmetic.
+
+[Exact check](https://github.com/Su-long-ai/math/blob/89c18dddf46e9633be867c01b5a8276c47c99b98/experiments/support-adaptive-pair-only-relative-signs.js): 304 true private ordered subset pairs on exact nonzero cube levels with \(p=73\) dividing the literal level, including \((16,20,23,27)\) and \((6,7,8,35)\) at \(t=43946\). The code verifies the original histogram Fourier pullback on all 4096 relative words, the exactly uniform quotient of the abstract biased model, and the Paley reduction on actual nonpure cubic field fibres at \(p=43\). This finite check does not assert quantitative uniformity at these small sizes.
