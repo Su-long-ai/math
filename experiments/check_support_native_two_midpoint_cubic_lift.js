@@ -79,5 +79,65 @@ function constantNumeratorCertificate() {
   for(let k=-10n;k<=10n;k++) assert.equal(N(-c*k,k),t);
   assert.equal(N(1n,1n),(1n+c)*6n); // Same actual J,K,V witness.
 }
-genusCertificate(); surfaceCertificate(); constantNumeratorCertificate();
-console.log('actual rows, six branch-point certificate, torsion-free surface certificate, constant numerator passed');
+function count(r) {
+const p=11, q=p**r, red=(a)=>(a%p+p)%p;
+const rel=r===1?null:r===2?[10,0]:[7,10,0]; // x^2=-1 or x^3=-x-4
+const repr=Array.from({length:q},(_,a)=>Array.from({length:r},(_,i)=>Math.floor(a/p**i)%p));
+const enc=a=>a.reduce((s,x,i)=>s+red(x)*p**i,0);
+const add=(a,b)=>enc(repr[a].map((x,i)=>x+repr[b][i]));
+const mul=(a,b)=>{
+ const h=Array(2*r-1).fill(0);repr[a].forEach((x,i)=>repr[b].forEach((y,j)=>h[i+j]+=x*y));
+ for(let k=2*r-2;k>=r;k--) for(let i=0;i<r;i++)h[k-r+i]+=h[k]*rel[i];
+ return enc(h.slice(0,r));};
+const pow=(a,n)=>{let b=1;for(;n;n>>=1,a=mul(a,a))if(n&1)b=mul(b,a);return b};
+const div=(a,b)=>mul(a,pow(b,q-2)), neg=a=>mul(p-1,a);
+const root=Array.from({length:q},()=>[]);for(let a=0;a<q;a++)root[mul(a,a)].push(a);
+const horner=(f,j)=>f.reduceRight((v,c)=>add(mul(v,j),red(c)),0);
+let base=0,lift=0;
+for(let j=0;j<q;j++) {
+ const B=horner([-33,-8,3],j),H=horner([30,12,-6,1],j);
+ const D=add(mul(B,B),neg(mul(4,mul(j,H))));
+ const kList=j?root[D].map(y=>div(add(y,neg(B)),mul(2,j))):B?[div(neg(H),B)]:H?[]:repr.map((_,i)=>i);
+ base+=kList.length;for(const k of kList){
+  const U=add(add(mul(k,k),mul(4,mul(j,k))),mul(4,B));
+  lift+=root[div(neg(U),3)].length;
+ }
+}
+base+=3;lift+=4+(r%2===0?2:0);
+return {q,base,lift,baseTrace:q+1-base,liftTrace:q+1-lift,prymTrace:base-lift};
+}
+function prymCertificate() {
+  const counts=[1,2,3].map(count);
+  assert.deepEqual(counts.map(r=>r.base),[14,140,1274]);
+  assert.deepEqual(counts.map(r=>r.lift),[17,141,1340]);
+  const [s1,s2,s3]=counts.map(r=>BigInt(r.prymTrace));
+  const c1=-s1,c2=-(s2+c1*s1)/2n,c3=-(s3+c1*s2+c2*s1)/3n;
+  const h=[1331n,121n*c1,11n*c2,c3,c2,c1,1n];
+  assert.deepEqual(h,poly([1331,363,55,28,5,3,1]));
+  const r=[c3-22n*c1,c2-33n,c1,1n];
+  assert.deepEqual(r,poly([-38,-28,3,1]));
+  for(const v of [-38n,-19n,-2n,-1n,1n,2n,19n,38n]) assert.notEqual(evalp(r,v),0n);
+  assert.notEqual(c3%11n,0n);
+  const p=29n;
+  const red=v=>{v=v.map(x=>(x%p+p)%p);while(v.length&&v.at(-1)===0n)v.pop();return v;};
+  function rem(v) {
+    v=red(v);
+    while(v.length>=h.length) {
+      const d=v.length-h.length;
+      v=red(plus(v,scale(-v.at(-1),[...Array(d).fill(0n),...h])));
+    }
+    return v;
+  }
+  function pow(b,k) {let y=[1n];for(;k;k>>=1,b=rem(prod(b,b)))if(k&1)y=rem(prod(y,b));return y;}
+  assert.equal(gcdMod(h,der(h),p).length,1);
+  let x=[0n,1n], degrees=[];
+  for(let d=1;d<=6;d++) {
+    x=pow(x,29);
+    let total=gcdMod(h,plus(x,[0n,-1n]),p).length-1;
+    for(let i=1;i<d;i++) if(d%i===0) total-=i*degrees[i-1];
+    degrees.push(total/d);
+  }
+  assert.deepEqual(degrees,[2,0,0,1,0,0]);
+}
+genusCertificate(); surfaceCertificate(); constantNumeratorCertificate(); prymCertificate();
+console.log('actual rows, six branch-point certificate, torsion-free surface, constant numerator, absolutely simple Prym certificates passed');
