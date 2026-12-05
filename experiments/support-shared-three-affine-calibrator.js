@@ -30,4 +30,10 @@ check([...direct].some(n=>n>0),'nontrivial computed affine domain');
 let q2=2003;
 const abs2=x=>Math.min(mod(x,q2),mod(-x,q2));
 check(new Set(source.map(abs2)).size===5&&source.every(x=>abs2(x)&&abs2(x)!==abs2(s)),'actual five-offset comparison live at q=2003');
-console.log(JSON.stringify({shared:P.map(i=>E[i]),otherTester:E.slice(3),otherCalibrator:F.slice(3),affineTotal:t,variablePort:s,q,phaseHistogram:[...direct],allDistinctQ:q2}));
+const rp=(a,k)=>{let b=1;for(;k;k>>=1,a=a*a%q2)if(k&1)b=b*a%q2;return b;};
+let resultant=1;for(const a of U.slice(3))for(const z of source){
+ const u=mod(z+a,q2),v=mod(z-a,q2);check(u&&v,'all 25 actual reciprocal factors are units');
+ resultant=resultant*u%q2*rp(v,q2-2)%q2;
+}
+const chi=rp(resultant,(q2-1)/d);check(resultant===448&&chi===1407&&chi!==1,'same anchor does not force principal reciprocal phase');
+console.log(JSON.stringify({resultant,chi,shared:P.map(i=>E[i]),otherTester:E.slice(3),otherCalibrator:F.slice(3),affineTotal:t,variablePort:s,q,phaseHistogram:[...direct],allDistinctQ:q2}));
