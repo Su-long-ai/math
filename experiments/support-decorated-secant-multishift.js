@@ -33,20 +33,23 @@ for(const [p,J,rs] of fixtures){
     C[k]+=w*b*M;
    }
    const B=C.reduce((a,b)=>a+b,0), Cc=C.map(w=>p*w-B);
-   let raw=0,centered=0,centerSq=0;
+   let raw=0,centered=0,centerSq=0,twMean=0,twSq=0;
+   const g=Array.from({length:p},(_,u)=>u===0?1:chi[mod(u*u+l*u+2*l+5,p)]),h=Cc.map((w,u)=>w*g[u]);
    for(let a=0;a<kernel.length;a++){
       const K=kernel[a],S=K.reduce((h,k,i)=>h+k*C[i],0);
       const Ct=p*S-B*mean[a];raw+=S;centered+=Ct;centerSq+=Ct*Ct;
+      const Tw=K.reduce((v,k,u)=>v+k*h[u],0);twMean+=Tw;twSq+=Tw*Tw;
       count++;
    }
    ok(raw===bias*C[0]+neg*B,'uncentered product mean');
    ok(centered===bias*(p*C[0]-B),'centered product exact mean');
-   let eff=0;
+   ok(twMean===bias*h[0]+neg*h.reduce((s,w)=>s+w,0),'adaptive g(u) exact centered mean');
+   let eff=0,twEff=0;
    for(let u=0;u<p;u++)for(let v=0;v<p;v++){
     const Juv=((u===v?p:0)-1-chi[u]*chi[v])**J;
-    eff+=Cc[u]*Cc[v]*Juv;
+    eff+=Cc[u]*Cc[v]*Juv;twEff+=h[u]*h[v]*Juv;
    }
-   ok(centerSq===eff,'centered covariance sum including q=zero shift');
+   ok(centerSq===eff,'centered covariance sum including q=zero shift');ok(twSq===twEff,'adaptive g(u) centered covariance');
  }
  console.log(JSON.stringify({q:p,shiftProductDegree:J,rows:rs.length,sectors:p**(J+1)}));
 }

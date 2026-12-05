@@ -122,3 +122,23 @@ The last term removes \(a_j=0\), where the calibrated character is zero. Indepen
 After averaging \(\lambda\), the first term is bounded by \(E_q(V)\) from (6), and the second by \(O_J(B^4/q^J)\). The mean equals \(c_JD_q^M(\lambda)\). Therefore the mean-square bound (7) extends to every fixed \(J\) after this true principal deletion (use §2 for \(J=1\)). The common shifts \(a_1,\ldots,a_J\) may again each be a single polynomial-height global integer: only two distinct prime residues for each shift occur in the variance calculation; independent sampling of the \(J\) common integers still gives pairwise CRT error up to the fixed factor \(J\). This proof does not apply to shifts coupled to the unobserved \(u\) of each pair.
 
 [Two/three-shift regression](../experiments/support-decorated-secant-multishift.js): 373,151 exact sectors from actual \(t=11339\) signed-isolated pure integer rows at \(23,29,41\); checks the genuine uncentered positive mean, its constant component, and the true centered covariance with the zero-shift correction. No continuum completion or transfer across inequivalent relative words is used.
+
+
+### One-coordinate adaptive gauges do not repair the principal subtraction
+
+There is a limited but useful \(\lambda\)-adaptive extension. Multiply the shifted-product kernel by any function \(g_{q,\lambda}(u)\) of the **same projected difference** \(u\), with \(|g|\le1\), possibly chosen after the projection and with arbitrary variation in \(u\). Assume just that its value \(g_{q,\lambda}(0)\) was fixed before \(\lambda\) (and that \(g\) is not chosen after seeing the new shifts). Every genuine additive gauge \(g_{q,\lambda}(u)=e_q(\xi_{q,\lambda}u)\) meets this assumption, even if \(\xi_{q,\lambda}\) varies arbitrarily. Remove the actual constant mode of the *resulting multiplied kernel*; removing the constant of the old untwisted kernel instead is not the same operation. The tested coefficients are now
+\[
+             h(u)=\big(C_q^M(u;\lambda)-T_q^M/q\big)\,g_{q,\lambda}(u).
+\]
+Their \(\ell^2\) norm is dominated by the original centered norm in (6). For \(J\ge2\) the preceding covariance bound is unchanged; for \(J=1\) the covariance matrix \(A_1\) is the identity minus the two positive semidefinite rank-one matrices \(q^{-1}\mathbf 1\mathbf 1^*\) and \(q^{-1}\chi\chi^*\), so its quadratic form is at most \(\sum |h|^2\) directly. The conditional mean is
+\[
+ c_J g_{q,\lambda}(0)D_q^M(\lambda)
+       +(-1/q)^J\sum_u h(u)
+\]
+for any \(J\ge1\). The first term is paid as in §1 by incorporating the fixed \(g_{q,\lambda}(0)\) into \(M_q\), and a factor \(c_J(q)\) of modulus at most one. For the second term, use
+\[
+ \sum_q q^{-J}\big|\sum_u h(u)\big|
+ \le \left(\sum_q q^{1-2J}\right)^{1/2}
+      \left(\sum_q\sum_u |C_q^M(u;\lambda)-T_q^M/q|^2\right)^{1/2},
+\]
+and average its square over \(\lambda\) by (1),(6). This is power-saving even for one shift. Thus arbitrary one-coordinate adaptive gauges of this kind cannot rescue the centered coherent transfer through the same projected phase. This claim is not an assertion that the zero-frequency line in this difference variable is the zero line of a distinct B09 observable, nor does it cover arbitrary tests of two separately projected row features or of the independent original outer leaves.
