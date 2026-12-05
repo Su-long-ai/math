@@ -43,4 +43,19 @@ for(const {p,k,t,kind,E} of FIX){
  for(let b of branches.values()){ck(b<=24*p,"two tests lie on a real bounded curve");maxOverP=Math.max(maxOverP,b/p);boundedFibres++;}
 }
 ck(native>=12&&badGBefore&&badPBefore&&kept>1000&&boundedFibres>500,"branch coverage");
-console.log(JSON.stringify({native,exact,rawStates,kept,badGBefore,badPBefore,boundedFibres,maxOverP,isolatedBase,transposeFacts,eliminations,status:"PASS"}));
+
+const realCRT=FIX.find(z=>z.p===29&&z.t===10614), pc=[29,61];
+ck(pc.every(q=>realCRT.t%q===0),"two actual native factors");
+const PP=realCRT.E.map(([x,y,u,v])=>[(x-y)*(u-v),(x-u)*(y-v)]);
+const ix=new Map(),ixval=(q,v)=>{const key=q+":"+((v%q)+q)%q;if(!ix.has(key))ix.set(key,ix.size);return ix.get(key);};
+const colors=PP.map(([P,PT])=>pc.map(q=>[ixval(q,P),ixval(q,PT)]));
+ck(colors.every(z=>z.every(([a,b])=>a!==b)),"all rows full native P separation");
+let colorPass=0,colTrials=1<<ix.size;
+for(let c=0;c<colTrials;c++){
+ const S=colors.filter(z=>z.every(([a,b])=>((c>>a)&1)===0&&((c>>b)&1)===1));
+ for(let v of S)for(let w of S)ck(v.every(([a],i)=>a!==w[i][1]),"two-colour physical cross property");
+ colorPass+=S.length;
+}
+ck(colorPass*16===colTrials*realCRT.E.length,"constant composite retention");
+
+console.log(JSON.stringify({native,exact,rawStates,kept,badGBefore,badPBefore,boundedFibres,maxOverP,isolatedBase,transposeFacts,eliminations,colTrials,colorPass,status:"PASS"}));
