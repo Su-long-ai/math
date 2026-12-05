@@ -1,0 +1,39 @@
+# An adaptive old prime can control actual crossing signs: one 2-by-2 rectangle on the exact four-plus-four roster
+
+This note keeps the old prime *variable with the integer level*, not an independently selected diagnostic prime. It gives a sufficient threshold and an exact alternative stated in terms of measurable collisions of original eight-root records. It does not assert that arbitrary old primes satisfy the threshold or cover a native four-column phase.
+
+Let \(f(x)=x^3+\kappa x\) on the original one-sign injective tail, \(L=M^{o(1)},\ |A|=n\). On a 4+4 cut write \(T=\sum_t A_t^2\) for the [literal matched signed quartets](original-quartic-gram-conditional-unshifted-signs.md). In each shore mark **two** physical positions; the four crossing edges between the two marked pairs have 16 possible signs (raw/score, plus/minus on each edge). The measuring prime \(p_t>3\) may be *any* function of that very integer \(t\), including a prime divisor of \(t\). Omit finitely many fixed bad characteristics of \(f\). There is no reordering of prime selection and no count of candidate prime names in the following pointwise test.
+
+### Folded marginal test
+
+Draw a quartet uniformly in its true ordered roster at \(t\). After reducing its marked **raw** coordinates modulo \(p_t\), denote each one-coordinate probability by \(m_{j,t}(a)\) and the two-coordinate distribution by \(m_{ij,t}(a,b)\), for each shore's own marked coordinates. The two shores are independent *conditional on the true \(t\)*. Suppose for a collection of levels that \(p_t\) is polynomial in \(n\) and tends to infinity at a fixed-power rate and that for some fixed \(\omega>0\), after optional deletion of at most \(\varepsilon_t\) of the initial physical probability on each shore, the remaining subprobabilities satisfy
+\[
+   \max_a m_{j,t}(a) \le p_t^{-1/2}n^{-\omega},\qquad
+   \max_{a,b}m_{ij,t}(a,b)\le p_t^{-1}n^{-\omega}. \tag{1}
+\]
+The two coordinates may be different physical positions on the two shores. Measures under deletion are *not renormalized*. Then on this exact \(t,p_t\), all 16 native signs on the crossing rectangle have proportions \(2^{-16}+O(\varepsilon_t+n^{-c})\) in the genuine \(A_t^2\) product; \(c>0\) depends on the fixed exponents. The same upper on nontrivial modes allows any bounded separate preweights on the two quartets. For an arbitrary preweight the statement is the pattern mass times \(2^{-16}\) relative to its own unconditioned integral, **with absolute error**, not relative error for rare events. This statement does not include the 24 internal signs, whose full uniformity is actually false at \(p_t\mid t\).
+
+Proof. Within either marked pair discard a repeated signed raw or signed cubic residue, zeros and the critical-*value* gates of the [native \(3+5\) theorem](original-native-pair-signs-on-the-true-five-plus-three-product.md); the pair gates are unions of \(O(p_t)\) raw residue cells since \(f\) has degree three, and unary gates contain \(O(1)\) cells. They cost \(O(n^{-\omega})\) by (1). Across independent shores all unit failures cost \(O(\max m_j)\). Work on the product before cross-shore deletion and restore this error at the end.
+
+A nonzero sign mode hits either one or two source columns. For a mode supported on two or more different edges, transpose the two shores if needed so it hits both columns. Otherwise use the single active source column. Let \(h\) be their number (one or two). Take the \(2k\)-th moment in the complete \(h\)-coordinate source field; tester quartets and their bounded weight retain their **actual normalized measure**. In a tuple of \(2k\) independent testers, if one tester's two marked coordinates have disjoint signed raw/cubic support from every other tester, then at least one genuine simple branch survives in each active column. Raw/value factors may share the distinguished raw zero; the other two simple cubic preimages survive a mixed cancellation, by the critical-value and distinct-sign gates. Ordinary quadratic-character Weil in \(h\) independent source coordinates gives \(O_k(p_t^{-h/2})\). Repeated factors/holes remove \(O_k(1)\) field inputs per column and do not change this bound. There is no common-level constraint on these **one or two projected** complete field variables. It is restored by their actual marginal below.
+
+The probability that the tester conflict graph on \(2k\) draws has no isolated vertex is \(O_k(B^k)\), where \(B=\max_j\|m_{j,t}\|_\infty\): take a spanning forest of the graph, having at least \(k\) edges. Reveal from its component roots; each new draw must collide with its parent in a bounded list of raw residue classes (each signed score value has at most three preimages). Sum over finitely many forests. This proof neither colors indivisible row weights nor assumes uniform row multiplicities. The complete normalized moment thus costs \(O_k(B^k+p_t^{-h/2})\). Restrict its nonnegative value to the true physical source via its projected maximal subprobability \(b_h\), paying exactly \(p_t^h b_h\). The original \(2k\)-power is at most
+\[
+                   O_k(p_t^h b_h (B^k+p_t^{-h/2})).
+\]
+By (1) the second term is \(O(n^{-\omega})\) for both \(h\), and \(k\) can pay the first. No spectral norm for the nonpure mixed one-edge kernel is needed. Finite Fourier inversion proves the claim.
+
+### When the test is automatic, and the remaining positive collision alternative
+
+Before modular folding the exact untrimmed quartet marginals \(\mu_{J,t}(\mathbf x)=\#\{X\in\mathcal A_t:X_J=\mathbf x\}\) satisfy
+\[
+   \sum_t\sum_{\mathbf x}\mu_{J,t}(\mathbf x)^2 = n^{|J|}E_{8-2|J|}(f(A)).
+\]
+This counts two true quartets with those coordinates equal; the fixed slots cancel and both remaining signed sums are equal, so the residual count is the stated even moment for any choice of signs. \(E_4\ll L n^2\) by the binary divisor bound plus the diagonal, and \(E_6\le(E_4T)^{1/2}\). Consequently under \(T\ge n^{5+\delta}\), the energy-weighted mean of the *normalized* exact marginal collision probabilities is at most \(L n^{-1/2-\delta/2}\) for one slot and \(Ln^{-1-\delta}\) for two. If \(p_t\le n^{1+\mu}\), and the maximum raw multiplicity in a mod-\(p_t\) class of \(A\) is at most \(n^\rho\) throughout the chosen levels, folding increases these two estimates by at most \(n^\rho\) and \(n^{2\rho}\) respectively. Thus (1) holds with power-small average deletion loss whenever \(\rho+\mu/2<\delta/2\), with slack. Indeed trim each heavy cell of threshold \(b\) at probability cost \(\sum m^2/b\); the result is a *true* shore gate. The same implication holds for any subset of levels with an **absolute error relative to \(T\)**. More generally replace this globally imposed fold bound by the actual \(\sum m^2\) on the selected levels.
+
+Equivalently, absent this signed conclusion on a polynomially substantial input, inspect the two explicit positive statistics
+\[
+  {1\over T}\sum_t A_t^2\,p_t^{j/2}\!
+             \sum_{\mathbf a}m_{J,t}(\mathbf a)^2,\qquad j=|J|\in\{1,2\}.
+\]
+If both are power-small for the relevant choices of slots on both shores then the conclusion follows by the same trimming, so failure requires a large weighted modular collision of actual matching quartets (up to the specified density and desired exponent). These are unmasked original eight-root conjunctions of one or two endpoint residue equalities on the same exact \(t\). Even when the scalar sign template swaps across shores, the identity uses the corresponding equal-sign slots after the standard reordering. This is a sufficient alternative, not an equivalence of analytic thresholds. A critical old band \(p_t\asymp n^2\) is outside the automatic range even for injective raw data. No conclusion here controls a mode with three/four actively priced columns or supplies the main signed lower. [Exact regression](../experiments/original-adaptive-old-prime-quartet-marginals.py).
