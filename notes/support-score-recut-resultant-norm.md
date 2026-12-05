@@ -63,3 +63,23 @@ The open need is to force any suitably early score second-moment/discriminant re
 [Exact runnable regression](../experiments/check_support_score_recut_resultant_norm.py) checks 35 true recuts, 560 true swaps and 560 polar identities on the same pure cubic octet, the synthetic repeated-root integer-score identity, and both finite good reductions of the actual torsion-free polar curve.
 
 **Follow-up.** [Every early exact Δ is now payable at critical height](./support-signed-score-discriminant-surface.md), by a degree-54 raw surface of general type rather than polar torsion. The original all-private cube fixture is even stronger as a torsion obstruction: all 280 choices of oriented cut and first target slot give smooth torsion-free polar quartics, with paired good reductions below 100 in the expanded regression. Thus no reorientation repairs the torsion shortcut. There is still no forced early exact-Δ forecast on the general positive stock.
+
+## 4. An exact four-axis joint variation on the same eight integers
+
+Pair the actual signed score slots \(u_i,v_i\) in advance and set \(m_i=(u_i-v_i)/2,\ d_i=(u_i+v_i)/2\). On a simultaneous choice of physical exchanges indexed by \(\sigma_i\in\{\pm1\}\) the two rows have scores \(m_i+\sigma_i d_i\) and \(-m_i+\sigma_i d_i\). Their sums agree because \(\sum_i m_i=0\). The physical octet is not altered: an exchange swaps \(u_i\) with the other shore's original signed \(-v_i\), while that shore remains presented with signs reversed for the equality of the two levels. The sign pattern can be kept \(2+2\) if the pairs are chosen to match the original signed physical types. Do **not** automatically carry an old prime dividing one exact subtotal to the other subtotals.
+
+Let \(\Delta_\sigma\) denote the discriminant of the corresponding actual quadratic difference. Then
+\[
+ \sum_{\sigma\in\{\pm1\}^4}(\sigma_1\sigma_2\sigma_3\sigma_4)\Delta_\sigma
+     =2\left(\sum_i(u_i-v_i)^2\right)\prod_i(u_i+v_i).
+\]
+To verify, set \(s_i=\sigma_i d_i\). The polynomial difference is \(-2\) times
+\[
+ \sum_i m_i\prod_{j\ne i}(X-s_j)
+       +\sum_{i<j<k}m_i m_j m_k(X-s_l).
+\]
+It has quadratic coefficient \(-2\sum_i m_i s_i\), linear coefficient \(2\sum_{j<k}(m_j+m_k)s_js_k-2e_3(m)\), and the degree-three part of its constant coefficient is \(2\sum_i m_i\prod_{j\ne i}s_j\). The full four-swap coefficient of the discriminant is therefore
+\[
+ -8\sum_{j=2}^4(m_1+m_j)^2+16\sum_i m_i^2=8\sum_i m_i^2.
+\]
+The displayed identity follows by summing signs and substituting the physical score differences. On the private positive chart the right side is nonzero, regardless of sign orientations (strict injection prevents any \(u_i+v_i=0\)). In particular it is not valid to transfer a constant exact discriminant to all these exchanges. Conversely, if a bounded common menu of exact values for each \(\Delta_\sigma\) is supplied from the first original four roots, the finitely enumerated nonzero alternating sums give actual divisor menus for each \(u_i+v_i\), decoding the other shore at subpower cost. This last **joint** decoder requires the menu before **any** late root, across all exchanges; one ordinary per-exchanged-shore menu does not supply it.
