@@ -55,3 +55,25 @@ There is also a simple **upper ceiling** on the entire route using coordinatewis
 The input is matching coordinate difference values, not arbitrary equality of the products of differences; multiplicative coincidences without such matching are not counted here. At root-scale \(p\asymp n\) this is exactly the scale of the usual old literal Paley operator bound to power \(2k-2\) times the Hilbert–Schmidt mass. The concrete nongauge circuits do not evade this ceiling. Thus this true positive trace mechanism cannot by itself force a fixed power *above* the old upper. A stronger placement must involve more than coordinatewise exact multiset cancellation, or avoid this trace comparison. The unrestricted scalar eighth remains open.
 
 [Exact regression](../experiments/support-true-plus-odd-schatten.js) verifies all odd wirings through \(k=101\) and two actual complete four-word fixtures, including all individual local unit factors and original additive gap denominators. At \(p=683,\ t=62153\) there are 30 actual distinct raw roots, one true 10-term rewired trace with exactly matching old products \(214\), and on the **same two rewired shores** a fully live rectangle with old holonomy \(652\ne1\). Hence the kernel is not a product of two unary gauges on that same physical chart; exact survival is a trace identity, not a claim that individual old entries have coherent phase.
+
+
+## Appendix: the absolute complete-projector Haar can kill exactly this old-positive word
+
+There is a sharp algebraic distinction even with a true common old prime and complete direction known. Use the exact nonzero pair direction of the eight genuine row features
+\[
+                    Z=(\rho,d,a,a^2,a^3,ta,d^2,Q),\qquad \rho=Q/d
+\]
+on the private \(d_E,d_F,\Delta d,\Delta a\ne0\) chart. The exact projective pair direction determines \(\{a_E,a_F\}\) from \(\Delta a^2/\Delta a\), \(\Delta a^3/\Delta a\), determines \(t\) from \(\Delta(ta)/\Delta a\), and then fixes the scale by either actual front orientation. Now \(\Delta d,\Delta d^2\) give both \(d\)'s and
+\[
+              \Delta Q=(\Delta d)\rho_F+d_E\Delta\rho
+\]
+gives both \(\rho\)'s. The true Newton moment identity fixes \(b+u\) by
+\[
+          3(Q+d^2-2ad)(b+u)=2(t-f(a)+f(a-d)),
+                \qquad Q+d^2-2ad\ne0
+\]
+on the private chart. Thus \(v\) and the other two roots are read; disjoint physical lower role colors pick their original order. In this exact colored physical subpopulation the direction identifies the unordered edge of the full row roster, not just the first heads. Repeated **raw plus heads** on different true rows do not undo this conclusion.
+
+If the complete degree-seven projection in one variable is genuinely irreducible for each edge, a complete projector Haar at \(>14k\) distinct nonzero evaluations forces the two products of the degree-seven polynomials for a \(2k\)-term word to match up to sign (interpolate their squared difference), hence equality of the exact irreducible factor multiset. Consequently on **every simple physical-row** alternating trace of length \(2k\ge4\), the red and blue edge sets are disjoint and no term survives this complete-projector Haar. This applies even to the above old-positive wiring if all the complete projectors there are defined. The old same-native compound Haar and complete-projector Haar are not interchangeable.
+
+The same linked regression exhibits this obstruction at actual \(p=683,\ t=109963\) on another true old C10 with none of the \(\Delta d=0\) arms. All ten native compound factors are individually live. The old two products are \(476=476\bmod683\). A single integer mixing matrix \(H\), invertible even modulo that old field, has first two rows \(\mathbf e_{ta},\mathbf e_a\), so each cleared projector has the actual old simple root at zero and its exact constant/derivative ratio is \(t\). Each of ten degree-seven factors is irreducible over \(\mathbb Q\), certified by a direct Frobenius polynomial check at explicitly listed small primes. Those very same two halves already give **different absolute projector products at label \(w=1\)**. This finite regression is a test of the literal phase versus projector-survival identification. It does not assert that this small example carries an entire shared auxiliary-prime vector supply or that any example has a super-fifth-power scalar excess.
