@@ -1,5 +1,7 @@
 # Slicing at both ends of one physical chord: a variable-degree surface with a missing boundary line costs only \(D^2n\)
 
+The earlier [bounded-degree, polynomial-coefficient quadric and missing-axis theorem](original-every-quadric-gap-gap-score-surface.md) already proved the fixed-degree axis criterion. The improvement here is uniformity for **growing** degree with only quadratic cost and **no coefficient-height condition**, as required for the sampled interpolant; this is not a second discovery of the fixed-degree cut.
+
 This is an **arithmetic positive receiver on the original four-root rosters**, with no height assumption on the supplied surface. It addresses the alias obstruction in an attempted fixed horizontal-phase supplier; it is not an assertion that an arbitrary modular alias admits such a surface. The unrestricted eighth moment stays OPEN.
 
 Let \(f(x)=x^3+\kappa x\) on the usual positive strict injective tail \(A\), \(|A|=n,\ |x|\le M,\ M\le n^{O(1)}\). At fixed exact \(t\ne0\) use the original directed chords
