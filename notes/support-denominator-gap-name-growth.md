@@ -51,3 +51,17 @@ For completeness, [Hooley's squarefree-value theorem for degree three](https://d
 On this positive fraction, each \(H_{ib}\)'s actual exterior reduced denominator is squarefree and of size \(\gg U^2\): it is precisely the product of the two exterior comparison magnitudes, with bounded excluded valuations. Thus at \(n\asymp U^{3/2}\) every one of the 36 literal **local** denominator bounds of size \(n^{1+\delta-\varepsilon}\) can hold in this real family for any fixed \(\delta<1/3\), including all four genuine raw gcd comparisons. Yet the names of the overheight products still need polynomial alphabet size by §2. It remains a one-source family, not a supercritical original positive octet stock.
 
 [Exact genuine recut/no-cancellation regression](../experiments/check_support_denominator_gap_name_growth.py).
+
+
+## 4. A genuine packet can miss every short early probe bank
+
+Continue the same one-source family, with all six target slots. Discard the fixed primes in \(K\) from §3. The union of **all** candidate primes on its target gaps sits among the 36 actual comparisons \(r_b(u)-J_a\); the lower comparisons are just their complementary orientations. Every nonconstant comparison has at most three roots modulo every remaining prime, and the constant comparisons have no remaining primes. Thus, even granting the **entire** bank \(p\le U^\sigma\) with \(\sigma=1/100\), the average logarithm of its overlap with that union is bounded by
+\[
+ \frac1{U+1}\sum_{U\le u\le 2U}
+             \sum_{\substack{p\le U^\sigma,\ p\nmid K\\p\mid\prod_{a,b}(r_b(u)-J_a)}}\log p
+ \ \le\ 108\sum_{p\le U^\sigma}\frac{\log p}{p}+O(U^{\sigma-1})
+ \ =\ (108\sigma+o(1))\log U.
+\]
+Markov leaves a fixed positive fraction for which this **whole-union** intersection product is \(<U^2\), hence strictly below the actual raw height \(M\asymp U^3\). If a probe bank fixed before the target parameter also includes \(B=o(U^\sigma)\) arbitrary further primes, each \(p>U^\sigma\) can hit only \(O(U^{1-\sigma}+1)\) actual parameters. The union of their hits has size \(o(U)\), uniformly over the bank. Intersect with the almost-all overheight set in §2. On a positive fraction, the same true target has its own genuine overheight packet, but **no** one of its six target-slot packets has an overheight intersection with this bank.
+
+In particular, any early bank made out of the exterior prime divisors of \(o(U^\sigma)\) nonzero polynomial-height reference differences or words (or of all pairs of \(o(U^{\sigma/2})\) references, with boundedly many words per pair) is insufficient even if the entire small-prime bank is free: each such word contains only \(O_\sigma(1)\) extra primes. This is a sharpness result about a true integer fixed-source family, not a denial of an overlap obtained by exploiting original scalar excess. The conclusion holds on a positive fraction of this family, not that every row must miss. For the actual quadratic gap \(r=11-294u^2\), its residues at \(p>4U\), \(p\nmid294\), are moreover injective on this interval, so another parameter in this same target family cannot witness one of these large primes through a repeated residue of that slot.
