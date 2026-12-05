@@ -112,3 +112,76 @@ For \(\kappa\ne0\), one complementary exact receiver remains. A rational root of
 where \(\epsilon_o\) is the common outer sign and \(\epsilon_c\) the midpoint sign. Nonzero \(S\) pays by \(w\mid S\) and a quadratic; for \(S=0\), the actual midpoint \(w\ne0\) and the definite quadratic makes all three raw heights bounded in terms of \(\kappa\). This does not give an \(L\) bound for the generic nonhomogeneous, irreducible-at-infinity nonpure equation.
 
 The proof of the exact decoder in §1 also works for a common polynomial \(f\) of any fixed degree if the two chosen forms are raw sums/differences or literal score sums/differences: along a hypothetical dominant branch each outer limit is bounded and has \(d\)-th power \(\pm1\) (for a raw form its slope is already \(\pm1\)). Dividing the true \(f\)-subtotal by the same \(z^d\) again gives an odd sum of three signs. The cubic cofactor variant is exactly as stated in §1. This observation concerns the exact decoder, not the squareclass result for an arbitrary polynomial. [Additional slope audit](https://github.com/Su-long-ai/math/blob/9945c8b1e8c75d2166f755db3a3c336862787f69/experiments/support-exact-hidden-triangle-and-overlap.js) checks 15,440 physical primitive slope/sign patterns and all 24 rational splits by the whole rational-root divisor menu.
+
+## 6. Shared raw packets are square-depth tests of the original ordinary subtotal
+
+Suppose an actual prime \(p\) divides one genuine raw sum/difference on each of two distinct hidden edges. By changing signs of raw coordinates and of their corresponding scalar signs, their three new raw values \(u_i\) agree modulo \(p\). This preserves the literal original signed cubic subtotal \(S\) and the **same ordinary subtotal**
+\[
+                 h=\sum_i\eta_i u_i=\sum_i\epsilon_i x_i,\qquad
+                 C=\sum_i\eta_i\in\{-3,-1,1,3\}.
+\]
+For any integer modulus \(G\) on which that alignment holds, write \(u_i=u_0+Gv_i\). Keeping the first two terms of the exact cubic expansion gives
+\[
+                        G^2\mid h^3+\kappa C^2h-C^2S .
+\tag{6}
+\]
+Indeed the constant and linear coefficients in \(G\) are the same on both sides: \(h=C u_0+G\sum_i\eta_i v_i\). The center itself is absent from (6). In a squarefree raw overlap packet \(G\), sign assignments may change with each prime. Only \(C^2=1,9\) changes, and **\(h\) does not**. Assign each prime one of the two types \(e=C^2\) and write \(F_e(H)=H^3+\kappa eH-eS\). Then \(p^2\mid F_e(h)\) at its type, on this same original hidden triple. There are at most \(2^{\omega(G)}=L\) assignments to try after \(G\) is named.
+
+For \(p\nmid6\), if \(p\nmid F_e'(h)\), there are at most three possible simple residues \(h\bmod p^2\), by Hensel, even if other roots of \(F_e\) are critical. If \(p\mid F_e'(h)\), the same actual residue alignment implies
+\[
+            p\mid 3x_i^2+\kappa\quad\text{for each of the three true hidden roots}.
+\tag{7}
+\]
+In this latter case there are at most two possible \(h\bmod p\) from \(F_e'(h)=0\). One cannot claim a unique lift modulo \(p^2\) at such a residue.
+
+For a supplied squarefree raw-overlap packet \(G\) prime to 6, let \(D\mid G\) be the actual product of critical primes in (7), using its chosen types. CRT on the **same** ordinary subtotal then gives at most \(L\) residues modulo
+\[
+                            (G/D)^2 D = G^2/D.
+\]
+One can enumerate the at most \(L\) possible \(D\)'s with the type assignments. If \(h\) is confined to any known-prefix interval of length \(B\), there are at most \(L(1+BD/G^2)\) possible exact \(h\)'s. Given \(S,h\), pass to the original signed raw values \(v_i=\epsilon_i x_i\); then
+\[
+               f(h)-S=3(v_1+v_2)(v_2+v_3)(v_3+v_1).
+\tag{8}
+\]
+Each factor is nonzero by distinct true absolute roots, and factoring the nonzero integer and solving the three linear equations recovers the complete hidden triple at cost \(L\). This gives the receiver
+\[
+                           L\big(1+BD/G^2\big)
+\tag{9}
+\]
+after naming \(G,D\) (or bounding \(D\)) and all five visible roots. In particular with \(D=1\) the threshold is \(G\gtrsim\sqrt B\), not \(G\gtrsim M\). For any fixed claimed \(e\), the exceptional integer equality \(F_e(h)=0\) costs \(Ln^5\) globally, since the five roots give \(S\), a cubic gives at most three exact \(h\)'s, and (8) still reconstructs the hidden triple. Off that well-defined branch, a known exact \(h\) reads the \(G\) name at divisor cost from \(F_1(h)F_9(h)\). Neither direction reads \(G\) from the five roots **without** \(h\), or supplies an early name to an arbitrary genuine overlap packet.
+
+## 7. The actual critical packets and an early marked prime
+
+There is an independent upper on the exceptional product \(D\) in (7). For a squarefree \(D\) prime to 6 define \(A_D=\{x\in A:D\mid 3x^2+\kappa\}\). First delete any integer root of \(3x^2+\kappa=0\) in any of the three hidden roles, at cost \(Ln^5\): fix that root and any five further actual roots, and read a nonzero binary complement on the private chart. For the other actual roots \(\sum_D |A_D|\le Ln\), since the actual derivative is a nonzero integer of polynomial height. Each \(A_D\) is contained in at most \(2^{\omega(D)}=L\) residue classes modulo \(D\). For all such \(D\),
+\[
+                 E_8(f(A_D))\ll L(1+M/D)|A_D|^4 .
+\tag{10}
+\]
+Here the coefficient uniformity of the shorter residue progression is needed. The elementary eighth-moment argument in [Hughes–Wooley, Theorem 4.1, proof of (4.2)](https://www.math.purdue.edu/~twooley/publ/20210304kdv.pdf#page=12) gives it with \(L=M^{o(1)}\): in a residue class write \(x=b+Dv\), with actual \(v\) in an interval of length \(O(1+M/D)\), and \(P(v)=f(b+Dv)\). All actual score differences are \(O_\kappa(M^3)\). The unconstrained fourth moment is \(\ll Lm^2\), where \(m\) is the subset size, by factoring each exact nonzero score difference using its raw index difference. The fourth moment fibre also imposing \(v_1+v_2=v_3+v_4\) has at most \(L\) realizations at a nonzero prescribed score difference. Indeed after setting \(a=v_1-v_3,b'=v_2-v_3\), the score difference is a signed product of \(a,b'\) and a nonconstant affine expression in \(v_3\); each gap divides the given difference. At zero score difference the raw gaps vanish in the pair diagonals, or the affine factor vanishes, fixing the common raw sum; those cases cost \(O(m^2)\). Fourier expansion in this raw displacement has \(O(1+M/D)\) coefficients, each in absolute value at most the zero-displacement coefficient of the nonnegative fourth-power integrand. Multiplying by the scalar fourth-power integrand and using the two preceding bounds gives (10) for that residue class. The union of \(L\) residue classes costs only another subpower factor by the \(L^8\) norm triangle inequality. Thus no hidden fixed-coefficient constant for a moving progression is used.
+
+For any \(P\ge1\), the original scalar mass with three hidden roots in \(A_D\) for **some** \(D\ge P\) is consequently at most
+\[
+ \begin{split}
+   \sum_{D\ge P}\int |F_{A_D}|^3 |F_A|^5
+    &\ll L T^{5/8}(1+M/P)^{3/8}
+             \sum_D |A_D|^{3/2}\\
+    &\ll L T^{5/8}(1+M/P)^{3/8}n^{3/2}.
+ \end{split}
+\tag{11}
+\]
+Here \(F_A(\alpha)=\sum_{x\in A}e(\alpha f(x))\) and \(T=E_8(f(A))\); the phases have their exact true signs and taking absolute values only bounds the original masked count from above. The sum over \(D\) is paid by actual integer divisor incidence, not by assuming a menu. In the critical scaling \(M\asymp n^2\), \(P\asymp n\), (11) is power-small at all fixed positive excesses \(T\ge n^{5+\delta}\). It applies to every fixed \(\kappa\), and does not assert simple Hensel lifting on (7).
+
+In particular if an actual prime \(p\asymp n\) on the simultaneous raw alignment is an **early** name, for example \(p\) divides the nonzero true signed subtotal of four of the five visible roots, the complete branch at \(M\asymp n^2\) is power-small. For simple contacts use (9) with \(D=1,G=p,B=O(M)\); each visible quintuple supplies at most \(L\) such primes by the divisor bound, so the actual count is \(Ln^5\). For critical contacts use (11), with no freezing or simplification of their residue derivatives. If the proposed early four-subtotal is zero, the two sides of that true four-four split each cost \(Ln^2\) by the nonzero exact binary gate, so this separate zero branch costs \(Ln^4\). A name from an arbitrary nonzero polynomial-height early integer works the same way. Early naming is essential in the simple receiver; a prime seen only after reading the three unknown roots is not paid by this argument.
+
+More generally suppose \(G\) has an actual early menu of size \(J\) (for example the divisors of a known nonzero polynomial-height integer), and \(G\ge G_0\). On critical subproduct \(D<P\), bound the real mass by \(LJ n^5(1+BP/G_0^2)\) using (9); on \(D\ge P\), use (11). In particular \(G_0\gtrsim n^{3/2}, B=O(M), P\asymp n, M\asymp n^2\) gives the fifth-scale saving for a divisor menu without any simplicity assumption, including mixed packets. This is not a positive supply of such a packet. Pure integer critical zero roots are included in the initial finite-root exclusion.
+
+## 8. Pure cofactor contacts may have a different physical Eisenstein gauge
+
+For \(\kappa=0\), (6) has a separate version at a prime dividing a raw, score, or cofactor word on each of two adjacent edges. Away from \(6S\), the actual three raw residues are nonzero, and modulo a chosen prime ideal \(\mathfrak p\) of \(K=\mathbb Q(\omega)\) over \(p\), with \(\omega^2+\omega+1=0\), write them as \(\zeta_i z\) with \(\zeta_i\in\mu_6,\ \zeta_z=1\); this uses only the original two score identities \(x_i^3\equiv\pm z^3\). Normalize \(u_i=\zeta_i^{-1}x_i,\ \eta_i=\epsilon_i\zeta_i^3=\pm1\). The genuine weighted ordinary sum in this gauge is
+\[
+                 h_\zeta=\sum_i\eta_i u_i=\sum_i\epsilon_i\zeta_i^2 x_i
+                   \ \in\mathbb Z[\omega].
+\]
+It need not be the original rational \(h\). The same exact term comparison gives \(\mathfrak p^2\mid h_\zeta^3-C^2S\). Its actual value is a simple root mod \(\mathfrak p\), since \(p\nmid6S\). For a supplied ideal packet \(\mathfrak a\) on one fixed \(\zeta\)-type, CRT and Hensel give \(L\) residues for **that same** \(h_\zeta\) modulo \(\mathfrak a^2\). The Eisenstein PID has lattice spacing \(N(\mathfrak a)\) for this square ideal. In the actual disk \(|h_\zeta|\le3M\) this costs \(L(1+M/N(\mathfrak a))^2\) centres. At fixed \(S,h_\zeta\), (8) becomes the integer pair-sum product over \(\mathbb Z[\omega]\); no sum vanishes because its two original roots have different absolute values. Ideal divisors and the finite units of this fixed PID give \(L\) hidden triples. This is a genuine per-type receiver, not CRT across different weighted \(h_\zeta\)'s. The rational raw contact in §6 is stronger in its matching orientation.
+
+[Extended exact regression](https://github.com/Su-long-ai/math/blob/3503a296eaf35b4696ba4a4fae60a20f1713b523/experiments/support-exact-hidden-triangle-and-overlap.js) checks 30,240 raw square-depth contacts. Its actual pure cofactor witness has \(X=(8,2;4),Y=(7,21;9,11,20)\), \(S=456\), cofactor values \(112,28\), and common odd prime 7. Choosing \(\omega=2\bmod7\) and Hensel lift \(30\bmod49\) gives \(h_\zeta=-12-6\omega\equiv4\bmod49\), whose cube is \(S\bmod49\); the actual rational \(h=6\) does not satisfy it. The nonpure witness \(\kappa=5, X=(2,36;19),Y=(18,21;3,4,38),S=39900\) has early true four-subtotal \(-49266\) divisible by \(p=17\) and all three derivatives divisible by \(p\). All 17 second-digit lifts of the true \(h\bmod17\) solve \(F_1(h)=0\bmod17^2\); the critical branch really cannot be called simple.
