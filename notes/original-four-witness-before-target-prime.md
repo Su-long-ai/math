@@ -1,0 +1,48 @@
+# A candidate marking prime read from four real witnesses before any target is given
+
+This supplies a polynomial-scale fresh-prime **divisor of actual reference determinants** on the same true positive higher-row experiment. It addresses a different quantifier from decoding after a prime name has been supplied. It does not remove the price of the four reference rows, give a one-pair global bound, or prove the scalar eighth-moment theorem.
+
+Use the [oblivious polylogarithmic list](https://github.com/Su-long-ai/math/blob/e47a34764445fc049826d7af22bedeebce2c80e6/notes/original-oblivious-sparse-horizontal-tests.md) at \(Q=n^\sigma\) on each true hard roster, with original probability weights \(\mu\) comparable on width \(U\ge n^{1+\delta_0}\). Take \(12\sigma<\delta_0\), with room for subpower factors. The initial interval can be outside the real horizontal range. Let \(B=\sum_{p,t} U_{p,t}^2\) in the original dyad weight units. The next higher-row experiment deliberately uses those **same outer weights** \(U_{p,t}^2\) followed by seven independent real rows sampled according to the original \(\mu\) inside that roster. This is not a sum with unnormalized \(U^7\) weights.
+
+There is one global test \(h\) in the predetermined list such that, on normalized total higher-row mass \(\gg B/(L Q^{11})\), the four independent sampled sources \(E_1,\dots,E_4\) are affinely independent over \(\mathbb Q\) in the following lift:
+\[
+                   X(E)=(j,k,G,jk).
+\]
+The three sampled targets \(F_1,F_2,F_3\) have distinct residue triples modulo a genuine \(q\in[Q,2Q],\ q\nmid t\). Every one of the **twelve** source-target edges is on the open chart with its literal horizontal value equal to that same \(h\bmod q\). Furthermore, before looking at any target or its value, the marking prime is on a bounded list read from just the four true sources:
+\[
+ q\mid d(E_1,\ldots,E_4)
+   :=\gcd\{\text{all }3\times3\text{ minors of }
+                (X(E_i)-X(E_1))_{i=2,3,4}\}\ne0 .
+\]
+All determinants have polynomial height, so there are \(O_{C,\sigma}(1)\) bank names on that list. On exact nonzero signed tails the same conclusion can be made with no physical reuse between any two of the seven rows after the original \(Ln/U\) repeat bound and the exponent margin. It does not require distinct local residues at every pair of sources. Candidate names need not be identical between different reference tuples.
+
+## 1. Open fixed-value neighbours contain no three collinear lifted points
+
+Over \(\mathbb F_q\) put \(\mathcal Q(v)=v_G v_P-hv_jv_k\), a nondegenerate split quadratic form since \(q\nmid h\). The live fixed-value edge condition is \(\mathcal Q(X(E)-X(F))=0\) with both gap differences units. True lifted residue nodes lie on \(P=jk\). If three distinct neighbours of a fixed source were collinear, their line would be contained in **both** quadratic equations (a quadratic in a line parameter with three distinct roots is identically zero). We show this gives no open neighbours.
+
+Write a line direction as \((\alpha,\beta,\gamma,\pi)\). On \(P=jk\) one has \(\alpha\beta=0\). If both gap directions vanish, the only possible nonzero direction is vertical in \(G\). The cone equation along the line then forces \(\Delta P=0\), so \(h\Delta j\Delta k=0\), impossible. If \(\alpha=0,\beta\ne0\), the target first gap is a fixed unit \(r\) and its product coordinate is \(rs\). The quadratic term on the line gives \(\gamma r\beta=0\), hence the target score is constant. In terms of the fixed source \(j,k\) and constant score difference \(d\), the full edge polynomial as the target second gap \(s\) varies is
+\[
+ dk(j-r)+(rd-h(j-r))(k-s).
+\]
+An identity demands \(dk(j-r)=0\) and \(rd-h(j-r)=0\), incompatible with \(k,h,j-r\ne0\). Symmetry treats the other direction. This argument excludes collinear triples on the actual open incidence, not on the entire degenerate boundary.
+
+Three distinct targets sharing a source are consequently affinely noncollinear. Subtract their three distance equations in pairs. The two independent target displacement vectors give two independent affine linear constraints on **every** common source, by the nondegenerate polar form of \(\mathcal Q\). Those sources all lie in one affine 2-plane modulo \(q\), which proves the stated determinant divisibility whenever a \(4\)-by-\(3\) incidence exists. For \(h=0\) the polar form is degenerate, and this argument does not apply.
+
+## 2. Actual positive supply of such a rectangle
+
+The three-plane sampling proof in the [short-window theorem](https://github.com/Su-long-ai/math/blob/61158f405e02d3c2cde1f9462133d9a1dc42a42a/notes/support-low-excess-short-horizontal-window.md) gives a menu-independent anti-concentration corollary. At all but \(o(Q/\log Q)\) primes of each hard roster, the mass in residue nodes of weight \(>q^{-3/2}\) is \(o_\epsilon(1)\) (i.e. less than any preassigned small constant for large \(n\)). Indeed if a fixed positive fraction were concentrated on at most \(O(Q^{3/2})\) nodes at many primes, one common original sample of \(O_\epsilon(Q^{3/2})\) rows hits many of those classes; the three projected interpolants then have degree \(O_\epsilon(Q^{3/4})\) and their exact common curve has at most \(O_\epsilon(Q^{9/4}n)\) physical rows. This contradicts \(U\). The number of failing primes is \(O_\epsilon(Q^{3/4}\log M/\log Q)\). The same argument may use the **more restrictive** light cutoff \(a_q=c_\epsilon\sqrt{K/\log Q}/q^2\) in the sparse-menu proof: the resulting number of heavy nodes is \(O(Q^2\sqrt{\log Q/K})\), and its square-root interpolation degree is \(o(Q/\log M)\). Thus one may first truncate to unit row nodes of mass \(\le a_q=o(1/q)\), retaining almost all row weight at a typical good prime; its four marginals remain small. The sparse-menu spectral inequality itself now applies to this very truncated nonnegative measure \(a\), giving total menu mass \(\sum_h\rho_h\gg K/q\), where \(\rho_h=\sum_{E,F}a_E a_F 1_{E\sim_h F}\). We do not argue that an arbitrary low-mass deletion preserves an already sparse edge count.
+
+For the tests with \(\rho_h\ge c/q\) the same lower holds after discarding the others if \(c\) is small enough. Fix one such \(h\). Sample one source and three targets from \(a\), all with their original atom weights. The mass of stars with **three distinct target residue nodes** is \(\gg \rho_h^3\). To see this, retain sources of weighted degree \(d_E\ge\rho_h/2\), which still account for at least \(\rho_h/2\) edge mass. Conditionally in a neighbourhood the chance of any equal target residue pair is \(O(a_q/d_E)=o(1)\); then use convexity on \(d_E^3\). For a fixed distinct target triple let \(m(F_1,F_2,F_3)\) be the mass of its common sources. The star bound lower bounds its first moment by \(\gg\rho_h^3\). Jensen on the subprobability of such target triples gives a fourth moment \(\gg\rho_h^{12}\): this is precisely four **independently sampled true sources** and three true distinct target residues. The target distinctness was imposed *before* Jensen, not assumed after a high power of a neighbourhood.
+
+Across the selected tests \(\sum_h\rho_h^{12}\gg K/q^{12}\) by convexity. Affine dependence over \(\mathbb Q\) of four independent genuine sources costs \(O(Ln/U)\) in their original product probability. Indeed, given the previous fewer than four sources, choose a nonzero rational hyperplane through them with polynomial-height coordinates (bounded minors). Its pullback to \((j,k,G)\) is a nonzero polynomial of degree at most two, since \(1,j,k,G,jk\) are independent polynomials. [Every such exact quadric](original-every-quadric-gap-gap-score-surface.md) has \(Ln\) actual rows at the given \(t\). A union over the successive affine-dependence steps proves the claim. The same order pays collisions of any specified physical slot across two of the seven independent draws: fix a root, choose its physical mate and use the other nonzero exact score. Original internal privacy can be retained at the outset. Since \(Ln/U=o(q^{-12})\), these errors can be charged for every test and prime at the original outer weights, not incorrectly conditioned on the rare rectangle.
+
+Sum over actual good primes of each true roster, then over the original \(U^2\) weights, and pick one global \(h\) by averaging the predetermined \(K\) possibilities. This yields \(\gg B/(Q^{11}\log Q)\) marked seven-row mass. The nonzero reference-only determinant cap pays the prime multiplicity, leaving the claimed unmarked higher-row stock. The \(Q^{-11}\) loss can fit a fixed excess by choosing \(\sigma\) sufficiently small. However this is a **seven-row normalized experiment**. Fixing arbitrary four physical reference rows, summing their tuple-dependent determinants across the original problem, or inferring a scalar energy upper from this positive supplier would each require a further argument.
+
+## Real cubic fixture
+
+On \(f(x)=x^3,t=126\), take sources
+\[
+ (23,15,39,37),\ (29,21,51,49),\
+ (83,5,90,54),\ (89,59,95,71)
+\]
+and targets \((1,3,4,6),(16,46,69,75),(43,12,46,27)\). All twelve edges have eight physical private roots and yield the same \(h=1\bmod 11\) on the unit open chart, and the three target triples are distinct. In the coordinate order in the statement, determinants obtained by omitting columns 1 through 4 are \(237523968,76944384,0,5018112\); their gcd is \(2^9 3^3 11^2\). Thus the prime 11 can genuinely be read from the four sources without a target. The two target rows containing 46 are allowed in this illustrative fixture; full cross-row privacy in the asymptotic probability statement is paid separately.
