@@ -84,3 +84,19 @@ One may instead allow §3's peeling step whenever any subset of the current rema
  L n^{5+3\theta+(11\eta/2)(1-\theta)}.
 \]
 Thus if \(3\theta+(11\eta/2)(1-\theta)<\delta\), the survivor still has \((1-o(1))T_8(A)\), and every future actual root subset of the survivor with size \(\ge n^{1-\theta}\) obeys both raw energy cuts, uniformly in every real translated centre. Smaller cores are not asserted to obey this preconditioning.
+
+
+## 6. Native superlinear prime screens for actual row-read centres
+
+On a trimmed actual root set \(A\), take \(q\asymp Q=n^{1+\nu}\) for fixed \(\nu>0\), from the whole good-prime bank in the original scalar extraction. A centre may be any rational polynomial-height forecast \(c=c(E)\) determined by **one fixed physical source row before this prime is chosen**. In the second-prime stage it may also depend on the already fixed first-prime mark. Discard primes dividing its true denominator. For any fixed \(E\), expand a centered multiplicative energy collision as the integer numerator of
+\[
+ (x-c)(v-c)-(y-c)(u-c)=0.
+\]
+The exact-integer zero residuals cost \(n^{3-\eta}+O(n^2)\) from §3; the additive \(O(n^2)\) covers the possible one zero root in the two product factors. Each nonzero residual is of polynomial height and has only \(O(1)\) divisors in the prime bank. This counts physical ordered roots, safely even for auxiliary collisions of some ambient raw residues. Therefore
+\[
+ \mathbf E_{q\asymp Q} E_{\times,q}(A-c)
+ \ll L(n^{3-\eta}+n^4/Q).
+\]
+The same ordinary additive estimate is immediate from the residual \(x+v-y-u\). Uniformly in the fixed physical row, the fraction of primes violating \(E_{\times,q}\le n^{3-\min(\eta,\nu)/2}\) is power-small. A fixed finite family, or a polynomially short family below that power slack, can be screened together on the same row.
+
+This can be inserted directly into the positive old **superlinear** first- or second-bank scheme before Jensen and before the eligibility equalization, as an additional physical row mask; use the same pointwise average eligibility for each row and the original full bank normalization. No pointwise assertion is made for all residues \(c\in\mathbb F_q\), for centres selected after observing \(q\) or drawn from both compared rows only later, or at the root-scale bank \(q\asymp n\). A conditional fourth Mellin moment on these actual unit shifted roots is consequently \(O(n^{3-\min(\eta,\nu)/2})\) under normalized complete character Haar, but no signed lower for one original literal character or general two-port word follows.
