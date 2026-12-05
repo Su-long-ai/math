@@ -185,3 +185,34 @@ For \(\kappa=0\), (6) has a separate version at a prime dividing a raw, score, o
 It need not be the original rational \(h\). The same exact term comparison gives \(\mathfrak p^2\mid h_\zeta^3-C^2S\). Its actual value is a simple root mod \(\mathfrak p\), since \(p\nmid6S\). For a supplied ideal packet \(\mathfrak a\) on one fixed \(\zeta\)-type, CRT and Hensel give \(L\) residues for **that same** \(h_\zeta\) modulo \(\mathfrak a^2\). The Eisenstein PID has lattice spacing \(N(\mathfrak a)\) for this square ideal. In the actual disk \(|h_\zeta|\le3M\) this costs \(L(1+M/N(\mathfrak a))^2\) centres. At fixed \(S,h_\zeta\), (8) becomes the integer pair-sum product over \(\mathbb Z[\omega]\); no sum vanishes because its two original roots have different absolute values. Ideal divisors and the finite units of this fixed PID give \(L\) hidden triples. This is a genuine per-type receiver, not CRT across different weighted \(h_\zeta\)'s. The rational raw contact in §6 is stronger in its matching orientation.
 
 [Extended exact regression](https://github.com/Su-long-ai/math/blob/3503a296eaf35b4696ba4a4fae60a20f1713b523/experiments/support-exact-hidden-triangle-and-overlap.js) checks 30,240 raw square-depth contacts. Its actual pure cofactor witness has \(X=(8,2;4),Y=(7,21;9,11,20)\), \(S=456\), cofactor values \(112,28\), and common odd prime 7. Choosing \(\omega=2\bmod7\) and Hensel lift \(30\bmod49\) gives \(h_\zeta=-12-6\omega\equiv4\bmod49\), whose cube is \(S\bmod49\); the actual rational \(h=6\) does not satisfy it. The nonpure witness \(\kappa=5, X=(2,36;19),Y=(18,21;3,4,38),S=39900\) has early true four-subtotal \(-49266\) divisible by \(p=17\) and all three derivatives divisible by \(p\). All 17 second-digit lifts of the true \(h\bmod17\) solve \(F_1(h)=0\bmod17^2\); the critical branch really cannot be called simple.
+
+## 9. Without early names, every surviving packet must sit in a dense folded residue cell
+
+This subsection has no early prime-name assumption, and applies to raw, cubic-score and quadratic-cofactor contacts for **every** fixed \(\kappa\). For the true score version put \(g(x)=f(x)^2\); for the simultaneous two-raw-edge version one may instead use \(g(x)=x^2\). These are injective on the designated one-sign injective tail. If a squarefree packet \(G>1\) is shared by overlapping true hidden edges as above, every one of the three hidden roots lies in one cell
+\[
+                  A_{G,b}=\{x\in A:g(x)\equiv b\bmod G\},\quad m_{G,b}=|A_{G,b}|.
+\]
+Indeed each prime divides true differences of two squared scores, independently of which signs and which adjacent edges caused the two primitive factor contacts at that prime. Both edges join the three vertices, so the congruence is transitive for all three, prime by prime. Thus signs may vary across prime factors of \(G\) without replacing the actual roots or selecting new points mod \(G\).
+
+Across **all** late squarefree names \(G>1\) at once,
+\[
+                         \sum_{G,b}m_{G,b}(m_{G,b}-1)\ll Ln^2 .
+\tag{12}
+\]
+An actual distinct ordered pair \(x,y\) contributes only for divisors of the single nonzero integer \(g(x)-g(y)\), which has polynomial height. Each such \(G\) determines one residue cell from that pair. Only cells of size at least two enter (12), so this sum is finite despite no upper bound being placed on the initial list of names.
+
+Fix \(H\ge1\). All original eight-root records whose actual private three hidden roots have a common packet in **some** cell of size at most \(H\) cost at most
+\[
+                                L n^5 H .
+\tag{13}
+\]
+In fact each such cell permits at most \(H\,m(m-1)\) ordered triples of distinct genuine roots. For each triple the exact \(S\) is now read, and the actual opposite five have at most \(Ln^3\) completions after exposing three of their own roots and using the nonzero exact binary gate. Equations (12)–(13) need no independence and do not use any elementary \(G\) threshold to hide its name cost. They are an alternative \(5+3\) projection to (9), not an estimate for one actual centered CRT bin.
+
+Since \(g(x)-b\) is monic of fixed degree at most six, every squarefree cell \(A_{G,b}\) is contained in at most \(6^{\omega(G)}=L\) true raw residue classes, whence \(m_{G,b}\le L(1+M/G)\). On a fixed excess \(T\ge n^{5+\delta}\), taking \(H=n^{\delta-\eta}\) in (13) forces any surviving overlap stock to use genuine cells of size \(>H\). In particular arbitrarily late names of size \(G\ge M n^{-\delta+2\eta}\) are already paid, in the nonvacuous range \(0<2\eta<\delta\), after absorbing the subpower loss. In conjunction with §3, a short multi-edge squareclass forecast must therefore use *both* a genuinely large packet outside the early support and a genuinely dense folded cell at an intermediate size. The lower bound on its size from §3 is generally much smaller than this upper boundary.
+
+The dense alternative also admits a true AP energy bound: for packets \(G\ge G_0\) and cells \(m>H\), the same coefficient-uniform proof of (10) gives \(E_8(f(A_{G,b}))\le L(1+M/G)m^4\). Summing the original \(3+5\) Hölder cost, and using \(\sum_{m>H}m^{3/2}\ll H^{-1/2}\sum_{G,b}m(m-1)\) for actual private cells, yields
+\[
+                \ll L T^{5/8}(1+M/G_0)^{3/8} n^2 H^{-1/2}.
+\tag{14}
+\]
+For example at \(M\asymp n^2,\ T\ge n^{5+\delta}\) and \(H=n^{\delta-\eta}\), (13)–(14) exclude the whole late range \(G\ge n^g\), \(g>(7/3)(1-\delta)+O(\eta)\), when this is stronger than the automatic cell-size bound. No claim for a sufficiently small arbitrary \(\delta\) and \(G\asymp n\) follows from this exponent. The [full finite modulus ledger](https://github.com/Su-long-ai/math/blob/1b5a7e798492cdee25543c443d6c5ed142a3dc42/experiments/support-exact-hidden-triangle-and-overlap.js) checks (12) by enumerating every squarefree divisor of every true folded integer pair difference, plus their thin-cell triples. In the real cofactor witness \(X=(8,2;4)\) and \(p=7\), the three original squared raw residues are all distinct whereas the three squared score residues are equal; the score folding cannot be silently replaced by raw equality.
