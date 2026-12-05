@@ -1,0 +1,54 @@
+# Uniform large-prime Kummer saturation of literal nonpure Fano packets
+
+Use the [actual nonpure one-port Fano packets](support-nonpure-fano-six-packet-trace-rigidity.md) and the [whole-level exceptional division cut](support-nonpure-exceptional-division-levels.md). A row is on the clean chart \(ud\ne0\), with six simple literal line directions and actual specialized arithmetic group \(S_6\) or \(A_6\) in degree six. Its six distinct projected elliptic points \(P_1,\ldots,P_6\) on the genuine \(E_t\) sum to zero. Let \(L\) be their actual six-line splitting field, or the compositum of the two actual six-line splitting fields for a pair of such rows at the same exact \(t\); its degree is bounded by \(720^2\). No field is chosen to depend on a modular completion, and all statements are about the one genuine elliptic factor at a time.
+
+After discarding a payable original whole-level set, there is a uniform finite threshold \(\ell_0\) for the following claims at every prime \(\ell>\ell_0\):
+* A single six-point packet generates five independent points in \(E_t(L)/\ell E_t(L)\); over \(L(E_t[\ell])\) its exact division-field Galois group is \(E_t[\ell]^5\).
+* Two packets generate ten independent points in this quotient and \(E_t[\ell]^{10}\) in the corresponding Kummer extension unless the actual fields coincide and, after a Galois-equivariant relabeling, the two six-tuples are all proportional by the same rational scalar. For this exception the actual quotient dimension is five. The full proportional exception on the conic-map rank-three open costs \(O(n^4)\) true ordered original pairs at the same exact levels, with no supplied proportionality menu.
+* These are uniform division **field** assertions, not character-sum estimates at the designated original modulus \(p\mid t\); full Kummer group cannot be replaced by Haar at that modulus.
+
+Here \(\ell_0\) depends on \(\kappa\), the fixed physical height exponent, and the chosen power \(\eta\) in the intermediate level cut below, not on any actual field of directions, level, raw roots, or target \(M\).
+
+## 1. Common height gap over the actual moving fields
+
+Discard the already paid exceptional division levels. Also discard levels with \({\rm rad}(|27t^2+16\kappa^3|)\le M^\eta\), for any fixed small \(\eta>0\). The cited Pell count pays the latter by \(n^4M^{\eta+o(1)}\), inside any desired \(n^5 M^\epsilon\) bound by choosing \(\eta<\epsilon\). Put \(A_t=27t^2+16\kappa^3\).
+
+At a good prime \(p\nmid6\kappa\) dividing \(A_t\), \(j(E_t)\) has negative valuation and \(E_t\) has multiplicative reduction; it stays multiplicative at every place of \(L\) above \(p\), even when \(p\) ramifies in these actual fields. For example in the displayed integral Weierstrass model \(c_4\) remains a unit; the model stays minimal and its positive discriminant valuation multiplies by the ramification index. Hence the conductor and minimal discriminant norms over \(L\) are at least \(M^\eta/O_\kappa(1)\) from those primes, and at most \(M^{O([L:\mathbb Q])}\) from the norm of the displayed model's discriminant. In particular the Szpiro ratio over every such \(L\) is bounded by a constant depending only on \(\eta\) and the fixed degree and height bounds. By [Petsche, Theorem 2](https://arxiv.org/pdf/math/0508160), uniformly for every non-torsion \(R\in E_t(L)\),
+\[
+                            \widehat h(R)\ge c\log M.                  \tag{1}
+\]
+We may take \(M\) larger than a fixed constant to absorb the discarded primes and coefficient constants. This appeal does not require Szpiro's conjecture: the needed ratio bound follows from the literal cut. It also does not require unramified or fixed splitting fields.
+
+All six true points in one cone have
+\[
+                              \widehat h(P_i)\le C\log M.             \tag{2}
+\]
+Indeed they are the zero-dimensional conic/cubic intersection of fixed degrees with polynomial-height coefficients, followed by the fixed-degree map to the displayed Weierstrass model. The coordinate height bound follows by elimination: one may choose projective linear coordinates and pairwise separating coordinate projections from a bounded integer menu since there are at most six geometric points; clear denominators and bound coefficients of the fixed-size projection resultants. Cauchy/Mahler bounds for a root of each such polynomial give logarithmic heights \(O(\log M)\). The usual duplication map of degree four then gives the canonical-height upper bound by telescoping its logarithmic height bound with polynomial-height coefficients. Equations (1)–(2) are uniform for a true packet and for its compositum with another true packet.
+
+## 2. Saturation at one or two packets
+
+For \(\ell>720\), a specialized line Galois group, and also the Galois group of a compositum of two fields, has order prime to \(\ell\). The natural augmentation module is absolutely irreducible over \(\mathbb F_\ell\): by Maschke the permutation representation is semisimple, and the dimension-two commutant of a 2-transitive permutation module shows its nontrivial summand is a single absolutely simple module. The literal sum-zero map into \(E_t(L)/\ell E_t(L)\) is equivariant. If this map had any nonconstant kernel on a single packet then the entire augmentation module would be killed, so every point would be divisible by \(\ell\) in \(E_t(L)\) (or all classes equal and \(6\) invertible). Each \(P_i\) is non-torsion in its own field by the earlier true \(S_6/A_6\) result and transitivity/distinctness, hence remains non-torsion in any extension. Such divisibility contradicts (1)–(2) for \(\ell\) beyond a constant since \(\widehat h(\ell R)=\ell^2\widehat h(R)\). This holds even when the ambient base field is the compositum.
+
+For two different actual fields the Galois action includes independent \(A_6\) factors on the two sets. The two augmentation modules are nonisomorphic; their images in the quotient, already injective separately, cannot intersect nontrivially. For the same actual field, a nonzero intersection makes the two images isomorphic. Their permutation characters are equal also as ordinary integer characters: the trace on the augmentation space is the number of fixed letters minus one, and these small integers equal modulo \(\ell>720\) only when equal. The earlier \(S_6/A_6\) permutation argument therefore identifies the two actions by an actual relabeling, and the two module maps differ by a scalar \(c_0\in\mathbb F_\ell^\times\).
+
+Given nonzero \(c_0\), choose nonzero integers \(a,b=O(\sqrt\ell)\) with \(a+b c_0=0\) modulo \(\ell\). For example compare \(0,c_0,\ldots,\lceil\sqrt\ell\rceil c_0\) in consecutive residue intervals of length \(\lceil\sqrt\ell\rceil\) (enlarge the number of entries by one if necessary); a pair of distinct entries collides in an interval. The difference of indices is nonzero modulo \(\ell\), as is that of the residues. After a possible reciprocal sign convention on \(c_0\), for each \(i\) this gives
+\[
+                       aP_i+bQ_i\ \in\ \ell E_t(L).
+\]
+Using the Néron–Tate norm triangle inequality, these combinations have canonical height \(O(\ell\log M)\); thus their division points would have height \(O(\log M/\ell)\). Equation (1) forces every combination to be torsion. For the single common \(S_6/A_6\) field, the previous torsion-freeness theorem makes them exactly zero.
+
+There is a genuine finite menu for **all** resulting rational scalars, not one per prime or root. Write the exact proportionality with coprime \(a,b\) (torsion-free permits dividing their common factor). By Bézout there are points \(R_i\) in the same field with \(P_i=bR_i,\ Q_i=-aR_i\). Equations (1)–(2) bound \(|a|,|b|\) by a constant. Conversely every such exact proportionality forces the quotient dimension to be five for all sufficiently large \(\ell\), since neither fixed coefficient then vanishes modulo \(\ell\). For each fixed actual source, \([b]Q_i=-[a]P_i\) leaves boundedly many possible target six-tuples by finiteness of elliptic multiplication and the bounded coefficient menu. Each unordered sextuple determines its conic uniquely as before, and each conic has \(O(1)\) target rows on the actual rank-three open. This pays *any* nontrivial two-row rational relation in their one real projected augmentation modules, not merely literal \(\{\pm1,0\}\) subset relations. The fixed-field equal-action hypotheses were derived from the relation, not imposed.
+
+## 3. Exact Kummer group, no short-prime transfer
+
+The arithmetic \({\rm GL}_2(\mathbb F_\ell)\) image over \(\mathbb Q\) survives by the earlier division cut. Over the actual \(L\) it contains \({\rm SL}_2\) for \(\ell>720\): the quotient through the intersection with the torsion field has order dividing \([L:\mathbb Q]\), prime to \(\ell\), so kills all transvections. Thus \(E_t[\ell]\) is simple with scalar commutant, and \(-I\) is central in the image. The usual [Sah/Kummer argument, e.g. Lombardo–Tronto §§4.3 and 7](https://arxiv.org/pdf/1909.05376), in this finite-prime case is brief. A cocycle \(f\) on the finite image satisfies
+\[
+                         (-I-1)f(g)=(g-1)f(-I),
+\]
+so it is a coboundary as \(\ell\) is odd. Kummer characters of independent points therefore remain independent on restriction to the absolute Galois group over \(L(E_t[\ell])\). Indeed, if one combination restricted to zero, the associated cocycle descends to the finite mod-\(\ell\) image, and the vanishing above makes that combination divisible by \(\ell\) already in \(E_t(L)\).
+
+Choose representatives of a basis of the five or ten independent points. The actual Kummer kernel over \(L(E_t[\ell])\) is a stable submodule of \(E_t[\ell]^m\) via differences of chosen division points and their conjugates. A proper submodule of this semisimple module would be annihilated by a nonzero map to \(E_t[\ell]\), which is a scalar linear combination of the coordinate maps by the scalar commutant. This would contradict the independent restrictions just proved. Hence the group is exactly \(E_t[\ell]^m\); additional packet points do not enlarge the field since their modulo-\(\ell\) classes are in the chosen span.
+
+The proof counts the actual proportional branch with the original quartet inventory, but does not force any other additive relation, nor equidistribution at a p-adic prime tied to an original level. Using arbitrary primes to describe the complete field group, or using Chebotarev over fixed extension fields after fixing the rows, is not a lower bound on the same original short native-prime stock. A separate literal phase-transfer argument would be necessary.
+
+[Regression](../experiments/support_nonpure_fano_kummer_saturation.js) tests the coefficient lattice approximation and the actual augmentation-space ranks for both arithmetic groups and their independent two-copy actions.
