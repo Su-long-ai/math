@@ -87,3 +87,38 @@ At all these polynomial-height \(\lambda\)'s the original (undecorated) positive
 One can also allow a common post-combination of \(n^{o(1)}\) predeclared decoration families with bounded coefficients depending on the sampled \((\lambda,a)\), **provided those coefficients are common across the whole summed bank for each family**: apply the triangle inequality in \(L^2\) to (7). Unrelated prime-by-prime adaptive coefficients are not covered; they can change the pointwise mean in (2). A genuinely \(\lambda\)-dependent physical kernel evaluated at its own zero-projection slope, a specifically engineered exceptional common shift, or a different old-B09 operator placement may still have true additional information. No claim about individual shifts, arbitrary adaptive mode choices, or the main scalar estimate follows.
 
 [Exact finite regression](../experiments/support-decorated-secant-unit-shift.js) uses the genuine nonpure \(t=793520\) integer roster and the same four authentic signed-isolation masks as the plain version. With nonseparable signed native moment decorations (not asserted to be B09 on those example primes), all 849,052 sectors verify the weighted centered synthesis, both one-dimensional shift and two-dimensional complex-algebra averaging identities in their signed specialization, and the exact literal denominator divisibility. The arithmetic claims in (1) are separately proved in the preceding note.
+
+
+## 4. Repeating the shifted unit measurement does not remove its principal part
+
+The **uncentered** product of two or more independent shifted unit modes can in fact show a full-scale positive lower. It is important to locate exactly where it comes from. Fix \(J\ge2\), permit different prescribed nonprincipal \(\chi_j\) at the same \(q\), and use
+\[
+ K_q(\mathbf a;u)=\prod_{j=1}^J
+     \overline{\chi_j(a_j)}\,\chi_j(a_j+u).
+\]
+This is still on the one actual physical pair difference \(u=\pi_\lambda(V)\); these auxiliaries do not produce extra original raw records. With independent \(a_j\bmod q\),
+\[
+ \mathbb E_{\mathbf a}K_q(\mathbf a;u)
+   =(1_{u=0}-1/q)^J
+   = c_J 1_{u=0}+(-1/q)^J,\qquad
+ c_J=(1-1/q)^J-(-1/q)^J .
+\]
+So with \(M=1\), averaging before removing principal phases yields a contribution \(\asymp \sum_q C_q^1(0;\lambda)\), at the unthinned original scale. This lower is real but does **not** prove a nonprincipal transfer. Its constant Fourier component in \(u\) contributes
+\[
+ \sum_q B_q^2\bigl(c_J/q+(-1/q)^J\bigr),
+\]
+which is already of that very scale, and their difference in the mean is \(c_J\sum_q\Delta_q(\lambda)\), power-small by §1. This distinction holds also if the chosen \(\chi_j\)'s are not inverses, so avoiding coincident principal characters alone does not solve it.
+
+Remove the actual \(u\)-constant mode for **each** choice of shifts by replacing \(K_q(\mathbf a;u)\) by \(K_q(\mathbf a;u)-q^{-1}\sum_vK_q(\mathbf a;v)\). With the original decorated pair weights this just inserts the centered coefficients \(\widetilde C_q^M(u;\lambda)=C_q^M(u;\lambda)-T_q^M/q\). For one shift the exact uncentered covariance of the two kernel values at \(u,v\) is
+\[
+ A_j(u,v)
+   =1_{u=v}-q^{-1}-q^{-1}\chi_j(u)\overline{\chi_j(v)}.
+\]
+The last term removes \(a_j=0\), where the calibrated character is zero. Independence gives covariance \(\prod_j A_j(u,v)\); diagonals have modulus at most one, off-diagonals at most \((2/q)^J\). Consequently the mean-square of the centered kernel on one \(q\) is at most
+\[
+ \sum_u|\widetilde C_q^M(u;\lambda)|^2+
+ \bigl(2/q\bigr)^J\Big(\sum_u|\widetilde C_q^M(u;\lambda)|\Big)^2 .
+\]
+After averaging \(\lambda\), the first term is bounded by \(E_q(V)\) from (6), and the second by \(O_J(B^4/q^J)\). The mean equals \(c_JD_q^M(\lambda)\). Therefore the mean-square bound (7) extends to every fixed \(J\) after this true principal deletion (use §2 for \(J=1\)). The common shifts \(a_1,\ldots,a_J\) may again each be a single polynomial-height global integer: only two distinct prime residues for each shift occur in the variance calculation; independent sampling of the \(J\) common integers still gives pairwise CRT error up to the fixed factor \(J\). This proof does not apply to shifts coupled to the unobserved \(u\) of each pair.
+
+[Two/three-shift regression](../experiments/support-decorated-secant-multishift.js): 373,151 exact sectors from actual \(t=11339\) signed-isolated pure integer rows at \(23,29,41\); checks the genuine uncentered positive mean, its constant component, and the true centered covariance with the zero-shift correction. No continuum completion or transfer across inequivalent relative words is used.
