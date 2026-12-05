@@ -70,3 +70,12 @@ for(let u=-29n;u<=29n;u++)if(u)for(let v=1n;v<=29n;v++){
   }
 }
 console.log({Z:Z.map(String),m1:String(m1),m2:String(m2),signedIdentities:total});
+
+const c=100n*19n**5n;
+const L1=r[0]-c*r[1],L2=s[0]-c*s[1],A0=r[1]*s[0]-s[1]*r[0];
+const Kfar=F(A0,D*L1*L2)[1];
+for(const [u,L] of [[r,L1],[s,L2]]){
+  const Q=gcd(Kfar,L),H=72n;
+  check(Q>2n*H*H && gcd(u[1],Q)===1n && mod(u[0]-c*u[1],Q)===0n,"one far pole");
+}
+console.log({farNumerator:String(A0),farExactDenominator:String(Kfar)});
