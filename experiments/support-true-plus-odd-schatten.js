@@ -81,4 +81,47 @@ for(const [p0,t0,H,rows0] of fixtures){
  }
  test.push({k,p:String(p),t:String(t),trueDistinctRoots:6*k,positiveProduct:String(left),negativeProduct:String(right),nongaugeRectangle:hol===null?null:String(hol)});
 }
-console.log(JSON.stringify({perfectMatchingOddLengths:oddLengths,fixtures:test}));
+
+function checkUnreconciledOldTrace(){
+ const zz={"p":683,"t":109963,"m":265,"rows":[[6,50,160,163],[66,46,164,163],[66,92,108,123],[81,57,128,123],[81,102,141,151],[90,117,135,151],[90,69,114,106],[27,60,96,106],[27,153,183,214],[6,30,213,214]],"nongauge":[0,2,6,8]}, spec={"tries":0,"M":[["0","0","0","0","0","1","0","0"],["0","0","1","0","0","0","0","0"],["81974","72336","73382","10880","89623","42046","39839","95589"],["41525","76282","48298","27487","19631","2147","97937","9879"],["65186","97408","15728","57749","72999","62891","12262","6727"],["43939","26293","26080","78803","39643","24612","93979","72127"],["62217","75843","47643","44245","98792","37293","46936","44754"],["3769","34152","85058","85762","39546","97980","18087","40917"]],"mark":[13,19,13,11,17,29,29,19,37,59],"w":"1","t":"109963","p":"683"}, p=BigInt(zz.p),t=BigInt(zz.t),V=zz.rows.map(g=>g.map(BigInt));
+ const {plus,minus}=shape(5),P0=[...plus,...minus];
+ const H=spec.M.map(r=>r.map(BigInt)), A=H.map(r=>r.map(x=>mod(x,p)));
+ for(let i=0;i<8;i++){
+  let j=i;while(j<8&&A[j][i]===0n)j++;
+  ok(j<8,'common actual H invertible modulo old p');
+  if(i!==j)[A[i],A[j]]=[A[j],A[i]];
+  for(let j=i+1;j<8;j++){const c=mod(A[j][i]*inv(A[i][i],p),p);for(let z=i;z<8;z++)A[j][z]=mod(A[j][z]-c*A[i][z],p);}
+ }
+ const W0=P=>P.reduce((r,[i,j])=>mod(r*guarded(i,j,V,p),p),1n);
+ ok(W0(plus)===476n&&W0(minus)===476n,'actual old word contributes +1 for every old character');
+ const rows=V.map(([a,b,u,v])=>{const d=a+v-b-u,Q=a*a+v*v-b*b-u*u;return{d,Q,a,Z:[d,a,a*a,a*a*a,t*a,d*d,Q]};});
+ const dirs=P0.map(([i,j])=>{
+  const e=rows[i],f=rows[j],d=e.d*f.d;
+  ok(mod(d,p)!==0n&&e.d!==f.d&&e.a!==f.a,'same true clean full-direction chart');
+  return[e.Q*f.d-f.Q*e.d,...e.Z.map((x,k)=>d*(x-f.Z[k]))];
+ });
+ const pols=dirs.map(d=>H.map(row=>row.reduce((a,x,j)=>a+x*d[j],0n)));
+ ok(pols.every(g=>g[0]===t*g[1]&&mod(g[0],p)===0n&&mod(g[1],p)!==0n),'old simple root at zero, genuine ta/a jet');
+ function imod(x,p){return (x%p+p)%p;}
+function trim(x){while(x.length&&x.at(-1)===0)x.pop();return x;}
+function ipow(a,e,p){let r=1;for(;e;e>>=1,a=imod(a*a,p))if(e&1)r=imod(r*a,p);return r;}
+function rem(a,b,p){const inv=ipow(b.at(-1),p-2,p);a=a.slice();for(let i=a.length-1;i>=b.length-1;i--){const z=imod(a[i]*inv,p);if(z)for(let j=0;j<b.length;j++)a[i-b.length+1+j]=imod(a[i-b.length+1+j]-z*b[j],p);}return trim(a);}
+function gcd(a,b,p){while(b.length)[a,b]=[b,rem(a,b,p)];return a;}
+function mul(a,b,h,p){let x=Array(a.length+b.length-1).fill(0);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)x[i+j]=imod(x[i+j]+a[i]*b[j],p);return rem(x,h,p);}
+function ppow(a,e,h,p){let r=[1];for(;e;e>>=1,a=mul(a,a,h,p))if(e&1)r=mul(r,a,h,p);return r;}
+function irreducible(f,p){
+ const pp=BigInt(p), h=trim(f.map(x=>Number((x%pp+pp)%pp)));if(h.length!==8)return false;
+ let x=ppow([0,1],p,h,p), a=x.slice();while(a.length<2)a.push(0);a[1]=imod(a[1]-1,p);
+ if(gcd(h,trim(a),p).length!==1)return false;
+ for(let i=1;i<7;i++)x=ppow(x,p,h,p);return x.length===2&&x[0]===0&&x[1]===1;
+}
+function evalAt(f,w){let x=0n;for(let i=f.length-1;i>=0;i--)x=x*w+f[i];return x;}
+
+ ok(pols.every((f,i)=>prime(BigInt(spec.mark[i]))&&irreducible(f,spec.mark[i])),'all ten degree-seven projectors irreducible over Q');
+ const ad=x=>x<0n?-x:x, prod=(G,w)=>G.reduce((z,f)=>z*ad(evalAt(f,w)),1n);
+ const w=BigInt(spec.w),x=prod(pols.slice(0,5),w),y=prod(pols.slice(5),w);
+ ok(x!==y,'the same old-positive word fails complete projector Haar even at w=1');
+ return {oldP:String(p),t:String(t),oldPhaseProduct:476,actualWiringEdges:P0.length,irreducibleReductionPrimes:spec.mark,nonmatchingProjectorLabel:String(w)};
+}
+
+console.log(JSON.stringify({perfectMatchingOddLengths:oddLengths,fixtures:test,irreconcilable:checkUnreconciledOldTrace()}));
