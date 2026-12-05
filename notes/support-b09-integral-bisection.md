@@ -58,15 +58,20 @@ If \(\beta\ne x\), \(Q(x,\beta)=0\). For fixed \(\kappa\ne0\) this imposes a bou
 
 ## 3. The primitive finite-tail type
 
-Suppose \(X=-\omega y+O(y^{-1}),Y=-\beta+O(y^{-1})\). The candidate phase starts with \(y^3\), and its normalized next coefficient is \(\omega(x+\beta)\). In detail the determinant and switch top coefficients at degrees three and two are
+Suppose \(X=-\omega y+O(y^{-1}),Y=-\beta+\gamma/y+O(y^{-2})\). The candidate phase starts with \(y^3\), and its normalized next coefficient is \(\omega(x+\beta)\). In detail the determinant and switch top coefficients at degrees three and two are
 \[
  (\omega-\omega^2,-x+\beta\omega^2),\qquad
  (\omega^2-\omega,-\beta+x\omega^2).
 \]
-The candidate head-score factor has no relative \(1/y\) term. If \(\beta=-V\), the reference switch loses its order-two coefficient and its phase has pole order at least four, contradiction. Otherwise the reference phase has leading \(-j_b y^3/(\beta+V)\) and normalized next coefficient \(\omega^{-1}C_b\), where
+The candidate head-score factor has no relative \(1/y\) term. If \(\beta=-V\), the reference switch loses its order-two coefficient and its phase has pole order at least four, contradiction. Otherwise the reference phase has leading \(-j_b y^3/(\beta+V)\) and normalized next coefficient \(\omega^{-1}C_b+\gamma/(\beta+V)\), where
 \[
  C_b=\beta+Q_b/j_b+U+Q(-\beta,V)/(\beta+V).
 \]
-The leading comparison in (1) requires \(\beta+V=-j_b C(x)\), so \(\beta\) is now rational. The right side of (1) is rational in \(y\), with rational normalized \(1/y\) coefficient. The corresponding coefficient of its left side is \(\omega(x+\beta)-\omega^{-1}C_b=C_b+\omega(x+\beta+C_b)\). Rationality forces \(x+\beta+C_b=0\). After substituting \(\beta=-V-j_b C(x)\), this is not an identity in \(x\): its leading growth as \(x\to\infty\) is \(3\beta\asymp x^2\). Its numerator therefore has only boundedly many exceptional actual heads. Denominator zeros were handled above. This exhausts integral full bisections.
+The \(\gamma\) term is essential: it comes from the \(Y\) correction in the order-two reference switch. The leading comparison in (1) requires \(\beta+V=-j_b C(x)\), so \(\beta\) is rational. Write \(X=-\omega y-\tau/y+O(y^{-2})\), \(\tau=\kappa(1-\omega)/(3\omega^2)\) from the score, so \(k_{-1}=-\tau-\gamma\). Equation (2) then gives \((\omega^2-\omega)\gamma\in\mathbb Q\); put \(\gamma=D(\omega^2-\omega)\), with \(D\in\mathbb Q\). The fixed reference on the right of (1) has normalized coefficient \(C_a=x-v+Q_a/j_a+Q(x,u)/(x-u)\). Comparing the rational and \(\omega\) coefficients in
+\[
+ \omega(x+\beta)-\omega^{-1} C_b-\gamma/(\beta+V)
+     = C_b+D/(\beta+V)+\omega[x+\beta+C_b+2D/(\beta+V)]
+\]
+requires \(x+\beta-C_b+2C_a=0\). After substituting \(\beta=-V-j_b C(x)\) this is not an identity in \(x\): its leading growth is \(-\beta\asymp x^2\). Its numerator therefore has only boundedly many exceptional actual heads. Denominator zeros were handled above. This exhausts integral full bisections.
 
 The [Laurent regression over quadratic integers](../experiments/support-b09-integral-bisection.js) checks both primitive normalized jets, the tuned finite-head switch cancellation, and the constant norm sign in (2) by exact coefficient arithmetic. The nonintegral one-sided finite pole and higher-degree branches remain open; neither this theorem nor the preceding rational charts are forced by the original positive scalar source.
