@@ -1,0 +1,36 @@
+# One doubled score edge in a same-prime four-column matching
+
+This continues the [single-sign four-score matching calculation](https://github.com/Su-long-ai/math/blob/b74bd2177dee3ed2925263bba71f346acd93dc86/notes/support-same-prime-four-score-perfect-matchings.md). It pays a new same-prime four-by-four phase with two nontrivial score characters on one matching edge, provided the other three edges have the **same relative orientation** as one another in native signed score coordinates. There is no independent prime per source column, and no independence assumption on the four actual coordinates.
+
+Keep the exact real \(t\), the true \(A_t^2\) product and the two-coordinate probability cap \(O(p^{-15/8})\) from the linked theorem, with original subprobabilities after the paid true deletion. Take any matching and use a common sign reflection of one whole shore if needed so the three one-port edges are differences in the native signed scores. After the permutation, the first three factors are \(\chi_i(x_i-y_i)\), \(1\le i\le3\). The fourth factor is \(\chi_4(x_4-y_4)\psi_4(x_4+y_4)\). All five characters are nontrivial but can have arbitrary orders. Then the original normalized signed mode with arbitrary bounded separate true-quartet preweights is \(O(p^{-1/8})\), including at \(t\equiv0\bmod p\) provided the original physical marginal cap holds. This does not cover mixed orientations of the three single edges or more than one doubled edge.
+
+## 1. Actual normalized Fourier block
+
+The two linear score planes have parallel normals \(e=(1,1,1,1)\), with affine constants possibly different. Their normalized Fourier embeddings multiply amplitudes by \(p^{-1/2}\) on the normal cosets. On a one-sign edge the full Fourier matrix is supported on the diagonal and has entries \(G(\chi_i)\bar\chi_i(\xi_i)\), of size \(\sqrt p\). For the doubled edge, the linear change \(u=x_4-y_4,\ v=x_4+y_4\) gives its normalized Fourier matrix
+\[
+ \frac1pG(\chi_4)\,G(\psi_4)
+       \bar\chi_4((s+t)/2)\,\bar\psi_4((s-t)/2),
+\]
+with the appropriate order of Gauss factors for the chosen Fourier sign convention. (At a zero frequency the corresponding nontrivial character is zero.) There is no support equation for this edge.
+
+In the quotient dual coordinates, set the first coordinate to zero in both representatives. The first three diagonal restrictions force the two remaining first-three differences to agree; the last coordinates remain \(s,t\). Thus there are \(p^2\) disjoint \(p\times p\) blocks. The double normal-coset extension factor \(p^{-1}\), the three factors \(\sqrt p\) and the normal common shift \(a\) show that each block is a scalar of modulus \(\sqrt p\), times
+\[
+    \bar\psi_4((s-t)/2)\sum_{a\in\mathbb F_p} C(a)e_p(\beta a)
+                         \bar\chi_4(a+(s+t)/2),
+    \qquad C(a)=\bar\chi_1(a)\bar\chi_2(a+c_2)\bar\chi_3(a+c_3).
+\]
+The affine origins only add bounded unit row/column phases and the displayed additive twist, with \(\beta\) the difference of the affine constants. Hence after harmless scaling of field coordinates each block is \(p\) times a matrix
+\[
+                    B(s,t)=\eta(s-t)G(s+t)
+\]
+with nontrivial \(\eta\) and \(G\) a normalized one-variable convolution of three Kummer factors times an Artin–Schreier linear twist with a one-factor Kummer sheaf.
+
+## 2. Separate the possible convolution spikes before using the private Gram root
+
+For clarity one cannot assume \(G=O(1)\) at every input. We explain a uniform decomposition. The input rank-one Kummer product has bounded conductor because it has at most three finite places of ramification; filling even/exponent-zero holes replaces its actual function at at most three field points. The contribution of those holes to \(G\) has size \(O(p^{-1/2})\) uniformly, since the other original factor is unit-bounded. The additive linear twist adds bounded conductor. If the resultant Kummer sheaf is geometrically constant before the additive twist, its normalized convolution with \(\bar\chi_4\) is a scalar multiple of an additive character, or zero, by one elementary Gauss transform; the same bounded-conductor conclusion holds.
+
+Otherwise the first input is Fourier type, as is the nontrivial \(\bar\chi_4\) input. Their weight-zero normalized Fourier transforms have bounded conductor by [Fouvry–Kowalski–Michel, *Algebraic twists of modular forms and Hecke orbits*, Lemma 8.1 and Proposition 8.2(1)](https://www.epfl.ch/labs/tan/wp-content/uploads/2018/10/Algebraic-Twists-of-Modular-Forms-and-Hecke-Orbits.pdf#page=46). Their normalized product represents the transform of \(G\), up to unit scalar and reflections. On the common lisse open it is pointwise pure of weight zero and of bounded conductor; tensor and affine pullback estimates are in the same Proposition 8.2. Replacing the actual tensor by its middle extension affects only boundedly many points by \(O(1)\); under inverse normalized Fourier transform these punctual differences contribute \(O(p^{-1/2})\) uniformly. Split the geometric semisimplification of the pure local system into its additive rank-one constituents and the complementary Fourier-type part. The sum of all additive constituents is Frobenius-stable; any nonrational orbits give no rational punctual point under transform. Thus their inverse transforms are at most boundedly many point spikes of amplitude \(O(\sqrt p)\). The inverse transform of the Fourier-type part has weight \(\le0\), bounded conductor and no punctual part by the same Lemma 8.1/Proposition 8.2. In particular its trace is uniformly bounded at every point and lisse away from \(O(1)\) finite points.
+
+Write \(G=G_{\rm reg}+G_{\rm spike}+G_{\rm err}\) accordingly. A spike at \(s+t=c\) occupies only one column per row and one row per column and has op \(O(p^{1/2})\) in \(B\). The uniform error \(O(p^{-1/2})\) also has op \(O(p^{1/2})\) by the Hilbert–Schmidt bound. For \(G_{\rm reg}\), form the Gram matrix of \(B\). For any fixed row \(s\), the conjugate Kummer factor of row \(s'\) has a ramified root \(t=s'\) in the column variable. Off \(O(1)\) choices of \(s'\), it meets neither the fixed Kummer root \(t=s\) nor any singularity of the two regular factors there: their two arguments at this point are \(s+s'\) and \(2s'\). Thus at this point the tensor has nontrivial scalar inertia, so its geometric invariants vanish; GOS/Deligne gives \(O(\sqrt p)\) for the Gram entry, with bounded conductor uniform in every input character order. The finitely many remaining row indices cost \(O(p)\). Absolute Gram row sums are \(O(p^{3/2})\), proving \(\|B\|_{\rm op}\ll p^{3/4}\) with all pieces included. Restore the \(p\) prefactor for a uniform \(O(p^{7/4})\) on the physical score-plane operator.
+
+As in the preceding note, each true weighted score measure has \(\ell^2\) norm \(O(p^{-15/16})\) since the actual pair-cell bound survives the bounded cubic raw-to-score multiplicity. The original normalized mode is therefore \(O(p^{7/4-15/8})\) for these complete matching patterns. The [independent finite block regression](../experiments/check_support_double_score_edge.js) checks 12 direct affine plane Fourier entries, including four structurally zero blocks. The unresolved same-prime sectors and original \(E_8\) proof are unchanged outside this matching subfamily.
