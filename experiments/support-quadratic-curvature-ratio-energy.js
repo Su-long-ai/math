@@ -49,5 +49,17 @@ for(const G of groups.values()){
   if(d[0]!==0n)++nonzero;
  }
 }
-assert(live>1000&&nonzero>500);
+// Extra genuinely different output scores on the same ratio level:
+const e=[q(196),q(2608),q(-1904)], r=R(1n,2n);
+const e2=[div(e[0],sq(r)),div(e[1],r),e[2]];
+const p={s:q(1),u:q(30),v:q(64)}, a={s:q(2),u:q(64),v:q(108)};
+for(const a0 of [p,a]) {
+ assert(same(sq(a0.u),binary(e,a0.s)));
+ assert(same(sq(a0.v),binary(e2,a0.s)));
+}
+const AA=add(mul(p.u,a.u),neg(pol(e,p.s,a.s))),BB=add(mul(p.v,a.v),neg(pol(e2,p.s,a.s)));
+assert(AA[0]!==0n&&BB[0]!==0n);
+const LL=div(neg(BB),AA), DD=mul(LL,det(comb(e,e2,LL)));
+assert(isSquare(DD)); ++distinct; ++live; if(DD[0]!==0n)++nonzero;
+assert(live>1000&&nonzero>500&&distinct>0);
 console.log('verified',live,'physical secants;',nonzero,'nonzero square determinants;',distinct,'different score coordinates;',skipped,'branch-overlap input seeds');
