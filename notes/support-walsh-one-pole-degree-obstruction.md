@@ -65,3 +65,34 @@ For each actual frozen head \(z\), the compactification of (1) is a cubic surfac
 A positive-dimensional family of *distinct* images of polynomial maps \(\mathbb A^1\to S_C\setminus\{W=0\}\) cannot exist in bounded degree. Otherwise restrict its parameter space to a smooth curve \(B\) on which the evaluation \(B\times\mathbb A^1\to S_C\) is still dominant (use a transverse derivative at a general point in characteristic zero). Shrink \(B\) so the maps extend simultaneously over the input \(\infty\) via their homogeneous polynomial coordinates. The pullback of the two-form has no poles on \(B\times\mathbb A^1\) and at most a simple logarithmic pole along \(B\times\{\infty\}\): in a boundary chart \(d\log w\) pulls back to \(e\,d\log s+d\log u\) with unit \(u\). Contract with a base derivative and restrict to a general parameter fiber. This is a differential on \(\mathbf P^1\) with at most one simple pole, hence is zero. It contradicts dominance in characteristic zero. Since the coefficient space of polynomial maps of fixed degree satisfying (1) is cut out by bounded-degree equations in boundedly many parameters, it has boundedly many irreducible components. Each yields at most one image, so the number of these polynomial curve images at fixed \(z,C\) is uniformly bounded. This does not bound the number of integer points on one such image or pay the higher-degree surviving case of §2.
 
 [Exact polynomial regression](../experiments/support-walsh-one-pole-degree-obstruction.js) checks a genuine pure degree-four linearly vanishing high-gap family with \(C=-1\), a pure degree-three constant-gap family with \(C=2\), and a nonpure constant-gap family with \(\kappa=-3\), rational critical point \(q_0=1\), \(C=-6\), all on real private positive tuples and at exact nonzero levels. The classical two pure examples are instances of the [Mahler/Werebrow polynomial families](https://ericrowland.github.io/papers/Known_families_of_integer_solutions_of_x%5E3%2By%5E3%2Bz%5E3%3Dn.pdf). They test the exceptional terminal algebra, not hypothesized dense data.
+
+
+## 5. Pure cubic: *all bounded degrees* of rational one-pole raw fibres are paid
+
+For \(\kappa=0\) there is a stronger conclusion than the degree-five comparison: for every fixed degree bound \(D\), all these \(\mathbb Q\)-defined genus-zero one-pole raw curves with one actual fixed head give only \(L n\) true original rows per exact nonzero level \(t\), even if \(m\) is a multiple of three and all factors of the high gap are cubic-degree. There is no preassigned list of the actual curves. The uniform constant is allowed to depend on \(D\); we do not let it grow with \(M\). This pays the pure \(m=6\) case and every bounded-degree pure successor.
+
+Write the three true signed polynomial coordinates at the frozen head as
+\[
+                           A^3+B^3+Q^3=C,\qquad C=t-\epsilon z^3 .
+\]
+If \(C=0\), the head is immediately one of \(O(1)\) possibilities for fixed \(t\ne0\). Otherwise choose \(\gamma\in\overline{\mathbb Q}^\times\) with \(\gamma^3=C\). Scaling all three coordinates by \(\gamma^{-1}\) sends the actual curve to a one-pole polynomial image on the **fixed** affine Fermat surface \(U_1:A^3+B^3+Q^3=1\). This geometric normalization does not scale the set \(A\) in the scalar count or replace any of its integer rows.
+
+By §4, the fixed \(U_1\) has only finitely many geometric images of polynomial maps of degree at most \(D\). The coefficient parameter space is of finite type over \(\mathbb Q\), each of its geometric irreducible components has constant nonconstant image, and a representative parameter can be taken over \(\overline{\mathbb Q}\). Consequently we may choose one **fixed finite normal number field** \(K\) containing \(\omega\) and fields of definition for all those curves. Its existence depends only on \(D\), not on \(C,t,z\). No quantitative field-height bound is required.
+
+On \(U_1\), no one-pole rational curve \(B_0\) is invariant under multiplication of all three affine coordinates by a nonidentity cube root of unity. If it were, the action would lift to its normalization and preserve the unique point at infinity. On the normalized affine line a nonidentity finite order automorphism has a finite fixed point (an affine linear map of order three has its unique affine center). The image would be fixed by scalar multiplication on \(U_1\), whose only ambient fixed affine point is the origin, not on \(U_1\). The argument works also for a singular curve, since automorphisms lift to the normalization. The lifted automorphism cannot be the identity either, because the image has no fixed point.
+
+Now the original signed curve \(\gamma B_0\) is defined over \(\mathbb Q\) (the actual frozen coordinate is rational and the fixed sign changes are rational). For \(\sigma\in\operatorname{Gal}(\overline{\mathbb Q}/K)\), invariance of \(B_0\) under \(\sigma\) gives
+\[
+                         \sigma(\gamma)B_0=\gamma B_0 .
+\]
+The quotient \(\sigma(\gamma)/\gamma\) lies in \(\boldsymbol\mu_3\). By the no-stabilizer argument it is \(1\), so \(\gamma\in K\). This is why a fixed normal collection of geometric curve definitions can control the arithmetic twists, rather than just the number of curves at one fixed \(C\).
+
+The rational \(C\)'s with a cube root in \(K\) belong to only finitely many rational cubeclasses. Explicitly, a class over \(\mathbb Q(\omega)\) with a chosen cube root in \(K\) gives an injective Kummer character into
+\(\operatorname{Hom}(\operatorname{Gal}(K/\mathbb Q(\omega)),\boldsymbol\mu_3)\)
+by \(\sigma\mapsto \sigma(\gamma)/\gamma\). Restriction from rational cubeclasses is injective, since the quadratic norm shows \(C^2\) rational cube if \(C\) is a cube in \(\mathbb Q(\omega)\). Choose fixed cube-free integral representatives \(c_\nu\) of the resulting finite rational list. If \(C\in\mathbb Z\), writing \(C=c_\nu r^3\) forces \(r\in\mathbb Z\) (the reduced denominator cubed divides \(c_\nu\)). Hence the **actual frozen head** \(z\) lies in the set of solutions of
+\[
+                              \epsilon z^3+c_\nu r^3=t\ne0
+\]
+over just those finitely many \(c_\nu\)'s. The coefficient-uniform Evertse bound again gives \(L\) possible heads, then \(Ln\) genuine rows at each \(t\). This is a proof of a finite cubeclass restriction at each fixed degree, **not** a classification claiming the list is just \(1,2\). No analogous fixed-geometric-surface assertion has been proved here for \(\kappa\ne0\), since the same scaling changes \(\kappa\) to \(\kappa/\gamma^2\). Positive-genus raw fibers also remain.
+
+The expanded regression checks the obstruction to scalar stabilization for the two genuine normalized pure example images over several fields containing a nontrivial cube root of unity. The general affine fixed-point argument, not the examples' leading powers, proves absence of stabilizers for all bounded-degree images.

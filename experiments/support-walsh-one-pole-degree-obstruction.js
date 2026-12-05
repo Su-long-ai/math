@@ -30,3 +30,16 @@ for(const {name,K,head,t,C,m,lo,ed,q0,q,a,b} of cases){
  }
 }
 console.log(JSON.stringify({records,integerPolynomialEvaluations:coeffs,cases:cases.map(x=>x.name)}));
+
+let twists=0;
+for(const p of [7,13,19,31,37,43]){
+ const red=x=>(x%p+p)%p;
+ const pow=(x,n)=>{let a=1;for(x=red(x);n;n>>=1,x=x*x%p)if(n&1)a=a*x%p;return a;};
+ const om=Array.from({length:p-2},(_,i)=>i+2).filter(a=>pow(a,3)===1);
+ if(om.length!==2)throw Error('root-of-unity bank');
+ for(const [d,e] of [[4,3],[3,2]])for(const ω of om){
+    for(let a=1;a<p;a++)if(pow(a,d)===ω&&pow(a,e)===ω)throw Error('affine scalar stabilizer');
+    twists++;
+ }
+}
+console.log(JSON.stringify({finiteLeadingPowerTwistChecks:twists}));
