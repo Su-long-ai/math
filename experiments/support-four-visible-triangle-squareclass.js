@@ -33,12 +33,13 @@ function classWord(x,y,z,k,type){
  return times(times(a,b),c);
 }
 const inc=(m,k)=>m.set(k,(m.get(k)??0)+1),ss=m=>[...m.values()].reduce((s,u)=>s+u*u,0);
-function hist(k,type){
+function hist(k,type,P){
+ const samePairWord=!P;P=P??(s=>1);
  const N=15,A=Array.from({length:N},(_,i)=>i+4),f=z=>z**3+k*z,DD=new Map(),m=new Map(),nd=new Map(),Q=new Map(),B=new Map();let exact=0;
  for(const x of A)for(const y of A)if(x!==y)inc(DD,f(x)-f(y));
  const D=Math.max(...DD.values());
  for(const x of A)for(const y of A)for(const z of A){if(new Set([x,y,z]).size<3)continue;
-  const s=f(x)+f(y)-f(z),d=classWord(x,y,z,k,type);if(!d)continue;
+  const s=f(x)+f(y)-f(z),d=sf(classWord(x,y,z,k,type)*sf(P(s)));if(!d)continue;
   inc(m,s+':'+d);inc(nd,d);
   for(const w of A)if(w!==x&&w!==y&&w!==z){const t=s-f(w);inc(Q,t+':'+d);if(!B.has(t))B.set(t,[]);B.get(t).push([x,y,z,w,d]);}
  }
@@ -46,7 +47,7 @@ function hist(k,type){
  let witness;
  for(const [t,R] of B){
   for(const U of R){const d=U[4];for(const K of R){
-   if(K[4]!==d||new Set([...U.slice(0,4),...K.slice(0,4)]).size!==8)continue;
+   if((samePairWord&&K[4]!==d)||new Set([...U.slice(0,4),...K.slice(0,4)]).size!==8)continue;
    // Flip the complement four shore: exact same signed subtotal, all eight roots private.
    req(U.slice(0,4).reduce((s,z,i)=>s+(i<2?1:-1)*f(z),0)===t,'true missing scalar');
    req(K.slice(0,4).reduce((s,z,i)=>s+(i<2?1:-1)*f(z),0)===t,'true visible scalar');
@@ -57,3 +58,12 @@ function hist(k,type){
  return {k,type,classes:nd.size,maxClass:Math.max(...nd.values()),sumQsq:ss(Q),rhs:N*ss(m)+D*ss(nd),witness};
 }
 console.log(JSON.stringify({words,models,maxd,cases:[0,5].flatMap(k=>[0,1,2].map(t=>hist(k,t)))}));
+function badSamples(){
+ const roots=[10,-10],x=10,f=t=>t*t*t+5*t,A=Array.from({length:33},(_,i)=>i+5);
+ const yy=12,r=roots[0],c=f(r)+f(x)+f(yy),P=t=>(t-c)*(t+1);
+ let bad=[];
+ for(const v of roots){const matches=A.filter(y=>!P(f(v)+f(x)+f(y)));req(matches.length<=6,'fixed low-degree P in exact subtotal loses only O(D) outer anchors');bad.push(matches);}
+ req(bad[0].includes(yy),'actual composition crossing removed');
+ return {bad,modified:[hist(0,0,s=>(s-89)*(s+3)),hist(5,2,s=>s+32)].map(o=>({k:o.k,type:o.type,maxClass:o.maxClass,gram:o.sumQsq,rhs:o.rhs,witness:o.witness}))};
+}
+console.log(JSON.stringify(badSamples()));
