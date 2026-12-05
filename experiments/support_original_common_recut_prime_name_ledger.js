@@ -30,4 +30,13 @@ const rr=scores[3]-scores[1]-scores[2]+scores[0];
 A(rr!==0&&m(rr,p)===0);
 const e=[scores[1]-scores[0],scores[2]-scores[0],scores[4]-scores[0]];
 for(let i=0;i<8;i++)A.equal(m(scores[i],p),m(scores[0]+e.filter((_,j)=>i&(1<<j)).reduce((s,x)=>s+x,0),p));
-console.log("verified two true old locks p",p,"with 4-root/5-root prime pivots",pivot,rr,"and distinct physical signed palettes");
+// Ordinary raw injection is enough, even though the signed-score palette itself collides.
+const oddP=23, odds=[2,3,4,67,1,14,33,64], zz=odds.map((x,i)=>(i<4?1:-1)*f(x)),
+   I=[5,0,3,4], J=[5,1,2,7], o1=I.reduce((s,i)=>s+zz[i],0),
+   o2=J.reduce((s,i)=>s+zz[i],0), oddPivot=zz[5]-zz[6];
+A.equal(new Set(odds.map(x=>m(x,oddP))).size,8);
+A.equal(sum(zz),0);
+A.equal(I.filter(i=>J.includes(i)).length,1);
+A.equal(o1,298080); A.equal(o2,-264868);
+A([o1,o2,oddPivot].every(x=>x&&m(x,oddP)===0));
+console.log("verified three true old locks with 4-, 5-, and 2-physical-root prime pivots",pivot,rr,oddPivot);
