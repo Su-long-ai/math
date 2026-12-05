@@ -76,3 +76,21 @@ for(const sample of [oldFixture,...anchors]){
 }
 assert(degenerate.some(o=>o.maxV>=3),'actual full word varies along a fixed angular residue on a pole');
 console.log(JSON.stringify({completePoleSlices:degenerate}));
+const diag=(()=>{
+ const {p,k,E,t}=oldFixture,[x,y,u,v]=E,j=mod(x-y,p),s=mod(u-v,p),xm=mod(j-x,p),ym=mod(xm-j,p);
+ const sq=mod(f(u,k)-f(v,k),p),crit=z=>mod(3*z*z+k,p);
+ const tp=mod(3*j*(2*x-j),p),sp=mod(2*tp,p);
+ // Use the symmetric carrier s(X)=s+2(Theta(X)-Theta(x)) locally at this genuine old E.
+ const up=mod((tp-crit(v)*sp)*inv(crit(u)-crit(v),p),p),vp=mod(up-sp,p);
+ const kp=mod(tp*inv(s*s,p)-2*sq*sp*inv(s*s*s,p),p);
+ const bp=mod(up*crit(v)-vp*crit(u),p),np=mod(s*s*kp,p);
+ const directNp=mod(s*((2*u+v)*up+(u+2*v)*vp)-(up-vp)*Q(u,v,k),p);
+ assert(np===directNp&&bp&&np&&crit(u)*up&&crit(x),'nonzero actual elementary local leading factors');
+ const kshift=mod((crit(u)*vp-crit(v)*up)*inv(s*s,p),p);
+ assert(kshift===mod(kp-sp,p),'exact derivative of opposite curvature minus its gap');
+ assert([phi(...E,k),phi(xm,ym,u,v,k)].flat().every(z=>mod(z,p)),'true ordinary and algebraic mirrored vertical units');
+ const lead=mod(crit(u)*up*np*inv(bp,p),p);
+ assert(mod(-crit(x)*lead,p)&&mod(-sh(x,xm,k)*lead,p),'diagonal full order two and mirror full order one');
+ return {E,t,p,k,j,lowerGap:s,up,vp,bp,np,degreeTwo:mod(-crit(x)*lead,p),degreeOneMirror:mod(-sh(x,xm,k)*lead,p),mirrorUpper:[xm,ym]};
+})();
+console.log(JSON.stringify({sameCurveJets:diag}));
