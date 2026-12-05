@@ -49,3 +49,41 @@ For pure cubes, \(x=a+r b\) gives \((f(x)-f(a))/r\equiv3a^2b\bmod r\). For an al
 Thus single-prime raw balance and even two simultaneous complete raw/score isolation tests at true square moduli cannot replace the true high-moment estimate by a uniform derivative count. The construction says nothing about the number of those congruent tuples that are **exact** integer cubic equalities. A positive or uniformly bounded exact \(E_q\) remains a separate task.
 
 [Reproducible real CRT matching](../experiments/support-two-prime-derivative-alignment.js) verifies two square-modulus raw and score dictionaries, genuine nonzero aligned pairs, and their physical cubic score congruences. For \(p=101,q=107,L=23,M_0=5{,}396{,}329\), the greedy fixture has 2,264 actual roots; its alignment densities are 2.0555 and 2.1757 times the full-field uniform benchmark.
+
+## 3. An all-bank \(n^5\) cut for predicted ordinary or quadratic differences on the very same aligned roots
+
+The following is stronger than assuming the entire aligned footprint is compressed. It applies notwithstanding the true obstruction to modular derivative scattering in §2.
+
+Use \(L_0=M^{o(1)}\) (distinct from the digit width \(L\) of §2). For primes \(q\asymp Q\) keep the legal per-prime raw cap \(qW_q\le L_0n^2\). Of the four actual nonzero aligned chords on the scalar equality, expose one designated chord \(\gamma=(x_4,y_4)\). Suppose the other three obey
+\[
+ \sum_{i=1}^3 b_i\frac{P_i(x_i)-P_i(y_i)}q \in \mathcal M(q,\gamma),   \tag{2}
+\]
+where the coefficients \(b_i=b_i(q,\gamma)\) are nonzero integers, \(|\mathcal M(q,\gamma)|\le K\), and the \(P_i\) are fixed integral polynomials of degree one or two with nonzero degree (or come from one prescribed bounded menu). The condition may absorb the fourth chord's contribution and all known signs into the observed menu. No \(P_i\) may acquire an arbitrary new polynomial direction depending on \(q,\gamma\). The number of original four-chord records satisfying (2), **summed over actual \(q\) and with an additional factor \(q\) for the full isotropic clone multiplicity**, is
+\[
+                         \ll L_0 K n^5.                               \tag{3}
+\]
+For example, the full normalized signed ordinary difference of the original eight roots can be prescribed in a menu depending on only two specified actual roots from one aligned chord. Testing \(\sum_i(x_i-y_i)^2\) is not an instance of (2); the quadratic case is a difference of actual squares, which preserves root phase structure.
+
+**Proof.** For a fixed \(P\), let
+\[
+ F_{q,P}(\alpha,\beta)=
+ \sum_{(x,y)\in{\cal D}_q} e\left(\alpha(f(x)-f(y))
+                     +\beta\frac{P(x)-P(y)}q\right).
+\]
+It is real and \(\ge-n\): the sum **including** \(x=y\) is \(\sum_{r\bmod q}|S_r(\alpha,\beta)|^2\), because on one raw class we can choose any fixed representative and subtract its \(P\)-value before division by \(q\). Thus
+\[
+ \iint |F_{q,P}|^3 \le \iint F_{q,P}^3+2n\iint |F_{q,P}|^2
+ \le C_{q,P}^{\rm clean}+L_0 nW_q.                                    \tag{4}
+\]
+Here \(C_{q,P}^{\rm clean}\) is the number of triples of nonzero actual aligned chords with exact zero total in both \(f\) and \(P\). The second moment is bounded by the fixed nonzero individual-score divisor receiver. In particular the original \(n\) row diagonal does not become an artificial \(Qn^3\) term in (4).
+
+After giving the actual fourth chord and one candidate in (2), extract both coefficients from the product of three \(F_{q,P_i}(\alpha,b_i\beta)\). Hölder bounds that coefficient by \(\prod_i(\iint|F_{q,P_i}|^3)^{1/3}\le\frac13\sum_i\iint|F_{q,P_i}|^3\), since each \(b_i\ne0\) preserves Haar measure under the integer covering map. The bound is independent of the fourth chord, even if the actual \(b_i\)'s depend on it.
+
+For each fixed \(P_i\), the full unmarked six-root simultaneous count in \((P_i,f)\) is \(\ll L_0n^3\) by [Hughes–Wooley, Theorem 3.1, (3.1)](https://www.math.purdue.edu/~twooley/publ/20210304kdv.pdf#page=7) (the two polynomial derivatives are linearly independent). For ordinary differences in a strict one-sign palette this also follows directly from
+\[
+ (\textstyle\sum x_i)^3-\sum x_i^3
+    =3\prod_i((\textstyle\sum x_j)-x_i),
+\]
+using the common ordinary sum and taking divisors of the nonzero product to read the opposite triple. In the clean count any chosen nonzero actual raw chord gap prices the prime names at \(L_0\). Therefore \(\sum_{q\asymp Q} C_{q,P_i}^{\rm clean}\le L_0n^3\), and likewise \(\sum_q W_q\le L_0n^2\) directly by divisors of an actual raw gap. Summing (4) with the original \(q W_q\) charge for the full clones and for the one exposed actual chord proves (3).
+
+There is also a distinct two-chord version: prescribe at most \(K\) values of a nonzero weighted sum of the normalized ordinary gaps of only two designated chords, with each coefficient nonzero and fixed on the roster. Write the two constrained factors as \(F_q(\alpha,b_1\beta)F_q(\alpha,b_2\beta)\) and the other two as \(F_q(\alpha,0)^2\). Cauchy in the two variables, then Haar invariance under each \(b_i\), bounds any coefficient by the same \(\iint F_q(\alpha,\beta)^2F_q(\alpha,0)^2\le L_0W_q^2\) used in §1. Summing \(q KW_q^2\) over the bank gives \(\ll L_0 K n^4\). Thus one original gap difference \(\Delta j\) or \(\Delta k\) between the matching upper/lower chords, if confined to a physical interval of length \(Q n\), is enough for an \(Ln^5\) full-clone cut. A short total of all four raw gaps is **not** a source of the short two-chord constraint. Neither type of numerical prediction is claimed for an unrestricted positive roster.
