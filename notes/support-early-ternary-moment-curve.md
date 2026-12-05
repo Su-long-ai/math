@@ -48,3 +48,29 @@ The infinity point is nonsingular, and affine singularity occurs exactly when th
 In particular this counts the genuine growing nonpure five-prefix family of [3a8fc49a](https://github.com/Su-long-ai/math/blob/3a8fc49ac4122af2b8f3c58343c3e243edc4db11/notes/support-root-score-three-shift-prime.md), despite its unbounded menu of ternary cube classes: that family belongs to this paid moving-\(H\) singular branch. This is a global counting property of those actual integer families, not a contradiction to their large local multiplicities.
 
 [Exact regression](../experiments/check_support_early_ternary_moment_curve.js): 75 genuine distinct-root nonpure octets on the moving singular chart, and at \(q=197\) one deliberately constructed identically-zero late branch plus 44 ordinary cases, as well as distinct translated two-moment parabolas. The tests do not give early forecasts on a hypothetical excess.
+
+
+## 4. A fixed \(j\) forecast is paid for every non-isotrivial plane direction
+
+In the setting of section 3, suppose an early forecast specifies the direction \(\sigma\) and a field value \(j_0\), and that the actual plane section is smooth of invariant \(j_0\). The plane-cubic discriminant and \(c_4\) give a bounded-degree relation \(F_\sigma(H,S)=0\). It is nonzero whenever the \(j\)-invariant of the two-parameter plane-section family is nonconstant. The following identifies the only isotrivial directions in this family, in characteristic zero or at a good prime \(q>3\).
+
+At an affine critical point of the scalar polynomial on the plane in direction \(\sigma\), the equations are \(3X_i^2+\kappa=\lambda\sigma_i\). First take \(\kappa\ne0\) and \(\lambda=0\). Then \(X_i=\epsilon_i a\), where \(a^2=-\kappa/3\) and the signs are independent. We have \(h=aH_{\epsilon}\) with \(H_\epsilon=\sum_i\sigma_i\epsilon_i\), while the restricted Hessian is nondegenerate exactly when \(D_\epsilon=\sum_i\sigma_i^2\epsilon_i\ne0\). This follows by computing the rank on the kernel of \(\sigma\) of the invertible diagonal Hessian \(\operatorname{diag}(6X_i)\); it is degenerate exactly when \(\sum_i\sigma_i^2/(6X_i)=0\).
+
+If some sign vector has \(H_\epsilon D_\epsilon\ne0\), it gives an ordinary node on a plane with \(h\ne0\), so its infinity is also smooth by section 3. If none does, independence of the Boolean signs gives
+\[
+ \sum_i\sigma_i^3=0,\qquad
+ \sigma_i\sigma_j(\sigma_i+\sigma_j)=0\quad(i\ne j).
+\]
+For nonzero \(\sigma\) in characteristic not two this means a permutation of \((a_0,-a_0,0)\). In that exceptional direction take all signs positive, so \(h=0\) and \(D_\epsilon=2a_0^2\ne0\); the infinity line \(X_i=X_j\) cuts the Fermat cubic transversely, as its binary restriction is \(2X_i^3+X_k^3\). Thus here too there is an actual geometric nodal plane fibre with smooth infinity.
+
+In both cases a plane cubic with an ordinary node has only ordinary nodes as its other possible singularities: it is either irreducible nodal, a line and a conic with transverse intersections, or three nonconcurrent lines. A repeated component, a cusp, a tacnode or three concurrent lines cannot also supply an ordinary node on a plane cubic of degree three. Varying the scalar subtotal \(S\) at this same \(h\) smooths every node to first order (they are affine and the parameter is an added constant), giving a semistable multiplicative genus-one degeneration. Its \(j\) has a pole, so the family is non-isotrivial. This proves the claimed nonvanishing of the early \(j_0\) forecast for every nonzero direction when \(\kappa\ne0\), including isotropic prime-field directions.
+
+For \(\kappa=0\), if all three directional coefficients are nonzero, take geometric \(X_i=\epsilon_i\sqrt{\sigma_i}\), so \(\lambda=3\). Now the restricted Hessian criterion is proportional to \(h=\sum_i\sigma_iX_i\), and at least one sign vector gives \(h\ne0\). The same nodal degeneration proves non-isotriviality. In contrast, if some coefficient \(\sigma_i=0\), the free variable enters only as \(X_i^3\). The smooth plane section has an automorphism of order three multiplying that variable by a primitive cube root of unity, with a fixed point over the algebraic closure on the line \(X_i=0\). Therefore it has \(j=0\). On these pure slopes a forecast \(j_0=0\) is only an identity and gives no price.
+
+For example on a nonpure pair-sum section take \(C_0=S-H^3/4-\kappa H\); the Weierstrass \(j\) is
+\[
+ 1728\frac{4\kappa^3}{4\kappa^3+27C_0^2}.
+\]
+The denominator-zero cut is the already paid singular branch. On an early supplied direction and fixed early value \(j_0\), section 2 therefore gives the usual fifth-scale physical count; it never treats a \(j\)-value forecast computed from the two unread raw targets as early.
+
+[Direction regression](../experiments/check_support_ternary_plane_j_forecast.js) exhausts the sign-cube criterion over four prime fields (3,992 directions, including 96 exceptional slopes) and verifies the pair-sum invariant's range for pure and nonpure examples. The general geometric pole proof is the argument above.
