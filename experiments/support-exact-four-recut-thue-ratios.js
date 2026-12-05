@@ -51,7 +51,7 @@ const cases=[
 console.log(JSON.stringify(cases.map(([xs,p])=>report(xs,p))));
 
 kap=-3n;
-const nonpure=report([6,77,79,17,3,60,90,8],0);
+const nonpure=report([6,77,79,17,3,60,90,8],13883);
 same(nonpure.rp.map(BigInt),[10n,243n],'singular ratio');
 const a=10n,b=243n,x0=1n,v0=-1n;
 same(b*f(3n)-a*f(8n),b*f(x0)-a*f(v0),'singular curve');
@@ -64,3 +64,61 @@ for(const [X,V] of [[6n,17n],[3n,8n]]){
  U[String(X)]=String(D);
 }
 console.log(JSON.stringify({nonpure,U}));
+
+const stock={"a":[[3,60,90,8],[3,10,99,30],[5,57,110,83]],"b":[[6,66,87,11],[11,41,97,33],[13,21,109,71],[15,37,97,25],[18,81,82,51]],"N":180};
+const pe=stock.a.map(r=>r.map(BigInt)), pf=stock.b.map(r=>r.map(BigInt));
+const swap=e=>[e[3],e[2],e[1],e[0]];
+const dplus=(e,g)=>rat(f(g[0])-f(e[0]),f(g[3])-f(e[3]));
+const fp=x=>{x=x<0n?-x:x;const r=new Set();for(let p=2n;p*p<=x;p++)while(x%p===0n){x/=p;if(r.has(p))r.delete(p);else r.add(p);}if(x>1n)r.add(x);return r};
+const xors=(a,b)=>{const v=new Set(a);for(const z of b)if(v.has(z))v.delete(z);else v.add(z);return v};
+const unitbits=r=>xors(fp(r[0]),fp(r[1]));
+let tests={edges:0,twists:0,mobius:0,swaps:0};
+const one=1n;
+for(const [S,T] of [[pe,pf],[pe.map(swap),pf.map(swap)]]){
+ for(const e of S)for(const g of T){report([...e,...g].map(Number),13883);tests.edges++;}
+ for(let i=0;i<S.length;i++)for(let j=0;j<i;j++)for(const g of T){
+   const e1=S[i],e2=S[j],P=f(g[0]),T0=f(g[3]),a1=f(e1[0]),a2=f(e2[0]),b1=f(e1[3]),b2=f(e2[3]);
+   const K=div(dplus(e1,g),dplus(e2,g)),[m,d]=K;
+   if(a1!==a2&&b1!==b2&&m!==d){
+     const C=(d-m)*T0-d*b2+m*b1, N=(d*a1-m*a2)*T0-d*a1*b2+m*a2*b1;
+     const R=(d-m)*(-d*a1*b2+m*a2*b1)-(-d*b2+m*b1)*(d*a1-m*a2);
+     if(!C||P*C!==N||R%C)throw Error('relative denominator');
+     tests.mobius++;
+   }
+   const [Z,z1,z2]=b1!==b2?[g[3],e1[3],e2[3]]:[g[0],e1[0],e2[0]];
+   if(b1===b2)tests.swaps++;
+   const A=f(Z)-f(z1),B=f(Z)-f(z2),ctl=rat(A,B);
+   const d2=fp(A),ctl2=unitbits(ctl);for(const pr of d2)if(!ctl2.has(pr)&&(f(z1)-f(z2))%pr!==0n)throw Error('twist support');
+   const alpha=(A<0n?-one:one)*[...d2].reduce((s,z)=>s*z,one),D=A/alpha;
+   let w=0n;while(w*w<D)w++;
+   if(w*w!==D)throw Error('square part');
+   const TX=alpha*Z,TY=alpha**2n*w;
+   if(TY*TY!==TX**3n+alpha**2n*kap*TX-alpha**3n*f(z1)||f(z1)===0n||-4n*kap**3n-27n*f(z1)**2n===0n)throw Error('elliptic twist');
+   tests.twists++;
+ }
+}
+const K=pe.map(e=>pf.map(g=>dplus(e,g))),bits=K.map(row=>row.map(unitbits));
+const ps=[...new Set(bits.flat().flatMap(s=>[...s]))],lookup=new Map(ps.map((p,i)=>[p,1n<<BigInt(i)]));
+const masks=bits.map(R=>R.map(S=>[...S].reduce((u,z)=>u^lookup.get(z),0n)));
+const basis=new Map(), compact=masks.map(R=>R.map(m=>{let sig=0;
+ while(m){const high=m.toString(2).length-1;if(basis.has(high)){const [old,j]=basis.get(high);m^=old;sig^=j;}
+ else {const j=1<<basis.size;basis.set(high,[m,j]);sig^=j;break;}}
+ return sig;
+}));
+const pweight=[1,2,3],qweight=[3,1,4,1,5]; // exact arbitrary positive comparable regression weights
+const staticSign=(i,j)=>1-2*((i+j*j+i*j)%2);
+let proj=0,checks=0;
+for(let i=0;i<pe.length;i++)for(let ii=0;ii<pe.length;ii++)for(let j=0;j<pf.length;j++)for(let jj=0;jj<pf.length;jj++){
+ const v=div(mul(K[i][j],K[ii][jj]),mul(K[ii][j],K[i][jj])), direct=!unitbits(v).size;
+ if(direct!==(0===(compact[i][j]^compact[ii][jj]^compact[ii][j]^compact[i][jj])))throw Error('Haar valuation projector');
+ if(direct)proj+=pweight[i]*pweight[ii]*qweight[j]*qweight[jj]*staticSign(i,j)*staticSign(ii,jj)*staticSign(ii,j)*staticSign(i,jj);
+ checks++;
+}
+const sign=m=>{let s=1;while(m){s=-s;m&=m-1;}return s;};
+let haar=0;
+for(let χ=0;χ<1<<basis.size;χ++)for(let i=0;i<pe.length;i++)for(let ii=0;ii<pe.length;ii++){
+ let g=0;for(let j=0;j<pf.length;j++)g+=qweight[j]*staticSign(i,j)*staticSign(ii,j)*sign(χ&(compact[i][j]^compact[ii][j]));
+ haar+=pweight[i]*pweight[ii]*g*g;
+}
+if(haar!==proj*(1<<basis.size))throw Error('weighted S4 comparison');
+console.log(JSON.stringify({panel:tests,checks,haarRank:basis.size,fixedWeightProjector:proj}));

@@ -62,6 +62,60 @@ Relatively prime \(s,\ell\) imply \(D\mid 27a^2b^2(b x_0^3-a v_0^3)\), a fixed n
 
 ## 5. Regression and missing bridge
 
-[Exact BigInt regression](../experiments/support-exact-four-recut-thue-ratios.js) recomputes the checkerboards from the actual four faces, not from ratios alone. It checks a nonhomogeneous pure old fixture \((t,p)=(-43992485,30029)\), the homogeneous pure fixture \((x,y,u,v;X,Y,U,V)=(1,11,67,2;3,40,62,6)\), \((t,p)=(-302085,137)\) and \(r_+=1/8\), including all native face units in both. It also tests the two \(-1\) ratios on a true eight-private pure equal-level octet and the nonpure singular identity on \(\kappa=-3\), real \(t=-944044\), fixed \(r_+=10/243\). Only the first two examples are claimed to carry the stated old mark and full native units.
+[Exact BigInt regression](../experiments/support-exact-four-recut-thue-ratios.js) recomputes the checkerboards from the actual four faces, not from ratios alone. It checks a nonhomogeneous pure old fixture \((t,p)=(-43992485,30029)\), the homogeneous pure fixture \((x,y,u,v;X,Y,U,V)=(1,11,67,2;3,40,62,6)\), \((t,p)=(-302085,137)\) and \(r_+=1/8\), including all native face units in both. It also tests the two \(-1\) ratios on a true eight-private pure equal-level octet and the nonpure singular identity on \(\kappa=-3\), real \(t=-944044\), fixed \(r_+=10/243\). The nonpure example also carries the actual old prime (p=13883) and passes all same native face checks; the double (-1) example has no asserted old mark.
 
 A residue of a true ratio at one old \(p\mid t\) does **not** specify its exact rational value. The distinct genuine fresh primes attached to other moment projections likewise do not price the exact score-ratio menu in (2), without an independently verified way to preserve both ratios on those same rows. The arbitrary-set \(n^5\) theorem remains open.
+
+
+## 6. Full unprojected exact relative receiver for any \(\kappa\)
+
+Fix two source rows \(E_1,E_2\). Write \(a_i=f(x_i)\), \(b_i=f(v_i)\), \(P=f(X)\), \(\tau=f(V)\). Away from the original cross-score zeros, let
+\[
+ K(F)=\frac{r_+(E_1,F)}{r_+(E_2,F)}
+     =\frac{(P-a_1)(\tau-b_2)}{(P-a_2)(\tau-b_1)} .
+\]
+For distinct \(a_1,a_2\) and distinct \(b_1,b_2\), prescribing exact \(K\ne1\) makes \(P=(A\tau+B)/(C\tau+D)\) with \(C\ne0\) and \(AD-BC\ne0\) (the determinant is a nonzero multiple of \(K(a_1-a_2)(b_1-b_2)\)). At a true hit the denominator cannot vanish. Use integer cleared coefficients, of polynomial height whenever the supplied exact \(K\) has any actual hit. Since \(P,\tau\) are integers,
+\[
+                         C\tau+D\mid BC-AD .
+\]
+This is \(L\) integer \(\tau\)'s and then \(L\) whole actual targets including their exact negative complements. \(K=1\) describes the affine line through the two original positive score points, with neither coordinate constant and with rooted count \(Ln\) (pure nonhomogeneous line \(L\) by §2). If just one source head is shared, \(K\) is a nonconstant fractional linear function of the other target head score and each value costs \(Ln\) (choose the remaining true head). If both heads are shared there are only \(L\) such \(E_2\)'s per \(E_1\) from the true negative complement; \(K=1\) identically for these sources. This elementary exact guard does not use any projected \(z\), arithmetic of \(p\mid t\), or main term inside an arbitrary subset.
+
+## 7. Fixed quartic rational Haar on the same literal four-recut compound
+
+Now put \(J(E,F)=r_+(E,F)^2\), the exact gauge-removed four-word label of §1. Keep any actual original fixed \(t,p\) rosters, the old \(p\)-units if relevant, and the actual row weights \(s_E,w_F\ge0\). Let \(B=\sum_E s_E,\ C=\sum_F w_F\) and \(s_*=\max s_E,\ w_*=\max w_F\). There are **no** supplied \(z\)'s, no change of pairings beyond the four actual named recuts, and no conditioned edge weights. Write \(\chi:\mathbb Q^\times\longrightarrow\boldsymbol\mu_4\) for Haar characters, sampled independently on rational primes, and an independent sign on \(-1\). For any **fixed** \(m(E,F)\) of magnitude at most one, including a fixed actual native additive factor, or any fixed edge mask zero outside the charts, set
+\[
+         T_{\chi}(E,F)=\sqrt{s_Ew_F}\,m(E,F)\chi(J(E,F)).
+\]
+Then
+\[
+  \boxed{\quad
+   \mathbb E_\chi\|T_\chi\|_{S_4}^4
+      \ll L \bigl(B^2 C\,n w_*+B s_* C^2\bigr).
+  \quad} \tag{3}
+\]
+If each set has \(U\ge n^{1+\delta}\) genuine comparable rows, dividing by \(B^2C^2\) gives \(Ln/U\), with no exponent loss from a finite measuring prime. The same result holds for \(J=r_-^2\) by exchanging the two sign-pairs. The actual **quadratic** rational character on \(J\) is identically \(1\) because \(J\) is a square. The proof uses the nontrivial quadratic part of the quartic character on an exact square; any Haar order divisible by four likewise suffices by inclusion of power subgroups.
+
+To see (3), Haar on the four word factors keeps exactly those literal relative rectangles with
+\[
+        (K(F)/K(F_0))^2\in(\mathbb Q^\times)^4.
+\]
+This says \(K(F)/K(F_0)\) is a square **up to sign**, not necessarily a rational square. For fixed \(E_1,E_2,F_0\), suppose \(b_1\ne b_2\), and expose only the actual \(X\) in \(F\), at cost \(n\). On the original all-cross-score nonzero chart, (signed) squareclass of
+\[
+                 \frac{f(V)-b_2}{f(V)-b_1}
+\]
+is one of at most two prescribed signed classes by the \(K\) equation. The class may depend on \(E_1,E_2,F_0,X\), but not on the unread \(V,Y,U\). Its representative has polynomial height from the actual revealed scores. If \(b_1=b_2\) but \(a_1\ne a_2\), instead expose the actual \(V\) and work with \(X\). The cousin observable \(r_-\) exposes one of the actual negative sign-pair roots and reads the other in exactly the same fashion.
+
+For either ordering write \(b,b'\) for the two known distinct scores in the unread slot, \(b=f(v_b)\) one of them, and \(x_{\rm unk}\) its actual target. Choose which factor becomes numerator by inverting the norm class if necessary. The two integer values \(f(x_{\rm unk})-b\), \(f(x_{\rm unk})-b'\) have gcd dividing the nonzero integer \(b-b'\). If their quotient has prescribed squareclass \(c\), the signed squarefree factor \(\alpha\) of the numerator is supported on prime factors of \(c\) and \(b-b'\): away from these primes the two values cannot both have positive valuation and their difference of valuations is even. The total product of allowed primes has polynomial height; there are only \(L\) possible \(\alpha\)'s. For each,
+\[
+    f(x_{\rm unk})-b=\alpha W^2,\qquad
+    Y^2=X^3+\alpha^2\kappa X-\alpha^3 b,\quad
+    X=\alpha x_{\rm unk},\quad Y=\alpha^2 W .
+\]
+The latter has the rational \(2\)-torsion point \((\alpha v_b,0)\) and is nonsingular if \(4\kappa^3+27b^2\ne0\). On the strict \(f>0\) tail there is at most **one** positive \(b\) violating this, so two distinct known scores can always furnish a nonsingular numerator. No original weighted source or target dyad is deleted. All point and coefficient heights are polynomial in \(M\); take a sufficiently large fixed power of \(M\) as the height bound in [Naccarato, arXiv:2105.04032v1, Theorem 1.1](https://arxiv.org/pdf/2105.04032v1#page=2), clearing any implied threshold from the theorem. It gives \(L\) rational points, uniformly. The exact opposite pair has its nonzero prescribed sum from the original \(t\), hence \(L\) possibilities. Thus there are at most \(Ln\) actual \(F\)'s for any such prescribed relative rational quartic class.
+
+For the source pairs matching **both** actual positive score heads, the exact opposite pair gives only \(L\) such \(E_2\)'s per \(E_1\). Bounding the four fixed decorations in absolute value in the expanded Schatten trace, the distinct-head case costs \(B^2 C \cdot Ln w_*\) and the two-head diagonal \(B Ls_* C^2\), proving (3). Repeated source or target tags are allowed if they have only the original subpower multiplicity. A bounded test may depend on the revealed rational character if it has rank \(D\): weighted Hilbert–Schmidt norm is at most \(\sqrt{BC}\), so Schatten duality gives normalized mean correlation at most \(D^{1/4}\) times the normalized right side of (3) to power \(1/4\). This does not allow the fixed phase or the underlying physical rows in (3) to be chosen after seeing the character.
+
+**A separate pure low order.** For \(\kappa=0\) the same argument works for Haar order three: the square on \(J\) is coprime to three, the same gcd support gives \(x_{\rm unk}^3-b=\alpha W^3\) with \(L\) signed cube-free \(\alpha\)'s, and \(b>0\) makes this an Evertse binomial with nonzero RHS. This is not a nonsingular general-cubic \(\kappa\ne0\) claim for order three.
+
+The expanded regression uses a genuine nonpure \(3\times5\) panel at \(t=-944044,p=13883,\kappa=-3\), in both positive/head orders, with all thirty exact old crossing edges checked in their four constituent recuts. It checks the actual Möbius divisibilities, squarefree support, twist points and both one-shared-head orders, then compares all 225 weighted rectangle projections with exact Haar integration on the rank-15 parity span. Weights in this finite arithmetic check are explicit positive comparable integers with a fixed sign decoration; the proof of (3) uses the original given weights, not these numerical ones. The [full unreversed rational quadratic theorem](support-single-full-word-rational-haar-fans.md) treats a different, harder kernel and is not deduced here. In particular (3) is **not** an upper at any prescribed nonprincipal old \(\chi_p\), and does not infer positive signed coherence at the old measuring prime.
+
