@@ -1,0 +1,58 @@
+# Literal B09 additive horizontal mixing at one typical common prime
+
+This is an original-weight signed receiver for the **literal** \(H\) in [the exact horizontal D-recut](https://github.com/Su-long-ai/math/blob/8d4131d2aa7a6bb4da8e1e2f5550d404af3af2b9/notes/support-native-exact-H-recut.md), not a surrogate cofactor, fixed guessed support curve, or an ambient graph average. The one physical source completion from [native conditional cut words](https://github.com/Su-long-ai/math/blob/44eb475cd1ee7f0aaf33ef89343bba5196b3ec07/notes/support-native-raw-cut-weighted-shifts.md) applies because the recut has a private simple pole whose exact numerator cannot vanish at genuine distinct roots.
+
+Assume \(T\ge n^{5+\delta}\), \(M\le n^C\), in the fixed \(f=x^3+\kappa x\) chart of the original scalar equation. At almost all primes \(q\asymp n^{1+\mu}\) in a single broad bank, for fixed sufficiently small \(\mu>0\), the conclusions below hold with a uniform \(O(Tn^{-c})\) signed error.
+* The true \(H\) has power-small nonprincipal additive Fourier modes on the unchanged original scalar count at this same \(q\), including on restrictions by subpower-size native information described below.
+* The four **explicit \(D\)-recut matching variations** \(H_{ij}\) at this same \(q\) are jointly Fourier-uniform on the three-dimensional subspace \(H_{11}+H_{22}=H_{12}+H_{21}\), in the sense that all its nonprincipal modes have this error. There is no independence statement with a different choice of recuts that changes \(D\). Conditional on original \(D\) and either entire actual quartet of this recut, its remaining two variables have the corresponding conditional Fourier law. A mode supported on the known quartet is intentionally not declared conditional noise.
+* One may insert any bounded Boolean or complex weight on the eight **actual** raw residues modulo any fixed \(m=n^{o(1)}\), e.g. simultaneous true small-old-prime sign, carry or unit masks. The absolute error is \(O(m^5Tn^{-c})\). For the particular fixed congruence \(t=t_0\bmod m\) on the original old **integer** four-root defect \(t\), the error is \(O(Tn^{-c})\) with no \(m^5\) loss, even at a much larger \(m\). A fixed exact \(t=t_0\) follows using a modulus greater than the integer height.
+
+These are coherent fresh-measurement signed uppers, with a literal old mask allowed of the stated type. They are **not** a relative saving on all individual old levels or on a native subset with only \(T/q\) mass. Nor do they use a varying old divisor of \(t\) as the actual measuring prime. No positive supplier above these error thresholds at the nominated nonprincipal phase is asserted.
+
+## 1. Four true matchings in one exact original product
+
+Regroup the original octet into the two actual side tuples \(R=(a,b,c,d)\) and \(S=(a',b',c',d')\) of the \(D\)-recut, where the true common level is
+\[
+ D(R)=f(a)-f(b)-f(c)+f(d)=D(S).
+\]
+The unsubselected scalar count is **exactly** \(\sum_D A_D^2\) in these labels, since each physical original octet corresponds to one pair in the actual \(D\)-product. On each side both plus-to-minus recuts, \((a,b;c,d)\) and \((a,c;b,d)\), preserve \(D\). Their two gap differences both equal \(h_R=a+d-b-c\). The local ratio vector on \(R\) is therefore
+\[
+       \alpha_1(R)=D(c-d)/h_R,\qquad
+       \alpha_2(R)=D(b-d)/h_R .
+\]
+Define the same expressions on \(S\). The four true \(H\)'s from combining the two legitimate matchings on each side satisfy
+\[
+       H_{ij}=D+\alpha_i(R)+\alpha_j(S).
+\]
+This is the literal old formula \((g-g')\Delta(jk)/(\Delta j\Delta k)\): expand \(\Delta(jk)\), or check it separately for each pair of choice indices. The real zero denominators \(h_R h_S=0\) cost \(Ln^5\) on actual distinct records by one independent raw linear equation (fix five, read one affected raw root, and solve the remaining true nonzero score pair). Nonexact bad denominator residues each name \(O_C(1)\) broad primes per actual record. The same initial rootwise, repeat and nonzero-score masks as before are applied. Any cross-side repeat removed for interpretation at the end is not considered a product mask in the moment.
+
+## 2. A globally paid private pole in a true one-variable completion
+
+Choose \(a\) as the first half's only source role, and \(b,c,d\) as the three testers, all of whose positions are **actual**. Hold their exact cubic sum \(S_0=-f(b)-f(c)+f(d)\) while \(a\) varies. Its fourth-root score is exactly \(D=f(a)+S_0\). Both rational tests \(\alpha_i\) have the same simple-pole location \(a=r=b+c-d\). For a nonzero fixed pair of field coefficients \(\boldsymbol\lambda=(\lambda_1,\lambda_2)\) the pole residue of \(\boldsymbol\lambda\cdot\boldsymbol\alpha(R)\) is
+\[
+  [\lambda_1(c-d)+\lambda_2(b-d)]\,[f(r)+S_0],
+  \qquad
+  f(r)+S_0=3(b+c)(b-d)(c-d).
+\]
+The last factor is nonzero on the one-sign distinct-root chart. Its nonexact vanishing modulo a measuring prime costs a bounded number of prime names per actual tester. The location list has exact \(O(L)\) preimages at fixed \(S_0\): \(r\) is the negative native signed **ordinary** sum of the three testers, so use the factorization of the three pair sums at known cubic and ordinary sum from the [raw-shift theorem, §1](https://github.com/Su-long-ai/math/blob/44eb475cd1ee7f0aaf33ef89343bba5196b3ec07/notes/support-native-raw-cut-weighted-shifts.md). Given one actual tester, every nonidentical integer location in that same \(S_0\)-roster names \(O_C(1)\) primes of collision, and the roster has \(Ln\) actual triples. Thus the formerly nonexact aliases can be deleted in original weighted average at almost all \(q\gg n\); surviving location conflicts have degree \(O(L)\).
+
+The remaining linear pole residue can vanish in the field for some choices of coefficients. Its true uniform trim is a separate global argument. Attach to each actual original record the **rational projective direction** \([c-d:b-d]\) of its physical tester. Any supplied exact projective direction has \(O(Ln^5)\) records: it supplies an independent raw linear equation in its three fixed tester positions, so fixing five slots reads one raw root and leaves the two-root exact signed score. The two entries are nonzero (genuine distinct endpoints). For two records with different directions, every modular coincidence names a prime divisor of the nonzero cross determinant of polynomial height. If \(J_q\) denotes the maximum true mass of any one projective residue direction (discard cells with undefined positions), then the original pair histogram gives
+\[
+ \sum_{q} J_q^2\ \ll_C\ T^2 + (\#\text{primes})\,Ln^5\,T.
+\]
+Divide through by the broad prime count and use \(T\ge n^{5+\delta}\). At almost all primes, \(J_q\le Tn^{-c_0}\), simultaneously for **every** direction and every nonzero coefficient pair. The vanishing of \(\lambda_1(c-d)+\lambda_2(b-d)\) is exactly one residue direction. The resulting deletion is tester-only and costs this actual power-small mass even though the coefficients may be chosen after seeing the common \(q\).
+
+## 3. Same original weights in the signed estimate and its scope
+
+For a surviving isolated tester in the fixed \(2k\)-th power expansion, the additive rational sum on the one complete field source coordinate has a private genuine simple pole. No other tester shares it. Its Artin–Schreier character is geometrically nontrivial and the conductor is bounded in terms of \(k\) (polynomial parts of degree at most two); [Weil/GOS](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/) yields \(O_k(\sqrt q)\) before normalization, uniformly in the nonzero field mode. At an ordinary excluded pole take the kernel zero, and bound its removed actual count as before. A conflict-free monochromatic term without a singleton costs \(O_k((L/R(S_0))^k)\) in the usual normalized tester moment, just as the cut-word proof; the actual source lift in the \(D\)-dyad \(B\le A_D<2B\) is still \(2B\). In particular the \(E_6\)-weighted low-source cut remains \((E_6 D_0 nT_B)^{1/2}\) with \(D_0=\sqrt q\,n^\sigma\) (this \(D_0\) is a threshold, not the physical \(D\)). The unchanged high-source moment cost is \(q B/U\) times \((L/R)^k+q^{-1/2}\). All true dyads thus sum to
+\[
+       \sum_D A_D\Big|\sum_{R\in\mathcal A_D} e_q(\boldsymbol\lambda\cdot\boldsymbol\alpha(R))\Big|
+                      \ll Tn^{-c}.
+\]
+As in the parent result, the \(\ell^1\)-in-\(D\) bound follows using the allowed weight \(\operatorname{sgn}\) of the conditional sum; **at fixed \(S_0\), \(D=f(a)+S_0\) is source data**. The same argument accepts arbitrary bounded, separate tester or source weights in the \(3+5\) product, and in particular arbitrary weights on \(D\) and the complete opposite actual quartet. No bound is asserted with arbitrary weights on the active half's three unknown roots coupled to the opposite half.
+
+For a \(2\times2\) matrix of dual coefficients of \(H_{ij}\) take its row sums \(\lambda_i\) and column sums \(\nu_j\). Their combined phase is \((\sum_{ij}\xi_{ij})D+\boldsymbol\lambda\cdot\boldsymbol\alpha(R)+\boldsymbol\nu\cdot\boldsymbol\alpha(S)\). If the row sums are nonzero apply the above using source \(a\); otherwise if column sums are nonzero use the opposite singleton. The sole trivial directions are all row and column sums zero, exactly the annihilator of the stated real additive rectangle constraint. This gives full joint **Fourier** smallness with weights on \(D\) alone; it also gives conditional two-coordinate smallness with the complete inactive quartet known. For example at known actual \(D,S\) and a fixed column \(j\), any pair of forecast values in \(\mathbb F_q^2\) for \((H_{1j},H_{2j})\) has original mass at most \(T(q^{-2}+O(n^{-c}))\) even when the forecasts are arbitrary functions of \(D,S\).
+
+For weights depending on all eight original raw residues modulo a fixed \(m\), freeze the residues of the **five** real source roots at that \(m\) (at most \(m^5\) choices). Each of the remaining weighted tests becomes a bounded weight on the actual tester triple, with a separate source cell indicator. The high-moment result accepts precisely these two separate weights. Summing absolute errors costs at most \(m^5\), without renormalizing into artificially rich source cells. This proves the small, actual old mask assertion. For a fixed weight \(1_{t=t_0\bmod m}\), use its finite Fourier expansion of \(\ell^1\) norm 1: in the initial native matching the **old integer** \(t=g'_R-g'_S\), where \(g'_R=f(c)-f(d)\) uses only the chosen testers and \(g'_S\) uses only the opposite true quartet. Each exponential coefficient in this expansion is therefore two separate allowed weights. When applying the estimate on the other half use the exchanged roles, with the old second chord still wholly tester-only. The norm-one expansion also works for an exact singleton \(t_0\), or one may integrate over its real additive character. It does not give norm one to an arbitrary naming rule depending on all \(t\)'s.
+
+The [finite independent regression](../experiments/check_support_literal_horizontal_one_source.js) verifies 220,320 physical pole identities, 8,048 genuinely eight-distinct exact recut examples and 32,192 literal \(H\) matching identities, including the old second-chord \(t\) factorization. It checks genuine integer algebra and provenance; the asymptotic signed estimate uses the private-pole completion and exact weighted budget above. In particular novelty here is the uniform **unmasked literal fresh-prime \(H\) Fourier upper** and its stated same-stock masks, not any claim that the existing positive horizontal-mark lower exceeds its uniform background at the same measurement.
