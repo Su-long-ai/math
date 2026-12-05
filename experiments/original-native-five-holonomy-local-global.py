@@ -43,3 +43,17 @@ for i,q1 in enumerate(ps):
  assert [abs(val(v,q1)) for v in om]==[int(i==j) for j in range(5)]
 assert F!=G and all((y-z)%m==0 for y,z in zip(F,G))
 print("Five positive primitive holonomies all congruent to 1 modulo 49, and true nonzero additive curl congruent to 0 modulo 49 at 7|126. Incoming residue 5; exact-distinct target rows share their native types, permitted at high precision.")
+
+# Genuine nontrivial index: at 7 the cube subgroup is {1,-1}; the last
+# observable is -1 rather than 1. Here all whole native row types differ.
+E,R,F,G=(81,155,73,153),(171,77,196,144),(84,76,161,159),(217,219,105,113)
+assert len(set(E+R+F+G))==16 and all(score(x)==t for x in (E,R,F,G))
+assert len({tuple(sorted(y%p for y in x)) for x in (E,R,F,G)})==4
+a,b,c,d=(pack(e,tr(f1)) for e,f1 in ((E,F),(E,G),(R,F),(R,G)))
+curl=a[0]-b[0]-c[0]+d[0]
+assert curl==Q(602126336,57) and curl.numerator%p==0 and residue(a[0]-c[0],p)!=0
+om=[x*w/y/z for x,y,z,w in zip(a,b,c,d)]
+assert all(v>0 and v!=1 for v in om)
+assert tuple(residue(v,p) for v in om)==(1,1,1,1,6)
+assert {pow(x,3,p) for x in range(1,p)}=={1,6}
+print("A separate native-diagonal-free circuit: four residues +1 and the fifth -1, all proper cube-subgroup units at 7.")
