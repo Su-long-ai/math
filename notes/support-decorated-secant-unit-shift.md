@@ -1,0 +1,89 @@
+# Original B09 decorations do not repair typical centered unit-shift transfer
+
+This strengthens [the plain true unit-shift variance theorem](support-native-projector-unit-shift-variance.md). It now allows an arbitrary complex decoration on the actual original two-row term, including a genuinely typed old B09 scalar phase, or an arbitrary fixed physical pair mask. The decoration must be fixed before the new common projection label and shift, not separately designed after their choice. All old modes, outside records, charts, and original weights remain where they originally were.
+
+At a true common nonzero \(t\)-roster with \(U\ge n^{1+\delta_0}\) and comparable genuine weights \(b_E\), use the original near-full individual q-eligibility and \(q\asymp P\asymp U n^{-\eta}\), \(0<\eta<\delta_0\). Write \(B=\sum_E b_E\). As in the previous theorem \(Z_E=(d_E,\rho_E)\), \(V(E,F)=Z_E-Z_F=(S,R)\) are the exact physical row and difference data, and \(\pi_\lambda(S,R)=R+\lambda S\) over each field. Write \(E_q(Z),E_q(V)\) for their *positive* native two-dimensional point energies. The actual arithmetic estimates of that theorem give
+\[
+ \sum_q E_q(Z)\ll L B^2n^{-\gamma},\qquad
+ \sum_q E_q(V)\ll L B^4n^{-\gamma}.
+ \tag{1}
+\]
+By their proof they need no extra pair-level prediction.
+
+For each \(q\) take any bounded decoration \(M_q(E,F)\), \(|M_q|\le1\), on the actual row pairs. It may include q-dependent old labels or the literal older additive–Mellin mode on its correctly typed conditions; it cannot be chosen after the new \(\lambda,a\). Define
+\[
+ C_q^M(u;\lambda)=
+ \sum_{\substack{E,F\ {\rm eligible}\ q\\\pi_\lambda(V(E,F))=u}}
+     b_Eb_F M_q(E,F),\qquad
+ T_q^M=\sum_{E,F\ {\rm eligible}\ q}b_Eb_F M_q(E,F).
+\]
+In particular \(T_q^M\) is independent of \(\lambda\). The original scalar weights have not been normalized again.
+
+## 1. The decorated zero-projection has the same principal baseline, after centering
+
+Write
+\[
+ D_q^M(\lambda)= C_q^M(0;\lambda)-T_q^M/q .
+\]
+This is generally complex, not a positive variance. For a pair with \(S\ne0\bmod q\), its centered indicator has mean **exactly zero** over \(\lambda\bmod q\), whether or not its original phase is oscillatory. When \(S=0\bmod q\), its mean is \(1_{R=0}-1/q\), so
+\[
+ |\mathbb E_{\lambda\bmod q}D_q^M(\lambda)|\le E_q(Z)+E_q(d)/q .
+ \tag{2}
+\]
+The latter \(E_q(d)\) is the ordinary one-coordinate positive row energy. Its exact \(d\)-equal sector has at most \(O(LnU)\) true pairs, by the fixed \(d,t\) receiver. Every other pair has only \(O(1)\) bank names for its nonzero ordinary difference. Hence, without imposing any signed mask,
+\[
+ \sum_q E_q(d)/q \ll L B^2(n/U+1/P).
+ \tag{3}
+\]
+Let \(\Delta_q(\lambda)=C_q^1(0;\lambda)-B_q^2/q\ge0\), \(B_q\) the original eligible total. Then
+\[
+ |D_q^M(\lambda)|\le 2B^2/q+\Delta_q(\lambda),\qquad
+ \Delta_q(\lambda)^2\le B^2\Delta_q(\lambda).
+\]
+The positive \(\lambda\) average of \(\Delta_q\) is at most \(E_q(Z)\), so
+\[
+ \sum_q\mathbb E_{\lambda\bmod q}|D_q^M(\lambda)|^2
+ \ll B^4/P+B^2\sum_q E_q(Z).
+ \tag{4}
+\]
+With independent uniform \(\lambda_q\), (2)–(4) give a power-saving mean square for \(\sum_q D_q^M(\lambda_q)\): sum the variances, and square the sum of the means. The same holds with the **single common** integer \(\lambda\) uniformly sampled from a polynomially long interval (also beyond the degree-fixed separation bound if desired). Only two-prime expectations occur in that calculation; CRT compares them to independence with total \(O(P^4B^4/H_\lambda)\) error for interval length \(H_\lambda\). Taking \(H_\lambda\gg n^{12}\) suffices. There is no assumption of full joint independence of the labels.
+
+## 2. The decorated full shifted phase also has small mean square
+
+For any prescribed nonprincipal \(\chi_q\), extended by zero, put
+\[
+ S_q^M(\lambda,a)=\sum_u C_q^M(u;\lambda)\chi_q(a+u),\qquad
+ Y_q^M(\lambda,a)=\overline{\chi_q(a)} S_q^M(\lambda,a).
+\]
+The exact \(a\bmod q\) mean of \(Y\) is \(D_q^M(\lambda)\). Moreover the Gauss-correlation identity remains valid for complex weights:
+\[
+ \mathbb E_a|S_q^M(\lambda,a)|^2
+ =\sum_u |C_q^M(u;\lambda)|^2-|T_q^M|^2/q.
+ \tag{5}
+\]
+**Keep the subtracted term before averaging \(\lambda\).** Dropping it and bounding the coefficients in absolute value before projection would leave an undiminished bank baseline \(B^4\sum 1/q\).
+
+To check the exact next step, write \(w_q(v)=\sum_{(E,F):V\equiv v} b_Eb_F M_q(E,F)\) on the actual two-dimensional cloud. A distinct pair of points with different first coordinates agrees under \(\pi_\lambda\) for exactly one \(\lambda\); a distinct pair with the same first coordinate never agrees; coincident points always agree. Applying this with the complex conjugate products in (5) gives the exact equation
+\[
+ \mathbb E_{\lambda,a}|S_q^M(\lambda,a)|^2
+ = \sum_v |w_q(v)|^2
+    -\frac1q\sum_s\left|\sum_{v:v_1=s}w_q(v)\right|^2
+ \le E_q(V).
+ \tag{6}
+\]
+Thus this inequality is monotone in the **original** positive two-dimensional difference weights, despite signed and nonseparable \(M_q\), because the baseline was canceled before taking absolute values. Importantly (5)–(6) are uniform over all nonprincipal shift-characters fixed before \(a\).
+
+Condition on \(\lambda\). For independent shifts at distinct primes, the variance of \(\sum_qY_q^M\) is the sum of the conditional variances, bounded by \(\sum_q \mathbb E_a|S_q^M|^2\). The conditional mean is precisely the centered sum from §1. Averaging \(\lambda\) now gives, for an exponent \(c>0\) depending only on the original margins,
+\[
+ \left\|\sum_qY_q^M(\lambda,a)\right\|_{L^2_{\lambda,a}}
+ \ll L B^2 n^{-c}.                                             \tag{7}
+\]
+Both \(\lambda\) and \(a\) here can each be a **single common integer** independently sampled from polynomially long intervals. For \(a\) use the same pairwise CRT error \(O(P^4B^4/H_a)\) conditional on \(\lambda\); for the remaining \(\lambda\) variance use §1 and (6). No giant CRT product is needed. All errors in (7) are uniform in the prescribed old B09 decorations. Different original rosters may reuse the same primes; Minkowski permits the same two common integers across the whole stack, with right side \(L n^{-c}\sum_t B_t^2\). This assertion is for any fixed family of old decorations, not for the mode-dependent supremum over all such families.
+
+## 3. Consequence, and the precise remaining adaptivity
+
+At all these polynomial-height \(\lambda\)'s the original (undecorated) positive projector still has its legitimate scalar supply \( \sum_q C_q^1(0;\lambda)\gg B^2/L\) by actual rowwise eligibility and Cauchy over the genuine bank; it retains the earlier original vertical/private payments. Therefore typical common \(\lambda,a\) cannot turn it into a comparably large centered unit mode even after multiplying by a prescribed original B09 phase. This is a real weighted same-source obstruction, not a completion or an \(a=0\) phase trick.
+
+One can also allow a common post-combination of \(n^{o(1)}\) predeclared decoration families with bounded coefficients depending on the sampled \((\lambda,a)\), **provided those coefficients are common across the whole summed bank for each family**: apply the triangle inequality in \(L^2\) to (7). Unrelated prime-by-prime adaptive coefficients are not covered; they can change the pointwise mean in (2). A genuinely \(\lambda\)-dependent physical kernel evaluated at its own zero-projection slope, a specifically engineered exceptional common shift, or a different old-B09 operator placement may still have true additional information. No claim about individual shifts, arbitrary adaptive mode choices, or the main scalar estimate follows.
+
+[Exact finite regression](../experiments/support-decorated-secant-unit-shift.js) uses the genuine nonpure \(t=793520\) integer roster and the same four authentic signed-isolation masks as the plain version. With nonseparable signed native moment decorations (not asserted to be B09 on those example primes), all 849,052 sectors verify the weighted centered synthesis, both one-dimensional shift and two-dimensional complex-algebra averaging identities in their signed specialization, and the exact literal denominator divisibility. The arithmetic claims in (1) are separately proved in the preceding note.
