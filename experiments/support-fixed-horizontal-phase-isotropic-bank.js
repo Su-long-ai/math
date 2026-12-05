@@ -50,3 +50,45 @@ for (const p of [5n, 7n, 11n]) {
 }
 assert.deepEqual(counts, [1280, 11552, 107520, 107520, 931680]);
 console.log(JSON.stringify({ cases: counts.reduce((a, b) => a + b), counts, q: Number(q), h0: Number(h0), lambda: Number(lambda) }));
+
+const R = [
+  [1n, 9n, 25n, 26n], [82n, 76n, 193n, 192n],
+  [83n, 85n, 42n, 49n], [187n, 223n, 142n, 195n]
+];
+const Q = (x, y) => x*x + x*y + y*y;
+const phi = ([x, y], [u, v], p) => m(
+  (f(u)-f(x)) * ((x-y)*Q(u,v)-(u-v)*Q(x,y)) *
+  inv((u-x)*Q(v,y)-(v-y)*Q(u,x), p), p);
+const vs = [];
+assert.equal(new Set(R.flat()).size, 16);
+for (const x of [1n,-1n]) for (const y of R.flat()) {
+  assert.notEqual(m(x*y,1223n), 0n);
+  assert.notEqual(m(x*f(y),1223n), 0n);
+}
+assert.equal(new Set(R.flat().flatMap(y => [m(y,1223n), m(-y,1223n)])).size, 32);
+assert.equal(new Set(R.flat().flatMap(y => [m(f(y),1223n), m(-f(y),1223n)])).size, 32);
+for (const [e, i, p] of [[0,2,11n],[0,3,11n],[1,2,11n],[1,3,11n],
+                         [0,2,1223n],[0,3,1223n],[1,2,1223n],[1,3,1223n]]) {
+  const [j,k,g,t]=z(R[e]), [r,s,G,T]=z(R[i]);
+  assert.equal(t,1223n); assert.equal(t,T);
+  if (p===11n) {
+    assert.equal(m(t,p),2n);
+    for(const [J,K,g0] of [[j,k,g],[r,s,G]]) {
+      assert.equal(m(g0-6n*J,p),2n);
+      assert.equal(m(J*K-5n*inv(6n,p)*K,p),7n);
+    }
+  }
+  const Hn=(g-G)*(j*k-r*s), Hd=(j-r)*(k-s);
+  const H=m(Hn*inv(Hd,p),p);
+  const Vterm=m(t*(k*inv(k-j,p)+r*inv(s-r,p)),p);
+  if (p===11n) { assert.equal(H,5n); assert.notEqual(Hn,5n*Hd); }
+  else assert.equal(Vterm,0n);
+  const a=R[e].slice(0,2),b=R[e].slice(2),c=R[i].slice(0,2),d=R[i].slice(2);
+  const v=m(phi(a,c,p)*phi(b,d,p)*inv(phi(a,b,p)*phi(c,d,p),p),p);
+  assert.notEqual(v,0n);
+  vs.push(Number(v));
+}
+assert.deepEqual(vs,[4,7,7,2,586,564,136,1070]);
+const hol=m(4n*2n*inv(7n*7n,11n),11n);
+assert.equal(hol,6n); assert.equal(m(hol**5n,11n),10n);
+console.log(JSON.stringify({mixedRectangle: vs, quadraticHolonomy: Number(hol)}));
