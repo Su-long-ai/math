@@ -52,3 +52,26 @@ There is a simple genuine **field-level benchmark**, not an integer-stock counte
 **Discriminating open input.** One needs either an original-weight averaged old-slice pruning bound (if trying to use (2)), or an actual same-prime centered positive correlation with \(\chi(Z)\) beyond its flat baseline (if trying to force a contradiction). PSD, a short exact decoder, unconditioned cap deletion, and the unchanged old \(H,Q\) value do not supply that. Adding extra primes by the same two PSD projections gives the \(M^{-2}\) resolution for a composite \(M\), with no overheight free step.
 
 [Exact pure integer old-phase sign counterexample](../experiments/check_support_bilateral_e3_old_phase_sign.py).
+
+## 4. Exact Haar accounting on an actual same-head rectangle
+
+At a **genuine fixed** \((t,a)\), normalize the two real source/target rosters and label their vertices by the actual integers \(w(E)\), \(g(F)=w(F)\). For any of their actual live rectangles define the literal relative kernel holonomy (not an older CP50 voltage)
+\[
+  \mathcal H_Z=
+     \frac{(g_0-w_0)(g_1-w_1)}{(g_1-w_0)(g_0-w_1)}\pmod p .
+\]
+The ordinary \(S_4\) expansion for the relative character matrix with original row weights uses exactly \(\chi(\mathcal H_Z)\). With a genuine inherited edge mask it uses the same formula times the product of those four edge weights. In fact all the following identities hold with **any static actual rectangle weights**, without projecting masks to a product.
+
+The Cauchy determinant identity is
+\[
+  (g_0-w_0)(g_1-w_1)-(g_1-w_0)(g_0-w_1)
+              =(g_1-g_0)(w_1-w_0).
+\]
+Consequently the full Haar average of that \(S_4\) expansion is **exactly** the weighted live union of the two one-shore modular collisions \(g_0\equiv g_1\) or \(w_0\equiv w_1\). No other truly off-diagonal relative rectangle is counted. On the remaining live rectangles, with both pairs of labels distinct modulo \(p\), the average over all characters is exactly zero; over nonprincipal characters alone it is the negative of the actual rectangle mass divided by \(p-2\) (for nonnegative static weights). For a fixed complex decoration independent of the Mellin frequency the same identity holds with its weighted sum in place of the mass. This is **not** a claim about any particular nonprincipal mode. It specifies why a generic positive Haar or complete \(TT^*\) diagonal cannot be called a centered same-prime \(Z\)-lower after removing the native commutative aliases.
+
+For comparison, if a literal relative holonomy field value \(\lambda\ne1\) is actually supplied with \(g_0,g_1,w_0\) read on the real records and \(g_0\not\equiv g_1\), it uniquely reads the last \(w_1\bmod p\): the actual condition is linear,
+\[
+ [\lambda(g_1-w_0)-(g_0-w_0)]\,w_1
+        =\lambda g_0(g_1-w_0)-g_1(g_0-w_0).
+\]
+If its left coefficient vanishes on a live off-diagonal rectangle, its right side is \(\lambda(g_1-w_0)(g_0-g_1)\ne0\), so there is no such record. At \(\lambda=1\) the determinant factorization shows that any true eligible prime must divide one of the **actual one-shore differences**, and does not create a genuinely off-diagonal forecast. A common early rational nonprincipal value at sufficient CRT product would be useful here; these identities do not supply such a value or a short palette for it.
