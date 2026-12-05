@@ -42,4 +42,20 @@ for(const x of cleanPair){
  for(let a=0;a<q*t;a++)for(let b=0;b<q*t;b++)if(test(fq[a%q],fq[b%q],q,P)&&test(ft[a%t],ft[b%t],t,S))nqt++;
  check(nq>0&&nt>0&&nqt===nq*nt,'CRT product of actual marked edge probabilities');crtChecks++}
 check(crtChecks>0,'genuine clean CRT-pair test');
-console.log(JSON.stringify({prefixPatterns:sets.size,pivots,mixedChecks,cloneChecks,parts,crtChecks,sharedWitness}));
+
+// A complete score-vector clone ledger on every raw observation (zero to eight),
+// and on a fixed, non-coordinate physical observation map.
+const stock=new Map();for(const xs of sets.values())for(const x of xs){if(new Set(x).size===8&&gs(x).every(Boolean))stock.set(x.join(),x);if(stock.size>=640)break}
+const good=[...stock.values()].slice(0,640), obs=[...Array.from({length:256},(_,m)=>x=>pos(m).map(j=>x[j]).join()),x=>String(F(x[0])+F(x[3])-F(x[5]))], pbank=[47,59,71,83,89,101,107];
+check(2*44**3<47*59*71,'at most two distinct bank primes divide any nonzero score-coordinate difference');
+function sq(rows,key){const m=new Map();for(const x of rows){const z=key(x);m.set(z,1+(m.get(z)??0))}return [...m.values()].reduce((y,v)=>y+v*v,0)}
+let fullVectorCells=0;
+for(const project of obs){
+ const cells=new Map();for(const x of good){const k=project(x);if(!cells.has(k))cells.set(k,[]);cells.get(k).push(gs(x))}
+ check([...cells.values()].reduce((u,v)=>u+v.length,0)===good.length,'complete physical stock partition mass');
+ for(const rows of cells.values()){const eq=sq(rows,x=>x.join()), used=pbank.reduce((s,q)=>s+sq(rows,x=>x.map(a=>mod(a,q)).join()),0);
+  check(used<=pbank.length*eq+2*(rows.length**2-eq),'full score-vector clone ledger');
+  fullVectorCells++;
+ }
+}
+console.log(JSON.stringify({prefixPatterns:sets.size,pivots,mixedChecks,cloneChecks,parts,crtChecks,sharedWitness,fullVectorStock:good.length,fullVectorCells}));
