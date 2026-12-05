@@ -29,6 +29,8 @@ for(const [p,rs] of fixtures){
  for(let a=1;a<p;a++){
   const h=Array(p).fill(0);for(let S=1;S<p;S++)for(let T=0;T<p;T++)h[T*inv(S,p)%p]+=chi[a]*chi[mod(a+T,p)];
   h[0]-=p;ok(h.every(x=>x===h[0]),'constant Fourier coefficient exactly p by cyclotomic minimal identity');
+  const vertical=[]; for(let S=1;S<p;S++) {let r=0,im=0;for(let T=0;T<p;T++){const v=exp[T*inv(S,p)%p],m=chi[a]*chi[mod(a+T,p)];r+=m*v[0];im+=m*v[1];}vertical.push([r/p,im/p]);}
+  ok(Math.abs(vertical.reduce((s,v)=>s+v[0],0)-1)<1e-9&&Math.abs(vertical.reduce((s,v)=>s+v[1],0))<1e-9,'vertical projection total and moved principal');
  }
  for(let l=0;l<p;l++){
   let u=[0,0],score0=0,scoreTotal=0,trace=[0,0];const expected=[0,0];
