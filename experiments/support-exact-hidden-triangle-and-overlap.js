@@ -17,7 +17,7 @@ const primes=x=>{
  if(x>1)P.push(x);
  return P;
 };
-let cases=0,checked=0,maximumFactorFibre=0,maximumExactWordFibre=0,overlapChecks=0;
+let cases=0,checked=0,maximumFactorFibre=0,maximumExactWordFibre=0,overlapChecks=0,rawSquareContacts=0;
 for(const k of [0,5]){
  for(let m=0;m<8;m++){
   const eps=(i)=>m>>i&1?1:-1;
@@ -42,6 +42,11 @@ for(const k of [0,5]){
       assert([1,-1,3,-3].includes(c)&&(S-c*f(z,k))%p===0,
              'true overlap may only divide the signed central score remainder');
       overlapChecks++;
+      if(i<2&&j<2){
+        const h=eps(0)*x+eps(1)*z+eps(2)*y;
+        assert((h**3+k*c*c*h-c*c*S)%(p*p)===0,'exact raw overlap square contact without knowing centre');
+        rawSquareContacts++;
+      }
     }
     assert((d*O)%d1===0&&(d*O)%d2===0,'edge signed square classes divide full adjusted support');
     maximumFactorFibre=Math.max(maximumFactorFibre,z0);
@@ -88,3 +93,13 @@ for(let p=-28;p<=28;p++)for(let q=-28;q<=28;q++){
  }
 }
 console.log(JSON.stringify({slopeChecks,rationalSplits,actualSlope:{outer:[18,4],centre:11,p:1,q:-1,commonGap:7,S:4565}}));
+const pure={X:[8,2,4],Y:[7,21,9,11,20],S:456,Q:[112,28],omega:30,p:7};
+const mod=(x,n)=>((x%n)+n)%n;
+const g=pure.p*pure.p;
+const rawH=pure.X[0]+pure.X[1]-pure.X[2],hGauge=-12-6*pure.omega;
+assert(mod(pure.omega*pure.omega+pure.omega+1,g)===0&&mod(pure.omega,pure.p)===2,'actual Eisenstein quadratic Hensel lift');
+assert(new Set([...pure.X,...pure.Y]).size===8&&
+f(8,0)+f(2,0)-f(4,0)===pure.S&&f(7,0)+f(21,0)-f(9,0)-f(11,0)-f(20,0)===-pure.S,'pure original eight distinct');
+assert(mod(hGauge**3-pure.S,g)===0&&mod(rawH**3-pure.S,g)!==0,'genuine norm-congruence gauge cannot be replaced by ordinary h');
+assert(pure.Q.every(v=>sf(v)===pure.p),'both odd natural cofactor packet labels');
+console.log(JSON.stringify({rawSquareContacts,cofactorGauge:{...pure,rawH,gaugeLift:mod(hGauge,g)}}));
