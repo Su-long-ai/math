@@ -24,7 +24,7 @@ For a \(q\)-private true record, its single-offset phase function of \(K\) has a
 \[
                 \frac{1+O_r(q^{-1}+q^{1-r/2})}{q-1}.
 \]
-This is a one-record probability, not an assumption of independence of original raw points. Each principal term includes the true unit gate, whose mean loss is \(O_r(1/q)\). Zero extensions on singular values are used for all characters, including the principal one.
+This is a one-record probability, not an assumption of independence of original raw points. Each principal term includes the true unit gate, whose mean loss is \(O_r(1/q)\). Zero extensions on singular values are used for all characters, including the principal one. One may also insist that the common offsets are nonzero and distinct up to sign at each marked prime. A specified offset collision has probability O(1/q); conditional on it, the remaining r−2≥3 independent offsets still give an O(1/q) bound for any prescribed phase by the one-record estimate. Thus requiring distinct offsets loses only O_r(1/q²) at a given prime, already within the one-record error. Two-record upper bounds can simply ignore this extra cut.
 
 ## 2. Each true octet is jointly sampled across the six banks
 
