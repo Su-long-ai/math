@@ -1,0 +1,35 @@
+# Supplied high-degree fixed-head carrier slices give a high-order pre-prime forecast
+
+This is a conditional interface between the [affine carrier cuts on exact gap–gap–score rosters](https://github.com/Su-long-ai/math/blob/d9f118e882602544bfdf36ec2c435c32aabc9303/notes/original-one-slope-gap-score-carrier.md) and the [same genuine marked prime, five-root Galois price](https://github.com/Su-long-ai/math/blob/c43a1333c312fc3f4c59f0599965b25a5d330ed9/notes/original-sublinear-global-prime-menu-and-algebraic-price.md). The latter does **not** require the head slice to have finite projection over \(\mathbb C\): sufficiently high degree gives a finite short list of the actual integer tails instead. This note does not force such a carrier on that marked stock. The arbitrary scalar estimate remains open.
+
+Use \(M\le n^C\), and the growing order parameter \(X=n^\epsilon,\ P\asymp X\) of the high-order receiver. Its original prefix consists of two true subordinate chords of (directed) scores \(u,v\), plus a true head \(h\) of the chord of score \(w\) with missing actual mate \(y\). Then \(s=u+v\) is known exactly and the remaining terminal score is \(a=u+v+w=s+w\). **Use the s-recut:** the true target two-chord row \((w,a)\) has known scalar difference \(\ell=-s\). The other unrevealed levels \(t,D\) generally cannot be used to choose a pre-prime polynomial.
+
+Suppose a rule depending only on \(A,s\) has supplied an \(n^{o(1)}\)-size list of rational algebraic carriers \(F_\ell(J,K,G)=0\), each of degree \(n^{o(1)}\), for some component of the same actual target rows. They must be known without the currently measured \(q\) or its unseen target mate. This applies in particular to a polylog-degree Walsh-style list *when supplied in the correct re-cut and on the same stock*. The scope explicitly does not cover a \(t\)-surface whose coefficients still depend on the unknown \(t\).
+
+### Fixed genuine head and the possible plate-height lift
+
+With \(J=h-y\), the actual first score is
+\[
+      G_h(J)=f(h)-f(h-J)=J(J^2-3hJ+3h^2+\kappa).
+\]
+Substitute this polynomial into \(F_\ell\). If the resulting \(F_h(J,K)\) is not identically zero, retain any irreducible affine plane factors of degree at least \(d_0>8C/\epsilon\). Their total number of integer pairs of height \(O(M)\) is at most \(n^{\epsilon/8+o(1)}\), by [Binyamini–Cluckers–Novikov, Theorem 2](https://arxiv.org/abs/2302.04209), namely \(O(d^2 B^{1/d}(\log B)^{O(1)})\) for irreducible affine curves of degree \(d\) in fixed ambient dimension at height \(B\). One can alternatively use CCDN's \(O(d^3B^{1/d}(\log B+d))\) bound. All coefficient sizes are immaterial in this point count. Geometrically nonintegral rational factors pose no loss: their rational points must lie in an intersection of conjugate geometric components, and Bézout gives \(O(d^2)\) such points. Components constant in \(J\) are already direct short menus.
+
+One may improve this test by adjoining the actual lower midpoint \(S\):
+\[
+      3KS^2=4(G_h(J)-\ell)-K^3-4\kappa K .
+\]
+The true variables \(J,K,S\) all have height \(O(M)\), and the live chart has \(K\ne0\) and nonzero scores. Apply the same affine theorem to the **actual lifted curve components** of degree at least \(d_0\), regardless of the plane projection's degree; their total degree is polynomial in the supplied degree. If the double cover of a geometric plane factor of degree \(d\) stays geometrically integral, its actual lift has degree at least \(2d\): pull back a generic affine plane line in \(J,K\), which meets the base in \(d\) distinct unramified affine points, each with two distinct midpoint lifts. That hyperplane section of the affine lifted curve is finite and has at least \(2d\) points, so the degree is at least that many. One does not infer that all lifts are nonsplit, or that all low-degree components are covered.
+
+The exceptional identically zero head trace seldom loses information on a full roster. For an irreducible supplied surface component, \(F_\ell(J,K,G_h(J))\equiv0\) implies \(F_\ell\) is proportional to the irreducible monic graph \(G-G_h(J)\), because that graph divides it by division in \(G\). This occurs for at most one \(h\) per component (compare the quadratic coefficient in \(G_h\)). Every actual positive first chord on that graph has actual head \(h\): at \(J\ne0\) the midpoint norm gives its sum \(S_1=\pm(2h-J)\), and the alternative would have its other actual endpoint \(-h\), forbidden by the one-sign raw tail. At fixed \(\ell\) each graph therefore costs \(O(Ln)\) actual rows by choosing the mate of \(h\) and then reading the lower nonzero chord score. Over a subpower list of supplied components and all \(\ell\) this is \(Ln^5\) complete pairs; at most \(O_C(P)\) eligible marked primes per pair still makes this negligible at the stated excess.
+
+### The real five-root prediction
+
+On the high-degree or constant-\(J\) components accepted above, collect the possible actual tails \(y=h-J\in A\) into a single union \(\mathcal Y\) using the known \(h,s,A\) and supplied polynomials. This is a genuine pre-prime rule; one can define it by enumerating the indicated integer points and taking the union, regardless of how the proof of the carrier was originally found. Its cardinality \(r\ll n^{\epsilon/8+o(1)}\) fits in one nonzero test polynomial
+\[
+                    P_{\mathcal Y}(Y)=\prod_{y_0\in\mathcal Y}(Y-y_0),
+\]
+of degree \(r<X/3\) and log coefficient height \(O(r\log(2M))\). On the live marked rows in this union this polynomial vanishes **exactly**, hence modulo the *same* measured prime. The high-order resultant prices all such incidences globally. More explicitly the single-test resultant has logarithmic height \(O(P r\log(2M))\) by the Sylvester determinant bounds: the cyclotomic substitution has degree \(O(P)\) and log-height \(O(P\log(2M))\). It therefore names \(O(Pr)\) superlinear candidate primes per prefix, and each permits \(O(P)\) actual mates by the same degree-two field read and score isolation. The resulting \(O(Ln^5P^2r)\) incidence bound is below the original excess scale. If \(\mathcal Y\) is empty there is no branch to count. The binomial/single-slope and separately verified subpower one-pole cuts can be inserted as additional small lists without claiming any new forcing from them.
+
+What specifically remains in this splice are **low-degree nonzero real head curves on any supplied correct s-recut carrier**, and the separate question of whether that carrier is present on a substantial part of the original marked stock at all. Multiple independent pre-prime carriers would also give a direct finite test by bounded Bézout; a second old cut with an unseen level label is not such a carrier.
+
+[Algebraic regression](../experiments/check_support_high_order_fixed_head_slice_price.js) checks the genuine \(F_c\) four-web prototype's physical fixed-head slice and lower midpoint equation, and the exact monic head graph identities. The point-count and resultant bounds do not come from enumerating that finite box.
