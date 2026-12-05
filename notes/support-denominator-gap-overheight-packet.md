@@ -121,3 +121,64 @@ Pairs using two distinct indices on each side are exactly independent. At every 
 Take as bank the primes dividing the **nonzero early gap differences** from the actual eligible comparison edges between these lists; enumerate all finitely many genuine slot choices if needed. Chebyshev, linearity in the charged prime log weights, and the preceding rare-prime deletion imply that the missing log weight at \(p\le Q\) averages \(O(Ln^{-\epsilon}\log M)\) on original records. Fix the actual lists once at each true \(t\) by averaging against the same original measure, and use Markov to lose \(o(\log n)\) on all but a power-small part of the original population. This directly captures the given **same charged primes** (including any subset later charged by the denominator receiver); it does not replace them by unrelated small primes.
 
 At critical \(M\asymp n^2\), on any fixed \(Q\le n^{2-\kappa}\), one may thus take \(K\le n^{1-\min(\kappa/2,\delta)+O(\epsilon)}\), with at most \(O(K^2\log M)\) individual prime names in the early bank. This controls only the part of the genuine packet below \(Q\), not its large-prime tail; for \(Q\asymp M\) the displayed unconditional sampling cost is \(K=n^{1+O(\epsilon)}\). Nor does listing the eligible individual primes pay the actual products. No extra requirement of global root privacy between every early reference and the focal original edge is asserted; eligibility and privacy on each particular probe edge itself can be kept unchanged. The genuine fixed-source obstruction in [the companion note §4](support-denominator-gap-name-growth.md#4-a-genuine-packet-can-miss-every-short-early-probe-bank) explains why mere overheight cannot guarantee a small early intersection absent the original excess data used in (3).
+
+
+## 6. Genuine root-scale gap-prime law and adaptive early-list obstruction
+
+There is a sharper pricing-independent statement in the root-scale range. Write \(\mu^a_t,\mu^b_t\) for the one-dimensional true integer gap probability distributions at the two specified slots of the actual same-\(t\) rosters. Use \(\nu(t)=R_t^2/\mathcal T\), and let \(\mu^a_{t,p},\mu^b_{t,p}\) be their reductions, of mass one. Denote
+\[
+ \mathcal D(Q)=
+   C L (M/Q+Q)n^{-1-\delta},\qquad
+ \Delta^i_{t,p}=\mu^i_{t,p}-p^{-1}.
+\]
+On \(\mathcal T\ge n^{5+\delta}\), for either slot,
+\[
+           \mathbb E_\nu\sum_{p\in[Q,2Q]}\|\Delta^i_{t,p}\|_2^2
+                      \ \le\ \mathcal D(Q).                             \tag{5}
+\]
+Indeed, for a fixed \(t\), Parseval with its trivial character removed identifies \(p\|\Delta^i_{t,p}\|_2^2\) with the sum of the squared Fourier coefficients of \(\mu^i_t\) at the reduced nonzero fractions \(h/p\). Across the bank those fractions are \(1/(4Q^2)\)-separated on the circle, including across \(0\). The [Montgomery--Vaughan additive large sieve](https://doi.org/10.1112/S0025579300004708) controls their squared sum by \(O((M+Q^2)\|\mu^i_t\|_2^2)\), since the exact gap interval has length \(O(M)\). Average and use (3). The whole argument is on the actual integer-score-level marginal, not a uniform finite-field replacement.
+
+For the original exposed \(E,t\), let \(\mathcal B(E,t)\) be **any** early list of at most \(J\) primes in this bank, including a list computed by looking at the full same-level roster. The expected number of actual nonzero comparisons \(p\mid j_a(E)-r_b(F)\) within that list is at most
+\[
+            J/Q+O\big(\mathcal D(Q)^{1/2}+\mathcal D(Q)\big).            \tag{6}
+\]
+In fact this upper holds even with exact equality allowed, by ignoring that deletion during the upper bound. To see the adaptivity rigorously, sum the error for **all primes**, before applying any list:
+\[
+\begin{split}
+ \mathbb E_{t,E}\sum_{p\asymp Q}
+    \left|\mu^b_{t,p}(j_a(E)\bmod p)-p^{-1}\right|
+ &\le \mathbb E_t\sum_{p\asymp Q}
+       \left(p^{-1/2}\|\Delta^b_{t,p}\|_2+
+               \|\Delta^a_{t,p}\|_2\|\Delta^b_{t,p}\|_2\right)\\
+ &\ll \mathcal D(Q)^{1/2}+\mathcal D(Q).
+\end{split}
+\]
+Here \(\sum_{p\asymp Q}1/p\ll1\) and the first line is obtained by writing the actual original source weight on residues as \(p^{-1}+\Delta^a_{t,p}\). Similarly, with the two shores exchanged, this controls the full absolute error before sampling an original row \(F\). In particular, for the true raw nonzero comparison, its **unrestricted-bank** expected count is \(\sum_{p\asymp Q}p^{-1}+O(\mathcal D(Q))\): the centered-residue cross product costs \(\mathcal D(Q)\) and exact aliases cost \(O(Q L n^{-1-\delta})\) by (3) and Cauchy--Schwarz. This last mean assertion is not a same-prime C4 or joint two-axis Haar estimate.
+
+For example, at \(M\asymp n^2\), any \(Q\) in the fixed root-scale window \(n^{1-\delta+\eta}\le Q\le n^{1+\delta-\eta}\) with \(\eta>0\) has \(\mathcal D(Q)\ll L n^{-\eta}\). Taking a finite union over genuine recuts, an adaptively early list with \(J=o(Q)\) (power margin if a power-small conclusion is desired) cannot hit even one denominator prime on positive original mass in this bank. This includes the \(O(1)\) possible literal old level primes \(p\mid t\) in that window. Any physical chart cuts or reduced-numerator cancellation only remove such candidate hits. This specifically separates the old-prime positive population from a same-prime overlap with a single fresh denominator port. It does not restrict list selection that has already looked at the hidden target.
+
+## 7. One broad early root-prime bank genuinely contains a two-axis overheight star subpacket
+
+There is a simultaneous **positive** consequence of (5), different from asserting concentration on a short bank. Let \(n^a\le p\le n^b\) with fixed \(0<a<b\) and
+\[
+                  M/n^a+n^b\ll n^{1+\delta-\eta},
+\]
+as at critical height with any nontrivial closed subwindow strictly inside the window in §6. Work on the live signed chart and its true original squared-level law. Use the same four score gcd cuts and the level-only polynomial-height early support of the [bilateral common-axis lemma](https://github.com/Su-long-ai/math/blob/82f168523f5975ebe03a6c8fe5a7ef9ca5d375af/notes/support-additive-single-pole-axes.md), with its freely small fixed mean common-axis log loss. The score-gcd threshold \(\gamma\) can be chosen with \(2\gamma<a\). A further independently early polynomial-height support is harmless.
+
+**Conditional real root-window mass.** For almost all original \(t,F\), conditional on each such true target, a new independent whole true \(E\) from the same \(t\)-roster provides expected log prime weight \(((b-a)+o(1))\log n\) on a specified actual raw comparison, before the clean-pole exclusions. Apply the two-sided conditional estimate behind (6) by dyadic banks, with \(\log p\) weights, and subtract the exact-gap term by (3). The total mean absolute error is power-small times \(\log^{O(1)}n\); Markov and \(\sum_{n^a\le p\le n^b}(\log p)/p\sim (b-a)\log n\) give the conditional assertion. This needs only a one-port law; both ports follow by a union over the two comparisons, not an independence assumption.
+
+We may additionally require the true residue marginals on both used ports, in either needed orientation, to be \(O(1/p)\) at the target residues under discussion, without changing this conclusion except by a power-small mean log loss. For the matched port the loss in a cell with (say) \(\Delta^b>1/p\) is bounded by
+\[
+ \sum_{\Delta^b>1/p}\mu^a_{t,p}\mu^b_{t,p}
+             \le 2\|\Delta^b\|_2^2+
+                   2\|\Delta^a\|_2\|\Delta^b\|_2 ,
+\]
+and likewise for \(a\). For the opposite port, first apply that trimming on the matched port. Conditional on \(F\) the remaining matched probability is then at most \(2/p\). If \(F\)'s opposite-port residue is heavy in either opposite-port marginal, the actual \(F\) mass of this event is at most \(p(\|\Delta_{\rm test}\|_2^2+\|\Delta_{\rm test}\|_2\|\Delta_{F}\|_2)\), since the heavy cells have \(\Delta_{\rm test}>1/p\). This compensates the \(2/p\) above. Formula (5) pays both losses summed over the prime window, also with log weights. In particular, every retained \(p\) meets the \(2/p\) source cap at both target gap residues, even when \(p\) is actually present only at one port.
+
+Outside the early support the four real score gcd cuts prevent \(p\mid D\) for \(p\ge n^a>n^{2\gamma}\), after their original power-small record deletions. Equation (6) pays the root-window portion of any permitted early polynomial-height support: that support has only boundedly many primes \(\ge n^a\) per exposed source and the tested dyadic errors are power-small. A removed whole original edge costs at most \(O(\log M)\) of genuine nonzero comparison weight. The bilateral lemma makes the loss from membership in the other port as small a fixed multiple of \(\log n\) as desired, under the same actual squared-level law, after discarding the power-small light levels. Thus, except on an arbitrarily small **fixed** fraction of \(t,F\), for each port the log mass expectation of retained real single-axis poles, conditional on \(F\), is at least \((b-a)\log n/2\). This last common-axis deletion uses a fixed-margin Markov step, not a power-small assertion.
+
+**Anchored reference amplification.** For each \(t\) sample a sufficiently large **constant** \(k_0\) of whole original reference rows \(E_i\), independent conditional on \(t\). Conditional on a good \(F\), the two separate sums of clean log weights each have mean \(\gg k_0(b-a)\log n\), with independent summands across anchors and bounded summands \(O(\log M)\). Chebyshev or bounded-variable concentration makes both sums strictly greater than \(\log(4M)\) by a fixed margin with arbitrarily small fixed failure, choosing \(k_0\) large enough. Prune any retained \(p\) that divides either actual raw comparison on another star edge: conditional on \(F,E_i,p\) for the original retained event, the other independent true reference has chance at most \(4/p\), by the two target-residue caps above. For a fixed star this costs power-small mean log weight. Exclude the original nonlive edges of that star as a fixed union as usual. These private primes survive in the **exact reduced denominator** of the original anchored additive star word \(W(F)\) of §3. The two private products separately exceed \(4M\).
+
+**Use early actual probes to name the broad bank, but not the product.** Select two other independent early lists of \(K\) genuine same-\(t\) rows, with \(K\ge n^{b/2+3\epsilon}\) and fixed small \(\epsilon>0\). For each specified comparison, use the actual good-cell matching graph just described. The conditional degrees of this graph are \(\ll1/p\) on each shore. Apart from power-small expected log loss the genuine matching probabilities \(a_{t,p}\) exceed \(n^{-\epsilon}/p\), as in §5. The variance bound of §5 now has power-small failure with this \(K\), simultaneously in expected log weight over the whole window. Form a single bank by the prime supports of all nonzero relevant raw differences between the two early lists. Equivalently one can use the entire specified root-prime window if no data-derived bank is needed. The eligible-probe graph used for the bound is a subgraph of these actual comparisons, so no p-dependent choice of the early lists is necessary. Against independent original star edges, these lists miss only a power-small expected log weight of the **very same charged primes**. For the fixed star the margin above \(\log(4M)\) therefore remains after retaining only primes in this bank.
+
+Average the early reference star and probe lists against the original \(t,F\) law and fix them once per \(t\), before the original row is drawn. The corresponding other original shore remains present in the squared-level weights. On a positive fixed fraction of the true original stock the same **two actual target gaps** consequently have genuine private prime products in the one early root-window bank, each crossing the height, and these primes are actual reduced-denominator primes of \(W(F)\). There is no new source, artificial modulus selection, or identification of small-prime angular tests with old phases. This does **not** say that the original single-edge overheight slot in (1) already has sufficient root-window weight, or that a small family of possible products from the broad early bank carries the stock. Section 6 explains why at these scales one cannot replace this bank by a power-short adaptive one-prime name list on positive mass. Pricing the required subset products or finding a different signed lower remains open.
