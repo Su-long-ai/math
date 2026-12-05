@@ -18,7 +18,7 @@ function fixture(q,E,F,wantCollapse,actual) {
   }
   const Fr=score(F),{j:r,k:s,P,g,t}=Fr;
   const C=mod(2*g-t),H=phases(E,Fr);
-  assert.equal(q%3,2);assert(r&&s&&mod(r-s)&&mod(r+s)&&C&&t);
+  assert(r&&s&&mod(r-s)&&mod(r+s)&&C&&t);
   assert(H.every(h=>h>0));
   const ratioBad=[0,1].every(i=>mod(H[i+2]*r-H[i]*s)===0||mod(H[i+2]*s-H[i]*r)===0);
   assert(!ratioBad);
@@ -29,6 +29,17 @@ function fixture(q,E,F,wantCollapse,actual) {
   const coeffs=[0,1].map(i=>[mod(H[i]+H[i+2]),mod(H[i+2]-H[i])]);
   const collapses=coeffs.filter(([a,b])=>mod(a+C)===0&&b===0).length;
   assert.equal(collapses,wantCollapse);
+  for(const [a,b] of coeffs)if(mod(a+C)===0&&b!==0) {
+    const slope=mod(-a*(r-s)*inv[mod(b*(r+s))]);
+    assert(mod(slope*slope+3)&&mod(3*slope*slope+1));
+  }
+  if(collapses===1) {
+    const delta=mod(-4*P*inv[mod(r-s)]);
+    const [a,b]=coeffs.find(([a,b])=>mod(a+C)!==0||b!==0);
+    for(let v=0;v<q;v++)if(mod(3*v*v+delta*delta)===0) {
+      assert(mod((a+C)*(v*v-delta*delta)+2*b*(r+s)*v+2*a*(r-s)*delta+4*(a-C)*P)!==0);
+    }
+  }
   const answers=[];
   for(let d=0;d<q;d++) {
     const choices=coeffs.map(([a,b])=>Array.from({length:q},(_,v)=>v).filter(v=>
@@ -52,3 +63,5 @@ function fixture(q,E,F,wantCollapse,actual) {
 fixture(101,[19,21,6,14],[97,45,99,53],0,true);
 fixture(11,[5,1,3,9],[1,2,10,6],1,false);
 fixture(17,[2,3,15,6],[1,4,3,5],2,false);
+fixture(13,[7,3,5,8],[2,7,1,10],1,false);
+fixture(13,[2,3,9,5],[2,7,1,4],0,false);
