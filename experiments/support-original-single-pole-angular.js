@@ -94,3 +94,29 @@ const diag=(()=>{
  return {E,t,p,k,j,lowerGap:s,up,vp,bp,np,degreeTwo:mod(-crit(x)*lead,p),degreeOneMirror:mod(-sh(x,xm,k)*lead,p),mirrorUpper:[xm,ym]};
 })();
 console.log(JSON.stringify({sameCurveJets:diag}));
+const lowerMirrorProof=(()=>{
+ const {p,k,t,E:[x,y,u,v]}=oldFixture;
+ const j=mod(x-y,p),s=mod(u-v,p),f1=z=>mod(3*z*z+k,p),th=mod(f(u,k)-f(v,k),p);
+ const tp=mod(3*j*(2*x-j),p),sp=mod(2*tp,p);
+ const up=mod((tp-f1(v)*sp)*inv(f1(u)-f1(v),p),p),vp=mod(up-sp,p);
+ const V0=mod(-u,p),U0=mod(-v,p);
+ const gap=mod(U0-V0,p),K=mod(th*inv(s*s,p),p);
+ const kp=mod(tp*inv(s*s,p)-2*th*sp*inv(s*s*s,p),p);
+ const dI=mod(7*(7*K-4*s)**2*s**3*(3*s*kp+4*(K-s)*sp),p);
+ const c=mod((U0-v)*(V0-u),p),np=mod(s*s*kp,p),bp=mod(-np-sp*c,p);
+ const heading=mod(sh(u,U0,k),p);
+ const Vert=phi(x,y,U0,V0,k).map(z=>mod(z,p));
+ assert(gap===s&&mod(f(U0,k)-f(V0,k),p)===th,'actual lower reversal over the same pole curve');
+ assert(mod(N(u,v,U0,V0,k),p)===0&&mod(B(u,v,U0,V0,k),p)===0,'exact lower zero/zero at second branch');
+ assert(dI&&bp&&np&&heading&&Vert.every(Boolean),'lower ratio has unit first jets at the other same-X branch');
+ assert(Vert[0]&&Vert[1]&&mod(-f1(x)*heading*np*inv(bp,p),p),'upper private simple zero survives');
+ return {p,t,k,source:[x,y,u,v],otherLower:[U0,V0],Nprime:np,Bprime:bp,Iprime:dI,unitLower:mod(heading*np*inv(bp,p),p)};
+})();
+let twistChecks=0;
+for(const p of [11,13,17])for(let j=1;j<p;j++)for(let X=0;X<p;X++)for(let w=0;w<3;w++) {
+ const t=7,a=3*j,B=mod(j**3*inv(4,p)-t,p),th=mod(a*(X-j*inv(2,p))**2+B,p);
+ const d=mod(-(a**3)*B,p),Z=mod(a*a*(X-j*inv(2,p)),p),W=mod(a*w,p);
+ assert(mod(Z*Z-W**3-d,p)===mod(a**3*(th-w**3),p),'exact cube-pullback elliptic twist scaling');
+ twistChecks++;
+}
+console.log(JSON.stringify({lowerMirrorProof,twistChecks}));
