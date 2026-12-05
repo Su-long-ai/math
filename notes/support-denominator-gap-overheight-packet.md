@@ -72,4 +72,52 @@ An arbitrary early menu of \(J\) candidate radicals may depend on the original s
 \[
                   O(LJ n^4 + L n^5).
 \]
-Compared with the one-gap receiver this allows a genuinely larger menu, e.g. \(J\le n^{1+\delta-\eta}\) at \(T\ge n^{5+\delta}\) and fixed \(\eta>0\). It does not prove that such a menu of reduced-denominator radicals is supplied by the early references. In particular the large product named by this decoder is still late.
+Compared with the crude per-source estimate of §2 this allows a larger menu, e.g. \(J\le n^{1+\delta-\eta}\) at \(T\ge n^{5+\delta}\) and fixed \(\eta>0\). The square-root estimate in §4 will independently reach this menu scale even for the one-gap decoder. This does not prove that such a menu of reduced-denominator radicals is supplied by the early references; the large product named by either decoder is still late.
+
+
+## 4. Same-original-stock square-root pricing for one readonly gap
+
+It is unnecessary to pay the crude \(Ln\) completion budget separately for every exposed row. Write \(R_t\) for the number of actual four-root rows in the underlying signed scalar level and \(\mathcal T=\sum_t R_t^2\); use the unreweighted product reservoir to dominate any later deletions. For one specified signed pair slot let \(R_{t,j}\) count rows having its actual ordinary gap/signed sum \(j\). Then
+\[
+                         \sum_{t,j}R_{t,j}^2\ll L n^4.                  \tag{3}
+\]
+Indeed a term compares two upper chords of the **same actual integer gap** \(j\), and two independent complementary chords giving the opposite score difference. For nonzero upper score difference \(\sigma\), the two upper chords can be put in the form \((y+j,y),(y'+j,y')\), allowing the fixed signed reflections of §1, and
+\[
+                       \sigma=3c_3 j(y-y')(y+y'+j).
+\]
+For a given \(\sigma\ne0\) there are \(L\) integer factor triples and hence \(L\) upper lifts **summed over \(j\)**, not \(L\) per \(j\). The unrestricted complementary two-chord pairs have total mass at most \(n^4\). For \(\sigma=0\), the nonzero-\(j\) upper comparison reads either equality or the one reflection \(y+y'+j=0\), costing \(O(n^2)\). If allowed at all, \(j=0\) also costs \(O(n^2)\). The zero-score-difference complementary comparison costs \(Ln^2\) by fixed nonzero score factorization, with the score-zero chord class of size \(O(n)\) counted separately. This proves (3) for each of the finitely many true signed pair slots and also for bounded positive weights dominated by the original stock.
+
+For each exposed **whole** source \(E\) at \(t\), let an arbitrary, genuinely early list contain at most \(J\) possible exact target gaps. Lists may differ with \(E\) and may prescribe any of the fixed signed slots. Cauchy--Schwarz first at each true source, then on the original levels, gives
+\[
+ \#\{\text{true octets with a listed gap}\}
+ \ \ll\ \sqrt J\sum_t R_t\Big(\sum_j R_{t,j}^2\Big)^{1/2}
+ \ \ll\ L n^2\sqrt{J\mathcal T}.                                        \tag{4}
+\]
+Thus the **one-gap** receiver already accepts a menu of \(J\le n^{1+\delta-\eta}\) overheight products at fixed excess \(\mathcal T\ge n^{5+\delta}\), with strict margin \(\eta>0\), by applying §2 and (4), absorbing its subpower choices. The same statement handles **partial** early modulus names \(P\) with true residue menus at each prime, even if \(P\) is below raw height: replace \(J\) in (4) by the per-source upper bound
+\[
+                  L\sum_{P\ \mathrm{named}}(1+M/P).
+\]
+In particular, for a pre-read list of \(J\) possible primes of size at least \(Q\), even a **single** genuine hit on a fixed positive fraction is excluded when \(J(1+M/Q)\le n^{1+\delta-\eta}\). This prices such a short list only if it is supplied. The early references that generate the probes need not have the same residue as the tested edge; it is only the tested edge's actual early source labels that supply its residue menu.
+
+## 5. Genuine partial overlap with a two-list probe bank
+
+The preceding energy estimate also gives a direct positive overlap with a bank of two independent true early reference lists in a specified range. Keep the original normalized squared-level law \(\nu(t)=R_t^2/\mathcal T\), then independent true rows at this same \(t\). Fix small \(\epsilon>0\). For each signed gap slot discard a row in a cell with \(R_{t,j}/R_t>B:=n^{-1-\delta+\epsilon}\). The aggregate original probability lost on either side is at most \(B^{-1}\sum_{t,j}R_{t,j}^2/\mathcal T\ll Ln^{-\epsilon}\). Use the full conditional law for sampling; an edge in the probe graph is allowed only if its endpoints pass these cuts, so there is no rescaling on light survivors. Any further original fixed private eligibility conditions may also be imposed on the edge.
+
+For fixed \(t,p\) and a specified slot comparison, let \(a_{t,p}\) denote the probability of a real surviving edge \(E,F\) with the prescribed eligibility and \(0\ne j(E)-r(F)\equiv0\pmod p\). Its maximal conditional degree in either direction is at most
+\[
+                         d_p\ll (1+M/p)B ,
+\]
+since each residue gives at most \(O(1+M/p)\) exact gaps and every surviving gap has original conditional mass at most \(B\). This bounds only true edges and does not require independence between different slots. For any nonzero tested divisor difference, its total logarithmic prime weight is \(O(\log M)\). Events at primes \(a_{t,p}<n^{-\epsilon}/p\) have expected total log weight \(O(n^{-\epsilon}\log M)\), using \(\sum_{p\le CM}(\log p)/p\ll\log M\). Keep only \(p\le Q\le CM\).
+
+At each \(t\) take two independent lists of \(K\) whole genuine rows and let \(N_p\) be the number of eligible edges between the two lists for a given \(p\). Then \(\mathbb E N_p=K^2 a_{t,p}\), and counting pairs of edge positions with a common row, with a common column, or identical, gives
+\[
+     \frac{\operatorname{Var}N_p}{(\mathbb E N_p)^2}
+                   \ll \frac{1}{K^2a_{t,p}}+\frac{d_p}{K a_{t,p}} .
+\]
+Pairs using two distinct indices on each side are exactly independent. At every remaining \(p\), both terms are \(O(n^{-\epsilon})\) if
+\[
+                     K\ \ge\ n^{3\epsilon}\max\big(\sqrt Q,\ (M+Q)B\big).
+\]
+Take as bank the primes dividing the **nonzero early gap differences** from the actual eligible comparison edges between these lists; enumerate all finitely many genuine slot choices if needed. Chebyshev, linearity in the charged prime log weights, and the preceding rare-prime deletion imply that the missing log weight at \(p\le Q\) averages \(O(Ln^{-\epsilon}\log M)\) on original records. Fix the actual lists once at each true \(t\) by averaging against the same original measure, and use Markov to lose \(o(\log n)\) on all but a power-small part of the original population. This directly captures the given **same charged primes** (including any subset later charged by the denominator receiver); it does not replace them by unrelated small primes.
+
+At critical \(M\asymp n^2\), on any fixed \(Q\le n^{2-\kappa}\), one may thus take \(K\le n^{1-\min(\kappa/2,\delta)+O(\epsilon)}\), with at most \(O(K^2\log M)\) individual prime names in the early bank. This controls only the part of the genuine packet below \(Q\), not its large-prime tail; for \(Q\asymp M\) the displayed unconditional sampling cost is \(K=n^{1+O(\epsilon)}\). Nor does listing the eligible individual primes pay the actual products. No extra requirement of global root privacy between every early reference and the focal original edge is asserted; eligibility and privacy on each particular probe edge itself can be kept unchanged. The genuine fixed-source obstruction in [the companion note §4](support-denominator-gap-name-growth.md#4-a-genuine-packet-can-miss-every-short-early-probe-bank) explains why mere overheight cannot guarantee a small early intersection absent the original excess data used in (3).
