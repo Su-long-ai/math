@@ -31,3 +31,26 @@ For genuine row weights, let \(w_q(c)\) be the pushforward of the **same** eligi
  \le 11q\sum_c w_q(c)^2,
 \]
 with the unit and \(\Delta j,\Delta k\) restrictions of the Cayley graph already included. This gives a positive local supply if the effective residue support is much larger than \(q^2\). It is not an upper bound on the true residue clone sum on a sparse roster. In particular using distinct exact rows does not by itself give this effective support. The real prime-bank positive lower still lacks the full triple clone estimate or an independent supplier. If desired, one may preassign a single polynomial-height integer \(h_0\) strictly exceeding the exact height bound for \(|{\cal H}_{\rm hor}|\): the exact equality branch is then empty and only \(O(1)\) polynomial-scale bank primes lose the unit condition, but the clone/diagonal issue remains.
+
+## A full mixed-word obstruction on a true single isotropic cell
+
+The actual full old additive checkerboard is
+\[
+ {\mathfrak H}={\cal H}_{\rm hor}+t\frac{k}{k-j}+t\frac r{s-r}
+\]
+([literal four-edge formula](https://github.com/Su-long-ai/math/blob/4274097de0cd3c1d445f2112aa7b50444ea34853/notes/original-two-phase-poles-or-square-matching-product.md)). The second and third terms are genuine unary terms, respectively in the source and target. Their unit gaps can be pre-masked rowwise. Thus the measured matrix \(e_q(\xi{\mathfrak H})\chi(\nu)\) is exactly gauge-equivalent to the one with \({\cal H}_{\rm hor}\), at any \(q\) where the same literal full word is defined. This does not say the full literal **value** is fixed when the horizontal value is fixed, and supplies no positivity for \(\chi(\nu)\).
+
+The distinction is real even with one isotropic cell and four original words on the **same prime**. For pure cubes let \(t=p=1223\) on the four original rows
+\[
+ E_1=(1,9;25,26),\quad E_2=(82,76;193,192),\quad
+ F_1=(83,85;42,49),\quad F_2=(187,223;142,195).
+\]
+All sixteen roots are private. Their signed raw and cube-score dictionaries are injective modulo the original prime \(p\), on these roots (indeed on every signed root drawn from \([1,350]\)). Use \(q=11\nmid t\), the same preassigned \(h_0=5\), and \(\lambda=6\). All four rows have keys \((g-\lambda j,\ jk-h_0k/\lambda)=(2,7)\) modulo \(q\). All four cross edges have live gap and actual full Mellin factors, and \({\cal H}_{\rm hor}=5\bmod11\), but none has exact horizontal value 5. Using the literal original \(\phi\) factors, not a replacement port, the matrices on this actual rectangle are
+\[
+ {\mathfrak H}\bmod11=\begin{pmatrix}3&1\\1&10\end{pmatrix},
+ \qquad
+ \nu\bmod11=\begin{pmatrix}4&7\\7&2\end{pmatrix}.
+\]
+The first is 5 plus known two unary terms; the second has holonomy \(4\cdot2/(7\cdot7)=6\bmod11\), a nonsquare. Thus even the quadratic Mellin sign cannot be made constant by two endpoint gauges on this actual fixed horizontal cell. The same four complete words are also live at \(p=1223\). This refutes a universal mixed unary reduction, not a sparse mixed lower bound ruling out other types of weighted support. The auxiliary prime need not be globally raw/score-injective at its small scale and no such property is asserted.
+
+The [BigInt tests](../experiments/support-fixed-horizontal-phase-isotropic-bank.js) check the literal raw four-factor quotients at both primes, exact original level and private roots, units, both shared cell coordinates, and the nonsquare holonomy.
