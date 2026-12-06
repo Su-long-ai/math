@@ -60,4 +60,32 @@ is the exact nonzero positive definite integer norm. It gives \(L\) possibilitie
 
 A global short list of the attained reduced numerators would now be useful; this lemma does not furnish such a list, and a modular knowledge of the numerator is not the claimed exact-integer datum.
 
-The [exact regression](../experiments/check_support_cm_calibrated_numerator_only.js) checks cancellation depths and per-palette bad-prime incidence on actual equal-score pure and nonpure physical quartets, with exact Gaussian restoration. The estimates in §2 are deterministic height/divisor statements, not statistical assumptions about those tests.
+## 4. A triangular alternative preserves old genuine CM pole places
+
+There is a simpler calibration when it matters to keep actual existing CM point contacts. On the same actual signed row pair, instead use the **same** translation on both abscissae:
+\[
+     Y=N_E+m l_E+j s,\qquad Z=N_F+m l_E+j s .
+\]
+Then \(d=Y-Z=N_E-N_F\) is literally the old uncalibrated abscissa numerator difference. At known \(s,Y,Z\), first recover the upper shore from the same \((s,Y-j s)\) divisor receiver of §1, hence its actual \(l_E\), and subtract the now known common shift from \(Z\) to read \(N_F\). For each originally fixed upper shore and calibration this is also injective for the lower label \(N_F\). Thus \(d=0,\ \mathcal A=0\), or exact \(\mathcal T=0,\pm1\), are already paid by the same original \(Ln^4\) argument (at fixed \(Y,s\), each exact trace equation is a nonzero quadratic in \(Z\): when its leading coefficient vanishes the linear coefficient is nonzero). Keep the same original chart \(s\ne0,\ l_E\ne0,\ s-(N_E+ml_E)\ne0\).
+
+Here \(H\) needs only the **upper** early cutoff for \(\gcd(s,l_E)\) and fixed small primes. For a prime outside \(H\) with \(p\nmid s\), cancellation is possible only if \(p\mid d\) and \(Y=Z=0,1\cdot s,-1\cdot s\bmod p\). For every fixed \(m\) there are at most three such translation indices \(j\) per \(p>J\), since \(s\) is a unit. Its contribution is bounded by \(2v_p(d)\), independent of \(m,j\). If \(p\mid s\) outside \(H\), then \(l_E\) is a unit and cancellation is possible only when \(Y=0,\ Z=0\), or \(Y+Z=0\bmod p\). There are at most three \(m\)'s, independently of \(j\); its contribution is at most \(v_p(s)+2v_p(d)\). The expected full logged cancellation off \(H\) is therefore \(O((\log(2|s|)+\log(2|d|))/J)\). The same heavy-menu support and averaging pay the **same reduced numerator** as above, now with at most three rather than six heavy moduli in the inside-support label. The Gaussian restoration of §3 is unchanged.
+
+At an old genuine contact \(r\mid d,\ r\nmid 2s\), with root-scale \(r>J\), the translated abscissae still agree. At most three \(j\)'s for each \(m\) send their common value to \(0,\pm1\bmod r\); exclude these at the averaging step. For any fixed finite number of such old places a uniform large \(J\) keeps these exclusions harmless. The actual calibrated \(\mathcal T\) then has the same pole depth \(2v_r(d)\) and the local product field is split. This preserves the original pole and its place, not a power-growing lower bound on the new points' orders.
+
+## 5. One literal integer retains all four trace-boundary prime supports
+
+Write the calibrated trace in lowest terms \(A/B\) with \(B>0\). On the same live stock \(\mathcal T\ne0,\pm1\), consider the fixed rational operation
+\[
+       \frac{\mathcal T(\mathcal T^2-1)}
+                 {\mathcal T^4-\mathcal T^2+1}.
+\]
+Its **exact reduced numerator** is
+\[
+                         I=AB(A-B)(A+B).
+\tag{6}
+\]
+The denominator \(A^4-A^2B^2+B^4\) is positive and coprime to this product: at a prime dividing \(A\), \(B\), or \(A\pm B\) its residue is respectively \(B^4\), \(A^4\), or \(A^4\) with that value a unit. This even covers characteristic two. A given nonzero integer \(I\) supplies \(A\) as one of its actual signed divisors (\(L\) choices), so the preceding numerator receipt applies with no supplied roots or denominator. In particular one may use a single integer which simultaneously retains every prime of \(A,A-B,A+B,B\) and all their local exponents. At an old pole of the true calibrated trace only \(B\) contributes and its exact exponent is preserved. This is not taking \(1/\mathcal T\) and discarding the data in \(A\).
+
+For instance, outside a prescribed fixed polynomial-height prime support, the product of the distinct primes actually dividing \(I\) must exceed \(n^{5+\delta-\varepsilon_0}\) on all but power-small positive excess mass, for any fixed \(\varepsilon_0>0\) and a sufficiently small receipt loss \(\varepsilon\). Otherwise the outside radical has only \(n^{5+\delta-\varepsilon_0}\) possible positive integer values; the inside support and exponent allocations of polynomial height are \(L\) as before, and the receiver at a specified nonzero \(I\) is \(Ln^\varepsilon\). This is an outside-product lower, **not** a claim about an individual giant prime or an upper on possible prime packets.
+
+The [exact regression](../experiments/check_support_cm_calibrated_numerator_only.js) checks full cancellation depths and per-palette bad-prime incidence on actual equal-score pure and nonpure quartets, both calibrations, exact Gaussian restoration and the coprime fold (6). The estimates above are deterministic height/divisor statements, not statistical assumptions about those tests.
