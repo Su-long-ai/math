@@ -5,8 +5,6 @@ The finite scans are diagnostics only; the ideal-divisor/unit argument is
 the asymptotic proof in notes/original-two-slope-norm-receiver.md.
 """
 from itertools import product
-from math import isqrt
-
 
 def f(x, kappa):
     return x**3 + kappa*x
@@ -83,3 +81,43 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def check_variable_bidegree_discriminants():
+    # A genuinely variable-coefficient bidegree-(2,2) carrier with both
+    # boundary lines. Choose one actual signed cubic row and tune alpha so
+    # that it lies on the carrier; then check both normalized discriminants.
+    kappa = 0
+    x, y, u, v = 2, 1, 3, 1
+    j, k = x-y, u-v
+    g = f(x, kappa)-f(y, kappa)
+    t = g-(f(u, kappa)-f(v, kappa))
+    A1, A2 = g//j, (g-t)//k
+    assert j*A1 == g and k*A2 == g-t
+
+    alpha = -(1+A1)*A2 - 2*j - A1 - (3*A1+j)*k
+
+    def F(J, K, G):
+        return ((G-t)*(J+G) + K*J*(alpha+2*J+G)
+                + K*K*J*(3*G+J))
+
+    assert F(j, k, g) == 0
+    a1, b1, c1 = 1+A1, alpha+2*j+A1, 3*A1+j
+    assert F(j,k,g) == j*k*(a1*A2+b1+c1*k)
+    disc1 = b1*b1-4*a1*c1*(g-t)
+    assert disc1 == (b1+2*c1*k)**2
+
+    # F^sharp(J',K',G') = F(K',J',G'+t).
+    b2 = (g-t) + k*(alpha+(g-t)+t) + 3*k*k*((g-t)+t)
+    c2 = 2+k
+    a2 = A2
+    assert F(k,j,g) == 0
+    assert F(k,j,g) == j*k*(a2*A1+b2+c2*j)
+    disc2 = b2*b2-4*a2*c2*g
+    assert disc2 == (b2+2*c2*j)**2
+
+
+if __name__ == "__main__":
+    main()
+    check_variable_bidegree_discriminants()
+    print("variable-coefficient paired discriminants: PASS")
