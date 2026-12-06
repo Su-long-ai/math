@@ -8,9 +8,13 @@ const phase=(c,s,x,y)=>2*(x+y)*(x*y-s*s)-c*s*(x-y)**2;
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1]], mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
 const norm=a=>a[0]*a[0]+a[1]*a[1];
 function chi(a,z,p,logs){if(!mod(a,p))return z===0?[1,0]:[0,0];const th=2*Math.PI*mod(z*logs.get(mod(a,p)),p-1)/(p-1);return [Math.cos(th),Math.sin(th)];}
-let graph=0,sums=0,additive=0;
+let graph=0,sums=0,additive=0,mixedNative=0;
 for(const p of [17,41,73,89]){
  const logs=dl(p);
+ for(let h=1;h<p-1;h++)for(const xi of [0,1,2])for(let u=0;u<p;u++){
+  let z=[0,0];for(let S=1;S<p;S++){const ang=2*Math.PI*mod(2*xi*inv(3,p)*S**3+u*S,p)/p;z=add(z,mul(chi(S,h,p,logs),[Math.cos(ang),Math.sin(ang)]));}
+  chk(norm(z)<=(4*Math.sqrt(p)+1e-9)**2,"same native q|s literal mixed Toeplitz and Gauss case");mixedNative++;
+ }
  for(const c of [0,1,-1]){
   const alpha=mod(-c+root(c?2:-1,p),p),beta=mod(-c-root(c?2:-1,p),p);
   const M=t=>mod((t-alpha)*inv(t-beta,p),p);
@@ -47,7 +51,7 @@ for(const p of [17,41,73,89]){
  }
 }
 const primes=[17,41,73],logs=primes.map(dl),cs=[0,1,-1];
-let fullOrtho=0;
+let fullOrtho=0,cusp=0;
 const code=[];for(let a=0;a<4;a++)for(let b=0;b<4;b++)code.push([a,b,(a+b)%4]);
 for(let i=0;i<code.length;i++)for(let j=0;j<i;j++)chk(code[i].filter((v,t)=>v!==code[j][t]).length>=2,"nonbinary code distance");
 const rec=(R,k)=>{
@@ -56,6 +60,12 @@ const rec=(R,k)=>{
 };
 function row(R,T,k){
  const [s,x]=rec(R,k),[u,y]=rec(T,k);if(s!==u||s===0||new Set([...R,...T]).size!==8)return;
+ const X=BigInt(x),Y=BigInt(y),S=BigInt(s),a0=2n*(X+Y)*(X*Y-S*S),a1=a0-S*(X-Y)*(X-Y);
+ const c3=3n*a0+2n*(X**3n+Y**3n)+6n*S*S*(X+Y);
+ const c2=a1-a0+2n*S*(X*X+Y*Y);
+ chk(c3===2n*(X+Y)**3n&&c2===S*(X+Y)**2n&&S**3n*c3*c3===4n*c2**3n,"literal true cubic, quadratic and cusp");
+ if(c3%73n){const v=Number(((c3/2n)%73n+73n)%73n);chk(Math.abs(chi(v,24,73,logs[2])[0]-1)<1e-9,"genuine gauged cubic-class positive");}
+ cusp++;
  const word=primes.map((p,i)=>mod(phase(cs[i],s,x,y),p));
  const ratio=word.map((a,i)=>mod(a*inv(1+mod(R[0]+2*T[0]+T[2],primes[i]-1),primes[i]),primes[i]));
  let extension=[1,0];for(let i=0;i<ratio.length;i++){let l=[0,0];for(let b=0;b<primes[i]-1;b++)l=add(l,chi(ratio[i],b,primes[i],logs[i]));l=l.map(x=>x/(primes[i]-1));extension=mul(extension,l);}
@@ -84,4 +94,4 @@ for(const k of [0,2,-3]){
  let n=0;outer:for(const S of m.values())for(const R of S)for(const T of S){const a=row(R,T,k);if(a){rows++;if(a===2)zeroes++;if(++n===80)break outer;}}
 }
 chk(graph>10000&&sums>10000&&additive>1000&&rows>200&&zeroes>0,"substantial full exponent/actual zero regression");
-console.log({fieldGraphIdentities:graph,allExponentMellinSums:sums,nativeZeroLevelFourier:additive,trueOctuples:rows,trueZeroCompletions:zeroes,actualFullOrthogonality:fullOrtho});
+console.log({fieldGraphIdentities:graph,allExponentMellinSums:sums,nativeZeroLevelFourier:additive,trueOctuples:rows,trueZeroCompletions:zeroes,actualFullOrthogonality:fullOrtho,actualCubeCusp:cusp,nativeMixedEigenvalues:mixedNative});
