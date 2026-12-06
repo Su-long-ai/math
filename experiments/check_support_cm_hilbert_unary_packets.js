@@ -24,7 +24,7 @@ function hs(a,b,p){
  return (m?-1n:1n)*((j&1n)?qchar(u,p):1n)*((i&1n)?qchar(v,p):1n);
 }
 const aff=(c,s,x,y)=>c===0n?[2n,x+y,x*y-s*s]:[x+y+2n*c*s,2n*x*y-c*s*(x+y)];
-let rows=0, octets=0, priv=0, tests=0, ramified=0, realNeg=0, unitAngle=0, crossDeep=0, crossTie=0, algebra=0;
+let rows=0, octets=0, priv=0, tests=0, ramified=0, realNeg=0, unitAngle=0, crossDeep=0, crossTie=0, algebra=0, crossHilbert=0, splitContact=0, inertContact=0;
 for(const k of [0n,2n,-3n,9n]){
  const A=Array.from({length:15},(_,i)=>BigInt(i+1)), S=new Map();
  for(const a of A)for(const b of A)for(const u of A)for(const v of A){
@@ -55,6 +55,17 @@ for(const k of [0n,2n,-3n,9n]){
     if(c===0n)continue;
     const t=J(-c,s,y),a0=AC(0n,s,x,y);
     ok(a0===2n*y*j+2n*x*t,"crossed true integer polarization");
+    if(a0&&x*y!==0n&&(x*y-s*s)!==0n){ 
+     const ps=new Set([0n,2n,...factors(2n*x),...factors(2n*y), ...factors(j),...factors(t),...aff(0n,s,x,y).flatMap(factors)]);
+     for(const p of ps){ 
+      ok(hs(a0,j*t,p)===hs(2n*x,j,p)*hs(2n*y,t,p)*hs(j,t,p)*hs(-1n,x*y*(x*y-s*s),p),"crossed Hilbert correction");
+      if(p>2n&&p%4n===3n&&s%p!==0n&&j*t*x*y%p!==0n&&a0%p===0n){
+       if((x+y)%p===0n){ok(qchar(j*t,p)===1n,"first physical branch splits");splitContact++;}
+       else {ok((x*y-s*s)%p===0n&&qchar(j*t,p)===-1n,"second physical branch stays inert");inertContact++;}
+      }
+      crossHilbert++;
+     }
+    }
     for(const p of factors(j)){
      if(p===2n||s%p===0n||a0===0n)continue;
      const [e,ju]=vu(j,p),[f,tu]=vu(t,p),[g,au]=vu(a0,p);
@@ -91,5 +102,5 @@ for(const q0 of Ps.slice(0,30)){
   }
  }
 }
-ok(octets>5000&&priv>100&&tests>100000&&ramified>1000&&realNeg>0&&unitAngle>1000&&crossDeep>0&&crossTie>0&&algebra>100,"nonvacuity");
-console.log("PASS actual same-score octets",octets,"eight-private",priv,"literal channels",rows,"all-place tests",tests,"odd branch places",ramified,"nontrivial real places",realNeg,"unmatched-depth units",unitAngle,"positive unequal depths",crossDeep,"tied depths",crossTie,"both-branch tests",algebra);
+ok(octets>5000&&priv>100&&tests>100000&&ramified>1000&&realNeg>0&&unitAngle>1000&&crossDeep>0&&crossTie>0&&algebra>100&&crossHilbert>100000&&splitContact>100&&inertContact>100,"nonvacuity");
+console.log("PASS actual same-score octets",octets,"eight-private",priv,"literal channels",rows,"all-place tests",tests,"odd branch places",ramified,"nontrivial real places",realNeg,"unmatched-depth units",unitAngle,"positive unequal depths",crossDeep,"tied depths",crossTie,"both-branch tests",algebra,"crossed Hilbert places",crossHilbert,"split/inert contacts",splitContact,inertContact);
