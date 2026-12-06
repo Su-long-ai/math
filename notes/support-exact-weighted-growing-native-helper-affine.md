@@ -78,3 +78,5 @@ Finally, on a substock of mass \(B_*\) with such a supplied six-plane, choose de
                 -O(\sqrt\ell\log\ell).
 \]
 Here \(\log R=\rho\ell+O(\sqrt\ell)\) so any reference to \(\log R\) in a scale estimate can use \(\rho\ell\). In particular low entropy of the *native composite plane pair* is not automatic. Unrestricted scalar E8 remains OPEN.
+
+[Exact finite regression](../experiments/check_support_exact_weighted_growing_native_atoms.js) verifies the nonuniform true positive projector and composite raw/score collision ledger on 32,768 original weighted root records, including both native 23 and 29 and their product on one actual nonzero level. It is not an experiment in the asymptotic power-excess case.
