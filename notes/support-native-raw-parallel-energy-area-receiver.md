@@ -1,6 +1,6 @@
 # Parallel raw displacements in a true matching are quadratic; a signed area has an early receiver
 
-**Main arbitrary-set cubic eighth moment OPEN.** The new early signed-area receivers are in §2. The [earlier exact projective-direction result](https://github.com/Su-long-ai/math/blob/8ea1a8c45357c26bf10cf24eb7334168f45b7b2a/notes/support-matching-lag-projective-direction.md) already pays unweighted equal directions and, more generally, short exact direction menus, and bounds the actual degenerate direction graph's row and column degrees. Section 1 below gives a direct arbitrary-complex-weight proof for equal directions, using an independent two-line summation of its zero-norm terms. It isolates a physical part of the [actual high-energy matching](https://github.com/Su-long-ai/math/blob/64c4642e5ed0d193cc16105c533583b1e0b3253f/notes/support-native-matching-pair-quotient-energy.md) with no covering hypothesis. Neither a modular parallelism nor a determinant supplied only by its late divisor names is the exact hypothesis. All symbols in the receiver are differences of real integer roots.
+**Main arbitrary-set cubic eighth moment OPEN.** The new early signed-area and missing-ratio receivers are in §§2–3. The [earlier exact projective-direction result](https://github.com/Su-long-ai/math/blob/8ea1a8c45357c26bf10cf24eb7334168f45b7b2a/notes/support-matching-lag-projective-direction.md) already pays unweighted equal directions and, more generally, short exact direction menus, and bounds the actual degenerate direction graph's row and column degrees. Section 1 below gives a direct arbitrary-complex-weight proof for equal directions, using an independent two-line summation of its zero-norm terms. It isolates a physical part of the [actual high-energy matching](https://github.com/Su-long-ai/math/blob/64c4642e5ed0d193cc16105c533583b1e0b3253f/notes/support-native-matching-pair-quotient-energy.md) with no covering hypothesis. Neither a modular parallelism nor a determinant supplied only by its late divisor names is the exact hypothesis. All symbols in the receiver are differences of real integer roots.
 
 Let \(f(x)=x^3+\kappa x\) for fixed integral \(\kappa\), \(S(x,y)=f(x)+f(y)\), and \(L=M^{o(1)}\). Work on the actual positive score-injective raw tail with all roots and actual integer scores of polynomial height in \(M\). Here \(m\) denotes the number of actual matching edges; \(n\) denotes the original root palette size. A physical matching means that no two different matching edges share a first endpoint or share a second endpoint.
 
@@ -75,8 +75,38 @@ More generally, at fixed first four roots an arbitrary bounded-degree curve \(F(
 
 This is a source-adaptive curve in the **two target chord displacements**, not a bound on arbitrary late determinant moduli or a projection onto global odd moments.
 
-## 3. What remains in the original weighted argument
+
+## 3. Four true heads and a short ratio menu cost the fourth power
+
+There is a stronger and different projection when one predicts the **ratio of the two missing tail displacements** rather than their signed area. Expose the four genuine head roots \(x,x',u,u'\) of \(E,E',F,F'\). They determine \(A=x'-x,\ W=u'-u\), and the signed head score difference
+\[
+                     K=f(u')-f(u)-f(x')+f(x).
+\]
+Let \(B=y'-y,\ Z=v'-v\) be the two missing tail displacements. On physical octets the exact tail score difference is \(K\). Require all eight actual roots distinct, so in particular \(y\ne v,\ BZAW\ne0\). For an arbitrary menu of at most \(J\) exact rational projective pairs \([B:Z]\) depending only on these four genuine heads, the original octets hitting the menu number
+\[
+                                     \ll L(J+1)n^4.            \tag{7}
+\]
+Thus the exact zero signed-area sector \(AZ-BW=0\) already costs \(Ln^4\) in the unrestricted original proper octets: its literal late ratio is the one early ratio \([A:W]\). There is no matching or modulus assumption in (7). This is not the earlier exposed-complete-lag direction menu: the four supplied roots here are the two head chords, and the predicted ratio involves **both wholly unsupplied tail chords**.
+
+If \(K=0\) the two actual head differences are exactly equal, and likewise the two actual tail differences are exactly equal. Each of these two four-root equalities has at most \(Ln^2\) solutions by the fixed nonzero binary score difference divisor receipt, so the original eight-root zero case is \(Ln^4\) before any ratio restriction.
+
+If \(K\ne0\), a named primitive \([B_0:Z_0]\) gives \((B,Z)=g(B_0,Z_0)\) with \(g\mid K\); thus it leaves \(L\) choices for the actual ordinary shifts. Completing squares gives the exact signed quadratic norm
+\[
+        3\{B(y+y')^2-Z(v+v')^2\}
+                        =4K-B^3+Z^3-4\kappa(B-Z).              \tag{8}
+\]
+At a nonzero right-hand side the same elementary binary norm argument as in §1 reads all remaining roots to subpower ambiguity.
+
+The zero branch of (8) is paid **globally**, independently of either the menus or the first four heads. Its actual positive centers imply \(B=g r^2,\ Z=g s^2\) with \(r,s\) positive coprime, \(g\ne0\). It also gives
+\[
+                     g(r^3-s^3)=2(sv-ry).
+\]
+Work at the **two actual tail bases** \(y,v\). Properness \(y\ne v\) implies \(r\ne s\), since \(r=s\) would force \(y=v\). Put \(h=r-s\). Reducing the displayed equation modulo \(h\) gives \(h\mid 2(v-y)\), because \(\gcd(h,s)=1\). For each of these \(L\) choices, the quadratic \(P_h(s)=3s^2+3hs+h^2\) divides \(2((v-y)s-hy)\); the resultant in \(s\) of these two polynomials is \(4h^2(y^2+yv+v^2)\ne0\). Hence \(P_h(s)\) divides a fixed nonzero polynomial-height integer. Its fixed values and the quadratic equation read \(s,r,g\) to \(L\) possibilities. This proves that all these degenerate four-tail records number \(Ln^2\). For each, its actual \(K\) is determined, and the number of four-head records with that signed lag is \(Ln^2\) (expose the two heads of one chord, then the other chord has a fixed binary score difference). Their complete scalar contribution is \(Ln^4\), no matter how the menu was assigned. This proves (7).
+
+In particular even a menu of length \(n^{1+\delta-\epsilon}\) on the correct four-head projection is sufficient to remove its covered proper octets from an excess \(T\ge n^{5+\delta}\) with a genuine power saving. The result **does not** supply such a menu on the unrestricted actual weights.
+
+## 4. What remains in the original weighted argument
 
 The geometric cut (2) plus the exterior \(D\) already excludes every contribution whose two raw displacement directions are exactly parallel, even with all directions varying and no curve cover. A hypothetical original excess must therefore come from genuinely nonparallel raw pairs. The pricing in (5) helps only if the assigned **exact** signed areas come from short early menus on that original stock, or another supplied early curve pays the actual target displacement. Knowing that a measured prime divides the area, or that area lies in a late CRT residue bucket, does not establish this. There is no unrestricted fifth-power upper here.
 
-[Exact regression](../experiments/check_support_native_raw_parallel_area.js) checks the completed squares and the integer divisor receipt on individual genuine differences, the determinant forecast including its exceptional vanishing values, and a true nonzero-lag rank-one physical matching example. It does not treat the finite pattern as superquadratic excess.
+[Exact regression](../experiments/check_support_native_raw_parallel_area.js) checks the completed squares and the integer divisor receipt on individual genuine differences, the determinant forecast including its exceptional vanishing values, and a true nonzero-lag rank-one physical matching example and a distinct eight-private resonant tail example. It does not treat the finite pattern as superquadratic excess.
