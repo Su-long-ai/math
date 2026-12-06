@@ -31,6 +31,10 @@ function shapeCheck(x,y,A,B,k){
  const Ndet=p*Y-q*X,J0=gcd(4n*g*g*V,Ndet),K0=gcd(V,Ndet),B_h=4n*g*g*abs(p+q)/gcd(4n*g*g*(p+q),Ndet);
  check(jetB%B_h===0n&&4n*(t/g)*jetB%(p+q)===0n,"reduced jet denominator reads primitive sum");
  check(4n*(t/g-k*(p+q))%K0===0n&&16n*g*g*(t/g-k*(p+q))%J0===0n&&jetB*J0===4n*g*g*abs(V),"jet denominator alone reads full V up to divisor and sign");
+ const ordinaryN=-(p+q)*((p+q)*(X+Y)+3n*(p-q)*(X-Y)),Q0=p*p-p*q+q*q,ordinaryB=4n*Q0/gcd(ordinaryN,4n*Q0);
+ const away23=a=>{a=abs(a);while(a%2n===0n)a/=2n;while(a%3n===0n)a/=3n;return a;};
+ const ord=away23(ordinaryB),norm=away23(Q0);
+ check(norm%ord===0n&&norm/ord===away23(gcd(Q0,Ndet))&&4n*(t/g-k*(p+q))%(norm/ord)===0n,"literal ordinary denominator shares jet's primitive cancellation");
  if(jetA!==0n)check(jetB*(p*y-q*x)===2n*g*g*V*jetA,"complete endpoint plus exact jet");
  if(t/g===k*(p+q)){
    check((jetB*X+4n*g*g*jetA*q*q)%(g*p)===0n,"zero residual integer jet auxiliary");
