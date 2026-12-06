@@ -61,3 +61,31 @@ The true radical receiver permits subtraction of any source-known menu of \(J_0\
 One can also subtract any predetermined list of \(J_1\) actual ordinary gap values per original exact level, on either shore: by the [same-gap square-root estimate](https://github.com/Su-long-ai/math/blob/e310cc2408c2f4960a080507a7ffd161470045b8/notes/support-denominator-gap-overheight-packet.md#4-same-original-stock-square-root-pricing-for-one-readonly-gap) its marked cost is \(L n^2\sqrt{J_1\mathcal T}\), with the same d attachment. At \(J_1\le n^{1+\delta-8\beta-\epsilon}\) this is negligible. Choosing the complete \(O(n)\) interval gap list removes the actual known fifth-scale interval baseline entirely while preserving (1) under fixed-power excess. This removes a named structured baseline and an exact digit principal term only. It does not prove signed excess above a general Haar–Kloosterman baseline, does not pay the other late prime names, and does not turn the alternate recut into the old \(p\mid t\) conductor.
 
 [Exact actual physical test](../experiments/check_support_fresh_secant_fixed_mixed.js): \(p=23,\ t=-204651685\) is a unit, \(d=-47819898\) is divisible by p, the literal secant has a simple pole and all four within-source scores are distinct mod p. Thus even the true internal source score product can be vetoed. The fixed mixed full Fourier average and its principal-deleted version both match their direct formulas.
+
+
+## 4. Same declared prime and faces: an exact inert Haar baseline and centered norm bound
+
+For pure cubes restrict to the still positive-density bank \(p\equiv11\bmod12\); this preserves the supply argument. At fixed original exact \(t\), alternate \(S\bmod p\), and the true common low \(e\) digits of \(x\), the first raw residue \(x_0\) is fixed and so is \(v_0\): \(v_0^3=t+S-x_0^3\bmod p\), uniquely since p is inert. Both source and target remaining raw signatures \(\alpha=(y,u)\), \(\beta=(y',u')\) run on the **same** genuine \(\mathcal C_S:u^3+y^3=S\). In this notation all entries are first residues. On the measured law the old horizontal denominators disappear exactly:
+\[
+ g-G=(u'-y)Q(u',y)=(u-y')Q(u,y'),\qquad
+ H=(x_0-u')Q(u',y)+(u-v_0)Q(u,y').
+\]
+Thus after all actual first-residue unary phases, including the corrections in (1), the only cross polynomial is
+\[
+ \Psi(\alpha,\beta)= y u'(x_0-u'-y)+u y'(u+y'-v_0).
+\]
+The angular part is independently the cyclic translation kernel \(K(z)=1_{z\ne0}e_p(-A_0/z+Cz)\) on the **next** genuine digit, with \(A_0=3x_0^2\ne0\). The fact that the next digits differ is exactly the claimed valuation \(e\). The shifted principal eigenvalue \(\lambda_0=\sum_z K(z)\) has \(|\lambda_0|\le2\sqrt p\), and the entire digit convolution has the same norm bound by Weil.
+
+In a fixed such physical block, write \(\mu_\alpha(b)\) for the true row weights with signature \(\alpha\) and high digit \(b\), \(m_\alpha=\sum_b\mu_\alpha(b)\), and \(\Delta_\alpha=\mu_\alpha-m_\alpha/p\). Temporarily extend the stated phase to the exact repeat, undefined-face and \(d=0\) holes using the already-defined unit score product for \(-X_p\) and the displayed field formula for \(H\); the two additive formulas still make sense on that screen. One can subtract these exact holes afterwards at the same prices as §1. With the original weights and fixed \(C\), next-digit Haar replacement in a given entry means \(\lambda_0 m_\alpha m_\beta/p\), and the exact remainder before the first-digit phases is
+\[
+           \langle\Delta_\alpha,K\Delta_\beta\rangle .
+\]
+The two terms linear in the deviations are zero by constant row and column sums of \(K\). This compares with a specific actual conditional null, not an arbitrary field-stock model.
+
+The full horizontal matrix \(e_p(\Psi(\alpha,\beta))\) on \(\mathcal C_S(\mathbb F_p)\) has norm \(O(p^{3/4})\). For \(S\ne0\), its two distinct source signatures differ on the target by a polynomial with squared terms \(-(y-\tilde y)u'^2+(u-\tilde u)y'^2\). At at least one of the three geometric infinity points \(u'/y'=\zeta,\ \zeta^3=-1\), the leading quadratic coefficient does not vanish. Thus the difference has a pole of order \(2\) there and cannot be \(W^p-W+\mathrm{constant}\). Its complete additive sum on the smooth affine Fermat curve is \(O(\sqrt p)\) by the [Weil–Deligne curve bound](https://www.numdam.org/item/PMIHES_1980__52__137_0/), with bounded genus and pole orders; the one possible simple-pole degeneracy at other places does not affect nontriviality. If \(S=0\), the actual inert locus is the line \(u'=-y'\), and the same difference has nonzero quadratic term \(-2(y-\tilde y)y'^2\), so the Gauss bound applies. Gram's row sum is \(O(p^{3/2})\) in either case (the signature count is \(\le p\)). Completing the full signature–digit product and restricting by unary masks therefore bounds the actual centered block, independent of all unitary unary gauges of (1), by
+\[
+                   O\!\left(p^{5/4}\sum_\alpha\|\Delta_\alpha\|_2^2\right).
+\]
+The Haar part itself is at most \(O(p^{1/4}\sum_\alpha m_\alpha^2)\). These are blockwise completely measured upper bounds, not estimates for arbitrary subsequently selected edge masks or adequate global scalar exponents.
+
+Crucially the positive averaging in (1) does **not** force a surplus above the more intrinsic null just defined. Conditional on a fixed nonzero pole digit, its average is \(p^{-1}+p^{-2}e_p(-A_0/z)\). The correct uniform-null digit distribution **conditional on a nonzero pole** gives its average over \(z\in\mathbb F_p^\times\), namely \(p^{-1}-1/[p^2(p-1)]\). Subtracting it leaves only \(p^{-2}(e_p(-A_0/z)+1/(p-1))\), whose real part is not of constant sign. (For unconditioned Haar replacement on the full clone space, include its factor \(1-1/p\) of allowed nonzero digits as well.) The original all-stock lower is genuine; a beyond-null lower still needs additional conditional digit information or an excess-sensitive global estimate. High-digit flatness cannot be replaced by an assertion of small actual gap support.
