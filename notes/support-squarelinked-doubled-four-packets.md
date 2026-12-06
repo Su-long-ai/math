@@ -1,0 +1,59 @@
+# Square-linked doubled calibrations and four exclusive long prime packets
+
+**Unrestricted \(E_8\) OPEN.** This variant of the [true early common Q/private packet supplier](https://github.com/Su-long-ai/math/blob/e5f4c82b4a0d00bb4cc7ca492738fc9fabe11088/notes/support-cm-complements-paid-small-and-private-long-packets.md) keeps the original symmetric weights but uses two actual **doubled** elliptic abscissae, not the original undoubled \(K_t\)'s. Two calibration integers can be made to have square product, with no extra fixed-power cost. Two more genuine long private packets then divide explicit linear Möbius factors, simultaneously with the original two addition-polynomial packets.
+
+## 1. Actual doubled points and the split integer
+
+At each original level \(s\ne0\), take \(X=L_2(N_E/s)\), \(Y=L_2(N_F/s)\) from the two actual curvature rows on \(E:y^2=x^3-x\). The fixed transformation has degree four; a fixed true \(s,X\) or \(s,Y\) still leaves at most \(L=M^{o(1)}\) physical rows. Write \(X=a_E/b_E,\ Y=a_F/b_F\) in lowest terms with positive denominators and use the actual integers \(S=b_Eb_Fs,\ U=a_E b_Fs,\ V=b_Ea_Fs\) (with \(S\) signed). Let
+\[
+ K_t=S^4F_{X,Y}(t),\quad
+ F_{X,Y}(t)=(X-Y)^2t^2-2(X+Y)(XY-1)t+(XY+1)^2 .
+\]
+Choose three independent global integers \(\sigma,A,B>0\) in one polynomial-size interval, all fixed after the single averaging step. Set
+\[
+             t=\sigma A^2,\qquad u=\sigma B^2,\qquad d=\sigma AB,\qquad
+             L_\pm=UV+S^2\mp dS(U-V).
+\]
+Thus \(tu=d^2\) exactly, and the old divided difference becomes
+\[
+                       uK_t-tK_u=(u-t)L_+L_-.
+\]
+The signs \(+\) and \(-\) here refer to the two displayed fixed integer factors, not signs selected separately at different primes.
+
+With high-order original reductions, \(S,U,V\) are units at each admissible prime after the usual unary \(s\)-gate (the two doubled abscissae are finite nonbranch). If the true twists of these two points agree, the ordinary roots of \(F_{X,Y}\) are the abscissae of their sums and differences. These group points are themselves doubles, **on the same twist**. Therefore each of the two roots, if unit, has Legendre sign that common twist: \(x([2]P)=(X_0^2+1)^2/(4d_0 Y_0^2)\) on \(d_0Y_0^2=X_0^3-X_0\). This is the physical reason the two calibrations can share the same squarefree multiplier.
+
+Use the usual ordinary conditions \(X\ne Y\), \(XY+1\ne0\), \(X,Y\ne0,\pm1\), and discard possible branch roots of \(F\) in the \(Q,R_1,R_2\) banks. Clearing the denominators, the pair conditions are fixed-degree polynomials of polynomial height. Their exact zeros cost \(Ln^4\): with fixed \(s\) and live \(X\) each restricts \(Y\) to boundedly many rational options, and the transformed row receiver applies; the same is true for unary poles. For any nonzero pair flag, its hostile prime divisors in the positive-power banks are \(O(1)\), so its removal in the reciprocal-weighted source costs a power-small proportion. This is done on the original positive weights, not as an arbitrary mask in a signed operator. Original high-order flags can be screened as in the prior supplier, increasing the starting cutoff by the constant factor two if needed.
+
+## 2. Exact local probabilities, with one global Möbius branch at Q
+
+Write \(Z=(XY+1)/(X-Y)\) on the ordinary chart. The product of the two addition roots is \(Z^2\), whether or not they are rational. If a prime is in the old equal-twist \(Q,R_1,R_2\) rosters, the roots are distinct rational units of the common quadratic sign.
+
+* At \(p\mid Q\), ask for \(t,u\) at the **two different** simple roots, and also \(d=Z\). Choose \(\sigma\) of the common required Legendre sign, a fraction \((p-1)/(2p)\) of residues. For each ordering of the two roots there are four \(A,B\) sign choices; exactly two have \(d=Z\). Thus the joint leading probability is \(2p^{-2}(1-1/p)\). At the lifts require \(v_p(K_t)=v_p(K_u)=v_p(L_+)=1\), which loses \(O(1/p)\) of lifts: the three individual linear derivatives are nonzero (\(t\) in \(A\), \(u\) in \(B\), and \(d\) in \(B\)), so a union bound suffices, without assuming three simultaneous independent derivatives. Here \(L_-\) is a unit.
+* At \(p\mid R_1\) require that \(t\) hit one of the two roots with valuation one and that \(u\) avoid both roots; interchange \(t,u\) at \(R_2\). Conditional on the correct \(\sigma\) sign each variable has four leading root residues. The resulting probability is \(2p^{-1}(1+O(1/p))\) per prime, as in the former independent-calibration supplier. Both \(L_\pm\) are units: if \(d^2\) were the product of the roots then \(u=d^2/t\) would be the other root.
+* At \(p\mid R_3\) require \(d=Z\), and at \(p\mid R_4\) require \(d=-Z\), with \(K_t,K_u\) both units. No twist equality is needed in these banks. For each fixed prescribed nonzero \(d\) there are \((p-1)^2\) choices of the three units, and \(t=\sigma A^2\) is then uniform in \(\mathbb F_p^\times\) (choose \(A\), set \(\sigma=t/A^2\), then determine \(B\)). Avoid the at most two actual addition roots and the at most two \(t\) for which \(t=u\) (i.e. \(t^2=d^2\)); \(u=d^2/t\) then avoids the roots as well. Require valuation one on just the selected \(L_\pm\) by its nonzero derivative in \(B\), and the other three slots are units. The probability is \(p^{-1}(1+O(1/p))\).
+
+At every genuine \(p\mid Q\) this gives the **same sign** and one global rational map
+\[
+             Y=\frac{dX-1}{X+d}\pmod p .
+\]
+The denominator is a unit there: at \(X=-d\), a hit would force \(d^2=-1\); then the ordinary two-root condition and \(XY+1=d(X-Y)\) can be screened by the unary \(X^2+1\ne0\) gate on the high-order doubled point (order four otherwise). Thus \(Q\) fixes the actual global Möbius prediction for the lower abscissa, not a per-prime choice from two rational maps. The **same common Q** is still readable from either full physical shore: \(F_{t,u}(L_2(X))=F_{t,u}(L_2(Y))=0\bmod p\) by the sum/difference identity, with the fixed-degree doubled transformation \(L_2(X)=L_4(N_E/s)\). The numerator of each earlier polynomial is nonzero after the standard exact paid exceptions, and its true positive-power prime supports give \(O(1)\) possible \(Q\)'s. Neither the Möbius relation nor the upper preimage recipe pays a private prime name.
+
+## 3. One joint original positive extraction; genuinely extra primitive support
+
+Take the same \(Q\asymp n^\beta,\ \beta<\delta\) bank as before, and four disjoint fixed-length private bank products in the interval
+\[
+                 n^{1+\delta-\eta}<R_i<n^{1+\delta},
+\]
+with fixed exponent margins and all their prime factors in the requested positive, sufficiently small exponent windows. These banks can be chosen disjoint from each other and \(Q\) by disjoint prime scale intervals. Each \(\sum_{R_i}1/R_i\asymp1\). For each choice of all names start from the original symmetric nonnegative row square, with the early unit/high-order screening. Co-bin by the actual quadratic signs at \(Q,R_1,R_2\) only, before imposing the root events. The \(2\) factors in each leading probability for those three slots repay exactly the Cauchy sign loss. The extra \(R_3,R_4\) reciprocal terms do not get another dependent sign mask. With the named pair flags paid before sampling, this leaves expected true marked mass \(\gg T\sum_Q Q^{-2}=T n^{-\beta}/L\).
+
+Use the same three global interval draws modulo the product of the selected prime squares (and only those actual disjoint banks), a fixed polynomial-height modulus. The interval distribution simulates this full three-variable CRT law with uniformly small relative error by fixing its exponent large enough. Hence one truly common \(\sigma,A,B\) yields that original weighted mass. Each octet has boundedly many attachments, all made of actual primes in the four nonzero polynomial-height integers; the first complementary slot also has actual valuation-one at \(L_+\). The private slots are **exclusive**: each is valuation-one on its assigned integer and a unit on the other three. No asynchronous stock intersection or redeclaration of an existing modulus is made.
+
+More concretely write \(K_t/K_u=i/j\) in lowest terms, \(j>0\). The two additional packets \(R_3,R_4\) lie in the literally different integer
+\[
+                               B^2 i-A^2 j
+\]
+at exact valuation one: \(u-t\), both \(K\)'s and their common divisor, and \(\sigma\) are units on these primes, while exactly one \(L\) factor has valuation one. Thus these primes really are disjoint from both original private numerator/denominator packets, and occur on an outside linear expression in the *primitive* ratio with a prescribed square coefficient pair. This is not a claim that they occur in the radical of \(ij\) itself or that their names are early priced.
+
+The [centred private CRT Gram](https://github.com/Su-long-ai/math/blob/e1e4f3eea8f2a9cd2e30c522dfd064f13098a1b4/notes/support-early-q-private-crt-centred-gram.md) also applies to this actual four-slot sampling law: conditional on the genuine early residues of \((\sigma,A,B)\), the banks remain disjoint and shared-prime simultaneous hits in a fixed role need a shared root of the same physical \(F_{X,Y}\) polynomial (\(R_1,R_2\)) or equality of the corresponding rational \(Z\) (\(R_3,R_4\)). A fixed true opposite shore allows boundedly many companions for an exact root or exact \(Z\), and any nonzero resultant or rational difference has bounded positive-power prime support. The marginal probabilities above provide the same reciprocal bookkeeping. For the finer native \(Q\)-operator on the doubled source, distinguish phases of \(F_{X,Y}(t)/p\) as actual rational numbers from phases of the padded full integer \(K_t/p\): the \(S^4\) factors are unary for pure multiplicative tests (and cancel in a quotient), but cannot silently be removed from mixed additive modes. No signed contradiction or fine-digit atom gain is claimed.
+
+[Exact physical regression](https://github.com/Su-long-ai/math/blob/6cb591ea116673d66689793198cb1e18f9e5543c/experiments/support-squarelinked-doubled-four-packets.js) uses eight distinct true integer roots on the same \(s=4097\), exactly doubles both rational CM points, and finds one global triple with old complementary \(p=19\) and private \(p=37,61,43,53\) on \(K_t,K_u,L_+,L_-\) respectively. It checks exact valuations and the divided-difference integer identity and its actual primitive-ratio digits.
