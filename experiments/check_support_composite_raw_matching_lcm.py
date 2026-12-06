@@ -105,3 +105,22 @@ for k,p,a,c in score_fixtures:
                 classes.setdefault((x**3+k*x)%D,[]).append(x)
         assert max(map(len,classes.values()))<=3
 print(len(score_fixtures),"literal smooth score-only packets and their prime-power lifts PASS")
+
+# Effective raw precision without any nonsingularity assumption.
+profiles=0
+for p in (2,3,5,7,11):
+    for a in range(1,4):
+        D=p**a
+        for k in (0,2,-3,17):
+            by={}
+            for x in range(D):
+                v=3*x*x+k
+                r=0
+                while r<a and v%p==0:
+                    v//=p
+                    r+=1
+                e=max((a+2)//3,a-r)
+                by.setdefault(((x**3+k*x)%D,r),set()).add(x%p**e)
+            assert max(map(len,by.values()))<=3
+            profiles+=len(by)
+print(profiles,"possibly ramified derivative-profile fibres PASS")
