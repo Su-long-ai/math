@@ -181,3 +181,27 @@ Average across p by Hölder, using \(\sum_{p,t}R_tB_{p,t}\ge\sum_{p,t}B_{p,t}^2\
 * With \(\omega=(Q(u,y),x)\bmod p\), take \(I\le p^2,J\le6p\) and pay **one additional** factor \(P\). Both named early divisibilities and both global calibrations now hold on the same measured physical prime.
 
 For an exact norm match the fixed-\((t,Q)\) fibre costs \(L\), so under the true global reference law its probability for any exposed \(E\) is at most \(Ln^4/\mathcal T\); for a shared physical root use the \(Ln\) per-fixed-root-and-t fibre to get \(Ln^5/\mathcal T\). These are the same absolute averaged hole budgets \(Ln^4|\mathcal P|\) and \(Ln^5|\mathcal P|\) as in §5, adequate on the stated lower scales when \(\beta\) is sufficiently small. One can keep both prime-divisor predicates on the whole unbinned sum: they are genuinely unary on the original physical shores. The real reference is fixed after the original arbitrary early-support veto but before focal records; the argument does not condition independent octets on the same large label or pretend that their t's agree. The single raw-anchor version is an actual linear-displacement prime name even though the proof also uses the old nonlinear focal phases. None of the variants discovers the other late denominator primes.
+
+
+## 8. The exact reversal-lattice parity and a same-prime genuinely unit two-secant compound
+
+The rational rank-nine [ordinary full reversal receiver](https://github.com/Su-long-ai/math/blob/ea37b272/notes/original-full-word-reversal-support-receiver.md) must not be interpreted as an integral primitive span for quadratic characters. In the signed opposite-score matrix, a single full axis reversal has two complementary \(2\times2\) checkerboard blocks with entries \(\pm1\). One comes from each fixed value of the reversed axis bit; the increasing-edge conventions only contribute an explicit rational overall sign when score differences are all oriented globally from plus to minus. Its mod-2 support is \(r_i+c_j+1\), where the indicator row and column vectors each have two ones. Row/column permutations preserve this additive form. Their mod-2 linear span is exactly the five-dimensional space of matrices \(u_i+v_j\) with even \(u,v\): varying one two-element subset with the other fixed generates every even row or column vector; the common constant-vector kernel has dimension one.
+
+Conversely choose a \(+1\) in each opposite checkerboard block. The mixed \(2\times2\) entry difference on those two row and two column positions is \(2\); the other two entries there were zero. Applying \((1-\mathrm{row\ swap})(1-\mathrm{column\ swap})\) to the true reversal exponent vector therefore gives twice that elementary rectangle. Permute actual same-sign slots to get twice every rectangle. The integer reversal lattice thus contains twice the full zero-margin integer lattice and has index exactly \(2^{9-5}=16\) in it. In particular an odd elementary rectangle exponent cannot be read from these reversals alone in the quadratic character. An exact square of any elementary rectangle is available as a product/quotient of four **complete** literal reversals, with the fixed overall signs accounted for. This argument is about original cube assignments, not independently changing the poles inside one face.
+
+For the physically matched inert branch of §6, \(x'\equiv x\) and \(v'\equiv v\pmod p\). Assume \(p\) is outside \(f(v)-f(x)\) and both derivatives, which can be included in the early veto. Besides the actual upper \({\cal R}_x={\cal R}\), use the genuine lower normalized offset
+\[
+ {\cal R}_v=Q(v',v)/(v'-v)-Q(y',u)/(y'-u).
+\]
+Its first denominator marks the real tail/tail displacement and its second is a unit by the same head/tail screens. Both top and bottom secants have precise actual poles. Let \(C_x=f(x')-f(x), C_v=f(v')-f(v)\) and use the *actual* opposite-sign score rectangle
+\[
+ W_\square=\frac{C_x C_v}{[f(v')-f(x)] [f(x')-f(v)]}.
+\]
+For any positive actual valuations of the two pole displacements, \( {\cal R}_x C_x\equiv-f'(x)^2\) and \( {\cal R}_v C_v\equiv f'(v)^2\pmod p\), each a genuine unit by the cubic difference factor and its unit derivative. The cross denominator above is a unit congruent to \(-[f(v)-f(x)]^2\). Hence
+\[
+       {\cal R}_x^2 {\cal R}_v^2 W_\square^2
+        \equiv
+       \left(\frac{f'(x)f'(v)}{f(v)-f(x)}\right)^4
+       \pmod p
+\]
+as an actual \(p\)-adic **unit**, with no equality of the two pole valuations or \(p^2\mid d\) needed. Substitute the exact four complete reversals for \(W_\square^2\). At any prescribed multiplicative character order, including odd orders, the result is an ordinary field character of a true unit after the displayed early unary source correction, not an illicit zero extension of its individual pole factors. On this real branch it is identically principal after that unary correction: this is a definite local dependence that a prospective joint nonprincipal upper has to respect, not a new excess-sensitive lower or a price for the prime names.
