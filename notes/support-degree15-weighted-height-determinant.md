@@ -41,3 +41,18 @@ Here their bad-prime factor is \(O(\log (2+\|F_H\|))\) for fixed degree. The \(M
 The already proved actual degree-at-most-three bound applies to their union on \(S\). For the rest the uniform affine curve bound of [Binyamini–Cluckers–Novikov, Theorem 2](https://arxiv.org/abs/2302.04209) in fixed ambient dimension gives \(O(d_i^2 M^{1/d_i}(\log M)^{O(1)})\) for each geometrically integral degree-\(d_i\) piece. If a piece is not defined over \(\mathbf Q\), its rational points lie at conjugate intersections and the same \(d^2\) payment suffices when aggregated by rational components. For \(d_i\ge4\), \(d_i M^{1/d_i}\ll M^{1/4}+d_i\): below \(\log M\) the function is decreasing, and above \(\log M\) the exponential factor is bounded. The bounded total degree gives exactly the last two terms of (1). To make \(A\le M^{1/4+o(1)}\), the height exponent is \(2\cdot15^{3/2}(1/\sqrt{15}-1/4)=30-\frac{15}{2}\sqrt{15}\).
 
 All statements are for the same actual raw tuples on a supplied carrier. No top-height lower bound for every carrier, nor a source for a short menu of such carriers, is claimed. In particular a genuine carrier with normalized projected weighted height much smaller than \(M^{0.9526\ldots}\) is not paid at the fifth-power endpoint by this argument.
+
+
+## A genuinely scaled low-height family exists
+
+This demonstrates the missing hypothesis is not automatic from bounded weight and genuine roots. It is not an energy counterexample. For pure cubes use
+\[
+ (x,y;u,v)=(8,2;16,23),\quad (J,K,G)=(6,-7,504),\quad t_0=8575,
+\]
+and
+\[
+ F(J,K,G)=J(G-8575)(G-503)+KG+JK(-1194+J+K+JK).
+\]
+Both literal boundaries and their nonzero slopes hold, and the given actual four roots satisfy the equation. The J- and K-degrees are two and the genuine weighted degree is seven. It is geometrically irreducible: as a quadratic in K the leading coefficient is \(J(1+J)\), the linear coefficient \(G+J(-1194+J)\) is coprime to the leading and constant coefficients in the coefficient ring, and the discriminant at \(J=1\) is the separable quadratic \((G-1193)^2-8(G-8575)(G-503)\). A polynomial square over the fraction field would specialize to a polynomial square here, which it does not. As a quadratic in J, the discriminant at \(K=1\) is \(((G-8575)(G-503)-1193)^2-8G\), also nonsquare by the degree of a difference of two squares. Thus it meets the true two-slope assumptions of the raw degree calculation.
+
+Scale the four actual roots by an arbitrary positive integer \(L\), hence \(t=t_0 L^3,\ J,K\) by L, and G by \(L^3\); scale the carrier equation by these same weighted substitutions. Its projective raw surface is the actual affine dilation of the fixed genuine degree-fifteen surface, not a modular approximation. For any fixed bounded affine projection, its degree-k primitive equation coefficients before fixed-coordinate translations are proportional to \(L^{15-k}f_{k,0}\). The content divided out is bounded by the nonzero fixed leading coefficient of the base projected surface, and the finitely many bounded projections only change this constant. Thus \(H_M(f)\asymp1\) at \(M\asymp L\), including bounded translations. For each L one may add entirely unrelated genuine integers to the four-root alphabet so \(n\asymp\sqrt M\) without changing the carrier's admission of these four roots. This does not assert many actual rows on any member. The [actual scaled regression](https://github.com/Su-long-ai/math/blob/bb8869b77da00eb7b3b6decb9934f7aff0bf9888/experiments/degree15_scaled_low_height_regression.js) verifies 105 literal scales and 1,357 boundary identities.
