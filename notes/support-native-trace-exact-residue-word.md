@@ -93,3 +93,23 @@ One can now take \(P=\exp((\log\log(3n))^2)\), \(k=\lfloor (1+\delta)\log n/\log
  n^{o(1)}\sqrt n\,P^{-\ell/2}.
 \]
 Multiply each by its support Haar weight. Both resulting expressions are maximized at \(\ell=k\), and \(\le n^{-\delta/2+o(1)}\) there. Summing over the \(2^k=n^{o(1)}\) supports preserves this estimate. The empty support contributes at most \(P^{-k}n^{o(1)}\). The old one-sided weighted extension, arbitrary prime-aware factored forecasts, and optional early choice of \(c_i\)'s remain valid as before. Thus one fixed list, uniformly all permitted predictors, gives actual all-unit match mass at most \(W n^{-\delta/2+o(1)}\). Any forecast menu of size \(n^{\delta/2-\epsilon}\) for fixed \(\epsilon>0\) therefore has \(o(W)\) coverage. The earlier polylogarithmic-bank count with larger \(k\) is also available, with exponent loss at most \((1+\delta)/A+o(1)\), from (3). The same full-character argument with just one typical superlinear prime \(p\asymp n^{1+\delta}\) gives the same near-sharp probability for that exact original residue alone. No full finite-field joint-uniformity at a prime dividing a separately selected record-specific phase is claimed.
+
+
+## 6. Additive forecasts, and the exact positive cube that an additive gauge can hide
+
+The single additive Airy identity is also recorded in the [native companion-square work](support-native-singular-companion-square-mode.md), with its linear summands allocated differently. In the present unmodified notation it is
+\[
+ A_c(X,Y)=\Phi_c(X+Y)-\Psi_c(X)-\Psi_c(Y),\qquad
+ \Phi_c(t)=\tfrac23t^3+cs\,t^2,\quad
+ \Psi_c(t)=\tfrac23t^3+2cs\,t^2+2s^2t .
+\]
+It holds as an exact rational-polynomial identity for the **unscaled native integers** \(X=N_E,Y=N_F\). At a good measuring prime it is a completed additive Hankel convolution modulo independent unary gauges, with \(O(\sqrt p)\) operator norm at every nonzero scalar additive frequency by the cubic Weil bound. In fact for the **joint** unmodified vector \((A_0,A_1)\), one frequency \((a,b)\) has mixed \(\Phi(t)=2(a+b)t^3/3+bs\,t^2\). Whenever it is nonzero this is a quadratic or cubic Fourier operator with the same bound; whenever it is zero the kernel becomes exactly a product of unary factors. The fraction of dormant vector frequencies at one prime is \(1/p^2\) if \(p\nmid s\) and \(1/p\) if \(p\mid s\). It is bounded by \(1/p\) separately at **every** actual \(s\), so the active-support sum of §5 applies without assuming the set of dormant frequencies independent of \(s\). In (2) use the active product for that term and the separate nonnegative original exact-score fold; then bound each support Haar weight above by \(P^{-(k-\ell)+o(1)}\), before summing its original exact rows. Exact additive orthogonality therefore gives the same \(Wn^{-\delta/2+o(1)}\) upper for joint word matches to arbitrary five-root **plus** lower-unary residue forecasts, with the same original positive weights. This is a different guarantee from multiplying forecasts in §§4–5.
+
+There is also an exact, positive feature of these same original integers, which must not be mistaken for the unmodified multiplicative phase. Let \(Z=X+Y\) and form the two **additively gauged** native expressions
+\[
+ C_3=3A_0+2(X^3+Y^3)+6s^2(X+Y)=2Z^3,\qquad
+ C_2=A_1-A_0+2s(X^2+Y^2)=s Z^2 .
+\]
+They satisfy \(s^3 C_3^2=4 C_2^3\) on the full real stock. At \(p\equiv1\bmod3\) off \(Z=0\), the order-three character of \(C_3/2\) is identically \(1\). This is a genuine supplied **gauged** arithmetic signal, and a sharp obstruction to treating arbitrary additive unary gauges as harmless in the multiplicative forecast upper. It is not a contradiction to the additive operator: on the *complete* original \(X,Y\) residue plane \(Z\) is uniform and the resulting normalized nonzero cubic Fourier coefficients already have the standard \(O(p^{-1/2})\) size. Fourier expanding the cube-residue test does not promote that geometric square-root signal to the larger coherent lower one would need. This comparison only uses the complete plane for the correct field baseline, not as a model of an original excess.
+
+Finally, on an **old** prime \(p\mid s\), the literal mixed kernel \(e_p(\xi A_c)\chi(A_c)\) also becomes a one-variable Hankel convolution: \(A_c=2XY(X+Y)\bmod p\), so after independent unary factors its symbol at \(Z\) is \(e_p(2\xi Z^3/3)\chi(Z)\). The rank-one cubic/character sum gives \(O(\sqrt p)\) for every nontrivial pair of frequencies. This is the native old phase, but its same-\(p\mid s\) weighted fold still needs a distinct positive source or paid atom estimate conditional on that very \(p\). The fresh-prime divisor average does not provide that estimate, and the positive cube just described has a different additive gauge.
