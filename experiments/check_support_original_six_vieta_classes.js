@@ -72,3 +72,24 @@ for(const [P,Q,R,S] of [
  ok(D*k**3n+T*g**3n===c&&C*j**3n-T*g**3n===d,"both opposite exposed-root binary equations");
 }
 console.log("PASS five-class final binary reductions on both actual native octets");
+
+let rayChecks=0;
+for(const A of [
+ Array.from({length:35},(_,k)=>BigInt(k+1)),
+ Array.from({length:45},(_,k)=>1n+BigInt(k*k+k)),
+ [1n,2n,3n,4n,6n,8n,9n,12n,16n,18n,24n,27n,32n,36n,48n,64n],
+]){
+ const ratios=new Map(),prod=new Map();
+ for(const x of A)for(const y of A){
+  const g=gd(x,y),k=(x/g)+"/"+(y/g),p=x*y;
+  ratios.set(k,(ratios.get(k)||0)+1);prod.set(p,(prod.get(p)||0)+1);
+ }
+ const energy=M=>[...M.values()].reduce((s,b)=>s+b*b,0);
+ ok(energy(ratios)===energy(prod),"actual multiplicative energy identities");
+ for(const k of [1,2,3,5,10,A.length]){
+  const heavy=[...ratios.values()].filter(x=>x>k).reduce((s,b)=>s+b,0);
+  ok(k*heavy<=energy(prod),"actual three-unexposed heavy ray ledger");
+  rayChecks++;
+ }
+}
+console.log("PASS",rayChecks,"actual popular raw-ray checks");
