@@ -51,6 +51,27 @@ function run(log) {
  const cos=x=>Math.cos(2*Math.PI*x/P);
  for(let A=0;A<P;A++)for(let B=0;B<P;B++)for(let C=0;C<P;C++)for(const [phi,h,k,l]of out)sum+=cos(phi+A*h+B*k+C*l)/P**3;
  insist(Math.abs(sum-proj)<1e-8,"unbinned original Fourier identity");
+
+ const xi=([x,y,u])=>2n*x*x+x*y+(x-y)*u;
+ const Gamma=E=>{const [x,y,u]=E;return m(3n*x*x*(f(u)-f(y)))*((m(xi(E))*inv(m(3n*x*x)))**2)%P;};
+ insist(E0.every((x,i)=>!m(x-F0[i]))&&Gamma(E0)===Gamma(F0)&&Gamma(E0)>0,"same genuine first signature and early coefficient");
+ const [px,py]=E0,[pX,,pU]=F0;
+ const Phi=mul(phi(px,py,pX,pU),phi(py,px,pU,pX)), val=ord(Phi[0])-ord(Phi[1]), Gm=Gamma(E0);
+ insist(val===ord(Z.a)&&ac(Phi)===Gm*m(Z.a/p**BigInt(val))%P,"literal reduced two-face product valuation and angular digit");
+ let doubleReal=0, doubleOracle=0;
+ for(const [A,z,w]of G){
+   doubleOracle+=(P+cos(w))/P**2;
+   // Independently read both actual directions; this law's true projected fixture is E0,F0.
+   const [E,F]=z===m(Z.a/p)?[E0,F0]:[F0,E0];
+   const [x,y]=E,[X,,U]=F;
+   const exact=mul(phi(x,y,X,U),phi(y,x,U,X)), gamma=Gamma(E);
+   insist(ac(exact)===gamma*z%P,"both directions of actual two-face reduction");
+   for(let c=1;c<P;c++)for(let C=0;C<P;C++){
+     if((C+gamma)%P===0)continue;
+     doubleReal+=cos(w+A*inv(c)+C*(z-c)+ac(exact)-gamma*c)/P**2;
+   }
+ }
+ insist(Math.abs(doubleReal-doubleOracle)<1e-9,"both literal angular modes with the effective principal excluded");
  let centered=0,direct=0;
  for(const [d,z,w]of G){direct+=(P+cos(w))/P**2;for(let c=1;c<P;c++)for(let k=1;k<P;k++)centered+=cos(w+d*inv(c)+k*(z-c))/P**2;}
  insist(centered>0&&Math.abs(centered-direct)<1e-8,"principal-deleted average");
@@ -113,6 +134,7 @@ function run(log) {
                  (F0[3]-E0[3])*(F0[1]-E0[2]));
  const both=mul(mul(Z.R,Z.R),mul(mul(Rv,Rv),RP)), expected=red(frac(9n*E0[0]**2n*E0[3]**2n,f(E0[3])-f(E0[0])));
  insist(ord(both[0])===0&&ord(both[1])===0&&red(both)===expected**4%P,"two genuine poles regularized into the ordinary known-unit field value");
+ log("Actual two-face numerator angle "+ac(Phi)+", measured order "+val+", fixed reciprocal+numerator average "+doubleReal);
  log("Reversal parity rank "+rk.size+", exact four-reversal square and true two-pole unit "+red(both));
  log("Intrinsic Haar-centered average "+Cvar+" with exact clone variance "+corr(0));
  log("Early Q-reference="+R0+", actual nonzero pre-known witnesses="+diff0+","+diff1);
