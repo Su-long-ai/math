@@ -88,4 +88,59 @@ for(const p of [5,7,11,13,17,23,29,31,37,41,43]){
  }
  largestNorm=Math.max(largestNorm,norm/p);assert(norm<=p+1e-7);
 }
-console.log(JSON.stringify({actual,jet,gauss,radon,jetFourier,largestNorm}));
+
+let depthBlocks=0,depthOrth=0,depthMixed=0,depthCompression=0,depthShift=0;
+function vp(x,p){let v=0;while(x%p===0n){x/=p;v++;}return v}
+function logUnit(x,p,L){
+ const Q=p**BigInt(L),z=mod(x-1n,Q);assert.equal(z%p,0n);
+ let s=0n;
+ for(let i=1;i<=2*L+2;i++){
+  let m=BigInt(i), v=vp(m,p),pp=p**BigInt(v);m/=pp;
+  const zpow=z**BigInt(i);assert.equal(zpow%pp,0n);
+  s+=(i%2?1n:-1n)*zpow/pp*inv(m,Q);
+ }
+ return mod(s,Q);
+}
+for(const p of [7n,11n,13n]){
+ for(const a of [1,2,3])for(const k of [2,3]){
+  const pa=p**BigInt(a),L=a+k,Q=p**BigInt(L), n=p**BigInt(k-1), shift=n/p, w0=4n;
+  for(const [P0,r0] of [[1n,0n],[0n,1n],[1n,3n],[2n,3n],[2n,5n],[5n,6n]]){
+   const A0=P0-r0,B0=w0-P0-r0,u=mod(P0-w0*inv(2n,p),p),v=mod(r0-w0*inv(2n,p),p);
+   if(mod(A0*B0*u*v*(u*u+v*v),p)===0n)continue;
+   const alpha=inv(A0,Q)-inv(B0,Q), beta=mod(-(inv(A0,p)**2n)-(inv(B0,p)**2n),p), gamma=mod(inv(A0,p)**2n-inv(B0,p)**2n,p);
+   const phase=(x,l,y,m)=>{
+    const A=A0+p*(x-y),B=B0-p*(x+y),d=l-m;
+    const t=mod(A*(B+pa*m)*inv(B+pa*l,Q)*inv(A-pa*d,Q),Q);
+    const z=mod(logUnit(t,p,L)-pa*alpha*d,Q);
+    assert.equal(z%(pa*p),0n);return z/(pa*p);
+   };
+   depthBlocks++;
+   for(let i=0n;i<12n;i++){
+    const x=mod(i*17n,n),l=mod(i*i+3n,n),y=mod(i*11n+2n,n),m=mod(i*i*i+4n,n);
+    const F=phase(x,l,y,m);
+    assert.equal(F,phase(x+n,l,y+n,m));depthCompression++;
+    const mix=F-phase(0n,0n,y,m)-phase(x,l,0n,0n)+phase(0n,0n,0n,0n);
+    const expected=-beta*x*m+gamma*l*y-(a===1?l*m*inv(A0,p)**2n:0n);
+    assert.equal(mod(mix-expected,p),0n);depthMixed++;
+   }
+   for(const [x,l,X,U] of [[0n,0n,1n,0n],[0n,0n,0n,shift],[1n,2n,1n+shift,2n+shift]]){
+    const d=Math.min(x===X?Infinity:vp(x-X,p),l===U?Infinity:vp(l-U,p)), pd=p**BigInt(d);
+    const A=mod(gamma*(l-U)/pd,p),B=mod(-beta*(x-X)/pd-(a===1?(l-U)/pd*inv(A0,p)**2n:0n),p);
+    assert(A||B);
+    const dY=A?shift/pd:0n,dM=A?0n:shift/pd;
+    for(let yi=0n;yi<5n;yi++)for(let mi=0n;mi<5n;mi++){
+      const y=mod(yi*11n+2n,n),m=mod(mi*7n+4n,n);
+      assert.equal(mod(phase(x,l,y+dY,m+dM)-phase(X,U,y+dY,m+dM)-phase(x,l,y,m)+phase(X,U,y,m),n),mod((A||B)*shift,n));
+      depthShift++;
+    }
+    if(p===7n&&k===2){
+     const arr=new Array(Number(n)).fill(0);
+     for(let y=0n;y<n;y++)for(let m=0n;m<n;m++)arr[Number(mod(phase(x,l,y,m)-phase(X,U,y,m),n))]++;
+     for(let i=0n;i<n;i++)assert.equal(arr[Number(i)],arr[Number(mod(i+shift,n))]);
+     depthOrth++;
+    }
+   }
+  }
+ }
+}
+console.log(JSON.stringify({actual,jet,gauss,radon,jetFourier,largestNorm,depthBlocks,depthOrth,depthMixed,depthCompression,depthShift}));
