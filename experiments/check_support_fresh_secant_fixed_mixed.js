@@ -72,6 +72,15 @@ function run(log) {
    }
  }
  insist(Math.abs(doubleReal-doubleOracle)<1e-9,"both literal angular modes with the effective principal excluded");
+ let trueMellin=0;
+ const zh=m(Z.a/p), Ah=m(Z.A0), phih=ac(Phi), rh=ac(Z.R);
+ for(let a=1;a<P;a++)for(let c=1;c<P;c++)for(let C=0;C<P;C++){
+   if((C+Gm)%P===0)continue;
+   trueMellin+=leg(phih)*leg(Gm*c%P)*cos(a*(rh+Ah*inv(c))+C*(zh-c)+phih-Gm*c)/P**3;
+ }
+ insist(Math.abs(trueMellin-(P-2)/P**2)<1e-9,"nonprincipal actual numerator Mellin gives exact mean");
+ log("True numerator Mellin mean "+trueMellin+" = ("+P+"−2)/"+P+"²");
+
  let centered=0,direct=0;
  for(const [d,z,w]of G){direct+=(P+cos(w))/P**2;for(let c=1;c<P;c++)for(let k=1;k<P;k++)centered+=cos(w+d*inv(c)+k*(z-c))/P**2;}
  insist(centered>0&&Math.abs(centered-direct)<1e-8,"principal-deleted average");
