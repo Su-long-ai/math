@@ -24,6 +24,16 @@ function shapeCheck(x,y,A,B,k){
  if(!V)return null;
  const X=x+A,Y=y+B,t=f(x,k)+f(y,k)-f(A,k)-f(B,k);
  if(!t)return null;
+ let jetA=p*Y-q*X,jetB=4n*g*g*V;
+ if(jetB<0n){jetA=-jetA;jetB=-jetB;}
+ const cJet=gcd(jetA,jetB);jetA/=cJet;jetB/=cJet;
+ check(4n*jetB*jetB*(t/g-k*(p+q))%V===0n,"fixed true rational jet divisor");
+ if(jetA!==0n)check(jetB*(p*y-q*x)===2n*g*g*V*jetA,"complete endpoint plus exact jet");
+ if(t/g===k*(p+q)){
+   check((jetB*X+4n*g*g*jetA*q*q)%(g*p)===0n,"zero residual integer jet auxiliary");
+   const z=(jetB*X+4n*g*g*jetA*q*q)/(g*p);
+   check(3n*(z-2n*g*jetA*(p-q))*(z+2n*g*jetA*(p-q))===-jetB*jetB-12n*g*g*jetA*jetA*(p+q)**2n,"zero residual jet factors");
+ }
  const a0=(V-3n*p3)*X-3n*p*q*q*Y,b0=-3n*p*p*q*X+(V-3n*q3)*Y;
  if(a0+b0===0n)return null;
  const c=gcd(a0,b0),a=a0/c,b=b0/c,d=b*p-a*q,U=b*V-3n*p*p*d,Z=-a*V-3n*q*q*d,G=gcd(U,Z);
