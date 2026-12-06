@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+'use strict';
+const assert = require('node:assert/strict');
+const m=(x,p)=>((x%p)+p)%p;
+function tables(p) {
+ const inv=Array(p).fill(0);inv[1]=1;for(let i=2;i<p;i++)inv[i]=m(-Math.floor(p/i)*inv[p%i],p);
+ const d=(x,y)=>{assert.ok(m(y,p));return m(x*inv[m(y,p)],p);};
+ const cub=Array.from({length:p},(_,z)=>m(z*z*z,p)),root=Array(p);cub.forEach((z,i)=>root[z]=i);
+ const add=(A,B)=>{if(!A)return B;if(!B)return A;const [x,y]=A,[u,v]=B;
+   if(x===u && m(y+v,p)===0)return null;
+   const t=x===u?d(3*x*x,2*y):d(v-y,u-x),X=m(t*t-x-u,p);return [X,m(t*(x-X)-y,p)];};
+ const scale=(A,k)=>{let R=null;while(k){if(k&1)R=add(R,A);A=add(A,A);k>>=1;}return R;};
+ const norm=(x,y)=>{const z=root[m(cub[x]+cub[y],p)];assert.ok(z);
+   return [d(12*z,x+y), d(36*(x-y),x+y)];};
+ const sign=(A)=>{const R=scale(A,(p+1)/2);return R? -1:1;};
+ return {d,cub,root,add,scale,norm,sign};
+}
+
+const stats={fields:0,fourier:0,entries:0,exactPairs:0};let maxFourier=0;
+for(const p of [11,17,23,29,41,53,71,101]) {
+ const {d,cub,root,add,scale,norm,sign}=tables(p);
+ for(let x=1;x<Math.min(p,9);x++)for(let y=1;y<Math.min(p,8);y++){
+  if(m(x-y,p)===0||m(x+y,p)===0)continue;
+  const G=m(cub[x]+cub[y],p),P=norm(x,y);
+  for(const K of [1,2,p-1]){
+   function ev(a){
+    const b=d(K-a*x*x,y*y),w=m(cub[a]+cub[b],p),T=m(a*a*x+b*b*y,p);
+    if(!w)return 0;
+    const u=d(3*T,w),X=m(x-u*a,p),Y=m(y-u*b,p),S=m(cub[X]+cub[Y],p);
+    if(!S)return 0;
+    return sign(add(scale(P,2),norm(X,Y)));
+   }
+   const a0=d(K,x*x-y*y),b0=d(K-a0*x*x,y*y);
+   assert.equal(b0,m(-a0,p));assert.ok(m(3*a0*a0*(y*y-x*x),p));
+   const q=Array.from({length:p},(_,a)=>ev(a));
+   assert.ok(q.filter(x=>x===0).length<=6);
+   for(let u=0;u<p;u++){
+    let a=0,b=0;
+    for(let i=0;i<p;i++){const z=2*Math.PI*m(u*i,p)/p;a+=q[i]*Math.cos(z);b+=q[i]*Math.sin(z);}
+    maxFourier=Math.max(maxFourier,Math.hypot(a,b)/Math.sqrt(p));stats.fourier++;
+   }
+   stats.fields++;stats.entries+=p;
+  }
+ }
+}
+const rows=[[65275n,32518n,65229n,32702n],[2163n,226n,2117n,410n]],p=23,pb=23n,t=574631310n;
+const {d,cub,add,scale,norm,sign}=tables(p),bp=a=>m(Number(a%pb),p);
+const fix=[[[2,15],[9,16]],[[18,14],[2,15]]];
+for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+ const E=rows[i],F=rows[j],x=E[0],y=E[1],u=F[2],v=F[3];
+ const G=E[0]**3n+E[1]**3n,H=F[0]**3n+F[1]**3n,K=d(bp(t/pb),3);
+ assert.equal(E[0]**3n+E[1]**3n-E[2]**3n-E[3]**3n,t);
+ assert.equal(F[0]**3n+F[1]**3n-F[2]**3n-F[3]**3n,t);
+ assert.equal(G%(pb*pb),H%(pb*pb));
+ assert.equal(bp(x-u),0);assert.equal(bp(y-v),0);
+ const a=bp((x-u)/pb),b=bp((y-v)/pb);
+ assert.equal(JSON.stringify([a,b]),JSON.stringify(fix[i][j]));
+ assert.equal(d(bp((x**3n+y**3n-u**3n-v**3n)/pb),3),K);
+ assert.equal(m(bp(x)**2*a+bp(y)**2*b,p),K);
+ const rawA=(x-u)/pb, rawB=(y-v)/pb, W=rawA**3n+rawB**3n,T=rawA**2n*(x+u)+rawB**2n*(y+v);
+ assert.ok(bp(W));
+ const Rx=d(bp((x+u)*W-3n*T*rawA),bp(2n*W)),Ry=d(bp((y+v)*W-3n*T*rawB),bp(2n*W));
+ const V=add(add(norm(bp(x),bp(y)),norm(bp(u),bp(v))),norm(Rx,Ry));
+ assert.equal(JSON.stringify(V),'[18,8]');assert.equal(sign(V),-1);stats.exactPairs++;
+}
+console.log(JSON.stringify({stats,maxFourier}));
