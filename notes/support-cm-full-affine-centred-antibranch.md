@@ -103,4 +103,29 @@ Here \(\sum_bD\nu_b=0\) because \(\sum_b T_b\mu\) is constant and the gate is S-
 
 More generally a nonzero positive semidefinite kernel cannot have its entire exact state diagonal set to zero: if \(\langle e_x,Ke_x\rangle=0\) for every \(x\), then \(K^{1/2}e_x=0\) for every \(x\). So no pure PSD Gram or tensor regrouping can simultaneously kill all equality-diagonal contributions by fiat and retain a nonzero universal positive statement. A proof here either needs an off-diagonal signed contrast, such as the one displayed, with a genuinely large variance supply, or needs an estimate exceeding the actual trace budget after normalization.
 
+## 5. Complete raw-field check, not just uniform abscissae
+
+There is also an actual raw complete-field reference for this null. For odd \(p>3\), any native \(\kappa\in\mathbb F_p\), and fixed \(s\ne0,x=N\) with \(x\ne\pm s\), the number of **four raw rooted slots over \(\mathbb F_p\)** with those two actual values is
+\[
+                         p^2+O(p^{3/2}) ,
+\]
+uniformly. Thus in the full native exact-\(s\)-residue model, on the live abscissa gate the centred anti variance is \(O(p^4)\), one power of \(p\) below the ordinary graph scale \(p^5\) per \(s\). This is a complete finite-field model, not a bound on the actual integer \(s\)-rosters of a sparse \(A\).
+
+To verify it, take the physical gaps \(h,k\) and two raw midpoint sums \(m,n\). The equations \(s=hH-kK,\ x=kH-hK\) give
+\[
+  H=(hs-kx)/(h^2-k^2),\qquad K=(ks-hx)/(h^2-k^2)
+\]
+whenever \(h^2-k^2\ne0\). The missing boundary would require \(x=\pm s\) and so contributes nothing here. Then \(3m^2=4H-h^2-4\kappa,\ 3n^2=4K-k^2-4\kappa\). For each fixed \(k\ne0\), count these two genuine midpoint choices using the two independent signs \(1+\chi_2\) of the corresponding rational functions in \(h\) (including the constant scale \(1/3\)). The two numerators are
+\[
+ A=4(hs-kx)-(h^2+4\kappa)(h^2-k^2),\qquad
+ B=4(ks-hx)-(k^2+4\kappa)(h^2-k^2).
+\]
+Each single character has a simple pole at \(h=k\) and \(h=-k\) since \(x\ne\pm s\). For the product the poles become even, but \(B\) generically has a private simple root: \(B\) is a separable quadratic in \(h\) over the rational function field of \(k\), and
+\[
+ A-B=(h-k)\{4(s+x)-(h-k)(h+k)^2\}.
+\]
+At \(k=\infty\), substitute \(h=-k+\epsilon/k^2\) in \(B/k\); its initial equation \(4(s+x)+2\epsilon=0\) has unit derivative. Thus this formal branch of \(B=0\) is simple, \(h+k=O(k^{-2})\), and cannot annihilate the bracket of \(A-B\). Consequently the remainder of \(A\) modulo \(B\) is not identically zero. Outside \(O(1)\) special finite \(k\)'s (degree drop, discriminant or all remainder coefficients zero), the product character has at least one distinct simple zero. Weil on the \(h\)-line therefore gives \(O(\sqrt p)\) for each of the three nonprincipal sums at every other \(k\). All exceptional \(k\)'s including \(k=0\) cost \(O(p)\). The two quadratic midpoint choices are precisely the original physical raw slots (after the invertible factor \(1/2\)); no new orientation multiplicity was used.
+
+For clarity the raw model can also include finitely many ordinary pairwise raw or cubic signed privacy gates. For a generic \(k\) as above the two square roots are independent quadratic extensions of the \(h\)-line, because each sign has a simple pole and their product a private simple zero. A cross-pair raw equality is not identically zero in that extension (flip the first midpoint sign). A cross-pair equality of signed cubic values likewise cannot be identically zero: flipping \(m\) changes \(f((m+h)/2)\) by the nonzero pair sum \(m(H+2h^2+2\kappa)/3\), since \(H\) has a simple pole and this rational factor is not identically zero. Within each chord, raw equality gives its zero gap or midpoint, and cubic equality gives its zero score or the analogous nonzero midpoint pair-sum factor. The nonidentity conditions have bounded-degree eliminated polynomials and remove only \(O(p)\) four-slot records at fixed \((s,x)\) (at a bounded number of exceptional \(k\)'s the same total is trivial). Thus the reference \(p^2+O(p^{3/2})\) persists on those complete, actual raw charts. It still supplies no off-diagonal variance estimate for arbitrary physical integer root weights.
+
 [Regression](../experiments/check_support_cm_full_affine_centred_antibranch.js) checks the four complete companion graphs, literal two-branch restriction, direct character averages, exact zero-frequency correction and the folded variance identity on the actual pure and nonpure four-root rosters. It does not replace a new estimate of off-diagonal variance.
