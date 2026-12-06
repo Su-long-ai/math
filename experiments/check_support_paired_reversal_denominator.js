@@ -41,7 +41,7 @@ function physical(k,plus,minus,oldP=29n){
  }
  assert.equal(mod(t,oldP),0n);assert.equal(mod(h,oldP),0n);
  assert.equal(red(W,oldP),1n);
- return String(W[1]);
+ return W;
 }
 const inputs=[
 [1n,[1248,4092,2536,2770],[238,2938,3258,3636]],
@@ -50,7 +50,7 @@ const inputs=[
 [2n,[2002,2600,194,660],[1568,1446,1540,2486]],
 [-1n,[2844,3254,1200,3070],[2410,2196,2354,3696]]
 ];
-const denominators=inputs.map(args=>physical(...args));
+const denominators=inputs.map(args=>String(physical(...args)[1]));
 let num=0n, next=()=>{num=(num*69621n+17n)%2147483647n;return num;};
 let jets=0;
 for(const p of [7n,11n,23n,29n,47n,71n]){
@@ -68,7 +68,7 @@ for(const p of [7n,11n,23n,29n,47n,71n]){
 }
 
 const p=1459n, E=[1n,54n,45n,63n], f=x=>x**3n, Q=(x,y)=>x*x+x*y+y*y;
-let familyChecks=0;
+let familyChecks=0, retained=[];
 for(let k=1;k<=3;k++){
  const m=p**BigInt(k), ds=new Set(), phases=new Set();
  for(let j=0n;j<20n;j++){
@@ -82,9 +82,29 @@ for(let k=1;k<=3;k++){
   const A=E.slice(0,2),B=E.slice(2),C=S.slice(0,2),D=S.slice(2);
   const V0=(A,B,C,D)=>div(mul(phi(A,C),phi(B,D)),mul(phi(A,B),phi(C,D)));
   phases.add(String(red(V0(A,B,C,D),m))+":"+String(red(V0(...[A,B,C,D].map(a=>a.slice().reverse())),m)));
-  ds.add(physical(0n,[E[0],E[3],S[1],S[2]],[E[1],E[2],S[0],S[3]],p));
+  const W=physical(0n,[E[0],E[3],S[1],S[2]],[E[1],E[2],S[0],S[3]],p);
+  ds.add(String(W[1]));
+  if(k===1)retained.push({z,W});
   familyChecks++;
  }
  assert.equal(phases.size,1);assert.equal(ds.size,20);
 }
-console.log(JSON.stringify({actualFullPairedReversalDenominators:denominators,scoreJetChecks:jets,oldUnitFamilyChecks:familyChecks,nontrivialAwayParts:awayNontrivial}));
+const sieve=new Uint8Array(50001), primes=[];
+for(let i=2;i<=50000;i++)if(!sieve[i]){primes.push(BigInt(i));for(let j=i*i;j<=50000;j+=i)sieve[j]=1;}
+const selected=[];
+for(const row of retained){
+ const [N,B]=row.W;
+ const clean=q=>selected.every(l=>l.W[0]%q!==0n&&l.W[1]%q!==0n);
+ const zero=primes.find(q=>N%q===0n&&clean(q));
+ const pole=primes.find(q=>B%q===0n&&clean(q));
+ if(zero&&pole)selected.push({...row,zero,pole});
+}
+assert(selected.length>=4);
+function vp(X,q){let v=0;while(X%q===0n){X/=q;v++;}return v}
+for(let i=0;i<selected.length;i++){
+ for(let j=0;j<i;j++)for(const q of [selected[i].zero,selected[i].pole])
+   assert.equal(vp(selected[j].W[1],q)+vp(selected[j].W[0],q),0);
+ assert(vp(selected[i].W[0],selected[i].zero)>0);
+ assert(vp(selected[i].W[1],selected[i].pole)>0);
+}
+console.log(JSON.stringify({actualFullPairedReversalDenominators:denominators,scoreJetChecks:jets,oldUnitFamilyChecks:familyChecks,nontrivialAwayParts:awayNontrivial,triangularRows:selected.map(s=>[String(s.z),String(s.zero),String(s.pole)])}));
