@@ -183,4 +183,33 @@ for(const p of oldPrimes)for(const m of [2,3]){
   }
  }
 }
-console.log(JSON.stringify({Q:oldPrimes,private1,private2,fresh,earlyT,markedT,rawCross,oldIncidence,affinePoints,livePoints,mellinModes,constantUpper,blockZeros,blockMatches,fibreChecks,t1:String(t1),t2:String(t2)}));
+
+const p=19,m=2,pm=p**m,P=BigInt(pm),M=BigInt(p),H=BigInt(p*pm),ss=4097n;
+const oldParam=[113,187],labelrows=[[],[]],primitiveLevels=[[],[]],used=new Set(["1","16"]);
+for(let side=0;side<2;side++){
+ const R=side===0?16:1,K=side===0?1:2,baseParam=oldParam[side],coarse=arm(R,K,baseParam).N%M;
+ primitiveLevels[side]=Array(pm).fill(null);
+ for(let j=0;j<pm;j++){
+  const t=BigInt(baseParam)+M*BigInt(j);
+  const conditions=native[side].filter(([,m])=>m!==M*M).concat([[t,H]]);
+  const [x,step]=crt(conditions);
+  let ll=2n,A;
+  do {A=arm(R,K,x+step*ll++);} while(A.raw.slice(1).some(z=>used.has(String(z))));
+  A.raw.slice(1).forEach(z=>used.add(String(z)));
+  assert.equal(A.s,ss);
+  for(const q of allOld)if(q!==p){const b=BigInt(q*q);assert.equal((A.N-arm(R,K,baseParam).N)%b,0n);}
+  const digit=Number(((((A.N-coarse)/M)%P)+P)%P);
+  assert.equal(primitiveLevels[side][digit],null);primitiveLevels[side][digit]=A.N;
+ }
+ labelrows[side]=primitiveLevels[side].map(v=>(v%H+H)%H);assert.ok(labelrows[side].every(v=>typeof v==="bigint"));
+}
+const seen=new Set;let liveUniform=0,pure=0;
+const sq19=new Set(Array.from({length:p},(_,s)=>md(s*s,p))),testChi=x=>sq19.has(x%p)?1:-1;
+for(const X of labelrows[0])for(const Y of labelrows[1]){
+ const a=aK(X,Y,ss,t1%H),b=aK(X,Y,ss,t2%H);assert.equal(a%M,0n);assert.equal(b%M,0n);
+ const z=Number(((a/M)%P+P)%P),w=Number(((b/M)%P+P)%P);
+ const key=z*pm+w;assert.ok(!seen.has(key));seen.add(key);
+ if(z%p&&w%p){liveUniform++;pure+=testChi(z)*testChi(w);}
+}
+assert.equal(seen.size,pm*pm);assert.equal(liveUniform,(pm-p)**2);assert.equal(pure,0);
+console.log(JSON.stringify({Q:oldPrimes,private1,private2,fresh,earlyT,markedT,rawCross,oldIncidence,affinePoints,livePoints,mellinModes,constantUpper,blockZeros,blockMatches,fibreChecks,uniform:{m,p,rows:pm*2,all:seen.size,live:liveUniform,pure},t1:String(t1),t2:String(t2)}));
