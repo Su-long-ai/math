@@ -47,6 +47,7 @@ for(const p of [17,41,73,89]){
  }
 }
 const primes=[17,41,73],logs=primes.map(dl),cs=[0,1,-1];
+let fullOrtho=0;
 const code=[];for(let a=0;a<4;a++)for(let b=0;b<4;b++)code.push([a,b,(a+b)%4]);
 for(let i=0;i<code.length;i++)for(let j=0;j<i;j++)chk(code[i].filter((v,t)=>v!==code[j][t]).length>=2,"nonbinary code distance");
 const rec=(R,k)=>{
@@ -57,6 +58,9 @@ function row(R,T,k){
  const [s,x]=rec(R,k),[u,y]=rec(T,k);if(s!==u||s===0||new Set([...R,...T]).size!==8)return;
  const word=primes.map((p,i)=>mod(phase(cs[i],s,x,y),p));
  const ratio=word.map((a,i)=>mod(a*inv(1+mod(R[0]+2*T[0]+T[2],primes[i]-1),primes[i]),primes[i]));
+ let extension=[1,0];for(let i=0;i<ratio.length;i++){let l=[0,0];for(let b=0;b<primes[i]-1;b++)l=add(l,chi(ratio[i],b,primes[i],logs[i]));l=l.map(x=>x/(primes[i]-1));extension=mul(extension,l);}
+ const truth=ratio.reduce((m,x,i)=>m*(x===1?1:x===0?1/(primes[i]-1):0),1);
+ chk(Math.abs(extension[0]-truth)<1e-9&&Math.abs(extension[1])<1e-9,"full character orthogonality with principal at actual zero");fullOrtho++;
  let calculated=[0,0];
  for(const I of code)for(const J of code){
   let F=[1,0];for(let i=0;i<primes.length;i++)F=mul(F,chi(ratio[i],mod(I[i]-J[i],primes[i]-1),primes[i],logs[i]));
@@ -80,4 +84,4 @@ for(const k of [0,2,-3]){
  let n=0;outer:for(const S of m.values())for(const R of S)for(const T of S){const a=row(R,T,k);if(a){rows++;if(a===2)zeroes++;if(++n===80)break outer;}}
 }
 chk(graph>10000&&sums>10000&&additive>1000&&rows>200&&zeroes>0,"substantial full exponent/actual zero regression");
-console.log({fieldGraphIdentities:graph,allExponentMellinSums:sums,nativeZeroLevelFourier:additive,trueOctuples:rows,trueZeroCompletions:zeroes});
+console.log({fieldGraphIdentities:graph,allExponentMellinSums:sums,nativeZeroLevelFourier:additive,trueOctuples:rows,trueZeroCompletions:zeroes,actualFullOrthogonality:fullOrtho});
