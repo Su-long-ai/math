@@ -73,3 +73,20 @@ For depth two the pure companion kernel \(\chi_{\kappa,p,2}(H(U))\) has complete
 Throughout \(p\nmid s\) is part of this source. One must not identify it with an old \(p\mid s\) angular normalisation or import an old literal B09 \(H,V\) receiver without proving a same-record correspondence. The genuine field output in (2) still has anonymous prime names and does not supply a global separated squareclass of the three exact native \(A_c\)'s.
 
 [Exact regression](../experiments/check_support_native_prime_power_shift_modes.py) verifies the weighted shift identity and all three valuation branches of (4) on physically private real equal-score octets at \(p=23\), for both \(m=2\) and \(m=3\).
+
+## 4. Sharp completed norm at every fixed depth after one additional fixed prime filter
+
+One can sharpen §3 on a positive-density subbank by requiring \((17/p)=-1\) as well. This is compatible with \(p\equiv7\bmod8\), since the two fixed conductor conditions are coprime. Section 1 and its original weighted lower apply unchanged with adjusted constants. Now the completed norm for (3) is \(O_m(p^{m/2})\) for **every** fixed \(m\ge2\), uniformly in the two primitive test coefficients and in true independent unary gauges.
+
+In the norm-one Cayley coordinate \(w=\gamma(U)\), \(H(U)=(w^2-6w+1)/(w-1)^2\) on \(w\not\equiv1\bmod p\), and its actual angular logarithmic derivative is
+\[
+       \Lambda(U)= iw\,\partial_w\log H
+                    =-\frac{U(U^2+1)}{U^2+2},\qquad
+       \frac{d\Lambda}{dU}
+                    =-\frac{U^4+5U^2+2}{(U^2+2)^2}.
+\]
+The quadratic in \(U^2\) in the numerator has discriminant 17, so this derivative is a unit at every actual allowed \(U\bmod p\). Moreover \(iw\,dU/dw=-(U^2+1)/2\) is a unit on the inert prime chart. Both denominators here are units by the original prime restrictions. Thus every angular stationary point for any torus Fourier character and primitive \(\chi_{\kappa,p,m}\) is simple modulo \(p\). The stationarity equation in \(U\) is a nonzero cubic (its leading coefficient comes from primitive \(\kappa\)), so there are only \(O(1)\) solutions modulo \(p\), each with at most one lift at every depth.
+
+For completeness the finite stationary bound has a direct proof. For \(r=\lfloor m/2\rfloor\), decompose the norm-one units into base classes \(w_0\bmod p^r\), using lifts \(w_0\exp(p^r i z)\), \(z\bmod p^{m-r}\). The restriction of the chosen torus Fourier character to this subgroup is \(e_{p^{m-r}}(\eta z)\) with a fixed \(\eta\). The Mellin factor has angular first coefficient \(\kappa(p-1)\Lambda(w_0)\) in the same normalization. When \(m=2r\), the inner complete linear sum vanishes unless \(\eta+\kappa(p-1)\Lambda(w_0)=0\bmod p^r\); there are \(O(1)\) such bases by the unit derivative and Hensel, and each costs \(p^r\). When \(m=2r+1\), the second derivative supplies the quadratic term \(p^{2r}\kappa(p-1)(iw\partial_w\Lambda) z^2/2\bmod p^m\) inside the original \(e_{p^m}\). Write \(z=z_0+pz_1\). The \(z_1\) sum imposes the same stationarity test mod \(p^r\). On each surviving base the final \(z_0\bmod p\) sum is a nondegenerate quadratic Gauss sum of magnitude \(\sqrt p\), and the other factor is \(p^r\). Higher terms vanish for these exponents (fixed \(m\), sufficiently large \(p\)). This proves the completed norm without any unproved uniform claim at degenerate stationary primes.
+
+The optional prime filter improves the actual receiver, not the order of the primitive lower. It provides no comparison over the full original weighted prime bank at a scale contradicting (4).
