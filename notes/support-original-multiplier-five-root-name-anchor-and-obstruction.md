@@ -148,6 +148,23 @@ only \(O(1)\). This assertion is about coverage of
 the true marked mass, not merely existence of an
 unread coefficient in a virtual residue example.
 
+
+For the displayed \(a=2\), all the asymptotic lower mass
+can additionally use only valuation-one contacts. Its
+degree-eleven polynomial after removing the constant
+\(-6\) has \(\gcd(P,P')=1\bmod 5\) (its factors at \(5\)
+are \(t,t+1\), one squarefree quartic and one squarefree quintic with
+no common factor). Thus outside a fixed
+finite set all its modular roots are simple. The number
+of actual \(t\)'s with \(p^2\mid d(t)\) is
+\(O(k/p^2+1)\), and their total weighted contribution for
+\(k^\epsilon\le p\le k^\gamma\) is
+\(O(k^{1-\epsilon}\log k+k^\gamma\log k)=o(k\log k)\).
+So one may require every retained prime to have actual
+valuation one on this fixed multiplier, not merely
+nonzero valuation. This still yields the same polynomial
+lower bound on the menu of early names.
+
 The complete dictionary can be padded by \(k^2\)
 additional positive consecutive roots in a disjoint
 interval of height \(O(k^4)\). Then \(n\asymp k^2\),
