@@ -1,7 +1,7 @@
 # Run: python -B experiments/check_support_named_depth_fresh_joint_chars.py
 from cmath import exp, pi
 from fractions import Fraction as F
-from math import sqrt
+from math import sqrt, isqrt
 from sympy import primitive_root
 
 def pf(x,k): return x**3+k*x
@@ -28,6 +28,7 @@ cases=[
    (-3,8,((2,15,23,24),(6,22,8,21),(4,9,19,18),(5,17,10,16))),
 ]
 fixtures=[]
+independent=0
 for kap,j,rows in cases:
     p,h=7,1
     data=[actual(e,kap) for e in rows]
@@ -40,6 +41,17 @@ for kap,j,rows in cases:
     assert all(vp(w-z,p)==h for z in (U,Up) for w in (V,Vp))
     R=J(U,V)*J(Up,Vp)/(J(U,Vp)*J(Up,V))
     assert vp(R-1,p)==vp(r,p)+vp(t,p)-2*h
+    sq=lambda v:v>=0 and isqrt(v.numerator)**2==v.numerator and isqrt(v.denominator)**2==v.denominator
+    independent+=all(not sq(v) for v in (R,R-1,R*(R-1)))
+    old=[U,Up,V]
+    marks=sum(([v,(-1/v if v else None)] for v in old),[])
+    assert len(set(marks))==6
+    C0=J(U,V)/J(Up,V)
+    C1=(Up-U)*(1+U*Up)/J(Up,V)
+    for z in (Vp,F(42),F(43)):
+        Rz=J(U,V)*J(Up,z)/(J(U,z)*J(Up,V))
+        assert Rz==C0*J(Up,z)/J(U,z)
+        assert Rz-1==C1*J(V,z)/J(U,z)
     f=lambda z:2*z/(1-z*z)
     assert R==(f(V)-f(U))*(f(Vp)-f(Up))/((f(Vp)-f(U))*(f(V)-f(Up)))
     tau=1<<(1+max(abs(z[1]) for z in data).bit_length())
@@ -97,5 +109,5 @@ for q in (97,157,193):
                     assert test<=24*sqrt(q)
                     maxnorm=max(maxnorm,test/sqrt(q))
                     spectra+=1
-print(dict(actual_16_root_old_fresh=fixtures,joint_private_gram_cases=spectra,
+print(dict(actual_independent_two_word_rectangles=independent, actual_16_root_old_fresh=fixtures,joint_private_gram_cases=spectra,
            max_observed_gram_over_sqrtq=round(maxnorm,6)))
