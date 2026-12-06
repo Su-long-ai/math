@@ -16,28 +16,38 @@ function tables(p) {
  return {d,cub,root,add,scale,norm,sign};
 }
 
-const stats={fields:0,fourier:0,entries:0,exactPairs:0};let maxFourier=0;
+const stats={fields:0,fourier:0,entries:0,exactPairs:0};let maxFourier=0,maxCubicFourier=0;
 for(const p of [11,17,23,29,41,53,71,101]) {
  const {d,cub,root,add,scale,norm,sign}=tables(p);
  for(let x=1;x<Math.min(p,9);x++)for(let y=1;y<Math.min(p,8);y++){
   if(m(x-y,p)===0||m(x+y,p)===0)continue;
   const G=m(cub[x]+cub[y],p),P=norm(x,y);
+  const tau=norm(0,1),negTau=[tau[0],m(-tau[1],p)];
+  const c1=m(-9*x*y*y,p),c2=m(-9*x*x*y,p),L=d(c2,c1),L3=m(L**3,p),lc=d(c1,3*L);
+  assert.ok(m(lc-(y**3-8*x**3),p)||m(lc*L3-(x**3-8*y**3),p));
   for(const K of [1,2,p-1]){
    function ev(a){
     const b=d(K-a*x*x,y*y),w=m(cub[a]+cub[b],p),T=m(a*a*x+b*b*y,p);
-    if(!w)return 0;
+    if(!w)return null;
     const u=d(3*T,w),X=m(x-u*a,p),Y=m(y-u*b,p),S=m(cub[X]+cub[Y],p);
-    if(!S)return 0;
-    return sign(add(scale(P,2),norm(X,Y)));
+    if(!S)return null;
+    return {C:add(scale(P,2),norm(X,Y))};
    }
    const a0=d(K,x*x-y*y),b0=d(K-a0*x*x,y*y);
    assert.equal(b0,m(-a0,p));assert.ok(m(3*a0*a0*(y*y-x*x),p));
-   const q=Array.from({length:p},(_,a)=>ev(a));
+   const states=Array.from({length:p},(_,a)=>ev(a));
+   const q=states.map(x=>x?sign(x.C):0);
+   const idx=(C)=>{const T=scale(C,(p+1)/3);if(!T)return 0;
+    if(JSON.stringify(T)===JSON.stringify(tau))return 1;
+    assert.equal(JSON.stringify(T),JSON.stringify(negTau));return 2;};
+   const qc=states.map(x=>x?idx(x.C):null);
    assert.ok(q.filter(x=>x===0).length<=6);
    for(let u=0;u<p;u++){
     let a=0,b=0;
     for(let i=0;i<p;i++){const z=2*Math.PI*m(u*i,p)/p;a+=q[i]*Math.cos(z);b+=q[i]*Math.sin(z);}
-    maxFourier=Math.max(maxFourier,Math.hypot(a,b)/Math.sqrt(p));stats.fourier++;
+    maxFourier=Math.max(maxFourier,Math.hypot(a,b)/Math.sqrt(p));
+    a=0;b=0;for(let i=0;i<p;i++)if(qc[i]!==null){const z=2*Math.PI*(m(u*i,p)/p+qc[i]/3);a+=Math.cos(z);b+=Math.sin(z);}
+    maxCubicFourier=Math.max(maxCubicFourier,Math.hypot(a,b)/Math.sqrt(p));stats.fourier++;
    }
    stats.fields++;stats.entries+=p;
   }
@@ -63,4 +73,4 @@ for(let i=0;i<2;i++)for(let j=0;j<2;j++){
  const V=add(add(norm(bp(x),bp(y)),norm(bp(u),bp(v))),norm(Rx,Ry));
  assert.equal(JSON.stringify(V),'[18,8]');assert.equal(sign(V),-1);stats.exactPairs++;
 }
-console.log(JSON.stringify({stats,maxFourier}));
+console.log(JSON.stringify({stats,maxFourier,maxCubicFourier}));
