@@ -45,4 +45,15 @@ The integer Bézout identity for the resultant lets one evaluate \(F_{Z'}\) at \
 \]
 The original full old conductor \(D\) and separate \(U\) already divide the actual nonzero \(t\) and are coprime to \(V\), so \(D U R_0^h V\mid t\mathcal R\) (overlap of \(R_0\) with \(D\) adds the required exponents by multiplication). This does not change the original exterior \(D\)-weight, or make the new primes previsible in a five-root prefix. The resultant can only be charged as a bounded-height integer given its two exact polynomial inputs; the missing global price is still the range of those inputs or an equivalent genuinely weighted upper.
 
+
+## 3. Keep the original precision in the polynomial label
+
+For an integer divisibility budget one need not scale the global coordinate by \(t^{-4}\). Define \(\alpha(Z)=1/x_W(Z)=t^4 u(Z)\) and use the primitive minimal polynomials of \(\alpha(Z),\alpha(Z')\) instead. Because the same nonzero rational \(t\) is fixed, their common-field and noncoincidence proof is identical, and given one of these bounded-degree fields and \(t\) the exact receiver is unchanged. The unscaled coordinate omits the height cost of the extra factor \(t^{-4}\). The local calculation above now gives exactly
+\[
+ \left(\prod_{p\mid R_0}p^{4v_p(t)+h}\right)V
+       \ \bigm|\ 
+ \operatorname{Res}(F_{\alpha(Z)},F_{\alpha(Z')}).
+\]
+In particular one keeps the true old base precision as well as the additional depth. No inference of new precision about an unknown raw root is made by dividing by \(t\) at a place where its factors are already known. The two coordinates are useful for different bookkeeping: the normalized one is a unit when co-binning, whereas the unscaled one is preferable for a fused exact integer label.
+
 [Exact regression](../experiments/check_support_cm_fused_inverse_x_resultant.js) uses the genuine \(t=218103641\) fixture with old \(23,47\), separate \(37\) and fresh \(7691\nmid t\). It verifies both old normalized congruences (while the normalized values already differ modulo \(p^2\)), fresh equality in (1), and at a diagnostic inert \(1013\) computes the two distinct degree-27 conjugate-root polynomials in \(\mathbf F_{1013^2}\), each descending to \(\mathbf F_{1013}\) with 27 distinct roots. Degree 27 over the real radical fields is certified by their independent three input classes (for example the Vieta scores introduce private primes 109 and 523 respectively). The proof of the fused resultant holds on the actual asymptotic marked stock, not merely this finite comparison.
