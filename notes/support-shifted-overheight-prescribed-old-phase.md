@@ -111,3 +111,34 @@ There is also an actual Shannon conditional entropy bound, not merely a support-
       \log W_\ast+(1/\tau-5/8)\log\!\left(\prod_i n_i\right)-\log L-O(1).
 \]
 All spectra are discrete and logs here are natural. In particular this is \(\ge\log(W\sigma)-o(\log M)\), positive of order \(\log M\) if the original usable signed mass is a fixed power. On an unweighted \(n\)-root stock the same argument with atom bound \(1\) instead gives \(H(C\mid F)\ge\log W_\ast-5\log n-\log L\). The advertised entropy is for the variable selected **prime names** on one physical prefix and its one face, not for a fixed CRT word or for the integer calibration. No such entropy law or label cost on the unshifted fresh primes follows by analogy.
+
+## 5. At genuinely higher rational-product height, read from four raw roots, even for unknown old d
+
+Let \(L_\rho=d\ne0\) be the literal crossing score difference, or its equivalent reading on the other original face by exact equality of the original \(t\)'s. The marked primes are units on \(A d\). Thus the **actual** rational tag being read can be
+\[
+                     \Theta=\frac{R}{d^B}=\frac{D}{ab\,d^B}
+                         \equiv\lambda\bmod P_0 .
+\]
+The old \(d\) need not itself be known to do this reconstruction. With original height ceilings \(|D|\le H_D,\ |ab|\le H_A,\ |d|\le H_d\), choose \(P_0>2H_DH_AH_d^B\). Cross multiplication gives uniqueness for \(\Theta\) with those original bounds. This is genuinely more height than §3's raw interval and, in general, more height than needed for \(R\) when \(d\) was already given. Still no factor involving the large global \(\lambda\) belongs in the uniqueness bound.
+
+There is an exact **denominator-only** receiver for \(\Theta\), including the primitive ray on which denominator-only recovery for unscaled \(R\) fails. Fix the two actual source roots \(x,y\) with \(x\ne y\), and let \(m_0=\operatorname{den}(\Theta)\) be supplied. Write
+\[
+ a=h a_0,\quad b=h b_0,\quad h=\gcd(|a|,|b|)>0,\quad (a_0,b_0)=1,
+ \qquad A_0=f'(x),\quad B_0=f'(y),\quad C_0=a_0 B_0-b_0 A_0 .
+\]
+The identity in the [unscaled denominator receiver](https://github.com/Su-long-ai/math/blob/ea37b272/notes/original-moving-secant-reduced-denominator-receiver.md) gives
+\[
+ R=h(b_0-a_0)+3(y-x)+\frac{C_0}{h a_0b_0}.
+\]
+As \(m_0R=\operatorname{num}(\Theta)d^B\in\mathbb Z\), one has \(a_0\mid m_0 A_0,\ b_0\mid m_0 B_0\). For each of these subpower-many primitive directions with \(C_0\ne0\), one further has \(h\mid m_0C_0\). In the actual ray \(C_0=0\), use \(h\mid d\), because each of the two individual exact cubic score differences is divisible by its true raw displacement. Then \(h\mid m_0R\) by \(B\ge1\), so \(h\mid3m_0(y-x)\ne0\). This gives the same divisor-sized list for \(h\) even on this ray. All numbers have polynomial height. No numerator, \(d\) number, or target root is needed. More generally the same ray test works for any genuine nonzero integer gauge tag \(L(a,b)\) with \(h\mid L(a,b)\), such as an integral polynomial in the displacements without constant term. A constant gauge tag not divisible by \(h\) does not give this ray argument.
+
+Thus one full actual source row and the given named product of a single crossing face can reconstruct its opposite chord even for an initially **unobserved** old \(d\). Its actual exact original \(t\) reads the companion target pair at the usual binary divisor cost. For an old \(t\)-gauge the corresponding statement at the appropriate over-rational height follows directly from known \(t\) and the existing exact-\(R\) receiver (where giving the exact \(R\) also resolves the primitive ray).
+
+The stronger height also strengthens §4's conditional-name conclusion. One face can be read in either direction: \(R\) changes sign, \(d^B\) does not with \(B\) even, and the residue becomes \(-\lambda\) in reverse. After the **same** signed dyad selection one may choose the cheaper of the two full four-root shores, so that \(\#\mathcal F\le(\prod n_i)^{1/2}\). The same actual \((F,C)\)-atom argument now gives
+\[
+ H(C\mid F)\ge
+   \log W_\ast+(1/\tau-1/2)\log(\prod_i n_i)-\log L-O(1),
+\]
+and the corresponding short-menu estimate is \(LJ(\prod_i n_i)^{1/2-1/\tau}\) in true unsigned weight. On uniform unweighted records the entropy bound is \(\log W_\ast-4\log n-\log L\). This four-root bound concerns the longer product needed to read \(\Theta\); it is not interchangeable with the cheaper five-root raw-height product. An early menu of \(J\) exact reduced denominators \(m_0\) per full row is likewise a genuine \(LJ n^4\) counting receipt in the indicator case, with no unscaled ray. The shifted prime law does not supply that early menu.
+
+The [extended exact test](../experiments/check_support_shifted_overheight_old_phase.js) verifies 26,429 nonray ratio divisibility cases and 23 ray cases, including one with \(h>1\), for fixed pure and two fixed nonpure cubics. It also solves the old unknown-d analogue in the actual private p=5 octet at product \(1000000016000000063\), retaining the old p-depth. This does not establish an unrestricted off-diagonal bound.
