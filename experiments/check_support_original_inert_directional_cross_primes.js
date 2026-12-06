@@ -79,3 +79,16 @@ console.log("PASS actual kappa=7, cross full lag",String(crossK),"different homo
  }
  console.log("PASS literal replant three directions",pr.map(String).join(","),"two exact lags",String(h),String(t),"all three Vieta classes independent here");
 }
+
+{
+ const q=241n,A=[462n,1223n],B=[429n,1015n],[[x,y],[X,Y]]=[A,B];
+ const h=f(A)-f(B),u=x-X,v=y-Y,H=u+v,J=(x+y)%q,etaA=((x+y)-J)/q,etaB=((X+Y)-J)/q;
+ const W=u**3n+v**3n,N=W-3n*((x+X)*u*u+(y+Y)*v*v),den=2n*W,Sn=f(B)*den+N*h;
+ ok(q%3n===1n&&H===q&&h%q!==0n&&J!==0n,"literal split bank direction/units");
+ const Q=D=>((D%q)+q)%q,lead=Q(Sn*inv(den/q,q)),rh=Q(-J*h*inv(etaA-etaB,q));
+ ok(lead===rh&&lead!==0n,"literal split Vieta unit formula with actual second raw digit");
+ function pow(a,k){let b=1n;while(k){if(k&1n)b=Q(b*a);a=Q(a*a);k>>=1n;}return b;}
+ const chi=a=>pow(Q(a),(q-1n)/3n);
+ ok(chi(lead)===Q(chi(-J)*chi(h)*inv(chi(etaA-etaB),q)),"exact split cubic-character tensor factor");
+ console.log("PASS actual SPLIT q",String(q),"leading unit",String(lead),"cubic residue symbol",String(chi(lead)));
+}
