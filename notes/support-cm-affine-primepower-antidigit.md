@@ -65,4 +65,21 @@ has derivative of rank two with respect to \(m_0,n_0\). Its determinant is a uni
 
 In the actual integer data a sparse or highly oscillating top digit can give nonzero (3), but the exact equal-\(N\) diagonal already contributes to this PSD expression. One cannot erase that trace term and retain the identity. The constructive [growing angular carry](https://github.com/Su-long-ai/math/blob/59705d84/notes/support-folded-angular-shift.md) supplies genuine original high digits and primitive additive modes, but does not prove **antisymmetric top-digit variance after subtracting the exact physical diagonal**, so it is not itself a proof of an over-null lower for (3). Conversely, proving an upper here does not make a twisted negative sum for unequal physical shores a PSD quantity. The missing estimate is on the actual original weighted \(p^h\)-atoms after their projection onto the lower residue ring.
 
+## 4. Exact same-shift Haar comparison to the genuine top-digit atom
+
+This time the shift can read *all* of the top-digit variance, **exactly** without a Kloosterman error. Let \(Q=p^h,\ h\ge2\), and let \(\mu\) be the actual finite-line fold before the S-stable first-digit gate. Set \(\eta=(I-\mathbb E_{h-1})\mu\). Translations, the gate and \(S\) commute with the reduction/averaging projection whenever defined (translations permute fibres, and the gate is a union of fibres). Thus in the following formulas the anti top detail is exactly \(D{\bf 1}_G T_a\eta\) with \(D=I-S\).
+
+Average over the **same** shift \(a\) on the two actual rosters, uniform mod \(Q\). The norm term of \(\frac12\|D{\bf1}_GT_a\eta\|^2\) averages to \((|G_1|/p)\|\eta\|^2\), where \(G_1\) is the live first-digit gate. Its cross term is the additive difference convolution with
+\[
+ K_G(d)=\#\{u\in G:\ -u-u^{-1}=d\bmod Q\},
+\]
+divided by \(Q\). Its Fourier coefficient at a primitive \(\xi\bmod Q\) is exactly zero: for each \(u\bmod p^{h-1}\), sum over the last digit \(u+p^{h-1}t\). The phase multiplier in that digit is \(-\xi(1-u^{-2})\bmod p\), which is a unit since \(G_1\) excludes \(\pm1\). The Fourier support of \(\eta\) consists only of primitive \(\xi\) (each coarse fibre sum is zero). Hence the cross term vanishes exactly, and
+\[
+       \frac1Q\sum_a \frac12\|D{\bf1}_G T_a\eta\|^2
+                   =\frac{|G_1|}{p}\|\eta\|^2.              \tag{4}
+\]
+For two shifts \(a,b=a-j\) the analogous bilinear expression after averaging \(a\) equals \((|G_1|/p)\langle\eta,T_{-j}\eta\rangle\) in the same orientation as the real branch \(Y-X=j\); the cross term is the same convolution with a translated argument. This works for a preselected actual nonzero \(j\) without treating it as random or replanting another prime.
+
+Let \(C_t=\|\mu_t\|^2\) be the genuine fold collision at precision \(p^t\). Then \(\|\eta\|^2=C_h-C_{h-1}/p\). Subtracting the exact same-\((s,N)\) diagonal would instead give \(C_h^{\rm off}-C_{h-1}^{\rm off}/p\); (4) is not a lower for that signed difference after subtraction. As a separate algebraic test, average the \(j=p^{h-1}d\) with \(d\ne0\bmod p\): the bilinear \(\langle\eta,T_{-j}\eta\rangle\) averages to \(-\|\eta\|^2/(p-1)\) because the full \(p\) top-digit translations sum to zero on the top detail. The exact \(N_E=N_F\) pairs have no full-precision first zero branch at these \(j\), but do still carry its coarser subtraction of size \(1/p\); a paid diagonal term remains. A prime-adaptive choice of such a top-digit \(j\) is not automatically the fixed global short shift supplied by a different bank theorem. These identities distinguish precisely the missing true residue-variance estimate from the elementary local primitive-frequency calculation.
+
 [Regression](../experiments/check_support_cm_affine_primepower_antidigit.js) checks the four genuine graphs through lifted units, the independent primitive projectors, and the exact weighted (3) with actual finite integer score rosters and their live \(p^h\)-folds.
