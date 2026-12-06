@@ -172,6 +172,35 @@ function abc(P,Q,q){
 const folds=[abc(...F,5n),abc(...F,43n),abc(...E2,241n)];
 check(folds.some(x=>x[2])&&folds.some(x=>!x[2]),"both infinity flex types checked");
 console.log("PASS private direction exponent and all 3 triples collapse",JSON.stringify(folds));
+
+function sameLevelType(P,Q,p){
+ const a=f(...P),b=f(...Q),t=a-b,u=P[0]-Q[0],v=P[1]-Q[1],W=u**3n+v**3n,N=norm([P,Q]);
+ check(N&&t%p===0n&&gcd(gcd(...P),gcd(...Q))===1n,"actual primitive nonzero level test");
+ if(a%p===0n){
+  check(P.some(z=>mod(z,p))||Q.some(z=>mod(z,p)),"one projective endpoint is a flex at primitive score zero");
+  return "zero score";
+ }
+ if(u%p===0n&&v%p===0n)return "same raw state";
+ if(N.d%p===0n){
+  check(W%p===0n&&u%p!==0n&&v%p!==0n,"level pole puts true Vieta point at flex");
+  const d=val(N.d,p),z=f(...Q)*N.d+N.a*t,L=val(z,p);
+  check(3*d+(L-d)>0,"strict positive scaled projective z-coordinate valuation");
+  return mod(u+v,p)?"nonorigin flex":"origin flex";
+ }
+ check(W%p!==0n,"distinct raw unit score and integral lambda imply leading W unit");
+ const l=mod(N.a*inv(N.d,p),p),R=[mod(Q[0]+l*u,p),mod(Q[1]+l*v,p)];
+ check(mod(f(...R)-a,p)===0n,"actual aligned root remains in same native cubic");
+ return "aligned unit branch";
+}
+const levels=[
+ sameLevelType([1n,2n],[3n,8n],5n),
+ sameLevelType([1n,2n],[6n,7n],5n),
+ sameLevelType([1n,2n],[7n,11n],5n),
+ sameLevelType([1n,2n],[4n,11n],7n),
+ sameLevelType([1n,4n],[2n,8n],5n)
+];
+check(levels.join(",")==="aligned unit branch,same raw state,origin flex,nonorigin flex,zero score","all five genuine primitive-lag degenerations");
+console.log("PASS five actual primitive-level discriminant support routes",levels.join("; "));
 let tests=0;
 for(let i=1n;i<=5000n;i++){
  const P=[1n+i*7n%533n,1n+i*23n%521n],Q=[1n+i*i*11n%509n,1n+i*i*31n%503n];
