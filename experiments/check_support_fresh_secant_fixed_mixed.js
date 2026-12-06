@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 function run(log) {
  const p=23n, P=23, f=x=>x**3n, m=x=>Number((x%p+p)%p), insist=(x,s)=>{if(!x)throw Error(s)};
- const E0=[57n,415n,519n,186n],F0=[379n,162n,634n,2n],A=[...E0,...F0],H=[A[0],A[2],A[4],A[6]],T=[A[1],A[3],A[5],A[7]];
+ const E0=[57n,415n,519n,186n],F0=[379n,162n,634n,2n],R0=[264n,3727n,3693n,4671n];
+ const H=[E0[0],E0[2],F0[0],F0[2],R0[0],R0[2]], T=[E0[1],E0[3],F0[1],F0[3],R0[1],R0[3]];
  const t=([x,y,u,v])=>f(x)-f(y)-f(u)+f(v), d=(E,F)=>f(E[0])+f(E[3])-f(F[0])-f(F[3]);
  const q=(a,b)=>a*a+a*b+b*b;
  function inv(a){a=(a%P+P)%P;for(let i=1;i<P;i++)if(i*a%P===1)return i;throw Error("nonunit");}
@@ -25,10 +26,14 @@ function run(log) {
  for(const x of H)insist([m(x),m(3n*f(x))].every(a=>11<=a&&a<15),"genuine head screen"); 
  for(const x of T)insist([m(x),m(3n*f(x))].every(a=>a<4),"genuine tail screen");
  insist(live(E0,F0),"literal fresh p fixture and all early source score differences units");
- let Z=data(E0,F0),lam=m(Z.g-Z.G)*inv(m(Z.j-Z.r))%P,c=m(Z.a/p),groups=new Map(),out=[],G=[];
+ const lambda0=q(R0[1],R0[2]), diff0=q(E0[1],E0[2])-lambda0, diff1=q(F0[1],F0[2])-lambda0;
+ insist(t(R0)===t(E0)&&new Set([...E0,...F0,...R0]).size===12,"true private early reference at same exact level");
+ insist(diff0!==0n&&diff1!==0n&&!m(diff0)&&!m(diff1),"actual early-known nonzero divisor names");
+ let Z=data(E0,F0),lam=m(lambda0),c=m(Z.a/p),groups=new Map(),out=[],G=[];
+ insist(lam===m(Z.g-Z.G)*inv(m(Z.j-Z.r))%P,"physical true early slope readout");
  for(const x of H)for(const y of T)for(const u of H)for(const v of T){let row=[x,y,u,v],l=t(row);if(!groups.has(l))groups.set(l,[]);groups.get(l).push(row);}
  for(const group of groups.values())for(const E of group)for(const F of group){
-   if(!live(E,F))continue;let z,X;
+   if(!live(E,F)||t(E)!==t(R0)||[E,F].some(U=>{const diff=q(U[1],U[2])-lambda0;return diff===0n||m(diff);}))continue;let z,X;
    try{z=data(E,F);X=words(E,F);}catch{continue;}
    insist(leg(ac(X))===-1,"full true six-face normalized compound");
    insist(!m(z.a)&&m(z.b)&&m(z.A0)&&ord(z.R[1])-ord(z.R[0])===1,"true reduced secant pole");
@@ -46,6 +51,7 @@ function run(log) {
  let centered=0,direct=0;
  for(const [d,z,w]of G){direct+=(P+cos(w))/P**2;for(let c=1;c<P;c++)for(let k=1;k<P;k++)centered+=cos(w+d*inv(c)+k*(z-c))/P**2;}
  insist(centered>0&&Math.abs(centered-direct)<1e-8,"principal-deleted average");
+ log("Early Q-reference="+R0+", actual nonzero pre-known witnesses="+diff0+","+diff1);
  log("PASS p=23, exact unit t="+t(E0)+", true alternate d="+d(E0,F0)+", live pairs="+out.length+", lambda,digit="+lam+","+c);
  log("Full Fourier average "+sum+" for "+proj+" projected true pairs; principal-deleted average "+centered+" agrees with "+direct);
 }
