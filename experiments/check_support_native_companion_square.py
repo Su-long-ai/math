@@ -91,3 +91,30 @@ for p in [11,13,19,29,41,59,67,101]:
     bound=max(abs(sum(w*cmath.exp(2j*cmath.pi*k*j/m) for j,w in enumerate(vals))) for k in range(m))
     assert bound<=5*sqrt(p)
 print("PASS",count,"physical companion squares, all four nonprincipal unary forecast tests",hits)
+
+
+# Exact full coefficient average on the same physical fixture.
+checks=0
+s,E,G,_,_=hits[(1,1)]
+def native(E):
+    x,y,u,v=E
+    return (u-v)*Q(x,y)-(x-y)*Q(u,v)
+x,y=native(E),native(G)
+A0=2*(x+y)*(x*y-s*s)
+B=s*(x-y)**2
+for p in (7,11,19,23,31,43,47,59,67,71,79,83,103,107):
+    if B%p==0:continue
+    U=F(x*y+s*s,s*(x-y))
+    a=(residue(U,p)**2+1)%p
+    assert a!=0
+    t=A0*pow(B,-1,p)%p
+    bb=[b for b in range(p) if b not in (0,1,p-1)]
+    chi=lambda b:leg(a*a-b*b,p)
+    assert sum(chi(b) for b in range(p))==-leg(-1,p)
+    numerator=sum((p-1 if (A0-b*B)%p==0 else -1)*chi(b) for b in bb)
+    good=int(t not in (0,1,p-1) and chi(t)!=0)
+    if good:assert chi(t)==1
+    assert numerator==p*good-sum(chi(b) for b in bb)
+    checks+=1
+assert checks>=8
+print("PASS",checks,"exact no-principal coefficient averages on native raw records")
