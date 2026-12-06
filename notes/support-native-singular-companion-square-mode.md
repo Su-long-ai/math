@@ -93,3 +93,31 @@ Realize the same average with a single global integer \(\lambda\) in \([1,K]\) f
 For example, if \(M\le n^C,\ T_0\ge n^{5+\delta},\ M_Q\gg T_0/(\log M)^A\), any fixed polynomial dyad \(n^\epsilon\le Q\le n^{2+2\delta-\epsilon}\) pays (4) with slack. The native radical supplies do not by themselves force a mark in this moderate dyad range, and even a demonstrated \(M_Q\) need not exceed its full native distribution's Haar baseline: at uniform weights the singular equation has **two** Möbius graphs, not the generic \(1/q\) null. This is a signed source and receiver interface, not a contradiction.
 
 [Regression](../experiments/check_support_native_companion_square.py) checks 5,000 physically private nonpure octets, all four \(c/\)limb unary forecasts on actual primes, and the companion torus spectrum smoke test for split and inert finite fields.
+
+## 4. Unconditional two-companion signed lower, with one globally calibrated scalar and no intrinsic \(A_{\pm1}\) supplier
+
+The distinction is important: here \(b\) is a genuinely common **adjustable integer**, not one of the three exact native singular values and not assumed to retain their global integer decoder. There is no shift of either physical \(X,Y\). Test the literal original quantities \(A_0,B,U\) by
+\[
+ \Phi_{q,b,\lambda}(X,Y)
+   =e_q\bigl(\lambda(A_0-bB)\bigr)\,
+       \chi_q(U^2+1+b)\,\chi_q(U^2+1-b),
+ \quad \chi_q=\left(\frac{\cdot}{q}\right).
+\]
+Set the whole test to zero on \(q\mid s(x-y)\), on \(b=0,\pm1\bmod q\), and on \(\lambda=0\bmod q\); these are exact gates intrinsic to the displayed formula. Any retained additional gates must be fixed before these two parameters. In particular the test does **not** include a \(T=b\) co-bin. Since \(b\notin\{0,\pm1\}\bmod q\), the two Kummer factors in the literal companion variable \(U\) have nonempty disjoint simple zero sets, so each is genuinely nonprincipal, even though the chosen characters both have order two.
+
+Take a dyad \(\mathcal P\subset[Q,2Q]\) with \(\gg Q/\log Q\) primes \(q\equiv3\bmod4\), \(Q\gg\log M\) with growing slack. For one true live \((X,Y)\) and a prime in this bank, write \(a=U^2+1\) and \(t=T=A_0/B\bmod q\). The nonsplit prime makes \(a\ne0\). Let
+\(\theta_q=\mathbf 1\{t\notin\{0,\pm1\},\ L_+L_-\ne0\bmod q\}\).
+The exact average with the stated gates is
+\[
+ \mathbb E_{b,\lambda\bmod q}\Phi_{q,b,\lambda}
+     =\frac{\theta_q}{q}
+        -\frac1{q^2}\!\!\sum_{b\notin\{0,\pm1\}}\!\!\chi_q(a^2-b^2).
+\tag{5}
+\]
+Indeed the full additive average selects \(b=t\); at that value both companions are literally the squares of the **same** two signed \(L_\pm\) from (1). If both squares are nonzero their product character is \(+1\), otherwise zero. Removing \(\lambda=0\) subtracts the second term in (5). The complete quadratic sum without the three omitted \(b\)'s is exactly \(-\chi_q(-1)\) when \(a\ne0\), so the second term is \(O(q^{-2})\) **pointwise on each physical row-pair**. No norm, residue flattening or artificial independent field is required to make the additive mode nonprincipal.
+
+For any genuinely weighted exact-score original product as in §3, apply (5) before dropping a single pair. On the true live nonzero-score stock, the exact exceptional cases \(X=Y\), \(T=0,\pm1\), or \(L_+L_-=0\) together cost \(O(Ln^4)\): freeze the same first actual shore and each gives only a bounded number of \(Y\)'s, read by the physical score–\(N\) decoder. For the \(L_\pm\) equation the coefficient \(X\pm1\) in \(Y\) cannot produce an identical polynomial (its constant is then \(-2\)). These exceptional pairs need only be omitted from the *positive main term* in (5); one does not need to delete an arbitrary edge mask from the tested sum. For each other real pair, every failing \(q\) in the bank divides one of the fixed actual nonzero bounded-height numbers \(s,x-y,A_0,A_1,A_{-1}\) or one of the two cleared companion linear-factor numerators. Thus at most \(O(\log M/\log Q)\) choices of \(q\) are lost per pair. If \(T_0\gg Ln^4\), summing (5) gives real expectation \(\gg T_0/\log Q\), with the total bounded errors \(O(T_0\,\log M/(Q\log Q)+Ln^4/\log Q)\).
+
+Choose \(b,\lambda\) independently from a common integer interval \([1,K]\), where \(K\) is a sufficiently large fixed power of \(MQ\). The joint distribution modulo each \(q\) differs from uniform by \(O(Q/K)\), so the overall change is \(O(T_0 Q^2/K)\). Consequently a **single actual pair of integers** \(b,\lambda\) gives real sum \(\gg T_0/\log Q\) over the full physical summed prime bank and all original weights, with both companion characters on and all surviving additive frequencies nonzero. No natural moderate divisor of \(A_{\pm1}\) has been assumed; the extra freedom is exactly the one globally calibrated scalar \(b\). Fixing it to a small preassigned menu is a different and still unsupported supplier.
+
+Equation (5) also identifies the exact local/Gibbs benchmark, not just an independent-symbol Haar heuristic. For *any* probability law on the same displayed \(X,Y\) chart, its mean over these parameters is \(\Pr(\theta_q=1)/q+O(q^{-2})\), once the torus/score chart gates are included. In particular on the complete physical finite-field abscissa law the good mass is \(1-O(1/q)\) (only bounded-degree curves are removed), and the mean is \(1/q+O(q^{-2})\). Thus the source just proved survives calibration and both nonprincipal exclusions, but **is not known to exceed the correct same-law baseline**. This is why neither replacing \(b\) by a native singular constant nor claiming a scalar closure is permitted.
