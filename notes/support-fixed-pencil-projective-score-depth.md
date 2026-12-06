@@ -28,6 +28,12 @@ $$
 $$
 In particular \(a=1\) at an infinite-upper prime forces \(d=1\) and \(\nu=1\) exactly. An actual long squarefree support of such primes does not, by itself, yield extra depth at any one of them.
 
+**Raw lift at the finite constant port.** Suppose on the finite receiving side \(p\nmid hH\) in its actual raw coordinates. Because \(Y\equiv 2\) or \(3\) and \(p>3\), both \(s\pm N'\) have exact valuation \(a\). The identities \((h+k)(H-K)=s+N'\) and \((h-k)(H+K)=s-N'\) give \(k\equiv \sigma h,\ K\equiv\sigma H\pmod{p^a}\) with \(\sigma=\pm1\); the corresponding small gap and cofactor differences have exact order \(a\). For \(\sigma=+1\), if the midpoint \(x+y\) is a p-unit then
+\[
+ H-K\equiv3(y-v)(y+v+h)\pmod {p^a}.
+\]
+The two factors cannot simultaneously vanish mod p. Hence the actual raw lower chord is either congruent to the upper chord or to its signed reflection \((-y,-x)\) modulo \(p^a\). For \(p^a>4M\) this means literal equality or literal reflection, contradicting \(s\ne0\) for the normalized odd cubic. The other sign gives the \(H+K\) conic, not the same endpoint congruence. Neither a positive-sign supply nor the midpoint-unit gate is implicit in the canonical projection.
+
 ## 3. A cumulative packet upper with no late p-name cost in this branch
 
 Let \(R\) be any squarefree product of the infinite-upper primes just described. It divides the **already exact \(s\)**, so there are only \(L\) possible names at any one level. Put \(g=\gcd(N',s)>0,\ a_0=N'/g,\ b_0=s/g\). Finiteness of the lower ratio gives \(R\mid g\) and \(b_0\) a unit at every factor. At the respective ports \(a_0\equiv 2b_0\) or \(3b_0\bmod p\). Except at exact \(N'=2s,3s\), which the fixed \((s,N)\) receiver pays globally, this implies
