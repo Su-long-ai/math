@@ -235,6 +235,75 @@ only \(LG^2\) for this total. No conditional cold occupancy
 at prime-square depth is inferred from the two-dimensional
 geometry or the positivity of the calibrations.
 
+
+## 5. Further true raw decorations isolate the deepest residual
+
+One may include more actual \(1+(h+c)K_i\) characters, where \(h\)
+runs over the eight original ordered raw roots and \(c\) over any
+fixed set \(0,\ldots,m-1\) of constants. The same positive lower
+is valid: although there are more multiplicative factors, there
+are still only three additive forms, and the effective top
+multiplicative shifts are their summed shifts. This is a
+polynomial decoration of the same actual physical rows, not
+eight new independent top dimensions. Take \(a=2\) here.
+
+If at least one raw root differs modulo \(p\) in the two octets,
+use it as the differing \(h\) in the previous \(D^2=D'^2\)
+analysis. Otherwise every raw polynomial \(K_i\) has its
+coefficients congruent modulo \(p\) in the two tuples. In the
+calibration table all its cross differences modulo \(p^2\)
+then depend only on the base \(t,d\), not on the last digits.
+If a raw root \(h\) differs modulo \(p^2\), set
+\[
+        B_i=(K_i-K'_i)/p\bmod p,\quad
+        k_i=K_i\bmod p,\quad
+        \delta h=(h-h')/p\bmod p\ne0 .
+\]
+Each \(h+c\) character ratio compares two literal integer
+values with difference top digit \((h+c)B_i+\delta h\,k_i\).
+If \(B_i\ne0\), at most one value of \(c\) makes it zero;
+if \(B_i=0,k_i\ne0\), none does. Thus unless every
+\(B_i=k_i=0\), its cross term costs \(O(p^{-(m-1)})\)
+pointwise after the independently preassigned primitive
+character averages (any nonunit argument only zeros it).
+This is not obtained by repeating the identical character
+argument: the different constants \(c\) genuinely test a
+linear family of top differences.
+
+On the survivors all three actual numerators hit modulo
+\(p\), and their differences vanish modulo \(p^2\).
+Since \(D=D'\) modulo \(p\), dividing the two old hits by
+\(D^2,D'^2\) and the third by \(D,D'\) still gives identical
+normalized values modulo \(p^2\); the correction involves
+two factors of \(p\). Therefore \(Z,C\) agree modulo \(p^2\).
+Over the ordinary simple-addition chart the four Möbius
+branches of §3 are distinct modulo \(p\): a nontrivial
+swap-and-translation giving the same ordered abscissae
+would make an actual sum or difference a two-torsion point.
+For the reciprocal branch a fixed pair with \(X,Y\) distinct
+would have \(X^2=Y^2=-1\), again giving torsion addition
+abscissae. Since \(X,Y\) already agree on the two tuples
+modulo \(p\) from the original raw tie, the branch is the
+identity. Thus this residual is **actual** common \(s\bmod p\)
+and common \(X,Y\bmod p^2\), at two common genuine
+\(t,d\) root choices in the base calibration. Its
+calibration cost is \(O(p^{-2})\), not \(p^{-4}\):
+the contact-difference kernels on this raw-base-tie chart
+are constant through the last digit.
+
+If all eight raw roots are already equal modulo \(p^2\),
+the polynomial phase differences are genuinely zero
+throughout that calibration box and the preceding
+decorations cannot separate the two tuples. This is
+an actual high raw-atom case, distinct from an exact
+octet repeat. Thus the extra decorations reduce the old
+lowest-digit exceptional chart to the two explicit kinds:
+a full raw eight-coordinate match modulo \(p^2\), or an
+ordinary common physical \((s\bmod p,X,Y\bmod p^2)\)
+and the cheap but not yet sufficient base-calibration
+cost above. Neither a uniform raw-square atom bound nor
+its geometrically concentrated replacement is proved.
+
 [Regression](../experiments/support-kummer-normalized-shared-gram.js)
 checks 44,256 nontrivial four-branch occurrences modulo
 prime squares. It also uses two actual eight-root Mahler
