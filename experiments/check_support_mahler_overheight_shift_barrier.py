@@ -58,4 +58,29 @@ def main():
             signed=[sgn*pow(b,e,q)%q for b,sgn in it.product(marked,(1,-1))]
             assert 0 not in signed and len(set(signed))==16
     print("native shifts",shifts,"at distinct genuine prime bit lengths",[q.bit_length() for q in primes])
-if __name__=="__main__":main()
+def test_offset_and_ordinary():
+    E=(3,25,50,52)
+    F=roots(3)
+    s,x=shore(E)
+    ss,y=shore(F)
+    assert s==ss==10 and (y-x)%s==0
+    ps=(211,223,227)
+    assert all(all(p%d for d in range(2,math.isqrt(p)+1)) for p in ps)
+    offs=(1,2,3)
+    tau=crt([((y-x)//s)-j+p for p,j in zip(ps,offs)],[p*p for p in ps])+10*math.prod(ps)**2
+    for p,j in zip(ps,offs):
+        D=x+(tau+j)*s-y
+        assert D%p==0 and D%(p*p)!=0
+        for i in offs:
+            I=-2*(x+(tau+i)*s-y)*((x+(tau+i)*s)*y+s*s)
+            assert (I%p==0)==(i==j)
+            assert ((x+(tau+i)*s)*y+s*s)%p
+    d=(E[0]-E[1]-E[2]+E[3])-(F[0]-F[1]-F[2]+F[3])
+    p=lucas_lehmer(107)
+    a,j=divmod(p,d)
+    assert p>max(ps) and p>max(E+F)**3 and 0<j<a and a*d+j==p
+    print("fixed large offset contacts primitive on",ps,"and independent above-height ordinary prime",p)
+
+if __name__=="__main__":
+    main()
+    test_offset_and_ordinary()
