@@ -9,6 +9,7 @@ const sub=(a,b)=>F(a[0]*b[1]-a[1]*b[0],a[1]*b[1]);
 const mod=(a,m)=>((a%m)+m)%m;
 function inv(x,m){let a=mod(x,m),b=m,u=1n,v=0n;while(b){const q=a/b;[a,b]=[b,a-q*b];[u,v]=[v,u-q*v]}assert.equal(a,1n);return mod(u,m)}
 const red=(a,m)=>mod(a[0]*inv(a[1],m),m);
+const awayNontrivial=[0,0];
 function physical(k,plus,minus,oldP=29n){
  const f=x=>x**3n+k*x,Q=(x,y)=>x*x+x*y+y*y+k;
  const [x, v, Y, U]=plus.map(BigInt),[y,u,X,V]=minus.map(BigInt);
@@ -28,6 +29,12 @@ function physical(k,plus,minus,oldP=29n){
  assert.deepStrictEqual(W,F(d*(P-r)*(J-s)*g, (P-J)*(r-s)*w*(w+g-d)));
  assert.deepStrictEqual(W,F(a*b*(c-t)*(e-t),(a-h)*(b-h)*c*e));
  assert.equal((W[1]*d*(P-r)*(J-r)*t)%(r-s),0n);
+ const away=(a,A)=>{a=abs(a);for(let g=gcd(a,A);g>1n;g=gcd(a,A))a/=g;return a;};
+ const newDen=away(e, d*(P-r)*(J-r)*t*35n);
+ const newNum=away(g, c*(f(y)-f(Y))*(f(v)-f(Y))*t*77n);
+ assert.equal(W[1]%newDen,0n);assert.equal(W[0]%newNum,0n);assert.equal(gcd(newDen,newNum),1n);
+ const newPartsWitness=[newDen>1n,newNum>1n];
+ for(let i=0;i<2;i++)if(newPartsWitness[i])awayNontrivial[i]++;
  for(const q of [7n,11n,13n,17n,19n,23n,29n,31n,41n,47n]){
   if(mod(h,q)===0n&&mod(t,q)!==0n&&mod(a*b*c*e*(c-t)*(e-t),q)!==0n)
     assert.equal(red(W,q),red(F((c-t)*(e-t),c*e),q));
@@ -80,4 +87,4 @@ for(let k=1;k<=3;k++){
  }
  assert.equal(phases.size,1);assert.equal(ds.size,20);
 }
-console.log(JSON.stringify({actualFullPairedReversalDenominators:denominators,scoreJetChecks:jets,oldUnitFamilyChecks:familyChecks}));
+console.log(JSON.stringify({actualFullPairedReversalDenominators:denominators,scoreJetChecks:jets,oldUnitFamilyChecks:familyChecks,nontrivialAwayParts:awayNontrivial}));
