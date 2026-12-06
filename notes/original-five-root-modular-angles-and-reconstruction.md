@@ -1,0 +1,48 @@
+# Uniform five-root moduli receiver and over-height angular reconstruction away from all four boundary marks
+
+**Unrestricted scalar theorem OPEN.** All variables, exponents and positive mass are those of the [four real curvatures](https://github.com/Su-long-ai/math/blob/fddd44000a926c547246b45d99802fafa29fc7e2/notes/original-curvature-crossratio-four-surviving-marks.md). This gives a stronger five-root receiver than the \(Ln\) count per fixed four-root shore, with its exceptional fifth roots fixed **before any moduli value**. It yields *interior* congruence marks separate from all the boundary-prime incidences.
+
+## 1. A uniform exceptional fifth-root set, independent of the proposed cross-ratio
+
+Fix the actual upper shore \(U=(P,Z)\) with distinct nonzero slopes \(p_0,z_0\), taking here the sign convention \(c=g/\mathrm{gap}^2\); simultaneous sign change does not affect the cross-ratio. Fix its true nonzero lag \(s=g(P)-g(Z)\). For all but \(O(1)\) values of the first real root \(x\) of \(Q\), **each** supplied cross-ratio \(z\notin\{0,1,\infty\}\) of polynomial height pays the entire true pair of chords \(Q,W\) at \(L=M^{o(1)}\) at that fifth root. The same exceptional set works for all \(z\), hence for menus depending on \(U,x\). Those exceptional \(x\)'s together cost at most \(Ln^5\) globally: for each of \(n^4\) choices of \(U\) give the remaining root of \(Q\) freely, then \(g(W)=g(Q)-s\) completes the last chord at \(L\).
+
+For a supplied \(z\), the equation is \(c(W)=M(c(Q))\) for a nonconstant Möbius transformation fixing \(p_0,z_0\); this follows by solving the cross-ratio in its last variable. Write the other root of \(Q\) as \(x-J\). In the [one-root proof](https://github.com/Su-long-ai/math/blob/5820d0ca3c495c0245c52cf54c3160e8a30fe6ab/notes/original-curvature-coordinate-torus-fibre-pricing.md), an infinity omitted fibre always works. For a finite omitted fibre \(r\), the sole obstruction (on the positive tail) is that \(r=s/J^2\) for one of the algebraic solutions of
+\[
+         J^3-3xJ^2+(3x^2+\kappa)J-s=0 .
+\]
+Consequently our two distinct omitted fibres \(M^{-1}(0),M^{-1}(\infty)\) cannot both fail unless they equal two such bad slope values \(r_i,r_j\), in this order. A Möbius transformation fixing \(p_0,z_0\) and having these zero and pole preimages must obey
+\[
+                    r_i r_j-(p_0+z_0)r_i+p_0z_0=0.
+\]
+Indeed write \(M(v)=K(v-r_i)/(v-r_j)\) and cancel \(K\) at \(p_0,z_0\). Neither fixed value is zero or infinity.
+
+The bad slopes satisfy
+\[
+ H_x(r)=s r^3-\big((3x^2+\kappa)^2-6sx\big)r^2+
+                  s(3x^2-2\kappa)r-s^2=0
+\]
+by the elementary symmetric polynomials of the three nonzero \(J\)-roots. A candidate exceptional \(x\) annihilates the bounded-degree resultant of \(H_x(r)\) and \(r^3 H_x(p_0+z_0-p_0z_0/r)\). It is **not** the zero polynomial in \(x\): for large real \(x\) with fixed \(s\ne0\), one \(J\sim s/(3x^2)\) and the other two satisfy \(J\sim(3\pm i\sqrt3)x/2\). Thus one \(r\) is a nonzero constant times \(x^4(1+o(1))\) and the other two are nonzero constants times \(x^{-2}(1+o(1))\). If both \(r_i,r_j\) are small the constant \(p_0z_0\) survives; if both are large their product dominates. If one is large and the other small the product has size comparable to \(x^2\); a nonzero term of size \(x^4\) dominates if present, and otherwise the product dominates. This includes the \(p_0+z_0=0\) case. Off this early finite set one of the two omitted fibres gives the desired actual divisor receiver uniformly. No averaging over a menu chosen after \(x\) was used.
+
+It follows from the [unordered field receivers](https://github.com/Su-long-ai/math/blob/c907b382d794cbd0cbf2a3d0baca7d69103ed675/notes/original-curvature-moduli-and-global-kummer-packet.md) that \(\Delta_3\), or any of the nonempty fixed products of its quadratic \(j\)-shift classes, pays \(L\) at a good five-root prefix. In particular **one fixed \(U,x\)** has \(n^{\delta-o(1)}\) actual different partners in the marked stock, and logarithmically many giving simultaneous full quadratic and cubic rank outside any early polynomial-height integer \(H(U,x)\), as in the preceding note. All these records share the four upper roots, the fifth actual root and the old \(h(U)\). This is not a claim that any particular exceptional prefix has an upper \(L\).
+
+## 2. Four ordinary projective targets force actual interior marks
+
+Fix any finite list of distinct rational points \(\lambda_i=[a_i:b_i]\) on \(\mathbf P^1\), and let \(H_0(U,x)\ne0\) be any early polynomial-height integer. One can also choose an arbitrary early \(T\in\mathrm{PGL}_2(\mathbb Q)\) of uniformly polynomial height as a function of \(U,x\); write \([\alpha:\beta]=T(z)\) in coprime integral coordinates. For each target form
+\[
+          L_i=b_i\alpha-a_i\beta,\qquad
+          R_{i,m}=\prod_{\substack{\ell\nmid H\\ v_\ell(L_i)\not\equiv0\bmod m}}\ell,\quad m=2,3 .
+\]
+Enlarge \(H\) by the fixed nonzero target determinants, target coefficients as needed, and the numerator/denominator data for the chosen transformation and its determinant. Exact \(L_i=0\) is negligible by §1. The various \(R_{i,m}\) are pairwise coprime across *different targets* (not across both exponents on one target), since \((\alpha,\beta)=1\) and two simultaneous zeros at a good prime would identify two distinct target points.
+
+On retained \(T/L\) original mass, for any fixed \(\epsilon>0\) and **simultaneously** for every subset of the indicated size,
+\[
+            \prod_{i\in I} R_{i,2} > n^{\delta-\epsilon}\quad(|I|=4),\qquad
+            \prod_{i\in I} R_{i,3} > n^{\delta-\epsilon}\quad(|I|=3).
+\]
+Indeed suppose the relevant product is at most \(n^{\delta-\epsilon}\). At the five-root prefix the number of possible packets of the corresponding individual \(m\)-power classes of those forms is at most \(n^{\delta-\epsilon+o(1)}\): choose their combined squarefree support outside the early \(H\), allocate its prime factors and exponents to the fixed list at divisor-subpower cost, and inside \(H\) pay only \(m^{O(\omega(H))}=L\). Signs cost a constant. Four prescribed squareclasses of four distinct rational projective linear forms leave at most \(L\) possible reduced points \([\alpha:\beta]\): a **fixed** Möbius change on these four target points gives one quadratic twist of a fixed Legendre curve as in the linked proof. Three prescribed cubic classes work as well: transform the three fixed points to \(0,1,\infty\); the classes of \(w,1-w\) are then known and hence that of \(w(1-w)\), with the same cubic-twist Mordell count. This uniformity across the earlier moving frame \(T\) is legitimate because we first bound \([\alpha:\beta]\) in the **fixed target frame**, then invert the supplied \(T\). §1 reads the remaining integer roots without another free-root factor. The total original exceptions cost \(Ln^{5+\delta-\epsilon}\), after the already-bounded marks; the early exceptional \(x\)'s cost only \(Ln^5\). Finite unions are harmless.
+
+In particular among arbitrarily many distinct fixed **interior** target values (none of \(0,1,\infty\)), all but at most three have odd-valuation prime product \(>n^{(\delta-\epsilon)/4}\), and all but at most two have nonmultiple-of-three prime product \(>n^{(\delta-\epsilon)/3}\), on the **same** original record. For the identity frame we may shrink the fixed dyads to avoid the finitely many target collisions with \(0,1,\infty\). Every such new interior factor is then automatically disjoint from the earlier four true marks: there \(z\) reduced to \(0\) or \(\infty\). These are measured actual congruences \(z\equiv\lambda_i\bmod\ell\) of the nondegenerate four-point shape, not merely split quadratic symbols or tests on a different shore. A given \(R_{i,m}\) can be made of many small primes; no individual superlinear size or prime equidistribution is asserted.
+
+**Independent over-height terminal.** Take sufficiently many fixed interior targets (the number can depend on \(\delta,C,\epsilon\)). Their genuine pairwise coprime odd products have product exceeding twice the square of the polynomial height of \(T(z)\) on every retained record, by the preceding lower, or by multiplying disjoint four-target groups. If just the **anonymous combined radical** is supplied, the target for each prime has at most the fixed finite number of choices; the product divides \(\prod_i L_i\) of polynomial height with a fixed exponent, so there are only \(L\) possible assignments. Each assignment gives a projective CRT class, which contains at most one rational point of the prescribed height: the cross determinant of any two primitive pairs is a multiple of the full conductor and has absolute size at most twice the square of the height. This reads \(T(z)\), then \(z\), then the original target at the genuine five-root prefix up to \(L\). In the identity frame, none of the earlier boundary names or its prime-to-target allocation is needed. **The global price of the union of the interior prime names is not known.** Existence of enough genuine interior marks is not the same as a short list of those unions.
+
+[Exact checks](https://github.com/Su-long-ai/math/blob/193ff3d76955abf786bb8211431ac98c9a1a993c/experiments/original-five-root-mobius-and-interior-reconstruction.py): in the two genuine test configurations the exceptional polynomials have degree 20 and no positive integer zero up to 500. The nonpure \(405/77\) has independent interior congruences at actual \(251,97,211,149\) for targets \(2,4,8,13\), none a member of the four boundary marks; their product \(765445333\) exceeds the precise rational reconstruction threshold.
