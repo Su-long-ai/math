@@ -51,6 +51,17 @@ function run(log) {
  let centered=0,direct=0;
  for(const [d,z,w]of G){direct+=(P+cos(w))/P**2;for(let c=1;c<P;c++)for(let k=1;k<P;k++)centered+=cos(w+d*inv(c)+k*(z-c))/P**2;}
  insist(centered>0&&Math.abs(centered-direct)<1e-8,"principal-deleted average");
+ const digitCounts=Array(P).fill(0);
+ for(const U of [E0,F0])digitCounts[m(U[0]/p)]++;
+ const mass=digitCounts.reduce((a,b)=>a+b,0),coef=m(3n*E0[0]*E0[0]);
+ const corr=z=>digitCounts.reduce((a,b,i)=>a+b*digitCounts[(i+z)%P],0)-mass*mass/P;
+ let Cvar=0,oracleVar=-corr(0)/P;
+ for(let z=1;z<P;z++){
+   oracleVar+=corr(z)*cos(-coef*inv(z))/(P*P);
+   for(let c=1;c<P;c++)for(let g=1;g<P;g++)Cvar+=corr(z)*cos(coef*inv(c)-coef*inv(z)+g*(z-c))/(P*P);
+ }
+ insist(Cvar<0&&Math.abs(Cvar-oracleVar)<1e-9,"intrinsic high-digit Haar subtraction and variance formula");
+ log("Intrinsic Haar-centered average "+Cvar+" with exact clone variance "+corr(0));
  log("Early Q-reference="+R0+", actual nonzero pre-known witnesses="+diff0+","+diff1);
  log("PASS p=23, exact unit t="+t(E0)+", true alternate d="+d(E0,F0)+", live pairs="+out.length+", lambda,digit="+lam+","+c);
  log("Full Fourier average "+sum+" for "+proj+" projected true pairs; principal-deleted average "+centered+" agrees with "+direct);
