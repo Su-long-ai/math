@@ -130,3 +130,31 @@ The potentially ramified splitting DVR is normalized by \(v_\ell(\ell)=1\) in th
 Independently, at any true old-live \(p_0\mid t\), the three disjoint root pairs \(10/20,\ 01/02,\ 11/22\) have a group comparison identity \(Z_2+\omega^2 Z_1=-\omega Z_{000}\), directly from \(1+\omega+\omega^2=0\). The actual \(Z_{000}\) has formal depth \(2v_{p_0}(t)\). Taking the same regular projective quotient (invariant under \(-\omega^2\)) in these three pairs gives \(p_0^{12v_{p_0}(t)}\mid\operatorname{Disc}(G)\). The two prime products are disjoint. In particular, in a true two-transition comparison the individual discriminants and the square of the fused relative resultant also occur in the discriminant of \(GG'\). The directional primes are not the original late fresh \(V\), and these divisibilities do not presently upper-bound the heights or the family of realized discriminants well enough to pay the original comparison. They distinguish a physical Vieta construction from independent arbitrary points.
 
 [Additional regression](https://github.com/Su-long-ai/math/blob/07294dc51666a4b9ea3ea860cc525dc3ca3bbae9/experiments/check_support_vieta_collinearity_norm.js) observes exact denominator exponents and the three genuine triple collapses at directional primes \(5,43,241\), all with actual \(e=1\) and coprime to their own levels. The \(43\) prime has the nonorigin order-three flex and uses its true cubic residue-field extension for the original pair points; the \(5,241\) examples have the origin flex. This finite calculation checks the actual degenerations, not merely abstract nine roots in a synthetic field. The discriminant exponent is proved by the projective DVR argument, rather than inferred from a finite mod-prime fixture.
+
+## 6. General fixed cubic full-score denominator and same-prime split/ramified contrast
+
+A separate exact terminal from §§2 and 4 works for \(f(x)=x^3+\kappa x\) without giving Kummer points on a false full-score Fermat curve. Use the two true full endpoint scores \(a_f,b_f>0\), their actual lag \(t_f=a_f-b_f\ne0\), and the literal raw Vieta parameter \(\lambda\), unchanged by the linear term. Define the full-score rational label
+\[
+               \Psi_f=9b_f(1-\lambda+\lambda^2)+(1+\lambda)^3 t_f .
+\]
+The numerator-and-denominator argument of §2 is purely algebraic with actual integral \(b_f,t_f\), so **\(t_f\) plus the exact \(\Psi_f\)** gives \(L\) raw transitions for every fixed cubic. This statement does not identify full-score normalized points with the pure cubic elliptic curve.
+
+Even just the **prime support** of its reduced positive denominator suffices at a fixed \(t_f\) on the own directional-good stock of the [true general-cubic supplier](https://github.com/Su-long-ai/math/blob/33373c64c4f017bc72ad8f5d5bb5772b4c90aa22/notes/support-original-inert-directional-cross-primes.md#5-general-fixed-depressed-cubic-an-irreducible-homogeneous-companion-on-the-same-stock). Write \(d=\operatorname{den}\lambda\), \(V_f=\operatorname{den}\Psi_f\). The valuation argument of §4 with true \(b_f,t_f\) shows every prime dividing \(d\) is in the support of \(V_f t_f\): if \(v_\ell(d)>v_\ell(t_f)\) then \(v_\ell(V_f)=3v_\ell(d)-v_\ell(t_f)>0\). Thus \(t_f\) and that support give \(L\) denominator choices by the same smooth-support bound. For actual gaps \((u,v)=g(p,q)\), choose \(g\mid t_f\); this divisibility holds for the genuine full score differences as well. Put \(H_0=p+q\ne0,\ W_0=p^3+q^3\ne0\), and set the actual but not yet known homogeneous lag \(t_0=t_f-\kappa g H_0\). The exact same raw parameter has denominator
+\[
+                  d=\frac{g|W_0|}{\gcd(g|W_0|,3(Xp^2+Yq^2))}.
+\]
+As before \(K=\gcd(|W_0|,g|W_0|/d)\mid 3t_0/g\). Crucially its part \(\gcd(K,|H_0|)\) also divides \(3t_f/g\), since \(t_f/g-t_0/g=\kappa H_0\). Primewise
+\[
+       |H_0|\mid d\,\gcd(K,|H_0|),\qquad |W_0|\mid dK .
+\]
+Thus \(H_0\mid 3dt_f/g\) is read **first** by divisors, before knowing the homogeneous lag. Now \(t_0\) is explicit, and on the true directional-good row it is nonzero because it is a unit at its actual mark (\(t_0\equiv t_f\bmod q_{\rm mark}\)). Read \(W_0\mid 3dt_0/g\) by divisors, then the primitive gap, then the actual binary quadratic midpoint norm with RHS \(4t_0-W\). This RHS is nonzero because it is a unit at that same genuine directional prime (\(q_{\rm mark}\mid W,\ q_{\rm mark}\nmid t_0\)). The proof uses that condition only to rule out a zero norm or zero homogeneous lag; the receiver does not need the prime's name as input. The output is an exact denominator-support terminal on genuine good general-cubic rows, not a claim that there is a short set of such supports.
+
+At that same real directional prime write \(e=-v_q(\lambda)=1\) or \(2\) as in the true supplier. The \(b_f\)-term of \(\Psi_f\) then has valuation at least \(-2e\), while the \(t_f\)-term has valuation \(-3e\), so the actual \(v_q(\Psi_f)=-3e\). Moreover
+\[
+ \frac{\Psi_f}{t_f\lambda^3}
+ =(1+\lambda^{-1})^3+\frac{9b_f}{t_f\lambda}(1-\lambda^{-1}+\lambda^{-2})
+ \ \in\ 1+q^e\mathbb Z_q .
+\]
+Hensel at \(q>3\) proves that the **literal** rational \(\Psi_f/t_f\) is a cube in \(\mathbb Q_q\). The very same \(q\) ramifies in the actual full Vieta score class \(S_f\) and its homogeneous companion \(S_0\), whose valuations are \(-e\) rather than divisible by three. In the stronger numerator-height regime \(Q^2>2M\), \(e=1\), so \(\Psi_f\) (and \(\Psi_f/t_f\)) is simultaneously ramified as a **quadratic** class, by its odd valuation. These are exact distinct words on the same physical mark, not an assumed equality of their global classes, and not a way to reuse an unconnected prime's splitting. The supported prime valuation gives no short menu of the \(\Psi_f\)-denominators.
+
+[Regression](https://github.com/Su-long-ai/math/blob/ffede5510947498b0e1cf7f0f49e05053be50b8a/experiments/check_support_vieta_collinearity_norm.js) tests 1390 genuine full-\(\kappa=7\) transitions' denominator and \(H_0\) cancellations and the actual \(q=17\) crossed fixture: true full lag \(-120856\), first homogeneous lag \(-120737\), raw \(H=-17\), exact \(\Psi_f\) denominator exponent 3, and its normalized cube-unit reduction equal to one. The overall scalar theorem is still open.
