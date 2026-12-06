@@ -111,3 +111,52 @@ The argument relies on the very special coefficient pattern
 with scalar (A,B,C). A general low-degree component surviving both boundary tests has coefficient polynomials in (J,G); its discriminant need not collapse to a binary norm depending only on (g,t). The remaining task is to obtain a comparable norm/Thue receiver for those variable-coefficient faces, or to show that the two orientations force an equivalent low-complexity form. No unrestricted scalar eighth-moment closure is claimed.
 
 [Exact regression](../experiments/original-two-slope-norm-receiver.py) checks the polynomial identity and the exceptional factorization over several coefficient signs and levels.
+
+## 6. General bidegree-two boundary discriminants: a crossed square-class constraint
+
+There is a broader exact consequence even when the coefficients are not scalars. Assume (F(J,K,G)) has degree at most two in each of (J,K), and still satisfies
+[
+F(J,0,t)=0,qquad F(0,K,0)=0.
+]
+Write
+[
+F(J,K,G)=f_0(J,G)+f_1(J,G)K+f_2(J,G)K^2.
+]
+The first boundary gives (f_0=(G-t)a(J,G)). The second gives (f_1(0,0)=f_2(0,0)=0), hence (f_1,f_2in(J,G)). At a physical row (g=jA_1), so there are integers (b,c) (depending on the row) with
+[
+f_1(j,g)=j b,qquad f_2(j,g)=j c.
+]
+Since (k) is an integer root of the quadratic (F(j,K,g)), its discriminant is a square:
+[
+(2f_2(j,g)k+f_1(j,g))^2
+ = f_1(j,g)^2-4f_2(j,g)f_0(j,g)
+ = j P,
+]
+where
+[
+P=j b^2-4a(j,g)c(g-t).
+]
+Thus (jP) is an integer square.
+
+Now exchange the two chords:
+[
+F^sharp(J',K',G')=F(K',J',G'+t).
+]
+It obeys the same two boundary conditions with level (-t). Applying the same argument to the physical point ((J',K',G')=(k,j,g-t)) gives an integer (Q) such that (kQ) is an integer square. Consequently, on the nonzero-discriminant chart,
+[
+oxed{rac{P Q}{jk}in(mathbb Q^	imes)^2.}             	ag{3}
+]
+This is a crossed, two-boundary square-class condition for arbitrary variable coefficient polynomials of bidegree at most ((2,2)), not just the scalar family in Sections 1–4.
+
+The exact physical divisibility also gives
+[
+gcd(j,k)mid t,
+]
+because (jmid g) and (kmid g-t). Hence for every prime (p
+mid t), the two gap supports are disjoint. In particular:
+- if (pmid j), then (p
+mid k), so (v_p(Q)) is even, while (v_p(P)equiv v_p(j)pmod 2);
+- if (pmid k), then (p
+mid j), so (v_p(P)) is even, while (v_p(Q)equiv v_p(k)pmod 2).
+
+The scalar family above is the special case in which these two discriminants collapse to the same score-only norm. For a general variable-coefficient carrier, (3) is not yet a counting theorem: the next step is to show that one of (P,Q) has a fresh odd valuation at a prime dividing the opposite gap, or to reduce (PQ/(jk)) to a fixed-field norm/Thue equation. Zero discriminants and components of degree greater than two in either gap remain separate cases.
