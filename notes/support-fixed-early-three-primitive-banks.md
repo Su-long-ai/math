@@ -119,9 +119,10 @@ For fixed \(R_1,R_2\), on the ordinary pair/prime chart at all their
 primes the old branch gives exactly the true twist-equality
 indicator times \(2^m/(R_1R_2)\), where \(m\) is the total number
 of old slots. On that branch both doubled gauges are \(+1\).
-Indeed the two clean roots are the two addition abscissae,
-with both signs equal to the actual twist choices; distinct twists
-give no rational root. Apply precisely the old high-order and
+Indeed the two clean roots are the two addition abscissae for
+equal twists; distinct twists give no rational root. No assertion
+that either abscissa is itself a square or has the twist's Legendre
+sign is used. Apply precisely the old high-order and
 fixed tripling exclusions before this averaging to ensure that
 both roots allowed by the branch are live. For nonexceptional
 physical rows/pairs, the fraction of hostile names under the
@@ -222,8 +223,9 @@ proof. Since \(\prod N_j\ll G\) for \(\delta\le1\) and \(W N_j\ll G\),
 the result on \(D\ne0\) is \(O(LG^2)\).
 
 For **exact** \(D=0\), the original rosters have at most \(G_0\le LW\)
-mass. A sharper single label receiver is needed here, not
-a modular diagonal deletion. At \(U=V\) the exact \(K_i\) is the
+mass. Exact torsion rows whose old polynomial sign is identically
+zero contribute neither moment. A sharper single label receiver is
+needed here, not a modular diagonal deletion. At \(U=V\) the exact \(K_i\) is the
 binary quartic
 \[
              (U^2+s^2)^2-4t_i sU(U^2-s^2).
