@@ -26,6 +26,9 @@ function run(log) {
  for(const x of H)insist([m(x),m(3n*f(x))].every(a=>11<=a&&a<15),"genuine head screen"); 
  for(const x of T)insist([m(x),m(3n*f(x))].every(a=>a<4),"genuine tail screen");
  insist(live(E0,F0),"literal fresh p fixture and all early source score differences units");
+ const G0=E0.map(x=>(p+1n)*x),G1=F0.map(x=>(p+1n)*x);
+ insist(t(G0)===t(G1)&&t(G0)!==t(E0)&&new Set([...G0,...G1,...E0,...F0]).size===16,"whole physically private global reference from another exact level");
+ insist([E0,F0].every(U=>U[0]!==G0[0]&&!m(U[0]-G0[0])&&q(U[1],U[2])!==q(G0[1],G0[2])&&!m(q(U[1],U[2])-q(G0[1],G0[2]))),"same true p names from global raw and quadratic probes");
  const lambda0=q(R0[1],R0[2]), diff0=q(E0[1],E0[2])-lambda0, diff1=q(F0[1],F0[2])-lambda0;
  insist(t(R0)===t(E0)&&new Set([...E0,...F0,...R0]).size===12,"true private early reference at same exact level");
  insist(diff0!==0n&&diff1!==0n&&!m(diff0)&&!m(diff1),"actual early-known nonzero divisor names");
