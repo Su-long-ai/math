@@ -66,3 +66,48 @@ If desired, the lower can be made relative to the usual true whole-dictionary co
 Now for the genuine row receiver choose just one of the remaining raw slots in its indicated bucket, at \(O(Ln/Q)\) cost. Choose that slot of the opposite sign to the already supplied raw head, so the last two slots have a fixed true binary difference. Its exact zero is excluded on the injective signed range; if the given fixed depressed cubic is not globally injective, the nonidentical equal-value pairs are still \(L\) by the definite cofactor norm. Thus the divisor estimate reads them at \(L\). The global contribution allowed by this five-root receiver is at most \(Ln^6/Q\) on dyadic \(Q\), with early names \(O(1)\). This is a real raw-dictionary upper, not the generic size of a finite-field surface. It is still too large to contradict the positive \(T/Q^2\) for small excess. Repeating these congruences on unrelated prime banks or accepting a modulus above the raw height is not free. This route would need a same-weight saving on the raw root choice or an independently supplied early modulus of the required effective scale.
 
 [Exact regression](../experiments/check_support_same_prime_two_raw_recuts.js) verifies (1) in both nonpure and pure physical fixtures, exhausts finite fibres in several small fields, and checks genuinely calibrated same-prime first-cut complement plus the second recut of the very same physical octet.
+
+
+
+## 4. The remaining actual information: either \(r\bmod p\) or a third recut
+
+These are algebraic alternatives, not an instruction to infer an independent third congruence from the preceding supplier. If the genuine ordinary sum \(r\ne0\bmod p\) is already exposed on the same named \(p\), the two recuts suffice without the fifth raw head. Put \(u=a+d,\ z=r-u,\ V=(a-d)^2,\ W=(b-c)^2\). With the same \(E,\Delta\) as in (1), the true raw equations give
+\[
+ V+W=C+3u z,\qquad VW=(\Delta/r)^2,\qquad uV+zW=D+r u z,
+\quad
+ C=E/r-4\kappa-r^2,\quad D=(4s-4\kappa r-r^3)/3 .
+\]
+For \(u\ne z\), solve the two linear equations for \(V,W\) and multiply; after clearing \((u-z)^2\) the resulting equation in \(u\) is degree six with leading coefficient \(9\), since the two numerators have leading part \(-3u^3\). Thus at most six choices for \(u\) each give at most four sign choices. At \(u=z\) the sum and product determine at most two ordered pairs \(V,W\), hence at most eight further slots. The total is at most 32, uniformly in the actual field, and no \(E=\pm5\Delta\) exclusion is needed for this alternative.
+
+If instead all **three** genuine recut numerators \(N_i\) are known, the necessary equation for \(r\) has degree nine. Define the raw Walsh differences
+\[
+ \tau_1=a+b-c-d,\quad \tau_2=a+c-b-d,\quad \tau_3=a+d-b-c .
+\]
+Let \(S_N=\sum N_i\), \(B(r)=r^3+16\kappa r\),
+\(A_i=8s+28N_i-12S_N\), and \(C_0=20s+12S_N\). Direct Newton identities, or expansion in \((r,\tau_1,\tau_2,\tau_3)\), give
+\[
+             7r\tau_i^2=A_i-B(r),\qquad
+             21\tau_1\tau_2\tau_3=B(r)+C_0 .
+\]
+Multiply the three square identities and use the product identity to obtain
+\[
+                    7r^3(B(r)+C_0)^2=9\prod_i(A_i-B(r)).
+\]
+The difference has leading coefficient \(16\) and degree nine, regardless of the other coefficients. For \(p>7\), \(r\ne0\), this yields at most \(9\cdot 2^3=72\) choices of the entire four raw slots using inverse Walsh. The possible exact \(r=0\) degeneracy is already a raw first-moment branch, and is not silently promoted to this finite decoder. Requiring either the extra ordinary sum residue or the third recut to be supplied by another independent small-prime test ordinarily costs another factor \(Q^{-1}\). Neither is a free extension of §2.
+
+## 5. A genuine raw obstruction to reusing a single complementary calibration across three recuts
+
+For actual distinct signed root values of height \(O(M)\) with \(r\ne0\), the three native \(N_i\)'s are pairwise distinct modulo **every sufficiently above-raw-height prime**: their nonzero differences are products of \(r\) and two literal raw differences, all three factors of size \(O(M)\). This is stronger than the naive cubic-height bound for the \(N_i\)'s.
+
+Moreover on the ordinary nonbranch chart, equality of two doubled abscissae \(L_2(N_i/s)=L_2(N_j/s)\) modulo a good prime with \(N_i\not\equiv N_j\) forces a nontrivial rational two-torsion translate. Over the algebraic closure equal doubled abscissae mean \(2P_i=\pm2P_j\), and the three nontrivial two-torsion additions act on \(X\) by
+\[
+                 -1/X,\qquad (X+1)/(X-1),\qquad -(X-1)/(X+1).
+\]
+Thus the prime divides at least one of the following **fixed raw** degree-six-leading-coefficient integers:
+\[
+      N_i N_j+s^2,\qquad (N_i-s)(N_j-s)-2s^2,\qquad
+                       (N_i+s)(N_j+s)-2s^2 .
+\]
+They are genuine nonzero polynomials, not new late calibrations. For example, at \(\kappa=0\), signed roots \(1,-2,-3,5\) give \(s=91,\ N_i=35,39,63\); all nine pair tests are nonzero. Scaling these roots proves the leading nonidentity for any fixed \(\kappa\). The exact-zero rows of these polynomials cost \(Ln^5\) original octets, and outside them the bad prime sets are bounded on any fixed polynomial-scale bank. This is a unilateral raw gate, not an appeal to independence of different recuts.
+
+In particular beyond a fixed power of \(M\) (which does not depend on the height of any calibration) the three doubled abscissae of any remaining row are distinct. They cannot all be placed in the *two* roots of one genuine complementary \(\Phi\)-test at the same prime. One cannot replace the measured third recut by reusing the first two calibration values on all three, even if the above-height ordinary bank is available. This reports an exact physical incompatibility, not a new positive three-recut stock.
