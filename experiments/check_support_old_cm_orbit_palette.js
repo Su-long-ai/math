@@ -124,6 +124,25 @@ function all(L,p,old){
  return {roots,H};
 }
 const A=all(E,p,true),B=all(F,p,true);
+const universal=new Set(["1,2","3,6","4,8"]);
+for(const U of [A,B]){
+ let seen=[];
+ for(let i=0;i<9;i++)for(let j=i+1;j<9;j++)if(String(U.roots[i])===String(U.roots[j]))seen.push(i+","+j);
+ check(seen.length===3&&seen.every(x=>universal.has(x)),"only three true universal old collisions");
+ check(U.roots[5][1]!==0n&&U.roots[7][1]!==0n,"unsupported quadratic pair is nonrational residue");
+}
+{
+ const w=[[1,0],[0,1],[-1,-1]],plus=(u,v)=>u.map((x,i)=>x+v[i]),neg=u=>u.map(x=>-x),minus=(u,v)=>plus(u,neg(v)),
+  mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c-b*d];
+ const c=w.map(u=>minus(u,w[0])),unit=w.concat(w.map(neg));
+ const at=[];
+ for(let A=0;A<9;A++)for(let B=A+1;B<9;B++)for(const z of unit){
+  const alpha=minus(c[Math.floor(A/3)],mul(z,c[Math.floor(B/3)])),beta=minus(c[A%3],mul(z,c[B%3]));
+  if(alpha.every(x=>!x)&&beta.every(x=>!x))at.push(A+","+B);
+ }
+ check(at.length===3&&at.every(x=>universal.has(x)),"fixed exact universal coefficient enumeration");
+}
+console.log("PASS both actual old reductions have 1 small / 3 double / 2 irreducible unit roots");
 check(!A.roots.slice(1).some(x=>B.roots.slice(1).some(y=>String(x)===String(y))),"none of the unit recipient roots happen to match in this old fixture");
 function old(L,ur){
  const N=p**32n,[R,_,W]=cmJacob(L,p,N),v=val(t,p),P24=p**24n,P25=p**25n;
