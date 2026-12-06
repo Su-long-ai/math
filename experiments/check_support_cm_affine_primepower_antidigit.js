@@ -18,7 +18,7 @@ function variance(mu,q,p){
  let cnt=0;for(const a of aux){const b=md(-inv(a,q),q),d=(mu.get(a)||0)-(mu.get(b)||0);cnt+=d*d;}
  return cnt;
 }
-let gates=0,native=0,rawLifts=0,mods=0,complex=0;
+let gates=0,native=0,rawLifts=0,mods=0,complex=0,shiftAve=0,fourier=0;
 function arbitraryShift(s1,p,m,x,a){const q=p**m;return md(md(x*inv(s1,q),q)+a,q);}
 for(const [p,h] of [[7,3],[11,3],[13,3],[17,4]]){
  const q=p**h,c=q/p,d=c/p;
@@ -46,6 +46,19 @@ for(const [p,h] of [[7,3],[11,3],[13,3],[17,4]]){
     lhs+=w*z2*A*B;
    }
    ok(2*lhs===(p-1)*(p*variance(mu,q,p)-variance(low,c,p))&&lhs>=0,"actual symmetric weighted primitive detail");native++;
+   if(p<=11&&native%3===0){
+    const base=new Map();for(const n of R){const z=arbitraryShift(s,p,h,n,0);base.set(z,(base.get(z)||0)+1);}
+    const lower=new Map();for(const [z,k0] of base){const u=z%c;lower.set(u,(lower.get(u)||0)+k0);}
+    const norms=m=>[...m.values()].reduce((a,b)=>a+b*b,0),G=Array.from({length:p},(_,k0)=>k0).filter(z=>gate(z,p)).length;
+    let lhs0=0;
+    for(let a=0;a<q;a++){
+     const M=new Map(),N=new Map();
+     for(const [z,k0] of base){const u=md(z+a,q);if(gate(u,p))M.set(u,k0);}
+     for(const [z,k0] of lower){const u=md(z+a,c);if(gate(u,p))N.set(u,k0);}
+     lhs0+=p*variance(M,q,p)-variance(N,c,p);
+    }
+    ok(p*lhs0===2*G*q*(p*norms(base)-norms(lower)),"exact actual shifted prime-power variance flatness");shiftAve++;
+   }
   }
   for(let x=1;x<p;x++)for(let y=1;y<p;y++)if(x!==y&&(x+y)%p&&(x*x-y*y)%p){
    const u=x,v=y,H=md(x*x+2*k,p),K=md(y*y+2*k,p),s0=md(u*H-v*K,p),N0=md(v*H-u*K,p);
@@ -60,6 +73,10 @@ for(const [p,h] of [[7,3],[11,3],[13,3],[17,4]]){
    const H2=md((uu*uu+3*M*M)*inv(4,qq)+k,qq),K2=md((vv*vv+3*NN*NN)*inv(4,qq)+k,qq);
    ok(md(uu*H2-vv*K2-s,qq)===0&&md(vv*H2-uu*K2-N,qq)===0,"complete smooth raw-model top digit");rawLifts++;
   }
+ }
+ if(p<=11)for(let j=1;j<31;j++)if(j%p){let a=0,b=0;for(let u=1;u<q;u++)if(gate(u,p)){
+  const t=2*Math.PI*j*md(-u-inv(u,q),q)/q;a+=Math.cos(t);b+=Math.sin(t);}
+  ok(Math.abs(a)<1e-7&&Math.abs(b)<1e-7,"no stationary point in true S-stable gate");fourier++;
  }
  if(p<=13){
   const full=Array.from({length:c},(_,k)=>k).filter(k=>k%p),phiN=full.length;
@@ -77,5 +94,5 @@ for(const [p,h] of [[7,3],[11,3],[13,3],[17,4]]){
  }
  mods++;
 }
-ok(mods===4&&gates>1000&&native>50&&rawLifts>50&&complex>100,"nonvacuity");
-console.log("PASS true prime-power graph products",gates,"actual weighted anti-digit rosters",native,"smooth raw affine lift examples",rawLifts,"direct primitive character averages",complex);
+ok(mods===4&&gates>1000&&native>50&&rawLifts>50&&complex>100&&shiftAve>10&&fourier>20,"nonvacuity");
+console.log("PASS true prime-power graph products",gates,"actual weighted anti-digit rosters",native,"smooth raw affine lift examples",rawLifts,"direct primitive character averages",complex,"exact full shift-mean flatness",shiftAve,"vanishing primitive Kloosterman frequencies",fourier);
