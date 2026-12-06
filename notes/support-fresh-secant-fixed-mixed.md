@@ -152,4 +152,10 @@ The missing quantitative statement is precisely an actual lower on the off-repea
  D=(1-1/p)\sum_E w_E^2+\sum_{E\ne F}w_Ew_F
                 \big(1_{U_e(x_E)=U_e(x_F)}-1/p\big).
 \]
+In particular distinct whole rows can share the **actual physical root** \(x\). Those pairs also contribute to \(D\), but can never supply the pole, even at arbitrarily great depth. If one first excludes equal true \(x\) in the null, let \(C_x=\sum_X(\sum_{E:x_E=X}w_E)^2\); on \(z\ne0\) the actual correlation is unchanged but the null mass is \((m^2-C_x)/p\) there. The leading signed average is now \(-[D-(1-1/p)C_x]/p\), with error \(O(D/p^{3/2}+C_x/p^3)\). More generally, take the true all-eight-private pair masses \(U_i\) with the common first signature and first \(i\) raw \(x\)-digits, including the actual fixed-\(S\) and named-prime unary masks. At fixed \(e\) the true remaining nonzero-pole count is \(U_e-U_{e+1}\). Using this actual private \(U_e\) in its Haar null gives leading term
+\[
+                      -\frac{U_{e+1}-U_e/p}{p}.
+\]
+Its sign is no longer a PSD consequence, and the correction from the inverse-digit oscillation must still be controlled. Thus unequal whole row indices are **not** enough to clear the genuine raw-repeat baseline.
+
 Also if the null is instead conditioned on the **observed nonzero pole count**, the mass-deficit term \(-D/p\) in (2) disappears, and (3) is not valid for that different null. As a useful exact diagnostic, letting \(C_i\) be collision mass of the same fixed first-signature clone blocked by the first \(i\) true digits of \(x\), one has \(D_i=C_{i+1}-C_i/p\) and measured order-\(i\) mass \(C_i-C_{i+1}\). Large variance forced only at the final exact integer-digit depth may be all true-root repeats and supplies no live positive pole. Neither our genuine fifth-scale pruning nor the upper in §4 resolves this off-repeat variance problem.
