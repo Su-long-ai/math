@@ -84,3 +84,24 @@ for k in (0,2,-3,17):
 print(len(fixtures), "true private octets,",
       len(fixtures)*24, "matching permutations, and",
       count, "exact prime-power identities; raw CRT receiver PASS")
+
+# A smooth cubic score packet need not be a raw packet, even at p^2.
+score_fixtures=[
+    (0,7,(2,11,3,41),(4,34,37,54)),
+    (2,11,(3,41,8,22),(4,6,39,9)),
+    (-3,11,(5,44,6,55),(2,24,77,82)),
+]
+for k,p,a,c in score_fixtures:
+    assert len(set(a+c))==8 and score(sig(a),k)==score(sig(c),k)!=0
+    sa=sig(a)
+    assert score(sa[:2],k)%p**2==score(sa[2:],k)%p**2==0
+    assert all((3*x*x+k)%p for x in sa)
+    assert arith(sa,k)[1]%p
+    for power in (1,2,3):
+        D=p**power
+        classes={}
+        for x in range(D):
+            if (3*x*x+k)%p:
+                classes.setdefault((x**3+k*x)%D,[]).append(x)
+        assert max(map(len,classes.values()))<=3
+print(len(score_fixtures),"literal smooth score-only packets and their prime-power lifts PASS")
