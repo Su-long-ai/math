@@ -1,6 +1,6 @@
 # Quadratic energy on true oblique short parallelograms of the native matching
 
-The unrestricted cubic eighth moment is **OPEN**. This extends the [independent-axis short AP rectangle result](https://github.com/Su-long-ai/math/blob/0f4b4310441c83690e63bb37e7c5e9bd7dd08599/notes/original-local-ap-matching-energy.md), not the number of permissible boxes in a global cover. The two raw coordinate directions can now be coupled with arbitrarily large integral coefficients. Even a prime where the two directions become dependent can still count toward the effective native conductor.
+The unrestricted cubic eighth moment is **OPEN**. The [earlier skew affine volume theorem](https://github.com/Su-long-ai/math/blob/202c0235c202f516fce15a4b995133357326ecd5/notes/support-native-affine-lattice-matching-energy.md) already allows the two raw coordinate directions to be coupled with arbitrarily large coefficients when the basis is invertible at sufficient native primes. This is the rank-one supplement: even primes where the two directions become dependent can count toward the effective native conductor. No larger number of permissible boxes in a global cover is claimed.
 
 ## The actual statement
 
@@ -15,7 +15,7 @@ where \(c\in\mathbb Z^2\), \(A\in\mathrm{Mat}_2(\mathbb Z)\), and \(\det A\ne0\)
 \[
  D_{\rm act}=\prod_{\substack{p\mid D,\ p>3\\ P\not\equiv0\text{ as a polynomial over }\mathbb F_p}}p.
 \]
-Equivalently, apart from 2 and 3 this deletes exactly the prime factors dividing the content of \(P\), not all factors of \(\det A\). If \(H\le D_{\rm act}^{1/400}\), then for all complex weights on the actual retained pairs,
+Equivalently, apart from 2 and 3 this deletes exactly the prime factors dividing the content of \(P\), not all factors of \(\det A\). If \(H\le D_{\rm act}^{1/300}\), then for all complex weights on the actual retained pairs,
 \[
  \int_0^1\left|\sum_e w_e\,e(\alpha S(e))\right|^4d\alpha
             \le L\left(\sum_e |w_e|^2\right)^2.                 \tag{1}
@@ -38,23 +38,23 @@ If \(F\) is not a smooth geometrically integral plane cubic, its rational points
 
 Write \(F=F_3+F_2+F_1+F_0\) in binary homogeneous parts and let \(\Delta_{\rm sm}\ne0\) be its projective discriminant (degree 12 in the coefficients). Outside its primes and the excluded characteristics, the reduction is geometrically irreducible. If \(p\mid D_{\rm act}\), a shared component with \(P\bmod p\) therefore requires proportionality of the two cubics. A nonzero univariate polynomial in a linear form (the rank-one chart) is never proportional to this smooth geometrically irreducible cubic. A nonzero constant \(P\bmod p\) (including rank zero) contributes no points. We need tests only for proportionality at rank-two primes.
 
-1. **Top form.** For rank two the leading form of the real local score is \(L_1^3+L_2^3\), where \(L_1,L_2\) are independent linear forms. Its three projective roots are distinct in characteristic \(>3\). If the binary discriminant of \(F_3\) vanishes over \(\mathbb Q\), no such proportionality is possible. Otherwise omit the primes dividing this discriminant (degree 4). The derivatives \(\partial_u F_3,\partial_v F_3\) are linearly independent over \(\mathbb Q\) since otherwise a binary cubic is a cube of a linear form.
+1. **Top form.** For rank two the leading form of the real local score is \(L_1^3+L_2^3\), where \(L_1,L_2\) are independent linear forms. Its three projective roots are distinct in characteristic \(>3\). If the binary discriminant of \(F_3\) vanishes over \(\mathbb Q\), no such proportionality is possible. Otherwise no separate loss for primes dividing this binary discriminant is needed: the following necessary coefficient identities already account for every rank-two proportionality. The derivatives \(\partial_u F_3,\partial_v F_3\) are linearly independent over \(\mathbb Q\) since otherwise a binary cubic is a cube of a linear form.
 2. **Quadratic depression.** If \(F_2\) lies outside the span of these two quadratic derivatives, their three coefficient columns have a nonzero determinant (degree at most 3), and its nondivisors cannot be proportional: the rank-two actual score is depressed by translating to \(x=y=0\) modulo \(p\). In the remaining case, choose a nonzero two-row minor \(\Delta\) of the derivative coefficient columns, of size \(O(B^2)\). Solve
    \[
    F_2+(a/\Delta)\partial_u F_3+(b/\Delta)\partial_v F_3=0,\qquad a,b\in\mathbb Z .
    \]
-   This gives the unique depression; it commutes with reduction at \(p\nmid\Delta\). The exact change \(U=\Delta u-a,\ V=\Delta v-b\) gives
+   This gives the unique depression over the rationals. At a rank-two proportionality prime, let \((\tau_1^*,\tau_2^*)\) be the actual modular depression. Cramer's numerator identities in the selected two equations give \((a,b)\equiv\Delta(\tau_1^*,\tau_2^*)\bmod p\), even at \(p\mid\Delta\). The exact change \(U=\Delta u-a,\ V=\Delta v-b\) gives
    \[
          \Delta^3 F((U+a)/\Delta,(V+b)/\Delta)=F_3(U,V)+\Lambda(U,V)+C_0
    \]
    with integral linear \(\Lambda=\lambda U+\mu V\), \(|\lambda|+|\mu|\ll B^5\) and integral \(C_0\). These bounds follow by homogeneous expansion since \(a,b,\Delta=O(B^2)\).
-3. **Depressed linear form.** At a rank-two proportionality prime, the depressed top form is proportional to \(L_1^3+L_2^3\), and the linear form is proportional to \(\kappa (L_1+L_2)\), possibly zero, with the appropriate nonzero rescalings from \(\Delta\). Hence
+3. **Depressed linear form.** At a rank-two proportionality prime, the depressed top form is proportional to \(L_1^3+L_2^3\), and the cleared linear form is proportional to \(\Delta^2\kappa (L_1+L_2)\); this follows from the polynomial Cramer numerator identity, and it is the zero form if \(\Delta\equiv0\bmod p\). Hence
    \[
                        I:=F_3(\mu,-\lambda)=0\bmod p.
    \]
    This includes the case of vanishing linear form modulo \(p\). If \(I\ne0\) as an integer, it has size \(O(B^{16})\). If \(I=0\) exactly and \(\Lambda\ne0\), its primitive linear form divides \(F_3\) over the rationals.
 
-In all cases of **nonzero** obstruction the product of primes at which shared components or bad reduction are possible divides a nonzero integer of size \(O(B^{34})\): degree \(12+4+2+16=34\) is the largest competing bound (the quadratic-span obstruction uses at most \(12+4+3\)). Rank-one primes outside the same bad integer remain useful, even if all of the useful conductor is made from such primes. Consequently the product of transverse primes is \(\gg D_{\rm act}/H^{340}\), exceeding \(\max(H_u,H_v)\) in the claimed range for all sufficiently large \(H\). At each such prime there are at most nine common affine residue pairs by Bézout (or none if the actual restricted score minus residue is a nonzero constant). CRT gives at most \(9^{\omega(D)}=L\) \((u,v)\) residue pairs. Each lifts to at most one integer pair in the actual parameter rectangle. This is an upper on the **entire local support**, so (1) follows directly there.
+In all cases of **nonzero** obstruction the product of primes at which shared components or bad reduction are possible divides a nonzero integer of size \(O(B^{28})\): the projective discriminant degree 12 plus the terminal invariant degree 16 is the largest competing bound. There is no separate binary-discriminant or Cramer-minor cost. Rank-one primes outside the same bad integer remain useful, even if all of the useful conductor is made from such primes. Consequently the product of transverse primes is \(\gg D_{\rm act}/H^{280}\), exceeding \(\max(H_u,H_v)\) in the claimed range for all sufficiently large \(H\). At each such prime there are at most nine common affine residue pairs by Bézout (or none if the actual restricted score minus residue is a nonzero constant). CRT gives at most \(9^{\omega(D)}=L\) \((u,v)\) residue pairs. Each lifts to at most one integer pair in the actual parameter rectangle. This is an upper on the **entire local support**, so (1) follows directly there. The earlier bound at unit score that omits the projective discriminant relies on the native curve itself being irreducible in an invertible chart. Rank-one native polynomials can be reducible even for unit score; this supplement does not omit their projective bad-reduction factors.
 
 ## When the obstruction vanishes exactly
 
