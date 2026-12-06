@@ -49,3 +49,18 @@ The last equality follows from \(dg=-j^2dc-2cj\,dj\), \(\partial c/\partial m=-3
 Consequently (2) is zero on a genuine complete local lift family with the correct primitive charts and both q curvature coincidences. This is not a construction of global true sparse exact integer excess; it is a precise obstruction to inferring a centered derivative mode from those modular relations alone. The missing ingredient must constrain the original integer-weight digit distribution (or furnish another legitimate phase that supplies the needed conditional projection). Möbius transforms of the same literal cross-ratio do not rotate the two derivative digit axes into arbitrary new ones.
 
 [Exact regression](../experiments/check_support_curvature_cross_ratio_jet.js) verifies the literal q² cross-ratio factor, the raw-to-score-and-curvature digit Jacobian, and uniform genuine local score-parallelogram lifts.
+
+## 4. A cheaper first derivative on just the original closing q-bin
+
+The extra top q color in §1 is not needed for a useful conditional test. On the original replanted closing bin only \(b\equiv d=b_0\pmod q\), with horizontal units, write \(B,B'\) for the actual next digits of b,d and define the true unary reciprocal \(V(U)=(a-b_0)^{-1}\bmod q\), \(V(U')=(c-b_0)^{-1}\bmod q\). The first boundary of the **same** cross-ratio is
+\[
+                  q^{-1}\mathscr R^{-1}\equiv
+                       (B-B')(V(U')-V(U)) \pmod q.               \tag{3}
+\]
+This follows just by factoring out q from \(b-d\) and taking the difference of reciprocal horizontal factors; no top equality at q is presumed. This is particularly useful because the two original closing matched rows have not been additionally thinned by q bins.
+
+The correct full-profile baseline now uses \(B\) uniform on \(\mathbb F_q\) and V uniform on \(\mathbb F_q^\times\): expectation \(1/(q-1)\) for every nonzero additive frequency. Exactly as in §2, the primitive average after subtracting this baseline is
+\[
+                      \frac q{q-1}\left(p_B+p_V-p_{BV}-\frac2q\right).
+\]
+In particular a measured near-permutation of the two actual unary profiles gives a genuine negative centered average of order \(1/q\) on the original bin; almost uniform joint profiles can still cancel. There is no need to assume the first branch of §1 to use this conditional test. Its raw derivative mass can be \(T/(LQ)\) on a genuine fixed-proportion branch, with \(\gamma_2+2\xi<\delta\) sufficient for the already priced name-restoration holes (plus \(\xi\) below the exact repeat saving). No unconditional profile imbalance or matching global spectral upper is asserted here.
