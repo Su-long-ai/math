@@ -92,3 +92,27 @@ console.log("PASS actual kappa=7, cross full lag",String(crossK),"different homo
  ok(chi(lead)===Q(chi(-J)*chi(h)*inv(chi(etaA-etaB),q)),"exact split cubic-character tensor factor");
  console.log("PASS actual SPLIT q",String(q),"leading unit",String(lead),"cubic residue symbol",String(chi(lead)));
 }
+
+{
+ const q=100003n,L=5000n,v=[];
+ ok(bprime(q)&&q%3n===1n,"larger actual split raw-half graph prime");
+ const mod=z=>(z%q+q)%q;
+ const pw=(a,k)=>{let b=1n;a=mod(a);while(k){if(k&1n)b=mod(b*a);a=mod(a*a);k>>=1n;}return b;};
+ for(let x=2n;x<q;x++){
+  const y=q+1n-x;if(x>=y||y<=1n||y>=q)continue;
+  const a=mod(1n-3n*x*(1n-x));
+  if(a&&a<=L)v.push([x,y+q*(a-1n)]);
+ }
+ ok(v.length>L/3n,"many genuine unary pairs");
+ const res=v.flat().map(x=>String(mod(x)));
+ ok(res.length===new Set(res).size,"all actual raw roots injective at q");
+ for(const A of v)ok((A[0]+A[1]-1n)/q===mod(f(A)),"true ordinary second digit equals alpha");
+ for(let i=0;i<20;i++)for(let j=i+1;j<20;j++){
+  const A=v[i],B=v[j],H=A[0]+A[1]-B[0]-B[1],h=f(A)-f(B),
+   u=A[0]-B[0],w=A[1]-B[1],W=u**3n+w**3n,D=2n*W,N=W-3n*((A[0]+B[0])*u*u+(A[1]+B[1])*w*w);
+  const SN=f(B)*D+N*h;
+  ok(h%q!==0n&&va(H,q)===1&&va(D,q)===1&&va(SN,q)===0,"literal cube score and raw pole chart");
+  ok(mod(SN*pw(D/q,q-2n))===q-1n,"literal leading unit is the same on every tested half-graph edge");
+ }
+ console.log("PASS actual raw split half-graph",v.length,"unary pairs, maximal coherence without supplying an opposite t");
+}
