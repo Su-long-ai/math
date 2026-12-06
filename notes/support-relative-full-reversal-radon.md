@@ -96,4 +96,61 @@ The nonzero \(u\) condition is the actual distinction \(P\ne V_0\bmod p\) (unary
 
 Here the needed anti-concentration is in **the same head score and next-digit actual pair score**, not raw head plus first-digit score which in the old matching occupied only a one-dimensional curve. Although \(p\mid h,t\) is true, nothing in that assertion supplies the joint next-digit atom cap \(p^{-1-\rho}\). Co-binning \(\lambda=\mu\) trivially makes (5) principal and costs the actual \(1/p\) rate if it is forced through the matching energy; this is not a lower comparable to merely an \(O(p)\) operator upper with weak atom information. The full nonprincipal fixed character on an arbitrary prime in §2 is correspondingly not the old conductor-\(p\) specialization on this common matching.
 
-[Regression](../experiments/check_support_relative_full_reversal_radon.js) evaluates the eight full phase factors in each quotient, tests 20 physical fixed-cubic records and their true first jets, verifies 880 complete Gauss transforms, 110 exact-shape line incidence identities, and 7,134 finite first-digit Fourier incidences. Norm trials on the actual split-pair matrices are supplemental to the exact transform proof. No scalar closure or new coherent lower is claimed.
+
+## 4. Arbitrary common native depth and any fixed primitive high digit
+
+This gives the exact \(O(p^k)\) norm, not a loss from summing high raw slots by Schur. Let \(p>3\), \(a,k\ge1\), and keep the actual common plus-score colour \(s_0\bmod p^a\) and actual \(p^a\mid t\); let the multiplicative character be primitive at modulus \(p^{a+k}\). Use the true score quotients
+\[
+ \lambda=(P+V_0-s_0)/p^a,\qquad \mu=(r+v_1-s_0)/p^a\bmod p^k .
+\]
+After the genuine unary source prefactor, the kernel is the primitive character of
+\[
+       \frac{A\,(B+p^a\mu)}{(B+p^a\lambda)\,(A-p^a(\lambda-\mu))},
+       \qquad A=P-r,\quad B=s_0-P-r.                         \tag{6}
+\]
+It depends only on \(P,r\bmod p^k\) (in addition to these quotients), since changing a unit \(A\) or \(B\) by a multiple of \(p^k\) changes its respective near-1 ratio only by a multiple of \(p^{a+k}\). Let \(P=P_0+pP_1,\ r=r_0+p r_1\), \(u=P_0-s_0/2,\ v=r_0-s_0/2\bmod p\), and keep the genuine base chart
+\[
+              uv\ne0,\quad v\ne\pm u,\quad u^2+v^2\ne0.
+\]
+The last restriction is automatic when \(p\equiv3\bmod4\) and the other conditions hold; in split characteristic it is an explicit two-direction exception, not an arbitrary pairwise mask. For \(k=1\) the argument of §3 needs only its less restrictive stated chart.
+
+Fix a \(p\)-unit \(\omega\) so the primitive character on \(1+p^a\mathbb Z_p\) is \(e_{p^{a+k}}(\omega\log(\cdot))\). Fourier-transform the **top** digit of \(\lambda,\mu\bmod p^k\) unitarily. For every fixed base \(P_0,r_0\) this gives a multiplying factor \(p\) on precisely the common Fourier index \(\omega \alpha_0\bmod p\), where \(\alpha_0=(P_0-r_0)^{-1}-(s_0-P_0-r_0)^{-1}\). Indeed shifting the top digit introduces exactly the linear \(p^{a+k-1}\) increment; all quadratic changes vanish mod \(p^{a+k}\). As in (5), each allowed \((u,\text{index})\) and \((v,\text{index})\) has at most two possible base neighbors by the same quadratic equations.
+
+For one fixed base pair remove the genuine local unary \(\exp(2\pi i\,\omega\alpha_0(\lambda-\mu)/p^k)\) in the lower coordinates of that block (this decoupling is only **within** the base block). Put \(x=(P_1,\lambda_{\rm lo})\), \(y=(r_1,\mu_{\rm lo})\) in \((\mathbb Z/p^{k-1})^2\), and \(\delta=\lambda_{\rm lo}-\mu_{\rm lo}\). The remaining additive phase is \(e_{p^{k-1}}(\omega F(x,y))\), where
+\[
+     F=\frac{\log\!\left(
+             A(B+p^a\mu_{\rm lo})/[(B+p^a\lambda_{\rm lo})(A-p^a\delta)]
+             \right)-p^a\alpha_0\delta}{p^{a+1}} .
+\]
+This is an integral convergent power series on the four full \(\mathbb Z_p\) input coordinates: \(A=A_0+p(P_1-r_1)\), \(B=B_0-p(P_1+r_1)\) have fixed unit constant coefficients, and all terms of the logs of \(1+p^a\cdot\) after subtraction have coefficients divisible by \(p^{a+1}\). For \(p>3\) all log terms of degree \(m\ge3\) have \(a m-v_p(m)\ge a+2\). With
+\(\beta=-A_0^{-2}-B_0^{-2},\ \gamma=A_0^{-2}-B_0^{-2}\), its mixed part modulo \(p\) is exactly
+\[
+ -\beta P_1\mu_{\rm lo}+\gamma\lambda_{\rm lo}r_1
+       -1_{a=1}\lambda_{\rm lo}\mu_{\rm lo}/A_0^2 .
+\]
+Indeed the linear variation of \(A^{-1}-B^{-1}\) is \(p(\beta P_1+\gamma r_1)\) and the only surviving mixed quadratic log term is \(p^2(\lambda_{\rm lo}-\mu_{\rm lo})^2/(2A_0^2)\) at \(a=1\). The determinant of this bilinear form is a unit because \(B_0^2-A_0^2=4uv\) and \(B_0^2+A_0^2=2(u^2+v^2)\) modulo \(p\).
+
+For any distinct row \(x,x'\) let \(d\) be the minimum of the two coordinate valuations of \(x-x'\); \(0\le d<k-1\). The integral analytic function \((F(x,y)-F(x',y))/p^d\) is a nonconstant linear function of \(y\) modulo \(p\), apart from an additive constant, by the invertible mixed form. More precisely its other terms have coefficients divisible by \(p\), apart from terms independent of \(y\): write \(F\) as a lift of the displayed modulo-\(p\) polynomial plus \(p\) times the integral analytic remainder, and divide differences of its monomials by \(p^d\). Translating the appropriate \(y\) coordinate by \(p^{k-2-d}\) changes the phase numerator by a fixed unit times \(p^{k-2}\) modulo \(p^{k-1}\); the analytic remainder contributes one additional power of \(p\). The full row correlation is zero by this translation. Thus the complete lower matrix has orthogonal rows, each of norm \(p^{k-1}\). For \(k=1\) this lower matrix is a scalar. Combining the multiplying \(p\) at the top digit and the base max degrees yields
+\[
+                 \|\text{kernel of (6) at primitive }p^{a+k}\|_{\rm op}
+                                  \le 2p^k .
+\]
+This is for counting measure in the true two-coordinate states \((P\bmod p^k,\lambda\bmod p^k)\) and \((r\bmod p^k,\mu\bmod p^k)\). A coupled outer equality mask fixing common \(s_0\bmod p^a\) can be kept as the actual direct sum of these blocks (include the colour in the actual states); arbitrary additional coupled masks cannot. Distinct local prime factors tensor if the **same actual chart** is chosen at all of them. Near-1 quotient evaluation remains exactly rational; evaluating all constituent local words individually still needs their common live domains. This sharp high-depth upper has the same unresolved joint high-digit atom cap and genuine positive comparison as §3.
+
+## 5. Actual projective coefficient directions: safe positive \(1/p\) mode and exact pricing
+
+Use now the score coefficient planes \(A=P+V_0,B=PV_0\) and \(T=r+v_1,S=rv_1\). These \(A,B\) are not the gap abbreviations in §§3–4. On the actual finite same-line mark \(B-\gamma A=S-\gamma T\), for any fixed \(\gamma\in\mathbb F_p\) and unequal points, the difference of the two monic quadratics evaluated at \(r,v_1\) gives
+\[
+     K((P,V_0),(r,v_1))=\chi_p((r-\gamma)(v_1-\gamma)).
+\]
+The square of \(A-T\) cancels the sign. The \(\gamma=\infty\) mark \(A=T\) gives \(K=1\). Thus a prescribed slope gives a lawful unary compensation on the original same-line bin, with actual co-bin lower \(W/p\) before its paid holes. It may be implemented by the true additive projector on \(B-\gamma A-S+\gamma T\), not by choosing a new phase depending on a still unknown target point. In fact the exact complete matrix can be expressed as the sum over all these \(p+1\) directions of the same-line indicator times the stated target unary factor (infinity factor \(1\)). For unequal coefficient points there is exactly one direction; on the diagonal the sum is \(1+\sum_\gamma\chi_p((r-\gamma)(v_1-\gamma))=0\), as is the original kernel. Because the off-diagonal positive masses over the slopes partition the original pairs, one cannot sum these compensated lower bounds and treat them as independent gains in a fixed old phase. Even ideal uniform two-dimensional atoms give the \(1/p\) normalized upper scale for (3); the elementary co-bin lower alone does not exceed it.
+
+The real analog is substantially thinner than the two-coordinate state: at a fixed actual \(E\), any **exact rational direction** \(\gamma=(B-S)/(A-T)\), chosen even adaptively after \(E\), gives only \(L\) all-private targets. For finite \(\gamma\), the equality is \((r-\gamma)(v_1-\gamma)=(P-\gamma)(V_0-\gamma)\); clear known bounded-height denominators and factor the nonzero integer product. If the right side is zero, a target true plus score repeats a source score, excluded. Infinity fixes the old plus sum, paid by the cubic binary divisor bound. The actual \(t\) then completes the other pair. Thus any given \(J\)-element finite direction forecast per four-root source costs \(LJ n^4\) in the original absolute scalar law (no erased exterior factors). Even the denominator \(b_\gamma\) of a finite reduced \(\gamma\) alone suffices after the actual plus target head \(r\): since \(S=r(T-r)\),
+\[
+                        A-T\mid b_\gamma(P-r)(V_0-r).
+\]
+The right side is fixed nonzero on the private chart, so \(T\), then both targets' pairs, are read at divisor cost. No forecast of \(b_\gamma\) or finite exact \(\gamma\) is being inferred from the modular co-bin.
+
+Finally on a true old common unit matching with \(p\mid h=A-T,t\), the actual plus score-pair injection and distinct matching states give \(B-S\not\equiv0\bmod p\), since the two symmetric coefficients would otherwise recover the same unordered score pair. Thus the real \(\gamma\) has a genuine pole of order \(v_p(h)\) when \(h\ne0\), not an invented shift; the coupled first jet of (5) is exactly \((V_0-P)(1/\gamma)/p\bmod p\) because \(B-S\equiv(P-r)(V_0-r)\bmod p\). If the scores only have partial injection, this claim requires the explicit \(B-S\) unit chart. The unit-chart identity is a bridge between a genuine primitive trace and the actual near-infinite projective direction, not a global name menu for that direction.
+
+[Regression](../experiments/check_support_relative_full_reversal_radon.js) evaluates the eight full phase factors in each quotient, tests 20 physical fixed-cubic records and their true first jets, verifies 880 complete Gauss transforms, 110 exact-shape line incidence identities, and 7,134 finite first-digit Fourier incidences. The high-depth supplement tests 48 actual base charts, 576 mixed phase identities and compressions, 3,600 exact p-adic shifts and 18 complete orthogonal block sums. Norm trials on the actual split-pair matrices are supplemental to the exact transform proof. No scalar closure or new coherent lower is claimed.
