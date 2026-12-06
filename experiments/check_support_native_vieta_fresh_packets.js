@@ -41,6 +41,8 @@ ck([E.P,E.Q,F.P,F.Q].every(([x,y])=>mod(x**3n+y**3n,D)===65n),"actual common old
 ck(E.ell[0]===315060n&&E.ell[1]===5761n&&F.ell[0]===87360n&&F.ell[1]===3793n,"genuine distinct rational Vieta denominators");
 for(const [L,K,r] of [[E,F,823n],[F,E,3793n]]){
  ck(L.ell[1]%r===0n&&L.t%r!==0n&&K.ell[1]%r!==0n,"fresh prime outside true lag and opposite denominator");lookup(L,r);
+ const val=([a,b])=>vq(a,r)-vq(b,r);
+ ck(val(L.S)===-1&&val(L.D)===-1&&val(K.S)===0&&val(K.D)===0,"shared own ramification, other full field unramified at actual fresh prime");
 }
 for(const [L,r] of [[E,41n],[E,14767n],[F,29n],[F,3109n]])lookup(L,r);
 for(let x=1n;x<=10n;x++)for(let y=1n;y<=10n;y++)
