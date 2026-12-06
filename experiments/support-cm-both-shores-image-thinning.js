@@ -31,7 +31,7 @@ for(let x=1;x<=11;x++)for(let y=1;y<=11;y++)for(let u=1;u<=11;u++)for(let v=1;v<
  if(s&&N!==0&&N!==s&&N!==-s){if(!rows.has(s))rows.set(s,[]);rows.get(s).push(N);receipts.set(s+'/'+N,[x,y,u,v]);}
 }
 const raw=[...rows].sort((a,b)=>b[1].length-a[1].length).slice(0,14);
-const ell=7,stats={panels:0,states:0,noSecond:0,fejer:0,marks:0,code:0,nonLifted:0};
+const ell=7,stats={panels:0,states:0,noSecond:0,fejer:0,marks:0,code:0,nonLifted:0,depth:0,depthByLevel:{}};
 let fixture=null;
 for(let p=11;p<151;p+=4){
  if(!prime(p)||(p+1)%ell===0||p===ell)continue;
@@ -45,6 +45,16 @@ for(let p=11;p<151;p+=4){
  }
  const ffX=(x,m)=>{const z=input.get(x);return mul(z.P,m,z.model.add)?.[0]??null;};
  assert.equal(input.size,p+1);
+ for(const B0 of [2,4,8])for(const [x,G] of input)for(const [y,H] of input){
+   if(x===y||!G.P||!H.P||G.model!==H.model)continue;
+   const {add}=G.model,A=mul(G.P,B0,add),C=mul(H.P,B0,add);
+   if(!A||!C||A[0]!==C[0]||A[1]===0)continue;
+   const J=A[1]===C[1]?[H.P[0],md(-H.P[1],p)]:H.P;
+   let T=add(G.P,J),j=0;while(T){assert.ok(j<4);T=add(T,T);j++;}
+   assert.ok(j>0);assert.equal((p+1)%(2**(j+1)),0);
+   for(let i=0;i<=Math.log2(B0);i++)assert.equal(ffX(x,2**i)===ffX(y,2**i),i>=j);
+   stats.depth++;stats.depthByLevel[j]=(stats.depthByLevel[j]||0)+1;
+ }
  for(const B of [2,4,6,8,12,20,24]){
    let a=0;for(let v=p+1;v%2===0;v/=2)a++;let k=0,b=B;while(b%2===0){k++;b/=2;}
    const inputCap=2**(1+Math.min(k,a-1))*Number(gcd(BigInt(b),BigInt(p+1)));
@@ -92,5 +102,5 @@ for(let p=11;p<151;p+=4){
    }
  }
 }
-assert.ok(fixture);
+assert.ok(fixture);for(const j of [1,2,3])assert.ok(stats.depthByLevel[j]>0);
 console.log(JSON.stringify({stats,fixture}));
