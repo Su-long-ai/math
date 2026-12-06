@@ -79,3 +79,49 @@ The true shifted signed \(D_j\ne0\) has logarithmic height \(O_C(\log n)\), and 
 Finally \(p\not\mid D_j\) because \(p\) is a genuine small-prime conic mark, \(N_E=N_F\bmod p\), while \(s\) is a unit and the fixed nonzero \(j\) is a unit for large \(n\). This completes the true two-bank statement and its normalization. These two banks do not share a fake prime name. To turn them into an upper one would need a priced relation between the separate genuine marks or a new excess-sensitive departure from the exact conditional law.
 
 [Regression](../experiments/check_support_plus_gaussian_tangent_joint_prime.py) checks the true Gaussian and conic formulae, the paid nonzero tangent and exact divisor identity, and physical same-score octets with the \(p^2\) mark and a genuinely disjoint fresh divisor of the fixed-shift difference under four fixed cubics.
+
+
+## 4. The old prime reads actual gap and cofactor directions from five roots
+
+This refinement keeps the same two-bank proof if also \(3\beta<\delta\). There are two literal Gaussian quotients
+\[
+ \frac{T_o+iN}{s-iQ}=\frac{h+ik}{h-ik},\qquad
+ \frac{T_o+iN}{s+iQ}=\frac{H-iK}{H+iK}.
+\]
+On the true small-prime co-cell both quotients coincide across \(E,F\) modulo \(p\) in \(\mathbb F_{p^2}\), using inertness, the pre-existing \(p\)-units and the same \((N,T_o)\) residues. Thus the **actual** two gap vectors are proportional and the two cofactor vectors are proportional there. More precisely
+\[
+ (h_F,k_F)\equiv\lambda(h_E,k_E),\qquad
+ (H_F,K_F)\equiv\lambda^{-1}(H_E,K_E)\pmod p
+\]
+for a unit \(\lambda\): use equality of the true nonzero unit \(s\) to fix the reciprocal second scale. All four cross values \(k_iH_j+h_iK_j\) (actual gaps from \(i\), actual cofactors from \(j\)) are consequently divisible by \(p\); they are not substitutes for exact physical chord scores. This gives two genuine determinant marks on the same pair, \(p\mid h_E k_F-k_E h_F\) and \(p\mid H_E K_F-K_E H_F\), as well as the old \(p^2\mid J\).
+
+Both determinants can be required nonzero. Exact equality of the gap ratios gives primitive signed integers \((a,b)\) known from \(E\) with \((h_F,k_F)=d(a,b)\), \(d\mid s\). For each \(d\) the actual midpoint sums satisfy
+\[
+ 3a M_1^2-3b M_2^2=4s/d-(a^3-b^3)d^2-4\kappa(a-b).
+\]
+A nonzero right hand side costs \(L\) by a binary norm, including the definite and split cases. The zero case is possible only at boundedly many \(d\)'s for fixed \(E\) (since \(s\ne0\), the prescribed cubic-in-\(d\) equation is not identically zero); at those scales one actual midpoint choice has \(O(n)\) possibilities and the other has at most two. Exact gap determinant zero is therefore \(Ln^5\) globally. Exact equality of the cofactor ratios gives \((H_F,K_F)=d(a,b)\), \(d\mid s\), hence \(L\) actual shores from the two fixed definite Eisenstein chord norms. That deletion costs only \(Ln^4\). Both cuts may be paid after real attachments, with the same \(O(\log n)\) fresh prime weight and bounded \(p\) names per physical octet.
+
+Now fix \(E\) and one actual target upper chord head \(r\). The old prime names are already read from the nonzero physical \(Q_E\) up to \(O_{C,\beta}(1)\) choices. At each such prime the actual \(\lambda\) satisfies
+\[
+ h_E^2\lambda^3-3r h_E\lambda^2+(3r^2+\kappa)\lambda-H_E=0\pmod p .
+\]
+This follows from \(H_F=3r^2-3r h_F+h_F^2+\kappa\) before reducing. The coefficient \(h_E^2\) is a unit, so there are at most three values. Each reads the first mate and the second gap and cofactor in \(\mathbb F_p\); the second midpoint square reads the remaining two raw residues in at most two ways. This reads *all three actual hidden raw residues*, not three freely assigned residue labels.
+
+For any fixed \(0<\xi<\beta\) one may impose at the initial unary stage that each used root has at most \(n^{1+\xi}/P\) actual dictionary values in its residue class. For a fixed root the total number of other equal residues, summed over \(p\asymp P\), is \(O_{C,\beta}(n)\) by the actual nonzero difference divisor count. Thus the new screen loses only \(O_{C,\beta}(P n^{-\xi})\) primes per root, and the chord marginal equalization in §1 still works. Globally on the resulting packet the true five-root prefix then has \(Ln^{1+\xi}/P\) opposite shores, via just the at most three mate residue classes and its complementary *exact* chord score. This small-prime saving is not a bound on the varying medium prime names, and the positive supply itself still costs \(P^3\).
+
+## 5. Coefficient-positivity by itself does not improve (2) to a two-power loss
+
+This is a formal counterexample, **not** a physical cubic palette. Let \(f(t)=r^t{\bf1}_{t\ge1}\) on \(\mathbb Z\), \(0<r<1\), and use the two reflected colours \(f,f^{-}\), \(f^{-}(t)=f(-t)\). Write \(F=f*f,\ H=f*f^{-}\). Then \(\|H\|_2^2=\|F\|_2^2\), the supports of \(F,F^{-}\) are disjoint, and
+\[
+ \|F\|_2^2=\frac{r^4(1+r^2)}{(1-r^2)^3},\qquad
+ \langle F,H\rangle=\frac{r^6}{(1-r^2)^3}.
+\]
+Hence
+\[
+ \frac{\|(f+f^{-})^{*2}\|_2^2}
+      {\|f^{*2}+(f^{-})^{*2}\|_2^2}
+ =3+\frac{4r^2}{1+r^2}.
+\]
+At \(r=3/4\), even truncation to \(1\le t\le14\) gives an exact ratio \(>4.4\) (regression below). Tensorize \(k\) times, using the resulting \(m=2^k\) colours. Both energies tensorize, the reflection symmetry survives, and the ratio is \(>4.4^k\). Embed in integers in a sufficiently large base so that the twice-support differences have no carries. Thus no estimate \(O(m^2)\) is possible from only coefficient nonnegativity and colour reflection. A stronger (2) would need extra arithmetic about the actual curvature colours.
+
+The [same regression](../experiments/check_support_plus_gaussian_tangent_joint_prime.py) also checks this finite rational positivity-only barrier, separately from the 459 true eight-root contact fixtures.
