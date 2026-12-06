@@ -117,6 +117,61 @@ check([E,F].every(A=>cand.includes(A.flat().map(x=>String(mod(x,p))).join(",")))
 const E2=[[462n,1223n],[429n,1015n]],F2=[[20n,1187n],[338n,940n]],p2=7691n;
 const c=Vnorm(E2,p2),d=Vnorm(F2,p2);
 check(c[0]===d[0]&&c[1]!==d[1]&&String(c)==="897,3605,837"&&String(d)==="897,2184,4859","same old original theta alone does not force same Psi");
+
+function abc(P,Q,q){
+ let u=P[0]-Q[0],v=P[1]-Q[1],g=gcd(u,v);
+ const W0=(u/g)**3n+(v/g)**3n,t=f(...P)-f(...Q),L=norm([P,Q]);
+ check(W0%q===0n&&t%q!==0n&&q>3n,"genuine nonlevel directional prime");
+ check(g%q!==0n&&u%q!==0n&&v%q!==0n,"primitive direction q coordinates");
+ const e=val(W0,q);
+ check(val(L.d,q)===e&&val(L.V,q)===3*e,"denominator exact directional exponent");
+ const Snum=f(...Q)*L.d+L.a*t;
+ check(val(Snum,q)===0&&val(L.a,q)===0,"actual exact Vieta score/parameter pole");
+ function ext(p){
+  let A=1n,w=[0n,1n,0n], split=p%3n===1n;
+  if(split){while(Array.from({length:Number(p)},(_,j)=>BigInt(j)).some(x=>mod(x**3n-A,p)===0n))A++;}
+  else A=-1n;
+  const n=a=>[mod(a,p),0n,0n],O=n(0n),I=n(1n),eq=(a,b)=>a.every((x,i)=>x===b[i]);
+  const add=(a,b)=>a.map((x,i)=>mod(x+b[i],p)),sub=(a,b)=>a.map((x,i)=>mod(x-b[i],p));
+  function mul(a,b){
+   if(!split) return [mod(a[0]*b[0]-a[1]*b[1],p),mod(a[0]*b[1]+a[1]*b[0]-a[1]*b[1],p),0n];
+   const h=[...O];for(let i=0;i<3;i++)for(let j=0;j<3;j++){const w=i+j;h[w%3]+=a[i]*b[j]*(w>=3?A:1n);}return h.map(x=>mod(x,p));
+  }
+  function pow(a,j){let b=I;while(j){if(j&1n)b=mul(b,a);a=mul(a,a);j>>=1n;}return b;}
+  const inv=a=>{check(!eq(a,O),"extension field inverse");return pow(a,p**BigInt(split?3:2)-2n);};
+  if(split){
+   const o=Array.from({length:Number(p)-2},(_,j)=>BigInt(j+2)).find(x=>mod(x**3n,p)===1n);check(o,"split cube-root unity");w=n(o);
+  }
+  function cub(a){
+   a=mod(a,p); if(!split)return n(cbrt(a,p,p));
+   for(let k=0;k<3;k++)for(let j=1n;j<p;j++)if(mod(j**3n*A**BigInt(k),p)===a){
+    const z=[...O];z[k]=j;return z;}
+   throw Error("nonunit endpoint not supported in fixture");
+  }
+  function gadd(P,Q){if(!P)return Q;if(!Q)return P;
+   const [x,y]=P,[z,w]=Q;if(eq(x,z)&&eq(add(y,w),O))return null;
+   const d=eq(x,z)?mul(mul(n(3n),mul(x,x)),inv(mul(n(2n),y))):mul(sub(w,y),inv(sub(z,x)));
+   const u=sub(sub(mul(d,d),x),z);return [u,sub(mul(d,sub(x,u)),y)];
+  }
+  return {O,I,w,n,eq,mul,inv,pow,cub,gadd};
+ }
+ const {O,I,w,n,eq,mul,inv:fi,pow:fp,cub,gadd}=ext(q),j=[I,w,mul(w,w)];
+ const enc=([x,y])=>[mul(n(12n*inv(x+y,q)),cub(f(x,y))),n(36n*(x-y)*inv(x+y,q))];
+ const B=enc(P),C=enc(Q);
+ const tau=mod(u+v,q)?[O,n(36n*(u-v)*inv(u+v,q))]:null;
+ check(!tau||gadd(gadd(tau,tau),tau)===null,"actual directional flex order three (or O)");
+ const Z=[];
+ for(let i=0;i<3;i++)for(let k=0;k<3;k++){
+  const Cij=gadd(gadd([mul(j[i],B[0]),B[1]],[mul(j[k],C[0]),C[1]]),tau);
+  const v=!Cij?"zero":eq(Cij[0],O)?"infinity":fp(fi(Cij[0]),3n).join(",");
+  Z.push(v);
+ }
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)check(Z[3*i+j]===Z[3*((i+1)%3)+(j+1)%3],"all three true flex coalescence triples");
+ return [String(q),e,!!tau,new Set(Z).size];
+}
+const folds=[abc(...F,5n),abc(...F,43n),abc(...E2,241n)];
+check(folds.some(x=>x[2])&&folds.some(x=>!x[2]),"both infinity flex types checked");
+console.log("PASS private direction exponent and all 3 triples collapse",JSON.stringify(folds));
 let tests=0;
 for(let i=1n;i<=5000n;i++){
  const P=[1n+i*7n%533n,1n+i*23n%521n],Q=[1n+i*i*11n%509n,1n+i*i*31n%503n];
