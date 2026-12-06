@@ -182,3 +182,51 @@ divisor receiver, so the extra small prime window can
 be absorbed with slack on hypothetical excess. The
 unresolved cold step concerns distinct integers, not
 the removed exact collisions.
+
+## 4. A sharper optimizer-only raw criterion, and its exact missing exponent
+
+Independently of the six-cube inequality, let \(w\ge0\) be an
+actual weighted extremizer on the same palette, normalized
+\(\|w\|_r=1\) at \(r=8/(5+\varkappa)\), with weighted optimum
+\(T_w=K\) and original eight-linear estimate \(K\prod_i\|a_i\|_r\)
+by Hölder. Put \(\mu(x)=w(x)^r\). For
+\[
+        b_q=\sum_{\substack{x\ne x'\\x=x'\bmod q}}
+                           \mu(x)\mu(x')
+\]
+there is the exact tensorized upper
+\[
+       \operatorname{Raw}^{\rm no\ exact\ overlap}_{q,w}
+                  \le T_w^2\, b_q^{5+\varkappa}.
+\]
+Indeed for the original pair-of-octets give the \(i\)-th
+true two-copy slot the coefficient
+\(w(x)w(x'){\bf1}_{x\ne x',\,x=x'\bmod q}\). Apply the
+original multilinear extremal estimate to the first
+copy with the second fixed, then again on the second
+with the first \(\ell^r\) norms as weights. The input
+norms are exactly \(b_q^{1/r}\). This step uses the
+same optimizer bound twice; it does not assume independent
+sampling of the eight output pairs. Removing exact physical
+overlaps from a given application must be justified in the
+applicable weighted normalization, not from this bound.
+
+For \(q=p^2,\ p\asymp P_0=n^\gamma\), the plain divisor
+charge gives \(\sum_p b_q=O(1)\), so on most primes it
+only supplies \(b_q\le L/P_0\). Together with the tensor
+bound this gives at best \(L T_w^2/P_0^{4+\varkappa}\)
+on such a bank, not the \(LT_w^2/P_0^6\) relative second
+moment needed here. A genuine weighted
+\(b_q\le L P_0^{-7/(5+\varkappa)}\) on most retained primes
+would suffice for this deepest raw branch by summing
+the tensor estimate over the bank. This is a specific
+prime-square raw pair-mass improvement, not a demand
+for the full sharp power \(P_0^{-2}\). It is not inferred
+from ordinary additive energy diffusion: the
+Cauchy estimate with the **integer** progression of
+possible differences is
+\(b_q\ll\sqrt{M/q}\,E_+(\mu)^{1/2}\), still too large
+in the critical \(M\asymp n^2\) sparse range for small
+\(P_0\). Nor does this tensor condition directly pay
+the separate ordinary \((Z,C)\)-match branch whose
+eight raw coordinates need not agree.
