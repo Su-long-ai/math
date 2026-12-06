@@ -43,4 +43,25 @@ for(const E of rows)for(const F of rows){
 ok(quotientCount===rawCount&&quotientCount>=2,"count comparison on actual private atoms");
 ok(Qhist.size===Rhist.size&&[...Qhist].every(([r,c])=>Rhist.get(r)===c),"counts agree on each actual exact level and residue");
 ok(Qhist.has(key(1n,-583165n)),"real old independent score co-bin fixture");
-console.log("OK",JSON.stringify({rootSize,classes:classes.size,largest:Math.max(...[...classes.values()].map(z=>z.length)),rawCount,quotientCount,exactBins:Qhist.size}));
+const qs=[11n,23n,47n], D2=qs.reduce((a,b)=>a*b,1n);
+function pow(a,j,q){let x=1n;while(j){if(j&1n)x=mod(x*a,q);a=mod(a*a,q);j>>=1n;}return x;}
+function CRT(v){return mod(v.reduce((sum,r,i)=>{
+ const q=qs[i], d=D2/q; return sum+r*d*pow(mod(d,q),q-2n,q);
+},0n),D2);}
+const local=qs.map(q=>{
+ const R=Array.from({length:Number(q)},(_,i)=>BigInt(i));
+ const F=new Map(R.map(x=>[mod(f(x),q),x]));
+ ok(F.size===Number(q),"inert cube map bijective");
+ const M=[];
+ for(const x of R){const y=F.get(mod(1n-f(x),q));if(x>0n&&x<y)M.push([x,y]);}
+ ok(new Set(M.flat()).size===2*M.length,"native involution orientation disjoint");
+ return M;
+});
+let lifted=[];
+for(const a of local[0])for(const b of local[1])for(const c of local[2]){
+ const v=[a,b,c], x=CRT(v.map(r=>r[0])), y=CRT(v.map(r=>r[1]));
+ if(lifted.length<120)lifted.push([x+(5n+BigInt(lifted.length%5))*D2,y+(5n+BigInt((lifted.length*3)%5))*D2]);
+}
+ok(lifted.length===120&&D2>240n&&new Set(lifted.flat().map(x=>mod(f(x),D2))).size===240,"critical-height fixture global isolation");
+ok(lifted.every(([x,y])=>mod(f(x)+f(y),D2)===1n),"all actual lifted scores in native unit class");
+console.log("OK",JSON.stringify({rootSize,classes:classes.size,largest:Math.max(...[...classes.values()].map(z=>z.length)),rawCount,quotientCount,exactBins:Qhist.size,diffuseCRTFixture:lifted.length}));
