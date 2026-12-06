@@ -112,51 +112,45 @@ with scalar (A,B,C). A general low-degree component surviving both boundary test
 
 [Exact regression](../experiments/original-two-slope-norm-receiver.py) checks the polynomial identity and the exceptional factorization over several coefficient signs and levels.
 
-## 6. General bidegree-two boundary discriminants: a crossed square-class constraint
+## 6. General bidegree-two boundary discriminants
 
-There is a broader exact consequence even when the coefficients are not scalars. Assume (F(J,K,G)) has degree at most two in each of (J,K), and still satisfies
+The discriminant reduction extends beyond scalar coefficients to every carrier of degree at most two in each gap variable. Assume
+[
+F(J,K,G)=f_0(J,G)+f_1(J,G)K+f_2(J,G)K^2,
+]
+with
 [
 F(J,0,t)=0,qquad F(0,K,0)=0.
 ]
-Write
-[
-F(J,K,G)=f_0(J,G)+f_1(J,G)K+f_2(J,G)K^2.
-]
-The first boundary gives (f_0=(G-t)a(J,G)). The second gives (f_1(0,0)=f_2(0,0)=0), hence (f_1,f_2in(J,G)). At a physical row (g=jA_1), so there are integers (b,c) (depending on the row) with
-[
-f_1(j,g)=j b,qquad f_2(j,g)=j c.
-]
-Since (k) is an integer root of the quadratic (F(j,K,g)), its discriminant is a square:
-[
-(2f_2(j,g)k+f_1(j,g))^2
- = f_1(j,g)^2-4f_2(j,g)f_0(j,g)
- = j P,
-]
-where
-[
-P=j b^2-4a(j,g)c(g-t).
-]
-Thus (jP) is an integer square.
+The first boundary gives (f_0=(G-t)a(J,G)). The second gives (f_1,f_2\in(J,G)), and also (a(0,0)=0), hence (a\in(J,G)).
 
-Now exchange the two chords:
+At a physical row, write
 [
-F^sharp(J',K',G')=F(K',J',G'+t).
+g=jA_1,qquad g-t=kA_2,
 ]
-It obeys the same two boundary conditions with level (-t). Applying the same argument to the physical point ((J',K',G')=(k,j,g-t)) gives an integer (Q) such that (kQ) is an integer square. Consequently, on the nonzero-discriminant chart,
+where (A_1,A_2\in\mathbb Z) are the actual quadratic chord cofactors. Since (a,f_1,f_2\in(J,G)), there are integers (a_1,b_1,c_1) (depending on the row) with
 [
-oxed{rac{P Q}{jk}in(mathbb Q^	imes)^2.}             	ag{3}
+a(j,g)=j a_1,qquad f_1(j,g)=j b_1,qquad f_2(j,g)=j c_1.
 ]
-This is a crossed, two-boundary square-class condition for arbitrary variable coefficient polynomials of bidegree at most ((2,2)), not just the scalar family in Sections 1–4.
+The carrier equation becomes
+[
+0=F(j,k,g)=jk(a_1A_2+b_1+c_1k).
+]
+Equivalently, its lower-boundary quadratic discriminant has the normalized square form
+[
+oxed{b_1^2-4a_1c_1(g-t)=(b_1+2c_1k)^2.}                	ag{4}
+]
 
-The exact physical divisibility also gives
+Apply the same argument to
 [
-gcd(j,k)mid t,
+F^\sharp(J',K',G')=F(K',J',G'+t).
 ]
-because (jmid g) and (kmid g-t). Hence for every prime (p
-mid t), the two gap supports are disjoint. In particular:
-- if (pmid j), then (p
-mid k), so (v_p(Q)) is even, while (v_p(P)equiv v_p(j)pmod 2);
-- if (pmid k), then (p
-mid j), so (v_p(P)) is even, while (v_p(Q)equiv v_p(k)pmod 2).
+At the swapped physical row ((J',K',G')=(k,j,g-t)), the other boundary yields integers (a_2,b_2,c_2) such that
+[
+oxed{b_2^2-4a_2c_2g=(b_2+2c_2j)^2.}                    	ag{5}
+]
+Thus a general variable-coefficient bidegree-((2,2)) carrier forces a pair of exact square-discriminant identities, one at each physical boundary. All quotient coefficients above are integer evaluations because (g/j=A_1) and ((g-t)/k=A_2); their heights remain polynomial in (M).
 
-The scalar family above is the special case in which these two discriminants collapse to the same score-only norm. For a general variable-coefficient carrier, (3) is not yet a counting theorem: the next step is to show that one of (P,Q) has a fresh odd valuation at a prime dividing the opposite gap, or to reduce (PQ/(jk)) to a fixed-field norm/Thue equation. Zero discriminants and components of degree greater than two in either gap remain separate cases.
+For reference, before removing the common gap squares the same statements read (jP=S_1^2) and (kQ=S_2^2). Since (j,k\) are coprime away from primes dividing (t) (indeed (gcd(j,k)\mid t)), the two orientations impose complementary valuation constraints on those primes. The normalized forms (4)–(5) are the cleaner version: they expose the actual integer square values without hiding the physical cofactors.
+
+For the scalar family in Sections 1–4, the two normalized discriminants coincide and reduce to the fixed-field norm in (1). For a general variable-coefficient carrier, they need not coincide. The next problem is to eliminate the row-dependent quotient coefficients (a_i,b_i,c_i), or combine (4)–(5) with the true prime/valuation lattice to obtain a uniform count. These identities alone are not yet a counting theorem. Zero discriminants and carriers of degree greater than two in either gap remain separate cases.
