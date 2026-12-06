@@ -78,4 +78,29 @@ This is an exact comparison to the **true** distribution of the original absciss
 
 The obstacle to using (V) as an automatic over-baseline positive excess: at \(p\asymp U_s\) with unweighted integer folds and \(p\ge2U_s\), the simple integrality inequality \(\|\mu\|^2\ge U_s\) indeed gives \(\|\mu_0\|^2\ge U_s/2\). On a width dyad and a log-weighted prime bank of this scale it reaches order \(T\). But its guaranteed part is precisely the exact same-\((s,N)\) diagonal: in the common \(a\) calibration, the first branch is \(X=Y\). Gross equal-\(N\) pairs of total mass \(O(Ln^4)\), already paid as genuine octets, are amplified by the number of measuring primes. Removing them leaves no such positive implication from integrality; a fold with distinct residues has \(\|\mu\|^2=U_s\) and the off-diagonal first branch is entirely absent. Conversely \(p\) well below the width permits integer folds to be uniform and all the exact centred signal to vanish. The soft shift Fejér window only forces near-baseline off-diagonal contacts; it does not give a lower bound on the **off-diagonal** variance after this subtraction. A new genuine arithmetic estimate on the same weighted \(s,N\) data is required. No unrestricted scalar bound is claimed.
 
+## 4. Nonzero shift and the exact paid-diagonal limitation
+
+The bilinear version of §2 is
+\[
+ F(a,b)=\frac{c_p}{2}\langle D\nu_a,
+            [I-(I+P)/p] D\nu_b\rangle,\qquad
+ \nu_a={\bf1}_GT_a\mu .
+\]
+It keeps the true two calibrated shoulders separately; for \(a-b=j\) the first zero is the actual nonzero-shift congruence \(Y-X=j\bmod p\). For any one fixed \(j\), averaging over \(a\bmod p\) with \(b=a-j\) gives the following comparison at this same actual \(p,s\):
+\[
+ \frac1p\sum_a F(a,a-j)
+   =c_p\left[(1-1/p)\langle\mu_0,T_{-j}\mu_0\rangle
+                     +O(p^{-1/2}\|\mu_0\|^2)\right].
+\]
+In fact the first graph for \(G_0\) gives \((1-1/p)\langle\mu,T_{-j}\mu\rangle\). The second has the same quadratic-in-\(a\) count as in (V), now with discriminant \((x-y+j)^2-4\) in the shifted difference, so its nonconstant convolution multipliers still have magnitude at most \(2\sqrt p\). The adjustment for the additional gates and the exact \(\lambda=0\) term cost \(O(\|\mu_0\|^2/p)\) by Cauchy and §3, now applied to the two different shift vectors. Constant-field contributions cancel. Thus the preselected genuine nonzero short \(j\) can be used without replacing it by \(j=0\), but its known near-baseline mark supply does not assert the sign or size of this centred covariance.
+
+A separate exact identity, requiring no Weil error, is
+\[
+             \frac{1}{p-1}\sum_{j\ne0}F(a,a-j)
+                  =-\frac{F(a,a)}{p-1}.
+\]
+Here \(\sum_bD\nu_b=0\) because \(\sum_b T_b\mu\) is constant and the gate is S-stable. Allowing a genuine nonzero modular shift therefore yields a **negative** centred average of order \(\|\mu_0\|^2/p\) after averaging \(a\). The exact equal-\(N\) diagonal does **not** occur in the first zero branch for \(j\ne0\), and on the second graph it occurs for at most two \(a\)'s per pair. Its total contribution to this averaged negative statistic is \(O(D_0/p)\) at a given prime, where \(D_0\) is the actual exact-\(N\) pair mass (the frequency correction adds the same or less). Thus the diagonal is not amplified into the \(T\) scale over a weighted polynomial prime bank. The negative identity is still only proportional to the true folded variance divided by \(p\), and offers no unconditional off-diagonal lower.
+
+More generally a nonzero positive semidefinite kernel cannot have its entire exact state diagonal set to zero: if \(\langle e_x,Ke_x\rangle=0\) for every \(x\), then \(K^{1/2}e_x=0\) for every \(x\). So no pure PSD Gram or tensor regrouping can simultaneously kill all equality-diagonal contributions by fiat and retain a nonzero universal positive statement. A proof here either needs an off-diagonal signed contrast, such as the one displayed, with a genuinely large variance supply, or needs an estimate exceeding the actual trace budget after normalization.
+
 [Regression](../experiments/check_support_cm_full_affine_centred_antibranch.js) checks the four complete companion graphs, literal two-branch restriction, direct character averages, exact zero-frequency correction and the folded variance identity on the actual pure and nonpure four-root rosters. It does not replace a new estimate of off-diagonal variance.
