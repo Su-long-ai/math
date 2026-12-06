@@ -66,3 +66,26 @@ The pure angular operator also has a simple completed bound in these same coordi
 Both variable coefficients are nonzero, and the other factor is a unit known at that first-digit pair. Each limb is therefore a direct sum of Paley blocks of norm \(O(\sqrt p)\) on completed \(p^2\) score residues. The additive phase in either term of (3) is row times column after this fold, so the same upper holds for the corresponding mixed completed kernel, with the actual original fold as its input. This verifies that the positivity in (3) does not come from a disguised full constant phase. It does not give the **normalized** mixed upper that would contradict the positive lower: that upper needs the actual \(p^2\) atom on the same moduli and weights, not just the complete norm. Likewise the tested calibrated translation \(js\) cannot be removed from (2) or replaced with a different old native numerator for free.
 
 [Exact regression](../experiments/check_support_folded_angular_shift.py) checks 321 physically populated weighted \(p^2\) windows, the two literal first-digit limbs, and real exact plus/minus carries, including the pointwise imprimitive cancellation. Example for cubes: \(E=(7,2;13,14), F=(5,3;6,10)\), true \(s=882,x=-2802,y=-588\), with \(j=7,p=11\), \(\Delta_j=-3960\), \(I_j=-156222380160\), and \(I_j/p\equiv1\bmod11\). This tests arithmetic and weights only, not an asymptotic excess instance.
+
+
+## 4. One globally payable prime with growing true odd valuation
+
+The same argument actually has a growing-depth regime with a **subpower bank of prime names**. Fix any \(0<c<\min(\delta,1)\) with slack. Set \(P=\exp(\sqrt{\log n})\), take \(p\equiv3\bmod4\) in \([P,2P]\), and choose a common **odd** \(h=c\sqrt{\log n}+O(1)\). Every \(p^h=n^{c+o(1)}\), while the prime family itself has only \(n^{o(1)}\) members. In the true ring \(\mathbb Z/p^{h+1}\) replace the action by translation \(1+p^h\), the prime weight by \(p^h\log p\), and take
+\[
+            R=\left\lceil(2P)^h(\log(3n))^2\right\rceil
+               <P^{h+1}/2
+\]
+for large \(n\), since \(c\log2<1\). The principal weighted window is still \(\gg R^2W\): the weight divided by the ring size is exactly \(\log p/p\). Actual \(p\mid s\) again costs \(o(W)\) in this reciprocal weighting, even though each \(s\) may now have \(O(\sqrt{\log n})\) primes in the bank.
+
+An unequal actual \(d=y-x\) and a lost \(j\equiv0\bmod p\) can still coexist only at a divisor \(p\mid d\), and for each such \(p\) there is at most one \(j\in[-R,R]\) in the full modulus \(p^{h+1}\). Thus the total lost is \(O(R(2P)^h W\log n)=o(R^2W)\). The exact \(d=0\) part contributes \(O(R(2P)^h P)n^{4+o(1)}=o(R^2W)\) by \(R\gg(2P)^h\) and the original row budget. The same positive averaging fixes one global \(1\le j\le R\) of polynomial height and gives true weighted marked total \(\gg W\) at the exact carry
+\[
+        \Delta_j=y-x-js\equiv j p^h s\pmod{p^{h+1}},
+          \qquad p\nmid js,\qquad v_p(\Delta_j)=h .
+\]
+At this actual mark the same integer \(I_j\) has \(v_p(I_j)=h\) and
+\[
+                         I_j/p^h\equiv 2js(x^2+s^2)\pmod p .
+\]
+In particular the marked prime appears with **odd exact positive valuation** in the literal calibrated integer. Because \(p^h\ge n^{c-o(1)}\) and \(\Delta_j\ne0\) has polynomial height, the number of such \(p\)'s per actual pair is \(O_{C,c}(1)\). The unmarked physical mass is at least \(Wn^{-c-o(1)}\), still super-fifth. One can even fix one common prime \(p\) at only \(n^{o(1)}\) further loss: its name menu is the explicit small bank, though \(p^h\) is a power-sized modulus. This is a **sublinear** modulus since \(c<\delta\le1+o(1)\) in the nontrivial regime \(W\le M^{o(1)}n^6\); it does not by itself give overheight CRT or enumerate the remaining prime factors of \(I_j\).
+
+Replace the value inside the angular character by \(I_j/p^h\) on the literal support \(p^h\mid I_j\), with the same zero extension at higher valuation. The two projectors \(\Delta_j\pm jp^h s\) modulo \(p^{h+1}\) once again have opposite angular signs and cancel at **every** imprimitive frequency \(p\mid\lambda\), pointwise. The finite global \(\lambda\) interval can still have fixed polynomial height since the ring sizes \(p^{h+1}\) and total prime weights are polynomial. The two literal first-level limbs are disjoint modulo \(p\); on either limb where \(p^h\mid I_j\), fix the actual \(x,y\) residues modulo \(p^h\), then the digit after division by \(p^h\) is the same affine high-digit form of §3, with both coefficients nonzero. The completed per-prime angular and mixed bounds therefore remain \(O(\sqrt p)\), not \(p^{h/2}\); a useful normalized bound still needs control of the **actual** \(p^{h+1}\) atom on this same positive stock. No such control is inferred merely from the fixed prime name.
