@@ -1,0 +1,55 @@
+# Replant three superlinear native marks, and a fourth lower-scale one, around the actual score parallelogram
+
+**Unconditional implication of a fixed-power excess, for every fixed cubic; unrestricted \(E_8\) is still OPEN.** This is on the original positive integer eight-root count, not a finite-field model. The proof changes the four-root split, symmetrizes a genuine unary property of the new shore, then re-establishes a bridge between shores. An old conductor from before that reindexing is **not** silently transported across it.
+
+Let \(T\ge n^{5+\delta}\), \(M\le n^C\) and \(L=n^{o(1)}\). For an actual ordered two-root chord \(P=(x,y)\) put \(g(P)=f(x)-f(y)\) and \(c(P)=(x^2+xy+y^2+\kappa)/(y-x)\), on the usual nonzero positive injective chart. A record has four actual chords \(P,Z,Q,W\) with
+\[
+      s=g(P)-g(Z)=g(Q)-g(W),\qquad t=g(P)-g(Q)=g(Z)-g(W).
+\]
+The vertices are the *original eight roots*, not four unrelated random chords. For any two chords \(A,B\), the nonzero numerator of \(c(A)-c(B)\), with the two original gaps as denominators, is precisely the alternate-face integer \(D_*(A,B)\) up to sign. We call a mark a *pole* only if the other exact numerator \(N_*(A,B)\) on this physical alternate face is a unit there, so there is a genuine pole of \(R_*\Phi_*\), not of \(R_*\). See [the identity and the quadratic resultant (2)](https://github.com/Su-long-ai/math/blob/cb47e9fd9a1ffbe532e45a39e481f2f8cc7eba8a/notes/support-two-superlinear-native-complementary-marks.md).
+
+## 1. Actual four-edge supply
+
+Fix \(\gamma_1,\gamma_2,\xi>0\) with \(\gamma_1<\delta\) and \(\gamma_2+\xi<\delta\). On at least \(T/L\) actual original positive records with no repeated raw root, one can require:
+1. The two *opposing* edges \(PZ,QW\) each have a superlinear true pole \(h_1,h_2\asymp n^{1+\gamma_1}\). The names may coincide; their two integers need not coincide. Each was selected for the actual chord pair it marks, and can be chosen deterministically from that pair and the early raw dictionary.
+2. At the crossing edge \(PQ\) there is a third true pole \(p\asymp n^{1+\gamma_2}\). Its dyad can be chosen disjoint from the first bank. The full raw dictionary of retained representatives is injective at \(p\); no small raw fibres are assumed at sublinear primes.
+3. At the fourth edge \(ZW\), \(q\asymp n^\xi\) divides the *nonzero reduced numerator* of \(c(Z)-c(W)\) and both raw gaps are units. It need not ordinarily be a pole of \(R_*\Phi_*\). All four marked differences concern the **same unary curvature**, in particular
+\[
+ (c(P)-c(Z))-(c(Q)-c(W))=(c(P)-c(Q))-(c(Z)-c(W))
+\]
+as rational numbers, while the corresponding differences in \(g\) are exactly equal on parallel sides. For \(\xi>1-\delta\) the fourth mark can also be made a literal pole by §3 (possible with the other parameters if \(\delta>1/2\)).
+
+A second version keeps the two horizontal true poles, but makes the large crossing mark \(p\) divide the **true original integer lag** \(t\ne0\) by co-binning \(g(P),g(Q)\) instead of \(c(P),c(Q)\). The fourth curvature mark survives. One may use on that lag edge a growing squarefree product \(D_0\asymp n^{1+\gamma_2+o(1)}\) of \(\asymp\sqrt{\log n}\) bank primes, outside the horizontal banks: it really divides the lag of the final pair. This is an original nonzero-level mark, not a claim that every original signed projector or the extra same-colour elliptic matching has survived the new square. The three large *incidences* are real even if the two opposing names coincide. No assertion of three distinct superlinear primes, nor of four independent lengths, follows.
+
+## 2. Proof, including all projection and name factors
+
+Start with the [original positive two-mark theorem](https://github.com/Su-long-ai/math/blob/cb47e9fd9a1ffbe532e45a39e481f2f8cc7eba8a/notes/support-two-superlinear-native-complementary-marks.md). The old name divides its nonzero four-root lag and the fresh name divides the nonzero genuine \(D_*(P,Z)\); their permissible multiplicities are \(L\) and \(O_C(1)\). Their positive aggregate \(T/L\) therefore gives unmarked mass \(T/L\) of raw octets whose *upper four-root* shore \(U=(P,Z)\) has a true superlinear pole, four distinct roots, and the original whole-set eligibility at its prime. The upper-shore property no longer refers to the lower roots or to the old conductor. Choose any successful canonical name \(h(U)\) from that upper shore before choosing the new opposite shore. A zero side level \(s\) costs at most \(Ln^4\) full raw octets by the binary nonzero-difference divisor bound.
+
+Let \(r_s\) count all actual ordered upper shores with that \(s\), and let \(a_s\le r_s\) count those just described. Then \(\sum r_s^2\le T,\ \sum a_s r_s\ge T/L\), so
+\[
+           \sum_s a_s^2\ \ge\ (\sum_s a_s r_s)^2/\sum_s r_s^2\ \ge T/L.
+\]
+This is exactly two independent **real shores from the same exact \(s\)**, each with its own earlier pole. We square the nonnegative roster; we do not claim that a given upper record originally had a pole on its lower shore. Since \(\sum_s a_s\le n^4\), the square weight is concentrated in \(a_s\ge n^{1+\delta-\eta}\) for arbitrarily small fixed \(\eta>0\). No exterior factor of an old narrow matching is omitted: this argument uses the unmarked raw \(T/L\) after bounded attachments, not the \(D\)-weighted narrow-matching energy.
+
+In the new dyads for \(p,q\), before co-binning screen each true upper shore for unit raw chord gaps at the two positions to be measured. At superlinear \(p\), also require whole-\(A\) raw injectivity of its retained roots: each fixed root loses only \(O_C(n)\) primes to an actual other root. At the smaller \(q\) we can impose the whole-\(A\) cold cap \(L(1+n/q)\) on its occupied root residues: for a fixed root the total number of collisions over \(q\) is \(O_{C,\xi}(n)\), and Markov applies. Integer denominators and other polynomial-height nonzero unary exceptional integers remove only \(O_{C,\xi}(1)\) primes. Thus a \(1-o(1)\) fraction of all \((p,q)\) is eligible for each true upper shore, uniformly before any new mark selection. For the product variant use the established growing-bank raw eligibility (or only the weaker gap-unit screens, if just divisibility of \(t\) is required).
+
+For fixed \((s,p,q)\) sort the eligible **actual** upper shores \(U=(P,Z)\) into the at most \(pq\) bins
+\[
+                 (\psi(P)\bmod p,\ c(Z)\bmod q),
+   \qquad \psi=c\ \hbox{or}\ g .
+\]
+Weighted Cauchy in this roster costs at most \(pq\). Summing over the prime pair refunds \(pq\) up to logarithms, and Jensen on eligible sizes keeps \(\gg T/L\) marked pairs. The new opposite shore is \(U'=(Q,W)\). In the product variant the first number of bins is \(D_0\) and the number of actual product choices is \(D_0/L\), so the same accounting holds. The two large parallel names were already canonical; there is no exterior \(h_1h_2\) here.
+
+An individual exact \(g\)-value has \(L\) actual chord representations; an individual exact \(c\)-value likewise has \(L\), by the positive Eisenstein norm in the first linked theorem. Thus for each \(s,U\), an exact \(\psi(P)=\psi(Q)\) gives \(L\) choices of \(Q\), then \(g(W)=g(Q)-s\) gives \(L\) choices of \(W\). Exact \(c(Z)=c(W)\) costs the same with the roles reversed. In the \(c(P)\) version, failing to be a pole at the large \(p\) also costs only \(L\) opposite shores at fixed \(s,U,p,q\): the true curvature coincidence and \(N_*(P,Q)=0\bmod p\) allow only boundedly many pairs of residues for the two roots of \(Q\), by the cited quadratic resultant (including its degenerate \(X\) values); their true integers follow by whole-\(A\) injectivity, and \(s\) completes \(W\). Any \(s\)-group with a genuine zero \(t\) similarly has only \(L\) partners per \(U\). **Allow every new prime name pair on all these exceptional records**, at total cost
+\[
+                   L n^4 n^{1+\gamma_2+\xi}=o(T/L)
+\]
+by the strict slack. This is the key budget; four independently superlinear sides are not obtained. On the remaining pairs both new marks are divisors of nonzero polynomial-height integers, so each has at most \(L\) names (only \(O(1)\) for the displayed single-prime scales). One can now subtract cross-shore raw repeats by the original power-saving repeat bound, or impose other already proved globally power-small raw holes. No two independent group equalities on unrelated sets were joined.
+
+## 3. A fourth genuine pole under an explicit larger-excess threshold
+
+For any side of curvature-mark scale \(q\asymp n^b\), even when \(q<n\), the pole can be enforced globally if \(b>1-\delta\). Once the other names are bounded genuine attachments, fix the four actual roots in \(U\) and one true root \(X\) of \(W\). The simultaneous bad equations \(D_*(Z,W)=N_*(Z,W)=0\bmod q\) force \(q\) to divide the nonzero-in-\(X\), bounded-degree, polynomial-height resultant (2) written with the known chord \(Z\). Its exceptional integer zeros give boundedly many \(X\)'s per \(U\); allow every other root of \(W\), then complete \(Q\) by the true \(s\), at total \(Ln^5\) raw cost. On the remaining prefixes only \(O_{C,b}(1)\) candidate \(q\)'s divide this known integer. The monic curvature equation yields at most two possible residues for the other root of \(W\), and the actual whole-\(A\) cold cap bounds the integer possibilities by \(L(1+n/q)\). Thus these failures cost \(Ln^5(1+n^{1-b})=o(T/L)\). This prices failure, not successful names. More generally the two crossing scales can be \(n^a,n^b\), \(a+b<1+\delta\), using the same proof and whole-set cold caps. If both \(a,b>1-\delta\) all four are true poles, possible for \(\delta>1/3\); this symmetric variant need not have a third superlinear prime. For small \(\delta\), the weak fourth side is only an actual divisor mark as stated.
+
+**What changed / what did not.** A true three-edge tree of superlinear marked incidences plus a marked closing edge on the *same* score parallelogram was not implied by independently counting the old and alternate directions. The same proof allows any bridge colour with a proved \(L\)-sized exact unary fibre. Giving the superlinear \(PQ\) curvature prime to the true four-root prefix \(U\) and one actual root of \(Q\) reads its partner up to \(O(1)\) via the conic and honest dictionary, then \(s\) reads \(W\) at \(L\). The name is still not priced at this prefix. In particular \(p q<n^{1+\delta}\) was used to pay the true coincident-shore diagonal: merely summing four independently superlinear prime names around a putative cycle loses this inequality. No scalar upper has been proved.
+
+[Exact small comparison](https://github.com/Su-long-ai/math/blob/48e31b4d19957048e932a80d62053dcf40b98b9f/experiments/original-curvature-four-edge-replant.py): 344 pure and 540 nonpure private four-divisibility witnesses, alongside exact equality of the binned and directly counted totals. Examples can even have four distinct numerical marks. These finite witnesses check the layouts, not the asymptotic scales or the asserted positive lower.
