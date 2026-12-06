@@ -141,3 +141,17 @@ assert.ok(modp(qmap(1,0)[2]-q0[2],m)&&modp(qmap(0,1)[2]-q0[2],m));
 const phiLevel=x=>{const X=rf((x*x+1n)**2n,4n*x*(x*x-1n));assert.ok(X[1]%m);return modp(phi(X,t,u),pp);};
 for(let a=0;a<p;a++)for(const [x,h] of [[X0,er],[Y0,fr]]){assert.equal(phiLevel(x+m*BigInt(a))===0n,a===h);}
 console.log(JSON.stringify({earlyShiftedZero:joint0,threeUnitChart:chartLive}));
+
+const oldModulus=slots.reduce((u,z)=>u*BigInt(z.p*z.p),1n),earlyM=U*V+S*S,earlyW=S*(U-V),abs=x=>x<0n?-x:x;
+const sigmaPadded=sigma+(2n*abs(earlyM)+1n)*oldModulus,dPadded=sigmaPadded*A*B;
+assert.ok(dPadded>2n*abs(earlyM));
+for(const value of [earlyM-dPadded*earlyW,earlyM+dPadded*earlyW]){
+ const folded=(value%dPadded+dPadded)%dPadded;
+ const r0=2n*folded>dPadded?folded-dPadded:folded;
+ assert.equal(r0,earlyM);
+ assert.equal(abs((value-r0)/dPadded),abs(earlyW));
+ const diff=earlyW/S,prod=earlyM-S*S;
+ assert.equal(diff,U-V);assert.equal(prod,U*V);
+}
+for(const z of slots)assert.equal(JSON.stringify(mapv(z.p,sigmaPadded,A,B)),JSON.stringify(targets[z.slot]));
+console.log(JSON.stringify({paddedDigitBound:true,retainedExactFlags:slots.length}));
