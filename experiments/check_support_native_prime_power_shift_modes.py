@@ -55,3 +55,40 @@ def run(m):
 
 run(2)
 run(3)
+
+
+# Numerical Fourier smoke test of the finite norm-one ring torus, depth 3.
+import cmath
+from math import sqrt
+p,m=7,3
+mod=p**m
+assert p%8==7 and pow(17,(p-1)//2,p)!=1
+Ntor=p**(m-1)*(p+1)
+unit=(1,0)
+def mul(x,y):return ((x[0]*y[0]-x[1]*y[1])%mod,(x[0]*y[1]+x[1]*y[0])%mod)
+for a in range(mod):
+    if a%p==0:continue
+    for b in range(mod):
+        if (a*a+b*b)%mod!=1:continue
+        z=(a,b)
+        orbit=[unit]
+        for _ in range(1,Ntor):orbit.append(mul(orbit[-1],z))
+        if len(set(orbit))==Ntor:break
+    else:continue
+    break
+assert len(set(orbit))==Ntor
+def kernel(w):
+    if w[0]%p==1 and w[1]%p==0:return 0
+    t=((w[0]-1)%mod,w[1]); ti=(t[0],-t[1]%mod)
+    inv=pow(mul(t,ti)[0],-1,mod)
+    v=mul(mul((0,1),((w[0]+1)%mod,w[1])),ti)
+    assert v[1]==0
+    U=v[0]*inv%mod
+    H=(U*U+2)%mod
+    z=(pow(H,p-1,mod)-1)%mod
+    log=(z-z*z*pow(2,-1,mod))%mod
+    return cmath.exp(2j*cmath.pi*(log//p)/(mod//p))
+values=[kernel(w) for w in orbit]
+bound=max(abs(sum(w*cmath.exp(2j*cmath.pi*k*j/Ntor) for j,w in enumerate(values))) for k in range(Ntor))
+assert bound<=3*p*sqrt(p)+1e-6
+print("PASS depth-three finite norm-one torus spectrum",Ntor,bound)
