@@ -123,22 +123,28 @@ independent new moving top lines here; all three normalized
 factors are constants. The new second coordinate comes from
 a genuine multiplicative-base equality.
 
-The exceptional \(D^2=D'^2\bmod p\) can be reduced with
-additional integer primitive decorations \(1+h K_i\), on
-all three channels \(i\), for \(h=s,U,V\). This preserves
-the positive lower for any preassigned character table
-because at the full lower graph these are 1 at the
-simultaneous root and all their top slopes merely add.
-If at least one \(h-h'\) is a unit, additive plus this
-multiplicative-base equality forces the three individual
-original hits as above. Use that \(h\)'s three top
-differences as the three nonparallel moving forms
-(their derivatives are nonzero for \(D^2=D'^2\) on the
-first two; no asserted exact table for the last form if
-\(D'=-D\) and a coefficient vanishes). The residual
-\((s,U,V)\equiv(s',U',V')\bmod p\) is real and not free;
-this note does **not** claim to pay it or a possible
-vanishing auxiliary third coefficient.
+The exceptional \(D^2=D'^2\bmod p\) can be reduced by including
+the additional integer primitive decorations \(1+(h+c)K_i\)
+for \(h=s,U,V\), \(c=0,1\), all three channels \(K_i=K_t,K_u,\Lambda\).
+This preserves the positive lower for any preassigned character
+table because they are 1 at the simultaneous root and all their
+top slopes merely add. If at least one \(h-h'\) is a unit, additive
+plus that \(h\)-multiplicative base equality forces the three
+individual original hits as above. The first two new top
+derivatives have unit factor \(D^2(h-h')\). For the third use
+one of \(c=0,1\): when \(D'=D\) the factor is \(D(h-h')\);
+when \(D'=-D\) use nonzero \(D(h+h'+2c)\).
+These three changing affine forms are pairwise independent,
+so the absolute mean of their three centered factors is
+\(O(p^{-2})\). All other moving factors are bounded by 1;
+the three normalized constants still cost \(O(p^{-2})\)
+when the top \((Z,C)\) fails to match. Thus the same upper
+\(O(p^{-2})\) on the top match, \(O(p^{-4})\) outside it,
+holds in this fully decorated variant as well; the
+exact signed table above is for the original six factors,
+not for the additional ones. The residual
+\((s,U,V)\equiv(s',U',V')\bmod p\) is real and not free,
+and is the remaining shared degeneracy on this chart.
 
 ## 3. Four explicit physical residue branches for the two-coordinate match
 
