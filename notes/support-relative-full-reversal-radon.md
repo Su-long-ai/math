@@ -177,4 +177,36 @@ It again reads the true remaining target as in §1. If instead the entire exact 
 \]
 At value \(q_*\ne1\) its slope is \(\gamma=(P-q_* V_0)/(1-q_*)\) in coordinates \((T,S)\); at \(q_*=1\), \(T=P+V_0\). Thus §5 pays \(L\) targets per forecast from just four original roots (total \(LJ n^4\) for a \(J\)-element early exact ratio menu). The five-root squareclass result needs the earlier arithmetic argument, not a claim that a squareclass fixes this projective slope.
 
-[Regression](../experiments/check_support_relative_full_reversal_radon.js) evaluates the eight full phase factors in each quotient, tests 20 physical fixed-cubic records and their true first jets, verifies 880 complete Gauss transforms, 110 exact-shape line incidence identities, and 7,134 finite first-digit Fourier incidences. The high-depth supplement tests 48 actual base charts, 576 mixed phase identities and compressions, 3,600 exact p-adic shifts and 18 complete orthogonal block sums. Norm trials on the actual split-pair matrices are supplemental to the exact transform proof. No scalar closure or new coherent lower is claimed.
+
+## 7. Three disjoint odd components, including two actual cubic norm factors
+
+Still at the **same** true five-prefix \(E,X\), let \(V\) be the unknown actual target plus mate. Define
+\[
+   L_1=x-V,\ L_2=v-V,\quad
+   Q_1=x^2+xV+V^2+\kappa,\ Q_2=v^2+vV+V^2+\kappa .
+\]
+They are the actual linear and quadratic factors of \(P-v_1\) and \(V_0-v_1\), respectively. Enlarge the visible support integer \(I\) of §6 by \(f'(x)f'(v)\), assumed nonzero on the monotone tail after the finitely many exceptional source roots. Outside this visible support all four factors have pairwise disjoint prime support: within an anchor, reduce \(Q_i\) at its linear root to \(f'\), while between anchors use \(\gcd(P-v_1,V_0-v_1)\mid P-V_0\). Therefore all their odd valuations really are odd zero or pole valuations for the same literal quotient, with no cancellation.
+
+For each individual quadratic \(Q_i\), a prescribed exact signed squareclass \(d\) gives at most \(L\) genuine \(V\)'s from the norm equation
+\[
+                      (2V+a)^2-4d z^2=-3a^2-4\kappa,\qquad a=x\text{ or }v .
+\]
+The right side is nonzero except for finitely many early source roots; these pay \(Ln^5\) globally. In the square case use ordinary divisors; otherwise use the bounded-degree ideal divisor and unit-height argument from the [exact rational matching norm](https://github.com/Su-long-ai/math/blob/24dbedc9135016ea032844ee4a8f01cd23b57eb3/notes/original-rational-matching-score-energy.md). Equivalently factor \(X+2z\sqrt d\) with fixed nonzero norm in a quadratic field; all real/complex embeddings have polynomial height. The underlying integer ideals have fixed norm and the normalized generators differ by bounded-height units, giving the subpower bound uniformly also as the field changes.
+
+For the two raw linear factors the joint two classes \(d_1,d_2\) give
+\[
+       d_1 u^2-d_2 w^2=x-v\ne0 ,
+\]
+again a fixed nonzero quadratic norm after multiplying by \(d_1\). The number of possible ordered outside squarefree products whose product is at most \(Z\) is \(O(Z\log(2Z))\), and the inside factors of \(I\) cost subpower only. This is a **joint** bound on the two linear factors, not a claim a single prescribed linear squareclass has subpower fibre. For either quadratic component or for this joint linear product, a small outside odd product therefore costs \(LZ n^5\) across the original five-root prefixes, reading the true remaining \(V\), then the actual other two roots by the exact old \(t\).
+
+Consequently on the same original positive octets as §6, all three outside odd parts
+\[
+ \operatorname{sf}_{I^\perp}(Q_1),\qquad
+ \operatorname{sf}_{I^\perp}(Q_2),\qquad
+ \operatorname{sf}_{I^\perp}(L_1)\operatorname{sf}_{I^\perp}(L_2)
+\]
+in positive absolute representatives exceed \(n^{\delta-\epsilon}\), and they are coprime. The early support can include further prefix-dependent polynomial-height forecasts exactly as before. The product of the three parts exceeds \(n^{3(\delta-\epsilon)}\); no lower is asserted separately for *both* linear parts. After folding a fixed \(E\), the same norm argument bounds the fibres of joint raw-linear projected parity: splitting its product between the two disjoint supports costs \(2^{\omega(\cdot)}=L\), then use the paired norm. Thus on a true width \(\ge n^{1+\delta-o(1)}\), each quadratic parity projection, and the combined raw-linear parity projection, has rank at least \((\delta-o(1))\log_2 n\); the spaces need not be independent across targets.
+
+For pure cubes the two quadratic components have, outside the recorded early support, only primes split in \(\mathbb Q(\sqrt{-3})\): nonzero primitive \(a^2+aV+V^2=0\bmod p\) forces a nontrivial third root of unity, while \(p\mid a\) and \(p=3\) were included via \(f'(a)=3a^2\). These are genuine odd norm-divisor primes, not the old arbitrary local CM comparison primes. Any prime at which the *whole original score dictionary* was retained injective on these eight slots cannot be a fresh zero/pole in these factors, since each such prime gives an actual score alias \(f(V)\equiv P\) or \(V_0\). In particular one must not put these odd poles into a character kernel whose original live/unit mask expressly excludes them. This three-way arithmetic supplier and the fixed-unit upper of §§2–4 remain distinct interfaces.
+
+[Regression](../experiments/check_support_relative_full_reversal_radon.js) evaluates the eight full phase factors in each quotient, tests 20 physical fixed-cubic records and their true first jets, verifies 880 complete Gauss transforms, 110 exact-shape line incidence identities, and 7,134 finite first-digit Fourier incidences. The high-depth supplement tests 48 actual base charts, 576 mixed phase identities and compressions, 3,600 exact p-adic shifts and 18 complete orthogonal block sums. Norm trials on the actual split-pair matrices are supplemental to the exact transform proof. The component test detects [11,6,24] odd instances in the two norm and combined raw parts, with 14 pure split norm-divisor checks. No scalar closure or new coherent lower is claimed.
