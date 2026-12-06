@@ -47,6 +47,18 @@ At any true odd prime \(p\nmid s\) of \(j_c(s,x)\), \(x\) is a unit, and:
 
 Over \(K=\mathbb Q(\sqrt2)\), if \(\alpha=-c\pm\sqrt2\), the exact specialized polynomial is \(k_0(\alpha,Y)=2\alpha J_{-c}(Y)\). The product for the two conjugate sources is \(-4J_{-c}(Y)^2\). Thus at any \(p\equiv3\bmod4\) splitting in \(K\), the two allowed genuine source branches give *opposite* Legendre signals for every live target. This does not force both of those branches to be represented inside a fixed actual physical roster.
 
+### Exact crossed Hilbert correction
+
+The other choice of unary pairing has an exact, but **not just unary**, reciprocity law. For \(c=\pm1\), put \(U=j_c(s,x)\), \(V=j_{-c}(s,y)\). Then as Hilbert symbols in additive notation at every place where the displayed arguments are nonzero,
+\[
+ (A_0,UV)=(2x,U)+(2y,V)+(U,V)+(-1,xy(xy-s^2)).              \tag{CH}
+\]
+Indeed use (C) in the Steinberg relation for \(2xV/A_0\) and \(2yU/A_0\). Bilinearity first gives the first three terms in (CH) and the remaining \((2x,2y)+(A_0,-xy)\). Expanding \(A_0=2(x+y)(xy-s^2)\), using \((2,-1)=0\) and the Steinberg consequence \((x+y,-xy)=(x,y)\), reduces that remaining expression to
+\((xy-s^2,-xy)=(xy/s^2-1,-xy/s^2)=(-1,xy(xy-s^2))\).
+Thus the correction is the actual mixed factor, not one of the two independent unary Hilbert terms.
+
+The two ordinary \(A_0\)-packet branches are now distinguishable by a literal crossed unary product at the same marked inert place. If \(p\equiv3\bmod4\), \(p\nmid 2sxyUV\), and \(p\mid A_0\), the first branch \(Y=-X\bmod p\) gives \(J_{-c}(Y)=J_c(X)\), and hence \(\chi_p(UV)=+1\). The second branch \(Y=1/X\bmod p\) gives \(J_{-c}(Y)=-J_c(X)/X^2\), and hence \(\chi_p(UV)=-1\). The branches cannot intersect at such a prime, since an intersection would give \(X^2=-1\). At a split prime \(p\equiv1\bmod4\) both branches give the split sign. This is a matter of the actual prime and actual unchanged pair; the large-packet theorem by itself need not supply a positive mass of primes in either particular admissible progression.
+
 ## 3. Genuine large disjoint products on the same hereditary octets
 
 Write \(L=M^{o(1)}\) and \(T=\sum_s U_s^2\) for the original nonzero-score count (or use the usual hereditary surviving stock \(\gg T/L\)). At fixed \(s\), any single prescribed squareclass of \(j_c(s,x)\) costs \(L\) actual shores. For \(c=0\) this is the binary norm \(x^2-d u^2=-s^2\); for \(c=\pm1\) it is \((x+cs)^2-d u^2=2s^2\). The right side is nonzero, and \(d\) is the realized signed squarefree part. The elementary bounded-height norm count in [the relative-cycle proof](support-cm-relative-class-rectangle.md#2-last-vertex-bound-without-a-weil-average) plus the real \((s,N)\) receiver gives the claim. Divisor and unit constants are uniform in actual polynomial heights; there is no assumed distribution of primes in the labels.
