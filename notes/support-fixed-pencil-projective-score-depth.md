@@ -40,10 +40,10 @@ For an upper bound on actual rows, use the stronger named patch
 $$
              D=\prod_{p\mid R}p^{\lceil\min(d_p,\nu_p)/2\rceil}.
 $$
-Every \(D\) is a divisor of \(s\) (even though the true \(\nu_p\) was initially pair-dependent), hence it too has only \(L\) possible names from this exact level. Given \(s,R,D,g\), there are at most \(L\) CRT residues for \(a_0\bmod D\) from the two possible ports at each p. Its absolute size is \(O(M^3/g)\). Therefore for each actual upper row the possible actual opposite lower rows with such a named patch number
+Every \(D\) divides \(g\), since the finite side gives \(v_p(g)=v_p(s)\) and the prescribed exponent in \(D\) is at most \(v_p(s)\). In particular \(D\) is an early divisor of \(s\) (even though the true \(\nu_p\) was initially pair-dependent), with only \(L\) possible names from this exact level. Given \(s,R,D,g\), there are at most \(L\) CRT residues for \(a_0\bmod D\) from the two possible ports at each p. Its absolute size is \(O(M^3/g)\). Therefore for each actual upper row the possible actual opposite lower rows with such a named patch number
 $$
-         \ll L(1+M^3/(gD))\le L(1+M^3/(RD)),
+         \ll L(1+M^3/(gD))\le L(1+M^3/D^2),
 $$
-by the genuine fixed-\((s,N')\) receiver, including the divisor menus for \(R,D,g\). In particular every substock with \(RD\gg M^3\) is paid at \(Ln^4\); already \(R\gg M^{3/2}\) suffices since \(D\ge R\). This is a count of the original eight physical roots, not just a count of target abscissa residues. It does not say that the original outside radical must land at \(p\mid s\), or that an earlier early-\(Q\) theorem with \(s\) a unit can be applied to this branch.
+by the genuine fixed-\((s,N')\) receiver, including the divisor menus for \(R,D,g\). In particular every substock with \(D\gg M^{3/2}\) is paid at \(Ln^4\); already \(R\gg M^{3/2}\) suffices since \(D\ge R\). This is a count of the original eight physical roots, not just a count of target abscissa residues. It does not say that the original outside radical must land at \(p\mid s\), or that an earlier early-\(Q\) theorem with \(s\) a unit can be applied to this branch.
 
 [Regression](https://github.com/Su-long-ai/math/blob/bcc2154fb2b7cfbe67ca7f708ba07c36503085e0/experiments/support-fixed-pencil-projective-score-depth.js) checks 880 exact eight-private-root contacts across three integer cubics, including 16 higher infinity-depth contacts, and 5,400 separate integer-label controls of the homogeneous valuation formula. The latter are algebraic depth controls, not auxiliary assertions about physically realizable octets or about excess.
