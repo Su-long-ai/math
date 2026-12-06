@@ -1,0 +1,61 @@
+# A physical projective correspondence, the homogeneous diagonal receiver, and two mutually splitting native banks
+
+**General scalar eighth moment OPEN.** The same four-root matrices as in [the relative trace note](https://github.com/Su-long-ai/math/blob/5baa015fa9f3d530e2814149fcba1236d60c54bc/notes/original-relative-trace-parabolic-five-root-bound.md) act on the projective line. On an excess stock the lift from a bare scalar curvature to this action has arithmetic content: any *one* prescribed projective point correspondence leaves only \(L=M^{o(1)}\) physical rows at the known determinant. As a consequence two explicit global squareclasses, whose sum before taking classes is an exact square, must **each** have superlinear, mutually splitting, disjoint odd-valuation support on the very same octets. The primes are not nominated in advance. Separately there is a homogeneous two-terminal incidence bound for source-adaptive tests. Do not substitute these new word functions for another phase without an identity.
+
+Use a fixed cubic \(f(X)=X^3+\kappa X\), \(A\subset[-M,M]\cap\mathbb Z\), \(n=|A|\). For the opposite row \(F=(x,y,v,w)\) write
+\[
+ C_F=\begin{pmatrix}h&k\\ K&H\end{pmatrix},\quad h=x-y,\quad k=v-w,\quad
+ H=x^2+xy+y^2+\kappa,\quad K=v^2+vw+w^2+\kappa,\quad \det C_F=s .
+\]
+Similarly \(C_E=(\begin{smallmatrix}a&b\\B&A_0\end{smallmatrix})\). Use original bounded nonnegative row weights, \(T=\sum_sU_s^2,\ W=\sum_s U_s\le n^4\). Discard \(s=0,\ hk=0\) and
+\[
+           4s=h^3-k^3+4\kappa(h-k)
+\]
+on either shore at total original pair cost \(L n^5\). Indeed at each \(s\ne0\) there are \(L\) resonant \((h,k)\) by the binary cubic difference divisor bound; each gives \(O(n)\) rows by the equal homogeneous quadratic \(h(x+y)^2=k(v+w)^2\), away from axes. The axes and \(s=0\) have their usual bounds. See [the physical resonance proof](https://github.com/Su-long-ai/math/blob/c1faa6fdba3dd85289a99a69eebe660ff85a14b2/notes/support-dual-ordinary-prime-curves.md). All subsequent \(L n^4\) and \(L\sqrt{WT}\) receivers apply **after** this explicit discard; this suffices for fixed-power excess, not a claim that the discard itself has that smaller size.
+
+## 1. Affine lines, linear planes and one projective point
+
+1. Every affine line of matrices contains at most \(L\) remaining physical rows at fixed \(s\). If \(h\) varies, \(H=\alpha h+\gamma\) on it. Use
+\[
+ (h-2\alpha)^2+3(x+y)^2=4(\alpha^2+\gamma-\kappa).
+\]
+If at least two physical matrices are on the line its defining coefficients here have polynomial height, irrespective of the alleged original line coefficients. Clearing denominators gives a positive binary norm with \(L\) solutions (including the isolated zero case); \(h\) reads the matrix, each physical matrix has at most four lifts at nonzero gaps. If \(k\) varies, do the same with K. If both gaps are fixed use \(3h(x+y)^2-3k(v+w)^2=4s-h^3+k^3-4\kappa(h-k)\ne0\), a polynomial-height binary norm, with the split divisor case or quadratic ideal divisors and at most logarithmically many units per ideal of polynomial height.
+2. Every **linear** plane (dimension 2, through the zero matrix) contains at most \(L\) remaining physical rows with determinant \(s\ne0\). If actual points span fewer than two dimensions use the preceding result. Otherwise parameterize by two actual independent matrices using two independent matrix-entry coordinates; all coefficients have polynomial height. The determinant is a homogeneous quadratic in two actual integers. In rank two the equation is a nonzero-level binary norm; in rank one it is at most two lines, in rank zero it is impossible. This is **not** a bound for every affine plane.
+3. For any fixed input \(v\in\mathbb P^1(\mathbb C)\) and target \(w\in\mathbb P^1(\mathbb C)\), at most \(L\) remaining rows have \([C_F v]=w\). For rational \(v,w\) choose primitive integer representatives. Then \(C_Fv=g w\) and \(g\mid s\) from \(\operatorname{adj}(C_F)C_Fv=s v\) and primitivity. For fixed signed g this is a two-dimensional affine plane *before* imposing \(\det=s\); on it determinant is a nonconstant affine linear function in the image of one complementary vector, since \(g w\ne0\). The slice is an affine line and part 1 applies, even for huge nominated \(v,w\). A rational input cannot have an irrational image. For irrational \(v\), if two nonproportional actual rational matrices carry \(v\) to \(w\), their relative Möbius map fixes \(v\), so \(v\) has degree exactly two over \(\mathbb Q\). From one actual rational matrix \(w\) is in that same quadratic field, and its conjugate differs from \(w\) by invertibility. The conjugate pair of correspondences gives two independent homogeneous linear equations, hence part 2 applies. Otherwise all matrices are proportional and the determinant permits at most two. The projective assertion is uniform, even for an adaptive choice of \(v,w\) after seeing the entire first row.
+
+Thus a single correspondence per first row, or a menu of J such correspondences, costs \(LJ W\) on the screened original pair stock. For example \([h:K]\), a gap and the *opposite chord's cofactor*, is already a complete subpower code at known \(s\). More generally any known column-direction measurement of the full physical matrix has this property.
+
+## 2. Two relative diagonal entries: an adaptive homogeneous test
+
+Put \(d_1=A_0 h-bK,\ d_2=aH-Bk\), the diagonal entries of \(\operatorname{adj}(C_E)C_F\). After each first row nominate one arbitrary nonzero coefficient pair \((c_E,e_E)\), even irrational. On the screened stock the total weight satisfying \(c_Ed_1+e_Ed_2=0\) is at most \(L\sqrt{WT}\). This includes zero/infinity forecasts and \(d_1=d_2=0\). It differs both from a fixed signed trace and from [the affine trace forecast](https://github.com/Su-long-ai/math/blob/da627e60026a5c3289c7ceac43e68ec6c6016542/notes/support-adaptive-relative-trace-fifth-power.md).
+
+At fixed \(s\), the hyperplane in \(F\)'s entries has nonzero normal with two blocks \(c_E(A_0,-b),e_E(a,-B)\) in the order \((h,K,H,k)\). The first block, when nonzero, fixes the projective direction of \(C_E(0,1)^t\); the second fixes that of \(C_E(1,0)^t\). Consequently any projective normal can occur for at most \(L\) original rows by part 1.3, including vanishing of one block. Two nonproportional normal tests have only \(L\) common targets by part 1.2. With original upper/target weights at most one, squaring target degrees and applying Cauchy gives \(I_s^2\le U_s[L U_s^2+L U_s^2]\); the second term accounts for proportional tests. Hence \(I_s\ll L U_s^{3/2}\), and \(\sum U_s^{3/2}\le\sqrt{WT}\). As always the two sides may be further restricted by domination, but one may not move the forecast after looking at the unseen F.
+
+## 3. Two exact product codes in genuinely moving bases
+
+Choose any ordered independent rational input directions \(v_1,v_2\) and output directions \(w_1,w_2\) of polynomial height after E is known, and take primitive integer representatives for this claim. Set \(D_{ij}=\det(C_Fv_i,w_j)\). Then
+\[
+ D_{11}D_{22}-D_{12}D_{21}=s\,\det(v_1,v_2)\det(w_1,w_2)\ne0 .
+\]
+Either product, or their projective ratio, determines both products at fixed E. If both are nonzero, their signed divisors read the four \(D_{ij}\) in \(L\) ways and recover the matrix. If one product is zero, one of two exact correspondences applies by §1.3. Thus **one product/cross-ratio forecast costs \(LW\)**. In particular take \(w_j=C_Ev_j\) without primitive normalization, allowed since then determinant and all scale factors are explicitly read from E. In the coordinate basis this is the product of the two diagonal entries of the genuine transfer or the product of its two off-diagonal entries. Away from the early prime divisors of the displayed difference their actual primitive prime supports are disjoint. This does not say that an early trace forecast determines the product.
+
+## 4. Two large odd-valuation banks with an exact square sum
+
+Assume \(T\ge n^{5+\delta},\,M\le n^C\), \(0<\eta<1+\delta\). Fix a primitive input \(v\) of polynomial height (it can be chosen after E). Take \((r,t)\) the primitive integer pair for \([\operatorname{adj}(C_E)C_F v]\), unique up to simultaneous sign. At fixed E, **any given \([r:t]\) costs only \(L\)** by §1.3. Define
+\[
+ G_c(r,t)=(r^2-t^2)^2-4c^2 r^2 t^2,\qquad
+ \mathcal A=-G_{40/9}(r,t),\quad \mathcal B=G_{104/153}(r,t).
+\]
+The four distinct rational roots of the first quartic in \(r/t\) are \(\{\pm9,\pm1/9\}\), and of the second \(\{\pm17/9,\pm9/17\}\). Also
+\[
+             \mathcal A+\mathcal B=(448rt/51)^2 .
+\]
+Discard exact zeros/infinities, \(rt=0\) or a zero quartic, by §1.3 at cost \(LW\).
+
+A nominated nonzero rational squareclass for either quartic leaves \(L\) possibilities for \([r:t]\). Here are the hypotheses on the uniform elliptic input: ratio \(\xi=r/t\) has polynomial height; the quartic has four distinct rational roots. Move one of them by a fixed rational fractional-linear map to infinity: dividing by the fourth power of its linear denominator gives a cubic with the other three distinct rational roots. The squareclass condition is a quadratic twist admitting a rational point of polynomial height, which maps explicitly by the usual denominator clearing and rational rescaling to a Weierstrass curve with three rational nonzero 2-torsion points. Naccarato [Theorem 1.1](https://arxiv.org/pdf/2105.04032) bounds these points by \(L\), uniformly for every realized twist: its squarefree representative has polynomial height, as do the rescaled curve and point. The zero/branch/pole fibers were counted separately. Compare [the independent four-head squareclass receiver](https://github.com/Su-long-ai/math/blob/0215b39b26631182d6ead0dda5fe1aedc8a6a8f3/notes/support-native-missing-tail-class-menu.md), which uses a **different actual projection**. Thus a menu of J squareclasses, even completely adaptive to E, costs at most \(LJW\) individually for either bank.
+
+Let \(\mathcal P_E\) be any collection of at most \((\log M)^{1+o(1)}\) early primes, chosen from the whole first row; include primes dividing \(2\cdot3\cdot7\cdot17\,s\) and any input denominators desired. Outside \(\mathcal P_E\), for each bank take the product of primes of **odd** valuation of \(\mathcal A\), respectively \(\mathcal B\). Except for \(O(Ln^{5+\delta-\eta})\) original weight on the screened stock **both** products exceed \(n^{1+\delta-\eta}\). Indeed if one product is at most \(H=n^{1+\delta-\eta}\), the number of admissible squareclass names is \(LH\): writing its squarefree integer representative as the inside and outside parts, the number of polynomial-height integers supported on that small early list is \(L\), uniformly (Rankin bound at any fixed exponent \(\epsilon>0\), ordering the primes by size). Apply the preceding menu price and union-bound the two tests. No calibration, local random choice, or artificial residue realization entered.
+
+These two *entire outside supports* are disjoint. At every outside prime dividing one bank \(r t\) is a unit by primitivity and the quartic form, so the other bank is the **nonzero square** \((448rt/51)^2\bmod p\). This holds even for prime powers to contact precision, and certifies mutual local splitting, not just a valuation parity. Such a p moreover gives a true projective incidence \([C_Fv]=[C_E(z,1)^t]\bmod p\), where z is one of the four fixed rational points of the relevant bank. Their names do not come from an early list. Reducing either bank to its rational squareclass preserves the Legendre sign at these primes; treating omitted early *odd* factors as squares would not. The rational identity explaining this local behavior also shows why mutual splitting, despite its authenticity, is **not a contradiction** and is not an estimate for all possible names.
+
+[Exact regression](https://github.com/Su-long-ai/math/blob/c880372bb7e32db2935bf1be1ca0f966adfd2377/experiments/primitive_projective_split_pencil.py): 11,648 projective evaluations and 1,436 physical row pairs, both determinant identities, six-direction exclusivity, both split quartics and local square tests on primitive rational arguments. No unrestricted eighth-moment bound is inferred.
