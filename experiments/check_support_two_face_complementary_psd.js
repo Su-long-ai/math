@@ -66,3 +66,15 @@ for(let X=1n;X<=14n;X++)for(let Y=1n;Y<=14n;Y++){
  if(d===0n){assert(x===y&&X===Y);sameChord++;}else {assert(m!==0n&&d%m===0n&&d%h===0n&&d%(A-B)===0n&&d%(A+B)===0n);fixedLag++;}
 }
 assert(fixedLag>0&&sameChord>0);console.log({fixedLag,sameChord});
+
+const kk=1n,E=[2n,3n,20n,8n],Fa=[1n,12n,18n,4n],Fb=[1n,13n,23n,19n],A0=[...new Set([...E,...Fa,...Fb])],Ap0=[...A0,7n,138n,9n,158n];
+for(const [F,q,removed] of [[Fa,131n,[7n,138n]],[Fb,149n,[9n,158n]]]){
+ const A=Ap0.filter((x,i)=>Ap0.every((y,j)=>i===j || (mod(x-y,q)!==0n&&mod(f(x,kk)-f(y,kk),q)!==0n&&mod(f(x,kk)+f(y,kk),q)!==0n)));
+ assert(A0.every(z=>A.includes(z)));assert(removed.every(z=>!A.includes(z)));
+ const [X,Y]=F;
+ assert.equal(level(E,kk),level(F,kk));assert.equal(mod(D(E[0],E[1],X,Y,kk),q),0n);
+ assert(N(E[0],E[1],X,Y,kk)%q!==0n);
+ const opts=A.filter(y=>mod(D(E[0],E[1],X,y,kk),q)===0n);
+ assert(opts.length<=2&&opts.includes(Y));
+ assert.equal(X,1n);console.log("Same original five-prefix, unshifted q="+q+" predicts Y from "+opts.map(String).join(","));
+}
