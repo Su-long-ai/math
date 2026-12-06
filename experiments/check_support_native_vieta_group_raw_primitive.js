@@ -43,6 +43,20 @@ function images(){
     const A=shape(x,y,s,p);check(raw(A,s,p).join(",")===[x,y].join(","),"inverse native chart");E.push(A);
   }
   for(const T of E){
+   const H=new Map(),Z=new Map(),A=new Map();
+   for(const P of E){
+     const Q=add(T,neg(P,p),p,k);if(!Q)continue;
+     const [x,y]=raw(P,s,p),[z,w]=raw(Q,s,p);
+     const h=m(x-z+2*(y-w),p),a=m((x-z)*(y-w),p);
+     if(!a)continue;
+     const key=h+","+a,wt=1+(x+3*y)%5;
+     H.set(key,(H.get(key)||0)+wt);Z.set(h,(Z.get(h)||0)+wt);A.set(a,(A.get(a)||0)+wt);
+   }
+   const en=C=>[...C.values()].reduce((s,x)=>s+x*x,0);
+   const mass=[...H.values()].reduce((s,x)=>s+x,0);
+   const centered=en(H)-en(A)/p-en(Z)/(p-1)+mass*mass/(p*(p-1));
+   check(H.size<=E.length&&2*A.size<=E.length+4,"true joint support and symmetric orbits");
+   check(centered+1e-8>=(1-Z.size/p)*(1-A.size/(p-1))*en(H),"additive-Mellin joint compression");
    for(const c of [0,2,3,p-1]){
     const C=new Array(p).fill(0);
     for(const P of E){
