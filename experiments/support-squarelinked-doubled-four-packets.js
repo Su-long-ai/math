@@ -92,8 +92,29 @@ const t=sigma*A*A,u=sigma*B*B,D=sigma*A*B;assert.equal(t*u,D*D);assert.ok(t!==u)
 const g=rf(forms(t),forms(u));assert.ok(g[0]&&g[1]&&lf(D,1)&&lf(D,-1));
 assert.equal(u*forms(t)-t*forms(u),(u-t)*lf(D,1)*lf(D,-1));
 const {Qx,extras}={Qx:slots[0].p,extras:slots.slice(1)};
+const difference=B*B*g[0]-A*A*g[1];
+assert.ok(g[0]%19n&&g[1]%19n&&difference%19n);
 for(const z of slots){
  assert.equal(JSON.stringify(mapv(z.p,sigma,A,B)),JSON.stringify(targets[z.slot]));
  if(z.slot===3||z.slot===4){const p=BigInt(z.p),v=B*B*g[0]-A*A*g[1];assert.equal(v%p,0n);assert.ok(v%(p*p)!==0n&& (t-u)%p!==0n);}
 }
 console.log(JSON.stringify({s:String(E.s),oldRows:[E.raw,F.raw].map(z=>z.map(String)),slots:[Qx,...extras.map(z=>z.p)],sigma:String(sigma),A:String(A),B:String(B),p2flags:slots.map(z=>targets[z.slot])}));
+
+const AA=9n,BB=16n,H=220,early=[2n,3n], candidates=new Map;
+const radOut=(x)=>{if(x<0n)x=-x;let z=1n;
+ for(const p of early)while(x%p===0n)x/=p;
+ for(let p=2n;p*p<=x;p++)if(x%p===0n){z*=p;while(x%p===0n)x/=p;}
+ return z*x;};
+let checked=0,below=0;
+for(let i=-30n;i<=30n;i++)for(let j=1n;j<=30n;j++){
+ if(i===0n||gcd(i,j)!==1n)continue;const vals=[i,j,BB*i-AA*j];if(!vals[2])continue;
+ const rs=vals.map(radOut),out=rs[0]*rs[1]*rs[2];
+ assert.equal(gcd(rs[0],rs[1]),1n);assert.equal(gcd(rs[0],rs[2]),1n);assert.equal(gcd(rs[1],rs[2]),1n);
+ checked++;if(out>BigInt(H))continue;below++;
+ const ord=[0,1,2].sort((a,b)=>Number(rs[a]-rs[b])),[a,b]=ord;
+ assert.ok((rs[a]*rs[b])**3n<=BigInt(H)**2n);
+ const forms=[[1n,0n],[0n,1n],[BB,-AA]],D=forms[a][0]*forms[b][1]-forms[a][1]*forms[b][0];
+ const I=(vals[a]*forms[b][1]-vals[b]*forms[a][1])/D,J=(forms[a][0]*vals[b]-forms[b][0]*vals[a])/D;
+ assert.equal(I,i);assert.equal(J,j);
+}
+console.log(JSON.stringify({radicalRows:checked,radicalAccepted:below}));
