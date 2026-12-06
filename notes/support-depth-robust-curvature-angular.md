@@ -100,4 +100,28 @@ Equation (7) includes actual identical-shore mass. If one wants after (7) to del
 
 For independent uniform curvature residues with the full q-adic product dictionary, the per-q slope-selected fraction at depths \((e_1,e_2)\) is exactly \((q-1)q^{-(e_1+e_2+2)}\); the finer two-coordinate coincidence is \(q^{-(e_1+e_2+2)}\). Thus after summing the q bank, (7) has the ordinary complete scale at \((e_1,e_2)=(1,1)\), and only detects an above-scale deeper concentration when the selected sum of depths is greater than two. The depth-adaptive source does not guarantee the latter. Its operator receipt is a conditional discriminator for that case, not an all-input power saving.
 
+## 5. Any chosen multiplicative character at the same cost, with its correct principal term
+
+In the same actual depth-parent cells, one can select the **single product** of next-digit differences rather than their slope. For fixed true \((e_1,e_2)\), prescribe \(m\bmod q\ne0\) and use the exact translation-invariant filter
+\[
+             (\operatorname{dig}_{e_1}(a)-\operatorname{dig}_{e_1}(c))
+             (\operatorname{dig}_{e_2}(b)-\operatorname{dig}_{e_2}(d))
+                                         =m\pmod q .            \tag{8}
+\]
+This enforces both exact depths. Each original live pair contributes to precisely one depth pair and one nonzero product. Averaging a common \(1\le m\le\lceil 2Q\rceil\) therefore retains the same scale (5) on the same real weights and marking law, including its different-h optional-p variant. The actual angular value is \(m/(a-b)^2\); for **any prescribed multiplicative character** \(\chi_q\), not just quadratic, multiply \(\chi_q(\operatorname{ac}_q(\mathscr R^{-1}))\) by the genuine unary factor \(\chi_q((a-b)^2)\) and exterior scalar \(\chi_q(m)^{-1}\). On (8) this is identically one. This filter is not asserted to have Fourier \(\ell^1\)-norm one (that would hold for jointly prescribing both individual digit shifts, which instead costs \(Q^2\) in the selection).
+
+It has an exact completed upper of its own. On a true parent digit table \(w\) with total \(W\), the counting-measure convolution \(K_m\) for (8) has constant eigenvalue \(q-1\); on the two single-coordinate nontrivial axes its eigenvalue is \(-1\); and on the remaining additive modes \((u,v)\) it has the [Weil Kloosterman bound](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/)
+\[
+          \left|\sum_{z\in\mathbb F_q^\times}e_q(uz+v m/z)\right|
+                                \le 2\sqrt q .
+\]
+In particular the correct full product-completion principal term in the original weighted count is \((q-1)W^2/q^2\), with residual bounded by \(2\sqrt q\,\|w-W/q^2\|_2^2\). This includes arbitrary digit weights and the genuine outer parent, not an unrelated complete group. The unconditioned lower of (8) may be entirely principal; the identity with the character does not change that.
+
+There is an exact discriminator for an actually supplied interaction. Set \(w_\times=w-r(x)/q-c(y)/q+W/q^2\), where \(r,c\) are the two actual digit marginals. The product kernels sum over unit \(m\) to \((J_q-I_q)\otimes(J_q-I_q)\), where \(J_q\) is the all-ones matrix. Hence
+\[
+             \sum_{m\ne0}\langle w_\times,K_m w_\times\rangle
+                              =\|w_\times\|_2^2.
+\]
+The two axes are subtracted on the same digit table. A nonzero true interaction gives a positive average here, and an exactly additive table \(w(x,y)=u(x)+v(y)\) gives zero. This is not an unconditional lower proving that the original excess forces a large interaction. It identifies the additional measured quantity needed, and avoids counting the principal uniform mass or a large single-coordinate digit variance as that quantity.
+
 [Exact integer regression](../experiments/check_support_depth_robust_curvature_angular.js) enumerates real equal-score parallelograms with canonical same \(h\); it checks the static co-bin-minus-refinement identity and the unchanged quadratic angle, including unequal positive depths.
