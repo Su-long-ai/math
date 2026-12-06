@@ -200,3 +200,65 @@ for(const [c,p,E] of witnesses) {
 }
 assert.ok(ratioSourceTypes>=2);
 console.log({ratioSourceTypes,ratioAxes,ratioLinearGood,ratioAnchorResidues});
+
+function simplePort(p,c,z,xM,yM,kind){
+ const {P,C,add,sc,sub,sq,mul,div,sqrt,f}=context(p,c);
+ const [j,G,r,S]=z.map((x,i)=>varJet(m(x,p),[0,1,3,4][i]));
+ const ch=(gap,g,seed)=>{
+  const mid=sc(inv(3,p),sub(sc(4,div(g,gap)),add(sq(gap),C(4*c))));
+  const M=sqrt(mid,m(seed,p));
+  return [sc(inv(2,p),add(M,gap)),sc(inv(2,p),sub(M,gap))];
+ };
+ const [x,y]=ch(j,G,xM),[X,Y]=ch(r,S,yM);
+ if(kind==='N')return sub(mul(S,sq(j)),mul(G,sq(r)));
+ const Q=(x,y)=>add(add(sq(x),mul(x,y)),add(sq(y),C(c)));
+ return sub(mul(sub(X,x),Q(Y,y)),mul(sub(Y,y),Q(X,x)));
+}
+let scoreMatch=0,scoreBadAll=0,scoreB=0,scoreN=0;
+for(const [c,p,A] of witnesses){
+ const t=tOf(A,c),[j,k,G]=coords(A,c).map(a=>m(a,p));
+ const [x,y,u,v]=A;
+ if(!j||!k||!G||!m(G-t,p)||!m(x+y,p)||!m(u+v,p))continue;
+ for(let r=1;r<p;r++)for(let s=1;s<p;s++){
+   if(r===j||s===k)continue;
+   const X2=m((4*G*inv(r,p)-r*r-4*c)*inv(3,p),p);
+   const Y2=m((4*(G-t)*inv(s,p)-s*s-4*c)*inv(3,p),p);
+   for(let z=1;z<p;z++)if(m(z*z,p)===X2)for(let w=1;w<p;w++)if(m(w*w,p)===Y2){
+      let h,val;
+      try{[h,val]=evaluate(p,p,c,t,[j,k,G,r,s,G],[x+y,u+v,z,w],true);inv(val[0],p);}catch(e){continue;}
+      const {C,sc,sub,sq}=context(p,c),I=sub(sc(inv(val[0],p),val),C(1)),log=sub(I,sc(inv(2,p),sq(I)));
+      const HH=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>h[ix[i][j+3]]));
+      const L=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>log[ix[i][j+3]]));
+      assert.equal(det(HH,p),0);
+      assert.equal(m(HH[0][0],p)+m(HH[1][1],p),0);
+      assert.equal(m(L[0][1],p)+m(L[1][0],p),0);
+      assert.ok(HH[0][2]&&HH[1][2]&&HH[2][0]&&HH[2][1]);
+      const U=m(L[0][0]*inv(HH[0][2]*HH[2][0],p),p);
+      const W=m(L[1][1]*inv(HH[1][2]*HH[2][1],p),p);
+      const T=m(L[0][2]*inv(HH[0][2],p)+L[2][0]*inv(HH[2][0],p),p);
+      const Z=m(L[1][2]*inv(HH[1][2],p)+L[2][1]*inv(HH[2][1],p),p);
+      const all=Array.from({length:p},(_,b)=>b).every(b=>det(HH.map((R,i)=>R.map((x,j)=>x+b*L[i][j])),p)===0);
+      if(all){assert.equal(m(U+W,p),0);if(U)assert.equal(m(T-Z,p),0);scoreBadAll++;}
+      scoreMatch++;
+   }
+ }
+ for(let r=1;r<p;r++){
+   if(r===j)continue;
+   const Z2=m((4*G*inv(r,p)-r*r-4*c)*inv(3,p),p);
+   for(let z=1;z<p;z++)if(m(z*z,p)===Z2)for(const kind of ['N','B']){
+      if(kind==='N'&&m(j+r,p))continue;
+      if(kind==='B'&&m(z-x-y,p))continue;
+      const F=simplePort(p,c,[j,G,r,G],x+y,z,kind);
+      if(F[0]||!F[1]||!F[4])continue;
+      const a=m(r*inv((j-r)**2,p),p), b=m(j*inv((j-r)**2,p),p);
+      const gamma=m(b*F[5]*inv(F[4],p)+a*F[2]*inv(F[1],p),p);
+      if(kind==='N'){assert.equal(gamma,inv(4*G,p));scoreN++;}
+      else {
+       const denom=m((j-r)**2*(2*r+j)*(2*j+r),p);if(!denom)continue;
+       assert.equal(m(gamma*G,p),m(-j*r*(2*r*r+3*j*r+2*j*j)*inv(denom,p),p));scoreB++;
+      }
+   }
+ }
+}
+assert.ok(scoreMatch>=300&&scoreN>=2&&scoreB>=1);
+console.log({scoreMatch,scoreBadAll,scoreB,scoreN});
