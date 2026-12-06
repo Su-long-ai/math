@@ -76,3 +76,20 @@ For this fixed list, the probability on the true original measure of any forecas
 The same conclusion by union bound rejects, for example, any menu of \(n^{\delta/20}\) forecasts, even if it is freely assigned after the primes are named and even with a lower-unary word gauge per entry. This establishes power-sized conditional *residue-word dispersion* on the actual original score product. It neither produces an above-uniform old coherent **signed lower** nor shows that integral prime-vector names have a small global menu. In particular it does not put all smaller active subproducts in the five-root operating range. The large-alphabet high-distance code, not a binary all-marginal argument, is responsible for the power.
 
 [Regression](../experiments/check_support_native_trace_residue_word.js) checks all nonprincipal Mellin exponents in four finite fields, the exact \((1,1)\)-graph gauges, the native \(s=0\) Paley branch, and the exact square-completion identity on actual pure/nonpure same-level octuples including genuine zero residues.
+
+
+## 5. Near-sharp full-character version (no code necessary)
+
+The code proof above is valid, but taking **all** characters with their uniform Fourier weights simplifies the receiver and improves its exponent. For a residue \(a\), extend the principal character \(\chi_0\) by \(\chi_0(0)=1\) (only for this positive expansion); every nonprincipal character still has value \(0\) at zero. At a predicted unit \(g\), the positive function
+\[
+                  \frac1{p-1}\sum_{\chi\bmod p}\chi(a/g)
+\]
+is 1 on \(a=g\), 0 on other units, and \(1/(p-1)\) at \(a=0\). Hence the product of these exact orthogonality identities over all coordinates **majorizes** a whole-unit word match pointwise. Inactive coordinates give a constant one in each expanded character term, including at actual zeros. Thus the (2) operator applies without a pair-dependent zero mask; this is also the full product-Haar version of the completion in (4).
+
+One can now take \(P=\exp((\log\log(3n))^2)\), \(k=\lfloor (1+\delta)\log n/\log P\rfloor\). Uniformly for every \(\ell\le k\), the bank has \(\binom{B}{\ell}\ge P^\ell n^{-o(1)}\) distinct products, by the exact binomial calculation (3) with \(\ell\log(\ell\log P)=o(\log n)\). For a fixed support of \(\ell\) active characters its total Haar weight is at most \((P-1)^{-(k-\ell)}\). The exact active-fold diagonal and off-diagonal terms have expected normalized upper bound, respectively,
+\[
+ n^{o(1)} n^{-(1+\delta)}\sqrt n\,P^{\ell/2},
+ \qquad
+ n^{o(1)}\sqrt n\,P^{-\ell/2}.
+\]
+Multiply each by its support Haar weight. Both resulting expressions are maximized at \(\ell=k\), and \(\le n^{-\delta/2+o(1)}\) there. Summing over the \(2^k=n^{o(1)}\) supports preserves this estimate. The empty support contributes at most \(P^{-k}n^{o(1)}\). The old one-sided weighted extension, arbitrary prime-aware factored forecasts, and optional early choice of \(c_i\)'s remain valid as before. Thus one fixed list, uniformly all permitted predictors, gives actual all-unit match mass at most \(W n^{-\delta/2+o(1)}\). Any forecast menu of size \(n^{\delta/2-\epsilon}\) for fixed \(\epsilon>0\) therefore has \(o(W)\) coverage. The earlier polylogarithmic-bank count with larger \(k\) is also available, with exponent loss at most \((1+\delta)/A+o(1)\), from (3). The same full-character argument with just one typical superlinear prime \(p\asymp n^{1+\delta}\) gives the same near-sharp probability for that exact original residue alone. No full finite-field joint-uniformity at a prime dividing a separately selected record-specific phase is claimed.
