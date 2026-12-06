@@ -42,6 +42,28 @@ function run(log){
  const [a,b,c,d]=[...source,...opp].map(cc),ab=dif(a,b),cd=dif(c,d),ac=dif(a,c),bd=dif(b,d);
  ok(g(source[0])-g(source[1])===g(opp[0])-g(opp[1]),"actual true lag");
  ok(A*ab[1]*cd[1]*ac[0]*bd[0]===B*ab[0]*cd[0]*ac[1]*bd[1],"actual 405/77");
+ // A represented literal triple class must enter the cube twist inversely.
+ function rq(a,b=1n){let u=a<0n?-a:a,v=b<0n?-b:b;while(v)[u,v]=[v,u%v];const d=u*(b<0n?-1n:1n);return [a/d,b/d];}
+ const plus=(a,b)=>rq(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+ const minus=(a,b)=>plus(a,[-b[0],b[1]]);
+ const times=(a,b)=>rq(a[0]*b[0],a[1]*b[1]);
+ const divide=(a,b)=>rq(a[0]*b[1],a[1]*b[0]);
+ const power=(a,d)=>rq(a[0]**d,a[1]**d);
+ const eq=(a,b)=>a+""===b+"";
+ let exactTwist=0;
+ for(const [a,b,r1,r2,r3] of [[7n,2n,1n,3n,5n],[31n,5n,-2n,2n,7n],[37n,4n,3n,5n,8n]]){
+   const Dp=(a-b*r1)*(a-b*r2)*(a-b*r3),v=rq(a,b),y=rq(Dp,b);
+   const P=[r1,r2,r3].map(r=>minus(v,rq(r))).reduce(times,rq(1n));
+   ok(eq(power(y,3n),times(rq(Dp*Dp),P)),"represented cubeclass must be inverted");
+   ok(!eq(power(y,3n),times(rq(Dp),P)),"un-inverted representative is not the correct equation");
+   const x=divide(minus(v,rq(r1)),minus(v,rq(r3))),lambda=rq(r2-r1,r2-r3);
+   const t=divide(x,lambda),Y=times(y,minus(x,rq(1n)));
+   const N=times(rq(Dp**2n*(r3-r1)**2n*(r3-r2)),power(lambda,2n));
+   ok(eq(power(Y,3n),times(times(N,t),minus(t,rq(1n)))),"exact branch transform");
+   const XX=times(times(rq(4n),N),Y),ZZ=times(times(rq(4n),power(N,2n)),minus(times(rq(2n),t),rq(1n)));
+   ok(eq(power(ZZ,2n),plus(power(XX,3n),times(rq(16n),power(N,4n)))),"exact conductor model");
+   exactTwist++;
+ }
  let splitN=0,nonN=0,centres=0,oddD=0,largest=0,shifted=0;
  for(const Ds of [[2n,3n,7n,11n],[10n,219n,390n,7n,11n]]){
   let F=[1n,1n,1n];for(const d of Ds)F=normStep(F,d);
@@ -90,6 +112,6 @@ function run(log){
   }
  }
  ok(largest>=486&&shifted===2&&splitN>=4&&nonN>=12,"larger fixed cubic rank and actual fixture coverage");
- log("PASS exact norm degree "+largest+", "+splitN+" good fully split and "+nonN+" nonsplit primes, "+centres+" common-witness centre checks, "+oddD+" local twist exponents and "+shifted+" genuine 405/77 examples");
+ log("PASS exact norm degree "+largest+", "+splitN+" good fully split and "+nonN+" nonsplit primes, "+centres+" common-witness centre checks, "+oddD+" local twist exponents and "+shifted+" genuine 405/77 examples, "+exactTwist+" exact inverse-class twist models");
 }
 run(console.log);
