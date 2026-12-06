@@ -68,6 +68,15 @@ Here the off-tangent term is \(O(LU_s^2)\); the tangent term is \(O(LnU_s)\) sou
 
 The finite proof applies to each fixed valid signed orientation; any fixed-size palette of actual recuts can simply be split into its orientations. Neither a shared chamber with an unknown opponent, nor arbitrary per-record refreezing of the trace center, is implicit.
 
+
+### Genuine relative eigenfields, and common determinant similitudes
+
+The same bound holds if all source normals are replaced by \(L_0(M_E)\) for any one common rational determinant similitude \(L_0\) of polynomial height, e.g. \(L_0(M)=P M Q\) with fixed invertible rational \(P,Q\), or the composition with transpose. Indeed the two Gram degeneracy conditions in (4) are unchanged under the common quadratic scale, and all physical target conic estimates are unchanged. The tangent source count is applied to the **original** \(M_E,M_{E'}\); there is no demand that the transformed source be a new physical matrix. A separate transform depending on each source does not follow from this argument.
+
+For an actual relative trace \(\lambda\), the global signed squareclass of \(\lambda^2-4s^2\) is precisely the eigenvalue field of \(\operatorname{adj}(M_E)M_F\), with the separate zero discriminant convention. **Any early squareclass forecast chosen after the whole first row** costs \(O(Ln^5)\): the zero class is the already paid tangent case; for a nonzero prescribed class \(D\) represented by a signed squarefree integer, \(\lambda^2-Dv^2=4s^2\ne0\) gives \(L\) possible polynomial-height integral \(\lambda\) by the binary norm argument of §2. One may ignore forecasts of height exceeding the actual discriminant bound. This converts it into a short exact affine trace menu; it does not infer a global class from local splitting. More generally the same proof works for \([(\lambda-c_E)(\lambda-d_E)]\) at distinct polynomial-height rational \(c_E,d_E\), completing the square with nonzero constant and clearing denominators.
+
+For clarity about the pressure on actual rows, if a positive stock of total weight \(T\ge n^{5+\delta}\) has \(m_E(D)\) weighted mass at this eigenclass from its first row E, the theorem applied to each row's actual heaviest class gives \(\sum_E\max_D m_E(D)\ll Ln^5\). Thus on all but \(n^{-\eta+o(1)}\) of the original weighted stock, its source's heaviest conditional class has probability at most \(n^{-\delta+\eta}\). On each such source star a greedy step can select a new actual eigenclass outside the span of \(j\) previous classes while \(2^j n^{-\delta+\eta}<1\), so actual stars can support rank approaching \((\delta-\eta)\log_2 n\) of relative conjugacy fields. This uses only the same original relative trace, not independence of different prime draws or a common subgroup of the physical matrices.
+
 ## 4. What is and is not proved if the forecast also sees a fifth raw root
 
 The proof of §3 does **not** assert the full bound for arbitrary \(\lambda_E(x)\) depending on the opposite head. In its Cauchy sum the two trace values would change with the same target \(x\), so the entire common fibre would no longer be one fixed affine two-plane.
