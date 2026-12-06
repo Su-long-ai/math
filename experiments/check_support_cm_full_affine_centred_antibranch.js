@@ -17,7 +17,7 @@ const gs=(z,v,p)=>gate(z,p)&&gate(v,p)? +(v===z) - +(v===s(z,p)) + +(v===phi(z,p
 function sparseDot(a,b){return a.reduce((v,x,j)=>v+x*b[j],0);}
 function vv(mu,a,p,ex){return Array.from({length:p},(_,j)=>(ex?gate(j,p):j!==0)?mu[mod(j-a,p)]:0);}
 function an(v,p){return v.map((x,j)=>j===0?0:x-v[s(j,p)]);}
-let cases=0,event=0,dual=0,variance=0,numeric=0;
+let cases=0,event=0,dual=0,variance=0,numeric=0,nonzero=0;
 for(const p of [11,13,17,19,23,29,31]){
  const g=Array.from({length:p-2},(_,i)=>i+2).find(g=>new Set(Array.from({length:p-1},(_,k)=>pow(g,k,p))).size===p-1);
  const L=new Map(Array.from({length:p-1},(_,k)=>[pow(g,k,p),k]));
@@ -61,8 +61,13 @@ for(const p of [11,13,17,19,23,29,31]){
    }
    const M=D.map((d,z)=>(p-1)*d-(phi(z,p)===p?0:D[phi(z,p)]));
    ok(2*physical===sparseDot(D,M),"full mixed difference exact zero-correction on actual weights");dual++;
+   for(const a of [0,1,2]){
+    const A=vv(mu,a,p,true),A0=an(A,p),kern=B=>{const B0=an(B,p);return sparseDot(A0,B0.map((v,i)=>(p-1)*v-(phi(i,p)===p?0:B0[phi(i,p)])));};
+    let nz=0;for(let j=1;j<p;j++)nz+=kern(vv(mu,mod(a-j,p),p,true));
+    ok(nz===-kern(A),"exact genuine nonzero offset average, no diagonal PSD hack");nonzero++;
+   }
   }
  }
 }
 ok(cases>1000&&event>50&&dual>100&&variance>100&&numeric>50,"nonvacuity");
-console.log("PASS ordinary chart entries",cases,"full literal zero branches",event,"direct character averages",numeric,"actual shifted-roster mixed matrices",dual,"exact true variance formulas",variance);
+console.log("PASS ordinary chart entries",cases,"full literal zero branches",event,"direct character averages",numeric,"actual shifted-roster mixed matrices",dual,"exact true variance formulas",variance,"true nonzero offset averages",nonzero);
