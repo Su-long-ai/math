@@ -64,6 +64,56 @@ function run(log) {
    for(let c=1;c<P;c++)for(let g=1;g<P;g++)Cvar+=corr(z)*cos(coef*inv(c)-coef*inv(z)+g*(z-c))/(P*P);
  }
  insist(Cvar<0&&Math.abs(Cvar-oracleVar)<1e-9,"intrinsic high-digit Haar subtraction and variance formula");
+ const byface=(X,a,b,c,h)=>{
+  let pick=(u,v)=>{let w=[];w[a]=u;w[b]=v;w[c]=h;return X(w);};
+  return phi(pick(0,0),pick(1,0),pick(0,1),pick(1,1));
+ };
+ function rev(X){
+  const V=Y=>div(mul(byface(Y,0,2,1,0),byface(Y,0,2,1,1)),mul(byface(Y,0,1,2,0),byface(Y,0,1,2,1)));
+  return div(V(([a,b,c])=>X([1-a,b,c])),V(X));
+ }
+ const V=[];
+ for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)V.push([a,b,c]);
+ const plus=V.filter(z=>!(z.reduce((a,b)=>a+b)%2)), neg=V.filter(z=>z.reduce((a,b)=>a+b)%2);
+ const key=z=>z.join(""),ix=(set,z)=>set.findIndex(w=>key(w)===key(z));
+ const proto=Array(16).fill(0);
+ for(let d=1;d<=2;d++)for(let z of V)if(z[d]===0){
+   let zz=[...z];zz[d]=1;let i=ix(plus,z),j=ix(neg,zz);
+   if(i<0){i=ix(plus,zz);j=ix(neg,z);}
+   proto[4*i+j]=(z[0]?1:-1)*(d===2?1:-1);
+ }
+ function perm(a){if(!a.length)return [[]];return a.flatMap((x,i)=>perm(a.filter((_,j)=>j!==i)).map(b=>[x,...b]));}
+ let rk=new Map();
+ for(const r of perm([0,1,2,3]))for(const c of perm([0,1,2,3])){
+   let bits=0;
+   for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(proto[r[i]*4+c[j]])bits|=1<<(4*i+j);
+   for(let k=15;k>=0;k--)if(bits&(1<<k)){
+     if(rk.has(k))bits^=rk.get(k);
+     else{rk.set(k,bits);break;}
+   }
+ }
+ insist(rk.size===5,"full reversal rank over F2");
+ let corners=null;
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(proto[i*4+j]===1)
+ for(let r=0;r<4;r++)for(let s=0;s<4;s++)if(proto[r*4+s]===1&&!proto[i*4+s]&&!proto[r*4+j])corners=[i,j,r,s];
+ insist(corners,"signed mixed difference two");
+ const [i,j,r,s]=corners, P0=[],N0=[];
+ P0[i]=E0[0];P0[r]=E0[3];N0[j]=F0[0];N0[s]=F0[3];
+ let varyP=[F0[1],F0[2]], varyN=[E0[1],E0[2]];
+ for(let k=0;k<4;k++){if(!P0[k])P0[k]=varyP.pop();if(!N0[k])N0[k]=varyN.pop();}
+ function orbit(row,col){
+   let P=[...P0],N=[...N0];if(row)[P[i],P[r]]=[P[r],P[i]];if(col)[N[j],N[s]]=[N[s],N[j]];
+   return rev(z=>{let k=ix(plus,z);return k<0?N[ix(neg,z)]:P[k];});
+ }
+ const RP=div(mul(orbit(0,0),orbit(1,1)),mul(orbit(1,0),orbit(0,1)));
+ const Qsquare=frac((f(F0[0])-f(E0[0]))*(f(F0[3])-f(E0[3])),
+                   (f(F0[3])-f(E0[0]))*(f(F0[0])-f(E0[3])));
+ insist(RP.join()===mul(Qsquare,Qsquare).join(),"four complete reversals equal true exact rectangle square");
+ const Rv=frac(q(F0[3],E0[3])*(F0[1]-E0[2])-q(F0[1],E0[2])*(F0[3]-E0[3]),
+                 (F0[3]-E0[3])*(F0[1]-E0[2]));
+ const both=mul(mul(Z.R,Z.R),mul(mul(Rv,Rv),RP)), expected=red(frac(9n*E0[0]**2n*E0[3]**2n,f(E0[3])-f(E0[0])));
+ insist(ord(both[0])===0&&ord(both[1])===0&&red(both)===expected**4%P,"two genuine poles regularized into the ordinary known-unit field value");
+ log("Reversal parity rank "+rk.size+", exact four-reversal square and true two-pole unit "+red(both));
  log("Intrinsic Haar-centered average "+Cvar+" with exact clone variance "+corr(0));
  log("Early Q-reference="+R0+", actual nonzero pre-known witnesses="+diff0+","+diff1);
  log("PASS p=23, exact unit t="+t(E0)+", true alternate d="+d(E0,F0)+", live pairs="+out.length+", lambda,digit="+lam+","+c);
