@@ -56,3 +56,15 @@ and
 Both literal boundaries and their nonzero slopes hold, and the given actual four roots satisfy the equation. The J- and K-degrees are two and the genuine weighted degree is seven. It is geometrically irreducible: as a quadratic in K the leading coefficient is \(J(1+J)\), the linear coefficient \(G+J(-1194+J)\) is coprime to the leading and constant coefficients in the coefficient ring, and the discriminant at \(J=1\) is the separable quadratic \((G-1193)^2-8(G-8575)(G-503)\). A polynomial square over the fraction field would specialize to a polynomial square here, which it does not. As a quadratic in J, the discriminant at \(K=1\) is \(((G-8575)(G-503)-1193)^2-8G\), also nonsquare by the degree of a difference of two squares. Thus it meets the true two-slope assumptions of the raw degree calculation.
 
 Scale the four actual roots by an arbitrary positive integer \(L\), hence \(t=t_0 L^3,\ J,K\) by L, and G by \(L^3\); scale the carrier equation by these same weighted substitutions. Its projective raw surface is the actual affine dilation of the fixed genuine degree-fifteen surface, not a modular approximation. For any fixed bounded affine projection, its degree-k primitive equation coefficients before fixed-coordinate translations are proportional to \(L^{15-k}f_{k,0}\). The content divided out is bounded by the nonzero fixed leading coefficient of the base projected surface, and the finitely many bounded projections only change this constant. Thus \(H_M(f)\asymp1\) at \(M\asymp L\), including bounded translations. For each L one may add entirely unrelated genuine integers to the four-root alphabet so \(n\asymp\sqrt M\) without changing the carrier's admission of these four roots. This does not assert many actual rows on any member. The [actual scaled regression](https://github.com/Su-long-ai/math/blob/bb8869b77da00eb7b3b6decb9934f7aff0bf9888/experiments/degree15_scaled_low_height_regression.js) verifies 105 literal scales and 1,357 boundary identities.
+
+
+For this fixture a fully literal projection is \((x,y,u)\). Set \(g=x^3-y^3,\ j=x-y,\ q_+=x^2+xy+y^2,\ A=8575-g+u^3\). On the exact raw level divide the carrier by its literal gap factors; the remaining equation in \(v\) is \(a v^2+b v+c=0\), where
+\[
+ a=g-503,\qquad b=ua-(1+j),\qquad
+ c=u^2a+q_+-1194+j+(1+j)u .
+\]
+Together with \(v^3=A\) its eliminant is
+\[
+ f_0^{\mathrm{proj}}=c^3+b^3 A+a^3 A^2-3cabA.
+\]
+The projection center is off the cubic threefold. At the actual projected point \((8,2,16)\) the first polynomial is \((v-23)(v+32)\) and the second has three distinct roots, of which only 23 is common. The finite projection therefore has generic degree one: two generic branches would both persist at this point with distinct cubic roots. Its highest-degree part is \(g^5=(x^3-y^3)^5\), obtained directly in the norm formula from the terms \(a\sim g,b\sim u g,c\sim u^2g,A\sim u^3-g\). Thus the eliminant already has exactly genuine degree fifteen, giving an explicit projection instance independent of abstract existence of bounded centers.
