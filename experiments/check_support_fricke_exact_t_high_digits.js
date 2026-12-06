@@ -93,5 +93,68 @@ for(let N=3;N<=6;N++){
   cancellations++;
  }
 }
+
+const pA=59n,pA2=pA*pA,ds=[107n,599n],DC=ds[0]*ds[1],localZ=[53n,23n],globalCrtMod=pA2*DC;
+function crt(x,M,y,N){return m(x+M*m((y-x)*inv(M,N),N),M*N);}
+let GD=[crt(crt(30n,pA2,13n,107n),pA2*107n,95n,599n)+4n*globalCrtMod,
+ crt(crt(5n,pA2,12n,107n),pA2*107n,512n,599n)+globalCrtMod,16n];
+if(m(GD.reduce((a,b)=>a+b,0n),2n)===0n)GD[0]+=globalCrtMod;
+const ED=twist(GD,"z",1n), exactTD=(3n*K(GD)+1n)/2n;
+assert(exactTD!==0n&&m(exactTD,DC)===0n&&m(exactTD,pA)===0n);
+assert.equal(K(ED),K(GD));assert.equal(m(exactTD,pA2),m(-5428n,pA2));
+for(const F of [ED,GD]){
+ const [a,b,c,d]=raw(F);
+ assert(F[0]>F[1]+F[2]+1n&&[a,b,c,d].every(x=>x>0n));
+ assert.equal(f(a)+f(d)-f(b)-f(c),exactTD);
+}
+function gates(q,E,F){
+ const [x,y,u,v]=E,[X,Y,U,V]=F, g=(x,y,X,Y)=>
+ m(f(X)-f(x),q)&&m((x-y)*Q(X,Y)-(X-Y)*Q(x,y),q)&&m((X-x)*Q(Y,y)-(Y-y)*Q(X,x),q);
+ return g(x,y,X,Y)&&g(u,v,U,V)&&g(x,y,u,v)&&g(X,Y,U,V);
+}
+for(const q of [pA,...ds]){
+ const [E,F]=[ED,GD].map(w=>raw(w,q)),[x,y,u,v]=E,all=E.concat(F);
+ assert.equal(new Set(all.map(x=>String(x<q-x?x:q-x))).size,8);
+ assert.equal(m(f(E[0])+f(E[3])-f(F[0])-f(F[3]),q),0n);
+ assert(reduceGatesForCRT(q,E,F));function reduceGatesForCRT(q,E,F){return gates(q,E,F)&&gates(q,[v,y,u,x],F);}
+}
+for(let i=0;i<2;i++){
+ const q=ds[i];
+ assert.deepStrictEqual(pw([1023n,-32n,32n,-1n],localZ[i],q),[1n,0n,0n,1n]);
+ assert.equal(m((q-1n)/2n,localZ[i]),0n);
+}
+const CRTpower=29n*59n, CD=ds.reduce((a,q)=>a*q*(q*q-1n),1n), Gcode=[];
+for(const a of [0n,1n])for(const b of [0n,1n]){
+ const t=crt(crt(a,CRTpower,a,localZ[0]),CRTpower*localZ[0],b,localZ[1]), R5=twist(GD,"z",t,pA**5n*DC);
+ assert.deepStrictEqual(raw(R5,pA2),raw(a?ED:GD,pA2));
+ assert.deepStrictEqual(raw(R5,ds[0]),raw(a?ED:GD,ds[0]));
+ assert.deepStrictEqual(raw(R5,ds[1]),raw(b?ED:GD,ds[1]));
+ Gcode.push({R5,a});
+}
+const codescores=Gcode.flatMap(({R5})=>raw(R5,DC).map(x=>m(f(x),DC)));
+assert.equal(new Set(codescores.map(x=>String(x<DC-x?x:DC-x))).size,16);
+const Pcr=[[29n,15n],[29n,30n]], Qjet=[[[11n,33n,0n],[51n,0n,25n]],[[49n,24n,0n],[36n,0n,46n]]];
+let DRetained=0;
+for(const {R5,a} of Gcode){
+ const i=Number(a), Smod=pA**5n*DC;
+ const jets1=["z","y"].map((axis,j)=>{
+  const Nj=twist(R5,axis,Pcr[i][j],pA2),B=R5.map(x=>m(x,pA2)),J=Nj.map((x,k)=>m((x-B[k])/pA,pA));
+  assert.deepStrictEqual(J,Qjet[i][j]);return [m((J[0]+J[1]-J[2])*30n,pA),m((J[0]-J[1]+J[2])*30n,pA)];
+ });
+ const [j0,j1]=jets1,det=m(j0[0]*j1[1]-j0[1]*j1[0],pA);
+ assert.equal(det,i?25n:35n);
+ for(let t=0n;t<4n;t++){
+  const [r,,,s]=raw(R5,Smod),U=m(r+pA2*(t*197n+102n),pA**5n),V=m(s+pA2*(t*t*373n+8n),pA**5n);
+  let G=R5;const invC=inv(det*CD,pA);
+  for(let j=2;j<5;j++){
+   const Qp=pA**BigInt(j),[A,,,B]=raw(G,Smod);assert.equal(m(U-A,Qp),0n);assert.equal(m(V-B,Qp),0n);
+   const du=m((U-A)/Qp,pA),dv=m((V-B)/Qp,pA);
+   const k0=m(invC*(du*j1[1]-dv*j1[0]),pA),k1=m(invC*(dv*j0[0]-du*j0[1]),pA);
+   G=twist(G,"z",Pcr[i][0]*(Qp/pA)*k0*CD,Smod);G=twist(G,"y",Pcr[i][1]*(Qp/pA)*k1*CD,Smod);
+  }
+  assert.deepStrictEqual(raw(G,DC),raw(R5,DC));
+  const [A,,,B]=raw(G,pA**5n);assert.equal(A,U);assert.equal(B,V);DRetained++;
+ }
+}
 console.log(JSON.stringify({jets,exactPositiveHigherRows:exacts,depthTest,primitiveTopDigits:cancellations,
- sourceDigits:raw(E0).map(x=>String(x).length),determinants:Tdet.map(String)}));
+ sourceDigits:raw(E0).map(x=>String(x).length),determinants:Tdet.map(String),codedOldD:String(DC),p59Codes:Gcode.length,p59DAndHighRequests:DRetained}));
