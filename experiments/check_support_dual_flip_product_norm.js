@@ -1,0 +1,34 @@
+"use strict";
+const assert=(x,s)=>{if(!x)throw Error(s);};
+const mod=(x,p)=>(x%p+p)%p;
+const f=(x,c)=>x**3n+c*x;
+const t=([a,b,c,d],k)=>f(a,k)+f(d,k)-f(c,k)-f(b,k);
+const S=([a,b,c,d],k)=>f(b,k)+f(c,k);
+function old(E,F,c){
+ const [x,y,u,v]=E,[a,b,c0,d]=F,j=x-y,k=u-v,r=d-b,s=c0-a,g=f(x,c)-f(y,c),G=f(d,c)-f(b,c),T=t(E,c);
+ assert(T===t(F,c),"same true t");
+ const W=2n*g-T,Z=2n*G-T,P=j*k,Q=r*s,L=j+k,Dm=(j-r)*(k-s),Dp=(j+s)*(k+r);
+ const Nm=(g-G)*(P-Q),Np=(g+G-T)*(P-Q),K=Dm*Dp;
+ const M=Nm*Dp,N=Np*Dm;
+ const F0=(M+N+W*K),B0=N*j-M*k,C0=N*k-M*j,E0=(M+N-W*K)*P;
+ assert(F0*r*s+B0*r+C0*s+E0===0n,"exact two H cleared relation with true t");
+ assert((F0*r+C0)*(F0*s+B0)===W*W*P*K*K-M*N*L*L,"exact factorized label determinant");
+ const U=j-r,V=k-s,X=j*V*(L-U),Y=k*U*(L-V);
+ assert(X*Y===P*K&&X+Y===L*(P-Q)&&4n*P*K-L*L*(P-Q)**2n===-((X-Y)**2n),"literal two denominators and product YX");
+ assert((4n*W*W*P*K-4n*Nm*Np*L*L)===Z*Z*(X+Y)**2n-W*W*(X-Y)**2n,"exact field-style contrast factorization");
+ const norm=-4n*T-s**3n+r**3n-4n*c*(s-r);
+ assert(3n*s*(2n*a+s)**2n-3n*r*(2n*d-r)**2n===norm,"true fixed-displacement quadratic norm");
+ return {P,Q,r,s,norm,Nm,Np,Dm,Dp,g};
+}
+const E=[447n,335n,373n,56n],F=[467n,254n,766n,714n],D=253n,Q=old(E,F,0n);
+assert(S(E,0n)%D===91n&&S(F,0n)%D===91n&&new Set([...E,...F]).size===8&&new Set([...E,...F].map(x=>x%D)).size===8,"same actual private unit matching");
+assert(Q.Nm%11n===0n&&Q.Np%11n===0n&&Q.Dm%11n!==0n&&Q.Dp%11n!==0n&&mod(Q.P-Q.Q,11n)===0n,"actual D0 native both zero");
+assert(Q.r%23n===0n&&Q.s%23n===0n&&Q.Q%(23n**2n)===0n&&Q.Dm%23n!==0n&&Q.Dp%23n!==0n,"actual Dg coincidence forces square product");
+assert(Q.norm!==0n,"nonzero norm fixture");
+const R=[13n,3n,15n,11n],w=t(R,2n),s=2n,r=8n,k=2n;
+assert(w===138n&&mod(S(R,k),23n)===11n&&mod(S(R,k)+w,23n)===11n,"real exceptional zero-norm unit matching class");
+assert(-4n*w-s**3n+r**3n-4n*k*(s-r)===0n&&2n*R[0]+s===2n*(2n*R[3]-r),"actual primitive rational affine line branch");
+let L=0;
+for(let x=0n;x<23n;x++)for(let y=0n;y<23n;y++)if(mod(x-2n*y+9n,23n)===0n&&mod(f(x,k)+f(y,k),23n)===11n)L++;
+assert(L<=3,"true nonzero affine line has cubic native intersection");
+console.log("Dual-flip true CRT, determinant and zero-norm branch:",JSON.stringify({t:String(t(E,0n)),P:String(Q.P),Ptarget:String(Q.Q),D0:11,Dg:23,zeroNormT:String(w),lineFibres:L}));
