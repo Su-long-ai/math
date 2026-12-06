@@ -205,3 +205,25 @@ For any positive actual valuations of the two pole displacements, \( {\cal R}_x 
        \pmod p
 \]
 as an actual \(p\)-adic **unit**, with no equality of the two pole valuations or \(p^2\mid d\) needed. Substitute the exact four complete reversals for \(W_\square^2\). At any prescribed multiplicative character order, including odd orders, the result is an ordinary field character of a true unit after the displayed early unary source correction, not an illicit zero extension of its individual pole factors. On this real branch it is identically principal after that unary correction: this is a definite local dependence that a prospective joint nonprincipal upper has to respect, not a new excess-sensitive lower or a price for the prime names.
+
+
+## 9. The same actual positive supply and early price on the weighted scalar optimizer
+
+Use the [weighted scalar normalization](https://github.com/Su-long-ai/math/blob/c5d5c1284adc22af867738787faf0a4c1589a3be/notes/original-weighted-raw-gap-dispersion.md), \(q=8/(5+\kappa)\), \(\sum_x w_x^q=1\), \(K=T(w)\), \(\mu(x)=w_x^q\), \(N=(\sum_x\mu(x)^2)^{-1}\). In this paragraph \(\kappa\) is the optimizer exponent parameter, not the linear coefficient of the cubic. Suppose \(K\ge M^\eta\), \(\eta>0\) fixed. Use \(P=M^\beta\), \(\beta\) sufficiently small after \(\eta\), and the same raw/score screens. Put \(W_E=\prod_{i\in E}w(x_i)\) and \(R_t^w=\sum_{E:t}W_E\).
+
+All supply calculations of §§1–2 are heterogeneous-weight calculations on positive row products. In the first Jensen step the actual weighted off-diagonal binary norm is at least \(K^{1/4}-\|w\|_2^2\); \(\|w\|_2\le1\). Likewise the optional global pure inert anchor in §7 draws a true independent weighted original octet; its reference-row mass at \(E:t\) is \(R_t^w W_E/K\). The same \(X_\omega\), Cauchy and \(\sum_t(R_t^w)^2=K\) give its quoted powers unchanged. The actual early veto removes only \(O(1)\) primes per row as before. Here are weighted bounds that justify the exact removals rather than inserting unweighted ones into the new measure.
+
+* The exact \(t=0\) row mass is the weighted fourth moment, at most \(L\|w\|_2^4\) by weighted cubic fourth restriction, and contributes squared mass at most \(L\|w\|_2^8\) per prime. The \(d=0\) branch has divisor-many rows at fixed \(t,S\); Cauchy in each such bin gives the same \(L\|w\|_2^8\) bound per prime.
+* Exact determinant holes use an at-most-\(L\) target fibre per fixed source (or at most \(L\) bad rows of one shore at fixed true t). Cauchy first at fixed \(t\) then among t gives \(L\sqrt K\,\|w\|_2^4\). For opposite-sign raw repeats apply \(\|w\|_2^2\) times the weighted sixth moment, bounded by \(\sqrt{K\,E_4(w)}\). For same-sign repeats insert the genuine weighted polynomial with coefficients \(w_x^2\) and phase \(2f(x)\); Hölder and weighted cubic fourth restriction give \(L(\sum_x w_x^4)^{1/2}K^{3/4}\). A fixed exceptional actual root costs at most \(L\|w\|_\infty\|w\|_2 K^{3/4}\) by interpolating the other seven factors. Nonzero \(d\) attaches only boundedly many p's, as before.
+* In the independent weighted reference law a specified exact \(Q\) value occurs with probability at most \(L K^{-1/2}\|w\|_\infty^2\|w\|_2^2\): use Cauchy in t and the divisor-many \((t,Q)\) fibre, then the divisor-many genuine first pair at fixed \(Q\). A shared actual raw root costs at most a fixed multiple of \(\max\mu\), by optimizer stationarity. This is polynomially small, since the singleton weighted Hölder bound \(\mu(x)\le w_x K^{-1/8}\) gives \(\max\mu\le K^{-1/(3-\kappa)}\).
+
+Consequently the fresh fixed-mode lower is \(\gg K/(P^4\log P)\) on the same original weighted law, including either single-label globally named pure inert version. The affirmative centered formula of §6 uses exactly these row weights, and still has the same missing private variance lower. No substitution of independent one-root marginals for one physical octet is made.
+
+There is a convenient matching **weighted capacity for an actually supplied early menu**. If each true whole source at its exact t has at most \(LJ\) matching actual targets under the menu, Cauchy in actual source and level gives the absolute weighted mass
+\[
+ \sum_{t,E} W_E \sum_{F\in{\cal D}_E}W_F
+ \ \le\ \sqrt{LJ}\sum_t R_t^w
+        \Big(\sum_{F:t} W_F^2\Big)^{1/2}
+ \ \le\ \sqrt{LJ K}\,\|w\|_2^4.
+\]
+The genuine radical receiver gives this fibre bound on the measured fresh law: its only ray has denominator 1 and cannot contain a measured pole. Interpolating \(\sum w_x^2=\sum\mu^{2/q}\) with the unit mass gives \(\|w\|_2^8\le N^{-(1+\kappa)}\). Thus the normalized menu price is \(\sqrt{LJ/(K N^{1+\kappa})}\), valid for arbitrary true source-dependent early menus. For example after omitting the one named fresh p, radicals of residual magnitude at most \(R\) have \(J=O(PR)\); this is negligible against the fixed-mode lower if \(PR\ll K N^{1+\kappa}P^{-8}\) with a power margin. Neither bound supplies the remaining names. Global **unmarked** weighted rays are not charged by this statement.
