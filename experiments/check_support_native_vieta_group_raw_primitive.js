@@ -43,11 +43,12 @@ function images(){
     const A=shape(x,y,s,p);check(raw(A,s,p).join(",")===[x,y].join(","),"inverse native chart");E.push(A);
   }
   for(const T of E){
-   const H=new Map(),Z=new Map(),A=new Map();
+   const H=new Map(),Z=new Map(),A=new Map(),rawSeen=new Set();
    for(const P of E){
      const Q=add(T,neg(P,p),p,k);if(!Q)continue;
      const [x,y]=raw(P,s,p),[z,w]=raw(Q,s,p);
      const h=m(x-z+2*(y-w),p),a=m((x-z)*(y-w),p);
+     if(m(x-z,p)||m(y-w,p)){const gap=m(x-z,p)+','+m(y-w,p);check(!rawSeen.has(gap),'native group label plus oriented raw gaps injective');rawSeen.add(gap);}
      if(!a)continue;
      const key=h+","+a,wt=1+(x+3*y)%5;
      H.set(key,(H.get(key)||0)+wt);Z.set(h,(Z.get(h)||0)+wt);A.set(a,(A.get(a)||0)+wt);
@@ -82,3 +83,30 @@ function images(){
 }
 fixture();const [tests,def]=images();
 console.log("PASS, exact eight-root fixture; "+tests+" native fixed-sum images and projector tests; smallest observed missed proportion "+def);
+
+function prescribedPairPhase(){
+ const p=23,s=1,k=0,E=[];
+ for(let x=0;x<p;x++)for(let y=0;y<p;y++)if(m(x**3+y**3,p)===s)E.push(shape(x,y,s,p));
+ const bins=[[11,5],E.find(A=>A.join(",")!=="11,5")].map(T=>{
+  const out=[];
+  for(const P of E){const Q=add(T,neg(P,p),p,k);if(!Q)continue;
+   const [x,y]=raw(P,s,p),[u,v]=raw(Q,s,p);
+   if(x===u&&y===v)continue;
+   out.push([m(x-u,p),m(y-v,p)]);
+  }
+  return out;
+ });
+ const data=[];
+ for(const [x,y] of bins[0])for(const [z,w] of bins[1])
+   data.push({co:[x,y,z,w],wt:(1+(x+y+z+w)%4)*(m(x*z+y*w+3*x,p)%3===0?-1:1)});
+ let total=0,norm=data.reduce((s,r)=>s+r.wt*r.wt,0);
+ const marg=Array.from({length:4},(_,i)=>new Set(data.map(r=>r.co[i])).size);
+ for(let mask=0;mask<16;mask++){
+  const H=new Map();let n=0;for(let j=0;j<4;j++)if(mask&(1<<j))n++;
+  for(const r of data){const k=r.co.filter((_,j)=>!(mask&(1<<j))).join(",");H.set(k,(H.get(k)||0)+r.wt);}
+  total+=(-1)**n*[...H.values()].reduce((s,x)=>s+x*x,0)/p**n;
+ }
+ check(total+1e-9>=norm*marg.reduce((s,k)=>s*(1-k/p),1),"prescribed nonseparable phase, four primitive projectors");
+}
+prescribedPairPhase();
+console.log("PASS native two-gap injectivity and prescribed nonseparable phase, four primitive projectors");
