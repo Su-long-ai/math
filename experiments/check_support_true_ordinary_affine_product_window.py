@@ -88,6 +88,25 @@ def fejer():
     assert left*math.prod(mod)>=math.prod(k+1 for k in rs)**2*sum(ls.values())**2
     return left
 
+def above_height():
+    t=3
+    E=(3,25,50,52)
+    F=raw(t)
+    s,l,x=ordinate(E)
+    ss,m,y=ordinate(F)
+    assert s==ss and len(set(E+F))==8
+    d=l-m
+    # 2^61−1 via Lucas–Lehmer; a shift chosen before interpreting the mod-p raw roots.
+    p=(1<<61)-1
+    z=4
+    for _ in range(59): z=(z*z-2)%p
+    assert z==0
+    a,j=divmod(p,d)
+    assert 0<j<a<p and a*d+j==p and p>8*max(E+F)
+    assert (-j*pow(a,-1,p))%p==d
+    return p,d
+
 if __name__=='__main__':
     print("physical two-prime linear CRT and simultaneous affine mark",fixture())
+    print("one genuinely above-height valuation-one linear mark",above_height())
     print("exact product Fejer identity on physical rows",fejer())
