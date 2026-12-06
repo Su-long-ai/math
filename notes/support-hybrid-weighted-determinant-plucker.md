@@ -75,3 +75,30 @@ then \(V/T_*^{1/15}\ll M^{2-\sigma(1-j/15)-\eta/15}\). The actual auxiliary divi
                          \ \ge\ 2-\sqrt{15}/2 .
 \]
 The same one coefficient is evaluated in its **true** short coordinate and the footprint of the single actual box; independent validations on different carriers cannot be combined. Plain high normalized height and plain short gap are the two previous cases. The scaled pure fixture with no supplied shorter progression has bounded \(H_M\) and is not automatically paid by (1) at the critical exponent.
+
+
+## 5. A supplied actual residue-cell family, including multiplicities
+
+The same proof has a local-factor extension. Suppose \(q\le M^{O(1)}\) is a genuine squarefree modulus and at each \(p\mid q\) the actual points are known to reduce to a specified set \(\mathcal V_p\) of projective points of \(f_p=0\). Define
+\[
+                    m_p=\sum_{\xi\in\mathcal V_p}\operatorname{mult}_{\xi}(f_p),
+            \qquad q_*=\prod_{p\mid q}p^{\,m_p^{-1/r}}.
+\]
+The primitive \(f\) does not reduce to the zero form, so each multiplicity here is bounded by its true degree. The auxiliary degree in (1) can then be taken at most
+\[
+       O_{r,d}\left((\log(2M))^{C_{r,d}}
+            \left[1+q_*^{-1}\left(V/T_*^{1/d}\right)^{1/(r d^{1/r})}\right]\right).
+\]
+This uses exactly the **occupied original projective cells**, not the image of a potentially noninjective signature.
+
+Indeed omit the primes dividing q from the ordinary Mertens sum used for Proposition 3.2.6; this changes its parenthetical coefficient by \(O(\log\log(2M))\), as \(\sum_{p\mid q}\log p/p\ll\log\log(2q)\). For each omitted prime instead use [CCDN, Corollary 2.5 and the grouping of Proposition 2.6](https://arxiv.org/pdf/1904.13109#page=8) at the actual cells. If \(s_\xi\) rows lie over a cell of multiplicity \(\mu_\xi\), the local determinant contribution at it is at least
+\[
+  \frac{(r!)^{1/r}r}{r+1}\mu_\xi^{-1/r}s_\xi^{1+1/r}-O_r(s_\xi).
+\]
+Grouping the rows and summing these exponents, Hölder gives \(\sum \mu_\xi^{-1/r}s_\xi^{1+1/r}\ge m_p^{-1/r}s^{1+1/r}\). The two bounds concern the same maximal minors, so add the contributions from the disjoint sets of primes in \(\log\Delta\). The extra term is \(\frac{(r!)^{1/r}r}{r+1}s^{1+1/r}\log q_*-O_r(s\log q)\). Compared with (4) this decreases the permitted \(\log N\) by \(\log q_*\), up to the same polylog allowance. No nonsingularity of the residue points was used.
+
+In the degree-fifteen application one supplied common smooth point per prime gives \(q_*=q\), so on that actual stock a modulus \(q\ge M^{1/\sqrt{15}-1/4+o(1)}\) suffices even without a separate height or width gain. At arbitrary singular points with one supplied cell per prime, \(q_*\ge q^{1/\sqrt{15}}\), so \(q\ge M^{1-\sqrt{15}/4+o(1)}\) suffices. Several cells are allowed per prime, at their genuine multiplicity price in \(q_*\).
+
+Do not sum this as a free transfer from ordinary co-binning: for instance splitting a raw two-dimensional residue roster into \(q^2\) bins guarantees only its \(q^{-2}\) square-mass fraction, which cancels an auxiliary \(q^{-2}\) gain on the squared auxiliary degree. A useful application must have an independently paid or better supplied cell pattern on the original weights.
+
+The [exact ideal-wedge regression](https://github.com/Su-long-ai/math/blob/991e3dbed01c11a3064a6a70734536fd60f2c108/experiments/hybrid_weighted_ideal_wedge_regression.js) checks 216 weighted exact Gram determinants, including 24 with a nonvertex largest coefficient, and the symmetric identity for the scaled monomial volumes.
