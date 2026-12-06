@@ -116,6 +116,51 @@ name. It rules out an exact logical prediction of a bounded
 residue menu from only these data. It does not estimate a
 weighted structured menu on all actual original roots.
 
+
+### Optional all-residue cap, including \(a=-1\)
+
+The special \(a=-1\) also has bounded per-head fibers on the
+ordinary chart, although this is not needed for the preceding
+local lower. For a component dominant in \(\eta\) with
+\(\eta\ne0,T\ne0\), the identity \(s+N=0\) is \(c^2=\eta/(3T)\).
+If \(m\ne0\), take the place above \(\eta=-m/3\).
+Here \(T\) has a simple zero, and \(P,K,B_x,B_v\) are units,
+since \(m^2+3\ne0\). If \(m=0\), take a place above
+\(3\eta^2+2=0\), with the same properties. At either place
+\(c\) has a simple square-root pole. The claimed constant raw
+head \(H(A+B c)/4=z\) with \(B\) a unit would force \(H\) to
+have a zero of at least one-half order (if \(z=0\), the
+nonzero bracket already rules it out). But the identity
+\(16s=16\kappa H+H^3P(1+\eta K/T)\) would then have zero
+right side at that place: the pole in \(T^{-1}\) is at most
+one, while \(H^3\) vanishes to order at least \(3/2\).
+This contradicts the true nonzero \(s\). Thus the \(a=-1\)
+components also cannot lie in a fixed-head slice.
+
+On the finitely many fixed \(\eta\)'s with \(PK\ne0\),
+the odd-pole single-\(H\) argument still reads the raw
+tuple with one head; at \(\eta=\pm1\) any raw bracket
+whose constant \(A\) vanishes has a nonzero \(B\).
+When \(K=0\), there are at most two such \(\eta\)'s and
+the score fixes \(H\) by an actual cubic. The resultants of \(K\)
+with \(B_x,B_v\) are respectively
+\(-72(m-1)(m^2+3)\) and \(72(m+1)(m^2+3)\), so excluding
+\(m=\pm1\) gives a nonzero coefficient of \(c\) in every
+head. These are again good early gates for a nonrational
+angular contact root. Finally if \(P=0\) on the actual
+interior chart, the earlier determinant argument gives
+\(U=0\). The two groups then lie in the same known (one of
+two) isotropic directions, each has zero homogeneous
+score, and the full nonpure lag requires \(H=s/\kappa\)
+when this branch survives. Given any head, the other
+three residues follow from that direction and \(H\).
+For all good cases the local receiver therefore takes
+any one \(A_c\) residue and any one target head with
+only bounded residue completions. Its prime is still
+not supplied to the early prefix on the genuine original
+positive angular stock, so this does not license a
+global fifth-power sum over those late names.
+
 ## 2. Two fully physical exact five-root octets at the same split contact
 
 Use the earlier [paired-own example](https://github.com/Su-long-ai/math/blob/e2d3b7a5a854da4b168758515d42b4361007fbd9/notes/support-original-ac-paired-own-prime.md)
