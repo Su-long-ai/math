@@ -55,4 +55,25 @@ def main():
   assert sum(counts)>10,counts
   print("physical disjoint p² tangent / fresh q contact checks, by cubic",counts)
 
-if __name__=="__main__": main()
+def formal_reflection_barrier():
+    from fractions import Fraction
+    r=Fraction(3,4)
+    f={i:r**i for i in range(1,15)}
+    fm={-i:w for i,w in f.items()}
+    def conv(a,b):
+        d={}
+        for x,u in a.items():
+            for y,v in b.items():
+                d[x+y]=d.get(x+y,0)+u*v
+        return d
+    def combine(a,b):
+        return {k:a.get(k,0)+b.get(k,0) for k in set(a)|set(b)}
+    def norm2(a):return sum(v*v for v in a.values())
+    total=combine(f,fm)
+    ratio=norm2(conv(total,total))/norm2(combine(conv(f,f),conv(fm,fm)))
+    assert ratio > Fraction(22,5)
+    print("exact finite positivity/reflection barrier ratio",float(ratio))
+
+if __name__=="__main__":
+    main()
+    formal_reflection_barrier()
