@@ -147,3 +147,56 @@ for(const p of [5,7,11]){
 }
 assert.ok(rows>=3&&regs>=3&&jets>=100&&gauss>=3);
 console.log({trueExactBasePairs:rows,jetReceipts:jets,hessianPencils:regs,gaussianOrthogonality:gauss,gradientFiberSamples:fibres,pureVNondegenerate:pureV});
+
+let ratioAxes=0,ratioLinearGood=0,ratioAnchorResidues=0,ratioSourceTypes=0;
+const fp=(x,c)=>3*x*x+c;
+const f=(x,c)=>x*x*x+c*x;
+function Hjet(z,p){
+ const {C,add,sub,mul,div}=context(p,0);
+ const [j,k,G,r,s,S]=z.map((a,i)=>varJet(m(a,p),i));
+ return mul(sub(G,S),sub(add(div(j,sub(j,r)),div(k,sub(k,s))),C(1)));
+}
+for(const [c,p,E] of witnesses) {
+ const t=tOf(E,c),[j0,k0,G0]=coords(E,c),[x,y,u,v]=E;
+ const j=m(j0,p),k=m(k0,p),G=m(G0,p);
+ if(!j||!k||!G||!m(fp(x,c)*(x+2*y)*(x+y)*(u+v),p))continue;
+ const a=m(k*inv(j,p),p);
+ if(!m(a*a*a+1,p))continue;
+ let good=0,anchor=0;
+ for(let r=1;r<p;r++){
+   const s=m(-a*r,p);
+   if(r===j||s===k)continue;
+   const A=m(j*inv(j-r,p),p),B=m(k*inv(k-s,p),p);
+   if(!m(A+B-1,p))continue;
+   const S=m(f(x,c)-f(x-r,c),p),D=m(G-S,p),z=[j,k,G,r,s,S];
+   if(D&&m(2*x-r,p)){
+     const h=Hjet(z,p),HH=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>h[ix[i][j+3]]));
+     assert.equal(det(HH,p),0);
+     const right=[m(j*inv(A*A,p),p),m(-k*inv(B*B,p),p),m(-D*(2*B-1)*inv(B*(B-1),p),p)];
+     const AA=1-A,BB=1-B;
+     const left=[m(r*inv(AA*AA,p),p),m(-s*inv(BB*BB,p),p),m(D*(2*BB-1)*inv(BB*(BB-1),p),p)];
+     HH.forEach(R=>assert.equal(m(R.reduce((z,a,i)=>z+a*right[i],0),p),0));
+     for(let v=0;v<3;v++)assert.equal(m(HH.reduce((z,R,i)=>z+R[v]*left[i],0),p),0);
+     if(m(right[2]-fp(x-r,c)*right[0],p)&&m(left[2]-fp(y,c)*left[0],p)){anchor++;ratioAnchorResidues++;}
+   }
+   for(let X=0;X<p;X++){
+     const Y=m(X-r,p),S=m(f(X,c)-f(Y,c),p);
+     if(!m(X+Y,p)||S===G)continue;
+     const twoS=coords(E,c).concat([r,s,S]);
+     const LL=m(((4*(S-t)*inv(s,p)-s*s-4*c)*inv(3,p)),p);
+     for(let mp=1;mp<p;mp++)if(m(mp*mp,p)===LL){
+       const sums=[x+y,u+v,X+Y,mp];let h,w;
+       try{[h,w]=evaluate(p,p,c,t,twoS,sums,true);inv(w[0],p);}catch(err){continue;}
+       const {C,sc,sub,sq}=context(p,c), W=sub(sc(inv(w[0],p),w),C(1)),log=sub(W,sc(inv(2,p),sq(W)));
+       const HH=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>h[ix[i][j+3]]));
+       const WW=Array.from({length:3},(_,i)=>Array.from({length:3},(_,j)=>log[ix[i][j+3]]));
+       assert.equal(det(HH,p),0);
+       const d1=[0,1,2].reduce((v,k)=>v+det(HH.map((R,i)=>R.map((x,j)=>j===k?WW[i][j]:x)),p),0);
+       ratioAxes++;if(m(d1,p)){good++;ratioLinearGood++;}
+     }
+   }
+ }
+ if(good&&anchor)ratioSourceTypes++;
+}
+assert.ok(ratioSourceTypes>=2);
+console.log({ratioSourceTypes,ratioAxes,ratioLinearGood,ratioAnchorResidues});
