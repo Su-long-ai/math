@@ -28,6 +28,9 @@ function shapeCheck(x,y,A,B,k){
  if(jetB<0n){jetA=-jetA;jetB=-jetB;}
  const cJet=gcd(jetA,jetB);jetA/=cJet;jetB/=cJet;
  check(4n*jetB*jetB*(t/g-k*(p+q))%V===0n,"fixed true rational jet divisor");
+ const Ndet=p*Y-q*X,J0=gcd(4n*g*g*V,Ndet),K0=gcd(V,Ndet),B_h=4n*g*g*abs(p+q)/gcd(4n*g*g*(p+q),Ndet);
+ check(jetB%B_h===0n&&4n*(t/g)*jetB%(p+q)===0n,"reduced jet denominator reads primitive sum");
+ check(4n*(t/g-k*(p+q))%K0===0n&&16n*g*g*(t/g-k*(p+q))%J0===0n&&jetB*J0===4n*g*g*abs(V),"jet denominator alone reads full V up to divisor and sign");
  if(jetA!==0n)check(jetB*(p*y-q*x)===2n*g*g*V*jetA,"complete endpoint plus exact jet");
  if(t/g===k*(p+q)){
    check((jetB*X+4n*g*g*jetA*q*q)%(g*p)===0n,"zero residual integer jet auxiliary");
@@ -94,3 +97,24 @@ for(let e=1;e<=4;e++)for(const p of [23n,47n,59n]){
 for(let e=1;e<=4;e++)check(levels.has(e),"missed a nontrivial lift depth");
 check(shapeCheck(1n,12n,9n,10n,7n)===1,"true nonpure zero-residual taxicab case");exc++;shapes++;
 console.log("PASS "+shapes+" real shape checks including "+exc+" exact nonpure zero residuals; "+jets+" true local elliptic jets with v_q(t)="+[...levels].sort().join(","));
+
+function jetPrivateZeros(){
+ const p=23,s=1,E=[];
+ for(let x=1;x<p;x++)for(let y=1;y<p;y++)if((x**3+y**3)%p===s)E.push([x,y]);
+ const m=x=>(x%p+p)%p;
+ const add=([a,b],[c,d])=>[m(a+c),m(b+d)];
+ const neg=([a,b])=>[m(-a),m(-b)];
+ const mul=([a,b],[c,d])=>[m(a*c-b*d),m(a*d+b*c-b*d)];
+ const pow3=x=>mul(x,mul(x,x));
+ const nz=([a,b])=>a||b;
+ let tested=0;
+ for(const [x,y] of E){
+   const Q=[[0,x],[0,y]];
+   const values=([a,b])=>[add(mul([a,0],Q[1]),neg(mul([b,0],Q[0]))),
+   add(pow3(add([a,0],neg(Q[0]))),pow3(add([b,0],neg(Q[1]))))];
+   const [u,v]=values([x,y]);check(!nz(u)&&nz(v),"radial private zero and unit W");
+   for(const P of E)if(P[0]!==x||P[1]!==y){const [u,v]=values(P);check(nz(u)&&nz(v),"other rational anchor has no zero or pole");tested++;}
+ }
+ console.log("PASS "+tested+" true CM jet private row zeros over Fp²");
+}
+jetPrivateZeros();
