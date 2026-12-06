@@ -73,4 +73,49 @@ for(let i=0;i<2;i++)for(let j=0;j<2;j++){
  const V=add(add(norm(bp(x),bp(y)),norm(bp(u),bp(v))),norm(Rx,Ry));
  assert.equal(JSON.stringify(V),'[18,8]');assert.equal(sign(V),-1);stats.exactPairs++;
 }
-console.log(JSON.stringify({stats,maxFourier,maxCubicFourier}));
+
+let directionFourier=0;
+const complex=(a)=>[Math.cos(a),Math.sin(a)];
+for(const p of [11,17,23,29,41]) {
+ const {d,cub,norm,scale,add,sign}=tables(p);
+ for(const [x,y] of [[1,2],[2,3],[3,4]]) {
+  const P=norm(x,y);
+  function g(a,b) {
+   if(!a&&!b)return null;
+   const w=m(cub[a]+cub[b],p);if(!w)return null;
+   const u=d(3*(a*a*x+b*b*y),w),X=m(x-u*a,p),Y=m(y-u*b,p);
+   if(!m(cub[X]+cub[Y],p))return null;
+   return sign(add(scale(P,2),norm(X,Y)));
+  }
+  const gamma=Array.from({length:p+1},(_,k)=>k===p?g(0,1):g(1,k));
+  const live=gamma.filter(x=>x!==null);
+  const avg=live.reduce((u,v)=>u+v,0)/live.length;
+  for(let X=0;X<p;X++)for(let Y=0;Y<p;Y++){
+   let re=0,im=0;
+   for(let a=0;a<p;a++)for(let b=0;b<p;b++){
+    if(!a&&!b)continue;
+    const k=a?d(b,a):p,v=gamma[k];if(v===null)continue;
+    const [r,i]=complex(2*Math.PI*m(X*a+Y*b,p)/p);
+    re+=(v-avg)*r;im+=(v-avg)*i;
+   }
+   const expected=!X&&!Y?0:(()=>{const k=Y?d(-X,Y):p,v=gamma[k];return v===null?0:p*(v-avg)})();
+   assert.ok(Math.abs(re-expected)<1e-8&&Math.abs(im)<1e-8);directionFourier++;
+  }
+ }
+}
+const flatRows=[[16170n,8364n,16124n,7628n],[27210n,6202n,27164n,5466n]],
+ flatT=177250553768n, flatP=[1,15], flatC=[18,15], differences=[];
+for(const E of flatRows)for(const F of flatRows) {
+ const [X,Y]=E,[,,U,V]=F,G=E[0]**3n+E[1]**3n,G2=F[0]**3n+F[1]**3n;
+ assert.equal(E[0]**3n+E[1]**3n-E[2]**3n-E[3]**3n,flatT);
+ assert.equal(JSON.stringify([bp(X),bp(Y)]),JSON.stringify(flatP));
+ if(E!==F)assert.ok((G-G2)%(pb*pb));
+ assert.ok((X-U)%pb===0n&&(Y-V)%pb===0n);
+ const a=(X-U)/pb,b=(Y-V)/pb,W=a**3n+b**3n,T=a*a*(X+U)+b*b*(Y+V);
+ assert.ok(bp(W));assert.equal(bp(T),0);
+ const Rx=d(bp((X+U)*W-3n*T*a),bp(2n*W)),Ry=d(bp((Y+V)*W-3n*T*b),bp(2n*W));
+ const Vx=add(add(norm(bp(X),bp(Y)),norm(bp(U),bp(V))),norm(Rx,Ry));
+ assert.equal(JSON.stringify(Vx),JSON.stringify(flatC));assert.equal(sign(Vx),-1);
+ differences.push([bp(a),bp(b)]);
+}
+console.log(JSON.stringify({stats,maxFourier,maxCubicFourier,directionFourier,flat:{t:String(flatT),differences,C:flatC}}));
