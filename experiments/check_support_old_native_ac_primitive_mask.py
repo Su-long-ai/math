@@ -75,3 +75,33 @@ for tag,e,shift,a in rows:
     if len(hit)==6:checks[tag]=hit
 assert len(checks)==5
 print("PASS actual old p|s octets in all five valuation types and six no-principal Hessian-mask cases each:",checks)
+
+
+# The two-native ratio's even-depth coincidence has no penultimate term.
+quad={}
+for tag,e,shift,a in rows:
+    xx=rows[(tag,e,shift,a)]
+    if len(xx)<20 or tag in quad:continue
+    rho=1+2*e-a
+    assert rho>=0
+    hit=set()
+    for t,u in product(islice(xx,100),islice(xx,500)):
+        if len(set(shore(t)+shore(u)))!=8:continue
+        x=N(t);y=N(u)
+        X=exactdiv(x-shift,p**e);Y=exactdiv(y-shift,p**e)
+        D=(X-Y)**2
+        F=exactdiv(A(x,y,0),p**a)
+        G=exactdiv(A(x,y,1),p**a)
+        assert G-F==-p**rho*(s//p)*D
+        if not F%p or not G%p:continue
+        q=p**(2+rho)
+        if D%mod==0:
+            assert G*pow(F,-1,q)%q==1
+            hit.add("half-depth")
+        else:
+            assert D%p!=0
+            hit.add("off")
+        if len(hit)==2:break
+    if len(hit)==2:quad[tag]=hit
+assert len(quad)==5
+print("PASS two-native numerator quotient, no penultimate branch in all five valuation types",quad)
