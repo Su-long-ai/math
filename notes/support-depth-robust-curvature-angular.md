@@ -48,7 +48,7 @@ Subtract the square sum of the finer **double-deeper** bins
 \]
 These finer bins refine (3), so pointwise the difference of these two positive square decompositions is nonnegative. For a pair in (3), equality in either next digit forces equality in the other since \(\lambda\) is a unit. Thus being in (3) but not (4) is precisely the desired two *exact* depths and angular slope (2). This is an identity for arbitrary original product weights, with no equidistribution in higher digits, score adjustments, or independent selection of the two shores. It includes both possible unequal-depth directions.
 
-Sum over all bounded depth pairs and unit slopes at each q. Each surviving actual pair belongs to exactly one summand. To select one common parameter rather than later tuning it for each dyad, average an integer \(m\) uniformly over \(1,\ldots,K\) with \(K\ge 16Q^2\), using \(\lambda=m\bmod q\) and ignoring q with \(q\mid m\). Every unit residue has probability at least \(1/(2q)\) for every q in the band. Also average the bounded number of depth pairs outside all dyads. Hence for one fixed \(e_1,e_2,m\) the amount of surviving original mass with (3) minus (4) is
+Sum over all bounded depth pairs and unit slopes at each q. Each surviving actual pair belongs to exactly one summand. To select one common parameter rather than later tuning it for each dyad, average an integer \(m\) uniformly over \(1,\ldots,K\) with \(K=\lceil 2Q\rceil\) (or the integer upper endpoint of the band), using \(\lambda=m\bmod q\) and ignoring q with \(q\mid m\). Every unit residue has probability \(\gg 1/q\) for every q in the band. Also average the bounded number of depth pairs outside all dyads. Hence for one fixed \(e_1,e_2,m\) the amount of surviving original mass with (3) minus (4) is
 \[
                            \gg T/(J Q^2 L).                    \tag{5}
 \]
@@ -78,5 +78,26 @@ There is also a simple characteristic-zero guard on the different-h version. For
 prescribes a true affine graph in the two opposing curvatures at the exact original \(s\). The [global curvature-curve receiver](https://github.com/Su-long-ai/math/blob/5820d0ca3c495c0245c52cf54c3160e8a30fe6ab/notes/original-curvature-coordinate-torus-fibre-pricing.md) therefore costs \(Ln\) partners per \(U,q\). One can remove these exact-zero guards at total \(Ln^5Q\) when \(3\xi<\delta\), after genuine other names attach. If \(e_1=e_2\) the graph is independent of q and the cost is \(Ln^5\) instead. Thus on that stock there is an honest additional prime-adic cancellation of a *nonzero* rational curvature linear combination, with preselected low-height \(m\), not a disguised identity branch. This guard is not claimed payable under the same-h exterior \(H\).
 
 **Limits.** This source selects a measured angular direction using a permissible static difference of co-bin squares. It is not a lossless raw/every-frequency lower and is not an averaging claim if those co-bin cuts are forgotten. An upper proved only for unconstrained four-slot residues, a different prime, or an uncentered principal projection cannot be substituted. The corresponding global arithmetic/signed upper on this *same* angular source remains open.
+
+## 4. A genuine upper-facing collision receipt
+
+For fixed \(q,e_1,e_2,m\), the additional co-bin equality in (3) is an average of product **unary** Fourier weights with coefficient \(\ell^1\)-norm \(1\). The exact parent-residue equality is also such a projection if it needs to be unbinned. The deeper subtraction has \(\ell^1\) cost at most \(2\) in total; in the quadratic angular statistic it is killed automatically by extending the character by zero at zero. This is a genuine way to transfer an operator upper stable under arbitrary product unary weights, not a claim that an operator stable only under unweighted averaging will suffice.
+
+For each true parent bin, use the digit states \((x,y)\in\mathbb F_q^2\) of the two actual curvatures. Before the slope co-bin, the quadratic angular kernel (zero when either digit difference is zero) is exactly
+\[
+                          K((x,y),(x',y'))=\chi_q(x-x')\chi_q(y-y').
+\]
+Its counting-measure operator norm is \(q\), by the tensor product of the two additive Paley transforms (Gauss sum norm \(\sqrt q\) in each coordinate). Thus (5), on the primary law without an extra p bank, yields
+\[
+ \sum_{\text{actual outer roster},q}
+   \ \sum_{\substack{A\bmod q^{e_1+1}\\ B\bmod q^{e_2+1}}}
+      m_{A,B}^2
+                     \gg \frac{T}{J Q^3 L},                    \tag{7}
+\]
+where \(m_{A,B}\) is the sum of the *same actual unary shore weights* in that finer curvature bin. Compressing weights to digit states gives exactly this squared norm. The outside level \(s\), and \(h\) in the same-h case, are not dropped. One can restore the removed nonfactoring holes for this upper since the calibrated sign on the full co-bin difference is constant; alternatively use their global absolute bound.
+
+Equation (7) includes actual identical-shore mass. If one wants after (7) to delete corresponding-slot repetitions, exact equality of either curvature, or zero score-crossing, the extra \(Q\) cost on exact curvature holes is real: allow all q on these \(Ln^4\) raw pairs. The same-h repeat theorem still pays \(Ln^4\) on the other identifiable pairs since a nonzero curvature difference attaches q. Thus \(\gamma+4\xi<\delta\) suffices in the same-h version to ensure a genuinely private further-curvature collision, and \(4\xi<\delta\) is a simple sufficient condition without the fixed common h, using the \(Ln^5\) repeated-root bound there. This statement does not infer genuine distinct shores from an \(\ell^2\) norm without charging the diagonal.
+
+For independent uniform curvature residues with the full q-adic product dictionary, the per-q slope-selected fraction at depths \((e_1,e_2)\) is exactly \((q-1)q^{-(e_1+e_2+2)}\); the finer two-coordinate coincidence is \(q^{-(e_1+e_2+2)}\). Thus after summing the q bank, (7) has the ordinary complete scale at \((e_1,e_2)=(1,1)\), and only detects an above-scale deeper concentration when the selected sum of depths is greater than two. The depth-adaptive source does not guarantee the latter. Its operator receipt is a conditional discriminator for that case, not an all-input power saving.
 
 [Exact integer regression](../experiments/check_support_depth_robust_curvature_angular.js) enumerates real equal-score parallelograms with canonical same \(h\); it checks the static co-bin-minus-refinement identity and the unchanged quadratic angle, including unequal positive depths.
