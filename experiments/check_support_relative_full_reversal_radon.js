@@ -8,7 +8,7 @@ const sub=(a,b)=>F(a[0]*b[1]-a[1]*b[0],a[1]*b[1]);
 const mod=(a,m)=>((a%m)+m)%m;
 function inv(x,m){let a=mod(x,m),b=m,u=1n,v=0n;while(b){const q=a/b;[a,b]=[b,a-q*b];[u,v]=[v,u-q*v]}assert.equal(a,1n);return mod(u,m)}
 const red=(a,m)=>mod(a[0]*inv(a[1],m),m);
-let actual=0,jet=0,oddZero=0,oddPole=0,exactLines=0;
+let actual=0,jet=0,oddZero=0,oddPole=0,exactLines=0,threeParts=[0,0,0],pureSplit=0;
 function scoreCase(k,E,F0,p) {
  const [x,y,u,v]=E.map(BigInt), [X,Y,U,V]=F0.map(BigInt), f=x=>x**3n+k*x, Q=(x,y)=>x*x+x*y+y*y+k;
  const phi=([x,y],[X,Y])=>F((f(X)-f(x))*((x-y)*Q(X,Y)-(X-Y)*Q(x,y)),(X-x)*Q(Y,y)-(Y-y)*Q(X,x));
@@ -33,12 +33,21 @@ function scoreCase(k,E,F0,p) {
      mul(sub(F(r),Z),sub(F(v0),Z)),mul(sub(F(P),Z),sub(F(V0),Z)));
    exactLines++;
  }
- const I=35n*Pc[0]*Pc[1]*(P-V0);
+ const I=35n*Pc[0]*Pc[1]*(P-V0), invariants=[x-V,v-V,Q(x,V),Q(v,V)];
+ const I1=I*(3n*x*x+k)*(3n*v*v+k);
  for(const q of [2n,3n,5n,7n,11n,13n,17n,19n,23n,29n,31n,37n,41n,43n,47n,53n,59n,61n,67n,71n,73n,79n,83n,89n,97n,101n,103n,107n,109n]){
    if(I%q===0n)continue;
    const p0=vp(P-v0,q),p1=vp(V0-v0,q);
    assert(!(p0&&p1));assert.equal(vp(plus[0],q),p0);assert.equal(vp(plus[1],q),p1);
    if(p0%2)oddZero++;if(p1%2)oddPole++;
+   if(I1%q!==0n){
+    const vs=invariants.map(V=>vp(V,q));assert(vs.filter(x=>x>0).length<=1);
+    assert.equal(p0,vs[0]+vs[2]);assert.equal(p1,vs[1]+vs[3]);
+    if(vs[2]%2)threeParts[0]++;
+    if(vs[3]%2)threeParts[1]++;
+    if((vs[0]+vs[1])%2)threeParts[2]++;
+    if(k===0n&&vs[2]+vs[3]){assert.equal(q%3n,1n);pureSplit++;}
+   }
  }
  if(p){
   const M=p*p;assert.equal(mod(t*h,p),0n);assert.equal(mod(t,p),0n);assert.equal(mod(h,p),0n);
@@ -161,4 +170,4 @@ for(const p of [7n,11n,13n]){
   }
  }
 }
-console.log(JSON.stringify({actual,jet,gauss,radon,jetFourier,largestNorm,depthBlocks,depthOrth,depthMixed,depthCompression,depthShift,oddZero,oddPole,exactLines}));
+console.log(JSON.stringify({actual,jet,gauss,radon,jetFourier,largestNorm,depthBlocks,depthOrth,depthMixed,depthCompression,depthShift,oddZero,oddPole,exactLines,threeParts,pureSplit}));
