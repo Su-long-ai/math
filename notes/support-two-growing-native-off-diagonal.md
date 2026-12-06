@@ -71,6 +71,17 @@ Multiply (3) at all \(q\mid R\) and the positive \(V\)-bank factors. The relativ
 \]
 Choose \(\rho<\delta\) for genuine above-fifth-scale lower. As before one bank-wide fixed choice can be obtained by global integer boxes and the whole-\(R\) unit test: the implicit coordinates are the CRT frequencies of the same three integers. Uniform full-residue averaging with the test multiplies the primitive expectation by \((\varphi(R)/R)^3=1-o(1)\). The signed product is bounded by \(2^r(1+o(1))=n^{o(1)}\) everywhere, so errors from sufficiently long fixed polynomial boxes are negligible. An exact all-bank unit choice is also available by global CRT; variable early lists remain allowed because \(\beta\) already in the list is handled in (4). The \(V\)-characters and the \(R\)-characters all remain local nonprincipal; no modulus chosen independently of the actual two levels replaced their physical phase.
 
+### Fixed projection without the tracked-\(\beta\) line
+
+There is an independent old-bank lower that sacrifices one additional \(R\) but avoids **any** dependence of the removed modes on the observed coefficients. Remove only the local principal mode on the two legs, retain primitive \(C,Z\), and omit \(\beta\) and its multiplier entirely from (3). At a genuine \(d\not\equiv0\bmod q\), the exact \(\{0\}\)-projection covariance and the independent contrast give
+\[
+ \left(-\frac{\chi_q(ab)}{q-1}-\frac2{q-1}+\frac1q\right)
+ \left(-\frac{q}{q-1}\right)
+       =\frac{q\chi_q(ab)+q+1}{(q-1)^2}
+       \ \ge\ \frac1{(q-1)^2}.
+\]
+At \(d=0\bmod q\) the contrast again vanishes identically. Thus the same real original product has an unbinned lower \(T n^{-2\rho-o(1)}\) with a **fixed** principal-only high-pass and true off-score signal at every selected old factor, no moving projected mode, and still no exterior conductor weight. Taking \(2\rho<\delta\) leaves the signed fifth-scale excess. This is a different specified operator from (5), and avoids claiming the stronger \(R^{-1}\) gain when that removed line is not tracked. The ordinary principal-free Fourier projection is on the displacement of each crossing leg, not removal of a nonexistent principal sign on an individual original edge.
+
 ## 3. Interfaces and the full limitation
 
 The \(V\) bank genuinely pays the original \(\chi_V\)-companion with **no** \(V\)-normalizing multiplier: it has native \(V\mid d\), rather than the true \(U\mid t\) root spectrum being retroactively co-binned for free. The old \(R\mid U\) part of (5) is nontrivial on score-diagonal **complement** by the actual anti-alias supply. The \(\beta\)-tracked projector is an essential part of that operator. If its additional \(\beta\) line is not removed, the modulation average on \(d\ne0\) instead multiplies the fixed covariance by \(-1/(q-1)\), of order \(O((m+1)/q^2)\); one cannot claim (5) for that unsubstituted word. Nor can a proof that assumes independence of the high-pass list from the observed \(\beta\) be substituted. The \(Z\) product is a true contrast (differences of phases), not all terms of its expansion individually attaining the lower.
