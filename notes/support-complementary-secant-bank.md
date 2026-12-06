@@ -112,3 +112,54 @@ with the old fixed signed phase at \(p\), and **all** globally preselected auxil
 The total new modulus is still a tiny fixed power forced by the known thick-level pair sieve, and the complementary mark has its natural \(\mathcal D^{-1}\) price. There is no claim that the product reads all eight integers, that a non-Haar level signal has been forced at the new bank, or that the unrestricted scalar estimate has closed. A valid next test is whether common-value curvature sampling at this actual new bank, combined with a separate large genuine factor of the same \(D\), can reduce the original successful-name burden without replacing the deterministic prime law by an independent model.
 
 [Finite regression](../experiments/check_support_complementary_secant_bank.js) checks the literal symmetric graph, all-entry and Hilbert–Schmidt diagnostics for five small fields and four fixed cubics, plus one exact eight-root fixture with the original p=23 and two simultaneously live complementary primes 83 and 4289. The asymptotic operator and actual integer transfer are proved above, not inferred from the finite checks.
+
+
+## 4. Weighted actual dyadic source, with different true faces at the auxiliary primes
+
+For sufficiently separated bands the previous transfer can use **only single-prime pair caps**, and then allows different raw-coordinate readings at distinct primes. This also gives a weighted-optimizer version on a genuinely retained dyadic row subroster, with only subpower loss in its true weight. Here \(q_{\rm opt}=8/(5+\kappa_{\rm opt})\), \(\sum_x w_x^{q_{\rm opt}}=1\), \(K=E_8(w)\ge M^\eta\) for fixed \(\eta>0\), as in [the original weighted gap law](original-weighted-raw-gap-dispersion.md). Only the usual integer score and physical product weight \(W_E=\prod_{i\in E}w_i\) are used; no one-root marginal is substituted for a row.
+
+### The two single-prime caps on the genuine weighted source
+
+By the triangle inequality in \(\ell^2_t\), after decomposing the four actual slots by dyadic weight size, one true pattern of four weight classes contributes a same-pattern squared mass \(K_\Omega\ge K/L\), \(L=M^{o(1)}\). Tiny weights \(w\le M^{-C}\) can first be removed by the Fourier triangle bound \(\|F_{\rm tiny}\|_8\le M^{1-C}\), for large fixed \(C\). In that true Cartesian slot pattern let \(n_i\) be the four support sizes, \(N=(\prod_i n_i)^{1/4}\), and orient the slot of smallest size \(n_x\le N\) as \(x\) in \(E=(x,y,u,v)\), by permutations within sign shores and, if needed, overall sign reversal. The actual target uses the same pattern. With row weight varying by at most a fixed factor on this pattern, the squared size of a row weight is at most \(O(N^{-(5+\kappa_{\rm opt})})\). Since all levels have total raw row cardinal at most \(N^4\), levels with raw row count below \(K^{1/2}N^{1+\kappa_{\rm opt}}\) contribute only \(O(K^{1/2})\) to the true squared mass. Restrict to thicker levels. True aliases are covered by weighted §9 of the fresh secant note. Exact \(t=0\) squared mass is at most \(L\|w\|_2^8\); delete it as well.
+
+The only projected raw-coordinate pairs needed will be \((x,y)\) and \((x,u)\), both containing this smallest slot. Run the one-prime characteristic-subset proof of §2 and [66bc](https://github.com/Su-long-ai/math/blob/66bc8fb122a45779c2d859aba70333f4e728ab0d/notes/original-common-small-prime-pair-dispersion-and-three-columns.md) on the actual pattern at each thick \(t\): rows are uniformly comparable in weight, so this proof can sample physical rows with uniform probability. If at least \(M^{-\zeta}\) fraction of primes in a band \(Q=M^\gamma\) have at least \(M^{-\zeta}\) row mass in cells larger than \(Q^{-2+\epsilon}\), then some rational integral polynomial \(F_t(x,y)\) of degree \(d\ll Q^{1-\epsilon/2}\) (or \(F_t(x,u)\)) vanishes on \(\gg M^{-2\zeta}\) actual row mass in that level. The prime-to-height contradiction of §2 works with small \(\zeta\) after \(\gamma,\epsilon\). For each of the \(n_x\) possible actual \(x\) where \(F_t(x,\cdot)\) is not identically zero, there are at most \(d\) companion roots, and at most \(L\) true completions at the exact level by the binary divisor bound. Thus the nonvertical mass is a fraction at most
+\[
+ \frac{L d n_x}{K^{1/2}N^{1+\kappa_{\rm opt}}}
+ \le L d K^{-1/2}
+\]
+of the physical roster, power-small for \(\gamma\ll\eta\). The majority of caught row mass must then lie on the at most \(d\) exceptional whole values of \(x\) where \(F_t(x,\cdot)\) vanishes identically. This holds even if the \(F_t\) and hence the vertical lists are chosen separately at every exact \(t\).
+
+For arbitrary such lists of \(d\) actual \(x\)'s, let \(R^w_{t,x}\) be the full original weighted row mass with this specified slot fixed, and \(R_t^w\) the full original actual mass at \(t\). The total absolute weight of the list event on a true weighted source--target product is at most
+\[
+ \sum_t R_t^w \sqrt{d}\Big(\sum_x (R_{t,x}^w)^2\Big)^{1/2}
+ \le L\sqrt d K^{3/4}\|w\|_2^2.
+ \tag{6}
+\]
+This is the exact single-slot Cauchy–Parseval calculation in [the early five-prefix certificate bound](support-fresh-dual-denominator-and-second-jets.md): \(\sum_{t,x}(R^w_{t,x})^2=\|w\|_2^2 E_6(w)\). It does not assume independence of two roots within one row, nor per-level uniformity. Therefore the defective levels just considered have total pattern squared weight at most \(L M^{2\zeta}\sqrt d K^{3/4}\ll K M^{-c}\) for a fixed \(c>0\) by the choices of \(\gamma,\zeta\). The same conclusion holds for the other projected pair. Average the exceptional-prime fraction over the remaining **actual pattern** squared weights and choose one fixed common typical measuring \(q\) in each required band, trimming its heavy pair cells and exceptional graph vertices inside the genuine pattern. Finitely many such bands cost a power-small part of \(K_\Omega\). This proves the needed pair caps separately at the preselected primes, relative to the old true pattern row mass, without requiring all six physical pairs or any composite projection cap on an arbitrary weighted optimizer.
+
+### Tensor separation also allows the two genuine different crossing faces
+
+Use very separated bands \(Q_i=M^{\gamma_i}\) with \(\sum_{i<j}\gamma_i<\gamma_j/100\), all sufficiently small after \(\eta\); fix \(0<\epsilon\le1/24\). At each \(q_i\) one may now test **either** of the two distinct actual crossing comparisons
+\[
+ (x,y;\,X,U)\qquad\hbox{or}\qquad (x,u;\,X,Y)
+\]
+of the same genuine rows \(E=(x,y,u,v),F=(X,Y,U,V)\). They are two legal opposite-sign pairs and their designation may depend on the preselected index \(i\), not on the unknown row. Both preserve the actual raw displacement \(X-x\) in their \(R\). Use the corresponding five-prefix certificate for each. CRT labels at distinct primes can therefore involve different actual two-coordinate projections.
+
+The proof of (5) needs only the pair marginal at the **largest** active prime \(q_j\) in each tensor term: a finer atom on the genuinely joint active tuple cannot exceed its one-coordinate marginal there. So the analogue of (5) is \(\ll (R_t^{w,\Omega})^2 q_j^{-2+\epsilon}\) for that term, with the same sum over Cartesian old \(p,t\) blocks and the same unchanged physical weights. Relative to \(\mathcal D^{-1}\), its spectral cost is bounded by
+\[
+                 q_j^{-1/6+\epsilon}
+                 \left(\prod_{i\in I\setminus\{j\}} q_i\right)^{11/6}
+                   \ll_r q_j^{-c_0}
+ \tag{7}
+\]
+for some absolute \(c_0>0\), by the separation. Any tested certificate-bad component has norm \(O(q_i^{1/2})\) instead of \(O(q_i^{5/6})\), so (7) still holds for each term with that index forced active. This is therefore also a simplification of the indicator transfer for very separated bands: no product-cap hypothesis is needed if only finitely many such widely separated auxiliary primes are desired. No independence of the two face readings is inferred.
+
+### Start the true old measured law on the pattern, without affine regeneration
+
+Choose the actual inert \(p\)-bank \(p\equiv11\bmod12,\ P=M^\beta\) with \(\beta\ll\gamma_1\). The pattern is an original weighted *row* restriction, so we do **not** use the binary affine Jensen proof for it. Before co-binning veto primes dividing any of the finitely many nonzero exact unary internal raw and score differences, the original \(t\), source derivative or \(\Xi\) gates used; true zero derivative and \(\Xi\) are already paid by §§9–10 of the fresh secant note. Each true row loses only boundedly many p's. Therefore the total early loss is \(O(K)\) against \(\gg|\mathcal P|K_\Omega\), exactly by the full original row-product weight bound per removed row. Partition into actual same-first-signature bins, cost \(\ll P^3\). At that point the four original residues are pairwise distinct, and so are the four scores by inert cubic injectivity. Consequently the two rotated crossing comparisons have \(p\mid X-x\) and unit opposite crossing displacement; the actual \(j-r,k-s,g-G\) from the original transpose are units and the quadratic compound sign is \(-1\). These unit statements use common true residue signatures, not a previously assumed affine head/tail marginal. The exact physical six-edge squareclass identity is unchanged on its live rational words. Keep the actual \(p\mid d\), \(p\nmid t\), then deduct the exact \(d=0\), repeats and undefined-face holes at the original weighted §9 prices. For \(d=0\) the temporary multiplier is \(|\mathcal P|\); thereafter the measured p attaches only boundedly often. Those errors are negligible by choosing all the new bands sufficiently small after \(\eta\).
+
+Apply (7) after the \(p\)-bins and the same principal computation as in §3. At actual \(p\), \(H=\lambda(k+r)\) on the chosen true slope and the old projected digit average is unchanged on this static marked stock. Thus the actual weighted optimizer has a genuine dyadic-pattern substock giving at least
+\[
+                      K/(L P^4\mathcal D\log P)
+\]
+for the old signed lower at an actual denominator prime, with all auxiliary globally preselected \(q_i\) dividing the complementary rational denominator of their assigned actual crossing face outside the corresponding early certificates. This proof uses actual retained products at every stage, including the old \(p\) restore step; it does not claim the raw weighted pair caps on the entire unrestricted optimizer without choosing a pattern. The gain is simultaneous nonadaptive second-bank names and below-root-window positive transfer, not enough total modulus or any secondary signed excess at \(q_i\).
