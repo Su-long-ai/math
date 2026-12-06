@@ -69,3 +69,16 @@ for(let a=113n;a<123n;a++)for(let b=187n;b<197n;b++) {
 }
 ok(actual>500,"too few actual integer examples");
 console.log(JSON.stringify({truePrivateGaugedBranches:actual}));
+let integer=0;
+for(let x=-16n;x<=16n;x++)for(let y=-17n;y<=17n;y++)for(let t=-9n;t<=9n;t++){
+  const q=(x-y)**2n,c=(x*y+1n)**2n,b=(t*t+1n)**2n,d=4n*t*(t*t-1n),C=b-d*t;
+  const P=q*t*t-2n*(x+y)*(x*y-1n)*t+c;
+  const B=q*b*b-2n*(x+y)*(x*y-1n)*b*d+c*d*d;
+  const H=z=>(z*z+1n)**2n-4n*t*z*(z*z-1n);
+  const Z=b*q+4n*(1n-t*t)*c;
+  ok(H(x)*H(y)===q*Z+P*(P-2n*q*(1n+t*t)),"integer H-product identity");
+  ok(B===C*Z+4n*(t*t-1n)*b*P,"integer doubled identity");
+  ok(C*H(x)*H(y)*B===q*B*B+P*B*(C*P-q*(2n*C*(1n+t*t)+4n*(t*t-1n)*b)),"integer square remainder");
+  integer++;
+}
+console.log(JSON.stringify({exactIntegerIdentities:integer}));
