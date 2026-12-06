@@ -21,7 +21,7 @@ Let \(W_E,W_F\) be the sum of true source/target row weights over the nonzero ex
                       O\!\left(L\sqrt{n(W_E+W_F)T}\right).
 \tag{1}
 \]
-The same bound holds for forecasts of \(q(v)\) without normalization. A menu of at most \(J\) values per actual prefix multiplies (1) by \(J\). In particular a hypothetical stock \(T\ge n^{5+\delta}\) cannot have a positive fraction of such a primitive evaluation in a menu of size \(n^{\delta/2-\eta}\) for fixed \(\eta>0\). If the stock is a restriction of a larger ambient square, compare its actual mass to (1) with that ambient \(T\); it is not legal to put a thin coupled mask in the square norm.
+The unconditional fifth-power bound in §4 further improves the absolute result to \(O(Ln^5)\) for these same forecasts. Both assertions hold for forecasts of \(q(v)\) without normalization. A menu of at most \(J\) values per actual prefix multiplies (1) by \(J\). In particular a hypothetical stock \(T\ge n^{5+\delta}\) cannot have a positive fraction of such a primitive evaluation in a menu of size \(n^{\delta/2-\eta}\) for fixed \(\eta>0\). If the stock is a restriction of a larger ambient square, compare its actual mass to (1) with that ambient \(T\); it is not legal to put a thin coupled mask in the square norm.
 
 ## 1. Primitive content is a true five-input label
 
@@ -87,3 +87,37 @@ Sum its square root using the two first-moment sums and the original \(T\): this
 Finally a prescribed primitive evaluation \(Q(v)\) and the five-prefix \(L\)-menu for \(g\) in §1 give an \(L\)-menu for the literal \(q(v)=gQ(v)\), with all original source values and target-head dependence intact. Rank the menu choices and use the preceding arbitrary fifth-adaptive bound for each slot; this only changes \(L\). Conversely, after any prime support of at most \((\log M)^{1+o(1)}\) names nominated from the five actual roots, a remaining squarefree radical \(\le R\) implies at most \(LR\) exact primitive evaluation choices, by that same elementary support enumeration. Thus this event costs at most \(LR\sqrt{n(W_E+W_F)T}\). In particular a single globally fixed input \(v\) at a time has outside radical \(>n^{\delta/2-\eta}\) on almost all unfiltered hypothetical excess. This is not the stronger \(n^{1+\delta}\) three-evaluation conclusion, nor a claim about prime names of a primitive evaluation known only after measuring a separate field phase.
 
 [Exact regression](../experiments/check_support_five_root_eigenline_content.py) checks full unramified content divisibility and literal unprimitive eigenline coordinates on actual eight-distinct rows, including cases \(g>1\) outside \(2s\).
+
+
+## 4. Weighted real point–line incidence reaches the unconditional fifth power
+
+In fact, for a common input line the exact fifth-adaptive forecast has the stronger absolute bound
+\[
+ \boxed{\quad O(Ln^5)\quad}
+\]
+in addition to (1). More precisely, for one exact unprimitive forecast per prefix, the screened contribution is
+\[
+ \ll L\Bigl(n^{1/3}T^{1/3}(W_EW_F)^{1/3}+nW_E+W_F\Bigr).
+\tag{5}
+\]
+The primitive forecast only changes \(L\), and the removed bins have separate global \(O(Ln^5)\) budgets. Both estimates hold for any polynomial-height rational input direction that can vary with **the exact level \(s\) and the fifth raw root \(x\)**, provided it is common to all source rows in that \((s,x)\) slice. The input direction is not allowed to change arbitrarily with both \(E\) and \(x\). For the varying slice-input version, assert (5) plus the paid cuts; estimate (1) for a common input is not automatically asserted for varying inputs.
+
+Here is the exact incidence. Fix \(s,x\) and write \(Z_F=M_Fv\in\mathbb R^2\) for each actual opposite row \(F\) with that fifth head. For each original source row \(E\), draw its real affine line
+\[
+                  \det(M_Ev,Z)=\lambda_E(x).
+\]
+The normal is nonzero, since \(s\ne0\) and \(v\ne0\). The line direction is \([M_Ev]\), so coincident lines have only \(L\) physical source copies by §2. Likewise \(Z_F\ne0\), and any point \(Z_F\) has at most \(L\) physical copies by the same genuine projective fibre bound. The point–line incidence is exactly the forecast, with no inferred replacement root. These multiplicities hold uniformly also when \(v=v_{s,x}\), because the §2 bound is uniform for a polynomial-height direction.
+
+Give merged points and lines the sums of their original physical weights, each bounded by the relevant \(L\) cap. Apply [Szemerédi–Trotter, *Extremal problems in discrete geometry*, Theorem 1](https://trotter.math.gatech.edu/papers/38.pdf) to the superlevel sets of both merged weights, after rescaling the weights by their caps. Integrating and using concavity of the \(2/3\) power gives
+\[
+ m_{s,x}\ll L\Bigl((U_s^E U_{s,x}^F)^{2/3}+U_s^E+U_{s,x}^F\Bigr).
+\]
+In particular, the repeated \(U_s^E\) term must be paid for the actual \(x\) slices; it is not an unweighted count substituted for the physical weights. Apply Hölder to the at most \(n\) actual fifth heads, so the first term summed at fixed \(s\) is at most \(L n^{1/3}(U_s^E U_s^F)^{2/3}\). Across levels,
+\[
+ \sum_s(U_s^E U_s^F)^{2/3}
+ \le T^{1/3}\left(\sum_s\sqrt{U_s^E U_s^F}\right)^{2/3}
+ \le T^{1/3}(W_E W_F)^{1/3}.
+\]
+This proves (5). The divisor bound \(U_s^i\ll Ln^2\), \(W_i\le n^4\), hence \(T\ll Ln^6\), gives \(Ln^5\) everywhere. Paid cuts use their actual \(Ln\) row bound per level against the other shore, whose total row weight is at most \(n^4\). The primitive theorem follows by taking the early content choices in §1 as separate exact unprimitive forecasts.
+
+In particular, in the fixed-power height range on hypothetical \(T\ge n^{5+\delta}\), an arbitrary five-prefix menu of size \(n^{\delta-\eta}\) catches at most \(n^{-\eta+o(1)}T\). With the five-prefix prime blacklist allowed in §3, a single primitive evaluation must have outside radical \(>n^{\delta-\eta}\) except on that vanishing fraction. This improves the smaller \(\delta/2\) consequence of (1) without upgrading a single primitive evaluation to the three-station superlinear threshold. Nor does (5) make statements about congruence-only forecasts at an opponent-dependent prime: the actual planar lines use **exact integer evaluations**, and the source still has to supply an early exact value or a short menu.
