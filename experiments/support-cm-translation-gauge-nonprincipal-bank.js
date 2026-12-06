@@ -109,3 +109,68 @@ for(const p of [7,11,13,17,19,23,29,31,37,43]){
 }
 ok(raw>200,"too few real eight distinct roots");ok(fr>1,"no nontrivial gauges");
 console.log(JSON.stringify({cycles:cv,frustratedCycles:fr,paths:pv,gramPairs:gc,privateBranchIncidences:raw,nativeHaarBlocks:phase}));
+
+function arm(r,k,t) {
+  const v=9n*t**4n,y=9n*k*t**3n-k**4n,u=9n*t**4n-3n*k**3n*t;
+  const h=r-y,j=u-v,H=r*r+r*y+y*y,K=u*u+u*v+v*v;
+  return {raw:[r,v,y,u],s:h*H-j*K,N:j*H-h*K};
+}
+const L=(x,y,s,t)=>s*s*(x-y)**2n*t*t-2n*s*(x+y)*(x*y-s*s)*t+(x*y+s*s)**2n;
+const bmod=(a,p)=>(a%p+p)%p;
+function crt(A) {
+  let r=0n,m=1n;
+  for(const [u,b] of A) {
+    let j=0n;while(bmod(r+j*m-u,b))j++;
+    r+=j*m;m*=b;
+  }
+  return r+2n*m;
+}
+const E0=Array.from({length:8},(_,i)=>arm(16n,1n,BigInt(113+i)));
+const F0=Array.from({length:8},(_,i)=>arm(1n,2n,BigInt(187+i)));
+let comp=0, compTerms=0;
+for(const E of E0)for(const Z of F0) {
+  ok(E.s===4097n&&Z.s===E.s&&new Set([...E.raw,...Z.raw]).size===8,"real Mahler private stock");
+  const labs=[];
+  for(const p of [11,13,17,19,23,29,31,37,41,43,47,53,59,61,73,79,83,89,97]){
+    const P=BigInt(p), s=E.s;
+    if(!bmod(s,P))continue;
+    const w=pow(Number(bmod(s,P)),p-2,p), X=mod(Number(bmod(E.N,P))*w,p),Y=mod(Number(bmod(Z.N,P))*w,p);
+    if(X===Y||!chi(cub(X),p)||chi(cub(X),p)!==chi(cub(Y),p))continue;
+    const t=ar(p).find(t=>chi(cub(t),p)&&F(X,Y,t,p)===0);
+    const u=ar(p).find(u=>chi(cub(u),p)&&F(X,Y,u,p)!==0);
+    if(t===undefined||u===undefined||graph(p,t,u).order<=4)continue;
+    let t1=BigInt(t);while(!bmod(L(E.N,Z.N,s,t1),P*P))t1+=P;
+    labs.push({p,P,X,Y,t,u,t1,M:graph(p,t,u).gam});
+    if(labs.length===2)break;
+  }
+  if(labs.length!==2)continue;
+  const [p,q]=labs.map(a=>a.p), R=p*q, RB=BigInt(R);
+  const t=crt(labs.map(a=>[a.t1,a.P*a.P])),u=crt(labs.map(a=>[BigInt(a.u),a.P]));
+  const J1=L(E.N,Z.N,E.s,t),J2=L(E.N,Z.N,E.s,u);
+  for(const {P} of labs)
+    ok(!bmod(J1,P)&&bmod(J1,P*P)>0n&&bmod(J2,P)>0n,"actual full marked product");
+  const weights=[0,0,0,0];let prim=0;
+  for(const A of E0)for(const B of F0) {
+    const k1=L(A.N,B.N,A.s,t), k2=L(A.N,B.N,A.s,u);
+    let c=1,ind=[];
+    for(const a of labs) {
+      const w=pow(Number(bmod(A.s,a.P)),a.p-2,a.p);
+      const x=mod(Number(bmod(A.N,a.P))*w,a.p),y=mod(Number(bmod(B.N,a.P))*w,a.p);
+      // A fixed pair of disjoint unary palettes, with the fixture in scope.
+      if(!a.M.has(x)||!a.M.has(y)||x===a.Y||y!==a.Y){c=0;break;}
+      c*=a.M.get(x)*a.M.get(y)*chi(Number(bmod(k2,a.P)),a.p);
+      ind.push(bmod(k1,a.P)===0n?1:0);
+    }
+    if(!c)continue;
+    prim+=c*(p*ind[0]-1)*(q*ind[1]-1);
+    for(let m=0;m<4;m++)if((!(m&1)||ind[0])&&(!(m&2)||ind[1]))weights[m]+=c;
+    compTerms++;
+  }
+  ok(prim===p*q*weights[3]-p*weights[1]-q*weights[2]+weights[0],"true composite proper-factor expansion");
+  let rr=0,ii=0;
+  for(let a=1;a<R;a++)if(a%p&&a%q){const turn=2*Math.PI*Number(bmod(BigInt(a)*J1,RB))/R;rr+=Math.cos(turn);ii+=Math.sin(turn);}
+  ok(Math.abs(rr-(p-1)*(q-1))<1e-6&&Math.abs(ii)<1e-6,"genuinely all-primitive CRT Haar");
+  comp++;
+}
+ok(comp>10&&compTerms>100,"too few CRT checks");
+console.log(JSON.stringify({realCompositePackets:comp,scoredCartesianPairs:compTerms}));
