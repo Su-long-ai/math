@@ -45,3 +45,27 @@ for(let j=1n;j<=rs;j++)for(let i=0;i<orig.length;i++){
 }
 assert.equal(wsum,W.reduce((a,b)=>a+b,0n));
 console.log("Exact true octet, old p="+p+", q product="+P+", global lambda="+lambda+", raw lifts="+lifts.map(String).join(",")+", signed CRT count="+wsum);
+
+const projD=(x,y,X,Y,k)=>(X-x)*(Y*Y+Y*y+y*y+k)-(Y-y)*(X*X+X*x+x*x+k);
+let exact=0,ray=0,witness=null;
+for(const k of [0n,1n,-2n])for(let x=1n;x<=10n;x++)for(let y=x+1n;y<=10n;y++)
+for(let X=1n;X<=15n;X++)for(let Y=1n;Y<=15n;Y++){
+ const a=X-x,b=Y-y;if(!a||!b)continue;
+ const D=projD(x,y,X,Y,k),d=f(X)-f(x)-f(Y)+f(y)+k*(a-b);
+ if(!d)continue;
+ const h=gcd(a,b),A0=a/h,B0=b/h,u0=3n*x*x+k,v0=3n*y*y+k;
+ const m=abs(a*b*d*d)/gcd(D,a*b*d*d);
+ assert.equal(m*u0%A0,0n);assert.equal(m*v0%B0,0n);
+ const C0=A0*v0-B0*u0;
+ if(C0){assert.equal(m*C0%h,0n);exact++;}
+ else{assert.equal(3n*m*(y-x)%h,0n);ray++;if(h>1n)witness=[x,y,X,Y,m].map(String);}
+}
+assert(ray>0&&exact>1000&&witness);
+let d=f(X)-f(x)-f(Y)+f(y), bigr=[1000000007n,1000000009n],PP=bigr[0]*bigr[1];
+assert(d!==0n&&d%p===0n&&PP>2n*abs(D*A*d*d));
+let ll=0n;for(const q of bigr) ll+=mod(D*inv(A*d*d,q),q)*(PP/q)*inv(PP/q,q);
+ll=mod(ll,PP);
+const D2=D-ll*A*d*d;
+for(const q of bigr){assert.equal(D2%q,0n);assert.equal(mod(D*inv(A*d*d,q),q),mod(ll,q));}
+assert.equal(vp(D2,p),vp(D,p));
+console.log({exact,ray,witness,freshRatioBank:PP.toString(),lambda:ll.toString()});
