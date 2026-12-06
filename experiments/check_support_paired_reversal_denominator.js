@@ -9,7 +9,7 @@ const sub=(a,b)=>F(a[0]*b[1]-a[1]*b[0],a[1]*b[1]);
 const mod=(a,m)=>((a%m)+m)%m;
 function inv(x,m){let a=mod(x,m),b=m,u=1n,v=0n;while(b){const q=a/b;[a,b]=[b,a-q*b];[u,v]=[v,u-q*v]}assert.equal(a,1n);return mod(u,m)}
 const red=(a,m)=>mod(a[0]*inv(a[1],m),m);
-function physical(k,plus,minus){
+function physical(k,plus,minus,oldP=29n){
  const f=x=>x**3n+k*x,Q=(x,y)=>x*x+x*y+y*y+k;
  const [x, v, Y, U]=plus.map(BigInt),[y,u,X,V]=minus.map(BigInt);
  const A=[x,y],B=[u,v],C=[X,Y],D=[U,V];
@@ -32,8 +32,8 @@ function physical(k,plus,minus){
   if(mod(h,q)===0n&&mod(t,q)!==0n&&mod(a*b*c*e*(c-t)*(e-t),q)!==0n)
     assert.equal(red(W,q),red(F((c-t)*(e-t),c*e),q));
  }
- assert.equal(mod(t,29n),0n);assert.equal(mod(h,29n),0n);
- assert.equal(red(W,29n),1n);
+ assert.equal(mod(t,oldP),0n);assert.equal(mod(h,oldP),0n);
+ assert.equal(red(W,oldP),1n);
  return String(W[1]);
 }
 const inputs=[
@@ -59,4 +59,25 @@ for(const p of [7n,11n,23n,29n,47n,71n]){
     }
   }
 }
-console.log(JSON.stringify({actualFullPairedReversalDenominators:denominators,scoreJetChecks:jets}));
+
+const p=1459n, E=[1n,54n,45n,63n], f=x=>x**3n, Q=(x,y)=>x*x+x*y+y*y;
+let familyChecks=0;
+for(let k=1;k<=3;k++){
+ const m=p**BigInt(k), ds=new Set(), phases=new Set();
+ for(let j=0n;j<20n;j++){
+  const z=15n+m*j, S=[11n,24n*z*z,4n*(6n*z**3n-1n),4n*(6n*z**3n+1n)];
+  const roots=[...E,...S];assert.equal(new Set(roots.map(String)).size,8);
+  for(const sc of [x=>x,f]){const R=roots.map(x=>mod(sc(x),p));assert(!R.includes(0n));assert.equal(new Set(R.map(x=>String(x<p-x?x:p-x))).size,8);}
+  const phi=([x,y],[X,Y])=>{
+    const N=(x-y)*Q(X,Y)-(X-Y)*Q(x,y), L=(X-x)*Q(Y,y)-(Y-y)*Q(X,x), h=f(X)-f(x);
+    assert(mod(h*N*L,p)!==0n);return F(h*N,L);
+  };
+  const A=E.slice(0,2),B=E.slice(2),C=S.slice(0,2),D=S.slice(2);
+  const V0=(A,B,C,D)=>div(mul(phi(A,C),phi(B,D)),mul(phi(A,B),phi(C,D)));
+  phases.add(String(red(V0(A,B,C,D),m))+":"+String(red(V0(...[A,B,C,D].map(a=>a.slice().reverse())),m)));
+  ds.add(physical(0n,[E[0],E[3],S[1],S[2]],[E[1],E[2],S[0],S[3]],p));
+  familyChecks++;
+ }
+ assert.equal(phases.size,1);assert.equal(ds.size,20);
+}
+console.log(JSON.stringify({actualFullPairedReversalDenominators:denominators,scoreJetChecks:jets,oldUnitFamilyChecks:familyChecks}));
