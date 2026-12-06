@@ -96,3 +96,42 @@ for k in (0,2,-3):
 assert actual_windows>100 and live_carries>50 and min(literal_branches)>100 and example
 print({"true_weighted_p2_windows":actual_windows,"actual_nonzero_carries":live_carries,
        "literal_two_branch_digits":literal_branches,"primitive_mode_checks":primitive_checks,"opposite_actual_carries":reverse_carries,"physical_example":example})
+
+
+# Higher native powers: all dimensions are actual folded N residues.
+deep=0
+deep_primitive=0
+deep_sample=None
+for k in (0,2,-3):
+    cells=defaultdict(list)
+    for r in product(range(2,14),repeat=4):
+        if len(set(r))!=4: continue
+        s,x=row(r,k)
+        if s: cells[s].append((x,r))
+    for s,B in sorted(cells.items(),key=lambda i:-len(i[1]))[:12]:
+        for p,h in ((7,2),(7,3),(11,3)):
+            if s%p==0: continue
+            H=p**h;modulus=H*p;R=H//2
+            minv=pow(s*(1+H),-1,modulus)
+            for (x,E),(y,F) in product(B,repeat=2):
+                if len(set(E+F))!=8: continue
+                j=(y-x)*minv%modulus
+                if j>modulus//2:j-=modulus
+                if not j or abs(j)>R or j%p==0: continue
+                if j<0:x,y,E,F,j=y,x,F,E,-j
+                delta=y-x-j*s
+                I=2*delta*(x*(y-j*s)+s*s)
+                target=2*j*s*(x*x+s*s)
+                assert delta%H==0 and (delta//H)%p==j*s%p!=0
+                assert I%H==0 and (I//H)%p==target%p!=0
+                deep+=1
+                if h==3 and deep_sample is None: deep_sample=(k,s,E,F,p,h,j,delta,(I//H)%p)
+                if h==3 and deep_primitive<8:
+                    plus=delta-j*H*s;minus=delta+j*H*s
+                    e=lambda a:exp(2j*pi*(a%modulus)/modulus)
+                    assert all(abs(e(t*plus)-e(t*minus))<1e-10 for t in range(0,modulus,p))
+                    av=sum(e(t*plus)-e(t*minus) for t in range(modulus) if t%p)/modulus
+                    assert abs(av-1)<1e-8
+                    deep_primitive+=1
+assert deep>100 and deep_primitive==8 and deep_sample
+print({"higher_prime_power_actual_carries":deep,"higher_primitive_checks":deep_primitive,"one_deep_physical_example":deep_sample})
