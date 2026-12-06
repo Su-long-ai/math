@@ -68,3 +68,38 @@ Together with \(v^3=A\) its eliminant is
  f_0^{\mathrm{proj}}=c^3+b^3 A+a^3 A^2-3cabA.
 \]
 The projection center is off the cubic threefold. At the actual projected point \((8,2,16)\) the first polynomial is \((v-23)(v+32)\) and the second has three distinct roots, of which only 23 is common. The finite projection therefore has generic degree one: two generic branches would both persist at this point with distinct cubic roots. Its highest-degree part is \(g^5=(x^3-y^3)^5\), obtained directly in the norm formula from the terms \(a\sim g,b\sim u g,c\sim u^2g,A\sim u^3-g\). Thus the eliminant already has exactly genuine degree fifteen, giving an explicit projection instance independent of abstract existence of bounded centers.
+
+
+## A true single short-gap class is also paid, without the weighted-height hypothesis
+
+Suppose instead that the actual rows of the same degree-fifteen surface under consideration have their literal physical gap \(J=x-y\) in one integral progression of length \(H\), not an interval necessarily of stride one. On this supplied subset put \(J'=(J-J_0)/d\) for its actual stride \(d\ne0\), and work with this integer coordinate and the other unchanged integral physical coordinates. Any genuine affine interval is the special case \(d=1\). This is an invertible affine coordinate change over \(\mathbf Q\) and preserves the raw degree. One can choose an integral bounded-coefficient generically birational projection to three coordinates **preserving \(J'\)**: choose a generic infinity center in the \(J'=0\) plane avoiding the actual infinity curve; the pair-incidence locus with the same \(J'\) has dimension at most three, so for a generic such center its double points occupy dimension at most one. The remaining affine height bounds are \(O(M)\).
+
+There is an exact bound on the resulting infinity weight loss. With the original weight conventions, the top part of \(F\) is
+\[
+                  (A_0J+B_0K)G^2+C_0J^2K^2G,\qquad
+                        (A_0,B_0,C_0)\ne(0,0,0).
+\]
+On the smooth Fermat cubic surface at infinity, write the two real cofactor forms as \(Q_+,Q_-\); then \(G=JQ_+=KQ_-\). After removing the exact literal J and K boundaries, the leading raw divisor equation there is
+\[
+                      Q_+\left[(A_0J+B_0K)Q_-+C_0 J^2 K\right].
+\]
+The section \(J=0\) of the Fermat cubic surface consists of three distinct lines with multiplicity one. At its line \(K=0\), both cofactor forms are units generically, and \(K/J=Q_+/Q_-\) varies. Thus the multiplicity in the displayed divisor is one if \((A_0,B_0)\ne(0,0)\) and three otherwise. At either of the two other lines K is a unit, and \(Q_-=JQ_+/K\). The generic order is one if \(B_0\ne0\) and two otherwise; for the latter case \(Q_+/K^2\) varies so no farther cancellation is possible. The total multiplicity-degree of components in \(J=0\) is therefore
+\[
+                       r=\begin{cases}
+                         3 & B_0\ne0,\\
+                         5 & B_0=0,\ A_0\ne0,\\
+                         7 & A_0=B_0=0 .
+                         \end{cases}
+\]
+The rescaling and affine translation preserve this infinity count. Projection retaining \(J'\) is finite birational and sends each such infinity line isomorphically to the line \(J'=0\) in the projected infinity plane. No other component is mapped into that line. By pushforward of the infinity section, \(r\) is exactly the highest common power of \(J'\) in all top homogeneous terms of its projected degree-fifteen equation.
+
+Use [Salberger, Theorem 1.2 and Notation 1.1](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/plms.12508) for the actual box \((1,H,M,M)\) (bounded factors are immaterial). The monomial parameter \(T\) is at least \(H^r M^{15-r}\), since such a top monomial has exponent \(r\) on \(J'\), and \(V\asymp HM^2\). Thus the raw auxiliary intersection has total degree, up to logarithms,
+\[
+                A\ll 1+\left(M^2(H/M)^{1-r/15}\right)^{1/(2\sqrt{15})}.
+\]
+The same genuine curve count used in (1) applies. In particular at critical height the true \(J\)-class costs \(M^\epsilon n\) if
+\[
+           H\le M^{1-\sigma},\qquad
+           \sigma\ge \frac{2-\sqrt{15}/2}{1-r/15}+o(1).
+\]
+Uniformly one may use \(\sigma>0.12\). A true \(J\) residue modulo \(d\ge M^{0.12}\), for example, suffices. This is a **supplied single residue or interval** on a common physical carrier, not a claim that arbitrary splitting into all such classes is free or that the original positive mass supplies this coordinate restriction.
