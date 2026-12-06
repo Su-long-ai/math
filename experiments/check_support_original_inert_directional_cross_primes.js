@@ -56,3 +56,26 @@ for(const [i,p] of [[0,5n],[1,73n],[2,13n],[3,2113n]]){
  const ss=[Ak,Bk,Ck,Dk].map(f);ok(va(ss[i],p)===1&&ss.every((s,j)=>j===i||s%p!==0n),"actual independent homogeneous endpoint classes in general cubic fixture");
 }
 console.log("PASS actual kappa=7, cross full lag",String(crossK),"different homogeneous lags",String(hA),String(hB),"private q",String(pK));
+
+{
+ const P=[1n,66n],Q=[34n,62n],R=[2n,43n],S=[9n,41n];
+ const h=f(P)-f(R),t=f(P)-f(Q);
+ ok(h===207982n&&h===f(Q)-f(S)&&t===9865n&&t===f(R)-f(S),"true replant comparison exact two lags");
+ ok(new Set([P,Q,R,S].flat().map(String)).size===8,"true replant private roots");
+ function z(A,B){
+  const [[x,y],[X,Y]]= [A,B],a=f(A),b=f(B),u=x-X,v=y-Y,W=u**3n+v**3n,H=u+v,d=a-b;
+  const N=W-3n*((x+X)*u*u+(y+Y)*v*v);
+  return {H,N:b*2n*W+N*d,D:2n*W,t:d};
+ }
+ const phases=[z(P,R),z(Q,S),z(P,Q)],pr=[11n,23n,29n],score=[P,Q,R,S].map(f);
+ const V=pr.map(p=>phases.map(z=>va(z.N,p)-va(z.D,p)));
+ for(let i=0;i<3;i++){
+  const p=pr[i],A=phases[i];
+  ok(p%3n===2n&&A.H%p===0n&&A.t%p!==0n&&score.every(q=>q%p!==0n),"true separate directional label and all endpoint units");
+ }
+ ok(String(V)==="-1,0,0,0,-1,0,0,0,-1","actual rank-three valuation matrix in this finite replant fixture");
+ for(const [i,p] of [[0,67n],[1,241n],[2,19n],[3,199n]]){
+  ok(va(score[i],p)===1&&score.every((a,j)=>i===j||a%p!==0n),"actual four independent endpoint classes");
+ }
+ console.log("PASS literal replant three directions",pr.map(String).join(","),"two exact lags",String(h),String(t),"all three Vieta classes independent here");
+}
