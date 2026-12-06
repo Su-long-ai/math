@@ -98,4 +98,89 @@ for(const E of arms[0])for(const F of arms[1]){
  for(const f of fresh){const p=f.p,{mod,inv}=fa(p);assert.equal(md(mod(E.N)*inv(mod(E.s)),p),f.E.X);assert.equal(md(mod(F.N)*inv(mod(E.s)),p),f.F.X);}
 }
 const earlyT=(arms[0].length+arms[1].length)**2,markedT=2*rawCross;
-console.log(JSON.stringify({Q:oldPrimes,private1,private2,fresh,earlyT,markedT,rawCross,oldIncidence,t1:String(t1),t2:String(t2)}));
+
+
+let affinePoints=0,livePoints=0,mellinModes=0,constantUpper=0;
+for(const p of oldPrimes){
+ const M=BigInt(p),{mod,inv}=fa(p),s=4097n;
+ const x=BigInt(mod(arms[0][0].N)),y=BigInt(mod(arms[1][0].N));
+ const q=(t,r,u)=>{
+  const z=aK(x+M*BigInt(r),y+M*BigInt(u),s,t);
+  assert.equal(z%M,0n);return mod(z/M);
+ };
+ const extract=t=>{const c=q(t,0,0);return [md(q(t,1,0)-c,p),md(q(t,0,1)-c,p),c];};
+ const [a,b,c]=extract(t1),[d,e,f]=extract(t2),det=md(a*e-b*d,p);
+ assert.ok(a&&b&&d&&e&&det);
+ const R=md((b*f-e*c)*inv(det),p),S=md((c*d-a*f)*inv(det),p);
+ assert.equal(q(t1,R,S),0);assert.equal(q(t2,R,S),0);
+ const signs=new Set(Array.from({length:p},(_,i)=>md(i*i,p)));
+ const chi=u=>!u?0:signs.has(u)?1:-1,principal=u=>u?1:0;
+ for(let r=0;r<p;r++)for(let s0=0;s0<p;s0++){
+  assert.equal(q(t1,r,s0),md(a*r+b*s0+c,p));assert.equal(q(t2,r,s0),md(d*r+e*s0+f,p));affinePoints++;
+  if(q(t1,r,s0)&&q(t2,r,s0))livePoints++;
+  if(r===R&&s0!==S){
+   assert.equal(md(q(t1,r,s0)*inv(q(t2,r,s0)),p),md(b*inv(e),p));constantUpper++;
+  }
+ }
+ for(const E of arms[0])for(const F of arms[1]){
+  const r=mod((E.N-x)/M),s0=mod((F.N-y)/M);
+  assert.equal(q(t1,r,s0),mod(aK(E.N,F.N,s,t1)/M));assert.equal(q(t2,r,s0),mod(aK(E.N,F.N,s,t2)/M));
+ }
+ const primitive=Array.from({length:p},(_,i)=>i).filter(Boolean).find(g=>new Set(Array.from({length:p-1},(_,i)=>i).map(i=>{let a=1;for(let j=0;j<i;j++)a=md(a*g,p);return a;})).size===p-1);
+ const logs=new Map;for(let i=0,u=1;i<p-1;i++,u=md(u*primitive,p))logs.set(u,i);
+ for(const [c1,c2] of [[chi,chi],[chi,principal],[principal,chi]])for(let j=0;j<p-1;j++){
+  let re=0,im=0;
+  for(let u=1;u<p;u++){
+   const angle=2*Math.PI*j*logs.get(u)/(p-1),w=c1(md(a+b*u,p))*c2(md(d+e*u,p));
+   re+=w*Math.cos(angle);im+=w*Math.sin(angle);
+   assert.equal(c1(q(t1,md(R+1,p),md(S+u,p)))*c2(q(t2,md(R+1,p),md(S+u,p))),w);
+  }
+  assert.ok(Math.hypot(re,im)<=4*Math.sqrt(p));mellinModes++;
+ }
+}
+
+let blockZeros=0,blockMatches=0,fibreChecks=0;
+for(const p of oldPrimes)for(const m of [2,3]){
+ const pm=p**m,top=p**(m-1),phiN=(p-1)*top,B=BigInt(p),P=BigInt(pm),tt=P*B,s=4097n;
+ const {mod,inv}=fa(p),x=BigInt(mod(arms[0][0].N)),y=BigInt(mod(arms[1][0].N)),ts=[t1%tt,t2%tt];
+ function q(i,r,u){const z=aK(x+B*BigInt(r),y+B*BigInt(u),s,ts[i]);assert.equal(z%B,0n);return Number(((z/B)%P+P)%P);}
+ const unit=(x)=>x%p!==0;let L;
+ for(let g=2;g<pm;g++)if(unit(g)){
+   const l=Array(pm).fill(-1);let v=1,i=0;while(l[v]===-1){l[v]=i++;v=(v*g)%pm;}
+   if(i===phiN){L=l;break;}
+ }
+ assert.ok(L);const scale=phiN/p,beta=L[1+top]/scale;assert.ok(Number.isInteger(beta)&&beta>0&&beta<p);
+ const coeff=i=>{const c=q(i,0,0);return [md(q(i,1,0)-c,p),md(q(i,0,1)-c,p),c%p];};
+ const [a,b,c]=coeff(0),[d,e,f]=coeff(1),det=md(a*e-b*d,p);assert.equal(md(a*e+b*d,p),0);assert.ok(det);
+ const rbar=md((b*f-e*c)*inv(det),p),sq=new Set(Array.from({length:p},(_,i)=>md(i*i,p)));
+ const sign=r=>{const R=md(a*(r-rbar),p);return !R?0:sq.has(R)?1:-1;};
+ const arg=(r,u,mode)=>{
+  const z=q(0,r,u),w=q(1,r,u);if(!unit(z)||!unit(w))return null;
+  return 2*Math.PI*(md(L[z]+mode*L[w],phiN)/phiN+md(2*z+3*w,pm)/pm);
+ };
+ function gr(r,v,mode){let re=0,im=0;for(let u=0;u<pm;u++){
+   const x=arg(r,u,mode),y=arg(v,u,mode);if(x===null||y===null)continue;
+   re+=Math.cos(x-y);im+=Math.sin(x-y);
+  }return [re,im];}
+ for(const mode of [-1,p]){
+  function freq(r,u){
+   const x=q(0,r,u),y=q(1,r,u);if(!unit(x)||!unit(y))return null;
+   return md(2*a+3*d+beta*a*inv(x)+(mode===-1?-beta*d*inv(y):0),p);
+  }
+  for(let r=0;r<p;r++){
+   const f=new Map;for(let u=0;u<p;u++){const v=freq(r,u);if(v!==null)f.set(v,(f.get(v)||0)+1);}
+   for(const z of f.values()){assert.ok(z<=(mode===-1?2:1));fibreChecks++;}
+  }
+  for(let j=0;j<14;j++){
+   let r=md(113*j+37,pm);if(!sign(r)&&m===2)r=md(r+1,pm);let v=md(19*j*j+43*j+11,pm),step=0;
+   while((mode===-1&&sign(r)!==sign(v))||md(r-v,top)===0){v=md(v+1,pm);assert.ok(++step<pm);}
+   const Z=gr(r,v,mode);assert.ok(Math.hypot(...Z)<1e-7);blockZeros++;
+  }
+  for(let j=0;j<6;j++){
+   const r=md(113*j+37,pm),v=md(r+top*(j+1),pm),[re,im]=gr(r,v,mode);let r0=0,i0=0;
+   for(let u=0;u<p;u++){const z=freq(r,u);if(z===null)continue;const t=-2*Math.PI*md((j+1)*z,p)/p;r0+=top*Math.cos(t);i0+=top*Math.sin(t);}
+   assert.ok(Math.hypot(re-r0,im-i0)<1e-7);blockMatches++;
+  }
+ }
+}
+console.log(JSON.stringify({Q:oldPrimes,private1,private2,fresh,earlyT,markedT,rawCross,oldIncidence,affinePoints,livePoints,mellinModes,constantUpper,blockZeros,blockMatches,fibreChecks,t1:String(t1),t2:String(t2)}));
