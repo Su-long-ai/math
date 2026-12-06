@@ -67,6 +67,51 @@ function tryPair(E,F){
  bodies++;
  return true;
 }
+
+let common=0,folds=0,poles=0,unchanged=0;
+function tryCommon(E,F){
+ const s=E.s,d=E.N-F.N;if(!d)return;
+ const contacts=primes(abs(d)).filter(p=>p>jj&&s%p&&E.N%p&&(E.N-s)%p&&(E.N+s)%p);
+ const levelM=new Map();
+ let sumG=0;
+ for(const m of bank){
+  const otherJ=new Map();
+  for(const j of bank){
+   const shift=m*E.l+j*s, Y=E.N+shift,Z=F.N+shift,S=Y+Z;
+   const a=2n*S*(Y*Z-s*s),b=s*d*d;
+   if(!a||a===b||a===-b)continue;
+   ok(Y-Z===d,"literal old CM contact denominator retained");
+   const g=gcd(a,b), A=a/g,B=abs(b/g);
+   const I=A*B*(A-B)*(A+B),den=A**4n-A*A*B*B+B**4n;
+   ok(I!==0n&&den>0n&&gcd(I,den)===1n,"true coprime four-boundary fold");
+   ok(I%A===0n,"the fold leaves actual calibrated numerator on a divisor menu");
+   for(const p of contacts){
+    if(Y%p&&(Y-s)%p&&(Y+s)%p){
+     ok(vp(I,p)===vp(B,p)&&vp(B,p)===2*vp(d,p),"actual preserved old pole depth in folded numerator");
+     poles++;
+    }
+   }
+   const pg=primes(g);
+   for(const p of pg){
+     if(p<=jj||(!(s%p)&&!(E.l%p)))continue;
+     if(s%p){
+      ok(d%p===0n&&(!(Y%p)||!((Y-s)%p)||!((Y+s)%p)),"off-level true cancellation is one of three branches");
+      (otherJ.get(p)||otherJ.set(p,new Set()).get(p)).add(j);
+     }else{
+      (levelM.get(p)||levelM.set(p,new Set()).get(p)).add(m);
+      ok(!(Y%p)||!(Z%p)||!((Y+Z)%p),"true level cancellation is one port or sum");
+     }
+     sumG+=vp(g,p)*Math.log(Number(p));
+   }
+   folds++;
+  }
+  ok([...otherJ.values()].every(V=>V.size<=3),"only three j at nonlevel prime");
+ }
+ ok([...levelM.values()].every(V=>V.size<=3),"only three m at level prime");
+ ok(sumG/(J*J)<=3*(logs(s)+2*logs(d))/J+1e-8,"common-shift deterministic support budget");
+ common++;
+}
+
 for(const K of [0n,1n,2n,-4n,8n]){
  const groups=new Map();
  for(let x=1;x<=20;x++)for(let y=x+1;y<=21;y++)for(let u=1;u<=12;u++)for(let v=u+1;v<=13;v++){
@@ -76,8 +121,12 @@ for(const K of [0n,1n,2n,-4n,8n]){
  }
  let cap=0;
  OUT:for(const Q of groups.values())for(let i=0;i<Q.length;i++)for(let k=i+1;k<Q.length;k++){
-  if(tryPair(Q[i],Q[k])&&++cap>=24)break OUT;
+  if(tryPair(Q[i],Q[k])){tryCommon(Q[i],Q[k]);if(++cap>=24)break OUT;}
  }
 }
 ok(bodies>=40&&ordinary>50&&deep>20&&direct>10,"nontrivial actual integer coverage");
 console.log("PASS "+bodies+" original all-private exact-score octets, "+entries+" calibrated integer numerators, "+deep+" extra deep cancellation tests, "+ordinary+" off-level single-index incidences, "+qbad+" level double-nonunit tests, "+direct+" level unit checks");
+
+
+ok(common>60&&folds>1700&&poles>100,"actual common-fold coverage");
+console.log("PASS "+common+" common-shift octets, "+folds+" coprime fold checks, "+poles+" retained actual old prime poles with exact depths");
