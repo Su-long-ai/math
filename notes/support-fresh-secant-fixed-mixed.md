@@ -227,3 +227,29 @@ There is a convenient matching **weighted capacity for an actually supplied earl
  \ \le\ \sqrt{LJ K}\,\|w\|_2^4.
 \]
 The genuine radical receiver gives this fibre bound on the measured fresh law: its only ray has denominator 1 and cannot contain a measured pole. Interpolating \(\sum w_x^2=\sum\mu^{2/q}\) with the unit mass gives \(\|w\|_2^8\le N^{-(1+\kappa)}\). Thus the normalized menu price is \(\sqrt{LJ/(K N^{1+\kappa})}\), valid for arbitrary true source-dependent early menus. For example after omitting the one named fresh p, radicals of residual magnitude at most \(R\) have \(J=O(PR)\); this is negligible against the fixed-mode lower if \(PR\ll K N^{1+\kappa}P^{-8}\) with a power margin. Neither bound supplies the remaining names. Global **unmarked** weighted rays are not charged by this statement.
+
+
+## 10. Same-law insertion of the literal reduced two-face numerator angle
+
+Continue on the pure inert same-first-signature branch of §6 (including its common unary branch label). Write the actual shores \(E=(x,y,u,v)\) and \(F=(x',y',u',v')\). The actual upper cube face uses target \((x',u')\), not \((x',y')\). Use the [two actual reversed face words](https://github.com/Su-long-ai/math/blob/ea37b272/notes/original-reversed-face-numerator-prime-power-receiver.md) on that face, and write
+\[
+ a=x'-x=p^e z\pmod {p^{e+1}},\qquad b=u'-y,\qquad
+ \Phi=\phi\psi=[f(x')-f(x)][f(u')-f(y)](N/D)^2 .
+\]
+Here \(e\ge1,\ z\ne0\bmod p\), and \(b\) is a true unit. Set \(A_0=f'(x)\) and \(\Xi_E=2x^2+xy+(x-y)u+\kappa_{\rm cub}\) (the linear cubic coefficient is zero on the pure branch). Directly from the literal two-face identities, using \(x'\equiv x,\ u'\equiv u\bmod p\),
+\[
+ N\equiv b\Xi_E,\qquad D\equiv-bA_0 .
+\]
+Screen \(p\mid\Xi_E\) through the initial source-known prime bank, and likewise for \(F\). Nonzero exact \(\Xi_E\) costs only boundedly many primes per true row, with the same bank averaging as §1. Exact \(\Xi_E=0\) is harmless even for the weighted optimizer: \((y-x)(u-x)=A_0\ne0\) yields \(L\) actual \((y,u)\) for each \(x\), and the exact score then reads \(v\) with bounded multiplicity at fixed \(t\). Conversely fixed \((y,u)\) gives at most two \(x\) by the displayed quadratic. Cauchy in the \(x\) sum and then among the at-most-\(L\) genuine completions gives \(\sum_t(R^w_{t,\Xi=0})^2\le L\|w\|_2^8\): after Cauchy, summing \(w_y^2w_u^2w_v^2\) over all \((t,x,y,u,v)\) gives at most \(2\|w\|_2^6\). The pair mass involving a bad row is at most \(L\sqrt K\|w\|_2^4\) per prime, within §9's hole budget. Derivative-zero rows are already excluded.
+
+In particular
+\[
+ v_p(\Phi)=e,\qquad
+ \operatorname{ac}_p\Phi=\Gamma_E z,\qquad
+ \Gamma_E=A_0\,[f(u)-f(y)](\Xi_E/A_0)^2\in\mathbb F_p^\times.
+\]
+This refers to the **exact reduced product**: its denominator is a unit and its numerator has exactly order \(e\). The coefficient \(\Gamma_E=\Gamma_F\) is available separately from either genuine shore's early signature.
+
+Add \(+\operatorname{ac}_p\Phi-\Gamma_E c\) to the measured phase of §§2,6, with coefficient \(1\) on the *actual* face product. In the global integer coefficient averaging, **replace** the old unary veto \(C\ne0\) by \(C+\Gamma_E\ne0\bmod p\); do not impose both. The total digit term is exactly \((C+\Gamma_E)(z-c)\). This effective principal exclusion is legal unary on both shores, using the common early coefficient. Translation of the complete \(C\)-average gives exactly \(1_{z=c}-1/p\), including the old \(c\ne0\) restriction. Therefore the per-edge projected positive real mean and the Haar-centered average (2), with its sign and normalization, are unchanged. The finite CRT-box averaging error remains as before. Thus the same true weighted supply can carry coefficient \(1\) on **both** the literal reciprocal secant and the literal two-face numerator angle, at its actual measured prime, with a nonprincipal effective next-digit frequency. These two angular ports are not independent on this block.
+
+The linked actual receiver can now be applied to a correctly supplied early menu for \(\operatorname{rad}(\operatorname{num}\Phi)\), with the exact weighted capacity of §9. No such small residual menu or excess-only private variance is supplied by this identity. In particular, it does not turn the deterministic valuation \(e\) or the shared high digit into a second fresh measured prime or a positive centered mass beyond the fifth-scale baseline. The regression checks the exact product valuation and angular digits on the true \(p=23\) eight-root fixture, and the unchanged principal-deleted average with both literal phases present.
