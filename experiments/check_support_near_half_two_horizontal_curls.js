@@ -88,4 +88,40 @@ const L1=crt(1n,0n),L2=crt(0n,1n);
 const r1=R(5n,q**J),r2=R(7n,p**J);
 const u=add(mul(R(L1+mod*3n),r1),mul(R(L2+mod*4n),r2));
 ok(md(u,p)===md(r1,p)&&md(u,q)===md(r2,q),"CRT inactive pole guards");
-console.log("OK",JSON.stringify({rows:rows.length,check:checked,axisPrimeHits:hits,maxFibre:Math.max(...fibres.values()),actualHeads:maxxs.size}));
+const sq=(u)=>mul(u,u);
+function sat(a,u){const z=add(R(a*a),sq(u));return R(u[0]*z[1],u[1]*z[0]);}
+const S=[1n,2n,3n,4n];
+const zset=Array.from({length:9},(_,i)=>R(BigInt(i-4),2n));
+let satChecks=0,circlePairs=0;
+for(const a of zset)for(const b of zset)for(const c of zset)for(const d of zset){
+ if(S.every(j=>eq(sub(sat(j,a),sat(j,b)),sub(sat(j,c),sat(j,d))))) {
+ ok(eq(sub(a,b),sub(c,d)),"four saturation observations retain exact additive curl");
+ satChecks++;
+ }
+}
+for(const p of [23n,47n]){
+ const U=Array.from({length:Number(p)},(_,i)=>BigInt(i));
+ for(const a of U)for(const j of S){
+  let z=sat(j,R(a));md(z,p);
+  ok(md(sat(j,R(1n,p**12n)),p)===0n,"inactive literal pole saturates to zero");
+ }
+ for(const a of U)for(const b of U)if(a!==b)
+  ok(S.some(j=>md(sat(j,R(a)),p)!==md(sat(j,R(b)),p)),"saturated vector injective");
+ const V=U.map(u=>[md(R(u*u-1n,u*u+1n),p),md(R(-2n*u,u*u+1n),p)]);V.push([1n,0n]);
+ const key=z=>z.join(",");
+ const E=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+ const Neg=(z)=>[m(-z[0],p),m(-z[1],p)];
+ const diff=new Map;
+ ok(new Set(V.map(key)).size===V.length,"all norm circle points have different values");
+ for(const a of V)for(const b of V)if(!E(a,b)){
+  ok(m(a[0]**2n+a[1]**2n,p)===1n&&m(b[0]**2n+b[1]**2n,p)===1n,"norm-one list");
+  const r=key([m(a[0]-b[0],p),m(a[1]-b[1],p)]);
+  if(!diff.has(r)) diff.set(r,[]);
+  diff.get(r).push([a,b]);circlePairs++;
+ }
+ for(const P of diff.values()){
+  ok(P.length<=2,"circle difference cross-fibre bound");
+  if(P.length===2)ok(E(P[1][0],Neg(P[0][1]))&&E(P[1][1],Neg(P[0][0])),"only antipodal reflected branch");
+ }
+}
+console.log("OK",JSON.stringify({rows:rows.length,check:checked,axisPrimeHits:hits,maxFibre:Math.max(...fibres.values()),actualHeads:maxxs.size,satChecks,circlePairs}));
