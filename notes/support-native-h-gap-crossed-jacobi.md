@@ -63,4 +63,33 @@ Putting the color and phase at the **same** \(p\), the identical Jacobi norm sti
 \]
 To beat the actual \(T/P\) baseline at this bank with a complete \(\sqrt P\) norm would require this moment to average power-below \(T/P^{3/2}\). This is not (4): one cannot multiply two separate divisor probabilities at the same old prime. The raw diagonal alone can be \(n^4\), so for \(P\sim n\) and small \(\delta\) the full-field norm bound would not suffice even with negligible non-diagonal fold counts. No signed lower matching (5)–(6), no such same-prime sparse upper, and no early short class supply is proved here.
 
+## 5. A single old prime and four actual roots do not give a subpower class menu
+
+Here is a true reference family for the **literal** word, not abstract residue assignments. Take pure cubes, fix the upper chords \((29,51)\) and \((21,49)\), and use the following two actual lower chords:
+\[
+                       (m+9,\ 2m+11),\qquad(m+1,\ 2m+9).
+\]
+Write \(\ell(m)=(m+9)^3-(2m+11)^3\) for the first lower score. The second differs from it by exactly \(126\), independent of \(m\). The upper chords are the two same choices at \(m=20\), so \(C=126\) is fixed and the true original exact common level is
+\[
+     t=\ell(20)-\ell(m)=7(m-20)(m^2+35m+769),\quad
+     H=-21(m+30),\quad Hks=-21(m+30)(m+2)(m+8).                \tag{7}
+\]
+These formulas follow immediately from \(j=-22,\ r=-28,\ k=-m-2,\ s=-m-8\); in particular the old denomination differences are both 6. The varying \(t\) is always the same exact integer on the two actual rows of its octet.
+
+Choose a sufficiently large prime \(p\) splitting the fixed irreducible quadratic \(D_0(m)=m^2+35m+769\), of discriminant \(-1851\), and use a root \(m_1\bmod p\) of \(D_0\), **not** the trivial clone class \(m=20\). Outside a fixed finite set of primes, all eight true raw residues are nonzero and pairwise distinct even up to signs, the upper and lower gaps and denominator differences are units, and \(C,Hks\) are units. Every possible raw equality or zero here is a nonzero constant or a rational linear equation in \(m\), so its integer resultant with \(D_0\) is nonzero. The same elementary check also makes the four unreversed \(\phi\) factors used by the actual full \(V\) nonzero and finite at \(p\), though \(V\) is not our operator. In the convention of the linked full-word note the following are the remainders \((\text{constant},\text{linear coefficient})\) modulo \(D_0\) of their \(N,D,\text{head-score difference}\):
+\[
+\begin{array}{c|rrr}
+ \text{actual chord pair} & N & D & \text{head-score difference}\\ \hline
+ \text{upper intershore}&(52626,0)&(-56226,0)&(-15128,0)\\
+ \text{lower intershore}&(-62370,-2100)&(66984,2250)&(17728,600)\\
+ \text{first vertical}&(121646,8309)&(26262,369)&(-17508,-246)\\
+ \text{second vertical}&(179144,9359)&(-23022,-531)&(15348,354)
+\end{array}
+\]
+All are nonzero polynomials of degree at most one, so the same fixed finite resultant removal suffices. No \(m\)-dependent restriction on \(p\) is needed thereafter.
+
+Now choose \(p\asymp N\) in this fixed splitting progression and choose \(m=m_1+p i,\ N\le i<2N\). This is available by the prime number theorem in a fixed progression (for instance, take sufficiently large \(p\equiv1\bmod 7404\)). All are genuine eight-private integer records with the **same four exposed upper roots and same actual old prime** \(p\mid t\), nonzero exact \(t\), no representative modulus-alias reuse among the eight raw positions, and living literal \(Hks\) and \(V\) as above. Their combined root palette has \(n\asymp N\), height \(M\asymp N^2\). The map \(m\mapsto[k:s]\) is injective; one actual global squareclass of the \(Hks\) in (7) contains only \(M^{o(1)}\) such directions by §1. Thus this single late-variable family has at least \(n^{1-o(1)}\) different global \(Hks\) squareclasses at the same fixed early upper data and old prime.
+
+This disproves an automatic subpower class menu from those admissible local facts alone. It is **not** a counterexample to the scalar conjecture, nor does it disprove an excess-specific \(n^{1+\delta-\epsilon}\)-menu theorem. The exact levels \(t\) vary in the family; it does not hold under the much stronger input of telling the decoder that particular *exact* \(t\). This makes explicit why allowing the actual old \(p\) to remain attached does not supply a common squareclass for the new receiver.
+
 [Regression](../experiments/check_support_native_h_gap_mellin.js) verifies the exact word identities on a genuine proper eight-root equal-level example and the complete operator for several actual primes, arbitrary additive frequencies and nonquadratic multiplicative modes.
