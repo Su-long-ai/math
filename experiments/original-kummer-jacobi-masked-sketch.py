@@ -80,3 +80,33 @@ for u in (-13,7,77,-35):
         v=4*abs(sf(u))
         assert sum(probe(a+m*j,u) for j in range(v) if gcd(a+m*j,2*abs(u))==1)==0
 print("unit and squareclass identities",checks,"signed real rectangle products",rectangles,"Walsh checks",spectrum)
+hist_checks=0
+for k in (0,2):
+    s,rows=get_roster(k); n=len(rows); B=[[1+((7*i+j)%3) if (2*i+j)%5 else 0 for j in range(n)] for i in range(n)]
+    vals16={(i,j):2*(y-x-2*s)*(x*(y-2*s)+s*s) for i,(_,x) in enumerate(rows) for j,(_,y) in enumerate(rows)}
+    for (i,j),z in vals16.items():
+        if not z:B[i][j]=0
+    for ds in ((9,25),(21,35),(15,77),(17,33)):
+        raw={(i,j):sum((1<<t)*(probe(d,z)<0) for t,d in enumerate(ds)) for (i,j),z in vals16.items() if z}
+        corr=[(raw.get((j,j),0)+j+2*raw.get((0,j),0))%4 for j in range(n)]
+        for colour in sorted({r[0][0]%2 for r in rows}):
+            js=[j for j in range(n) if rows[j][0][0]%2==colour]
+            lhs=rhs=0
+            for i in range(n):
+                g=[0]*4; mass=sum(B[i][j] for j in js)
+                for j in js:
+                    if B[i][j]:g[raw[i,j]^corr[j]]+=B[i][j]
+                # Conditional row mass, not a freely assigned level mass.
+                lhs+=4*sum(t*t for t in g)-mass*mass
+                perm=[(t*3+i)%4 for t in range(4)]
+                assert sum(abs(4*g[t]-mass) for t in range(4))==sum(abs(4*g[perm[t]]-mass) for t in range(4))
+            for j,h in product(js,repeat=2):
+                hists=[0]*4
+                for i in range(n):
+                    if B[i][j]*B[i][h]:
+                        ratio=vals16[i,j]*vals16[i,h]  # ratio has the same quadratic class as product
+                        t=sum((1<<l)*(probe(d,ratio)<0) for l,d in enumerate(ds))
+                        hists[t]+=B[i][j]*B[i][h]
+                rhs+=4*hists[corr[j]^corr[h]]-sum(hists)
+            assert lhs==rhs;hist_checks+=1
+print("conditional original five-input histogram identities",hist_checks)
