@@ -69,3 +69,36 @@ At each p the bracket in (2) is precisely \(p^{-1}\sum_{\xi\bmod p,\ p\nmid \xi}
 The conclusion pays the original two-calibration marked quantity in the correct bank normalization; it is not a receiver for an individual mighty prime or an upper in disguise. In particular \(\|\chi_p(F_{t_2})\|\ll p^{3/4}\) was used only with its explicit compensating \(1/p\). No bound for \(e_p(\xi K_1)\chi_p(K_2)\) of matching **bank-summed** scale, uniform over these actual unary inputs, is asserted. A fixed-prime pointwise saving by itself can be much weaker than needed once the fresh bank is summed. Likewise a prime-square filtered version would introduce a real \(1/p\) loss and remove part of the complete reference; it is not the intrinsic off-diagonal variance sought elsewhere.
 
 [Regression](https://github.com/Su-long-ai/math/blob/fea040e53c607e1d734b1a3205062e2b9b4df75c/experiments/support-cm-translation-gauge-nonprincipal-bank.js): 174 native cycles, including 16 frustrated ones, 932 paths, 34,326 nonexceptional native quadratic row Gram pairs, and 371,200 exact literal Haar blocks on actual cubic rosters (63,936 branch incidences with eight distinct physical roots). The asymptotic lower is from the same positive source and the explicit principal budget above, not from this finite census.
+
+## 5. The same result with the whole superlinear R1 conductor and all local frequencies primitive
+
+One can retain the **entire named long product** on each original marked edge. Choose the original R1 bank with exactly \(k\) factors and upper size \(R\le n^\rho\), where
+$$
+ 1+\delta-\eta < \rho < 1+\delta,\qquad
+ \beta<1+\delta-\rho+\epsilon/4.                            \tag{5}
+$$
+This is an available range: select its fixed logarithmic windows inside the displayed interval in the original positive supplier, and choose the early positive \(\beta\) small enough. The bank factors are still between \(n^\epsilon\) and \(n^{\xi_0}\), with fixed \(\epsilon>0,k\). This does not enlarge the actual R1 event or pay for enumerating changed long names outside the existing positive attachment. Write \(\mathcal R\) for this bank restricted to factors in \(\mathcal P^\circ\). For each R use the product of the **same separately chosen** masks and gauges at its constituent p. In the sum over R replace the local character and bracket in (2) by
+$$
+ \chi_R(K_2)=\prod_{p\mid R}\chi_p(K_2),\qquad
+ \prod_{p\mid R}\left({\bf1}_{p\mid K_1}-\frac1p\right)
+   =\frac1R\sum_{\substack{\xi\bmod R\\(\xi,R)=1}}e_R(\xi K_1). \tag{6}
+$$
+There is a true primitive multiplicative character here: each local quadratic is nonprincipal, and R is squarefree. The additive character likewise has conductor exactly R in every surviving mode. The normalization is \(1/R\), not \(1/\varphi(R)\).
+
+The full-branch term \(D=R\) of the expansion on the left of (6) has expectation \(\gg B\). Indeed each marked edge has its original R1 label in this bank. Across its fixed k factors, the local color success events and gauge choices are independent, so its positive contribution in expectation is at least \(4^{-k}\prod_{p\mid R}(1-2/d_p)\) times its original weight. All additional full-branch edges also have nonnegative expected contribution, with zeros contributing zero at the corresponding character.
+
+For a proper term \(D\mid R,D<R\), put \(U=R/D\). Its coefficient is \(\pm1/U\), and its matrix on the complete CRT abscissae is exactly the tensor of the literal other-numerator quadratic matrix at \(p\mid U\) and the degree-two translate-edge matrix with this character at \(p\mid D\). The latter has norm at most two after restricting to the live twist and deleting coincident residues: this is ordinary bounded graph degree, regardless of its signs. For the former use (3). Therefore the full tensor norm after the \(1/U\) factor is \(O_k(U^{-1/4})\). Unary masks and gauges can restrict or rotate the two input vectors, not increase this bound. In particular there is no application of a product bound to a Hadamard product on the *same* modulus.
+
+The folded \(\ell^2\) mass for each R has the same original coefficientwise description as for p, with \(R\mid N_E-N_F\). Exact equal \(N\) costs \(\ll LW\) per R; a nonzero difference can contain at most \(O_{C,\epsilon,k}(1)\) entire R labels because all prime factors of R exceed \(n^\epsilon\). There are \(\ll n^\rho\) integers in the bank and \(U\ge n^\epsilon\) for each proper term. Summing over R, levels, and the at most \(2^k-1\) proper patterns therefore costs at most
+$$
+           O_k\big(n^{-\epsilon/4}(LW n^\rho+G)\big)=o(B) \tag{7}
+$$
+at a fixed power rate, by (5) and the original early-key budgets. This bound is deterministic for every gauge/color choice. Taking the expectation and fixing the colors/gauges gives a real both-primitive bank sum \(\gg B\) in the full original Cartesian early-key squares, with no marked edge mask reinstated in the signed sum.
+
+One common integer additive frequency still works: average \(\xi\) on a polynomial interval of length \(H\) with the indicator \((\xi,R)=1\). The total error against the complete residue averages (6) is \(O(G n^{2\rho}/H)\), so choose \(H\) with a fixed sufficiently large exponent and take real parts. This is an averaging argument, not simultaneous exact CRT programming at all primes in the bank.
+
+The lower is now at the actual **superlinear** compound R1 conductor (despite each local p being a small power) and both phases are literal. The remaining issue is a matching upper for the full mixed family on these exact weights and changing whole R names. The very modest tensor powers used in (7) only control the proper-factor subtractions, where there is also an explicit \(1/U\); they do not prove that mixed upper.
+
+[Composite regression](https://github.com/Su-long-ai/math/blob/77823348f7bf1af433254bb2c8c22e44e3b38fed/experiments/support-cm-translation-gauge-nonprincipal-bank.js) adds 64 genuine two-prime packets of physically private Mahler octets (valuation one for \(K_1\), \(K_2\) a unit at both), with exact inclusion–exclusion on the true source/target products. It confirms the complete primitive CRT Haar identity on the literal numerator. It supplies no asymptotic excess.
+
+**Optional characters.** In Sections 2–5, at any given p one may also prescribe any nonprincipal multiplicative character in advance, and redo the gauges for that prescription. A path can be fit with unit complex gauges using \(g_y=\overline{\sigma_{xy}g_x}\) on each edge. In every cycle, cut a uniformly random edge regardless of phase consistency. All other edges then have real aligned phase \(+1\), so (1) remains valid using real parts. The Gram argument for a nonprincipal character uses the ratio of distinct row polynomials; disjoint simple zeros or poles make it not a power of the character's order, with the same uniform Weil constant. The principal budgets and tensor balances are unchanged. This is not a choice of one gauge simultaneously fitting all characters.
