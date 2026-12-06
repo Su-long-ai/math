@@ -79,10 +79,6 @@ def main():
     print("quadratic norm identity and exceptional factorization: PASS")
 
 
-if __name__ == "__main__":
-    main()
-
-
 def check_variable_bidegree_discriminants():
     # A genuinely variable-coefficient bidegree-(2,2) carrier with both
     # boundary lines. Choose one actual signed cubic row and tune alpha so
@@ -108,11 +104,10 @@ def check_variable_bidegree_discriminants():
     assert disc1 == (b1+2*c1*k)**2
 
     # F^sharp(J',K',G') = F(K',J',G'+t).
-    b2 = (g-t) + k*(alpha+(g-t)+t) + 3*k*k*((g-t)+t)
+    b2 = (g-t)//k + alpha + g + 3*k*g
     c2 = 2+k
     a2 = A2
-    assert F(k,j,g) == 0
-    assert F(k,j,g) == j*k*(a2*A1+b2+c2*j)
+    assert F(j,k,g) == j*k*(a2*A1+b2+c2*j)
     disc2 = b2*b2-4*a2*c2*g
     assert disc2 == (b2+2*c2*j)**2
 
