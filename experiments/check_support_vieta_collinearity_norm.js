@@ -207,3 +207,27 @@ for(let i=1n;i<=5000n;i++){
  if(norm([P,Q]))tests++;
 }
 console.log("PASS exact collinearity factor/divisor checks",tests,"actual joint p=47 menu",cand.length,"true alternatives reflected lambda 14/34; high-prime jet alone does not give Psi");
+
+function generalPsi(P,Q,kappa){
+ const [[x,y],[X,Y]]=[P,Q],A=norm([P,Q]);if(!A)return false;
+ const u=x-X,v=y-Y,g=gcd(u,v),H=(u+v)/g,W0=(u/g)**3n+(v/g)**3n;
+ if(!H)return false;
+ const T0=f(x,y)-f(X,Y),T=T0+kappa*(u+v),b=f(X,Y)+kappa*(X+Y);
+ if(!T)return false;
+ const c=A.a,d=A.d,C=c*c-c*d+d*d,n=9n*b*d*C+T*(c+d)**3n,D=d**3n,J=gcd(n,D),U=n/J,V=D/J;
+ check((V*T)%d===0n&&(U*U+27n*V*V*T*T)%C===0n,"true general rational Psi fixed-lag numerator");
+ check(T%g===0n&&(3n*d*T/g)%H===0n&&(3n*d*T0/g)%W0===0n,"true general H first, then homogeneous primitive W norm denominator");
+ for(let q=2n;q*q<=d;q++){if(d%q!==0n)continue;let prime=true;for(let j=2n;j*j<=q;j++)if(q%j===0n)prime=false;if(prime&&d%q===0n&&val(d,q)>val(T,q))check(val(V,q)===3*val(d,q)-val(T,q),"true general support forecast");}
+ return {T,b,T0,H,V,U,n,D,c,d,lambdaN:c,lambdaD:d,W:W0*g**3n};
+}
+let general=0;
+for(let i=1n;i<=1400n;i++){
+ const P=[1n+i*13n%121n,1n+i*71n%97n],Q=[1n+i*i*31n%109n,1n+i*i*23n%113n];
+ if(generalPsi(P,Q,7n))general++;
+}
+const d7=generalPsi([2n,38n],[1n,56n],7n),q7=17n;
+check(d7.T===-120856n&&d7.T0===-120737n&&d7.H===-17n&&val(d7.V,q7)===3,"true general κ7 directional prime in raw λ and Ψ denominators");
+const numUnit=d7.n*d7.d**3n,denUnit=d7.D*d7.T*d7.c**3n;
+const en=val(numUnit,q7),ed=val(denUnit,q7);
+check(en===ed&&mod((numUnit-denUnit)/q7**BigInt(ed),q7)===0n,"literal full Psi/tλ³ has its actual q-unit equal 1");
+console.log("PASS",general,"general full-lag Ψ norm/cancellation checks, actual κ7 split-vs-ramified q17");
