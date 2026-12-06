@@ -69,12 +69,12 @@ Here is a true reference family for the **literal** word, not abstract residue a
 \[
                        (m+9,\ 2m+11),\qquad(m+1,\ 2m+9).
 \]
-Write \(\ell(m)=(m+9)^3-(2m+11)^3\) for the first lower score. The second differs from it by exactly \(126\), independent of \(m\). The upper chords are the two same choices at \(m=20\), so \(C=126\) is fixed and the true original exact common level is
+Write \(\ell(m)=(m+9)^3-(2m+11)^3\) for the first lower score. The first minus the second equals \(126\), independent of \(m\). The upper chords are the two same choices at \(m=20\), so \(C=126\) is fixed and the true original exact common level is
 \[
      t=\ell(20)-\ell(m)=7(m-20)(m^2+35m+769),\quad
      H=-21(m+30),\quad Hks=-21(m+30)(m+2)(m+8).                \tag{7}
 \]
-These formulas follow immediately from \(j=-22,\ r=-28,\ k=-m-2,\ s=-m-8\); in particular the old denomination differences are both 6. The varying \(t\) is always the same exact integer on the two actual rows of its octet.
+These formulas follow immediately from \(j=-22,\ r=-28,\ k=-m-2,\ s=-m-8\); in particular the old denominator differences are both 6. The varying \(t\) is always the same exact integer on the two actual rows of its octet.
 
 Choose a sufficiently large prime \(p\) splitting the fixed irreducible quadratic \(D_0(m)=m^2+35m+769\), of discriminant \(-1851\), and use a root \(m_1\bmod p\) of \(D_0\), **not** the trivial clone class \(m=20\). Outside a fixed finite set of primes, all eight true raw residues are nonzero and pairwise distinct even up to signs, the upper and lower gaps and denominator differences are units, and \(C,Hks\) are units. Every possible raw equality or zero here is a nonzero constant or a rational linear equation in \(m\), so its integer resultant with \(D_0\) is nonzero. The same elementary check also makes the four unreversed \(\phi\) factors used by the actual full \(V\) nonzero and finite at \(p\), though \(V\) is not our operator. In the convention of the linked full-word note the following are the remainders \((\text{constant},\text{linear coefficient})\) modulo \(D_0\) of their \(N,D,\text{head-score difference}\):
 \[
