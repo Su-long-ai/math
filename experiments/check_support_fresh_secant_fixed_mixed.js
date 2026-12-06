@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+function run(log) {
+ const p=23n, P=23, f=x=>x**3n, m=x=>Number((x%p+p)%p), insist=(x,s)=>{if(!x)throw Error(s)};
+ const E0=[57n,415n,519n,186n],F0=[379n,162n,634n,2n],A=[...E0,...F0],H=[A[0],A[2],A[4],A[6]],T=[A[1],A[3],A[5],A[7]];
+ const t=([x,y,u,v])=>f(x)-f(y)-f(u)+f(v), d=(E,F)=>f(E[0])+f(E[3])-f(F[0])-f(F[3]);
+ const q=(a,b)=>a*a+a*b+b*b;
+ function inv(a){a=(a%P+P)%P;for(let i=1;i<P;i++)if(i*a%P===1)return i;throw Error("nonunit");}
+ function frac(a,b=1n){if(!b||!a)throw Error("zero rational value");if(b<0n){a=-a;b=-b;}let u=a<0n?-a:a,v=b;while(v)[u,v]=[v,u%v];return[a/u,b/u];}
+ const mul=(a,b)=>frac(a[0]*b[0],a[1]*b[1]),div=(a,b)=>frac(a[0]*b[1],a[1]*b[0]);
+ function ord(a){if(!a)throw Error("zero valuation");let j=0;while(a%p===0n){a/=p;j++;}return j;}
+ const red=a=>m(a[0])*inv(m(a[1]))%P, ac=a=>red([a[0]/p**BigInt(ord(a[0])),a[1]/p**BigInt(ord(a[1]))]);
+ function leg(a){let k=1;for(let j=0;j<(P-1)/2;j++)k=k*a%P;return k===1?1:k===P-1?-1:0;}
+ function phi(x,y,u,v){return frac((f(u)-f(x))*((x-y)*q(u,v)-(u-v)*q(x,y)),(u-x)*q(v,y)-(v-y)*q(u,x));}
+ function words(E,F){let V=frac(1n);
+   const X=([a,b,c])=>(c?[F[0],F[2],F[1],F[3]]:E)[a+2*b], S=z=>f(X(z));
+   const face=(a,b,c,h)=>{let w=(u,v)=>{let z=[];z[a]=u;z[b]=v;z[c]=h;return X(z)};return phi(w(0,0),w(1,0),w(0,1),w(1,1));};
+   for(const[a,b,c]of [[0,1,2],[1,2,0],[2,0,1]])V=mul(V,div(mul(face(a,c,b,0),face(a,c,b,1)),mul(face(a,b,c,0),face(a,b,c,1))));
+   const J=(S([1,1,0])-S([1,0,0]))*(S([1,1,0])-S([0,1,0]))*(S([1,0,1])-S([0,0,1]))*(S([0,1,1])-S([0,0,1]));
+   return div(V,frac(J));
+ }
+ function data(E,F){const[x,y,u,v]=E,[X,Y,U,V]=F,a=X-x,b=U-y,j=x-y,k=u-v,r=X-U,s=Y-V,g=f(x)-f(y),G=f(X)-f(U);
+   return {a,b,j,k,r,s,g,G,h:j-k-r+s,A0:3n*x*x,R:frac(a*q(U,y)-b*q(X,x),a*b),HH:frac((g-G)*(j*k-r*s),(j-r)*(k-s))};}
+ function live(E,F){const a=F[0]-E[0];return t(E)===t(F)&&m(t(E))&&d(E,F)!==0n&&!m(d(E,F))&&a!==0n&&ord(a)===1
+   &&new Set([...E,...F]).size===8&&[E,F].every(row=>new Set(row.map(x=>m(f(x)))).size===4);}
+ for(const x of H)insist([m(x),m(3n*f(x))].every(a=>11<=a&&a<15),"genuine head screen"); 
+ for(const x of T)insist([m(x),m(3n*f(x))].every(a=>a<4),"genuine tail screen");
+ insist(live(E0,F0),"literal fresh p fixture and all early source score differences units");
+ let Z=data(E0,F0),lam=m(Z.g-Z.G)*inv(m(Z.j-Z.r))%P,c=m(Z.a/p),groups=new Map(),out=[],G=[];
+ for(const x of H)for(const y of T)for(const u of H)for(const v of T){let row=[x,y,u,v],l=t(row);if(!groups.has(l))groups.set(l,[]);groups.get(l).push(row);}
+ for(const group of groups.values())for(const E of group)for(const F of group){
+   if(!live(E,F))continue;let z,X;
+   try{z=data(E,F);X=words(E,F);}catch{continue;}
+   insist(leg(ac(X))===-1,"full true six-face normalized compound");
+   insist(!m(z.a)&&m(z.b)&&m(z.A0)&&ord(z.R[1])-ord(z.R[0])===1,"true reduced secant pole");
+   let digit=m(z.a/p), C=m(z.A0), ang=ac(z.R), h=m(z.h), v=m(z.g-z.G-BigInt(lam)*(z.j-z.r));
+   insist(digit===m(F[0]/p-E[0]/p)&&ang===(P-C*inv(digit)%P)%P,"true angular and digit formulas");
+   let phi=(red(z.HH)-lam*m(z.k+z.r)+ang+C*inv(c)+2*P*P)%P, D=(digit-c+P)%P;out.push([phi,h,v,D]);
+   if(!h&&!v){insist((red(z.HH)-lam*m(z.k+z.r))%P===0,"true projected horizontal");G.push([C,digit,ang]);}
+ }
+ let proj=0, sum=0;
+ for(const [phi,h,k,l] of out)if(!h&&!k&&!l){insist(!phi,"constant projected phase");proj++;}
+ insist(proj>0,"nonempty projected original law");
+ const cos=x=>Math.cos(2*Math.PI*x/P);
+ for(let A=0;A<P;A++)for(let B=0;B<P;B++)for(let C=0;C<P;C++)for(const [phi,h,k,l]of out)sum+=cos(phi+A*h+B*k+C*l)/P**3;
+ insist(Math.abs(sum-proj)<1e-8,"unbinned original Fourier identity");
+ let centered=0,direct=0;
+ for(const [d,z,w]of G){direct+=(P+cos(w))/P**2;for(let c=1;c<P;c++)for(let k=1;k<P;k++)centered+=cos(w+d*inv(c)+k*(z-c))/P**2;}
+ insist(centered>0&&Math.abs(centered-direct)<1e-8,"principal-deleted average");
+ log("PASS p=23, exact unit t="+t(E0)+", true alternate d="+d(E0,F0)+", live pairs="+out.length+", lambda,digit="+lam+","+c);
+ log("Full Fourier average "+sum+" for "+proj+" projected true pairs; principal-deleted average "+centered+" agrees with "+direct);
+}
+run(console.log);
