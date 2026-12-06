@@ -9,6 +9,9 @@ def K(x,y,t):return (x-y)**2*t*t-2*(x+y)*(x*y-1)*t+(x*y+1)**2
 Z=lambda x:x*(x+1)/(x-1)
 def L(u,v,t):return (u-v)**2*t*t-2*((u+v)*(u*v+1)-12*u*v)*t+(u*v-1)**2
 assert S.factor(L(Z(x),Z(y),6)*(x-1)**2*(y-1)**2-K(x,y,2)*K(x,y,3))==0
+z,w=S.symbols("z w"); Bt=L(z,w,S.Rational(1225,24)); Px=L(z,w,6)
+H=lambda v:L(v,v,6)
+assert S.cancel((1081*H(z)*H(w)*Bt-576*(z-w)**2*Bt**2)/Px).is_polynomial(z,w)
 def hom(x,y,t):
  a,b=x;c,d=y
  return (a*d-b*c)**2*t*t-2*(a*d+b*c)*(a*c-b*d)*t+(a*c+b*d)**2
