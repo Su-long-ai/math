@@ -61,3 +61,21 @@ For fixed legitimate \(p,s,\mathrm{type}\) and primitive coefficients, (2) on (3
 This source and upper are now for one actual same-prime-power native integer on the same readout, including valuation normalization. They do **not** remove the relative local Haar scale \(p^{-m}\) on the weighted bound, and the mod-\(p^m\) occurrence of the unary forecast (1) is not an exact global equality of signed squareclasses. No unrestricted theorem follows.
 
 [Regression](../experiments/check_support_old_native_ac_primitive_mask.py) checks actual \(p\mid s\) nonpure eight-distinct records in all five valuation types, all three \(c\)'s and both surviving Ramanujan branches after the genuine Hessian mask.
+
+## 4. A native two-numerator quotient reaches the half-depth scale at even \(m\)
+
+There is a stronger **different** operator on the same old valuation bins. It reaches the scale of the completed norm on flat actual residue weights but still agrees with its quadratic field-law benchmark. Keep the original \(X,Y\) from §1, write \(x=x_\star+p^uX,\ y=x_\star+p^uY\), and use \(s=p^d S\). Let \(F=A_0/p^\nu\), \(D=(X-Y)^2\), and \(\rho=d+2u-\nu\ge0\). The true native identity \(A_1=A_0-s(x-y)^2\) gives
+\[
+                         R_*=\frac{A_1}{A_0}
+                             =1-p^\rho S D/F .
+\tag{4}
+\]
+The case \(\rho=0\) is the regular equal-valuation bin. Measure the genuine ratio (4) with **fixed primitive** \(\chi_{1,p,m+\rho}\) and \(D\) with an additive unit coefficient \(\lambda\bmod p^m\), \(m=2r\). Keep \(F\) and \(F-p^\rho SD\) units. Locally the primitive angular phase has effective logarithmic function \(h=p^{-\rho}\log R_*\), using its true base value on each residue pair when \(\rho=0\). Retain the low-digit unit mixed-Hessian chart
+\[
+                      -2\lambda+(p-1)h_{XY}\not\equiv0\bmod p .
+\]
+Its defining expression is linear in \(\lambda\) with coefficient \(-2\), so at most one unit parameter is lost on each fixed actual low pair.
+
+Cauchy on the same true row roster gives \(Y=X\bmod p^r\) with at least \(B_{p,s,\mathrm{type}}^2/p^r\) original mass. On these hits \(D\equiv0\bmod p^m\), the companion ratio is \(1\bmod p^{m+\rho}\), both native units are live, and both phases equal \(+1\). On all other pairs the \(\lambda\) upper-digit average is zero: the gate is at the low digit and a square cannot have the odd valuation \(m-1\). Thus a common global integer \(\lambda\) gives real signed lower \(\gg W_{\mathrm{old}}/P^r\), after selecting it from a sufficiently large fixed-polynomial interval. This again is an average on the unbinned true positive product, not a retained high-digit equality mask. Exact \(x=y\) records alone are \(Ln^4\) by the old true decoder and cannot supply this lower at the indicated scales.
+
+The same one-dimensional digital Fourier proof gives completed norm \(O(p^r)\) for this mixed chart. For \(\rho\ge1\) the derivatives of \(p^{-\rho}\log R_*\) are bounded-degree rational functions with integral coefficients on the unit chart (the known \(p^\rho\) factor cancels); for \(\rho=0\) use the ordinary local logarithm of the unit ratio. The conductor \(p^{m+\rho}\) contributes only the effective \(p^m\) phase, with its actual content rather than a surrogate variable. The mask does not affect the bounded regular gradient fibres. Thus this *two-native-numerator quotient* lower is at the same flat-weight scale \(W_{\mathrm{old}}/P^{m/2}\) as the completed upper, unlike the linear lower in §2. It is also exactly the order of the genuine uniform local benchmark \(\Pr(Y=X\bmod p^r)=p^{-r}\), so this amplitude gain is not a contradiction or a globally factored squareclass.
