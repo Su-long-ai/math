@@ -55,6 +55,7 @@ for(const F of fixtures){
  ok(U[0]%p===0n&&N(X[0],X[2],k)%p!==0n&&red(H,p)!==0n&&red(V,p)!==0n,"actual new crossing pole");
  const iR=div(mul(U,W),mul(H,V));
  ok(iR[0]%gcd(...iR)===0n&&abs(iR[0]/gcd(...iR))%(p*R**2n)===0n,"reduced denominator really keeps pR²");
+ ok(abs(iR[1]/gcd(...iR))%(h[0]*h[1])===0n,"reduced numerator really keeps both horizontal poles");
  den++;
  const zs=[];
  for(let i=0;i<r0.length;i++){
@@ -85,4 +86,4 @@ for(let H=1;H<=100;H++)for(let m=1;m<=400;m++){
  ok((r===0?b:b+1)<=H&&e*2>=m*Math.min(m,H),"balanced partition recovers baseline");capChecks++;
 }
 ok(count===12&&unequal>=6&&complex>10,"nonpure, unequal-depth, complex both-active coverage");
-console.log("PASS "+den+" true pR² reduced denominators, "+count+" angular digits ("+unequal+" unequal depth), "+complex+" complex both-active test values, "+capChecks+" block caps");
+console.log("PASS "+den+" true pR² denominators and h1h2 numerators, "+count+" angular digits ("+unequal+" unequal depth), "+complex+" complex both-active test values, "+capChecks+" block caps");
