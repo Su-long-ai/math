@@ -171,3 +171,36 @@ let Q0=null,ord=0;
 do{Q0=ad(Q0,aa[0]);++ord;}while(Q0&&ord<7693);
 check(ord===2564,"fixed fresh common point order");
 console.log("PASS full F_q^2 cartesian cube-root orbit: all positively oriented 128-multiple sets disjoint from their negatives; common order "+ord);
+
+// A finite *rank* certificate, stronger than a search through bounded multiples.
+const ell=641;
+check((Number(q)+1)===12*ell&&ell%3===2,"inert auxiliary torsion factor");
+for(let a=2;a*a<=ell;a++)check(ell%a!==0,"prime torsion factor");
+function mul(A,j){let B=null;while(j){if(j&1)B=ad(B,A);A=ad(A,A);j>>=1;}return B;}
+const base=mul(aa[0],12),log=new Map();let zz=null;
+for(let i=0;i<ell;i++){log.set(key(zz),i);zz=ad(zz,base);}
+check(zz===null&&log.size===ell,"genuine cyclic Fq auxiliary basis");
+const get=L=>vpt(L,q,q).map(([x,y])=>log.get(key(mul([c(x),c(y)],12))));
+const e0=get(E),f0=get(F0);
+check(String(e0)==="559,217,507"&&String(f0)==="322,21,299","exact finite coefficients of actual score summands");
+function vcoords([A,B,C]){
+ const out=[];
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)for(let k=0;k<3;k++){
+  const v=[0,0];
+  for(const [d,w] of [[i,A],[j,B],[k,C]]){
+   if(d===0)v[0]+=w;if(d===1)v[1]+=w;if(d===2){v[0]-=w;v[1]-=w;}
+  }
+  out.push(v.map(x=>((x%ell)+ell)%ell));
+ }
+ return out;
+}
+const Evec=vcoords(e0),Fvec=vcoords(f0);
+const dep=(a,b)=>(a[0]*b[1]-a[1]*b[0])%ell===0;
+for(const list of [Evec,Fvec]){
+ check(list.every(x=>x[0]||x[1]),"no singleton orbit torsion residue");
+ for(let a=0;a<27;a++)for(let b=a+1;b<27;b++)check(!dep(list[a],list[b]),"same-shore projective orbits distinct");
+}
+const coinc=[];
+for(let a=0;a<27;a++)for(let b=0;b<27;b++)if(dep(Evec[a],Fvec[b]))coinc.push([a,b]);
+check(String(coinc)==="0,0,13,13,26,26","cross-shore exact rank exceptions = common rotations only");
+console.log("PASS all 54 cartesian orbit residues nonzero; 3 sole cross- and 0 same-shore F641 rank exceptions");
