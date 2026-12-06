@@ -40,3 +40,19 @@ const p1=47n, J=17n, F=29n, prod=(J**3n-F)*inv(3n*J,p1)%p1;
 const roots=[];for(let x=0n;x<p1;x++){const y=(J-x+p1)%p1;if(((x*y-prod)%p1+p1)%p1===0n)roots.push([x,y]);}
 ok(roots.length<=2&&roots.every(([x,y])=>(f([x,y])-F)%p1===0n),"bounded native unordered cell");
 console.log("PASS actual two inert cross directions",String(first),String(second),"t",String(original),"new lag",String(h),"valuation matrix",JSON.stringify(valuations),"zero and nonzero bin gates");
+
+const Ak=[2n,38n],Bk=[14n,34n],Ck=[1n,56n],Dk=[24n,53n],kap=7n,pK=17n;
+const gk=([x,y])=>f([x,y])+kap*(x+y);
+const oldK=gk(Ak)-gk(Bk),crossK=gk(Ak)-gk(Ck);
+ok(oldK===12776n&&oldK===gk(Ck)-gk(Dk)&&crossK===-120856n&&crossK===gk(Bk)-gk(Dk),"actual nonpure full scalar");
+const hA=f(Ak)-f(Ck),hB=f(Bk)-f(Dk);
+ok(hA!==hB&&hA===-120737n&&hB===-120653n,"the homogeneous cross lags must not be substituted for full equality");
+const [xk,yk]=Ak,[Xk,Yk]=Ck,uk=xk-Xk,vk=yk-Yk,Hk=uk+vk,Wk=uk**3n+vk**3n;
+const Nk=Wk-3n*((xk+Xk)*uk*uk+(yk+Yk)*vk*vk),Mk=2n*Wk;
+const Sk=f(Ck)*Mk+Nk*hA,Tk=gk(Ck)*Mk+Nk*crossK,Lk=(Xk+Yk)*Mk+Nk*Hk;
+ok(pK%3n===2n&&Hk===-17n&&crossK%pK!==0n&&[Ak,Bk,Ck,Dk].every(A=>f(A)%pK!==0n&&gk(A)%pK!==0n),"true inert general cubic tag");
+ok(va(Sk,pK)-va(Mk,pK)===-1&&va(Tk,pK)-va(Mk,pK)===-1&&Tk===Sk+kap*Lk,"both homogeneous companion and actual full Vieta scores pole");
+for(const [i,p] of [[0,5n],[1,73n],[2,13n],[3,2113n]]){
+ const ss=[Ak,Bk,Ck,Dk].map(f);ok(va(ss[i],p)===1&&ss.every((s,j)=>j===i||s%p!==0n),"actual independent homogeneous endpoint classes in general cubic fixture");
+}
+console.log("PASS actual kappa=7, cross full lag",String(crossK),"different homogeneous lags",String(hA),String(hB),"private q",String(pK));
