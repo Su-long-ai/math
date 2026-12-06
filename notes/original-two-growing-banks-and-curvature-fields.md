@@ -46,6 +46,34 @@ There is an old group and a new conductor and a **single genuine old source E** 
 
 On this exact \(E,D_0,t,D_1,G\) the four-root receiver of §1 gives at least \(n^{\theta-o(1)}\) distinct \(J_P(Z)\). Their span in the global squareclass group has rank at least \((\theta-o(1))\log_2 n\). A basis can be taken from the actual records. Every one of these independent rational squareclasses is simultaneously split at every one of the actual growing set of primes of \(G\); the reverse fields of the same individual records are also split there. It would be false to infer independence of the reverse fields or a large-sieve contradiction from that fact. Globally, an arbitrarily supplied per-old-source menu of at most \(n^{1+\delta-\epsilon}\) classes captures at most \(Ln^{5+\delta-\epsilon}\) original records since each full old source costs four raw roots. The statement also applies to a menu of allowed squarefree parts outside a pre-specified source-dependent polynomial-height forbidden integer, at subpower divisor cost for the inside support. The hypothesis on a small *supplied* menu is essential.
 
+## 4. A five-root global payment improves the good product and avoids arbitrary early transverse tests
+
+There is a stronger *global* version of §2: for every fixed \(\epsilon>0\) we may insist on
+\[
+                         G \ge n^{\gamma+\delta-\epsilon-o(1)}
+\]
+on the same total original \(T/L\)-scale stock. If \(\gamma+\delta>1\), this can make the actual pole-and-split subproduct itself superlinear (not asserted for small excess). Moreover \(G\) can avoid the vanishing of **every** test in the following pre-specified menu, at **every** prime in \(G\).
+
+For each four-root old source \(E\), choose at most \(J=\exp(o(\sqrt{\log n}))\) rational integer-coefficient tests \(F_i(X,Y)\), of bounded degree and uniform polynomial height, before the new conductor is known. Rational coefficients are allowed after clearing denominators, with exceptional primes included among bad primes by their polynomial-height integer factors. Require each test to be genuinely transverse in the elementary sense of not containing the whole characteristic-zero curvature conic
+\[
+             C_E(X,Y)=(y-x)(Q(X,Y)+\kappa)-(Q(x,y)+\kappa)(Y-X).
+\]
+This is a nondegenerate conic in characteristic zero since \(C_P>0\). Add the two original bad tests from §2 to this list. The determinant test is nonzero on this conic (it vanishes on a line). The alternate numerator is also not a multiple of the conic, by the explicit nonzero-in-\(X\) resultant in §2. Equivalently, on this conic it is a product of three linear forms: the full integer identity is
+\[
+                N_*+D_*=\big[(Y-X)-(y-x)\big](x-Y)(X-y).
+\]
+The latter equality needs no modular reduction; expansion with the actual definitions cancels the \(\kappa\)-terms.
+
+Set \(A_{E,i}(X)=\mathrm{Res}_Y(C_E,F_i)\ne0\); allow the constant-in-\(Y\) convention and any necessary coefficient denominators. These are bounded-degree polynomials of uniform polynomial height. If some \(A_{E,i}(X)=0\) as an integer for the actual fifth root \(X\), there are \(O(J)\) such \(X\) for each \(E\); give \(Y\) freely, then old t completes the remaining true lower chord at \(L\). The total is \(Ln^5\) physical rows. Otherwise a bad prime divides one of these nonzero integers, or a named denominator. For fixed \(E,X\), their union has \(O_C((J+1)\sqrt{\log n})\) possible bank primes, by size. Hence the number of possible products \(R_b\) of at most \(k_1\) bad primes at this true five-root prefix is at most
+\[
+            \big(1+O((J+1)\sqrt{\log n})\big)^{k_1}=n^{o(1)}.
+\]
+This counts possibilities of the bad part **without** giving \(D_1\) to the decoder. A different forecast selected after \(D_1\) is not supported by this argument.
+
+If the entire bad part has \(R_b\ge n^{1-\delta+\epsilon}\), give this one of the subpower names at the five-root prefix. At each \(p\mid R_b\), the true curvature equation is monic in \(Y\) after dividing by the early screened unit \(y-x\), hence allows at most \(2^{\omega(R_b)}=L\) CRT residues for \(Y\). In each such occupied residue the number of eligible original \(Y\)'s is at most \(L(1+n/R_b)\); this remains valid with unknown \(D_1\): eligibility at *any* \(D_1\) requires a bound against the **whole** original \(A\) at this subproduct, not just its individual \(D_1\)-masked roster. Complete at t. The global physical exposure bound here is \(Ln^5(1+n^{\delta-\epsilon})\), power-small relative to \(T/L\) (take \(0<\epsilon<\delta\)). Actual \(D_0,D_1\) attachments on nonzero exact \(t,D_*\) cost only \(L\), so the bound is valid *in* the earlier aggregate. All remaining records have good part \(D_1/R_b\) at the claimed scale, simultaneously avoiding the entire chosen menu. The global-rank extraction in §3 consequently works with this larger shared product as well.
+
+This payment prices failed local tests, **not** the successful prime vector. In particular no assertion about the conditional distribution of a specific successful prime, or the angular **value** of a nonvanishing test, follows.
+
 **Still missing.** Each whole conductor is a true divisor, but of a different four-root expression. Their joint name price at five true roots is outstanding. The local split conditions shared by the high-rank family carry one bit per prime and need not forbid a high-dimensional global family. Neither splitting nor reconstruction given a field name gives an unrestricted count of all names. No main proof or new unshifted same-word conductor of product \(D_0D_1\) is claimed.
 
 [Regression](https://github.com/Su-long-ai/math/blob/a1b371581f2271ef653dd55f5505f0edd9681a59/experiments/original-genuine-curvature-fields.py): 42,760 live local Gram/Legendre checks, 51,858 exact signed Pell models, and one common private octet carrying old \(D_0=39097\) and distinct fresh live factors \(757,5693,21119953\). Finite test values do not exhibit a fixed-power asymptotic excess.
