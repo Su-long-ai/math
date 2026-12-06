@@ -159,3 +159,25 @@ In particular distinct whole rows can share the **actual physical root** \(x\). 
 Its sign is no longer a PSD consequence, and the correction from the inverse-digit oscillation must still be controlled. Thus unequal whole row indices are **not** enough to clear the genuine raw-repeat baseline.
 
 Also if the null is instead conditioned on the **observed nonzero pole count**, the mass-deficit term \(-D/p\) in (2) disappears, and (3) is not valid for that different null. As a useful exact diagnostic, letting \(C_i\) be collision mass of the same fixed first-signature clone blocked by the first \(i\) true digits of \(x\), one has \(D_i=C_{i+1}-C_i/p\) and measured order-\(i\) mass \(C_i-C_{i+1}\). Large variance forced only at the final exact integer-digit depth may be all true-root repeats and supplies no live positive pole. Neither our genuine fifth-scale pruning nor the upper in §4 resolves this off-repeat variance problem.
+
+
+## 7. A single global independent real reference: quadratic, raw-head, or joint naming
+
+The early reference need not share the focal exact level t. Draw one independent **whole original scalar octet** and let \(\mathcal E\) be one of its true rows. For the original unweighted product law, a particular row at t has probability \(R_t/\mathcal T\) on this shore. Use this true marginal for the reference average, without imposing a common t; the actual focal octet still has its unchanged exact t.
+
+In the pure inert live stock of §5, let \(\omega(a)\) be a label of the projected actual first signature \(a=(h,S,x)\). Write \(X_\omega=\sum_t R_t b_{t,\omega}\), where \(b_{t,\omega}=\sum_{a:\,\omega(a)=\omega} b_{p,t,a}\). If there are at most \(J\) such signatures for each fixed \(t,\omega\), then Cauchy gives
+\[
+        \sum_t\sum_{a:\omega(a)=\omega}b_{p,t,a}^2
+                          \ge X_\omega^2/(J\mathcal T).
+\]
+The independent reference has probability \(\ge X_\omega/\mathcal T\) of matching this label, because the unfiltered original weights dominate the screened ones. Thus the genuine mean projected weight is at least \(\sum_\omega X_\omega^3/(J\mathcal T^2)\). With at most \(I\) values of \(\omega\) this is at least
+\[
+                 \frac{(\sum_tR_t B_{p,t})^3}{JI^2\mathcal T^2}.
+\]
+Average across p by Hölder, using \(\sum_{p,t}R_tB_{p,t}\ge\sum_{p,t}B_{p,t}^2\gg|\mathcal P|\mathcal T\). After choosing a single real reference by averaging, the following are actual variants:
+
+* With \(\omega=Q(u,y)\bmod p\), take \(I=p,J=6p^2\) as in §5. This gives the same \(\mathcal T/(P^4\log P)\) full signed lower, now with a single numerical slope \(\lambda=Q(u_{\mathcal E},y_{\mathcal E})\) read from a genuinely global physical reference. The actual measured prime is among the source-known divisors of the nonzero \(Q(u,y)-Q(u_{\mathcal E},y_{\mathcal E})\).
+* With \(\omega=x\bmod p\), take \(I=p,J=p^2\). Keep the unary gauges \(Q(u,y)k\) and \(Q(u',y')r\) of the unmapped variant in §5; they agree with the actual slope on the h-projection, requiring only its \(A\) unbinning. With the same \(\mathcal T/(P^4\log P)\) lower, the actual measured p now divides the earlier **raw** \(x-x_{\mathcal E}\ne0\) on both shores. The genuine angular coefficient \(A_0\) can be read throughout the bank as the one fixed integer \(f'(x_{\mathcal E})\bmod p\), not a subsequent target label.
+* With \(\omega=(Q(u,y),x)\bmod p\), take \(I\le p^2,J\le6p\) and pay **one additional** factor \(P\). Both named early divisibilities and both global calibrations now hold on the same measured physical prime.
+
+For an exact norm match the fixed-\((t,Q)\) fibre costs \(L\), so under the true global reference law its probability for any exposed \(E\) is at most \(Ln^4/\mathcal T\); for a shared physical root use the \(Ln\) per-fixed-root-and-t fibre to get \(Ln^5/\mathcal T\). These are the same absolute averaged hole budgets \(Ln^4|\mathcal P|\) and \(Ln^5|\mathcal P|\) as in §5, adequate on the stated lower scales when \(\beta\) is sufficiently small. One can keep both prime-divisor predicates on the whole unbinned sum: they are genuinely unary on the original physical shores. The real reference is fixed after the original arbitrary early-support veto but before focal records; the argument does not condition independent octets on the same large label or pretend that their t's agree. The single raw-anchor version is an actual linear-displacement prime name even though the proof also uses the old nonlinear focal phases. None of the variants discovers the other late denominator primes.
