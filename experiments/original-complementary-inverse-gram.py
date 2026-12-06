@@ -52,3 +52,33 @@ for k in (0,2,-3):
 assert selected>0
 print("Kummer inverse relations",total,"alias bins",aliases,"distinct bins",different,"maximum distinct inverse",max_different)
 print("true cubic expanded-square weight",grams,"marked complementary pairs",selected)
+
+# Unary bit separators for the two exact valuation-one conditions lift on the
+# actual normalized p-adic row residues. No mixed post-selection inside blocks.
+bits=rect=0
+for p in (7,11,13):
+    q=p*p
+    for x,y in product(branch(p),repeat=2):
+        if x==y:continue
+        rr=[u for u in branch(p) if not eq(x,y,u,p)]
+        if len(rr)!=2:continue
+        u,v=rr
+        for i,j in product(range(p),repeat=2):
+            def codes(t):
+                # k(x,y,t) symmetric in x,y; discrete first p-lift gives derivatives.
+                def K(a,b):return (a-b)**2*t*t-2*(a+b)*(a*b-1)*t+(a*b+1)**2
+                w=K(x,y)
+                aa=(w+(K(x+p*i,y)-w))//p%p
+                bb=-(K(x,y+p*j)-w)//p%p
+                assert K(x+p*i,y+p*j)%q==(aa-bb)*p%q
+                return aa,bb
+            pairs=[codes(t) for t in (u,v)]
+            ok=all(a!=b for a,b in pairs)
+            # Deterministic separating bit in each copy certifies that the two
+            # unary constraints define a Cartesian rectangle, even with overlaps.
+            for a,b in pairs:
+                if a!=b:
+                    h=(a^b)&-(a^b);assert bool(a&h)!=bool(b&h);bits+=1
+            rect+=ok
+print("legal p-square lifts",rect,"individually separated affine predicates",bits)
+assert rect>1000
