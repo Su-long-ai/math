@@ -23,4 +23,4 @@ These \(k\) actual carries have \(v_p(\Delta_j)=d-1\) and the correct calibrated
 
 The number of designated crossed octets is \(k^2\), nowhere near an \(n^{5+\delta}\) stock; the example does not settle the true off-diagonal atom in an excess. This is a deeper-digit analogue of [the distinct original Mahler class-cover obstruction](https://github.com/Su-long-ai/math/blob/471952cc8af55d1cc2e9545df5942a784e07eac7/notes/original-mahler-two-head-squareclass-cover-obstruction.md), not an inference from that cover proof.
 
-[Regression](../experiments/check_support_cm_mahler_uniform_antidigit.js) checks the Mahler integer identity, raw/cubic signed privacy, exact full coset counts and literal nonzero carries at two growing widths, all in the same eight slots.
+[Regression](../experiments/check_support_cm_mahler_uniform_antidigit.js) checks the Mahler integer identity, raw/cubic signed privacy, exact full coset counts and literal nonzero carries at three growing widths (also \(p=59,d=4\) with \(j=33\), all 205,379 true carries), in the same eight slots.
