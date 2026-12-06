@@ -38,12 +38,12 @@ Fix a rational prime \(p\mid d_i,\ p\nmid6e\), and one place above it in \(K\). 
 
 The curve for this \(j\) is
 \[
-                         y^3=D'_j\prod_{h=1}^3(v-R_{h,j}).        \tag{1}
+                         y^3=(D'_j)^2\prod_{h=1}^3(v-R_{h,j}).        \tag{1}
 \]
-A desired \(v\) lies there because \(B^3\) is a cube. Write \(r_h=R_{h,j}\), \(\lambda=(r_2-r_1)/(r_2-r_3)\), \(x=(v-r_1)/(v-r_3)\), \(t=x/\lambda\), and \(Y=y(x-1)\). Then
+A desired \(v\) lies there because its product class is \([D'_j]\), \(B^3\) is a cube, and \((D'_j)^2\) is the inverse of the represented class modulo cubes. The square on this twist factor is essential. Write \(r_h=R_{h,j}\), \(\lambda=(r_2-r_1)/(r_2-r_3)\), \(x=(v-r_1)/(v-r_3)\), \(t=x/\lambda\), and \(Y=y(x-1)\). Then
 \[
           Y^3=N\,t(t-1),\qquad
-          N=D'_j(r_3-r_1)^2(r_3-r_2)\lambda^2 .
+          N=(D'_j)^2(r_3-r_1)^2(r_3-r_2)\lambda^2 .
 \]
 Set \(X'=4NY,\ Z'=4N^2(2t-1)\). Directly \(Z'^2=X'^3+16N^4\), a smooth \(j=0\) elliptic model with a rational point of order three \((0,4N^2)\). The transformations are birational on the affine charts; known exceptional coordinate values cost boundedly. All coefficients, point heights, and denominators are polynomially bounded because the three roots and the actually realized products \(D'_j\) are. Take a polynomial-height rational integer clearing the algebraic denominators (a norm of an integral denominator suffices) to scale to an integral model; this does not change the elliptic curve.
 
