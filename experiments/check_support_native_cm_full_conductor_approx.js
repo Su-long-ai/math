@@ -118,3 +118,37 @@ for(let h of [1,2,3,5]){
  observed.push([h,out]);
 }
 console.log("PASS real full-old-D native alias fixture, orders [E,F,E-F] per factor: "+JSON.stringify(observed));
+
+function jetAtOld(L,p,N,h){
+ const [[x,y],[u,v]]=L,a=f(x,y),b=f(u,v),t=a-b,e=val(t,p);
+ const A=e1(x,y,p,p),B=e1(u,v,p,p),[X,Y]=A,[Z,W]=B,d=mod(Y+W,p);
+ const n=mod(X*X+X*Z+Z*Z,p),s=mod(n*inv(d,p),p),xp=mod(s*s-X-Z,p);
+ const sp=mod(((2n*X*Z+4n*Z*Z)*d-3n*W*n)*inv(d*d,p),p);
+ const xder=mod(2n*s*sp-2n*Z,p),yder=mod(sp*(X-xp)-s*xder,p);
+ let c=1n;for(let j=1;j<=h;j++){const k=BigInt(j);c=mod(c*(4n-3n*k)*inv(3n*k,p),p);}
+ const pred=mod(2n*c*yder*inv(3n*pow(a,BigInt(h),p)*xp*xp,p),p);
+ const r=param(jacobC(L,p,N,h),p,80),v0=p**BigInt(e*h);
+ check(r%v0===0n,"native tangent depth");
+ const obs=mod(2n*(r/v0)*inv(pow(t/(p**BigInt(e)),BigInt(h),p),p),p);
+ check(pred===obs,"true reduced old Taylor coefficient, not just vanishing");
+}
+for(const h of [1,2,3,5])for(const p of [23n,47n])for(const L of [E,F])jetAtOld(L,p,p**BigInt(k),h);
+function freshNonconstant(){
+ for(const q of [23n,47n,59n,71n,83n])for(const h of [1,2,3]){
+  const P=[4n,7n],a=f(...P);if(a%q===0n)continue;
+  for(const b of [1n,2n,4n,5n]){
+   if(b%q===0n)continue;const l=lam(a-b,b,h,q);if(!l||mod(l**3n*b-a,q)===0n)continue;
+   const lob=new Set();
+   for(let x=0n;x<q;x++)for(let y=0n;y<q;y++)if(mod(f(x,y),q)===b){
+    const Q=[x,y],Bp=scale(twistN(x,y,q),l,q),Ap=twistN(...P,q);if(mod(Ap[1]+Bp[1],q)===0n)continue;
+    const [U,V]=rationalSum(Ap,Bp,q);if(!U)continue;
+    const R=approx([P,Q],q,q,h);if(mod(f(...R),q)===0n)continue;
+    const C=add(add(e1(...P,q,q),e1(...Q,q,q),q),e1(...R,q,q),q);
+    lob.add(C?C.join(","):"O");
+   }
+   check(lob.size>1,"fresh calibrated native full-point map is not constant");
+  }
+ }
+}
+freshNonconstant();
+console.log("PASS actual old surviving-coefficient formula and finite fresh nonconstant maps");
