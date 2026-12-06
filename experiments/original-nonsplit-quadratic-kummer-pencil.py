@@ -59,3 +59,34 @@ for k in [0,2,-3]:
                     ncheck+=check(f,g,x)
 print("true two-quadratic elliptic receivers",ncheck,"nonsplit-pair fixtures",ndis)
 assert ncheck>1000 and ndis>100
+
+places=0; both_types=set()
+for k in (0,2,-3):
+    out=defaultdict(set)
+    for a,b,c,d in product(range(1,11),repeat=4):
+        if len({a,b,c,d})!=4:continue
+        h=a-b;j=c-d;H=a*a+a*b+b*b+k;J=c*c+c*d+d*d+k
+        s=h*H-j*J;x=j*H-h*J
+        if s*x and x*x!=s*s:out[s].add(x)
+    for s in sorted(out,key=lambda s:-len(out[s]))[:8]:
+        for x,y in combinations(sorted(out[s]),2):
+            for t in (2,17,61,2131):
+                u=Q(x,s);v=Q(y,s);f=lambda h:h*h*h-h
+                A=(v-t)**2*f(u);B=(t-u)**2*f(v);C=(u-v)**2*f(t)
+                assert (A*A+B*B+C*C-2*(A*B+B*C+C*A))==(u-v)**2*(u-t)**2*(v-t)**2*Q(K(s,x,y,t),s**4)
+                for p in (5,7,11,13,17,19,23,29,31,37,41,43):
+                    if (2*s*x*y*(x*x-s*s)*(y*y-s*s)*f(t)*(x-y)*(s*t-x)*(s*t-y))%p==0:continue
+                    kval=K(s,x,y,t)
+                    if kval%p or kval%(p*p)==0:continue
+                    q=p*p; X=x*pow(s,-1,q)%q;Y=y*pow(s,-1,q)%q
+                    aa=f(X)*pow(f(t),-1,q)%q;bb=f(Y)*pow(f(t),-1,q)%q
+                    def roots(z):
+                        rr=next(i for i in range(p) if i*i%p==z%p)
+                        rr=(rr+p*(((z-rr*rr)//p)*pow(2*rr,-1,p)%p))%q
+                        assert rr*rr%q==z
+                        return (rr,-rr)
+                    local=[((Y-t)*e+(t-X)*g+X-Y)%q for e,g in product(roots(aa),roots(bb))]
+                    assert sum(v%p==0 for v in local)==1 and all(local)
+                    places+=1;both_types.add(k)
+assert places>50 and len(both_types)==3
+print("exact one-place ordinary p^2 checks",places,"cubic types",sorted(both_types))
