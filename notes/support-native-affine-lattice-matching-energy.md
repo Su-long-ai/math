@@ -1,0 +1,62 @@
+# Explicit short-volume and unequal-width estimates on a true native matching
+
+This is a quantitative supplement to [the bounded-degree polynomial-grid theorem](https://github.com/Su-long-ai/math/blob/a41b8237939d828968865266b046e131ae1f70fb/notes/original-local-polynomial-matching-energy.md), not a second claim of that general result. It gives a fully explicit **parameter volume** exponent on affine lattices, even when one side is much longer than the other. It also separates the fourth moment across different charts from the within-chart terms.
+
+Fix the actual squarefree matching conductor \(D\), an actual bin \(s\), and the actual integer score \(S(x,y)=f(x)+f(y)\) with \(f(X)=X^3+\kappa X\). Use the same genuine matching, positive tail and original edge weights as [the high-energy matching reduction](https://github.com/Su-long-ai/math/blob/64c4642e5ed0d193cc16105c533583b1e0b3253f/notes/support-native-matching-pair-quotient-energy.md). Write \(L=M^{o(1)}\).
+
+**Volume theorem.** Take any nonsingular integral affine chart
+\[
+ (x,y)=\mathbf c+A(u,v),\qquad 0\le u<H_1,\quad 0\le v<H_2,
+ \qquad D_*=\prod_{\substack{p\mid D\\p\nmid6\det A}}p,\qquad V=H_1H_2.
+\]
+The \(H_i\) are positive integer lengths. If \(V\le D_*^{1/300}\), the exact weighted fourth score energy on that chart is at most \(L(\sum_e |w_e|^2)^2\), uniformly over the location, both skew steps, shapes and residue. If \(\gcd(D_*,s)=1\), one may instead take \(V\le D_*^{1/175}\). These exponents are conservative. They refer to the number \(V\) of parameter lattice sites, not the physical area \(V|\det A|\). A parameter side of length one lies in a line and has no length restriction. Passing to actual integer carry scores \((S-s_0)/D\) does not change the fourth energy.
+
+## 1. Anisotropic determinant
+
+Use the ten monomials of total degree at most three. The sum of their degrees in \(u\) is ten, and the sum in \(v\) is also ten. Every ten-row determinant is divisible by \(D_*\): the same actual score congruence gives a nonzero coefficient vector at each \(p\) (the linear part of the chart is invertible), independently of the particular ten points. Its magnitude is at most \(10!V^{10}\). Thus it is zero whenever \(V\) is larger than a sufficiently large absolute constant under either displayed threshold. If \(V\) is bounded, its entire stock has bounded cardinality and the conclusion is immediate.
+
+Choose a nonzero maximal minor and an extra column; its standard kernel vector gives a nonzero primitive cubic of local height \(K\ll V^{10}\), vanishing on all actual parameter points. Rank below nine causes no problem; no division by a large row minor is needed. A rank-one physical support is already handled by the rational-line receiver. Otherwise three noncollinear actual points determine the affine chart, so that even if no external height restriction on \(A,\mathbf c\) was specified, their sizes are polynomial in \(M\) by Cramer's rule (the parameter sizes and \(D\) are polynomial in \(M\)). If one parameter side has length one, use the actual physical line, which is either supported on one point or has a polynomial-height equation through two actual points.
+
+Any component of geometric genus zero is paid by [the rational matching-score receiver](https://github.com/Su-long-ai/math/blob/24dbedc9135016ea032844ee4a8f01cd23b57eb3/notes/original-rational-matching-score-energy.md) in the genuine \((x,y)\) coordinates: the affine image remains rational, and the fourth-norm triangle inequality costs only a bounded factor. Geometrically conjugate components not separately defined over \(\mathbb Q\) contribute only their bounded intersection. The only remaining case for a plane equation of degree at most three is the smooth geometrically integral cubic itself. Call it \(F=B+Q+J_0u+K_0v+c_0\), with homogeneous terms \(B\) cubic and \(Q\) quadratic.
+
+## 2. An explicit invariant; no Hessian splitting field and no loss for the chosen minor
+
+Let \(\Delta_0\ne0\) be the ternary cubic discriminant of \(F^{\rm hom}\), of coefficient degree 12, so \(|\Delta_0|\ll K^{12}\). It is necessary only at primes dividing the actual residue \(s\). For \(p>3\) and \(s\ne0\bmod p\), the actual cubic \(S=s\) is geometrically irreducible (a line factor would force \(s=0\) by comparing the cubic, quadratic, and constant coefficients); an affine isomorphism preserves this. Therefore sharing a component forces proportionality of the entire two cubics, whether or not \(F\bmod p\) is smooth. At \(s=0\bmod p\), we will simply exclude divisors of \(\Delta_0\); with smooth reduction any common component again forces proportionality of the cubics. At bad reductions no upper better than all residues is assumed.
+
+If the binary discriminant of \(B\) is zero over \(\mathbb Q\), proportionality is impossible at any \(p\mid D_*\): the native top is the sum of the cubes of two independent linear forms, and is squarefree in these characteristics. This branch needs no further certificate. Otherwise \(\partial_uB,\partial_vB\) are linearly independent quadratics. If the determinant of the three coefficient columns \(\partial_uB,\partial_vB,Q\) is nonzero, use this determinant, of size \(O(K^3)\), as the certificate against proportionality. On a native cubic the quadratic is \(\partial_{\mathbf c'}B\), since translation by the unique affine centre removes it (all coefficients are considered after the same multiplicative scalar). This is a necessary condition over any of the native fields.
+
+In the remaining exact case choose any nonzero two-by-two minor \(\delta\) of the two derivative columns. Solve
+\[
+ Q+\tau_1\partial_uB+\tau_2\partial_vB=0,\qquad \tau_i=T_i/\delta.
+\]
+The integers \(\delta,T_i\) have size \(O(K^2)\). Translating \(F(u+\tau_1,v+\tau_2)\) removes the quadratic term. Let \(J,K'\) be the coefficients of its linear term after multiplication by \(\delta^2\); these have size \(O(K^5)\), since the translated linear comes from the original linear, the linear derivative of \(Q\), and the quadratic-in-\(\tau\) contribution of \(B\). Now use the single raw integer
+\[
+ \mathcal I=B(K',-J),\qquad |\mathcal I|\ll K^{16}.
+\]
+To check its reduction, suppose the two cubics are proportional at a retained \(p\). There is a true local translation \(\boldsymbol \tau_*\) at that \(p\), obtained by sending the affine physical chart's centre to the physical origin. **Cramer's numerator identity** is \(T_i=\delta\,\tau_{*,i}\bmod p\), even if \(\delta=0\bmod p\), by the two selected equations themselves. Thus the cleared coefficients \((J,K')\) are \(\delta^2\) times the literal translated native linear coefficients. For the literal native cubic these are proportional to \(\kappa(\ell_1+\ell_2)\), where \(B\) is proportional to \(\ell_1^3+\ell_2^3\). Evaluating \(B\) on a vector in the kernel of \(\ell_1+\ell_2\) gives zero. If \(\kappa=0\bmod p\) or \(\delta=0\bmod p\), both cleared coefficients are zero and the same test holds. Hence proportionality implies \(p\mid\mathcal I\) without losing the chosen minor primes separately.
+
+When the relevant certificate \(\mathcal I\) or the quadratic compatibility determinant is nonzero, the total excluded native product is \(\ll K^{28}\), and \(\ll K^{16}\) if \(\gcd(D_*,s)=1\). The top-discriminant-zero branch uses only \(\Delta_0\) where required. In the mixed case a more precise denominator is the product of the prime factors of the relevant certificate in \(D_*\) and of \(\gcd(D_*,s,\Delta_0)\), counting primes in the union once. At every other genuine native prime there are at most nine actual parameter residues by Bézout. The remaining good product is \(\gg D_*/V^{280}\) or \(\gg D_*/V^{160}\), respectively, exceeding \(\max(H_1,H_2)\) under the stated hypotheses for \(V\) sufficiently large. CRT gives at most \(9^{\omega(D)}=L\) parameter pairs, each with at most one lift in the rectangular interval. This gives the energy bound for arbitrary unchanged weights by \(\|G\|_4\le \|G\|_\infty\le L^{1/2}\|w\|_2\), absorbing subpower factors. In particular the long axis does **not** have to be shorter than the short axis's power.
+
+## 3. The zero invariant is paid by explicit exact factors
+
+Here the depressed true equation is \(B(U,V')+\ell(U,V')+c=0\), where \(U=u-\tau_1,V'=v-\tau_2\), \(\ell\) is linear, and \(c\) rational. If \(\ell\ne0\), the exact identity \(\mathcal I=0\) is just \(\ell\mid B\) over \(\mathbb Q\). Then
+\[
+ \ell(U,V')\,[1+B(U,V')/\ell(U,V')]=-c.
+\]
+The right side is nonzero, since otherwise the smooth cubic would factor. After clearing fixed polynomial-height rational denominators the first factor is an integer divisor of a fixed nonzero polynomial-height integer. For each value \(h\ne0\) the affine line \(\ell=h\) meets the original smooth cubic in at most three points by Bézout. This gives \(L\) points. No split-Hessian condition is needed.
+
+If \(\ell=0\), smoothness again implies \(c\ne0\). Factor the squarefree binary cubic \(B\) into three linear factors over its splitting field of degree at most six. The roots and their denominators have polynomial height. Clear a common polynomial-height integer denominator so that each factor is integral at actual parameter points; their product is one fixed nonzero algebraic integer of polynomial height. The bounded-degree **ideal and unit** argument in [§2 of the rational receiver](https://github.com/Su-long-ai/math/blob/24dbedc9135016ea032844ee4a8f01cd23b57eb3/notes/original-rational-matching-score-energy.md) gives only \(L\) values of any one factor. In detail the possible ideal valuations are bounded by those of the fixed product's norm, giving at most a fixed power of its divisor count; a bounded-degree log-unit lattice has uniformly separated distinct points modulo its bounded torsion, so restricting to logarithmic height \(O(\log M)\) gives only a polylogarithmic multiplier. Each factor value cuts the actual smooth cubic by a line. This finishes both volume bounds.
+
+## 4. A separate cross-box receipt using exact score intervals
+
+A partition of the actual physical edges into any set of individually paid charts produces \(G_i(\alpha)=\sum_{e\in i}w_e e(\alpha h_e)\), where \(h_e=(S_e-s_0)/D\) is the **actual** integer carry in the fixed bin and \(W_i=\sum_{e\in i}|w_e|^2\). Suppose actual intervals \(I_i\) containing these carries have been assigned (not necessarily of equal width, and not assumed short). The weighted cross-correlation \(r_{ij}(d)=\widehat{G_i\overline{G_j}}(d)\) is supported on \(I_i-I_j\), and Hölder and the paid within-chart estimates give
+\[
+ \|r_{ij}\|_2^2=\|G_i\overline{G_j}\|_2^2\ll L W_iW_j.
+\]
+The entire **same-chart sum** \(\sum_i r_{ii}\) costs at most \(L^{1/2}\sum_iW_i\) in \(\ell^2\), independently of the number of charts. It must not be included in the off-chart interval-overlap number at zero. Put
+\[
+ B_{\rm off}=\sup_{d\in\mathbb Z}\#\{(i,j):i\ne j,\ d\in I_i-I_j,\ W_iW_j\ne0\}.
+\]
+Off-chart pointwise Cauchy and summation in the real lag \(d\) give the original fourth energy bound \(O(L(1+B_{\rm off})(\sum_i W_i)^2)\). One can replace the interval cap by actual lag-support cap, or use the weighted overlap bound \(\sum_{i\ne j,k\ne l;\,(I_i-I_j)\cap(I_k-I_l)\ne\varnothing}\sqrt{W_iW_jW_kW_l}\) for the squared norm of the off-chart sum, again with multiplier \(L\). Both are positive estimates after the exact chart cut; they do not impose a new modular projection. Thus unboundedly many boxes are allowed when their *different-box* lag intervals are almost disjoint, and a true superquadratic matching on any such partition necessarily has many different-box pairs with colliding lag intervals. This does **not** supply a cheap partition or force this concentrated coarse lag to yield an actual second prime. A collection of evenly spaced box score centres can already have large interval overlap as an abstract model, so a cardinality bound on each local box alone cannot assert the extra hypothesis. The unrestricted cubic E8 remains open.
+
+[Exact arithmetic regression](../experiments/check_support_affine_lattice_matching_energy.js): actual affine-native translated coefficients under 3,584 invertible skew matrices, 3,424 incompatible quadratic probes, 3,584 nonzero linear-terminal invariants, a nonsplit top-form example, and divisibility in 425 actual score-grid parameter determinants (394 nonzero as integers). These finite checks do not certify the asymptotic volume bound.
