@@ -1,0 +1,87 @@
+# Preserving a prescribed old signed phase under an overheight *shifted* pole bank
+
+**Main E8 remains OPEN.** This isolates a different operation from [the true unshifted two-face product-PSD](https://github.com/Su-long-ai/math/blob/04261e2b3bcc26999a36a6d2790eb986b454e3da/notes/support-native-two-face-complementary-psd.md): one may calibrate a new **globally fixed** integer in the complementary denominator and retain the already proved old signed lower, even with arbitrarily many fixed superlinear banks. The calibrated rational word is different in characteristic zero and at the fresh primes. It agrees with the old word only at the prescribed old local precision. The new measured prime names are not paid. In particular this is not a way around the original zero-diagonal barrier for the **unshifted** pole.
+
+## 1. Retain the complete original signed law
+
+Use an already available true finite marked law \(\mathcal S\) on actual original eight-root records and their actual outer data, including their measured old prime \(p\) when applicable. Write actual nonnegative weights \(w_\rho\), \(W=\sum_\rho w_\rho\), and a previously specified complex test \(u_\rho\), \(|u_\rho|\le1\), with
+\[
+                    \Re\sum_\rho w_\rho u_\rho\ \ge \sigma W>0.
+ \tag{1}
+\]
+There is no independence of roots or amplitudes and no new sign-selection step. Rotating by a previously fixed unimodular constant is allowed when the earlier result only provides magnitude. For one actual crossing face use the literal symbols \(a,b,D,N,Q_1,Q_2\) of the [original complementary word](support-fresh-dual-denominator-and-second-jets.md), so
+\[
+ A=ab,\qquad R=D/A,\qquad \Phi=AQ_1Q_2N^2/D^2,\qquad R\Phi=Q_1Q_2N^2/D.
+\]
+Require all these factors \(a,b,D,N,Q_1,Q_2\) nonzero on the already signed stock, not by an unpriced new deletion. Suppose a known genuine integer level tag \(L_\rho\ne0\) of polynomial height is divisible by the true old prime. It may be the actual exact level \(t\), **or** the actual old crossing score difference \(d\) for a law with \(p\mid d,\ p\nmid t\). These are different positive laws. Let \(B\) be a fixed positive integer and write \(m_\rho=L_\rho^B\). All physical integers other than the global coefficient below have polynomial height in \(M\).
+
+For an integer \(\lambda\) put
+\[
+       D_\lambda=D-\lambda m_\rho A,\qquad
+       R_\lambda=D_\lambda/A,\qquad
+       \Phi_\lambda=AQ_1Q_2N^2/D_\lambda^2,\qquad
+       R_\lambda\Phi_\lambda=Q_1Q_2N^2/D_\lambda .
+ \tag{2}
+\]
+If the actual old \(p\ge M^\beta\), choose \(B\) exceeding the largest possible \(v_p(D)\) by the fixed prescribed old digit precision \(s_0\), using the known polynomial height and this positive \(\beta\). Then for **every** integral \(\lambda\),
+\[
+ D_\lambda/D\equiv1\bmod p^{s_0},\qquad R_\lambda-R\in p^B\mathbb Z_p.
+\]
+In particular the old angular valuations and unit digits of the three indicated literal words are preserved when changing from \(D\) to \(D_\lambda\); their multiplicative change is a power of \(D_\lambda/D\). An old additive unshifted word not involving \(D\) is unchanged. If a separate old rational expression requires more precision after multiplying a known p-power, increase \(B\) by that known amount first. This assertion does not insist that an arbitrary old signed test is a function of just these three words: the marked law always retains its original test in (1), and (2) gives the stated local transport for the relevant rational words with that precision.
+
+## 2. A single global calibration preserves the original sign, not only mass
+
+Choose any **fixed finite** number \(k\) of distinct fresh dyadic prime banks \(\mathcal Q_i\) at polynomial scales \(Q_i\), separated from the old prime bank; each may be superlinear in the root count. Assume they have their usual \(\asymp Q_i/\log Q_i\) size (fixed positive-density progressions are allowed), and choose scales with
+\(\max_i(\log Q_i)/Q_i=o(\sigma)\). The \(k\) slots may inspect the same physical face, or finitely many specified actual faces; for multiple faces use the corresponding letters in (2) and the same \(\lambda\). At each attempted prime veto the divisors of the actual nonzero physical product
+\[
+                           A D N Q_1 Q_2 L_\rho.
+\]
+There are only \(O(1)\) of these in each bank for each actual record, regardless of its weight or sign. The veto on \(D\) ensures the measured shift at these fresh primes is genuinely nonzero. On every eligible tuple \(\mathbf q=(q_i)\), impose exactly
+\[
+                        q_i\mid D_\lambda,\qquad D_\lambda\ne0
+ \tag{3}
+\]
+on its assigned face. This is an actual divisibility at a named prime, and \(q_i\) is a pole of \(R_\lambda\Phi_\lambda\) of order precisely \(v_{q_i}(D_\lambda)>0\); the reduced denominator of \(R_\lambda\) is a \(q_i\)-unit. It is **not** a pole certificate for the original \(R\Phi\): in fact the sieve asks \(q_i\nmid D\).
+
+Sample one ordinary integer \(\lambda\) uniformly from \([1,H]\), with
+\(H\gg \sigma^{-1}\max_{\mathbf q}\prod_i q_i\) and fixed power slack. If (1) has inverse-polynomial \(\sigma\), this is still a polynomial-height integer box for any fixed \(k\) and bank exponents. For each record and eligible tuple, invert \(m_\rho A\) at every \(q_i\). The conditions (3) ask for **one** residue class modulo \(\prod q_i\). Exact equality \(D_\lambda=0\) removes at most one calibration integer per distinct face in that tuple. Thus the true conditional probability is
+\[
+                 (\prod_i q_i)^{-1}+O_k(1/H),
+\]
+uniformly at every physical record, even if many different records share one prime name. No choice of \(\lambda\) has yet depended on the record. Summation over the genuine bank and its bounded per-record veto sets gives the expected multiplicity \(J_\rho(\lambda)\) of its actual allowed tuples in the form
+\[
+ \mathbb E_\lambda J_\rho(\lambda)
+   =\mathcal H\,\bigl(1+O_k(\varepsilon_M)\bigr),\qquad
+ \mathcal H=\prod_{i=1}^k\left(\sum_{q\in\mathcal Q_i}1/q\right),\qquad
+ \varepsilon_M=\sum_i\frac{\log Q_i}{Q_i}
+                        +\frac{\max_{\mathbf q}\prod_i q_i}{H}
+                =o(\sigma).
+ \tag{4}
+\]
+This uniform **relative** error is important for a signed rather than positive input. Multiply (4) by the signed weights in (1), and also by the unsigned weights. The expectation of
+\[
+ \Re\sum_\rho w_\rho u_\rho J_\rho(\lambda)
+                    -\frac{\sigma}{4}\sum_\rho w_\rho J_\rho(\lambda)
+\]
+is \(\gg\mathcal H\,\sigma W\). Freeze a single global value attaining this lower. Thus the original signed mode survives on the exact same octets with their original outer data and new genuine shifted-pole labels. It retains **both** a Haar-cost aggregate absolute lower \(\gg\mathcal H\,\sigma W\) and signed ratio at least \(\sigma/4\) relative to the retained marked mass. No postselection on the sign is made, and no old nonprincipal character is silently replaced. Once \(\lambda\) has been fixed, exact nonzero shifted determinants are still polynomial-height integers and each measured prime name attaches boundedly often in its bank. The values \(D_\lambda\) can be much larger than the raw height: the bound here is polynomial height, **not** height comparable to \(M^3\).
+
+## 3. What these overheight labels read, and what they do not price
+
+For one assigned face with all its named primes known, let \(P_0\) denote their product. If \(m_\rho\) is known, we have the honest congruence
+\[
+                       R\equiv\lambda m_\rho\bmod P_0,\qquad (A,P_0)=1.
+\]
+If \(|D|\le H_D,\ |A|\le H_A\) on the original physical roots and \(P_0>2H_DH_A\), this recovers the **unshifted exact rational** \(R\) uniquely, by cross multiplication between two candidates. The size of \(\lambda m_\rho\) does not enter the uniqueness bound because it is the given right-hand residue, not a competing rational reconstruction. Conversely \(P_0\) exceeding the raw height alone does not imply recovery of a rational of general \((H_D,H_A)\) height, and \(|\lambda m_\rho|\) may be much larger than the CRT product. Thus these marks do not force \(D_\lambda=0\) by comparing with the original unshifted height. A known list of \(J\) values for \(m_\rho\) gives at most \(J\) rational candidates at over-rational height; if the tag is genuinely unobserved and has no short menu, this label cost must be stated explicitly.
+
+A sharper **integer five-prefix** statement uses the actual face geometry, not rational reconstruction. Give a full source row \(E\) and one actual opposite endpoint \(X\) of this fixed face; the exact original \(t=t(E)\) is then known at no extra cost beyond this prefix. If \(m_\rho=t^B\), the true unknown \(Y\) solves
+\[
+    Q_f(y,Y)-\bigl(c(x,X)+\lambda t^B\bigr)(Y-y)=0\bmod q_i,
+           \qquad c(x,X)=Q_f(x,X)/(X-x),
+\]
+a genuine monic quadratic in \(Y\) at each provided \(q_i\), with \(X-x\) a unit. Thus \(P_0\) exceeding the interval of actual possible \(Y\)'s already gives \(2^k\) actual endpoint candidates by CRT. The genuine original \(t\) and the now known first target chord read its other two physical roots at binary divisor cost on the private injective tail. This is an \(L\) fibre for fixed \(k\), **given the names**, with no priced name menu.
+
+If the old level for the gauge is the actual cross difference \(d\), the rational reconstruction statement still requires exact \(d\) (or a priced list). In the five-prefix statement this is avoidable on the specified physical face: its \(d\) is the fixed known signed score sum plus or minus \(f(Y)\). Substitute its polynomial in \(Y\) into the last display in place of \(t\). The leading coefficient of the resulting degree \(3B+1\) polynomial is a \(q_i\)-unit, because (3) and the eligibility veto force \(\lambda\ne0\bmod q_i\). It has only \(O_B(1)\) roots per named prime. At product greater than the raw \(Y\)-interval the same actual integer completion follows. For an old tag involving additional unknown slots not expressible this way, no such five-prefix read is asserted.
+
+The construction explains a diagnostic distinction: **prescribed primary signed bias plus named-prime recoverability can coexist simply by a measured global calibration of a different rational word.** That is useful when an auxiliary calibrated label is admissible, but it neither supplies unshifted large primes nor bounds the global menu of successful labels. It cannot be recited as a native unshifted E8 proof.
+
+[Exact regression](../experiments/check_support_shifted_overheight_old_phase.js) checks an actual private pure-cubic eight-root fixture with nonzero original \(t\), old p=5, an old literal R pole, three true shifted fresh primes, preservation through p^4 in the old word-unit ratio, and unique physical \(Y\) in the tested interval. A separate small full CRT box verifies a signed linear-weight average, not an original asymptotic excess example.
