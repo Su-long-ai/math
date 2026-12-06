@@ -94,3 +94,38 @@ If \(A=0\) this is impossible; otherwise the fixed integer on the right reads th
 **Fixed actual endpoint \(P\) and exact \(\vartheta\ne0\), without \(t\).** Now \(p y-q x=2g^2V\vartheta\), so \(V\mid B(py-qx)\). The binary cubic \(V\) and the linear form \(B(py-qx)\) have no common projective zero since \(x,y>0\) and \(x^3+y^3\ne0\). Their two chart resultants give a fixed nonzero integer divisible by \(V\), using the same local chart argument as in §1. A divisor list and \(V=(p+q)(p^2-pq+q^2)\) read \(p,q\), then the displayed identity reads \(g\); this recovers the second actual edge. A zero label may have many proportional partners outside the unit inert matching, so that exclusion matters to the endpoint version.
 
 Thus actual equality of two calibrated jet labels in the original weighted matching exact energy costs \(L B_2^2\): at each fixed \(t\) and common *exact* \(\vartheta\) there are at most \(L\) physical lags, and Cauchy on each fibre gives this bound. Nothing identifies the equal reductions of the jet at some old primes with equal rational labels.
+
+## 4. The reduced denominator alone suffices at a true fixed lag
+
+For the same rational jet \(\vartheta=N/(4g^2V)\), \(N=pY-qX\), give **only** its reduced positive denominator \(B\), not its numerator. At a fixed nonzero true \(t\) this still leaves \(M^{o(1)}\) lags after the two globally quadratic-cost deletions below, for every fixed \(\kappa\).
+
+Set \(K=\gcd(V,N)>0\). Since \((p,V)=1\), the congruence \(pY=qX\bmod K\) implies \(K\mid pX^2+qY^2\), even without knowing either midpoint. The actual score equation gives \(K\mid 4(t/g-\kappa h)\); this divisibility uses \(K\), not just its radical. Therefore the positive gcd \(J=\gcd(4g^2V,N)\) satisfies
+\[
+       J\mid 4g^2 K\mid16g^2(t/g-\kappa h),\qquad
+       |V|=BJ/(4g^2).                                         \tag{3}
+\]
+First \(g\mid t\). The reduced denominator \(B_h\) of \(N/(4g^2h)\) divides \(B\), since \(V/h=p^2-pq+q^2\) is integral. More elementarily \(|h|\mid B_h\gcd(h,N)\) by canceling the gcd against \(4g^2\). By the analogous norm congruence on \(\gcd(h,N)\), this last gcd divides \(4t/g\). Thus \(h\mid4(t/g)B\), leaving subpower choices. For \(t/g-\kappa h\ne0\), (3) reads \(J\), then \(V\) up to sign, then \(p,q\) from \(V/h\) and \(h\). The known exact \(t\) and exact two gaps now read the actual midpoints using the nonzero norm in the [fixed-direction receiver](support-matching-lag-projective-direction.md). Its zero midpoint-norm branch is already bounded-degree on the physical matching.
+
+The other exception \(t/g-\kappa h=0\) is precisely equality of the **pure** scores \(x^3+y^3=x'^3+y'^3\). It therefore also has degree \(M^{o(1)}\) on the matching even when the working scores have \(\kappa\ne0\), by the real positive sum-of-two-cubes divisor bound, without fixing \(t\). For either deletion, the actual nonnegative bad-edge weight is \(\ll L B_2\) by Schur. Each true fixed-\(t\) lag graph has degree at most \(L\) by the other exact cubic score reading, so the entire mixed energy paid is \(\ll L B_2^2\). For a given exact denominator and \(t\) the remaining fibre is subpower, hence equality of these exact denominators across two actual lags likewise costs \(L B_2^2\). As before no claim about a small menu of these divisor quantities on arbitrary matching excess is made.
+
+## 5. A direct arithmetic spectral upper for the actual jet phase
+
+Use the pure inert matching of §2. For each old factor define the native operator \(J_q(P,Q)=\chi_q(\vartheta(P,Q))\), for a specified nonprincipal multiplicative character, setting the kernel to zero when this jet phase has a zero, pole or underlying native diagonal. On the disjoint-role unit matching every pair of distinct native states is a genuine live jet port, and every same native state is a zero of the supported kernel by definition.
+
+For distinct rational anchors \(P=(x,y),P'\) on the complete unit-score curve with nonzero raw coordinates, use the geometric test point \(Q_*=\omega P\), \(\omega^3=1\), \(\omega\ne1\). The numerator determinant for \(P\) cuts the radial line at a simple point because the radial derivative of the cubic there is \(3\omega^2 s\ne0\). Its denominator \(W=(1-\omega)^3s\) is nonzero. The other anchor's numerator is nonzero since proportional rational states of the same score coincide by the inert cube bijection. Its \(W\) cannot vanish: the rational infinity direction would force \(L(P')=\omega L(P)\), impossible for the nonzero rational sum \(L(P)\). For either of the other two infinity directions, using \(\omega^2+\omega+1=0\) forces \(P'=(-y,x-y)\) or \(P'=(y-x,-x)\), respectively. Substituting into the score equation gives the nonzero residual \(-3y(x^2-xy+y^2)\) or \(-3x(x^2-xy+y^2)\); the factors are units by the raw unit and inert Eisenstein form. Thus the private simple zero survives in the row ratio. The bounded-degree rank-one Kummer trace bound of [Deligne, Weil II](https://www.numdam.org/item/PMIHES_1980__52__137_0/) gives \(O(\sqrt q)\) for every off-diagonal row Gram entry, with only \(O(1)\) removed native holes per row; the diagonal is \(O(q)\). Therefore \(\|J_q\|_{\mathrm{op}}\ll q^{3/4}\).
+
+Here this operator admits a true **exact-frequency** upper that identifies its residual obstruction precisely. For a fixed old squarefree \(R\mid D\), combine these specified characters in product \(\chi\), and let \(\nu\) be any native group character and \(b_1,b_2\bmod R\) any chosen raw additive frequencies. Let
+\[
+ C_t=\sum_{a_P-a_Q=t}
+       w_P w_Q\, \prod_{q\mid R}J_q(P,Q)\,
+       \nu(P+Q)e_R\big(b_1(x_P-x_Q)+b_2(y_P-y_Q)\big).
+\]
+All exact scores and weights are unchanged. The true Gram upper is
+\[
+ \sum_t |C_t|^2\ \ll\ R^{3/2} n^{o(1)}
+   \sum_t\left(\sum_{\substack{a_P-a_Q=t\\P\equiv Q\;(\mathrm{mod}\ R)}}
+                  w_Pw_Q\right)^2 .                            \tag{4}
+\]
+Indeed apply the tensor operator to the two actual vectors grouped by a single native point, with respective physical score phases \(e(\alpha a_P)\) and \(e(-\alpha a_Q)\) and their respective unary raw/group phases. After taking the product of their squared \(\ell^2\) norms and integrating in \(\alpha\), the raw and group phases cancel **within each actual equal native point** on each side. What remains is exactly the double native-alias energy on the right. Neither the exact \(t\) constraint nor any original edge weight is relaxed. The genuine matching here uses precisely the supported literal jet mask, namely every local lag distinct; (4) is not asserted for extra nonproduct masks.
+
+The [same-stock primitive lower](support-native-vieta-group-raw-primitive.md#5-prescribed-phase-on-the-whole-pair-four-primitive-raw-tests-at-the-same-scale) in its separable lag form has scale \(E/R^2\) after retention of \(E n^{-o(1)}\) on an actual small live subproduct. Equation (4) alone would match it only if the right-hand **double native alias** stock (including the diagonal baseline) were \(o(E/R^{7/2})\). A generic count at scale \(E/R^2\) would not suffice, and the original full-\(D\) raw-defect dispersion does not automatically prove the stronger alias bound on the same actual selected \(R\). In particular this isolates a true obstruction rather than replacing the desired estimate by an unconditioned native average.
