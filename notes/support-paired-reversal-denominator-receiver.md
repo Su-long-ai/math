@@ -53,4 +53,31 @@ Inverses are in \(\mathbb Z_p\); no arbitrary replacement of the ratio by its li
 
 Equations (3)–(4) do not predict \(B\) in (2). At a matching prime all displayed score differences are units, so that prime carries **no denominator support** of \(\mathcal W\). Also the two native measurements of \(h,t\) in (4) are on the same actual stock; one must not borrow them from disjoint matching co-bins.
 
-[Exact regression](../experiments/check_support_paired_reversal_denominator.js) computes all eight full \(\varphi\) evaluations (four at each physical orientation) before the cancellation, verifies (1)–(3) and (2) on actual fixed-cubic private octets, and checks (4) against random exact score identities at prime depths 1–4. The latter are algebraic checks only; they are not a claim of matching energy or primitive sign supply.
+
+## 3. A genuine one-sided denominator-candidate co-bin and its restoration gate
+
+On a fixed actual \((D,s)\) matching, let \(F(\alpha)=\sum_P w_P e(\alpha S_P)\), with genuine positive edge weights, and divide it into \(F_j\) by its one actual **head score** mod a new \(q\). Write \(B_t\) for the true (unmarked) transition weight at exact score difference \(t\), and \(b_{q,t}\) for the transition weight with those two actual heads congruent mod \(q\). Pointwise Cauchy and exact integer orthogonality give
+\[
+ \int |F|^2\sum_j|F_j|^2
+       =\sum_t B_t b_{q,t}\ \ge\ q^{-1}\int|F|^4 .          \tag{5}
+\]
+Thus exactly **one** real shore is marked \(q\mid r-s\), with no replacement of the other physical row. Using \(\int(\sum_j|F_j|^2)^2\) instead would mark both shores and pay \(q^{-2}\), a different lower. Summing a genuine bank of distinct primes \(q\asymp Q\) restores the scale \(E/\log Q\), where \(E=\sum B_t^2\). For unweighted or comparable matching edges with \(E\ge m^2 n^\eta\), nonzero \(t\) and all-private actual edges may be retained in this summed statement when \(Q\le n^{\eta-\epsilon}\) (before repeats, \(t=0\) costs \(L m^2\) per \(q\); at nonzero \(t\), a retained \(r-s\ne0\) has only a subpower of actual names). The same exterior \(D\) as in the original matching energy must still multiply any restoration to the scalar count. This is the concrete positive **candidate** numerator/divisor marking, not yet positive mass of poles.
+
+On this genuine marked stock, suppose \(q\nmid t\,d(P-r)(Q-s)\). Then (1) is an actual pole of \(\mathcal W\); further denominator vanishing can only deepen it. Here \(q\mid r-s\) ensures \(g\equiv-t\bmod q\). The missing condition is precisely retention of a quantitative portion of (5) with these units. One cannot remove the \(\ll L\) bad names \(q\mid td\) **per fixed source** from (5) by just multiplying that name count by the unmarked mass: the relevant cost is
+\[
+       \sum_{q,t}\left(\sum_{E:\ q\mid t\,d(E)} w_E\right)b_{q,t},
+\]
+because the marked \(b_{q,t}\) might be atypically large exactly on such reproducible names. Analogously cross score aliases \(q\mid(P-r)(Q-s)\) are coupled, not frozen source-only. Neither (5) nor the co-bin \(\mathcal W=1\bmod D\) supplies a short denominator-prime menu.
+
+### Fixed-prefix obstruction at an actual old unit colour
+
+For the pure cubic the genuine identity
+\((6z^2)^3+(6z^3-1)^3-(6z^3+1)^3=-2\) and \(1^3+2\cdot9^3=11^3+2\cdot4^3=1459\) give the fixed true source \(E=(1,54;45,63)\) and target
+\[
+        F_z=(11,\ 24z^2;\ 4(6z^3-1),\ 4(6z^3+1))
+\]
+for all integers \(z\ge15\), with the same exact \(t=1459\). Let \(p=1459\) and \(z=15\bmod p^k\). This is an actual old divisor \(p\mid t\), with the same old unit matching colour on all four actual plus/minus binary scores. All eight raw and score residues are distinct up to sign at \(p\), and every full \(\varphi\) is a unit in both orientations there (checked on the one seed set); therefore the full native \(\mathcal V,\mathcal V^{-}\) and their literal ratio all have unchanged residues mod \(p^k\). The old divisor is \(p\), **not** \(p^k\): the latter quantity only specifies the precision of the observation.
+
+For any fixed \(k\), take the first \(J\) such \(z\). There are \(J\) distinct true fifth-prefix completions with the same full old observations at that depth and height polynomial in \(p^kJ\). By (2), the reduced denominators occupy at least \(J/M^{o(1)}\) names, and any fixed polynomial-height integer forecast for all their prime support can cover at most \(M^{o(1)}\) of them. The latter follows from the subpower smooth support count and (2), not from an unproved asymptotic for prime values of the family. The raw five-root prefix remains the same throughout. This directly rules out an early denominator forecast based **only** on that fixed real prefix and finite local old-word precision. It is not a counterexample on a common global injective \(D\) dictionary or at critical height: all the varying integer raw roots have common residues at \(p\), and would not survive simultaneously in that dictionary. It does not show a true high-energy optimizer can realize this obstruction.
+
+[Exact regression](../experiments/check_support_paired_reversal_denominator.js) computes all eight full \(\varphi\) evaluations (four at each physical orientation) before the cancellation, verifies (1)–(3) and (2) on actual fixed-cubic private octets, and checks (4) against random exact score identities at prime depths 1–4. It also checks five-root matching and actual word residues at 60 private instances of the old-unit family, with 20 distinct actual denominator names at each depth 1–3. The latter are algebraic checks only; they are not a claim of matching energy or primitive sign supply.
