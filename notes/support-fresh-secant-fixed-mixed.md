@@ -120,3 +120,36 @@ Because all projected records satisfy it, one may **keep** the two original unar
 on the entire unbinned signed sum. Their exact integer right-hand differences are nonzero. Each exposed \(E\) now has \(O(1)\) possible names for this genuine measured p, all readable from one actual early reference, and p is still outside the originally given \(B_E\). The reference was fixed **after** that original veto but before the hidden row. It cannot be inserted into the original veto retroactively. There is also an improved unmapped variant: on the \(h,S,x\) projection use the genuinely unary subtraction \(q_E k+q_F r\) and skip the slope choice altogether, giving \(\gg\mathcal T/(P^3\log P)\), **without** the early p forecast.
 
 In the named variant the two signatures within a fixed \((t,S,x\bmod p^e)\) physical block each have at most six possibilities, by the cubic sum \(z_0\) argument with fixed \(q=\lambda_t\). Thus the centered upper of §4 improves from \(p^{5/4}\sum_\alpha\|\Delta_\alpha\|_2^2\) to \(O(\sqrt p\sum_\alpha\|\Delta_\alpha\|_2^2)\), and the Haar part to \(O(p^{-1/2}\sum_\alpha m_\alpha^2)\). This still does not prove an actual surplus beyond the Haar term. The just-named p is **one** factor of the genuine fresh radical; the superlinear unmeasured packet in §3 is not named by this result.
+
+
+## 6. An intrinsic same-row Haar-centered statistic, and its exact missing variance
+
+Continue the named inert setting of §5. There is a useful **constant**-cost way to remove the cross-signature branches, without assuming a false automatic uniqueness of the cubic root. Define an early unary label \(\iota(E)\in\{1,2,3\}\) to be the place of \(y+u\bmod p\) in the sorted actual residue roots of \(2Z^3-3\lambda_t Z+S=0\). Keep a common selected place on both shores, or keep the direct sum of the three same-place blocks. This loses only a fixed factor from the original positive projected supply (all those edges already have the same place). The remaining *full* measured block at fixed \((p,t,S,x\bmod p^e,\iota)\) has identical first raw signatures: the common \(x_0,v_0\) were already read, and common \(y+u,S\ne0\) read \(yu\) and the ordered head/tail pair. On its entire fresh pole law \(H=\lambda_t(k+r)\) modulo p, not merely on protected Fourier coincidences. The quadratic compound and original screens are unchanged. The other algebraic branches must not be erased from the unrestricted cross-place operator.
+
+Let \(\mu(b)\) be the actual weighted high-digit counts on this fixed row block, identical for the two original shores before target transpose. Put \(m=\sum_b\mu(b)\), \(r(z)=\sum_b\mu(b)\mu(b+z)\), \(\Delta r(z)=r(z)-m^2/p\), and \(D=\sum_b|\mu(b)-m/p|^2=\Delta r(0)\). The equality \(\sum_z\Delta r(z)=0\) is exact. In (1) no \(h,c_\lambda\) gauges are then needed. Subtract from the actual sum in each block its **unconditional digit Haar null**
+\[
+             (m^2/p)\sum_{z\ne0} e_p(A_0/c-A_0/z+C(z-c)).
+\]
+Here unconditional means that the reference model has \(m^2/p\) for every digit difference, and then applies the exact nonzero-pole mask \(z\ne0\). It does not renormalize that nonzero subset to the actual observed pole count.
+
+For this signed difference, the same genuine nonprincipal averaging over \(c,C\), excluding \(cC=0\), gives exactly the real expression
+\[
+ -\frac{D}{p}
+ +\frac1{p^2}\sum_{z\ne0}\Delta r(z)\operatorname{Re} e_p(-A_0/z).
+ \tag{2}
+\]
+Indeed the computation of §2 applies by linearity to each nonzero digit, and \(\sum_{z\ne0}\Delta r(z)=-D\). The second term in (2) has absolute value \(O(D/p^{3/2})\): write \(\Delta r\) as the true autocorrelation of \(\mu-m/p\) and apply the same inverse-difference convolution norm \(2\sqrt p\). Consequently a single global pair of coefficient integers \(c,C\) attains a **negative** centered real sum with magnitude
+\[
+ \gg \sum_{\text{actual blocks}} D/p
+       \ -\ O\!\left(\mathcal T P^{-6}
+                 +P^{-1}\big(Ln^4|\mathcal P|+\mathcal T n^{-1/2+o(1)}\big)\right).
+ \tag{3}
+\]
+The displayed upper error extends the same field identity before deleting exact repeat, undefined-face and \(d=0\) holes. The extension on score-chart live positives is explicit in §4; each removed edge costs \(O(1/P)\) in **this average**, by the per-edge formula of §2 (or by the same formula for the uniform null). This proves (3) by choosing the global integer coefficients after averaging, not by bounding a chosen coefficient's deleted-edge mass by \(P^{-1}\). The finite-box error is summed against the original complete-block mass \(O(\mathcal T+Ln^4|\mathcal P|)=O(\mathcal T)\). One may equivalently take the negative of the observable to state a positive centered lower.
+
+The missing quantitative statement is precisely an actual lower on the off-repeat part of \(\sum D/p\) on a *real selected pole depth*. It is not automatic: \(D\) may vanish under flat clone weights, or be explained by the ordinary shot term \((1-1/p)\sum_E w_E^2\), since
+\[
+ D=(1-1/p)\sum_E w_E^2+\sum_{E\ne F}w_Ew_F
+                \big(1_{U_e(x_E)=U_e(x_F)}-1/p\big).
+\]
+Also if the null is instead conditioned on the **observed nonzero pole count**, the mass-deficit term \(-D/p\) in (2) disappears, and (3) is not valid for that different null. As a useful exact diagnostic, letting \(C_i\) be collision mass of the same fixed first-signature clone blocked by the first \(i\) true digits of \(x\), one has \(D_i=C_{i+1}-C_i/p\) and measured order-\(i\) mass \(C_i-C_{i+1}\). Large variance forced only at the final exact integer-digit depth may be all true-root repeats and supplies no live positive pole. Neither our genuine fifth-scale pruning nor the upper in §4 resolves this off-repeat variance problem.
