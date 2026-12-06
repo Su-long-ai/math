@@ -98,8 +98,21 @@ function pseed(p){
  return null;
 }
 const old=[23n,47n,107n,113n,197n],q=7691n;
+const fresh=new Map([[227n,49n],[509n,417n],[7691n,0n]]);
+const A1=3n*j*(2n*F0[0]+j),B1=3n*k*(2n*F0[1]+k);
+function fm(m,N){
+ const q0=-A1+B1*m,D=3n*j*B1*B1+3n*k*q0*q0,I=inv(D,N);
+ const u=mod(F0[0]-B1**3n*m*I,N),v=mod(F0[1]-B1*B1*q0*m*I,N);
+ return [[mod(u+j,N),mod(v+k,N)],[u,v]];
+}
+function cmAffine(L,p,N){
+ const [A,B,C]=vpt(L,p,N);return sumAffine(sumAffine(A,B,N),C,N);
+}
+const qN=q*q;
+const C0=cmAffine(fm(0n,qN),q,qN),C1=cmAffine(fm(q,qN),q,qN);
+check(String(C0)==="6412264,3486691"&&String(C1)==="43913580,53955033"&&mod((C1[0]-C0[0])/q,q)===4876n,"simple exact q² full-point derivative");
 const witnesses=[13n,11n,59n,31n],torsion=[5n,11n,17n,23n,29n,41n,47n,53n,59n,71n];
-const aux=[...new Set([...witnesses,...torsion,q])].filter(p=>!old.includes(p));
+const aux=[...new Set([...witnesses,...torsion,q])].filter(p=>!old.includes(p)&&!fresh.has(p));
 const seeds=new Map();
 for(const p of old){
  const s=pseed(p);check(s,"actual good modular coexistence");seeds.set(p,s);
@@ -152,6 +165,11 @@ function actual(h){
   const [m,phi]=local(p,h);
   Z=Z.map((x,i)=>crt(x,R,phi[i],m));R*=m;
  }
+ for(const [p,m] of fresh){
+  const [u,v]=fm(m,p)[1],I=inv(E0[0]-ctr[0],p);
+  const a=[0n,mod((u-ctr[2])*I,p),mod((v-ctr[3])*I,p)];
+  Z=Z.map((x,i)=>crt(x,R,a[i],p));R*=p;
+ }
  for(const p of aux){
   const m=p**BigInt(2*val(Q2([1n,0n,0n,0n]),p)+4);
   Z=Z.map(x=>crt(x,R,0n,m));R*=m;
@@ -163,7 +181,7 @@ function actual(h){
  const flat=all.flat(),s=all.map(P=>f(...P)),t=s[0]-s[1];
  check(flat.every(x=>x>0n)&&new Set(flat).size===8,"real positive private eight roots");
  check(t!==0n&&t===s[2]-s[3]&&t%q!==0n,"one literal exact integer lag and fresh mark");
- check([...old,...aux].every(p=>H%p!==0n),"no artificial marked factor in clearing scale");
+ check([...old,...aux,...fresh.keys()].every(p=>H%p!==0n),"no artificial marked factor in clearing scale");
  for(const [i,p] of witnesses.entries()){
   check(val(s[i],p)===1&&s.every((a,j)=>i===j||val(a,p)===0),"four independent actual score classes");
   nontorsion(...all[i]);
@@ -174,7 +192,10 @@ function actual(h){
   const d=h+7,N=p**BigInt(d),z1=param(cmJacob(E,p,N),p,d),z2=param(cmJacob(F,p,N),p,d);
   check(val(mod(z1-z2,p**BigInt(d)),p)===h+2,"literal true old formal order on cleared roots");
  }
- check(String(cmField(E,q))==="5661,2668"&&String(cmField(F,q))==="5661,2668","full fresh E1 point not merely old coefficient");
- console.log("PASS literal integer co-contact "+(h+2)+" at "+old+"; actual common lag and fresh 7691; "+H.toString().length+"-digit unit clearing factor");
+ for(const [p,expected] of [[227n,"150,101"],[509n,"305,64"],[7691n,"5661,2668"]]){
+  check(t%p!==0n&&String(cmField(E,p))===expected&&String(cmField(F,p))===expected,"whole literal fresh E1 on same eight roots");
+  check(new Set(flat.flatMap(x=>[mod(x,p),mod(-x,p)])).size===16,"true fresh raw signed privacy");
+ }
+ console.log("PASS literal integer co-contact "+(h+2)+" at "+old+"; actual common lag and full fresh 227,509,7691; "+H.toString().length+"-digit unit clearing factor");
 }
 for(const h of [1,3,6])actual(h);
