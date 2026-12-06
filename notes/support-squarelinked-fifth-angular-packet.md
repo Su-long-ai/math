@@ -131,10 +131,18 @@ on its canonical primitive \(F(2)/F(3)\) radical, disjoint from all five
 private products and \(Q\). Use the original two-root count
 \(L(n^4+n^2H)\), not a density independence claim, to remove the
 canonical radical below \(n^{3+\delta-\beta-\varepsilon}\) on
-\(B_{\rm five}\). This does **not** assert that the full remaining
-angular denominator and the canonical radical are disjoint: only the
-actual five named private products and \(Q\) were screened. Neither
-bound enumerates those names cheaply. Also, iterating independent
+\(B_{\rm five}\). In fact, outside a complete-first-row palette, the *whole* angular
+denominator support is disjoint from this canonical radical: outside
+the primes of \(s\), a denominator prime has \(X=Y\) mod \(p\); a
+simultaneous canonical contact must then divide the cleared unary
+\(F_{X,X}(2)F_{X,X}(3)\). Exact unary zeros were already paid in §1
+(include 2 and 3 in the palette). Nominate these unary prime divisors
+in the four-root bound for \(b\); the two-root lower on the full
+canonical radical remains unchanged. Hence the two individual
+lower exponents hold simultaneously on disjoint complete supports
+after this removal from the denominator. This is stronger than
+disjointness of just \(R_5\) from the canonical packet. Neither bound
+enumerates those names cheaply. Also, iterating independent
 additional score co-bins would spend the product of their moduli
 against the exact diagonal, so (1) provides no automatic supply of two
 more superlinear packets.
