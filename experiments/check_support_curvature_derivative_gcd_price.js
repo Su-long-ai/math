@@ -8,7 +8,7 @@ const plus=(a,b)=>Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]), neg=a=>[-a[0],a[1]];
 const minus=(a,b)=>plus(a,neg(b)), times=(a,b)=>Q(a[0]*b[0],a[1]*b[1]), div=(a,b)=>Q(a[0]*b[1],a[1]*b[0]);
 const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1], sq=a=>times(a,a);
 const N=16n;
-let c=0,dgen=0,asym=0;
+let c=0,dgen=0,asym=0,ds=0,po=0;
 for(const kap of [0n,2n,-3n]){
  const chords=[];
  for(let x=2n;x<=N;x++)for(let y=2n;y<=N;y++)if(x!==y){
@@ -43,6 +43,27 @@ for(const kap of [0n,2n,-3n]){
    const f=Q(V,h),g=Q(U,k),m=minus(f,g),v=plus(f,g);
    check(eq(minus(sq(v),sq(m)),Q(4n*E)),"fixed nonzero norm product");
    check(eq(minus(Q(A*h*h-C*k*k),times(m,Q(h*k))),Q(B*s)),"exact binary quadratic target");
+   // Unscale the quadratic invariants. Their exact fixed-s denominator is independent of z and contents.
+   const mm=div(m,Q(B)),ww=div(v,Q(B)),SS=plus(p,r),delta=minus(times(Q(2n),A0),SS);
+   const d0=minus(p,r),F1=minus(delta,mm),G1=plus(delta,mm);
+   check(eq(times(F1,G1),minus(sq(d0),sq(ww))),"shifted split conic product w fixed");
+   if(h+k!==0n&&h-k!==0n){
+    const s1=div(plus(Q(2n*(F.H-W.H)),times(minus(ww,SS),Q(h-k))),Q(h+k));
+    const s2=div(minus(Q(2n*(F.H+W.H)),times(plus(ww,SS),Q(h+k))),Q(h-k));
+    check(eq(s1,F1)&&eq(s2,G1),"literal opposite midpoint sum and difference formulas");
+    const dH=gcd(h,k),B0=lcm(p[1],lcm(r[1],ww[1]));
+    check(s%dH===0n&&(2n*B0*(s/dH))%times(Q(dH*B0),F1)[1]===0n&&(2n*B0*(s/dH))%times(Q(dH*B0),G1)[1]===0n,"known early s and w denominator pays both split factors");
+    ds++;
+   }
+   if(c<4000){
+    const r0=div(d0,z);
+    for(const q0 of [5n,7n,11n,13n,17n,19n,23n,29n]){
+     if((s*F.g*W.g*p[1]*r[1])%q0===0n)continue;
+     const vv=a=>{let t=0;while(a%q0===0n){a/=q0;t++;}return t;};
+     check(vv(r0[1])===vv(ww[1]),"literal pole denominator correlation off early source and derivative contents");
+     if(r0[1]%q0===0n)po++;
+    }
+   }
    if(m[0]**2n+4n*A*C*m[1]**2n===0n)dgen++;
    if(F.g!==W.g)asym++;
    ct++;c++;
@@ -58,5 +79,13 @@ for(const kap of [0n,2n,-3n]){
  check(U*V===E*h*k&&eq(m,Q(0n))&&A*h*h===B*s,"actual opposite shore with degenerate diagonal receiver");
  check(k*k+3n*8n**2n===4n*J&&h*h+3n*6n**2n===4n*H,"fixed opposite H read by positive norm");
 }
-check(c>5000&&asym>50,"many genuinely disjoint actual non-affine curvatures");
-console.log({actualEightRootChecks:c,unequalDerivativeGcd:asym,actualDegenerateFourPoleChecks:dgen,syntheticDegenerateOppositeShore:1});
+check(c>5000&&asym>50&&ds>3000&&po>10,"many genuinely disjoint actual non-affine curvatures");
+console.log({actualEightRootChecks:c,unequalDerivativeGcd:asym,actualDegenerateFourPoleChecks:dgen,syntheticDegenerateOppositeShore:1,fixedSplitDenChecks:ds,actualCommonPoleChecks:po});
+
+// Exceptional w=d0 with real lower roots: h=2,k=4, H_Q=28,H_W=52.
+{
+ const h=2n,k=4n,H=28n,J=52n,p0=10n,p1=12n,r=4n,s=h*H-k*J;
+ const u=r,v=p0-p1-r,w=u+v;
+ check(w===p0-p1&&H===(p0-r)*h+u*k&&J===(p1+r)*k+v*h,"exceptional w branch inhabits true opposite shore");
+ check(s===(h-k)*(H+p1*k),"genuine exact s supplies missing difference");
+}
