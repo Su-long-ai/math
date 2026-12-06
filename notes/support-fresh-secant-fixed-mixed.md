@@ -89,3 +89,34 @@ The full horizontal matrix \(e_p(\Psi(\alpha,\beta))\) on \(\mathcal C_S(\mathbb
 The Haar part itself is at most \(O(p^{1/4}\sum_\alpha m_\alpha^2)\). These are blockwise completely measured upper bounds, not estimates for arbitrary subsequently selected edge masks or adequate global scalar exponents.
 
 Crucially the positive averaging in (1) does **not** force a surplus above the more intrinsic null just defined. Conditional on a fixed nonzero pole digit, its average is \(p^{-1}+p^{-2}e_p(-A_0/z)\). The correct uniform-null digit distribution **conditional on a nonzero pole** gives its average over \(z\in\mathbb F_p^\times\), namely \(p^{-1}-1/[p^2(p-1)]\). Subtracting it leaves only \(p^{-2}(e_p(-A_0/z)+1/(p-1))\), whose real part is not of constant sign. (For unconditioned Haar replacement on the full clone space, include its factor \(1-1/p\) of allowed nonzero digits as well.) The original all-stock lower is genuine; a beyond-null lower still needs additional conditional digit information or an excess-sensitive global estimate. High-digit flatness cannot be replaced by an assertion of small actual gap support.
+
+
+## 5. The same measured fresh prime can actually be named from one early true reference
+
+Still in pure inert \(p\equiv11\bmod12\), include the nonzero *exact* \(S_E=f(y)+f(u)\) in the early veto. At a projected coincidence of \(h,S,x\) the score permutation reads \(v\) from \(t,S,x\); \(h\) then fixes \(y+u\). Since \(S\ne0\bmod p\), this sum is a unit and \(S=(y+u)((y+u)^2-3yu)\) reads the product \(yu\). Head/tail positions give the ordered pair because the two raw intervals are disjoint. Thus the original four raw first digits on the two shores are actually identical. In particular the selected slope is
+\[
+       \frac{g-G}{j-r}=\frac{f(u)-f(y)}{u-y}=q_E:=Q(u,y)\bmod p.
+\]
+It is also \(q_F\) in the **pre-transpose** target. For any fixed \(q_E=q\), the number of true first signatures \((h,S,x)\) in a block is at most \(6p^2\): for fixed \(S,x\), the sum \(z_0=u+y\) solves \(2z_0^3-3qz_0+S=0\), and \(q,z_0\) recover \(yu=z_0^2-q\).
+
+One can now replace the global numerical \(\lambda\) of §1 by a fixed exact value \(\lambda_t=Q(u_{\mathcal E_t},y_{\mathcal E_t})\) from **one actual whole reference row \(\mathcal E_t\) at the original exact level \(t\)**, fixed before the focal pair. To prove this, take \(\mathcal E\) uniformly from the full original roster of size \(R_t\), independently of the current source–target product, before fixing it. At \((p,t)\) write \(b_a\) for each actual screened/vetoed \((h,S,x)\) bin mass, \(b_q=\sum_{a:q(a)=q}b_a\), and \(B=\sum_a b_a\). Unfiltered reference counts in a \(q\)-residue class dominate \(b_q\). The projected mass with \(q_E\equiv\lambda_t\bmod p\), averaged over the **genuine** reference, is therefore at least
+\[
+ \frac1{R_t}\sum_q b_q \sum_{a:q(a)=q}b_a^2
+   \ \ge\ \frac1{6R_t p^2}\sum_q b_q^3
+   \ \ge\ \frac{B^3}{6 R_t p^4}.
+\]
+Here no equality of independent old phase weights has been invented. Hölder and §1 give
+\(\sum_{p,t}B(p,t)^3/R_t\gg|\mathcal P|\mathcal T\), since
+\(\sum_{p,t}R_t^2=|\mathcal P|\mathcal T\) and
+\(\sum_{p,t}B(p,t)^2\gg|\mathcal P|\mathcal T\).
+
+Delete exact \(q_E=q_{\mathcal E}\) or \(q_F=q_{\mathcal E}\), at total averaged cost \(Ln^4|\mathcal P|\): one exact \(u^2+uy+y^2\) has divisor-many represented pairs by the positive Eisenstein norm, then exact \(t\) reads the complementary pair from its nonzero cubic sum. If desired delete all shared physical roots between \(\mathcal E\) and the original octet, at total averaged cost \(Ln^5|\mathcal P|\): at fixed \(t\), fixing any one root of the reference costs \(Ln\) actual rows (one more root first, then the two-score divisor), and \(\sum_t R_t\le n^4\). These are negligible at the eventual lower when \(5\beta<\delta\) with slack. Use the previous exact \(d=0\) and face-hole costs as well. Averaging fixes one reference for each true \(t\) on the remaining positive mass, without normalization changes. Pigeonhole \(e\) and perform the same principal-deleted Fourier argument. The additive coefficients \(c,A,B,C\) and both tested additive frequencies stay global; it is now the explicitly unary slope \(\lambda_t\) which depends on \(t\). The lower stays \(\gg\mathcal T/(P^4\log P)\).
+
+Because all projected records satisfy it, one may **keep** the two original unary restrictions
+\[
+                 p\mid Q(u,y)-Q(u_{\mathcal E_t},y_{\mathcal E_t}),
+      \qquad     p\mid Q(u',y')-Q(u_{\mathcal E_t},y_{\mathcal E_t})
+\]
+on the entire unbinned signed sum. Their exact integer right-hand differences are nonzero. Each exposed \(E\) now has \(O(1)\) possible names for this genuine measured p, all readable from one actual early reference, and p is still outside the originally given \(B_E\). The reference was fixed **after** that original veto but before the hidden row. It cannot be inserted into the original veto retroactively. There is also an improved unmapped variant: on the \(h,S,x\) projection use the genuinely unary subtraction \(q_E k+q_F r\) and skip the slope choice altogether, giving \(\gg\mathcal T/(P^3\log P)\), **without** the early p forecast.
+
+In the named variant the two signatures within a fixed \((t,S,x\bmod p^e)\) physical block each have at most six possibilities, by the cubic sum \(z_0\) argument with fixed \(q=\lambda_t\). Thus the centered upper of §4 improves from \(p^{5/4}\sum_\alpha\|\Delta_\alpha\|_2^2\) to \(O(\sqrt p\sum_\alpha\|\Delta_\alpha\|_2^2)\), and the Haar part to \(O(p^{-1/2}\sum_\alpha m_\alpha^2)\). This still does not prove an actual surplus beyond the Haar term. The just-named p is **one** factor of the genuine fresh radical; the superlinear unmeasured packet in §3 is not named by this result.
