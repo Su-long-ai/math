@@ -62,3 +62,13 @@ for(const [P,Q] of [
  [[462n,1223n],[429n,1015n]],[[20n,1187n],[338n,940n]],
  [[38n,70n],[44n,66n]],[[40n,52n],[28n,54n]]]) ok(chk(P,Q),"original actual high-prime / fixed-q fixture");
 console.log("PASS true primitive ray/direction/score-class identities",n,"plus four native fixture transitions and all three explicit exact holes");
+
+for(const [P,Q,R,S] of [
+ [[462n,1223n],[429n,1015n],[20n,1187n],[338n,940n]],
+ [[38n,70n],[44n,66n],[40n,52n],[28n,54n]]]) {
+ const a=f(...P),b=f(...Q),c=f(...R),d=f(...S),g=gd(gd(...P),gd(...Q));
+ const [j,k]=[gd(...R),gd(...S)],C=f(...R.map(x=>x/j)),D=f(...S.map(x=>x/k)),T=(a-b)/(g**3n);
+ ok(a-b===c-d&&C*j**3n-D*k**3n===T*g**3n,"same actual total cubic lag");
+ ok(D*k**3n+T*g**3n===c&&C*j**3n-T*g**3n===d,"both opposite exposed-root binary equations");
+}
+console.log("PASS five-class final binary reductions on both actual native octets");
