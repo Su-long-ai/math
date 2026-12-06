@@ -139,10 +139,10 @@ for(const p of oldPrimes){
  }
 }
 
-let blockZeros=0,blockMatches=0,fibreChecks=0;
-for(const p of oldPrimes)for(const m of [2,3]){
+let blockZeros=0,blockMatches=0,fibreChecks=0,productTests=0;
+for(const p of [...oldPrimes,37])for(const m of p===37?[2]:[2,3]){
  const pm=p**m,top=p**(m-1),phiN=(p-1)*top,B=BigInt(p),P=BigInt(pm),tt=P*B,s=4097n;
- const {mod,inv}=fa(p),x=BigInt(mod(arms[0][0].N)),y=BigInt(mod(arms[1][0].N)),ts=[t1%tt,t2%tt];
+ const {mod,inv}=fa(p),x=BigInt(mod(arms[0][0].N)),y=BigInt(mod(arms[1][0].N)),ts=p===37?pget(oldE,oldF,p).map(z=>qlift(oldE,oldF,p,z)):[t1%tt,t2%tt];
  function q(i,r,u){const z=aK(x+B*BigInt(r),y+B*BigInt(u),s,ts[i]);assert.equal(z%B,0n);return Number(((z/B)%P+P)%P);}
  const unit=(x)=>x%p!==0;let L;
  for(let g=2;g<pm;g++)if(unit(g)){
@@ -152,34 +152,34 @@ for(const p of oldPrimes)for(const m of [2,3]){
  assert.ok(L);const scale=phiN/p,beta=L[1+top]/scale;assert.ok(Number.isInteger(beta)&&beta>0&&beta<p);
  const coeff=i=>{const c=q(i,0,0);return [md(q(i,1,0)-c,p),md(q(i,0,1)-c,p),c%p];};
  const [a,b,c]=coeff(0),[d,e,f]=coeff(1),det=md(a*e-b*d,p);assert.equal(md(a*e+b*d,p),0);assert.ok(det);
- const rbar=md((b*f-e*c)*inv(det),p),sq=new Set(Array.from({length:p},(_,i)=>md(i*i,p)));
- const sign=r=>{const R=md(a*(r-rbar),p);return !R?0:sq.has(R)?1:-1;};
+ const rbar=md((b*f-e*c)*inv(det),p),ubar=md((d*c-a*f)*inv(det),p),sq=new Set(Array.from({length:p},(_,i)=>md(i*i,p)));
+ const sign=(r,mode)=>{const R=md(a*(r-rbar),p);return !R?0:mode===1?(R<p/2?1:-1):sq.has(R)?1:-1;};
  const arg=(r,u,mode)=>{
-  const z=q(0,r,u),w=q(1,r,u);if(!unit(z)||!unit(w))return null;
+  const z=q(0,r,u),w=q(1,r,u);if(!unit(z)||!unit(w)||mode===1&&(!sign(r,mode)||md(u-ubar,p)===0))return null;
   return 2*Math.PI*(md(L[z]+mode*L[w],phiN)/phiN+md(2*z+3*w,pm)/pm);
  };
  function gr(r,v,mode){let re=0,im=0;for(let u=0;u<pm;u++){
    const x=arg(r,u,mode),y=arg(v,u,mode);if(x===null||y===null)continue;
    re+=Math.cos(x-y);im+=Math.sin(x-y);
   }return [re,im];}
- for(const mode of [-1,p]){
+ for(const mode of p%4===3?[-1,p,1]:[p,1]){
   function freq(r,u){
-   const x=q(0,r,u),y=q(1,r,u);if(!unit(x)||!unit(y))return null;
-   return md(2*a+3*d+beta*a*inv(x)+(mode===-1?-beta*d*inv(y):0),p);
+   const x=q(0,r,u),y=q(1,r,u);if(!unit(x)||!unit(y)||mode===1&&(!sign(r,mode)||md(u-ubar,p)===0))return null;
+   return md(2*a+3*d+beta*a*inv(x)+(mode===-1?-beta*d*inv(y):mode===1?beta*d*inv(y):0),p);
   }
   for(let r=0;r<p;r++){
    const f=new Map;for(let u=0;u<p;u++){const v=freq(r,u);if(v!==null)f.set(v,(f.get(v)||0)+1);}
-   for(const z of f.values()){assert.ok(z<=(mode===-1?2:1));fibreChecks++;}
+   for(const z of f.values()){assert.ok(z<=(mode===-1||mode===1?2:1));fibreChecks++;}
   }
   for(let j=0;j<14;j++){
-   let r=md(113*j+37,pm);if(!sign(r)&&m===2)r=md(r+1,pm);let v=md(19*j*j+43*j+11,pm),step=0;
-   while((mode===-1&&sign(r)!==sign(v))||md(r-v,top)===0){v=md(v+1,pm);assert.ok(++step<pm);}
-   const Z=gr(r,v,mode);assert.ok(Math.hypot(...Z)<1e-7);blockZeros++;
+   let r=md(113*j+37,pm);if(!sign(r,mode)&&(m===2||mode===1))r=md(r+1,pm);let v=md(19*j*j+43*j+11,pm),step=0;
+   while(((mode===-1||mode===1)&&sign(r,mode)!==sign(v,mode))||md(r-v,top)===0){v=md(v+1,pm);assert.ok(++step<pm);}
+   const Z=gr(r,v,mode);assert.ok(Math.hypot(...Z)<1e-7);blockZeros++;if(mode===1)productTests++;
   }
   for(let j=0;j<6;j++){
-   const r=md(113*j+37,pm),v=md(r+top*(j+1),pm),[re,im]=gr(r,v,mode);let r0=0,i0=0;
+   let r=md(113*j+37,pm);if(mode===1&&!sign(r,mode))r=md(r+1,pm);const v=md(r+top*(j+1),pm),[re,im]=gr(r,v,mode);let r0=0,i0=0;
    for(let u=0;u<p;u++){const z=freq(r,u);if(z===null)continue;const t=-2*Math.PI*md((j+1)*z,p)/p;r0+=top*Math.cos(t);i0+=top*Math.sin(t);}
-   assert.ok(Math.hypot(re-r0,im-i0)<1e-7);blockMatches++;
+   assert.ok(Math.hypot(re-r0,im-i0)<1e-7);blockMatches++;if(mode===1)productTests++;
   }
  }
 }
@@ -212,4 +212,4 @@ for(const X of labelrows[0])for(const Y of labelrows[1]){
  if(z%p&&w%p){liveUniform++;pure+=testChi(z)*testChi(w);}
 }
 assert.equal(seen.size,pm*pm);assert.equal(liveUniform,(pm-p)**2);assert.equal(pure,0);
-console.log(JSON.stringify({Q:oldPrimes,private1,private2,fresh,earlyT,markedT,rawCross,oldIncidence,affinePoints,livePoints,mellinModes,constantUpper,blockZeros,blockMatches,fibreChecks,uniform:{m,p,rows:pm*2,all:seen.size,live:liveUniform,pure},t1:String(t1),t2:String(t2)}));
+console.log(JSON.stringify({Q:oldPrimes,private1,private2,fresh,earlyT,markedT,rawCross,oldIncidence,affinePoints,livePoints,mellinModes,constantUpper,blockZeros,blockMatches,fibreChecks,productTests,uniform:{m,p,rows:pm*2,all:seen.size,live:liveUniform,pure},t1:String(t1),t2:String(t2)}));
