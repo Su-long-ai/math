@@ -71,3 +71,35 @@ for(const p of [11,13,17,19,23,29,31]){
 }
 ok(cases>1000&&event>50&&dual>100&&variance>100&&numeric>50,"nonvacuity");
 console.log("PASS ordinary chart entries",cases,"full literal zero branches",event,"direct character averages",numeric,"actual shifted-roster mixed matrices",dual,"exact true variance formulas",variance,"true nonzero offset averages",nonzero);
+
+let fieldCells=0,fieldPrivate=0,boundary=0;
+for(const p of [11,17,29,43,59])for(const k of [0,2,7]){
+ const C=Array.from({length:p},()=>[]), fm=x=>mod(x*x*x+k*x,p), bySq=Array(p).fill(0);
+ for(let a=0;a<p;a++)bySq[a*a%p]++;
+ for(let a=0;a<p;a++)for(let b=0;b<p;b++){
+  const h=mod(a-b,p),H=mod(a*a+a*b+b*b+k,p),g=h*H%p;
+  C[g].push({a,b,h,H});
+ }
+ for(const s0 of [1,3,p-2]){
+  const actual=Array(p).fill(0),live=Array(p).fill(0),pred=Array(p).fill(0);
+  for(let g=0;g<p;g++)for(const E of C[g])for(const F of C[mod(g-s0,p)]){
+   const x=mod(F.h*E.H-E.h*F.H,p);actual[x]++;
+   const roots=[E.a,E.b,F.a,F.b], vals=roots.map(fm);
+   if(new Set(roots.concat(roots.map(a=>mod(-a,p)))).size===8&&new Set(vals.concat(vals.map(a=>mod(-a,p)))).size===8)live[x]++;
+  }
+  for(let x=0;x<p;x++)if(x!==s0&&x!==mod(-s0,p)){
+   for(let h=0;h<p;h++)for(let j=0;j<p;j++){
+    const det=mod(h*h-j*j,p);if(!det)continue;
+    const z=pow(det,p-2,p),H=mod((h*s0-j*x)*z,p),K=mod((j*s0-h*x)*z,p);
+    const m=mod((4*H-h*h-4*k)*pow(3,p-2,p),p),n=mod((4*K-j*j-4*k)*pow(3,p-2,p),p);
+    pred[x]+=bySq[m]*bySq[n];
+   }
+   ok(pred[x]===actual[x],"complete true raw conditional volume matches midpoint factorization");
+   ok(Math.abs(actual[x]-p*p)<9*p*Math.sqrt(p),"uniform completed reference check");
+   ok(actual[x]-live[x]<120*p,"finite raw signed privacy losses");fieldCells++;fieldPrivate+=live[x];
+  }
+  for(const x of [s0,mod(-s0,p)]){ok(actual[x]<8*p*p,"true singular abscissa count");boundary++;}
+ }
+}
+ok(fieldCells>1200&&fieldPrivate>100000&&boundary>50,"completed raw model nonvacuity");
+console.log("PASS exact true completed native (s,N) volumes",fieldCells,"private true raw pairs of chord states counted",fieldPrivate,"singular completed bounds",boundary);
