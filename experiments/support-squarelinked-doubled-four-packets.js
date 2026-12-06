@@ -37,9 +37,11 @@ const E=arm(16,1,113),F=arm(1,2,187);assert.equal(E.s,F.s);assert.equal(new Set(
 const X=qMul(rf(E.N,E.s),2),Y=qMul(rf(F.N,F.s),2),[a,b]=X,[c,d]=Y,S=b*d*E.s,U=a*d*E.s,V=b*c*E.s;
 assert.ok(S&&U&&V);const forms=(t)=>aK(U,V,S,t);
 const lf=(d,sign)=>U*V+S*S-BigInt(sign)*d*S*(U-V);
+const WX=qMul(X,2),WY=qMul(Y,2);
+const phi=(W,t,u)=>{const [a,b]=W;return (t-u)**2n*a*a-2n*(t+u)*(t*u-1n)*a*b+(t*u+1n)**2n*b*b;};
 const info=[];
 for(let p=19;p<139;p++)if(prime(p)){
- const pp=BigInt(p),{mod,inv}=fa(p);if(!mod(S))continue;
+ const pp=BigInt(p),{mod,inv}=fa(p);if(!mod(S)||[WX,WY].some(w=>!mod(w[1])||!mod(w[0])||md(mod(w[0])**2-mod(w[1])**2,p)===0))continue;
  const x=md(mod(U)*inv(mod(S)),p),y=md(mod(V)*inv(mod(S)),p);if(x===y||!x||!y||md(x*x-1,p)===0||md(y*y-1,p)===0||md(x*y+1,p)===0)continue;
  const Z=md((x*y+1)*inv(x-y),p), roots=Array.from({length:p},(_,i)=>i).filter(t=>mod(forms(BigInt(t)))===0);
  const sq=new Set(Array.from({length:p},(_,i)=>md(i*i,p))),el=x=>sq.has(md(x*x*x-x,p))?1:-1;
@@ -79,6 +81,7 @@ for(let slot=0;slot<5;slot++){
    }
   }
   if(!aa||!bb)continue;
+  if(slot>0&&[WX,WY].some(W=>phi(W,BigInt(q*aa*aa),BigInt(q*bb*bb))%BigInt(p)===0n))continue;
   for(let j=0;j<p&&!result;j++)for(let k=0;k<p&&!result;k++){
    const a=aa+j*p,b=bb+k*p;
    if(JSON.stringify(mapv(p,q,a,b))===JSON.stringify(targets[slot]))result={p,q,a,b,slot,Z};
@@ -96,6 +99,7 @@ const difference=B*B*g[0]-A*A*g[1];
 assert.ok(g[0]%19n&&g[1]%19n&&difference%19n);
 for(const z of slots){
  assert.equal(JSON.stringify(mapv(z.p,sigma,A,B)),JSON.stringify(targets[z.slot]));
+ for(const W of [WX,WY]) assert.equal(phi(W,t,u)%BigInt(z.p)===0n,z.slot===0);
  if(z.slot===3||z.slot===4){const p=BigInt(z.p),v=B*B*g[0]-A*A*g[1];assert.equal(v%p,0n);assert.ok(v%(p*p)!==0n&& (t-u)%p!==0n);}
 }
 console.log(JSON.stringify({s:String(E.s),oldRows:[E.raw,F.raw].map(z=>z.map(String)),slots:[Qx,...extras.map(z=>z.p)],sigma:String(sigma),A:String(A),B:String(B),p2flags:slots.map(z=>targets[z.slot])}));
@@ -118,3 +122,22 @@ for(let i=-30n;i<=30n;i++)for(let j=1n;j<=30n;j++){
  assert.equal(I,i);assert.equal(J,j);
 }
 console.log(JSON.stringify({radicalRows:checked,radicalAccepted:below}));
+
+const p=19,m=BigInt(p),pp=m*m;
+const modp=(x,p)=>((x%p)+p)%p, invX=(x,p)=>{let a=modp(x,p),b=p,c=1n,d=0n;while(b){const q=a/b;[a,b]=[b,a-q*b];[c,d]=[d,c-q*d];}assert.equal(a,1n);return modp(c,p);};
+const X0=modp(U*invX(S,m),m),Y0=modp(V*invX(S,m),m);
+let joint0=null,chartLive=0;
+const qmap=(a,b)=>{const x=X0+m*BigInt(a),y=Y0+m*BigInt(b);
+ const qa=aK(x,y,1n,t),qb=aK(x,y,1n,u),la=x*y+1n-D*(x-y);
+ for(const z of [qa,qb,la])assert.equal(z%m,0n);
+ return [qa/m,qb/m,la/m].map(z=>modp(z,m));};
+for(let a=0;a<p;a++)for(let b=0;b<p;b++){
+ const [v,w,z]=qmap(a,b);
+ if(!v&&!w){assert.equal(joint0,null);assert.equal(z,0n);joint0=[a,b];}
+ if(v&&w&&z)chartLive++;
+}
+assert.ok(joint0);const [er,fr]=joint0,q0=qmap(0,0);
+assert.ok(modp(qmap(1,0)[2]-q0[2],m)&&modp(qmap(0,1)[2]-q0[2],m));
+const phiLevel=x=>{const X=rf((x*x+1n)**2n,4n*x*(x*x-1n));assert.ok(X[1]%m);return modp(phi(X,t,u),pp);};
+for(let a=0;a<p;a++)for(const [x,h] of [[X0,er],[Y0,fr]]){assert.equal(phiLevel(x+m*BigInt(a))===0n,a===h);}
+console.log(JSON.stringify({earlyShiftedZero:joint0,threeUnitChart:chartLive}));
