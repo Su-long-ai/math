@@ -70,3 +70,22 @@ On a unit matching score class \(s\bmod D\) for pure cubes, \(R\) is the actual 
 What is missing is a positive **few-exact-\(\ell\)** supplier or an overheight separation that reads this scalar from its actual native names before charging total score energy. Like the [direction receiver](support-matching-lag-projective-direction.md), this pays a genuine exact correlation of two lags, not a general modular birthday. Nothing above chooses the names independently of the matching or closes the arbitrary-set cubic bound.
 
 [Finite regression](../experiments/check_support_native_matching_vieta_sum.js) checks the actual inverse midpoint and divisor formulas with 31,067 nontrivial real integer lag examples, including exact \(\ell=0\), a nonpure \(t/g=\kappa h\) example, and an actual reduction on the unit old Fermat curve.
+
+
+## 4. The cofactor difference formula; one actual endpoint and the scalar suffice without a score lag
+
+Let \(\mathcal Q(x,y)=x^2-xy+y^2\) be the genuine Eisenstein quadratic factor, with no \(\kappa\) term. There is a simpler exact physical expression for the Vieta scalar:
+\[
+          \ell=\frac{(u+v)\,[\mathcal Q(x',y')-\mathcal Q(x,y)]}
+                             {\mathcal Q(u,v)}.                  \tag{5}
+\]
+In fact \(\mathcal Q(P')-\mathcal Q(P)=g^2Q-g[p(2x-y)+q(2y-x)]\). Substituting \(L=(x+y)-gh/2\) and \(C=(x-y)-gd/2\) in the first equation of (1) gives precisely (5). The two sign changes in (5) make the result symmetric under reversing the lag endpoints, as is required for a third point of the same line.
+
+For a fixed complete actual \(P\), a prescribed exact \(\ell\) of polynomial height permits only \(L\) possible \(P'\), **without fixing \(t\)**, on \(u+v\ne0\). If \(\ell=A/E\ne0\), still \(h\mid12A\), and now the actual integer \(g\) must satisfy
+\[
+         \ell=g h-\frac{h[h L_P+3d C_P]}{2Q},
+             \qquad L_P=x+y,\quad C_P=x-y .
+\]
+Thus \(Q\mid E h(hL_P+3d C_P)\). Once \(h\) is given, use the resultant of \(h^2+3d^2=4Q\) with \(E h(hL_P+3dC_P)\). It is nonzero since the quadratic has no real root and the constant term \(E h^2 L_P\) is nonzero. The polynomial-height divisor list for \(Q\) reads \(d\), and then the displayed equality reads \(g\). This includes \(d=0\). If \(\ell=0\), (5) gives \(\mathcal Q(P')=\mathcal Q(P)\), a fixed nonzero norm with \(L\) integer representations. No hypothetical bound on a varying elliptic family enters this alternative endpoint receiver.
+
+The excluded case \(u+v=0\) cannot occur between distinct actual pairs **inside** the genuine unit score matching class modulo \(D\). They would have the same exact ordinary sum, hence the same unit native sum at every factor. The cubic pair score and that sum fix the unordered raw pair at every good characteristic, by \(4S=L_P^3+3L_P C_P^2+4\kappa L_P\). The actual disjoint head/tail masks fix the order, and genuine global raw isolation modulo \(D\) fixes both real roots. For a more general matching without those native constraints (5) may take the value zero on many anti-diagonal pairs; this case must not be silently incorporated into the fixed-endpoint zero receiver.
