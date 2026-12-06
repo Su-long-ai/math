@@ -1,0 +1,52 @@
+# No random translate: all primitive primes of the fixed (2,3) pencil see one fixed rational translation
+
+**Unrestricted \(E_8\) OPEN.** The [fixed small-pencil price](https://github.com/Su-long-ai/math/blob/16b6dcd60cd08d711fadb2a07b38e0da46526356/notes/original-fixed-kummer-pencil-and-two-root-outside-height.md) gives a large *squarefree radical*, but did not use the arithmetic relation between the specific two small calibrations. Here **all** its prime names away from 2 and 3 see the **same** true translation on a single fixed elliptic curve over \(\mathbb Q\), on almost all the original hypothetical excess. No random translate, name repetition, density model for smoothness, or independence between two stocks is needed. This differs from the [selected medium-prime mixed bank](https://github.com/Su-long-ai/math/blob/f280a50bcc27f48212dfb09fde8e16851f8ff307/notes/support-doubled-kummer-algebraic-gauge.md): our radical need not contain a prime in any fixed polynomial window.
+
+## 1. All good reductions as projective points
+
+Use the original \(X=N_E/s,\ Y=N_F/s\), primitive as projective rational numbers separately; \(R=F_{X,Y}(2)/F_{X,Y}(3)=i/j\) is reduced. On the fixed twist
+\[
+    {\cal E}:6v^2=x^3-x,\qquad T=(2,1),\quad S=(1,0)
+\]
+the point with abscissa 3 and ordinate 2 is \(S-T\). The degree-two quotient by \(S\) has abscissa and target
+\[
+ \pi(x)=x(x+1)/(x-1),\qquad {\cal E}':6v^2=z^3-6z^2+z,\qquad
+              \pi(T)=(6,\pm1)=\pm T',\quad T'=(6,1).
+\]
+For example translate \(x\) by 1 and use the 2-isogeny on \(y^2=z^3+3z^2+2z\), defined also on the twist; the ordinate is multiplied by \(1-2/(x-1)^2\), up to an overall choice of sign. The two raw ports therefore have the **same** quotient point up to sign. The unscaled Kummer polynomial of the quotient curve is
+\[
+ L_{Z,W}(a)=(Z-W)^2a^2-2[(Z+W)(ZW+1)-12ZW]a+(ZW-1)^2 .
+\]
+The change is verified by an exact polynomial identity:
+\[
+   (X-1)^2(Y-1)^2L_{\pi(X),\pi(Y)}(6)=F_{X,Y}(2)F_{X,Y}(3).
+\tag{1}
+\]
+The corresponding bihomogeneous identity is valid even when an input reduces to infinity. The pair \([x_0(x_0+x_1):x_1(x_0-x_1)]\) is never \([0:0]\) on a primitive input mod any \(p>3\).
+
+For every \(p>3\) dividing \(|ij|\), the reductions of the actual projective \(X,Y\) satisfy at least one of the two homogeneous Kummer equations; \(R\)'s reduced numerator or denominator cannot acquire a prime from nowhere. This remains true if \(p\) divided both original pencil evaluations with unequal valuations or \(p\mid s\). By (1), write \(Z=\pi(X),W=\pi(Y)\) projectively in \(\mathbf P^1(\mathbf F_p)\). Then \(L_{Z,W}(6)=0\) says precisely that lifts \(P,Q\) on \({\cal E}'(\overline{\mathbf F}_p)\) satisfy \(\pm P\pm Q=T'\). The chord addition law gives the Kummer equation on the generic locus, and on the compact product the degree-two divisor in either variable consists exactly of the two abscissae \(x(\pm P+T')\), with multiplicities (including infinity); equivalently specialize the addition morphism into the symmetric square. It has no identically zero fibre at this nonbranch \(T'\). Both lifts are in fact \(\mathbf F_p\)-points of this **one fixed twist**. Frobenius sends each lift of a rational abscissa to itself or its negative. If both signs were negative, it would fix \(T'\) and also send it to \(-T'\), impossible at \(p>3\). If just one is negative, subtracting the two relations makes that point 2-torsion, so it is rational anyway. In particular the relation does not merely assert equality of different, independently selected Frobenius signs. A sign may depend on \(p\), as is appropriate for an abscissa.
+
+For any set of \((\log M)^{1+o(1)}\) prime names specified from one true chord, the [earlier theorem](https://github.com/Su-long-ai/math/blob/16b6dcd60cd08d711fadb2a07b38e0da46526356/notes/original-fixed-kummer-pencil-and-two-root-outside-height.md) gives, on all but \(O(n^{-\eta+o(1)}+n^{-1-\delta+o(1)})\) of hypothetical \(T\ge n^{5+\delta}\), a product of distinct **actual fixed-translation contact primes** beyond that list exceeding \(n^{3+\delta-\eta}\). One may include primes where \(T'\) has order \(\le(\log M)^{1/3}\). Indeed \(T\) on the integral model \(y^2=x^3-36x\) is \((12,36)\) and its double has nonintegral abscissa \(25/4\); Lutz–Nagell shows that it is nontorsion, and so is its isogenous image. For this single fixed rational point the log height of \(x([m]T')\) is \(O(m^2)\) by the quadratic canonical-height law and bounded naive-height difference on a fixed curve. The product of possible denominator primes up to that order has logarithm \(O(\sum_{m\le(\log M)^{1/3}}m^2)=O(\log M)\), apart from fixed bad primes. This gives growing order, not polynomial order.
+
+## 2. One fixed, genuinely nonsquare global word is locally square on a superlinear canonical radical
+
+For this paragraph the prime exclusions may depend on the **whole** upper shore, not just one chord. Thus the lower exponent is \(1+\delta-\eta\), not \(3+\delta-\eta\). Given that upper shore, \(s,X\) are known and each supplied regular primitive ratio gives only boundedly many \(Y\)'s followed by \(L\) true opposing rows. The exceptional vertical components give \(LW\) as in the pencil note. An early full-shore set of \((\log M)^{1+o(1)}\) prime names and an outside radical \(d\le H\) therefore cost \(L(n^4+n^4 H)\) globally, by enumerating the smooth-supported polynomial-height numerator and denominator. We can in particular screen all primes attached to any finite number of nonzero polynomial-height unary flags, including complete gcd *prime support* via the unary resultant. This is stronger than dividing the integers by the gcd when they have unequal valuations, but it uses the extra two inputs.
+
+Put \(a_*=x([2]T')=1225/24,\ P=L_{Z,W}(6),\ B=L_{Z,W}(a_*),\ H(Z)=L_{Z,Z}(6)\). Use the fixed rational squareclass
+\[
+             {\cal J}=1081\,H(Z)H(W)B,\qquad 1081=23\cdot47 .
+\]
+For an everywhere integral representative homogenize in primitive coordinates of \(Z,W\) to bidegree \((6,6)\) and multiply by \(24^2\), which changes only rational squares. The identity in the coordinate ring over \(\mathbb Q\) is
+\[
+                 1081\,H(Z)H(W)B \equiv 576 (Z-W)^2 B^2\pmod {P}.
+\tag{2}
+\]
+It can be checked by polynomial division. It also follows by writing the two actual addition abscissae as \(6,v\), applying the addition law to these two points so their sum/difference have abscissae \(D(Z),D(W)\), and using \(H(Z)=4(Z^3-6Z^2+Z)(D(Z)-6)\). The constant is set by \((a_*-6)/(4(6^3-6\cdot6^2+6))=1081/576\).
+
+The primes making the right side zero or an affine denominator unusable on \(P=0\) can be screened from the upper shore alone. Besides fixed denominators and those of \(Z\), use the nonzero leading coefficient of \(P\) in \(W\), and the cleared \(\operatorname{Res}_W(P,(Z-W)B)\). The resultant is not identically zero: \(P\) is irreducible over \(\mathbb Q(Z)\) by discriminant \(16\cdot6(Z^3-6Z^2+Z)\), and neither \(Z-W\) nor the distinct pencil member \(B\) is its multiple. The leading coefficient of \(P\) is \((Z-6)^2\). Each exact bad unary value has only boundedly many projective \(X\)'s, hence globally \(LW\) true pairs. Thus (2) implies **nonzero quadratic character +1 everywhere** on the remaining true prime support, whose product exceeds \(n^{1+\delta-\eta}\) on almost all excess. This is a single fixed translation and a single fixed algebraic word, not prime-dependent gauges.
+
+This word is not forced square over \(\mathbb Q\). In fact the original excess can almost entirely avoid *any* given global squareclass for it. To see this, quotienting back gives the same factorization as (1) for \(a_*=\pi(25/24)=\pi(49)\): up to separate unary squares the cross term is precisely \(F_{X,Y}(25/24)F_{X,Y}(49)\). (For general \(u=(t+1)/(t-1)\), the right side in (1) becomes \(F(t)F(u)\) and the quotient argument becomes \(\pi(t)\), by the same identity.) All other factors of \({\cal J}\) are unary, hence arbitrary separated class forecasts absorb them. Here is the codegree detail. At fixed \(s,Y,Y'\) the class of the product of the four cleared quadratics in the integer \(N_E\) from \(Y,Y'\) and \(25/24,49\) is the class of the ratio, up to known constants. On a nonexceptional pair these are squarefree and pairwise coprime over \(\overline{\mathbb Q}\) as root sets: the same-\(Y\) exclusion is the nonzero unary pencil resultant and, given \(Y\), shared roots across \(Y'\) force boundedly many \(Y'\). For a prescribed product class every odd-valuation prime of any chosen two factors divides the squarefree representative or their resultant with the other two, after clearing contents. These are polynomial-height; there are only \(L\) choices of the chosen two-factor class. Apply the [nonsplit two-quadratic elliptic receiver](https://github.com/Su-long-ai/math/blob/51484b7e2a6e0b12f72d1e195899efaf2069d211/notes/original-biquadratic-kummer-norm-and-nonsplit-five-inputs.md) to bound \(N_E\) and actual upper rows by \(L\). For the \(L\) exceptional lower neighbors per row use the trivial one-level row count \(U_s\). Therefore in the bipartite graph satisfying any separated rational squareclass forecast the sum over upper rows of the weighted degree squares is \(\ll LU_s^2\). Cauchy over upper rows and levels bounds the matching octets by \(L\sqrt{WT}\), \(W\le n^4\). Exact zeros of the unary and mixed word have mass \(LW\); the latter again has boundedly many opposite rows for each upper row outside its finitely many vertical values.
+
+Consequently one can have forced nonprincipal-character value +1 at a large radical selected by the very same pairs whose **global** word is usually nonsquare. This is not a contradiction: quadratic reciprocity does not prohibit a nonsquare from splitting at the primes dividing these particular Kummer evaluations. The missing step is to bound this canonical support or its original positive mass for genuine raw cubic rows, not to discard the branch model's actual main term.
+
+[Regression](https://github.com/Su-long-ai/math/blob/616d9b653453fb85c31f51996345391832ba3c3e/experiments/original-fixed-isogeny-all-projective-contacts.py) checks the exact factor and square identities, all 536 projective contacts through \(p=41\) in the listed fields (including 88 infinity/kernel and eight two-port overlap cases), and 416 actual distinct-eight-root prime contacts across three cubics, 28 even with \(p\mid s\). It is not evidence of excess or of a global signed upper.
