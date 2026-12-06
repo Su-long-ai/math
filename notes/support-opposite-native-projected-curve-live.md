@@ -1,0 +1,29 @@
+# Predetermined opposite native chart on a target projected curve
+
+This is a companion to the [two-matching product-score obstruction](support-two-matchings-product-score-collapse.md) and the actual [growing full V/all-four-H unit supply](https://github.com/Su-long-ai/math/blob/b62a1840f325ae87693311fccbba9bbc2ab741b4/notes/support-growing-native-literal-v-and-h.md). It fixes in advance **which** genuine target orientation gives the raw horizontal receiver, conditional on a projected-curve branch. It does not prove that the same original measure has a large signed coefficient.
+
+## 1. A fixed-source receiver on the actual target transpose
+
+Work at a real old \(p>3\) with \(p\mid t\) (the geometric proof even works at an arbitrary native value \(t\)). Suppose the target \(F=(X,Y;U,V)\) is on a fixed nonzero degree-\(\le d\) curve condition \(C(Z,g)=0\) in its **original** product-gap \(Z=rs\) and directed score \(g\), with \(r=X-Y,\ s=U-V\). Only its true exact/native unit stock \(Zg(g-t)\ne0\) is used; a fixed-degree menu is handled by a union. A primitive integral equation of degree \(\le d\) stays a nonzero polynomial at every prime, so the receiver does not need smoothness of \(C\) or its reduction.
+
+Fix one actual source row \(E\), including the four genuine physical source recuts when those are evaluated. Require the actual source chord gaps used in the horizontal \(N\) factors to be units, as in the existing live screens. In the **preassigned actual target transpose** \(F^\top=(X,U;Y,V)\), failures of one of the four literal H recuts, or any horizontal factor in the literal \(V\) crossing the actual fixed source, occupy at most \(O_d(p)\) target raw residue states. The target chart is not chosen individually in response to a phase. Actual vertical factors inside a shore require their usual separate live screen.
+
+Proof: after fixing a true projected \(Z,g\), the original target raw fibre is the absolutely irreducible biquadratic \(r\)-curve of the two-matching note. At a place \(r=\infty\), the actual two long coordinates \(X,Y\) both have pole order \(1\) relative to \(r\), and both \(U,V\) have pole order \(1/2\). All the leading coefficients are nonzero on the original unit locus. The transpose therefore pairs a long coordinate with a short one in **both** target chords.
+
+Each crossed target gap has pole order \(1\), its actual score has pole order \(3\), and its two-gap product has pole order \(2\). Thus none can be a constant prescribed from a fixed physical source. This pays every literal H product tag, score tag, and gap pole, including zeros added by a bounded set of physical reversals/recuts of the source. In the genuine full horizontal \(V\), use the actual source chord \((a,b)\), target chord \((c,d)\), and
+\[
+ U_0=f(c)-f(a),\qquad
+ N=(a-b)Q(c,d)-(c-d)Q(a,b),\qquad
+ B_0=(c-a)Q(d,b)-(d-b)Q(c,a),\quad Q(z,w)=z^2+zw+w^2+\kappa .
+\]
+The head factor \(U_0\) has a pole even when \(c\) is short. The leading pole of \(N\) is the square of the long coordinate multiplied by the unit \(a-b\), with order \(2\); its other summand has order \(1\). For \(B_0\) the leading contribution is the long-coordinate square times the short coordinate, of order \(5/2\), while the opposite summand has order \(2\). This orders the terms distinctly and works with either orientation of the crossed target chord. All factors are consequently nonzero functions on every fixed original \(Z,g\) fibre. Each bad equality cuts that true bounded-degree fibre in \(O(1)\) geometric points by Bézout, including any genuinely bad finite denominator. The original projected curve contributes \(O_d(p)\) pairs \(Z,g\), proving the claim.
+
+The same cusp argument shows why the opposite matching is the appropriate geometry: by the two-matching theorem, a two-dimensional component of the original collapsed surface must project *dominantly* in \(F^\top\). No inference from liveness alone to dominance is needed. Their conclusions address different conditions.
+
+## 2. The old product cap and remaining signed problem
+
+At a collection of real old factors of the same \(D\mid t\), suppose \(F\) is in the above projected chart (and has the original unit assumptions on these factors). If the *predetermined* transpose still fails a literal horizontal factor at many of those actual primes, select an existing admissible medium subproduct \(R\) of the failures. Conditional on the first complete actual source, the receiver above and CRT give at most \(O_d(1)^{\omega(R)}R\) recipient raw residue types modulo \(R\). The original \(R^{-1-\sigma}\) atom cap of the growing native stock pays this, unioning the genuine prime subsets and a subpower menu of curve conditions. The same argument works at a root-scale old prime when its genuine raw cap is available. A separate vertical-liveness condition for \(E,F^\top\) is unchanged. To obtain full H and V simultaneously, apply the receiver with every original literal horizontal factor in the fixed orientation, not with a regularized numerator or an invented inverse score test.
+
+This shows that a preassigned collapsed projection branch can be recut into a completely live and geometrically dominant opposite horizontal chart on its original sufficiently large genuine stock. It does not assert a coherent mixed lower on that new chart; equality of projected products in the original orientation can still give a proper structural signed floor instead of an excess-sensitive statistic. The overall scalar theorem is open.
+
+[Finite regression](../experiments/check_support_opposite_native_projected_chart.js) checks the predetermined target transpose on 604 actual raw residue types in a true native t=11339,p=23 packet; it tests the literal four H factors and both horizontal comparisons of the four source recuts. It does not simulate signed-mode extraction.
