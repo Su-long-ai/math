@@ -182,6 +182,61 @@ hypothetical \(n^{5+\delta}\) excess. So it rules
 out universal early prime locking but not a
 future argument on specially extracted excess.
 
+
+## 3. Why one paid ordinary prime still is not a finite early decoder
+
+This is a diagnostic finite calculation for the same physical multiplier,
+not a substitute for its positive original weight. Fix a **known**
+good prime \(p>3\) and the complete true opposite shore, so
+\(s\) and \(n_0=y/a\bmod p\) are prescribed and assume
+\(s n_0(n_0^2-s^2)\ne0\bmod p\). Fix also one known true raw
+head \(z\) of the shore to be recovered. The exact normalized
+curvature condition to be imposed is \(N_E=n_0\bmod p\).
+Write \(h=z-y_E\) for its first raw gap and
+\(H=h^2-3zh+3z^2+\kappa\) for the actual cofactor,
+and \(k=u-v,\ K\) for the other raw gap and cofactor.
+The actual two equations \(s=hH-kK,\ n_0=kH-hK\) imply
+\[
+ H(k^2-h^2)-n_0k+s h=0,\qquad K=(hH-s)/k.
+\]
+Over the algebraic closure of the finite field, the quadratic
+extension in \(k\) is genuine: its discriminant
+\((2hH-s)^2+n_0^2-s^2\) is a product of two coprime cubics,
+each of odd degree, hence is not a square. In this field the
+additional equation for the other midpoint \(u+v\),
+\[
+             (u+v)^2=(4K-k^2-4\kappa)/3 ,
+\]
+also gives a genuine quadratic extension. At the actual
+geometric place \(h=0,k=0\) the \(k\)-root is simple
+(the derivative in \(k\) is \(-n_0\)), \(k\) has order one
+as a function of \(h\), and \(K=(hH-s)/k\) has a simple pole.
+So the displayed function cannot be a square. The resulting
+degree-four curve over the \(h\)-line is geometrically
+integral, of absolute bounded degree/genus. At the lifted
+\(h=0,k=0\) place both other raw roots have a pole, while
+\(z-h\) is nonconstant. Their internal signed aliases are
+nonidentical: the second pair's sum and difference are
+nonzero functions, and a relation to the first pair
+would compare a pole to finite values at that place.
+Consequently boundedly many exceptional points aside,
+the Hasse bound gives \(p+O(\sqrt p)\) finite **raw**
+tuples satisfying the prescribed same \(s,n_0,z\),
+also after removing signed aliases to any fixed live
+opposite shore. The given \(z\) itself must be live
+against that opposite shore.
+
+Thus this physical slice has a whole native curve,
+even when the prime name has been paid and its
+coherent multiplier ratio is known. The finite
+calculation does not claim all these candidates are
+real elements of a sparse integer dictionary; it
+shows exactly why an \(O(1)\) residue completion bound
+cannot be used on this slice without a new independent
+physical observation. In §1 the prime name payment
+and any such extra residue observation would have
+to be obtained at their true positive weights.
+
 [Exact BigInt regression](https://github.com/Su-long-ai/math/blob/448c3791b4c623f193d3facd68d13e7179a6e227/experiments/check_support_multiplier_mahler_five_root_names.js)
 checks the actual common score, same five roots,
 private raw octets, polynomial formula, ordinary
