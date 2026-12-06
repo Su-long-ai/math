@@ -80,3 +80,22 @@ for(const [p,R,S] of L){
 console.log("exhaustive nonexceptional actual field rows",total,"max fibres by prime",records.join(","),"observed global max",mx);
 console.log("same physical octet [s,x1,x2,y1,y2]",...[s,x1,x2,y1,y2].map(String),
  "paid common primes",L.map(r=>r[0].toString()).join(","),"joint actual combined per-prime options",options);
+
+const pe=31,k=17;
+const seenR=new Uint8Array(pe**4),seen3=new Uint8Array(pe**4);
+let mR=0,m3=0,wh=0;
+for(let a=0;a<pe;a++)for(let b=0;b<pe;b++)for(let c=0;c<pe;c++)for(let d=0;d<pe;d++){
+ const [s,N1,N2]=data(a,b,c,d,k).map(i=>m(i,pe)),N3=m(data(a,d,b,c,k)[1],pe);
+ const r=m(a+b+c+d,pe);if(!r)continue;
+ const u=m(a+d,pe),z=m(b+c,pe),v=m(a-d,pe),w=m(b-c,pe);
+ const sel=[a+b-c-d,a+c-b-d,a+d-b-c].map(i=>m(i,pe));
+ const sn=m(N1+N2+N3,pe),B=m(r*r*r+16*k*r,pe),Cs=m(20*s+12*sn,pe);
+ const A=[N1,N2,N3].map(i=>m(8*s+28*i-12*sn,pe));
+ yes(sel.every((t,i)=>m(7*r*t*t,pe)===m(A[i]-B,pe))&&m(21*sel[0]*sel[1]*sel[2],pe)===m(B+Cs,pe),
+   "actual three-recut Walsh identities");
+ yes(m(7*r**3*(B+Cs)**2-9*(A[0]-B)*(A[1]-B)*(A[2]-B),pe)===0,"actual degree-nine raw sum polynomial");
+ const ucode=((s*pe+r)*pe+N1)*pe+N2,icode=((s*pe+N1)*pe+N2)*pe+N3;
+ const cu=++seenR[ucode],ci=++seen3[icode];yes(cu<=32&&ci<=72,"both no-head actual bounds");
+ mR=Math.max(mR,cu);m3=Math.max(m3,ci);wh++;
+}
+console.log("three-recut/known-ordinary-sum test rows",wh,"observed maxima",mR,m3);
