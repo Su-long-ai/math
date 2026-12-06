@@ -37,3 +37,12 @@ C_z(J,K)=a_z(J)h_z(J)+b_z(J)K+c_z(J)K^2,
 qquad h_z(J)=G_z(J)-t,
 ]
 where (a_z,b_z,c_z) are the specialized coefficients of one global carrier. Seek a two-head resultant/norm that removes the (J)-dependence or a uniform integral-point bound that is strong enough on the original root set. Keep the true (j,k,g,t), coefficient heights, and the original row measure; do not assume the discriminant is a square polynomial or replace the physical roots by independent samples.
+
+## Variable-coefficient extension
+
+The note now also proves an exact two-boundary discriminant reduction for every carrier of bidegree at most `(2,2)`, with variable polynomial coefficients. The boundary conditions force the constant coefficient and the first two (K)-coefficients to share the actual source gap (j); after swapping the chords, the other boundary similarly shares (k). Every physical row therefore satisfies the paired integer-square identities
+[
+b_1^2-4a_1c_1(g-t)=(b_1+2c_1k)^2,qquad
+b_2^2-4a_2c_2g=(b_2+2c_2j)^2.
+]
+This is an exact reduction, not yet a row-count bound. It gives the next concrete target: eliminate the row-dependent quotient coefficients or combine the paired square conditions with the true prime/valuation lattice.
