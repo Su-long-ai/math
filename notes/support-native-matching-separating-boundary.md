@@ -30,4 +30,4 @@ A real simple example for pure cubes uses the two disjoint true matching pairs \
 \[
          (S-H)(S-4704/5+H)=-(1032/5)\,H^3 .
 \]
-It has a smooth cubic reduction at 13, and its two finite marked points are genuine tangent triple contacts. Both \(H\) factors divide the exact physical \(S\), with no sign or score replacement. This is a finite support example, not a claim of large matching energy. Infinite-order finite boundary with no separating cert remains unpriced. The unconditional scalar eighth moment remains open.
+It has a smooth cubic reduction at 13, and its two finite marked points are genuine tangent triple contacts. Both \(H\) factors divide the exact physical \(S\); the two score sums are in the same true class \(9\bmod41\), with actual ambient injective cubic scores modulo 41 and distinct raw endpoints. [Exact check](../experiments/check_support_matching_boundary_unit.js) verifies these physical facts and smooth reduction. This is a finite support example, not a claim of large matching energy. Infinite-order finite boundary with no separating cert remains unpriced. The unconditional scalar eighth moment remains open.
