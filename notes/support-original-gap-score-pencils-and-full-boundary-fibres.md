@@ -55,6 +55,18 @@ Therefore the outside-prime part of \(X_0\) divides \(\gcd(|J|,|X_0|)^{d-1}\), a
 
 The [same-physical integer regression](https://github.com/Su-long-ai/math/blob/1225e11274397fdccff088eabea79963f874c56b/experiments/check_original_gap_line_pencil_and_repeated_boundary.mjs) exhibits a genuine nonconstant score pencil containing **both** old boundaries, and a separate true repeated boundary setwise example where the outside \(5^2\) factor of the cofactor is exactly an own critical gcd. Thus one cannot replace the second argument by fictitious full polynomial divisibility.
 
+**Odd-only setwise boundary.** Even the entire setwise fibre need not be a boundary. Write \(P=c\prod_iP_i^{e_i}\) as above and let \(P_{\rm odd}=\prod_{e_i\ {\rm odd}}P_i\). Assume only \(P_{\rm odd}\mid B,D\) and \((A,P_{\rm odd})=1\). The even-multiplicity roots in \(G=0\) may give arbitrary other lines. On the same actual small-own-critical-gcd stock this still costs \(O(LnM^\eta)\) at fixed \(C\).
+
+Indeed repeat the divided identity with \(P_{\rm odd}\) in place of \(P_{\rm red}\). Outside the early primes of denominators, \(C\), and pairwise resultants among the distinct \(P_i\)'s and between the odd factors and \(A\), a prime dividing \(X_0\) is attached to a unique \(P_i(T)\). If \(e_i\) is odd then the identity gives \(v(X_0)\le(e_i-1)v(P_i(T))\), so this prime divides \(J\). If \(e_i\) is even and \(v(X_0)\) is odd, then \(v(J)=e_i v(P_i(T))-v(X_0)\) is odd and positive. In particular the outside-prime signed squarefree representative of \(X_0\) divides its actual own critical gcd, and is of size at most \(M^\eta\). The early part gives only \(L\) squareclasses; hence the normalized true cofactor has \(O(LM^\eta)\) allowed squareclasses.
+
+Each prescribed squareclass \(X_0=d z^2\) costs \(Ln\) per exact \(C\), not because the integer value \(X_0\) is prescribed but by a second real norm. At the fixed true head \(x\),
+\[
+   X_0=J^2-3xJ+3x^2+\kappa
+   \quad\Longrightarrow\quad
+   (2J-3x)^2-4d z^2=-3x^2-4\kappa .
+\]
+The nonzero right side gives the uniform polynomial-height quadratic norm count; at the at most two exceptional actual heads choose the first mate directly. Then \(G=J X_0\) is read and the other physical chord uses its true fixed-score divisor bound. This yields the claimed \(LnM^\eta\) original price. The added [nonpure real check](https://github.com/Su-long-ai/math/blob/d449b23205bcdc332099f77a90a8271169758eeb/experiments/check_original_gap_line_pencil_and_repeated_boundary.mjs) has an even-multiplicity line which is not the old boundary, and an actual outside odd cofactor prime \(7\) in the own critical gcd; the half-boundary hypothesis is genuinely weaker than requiring the whole setwise boundary fibre.
+
 ## 3. Exact coverage, not a supply statement
 
 With a bounded menu of such exact carriers supplied separately per \(C\), the unconditional cases cost \(Ln^5\) in the original row-square population by summing \(Ln\,m_C\) and \(\sum_Cm_C\le n^4\). On a genuine small-critical-gcd stock the setwise case costs \(Ln^5M^{(d-1)\eta}\), useful at a fixed excess when \(\eta\) is chosen with that margin. No assertion says that modular concentration lands on a pencil, or that a general polynomial-pole line field satisfies the full-boundary divisibility. A parameter family of lines not a pencil and approaching only one vanishing conjugate at the boundary is still outside this result. **Main theorem OPEN.**
