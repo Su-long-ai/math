@@ -1,0 +1,44 @@
+# Two or three physical coordinate curves at quartic infinity give the degree-twelve price
+
+**Unrestricted scalar eighth moment OPEN.** Any supplied genuine geometrically integral raw type \((3,4)\) carrier whose true infinity contains **exactly two or three** distinct physical coordinate Fermat cubics has original unary bound \(Ln(1+M^{1/12})\), hence \(LJ n^{5+1/6+o(1)}\) at critical raw height. Here \(J\) is the originally supplied carrier menu. There is no normality assumption, no positive-genus assumption on a newly used head, and no alteration of the opposite exact layer weights. The result includes distinct normal and nonnormal fixed-loss patterns; it does not cover zero, one, or all four of the coordinate cubics.
+
+Write the actual signed cubic \(\sum_h(X_h^3+\kappa X_hW^2)=C W^3\), \(x_h=X_h/W\), with \(C\ne0\) and the usual ambient critical levels removed, and actual quartic \(Q_4\). Write \(H\) for its real Cartier infinity, viewed on the smooth Fermat surface, and \(D_h=(X_h=0)|_{V_\infty}\). Use the true normalized graph contact divisibility [for a physical raw head](https://github.com/Su-long-ai/math/blob/4dffdc85f7289f6b64d1f89682a6605f27bd48e4/notes/support-raw-head-boundary-contact-divisibility.md). If an absent head \(D_h\) has Stein degree one, its true generic affine fibre is geometrically integral of raw degree twelve (there is no fixed boundary loss). That genuine head gives the asserted price by [Paredes–Sasyk's uniform integral curve theorem](https://arxiv.org/pdf/2101.12174#page=3) after the bounded special-head exceptions, charged \(Ln\).
+
+## 1. Actual true contacts restrict both absent heads
+
+If \(D_h\) is absent, \(H\cdot D_h=12\). Its contact multiplicity at every geometric contact is divisible by the true Stein degree \(k_h\). Each other coordinate cubic in \(H\) contributes a triad of three distinct points, and these triads are disjoint (there is no point with three zero coordinates on \(V_\infty\)). If three coordinate cubics are in \(H\), the remaining absent head's nine distinct contacts give \(k_h=1\).
+
+If there are exactly two coordinate cubics \(D_a,D_b\) in \(H\), each of the two absent heads \(j,k\) has six distinct marked contacts, so \(k_j,k_k\le2\). If either is one, the theorem follows. Assume both are two; then every one of those twelve marked incidences has contact multiplicity exactly two and there are no other contacts on \(D_j\) or \(D_k\). Consequently the residual quadratic section \(H-D_a-D_b\) restricts to a scalar times \(X_aX_b\) on either \(D_j,D_k\), by their exact effective zero divisors. These are literal quadratic identities on their coordinate planes (degree two is below the irreducible Fermat cubic). Comparing on \(X_j=X_k=0\) equates the nonzero scalars, so
+\[
+                    Q_\infty=X_aX_b(cX_aX_b+d X_jX_k),\qquad c\ne0 .
+\]
+
+At each true marked contact of the absent heads the normalized graph has rank two. If the literal first \(W\)-coefficient \(Q_3\) is nonzero at such a contact, the first \(W\)-jet at the original local centre can have an extra coefficient linear in the actual head \(t\), but cannot vanish identically (its constant term is \(Q_3(P)\)). The genuine rank-two Weierstrass polynomial would be Eisenstein with trivial residue, impossible. Here the first movement of the remaining implicit ambient coordinate is zero in \(W\) at \(t=0\) because \(V_C\) has no linear \(W\)-term. Thus \(Q_3\) vanishes on all twelve points. On \(D_a\) it has the six zeros of \(X_jX_k\), so \(Q_3|D_a=X_jX_k L_a\) for a genuine degree-one section there; likewise on \(D_b\). On their common triad the \(X_jX_k\)'s are units, and the two linear sections agree there. Therefore their linear representatives agree on the line \(X_a=X_b=0\) (three distinct points), and lift to a common literal linear form \(L\). Subtracting \(X_jX_k L\), the remaining cubic top is divisible on \(V_\infty\) by \(X_aX_b\), with linear quotient \(B\). Removing the true cubic multiples gives the exact affine-meaningful homogeneous equation
+\[
+ Q_4=c(X_aX_b)^2+d X_aX_b X_jX_k+
+                 W X_jX_k L+W X_aX_b B+W^2 Q_2 .
+\]
+
+## 2. A nonzero cross coefficient has an already priced true multipole
+
+At an actual \(P\in D_j\cap D_a\) set \(X_j=tW\), \(X_a=WV\), with real normalized graph over \(\overline{\mathbf Q}(t)\). This scaling holds on all branches because an order of \(X_a\) less than one gives a unique lowest-order term \(c(X_aX_b)^2\). Let \(A=X_b(P)\), \(T=X_k(P)\), both nonzero. After division by \(W^2\) the quadratic in the actual residue variable \(V\) is
+\[
+                     c A^2 V^2+A(dTt+B(P))V+tT L(P)+Q_2(P).
+\]
+Its discriminant has \(t^2\)-coefficient \(d^2 A^2T^2\). If \(d\ne0\), the residue either splits geometrically (impossible if the true head degree is two) or has two geometric poles of the actual head and genus zero. The degree-two residue field then equals the true Stein field over geometric constants. A smooth rational row gives a rational point on that base, so the [genuine rational multipole denominator argument](https://github.com/Su-long-ai/math/blob/e6b78c74262a54e11f5d599438770b18bf9e9ccc/notes/support-native-stein-rational-boundary-prices.md) gives a subpower menu of the actual integer \(x_j\); each genuine fixed-head raw curve costs \(O(n)\) by a bounded-degree grid count. This does not require all of the raw surface normal: the true finite Stein map extends at actual smooth rows, and affine conductor curves themselves are paid \(Ln\).
+
+## 3. The silent cross coefficient cannot leave two unpaid quadratic heads
+
+Now \(d=0\), so \(H=2D_a+2D_b\). If \(L=0\), the actual local transverse multiplicities at both axes are two (the top has order two, \(Q_W\) vanishes, and the genuine quadratic part in local transverse coordinates contains the nonzero \(X_h^2\) term). These are the actual normalized fixed losses by the length identity in [the high fixed-loss note](https://github.com/Su-long-ai/math/blob/6be23d773fc7be5a039d2024ce84e162181c06e0/notes/support-quartic-high-fixed-loss-newton.md). Use the [double-double quartic receiver](https://github.com/Su-long-ai/math/blob/c23fd212da5b4ec992ee4ba5a46c04c46fcfee33/notes/support-nonnormal-double-double-quartic-stein-graph.md), which needs no hypothesis that the spare head is selected.
+
+If \(L\ne0\), consider for each absent head its six marked contacts. If each head has at least one marked contact with \(L(P)\ne0\), its displayed residue discriminant with \(d=0\) is genuinely affine-linear in its actual head \(t\), so its actual quadratic head field supplies \(\zeta_j,\zeta_k\) with \(\zeta_h^2=x_h-r_h\) after geometric scaling. At least one actual doubled axis is smooth at its generic point on \(S\), since \(Q_W|_{D_a,D_b}=X_jX_k L\) cannot vanish identically on both when \(L\ne0\) is linear. On that real axis \(W\) has order two, the residue field is the actual Fermat curve's, and the two \(\zeta\)'s have the same order \(-1\). Therefore
+\[
+                       \operatorname{res}(\zeta_j/\zeta_k)^2=X_j/X_k
+\]
+on the actual axis. But this ratio has simple zeros at one of its coordinate triads and disjoint simple poles at the other, so cannot be a square. The argument uses the boundary residue of the same genuine functions, not an abstract simultaneous quadratic approximation.
+
+Thus some absent head, say \(j\), has \(L(P)=0\) at all six of its marked contacts. Their distinct triad lines in \(X_j=0\) force \(L=\lambda X_j\), \(\lambda\ne0\). Return to a true \(D_j\cap D_a\) graph. Its leading residue discriminant is constant, and so must vanish (otherwise it splits). Hence its rank-two residue polynomial has a double root \(V_0\) independent of the transcendental actual \(t\). In the divided equation \(Q_4/W^2\) the \(W\)-first jet evaluated at \(V_0\) has unique \(t^2\)-term \(\lambda X_k(P)t^2\), coming from \(W X_jX_k L\). The coefficients \(B,Q_2\) contribute only affine-linear dependence in \(t\) to this jet, and the genuine implicit cubic coordinate moves by \(O(W^2)\) because the two vanishing coordinates and \(W\) have zero first derivatives in that equation at the contact. Formal square completion at the double root changes no \(W\)-first coefficient. Thus the first jet is nonzero and the actual normalized graph ramifies with residue degree one, contradiction.
+
+All cases therefore have the degree-twelve head price or a cheaper explicit count. With the original opposite physical layer counts \(\sum_Cm_C\le n^4\) and the given \(J\), the stated paired upper follows in this scoped boundary class.
+
+[Exact regression](https://github.com/Su-long-ai/math/blob/ee4b9a8e42279735cec7f43eed5a53990860020f/experiments/check_support_quartic_two_coordinate_boundary.py) verifies the actual residue discriminant and the noncancellable quadratic first jet.
