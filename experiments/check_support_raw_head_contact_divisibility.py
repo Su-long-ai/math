@@ -46,6 +46,44 @@ def check(p):
     print("split prime, residual plane/slot tests, repeated-coordinate tests",p,visited,repeated)
 
 
+
+def rankmod(M,p):
+    M=[list(row) for row in M]
+    n=0
+    for j in range(len(M[0])):
+        pivot=next((i for i in range(n,len(M)) if M[i][j]%p),None)
+        if pivot is None:
+            continue
+        M[n],M[pivot]=M[pivot],M[n]
+        c=pow(M[n][j]%p,-1,p)
+        M[n]=[c*x%p for x in M[n]]
+        for i in range(n+1,len(M)):
+            a=M[i][j]%p
+            if a:
+                M[i]=[(x-a*y)%p for x,y in zip(M[i],M[n])]
+        n+=1
+    return n
+
+
+def triple_jets(p):
+    mons=[(i,j,3-i-j) for i in range(4) for j in range(4-i)]
+    data=[]
+    for c in range(p):
+        if (c**3+1)%p:
+            continue
+        for s in range(3):
+            # At u=0, d(v)/du and d²(v)/du² both vanish, and conversely.
+            data.append([pow(c,j,p) if i==s else 0 for i,j,k in mons])
+            data.append([pow(c,i,p) if j==s else 0 for i,j,k in mons])
+    assert len(data)==18
+    fermat=[int(max(i,j,k)==3) for i,j,k in mons]
+    assert all(not(sum(a*b for a,b in zip(r,fermat))%p) for r in data)
+    assert rankmod(data,p)==9
+    print("split prime, cubic Fermat-jet equations and rank",p,len(data),rankmod(data,p))
+
+
 if __name__=="__main__":
     check(7)
     check(13)
+    triple_jets(7)
+    triple_jets(13)
