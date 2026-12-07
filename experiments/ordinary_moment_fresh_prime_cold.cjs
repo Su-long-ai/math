@@ -139,3 +139,19 @@ for(const q of [7,11,13,23,29,47])for(const kappa of [0,1,2,-3]){
 }
 assert.ok(nodeA1>0&&nodeA2>0);
 console.log("PASS",jointFinite,"complete conditional cells;",privateLevels,"private marginals;",nodeA1,nodeA2,"A1/A2 finite jets");
+
+let flatTests=0;
+for(const p of [7,11,23]){
+  const chi=Array(p).fill(-1);chi[0]=0;
+  for(let j=1;j<p;j++)chi[mod(j*j,p)]=1;
+  const nonsquare=chi.indexOf(-1);
+  const mu=(h,g)=>1+chi[mod(h*h-nonsquare*g*g,p)];
+  let V=0,W=0;
+  for(let h=0;h<p;h++)for(let g=0;g<p;g++){V+=(mu(h,g)-1)**2;W+=mu(h,g);}
+  assert.equal(V,p*p-1);assert.equal(W,p*p);
+  for(let H=0;H<p;H++)for(let G=0;G<p;G++){
+    let C=0;for(let h=0;h<p;h++)for(let g=0;g<p;g++)C+=mu(h,g)*mu(h-H,g-G);
+    assert.equal(C,H||G?p*p-1:2*p*p-1);flatTests++;
+  }
+}
+console.log("PASS",flatTests,"dense flat-spectrum Kummer autocorrelations");
