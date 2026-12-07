@@ -1,5 +1,8 @@
 # STATUS
 
+[86411ea7: original native affine-relation exclusion](checkpoints/original-native-no-short-shore-score-relations.md). On almost all the actual single-assigned high-prime edges, both physical four-score shores avoid all balanced modular relations of height n^(1/4+δ/48), or n^(1/3+δ/24) on a full scalar excess. The old signed winner survives unchanged. Therefore even after seeing the whole octet and its assigned lag divisor, neither shore admits a short unrestricted one-/two-step modular explanation in the explicit ranges. This is not a signed lower above physical self. The separate [joint Archimedean and prime-power slice refinement](https://github.com/Su-long-ai/math/blob/7edc4956eb2fff24bc135f5b0a321cad14192f50/notes/support-rank-two-joint-archimedean-padics-slice-length.md) sharpens the integer two-direction count on proper noncollinear containers.
+
+
 [c847cbc1: fifth-power range for arbitrary moving rank-two integer output progressions](checkpoints/original-moving-rank-two-output-progressions.md). Each true octet may choose both integer steps and its translate after seeing all eight outputs. If the long/short index widths are K≥B, their total is ≤L n⁴ K^(1/3) B⁵; in particular subpower short width and long width up to n³ are paid. This extends the peer moving one-direction bound by a bounded-overlap cover, two congruences at one actual triple, and a two-outlier positive count. The [true-cubic and net regression](experiments/check_true_rank_two_output_containers.js) checks 46 disjoint octets, 2,576 noncollinear certificates and 39,168 congruence kernels. No automatic rank-two cover, no unrestricted closure.
 
 
