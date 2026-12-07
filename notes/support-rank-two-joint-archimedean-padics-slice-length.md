@@ -1,6 +1,6 @@
 # Joint real and p-adic slice length for the actual rank-two score carrier
 
-**Unrestricted scalar \(E_8\) open.** This improves the within-container slice estimate of the native rank-two positive count. It does not supply rank-two carriers on the original excess. The separate two-congruence/noncollinear-triple net supplies the container enumeration; we do not replace that total or change which original octets are covered.
+**Unrestricted scalar \(E_8\) open.** This improves the within-container slice estimate of the native rank-two positive count. It does not supply rank-two carriers on the original excess. The [two-congruence/noncollinear-triple net](https://github.com/Su-long-ai/math/blob/c847cbc1/checkpoints/original-moving-rank-two-output-progressions.md) supplies the container enumeration; we do not replace that total or change which original octets are covered.
 
 Fix an integer cubic \(f\), actual root set of size \(n\) at height \(M\), and \(K\ge B\ge1\) of polynomial height. A strongly proper score box is indexed by \(u+s i+t j\), with \(s>0\), long span \(K\), short span \(B\); no nonzero integer kernel vector in the required constant dilation of \((K,B)\). With the original shear \(t'=t-s\ell\), \(0\le\ell<K/B\), work in any enlarged physical container with \(|i|\le C K\), \(j\) lying in an interval of \(O(B)\) consecutive integers, and put \(z_j=u'+t'j\), \(P_s=s/\gcd(s,t')\). If \(P_s\le B\), strong properness of the original box and the shear imply
 \[
@@ -97,3 +97,5 @@ The number of actual noncollinear triples in that container is \(\gg m^2r\), and
                 \left(K^{1/12}B^5+K^{1/3}B^{9/2}\right).          \tag{7}
 \]
 Taking just \(m\le n\) gives \(Ln^4\) times the displayed parentheses, improving \(Ln^4K^{1/3}B^5\) by at least \(B^{1/4}\) since \(K\ge B\), and by \(B^{1/2}\) for \(K\ge B^2\). The rank-one/collinear and nonproper branches retain their separate exact integer-progression prices; (7) only charges the proper noncollinear branch. It does not discard any position based on a new phase test.
+
+[Exact finite ledger](../experiments/check_rank_two_joint_cubic_slice_lengths.js): 84,700 cubic (p)-adic residue fibres, including 36,035 with fixed bad-prime allowances and 33 exact discriminant-zero fibres; 14,160 joint weighted-slice profiles. The tests verify class sizes and arithmetic inequalities, not asymptotic coverage.
