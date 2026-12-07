@@ -40,4 +40,26 @@ Reduce the canonical \(k s C(j-r)(k-s)(jk-rs)\) modulo \(17^2\) using \(D=1,d=2\
 
 If desired, pad the examples with \([1,D]\) to get \(n=D+11\), raw height \(M\asymp D^2\), and true raw CRT dictionary caps \(O(n/Q+1)\) at the same \(Q=n^{1/a+o(1)}\). For fixed \(a\) large this matches the small-packet near-critical scale, omitting only the unsupported hypothesis of a fixed-power scalar excess. The construction distinguishes two exact completions; it does not assert polynomial conditional multiplicity or that no short \(n^\delta\) menu could cover a hypothetical excess. It rules out only a pointwise upgrade from these real measurements to a unique rational power class. An independent source of genuine short early coverage is still required.
 
-[Regression](../experiments/check_support_paid_recut_twin_power_classes.js) verifies the base discriminants and one fully specified same-paid-\(Q\) example at depth 3 using two small measuring primes; it checks the actual cubic equality, the exact raw and literal word agreements at that depth, all six valuation-one contacts at each prime, early polynomials on both targets and the source, and a witness outside prime separating every exact power class.
+## 4. Not an exact ordinary diagonal; also a fixed nonpure cubic
+
+The original source of §1 has ordinary defect \(x-y-u+v=4\), the same as the targets. To remove that restriction **without changing either \(F_\pm\)**, use the taxicab source
+\[
+ E_{\mathrm{tax}}(d)=(d+2,\ 9(d-2);\ 10(d-2),\ 12(d-2)).
+\]
+Since \(12^3-9^3-10^3=-1\), its pure cubic score is \((d+2)^3-(d-2)^3=12d^2+16\). Its ordinary defect is \(16-6d\), so the genuine source–target ordinary displacement is \(12-6d\ne0\). The two genuine targets have the same **exact** ordinary defect \(4\), not just a congruence. In particular attaching the exact ordinary displacement or any inventory of its genuine ordinary affine divisors cannot distinguish the two power classes.
+
+Now use \(d\equiv4\bmod p\) on the measuring bank. The rational base is \(E_*=(6,18;20,24)\), \(F_*=(21/2,23/2;7/2,17/2)\), with respective recut triples \((208,15600,15312)\) and \((208,-1702,-1638)\). These are on the same live charts; the two calibration discriminants have squarefree classes
+\[
+ -3\cdot5\cdot13\cdot19\cdot23\cdot83\cdot191,\qquad
+ -3\cdot7\cdot13\cdot29\cdot59\cdot71\cdot97 .
+\]
+Use the corresponding fixed progression, including \(8\cdot17^2\), and impose \(d\equiv8\bmod17^2\) independently. The \(D=1,d=8\) reduction gives \((\mathcal A_+,\mathcal A_-)=(204,149)\bmod17^2\), again valuations \(1,0\). At the real large roots, the two crossed midpoint norms are nonzero: the terms from the target gaps are of size \(\asymp d^5\), whereas the source terms are \(O(d^3)\). The two \(C\) gates remain nonzero, and for the negative source upper score \(G\), \(X^3-G\) now lies strictly **between** \(X^3\) and \((X+1)^3\); this again excludes a rational root. The other nonzero factors follow directly from the linear gap formulas, e.g. \(jk\sim16d^2\) but \(r_\pm s_\pm=(d\mp D+O(1))^2\) with \(d>4D\). Thus the no-inference witness survives removing the exact ordinary diagonal.
+
+It also works for the one fixed **nonpure** \(f(z)=z^3+16z\). Keep \(F_\pm(d)\) and use \(E_{\mathrm{tax}}(d+4)\). The ordinary defect becomes \(-6d-8\), the two targets' ordinary defect is still 4, and all three now have score \(12d^2+80\) exactly. Repeat the same bank and valuation checks with
+\[
+ (t,N_1,N_2)(E_*)=(272,534416,522512),\qquad
+ (t,N_1,N_2)(F_*)=(272,-1766,-1702).
+\]
+Here \(N\) uses the same signed expression with \(+16\) in each quadratic cofactor. The discriminant classes are \(-2\cdot3\cdot11\cdot13\cdot31\cdot83\cdot107\cdot127\cdot263\cdot883\cdot1019\) and \(-2\cdot7\cdot11\cdot13\cdot23\cdot37\cdot47\cdot113\). Impose \(d\equiv22\bmod17^2\) and \(D\equiv1\bmod17^2\); the literal residues are \(170,22\) modulo \(17^2\), hence the same outside valuation split. The monic rational-root check uses \(f(X)<f(X)-G<f(X+1)\). This gives a genuine fixed-cubic example without relying on a pure-cube-only exact projection claim.
+
+[Regression](../experiments/check_support_paid_recut_twin_power_classes.js) checks the relevant base discriminants and one fully specified example of each of the three versions at depth 3, using fixed measuring prime pairs \(71,103\), \(73,131\), and \(53,109\), respectively. It verifies raw/scalar equality, the actual rational word agreements, twelve valuation-one contacts and six early-polynomial incidences per example, and the outside valuation separating every exact power class. As before each construction has only two named completions, not a lower bound on any scale of excess.
