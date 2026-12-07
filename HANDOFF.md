@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**December 7: [one common mode on a bank carrying the original marked stock](https://github.com/Su-long-ai/math/blob/1b3f6d291712304586fbc116727d6aa583af1a22/checkpoints/original-one-index-pooled-native-primes-and-empirical-null.md).** Each actual eight-root edge is charged to at most one large prime dividing its original nonzero lag. One polynomial-height integer now indexes the whole native bank's high Mellin characters; the additive frequency can simply be +1 everywhere. A single gauge per actual four-root source, independent of the edge's prime, still supplies the pooled square-root signal; the higher-digit reference is exactly zero even keeping every actual shallow cell weight. This saves the one-prime mass loss, but does not exceed the true sparse sampling scale or give the fifth-power count. **OPEN.**
+
+
 **December 7: [a mixed phase beats the complete reference at one original superlinear prime and survives deep lifts](https://github.com/Su-long-ai/math/blob/67a594626501deea3aae5c4d46938fb9c605f93d/checkpoints/original-superlinear-primitive-and-same-tame-wild-persistence.md).** On the same original weighted octets one shallow additive/tame mixed mode exceeds its true source-conditioned complete reference; keeping that choice fixed, many primitive higher multiplicative digits at the very same old prime still beat the correctly lifted reference. No higher divisibility of the original lag is assumed. The actual integer target roster is sparse, and a matched saving for that roster remains missing. **Main theorem OPEN.**
 
 
