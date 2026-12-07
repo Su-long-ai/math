@@ -78,3 +78,48 @@ Indeed the kernel average is \(1\) on each punctured axis, \(-2/(p-1)\) off the 
 For example, on the abstract finite-cell weight \(\nu=\lambda{\bf1}+\tau\delta_{(0,0)}\) every \(\Lambda_{c_0}\) vanishes, since the whole-plane multiplier at zero and \(\mathcal K_{c_0}(0,0)\) are zero. This shows why a joint atom spike does not by itself imply a positive value in (6). It is not an integer scalar counterexample, and is not used in the selection theorem. The open gates are the true excess-specific input for (6), or a way to use the coldness at a **fresh** prime without replacing it by the old \(p\mid t\) needed by other phases.
 
 Regression: `node experiments/ordinary_moment_fresh_prime_cold.cjs` (DFTs including both axes and rescalings; exact centered identity on nonuniform old-lag row weights; fixed true \((t,h,g)\) decoding; spiked null check).
+
+
+## 4. The real complete conditional law is not uniform
+
+For a fixed \(\kappa\in\mathbb F_p\), use the depressed cubic \(f(X)=X^3+\kappa X\) (change of roots/coordinates from an integral cubic is invertible at the good primes). This section gives the **finite-field reference**, not a claim the genuine stock has this law. For \(h,g\) computed in the depressed coordinates, let \(R_\tau(h,g)\) count all field quartets with cubic lag \(\tau\), and \(R_\tau^\circ\) the count when the quartet's four raw residues are distinct. Write \(U_\tau^\circ=\sum_{h,g}R_\tau^\circ(h,g)\). Uniformly for \(p>3,\kappa,\tau\), the completely private reference has
+\[
+ U_\tau^\circ=p^3+O(p^2),\qquad
+ V_h^\circ,\ V_g^\circ,\ V_{hg}^\circ=O(p^3),                   \tag{7}
+\]
+where each \(V\) is centered at this reference's own total, as in (6) for one lag. In particular for \(p\equiv11\bmod12\), its normalized complete (3) has \(c_0\)-average \(O(p^{-3})\) and fixed-\(c_0\) size \(O(p^{-2})\). These are more accurate scales than declaring the reference identically zero.
+
+**Joint fibres.** Use \(S=x+v,\ d=x-v,\ e=y-u,\ y+u=S-h\). For \(h\ne0\) the equations are exactly
+\[
+ e^2=(S-g/h)^2+C,\quad d^2=(S-g/h-h)^2+C,\quad
+ C=\frac{4(\tau-\kappa h)-h^3}{3h}-\frac{g^2}{h^2}=-\frac{4K}{h^2}. \tag{8}
+\]
+When \(C\ne0\) both quadratic factors have simple geometric roots. Their product is not a square: the two root sets could agree only when their centers agree, excluded by \(h\ne0\). The one-variable Weil bound therefore gives \(R_\tau(h,g)=p+O(\sqrt p)\), uniformly, even if the factors share one root. The \(C=0\) cells are \(O(p)\) per \(\tau\) and have size \(O(p)\) before deletion; all their points have a cross-sign raw repeat because \(K=0\). At \(h=0,g\ne0\), the cubic fixes \(S=2\tau/(3g)\), and \(d^2-e^2=2g\) gives \(p-1\) points. At \(h=g=0\), sums and products agree, so only \(\tau=0\) occurs, with exactly \(2p^2-p\) raw repeats, all removed. For a fixed \((h,g)\) not in these repeat-large cells, a cross-sign repeat either is impossible by \(K\), or \(h=0\) forces \(g=0\); a same-sign repeat \(d=0\) or \(e=0\) leaves \(O(1)\) choices by (8) or by \(d^2-e^2=2g\). Thus the squared deviations of the private joint counts from \(p\) sum to \(O(p^3)\).
+
+**Linear marginal.** For \(h\ne0\), put \(j=x-y,\ k=u-v=j-h\) and \(D=(4(\tau-\kappa h)-h^3)/(3h)\). Counting the split/non-split conic in the two literal sums \(x+y,u+v\) gives
+\[
+ \sum_g R_\tau(h,g)=p^2+1+p\chi(D)\bigl(3+\chi(h^2+4D)\bigr).
+\]
+Indeed the \(j,k\ne0\) terms give \(p-\chi(jk)\) except when \(jk=D\), where they give \(p+(p-1)\chi(jk)\). The \(j=0,h\) terms together give \(2p(1+\chi(D))\), and \(\sum_j\chi(j(j-h))=-1\). At \(h=0\), equal \(j=k\ne0\) gives a difference of squares and hence \(p-1\) per \(j\) for \(\tau\ne0\), \(2p-1\) per \(j\) for \(\tau=0\); \(j=k=0\) contributes \(p^2\) only at \(\tau=0\). The \(h=0,\tau=0\) marginal is originally \(3p^2-3p+1\). A cross-sign repeat with \(h\ne0\) fixes the remaining directed raw gap \(h\), giving \(O(p)\) total by the quadratic cubic-gap formula; at \(h=0,\tau=0\) two raw matchings contribute \(2p^2-p\) exactly. A same-sign repeat fixes, for each possible repeated root \(x\), the other sum \(2x-h\); its score gives at most two possibilities except \(2x-h=0\), which gives at most \(p\) for that one \(x\). Thus every private linear marginal is \(p^2+O(p)\). This also proves the total-mass estimate in (7).
+
+**Quadratic marginal, including genuinely singular levels.** For \((g,\tau)\ne(0,0)\), compactify the actual signed second and third moments as a \((2,3)\) complete intersection in \(\mathbb P^4\):
+\[
+ \sum_i\epsilon_i X_i^2= g W^2,\qquad
+ \sum_i\epsilon_i X_i^3+\kappa W^2\sum_i\epsilon_i X_i=\tau W^3,
+ \qquad \epsilon=(+,+,-,-).
+\]
+The quadric is integral and the cubic does not vanish identically on it (even at \(W=0\), use opposite signs with raw roots \(1,-1\)). The quadric is smooth near every point of the intersection, including when \(g=0\): its only possible vertex would require \((g,\tau)=(0,0)\). We give the full singularity check over the algebraic closure.
+
+* At \(W=0\), proportionality of the gradients says all the nonzero \(X_i\)'s are equal, and their signed number is zero. There are exactly five points (four supports of size two and one full support). Scale their nonzero entries to \(1\). Subtract \(3/2\) times the quadric from the cubic. The quadratic form in the two raw tangent coordinates in the chart is nondegenerate: for support of size two it has two nonzero diagonal terms on the two zero slots; on full support it is a unit multiple of \(u^2-v^2-(u-v)^2\). In addition it has term \(3g W^2/2\), and no mixed term with \(W\) to degree two. Thus \(g\ne0\) gives \(A_1\). At \(g=0,\tau\ne0\), the null direction is the actual line varying \(W\) with all \(X_i\) fixed, lying in the quadric. The cubic term on it is exactly \(-\tau W^3\) because the signed first sum vanishes. The formal splitting lemma in characteristic \(>3\) gives \(A_2\).
+
+* At \(W=1\), all four coordinates at a singular point lie among the two roots \(r,s\) of \(3X^2-2\lambda X+\kappa=0\). They must be distinct and the signed count \(k\) of \(r\) must be one of \(\pm1,\pm2\), or \(g=\tau=0\). In particular \(rs=\kappa/3\). Put \(m=r+s,\ d=r-s\). Then \(g=kdm,\ \tau=kd(m^2+2\kappa/3)\); there are \(O(1)\) possibilities (if \(g\ne0\), use \(g^2=k^2m^2(m^2-4\kappa/3)\); otherwise \(m=0\)). The quadratic form from the cubic minus \(\lambda\) times the quadric is \(3d/2\) times \(B_\theta\), with \(B_\theta(u,v)=\sum_i\epsilon_i\theta_i u_i v_i\) and \(\theta_i=+1\) at \(r\), \(-1\) at \(s\). On the quadric tangent hyperplane its kernel is zero unless \(k(r^2+s^2)=0\), by taking the normal for \(B_\theta\), namely \(N_i=\theta_i X_i\). If \(r^2+s^2=0\), its kernel is the line \(\mathbb F N\). For a local curve with displacement \(zN+z^2V+\cdots\) in the quadric, \(2\sum_i\epsilon_i X_i V_i=-g\). The coefficient of \(z^3\) in the residual cubic is
+\[
+       -3dg/2+k(r^3+s^3)=2kmrs\ne0,
+\]
+using \(d^2=-2rs,\ r^3+s^3=-mrs\) in that case. Hence the exceptional Hessian case is \(A_2\), not an omitted worse singularity; all other finite singularities are \(A_1\).
+
+The complete intersection is geometrically normal by \(R_1+S_2\) and geometrically connected by its Koszul resolution, hence geometrically integral. Adjunction gives trivial canonical sheaf and that resolution gives \(H^1(\mathcal O)=0\). Resolving the finitely many \(A_1,A_2\) points preserves both, since rational double points are rational and crepant. Thus the smooth projective resolution is a K3 surface; the standard finite-field cohomology has \(b_1=b_3=0,b_2=22\) (cf. [Auel–Scheible, §§2–3](https://math.dartmouth.edu/~auel/papers/docs/AS_ciK3.pdf) for the complete-intersection K3 count and [van Luijk, §2](https://pub.math.leidenuniv.nl/~luijkrmvan/cubics/cubics.pdf) for the \(A_2\)-resolution mechanism). By the trace formula and Weil II there are \(p^2+O(p)\) field points; removing the boundary curve and at most a bounded number of exceptional projective lines changes the count by \(O(p)\).
+
+For these nonzero \((g,\tau)\), deleting repeats also costs \(O(p)\): a cross-sign repeat leaves a chord with given \(v^2-u^2=g,\ f(v)-f(u)=\tau\); if \(g\ne0\), put \(d=v-u\) and use \(d^4+4\kappa d^2-4\tau d+3g^2=0\), if \(g=0,\tau\ne0\) use \(v=-u\). A same-sign repeat \(x=v\) fixes \(y^2+u^2\) for each \(x\); expressing \(f(y)+f(u)\) in \(y+u\) gives a cubic of leading coefficient \(-1/2\), so \(O(1)\) per \(x\). The pair-exchanged argument is identical. At the remaining \((g,\tau)=(0,0)\), (8) has \(C=-(h^2+4\kappa)/3\) for \(h\ne0\), zero for at most two \(h\). The \(h=0\) joint spike is deleted, and the other cells sum to \(p^2+O(p^{3/2})\). This one quadratic marginal deviation still has square \(O(p^3)\). Subtracting the actual appropriate mean can only reduce the squared deviation sums. This proves (7).
+
+Finally the original prime-selection proof also pays the deletion of late raw aliases **within each unary quartet**, before constructing the new signed sum: its six exact nonzero differences each have \(O(1)\) hostile primes in the whole fresh bank, for a relative \(O(\log P_0/P_0)\) loss by the same \(\sum_t U_t\) weighted averaging. This is not a deletion of an arbitrary pair mask at the signed scale. Equations (5)–(6) remain valid on these actual subrosters under their own weights, and (7) describes the appropriate private complete reference. A matched comparison would still need a true excess of the statistics in (6), not merely an integer spike at some old prime.
