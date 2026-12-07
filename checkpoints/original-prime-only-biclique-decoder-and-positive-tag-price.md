@@ -1,0 +1,37 @@
+# Prime names alone on a physical rectangle, and a positive price for fits by short source tags
+
+**Unrestricted positive eighth moment OPEN.** There is a stronger template-only version of the [two-shore determinant](./original-bilateral-rank-decoder-on-true-head-bicliques.md) when the columns are the *same physical target* at all adjacent sources. No mate names at all are needed in this case. Separately, the actual native prime matrix, with its original positive weights and arbitrary unknown assignments, has an error-correcting property: even a lookup table that sees the **entire physical target** and learns its source tags after inspecting all the data can fit only the quantified mass below. This is a positive count for a genuine class of suggested prime-name simplifications, not a universal inverse.
+
+### Whole-target bicliques: only prime names are in the template
+
+Keep the original singly assigned diffuse stock, old boxes, superlinear \(P\), \(R=U/P\), weight dyad \(w_E,w_F\asymp w_0\), \(W\gg NU^2w_0^2/L\), and unchanged successful old mode. Work with its actual sparse \(U\)-by-\(U\) matrix, **without** target-head grouping. In each box the two balanced Jensens from the linked proof, for fixed even \(r,c\), force an old-signed \(K_{r,c}\) total \(\gg NU^{r+c}/(LQ^{rc})\) in entries normalized by \(w_0^2\). For a positive-only supply the usual nonnegative Jensen works without the old \(Q^{rc}\) penalty, on any dense subgraph. From the old supply remove absolute errors: two true row vertices with a common physical letter cost \(Ln/U\) of the unrestricted layout count (a fixed head leaves \(Ln\) candidates at exact \(C\)); an assigned prime repeated on two different incidences costs \(LR/U\) (expose first edge and the other incidences' fixed endpoint, then at most \(LR\) possibilities for the remaining vertex). Identical exact scores cost \(L/U\). Choose \(Q^{rc}L=o(U/(n+R))\) before the extraction. What remains are actual complete bipartite graphs on \(r+c\) physical four-root rows, all mutually disjoint in their physical letters, with all \(rc\) original native names distinct, nonzero exact lags, and a strictly positive old-signed total at the stated scale.
+
+For a fixed such prime matrix, the only unknown scores \(X_i=G(E_i),Y_j=G(F_j)\) now satisfy \(X_i-Y_j\equiv0\bmod p_{ij}\). There is **no additional per-cell root, word or residue name**. The previous \(m^2\)-prime determinant on a full-rank projected \(m+m\) coordinate minor (where \(P^{m^2}>(4mH)^{2m}\), \(P^m>2H,\ H\ll_f(1+M)^3\)) shows one shore has coordinate rank at most \(2m-1\) on the affine feasible family. This is elementary: the determinant of actual short integer difference columns vanishes modulo each of the \(m^2\) distinct primes. Assign the low-rank shore's anchor values, then CRT from that whole shore reads all opposite scores at degree at least \(m\), and the exact binary receiver has \(L\) row lifts per score at fixed \(C\). Thus for \(r,c\ge m\) any fixed prime matrix has at most \(O_{r,c}(U^{2m-1}L^{r+c})\) true lifts. In particular some actual old box must realize
+\[
+       \gg_{r,c} U^{r+c-2m+1}/(LQ^{rc})
+\]
+different **prime matrices alone** already in clean old-signed support. This is a *lower* on the complexity forced by hypothetical excess; not an upper on all prime names. A repeated-color refinement of the lemma: a single prime appearing on a graph of selected cells of forest rank \(t\) contributes \(p^t\) to the determinant, by subtracting one base row in each connected component. Each vertex still needs enough *distinct* incident factors for opposite-shore CRT.
+
+### A full target and fitted source tag cannot cheaply explain these positive edge names
+
+In one box let \(p(E,F)\) denote the real assigned prime on a retained edge, undefined off the stock. If \(G(E)\ne G(E')\), the number of full targets \(F\) for which both entries are defined and
+\[
+                        p(E,F)=p(E',F)
+\]
+is \(O(LR)\). A common name must divide \(G(E)-G(E')\ne0\), which has \(O_{f,C_0,\delta}(1)\) superlinear prime divisors; each leaves only \(LR\) incident targets in its true score bin. If the exact source scores coincide, the trivial \(O(U)\) cap suffices since each exact score has only \(L\) physical rows. This counts **literal prime equality** before any Fourier testing. It is uniform for every deterministic or data-chosen single assignment of eligible primes.
+
+Give each physical source one arbitrary fixed tag in an alphabet of size \(S\). For each tag and each full physical target, an arbitrary table may return a list of up to \(d\) candidate names. It scores a hit if the edge's original assigned prime is on that list. Tables and tag assignments may be optimized after seeing the graph and separately in each old box; only the fact that a source has the same tag at all its targets is used. For a tag class of size \(z\) write \(c_{F,p}\) for the number of its true sources with named incidence \((F,p)\). The actual agreement count gives
+\[
+  \sum_{F,p} c_{F,p}^2\ll L(z^2R+zU).
+\]
+The list occupies at most \(O(dU)\) cells, so Cauchy bounds its hits by \(L\sqrt{dU}(z\sqrt R+\sqrt{zU})\). Sum all classes using \(\sum z\ll U,\ \sum\sqrt z\ll\sqrt{SU}\). Restoring the actual dyadic weights and comparing with the bank's \(W\), the *total positive fitted mass* is at most
+\[
+           LW\sqrt d\,\big(\sqrt{R/U}+\sqrt{S/U}\big).
+\]
+No norm of a signed operator, independent \(p-1\) laws, or putative Frobenius bias is involved. In particular even \(S\asymp P=U/R\) unrestricted, trained source tags and the **full opposite row** cannot predict the named prime on a fixed fraction of bank weight when \(d\) is subpower and \(R=n^e\) has fixed power. The smaller \(S=n\) endpoint-code case also fails. With at most \(b\) authorized tags per physical source rather than one, sum over memberships to get \(L W\sqrt d\,(b\sqrt{R/U}+\sqrt{bS/U})\). In every version a dictionary that sends an unrestricted new tag separately on each edge is explicitly not covered. The reverse prediction follows by transposing the bank.
+
+For a single one-name prediction word on full targets, if a source agrees on at least \(\alpha U\) positions with \(\alpha U\gg_k LR\), there are \(\gg_k(\alpha U)^k\) ordered matches with different prime names: an already used prime removes at most \(LR\) positions. If \(P^k>2H\), for any chosen target tuple its predicted names and true target scores determine \(G(E)\) by CRT and hence \(L\) sources. Double counting gives \(\ll_k L\alpha^{-k}\) such sources. The pairwise bound also gives \(O(L/(\alpha^2-LR/U))\) when the denominator is positive (with sufficiently large fixed constants). These are finite, positive list-recovery statements on the genuine score stock.
+
+Nothing so far forces the assigned prime names to be captured by a tag of size \(o(U)\): indeed the displayed inequality shows why that extra hypothesis would be powerful. Nor does the determinant say that true rows have few prime templates without some such structural input. The underlying scalar \(n^5\) budget is still unavailable.
+
+[Actual row-word regression](../experiments/check_actual_native_prime_row_code.js) inspects 7,012 physical assignments on 330 genuine rows. For 54,285 different-score source pairs all 22,789 same-column/same-name agreements forced the indicated divisor; four independent fitted tag/list examples verify the positive Cauchy bound. This small instance checks the arithmetic and counting identities, not the asymptotic rank or excess.
