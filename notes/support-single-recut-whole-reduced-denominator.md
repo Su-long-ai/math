@@ -94,4 +94,29 @@ If the bad part is subpower, this is a full \(Ln\) exact price, with all inert, 
 
 The four-head \(O(X)\) interval observation is due to the independent main-lane audit; it is genuinely needed to combine the split-prime depth average with the original physical shell. These are not four independently filled-in curves. Whatever head is ultimately used, one fixes an actual raw value, reads its actual mate in the proper interval, and finishes by the original binary divisor. This is not a replacement for the known paired-recut terminal or a same-native signed supplier.
 
-[Exact finite regression](../experiments/check_single_recut_whole_reduced_denominator.js): 131,024 true signed quartets, 436,000 local exponent checks, 5,312 inert-on-level incidences and 224 pure one-imprimitive split valuations. The standalone CRT fixture has opposite nonprimitive chords at the two split primes \(7,13\), norm valuations \((2,3)\) and \((3,2)\), both reduced denominator valuations \(5\), and the same actual integer nonzero level. This is a regression for the local depth ledger, not a counterexample to a sharper joint arithmetic argument.
+## 3. Independently, an exact derivative-content defect for every fixed cubic
+
+There is a second true CRT bound that does not need a restricted set of primes. Four head orientations again have available intervals \(O(X)\); for the fixed nonpure tail this follows directly from \(|f(z)-f(z')|=|z-z'|\,|Q(z,z')|\gg |z-z'|^3\). One high-chord orientation also has interval \(O(X^3/Y^2)\) by the fixed \(f'\) derivative on its prescribed shell.
+
+Use the name allocation \(v=v_1v_2\) above. At any \(p^{e_i}\mid v_i\) attached to one true chord \((z,w)\), put \(r_z=v_p(f'(z))\) at the *unread partner* \(z\). (The finite fixed derivative zeros are excluded on the retained tail.) The integral identity
+\[
+ f'(z)=Q(z,w)+(z-w)\,\partial_z Q(z,w)
+\]
+implies \(v_p(\partial_z Q(z,w))\le r_z\) if \(r_z<e_i\). Applying ordinary strong Hensel to the fixed quadratic in \(z\), if \(e_i>2r_z\) there is one of at most two \(p\)-adic roots within congruence depth at least \(e_i-r_z\) of the actual \(z\). If \(e_i\le2r_z\) simply use the trivial depth zero. Thus every orientation is covered by a bounded union of classes at depth at least \(e_i-2\min(r_z,e_i)\), with negative depth interpreted as zero. This argument does not use the other cubic constraint or assume the \(v_i\)'s coprime.
+
+The defect can be **billed to both raw endpoints**, via the exact integral resultant identity
+\[
+\begin{gathered}
+ r=3z^2+\kappa,\qquad T_w=3w^2+2\kappa,\qquad
+ R(w)=(3w^2+\kappa)(3w^2+4\kappa),\\
+ R(w)=(3 Q(z,w)-r)(T_w-3zw)+3w^2 r.
+\end{gathered}
+\]
+Hence each actual defect factor \(d_z=\prod_{p\mid v_i}p^{\min(r_z,e_i)}\) divides \(\gcd(f'(z),R(w))\). The \(d_z\)'s are not free adaptive outputs: each divides its already fixed \(v_i\), so at most \(L\) joint tags read them. Write \(\mathcal D=d_a d_b d_c d_d\). The product of the four oriented CRT depths is at least \(v^2/\mathcal D^2\): at one prime add the two own-quadratic depths at \(e_1\) and the two at \(e_2\). Choose a single orientation on each tag as in §2. The true shell price is at most
+\[
+   L n\big(1+(X/Y)^{1/2}X\sqrt{\mathcal D/v}\big)
+        \ \le\ L n\big(1+\sqrt{X\mathcal D/Y}\big).
+\]
+In particular an upper bound \(\mathcal D\le B_1\) on the actual candidates gives \(Ln(1+\sqrt{B_1})\), and can be supplied by an upper bound on the product of the four indicated two-head gcds or by any sharper divisor information. A general nonpure theorem for an arbitrary target set is not deduced by calling such gcds rare. In particular the pure rescaling induction cannot be invoked for an arbitrary fixed nonpure cubic without handling its changed coefficients.
+
+[Exact finite regression](../experiments/check_single_recut_whole_reduced_denominator.js): 131,024 true signed quartets, 436,000 local exponent checks, 1,744,000 actual derivative-resultant checks, 5,312 inert-on-level incidences and 224 pure one-imprimitive split valuations. The standalone CRT fixture has opposite nonprimitive chords at the two split primes \(7,13\), norm valuations \((2,3)\) and \((3,2)\), both reduced denominator valuations \(5\), and the same actual integer nonzero level. This is a regression for the local depth ledger, not a counterexample to a sharper joint arithmetic argument.
