@@ -1,5 +1,8 @@
 # STATUS
 
+[dd3aa2c0: positive prime-name list price and prime-only bilateral decoder](checkpoints/original-prime-only-biclique-decoder-and-positive-tag-price.md). Actual native names agree between two distinct-score source rows at only LR shared columns. Even knowing the entire target and fitting as many source tags as there are bank primes cannot explain a fixed fraction of assigned mass; the explicit bound is LW√d(√(R/U)+√(S/U)). A fixed true rainbow prime matrix with no mate data also has only bounded-anchor ambiguity. Neither result supplies a small successful dictionary for all true octets.
+
+
 [Nonpure genus-three, raw degree ≤9: final split (4,6) independently audited](https://github.com/Su-long-ai/math/blob/7aaf0f2e54676f3eee28b54c81349c3e90e32f1d/notes/support-nonpure-split-cubic-four-six.md), together with the [prior (6,8) split](https://github.com/Su-long-ai/math/blob/59b5f71246a550dfd845d28c464b4b7f5adddba3/notes/support-nonpure-split-cubic-six-eight.md) and integral/quadric branches, gives the fifth-power price for the supplied nonpure native genus-three carrier in this raw-degree range. Separately the [integral score/true slope chart](https://github.com/Su-long-ai/math/blob/ee24ddf8c17da2eeba131e4bc992b550af317895/notes/support-early-score-angle-profiles-fifth-power.md) pays all supplied rational score–slope curves and, at M≤n^(2+o(1)), any supplied algebraic such curve whose two projection degrees sum to ≥6. These are conditional carrier/counting branches, not the unrestricted theorem.
 
 
