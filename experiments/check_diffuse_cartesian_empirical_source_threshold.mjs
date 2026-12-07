@@ -34,7 +34,7 @@ function unary(E){
 }
 const close=[...bins.values()].filter(t=>t.length>=4);
 let books=0,dense=0,edges=0,worst=0,cutFails=0,hashSingletons=0,hashChecks=0;
-let fineTargetRows=0,checkedGauges=0;
+let fineTargetRows=0,checkedGauges=0,traceChecks=0,maxTraceRatio=0;
 function val(E,F){
  const {I,D,N}=laws(E,F);if(!mod(I,p)||!mod(D,p))throw Error("not true Cartesian masked graph");
  // Z is allowed to be zero on a chart; the actual graph weight is still w_E w_F.
@@ -47,6 +47,27 @@ function val(E,F){
 }
 function add(m,k,v){m.set(k,(m.get(k)||0)+v);}
 const mean=(a,b)=>a/b;
+function traceCheck(E,F,removed){
+ const J=3, boxes=new Map(), targetMass=new Map(), rowMass=new Map();
+ let i=0,T=F.reduce((a,f)=>a+f.w,0);
+ for(const f of F)add(targetMass,f.old,f.w);
+ for(const e of E)for(const f of F){
+   if(removed&&i++===0)continue;
+   const k=e.old+":"+f.old+":"+((e.t+f.t)%J),w=e.w*f.w;
+   if(!boxes.has(k))boxes.set(k,{M:0,p:new Map()});
+   const c=boxes.get(k);c.M+=w;add(c.p,e.t,w);add(rowMass,e.t,w);
+ }
+ let tr=0;
+ for(const [k,c] of boxes){
+   let v=0;for(const [e,w] of c.p)v+=w*w/(rowMass.get(e)*c.M);
+   const type=k.split(":")[1], minT=Math.min(...E.map(e=>rowMass.get(e.t)/e.w));
+   if(v>targetMass.get(type)/minT+1e-12)throw Error("cell/source Hilbert--Schmidt");
+   tr+=v;
+ }
+ const bound=J*new Set(E.map(e=>e.old)).size*T/Math.min(...E.map(e=>rowMass.get(e.t)/e.w));
+ traceChecks++;maxTraceRatio=Math.max(maxTraceRatio,tr/bound);
+ if(tr>bound+1e-10)throw Error("effective source trace");
+}
 function check(E,F,kind,removed=false){
  const cells=new Map(),cellMass=new Map(),source=new Map(),row=new Map(),rowWeight=new Map;
  let id=0;
@@ -105,11 +126,11 @@ for(const box of close){
          throw Error("different true co-bin or original roots");
      if(labels(u,true).some((k,i)=>k===labels(v,false)[i]))throw Error("unpaid equality gate");
   }
-  check(E,F,"raw");check(E,F,"physical");check(E,F,"physical",true);
+  check(E,F,"raw");check(E,F,"physical");check(E,F,"physical",true);traceCheck(E,F,false);traceCheck(E,F,true);
  }
 }
 if(!books||!cutFails||worst>1e-8||!hashSingletons)throw Error("degenerate physical fixture");
 console.log(JSON.stringify({originalRawRows:RR.length,CartesianBoxes:books,trueEdges:edges,
  projectedSeparatedChecks:checkedGauges,fineTargetRows,maxProjectionError:worst,
- sameGraphOneEdgeDeletionBreaksIdentity:cutFails,hashChecks,hashSingletons,
+ sameGraphOneEdgeDeletionBreaksIdentity:cutFails,traceChecks,maxTraceRatio,hashChecks,hashSingletons,
  note:"Finite exact structure; the p=43 example does not assert asymptotic raw p injectivity."}));
