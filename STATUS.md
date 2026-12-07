@@ -1,5 +1,8 @@
 # STATUS
 
+[222435096: pooled common-index spectral calibration on original octets](checkpoints/original-pooled-native-fourth-trace-and-high-walks.md). Genuine unequal-score double completions price the striped two-prime rectangles. At the same four common integer indices, original W/√U-scale signal coexists with separated upper LW/U^(1/4); after choosing any fixed tolerance before the scale, higher walks give n^η LW/√U. This is not an above-diagonal lower or a global count.
+
+
 [95d69b746: One entirely shallow bank, same old winner, shared integer indices](checkpoints/original-pooled-wholly-shallow-literal-sidon-bank.md): on the diffuse branch a single-assignment native bank keeps W ≫ T/(LQ); the original H′ and three true words I,H,B give a one-source-gauge diagonal-scale joint signal on that stock, beating the full ordinary two-score reference. No tame independence, no deep digits, no claim above the physical diagonal or unrestricted n⁵.
 
 
