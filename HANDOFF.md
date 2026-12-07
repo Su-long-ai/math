@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**December 7: [nonpure genus-three native price on any bounded-degree geometrically integral native generic fibre](https://github.com/Su-long-ai/math/blob/2462de1ce64d56e4a001e26ec91d4d38e0598526/notes/support-sextic-cartier-native-three.md).** A cyclic sextic forced by the final (2,3) gluing has an ordinary primitive Jacobian factor at an explicit good reduction, incompatible with the required supersingular elliptic factor. Bounded-degree constructibility leaves only finitely many exceptional true levels. [The split raw quadric argument](https://github.com/Su-long-ai/math/blob/f990789e704f2c1e8f62833101daecb3c2315c98/notes/support-split-nonpure-raw-quadric.md) also treats the two-component nonpure degree-six case. Arbitrary split carriers and higher genus are not globally cleared; the diffuse branch is separate. **OPEN.**
+
+
 **December 7: [one computable arithmetic bit gives balanced complementary true target halves](https://github.com/Su-long-ai/math/blob/111aea843f99a229c2d793ffe740a2b334cc6f1f/checkpoints/original-native-literal-target-bit-and-complementary-shallow-signals.md).** Each half keeps the same old winner and comparable original positive weight. At a common ordinary nonprincipal probe, the full original graph either already reaches the sparse lower, or these two explicit half-row vectors cancel at the precision of the full shortfall. No target gauge appears in their individual measured sums; the distinction from a lower on the whole uncut stock remains essential. **OPEN.**
 
 
