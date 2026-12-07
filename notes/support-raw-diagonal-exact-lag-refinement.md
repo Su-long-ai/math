@@ -44,4 +44,27 @@ More generally assume derivative-unit support at every prime of \(L\) and good l
 
 A true occupancy refinement: let \(s_r\) count the actually occupied \(V\)-classes over \(r\bmod U\), irrespective of complex phase cancellations. Cauchy gives \(\max_h u_h\le \sum_r g_r s_r/L\). Thus in the permutation case one can replace \(L^2\) in (2) by \((\max_r s_r)^2\), or by the product of the two weighted occupancies inside the actual measure of (1). The nonpermutation case has the explicit extra \(\varepsilon_* L\) per endpoint. This uses physical root support, not the number of possible formal top digit values. Even a large gain from occupancy does not automatically put the surviving terms onto a single small alphabet; the [actual colour-menu criterion](support-raw-diagonal-colour-alphabet.md) is a separate step.
 
-**Why the total transfer does not erase the true repeat diagonal.** If \(V>M\), the positive \(D_{V;m}\) contains only actual equality of each paired root, hence exact \(t=0\), while the earlier \(D_{U;m}\) may have positive eight-distinct nonzero-lag mass. For example use pure cubes on the 5-unit roots up to \(39\), \(U=5,\ V=m=125\). The two original quartets \((x,y;u,v)=(1,4;31,9)\) and \((29,3;39,18)\) share exact \(t=-29125\), a nonzero multiple of 125, with both physical raw matches modulo 5 and eight different roots. So no off-diagonal form of (2) holds universally. Removing \(t=0\) from the positive averaging in (1) is not free: a nonzero positive-definite lag weight necessarily has positive value at zero. Nor does comparing total \(D\)'s prove any spectral upper on the repeater-subtracted difference. A global proof needs a separate marked nonzero-lag receiver or an actual alphabet reduction at a moderate \(V\), not a claim that taking \(V>M\) has disposed of the original positive stock.
+**Why the total transfer does not erase the true repeat diagonal.** If \(V>M\), the positive \(D_{V;m}\) contains only actual equality of each paired root, hence exact \(t=0\), while the earlier \(D_{U;m}\) may have positive eight-distinct nonzero-lag mass. For example use pure cubes on the 5-unit roots up to \(39\), \(U=5,\ V=m=125\). The two lag quartets (upper \((x,y;u,v)=(1,4;31,9)\), lower \((X,Y;U,V)=(29,3;39,18)\)) share exact \(t=-29125\), a nonzero multiple of 125. In the original two-row order these are \(E=(1,4;29,3)\), \(F=(31,9;39,18)\). They have the same exact old \(C\), the four corresponding raw matches modulo 5, and eight different roots. So no off-diagonal form of (2) holds universally. Removing \(t=0\) from the positive averaging in (1) is not free: a nonzero positive-definite lag weight necessarily has positive value at zero. Nor does comparing total \(D\)'s prove any spectral upper on the repeater-subtracted difference. A global proof needs a separate marked nonzero-lag receiver or an actual alphabet reduction at a moderate \(V\), not a claim that taking \(V>M\) has disposed of the original positive stock.
+
+
+## Centered comparison with an explicitly billed stability error
+
+There is a correct one-sided replacement for the false diagonal-free transfer. Work first with actual permutation fine fibres, and let \(\Pi_W\) average over the shifts \(j/W\). Put
+\[
+ A=\Pi_m(H_U^2)/L,\qquad B=\Pi_m(H_V^2),\qquad
+ \rho=1-D_{U;m}/(L^2D_{V;m}).
+\]
+Averaging the first alias identity over the shifts \(j/V\) gives \(\Pi_V H_U^2=L H_V^2P_2\), with no change to its true \(m\)-filter since \(\Pi_m\Pi_V=\Pi_m\). Hence \(0\le A=\Pi_m(H_V^2P_2)\le B\), and
+\[
+ \|B-A\|_2^2\le\|B\|_2^2-\|A\|_2^2=\rho D_{V;m}.
+\]
+Let \(D_{W;m}^{\ne 0}\) count only the original exact nonzero lags. Orthogonality on the whole circle gives \(D_{W;m}^{\ne0}=\|(\mathrm{Id}-\mathbb E_\alpha)\Pi_m H_W^2\|_2^2\). Therefore
+\[
+ \boxed{\ \left|\sqrt{D_{U;m}^{\ne0}}/L-\sqrt{D_{V;m}^{\ne0}}\right|
+          \le\sqrt{\rho D_{V;m}}\ }.                           \tag{3}
+\]
+The term \(\rho D_{V;m}\) is indispensable. In particular at \(V>M\), \(B\) is a constant and \(A/B\in[0,1]\). Its second moment is \(1-\rho\), so its variance is at most \((1-\rho)-(1-\rho)^2=\rho(1-\rho)\). Thus the nonzero marked mass is at most \(L^2D_{V;m}\rho(1-\rho)\) in that regime. This only helps when measured on the original ratio: generally \(L^2D_{V;m}\) can be much larger than \(D_{U;m}\).
+
+If only the incoherence bound is available, the same argument uses \(B'=(1+O(\varepsilon_*))B\) in place of \(B\), now a pointwise majorant, and the defect \( \|B'\|_2^2-\|A\|_2^2\). In neither case is a signed \(t\ne0\) projection treated as a positive time-shift density.
+
+Run [the nested-modulus regression](../experiments/raw_diagonal_exact_lag_refinement.js) to test 210 weighted joint alias identities on seven nested moduli, and the distinct-root exact counterexample.
