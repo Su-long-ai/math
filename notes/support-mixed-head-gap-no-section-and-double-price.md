@@ -66,4 +66,14 @@ If the actual mixed projection degree is three, summing the three conjugate raw 
 \[
                            m=R_1(u,j)v+R_0(u,j).
 \]
-This is a necessary exact raw shape, not a small gap menu. For degree three or higher the remaining mixed-variable denominators and values can vary with the real unknown opposite mate; no uniform price has been proved. The main scalar branch is still open.
+There is one genuine extra low-complexity branch. If either of the two line coefficients has a pole at the physical place \(j=0\) over \(\mathbb Q(u)\), clear denominators and write
+\[
+       m=\frac{P(u,j)v+Q(u,j)}{j^eD(u,j)},\qquad e\ge1
+\]
+with \(D(u,0)\ne0\) and not both \(P(u,0),Q(u,0)\) zero as polynomials. These coefficients have polynomial height on the fixed degree supplied carrier, from the unique degree-three line (or by the graph elimination just used). For a true integer \(m\), \(j\mid P_0v+Q_0\) with \(P_0=P(u,0),Q_0=Q(u,0)\). If \(P_0=0\) identically, the divisor \(Q_0\ne0\) pays outside its bounded exceptional heads. Otherwise combine this congruence, without inverting \(P_0\), with \(j\mid C+f(u)-f(v)\), obtaining
+\[
+         j\mid P_0^3(C+f(u))+Q_0^3+\kappa P_0^2Q_0.
+\]
+The right side is not identically zero, since otherwise \(f(-Q_0/P_0)=f(u)+C\), disproved above. It leaves \(L\) actual gaps per \((C,u)\) outside the ordinary bounded exact-head exceptions, and the original gap-menu theorem pays this branch.
+
+Thus an unpriced degree-three mixed projection must have both coefficients regular at \(j=0\). In that case the resulting literal monic cubic for the unknown mate reduces at \(j=0\) to \(f(v)=f(u)+C\), which has no rational section in \(v\) but is an honest cubic extension. Poles at other places and the remaining mixed-variable denominators have not been paid. The main scalar branch is still open.
