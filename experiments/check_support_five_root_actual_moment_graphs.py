@@ -6,7 +6,7 @@ import sympy as sp
 
 s, q = sp.symbols('s q')
 n = 15
-rows = positive = forward = reverse = matching = 0
+rows = positive = forward = reverse = matching = rotated = cusps = 0
 points_seen = set()
 for kap in (0, 2, -3):
     f = lambda x: x**3 + kap*x
@@ -58,6 +58,33 @@ for kap in (0, 2, -3):
             DR=D.exquo(h); JR=J.exquo(h)
             assert DR.degree()>0 and sp.resultant(DR,JR)!=0
             reverse += 1
+        # A genuinely rotated parabola. Its linearly readable parameter is
+        # q+alpha*s both on its source and on the true resultant boundary.
+        alpha = 2
+        U = A + sp.Poly(alpha*s,s,domain='QQ')
+        Vs = [sp.rem(U**i,B) for i in range(3)]
+        mat=sp.Matrix([[v.nth(j) for v in Vs] for j in range(3)])
+        cc=mat.inv()*sp.Matrix([0,1,0])
+        S0=sum(cc[i]*q**i for i in range(3))
+        assert cc[2] != 0
+        Q0=q-alpha*S0
+        D=sp.Poly(S0**2-2*a*S0+Q0,q,domain='QQ')
+        J=sp.Poly(2*(C-f(a)-f(S0-a)),q,domain='QQ')
+        hh=sp.Poly(sp.resultant(B.as_expr(),q-U.as_expr(),s),q,domain='QQ').monic()
+        assert sp.gcd(D,J).monic()==hh
+        assert D.exquo(hh).degree()==1 and sp.resultant(D.exquo(hh),J.exquo(hh))!=0
+        rotated += 1
+        if kap:
+            # Literal rational implicit cubic, with no linear parameter
+            # from (s,q). Its actual cusp is u=0, hence rational.
+            S1=a+sp.Rational(C-f(a),kap)-q**3/kap
+            Q1=a*a-q*q
+            D=sp.Poly(S1**2-2*a*S1+Q1,q,domain='QQ')
+            J=sp.Poly(2*(C-f(a)-f(S1-a)),q,domain='QQ')
+            H1=sp.Poly(f(q)-(C-f(a)),q,domain='QQ').monic()
+            assert sp.gcd(D,J).monic()==H1
+            assert D.exquo(H1).degree()==3 and sp.resultant(D.exquo(H1),J.exquo(H1))!=0
+            cusps += 1
 print(f"{rows} true private rows, {len(points_seen)} exact moment points, "
       f"{forward} true flex graphs, {reverse} forced reverse common factors, "
-      f"{matching} fixed-head matching checks")
+      f"{matching} fixed-head matching checks, {rotated} rotated conics and {cusps} implicit cubic common-factor checks")
