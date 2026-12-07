@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [a genuinely centered sixteen-root cycle test, without endpoint gauges](https://github.com/Su-long-ai/math/blob/9c434d28717c89da2e56fd64ffaff446d6d7acdd/checkpoints/original-rainbow-sixteen-root-centered-both-signs.md).** After a priced pre-frequency thinning, many actual four-edge cycles have sixteen distinct original roots and four distinct native prime names. With one common integer index their signed cycle sum attains both positive and negative physical square-root signals, while all fixed moments stay at that same scale up to arbitrarily small exponent loss. The result includes the primitive-character cut and uses no repeated edges or row-phase maximization. Neither sign is an excess-specific contradiction. **OPEN.**
+
+
 **December 7: [the true whole-bank upper now reaches its sparse square-root scale](https://github.com/Su-long-ai/math/blob/2a02a787c5f06b60f7857c8568f0752689350fa1/checkpoints/original-pooled-color-last-walks-and-early-rank-obstruction.md).** Traversing an actual closed walk, its first appearance of a prime gets its name from a physical edge and its last appearance reads the remaining edge by an integer decoder. This gives every fixed moment on the same original population. Even two adaptive unary gauges cannot exceed its physical square-root scale except for arbitrarily small exponent losses on the typical high modes. The lower already attains that scale with just one source gauge; early low-dimensional source calibrations cannot explain it. No contradiction or positive fifth-power upper follows. **OPEN.**
 
 
