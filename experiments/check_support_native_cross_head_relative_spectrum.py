@@ -119,6 +119,24 @@ def check_two_primes(companion):
         pred=sum(v*v for v in high.values())
         exact=sum(abs(sum(v*phase(a*b) for a,v in high.items()))**2 for b in range(L))/L
         assert abs(exact-pred)<1e-7*max(1,pred)
+
+    # Exact convolution for an indefinite true mask: remove the physical
+    # self and keep genuine cross-head off-diagonals with their fixed signs.
+    centered=freqs.copy()
+    centered[0]-=diags
+    for j in tuple(centered):
+        if not centered[j]:
+            del centered[j]
+    conv=Counter({0:1})
+    for k in range(1,4):
+        nxt=Counter()
+        for (a,x),(d,y) in product(conv.items(),centered.items()):
+            nxt[(a+d)%L]+=x*y
+        conv=nxt
+        exact_moment=sum(x*x for x in conv.values())
+        numeric_moment=sum(abs(sum(x*phase(a*b) for a,x in centered.items()))**(2*k)
+                           for b in range(L))/L
+        assert abs(numeric_moment-exact_moment)<1e-7*max(1,exact_moment)
     print("actual edges, ordered alias triples, weighted physical self, radial offdiag",sum(map(len,assigned.values())),triples,diags,radial)
     print("two-prime shared tau and coeff",Fraction(9,106),freqs[9*L//106], "complete common b period", L)
 
