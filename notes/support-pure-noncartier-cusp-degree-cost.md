@@ -48,3 +48,16 @@ Write \(d_a=6N_2\). For \(m>0\) the exact fibre-degree identity gives \(v_{\rm r
                               D\ge18N_2+18\ \ge36 .
 \]
 This is unconditional with respect to Cartier, generic infinity axes, and whether \(d_b=3\) or a larger CM multiple. It excludes the supplied raw degree-18 and degree-27 rational first-Stein branch even at the opposite arithmetic cones. It remains conditional on the actual pure independent (3,6) setup and first Stein degree three rational; general higher degree, genus-positive first bases, and the original diffuse signed/global-count problem remain open.
+
+## 5. The raw degree-36 equality case
+
+If \(D=36\), the bound forces \(N_2=1\), and the three actual upper pencil line degrees are \((v_{\rm rat},v_{\rm nonrat},v_{\rm nonrat})=(4,1,1)\) with local centre order one. Shift the two chosen surface line bundles by opposite multiples of the common fibre so the upper rational section intersection \(m_{a,{\rm rat}}\) is zero. Then \(e_a=12,e_b=0\), \(m_{a,2}=m_{a,3}=3\), and the **actual restriction** of \(Y\) to the surface over the upper rational infinity section is the effective opposite class \(L_b\). Since \(H_b\cdot L_b=0\) and \(H_b\) is the pullback of an ample cubic-surface class, the restriction is supported entirely on the three literal lower exceptional sections:
+\[
+                L_b\sim n_0 E_{b,0}+n_2(E_{b,2}+E_{b,3}),
+            \qquad n_0,n_2\ge0,\qquad n_0+2n_2=d_b .
+\]
+The two nonrational multiplicities agree by the rational conjugation. In particular the generic restriction divisor on the opposite chord is linearly equivalent to \(d_b O_b\), since its two nonrational infinity points sum to \(2O_b\) in \(\operatorname{Pic}^2\). Here \(d_b\in\{3,9,12\}\) by the Eisenstein norm and raw degree bound.
+
+At the upper cusp, the only possible horizontal in the good scaled model is the rational upper infinity, and its leading centre equation is a scalar multiple of the corresponding upper gap. There are no mixed components, so to meet the two-genus budget the actual special support consists of this one horizontal elliptic and exactly one vertical elliptic, at a single physical lower point \(q_0\). The latter has multiplicity \(d_b\) (intersect with a general point in the upper elliptic). Therefore \(d_b(q_0-O_b)=0\) on the good specialized lower chord. This gives a finite torsion menu for the **actual** lower point after the physical score scaling; it does not put the raw roots into a menu at arbitrary ordinary scores.
+
+Finally every possible non-Cartier contribution to this degree-36 lift now comes from the upper cubic-surface class. In the normalization above the entire lower contribution is supported on exceptional divisors that contract to the three lower-cone points. If the upper arithmetic cubic-surface Picard group has rank one, \(L_a=4H_a-3(E_{a,2}+E_{a,3})\) since its pushed-down degree is twelve. Comparing \(Y\) to \(4(H_a+H_b-F)\) in the fibre product then leaves only pulled-back exceptional-section divisors, and the extra exceptional divisors resolving the nine sections map to curves in the lift. Pushing the divisor-class identity to the lift proves that \(S'\) is Cartier in this case, even if the lower cones have the opposite-class exception. The upper opposite-class cone and the possible genuine generic axes on degree-36 lifts remain unpriced.
