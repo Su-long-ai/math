@@ -70,12 +70,23 @@ for(const kap of [0,1]){
  assert.equal(dir(G2,U).size,0);
  const J=plus(a,b),R=plus(c,d); // actual ratio is -R/J
  assert.equal(sub(mul(J,dir(R,WR)),mul(R,dir(J,WR))).size,0);
+ const J2=[sub(B,D),sub(C,A),sub(D,B),sub(A,C)];
+ assert.equal(dir(cubic,J2).size,0);
+ assert.equal(dir(plus(a,c),J2).size,0);
+ assert.equal(dir(plus(b,d),J2).size,0);
  const brackets=U.map((u,i)=>sub(dir(u,WR),dir(WR[i],U)));
  const minor=det(WR,U,brackets);
  const F=exactdiv(exactdiv(minor,D),e);
  const c1=certify(Z,dir(Z,V),[2,4]);
  const c2=certify(F,dir(F,U),[5,7]);
- console.log(JSON.stringify({kappa:kap,Zterms:Z.size,Fterms:F.size,gapGap:c1,ratioGap:c2}));
+ const brj=J2.map((u,i)=>sub(dir(u,WR),dir(WR[i],J2)));
+ const FJ=exactdiv(exactdiv(det(WR,J2,brj),D),e);
+ const EvsJ=sub(mul(B,C),mul(A,D));
+ const c3=certify(FJ,dir(FJ,J2),[4,6]);
+ const c4=certify(EvsJ,dir(EvsJ,J2),[2,4]);
+ const JvsJ=sub(plus(A,D),plus(B,C));
+ assert.equal(sub(dir(JvsJ,J2),scale(prod([plus(a,c),plus(b,d),sub(plus(a,b),plus(c,d))]),18)).size,0);
+ console.log(JSON.stringify({kappa:kap,Zterms:Z.size,Fterms:F.size,FJterms:FJ.size,gapGap:c1,ratioGap:c2,ratioTwoGaps:c3,displacementTwoGaps:c4}));
 }
 
 let nativeRows=0,fixedSumChecks=0,zeroSumChecks=0;
