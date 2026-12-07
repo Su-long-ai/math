@@ -64,4 +64,16 @@ for(const K of [0,5]){
     }
   }
 }
+// Explicit one-nonzero-slope zero-intercept obstruction. With
+// v1=(1,0), v2=(1,1), v3=(-1,0), chosen c=(B,B),
+// the actual linear system requires f(u)=f(w), f(v)=B.
+for(const K of [0,5]){
+ const f=x=>x*x*x+K*x, B=f(4);
+ let matched=0,clean=0;
+ for(let u=1;u<=38;u++)for(let v=1;v<=38;v++)for(let w=1;w<=38;w++){
+    if(f(u)+f(v)-f(w)!==B||f(v)!==B)continue;
+    matched++; if(new Set([u,v,w]).size===3)clean++;
+ }
+ assert.equal(matched,38); assert.equal(clean,0); zeroNormDrops+=matched;
+}
 console.log(JSON.stringify({trueRows,systems,bruteCompletions,binaryGates,zeroNormDrops}));
