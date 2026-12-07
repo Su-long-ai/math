@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**December 7: [a mixed phase beats the complete reference at one original superlinear prime and survives deep lifts](https://github.com/Su-long-ai/math/blob/67a594626501deea3aae5c4d46938fb9c605f93d/checkpoints/original-superlinear-primitive-and-same-tame-wild-persistence.md).** On the same original weighted octets one shallow additive/tame mixed mode exceeds its true source-conditioned complete reference; keeping that choice fixed, many primitive higher multiplicative digits at the very same old prime still beat the correctly lifted reference. No higher divisibility of the original lag is assumed. The actual integer target roster is sparse, and a matched saving for that roster remains missing. **Main theorem OPEN.**
+
+
 **December 7: [a genuine global price for physical rectangle areas and a high-lift spectral test](https://github.com/Su-long-ai/math/blob/bd9f66062db0c7df0ab4e877109b9684ffe3874c/notes/original-gap-area-source-pair-pricing-and-native-lifts.md).** At each exact score the two true gap coordinates have few points on any real line. This pays a marked graph when, for each pair of source rows, its four-edge rectangles have a short menu of integer areas, even if different pairs use unrelated names. On the original native mixed stock, almost every extra high-digit determinant modulation kills the known signal by an excess-dependent power. Its survival at the old mode alone remains consistent. **Main theorem OPEN.**
 
 
