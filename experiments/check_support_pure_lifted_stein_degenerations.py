@@ -41,7 +41,7 @@ raw=W*(Lb+cx*J+La)+J*(U2+U1+U02)+U0
 pulled=B*V*(Lb+La)+A*B*cx+A*K*(U2+U1+U02)+K*V*U0
 assert S.expand((raw*V*K-pulled).subs({A:J*V,B:K*W}))==0
 sd=S.expand(pulled.subs({A:eta**3,J:eta*J,V:eta**2*V,U2:eta**2*U2,U1:eta*U1}))
-assert S.expand(sd/eta**2).subs(eta,0)==V*(B*La+B*Lb+K*U0)
+assert S.expand(S.expand(sd/eta**2).subs(eta,0)-V*(B*La+B*Lb+K*U0))==0
 
 # Weight spaces on the genuine (3,3) split curve in degrees 1 and 2.
 def weights(degree):
