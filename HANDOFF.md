@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+[9e5f7cf4: all high traces for the two original shared integers](checkpoints/original-two-common-integer-native-terminal-high-trace.md). Freeze actual prime names before the walk; the full coupled tame menu has size ∏(p−1)/lcm(p−1), whose aggregate prices through iterated divisor sums. Original true H′,I give bounded terminal fibres. This removes auxiliary words and seed changes from the fixed-bank near-diagonal separated upper; not a price for positive octets.
+
+
 [460ecbdf: the two original ordinary ports alone on a native bank](checkpoints/original-two-port-pooled-seeded-native-moment.md). A compact bounded-independent Mellin seed plus true H′ reaches W/(LQ√U) at the unchanged old winner, or W/(L√U) at a bounded old retune (also unchanged after explicit bounded-collision thinning before re-electing). Same original native h,I only, nonprincipal, and near-diagonal separated high-trace upper together; no global positive price.
 
 
