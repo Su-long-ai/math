@@ -100,3 +100,39 @@ At either infinity direction \(a=\infty,b=\pm1\), its leading term is \(a^3/8\),
 The genuinely oscillatory \(O(\sqrt p)\) convolution bound of §§1–3 is therefore useful as a separate auxiliary-prime receiver without a hard \(G\) co-bin. At the original assigned prime the bounded physical fibre is stronger. Neither conclusion supplies either match from a positive scalar excess, transports the old additive phase, or turns a changed recut into a valid new native divisor event.
 
 [Exact recut convolution regression](../experiments/check_native_two_recut_edwards_convolution.js): 1,205,920 smooth Edwards gauge checks, 23,856 singular torus pairs split across both field types, and 240,834 native score fibres (largest observed six). Finite group fixture coordinates use the original [Bernstein–Lange Edwards addition law](https://eprint.iacr.org/2007/286.pdf). The square-root estimate is the analytic consequence of the established kernel identity and the Lang/Kummer character-sum argument, not a numerical fit.
+
+## 5. A different native view without the (h,Q) co-bin: normalized ports and true depth
+
+At fixed **native** \(G,C\) with \(C\ne0\), still keep the live physical gaps and ambient raw residue injection. The pair of normalized recut ports \((a,b)\) alone has at most six raw residue lifts, even if \(h,Q\) are not fixed. To see this put \(u=(1+a)/2,\ v=(1+b)/2,\ z=x/h\). Direct cubic subtraction cancels the common \(3z^2+\kappa/h^2\) term in
+\[
+ \begin{split}
+  G/(u h^3)&=3z^2-3uz+u^2+\kappa/h^2,\\
+  G/u-C&=h^3\big(Lz+B_0\big),\\
+  L&=3(1-u)(2v-1),\qquad
+  B_0=u^2-u^3-v^3-(1-u-v)^3.
+ \end{split}
+\]
+If \(L\ne0\), solve \(z\) as an affine function of \(h^{-3}\). In the first equation, clearing the negative powers in \(G/u=h^3(3z^2-3uz+u^2)+\kappa h\) gives degree at most six in \(h\), with nonzero constant term \(3[(G/u-C)/L]^2\) if \(G/u\ne C\). If \(G/u=C\), the solution \(z\) is constant and the remaining equation has nonzero constant term \(C\), so there are again only boundedly many \(h\). If \(L=0\), since \(u\ne1\) we have \(v=1/2\) and \(B_0=-(2u-1)(u-1)/4\). The only further zero \(u=v=1/2\) forces raw repeats \(y=X,Y=x\), impossible on the real private chart. Thus \(h^3\) is fixed and the first equation reads at most two \(z\)'s. In all cases all raw residues are then determined by their normalized gaps.
+
+At this native \((G,C)\) block the two numerical recut words with **independent nonprincipal multiplicative characters of any orders** factor into unary gauges times
+\[
+                    \chi_1(a_E+a_F)\chi_2(b_E+b_F).
+\]
+Indeed \(jk-rs=h_Eh_F(a_E+a_F)/2\), and the crossed factor is the corresponding expression in the \(b\)'s. On the complete \(\mathbb F_p^2\) state space the two Paley convolution matrices have norm \(\sqrt p\) each by the elementary nonprincipal Gauss sum; tensoring gives norm \(p\). The bounded six-to-one physical lift preserves this order for raw-injective vertex inventories. This entire-complete-plane \(p\) bound is distinct from the sharper \(\sqrt p\) quadratic bound on a fixed raw-moment curve, and can be trivial at the superlinear assigned-prime width \(R\). Combining it with a large-atom small-prime inventory requires its own actual pushed-forward weights. No additive \(H'\) factor is included.
+
+Finally for the genuine four-output map \((x,y,X,Y)\mapsto (G,C,h,Q)\) on centered \(f=x^3+\kappa x\), the exact Jacobian determinant is, up to sign,
+\[
+ 6 j r\big((x+y)(3XY-\kappa)-(X+Y)(3xy-\kappa)\big).                \tag{7}
+\]
+This follows by signed column normalization and subtracting the first score row from the second. The two elementary minors for the first chord are \(f'(x)-f'(y)=3j(x+y)\) and \(y f'(x)-x f'(y)=j(3xy-\kappa)\); the second chord is the same. This proves (7) including its coefficient. On the fixed far one-sign tail, a genuinely zero determinant means equality of the two rational quantities
+\[
+                         \lambda=(3xy-\kappa)/(x+y)
+                                 =(3XY-\kappa)/(X+Y).
+\]
+Once the actual first chord is known, the second satisfies
+\[
+                        (3X-\lambda)(3Y-\lambda)=\lambda^2+3\kappa.
+\]
+The RHS is nonzero on the far tail, since otherwise one of \(X,Y\) would be a bounded fixed root. Clearing the polynomial-height denominators and taking signed divisors gives \(L\) second chords per first chord, so all such critical actual rows number \(Ln^2\) globally. If paired with any physical opposite row at the same exact \(C\), this is \(Ln^4\) by choosing the opposite first chord then using the actual binary divisor bound on the other. Thus the genuine exact exceptional branch is paid before any reference to primes.
+
+For a surviving row the nonzero integer Jacobian has \(L\) possible actual large assigned prime divisors. Each such prime permits only \(LR\) actual opposite neighbors, so the lost original weight on the singly assigned bank is at most \(LW/P\), simultaneously on both roles. This is an early-row deletion, not a typical-independent-prime assertion. On the same now-regular actual prime chart, fixed labels \((G,C,h,Q)\bmod p^m\) for any \(m\ge1\) have uniformly \(O(1)\) raw residue solutions among the good roots: the bounded base fibre of §4, with the inverse Jacobian giving a unique multivariate Hensel lift at every successive digit per base state. This is a depth receiver; it does not supply same labels at that depth and does not bound the raw weight of a base residue class at a distinct small prime.
