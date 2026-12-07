@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**December 7: [actual wholly shallow pair receiver, unthinned at the original winning old mode](https://github.com/Su-long-ai/math/blob/1d403c5c4307b36ac692a05ff744d63e28cf2d4c/checkpoints/original-native-three-centre-shallow-sidon-and-literal-unary-factors.md).** Three actual distinct-source canonical products determine the two target rays; a half-order pole versus an integer-order pole bounds all four-coordinate pair fibres. One source suffices instead using the two literal target factors ks and k−s: each target is then uniquely identified in the signed physical chart. This supplies W/(L√R) at ordinary p with no random thinning, deeper digits or old-frequency change, but the explicit two-factor target gauge remains. It is a sparse-scale signed lower, not the unpaid uncompensated/global step. **OPEN.**
+
+
 **December 7: [a genuinely unthinned mixed lower at the same real prime](https://github.com/Su-long-ai/math/blob/41b56039a091e6df2e5b7818606e0f98c06c02a9/checkpoints/original-native-unthinned-mixed-signal-by-old-harmonics.md).** On the full actual positive co-bin graph, no blind target sampling is needed. Leave the original shallow additive port and deep canonical Mellin at p unchanged: retaining the old winner gives W/(LQ√R), and retuning only its old additive harmonic by one fixed integer ≤361 recovers W/(L√R). The old Mellin frequency, physical prime and weights never change. This second lower still only reaches sparse noise. **OPEN.**
 
 
