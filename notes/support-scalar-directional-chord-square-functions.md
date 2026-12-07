@@ -65,3 +65,13 @@ The constant Fourier coefficient \(\Delta\) of \(Q\) is the exact within-group s
 On \(|H|^2\ge6C^2\), \(Q\ge2\Delta\), so \(|H|^4\le4C^2|Q_0|^2\). On the complementary set \(|H|^4\le6 C^2|H|^2\); ordinary binary exact score differences give \(\int|H|^2\ll LS\) since every actual chord is nonzero. This proves (1).
 
 For \(F=\sum_x u_xe(\theta P(x))\) with arbitrary physical root weights, every unordered actual chord can be oriented separately before assigning it a chart and given its actual coefficient \(u_x\overline{u_y}\). Flipping it conjugates its term and preserves its real contribution. Thus \(|F|^2=\sum |u_x|^2+2\Re H\) exactly for any complete physical assignment. The \(J=1\) versions include the raw gap and raw sum alphabets, and we also have the corresponding bound for a genuine dominant subgraph if the rest is paid separately. An unrestricted genuine cover with \(J=L\) and \(C^2\ll L n^3\) would give fifth power for indicator roots, but no such cover is supplied here. A small **single** unrestricted linear alphabet by itself is already close to a small ordinary difference alphabet by the Ruzsa triangle bound; the extra flexibility of (1) is on actual selected physical chords or several genuine chart directions, not a claim of a global improvement for arbitrary raw sets.
+
+## 4. The split orientation cannot be omitted from this square-function argument
+
+Take the fixed positive pure cubic \(P(x)=x^3\), the split chart \((A,B)=(4,-1)\), and any of \(m\) distinct even integers \(Y\ge12\). Place the two actual chords
+\[
+                   (Y-1,Y/2-4),\quad (Y+1,Y/2+4)
+\]
+in the graph, each of weight 1. They share the genuine group \(s=7Y/2\), and their nonzero true scalar score-frequency difference is \(\nu=126\) for every \(Y\). The two centers in (2) have \(X=2Y\) and the second center \(Y\) itself, so the split norm is exactly zero. Both chords have \(x>y\), the wrong orientation for this chart. Each group has \(\sigma=2\), and its centered contribution is \(\sqrt2\cos(2\pi126\theta)\). Therefore \(Q_0=\sqrt2 m\cos(2\pi126\theta)\), so \(\int |Q_0|^2=m^2\) while \(S=2m\). The asserted \(LS\) centered bound really fails without the orientation condition. This is not a counterexample to a scalar eighth-moment bound on full sets; the original full real chord sum can choose the legitimate reversed orientation.
+
+[Exact directional regression](../experiments/check_scalar_directional_chord_norms.js): 123,112 actual same-group ordered chord pairs, 6 genuine score-diagonals, 22,688 screened split norm tests and 295 members of the wrong-orientation pure-cube family.
