@@ -77,3 +77,65 @@ for(const rows of cohort.values()){
 }
 assert.ok(nOld>0&&nInt>0&&groups.size>0);
 console.log("PASS",nDFT,"Fourier modes;",nMean,"kernel average cells;",nInt,"integer fibres;",nOld,"genuine old-lag weighted atoms in",cohort.size,"levels");
+
+let jointFinite=0,privateLevels=0,nodeA1=0,nodeA2=0;
+for(const q of [7,11,13,23,29,47])for(const kappa of [0,1,2,-3]){
+  const powers=Array.from({length:q},(_,x)=>mod(x**3+kappa*x,q));
+  const squares=Array.from({length:q},(_,x)=>mod(x*x,q));
+  const leg=Array(q).fill(-1);leg[0]=0;for(const yy of squares)if(yy)leg[yy]=1;
+  const reciprocals=Array(q).fill(0);for(let j=1;j<q;j++)reciprocals[j]=inv(j,q);
+  const a=new Int32Array(q**3), b=new Int32Array(q**3);
+  const idx=(t,h,g)=>(t*q+h)*q+g;
+  for(let x=0;x<q;x++)for(let y=0;y<q;y++)for(let u=0;u<q;u++)for(let v=0;v<q;v++){
+    const i=idx(mod(powers[x]+powers[v]-powers[y]-powers[u],q),mod(x+v-y-u,q),mod(squares[x]+squares[v]-squares[y]-squares[u],q));
+    a[i]++;
+    if(x!==v&&x!==y&&x!==u&&v!==y&&v!==u&&y!==u)b[i]++;
+  }
+  for(let t=0;t<q;t++){
+    const T1=Array(q).fill(0),T2=Array(q).fill(0),B1=Array(q).fill(0),B2=Array(q).fill(0);
+    let n=0,V=0;
+    for(let h=0;h<q;h++)for(let g=0;g<q;g++){
+      const i=idx(t,h,g);T1[h]+=a[i];T2[g]+=a[i];B1[h]+=b[i];B2[g]+=b[i];n+=b[i];V+=(b[i]-q)**2;
+      if(h===0){
+        assert.equal(a[i],g?q-1:t?0:2*q*q-q);
+        if(!g)assert.equal(b[i],0);
+      }else{
+        const hInv=reciprocals[h],D=mod((4*(t-kappa*h)-h**3)*reciprocals[mod(3*h,q)],q),C=mod(D-g*g*hInv*hInv,q);
+        let count=0;
+        for(let S=0;S<q;S++)count+=(1+leg[mod(S*S+C,q)])*(1+leg[mod((S-h)**2+C,q)]);
+        assert.equal(count,a[i]);
+        if(C===0)assert.equal(b[i],0);
+        else assert.ok(a[i]-b[i]<=8);
+      }
+      jointFinite++;
+    }
+    for(let h=0;h<q;h++){
+      const D=h?mod((4*(t-kappa*h)-h**3)*reciprocals[mod(3*h,q)],q):0;
+      assert.equal(T1[h],h?q*q+1+q*leg[D]*(3+leg[mod(h*h+4*D,q)]):t?(q-1)**2:3*q*q-3*q+1);
+      assert.ok(abs(B1[h]-q*q)<=15*q);
+      if(h||t)assert.ok(abs(B2[h]-q*q)<=80*q);
+      else assert.ok(abs(B2[h]-q*q)<=12*q**1.5);
+    }
+    assert.ok(abs(n-q**3)<=15*q*q);
+    assert.ok(V<=40*q**3);
+    const Vr=B1.reduce((z,x)=>z+(x-n/q)**2,0),Vs=B2.reduce((z,x)=>z+(x-n/q)**2,0);
+    assert.ok(Vr<=225*q**3&&Vs<=7000*q**3);
+    privateLevels++;
+  }
+  for(let r=0;r<q;r++)for(let s=0;s<q;s++){
+    if(r===s||mod(3*r*s-kappa,q))continue;
+    // Two + slots equal r, two - slots equal s.  k=2, so this
+    // stresses both generic Hessians and the exceptional rank-2/A2 jet.
+    const k=2,m=mod(r+s,q),d=mod(r-s,q),g=mod(k*d*m,q);
+    const tau=mod(k*d*(m*m+2*kappa*inv(3,q)),q);if(!g&&!tau)continue;
+    if(mod(r*r+s*s,q)!==0)nodeA1++;
+    else{
+      const cubic=mod(-3*d*g*inv(2,q)+k*(r**3+s**3),q);
+      assert.equal(cubic,mod(2*k*m*r*s,q));
+      assert.ok(cubic!==0);
+      nodeA2++;
+    }
+  }
+}
+assert.ok(nodeA1>0&&nodeA2>0);
+console.log("PASS",jointFinite,"complete conditional cells;",privateLevels,"private marginals;",nodeA1,nodeA2,"A1/A2 finite jets");
