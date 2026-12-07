@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [one computable arithmetic bit gives balanced complementary true target halves](https://github.com/Su-long-ai/math/blob/111aea843f99a229c2d793ffe740a2b334cc6f1f/checkpoints/original-native-literal-target-bit-and-complementary-shallow-signals.md).** Each half keeps the same old winner and comparable original positive weight. At a common ordinary nonprincipal probe, the full original graph either already reaches the sparse lower, or these two explicit half-row vectors cancel at the precision of the full shortfall. No target gauge appears in their individual measured sums; the distinction from a lower on the whole uncut stock remains essential. **OPEN.**
+
+
 **December 7: [actual wholly shallow pair receiver, unthinned at the original winning old mode](https://github.com/Su-long-ai/math/blob/1d403c5c4307b36ac692a05ff744d63e28cf2d4c/checkpoints/original-native-three-centre-shallow-sidon-and-literal-unary-factors.md).** Three actual distinct-source canonical products determine the two target rays; a half-order pole versus an integer-order pole bounds all four-coordinate pair fibres. One source suffices instead using the two literal target factors ks and k−s: each target is then uniquely identified in the signed physical chart. This supplies W/(L√R) at ordinary p with no random thinning, deeper digits or old-frequency change, but the explicit two-factor target gauge remains. It is a sparse-scale signed lower, not the unpaid uncompensated/global step. **OPEN.**
 
 
