@@ -58,3 +58,28 @@ for(const Q of [5,7,35]){
  }
 }
 console.log('true two-moment high-D receiver PASS:',cubes,'field gates;',lifts,'regular prime-power lifts;',rows,'private real decoders;',conds,'joint conductor norms.');
+
+let translations=0,resultants=0,jointbanks=0;
+for(const Q of [5,7,35]) {
+ const a=2,b=4,c=-3, f=x=>a*x**3+b*x*x+c*x;
+ const rho=3*a,dy=3*a+2*b,dy2=12*a+4*b;
+ let count=0;
+ for(let eta=0;eta<Q;++eta)for(let nu=0;nu<Q;++nu){
+   const s=mod(dy*eta+dy2*nu,Q),r=mod(rho*eta+2*rho*nu,Q);
+   const z0=2,z1=9,z2=5,z3=4;
+   const t=f(z0)-f(z1)-f(z2)+f(z3),t1=f(z0+1)-f(z1+1)-f(z2+1)+f(z3+1),t2=f(z0+2)-f(z1+2)-f(z2+2)+f(z3+2);
+   const h=z0-z1-z2+z3,g=z0*z0-z1*z1-z2*z2+z3*z3;
+   assert.equal(mod(s*h+r*g,Q),mod(eta*(t1-t)+nu*(t2-t),Q));++translations;
+   if(gcd(eta*nu,Q)===Q)++count;
+ }
+ assert.ok(count<=4*Q);++jointbanks;
+}
+for(const [p,t,roots] of [[11,-275275,[2,67,1,51,24,34,100,95]],[13,-198406,[2,64,1,48,41,51,79,74]]]){
+ const [x,y,X,Y,u,v,U,V]=roots;
+ for(const [x0,y0,u0,v0] of [[x,y,u,v],[X,Y,U,V]]){
+   const h=x0-y0-u0+v0,g=x0*x0-y0*y0-u0*u0+v0*v0,K=(x0-y0)*(x0-u0)*(v0-y0)*(v0-u0);
+   assert.equal(12*K,h**4+3*g*g-4*h*t);
+   assert.equal(mod(K,p*p),0);assert.equal(mod(K/(p*p),p),mod((g/p)**2*inv(4,p),p));++resultants;
+ }
+}
+console.log('true translated cubic coordinates PASS:',translations,'modular gauges;',jointbanks,'banks;',resultants,'private resultant angular checks.');
