@@ -60,6 +60,8 @@ There are no additional finite \(h\)-preimages at the excluded \(z\)'s for eithe
 \]
 The target-only correction starts at order \(u^{-2}\), since there are no constant terms in either root's expansion and \(s-k=O(k^{-3})\). The two displayed coefficients are 28 and 14 in \(\mathbb F_{43}\), so \(H'\) again has a pole.
 
+There is also an explicit degree-stability check for the norm, ruling out degree loss in the finite certificate. On the open boundary conditions above, the cleared expression is \(P=6k^2D_1D_2(H'-h)\) with the *scaled* \(D_1,D_2\). Its orders at \(z=0,j/r,\infty\) are respectively \(-23/8,-9/4,9/8\) in the corresponding boundary uniformizer \(z,z-j/r,1/z\), on all 16 branches counted with their ramification. At \(z=0\), for example, \(k^2\sim z^{-1/2}\), \(D_1D_2\sim z^{-5/4}\), and \(H'\sim z^{-9/8}\); at infinity these are \(z^{-3/2},z^{-3/4},z^{9/8}\). At \(z=j/r\) one has \(P\sim k^9\). At \(z=1\) eight equal-slope branches have \(P\sim k^5\), and eight opposite-slope branches have \(P\sim k^8\). The norm therefore has exact pole orders \(46,36,26\) at \(0,j/r,1\), respectively, and a zero of order 18 at infinity. Its numerator degree is exactly 90 on this same open, as in both computations. This rules out extra generic preimages escaping to a chart boundary at the certified fold.
+
 Consequently (1) has at the specified actual image value exactly one simple fold, not a product of several disjoint transpositions. The nonzero derivative with respect to \(c\) makes its local branch neither horizontal nor vertical.
 
 ## 3. Generic consequence and the scope of specialization
