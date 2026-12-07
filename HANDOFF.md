@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**December 7: [complete fifth-power price for the supplied pure, degree-at-most-nine native genus-three branch](https://github.com/Su-long-ai/math/blob/968af250629a2c030bd831086fab9f039224e414/notes/support-full-glue-pure-cubic-level-six.md), with the [split (3,3) argument](https://github.com/Su-long-ai/math/blob/870f4a71fee5e21841b6f171a8c3ca0cff0885b3/notes/support-split-affine-native-cubic.md).** Full elliptic torsion over the actual score-cube-root curve excludes level nine. At level six, descent forces the true integer C into finitely many cube classes; a fixed cubic norm prices the original weighted rows at Ln⁵, not just a fixed source fibre. This applies when the stated pure cubic low-degree carrier is supplied. Higher genus, other carriers and the unrestricted global count remain open.
+
+
 **December 7: [unthinned shallow phases cannot be fitted even with the whole target and a fitted source class](https://github.com/Su-long-ai/math/blob/7eb713e5266fc06b9e1092801986810948b001f2/checkpoints/original-native-shallow-full-target-conditioned-type-price.md).** A single O(log p) public bank of genuinely active ordinary modes works for every data-dependent subset at the same actual prime. Even with an arbitrary shared edge background, independently fitted source phases, and a per-mode table seeing the full target plus one of J learned source classes, the well-fitted mass costs at most LW√(J/R). At J≪R this forces constant residual variance on untouched original edges, not a coherent above-noise linear sum. **OPEN.**
 
 
