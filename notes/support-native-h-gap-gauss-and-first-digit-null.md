@@ -10,7 +10,7 @@ The literal signed word is \(e_p(\xi H)\chi_p(Hks)\), where \(\chi_p\) is quadra
 
 ## 1. Gauss lower on the literal old prime, with only unilateral masks
 
-Take the original live co-bin from the checkpoint, where also \(H\ne0\pmod p\). Its actual positive weight is \(m\gg T/p\). Divide it into the four cells obtained by the two **separate** lower-chord signs \(\chi_p(k),\chi_p(s)\); one cell has mass \(m_*\ge m/4\). This is a pair of unilateral flags on the two original crossed four-root shores; no third site or pair-dependent modulation is introduced. On the retained original weights \(w_e\), \(\chi_p(ks)=\epsilon\in\{1,-1\}\). Define
+Take the original live co-bin from the checkpoint, where also \(H\ne0\pmod p\). Its actual positive weight is \(m\gg T/p\). Keep the larger of the two lower-shore sign classes \(\chi_p(ks)=\pm1\); it has mass \(m_*\ge m/2\). Both \(k\) and \(s\) are read on the same lower crossed four-root row. This is one unilateral flag, not a physical pair-dependent mask on the crossed product. On the retained original weights \(w_e\), \(\chi_p(ks)=\epsilon\in\{1,-1\}\). Define
 \[
  S(\xi)=\sum_e w_e e_p(\xi H_e)\chi_p(H_e k_e s_e),\qquad
  \mathcal G=\sum_{\xi\in\mathbf F_p^\times}\chi_p(\xi)e_p(\xi).
@@ -20,7 +20,7 @@ For a nonzero \(h\), \(\sum_{\xi\ne0}\chi_p(\xi)e_p(\xi h)=\chi_p(h)\mathcal G\)
  \sum_{\xi\ne0}\chi_p(\xi)S(\xi)=\epsilon\,\mathcal G\,m_*,
  \qquad \max_{\xi\ne0}|S(\xi)|\ge \frac{\sqrt p}{p-1}\,m_*\gg T/p^{3/2}.
 \]
-This is an actual primitive additive frequency and the literal nonprincipal quadratic word at the **same** selected \(p\mid t\); it uses no conjectured relation between \(H\) and \(t\) over the integers. It does not assert this lower with every sign cell removed simultaneously, or at a prescribed \(\xi\). In particular its scale is compatible with the operator upper, including a polylogarithmic-loss version of that upper.
+This is an actual primitive additive frequency and the literal nonprincipal quadratic word at the **same** selected \(p\mid t\); it uses no conjectured relation between \(H\) and \(t\) over the integers. It does not assert this lower without the permitted sign cut, or at a prescribed \(\xi\). The subsequent [growing common-divisor proof](https://github.com/Su-long-ai/math/blob/685f24df62cea7e4706b11115a03e0e37d50b18e/notes/original-fixed-growing-native-crt-mixed-port.md) gives the simultaneous CRT version on the same physical chart. In particular its scale is compatible with the operator upper, including a polylogarithmic-loss version of that upper.
 
 ## 2. Why the lower is not an excess over the local model
 
