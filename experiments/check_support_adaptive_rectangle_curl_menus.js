@@ -25,7 +25,7 @@ const A=(C,a,b)=>C*(a.j-a.r)*b.j*b.r*(b.j-b.r)*N(a,b);
 const live=(a,b)=>N(a,b)!==0 && new Set([...a.roots,...b.roots]).size===8;
 let seed=13018121;
 const rand = n => { seed=(Math.imul(1664525,seed)+1013904223)>>>0; return seed%n; };
-let raw=0, rect=0, radialSource=0, shifted=0, zeroShift=0, power=0, star=0, cancellations=0, weights=0;
+let raw=0, rect=0, radialSource=0, shifted=0, zeroShift=0, power=0, star=0, cancellations=0, weights=0, area2=0, noncollinear=0;
 for(const kap of [0,7,-11]){
   const f=x=>x*x*x+kap*x;
   const groups=new Map();
@@ -99,6 +99,7 @@ for(const kap of [0,7,-11]){
         const sources=[e,ep,...Array.from({length:h-2},()=>rows[rand(rows.length)])];
         if(!sources.every(i=>live(i,F))) continue;
         if(sources.some((i,u)=>sources.slice(0,u).some(j=>!det(i,j))))continue;
+        const aa=new Map();
         for(const G of rows.filter(x=>sources.every(i=>live(i,x)))){
           let prodRatio=new Map(),alpha=new Map(),beta=new Map();
           for(const [q,i] of sources.entries()){
@@ -121,6 +122,20 @@ for(const kap of [0,7,-11]){
           for(const i of sources.slice(1))constClass=mul(constClass,inv(classMap(N(i,F))));
           assert.equal(ratioClass,key(mul(evalClass,constClass),l));
           star++;
+          if(h===3){
+            const a=sources[0],b=sources[1],c=sources[2];
+            const e1={j:b.j-a.j,r:b.r-a.r},e2={j:c.j-a.j,r:c.r-a.r};
+            if(det(e1,e2)){
+              const d1=N(e1,G)-N(e1,F),d2=N(e2,G)-N(e2,F);
+              const k=d1+','+d2;
+              if(aa.has(k)) assert.deepEqual([G.j,G.r],aa.get(k));
+              aa.set(k,[G.j,G.r]); area2++;
+              const ej=G.j-F.j,er=G.r-F.r;
+              assert(d1*e2.r-d2*e1.r===det(e1,e2)*ej);
+              assert(d2*e1.j-d1*e2.j===-det(e1,e2)*er);
+              noncollinear++;
+            }
+          }
           if(l===2) {
             let square=new Map();
             for(const i of sources)square=mul(square,classMap(N(i,G)));
@@ -131,5 +146,5 @@ for(const kap of [0,7,-11]){
     }
   }
 }
-assert(raw>1000&&rect>1000&&shifted>1000&&zeroShift>100&&radialSource>100&&star>100&&cancellations>100&&weights===324);
-console.log({raw,rect,radialSource,shifted,zeroShift,power,star,cancellations,weights});
+assert(raw>1000&&rect>1000&&shifted>1000&&zeroShift>100&&radialSource>100&&star>100&&cancellations>100&&weights===324&&area2>100);
+console.log({raw,rect,radialSource,shifted,zeroShift,power,star,cancellations,weights,area2,noncollinear});
