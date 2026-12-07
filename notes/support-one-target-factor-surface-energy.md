@@ -48,4 +48,27 @@ With arbitrary complex coefficients in a row, first group actual targets by the 
 
 Nothing here proves that the D phase can be omitted. In particular the complementary-bit balance proof for the two-factor label used its bounded single-label fibres, whereas a prescribed D alone need not have that property. The missing original supra-noise or fifth-scale global argument remains open.
 
+
+## 4. A true concentrated-D branch already gives the full original uncut operator
+
+A useful different conclusion does not use the extra D character at all. Suppose each source E is furnished with a **literal actual** list of at most J nonzero D=k−s values, and write W_pal for the original positive weight on edges hitting these lists. The lists may be fitted to the whole physical graph but are held fixed before the probe. No assumption that most of the graph hits them is made. For that portion of the population, we show a lower for the **entire unresampled original graph**, not just its palette subgraph:
+
+    original ungauged source-only absolute sum ≫ W_pal/(L J √R).   (2)
+
+For fixed nonzero D the original two-coordinate phase (H',I) has bounded-degree curve image. Every irreducible raw component dominates λ; the two midpoint equations give finite geometric covers over the generic λ-line. Its I-coordinate varies by (1). Its H'-coordinate has a pole at λ=∞, since k→0, s→−D and the upper midpoint pole dominates as in §1. Thus neither coordinate is constant. The curve contains no positive-dimensional group coset, and its translate argument from §3 gives L⁴≤O(1)L² for Fourier sums with arbitrary fixed coefficients (use bounded pair multiplicity on translated curve intersections). For a J-curve union this gives L⁴≤O(√J)L² by assigning each point to one curve and using Minkowski and disjointness.
+
+In one true row let μ be the **full** coefficient vector grouped by (H',I) on all actual numerically live edges. Let μ₀ be its restriction to the set of phase labels hit by one of the D-palette targets. Even a non-palette target at one of those labels goes into the same full grouped coefficient of μ₀, not into a second object. Define Z and Z₀ as the two Fourier sums. Exact orthogonality now gives
+
+    ⟨Z,Z₀⟩=||μ₀||₂²,       ||Z₀||₄≤O(√J)||μ₀||₂.
+
+Hölder and ||Z||_(4/3) ≤ ||Z||₁^(1/2)||Z||₂^(1/2) imply
+
+    ||Z||₁ ≥ c ||μ₀||₂² / (J ||Z||₂).                       (3)
+
+This controls the **full** sum Z even if the remaining labels have an arbitrarily bad fourth moment. It is not obtained by dropping the complementary target band or by choosing an arbitrary target gauge.
+
+Use the [order-safe whole old Fejér power](support-old-order-and-own-recut-shallow.md) at each retained shallow group before doing (3). By the true absolute 180-fibre bound, averaged over the same bounded old harmonics the numerator in (3) is at least a constant times the sum of the original squares of the palette target weights. The full-row denominator is always at most O(w₀√d_E) for the actual degree d_E≤LR in the original weight dyad. Thus summing these true row estimates and averaging their common harmonic yields (2). The original nonzero numerical-output and principal-axis exclusions proceed with the same difference-probe argument and full-row L² upper. When W_pal≥W/L and J≤L, (2) gives the actual sparse RMS scale of the **original uncut** row sum, with no extra p-character or selected bit in it. The old winning harmonic may be retuned, as above. No claim is made for fixed archived old modes inside grouped cancellations.
+
+In particular the single most common D value of each source gives (2) at the weighted average of that actual maximum-atom mass. These maxima are not asserted to be large. The [genuine polynomial-height fourth-moment example](support-native-shallow-row-fourth-polynomial-height-obstruction.md) even has such D multiplicities bounded: there I is constant, so fixing D leaves at most three λ and at most twelve total raw target states by (1). This blocks deriving the palette premise from an arbitrary one-row fourth-moment problem. It is not a counterexample to deriving a concentration alternative on the entire original hypothetical excess.
+
 The [exact Laurent diagnostic](../experiments/check_support_one_target_factor_energy.py) verifies the nine leading-order cases at a fixed honest source (the algebraic vanishing exclusion above is uniform, not inferred from that test).
