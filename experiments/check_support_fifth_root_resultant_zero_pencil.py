@@ -1,6 +1,6 @@
 """Exact identities for the genuine fifth-root resultant-zero pencil."""
 from fractions import Fraction as Q
-from itertools import permutations
+from itertools import combinations, permutations
 
 
 def data(row, coeffs):
@@ -65,6 +65,37 @@ def real_cross_test():
         assert any(read(t, Y, Z) != read(t, A, B) for t in (x, w))
 
 
+def critical_height_powerclass_counterexample():
+    def pair_sums(words, e):
+        return {a**e + b**e for a, b in combinations(words, 2)}
+
+    # A symbolic nonidentity certificate: evaluate each polynomial
+    # comparison at u=2. Its degree is at most 9.
+    for e in (1, 2, 3):
+        assert pair_sums((72, 180, 28, 44), e).isdisjoint(
+            pair_sums((126, 162, 36, 24), e)
+        )
+    m = 701
+    x = 36 * m**3
+    roots = {72 * m**3, 180 * m**3, 126 * m**3, 162 * m**3, x}
+    count = 0
+    for v in range(1, m + 1):
+        w, y, z = 6 * m * v**2, x - v**3, x + v**3
+        assert not ({w, y, z} & roots)
+        roots |= {w, y, z}
+        C = data((x, w, y, z), (3, 0, 0))
+        assert C == -3 * x**3
+        adj = (w - y) * (w - z)
+        res = adj * (x - y) * (x - z)
+        assert Q(res, -18 * x * adj) == Q(v**6, 648 * m**3)
+        lhs, rhs = (72 * m**3, 180 * m**3, y, z), (126 * m**3, 162 * m**3, x, w)
+        assert sum(rhs) - sum(lhs) == w
+        if all(pair_sums(lhs, e).isdisjoint(pair_sums(rhs, e)) for e in (1, 2, 3)):
+            count += 1
+    assert count >= m - 648
+    return count
+
+
 if __name__ == "__main__":
     n = 0
     for coeffs in [(1, 0, 0), (1, 0, -1), (2, -5, 7), (-3, 5, -2)]:
@@ -74,4 +105,5 @@ if __name__ == "__main__":
     assert data((3, 1, 2, 0), (1, 0, -1)) == 18
     assert data((2, 3, 1, -1), (1, 0, 0)) == 35
     real_cross_test()
+    print(f"{critical_height_powerclass_counterexample()} genuine same-class D8 completions")
     print(f"{n} signed cubic rows; exact pencil, zero factors and 8 modular two-head cuts passed")
