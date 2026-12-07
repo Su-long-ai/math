@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [a genuine global price for physical rectangle areas and a high-lift spectral test](https://github.com/Su-long-ai/math/blob/bd9f66062db0c7df0ab4e877109b9684ffe3874c/notes/original-gap-area-source-pair-pricing-and-native-lifts.md).** At each exact score the two true gap coordinates have few points on any real line. This pays a marked graph when, for each pair of source rows, its four-edge rectangles have a short menu of integer areas, even if different pairs use unrelated names. On the original native mixed stock, almost every extra high-digit determinant modulation kills the known signal by an excess-dependent power. Its survival at the old mode alone remains consistent. **Main theorem OPEN.**
+
+
 **December 7: [a sharper upper at the actual primitive surface mode; diffuse pointwise-filter floor](https://github.com/Su-long-ai/math/blob/3cbe2f0cfaa2046c9378da5f565a3cc270af820c/checkpoints/original-sharper-same-mode-envelope-and-cover-floor.md).** On real moving curves the same original fully active witness now has an upper of order (T/Q^{4/3}) up to the displayed carrier/subpower losses, not merely (T/Q^{5/4}). It is still above the lower. For the diffuse branch, complete-native tests show why a pointwise cover-hole argument cannot produce an excess-specific gain. **Main theorem OPEN.**
 
 
