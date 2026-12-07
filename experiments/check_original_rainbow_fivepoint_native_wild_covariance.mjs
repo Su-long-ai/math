@@ -58,6 +58,9 @@ const slopeKey=i=>key(norm(rows[i].j,rows[i].r));
 const gamma=(i,j,x,k)=>norm(trueP(i,k)*trueP(j,x),trueP(i,x)*trueP(j,k));
 function projective(i,side){return side===0?norm(rows[i].j,rows[i].r):norm(rows[i].r,rows[i].j)}
 function phases(Y,Z,F1,F2,F3,p,q){
+ for(const u of [Y,Z]){
+  if(!vmod(trueP(u,F1)*trueP(u,F2),p)||!vmod(trueP(u,F1)*trueP(u,F3),q))return null;
+ }
  const g=gamma(Y,Z,F1,F2),h=gamma(Y,Z,F1,F3),a=wild(g,p),b=wild(h,q);
  if(a===null||b===null)return null;
  return {g,h,a,b};
