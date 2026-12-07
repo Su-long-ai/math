@@ -56,14 +56,14 @@ for(const [e,t,ci] of seq){
 
 // Entire complete ordinary score variation, with one genuine known edge tuple.
 // This is a finite-field receiver test, not an integer-height lift of every point.
-let largest=0,total=0,multipleScoreReceivers=0,allFieldReceivers=0;
+let largest=0,total=0,multipleScoreReceivers=0,allFieldReceivers=0,maxFixedScoreFibre=0;
 for(const [e,t,ci] of seq){
  const X=rr[e],Y=rr[t],p=pBank[ci],w=pair(X,Y);
  const B=mod(w.B,p),D=mod(w.D,p),K=mod(w.I*inv(B*D,p),p),N=mod(B*inv(C(X),p),p),h=mod(w.an*inv(w.ad,p),p),
        c=mod(C(X),p),kap=mod(-111n,p);
  const sq=Array.from({length:Number(p)},()=>[]);
  for(let x=0n;x<p;x++)sq[Number(x*x%p)].push(x);
- let count=0,seenA=new Set(),hitActual=false,maxAtD=0;
+ let count=0,seenA=new Set(),hitsAtA=new Map(),hitActual=false,maxAtD=0;
  const ac=mod(G(X),p),jd=mod(X[0]-X[1]-X[2]+X[3],p);
  for(let d=1n;d<p;d++){
   let local=0; const E=mod(D*inv(d,p),p);
@@ -80,7 +80,7 @@ for(const [e,t,ci] of seq){
      const out=pair(A0,B0);
      if(!mod(out.ad,p)||mod(out.an*inv(out.ad,p),p)!==h)continue;
      A.equal(mod(out.B,p),B);A.equal(mod(out.D,p),D);A.equal(mod(out.I,p),mod(w.I,p));
-     seenA.add(String(a));local++;count++;
+     seenA.add(String(a));hitsAtA.set(String(a),(hitsAtA.get(String(a))||0)+1);local++;count++;
      if (d===jd&&a===ac&&A0.every((z,i)=>z===mod(X[i],p))&&B0.every((z,i)=>z===mod(Y[i],p)))hitActual=true;
     }
    }
@@ -88,10 +88,11 @@ for(const [e,t,ci] of seq){
   maxAtD=Math.max(maxAtD,local);
  }
  A.ok(hitActual);A.ok(count>0&&count<250*Number(p));
+ maxFixedScoreFibre=Math.max(maxFixedScoreFibre,...hitsAtA.values());
  if(seenA.size>1)multipleScoreReceivers++;
  largest=Math.max(largest,count);total+=count;allFieldReceivers++;
 }
 A.ok(multipleScoreReceivers>0);
 console.log(JSON.stringify({trueC:220,oldQ:29,physicalPrimes:pBank.map(Number),actualPrivateRoots:24,
   realClosedEdges:seq.length,allFieldReceivers,wholeScoreFibreTotal:total,maxWholeScoreFibre:largest,
-  multipleScoreReceivers,caveat:"varying score finite-field fibres are not extra fixed-C integer octets"}));
+  multipleScoreReceivers,maxFixedScoreFibre,caveat:"varying score finite-field fibres are not extra fixed-C integer octets"}));
