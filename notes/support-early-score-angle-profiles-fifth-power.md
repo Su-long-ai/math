@@ -55,6 +55,14 @@ is a bounded-degree equation in \(r\). It is an identity at at most two constant
 
 This does not claim a uniform count on a general positive-genus angular curve whose allowed slope sets contain both endpoints at both boundaries. The endpoint test in §2 is arithmetic and covers arbitrary genus when either endpoint is missing; no genus or singularity is inferred merely from a small mod-p label list.
 
+
+There is also a high-cover criterion without a genus assumption at a specified height range \(M\le n^{C_0}\). Introduce the true cofactor angle
+\[
+          \theta=\frac{G/k}{(G-C)/s}=\frac{\lambda G}{G-C},
+          \qquad G=\frac{C\theta}{\theta-\lambda}.
+\]
+The change on the stated nonzero chart is birational. The rational heights of \(\lambda\) and \(\theta\) are at most fixed multiples of \(M\) and \(M^2\), respectively, because both true cofactor values are quadratic forms in actual roots. Denote the two finite projection degrees to \(\lambda,\theta\) by \(d_\lambda,d_\theta\) on a nonconstant irreducible curve; a constant projection is already rational here. In the Segre–Veronese embedding of \(\mathbb P^1\times\mathbb P^1\) of bidegree \((r,s)\), positive fixed integers, the image degree is \(r d_\lambda+s d_\theta\) and actual point height is \(O(M^{r+2s})\). The coefficient-uniform [Castryck–Cluckers–Dittmann–Nguyen, Theorem 2](https://rcluckers.perso.math.cnrs.fr/prints/Cast-Cl-Ditt-Nguy.pdf#page=5) bounds rational points of height \(B\) on an integral projective curve of degree \(d\) by \(O(d^4 B^{2/d})\) in fixed ambient dimension. Thus the actual angular curve costs \(Ln\) if \(2C_0(r+2s)\le r d_\lambda+s d_\theta\). In particular either \(d_\lambda\ge2C_0\) or \(d_\theta\ge4C_0\) suffices allowing the usual \(M^\epsilon\) slack: choose fixed weights biased toward that projection, depending on the requested slack. Then a rational point reads the true \(G\), and both original binary scores have the divisor-small fibres. This is a curve criterion, not a determinant estimate for a dominant raw surface in these two coordinates.
+
 ## 4. Original-weight and genuine prime-name ledger
 
 A list of \(J\) such exact curves per **true fixed \(C\)** costs \(LJ n^5\) actual original ordered octets against arbitrary opposite rows, since those rows sum to at most \(n^4\) over \(C\). The count is before any additional exterior weights; genuine marks certified as divisors of a nonzero polynomial-height lag attach only divisor-subpower multiplicity.
