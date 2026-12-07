@@ -65,3 +65,29 @@ Thus \(\gcd(D_A,D_B)=6m\) and the raw denominator has quadratic height, yet \(H'
 For \(m=1013\) there is even an honest inert native \(p=3659\) dividing the nonzero true ordinary upper-score difference \(t=-120384314533952\); all eight signed raw lifts are injective, the two score curves are ordinary, and the literal \(I,H'\) units and required raw shape flags hold. This gives no asymptotic excess or uniform claim about a named prime on every member. The growing example expressly does not contradict the fifth-power conjecture or the conditional decoder, and the spacing reciprocity for \(H'\) must use the **reduced** rational denominator rather than equate its height with the raw product.
 
 **Regression.** `node experiments/native_literal_hprime_denominator_gcd.cjs` checks the two cancellation coefficients, actual eight roots and exact cubic collision in several heights, fixed residue obstructions for the named prefix factors, and the actual ordinary prime fixture.
+
+
+## 4. Stronger exact example with both ordinary and crossed early factors uninformative
+
+The common hidden modulus can evade **both** ordinary within-row gaps, all the elementary crossed prefix factors in (1), the lag, and the crossed score numerator. For a second fixed pure-cubic family take
+\[
+\begin{split}
+ E&=(14+157m,\ 15+187m;\ 9+217m,\ 18+487m),\\
+ F&=(12+464m,\ 17+614m;\ 7+238m,\ 20+628m).
+\end{split}
+\]
+All eight actual roots are positive and distinct for every integer \(m\ge1\). To verify exact cubic equality without a search over fibres, the two crossed base quartets in signed order \(+,-,-,+\) are \((14,9,12,7)\) and \((15,18,17,20)\), each with exact score \(630\). Use the common initial direction \(q=(-263,-53,104,28)\) in those two orders: the linear and quadratic differences of the corresponding expansions are zero, because
+\[
+ -29q_1+243q_2+145q_3-351q_4=0,\qquad
+ -q_1^2+9q_2^2+5q_3^2-13q_4^2=0.
+\]
+The cubic direction parts match since \(q\) is common. Adding \(30\) times each base quartet to its direction maintains the identity and gives the displayed positive roots. Thus old \(C\) agrees exactly for all \(m\), with nonzero old lag and \(C'\).
+
+For this assignment
+\[
+ D_A=D_B=-286m,\qquad N=128128m^2,\qquad D=81796m^2,
+               \qquad H'=(224/143)C'.
+\]
+The reduced denominator therefore divides the one fixed \(143\), while \(\gcd(D_A,D_B)=286m\). For prime \(m\) larger than all the listed fixed residue factors, all the ordinary and crossed natural prefix products \(A,B,A\pm B,j,r,k,s,j\pm r,k\pm s,x-u,u+X\) are \(m\)-units (here \(j=x-y,r=X-Y,k=u-v,s=U-V\)). The positive roots are themselves \(m\)-units. The true score lag and crossed \(C'\) are also \(m\)-units, with constant residues \(2554\) and \(630\): unlike cancellation through \(C'\), the large unpriced modulus here is concealed by the literal bilinear numerator \(N\). So the first example's explanation by visible ordinary gap factors is not universal. This still does not prove multiple completions for one frozen five-root prefix, or constrain every imaginable early arithmetic function.
+
+The exact test also takes \(m=1009\) and the actual distinct inert ordinary prime \(p=4241\) dividing the true lag \(132431984724751426\), where the relevant unit flags and ambient signs all hold. The large invisible prime and the assigned clean phase prime are not being identified.
