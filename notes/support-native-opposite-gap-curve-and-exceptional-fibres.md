@@ -79,3 +79,7 @@ has a pole with coefficient \(1/8\) at either \(e=\infty, f_0=\pm1\). Hence \(G\
 All exceptional whole fibres for this one \(P\) therefore lie in the single **nonzero** fixed \(\Theta(a,V)=0\) just proved, and §1 pays *all their true solutions* at \(Ln\). For all other fibres there were \(n\) actual heads, \(L\) choices of \(V\) and bounded true completions. This proves the mixed boundary-primitive claim without identifying a false independent full fibre for each target.
 
 No coefficient forecast after the full target is allowed in these counts. Nor does the boundary-primitive algebra handle an arbitrary equation whose only obstruction is a specialization on the critical curve; that branch is not declared generic or paid here.
+
+## Independent exact regression
+
+`node experiments/check_true_opposite_gap_curve_and_fibres.js` checks 96,088 genuinely distinct raw quartets for four fixed cubic linear coefficients. It independently checks the complementary cofactor, the two boundary divisibilities, an ordinary and an exceptional (d) forecast, and a late five-root nonconstant restriction versus the tautological cubic graph. A separate 7,200 substituted raw-fibre comparisons check that `P(G,s,q)=G−f(a0)+f(a0+V0−s)` contains its actual full fibre but not another ((a,V)) fibre in the test range. The exact regression does not supply any forecast on the original positive stock.
