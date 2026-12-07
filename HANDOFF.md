@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+[a9cc3589: a two-boundary test prices true three-coordinate surfaces](checkpoints/original-native-two-boundary-moment-surfaces.md). After removing G and G−C factors, any projected P(G,s,q) not containing the critical quartic at **both** score boundaries costs ≤Ln physical rows on each nonzero level. This now includes all G-dependent moment cubics and bounded rational graphs in (G,s) or (G,q); genuinely late whole-box fits at actual primes inherit the same determinant savings. A whole exceptional fixed-head/gap fibre can occur, but *all* such fibres together have a proved Ln price. A rich remaining carrier must lie in the ideal (K_C,G(G−C)), not necessarily be divisible by K_C. No unrestricted scalar closure.
+
+
 [54218422: native moment conics whose six coefficients vary with the actual first chord score](checkpoints/original-native-score-dependent-ruled-conics.md). Per old box and actual assigned prime one may fit an entirely new bounded-degree polynomial law in G for *all* conic coefficients. On the genuine weighted edges its hit fraction is ≤LJ(n/U+P^(−1/[6(d+1)])). A full opposite quartet may choose an exact such conic at cost Ln⁵; with a fifth physical head exposed any score-dependent line is still absolutely paid. This now allows correlated variation between the native G microbins, not unrelated fits in each one. A [separate five-root rational graph theorem](https://github.com/Su-long-ai/math/blob/6dc4e948bbae2020ff7c9a63800cdac3d3def9f7/notes/support-five-root-actual-moment-graphs.md) uses a mixed original moment for its one flex. These exclude candidate explanations; no positive supplier or above-self mixed native lower is asserted.
 
 
