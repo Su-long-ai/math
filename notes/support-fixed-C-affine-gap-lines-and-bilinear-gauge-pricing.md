@@ -1,5 +1,7 @@
 # Real fixed-C gap lines and rank-one-with-gauges pricing of the literal gap bilinear
 
+The line cap in §1 is also contained in the older [fixed-level joint ordinary/curved curve cut](https://github.com/Su-long-ai/math/blob/97076cb1aa56edcbb56044423c1122968474c4c4/notes/long-affine-cubic-projection-witnesses.md#6-a-fixed-level-joint-ordinarycurved-curve-cut), which explicitly includes arbitrary fixed two-gap polynomials. The direct affine proof here checks the exact line interface; the additions are the literal bilinear gauge prices and the approximate residue-partition ledger.
+
 This is an original integer counting theorem, not a new positive transfer. No modular reduction, native phase substitution, short forecast supply, or main scalar closure is asserted.
 
 Let \(A\) be any \(n\)-element integer set of polynomial height \(M\), \(f(z)=z^3+\kappa z\) the fixed integral depressed cubic, \(g(x,y)=f(x)-f(y)\), and \(L=M^{o(1)}\) in the usual arbitrary-power sense. Use actual ordered rows
