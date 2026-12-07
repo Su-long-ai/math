@@ -77,15 +77,15 @@ for(const node of nodes){
 const cn=keep.reduce((z,i)=>z*maxcaps[i][0],1n),cd=keep.reduce((z,i)=>z*maxcaps[i][1],1n);
 for(const w of folded.values())assert.ok(w*cd<=mass(rows)*cn);
 const pop=nodes.flatMap(x=>x.rs).map(row=>proj(row,0));
-const logs=new Map();
+const logs=new Map(),rawlogs=new Map();
 for(const p of primes){
  let chosen;
  for(let g=2;g<p&&!chosen;g++){
    let z=1;const a=new Map();
-   for(let s=0;s<p-1;s++){a.set(z,s%ell);z=mod(z*g,p);}
+   for(let s=0;s<p-1;s++){a.set(z,s);z=mod(z*g,p);}
    if(a.size===p-1){assert.equal(z,1);chosen=a;}
  }
- assert(chosen);logs.set(p,chosen);
+ assert(chosen);rawlogs.set(p,chosen);logs.set(p,new Map([...chosen].map(([z,h])=>[z,h%ell])));
 }
 const d=2,msgs=[];
 for(let a=0;a<ell;a++)for(let b=0;b<ell;b++){
@@ -97,12 +97,47 @@ for(let a=0;a<ell;a++)for(let b=0;b<ell;b++){
 }
 const dot=(a,b)=>mod(a.reduce((r,x,i)=>r+x*b[i],0),ell);
 let native=0,wordChecks=0,fourierChecks=0;
+const binJ=4,gfTr=x=>x>>1; // Tr on F_4 = F_2[w]/(w²+w+1)
+function gfMul(a,b){
+ let c=0;if(b&1)c^=a;if(b&2)c^=a<<1;
+ if(c&4)c^=7;return c;
+}
+const bin=(h,p)=>Math.floor(binJ*h/(p-1));
+const binF=new Map();
+let binFourierChecks=0,binSyndromeChecks=0;
+for(const p of primes)for(let c=1;c<binJ;c++){
+ const N=p-1,f=Array.from({length:N},(_,h)=>1-2*gfTr(gfMul(c,bin(h,p))));
+ const Ft=[];
+ const e=h=>[Math.cos(2*Math.PI*h/N),Math.sin(2*Math.PI*h/N)];
+ for(let a=0;a<N;a++){
+   const z=[0,0];
+   f.forEach((u,h)=>e(-a*h).forEach((v,i)=>z[i]+=u*v/N));
+   Ft.push(z);
+ }
+ assert.ok(Math.abs(Ft[0][0])<=binJ/N+1e-9);
+ const norm=Ft.reduce((acc,[x,y])=>acc+x*x+y*y,0);
+ assert.ok(Math.abs(norm-1)<1e-9);
+ assert.ok(Ft.reduce((acc,[x,y])=>acc+Math.hypot(x,y),0)<=Math.sqrt(binJ)*Math.log(2*p)**2);
+ const der=f.map((a,i)=>a-f[(i-1+N)%N]);
+ assert.ok(der.filter(Boolean).length<=binJ);
+ for(let a=0;a<N;a++){
+    const z=[0,0];
+    der.forEach((u,h)=>e(-a*h).forEach((v,i)=>z[i]+=u*v/N));
+    const [X,Y]=Ft[a],[U,V]=e(-a);
+    assert.ok(Math.hypot(X*(1-U)+Y*V-z[0],Y*(1-U)-X*V-z[1])<1e-9);
+ }
+ for(let h=0;h<N;h++){
+   const z=Ft.reduce((acc,[X,Y],a)=>{const [U,V]=e(a*h);return acc+X*U-Y*V},0);
+   assert.ok(Math.abs(z-f[h])<1e-9);binFourierChecks++;
+ }
+ binF.set(p+','+c,f);
+}
 const hist=new Map(),histF=msgs.map(()=>Array(ell).fill(0));
 for(const top of pop)for(const bot of pop){
  const {j,r,G,C,b:a}=top,{j:k,r:s,G:h,b:b}=bot,t=G-h;
  if(top.C!==bot.C||!t||t%Q||new Set(a.concat(b)).size!==8)continue;
  const N=j*k-r*s,D=(j-r)*(k-s),can=C*k*s*D*N;
- const vals=[];
+ const vals=[], bvals=[];
  for(const p of primes){
     const root=logs.get(p);
     for(const x of [N,D,C,j,r,k,s,can])assert.ok(modb(x,p));
@@ -112,9 +147,18 @@ for(const top of pop)for(const bot of pop){
     assert.equal(H,mod(modb(C,p)*(inv(1-A,p)+inv(1-B,p)-1),p));
     const gauge=modb(C*k*s*D,p);
     assert.equal(root.get(modb(can,p)),mod(root.get(modb(N,p))+root.get(gauge),ell));
-    vals.push(root.get(modb(N,p)));wordChecks++;
+    vals.push(root.get(modb(N,p)));bvals.push(bin(rawlogs.get(p).get(modb(N,p)),p));wordChecks++;
  }
  native++;
+ const BS=[bvals.reduce((a,b)=>a^b,0),bvals.reduce((a,b,i)=>a^gfMul(i,b),0)];
+ for(let u=0;u<binJ;u++)for(let v=0;v<binJ;v++){
+   const c=primes.map((p,i)=>u^gfMul(v,i));
+   if(u||v)assert.ok(c.filter(Boolean).length>=primes.length-1);
+   const target=1-2*gfTr(gfMul(u,BS[0])^gfMul(v,BS[1]));
+   let here=1;
+   for(let i=0;i<primes.length;i++)if(c[i])here*=binF.get(primes[i]+','+c[i])[rawlogs.get(primes[i]).get(modb(N,primes[i]))];
+   assert.equal(here,target);binSyndromeChecks++;
+ }
  const S=[mod(vals.reduce((z,a)=>z+a,0),ell),mod(vals.reduce((z,a,i)=>z+i*a,0),ell)];
  const key=S.join(',');hist.set(key,(hist.get(key)??0)+1);
  for(let u=0;u<msgs.length;u++){
@@ -132,4 +176,4 @@ for(const {msg:w} of msgs){
  assert.ok(hs.slice(1).every(x=>x===hs[1]));
  assert.equal(hs[0]-hs[1],ell**d*(hist.get(w.join(','))??0));
 }
-console.log(JSON.stringify({rows:rows.length,finalRows:pop.length,foldedCells:folded.size,native,wordChecks,fourierChecks,transversalChecks}));
+console.log(JSON.stringify({rows:rows.length,finalRows:pop.length,foldedCells:folded.size,native,wordChecks,fourierChecks,transversalChecks,binFourierChecks,binSyndromeChecks}));
