@@ -67,11 +67,19 @@ def phase_order(a,p,q):
     assert a.numerator%p and a.denominator%p
     return a.numerator*pow(a.denominator,-1,q)%q
 obs=Counter()
+colorAdd=Counter()
 for (v,w),U2 in book.items():
     for u,u0 in combinations(U2,2):
         if len({u,u0,v,w})!=4:continue
         vals=[E[u][v],E[u0][v],E[u0][w],E[u][w]]
         cs=Counter(p for p,a,ell in vals)
+        Ns=[N(u,v),N(u0,v),N(u0,w),N(u,w)]
+        assert all(n<0 for n in Ns)
+        add=defaultdict(int)
+        for i,(p,_,_) in enumerate(vals):add[p]+=(-1)**i*Ns[i]
+        if len(cs)>=2:
+            assert any(add.values())
+            colorAdd['inducedSeparateColorAnnihilated']+=1
         ex=sum((-1)**i*ell*(L//(p*(p-1))) for i,(p,a,ell) in enumerate(vals))%L==0
         if 1 in cs.values():
             assert not ex
@@ -113,7 +121,7 @@ for (v,w),U2 in book.items():
             obs['unthinnedTallRepeatedI']+=1
         obs[branch]+=1;obs['shallow'+branch]+=ex
 assert all(obs[a]>0 for a in ['singleton','mono','adjacent','opposite'])
-print('true first-color edges',sum(map(len,E.values())),'16-root-private rectangles',dict(obs))
+print('true first-color edges',sum(map(len,E.values())),'16-root-private rectangles',dict(obs),dict(colorAdd))
 
 # Real exact old-prime example with true short-p^2 tame alignment but no
 # overheight alignment.  The two fixed target rows are signed-distinct
