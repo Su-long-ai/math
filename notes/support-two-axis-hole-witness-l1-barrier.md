@@ -1,0 +1,28 @@
+# The balanced two-axis hole witness has a sharp \(\ell^1\) price
+
+This is a limit of a **specific method**, not a bound on all coherent signed lowers in the integer problem. In the setting of the [moving-transposition two-axis filter](https://github.com/Su-long-ai/math/blob/27af3bc9/notes/original-two-axis-derangement-and-mellin-envelope.md), the normalized Fourier \(\ell^1\) cost of that same witness is \(\asymp_D p\) at one prime. Sharpening its \(\ell^1\) upper bound alone cannot give better than the \(W/Q\) scale by that witness expansion. The unrestricted scalar estimate remains open.
+
+Keep the notation of the filter proof: a finite normal cover of a dense open of \(\mathbf A^1_H\times\mathbf G_{m,A}\), with arithmetic sheet group \(G\), has a moving transposition at a prime branch dominating both axes. Let \(N\) be its normal closure (in \(G\)), and \(b(g)\) the bounded class function that vanishes whenever \(g\) fixes a sheet and has average one on every \(N\)-coset. Write \(b_p\) for its trace function extended by zero, and \(g_p=(1-\Pi_H)(1-\Pi_A)b_p\). Use normalized Fourier coefficients. As usual \(p\) is larger than the fixed geometric bounds.
+
+## 1. The large Fourier coefficients carry only negligible square mass
+
+The mixed envelope proof bounds every fully active coefficient by \(O_D(p^{-1})\) except for a fixed bounded list of Mellin orders. Fix a nonprincipal \(\chi\) from that exceptional list. Its order \(m\) is uniformly bounded. In the *full* cover's compositum with the Kummer extension \(T^m=A\), every inertia transposition from the moving branch lifts as \((t,1)\): the Kummer extension is unramified at a finite nonzero \(A\)-value on that branch. Likewise every full arithmetic conjugate maps to \((g t g^{-1},1)\). The projection of the compositum group onto the full sheet group is surjective, so these conjugates generate \(N\times1\) inside it.
+
+The geometric subgroup obtained by adjoining the algebraic closure of the \(H\)-axis constant field is normal in this **compositum** as well. Every such inertia element is still present there: the branch dominates the \(H\)-axis and therefore has trivial inertia on its constant field. Thus this geometric axis group contains \(N\times1\). This argument is done before specialization; it does not assume that one fixed geometric component over a finite \(H\)-value contains all full arithmetic conjugates by itself. For all but \(O_D(1)\) actual \(H\)-values the same inclusion holds up to conjugacy by specialization of the finite covers, whose degrees are bounded because \(m\) is bounded.
+
+On each such \(H\)-line, apply curve Chebotarev to the compositum. The class-function mean on every \(N\times1\)-coset can replace \(b\) by 1 without changing the mean of its Kummer twist. The geometric axis group surjects to the Kummer group: over the algebraic closure of constants the independent variable \(A\) is not an \(m\)-th power in the function field \(\overline k(A)\). Therefore a nonprincipal \(\chi\) has coset mean zero, and
+\[
+ \left|\frac1{p-1}\sum_{A\ne0} b_p(H,A)\overline{\chi(A)}\right|
+           \ll_D p^{-1/2}
+\]
+at good \(H\)'s. Bounded exceptional \(H\)'s contribute \(O_D(1/p)\) to the squared mean. Centering in \(A\) does not affect a nonprincipal Mellin coefficient, and centering in \(H\) cannot increase its \(L^2\) norm. Parseval in \(H\) therefore gives \(\sum_\xi|\widehat g_p(\xi,\chi)|^2\ll_D1/p\). The entire bounded exceptional list accounts for \(O_D(1/p)\) Fourier square mass.
+
+## 2. Positive square mass forces the full \(\ell^1\) cost
+
+The physical complete raw target is a geometrically integral two-dimensional old chord product. Its map to the two literal observables is dominant of bounded generic degree, so it has \(\gg_D p^2\) distinct ordinary hit outputs, by Lang–Weil followed by the generic finite fibre bound. At those outputs \(g_p=-1+O_D(p^{-1/2})\), hence \(\|g_p\|_2^2\gg_D1\). Both principal coordinate slices are absent from its Fourier support by construction. By §1, a positive fraction of the total Fourier square mass lies on coefficients of size \(O_D(p^{-1})\). Consequently
+\[
+                  \|\widehat g_p\|_{\ell^1}\gg_D p .
+\]
+The matching upper follows even source-by-source by ordinary Cauchy (and the stronger simultaneous envelope is in the linked proof). Tensoring gives cost \(\gg_D c_D^k Q\) for this particular witness, not a way of reaching a larger lower just by improving the fixed test's Fourier envelope. This does not preclude another witness depending on the actual integer output distribution.
+
+For another limited comparison, keep uniform weights on the **complete raw native finite-field** target product, with the actual ordinary denominator punctures. At any fixed good source and every nonzero additive frequency with arbitrary Mellin character, freezing the first target chord and using the private simple pole on the second gives row sum \(O_D(p^{3/2})\), against positive row mass \(\asymp_D p^2\), as in the [literal complete Gram proof](https://github.com/Su-long-ai/math/blob/2d3c8940ea5f940730957b01844f7e974ccd57f6/notes/support-native-hks-alternate-mixed-gram.md). The \(O_D(1)\) exceptional first chords cost only \(O_D(p)\) terms. On a full product of such targets the sums factor source by source. Thus every fully active source-gauged mode is \(\ll_D c_D^k W/Q^{1/2}\) in that complete modular model, even though the same balanced witness supplies its \(W/Q\) lower. This is **not** an actual high-energy integer corpus; it identifies which inference cannot rest on finite-field geometry and positive atom caps alone. An argument exceeding this scale must use further exact integer structure or a different excess-sensitive comparison.
