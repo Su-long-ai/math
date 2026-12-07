@@ -35,3 +35,22 @@ Write \(D_0=\gcd(p-1,q-1)\). If \(D_0\le B\), the exact local lift bound implies
 The [native regression](../experiments/check_support_pooled_induced_two_color_c4.py) checks actual sixteen-root-private rectangle patterns and a real **shallow** two-color adjacent resonance with old \(p=67,q=127\), locally signed-clean and genuine non-Teich individual words. Its exact ratios are nontrivial; it correctly ceases to resonate once the overheight condition reads the ratios and the bounded shared tame order. The shallow fixture is not evidence against the exact exclusion.
 
 The repeated-source or repeated-target diagonal terms in the full positive Schatten trace remain on the usual sparse variance scale; subtracting them is not an allowed pointwise operator inequality. Nor is any lower on the induced off-diagonal at the same native modes furnished here. This is a closing statement for actual remaining two-color configurations, not a replacement for the unrestricted scalar proof.
+
+## 4. A real color-local additive lift removes the entire large-gcd remainder
+
+This is a separate two-index upper/mean statement. It uses an **existing literal port** \(N(E,F)=jk-rs\) on every actual edge, not a new encoded integer. Before sampling, choose also one common sign of \(N\) on a constant fraction of the marked weight. Preserve the same bank, assignments, fixed shallow \(H'\) phase, and genuine canonical \(I\). Independently of the common Mellin index \(b\), draw one common integer \(a\) and multiply an edge of old color \(p\) by
+\[
+                       e\!\left(a\,N(E,F)/p^{d_{\rm add}}\right).
+\]
+Take a fixed \(d_{\rm add}\) such that \(p^{d_{\rm add}}>4\max|N|\) for the whole bank. For complete \(a\)-averaging over the lcm of the at most four actual denominators, CRT separates the **colorwise** signed sums of \(N\), and the height bound makes each an exact integer zero. Approximate all such means jointly by a sufficiently long polynomial-height \(a\)-window. A single real phase \(e(\alpha N)\) with the same \(\alpha\) on every color would only impose *one* summed area relation and would not have this effect.
+
+Every genuine induced fourth walk vanishes in the complete combined mean:
+
+* A singleton color has signed \(N\ne0\), and is already killed by the new additive average.
+* A single color on all four edges still gives the exact ratio-one by full Mellin orthogonality, impossible after true ray thinning.
+* Two opposite same-sign edges of one color would force the sum of two same-sign nonzero \(N\)'s to be zero. Thus the opposite two-color pattern vanishes independently of tame gcd.
+* In the adjacent two-color arrangement, the two separate color equations on a rowwise pattern are \(N(E_i,F_1)=N(E_i,F_2)\) for \(i=1,2\). The nonzero true displacement \(f_1-f_2\) forces both source vectors onto its *same* perpendicular ray for the bilinear form \(\operatorname{diag}(1,-1)\). This violates early ray uniqueness for an induced walk. The columnwise proof is identical.
+
+Consequently the entire nonnegative fourth-trace mean is, up to the chosen negligible finite-window error, exactly its repeated-row plus repeated-target diagonal (subtracting the twice-counted repeated-edge part), with its original squared edge weights. No assumption on a shared tame gcd is needed. The singleton and two-color exclusions here are additive and still hold at each fixed \(b\) after any of the usual \(b\)-dependent active cuts when averaging \(a\); the monochromatic full-Mellin exclusion is only asserted before the active cut.
+
+This independent \(a\) does not destroy the **actual source-only** pooled square-root lower: for every fixed \(a\), the per-edge additive factor is just one predetermined bounded coefficient in the [true second/fourth row proof](https://github.com/Su-long-ai/math/blob/1b3f6d291712304586fbc116727d6aa583af1a22/checkpoints/original-one-index-pooled-native-primes-and-empirical-null.md#2-a-single-integer-no-adaptive-additive-mode-no-prime-dependent-source-gauge). Reapply that lower after the prior positive sign/ray thinning, allowing its same subpower loss. The statement furnishes an exact random-index **diagonal moment identity**, not a signed surplus beyond that variance or a fifth-power conclusion.
