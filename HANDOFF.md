@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**December 7: [unthinned shallow phases cannot be fitted even with the whole target and a fitted source class](https://github.com/Su-long-ai/math/blob/7eb713e5266fc06b9e1092801986810948b001f2/checkpoints/original-native-shallow-full-target-conditioned-type-price.md).** A single O(log p) public bank of genuinely active ordinary modes works for every data-dependent subset at the same actual prime. Even with an arbitrary shared edge background, independently fitted source phases, and a per-mode table seeing the full target plus one of J learned source classes, the well-fitted mass costs at most LW√(J/R). At J≪R this forces constant residual variance on untouched original edges, not a coherent above-noise linear sum. **OPEN.**
+
+
 **December 7: [true nonflat rectangles above square-root edge density](https://github.com/Su-long-ai/math/blob/92ffc08560e6923141d5875c3b0b977a63321b85/checkpoints/original-native-nonflat-rectangle-supersaturation-and-palettes.md).** In any ordinary m-vertex subgraph, more than C·m^(3/2) actual edges force ≳e⁴/m⁴ rectangles with nonidentity joint shallow curl. Thus fitting arbitrary separate values on the two shores captures only LW/√R of the original weighted graph; even J fitted choices at every vertex cost at most LJ^(3/2)W/√R. No new sampling or high digit. This does not yet compel any positive-excess population to admit such a fit, or both curl coordinates to be individually nonzero. **OPEN.**
 
 
