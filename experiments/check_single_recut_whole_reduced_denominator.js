@@ -10,7 +10,7 @@ const primeFactors=a=>{
  const ps=[];for(let p=2n;p*p<=a;p+=p===2n?1n:2n)if(a%p===0n){let e=0;while(a%p===0n){a/=p;e++;}ps.push([p,e]);}
  if(a>1n)ps.push([a,1]);return ps;
 };
-let checked=0, pure=0, inertOnLevel=0, splitBad=0, prime3=0, powerChecks=0, CRTChecks=0, fourHeads=0, sharpDepthCases=0;
+let checked=0, pure=0, inertOnLevel=0, splitBad=0, prime3=0, powerChecks=0, CRTChecks=0, fourHeads=0, sharpDepthCases=0, derivativeChecks=0;
 for(const k of [-6n,-1n,0n,4n])
 for(let a0=8n;a0<=22n;a0++)for(let b0=8n;b0<=22n;b0++)
 for(let c0=8n;c0<=22n;c0++)for(let d0=8n;d0<=22n;d0++){
@@ -33,6 +33,15 @@ for(let c0=8n;c0<=22n;c0++)for(let d0=8n;d0<=22n;d0++){
  let stepA=1n,stepC=1n,mixed=1n;
  for(const [p,e] of primeFactors(v)){
   let e1=val(v1,p),e2=val(v2,p);assert.equal(e,e1+e2);
+  for(const [z,w,h] of [[a,c,e1],[c,a,e1],[b,d,e2],[d,b,e2]]){
+   const r=3n*z*z+k,Tw=3n*w*w+2n*k,Ro=(3n*w*w+k)*(3n*w*w+4n*k);
+   assert.equal(r,Q(z,w,k)+(z-w)*(2n*z+w));
+   assert.equal(Ro,(3n*Q(z,w,k)-r)*(Tw-3n*z*w)+3n*w*w*r);
+   const u=Math.min(val(r,p),h);
+   assert.equal(Ro%(p**BigInt(u)),0n);
+   if(val(r,p)<h)assert.ok(val(2n*z+w,p)<=val(r,p));
+   derivativeChecks++;
+  }
   const ordinary=(6n*t*(27n*t*t+16n*k*k*k))%p!==0n;
   const goodInert=k===0n&&p%3n===2n, goodThree=k===0n&&p===3n;
   const primShort=a%p!==0n||c%p!==0n;
@@ -112,4 +121,4 @@ assert.equal(val(W1,pp),2); assert.equal(val(W2,pp),3);
 assert.equal(val(W1,qq),3); assert.equal(val(W2,qq),2);
 assert.equal(val(den,pp),5);assert.equal(val(den,qq),5);
 assert.ok(val(t,pp)>=3&&val(t,qq)>=3);
-console.log(JSON.stringify({checked,pure,inertOnLevel,splitBad,prime3,powerChecks,CRTChecks,fourHeads,sharpDepthCases,oppositeSplit:[a,b,c,d].map(String)}));
+console.log(JSON.stringify({checked,pure,inertOnLevel,splitBad,prime3,powerChecks,CRTChecks,fourHeads,sharpDepthCases,derivativeChecks,oppositeSplit:[a,b,c,d].map(String)}));
