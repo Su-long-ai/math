@@ -58,3 +58,53 @@ for(const p of pp){
 }
 assert.ok(splitSmooth>0&&smooth>0&&circleSplit>0&&circleInert>0);
 console.log(JSON.stringify({smooth,splitSmooth,smoothSkipped,circles,circleSplit,circleInert,scoreFibres,maxScore}));
+let normalizedStates=0, normalizedMax=0, determinantChecks=0, liftCases=0, criticalRowChecks=0;
+function det4(M){
+  let out=0;
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)for(let l=0;l<4;l++){
+     const perm=[i,j,k,l];if(new Set(perm).size!==4)continue;
+     let n=0;for(let a=0;a<4;a++)for(let b=a+1;b<4;b++)if(perm[a]>perm[b])n++;
+     out+=(n%2?-1:1)*M[0][i]*M[1][j]*M[2][k]*M[3][l];
+  }
+  return out;
+}
+function labels(x,y,X,Y,p,kap){
+ const f=x=>x*x*x+kap*x;
+ const G=f(x)-f(y),C=G-f(X)+f(Y),h=x-y-X+Y,Q=x*x-y*y-X*X+Y*Y;
+ return [mod(G,p),mod(C,p),mod(h,p),mod(Q,p)];
+}
+function jac(x,y,X,Y,kap){
+ const f=x=>3*x*x+kap;
+ return det4([[f(x),-f(y),0,0],[f(x),-f(y),-f(X),f(Y)],[1,-1,-1,1],[2*x,-2*y,-2*X,2*Y]]);
+}
+const special=[42,7,24,8];
+assert.equal(jac(...special,0),0);
+assert.equal(3*special[0]*special[1],18*(special[0]+special[1]));
+assert.equal(3*special[2]*special[3],18*(special[2]+special[3]));
+criticalRowChecks++;
+for(const p of [7,11,13,17,19,23])for(const kap of [0,5]){
+ let count=new Map(),testset=[];
+ for(let x=1;x<p;x++)for(let y=1;y<p;y++)for(let X=1;X<p;X++)for(let Y=1;Y<p;Y++){
+   if(new Set([x,y,X,Y]).size!==4)continue;
+   const [G,C,h,Q]=labels(x,y,X,Y,p,kap);
+   if(!C||!h)continue;
+   const a=mod(2*(x-y)*inv(h,p)-1,p), b=mod(2*(x-X)*inv(h,p)-1,p);
+   const key=[G,C,a,b].join(",");
+   count.set(key,(count.get(key)||0)+1);
+   if(determinantChecks<15000){
+     const z=jac(x,y,X,Y,kap),D0=6*(x-y)*(X-Y)*((x+y)*(3*X*Y-kap)-(X+Y)*(3*x*y-kap));
+     assert.equal(Math.abs(z),Math.abs(D0));determinantChecks++;
+   }
+   if(p<=13&&testset.length<9&&mod(jac(x,y,X,Y,kap),p)!==0)testset.push([x,y,X,Y]);
+ }
+ for(const n of count.values()){assert.ok(n<=6);normalizedStates++;normalizedMax=Math.max(n,normalizedMax);}
+ for(const [x,y,X,Y] of testset){
+   const pp=p*p,z1=x+p,z2=y+2*p,z3=X+3*p,z4=Y+4*p,z=labels(z1,z2,z3,z4,pp,kap).join(",");
+   let matching=0;
+   for(let i=0;i<p;i++)for(let j=0;j<p;j++)for(let k=0;k<p;k++)for(let l=0;l<p;l++){
+     if(labels(x+p*i,y+p*j,X+p*k,Y+p*l,pp,kap).join(",")===z)matching++;
+   }
+   assert.equal(matching,1);liftCases++;
+ }
+}
+console.log(JSON.stringify({normalizedStates,normalizedMax,determinantChecks,liftCases,criticalRowChecks}));
