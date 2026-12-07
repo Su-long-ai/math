@@ -1,5 +1,8 @@
 # STATUS
 
+[d6705a8b: superlinear early native slope menus in raw, quadratic and score coordinates](checkpoints/original-quadratic-coordinate-native-shore-menu.md). On the original singly assigned stock, even J=n^(1+δ/4) fixed four-live coordinate tests cost only L J(n⁴+W/P); both shores can avoid all such tests without changing the old signed winner. The proof uses actual equal quadratic-coordinate sums and two linked integer square differences, with shifted sign charts. On a [whole shore plus one opposite head](https://github.com/Su-long-ai/math/blob/9b6ac4d03727b165da64bb01f1c993175fee4f97/notes/support-native-crossed-five-score-short-relation-screen.md) a smaller adaptive balanced affine menu is likewise excluded. Neither assertion is a lower beyond self at the new prime.
+
+
 [7a79f844: three entirely moving integer directions](checkpoints/original-moving-rank-three-output-progressions.md). A fixed-power full scalar excess cannot live on rank-three output progressions with one side up to n³ and two subpower sides, even though all three steps and the origin are chosen per octet. Two disjoint four-root affine bases pay the proper nondegenerate case absolutely; the five-collinear exception has mixed bound (n⁴K^(1/3))^(5/8) T^(3/8), not an unconditional n⁵. In particular four designated outputs in a single moving AP already have the corresponding square-root mixed bound. No claim of a progression supplier.
 
 
