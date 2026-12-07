@@ -1,5 +1,8 @@
 # STATUS
 
+[2a829c84: the true first/second raw moment plane prices arbitrary fully source-adaptive curves and excludes prime-dependent fits](checkpoints/original-native-late-moment-plane-curves.md). Any exact bounded-degree curve in (s,q) captures ≤Ln physical rows at a nonzero true level, even chosen separately after reading the entire opposite four roots; every affine line or quadratic graph may even be selected after a fifth root. At each actual bank prime and each old box, fit any degree-D modular curve after seeing the data: the original hit fraction is ≤L(n/U+P^(−1/binom(D+2,2))). This bounds truly late curve choices via nonzero integer determinants, preserves the same old signed winner, and does not allow independent curves for every native G microbin. The main theorem remains open.
+
+
 [d6705a8b: superlinear early native slope menus in raw, quadratic and score coordinates](checkpoints/original-quadratic-coordinate-native-shore-menu.md). On the original singly assigned stock, even J=n^(1+δ/4) fixed four-live coordinate tests cost only L J(n⁴+W/P); both shores can avoid all such tests without changing the old signed winner. The proof uses actual equal quadratic-coordinate sums and two linked integer square differences, with shifted sign charts. On a [whole shore plus one opposite head](https://github.com/Su-long-ai/math/blob/9b6ac4d03727b165da64bb01f1c993175fee4f97/notes/support-native-crossed-five-score-short-relation-screen.md) a smaller adaptive balanced affine menu is likewise excluded. Neither assertion is a lower beyond self at the new prime.
 
 
