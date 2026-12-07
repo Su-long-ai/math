@@ -67,4 +67,26 @@ for(const k of [0n,1n,-3n,17n]){
  }
 }
 assert.ok(nonzeroResultants>0&&constantGuards>0&&zeroCross>0);
-console.log(JSON.stringify({identitiesCount,distinct,zeroCross,testedCharts,nonzeroResultants,constantGuards}));
+let geometricExceptions=0, physicalExceptionalHeads=0;
+for(const [k,a,b,c,d,a0,H0] of [
+  [0n,10n,18n,12n,15n,12n,1n],
+  [1n,10n,18n,11n,14n,14n,1n],
+  [-3n,10n,16n,12n,13n,10n,6n],
+  [17n,10n,16n,12n,13n,10n,1n]
+]){
+  const z=identities(a,b,c,d,k);
+  const S=a0+H0,Q=a0*a0-H0*H0;
+  assert.equal(F(a0,k)+F(H0,k),z.t);
+  const den=S-z.s, P1=Q-z.q, P0=den*z.q-P1*z.s;
+  assert.equal(P0+P1*S,den*Q);
+  const D=[P0,P1-2n*a0*den,den];
+  const G=[2n*z.t,-2n*(3n*a0*a0+k),6n*a0,-2n];
+  assert.equal(val(D,S),0n);assert.equal(val(G,S),0n);assert.equal(res(D,G),0n);
+  geometricExceptions++;
+  if(a0===a){
+    assert.equal(val(D,z.s),den*z.DD);
+    assert.ok(val(D,z.s)!==0n);
+    physicalExceptionalHeads++;
+  }
+}
+console.log(JSON.stringify({identitiesCount,distinct,zeroCross,testedCharts,nonzeroResultants,constantGuards,geometricExceptions,physicalExceptionalHeads}));
