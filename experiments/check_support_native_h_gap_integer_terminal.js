@@ -11,7 +11,7 @@ function parts([x,y,u,v],kappa){
  const j=x-y,k=u-v,G=sf(x,y,kappa),h=sf(u,v,kappa);
  return {j,k,G,h,t:G-h,x,y,u,v};
 }
-let data={triples:0,twoWords:0,fiveReceiver:0,integer:0,oldPrime:0,negative:0,reverseSigns:0};
+let data={triples:0,twoWords:0,primitivePole:0,shortWindow:0,knownGap:0,exceptionGap:0,twoLiteral:0,fiveReceiver:0,integer:0,oldPrime:0,negative:0,reverseSigns:0};
 function test(E,F,kappa,special=false){
  let a=parts(E,kappa),b=parts(F,kappa),j=a.j,k=a.k,r=b.j,s=b.k,C=a.G-b.G;
  assert.equal(a.t,b.t);assert.equal(C,a.h-b.h);
@@ -29,6 +29,26 @@ function test(E,F,kappa,special=false){
  assert.equal(C%g,0n);assert.equal(gcd(k0*s0,k0-s0),1n);
  assert.equal((aa*d)%(k0*s0),0n);
  assert.equal((aa*d*(k-s))/(bb*C*k*s),N);data.triples++;
+ const d0=gcd(j,r),aj=j/d0,br=r/d0,prim=aj-br,Lp=aj*k0-br*s0;
+ assert.equal(abs(prim),abs(d)/d0);assert.equal(C%d0,0n);
+ assert.equal(aa*prim*(k0-s0),bb*C*g*g*k0*s0*Lp);
+ assert.equal((aa*prim)%(k0*s0),0n);
+ assert.equal((Lp-prim*s0)/(k0-s0),aj);data.primitivePole++;
+ const q0=gcd(d,e),ep=d/q0,dp=e/q0,N0=N/q0;
+ assert.equal(gcd(ep,dp),1n);
+ assert.equal(N0,k*ep+j*dp-q0*ep*dp);
+ assert.equal((aa*q0*j*k)%N0,0n);
+ assert.equal((aa*k*k*ep)%s,0n);
+ assert.equal(j*k-q0*N0,r*s);data.shortWindow++;
+ const knownGap=j*((bb*a.G*k*k+aa)*s-aa*k);
+ assert.equal(knownGap%r,0n);data.knownGap++;
+ if(!knownGap){assert.equal((a.G*(k-s))%N,0n);
+  assert.equal(b.G*N,a.G*r*(k-s));data.exceptionGap++;}
+ const [Hn,Hd]=red(C*N,D),X=Hn*(k-s);
+ const linearNum=j*(X-Hd*C*k),linearDen=X-Hd*C*s;
+ assert(linearDen);assert.equal(linearNum,r*linearDen);
+ assert.equal((Hd*j*X*(k-s))%linearDen,0n);
+ assert.equal(aa*Hd,bb*Hn*k*s);data.twoLiteral++;
  const [up,down]=red(k*s,j*r);
  let z=abs(k*s),P=abs(C*up*down),q;
  while((q=gcd(z,P))>1n)z/=q;
@@ -42,6 +62,7 @@ function test(E,F,kappa,special=false){
    assert.equal(mod(numerator*inv(D,p)*D**2n,p),mod(A,p));data.oldPrime++;
  }
 }
+test([2n,3n,14n,22n],[4n,6n,59n,60n],323n,true);
 test([21n,25n,27n,28n],[9n,16n,12n,10n],0n,true);
 for(let kappa of [-2n,0n,11n]){
  const rows=new Map();
@@ -52,5 +73,5 @@ for(let kappa of [-2n,0n,11n]){
  }
  for(const bucket of rows.values())for(const E of bucket)for(const F of bucket)if(new Set([...E,...F]).size===8)test(E,F,kappa);
 }
-assert(data.integer>5000&&data.oldPrime>10&&data.negative&&data.reverseSigns);
+assert(data.integer>5000&&data.oldPrime>10&&data.negative&&data.reverseSigns&&data.exceptionGap>0&&data.primitivePole===data.integer&&data.shortWindow===data.integer&&data.twoLiteral===data.integer);
 console.log(data);
