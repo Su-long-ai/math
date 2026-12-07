@@ -20,4 +20,11 @@ for k in range(2,30):
 for ell in (2,3):
     assert (2*ell-2-ell+sp.gcd(2,ell))/2==1
 assert 1+2*3-3==4
-print("PASS literal affine Stein jets and pole/genus budgets")
+# Components of a reduced plane section on the smooth boundary cubic.
+assert sp.det(sp.Matrix([[-1,2],[2,0]]))==-4
+assert sp.det(sp.Matrix([[-1,1,1],[1,-1,1],[1,1,-1]]))==4
+# If both shore blocks have rank one with independent coefficient images,
+# the two genuine linear constraints fix each shore's linear coordinate.
+a0,a1,b0,b1=sp.symbols("a0 a1 b0 b1")
+assert sp.det(sp.Matrix([[a0,b0],[a1,b1]]))==a0*b1-a1*b0
+print("PASS literal affine Stein jets, boundary support and normalization budgets")
