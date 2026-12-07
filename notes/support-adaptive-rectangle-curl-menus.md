@@ -63,3 +63,34 @@ The allowed \(J\) threshold for a fixed-power excess is \(n^{(1+\delta)/(h-1)-\e
 If the hypothesis is only known when every root in the entire \(K_{h,2}\) is distinct, remove from the positive walk ledger configurations sharing an actual raw root between any two of its rows. With one such real row and a slot of the other fixed, there are at most \(Ln\) possibilities by the raw-coordinate receipt; a finite union costs \(Ln\,m_C^{h+1}\). This replaces \(J\) by \(J+n\) in (1), and \(J^{h-1}\) by \(J^{h-1}+n\) in (2), with the same strict-power excess thresholds. The covered original edge mass is not first projected to gap pairs, and there is no claim that the true rows chosen independently inside a weighted \(K_{h,2}\) have all common old prime names.
 
 The [exact regression](../experiments/check_support_adaptive_rectangle_curl_menus.js) tests true integer rectangle identities, adaptive affine-line class relations and the weighted all-walk normalization on three fixed cubics. A fixed residue of \(\Gamma\), or a prescribed native multiplicative character value, is not a supplied exact power class. Nor does an independent lower at one old prime ensure that either type of three-corner menu occurs on the same positive graph. The theorem identifies what would suffice and charges it without any global name enumeration; it does not furnish that forecast.
+
+## 4. Area only: two independent forecasts from a genuine source triangle
+
+One may instead use an early \(J\)-menu for the **integer \(D\) alone**, again with arbitrary dependence on \((E_1,E_i,F_1)\) and with no multiplicative information. In a real \(K_{3,2}\), retain only true noncollinear source gap triples. The independently nominated \(D_{12},D_{13}\) then give an invertible two-by-two linear system for \((k_2,s_2)\), since
+\[
+   D_{1i}=(e_i-e_1)\operatorname{diag}(1,-1)(f_2-f_1)^{\mathsf T}.
+\]
+Consequently every fixed true \((E_1,E_2,E_3,F_1)\) has \(LJ^2\) possible \(F_2\)'s, after the original nonzero gap-pair norm. The two menus can adapt to different complete true source pairs. No shared line direction or global list of output integers is needed. The same assertion holds if the individual menus come instead from one list of \(J^2\) genuine pairs depending on these four true entries.
+
+Here is a way to keep the collinear terms out of the new moment without an artificial counting penalty. Set
+\[
+ b(F,F')=\sum_Ew_E b(E,F)b(E,F').
+\]
+The [true real-line bound](https://github.com/Su-long-ai/math/blob/bd9f66062db0c7df0ab4e877109b9684ffe3874c/notes/original-gap-area-source-pair-pricing-and-native-lifts.md#the-original-population-and-its-arithmetic-point-cloud) is \(Ln\), and a true gap vector has at most \(L\) physical rows. For \(b(F,F')\gg Ln\), one can choose each successive vertex of a weighted source triple with at least a fixed proportion of the available book weight, first avoiding a cloned gap where needed, then avoiding the real line through the first two actual gaps. This gives \(\gg b(F,F')^3\) noncollinear \(K_{3,2}\)'s in that book. If menus require all twenty physical roots to be distinct, also avoid the \(Ln\) forbidden rows sharing one physical slot of a previously chosen vertex. Books on pairs \(F,F'\) with a shared true raw root have total weighted \(b\)-mass at most \(Ln\,m_C^2\) by the same single-slot receipt; no restrictions between opposite shores need be newly imposed because each marked edge is already true-private.
+
+Cauchy on source degrees and then Hölder on the large books yield
+\[
+ \frac{W_C^2}{m_C}
+ \le \sum_{F,F'}w_Fw_{F'} b(F,F')
+ \ll L n\,m_C^2+m_C^{4/3}(LJ^2m_C^4)^{1/3}.
+\]
+The \(LJ^2m_C^4\) bound is on the original noncollinear walk population, not all walks. In a variable menu version it can be replaced by
+\(\displaystyle L\sum_{E_1,F_1}w_{E_1}w_{F_1}
+                    (\sum_E w_E J(E_1,E,F_1))^2\).
+Summing the resulting estimate in \(C\) gives
+\[
+ \boxed{\quad
+ W \ll L n^{5/2}\sqrt T + L J^{1/3}n^{2/3}T^{5/6}.
+ \quad} 
+\]
+Thus if \(T\ge n^{5+\delta}\), even entirely unrelated integer-area menus nominated by each actual three-corner prefix cannot cover a fixed proportion of the real excess for \(J\le n^{(1+\delta)/2-\epsilon}\). At small \(\delta<1/3\) this strictly improves the earlier \(J<n^{2\delta}\) threshold while allowing more early raw data. One can still use the earlier threshold when its two-corner hypothesis holds and is stronger. The regression now includes 96,566 true two-area Cramer readouts. This implication still requires actual supplied short **integer** menus; divisibility at each record's own prime does not supply them.
