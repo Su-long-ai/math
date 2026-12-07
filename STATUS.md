@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [true nonflat rectangles above square-root edge density](https://github.com/Su-long-ai/math/blob/92ffc08560e6923141d5875c3b0b977a63321b85/checkpoints/original-native-nonflat-rectangle-supersaturation-and-palettes.md).** In any ordinary m-vertex subgraph, more than C·m^(3/2) actual edges force ≳e⁴/m⁴ rectangles with nonidentity joint shallow curl. Thus fitting arbitrary separate values on the two shores captures only LW/√R of the original weighted graph; even J fitted choices at every vertex cost at most LJ^(3/2)W/√R. No new sampling or high digit. This does not yet compel any positive-excess population to admit such a fit, or both curl coordinates to be individually nonzero. **OPEN.**
+
+
 **December 7: [actual shallow mixed fourth trace reaches diagonal scale, with a same-mode calibration](https://github.com/Su-long-ai/math/blob/6ec5ac7707c4719955c54776ea8eab1f09260ef0/checkpoints/original-native-shallow-relative-pole-and-fourth-moment.md).** At the very prime dividing the physical score lag, ordinary (no higher digits) additive and multiplicative orthogonality force one radial shore; a pole on its real score chart prices the last vertex, giving O(m³) for all rectangles in every m-box. After blind unary target sampling, one shallow nonprincipal probe has a W/(L√R) source lower and LW/R^(1/4) separated upper, preserving the old witness. The lower is at sampling-noise size, not an excess-specific contradiction. **OPEN.**
 
 
