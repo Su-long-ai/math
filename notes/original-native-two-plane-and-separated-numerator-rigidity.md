@@ -1,0 +1,45 @@
+# No rich affine two-plane at the actual superlinear score; arbitrary separated numerator predictions lose a power
+
+**Unrestricted scalar eighth moment OPEN.** On a re-run of the [same original two-scale graph](https://github.com/Su-long-ai/math/blob/b1543e186c5df147b1c57661ea078a47e5b16686/checkpoints/original-diffuse-secondary-score-atom-and-priced-old-operator.md), any affine two-plane in the four **actual raw coordinates modulo the very same superlinear prime** contains at most \(L=M^{o(1)}\) physical rows. The only potentially rich geometric graph planes are pure-cubic projective homotheties, and they can really be removed at the unary prime-selection stage. This does not follow just by bounding the dimension of the product of the two chord curves. It yields an anti-prediction bound even if source *and target* each name their own additive offset, and a separated-gauge character-average upper. The observable here is the literal quadratically bilinear numerator \(N\); the additional correction from \(N\) to \(H'\) is not free.
+
+## The physical plane and its two exceptional mechanisms
+
+Use the [ordinary eligible chart of the two-source theorem](https://github.com/Su-long-ai/math/blob/d9dba71fdd33910ffb88f17c7b8a96b5bab72154/checkpoints/original-native-two-source-numerator-and-sixteen-screen.md): a real target \((u,v,U,V)\) has fixed old scores \(a,d=a-C\bmod p\), both smooth nonzero, \(d\ne\pm a\). Both actual directed chords are on the fixed polynomial \(f(z)=z^3+\kappa z\); \(p>3\), and omit the finitely many primes dividing nonzero \(\kappa\). Signed input roots inject at \(p\). For pure cubes add the two true unary nonvanishings
+\[
+       (Uy)^3-(Vx)^3\ne0,\qquad (Ux)^3-(Vy)^3\ne0 \pmod p
+\]
+where \((x,y;U,V)\) denotes the same physical row, or equivalently use its two upper/lower chords \((u,v;U,V)\). These conditions are preserved as a pair by reflecting the true chords, up to signs or swapping the two tests. Their **exact** zeros cost \(L\) rows per nonzero true \(C\): on the original same-sign alphabet the two upper/lower pairs are then proportional to the same primitive positive pair \((h,k)\), in the same or opposite order. The cubic score is \((h^3-k^3)(b^3-c^3)\) or \((h^3-k^3)(b^3+c^3)\). Nonzero integer \(C\) reads both factors up to divisors; each fixed nonzero binary sum/difference of cubes has divisor-many true integer lifts (factor into a linear factor and a quadratic with fixed sum/difference). For nonzero evaluations, only \(O(1)\) bank primes divide them, so this is a true pre-duplication unary cut with negligible prime-average cost. No individual exception is charged afresh for each target.
+
+Let \(\Pi\) be any affine plane in the raw four-space over the residue field. If its projection to either raw pair has affine dimension at most one, there are at most three possible projected pairs on that smooth irreducible cubic. Knowing both residues of one physical chord at the root-injective prime reads its two **integer roots**, hence its exact score; at the exact \(C\), the other true chord has a fixed nonzero integer score and \(L\) realizations. This is a physical \(L\)-bound, not a claim that the full residue variety has only \(L\) elements on a vertical plane.
+
+Otherwise \(\Pi\) is a graph of an invertible affine map between the two raw planes. Its points on the two smooth chord cubics cost at most 9 by Bézout unless that map identifies the cubics. In the latter case compare their cubic polynomials. Their quadratic terms force both translations zero because the two independent squared homogeneous linear forms cannot cancel identically. The top binary cubic \(u^3-v^3\) has directions \(u/v=1,\zeta_3,\zeta_3^2\). Over the algebraic closure its symmetries in \({\rm PGL}_2\) are precisely \(z\mapsto\zeta_3^i z\) and \(z\mapsto\zeta_3^i/z\): these six already realize all permutations of the three distinct directions. Hence the affine graph is diagonal or antidiagonal with coefficients \(\lambda,\mu\) satisfying \(\lambda^3=\mu^3\). For \(\kappa\ne0\) the linear terms force \(\lambda=\mu,\lambda^2=1\), and \(d=\pm a\), excluded. For pure cubes each point on either graph satisfies one of the two exact residue relations already prohibited. This proves the \(L\)-bound uniformly for **all** affine two-planes, independent of their names. An actual affine line in the four-space meets the product in at most three residue tuples: some projection maps it nonconstantly onto a line and its smooth cubic has no line component.
+
+## A simultaneous arbitrary two-sided offset
+
+Within one original \((C,G\bmod Qp)\) box write \(s,t\le L R\) for the physical source/target cardinalities. For arbitrary functions \(b(E),c(F)\) into the residue field, consider
+\[
+             N_E(F)=b(E)+c(F),\qquad
+   N_E(F)=(u-x)(v-y)-(U-X)(V-Y).
+\]
+These labels may be fully fitted to this graph, not just independent of \(E,F\); the restriction is separated dependence. After absorbing the two determinant unary terms, the condition says that the nondegenerate four-dimensional bilinear polar form of the determinant equals a separated sum. If three sources are not collinear, subtracting the first equation from the next two leaves two independent affine-linear constraints on the common target. Consequently such a triple has at most \(L\) common actual targets. The number of ordered collinear distinct source triples is \(O(s^2)\) by the actual line bound, and they may have up to \(t\) targets. Thus the number of ordered three-source stars, including repetitions, is \(O(Ls^3+Ls^2t+st)\) with repetitions bounded directly by \(O(s^2t)\). Hölder on target degrees gives \(\ll L(s+t)^{5/3}\) edges. Summing over the true boxes and restoring the real dyad weights gives
+\[
+    W\{N_E(F)=b(E)+c(F)\}\ \le LW/R^{1/3},
+\]
+where \(W\gg NU Rw_0^2/L,\ \sum(s+t)\ll NU\), on the original retained graph. For at most \(J\) prespecified candidates on each source (with one arbitrary target gauge) the right side multiplies by \(J\). The statement also holds for any **fixed nondegenerate bilinear form** in the four physical coordinates, or after adding arbitrary unary terms on the two shores. It is not a bound on the number of ordinary numerical values of a fully arbitrary two-input function.
+
+## A nonprincipal additive character consequence with adaptive two-sided gauges
+
+For completeness there is a positive-power cancellation on average over the single **numerator** additive frequency. With arbitrary fixed bounded coefficients \(b_{EF}\) (which may include the existing old mixed mode and a large Mellin mode, but not dependence on this new additive index), use the matrix \(K_\alpha(E,F)=b_{EF}e_p(\alpha N_E(F))\) on original edges, zero elsewhere. Averaging the fourth Schatten trace over \(\alpha\bmod p\) leaves only
+\[
+            B(E-E',F-F')=0
+\]
+on four physical vertices, for the same nondegenerate polar form \(B\). There are at most \(L(s+t)^{7/2}\) such ordered choices in any box, including repetitions. To see this, freeze \(F'\) and disregard equal pairs first. A projective direction of a nonzero \(E-E'\) has multiplicity \(\le3s\), by the true affine-line bound. In a dyad of multiplicity \(v\), there are at most \(s^2/v\) corresponding distinct \(B\)-orthogonal hyperplanes through \(F'\). Any two intersect in a two-plane with at most \(L\) true target rows. If there are \(m\) distinct hyperplanes, Cauchy's inequality on their incidences with \(t\) targets therefore gives \(\ll t+\sqrt L\,m\sqrt t\). Restore \(v\), sum the dyads, then sum over \(F'\): the bound is \(\ll L(st^2+s^2t^{3/2})\); the equal-pair terms \(s^2t+st^2\) are no larger. This uses the actual combined raw+score geometry, not generic finite-field distribution.
+
+For \(|g_E|,|h_F|\le1\) even adaptively chosen after \(\alpha\), the two vectors have norm product \(O(w_0^2(s+t))\). By the positive fourth Schatten bound and Minkowski over boxes,
+\[
+ \left\|\sum_D\sup_{g,h}\left|\sum_{E,F\in D}\omega g_E h_F K_\alpha(E,F)\right|\right\|_{L^4_\alpha}
+       \le Lw_0^2\sum_D(s+t)^{15/8}\le L W/R^{1/8}.
+\]
+This is not the same observable as the [joint \(H'\)-and-\(I\) bound](https://github.com/Su-long-ai/math/blob/fde383f2c5b5ced6b718b797f5d9dc6a0abe2fb6/checkpoints/original-native-joint-signal-beyond-empirical-coarse-cells.md), and it is not pointwise in a prescribed \(\alpha\). The rational correction \(C'/[(x-u-X+U)(y-v-Y+V)]\) is generally neither constant nor separated. Showing how to price that correction on arbitrary original octets, or obtaining an excess-sensitive off-diagonal main-mode signal by another route, remains necessary.
+
+[Graph-plane regression](https://github.com/Su-long-ai/math/blob/6d1fce60e0eaa1c018af0fc9ddb5014b287eea15/experiments/check_native_chord_plane_exceptional_graphs.js) enumerates 3,490,752 invertible affine candidate graph planes in five ordinary/resonant examples. Every proportional case satisfied the asserted classification; finite tests check the polynomial comparison, not the integer-fibre argument.
