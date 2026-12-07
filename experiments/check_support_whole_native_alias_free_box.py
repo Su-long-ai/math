@@ -120,6 +120,40 @@ def integer_box():
           len(roots),len(rows),tot,self0,oldoff)
 
 
+
+def integer_vertical():
+    p,q=1061,17
+    f=lambda z:z**3-111*z
+    def row(t):
+        return (140*t*t+118*t+17,140*t*t+108*t+17,70*t*t+59*t+10,70*t*t+19*t-10)
+    E,F,T=rows=[row(t) for t in (31859,45739,57112)]
+    roots=sum(rows,())
+    assert len(roots)==12
+    for form in (lambda x:x,f):
+        got={min(form(x)%p,-form(x)%p) for x in roots}
+        assert len(got)==12 and 0 not in got
+    a=G(E,f)%p
+    d=G(E[2:],f)%p
+    want={(U[0],U[1],a) for U in rows}|{(U[2],U[3],d) for U in rows}
+    got={(x,y,(f(x)-f(y))%p) for x,y in product(roots,repeat=2)
+         if (f(x)-f(y))%p in (a,d)}
+    assert got==want
+    assert len({G(U,f) for U in rows})==3
+    assert {C(U,f) for U in rows}=={220}
+    assert len({G(U,f)%(p*q) for U in rows})==1
+    assert [label(E,U,p,f) for U in (F,T)]==[(738,630),(738,73)]
+    assert [label(E,U,q,f) for U in (F,T)]==[(2,16),(2,16)]
+    assert label(F,T,q,f) is None and label(T,F,q,f) is None
+    gen=next(g for g in range(2,p) if len({pow(g,i,p) for i in range(p-1)})==p-1)
+    LG={pow(gen,i,p):i for i in range(p-1)}
+    e=(LG[630]-LG[73])%(p-1)
+    assert min(e,p-1-e)==90
+    v=abs(exp(2j*pi*LG[630]/(p-1))+exp(2j*pi*LG[73]/(p-1)))**2
+    assert v>3.7
+    print("whole exact integer vertical box: p, primitive order, ratio order, V/self",p,p-1,(p-1)//gcd(e,p-1),v/2)
+
+
 if __name__=="__main__":
     greedy_pure()
     integer_box()
+    integer_vertical()
