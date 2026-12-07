@@ -1,0 +1,65 @@
+# Exact high walks with both physical ports: a real affine Mahler diagnostic
+
+**Main scalar theorem OPEN.** All rows below are original integer roots. The same real native prime is attached through the genuine score gap. This isolates a conditional higher-walk receiver and an exact arithmetic obstruction; it is not an above-sparse-null lower, nor a claim that the general two-scale stock is confined to a line.
+
+## 1. The two unreversed physical ports on a true affine pair of banks
+
+Use the notation of [the joint empirical-native lift](https://github.com/Su-long-ai/math/blob/eb9f7935b2fd09f3da330539361bb4fce5569664/notes/support-joint-old-canonical-empirical-native-lifts.md), including the real midpoint formula for \(H'\). With the pure cubic \(f(x)=x^3\) take
+\[
+ E(t)=(2t+1,t+4;2t-1,t-4),\qquad
+ F(s)=(s-4,2s-1;s+4,2s+1).
+\]
+The signs of a row are \(+,-,-,+\). Thus \(C=-126\) on both banks and the top true score \(G_F(s)=G_E(-s)\). At \(t\equiv1,s\equiv-1\pmod p\), the same \(p\) divides the genuine lag on every edge; for large positive parameters the lag is nonzero (the two scores have opposite signs). Both literal reciprocal denominators are \(10\). Euclidean ranges can ensure all roots positive and globally private, or privacy can simply be imposed by a fixed actual edge mask. All these claims also hold after adding the same co-bin condition at a coprime old modulus \(Q\), by taking the two parameter progressions modulo \(Qp\).
+
+The row gaps are \(j=t-3,r=t+3,k=-s-3,\ell=-s+3\), so the exact integer determinant \(P=jk-r\ell=-6(t-s)\). The canonical integer on an edge is \(I=C(j-r)k\ell(k-\ell)P\) and its unary factors cancel on any closed walk. In the midpoint notation,
+\[
+ C'=(48(t^2+s^2)+260)/2,\qquad
+ \mathfrak b/d=3(t-s)/10,\qquad
+ H'=\frac{36}{5}(t^2+s^2)(t-s)+39(t-s).
+\]
+In particular, modulo genuine separate unary terms, \(H'=\frac{12}{5}(t-s)^3\). This is an identity of rational functions over the integers, not just a residue approximation.
+
+For \(p>89\), \(I\) and \(H'\) are both units on the indicated co-bin. More importantly the completed independent-digit test is genuine, not made singular by the example. At the indicated residues the source/target midpoints are \((A,B,m,n)=(4,-1,-4,1)\), \(C'=178\), the reciprocal bracket \(=3/5\), and the exact fixed-gap tangent from that note is \(4\partial_m+8\partial_n\). It gives \(C'\)-derivative \(-84\), reciprocal-bracket derivative \(-36/25\), and \(H'\)-derivative \(-7668/25=-4\cdot3^3\cdot71/25\ne0\bmod p\). The canonical integer still has the independent radial derivative. Thus the actual finite sample can be exceptionally coherent even when the completed joint phase has exactly the usual rank two. The two true nonzero centre-norm constants are \(18(t^2-25)\) and \(18(s^2-25)\) on the screened chart.
+
+## 2. At the super-square-root prime, the exact mixed eighth trace is at the real RMS count
+
+Around a closed walk with \(h\) rows on either shore, the alternating lists of physical difference factors are
+\[
+ D_i^+=t_i-s_i,\qquad D_i^-=t_{i+1}-s_i,\quad t_{h+1}=t_1 .
+\]
+Their sums are automatically equal. Deep full multiplicative Haar on \(I\) checks exactly equality of their products. Deep full additive Haar on \(H'\) additionally checks equality of their cube sums. In these statements use a common depth exceeding the respective bounded absolute numerators of the closed-walk differences: \(\prod I\) is an integer of polynomial height at every fixed \(h\), and \(H'\) has denominator dividing \(5\). All denominators and \(I\)'s are \(p\)-units. A deterministic edge phase or fixed coupled physical mask may be left in the expansion and estimated absolutely. No independent sampling of the marks is needed.
+
+Write \(D_i^\pm=r_0+p x_i^\pm\), \(r_0=2\), and use \(\Delta e_j\) for the difference of the elementary symmetric polynomials of the two \(x\)-lists. For \(h=4\), \(\Delta e_1=0\); equality of cube sums and of products are respectively
+\[
+ p\Delta e_3=(2r_0+p e_1)\Delta e_2,\qquad
+ r_0^2\Delta e_2+r_0p\Delta e_3+p^2\Delta e_4=0.
+\]
+Hence \(p^2\Delta e_4=-r_0(3r_0+p e_1)\Delta e_2\) and \(p^2\mid\Delta e_2\) for \(p>3\). If \(\max|x_i^\pm|<p/\sqrt{12}\), the absolute difference is strictly less than \(p^2\), so all three differences vanish. On roots of height \(O(M)\) this criterion holds once \(p/\sqrt M\to\infty\). The two displacement multisets are identical. This does **not** require the much stronger \(p\gg(M/p)^4\) carry-free product window. For \(h=3\), the same conclusion needs no size comparison: over the actual \(D\)-lists, products and sums are equal, and equality of cube sums implies \(e_1(D)\Delta e_2(D)=0\); their sum is nonzero because it is \(3r_0\bmod p\).
+
+Multiset matching of the \(h\) displacement factors costs \(O_h(m^{h+1})\) walks on arbitrary subrosters of total cardinal \(m\), allowing repetitions. For each of the \(h!\) matchings \(\pi\), the equations \(t_i-s_i=t_{\pi(i)+1}-s_{\pi(i)}\) have rank exactly \(h-1\) in the \(2h\) variables. A linear dependency among the equations has coefficients \(c_i\). Comparing the \(s\)-coordinates makes \(c\) invariant under \(\pi\), and then the \(t\)-coordinates give \(c_i=c_{i-1}\). The only dependence is the sum; choose \(h+1\) physical parameters to determine the rest. Thus the mixed eighth Schatten moment is \(O(m^5)\) here. It gives the eighth-moment separated-gauge scale \(m^{13/8}\) on an \(m\)-by-\(m\) dense dyadic block, not an exact fixed-frequency square-root bound. Conditioning on any positive-density part of the original frequency distribution only divides the nonnegative Schatten moment by its density. No new higher-digit congruence of the original lag is used.
+
+## 3. Both genuine comparison regimes exist
+
+* If \(p>2^{h+1}(1+\max|x_i^\pm|)^h\), the single product equality already forces displacement multisets. To see it, clear the common constant \(r_0=2\) in \(\prod(r_0+p x_i)\); comparing the polynomials modulo successive powers of \(p\) shows that every coefficient difference vanishes. All coefficients have absolute value strictly less than \(p\) by the stated condition. On this range every exact Mellin collision already has zero additive circulation. **For any fixed additive frequency at any depth**, the Mellin-averaged \(2h\)-th trace, with the original fixed bounded weights/mask, has no extra restriction from the additive port. This is an exact sparse-stock equality, not a statistical assertion about abstract local laws. The two phase differentials on the completed local chart are nevertheless independent by section 1.
+* The additive condition is not an identity following from the Mellin condition at all heights. For \(h=4\), set \(a_i=2+p(19,20,24,21)_i\), \(b_i=1+pi\) for \(i=1,\dots,4\), and \(b_5=b_1\). Let \(D_i^+=a_i b_i,D_i^-=a_i b_{i+1}\); sums and products agree identically. Set \(t_1=2000p^2+1\), \(t_{i+1}-t_i=D_i^- -D_i^+\), \(s_i=t_i-D_i^+\). This is a genuine eight-walk on the same marked affine chart. The two cube sums differ (for instance by \(-136749116004724332\) at \(p=101\)), so the equality is a nonidentity polynomial in \(p\). At \(p=101\) all \(32\) integer roots are positive and distinct; polynomial nonidentity of all differences proves privacy for all sufficiently large \(p\), and the large starting value ensures positivity. Here \(M\asymp p^2\) with a large constant; this is not a counterexample to section 2.
+
+Either diagnostic can be embedded inside a larger root alphabet by adding unrelated roots, but a single weight-selected affine block does not certify the main diffuse many-cell supply or contribute a fixed-power excess.
+
+## 4. All repeated physical eight-walks cost the RMS trace count on the general chart
+
+This part does not assume a Mahler line. Use the true level and nonzero physical gap chart of [the exact Ceva six-walk count](https://github.com/Su-long-ai/math/blob/25810598876bb60e4d6aece26aedf8c4840dde83/checkpoints/original-real-ceva-sixwalk-and-pinned-rational-menu.md), with its \(L=M^{o(1)}\) fibres of each source/target slope. At an adjacent repeated source direction, the two literal determinant-ratio terms cancel after removing the unary factors. Freeze or identify the repeated direction and pay its physical fibre per occurrence. There is one free target and a six-walk, costing \(Lm^5\). The symmetric statement holds for an adjacent repeated target direction.
+
+For a nonadjacent repeated source direction and no adjacent repeats, freeze the at most three physical source directions. On the four target slots the multiplicative factors \((z_i-t)/(z_{i+1}-t)\) are nonconstant Möbius functions of the one true target slope. Each literal input list has \(Lm\) total weight and norm at most \(L\sqrt m\) in \(\ell^2\) of signed rational values, using the physical slope fibres. The following elementary rational scalar lemma bounds each character sum in \(L^4\) by \(L\sqrt m\); Hölder then bounds the product-one count by \(Lm^2\). Multiply by \(m^3\). The symmetric target-direction repeat case is the same. Thus only genuinely four-different-direction walks on **both** shores remain for a proposed general \(Lm^5\) eighth-trace bound. Arbitrary fixed masks, weights at most one, and an exact additive test only lower this absolute counting majorant.
+
+**Scalar lemma.** For signed reduced rationals \(a/b\) of height \(M^{O(1)}\), a fixed order \(2h\), and Haar characters on their exact multiplicative group, \(\|\sum c_q\chi(q)\|_{2h}\le M^{o(1)}\|c\|_2\). Randomly two-color every prime; keep a label only if all primes of its reduced numerator have the first color and all primes of its denominator the other. The original sum is the expectation of retained sums with each retained coefficient multiplied by \(2^{\omega(|ab|)}=M^{o(1)}\). In a fixed coloring, equality between products forces equality of numerator products and of denominator products separately; at fixed products there are at most \(2^h\tau_h(A)\tau_h(B)=M^{o(1)}\) ordered \(h\)-tuples of labels. Apply Cauchy to the grouped coefficient products and finish by Minkowski over the coloring. This is for scalar sums, not a matrix norm decoupling: labels \(a_i b_j\) could make a character matrix rank one even with all labels distinct.
+
+## 5. A general no-carry receiver within a true projective shallow bin
+
+For any actual determinant \(P(E,F)=\det((j,r),(\ell,k))\), fix original \(p\), one source and one target projective direction modulo \(p\), and actual basis rows \(E_0,F_0\) in those two directions with determinant unit. This is a restriction of one true box, not a claim that the names are free on its union. In this basis write
+\[
+ E=a_E E_0+b_E F_0,\quad F=c_F E_0+d_F F_0,\quad
+ X_E=b_E/(p a_E),\quad Y_F=c_F/(p d_F).
+\]
+Then \(P=\det(E_0,F_0)a_Ed_F(1-p^2 X_EY_F)\), and exact multiplicative closed walks cancel the displayed unary factors. On a subroster where every reduced \(X,Y\) has height at most \(B\), assume \(p^2>2^{h+1}B^{2h}\). At any multiplicative collision, clear the one denominator per vertex in both products and compare powers of \(p^2\); all integer coefficients have magnitude less than \(p^2\). This forces polynomial identity and equality of the multisets of \(X_iY_i\) and \(X_{i+1}Y_i\). Nonzero inputs with matching \(\pi\) give the same rank \(h-1\) system in multiplicative variables. A nonzero integer minor reads the powers of the missing variables once \(h+1\) are exposed, leaving at most \(2^{h-1}\) signed rationals. Each physical direction still has the true \(L\) fibre. Zero \(X\) or \(Y\) is only one physical direction on its shore; remove its at most \(L\) rows/columns and pay their squared Hilbert–Schmidt norm \(\le2Lm\), then use the Schatten triangle inequality. The exact \(2h\)-th trace on this subroster is \(L_hm^{h+1}\) at every fixed \(h\), even with arbitrary bounded fixed masks and optional joint additive Haar.
+
+No low-height projective condition, extra multiplicative inequality, or signed surplus is inferred on unrestricted native sparse boxes. The local empirical lift remains useful on those boxes, but these scoped receivers do not close their fully simple higher-walk population.
