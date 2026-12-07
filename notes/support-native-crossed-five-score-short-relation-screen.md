@@ -1,0 +1,36 @@
+# Same old winner after a five-root crossed short-relation screen at the assigned prime
+
+**Main scalar eighth moment open.** This uses the physical *whole source plus one actual target head* and the one-head receiver of [the original old-positive cycles](https://github.com/Su-long-ai/math/blob/b1c8b921/checkpoints/original-head-bucket-private-rainbow-old-cycles.md), not a projected source substituted for an actual target. It extends the [four-score shore screen](https://github.com/Su-long-ai/math/blob/86411ea7/checkpoints/original-native-no-short-shore-score-relations.md) to a genuinely crossed five-root prefix. The fifth root is physically on the opposite side of the original edge. There is still no above-self lower for a new nonprincipal large-prime mode.
+
+Use the same positively weighted singly assigned native graph and old winner. There are \(N\) actual boxes, each with \(O(U)\) physical rows in either role, \(w_E,w_F\asymp w_0=O(1)\), and total assigned weight
+\[
+  W\gg NU^2 w_0^2/L,\qquad W\gg T/(LQ),\qquad U\ge n^{1+\delta/2-o(1)}.
+\]
+The old signed row-gauged witness has size at least \(W/(LQ)\). Here \(L=M^{o(1)}=n^{o(1)}\) in the polynomial-height regime, the old \(Q\) is chosen with sufficiently small exponent, and \(T\ge n^{5+\delta}\). The exact old matched score, all unary weights, signed raw/score dictionaries, and the single actually assigned \(p\mid G(E)-G(F)\ne0\) are those of the stated stock. Let \(\mathcal T=\int_{\mathbb T}|F_A|^8\) be the underlying full scalar indicator moment, distinct from any selected weight \(T\).
+
+Choose any one of the four fixed target roles as head; let \(z=(z_1,\dots,z_5)\) be the true scores on the four original source roots followed by that actual target head. Orientations/signs are the fixed physical charts, not re-elected by the relation. Screen nonzero integer \(h\) with \(\sum_i h_i=0,\ \|h\|_\infty\le D\) satisfying \(h\cdot z=0\bmod p\) at the edge's own assigned prime. The absolute original positive weight screened is
+\[
+ W_{\rm bad}\ll L\left[n^5+n^4D^4+n^3\mathcal T^{1/4}D^2+
+                                      W\frac{D^4}{U/n}\right].     \tag{1}
+\]
+One can simultaneously screen all boundedly many declared head slots and the transposed roles at constant multiplicative cost. This does not claim that two distinct rows sharing a head are the same full target in any spectral argument.
+
+### 1. The nonexact charge really reads only the five roots
+
+Fix the actual source and the actual head in its box. Every nonzero integer evaluation \(h\cdot z\) of polynomial height has \(L\) possible distinct prime divisors. For each of those primes, the remaining three true target roots have \(L\) possibilities by the **assigned** receiver: the head and the already-fixed native score modulo \(p\) read the same-chord mate up to three residues, the actual retained signed-score dictionary gives bounded lifts, and the opposite physical chord then has its exact score and only divisor-many realizations. For a lower head use the old \(G-C\) cut. A zero complementary score requiring an alias belongs to the original paid branch; we do not make a uniform assertion on a false target residue completion.
+
+There are \(O(D^4)\) balanced coefficient choices and at most \(O(NU n)\) genuine early (source, head) possibilities. Restore the two physical weights on each occurrence. This gives \(LNU n D^4w_0^2\le LW D^4/(U/n)\), not a claim of a random prime conditional on the whole edge. More generally this part works with a prefix-adaptive menu of \(J\) specified nonzero integer evaluations of polynomial height, with cost \(LW J/(U/n)\); an identically or exactly zero evaluation is not a divisor certificate and must have a separate genuine count.
+
+### 2. Exact relations retain the original eight-variable constraint
+
+Extend \(h\) by zeros to the other three actual target positions. The original signed score equation has coefficients \(\epsilon_i\in\{\pm1\}\), four of each in the centered physical formulation. All repeated score values are priced once at \(Ln^5\): fix any repeated pair in \(O_f(n)\) ways on a degree-three score map and bound the remaining true six-variable level by \(\int|F_A|^6\le L n^4\). If using the fixed odd signed charts, a reflected support can be handled by absolute moments with the same bounds up to constants; actual physical aliases retain their usual original price. Two nonzero balanced coefficients force a repeated score, and one nonzero balanced coefficient is impossible.
+
+For four or five nonzero coefficients, put \(m_i=h_i/\epsilon_i\) on all eight positions. The zero slope occurs at most four times. No nonzero slope can occur five times: that could only be the full support of five, and its balanced coefficient sum would equal the common nonzero slope times the sum of five signs, which is nonzero. Thus pair the eight positions into four distinct-slope pairs (sort by slope and pair across the two halves). The two exact equations give genuine two-dimensional orthogonality; after denominators are cleared, each paired frequency map onto \(\mathbb T^2\) is a surjective integer homomorphism. Four-fold Hölder prices a fixed \(h\) by \((\int|F_A|^4)^2\ll Ln^4\). The balanced menu has \(O(D^4)\) such choices. This is the original tuple count on both sides of the equality, not a product of unrelated physical Fourier phases.
+
+For three nonzero coefficients there are \(O(D^2)\) balanced choices. For fixed \(h\) the genuine three-score relation costs at most \(\int|F_A|^3\ll Ln^{3/2}\), by rescaled circle Hölder and interpolation. The other five exact slots cost at most \(\int|F_A|^5\ll Ln^{3/2}\mathcal T^{1/4}\). Altogether these are the first three terms of (1). The distinction between \(\mathcal T\) and the target weight \(T\) matters; for the basic comparison only the elementary \(\mathcal T\le L n^6\) is needed.
+
+### 3. Actual consequence and its limits
+
+With \(D=n^{\delta/16}\), equation (1) is power-small relative to \(W/(LQ)\), when the original small exponent of \(Q\) is chosen with slack. Indeed \(D^4/(U/n)\le n^{-\delta/4+o(1)}\), and the exact terms are negligible versus \(T\) and any sufficiently small prescribed power of \(Q\), using \(0<\delta\le1+o(1)\). Thus the **same old winner** persists, with every retained edge's original weight, and the old above-self private head-cycle argument can be rerun on this cleaned graph without importing a different phase or support.
+
+For the five actual scores, four anchored differences have no nonzero balanced modular relation at this height. So they cannot occupy a single moving modular AP of width \(K\ll D^3\), or a two-generator modular grid of volume \(KB\ll D^2\), or a three-generator modular grid of volume \(KBC\ll D\), with fixed constants or fixed power slack. For \(r\) directions, pigeonhole among integer test vectors in \([0,U_0]^4\): the \(r\) exact index dot products have at most \(O(U_0^r\prod K_i)\) outcomes. If this is smaller than \((U_0+1)^4\), a nonzero difference gives the promised balanced coefficient vector of height \(O(U_0)\) after anchoring. No unit lift, properness or rank retention is assumed. This screen does not say the remaining six, seven or eight outputs have a similarly readable early relation; nor does it create a new coherent \(p\)-oscillatory lower.
