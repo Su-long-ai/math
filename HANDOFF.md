@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**December 7: [uniform fibres of the full literal shallow mixed phase](https://github.com/Su-long-ai/math/blob/1642bdb0d716a0694c4c12a43508aaf6ee38e299/checkpoints/original-literal-mixed-uniform-two-way-fibres.md).** Not just its numerator: at the same genuine prime the actual pair (H′,I) with I nonzero and one physical source leaves at most 180 targets, for *all* values of H′. In reverse it leaves at most 90 sources. A forced pole on every component rules out hidden exceptional curves; no high digit, shifted scalar or second prime is required. The output pair itself still costs an unpriced name; this is not the unrestricted eighth-moment bound. **OPEN.**
+
+
 **December 7: [two same-prime numerical readings determine the opposite row up to 18](https://github.com/Su-long-ai/math/blob/d9dba71fdd33910ffb88f17c7b8a96b5bab72154/checkpoints/original-native-two-source-numerator-and-sixteen-screen.md) and [true two-plane pricing against separated offsets](https://github.com/Su-long-ai/math/blob/1f5abd60a18c496d0bcb36627ff9f2ece193110d/notes/original-native-two-plane-and-separated-numerator-rigidity.md).** At the same superlinear p and old scores, every alternate numerical numerator can be kept nonzero simultaneously on the earlier joint stock. Even arbitrary source-plus-target offset guesses hit only LW/R^(1/3) for this numerator. Its moving rational correction is not a unary gauge; this does **not** give an upper for the literal full H′ or close the positive eighth moment. **OPEN.**
 
 
