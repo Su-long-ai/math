@@ -49,3 +49,15 @@ The same argument prices a polynomial-height affine bilinear forecast in the two
 where every coefficient may be chosen from the same four exposed upper roots. Indeed \((A_0r+C_0)(A_0s+B_0)=B_0C_0-A_0D_0\). If the right side is nonzero, divisor choices determine \(r,s\), followed by (2). If it is zero, one of the two actual lower gaps is fixed: choose one actual root in that chord and recover its mate, use the known exact \(t\) to read the other lower chord's exact cubic score, and use the divisor bound for its nonzero score. Zero scores may not be counted by this last divisor argument; the statement works on the already nonzero-score or private monotone tail.
 
 All of this permits an arbitrary forecast based on four specific early physical roots, but no forecast chosen after seeing a missing lower head, the true unknown \(C\), or individual modulus names. In particular a broad native distribution of \(H/C\) modulo a growing old \(Q\) does not give a short exact list of \(\lambda\)'s, and no new nonprincipal lower is asserted.
+
+## 4. The zero norm is itself a global cut; another exact ratio is readable
+
+On \(K=0\), the true gaps solve \(F(r)-F(s)=4t\) with \(F(z)=z^3+4\kappa z\). For \(t\ne0\) the elementary cubic divisor lift already gives \(O(L)\) choices of \(r,s\) from the complete actual upper chords, *without knowing a normalized forecast*. Then the zero norm (2) yields \(O(n)\) completions as above. Thus the whole degeneracy is a global \(O(Ln^5)\) cut independent of any supplied \(\lambda\). The exact \(t=0\) case is already a paid ordinary cubic-energy diagonal; on the private stock \(r=s\) in this specific degeneration would also force the lower chords to agree or reflect.
+
+On the same exact open chart define the nonzero integer
+\[
+                    W=k s(j-r)^2(k-s)^2.
+\]
+It is the literal \(\mathcal A/H\) wherever \(H\ne0\), but this polynomial definition still makes sense on \(H=0\). A single polynomial-height exact forecast of \(W\) from the same two actual upper chords permits only \(O(L)\) lower gap pairs: first \(s\) is a signed divisor of \(W/k\), then \((j-r)^2=W/(ks(k-s)^2)\) has at most two integer preimages. Therefore the same global fifth-power and nonzero-norm fourth-power prices hold for this **different** exact normalized receiver. Neither a single \(\mathcal A\) observation modulo small \(Q\) nor a denominator of \(W\) (which is an integer) is the supplied label here.
+
+The finite signed regression checked 6,932 true all-private octuples of several fixed cubics against (1), (2), and the exceptional reversal. The pure-cube octuple with upper \((18,14),(23,21)\), lower \((10,1),(17,16)\) has \(C=2089,t=182,\lambda=1/5\) and \(K=0\). The pure-cube octuple with upper \((7,2),(15,5)\), lower \((13,4),(30,28)\) has \(C=-1798\) and \(\lambda=-1\) in the open chart. The examples show why both exceptions need genuine treatment, not a blanket exclusion based on real positivity of the roots.
