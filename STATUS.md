@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [a genuinely unthinned mixed lower at the same real prime](https://github.com/Su-long-ai/math/blob/41b56039a091e6df2e5b7818606e0f98c06c02a9/checkpoints/original-native-unthinned-mixed-signal-by-old-harmonics.md).** On the full actual positive co-bin graph, no blind target sampling is needed. Leave the original shallow additive port and deep canonical Mellin at p unchanged: retaining the old winner gives W/(LQ√R), and retuning only its old additive harmonic by one fixed integer ≤361 recovers W/(L√R). The old Mellin frequency, physical prime and weights never change. This second lower still only reaches sparse noise. **OPEN.**
+
+
 **December 7: [complete fifth-power price for the supplied pure, degree-at-most-nine native genus-three branch](https://github.com/Su-long-ai/math/blob/968af250629a2c030bd831086fab9f039224e414/notes/support-full-glue-pure-cubic-level-six.md), with the [split (3,3) argument](https://github.com/Su-long-ai/math/blob/870f4a71fee5e21841b6f171a8c3ca0cff0885b3/notes/support-split-affine-native-cubic.md).** Full elliptic torsion over the actual score-cube-root curve excludes level nine. At level six, descent forces the true integer C into finitely many cube classes; a fixed cubic norm prices the original weighted rows at Ln⁵, not just a fixed source fibre. This applies when the stated pure cubic low-degree carrier is supplied. Higher genus, other carriers and the unrestricted global count remain open.
 
 
