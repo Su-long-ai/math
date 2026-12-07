@@ -63,6 +63,18 @@ There is also a high-cover criterion without a genus assumption at a specified h
 \]
 The change on the stated nonzero chart is birational. The rational heights of \(\lambda\) and \(\theta\) are at most fixed multiples of \(M\) and \(M^2\), respectively, because both true cofactor values are quadratic forms in actual roots. Denote the two finite projection degrees to \(\lambda,\theta\) by \(d_\lambda,d_\theta\) on a nonconstant irreducible curve; a constant projection is already rational here. In the Segre–Veronese embedding of \(\mathbb P^1\times\mathbb P^1\) of bidegree \((r,s)\), positive fixed integers, the image degree is \(r d_\lambda+s d_\theta\) and actual point height is \(O(M^{r+2s})\). The coefficient-uniform [Castryck–Cluckers–Dittmann–Nguyen, Theorem 2](https://rcluckers.perso.math.cnrs.fr/prints/Cast-Cl-Ditt-Nguy.pdf#page=5) bounds rational points of height \(B\) on an integral projective curve of degree \(d\) by \(O(d^4 B^{2/d})\) in fixed ambient dimension. Thus the actual angular curve costs \(Ln\) if \(2C_0(r+2s)\le r d_\lambda+s d_\theta\). In particular either \(d_\lambda\ge2C_0\) or \(d_\theta\ge4C_0\) suffices allowing the usual \(M^\epsilon\) slack: choose fixed weights biased toward that projection, depending on the requested slack. Then a rational point reads the true \(G\), and both original binary scores have the divisor-small fibres. This is a curve criterion, not a determinant estimate for a dominant raw surface in these two coordinates.
 
+
+In fact the true cross-cofactor coordinates give a stronger **affine integral** version. Put
+\[
+          X=G\lambda=(G/k)s,\qquad
+          Y=(G-C)/\lambda=((G-C)/s)k .
+\]
+These are actual integers of height \(O(M^3)\), with \(XY=G(G-C)\), and the embedding
+\[
+ [G:X:Y:1]=[C\theta:C\lambda\theta:C:\theta-\lambda]
+\]
+is linearly equivalent (for this fixed nonzero \(C\)) to the ordinary Segre embedding of the two angles. The exact image curve therefore has degree \(d_{\mathrm S}=d_\lambda+d_\theta\). [Theorem 3 of Castryck–Cluckers–Dittmann–Nguyen](https://rcluckers.perso.math.cnrs.fr/prints/Cast-Cl-Ditt-Nguy.pdf#page=5) is coefficient-uniform for integral affine curves in fixed dimension, giving \(O(d_{\mathrm S}^3(d_{\mathrm S}+\log B)B^{1/d_{\mathrm S}})\) integral points of height \(B\). Thus \(d_{\mathrm S}\ge3C_0\) pays \(Ln\) at \(M\le n^{C_0}\), also with the usual slack at \(M=n^{2+o(1)}\). Each image coordinate contains the actual score, so point count transfers by the binary divisor fibres. At critical height this disposes of all degrees \(d_{\mathrm S}\ge6\); among nonsingular birational types not already rational, the only bidegree possibilities left are \((2,2),(2,3),(3,2)\), with geometric genus at most two by the genus formula for a curve on the Segre quadric. This describes only the remaining **supplied exact angular-curve** branch, not the degree/genus of every raw concentration surface or any additional score profile source.
+
 ## 4. Original-weight and genuine prime-name ledger
 
 A list of \(J\) such exact curves per **true fixed \(C\)** costs \(LJ n^5\) actual original ordered octets against arbitrary opposite rows, since those rows sum to at most \(n^4\) over \(C\). The count is before any additional exterior weights; genuine marks certified as divisors of a nonzero polynomial-height lag attach only divisor-subpower multiplicity.
