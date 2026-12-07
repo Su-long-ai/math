@@ -39,4 +39,19 @@ Here \(m_C\) is precisely the true original opposite row count, not a new normal
 
 Separately, on any supplied bounded-degree carrier, the [lopsided integral Stein result](https://github.com/Su-long-ai/math/blob/bc04a45df8e90e0b465a582e7184c008a200a93f/notes/support-lopsided-integral-native-stein-price.md) with the literal head \(x\) in the box of length \(O(M)\) gives \(L(1+M^{1/k_x})\) actual head values. If a selected generic head's fitted positive-genus curves are **nonplanar**, their true degree is at least six after the same Picard exceptions. Therefore the corresponding physical stock at that head costs \(L M^{1/k_x+1/6}\) for each bounded menu of actual fibres (or multiply by its given typed menu size), plus \(Ln\) for finite exceptional heads. At critical height, \(k_x\ge3\) is in the \(Ln\) coupon up to the existing menu factors. This last cutoff does not assume genus zero of the actual Stein base or rational singularities, but it does require the stated nonplanar selected head. It does not pay arbitrary planar families.
 
+## 4. Stronger simplification: an upper bound can try all four physical heads
+
+The original concentration supplier need not have selected a positive-genus curve at the head used for a **unilateral upper**. We can in fact bound the entire supplied clean surface. Test the rational Stein bases at all four physical coordinate heads, without any assumption on their geometric generic curve genera. Multi-pole fields and constant heads still pay \(Ln\). A nontrivial one-pole field still makes its actual parameter affine-linear with homogeneous top \(\ell\) vanishing on the whole support of \(H\); the proof does not need its generic fibres to be planar positive-genus or the equality \(k_x=d\). Two such fields still have proportional top linear forms, hence true heads polynomial in a common affine parameter, and still pay \(Ln\).
+
+If exactly one field is nontrivial one-pole, among the other three trivial head fields at most one can have a fixed infinity loss, since its \(D_i\) would have to be contained in the **one** plane section \((\ell=0)\). Hence another actual head has geometrically integral generic degree \(3d\). If none is nontrivial, now sum the actual fixed multiplicities over **all four** heads, \(\sum_i m_i\le d\). Some integral geometric generic fibre has degree at least
+\[
+                          3\big(d-\lfloor d/4\rfloor\big).
+\]
+The geometric generic fibre already has degree \(3d-3m_i\), a multiple of three before any Picard refinement. Degree and geometric integrality persist away from boundedly many actual head values. Applying the integral curve point bound fibrewise gives, uniformly on the entire supplied clean \(S\),
+\[
+        \#\{\text{true raw rows on }S\}
+                  \ll_D L n\left(1+M^{1/[3(d-\lfloor d/4\rfloor)]}\right).
+\]
+In particular **all clean raw \(d\ge3\) in either cubic** have the \(LM^{1/9}Jn^5\) weighted price, without the positive-genus selection or pure four-head assumption. This also pays the nonpure \(d=3\) special triple-product top by its fourth head in the clean class; the [balanced arithmetic receiver](https://github.com/Su-long-ai/math/blob/2d226fe6f1dd813aa54eaad566301d587e0a5900/notes/support-balanced-triple-head-cubic.md) is stronger \(Ln\) on its subclass and holds without clean hypotheses. The normal/rational-singularity condition is still essential to the present four-head reasoning; it was not obtained for the full concentrated stock.
+
 [Exact regression](https://github.com/Su-long-ai/math/blob/171ddcd78d54591578833db3b2d148e13a2b832d/experiments/check_support_simultaneous_raw_head_stein_losses.py) checks the simultaneous degree ledger, exceptional product pattern and two actual height thresholds.
