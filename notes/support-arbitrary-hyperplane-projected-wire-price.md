@@ -63,4 +63,30 @@ Sum the dyads (there are \(O(\log n)\)); each surviving label has actual assigne
 \]
 Thus at every surviving \(v\), \(\mu'\gg Ln\) forces the **same-stock** inequality \(\mu'^2d\ll Ln^3\). It contradicts \(\delta>3/11\) with the triple core, since \(2+2\delta+1/4+3\delta/4>3\). When the actual full support has exactly three nonzero coefficients, the pair core already contradicts \(\delta>1/5\). These thresholds are genuine partial prices on the arbitrary adaptive hyperplane branch. No count of the unknown directions was used.
 
+## 3. An excess-sensitive consequence for genuine six-root collisions
+
+The proof retains a condition stronger than the numerical \(3/11\) threshold. Let \(U=\sum_K r_K^2\) denote the actual signed cubic sixth moment on the genuine dictionary. One may instead let \(r_K\) count only the distinct physical complementary triples appearing at that \(K\) in the initial true substock, because those are the only points used in the cold graph. With this convention \(U\) is not normalized by the number of hyperplane labels and is specified before the peel.
+
+In §1 keep \(\sum r_K^2=U\) rather than inserting the upper \(Ln\sqrt T\). The second term in the triple loss is then
+\[
+                 Ld^{1/3}J^{2/3}n^{2/3}\sqrt{TU};
+\]
+in the pair case it is \(L(dJn)^{1/2}\sqrt{TU}\). For example, the first follows by applying Cauchy to \(\sum_K r_K t_K^{2/3}\), using \(t_K\le Jn,\ \sum_K t_K\ll JnN\), and then multiplying by the original opposite weight \(m\). The common first error \(LJnT/m\) is unchanged. Since the dyadic substock has positive \(Tn^{-o(1)}\) weight and there are at most \(O(n^4)\) true unary rows, its actual \(m\) and therefore \(\mu'\) are at least \(T/n^{4+o(1)}\).
+
+Consequently one may take, up to a small loss,
+\[
+        d=\min(cn, T^{3/2}/(n^{2+o(1)}U^{3/2}))
+             \quad\text{or}\quad
+        d=\min(cn, T/(n^{1+o(1)}U))
+\]
+respectively. These are power-sized by \(U\le Ln\sqrt T\) and the already verified initial margins. If the \(cn\) cap is active, the necessary core bound \(\mu'^2 d\ll Ln^3\) already contradicts positive fixed excess. Otherwise substituting \(d\) into that same bound forces
+\[
+          U\ \ge\ \frac{T^{7/3}}{n^{26/3+o(1)}}
+            \quad\text{respectively}\quad
+          U\ \ge\ \frac{T^3}{n^{12+o(1)}} .
+\]
+In particular \(T\ge n^{5+\delta}\) forces respectively \(U\ge n^{3+7\delta/3-o(1)}\) or \(U\ge n^{3+3\delta-o(1)}\) on the relevant physical triple dictionary. The same lower bound even holds for the distinct triple sets appearing in a certain **wire-deleted** graph. To avoid choosing a threshold from its own output, first test the peel with any sufficiently small fixed-power \(d_0=n^\epsilon\), using the ambient upper \(U\le Ln\sqrt T\). This forces \(\mu'^2d_0\ll Ln^3\). Now set \(d\) just a power margin above \(n^3/\mu'^2\), a power-sized threshold at most \(n\) since \(\mu'\ge n^{1+\delta-o(1)}\). Then §2 rules out any core; the original mass, apart from the small group deletions, must be lost for the wire reason. Only now define \(U_{\mathrm{wire}}\) on those distinct deleted complementary triples. The above loss inequalities give directly \(U_{\mathrm{wire}}\gg T\mu'^{4/3}/n^{10/3+o(1)}\) (triple) or \(T\mu'^2/n^{4+o(1)}\) (pair), the same displayed bounds. This describes the actual trace of the original hyperplane substock but not a sixth moment with the opposite eight-root row still attached.
+
+Ordinary size truncation \(\int |S_A|^8\le O(n^2)\int |S_A|^6\) only demands \(n^{3+\delta}\). The stronger conclusion is caused by the genuine adaptive hyperplane substock. It is not a price for all possible six-root collisions or a proof of the unrestricted eighth bound at small \(\delta\).
+
 [Exact regression](../experiments/check_hyperplane_projected_wire_price.py) verifies distinct changing full normals in one physical projected wire, dynamic deletions with original weights, and the two-point global raw divisor readout on genuine multianchor labels.
