@@ -1,5 +1,8 @@
 # STATUS
 
+[7a79f844: three entirely moving integer directions](checkpoints/original-moving-rank-three-output-progressions.md). A fixed-power full scalar excess cannot live on rank-three output progressions with one side up to n³ and two subpower sides, even though all three steps and the origin are chosen per octet. Two disjoint four-root affine bases pay the proper nondegenerate case absolutely; the five-collinear exception has mixed bound (n⁴K^(1/3))^(5/8) T^(3/8), not an unconditional n⁵. In particular four designated outputs in a single moving AP already have the corresponding square-root mixed bound. No claim of a progression supplier.
+
+
 [86411ea7: original native affine-relation exclusion](checkpoints/original-native-no-short-shore-score-relations.md). On almost all the actual single-assigned high-prime edges, both physical four-score shores avoid all balanced modular relations of height n^(1/4+δ/48), or n^(1/3+δ/24) on a full scalar excess. The old signed winner survives unchanged. Therefore even after seeing the whole octet and its assigned lag divisor, neither shore admits a short unrestricted one-/two-step modular explanation in the explicit ranges. This is not a signed lower above physical self. The separate [joint Archimedean and prime-power slice refinement](https://github.com/Su-long-ai/math/blob/7edc4956eb2fff24bc135f5b0a321cad14192f50/notes/support-rank-two-joint-archimedean-padics-slice-length.md) sharpens the integer two-direction count on proper noncollinear containers.
 
 
