@@ -107,5 +107,46 @@ for(const k of [0,-3,1,7]) {
   want(iMass*iMass<=3n*BigInt(n)*BigInt(bound)*tMass, "exact head-dependent direction palette");
 }
 
+// Exact origin of the approximate-plane regime for genuine late K normals.
+let nearHigh=0, nearLow=0;
+const R=BigInt(Math.max(...a)), coeff=[3n,2n,1n], drift=[2n,-1n,1n], big=10n**80n;
+const abs=n=>n<0n?-n:n, dot=(X,Y)=>X.reduce((s,x,i)=>s+x*Y[i],0n);
+for(const k of [0,-3,1]){
+  const B=new Map();
+  for(const y0 of a)for(const u0 of a)for(const v0 of a) {
+    if(2n*BigInt(Math.max(y0,u0,v0))<R)continue;
+    const z=[BigInt(y0),BigInt(u0),-BigInt(v0)];
+    const K=BigInt(f(y0,k)+f(u0,k)-f(v0,k));
+    if(!B.has(K))B.set(K,new Map());
+    const late=coeff.map((b,i)=>big*(b*K+drift[i]));
+    const h=dot(late,z);
+    if(!B.get(K).has(h))B.get(K).set(h,[]);
+    B.get(K).get(h).push(z);
+  }
+  for(const [K,bins] of B) {
+    for(const vals of bins.values()) for(const x of vals)for(const y of vals) {
+      if(abs(K)>8n*R*R) {
+        const d=x.map((t,i)=>t-y[i]);
+        want(abs(dot(coeff,d))*R<=3n,"genuine late direction gives near raw plane");
+        nearHigh++;
+      } else nearLow++;
+    }
+  }
+}
+want(nearHigh>0&&nearLow>0,"both true height regimes");
+
+// Six distinct physical roots and a genuinely nonzero residual for the
+// leading direction, but exactly equal late affine intercepts.
+{
+  const u=[7n,24n,-49n],v=[5n,6n,-47n],K=-103482n;
+  const d=u.map((t,i)=>t-v[i]),B=10n**80n;
+  const early=[B+1n,B,10n*B],drift=[-K,0n,0n];
+  const late=early.map((x,i)=>K*x+drift[i]);
+  const cubes=z=>z.reduce((s,t)=>s+t*t*t,0n);
+  want(cubes(u)===K&&cubes(v)===K&&new Set([...u,...v].map(t=>String(abs(t)))).size===6,"six genuine distinct roots");
+  want(dot(early,d)===2n&&dot(late,d)===0n,"genuine nonzero near-residual and exact late contact");
+  want(abs(dot(early,d))*R<=10n*B,"normalization not early exact equality");
+}
+
 console.log("PASS: "+pairLabels+" true affine dictionaries, "+actualTriples+
-            " matched signed triples, "+outerTerms+" true outer scores; "+parallel+" parallel triples and "+ellipseTerms+" adaptive direction-score terms.");
+            " matched signed triples, "+outerTerms+" true outer scores; "+parallel+" parallel triples and "+ellipseTerms+" adaptive direction-score terms; "+nearHigh+" late high and "+nearLow+" late low exact pair observations.");
