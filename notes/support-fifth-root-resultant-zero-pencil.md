@@ -78,4 +78,26 @@ With a fixed integer clearing factor for Q, the nonzero integer 3a(y+z)+2b must 
 
 This deals with the formerly resonant constant ratio and its one adjacent-product offset, and the single unread slope in §3. For a varying polynomial ratio K=Λ(h)D_x(h), formula (3) now has coefficients depending on the unread ordinary defect h. The divisor argument above does not pay it: enumerating a new value per target would undo the saving. More generally a fixed fibre, an exact forecast receiver, or one conditional box cannot imply that a positive fraction of hypothetical excess on the original diffuse stock hits a short menu. The #7400 decoder and the present supplement leave that global positive-supply issue unchanged.
 
+## 5. The omitted fixed-sum branch already has power-many actual D8 lifts
+
+This example rules out upgrading the fixed-five-prefix result to an arbitrary squareclass of K/D_x, and shows why the exception A∝D_x in §3 is genuine. It is not a lower bound at the full eighth-moment scale and involves no common superlinear prime or diffuse box.
+
+Use P(u)=3u³+1 (or first use u³ and apply the fixed affine score change at the end). Let m tend to infinity, let x=36m³, and use first block
+
+    E=(72m³,180m³;126m³,162m³).
+
+Its pure cubic score is −x³. At the fixed actual fifth head x, for each integer 1≤v≤m put
+
+    F_v=(x,6m v²; x−v³,x+v³).
+
+All four roots of F_v are positive and its pure cubic score is also −x³, as (x−v³)³+(x+v³)³=2x³+6xv⁶ and (6m v²)³=6xv⁶. Its three unread roots are mutually private across different v as well: they respectively occupy disjoint ranges at most 6m³, in [35m³,36m³), and in (36m³,37m³]. They also avoid all five fixed roots. The exact negative pair sum is 2x and (2) reads R=−D_x(h)/(6ax). On these rows for P(u)=3u³+1,
+
+    K/D_x(h)=v⁶/(648m³),
+
+so the exact quotient class in Q*/Q*² is the same for all completions. There are distinct exact quotient values; §1's theorem is not contradicted.
+
+For D8, orient the eight roots as (72m³,180m³,x−v³,x+v³) versus (126m³,162m³,x,6m v²). The total ordinary sums differ by 6m v². Normalizing by m³ and setting u=v/m gives the polynomial lists (72,180,36−u³,36+u³) and (126,162,36,6u²). At u=2 the two cross-side pair-sum sets of powers 1,2,3 are each disjoint, as checked exactly in the regression. Thus every pair comparison is a nonzero polynomial of degree at most 9, excluding only O(1) values of v; the test value u=2 itself need not be in the allowed interval. The choice P=3u³+1 removes F5 identically modulo 3. All other true D8 conditions already hold or are covered by these checks.
+
+Take M=200m³ and pad the common actual A to n=floor(sqrt M). It contains only 5+3m planted roots before padding. This yields Ω(n^{2/3}) all-admissible completions on **one** actual five-root prefix at critical height, and has no implication that a positive fraction of genuine diffuse excess admits such a fixed-sum forecast.
+
 The [exact regression](../experiments/check_support_fifth_root_resultant_zero_pencil.py) exercises signed roots, several fixed cubics, genuine zero factors and a fully real eight-distinct comparison.
