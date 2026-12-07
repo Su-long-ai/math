@@ -119,4 +119,23 @@ Hence each actual defect factor \(d_z=\prod_{p\mid v_i}p^{\min(r_z,e_i)}\) divid
 \]
 In particular an upper bound \(\mathcal D\le B_1\) on the actual candidates gives \(Ln(1+\sqrt{B_1})\), and can be supplied by an upper bound on the product of the four indicated two-head gcds or by any sharper divisor information. A general nonpure theorem for an arbitrary target set is not deduced by calling such gcds rare. In particular the pure rescaling induction cannot be invoked for an arbitrary fixed nonpure cubic without handling its changed coefficients.
 
+## 4. The numerator is not needed; fixed common denominators suffice
+
+The receiver above never reads \(u\) at a genuine hit, only \(v\). Its real lower bound \(v\gg X^2\) uses merely \(u\) a nonzero integer and the physical value of the ratio. All congruences, tag cardinalities, inverse score intervals and local depth losses involve only \(t,v\) and the actual root choices. Therefore the same theorem holds when the numerator is unrestricted and \(v\) itself is supplied, or when one supplied polynomial-height nonzero integer \(D_0\) is a multiple of the reduced \(v\) (take its divisor list). The dependent defect in §§2–3 must be bounded on the actual candidates if that is the estimate being used.
+
+In particular, after the full opposite quartet one may prescribe the ratio by a bounded-degree polynomial in any fixed list of genuine polynomial-height **integer** features of the target. For rational coefficients, its common coefficient denominator \(D_0\) works. For arbitrary real coefficients rationalize the graph on its true hits: the monomial evaluation matrix is a bounded-column integer matrix of polynomial height, and each right hand value is the physical rational ratio (1) of polynomial height. Solve on a maximal independent set of rows by Cramer's rule, setting free coordinates to zero; consistency ensures the equation on the other rows and gives polynomial height. One coefficient denominator works for all those hits. The coefficients and \(D_0\) may change between opposite source quartets.
+
+For a rational forecast \(B_0(G)/A_0(G)\) in the **actual first score**, both coefficient polynomials rational and \(A_0(0)A_0(t)\ne0\), clear their common denominators once. At an actual hit \(v\mid A_0(G)\); for the allocation \(v_1,v_2\) the identities \(G\equiv0\bmod v_1\) and \(G\equiv t\bmod v_2\) now imply
+\[
+                v_1\mid A_0(0),\qquad v_2\mid A_0(t),\qquad
+                v\mid A_0(0)A_0(t).
+\]
+The same argument permits an integer denominator \(A_0(G,s,q)\) whose two *full* boundary restrictions are nonzero constants; its numerator can vary with the actual integer features. If a reduced rational forecast only in \(G\) has a pole at \(G=0\) or \(G=t\), the [exact two-boundary receiver](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-native-two-boundary-moment-surfaces.md) instead directly applies to
+\[
+               K_t A_0(G)-12G(t-G)B_0(G).
+\]
+At a pole with \(B_0\) coprime to \(A_0\), peel the displayed whole boundary factor: at that boundary the remaining section has a nonzero constant term modulo \(K_t\). The condition "full boundary restrictions constant" is not claimed automatically for multivariate denominator forecasts, nor does any congruence modulo an assigned prime alone provide a true integer denominator.
+
+For a real-coefficient one-variable rational forecast, the rationalization equations are \(B_0(G)-\mu A_0(G)=0\) on the actual hits. More than the fixed degree number of distinct scores ensures a nonzero rational null vector cannot have \(A_0\equiv0\). Its at most boundedly many new pole scores can be paid by their true binary difference scores \(G,t-G\); then cancel common factors and use the preceding dichotomy. If the input has only boundedly many distinct genuine scores, the same true fixed-score divisor receiver suffices at the outset.
+
 [Exact finite regression](../experiments/check_single_recut_whole_reduced_denominator.js): 131,024 true signed quartets, 436,000 local exponent checks, 1,744,000 actual derivative-resultant checks, 5,312 inert-on-level incidences and 224 pure one-imprimitive split valuations. The standalone CRT fixture has opposite nonprimitive chords at the two split primes \(7,13\), norm valuations \((2,3)\) and \((3,2)\), both reduced denominator valuations \(5\), and the same actual integer nonzero level. This is a regression for the local depth ledger, not a counterexample to a sharper joint arithmetic argument.
