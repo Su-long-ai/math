@@ -62,5 +62,50 @@ for(const k of [0,-3,-12,1,7])for(const sign of [1,-1]) {
   }
   want(I*I<=T*BigInt(3*n*n*R2),"adaptive menu with exact original outer weight");
 }
+// Independent two-moment verification for any exact nonzero plane normal.
+// The actual slope may differ with the exposed x, not with the late C.
+let parallel=0, ellipseTerms=0;
+for(const k of [0,-3,1,7]) {
+  const n=a.length, score=a.map(z=>f(z,k));
+  const dirs=[[1,1,1],[1,2,-1],[47,-23,11],[1,2,0],[0,0,1],[3,-3,0]];
+  const moments=[], byDir=[];
+  for(const d of dirs) {
+    const tally=new Map();
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let h=0;h<n;h++){
+      // Same original sign choice for every direction.
+      const K=score[i]+score[j]-score[h], u=d[0]*a[i]+d[1]*a[j]-d[2]*a[h];
+      if(!tally.has(K))tally.set(K,new Map());
+      bump(tally.get(K),u);
+      parallel++;
+    }
+    let sq=0;
+    for(const v of tally.values())for(const c of v.values())sq+=c*c;
+    moments.push(sq);byDir.push(tally);
+  }
+  want(moments[1]<=moments[0]&&moments[2]<=moments[0],"Hölder bound for distinct nonzero normals");
+
+  const cubics=new Map();
+  for(const [K,counts] of byDir[0])
+    cubics.set(K,Array.from(counts.values()).reduce((p,q)=>p+q,0));
+  const mC=new Map();
+  for(const x of score)for(const [K,N] of cubics)bump(mC,x+K,N);
+  let tMass=0n, iMass=0n;
+  for(const [C,m] of mC){
+    tMass+=BigInt(m)**2n;
+    for(let i=0;i<n;i++){
+      const L=[i%dirs.length,(i+1)%dirs.length];
+      const counts=[];
+      for(const d of L)counts.push(...(byDir[d].get(C-score[i])||new Map()).values());
+      counts.sort((a,b)=>b-a);
+      const J=1+Math.abs(C+a[i])%3;
+      iMass+=BigInt(m)*BigInt(counts.slice(0,J).reduce((a,b)=>a+b,0));
+    }
+    ellipseTerms++;
+  }
+  let bound=0;
+  for(let i=0;i<n;i++)bound+=moments[i%dirs.length]+moments[(i+1)%dirs.length];
+  want(iMass*iMass<=3n*BigInt(n)*BigInt(bound)*tMass, "exact head-dependent direction palette");
+}
+
 console.log("PASS: "+pairLabels+" true affine dictionaries, "+actualTriples+
-            " matched signed triples, "+outerTerms+" true outer scores.");
+            " matched signed triples, "+outerTerms+" true outer scores; "+parallel+" parallel triples and "+ellipseTerms+" adaptive direction-score terms.");
