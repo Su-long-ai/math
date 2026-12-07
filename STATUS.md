@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [the true whole-bank upper now reaches its sparse square-root scale](https://github.com/Su-long-ai/math/blob/2a02a787c5f06b60f7857c8568f0752689350fa1/checkpoints/original-pooled-color-last-walks-and-early-rank-obstruction.md).** Traversing an actual closed walk, its first appearance of a prime gets its name from a physical edge and its last appearance reads the remaining edge by an integer decoder. This gives every fixed moment on the same original population. Even two adaptive unary gauges cannot exceed its physical square-root scale except for arbitrarily small exponent losses on the typical high modes. The lower already attains that scale with just one source gauge; early low-dimensional source calibrations cannot explain it. No contradiction or positive fifth-power upper follows. **OPEN.**
+
+
 **December 7: [one common mode on a bank carrying the original marked stock](https://github.com/Su-long-ai/math/blob/1b3f6d291712304586fbc116727d6aa583af1a22/checkpoints/original-one-index-pooled-native-primes-and-empirical-null.md).** Each actual eight-root edge is charged to at most one large prime dividing its original nonzero lag. One polynomial-height integer now indexes the whole native bank's high Mellin characters; the additive frequency can simply be +1 everywhere. A single gauge per actual four-root source, independent of the edge's prime, still supplies the pooled square-root signal; the higher-digit reference is exactly zero even keeping every actual shallow cell weight. This saves the one-prime mass loss, but does not exceed the true sparse sampling scale or give the fifth-power count. **OPEN.**
 
 
