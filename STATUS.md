@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [the anchored cubic surface prices arbitrary hyperplanes](https://github.com/Su-long-ai/math/blob/85ac35e3d02a3d5ca1a9574822208a1c42524e34/notes/support-arbitrary-hyperplane-surface-incidence-price.md) and [its exact scope in the concentrated branch](https://github.com/Su-long-ai/math/blob/7b7ae24c3f5e2c68bd6f805df650ed0e4808ffd7/notes/support-concentrated-branch-large-excess-exclusion.md).** For putative excess T≥n^(5+δ), arbitrary genuine hyperplane concentration is now excluded for δ>1/7, not just δ>3/11. The entire concentrated alternative is excluded for δ>max(1/7,C₀/6) when M≤n^C₀. This still requires δ>1/3 at M=n^(2+o(1)). The diffuse alternative is not excluded. **Main proof OPEN.**
+
+
 **December 7: [true edge-anchored exact square-curl pricing](https://github.com/Su-long-ai/math/blob/019e4b1716394515e918d9c1ee3023969b91fc54/notes/original-edge-anchored-square-exact-curl-lists.md), [why two native slope lookups agree](https://github.com/Su-long-ai/math/blob/4c25fe9dc371c1b11cf6592dba25dbcc8a300716/checkpoints/original-real-two-port-walsh-covariance-and-self-slope.md), and [a positive concentrated-branch exclusion](https://github.com/Su-long-ai/math/blob/49a7fbc784bf49d63c56d1ddf10a8d4a4e3cf8e2/notes/support-concentrated-branch-large-excess-exclusion.md).** Lists at one actual edge cannot cover many real squares below the n^(2+2δ) threshold; a single universal two-port sign test has large covariance, but its mean is explained by the same physical missing slope. Separately, when M≤n^C0 the concentrated alternative is now excluded for δ>max(3/11,C0/6), including δ>1/3 at the critical M≈n² scale. The diffuse alternative and the unrestricted theorem remain **OPEN**.
 
 
