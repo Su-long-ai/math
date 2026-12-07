@@ -1,5 +1,8 @@
 # STATUS
 
+[460ecbdf: the two original ordinary ports alone on a native bank](checkpoints/original-two-port-pooled-seeded-native-moment.md). A compact bounded-independent Mellin seed plus true H′ reaches W/(LQ√U) at the unchanged old winner, or W/(L√U) at a bounded old retune (also unchanged after explicit bounded-collision thinning before re-electing). Same original native h,I only, nonprincipal, and near-diagonal separated high-trace upper together; no global positive price.
+
+
 [222435096: pooled common-index spectral calibration on original octets](checkpoints/original-pooled-native-fourth-trace-and-high-walks.md). Genuine unequal-score double completions price the striped two-prime rectangles. At the same four common integer indices, original W/√U-scale signal coexists with separated upper LW/U^(1/4); after choosing any fixed tolerance before the scale, higher walks give n^η LW/√U. This is not an above-diagonal lower or a global count.
 
 
