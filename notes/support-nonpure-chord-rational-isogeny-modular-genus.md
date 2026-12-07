@@ -1,6 +1,6 @@
-# Rational cyclic isogenies of the nonpure chord family give only finitely many true scores up to subpower
+# Odd cyclic isogenies of the nonpure chord family give only subpower many true scores
 
-**Unrestricted scalar eighth moment OPEN.** This is an arithmetic input for the genus-two gluing argument on actual nonpure crossed surfaces. A nontrivial rational cyclic isogeny on one of the two actual chord elliptics forces its score into a subpower set: for order-three lines there is a fixed elliptic curve, and for each possible prime \(\ell\ge5\) the explicit modular pullback has genus at least three. This note does not duplicate the separate Tate-inertia estimate for two isomorphic prime torsion modules.
+**Unrestricted scalar eighth moment OPEN.** This is an arithmetic input for the genus-two gluing argument on actual nonpure crossed surfaces. A rational cyclic isogeny of odd prime degree on one of the two actual chord elliptics forces its score into a subpower set: for order-three lines there is a fixed elliptic curve, and for each possible prime \(\ell\ge5\) the explicit modular pullback has genus at least three. This note does not duplicate the separate Tate-inertia estimate for two isomorphic prime torsion modules.
 
 ## 1. Chord family, modular pullback and the real score price
 
@@ -61,7 +61,7 @@ gives the **fixed** elliptic curve
 \]
 over \(\mathbb Q(\sqrt3)\), independent of the varying \(a\). At true integer scores a monic form of (4) bounds and makes integral any rational root \(x\), with polynomial height even for large \(M\); \(Y\) then has polynomial height. The Mordell–Weil lattice on this fixed nonsingular curve has only \((\log M)^{O_\kappa(1)}\) such points by canonical height comparison. Equation (4) reads \(a\) up to sign. This treatment does not require a rational 3-torsion **point** on \(E_a\); a rational line is enough.
 
-Consequently a nontrivial cyclic isogeny on one of the actual \(E_a,E_{a-C}\) in a fixed-\(C\) surface is paid at \(L\) actual scores (prime 2 being the separate fixed monotone cubic-difference receiver). Given each score, the physical upper and lower nonzero chord scores have only divisor-many true lifts. Opposite zero-score rows and finitely many singular-score levels remain the standard explicitly paid cuts. In particular this contribution is within the required fifth scale on the original weighted roster.
+Consequently a cyclic isogeny with an odd prime factor on one of the actual \(E_a,E_{a-C}\) in a fixed-\(C\) surface is paid at \(L\) actual scores. A lone rational 2-line is not covered: the separate even-glue argument uses genuinely matching rational 2-torsion data on the two chord elliptics. Given each score, the physical upper and lower nonzero chord scores have only divisor-many true lifts. Opposite zero-score rows and finitely many singular-score levels remain the standard explicitly paid cuts. In particular this contribution is within the required fifth scale on the original weighted roster.
 
 ## 3. A distinct 3-module diagnostic, not needed for the general Tate argument
 
