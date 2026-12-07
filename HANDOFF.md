@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+[a808b339: bilateral bounded-anchor decoder on actual shared-head rectangles](checkpoints/original-bilateral-rank-decoder-on-true-head-bicliques.md). The old winner supplies fully private even bicliques on the weighted native bank. When all mate/prime names are supplied, a determinant divisible by an entire genuine prime grid forces one low-rank shore; a bounded number of its true score/head coordinates recovers both shores via CRT, irrespective of fixed width. The growing actual menu of mate/prime templates is still not globally priced.
+
+
 [b1c8b921: above-self private old cycles on real shared target heads](checkpoints/original-head-bucket-private-rainbow-old-cycles.md). At every fixed cycle length 2k, genuine head buckets and the old winner force 11k distinct actual roots with k prescribed shared heads, all 2k assigned large primes different and no backtracking. Every such old-positive witness vanishes under the new native additive average. Not a large-prime nonself lower or an uncompressed original cycle.
 
 
