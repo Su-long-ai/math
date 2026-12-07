@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [the diffuse product and one superlinear prime now coexist on the same original octets](https://github.com/Su-long-ai/math/blob/351ff58e7034e24eeb352f39f4fd0f456abf4433/checkpoints/original-diffuse-common-small-large-native-stars.md).** All three lag differences of a genuine twelve-distinct-root star are divisible by the same Qp. A fully nonprincipal old-Q test has positive correlation above its exact self contribution there. Switching on a nonprincipal large-p test on the very same original octets beats the completed local null, but its deep-character average square is exactly the sparse self contribution. The large-p off-diagonal surplus is **not** proved: the two statements cannot simply be multiplied. **Main proof OPEN.**
+
+
 **December 7: [the anchored cubic surface prices arbitrary hyperplanes](https://github.com/Su-long-ai/math/blob/85ac35e3d02a3d5ca1a9574822208a1c42524e34/notes/support-arbitrary-hyperplane-surface-incidence-price.md) and [its exact scope in the concentrated branch](https://github.com/Su-long-ai/math/blob/7b7ae24c3f5e2c68bd6f805df650ed0e4808ffd7/notes/support-concentrated-branch-large-excess-exclusion.md).** For putative excess T≥n^(5+δ), arbitrary genuine hyperplane concentration is now excluded for δ>1/7, not just δ>3/11. The entire concentrated alternative is excluded for δ>max(1/7,C₀/6) when M≤n^C₀. This still requires δ>1/3 at M=n^(2+o(1)). The diffuse alternative is not excluded. **Main proof OPEN.**
 
 
