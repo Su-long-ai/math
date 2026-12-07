@@ -1,5 +1,8 @@
 # STATUS
 
+[dfafdc99: prime-late fitting now also sees an actual target head](checkpoints/original-native-late-true-head-moment-stripes.md). At each true assigned p, allow every physical target head its own moment line with independently chosen polynomial coefficients in the true common native G. The original weighted hit fraction still saves a fixed power; late head-indexed ordinary conics work too. Full old winner retained, but no claim that excess forces these fits. The [complementary raw gap version](https://github.com/Su-long-ai/math/blob/b0fcf507b354552ff4557a6104a5fea351d77fb8/notes/support-five-root-complementary-gap-native-conics.md) needs a different vertical-flex price. In the exact double-critical residual, [two compatible recut rational forecasts](https://github.com/Su-long-ai/math/blob/0f472ca6a19402f59f939b631bc08aad504fd9db/notes/support-critical-double-recut-rational-terminal.md) have an absolute original fifth-root price in the stated proper, low-core and pure-cube cases; they are not supplied automatically.
+
+
 [a9cc3589: a two-boundary test prices true three-coordinate surfaces](checkpoints/original-native-two-boundary-moment-surfaces.md). After removing G and G−C factors, any projected P(G,s,q) not containing the critical quartic at **both** score boundaries costs ≤Ln physical rows on each nonzero level. This now includes all G-dependent moment cubics and bounded rational graphs in (G,s) or (G,q); genuinely late whole-box fits at actual primes inherit the same determinant savings. A whole exceptional fixed-head/gap fibre can occur, but *all* such fibres together have a proved Ln price. A rich remaining carrier must lie in the ideal (K_C,G(G−C)), not necessarily be divisible by K_C. No unrestricted scalar closure.
 
 
