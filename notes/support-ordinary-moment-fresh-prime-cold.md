@@ -123,3 +123,31 @@ The complete intersection is geometrically normal by \(R_1+S_2\) and geometrical
 For these nonzero \((g,\tau)\), deleting repeats also costs \(O(p)\): a cross-sign repeat leaves a chord with given \(v^2-u^2=g,\ f(v)-f(u)=\tau\); if \(g\ne0\), put \(d=v-u\) and use \(d^4+4\kappa d^2-4\tau d+3g^2=0\), if \(g=0,\tau\ne0\) use \(v=-u\). A same-sign repeat \(x=v\) fixes \(y^2+u^2\) for each \(x\); expressing \(f(y)+f(u)\) in \(y+u\) gives a cubic of leading coefficient \(-1/2\), so \(O(1)\) per \(x\). The pair-exchanged argument is identical. At the remaining \((g,\tau)=(0,0)\), (8) has \(C=-(h^2+4\kappa)/3\) for \(h\ne0\), zero for at most two \(h\). The \(h=0\) joint spike is deleted, and the other cells sum to \(p^2+O(p^{3/2})\). This one quadratic marginal deviation still has square \(O(p^3)\). Subtracting the actual appropriate mean can only reduce the squared deviation sums. This proves (7).
 
 Finally the original prime-selection proof also pays the deletion of late raw aliases **within each unary quartet**, before constructing the new signed sum: its six exact nonzero differences each have \(O(1)\) hostile primes in the whole fresh bank, for a relative \(O(\log P_0/P_0)\) loss by the same \(\sum_t U_t\) weighted averaging. This is not a deletion of an arbitrary pair mask at the signed scale. Equations (5)–(6) remain valid on these actual subrosters under their own weights, and (7) describes the appropriate private complete reference. A matched comparison would still need a true excess of the statistics in (6), not merely an integer spike at some old prime.
+
+
+## 5. A stronger finite-cell diagnostic and the useful fresh scale
+
+In §2 the particular numerical margin \(\beta<\eta/4\) was convenient, not required. The curve errors in (1) only require
+\[
+                 \beta<\eta,\qquad 2\beta<1+\eta.
+\]
+Indeed \(d\ll n^\beta\), so the terms have exponents \(\beta+1\) and \(2\beta+4C_0/(D_0+1)\) (plus the arbitrarily small divisor loss). All previous sampling and correct complete-reference statements hold under these sharper inequalities. For indicator rosters with \(D=n^{5+\delta+o(1)}\), \(0<\delta\le1\), take heavy threshold \(n^{1+\delta-\varepsilon}\) and any \(\beta<\delta-\varepsilon\); choosing \(\beta=\delta-2\varepsilon>0\) makes (5) a true \(n^{5+2\varepsilon+o(1)}\) upper for this auxiliary observer. A corresponding above-scale lower is not obtained. In particular the fixed exact-lag denominator weight at this prime is still not newly supplied.
+
+The additive version of the projection **itself** presents no difficulty before applying the unary cold mask: with original root-product weights and a fixed \((s,r)\), put
+\[
+ H_{Q,s,r}(\alpha)=\sum_{u\bmod Q}
+ \left|\sum_{x\equiv u\bmod Q} w_x
+ e\big(f(x)\alpha+(sx+rx^2)/p\big)\right|^2\ge0,
+\quad B_t=\widehat{H_{Q,s,r}^{\,2}}(t).
+\]
+For \(p\nmid m\), because every integrand \(H_{Q,s,r}(\alpha)^2H_{Q,s,r}(\alpha+v)^2\) is nonnegative, the exact lattice projector gives
+\[
+             \sum_{mp\mid t}|B_t|^2\ge p^{-1}\sum_{m\mid t}|B_t|^2 .
+\]
+Here the sums include \(t=0\). This observation is not a transfer theorem: the four-root cold mask generally does not preserve this nonnegative square, and the before-mark loss \(o(D)\) is too weak to deduct from a new \(D/p\) lower.
+
+A mere joint variance above the private reference (7) is insufficient even with a genuinely cold array. Let \(V=\mathbb F_{p^2}\) identified linearly with \(\mathbb F_p^2\) and let \(\varphi=\chi_{\mathbb F_{p^2}}\) be its quadratic multiplicative character extended by zero. Let \(\nu(z)=\lambda(1+\epsilon\varphi(z))\), \(0<\epsilon\le1\). It is nonnegative, has total \(U=\lambda p^2\), and has maximum \(\le2U/p^2\). Its additive Fourier magnitude off zero is exactly \(\epsilon\lambda p\), by the elementary finite-field Gauss identity; hence \(V_{hg}=\epsilon^2\lambda^2(p^2-1)\asymp_\epsilon U^2/p^2\). Nevertheless for **every** translation-invariant difference observer \(\mathcal J\) on this plane with \(\mathcal J(0)=0\) and \(\sum_z\mathcal J(z)=0\),
+\[
+       \sum_{z,z'}\nu(z)\nu(z')\,\mathcal J(z-z')=0
+\]
+by additive Plancherel and constant spectrum off zero. This includes every fixed \(\mathcal K_{c_0}\) in (3), every linear reparametrization of it, and any linear combination of those tests. In particular a power gain over the reference in \(V_{hg}\) alone is not an abstract forcing input; it must detect actual directional or finer spectral nonflatness. This is a finite-array obstruction, not an assertion that an unrestricted original integer optimizer realizes this array.
