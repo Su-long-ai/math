@@ -21,7 +21,7 @@ Dirichlet approximation to \(\theta\) with denominator bound \(\lfloor n^{3-8\ga
 \[
  d\le n^{3-8\gamma},\qquad |\theta-b/d|\le 2n^{-3+8\gamma}/d.
 \]
-The approximation meets the usual \(d^{-2}\) Weyl hypothesis when taken with the exact floor denominator cutoff (before replacing its reciprocal by the displayed bound). The classical cubic inequality, e.g. [Wooley, odd cubic Weyl sums, (2.4)](https://arxiv.org/pdf/1401.7152), is
+The approximation meets the usual \(d^{-2}\) Weyl hypothesis when taken with the exact floor denominator cutoff (before replacing its reciprocal by the displayed bound). The classical cubic inequality, e.g. [Wooley, odd cubic Weyl sums, proof of Lemma 2.3](https://arxiv.org/pdf/1401.7152), is
 \[
  \left|\sum_{x=1}^n e(\theta x^3)\right|
      \ll_\epsilon n^{1+\epsilon}
