@@ -1,5 +1,8 @@
 # STATUS
 
+[b4260ba2: fresh-prime short-progression test, with verified external integer input](checkpoints/original-fresh-prime-progression-test-on-true-octets.md). Flatseafly’s Rev13 §5 already pays arbitrary moving exact output APs of primitive length ≤n³; independent check includes singular prime powers and the divisor sum over all moving steps. New: a fit of the same true octet to any modular AP of length K, at a fresh q≈H, lifts to that branch or costs only L K² prime names (L K for a predeclared slope); low-relation alternatives improve the K exponent. No claim that large Fourier amplitude forces such a fit.
+
+
 [dd3aa2c0: positive prime-name list price and prime-only bilateral decoder](checkpoints/original-prime-only-biclique-decoder-and-positive-tag-price.md). Actual native names agree between two distinct-score source rows at only LR shared columns. Even knowing the entire target and fitting as many source tags as there are bank primes cannot explain a fixed fraction of assigned mass; the explicit bound is LW√d(√(R/U)+√(S/U)). A fixed true rainbow prime matrix with no mate data also has only bounded-anchor ambiguity. Neither result supplies a small successful dictionary for all true octets.
 
 
