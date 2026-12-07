@@ -54,9 +54,44 @@ For \(Q^2J_s\le R n^{-\varepsilon}\) with any fixed positive strict margin, sele
                          \gg W/(L\sqrt R).
 \tag{4}
 \]
-This removes conditional means even when the target is fully exposed. It does **not** improve the earlier bound on the supremum over all coupled adaptive lookups at the two-shore cell level. An extra label depending jointly on \(E,F\) might split target groups differently at different real \(E\)'s within one source class, so (2) would not apply; the old \(Q^4J\) price is still the available one for that class.
+This removes conditional means even when the target is fully exposed. It does **not** improve the earlier bound on the supremum over all coupled adaptive lookups at the two-shore cell level. An extra label depending jointly on \(E,F\) might split target groups differently at different real \(E\)'s within one source class, so the exact identity (2) would not apply. A different effective-trace proof below still gives the improved *source-only* threshold for arbitrary fixed coupled refinements; it does not give (2) or the subsequent two-sided identity for them.
 
 There is also a precise separated-upper statement without adding any general joint lookup error. Against arbitrary two source/target factors \(g_E,h_F\) bounded by 1, the original weighted bilinear pairing of the conditional mean equals the original pairing of \(Z\) against the **two unary averages** \(\bar g_\sigma,\bar h_\tau\) with respect to \(w\). This follows by expanding the same product cells. Thus the two-sided separated norm of \(Z-m\) is at most twice that of \(Z\) on this graph. In particular the related exact six-walk upper \(LW/R^{1/3}\) transfers on its same successful frequency without appealing to a larger coupled-table bound.
+
+## 2a. Effective source trace also prices fixed coupled refinements
+
+The source-only conclusion is in fact valid for **arbitrary true coupled refinements** with at most \(J\) labels per base \((\sigma_0,\tau_0)\) cell, where \(\sigma_0,\tau_0\) are the full old raw source and target residues in an actual real \(D\). This argument even works on the original nonproduct cheap graph of the priced diffuse construction without unary colouring. In that case, after its unary target sample but before choosing the old or new phases, discard low-degree sources \(E\) with total actual adjacent target mass \(T_E<T_D/L_*\), where \(T_D\) is the mass of the full unary target list of its real matched score box. Because \(\sum_{D,E}w_E T_D\ll L N U Rw_0^2\) by the original matched bin cap, a large enough extra subpower \(L_*\) makes this unary loss negligible relative to both \(W\) and its live singleton subpopulation. Old regularity and singleton status on the remaining sources are unaffected; rerun the pointwise old witness after this final unary removal, as before. On the Cartesian graph \(T_E=T_D\) identically.
+
+On the genuine weighted edge Hilbert space \(L^2(\omega)\), let \(P_E\) be conditional expectation on the actual source and \(P_{\mathcal B}\) conditional expectation on the fixed refined cells. For \(B\subset(\sigma_0,\tau_0)\), put \(M_B=\sum_B\omega\), \(e_B={\bf1}_B/\sqrt{M_B}\), and \(T_{B,E}=\sum_{F:(E,F)\in B}w_F\); write \(T_{\tau_0}\) for the entire unary target coarse atom's mass. Then
+\[
+  \|P_E e_B\|^2_{L^2(\omega)}
+    =\sum_E \frac{w_E T_{B,E}^2}{T_E M_B}
+    \le L_*\frac{T_{\tau_0}}{T_D}.
+\tag{7}
+\]
+Indeed \(T_{B,E}\le T_{\tau_0}\), \(T_E\ge T_D/L_*\), and \(\sum_E w_E T_{B,E}=M_B\). Summing this over at most \(J\) subcells per base source/target atom and using \(\sum_{\tau_0}T_{\tau_0}/T_D=1\) gives
+\[
+                \|P_E P_{\mathcal B}\|_{\mathrm{HS}}^2
+                     \ll L Np Q^2 J .
+\tag{8}
+\]
+The weight of the actual target parts replaces their sheer number. No equality of target profiles at individual source rows is assumed in (7).
+
+Conditional on the real additive frequencies, the same global exact \(I\)-receiver proves for every deterministic \(u\) on these actual edges
+\[
+ \mathbb E_b |\langle Z,u\rangle_\omega|^2
+     \le L\sum_{(E,F)} \omega(E,F)^2 |u(E,F)|^2
+     \ll Lw_0^2\|u\|^2_{L^2(\omega)} .
+\tag{9}
+\]
+This is a positive semidefinite covariance bound, even when two unrelated cells share an \(I\)-label; no independence of the two sets of residues is used. By (8) and (9),
+\[
+ \left\|\sum_E w_E\left|\sum_F w_F P_{\mathcal B}Z(E,F)\right|\right\|_{L^2_b}
+ \le \sqrt W\left(\mathbb E_b\|P_E P_{\mathcal B}Z\|_{L^2(\omega)}^2\right)^{1/2}
+ \ll \frac{LW}{\sqrt R}\frac{Q\sqrt J}{\sqrt R}.
+\tag{10}
+\]
+Here the inner sum ranges only over the actual neighbors. This is the same source threshold even for the fully coupled before-frequency labels of the earlier empirical proof. Source degree lower and the weight normalization are part of the proof. There is no corresponding reduction of the full two-shore adaptive lookup supremum, and the exact two-sided factorization of the conditional mean above remains a **product/unary-partition** assertion only.
 
 ## 3. Near-sharp converse: one genuine source slot, at a common short extra modulus
 
@@ -82,4 +117,4 @@ where the first step is the actual source Haar second moment and the last uses t
 
 So, under Cartesian screening with the actual raw placement and weights, the empirical source-only boundary is \(R/Q^2\) on both sides up to subpower factors and arbitrarily small fixed slacks: smaller source refinements cannot see the verified residual even with arbitrary unary target information, but a true small residue at **one** fixed source slot, not a full extra root name, almost fully reveals it just above that boundary. This addresses an information threshold of the same sparse lower, not any forced nonprincipal surplus above it.
 
-The [physical regression](https://github.com/Su-long-ai/math/blob/e60fae29f4828e59a9640de908c379caac0e1675/experiments/check_diffuse_cartesian_empirical_source_threshold.mjs) builds 590 true Cartesian matched-\(Qp\) boxes of total 7,110 true edges from 950 actual \(C=220\) rows; all stated cheap comparisons are checked literally. It tests both full target raw residues and entire target identities, true product weights and separated averages, and the singleton-source residual. Removing one actual edge breaks the source identity in 212 tested boxes, showing why a general coupled mask is not a substitute for the unary product construction. The small fixture does not establish the asymptotic prime injectivity or the large-\(B\) rate.
+The [physical regression](https://github.com/Su-long-ai/math/blob/5869b0a0d5555b97b2ee96dcf4e30424bf16e1fc/experiments/check_diffuse_cartesian_empirical_source_threshold.mjs) builds 590 true Cartesian matched-\(Qp\) boxes of total 7,110 true edges from 950 actual \(C=220\) rows; all stated cheap comparisons are checked literally. It tests both full target raw residues and entire target identities, true product weights and separated averages, and the singleton-source residual. Removing one actual edge breaks the source identity in 212 tested boxes, showing why a general coupled mask is not a substitute for the exact product identity. The effective-trace inequality is independently checked on 1,180 coupled-refinement instances, both on the product and after the actual edge deletion. The small fixture does not establish the asymptotic prime injectivity or the large-\(B\) rate.
