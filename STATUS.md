@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [a same-prime joint signal survives subtracting the actual coarse-cell means](https://github.com/Su-long-ai/math/blob/fde383f2c5b5ced6b718b797f5d9dc6a0abe2fb6/checkpoints/original-native-joint-signal-beyond-empirical-coarse-cells.md).** The null may see true C, the score mod Qp and both full raw residues mod Q, and fit every cell after seeing the frequency. A source-only signal remains at W/(L√R) even after its actual conditional mean is removed. A joint six-walk bound on the same selected fully active probe gives LW/R^(1/3), even with separated adaptive gauges on both shores. The measured lower is still at the natural sparse-row size, below this upper. **Main proof OPEN.**
+
+
 **December 7: [the old diffuse upper is now priced on the actual additional-prime graph](https://github.com/Su-long-ai/math/blob/b1543e186c5df147b1c57661ea078a47e5b16686/checkpoints/original-diffuse-secondary-score-atom-and-priced-old-operator.md).** A divisor count inside each old raw atom controls the combined real (raw Q, score mod p) box. Without deleting source-dependent targets, this yields a small-prime mixed upper LW/√Q at the correct new mass W≈T/(Qp) up to subpower; the corresponding old lower is W/(LQ). A difference of two nonprincipal large-prime probes vanishes on numerical zero ports and reaches W/(L√R) on this same stock, but that coupled probe is not covered by the old upper. **Main proof OPEN.**
 
 
