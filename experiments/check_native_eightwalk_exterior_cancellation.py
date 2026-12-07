@@ -118,5 +118,55 @@ for z in (0,1,2,10):
     assert late//late_private==fixed
     assert late_private>1 and exterior(T)%late_private==0
 
-print("PASS: 32 physical roots; two lifted C8s (16 live edges) checked at 59 and 197;"
-      " both mixed curls zero; four exact exterior-growth diagnostics")
+# Every legal independent three-position erasure leaves at most two early
+# matched determinant factors. Check their simultaneous exterior obstruction.
+coeffs=a+b
+early_positions=list(combinations(range(8),2))
+same_forms={coeffs[i]*coeffs[j] for i,j in early_positions}
+late_coeffs={K//v for v in a}
+assert len({a[i]*a[j] for i in range(4) for j in range(i,4)})==10
+assert not any((a[i]*b[j] in late_coeffs) != (i in (j,(j+1)%4))
+               for i in range(4) for j in range(4))
+assert not late_coeffs.intersection(a[i]*a[j] for i,j in combinations(range(4),2))
+assert not late_coeffs.intersection(b[i]*b[j] for i,j in combinations(range(4),2))
+fixed_bad=abs(30*C*p*q*prod(v-c for v in late_coeffs for c in same_forms if v!=c)
+              *prod(coeffs[i]-coeffs[j] for i,j in early_positions))
+assert fixed_bad
+early_patterns=[]
+full_edges=[(i,i+4,1) for i in range(4)]+[((i+1)%4,i+4,-1) for i in range(4)]
+for ixs in combinations(range(8),3):
+    U=set(ixs)
+    if any(i in U and j in U for i,j,_ in full_edges):
+        continue
+    V=set(range(8))-U
+    known=[coeffs[i]*coeffs[j] for i,j,_ in full_edges if i in V and j in V]
+    assert len(known)==2
+    uncovered=late_coeffs-set(known)
+    assert len(uncovered)>=2
+    early_patterns.append((U,V,uncovered))
+assert len(early_patterns)==16
+
+starting_parts={v:(v*T0*T0-4)//remove_support(v*T0*T0-4,fixed_bad) for v in late_coeffs}
+finer_step=modulus*fixed_bad*prod(starting_parts.values())
+for T in (T0,T0+finer_step):
+    shorn={v:remove_support(v*T*T-4,fixed_bad) for v in late_coeffs}
+    assert all(shorn[v]>1 and (v*T*T-4)//shorn[v]==starting_parts[v] for v in late_coeffs)
+    assert all(gcd(shorn[c],shorn[d])==1 for c,d in combinations(late_coeffs,2))
+    for U,V,uncovered in early_patterns:
+        L=[]
+        for u in U:
+            z={sign:coeffs[i]*coeffs[j]*T*T-4
+               for i,j,sign in full_edges if u in (i,j)}
+            assert set(z)=={-1,1}
+            L.append(Fraction(z[1],z[-1]))
+        Q=prod(Fraction((coeffs[i]*coeffs[j]*T*T-4)**(-s),1)
+                 if s<0 else Fraction(1,coeffs[i]*coeffs[j]*T*T-4)
+                 for i,j,s in full_edges if i in V and j in V)
+        assert prod(L)==Q
+        G=gcd(prod(abs(z.numerator) for z in L),prod(z.denominator for z in L))
+        early=abs(30*C*p*q*prod((coeffs[i]*coeffs[j]*T*T-4)*(coeffs[i]-coeffs[j])*T
+                                for i,j in combinations(sorted(V),2)))
+        assert remove_support(G,early) % prod(shorn[v] for v in uncovered) == 0
+print("PASS: 32 physical roots; both mixed curls zero at 59 and 197;"
+      " all 16 independent erasure placements have two growing exterior factors")
+
