@@ -54,6 +54,40 @@ The principal term uses precisely the actual mass after the paid exact deletions
 
 * **Logarithmic prime count up to the log-log factor, and polynomially many syndromes.** Take \(P=(\log n)^{1000}\), \(\theta=1/50\). Choose one global prime \(\ell\in[P^\theta,2P^\theta]\) with \(\gg P/(\ell\log P)\) primes in the bank \(\mathcal P=\{p\in[P,2P]:p\equiv1\bmod\ell\}\). This follows from [Bombieri–Vinogradov](https://doi.org/10.1112/s0025579300005313) at \(P\) and \(2P\) in its prime-counting form: the total main term over these prime moduli is \(\gg P/(\log P)^2\) by the prime number theorem, while the summed absolute error is \(O(P/(\log P)^4)\). Every modulus in question is well below its critical range. With \(B=P^{2\theta}(\log n)^{12}\), \(D_0\ell\log M/P=o(1)\), so (1) holds in this restricted bank. Here \(K\asymp\log n/\log\log n\) and \(\ell>K\). Take \(A\) to be the evaluation matrix (in row convention) of degree-\(<d=\lfloor K/4\rfloor\) polynomials at \(K\) distinct field points. Each nonzero word has at least \(K-d+1\) nonzero coordinates, so \(\eta=3/4\) works. Now \(\ell^d=Q^{1/200+o(1)}\), \(B^K=Q^{0.052+o(1)}\), and both errors in (3) tend to zero by a power (for the second use \(Q^{1+1/200+o(1)}\ll n^\delta\)). There are polynomially many actual syndromes at their natural relative weights. The full-conductor upper here has the genuine fixed-power loss \(O(TQ^{-3/2+0.052+o(1)}+Ln^5)\); it is **not** a subpower match to the Gauss lower for this bank.
 
-[Standalone regression](../experiments/check_growing_inverse_transversal_syndromes.js) checks the shared-transversal requirement, forgotten-layer majority marginals and live-word identities on true integer rows, and exact finite Fourier reconstruction with the high-distance evaluation row space. It does not infer any asymptotic uniformity from small data.
+## 4. Larger numeric syndromes without a common divisor of the local unit-group orders
 
-**Scope.** Both constructions keep one global \(Q\), one genuine old level per octet, and the same positive scalar weights. The second is a lower on the diversity of actual integer codes, not a proof of a global upper on their names. An excess-only arithmetic restriction on this same stock is still missing.
+The preceding exact-character construction requires \(\ell\mid p-1\). One can get much larger projected diversity with the *unrestricted* prime bank, using a bounded Fourier expansion per local coordinate rather than insisting that each frequency is a single local character. Take the all-prime bank with \(P=(\log n)^{1000}\) and \(B=(\log n)^{12}\) in §1. It still gives \(K\asymp\log n/\log\log n\). Let \(J\) be the largest power of two \(\le P^{2/5}\). At each selected \(p\) break the cyclic discrete log of the same integer \(N\) or \(\mathcal A\) into the \(J\) consecutive bins
+\[
+             \left\lfloor Jx/(p-1)\right\rfloor,\qquad
+                   0\le x<p-1,\quad x=\log_{g_p}N .
+\]
+Label these bins bijectively by the elements of \(\mathbf F_J\) in any one fixed order. This is a coarse observation of the literal integer, not a field quotient of \(\mathbf F_p^\times\). Apply a Reed–Solomon evaluation matrix over \(\mathbf F_J\), of dimension \(d=\lfloor 2K/5\rfloor\) and length \(K\), to the vector of bin labels. The evaluation points exist since \(J>K\). Then **every** one of the \(J^d=Q^{4/25+o(1)}\) projected syndromes has weight \((1+o(1))\mathsf W/J^d\), again unchanged by arbitrary preassigned crossed-unary unit shifts. The Fourier modes in this variant are weighted sums of different literal conductors, not individual full-conductor modes.
+
+Here is the elementary local norm needed for the proof. Put \(s_0=p-1\) and normalize Fourier on \(\mathbf Z/s_0\mathbf Z\) with \(1/s_0\). For any nonzero additive Walsh mode \(c\in\mathbf F_J\), its pullback \(F_c(x)=(-1)^{\operatorname{Tr}(c\,\mathrm{bin}(x))}\) is bounded by 1, has
+\[
+ |\widehat F_c(0)|\le J/s_0,\qquad
+      \sum_a|\widehat F_c(a)|\ll \sqrt{J}\log^2(2p). \tag{4}
+\]
+The first bound uses balance over the \(J\) field labels and lengths differing by at most one. For the second, Parseval bounds the range \(|a|\le J\) by \(O(\sqrt J)\). The circular discrete derivative of \(F_c\) is supported at the \(J\) nearly equally spaced bin breakpoints \(b_j=\lceil j s_0/J\rceil\bmod s_0\), with coefficients \(|u_j|\le2\). On a dyadic integer frequency band \(U\le |a|<2U\) with \(J\le U\) and \(|a|\le s_0/2\), division by \(s_0(1-e(-a/s_0))\) costs \(O(U^{-1})\). The squared sum of the derivative's unnormalized coefficients obeys
+\[
+ \sum_{U\le a<2U}\left|\sum_j u_j e(a b_j/s_0)\right|^2
+       \ll (U+J\log(2J))\sum_j |u_j|^2 .
+\]
+Indeed the geometric-sum Gram matrix has diagonal \(O(U)\), and off-diagonal entries bounded by the minimum of \(O(U)\) and \(O(\| (b_i-b_j)/s_0\|^{-1})\); the latter sum in any row is \(O(J\log(2J))\) by circular spacing. Cauchy then bounds the band Fourier \(\ell^1\) by \(O(\sqrt{J\log(2J)})\), sufficient for (4). No assumptions on the order of the \(J\) labels in the cyclic intervals are used.
+
+For a nonzero syndrome frequency, its evaluation word has at least \(3K/5\) nonzero entries. At an active entry the contribution in the character expansion, when applying (2), is bounded by
+\[
+        |\widehat F_c(0)|+
+             p^{-1/2}\sum_{a\ne0}|\widehat F_c(a)|
+             \ll P^{-3/10+o(1)} .
+\]
+Inactive entries contribute exactly 1. This uses the conductor weight for **each** term from (2), including the principal factor at a local active entry, whose coefficient is not declared zero. The main spectral error after Fourier projection, relative to \(\mathsf W/J^d\), is therefore
+\[
+       \ll J^d B^K\exp(O(q_0))\,Q^{-9/50+o(1)}
+          \le Q^{-0.008+o(1)}.
+\]
+The separate paid repeat/zero error in (2) must be multiplied by the expansion \(\ell^1\)-norm **without** conductor savings, bounded by \(Q^{1/5+o(1)}\), and by \(J^d\). After division by \(\mathsf W\) it is \(O(n^{-\delta+o(1)}Q^{1+1/5+4/25})=o(1)\). The entirely principal syndrome term is the *actual* weight \(\mathsf W\). This proves the simultaneous assertion. The same construction with \(P=\exp((\log\log n)^2)\) retains the sharp full-conductor upper and lower of §3 and removes the \(Q^{0.012+o(1)}\) loss in this projected estimate, at the stated slightly smaller number of primes.
+
+[Standalone regression](../experiments/check_growing_inverse_transversal_syndromes.js) checks the shared-transversal requirement, forgotten-layer majority marginals and live-word identities on true integer rows, and exact finite Fourier reconstruction with the high-distance evaluation row space, including the coarse-log Fourier variant. It does not infer any asymptotic uniformity from small data.
+
+**Scope.** Both constructions keep one global \(Q\), one genuine old level per octet, and the same positive scalar weights. The diversity statements are lower bounds on the variety of actual integer codes, not a proof of a global upper on their names. An excess-only arithmetic restriction on this same stock is still missing.
