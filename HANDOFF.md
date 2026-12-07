@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+[b1c8b921: above-self private old cycles on real shared target heads](checkpoints/original-head-bucket-private-rainbow-old-cycles.md). At every fixed cycle length 2k, genuine head buckets and the old winner force 11k distinct actual roots with k prescribed shared heads, all 2k assigned large primes different and no backtracking. Every such old-positive witness vanishes under the new native additive average. Not a large-prime nonself lower or an uncompressed original cycle.
+
+
 [81d172d8 companion](https://github.com/Su-long-ai/math/blob/81d172d8c343776d0b47d929c6e92e5701f212e1/notes/support-pooled-original-two-indices-gcd.md) + [9e5f7cf4 terminal trace](checkpoints/original-two-common-integer-native-terminal-high-trace.md): the native additive H′ and canonical Mellin I with the **two unchanged ordinary integer indices** now simultaneously give a full pooled sparse-scale lower after a bounded old joint retune, a high-order nonprincipal test on true retained prime components, and a near-sparse-scale separated upper at any fixed moment. With the unchanged old winning mode the lower is W/(LQ²√U). Still physical diagonal, not positive E₈ closure.
 
 
