@@ -98,3 +98,42 @@ is a degree-two nonconstant polynomial in the bounded choice \(b\). A sufficient
 Reconstruct the walks by \(t_{i+1}-t_i=D_i^- -D_i^+\), \(s_i=t_i-D_i^+\), and \(t_1\equiv\rho\bmod p\). Adjacent and nonadjacent same-shore differences are nonzero for a bounded menu of choices \(w\asymp K\), apart from the fixed \(b\)-conditions \(d+K-c,c-1-d,1-K-d\ne0\). The first two exclude at most one \(b\) each; the last is nonzero for large \(p\). The only privacy coincidences still possible concern raw slots of **different** linear coefficients in \(t_1\); each forbids at most one value of \(t_1\). Take \(t_1\) among boundedly many progression values of size \(O(pK)\), starting at a large enough fixed multiple of \(pK+|r_0|\), to make all \(32\) distinct positive physical roots. The lag is nonzero as before. Thus at every sufficiently large \(p\) (including inert ones) there is a simple physical 8-walk deleted by the joint test but not the Mellin test. Here \(|r_0|=O(pK)\), \(|x|=O(K)\), \(M=O(p^{3/2})\), and \(p/\sqrt M\to\infty\). This proves a strict effect well inside the mixed coefficient range rather than a lone numerical example, but not a power saving for any unrestricted population. In particular the early signed-alias caveat above still applies.
 
 [Extended exact regression](https://github.com/Su-long-ai/math/blob/5ce757292a156715680dd437fcaf40f2d9f7ab9f/experiments/check_support_native_joint_high_walk_mahler.js) checks the growing construction through the prime \(10{,}000{,}000{,}019\), as well as all earlier samples.
+
+## 7. An explicit strict walk survives the global early signed alphabet transversal
+
+The signed-alias limitation of the affine examples is not a formal obstruction to existence on the fully raw-injective chart. There is an explicit **finite, high-height** example at the same inert prime \(p=233\), using rational movement that preserves each of the eight actual projective gap directions exactly, followed by one common allowed scale. Unlike sections 3 and 6 this construction is **not** at super-square-root height. It is a finite nonidentity witness for the two original observables after the alias cut, not a diffuse mass construction or a counterexample to any claimed population norm.
+
+Start with the strict \((t,s)\) rows of section 3. For each actual fixed rational \(z=j/r\) keep the genuine level \(C=-126\) and let its lower gap \(\lambda\) and two midpoints \(m,n\) vary on
+\[
+       F(\lambda,m,n)=\lambda(3z m^2-3n^2+a\lambda^2)=C,
+             \qquad a=(z^3-1)/4,\qquad j=z\lambda .
+\]
+Holding \(\lambda\ne0\) fixed, a rational second point on the midpoint conic is obtained from \(n'=n+c(m'-m)\):
+\[
+               m'-m=-2(zm-cn)/(z-c^2).
+\]
+At the new point, use the actual tangent direction \(V=(1,k,v)\), \(v=-(F_\lambda+kF_m)/F_n\). Then \(F(P+qV)-C=q^2(A+Bq)\), with
+\[
+ A=\lambda(3zk^2-3v^2)+6(zmk-nv)+3a\lambda,\qquad
+ B=3zk^2-3v^2+a.
+\]
+The third point has \(q=-A/B\). These two operations preserve the exact algebraic conditions, not merely their reductions.
+
+At \(p=233\), the four source rows of section 3 begin at the same \((\lambda,m,n)=(4,4,-1)\bmod p\) and the targets at \((4,-4,1)\). The two residues \((c,k)\) can respectively be taken as
+\[
+ (185,11),(206,105),(200,152),(110,209);
+ \qquad
+ (157,219),(143,82),(100,107),(111,1).
+\]
+The two rational formulas, in the original cyclic order, give the finite raw states
+\[
+\begin{array}{rrrr}
+138&22&193&192\\21&61&72&225\\36&111&9&92\\127&200&76&163\\ \hline
+69&24&58&148\\208&115&32&218\\124&185&135&13\\168&88&227&154
+\end{array}\pmod{233}.
+\]
+Every row still has the prescribed \(C=-126,G=-98\bmod p\). The \(32\) residues are nonzero and distinct up to sign; both harmonic denominators, both canonical labels and the fixed-gap derivative criterion of section 1 are units on **all 16 cross edges**. The formula denominators of both rational steps are units at these selected residue inputs.
+
+Choose real rational representatives of the same \((c,k)\) residues with common denominator \(10^a\) per parameter for a large fixed exponent. First choose \(c\) arbitrarily close to the real tangent value \(zm/n\) so the conic move is small. At the starting real midpoint, \(A\), as a quadratic in \(k\) after tangent substitution, has two distinct real roots and at least one with \(B\ne0\); the numerical choice of this root in the [exact rational regression](https://github.com/Su-long-ai/math/blob/7d647af0c63d5d7fd94de54a342bd4dfcd5ac83e/experiments/check_support_native_alias_free_strict_joint_walk.py) is followed by exact rational tests on the perturbed output. Choose \(k\) close to such a root. Real proximity and the desired congruences are compatible by rounding the numerator on its fixed progression. The regression obtains deviations \(<1/10\), the exact real level condition, exact prescribed finite residues, the exact product equality, and a nonzero rational \(H'\) circulation before scaling. In particular the last test is exact, not an inference from the decimal method of choosing a rational direction.
+
+The exact canonical product equality also follows without computation: \(P(E,F)=r_Er_F(z_Ez_F-1)\), so the closed ratio is unchanged when all actual \(z\)'s remain fixed. Common scaling by the lcm of the rational denominators is \(p\)-unit and carries the actual level and score differences by its cube, \(H'\) by its cube, and \(I\) by its ninth power. It preserves the actual signed-residue alphabet gate as well as positivity and all real/nonzero conditions. The verified integer output has \(1256\) decimal digits in its largest root; the script reconstructs it deterministically without dumping raw integers. This is genuinely different from an abstract finite-field countermodel, but the large height is intentional scope: no comparable construction at the main critical \(M\asymp n^2\) is asserted.
