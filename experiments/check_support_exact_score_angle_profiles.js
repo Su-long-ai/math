@@ -45,6 +45,22 @@ for(let d=1;d<=10;d++)for(let n=0;n<=d;n++) {
  if(y.filter(x=>x===mi).length>1){A.equal(3*n,d);ties++;}
 }
 A.ok(ties>0&&poles>0);
+// Both interior Newton slopes 1/2 and 2/3 occur, while neither endpoint does.
+// Interpolate the constant-in-lambda term through the two actual rows.
+const L=E.k**5n*F.k**5n;
+const evalConst=j=>-(j.G*j.s*j.s*j.k**3n+j.G**3n*j.s**5n);
+const V1=evalConst(E)*F.k**5n,V2=evalConst(F)*E.k**5n;
+const m0=V1-V2,n0=q*V2-m0*F.G;
+A.notEqual(n0,0n);
+for (const j of rows) {
+ A.equal((m0*j.G+n0)*j.k**5n + q*L*(j.G*j.s*j.s*j.k**3n+j.G**3n*j.s**5n),0n);
+}
+const more=[[0,5],[1,3],[3,0]], observed=new Set();
+for(let d=1;d<=12;d++)for(let n=0;n<=d;n++) {
+ const y=more.map(([a,b])=>a*d+b*n),mi=Math.min(...y);
+ if(y.filter(x=>x===mi).length>1)observed.add(String(n/d));
+}
+A.deepEqual([...observed].sort(),[String(1/2),String(2/3)].sort());
 console.log(JSON.stringify({trueExactLevel:Number(E.C),actualPrivateRoots:8,cubicPowerProfile:both,componentHeadChecks:component,
- nonBinomialOneSlope:nonBinomial,onePoleTruePoints:2,twoPoleTruePoints:2,finiteTwoPoleParameterChecks:poles,
+ nonBinomialOneSlope:nonBinomial,onePoleTruePoints:2,twoPoleTruePoints:2,finiteTwoPoleParameterChecks:poles,multipleInteriorSlopes:["1/2","2/3"],
  numericalPerturbationIsNotNativeBank:true}));
