@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**December 7: [the old diffuse upper is now priced on the actual additional-prime graph](https://github.com/Su-long-ai/math/blob/b1543e186c5df147b1c57661ea078a47e5b16686/checkpoints/original-diffuse-secondary-score-atom-and-priced-old-operator.md).** A divisor count inside each old raw atom controls the combined real (raw Q, score mod p) box. Without deleting source-dependent targets, this yields a small-prime mixed upper LW/√Q at the correct new mass W≈T/(Qp) up to subpower; the corresponding old lower is W/(LQ). A difference of two nonprincipal large-prime probes vanishes on numerical zero ports and reaches W/(L√R) on this same stock, but that coupled probe is not covered by the old upper. **Main proof OPEN.**
+
+
 **December 7: [the diffuse product and one superlinear prime now coexist on the same original octets](https://github.com/Su-long-ai/math/blob/351ff58e7034e24eeb352f39f4fd0f456abf4433/checkpoints/original-diffuse-common-small-large-native-stars.md).** All three lag differences of a genuine twelve-distinct-root star are divisible by the same Qp. A fully nonprincipal old-Q test has positive correlation above its exact self contribution there. Switching on a nonprincipal large-p test on the very same original octets beats the completed local null, but its deep-character average square is exactly the sparse self contribution. The large-p off-diagonal surplus is **not** proved: the two statements cannot simply be multiplied. **Main proof OPEN.**
 
 
