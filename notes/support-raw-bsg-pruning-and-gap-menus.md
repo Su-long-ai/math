@@ -70,3 +70,29 @@ For any fixed signed pattern on the four *other* physical slots, a prescribed cu
 * A fixed menu \(\mathcal D\) of at most \(n_*^{1/3+\eta/2}\) actual ordinary gaps has at most \(O(n_*^{5/3-\eta/4})\) actual chords by \(\sum_{d\in\mathcal D}r(d)\le(|\mathcal D|E_{\rm raw})^{1/2}\). Keep only nonzero cubic chord scores, and let \(U_{\mathcal D}\) be the corresponding positive chord exponential sum. Its fourth moment is \(O(L m_{\mathcal D}^3)\): fixing three actual chords gives a prescribed cubic score for the fourth and the latter is nonzero on this sum. Pairing \(U_{\mathcal D}\) with the other six original roots and using Hölder gives \(O(L m_{\mathcal D}^{3/4}T_f(A_*)^{3/4})\). This is power-small relative to the actual residual excess. The zero-score chord slots have their usual \(O(Ln_*^5)\) absolute payment.
 
 These are charged for true ordinary integer relations prior to any replacement by residue coordinates. The proof does not supply short global gap menus, does not apply BSG to the cubic-score alphabet, and does not control adaptive menus chosen separately for every score/prime or every exposed prefix.
+
+## 4. Six genuine slots and a root-scale native extension
+
+On three disjoint physical pairs form scalar ordinary statistics
+\[
+             d_i=\alpha_i x_i+\beta_i y_i,\qquad
+  \alpha_i,\beta_i\ne0,\quad i=1,2,3 .
+\]
+The coefficients may be rational (clearing denominators), and signed copies are allowed. For the \(i\)-th distribution \(r_i\) we have \(\|r_i\|_1=O(n_*^2)\) and \(\|r_i\|_2^2\le O(E_{\rm raw}(A_*^\pm))\). The latter follows by writing a collision as equality of the two scaled differences and applying Cauchy; scaling by a nonzero coefficient preserves the squared norm of each difference distribution. Interpolation gives \(\|r_i\|_{3/2}\ll n_*^{5/3-\eta/3}\).
+
+Let \(\mathcal R\) be any fixed relation of the three scalar statistics such that any two determine at most \(D\) possibilities for the third. This need not be a linear or group law. Hölder over triples of \(\mathcal R\), distributing the summand into the cube roots of \((r_1r_2)^{3/2},(r_2r_3)^{3/2},(r_3r_1)^{3/2}\), yields
+\[
+ \sum_{\mathcal R}r_1(d_1)r_2(d_2)r_3(d_3)
+ \le D\prod_{i=1}^3\|r_i\|_{3/2}\ll D n_*^{5-\eta}.
+\tag{4}
+\]
+For instance the usual additive equation and the nonzero-axis multiplicative equation satisfy this pair-fibre condition. A polynomial relation may also satisfy it after the genuine exceptional thick fibres have separately been removed. By itself (4) already counts six selected physical roots. If the remaining two octuple slots have opposite original scalar signs, their prescribed true cubic difference is nonzero on the private score-injective stock and has \(O(L)\) completions. Thus a fixed six-slot relation as above costs \(O(LD n_*^{5-\eta})\) full actual scalar octuples. Do not use this estimate with the same two free slots when their exact prescribed subtotal can be zero with \(O(n_*)\) lifts. A preset collection of relations with total pair-fibre complexity \(\sum D\le n_*^{\eta'}\), \(\eta'<\eta\), still has power saving below the fifth power.
+
+There is also a native version of these prescribed menu payments at a **large** prime bank. For \(P\asymp n_*^{1+\nu}\) with fixed \(\nu>0\), write \(E_{\rm raw}^{(p)}\) for the ordinary squared difference count modulo \(p\) with actual physical multiplicities. Averaging \(p\in[P,2P]\) yields
+\[
+ \frac1{\#\mathcal P}\sum_{p\in\mathcal P}E_{\rm raw}^{(p)}(A_*^\pm)
+ \ll n_*^{3-\eta} + n_*^4\log M/P .
+\]
+Exact raw equality contributes the first term. Every other difference of differences has polynomial height and can attach only \(O(1+\log M/\log P)\) prime divisors, giving the second term. Thus outside an arbitrarily small polynomial fraction of this bank, \(E_{\rm raw}^{(p)}\ll n_*^{3-\min(\eta,\nu)+\epsilon'}\), with arbitrarily small fixed \(\epsilon'>0\). The four-slot and six-slot arguments work over this residue field (or an algebraic extension for coefficients), uniformly over menus chosen from that prime *before* the physical pairs are exposed. Actual roots are still counted, not replaced by distinct residues. In the four-slot case one can use this as a unilateral deletion with weight \(m_C\ll Ln_*^2\), then re-form the original co-bins at the selected old prime. It is not a bound relative to \(T_f(A)/p\) for an already-fixed coupled pair mask. This native deficit does not follow at the growing small primes \(P\ll n_*\) used in the other signed CRT construction.
+
+The finite check enumerated 160 signed integer alphabets of sizes 6–10 and translated cubics \(\kappa\in\{-31,-3,0,2,18\}\). It verified 20,032 exact ordinary-subtotal Fourier coefficients against their zero coefficient and 160 designated-root Hölder deletion comparisons on the full positive octuples. This tests the exact support and loss identities, not the BSG theorem or the existence of an excess.
