@@ -35,7 +35,7 @@ If \(S\) is not parallel to \(k\), the two \(k_i\) are distinct. If \(r=0\), \(C
 \[
                k+r,\qquad pk-2rS+l,\qquad dk-lS+h_0+(r/e)b/k ,
 \]
-where \(h_0\) incorporates the fixed \(\kappa\) shift. Its discriminant is regular at the two nonrational lower infinities because the quadratic roots have common finite \(t_i\) and difference \(O(v)\); at the rational infinity use \(k=O(v^2), S\asymp v^{-1}\) and the equation for \(b/k\). The value there is \(l^2-4rh_0-4rb/e\). There are no affine poles since \(b\ne0\), so this is the constant-on-chord nonconstant affine discriminant \(\Delta\). The lower map in the filled product is
+where \(h_0\) incorporates the fixed \(\kappa\) shift. Its discriminant is regular at the two nonrational lower infinities because the quadratic roots have common finite \(t_i\) and difference \(O(v)\); at the rational infinity use \(k=O(v^2), S\asymp v^{-1}\) and the equation for \(b/k\). The value there is \(l^2-4rh_0-4rb/e-4r^2\kappa/e\). There are no affine poles since \(b\ne0\), so this is the constant-on-chord nonconstant affine discriminant \(\Delta\). The lower map in the filled product is
 \[
         R_1=-\frac{kS}{k+r}+\frac{-pk-l\pm\sqrt{\Delta}}{2(k+r)}
 \]
