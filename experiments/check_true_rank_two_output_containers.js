@@ -26,3 +26,15 @@ let smallS=12,smallT=20,gg=gcd(smallS,smallT);if(smallS/gg>8*B||smallT/gg>32*K||
 deg++;packs++;
 }}
 if(!packs||!triples||!off2||integral!==triples)throw Error('vacuous');console.log(JSON.stringify({trueDisjointRankTwoOctets:packs,strongProperContainers:proper,actualNoncollinearTripleCertificates:triples,collinearTriples:collinear,verifiedTwoOutlierCuts:off2,coarseCongruenceAndInterval:integral,improperIntegerWidthTests:deg}));
+// Net refinement: disjoint translates of P covering all tested local origins by 2P.
+let netTests=0,maxOverlap=0,cong=0;
+for(let K=3;K<=6;K++)for(let B=1;B<=3;B++){const s=31,H=1235;
+const box=(a,b)=>{let set=new Set;for(let i=-a*K;i<=a*K;i++)for(let j=-b*B;j<=b*B;j++)set.add(s*i+H*j);return set};
+let p=box(1,1),e=box(5,3),pu=box(6,6),o=new Set,net=[];if(p.size!==(2*K+1)*(2*B+1))throw Error('nonproper small net');
+for (const t of e){if([...p].some(x=>o.has(t+x)))continue;net.push(t);for(const x of p)o.add(t+x)}
+if(![...e].every(t=>[...p].some(x=>o.has(t+x)))||net.length*p.size>pu.size)throw Error('net overlap/cover');
+maxOverlap=Math.max(maxOverlap,net.length);netTests++;
+for(let s=1;s<=32;s++)for(let r=1;r<=6*B;r++)for(let v=0;v<=r;v++){let a=[];for(let h=0;h<s;h++)if((h-H)*r%s===0&&(h-H)*v%s===0)a.push(h);
+if(a.length!==gcd(gcd(v,r),s))throw Error('joint tame-free residue kernel');cong++}
+}
+console.log(JSON.stringify({netTests,maxOverlap,jointCongruenceKernels:cong}));
