@@ -1,0 +1,58 @@
+# The actual signed moment plane: full-source adaptive integer price and genuinely late native curves
+
+**Unrestricted scalar cubic eighth moment OPEN.** The physical target row is \((a,b;c,d)\) with four different true roots and exact
+\[
+ t=f(a)+f(b)-f(c)-f(d)\ne0,\quad s=a+b-c-d,\quad q=a^2+b^2-c^2-d^2 .
+\]
+Use the fixed integral centered odd cubic \(f(x)=x^3+\kappa x\); the usual fixed rational affine change of raw coordinates clears denominators and gives the same result for a general fixed cubic. The change is invertible on the first two signed raw moments since constants cancel and both transformations are triangular. On the original crossed convention the exact score is \(C=t\) and the plane coordinates are \(s=j-r,\ q=j(x+y)-r(u+v)\). These are genuine integer functions of one complete physical four-root row, not extra tags supplied by the opposite row.
+
+1. A bounded-degree **arbitrary algebraic curve** in \((s,q)\) contains at most \(Ln\) true target rows at given \(t\). The curve can be chosen separately after each whole opposite row is exposed, yielding \(Ln^5\) on original octets, with nonnegative weights at most one.
+2. Even after reading **one target head in addition to the entire source** (five true roots), one can prescribe a different affine line or a different graph \(q=P(s)\) of degree at most two at every prefix. All these exact hits still cost \(Ln^5\).
+3. On the true diffuse prime bank, in each old box and at each **actually assigned prime**, independently fit any modular plane curve of degree at most \(D\) *after seeing the whole stock*. For fixed \(D\), a power-saving fraction of the original mass is hit, despite no common characteristic-zero equation or early coefficient list being supplied. A small power-sized number of curves per box/prime is permitted in (4) below. This does not include an independent late fit for each individual source or each separate \(G\bmod p\) microcell.
+
+Here \(L=M^{o_D(1)}\) can change at fixed \(D\). The first statement was also derived independently with the same real factor identities in the [initial implicit-curve proof](https://github.com/Su-long-ai/math/blob/d8183ccaf0f99c713288ebfc00d43b484938ec5d/notes/support-original-raw-moment-curve-resultant-price.md); the [graph calculation and actual regression](https://github.com/Su-long-ai/math/blob/467d217059c8363543a1cf1ae6fc58280bb4784f/notes/support-original-raw-moment-curve-resultant-price.md) are credited to the true-score transfer lane. We give the proof for its exact scopes and new late native-prime application.
+
+### Integer arithmetic, before projection or a named prime
+
+Fix the true head \(a\), write \(h=s-a=b-c-d,\ D_a=s^2-2as+q\). Direct expansion gives
+\[
+ D_a=2(b-c)(b-d)\ne0,\qquad
+ 2[t-f(a)-f(h)]=3(c+d)D_a,                                      \tag{1}
+\]
+and, before fixing any head,
+\[
+ 3q^2+s^4+4\kappa s^2-4ts=12(a-c)(a-d)(b-c)(b-d)\ne0.          \tag{2}
+\]
+The second identity can also be read from Newton's identities: for \(s\ne0\) a zero supplies rational \(R,L_0=(q/s\pm s)/2\) with first three power differences matching the whole target. The triples \((a,b,L_0)\) and \((c,d,R)\) would then have identical multisets, impossible. At \(s=q=0\) the original two pairs already have the same first and second moments. Thus no true private row lies on a component of the critical quartic (2).
+
+For any supplied bounded-degree real polynomial zero set containing the desired actual moment points, replace its nonzero equation by a nonzero rational polynomial \(P(s,q)\) of the same degree and polynomial height: take the nullspace of the bounded monomial evaluation matrix on these *actual integer points*, normalizing by independent integer minors. This replacement is for an exact upper only and does not assume a small input presentation. Clear denominators, then remove all common factors with the quartic by (2); the bounded-degree remaining factors have polynomial height. If no nonconstant part remains there are no hits.
+
+Take the resultant in \(s\) of \(P(s,2as-s^2)\) and \(2[t-f(a)-f(s-a)]\). If they have a common algebraic zero, then \(s\ne0\) since \(t\ne0\). The corresponding \(q=2as-s^2\) lies on the critical quartic and on \(P=0\). These curves now have no common component, so there are only \(O_D(1)\) such points. Each reads the exceptional head \(a=(q+s^2)/(2s)\). Include any head making the substituted polynomial identically zero (then its whole parabola is a component). For each exceptional actual \(a\), choose one true \(b\) in at most \(n\) ways; a nonresonant fixed \(f(c)+f(d)\) has \(L\) completions by the signed binary divisor bound. In the possibly resonant case \(f(c)+f(d)=0\) there are at most three such \(b\)'s and \(O(n)\) completions. Thus all exceptional heads cost \(Ln\) without a sign assumption on the remaining raw slots.
+
+At any good head, \(D_a\) divides the first polynomial's value at the actual \(s\) because \(P(s,q)=0\) and \(q=2as-s^2+D_a\). It divides the second by (1). Their resultant is a fixed nonzero polynomial-height integer, so \(D_a\) takes only \(L\) values, **before guessing \(s\)**. Each actual nonzero \(D_a\) alone gives \(L\) possible remaining triples: factor \(D_a/2=UV\) with \(U=b-c,\ V=b-d\). Then \(b=U+V-h,\ c=V-h,\ d=U-h\), and (1) is a nonconstant cubic in \(h\) with known \(U,V,a,t\). It gives at most three roots. This also deals with an apparent exceptional curve for which \(D_a\) is a known constant. The \(n\) choices of \(a\) prove assertion 1. Zero levels and nonprivate octets are kept in their prior \(Ln^5\) global exceptional ledger.
+
+### Allowing a fifth real root before choosing the forecast
+
+For all but \(L\) possible true \(a\) at fixed \(t\ne0\), the cubic \(t-f(a)-f(s-a)\) is irreducible over \(\mathbb Q\). A rational root yields \(f(a)+f(h)=t\) for rational \(h\) of bounded denominator, integral in the monic integral normalization. The factor \((a+h)(a^2-ah+h^2+\kappa)=t\) has nonzero fixed right hand side, hence only \(L\) choices for \(a,h\), including bounded fixed denominator adjustments. Pay these \(L\) heads by the same \(Ln\) per-head bound without fixing any forecast, for a net \(Ln\).
+
+At each other head allow a completely new rational equation keyed by the five prior roots. If its nonzero specialization \(P(s,2as-s^2)\) has degree at most two, it is automatically coprime to that irreducible cubic, uniformly in the chosen coefficients. For an affine line, bounded-height rationalization uses two actual points (or one vertical line if insufficient). For a quadratic-or-lower graph, three distinct actual \(s\)'s interpolate its rational coefficients at polynomial height; if fewer occur, use at most two vertical lines. Thus all these forecasts yield \(L\) completions per \(a\) by the previous resultant. An identically zero specialization of a quadratic graph is the actual \(D_a=0\) parabola and has no private hits. This proves assertion 2. An arbitrary full-degree curve allowed to depend on \(a\) could intentionally contain the three conjugate boundary points; the unrestricted-degree five-prefix conclusion is not asserted.
+
+### Arbitrary late modular curves, at the same actual assigned prime
+
+On the [original assigned bank](original-pooled-wholly-shallow-literal-sidon-bank.md) each old box \(B=(C,G\bmod Q)\) contains at most \(2U\) true rows per shore, with weights \(\asymp w_0\le O(1)\). There are \(N\) such boxes; \(W\gg NU^2 w_0^2/L\gg T/(LQ)\), \(P=U/R\ge n^{1+c}\), \(U\ge n^{1+\delta/2}\), and a named native \(p\asymp P\) gives at most \(LR\) incident actual partners of a fixed row. Let \(m={D+2\choose2}\), the number of monomials through degree \(D\ge1\). For each box/shore and \(p\) independently choose any nonzero polynomial over \(\mathbb F_p\) of degree at most \(D\), even the optimizer after all labels and edges are known. Let \(k_p\) count the *actual rows of that entire old shore box* on its modular zero set. If the integer evaluation vectors of fewer than \(m\) chosen rows do not yet have full rank, choose a nonzero bounded-degree rational equation annihilating their span. By assertion 1 it can cover only \(Ln\) true rows of the box, uniformly in the span and the exact \(C\). Therefore at least \((k_p-Ln)_+^m\) ordered tuples of \(m\) modular hits have a nonzero **integer** evaluation determinant. Every such determinant is polynomial height for fixed \(D\), and has at most \(L\) prime divisors. All the evaluations at the chosen \(p\) annihilate the same nonzero modular coefficient vector, so that true determinant must be divisible by \(p\), even though different primes chose unrelated curves. There are at most \((2U)^m\) input tuples. Hence
+\[
+       \sum_p(k_p-Ln)_+^m\ll L U^m,\qquad
+       \sum_p k_p\ll L(Pn+U P^{1-1/m}).                         \tag{3}
+\]
+The constants hidden in the threshold \(Ln\) come from the actual integer receiver. We did not use the cardinality of the polynomial coefficient space over the finite field.
+
+Multiply (3) by the actual \(LR\) partner cap and the dyadic weights; sum the \(N\) boxes and both shores. With up to \(J\) independently fitted curves per box, per shore and per \(p\), this yields
+\[
+     \boxed{\quad W_{\rm late\ hit}/W
+                  \ll L J\{\, n/U+P^{-1/m}\,\}.\quad}           \tag{4}
+\]
+Take \(J\) subpower, or a fixed power strictly below both displayed power savings. Removing all such hits from the original graph costs \(o(W/(LQ))\) for sufficiently small old exponent, so the **same old signed winner** still has its original-order lower. This avoids even prime-dependent conics, cubics, etc. of any *fixed* degree on the genuine paired moment plane. It is not a post hoc restriction to independently selected primes or a large-sieve upper only on completed field points.
+
+**Separate one-head adaptive but pre-prime version.** Let the equation instead be predeclared by \(C\), its old box and one actual opposite raw head \(x\), with \(J\) options per such tag. Exact hits cost \(LJ n^5\) by assertion 1 with the full opposite row visible. For nonexact hits, fix the true target and guess \(x\) in at most \(O(n)\) ways. Each polynomial-height nonzero evaluation supplies \(L\) prime divisors. For each such actual \(p\) and head there are \(L\) opposite partners: the native \(G\bmod p,C\) and signed score-injective dictionary determine its binary mate, and the complementary exact nonzero score has only divisor-many pairs (the [genuine one-head receiver](original-head-bucket-private-rainbow-old-cycles.md)). Therefore nonexact hits cost \(LW Jn/U\). This allows a subpower family of curves selected by a real opposite head **before** the native prime. The determinant version (4) allows later coefficients after the prime but not a new list for each opposite head. Neither permits both dependencies simultaneously for free.
+
+[Finite native check](../experiments/check_actual_native_late_moment_plane_curves.js): 222 true rows at \(C=250\), 1,104 singly assigned disjoint edges with \(13p\) dividing the same nonzero lag, 180 occupied old-box/prime combinations. Independently fitted late lines hit 269 genuine edges; 221 nonzero integer determinants had verified divisibility at their own \(p\), alongside 3,104 truly collinear triples which cannot be charged this way. Eighteen nonexact before-prime one-head tests were checked on the same assignments. This is finite arithmetic validation, not a proof of excess. The remaining central issue is still a positive global count or a genuinely above-self mixed native signal; no theorem here forces the excess to fit one of these excluded curves.
