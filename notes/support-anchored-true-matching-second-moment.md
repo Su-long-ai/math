@@ -65,4 +65,33 @@ For reference, in the pure case a supplied plane cubic through the affine origin
 
 There is no assertion on general two-parameter adaptive affine planes, arbitrary higher-degree positive-genus carriers, or on a matching alternate signed lower. The global scalar theorem remains open.
 
-[Regression](../experiments/check_anchored_true_matching_second_moment.js) checks the exact score second moment and all original outer weights on actual signed integer data with fixed slopes and moving intercepts, in both pure and nonpure examples.
+
+## 4. Full parallel affine plane families (even with no rational infinity)
+
+There is a stronger second-moment bound for **any one fixed direction** of the actual three-coordinate plane. Let \(\mathbf a=(a_1,a_2,a_3)\in\mathbb Q^3-\{0\}\); scaling by a common denominator does not change directions or the attained fibres. Set \(N_{K,d}(\mathbf a)\) to be the number of true signed triples of score \(K\) and exact plane intercept \(\mathbf a\cdot\mathbf z=d\). Uniformly in this direction,
+\[
+                    \sum_{K,d}N_{K,d}(\mathbf a)^2\ll Ln^3. \tag{4}
+\]
+If all \(a_i\ne0\) are cleared to integers, write \(S_A(\alpha,\beta)=\sum_{z\in A}e(\alpha f(z)+\beta z)\). Parseval on the two exact integer equations gives
+\[
+  \sum_{K,d}N_{K,d}(\mathbf a)^2
+    =\int_{\mathbb T^2}\prod_{i=1}^3|S_A(\alpha,a_i\beta)|^2\,d\alpha\,d\beta
+    \le \int_{\mathbb T^2}|S_A(\alpha,\beta)|^6\,d\alpha\,d\beta .
+\]
+Here replacing a true signed copy of \(A\) by the positive \(A\) conjugates that factor but does not change its squared magnitude (both \(f\) and the raw slot are odd); Hölder and each nonzero multiplication \(a_i\) preserve Haar. The last integral has the elementary \(Ln^3\) bound: for positive triples with fixed ordinary sum \(s\) and exact cubic score \(K\), the product of the three positive pairwise sums is \((f(s)-K)/3\ne0\), and its signed factors read the triple. There are \(n^3\) original triples. No complete-interval analytic estimate is being asserted for an arbitrary sparse \(A\).
+
+If exactly one coefficient is zero, use the fixed matching lines \(a_i y+a_j u=d\) on the other two signed slots. Their nonconstant-score fibres obey (1)–(2) with bounded constants. The only possible constant-score line is the real cancellation line \(u=-y\); its exact score is zero, and its contribution to the sum of squares in (4) is at most \(O(nr_d^2)\le O(n^3)\). If two coefficients are zero, the remaining singleton is fixed for each intercept. Summing over it reduces (4) to \(n\) times the squared binary signed-score count. The nonzero binary scores have \(L\) lifts and the zero score \(O(n)\) lifts, so that count is \(O(Ln^2)\). This proves (4) for all nonzero directions, including its actual aliases.
+
+The direction palette \(\mathcal D_x\), of size \(D_x\), may be chosen **arbitrarily for each actual head \(x\)**, but before the exact level \(C\) of that head is known. The intercepts and selection of a \(J\)-menu of planes from this palette are unconstrained at each \(C,x\). Define
+\[
+ U_{x,K}=\Big(\sum_{\mathbf a\in\mathcal D_x,\ d}
+                       N_{K,d}(\mathbf a)^2\Big)^{1/2}.
+\]
+The same label Cauchy and Minkowski as in §1, now using (4) separately for every head, give
+\[
+                I\ll L\sqrt J\,n^{3/2}\sqrt T
+                                   \sum_{x\in A_x}\sqrt{D_x}.       \tag{5}
+\]
+In particular \(D_x\le D\) gives \(I\ll L\sqrt{JD}\,n^{5/2}\sqrt T\). This includes a different parallel plane family for every physical head, and completely arbitrary exact intercepts. It handles no-rational-infinity shapes, e.g. the *whole* affine family \(z_3=z_1+2z_2+d\) under the stated menu/weight convention, not just the homogeneous norm slice of §3. The anchored interpolation currently allows both the intercept and the direction palette to depend on \(C\); (5) does not silently interchange that order.
+
+[Regression](../experiments/check_anchored_true_matching_second_moment.js) checks the exact score second moment and all original outer weights on actual signed integer data with fixed slopes and moving intercepts (including three nonzero coefficients and no-rational-infinity directions), in both pure and nonpure examples.
