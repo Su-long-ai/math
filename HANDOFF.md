@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**December 7: [actual shallow mixed fourth trace reaches diagonal scale, with a same-mode calibration](https://github.com/Su-long-ai/math/blob/6ec5ac7707c4719955c54776ea8eab1f09260ef0/checkpoints/original-native-shallow-relative-pole-and-fourth-moment.md).** At the very prime dividing the physical score lag, ordinary (no higher digits) additive and multiplicative orthogonality force one radial shore; a pole on its real score chart prices the last vertex, giving O(m³) for all rectangles in every m-box. After blind unary target sampling, one shallow nonprincipal probe has a W/(L√R) source lower and LW/R^(1/4) separated upper, preserving the old witness. The lower is at sampling-noise size, not an excess-specific contradiction. **OPEN.**
+
+
 **December 7: [uniform fibres of the full literal shallow mixed phase](https://github.com/Su-long-ai/math/blob/1642bdb0d716a0694c4c12a43508aaf6ee38e299/checkpoints/original-literal-mixed-uniform-two-way-fibres.md).** Not just its numerator: at the same genuine prime the actual pair (H′,I) with I nonzero and one physical source leaves at most 180 targets, for *all* values of H′. In reverse it leaves at most 90 sources. A forced pole on every component rules out hidden exceptional curves; no high digit, shifted scalar or second prime is required. The output pair itself still costs an unpriced name; this is not the unrestricted eighth-moment bound. **OPEN.**
 
 
