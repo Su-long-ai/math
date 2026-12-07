@@ -36,7 +36,7 @@ This isogeny forces the cube twist of \(C\) to split over \(L'\). Indeed identif
 
 ## 3. Original integer weights and all pure low-degree genus-three types
 
-For a fixed rational class write \(C=\lambda u^3\) with fixed cube-free integer \(\lambda\ne0\). Since \(C\) is an integer, \(u\) is an integer: any prime in a reduced denominator of \(u\) would give valuation of \(C\) negative even after the cube-free factor. Expose the three **actual physical roots** \(x,y,z\). Then
+For a fixed rational class write \(C=\lambda u^3\) with fixed **positive** cube-free integer \(\lambda\); take the sign of \(C\) in \(u\), since \(-1\) is a rational cube. Since \(C\) is an integer, \(u\) is an integer: any prime in a reduced denominator of \(u\) would give valuation of \(C\) negative even after the cube-free factor. Expose the three **actual physical roots** \(x,y,z\). Then
 \[
                          w^3-\lambda u^3=z^3-(x^3-y^3)
 \]
