@@ -34,3 +34,35 @@ for(const p of [23,53,113,251,503]){
  assert.ok(D/p**(8*b)>.5&&D/p**(8*b)<10);assert.ok(S/p**5>=.5&&S/p**5<20);++spikes;
 }
 console.log('periodic old lag cold envelope PASS:',cells,'actual scored residue cells;',windows,'old lag windows;',spikes,'weighted spike local checks.');
+
+const z0=()=>[0,0], zadd=(a,b)=>[a[0]+b[0],a[1]+b[1]], zconj=a=>[a[0],-a[1]];
+const zmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const zsq=a=>a[0]**2+a[1]**2, ze=x=>[Math.cos(2*Math.PI*x),Math.sin(2*Math.PI*x)];
+function zcirc(a,b){const L=a.length, r=Array.from({length:L},z0);for(let x=0;x<L;++x)for(let y=0;y<L;++y){let i=(x+y)%L;r[i]=zadd(r[i],zmul(a[x],b[y]));}return r;}
+let folded=0;
+for(const [V,Q,m] of [[25,5,5],[25,5,25],[55,5,55],[125,5,25],[125,25,125]]){
+ const W=Array.from({length:2*V+17},(_,i)=>[i+1, ((i*i+11*i+9)%27+1)/27]).filter(([x])=>gcd(x,V)===1);
+ const L=V/Q, J=m/Q;
+ const H=(b)=>{const A=Array.from({length:Q},z0);for(const [x,w] of W){
+   const r=x%Q;A[r]=zadd(A[r],zmul([w,0],ze(b*x**3)));
+  }return A.reduce((t,z)=>t+zsq(z),0);};
+ const counts=new Int32Array(V),cold=new Float64Array(Q);
+ for(const [x,w] of W){++counts[x%V];cold[x%Q]+=w**1.6;}
+ const s=cold.reduce((a,b)=>a+b,0),B=Q*Math.max(...cold)/s,N=Math.max(...counts);
+ for(let z=1;z<=4;++z){
+  const beta=z/(17*V), B0=Array.from({length:L},z0);let major=0;
+  for(let r=0;r<Q;++r){
+    const A=Array.from({length:L},z0);
+    for(const [x,w] of W)if(x%Q===r){const d=mod((x**3-r**3)/Q,L);A[d]=zadd(A[d],zmul([w,0],ze(beta*x**3)));}
+    const B1=zcirc(A,Array.from({length:L},(_,j)=>zconj(A[mod(-j,L)])));
+    for(let j=0;j<L;++j)B0[j]=zadd(B0[j],B1[j]);
+  }
+  const U=zcirc(B0,B0);
+  for(let h=0;h<L;h+=J)major+=zsq(U[h]);
+  let exact=0, cache=Array.from({length:V},(_,a)=>H(beta+a/V)**2);
+  for(let a=0;a<V;++a)for(let j=0;j<m;++j)exact+=cache[a]*cache[mod(a+j*(V/m),V)]/(V*m);
+  assert.ok(Math.abs(major-exact)<=1e-7*Math.max(1,major,exact));
+  assert.ok(major<=L*L/J*(B/Q)*N**3*s**5+1e-7*Math.max(major,1));++folded;
+ }
+}
+console.log('nonperiodic true folded-profile identities PASS:',folded,'checks.');
