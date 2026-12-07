@@ -1,0 +1,41 @@
+# Nonpure native genus three: the common-polar-degree branch is paid
+
+The concentrated alternative in the [same-surface checkpoint](https://github.com/Su-long-ai/math/blob/ec90339e69cbdc183582e8a2f87092c7f5a1c5bd/checkpoints/original-same-surface-multihead-and-genus-three-gate.md) keeps actual unilateral four-root rows, weighted by the original opposite mass \(m_C\), on bounded-degree rational surfaces \(S\subset V_C\). This note pays one further genuine subcase. It does **not** pay all genus three or supply a diffuse signed lower.
+
+Fix a physical native pairing, \(f(x)=x^3+\kappa x\) with \(\kappa\ne0\), and scores \(a,b=a-C\) with \(C\ne0\). Work on a rational geometrically integral carrier where both nonconstant chord maps are dominant and the generic native curve after Stein factorization has smooth projective genus three. Use its arithmetic Stein field \(F_0\subset\mathbb Q(S)\). The two true chord curves \(E_a,E_b\) are geometrically nonisogenous: their sets of finite places of potentially multiplicative reduction, i.e. poles of their \(j\)-invariants, are different translates after extending \(\overline{\mathbb Q}(a)\) to the Stein field. We use precisely the nonpure arithmetic in the [genus-two completion](https://github.com/Su-long-ai/math/blob/3ffce33a8d2612684077f4b013a9280f3bfbc46c/notes/original-all-native-genus-two-surfaces-odd-glue.md), but not its genus-two product-polarization conclusion.
+
+## 1. Polarization and torsion
+
+Let \(X/F_0\) be that genus-three curve, \(J=J_X\) with principal polarization \(\lambda\), and \(B_1,B_2\subset J\) the two elliptic images of pullback from \(E_a,E_b\). They are orthogonal since they are geometrically nonisogenous. Let \(B_3\) be the connected polar complement of \(B_1+B_2\), an elliptic curve over \(F_0\); it is not assumed nonisogenous to either old factor. With the canonical elliptic principal polarizations, write \(\lambda|_{B_i}=[m_i]\). Each \(m_i\ge2\): a degree-one elliptic polarization restriction would split the principally polarized smooth Jacobian. The first two \(m_i\) are bounded by the degrees of the corresponding maps \(X\to E_a,E_b\) (pullback factors through \(B_i\), and those degrees equal \(m_i\) times the degree of the induced elliptic isogeny).
+
+The addition isogeny \(\phi:\prod B_i\to J\) pulls back \(\lambda\) to the product polarization with factors \([m_i]\). Consequently \(K=\ker\phi\subset\prod B_i[m_i]\) is isotropic and has order \(m_1m_2m_3\). It has no nonzero point supported on one factor, by the embeddings \(B_i\subset J\). Over \(\overline{F_0}\), the points of \(K\) supported on two factors \(i,j\) are precisely \((P,-P)\) for \(P\in B_i\cap B_j\).
+
+Fix a prime \(\ell\) and \(a_i=v_\ell(m_i)\). If \(B_1\cap B_2\) and \(B_1\cap B_3\) both have trivial \(\ell\)-torsion, each of the projections \(K_\ell\to B_2[\ell^{a_2}]\), \(K_\ell\to B_3[\ell^{a_3}]\) is injective. A nontrivial kernel would have an element of order \(\ell\) supported on the complementary two coordinates. Multiplying their cardinality bounds gives
+\[
+ \ell^{2(a_1+a_2+a_3)}=|K_\ell|^2
+ \ \le\ \ell^{2a_2+2a_3}.
+\]
+Thus \(a_1=0\). Interchanging 1 and 2 gives the other version.
+
+## 2. Paid original subcases
+
+A nontrivial \(B_1\cap B_2[\ell]\) (notation here: \((B_1\cap B_2)[\ell]\)) gives either a common \(F_0\)-rational cyclic line on the two old factors, or their whole shared two-dimensional \(\ell\)-torsion. These are exactly the arithmetic hypotheses in the cited genus-two proof, regardless of ambient genus. For clarity, after removing multiplication factors the isogenies \(B_i\to E_a,E_b\) may be made cyclic: a finite elliptic kernel with invariant factors \(d\mid e\) contains the entire \(B_i[d]\), and quotienting through \([d]\) leaves a cyclic group. If a resulting degree is divisible by \(\ell\), the corresponding dual cyclic kernel gives an \(\ell\)-line on the actual \(E_a\) or \(E_b\). Otherwise the relevant torsion data transport unchanged.
+
+* For odd \(\ell\), an \(F_0\)-rational \(\ell\)-line on **one** old factor suffices, by the [fixed nonpure chord isogeny calculation](https://github.com/Su-long-ai/math/blob/0256da7b81ba45850e6aa5ec6f7c78686cd4e221/notes/support-nonpure-chord-rational-isogeny-modular-genus.md). With full shared torsion and neither cyclic degree divisible by \(\ell\), use the actual two-score Tate restriction in the genus-two proof.
+* For \(\ell=2\), use a rational line on **both** old factors, or full old factor \(2\)-module equality when both cyclic isogenies are odd, just as in that proof. One isolated rational \(2\)-line does not give the required count.
+
+Now suppose \(\ell\mid\gcd(m_1,m_2)\), and that the direct old intersection has no \(\ell\)-torsion. Section 1 forces both \((B_1\cap B_3)[\ell]\) and \((B_2\cap B_3)[\ell]\) to be nonzero. They are disjoint subspaces of the two-dimensional space \(B_3[\ell]\), since a common point would belong to the direct old intersection. Hence **both** are Galois-stable lines. They give the same old arithmetic as above, including at 2. In particular the entire common-prime branch is paid, not just the branch with a direct old intersection.
+
+The old torsion specialization and payment remain on the same actual rows. The smooth Stein locus and good old elliptic loci allow specialization at a rational lifted row: extending a generic subgroup/isomorphism section in a finite étale scheme over a normal base does not require the value of the Stein function to be named. Bounded-degree bad subcurves and the finitely many bad exact scores are removed as in the cited native proof. At fixed \(C\), the two rational \(2\)-line scores satisfy a fixed nonzero cubic difference, and the full-\(2\) case uses the discriminant quartic; the odd case uses the fixed modular curve or the two-score Tate restriction. These give \(M^{o(1)}\) possibilities up to the same uniform bounds as there. Answering a given pair of nonzero scores by their two actual cubic chords incurs only the original divisor ambiguity. In particular the same loose \(nM^{o(1)}\) cap per selected bounded-degree surface is valid. With \(J_0=n^{3b_0+o(1)}\) surfaces per true \(C\) as in the checkpoint, we still charge at most \(M^{o(1)}J_0n^5=o(T/k)\), not a product with a second score/prime stock. This sentence uses the checkpoint's bounded-degree carriers and degree-dependent constants; it is not a uniform assertion for arbitrary growing-degree covers.
+
+## 3. What genuinely remains at genus three
+
+After this deletion the ordinary old polar degrees \(m_1,m_2\) are coprime and the old embedded elliptics have trivial intersection. If \(\ell\mid m_i,\ i\in\{1,2\}\), the \(\ell\)-part of \(K\) lies in the product of factors \(i\) and 3 and injects into each. Its exact order \(\ell^{a_i+a_3}\) forces \(a_i=a_3\), so it is the graph of an anti-isomorphism of the **full** \(\ell^{a_i}\) torsion modules (with respect to the local product pairings). An extra prime only in \(m_3\) would give a nonzero coordinate-supported kernel, which is impossible. Therefore
+\[
+ m_3=m_1m_2,\qquad
+ B_3[m_1]\simeq B_1[m_1],\qquad
+ B_3[m_2]\simeq B_2[m_2].
+\]
+The two displayed isomorphisms live at coprime levels. One cannot conclude the two old factors share any line or common torsion from them.
+
+This residual really is permitted by the *polarized module algebra* in §1. Take moduli \(2,3,6\), standard alternating Weil forms in the three rank-two modules, and the subgroup \((P,Q,3P+2Q)\), with \(P\in(\mathbb Z/2)^2,\ Q\in(\mathbb Z/3)^2\). At the prime 2 the third form contributes \(3/2\) times the determinant, at 3 it contributes \(2/3\) times the determinant; each cancels its original factor modulo \(\mathbb Z\), and the mixed terms are integral. The subgroup has order \(36\), is maximal isotropic, projects injectively away from each single coordinate, and has trivial kernel upon projecting to coordinate 3. Thus there is no numerical polarization contradiction and no old-old overlap. This is not an example of a high-mass original cubic surface. A genuinely new estimate is needed for the coprime-level simultaneous realization by the complementary elliptic, or for the additional native pairings on the same physical carrier.
