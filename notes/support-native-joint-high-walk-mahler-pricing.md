@@ -51,7 +51,7 @@ in the displayed cyclic order, with \(t=(18641,19107,18874,17010)\) and \(s=(186
 
 [BigInt verification](https://github.com/Su-long-ai/math/blob/61b12529db9e85a7463ea36c540d7161f15b31ed/experiments/check_support_native_joint_high_walk_mahler.js) exhausts \(65{,}536\) actual eight-walks each in short and wider bins, with eight fully simple joint collisions in each; it verifies the strict inert-prime test and four larger-height private counterfixtures independently from the raw definitions of both ports.
 
-Either diagnostic can be embedded inside a larger root alphabet by adding unrelated roots, but a single weight-selected affine block does not certify the main diffuse many-cell supply or contribute a fixed-power excess.
+Either diagnostic can be embedded inside a larger root alphabet by adding unrelated roots. In these two affine banks each same physical slot on a shore has one fixed signed residue, so the actual early global signed-residue-transversal cut of the [two-scale diffuse supplier](https://github.com/Su-long-ai/math/blob/351ff58e7034e24eeb352f39f4fd0f456abf4433/checkpoints/original-diffuse-common-small-large-native-stars.md) can delete this sample. The roots are distinct as integers, not as one signed residue alphabet. Thus the fixtures neither refute a stronger result on that fully screened diffuse population nor give it an excess or the required stock of many old raw cells.
 
 ## 4. All repeated physical eight-walks cost the RMS trace count on the general chart
 
@@ -71,3 +71,30 @@ For any actual determinant \(P(E,F)=\det((j,r),(\ell,k))\), fix original \(p\), 
 Then \(P=\det(E_0,F_0)a_Ed_F(1-p^2 X_EY_F)\), and exact multiplicative closed walks cancel the displayed unary factors. On a subroster where every reduced \(X,Y\) has height at most \(B\), assume \(p^2>2^{h+1}B^{2h}\). At any multiplicative collision, clear the one denominator per vertex in both products and compare powers of \(p^2\); all integer coefficients have magnitude less than \(p^2\). This forces polynomial identity and equality of the multisets of \(X_iY_i\) and \(X_{i+1}Y_i\). Nonzero inputs with matching \(\pi\) give the same rank \(h-1\) system in multiplicative variables. A nonzero integer minor reads the powers of the missing variables once \(h+1\) are exposed, leaving at most \(2^{h-1}\) signed rationals. Each physical direction still has the true \(L\) fibre. Zero \(X\) or \(Y\) is only one physical direction on its shore; remove its at most \(L\) rows/columns and pay their squared Hilbert–Schmidt norm \(\le2Lm\), then use the Schatten triangle inequality. The exact \(2h\)-th trace on this subroster is \(L_hm^{h+1}\) at every fixed \(h\), even with arbitrary bounded fixed masks and optional joint additive Haar.
 
 No low-height projective condition, extra multiplicative inequality, or signed surplus is inferred on unrestricted native sparse boxes. The local empirical lift remains useful on those boxes, but these scoped receivers do not close their fully simple higher-walk population.
+
+## 6. Strict mixed deletion persists on every sufficiently large prime far inside the cutoff
+
+The pure-cubic affine geometry works in the same way at a residue \((t,s)\equiv(\rho,-\rho)\bmod p\). All of the preceding identities are about the literal physical labels and remain unchanged. At this residue \(D=10,L=6\rho\) in section 1's midpoint convention, and the exact fixed-gap derivative of \(H'\) becomes
+\[
+                \frac3{25}(444\rho^4-1375\rho^2-1625).
+\]
+Consequently only finitely many residue values of \(\rho\) obstruct joint differential liveness, the numerical unit ports, the four gap and midpoint units, or the designated cross-shore same-coefficient signed-slot privacy (for which it suffices to avoid \(2\rho\in\{0,\pm1,\pm8\}\)). All these cuts concern the designated chart, *not* a global signed-residue-injective stock.
+
+Given any sufficiently large prime \(p\), put \(K=\lfloor\sqrt p\rfloor\) and write \(p=Kq+h\), \(0\le h<K\). Choose a bounded integer knob \(b\) and set \(d=q-K+1+b,\ c=Kb+1-h\). Consider the triples
+\[
+                   a=(d,0,c),\qquad a'=(d+K,1-K,c-1).
+\]
+They have the same sum, and
+\[
+ e_2(a)-e_2(a')=p,\qquad
+ e_3(a)-e_3(a')=(K-1)(d+K)(c-1).
+\]
+Set \(r_0=-\{e_3(a)-e_3(a')\}\). Their actual displacement triples \(r_0+p a_i\) and \(r_0+p a'_i\) then have the same product as well as the same sum: the product difference is \(r_0p^2\Delta e_2+p^3\Delta e_3=0\). The sum is \(3r_0\bmod p\). Moreover
+\[
+ r_0\equiv -K(K-1)(d+K)(d+K-1)\pmod p
+\]
+is a degree-two nonconstant polynomial in the bounded choice \(b\). A sufficiently large fixed menu of \(b\)'s avoids \(r_0=0\) and every finite residue cut from the preceding paragraph with \(\rho=r_0/2\bmod p\). The two triple cube sums differ, since their actual \(\Delta e_2\) is \(p^3\ne0\), while common actual \(e_1\) is a unit and \(e_3\) is equal. Append one common fourth displacement and order the \(x\)-lists as \((d,0,c,w)\) and \((1-K,w,d+K,c-1)\). If \(r_0\) is odd replace it by \(r_0-p\) and add \(1\) to every \(x\); this preserves each actual \(D\) and allows a true integer \(\rho=r_0/2\).
+
+Reconstruct the walks by \(t_{i+1}-t_i=D_i^- -D_i^+\), \(s_i=t_i-D_i^+\), and \(t_1\equiv\rho\bmod p\). Adjacent and nonadjacent same-shore differences are nonzero for a bounded menu of choices \(w\asymp K\), apart from the fixed \(b\)-conditions \(d+K-c,c-1-d,1-K-d\ne0\). The first two exclude at most one \(b\) each; the last is nonzero for large \(p\). The only privacy coincidences still possible concern raw slots of **different** linear coefficients in \(t_1\); each forbids at most one value of \(t_1\). Take \(t_1\) among boundedly many progression values of size \(O(pK)\), starting at a large enough fixed multiple of \(pK+|r_0|\), to make all \(32\) distinct positive physical roots. The lag is nonzero as before. Thus at every sufficiently large \(p\) (including inert ones) there is a simple physical 8-walk deleted by the joint test but not the Mellin test. Here \(|r_0|=O(pK)\), \(|x|=O(K)\), \(M=O(p^{3/2})\), and \(p/\sqrt M\to\infty\). This proves a strict effect well inside the mixed coefficient range rather than a lone numerical example, but not a power saving for any unrestricted population. In particular the early signed-alias caveat above still applies.
+
+[Extended exact regression](https://github.com/Su-long-ai/math/blob/5ce757292a156715680dd437fcaf40f2d9f7ab9f/experiments/check_support_native_joint_high_walk_mahler.js) checks the growing construction through the prime \(10{,}000{,}000{,}019\), as well as all earlier samples.
