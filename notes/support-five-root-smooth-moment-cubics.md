@@ -56,4 +56,19 @@ At each infinity point different from \(P\) with \(w\)-contact degree \(j\), \(s
 
 Apply [Paredes–Sasyk, Theorem 1.9](https://arxiv.org/pdf/2101.12174#page=3) to the absolutely integral raw affine curve, in the actual \((b,c,d)\) coordinates, to get \(LM^{1/d}\) with the corresponding \(d\). This degree-dependent bound on true raw fibres is uniform in the fitted coefficients. Allowing \(J\) forecasts and summing over the actually exposed head \(a\), then over the original opposite row weights \(\sum_Cm_C\le n^4\), costs \(LJ n^5 M^{1/d}\) when the forecasts have the stated infinity type, besides the paid heads. No new row mass is introduced. In particular the ordinary \(m=0\) case permits loss \(n^{1/6+o(1)}\) at \(M\le n^{2+o(1)}\), not arbitrary small fixed excess.
 
+
+## 3. A subpower exception for an unramified physical cover
+
+If the genuine geometrically integral cover in §1 is unramified, the bound at this five-root prefix is actually \(L\). A true rational lift supplies a rational origin on both curves. The degree-two morphism between genus-one curves is then a \(2\)-isogeny and its kernel is a rational order-two point; the dual isogeny gives rational \(2\)-torsion also on the **plane cubic** \(\Gamma\). We may use \(\Gamma\), not a Weierstrass model of the potentially unwieldy raw affine image. The \(m=1\) case cannot be unramified because of its odd pole above \(P\).
+
+Here are explicit height checks for this use of the plane model. Move a true rational point to \([0:0:1]\), in bounded-height coordinates. Projection from it gives a double cover with a quartic model \(v^2=F_2(1,t)^2-4F_1(1,t)F_3(1,t)\), where \(F_1Z^2+F_2Z+F_3\) is the same transformed cubic. Polynomial-height affine rational coordinates of all actual nonexceptional points give polynomial-height \(t,v\); exceptional finite lines or branch points cost \(L\). Use another actual point off the finite branch/exception set (or there is already nothing to prove) and shift its parameter to \(t=0\), writing
+\[
+       v^2=A t^4+B_1t^3+C_1t^2+D_1t+e^2,\qquad e\in\mathbf Q^\times .
+\]
+Put \(\ell=D_1/(2e)\), \(x=(v+e+\ell t)/t^2\), \(y=2(x^2-A)t-(2\ell x+B_1)\). Direct elimination gives
+\[
+ y^2=(2\ell x+B_1)^2-4(x^2-A)(\ell^2-2ex-C_1).
+\]
+This is a birational Weierstrass model off boundedly many points: recover \(t\) from the linear equation for \(y\) and then \(v\). The leading cubic coefficient is \(8e\ne0\). Scaling to monic and then clearing denominators produces an integral Weierstrass model of polynomial height, and the actual rational images also have polynomial height. Rational \(2\)-torsion survives the choice of rational origin. Apply [Naccarato, Theorem 1.1](https://arxiv.org/pdf/2105.04032#page=2) with a fixed power of \(M\) exceeding its model-height cutoff. There are \(L\) true moment points, and each has \(L\) actual rows by the exact moment fibre. Summing this unramified subbranch with the original weights costs \(LJ n^5\). This is not a small-rank claim for the remaining ramified double covers.
+
 [Exact fixture](../experiments/check_support_five_root_smooth_moment_cubics.py) exhibits the same actual four roots on a smooth rationally defined plane cubic of each of the four infinity types, all with a genuinely common cubic on the parabola. Existence is not an asymptotic lower or a positive supplier.
