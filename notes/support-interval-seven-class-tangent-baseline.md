@@ -46,4 +46,18 @@ Thus the live singular second digit in [the two-line calculation](support-native
 
 The [standalone regression](../experiments/check_support_interval_seven_class_baseline.js) checks all 19,487,171 compatible modulo-\(p^2\) lifts at \(p=11\), giving exactly 14,641 lifts per top difference. It also checks 20,950 actual all-distinct integer interval octets at exact shared scores, including 17,734 live singular charts. The asymptotics are from the proof above, not an extrapolation from that finite test.
 
+## 4. The true old square divisibility does not remove either baseline
+
+In exactly the same original interval stock, additionally mark \(p^2\mid t\) for the **first, original** exact lag \(t=G_1(E)-G_1(F)\). This is the true equation
+\[
+ \tau=(A\alpha-B\beta)s-AD_X\alpha a+BD_Y\beta b=0
+\]
+on differences. It is not a substitute for the alternate mark \(s=0\). The square-divisibility conditional mass is \(W_1=(1+o(1))W_0/p\) on the same true regular type and all-eight-distinct nonzero old lag. Indeed there are \(p^2\) differences in the plane instead of \(p^3\), each with the identical \(p^4\) number of lift classes. The literal interval law and all genuine masks are unchanged.
+
+The four projective lines \(a=0,b=0,s=0,R=0\) inside \(\tau=0\), where \(R=a/\alpha+b/\beta\), are distinct away from finitely many primes. The first three are distinct since all three coefficients of \(\tau\) are nonzero at the rational seed (one can see this modulo \(11\) as well). The fourth is distinct from \(a=0,b=0\) for the same reason. It is distinct from \(s=0\) since equality requires \(AD_X\alpha^2+BD_Y\beta^2=0\), a sum of two nonzero squares for pure cubes at \(p\equiv11\bmod12\).
+
+The live homogeneous singular rational phase \(s^2(\alpha/a+\beta/b)\) has exactly two zero directions on this plane, \(s=0,R=0\). Along each other live direction the phase is a nonzero linear function of its nonzero radial parameter, so its nonprincipal sum is \(-1\). The exact complete total is \(2(p-1)-(p-3)=p+1\). Thus the original weighted signed mass is \(W_0p^{-1}(p^{-1}+p^{-2})+o(W_0p^{-2})\). This is still only the normalized natural \(p^{-1}\) order **after** the true old prime-square mark. Similarly the smooth difference quadratic restricted to this actual plane has rank two for all but finitely many primes: at \(p=11\), \(\tau=0\) is \(b=-3(s+a)\) and its quadratic is \(s^2+sa-3a^2\), nonsingular. The corresponding conditional Gauss absolute value is \(W_0p^{-2}(1+o(1))\). Both statements pay the actual old mark and use the same original weights; there is no independence assumption about the marked prime. In particular neither taking the true next old digit nor restoring it by an original divisor test alone turns these particular higher-digit signals into excess-specific ones.
+
+The regression also checks the complete old plane and the genuine old square-divisibility test on each actual interval octet, with the exact complete singular sum \(p+1\).
+
 **Limit of this comparison.** These are actual fifth-power interval baselines and a small-modulus circle-method calculation, not a statement that arbitrary original excess has the same residue law. In particular the theorem's absolute logarithmic error does not apply to the much larger growing prime bank in the sparse proof. Using the resulting structural signals to force a contradiction still demands a surplus of the *hypothetical excess distribution* relative to a matched field baseline, or a stronger absolute arithmetic upper on that same weighted distribution.
