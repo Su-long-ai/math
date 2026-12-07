@@ -1,0 +1,60 @@
+# Entropy of the same shallow exact curl at four genuine large primes; two early primes read the missing real row
+
+**Main fifth-power proof OPEN.** Unlike the deep-character diagnostic, this is a *positive count on the first residue digit*. All four local residues below come from the **same exact rational rectangle cross-ratio**, not four independently selected scalar tests. On a dense genuine marked graph, its order is almost maximal simultaneously at the four original prime names. Moreover the three actual rows exposed first already supply two of those names. Their two first-digit residues read the remaining physical row up to its true radial multiplicity, even when the product of these primes is smaller than the rational reconstruction height. The first digit at one of the primes alone usually leaves only \(O(M^{o(1)}U/P)\) possible rows. This quantifies the true price: the first residue has almost a full \(\log P\) of uncertainty, not negligible cost.
+
+## Same data and permissible endpoint of the bank
+
+Use the [original superlinear bank](https://github.com/Su-long-ai/math/blob/1b3f6d291712304586fbc116727d6aa583af1a22/checkpoints/original-one-index-pooled-native-primes-and-empirical-null.md) extracted under \(T\ge n^{5+\delta}\), with real folded cardinal dyad \(\asymp U\) per true \(C\), \(T_0\ge T/L\), \(U\ge n^{1+\delta/2-o(1)}\), \(U\le Ln^2\), \(L=M^{o(1)}\). There are \(N\) such levels and vertex weights \(\asymp w_0\) in the dyad. Each genuine retained edge, of density zero or one, has one uniquely attached prime \(p\in[P,2P]\) dividing its original nonzero score difference \(G(E)-G(F)\). At each prime the conditional degree on **either** shore is at most \(R=L U/P\), and total marked weight at least \(T_0/L\). No frequency-dependent mask is used here. The bank can use \(P=U/n^e\) for fixed \(0<e<\delta/8\); alternatively it can use
+\[
+                             P=U/\Lambda,\qquad \Lambda=M^{o(1)}
+\]
+with \(\Lambda\) chosen larger than all fixed divisor/log losses of the unary preparation. Indeed the genuine \(t=0\) and bounded all-orientation defect \(O(LT_0/U)\) is \(o(T_0/P)\) by this choice; signed aliases still cost \(O(Ln/P)\), repeated nonzero-lag edges cost \(O(Ln^5/P)\) in prime average, and \(R=L U/P=o(P)\). These are exactly the sampling inequalities in the linked proof; the extra polynomial room in \(P/n\) is present on either choice. The near-\(U\) endpoint here needs no claim that a *preassigned constant* \(P/U\) works before paying exact-\(G\) repetitions.
+
+Consider the real \(C_4\)'s of the marked graph. With unweighted physical units the total count is \(\gg NU^4/L\) by two Cauchy inequalities and outer Jensen; multiply by \(\asymp w_0^4\) for original vertex weights. At most \(LNU^3n\) cycles have repeated raw roots, including repeated vertices; a fixed root occurs at most \(Ln\) times per true \(C\) by the ordinary binary fibre. At most \(O(NU^3R)\) have a repeated color, by exposing one edge and then requesting a second of its known name. Both are negligible here.
+
+With \(z_i=j_i/r_i\) the two actual source gap slopes and \(t_j=s_j/k_j\) the two reciprocal target slopes, write the one exact integer cross-ratio
+\[
+ \Gamma=\frac{P_{12}P_{21}}{P_{11}P_{22}}
+       =\frac{(z_1-t_2)(z_2-t_1)}{(z_1-t_1)(z_2-t_2)},\qquad P_{ij}=j_i k_j-r_i s_j.
+\]
+Here “integer cross-ratio” means a rational computed from the actual unbounded integer gaps; it need not be an integer. All own-edge determinants are nonzero integers. The exact radial multiplicity at a fixed \(C\) on either shore is at most \(L\) by the [true primitive-gap and two-centre decoder](https://github.com/Su-long-ai/math/blob/1ccf0ef741c91410322bc4cce4344ce2e3e6aaec/notes/support-crossed-hks-separated-power-classes.md), once the globally paid zero-norm rows are removed. Remove exact equal slopes on either same shore (at most \(LNU^3\) cycles).
+
+At all four named primes simultaneously we can require the four raw slopes finite, the two actual same-shore pairs distinct, and **all four** determinants units. To see the off-edge part of this gate, for any specified nonzero gap/parallelism/determinant involving at most two fixed vertices, it has only \(O_{C_0,\delta}(1)\) possible bank prime divisors. If a potentially foreign supplying edge shares one fixed vertex, its new endpoint has at most \(R\) choices after the name is known, and the remaining free vertex has \(O(U)\). If disjoint it has at most \(O(UR)\) choices after the name is known. If the supplying edge is precisely the pair defining the determinant, its own determinant is a unit by construction. Unary denominators are similarly paid or are own-edge gates. The total bad bound per type is \(O(NU^3 R)\). The same argument at most twice per specified pair also ensures no foreign name divides another nonzero true edge lag. It can even retain all sixteen **globally distinct** physical roots as pairwise distinct signed residues at every named prime: own-edge signed injectivity covers both roots of its own two vertices, other nonzero signed sums/differences use the same divisibility ledger. Thus the supporting prime in one entry is not surreptitiously copied to its other entries.
+
+## Single-prime anti-concentration even after revealing a third actual vertex
+
+For a fixed exact \(C\), let \(A_{C,p}(\rho)\) count original possible source rows with projective slope \(\rho\bmod p\) (only primitive or permitted nonzero reductions; omitting a bad reduction decreases the count). Write \(S_{C,p}=\sum_\rho A_{C,p}(\rho)^2\), with the analogous target quantity when needed. Uniformly per such \(C\),
+\[
+          \sum_{p\ {\rm in\ bank}}S_{C,p}\ \le\ L U^2+L\,\#\{p\}\,U \ \ll L U^2.       \tag{1}
+\]
+For different exact directions, a coincident projective slope requires the named \(p\) to divide the nonzero physical two-row determinant, and there are boundedly many such large primes. For the same exact direction there are only \(LU\) pairs. A primitive representative may always be used in this count; when the raw gap denominators are units its reduction agrees with the actual one. This argument does not assume modular injectivity of all \(U\) slopes beforehand.
+
+For concreteness expose \(E_1,F_1,F_2\). Its genuine early names \(p=p(E_1,F_1)\) and \(q=p(E_1,F_2)\) are already read, with \(p\ne q\). On the above chart the unknown \(z_2\mapsto\Gamma\bmod p\) is an **invertible Möbius map**, all its coefficients and poles known from the three exposed vertices; likewise modulo \(q\). At each actual prefix one may therefore supply any set of at most \(J\) residues for \(\Gamma\bmod p\), seeing the three rows and their two early names. It hits at most \(\sqrt{J S_{C,p}}\) possible true last rows, by Cauchy. There are at most \(O(U^2R)\) prefixes with a specified anchor color \(p\). By (1) and \(\sum_p\sqrt{S_{C,p}}\ll L U\sqrt P\), across the original levels
+\[
+          \#\{\text{complete cycles hitting the adaptive lists}\}
+                  \ \le\ L N U^4\sqrt{J/P}.                              \tag{2}
+\]
+A fixed permutation of the roles gives the same result when the third exposed vertex lies on the opposite shore. The estimate is not a statement about lists chosen *after* seeing all four vertices.
+
+For example, let \(J=L P n^{-\eta}\), fixed \(\eta>0\). The elements of \(\mathbb F_p^\times\) of order \(\le p n^{-\eta}\) form such a list: sum \(\varphi(d)\) over the divisors \(d\mid p-1,\ d\le p n^{-\eta}\). Taking the union of the four exceptional events proves that all but a power-small proportion of the original clean cycles satisfy
+\[
+                \operatorname{ord}_{p_{ij}}(\Gamma)>p_{ij} n^{-\eta}
+                              \quad\text{at all four named primes}.         \tag{3}
+\]
+Inverting the exact cross-ratio when changing the anchor does not change order. This is an actual shallow, multi-prime condition on a *single* rational observable. It does not make four independent character choices or force a signed cancellation.
+
+## Two names already known before guessing the missing row
+
+At fixed \(C\), the number of \(p,q\)-specified three-row prefixes as above is only \(O(UR^2)\): reveal the central \(E_1\), then both known-name neighbors. If a different candidate source \(B'\) with a **different exact slope** than the true \(B=E_2\) has the same two observed cross-ratio residues, both primes divide the same nonzero two-row determinant \(j_Br_{B'}-r_B j_{B'}\). This supplies only \(O(1)\) ordered pairs of bank primes per \((B,B')\). The projective Möbius comparison also allows a candidate of infinite slope; it cannot collide with the actual finite slope on this chart. Thus even allowing *all* candidate rows in the original level, not just the ones forming a marked fourth corner, the total number of colliding tuples is
+\[
+                                  \ll N U^3R^2.                            \tag{4}
+\]
+Up to negligible \(L R^2/U\) proportion, the two digit readings therefore determine the true exact slope **within the original roster**, with at most \(L\) physical lifts. This is conditional decoding by elimination from that roster, not rational reconstruction by \(pq>\) height. In particular an arbitrary adaptive list of \(J'\) joint residue pairs chosen after the same three vertices can hit at most \(LNU^3(J'+R^2)\) true cycles. A list of size \(U n^{-\eta}\) cannot cover a fixed share, although the product of residue spaces has size about \(P^2\).
+
+One reading alone is much less expensive than enumerating a complete second residue. For a true fourth row \(B\), write \(m_{C,p}(B)=A_{C,p}([j_B:r_B])\). Summing even over unmarked \(B\)'s gives \(\sum_B m_{C,p}(B)=S_{C,p}\). The \(O(U^2R)\) prefix cap and (1) show that the mean of \(m_{C,p}(B)\) on the actual clean rectangles is \(\le L R\). Thus given one of the two true residues there is a genuine list of original candidate rows of mean size at most \(LR\), and size \(\le LR n^\eta\) except for a power-small fraction. When \(P=U/\Lambda,\ \Lambda=M^{o(1)}\), just one supplied shallow value leaves a subpower effective ambiguity on average. This says nothing about guessing that first value without paying for it.
+
+Equivalently, draw the cycle with its actual positive vertex weights, and condition on the three exposed true rows (including exact \(C\) and hence the two actual names). The optimal top-\(J\) lists are admissible in (2); outside such a list each conditional atom has probability \(\le1/J\). The analogous joint list bound follows from (4). By decreasing arbitrary fixed exponent losses after taking the large-\(n\) limit, the conditional Shannon entropies of the two individual readings are \(\log P+o(\log n)\), and their joint conditional entropy is \(\log U+o(\log n)\) (upper bound by the physical \(2U\) possible last rows). Their conditional mutual information is therefore \(2\log P-\log U+o(\log n)\). These entropies are averages over real prefixes, not assertions that every prefix is typical. The parent dyad's comparable \(w_0^4\) costs only a constant in all probability bounds.
+
+[Exact prefix regression](https://github.com/Su-long-ai/math/blob/888247b2506f3e09152231e945d6b45fe613ede9/experiments/check_original_shallow_rainbow_crt_record.js): on the physical \(C=220\) nonpure example, eight of twenty private rainbow cycles pass every cross-prime unit/slope check. Both original early residues are compared with every one of the 160 possible remaining rows (1,280 exact comparisons); projected collisions are exactly the predicted slope collisions. The finite test is not used to assert the asymptotic order or entropy rates.
+
+**What remains:** this gives a positive full-stock entropy/near-injection theorem for two *already exposed* prime names and even forces nearly maximal shallow order at all four. It does not make the first residue have a short menu; (2) proves that it usually has the opposite property. To price the unrestricted moment requires a new restriction on the actual first-reading/source choices, or a way to count them jointly without adding their entropy.
