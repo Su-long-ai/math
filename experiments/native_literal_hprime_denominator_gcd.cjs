@@ -27,3 +27,30 @@ const flags=[...fixture.roots,a,d,a-d,a+d,j+r,j-r,k+s,k-s,j*k-r*s,A+B,AF+BF,A*A*
 assert.ok(flags.every(z=>z%p!==0n));
 assert.ok([F(X*y)-F(Y*x),F(X*x)-F(Y*y),F(U*v)-F(V*u),F(U*u)-F(V*v)].every(z=>z%p!==0n));
 console.log("PASS growing eight-root integer collision and invisible denominator gcd; native inert p",String(p),"lag",String(fixture.t));
+
+const tA=[14n,9n,12n,7n],tB=[15n,18n,17n,20n],b0=[-263n,-53n,104n,28n],sign=[1n,-1n,-1n,1n];
+const coef=(p,q,k)=>p.reduce((S,t,i)=>S+sign[i]*t**BigInt(3-k)*q[i]**BigInt(k),0n);
+for(let k=0;k<=3;k++)assert.equal(coef(tA,b0,k),coef(tB,b0,k));
+const second=m=>{
+ const line=T=>T.map((t,i)=>t+(b0[i]+30n*t)*m);
+ const [x,X,u,U]=line(tA),[y,Y,v,V]=line(tB);
+ const roots=[x,y,X,Y,u,v,U,V],A=x-X,B=y-Y,AF=u-U,BF=v-V,r=x-u,s=y-v,C=F(x)-F(y)-F(X)+F(Y);
+ const C1=F(u)-F(v)-F(U)+F(V),Cp=F(x)-F(X)-F(u)+F(U),lag=F(x)-F(y)-F(u)+F(v);
+ const dA=A-AF,dB=B-BF,NN=r*s-(X-U)*(Y-V),DD=dA*dB;
+ assert.equal(C,C1);assert.ok(C!==0n&&Cp!==0n&&lag!==0n);
+ assert.equal(new Set(roots).size,8);assert.ok(roots.every(q=>q>0n));
+ assert.equal(dA,-286n*m);assert.equal(dB,-286n*m);assert.equal(NN,128128n*m*m);assert.equal(DD,81796n*m*m);
+ assert.equal(NN*143n,DD*224n);
+ const flags=[...roots,A,B,A+B,A-B,u+X,r,s,x-y,X-Y,u-v,U-V,(x-y)+(X-Y),(x-y)-(X-Y),(u-v)+(U-V),(u-v)-(U-V),C,Cp,lag,143n];
+ if(m>1000n)assert.ok(flags.every(q=>q%m!==0n));
+ return {roots,lag,C,Cp,D:DD,N:NN};
+};
+for(const m of [1n,2n,11n,101n,1009n,1013n,1000003n])second(m);
+const S2=second(1009n),p2=4241n;
+const pp=Number(p2);
+assert.ok(pp>=2&&Array.from({length:Math.floor(Math.sqrt(pp))-1},(_,i)=>i+2).every(j=>pp%j));
+assert.equal(p2%3n,2n);assert.equal(S2.lag%p2,0n);
+const [x2,y2,X2,Y2,u2,v2,U2,V2]=S2.roots,j2=x2-y2,r2=X2-Y2,k2=u2-v2,s2=U2-V2,a2=F(x2)-F(y2),d2=F(X2)-F(Y2),A2=x2-X2,B2=y2-Y2,AF2=u2-U2,BF2=v2-V2;
+assert.equal(new Set([...S2.roots,...S2.roots.map(x=>-x)].map(x=>m0(x,p2))).size,16);
+assert.ok([...S2.roots,a2,d2,a2-d2,a2+d2,j2+r2,j2-r2,k2+s2,k2-s2,j2*k2-r2*s2,A2+B2,AF2+BF2,F(A2)-F(B2),F(AF2)-F(BF2),S2.Cp,S2.D,S2.N,F(X2*y2)-F(Y2*x2),F(X2*x2)-F(Y2*y2),F(U2*v2)-F(V2*u2),F(U2*u2)-F(V2*v2)].every(z=>z%p2!==0n));
+console.log("PASS stronger exact common-gcd growth, ordinary and crossed prefix factors units at growing m; other inert native p",String(p2),"lag",String(S2.lag));
