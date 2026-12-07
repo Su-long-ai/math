@@ -1,0 +1,57 @@
+# Three true heads suffice for the normal raw quintic concentrated price
+
+**Unrestricted scalar eighth moment OPEN.** This treats the supplied geometrically normal type \((3,5)\) raw carrier with **three** actual positive-genus physical heads. It complements the [independent four-head argument](https://github.com/Su-long-ai/math/blob/8b2a0326dd8952a92dc7dee0e5b8d05642d1ce7e/notes/support-normal-quintic-four-head-differentials.md), whose final use of the fourth cubic coordinate is not required below. This works also in the nonpure fixed-cubic case at true critical raw height, without a rational-singularity condition. It does not supply these surfaces, pay arbitrary nonnormal carriers, or close the diffuse branch.
+
+Use the actual \(S=V_C\cap\{Q_5=0\}\subset\mathbb P^4\) in the smooth fixed signed cubic threefold, its Cartier boundary \(H\) on the smooth Fermat cubic \(V_\infty\), and the coordinate Fermat curves \(D_i=(X_i=0)\) on \(V_\infty\). Let \(x_i=X_i/W\) be each selected **physical raw head**, \(k_i\) the degree of its genuine Stein base \(B_i\to\mathbb P^1_{x_i}\), and \(m_i\) its fixed boundary degree loss in units of three. At a generic \(D_i\) present in \(H\), if \(W\) vanishes to multiplicity \(e_i>1\), normality gives \(\operatorname{ord}_{D_i}X_i=1\): in the ambient transverse parameters \(X_i,W\) the special section has order \(e_i\) in \(X_i\), and smoothness at this codimension-one point forces a unit \(W\)-derivative. Thus \(m_i=1\) there; if \(e_i=1\) again \(m_i=1\), and absence gives \(m_i=0\). This uses normality in codimension one, not smoothness at all boundary points.
+
+## 1. The only remaining three head types
+
+Use the actual selected-component divisibility and head exponent of the [integral medium raw head receiver](https://github.com/Su-long-ai/math/blob/f53ccbcbbccfc0676a881d2a5d4010e991b98b28/notes/support-unconditional-medium-raw-head-degree.md) after the usual anchored Picard exceptions: with \(s=5-m_i\) each positive-genus component has degree \(3s/k_i\) and \(k_i\mid s\). If \(k_i=1\) its physical degree is at least twelve and its one-head entire-fibre count is already adequate. If \(k_i\ge2\) the corresponding simultaneous bound on actual rows at this head is \(L M^{1/k_i+k_i/(3s)}\), plus the genuinely paid finite exceptional head values. For \(s=5,k_i=5\) the exponent is \(1/5+1/3\); for \(s=4,k_i=4\) it is \(1/4+1/3\). Both are below \(11/18\), as required for \(n^{1+2/9+o(1)}\) at \(M\le n^{2+o(1)}\). Thus all three selected heads must have
+\[
+                      m_i=1,\quad k_i=2,\quad
+                 \deg(\text{actual head component})=6.     \tag{1}
+\]
+In particular all three true coordinate cubics \(D_i\) are present.
+
+A rational Stein base is either paid by its true multipole denominator norm, or has \(x_i=P_2(t)\) with the actual parameter \(t\) affine-linear in the raw roots (integrality on the normal affine, \(\operatorname{poles}(t)\le H/2\), and Koszul linear sections). The latter quartic-independent relation has raw degree at most two, impossible on a full type \((3,5)\) carrier. An elliptic degree-two base is also impossible: its quadratic coordinate \(\zeta_i\), in a model \(\zeta_i^2=P_i(x_i)\) squarefree of degree three or four, is integral on the normal affine and has poles bounded by \(2H\), hence is an actual raw quadratic section \(T_i\). The nontrivial relation \(T_i^2-P_i(x_i)\) has degree at most four. It cannot hold identically in the ambient \(V_C\), whose actual relative Stein field over \(x_i\) is trivial: the complementary generic ternary affine cubic hypersurface is geometrically integral, as its irreducible leading Fermat cubic cannot factor. Thus it cannot vanish on a genuine raw quintic cut. We are left, over geometric constants, with three true high-genus bases
+\[
+ \zeta_i^2=P_i(x_i),\qquad
+ r_i=\deg P_i\in\{2g_i+1,2g_i+2\},\quad g_i\ge2 .
+\]
+Two physically algebraically dependent distinct heads would already pay \(Ln\) by fixing one, the finite true mate menu and the opposite exact binary completion. Thus assume the two-head maps are all dominant and each genuine wedge below is nonzero.
+
+## 2. Boundary wedges: only two explicit quintic patterns remain
+
+For the unmodified holomorphic differential \(\omega_i=dx_i/\zeta_i\), at a boundary prime of multiplicity \(e\) **other than** \(D_i\), its normal coefficient has order at least \(e(r_i/2-1)-1\) and its tangent coefficient at least \(e(r_i/2-1)\). This follows by differentiating a unit times a pole of order \(e\). At its own \(D_i\) with \(e_i>1\), the same formula holds with \(e_i-1\) since \(\operatorname{ord}X_i=1\). At its own \(D_i\) with \(e_i=1\), the raw ratio is finite and has constant Stein image there: a nonconstant morphism from the actual Fermat elliptic \(D_i\) to a genus-at-least-two base is impossible. Hence its normal coefficient has order \(\ge0\) and its tangent coefficient \(\ge1\). No artificial vanishing of the differential at that finite point is imposed, which would lower the infinity orders elsewhere. Denote by \(\lambda_i\) the corresponding tangential lower bound; the wedge has order at least \(\lambda_i+\lambda_j-1\).
+
+The pulled-back wedge is a regular canonical section in codimension one and extends across the isolated singularities on the normal Gorenstein surface. Here \(K_S=3H\). At any two even bases \(r_i,r_j\ge6\), the wedge is divisible by \(2H\): away from own components the bound is \(4e-1\ge2e\); at a reduced own component it is at least \(1+2-1=2\), and at a multiple own component it is at least \(2(e-1)+2e-1\ge2e\). Its quotient by \(W^2\) is therefore an actual **linear** section, as in the four-head differential argument. At the third selected \(D_k\) this section vanishes to order at least \(2e_k-1\). Its raw linear top must be proportional to \(X_k\) (or zero) since it vanishes on the full nondegenerate plane cubic \(D_k\). If \(e_k>1\) such a nonzero linear section, of the form \(aX_k+bW\), has order at most \(e_k\), by \(\operatorname{ord}_{D_k}X_k=1\). This contradicts \(2e_k-1>e_k\).
+
+If all three \(r_i\) are even, apply this to every pair to obtain \(e_i=1\) on all three selected coordinate curves. There is some residual boundary component because \(H\) has degree fifteen and the three curves have total degree nine. For each pair wedge, its linear quotient also vanishes at the generic residual component (neither own head, so order at least \(2e-1\ge1\)). The top proportional to \(X_k\) must then vanish identically, as the only curve of \(V_\infty\) in that coordinate plane is \(D_k\). Consequently that wedge is a nonzero scalar times \(W^3\). This forces every residual multiplicity \(e=1\), because \(4e-1>3e\) for \(e>1\); and it forces all three \(r_i=6\) by testing the wedge at the third selected component if one \(r_i\ge8\). We are in pattern **E**: all three \(e_i=1\), all \(r_i=6\), with the residual effective quadric section.
+
+If a degree \(r_i\) is odd, integrality of the valuation of \(\zeta_i\) forces every other boundary multiplicity to be even. In particular the other two selected coordinate cubics have multiplicities at least two, and the total degree class is five, so \(H=D_i+2D_j+2D_k\), no residual, and \(e_i=1\). The other two degrees are even, as on their own components the corresponding raw heads have pole order \(2-1=1\). For that pair the wedge divided by \(W^2\) vanishes on all three coordinate cubics: at a doubled own component its order is at least \(2+4-1-4=1\); at the remaining component it is at least \(2+2-1-2=1\). Its linear top is zero and the wedge is again proportional to \(W^3\). If either even degree were at least eight, the wedge on the **other** doubled component would have order \(\ge6+2-1=7>6\), impossible. We are in pattern **O**: \(H=D_i+2D_j+2D_k\) and \(r_j=r_k=6\).
+
+## 3. The actual cubic square identities exclude both patterns
+
+For a degree-six base, its root \(\zeta_i\) has poles \(\le3H\), so is an actual raw cubic \(T_i\) by normality and Koszul. Reducing its squared relation modulo the true cubic \(V_C\) and taking the degree-six top yields, on the genuine Fermat surface,
+\[
+       (U_i-a_i X_i^3)(U_i+a_i X_i^3)=\ell_i Q_\infty,
+       \qquad a_i\ne0,\quad U_i=\operatorname{top}(T_i),     \tag{2}
+\]
+where \(Q_\infty\) cuts \(H\) and \(\ell_i\) is a linear form. We use (2) only at heads of multiplicity \(e_i=1\) or \(2\), and there \(\ell_i\ne0\). To check this point, if the linear top were zero, then \(U_i=\pm a_i X_i^3\) on \(V_\infty\); subtracting a scalar multiple of the genuine cubic from \(T_i\) makes its actual affine expression \(\pm a_i x_i^3+V_i\) with \(\deg V_i\le2\). The affine quintic multiplier is then a nonzero constant (the relation cannot hold on all \(V_C\)), but the degree-five relation top is divisible by \(X_i^3\), so \(e_i\ge3\), contrary to the case used. Thus (2) has two genuine nonzero factors and its ordinary divisor comparison is lawful.
+
+For pattern **E**, at \(D_i\) both left divisors in (2) have the same positive order less than three, since the right order is at most two. Thus each order is one and \(\ell_i\) is proportional to \(X_i\). Write \(U_i=X_i A_i\) as a genuine section, with \(A_i\) quadratic. Dividing the identity by \(X_i^2\) gives that
+\[
+              (A_i-a_i X_i^2)(A_i+a_i X_i^2)
+                 \ \text{is proportional to }\ X_j X_k R_2
+\]
+on \(V_\infty\), where \(R_2\) is the actual degree-two section for \(H-D_i-D_j-D_k\). The coordinate cubics \(D_j,D_k\) cannot be on different quadratic factors. Indeed the difference of a multiple \(X_j L_j\) and a multiple \(X_k L_k\) cannot equal a nonzero \(X_i^2\) as a literal quadratic, and restriction of degree-two raw polynomials to \(V_\infty\) is injective. Thus they fill the same factor, which equals a nonzero multiple of \(X_jX_k\) by divisor equality. The other factor differs by \(2a_iX_i^2\); therefore \(R_2\) lies in the span of \(X_jX_k,X_i^2\) as a literal quadratic. Repeating at \(j\) puts it in the disjoint span of \(X_iX_k,X_j^2\), contradiction.
+
+For pattern **O**, apply (2) at an even doubled head \(j\). Both left cubic factors contain \(D_j\) exactly once (their equal orders below three force \(\ell_j\) not to vanish along \(D_j\)). The other doubled \(D_k\) must lie wholly in one of the two factors since their difference is \(2a_jX_j^3\), a unit at generic \(D_k\). If \(\ell_j\) were proportional to \(X_k\), that factor would have \(D_j+3D_k\), too large for a cubic. Otherwise \(D_j+2D_k\) fills it, so it equals \(\alpha X_jX_k^2\) on \(V_\infty\), \(\alpha\ne0\). Divide the product by \(X_j^2X_k^2\): one obtains the literal quadratic identity
+\[
+           \alpha(\alpha X_k^2\pm2a_jX_j^2)=\ell_j X_i
+\]
+after a harmless constant rescaling. It is impossible since the left side is nonzero and independent of \(X_i\). Both patterns are eliminated.
+
+Thus some actual supplied raw head already gives the \(n^{1+2/9+o(1)}\) count at critical height, or a previously paid rational/binary case has occurred. With \(J\) same-surface carriers supplied per level the paired count is \(LJ n^{5+2/9+o(1)}\) using only the actual opposite multiplicities \(\sum_Cm_C\le n^4\). No weight from a different head roster is substituted.
+
+[Exact order and monomial regression](../experiments/check_support_normal_quintic_three_head_gate.py) checks the valuation gates and the disjoint quadratic factor spans on their literal raw coordinates.
