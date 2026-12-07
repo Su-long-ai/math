@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [an exact global price for source-dependent six-step curl lists](https://github.com/Su-long-ai/math/blob/25810598876bb60e4d6aece26aedf8c4840dde83/checkpoints/original-real-ceva-sixwalk-and-pinned-rational-menu.md).** On the original integer graph, three genuine source/target slope pairs give three planar points; the product-one six-step condition is their collinearity. Real incidence plus positivity at the individually fixed first source pays any marked graph whose six-step ratios have at most J possible values per source, even with different names at each source: W ≲ L n⁴ + L J^(1/6) n^(4/3) T^(2/3). It also sharpens the actual global-character sixth moment. No such short menu is yet forced on the full excess. **OPEN.**
+
+
 **December 7: [a genuinely centered sixteen-root cycle test, without endpoint gauges](https://github.com/Su-long-ai/math/blob/9c434d28717c89da2e56fd64ffaff446d6d7acdd/checkpoints/original-rainbow-sixteen-root-centered-both-signs.md).** After a priced pre-frequency thinning, many actual four-edge cycles have sixteen distinct original roots and four distinct native prime names. With one common integer index their signed cycle sum attains both positive and negative physical square-root signals, while all fixed moments stay at that same scale up to arbitrarily small exponent loss. The result includes the primitive-character cut and uses no repeated edges or row-phase maximization. Neither sign is an excess-specific contradiction. **OPEN.**
 
 
