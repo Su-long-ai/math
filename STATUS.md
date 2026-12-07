@@ -1,5 +1,8 @@
 # STATUS
 
+[95d69b746: One entirely shallow bank, same old winner, shared integer indices](checkpoints/original-pooled-wholly-shallow-literal-sidon-bank.md): on the diffuse branch a single-assignment native bank keeps W ≫ T/(LQ); the original H′ and three true words I,H,B give a one-source-gauge diagonal-scale joint signal on that stock, beating the full ordinary two-score reference. No tame independence, no deep digits, no claim above the physical diagonal or unrestricted n⁵.
+
+
 **December 7: [nonpure genus-three native price on any bounded-degree geometrically integral native generic fibre](https://github.com/Su-long-ai/math/blob/2462de1ce64d56e4a001e26ec91d4d38e0598526/notes/support-sextic-cartier-native-three.md).** A cyclic sextic forced by the final (2,3) gluing has an ordinary primitive Jacobian factor at an explicit good reduction, incompatible with the required supersingular elliptic factor. Bounded-degree constructibility leaves only finitely many exceptional true levels. [The split raw quadric argument](https://github.com/Su-long-ai/math/blob/f990789e704f2c1e8f62833101daecb3c2315c98/notes/support-split-nonpure-raw-quadric.md) also treats the two-component nonpure degree-six case. Arbitrary split carriers and higher genus are not globally cleared; the diffuse branch is separate. **OPEN.**
 
 
