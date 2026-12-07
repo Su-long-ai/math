@@ -94,4 +94,35 @@ The same label Cauchy and Minkowski as in §1, now using (4) separately for ever
 \]
 In particular \(D_x\le D\) gives \(I\ll L\sqrt{JD}\,n^{5/2}\sqrt T\). This includes a different parallel plane family for every physical head, and completely arbitrary exact intercepts. It handles no-rational-infinity shapes, e.g. the *whole* affine family \(z_3=z_1+2z_2+d\) under the stated menu/weight convention, not just the homogeneous norm slice of §3. The anchored interpolation currently allows both the intercept and the direction palette to depend on \(C\); (5) does not silently interchange that order.
 
+
+## 5. Some genuinely late score-dependent directions, with no exact-normal menu
+
+There is also an approximate version, useful when a real chosen direction is only asymptotic to one early direction. Here normalizations and the actual raw scale matter. Restrict for now to true triples all of whose raw absolute values are at most \(R\), and let \(\mathbf b\in\mathbb R^3\) have \(\|\mathbf b\|_\infty=1\). Use any fixed signed copies of an actual palette with \(n_R\) possible absolute raw values in that range. The number of pairs of true triples with a common exact \(K\) and
+\[
+                        |\mathbf b\cdot(\mathbf z-\mathbf z')|\le\varepsilon
+\]
+is \(O(Ln_R^3)\) in either of these ranges:
+1. \(0<\varepsilon\le 1/R\), with no other hypothesis on \(\mathbf b\).
+2. \(0<\varepsilon\le1\) and every nonzero coordinate \(|b_i|\ge\varepsilon\) (some coordinates may be exactly zero).
+
+For all \(|b_i|\ge\varepsilon\), use the triangular nonnegative weight on the interval \(|\beta|\le1/(2\varepsilon)\), normalized to mass one. Its Fourier transform is nonnegative everywhere and bounded below on \(|\mathbf b\cdot(\mathbf z-\mathbf z')|\le\varepsilon\). The real integral equals an upper bound on the count by orthogonality in the **exact** cubic score variable \(\alpha\). Bound that integral by Hölder; on each factor, the change of variable \(\beta b_i\) runs over an interval of length at least one. Cover by unit periods and use the same actual \((f,z)\)-sixth moment as in §4. This proves the bound without any rationality of the vector. In range 1, if any coordinate \(|b_i|<\varepsilon\le1/R\), drop that coordinate, changing the difference by \(O(1)\). For range 2 use the same argument if a coordinate is exactly zero. The two remaining slots include a coefficient of absolute value one. Partition their real linear statistic into unit consecutive bins; each bin contains at most \(O(n_R)\) actual pairs by fixing the other real root first. Only a bounded number of neighboring bins can be paired. For each bin the matching-moment proof still applies: the summed squares with the additional exact binary cubic score are bounded by the full binary-score collision count \(O(Ln_R^2)\); unequal scores cost a divisor-many exact singleton difference, and equal scores cost \(O(n_R)\). Cauchy between neighboring bins then gives \(O(Ln_R^3)\) as asserted.
+
+A distinct useful bound is global over an arbitrary **score window**. For triples of raw maximum in \([R/2,R]\), in a window \(|K-K_0|\le W\) the total number of actual triples is \(O_\kappa(n_R^2(1+W/R^2))\). Select the physical position of a maximal root and choose the other two actual roots; for that maximal signed root the cubic step is \(\gg R^2\) by the fixed derivative (bounded small scales cause no issue). For any one exact \(K\) there are at most \(Ln_R\) true triples by the binary score after a singleton has been chosen, with its zero case separate as usual. Thus the unfiltered squared score count on the window is at most
+\[
+                       O_\kappa(Ln_R^3(1+W/R^2)).                \tag{6}
+\]
+In passing to all dyadic maximum scales, Cauchy between the actual scale lists costs only \(O(\log M)\). Also \(n_R^3/R\ll n^2\) since \(n_R\le\min(n,\lfloor R\rfloor)\).
+
+Here is one concrete late-dependent application. For an actual head \(x\) let its normal function be a nonzero bounded-degree vector polynomial
+\[
+        \mathbf a(K)=\sum_{j=0}^e K^j\mathbf a_j,\qquad \mathbf a_e\ne0.
+\]
+The coefficients can depend arbitrarily on the *actual head*, not on the later \(K\). Write \(B=\max(1,\max_{j<e}\|\mathbf a_j\|_\infty/\|\mathbf a_e\|_\infty)\). After harmless scalar normalization at large \(|K|\), its direction differs from \(\mathbf b=\mathbf a_e/\|\mathbf a_e\|_\infty\) by \(O_e(B/|K|)\). On a collision of its exact intercepts, \(|\mathbf b\cdot\Delta\mathbf z|\ll_e BR/|K|\). Outside \(|K|\ll_e BR^2\), apply range 1 above. Inside use (6). Thus its actual two-tag moment is \(O(L(1+B)n^3)\), with **no bound on absolute coefficient size**, and the same conclusion holds for rational vector functions after clearing a common polynomial scalar. If \(\eta=\min_{i:b_i\ne0}|b_i|\), range 2 improves this to
+\[
+                    O\!\left(L(n^3+(B/\eta)n^2)\right).
+\]
+Indeed use the window \(|K|\ll_e (B/\eta)R\) and the refined \(n_R^3/R\) inequality. If the coefficients are integers bounded by \(H\) after clearing denominators, an independent \(O(L(n^3+Hn^2))\) bound follows from Cauchy's root bound: a late exact collision gives a polynomial equation in \(K\) with coefficients \(\mathbf a_j\cdot\Delta\mathbf z\), each of size \(O(HR)\). Either all are zero (paid by the fixed early linear moment for any nonzero coefficient direction), or \(|K|\ll_e HR\) and (6) applies. Exact roots with \(\mathbf a(K)=0\) do not represent proper planes and may be omitted.
+
+One can even use arbitrary \(C,x\)-adaptive plane normals within raw resolution of early directions. At a dyadic scale \(R\) assign each retained true triple to just one actual hit plane from its \(J\)-menu. Cauchy in these disjoint labels controls its squared mass by \(J\) times the sum of the squares per hit plane. A pair counted in these squares has equal intercept for that plane (and is counted only once), hence lies in a completed approximate equality for any early direction within \(O(R^{-2})\) of its normalized normal; choose the absolute constant to meet range 1. For range 2 the corresponding permissible angular error is \(O(\eta/R)\) with small absolute constant. If the chosen directions form an early palette of \(D_x\) possibilities on head \(x\), sum at most \(D_x\) completed moments. Minkowski over the true heads and Cauchy with \(m_C\) gives (5), with subpower dyadic losses, on *this actual* menu. Equivalently the preceding bounded polynomial-normal costs can be summed over an early palette of such functions and the exact intercepts remain free. This proves a genuine passage beyond exactly constant normals, but the present algebraic interpolation has not supplied a sufficiently small approximate or bounded-polynomial direction palette.
+
 [Regression](../experiments/check_anchored_true_matching_second_moment.js) checks the exact score second moment and all original outer weights on actual signed integer data with fixed slopes and moving intercepts (including three nonzero coefficients and no-rational-infinity directions), in both pure and nonpure examples.
