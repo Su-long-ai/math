@@ -10,7 +10,7 @@ const primeFactors=a=>{
  const ps=[];for(let p=2n;p*p<=a;p+=p===2n?1n:2n)if(a%p===0n){let e=0;while(a%p===0n){a/=p;e++;}ps.push([p,e]);}
  if(a>1n)ps.push([a,1]);return ps;
 };
-let checked=0, pure=0, inertOnLevel=0, splitBad=0, prime3=0, powerChecks=0, CRTChecks=0, fourHeads=0, sharpDepthCases=0, derivativeChecks=0;
+let checked=0, pure=0, inertOnLevel=0, splitBad=0, prime3=0, powerChecks=0, CRTChecks=0, fourHeads=0, sharpDepthCases=0, derivativeChecks=0, gapForecastChecks=0;
 for(const k of [-6n,-1n,0n,4n])
 for(let a0=8n;a0<=22n;a0++)for(let b0=8n;b0<=22n;b0++)
 for(let c0=8n;c0<=22n;c0++)for(let d0=8n;d0<=22n;d0++){
@@ -30,6 +30,15 @@ for(let c0=8n;c0<=22n;c0++)for(let d0=8n;d0<=22n;d0++){
  assert.equal(q2%v2,0n);
  assert.equal((f(c,k)-f(a,k)+t)%v2,0n);
  assert.equal((f(a,k)-f(c,k)-t)%v2,0n);
+ // A real reduced ratio u/v is hit by the variable-denominator
+ // rational graph u/[j-(a-c-v)]; the two resultants at an actual
+ // known head reduce to values at this prescribed linear root.
+ const zeta=a-c-v;
+ assert.equal(Q(a,a-zeta,k)%v1,0n);
+ assert.equal((t-f(a,k)+f(a-zeta,k))%v2,0n);
+ assert.equal(Q(c+zeta,c,k)%v1,0n);
+ assert.equal((t-f(c+zeta,k)+f(c,k))%v2,0n);
+ gapForecastChecks+=4;
  let stepA=1n,stepC=1n,mixed=1n;
  for(const [p,e] of primeFactors(v)){
   let e1=val(v1,p),e2=val(v2,p);assert.equal(e,e1+e2);
@@ -121,4 +130,4 @@ assert.equal(val(W1,pp),2); assert.equal(val(W2,pp),3);
 assert.equal(val(W1,qq),3); assert.equal(val(W2,qq),2);
 assert.equal(val(den,pp),5);assert.equal(val(den,qq),5);
 assert.ok(val(t,pp)>=3&&val(t,qq)>=3);
-console.log(JSON.stringify({checked,pure,inertOnLevel,splitBad,prime3,powerChecks,CRTChecks,fourHeads,sharpDepthCases,derivativeChecks,oppositeSplit:[a,b,c,d].map(String)}));
+console.log(JSON.stringify({checked,pure,inertOnLevel,splitBad,prime3,powerChecks,CRTChecks,fourHeads,sharpDepthCases,derivativeChecks,gapForecastChecks,oppositeSplit:[a,b,c,d].map(String)}));
