@@ -40,3 +40,12 @@ for(let r=3;r<=11;r++)for(let msk=0;msk<2**r;msk++){
   branchModels++;
 }
 console.log('discriminant/norm checks (nonpure '+nonpure+', pure '+pure+'); cubic branch relation and sign models '+branchModels+'.');
+
+let duplicateNorm=0;
+for(let k=-45n;k<=20n;k++)for(let z=-30n;z<=30n;z++)for(let q=-30n;q<=30n;q++)if(z!==q){
+  if(z*z*z+k*z!==q*q*q+k*q)continue;
+  assert.equal((2n*z+q)**2n+3n*q*q,-4n*k);
+  duplicateNorm++;
+}
+assert.ok(duplicateNorm>0);
+console.log('integer quadratic-branch collisions='+duplicateNorm+'.');
