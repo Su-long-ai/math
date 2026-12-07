@@ -45,3 +45,19 @@ If its hit edge count at an old box is \(e\), the number of ordered \(k\)-by-\(k
 The conclusion is a low-rank structural exclusion on the exact ordinary signed phase and original bank. A source-only sparse-scale signal, or even a bilinear correlation somewhat beyond that scale, need not force an entrywise accurate low-rank fit; no such inverse statement is claimed.
 
 **Regression.** `node experiments/native_pooled_rainbow_minor_smallball.cjs` checks the circle-arc ledger on 2,000 rotated prime grids and illustrates the CRT comparison law on 50,000 independent nine-grid determinant draws. This is a check of the fixed-rectangle analytic comparison, not a simulation of the physical source or a substitute for the assigned-colour count.
+
+
+## 4. Same-mode empirical old/raw/prime centering
+
+One can subtract the **exact empirical** joint old/null mean on the pooled bank, not only a fixed analytic background. Partition by the true old box, assigned \(p\), its actual common residue \(G\bmod p\), and both full raw row residues mod \(Q\). The number of nonempty cells is at most \(LNP^2Q^4\): a prime name and a score residue each cost \(O(P)\), and each old raw score product has \(O(LQ^2)\) raw residues on each shore. For a cell \(D\), write \(W_D\) for its actual original weight, \(Z_D\) for its weighted sum of the unit decorated phase, and \(m_D=Z_D/W_D\). Freeze the old winner and condition on the other two tame indices. At fixed cell the common \(A,b_1\) orthogonality tests the exact shallow label \((H',I)\) at its one assigned prime. Each atom has at most \(LR\) physical edges by the literal \(180\) target bound per source, and the actual \(p\)-score roster cap \(LR\). Consequently
+\[
+  {\bf E}|Z_D|^2\ll LRw_0^2W_D+\text{negligible finite-interval error}.
+\]
+Cauchy over the real cells yields
+\[
+      {\bf E}Y:={\bf E}\sum_D W_D|m_D|
+                  \ll LQ^2W/\sqrt R ,
+\]
+using \(U=PR\) and the actual subpower density. As in the main pooled protocol, whole-prime masks cannot increase this sum or change any retained cell's mean; cells include their assigned prime. A further fixed refinement with at most \(J_0\) names per cell costs only \(\sqrt{J_0}\), if desired.
+
+At the same successful mode we can impose this bound on \(Y\) by another constant-probability Markov step. For every relative-error-\(\epsilon\) rank-\(\le r\) fit of the **empirically centered** matrix, cells with \(|m_D|>\epsilon\) cost at most \(Y/\epsilon\) of original mass. On the other cells its hits also fit the original uncentered matrix at relative error \(2\epsilon\), so (1) applies. Thus the robust bound for the empirical residual has the additional term \(LQ^2W/(\epsilon\sqrt R)\). In the scale \(Q^4\ll R\) with fixed power slack, choose \(\epsilon=n^{-\eta}\) within that slack to obtain a power upper on the original weighted mass. This argument works with the exact empirical mean, which can inspect the mode and both raw coordinates; it is not a claim for an arbitrary extra postfitted table on an arbitrary subset of each cell.
