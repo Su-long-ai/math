@@ -85,5 +85,39 @@ const xsStrict=[0,1,2,3].flatMap(i=>[esStrict[i][i].D,esStrict[(i+1)%4][i].D]).m
 assert(xsStrict.every(x=>12n*x*x<pStrict*pStrict));
 const strict=walk(esStrict,[0,1,2,3],[0,1,2,3]);
 assert(strict.product&&!strict.additive&&!strict.same);
+function growing(p) {
+  let K=BigInt(Math.floor(Math.sqrt(Number(p))));
+  while((K+1n)*(K+1n)<=p)K++;
+  while(K*K>p)K--;
+  const q=p/K,h=p%K;
+  for(let b=0n;b<32n;b++) {
+    const d=q-K+1n+b,c=K*b+1n-h;
+    let r=-(K-1n)*(d+K)*(c-1n);
+    if((d+K-c)*(c-1n-d)===0n)continue;
+    const block=r%2n===0n?0n:1n;r-=p*block;const rho=r/2n;
+    // Live raw and gap units, independent fixed-G chart derivative, and same-raw-slot privacy across shores.
+    if([r,r-1n,r+1n,r-8n,r+8n,rho-3n,rho+3n,3n*rho-5n,3n*rho+5n,
+        6n*r*r+65n,444n*rho**4n-1375n*rho*rho-1625n].some(x=>x%p===0n))continue;
+    for(let small=1n;small<15n;small++) {
+      const w=5n*K+small;
+      const xp=[d,0n,c,w].map(x=>x+block), xm=[1n-K,w,d+K,c-1n].map(x=>x+block);
+      const plus=xp.map(x=>r+p*x),minus=xm.map(x=>r+p*x);
+      assert.equal(sum(plus),sum(minus));assert.equal(product(plus),product(minus));
+      for(let shift=0n;shift<500n;shift++) {
+        const ts=[rho+p*(100n*K+2n*abs(r)/p+shift)];
+        for(let i=0;i<3;i++)ts.push(ts[i]+minus[i]-plus[i]);
+        const ss=ts.map((t,i)=>t-plus[i]);
+        const roots=[...ts.flatMap(E),...ss.flatMap(F)];
+        if(new Set(roots).size!==32||roots.some(x=>x<=0n)) continue;
+        const es=ts.map(t=>ss.map(s=>edge(t,s,p))),a=walk(es,[0,1,2,3],[0,1,2,3]);
+        assert(a.product&&!a.additive&&!a.same);
+        assert([...xp,...xm].every(x=>12n*x*x<p*p));
+        return {p:String(p),maxRoot:String(roots.reduce((x,y)=>x>y?x:y)),cubeDifference:String(a.diffCube)};
+      }
+    }
+  }
+  throw Error("no live growing fixture at p="+p);
+}
+const grows=[1009n,10007n,1000003n,1000000007n,10000000019n].map(growing);
 const contrast=[101n,113n,131n,1009n].map(compare);
-console.log(JSON.stringify({short,wider,strict:{p:233,privateRoots:32,cubeDifference:String(strict.diffCube)},contrast},null,2));
+console.log(JSON.stringify({short,wider,strict:{p:233,privateRoots:32,cubeDifference:String(strict.diffCube)},grows,contrast},null,2));
