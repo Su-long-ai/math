@@ -1,5 +1,8 @@
 # STATUS
 
+**December 7: [two same-prime numerical readings determine the opposite row up to 18](https://github.com/Su-long-ai/math/blob/d9dba71fdd33910ffb88f17c7b8a96b5bab72154/checkpoints/original-native-two-source-numerator-and-sixteen-screen.md) and [true two-plane pricing against separated offsets](https://github.com/Su-long-ai/math/blob/1f5abd60a18c496d0bcb36627ff9f2ece193110d/notes/original-native-two-plane-and-separated-numerator-rigidity.md).** At the same superlinear p and old scores, every alternate numerical numerator can be kept nonzero simultaneously on the earlier joint stock. Even arbitrary source-plus-target offset guesses hit only LW/R^(1/3) for this numerator. Its moving rational correction is not a unary gauge; this does **not** give an upper for the literal full H′ or close the positive eighth moment. **OPEN.**
+
+
 **December 7: [a same-prime joint signal survives subtracting the actual coarse-cell means](https://github.com/Su-long-ai/math/blob/fde383f2c5b5ced6b718b797f5d9dc6a0abe2fb6/checkpoints/original-native-joint-signal-beyond-empirical-coarse-cells.md).** The null may see true C, the score mod Qp and both full raw residues mod Q, and fit every cell after seeing the frequency. A source-only signal remains at W/(L√R) even after its actual conditional mean is removed. A joint six-walk bound on the same selected fully active probe gives LW/R^(1/3), even with separated adaptive gauges on both shores. The measured lower is still at the natural sparse-row size, below this upper. **Main proof OPEN.**
 
 
