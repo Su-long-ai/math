@@ -1,0 +1,97 @@
+# The whole reduced denominator of the single-recut mixed moment ratio
+
+**Unrestricted scalar cubic eighth moment OPEN.** This is an exact arithmetic receiver on an original nonzero layer, for a supplied constant ratio on one recut. Its gain is that **both** cofactor factors of the reduced denominator constrain the *same* real chord, including when its two roots are much shorter than the other chord. In the pure cubic every inert prime power, even one on the true level, is good after division by the actual common content. No distribution of these reduced denominators on the original positive stock is asserted.
+
+On the private one-sign integer-normalized tail, put
+\[
+ f(z)=z^3+\kappa z,\quad Q(z,w)=z^2+zw+w^2+\kappa,\quad
+ t=f(a)+f(b)-f(c)-f(d)\ne0,
+\quad \mu=\frac{(a-d)(b-c)}{Q(a,c)Q(b,d)}=\frac{u}{v},
+\qquad (u,v)=1,\quad v>0.                                             \tag{1}
+\]
+This is exactly the double-boundary minimal mixed family \(K_t+\lambda G(G-t)=0\) (up to a proportionality/sign convention), not an extra channel introduced on a completed field. Indeed \(K_t=12(a-c)(b-d)(a-d)(b-c)\), \(G=f(a)-f(c)\), and \(G(G-t)=-(a-c)(b-d)Q(a,c)Q(b,d)\). The two indicated factors are nonzero on the private stock. The following bounds are uniform if \(\mu\) is chosen after seeing a whole opposite four-root row, since a realized value automatically has polynomial height.
+
+## 1. Whole denominator constraints after one actual short head
+
+Use dyadic shells and call \((a,c)\) the shorter chord, after a bounded role exchange if necessary: \(X=\max(|a|,|c|)\), \(Y=\max(|b|,|d|)\), \(1\le X\le Y\), understood within fixed constant multiplicative factors. On the retained tail \(Q(a,c)\asymp X^2,\ Q(b,d)\asymp Y^2\), and \(|(a-d)(b-c)|\ll Y^2\), so
+\[
+                           v\gg X^2 .                              \tag{2}
+\]
+There is no comparison assumption \(X\asymp Y\).
+
+From (1), \(v\mid Q(a,c)Q(b,d)\). Choose an integer factor allocation \(v=v_1v_2\) with \(v_1\mid Q(a,c),\,v_2\mid Q(b,d)\). There are at most \(\tau(v)=L\) such allocations. Given the single real head \(a\), the other head of the shorter chord must satisfy the **two genuine congruences**
+\[
+        Q(a,c)\equiv0\pmod {v_1},\qquad
+        f(c)\equiv f(a)-t\pmod {v_2}.                               \tag{3}
+\]
+The second is because the *other actual chord's* score is \(0\) modulo its cofactor factor. At the other head \(c\) the completely symmetric congruences hold. Thus one does not divide \(v\) into two unrelated partial receivers and lose the shorter length.
+
+For a fixed prime power \(p^e\), the integral solutions of a monic polynomial of degree \(m\) modulo \(p^e\) lie in at most \(m\) classes modulo \(p^{\lceil e/m\rceil}\): after factoring over \(\overline{\mathbb Q}_p\), one root is at \(p\)-adic distance at most \(p^{-e/m}\), and two integral arguments close to the same root are congruent to that depth. Unit-derivative solutions lie in at most \(m\) classes at full depth by Hensel. Consequently two constraints at the *same* prime give the maximum of their available exponents, not the sum. In particular, if \(e=e_1+e_2\) is arbitrarily split between (3), both head orientations give at least depth \(e/5\):
+\[
+                 \max(e_1/2,e_2/3)\ge(e_1+e_2)/5.                 \tag{4}
+\]
+
+At an ordinary prime \(p\nmid 6t(27t^2+16\kappa^3)\), allocation cannot overlap since a common prime of the two cofactors divides \(t\). A wholly own-cofactor power \(p^e\mid v_1\) gives depth at least \(e/2\) in **both** head directions by the quadratic constraint. A wholly opposite power \(p^e\mid v_2\) gives depth at least \(e/3\) in both, and depth \(e\) in at least one: if both derivatives \(f'(a),f'(c)\) vanished, either the critical roots coincide and \(t=0\bmod p\), or they are opposite and \(27t^2+16\kappa^3=0\bmod p\). Thus the sum of the two available depths is at least \(e\) in every good case. The identity just invoked follows by \(f(\alpha)=2\kappa\alpha/3\) for \(f'(\alpha)=0\).
+
+If the displayed bad integer is nonzero, let \(v_{\rm bad}\) be the full prime-power part of \(v\) supported on its prime divisors. Use (4) for the bad primes. For each actual row choose the head orientation with greater sum of depth weighted by \(\log p\); it gives a **single whole CRT step**
+\[
+                      \gg \sqrt v\,v_{\rm bad}^{-3/10}.             \tag{5}
+\]
+This choice does not know the unseen endpoint for free: before scans, enumerate the choice of \(v_1,v_2\) and which head has unit derivative at primes where that flag is used. There are at most \(O(1)^{\omega(v)}L=L\) tags in all. On each tag fix the winning orientation once. The local allowed residue unions and then CRT give \(O(1)^{\omega(v)}\) classes at the product of those depths. Each class has \(O(1+X v_{\rm bad}^{3/10}/\sqrt v)\) integers in the true shell. After either head has been read, each resulting true partner determines the exact other nonzero binary score and there are only \(L\) actual complementary chords. Therefore the actual layer has at most
+\[
+                L n\big(1+X v_{\rm bad}^{3/10}/\sqrt v\big)
+                \ \le\ L n(1+v_{\rm bad}^{3/10})                    \tag{6}
+\]
+hits at the prescribed ratio, with a separate \(L\) factor for summing all dyadic shells. In (6) the first display is its shell version. If \(27t^2+16\kappa^3=0\) literally, this is at most two fixed exact levels for fixed \(\kappa\), already cost \(Ln^4\) in the paired scalar population; no assertion of (6) with an undefined bad part is made there.
+
+## 2. Pure cube: inert powers on the level are also good
+
+Let \(\kappa=0\). First divide all four actual roots by \(h=\gcd(a,b,c,d)\). The true \(h^3\mid t\) supplies \(L\) integer choices (no prime-name cost); the new exact level is \(t/h^3\) and ratio is \(\mu h^2\), reduced again. Work with the new denominator and shortened real shell. Write \(t,\mu,v\) again for these transformed quantities in this subsection. The total alphabet never exceeds \(n\), and at every prime at least one of the four resulting roots is a unit.
+
+For an inert \(p\equiv2\bmod3\), including \(2\), the Eisenstein norm satisfies
+\[
+                 v_p(Q(a,c))=2\min(v_p(a),v_p(c)) .
+\]
+Indeed its reduction has no projective zero over \(\mathbb F_p\). At most one of the two cofactor polynomials has positive valuation, by the common-content removal. If an inert \(p^e\mid v\) is on the shorter chord's own cofactor then it costs at most square-root depth in either head direction. Otherwise both roots of the other chord are \(p\)-divisible, so the **shorter actual chord** has a unit head. Thus at least one head direction has full cubic precision and the other at least cubic-root precision. This applies even at \(p\mid t\). Allocations at these primes must be the true sole factor.
+
+At \(3\), \(v_3(Q(a,c))=2s+\epsilon\) for \(s=\min(v_3(a),v_3(c))\) and \(\epsilon\in\{0,1\}\); this follows directly from \(Q=(a-c)^2+3ac\) after scaling to a primitive pair. A primitive chord's factor costs at most one power of \(3\); if the other owns many powers, give the whole \(3^{e-1}\) part to it. The same two-direction estimate then holds up to an absolute constant, since unit cube roots modulo \(3^e\) occupy at most three classes at full precision (the unit group has cube kernel of size at most three). Bounded valuations \(e\le2\) can simply be dropped.
+
+### Four actual head orientations at simultaneous split factors
+
+One can use the same length \(O(X)\) in **each** of the four head orientations. Indeed, if a head on the higher chord is read, the literal score there is the true level minus the score on the shorter chord, the latter bounded by \(O(X^3)\). Therefore the other actual higher-chord root has its cube in a real interval of length \(O(X^3)\), so it lies in a real interval of length \(O(X)\) by the real cube-root Hölder inequality. This holds even when the two dyadic heights \(Y,X\) differ by a power. We may thus take the best of the four full CRT steps, rather than require it to come from the shorter chord.
+
+At a split prime \(p>3\), first consider the case where \(p\) divides just one cofactor. Its own quadratic gives two depth-\(e/2\) directions; on the complement there is at least one unit head, by primitivity of the whole quartet if the first chord is nonprimitive, or alternatively because a nonzero level is a unit at that prime. More generally the complementary chord might have both endpoints divisible when the first chord is primitive, but then its own cofactor is divisible too, contradicting this case. Thus the two complementary cubic depths total at least \(e\). There is no split loss from a sole cofactor. If both cofactors are divisible and both chords are primitive, all four roots are units; the corresponding primitive quadratic and complementary cubic constraints both have unit derivative on the four target directions. Each direction therefore has depth at least \(\max(e_1,e_2)\ge e/2\) even if the exponent \(e\) of \(v\) was split between both constraints at this same prime.
+
+It remains that both cofactors are divisible but one true chord has content \(p^r\), \(r>0\), and the other is primitive. Since \(p>3\) and the second norm vanishes modulo \(p\), its two roots are units. Consequently both cross numerator gaps are units. In this case the two norm valuations \(A,M\) are named by the **actual** denominator allocation \(e=A+M\), with \(A\ge2r\) on the imprimitive chord. The exponent \(r\) is a divisor tag of \(v\); simultaneously guessing it, the allocation, and the bounded types/directions at all primes is still \(L\), not a free independent supply.
+
+* In both directions of the imprimitive chord we know divisibility by \(p^r\). If \(A>2r\), after dividing by \(p^r\) the primitive chord satisfies a simple norm congruence of depth \(A-2r\); the two endpoints there are units and discriminant \(-3\) times a unit. The original depth is therefore at least \(B=A-r\) in either direction, also when \(A=2r\).
+* Both directions of the primitive chord have quadratic norm depth \(M\). They also have simple cubic depth \(A+r\), since the full actual complementary score \((a-c)Q(a,c)\) has valuation at least \(A+r\), which is stronger than using only the other denominator factor. Thus both directions have depth at least \(D=\max(M,A+r)\).
+
+Define the actual local deficit
+\[
+ D_p=\min\big((M-A)_+,r\big).
+\]
+Then \(D+B\ge e-D_p\); it equals \(e-D_p\) when \(M\ge A\). Moreover \(D_p\le e/5\), yielding the useful uniform consequence \(D+B\ge4e/5\).
+If \(M\le A+r\), then \(D+B=2A\) and \(r\le A/2\); if \(M\ge A+r\), then \(D+B=A+M-r\) and \(A+M\ge5r\). Hence the average of the four head depths is at least \(2e/5\) at a split bad prime, and at least \(e/2\) at every other prime (bounded \(3\)-loss). A bad prime must divide the actual transformed \(t\), since it divides both cofactors. Choose a single winning head orientation by the sum of available depths times \(\log p\), *after fixing the \(L\) tags*, not separately at each prime. The product step is at least a constant times
+\[
+                   \sqrt v\,v_{\rm bad}^{-1/10},
+\]
+where \(v_{\rm bad}\) is the post-content denominator part on split primes dividing the transformed true \(t\); on each tag we may also restrict to the actual doubly divisible, one-imprimitive cases above. Accordingly the pure layer bound improves to
+\[
+          L n\big(1+X v_{\rm bad}^{1/10}/\sqrt v\big)
+          \ \le\ L n(1+v_{\rm bad}^{1/10}).                         \tag{7}
+\]
+More precisely, after naming the same divisor tags, put \(H_*=\prod p^{D_p}\) on the actual one-imprimitive split primes. It divides the product of the two post-content actual chord gcds. The true step lower bound is \(\gg\sqrt{v/H_*}\), proving the sharper shell count \(Ln(1+X\sqrt{H_*/v})\). In particular if each unscaled true chord gcd is at most \(B_0\), the step loss is at most \(B_0\), regardless of the sizes of the split powers. This estimates actual restricted candidates, not the number or probability of those gcds.
+
+An optional Archimedean refinement uses that one of the two high-chord orientations reads a mate actually in the fixed size-\(Y\) shell. At this one orientation, the derivative of the cube bounds its allowed interval by \(O(X^3/Y^2)\); the other three interval bounds are \(O(X)\). Choose the winning orientation by the geometric mean of depth **divided by interval length** rather than by depth alone. This yields
+\[
+     L n\big(1+(X/Y)^{1/2}X\sqrt{H_*/v}\big)
+         \ \le\ L n\big(1+\sqrt{X H_*/Y}\big).
+\]
+The same bound with \(H_*\) replaced by \(v_{\rm bad}^{1/5}\) follows from the local worst case. Dyadic shells and the tag of the actual larger unknown on its high chord can be fixed before choosing the winning anchor.
+
+If the bad part is subpower, this is a full \(Ln\) exact price, with all inert, ramified, and prime-to-level powers arbitrary. No claim has been made that the remaining bad split regime is absent. For example the plain two-congruence depth ledger permits \(A=2r,M=3r\) on a split factor, and the imprimitive chord can switch between primes. A different argument would be needed to remove the entire bad factor in general.
+
+The four-head \(O(X)\) interval observation is due to the independent main-lane audit; it is genuinely needed to combine the split-prime depth average with the original physical shell. These are not four independently filled-in curves. Whatever head is ultimately used, one fixes an actual raw value, reads its actual mate in the proper interval, and finishes by the original binary divisor. This is not a replacement for the known paired-recut terminal or a same-native signed supplier.
+
+[Exact finite regression](../experiments/check_single_recut_whole_reduced_denominator.js): 131,024 true signed quartets, 436,000 local exponent checks, 5,312 inert-on-level incidences and 224 pure one-imprimitive split valuations. The standalone CRT fixture has opposite nonprimitive chords at the two split primes \(7,13\), norm valuations \((2,3)\) and \((3,2)\), both reduced denominator valuations \(5\), and the same actual integer nonzero level. This is a regression for the local depth ledger, not a counterexample to a sharper joint arithmetic argument.
