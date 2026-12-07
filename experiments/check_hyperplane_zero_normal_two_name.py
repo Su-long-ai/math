@@ -56,3 +56,24 @@ for kappa in (0,1,-3,7):
                         num[check(P,Q,a,b,kappa)==0]+=1
 assert num[0]>100 and num[1]>1
 print("PASS:",num[0],"nonzero norm and",num[1],"terminal norm actual six-private-root pairs")
+
+# The critical double-terminal all-active case, with literal high ratios.
+kappa=-3
+P,Q=(496,-52,187),(491,193,142)
+a,b,c=49*10007-9*9001,10007,9001
+assert len(set(map(abs,P+Q)))==6
+assert sum(f(v,kappa) for v in P)==sum(f(v,kappa) for v in Q)
+h,j,l=(x-y for x,y in zip(P,Q))
+S,T,U=(x+y for x,y in zip(P,Q))
+assert a*h+b*j+c*l==0
+assert h*S*S+j*T*T==0 and j*T*T+l*U*U==0
+M=max(map(abs,P+Q))
+H_ab=max(a,b)//gcd(a,b)
+H_bc=max(b,c)//gcd(b,c)
+assert min(H_ab,H_bc)>2*M
+def candidates(A,B,rhs):
+    return [(v,(rhs-A*v)//B) for v in range(-2*M,2*M+1) if (rhs-A*v)%B==0 and abs((rhs-A*v)//B)<=2*M]
+assert candidates(a,b,-c*l)==[(h,j)]
+assert candidates(b,c,-a*h)==[(j,l)]
+assert Fraction(-h*S*S,j)==T*T and Fraction(-j*T*T,l)==U*U
+print("PASS: literal all-active high-ratio pair survives both terminal identities, with unique affine gap pairs")
