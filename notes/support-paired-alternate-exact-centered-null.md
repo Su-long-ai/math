@@ -33,7 +33,7 @@ Let \(B_E\) be the product of the actual high-order derangement witnesses of the
 \[
                B_E=(-1)^k+O(C_0^k k/\sqrt P).
 \]
-Indeed the Frobenius class of a rational hit is never a derangement; the square-coset and additive centre corrections each have ordinary mean \(1+O(1/\sqrt p)\). The original full-raw cap ledger puts total exceptional actual target mass at \(O(C_0^kWk/P)\) after the same good-source pruning; the complete conditional law has the identical order of exceptional fraction by bounded-degree curve size. Therefore, using exactly the original outer weights,
+Indeed the Frobenius class of a rational hit is never a derangement; the square-coset and additive centre corrections each have ordinary mean \(1+O(1/\sqrt p)\). The original full-raw cap ledger puts total exceptional actual target mass at \(O((C_0 B)^k kT/(P Q))\) after the same good-source pruning, while the complete conditional law has exceptional fraction \(O(k/P)\) by bounded-degree curve size. Since \(W\gg T/(k^{O(1)}Q)\) and \(B^k k^{O(1)}=P^{o(1)}\) in the genuine bank, the former is also \(o(W/\sqrt P)\) even after another bounded-to-the-\(k\) factor. Therefore, using exactly the original outer weights,
 \[
  \left|\sum_E w(E)\int B_E\,d\big(\mu_E-m_E\nu_E\big)\right|
                       \ll C_0^k W k/\sqrt P.                             \tag{2}
