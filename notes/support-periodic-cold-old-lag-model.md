@@ -70,3 +70,26 @@ In particular \(D_{p;p}/T_p\asymp p^{-2+(8b-4)}\), although **every** true singl
 The small-modulus source is the already proved actual interval law. Neither (1) nor this example asserts anything at arbitrary polynomial-size moduli in a sparse proof, nor forces an above-complete signed signal from hypothetical unrestricted excess.
 
 [Regression](../experiments/periodic_cold_old_lag.js): 1,560 scored residue cells, 48 compatible whole old-lag windows and five local sharp-ratio checks of the explicit weighted spike. The actual integer asymptotics are supplied by the stated interval theorem, not by extrapolation from those finite checks.
+
+
+## 3. Exact folded-profile interface for actual nonperiodic weights
+
+For arbitrary actual \(w(x)\ge0\) on unit roots, **not** an interval lift, choose \(Q\mid m\mid V\) as above and fold only the additive aliases on the fundamental interval \([0,1/V)\). For \(\beta\) in this interval set
+\[
+ \Gamma_v(\beta)=\sum_{x\equiv v\bmod V}w(x)e(\beta x^3).
+\]
+Use these actual complex coefficients in the fine divided-score formula of §1, now with Hermitian autocorrelations \(a_{r,\beta}*\overline{\widetilde a}_{r,\beta}\); call their sum \(B_\beta\). Then one has the **exact** whole-circle identity
+\[
+ D_{Q;m}(w)=V\int_0^{1/V}
+        \sum_{\substack{h\bmod L\\m/Q\mid h}}
+                  |(B_\beta*B_\beta)(h)|^2\,d\beta .       \tag{2}
+\]
+Indeed, for each \(b\bmod V\), the actual \(H_Q(\beta+b/V)^2\) is the finite Fourier transform of \(B_\beta*B_\beta\) at \(b\bmod L\). Average the product at \(b\) and \(b+(V/m)j\), \(j\bmod m\) uniformly. Orthogonality in \(b\) pairs the coefficients conjugately, then orthogonality in \(j\) preserves exactly \(m/Q\mid h\). This is an analytic decomposition of the already positive \(D\), not an arbitrary cutoff inserted into a different original signed source.
+
+In particular let \(N_*=\max_{v\bmod V}|\{x\in A:x\equiv v\}|\), and require just actual coarse **root** \(q\)-mass bounded by \(B/Q\). For a measurable base-phase set \(\mathcal B\subset[0,1/V)\), its contribution in (2) is at most
+\[
+        \frac{B}{Q^2m}\,|\mathcal B|\,(VN_*)^3\,\|w\|_q^8. \tag{3}
+\]
+For each actual fibre \(|\Gamma_v|^q\le N_*^{q-1}\sum_{x\equiv v}w(x)^q\). Insert this in the same finite Young step of §1, with no pointwise cold assumption on \(\Gamma\) itself. This bounds the integrand without the prefactor \(V\) by \((L^2/(m/Q))(B/Q)N_*^3\|w\|_q^8\), yielding (3). If the raw fine cells are reasonably flat, \(N_*\le B_0 n/V\), the coefficient besides \(B/(Q^2m)\) is just \(|\mathcal B|B_0^3 n^3\). Thus narrow orbit windows of total **base** measure \(O(n^{-3})\) cannot alone produce a power-large \(D\) in this cold regime. We have not bounded the broader nonperiodic profiles or proved their support lies in those windows; assigning the interval-law \(V^{-2}\) normalization to the whole (2) without such a step would be false.
+
+The linked script also checks (2)'s pointwise alias formula and (3)'s integrand envelope for twenty genuine nonperiodic weighted profiles.
