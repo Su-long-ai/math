@@ -81,3 +81,37 @@ If all four sources share the same \(\alpha\), within that class absorb its prod
 This last combinatorial aggregation keeps the literal vertices; the affine multiplier is not a new free field label per edge. Summing physical dyad weights over the original boxes gives the stated \(LW/R^{1/4}\) count.
 
 **Regression.** `node experiments/native_pure_hprime_affine_rank_one.cjs` checks the exact recentered two-equation readout in true native residue products and illustrates the crossed-constant branch. The exact run checks 6,950 native rows, 6,016 anchored tests, 9,030 live ties (maximum six per test) and 7,942 live crossed-constant grids (minimum sampled centered rank two). It is not the source of the geometric exclusion and does not assert an asymptotic integer positive supply.
+
+
+## 5. Higher finite separated forecasts: exact six on the crossed constants
+
+On the opposite-constant product \(A_E=A_0,\ B_F=B_0\), the centered separated rank, over the geometric constant field, is **exactly six**, even for a fixed deformed cubic \(F(z)=z^3+\kappa z\) under its smooth ordinary score conditions. This statement concerns rank after arbitrary additive unary terms have been quotiented out. Expanding the literal numerator once gives the exact six pairs
+\[
+ \begin{array}{c|rrrrrr}
+ \mathrm{source}&S_E x&S_E&x&S_E g&y g&g\\
+ \mathrm{target}&h&-u h&-S_F h&-v&-S_F&S_Fv
+ \end{array},
+ \qquad g=(B_E-B_0)^{-1},\quad h=(A_0-A_F)^{-1}.
+\]
+The other terms are unary, hence irrelevant here.
+
+For source independence modulo constants, \(S_E=F(x)-F(x-A_0)\) is quadratic, and the raw function field is \(k(x,B_E)\). The degree over \(k(x)\) is at least three because the moving old raw projection to the elliptic \(C_a\) has degree at least one and its \(x\)-map degree three. A nontrivial dependence of the six functions would say
+\[
+ P(x)=c_0+\frac{c_1+c_2 y+c_3 S_E}{B_E-B_0},
+\]
+where \(P\) is a linear combination of the three polynomial source functions. They and \(1\) are independent by their distinct degrees. If \(c_2=0\), the relation either makes \(B_E\) rational in \(x\) or is trivial. Otherwise it gives \(y=M(x)B_E+N(x)\), \(Y=(M(x)-1)B_E+N(x)\). Neither \(M=0\) nor \(M=1\) can hold identically: a complete nonconstant old elliptic chord would then be rational in \(x\). The two true score equations are cubics in \(B_E\); both are proportional to the same minimum polynomial, since its degree is at least three. Comparison of the \(B_E^2\)-coefficients with their cubic leading ratio forces \(N=0\).
+
+For pure cubes the two remaining equations would give
+\[
+   \left(\frac{M}{M-1}\right)^3
+       =\frac{x^3-a}{(x-A_0)^3-d}.
+\]
+The numerator and denominator each have three simple geometric roots. A cube of a rational function can have no simple uncancelled root, so their sets coincide. They are monic, and comparison of \(x^2\) forces \(A_0=0\), excluded. If \(\kappa\ne0\), instead compare the \(B_E\) coefficients in the two proportional cubics. This gives \(M^2=(M-1)^2\), so \(M=1/2\); their constants then force \(F(x)+F(x-A_0)=a+d\) identically, impossible by its leading \(2x^3\). Thus no source dependence exists. Reversing both raw chords and exchanging shores proves target independence by exactly the same polynomial test. Both six-dimensional spaces are therefore paired with full rank. This is a geometric lower on the explicit meromorphic function, not a lower on a selected Fourier mode.
+
+Combining this with §§1–2 gives, on the **pure** actual inert chart, no geometric identity
+\[
+         H'_E(F)=b(E)+c(F)+\sum_{i=1}^r\alpha_i(E)\beta_i(F)
+\]
+on two moving curves with moving old raw projections whenever \(r\le5\). For \(r=6\) the opposite constant products above are genuine geometric obstructions to this exact claim.
+
+The corresponding arbitrary finite forecast with a fixed \(r\le5\) captures \(L(s+t)^{2-1/(r+3)}\) actual edges, hence \(LW/R^{1/(r+3)}\) of original dyad mass. To see the star count, let \(k\le r\) be the affine dimension of the true \(\alpha\)-vectors among an ordered \((r+3)\)-source star. Reorder a basis of \(k+1\) such vectors, then choose two further sources. Differences along the basis read all \(k\) active target directions from the literal \(H'\) values. For any further source only the span of those \(k\) true differences and constants can give an identity on the target surface; this is a bounded coefficient-matching condition with \(O(L)\) actual sources, by the just-proved geometric rank exclusion. Linear dependence of the basis *functions*, as opposed to the chosen predictor vectors, causes no problem: use any independent subset of the functions for this constructible condition. For a nonidentity next source it cuts bounded-degree target curves, on each of which only \(O(L)\) final sources can leave an identity; the same span argument applies on that component, with actual raw-projection exceptions as in §4. Other choices give \(O(1)\) targets. After allowing the remaining \(r-k\) true sources freely, and charging repetitions \(O(s^{r+2}t)\), there are \(O_r(s^{r+3}+Ls^{r+2}t)\) ordered stars. Hölder and the same original-weight aggregation prove the claim. No prior distribution on the forecast vectors, and no alteration of its physical weights, is assumed. The shared rational profile classification for the deformed cubic is not used or claimed in this general rank bound.
