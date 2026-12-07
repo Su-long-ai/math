@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**December 7: [the same shallow rational curl at four real large primes, with near-sharp label entropy](https://github.com/Su-long-ai/math/blob/f995be89c48fbca3ee3a27014e3c282928959eca/checkpoints/original-rainbow-shallow-order-and-two-early-prime-entropy.md).** A dense collection of sixteen-distinct-root rectangles has almost maximal multiplicative order for the same exact cross-ratio at all four genuinely attached primes. Three already-read rows expose two names: their two shallow residues identify the final actual row up to its true slope multiplicity, without requiring their product to exceed its height. Near the actual roster scale even one supplied residue leaves subpower ambiguity on average, but that first value itself costs essentially a full prime digit. This is a global physical counting/entropy result, not the missing n⁵ upper. **OPEN.**
+
+
 **December 7: [an exact global price for source-dependent six-step curl lists](https://github.com/Su-long-ai/math/blob/25810598876bb60e4d6aece26aedf8c4840dde83/checkpoints/original-real-ceva-sixwalk-and-pinned-rational-menu.md).** On the original integer graph, three genuine source/target slope pairs give three planar points; the product-one six-step condition is their collinearity. Real incidence plus positivity at the individually fixed first source pays any marked graph whose six-step ratios have at most J possible values per source, even with different names at each source: W ≲ L n⁴ + L J^(1/6) n^(4/3) T^(2/3). It also sharpens the actual global-character sixth moment. No such short menu is yet forced on the full excess. **OPEN.**
 
 
