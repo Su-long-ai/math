@@ -30,4 +30,21 @@ function v(a,p){let k=0;while(a&&a%p===0n){k++;a/=p;}return k;}
  assert.equal(v(gcd(j,X),p),2);
  assert.equal(gcd(j,X),gcd(j,3n*x*x));
 }
-console.log(JSON.stringify({pencilBothBoundaries:true,repeatedBoundaryTrueCriticalFactor:25}));
+// Even-multiplicity nonboundary component, odd-multiplicity boundary component.
+{
+ const f=x=>x**3n+x,[x,y,u,vv]=[346n,3n,5n,1n], p=7n;
+ const j=x-y,r=u-vv,G=f(x)-f(y),H=f(u)-f(vv),C=G-H,T=49n,d=17252n;
+ const X=G/j,Y=H/r;
+ const Podd=t=>t-48n, Veven=t=>d*t*t, P=t=>Podd(t)*Veven(t);
+ const A=t=>1n,B=t=>Podd(t),D=t=>-347n*Podd(t);
+ assert.equal(G,P(T));
+ assert.equal(A(T)*j+B(T)*r+D(T),0n);
+ assert.equal(B(48n),0n);assert.equal(D(48n),0n);assert.notEqual(B(0n),0n);
+ assert.ok(C%p&&d%p);
+ assert.equal(Veven(T)*Y+H*X-347n*X*Y,0n);
+ assert.equal(v(G,p),4);assert.equal(v(X,p),1);
+ assert.equal(v(gcd(j,X),p),1);
+ const z=1n,e=X;
+ assert.equal((2n*j-3n*x)**2n-4n*e*z*z,-3n*x*x-4n);
+}
+console.log(JSON.stringify({pencilBothBoundaries:true,repeatedBoundaryTrueCriticalFactor:25,oddOnlyBoundaryCofactorPrime:7}));
