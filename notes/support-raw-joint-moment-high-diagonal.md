@@ -68,3 +68,27 @@ If \(\lambda-\lambda'\) is a unit and the exact original \(t/Q\) is given (or ha
 modulo \(Q\) determine the two \(H,H'\) uniquely. This follows by subtracting the two affine equations, whose coefficient matrix has determinant \(\lambda-\lambda'\). Each \(H\) and the already fixed \(\tau\) then determine its genuine pair of divided raw gap digits, giving all four opposite raw roots modulo \(Q^2\) when the real source row is fixed. This is a local decoder and does not price an unknown pair of digit values, supply the old \(Q^2\) mark, or assert all coarse charts are regular. In particular using the exact value of \(t\) as a look-ahead when the physical source has not yet seen the partner would be invalid unless that value has already been selected.
 
 [Finite regression](../experiments/raw_joint_moment_lag.js): 17,667 field pairing gates, 1,723,852 regular prime-power lifts, 12 exact whole-bank two-conductor norms and two private integer old-\(p^2\) decoders. The scalar phase lower (2) is exact orthogonality, not an inference from the fixtures.
+
+
+## 4. Two fixed translated cubics, with a large simultaneously active subproduct
+
+For \(j=1,2\) let \(t_j(P)\) be the actual four-root cubic difference using the same physical \(P\) with the fixed polynomial \(x\mapsto f(x+j)\). The constants cancel, and the exact integer identity is
+\[
+             t_j=t+3aj\,g+(3aj^2+2bj)\,h.
+\]
+The two lower-moment coefficient rows form a matrix of determinant \(-18a^2\) (order coordinates \(h,g\)). At \(Q\) coprime to \(6a\) this is a Fourier coordinate isomorphism on the original physical records. The old exact \(t(P)=t(P')\) means the resulting phase is literally
+\[
+        e_Q\!\left(\eta_1(t_1(P)-t_1(P'))
+                    +\eta_2(t_2(P)-t_2(P'))\right).
+\]
+No fake resampling at shifted roots is involved: this is a different, fixed polynomial test of the same actual roots and unchanged weights. The mark \(Q\mid t\) plus \(t_1\equiv t_2\equiv0\bmod Q\) is also exactly the two ordinary-zero conditions in (1).
+
+In these true translated coordinates define \(S(\eta)=\prod_{p\mid Q,\ p\nmid\eta_1\eta_2}p\), the factors at which **both** tests are active. For fixed \(S\), the number of modes in this band is at most \(2^{\omega(Q)}QS\): at a prime in \(S\) allow at most \(p^2\) pairs, at every other prime the union of the two inactive axes has at most \(2p\) pairs. Therefore the fraction with \(S\le K\) is at most \(2^{\omega(Q)}\tau(Q)K/Q\). In (2), discard this actual mode set instead of the two low-conductor sets, using the same triangle and Cauchy in the actual \(t\)-norm. If \(D_{Q;m}\ge Q^{-2+\gamma}T_m\), some true translated test of size \(\gg D_{Q;m}\) has \(S>Q^{\gamma/3}\), for the same subpower divisor assumption. This does not make the two parameters independent of the selected old modulus, and gives no matched upper on those active translations.
+
+Finally, the relation to the earlier [public fixed \((t,K)\) fibre](https://github.com/Flatseafly/CubicMomentResearch/blob/f318a425e69944d691bdf23b08a985293f305c02/CMR_Community_Release_20261202/02_DK_Fiber.md) can be made exact. For \(F=x^3+v^3-y^3-u^3\) and \(K=(x-y)(x-u)(v-y)(v-u)\),
+\[
+                            12K=h^4+3g^2-4h F .
+\]
+Expanding gives the identity for all \(h\). Equivalently, \((h(x-v))^2-(h(x+v)-g-h^2)^2=(4hF-h^4-3g^2)/3\); its two linear factors are \(2(x-y)(x-u)\) and \(-2(v-y)(v-u)\). Thus the exact triple label determines the already known exact resultant label; that is not a new fibre-counting theorem or a bound on the number of resultant names. In pure cubes \(F=t\), and on actual raw matches with actual \(Q^2\mid t\) the quotient \(K/Q^2\equiv(g/Q)^2/4\bmod Q\) follows. This apparent square-class sign is forced by the real tangent coordinates themselves, not by scalar excess.
+
+The same regression checks 1,299 true translated cubic modular gauges, the simultaneous-active mode count on three banks, and four private real \(K/Q^2\) angular checks.
