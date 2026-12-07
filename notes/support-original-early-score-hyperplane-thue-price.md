@@ -2,7 +2,7 @@
 
 **Unrestricted \(E_8\) open.** This is a receiver for a supplied second exact real score equation, particularly the short-relation alternative in the [fresh-prime progression test](https://github.com/Su-long-ai/math/blob/b4260ba2/checkpoints/original-fresh-prime-progression-test-on-true-octets.md). Such an equation is not supplied by a large Fourier coefficient or by a single modular fit. No new integer slot, resampling of the two shores, or switching of the positive count is used in the receiver.
 
-Let \(f\) be a fixed integral cubic on a positive tail, with all true scores on the tail positive and injective. Write \(n=|A|\) and \(L=M^{o(1)}\). Original records have eight ordered real roots \(x_i\in A\), signs \(\epsilon_i\in\{\pm1\}\) with four of each, and
+Let \(f\) be a fixed integral cubic on a sufficiently far positive tail, with all true scores on the tail positive and injective. In an affine translate clearing the depression denominator we can subtract the fixed constant score and apply the sign and alias restriction to the resulting centered score; (1) is balanced and any supplied affine RHS adjusts by that fixed shift. The binary sum resonance at twice the constant score cannot occur on this tail. Write \(n=|A|\) and \(L=M^{o(1)}\). Original records have eight ordered real roots \(x_i\in A\), signs \(\epsilon_i\in\{\pm1\}\) with four of each, and
 \[
                            \sum_i\epsilon_i f(x_i)=0.              \tag{1}
 \]
