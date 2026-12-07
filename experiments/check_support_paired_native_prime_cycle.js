@@ -48,7 +48,7 @@ for(let a=1;a<Q&&!win;a++)for(let b=1;b<Q-1&&!win;b++){
 assert(win);
 const L=(primes[0]-1)*(primes[1]-1)/gcd(primes[0]-1,primes[1]-1);
 const modes={};
-for(const key of ['H','B']){
+for(const key of ['I','H','B']){
  const logs=Object.fromEntries(primes.map(p=>[p,getlog(p)]));
  const residue=mod(path.reduce((v,[i,j,sgn])=>v+sgn*logs[primes[j]].get(P(i,j,primes[j])[key])*(L/(primes[j]-1)),0),L);
  let re=0,im=0;for(let b=0;b<L;b++){re+=Math.cos(2*Math.PI*b*residue/L);im+=Math.sin(2*Math.PI*b*residue/L);}
@@ -56,6 +56,11 @@ for(const key of ['H','B']){
  modes[key]=residue;
 }
 assert(modes.H||modes.B);
+const additivePeriod=primes[0]*primes[1];
+const additiveResidue=mod(path.reduce((v,[i,j,sgn])=>v+sgn*P(i,j,primes[j]).h*(additivePeriod/primes[j]),0),additivePeriod);
+assert(additiveResidue||modes.I); assert(primes.every((p,j)=>P(0,j,p).h!==P(1,j,p).h));
+let am=0;for(let a=0;a<additivePeriod;a++)am+=Math.cos(2*Math.PI*a*additiveResidue/additivePeriod);
+assert(Math.abs(am/additivePeriod-(additiveResidue===0?1:0))<1e-8);
 // The off-diagonal 2x2 Gram has entries equal to the sum of the two
 // physical wedge phases, with reverse conjugation. The two same-column
 // backtracks contribute 4; the two physically different columns 4 cos(phi).
@@ -66,4 +71,4 @@ for(let j=0;j<2;j++){
  kr+=Math.cos(phi);ki+=Math.sin(phi);
 }
 assert(Math.abs(2*(kr*kr+ki*ki)-4-4*win.real)<1e-9);
-console.log(JSON.stringify({C,Q,primes,sortedGS,distinctPhysicalRoots:roots.length,oldAdditive:win.a,oldMellin:win.b,oldRealCurl:win.real,commonMellinPeriod:L,curlResidues:modes,note:'Finite true square, not an asymptotic positive cycle estimate.'}));
+console.log(JSON.stringify({C,Q,primes,sortedGS,distinctPhysicalRoots:roots.length,oldAdditive:win.a,oldMellin:win.b,oldRealCurl:win.real,commonMellinPeriod:L,curlResidues:modes,additivePeriod,additiveResidue,note:'Finite true square, not an asymptotic positive cycle estimate.'}));
