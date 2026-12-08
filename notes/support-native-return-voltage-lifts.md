@@ -42,3 +42,22 @@ The above gives many exact-zero long returns on the real original sample, not ju
 Also an alternating sum of rational \(A_e/B_e\) with numerator/denominator polynomial height can have cleared height growing as \(M^{O(k)}\). A modulus large enough to turn that congruence into an exact rational identity would cost \(M^{O(k)}\), and hence a polynomial-height loss at the \(1/k\) power that cannot be absorbed by choosing \(k\) larger. The same warning applies to an alternating quotient of multiplicative integer factors. We claim exact only for the **integer marks** and true modular holonomy for the literal rational/unit phases. An old signed witness on separate paths is not being averaged or amplified by this procedure.
 
 [Integer and group-lift regression](../experiments/check_native_return_voltage_lifts.js) checks the actual old sources, head/mate residues and lags on a physical exact-zero return and a genuinely nonzero short one; tests lifted return closure over every start state in several real mark products, including the literal live large-prime unit phase. It makes no asymptotic energy claim.
+
+## 4. Ordered noncommutative holonomy and exact bounded-step nilpotent geometry
+
+Abelianity is unnecessary in the graph theorem. Use any finite group \(A_{B,p}\) of polynomial order and lift by right multiplication \(u\mapsto u a(e)\) on traversing a left-to-right edge; the reverse has the inverse. Every lifted edge and local relation has the same multiplicity as above. The statement on the resulting true cycles is the **ordered** product \(a(e_1)a(e_2)^{-1}a(e_3)\cdots a(e_{2k})^{-1}=1\), with the edge order fixed by the actual traversal. Changing the starting point at most conjugates the word or inverts it. In particular actual live projective transports in \({\rm PGL}_2(\mathbb F_p)\) (or a fixed product of native versions in the two recuts, if supplied as marks) have this finite ordered holonomy: the group order is \(p(p^2-1)\). No mere simultaneous coordinate-wise scalar identity is substituted for the product. The same applies over old factors when the product order is polynomial.
+
+There is sometimes an **exact integer** version beyond the additive one: use the discrete Heisenberg group on \(\mathbb Z^3\)
+\[
+ (a,b,c)(a',b',c')=(a+a',\,b+b',\,c+c'+ab'-ba').
+\]
+It is associative by bilinearity; the inverse is \((-a,-b,-c)\). Mark a genuine incidence by \((a_e,b_e,0)\) for two polynomial-height integer observations. The product in cyclic order, with \(\varepsilon_i=(-1)^{i-1}\), has its first two coordinates \(\sum_i\varepsilon_i a_{e_i},\sum_i\varepsilon_i b_{e_i}\). Its third coordinate is the ordered signed area
+\[
+         \sum_{i<j}\varepsilon_i\varepsilon_j
+                   (a_{e_i}b_{e_j}-b_{e_i}a_{e_j}).
+\]
+Its absolute value is \(O(k^2 H^2)\) for \(|a_e|,|b_e|\le H\), while the first coordinates are \(O(kH)\). Thus use this group over \(\mathbb Z/M\) for \(M>C k^2(1+H)^2\), whose order is \(M^3\) and whose height exponent is fixed independently of \(k\). The ordered identity modulo \(M\) now implies **all three coordinates vanish as actual integers**. This permits area formed from both genuine cofactor recuts (or jointly a fixed number of different pairs) on the same fully private returns, without supplying a curve in either plane. The area is a new constraint, not a consequence of the two additive sums.
+
+Likewise fix \(d\), take upper unitriangular \(d\times d\) integer marks, and reduce modulo a suitable \(M\). For \(a(e)=1+N_e\) with strict upper triangular \(N_e\), its inverse is \(\sum_{j=0}^{d-1}(-N_e)^j\). In the product of \(2k\) marked matrices and inverses, at most \(d-1\) strictly upper triangular factors can occur in any nonzero monomial. If original off-diagonal entries have height \(\le H\), each entry of the full product has size \(O_d((k(1+H))^{d-1})\). Taking \(M\) larger than this and using the group of order \(M^{d(d-1)/2}\) forces the ordered unitriangular identity over the actual integers. Fixed \(d\) is essential and \(k\) is chosen after the corresponding height exponent. This does not extend to unrestricted rational or integral \({\rm GL}_2\) marks of polynomial height, whose exact products can grow exponentially in the number of steps.
+
+On the regression's actual (p=1811) zero cubic-voltage fixture, marking ((a,b)=(f(z),h)) yields both exact additive totals zero but ordered area (-19980). The regression tests every group start in each of six small Heisenberg groups, including one whose modulus divides that number and five whose moduli do not.
