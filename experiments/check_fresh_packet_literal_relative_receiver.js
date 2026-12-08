@@ -63,9 +63,31 @@ function test(p,kap,C,rounds){
  }
  const zeros=rt[div(-4*kap,3)],pureRoots=rt[div(-1,3)];
  const cache=Array(p);for(let rho=2;rho<p;rho++)cache[rho]=look(rho);
- let laurentTests=0,relativeFits=0,maxFibre=0,deepSources=0,maxCone=0,rootsVerified=0;
+ let laurentTests=0,relativeFits=0,maxFibre=0,deepSources=0,maxCone=0,rootsVerified=0,flatSlices=0,flatPolePoints=0,flatMax=0;
  for(let i=0;i<rounds;i++){
    const E=random(),e=feat(E);
+
+   if(m(e.j*e.j-e.r*e.r)){
+     const B=[E[3],E[2],E[1],E[0]];
+     assert.equal(score(B),C);
+     for(let rho=1;rho<p;rho++){
+       const ts=(rho===1?look(rho):cache[rho]), f={};
+       let holes=0;
+       for(const T of ts){
+         const {j:k,r:s}=feat(T);
+         const aa=m(e.j*k-e.r*s),bb=m(-e.r*k+e.j*s);
+         const c0=m(e.j*aa+e.r*bb),c1=m(e.r*aa+e.j*bb);
+         assert.ok(c0);assert.equal(div(c1,c0),rho);
+         const U=H(E,T),V=H(B,T);
+         if(U===null||V===null){holes++;continue;}
+         const w=m(U-V);f[w]=(f[w]||0)+1;
+       }
+       assert.ok(holes<=24);
+       for(const n of Object.values(f)){assert.ok(n+holes<=66);flatMax=Math.max(flatMax,n+holes);}
+       flatPolePoints+=holes;flatSlices++;
+     }
+   }
+
    const rows=[random(),random()];
    let deep=0;
    for(let j=1;j<p;j++)for(let r=1;r<p;r++){
@@ -130,7 +152,28 @@ function test(p,kap,C,rounds){
      }
    }
  }
- return {p,kap,C,laurentTests,relativeFits,maxFibre,deepSources,maxCone,rootsVerified};
+ return {p,kap,C,laurentTests,relativeFits,maxFibre,deepSources,maxCone,rootsVerified,flatSlices,flatPolePoints,flatMax};
 }
 const tests=[[19,0,5,8],[31,0,3,8],[61,0,19,8],[79,0,23,8],[17,12,3,8],[43,10,13,8],[67,16,7,8]];
 console.log(JSON.stringify(tests.map(a=>test(...a))));
+
+function trueDepth(){
+ const p=19n,D=p*p,mod=(x,d)=>(x%d+d)%d;
+ // Previously verified pure/nonpure split fixture, expressed in the OLD source signs.
+ const E=[36n,39n,30n,20n],F=[24n,25n,31n,1n],f=x=>x*x*x+4n*x;
+ const lev=([x,y,X,Y])=>f(x)-f(y)-f(X)+f(Y);
+ assert.equal(lev(E),lev(F));
+ assert.ok(mod(lev(F),p)!==0n);
+ const [u,v,U,V]=F,k=u-v,s=U-V,j=E[0]-E[1],r=E[2]-E[3];
+ assert.equal(mod(u*u+u*v+v*v+4n,D),0n);
+ assert.ok(mod(u*u+u*v+v*v+4n,p*D)!==0n);
+ assert.ok(mod(j*j-r*r,p)!==0n);
+ for(const x of E)assert.ok(mod(f(x)-f(u),p)!==0n);
+ const a=mod(j*k-r*s,D),b=mod(-r*k+j*s,D);
+ assert.equal(mod(j*a+r*b,D),mod((j*j-r*r)*k,D));
+ assert.equal(mod(r*a+j*b,D),mod((j*j-r*r)*s,D));
+ let rho=0n;while(mod(rho*(j*a+r*b)-(r*a+j*b),D)!==0n)rho++;
+ assert.equal(mod(k*rho-s,D),0n);
+ console.log(JSON.stringify({physicalLevel:String(lev(F)),physicalFreshPower:Number(D),exactFreshDepth:2,projectiveGapRecovery:Number(rho)}));
+}
+trueDepth();
