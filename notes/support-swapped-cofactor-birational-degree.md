@@ -69,3 +69,16 @@ Consequently the **actual swapped plane image degree is exactly 20 or 24**, acco
                         K_h(X)+X^2Y+XY^2-236Y=0
 \]
 contains the actual hit \((X,Y)=(7,37)\). Its three infinity points are simple, with both primitive directions and \([0:1:0]\). Smoothness is certified by the coprimality after substituting \(Y=(236-X^2)/(2X)\) from the \(Y\)-polar in eleven good characteristics; \(X=0\) has nonzero \(Y\)-polar. The actual midpoint is nonzero. The [previous true rational fixture](https://github.com/Su-long-ai/math/blob/899f69ad98e2b4b256e01d8821c541cd98190eb9/notes/support-tied-rational-cofactor-cubic-punctures.md) instead has a single first infinity place and hence exact swapped degree twenty-four. Neither fixture establishes that two useful forecasts or their pole profiles are supplied on an asymptotically excessive population.
+
+
+## 4. A single arbitrary fifth-root cubic: exact raw degree twelve
+
+On the same hard branch, the full raw projective curve in \((z,u,v)\) has **degree exactly twelve**. The six finite wrong points each contribute one to the affine raw pole divisor. At first infinity, if \(x<y\), the maximum of the true three raw poles is \(y/2\) because \(u,v\) have that order; if \(x=y\), \(z\) itself realizes \(y/2\) and the midpoint identity bounds \(u,v\) by it. The sum here is half the pullback of the first plane \(Y\)-pole degree \(4\cdot3=12\), hence another six. There are no other raw poles. The map given by \((z,u,v)\) is birational to its image: these are its original raw functions and determine \(X,Y,z\) and the companion midpoint. Thus six plus six is the actual projective degree, not just the degree of a chosen pair of equations.
+
+For original integers bounded by \(M\), apply [Paredes–Sasyk, Theorem 1.9](https://arxiv.org/pdf/2101.12174#page=3) to this integral affine three-coordinate curve at raw height \(M\). Its estimate is uniform in all cubic forecast coefficients and in the five actual named roots. There are \(L M^{1/12}\) genuine hard-branch completions per prefix. Including the prior absolutely paid branches and true fixed-gap flex gives, for just **one** arbitrary actual implicit cofactor-plane forecast of degree at most three,
+\[
+                           W_{\rm hit}\ll L\left(n^5 M^{1/12}+n^{5/2}\sqrt T\right).
+\]
+The main diagonal chart costs are smaller here. In the critical \(M\le n^{2+o(1)}\) case this excludes fixed-proportion coverage of an \(n^{5+\delta}\) excess for \(\delta>1/6\), with no second forecast or prescribed coefficient height. It is not an absolute fifth-power bound for a single cubic at every tiny \(\delta\).
+
+There is also an exact symmetric consequence of the two-forecast theorem. Apply the **same** first cubic forecast, from the same opposite quartet and same physical head, to both negative-slot recuts. Swapping the two negative slots is a measure-preserving involution of the original octets. Thus if the one-recut forecast covers weight \(W\) then its intersection with the swapped hit event is at least \(2W-T\), and the joint receiver bounds that intersection. On any fixed-power excess this forces \(W\le T/2+o(T)\), even when the first single-cubic determinant threshold is not met. It does not rule out coverage of an arbitrary smaller positive fraction.
