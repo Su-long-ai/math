@@ -52,4 +52,38 @@ check(plus.every((x,i)=>(x-minus[i])%p===0n)&&new Set([...plus,...minus]).size==
 const moment=j=>plus.reduce((s,x)=>s+x**j,0n)-minus.reduce((s,x)=>s+x**j,0n);
 check(moment(1n)===0n&&moment(2n)===0n&&moment(3n)!==0n&&moment(3n)%p===0n,'bad high moment test');
 const st={genuine:[A,B,D],privateRatioOffset:String(X),privatePrimes:primes.map(String),syntheticMoment3:String(moment(3n))};
+
+const Ftwo=[[132,18,138,160],[142,32,193,201],[142,30,74,110],[132,4,146,166],[192,24,155,75],[192,20,149,5],[132,2,282,288]];
+const Etwo=[[82,64,92,162],[12,398,184,418],[6,305,359,428]], SX=100000000127n, pp=17, ST=3762064;
+const topScore=Ftwo.map(G).map(BigInt), HH=topScore.reduce((M,z)=>z>M?z:M,0n), PY=2n*HH;
+const fi=[16482989n,2127719801n,25941073n,5263278949n,100007064191n,113002339n,401615663n];
+check(new Set([...Ftwo.flat(),...Etwo.flat()]).size===36&&new Set(topScore).size===7
+    &&new Set(Ftwo.map(R=>mod(f(R[1]),pp))).size===7,'two genuine loops did not keep private slots');
+const families=[[0,1,2,3],[0,4,5,6]];
+const Rs=families.map((L,j)=>{
+  const K=mod(G(Ftwo[L[0]]),pp),K2=mod(G(Ftwo[L[2]]),pp);
+  check(K!==K2&&mod(G(Ftwo[L[1]]),pp)===K&&mod(G(Ftwo[L[3]]),pp)===K2,'wrong assigned cell');
+  check(Ftwo[L[0]][0]===Ftwo[L[3]][0]&&Ftwo[L[1]][0]===Ftwo[L[2]][0]&&Ftwo[L[0]][0]!==Ftwo[L[1]][0],'wrong physical head turn');
+  const sig=[1n,-1n,1n,-1n];
+  for(let i=0;i<4;i++){
+    const E=i<2?Etwo[0]:Etwo[j+1],F=Ftwo[L[i]], z=SX+topScore[L[i]];
+    check(C(E)===ST&&C(F)===ST&&G(E)!==G(F)&&mod(G(E)-G(F),pp)===0&&live(E,F,pp)&&z%BigInt(pp)!==0n,'unlive real common source');
+  }
+  check(L.reduce((z,i,k)=>z+topScore[i]*sig[k],0n)===0n,'not exact zero');
+  const A=(SX+topScore[L[0]])*(SX+topScore[L[2]]),B=(SX+topScore[L[1]])*(SX+topScore[L[3]]);
+  check(A!==B&&valuation(A-B,BigInt(pp))>=1,'not locally close but globally unequal');
+  return {A,B};
+});
+for(let i=0;i<fi.length;i++){
+ const q=fi[i];
+ check(q>PY&&valuation(SX+topScore[i],q)===1,'bad family-wide prime');
+ for(let d=2n;d*d<=q;d++)check(q%d!==0n,'a purported family prime was composite');
+ for(let j=0;j<fi.length;j++)if(i!==j)check((SX+topScore[j])%q!==0n,'not private over both loops');
+ const base=((-SX)%q+q)%q, original=base>HH?base-q:base;
+ check(original===topScore[i],'private prime class did not recover the exact score');
+}
+const vm=Rs.map(({A,B})=>[fi[1],fi[4]].map(p=>valuation(A,p)-valuation(B,p)));
+check(vm[0][0]===-1&&vm[0][1]===0&&vm[1][0]===0&&vm[1][1]===-1,'private Kummer valuation block is wrong');
+st.samePrimeFamily={p:pp,S:ST,scores:topScore.map(String),privatePrimes:fi.map(String),offset:String(SX),valuationMinor:vm,localDepths:Rs.map(({A,B})=>valuation(A-B,BigInt(pp)))};
+
 if(typeof console!=='undefined')console.log(JSON.stringify(st));st;
