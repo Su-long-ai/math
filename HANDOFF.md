@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+[c5b24ffb: both physical heads stay fixed across a genuine signed board](checkpoints/original-bihead-private-prime-shifted-cubic-board.md). Every source and target on the rectangular core now shares its own fixed physical first head, yet every cross pair has a different private native prime. The same core admits polynomially many further target columns, or separately further source rows. The true score cross-ratios have independent prime valuations on an exact shifted rank-one rational surface. [Single-five-root forecast](https://github.com/Su-long-ai/math/blob/19435e80756a43887eac9c50247913cd27d394ac/notes/support-single-view-antilag-singular-reversal.md): on the regular **low-prime** least pure / stronger uniform-affine bank a single endpoint lookup already pays all near-complement hits globally, without an opposite forecast. Still missing a supplier or a universal global count.
+
+
 [856b1ec9: exact integer zero-sums on true privately marked lags](checkpoints/original-source-fixed-private-prime-lag-circuits.md). The **entire same source quartet** is now fixed on three distinct types of short return through almost every physical seed. On the raw-head/raw-mate circuit, all actual assigned primes are different, each divides exactly its own lag throughout the family, and the signed prime-times-complement terms add to zero over the integers, not just mod pQ. This supplies old-weighted support, not an above-self native phase or a global price of complementary labels. [Reproducible fixture](experiments/check_source_fixed_native_prime_circuits.js). Main theorem OPEN.
 
 
