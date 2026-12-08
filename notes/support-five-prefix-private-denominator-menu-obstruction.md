@@ -61,3 +61,19 @@ If desired both reduced denominators can simultaneously be required to have gcd 
 [Exact regression](../experiments/check_five_prefix_private_denominator_names.js): 146 modular/constant coprimality checks, then all actual roots and integer score equalities in four boxes. For example \(U=96,x=1028\) gives **47** genuine completions of the same five-root prefix with all nine full packets \(>M\), including \(u=98\) with minimum packet \(17596027195819\) and \(\gcd(v_h,v_v)=1\). These finite witnesses are independent of the asymptotic averaging argument.
 
 The mathematical use is narrow but necessary: a local theorem claiming subpower-many *actual* denominator labels after just this five-root prefix and those nine large private-packet hypotheses is false. The fixed-five stock here is not a supercritical globally weighted set, and an additional large separation gate fails for the particular cross gap \(A(u)-B(u)=3u\). A global proof needs precisely more than the local uniqueness given a packet and the largeness/private nature of that packet.
+
+## 5. Degree ten upgrade: remove the short raw gap, but not the known gcd screen
+
+For the same five-prefix and \(K_{3,3}\) definitions, replace the three polynomials everywhere by
+\[
+\begin{aligned}
+A(u)&=3888u^{10}-135u^4,\\
+B(u)&=3888u^{10}-1296u^7+81u^4+3u,\\
+C(u)&=3888u^9-648u^6-9u^3-1 .
+\end{aligned}
+\]
+Direct expansion gives the same \(A^3-B^3-C^3=1\), and \(12\mid B(x)\) for \(4\mid x\). Set \(n\asymp U^5,\ M\asymp U^{10}\). Then the actual eight roots are all \(\gg U^9\) and **every true pair gap** has magnitude \(\gg U^7\), even the closest pair \(A(u)-B(u)=1296u^7-216u^4-3u\). The fixed high-degree slots have distinct positive leading constants (and \(x/u\ge5\)); the two cubic-scale roles of §1 now have degree nine, again separated from the degree-ten roots and from each other. Thus all roots avoid a subcritical central hole, and even the shortest actual pair gap is \(\gg n^{7/5}\).
+
+All nine core tests are identical after replacing the core at \(07\) by \(Q_{07}/(u^2+xu+x^2)\) (no prefactor 81). This is a polynomial with integer coefficients: \(A(\omega x)=\omega A(x)\) for \(\omega^3=1\), so the monic quadratic factor has zero remainder. The cores at \(05,27\) have the same literal quotients as in §2. The degrees in the same order are \(20,18,18,20,20,18,18,18,20\). There are still 146 unit gcd tests at the very same characteristic and specialization, without degree loss. Repeat the log-loss argument with \(20\) in place of \(8\); this gives \(\gg U\) true same-five-prefix rows with all nine private packets \(\gg U^{18-\epsilon}\), and actual literal denominator menus each \(n^{1/5-o(1)}\), on the same set of rows. This excludes short raw separation as an explanation of the local label menu. [Degree-ten exact regression](../experiments/check_five_prefix_private_denominator_degree10.js) tests all 146 algebraic gates, all raw pair gaps in its boxes, and at \(U=96,x=960\) finds all **97/97** actual completions with every packet \(>M\).
+
+**Known arithmetic caveat:** these fixed-five fixtures do **not** evade the pure least-height large-gcd deletion. In both versions the fixed true \(9b,10b\) share \(b\), and the moving true \(A(u),B(u)\) share \(u\). The large packets themselves exclude raw aliases at their own primes, but that does not imply the other, independently known, raw-gcd screen is satisfied. The preceding macro affine octet fixture in the [shared-denominator note](support-shared-recut-denominators-and-private-packets.md#4-why-nine-private-oversized-packets-alone-cannot-force-an-integer-impossibility) is complementary: all pairwise raw gcds there are bounded by fixed nonzero affine resultants and all physical gaps are macroscopic, but that fixture alone does not put polynomially many denominator names on one fixed-five prefix.
