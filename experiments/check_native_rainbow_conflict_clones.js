@@ -15,6 +15,7 @@ function verifyZero(F,E,p,q,S,fullyLiveQ) {
  const K=[mod(G(F[0]),p),mod(G(F[1]),p)],hs=[F[0][0],F[2][0]],ms=F.map(r=>r[1]);
  check(K[0]!==K[1]&&F[1][0]===hs[0]&&F[3][0]===hs[1]&&new Set(hs.concat(ms)).size===6,'physical heads/mates');
  check(new Set(ms.map(z=>mod(f(z),p))).size===4,'native mate rainbow');
+ check(new Set(F.map(G)).size===4&&mod(G(F[0])-G(F[2]),p*(q||1))===0&&mod(G(F[1])-G(F[3]),p*(q||1))===0,'nonzero exact score turns');
  check(new Set(F.flat().concat(E.flat())).size===22&&F.flat().concat(E.flat()).length===24,'unexpected physical raw overlap');
  check([...F,...E].every(r=>S===C(r)),'wrong actual level');
  check(!q||new Set([...F,...E].map(r=>mod(G(r),q))).size===1,'not one old box');
@@ -65,7 +66,7 @@ const synthetic=[[0,0,0],[1,0,0],[1,0,1],[0,1,1],[0,1,2],[2,0,2],[2,0,3],[0,0,3]
 check(verifyRelations(synthetic)===4&&new Set(synthetic.map(e=>e.h)).size===3,'clone counterexample guard');
 const ds=new Map(), n=105, p=11, q=2;
 for(let x=1;x<=n;x++)for(let z=1;z<=n;z++)if(x!==z){const g=f(x)-f(z);if(!ds.has(g))ds.set(g,[]);ds.get(g).push([x,z]);}
-const stats={banks:0,trueEdges:0,physicalHeads:0,clones:0,conflicts:0,unrestricted:0,guarded:0,blocked:0,nonzero:0,zeroFixture,oldBoxFixture};
+const stats={banks:0,trueEdges:0,physicalHeads:0,clones:0,conflicts:0,unrestricted:0,guarded:0,blocked:0,nonzero:0,sourceConflictArcs:0,fullyPrivate:0,nonzeroScoreTurns:0,zeroFixture,oldBoxFixture};
 for(const S of [63,126,189,252,504,728,1459,1512,1728,6,7,8,9,13,19,26,36,56,72,90,91,117,133,152,217,259,342,392,468,511,513,637,702,756,999,1008]){
  const all=[];
  for(const [g,ls]of ds)for(const [h,z]of ls)for(const [u,v]of ds.get(g-S)||[])
@@ -102,7 +103,9 @@ for(const S of [63,126,189,252,504,728,1459,1512,1728,6,7,8,9,13,19,26,36,56,72,
     return [xy(t)[0],xy(t,true)[1]];
    });
    const predicts=(i,j)=>pred[i]&&xy(E[j].F)[0]===pred[i][0]&&xy(E[j].F,true)[1]===pred[i][1];
-   const conflicts=(i,j)=>i!==j&&(predicts(i,j)||predicts(j,i)||
+   const sourceOverlap=(i,j)=>i!==j&&E[i].E.some(x=>E[j].E.includes(x));
+   stats.sourceConflictArcs+=E.reduce((s,_,i)=>s+E.filter((_,j)=>sourceOverlap(i,j)).length,0);
+   const conflicts=(i,j)=>i!==j&&(predicts(i,j)||predicts(j,i)||sourceOverlap(i,j)||
       Math.abs(E[i].F[1]-E[j].F[1])<=1||Math.abs(E[i].F[2]-E[j].F[2])<=1);
    const adj=E.map((_,i)=>E.map((_,j)=>j).filter(j=>conflicts(i,j))),col=color(adj);
    for(let i=0;i<m;i++)for(const j of adj[i])check(col[i]!==col[j],'forbidden pair kept in same clone');
@@ -123,9 +126,15 @@ for(const S of [63,126,189,252,504,728,1459,1512,1728,6,7,8,9,13,19,26,36,56,72,
     const V=W.reduce((s,e,i)=>s+(-1)**i*f(e.F[1]),0);
     check(mod(V,p*q)===0,'voltage mod pQ');
     stats.guarded++;stats.nonzero+=+(V!==0);
+    const exact=W.map(e=>G(e.F)),source=L.get(k).E.concat(L.get(l).E),privateRaw=W.flatMap(e=>e.F.slice(1));
+    if(new Set(exact).size===4){
+     check((exact[0]-exact[1])*(exact[2]-exact[3])!==0&&mod(exact[0]-exact[1],p*q)===0&&mod(exact[2]-exact[3],p*q)===0,'not nonzero literal K turn');
+     stats.nonzeroScoreTurns++;
+     if(new Set([hs[i],hs[j],...source,...privateRaw]).size===22)stats.fullyPrivate++;
+    }
    }
   }
  }
 }
-check(stats.guarded>0&&stats.blocked>0&&stats.clones>stats.physicalHeads,'insufficient true clone regression');
+check(stats.guarded>0&&stats.blocked>0&&stats.clones>stats.physicalHeads&&stats.fullyPrivate>0&&stats.nonzeroScoreTurns>=stats.fullyPrivate,'insufficient true clone or full privacy regression');
 if(typeof console!=='undefined')console.log(JSON.stringify(stats));stats;
