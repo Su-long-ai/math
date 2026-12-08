@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+[02457d1c: all sixteen genuine cross-edge packets are simultaneously coprime](checkpoints/original-sixteen-coprime-physical-chord-packets.md). Each has power-size product, and its split prime powers survive every compatible reduced denominator; this does not say sixteen individual primes or sixteen range-size moduli. [Separate true-integer same-native-p obstruction](https://github.com/Su-long-ai/math/blob/15346148d3bce9f0505fd3cf2c5575e104c326eb/notes/support-true-native-matching-rms-countermodel.md): one complete dense integer cell on a single genuine lag prime can have only near-self-sized mixed traces for **all** nonprincipal characters. The first construction has potentially very large height and supplies no global excess. A successful lower must exploit more than this local density and liveness.
+
+
 [fd8042f3: genuinely private CRT packets on individual edges of the same eight roots](checkpoints/original-twelve-isolated-physical-chord-packets.md). A least pure-cubic counterexample, or a least counterexample to the stronger coefficient-uniform sector statement, must place almost all weight on octets with **nine pairwise coprime actual chord moduli each exceeding the chord’s own raw scale by a power of n**, across any 3-positive/3-negative sextet; alternatively twelve pairwise coprime power-sized moduli private among the edges outside any fixed perfect matching. The latter isolate each true pair from all six other scores. This uses two compatible five-root observations on the very same physical cofactor, not independent prime choices. The names are still endpoint-dependent; these are not automatically the native signed lag prime. No global fifth-power proof.
 
 
