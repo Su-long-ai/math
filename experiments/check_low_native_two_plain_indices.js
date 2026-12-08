@@ -14,7 +14,7 @@ const sq=([a,b])=>a*a+b*b;
 const ee=x=>[Math.cos(2*Math.PI*mod(x,1)),Math.sin(2*Math.PI*mod(x,1))];
 function close(x,y){assert(Math.abs(x-y)<1e-7*(1+Math.abs(x)+Math.abs(y)),[x,y]);}
 let possible=0, dependent=0, realindices=0;
-for(const [B,b0] of [[1,0],[2,0],[2,1]]){
+for(const [B,b0,R0] of [[1,0,1],[2,0,1],[2,1,1],[1,0,2],[1,0,3]]){
   const periods=ps.map(p=>(p-1)/gcd(B,p-1));
   const gridB=periods.reduce(lcm,1);
   const rows=ps.map((p,k)=>{
@@ -23,7 +23,7 @@ for(const [B,b0] of [[1,0],[2,0],[2,1]]){
     const d2=R.reduce((z,[h,i,c])=>z+sq(c),0);
     const v=[],T=[],us=[],mus=[];
     for(let t=0;t<gridB;t++){
-      const b=B*t+b0, axis=mod(b,p-1)===0;
+      const b=B*t+b0, axis=(p-1)/gcd(mod(b,p-1),p-1)<=R0;
       const phi=R.map(([h,i,c])=>mul(c,ee(b*i/(p-1))));
       const F=Array.from({length:p},(_,A)=>R.reduce((acc,[h,i,c],r)=>add(acc,mul(phi[r],ee(A*h/p))),[0,0]));
       v[t]=F.reduce((r,x)=>r+sq(x),0)/p;
@@ -48,7 +48,7 @@ for(const [B,b0] of [[1,0],[2,0],[2,1]]){
     for(let A=0;A<gridP;A++){
       const v=sq(rows.reduce((s,r)=>add(s,r.T[t][A%r.p]),[0,0]));
       got+=v;
-      if(rows.every(r=>A%r.p!==0 && mod(B*t+b0,r.p-1)!==0))best=Math.max(best,v);
+      if(rows.every(r=>A%r.p!==0 && (r.p-1)/gcd(mod(B*t+b0,r.p-1),r.p-1)>R0))best=Math.max(best,v);
       realindices++;
     }
   }
