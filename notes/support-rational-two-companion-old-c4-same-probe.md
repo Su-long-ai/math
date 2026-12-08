@@ -78,3 +78,19 @@ This short real window is not the long ordinary Haar ensemble of §3; in particu
  \Phi=\frac{2022664646795926129675711}{47240273077852473939952018569}.
 \]
 The product of both unknown companion packets divides the denominator times the known seed cofactor product. The original old signed square real part is \(0.9991889982\); adding \(t=1\) at this same genuine rational word gives \(0.9991997945\), with all four named private depths primitive. This is a finite algebra, scale and phase check, not a proof that a hypothetical excess is supported on the wide/short score sector.
+
+
+## 5. Shared ordinary integer can include the literal old-native words
+
+Fix the generator at the actual old assigned \(p_o\). Let \(U_0\in\mathbb F_{p_o}\) be the original additive \(H'\)-curl and \(V_0\in\mathbb F_{p_o}^{\times}\) the original multiplicative cross ratio of the four literal \(I\)'s. With any fixed indices \(a,b\in\mathbb Z\), use one scalar exact observation
+\[
+         Z=\Phi +\frac{aU_0}{p_o}
+                    +\frac{b\,\log(V_0)}{p_o-1}\pmod1.
+\]
+Here the last two words are genuinely from the original old large-prime cell, **unchanged** from their native definitions. The same single ordinary index \(t\) acts on all three components (it is not separate independent frequencies). One knows the integer \(T_0=p_o(p_o-1)\) from the real seed's original label. Elementary exact denominator arithmetic gives
+\[
+         \operatorname{den}(\Phi)\mid T_0\operatorname{den}(Z).
+\]
+Therefore (3) still gives divisor menus for both hidden actual packet products from \(\operatorname{den}(Z)\) times the known early \(T_0\) and four seed cofactors. At fixed exact \(Z\bmod1\) the headless CRT reads both actual companions up to \(L\), now even **without** knowing the two old-native values separately. No pairwise coprimality of tame periods with the fresh packet has been assumed. If summing two layouts and exposing the last companion pair at coefficient \(m\ne0\), \(mZ\) has at most \(|m|\) preimages mod \(1\). Thus the long-interval shared-index moment upper from §3 remains \(L\|m\|_\infty/R^2\) for this combined one-probe law.
+
+The short-window lower of §4 does **not** transfer to this combined \(Z\) with an arbitrary nonprincipal old-native \((a,b)\): while its \(\Phi\)-part is near one, the other two are not. In fact the same sixteen-root regression explicitly checks the distinction: using the first primitive tame index, \(a=b=1\) at \(p_o=59\), the original old-\(Q\) sign and the added \(\Phi\) on their own have real part \(0.9991997945\), but the combined new index \(t=1\) at \(Z\) has real part \(-0.8325118206\). Its exact denominator still supplies the same companion-packet divisor receipt after multiplication by the known \(T_0\). Thus a true ultra-sparse same-probe self estimate here coexists with an actual sign loss if one activates the original native phase without a further correlation theorem.
