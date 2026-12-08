@@ -82,3 +82,20 @@ The actual integer circuits obey the exact private-prime relation of 856b on thi
 **Scope.** The chart has thin native cells and only \(O(n)\) marked edges on its displayed stock; the needed \(U/n\gg n^c\), \(R=U/P\gg n^{c'}\), growing live \(Q\), and original diffuse excess normalization are not supplied. Nor can this be combined with the earlier thick chart by renaming its level or its p's: the present \(C\) comes from a different normalized arithmetic representation. In particular this does not refute a use of real private raw circuits *together* with a thick high-mass stock, or solve the original fifth-scale theorem.
 
 [Exact integer regression](https://github.com/Su-long-ai/math/blob/780236deaec0219404bc4a3ac6262650deecce41/experiments/check_growing_mahler_private_raw_circuits.js) uses three distinct full sources, four raw-shadow private circuits per true seed, 74 positive integer roots with up to 161 digits, bona fide dyad primes in [20011,40022], 39 literal active mixed edges, 1,482 exact cross-lag privacy checks, and 36 exclusive nonseed CRT phase coordinates. It verifies all actual rational-identity, global prime-factor, and H′/I scale readbacks. As in the other regressions, this finite dyad does not substitute for the split-prime/variance argument.
+
+
+## 5. A genuine bounded old-conductor obstruction for this architecture
+
+The absence of growing old \(Q\) in this particular model is forced, not simply an untested gate. More generally take any **fixed positive rational** gluing data \(h_0,z_0,c_1,c_2\) with \(h_0^3+c_1^3=c_2^3-z_0^3\), and the same Mahler left chart \(H(a)=9c_1a^4,\ Z(a)=c_1(9a^4-3a)\). Suppose all true upper scores of its four returned rows are congruent to the seed score modulo a common old conductor. Already the first and third path scores impose \(H(a)^3\equiv h_0^3,\ Z(a)^3\equiv z_0^3\). The two exact univariate polynomials here have **no common complex zero**.
+
+In fact, divide by \(c_1\), write \(h=h_0/c_1,\ z=z_0/c_1,\ g=c_2/c_1\), and suppose at a common zero \(H/c_1=\omega h,\ Z/c_1=\omega\nu z\), with \(\omega^3=\nu^3=1\). Their difference yields \(a=\omega(h-\nu z)/3\), and \(9a^4=\omega h\) gives
+\[
+                           (h-\nu z)^4=9h.                       \tag{A}
+\]
+If \(\nu\ne1\), write \(h/z-\nu=A+iB\) where \(A=h/z+1/2>0\), \(B=\pm\sqrt3/2\). Its fourth power has imaginary part \(4AB(A^2-B^2)\). A positive rational \(h/z\) cannot make this zero: \(A^2=B^2\) would require \(h/z=(\sqrt3-1)/2\). If \(\nu=1\), the normalized parameter \(a/\omega=(h-z)/3\) is rational. Writing \(v=9((h-z)/3)^3-1\), the Mahler identity gives \(h^3-z^3-v^3=1\), whereas the gluing assumption gives \(h^3+z^3+1=g^3\). Thus \(g^3+v^3=2h^3\). By the classical descent excluding nonconstant three rational cubes in arithmetic progression (recorded in [Darmon–Granville, §2.1](https://www.math.mcgill.ca/darmon/pub/Articles/Research/12.Granville/pub12.pdf#page=8)), it forces \(g=v=h\); the \(v=0\) possibility would require \(2\) to be a rational cube. Consequently \(z^3=-1\), contrary to positivity.
+
+Therefore for fixed parameters the whole common old \(Q\), including arbitrary powers, divides a fixed nonzero integral Bézout constant of the two cleared polynomials, multiplied at most by the fixed scalar contribution of clearing the raw scale. At good primes, even with varying polynomial-height gluing data, every such prime must belong to the prime support of the following **early** nonzero integer, after clearing one common denominator:
+\[
+   \prod_{\nu^3=1}\big((h_0-\nu z_0)^4-9c_1^3 h_0\big).
+\]
+Indeed apply (A) in an algebraic closure of the residue field; this product is the rational value at \(\nu=1\) times the quadratic norm of the two primitive factors. In the concrete example it is 57960627879786573794166925473400898991167171714625. This structure is specific to the matched Mahler family and reads \(h_0,z_0\) and \(c_1^3=C-h_0^3\) before the unseen variable \(a\). It proves neither that all true raw circles arise from this family nor that a growing old conductor is excluded on arbitrary variable data.
