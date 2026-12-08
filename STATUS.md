@@ -1,5 +1,8 @@
 # STATUS
 
+[bed8ae1d: a genuine mixed phase at the secondary factors and an actual ordinary two-port nonprincipal native lower coexist on the same weighted stock](checkpoints/original-two-literal-native-probe-after-real-secondary-mixed-twists.md). The original assigned low-scale prime uses only its numerical H′ and canonical I, no extra readings or deeper digits. Four common integers hash the native prime to a test; reselect the old Q witness only once on the final true graph. Thick-source pooling gives the honest sparse diagonal even after prescribing the genuine second-packet mixed phase. Arbitrary unit twists also get that scale, so there is still no excess-specific surplus and the main theorem is OPEN.
+
+
 [4ca2366e: on the pure mixed branch, even an arbitrary new phase-degree≤5 polynomial at every actual five-prefix cannot explain the fresh factors](checkpoints/original-mixed-literal-arbitrary-five-prefix-forecasts-and-cubic-norm-pell.md). The literal phase is generically degree six, and now stays degree six at all but divisor-many true integer heads per fixed source: the quadratic splitting norm becomes a quadratic in the head cube, with a nonzero uniform Pell ledger. For general cubics the analogous unconditional per-head receiver excludes quadratics and any degree≤5 forecast without a cubic factor. This rules out genuinely arbitrary coefficient tables, not just bounded-degree head graphs. Other regular branches and genuinely joint late information remain; the unrestricted scalar eighth moment is OPEN.
 
 
