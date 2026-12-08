@@ -1,5 +1,8 @@
 # STATUS
 
+[f28f1bc4: both sides now grow, and the true tables cannot be independently redrawn](checkpoints/original-growing-two-private-code-boards-empirical-coupling.md). On the same regular low-prime positive branch, each side can have (log n)^θ complete physical rows while every entry keeps two globally disjoint labels. Given just the source rows, the real native table and its real secondary-factor table always decode the same full target vector. Independently redrawing each table from its own **actual conditional population** matches with probability at most exp(−c(log n)^(1+θ)). This quantifies a real dependence, not a contradiction: no existing upper makes the two actual alphabets independent or gives the raw native nonprincipal surplus. Main scalar theorem OPEN.
+
+
 [16bc481d: two independent arithmetic labels at every actual grid entry](checkpoints/original-bihead-second-nonnative-private-lag-packets.md). On the regular low-native positive bank (least pure or stronger uniform-affine version), every fixed-size true two-head rectangle can be supplied with BOTH its named native prime AND a separate packet >n^κ, coprime to every native prime and every other cell’s lag. A shared hidden target and two real source shifts turn repeated high prime powers into a uniform quadratic-norm/Thue count. Either set of labels alone recovers the opposite score by CRT given enough fixed source rows. The actual number of possible label tables remains unpaid; no signed claim is transferred between prime scales. [One-prefix growing-star variant](https://github.com/Su-long-ai/math/blob/8e1953cbb974c9d9a99c46acaeac76c277a103c9/notes/support-real-same-prefix-private-antilag-stars.md).
 
 
