@@ -86,4 +86,25 @@ const vm=Rs.map(({A,B})=>[fi[1],fi[4]].map(p=>valuation(A,p)-valuation(B,p)));
 check(vm[0][0]===-1&&vm[0][1]===0&&vm[1][0]===0&&vm[1][1]===-1,'private Kummer valuation block is wrong');
 st.samePrimeFamily={p:pp,S:ST,scores:topScore.map(String),privatePrimes:fi.map(String),offset:String(SX),valuationMinor:vm,localDepths:Rs.map(({A,B})=>valuation(A-B,BigInt(pp)))};
 
+
+const decoded=families.map((fc,seq)=>{
+ const z=fc.map(i=>Ftwo[i][1]);
+ const singleGivenHead=Ftwo[fc[1]][0], namedVoltage=f(singleGivenHead)-f(z[1])-G(Etwo[0]);
+ check(namedVoltage!==0&&md(namedVoltage,pp)===0,'one designated head did not produce genuine prime dividend');
+ let K=mod(G(Etwo[0]),pp);
+ const read=[];
+ for(let i=0;i<4;i++){
+  const residue=mod(K+f(z[i]),pp);
+  check(residue===mod(f(Ftwo[fc[i]][0]),pp),'head read drift');
+  read.push(residue);
+  if(i%2===1&&i+1<4)K=mod(K+f(z[i])-f(z[i+1]),pp);
+ }
+ return {singleGivenHead,namedVoltage,headScoreResidues:read};
+});
+// Test the opposite-sign two-missing algebra on a genuine mate word;
+// exact *total* moments are supplied as data here, not assumed zero on this short example.
+const wt=families[0].map(i=>BigInt(Ftwo[i][1])), U=wt[0]-wt[1], W=wt[0]**2n-wt[1]**2n;
+check(U!==0n&&W%U===0n&&(W/U+U)/2n===wt[0]&&(W/U-U)/2n===wt[1],'two hidden opposite-signed mates not reconstructed');
+st.rawWordDecode=decoded;
+
 if(typeof console!=='undefined')console.log(JSON.stringify(st));st;
