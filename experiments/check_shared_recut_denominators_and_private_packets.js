@@ -67,3 +67,20 @@ for(let m=10;m<=2000;m++){
 }
 assert(found);
 console.log(JSON.stringify({tested,shared,powers,four,zero,half,split,fixtures,affineFamily:{distinctIrreducibles:types.size,finiteAllEdgeHits:found,chosen}},null,2));
+
+function actualTripleFixture(R,S,ps,expectedMods,expectedTests){
+ const Rb=R.map(BigInt), Sb=S.map(BigInt);assert.equal(new Set(R.concat(S)).size,8);
+ const level=Z=>Z[0]**3n+Z[1]**3n-Z[2]**3n-Z[3]**3n;
+ const t=level(Rb);assert.notEqual(t,0n);assert.equal(t,level(Sb));
+ const [a,b,c,d]=Rb,Qg=(x,y)=>x*x+x*y+y*y;
+ const P0=Qg(a,c)*Qg(b,d),P1=Qg(a,d)*Qg(b,c),P2=Qg(a,-b)*Qg(c,-d);
+ const v=[P0/gcdB(P0,(a-d)*(b-c)),P1/gcdB(P1,(a-c)*(b-d)),P2/gcdB(P2,(a-d)*(b-c))];
+ const mods=ps.map(p=>Rb.map(x=>Number(x**3n%BigInt(p))));
+ const tests=ps.map(p=>v.map(x=>x%BigInt(p)===0n));
+ assert.equal(JSON.stringify(mods),JSON.stringify(expectedMods));
+ assert.equal(JSON.stringify(tests),JSON.stringify(expectedTests));
+ return {t:String(t),ps,R,S,mods,tests};
+}
+const oppositeSignCRT=actualTripleFixture([2731,1031,2447,1315],[1243,2519,1951,1811],[7,13],[[1,1,1,6],[1,12,1,8]],[[true,true,true],[true,false,true]]);
+const differentTriples=actualTripleFixture([194650,112690,194054,113286],[132733,174607,173415,133925],[31,13,19],[[1,1,1,23],[1,8,1,12],[8,1,1,18]],[[true,true,false],[true,false,true],[false,true,true]]);
+console.log(JSON.stringify({oppositeSignCRT,differentTriples},null,2));
