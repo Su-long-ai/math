@@ -90,7 +90,7 @@ st.samePrimeFamily={p:pp,S:ST,scores:topScore.map(String),privatePrimes:fi.map(S
 const decoded=families.map((fc,seq)=>{
  const z=fc.map(i=>Ftwo[i][1]);
  const singleGivenHead=Ftwo[fc[1]][0], namedVoltage=f(singleGivenHead)-f(z[1])-G(Etwo[0]);
- check(namedVoltage!==0&&md(namedVoltage,pp)===0,'one designated head did not produce genuine prime dividend');
+ check(namedVoltage!==0&&mod(namedVoltage,pp)===0,'one designated head did not produce genuine prime dividend');
  let K=mod(G(Etwo[0]),pp);
  const read=[];
  for(let i=0;i<4;i++){
