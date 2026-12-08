@@ -1,0 +1,39 @@
+# A mixed zero of the old angular port supplies live literal ports on both singly transposed physical recuts
+
+**Unrestricted eighth moment OPEN.** This upgrades the [individual two-shore squarefree supply](original-individual-squarefree-antilag-cannot-be-owned-by-two-shores.md) on its stated physical low-native least-example bank (pure, or stronger coefficient-uniform affine least example; not an assumed descent for an arbitrary fixed nonpure cubic). At a surviving secondary factor where the original mixed determinant is zero, the *same eight physical inputs* carry both the literal crossed additive port and the canonical multiplicative port as nonzero units, on each of two specified singly transposed presentations. No signed winner or factorization of the weights is transferred from the old presentation.
+
+## Literal bookkeeping
+
+Let \(E=(a,y;A,Y),F=(b,v;B,V)\) have the same nonzero integral level \(C=G-L\), where \(G=f(a)-f(y), L=f(A)-f(Y)\). The two actual legs have the same integer lag \(t=G-f(b)+f(v)=L-f(B)+f(V)\ne0\). Use \(j=a-y,r=A-Y,k=b-v,s=B-V\). For each upper list choose either \((a,y,b,v)\) or \((a,b,y,v)\); independently for the lower list choose \((A,Y,B,V)\) or \((A,B,Y,V)\). On either list the first-minus-second gap is the source gap, third-minus-fourth the target gap. In presentation \(i,h\) let these four gaps be \(J,R;K,S\) (upper/lower source; upper/lower target), and \(C_{ih}\) its own source upper score minus its source lower score, equal to the analogous target difference over the integers since both signed legs still equal \(t\). For \(q\mid t\), the actual un-crossed rational chart and canonical integer are
+\[
+ X_{ih}=C_{ih}(JK-RS)/[(J-R)(K-S)],\qquad
+ I_{ih}=C_{ih}(J-R)KS(K-S)(JK-RS).
+\]
+The *literal crossed* \(H'_{ih}=X_{1-i,1-h}\) on this congruence, by [the own-root formula §2](https://github.com/Su-long-ai/math/blob/57b3ff0baf4eba043d38f09c7e7f2c756ff0d270/notes/support-literal-alternate-rootwise-crt-splice.md). Complement both bits, not just one. Thus \(X_{01},I_{01},X_{10},I_{10}\) being units gives **both** literal pairs \((H'_{01},I_{01})\) and \((H'_{10},I_{10})\) on precisely their respective eight-root presentations.
+
+## Five-prefix, not a flag supplied after revealing the target
+
+Let \(q\) divide the actual \(t\) and \(jk-rs\); put \(\alpha=j/r\). The source unary factors \(jrGL\) are nonzero integers; include them and the leading coefficient in the allowed vocabulary. At such a prime, with \(K_0=k,Z=B\),
+\[
+ P_b(K_0)=f(b)-f(b-K_0)-G=0,\qquad
+ U(Z,K_0)= f(Z)-f(Z-\alpha K_0)-L=0.
+\]
+The real unknowns \(v,V\) are \(b-K_0,Z-\alpha K_0\) modulo \(q\). Form the product \(g\) of the six displayed polynomial factors of \(I\) (level, the two gap differences, two target gaps, mixed determinant) on both \(01\) and \(10\). Substituting these real expressions, form
+\[
+ \Phi_E(b)=\mathrm{Res}_{K_0}\big(P_b,\mathrm{Res}_{Z}(U,g)\big),
+\]
+with powers of \(r\) cleared *before* specialization. Fixed-degree Sylvester determinants make this a bounded-degree polynomial in the true opposite head \(b\), of polynomial height. If a physical mixed singularity and one bad recut factor coincide modulo \(q\), the integer \(\Phi_E(b)\) vanishes modulo \(q\), including reductions where degrees drop.
+
+For nonvanishing assume \(L\ne\alpha G\). Over \(\overline{\mathbb Q}(b)\), \(P_b\) is irreducible: reducing a reducible cubic \(f(b)-f(v)=G\) would give a line; a vertical line is impossible, and depressing \(f\) and comparing a candidate \(v=\lambda b+\mu\) gives \(\lambda^3=1,\mu=0\), hence \(G=0\), impossible. If the resultant vanished identically, all upper branches, in particular the small branch \(K_0\sim G/(3f_3b^2)\) at infinity, would admit a lower root with \(g=0\). Its two possible lower expansions both satisfy \(Z/b\to w,\ (Z-\alpha K_0)/b\to w,\ w^2=L/(\alpha G)\ne0,1\): divide the quadratic in \(Z\) by \(\alpha K_0\), or directly balance its quadratic leading term with the fixed \(L\).
+
+On \(01\): \(J=j,\ K=K_0,\ R=A-Z\sim-wb,\ S=Y-Z+\alpha K_0\sim-wb\). Level \(C_{01}=G-f(A)+f(Z)\sim f_3w^3 b^3\); the mixed determinant has leading term \(-w^2 b^2\). Both gap differences are asymptotic to \(wb\); both target gaps are nonzero, including the small \(K_0\). On \(10\): \(J=a-b\sim-b,\ K=y-b+K_0\sim-b,\ R=r,\ S=\alpha K_0\ne0\). The level \(C_{10}=f(a)-f(b)-L\sim-f_3 b^3\), the gap differences are of order \(b\), and \(JK-RS\sim b^2\). Thus no factor vanishes on *either* lower expansion, contradiction. Indeed for these two recuts alone this comparison uses only \(w\ne0\); the \(w^2\ne1\) exception below is needed only for the additional unchanged original literal \(H'_{00}\).
+
+On \(11\) the factors of its rational port are \(a-b-A+Z,\ y-v-Y+V,\ (b-a)(v-y)-(Z-A)(V-Y),\ f(a)-f(A)-f(b)+f(Z)\). A zero on the small branch forces \(w=1,1,\pm1,w^3=1\), respectively. Since \(w^2\) is rational, \(w^3=1\) would give \(w=1\). Thus the product of these four factors may be incorporated as well whenever \(L\ne\alpha G\). Consequently the **unchanged original literal \(H'_{00}\)** remains nonzero even at the same prime where its original partner \(I_{00}\) vanishes. The coordinate is not silently replaced by a surrogate there.
+
+## Which records and which modulus were paid?
+
+For \(L=\alpha G\), write \(\alpha=u/v_0\) reduced. Exactness gives \(G=C v_0/(v_0-u)\), \(L=C u/(v_0-u)\); the denominator is nonzero as \(C\ne0\). Since \(u\mid j\mid G\), \(v_0\mid r\mid L\), coprimality gives \(u,v_0\mid C\). There are \(n^{o(1)}\) ratios and exact score pairs per level; each nonzero score has divisor-many integral binary representations (fixed gap divides the score; the remaining equation is quadratic). Against the whole opposite shore over all levels this costs \(M^{o(1)}n^4\), without prime enumeration. Alternatively omit the optional original \(H'_{00}\) assertion and do not delete this resonance at all.
+
+For each remaining true \(E\), the early polynomial is nonzero and hence vanishes over the integers at \(O(1)\) heads \(b\). These heads cost \(M^{o(1)}n^5\) before choosing primes: \(n^4\) sources, \(O(1)\) heads, \(n\) choices of \(v\), and divisor-many completions of the true nonzero opposite binary score (as imposed on the physical bank). These are harmless against the fixed-power excess. Else put the actual nonzero \(\Phi_E(b)\) and all needed nonzero unary factors into \(v(E,b)\); the opposite prefix remains free to supply its own allowed vocabulary. The two-shore theorem gives, outside a power-small original weighted loss, an actual squarefree factor \(D>n^\tau\) of \(|t|\) off the assigned \(p\), old \(Q\), and all these flags. Each prime \(q\mid \gcd(D,jk-rs)\) therefore admits both specified fully live recuts **at that same prime**. If this part has product \(>n^{\tau/2}\), a single common recut (in fact either of two) works throughout a polynomial-size squarefree modulus; otherwise the complementary product \(>n^{\tau/2}\) has original mixed determinant invertible. This latter assertion alone says nothing about the crossed port on that complementary product.
+
+[Exact experiment](https://github.com/Su-long-ai/math/blob/2ceab5fecaac1b3fd361c48ab805de049a0f2309/experiments/check_same_lag_mixed_guard_four_literal_eliminants.js) checks the literal \(11\)-factor Sylvester guards at 866 field solutions for 120 head cases and 1,404 actual shifted octet layouts with original mixed singularity and both singly transposed recuts live. This is a finite audit, not the packet proof. For example \(f=x^3,C=19\) with true source \((3,15;33,34)\), target \((50,36;44,19)\), \(q=13\): the original mixed determinant is zero and all six factors are nonzero on \(01,10,11\). Other raw layouts have singular extra recuts *before* the necessary early exclusion. No claim of unrestricted counting or phase surplus follows.
