@@ -65,4 +65,31 @@ for(const R of fixtures){
  st.fixtures.push({p:R.p,q:R.q,S:R.S,V,results:out});
 }
 check(st.closedStarts>0&&st.closedStarts<st.totalStarts,'expected both closure and rejection');
+
+const W=baseCycle(fixtures[0]), marks=W.map(e=>[f(e.mate),e.F[0],0]);
+function mul(a,b,q) {
+ const zz=[a[0]+b[0],a[1]+b[1],a[2]+b[2]+a[0]*b[1]-a[1]*b[0]];
+ return q?zz.map(x=>mod(x,q)):zz;
+}
+const word=(identity,q,reverse=false)=>{
+ let g=identity.slice();
+ for(let i=0;i<4;i++){
+  const ii=reverse?3-i:i; g=mul(g,marks[ii].map(v=>v*(reverse?-sig[ii]:sig[ii])),q);
+ }return g;
+};
+const heis=word([0,0,0],0);
+check(heis[0]===0&&heis[1]===0&&heis[2]!==0,'expected a real area not detected by additive balances');
+const direct=marks.reduce((v,a,i)=>v+marks.slice(i+1).reduce((w,b,r)=>w+sig[i]*sig[i+1+r]*(a[0]*b[1]-a[1]*b[0]),0),0);
+check(direct===heis[2]&&word([0,0,0],0,true)[2]===-direct,'wrong ordered area or inverse');
+st.heisenberg={exact:heis,checked:0,moduli:[]};
+for(const q of [5,7,11,13,17,19]){
+ let retained=0;
+ for(let a=0;a<q;a++)for(let b=0;b<q;b++)for(let c=0;c<q;c++){
+  const x=[a,b,c], y=word(x,q);
+  const closed=y.every((z,i)=>z===x[i]);
+  check(closed===(mod(direct,q)===0),'nonabelian sheet condition is wrong');
+  retained+=+closed;st.heisenberg.checked++;
+ }
+ st.heisenberg.moduli.push([q,retained]);
+}
 if(typeof console!=='undefined')console.log(JSON.stringify(st));st;
