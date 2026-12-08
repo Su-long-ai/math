@@ -88,7 +88,7 @@ for _ in range(3):
     assert U>=120 and e*e-30*w*w==4
     d=363*e*e+3844
     accepted=[]; minimum=None; worst=1; first=None
-    DenHS=set();DenVS=set()
+    DenHS=set();DenVS=set();Can3=set();Can4=set()
     for u in range(U,2*U+1):
         values=notation(e,w,x,u)
         R,S,ax,au,bx,cx,bu,cu=values
@@ -115,10 +115,18 @@ for _ in range(3):
         h=top//gcd(top,(bu-au)*(cu-ax))
         v=bot//gcd(bot,(bu-ax)*(cu-au))
         assert h%packets[(2,6)]==0 and v%packets[(2,7)]==0
+        g=[f(R)-f(bx),f(S)-f(cx),f(ax)-f(bu),f(au)-f(cu)]
+        assert sum(g)==0 and all(g) and all(a+b for a,b in combinations(g,2))
+        early=g[0]*g[1]*(g[0]+g[1])
+        U3=clean(q(ax,bu),early); U4=clean(q(au,cu),early)
+        assert U3==clean(q(ax,bu),g[0]*g[1]*g[3])
+        assert U4==clean(q(au,cu),g[0]*g[1]*g[2])
+        assert U3%packets[(2,6)]==0 and U4%packets[(3,7)]==0
+        Can3.add(U3);Can4.add(U4)
         DenHS.add(h);DenVS.add(v);accepted.append(u)
         worst=max(worst,cmax)
         if first is None:first={"u":u,"t":str(t),"max_raw":str(M),"min_packet":str(min(packets.values())),"critical_pair_gcd":str(cmax)}
     assert len(accepted)>U//2
-    out.append({"pell_E":e,"pell_w":w,"U":U,"fixed_x":x,"distinct_H":len(DenHS),"distinct_V":len(DenVS),"max_critical_pair_gcd":str(worst),"first":first})
+    out.append({"pell_E":e,"pell_w":w,"U":U,"fixed_x":x,"distinct_H":len(DenHS),"distinct_V":len(DenVS),"canonical_3":len(Can3),"canonical_4":len(Can4),"max_critical_pair_gcd":str(worst),"first":first})
     e,w=11*e+60*w,2*e+11*w
 print(json.dumps({"cofactor_unit_gcd_tests":tests,"critical_symbolic_tests":critical,"exact_examples":out},indent=2))
