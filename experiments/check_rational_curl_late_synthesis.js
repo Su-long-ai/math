@@ -57,3 +57,15 @@ for(let s=1n;s<=4096n;s++){
 }
 A.equal(good1,1);A.equal(good2,11);
 console.log(JSON.stringify({movingActualOldPrime:59,privateCompanionUnitSlopes:[11743,1987],movingScalars:4096,reciprocalMatches:good1,divisorTiltMatches:good2}));
+
+let evenPowerPoleChecks=0;
+for(let d=2;d<=7;d++)for(let x=-60;x<=60;x++)for(let y=1;y<=90;y++){
+ if(g(x,y)!==1||x+y===0)continue;
+ const a=BigInt(x),b=BigInt(y),den=(a+b)**BigInt(d);
+ // R=1/(1+X)^d, homogeneous resultant unit at all old primes.
+ const R=rat(b**BigInt(d),den);
+ const s=radd(R,omega);
+ A.ok(s[1]!==1n);
+ evenPowerPoleChecks++;
+}
+console.log(JSON.stringify({nativeP59TamePeriodSquarefree:58,staticTiltPowerChecks:evenPowerPoleChecks}));
