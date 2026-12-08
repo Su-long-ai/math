@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+[ed38f155: two literal add-and-multiply ports survive the mixed singularity on the same physical lag factors](checkpoints/original-mixed-singularity-supplies-two-fully-live-physical-recuts.md). On the regular low-native least-example bank with its original weights, wherever the original product port is killed by its genuinely mixed determinant at a surviving secondary prime, both singly transposed real presentations have their own actual crossed additive and product ports nonzero, without a new prime, invented row, or assumed old signed winner. The unchanged original additive port there is separately live and [generically primitive of degree six](https://github.com/Su-long-ai/math/blob/fcf3911ed4f448e9cd3ee7e85da8f3b1dd387b5f/notes/support-bihead-mixed-literal-h-primitive.md). This is a local port supply, not a signed lower on the sparse stock nor the global eighth-moment proof.
+
+
 [f0a177b0: an off-native squarefree factor survives **both** shores on almost every real edge](checkpoints/original-individual-squarefree-antilag-cannot-be-owned-by-two-shores.md). On the regular low-prime least-example bank, discard the old Q, the actual assigned prime to *all* powers, and every prime in two separate polynomial-height vocabularies (one from each whole true row and the other head). Except for a power-small fraction of original weight, the remaining **distinct** prime factors still multiply to >n^τ. This now rules out a specified whole family of explanations on individual octets, not only on a constructed grid. It does not yet remove truly mixed source-target guards or settle the main scalar theorem.
 
 
