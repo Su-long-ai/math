@@ -1,5 +1,8 @@
 # STATUS
 
+[f0a177b0: an off-native squarefree factor survives **both** shores on almost every real edge](checkpoints/original-individual-squarefree-antilag-cannot-be-owned-by-two-shores.md). On the regular low-prime least-example bank, discard the old Q, the actual assigned prime to *all* powers, and every prime in two separate polynomial-height vocabularies (one from each whole true row and the other head). Except for a power-small fraction of original weight, the remaining **distinct** prime factors still multiply to >n^τ. This now rules out a specified whole family of explanations on individual octets, not only on a constructed grid. It does not yet remove truly mixed source-target guards or settle the main scalar theorem.
+
+
 [f28f1bc4: both sides now grow, and the true tables cannot be independently redrawn](checkpoints/original-growing-two-private-code-boards-empirical-coupling.md). On the same regular low-prime positive branch, each side can have (log n)^θ complete physical rows while every entry keeps two globally disjoint labels. Given just the source rows, the real native table and its real secondary-factor table always decode the same full target vector. Independently redrawing each table from its own **actual conditional population** matches with probability at most exp(−c(log n)^(1+θ)). This quantifies a real dependence, not a contradiction: no existing upper makes the two actual alphabets independent or gives the raw native nonprincipal surplus. Main scalar theorem OPEN.
 
 
