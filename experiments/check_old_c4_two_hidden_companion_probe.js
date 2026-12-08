@@ -62,4 +62,17 @@ const dl=new Map();for(let i=0,t=1n;i<12;i++,t=mod(t*2n,q0))dl.set(t,i);
 const angle=Number(alt(zz.map(x=>x[0])))/13+7*alt(zz.map(x=>dl.get(x[1])))/12;
 const oldReal=Math.cos(2*Math.PI*angle),newReal=Math.cos(2*Math.PI*(angle+Number(cfg.phi[0])/Number(cfg.phi[1])));
 A.ok(oldReal>0.999&&newReal>0.95);
-console.log(JSON.stringify({physicalRoots:16,trueOldP:Number(p0),trueOldQ:Number(q0),actualPrivateFreshPrimes:deeper.map(Number),fullPacketsFromRationalDenominator:true,phiNumerator:String(cfg.phi[0]),phiDenominator:String(cfg.phi[1]),coefficients:[cfg.b,cfg.i,cfg.j].map(Number),oldReal,newReal}));
+
+const native=ee.map(([X,Y])=>ports(X,Y,p0));
+let prim=2n, logs=null;
+for(;prim<p0&&!logs;prim++){
+ const d=new Map();for(let i=0,b=1n;i<Number(p0-1n);i++,b=mod(b*prim,p0))d.set(b,i);
+ if(d.size===Number(p0-1n))logs=d;
+}
+A.ok(logs);
+const w=add(rat(alt(native.map(x=>x[0])),p0),rat(BigInt(alt(native.map(x=>logs.get(x[1])))),p0-1n));
+const combined=add(cfg.phi,w);
+A.equal((combined[1]*p0*(p0-1n))%cfg.phi[1],0n);
+A.equal(known*combined[1]*p0*(p0-1n)%(packets[1]*packets[3]),0n);
+const combinedReal=Math.cos(2*Math.PI*(angle+Number(combined[0])/Number(combined[1])));
+console.log(JSON.stringify({physicalRoots:16,trueOldP:Number(p0),trueOldQ:Number(q0),actualPrivateFreshPrimes:deeper.map(Number),fullPacketsFromRationalDenominator:true,phiNumerator:String(cfg.phi[0]),phiDenominator:String(cfg.phi[1]),coefficients:[cfg.b,cfg.i,cfg.j].map(Number),oldReal,newReal,combinedReal,nativeLockedDenominator:String(combined[1])}));
