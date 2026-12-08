@@ -1,5 +1,8 @@
 # STATUS
 
+[856b1ec9: exact integer zero-sums on true privately marked lags](checkpoints/original-source-fixed-private-prime-lag-circuits.md). The **entire same source quartet** is now fixed on three distinct types of short return through almost every physical seed. On the raw-head/raw-mate circuit, all actual assigned primes are different, each divides exactly its own lag throughout the family, and the signed prime-times-complement terms add to zero over the integers, not just mod pQ. This supplies old-weighted support, not an above-self native phase or a global price of complementary labels. [Reproducible fixture](experiments/check_source_fixed_native_prime_circuits.js). Main theorem OPEN.
+
+
 [acfd17ac: fifth-power global price without naming the actual prime](checkpoints/original-two-view-native-lag-complement-price.md). On the regular low-native bank, if two endpoint-directed five-root lookups both predict divisors capturing all but a small fixed power of the actual complement d=|t|/p, their hits over **all** entries cost only Ln⁵J for J candidates. The two divisors need not agree. The proof pairs two true derivative gcds and the real score window; it spends neither an extra prime name nor the missing cofactor. Fixed pure or stronger uniform-affine least-example hypotheses are explicit. [Same-five-root caution](https://github.com/Su-long-ai/math/blob/5f5d9d7e9bc4015fd451f08e108a004feffa6780/notes/support-regular-macro-native-prime-and-antilag-menu.md): a concrete regular family can have linearly many genuine p and d names at one prefix, but does not realize the full excess. Unrestricted main estimate OPEN.
 
 
