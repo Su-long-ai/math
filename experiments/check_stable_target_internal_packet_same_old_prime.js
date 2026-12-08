@@ -48,4 +48,31 @@ const options=[newP,2n,null,null];
 const accepted=options.map(z=>+(z===newP));
 const mean=accepted.map(x=>x*oldReal).reduce((a,b)=>a+b,0)/options.length;
 assert.equal(mean,oldReal/options.length);
-console.log(JSON.stringify({privatePhysicalRoots:12,sameOriginalAssignedPrime:Number(oldP),sameOldProductPrime:Number(oldQ),sameFreshTargetPacket:Number(newP),oldRealWedge:oldReal,oldForBothPorts:true,trueOppositeIsolation:8}));
+
+const top=25319627n, bottom=321041507n;
+function isPrime(p){if(p<2n)return false;for(let d=2n;d*d<=p;d++)if(p%d===0n)return false;return true;}
+function cleanRange(J,other,p){
+ const [x,y]=J;const v=mod(-x-y,p);assert.ok(isPrime(p));
+ assert.ok(p>x&&p>y);
+ assert.equal(Q(x,y)%p,0n);
+ assert.ok(Q(x,y)%(p*p)!==0n);
+ assert.ok(C%p!==0n);
+ assert.equal(new Set([x,y,v].map(w=>mod(w,p))).size,3);
+ assert.equal(mod(f(v)-f(x),p),0n);
+ for(const w of [...E,...Ep,...other])assert.ok(mod(f(w)-f(x),p)!==0n);
+}
+cleanRange(F.slice(0,2),F.slice(2),top);
+cleanRange(F.slice(2),F.slice(0,2),bottom);
+assert.ok(top!==bottom);
+const dictTop=[top,newP,2n,null],dictBottom=[bottom,1511n,23n,null];
+let goodKeys=0,firstMean=0,wedgeMean=0;
+for(const u of dictTop)for(const v of dictBottom){
+ const selected=+(u===top&&v===bottom);
+ if(selected)goodKeys++;
+ // Use the same old row gauge, here one real first arm plus the other arm's real relative phase.
+ firstMean+=selected*(1+oldReal);wedgeMean+=selected*oldReal;
+}
+assert.equal(goodKeys,1);
+assert.equal(firstMean/16,(1+oldReal)/16);
+assert.equal(wedgeMean/16,oldReal/16);
+console.log(JSON.stringify({privatePhysicalRoots:12,sameOriginalAssignedPrime:Number(oldP),sameOldProductPrime:Number(oldQ),sameFreshTargetPacket:Number(newP),oldRealWedge:oldReal,oldForBothPorts:true,trueOppositeIsolation:8,simultaneousRangePrimes:[Number(top),Number(bottom)],twoKeyAcceptances:goodKeys,twoKeyTrials:16}));
