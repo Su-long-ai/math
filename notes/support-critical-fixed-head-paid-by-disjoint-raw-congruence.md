@@ -39,6 +39,10 @@ For the other terms, \(m\mid x-y\) implies \(m\mid F(x)-F(y)\) on the same raw a
 \]
 for a fixed \(c>0\) after subpower factors. This proves the raw-congruence screen for any signs in (2), keeping the original exact true octets. It is not an arbitrary prescribed residue of a cubic chord, and does not require reflection of the alphabet.
 
+### Two true selecting slots and arbitrary-sign raw gap gcd
+
+The same lemma permits a list from two ordered disjoint physical slots \(z_1,z_2\), with \(c(m)\) still fixed at each modulus. Now \(F_m\) is their true two-sign phase, and \(\|(\sum |F_m|^2)^{1/2}\|_4\ll L T^{1/4}\) by the same coefficientwise argument on two-root tuples (\((|S|^4)^2=|S|^8\)). Four remaining root phases have \(L^2\) product norm \(T^{1/2}\). So the off-diagonal argument is unchanged in its \(T\) exponent. The zero-score term is bounded by \(Ln^3\int|S|^4\ll Ln^5\), since the two-root selector menu gives \(\sum_m|F_m|\le Ln^2\). In particular one can take the divisors of any nonzero polynomial-height exact integer function of two other roots. Thus two **disjoint** actual raw gaps/sums with any fixed auxiliary signs may be required to share no power-sized divisor even when neither auxiliary orientation matches its original E8 signs. This conclusion does not cover overlapping roots, selectors using three or more slots, or arbitrary residue predictors that change with the selector. If a tested selector gap is exactly zero, that case is a separate actual raw alias, not an infinite modulus menu.
+
 ## 2. Apply to the actual single-head critical chart
 
 For fixed \(\kappa=-3a^2\ne0\), \(a\in\mathbf Z\setminus\{0\}\), the remaining critical normalization for three actual signed roots \(A,B,C\) is
