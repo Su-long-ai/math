@@ -75,4 +75,26 @@ const combined=add(cfg.phi,w);
 A.equal((combined[1]*p0*(p0-1n))%cfg.phi[1],0n);
 A.equal(known*combined[1]*p0*(p0-1n)%(packets[1]*packets[3]),0n);
 const combinedReal=Math.cos(2*Math.PI*(angle+Number(combined[0])/Number(combined[1])));
-console.log(JSON.stringify({physicalRoots:16,trueOldP:Number(p0),trueOldQ:Number(q0),actualPrivateFreshPrimes:deeper.map(Number),fullPacketsFromRationalDenominator:true,phiNumerator:String(cfg.phi[0]),phiDenominator:String(cfg.phi[1]),coefficients:[cfg.b,cfg.i,cfg.j].map(Number),oldReal,newReal,combinedReal,nativeLockedDenominator:String(combined[1])}));
+
+const selPackets=[[3187n,337n],[11743n,1987n],[37n*31n,67n],[37n*331n,157n]];
+function musSel(i,j){
+ const [x,y,X,Y]=R[i],[u,v,U,V]=R[j],s=[[y,x],[X,Y]],t=[[u,v],[V,U]];
+ return s.flatMap(([b,d],a)=>t.map(([e,c],h)=>rat((e-d)*(b-c),selPackets[i][a]*selPackets[j][h])));
+}
+const selEdges=[[0,2],[1,2],[1,3],[0,3]].map(([a,b])=>musSel(a,b));
+let sf=null;
+for(let b=1n;b<30n&&!sf;b++){
+ const w=selEdges.map(x=>word(x,b));
+ for(let i=1n;i<8n&&!sf;i++)for(let j=1n;j<8n&&!sf;j++){
+  const phi=add(add(w[0],scale(w[1],-i)),add(scale(w[2],i*j),scale(w[3],-j)));
+  if(deeper.every(p=>phi[1]%p===0n&&phi[0]%p!==0n))sf=phi;
+ }
+}
+A.ok(sf);
+const zs=add(sf,w);
+const ar=scale(zs,p0),tr=scale(zs,p0-1n);
+A.equal(gcd(sf[1],p0*(p0-1n)),1n);
+A.equal(mod(ar[0]*inv(ar[1],p0),p0),mod(alt(native.map(x=>x[0])),p0));
+A.equal(mod(tr[0]*inv(tr[1],p0-1n),p0-1n),mod(BigInt(alt(native.map(x=>logs.get(x[1])))),p0-1n));
+A.equal(known*zs[1]*p0*(p0-1n)%(packets[1]*packets[3]),0n);
+console.log(JSON.stringify({physicalRoots:16,trueOldP:Number(p0),trueOldQ:Number(q0),actualPrivateFreshPrimes:deeper.map(Number),fullPacketsFromRationalDenominator:true,phiNumerator:String(cfg.phi[0]),phiDenominator:String(cfg.phi[1]),coefficients:[cfg.b,cfg.i,cfg.j].map(Number),oldReal,newReal,combinedReal,nativeLockedDenominator:String(combined[1]),selectedSameProbeReadsBothOldWords:true,selectedDenominator:String(sf[1])}));
