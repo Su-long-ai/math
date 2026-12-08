@@ -1,5 +1,8 @@
 # STATUS
 
+[4ca2366e: on the pure mixed branch, even an arbitrary new phase-degree≤5 polynomial at every actual five-prefix cannot explain the fresh factors](checkpoints/original-mixed-literal-arbitrary-five-prefix-forecasts-and-cubic-norm-pell.md). The literal phase is generically degree six, and now stays degree six at all but divisor-many true integer heads per fixed source: the quadratic splitting norm becomes a quadratic in the head cube, with a nonzero uniform Pell ledger. For general cubics the analogous unconditional per-head receiver excludes quadratics and any degree≤5 forecast without a cubic factor. This rules out genuinely arbitrary coefficient tables, not just bounded-degree head graphs. Other regular branches and genuinely joint late information remain; the unrestricted scalar eighth moment is OPEN.
+
+
 [ed38f155: two literal add-and-multiply ports survive the mixed singularity on the same physical lag factors](checkpoints/original-mixed-singularity-supplies-two-fully-live-physical-recuts.md). On the regular low-native least-example bank with its original weights, wherever the original product port is killed by its genuinely mixed determinant at a surviving secondary prime, both singly transposed real presentations have their own actual crossed additive and product ports nonzero, without a new prime, invented row, or assumed old signed winner. The unchanged original additive port there is separately live and [generically primitive of degree six](https://github.com/Su-long-ai/math/blob/fcf3911ed4f448e9cd3ee7e85da8f3b1dd387b5f/notes/support-bihead-mixed-literal-h-primitive.md). This is a local port supply, not a signed lower on the sparse stock nor the global eighth-moment proof.
 
 
