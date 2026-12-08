@@ -1,6 +1,6 @@
 # Nonpure affine virtual branches of the specialized split pencil are paid
 
-**Unrestricted scalar theorem OPEN.** The [original degree-six literal phase forecast](https://github.com/Su-long-ai/math/blob/4ca2366e827930876ba50f85d609194884e5353a/checkpoints/original-mixed-singular-literal-phase-numerical-forecasts.md) leaves a genuinely nonpure arithmetic splitting case. This note pays its **affine-in-the-true-cubic-generator** subcase, on all original physical records at once, without a menu of lower raw gaps or any prime name. The subcase really occurs, even off all three resonances and with clean separate old/fresh marks. An unrestricted square root in the cubic field can have a genuine quadratic coefficient in that generator, and this note does not pay that case.
+**Unrestricted scalar theorem OPEN.** The [original degree-six literal phase forecast](https://github.com/Su-long-ai/math/blob/4ca2366e827930876ba50f85d609194884e5353a/checkpoints/original-mixed-literal-arbitrary-five-prefix-forecasts-and-cubic-norm-pell.md) leaves a genuinely nonpure arithmetic splitting case. This note pays its **affine-in-the-true-cubic-generator** subcase, on all original physical records at once, without a menu of lower raw gaps or any prime name. The subcase really occurs, even off all three resonances and with clean separate old/fresh marks. An unrestricted square root in the cubic field can have a genuine quadratic coefficient in that generator, and this note does not pay that case.
 
 ## Literal same-root specialization
 
