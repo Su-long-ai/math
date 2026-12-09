@@ -61,8 +61,29 @@ const prod = (a, b) => big(a) * big(b);
     const d = genuinelyUnshifted[0];
     assert.equal(atShift(full, d), unrestricted.get(d));
     assert.equal(merged.get(d) || 0, 0);
+    // B_ell can be read from p-agnostic actual score residue banks or from
+    // the full polynomial. Its original double-law expectation is exact.
+    const explicitChords = new Map();
+    for (const a of roots) for (const b of roots) {
+      const delta = (a ** 3 + 3 * a) - (b ** 3 + 3 * b);
+      if (mod(delta, ell) === 0) inc(explicitChords, delta);
+    }
+    assert.deepEqual(new Map([...D].filter(([d]) => mod(d, ell) === 0)), explicitChords);
+    let A = 0n, Aproj = 0n, B = 0n, Bproj = 0n, alias = 0n;
+    for (const [d, c] of explicitChords) if (d) {
+      const v = big(unrestricted.get(d) || 0), vProj = big(merged.get(d) || 0);
+      alias += big(c);
+      A += big(c) * v;
+      B += big(c) * v * v;
+      Aproj += big(c) * vProj;
+      Bproj += big(c) * vProj * vProj;
+    }
+    assert(A > 0n && B > 0n);
+    assert(A * A <= alias * B);
+    assert.equal(A, Aproj);
+    assert.equal(B, Bproj);
   }
-  console.log('PASS: exact actual m_C, T4/T6/T8; residue mixture and Fourier projection; projected self-weight lower; an unshifted mode lost');
+  console.log('PASS: exact actual m_C, T4/T6/T8; residue mixture and Fourier projection; same-residue first and double original weight agree with projection; a generic unshifted mode is lost');
 }
 
 const f = x => x ** 3 + x;
