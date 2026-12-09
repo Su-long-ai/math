@@ -36,3 +36,8 @@ for(let i=0;i<4;i++){
   }
 }
 assert.equal(witnessed,8);assert(scanned>0);console.log('PASS: two genuine mixed-U four-head decoding orders incl coefficients divisible by p; '+witnessed+' witnesses; complete bin sizes '+sizes+', short-word row scans='+scanned+', mixed ordered collisions='+nonnull+', culled incidences='+culls);
+
+{
+  const data={"e":[5,11,17,26],"g":[13,3,1,21],"cf":[-2,-2,-2,1],"p":53,"k":1,"maxN":33,"C":11460,"U":-1212,"V":2180}, {e,g,cf,p:pp,k,maxN}=data, ff=x=>x*x*x+k*x,m=x=>(x%pp+pp)%pp,roots=new Map,signs=new Set;for(let x=1;x<=maxN;x++){const v=m(ff(x)),s=Math.min(v,m(-v));if(!v||signs.has(s))continue;signs.add(s);roots.set(v,x);}
+  const value=r=>dot(r.map(ff),cf),c=r=>dot(r.map(ff),alpha),u=r=>ff(r[0])-ff(r[1]);assert.equal(new Set([...e,...g]).size,8);assert([...e,...g].every(v=>roots.get(m(ff(v)))===v));assert.equal(c(e),data.C);assert.equal(c(g),data.C);assert.equal(value(e),value(g));const t=u(e)-u(g);assert.notEqual(t,0);assert.equal(m(t),0);const x=ff(e[0])-ff(g[0]);assert.equal(roots.get(m(ff(e[1])-x)),g[1]);assert.equal(x-ff(e[1])+ff(g[1]),t);const zz=((cf[1]+cf[3])*t-(cf[0]+cf[1])*x)/(cf[2]+cf[3]);assert.equal(zz,ff(e[2])-ff(g[2]));assert.equal(zz-t,ff(e[3])-ff(g[3]));console.log('PASS: physical genuinely nonempty short-word deletion p=53, f=x^3+x, C='+c(e)+', equal four-head word='+value(e)+', distinct U gap='+t);
+}
