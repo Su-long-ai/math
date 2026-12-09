@@ -1,0 +1,16 @@
+name: Support four spectral chord regression
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - experiments/support-original-four-weighted-spectral-chords.js
+      - .github/workflows/support-four-weighted-chords.yml
+permissions:
+  contents: read
+jobs:
+  weighted-spectral-chords:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-original-four-weighted-spectral-chords.js
