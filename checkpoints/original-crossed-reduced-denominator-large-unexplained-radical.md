@@ -1,0 +1,82 @@
+# The reduced denominator of the genuine crossed additive word has a large radical away from any upper-row vocabulary
+
+**Main scalar eighth moment open.** This concerns the actual rational $H'$ read at the original native prime, not an auxiliary elliptic denominator, a quotient of reversal words, nor a lower on angular bias. On a hereditary excessive indicator set on the positive score-injective tail, the radical of the *reduced* denominator has a large part outside any prespecified polynomial-height vocabulary attached to the entire true upper lag quartet. The result distinguishes that rational number from its usually perfectly regular residue at the original $p\mid t$. The newly supplied primes are **poles**, not usable additive readings modulo those primes.
+
+## 1. An unconditional denominator-only receiver for the normalized direction
+
+Use actual lag quartets $X=(a,b,y,v)$ and $Y=(A,B,Z,V)$, ordered here so that
+\[
+ t=f(a)-f(b)-f(y)+f(v)=f(A)-f(B)-f(Z)+f(V)\ne0,\qquad f(x)=x^3+\kappa x .
+\]
+Put $\ell=a-b,\ e=y-v,\ r=A-B,\ s=Z-V$ and
+\[
+ G=f(a)-f(b)-f(A)+f(B)=f(y)-f(v)-f(Z)+f(V),
+ \quad S={\ell e-rs\over(\ell-r)(e-s)},\qquad H'=G S .
+\]
+This is exactly the literal *crossed* additive reading with its own proper gap pairing. Work on the cells where the requisite factors, chords, scores and the literal port are nonzero. If a tag $p$ is supplied, it is an actual divisor of this nonzero $t$ (at most $L=M^{o(1)}$ choices), and the chart at that assigned $p$ is unchanged. Throughout counts are actual octets with weights bounded by one, not artificial independent pairs.
+
+Remove the genuine homogeneous midpoint norm rows. For example
+\[
+  3(r(A+B)^2-s(Z+V)^2)=4t-r^3+s^3-4\kappa(r-s).
+\]
+If the right side is nonzero, fixed $t,r,s$ gives $L$ actual lower quartets by the [uniform binary norm bound](../notes/pair-sum-norm-bands.md). Otherwise, for nonzero midpoints write $r=g i^2,s=g j^2$ with coprime positive $i,j$, so $j\mid A+B$, $i^2\mid r$, and $i(A+B)=\pm j(Z+V)$. Fix $A,B$ to read the other pair to $L$ choices. If both midpoints vanish there are at most $n^2$ such rows in total. Thus all homogeneous rows number $Ln^2$ globally. Any nonzero $t$ has at most $Ln^2$ partners by exposing one chord and the remaining exact nonzero binary score (if that score is zero the first is $t$, with $L$ choices and $O_f(n)$ mates). Both shore deletions cost $Ln^4$ octets in total, also on summing genuine $p\mid t$. This is the same proper norm deletion as the [earlier exact canonical integer receiver](https://github.com/Su-long-ai/math/blob/9d8ca00c5be94e604fc55ee0d3c17f1eb2ee0bfe/notes/support-native-h-gap-integer-terminal.md), now used in the actual lag pairing.
+
+For each $X,t,p$ assign one nonzero polynomial-height integer $V_X$ arbitrarily in advance of the opposite roots. A finite menu of such vocabularies costs its length in the first term below. Write $\operatorname{rad}_{\rm out}(q;V)$ for the product of the distinct primes of $q$ not dividing $V$. For $1\le K\le M^{O(1)}$,
+\[
+ \#\{ \operatorname{rad}_{\rm out}(\operatorname{den}S;V_X)\le K\}
+                         \ll L n^4(1+K).                                      \tag{1}
+\]
+The denominator is reduced and positive; **no numerator or valuations are supplied**. Indeed write $\ell-r=d i,\ e-s=d j$, $d>0,(i,j)=1$. For any specified $m=\operatorname{den}S$,
+\[
+ S+1={\ell j+e i\over d i j},\quad
+ i\mid m\ell,\quad j\mid m e,\quad d\mid m(\ell j+e i).
+\]
+If the last integer is nonzero this gives $L$ true gap pairs and then $L$ real quartets after fixing $X$. If it is zero, $S=-1$ and the reversed ordered pair has $S=+1$, with the same $t$. Fix the other quartet first: $(2\ell-r)(2e-s)=r s\ne0$ gives $L$ partners of gaps, then the true norm bound. This exceptional price is absolute, independent of prior predictions or masks. When the out-of-vocabulary radical is $\le K$, choose its actual integer $k\le K$. All remaining factors of $m$ are on the support of $kV_X$, a nonzero polynomial-height integer, and $m\ll M^{O(1)}$. Only $L$ such positive smooth integers exist uniformly: use Rankin at an arbitrarily small fixed exponent and $\omega(kV_X)=o(\log M)$. Estimate (1) follows. In particular it is not necessary that the resulting off-vocabulary product be one large prime.
+
+## 2. What could cancel a true pole?
+
+Let $q_0=\operatorname{den}S$. Exactly $\operatorname{den}H'=q_0/(q_0,G)$. Enlarge the early vocabulary by $6\ell e t$ (and any actual fixed old test primes if desired). This makes the small-unexplained-radical event larger, so its price also applies to the original vocabulary. A prime $q$ of $q_0$ outside this vocabulary that disappears entirely from $\operatorname{den}H'$ divides $G$ and at least one of $\ell-r,e-s$.
+
+At $q\mid \ell-r$, use the *actual* upper and lower heads, not just gap pseudo-labels. The common-gap cubic difference is
+\[
+ f(a)-f(a-\ell)-f(A)+f(A-\ell)=3\ell(a-A)(a+A-\ell)=3\ell(a-A)(A+b).
+\]
+Hence modulo $q$ either $(A,B)=(a,b)$ or $(A,B)=(-b,-a)$. The identical dichotomy holds between $(Z,V)$ and $(y,v)$ at $q\mid e-s$. Give each such lost prime to any applicable one of these four types, once only, and write $d_1,\dots,d_4$ for the products (empty = 1). Each *entire product*, not just its individual primes, divides the two disjoint true scores in its column:
+\[
+\begin{array}{c|c}
+1&(f(a)-f(A),\ f(b)-f(B))\\
+2&(f(a)+f(B),\ f(b)+f(A))\\
+3&(f(y)-f(Z),\ f(v)-f(V))\\
+4&(f(y)+f(V),\ f(v)+f(Z)).
+\end{array}
+\]
+The difference of the two scores in each column is the same $G\ne0$. The reflected cases are **same-sign sums**, not differences of variables from a fictitious unsigned stock. Use true proper distinct-score roots for nonzero direct scores. Thus (1) already gives an unconditional dichotomy on any bank: either there is a genuinely large off-vocabulary radical of the rational $H'$ denominator, or a large share of the normalized radical is paid for by precisely these root-match divisors. It does not yet bound those divisors on arbitrary sets.
+
+## 3. Pay the four canceled-prime products on the hereditary excessive set
+
+Assume now the actual indicator $A$ is on a positive score-injective tail and satisfies the hereditary inequality for some fixed $\gamma>0$:
+\[
+ E_8(B)\le {\cal K}|B|^{5+\gamma}\quad(B\subset A),\qquad T=E_8(A)={\cal K}n^{5+\gamma}.
+\]
+This applies to an appropriate extremizing subpalette in a fixed-power contradiction argument; no identical property of an arbitrary weighted winner is inferred. Fix $0<\sigma<1$. Let $\mathcal H$ be the moduli $m\ge2$ for which some $f(x)\bmod m$ cell has size $>n^{1-\sigma}$; then $|\mathcal H|\ll L n^{2\sigma}$ by summing the divisor count of the actual nonzero score differences over true unequal pairs. On the finitely many small $n$ where the threshold is below two, absorb constants, or use $n$ sufficiently large.
+
+For the direct columns, the [hereditary paired-divisor pruning](../notes/hereditary-scalar-gcd-pruning.md) shows that outside $\ll L(Tn^{-\sigma\gamma/4}+n^4)$ tuples every eligible common divisor belongs to $\mathcal H$. For its difference-class ledger use only cycles of actual unequal roots: the phase is $\sum_{a_r\ge2}(|S_r|^2-a_r)$ and $W_m^-=\sum_r a_r(a_r-1)$, so the same-root zero term is not incorrectly counted once for every modulus. Here the four-slot subtotal can be chosen to be precisely $G\ne0$, so no zero-subtotal loss is needed on this stock. For clarity, the parallel assertion for the **sum** columns has the following independent proof. Set $a_r=|\{x:f(x)\equiv r\bmod m\}|$, $S_r(\alpha)=\sum_{x\ {\rm in}\ r}e(\alpha f(x))$, $W_m^+=\sum_r a_r a_{-r}$. Since all actual scores are positive, $f(x)+f(y)\ne0$ and $\sum_{m\ge2}W_m^+\ll L n^2$, including the possible equal input in a pair. Form $P_m=\sum_r S_r S_{-r}$ and its subpolynomial $P_{s,m}$ where at least one of the two cells is of size $\le n^{1-\sigma}$. The sum is over ordered pairs, including $r=-r$. By Hölder and heredity
+\[
+ \|P_m\|_4\le {\cal K}^{1/4} n^{\gamma/4}\sum_r (a_r a_{-r})^{5/8},\quad
+ \big(\sum_r(a_r a_{-r})^{5/8}\big)^4
+ \le(\sum_r\sqrt{a_r a_{-r}})^3 \sum_r a_r a_{-r}\le n^3 W_m^+ .
+\]
+The small-cell expression gains $n^{-\sigma\gamma/8}$ before the fourth power. Thus $\sum_m\|P_m\|_4^4\ll LT$ and $\sum_m\|P_{s,m}\|_4^4\ll L T n^{-\sigma\gamma/2}$. For two true sum chords with signed difference $G\ne0$, every common $m$ divides $|G|$. The squared $\ell^2$ norm of the union of the marked four-slot coefficients is at most $L\sum_m\|P_{s,m}\overline{P_m}\|_2^2\ll L T n^{-\sigma\gamma/4}$ by divisor-Cauchy, Parseval and Cauchy over $m$. Pair with the remaining four positions by Cauchy (their unrestricted $\ell^2$ norm is $\sqrt T$) to get $\ll L T n^{-\sigma\gamma/8}$. Either chord can be the small one. This proof applies on the original positive tail, not on a silently doubled signed palette with exact opposite scores.
+
+Outside these exceptions, each of the four $d_i$ is in $\{1\}\cup\mathcal H$. Therefore for each upper quartet one may enumerate at most $L n^{8\sigma}$ quadruples, each giving a *polynomial-height* permitted product $V_X d_1d_2d_3d_4$. All primes of $q_0$ outside that support persist in the actual reduced denominator. Apply (1), not a count of the free native residues. The resulting true global bound is
+\[
+ \boxed{\ \#\{\operatorname{rad}_{\rm out}(\operatorname{den}H';V_X)\le K\}
+       \ll L n^{4+8\sigma}(1+K)+ L T n^{-\sigma\gamma/8}.\ }                  \tag{3}
+\]
+There is no assumption that the product of **all** heavy moduli has polynomial height. Only four actual entries are needed per tuple; this is essential. For a bank with multiple tags $p\mid t\ne0$ the divisor loss is still $L$, and one can in particular retain the original assigned $p$ untouched.
+
+If $T\ge n^{5+\delta}$ and $M\le n^{O(1)}$, take $\sigma=\delta/32$ (or smaller for large $\delta$) and $K=n^{1+\delta/2}$. A power-small portion of **total** excessive mass is exceptional. In particular the radical of the *actual reduced denominator* has an off-vocabulary product larger even than an original $p\asymp n^{1+\beta}$ for $\beta<\delta/2$, without claiming a single such large prime. Its factors can all be taken off the original nonzero lag and the live native prime by putting $t$ into the vocabulary. A finite list of proper fixed recuts can be screened at the same time using their actual gap and score data. The conclusion transfers to a previously frozen thinner weighted bank only after its available mass/old-signed margin is shown to dominate **both** errors in (3); it is not a relative estimate with $T$ replaced by the selected stock weight.
+
+[Actual integer regression](https://github.com/Su-long-ai/math/blob/bc1a3a925f17e70d7550ef03c3321ba01ab261b2/experiments/original-real-crossed-denominator-native-cancellation.js) checks 284,848 proper eight-distinct-root presentations at $\kappa=0,-2,3$, including all four direct/reflected cancellation types, overlapping pole factors, and the exceptional $S=-1$ reversal. The real example $t=182$, $X=(1,3,2,6),Y=(12,9,17,16)$ has a canceled $q=5$ in the reflected first pair. The count and class pricing above are proofs, not extrapolations of these samples.
+
+**Still missing:** these are large prime factors of a reduced rational *pole* on the same tuples, not an additional native numerator reading, control of the two-sided union of arbitrary late vocabularies, or evidence that the original old weights bias $\chi_p(H'I)$. The unrestricted inequality remains open.
