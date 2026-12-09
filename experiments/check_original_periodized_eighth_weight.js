@@ -117,13 +117,16 @@ function fullBins(p, roots, fixtures) {
   const kept = rows.filter(r => exactAtoms.get(label(r, c)).size === 1);
   assert(kept.length < rows.length);
   assert(!kept.some(r => [a.join(), b.join()].includes(r.join())));
+  console.log('PASS: p=53 true unequal-score collision removed in a physical bin; rows ' + rows.length + ' -> ' + kept.length);
+}
+
+function checkAuxiliaryCongruences(kept, c) {
   let distinctResidueCollisions = 0;
-  for (const ell of [7, 11, 13, 17, 19, 23]) {
+  for (const ell of [2, 3, 5, 7, 11, 13, 17, 19, 23]) {
     const residues = new Map(), exact = new Map();
     for (const x of kept) {
       inc(exact, label(x, c));
       inc(residues, mod(label(x, c), ell));
-      assert.equal(C(x), C(a));
     }
     let explicit = 0;
     for (const x of kept) for (const y of kept) {
@@ -133,7 +136,7 @@ function fullBins(p, roots, fixtures) {
     assert.equal(squares(residues), squares(exact) + explicit);
     distinctResidueCollisions += explicit;
   }
-  console.log('PASS: p=53 true unequal-score collision removed in a physical bin; rows ' + rows.length + ' -> ' + kept.length + ', additional auxiliary-prime congruences ' + distinctResidueCollisions);
+  return distinctResidueCollisions;
 }
 
 {
@@ -147,6 +150,20 @@ function fullBins(p, roots, fixtures) {
     assert.deepEqual([E[0][i], E[1][i]].sort(), [E[2][i], E[3][i]].sort());
     assert.notEqual(U(E[i]), U(F[i]));
   }
+  let nativeAuxiliaryIncidences = 0;
+  for (const bin of bins) {
+    // First-root score cannot have mixed-U exact ties at a score-injective
+    // prime: identical first root forces the second by U modulo p.
+    const c = [1, 0, 0, 0], atom = new Map();
+    for (const row of bin) {
+      const z = label(row, c);
+      if (atom.has(z)) assert.equal(atom.get(z), U(row));
+      atom.set(z, U(row));
+    }
+    nativeAuxiliaryIncidences += checkAuxiliaryCongruences(bin, c);
+  }
+  assert(nativeAuxiliaryIncidences > 0);
+  console.log('PASS: actual p=521 bin auxiliary congruence incidence identity; distinct-integer auxiliary collisions ' + nativeAuxiliaryIncidences);
   assert.equal(dot(alt, F.map(C)), 0);
   assert.equal(dot(alt, F.map(U)), 23354346);
   assert.equal(mod(dot(alt, F.map(U)), p), 0);
