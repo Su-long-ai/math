@@ -8,8 +8,8 @@ P = [x**3-x for x in ROOTS]
 n = len(P)
 
 
-def circle(alpha):
-    return abs(sum(exp(2j*pi*alpha*t) for t in P))
+def circle(alpha, weights):
+    return abs(sum(w*exp(2j*pi*alpha*t) for t,w in zip(P,weights)))
 
 
 def conv(f, g):
@@ -45,11 +45,11 @@ def compression_fixture():
     assert len(boxes)==len(interior)*k*k and boxes<=sums(A)
 
 
-def main():
+def run(weights):
     beta = 3/1277
     a = .7
-    F = [circle(u/N) for u in range(N)]
-    S = [u for u in range(N) if circle(beta+u/N) >= a*n]
+    F = [circle(u/N, weights) for u in range(N)]
+    S = [u for u in range(N) if circle(beta+u/N, weights) >= a*n]
     assert len(S)>1
     f = [N/len(S) if u in S else 0. for u in range(N)]
     bound = max(f)
@@ -77,6 +77,9 @@ def main():
     g = conv([float(u in S) for u in range(N)],
              [float((-u%N) in S) for u in range(N)])
     assert abs(norm2(g)**2 * N**3 - e2) < 1e-7
+def main():
+    run([1]*n)
+    run([1,.97,.85,.93,.9])
     compression_fixture()
     print("native scalar high-set filtered flattening checks PASS")
 

@@ -2,7 +2,7 @@
 
 **Unrestricted cubic eighth moment remains OPEN.** This produces a *new unconditional physical high set* in the same real-circle cubic sum, starting with a high level that might be very far from the near-\(n^6\) situation. Its actual doubling becomes sub-power even when the first binary-dual-energy argument gives only a power-size doubling constant. It does not assert that the resulting set fits a bounded-rank, balanced progression.
 
-Fix an integral cubic \(P\), a fixed \(C_0\), and \(A\subset[1,M]\) with \(|A|=n\) and \(n\le M\le n^{C_0}\). Write \(F(\theta)=\sum_{x\in A}e(\theta P(x))\). Suppose
+Fix an integral cubic \(P\), a fixed \(C_0\), and \(A\subset[1,M]\) with \(|A|=n\) and \(n\le M\le n^{C_0}\). Fix any nonnegative unary weights \(0\le w_x\le1\) and write \(F(\theta)=\sum_{x\in A}w_x e(\theta P(x))\). These exact same weights are kept throughout. Suppose
 \[
  \bigl|\{\theta:|F(\theta)|\ge a_0 n\}\bigr|\ge\mu_0\ge n^{-3},
  \qquad 0<a_0\le1 .
@@ -25,12 +25,12 @@ If \(a_0\ge\exp[-(\log n)^c]\) for a fixed \(c<1\), take \(J=\lfloor(1-c)\log_2\
 
 Take an integer \(N\gg_P n^{10}(1+\max_{x\le M}|P(x)|)\), so no exact fourth-moment alias occurs. Some translate \(\beta+\mathbf Z/N\) has at least \(\mu_0 N\) initial high points by averaging over \(\beta\). Work on the finite group \(G=\mathbf Z/N\), with Haar mass \(1/N\), normalized convolution, and \(\widetilde f(u)=f(-u)\). Let \(f_0\) be the uniform probability density on those high indices. After the first differencing use the actual unshifted grid; each later \(f_j\) is a positive probability density supported on \(|F(u/N)|\ge a_j n\).
 
-For any such density \(f_j\), with \(\beta\) included just at \(j=0\), expand the actual squared polynomial. Its integral against \(f_j\) is at least \(a_j^2n^2\); after taking absolute values, this gives \(\sum_t r(t)|\widehat f_j(t)|\ge a_j^2n^2\), where \(r(t)\) is the actual ordered score-difference multiplicity on \(G\), including the true zero score. Since \(\sum r=n^2\), Cauchy–Schwarz gives
+For any such density \(f_j\), with \(\beta\) included just at \(j=0\), expand the actual squared polynomial. Its integral against \(f_j\) is at least \(a_j^2n^2\); after taking absolute values, this gives \(\sum_t r(t)|\widehat f_j(t)|\ge a_j^2n^2\), where \(r(t)=\sum_{P(x)-P(y)=t\bmod N}w_xw_y\) is the actual nonnegative ordered score-difference mass, including the true zero score. Since \(\sum r=(\sum_xw_x)^2\le n^2\), Cauchy–Schwarz gives
 \[
  \int_G |F(u/N)|^2\,(f_j*\widetilde f_j)(u)\,du
        =\sum_t r(t)|\widehat f_j(t)|^2\ge a_j^4n^2.       \tag{2}
 \]
-The shift has canceled; the exact finite score support has not been replaced by uniform coefficients. Write \(G_{j+1}=\{u:|F(u/N)|\ge a_j^2 n/2\}\) and \(B_j=\int_{G_{j+1}}(f_j*\widetilde f_j)\). The pointwise \(|F|\le n\) and (2) give \(B_j\ge3a_j^4/4\). Take \(f_{j+1}=1_{G_{j+1}}(f_j*\widetilde f_j)/B_j\). This **cuts before the next step**: all support at the eventual nonflattening step is high in the actual real polynomial, not some low-amplitude component of an unconditioned difference law.
+The shift has canceled; the exact finite score support and the same fixed unary weights are unchanged. This is not true with arbitrary complex phases in the weights: then the first differencing step may be used only on the associated nonnegative modulus weights (unless a common scalar frequency translation removes all phases), or with an independent proof in that signed model. Nor does this give a free transfer for a nonseparable octet mask. Write \(G_{j+1}=\{u:|F(u/N)|\ge a_j^2 n/2\}\) and \(B_j=\int_{G_{j+1}}(f_j*\widetilde f_j)\). The pointwise \(|F|\le n\) and (2) give \(B_j\ge3a_j^4/4\). Take \(f_{j+1}=1_{G_{j+1}}(f_j*\widetilde f_j)/B_j\). This **cuts before the next step**: all support at the eventual nonflattening step is high in the actual real polynomial, not some low-amplitude component of an unconditioned difference law.
 
 The recurrence \(a_j=2(a_0/2)^{2^j}\) gives
 \[
