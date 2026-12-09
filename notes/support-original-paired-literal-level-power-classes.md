@@ -36,3 +36,12 @@ Hence on original excess $T\ge n^{5+\delta}$, with $J=n^{1+\delta-\eta}$ and fix
 For $\ell=2$, at most one of the six actual packets can be $\le\sqrt J$, and any four have product $>J^2$. The latter is over raw height at $M\ll n^2$ for $\eta<\delta$. Given those four actual odd packet names plus the four true source roots and one true head of the target binary chord, the same physical CRT reads its remaining root with at most $3^{\omega(\prod R_i^{(2)})}=L$ candidate lifts, then the actual complementary score reads the last two roots. For polynomially bounded score heights the explicit conductor determines whether the fifth head is needed. This lemma does not make any packet names early or replace the six full-radical absolute score-height decoder at small $\delta$.
 
 This price includes actual coefficients and output classes, not only a Legendre evaluation at an unrelated prime. It does not assert that a single chosen $C_i$ cannot be an $\ell$-th power, or that a separate target-dependent class vocabulary can be folded into the source menu. Nor does it assert each surviving odd prime has valuation exactly one.
+
+
+## 3. One natural *late* odd-support integer, without score-height decoding
+
+The six packets may be aggregated to the natural squarefree integer
+\[
+                   P_X^{(\ell)}(B)=\prod_{i=1}^6 R_i^{(\ell)} .
+\]
+Its prime assignments between the genuine six factors need not be specified. Given this single integer and the true four source roots, enumerate the index and nonzero exponent residue of each prime. At most $(6\ell)^{\omega(P)}=L$ assignments, together with the divisor-sized early power-class choices, give the two input classes for the exact binary norm in §1. Thus this single unnamed-orientation support product, once named, gives $L$ actual target rows with only four visible roots. It does not require the product to exceed score or raw height, unlike the CRT decoder. On the original excess simultaneously satisfying the 15 pair conditions, it nevertheless exceeds $J^3$ by multiplying three disjoint pair inequalities. This is an explicitly defined support statistic of the six true subtotals, not an arbitrary additional integer payload. Its *name still depends on the unseen target* and is not made early by the support theorem.
