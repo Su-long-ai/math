@@ -53,3 +53,34 @@ If \(|d|,|e|\le H\) and the four true gaps \(|B|,|u|,|D|,|w|\le W\), every reali
 In particular **all** hits of the one original normalized numerical forecast on the \(W\ll\sqrt{nP}/H\) chord range cost \(\mathcal L n^5\), even with no a priori bound on the absolute locations of the raw endpoints beyond the usual height regime. For \(c=0\) this is a genuine fifth-power price for *the single original reading \(H'=0\)* on that chord range, including the \(T=0\bmod p\) branch. This is larger by \(\sqrt n\) than the elementary no-wrap bound \(W\ll\sqrt P\). One can replace \(W^2\) by \(\max(|D|,|B|)\max(|w|,|u|)\), or use early nonzero integer common scales dividing both \(D,B\) and both \(w,u\), respectively, prime to \(p\), and apply the same product ledger to the scaled gaps, recovering the exact physical ones before the Pell step.
 
 This is not a global estimate at arbitrary large chords: the number of occupied product wraps may exceed \(n\), and the size condition has not been deduced from excess. Nor does it price an arbitrary forecast for the **unnormalized** \(H'\) when the unknown true \(T\) varies, except for zero (or on separately named \(T\)-levels). No relative weights have been transferred across recuts in the proof.
+
+## No chord-size restriction on a small exact difference alphabet
+
+There is a second, independent fifth-power regime. Write \(\mathcal D=A-A\) for the set of **distinct integer** differences of the raw palette and \(m=|\mathcal D|\). Permit a completely arbitrary numerical forecast \(\lambda(x,p)\in\mathbf F_p\) for \(H'/T\), depending on the entire true upper lag quartet \(x=(a,y,b,v)\) and the originally assigned true prime. It need not have a small rational lift, and no wrap restriction is imposed. Then
+\[
+  \#\{\hbox{original hits}\}
+      \ \ll\ \mathcal L\big(n^5+n^4 m+n^3m^2\big).
+\]
+In particular when \(m\le\mathcal L n\), every such single numerical forecast has the full \(\mathcal L n^5\) global price at arbitrary chord height. This includes the rowwise maximum atom: one can choose a maximizer separately for each \((x,p)\). In particular \(H'=0\) alone, without normalizing or predicting \(T\), is covered in this small-difference regime. Neither small diameter nor injectivity of **gaps** modulo the measured prime is assumed.
+
+In fact for fixed true \(x,p\), the numerical equality is
+\[
+       ((1+\lambda)D-\lambda B)w
+                   = u\big((1-\lambda)B+\lambda D\big)\pmod p .
+\]
+As a map \(D\mapsto w\) on the projective line this is Möbius of determinant \(-Bu\ne0\). Thus finite allowed residue pairs form a partial permutation even when \(\lambda=-1\); no orientation change is necessary for this argument. Let \(d_p(z)=|\{d\in\mathcal D:d\equiv z\bmod p\}|\), including at most one count per *actual integer gap*, not per endpoint representation. Cauchy–Schwarz on this residue permutation gives at most \(E_p=\sum_zd_p(z)^2\) possible true pairs \((D,w)\). The nonzero-cone Pell count above costs only \(\mathcal L\) completions per such exact pair. The zero cone was priced once globally and need not be multiplied by \(E_p\).
+
+Put \(N_p\) equal to the number of ordinary upper quartets with \(p\mid t\ne0\) in this bank. Each fixed upper quartet offers only \(\mathcal L\) primes, so \(\sum_p N_p\le\mathcal L n^4\). For any one \(p\), choosing three raw roots fixes the cubic residue equation for the fourth, allowing at most three actual roots by the bank's raw signed injection. Thus \(N_p\ll n^3\). On the other hand
+\[
+  \sum_{p}(E_p-m)
+       =\sum_{d\ne d'\in\mathcal D}\#\{p:p\mid d-d'\}
+       \le\mathcal L m^2
+\]
+over the native prime range (with \(\le\) in place of the equality if some primes are dropped). This is true for any polynomial-height integer palette; a prime is not treated as uniformly sampled. Splitting the diagonal \(m\) from excess collisions in \(\sum_p N_p E_p\) proves the stated count. In particular exceptions where an enormous gap has numerous different physical lifts at its own measured prime have been counted rather than quietly declared injective.
+
+The same proof for two fixed permitted alphabets of **exact** physical gaps \(D\in {\cal D}_1,\ w\in {\cal D}_2\) of sizes \(m_1,m_2\) gives
+\[
+     \mathcal L\left(n^5+
+     \sqrt{(n^4m_1+n^3m_1^2)(n^4m_2+n^3m_2^2)}\right)
+\]
+by weighted Cauchy–Schwarz over \(p\). They need not cover every difference in \(A-A\) if only a physical subfamily is to be priced. This result says nothing about whether an unspecified excess supplies a single numerical forecast or whether its participating gap alphabets are small.
