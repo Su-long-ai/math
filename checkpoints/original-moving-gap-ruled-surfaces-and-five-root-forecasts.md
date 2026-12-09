@@ -39,3 +39,29 @@ Even if the constantly forecast \(j\) depends on the entire opposite \(E\) and t
               \qquad T=\sum_Cm_C^2 .
 \]
 In particular at any hypothetical \(T\ge n^{5+\delta}\) it consumes a power-small relative fraction. This is an excess-rejection statement, **not** a one-sided absolute \(Ln^5\) price for arbitrary head tables. It is not valid to assert \(b_C^2\) pair counts if both directions are allowed to pick unrelated rules *after* seeing the other row. Combining it with the absolute nonconstant prices proves that a one-sided bounded menu of five-root rational forecasts in either actual factor cannot cover a positive part of a power excess. No argument here forces the remaining true octave to fit such a forecast.
+
+## 4. Absolute removal of all truly colliding three-root cells, not just an RMS bound
+
+There is a stronger direct closure of the one-head exception in §3. For the same actual lower head \(A\), define the **actual remaining triple score**
+\[
+ s=C+f(A)=f(a)-f(y)+f(Z).
+\]
+Let \(\mathcal H_{s,j}\) be the complete roster of triples \((a,y,Z)\) with this \(s\) and nonzero \(j=a-y\), and call it mixed if it contains two different upper scores \(u=f(a)-f(y)\). On the **entire unmarked input**, without assuming any prime, curve, or native fold,
+\[
+                 \sum_{s,j\ {\rm mixed}}|\mathcal H_{s,j}|\ \ll L n^2.        \tag{1}
+\]
+For each triple of a mixed cell choose one other triple in it with different upper score. This is an injection into the set of ordered colliding pairs (its first triple is recoverable). If \(u-u'=t\ne0\), then \(f(Z')-f(Z)=t\), while fixing their common actual gap \(j\) gives
+\[
+        t=3j(a-a')(a+a'-j).
+\]
+For every fixed nonzero \(t\), these upper four roots have \(L\) choices **across all** signed \(j\): two of the three nonzero factors are signed divisors, their quotients determine both heads by sum/difference. Summing over the \(n^2\) actual lower-mate pairs proves (1). We do not charge the potentially large \(t=0\) diagonal this way.
+
+For each fixed integral \(s\), the complementary five original positions have at most \(Ln^3\) fillings: expose three of them, then use the nonzero binary-score divisor bound for the last difference. In its zero branch at most \(O(n^2)\) of the first triples can give that fixed score (expose any two, the last cubic equation has at most three roots); the zero binary difference costs \(O(n)\). The sign arrangement permits taking a genuine difference as the final binary. Thus **all original octets containing any mixed cell in this triple** cost \(Ln^5\), even before a predictor is selected. This is an absolute count on the original positive weights. Finitely many physical regroupings may be purified at once.
+
+In what remains, \((s,j)\) reads the actual upper score \(u\) and the third score \(f(Z)\) **uniquely**. There are at most \(2\cdot3=6\) physical triples because a fixed nonzero \(j,u\) is a quadratic test of the head, and \(f(Z)\) has at most three roots. On a one-sign monotone-tail chart where the relevant midpoint has fixed sign, even the actual lifts are unique. For any lists of raw gaps picked separately from the full five-root prefixes, of cardinality \(K_{E,A}\), the original count is at most
+\[
+                      Ln^5+6\sum_{E,A}K_{E,A}.                     \tag{2}
+\]
+The second term allows *every* eligible prefix separately, not the number of different lists. In particular an arbitrary single predicted \(j(E,C,A)\) costs \(Ln^5\) **absolutely**. This supersedes the merely relative conclusion of §3; its RMS estimate is still valid. Now both the \(j\)- and \(X\)-linear non-tautological bounded-degree graphs of §2 have the absolute \(Ln^5\) price **even when their entire equation varies arbitrarily with all five real roots**, including \(X=cU\). Multiplying a constant gap by a rational projection parameter did not make it a cofactor-norm case; the new payment is (1). There is still no automatic rational-graph forecast from general excess.
+
+[Remote integer regression](https://github.com/Su-long-ai/math/blob/8633a61cea22fb6f2641d1694ab83620c2bf365c/experiments/original-five-root-gap-forecast.js) uses the four real roots \((4,1;6,5)\) with \((C,U,j,r,X,Y)=(-28,63,3,1,21,91)\). The two skew restrictions both vanish identically while the actual mixed terms are \(-63,+63\) and the reciprocal resultant \(3478903787520\) is nonzero and divisible by the actual norm 21. The true RMS ledger is independently counted on \([1,15]\).
