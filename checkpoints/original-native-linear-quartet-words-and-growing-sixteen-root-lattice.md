@@ -90,3 +90,14 @@ For example, if \(w\ge0\), \(\int w=1\), and \(P_j(\theta u_j,\theta v_j)\) is a
 The cross terms vanish exactly and diagonals are bounded by one. For product tests sharing common old roots the coefficients there can double, hence the \(2b\) convention. For each frame the nine desired angles can track bounded-bandwidth functions of its **actual** source angles. An early physical subalphabet \(A_0\) has genuine normalized eighth weight \(|F_{A_0}|^8/T_8(A_0)\) with at most \(|A_0|^8\) integer frequencies; it can serve as \(w\) whenever that price fits \(K\). Alternatively the prior positive law of the seed octets or primes may be chosen arbitrarily before \(\theta\): Fubini gives the same averaged bound with the law's own frame tests. Neither application silently replaces the full original Fourier eighth density by Haar.
 
 For that full density the unsupplied condition is explicit. If a probability density \(w_0\) with the allowed frozen Fourier support is within \(e\) in scalar \(L^1\) of \(|F|^8/T\), the same second moment is at most \(1/r+e\). Without that approximation, the unconditional Hölder bound for an event of Haar probability \(1/r\) is \(\sqrt{T_{16}/(T^2r)}\), not \(1/r\); the crude \(T_{16}/T^2\le n^8/T\) exceeds the present tolerance. Physical eighth-weighted sparse-subalphabet mixing and finite-resolution independence are not a proof of that missing full-weight estimate.
+
+**The small-Fourier approximation escape actually fails for the full self weight at this budget.** Put \(\nu=|F|^8/T\), \(T_4\le Ln^2\). For \(0<\epsilon_0<1\) define
+\[
+ \Omega=\{|F|^4\ge\epsilon_0\,T/T_4\}.
+\]
+Then \(\nu(\Omega)\ge1-\epsilon_0\) by integrating \(|F|^8\) on its complement, while \(|\Omega|\le T_4^2/(\epsilon_0 T)\). Any nonnegative normalized trigonometric density with at most \(K\) supported Fourier modes has supremum at most \(K\) (every Fourier coefficient has size at most its mass one). The same supremum bound holds for **any convex mixture** of such densities, even with different frequency sets. For every such \(w\),
+\[
+ \tfrac12\|\nu-w\|_1\ge \nu(\Omega)-w(\Omega)
+ \ \ge\ 1-\epsilon_0-K T_4^2/(\epsilon_0 T).
+\]
+In particular if \(K\ll T/T_4^2\) by a fixed power, choosing \(\epsilon_0=\sqrt{K T_4^2/T}\) makes this distance \(1-o(1)\). A hypothetical \(T\ge n^{5+\delta}\) requires at least \(n^{1+\delta-o(1)}\) modes for constant total-variation overlap. This is far beyond the unconditional \(K\) in §5. It rules out *total-variation promotion* of these exact sparse-weight results to the original \(\nu\), not control of a specific signed test by a more arithmetic argument. An individual genuine test might still transfer without global density approximation.
