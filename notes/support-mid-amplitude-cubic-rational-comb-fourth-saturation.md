@@ -68,3 +68,28 @@ F_2(a/q+\theta)=\frac{G(a,q)}q\int_0^n e(\theta u^2)\,du+O(q),
 where the error follows from the \(O(q)\) deviation of the partial sum of the periodic sequence from its mean and the \(O(1)\) total variation of \(e(\theta u^2)\). The integral has real part \(\gg n\). The error is smaller by \(O(Q^{3/2}/n)=o(1)\). Fraction spacing is at least \(1/(4Q^2)\), much greater than the widths. There are \(\gg Q^2\) coprime pairs with odd squarefree \(q\) in the dyad: among odd \(q\in[Q,2Q]\) and \(1\le a\le Q\), exclude \(p^2\mid q\) and \(p\mid a,q\) for odd \(p\), of combined relative proportion at most \(2\sum_{p\ge3}p^{-2}+o(1)<1\) by counting multiples (total errors \(O(Q^{3/2}+Q\log Q)\)). The upper bound is trivial.
 
 The union therefore has measure \(\asymp Q^2/n^2\), carries \(\asymp n^2\) fourth moment, but carries \(\asymp n^6/Q^2=n^{5+4\eta+o(1)}\) eighth moment, at amplitude \(n^{3/4+\eta}\). This witness certifies failure of an argument using only polynomial frequency height, thin exact binary chords, and near-full fourth moment on a single intermediate-amplitude dyad. It does not refute a cubic theorem. Indeed for a true cubic, the same geometric union, with the same amplitude, costs only \(M^{o(1)}n^{9/2+2\eta}\) by (2), because \(nV^6Q^2/n^2\asymp nV^4Q\asymp n^{9/2+2\eta}\). The cubic derivative gives a stricter Archimedean spacing than the quadratic. A supplier that links the remaining broadly spread cubic band to comparably priced carriers or to another true arithmetic constraint is still missing.
+
+
+## 3. Several coupled clocks: a direct true-chord estimate
+
+Let \(q_1,\dots,q_s\) be nonzero integers, and let \(\mathcal B\) be the simultaneous interval condition
+\[
+ q_i\alpha-\beta_i\in I_i\pmod1\quad(1\le i\le s),
+ \qquad |I_i|=\tau_i,\quad b=\prod_{i=1}^s\tau_i.
+\]
+The actual circle measure of \(\mathcal B\) need not be \(b\). Set \(N_i=\max(1,\lfloor 1/(2\tau_i)\rfloor)\), \(H=\{\mathbf h:|h_i|<N_i\}\), and count the exact short relations \(Z=|\{\mathbf h\in H:\sum_i q_i h_i=0\}|\). Then, with the same genuine amplitude event,
+\[
+ \int_{\mathcal B\cap\Omega_V}|F|^8
+ \ll_P C^s V^6\left[n b Z+
+   \min\left(L,\ \min_i\bigg\{B(|q_i|)n\Big(\tau_i+
+                \frac{|q_i|}{r(|q_i|)V^2}\Big)\bigg\}\right)\right],       \tag{3}
+\]
+where \(L=M^{o(1)}\) is the ordinary fixed-cubic binary-divisor bound. In the inner minimum use only clocks whose primes do not divide \(\operatorname{lc}(P)\); if there are none, the \(L\) bound still holds.
+
+For the proof, if \(m_i\) is the interval midpoint, a constant times \(K_{N_i}(t-m_i)/N_i\), with the standard nonnegative Fejér kernel, majorizes \(1_{I_i}\). Indeed \(N_i|t-m_i|\le1/4\) on a short interval, and \(N_i=1\) means use a constant. The majorant has support \(|h_i|<N_i\) in Fourier space and its coefficients are \(O(\tau_i)\). Multiply these majorants and integrate against \(|F_*|^2\). If \(r_*(d)\) counts the actual remaining chords with score difference \(d\), the absolute expansion is at most
+\[
+ C^s b \sum_{\mathbf h\in H}r_*\Big(\sum_i q_i h_i\Big).
+\]
+For sum zero, \(r_*(0)\le3n\). For nonzero sum, the multiplicity is at most \(L\): the nonzero raw difference divides the score difference, and for each such raw difference there are at most two possible heads by the nonzero cubic leading coefficient. Since \(b|H|\le C^s\) this yields the first branch of the minimum. Alternatively hold all \(h_j\) except \(h_i\) fixed. For each true source root \(x\), the target score ranges in one arithmetic interval of step \(|q_i|\) and length \(O(N_i|q_i|)\). On the two retained tails it belongs to at most \(2 B(|q_i|)\) raw/tail parts; each part has spacing \(\gg_P r(|q_i|)V^2\) in scores. This bounds the target count by \(O_P(B(|q_i|)(1+N_i|q_i|/(r(|q_i|)V^2)))\). Summing and multiplying by \(b\) gives the second branch, an upper even when omitting the other restriction on the sum. Finally \(|F_*|\ge V/2\) and \(|F|\le2V\) on \(\Omega_V\), proving (3).
+
+For two clocks \(q_1=d a,\ q_2=d c,\ (a,c)=1\), relations are multiples of \((c,-a)\) and \(bZ\ll b+\min(\tau_2/|c|,\tau_1/|a|)\). In the genuinely short-relation-free case, \(Z=1\). For \(s=o(\log n)\), \(bZ\lesssim n^{-1}\), and \(V\asymp n^{3/4+\eta}\) with \(\eta<1/12\), the bound is \(M^{o(1)}n^{9/2+6\eta}\). Thus one can pay unions of up to \(n^{1/2-6\eta}\) such boxes on actual mass, without requiring the individual clocks to have any independence. The small short-relation count or comparable effective volume is a measurable condition on the clocks, not an assertion from doubling or fourth-moment saturation.
