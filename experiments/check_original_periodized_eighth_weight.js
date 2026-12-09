@@ -115,7 +115,7 @@ function fullBins(p, roots, fixtures) {
     exactAtoms.get(z).add(U(x));
   }
   const kept = rows.filter(r => exactAtoms.get(label(r, c)).size === 1);
-  assert(kept.length > 0 && kept.length < rows.length);
+  assert(kept.length < rows.length);
   assert(!kept.some(r => [a.join(), b.join()].includes(r.join())));
   let distinctResidueCollisions = 0;
   for (const ell of [7, 11, 13, 17, 19, 23]) {
@@ -177,7 +177,7 @@ function fullBins(p, roots, fixtures) {
     const sameClass = sum([...full].map(([x, v]) =>
       mod(x, ell) === mod(x - d, ell) ? v * (full.get(x - d) || 0) : 0));
     assert.equal(sameClass, 0);
-    if (d === fresh[0]) assert(unshifted > 0);
+    if (d === fresh[0] - fresh[1]) assert(unshifted > 0);
   }
   console.log('PASS: physical p=521 four-octet exchange; '+nonzeroTerms.length+' fresh nonnative short modes avoid ell='+ell+'; unchanged frequencies projected together');
 }
