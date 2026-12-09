@@ -46,3 +46,83 @@ assert all(S.discriminant(p0.subs(d0,0).subs(a,z0),z0)<0 for p0 in [K0,L0])
 assert all(not a0.has(m) for a0 in g[1:])
 eq(g[0].diff(m), -k.subs(q,q0)/27)
 print("PASS: full m=0 shape boundary, finite real nonzero-k transversality.")
+
+# Check the finite nonzero-k complex rank-drop germ, not just real transversality.
+u0=S.symbols("u0")
+J=1728*u0**2+48*u0+1
+def modJ(x):
+    n,d=S.fraction(S.cancel(x))
+    return S.factor(S.rem(n,J,u0)/S.rem(d,J,u0))
+mat=lambda i,j:expr(g[i].diff(p)*g[j].diff(b)-g[i].diff(b)*g[j].diff(p))
+eq((mat(2,3)/(a*(a-d0))).subs(a,u0+d0),-J/573308928)
+M13=modJ((mat(1,3)/(a*(a-d0))).subs(a,u0+d0))
+eq(M13,((1152*u0-12)*d0-48*u0-1)/6879707136)
+dh=(48*u0+1)/(1152*u0-12)
+assert S.gcd(1152*u0-12,J)==1
+eq(modJ(expr(k).subs(a,u0+d0).subs(d0,dh)),-S.Rational(1,330225942528))
+cb=-(48*u0+1)/192
+Kb=-110592*cb**2-768*cb-5
+for ff in [cb,1-12*dh,Kb,Kb-331776*cb**2]:
+    assert S.gcd(S.fraction(modJ(ff))[0],J)==1
+
+pb=-expr(g[3].diff(b))/expr(g[3].diff(p))
+pbb=-expr(g[3].diff(b,2))/expr(g[3].diff(p))
+Grad=[]
+for i in [2,1,0]:
+    D=S.factor(expr(g[i].diff(b))+pb*expr(g[i].diff(p))).subs(a,u0+d0)
+    Dx=(expr(g[i].diff(b,2))+2*pb*expr(g[i].diff(b,p))
+        +pb**2*expr(g[i].diff(p,2))+pbb*expr(g[i].diff(p)))/2
+    eq(modJ(D.subs(d0,dh)),0)
+    Grad.append([modJ(S.factor(t.subs(d0,dh))) for t in
+                 [Dx.subs(a,u0+d0),D.diff(u0),D.diff(d0)]])
+Gm=S.Matrix(Grad)
+eq(modJ(Gm.det()),0)
+J2=modJ(Gm[:2,1:].det())
+assert S.gcd(S.fraction(J2)[0],J)==1
+
+# Regular modulo 11, use x=b-b0(c,h), keep terms through x^3.
+# The lifts u(x),d(x) below are to x^2: G_i and disc are divisible
+# by x identically at v=m=0, so those are all the coefficients needed.
+Pmod=11
+def con(t):
+    t=S.Rational(t)
+    assert int(t.q)%Pmod
+    return int(t.p)*pow(int(t.q),-1,Pmod)%Pmod
+def ca(x):return [con(x),0,0,0]
+def adda(a,b):return [(x+y)%Pmod for x,y in zip(a,b)]
+def sca(a,t):return [x*con(t)%Pmod for x in a]
+def mula(a,b):
+    return [sum(a[j]*b[i-j] for j in range(i+1))%Pmod for i in range(4)]
+def inva(a):
+    ans=ca(pow(a[0],-1,Pmod))
+    for i in range(1,4):ans[i]=-ans[0]*sum(a[j]*ans[i-j] for j in range(1,i+1))%Pmod
+    return ans
+def E(f,vs,vals):
+    powers=[]
+    for t in vals:
+        v=[ca(1),t]
+        for j in range(2,15):v.append(mula(t,v[-1]))
+        powers.append(v)
+    out=ca(0)
+    for es,coef in S.Poly(f,*vs).terms():
+        t=ca(coef)
+        for j,e in enumerate(es):t=mula(t,powers[j][e])
+        out=adda(out,t)
+    return out
+p_full=S.solve(g[3],p)[0]
+f_regular=[S.fraction(S.factor(g[i].subs(p,p_full)))[0].subs({m:0,v:0}) for i in range(3)]
+gg3=g[3].subs(v,0)
+for uu,dd,want in [([3,3,8,0],[2,10,10,0],4),
+                   ([4,0,1,0],[8,3,5,0],3)]:
+    assert con(J.subs(u0,uu[0]))==0 and con(dh.subs(u0,uu[0]))==dd[0]
+    assert con(J2.subs(u0,uu[0]))!=0
+    cc=sca(adda(sca(uu,48),ca(1)),-S.Rational(1,192))
+    aa=adda(uu,dd)
+    hh=adda(ca(1),sca(dd,-12))
+    bb=adda([0,1,0,0],sca(adda(adda(sca(mula(aa,uu),48),sca(aa,2)),sca(dd,-1)),-S.Rational(1,192)))
+    assert [E(f_regular[i],(b,c,h),(bb,cc,hh)) for i in range(3)]==[[0,0,0,want],[0]*4,[0]*4]
+    pp=sca(mula(E(gg3.subs(p,0),(b,c,h),(bb,cc,hh)),inva(E(gg3.diff(p),(b,c,h),(bb,cc,hh)))),-1)
+    qq=E(q0.subs(v,0),(b,c,h,p),(bb,cc,hh,pp))
+    kk=E(k,(b,c,p,q),(bb,cc,pp,qq));ll=E(l,(b,c,p,q),(bb,cc,pp,qq))
+    assert kk[0]==6 and adda(sca(mula(mula(kk,kk),kk),4),sca(mula(ll,ll),27))==[0,0,0,8]
+print("PASS: two finite conjugate rank-drop germs, genuine m order 3 and nonzero level-discriminant jet.")
