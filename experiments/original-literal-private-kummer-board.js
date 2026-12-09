@@ -24,3 +24,11 @@ let step=p*(p-1),targets=[.11,.30,.52,.76],winning=null;
 for(let k=0;k<=60000;k++){let m=1+step*k;let err=Math.max(...es.map((e,i)=>{let z=m*Math.log2(Math.abs(e.n/e.d))-targets[i];return Math.abs(z-Math.round(z))}));if(err<.09){winning={k,m,err};break}}
 ck(winning,'one real clock, progression freezes finite native phases');
 console.log(JSON.stringify({p,t,H:es.map(e=>[e.n,e.d]),qs,val,winning}));
+
+// One auxiliary order-seven character with a prescribed nonconstant vector, at r=1 mod true t.
+// This finite illustration has order 7, not 107: the native-order assertion in the proof is asymptotic arithmetic.
+const pow=(a,n,p)=>{let z=1n;for(a=(a%p+p)%p;n;n>>=1n,a=a*a%p)if(n&1n)z=z*a%p;return z};
+const prime=x=>{if(x<2||x%2===0)return x===2;for(let h=3;h*h<=x;h+=2)if(x%h===0)return false;return true};
+let aux=null,target=[1,2,3,4];for(let i=1;i<100000&&!aux;i++){let q=1+14*t*i;if(!prime(q))continue;let Q=BigInt(q),a=(Q-1n)/7n,vals=es.map(e=>pow(BigInt(e.n)*pow(BigInt(e.d),Q-2n,Q),a,Q));
+if(vals[0]!==1n&&vals.every((x,i)=>x===pow(vals[0],BigInt(target[i]),Q)))aux={q,g:String(vals[0]),word:vals.map(String)};}
+ck(aux,'same auxiliary prime and orientation for all four readings');console.log(JSON.stringify(aux));
