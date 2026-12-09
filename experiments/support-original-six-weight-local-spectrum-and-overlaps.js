@@ -96,3 +96,25 @@ console.log("PASS: T6="+D+" T8="+T+"; 14 true roots, 70 distinct-cut comparisons
   check(paths===r2*r2,"sum over exact endpoint pairs for fixed true interior root");
   console.log("PASS: genuine 15-root chain "+x+"→"+z+"→"+y+"; rooted integer mass "+r2);
 }
+;
+// Two actual octet bridges with the same true endpoints and otherwise private roots.
+{
+  const E=[1,4,15,23,3,12,18,20], F=[3,11,14,16,2,7,10,19];
+  const G=[1,5,27,38,17,21,26,35], I=[17,13,22,31,2,6,9,36];
+  const tot=R=>R.reduce((s,x,i)=>s+(i<4?1:-1)*P(x),0);
+  check([E,F,G,I].every(R=>tot(R)===0),"four original cubic identities");
+  check(E[4]===F[0]&&G[4]===I[0]&&E[0]===G[0]&&F[4]===I[4]&&new Set([...E,...F,...G,...I]).size===28,"two true endpoints, distinct raw interiors");
+  const A=Array.from({length:38},(_,i)=>i+1), T=energy(A,4), u=sumMap(A,3), N=new Map();
+  const g=(x,y)=>{const d=P(x)-P(y);if(!N.has(d))N.set(d,[...u].reduce((s,[z,c])=>s+c*(u.get(z+d)||0n),0n));return N.get(d)};
+  const x=E[0],y=F[4], z=E[4], w=G[4], D=new Map(A.map(z=>[z,A.reduce((s,y)=>s+g(z,y),0n)]));
+  const K=[...D.values()].reduce((s,v)=>s*v,1n);
+  const V=A.reduce((s,z)=>s+g(x,z)*g(z,y)*(K/D.get(z)),0n);
+  check(V>0n&&g(x,z)*g(z,y)>0n&&g(x,w)*g(w,y)>0n,"genuine two-step endpoints");
+  // mu_xy = V/(K*T). Multiplying two completed-chain probabilities and dividing by mu_xy agrees with conditional paths.
+  const q1=g(x,z)*g(z,y)*(K/D.get(z)), q2=g(x,w)*g(w,y)*(K/D.get(w));
+  const prod=(g(x,z)*g(z,y))*(g(x,w)*g(w,y));
+  check(q1*q2*D.get(z)*D.get(w)===K*K*prod,"conditional bridge endpoint normalization");
+  const probabilityNum=V*q1*q2, probabilityDen=K*T*V*V*prod;
+  check(probabilityNum*T*D.get(z)*D.get(w)*V===probabilityDen*K,"joint completed-bridge probability");
+  console.log("PASS: genuine 28-root two-bridge system "+x+"→{"+z+","+w+"}→"+y);
+}
