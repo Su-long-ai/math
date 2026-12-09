@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**Current verified checkpoint, main theorem OPEN.** [One actual mixed angle: fifth-power near-resonance price and short ordinary power windows](checkpoints/original-angular-near-resonance-and-radical-prime-price.md) (06f19bd6). On the original ordinary prime and octet, simultaneous geometric readings constrain a small signed numerator of the literal additive/Mellin phase. All rational rotations of denominators d≤S together cost at most L n⁵ S(1+J)(S+J) at numerator tolerance J, including all d divisible by three; every remaining physical relative angle is equidistributed along a specified polynomially shorter-than-period-bound window of ordinary powers. A fixed dictionary keeps every original prime. This is not a signed correlation estimate across different edges at one power; the unrestricted moment is still open.
+
+
 **Current verified checkpoint, main theorem OPEN.** [Original same-chart H′ and I: low-order native price and genuine secondary packet](checkpoints/original-same-chart-two-port-cyclotomic-pricing-and-secondary-orders.md) (9198ba91). On the ordinary same-octet original prime, two short numerical outputs after arbitrary five-prefix Möbius maps cost at most L n⁵(1+K⁴), or L n⁵(1+K³) in one common short subgroup. Under the stated two-shore packet hypotheses every actual secondary factor of a surviving large squarefree product supports an unrecut port of growing numerical order, including mixed-singular and pole failures. Neither high order nor this local-to-global exception price is the missing above-self signed witness or a bound on the entire excessive stock.
 
 
