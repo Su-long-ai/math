@@ -123,3 +123,34 @@ $$
 Thus $\|K_{BB}\|\le 1-\phi_a^2/2$; a nonnegative $f$ suffices because the principal matrix is entrywise nonnegative and PSD. For the full operator take a function of $D$-mean zero, subtract its $D$-weighted median and use its two nonnegative parts. Each part has support of degree volume at most half, so the global conductance version applies. Their squared energies add to at most the original energy (edgewise sign comparison), while their squared norms add to at least the original squared norm (subtracting a constant from a mean-zero function). It follows that all nonstationary eigenvalues of $K$ lie in $[0,1-\phi_a^2/2]$. The sole stationary vector is proportional to $(\sqrt{d_x})_x$.
 
 The ratio-extremal subset replacement with $a=5$ keeps any original power excess $T_8(A_0)/|A_0|^5\ge |A_0|^\delta$. For polynomial original height it also leaves polynomial height in the new size: the binary estimate and the elementary supremum bound give $T_8(B)\le L|B|^6$, so the new size is at least $|A_0|^{\delta-o(1)}$. What is ruled out is near-disconnection of the *old exact normalized matrix on the selected true alphabet*. This is a constant gain, not a power saving, and neither the normalized estimate nor ratio selection itself forces the absolute, unnormalized $H$ to have uniformly bounded row sums, or closes the unrestricted eighth moment.
+
+## 6. Constant contraction for the raw operator itself in the least case
+
+The min-degree and power localization combine with §5 to obtain a contraction **without** degree-normalizing the principal block. For a ratio-extremal alphabet as in §5, write $\Lambda=\|H\|$. There are constants $c_a,C_a>0$ such that for every proper physical $B\subsetneq A$,
+$$
+ \|H_{BB}\|\le \bigl(1-c_a (|A\setminus B|/n)^{C_a}\bigr)\Lambda.
+$$
+In particular the raw norm contracts by a fixed amount on every subset of size at most half of the true alphabet. This is not the power saving on known hereditary-paid blocks in §1.
+
+First §1 applied to $B=A$ gives $\Lambda\le C'_a\lambda$ by true ratio extremality. Also $\min_x d_x\ge \lambda/8$: deletion of any $x$ removes at least $T[1-(1-1/n)^a]\ge T/n$ true octets and at most $8T_6 d_x$, by the union of the eight genuine coordinate events. Pick a unit nonnegative principal eigenvector $u$ supported in $B$, eigenvalue $r=\|H_{BB}\|\ge\Lambda/2$ (else there is nothing to prove). Choose the largest $\lfloor \eta n\rfloor$ coordinates of $u$ inside $B$, with fixed sufficiently small $\eta=\eta(a)>0$; if $|B|\le\eta n$, §1 already proves the desired bound. On the set $X$ of these largest coordinates, §1 gives $\|H_{XX}\|\le\Lambda/8$. The PSD cross-block Cauchy inequality within $B$ gives $\|u_X\|_2^2\le\|H_{XX}\|/r\le1/4$. Outside $X$ every coordinate is $O_a(n^{-1/2})$, so $\|u\|_1\gg_a\sqrt n$, and $S=\{u_x\ge c'_a/\sqrt n\}$ contains $\gg_a n$ true vertices by Cauchy. Bounded small $n$ can alternatively use the single-cross-mixing-path bound below directly from the largest entry.
+
+The genuine random walk $P_{xy}=H_{xy}/d_x$ has stationary weights $\pi_x=d_x/(n\lambda)$, and its nonstationary spectrum is bounded away from $1$ by §5. Put $C=A\setminus B$ and $\epsilon=|C|/n>0$. We have $\pi(S)\gg_a1,\pi(C)\ge\epsilon/8$, so after $k=O_a(\log(2/\epsilon))$ steps the stationary probability of a path from $S$ to $C$ is $\gg_a\epsilon$: the mixing error is at most $(1-\phi_a^2/2)^k\sqrt{\pi(S)\pi(C)}$. Each path's literal $H^k$ weight equals its stationary path probability times $n\lambda\prod_{j=1}^{k-1}d_{x_j}$. Hence
+$$
+ \|{\bf1}_C H^k u\|_2
+ \ge |C|^{-1/2}\!\sum_{y\in C}(H^ku)_y
+ \gg_a \sqrt{\epsilon}\,8^{-k}\lambda^k.
+$$
+Here ${\bf1}_C$ on the left denotes a coordinate projection. PSD also gives $\|(H-rI)u\|_2^2\le r(\Lambda-r)$ since $u^*Hu=r$ and $H^2\preceq\Lambda H$. Telescoping $H^k-r^k I$ bounds the same left-hand side by $k\Lambda^{k-1}\sqrt{r(\Lambda-r)}$. Combine the last two estimates and $\Lambda\le C'_a\lambda$. The bounded-$n$ alternative mentioned above follows from the same argument with a one-point $S$ of bounded-below stationary mass, adjusting constants depending only on $a$. This gives the displayed assertion, including its polynomial form in $\epsilon$.
+
+## 7. One genuine cross-set counting consequence
+
+Retain the ratio-extremal hypothesis and suppose $T\ge n^{5+\delta}$. For any two prescribed subsets $S,C\subset A$ each of size at least $c n$, no disjointness needed, choose a sufficiently large fixed $k=k(a,c)$. The same stationary walk has probability $\gg_{a,c}1$ of starting in $S$ and ending in $C$. Complete every successive opposite-sign pair $(x_{i-1},x_i)$ independently, conditional on the full path, by one uniform actual sextuple carrying its exact score difference. Every completed edge individually has the **full original octet law**: the edge probability is $H_{xy}/(n\lambda)=N_6(P(x)-P(y))/T$, and the conditional sextuple probability is its reciprocal count.
+
+At each step the actual next root has conditional point probability at most $1/d_x\le8/\lambda$, so all $k+1$ path roots are distinct except on $O(k^2/\lambda)$ mass. Edges with $N_6<\eta T/n^2$ have probability at most $\eta$ per step by the same exact edge law. Within-edge raw repeats cost $O(knT_6/T)$; across edges or against unintended path roots, on the remaining large-count edges a fixed forbidden coordinate value costs at most $\sqrt{T_4T_6}/(\eta T/n^2)$, as in §3. A union bound therefore leaves positive mass for fixed $k$ with only the prescribed adjacent single-root overlaps, by taking for example $\eta=n^{-1/8}$ and using $T_6\le Ln\sqrt T$. There are $7k+1$ distinct true roots in each surviving chain. The probability of one ordered chain of actual octets, before any cuts, is
+$$
+ \frac{1}{T\,T_6^{k-1}\prod_{j=1}^{k-1}d_{x_j}}
+ \le \frac{8^{k-1}n^{k-1}}{T^k}.
+$$
+Consequently there are $\gg_{a,c,k}T^k/n^{k-1}$ such **true physical chains**. No source may be sorted by a new auxiliary chart after a draw to claim this count with newly declared overlaps.
+
+Even after freezing the previous full octets, the next edge given its shared root $x$ is uniform over the $T_6d_x\ge T/(8n)$ actual rooted octets. On a nominated $4|4$ cut, prescribing a residue at an early $p$ of maximum score-fold $R$ leaves at most $O(LRn^4)$ such rooted octets: use the shore with the known root, choose two others, recover its final root's score residue, then use the opposite shore's exact four-slot coefficient cap $Ln^2$. If the residue prescribed was on the other shore, its complement gives this same condition. Similarly an exact subtotal costs $O(Ln^3)$. Thus all steps can simultaneously avoid arbitrary early adaptive residue menus of size $J$ with $LJR\ll n^{\delta-\zeta}$, and exact menus of size $J$ with $LJ\ll n^{1+\delta-\zeta}$. This proves cross-set availability in the underlying exact population, not shared-prime supply or a same-bin signed lower.
