@@ -57,3 +57,20 @@ At a source with no dominant target ray, at least \(d^2/2\) ordered pairs of its
 Restore original positive edge weights and sum actual boxes: the normalized hit mass is at most \(L W\sqrt{(1+\Delta P^2)/R}\) (or the trivial total mass, if smaller). The real unary offsets need not be rational, polynomial-height or early in the raw prefixes. Nevertheless they are not arbitrary two-input angular forecasts. This is a *positive* count on explicitly identified arcs of the unmodified native angle, not a change of Fourier gauge based on an unseen row assignment. In particular it does not imply that the scalar excess produces any such two-sided phase concentration.
 
 The [exact regression](../experiments/check_original_short_clock_shifted_curls.js) tests 2,671,706 rectangles on eleven finite pure/deformed score products, including 1,979,840 with both ray pairs nonidentical and 98,032 nonzero short numerators, and verifies a truly integral signed-injective four-row example with all 16 distinct roots at \(p=53,C=126\). Its physical \((h_0,c_0)=(30,33)\), \(\operatorname{ind}_2(33)=23\), and the native signed clock numerator is \(23\ne0\bmod 2756\). Thus nonzero short curls really do enter a finite clock and cannot simply be dropped by the old exact Haar argument. No finite example proves excess or any signed lower.
+
+## 4. Actual assigned steps can vary by edge at the same real native prime
+
+The inputs of [the actual frozen-secondary progression](https://github.com/Su-long-ai/math/blob/19454dc5f248cba645d39fd9aafb484fb046eed8/checkpoints/original-lag-wide-primitive-base-and-frozen-secondary-angular-windows.md) can have genuine edge-dependent \(v_0(e),k_e,g_e\), with \(1\le k_e\le K_0<p\) and \(g_e\) in a fixed dictionary of size \(L\). The single integer \(v\) is still shared, as the parameter in \(v_0(e)+k_e v\). One may take \(k_e\) to be the true order-lcm of a genuinely supplied moderate secondary subpacket, so that those secondary phases stay fixed in each physical summand as \(v\) changes. They and \(e(v_0(e)A_e)\) belong inside the frozen weights. Select one such assignment per edge before averaging; no duplication of a record is used.
+
+Partition one original box by the pair \((k_e,g_e)\) for analysis only. In a part of \(e_{k,g}\) actual edges and \(m_D\) available vertices, the shifted geometric proof of §1 improves from \(O(m_D^3)\) to \(O(m_D e_{k,g})\): among the three exposed vertices an edge was already required, so choose one actual edge of the part, then the third vertex. In the radial case transpose and make that same charge; repeated vertices have at most \(\sum \mathrm{degree}^2\le m_D e_{k,g}\) possibilities. Curls mixing two different parts need **not** satisfy the same identity and are not counted by this lemma. For a single part use (2) with this improved count and the \(\gcd(k,p-1)\) toll for the multiplier. Then
+\[
+ \sum_{k,g}(\gcd(k,p-1)e_{k,g})^{1/4}
+       \le \left(\sum_{k,g}\gcd(k,p-1)^{1/3}\right)^{3/4}
+                     \left(\sum_{k,g} e_{k,g}\right)^{1/4}
+       \ll L K_0^{3/4} e_D^{1/4}.
+\]
+The last step uses \(\sum_{k\le K_0}\gcd(k,p-1)\le K_0\tau(p-1)\) and the fixed subpower dictionary size. Minkowski is applied after the separate trace bounds, so no original physical signal is discarded by thinning to a single step or base. Include the vector norms and use \(m_D^{5/4}e_D^{1/4}\le m_D^{7/4}\) per box. The resulting separated two-shore upper on this same actual fixed-prime stock is
+\[
+             LW\left(\frac{K_0^3(1+P^2/H)}{R}\right)^{1/4}.          \tag{4}
+\]
+In particular if \(K_0\le n^{2\nu}\) and \(H=\lceil P^2n^{-\theta/2}\rceil\), it is smaller by a power than an already validated \(W/(LQ)\) on this stock when \(6\nu+\theta/2+4\log_n Q<\log_n R\) with a fixed margin. This is an actual short-\(v\) frozen-data bound with separated gauges adapted after \(v\), **not** a common ordinary exponent on every edge, and not a proof that the old signed floor recurs at any nonprincipal \(v\).
