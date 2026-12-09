@@ -17,6 +17,7 @@ on:
       - experiments/original-paid-packages-and-two-dilates.js
       - experiments/check_original_native_same_upper_chord_flowers.js
       - experiments/check_original_native_28_pair_recursive_core.js
+      - experiments/check_original_native_furedi_quartet_exchange.js
       - .github/workflows/original-native-cotag.yml
   workflow_dispatch:
 
@@ -44,6 +45,7 @@ jobs:
           node experiments/original-paid-packages-and-two-dilates.js
           node experiments/check_original_native_same_upper_chord_flowers.js
           node experiments/check_original_native_28_pair_recursive_core.js
+          node experiments/check_original_native_furedi_quartet_exchange.js
 
       - name: Read the immutable same-repository packet fixtures
         uses: actions/checkout@v4
