@@ -252,7 +252,36 @@ function binsOf(rows,p){
   assert.equal(new Set(four.flat()).size,12);
   const used=four.map(()=>new Set()), usedScore=four.map(()=>new Set());
   const first=four.map(row=>cd(row.slice(0,2)));
-  let transported=0;
+  let transported=0, chartReads=0;
+  const pm=x=>Number((x%BigInt(p)+BigInt(p))%BigInt(p));
+  const mp=x=>mod(x,p);
+  function recuts([x,y,z,w]){
+    return [[[x,y],[z,w]],[[x,z],[y,w]],[[x,-w],[y,-z]]];
+  }
+  const reflect=([x,y])=>[-y,-x];
+  const live=(U,W)=>{
+    const RU=recuts(U),RW=recuts(W);
+    for(let j0=0;j0<3;j0++){
+      const [L,T]=[RU[j0],RW[j0]];
+      assert.equal(cd(L[0])-cd(L[1]),t);
+      assert.equal(cd(T[0])-cd(T[1]),t);
+      const gap=([a,b])=>mp(a-b);
+      const a=gap(L[0]),b=gap(T[0]),c=gap(L[1]),d=gap(T[1]);
+      const C=pm(cd(L[0])-cd(T[0]));
+      const I=[C,a-b,c,d,c-d,a*c-b*d].reduce((v,u)=>mp(v*mp(u)),1);
+      if(!I) continue;
+      for(let mask=0;mask<16;mask++){
+        const cc=[L[0],L[1],T[0],T[1]].map((X,k)=>mask&(1<<k)?reflect(X):X);
+        const bank=(X,Y)=>{
+          const u=mp(X[0]-Y[0]),v=mp(X[1]-Y[1]);
+          return [u,v,pm(f(X[0])-f(Y[0])),mp(u*v)];
+        };
+        const dl=bank(cc[0],cc[1]),dr=bank(cc[2],cc[3]);
+        if(dl.every((a,j)=>mp(a-dr[j])!==0)) return true;
+      }
+    }
+    return false;
+  };
   for(let round=0;round<2;round++){
     const allowed=(i,j)=>i!==j &&
       four[i].every(x=>!four[j].includes(x)) &&
@@ -278,10 +307,34 @@ function binsOf(rows,p){
       for(const x of W){assert(!used[i].has(x));used[i].add(x);}
       assert(!usedScore[i].has(first[j]));usedScore[i].add(first[j]);
       transported+=cT;
+      assert(live(U,W)); chartReads++;
     }
   }
+  assert.equal(chartReads,6);
   assert(used.every(x=>x.size===8));
   assert(usedScore.every(x=>x.size===2));
   near(transported,2*four.length*cT);
-  console.log('PASS: same exact (p,t) Hall refolding, 3 real stars and 2 balanced private passes, 6 unchanged whole-lag scalar readings');
+  console.log('PASS: same exact (p,t) Hall refolding, 3 real stars and 2 balanced private passes, 6 unchanged whole-lag scalar and live literal readings');
+}
+
+{
+  const p=17, pm=x=>mod(x,p);
+  let distinctThird=false;
+  for(const kappa of [-3,0,1]){
+    const f=x=>pm(x*x*x+kappa*x), seen=new Map(), firstTwo=new Map();
+    for(let x=0;x<p;x++)for(let y=0;y<p;y++)for(let z=0;z<p;z++)for(let w=0;w<p;w++){
+      if(pm(f(x)-f(y)-f(z)+f(w))!==0) continue;
+      const P=pm((x-y)*(z-w)),Q=pm((x-z)*(y-w)),S=pm((x+w)*(y+z));
+      const u=pm((x+w-y-z)**2),R=pm(P+Q),H=pm(Q-P);
+      const d=pm(5*u+6*S+6*R+8*kappa),r=pm(u+2*R);
+      assert.equal(pm(u*d*d-9*pm(u+4*S)*(r*r-4*H*H)),0);
+      inc(seen,P+':'+Q+':'+S);
+      const q=P+':'+Q;
+      if(firstTwo.has(q)&&firstTwo.get(q)!==S) distinctThird=true;
+      else firstTwo.set(q,S);
+    }
+    assert(Math.max(...seen.values())<=96);
+  }
+  assert(distinctThird);
+  console.log('PASS: all finite-field product fibres bounded, including degenerate tuples and a necessary extra sum-cut label');
 }
