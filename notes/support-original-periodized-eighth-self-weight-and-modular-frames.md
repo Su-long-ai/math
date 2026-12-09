@@ -118,23 +118,25 @@ One can even work with actual **input** residue classes:
 At each output residue there are at most three input residue classes (exclude the finitely many primes dividing the fixed leading coefficient), so \(B_\ell\le3B_\ell^{\rm in}\) pointwise by Cauchy. The latter has nonnegative Fourier coefficients, is already periodic, and \(B_\ell^{\rm in}(0)\le B_\ell(0)\). Its original first and pair self-excess lower bounds remain valid up to constants because both exceed \(n\) by a power; the strict-minor mask argument is identical. This versions the unchanged observable entirely using the true input congruence \(\ell\mid(a-b)\).
 
 
-Both sampled angles can be required to retain substantial original amplitude, without assuming that every shift does. Put
+Both sampled angles can also be required to retain near-natural original amplitude. An exact sharp clipping leaves infinitely many frequencies, so for the minor masks use a bounded trigonometric cutoff. Set
 \[
- \nu^+=\nu\,1_{\{|F|^4\ge \lambda T/T_4\}},\qquad
- \lambda=n^{-\epsilon_2}\sqrt{T/(L_0n^6)}
+ h_0=\varepsilon_0/\ell,\qquad
+ a_0=\frac1{2n^2}\sqrt{h_0T/T_4},\qquad m=\lceil n^4\rceil
 \]
-for fixed tiny \(\epsilon_2>0\), with \(L_0\) a subpower majorant in \(T\le n^4 T_4\le L_0 n^6\). The discarded mass \(\|\nu-\nu^+\|_1\) is at most \(\lambda\), directly from \(|F|^8\le(\lambda T/T_4)|F|^4\) on the discarded set. For \(K^+=\nu^+*\widetilde{\nu^+}\), one has \(0\le K^+\le K\). For the raw-input version, write \(r_{\rm in}(d)\) for its restricted true chord counts, and \(\mathcal A_{\rm in}=\sum_{d\ne0}r_{\rm in}(d)|\widehat\nu(d)|^2\gg\mathcal A_\ell\). The weighted \(\ell^2\) triangle inequality gives
+for sufficiently small fixed \(\varepsilon_0>0\). Here \(0<a_0<1/4\), and \(ma_0\) grows as a power of \(n\). With \(S(x)=\Pr\{\operatorname{Binomial}(m,x)\ge\lceil m a_0\rceil\}\), \(0\le S\le1\) on \([0,1]\), \(S(x)\le \exp(-cma_0)\) on \(x\le a_0/2\), and \(1-S(x)\le\exp(-cma_0)\) on \(x\ge2a_0\). These bounds follow directly from the exponential Markov inequality with factors \(2^{\pm Y}\) for the binomial \(Y\).
+
+Put \(\nu_S=\nu S(|F|^2/n^2)\le\nu\), not renormalized, and \(K_S=\nu_S*\widetilde{\nu_S}\). The \(S\) factor is a polynomial of degree \(m\), so \(K_S\) is finite Fourier height \(n^{O(1)}\); its Fourier coefficients are nonnegative and \(K_S(0)\le K(0)\). For \(x=|F|^2/n^2<2a_0\) one has \(|F|^4<h_0T/T_4\); therefore, using nonnegative Fourier coefficients to see \(\int B_\ell^{\rm in}|F|^4\le T_6\),
 \[
- \left(\sum_{d\ne0}r_{\rm in}(d)|\widehat{\nu^+}(d)|^2\right)^{1/2}
- \ge \sqrt{\mathcal A_{\rm in}}-\lambda\sqrt{N_\ell}
- =(1-o(1))\sqrt{\mathcal A_{\rm in}}.
+ 0\le\int(\nu-\nu_S)B_\ell^{\rm in}
+ \le h_0 T_6/T_4 + n^2\exp(-cma_0)
+ \le \varepsilon_0 T/(\ell T_6)+o(1).
 \]
-Indeed \(\lambda\sqrt{N_\ell/\mathcal A_{\rm in}}\ll L n^{-\epsilon_2}\). The existing mask loss for the clipped pair law is no larger than that for \(K\) by pointwise order. Therefore the strict-minor difference set still carries \(\gg\mathcal A_{\rm in}\) weighted mass, now with **both original angles** satisfying
+The unchanged first moment thus survives on \(\nu_S\) even after subtracting its own self-mass, and true chord Cauchy gives \(\mathcal A_S=\int K_S(B_\ell^{\rm in}-n)\gg T/(L\ell n^4)\). Apply the same mask argument directly to \(B_\ell^{\rm in}K_S\), using its own mean at most \(n+\mathcal A_S\) and its total Fourier mass bounded by \(B_\ell(0)K(0)\). On removing sampled pairs with either \(x\le a_0/2\), the positive weighted integral falls by at most \(2 B_\ell(0)\exp(-cma_0)=o(1)\); no hard-cut Fourier approximation is needed. In particular the same strict minor set has actual \(\alpha,\beta\) in the original \(\nu\times\nu\) law such that
 \[
- |F(\alpha)|^2,\ |F(\beta)|^2
- \ge\sqrt{\lambda T/T_4}\gg T^{3/4}/(L n^{5/2+\epsilon_2/2})
+ |F(\alpha)|^2,\ |F(\beta)|^2\gg \sqrt{T/(\ell T_4)},\qquad
+ B_\ell^{\rm in}(\alpha-\beta)> n+c\mathcal A_S .
 \]
-and with \(B_\ell^{\rm in}(\alpha-\beta)>n+c\mathcal A_{\rm in}\) on a nonempty portion of this exact original pair law. No bandlimited approximation to the clipped density is used: Fourier positivity holds for its autocorrelation, while the full uncut density controls mask loss.
+Existence is with respect to nonzero original pair-law measure, since \(\nu_S\times\nu_S\le\nu\times\nu\). This conclusion does not attach a fresh p-specific scalar frame phase to either of these angles.
 
 ## Regression scope
 
