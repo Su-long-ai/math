@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regress rational reciprocal cut and two literal scalar words, no random masks."""
 from collections import Counter
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 
 
 def E0(a, b):
@@ -107,6 +107,61 @@ def fixture():
     return (p,q,G[0]%(p*q),slopes,[xi(l,p) for l in slopes],ratios,(h*k-i*j)%p,qq)
 
 
+
+def old_C(E):
+    return E[0]**3-E[1]**3-E[2]**3+E[3]**3
+
+
+def H_literal(E,F,power):
+    x,y,X,Y = E
+    u,v,U,V = F
+    Ct = x**3-X**3+U**3-u**3
+    D=(x-u-X+U)*(y-v-Y+V)
+    N=(u-x)*(v-y)-(U-X)*(V-Y)
+    return Ct*N*pow(D,-1,power)%power
+
+
+def tri_lifts():
+    rows = [reflected(E0(a,b)) for a,b in [(65,27),(67,56),(118,28),(123,104)]]
+    ans=[]
+    for p in [101,43]:
+        rank3=0
+        for i,j in permutations(range(4),2):
+            E,F=rows[i],rows[j]
+            ju,ru=gaps(E)
+            kv,sv=gaps(F)
+            g=2*(ju-ru)*kv*sv*(kv-sv)
+            u,v,U,V=F
+            p2=p*p
+            def out(T):
+                return (H_literal(E,T,p2),*(a%p2 for a in A_words(E,T)))
+            B=out(F)
+            pars=[]
+            for dG,dk,ds in ((1,0,0),(0,1,0),(0,0,1)):
+                du=(dG-3*v*v*dk)*pow(3*(u*u-v*v),-1,p)%p
+                dU=(dG-3*V*V*ds)*pow(3*(U*U-V*V),-1,p)%p
+                dR=(du,du-dk,dU,dU-ds)
+                lifted=tuple(z+p*k for z,k in zip(F,dR))
+                assert (old_C(lifted)-old_C(F))%p2==0
+                assert [(a-b)%p2 for a,b in zip((upper(lifted),*gaps(lifted)),
+                                               (upper(F),*gaps(F)))]==[p*dG,p*dk,p*ds]
+                deltas=[(a-b)%p2 for a,b in zip(out(lifted),B)]
+                assert all(a%p==0 for a in deltas)
+                pars.append(tuple(a//p for a in deltas))
+            z,k,s=pars
+            assert z[1:]==(0,0)
+            dual=(k[1]*s[2]-s[1]*k[2])%p
+            assert dual and dual == 4*(ju*ju-ru*ru)*g*g%p
+            if z[0]:
+                rank3+=1
+        ans.append((p,rank3,12))
+    return ans
+
+
 if __name__=="__main__":
     print("PASS finite field Xi state cell bounds and Cayley determinant",finite())
     print("PASS actual 16-root C=2 fixture, at old common p*q and fixed reflection",fixture())
+
+    lifts = tri_lifts()
+    assert lifts == [(101, 12, 12), (43, 11, 12)]
+    print("PASS actual ordered exact-C tangent lifts (prime, triple-rank, dual-rank)", lifts)

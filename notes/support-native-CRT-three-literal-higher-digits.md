@@ -1,0 +1,56 @@
+# Three literal higher-digit words on the actual native CRT stock
+
+**Unrestricted scalar cubic eighth moment OPEN.** This is a successor to [the two-word fixed reflected survival](support-fixed-reflected-native-two-literal-gap-words.md) and the [old rank-two Hensel certificate](https://github.com/Su-long-ai/math/blob/6ec754adcaca06abf495052ddddab4e36507cf6a/notes/support-joint-old-canonical-empirical-native-lifts.md). It adds a truly second Mellin word to the same literal additive \(H'\) and the same actual matched \(p\mid t,\ Q\mid t\). The high-depth empirical null is exactly zero on all three coordinates, at all prime factors. A simultaneous primitive mode attains the ordinary physical RMS scale; it is not an above-self estimate or proof closure.
+
+## 1. A joint quadratic-gap Jacobian
+
+With the true source's upper/lower gaps \(j,r\), and target's \(k,s\), define \(g=C(j-r)ks(k-s)\). The original canonical scalar and the actual source-reversed scalar are
+\[
+     A_1=g(jk-rs),\qquad A_2=g(js-rk).
+\]
+The source-only reversal never re-labels the old \(G(E)\) or \(t\); \(H'\) uses the original chart at both test coordinates. Since \(g\) is homogeneous of degree three in \((k,s)\), the determinant of \(D_{k,s}(g(k,s)(k,s))\) is \(g(g+k\partial_k g+s\partial_s g)=4g^2\). Consequently
+\[
+                  \det \frac{\partial(A_1,A_2)}{\partial(k,s)}
+                           =4(j^2-r^2)g^2.                 \tag{1}
+\]
+This is a unit at every selected prime on the old unary gates and the two-word live mask. It holds on the same fixed reflected graph, without an additive rank guard.
+
+For the stronger three-label conclusion use coordinates \((G,k,s)\) on the **exact \(C\)-hypersurface**. They are étale at each old base state with gaps and target midpoints units, as follows by differentiating the two score identities
+\[
+       12km^2=4G-k^3-4\kappa k,\qquad
+       12sn^2=4(G-C)-s^3-4\kappa s.
+\]
+The first target score is fixed at the matched first residue digit, not at subsequently completed digits. The older scalar \(\mathscr J\) in the [rank-two certificate, (1)](https://github.com/Su-long-ai/math/blob/6ec754adcaca06abf495052ddddab4e36507cf6a/notes/support-joint-old-canonical-empirical-native-lifts.md#1-a-particular-rank-two-criterion-in-the-live-original-chart) guarantees both the literal \(H'\) denominator and \(\partial_G H'|_{k,s}\) are units. Since \(A_1,A_2\) do not depend on \(G\) at fixed \(C,k,s\), the Jacobian of \((H',A_1,A_2)\) in these three coordinates is the product of that nonzero derivative and (1).
+
+## 2. Original supply of actual base atoms
+
+Re-run the two-word survival construction with its same true \(C\) dyad \(U_0,w_0\), actual lag, \(P=U_0/n^e\), \(Q=n^{b+o(1)}\) with \(b\ll e\), and old bank-order; these parameters already give quadratic physical mass \(\Theta\) and the pooled lower scale \(\Theta/(Q\log P)\). Include the old exact binary/norm and midpoint gates. Midpoint gates at small primes use only genuine nonzero unary raw sums, with the same early divisor screening. Include the fixed polynomial bad-source guard \(B_f(E)\) from [the rank-two proof, §2](https://github.com/Su-long-ai/math/blob/6ec754adcaca06abf495052ddddab4e36507cf6a/notes/support-joint-old-canonical-empirical-native-lifts.md#2-four-honest-orientations-suffice-off-a-bounded-algebraic-source-exception). Exact zeros cost \(Ln^5\) unmarked as proved there, or \(Ln^5\) marked in the pooled bank because the surviving exact \(t\ne0\) names \(O(1)\) such primes. For the nonzero polynomial, guard each selected small \(q\) during its unilateral selection; at large \(p\), use the \(O(1)\) prime attachments for a true nonzero \(B_f(E)\) and the same old coarse \(G\bmod p\) fibre cap \(n^\xi U_0/P\). Its pooled cost in a true layer is at most \(O(n^\xi U_0^2/P)\) within the original weight dyad, power-small at the stated normalization.
+
+At a small \(q\), fix a true source and its two old target score residues. The four target views with \(m,n\) independently signed preserve the same target gaps and both actual words. At \(B_f(E)\ne0\bmod q\), not all their \(\mathscr J\)'s are identically zero in the target gap variables, by the older certificate. The two midpoint square roots over the geometric \((k,s)\) field are independent (each has its own simple pole and the two scores are units). Thus the four functions are conjugate and **none** vanish identically. Multiply their product by the bounded common gap denominator. This gives a nonzero bounded-degree polynomial in \((k,s)\) over the field, whose zero set has \(O_f(q)\) points by the elementary univariate fibre bound; each point reads at most four raw target states. This is one uniform loss set containing failures of any of the four views; no assumption on the real target distribution is made.
+
+Use the same absolute small-factor comparison as [the two-word unit proof, §3](support-fixed-reflected-native-two-literal-gap-words.md#3-keep-the-same-two-words-live-and-the-distinguishing-curl-nontrivial-at-every-old-pq-factor): the \(O_f(q)\) allowed bad states at this \(q\) give at most \(O_f(1)^kQ^2/q\) old \(Q\)-states at fixed old score, so the actual raw atom cap gives target mass at most \(R^{o(1)}U_0/(Qq)\), with \(R\) the original growing small-prime scale. Sum over actual sources and attach only divisor-many large primes to each nonzero exact \(t\); comparison to \(U_0^2/(Q\log P)\) allows all small \(q\)'s at once with loss \(R^{-1+o(1)}\).
+
+At the old large prime \(p\), the rank-two proof gives \(O_f(1)\) native target tuples per source for which **all four** views fail \(\mathscr J\), outside the guarded source exception. Raw injection makes that a true physical bound. Pooled over the large bank it costs at most \(O_f(U_0P/\log P)\) per layer, whose relative rate is \(O_f(PQ/U_0)=o(1)\) as \(Q\ll n^e\). Choose the actual common \(p\) by the usual aggregate positive comparisons. On this same stock choose **one fixed allowed target view** out of the four, retaining a fixed proportion with the additive derivative unit as well. This step leaves the physical octets, matched \(p,Q\), their weights, true lag and both Mellin words unchanged. The literal additive reading is evaluated on the chosen allowed view. In particular this is not free preservation of a signed winner of a previously frozen different reflected chart. If only the two Mellin last digits are needed, equation (1) gives them on the already fixed reflected chart with its unchanged shallow \(H'\), without this step.
+
+## 3. The higher-digit reference and actual primitive lower
+
+Fix the just-selected chart and its positive masked target weights \(w_{EF}\). Freeze each old raw base atom and its weight. Complete higher target digits at each \(\ell\mid pQ\) on the true \(C\) equation, fixing the physical source and only the specified old base digits. By the rank-three calculation, for each successive digit the three label digits \((H',A_1,A_2)\) are independent uniform coordinates on this empirical completion. This follows recursively from the invertible linear map of tangent increments at each digit. Equivalently the map \((C,H',A_1,A_2)\) of the four target raw coordinates is étale on the selected atoms. Thus a test with a primitive additive high digit and two primitive wild high digits has **exactly zero** reference, even for a fixed product of older label characters. Old base masks stay frozen; this reference is not a claim of randomness of the actual physical integer lifts.
+
+There is an actual simultaneous primitive lower for the unsampled physical graph. Take high depth \(h\) at the single old large prime \(p\), so \(p^{h-1}\) exceeds twice the uniform bounds of:
+1. the absolute cross-multiplied numerators of differences between two true rational \(H'\)'s;
+2. the integers \(A_1,A_2\) and pair-products of \(A_1\).
+
+At other old \(q\mid Q\) use depth 2; because \(p\) is superlinear and height is polynomial, \(h=O(1)\) and the total test modulus \(p^hQ^2\) is polynomial height. At each prime the old/base values of the two scalars and the additive denominator are units wherever required. Use independent full additive and multiplicative test groups from these actual CRT factors, not a shared integer index in cyclic groups of potentially overlapping order.
+
+For each physical source \(E\), put \(Z_E=\sum_F w_{EF}\beta_E(F)\,\mathcal K(H'(E,F),A_1(E,F),A_2(E,F))\) where \(\beta_E(F)\) is any fixed old unit phase constant on exact triple-label groups (in particular an existing product of characters of these literal labels on the retained chart), and \(\mathcal K\) is the product of the three new independent CRT characters. Let \(D_E^2=\sum_F w_{EF}^2\). At full Haar, second moments group by the exact triple labels, so \(\mathbb E|Z_E|^2\ge D_E^2\) because the \(\beta_E\) phase is constant on a group, and all weights there are nonnegative.
+
+Conditioning any one of the \(3(k+1)\) new local characters to be imprimitive leaves that second moment **unchanged**, not just bounded by the trivial \(W^2\): at a small \(q\), the large prime still requires exact equality for that label; at the large \(p\), the subgroup pulls back from \(p^{h-1}\), which still requires the same exact equality by height. Thus the union of all imprimitive axes removes at most \(3\sum_{\ell\mid pQ}1/\ell=o(1)\) of the full second moment. This is why one high sentinel modulus suffices, with no factor \(\sum1/q\) applied to a trivial supremum that could swamp the actual physical RMS.
+
+Fourth moments are bounded by averaging only the one large-prime \(A_1\) character with all other test factors fixed. Pair products agree as true signed integers. The old exact \(A_1\) receiver on the retained norm guard (signed divisors to get \(k,s\), then the nonzero norm at the true \(C\)) gives \(L\) actual target pairs per exact nonzero product, by a second divisor count. Thus \(\mathbb E |Z_E|^4\ll L D_E^4\) uniformly in the other modes and in the fixed unit phases. Interpolation gives
+\[
+       \mathbb E \mathbf1_{\mathrm{all\,primitive}}|Z_E|
+                       \gg L^{-1/2}D_E.
+\]
+Sum with the actual original nonnegative source weights \(w_E\), after taking the absolute value of the true target sum. Minkowski and the same fourth-moment bound imply a subpower fraction of the new tuples attain that weighted order. With the genuine physical cap \(R_*\) on targets per source, Cauchy gives \(\sum_E w_E D_E\ge W/\sqrt{R_*}\) for \(W=\sum_{E,F}w_E w_{EF}\). This is a fully primitive true lower against an identically zero **completed** reference on the same retained lifted chart. It still lies at the actual sparse RMS scale and supplies no contradiction to an empirical above-self upper.
+
+**Regression.** [support_reflected_native_two_literal_gap_words.py](../experiments/support_reflected_native_two_literal_gap_words.py) also checks the three-label tangent the true sixteen-private-root fixture: compute changes of all three literal labels under independent physical exact-\(C\bmod\ell^2\) tangent increments. The two-word Jacobian agrees with (1) on all 12 oriented edges at both \(p=101,q=43\); all 12 edges pass the triple test at \(p\), and 11 of 12 pass at \(q\), explicitly testing the need for the extra \(\mathscr J\) guard rather than inferring triple rank from gap units.
