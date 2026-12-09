@@ -74,3 +74,21 @@ const equal=fixture([161,131,169,105],[59,74,174,155],53);
 const cancel=fixture([6,166,24,178],[128,89,71,26],53);
 const common=fixture([179,1,19,334],[344,229,39,243],53);
 console.log(JSON.stringify({soleFirst:leaf(u,11n),soleSecond:leaf(axisSwap(u),103n),sharedEqual:shared(equal,107n),sharedCancellation:shared(cancel,5n),doubleRecut:bothRecuts(common,29n)}));
+
+function twoGapNoLeading(o,qs) {
+ let rr=mod(o.r,o.p),ss=mod(o.s,o.p),D=o.p,regular=0;
+ const modR=ratMod(o.ell,o.ell-o.r,o.p),modS=ratMod(o.e,o.e-o.s,o.p);
+ rr=mod(o.ell-o.ell*inv(modR,o.p),o.p);ss=mod(o.e-o.e*inv(modS,o.p),o.p);
+ for(const q of qs){
+    const d1=o.ell-o.r,d2=o.e-o.s;
+    ck(q>3n&&[o.ell,o.e,o.t].every(z=>z%q!==0n)&&vp(o.d,q)>vp(o.n,q),'genuine off-lag reduced pole');
+    let r0=mod(o.ell,q),s0=mod(o.e,q);
+    if(d1%q!==0n){const L=ratMod(o.ell,d1,q);r0=mod(o.ell-o.ell*inv(L,q),q);regular++;}
+    if(d2%q!==0n){const L=ratMod(o.e,d2,q);s0=mod(o.e-o.e*inv(L,q),q);regular++;}
+    rr=crt(rr,D,r0,q);ss=crt(ss,D,s0,q);D*=q;
+ }
+ const M=([...o.X,...o.Y].map(abs)).reduce((a,b)=>a<b?b:a,0n);
+ ck(D>4n*M&&center(rr,D)===o.r&&center(ss,D)===o.s,'four early roots, both true raw gaps exact without any pole digits');
+ return {p:String(o.p),modulus:String(D),regularHalfWords:regular,r:String(o.r),s:String(o.s)};
+}
+console.log(JSON.stringify({oneRegularEachPole:twoGapNoLeading(u,[11n,103n]),allSharedNoNewDigits:twoGapNoLeading(equal,[107n])}));
