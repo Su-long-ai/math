@@ -68,3 +68,32 @@ Thicken the surviving grid points (using \(\beta\) if \(j=0\)) into disjoint rea
 ## 3. Current obstruction
 
 At the first high level alone the usual Fourier-dual energy yields a relative energy \(\gg M^{-\epsilon}\mu_0 a_0^8 n^2\), only \(n^{-1+\delta-o(1)}\) at the target comparison. Filtered iteration improves this to a sub-power loss for near-top heights, and preserves the full-circle excess. It does not by itself force the much stronger balanced proper carrier in the [all-amplitude result](support-all-amplitude-balanced-real-carrier.md). Ordinary inverse theorems can lose a super-power amount at \(K=\exp(O(\log n/\log\log n))\); polynomial bounds for bounded torsion do not apply uniformly to a fine cyclic grid of growing period. Also the squaring recurrence does not support \(J\to\infty\) if \(a_0=n^{-c}\) for a fixed \(c>0\). The hardest \(n^{3/4}\)-to-near-top transition survives. The [direct near-unit score inverse](support-near-unit-cubic-inverse-littlewood-offord.md) is independent and does not require this reduction.
+
+
+## 4. Small doubling alone cannot supply the required fixed-rank carrier
+
+Here is an abstract real-circle obstruction at the **same measure and resolution**. It is not a high set of any specified cubic polynomial. Fix \(0<\delta<1\), a large fine-resolution exponent \(C\), and an arbitrary fixed comparison constant \(D_0>0\). Put
+\[
+ d=\lfloor\sqrt{\log\log n}\rfloor,\quad
+ L=\lfloor n^{(3-\delta)/(d+1)}\rfloor,\quad k=L,\quad B_1=kL .
+\]
+Choose a large integer \(T\asymp n^{6+C}/(kB_1^d)\), let \(B_0=kT\), and take \(N\) prime between \(B_0B_1^d\) and \(2B_0B_1^d\). Form the true union of intervals
+\[
+ E=N^{-1}\left\{u+B_0\sum_{i=1}^d x_i B_1^{i-1}:
+                      0\le u<T,\quad 0\le x_i<L,\quad x_i\in\mathbf Z\right\}
+ \subset\mathbf T .
+\]
+Thus \(N\asymp n^{6+C}\) and \(|E|=TL^d/N\asymp n^{-3+\delta}\). There is no carry in any \(k\)-fold sum in these **mixed** real-and-integer coordinates (the largest real sum is below \(B_0\), the largest digit sum below \(B_1\), and all sums are below \(N\)). This gives ordinary real sum doubling \(|E+E|/|E|\le2^{d+1}\). Difference doubling obeys the same bound by the centered difference coordinates, or by standard Ruzsa inequalities.
+
+In contrast let \(G\) be any rank-at-most-\(r\) progression of circle points, each thickened by the same real interval of length \(h\). Here \(r\) is any fixed integer, the steps and grid are unrestricted, and the nominal measure of \(G\) is \(h\prod_i L_i\). Put \(\varepsilon=\exp(-D_0\log n/\log\log n)\). There cannot be
+\[
+              |E\cap G|\ge\varepsilon |E|,
+                    \qquad h\prod_i L_i\le\varepsilon^{-1}|E|.      \tag{4}
+\]
+In particular this remains true if \(G\) is allowed to use a finer or differently translated grid.
+
+To prove it take a compact subset \(E'\subset E\cap G\) of measure at least \(\varepsilon|E|/2\). In the above no-carry coordinates lift \(E'\) to the box \([0,T)\times[0,L)^d\) in \(\mathbb R\times\mathbb Z^d\), with Lebesgue times counting measure (multiply by \(N\) to undo the normalization). Compress each real fibre into an interval starting at zero of the same length; by the one-dimensional Brunn–Minkowski inequality this does not increase the measure of the \(k\)-fold sum. Indeed, above each projected integer sum, the compressed sum is a union of nested intervals, while every original summand tuple has a real sum of measure at least the sum of its fibre lengths. Next compress each discrete coordinate fibre into an initial integer interval of the same cardinality. Above each fixed sum of the other coordinates the same argument uses \(|A_1+\cdots+A_k|\ge\sum |A_i|-(k-1)\) on \(\mathbf Z\). A coordinate already compressed remains downward closed: fibre inclusions as that coordinate decreases are preserved by left-justifying the other fibres. These operations preserve actual measure, produce a downset \(D\) in the box, and never increase the \(k\)-sum measure.
+
+Discard the faces with a zero discrete coordinate, of total measure at most \(dTL^{d-1}\). This is \(o(\varepsilon TL^d)\). For each remaining digit vector \(x\), its real fibre of length \(t_x\) supplies in \(kD\) the product of a real interval of length \(kt_x\) and the integer block \(kx-\{0,\ldots,k-1\}^d\), by downward closure of the fibres at \(x\) and at every smaller digit vector. These blocks are disjoint for different \(x\). The no-carry identification therefore proves \(|kE'|\ge (1-o(1))k^{d+1}|E'|\). On the other hand \(kG\) has at most \(k^r\prod L_i\) centers with intervals of length \(kh\), hence \(|kE'|\le k^{r+1}\varepsilon^{-1}|E|\). This would give \(k^{d-r}\le O(\varepsilon^{-2})\), whereas \(\log(k^{d-r})=(3-\delta-o(1))\log n\). This contradiction proves (4). A union of \(\exp(O(\log n/\log\log n))\) such fixed-rank carriers with that cost scale also cannot cover a fraction \(\exp(-O(\log n/\log\log n))\) of \(E\), by selecting one carrier and adjusting the fixed comparison constant.
+
+Thus any path from (1) to the balanced-carrier price needs an additional condition involving the **actual cubic** frequencies, not just a sharper application of inverse theory with the displayed ordinary doubling. This does not exclude inverse theorems with growing rank or a proof that true cubic high levels cannot realize the digit obstruction.

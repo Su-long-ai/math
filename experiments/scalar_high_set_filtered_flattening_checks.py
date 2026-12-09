@@ -20,6 +20,31 @@ def norm2(f):
     return sqrt(sum(x*x for x in f)/N)
 
 
+def compression_fixture():
+    from itertools import product
+    A = {(x,y): 1 for x,y in product(range(5), repeat=2)
+         if (x*y+x+3*y)%7 not in {0,1}}
+    A = set(A)
+    k = 3
+
+    def sums(S):
+        out = {(0,0)}
+        for _ in range(k):
+            out = {(x+a,y+b) for x,y in out for a,b in S}
+        return out
+
+    for i in [0,1]:
+        counts = {t: sum(x[1-i]==t for x in A) for t in range(5)}
+        B = {(j,t) if i==0 else (t,j) for t,m in counts.items()
+             for j in range(m)}
+        assert len(B)==len(A) and len(sums(B))<=len(sums(A))
+        A = B
+    interior = {(x,y) for x,y in A if min(x,y)>=1}
+    boxes = {(k*x-u,k*y-v) for x,y in interior
+             for u,v in product(range(k), repeat=2)}
+    assert len(boxes)==len(interior)*k*k and boxes<=sums(A)
+
+
 def main():
     beta = 3/1277
     a = .7
@@ -52,6 +77,7 @@ def main():
     g = conv([float(u in S) for u in range(N)],
              [float((-u%N) in S) for u in range(N)])
     assert abs(norm2(g)**2 * N**3 - e2) < 1e-7
+    compression_fixture()
     print("native scalar high-set filtered flattening checks PASS")
 
 
