@@ -88,3 +88,52 @@ In the integer numerator of the uncorrected \(G_0\) the \(x^3\) coefficients are
 These are actual geometric index-two polynomial charts over the algebraic closure (not claimed rational or integral). From the quartic-square word, reinstating the nonzero scale gives odd \(W\) in the squared affine parameter; \(r,Z\) are even, their respective degrees \(6,9,8\) imply birationality. The monic cubic of \(Z\) over the \(r\)-line recovers the quadratic-section condition: its coefficients have degrees at most \(1,2,4\) in \(r\), its \(Z^2\) coefficient is proportional to \(r\) from the trace normalization, and the constant and \(Z\)-terms at \(r=0\) are fixed by the original norm. Comparing with \(3rW^2=4(l-Z^3-kZ)-r^3-4kr\) therefore leaves \(W^2\) equal to a nonzero leading \(r^3\) plus terms of total degree at most two in \(r,Z\). Thus a blanket geometric contradiction in the regular remaining index-two chart is not possible. Further work must distinguish its actual rational points. The \(k=0\) limits, and limits with poles in other normalized coefficients, are still untouched.
 
 The [extended exact certificate](https://github.com/Su-long-ai/math/blob/7f82869939b1d2c33a51642b63f01cf982d7e7f5/experiments/check_support_d9_r6_index2_zero_scale_boundary.py) checks (2), (3), the Jacobian determinant and its vanishing third-row comparison in the quadratic field, and the two degree-three jets modulo 11. The modular jets show nonvanishing only after the actual local-rank hypotheses have been verified; they are not a finite-field replacement for the rational problem.
+
+
+## 4. The two \(k=0\) lines also have only finitely many exits
+
+At finite \(m=0\), \(k=0\) means \(a=0\) or \(a=d\). Write \(e=a\) in the first case and \(e=a-d\) in the second; in either case the boundary line is \(e=0\) with coordinate \(d\). This section shows that each entire line can meet the closure of \(m\ne0\) only at finitely many algebraic parameter values. It does not say that those exceptional exits are absent.
+
+Work generically along each line, where \(g_3\) solves \(p\). Keep \(x=b-b_0(c,h)\) as above, and write \(G_i=xD_i+vE_i\) for \(i=1,2\). Use the two equations \(D_i+T E_i=0\), \(T=v/x\). The exact Jacobian in \((e,T)\) is generically nonsingular in both cases; the certificate verifies this already by exact specialization \(d=1\). In particular at least one \(E_i\) is nonzero. Thus \(x\) cannot vanish identically on a genuine approaching branch, and its actual \(T=v/x\) has limit zero (otherwise \(D_i\to0\) and a unit \(E_i\) contradict either the nonzero limit or a pole). The equations now solve \(e,T\) analytically in \(x,d\). Their exact Jacobian in \((e,x)\) at \(x=0\) has zero determinant identically along either line. Therefore \(T_x(0,d)=0\) along the solved family, so
+\[
+          T=x^2\tau(x,d),\qquad v=x^3\tau(x,d),\qquad m=x w,\quad w^3=\tau(x,d).
+\]
+All low Taylor coefficients are rational functions of \(d\), since the solves are through a fixed nonzero Jacobian over \(\mathbb Q(d)\). The certificate checks \(\tau(0,1)\ne0\), both lines, so outside a finite parameter set \(w\) has a finite nonzero limit.
+
+Under these solves \(k=x^2 k_2(d)+O(x^3)\): its derivative in \(e\) at the boundary is zero by \(k=-3(a(a-d)/192)^2\), and the univariate \(x\)-derivative at \(e=0,v=0\) is identically zero on both lines. Also \(k_2(1)\ne0\) on both. The constant and linear coefficients of \(G_0^{\rm un}\) vanish along the solved family. If its \(x^2\)-coefficient is not identically zero in \(d\), this already restricts every exit to its finitely many zeros (plus the named finite failed pivots). Otherwise write \(A_0(d)\) for its \(x^3\)-coefficient. The necessary condition at an exit is
+\[
+       G_0^{\rm un}-mk/27=0,\quad
+       w_0=27 A_0/k_2,\qquad (27 A_0)^3-\tau_0 k_2^3=0 .             \tag{4}
+\]
+This calculation also works for moving \(d\) on a true branch: the lower coefficients are either identically zero as functions of \(d\), or their zero set is already the desired finite exceptional set.
+
+* For the line \(a=0\) the last rational function in (4) is nonzero, as seen at \(d=1\) by the exact finite coefficient comparison.
+* For \(a=d\), if the rational function in (4) is not identically zero, the same conclusion holds. If it is identically zero, the nonzero \(w_0=27A_0/k_2\) fixes the unique analytic cube-root branch near the point, with \(w_1=\tau_1/(3w_0^2)\). The \(x^4\) coefficient of \(G_0^{\rm un}-xwk/27\) is then a rational function of \(d\); at \(d=1\) it equals \(237708\ne0\). It again restricts exits to a finite set.
+
+At the omitted \(d=0\), the two lines meet at one already finite boundary shape. The failed Jacobian, denominator, \(\tau_0\), and \(k_2\) values are also finite because each used function is verified nonzero at one rational value. Thus **all finite-coordinate \(m=0\) limits of the generic \(m\ne0\) shapes lie in a fixed finite set**, including the two nonzero-\(k\) germs above. This is a geometric boundary statement independent of actual coefficient heights. The possible poles of other coordinates and the genus and arithmetic of the surviving curves are still open; no global E8 charge follows from finite boundary alone.
+
+**Exact coefficient certificate for the two \(k=0\) lines:** [ffdade52](https://github.com/Su-long-ai/math/blob/ffdade5297c4b566e6cd8f614fa3aab07fe73d2b/experiments/check_support_d9_r6_index2_zero_k_exit.py).
+
+
+## 5. A necessary weighted collision at any polar exit
+
+Suppose a place over \(m=0\) instead has a pole in a normalized shape coefficient. Work over the geometric local field, permitting a finite ramified extension to choose a scale \(\Lambda\) attaining the largest weighted pole among \(h,c,b,p,q\) of respective weights \(1,2,3,2,3\). Replacing \(s\) by \(\Lambda s_1\) and scaling the raw polynomials by their leading degrees makes the new coefficients integral; \(r\) stays monic. The new \(d\) is \(d/\Lambda\), the scale terms are \(m_1=m/\Lambda,\ v_1=m_1^3\), and
+\(\delta_1=12d_1+h_1=1/\Lambda\). In particular
+\[
+       \operatorname{ord}(m_1)>\operatorname{ord}(\delta_1)>0.
+\]
+Use the same original polynomial relation and norm after this rescaling (subscripts 1 suppressed below). Then the reduction of \(r(s-d)\) **cannot be squarefree**.
+
+Indeed suppose the reduction \(\bar r\) is squarefree with \(\bar r(\bar d)\ne0\). In the leading \(v=m=\delta=0\) equations the odd-root argument still forces a double cubic root, and the now-squarefree quartic \(\bar r(s-\bar d)\) forces \(\bar Z+2\alpha=-3\bar r(s-\bar d)\). Evaluating the actual norm on the three distinct roots of \(\bar r\) makes all three values \(-2\alpha\); thus \(\alpha=0\) and \(\bar c=\bar b=\bar k=\bar l=0\).
+
+Set \(D=r(s-d)\) and \(E=Z+3D=-\delta r/4+c(s^2+2p/3)+bs\). Let \(e=\operatorname{ord}E>0\), the minimum among \(\operatorname{ord}\delta,\operatorname{ord}c,\operatorname{ord}b\) by their distinct leading degrees. The norm gives \(\operatorname{ord}k\ge2e,\operatorname{ord}l\ge3e\); the genuine \(v r^3/4,mkr\) corrections have order \(>3e\). The coefficient identity is
+\[
+          Z^3+kZ-l+v r^3/4+mkr=-27D Q_4^2.
+\]
+Since \(\bar Q_4=\bar D\) by monicity, comparison first at linear order gives \(Q_4=D-E/2+F\) with \(\operatorname{ord}F\ge2e\). At order \(2e\) the identity gives, after dividing out the known \(\bar D\),
+\[
+        \bar D\ \bigm|\ (9/4) E_e^2+3k_{2e},
+\]
+where the subscripts denote leading scaled residue coefficients at the indicated order, allowing \(k_{2e}=0\). At the three roots of \(\bar r\) all squares \(E_e^2\) are equal, and their signed sum of the three \(E_e\) values is zero by the trace-zero \(b,c\) basis. In characteristic zero, three numbers with equal squares and sum zero all vanish. Thus \(k_{2e}=0\), and \(E_e\) vanishes at these three roots and at the distinct fourth root \(\bar d\). But \(E_e\) has degree at most three and is nonzero by definition, a contradiction.
+
+Consequently every still-unclassified pole above \(m=0\) requires a repeated leading \(r\)-root or a genuine collision of a leading \(r\)-root with \(d\). This is a necessary weighted condition, not yet a classification of such polar exits or a proof of positive genus.
