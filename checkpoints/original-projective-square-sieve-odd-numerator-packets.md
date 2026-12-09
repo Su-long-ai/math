@@ -1,0 +1,68 @@
+# Odd prime support of actual native words: an unconditional one-dimensional two-prime square sieve on each true cut
+
+**The unrestricted cubic moment is still OPEN.** This is a global count on the **original integral octets**, not a local function-field calculation. On the signed source cut the actual multiplier $I$ (and complementary $H_c$) escapes the squareclasses of *two arbitrary separately given whole-quartet forecasts* on all but $Ln^2\sqrt T$ records, hence on all but $Ln^5$. On a different true cut the **literal $H'$** satisfies the same bound. As a consequence their reduced numerators, each on its stated cut, have polynomial-size products of fresh **odd-valuation** prime divisors on a hypothetical excess. Previous large-pole statements did not give parity. The variables, cuts and sign of the valuation matter: the two squareclass conclusions are not an assertion about $H'I$ on one cut nor about the native Legendre symbol at its given prime.
+
+## 1. A binary direction really has only divisor-many integral lifts
+
+Write $T=E_8(f,A)$, $|A|=n$, $A\subset[-M,M]$, and $L=M^{o(1)}$ with $M\le n^{O(1)}$. Use a fixed integral cubic, after its usual constant integral affine normalization $f(x)=x^3+\kappa x$. On the true signed cut define
+\[
+ C=f(a)-f(y)-f(A_1)+f(Z)=f(b)-f(v)-f(B)+f(V)\ne0,\quad
+ (j,r)=(a-y,A_1-Z),\quad (k,s)=(b-v,B-V),\quad D=jk-rs .
+\]
+We use $A_1$ for a raw root distinct in notation from the input set $A$. The charts below have nonzero gaps, denominators and words as appropriate. At each fixed $C$ there are at most $Ln^2$ rows, and there are at most $n^4$ rows over all $C$. Indeed expose one true pair and its score, then its complementary nonzero binary difference has at most $L$ lifts by its integer divisors. The zero complementary score case costs at most $Ln$ rows per nonzero $C$ and can be separated. Exact homogeneous midpoint norms on either side have total pair mass $Ln^4$ by [the true midpoint calculation](original-crossed-reduced-denominator-large-unexplained-radical.md#1-an-unconditional-denominator-only-receiver-for-the-normalized-direction). Work off this absolute exceptional set, on either true shore.
+
+At fixed $C$, the projective direction $[j:r]$ has at most $L$ physical preimages. In fact $\gcd(j,r)\mid C$, since the individual gaps divide their respective integer binary scores. A primitive ordered direction therefore gives divisor-many actual pairs of signed lengths. For two specified lengths on a nonhomogeneous row the binary midpoint norm at this exact $C$ gives only $L$ actual four-root lifts ([uniform binary norm](../notes/pair-sum-norm-bands.md)). The same holds for $[s:k]$. This is a statement **over $\mathbb Q$**, not a per-residue injectivity assertion at an arbitrary prime.
+
+For the true source and target put $u_E=j/r$ and $v_F=s/k$. The simple identity
+\[
+                      D=rk(u_E-v_F)                                      \tag{1}
+\]
+is the reason only *one* Paley convolution, not a two-dimensional tensor with a squared norm, is required. Put $U_C$ for the full nonhomogeneous roster size at the level, using the same ordered quartet set on either shore. Then $\sum_C U_C\le n^4$, $\sum_C U_C^2\le T$, $\max U_C\le Ln^2$, and $T\le Ln^6$ by the same true level bounds plus the zero level $Ln^4$.
+
+## 2. Actual bounded-height squareclass forecasts
+
+Give each whole source a nonzero rational $\alpha_E$ and each whole target a nonzero rational $\beta_F$, of arbitrary polynomial height; they may vary with the true common $C$. No knowledge of the opposite shore, or of a prime selected from an unseen joint lag, is included. Then
+\[
+  \#\{D\ne0:D/(\alpha_E\beta_F)\in\mathbb Q^{\times2}\}
+       \ll L(n^2\sqrt T+n^4)\ll Ln^5.                         \tag{2}
+\]
+The additive $Ln^4$ pays the homogeneous removals. A subpower number of choices per row is allowed by indexing the two menus. Subsequent positive masks or subfamilies inherit (2); the signed estimates in the proof are not claimed for arbitrary edge-dependent masks.
+
+Here are all prime-average and fold normalizations. If $T/n^4$ is at most a fixed log power the trivial $T$ suffices after enlarging $L$. Otherwise take $Q_*=\sqrt T/n^2$ (or enlarge to a sufficient fixed log power) and let $\mathcal P$ contain the odd primes in $[Q_*,2Q_*]$, $P_0\gg Q_*/\log(2Q_*)$. For an ordered real pair define $\psi_q(E,F)$ to be zero when $r,k$ or any numerator/denominator of the two forecasts fails to be a $q$-unit. Otherwise take $\chi_q(D\alpha_E\beta_F)$ using the quadratic character zero at zero. On every counted square pair this equals $+1$ except at $O(\log M/\log Q_*)$ primes that divide actual polynomial-height data, where it is zero. Thus the square count is $\ll P_0^{-2}\sum_{C,E,F}(\sum_q\psi_q(E,F))^2$, where the latter sum is over FULL compatible true rosters; extending the nonnegative square majorant before expanding is essential. The diagonal test primes contribute $\ll T/P_0$.
+
+For $q\ne q'$, put $d=qq'$. By (1) their joint summand factors as a source sign, a target sign, and $\chi_d(u_E-v_F)$, using zero on the excluded unary rows. On the additive group $\mathbb Z/d$ the convolution kernel is the CRT product of the two quadratic Paley kernels. Its unnormalized $\ell^2$-operator norm is $\sqrt d$ by the two elementary one-prime Gauss transforms (a frequency zero at either prime gives zero). Collect the row signs at residues $u\bmod d$ in a vector $A_{C,d}$ and similarly $B_{C,d}$ from the targets. Their squared norms are at most the positive real ordered fold counts within each shore. For distinct rows with *equal rational* direction the total is $L\sum_C U_C$ for each $d$. For distinct rational directions the integer determinant $j r'-r j'$ is nonzero of size $M^{O(1)}$, and a collision requires $d$ to divide it. There are only $L$ such prime pairs for the fixed pair of physical rows. The analogous target argument uses $s k'-k s'$. Hence for either shore
+\[
+ P_0^{-2}\sum_{q\ne q',C}\|A_{C,d}\|_2^2\ll L(n^4+T/P_0^2).
+\]
+With Cauchy over $(q,q',C)$ the off-diagonal total normalized absolute cost is $\ll LQ_*(n^4+T/P_0^2)$. Adding the diagonal gives $L(T/Q_*+Q_*n^4)$, and proves (2). The argument needs no independence among the auxiliary primes and no hereditary extremizer. No auxiliary prime replaces the assigned native $p$.
+
+For comparison an *exact numerical product*, rather than its squareclass, has the stronger real counting bound
+\[
+ \#\{D=\alpha_E\beta_F\ne0\}\ll L(n^4+n^{8/3}T^{1/3})\ll Ln^{14/3}.       \tag{3}
+\]
+This time the nonzero forecasts may be arbitrary real numbers. Send $E$ to the point $(j/\alpha_E,r/\alpha_E)$ and $F$ to the line $(k/\beta_F)X-(s/\beta_F)Y=1$. By the real projective lift bound each repeated point and each repeated line has multiplicity $\le L$, regardless of the forecasts. The [Szemerédi–Trotter theorem, Székely's crossing-number proof](https://www.math.wm.edu/~ilya/szekely) gives $L(U_C^{4/3}+U_C)$ at this group; $\sum U_C^{4/3}\le(\sum U_C)^{2/3}(\sum U_C^2)^{1/3}$. Unlike an arbitrary finite-field line bound, this application is strictly over the real numbers.
+
+## 3. What the sieve gives on the original words
+
+On the signed $C$-cut,
+\[
+        I=C(j-r) k s(k-s)\, D,\qquad H_c={C D\over(j-r)(k-s)} .
+\]
+All factors outside $D$ are products of separately known rational factors. Thus (2) and (3) apply to forecasts of the *actual entire* $I$ or $H_c$, not merely to a planted integer numerator. At a proper native odd $p$ the identity also reads
+\[
+ \chi_p(I)=\chi_p(C(j-r)r)\ \chi_p(k^2s(k-s))\
+                  \chi_p(u_E-v_F).
+\]
+This equality at the genuine prime is not a bound on the last character there. The square sieve used that a rational square passes nearly **every** prime, a much stronger condition than passing a prescribed $p\mid t$.
+
+Re-cut the *same* octet at the actual crossed score $G=f(a)-f(b)-f(A_1)+f(B)=f(y)-f(v)-f(Z)+f(V)\ne0$. Its shores now carry gaps $(\ell,r_1)=(a-b,A_1-B)$ and $(e,s_1)=(y-v,Z-V)$. Since
+\[
+                       H'={G(\ell e-r_1s_1)\over(\ell-r_1)(e-s_1)},
+\]
+the identical proof of (2),(3) applies to the **original crossed $H'$** with forecasts on these two true $G$-shores. These are *not* two old $C$-shores holding the new joint $G$ for free. Extra tagging by the original $p\mid t\ne0$ costs at most $L$ if the forecasters have not silently been allowed the unseen $p$; more general tagged forecasts need a separate supplier/fold bound.
+
+More explicitly, choose nonzero polynomial-height vocabularies on each compatible shore. Include the true scalar and all the outside unary factors displayed above. If the product of primes outside their union occurring to **odd valuation** in the mixed integral $D$ is at most $K$, fix that squarefree product (at most $K$ possibilities). The remaining squareclass is a sign times a divisor of the squarefree part of the first vocabulary times one of the second; distribute overlapping support arbitrarily. Each unary menu has $L$ entries. Hence the true count of this exceptional event is $\ll L(1+K)(n^2\sqrt T+n^4)$ by (2). At every remaining selected prime the valuation of $I$ and of $H_c$ equals the **positive odd** valuation of $D$ (similarly for $H'$ on the other cut). On a fixed-power excess $T\ge n^{5+\delta}$, for any fixed $\epsilon>0$ one may take $K=n^{(1+\delta)/2-\epsilon}$ and the omitted mass is power-small compared with $T$. Both valid cuts may be screened on the same population with two errors added; the prime packets are not thereby equal, disjoint, or guaranteed on the same cell of a previously thinned signed board. At the chart's actual native $p$ the original words are units, so these particular zero primes are different from that $p$.
+
+[Real-control regression](../experiments/original-real-two-cut-polar-word.js) (8da1bc19) checks the integral direction divisor condition, both old-word valuations and native quadratic identity on original distinct eight-root samples. [Square-sieve regression](../experiments/original-projective-two-cut-square-sieve.js) (4ebec9d2) expands the genuine $76^2$ pairs at $C=1449$, with $251$ exact forecast matches; diagonal $44404$ plus cross $1624$ equals the full nonnegative detector $46028$. All CRT contractions and the physical unary exclusions are checked. Numerical runs are not a proof of the exponents.
+
+**Remaining distinction.** The two separate new odd-zero packets do not automatically give a fresh odd divisor of the product $H'I$, do not make $\chi_p(H'I)$ biased in the actual assigned-prime law, and do not price the unstructured part of the eighth moment.
