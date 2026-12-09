@@ -65,3 +65,30 @@ Consequently, on the actual overlap stock one can simultaneously forbid all fini
 ### Scope relative to other arguments
 
 The local claims use the operator against the **full original** $A$, even when the test alphabet is paid by induction, a true small raw footprint, or an arithmetic upper. The overlap count leaves the first octet in the exact original stock, and explicitly pays strict common-bin restrictions rather than inheriting them after taking a second independent copy. It neither repeats the generic bounded-degree package-graph estimate nor treats the two-edge overlap as a theta/fan theorem.
+
+## 4. Genuine critical-height endpoint: localization can be almost complete
+
+There is an actual pure-cubic family, with two true distinct dilation branches, on which an aggregate-paid macroscopic branch by itself retains $1-o(1)$ of the full original operator norm. In particular an unconditional $n^{1/2+o(1)}$ bound on $H-I$, even at primitive critical height and with both whole-alphabet raw footprints large, is false. This does not contradict §1, which needs an **excess** over the paid bound and uses **hereditary** payment.
+
+Take $P(x)=x^3$. Choose a small fixed $\eta>0$ permitted by Trevor Wooley's [*Sums of three cubes, II*, Theorems 1.2 and 1.4](https://www.math.purdue.edu/~twooley/publ/20150506sum3cub2.pdf), and take $J$ to be the $m^\eta$-smooth numbers in $[m,3m/2]$. The standard fixed-parameter smooth-number asymptotic gives $|J|\asymp_\eta m$; see the stated and quantified uniform form in [Hildebrand--Tenenbaum, *Integers without large prime factors*, (1.8)](https://www.numdam.org/item/JTNB_1993__5_2_411_0.pdf). Alternatively, for every exponent statement below one may avoid the smooth-number asymptotic: even only products of $k>1/\eta$ distinct primes from $[m^{1/k},(3/2)^{1/k}m^{1/k}]$, for fixed $k$, give $\gg_{\eta}m/(\log m)^k$ such numbers by the prime number theorem, and one may take that smaller $J$. This also supplies two coprime members of $J$ using disjoint prime sets. Put $B_0=mJ$, $B_1=(m+1)J\setminus B_0$, $A=B_0\sqcup B_1$. The true intersection before the assignment has at most one element, $m(m+1)$. Both branches have $\asymp n$ roots and $M\asymp n^2$ by the density asymptotic (or $M=n^{2+o(1)}$ by the elementary lower), and $\gcd(A)=1$ since $\gcd(J)=1$. They lie together in a single constant-factor root shell. In any nonzero two-slot raw linear footprint, the two cross-dilate reduced ratios have quotient $(m+1)^2/m^2$; at least one ratio has height $\ge m$, and its map on $J^2$ is injective (or retains a constant fraction when the shell width reaches the height). Both whole-alphabet nontrivial sum and difference footprints, in particular, are $\gg n^2$.
+
+Write $d=0.24871567$. Wooley's Theorem 1.2 is a **mixed** sixth moment with two complete and four smooth factors; coefficient positivity implies $T_6(J)\ll m^{3+d}$, with no pointwise dominance assertion. Theorem 1.4 gives $T_8(J)\ll m^5$. Later subset, dilation, and Minkowski give $T_6(A)\ll m^{3+d}$, $T_8(A)\ll m^5$. All four sums from the *undilated* $J$ are supported inside an interval of length $O(m^3)$, hence $T_8(A)\ge T_8(B_0)=T_8(J)\gg |J|^8/m^3$ by Cauchy. So $T_8(A)\asymp n^5$ with density (and $n^{5+o(1)}$ even with the elementary lower), and the actual six-weight mean satisfies
+$$
+ \lambda\gg n^{1-d-o(1)}=n^{0.75128433-o(1)}.
+$$
+Thus the large operator norm (and its off-diagonal version) is not by itself an eighth-moment power-excess witness.
+
+In fact **every** genuine mixed eight-tuple using both branches is inexpensive. Record the assignment of its actual slots to branches. Its scalar equation becomes $m^3 S=(m+1)^3 U$ in signed, undilated branch scores, both $O(m^3)$. Coprimality leaves $O(1)$ candidate $(S,U)$, regardless of assignment and including $(0,0)$. For each candidate, the maxima of the signed coefficients for $1,\ldots,7$ roots in one branch are, omitting subpower losses,
+$$
+ 1,\quad m,\quad m^{3/2},\quad m^2,\quad m^{(5+d)/2},\quad
+ m^{3+d},\quad m^{(8+d)/2}.
+$$
+The first is cubic injectivity, and after undilation the others use absolute moments: $T_2$, Cauchy of $T_2,T_4$, the binary-divisor $T_4$, Cauchy of $T_4,T_6$, $T_6$, Cauchy of $T_6,T_8$, respectively. This estimates arbitrary prescribed signed scores, not just balanced sign counts within a branch. The products for $1|7,2|6,3|5,4|4$ are $\ll m^{4+d/2},m^{4+d},m^{4+d/2},m^4$, so the true total mixed mass is $\ll n^{4+d+o(1)}$.
+
+Since $H_{xy}\le1$ and $T_6(A)\ge n^3$ from true permutations, this is enough for the actual cross-block operator:
+$$
+ \|H_{B_0 B_1}\|\le\|H_{B_0 B_1}\|_{\rm HS}
+ \le\left(\sum_{x\in B_0,y\in B_1}H_{xy}\right)^{1/2}
+ \ll n^{(1+d)/2+o(1)}.
+$$
+The block-diagonal part consequently agrees with the full operator up to $n^{-(1-3d)/2+o(1)}$ **relative** error. The larger-norm branch is a true macroscopic aggregate-paid $T_8(B_i)\ll |B_i|^5$ block (with subpower loss if using only the elementary smooth lower), and retains $1-o(1)$ of $\|H\|$. Repeated-root mass $O(nT_6(A))$ is negligible against the $T_8$ endpoint; even the Rayleigh lower after removing the actual raw diagonal keeps the same power. This example is stronger for six-weight localization than the scalar-circle lower alone, but makes no claim to disprove a stronger estimate **conditional on $T_8(A)\ge n^{5+\delta}$** for fixed $\delta>0$.
