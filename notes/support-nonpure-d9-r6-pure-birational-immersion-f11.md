@@ -1,0 +1,58 @@
+# All rational pure D9 degree-six-sum sections are affine-immersive
+
+**Scope.** Every rational pure endpoint of the degree-nine, degree-six-sum **birational** fixed-head section has no finite affine common derivative zero. The already [closed index-two branch](https://github.com/Su-long-ai/math/blob/1c1e2c042bff5e460fa265d4d46cae4c35cb6e13/notes/support-nonpure-d9-r6-index2-padic-pure-immersion-closure.md) covers a pure endpoint whose projection becomes quadratic. This rules out **finite pure square poles** on the general R6 D9 rational shape components. It does not control all escaping poles of a nonpure component, infer original signed supply, or prove the unrestricted scalar theorem.
+
+Normalize the actual pure raw map by \(r=J+K\) monic depressed of degree six, \(Z\) of degree eight leading \(-3\), and \(W=J-K\) of degree nine leading \(6\), as in the [sextic norm note](https://github.com/Su-long-ai/math/blob/a0e8977c747bf02eb6528e0beb244692e03f5f5b/notes/support-nonpure-d9-r6-index1-sextic-norm-polar-partitions.md). The identities are the true \[4(l-Z^3)=3rW^2+r^3,\qquad W^2=36r^3+L(r,Z)W+Q_{\le2}(r,Z),\]
+with \(l\ne0\), and at \(r=0\) the characteristic polynomial for multiplication by \(Z\) on \(\mathbb Q[t]/(r)\) is \((X^3-l)^2\). Only fixed genuine section coordinates are used. Apply the 11-adic valuation. Either the raw coefficients are integral or a weighted polar scale is necessary. In both cases, common derivative zeros lie in the integral source chart after the scale since the leading coefficient of \(r'\) is the unit \(6\).
+
+## 1. Integral raw coefficients: exact census of the good residue
+
+Here \(l\) is a unit: otherwise the monic raw residue with the same actual degrees \(9,9,8\) would give a nonconstant map from a rational curve to the pure Fermat cone at zero level, whose projective genus-one quotient forces its three coordinates to be proportional by Lüroth. Thus \(\bar l=s^3\) with \(s\in\mathbb F_{11}^{\times}\). Set \(U=s^{-1}Z\bmod r\). The true norm gives \((X^3-1)^2\) as the characteristic polynomial of \(U\), and the exact equation gives \(U^3=1\). These two conditions are preserved under reduction even if \(\bar r\) is reducible or nonreduced.
+
+Extend the residue field by \(\omega^2+\omega+1=0\). Decompose \(\mathbb F_{11^2}[t]/(\bar r)\) into its three primary algebras for the distinct \(U\)-values \(1,\omega,\omega^2\). On these algebras the corresponding monic quadratic \(r_1,r_2,r_3\) factors are pairwise coprime; the \(1\)-factor is rational and the last two are conjugate. Conversely the unique CRT lift \(U\) with these residues enumerates the entire actual norm condition. Write
+\[
+ r_1=t^2+A t+B,\quad r_2=t^2+(C+D\omega)t+(E+F\omega),\quad
+ r_3=\overline r_2,\qquad A=D-2C .
+\]
+The last equation depresses \(r\). Exhausting all five names in \(\mathbb F_{11}\) gives 145,320 valid typed \((r,U)\) labels. This does not require any separability assumption on the individual quadratic factors.
+
+Write \(Z=r(-3t^2+bt+c)+sU\). The first unavailable degree in the true section after cancelling the fixed top \(W^2-36r^3\) and its degree \(17,16,15,14\) terms is 13. Recovering those top coefficients from the actual square identity gives a polynomial linear in \(s\) after \(r,U,b,c\) are fixed; its exact numerator is checked separately in the companion symbolic script. Test all nonzero \(s\) satisfying it, including all nonzero \(s\) if both coefficients vanish. There are 16,099,900 remaining names. Extract the unique monic square-root candidate \(W/6\) of degree nine from the upper terms of \([4(s^3-Z^3)-r^3]/(108r)\), test every lower coefficient, then test the full actual section. There are three true square identities and only one carrying the section. In ascending coefficient order the latter is
+\[
+ r=[2,0,5,0,0,0,1],\quad
+ Z=[0,0,10,0,6,0,9,0,8],\quad
+ W=[0,10,0,0,0,1,0,6,0,6].
+\]
+The gcd of its three derivatives is \(1\) over \(\mathbb F_{11}\). This excludes a common derivative root even over an algebraic extension; no class of residues is treated as affine-immersive merely because its \(\mathbb F_{11}\)-rational derivative roots are absent.
+
+## 2. Polar case: retain the real local roots and section
+
+If \(\Lambda\) realizes a largest pole of the raw lower coefficients in their weights, replace \(t\) by \(\Lambda t\), divide \(r,Z,W\) by \(\Lambda^6,\Lambda^8,\Lambda^9\), and take the genuine polar identity of the [partition cut](https://github.com/Su-long-ai/math/blob/a0e8977c747bf02eb6528e0beb244692e03f5f5b/notes/support-nonpure-d9-r6-index1-sextic-norm-polar-partitions.md). The [actual resonance proof](https://github.com/Su-long-ai/math/blob/048517685e30b2b768bcd9311c7e79cd10401ed7/notes/support-nonpure-d9-r6-index1-pure-polar-resonance-p17.md) with its other residue outputs has the following precise consequences **at 11**:
+
+* The global partitions \((6),(5,1),(3,2,1)\) are impossible by the characteristic-11-valid degree and local resonance arguments.
+* Global \((3,3)\) is impossible: its true local section degree-six and degree-nine resonance checks also have **zero** solutions over \(\mathbb F_{11}\), in the same gauges and with the same actual residue-field stability. The degree-nine script explicitly checks both squareclasses at 11. Its \(c\)-pivot and all scalings are units, and the two source discs are distinguished by unequal \(Z\)-multiplicities.
+* Global \((4,2)\) has remaining \(Z\)-multiplicities \((4,4)\) or \((2,4)\) with an exterior double zero. The \((2,6)\) allocation is excluded by the actual section's coefficient \(E\) giving \(12(b-a)^{10}=-12(a-b)^{10}\), also valid at 11. One must **not** apply the degree-five emptiness assertion at 17 to 11. All four actual degree-five residues at 11 survive that census, but their derivative implications suffice below.
+* Global \((4,1,1)\) has \(Z\)-multiplicities \((2,3,3)\). Its symmetric residue at 17 is not being assumed at 11.
+
+We show the remaining residues cannot hide a common derivative zero in an inner disc. For \((4,1,1)\), write the roots \(a,b,c\) with \(a\) the heavy location. In the outer residue, \(Y=(t-b)(t-c)/(t-a)\), \(r=(t-a)^5Y\) and \(Z=-3rY^2\). Away from these roots a common zero of \(r',Z'\) would imply \(Y'=0\), then \(r'=5r/(t-a)\ne0\). At \(b,c\), \(r'\) is a unit; at \(a\), \(W\) has a simple zero, so \(W'\) is a unit. This treats all points of that outer residue independently of symmetry.
+
+For \((4,2)\), at the multiplicity-two \(r\)-disc the exact resonance is the [proved \((m,n)=(2,4)\) local tuple](https://github.com/Su-long-ai/math/blob/048517685e30b2b768bcd9311c7e79cd10401ed7/notes/support-nonpure-d9-r6-index1-pure-polar-resonance-p17.md#4-the-24-local-check-over-the-actual-17-adic-base), with the same construction valid at 11. All local \(r\)-roots are inside the resonance scale, so every \(r'\)-root within this outer disc is also inside it: at a shallower radius the leading term of \(r'\) is the derivative of a unit times the centred quadratic, and its linear term strictly dominates (the derivative of the unit gains an additional positive radius). On the resonance chart \(r=t^2+a\), the four shapes have \(Z'(0)=7,4,6,5\) in \(\mathbb F_{11}\), all nonzero. Thus no cusp at the multiplicity-two \(r\)-disc.
+
+For \(Z\)-allocation \((4,4)\), the other heavy disc is \((4,4)\), whose invisible split is \(3+1\) in \(Z\), with \(r\)-allocation \(1+3\) as proved in the resonance note. Any \(r'\)-root there is inside the splitting scale by the same centred-monomial argument (degree four now). At the split residue write the distinct locations \(d_1,d_2\), with
+\[
+ r\propto(T-d_1)(T-d_2)^3,\qquad Z\propto(T-d_1)^3(T-d_2).
+\]
+At the two locations one of \(r',Z'\) is a unit; away from them, the derivative numerators of \(r'/r,Z'/Z\) are \(4T-(d_2+3d_1)\) and \(4T-(d_1+3d_2)\), which cannot have a common zero. Outside the two original residue \(r\)-roots, \(Z/r=-3(t-b)^2\) and its derivative is nonzero. This excludes all other cusps for this allocation.
+
+For allocation \((2,4)\) plus an exterior double \(Z\)-root, at the other \(r\)-disc \(W'\) is already a unit (a simple residue zero). Outside the original residue \(r\)-roots, \(r'\) has only one zero, its simple stationary point, and it is the exterior double \(Z\)-location. The following exact argument excludes a cusp there as well. At the unique actual \(r'\)-critical point write \(r^3=c+d u^2\) in an integral analytic coordinate; \(d\) is a unit. If \(Z'\) is also zero there, \(Z=Z_c+u^2 V(u)\) with \(V\) a unit. With \(v=\Lambda^{-6}\), the true pure identity is
+\[
+ F=C_0+C_2u^2-Z^3=(3r/4) W^2,\quad C_0=l-vr(0)^3/4,\quad C_2=-vd/4.
+\]
+The square factor \(3r/4\) is an analytic unit over a finite extension. The first positive Gauss-order crossing of \(3\nu_\lambda Z\) and \(\nu_\lambda(C_0+C_2u^2)\) must occur at or before the outermost actual \(Z\)-zero scale (the minimum positive zero valuation): otherwise translating to an outermost such zero gives the excluded constant/linear abc crossing, exactly as in the [outside-root argument](https://github.com/Su-long-ai/math/blob/a0e8977c747bf02eb6528e0beb244692e03f5f5b/notes/support-nonpure-d9-r6-index1-sextic-norm-polar-partitions.md#3-roots-of-z-outside-r-are-forced-to-stationary-residue-locations). At the crossing the \(Z\)-polynomial is \(A+B T^2\) with \(B\ne0\), and the other polynomial is a nonzero even polynomial of degree at most two. The cubic square root of their difference has zero \(T^2\) and constant terms (compare \(T^5,T^3\)); its \(T\) coefficient cannot vanish, since otherwise comparing \(T^4\) gives \(A=0\) and then the other polynomial was zero. Hence the normalized \(W'\) is nonzero at the stationary point. Multiplication by the analytic square-root unit of \(3r/4\) does not alter derivative nonvanishing there because \(r'=0\).
+
+This proves pure immersion in both the integral and the polar raw chart.
+
+## 3. Consequence and actual remaining work
+
+On a rational shape component with geometric-square level ratio \(\rho=l^2/k^3\), a unique rational pole whose raw coefficients stay finite would have \(k=0,l\ne0\); simultaneous \(k=l=0\) in the raw finite chart is again excluded by the level-zero Fermat cone. Its pure normalization is therefore immersed, either by this note or the index-two result. At infinity there is the same exact one-place contact order nine with nonzero logarithmic derivative. A first-order deformation with \(\dot k=0\), after removing \(\dot l\) by the common raw homothety, is a logarithmic tangent deformation of the fixed fibre. As in the [logarithmic tangent proof](https://github.com/Su-long-ai/math/blob/daad71a45af16fb9b094d0cd16da5eb4d0de3e24/notes/support-nonpure-d9-r6-index2-square-cuspidal-defect.md#2-the-single-pure-endpoint-of-the-square-case-must-be-ramified), these are just the two infinitesimal affine source reparametrizations. Monic fixed leading degrees \(6,8,9\) force the dilation and homothety coefficients zero, and the missing \(t^5\) coefficient of \(r\) forces translation zero, with no evenness assumption. Thus the full normalized curve is smooth there and \(k\) is a uniformizer. This contradicts geometric squareness. It rules out every **finite pure** square pole of this kind for the degree-six-sum D9 system.
+
+The outstanding nonpure index-one questions include poles of \(\rho\) where the raw normalized coefficients genuinely escape, and whether an odd order zero at such a place allows a nonsquare genus-zero twist not covered by prior height lemmas. This note adds an actual restriction to those questions, not an index-one global payment.
