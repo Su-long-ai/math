@@ -84,3 +84,29 @@ For \(a=d\ne0\), the simple root \(-2a\ne d\) permits (2) unless \(-2a=a-1/24\),
 No statement here rules out \(\rho\)-poles at nonzero or infinite \(m\), nor does it prove positive genus, a short actual level menu, or an original signed lower. The separate [zero-linear-subresultant subfamily](https://github.com/Su-long-ai/math/blob/33dedff2b52623980fb3fb5b3c269c3e5d9a260c/notes/support-nonpure-d9-r6-index2-zero-linear-subresultant.md) is already charged by a different global genus argument.
 
 **Coefficient certificate:** [`experiments/check_support_d9_r6_index2_polar_zero_scale_no_level_pole.py`](../experiments/check_support_d9_r6_index2_polar_zero_scale_no_level_pole.py) (Python 3 + SymPy).
+
+
+## 6. The surviving polar limits are the two actual singular ratios
+
+The proof gives a stronger boundary restriction after one further comparison: at every polar zero-scale place,
+\[
+             \rho \longrightarrow -4/27\quad\hbox{or}\quad -4/3.
+\]
+Both values are the singular-level ratios of the true nonpure cubic surface (do not confuse their role as boundary values with a retained smooth physical level). The double-root proof already gave the first one.
+
+For triple \(\bar r=s^3\), keep \(E,w\) from Section 4.
+
+* If \(E>3w\), a squarefree \(\bar R\) is excluded by the same trace-zero comparison as at the initial polar scale: at each simple root the leading squared value is \(-4k_0/3\). For two distinct positions the values are equal or opposite; using the trace and the formula for \(k_0\) forces all three values zero. A nonzero linear-or-quadratic leading \(Z_1\) cannot vanish at all three distinct roots. The remaining \(\bar R\) has a double root, and (2) at its simple root gives \(\rho\to-4/27\), even when the leading rescaled norm coefficients both vanish.
+* If \(E=3w\), Section 4 already excludes simultaneous vanishing of the two normalized norm coefficients. Its critical-value argument actually excludes **any** cubic \(X^3+k_0X-l_0\) with three distinct roots, not only the special \(k_0=0\) example. Thus \(4k_0^3+27l_0^2=0\) and \(\rho\to-4/27\).
+* If \(E<3w\), use the same true Morse tube from Section 4 and \(\beta=\min(\nu k/2,\nu l/3)\) in its scaled variables. The first-scale comparison of Section 3 shows \(\nu Z_c,\nu m\ge\beta\). The no-pole result already proved implies \(k_0=[\pi^{2\beta}]k\ne0\), since otherwise \(l_0=[\pi^{3\beta}]l\ne0\) by choice of \(\beta\). At \(t=\pi^{\beta/2}T\), the leading square is
+\[
+  D-(A+T^2)^3-k_0(A+T^2),\qquad
+  D=l_0-m_0^3r_0^3/4-m_0k_0r_0,
+\]
+where \(m_0=[\pi^\beta]m,\ r_0=\overline{R(0)}\). Since \(k_0\ne0\), the characteristic-zero cubic in \(A+T^2\) must have a double and a distinct simple root; its simple root is at \(T=0\). Its other two double roots have nonzero opposite \(T\)-values. If \(m_0=0\), the discriminant comparison gives \(\rho\to-4/27\). If \(m_0\ne0\), the first odd coefficient of the full curve at this scale would be proportional to
+\[
+              m_0 R'_0\big(3m_0^2r_0^2/4+k_0\big)\,T.
+\]
+If nonzero, the same two Hensel critical values in Section 3 disagree and the full series cannot be square. Therefore \(k_0=-3m_0^2r_0^2/4\). Writing \(u=m_0r_0/2\ne0\), this is \(k_0=-3u^2,\ D=l_0+4u^3=\pm2u^3\). Thus \(l_0=-2u^3\) or \(-6u^3\), both nonzero, and the two stated ratios result.
+
+The same strengthened conclusion holds for the finite \(m=0,k=0\) limits covered by (2) or the Morse tube in Section 5. The two named collisions remain explicitly outside this comparison. In particular none of the already treated zero-scale places can hide an odd-order zero of \(\rho\) caused by divergent shape coefficients. The ordinary pure finite nonzero-\(m\) poles still need separate control.
