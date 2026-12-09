@@ -46,7 +46,7 @@ jobs:
       - name: Read the immutable same-repository packet fixtures
         uses: actions/checkout@v4
         with:
-          ref: 3098e3ca4c30c36fc365b81b418350bc68810adb
+          ref: 4a4c33449cff9d9985f1386ca464d807cf58b200
           path: packet-fixtures
           persist-credentials: false
           sparse-checkout: |
