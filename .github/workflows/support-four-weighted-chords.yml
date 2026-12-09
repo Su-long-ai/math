@@ -4,6 +4,7 @@ on:
     branches: [research/support-integration]
     paths:
       - experiments/support-original-four-weighted-spectral-chords.js
+      - experiments/support-weighted-native-live-and-self-barrier.js
       - .github/workflows/support-four-weighted-chords.yml
 permissions:
   contents: read
@@ -14,3 +15,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node experiments/support-original-four-weighted-spectral-chords.js
+      - run: node experiments/support-weighted-native-live-and-self-barrier.js
