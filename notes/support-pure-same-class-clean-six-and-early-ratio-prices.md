@@ -53,6 +53,19 @@ For an independent check of the raw sign alignment, \(w=A-h\) and \(P_0=K-2Ah+h^
 \]
 The rational boundary \(P_0=0\) has projected curve \(3K^2+h^4-4\Delta h=0\), excluded on four distinct roots by the cited Newton argument. Thus the cutoff is on the **lower physical pairs after freezing their two actual upper witnesses**, not the old native half-slope plane, and no modular-to-exact substitution or independent prime sampling is used. The fixture's nontrivial \(h,K\) values are not an obstruction to this short-curve *count*.
 
+### A centered same-line diagnostic at one genuine shared difference
+
+There is an unconditional charge for the comparison terms that have **the same integer \(\Delta\)** in both physical wedges, provided \(pq>4M\). Fix real \(y,p,q\) and one projective cube line. The nonzero \(\Delta\) fixes its ordered upper witness pair \(x_p,x_q\) in \(L\) ways by the real difference-of-cubes factors. In each representative \(z=Dm^3\) of the line, the two assigned native gates give \(Dm^3\equiv x_p^3\bmod p\) and \(Dm^3\equiv x_q^3\bmod q\), with \(D\) a unit at both actual good primes. Each has at most three residues; CRT and \(|m|\le3^{1/3}M\) give at most nine integral \(m\)'s. Thus the exact same-column label \((y,p,q,\text{line},\Delta)\) has at most \(Ln^2\) physical wedges: \(z\) is now known up to \(L\), the live lower four-root cubic score is \(\Delta\), and its absolute completion bound is \(Ln^2\) by fixing two real roots and taking a nonzero binary divisor count. It then reads \(F\) by its two actual scores. With the additional common \(h\) the same cap is \(Ln\), or \(L\) at \(h=0\), by (1); \(h\) is a label of an individual physical wedge, not necessarily of the aggregated row.
+
+For a single ordinary real frequency \(u\) put \(e(u\Delta)\) on every actual ordered wedge. At fixed \(g,p,q\) the two actual upper witnesses and thus \(\Delta_g\) are independent of lower completions, so this attaches one factor to \(\omega_g(p,q)\). Exact unit-circle Parseval gives
+\[
+ \int_0^1\sum_{y,p\ne q,\text{line}}
+   \left|\sum_{\substack{g\text{ in that}\\\text{same line at }y,p,q}}
+       \omega_g(p,q)e(u\Delta_g)\right|^2 \,du
+          \ll LQ^2 n^2 Y .
+\]
+Indeed after averaging only literal same-\(\Delta\) partners remain, with the physical capacity just proved. This is below the unmodified old signed square at the usual small-width margin \(E_*U\gg LQ^4 n^4 P^2\). Hence the projected or genuinely averaged same-line collision is small, even without a short \(h\) or \(\Delta\) menu. **The old signed lower is at \(u=0\)** and does not come with this ordinary additional Haar average; its mass at typical \(u\) is not proved. The argument can pay the same-\(\Delta\) comparison in an already supplied original trace, but cannot replace the original zero-frequency same-class charge by the projected one.
+
 ## 3. The across-row genuine ratio conditioned on the two exact first lags
 
 Return to one old signed lag shelf \(r_4(t)\asymp R\) as in the original proof. Let \(K_p=\#\{t\in\mathcal T_R:p\mid t\}\) for retained original primes. The **actual** prime deletion used there gives
