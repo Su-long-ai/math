@@ -164,7 +164,10 @@ const num=bound=>{
   assert(l4<=l4abs+tolerant(l4,l4abs));
   return {s,l4};
 };
-const full=num(1), lower=num(0.5);
+const values=[...cd.values()].map(x=>Math.abs(x)).filter(x=>x>1e-10);
+const vmin=Math.min(...values), vmax=Math.max(...values);
+assert(vmax>vmin+1e-5);
+const full=num(1), lower=num((vmin+vmax)/2);
 assert(full.s+tolerant(full.s,aveF2)>=(aveF2-A0.length)**2/A0.length**2);
-assert(lower.s>0&&lower.s<=full.s);
+assert(lower.s>0&&lower.s<full.s);
 console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', S='+full.s.toFixed(6)+', S_low='+lower.s.toFixed(6));
