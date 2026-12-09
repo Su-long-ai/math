@@ -32,3 +32,11 @@ const prime=x=>{if(x<2||x%2===0)return x===2;for(let h=3;h*h<=x;h+=2)if(x%h===0)
 let aux=null,target=[1,2,3,4];for(let i=1;i<100000&&!aux;i++){let q=1+14*t*i;if(!prime(q))continue;let Q=BigInt(q),a=(Q-1n)/7n,vals=es.map(e=>pow(BigInt(e.n)*pow(BigInt(e.d),Q-2n,Q),a,Q));
 if(vals[0]!==1n&&vals.every((x,i)=>x===pow(vals[0],BigInt(target[i]),Q)))aux={q,g:String(vals[0]),word:vals.map(String)};}
 ck(aux,'same auxiliary prime and orientation for all four readings');console.log(JSON.stringify(aux));
+
+// Same *concrete* board: I factors on other cells need not be q-units. Check J separately.
+const tags=(X,Y)=>{let [a,b,y,v]=X,[A,B,Z,V]=Y,j=a-y,k=b-v,h=A-Z,s=B-V;return [F(a)-F(y)-F(A)+F(Z),j-h,k,s,k-s,j*k-h*s];};
+let auxI=[tags(rows[0],rows[2]),tags(rows[0],rows[3]),tags(rows[1],rows[2]),tags(rows[1],rows[3])];
+let jval=val.map((b,i)=>b.map((w,j)=>w-auxI[i].reduce((n,x)=>n+ord(qs[j],x),0)));
+const det=A=>A.length===1?A[0][0]:A[0].reduce((s,v,j)=>s+(j%2?-1:1)*v*det(A.slice(1).map(r=>r.filter((_,k)=>k!==j))),0);
+ck(det(jval)===8,'actual J valuations independent modulo 107, not diagonal on this specific board');
+console.log(JSON.stringify({jval,det:det(jval)}));
