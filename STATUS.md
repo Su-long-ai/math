@@ -1,5 +1,8 @@
 # STATUS
 
+**Current verified checkpoint, main theorem OPEN.** [A single true native prime on a wide star and a growing tower of cubic fields](checkpoints/original-wide-single-native-prime-growing-ghost-tower.md) (ab0849a9). On fixed positive original marked mass, one prime already splits an actual superlogarithmic-rank pure cubic tower, with genuinely different target quartets. In the fixed nonpure case one true star has linearly many targets with all their eight cubic factors jointly independent over the abelian closure; the actual sign coset may still be entirely odd. The construction proves why fixed-field Chebotarev fractions do not bound adaptive marks. The [unconditional eight-root charge](https://github.com/Su-long-ai/math/blob/8151accc6947ddf180aafc8532ba201173560b86/notes/support-eight-real-shared-lag-ghost-cubic-fields-global-price.md) gives rank eight (nonpure) and at least seven (pure) outside L n⁵ records without any forecast, not a bound on all records. Original signed cross-edge gap remains open.
+
+
 **Current verified checkpoint, main theorem OPEN.** [The genuine native prime and entire true secondary packet can use one integer tame base; short native powers with a real fresh packet frozen](checkpoints/original-lag-wide-primitive-base-and-frozen-secondary-angular-windows.md) (19454dc5). Covers ordinary, mixed-singular and pole cases with distinct literal or explicitly uncrossed measured ports. If no secondary prime exceeds n^ν one can freeze the actual phases on a polynomial-size subproduct while the native angle equidistributes in shorter-than-P² ordinary time. The step still depends on the actual edge, and exclusively large fresh primes or joint signed correlation on the entire original bank are not settled.
 
 
