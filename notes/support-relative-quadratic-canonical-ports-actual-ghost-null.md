@@ -1,0 +1,77 @@
+# The two literal canonical quadratic signs have a clean true conditional null, not an inherited old bias
+
+**Unrestricted cubic eighth moment OPEN.** For the unshifted actual modes \(H'\) and \(I\), the relative sign in question is \(\chi_p(H'H_c)\), where \(H_c=C(jk-rs)/((j-r)(k-s))\). It is genuinely visible on the original superlinear prime \(p\), not on an exchanged field. On the wide ghost graph one can pay a fixed algebraic frame cut on the old physical weight. After that cut the two quadratic signs are independent up to \(O(\sqrt p)\) on the **complete lower score curve conditioned by the actual five-prefix and native prime**. This does not complete the sparse weighted entries of that curve. Two already-real same-class ghost boards, with genuine old positive curl weights, have opposite relative plaquette values. A separate skew-Hermitian identity gives an exact *original-stock* real null in the transpose-symmetric old-quadratic sector, not for an arbitrary previously frozen source-only gauge.
+
+## 1. Actual literal definitions and the conditional curve
+
+Use \(E=(a,y;A,Y)\), \(F=(b,v;Z,V)\), \(G_F=f(b)-f(v)\), \(L=f(Z)-f(V)\), the same exact \(C=G_F-L\), and the true nonzero lag \(t=f(a)-f(y)-G_F\) (so \(p\mid t\)). Here \(f(X)=X^3+\kappa X\) and \(p>3\). Write
+\[
+j=a-y,\quad k=b-v,\quad r=A-Y,\quad s=Z-V,\quad B=b-a,\quad u=v-y,\quad D=Z-A,\quad w=V-Y.
+\]
+The words in the ordinary unreflected chart of [the original low-native theorem](https://github.com/Su-long-ai/math/blob/bed8ae1d/checkpoints/original-two-literal-native-probe-after-real-secondary-mixed-twists.md) are
+\[
+ T=f(Z)-f(A)-f(b)+f(a),\quad N=Bu-Dw,\quad
+ H'=TN/[(D-B)(w-u)],\quad
+ I=C(j-r)ks(k-s)(jk-rs).
+\]
+Thus on the live unit chart \(I/(ksH_c)=((j-r)(k-s))^2\). In particular \(\chi_p(H'H_c)=\chi_p(H'I)\chi_p(ks)\). The last factor is attached to the actual target and is known on the fixed prefix. No new gauge on an observed signed lower is implicit.
+
+Hold the **actual** \(F,y,p\) fixed. The original active score-injective dictionary reads the actual \(a\) from \(f(a)\equiv f(y)+G_F\bmod p\). The correct completed lower curve for this prefix is \(\mathcal C_L:f(A)-f(Y)=L\bmod p\). The actual physical entries lie on this curve but in the exact integer companion score fibre \(f(A)-f(Y)=f(a)-f(y)-C\), with at most \(L_0=M^{o(1)}\) entries by the original binary divisor estimate. (Here \(L_0\) is a loss factor; the symbol \(L\) without subscript is the actual target lower score.)
+
+### Odd divisors of the two literal words
+
+All assertions here are geometric over \(\overline{\mathbb F}_p\). The affine curve has smooth projective completion provided \(L(27L^2+16\kappa^3)\ne0\bmod p\): at infinity the cubic difference has three distinct points; an affine singularity has both \(f'(A)=f'(Y)=0\) and the difference of critical values is \(0\) or has square \(-16\kappa^3/27\). The unit conditions on \(C,j,k,s,k-s,B,u\) are those of the inherited ordinary chart, or can be included as extra factors below.
+
+* At \(r=j\), let
+\[
+       R(A)=3jA^2-3j^2 A+j^3+\kappa j-L .
+\]
+The condition \(\operatorname{disc}_A R\ne0\) gives two distinct points with \(Y=A-j\), each with \(r-j\) as a local parameter (the derivative with respect to \(A\) at fixed \(r\) is \(3r(2A-r)\ne0\)). At both points \(jk-rs=j(k-s)\ne0\), so \(H_c\) has a simple pole. Let \(J(A)=(D-B)(w-u)\,T\,N\) restricted to \(Y=A-j\). If \(\operatorname{Res}_A(R,J)\ne0\), \(H'\) is a unit at these two poles. Hence \(H_c\) and the literal relative product \(H'H_c\) are both geometrically nonsquare.
+* At \(A_0=Z-B\) let \(S_0(Y)=f(Y)-f(A_0)+L\). Require its discriminant nonzero, \(S_0(V-u)\ne0\), and \(T_0=f(Z)-f(A_0)-f(b)+f(a)\ne0\). Its three points are then unramified for the \(A\)-coordinate. One has \(D=B\) there, so \(N=-B(w-u)\ne0\) and \(T=T_0\ne0\). Therefore \(H'\) itself has a simple pole and is geometrically nonsquare.
+
+All degree and smoothness losses are bounded. Weil's bound for the associated degree-two covers of the smooth geometric curve therefore yields, on the complete common live affine chart,
+\[
+ \sum_{(A,Y)}\chi_p(H_c),\quad
+ \sum_{(A,Y)}\chi_p(H'),\quad
+ \sum_{(A,Y)}\chi_p(H'H_c)
+                           \ =\ O(\sqrt p).
+\]
+The poles prove the covers connected, including for the product; deleting the other bounded-degree zeros and poles changes the sums by \(O(1)\). The complete sign pair \((\chi_p(H'),\chi_p(H_c))\), and by the actual \(ks\) relation also \((\chi_p(H'),\chi_p(I))\), thus has four cells of measure \(p/4+O(\sqrt p)\). This is conditional on the physical five-prefix and its true prime, not averaging all possible \(t\)'s or all possible \(F,y\)'s. Reduction into at most \(L_0\) actual companions in the original prefix is not a smooth weight.
+
+## 2. Paying the frame exceptions on the original wide graph
+
+To express the excluded flags before choosing a shelf, multiply the polynomials in §1, including \(L(27L^2+16\kappa^3)\) and ordinary nonzero gaps, to obtain \(P_\kappa(F,y,a)\). Define
+\[
+ \mathcal R_\kappa(F,y)=
+     \operatorname{Res}_a\big(f(a)-f(y)-G_F,\ P_\kappa(F,y,a)\big).
+\]
+This is a fixed-degree integer polynomial of polynomial height at the true input. It is not identically zero. Indeed for \(\kappa=0\), \(a^3-y^3-b^3+v^3\) is the homogeneous smooth projective Fermat cubic surface equation and irreducible over the universal coefficient field (by monicity and Gauss). If the resultant vanished identically this monic polynomial would divide \(P_0\) over the integer parameter ring, as seen by its monic remainder. The finite-field certificate below exhibits an actual \(a\) on it with every flag nonzero, contradiction. All polynomials used, including the fixed-degree resultants, are weighted homogeneous with weight \(1\) on raw coordinates and weight \(2\) on \(\kappa\). Thus the pure nonzero resultant is the highest raw-coordinate part after specializing any fixed \(\kappa\); in particular \(\mathcal R_\kappa\not\equiv0\) at that specialization. Integer normalization is fixed; bad finitely many characteristic primes are outside the chosen superlinear asymptotic bank.
+
+If \(\mathcal R_\kappa=0\) exactly, there are only \(O(n^4)\) actual possible tuples \(g=(F,y)\) by the elementary polynomial grid bound in five variables. For each such tuple, there are at most \(L_0 n\) real physical edges: enumerate the true \(a\), then its exact nonzero lower score fixes the true binary completion up to \(L_0\); each edge has one original assigned prime. If instead \(\mathcal R_\kappa\ne0\), an actual bad \(p\) divides it and there are only \(O(1)\) such superlinear dyad prime names. The real \((F,y,p)\) cell cap is \(L_0\). The total lost physical weight on the original broad boxes is consequently
+\[
+                        \ll L_0 w_0^2(n^5+NU n).
+\]
+This is **before** expanding a powered wedge or board. On the same old frozen \(Q\) winner it is negligible whenever \(E_*=W/w_0^2\gg L_0 Q n^5\) and \(U/n\gg L_0Q\) with room, as on an appropriately small-old-\(Q\) excessive wide branch. The unchanged old signed linear sum therefore survives; the [old two-prime board and wedge Cauchy](https://github.com/Su-long-ai/math/blob/12c936919a9479b1ba573862f6addb4779a38453/notes/support-original-pooled-two-ghost-native-prime-board.md) may be run on these surviving real entries with their original assignments. It would be invalid to subtract the \(n^5\) first-edge cost from an already-expanded weighted square without this timing.
+
+## 3. An exact symmetric original-stock null and its limits
+
+Swapping the whole real \(E,F\) preserves \(C\), sends the genuine lag to its negative, and gives
+\[
+             H'_{FE}=-H'_{EF},\quad (H_c)_{FE}=(H_c)_{EF},
+             \quad I_{FE}=I_{EF}\,jr/(ks).
+\]
+On a **genuinely transpose-symmetric actual graph, including the same assigned prime in both directions**, the relative sign \(D_{EF}=\chi_p(H'_{EF}(H_c)_{EF})\) is antisymmetric when \(p\equiv3\bmod4\). It gives an exact zero summed against any symmetric real coefficient, not just against a completed field count. A bank of such primes can be predeclared if the positive construction is available there (for pure split primes take the class \(7\bmod12\)); this is not a direction to change a fixed old bank or symmetrize away previously frozen asymmetric cuts.
+
+More precisely, if the actual old multiplicative \(Q\) character is quadratic (also a product of real quadratic characters on an old squarefree modulus), use the exact source unary correction \(\lambda_E=\chi_Q(jr)\). The matrix with edge values
+\[
+     M_{EF}=w_Ew_F\,\lambda_E e_Q(\xi H'_{EF})\chi_Q(I_{EF})
+\]
+on the symmetric assigned graph is Hermitian. The same matrix multiplied entrywise by \(D\) is skew-Hermitian. Thus for **any already shared** complex vertex vector \(v\) the real quadratic form \(\Re(v^*(D\circ M)v)\) is exactly zero. If a large old signed bilinear with separate bounded vertex vectors is known for this quadratic \(Q\) experiment, its source-only alignment may be absorbed into a bounded first vector after the above unary gauge. By the Hermitian polarization identity one of the four shared vectors \((u+i^k v)/2\) has an old real quadratic form of absolute size at least one fourth of the bilinear magnitude, and its relative signed real quadratic form still vanishes. This gives a genuine same-stock obstruction to forcing a signed relative bias **for that shared-amplitude sector**, even in the presence of an old quadratic witness.
+
+The original unrestricted old winner in the low-native theorem has an arbitrary source-only alignment, a possibly nonquadratic old Mellin character, and may have asymmetric edge or prime cuts. One cannot infer that *its* original bilinear moment is zero, or that switching to a common vector is free for a different application. At native \(p\equiv1\bmod4\) this antisymmetry is absent. The complete local conditional means in §1, on the other hand, are valid for all good odd \(p\), but do not control arbitrary old weights on the sparse true lower companions.
+
+## 4. Actual arithmetic check, without conditioning the stock on its signs
+
+[Exact regression](https://github.com/Su-long-ai/math/blob/da91f0abeb69c80d07ff1f427bac0e407962c229/experiments/check_relative_quadratic_two_canonical_ports_on_ghost_stock.js) uses the real native \(p=199\) octet \(E=(129,118;91,63),F=(5,17;40,41)\) for the universal flag certificate. Its \(r=j\) branch roots are \(47,163\), and all four evaluated factors of \(J\) are nonzero at both; the three vertical checks have residues \(114,21,162\). Its complete affine lower curve has \(225\) points and the four joint live sign cells count \(52,55,58,55\), the other five being chart exclusions. The same actual edge and its true reverse check antisymmetry and the old quadratic gauge at \(Q=5\).
+
+The relative sign was also read **without filtering either board by it** on two already-found physical, old-positive same-pair ghost boards. In both the two different exact ordinates give one common pure cube class, all four original measuring primes and all original live ports are unchanged, and the 21 actual roots are private except for the deliberately common \(y\). At \((p,q)=(541,757)\) the two rows of relative signs are \((-, -),(+, -)\), so the relative plaquette is negative despite positive old fully active \(Q=5\) phase. At \((571,997)\) the corresponding signs are all plus, again with a positive old fully active phase, this time with nonzero old additive and Mellin curls. Thus ghost matching, even with same pure class and genuine extra private lag valuations, is not a deterministic explanation of either relative sign. These finite checks are not an asymptotic signed-bias claim. A true old-stock upper or above-self positive lower for the unsymmetrized relative sign remains unproved.
