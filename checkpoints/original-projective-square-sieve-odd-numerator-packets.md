@@ -81,3 +81,33 @@ There is also a common-prime test at the **correct order 2**. In the [physical b
 * one common auxiliary **quadratic** character of the chosen table can interpolate any sign pattern. Indeed the diagonal odd valuations give independent classes over $\mathbb Q$, also independent from $-1$ since the private primes are odd. Multiquadratic Kummer and Chebotarev as in the linked proof realize any signs and $r\equiv1\bmod4$ if desired. If instead the board is built on the full true $G$-cut, one obtains the same statement for the $H'$ table itself there. There is no joint same-board claim for the $G$- and $C$-samplings.
 
 This improves order-$2^u m$ auxiliary interpolation to **actual order 2** on the specified families, but not at a prescribed native $p$, and not automatically on a sparse signed winner. A discriminating next step is to estimate the *common odd support* or relative quadratic class of $H'$ and $I$ in one compatible cut, or force a native correlation on a genuine many-score bank; testing two independent auxiliary characters does neither.
+
+## Quantitative joint-word alternative using the *actual folded matrix* (not a hypothetical independent sign)
+
+The two-prime argument gives a checkable necessary condition for the unresolved product itself. On the same true $C$-rosters take two polynomial-height nonzero unary forecasts $a_E,b_F$. Let $N$ be the number of proper original records on which $[H'/I]=[a_Eb_F]$. No squareclass assumption is imposed on $H'$ separately. Work off the $Ln^4$ initial nonprojective/homogeneous cost. For an auxiliary pair $d=qq'$ as above form the actual mixed sign matrix
+\[
+     K_d(E,F)=\chi_q(H'_{EF})\chi_{q'}(H'_{EF})
+\]
+with value zero at an undefined entry or any required nonunit. One may require all literal cross factors used to evaluate $H'$ to be units at both primes; this only excludes a bounded-polynomial-height list of bad primes **per proper edge** in the square detector. Never split this truly mixed mask into two vertex masks. Retain the original $I$-unary factors alongside $a_E,b_F$ in the unary local signs. Fold $K_d$ with those signs into
+\[
+ B_{C,d}(u,v)=\sum_{\substack{E:\ u_E=u\bmod d\\ F:\ v_F=v\bmod d}}
+                \lambda_{E,d}\,\nu_{F,d}\,K_d(E,F).
+\]
+Here $\lambda,\nu$ are products of the genuine local quadratic signs at $q,q'$ (including the $r,k$ from (1)), zero on the specified unary nonunits, and no unobserved signs replace $K_d$. For each $q\ne q'$ the off-diagonal detector is exactly the pairing of $B_{C,d}$ with the ordinary Paley difference matrix $P_d(u,v)=\chi_d(u-v)$. Therefore
+\[
+ N\ll Ln^4+T/P_0+
+  {1\over P_0^2}\sum_{q\ne q',C}\sqrt d\,\|B_{C,d}\|_* .              \tag{4}
+\]
+Here $*$ denotes trace (sum-of-singular-values) norm. This does not assert signed cancellation on a graph that was thinned after observing a square; as in (2), the nonnegative square detector was extended to the full proper-level product **before** taking its cross terms.
+
+Let $F_E(C,d)=\sum_u m_E(u)^2$, where $m_E$ is the positive folded physical row occupancy (and $F_F$ similar). Entrywise $|B(u,v)|\le m_E(u)m_F(v)$, so $\|B\|_{\rm F}\le(F_E F_F)^{1/2}$. Put $\kappa_{C,d}=\|B\|_*/\|B\|_{\rm F}$ (zero for a zero matrix). Its square is an effective singular-value rank, at most the algebraic rank and at most $d$. Define $\bar\kappa$ as the mean of $\kappa_{C,d}$ with weights $(F_E F_F)^{1/2}$ over the tested $C,d$ (zero if all weights vanish). Using the same **unconditional true-rational fold bounds** as in (2), (4) gives
+\[
+ N\ll L\{n^4+T/Q_*+
+                     \bar\kappa(Q_*n^4+T/Q_*)\}.                  \tag{5}
+\]
+In particular if a fixed fraction $\mu$ of a putative full excess matches such a separated *joint* squareclass forecast, $Q_*=\sqrt T/n^2$ and $\mu Q_*\gg L$, then some actual $C$ and actual tested pair of distinct auxiliary primes satisfy
+\[
+ \left({\|B_{C,d}\|_*\over\|B_{C,d}\|_{\rm F}}\right)^2
+                      \ \gg\ {\mu^2 T\over L n^4}.               \tag{6}
+\]
+The ambient folded matrix has size $d\times d$ with $d\asymp T/n^4$. Thus fixed-density matching forces close-to-maximal **effective** rank up to subpower factors, not just many nonzero exact singular values, for the signed, folded physical matrix of $H'$ on the original $I$-cut. A uniform subpower effective-rank bound, if independently proved, would pay this joint rational-squareclass branch at $Ln^2\sqrt T$. Neither (5) nor (6) claims that bound or that a large effective rank is impossible. These primes are square-sieve tests, and this is still not a native-$p$ sign lower.
