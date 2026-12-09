@@ -55,3 +55,24 @@ for(const [p,q] of [[5,7],[17,13],[29,23]]){
  summaries.push([p,q,orig,max]);
 }
 console.log(JSON.stringify({old,linearForms:forms.length,projected,summaries}));
+
+// Nonproportional signed two-column cube projections used in the uncut guard.
+// On these inert primes the exact rank-two answer is q^2 in every fibre.
+const cubeForms=[];
+for(const a of [-1,0,1])for(const b of [-1,0,1])for(const c of [-1,0,1])for(const d of [-1,0,1]){
+ const v=[a,b,c,d]; if([-1,0,1].some(k=>v.every((x,i)=>x===k*sg[i]))) continue;
+ cubeForms.push(v);
+}
+const scoreFixtures=[];
+for(const q of [5,11,17,23]){
+ const H=cubeForms.map(()=>new Uint32Array(q*q));
+ for(let a=0;a<q;a++)for(let y=0;y<q;y++)for(let A=0;A<q;A++)for(let Y=0;Y<q;Y++){
+  const VV=[mod(f(a),q),mod(f(y),q),mod(f(A),q),mod(f(Y),q)], L=mod(VV[0]-VV[1]-VV[2]+VV[3],q);
+  for(let i=0;i<cubeForms.length;i++){const [w,x,y0,z]=cubeForms[i];H[i][L*q+mod(w*VV[0]+x*VV[1]+y0*VV[2]+z*VV[3],q)]++;}
+ }
+ check(H.every(count=>count.every(z=>z===q*q)),'nonproportional exact score fibre rank');
+ scoreFixtures.push([q,q*q]);
+}
+const rt=reflect(a11).map(a=>mod(a,11));
+check(new Set(rt).size===4&&new Set(a11).size===4&&rt.slice().sort().join()!==a11.slice().sort().join(),'old types have an accidental physical reorder');
+console.log(JSON.stringify({cubeForms:cubeForms.length,scoreFixtures,slotTypes:[a11,rt]}));
