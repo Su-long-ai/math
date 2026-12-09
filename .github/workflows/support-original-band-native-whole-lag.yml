@@ -1,0 +1,17 @@
+name: Verify original signed native whole-lag support
+on:
+  push:
+    branches:
+      - support/original-band-native-whole-lag
+    paths:
+      - 'notes/support-original-band-native-whole-lag.md'
+      - 'experiments/check_original_band_native_whole_lag.js'
+      - '.github/workflows/support-original-band-native-whole-lag.yml'
+permissions:
+  contents: read
+jobs:
+  exact-native-lag-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/check_original_band_native_whole_lag.js
