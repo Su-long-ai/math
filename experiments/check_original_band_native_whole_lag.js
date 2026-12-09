@@ -145,6 +145,28 @@ function binsOf(rows,p){
     for(let i=0;i<8;i++) for(let j=i+1;j<8;j++) if(both[i]===both[j]) inc(contact,i+':'+j+':'+both[i]);
   }
   assert([...contact.values()].every(k=>k<=T6));
+  const dyads=new Map();
+  for(const ch of chord){
+    const cd=c(ch.d);
+    if(Math.abs(cd)<1e-13) continue;
+    const key=Math.sign(cd)+':'+Math.floor(Math.log2(Math.abs(cd)));
+    if(!dyads.has(key)) dyads.set(key,[]);
+    dyads.get(key).push(ch);
+  }
+  const energy=B=>sum(B.map(ch=>sq(c(ch.d))));
+  const measured=[...dyads.values()].sort((a,b)=>energy(b)-energy(a))[0];
+  let fourSigned=0, fourDiag=0, fourOverlap=0;
+  for(const a of measured) for(const b of measured) if(mod(a.d-b.d,p)===0){
+    const t=a.d-b.d, w=Math.abs(c(a.d)*c(b.d));
+    fourSigned+=w*c(t);
+    if(t===0) fourDiag+=w;
+    else if([a.x,a.y].includes(b.x)||[a.x,a.y].includes(b.y)) fourOverlap+=w;
+  }
+  const S=energy(measured);
+  assert(S>0 && fourSigned+1e-8>=S*S/p);
+  assert(fourDiag<=maxBinary*S+1e-8 && fourOverlap<=4*S+1e-8);
+  console.log('PASS: same p, ell and ordinary band; four-root signed dyad identity and local overlap price');
+
   console.log('PASS: one original dominant band; p='+p+', ell='+ell+', whole integer lag='+nativeWitness+', same-band c_t='+cDirect.toFixed(8)+', proper ordered pairs='+pairs+'; contraction, bin square, diagonal and contact/T6');
 }
 
