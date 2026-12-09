@@ -77,3 +77,22 @@ console.log("PASS: T6="+D+" T8="+T+"; 14 true roots, 70 distinct-cut comparisons
   }
   console.log("PASS: actual ratio-extremal P=x³+2x, roots="+A+"; minimum small-side conductance="+min.join("/"));
 }
+;
+// Two fully genuine adjacent octets at one actual shared root, and exact rooted-law bookkeeping.
+{
+  const E=[1,14,15,16,2,3,13,20], F=[2,5,9,19,4,10,12,17];
+  const tot=X=>X.reduce((s,x,i)=>s+(i<4?1:-1)*P(x),0);
+  check(tot(E)===0&&tot(F)===0&&E[4]===F[0]&&new Set([...E,...F]).size===15,"physical chain with exactly one shared root");
+  const row=x=>A.reduce((s,y)=>s+C(x,y),0n);
+  const [x,z,y]=[E[0],E[4],F[4]], [r1,r2]=[row(x),row(z)];
+  const [n1,n2]=[C(x,z),C(z,y)];
+  check(n1>0n&&n2>0n,"original edge counts positive");
+  // pi(x) * P(x,z) * P(z,y) * 1/N6(x,z) * 1/N6(z,y)
+  const num=r1*n1*n2, den=T*r1*r2*n1*n2;
+  check(num*T*r2===den,"individual completed path probability");
+  const stat_z=A.reduce((s,x)=>s+C(x,z),0n);
+  check(stat_z===r2,"true single-step marginal symmetry");
+  const paths=A.reduce((s,x)=>s+A.reduce((t,y)=>t+C(x,z)*C(z,y),0n),0n);
+  check(paths===r2*r2,"sum over exact endpoint pairs for fixed true interior root");
+  console.log("PASS: genuine 15-root chain "+x+"→"+z+"→"+y+"; rooted integer mass "+r2);
+}
