@@ -37,6 +37,7 @@ function direct(k){
  const RR=rs.map(v=>interp(v,1));if(RR.some(P=>P.length>145))throw Error('predicted degree 144 violated');const polys=RhTable.map(row=>Array.from({length:7},(_,h)=>interp(row.slice(0,18).map(p=>p[h]||0),1)));
  for(const row of polys)for(let h=0;h<=6;h++)if(row[h].length>16-h)throw Error('sheet degree bounds fail');
  function gcd(a,b){while(b.length)[a,b]=[b,rem(a,b)];return a.length?sc(a,inv(a.at(-1))):[];}
+ const ax0=polys.map(R=>trim(R.map(P=>P[0]||0)));const i0cert=ax0.map((Q,j)=>[Q.length-1,gcd(Q,add(ax0[(j+1)%3],ax0[(j+2)%3])).length-1]);
  const deriv=a=>a.slice(1).map((x,i)=>mod(x*(i+1)));let labels=[1,2,3,4,5,6,7,8,9,10].map(i=>{const v=RhTable.map(row=>row[i-1]).reduce(mul,[1]);return [i,v.length-1,gcd(v,deriv(v)).length-1]});let content=polys.map(R=>R.reduce(gcd).length-1);let sym=cases.map(()=>[]),Dh=ks.map(()=>[]),Di=ks.map(()=>[]);for(let I=1;I<=146;I++)for(let sh=0;sh<3;sh++){let z=RhTable[sh][I-1];Di[sh].push(res(z,deriv(z),6,5));}
  for(let H0=0;H0<180;H0++){let HP=polys.map(R=>{let zz=[],x=1;for(let t=0;t<R.length;t++){zz=add(zz,sc(R[t],x));x=mod(x*H0);}return zz;}); for(let sh=0;sh<3;sh++){let z=HP[sh];Dh[sh].push(res(z,deriv(z),15,14));} for(let z=0;z<3;z++)sym[z].push(res(HP[cases[z][0]],HP[cases[z][1]],15,15));}
  const sr=sym.map(v=>interp(v,0));const sg=sr.reduce(gcd);
@@ -44,7 +45,7 @@ function direct(k){
  const DH=Dh.map(v=>interp(v,0)),DI=Di.map(v=>interp(v,1));const sat=DI.map(x=>x.slice(6));
  const hSG=DH.map((x,z)=>gcd(x,add(DH[(z+1)%3],DH[(z+2)%3])).length-1);
  const iSG=sat.map((x,z)=>gcd(x,add(sat[(z+1)%3],sat[(z+2)%3])).length-1);
- const gg=RR.reduce(gcd); const rr=RR.map(x=>x.slice(6));const lambdas=[];for(let z=1;z<=6;z++){const hits=[];for(let a=0;a<3;a++)for(let c=0;c<3;c++)if(a!==c){const b=3-a-c;hits.push(gcd(rr[a],add(rr[b],sc(rr[c],z))).length-1);}if(hits.every(x=>x===0))lambdas.push(z);}const leadingAtZero=polys.map(z=>z[4][0]);return {p,E,b,c,ks,labels,content,hSG,iSG,DH:DH.map(P=>[P.length-1,P.findIndex(x=>x)]),DI:DI.map(P=>[P.length-1,P.findIndex(x=>x)]),HDg:DH.reduce(gcd),IDg:DI.reduce(gcd),sg,syc,srdeg:sr.map(v=>v.length-1),sheetDegree:polys.map(R=>R.map(x=>x.length-1)),lambdas,leadingAtZero,pairDegree:RR.map(v=>v.length-1),pairOrder:RR.map(v=>v.findIndex(x=>x!==0)),gcd:gg,coeff:verbose?RR:undefined};}
+ const gg=RR.reduce(gcd); const rr=RR.map(x=>x.slice(6));const lambdas=[];for(let z=1;z<=6;z++){const hits=[];for(let a=0;a<3;a++)for(let c=0;c<3;c++)if(a!==c){const b=3-a-c;hits.push(gcd(rr[a],add(rr[b],sc(rr[c],z))).length-1);}if(hits.every(x=>x===0))lambdas.push(z);}const leadingAtZero=polys.map(z=>z[4][0]);return {p,E,b,c,ks,labels,content,i0cert,hSG,iSG,DH:DH.map(P=>[P.length-1,P.findIndex(x=>x)]),DI:DI.map(P=>[P.length-1,P.findIndex(x=>x)]),HDg:DH.reduce(gcd),IDg:DI.reduce(gcd),sg,syc,srdeg:sr.map(v=>v.length-1),sheetDegree:polys.map(R=>R.map(x=>x.length-1)),lambdas,leadingAtZero,pairDegree:RR.map(v=>v.length-1),pairOrder:RR.map(v=>v.findIndex(x=>x!==0)),gcd:gg,coeff:verbose?RR:undefined};}
 
 
 const Adual=[-3,-3,-4,-5,-5,-5,-5,-5,-5,-5,-4,-3,-2,-1,0], Bdual=[7,7,8,9,9,10,11,11,11,11,11,11,11,11,11,11,11,11,11,10,9,8,7,6,5,4,3,2,1,0], W=[4,4,5,6,6,6,6,6,6,6,5,4,3,2,1,0];
@@ -52,7 +53,7 @@ if(2*Adual.reduce((a,b)=>a+b)+Bdual.reduce((a,b)=>a+b)!==138||!Adual.every((a,s)
 const output=[];
 for(const [p,E,b,c] of [[1009,[3,15,33,34],43,0],[1009,[3,15,33,34],41,1],[1033,[7,2,11,4],46,0],[1033,[7,2,11,4],48,-1]]){
  const v=run(p,E,b,c),all=(x,t)=>x.every(z=>z===t);
- if(!v||!all(v.hSG,0)||!all(v.iSG,0)||!all(v.syc,0)||!all(v.srdeg,138)||!all(v.content,0)||!v.leadingAtZero.every(Boolean)||!v.DH.every(x=>x.join()==='130,0')||!v.DI.every(x=>x.join()==='125,6')||!v.lambdas.includes(1)||!all(v.pairDegree,144)||!all(v.pairOrder,6)||v.labels[0].join()!=='1,18,0')throw Error('failed full degree/open test '+JSON.stringify(v));
+ if(!v||!v.i0cert.every(x=>x.join()==='4,0')||!all(v.hSG,0)||!all(v.iSG,0)||!all(v.syc,0)||!all(v.srdeg,138)||!all(v.content,0)||!v.leadingAtZero.every(Boolean)||!v.DH.every(x=>x.join()==='130,0')||!v.DI.every(x=>x.join()==='125,6')||!v.lambdas.includes(1)||!all(v.pairDegree,144)||!all(v.pairOrder,6)||v.labels[0].join()!=='1,18,0')throw Error('failed full degree/open test '+JSON.stringify(v));
  output.push({p,E,b,c,sheets:v.ks,hBetween:v.srdeg,hWithin:v.DH,iWithin:v.DI,squarefreeAtUnit:v.labels[0],hExtraGCD:v.hSG,iExtraGCD:v.iSG});
 }
 const intFixtures=[
