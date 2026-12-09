@@ -74,3 +74,25 @@ for(let j=0;j<arr.length;j++){
 }
 verify(intervals>0&&imprimitive>0&&pairChecks>0,"degenerate ledger test");
 console.log(JSON.stringify({ordered,P,H,activeFractions:arr.length,intervals,maxSize,pairChecks,centerChecks,imprimitive}));
+
+// Bounded independent multipliers: for one fixed nonzero new wild digit, at
+// each p every k<P gives a unique old wild digit. This exhausts the tame lifts.
+const K0=12;let flexLifts=0,peakLower=0,rootChecks=0;
+for(let p=P;p<2*P;p++)if(prime(p)){
+ const count=new Uint16Array(p-1);let cap=0;
+ for(let k=1;k<=K0;k++){
+   cap+=gcd(k,p-1);const u=inv(k,p);
+   verify(k*u%p===1,"variable step erased own prime");
+   for(let l=0;l<p-1;l++){
+     count[k*l%(p-1)]++;flexLifts++;
+     const reduced=(p*(p-1))/gcd((p-1)*u+p*l,p*(p-1));
+     verify(reduced%p===0,"active underlying denominator lost its prime");
+     const d=(p-1)/gcd(k*l,p-1);
+     verify((k*d)%((p-1)/gcd(l,p-1))===0,"zero-wild order not among early roots");
+     rootChecks++;
+   }
+ }
+ verify(count[0]===cap&&Math.max(...count)===cap,"gcd sum is not the full tame bound");
+ peakLower=Math.max(peakLower,cap);
+}
+console.log(JSON.stringify({K0,flexLifts,peakLower,rootChecks}));
