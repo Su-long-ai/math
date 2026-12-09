@@ -165,6 +165,17 @@ function checkAuxiliaryCongruences(kept, c) {
       if (delta !== 0 && mod(delta, ell) === 0) explicit++;
     }
     assert.equal(squares(residues), squares(exact) + explicit);
+    for (const cutoff of [1, 2, 4]) {
+      const left = new Map();
+      let removed = 0;
+      for (const row of kept) {
+        const z = mod(label(row, c), ell);
+        if (residues.get(z) > cutoff) removed++;
+        else inc(left, z);
+      }
+      assert([...left.values()].every(v => v <= cutoff));
+      assert(cutoff * removed <= squares(residues));
+    }
     distinctResidueCollisions += explicit;
   }
   return distinctResidueCollisions;
