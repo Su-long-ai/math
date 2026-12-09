@@ -1,5 +1,8 @@
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
+**Current verified checkpoint, main theorem OPEN.** [The genuine native prime and entire true secondary packet can use one integer tame base; short native powers with a real fresh packet frozen](checkpoints/original-lag-wide-primitive-base-and-frozen-secondary-angular-windows.md) (19454dc5). Covers ordinary, mixed-singular and pole cases with distinct literal or explicitly uncrossed measured ports. If no secondary prime exceeds n^ν one can freeze the actual phases on a polynomial-size subproduct while the native angle equidistributes in shorter-than-P² ordinary time. The step still depends on the actual edge, and exclusively large fresh primes or joint signed correlation on the entire original bank are not settled.
+
+
 **Current verified checkpoint, main theorem OPEN.** [One actual mixed angle: fifth-power near-resonance price and short ordinary power windows](checkpoints/original-angular-near-resonance-and-radical-prime-price.md) (06f19bd6). On the original ordinary prime and octet, simultaneous geometric readings constrain a small signed numerator of the literal additive/Mellin phase. All rational rotations of denominators d≤S together cost at most L n⁵ S(1+J)(S+J) at numerator tolerance J, including all d divisible by three; every remaining physical relative angle is equidistributed along a specified polynomially shorter-than-period-bound window of ordinary powers. A fixed dictionary keeps every original prime. This is not a signed correlation estimate across different edges at one power; the unrestricted moment is still open.
 
 
