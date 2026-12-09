@@ -1,0 +1,19 @@
+name: Support four-exchange proper-coordinate certificate
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - experiments/support_four_exchange_proper_coordinate_obstruction.js
+      - .github/workflows/support-four-exchange-proper-coordinate.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node experiments/support_four_exchange_proper_coordinate_obstruction.js
