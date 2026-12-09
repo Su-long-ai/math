@@ -21,6 +21,7 @@ on:
       - experiments/check_original_native_exchange_mixed_curl.js
       - experiments/check_original_native_linear_quartet_words.js
       - experiments/check_original_three_weighted_spectral_chords.js
+      - experiments/check_original_nonpure_affine_score_shapes.js
       - .github/workflows/original-native-cotag.yml
   workflow_dispatch:
 
@@ -53,6 +54,7 @@ jobs:
 
           node experiments/check_original_native_linear_quartet_words.js
           node experiments/check_original_three_weighted_spectral_chords.js
+          node experiments/check_original_nonpure_affine_score_shapes.js
 
       - name: Read the immutable same-repository packet fixtures
         uses: actions/checkout@v4
@@ -85,3 +87,33 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Recompute five refolding checks including all pure signed words
         run: node refold-fixtures/experiments/support-native-four-octet-exchange-refolding-dichotomy.js
+
+      - name: Read the immutable scalar-four certificate
+        uses: actions/checkout@v4
+        with:
+          ref: 9cbcbf1eaf85053b2fb4e8c30b66cc977bca8240
+          path: scalar-four
+          persist-credentials: false
+          sparse-checkout: experiments/support-original-four-weighted-spectral-chords.js
+          sparse-checkout-cone-mode: false
+      - run: node scalar-four/experiments/support-original-four-weighted-spectral-chords.js
+
+      - name: Read the immutable adaptive-plane certificate
+        uses: actions/checkout@v4
+        with:
+          ref: c211a444f66d30ab7a2a1600b5a858005d4a245e
+          path: adaptive-plane
+          persist-credentials: false
+          sparse-checkout: experiments/check_original_source_adaptive_four_score_planes.js
+          sparse-checkout-cone-mode: false
+      - run: node adaptive-plane/experiments/check_original_source_adaptive_four_score_planes.js
+
+      - name: Read the immutable second-score certificate
+        uses: actions/checkout@v4
+        with:
+          ref: 93cc639b099cd71d42f818bcaf064610731e8a61
+          path: second-score
+          persist-credentials: false
+          sparse-checkout: experiments/support_reflected_native_two_literal_gap_words.py
+          sparse-checkout-cone-mode: false
+      - run: python3 second-score/experiments/support_reflected_native_two_literal_gap_words.py
