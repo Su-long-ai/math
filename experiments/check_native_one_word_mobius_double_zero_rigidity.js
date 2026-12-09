@@ -16,3 +16,18 @@ let maxF=0,points=0,nEq=0;for(let C=1;C<p;C++)for(let K=1;K<p;K++)for(let A=0;A<
  if(maxF>18)throw Error('Bezout bound');
  return {p,c,maxAnchor,maxZero,points,nEq,maxF};}
 const result=[];for(const p of [7,11,13,17,19])for(const c of [0,1,-1])result.push(run(p,c));if(typeof console!=='undefined')console.log(JSON.stringify(result));result;
+
+function fullTwoWords(p,c){
+const mod=x=>(x%p+p)%p,f=x=>mod(x**3+c*x),iv=Array.from({length:p},(_,x)=>{if(!x)return 0;let z=1;while(x*z%p!==1)z++;return z;});
+const rows=[];for(let A=0;A<p;A++)for(let Y=0;Y<p;Y++)for(let Z=0;Z<p;Z++)for(let V=0;V<p;V++)if(!mod(f(A)-f(Y)-f(Z)+f(V)))rows.push([A,Y,Z,V]);
+let checked=0,maxF=0;
+for(const [a,y,b,v]of rows){let B=mod(b-a),u=mod(v-y),j=mod(y-a),k=mod(v-b);
+if(!B||!u||!j||!k||!mod(B+u)||!mod(j+k))continue;let table=new Map;
+for(const [A,Y,Z,V]of rows){
+ let D=mod(Z-A),w=mod(V-Y),J=mod(Y-A),K=mod(V-Z),den=mod((D-B)*(w-u)),dn=mod((J-j)*(K-k));if(!den||!dn)continue;
+ let l=mod((B*u-D*w)*iv[den]),h=mod((j*k-J*K)*iv[dn]),m1=mod((1+l)*D-l*B),n1=mod(u*((1-l)*B+l*D)),m2=mod((1+h)*J-h*j),n2=mod(k*((1-h)*j+h*J));
+ if(!m1||!m2||mod(n1*iv[m1]-D)!==mod(n2*iv[m2]-J))throw Error('two-map identity');
+ const tag=l+','+h;table.set(tag,1+(table.get(tag)||0));checked++;
+}maxF=Math.max(maxF,0,...table.values());}
+return {p,c,checked,maxF};}
+const inter=[];for(const p of [7,11,13])for(const c of [0,1,-1])inter.push(fullTwoWords(p,c));if(typeof console!=='undefined')console.log(JSON.stringify(inter));inter;
