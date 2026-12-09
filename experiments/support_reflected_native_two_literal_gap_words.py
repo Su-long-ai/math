@@ -188,6 +188,48 @@ def surface_rank(q):
     return result
 
 
+
+def compatible_same_theta_q(Epar,Fpar,q):
+    E=reflected(E0(*Epar))
+    F=reflected(E0(*Fpar))
+    j,r=gaps(E)
+    k,s=gaps(F)
+    u,v,U,V=F
+    if upper(E)%q==upper(F)%q:
+        return False
+    if not j*r*(j-r)*(j+r)*k*s*(k-s)*(k+s)*(u+v)*(U+V)%q:
+        return False
+    q2=q*q
+    def lab(T):
+        H=H_literal(E,T,q2)
+        A,B=A_words(E,T)
+        if not A*B%q:
+            raise ValueError
+        return (H,A%q2,B%q2)
+    try:
+        base=lab(F)
+        vec=[]
+        for aa,bb in ((Fpar[0]+q,Fpar[1]), (Fpar[0],Fpar[1]+q)):
+            R=reflected(E0(aa,bb))
+            L=lab(R)
+            vec.append([(a-b)%q2//q for a,b in zip(L,base)])
+        x,y=vec
+        normal=[(x[1]*y[2]-x[2]*y[1])%q,(x[2]*y[0]-x[0]*y[2])%q,
+                (x[0]*y[1]-x[1]*y[0])%q]
+        du=pow(3*(u*u-v*v),-1,q)
+        dU=pow(3*(U*U-V*V),-1,q)
+        R=tuple(x+q*z for x,z in zip(F,[du,du,dU,dU]))
+        diff=(lab(R)[0]-base[0])%q2//q
+    except ValueError:
+        return False
+    return bool(all(normal) and diff)
+
+
+def theta(E):
+    return upper(E) + E[0]**3-E[2]**3
+
+
+
 if __name__=="__main__":
     print("PASS finite field Xi state cell bounds and Cayley determinant",finite())
     print("PASS actual 16-root C=2 fixture, at old common p*q and fixed reflection",fixture())
@@ -210,3 +252,18 @@ if __name__=="__main__":
     assert t and t%101==0 and t%43==0 and t%47!=0
     assert tau and tau%47==0
     print("PASS crossed second exact mark at same p stock", t, tau)
+
+    # Independent old pQ residues and genuine new theta residue imposed by CRT
+    # on the very same polynomial chart. No edge reuses a physical root.
+    rows_par=[(425679,47800),(608087,130346),(521278,52144),(412708,134737)]
+    U=[reflected(E0(a,b)) for a,b in rows_par]
+    GS=list(map(upper,U))
+    TS=list(map(theta,U))
+    roots=[x for T in U for x in T]
+    assert len({abs(x) for x in roots})==16
+    assert len(set(GS))==len(set(TS))==4
+    assert len({g%(101*43) for g in GS})==1
+    assert len({g%47 for g in GS})==4 and len({t%47 for t in TS})==1
+    for Epar,Fpar in permutations(rows_par,2):
+        assert compatible_same_theta_q(Epar,Fpar,47)
+    print("PASS a whole actual K4 with common p,Q native t and q47 second score, all 12 directions", [g%47 for g in GS], TS[0]%47)
