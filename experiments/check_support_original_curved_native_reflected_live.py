@@ -1,18 +1,22 @@
 """Exact co-N&D coefficients and literal small-native reflection identities."""
 import sympy as S
 j,k,a,b,L,K,g,C,m=S.symbols('j k a b L K g C m')
-B=lambda J,A: m*(J**2-3*A*J+3*A*A+K)-L*L*J*J/3-4*K/3
+B=lambda J,A,L: m/L*(J**2-3*A*J+3*A*A+K)-L*L*J*J/3-4*K/3
 ell=a-b
-U,V=B(j,a),B(k,b)
-W=L*L*(j-k)**2+4*ell*(ell-j+k)
+U,V=B(j,a,L),B(k,b,1/L)
+W=(L*j-k/L)**2+4*ell*(ell-j+k)
 T=S.expand((U+V-W)**2-4*U*V)
 F=j*(j*j-3*a*j+3*a*a+K)-g
 R=k*(k*k-3*b*k+3*b*b+K)-g
 T=S.Poly(S.rem(S.rem(T,F,j),R,k),j,k)
 c=lambda i,l:T.coeff_monomial(j**i*k**l)
-assert S.expand(c(2,2)+2*(-4*L**2+3*m)*(8*L**2+3*m)/9)==0
-assert S.expand(c(2,1).subs(m,4*L**2/3)+16*L**2*(L**2-1)*(a-b))==0
-assert S.expand((c(1,2)+c(2,1)).subs(m,-8*L**2/3)-16*L**4*(a+b))==0
+p22=9*L**3*m**2+6*(L**6+1)*m-32*L**3
+p21=-6*L**4*b*m+8*L**3*a+16*L**3*b-24*L*a-9*L*b*m**2+24*L*b+12*a*m-12*b*m
+assert S.factor(c(2,2)+2*p22/(9*L**3))==0
+assert S.factor(c(2,1)+2*p21/(3*L))==0
+n=S.symbols("n",nonzero=True)
+assert S.limit(p21.subs(m,n*L**3)/L,L,0)==24*(b-a)
+assert S.limit(p21.subs(m,n/L**3)*L**5,L,0)==-9*b*n*n
 
 a,b,y,v,A,B,Z,V=S.symbols("a b y v A B Z V")
 f=lambda x:x**3+K*x

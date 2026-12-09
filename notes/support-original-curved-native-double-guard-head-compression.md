@@ -1,6 +1,6 @@
 # Two real native word failures price a common head image on the full curved stock
 
-> **Correction (2026-12-09).** The matching of the mixed determinant uses **reciprocal** target ratio: $D=jk-rs=0$ gives $r/j=k/s$, not $r/j=s/k$. The root-in-image arguments are invariant under replacing the target profile ratio by its inverse; an explicit corrected version is being prepared. Do not import any uncorrected co-$N,D$ assertion from 01a77e39.
+> **Reciprocal-ratio correction.** The target slope is inverted in \(jk-rs=0\), and the corrected simultaneous numerator calculation uses \(s=k/\lambda\). This replaces the withdrawn equal-ratio calculation.
 
 **Scope.** On the [full curved/diffuse small-lag private-score source](https://github.com/Su-long-ai/math/blob/27b3141197c6b0559c2018cff315c3e3e5cb2318/notes/support-original-small-lag-private-scores-on-curved-and-diffuse-banks.md), the following exact pairs of literal bad residue guards are negligible, outside a power-small bank fraction, relative to the genuine marked mass \(T/q\):
 \[
@@ -19,7 +19,7 @@ All four pertinent pairs in (1), at true \(q\mid t\), are precisely equality of 
  (g,h,k),\quad(g,h,\varrho),\quad(g,k,\varrho),\quad(g,\Delta,\varrho).
 \tag{2}
 \]
-These are the original source/target fields with the known physical roles, not independent projections of substituted phases. All denominators in (2) are units after eight-score privacy. Exclude exact \(a=0\) or \(b=0\) if present (boundedly many heads and \(Ln^5\) absolute), and the already paid zero-score and improper cuts. In particular \(g,g-C\) and the raw physical gaps used below are nonzero on the live characteristic-zero row bank.
+In (2) the source ratio is literal \(r/j\), while on the target the coordinate to be matched to it is its **reciprocal** \(k_{\rm upper}/s\), not \(s/k_{\rm upper}\): \(D=jk_{\rm upper}-rs=0\) gives \((r/j)(s/k_{\rm upper})=1\). Write the intrinsic ratio of a target row as \(s/k_{\rm upper}\); every root-in-image proof applies to that ratio, and replacing it by its inverse leaves the exact image function field unchanged. These are the original source/target fields with the known physical roles, not independent projections of substituted phases. All denominators in (2) are units after eight-score privacy. Exclude exact \(a=0\) or \(b=0\) if present (boundedly many heads and \(Ln^5\) absolute), and the already paid zero-score and improper cuts. In particular \(g,g-C\) and the raw physical gaps used below are nonzero on the live characteristic-zero row bank.
 
 ## 1. Why a common image can have only boundedly many true heads
 
