@@ -181,6 +181,14 @@ const a0=live(E,F,p),a1=live(F,E,p);
 check(mod(a0.h+a1.h,p)===0&&a0.Hc===a1.Hc&&a1.sign===-a0.sign,'actual transpose is odd on relative sign at same p');
 const old0=port(E,F,Q),old1=port(F,E,Q);
 check(mod(old0[0]+old1[0],Q)===0&&leg((E[0]-E[1])*(E[2]-E[3])*old0[1],Q)===leg((F[0]-F[1])*(F[2]-F[3])*old1[1],Q),'actual quadratic old gauge is Hermitian');
+const sw=([a,y,A,Y])=>[y,a,Y,A];
+const ES=sw(E), FS=sw(F), as=live(ES,FS,p), os=port(ES,FS,Q);
+check(lev(ES)===-lev(E)&&g(ES)-g(FS)===-(g(E)-g(F)),'whole actual chord swap reverses C and t but not prime');
+check(as.h===a0.h&&mod(as.Hc+a0.Hc,p)===0&&mod(as.i+a0.i,p)===0&&as.sign===-a0.sign,'same physical p, old literal Hprime preserved and relative sign flips');
+check(os[0]===old0[0]&&mod(os[1]+old0[1],Q)===0,'same old additive channel and one fixed character times its input-independent chi(-1)');
+const ell=x=>[1,2,4,3].indexOf(x);
+check(mod(ell(os[1])-ell(old0[1]),Q-1)===ell(Q-1),'arbitrary fully active old Mellin exponent uses the same one global gauge scalar');
+check(f(a)-(g(E)-g(F))===f(ES[1])+(g(ES)-g(FS)),'identical exact source ghost under physical slot swap');
 const signs=[];
 for(const x of boards){
  check(x.rows[1].z===8*x.rows[0].z,'actual same rational cube class, not merely congruence');
