@@ -34,6 +34,9 @@ const det = ([[a,b,c],[d,e,f],[g,h,i]]) => a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);
   assert(w.every(d => d !== 0n));
   const pair = (i, j) => [-w[j], w[i], w[i]*q[j]-w[j]*q[i]];
   const pairs = [[0,1],[0,2],[1,2]];
+  const content = w.reduce(gcd,0n), primitive = w.map(x=>x/content);
+  assert.equal(primitive.reduce(gcd,0n),1n);
+  assert(pairs.every(([i,j])=>gcd(primitive[i],primitive[j])===1n));
   const [i, j] = pairs.find(([j,k]) => pair(j,k)[2] !== 0n);
   const [u,v,d] = pair(i,j);
   assert(u !== 0n && v !== 0n && d !== 0n);
@@ -55,6 +58,7 @@ const det = ([[a,b,c],[d,e,f],[g,h,i]]) => a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);
     assert.equal(selected,trueLine(p));
     if (selected) {
       assert.equal(u*p[i]+v*p[j],d);
+      assert(p.every((a,j)=>div(a-q[j],primitive[j])));
       onLine++;
     }
   }
@@ -127,4 +131,44 @@ const det = ([[a,b,c],[d,e,f],[g,h,i]]) => a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g);
   assert(g**3n>=2n*abs(k)*(abs(a)+abs(b))*M);
   assert(abs(P*g**3n-D)<=abs(k)*(abs(a)+abs(b))*M);
   console.log('PASS: nonzero nonpure mixed RHS, high common divisor and exact nearest-integer pure reduction');
+}
+
+{
+  const valuation = (a,p) => {
+    assert(a!==0n);
+    let e=0;
+    while (a%p===0n) {a/=p;e++;}
+    return e;
+  };
+  const disc = (b,k,D) => -4n*b**4n*k**3n-27n*b*b*D*D;
+  const covers = (p,k,b,c,D) => {
+    const d = disc(b,c,D), m = p**B(k);
+    let ex = Math.ceil(k/3), regular = false;
+    if (d!==0n) {
+      const v=valuation(d,p);
+      if (k>2*v) {ex=Math.max(ex,k-v);regular=v>0;}
+    }
+    const R=p**B(ex), seen = new Set();
+    for (let y=0n;y<m;y++) if ((b*f(y,c)-D)%m===0n) seen.add(y%R);
+    assert(seen.size<=3);
+    return {ex, regular, seen};
+  };
+  const deep = covers(5n,5,1n,-3n,73n);
+  assert(deep.regular && deep.ex===3 && deep.seen.size===3);
+  const singular = covers(5n,6,1n,0n,0n);
+  assert.equal(singular.ex,2); assert.equal(singular.seen.size,1);
+  for (const p of [2n,3n,5n,7n]) for (let e=1;e<=5;e++) {
+    for (const D of [0n,1n,2n,73n,112n]) covers(p,e,1n,29n,D);
+  }
+  const a=5n**5n,k=-3n,x0=17n,y0=15n,D=a*f(x0,k)+f(y0,k);
+  const gate=covers(5n,5,1n,k,D);
+  assert(gate.ex===5);
+  let trueSolutions=0;
+  for (const y of tail(1,100)) {
+    if (gate.seen.has(y%a)) for (const x of tail(1,100)) {
+      if (a*f(x,k)+f(y,k)===D) trueSolutions++;
+    }
+  }
+  assert(trueSolutions>0 && trueSolutions<=3);
+  console.log('PASS: prime-power cubic covering, discriminant-sharpened bad-prime lifts, primitive-direction moduli and a smooth nonpure gate');
 }
