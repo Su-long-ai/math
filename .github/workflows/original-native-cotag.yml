@@ -15,6 +15,7 @@ on:
       - experiments/original-five-root-gap-forecast.js
       - experiments/original-eighth-weighted-sparse-minor.js
       - experiments/original-paid-packages-and-two-dilates.js
+      - experiments/check_original_native_same_upper_chord_flowers.js
       - .github/workflows/original-native-cotag.yml
   workflow_dispatch:
 
@@ -40,18 +41,25 @@ jobs:
           node experiments/original-five-root-gap-forecast.js
           node experiments/original-eighth-weighted-sparse-minor.js
           node experiments/original-paid-packages-and-two-dilates.js
+          node experiments/check_original_native_same_upper_chord_flowers.js
 
       - name: Read the immutable same-repository packet fixtures
         uses: actions/checkout@v4
         with:
-          ref: 8c9ac02006ba3e355d28dce6b1dfdfe80b0f6202
+          ref: 3098e3ca4c30c36fc365b81b418350bc68810adb
           path: packet-fixtures
           persist-credentials: false
           sparse-checkout: |
             experiments/support-original-fresh-level-six-packets.js
             experiments/support-paired-literal-level-name-reuse-and-five-root-fan.js
+            experiments/support-original-six-weight-local-spectrum-and-overlaps.js
+            experiments/support-actual-two-slot-linear-banks.js
+            experiments/support-original-exact-potential-extremal-swaps.js
           sparse-checkout-cone-mode: false
-      - name: Recompute the six real CRT packets and the five-root name fan
+      - name: Recompute the actual peer packet, linear, potential and spectrum certificates
         run: |
           node packet-fixtures/experiments/support-original-fresh-level-six-packets.js
           node packet-fixtures/experiments/support-paired-literal-level-name-reuse-and-five-root-fan.js
+          node packet-fixtures/experiments/support-original-six-weight-local-spectrum-and-overlaps.js
+          node packet-fixtures/experiments/support-actual-two-slot-linear-banks.js
+          node packet-fixtures/experiments/support-original-exact-potential-extremal-swaps.js
