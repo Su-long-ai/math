@@ -123,6 +123,58 @@ There is a balanced deterministic choice of \(D=\lfloor n^\rho\rfloor\) matches 
 
 The resulting selected original octets have unit weight, and their signed whole-lag sum is **exactly \(D\) times** the signed surviving four-root sum, even at negative \(c_t\), because the upper marginal is constant in every true \((p,t)\) history. In particular at density-one native primes the selected signed octet sum is \(\gg D V^4/(L p\ell^2)\), with the same underlying two-chord above-self comparison multiplied by \(D\). No selection of partner or pruning criterion sees the sign of the full lag reading \(c_t\). This transport does not give dominance over the diagonal of the *untrimmed* eight-root ledger, and it is not an \(H'\) or \(I\) claim. It replaces the extra amplitude threshold only for this balanced selected population.
 
+## 4. Actual live \(H',I\) readings after one of three physical re-presentations
+
+This optional refinement keeps the full-band balanced substock of §3 and the old four original chord readings. It supplies a live \(H'\) and canonical \(I\) on **one genuine re-presentation of the same eight physical raw names**, not necessarily on the old four spectral chords. No assertion relates the sign of \(c_t\) to a finite-field phase.
+
+For a four-root \(t\)-tuple written \((x,y,z,w)\), its exact score lag is \(f(x)-f(y)-f(z)+f(w)\). Use three possible cuts of the two chord positions:
+\[
+ ((x,y),(z,w)),\qquad ((x,z),(y,w)),\qquad ((x,-w),(y,-z)).
+\]
+All retain exactly this \(t\) for a depressed odd cubic. The last is the signed **sum-cut** of those same raw names, with positive sums versus positive sums, not new palette roots. Each corresponding pair of upper/lower cuts remains an actual signed original equality at the very same \(p,t\). The auxiliary \(\ell\) still divides \(t\), but the new individual chords are not claimed to have the original input congruence or the old measured Fourier coefficients. At input, require signed raw and signed score isolation modulo \(p\); the usual \(O(n)\) actual spoiled prime names per true chord still holds by the genuine sums and differences of names or scores, and is paid against the positive contraction.
+
+### A finite joint product fibre on the true lag roster
+
+Write the three gap products as
+\[
+ P=(x-y)(z-w),\quad Q=(x-z)(y-w),\quad S=(x+w)(y+z)
+\]
+in \(\mathbb F_p\). For \(f=x^3+\kappa x\) (divide a fixed nonzero leading coefficient modulo \(p\) if needed), set
+\[
+ A=x+w,\ B=y+z,\ r=x-w,\ s=y-z,\ K=A-B,\ D=A+B,\ R=P+Q,\ H=Q-P.
+\]
+Then \(AB=S\), \(rs=H\), \(r^2+s^2=K^2+2R\), and \(D^2=K^2+4S\). The true condition \(p\mid t\) gives
+\[
+ K(5K^2+6S+6R+8\kappa)+3D(r^2-s^2)=0 .
+\]
+After squaring, \(u=K^2\) is a root of
+\[
+ u(5u+6S+6R+8\kappa)^2-9(u+4S)\big((u+2R)^2-4H^2\big)=0 .
+\]
+Its leading coefficient is \(16\), so an odd prime leaves at most three candidates for \(u\), without any assumptions on denominators or genericity. For each \(u\), \(K,D\) have at most two roots each, \(r^2,s^2\) are read in either order from their sum/product, and \(r,s\) have at most two signs each. Thus a fixed \((P,Q,S)\) names \(O(1)\) residue tuples, and signed raw isolation reads at most \(O(1)\) actual tuples. Consequently each tuple can forbid all other tuples with identical **all three** products for only a bounded price.
+
+### Prune the other chart-unit failures, keeping the same signed lower
+
+For each cut use the fixed unary row flags of the [verified sixteen-chart lemma aa770a7](https://github.com/Su-long-ai/math/blob/aa770a7634aa9d321a60c58e0c004fa6393f1d1c/notes/support-original-superlinear-unshifted-centered-mode.md), and the fixed canonical-\(I\) unary flags: \(C\), both nonzero chord scores and directed gaps, the gap sums/differences in the row, and the required cubic score-midpoint square difference. These are nonzero fixed polynomials in a free signed four-root row, and must be units at the actual prime. Among proper refolded true octets, each such failure costs \(Ln^5\) **pooled over native primes** before any signed weights:
+* Exact zero forces at most \(O(n^3)\) actual signed four-root rows by the elementary fixed-degree zero-set bound on a Cartesian grid. Each row has at most \(Ln^2\) possible targets at its true same level (choose one entire nonzero chord, read the other by the divisor bound). The genuine nonzero \(t\) has \(O(1)\) native prime names. The fixed row polynomial is evaluated on independent free row coordinates for this upper, not on a substituted lag family.
+* A nonzero true row flag is divisible at only \(O(1)\) native primes. At each such prime the exact \(C,U\bmod p\) target fibre is at most \(Ln\), by choosing the first target upper root, reading its signed score-isolated mate, and using the exact lower binary divisor fibre. There are at most \(O(n^4)\) actual source rows. The same count applies to flag failures on the target row by interchanging the roles.
+
+After the unary gates, the sixteen-chart lemma discards only \(O(1)\) failed targets per true complete source and prime, for each of the three cuts, regardless of the original support of \(c_t\). Its pooled additional count is \(Ln^4 J\). The lemma's \(H'\) and \(\mathcal A'\) liveness does not require the extra \(jk-rs\) canonical-\(I\) gate. Denote the union of these flagged proper edges over the three cuts by a set of size \(\mathcal B\le L n^{5+\beta}\). The signed recuts are invertible reorganizations of the same physical tuple pair, so the counts do not introduce additional copies or confuse different primes.
+
+A dense true lag roster can avoid these flags without knowing the sign of \(c_t\). In a cardinality dyad \(m\asymp K\), discard any lag class with more than \(m^2n^{-2u}\) flagged directed edges, where \(u>2b\). Their count is \(\ll L n^{2u}\mathcal B/K^2\). Cauchy with the same distinct-native-prime and Parseval bounds gives lost signed mass at most
+\[
+ L n^u\sqrt{\mathcal B/\mu}
+ \ll V^4 n^{u+(\beta-\delta)/2+o(1)}
+ =o(V^4/(L\ell^2))
+\]
+when \(\beta+2u+4b<\delta\), strictly. In the other classes delete from the roster every vertex with flagged incoming or outgoing degree exceeding \(mn^{-u}\). Each class loses \(O(mn^{-u})\) vertices. Across all native classes their lost signed mass is \(\ll L n^{-u}\sqrt{T/\mu}\), by Cauchy, since \(\sum_{p,t\ne0}m_{p,t}^2\le LT\). The latter identity bound is on actual eight-root tuples (contacts allowed in this upper) with true nonzero lag and \(O(1)\) native primes per lag. It is \(o(V^4/(L\ell^2))\) because \(u>2b\). The remaining roster sizes are still \((1-o(1))m\); all raw-degree and minimum-cardinality budgets of §3 continue up to constants. One may choose \(\lambda>0\) and \(b,u,\beta>0\) small enough for all these margins.
+
+Add each remaining flagged edge, and each bounded joint-product collision edge, to the initial forbidden graph in the Hall construction. The new static forbidden degrees are \(O(mn^{-u})+O(1)\) on **both** sides. Thus the same balanced/private matching argument works. For each selected edge, some cut has unequal gap products (otherwise it would be a removed joint-product collision). In that cut, written with directed gaps \(j,r\) in the first row and \(k,s\) in the second, the canonical identity
+\[
+ I=C(j-r)ks(k-s)(jk-rs)
+\]
+is a unit: the first four factors were explicitly gated and the last by the unequal cut product. At least one of the sixteen actual reflections makes \(H'\) live there, and those reflections preserve the directed gaps, true \(C,t\), and identity-\(I\) liveness. Each octet retains its same-band full-lag numerical reading and unit weight. This only says an admissible live presentation exists on each octet; it need not be the original spectral cut, nor one globally common orientation at every native prime. The Hall signed total is unchanged by registering its chosen live presentation.
+
 ## Verification boundary
 
 The finite regression measures the actual original sum on a symmetric discrete circle, selects one of its true amplitude bands and reads the exact integer frequencies from that single band. It checks the convolution contraction, native bin squares, exact diagonal and contact budgets, and a proper true octet with nonzero \(p\ell\)-marked lag. A separate true three-recut fixture checks the weighted square and the balanced Hall refolding at the full same-exact-lag roster; a finite calibration cannot demonstrate a power-excess hypothesis or an asymptotic native lower.
