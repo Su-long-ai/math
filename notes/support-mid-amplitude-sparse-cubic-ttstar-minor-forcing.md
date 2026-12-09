@@ -107,3 +107,52 @@ For every small fixed \(\epsilon_0>0\) one can take \(\sigma=2\epsilon_0,\rho=0\
 ### Why this is different from the quadratic saturation witness
 
 For the genuine quadratic example in [the companion note](support-mid-amplitude-cubic-rational-comb-fourth-saturation.md), all pairs of points from the specified high arcs at \(Q_2\asymp n^{1/2-2\eta}\) have differences within \(O(n^{-2})\) of a reduced rational of denominator \(q\le4Q_2^2\). The raw completion length of that example is \(n\), so they all lie in its degree-adapted major family \(|\theta|\le 1/(qn)\), \(q\ll n^{1-4\eta}\). In particular a cutoff relative to its actual raw height with any fixed \(\sigma<4\eta\) deletes the entire witnessed pair measure. This comparison only uses the measured high arcs, not a claim about every large value of the quadratic sum. The cubic conclusion (4) is therefore a restriction beyond thin exact binary chords alone. It is separate from the old two-center lag-necklace TT* in [2f62605c](https://github.com/Su-long-ai/math/commit/2f62605cded41d5b74809a8fe0b391814316d379), which is an arithmetic-level correlation before choosing a circle high set.
+
+
+## 3. An independent centered-square signal on the same actual high set
+
+There is also a genuine **above-self** statement for a different, unsigned two-point test. Put \(\nu=|\phi|=\mathbf1_\Omega/\mu\), set \(w_x=w(x/M)\), and subtract the complete, exact zero-score contribution
+\[
+ B_0=\sum_{P(x)=P(y)}w_xw_y=\int_{\mathbb T}|K_M(t)|^2dt\asymp_w M .
+\]
+This includes repeated scores at genuinely different raw roots. Positivity of the Fourier coefficients gives
+\[
+ \iint (|K_M(\alpha-\beta)|^2-B_0)\nu(\alpha)\nu(\beta)
+      \,d\alpha\,d\beta
+ =\sum_{P(x)\ne P(y)}w_xw_y
+      |\widehat\nu(P(x)-P(y))|^2.                                \tag{5}
+\]
+The physical chords \(x,y\in A\) form a sub-sum. Their coefficient sum (before Cauchy) is the real number
+\(\int |F|^2\nu-\#\{(x,y)\in A^2:P(x)=P(y)\}\ge V^2-3n\).
+There are at most \(n^2\) ordered chords. Cauchy gives from (5)
+\[
+ \iint (|K_M|^2-B_0)(\alpha-\beta)\nu(\alpha)\nu(\beta)
+ \,d\alpha\,d\beta\ \ge\ (V^2-3n)^2/n^2                         \tag{6}
+\]
+provided \(V^2\ge3n\). This is the needed true chord rank correlation: the lower is after deleting the complete zero-score floor, not the complete floor itself.
+
+The same Poisson proof can pay **the squared** major piece. From the uniform bound in §1 and \(\int_0^\tau (1+qM^2\theta)^2\theta^{-2/3}d\theta\ll M^{-2/3}q^{-1/3}U^{7/3}\), after counting numerators,
+\[
+ \int_{\mathfrak M(Q,U)} |K_M(t)|^2dt
+ \ll_{\varepsilon,P,w,N} M^{-2/3}U^{7/3}Q^{2/3+\varepsilon}
+                       +UQ(Q/M)^{2N}.                           \tag{7}
+\]
+Here the moment of the local factors is
+\(\sum_{q\le Q}q^{2/3}v(q)^2\ll_{\varepsilon,P}Q^{2/3+\varepsilon}\):
+with \(q=bcd^3\) as in §1 the summand is bounded by
+\(b^{2/3}4^{\omega(c)}c^{-1/3}\).
+Summing on \(c\) yields
+\(Q^{2/3+\varepsilon}\sum_b b^{-\varepsilon}\sum_d d^{-2-3\varepsilon}\), which is finite since \(b\) uses a fixed finite prime set. For the Poisson tail, its square is \(O(M^2(q/M)^{2N})\) and total width at that \(q\) is \(O(U/M^2)\).
+
+The centered kernel on the deleted major arcs is bounded **above** by \(|K_M|^2\), so subtracting its contribution cannot cost more than \(\mu^{-1}\) times (7). At \(M\asymp n^2,\ V\asymp n^{3/4+\eta},\ T\ge n^{5+\delta}\), the first such cost divided by \(\lambda^2\) is
+\[
+ n^{4\eta-\delta-4\sigma/3+14\rho/3+O(\varepsilon)}.
+\]
+Hence on the near-fourth-saturation band with fixed \(0\le\rho<2\sigma/7\) and \(\delta\) sufficiently close to \(4\eta\), both major costs are \(o(\lambda^2)\), taking \(N\) large. In particular
+\[
+ \iint_{\substack{\alpha-\beta\notin\mathfrak M(Q,U)\\
+             |K_M(\alpha-\beta)|^2\ge B_0+\lambda^2/4}}
+ (|K_M(\alpha-\beta)|^2-B_0)\nu(\alpha)\nu(\beta)
+                 \,d\alpha\,d\beta\ \ge(3/4-o(1))\lambda^2.       \tag{8}
+\]
+For the last cutoff, the complementary centered integrand is at most \(\lambda^2/4\), irrespective of its sign. In the Weyl complement from §2 this forces actual pair probability \(\gg \lambda^2 M^{-3/2-2\epsilon_0}\) above the *complete* square-root floor. No assertion is made that the pairs giving (4) and (8) coincide or that (8) is a signed lower for an original native phase. It identifies a second genuine non-major constraint that any successful arithmetic upper at this band must address.
