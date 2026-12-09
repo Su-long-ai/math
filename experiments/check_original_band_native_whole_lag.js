@@ -165,6 +165,30 @@ function binsOf(rows,p){
   const S=energy(measured);
   assert(S>0 && fourSigned+1e-8>=S*S/p);
   assert(fourDiag<=maxBinary*S+1e-8 && fourOverlap<=4*S+1e-8);
+  // Exact native lag hub budget: each fixed slot/head leaves a prescribed
+  // genuine signed ternary sum, with no new p multiplicity for nonzero t.
+  const roster=new Map();
+  for(const a of measured) for(const b of measured){
+    const t=a.d-b.d;
+    if(!t || mod(t,p)!==0 || new Set([a.x,a.y,b.x,b.y]).size!==4) continue;
+    if(!roster.has(t))roster.set(t,[]);
+    roster.get(t).push([a.x,a.y,b.x,b.y]);
+  }
+  const sg=[1,-1,-1,1];
+  const R3=sg.map((_,j)=>{
+    const ss=sg.filter((_,i)=>i!==j), T=new Map();
+    for(const x of roots) for(const y of roots) for(const z of roots)
+      inc(T,dot(ss,[f(x),f(y),f(z)]));
+    assert.equal(sum([...T.values()].map(sq)),T6);
+    return T;
+  });
+  for(const [t,L] of roster){
+    for(let j=0;j<4;j++) for(const root of roots){
+      const m=L.filter(row=>row[j]===root).length;
+      assert(m<=(R3[j].get(t-sg[j]*f(root))||0));
+    }
+  }
+
   console.log('PASS: same p, ell and ordinary band; four-root signed dyad identity and local overlap price');
 
   console.log('PASS: one original dominant band; p='+p+', ell='+ell+', whole integer lag='+nativeWitness+', same-band c_t='+cDirect.toFixed(8)+', proper ordered pairs='+pairs+'; contraction, bin square, diagonal and contact/T6');
@@ -216,4 +240,47 @@ function binsOf(rows,p){
   near(squared,sq(a[0])+sq(a[1])+2*a[0]*a[1]*cT);
   assert(squared+1e-10>=sq(dot(a,vals)));
   console.log('PASS: actual original p='+p+' three recuts, lag='+t+' and one real band '+id+'; weighted native square, measured c_t='+cT.toFixed(8));
+
+  // The same exact-lag roster can be seen from each of the three physical
+  // banks. Run an actual two-round bipartite matching, with every owner's
+  // previous lower roots and exact first score as vetoes.
+  const four=Array.from({length:3},(_,k)=>[
+    ...partition(stars[0])[k],...partition(stars[1])[k]
+  ]);
+  assert(four.every(row=>cd(row.slice(0,2))-cd(row.slice(2))===t));
+  assert.equal(new Set(four.flat()).size,12);
+  const used=four.map(()=>new Set()), usedScore=four.map(()=>new Set());
+  const first=four.map(row=>cd(row.slice(0,2)));
+  let transported=0;
+  for(let round=0;round<2;round++){
+    const allowed=(i,j)=>i!==j &&
+      four[i].every(x=>!four[j].includes(x)) &&
+      !four[j].some(x=>used[i].has(x)) &&
+      first[i]!==first[j] && !usedScore[i].has(first[j]);
+    const owner=Array(four.length).fill(-1);
+    function augment(i,seen){
+      for(let j=0;j<four.length;j++) if(allowed(i,j)&&!seen.has(j)){
+        seen.add(j);
+        if(owner[j]<0||augment(owner[j],seen)){owner[j]=i;return true;}
+      }
+      return false;
+    }
+    for(let i=0;i<four.length;i++) assert(augment(i,new Set()));
+    assert.equal(new Set(owner).size,four.length);
+    for(let j=0;j<four.length;j++){
+      const i=owner[j],U=four[i],W=four[j];
+      assert.equal(new Set([...U,...W]).size,8);
+      const C=cd(U.slice(0,2))-cd(W.slice(0,2));
+      assert(C!==0n);
+      assert.equal(C,cd(U.slice(2))-cd(W.slice(2)));
+      assert.equal(cd(U.slice(0,2))-cd(U.slice(2)),t);
+      for(const x of W){assert(!used[i].has(x));used[i].add(x);}
+      assert(!usedScore[i].has(first[j]));usedScore[i].add(first[j]);
+      transported+=cT;
+    }
+  }
+  assert(used.every(x=>x.size===8));
+  assert(usedScore.every(x=>x.size===2));
+  near(transported,2*four.length*cT);
+  console.log('PASS: same exact (p,t) Hall refolding, 3 real stars and 2 balanced private passes, 6 unchanged whole-lag scalar readings');
 }
