@@ -168,7 +168,7 @@ function binsOf(rows,p){
   // Exact native lag hub budget: each fixed slot/head leaves a prescribed
   // genuine signed ternary sum, with no new p multiplicity for nonzero t.
   const roster=new Map();
-  for(const a of measured) for(const b of measured){
+  for(const a of chord) for(const b of chord){
     const t=a.d-b.d;
     if(!t || mod(t,p)!==0 || new Set([a.x,a.y,b.x,b.y]).size!==4) continue;
     if(!roster.has(t))roster.set(t,[]);
@@ -182,6 +182,7 @@ function binsOf(rows,p){
     assert.equal(sum([...T.values()].map(sq)),T6);
     return T;
   });
+  assert(roster.size>0);
   for(const [t,L] of roster){
     for(let j=0;j<4;j++) for(const root of roots){
       const m=L.filter(row=>row[j]===root).length;
