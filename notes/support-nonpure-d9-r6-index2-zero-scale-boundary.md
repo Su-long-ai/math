@@ -115,25 +115,31 @@ At the omitted \(d=0\), the two lines meet at one already finite boundary shape.
 **Exact coefficient certificate for the two \(k=0\) lines:** [ffdade52](https://github.com/Su-long-ai/math/blob/ffdade5297c4b566e6cd8f614fa3aab07fe73d2b/experiments/check_support_d9_r6_index2_zero_k_exit.py).
 
 
-## 5. A necessary weighted collision at any polar exit
 
-Suppose a place over \(m=0\) instead has a pole in a normalized shape coefficient. Work over the geometric local field, permitting a finite ramified extension to choose a scale \(\Lambda\) attaining the largest weighted pole among \(h,c,b,p,q\) of respective weights \(1,2,3,2,3\). Replacing \(s\) by \(\Lambda s_1\) and scaling the raw polynomials by their leading degrees makes the new coefficients integral; \(r\) stays monic. The new \(d\) is \(d/\Lambda\), the scale terms are \(m_1=m/\Lambda,\ v_1=m_1^3\), and
-\(\delta_1=12d_1+h_1=1/\Lambda\). In particular
+## 5. A repeated leading sum root is necessary at any polar exit
+
+Suppose a place over \(m=0\) instead has a pole in a normalized shape coefficient. Work over its geometric local field, permitting a finite ramified extension to choose a scale \(\Lambda\) attaining the largest weighted pole among \(h,c,b,p,q\) of respective weights \(1,2,3,2,3\). Replacing \(s\) by \(\Lambda s_1\) and scaling the raw polynomials by their leading degrees makes the new coefficients integral; \(r\) stays monic. The new \(d\) is \(d/\Lambda\), the scale terms are \(m_1=m/\Lambda,\ v_1=m_1^3\), and \(\delta_1=12d_1+h_1=1/\Lambda\). These all reduce to zero. Suppress the subscripts 1 in what follows.
+
+At this weighted limit the odd-fibre and norm comparison of §1 (now with \(12d+h=0\)) gives \(\bar Z=-3\bar r(s-\bar d)\) and \(\bar b=\bar c=\bar k=\bar l=0\). Here are the cases: for squarefree \(\bar r\) with \(\bar d\) not a root, parity makes \(\bar Z+2\alpha=-3\bar r(s-\bar d)\), so all norm values would be \(-2\alpha\), forcing \(\alpha=0\). If \(\bar d\) is one root, the other two cannot both map to simple \(-2\alpha\) unless \(\alpha=0\), when the norm gives \(\bar r\mid\bar Z\). For repeated \(\bar r=(s-a)^2(s+2a)\), use the same squares as in §1: now \(w=a\) instead of \(a-1/24\), so again \(\bar Z+2\alpha=-3\bar r(s-\bar d)\); evaluating at \(a\) gives \(\alpha=0\). Monicity gives \(\bar Q_4=\bar r(s-\bar d)\).
+
+Put \(Z_1=c(s^2+2p/3)+bs\) and let \(e>0\) be its coefficient order. It is not identically zero on the retained generic \(c\ne0\) chart. The norm of \(X-Z_1\) on \(r=0\) shows \(\operatorname{ord}k\ge 2e\), \(\operatorname{ord}l\ge3e\), and \(r\mid Z_1^3+kZ_1-l\). Take a lift \(s_0\) of any reduced \(r\)-root other than \(\bar d\) and work in the local power-series ring in \(s-s_0\) over the coefficient valuation ring. \(s-d\) is a unit there. Write \(S=s-d+\delta/12\) and use
 \[
-       \operatorname{ord}(m_1)>\operatorname{ord}(\delta_1)>0.
+ A=\sqrt{\frac{S^3-v/108}{s-d}},\qquad B=-\frac{S^2}{2A(s-d)} .
 \]
-Use the same original polynomial relation and norm after this rescaling (subscripts 1 suppressed below). Then the reduction of \(r(s-d)\) **cannot be squarefree**.
-
-Indeed suppose the reduction \(\bar r\) is squarefree with \(\bar r(\bar d)\ne0\). In the leading \(v=m=\delta=0\) equations the odd-root argument still forces a double cubic root, and the now-squarefree quartic \(\bar r(s-\bar d)\) forces \(\bar Z+2\alpha=-3\bar r(s-\bar d)\). Evaluating the actual norm on the three distinct roots of \(\bar r\) makes all three values \(-2\alpha\); thus \(\alpha=0\) and \(\bar c=\bar b=\bar k=\bar l=0\).
-
-Set \(D=r(s-d)\) and \(E=Z+3D=-\delta r/4+c(s^2+2p/3)+bs\). Let \(e=\operatorname{ord}E>0\), the minimum among \(\operatorname{ord}\delta,\operatorname{ord}c,\operatorname{ord}b\) by their distinct leading degrees. The norm gives \(\operatorname{ord}k\ge2e,\operatorname{ord}l\ge3e\); the genuine \(v r^3/4,mkr\) corrections have order \(>3e\). The coefficient identity is
+The square root exists locally by Hensel and is chosen to reduce to \(s-\bar d\); \(B\) reduces to \(-1/2\). The actual \(Z=-3r S+Z_1\) identity reads
 \[
-          Z^3+kZ-l+v r^3/4+mkr=-27D Q_4^2.
+ Q_4^2=(rA+BZ_1)^2+
+ \left(\frac{S}{3(s-d)}-B^2\right)Z_1^2+\frac{kS}{9(s-d)}
+ -\frac{Z_1^3+kZ_1-l}{27r(s-d)}-\frac{mk}{27(s-d)} .
 \]
-Since \(\bar Q_4=\bar D\) by monicity, comparison first at linear order gives \(Q_4=D-E/2+F\) with \(\operatorname{ord}F\ge2e\). At order \(2e\) the identity gives, after dividing out the known \(\bar D\),
+The last two terms are of coefficient order \(>2e\): division by monic \(r\) in the first preserves its order, and the second uses \(\operatorname{ord}(m)>0\). Thus \(Q_4-rA-BZ_1\) has coefficient order at least \(2e\), since \(Q_4+rA+BZ_1\) has nonzero reduction \(2\bar r(s-\bar d)\). Comparing the coefficient at order \(2e\) now gives, **locally at every reduced \(r\)-root away from \(d\)**,
 \[
-        \bar D\ \bigm|\ (9/4) E_e^2+3k_{2e},
+                    \bar r\mid Z_{1,e}^2/12+k_{2e}/9 .          \tag{5}
 \]
-where the subscripts denote leading scaled residue coefficients at the indicated order, allowing \(k_{2e}=0\). At the three roots of \(\bar r\) all squares \(E_e^2\) are equal, and their signed sum of the three \(E_e\) values is zero by the trace-zero \(b,c\) basis. In characteristic zero, three numbers with equal squares and sum zero all vanish. Thus \(k_{2e}=0\), and \(E_e\) vanishes at these three roots and at the distinct fourth root \(\bar d\). But \(E_e\) has degree at most three and is nonzero by definition, a contradiction.
+The residues here include multiplicity at a repeated root; \(k_{2e}\) may be zero.
 
-Consequently every still-unclassified pole above \(m=0\) requires a repeated leading \(r\)-root or a genuine collision of a leading \(r\)-root with \(d\). This is a necessary weighted condition, not yet a classification of such polar exits or a proof of positive genus.
+If \(\bar r\) were squarefree, at least two of its three roots are away from \(\bar d\). Put \(z_1,z_2,z_3\) for the respective values of \(Z_{1,e}\); the trace identity gives \(\sum z_i=0\) and \(k_{2e}=-\sum z_i^2/2\). By (5) two squares equal \(-4k_{2e}/3\). If their values are equal, the third is their negative double and substitution gives all zero; if the two values are opposite, the third is zero and the same conclusion holds. Three distinct zeros are impossible for the nonzero quadratic-or-linear leading \(Z_{1,e}\). Thus **\(\bar r\) must have a repeated root**, even when \(\bar d\) happens to equal a simple root.
+
+This also constrains the first nonzero relative \(b,c\)-jet. If \(\bar r=(s-a)^2(s+2a)\) with \(a\ne0\) and \(\bar d\ne a\), the repeated root is away from \(d\); its value \(z_a\) and the simple value satisfy \(z_{-2a}=-2z_a,\ k_{2e}=-3z_a^2\). Equation (5) forces \(z_a^2=4z_a^2\), so both vanish. Hence \(Z_{1,e}\) is proportional to \((s-a)(s+2a)\) and the leading \(b,c\) obey \(b_e=a c_e\). If \(\bar r=s^3\), then \(\bar d\ne0\) (else all leading weighted variables would vanish); (5) at zero forces \(s^2\mid Z_{1,e}\), giving \(b_e=0\). The remaining double-root collision \(\bar d=a\) gives no such vanishing from the simple other root.
+
+These are necessary weighted conditions, not yet a full classification of polar exits or a proof of positive genus.
