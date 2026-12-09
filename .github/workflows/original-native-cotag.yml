@@ -16,6 +16,7 @@ on:
       - experiments/original-eighth-weighted-sparse-minor.js
       - experiments/original-paid-packages-and-two-dilates.js
       - experiments/check_original_native_same_upper_chord_flowers.js
+      - experiments/check_original_native_28_pair_recursive_core.js
       - .github/workflows/original-native-cotag.yml
   workflow_dispatch:
 
@@ -42,11 +43,12 @@ jobs:
           node experiments/original-eighth-weighted-sparse-minor.js
           node experiments/original-paid-packages-and-two-dilates.js
           node experiments/check_original_native_same_upper_chord_flowers.js
+          node experiments/check_original_native_28_pair_recursive_core.js
 
       - name: Read the immutable same-repository packet fixtures
         uses: actions/checkout@v4
         with:
-          ref: 4a4c33449cff9d9985f1386ca464d807cf58b200
+          ref: 43e3497f3246203b212f41cddeb36a70ca9a485b
           path: packet-fixtures
           persist-credentials: false
           sparse-checkout: |
