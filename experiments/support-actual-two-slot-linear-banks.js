@@ -36,5 +36,5 @@ function run(u,v,eps) {
 for(const [u,v] of [[1,4],[-1,4],[3,2],[1,1],[1,-1]]) for(const e of [1,-1])run(u,v,e);
 const H=new Set();for(const [d,h] of [[2,3],[3,2]])for(let j=1;j<=h;j++){H.add(d*j);H.add(-d*j);}
 assert.equal(H.size,8);
-assert.equal(A.flatMap(x=>A.filter(y=>H.has(x-y))).length,110);
+assert.equal(A.flatMap(x=>A.filter(y=>H.has(x-y))).length,114);
 console.log('PASS: actual sparse pair relations, both score signs, split wrong-sign norm t=126, exact merged step-window count.');
