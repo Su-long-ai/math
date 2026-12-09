@@ -60,3 +60,37 @@ const DATA={"flat":{"E":[[50,1,2,6],[57,11,15,17],[50,11,15,17],[57,1,2,6]],"F":
   check(ct===1820,"complete recut census");
   console.log("PASS: exact primitive signed support and no balanced 8-root recut; p=131, alternate="+u+", proper subsets=65534");
 }
+;
+function fromOneRealSource(F, slot, root){
+  const out=[], side=slot<2?0:2, other=side===0?2:0, left=(slot%2===0);
+  for(const mate of A){
+    if(mate===root)continue;
+    const pair=left?[root,mate]:[mate,root], q=S(pair[0],pair[1]);
+    if(mod(q-scalar(F,side)))continue;
+    const restScore=side===0?q-row(F):q+row(F);
+    for(const a of A)for(const b of A)if(a!==b&&S(a,b)===restScore){
+      const E=side===0?[...pair,a,b]:[a,b,...pair];
+      if(new Set([...E,...F]).size===8)out.push(E);
+    }
+  }
+  return out;
+}
+{
+ const {E,F}=DATA.nonf, sign=-1, delta=row(F[0])-row(F[2]);
+ const possible=A.flatMap(x=>A.filter(y=>sign*S(x,y)===delta).map(y=>[x,y]));
+ check(possible.length===1&&possible[0][0]===E[0][1]&&possible[0][1]===E[2][1],"nonflat single-slot pair from exact levels only");
+ for(let i=0;i<4;i++){
+   const q=fromOneRealSource(F[i],1,E[i][1]);
+   check(q.length===1&&q[0].join()===E[i].join(),"all nonflat genuine source rows from target alone");
+ }
+}
+{
+ const data={"p":131,"E":[[27,40,18,8],[34,48,2,56],[27,48,2,8],[34,40,18,56]],"F":[[60,36,61,20],[30,35,44,59],[9,24,43,13],[29,21,22,52]],"C":[-49637,104320,-90405,145088],"u":151436},{E,F,u}=data;assertNative(E,F,u);
+ const q=fromOneRealSource(F[0],0,E[0][0]);
+ check(q.length===1&&q[0].join()===E[0].join(),"2|2 early one-root decoder");
+ const R=fromOneRealSource(F[2],0,q[0][0]),S4=fromOneRealSource(F[3],1,q[0][1]);
+ check(R.length===1&&S4.length===1&&R[0].join()===E[2].join()&&S4[0].join()===E[3].join(),"2|2 two mixed rows retain initial raw anchors");
+ const last=[S4[0][0],R[0][1],R[0][2],S4[0][3]];
+ check(last.join()===E[1].join(),"remaining 2|2 source reconstructed exactly");
+ console.log("PASS: true nonflat 1|3 inverse and 2|2 one-root inverse, common totals "+DATA.nonf.u+" and "+u);
+}
