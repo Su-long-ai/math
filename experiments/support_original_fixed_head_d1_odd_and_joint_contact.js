@@ -50,3 +50,23 @@ for(let v=0;v<p;v++)for(let V=0;V<p;V++){
 }
 ck(B0!==B2&&sample>0&&intersections<=5,'private fibre lives and two contact cuts have total degree five');
 console.log(JSON.stringify({C,physicalRows:[...R.values()].reduce((s,v)=>s+v.length,0),groups,rawAll,diag,cross,squares,aux:p,lag:[t(E),t(Ep)],B0,B2,sample,intersections}));
+
+const jetRows=[
+ {E:[11,13,2,10],F:[37,25,47,41],native:131,wantR:26676},
+ {E:[10,2,13,11],F:[41,47,25,37],native:131,wantR:0}];
+let jet=[];
+for(let {E,F,native,wantR} of jetRows){
+ const [a,y,A,Z]=E,[b,v,B,V]=F,q=19;
+ const lev=score(E);ck(lev===126&&lev===score(F)&&new Set(E.concat(F)).size===8,'true nonzero same C and distinct roots');
+ const o=literal(E,F),lag=f(a)-f(b)-f(y)+f(v),l=a-A,m=y-Z,B0=b-l;
+ ck(mod(lag,native)===0&&mod(lag,native*native)!==0&&Object.values(o).every(x=>mod(x,native)!==0),'true native depth-one proper word');
+ ck(q*q>4*Math.max(...E,...F)&&o.d1%q===0&&o.d2%q===0&&o.d1%(q*q)!==0&&o.d2%(q*q)!==0&&o.N%(q*q)===0,'extreme q depth (1,1) and squared determinant');
+ ck([o.g,o.D,o.k,o.s,o.ks,o.jr].every(x=>mod(x,q)!==0),'parity loss genuinely comes from determinant cancellation');
+ const u=o.d1/q,h=o.d2/q,ell=a-b,e=y-v,E0=-ell*h;
+ const res=(f(b)-f(B0)-lev-(f(y)-f(y-m)))*u*u+3*m*(2*y-m)*E0*u-3*m*E0*E0;
+ ck(res===wantR&&res%q===0,'actual ordinary or exceptional homogenized resultant');
+ let z=(ell*h+u*e)/q;
+ ck(Number.isInteger(z)&&u*(y-v)===q*z+E0,'actual affine root formula');
+ jet.push({E,F,lev,lag,native,q,u,h,det:o.N,res,z});
+}
+console.log(JSON.stringify(jet));
