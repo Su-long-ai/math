@@ -101,3 +101,26 @@ Indeed compare \(\mu\) to Lebesgue on the first coordinate times \(\mu_{\rm ghos
 No ghost jointly uniform statement is needed or implied for vectors with \(d=0\) and block weights at least \(3+3\). The conditional law (6) also does not force an empirical above-self signed lower at any **one** ordinary power across different original edges. It is compatible with an old weighted signal being concentrated at a principal clock, and does not allow freezing a clock-dependent edge mask before applying an unrelated upper.
 
 [Physical exact regression](../experiments/check_original_hidden_lower_ghost_laurent_clock.js) checks 36 Laurent coefficient identities, 2,430 coupled signed numerator evaluations on physical pure/nonpure integer records, and 900 finite-field fixed-H twisted systems on six residue sheets. It is an independent finite check of the formulas, not an asymptotic or global theorem.
+
+## 5. A clock-dependent ghost gate is genuinely unary on the two physical shores
+
+The conditional spread above is compatible with a real ghost-sector selection at the **same** ordinary clock used in a native upper. This compatibility does not hold for clipping the canonical angle. Work within a single originally selected native \(p\) and the actual fixed-\(C,G\bmod Qp\) graph of the [short finite clock estimate](https://github.com/Su-long-ai/math/blob/d0ab276d56fbbe0334c51c90f30d2d4cd75edadd/notes/support-actual-native-shifted-curl-short-clock.md); retain its own \(R,W\), outer weights, unary filters, normalization and arbitrary already fixed edge coefficients. Where applicable, let each edge have its actual already assigned \(k_e \le K_0\) and \(v_0(e)\) freezing its true secondary packet, as in that note. At each edge use the clock-dependent roles
+\[
+          (v_0(e)+k_ev)A_0(e), \qquad v\,\mathbf L(e),
+\]
+not \(k_ev\,\mathbf L(e)\). The same conditional comparison (6) is valid outside
+\[
+                L n^5 K_0 B^9(1+J)(1+BK_0+J)
+\]
+original exceptional records for these two simultaneous roles, within the usual excess margin. Indeed in a mixed Fourier harmonic replace \(d\) by \(d k_e\), which is one of \(O(BK_0)\) signed nonzero integers, with unchanged eight ghost exponent cutoffs. Require \(BK_0<P\). The starting angle \(v_0(e)A_0(e)\) produces only a Fourier unit scalar. The zero-\(d\) cancellation and the one-coordinate ghost marginals are unchanged.
+
+At an actual fixed \(p\) and base \(g\) part, \(N_u\equiv f(u)\pmod p\) on each physically occurring slot. Consequently for a coordinate rectangle \(\mathcal B\) in these ghost tames, its indicator \(1_{\mathcal B}(v\mathbf L(e))\) is the product of two bounded **unary** masks on the actual physical shores. This remains so at any selected \(v\). When base and step vary per edge, make the same fixed \((k,g)\) partition for analysis as in the cited short-clock upper; each indicator factors in that part, and the original \(\ell^4\) bound by Minkowski across parts remains valid. An angle gate on the canonical first coordinate does not factor in this way and cannot be fed back to that upper.
+
+For a concrete same-weight comparison, assume on this exact stock one previously fixed old source gauge and old phase gives frozen coefficients \(b_e\), with \(|b_e|\) bounded by the true positive weights, and \(\operatorname{Re}\sum_e b_e\gg W/(LQ)\). Pick a prescribed fixed positive-volume **4+2** ghost-sector box \(\mathcal B\), with all unselected coordinate arcs the whole circle. At the genuine short clock its joint ghost-only marginal is Haar by the earlier 4+2 result. Summing that single-edge law with the old coefficients frozen gives
+\[
+  \mathbf E_v\,\operatorname{Re}\sum_e b_e\,1_{\mathcal B}(v\mathbf L(e))
+     =|\mathcal B|\operatorname{Re}\sum_e b_e+O(\epsilon W).
+\]
+Choose the available exponents with \(\epsilon\ll |\mathcal B|/(LQ)\). Since the absolute quantity is bounded by \(W\), at least \( |\mathcal B|/(LQ)\) of the integer times have the old ghost-sector lower \(\gg |\mathcal B|W/(LQ)\) on the same actual weighted edges. Intersect with the short-clock upper for the canonical shifted phase **with this unary gate** by Markov: at a fixed positive-volume box it suffices that \(K_0^3(1+P^2/H)Q^5/R\) is power-small. The extra \(Q\) in the fifth exponent is the actual selection probability cost, not a new averaging independence.
+
+If desired, the chosen time may drop negligible edges at which the new wild index is zero or the new tame index has order \(\le p n^{-\gamma}\). For each edge the wild failure fraction is \(O(1/p+1/H)\) since \(p\nmid k_e\), and the tame failure fraction is \(L K_0 n^{-\gamma}+O(p/H)\) by the divisor count for elements of each order and the multiplication kernel modulo \(p-1\). Averaging the *positive lost mass* and Markov with the same success probability controls the change in both quantities by triangle inequality; for example \(K_0Q^2n^{-\gamma}\) should be power-small, along with the corresponding \(Q^2(1/P+P/H)\) terms. No orthogonality theorem is reused after a correlated edge deletion. This is a real simultaneous old lower and new nonprincipal separated upper; the old lower above still **does not multiply by the new oscillator**, so comparison is not a contradiction or a scalar proof.
