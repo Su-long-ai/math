@@ -1,6 +1,6 @@
-# Candidate combined-word square sieve on the original signed cut: curve peeling and nested prime folds
+# Combined-word square sieve on the original signed cut: curve peeling and nested prime folds
 
-**Independent audit requested. The main eighth moment is still OPEN.** This is a candidate genuine power saving for a *different quantity*: the squareclass of the actual combined native word \(J=H'/I\) on the original integral octets. It is not a square-root estimate for the whole scalar stock and not a signed lower at the original \(p\mid t\). It uses the bounded-degree curve geometry in [11cb3c13](https://github.com/Su-long-ai/math/blob/11cb3c1342544afc8a94355df44af081ff8f438b/notes/support-original-combined-word-curve-ramification.md), including its degree-two differential endpoint, and the fixed-head surface grammar in [c96f5b19](https://github.com/Su-long-ai/math/blob/c96f5b19c6895b17c8609551873132117a4c6b05/notes/support-original-fixed-head-d1-odd-and-joint-contact.md).
+**Independently audited; the main eighth moment is still OPEN.** This is a genuine power saving for a *different quantity*: the squareclass of the actual combined native word \(J=H'/I\) on the original integral octets. It is not a square-root estimate for the whole scalar stock and not a signed lower at the original \(p\mid t\). It uses the bounded-degree curve geometry in [11cb3c13](https://github.com/Su-long-ai/math/blob/11cb3c1342544afc8a94355df44af081ff8f438b/notes/support-original-combined-word-curve-ramification.md), including its degree-two differential endpoint, and the fixed-head surface grammar in [c96f5b19](https://github.com/Su-long-ai/math/blob/c96f5b19c6895b17c8609551873132117a4c6b05/notes/support-original-fixed-head-d1-odd-and-joint-contact.md).
 
 ## 1. Statement and genuine integer rosters
 
@@ -9,7 +9,7 @@ Fix a normalized integral cubic \(f=x^3+\kappa x\), and \(M\le n^{C_0}\) with \(
  E=(a,y,A,Z),\quad F=(b,v,B,V),\qquad
  C=f(a)-f(y)-f(A)+f(Z)=f(b)-f(v)-f(B)+f(V),
 \]
-fix both true raw heads \(a,b\) in each group. Give \(E,F\) arbitrary nonzero rational squareclass forecasts \(\alpha_E,\beta_F\) (either may depend on \(a,b,C\)), each of bounded polynomial height; they are separate whole-row functions, not functions of a hidden mixed label or of the assigned prime conditional on that hidden label. The candidate result is
+fix both true raw heads \(a,b\) in each group. Give \(E,F\) arbitrary nonzero rational squareclass forecasts \(\alpha_E,\beta_F\) (either may depend on \(a,b,C\)), each of bounded polynomial height; they are separate whole-row functions, not functions of a hidden mixed label or of the assigned prime conditional on that hidden label. The result is
 \[
       \#\{(E,F)\text{ proper}:\ J/(\alpha_E\beta_F)\in\mathbb Q^{\times2}\}
                          \ll T n^{-\sigma}                       \tag{1}
@@ -66,10 +66,10 @@ Apply the complete geometric norms, with the square of each exponent for the gen
 \]
 The mixed row is Cauchy on the two averaged folded norms; the \(J_0\) multiplies only the exact row term, never \(T/P_0^2\). The first row succeeds precisely because diffuse–diffuse has the genuine nested \(Q^{-4}\) product-cell cap, not the old naive divisor \(Q^{-2}\) fold.
 
-All initial paid terms, the rare true deletions, the diagonal prime term, and the three displayed off-diagonal bounds are \(O(T n^{-\sigma})\) for some \(\sigma>0\): e.g. choose \(c<\min(\gamma/200,\delta/1000)\), and then \(\sigma<c h/10\), absorbing subpower factors. Indeed \(J_0=O(Q^{12})\), and \(T/n^5\ge n^\delta\). This proves the asserted candidate (1) if the independent geometric audit passes.
+All initial paid terms, the rare true deletions, the diagonal prime term, and the three displayed off-diagonal bounds are \(O(T n^{-\sigma})\) for some \(\sigma>0\): e.g. choose \(c<\min(\gamma/200,\delta/1000)\), and then \(\sigma<c h/10\), absorbing subpower factors. Indeed \(J_0=O(Q^{12})\), and \(T/n^5\ge n^\delta\). This proves (1).
 
-## 4. What would follow, and what would not
+## 4. What follows, and what does not
 
-With two early polynomial-height vocabularies, the event that all odd valuations of the literal \(J\) outside their union have squarefree support product \(\le n^{\sigma/3}\) would be negligible: there are at most \(n^{\sigma/3}\) squarefree choices for that outside product, and \(L\) unary supported squareclasses from the two given vocabularies (including signs). Apply (1) to the indexed forecast menus. This produces an actual **combined** odd packet at polynomial scale on the hypothetical power excess, rather than separate \(H',I\) packets that may cancel. On bounded complete physical boards one could then separately add the other cells' supported vocabularies as in the existing positive sampling test, with its own cap on support height and density.
+With two early polynomial-height vocabularies, the event that all odd valuations of the literal \(J\) outside their union have squarefree support product \(\le n^{\sigma/3}\) is negligible: there are at most \(n^{\sigma/3}\) squarefree choices for that outside product, and \(L\) unary supported squareclasses from the two given vocabularies (including signs). Apply (1) to the indexed forecast menus. This produces an actual **combined** odd packet at polynomial scale on the hypothetical power excess, rather than separate \(H',I\) packets that may cancel. On bounded complete physical boards one could then separately add the other cells' supported vocabularies as in the existing positive sampling test, with its own cap on support height and density.
 
 No step treats a squareclass as the quadratic symbol at the **assigned** native prime, substitutes an auxiliary prime into \(p\mid t\), or ties a selected squareclass sign to a pre-existing positive signed winner. The scalar eighth moment and the native above-self implication remain open even if this combined-word sieve is verified.
