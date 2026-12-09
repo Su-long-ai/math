@@ -75,6 +75,42 @@ The projection translates the **same single angle** by \(j/\ell\) in all factors
 
 A sharp unshifted transfer or a contradiction using solely the periodized tests remains missing, as does the unrestricted scalar theorem.
 
+## 5. A direct unshifted above-self observable on the original pair law
+
+There is a further choice at the same auxiliary-prime averaging step. Require also
+\[
+ N_\ell=\#\{(a,b)\in A^2:a\ne b,\ \ell\mid f(a)-f(b)\}\ll L n^2/\ell .
+\]
+A nonzero true score difference has \(O(1)\) candidate prime divisors, so its averaged incidence is \(O(L/Q)\). Markov with a divergent subpower factor leaves \(1-o(1)\) of candidate auxiliary primes. The earlier octet-deletion estimate also leaves \(1-o(1)\) of prime candidates, hence the same actual \(\ell\) can satisfy both conclusions.
+
+Use the actual same-residue chord polynomial
+\[
+ B_\ell(\theta)=\sum_{r\bmod\ell}\left|\sum_{a:\,f(a)\equiv r\,(\ell)}e(f(a)\theta)\right|^2
+ =\mathcal P_\ell(|F|^2)(\theta)\ge0.
+\]
+This is itself \(1/\ell\)-periodic; it is not the unknown frame test. Its mass is \(n\), its nonconstant Fourier coefficients are \(r(d)1_{\ell\mid d}\), and \(B_\ell(0)=n+N_\ell\). Without shifting or rebinding \(\nu\), §4 gives
+\[
+ \int\nu(B_\ell-n)=\int w_\ell(|F|^2-n)\gg T/(\ell T_6).
+\]
+Let \(K=\nu*\widetilde\nu\), so \(K\,d\theta\) is the **original** law of \(\alpha-\beta\) for independent \(\alpha,\beta\sim\nu\,d\theta\). Its Fourier coefficients are \(|\widehat\nu(d)|^2\), and the original same-residue off-self statistic satisfies
+\[
+ \mathcal A_\ell:=\int K(B_\ell-n)
+ =\sum_{d\ne0,\,\ell\mid d}r(d)|\widehat\nu(d)|^2
+ \gg\frac{T^2}{\ell^2 T_6^2 N_\ell}
+ \gg\frac{T}{L\ell n^4}\gg n .
+\]
+The first lower inequality is weighted Cauchy applied to the preceding first moment. Thus the chosen periodic experiment does produce a concrete large test on the unchanged original \(\nu\times\nu\) law, although it is an old-angle chord statistic rather than a correlation with a fresh p-specific mode.
+
+One can still discard late periodic major-arc masks at the same threshold as for the original unrestricted chord statistic. For any \(q\)-periodic indicators (period \(1/q\)) of masses \(w_q\), one per distinct \(q\le n^{O(1)}\), with \(W=\sum w_q\le1/4\) and \(\Delta=\max_q w_q\), put \(J_\ell=B_\ell K\ge0\). For a nonzero Fourier mode of \(J_\ell\), only the divisor choices \(q\mid d\) survive and each contributes at most \(\Delta\). All coefficients of \(J_\ell\) are nonnegative, so
+\[
+ \sum_q\int m_qJ_\ell
+ \le W(n+\mathcal A_\ell)+L\Delta B_\ell(0)K(0),\qquad
+ B_\ell(0)K(0)\ll L n^{10}/(\ell T).
+\]
+Here \(K(0)=T_{16}/T^2\le n^8/T\) follows from \(|F|\le n\). Thus if \(\Delta\ll n^{-\epsilon_1}T^2/(L n^{14})\) with a fixed margin \(\epsilon_1>0\), the last error is \(o(\mathcal A_\ell)\). A strict minor set (outside the entire union) retains a fixed fraction of the \(J_\ell\) integral. In particular it contains actual differences \(\alpha-\beta\) of the original law with \(B_\ell(\alpha-\beta)>n+c\mathcal A_\ell\) for an absolute \(c>0\). The same integral upper bound holds for masks \(0\le m_q\le1\), but then the conclusion is about leftover weight \(1-\min(1,\sum m_q)\), not the complement of supports.
+
+For an unshifted **condition** on the original pair law such as \(B_\ell(\alpha-\beta)\ge n+c\mathcal A_\ell\), its indicator is itself \(1/\ell\)-periodic. The already frozen frame tests consequently have their same \(1/r\) bound for the common-shift-averaged variance on this exact conditioned old statistic: project the positive weighted law \(K\,1_{\{B_\ell\text{ above threshold}\}}\), normalize, and apply §3. This uses neither a fresh per-frame dither nor independent angle choices. It still does not convert that bound to a fresh unshifted frame test, nor prove that the conjunction with a nonperiodic minor mask is invariant.
+
 ## Regression scope
 
 The exact integer regression checks the full moments / residue components / pair projection, a nonperiodic mode, and physical modular-bin collision and frame fixtures. It establishes identities and detects integer-vs-residue or independent-dither mistakes. A small fixture does not demonstrate the asymptotic excess hypothesis or the asymptotic cleanup.
