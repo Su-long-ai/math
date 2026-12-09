@@ -1,0 +1,48 @@
+'use strict';
+const assert=require('node:assert/strict');
+const abs=x=>x<0n?-x:x;
+const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b)[a,b]=[b,a%b];return a;};
+const primeSupport=n=>{n=abs(n);assert.notEqual(n,0n);let p=[],a=2n;
+  for(;a*a<=n;a++)if(n%a===0n){p.push(a);while(n%a===0n)n/=a;}
+  if(n>1n)p.push(n);return p;
+};
+const X=[8n,9n,32n,15n],Y=[20n,40n,44n,2n],cube=x=>x**3n;
+const signed=Q=>Q.map((x,i)=>(i%2===0?1n:-1n)*cube(x));
+const sum=a=>a.reduce((t,x)=>t+x,0n),prod=a=>a.reduce((t,x)=>t*x,1n);
+const a=signed(X),b=signed(Y),s=sum(a),Pairs=[];
+assert.equal(new Set(X.concat(Y)).size,8);
+assert.equal(s,29176n); assert.equal(s,sum(b));
+for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)Pairs.push([i,j]);
+const score=Pairs.map(([i,j])=>a[i]+a[j]),B=b[0]+b[1],compl=s-B;
+assert.deepEqual(score,[-217n,33280n,-2863n,32039n,-4104n,29393n]);
+assert.equal(B,-56000n); assert.equal(compl,b[2]+b[3]);
+const diffs=[];
+for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)diffs.push(score[i]-score[j]);
+assert.equal(new Set(score).size,6);
+const VX=prod([2n,3n,s,...diffs]),VY=1n;
+const C=score.map(x=>x-B);
+const packets=C.map(u=>prod(primeSupport(u).filter(p=>(VX*VY)%p!==0n)));
+assert.deepEqual(packets,[613n,31n,7591n,12577n,499n,12199n]);
+const extended=(a,b)=>{if(b===0n)return [a,1n,0n];
+  const [g,u,v]=extended(b,a%b);return[g,v,u-(a/b)*v];};
+const mod=(x,N)=>(x%N+N)%N;
+let r=0n,Q=1n;
+for(let i=0;i<6;i++){
+  const D=packets[i];
+  assert.equal(C[i]%D,0n);
+  assert.equal(gcd(D,VX*VY),1n);
+  assert.equal(gcd(D,Q),1n);
+  const [g,inv]=extended(Q,D);assert.equal(g,1n);
+  r+=Q*mod((score[i]-r)*inv,D);Q*=D;
+}
+assert.equal(Q,11043913530510082321n);
+assert.equal((r>Q/2n?r-Q:r),B);
+assert(Q>4n*44n**3n);
+const g1=score[0],g4=score[5],g2=B,g3=compl;
+const C0=g1-g2,t=g1-g3;
+assert.equal(C0+t,g1-g4);
+assert.equal(C0,C[0]);
+assert.equal(-t,C[5]);
+assert.equal(gcd(packets[0],t),1n);
+assert.equal(gcd(packets[5],C0),1n);
+console.log('PASS: exact signed old octet, six coprime actual packets, score-height four-root CRT, true level/lag pair.');
