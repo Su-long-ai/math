@@ -94,3 +94,40 @@ function fromOneRealSource(F, slot, root){
  check(last.join()===E[1].join(),"remaining 2|2 source reconstructed exactly");
  console.log("PASS: true nonflat 1|3 inverse and 2|2 one-root inverse, common totals "+DATA.nonf.u+" and "+u);
 }
+;
+{
+ const {E,out}={"E":[[5,1,2,9],[51,16,18,22],[5,16,18,22],[51,1,2,9]],"out":[{"F":[[38,43,24,34],[47,3,6,31],[13,49,39,56],[7,46,27,63]],"s":291606,"q":[24,81]},{"F":[[38,43,24,34],[47,3,6,31],[13,49,39,56],[65,59,30,45]],"s":125367,"q":[53,107]}],"p":131},rots=[];
+ for(const {F,s} of out){
+   assertNative(E,F,s);check(row(F[0])===row(F[2])&&row(F[1])===row(F[3]),"flat in shared full predecessor book");
+   const H=E.map((x,i)=>probe(x,F[i])),q=probe(F[0],F[2]),z=probe(F[3],F[1]);
+   check(q.units&&z.units&&H.every(x=>x.units),"refold recipes and old formulas all defined");
+   rots.push([mod(alt(H.map(x=>x.H))-q.H+z.H),mod(H[0].I*H[1].I*inv(H[2].I*H[3].I)*inv(q.I)*z.I)]);
+ }
+ check(out[0].F.slice(0,3).toString()===out[1].F.slice(0,3).toString()&&out[0].F[3].toString()!==out[1].F[3].toString(),"same predecessor and two different genuine final targets");
+ check(rots.toString()==="24,81,53,107","no fixed history-dependent phase rotation");
+ console.log("PASS: fixed predecessor has two true corrections "+rots);
+}
+{
+ const {E,F,u,p:q,N}={"E":[[84,158,63,103],[56,210,185,209],[84,210,185,209],[56,158,63,103]],"F":[[67,121,191,181],[40,192,244,248],[114,207,73,124],[130,242,85,213]],"u":10879001,"p":521,"N":260,"levels":[-2508928,-6287680,-5870592,-2926016]}, m=x=>((x%q)+q)%q;
+ const sign=x=>Math.min(m(x),m(-x)),AA=Array.from({length:N},(_,i)=>i+1);
+ check(new Set(AA.map(x=>sign(f(x)))).size===N&&AA.every(x=>m(f(x))),"signed score isolation on full p521 alphabet");
+ check(new Set([...E[0],...E[1],...F.flat()]).size===24&&[...E.flat(),...F.flat()].every(x=>x>0&&x<=N),"full physical primitive exchange witness");
+ for(let k=0;k<4;k++)check([E[0][k],E[1][k]].sort((a,b)=>a-b).join()===[E[2][k],E[3][k]].sort((a,b)=>a-b).join(),"true raw switch");
+ function live(E,F){
+   const [a,y,A,Y]=E,[b,v,B,V]=F,j=a-y,r=A-Y,k=b-v,s=B-V;
+   const C1=f(a)-f(A)-f(b)+f(B),D1=(a-b)-(A-B),D2=(y-v)-(Y-V),H=(b-a)*(v-y)-(B-A)*(V-Y);
+   return [j,r,k,s,j+r,k+s,j-r,k-s,j*k-r*s,C1,D1,D2,H,row(E),scalar(E),scalar(E,2),scalar(F),scalar(F,2)].every(x=>m(x));
+ }
+ for(let i=0;i<4;i++){const t=scalar(E[i])-scalar(F[i]);check(row(E[i])===row(F[i])&&t!==0&&m(t)===0&&live(E[i],F[i]),"true native equations and live p dictionary gates");}
+ check(u&&m(u)===0&&alt(F.map(z=>scalar(z)))===u&&alt(F.map(z=>scalar(z,2)))===u,"same true nonzero pair of eight-term sums");
+ const W=F.flat(), half=(X)=>{
+   let Z=[{k:0,v:[]}];for(const x of X){const next=[];for(const z of Z)for(const h of [-1,0,1])next.push({k:z.k+h*f(x),v:[...z.v,h]});Z=next;}return Z;
+ };
+ const T=new Map;for(const z of half(W.slice(8))){const q=T.get(z.k)||[];q.push(z.v);T.set(z.k,q);}
+ const found=[];
+ for(const z of half(W.slice(0,8)))for(const v of T.get(-z.k)||[])found.push([...z.v,...v].join());
+ const intended=W.map((_,i)=>(i<8?1:-1)*[1,-1,-1,1][i%4]);
+ const expected=[intended.join(),intended.map(x=>-x).join(),W.map(()=>0).join()];
+ check(found.length===3&&expected.every(e=>found.includes(e)),"full {-1,0,1} zero catalogue is 0 and the two old signs");
+ console.log("PASS: all-sign primitive p="+q+", D="+u+", all 3^16 assignments certified by two 3^8 tables");
+}
