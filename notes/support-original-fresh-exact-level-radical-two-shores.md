@@ -71,3 +71,45 @@ This is not tied to one of the three pairings on a lag shore. In signed physical
 This is a genuine signed subtotal from four actual octet slots, and its complementary signed subtotal is its negative. Both pair sums on each shore are ordinary signed cubic binary scores; for a true nonzero score the divided difference or true sum linear factor gives $L$, including the same-sign pair case for the centered cubic. If a same-sign zero has an integer exceptional linear section, that is the separately handled zero-score gate. The selected level $C_{I,J}=0$ has $\ll Ln^4$ mass when these four individual pair scores are live (fixed $t,g_I$ and $t,g_J$ lift at most $L$). Thus (1) holds for every genuine selected pair of cut choices, and finitely many simultaneous readings give the corresponding outside-radical property by a union bound **on their common live stock**. This does not assert that different integer levels' fresh packets are mutually coprime, that every possible zero-score gate is free, or that the packet names are readable before both shores. In particular, one can require that each packet avoid the *same genuine* $t$, not assume avoidance of every later transverse lag for free.
 
 This is the opposite direction to making a measured auxiliary prime split a fixed field: no density of primes was used and no prime was selected arbitrarily. The inputs are only the actual cubic score divisor bound, the exact positivity on whole lag rosters, and real point-line incidence. The output is a necessary arithmetic feature of a hypothetical excess, not an elimination of it.
+
+
+## 4. Six pairwise-coprime literal packets on one stock; score-height CRT from four roots
+
+Use instead the two complete original diagonal quartets $X=(g_1,g_4)$ and $Y=(g_2,g_3)$ in the true chord rectangle
+\[
+          g_1+g_4=g_2+g_3=s .
+\]
+These four actual cubic chord scores are the same four chords as in §1, only physically repartitioned. The incidence proof works with exact $s$ as the roster index. Each $(s,g_1)$ or $(s,g_2)$ fixes the two genuine binary scores and has $L$ physical lifts; one may include $s$ in the vocabulary or omit the exact-zero $s$ branch separately. This is the ordinary same-total $4+4$ count on this physical cut, not a number of fabricated prime labels.
+
+For clarity write the four actual signed score entries on $X$ as $x_1,x_2,x_3,x_4$ with $\sum x_i=s$. Let $A_I=\sum_{i\in I}x_i$ for each of the **six** two-element subsets $I$. On $Y$ use one actual binary score $B$ (say $g_2$). The six integers
+\[
+                 C_I=A_I-B
+\]
+are all genuine original signed four-slot subtotals: two real slots of $X$ and the same two real slots of $Y$ in the opposite role. Their complementary subtotal in the same octet is their negative. All six $A_I$ and the target $B$ have $L$ true lifts at fixed $(s,A_I)$ or $(s,B)$ when their complementary genuine binary scores are nonzero. The elementary divisibility from same-sign cubic sums can be written using the integral affine centering $z=3a x+b$ for leading coefficients $a,b$: a same-sign sum of two centered scores has the ordinary $z_1+z_2$ linear factor. Its zero centred score dominates only an $O(n)$ binary zero gate. If using the uncentered polynomial, this gate is the corresponding fixed constant for that sign pattern.
+
+Remove $A_I=A_J$ for $I\ne J$ before making the early vocabulary. If $I,J$ share one slot, a physical signed score on two distinct slots agrees, so at most boundedly many possibilities for one root after the other is fixed; hence $O(n^3)$ source rows. If they are complementary, the two true disjoint binary scores are equal, and there are $Ln^2$ source rows off their zero gate (and $O(n^2)$ on the double zero gate). Every true $s$ admits $Ln^2$ target rows, so all these removals cost $Ln^5$. Exactly the same argument pays any of the finitely many degenerate binary-score gates and $C_I=0$ on the resulting live cuts. If the original target has already fixed all roots pairwise distinct, the agreement of two same-sign score entries actually has still smaller cost on a monotone sector; no monotonicity is needed for the bound here.
+
+Include the nonzero polynomial-height product $\prod_{I<J}(A_I-A_J)$ in the early **source-only** vocabulary, along with any other allowed $V_X$, and use any desired allowed target-only $V_Y$. Apply (1) at the same exact $s$ to each of the six genuine $C_I$, using the stock-specific binary score convention just described. A finite union ensures that on the same power-all original excess each squarefree outside packet $D_I$ satisfies
+\[
+            D_I>n^{1+\delta-\eta}\quad\text{and}\quad
+            \gcd(D_I,D_J)=1\ \ (I\ne J).
+\]
+The coprimality is exact: a common prime would divide $C_I-C_J=A_I-A_J$ and was already excluded from both packets. All six packets avoid the same two separately specified physical early vocabularies. In particular their union may be required to avoid any precomputable polynomial-height set on the visible true $X$, not just a fixed global prime list. No claim that they avoid arbitrary genuinely mixed late guards is made. There are only six distinct subtotals of this form for the chosen actual $B$; replacing $B$ by its complement $s-B$ repeats them up to sign and complementing $I$.
+
+At critical $M\ll n^2$, with $\eta<\delta$, the product of all six $D_I$ exceeds the **score height** $O_f(M^3)$ by a fixed power. Thus, given only the complete four physical source roots $X$ **and the six actual packet integer names**, use
+\[
+                     B\equiv A_I\pmod {D_I}
+\]
+to read the true exact $B$ by CRT and the score-height bound. $s-B$ follows, and the two actual target chords each have only $L$ binary lifts. No fifth root, phase digit, or auxiliary prime is needed. At arbitrary polynomial height the same conclusion holds whenever the explicit product exceeds twice the true score bound. This is an absolute terminal for the real record with named packets, **not** a payment for those late packet names.
+
+The original usual level and its genuine transposed lag have a two-packet version on this same physical diagonal cut. With $C=g_1-g_2$ and $t=g_1-g_3$, use the two complementary choices $A_I=g_1,g_4$ and target $B=g_2$. The second subtotal $g_4-g_2=-t$. Add the early source quantity $g_1-g_4=C+t$ to the vocabulary (its exact zero branch costs $Ln^4$). This visibly makes the two corresponding packets coprime and keeps each outside the entire other true level/lag. A prime of the first packet is a native divisor on the physically transposed cut, where the other level is a unit; applying the untranslated old word at a prime dividing its own level would instead kill a factor. With any two such packets whose product exceeds $2M$, and one true raw head on the target chord, CRT gives its other raw root at most $3^{\omega(D_I D_J)}=L$ possibilities (exclude the fixed leading-coefficient primes via the vocabulary). Then the opposite true binary score reads the rest. This lower height five-root terminal uses two actual names; the six-packet terminal uses four raw roots and no head.
+
+For the exact fixture $f(x)=x^3$, take
+\[
+ X=(8,9;32,15),\qquad Y=(20,40;44,2),
+\]
+both scored with signs $(+,-,+,-)$. They are eight distinct actual roots, $s=29176$, $B=-56000$. In lexicographic order the six $A_I$ are
+\[
+ (-217,\ 33280,\ -2863,\ 32039,\ -4104,\ 29393).
+\]
+After vetoing $2,3$, the support of $s$, and every prime in the pairwise differences of these six source scores, the six actual packets are $(613,31,7591,12577,499,12199)$. Their product is $11043913530510082321$; CRT on these genuine congruences reads $B$. The fixture is a literal algebra and packet check, not an example exceeding the $n^5$ theorem.
