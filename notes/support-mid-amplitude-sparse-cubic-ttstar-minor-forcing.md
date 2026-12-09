@@ -43,10 +43,10 @@ Neither sparsity nor the distribution of \(\Omega\) is used in (2).
 \[
  v(p^{3u})=p^{-u},\quad
  v(p^{3u+1})=2p^{-u-1/2},\quad
- v(p^{3u+2})=p^{-u-1}
+ v(p^{3u+2})=2p^{-u-1}
  \quad (p\nmid6A_3),
 \]
-and use \(v(p^e)=1\) for the finite bad primes. CRT preserves the unit leading coefficient at the good primes; no restriction on \(h\) is needed. This proof also covers arbitrary fixed lower coefficients of \(P\). For related primary background on cubic complete sums with a linear twist see [Heath-Brown, (1)](https://arxiv.org/pdf/0905.1869).
+and use \(v(p^e)=1\) for the finite bad primes. The factor 2 for \(e\equiv2\pmod3\) is required: for \(P(x)=x^3-3x\), grouping mod \(p\) gives the exact \(S(p^2,1,0)=p[e(-2/p^2)+e(2/p^2)]\), whose modulus at \(p=5\) is \(10\cos(4\pi/25)>5\). CRT preserves the unit leading coefficient at the good primes; no restriction on \(h\) is needed. This proof also covers arbitrary fixed lower coefficients of \(P\). For related primary background on cubic complete sums with a linear twist see [Heath-Brown, (1)](https://arxiv.org/pdf/0905.1869).
 
 Write \(q=bcd^3\) with \(b\) supported on the fixed bad primes, \(c\) cube-free and \(cd\) supported on the good ones (shared primes between \(c,d\) are allowed). Then \(q^{1/3}v(q)\le b^{1/3}2^{\omega(c)}c^{-1/6}\). Summing first on \(c\) gives
 \[
@@ -170,3 +170,49 @@ The preceding squared-kernel argument does not automatically iterate to \(|K_M|^
 For \(\delta\) near \(4\eta,\ M\asymp n^2\) this exceeds the \(\lambda^4\)-scale by \(n^{3/4+\delta-7\eta-o(1)}\); at exact power saturation it is \(n^{3/4-3\eta-o(1)}\), positive for \(\eta<1/4\). Formula (9) is explicitly for the unavoidable-band-width thickening just defined, not a claim that arbitrary unthickened dyadic boundaries have that overlap.
 
 Deleting a near-time diagonal in the **physical** \(n^4\)-term kernel causes very little: uniformly in the phase frequency, the sum over a disjoint partition into arcs \(J\) of length at most \(r\) of \(|\widehat{\nu\,\mathbf1_J}(d)|^2\) is at most \(r/\mu\) for normalized \(\nu\) on the unthickened original band. But the resulting Fourier term \(|\widehat\nu(d)|^2-\sum_J|\widehat{\nu\,\mathbf1_J}(d)|^2\) need not be nonnegative. It is therefore not legal to pass that *post-diagonal* expression to the complete coefficient majorant frequency by frequency. This identifies an actual remaining subtraction/cancellation requirement, not an obstruction to all future fourth-kernel arguments.
+
+
+## 4. True long-chord Fourier modes and an adaptive pair-distance deletion
+
+The above-constant statement (8) can be sharpened to an above-**local-background** statement. It also survives a genuinely wider distance deletion, with intervals or rational combs chosen even after seeing the actual \(\Omega\).
+
+**Physical frequency supply.** For a fixed cubic \(P\), any real interval \(I\) of length \(Y\ge1\) contains the score differences of at most
+\[
+                         O_P(n+Y^{2/3})                           \tag{10}
+\]
+ordered actual chords. Translate the raw origin to the inflection point. If the larger raw radius exceeds \(C_P\sqrt Y\), fixing the smaller endpoint leaves \(O_P(1)\) possibilities on each of the two monotone large tails (each score gap is \(\gg_P Y\)); this costs \(O_P(n)\). If both radii are \(O_P(Y^{1/3})\), there are \(O_P(Y^{2/3})\) pairs. Otherwise put the larger radius in a dyadic shell \(R\) between \(Y^{1/3}\) and \(O_P(\sqrt Y)\). There are \(O_P(R)\) smaller raw endpoints, and for each the interval condition leaves \(O_P(1+Y/R^2)\) possible larger endpoints. The dyadic sum of \(R+Y/R\) is \(O_P(Y^{2/3})\). This argument is independent of the center of \(I\). If the interval center is allowed to depend on the source endpoint \(x\), the separate bound \(O_P(nY^{1/3})\) follows by fixing \(x\) and using the cubic inverse length bound on each of finitely many monotone intervals. The latter inverse bound holds uniformly since the sublevel set of a fixed-leading-coefficient cubic, over any interval of values of length \(Y\), has length \(O_P(Y^{1/3})\) (alternatively split off \(O_P(Y^{1/3})\) central radius and use the tail derivatives). Further, a raw gap \(|x-y|\le H\) occurs in at most \(n(2H+1)\) ordered pairs.
+
+Let \(r_A(d)\) be the number of actual ordered chords with score difference \(d\ne0\), and \(L\ge1\) a fixed-cubic \(M^{o(1)}\) upper bound for these multiplicities. The actual probability \(\nu=\mathbf1_\Omega/\mu\) from §3 satisfies
+\[
+ \sum_{d\ne0}r_A(d)|\widehat\nu(d)|^2\le L/\mu.
+\]
+Thus an arbitrary selected set of \(m\) physical nonzero chords can contribute at most \((mL/\mu)^{1/2}\) to the absolute value of the *linear* chord sum \(\sum_{x,y} \widehat\nu(P(x)-P(y))=\int |F|^2\nu\). Write \(m_0=\mu V^4/L\). Near fourth saturation \(m_0\ge n^{2+\delta-4\eta-o(1)}\). Discard any \(m=o(m_0)\) physical chords without losing the leading bound \(V^2\), as well as the \(O(n)\) zero-score chords. In particular, for fixed small \(\xi>0\), take real cutoffs
+\[
+                   Y=m_0^{3/2}n^{-\xi},\qquad H=(m_0/n)n^{-\xi}.
+\]
+When \(m_0\gg n^{1+c}\) for a fixed \(c>0\), (10) and the raw gap count allow discarding simultaneously \(|d|\le Y\) and \(|x-y|\le H\). Up to rounding, Cauchy on the surviving true chords gives at least \((1-o(1))\lambda^2\) of squared Fourier bias **from exactly those two long coordinates**. In the near-saturation regime these frequency scales can be \(n^{3-O(\xi)-o(1)}\) and \(n^{1-O(\xi)-o(1)}\), respectively. Even without the fine near-saturation condition, simply taking \(Y=V^3n^{-\xi}\) and \(H=\lambda n^{-\xi}\) pays the discarded chords by the bound 1 per coefficient.
+
+There is also genuine density of positive-real biased chords: deleting all edges with \(\Re\widehat\nu(d)< V^2/(4n^2)\) cannot remove more than \(V^2/4\) from the linear sum. The remaining edges therefore number \(\gg m_0\) by the same Cauchy bound. In particular near saturation an arbitrary power-thin arithmetic menu of original chords cannot carry the linear correlation; this is a statement about actual edge counts and Fourier coefficients, not a new positive native sign. The quadratic witness in §2 has \(|d|\le n^2\) on *every* physical chord, so it does not satisfy this long-score conclusion. The improvement in (10) specifically uses the degree-three derivative.
+
+**Keep the original minor cut with the score smoothing.** Let \(\mathcal F_Y\) be the integral-one circle Fejér kernel of integer order \(\lfloor Y\rfloor\), and set
+\[
+ C_Y(t)=|K_M(t)|^2-(\mathcal F_Y*|K_M|^2)(t).
+\]
+Its exact chord multiplier is \(1-(1-|d|/\lfloor Y\rfloor)_+\), which is nonnegative, kills \(d=0\), and equals 1 on the physical long scores. Thus the original \(\nu\times\nu\) gives \(\iint C_Y(\alpha-\beta)\nu(\alpha)\nu(\beta)\ge(1-o(1))\lambda^2\) with the physical long-raw-gap, long-score contribution proved above. The smoothing is positive, so pointwise \(C_Y\le |K_M|^2\): the major-arc **upper cost** from §3 is unchanged. After major deletion and deletion of \(C_Y<\lambda^2/4\) the same actual pair law retains \(\ge(3/4-o(1))\lambda^2\). At retained pairs the full cubic squared kernel exceeds its local smoothed complete background, not just its global constant \(B_0\).
+
+For a separate version that actually suppresses short raw differences in the complete kernel, put \(K_M(t,z)=\sum_x w_xe(tP(x)+zx)\), subtract \(\int_{\mathbb T}\mathcal F_H(z)|K_M(t,z)|^2dz\) from \(|K_M(t)|^2\), and subtract the residual nonnegative \(d=0\) coefficient. The latter is a bounded \(P\)-dependent term: for \(x\ne y\), \(P(x)=P(y)\) is a quadratic equation with definite quadratic leading part in \((x,y)\), hence has only finitely many integer pairs. This separate score-centered, raw-filtered kernel is also bounded above by \(|K_M|^2\). The physical long-long score proved from the same linear sum supplies its lower; positivity likewise pays its major deletion. No simultaneous sharp cutoff of the two kinds in the complete coefficients is claimed. The two positive subtractions cannot simply be multiplied as tests on the same pair.
+
+**Adaptive real distance erasers.** If \(q\ge1\) has all prime factors prime to \(A_3\), \(r(q)=\prod_{p^e\parallel q}p^{\lceil e/3\rceil}\), \(B(q)=3^{\omega(q)}\), and
+\[
+ \mathcal C=\bigcup_{a\bmod q}\big(\beta+a/q+I\big),\qquad
+ |I|=\tau,\quad \Delta=q\tau ,
+\]
+then for arbitrary \(\beta,I\) one has
+\[
+ \int_{\mathcal C}|K_M(t)|^2dt
+ \ll_{P,w}(1+\log M)^2 B(q)
+       \left[M\Delta+\frac{q\tau^{1/3}}{r(q)^{2/3}}\right].        \tag{11}
+\]
+This applies to the physical pair-difference variable, with no dependence of the bound on the relation of the comb to \(\Omega\). To prove it, complete the \(q\) translates and use exact score orthogonality. Each score fiber has at most \(B(q)\) raw residue classes modulo \(r(q)\): at \(p^e\), one of the three roots over \(\overline{\mathbb Q_p}\) is within \(p^{-e/3}\) of any actual solution, and two integers in this same ball agree modulo \(p^{\lceil e/3\rceil}\). On a dyadic raw shell of radius \(R\) larger than a fixed constant around the inflection point, scores in each class on the same monotone side are separated by \(\gg_P r(q)R^2\). The separated-frequency interval estimate (Gaussian majorant and bounded absolute row sums) gives \(O_{P,w}(B(q)[R\Delta+q/(r(q)R)])\) for the shell after multiplying the folded integral by \(q\). There are \(O(1+\log M)\) shells. A central block of radius \(R_0\) costs \(O_{P,w}(\Delta R_0^2)\) by its pointwise bound. Take \(R_0\asymp(r(q)\tau)^{-1/3}\) in the intermediate regime; if \(R_0>M\), the whole pointwise bound \(O(M^2\Delta)\) is at most the second term of (11), and if \(R_0\) is bounded, use a fixed central block with the extra tail cost \(O(q/r(q))=O(\Delta)\). Cauchy across shells (and summing the resulting geometric series, or using the stated log allowance) proves (11).
+
+Because the original difference density is at most \(\mu^{-1}\) and \(C_Y\le|K_M|^2\), one may **also erase any collection of these combs** if the sum of their right sides in (11) is \(o(\mu\lambda^2)\). No positive contribution of the erased combs is needed. For squarefree \(q\) the bracket is \(M\Delta+\Delta^{1/3}\); in particular a single arbitrary-centered interval (\(q=1\)) of width \(M^{-1-\epsilon}\), or a collection of \(M^{c_\epsilon}\) such intervals for sufficiently small fixed \(c_\epsilon>0\), can be erased at near saturation (with a fixed margin in \(\delta-4\eta\)). These are much wider time-distance deletions than the \(q=1\) classical major resolution \(M^{-2}\). This gives a quantitative multiple-distance condition: at a partition into intervals of this width no bounded or sufficiently slowly power-growing number of bins can carry the required positive minor statistic. Arbitrary centers and overlapping intervals are allowed, since the upper is integrated positively. It does not allow removal of an arbitrary set of positive measure, nor supply the needed signed upper on the remaining minor kernel.
