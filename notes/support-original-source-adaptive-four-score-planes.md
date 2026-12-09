@@ -71,6 +71,28 @@ Finally for general nonzero \(D\), there is a uniform high-common-divisor branch
 \]
 If \(g^3\ge c\,|\kappa|(|a|+|b|)M\) for a sufficiently large fixed \(c\), each actual divisor \(g\) allows \(O(1)\) integral \(P\). For \(P\ne0\) use §1. For \(P=0\) a nonzero rational ratio \(u/v\) is fixed by \(-b/a\), giving at most two coprime pairs, and the normalizing signs/linear constraint can be checked directly. This prices only that high-gcd substock. None of these special cases establishes \(L\) for a general smooth mixed nonpure binary cubic with arbitrary nonzero intercept, or \(Ln\) for every four-distinct-slope nonpure forecast.
 
+## 5. Arbitrary nonpure intercepts with a large effective coefficient modulus
+
+There is a further all-height payment which does not require the small-intercept geometry, singularity, or a large common divisor of the unknown roots. In a true binary equation \(a f(x)+b f(y)=D\), divide out \(\gcd(a,b)\): if it does not divide \(D\) there is no actual solution. Thus take \(\gcd(a,b)=1\). Every solution satisfies the monic-up-to-a-unit cubic congruence \(g(y)=b f(y)-D\equiv0\bmod |a|\).
+
+For \(p^k\mid |a|\), set \(e=\lceil k/3\rceil\). At most three classes mod \(p^e\) contain any actual roots mod \(p^k\). Otherwise choose representatives \(y_1,\ldots,y_4\), from four such distinct classes, with \(p^k\mid g(y_i)\). Lagrange interpolation on these four distinct integers gives
+\[
+ b=\sum_i\frac{g(y_i)}{\prod_{j\ne i}(y_i-y_j)} .
+\]
+Each term has \(p\)-adic valuation at least \(k-3(e-1)>0\), a contradiction since \(b\) is a unit. This proof includes the primes 2 and 3 and singular polynomials. It gives a guaranteed effective modulus
+\[
+ R(a)=\prod_{p^k\Vert |a|}p^{\lceil k/3\rceil}\ge\max(\operatorname{rad}(|a|),\,|a|^{1/3}).
+\]
+There is a stronger optional exponent when the cubic discriminant \(\Delta(g)\ne0\). For \(k>2d\), \(d=v_p(\Delta(g))\), the resultant identity for \(g,g'\) implies \(v_p(g'(y))\le d\) at any genuine root modulo \(p^k\) (the leading \(b\) is a \(p\)-unit). Quantitative Hensel then puts \(y\) within a residue class modulo \(p^{k-d}\) of one of the at most three roots in \(\mathbb Z_p\). Indeed a Newton step has valuation at least \(k-v_p(g')>v_p(g')\), keeps that derivative valuation, and converges to a root in that initial residue class. For each prime use the larger of this available exponent and the interpolation exponent. A prime good for the discriminant therefore contributes its entire power. Call the resulting integer \(R_{\rm eff}\).
+
+Chinese remaindering shows that possible \(y\)'s lie in at most \(3^{\omega(a)}\) classes mod \(R_{\rm eff}\). For each \(y\) the true \(x\) is read by injectivity. This gives the symmetric bound
+\[
+ L\min\left(1+\frac{M}{R_{\rm eff}(a;\,b,D)},\ 1+\frac{M}{R_{\rm eff}(b;\,a,D)}\right)
+\]
+when the raw interval has length \(O(M)\); more precisely one can replace \(1+M/R_{\rm eff}\) by the actual largest palette occupancy in one residue class of that modulus. The conclusion is \(L\) when either effective modulus is as large as the raw interval. No restriction on the intercept or the mixed binary smoothness is needed.
+
+Directly on the three-score affine line after the real head was observed, there is an especially simple way to obtain the moduli without trusting the caller's real coefficients. From two integer score points obtain a primitive integer direction \(v\). Every true integer point on this line has the form \(X=X^{(0)}+t v\) with \(t\in\mathbb Z\), since the components of \(v\) have gcd one. Thus each nonconstant true score satisfies \(f(x_i)\equiv \sigma_i X_i^{(0)}\bmod |v_i|\), and determining \(x_i\) determines the other two. In fact the nonzero components are pairwise coprime, since they sum to zero. The same effective-modulus receiver, now with leading coefficient one, costs \(L\) whenever any one such component has sufficiently large usable modulus. This includes many smooth four-distinct-slope cases at arbitrary height, but is not a guarantee that all such lines have a large component.
+
 ## Regression scope
 
-The exact integer checks exercise the real-score line rationalization via true integral pairs, the zero-intercept criterion separately from the generic pure proper line, repeated and AP normalized slopes, the mixed norm identity, and nonpure homogeneous, singular, and high-gcd arithmetic. Finite searches do not establish the asymptotic count or the unrestricted eighth moment.
+The exact integer checks exercise the real-score line rationalization via true integral pairs, the zero-intercept criterion separately from the generic pure proper line, repeated and AP normalized slopes, the mixed norm identity, and nonpure homogeneous, singular, high-gcd and large effective-modulus arithmetic. Finite searches do not establish the asymptotic count or the unrestricted eighth moment.
