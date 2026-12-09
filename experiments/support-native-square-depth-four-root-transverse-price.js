@@ -61,7 +61,7 @@ console.log("PASS: singular true endpoint p="+q+", n="+all.size+", "+count+" dis
   for(let r=1;r<=(p-1)/2;r++)if(!used.has(r))all.push(6*p+r);
   check(all.length===14&&new Set(all.map(sign)).size===14&&new Set(all.map(x=>sign(f(x)))).size===14,"positive near-linear signed-injective whole palette");
   check(C===L(F,f)&&C===-45998&&t===327990&&mod(t,q)===0&&mod(t/q,p)!==0&&W-R===t,"true pure-cubic equality, exactly v_p=2");
-  const [j,r,k,s]=[a-y,b-v,A-Y,B-V], hnum=f(a)-f(A)-f(b)+f(B), N=(b-a)*(v-y)-(B-A)*(V-Y);
-  check([C,U,V0,W,R,j,r,k,s,j-r,k-s,j*k-r*s,hnum,N].every(x=>mod(x,p)!==0),"all actual native H-prime/I unit gates");
+  const [j,r,k,s]=[a-y,A-Y,b-v,B-V], hnum=f(a)-f(A)-f(b)+f(B), N=(b-a)*(v-y)-(B-A)*(V-Y);
+  check([C,U,V0,W,R,j,r,k,s,j-r,k-s,j*k-r*s,(a-b)-(A-B),(y-v)-(Y-V),hnum,N].every(x=>mod(x,p)!==0),"all actual native H-prime/I unit gates");
   console.log("PASS: pure regular signed-clean p=29; t=29²·"+(t/q)+", C="+C+", N="+N+", |A|="+all.length);
 }
