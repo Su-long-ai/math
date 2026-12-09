@@ -1,0 +1,26 @@
+name: Original native co-tag regressions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - experiments/original-joint-walsh-physical-prime-board.js
+      - experiments/original-diffuse-small-divisor-score-bins.js
+      - experiments/original-true-q-product-and-large-prime-literal-bits.js
+      - .github/workflows/original-native-cotag.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  literal-integer-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recompute the physical prime and sign tables
+        run: |
+          node experiments/original-joint-walsh-physical-prime-board.js
+          node experiments/original-diffuse-small-divisor-score-bins.js
+          node experiments/original-true-q-product-and-large-prime-literal-bits.js
