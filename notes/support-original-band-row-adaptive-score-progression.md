@@ -71,3 +71,30 @@ Indeed the best guesses in all rows simultaneously are allowable forecasts, and 
 There is a restricted same-band four-leg application. In the centered true chord expansion \(A_\nu=|F|^2*\nu-\int|F|^2\), let \(S=\sum_{d\ne0}r(d)|c_d|^2\). We have \(\|A_\nu\|_4\ge\mu^{1/4} S\) by averaging on the true band. If the right side of (2), taken to the fourth root, is \(o(\mu^{1/4}S)\), then the convolution \(C_{\mathcal E}*\nu\) is smaller in the same norm by Young. Thus the actual \(\int(A_\nu-C_{\mathcal E}*\nu)^4\) still gives \(\gg\mu S^4\) weighted quadruples of true chords **all outside** the row-forecast mask (use a symmetric mask, paying a factor two on its \(L^4\) norm, and exclude zero chords beforehand). This last condition can be stronger than (4); one must not discard four-leg mass merely from its linear correlation estimate.
 
 Neither (2) nor this four-leg criterion identifies the actual small-\(\Lambda=\mu^2 S^3\) bands with a bounded menu of such windows. The ordinary interval endpoint already explains why small \(\Lambda\) alone cannot make the conditional guessing probability tend to zero: on the coherent arc of width comparable to \(n^{-3}\) for \(x^3, A=[1,n]\), dominance at amplitude comparable to \(n\) gives \(T_B=n^{5+o(1)}\), \(S\le n^2\), and thus \(\Lambda=n^{o(1)}\), while every actual target score is inside one interval of length \(n^3\). One true degree-one window is fully consistent with the endpoint; (4) is a genuinely excess-sensitive obstruction only when the positive original band exceeds that scale.
+
+## 4. The actual periodized band cannot be too simple along a resonant step
+
+For any integer \(b\ge1\) form the true profile
+\[
+       g_b(s)=b^{-1}\sum_{a=0}^{b-1}\mathbf1_\Omega((s+a)/b).
+\]
+It has mean \(\mu\), Fourier coefficients \(\widehat g_b(k)=\mu c_{bk}\), and variation at most \(b^{-1}\operatorname{Var}(\mathbf1_\Omega)\) on the circle. The latter follows by adding variations of the restriction to each of the \(b\) disjoint intervals; endpoint contributions cancel when periodically joining the profiles, or are bounded by the corresponding jumps of the indicator. Thus this is a profile of the existing band, not an assumed nearby periodic band.
+
+Suppose this step carries actual resonant linear mass
+\[
+ R^+_b=\sum_{\substack{d\ne0\\ b\mid d}}r(d)(\Re c_d)_+
+                 \ \ge\ \epsilon V^2.
+\]
+Let \(N_b=\sum_{d\ne0,\ b\mid d}r(d)\). For \(K\ge1\) the portion \(|d|\le bK\) lies in one progression per source, \(f(y)\in f(x)+b[-K,K]\). From (2), (4), and the quadrant split, its mass is at most
+\[
+    L\mu^{-1/4}T^{1/8}n^{1/2}(1+K^{1/3})^{1/8}.
+\]
+Therefore whenever this last quantity is \(\le\epsilon V^2/2\), the tail has positive weight at least \(\epsilon V^2/2\). But \(|c_{bk}|\le\operatorname{Var}(g_b)/(2\pi\mu |k|)\) for \(k\ne0\) by integration by parts for functions of bounded variation. We obtain the necessary condition at exactly that resonant step:
+\[
+      \operatorname{Var}(g_b)\gg \frac{\epsilon\,\mu K V^2}{N_b}.           \tag{5}
+\]
+One may take, with any fixed power slack and a dominant band, \(K\) just below \(\epsilon^{24}(T_B/n^4)^3\). In particular for \(b=1\) and constant \(\epsilon\) the hypothesis always holds at high amplitude (zero-score pairs cost \(O_f(n)\)). If the original band is a union of \(B\) actual arcs, then
+\[
+        B\gg \frac{T_B^4}{L n^{14} V^6}
+\]
+on a dominant band, with \(L\) enlarged for the same arbitrarily small power slack. This follows also with the exact \(T\) loss \(B\gg T_B^7/(L T^3 n^{14}V^6)\). If \(\Omega\) is exactly periodic of period \(1/b\), then \(g_b\) is the recompressed true indicator and \(R^+_b=R^+_1\); (5) bounds its number of components **per period**, not the total number of arcs. No constraint on the number of components of a general band follows from small \(\Lambda\) alone.
