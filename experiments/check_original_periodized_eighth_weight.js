@@ -198,3 +198,21 @@ function checkAuxiliaryCongruences(kept, c) {
   }
   console.log('PASS: physical p=521 four-octet exchange; '+nonzeroTerms.length+' fresh nonnative short modes avoid ell='+ell+'; unchanged frequencies projected together');
 }
+
+{
+  // In F_7 the singleton words 0,...,6 can all be distinct, but four
+  // frames already give six 2-subsets and any five give 10 > 7.
+  const ell = 7, words = [1, 2, 3, 4, 5], sums = new Map();
+  let pairCollision;
+  for (let i = 0; i < words.length; i++) for (let j = i + 1; j < words.length; j++) {
+    const r = mod(words[i] + words[j], ell);
+    if (sums.has(r)) pairCollision = [[i, j], sums.get(r)];
+    sums.set(r, [i, j]);
+  }
+  assert(pairCollision);
+  const [X, Y] = pairCollision;
+  const Aa = X.filter(x => !Y.includes(x)), Bb = Y.filter(y => !X.includes(y));
+  assert(Aa.length > 0 && Bb.length > 0);
+  assert.equal(mod(sum(Aa.map(x => words[x])) - sum(Bb.map(y => words[y])), ell), 0);
+  console.log('PASS: fixed-k exact modular exclusion has the subset-sum ceiling');
+}
