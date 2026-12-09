@@ -76,6 +76,23 @@ def weighted_carrier():
     assert abs(direct-expanded) < 1e-6
 
 
+def weighted_transfer():
+    roots = [1, 2, 4, 6, 7]
+    scores = [x**3-4*x for x in roots]
+    n = len(scores)
+    beta, k = 0.31, 0.11
+    weights = [(1-0.003*i)*exp(-2j*pi*beta*d) for i,d in enumerate(scores)]
+    count = 0
+    for j in range(-100,101):
+        theta = beta+j/10000
+        val = abs(sum(w*exp(2j*pi*theta*d) for w,d in zip(weights,scores)))
+        if val >= n-k:
+            count += 1
+            anchored = abs(sum(exp(2j*pi*(theta-beta)*d) for d in scores))
+            assert anchored >= n-8*k-1e-12
+    assert count >= 2
+
+
 def exponents():
     # θ=n^-τ, V=n^v. Cube the raw rank-one AP inequality and pass to mV^8/N.
     for r,v,tau in product(range(1,8), [Fraction(3,4),Fraction(7,8),1],
@@ -93,5 +110,6 @@ def exponents():
 if __name__ == "__main__":
     lazy_walk()
     weighted_carrier()
+    weighted_transfer()
     exponents()
     print("high carrier and near-unit regressions PASS")
