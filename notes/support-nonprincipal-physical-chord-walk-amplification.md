@@ -44,7 +44,7 @@ Set \(\tau=V^2/(16n^2)\), choose \(B_1\ge1\) larger than a sufficiently big cons
 \[
                         \Re c_d\ge\tau,\qquad |c_d|\le B_1\tau .
 \]
-One may also first discard \(o(\mu V^4/L)\) true chord occurrences, for example the long-score/long-raw-gap exclusions of [the original sharp band](support-mid-amplitude-sparse-cubic-ttstar-minor-forcing.md). Every such count deletion costs \(o(V^2)\) in the actual linear correlation, using \(\sum_d r(d)|c_d|^2\le L/\mu\). Very large \(c_d\)'s cost at most \((L/\mu)/(B_1\tau)\), and the small-real-part removal costs at most \(n^2\tau\) from above. The zero-score terms cost \(D_0=o(V^2)\), and the package cost follows from the first (2). Symmetry of the masks may be ensured throughout. Write \(r_E\) for the retained true chord counts, and \(C_E(t)=\sum_{d\ne0}r_E(d)e(dt)\in\mathbb R\). It follows that
+One may also first discard \(o(\mu V^4/L)\) true chord occurrences, for example the long-score/long-raw-gap exclusions of [the original sharp band](support-mid-amplitude-sparse-cubic-ttstar-minor-forcing.md). Every such count deletion costs \(o(V^2)\) in the actual linear correlation, using \(\sum_{d\ne0} r(d)|c_d|^2\le L/\mu\). Very large \(c_d\)'s cost at most \((L/\mu)/(B_1\tau)\), and the small-real-part removal costs at most \(n^2\tau\) from above. The zero-score terms cost \(D_0=o(V^2)\), and the package cost follows from the first (2). Symmetry of the masks may be ensured throughout. Write \(r_E\) for the retained true chord counts, and \(C_E(t)=\sum_{d\ne0}r_E(d)e(dt)\in\mathbb R\). It follows that
 \[
      \int \nu C_E\gg V^2,\qquad
                         \sum r_E\gg\mu V^4/L.                  \tag{3}
@@ -112,3 +112,32 @@ suffices near saturation for (5) and **uniformly for every good label** in (6), 
 In the [two-dilate endpoint](../checkpoints/original-paid-package-rainbow-and-critical-two-dilate-test.md#1-a-near-maximal-minor-signal-at-the-endpoint-with-every-ordinary-linear-footprint-broad), \(n\asymp m,\ T_8=n^{5+o(1)}\), the actual \( \nu=|F|^8/T_8\) gives \(n^{-o(1)}\) mass to the coherent comb \(\{\|m^3 t\|\le c m^{-3}\}\) for every sufficiently small fixed \(c\). Therefore its actual \(K\) has at least \(n^{-o(1)}\) mass on the twice-wider comb, and peak \(\le n^{3+o(1)}\). Any **fixed** composition of independent convolution and normalized pointwise powers (also positive even powers of the centered \(K-1\) at any step) preserves \(n^{-o(1)}\) mass on a constant widening of that same comb and peak \(\le n^{3+o(1)}\). For convolution use all summands in their combs. For a pointwise \(j\)-th power apply Jensen on a comb of measure \(O(n^{-3})\): the mass numerator there is \(\ge n^{3(j-1)-o(1)}\), while \(\int \rho^j\le\|\rho\|_\infty^{j-1}\). For the centered even power use \(\int_S(\rho-1)_+\ge \rho(S)-|S|\) for the lower and \(\int|\rho-1|\le2\) for the corresponding upper. The initial constant \(c\) can be chosen small enough for any fixed composition.
 
 All these probabilities have nonnegative Fourier coefficients, including after the centered even power. Consequently their actual \(|F|^2\) expectation dominates that of the first true dilate, which is coherent on the fixed widened comb. Thus the two-point signal remains \(n^{2-o(1)}\) while the peak is \(n^{3+o(1)}\) (also use the comb mass for the peak lower). Their normalized eighth conversion is still \(n^{5+o(1)}\), not an excessive eighth moment. The same small periodic erasers still work by the inherited Wiener bound, using the actual finite support and polynomial height for fixed compositions. This is why raw walk amplification, even removing the principal coefficient at each positive even powering, is not enough. The three actual off-package factors of (4) are a separate enforceable distinction, not a claim to price all remaining correlations.
+
+
+## 6. A discrete multi-reference consequence of the same real amplifier
+
+Equation (4) supplies something more geometric than one pair average. Let \(\mathcal D_E=\{d:r_E(d)>0\}\), so these are true, retained long/off-package score differences rather than a formal frequency box. Form the simple bipartite graph on two copies of \(\mathcal D_E\), with an edge \(a\mid b\) if \(b-a\ne0\) is the score difference of an actual allowed chord. Writing the convolution in (4) as the sum with \(d=b-a\), and using \(r_C,r_E\le L\) away from zero, its number of edges is
+\[
+           \mathcal N\gg \mu V^6/L^3 .
+ \tag{7}
+\]
+At \(T_B\ge n^{5+\delta-o(1)}\), \(V\asymp n^{3/4+\eta}\), put \(g=\delta-2\eta>0\); then \(\mathcal N\ge n^{7/2+g-o(1)}\). This graph is a deterministic property of the same measured band and its original cubic labels.
+
+For each score label choose one actual representative chord in its prescribed stock. At any fixed target label \(b\), except for \(O_P(Ln)\) neighbors \(a\), the two chords \(a,b-a\) have no physical raw root in common with each other or with the target chord \(b\). Moreover excluding any one specified raw root from those two chords costs only \(O(n)\) neighbors: pin it in the chord \(a\) or \(b-a\), choose the other endpoint, and its score fixes \(a\). For the shared-root assertion between \(a\) and \(b-a\), their score **sum** is fixed and nonzero. If the signs at the shared root cancel, the remaining two endpoints give a fixed nonzero binary difference, costing \(L\) choices at each shared root. If the signs agree, for a fixed shared root the remaining two endpoints give a fixed binary sum of cubic scores. After the fixed integral depression and score scaling, the pure sum-plus-linear expression factors as
+\[
+ f(u)+f(v)=(u+v)(u^2-uv+v^2+\kappa).
+\]
+A prescribed nonzero sum has at most divisor-many lifts. The exceptional zero sum allows \(O(n)\) pairs but occurs for only \(O_P(1)\) shared roots, since their cubic score must equal one fixed number. This proves the same \(O_P(Ln)\) bound without assuming an additional no-opposite-sign gate.
+
+Delete targets with degree less than \(\mathcal N/(2n^2)\); at least \(\mathcal N/2\) edges survive. Fix \(s\in\{2,3,4\}\). At each remaining target \(b\) of degree \(k\gg Ln\), one can choose \(\gg_s k^s\) ordered \(s\)-tuples of different source labels \(a_i\) such that all the \(2s\) source raw roots and all the \(2(s+1)\) raw roots of the \(s+1\) target chords
+\[
+                         b,\ b-a_1,\ldots,b-a_s
+\]
+are mutually distinct within this star. This follows by choosing one neighbor at a time and avoiding the bounded list of exposed real root names, with the costs just proved. Sum the good stars over \(b\) by the power mean, and divide by at most \(n^{2s}\) source tuples. There are consequently \(s\) **fixed physical source chords**, pairwise disjoint in their roots, with at least
+\[
+                 c_s\,\mathcal N^s/n^{4s-2}
+                    \ \ge\ n^{\,2-s/2+sg-o(1)}                 \tag{8}
+\]
+different actual target labels with this private within-star realization. This uses no simultaneous equality at a freely assigned prime; every one of the \(s+1\) scores is literally a difference of two original cubic values.
+
+With the source tuple now fixed, any one new forbidden raw root eliminates at most \(O_s(n)\) target labels (pin it in one of the \(s+1\) target chords and expose the other root). Thus whenever \(1-s/2+sg>0\) one can pick \(n^{1-s/2+sg-o(1)}\) target stars **mutually** private as well. At \(\delta=4\eta+o(1)\), \(s=2\) gives \(n^{1+4\eta-o(1)}\) distinct target labels and \(n^{4\eta-o(1)}\) fully private six-root target stars through two fixed actual source chords. At \(s=4\) one always gets \(n^{8\eta-o(1)}\) distinct target labels, with \(10\) distinct raw roots per target star and none from the fixed source tuple; cross-target privacy at that exponent is not inferred. A uniform arithmetic upper at these simultaneous fixed-score differences would be an actual continuation of the walk amplifier, rather than a bound for one anonymous linear coincidence.
