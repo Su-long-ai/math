@@ -156,3 +156,17 @@ Hence on the near-fourth-saturation band with fixed \(0\le\rho<2\sigma/7\) and \
                  \,d\alpha\,d\beta\ \ge(3/4-o(1))\lambda^2.       \tag{8}
 \]
 For the last cutoff, the complementary centered integrand is at most \(\lambda^2/4\), irrespective of its sign. In the Weyl complement from §2 this forces actual pair probability \(\gg \lambda^2 M^{-3/2-2\epsilon_0}\) above the *complete* square-root floor. No assertion is made that the pairs giving (4) and (8) coincide or that (8) is a signed lower for an original native phase. It identifies a second genuine non-major constraint that any successful arithmetic upper at this band must address.
+
+
+### A limit of positive iteration: the fourth complete kernel has another time self
+
+The preceding squared-kernel argument does not automatically iterate to \(|K_M|^4\) with only its exact frequency-space zero removed. Here is an actual-band check, not a hypothetical dense set. Pick sufficiently small fixed \(c>0\), put \(r=cV/(nM^3)\), and let \(\widetilde\Omega=\Omega+[-r,r]\). The pointwise derivative of the original \(F\) is \(O_P(nM^3)\), so \(\widetilde\Omega\subset\{V/2\le|F|\le 3V\}\). Write \(\widetilde\mu=|\widetilde\Omega|\), \(\widetilde\nu=\mathbf1_{\widetilde\Omega}/\widetilde\mu\). The binary-divisor fourth-moment bound gives \(\widetilde\mu\ll L n^2/V^4\), \(L=M^{o(1)}\), and \(\mu\ge T/(2V)^8\). On \(|t|\le r\) the actual difference density of \(\widetilde\nu\times\widetilde\nu\) is at least \(\mu/\widetilde\mu^2\gg T/(L^2n^4)\), since \(x\) and \(x+t\) are in \(\widetilde\Omega\) for every \(x\in\Omega\). Also \(|K_M(t)|\gg M\) there, by positivity of \(w\) and the bound on the phase variation. The exact fourth-frequency constant \(B_4=\int|K_M|^4\ll L M^2\) follows from the full interval's same fixed-cubic binary-divisor bound; it is negligible relative to \(M^4\) on this strip. Therefore the centered fourth **complete** kernel has positive time-self contribution
+\[
+ \iint_{|\alpha-\beta|\le r}
+ (|K_M(\alpha-\beta)|^4-B_4)\widetilde\nu(\alpha)\widetilde\nu(\beta)
+ \,d\alpha\,d\beta
+ \gg \frac{T}{L^2 n^4}\frac{V}{n}M.                              \tag{9}
+\]
+For \(\delta\) near \(4\eta,\ M\asymp n^2\) this exceeds the \(\lambda^4\)-scale by \(n^{3/4+\delta-7\eta-o(1)}\); at exact power saturation it is \(n^{3/4-3\eta-o(1)}\), positive for \(\eta<1/4\). Formula (9) is explicitly for the unavoidable-band-width thickening just defined, not a claim that arbitrary unthickened dyadic boundaries have that overlap.
+
+Deleting a near-time diagonal in the **physical** \(n^4\)-term kernel causes very little: uniformly in the phase frequency, the sum over a disjoint partition into arcs \(J\) of length at most \(r\) of \(|\widehat{\nu\,\mathbf1_J}(d)|^2\) is at most \(r/\mu\) for normalized \(\nu\) on the unthickened original band. But the resulting Fourier term \(|\widehat\nu(d)|^2-\sum_J|\widehat{\nu\,\mathbf1_J}(d)|^2\) need not be nonnegative. It is therefore not legal to pass that *post-diagonal* expression to the complete coefficient majorant frequency by frequency. This identifies an actual remaining subtraction/cancellation requirement, not an obstruction to all future fourth-kernel arguments.
