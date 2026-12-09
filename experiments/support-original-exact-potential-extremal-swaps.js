@@ -12,7 +12,19 @@ for(const B of all){const E=energy(B);if(B.length===4&&E>T){T=E;A=B;}if(BigInt(E
 assert.equal(A.reduce((s,x)=>s+potential(A,x),0),T);
 for(const x of A)for(const z of ambient.filter(y=>!A.includes(y))){
  const V=A.filter(y=>y!==x).concat(z), D=energy(V)-T, linear=8*(potential(A,z)-potential(A,x));
- assert(D<=0);assert(Math.abs(D-linear)<=20*A.length**4);
+ const bin=[1,4,6,4,1], mixed=[];
+ for(let j=0;j<=4;j++){
+   let c=sums(A,4-j);
+   for(let i=0;i<j;i++){let next=new Map();for(const [h,m] of c){
+     next.set(h+P(z),(next.get(h+P(z))||0)+m);
+     next.set(h+P(x),(next.get(h+P(x))||0)-m);
+   }c=next;}
+   mixed.push(c);
+ }
+ let rem=0;
+ for(let i=0;i<=4;i++) for(let j=0;j<=4;j++)if(i+j>=2)
+   for(const [h,m] of mixed[i])rem+=bin[i]*bin[j]*m*(mixed[j].get(h)||0);
+ assert(D<=0);assert.equal(D-linear,rem);
 }
 assert.equal(R.reduce((s,x)=>s+potential(R,x),0),U);
 const n=BigInt(R.length),u=BigInt(U);
