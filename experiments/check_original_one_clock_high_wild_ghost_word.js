@@ -86,3 +86,27 @@ const a=lift(23n,p53), b=lift(29n,p71),q53=p53**5n,q71=p71**5n;
 const X=a+q53*mod((b-a)*inv(q53,q71),q71), z=z0+D*X;
 ck((z-z0)%D===0n&&mod((z-z0)/p53,q53)===23n&&mod((z-z0)/p71,q71)===29n,'same ordinary exponent preserves old clocks and selects both digits');
 console.log(JSON.stringify({nativeP:[53,71],C4Roots:16,C4TrueLag:joints.map(x=>String(x.t)),starTrueLag:o.map(x=>String(x.t)),allFourSourceMoments:true,oneClockBothPrimeDigits:true}));
+
+/* One actual wild word at polynomial depth: valuations of constituent exact
+   ghost curls occupy disjoint digit bands; no exponentiated-height estimate. */
+function vv(x,p){x=abs(x);if(x===0n)return Infinity;let w=0;while(x%p===0n){x/=p;w++;}return w;}
+function digitPack(factors,p,J){
+  const r=factors.length*J+1,m=p**BigInt(r);
+  let z=1n,expected=Infinity;
+  for(let i=0;i<factors.length;i++){
+    const a=factors[i],v=vv(a.a-a.b,p),P=p**BigInt(i*J);
+    ck(v===Infinity||v>=1&&v<J,'out-of-band literal ratio');
+    z=z*pow(a.residue(m),P,m)%m;
+    if(v!==Infinity)expected=Math.min(expected,i*J+v);
+  }
+  ck(vv(z-1n,p)===expected,'polynomial-depth packed LTE places');
+  return expected;
+}
+const cv0=Array.from({length:8},()=>I());
+const tail=cv0.slice();tail[7]=new Rat(1n+53n**3n);
+ck(digitPack(tail,53n,9)===66,'eighth factor last nonzero band');
+const oldC4=digitPack(four,53n,16);
+const realStar=o[0].units.map((u,i)=>u.div(o[1].units[i]));
+const oldStar=digitPack(realStar,71n,16);
+ck(Number.isFinite(oldC4)&&Number.isFinite(oldStar),'exact actual one-word nonzero');
+console.log(JSON.stringify({polynomialDepthBands:true,oldC4,oldStar,tailBand:66}));
