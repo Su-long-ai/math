@@ -1,0 +1,16 @@
+name: Native Jacobian isogeny price regression
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - .github/workflows/support-native-jacobian-isogeny-price.yml
+      - experiments/check-support-native-jacobian-isogeny-price.js
+permissions:
+  contents: read
+jobs:
+  exact-resultant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/check-support-native-jacobian-isogeny-price.js
