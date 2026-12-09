@@ -76,3 +76,58 @@ For any other \(E'\), the quadratic double cover of the target surface by \(w^2=
 In an actual two-prime sieve the folded kernel is the tensor \(K_q\otimes K_{q'}\), **not** a single \(K_Q\). Its current bound is \(Q^{7/2}\), and even after the valid roster balancing of §1 the present fold budget is \(n^5+T/Q^2\) (up to \(L\)). The off-diagonal term \(TQ^{3/2}\) is not small. No joint global squareclass estimate for \(H'/I\), and no native \(p\)-signed lower, follow from (5).
 
 [Exact regression](https://github.com/Su-long-ai/math/blob/84276641297d3ebe76aa3e3fec06ccfb9bf34bae/experiments/support_original_fixed_head_d1_odd_and_joint_contact.js) uses the 124 true rows over \(C=1449\), across 784 actual head groups, checking the complete balanced Paley square identity \(123072=118552+4520\) and 497 actual square hits. A pair of actual octets on those levels gives raw \((a,b)=(1,2)\), own lags \(506,658\), and canonical finite-field auxiliary divisor \(B_0=5\bmod53\), with 43 noncontact points on its private fibre and two simultaneous-contact points. The test prime here is auxiliary, not a fabricated original \(p\mid t\) mark.
+
+
+## 4. A real overlap gain without providing the modulus
+
+Only the following sharper part of the second contact can hide an odd \(a_q=v_q(D_1)\), away from the \(D\)-contact and the unary primes. If \(b_q=v_q(D_2)>a_q\), then \(v_q(H')=-b_q\); hiding the sign requires \(b_q\) even and hence \(q^2\mid D_2\). If \(a_q=b_q\), then
+\[
+ v_q(H')=-a_q+
+ v_q\left(\ell D_2/q^{a_q}+eD_1/q^{a_q}
+                   -q^{a_q}(D_1/q^{a_q})(D_2/q^{a_q})\right).
+\]
+An even resulting valuation requires the valuation on the right to be odd; in particular \(q^{a_q+1}\mid N\). This refinement is not the assertion that all double contacts cancel.
+
+One part can be globally priced even when **no modulus is given**. Let \(R\ge Q\) be any squarefree product of true contact primes with
+\[
+                  v_q(D_1)=v_q(D_2)=1,\qquad q^2\mid N
+                   \qquad (q\mid R).
+\]
+The number of actual proper octets admitting any such \(R\), across all signed \(C\)-levels, is at most
+\[
+                              L n^5(1+M/Q)^2 .           \tag{6}
+\]
+For one prime \(q>\sqrt{4M}\) dividing \(D_1\), the alternative \(q^2\mid D_2\ne0\) is impossible. Thus every \(D_2\)-mediated parity failure at some \(q\ge Q>\sqrt{4M}\) fits (6), away from the \(D\)-contact. At critical height this costs \(o(T)\) if \(T\ge n^{5+\delta}\), \(Q\ge n^{2-\delta/2+\epsilon}\) (with the usual parameter slack for \(M=n^{2+o(1)}\)). No assertion gives this particular product from the ordinary reduced denominator on the whole stock.
+
+For (6), expose the four actual roots of \(E\) and the actual head \(b\), knowing \(C,m=y-Z,\ell=a-b,B_0=b-l\). Write \(D_1=R u,\ D_2=R w\) with nonzero integers \(|u|,|w|\ll H\), \(H=1+M/Q\); both are units modulo \(R\). The \(R^2\) condition reads
+\[
+                 R\mid \ell w+u e,\qquad e=y-v.
+\]
+The true score congruence with \(B\equiv B_0,\ V\equiv v-m\bmod R\) gives
+\[
+ R\mid F_0(e),\qquad
+ F_0(X)=f(b)-f(B_0)-f(y-X)+f(y-X-m)-C,
+\]
+a nonzero quadratic (leading coefficient \(-3m\), \(m\ne0\) on the proper chart). For any specified \(u,w\), if the integer resultant of the linear polynomial \(uX+\ell w\) with \(F_0(X)\) is nonzero, integral Bézout says that \(R\) divides it. There are \(L\) actual \(R\)'s, without prefurnishing their primes. With \(R,u,w\) one knows \(B=B_0+Ru\) and \(V-v=Rw-m\ne0\), so the remaining actual \(v\) is a root of a nonconstant quadratic and there are at most two completions. This pays \(LH^2\) per physical prefix.
+
+In the zero-resultant case \(w/u\) is one of at most two rational values from \(F_0(-\ell w/u)=0\). Write \(u=k h,\ w=j_0 h\) with primitive signed pair \(k,j_0\) (here \(j_0\) is **not** the old signed gap \(j\)). Exact valuation one on the \(R\)-primes implies \(\gcd(R,h)=1\). Therefore
+\[
+        e=(Rz-\ell j_0)/k,\quad
+        |h|\ll H/\max(|k|,|j_0|),\qquad
+        |z|\ll H\max(|k|,|j_0|).
+\]
+There are \(O(H^2)\) possibilities for \((h,z)\) in this fixed primitive ratio, including rounding (its maximum is \(O(H)\)). For each, \(B,v,V\) are affine in \(R\) and the actual cubic score gives a polynomial of degree at most three in \(R\). It cannot vanish identically on a surviving proper row: the leading cubic would say that the three rational slopes \(u,-z/k,w-z/k\) give a signed zero sum of cubes. Since \(u\ne0\), Fermat's theorem for exponent three forces one of the other two slopes to be zero. If \(v\) is constant, the two remaining slopes coincide and their quadratic coefficients force \(B=V\) identically. If \(V\) is constant, the two slopes are opposite and their quadratic coefficients force \(B=-v\) identically. These are the excluded actual repeat or reflected canceling pair. A nonidentity gives at most three values of \(R\). This handles even the exceptional rational root at the same claimed price.
+
+In addition, the simultaneous **triple** contact \(q\mid D_1,D_2,D\) is entirely early supported. At \(B\equiv b-l,\ V\equiv v-m\),
+\[
+        D\equiv(j-r)(b+r-v)\pmod q ,
+\]
+since \(j-r=l-m\). Outside the unary \(j-r\) primes this reads \(v\equiv b+r\). Hence one early polynomial
+\[
+       R_E(b)=f(b)-f(b-l)-f(b+r)+f(b+r-m)-C
+\]
+absorbs the prime. Its leading quadratic coefficient \(3(l-m)\ne0\) on the proper chart, so its exact-zero cases cost \(Ln^5\) (fix \(E\), at most two \(b\), then use the genuine target \(b,C\)-roster size \(Ln\)). Outside that paid zero case include this nonzero vocabulary. The two classes of surviving obstruction may consequently be taken disjoint: \(q\mid D\) but \(q\nmid D_2\), or \(q\nmid D\) and the second-axis parity contact just described.
+
+For downstream inverse uses there is also a **conditional** \(q^2\) jet, not a modulus supplier. At a true double contact, fix early \(E,b\), supplied \(q\), and a target residue \(v_0\bmod q\); set \(V_0=v_0-m\) and \(B_0=b-l\), and write \(B=B_0+qu,\ v=v_0+qx,\ V=V_0+qw\). The score gives one linear equation on \((u,x,w)\bmod q\). If \(q^2\mid D_2\), it has \(w=x\) and the supplied digit \(x\) reads \(u\) if \(f'(B_0)\) is a unit. If \(q^2\mid N\), the other equation is \(\ell(w-x)+(y-v_0)u=0\bmod q\); with \(x\) supplied, the determinant is \((y-v_0)f'(V_0)+\ell f'(B_0)\). All nonunit primes for this determinant are early supported except a paid finite \(b\)-menu per \(E\): take its resultant in \(v_0\) with \(f(v_0)-f(v_0-m)=f(b)-f(b-l)-C\). That resultant is nonzero as a polynomial in \(b\) because at either infinity branch \(v_0\sim\gamma b,\ \gamma^2=l/m\), the determinant leads with \(-3(1+\gamma^3)b^3\). A rational \(l/m\ne1\) excludes \(1+\gamma^3=0\). Zero \(f'(B_0)\) likewise gives at most two actual \(b\). This only reads the remaining residue digits once the named \(q\) and the real target digit have been given.
+
+The [expanded exact regression](https://github.com/Su-long-ai/math/blob/e158f2662d906158e88c991b65a18d93ac2bca1c/experiments/support_original_fixed_head_d1_odd_and_joint_contact.js) includes two actual compatible octets at \(C=126\), native \(p=131\mid t=\pm35894\) of exact first depth, with \(q=19>\sqrt{4M}\), first depths \((1,1)\), \(N=\pm1083\) and \(q\nmid D\). One early resultant is \(26676\) and the other vanishes exactly; both reconstruction formulas apply without departing from the literal lag chart.
