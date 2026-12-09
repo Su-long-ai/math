@@ -31,3 +31,12 @@ for(const [C,byH] of cells){let m=0,b=0;
 assert(b2<=n*hh&&one*one<=T*b2,'original RMS inequality');
 assert(bmax>1&&one>0&&T>one,'need nontrivial adaptive gap test');
 console.log(JSON.stringify({roots:[a,y,A,Z],C,U,j,r,X,Y,resultant:N.toString(),levels:ct,largestNamedMultiplicity:bmax,oneSided:one,unrestrictedProper:T,squareAdaptive:b2,headwiseSquares:hh}));
+
+const H=new Map(),D=new Map();
+for(const a of rs)for(const y of rs){const j=a-y,u=phi(a)-phi(y);if(!j)continue;for(const Z of rs){const s=u+phi(Z),k=s+':'+j;if(!H.has(k))H.set(k,new Map);const m=H.get(k);m.set(u,(m.get(u)||0)+1);}}
+let dirty=0,wit=0,cleanMax=0,mix=0;
+for(const m of H.values()){const v=[...m.values()],sz=v.reduce((a,b)=>a+b,0);if(m.size>1){dirty+=sz;wit+=sz*sz-v.reduce((a,b)=>a+b*b,0);mix++;}else cleanMax=Math.max(cleanMax,sz);}
+let chordF=new Map(),jlist=new Map;for(let a of rs)for(let y of rs){const j=a-y,u=phi(a)-phi(y);if(!j)continue;if(!jlist.has(j))jlist.set(j,[]);jlist.get(j).push(u);chordF.set(u,(chordF.get(u)||0)+1);}
+let rhs=0;for(const v of jlist.values())for(const U of v)for(const V of v)if(U!==V)rhs+=chordF.get(U-V)||0;
+assert(dirty<=wit&&wit===rhs&&cleanMax<=6&&dirty>0,'mixed true three-root cell estimate');
+console.log(JSON.stringify({uncappedMixedTriples:dirty,nonzeroOrderedWitnesses:wit,mixedCells:mix,maxUnmixedPhysicalLifts:cleanMax}));
