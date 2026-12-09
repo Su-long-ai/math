@@ -1,6 +1,6 @@
 # Exact curve closure for the combined \(H'/I\) kernel on the fixed-head signed cut
 
-**Verified geometry candidate for independent audit; unrestricted scalar theorem still OPEN.** This note gives the detailed curve lemma needed in the combined square-sieve proposal. It does not by itself supply curves to a native roster or give an above-self estimate at its assigned prime.
+**Independently audited curve geometry; unrestricted scalar theorem still OPEN.** This note gives the detailed curve lemma needed in the combined square-sieve proposal. It does not by itself supply curves to a native roster or give an above-self estimate at its assigned prime.
 
 Use the literal variables of [c96f5b19, §§1–3](https://github.com/Su-long-ai/math/blob/c96f5b19c6895b17c8609551873132117a4c6b05/notes/support-original-fixed-head-d1-odd-and-joint-contact.md). Fix \(a,b,C\), with \(\ell=a-b\ne0,\ a+b\ne0,\ C\ne0\). Source \(E=(a,y,A,Z)\), target \(F=(b,v,B,V)\), \(l=a-A,\ m_E=y-Z\). The target cubic surface is \(f(v)-f(V)=f(b)-f(B)-C\), \(f(X)=X^3+\kappa X\). Write \(m_F=v-V,\ W_F=v+V,\ B_0=b-l=A-\ell\), and \(D_1=B-B_0,\ D_2=m_E-m_F\). The combined representative is \(J=H'/I\). The original *raw* numerator/denominator zeros are masked rather than taking a potentially cancelled fraction modulo a test prime. In particular \(j=a-y,\ r=A-Z,\ j-r=l-m_E\) and the corresponding target gaps \(k=b-v,\ s=B-V,\ k-s\) may be included in the unary open gates.
 
