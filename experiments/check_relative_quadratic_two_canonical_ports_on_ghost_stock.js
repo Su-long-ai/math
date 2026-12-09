@@ -189,6 +189,16 @@ check(os[0]===old0[0]&&mod(os[1]+old0[1],Q)===0,'same old additive channel and o
 const ell=x=>[1,2,4,3].indexOf(x);
 check(mod(ell(os[1])-ell(old0[1]),Q-1)===ell(Q-1),'arbitrary fully active old Mellin exponent uses the same one global gauge scalar');
 check(f(a)-(g(E)-g(F))===f(ES[1])+(g(ES)-g(FS)),'identical exact source ghost under physical slot swap');
+
+const pos=(E,F)=>{const [a,y,A,Y]=E,[b,v,Z,V]=F;return [[v,y,V,Y],[b,a,Z,A]];};
+const neg=(E,F)=>{const [a,y,A,Y]=E,[b,v,Z,V]=F;return [[a,b,A,Z],[y,v,Y,V]];};
+const upperLower=([a,y,A,Y])=>[A,Y,a,y];
+for(const [E1,F1,sgn] of [[...pos(E,F),-1],[...neg(E,F),1]]){
+ const c=live(E1,F1,p);
+ check(g(E1)-g(F1)===g(E)-g(F),'within-exact-lag positive or negative slot switch');
+ check(mod(c.h-sgn*a0.Hc,p)===0&&mod(c.Hc-sgn*a0.h,p)===0&&c.sign===a0.sign,'two actual same-t additive charts exchange Hprime and Hc');
+}
+check(live(upperLower(E),upperLower(F),p).sign===a0.sign,'relative sign symmetric in the two original lag shores');
 const signs=[];
 for(const x of boards){
  check(x.rows[1].z===8*x.rows[0].z,'actual same rational cube class, not merely congruence');
