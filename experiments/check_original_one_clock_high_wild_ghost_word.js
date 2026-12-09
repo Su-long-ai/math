@@ -110,3 +110,26 @@ const realStar=o[0].units.map((u,i)=>u.div(o[1].units[i]));
 const oldStar=digitPack(realStar,71n,16);
 ck(Number.isFinite(oldC4)&&Number.isFinite(oldStar),'exact actual one-word nonzero');
 console.log(JSON.stringify({polynomialDepthBands:true,oldC4,oldStar,tailBand:66}));
+
+/* A real nonzero exact-score clone proves the residual off-diagonal is literal. */
+const cloneP=1112143n;
+const clone=[[24n,10n,9n,2n],[27n,19n,16n,15n],[303n,12n,319n,167n],[330n,201n,610n,584n]];
+for(let d=2n;d*d<=cloneP;d++)ck(cloneP%d!==0n,'clone prime not prime');
+const cloneFlat=clone.flat();
+for(const map of [x=>x,f]){
+ const v=cloneFlat.flatMap(x=>[mod(map(x),cloneP),mod(-map(x),cloneP)]);
+ ck(new Set(v).size===32&&!v.includes(0n),'clone signed injection');
+}
+ck(clone.every(e=>level(e)===12103n)&&score(clone[0])===score(clone[1])&&score(clone[2])===score(clone[3]),'actual C and exact score pair');
+const cloneQuad=[paired(clone[0],clone[2],cloneP),paired(clone[1],clone[3],cloneP),paired(clone[0],clone[3],cloneP),paired(clone[1],clone[2],cloneP)];
+ck(cloneQuad.every(e=>e.t===-27803575n),'all four physical lags identical and nonzero');
+for(let i=0;i<8;i++){
+ ck(cloneQuad[0].units[i].mul(cloneQuad[1].units[i]).div(cloneQuad[2].units[i]).div(cloneQuad[3].units[i]).key()==='1/1','genuine score clone survives');
+ ck(cloneQuad.some(a=>cloneQuad.some(b=>a.units[i].mul(b.units[i]).key()!=='1/1')),'test nontrivial same sign');
+}
+const actualEdges=cloneQuad.concat(joints,o);
+for(const A of actualEdges)for(const B of actualEdges){
+ const ai=[0,1,4,5]; // one true lag quartet
+ ck(ai.some(j=>A.units[j].mul(B.units[j]).key()!=='1/1'),'two positive edges cannot multiply to unity');
+}
+console.log(JSON.stringify({clonePrime:String(cloneP),cloneC:"12103",cloneLag:"-27803575",physicalRoots:16,actualCoherentClone:true,actualPositivePairs:actualEdges.length**2}));
