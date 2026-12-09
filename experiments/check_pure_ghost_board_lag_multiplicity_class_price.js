@@ -74,7 +74,8 @@ const A=[...new Set(rows.flatMap(({F,a,b})=>[...F,...a.E,...b.E]))];
 const f=u=>u**3, g=([a,b])=>f(a)-f(b), md=(u,p)=>((u%p)+p)%p;
 function check(ok,why){if(!ok)throw Error(why);}
 function cls(z){let D=1,m=Math.sign(z),n=Math.abs(z);for(let p=2;p*p<=n;p++)if(n%p===0){let j=0;while(n%p===0)n/=p,j++;D*=p**(j%3);m*=p**Math.floor(j/3);}if(n>1)D*=n;return [D,m];}
-const H=new Map, diffs=new Map;
+const H=new Map, cleanH=new Map, diffs=new Map;
+for(const a of A)for(const b of A)for(const c of A)for(const d of A)if(new Set([a,b,c,d]).size===4){const t=f(a)-f(b)-f(c)+f(d);cleanH.set(t,(cleanH.get(t)||0)+1);}
 for(const x of A)for(const y of A){const d=f(x)-f(y);diffs.set(d,(diffs.get(d)||0)+1);}
 for(const [a,m] of diffs)for(const [b,n] of diffs){const t=a-b;H.set(t,(H.get(t)||0)+m*n);}
 const ans=[];
@@ -90,7 +91,7 @@ for(const {F,y,N,a,b,C} of rows){
  const M=Math.max(...A.map(Math.abs)), mask=[];
  for(let t=-M;t<=M;t++)if(md(D*f(t),p)===md(f(x),p)&&md(D*f(t),q)===md(f(X),q))mask.push(t);
  check(mask.length<=9&&mask.includes(m)&&2*M<p*q,'finite genuine CRT class read');
- ans.push({y,C,N,D,m,exactLags:[a.t,b.t],rawHistogram:[H.get(a.t),H.get(b.t),H.get(z)],third:z,CRT:mask});
+ ans.push({y,C,N,D,m,exactLags:[a.t,b.t],rawHistogram:[H.get(a.t),H.get(b.t),H.get(z)],cleanRawHistogram:[cleanH.get(a.t)||0,cleanH.get(b.t)||0,cleanH.get(z)||0],third:z,CRT:mask});
 }
 let cells=0,lo=true;
 for(const y of A)for(const p of [193,199]){
