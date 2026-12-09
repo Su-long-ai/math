@@ -98,3 +98,83 @@ assert(ordered(z-t).some(([u,v])=>u===low[1][0][1]&&v===low[1][1][1]));
 console.log(JSON.stringify({n:A.length,M:Math.max(...A),p,Q,sixes,referenceRoots:refs,referenceScores:[C1,C2],C3:C2-C1,
   upperScores:[d,dp],lag:t,lateScoreDifference:z,lateMateDifference:zz,
   nativeIResidues:nativeISigns,candidateBinaryLiftCounts:[ordered(z).length,ordered(z-t).length]}));
+
+/* Fixed common right reflection and the separate 64-chart diagnostic.
+ * First fixture above remains byte-for-byte unchanged. The second one has a
+ * genuinely injective signed ambient raw AND score dictionary. */
+function testH(ordinary, pairShores, referencePairs, p, Q, expectedLive, expectedH, expectedI) {
+  const mod=x=>(x%p+p)%p;
+  const inverse=x=>{
+    for(let a=1;a<p;a++)if(mod(x*a)===1)return a;
+    throw new Error('inverse of a nonunit');
+  };
+  const rawNames=[...pairShores.flat(),...referencePairs.flat()];
+  assert.equal(new Set(rawNames).size,16);
+  assert(rawNames.every(x=>ordinary.includes(x)));
+  const signed=ordinary.flatMap(x=>[x,-x]);
+  const signedIsolated=[new Set(signed.map(mod)).size===signed.length,
+    new Set(signed.map(x=>mod(f(x)))).size===signed.length];
+  const offsets=[0,...referencePairs.map(([x,y])=>key(x,y))];
+  const D=pairShores.map(v=>Array.from({length:3},(_,i)=>v.slice(2*i,2*i+2)));
+  const lag=key(...D[0][0])-key(...D[1][0]);
+  assert(lag!==0&&lag%(p*Q)===0);
+  for(let i=0;i<3;i++)for(let t=0;t<2;t++)
+    assert.equal(key(...D[t][0])-key(...D[t][i]),offsets[i]);
+  const ports=[[0,1],[0,2],[1,2]];
+  for(let t=0;t<2;t++)for(const [i,j] of ports){
+    const mi=mod(D[t][i][0]+D[t][i][1]), mj=mod(D[t][j][0]+D[t][j][1]);
+    const hi=mod(f(D[t][i][0])+f(D[t][i][1])), hj=mod(f(D[t][j][0])+f(D[t][j][1]));
+    assert(mod(mi**2-mj**2)!==0&&mod(hi-hj)!==0);
+  }
+  function chart(mask, left, right){
+    const reflect=([x,y])=>[-y,-x];
+    const L=left.map((xy,i)=>mask&(1<<(2*i))?reflect(xy):xy);
+    const R=right.map((xy,i)=>mask&(1<<(2*i+1))?reflect(xy):xy);
+    const bank=L.map(([x,y],i)=>{
+      const [z,w]=R[i], u=mod(x-z),v=mod(y-w);
+      assert.equal(key(x,y),key(...left[i])); assert.equal(key(z,w),key(...right[i]));
+      assert.equal(x-y,left[i][0]-left[i][1]); assert.equal(z-w,right[i][0]-right[i][1]);
+      return [u,v,mod(f(x)-f(z)),mod(u*v)];
+    });
+    let kernel=1;
+    const H=[], I=[];
+    for(const [i,j] of ports){
+      const [dx,dy,dg,dn]=bank[i].map((x,k)=>mod(x-bank[j][k]));
+      kernel=mod(kernel*mod(mod(dx*dy)*mod(dg*dn)));
+      if(dx&&dy){
+        const leftFormula=mod(mod(dg*dn)*inverse(mod(dx*dy)));
+        const independentFormula=mod(dg*mod(bank[i][0]*inverse(dx)+bank[j][1]*inverse(dy)));
+        assert.equal(leftFormula,independentFormula);
+        H.push(leftFormula);
+      }else H.push(null);
+      const j0=mod(L[i][0]-L[i][1]),r0=mod(L[j][0]-L[j][1]);
+      const k0=mod(R[i][0]-R[i][1]),s0=mod(R[j][0]-R[j][1]);
+      const C=mod(key(...L[i])-key(...L[j]));
+      I.push([C,j0-r0,k0,s0,k0-s0,j0*k0-r0*s0].reduce((v,x)=>mod(v*x),1));
+    }
+    return {kernel,H,I};
+  }
+  let live=0;
+  for(let mask=0;mask<64;mask++){
+    const c=chart(mask,...D); assert.deepEqual(c.I,expectedI);
+    const allLive=c.H.every(x=>x!==0&&x!==null);
+    assert.equal(allLive,c.kernel!==0);
+    live+=Number(allLive);
+  }
+  assert.equal(live,expectedLive);
+  const common=chart(42,...D), transposed=chart(42,D[1],D[0]);
+  assert.deepEqual(common.H,expectedH);
+  assert.equal(common.kernel,transposed.kernel);
+  assert.deepEqual(common.H,transposed.H);
+  for(const d of D)assert(chart(42,d,d).kernel!==0);
+  return {physicalNames:rawNames,n:ordinary.length,M:Math.max(...ordinary),p,Q,lag,
+    signedIsolated,liveOutOf64:live,allRightMask:42,allRightH:common.H,allRightI:common.I,K:common.kernel};
+}
+const older= testH(A,sixes,refs,83,Q,56,[24,49,82],[46,44,1]);
+const B=Array.from({length:72},(_,i)=>72*(i+1)).concat([5251]);
+const newer= testH(B,[[432,1728,1872,1296,2952,3456],[2232,2736,720,648,3096,3672]],
+  [[4608,4752],[2880,2376]],149,2,64,[108,126,5],[127,111,39]);
+assert.deepEqual(older.signedIsolated,[false,false]);
+assert.deepEqual(newer.signedIsolated,[true,true]);
+assert.equal(B.reduce(gcd),1);
+console.log(JSON.stringify({simultaneousNativeH:older,signedNativeH:newer}));
