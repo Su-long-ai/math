@@ -4,6 +4,7 @@ on:
     branches: [research/support-integration]
     paths:
       - experiments/support_four_exchange_proper_coordinate_obstruction.js
+      - experiments/support_true_three_recut_native_bridge.js
       - .github/workflows/support-four-exchange-proper-coordinate.yml
   workflow_dispatch:
 permissions:
@@ -17,3 +18,4 @@ jobs:
         with:
           node-version: '22'
       - run: node experiments/support_four_exchange_proper_coordinate_obstruction.js
+      - run: node experiments/support_true_three_recut_native_bridge.js
