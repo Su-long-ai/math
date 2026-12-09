@@ -77,3 +77,28 @@ Use \(P^{1/4}\) in place of \((nP)^{1/4}\) if only nonzero wild digits are retai
 **Boundary.** This proves an upper on source-adaptive short numerical arc forecasts and a finite common-clock upper in an actual multi-prime stock. It supplies neither a locally reassigned native prime nor a positive mass lower for any fixed additional nonprincipal ordinary \(v\); in particular it cannot be used to claim excess over empirical self-diagonals or close the scalar theorem. No head-adaptive \(z(E,b),w(E,b)\) is allowed here: it would generally destroy the single fixed-port fibre used in §1. In §2 the early arc may depend on \(E\) but must be chosen once for the whole dyadic bank.
 
 [Exact physical and arithmetic regression](../experiments/check_original_cross_prime_angle_clusters.js): two genuine signed-injective old incidences of one real source at \(p=71,79\), at exact cubic level \(C=19\), exhibit a literal common angle \(1/2\) under a fixed output scaling. Shifting the wild digit by one instead keeps the denominator's own prime and makes two different unreduced fractions. The test also scans all 40,796 nonzero-wild labels on the finite dyad [42,84), checks 16,320 nontrivial short intervals and 24,116 ordered-position difference congruences (largest cluster five), including 22,753 unreduced interval memberships. Finite arithmetic is not an asymptotic supplier.
+
+## 4. One parameter for genuinely frozen, edge-dependent secondary packets
+
+The [lag-wide dictionary and frozen progression](https://github.com/Su-long-ai/math/blob/19454dc5f248cba645d39fd9aafb484fb046eed8/checkpoints/original-lag-wide-primitive-base-and-frozen-secondary-angular-windows.md) may assign a dictionary member \(g_e\) and an actual secondary freezing step \(k_e\) only after reading the *real* lag. For the common parameter statement below, impose \(1\le k_e\le K_0<P\), and allow \(g_e\) from a single dictionary of size \(L\). For example the real \(k_e\) may be the least common multiple of \(q(q-1)\) on the genuine secondary subproduct of controlled height. The actual old phase and any fixed frozen secondary phase can be included in \(c_e\). The offsets \(v_0(e)\) can also be edge-dependent and fixed before the average, since their contribution \(e(v_0(e)A_e)\) is another unit multiplier. In this version the actual ordinary power on each edge is \(v_0(e)+k_e v\) with **one common \(v\)**; we no longer claim a common numerical ordinary power on all edges.
+
+Apply the elementary cluster proof to \(k_e A_e\). If the original relative wild digit is nonzero, multiplication by \(k_e<P\le p\) preserves its private prime in the reduced denominator. At one \(p\), there is still at most one new angle in a \(1/H\)-arc. For a specified new angle and a given \(k\), the old wild digit is determined uniquely; the old tame digit has at most \(\gcd(k,p-1)\) choices, with the same constant physical fibre per choice and per dictionary base. Therefore the old multiplicity across all allowed steps is at most
+\[
+ L\sum_{k\le K_0}\gcd(k,p-1)
+ \ \le\ L\sum_{d\mid p-1}\varphi(d)\lfloor K_0/d\rfloor
+ \ \le\ L K_0.
+\]
+Here the displayed last \(L\) absorbs the ordinary divisor factor. This is smaller than enumerating all \(K_0^2\) possibilities. The resulting per-source arc bound at \(H=\lceil P^3\rceil\) on this nonzero branch is \(L K_0\sqrt P\).
+
+If the wild digit is zero, the new angle in an arc is again just one \(r/d\). The actual \(p\equiv1\bmod d\) and at most \(L K_0\) physical incidences per \(p\) give \(L K_0(1+P/d)\). On the other hand, the order-\(d\) new tame angle implies that \(I/w_E\) is a root of unity modulo \(p\) of order dividing \(kd\) for at least one \(k\le K_0\). Take the Galois-stable union of \(\mu_{kd}\) over all \(k\le K_0\); it has at most \(dK_0(K_0+1)/2\) elements. For the same early \(E,b\), the product of the nonzero three-sheet evaluations over this union then has log-height \(O(dK_0^2\log n)\), and every corresponding actual \(p\) divides it. There are at most \(3L\) true completions of a fixed actual \(E,b,p\) even without naming the tame output, by the original upper-mate/score decoder. Summing the \(O(dK_0^2)\) prime names over the \(n\) heads thus costs \(L ndK_0^2\) at this source, **not** another factor \(K_0\) from a second fibre guess. Taking the minimum gives \(L(K_0+K_0^{3/2}\sqrt{nP})\) for this branch. Exceptional early prefixes are handled by the previous rule; both this norm and the original shifts are independent of the actual unknown \(k_e\).
+
+The same positive Fourier completion as in §3 now gives the joint, frozen-data upper
+\[
+  \left(\frac1H\sum_v\bigg(\sum_E\Big|\sum_{F,p}
+          c_e\,e((v_0(e)+k_e v)A_e)\Big|\bigg)^2\right)^{1/2}
+ \ll L n^2 K_0^{3/4}(nP)^{1/4}\left(\sum_e|c_e|^2\right)^{1/2},
+ \qquad H=\lceil P^3\rceil.
+\]
+For a nonzero-wild stock the factor \(K_0^{3/4}(nP)^{1/4}\) can be replaced by \(K_0^{1/2}P^{1/4}\). One may equally express the frozen secondary phases of any genuinely supplied branch as part of the stationary coefficients. In the full case the previous normalized power advantage holds with the extra margin requirement \(\beta/2+\log_n Q+(3/2)\log_n K_0<\delta\). For a true moderate frozen subpacket \(K_0\le n^{2\nu}\), the extra cost in this exponent condition is only \(3\nu\). This does not supply moderate packets on the exclusively large-factor alternative, apply to an edge-dependent \(v\), or prove any signed lower on the stock. It needs no additional thinning to a single \(k\) name or single positive integer base.
+
+The same regression checks 7,512 exact tame lifts with variable steps at most 12 in its complete dyad; the largest gcd-sum was 52. This tests the arithmetic preimage relation, not the supplier of frozen packets.
