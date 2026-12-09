@@ -78,12 +78,51 @@ Exact equality \(d=d'\) and shared physical target names cost \(LR_{12}\): fixin
 
 For a single recut, an alternative sufficient high-spectrum condition follows from the signed triangle count \({\cal N}\gg \mu S^3/(L\tau_U\tau_W\tau_Z)\). Keeping references \(C\) with degree a constant fraction of \({\cal N}/w\) gives \(R_C\gg\mu S^2\tau_U\tau_W/(L\tau_Z)\). Reorienting the same true triangle can put the smallest coefficient in \(Z\), so this threshold is available when \(\mu S^2\max_i\tau_i\gg P Q_0\) with margin. For each fixed such reference the internal raw overlaps cost \(Ln\) stars (a shared head leaves a fixed nonzero unit binary sum or difference), negligible since the retained degree already exceeds \(P\) by a power. The usual \(O(n)\)-bad-prime-per-star bound charged against its whole reference square pays score-alias deletion on typical primes. Then apply the same fixed-bin identity to the same old coefficient dyad. None of these upper-band criteria proves an unrestricted global count.
 
-## 3. An all-band version for four actual roots
+## 3. An all-band signed native octet supplier through the true four-root lag classes
 
-The same raw-congruent chord bank gives a simpler result on **two actual chords**, with no near-maximum amplitude requirement. On any dominant \(\Omega\), \(V^4\gg T_B/T_4\gg T/(Ln^2)\), so the argument before the level vector gives \(S_\ell\gg T/(L\ell n^4)\). Choose one common signed magnitude dyad of actual nonzero \(c_d\)'s carrying \(S_\ell/L\) in genuine chord occurrences, and use chord weight \(a_d=|c_d|\). This dyad exists by the finite number of relevant scales and signs; magnitudes below \(n^{-30}\) are negligible. Unlike an unsigned raw mean, the dyad's weighted band contraction is exactly \(\left|\sum a_d c_d\right|=\sum a_d^2\). Each individual chord loses only \(O(n)\) primes upon requiring original \(p\)-score isolation for both its roots. Thus the lost weighted contraction averaged over \(J\asymp P/\log P\) primes is an \(O(n/J)=o(1)\) fraction.
+The high-band exponents of §1 can be dropped for a **specified balanced octet substock**. It keeps the unweighted two-chord signed scale, rather than dominating the full untrimmed eight-root diagonal. Use any dominant \(\Omega\), the same typical auxiliary choice \(N_\ell\le Ln^2/\ell\), and
+\[
+ \beta+b<\delta,\qquad \lambda+2b<\tfrac14+\tfrac{\delta}{4}
+\]
+with fixed positive slack, where \(\lambda>0\) is chosen sufficiently small. The following power margins can be accommodated simultaneously since \(b,\lambda\) can be arbitrarily small fixed constants.
 
-At any of the resulting typical primes, use the bin identity of §2 directly on that dyad's chord occurrences, with at most \(p\) bins and no reference requirement. It gives a signed total \(\gg (S_\ell/L)^2/p\). Exact score ties cost \(LS_\ell\) by the true chord divisor bound. For a given directed chord, a shared actual root at either end of the other chord reads its mate by \(p\)-isolation; the absolute shared-root cost is also \(LS_\ell\). Thus if \(\beta+b<\delta\) with a fixed margin, typical original primes have a positive above-self same-band signed reading of \(c_t\) with **four distinct actual roots**, \(t=d-d'\ne0\) and \(p\ell\mid t\), and both physical chord-label readings \(c_d,c_{d'}\) on that same band and dyad. This version does not add the lower two chords at the same \(C\): that is precisely what the level vector in §1 or the thick references in §2 do, at additional thresholds.
+### Unweighted four-root input on one spectral dyad
+
+For actual true chords, the positive contraction
+\[
+ \sum_d r_\ell(d)|c_d|\ge\left|\sum_d r_\ell(d)c_d\right|
+ \ge V^2/\ell-n
+\]
+comes from the same pointwise residue inequality. Here \(V^4\gg T_B/T_4\gg T/(Ln^2)\). Select one common sign-and-magnitude dyad of actual nonzero \(c_d\)'s carrying at least \(V^2/(L\ell)\) in unweighted chord contraction (there are only logarithmically many relevant scales and signs). **Do not attenuate each chord by \(|c_d|\)** in this step. All chords in the chosen dyad carry weight one; their same-sign contraction is \(\sum|c_d|\). Original \(p\)-input and score isolation then costs only \(O(n/J)\) of this contraction on average, because each true chord loses \(O(n)\) prime names. At density-one native primes the contraction still has this size.
+
+Bin its surviving actual chord occurrences by \(d\bmod p\) and apply the same Jensen/Cauchy square. Its signed sum for ordered pairs, with whole lag \(t=d-d'\), is \(\gg V^4/(L p\ell^2)\). The exact score-tie self term is at most \(LN_\ell\), and physical shared-endpoint contacts are at most \(O(N_\ell)\) by \(p\)-isolation and same-bin mate recovery. They are power-smaller by \(\beta+b<\delta\). Thus the same signed lower holds on four **distinct** target roots with \(t\ne0\), \(p\ell\mid t\), and both true chord readings in the same original dyad.
+
+### Prune thin and root-hub native lag classes without using the sign of the lag
+
+Write \(m_{p,t}\) for the number of these four-root ordered physical tuples at the actual nonzero lag \(t\). Each \(t\) has \(O(1)\) native prime names, and the total number of possible distinct lags is at most \(N_\ell^2\). Using \(\sum_t c_t^2=1/\mu\), the pooled absolute contribution of classes with \(m_{p,t}<H\) is at most
+\[
+ \sum_{\substack{p,t\\0<m_{p,t}<H}} m_{p,t}|c_t|
+ \ll L H N_\ell/\sqrt\mu .
+\]
+Choose \(H=\left\lfloor n^{-\eta}\sqrt{T_B}/(\ell n^2)\right\rfloor\) with small fixed \(\eta>0\); this grows as a power. The error is \(o(V^4/(L\ell^2))\).
+
+Call a nonempty \((p,t)\) a **root-hub class** if one actual raw root is present in at least \(n^{-\lambda}m_{p,t}\) of its four-root tuples. In a dyad \(K\le m_{p,t}<2K\), a fixed choice of that root and one of its four slot positions leaves a genuine three-signed-cubic exact sum with at least \(n^{-\lambda}K/4\) realizations. The original triple representation function for that sign pattern has squared sum exactly \(T_6\) (its transform is a product of three copies of \(F,\overline F\)). Thus there are \(\ll L n^{1+2\lambda}T_6/K^2\) such \((p,t)\) in that dyad, multiplying by the \(n\) possible actual roots, the fixed slot count, and \(O(1)\) actual \(p\)-names per nonzero \(t\). A second Cauchy with the same ordinary-band Parseval bound gives, across all these hub dyads,
+\[
+ \sum_{\mathrm{hub}(p,t)} m_{p,t}|c_t|
+ \ll L n^\lambda\sqrt{n T_6/\mu}
+ \ll (V^4/\ell^2)\ L n^\lambda \ell^2 n/T^{1/4}
+ =o(V^4/(L\ell^2)).
+\]
+This is a true signed-measure error estimate; the root hub was not selected by a favorable sign of \(c_t\). The pooled input scale is \(J V^4/(L P\ell^2)\gg V^4/(L\ell^2)\) after absorbing the prime logarithm. By Markov both deletions leave the claimed signed scale at density-one individual native primes. The unweighted survivor sum is still \(\gg V^4/(L p\ell^2)\), and every retained class has \(m=m_{p,t}\ge H\) with maximum raw root frequency \(<mn^{-\lambda}\).
+
+### Balanced disjoint refolding at each exact named \((p,t)\)
+
+Make two copies of the same actual roster of \(m\) tuples. Pair an upper tuple \(U\) with a lower tuple \(W\) of this roster only if their roots are mutually disjoint and their first chord scores differ. This last constraint excludes the true \(C=0\) degeneration. With the common ordered lag \(t\), the two rows built by pairing corresponding upper and lower chords have the same exact \(C\), and the new record is a genuine original eight-root octet at the **same** \(p\ell\mid t\). All four of its true chord readings remain in the same original signed dyad. For each side at most \(4mn^{-\lambda}+L\) mates are forbidden: a shared raw name is a root-degree veto; an identical first chord score fixes both true chord scores and costs only \(L\). This argument is local to the exact prime and lag, not a matching of independently drawn atoms.
+
+There is a balanced deterministic choice of \(D=\lfloor n^\rho\rfloor\) matches per tuple, where \(\rho>0\) is sufficiently small and \(D\ll n^\lambda,\ LD=o(H)\). Iterate perfect bipartite matchings. For a new match also forbid every raw name previously used as a lower partner of the same upper tuple, and each previously used lower first-chord score. Per upper tuple these additional vetoes cost at most \(4Dmn^{-\lambda}+LD\). The same bound holds per column: for each earlier matching, the lower tuples containing one of its four named roots, or having its same first score, had distinct upper owners by bijectivity. Thus on both sides the allowable degree stays \(>m/2\), which implies Hall's condition. Choose, for example, a deterministic lexicographic perfect matching in each round. The \(D\) partners per upper tuple are mutually physically private, have distinct resulting exact levels \(C\), and every lower tuple is used exactly \(D\) times. An individual fixed anchor can also avoid an externally supplied small root list directly by the same degree bound, without asserting arbitrary lists preserve every column of a simultaneous matching.
+
+The resulting selected original octets have unit weight, and their signed whole-lag sum is **exactly \(D\) times** the signed surviving four-root sum, even at negative \(c_t\), because the upper marginal is constant in every true \((p,t)\) history. In particular at density-one native primes the selected signed octet sum is \(\gg D V^4/(L p\ell^2)\), with the same underlying two-chord above-self comparison multiplied by \(D\). No selection of partner or pruning criterion sees the sign of the full lag reading \(c_t\). This transport does not give dominance over the diagonal of the *untrimmed* eight-root ledger, and it is not an \(H'\) or \(I\) claim. It replaces the extra amplitude threshold only for this balanced selected population.
 
 ## Verification boundary
 
-The finite regression measures the actual original sum on a symmetric discrete circle, selects one of its true amplitude bands and reads the exact integer frequencies from that single band. It checks the convolution contraction, native bin squares, exact diagonal and contact budgets, and a proper true octet with nonzero \(p\ell\)-marked lag. A separate true three-recut fixture checks the weighted square; a finite calibration cannot demonstrate a power-excess hypothesis or an asymptotic native lower.
+The finite regression measures the actual original sum on a symmetric discrete circle, selects one of its true amplitude bands and reads the exact integer frequencies from that single band. It checks the convolution contraction, native bin squares, exact diagonal and contact budgets, and a proper true octet with nonzero \(p\ell\)-marked lag. A separate true three-recut fixture checks the weighted square and the balanced Hall refolding at the full same-exact-lag roster; a finite calibration cannot demonstrate a power-excess hypothesis or an asymptotic native lower.
