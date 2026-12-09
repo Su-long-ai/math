@@ -16,6 +16,17 @@ for(const d of scores)byRes[mod(d)].push(d);
 let seed=0x2bf9ad85;
 function choose(a){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return a[(seed>>>8)%a.length];}
 const privateNames=a=>new Set(a).size===a.length;
+function live(s){
+  const g=[s.up,s.lower[0].a,s.lower[1].a].map(([x,y])=>x-y);
+  const h=[s.up2,s.lower[0].ap,s.lower[1].ap].map(([x,y])=>x-y);
+  const c=[0,...s.lower.map(r=>r.C)];
+  if(c.some(x=>!mod(s.d-x)))return false;
+  for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
+    if([c[j]-c[i],g[i]-g[j],g[i]+g[j],h[i]-h[j],h[i]+h[j],
+        h[i],h[j],g[i]*h[i]-g[j]*h[j]].some(x=>!mod(x)))return false;
+  }
+  return true;
+}
 let sample;
 for(let round=0;round<4000&&!sample;round++){
   const d=choose(scores),dp=choose(byRes[mod(d)]),t=d-dp;
@@ -30,7 +41,16 @@ for(let round=0;round<4000&&!sample;round++){
         const used=[...a,...ap,...q];
         if(!privateNames([...up,...up2,...used])) continue;
         const second=stars.find(s=>s.C!==C&&privateNames([...s.used,...used]));
-        if(second&&!sample) sample={d,dp,t,up,up2,lower:[second,{r,rp,C,a,ap,q,used}]};
+        if(second&&!sample){
+          const cand={d,dp,t,up,up2,lower:[second,{r,rp,C,a,ap,q,used}]};
+          // If this combination is singular, test any further private partners.
+          if(live(cand))sample=cand;
+          else for(const alt of stars){
+            if(alt.C===C||!privateNames([...alt.used,...used]))continue;
+            const other={...cand,lower:[alt,cand.lower[1]]};
+            if(live(other)){sample=other;break;}
+          }
+        }
         stars.push({r,rp,C,a,ap,q,used});
       }
     }
@@ -55,12 +75,16 @@ assert(C1&&C2&&C1!==C2);
 const [d,dp]=up.map(([a,b])=>key(a,b));
 const t=d-dp;
 assert(t&&t%(p*Q)===0);
-const bank=[up,...low];
+const bank=[up,...low], nativeISigns=[];
 for(let i=0;i<bank.length;i++)for(let j=i+1;j<bank.length;j++){
   const a=bank[i].map(([x,y])=>key(x,y)), b=bank[j].map(([x,y])=>key(x,y));
   assert(a[0]-a[1]===t&&b[0]-b[1]===t);
   assert.equal(a[0]-b[0],a[1]-b[1]);
   assert(privateNames([...bank[i].flat(),...bank[j].flat()]));
+  const g=mod(bank[i][0][0]-bank[i][0][1]), r=mod(bank[j][0][0]-bank[j][0][1]);
+  const k=mod(bank[i][1][0]-bank[i][1][1]), s=mod(bank[j][1][0]-bank[j][1][1]);
+  const I=mod(mod(a[0]-b[0])*(g-r)*k*s*(k-s)*mod(g*k-r*s));
+  assert(I!==0); nativeISigns.push(I);
 }
 const [x,y]=low[0][0], [xp,yp]=low[0][1];
 const forecastRawMate=A.filter(a=>mod(f(a))===mod(f(xp)-key(x,y)));
@@ -73,4 +97,4 @@ assert(ordered(z).some(([u,v])=>u===low[1][0][0]&&v===low[1][1][0]));
 assert(ordered(z-t).some(([u,v])=>u===low[1][0][1]&&v===low[1][1][1]));
 console.log(JSON.stringify({n:A.length,M:Math.max(...A),p,Q,sixes,referenceRoots:refs,referenceScores:[C1,C2],C3:C2-C1,
   upperScores:[d,dp],lag:t,lateScoreDifference:z,lateMateDifference:zz,
-  candidateBinaryLiftCounts:[ordered(z).length,ordered(z-t).length]}));
+  nativeIResidues:nativeISigns,candidateBinaryLiftCounts:[ordered(z).length,ordered(z-t).length]}));
