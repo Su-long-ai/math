@@ -80,4 +80,35 @@ The second term is \(o(m)\) by the margin on \(\gamma+3c\). The first term is \(
 
 At rank one, \(R=1\) works for every fixed positive power excess, throughout the entire true amplitude band including \(V=n^{3/4+\omega}\), and replaces the earlier rank-one fine-grid requirement \(L_0\gg XW\) of order \(n^6\) with \(n^{7/2+\kappa}\). At \(V=n^{3/4+\omega}\), (3) also permits secondary-direction volume \(n^{2-8\omega+\delta-\eta}\). Near the top it permits volume \(n^{\delta-\eta}\). Finally, if the step itself is known to be exact rational with \(n^{3+\lambda}\le q\le n^{3+2\lambda-\eta}\) and \(L_0\ge n^{3+\lambda+\kappa}\) for a fixed \(0<\lambda<1/2\), the larger-width rational case of §2 already gives the root-cell cap; no bound on \(R\) beyond the original sublogarithmic rank and density condition is then needed. No one-dimensional high carrier is inferred from low doubling alone.
 
+## 4. All long axes collapse at once, and the actual content buys shorter axes
+
+The single-axis argument need not count other simultaneously long axes as separate arcs. Work on the same positive deck and one **actual crowded cell** of at least \(K\) distinct scores. Let \(D\) be its exact score diameter and \(g>0\) the gcd of all its exact score differences. Both are obtained from this same cell, after the whole-cell estimate identifies it; neither is an extra test supplied by an unrelated prime. Put \(D_*=D/g\). The ordinary cubic AP cap gives \(D_*\ge K^3/L\) and \(g\le LD/K^3\).
+
+The proofs of §1 and the prime-dilation integer-box receiver apply unchanged to the **integer scores** \(f_*(x)=(f(x)-b)/g\) on this cell, where \(b\) is one actual score. The ordinary AP cap follows by lifting any step back by \(g\). In the prime-dilation proof, at each \(p\) screen by the original \(f(x)\bmod p\) and the same one heavy raw residue inside each class; keep at least one third. A normalized collision \(f_*(x)-f_*(y)=p(u'-u)\) implies \(f(x)-f(y)=gp(u'-u)\), so the original mask gives \(p\mid x-y\) and the same definite norm decoder with \(D_{\rm shift}=g(u'-u)\). This also works when \(p\mid g\). The polynomial-height and uniqueness statements are unchanged. No fixed rational polynomial elliptic-curve theorem, original-height induction, or distribution of the prime divisors of \(g\) is needed for this transfer.
+
+For every axis \(i\) for which
+\[
+                  D_* W/L_i \ \le\ K^{5/2-\omega}
+ \tag{4}
+\]
+with any fixed positive margin \(\omega\), apply §1 to \(f_*\) with phase \(g\alpha_i\), normalized score span \(D_*\) and width \(O(W/L_i)\). The two-dimensional case is impossible by the \(2/5\) exponent, absorbing constant and divisor losses in the margin. The primitive rank-one denominator must now be 1, because the gcd of the normalized differences of this exact cell is 1. Comparing the **same two actual score extremes** in each rank-one line gives
+\[
+               \|g\alpha_i\|\ll W/(L_iD_*).
+ \tag{5}
+\]
+Equivalently, without first normalizing, the original rank-one denominators all divide the same physical score gcd, and comparison at the common extremes prevents a separate least-common-multiple loss. When \(W/L_i\) is not small, (4) cannot hold for a large \(K\), since \(D_*\ge K^3/L\).
+
+For any nonempty group \(\mathcal J\) of these active axes write \(B_{\rm act}=\prod_{i\in\mathcal J} L_i\) and \(R_*=\prod_{i\notin\mathcal J} L_i\). The actual real \(g\)-pushforward of the *whole* deck, with remaining tuple fixed, is in one genuinely continuous interval of length \(O(rW/D_*+g|I|)\), since the drift from **all** active axes in (5) adds in the real line. The same actual high portion therefore satisfies
+\[
+              m\ll R_*\,r W/D_*+
+                      \frac{g}{B_{\rm act}}\frac{m}{\vartheta}.          \tag{6}
+\]
+The last term must still be paid. For example, one original axis of length \(\ge n^{7/2+\kappa}\) is active at critical height, for small enough \(c,\omega\) and \(K\ge n^{1-c}\); its presence makes the last term \(o(m)\) under the margins of §3. Unlike the one-axis version, **no volume of any other active axis** appears in the first term. Using \(D_*\gg K^3/L\) recovers the original §3 criterion with \(R_*\) instead of \(R\), while a larger \(D_*\) pays a still wider set of secondary choices.
+
+In particular at genuine phase rank at most two, with one \(L_i\ge n^{7/2+\kappa}\), the real high portion is paid in all fixed-margin bands
+\[
+                   V\le n^{15/16+\delta/8-\xi}
+\]
+for fixed \(\xi>0\), taking the significance exponent \(c\) and \(\omega\) sufficiently small. If both axes are active, the first term of (6) is \(\ll L/K^3\). If the other axis is not active, its side length is \(<D_* W/K^{5/2-\omega}\), so the first term of (6) is \(\ll rW^2/K^{5/2-\omega}\). In the stated band \(m\ge n^{-5/2+8\xi}\), contradicting (6) in either case. If the crowded cell does not exist, the positive whole-cell argument instead pays as before. These statements concern one supplied real deck with its actual high density; a moderate scalar band has not been shown to supply any rank-two deck.
+
 [Regression](../experiments/original_thin_real_score_window_lattice.py) checks exact rational lifts, real-window variation at irrational translations, two-dimensional closure and the proper-projection gate. No experimental fixture is used as the analytic cap.
