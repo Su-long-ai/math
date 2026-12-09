@@ -45,4 +45,25 @@ For a nonzero integral template \(F(G,u)=\sum_{i=0}^d f_i(G)u^i\), its homogeniz
 
 For **any genus**, the same A and B conclusion is elementary if either \(f_0(0)\ne0\) or \(f_d(C)\ne0\), for the given primitive polynomial-height template. In lowest terms write \(j/r=J/K\). Integer divisibility gives \(J\mid f_0(G)\), \(K\mid f_d(G)\), and \(J\mid G,\ K\mid G-C\). Hence \(J\mid f_0(0)\) or \(K\mid f_d(C)\), respectively. With \(\gcd(j,r)\mid C\) this fixes the corresponding true gap to only \(L\) possibilities; each vertical or horizontal gap line costs \(Ln\) physical lifts. For high projective degree one can alternatively use [M. Walsh, *Bounded rational points on curves*](https://arxiv.org/abs/1308.0574): in the Segre embedding the physical point \([Gj:G r:j:r]\) has projective height \(O_f(M^4)\), so on an irreducible curve of Segre degree \(d\) the number of rational points is \(O_d(M^{8/d})\), each with at most \(L\) lifts. Thus for \(M\le n^{C_0}\), \(d\ge8C_0\) suffices for the same cost, regardless of genus. This last observation does not bound the remaining low-degree positive-genus curves through both basepoints.
 
+
+### 4. A positive-genus gate at the stronger \(L\) cost per true \(C\)
+
+Suppose the projection of the model to the integer \(G\) is quadratic, for example
+\[
+             a(G)u^2+b(G)u+c(G)=0,\qquad \Delta=b^2-4ac .
+\]
+Assume the squarefree polynomial part of \(\Delta\) has a squarefree degree-two factor over \(\mathbb Q\). That factor may be irreducible or the product of two different linear factors; equivalently it gives a rational pair of finite branch values of total degree two. Implicit coefficients are integral of polynomial height; all fixed-degree factors can likewise be taken primitive of polynomial height. Neither the full curve nor its Jacobian is required to be rational or split.
+
+Every genuine rational \(u\) gives \((2a(G)u+b(G))^2=\Delta(G)\), the square of an **integer** since a rational square which is integral has integral square root. Values of \(G\) killing any nonzero polynomial coefficient or the square factor cost \(L\) directly, by degree and two binary divisor bounds. Write \(\Delta=c_0 H^2 Q V\), \(Q\) the chosen primitive separable quadratic, \(Q,V\) coprime, with nonzero integer constant \(c_0\). Outside the prime support of \(c_0\mathrm{Res}(Q,V)\) the two values \(Q(G),V(G)\) cannot share any prime, so the squarefree kernel of \(Q(G)\) is supported on that fixed integer. There are \(L\) possible signed squarefree integers \(d\) with \(Q(G)=d z^2\). For \(Q(X)=A X^2+B X+D\) every survivor satisfies
+\[
+             (2AG+B)^2-4Ad z^2=B^2-4AD\ne0.
+\]
+All coefficients and unknowns have polynomial height. If \(4Ad\) is a rational square this is a nonzero factor pair and costs \(L\). Otherwise form the quadratic integer \(2AG+B+z\sqrt{4Ad}\). Its principal ideal divides the ideal of the nonzero right-hand integer, giving divisor-many choices uniformly even in the varying quadratic field. For each ideal, generators of the specified norm in both embeddings of polynomial height differ by a unit: at most \(O(\log(2M))\) options in the real case (the logarithm of a nontrivial real quadratic unit outside roots of unity is bounded away from zero uniformly), and \(O(1)\) in the imaginary case. Thus only \(L\) true integers \(G\) and true quartets occur per \(C\). Exact-curve marked octets cost \(Ln^4\); reduction-only hits in B cost \(Ln^4(1+R)\). This also applies if a higher-degree model explicitly has such a quadratic intermediate over the \(G\)-line, with the intermediate coordinate a genuine rational function at the attained rational points of the template: remove its boundedly many exceptional places separately. The result does not assert a branch pair for every hyperelliptic cover.
+
+One can sharpen the high-degree alternative anisotropically. Let \(d_G,d_u>0\) be the degrees of the coordinate projections on the normalized irreducible curve. Every Segre–Veronese embedding of type \((m,k)\), \(m,k\ge1\), gives height \(O_{f,m,k}(M^{3m+k})\) and curve degree \(m d_G+k d_u\). Walsh Theorem 1.1 applies in this (fixed) ambient dimension to yield a count of
+\[
+              O_{f,m,k,d}\big(M^{\,2(3m+k)/(m d_G+k d_u)}\big)
+\]
+different rational points. Taking a sufficiently large but fixed aspect ratio in either direction yields \(M^{\min(6/d_G,\,2/d_u)+\epsilon}\) for any fixed \(\epsilon>0\). In particular either \(d_G\ge6C_0\) or \(d_u\ge2C_0\) suffices for the target \(Ln\) per \(C\) if \(M\le n^{C_0}\), counting each point with its genuine binary-divisor multiplicity. This is not an estimate with fixed constants uniform in an unbounded template degree.
+
 **Boundary of the result:** a distinct unrelated curve chosen separately after each hidden prime need not have a shared polynomial-height lift. Nor does this result prove that clustering of the two coordinates modulo the original primes forces a rational curve of either permitted type. Those are different assertions from the exact and arithmetic template escape proved here.
