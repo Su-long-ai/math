@@ -13,6 +13,7 @@ on:
       - experiments/original-linear-label-operator-native-price.js
       - experiments/original-ordinary-defect-true-resultant.js
       - experiments/original-five-root-gap-forecast.js
+      - experiments/original-eighth-weighted-sparse-minor.js
       - .github/workflows/original-native-cotag.yml
   workflow_dispatch:
 
@@ -36,3 +37,4 @@ jobs:
           node experiments/original-linear-label-operator-native-price.js
           node experiments/original-ordinary-defect-true-resultant.js
           node experiments/original-five-root-gap-forecast.js
+          node experiments/original-eighth-weighted-sparse-minor.js
