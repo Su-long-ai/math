@@ -1,0 +1,11 @@
+// Positive rational Fermat multiples, a single p-unit common denominator, and all actual lag equalities.
+function labels(){const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){let t=a%b;a=b;b=t;}return a||1n;};
+ const fr=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);if(!b)throw Error('zero denominator');if(b<0n){a=-a;b=-b;}let d=gcd(a,b);return [a/d,b/d];};
+ const op=(a,b,k)=>k==='+'?fr(a[0]*b[1]+b[0]*a[1],a[1]*b[1]):k==='-'?fr(a[0]*b[1]-b[0]*a[1],a[1]*b[1]):k==='*'?fr(a[0]*b[0],a[1]*b[1]):fr(a[0]*b[1],a[1]*b[0]),add=(a,b)=>op(a,b,'+'),sub=(a,b)=>op(a,b,'-'),mul=(a,b)=>op(a,b,'*'),div=(a,b)=>op(a,b,'/'),cube=a=>mul(mul(a,a),a);
+ const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],p=47n,a=48n,b=1n,K=a**3n+b**3n,Q=[fr(12n*K,a+b),fr(36n*K*(a-b),a+b)];
+ function plus(P,Q){if(!P)return Q;if(!Q)return P;let [x,y]=P,[u,v]=Q,h;if(eq(x,u)){if(!add(y,v)[0])return null;h=div(mul(fr(3),mul(x,x)),mul(fr(2),y));}else h=div(sub(v,y),sub(u,x));let z=sub(sub(mul(h,h),x),u);return [z,sub(mul(h,sub(x,z)),y)];}
+ let P=null,rs=[];for(let n=1;n<=35&&rs.length<3;n++){P=plus(P,Q);if(!P||n===1||!(n%2))continue;let [x,y]=P;if(!x[0])continue;let r=div(add(fr(36n*K),y),mul(fr(6),x)),s=div(sub(fr(36n*K),y),mul(fr(6),x));if(s[0]<=0n||sub(r,s)[0]<=0n)continue;
+ if(!eq(add(cube(r),cube(s)),fr(K))||r[1]%p===0n||s[1]%p===0n||(r[0]-r[1])%p!==0n||(s[0]-s[1])%p!==0n)throw Error('wrong rational transport');rs.push({n,r,s});}
+ if(rs.length<2)throw Error('too few');let D=1n;for(let {r,s} of rs)for(let v of [r[1],s[1]])D=D/gcd(D,v)*v;for(let h=1n;h<p;h++)if(D*h%p===1n){D*=h;break;}
+ let A=a*D,B=b*D,R=rs.map(({r})=>r[0]*(D/r[1])),S=rs.map(({s})=>s[0]*(D/s[1])),all=[A,B,...R,...S],lags=new Set();for(let j=0;j<all.length;j++)for(let h=0;h<all.length;h++)if(all[j]**3n+all[h]**3n===A**3n+B**3n){let t=A**3n-all[j]**3n;if(t)lags.add(t.toString());}
+ if(lags.size!==1+2*rs.length||all.some(u=>u%p!==1n))throw Error('unintended lag');return {p:Number(p),generator:[Number(a),Number(b)],multiples:rs.map(z=>z.n),maxIntegerDigits:Math.max(...all.map(x=>x.toString().length)),nonzeroLagMultiplicity:lags.size};} const out=labels();if(typeof console!=='undefined')console.log(JSON.stringify(out));out;
