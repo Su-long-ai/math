@@ -1,5 +1,7 @@
 # Two real native word failures price a common head image on the full curved stock
 
+> **Correction (2026-12-09).** The matching of the mixed determinant uses **reciprocal** target ratio: $D=jk-rs=0$ gives $r/j=k/s$, not $r/j=s/k$. The root-in-image arguments are invariant under replacing the target profile ratio by its inverse; an explicit corrected version is being prepared. Do not import any uncorrected co-$N,D$ assertion from 01a77e39.
+
 **Scope.** On the [full curved/diffuse small-lag private-score source](https://github.com/Su-long-ai/math/blob/27b3141197c6b0559c2018cff315c3e3e5cb2318/notes/support-original-small-lag-private-scores-on-curved-and-diffuse-banks.md), the following exact pairs of literal bad residue guards are negligible, outside a power-small bank fraction, relative to the genuine marked mass \(T/q\):
 \[
        (D_1,D_2),\quad(D_1,D),\quad(D_2,D),\quad(G,D).

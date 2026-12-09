@@ -1,5 +1,7 @@
 # Before-prime physical curve menus carry the literal guard repairs to the original superlinear lag bank
 
+> **Correction (2026-12-09).** **Restricted pending recalculation:** do not use the imported co-$N,D$ premise of §3(2), or the full live-reflection conclusion dependent on it, until the reciprocal-ratio correction of 01a77e39 is complete. Prime naming, private scores, and earlier common-image guards with the reciprocal target ratio are distinct.
+
 **Scope.** This is an absolute exception-price transfer at the **original** marked \(p\mid t\) on a true one-curved-shore stock. It does not supply those curves, use a new test prime, or assert the unrestricted cubic eighth moment. It applies to nonseparable submasks for the positive exception count, but the reflected pair need not stay in such a mask or retain a previously selected signed winner.
 
 Write \(f(X)=X^3+\kappa X\), \(E=(a,y,A,Z)\), \(F=(b,v,B,V)\) for the actual \(\,C=f(a)-f(y)-f(A)+f(Z)=f(b)-f(v)-f(B)+f(V)\ne0\,\) cut, and \(g_E=f(a)-f(y),t=g_E-g_F\ne0\). Take an actual prime assignment \(p\mid t\) from a superlinear dyad, \(p\asymp n^{1+\beta}\) with fixed \(\beta>0\). On the retained original chart the physical root alphabet is globally injective modulo these primes (bounded fold is enough, with that multiplicity in \(L\)); both signs can be included in this injection when working with reflections. \(M\le n^{C_0}\), all integer data have polynomial height, and \(L=M^{o(1)}\). No fixed \(p\) label is revealed to a forecaster.
