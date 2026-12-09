@@ -19,6 +19,7 @@ on:
       - experiments/check_original_native_28_pair_recursive_core.js
       - experiments/check_original_native_furedi_quartet_exchange.js
       - experiments/check_original_native_exchange_mixed_curl.js
+      - experiments/check_original_native_linear_quartet_words.js
       - .github/workflows/original-native-cotag.yml
   workflow_dispatch:
 
@@ -49,6 +50,8 @@ jobs:
           node experiments/check_original_native_furedi_quartet_exchange.js
           node experiments/check_original_native_exchange_mixed_curl.js
 
+          node experiments/check_original_native_linear_quartet_words.js
+
       - name: Read the immutable same-repository packet fixtures
         uses: actions/checkout@v4
         with:
@@ -69,3 +72,14 @@ jobs:
           node packet-fixtures/experiments/support-original-six-weight-local-spectrum-and-overlaps.js
           node packet-fixtures/experiments/support-actual-two-slot-linear-banks.js
           node packet-fixtures/experiments/support-original-exact-potential-extremal-swaps.js
+
+      - name: Read the checked immutable four-octet refolding fixtures
+        uses: actions/checkout@v4
+        with:
+          ref: d0184906a5ae103dcf77bf511458ca39fae57347
+          path: refold-fixtures
+          persist-credentials: false
+          sparse-checkout: experiments/support-native-four-octet-exchange-refolding-dichotomy.js
+          sparse-checkout-cone-mode: false
+      - name: Recompute five refolding checks including all pure signed words
+        run: node refold-fixtures/experiments/support-native-four-octet-exchange-refolding-dichotomy.js
