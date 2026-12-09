@@ -76,3 +76,24 @@ Pad the eight actual raw roots to \(n=N\) with distinct primes less than \(p\), 
 The entire surviving off-lag pole radical on this actual edge is therefore larger than \(n^{1+\delta/2}\), and every factor in it has even valuation in the literal \(H'I\), by (4). None of those primes contributes to any quadratic specialization of its rational valuation word. This only eliminates a pointwise inference. In this explicit two-parameter family the early \(X\) can in fact read \(\alpha,\beta\) from its first two linear coordinates, then \(u^2,v_1^2\), so its pole names need not escape an arbitrary early vocabulary. A hereditary positive-excess argument could still use information absent from this family.
 
 The [exact regression](https://github.com/Su-long-ai/math/blob/abb25bb7827ea96bf07d9676085e20d0936dc1ac/experiments/check_original_primitive_even_pole_family.js) checks the 28 nonzero determinants, the actual irreducibility and signed-score coefficient comparisons, the limiting pole gates and a physical finite old native \(p=607\) fixture with off-lag \(37,101,281\) all at true reduced pole depth two and \(I\) a unit at each. There is no statistical claim about that single fixture.
+
+## 3. Optional polynomially many primitive physical edges at the same native prime
+
+The construction can keep \(n^c\) mutually raw- and score-private physical edges at the **same** large original \(p\), for any fixed
+\[
+                 0<c<\min\{\epsilon,(1-5\eta)/6\},
+\]
+with all raw pairwise gcds across the resulting palette at most \(n^\epsilon\) (within one edge they remain bounded absolutely). These edges need not lie at the same real lag or exact \(C\), and no scalar excess is claimed.
+
+Indeed the preceding primitive good parameter pool has size \(\gg N^2/p\). After substitution its eight raw coordinates are the genuine binary quadratic forms
+\[
+ (75,-189),\ (-198,-42),\ (-321,315),\ (-282,42),\
+ (-303,189),\ (-324,336),\ (309,-315),\ (348,-336)
+\]
+as coefficients of \(u^2,v_1^2\). Every form is anisotropic over \(\mathbb Q\) (checking the square ratio when the signs differ). For any already selected actual raw root \(x\), a bad new gcd \(>N^\epsilon\) gives a true divisor \(d\mid x\) of that size dividing one of these forms at a coprime parameter pair. Here \(p\nmid d\) since the old raw root is a \(p\)-unit.
+
+The congruence of one such fixed form modulo \(d\), on primitive \((u,v_1)\), is covered by \(L\) actual projective linear congruences of index \(\gg d\), with constants depending only on the displayed form. To see it, prime by prime use whichever coordinate is a unit and divide by its square; the other-to-it ratio is a root of a fixed quadratic modulo the required prime power. At primes outside the fixed \(2ab\) for form \(a u^2+b v_1^2\), the roots are simple, two at most. At the finitely many remaining primes a fixed common coefficient valuation can be removed, and a root of \(z^2=c\) with fixed \(q\)-valuation \(v_q(c)\) has bounded multiplicity independent of the requested precision (divide off its fixed power, then the usual unit quadratic, including at 2); precisions below that fixed valuation also cost only a constant. Local linear choices combine by CRT. In each resulting lattice the form is divisible by \(d\) (or \(d\) up to a bounded constant), after imposing the original \(p\)-congruence the determinant is \(\gg p d\), and the shortest vector is \(\gg \max\{p^{1/6},\sqrt d\}\) by the nonvanishing sextic and anisotropic quadratic respectively. The same lattice count therefore bounds these new choices by
+\[
+            L\left(\frac{N^2}{p d}+\frac{N}{p^{1/6}}+1\right).
+\]
+Sum over \(L\) actual divisors of \(x\). Relative to the full good pool the removed fraction from one old root is \(\ll L N^{-\min\{\epsilon,(1-5\eta)/6\}}\). The old signed native raw and cubic residue exclusions cost only \(O(1)\) additional \(u\)'s per already selected root, since each new slot mod \(p\) is a fixed nonzero multiple of \(u^2\), and its score of \(u^6\); \(u\) is injective on the chosen interval. This proves the greedy packing. The prime padding argument remains valid (exclude primes dividing any of the finitely many selected true integers, at most \(O(n^c\log M)\)). Every edge still has the large entirely even literal pole radical established above. The early-readability caveat remains: having more actual early upper quartets does not make each such quartet's denominator labels late.
