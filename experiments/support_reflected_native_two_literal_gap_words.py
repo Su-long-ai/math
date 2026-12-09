@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Regress rational reciprocal cut and two literal scalar words, no random masks."""
+from collections import Counter
+from itertools import combinations, product
+
+
+def E0(a, b):
+    L = a**3 - b**3
+    w = 6*L**2
+    return (w+1,6*a*L,w-1,6*b*L)
+
+
+def upper(E):
+    return E[0]**3 - E[1]**3
+
+
+def lower(E):
+    return E[2]**3 - E[3]**3
+
+
+def reflected(E):
+    x,y,A,Z = E
+    return x,y,-Z,-A
+
+
+def live_location(E,F,p):
+    x,y,A,Z = E
+    u,v,B,W = F
+    return ((x+Z-u-W)*(y+A-v-B)*(x**3+Z**3-u**3-W**3)
+            *((u-x)*(v-y)-(Z-W)*(A-B))) % p != 0
+
+
+def gaps(E):
+    return E[0]-E[1],E[2]-E[3]
+
+
+def A_words(E,F):
+    j,r = gaps(E)
+    k,s = gaps(F)
+    # This is the original source-only reversal (Y,X;y,x).
+    first = 2*(j-r)*k*s*(k-s)
+    return first*(j*k-r*s),first*(j*s-r*k)
+
+
+def xi(l,p):
+    return (l + pow(l,-1,p)) % p
+
+
+def finite():
+    cells = failures = 0
+    for p in (7,11,13,17,19,23):
+        for a,b in product(range(1,p),repeat=2):
+            assert ((a*b-1)*(a-b)%p == 0) == (xi(a,p) == xi(b,p))
+        for kap in (0,7,-5):
+            f = lambda x: (x**3+kap*x)%p
+            signed = [(x,y,(x-y)%p,(f(x)-f(y))%p)
+                      for x,y in product(range(p),repeat=2) if x != y]
+            counts = Counter()
+            for (_,_,j,g),(_,_,r,w) in product(signed,repeat=2):
+                counts[g,(g-w)%p,xi(j*pow(r,-1,p)%p,p)] += 1
+            assert max(counts.values()) <= 8*p
+            cells += len(counts)
+        for a,b,c,d in product(range(1,p),repeat=4):
+            A = (b-a)*(d-c)*(a+d)*(c+b)
+            B = (d-a)*(b-c)*(a+b)*(c+d)
+            assert (A-B-2*(a-c)*(b-d)*(a*c+b*d)) % p == 0
+            failures += ((a-c)*(b-d)*(a*c+b*d)) % p == 0
+    return cells, failures
+
+
+def fixture():
+    p,q = 101,43
+    old = [E0(65,27),E0(67,56),E0(118,28),E0(123,104)]
+    E = list(map(reflected,old))
+    assert all(upper(F)-lower(F)==2 for F in E)
+    assert all(gaps(a)==gaps(b) for a,b in zip(old,E))
+    G = list(map(upper,E))
+    assert len(set(G))==4 and len({g%(p*q) for g in G})==1
+    roots = [z for F in old for z in F]
+    assert len(set(roots))==16 and len({min(z%p,-z%p) for z in roots})==16
+    assert all(z % p for z in roots)
+    for i,j in combinations(range(4),2):
+        assert live_location(old[i],old[j],p) and live_location(old[i],old[j],q)
+        P = A_words(E[i],E[j])
+        assert P[0]%p and P[1]%p
+    slopes = [j*pow(r,-1,p)%p for j,r in map(gaps,E)]
+    assert len({xi(l,p) for l in slopes})==4 and all(l not in (1,p-1) for l in slopes)
+    a,c,b,d = [(l+1)*pow(l-1,-1,p)%p for l in slopes]
+    ratios = []
+    for i,j in ((0,2),(0,3),(1,2),(1,3)):
+        original,reversed_source = A_words(E[i],E[j])
+        v=reversed_source*pow(original,-1,p)%p
+        u,w=[(slopes[k]+1)*pow(slopes[k]-1,-1,p)%p for k in (i,j)]
+        assert v == (w-u)*pow(u+w,-1,p)%p
+        ratios.append(v)
+    h,i,j,k = ratios
+    assert (h*k-i*j)%p != 0 and (a*c+b*d)%p != 0
+    return (p,q,G[0]%(p*q),slopes,[xi(l,p) for l in slopes],ratios,(h*k-i*j)%p)
+
+
+if __name__=="__main__":
+    print("PASS finite field Xi state cell bounds and Cayley determinant",finite())
+    print("PASS actual 16-root C=2 fixture, at old common p*q and fixed reflection",fixture())
