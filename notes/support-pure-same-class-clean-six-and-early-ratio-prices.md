@@ -42,6 +42,17 @@ If only one wedge of a same-class square obeys this restriction, (2) still caps 
 \]
 At \(E_*\asymp n^{5+\delta}\), \(U\ge n^{1+\alpha}\), \(P\asymp n^{1+\beta}\) this allows a power-size menu as soon as \(\delta+\alpha-2\beta\) dominates the old \(Q^4\) and menu losses. This is the desired one-power improvement on the genuine short-defect subfamily. In particular two **actually supplied** congruences \(h\equiv0\bmod p,q\) imply the exact zero branch if \(\max|h|<pq\). Neither the original score congruences nor class equality supplies those raw congruences: the fixture below has both nonzero defects and neither is zero at either assigned prime.
 
+### The full lower moment plane can replace the defect menu
+
+Put \(K=A^2-Y^2-(A')^2+(Y')^2\). Apply [the existing arbitrary exact moment-curve receiver, assertions 1–2](https://github.com/Su-long-ai/math/blob/2a829c8481747371bba51dad74a2f907aa8af811/checkpoints/original-native-late-moment-plane-curves.md#integer-arithmetic-before-projection-or-a-named-prime) to the **actual clean lower four-root quartet** \((A,Y';Y,A')\), with fixed exact score \(\Delta\), moment coordinates \((h,K)\), and \(f=x^3\). This is a new placement of that receiver, not a pointwise consequence of the ghost class. For each early \((y,p,q,z)\) the two true upper witnesses and \(\Delta\) are read before the four lower roots, so the receiver allows **any** \(J\) supplied bounded-degree real algebraic curves in \((h,K)\), even depending on all this early data. It caps the physical completions by \(LJn\), and yields precisely (2) and its signed price. Its assertion 2 allows a further true lower head \(A\) to be read first when the menus consist of affine lines or quadratic-or-lower graphs \(K=P(h)\). It does **not** permit arbitrary full-degree curves to be fitted to each completed lower sextuple. A common quadratic functional \(g(X)=aX^2+bX+c\) summed in the four actual signed slots is just a line \(aK+b h=\text{constant}\); the additive constant cancels. The stronger \(h=0\) price in (1) remains separate.
+
+For an independent check of the raw sign alignment, \(w=A-h\) and \(P_0=K-2Ah+h^2\) satisfy
+\[
+          3(Y+A')P_0=2(w^3-A^3+\Delta),
+          \qquad P_0=2(Y-A+h)(A'-A+h).
+\]
+The rational boundary \(P_0=0\) has projected curve \(3K^2+h^4-4\Delta h=0\), excluded on four distinct roots by the cited Newton argument. Thus the cutoff is on the **lower physical pairs after freezing their two actual upper witnesses**, not the old native half-slope plane, and no modular-to-exact substitution or independent prime sampling is used. The fixture's nontrivial \(h,K\) values are not an obstruction to this short-curve *count*.
+
 ## 3. The across-row genuine ratio conditioned on the two exact first lags
 
 Return to one old signed lag shelf \(r_4(t)\asymp R\) as in the original proof. Let \(K_p=\#\{t\in\mathcal T_R:p\mid t\}\) for retained original primes. The **actual** prime deletion used there gives
@@ -68,7 +79,7 @@ The excluded exact resonance \(t'=\lambda t\) forces \((x')^3=\lambda x^3\), hen
 
 ## 4. An actual obstruction to pointwise exclusion
 
-[Exact fixture and clean histogram script](https://github.com/Su-long-ai/math/blob/9c8ea849a28215c341853ec892c27ad4fbeb96ca/experiments/check_pure_same_class_board_clean_six_private_valuations.js) verifies one genuine same-class square at \(p=571,q=997,Q=5\), same true \(y=15\), and 21 physical raw roots with no other inter-row repetition. At either native column its actually participating palette is signed raw- and score-injective. The two different exact fields' ordinates \(-146411,-1171288\) differ by the rational cube \(8\), so the splitting field is the **same nontrivial pure line**, not two independent ones. Both actually measured ordinary primes split it, with the real roots of the two original ghost polynomials.
+[Exact fixture and clean histogram script](https://github.com/Su-long-ai/math/blob/9c8ea849a28215c341853ec892c27ad4fbeb96ca/experiments/check_pure_same_class_board_clean_six_private_valuations.js) verifies one genuine same-class square at \(p=571,q=997,Q=5\), same true \(y=15\), and 21 physical raw roots with no other inter-row repetition. At either native column its actually participating palette is signed raw- and score-injective. The two different exact ghost polynomials' ordinates \(-146411,-1171288\) differ by the rational cube \(8\), so the splitting field is the **same nontrivial pure line**, not two independent ones. Both actually measured ordinary primes split it, with the real roots of the two original ghost polynomials.
 
 All four original \(H',I\) pairs are live, the old curl is \((2,3)\) in additive and base-\(2\) Mellin coordinates modulo \(5,4\), and the fully active old test with indices \((1,1)\) has real part \(0.587785\ldots>0\) on this actual four-edge square. The original named exact lags \(6897680,2293100,2264015,1560305\) have clean four-root multiplicity \(8\) each in the actual finite repertoire. Each also has an extra private prime with valuation one: respectively \(151,23,13\) (also \(61\)), \(313\). In each native column the second row upper root is **not** twice the first and the original lags are not multiplied by \(8\). Thus the collision is genuinely nonhomothetic and cannot be dismissed by that exact resonance or by a physical alias.
 
