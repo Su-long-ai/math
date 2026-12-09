@@ -1,0 +1,17 @@
+name: Verify source-adaptive true score planes
+on:
+  push:
+    branches:
+      - support/source-adaptive-four-score-planes
+    paths:
+      - 'notes/support-original-source-adaptive-four-score-planes.md'
+      - 'experiments/check_original_source_adaptive_four_score_planes.js'
+      - '.github/workflows/support-source-adaptive-four-score-planes.yml'
+permissions:
+  contents: read
+jobs:
+  exact-plane-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/check_original_source_adaptive_four_score_planes.js
