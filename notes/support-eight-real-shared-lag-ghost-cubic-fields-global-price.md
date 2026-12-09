@@ -63,4 +63,15 @@ In the nonpure case on the surviving prime-to-discriminant locus, **if** a prime
 
 These are exact **finite group** percentages, not probabilities for the specific \(p\mid t\), let alone a bound on its weighted contribution. The measured prime may be ramified, biased towards odd signs, or a prime chosen exactly because all eight roots occur. Even an asymptotic unconditioned Frobenius density for each fixed tuple would not be a finite-range upper for this adaptive native stock.
 
-[Reproducible actual eight-cubic arithmetic checks](https://github.com/Su-long-ai/math/blob/be11855e52a53b5294c250038b28e298473da70b/experiments/check_eight_native_ghost_cubic_fields.js) include pure lags \(205758,13988\) with native factors \(71,269\), and nonpure \(\kappa=-1\) lags \(-255234,-28194\) with factors \(103,127\). The two pure fixtures have eight independent **rational** cube classes by exact \(\mathbf F_3\) valuation rank; the two nonpure ones have eight distinct nontrivial quadratic discriminant classes. They check exact integer levels, true common prime roots at all eight locations, and cubic irreducibility. These finite checks demonstrate the actual objects, not the uniform count.
+[Reproducible actual eight-cubic arithmetic checks](https://github.com/Su-long-ai/math/blob/5e0e2d440493192af7d6c13c9dd56b68e6d3b244/experiments/check_eight_native_ghost_cubic_fields.js) include pure lags \(205758,13988\) with native factors \(71,269\), and nonpure \(\kappa=-1\) lags \(-255234,-28194\) with factors \(103,127\). The two pure fixtures have eight independent **rational** cube classes by exact \(\mathbf F_3\) valuation rank; the two nonpure ones have eight distinct nontrivial quadratic discriminant classes. They check exact integer levels, true common prime roots at all eight locations, and cubic irreducibility. These finite checks demonstrate the actual objects, not the uniform count.
+
+**Rank seven really occurs on the intended live native packet.** At \(f=x^3,\ E=(12,10;3,5)\) and true target \((b,v;Z,V)=(14,13;4,7)\) the actual lag is its native prime \(t=p=181\equiv1\bmod3\), \(G=728,\ L=-98,\ C=826\). The 16 signed raw residues and the 16 signed cubic residues are pairwise distinct within their respective alphabets. The original two readings are \(H'=66,\ I=36\) with nonzero denominators. In the quartet order \(x=(12,10,14,13), y=(3,5,4,7)\) the ghost radicands are
+\[
+(1547,1181,2925,2016;\;-154,306,245,162).
+\]
+They are all noncubes and all eight \(W^3-N_u\) have three distinct roots at this very prime, but
+\[
+       \frac{1547\cdot2016}{2925\cdot306\cdot245\cdot162}
+                  = (2/45)^3 .
+\]
+The valuation matrix has rank seven over \(\mathbf F_3\), so this is the unique relation line. Its support contains precisely three coordinates on each side; none of the lower-support exclusions applies. The linked script checks the identity with integer arithmetic, all three modular roots on all eight sheets, the exact native readings and the rank. Hence no pointwise argument based on live ports, sign-injectivity or common splitting can prohibit the last pure relationship. To upgrade the *global* exception bound one would need to count this realizable family, not exclude its existence.
