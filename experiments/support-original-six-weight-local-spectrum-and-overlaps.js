@@ -27,3 +27,33 @@ let min=Infinity, cuts=0;
 for(let m=0;m<256;m++){const I=all.filter(i=>(m>>i)&1);if(I.length!==4)continue;cuts++;min=Math.min(min,Math.abs(signed(a,I)-signed(b,I)))}
 check(cuts===70&&min===363,"no common corresponding signed four-cut subtotal");
 console.log("PASS: T6="+D+" T8="+T+"; 14 true roots, 70 distinct-cut comparisons, min difference="+min);
+;
+// Finite smooth two-dilate endpoint: full mixed ledger versus divisor splitting.
+{
+  const m=80, r=7, cube=x=>x*x*x;
+  const issmooth=x=>{for(const d of [2,3,5,7])while(x%d===0)x/=d;return x===1};
+  const J=Array.from({length:m/2+1},(_,i)=>m+i).filter(issmooth);
+  const B=J.map(x=>x*m), set=new Set(B), C=J.map(x=>x*(m+1)).filter(x=>!set.has(x));
+  const map=(a,k,l,f)=>{let u=new Map([[0,1n]]);for(let j=0;j<k+l;j++){let v=new Map;for(const [t,c] of u)for(const x of a){const z=t+(j<k?1:-1)*f(x);v.set(z,(v.get(z)||0n)+c)}u=v}return u};
+  const bin=(n,k)=>{let u=1n;for(let i=1;i<=k;i++)u=u*BigInt(n+1-i)/BigInt(i);return u};
+  const ene=(a,t)=>[...map(a,t,0,cube).values()].reduce((s,x)=>s+x*x,0n);
+  const full=t=>ene([...B,...C],t);
+  const [b,c]=[B.map(x=>x/m),C.map(x=>x/(m+1))];
+  let mixed=0n, cross=0n;
+  for(let k=0;k<=4;k++)for(let l=0;l<=4;l++)if(k+l>0&&k+l<8){
+    const X=map(b,k,l,cube),Y=map(c,4-k,4-l,cube);
+    for(const [s,count] of X)if(s%(m+1)**3===0){
+      const t=-(m**3);
+      const z=t*(s/(m+1)**3), kappa=count*(Y.get(z)||0n);
+      mixed+=kappa*bin(4,k)*bin(4,l);
+      if(k>=1&&l<=3) cross+=kappa*bin(3,k-1)*bin(3,l);
+    }
+  }
+  const separate=ene(B,4)+ene(C,4);
+  check(mixed===full(4)-separate,"exact coprime mixed branch expansion");
+  const U=map([...B,...C],3,0,cube);
+  const N6=d=>[...U].reduce((s,[z,a])=>s+a*(U.get(z+d)||0n),0n);
+  const exact=B.reduce((s,x)=>s+C.reduce((t,y)=>t+N6(cube(x)-cube(y)),0n),0n);
+  check(cross===exact&&cross>0n,"exact cross-block physical edge census");
+  console.log("PASS: smooth "+r+" two dilates at m="+m+"; branch n="+B.length+","+C.length+"; mixed="+mixed+"; oriented cross="+cross);
+}
