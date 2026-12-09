@@ -1,0 +1,9 @@
+// Physical same-native star at p=241; rank over Q^ab computed via rational cube classes.
+function rf(n){const a=new Map();n=Math.abs(n);for(let p=2;p*p<=n;p++)while(n%p===0){a.set(p,(a.get(p)||0)+1);n/=p;}if(n>1)a.set(n,1);return a;}
+function rank(rad){const fs=rad.map(rf),qs=[...new Set(fs.flatMap(f=>[...f.keys()]))],A=fs.map(f=>qs.map(q=>(f.get(q)||0)%3)),n=A.length;let r=0;for(let j=0;j<qs.length&&r<n;j++){let i=r;while(i<n&&!A[i][j])i++;if(i===n)continue;[A[i],A[r]]=[A[r],A[i]];const w=A[r][j];A[r]=A[r].map(x=>x*w%3);for(i=0;i<n;i++)if(i!==r){const t=A[i][j];A[i]=A[i].map((x,k)=>(x+3-t*A[r][k]%3)%3);}r++;}return r;}
+const p=241,E=[3,15,33,34],Fs=[[115,112,140,138],[131,92,132,94],[141,137,162,159]],f=x=>x**3,M=x=>(x%p+p)%p,[a,y,A,Y]=E,G=f(a)-f(y),L=f(A)-f(Y),C=G-L,roots=[...E,...Fs.flat()],pow=(v,n)=>{let t=1;for(;n;n=Math.floor(n/2),v=M(v*v))if(n%2)t=M(t*v);return t;};
+if(new Set(roots.flatMap(x=>[M(x),M(-x)])).size!==2*roots.length||new Set(roots.flatMap(x=>[M(f(x)),M(-f(x))])).size!==2*roots.length)throw Error('signed alias');
+const output=Fs.map(([b,v,B,V])=>{const t=G-f(b)+f(v),j=a-y,r=A-Y,k=b-v,s=B-V,D=M((a-b-A+B)*(y-v-Y+V)),I=[C,j-r,k,s,k-s,j*k-r*s].reduce((x,z)=>M(x*M(z)),1),h=M(M(f(a)-f(A)-f(b)+f(B))*M((b-a)*(v-y)-(B-A)*(V-Y))*pow(D,p-2));
+if(!t||t%p||f(b)-f(v)-f(B)+f(V)!==C||!h||!I||!D)throw Error('no live physical edge');
+const rad=[f(b)-G,f(v)+G,f(B)-L,f(V)+L];for(const x of rad)if(M(x)===0||pow(M(x),(p-1)/3)!==1)throw Error('not triple-split');return{t,h,I,rad};});
+const ranks=[0,1,2,3].map(j=>rank(output.map(x=>x.rad[j]))),all=rank(output.flatMap(x=>x.rad));if(p%3!==1||C!==19||ranks.some(r=>r!==3))throw Error('bad star');const answer={p,C,E,Fs,output,ranks,combinedRank:all};if(typeof console!=='undefined')console.log(JSON.stringify(answer));answer;
