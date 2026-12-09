@@ -85,3 +85,25 @@ Thus, for \(M\le n^{C_1}\), if an actual high subset retains \(a V^8\ge n^{5+\de
                 K\ge n^{\min(1/2+2\eta,\;1+2\delta-12\eta)-o(1)} .
 \]
 In particular, for \(\eta<1/12\) (or with the stated positive \(\delta\) margin), a true middle-high subset retaining the contribution up to subpower cannot itself have subpower doubling. This is a reason the near-unit small-doubling supplier cannot simply be moved down to the moderate-amplitude level while retaining the same scalar mass. It does not contradict ordinary Balog–Szemerédi–Gowers with a fixed-power loss, and does not rule out high intersections with carriers at polynomially small relative density.
+
+## 4. Unconditional interval-cover cost using the true localized cubic bound
+
+There is a version for a fixed-power dyadic excess without selecting a least counterexample. Let \(T_\Omega=mV^8\) for a true original high dyad as before and retain the same cover \(q,U,J,w\). Divide the actual roots into \(O(\log M)\) positive dyadic raw shells. For each original high phase, the triangle inequality supplies one shell sum of modulus at least \(V/O(\log M)\). Thus one fixed actual shell \(A_R\subset(R/2,R]\), \(n_R=|A_R|\), has this property on at least \(m/O(\log M)\) of the original phase measure. This uses no relationship between the phases of different shell sums. In the stated high-amplitude range \(R\) is sufficiently large for the cubic to be monotone there.
+
+Apply (2)–(3)'s positive whole-cell decomposition to this one physical shell, with all its original weights. There is a different **unconditional** cell price. On a same-residue score cell of width \(qY\), the true root pitch \(q^{1/3}\) splits \(A_b\) into \(L=M^{o(1)}\) root progressions. In each progression's actual affine integer parameter the root span is
+\[
+                       O_P\!\left(1+\min
+                                 (Y^{1/3},Yq^{2/3}/R^2)\right).
+\]
+This follows respectively from the cubic raw score diameter and from the derivative \(\asymp_P R^2\) on the actual shell. Put \(H\ge1\), take \(Y\asymp\max(H^3,R^2H/q^{2/3})\), and use the [localized ordinary-defect eighth moment](cubic-length-band-energy.md#uniform-localized-bound-with-ambient-height) on each such progression. It applies to the true translated/dilated polynomial in the affine parameter: its coefficients have fixed polynomial height, and the proof uses only that height in the divisor factor. Minkowski over the at most \(L\) pieces, and Cauchy on their actual cardinalities, give \(\int|F_b|^8\ll L H|A_b|^4\), adjusting \(L\). Therefore, instead of the induction and \(nD^{1/4}\) in (3), use \(\sum_b |A_b|=n_R\). Absorbing the actual logarithmic shell-selection loss, the result is
+\[
+             T_\Omega\ll L n_R^4 H
+                      \left(\frac{w+J/Y}{m}\right)^3.          \tag{6}
+\]
+For bounded complex weights the same holds by positive coefficient domination in each cell's eighth moment. For superpolynomial \(q\), each tail score residue already contains no distinct scores; genuine deck Parseval then rules out \(w=O(m)\) for the high \(V\) at issue, as before.
+
+If \(w=O(m)\) and \(T_\Omega\ge n^{5+\delta}\), take \(H\asymp T_\Omega/(L' n_R^4)\) with a sufficiently slowly growing subpower factor \(L'\) dominating the \(L\) and the logarithms in (6), and large enough that its right side without \(J/Y\) is little-oh of \(T_\Omega\). Then \(J\gg mY\), so for \(q=1\) one obtains
+\[
+                     J\ \ge\ m R^2 T_\Omega/n_R^4\cdot n^{-o(1)}
+\]
+at polynomial height. In the favorable actual shell regime \(R\asymp M\asymp n^2\), \(V=n^{3/4+\eta}\), this is \(J\ge n^{4+2\delta-8\eta-o(1)}\). If the selected shell is at smaller \(R\), its exact \(R,n_R\) enter (6). This conditional-on-a-cover inequality is otherwise unconditional, and does not rely on assuming the target theorem on smaller sets. It is not an upper bound on the number of components of an arbitrary high set.
