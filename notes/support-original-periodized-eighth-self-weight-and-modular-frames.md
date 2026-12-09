@@ -117,6 +117,25 @@ One can even work with actual **input** residue classes:
 \]
 At each output residue there are at most three input residue classes (exclude the finitely many primes dividing the fixed leading coefficient), so \(B_\ell\le3B_\ell^{\rm in}\) pointwise by Cauchy. The latter has nonnegative Fourier coefficients, is already periodic, and \(B_\ell^{\rm in}(0)\le B_\ell(0)\). Its original first and pair self-excess lower bounds remain valid up to constants because both exceed \(n\) by a power; the strict-minor mask argument is identical. This versions the unchanged observable entirely using the true input congruence \(\ell\mid(a-b)\).
 
+
+Both sampled angles can be required to retain substantial original amplitude, without assuming that every shift does. Put
+\[
+ \nu^+=\nu\,1_{\{|F|^4\ge \lambda T/T_4\}},\qquad
+ \lambda=n^{-\epsilon_2}\sqrt{T/(L_0n^6)}
+\]
+for fixed tiny \(\epsilon_2>0\), with \(L_0\) a subpower majorant in \(T\le n^4 T_4\le L_0 n^6\). The discarded mass \(\|\nu-\nu^+\|_1\) is at most \(\lambda\), directly from \(|F|^8\le(\lambda T/T_4)|F|^4\) on the discarded set. For \(K^+=\nu^+*\widetilde{\nu^+}\), one has \(0\le K^+\le K\). For the raw-input version, write \(r_{\rm in}(d)\) for its restricted true chord counts, and \(\mathcal A_{\rm in}=\sum_{d\ne0}r_{\rm in}(d)|\widehat\nu(d)|^2\gg\mathcal A_\ell\). The weighted \(\ell^2\) triangle inequality gives
+\[
+ \left(\sum_{d\ne0}r_{\rm in}(d)|\widehat{\nu^+}(d)|^2\right)^{1/2}
+ \ge \sqrt{\mathcal A_{\rm in}}-\lambda\sqrt{N_\ell}
+ =(1-o(1))\sqrt{\mathcal A_{\rm in}}.
+\]
+Indeed \(\lambda\sqrt{N_\ell/\mathcal A_{\rm in}}\ll L n^{-\epsilon_2}\). The existing mask loss for the clipped pair law is no larger than that for \(K\) by pointwise order. Therefore the strict-minor difference set still carries \(\gg\mathcal A_{\rm in}\) weighted mass, now with **both original angles** satisfying
+\[
+ |F(\alpha)|^2,\ |F(\beta)|^2
+ \ge\sqrt{\lambda T/T_4}\gg T^{3/4}/(L n^{5/2+\epsilon_2/2})
+\]
+and with \(B_\ell^{\rm in}(\alpha-\beta)>n+c\mathcal A_{\rm in}\) on a nonempty portion of this exact original pair law. No bandlimited approximation to the clipped density is used: Fourier positivity holds for its autocorrelation, while the full uncut density controls mask loss.
+
 ## Regression scope
 
 The exact integer regression checks the full moments / residue components / pair projection, a nonperiodic mode, and physical modular-bin collision and frame fixtures. It establishes identities and detects integer-vs-residue or independent-dither mistakes. A small fixture does not demonstrate the asymptotic excess hypothesis or the asymptotic cleanup.
