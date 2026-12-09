@@ -158,6 +158,36 @@ def tri_lifts():
     return ans
 
 
+
+def surface_rank(q):
+    params=[(65,27),(67,56),(118,28),(123,104)]
+    rows=[reflected(E0(a,b)) for a,b in params]
+    result=[]
+    for i,j in permutations(range(4),2):
+        E,F=rows[i],rows[j]
+        a,b=params[j]
+        def lab(T):
+            V=A_words(E,T)
+            assert V[0]%q and V[1]%q
+            return (H_literal(E,T,q*q),V[0]%(q*q),V[1]%(q*q))
+        try:
+            c=lab(F)
+            B=[]
+            for aa,bb in [(a+q,b),(a,b+q)]:
+                out=lab(reflected(E0(aa,bb)))
+                delta=[(g-h)%(q*q) for g,h in zip(out,c)]
+                assert all(d%q==0 for d in delta)
+                B.append([d//q for d in delta])
+        except (ValueError,AssertionError):
+            continue
+        x,y=B
+        normal=[(x[1]*y[2]-x[2]*y[1])%q,(x[2]*y[0]-x[0]*y[2])%q,
+                (x[0]*y[1]-x[1]*y[0])%q]
+        if all(normal):
+            result.append((i,j,normal))
+    return result
+
+
 if __name__=="__main__":
     print("PASS finite field Xi state cell bounds and Cayley determinant",finite())
     print("PASS actual 16-root C=2 fixture, at old common p*q and fixed reflection",fixture())
@@ -165,3 +195,9 @@ if __name__=="__main__":
     lifts = tri_lifts()
     assert lifts == [(101, 12, 12), (43, 11, 12)]
     print("PASS actual ordered exact-C tangent lifts (prime, triple-rank, dual-rank)", lifts)
+
+    eta = surface_rank(47)
+    assert len(eta)==12
+    aux_scores = [upper(E0(a,b)) % 47 for a,b in [(65,27),(67,56),(118,28),(123,104)]]
+    assert len(set(aux_scores))==4
+    print('PASS all 12 true surface normals nonzero in each coordinate at auxiliary q=47', aux_scores, eta[0])
