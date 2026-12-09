@@ -105,3 +105,53 @@ for(const signs of [[1,-1,-1,1],[-1,1,1,-1]])for(let u=0;u<4;u++){
 }
 verify(bigDepth&&emptyHalf&&mixed&&negativeM&&out.some(x=>x.kap!==0),"fixture guards not exercised");
 console.log(JSON.stringify({tested,emptyHalf,bigDepth,mixed,principal,negativeM,shapeChecks,divisors,out}));
+
+// Hidden upper mate: same physical port test and independent Kummer valuation
+// order. Numerical support exceptions are allowed, but at least one real
+// prefix must exercise a prime outside the complete early support.
+function factors(v){
+ let x=Math.abs(v),z=new Map;
+ for(let p=2;p*p<=x;p++)if(x%p===0){let c=0;while(x%p===0){c++;x/=p;}z.set(p,c);}
+ if(x>1)z.set(x,1);return z;
+}
+function gcd(x,y){while(y){const r=x%y;x=y;y=r;}return Math.abs(x);}
+const v3=x=>{let z=0;while(x%3===0){x/=3;z++;}return z;};
+const K1={hiddenCongruences:0,privatePrefixes:0,threeRemoved:0,privateCubeResidual:0};
+for(const [kap,p,[a,y,b,v],[A,Y,Z,V]] of cases){
+ const f=x=>x**3+kap*x,G=f(a)-f(y),t=G-f(b)+f(v),z=f(b)-G,
+       [g,L]=logs(p),d0=p*(p-1),H=27;
+ verify(z===f(v)-t&&mod(z-f(v),p)===0,"wrong genuine hidden ghost");
+ const D=mod((a-b-A+Z)*(y-v-Y+V),p),j=a-y,r=A-Y,k=b-v,s=Z-V,
+       hh=mod(mod(f(a)-f(A)-f(b)+f(Z),p)*mod((b-a)*(v-y)-(Z-A)*(V-Y),p)*pow(D,p-2,p),p),
+       ii=[G-f(A)+f(Y),j-r,k,s,k-s,j*k-r*s].reduce((m,w)=>mod(m*mod(w,p),p),1);
+ verify(D&&ii,"joint fixture unexpectedly nonlive");
+ for(let d=-10;d<=10;d++)for(let e=-3;e<=3;e++){
+  if(!d&&!e)continue;
+  const u=e*H, r=mod((p-1)*d*hh+p*(d*L.get(ii)+u*L.get(mod(z,p))),d0),
+        m=r<=d0/2?-r:d0-r;
+  verify(mod(d*hh-m,p)===0&&mod(pow(ii,d,p)*pow(z,u,p),p)===pow(g,-m,p),"hidden tame coupling");
+  K1.hiddenCongruences++;
+ }
+ if(kap!==0)continue;
+ const prior=new Set([g,a,y,A,Y,G].flatMap(x=>[...factors(x).keys()])),
+       zk=factors(z),pr=[...zk.keys()].find(r=>!prior.has(r)&&zk.get(r)%3!==0);
+ if(pr===undefined)continue;
+ K1.privatePrefixes++;
+ verify(!factors(b).has(pr),"private radicand prime leaked into live visible b");
+ for(let d=1;d<=10;d++)for(let e=1;e<=3;e++)for(let m=-4;m<=4;m++){
+   const val=new Map(),u=e*H;
+   function incr(q,e){val.set(q,(val.get(q)||0)+e);}
+   for(const [q,k] of zk) incr(q,-u*k);
+   for(const [q,k] of factors(g)) incr(q,-m*k);
+   if(m%2)for(const [q,k] of factors(b)) incr(q,3*k);
+   const a=[...val.values()].reduce(gcd,0),w=v3(a);
+   verify(w<=v3(u),"private prime places upper limit on primitive valuation gcd");
+   if(w<v3(u)){
+     verify((val.get(pr)/a)%3===0,"primitive radical wasn't cube at private prime");K1.privateCubeResidual++;
+   } else {
+     verify((d/gcd(d,a))%3!==0,"effective radical exponent still cubic");K1.threeRemoved++;
+   }
+ }
+}
+verify(K1.privatePrefixes&&K1.privateCubeResidual&&K1.threeRemoved,"missing a genuine Kummer branch");
+console.log(JSON.stringify(K1));
