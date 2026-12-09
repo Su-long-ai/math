@@ -216,3 +216,48 @@ then for arbitrary \(\beta,I\) one has
 This applies to the physical pair-difference variable, with no dependence of the bound on the relation of the comb to \(\Omega\). To prove it, complete the \(q\) translates and use exact score orthogonality. Each score fiber has at most \(B(q)\) raw residue classes modulo \(r(q)\): at \(p^e\), one of the three roots over \(\overline{\mathbb Q_p}\) is within \(p^{-e/3}\) of any actual solution, and two integers in this same ball agree modulo \(p^{\lceil e/3\rceil}\). On a dyadic raw shell of radius \(R\) larger than a fixed constant around the inflection point, scores in each class on the same monotone side are separated by \(\gg_P r(q)R^2\). The separated-frequency interval estimate (Gaussian majorant and bounded absolute row sums) gives \(O_{P,w}(B(q)[R\Delta+q/(r(q)R)])\) for the shell after multiplying the folded integral by \(q\). There are \(O(1+\log M)\) shells. A central block of radius \(R_0\) costs \(O_{P,w}(\Delta R_0^2)\) by its pointwise bound. Take \(R_0\asymp(r(q)\tau)^{-1/3}\) in the intermediate regime; if \(R_0>M\), the whole pointwise bound \(O(M^2\Delta)\) is at most the second term of (11), and if \(R_0\) is bounded, use a fixed central block with the extra tail cost \(O(q/r(q))=O(\Delta)\). Cauchy across shells (and summing the resulting geometric series, or using the stated log allowance) proves (11).
 
 Because the original difference density is at most \(\mu^{-1}\) and \(C_Y\le|K_M|^2\), one may **also erase any collection of these combs** if the sum of their right sides in (11) is \(o(\mu\lambda^2)\). No positive contribution of the erased combs is needed. For squarefree \(q\) the bracket is \(M\Delta+\Delta^{1/3}\); in particular a single arbitrary-centered interval (\(q=1\)) of width \(M^{-1-\epsilon}\), or a collection of \(M^{c_\epsilon}\) such intervals for sufficiently small fixed \(c_\epsilon>0\), can be erased at near saturation (with a fixed margin in \(\delta-4\eta\)). These are much wider time-distance deletions than the \(q=1\) classical major resolution \(M^{-2}\). This gives a quantitative multiple-distance condition: at a partition into intervals of this width no bounded or sufficiently slowly power-growing number of bins can carry the required positive minor statistic. Arbitrary centers and overlapping intervals are allowed, since the upper is integrated positively. It does not allow removal of an arbitrary set of positive measure, nor supply the needed signed upper on the remaining minor kernel.
+
+
+**An original-level oscillation consequence.** Let \(G=\nu*\widetilde\nu\) for \(\widetilde\nu(t)=\nu(-t)\). Exactly
+\[
+ G(t)=\frac1\mu-\frac{|\Omega\triangle(\Omega+t)|}{2\mu^2}.
+\]
+The true long-score Fourier energy from above is at least \((1-o(1))\lambda^2/L\) in the unweighted \(d\)-frequencies, using \(r_A(d)\le L\). Consequently
+\[
+ \int \mathcal F_Y(t)|\Omega\triangle(\Omega+t)|\,dt
+   =2\mu^2\sum_d(1-\widehat{\mathcal F_Y}(d))|\widehat\nu(d)|^2
+   \gg \rho\mu,\qquad \rho=\frac{\mu\lambda^2}{L}.
+\]
+The Fejér tails give \(\int_{\|t\|\ge a/Y}\mathcal F_Y(t)dt\ll a^{-1}\). Thus there is an actual shift \(\|t\|\ll1/(\rho Y)\) that changes at least \(c\rho\mu\) of the set. If \(\Omega\) is a union of \(J\) intervals, then its symmetric difference with a shift is at most \(2J\|t\|\); the first absolute Fejér moment is \(O(\log Y/Y)\). It follows that \(J\gg \rho\mu Y/\log Y\). This applies to the actual dyadic set, with a departure through either edge of its amplitude window. For a fractionally saturated band one has \(\rho=n^{-o(1)}\), and (10) gives \(\gg n^{2-4\eta-o(1)}\) components. The quadratic witness is a collection of only \(\asymp n^{1-4\eta}\) measured arcs and has no physical chord of the required frequency.
+
+## 5. A least-score-height counterexample forces modes near its actual score height
+
+This is an additional, conditional induction reduction to the **same fixed cubic**, not a transfer to arbitrary new cubic coefficients. Set \(B(A)=\max(2,\operatorname{diam}P(A))\), an integer. Suppose \(A\) is a least-\(B(A)\) counterexample to \(T(A)\le C_0 B(A)^\epsilon |A|^5\), with fixed \(C_0,\epsilon>0\). Put \(B=B(A)\) and take one actual dyad with
+\[
+                         T\ \gg\ T(A)/\log(2n).
+\]
+In particular \(T\gg C_0 B^\epsilon n^5/\log(2n)\). Such a dyad exists by the layer split down to a fixed amplitude; a smaller-amplitude contribution is \(O(n^2)\) by binary fourth-moment control, and can be ignored when choosing a counterexample dyad. The argument below only uses the displayed bound on the chosen true dyad; the final hard-frequency and leakage improvement additionally uses near-fourth saturation so \(L/(\mu\lambda^2)=n^{o(1)}\).
+
+For integer \(X\) with \(2\le X<B\), partition the **actual score axis** into half-open intervals of length \(X\) with common shift \(b\), and write \(A_j(b)\) for the original roots in those intervals. By minimality, every nonempty block satisfies
+\[
+ \int|F_{A_j(b)}|^8\le C_0 X^\epsilon |A_j(b)|^5.
+\]
+There is no change of polynomial and no artificial score dilation. For \(\nu=\mathbf1_\Omega/\mu\) Hölder and the mass partition give, uniformly in the real shift \(b\),
+\[
+ \begin{aligned}
+ \int \nu(\alpha)\sum_j |F_{A_j(b)}(\alpha)|^2\,d\alpha
+  &\le \mu^{-1/4}C_0^{1/4}X^{\epsilon/4}
+             \sum_j |A_j(b)|^{5/4}\\
+  &\le \mu^{-1/4}C_0^{1/4}X^{\epsilon/4} n^{5/4}
+   \ll V^2 \left(\frac{C_0 X^\epsilon n^5}{T}\right)^{1/4}.      \tag{12}
+ \end{aligned}
+\]
+The last comparison uses \(\mu V^8\le T\le 2^8\mu V^8\). Averaging the actual shifted partitions over \(b\in[0,X]\) gives chord multiplier \((1-|d|/X)_+\) exactly, hence the measured lowpass \(\int\nu(\mathcal F_X*|F|^2)\) satisfies (12). More generally, for **any real center \(c\)**, put target score intervals at shift \(b+c\) and use two-shore Cauchy on the paired blocks before averaging. The absolute value of the signed linear Fourier sum with tent multiplier \((1-|d-c|/X)_+\) is bounded by the same (12); no arbitrary post-chord sign mask is permitted in this translated assertion.
+
+Take \(X=\lfloor Bn^{-u}\rfloor\), fixed \(u>0\) with \(X\ge2\). Then the ratio in (12) is \(o(1)\) by the genuine \(T\) lower. Thus the weighted true physical sum after subtracting the lowpass is at least \((1-o(1))V^2\). As in §4 this proves \(\iint C_X(t)\nu(\alpha)\nu(\beta)\ge(1-o(1))\lambda^2\), with the exact major/distance erasers unchanged due \(C_X\le|K_M|^2\). On the near-saturation branch, for any fixed \(v>0\) the contribution of \(|d|<Y=X n^{-v}\) to that weighted physical linear sum is at most \(n^{-v}n\sqrt{L/\mu}=o(V^2)\). Hence the physical squared signal is supported on actual scores \(|d|\ge Bn^{-u-v+o(1)}\), and \(C_Y\) preserves it in the actual minor test. The oscillation consequence above now gives
+\[
+                           J\gg \rho\mu B n^{-u-v}/\log B .
+\]
+For a fixed cubic, if the largest raw magnitude \(M\) is large compared to its fixed critical coordinates and \(n\ge2\), then \(c_P M^2 n\le B\le C_P M^3\): either the score span is already \(\gg_P M^3\), or all roots are in one far monotone tail with derivative \(\gg_P M^2\) and span at least \(n-1\) in the raw coordinate. Thus the forced frequency scale is far above \(n^3\) at critical raw height \(M\asymp n^2\). Minimizing score span is natural because the fixed-cubic height on arbitrary integer root sets is polynomially equivalent to it: one can reduce an original \(M^\eta\) violation to a \(B^\epsilon\) violation by reducing the exponent, and conversely \(B\ll_P M^3\). This does not assert that the dyad selected by \(T\) is automatically near-saturating.
+
+There is also true phase dispersion across many early score bins at this same minimal counterexample. With the above \(X\), fix any one shift \(b\); by (12), for all but \(O(n^{-u\epsilon/8+o(1)})\) of the actual \(\nu\) mass, \(\sum_j|F_{A_j(b)}(\alpha)|^2\le V^2 n^{-u\epsilon/8}\). Orient by the original \(F(\alpha)/|F(\alpha)|\). If there are \(J_0\) occupied bins, bin terms with oriented real part less than \(V/(2J_0)\) contribute at most \(V/2\). The other actual bin terms contribute at least \(V/2\); Cauchy then forces \(\gg n^{u\epsilon/8}\) of them at each such actual \(\alpha\). Thus the amplitude is not supplied by one local cluster even with an optimally chosen fixed score tiling. None of these statements treats the different shifted partitions or their Fourier phases as independent.
