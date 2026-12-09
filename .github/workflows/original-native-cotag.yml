@@ -9,6 +9,7 @@ on:
       - experiments/original-true-q-product-and-large-prime-literal-bits.js
       - experiments/original-rough-log-numerical-cotag.js
       - experiments/original-same-prime-physical-checkerboard.js
+      - experiments/original-native-quadratic-negative-curl-k4.js
       - .github/workflows/original-native-cotag.yml
   workflow_dispatch:
 
@@ -28,3 +29,4 @@ jobs:
           node experiments/original-true-q-product-and-large-prime-literal-bits.js
           node experiments/original-rough-log-numerical-cotag.js
           node experiments/original-same-prime-physical-checkerboard.js
+          node experiments/original-native-quadratic-negative-curl-k4.js
