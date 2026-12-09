@@ -50,3 +50,18 @@ for(const a of plus)for(const d of plus)if(a!==d)for(const b of minus)for(const 
 }
 check(count===q*q*(q-1)**2,"exact single-prime collision family size");
 console.log("PASS: singular true endpoint p="+q+", n="+all.size+", "+count+" distinct physical deep octets (not regular).");
+
+{
+  const p=29,q=p*p,f=x=>x*x*x,E=[40,50,49,51],F=[3,73,2,70];
+  const [a,y,A,Y]=E,[b,v,B,V]=F;
+  const U=f(a)-f(y),V0=f(b)-f(v),W=f(A)-f(Y),R=f(B)-f(V),C=U-W,t=U-V0;
+  const sign=x=>Math.min(mod(x,p),mod(-x,p));
+  const all=[...E,...F], used=new Set(all.map(sign));
+  check(all.every(x=>mod(x,p)!==0)&&used.size===8,"all physical signed residues unique");
+  for(let r=1;r<=(p-1)/2;r++)if(!used.has(r))all.push(6*p+r);
+  check(all.length===14&&new Set(all.map(sign)).size===14&&new Set(all.map(x=>sign(f(x)))).size===14,"positive near-linear signed-injective whole palette");
+  check(C===L(F,f)&&C===-45998&&t===327990&&mod(t,q)===0&&mod(t/q,p)!==0&&W-R===t,"true pure-cubic equality, exactly v_p=2");
+  const [j,r,k,s]=[a-y,b-v,A-Y,B-V], hnum=f(a)-f(A)-f(b)+f(B), N=(b-a)*(v-y)-(B-A)*(V-Y);
+  check([C,U,V0,W,R,j,r,k,s,j-r,k-s,j*k-r*s,hnum,N].every(x=>mod(x,p)!==0),"all actual native H-prime/I unit gates");
+  console.log("PASS: pure regular signed-clean p=29; t=29²·"+(t/q)+", C="+C+", N="+N+", |A|="+all.length);
+}
