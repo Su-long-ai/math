@@ -17,4 +17,11 @@ const inputs=[
 // These fixed sizes keep every input, discriminant and arithmetic intermediate below 2^53.
 const result=inputs.map(i=>cert(...i));for(const a of result){
  if(!a.irr.every(Boolean)||a.k===0&&(!a.disc.every(x=>x===-3)||a.cuberank!==8)||a.k!==0&&new Set(a.disc).size!==8)throw Error('ghost independence fixture failed');
-}if(typeof console!=='undefined') console.log(JSON.stringify(result));result;
+}
+// Positive rank-seven exception on a true live p=181 octet. Integer numerator/denominator test via BigInt.
+const W=cert(0,[12,10,14,13],[3,5,4,7],181),[a,y,b,v,A,Y,Z,V]=[12,10,14,13,3,5,4,7],p=181;
+const mod=x=>(x%p+p)%p,raw=[a,y,b,v,A,Y,Z,V],T=a**3-A**3-b**3+Z**3,den=(a-b-A+Z)*(y-v-Y+V),num=(b-a)*(v-y)-(Z-A)*(V-Y),j=a-y,r=A-Y,k=b-v,s=Z-V,C=a**3-y**3-A**3+Y**3;
+if(W.cuberank!==7||W.t!==p||!W.irr.every(Boolean)||W.N.join()!=='1547,1181,2925,2016,-154,306,245,162'||[x=>x,x=>x**3].some(f=>new Set(raw.flatMap(u=>[mod(f(u)),mod(-f(u))])).size!==16)||mod(T*num-66*den)!==0||mod(den)===0||mod(C*(j-r)*k*s*(k-s)*(j*k-r*s))!==36)throw Error('true rank-seven native chart');
+if(1547n*2016n*45n**3n!==2925n*306n*245n*162n*2n**3n)throw Error('cube witness');
+for(const n of W.N)if(Array.from({length:p},(_,q)=>q).filter(q=>mod(q**3-n)===0).length!==3)throw Error('not completely split at p');
+result.push(W);if(typeof console!=='undefined') console.log(JSON.stringify(result));result;
