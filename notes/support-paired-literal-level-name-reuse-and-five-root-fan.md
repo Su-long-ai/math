@@ -60,6 +60,18 @@ One exact physical nontrivial reuse fixture (not on an asymptotic excess family)
 \]
 all with signs $(+,-,+,-)$ and $s=-917$. The two source rows share the true roots $3,6$; each with $Y$ is an actual eight-distinct cubic octet. $B=-17856$. After including own pair-score differences in each early vocabulary, choose the additional fixed source factors as in the regression. Both actual odd-bag names become $151\cdot17\cdot23\cdot2141$. At unmatched source scores $28,-215$ primes $17,23$ give genuine shared support, and divide their respective nonzero products of differences to the companion palette. The vocabulary functions in this fixture can be set in advance on exactly the two displayed source rows, irrespective of any subsequent target.
 
+
+### 3a. Two more genuine ways to avoid the unknown shift
+
+If $B'=s-B$ is the **other true target chord at the same exact $s$**, there is no need to supply $D=2B-s$. Complementing each label of the companion palette gives $N_{X'}(s-B)=N_{X'}(B)$ exactly: it changes a sign and permutes six factors, with the same early vocabulary. The unshifted reuse calculation applies to distinct genuine source palettes. Supplying two unrelated integer target levels in place of this true complement would not have that property.
+
+More generally suppose actual scores $B_0,\ldots,B_{r-1}$ on the same true level obey a known literal relation $\sum_i c_i B_i=0$ and an **entire common natural bag name** is reused by all $r$ actual edges $(X_i,B_i)$. Here $r$, the vector of ordinary integer coefficients $c$, and the number of source companions are fixed, $c_0\ne0$, and all the source rows are available from the actual early data. A true target raw-head-by-raw-tail alternating cycle supplies such an exact level relation without reading any individual $B_i$ as a name. For a cut value $a\in\mathcal A_{X_0}$ that is not part of any exact relation $\sum_i c_i A_i=0$ with $A_0=a$ and $A_i\in\mathcal A_{X_i}$, form the nonzero polynomial-height integer
+\[
+ W_a=\prod_{A_i\in\mathcal A_{X_i}\ (i>0)}
+                  \bigl(c_0 a+\sum_{i>0}c_i A_i\bigr).
+\]
+Every outside $\ell$-nondivisible prime in $B_0-a$ divides $W_a$: from its membership in the common bag take one genuine cut at each other source, and reduce the true score relation modulo that prime. If **two distinct** base cuts have this no-exact-relation gate, the same two-kernel recovery finishes without a name and without any individual target shift. If all companion sources share two actual roots with the base $X_0$ (possibly different choices of its two slots), their complete routes cost $L$ from $X_0$ at fixed $s$ and the total original price is $Ln^4$. If they are all supplied by the same permitted fifth actual root and the remaining true pair fibres, the price is $Ln^5$. The proof needs the shared support on every used edge for the selected two packets, not merely parity cancellation on a squareclass cycle. It neither supplies common names along a true cycle nor asserts the no-exact-relation gate for an arbitrary repeated palette.
+
 ## 4. Actual five-root fan at the $n^5$, critical-height boundary
 
 There is no unrestricted pointwise subpower bound on the number of actual late names even after reading five real roots, and one need not invoke an invented table. For pure cubes fix the same actual source
