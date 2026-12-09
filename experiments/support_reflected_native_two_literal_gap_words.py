@@ -82,7 +82,7 @@ def fixture():
     for i,j in combinations(range(4),2):
         assert live_location(old[i],old[j],p) and live_location(old[i],old[j],q)
         P = A_words(E[i],E[j])
-        assert P[0]%p and P[1]%p
+        assert all(z % l for z in P for l in (p,q))
     slopes = [j*pow(r,-1,p)%p for j,r in map(gaps,E)]
     assert len({xi(l,p) for l in slopes})==4 and all(l not in (1,p-1) for l in slopes)
     a,c,b,d = [(l+1)*pow(l-1,-1,p)%p for l in slopes]
@@ -95,7 +95,16 @@ def fixture():
         ratios.append(v)
     h,i,j,k = ratios
     assert (h*k-i*j)%p != 0 and (a*c+b*d)%p != 0
-    return (p,q,G[0]%(p*q),slopes,[xi(l,p) for l in slopes],ratios,(h*k-i*j)%p)
+    # Also verify the all-small-factor distinguishing curl in this actual case.
+    qs = [j*pow(r,-1,q)%q for j,r in map(gaps,E)]
+    assert len({xi(l,q) for l in qs}) == 4
+    qratios = []
+    for ii,jj in ((0,2),(0,3),(1,2),(1,3)):
+        U,V = A_words(E[ii],E[jj])
+        qratios.append(V*pow(U,-1,q)%q)
+    qq=(qratios[0]*qratios[3]-qratios[1]*qratios[2])%q
+    assert qq
+    return (p,q,G[0]%(p*q),slopes,[xi(l,p) for l in slopes],ratios,(h*k-i*j)%p,qq)
 
 
 if __name__=="__main__":
