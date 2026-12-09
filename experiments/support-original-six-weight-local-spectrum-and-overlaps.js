@@ -57,3 +57,23 @@ console.log("PASS: T6="+D+" T8="+T+"; 14 true roots, 70 distinct-cut comparisons
   check(cross===exact&&cross>0n,"exact cross-block physical edge census");
   console.log("PASS: smooth "+r+" two dilates at m="+m+"; branch n="+B.length+","+C.length+"; mixed="+mixed+"; oriented cross="+cross);
 }
+;
+// A genuinely ratio-maximizing unweighted cubic-alphabet fixture.
+{
+  const A=[1,4,9,11,14], n=A.length, T=energy(A,4), N6=sumMap(A,3);
+  const direct=(x,y)=>[...N6].reduce((s,[z,c])=>s+c*(N6.get(z+P(x)-P(y))||0n),0n);
+  check(T===10773n,"true ratio-extremal fixture baseline");
+  let min=[1n,1n];
+  for(let m=1;m<1<<n;m++){
+    const B=A.filter((_,i)=>(m>>i)&1), C=A.filter((_,i)=>!((m>>i)&1)), tb=energy(B,4), tc=energy(C,4), mix=T-tb-tc;
+    check(tb*BigInt(n)**5n<=T*BigInt(B.length)**5n,"all actual subset ratio inequalities");
+    if(2*B.length<=n){
+      const W=B.reduce((s,x)=>s+C.reduce((t,y)=>t+direct(x,y),0n),0n);
+      const D=B.reduce((s,x)=>s+A.reduce((t,y)=>t+direct(x,y),0n),0n);
+      check(8n*W>=mix&&8n*D<=8n*tb+7n*mix,"exact opposite-incidence and volume weights");
+      check(113n*W>=15n*D,"actual normalized conductance");
+      if(W*min[1]<D*min[0])min=[W,D];
+    }
+  }
+  console.log("PASS: actual ratio-extremal P=x³+2x, roots="+A+"; minimum small-side conductance="+min.join("/"));
+}
