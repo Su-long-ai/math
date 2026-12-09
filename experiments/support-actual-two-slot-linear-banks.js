@@ -17,7 +17,9 @@ function run(u,v,eps) {
     const t=g-h;inc(bd,t);
     if(!t || Math.abs(u)===Math.abs(v))continue;
     const j=(x-z)/v;assert.notEqual(j,0);assert.equal(Number.isInteger(j),true);
-    assert.equal(y-w,-u*j);assert.equal(t%j,0);
+    assert.equal(y-w,-u*j);
+    // Number remainder has signed zero for a negative exact multiple; integer divisibility does not.
+    assert.equal((t%j)+0,0);
     const S=3*(x+z),V=3*(y+w),norm=v*S*S-eps*u*V*V;
     assert.equal(norm,12*t/j-3*v**3*j*j+3*eps*u**3*j*j);
     if(norm===0 && eps*u*v>0 && Number.isInteger(Math.sqrt(eps*u*v))) {
