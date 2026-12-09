@@ -70,7 +70,7 @@ The local claims use the operator against the **full original** $A$, even when t
 
 There is an actual pure-cubic family, with two true distinct dilation branches, on which an aggregate-paid macroscopic branch by itself retains $1-o(1)$ of the full original operator norm. In particular an unconditional $n^{1/2+o(1)}$ bound on $H-I$, even at primitive critical height and with both whole-alphabet raw footprints large, is false. This does not contradict §1, which needs an **excess** over the paid bound and uses **hereditary** payment.
 
-Take $P(x)=x^3$. Choose a small fixed $\eta>0$ permitted by Trevor Wooley's [*Sums of three cubes, II*, Theorems 1.2 and 1.4](https://www.math.purdue.edu/~twooley/publ/20150506sum3cub2.pdf), and take $J$ to be the $m^\eta$-smooth numbers in $[m,3m/2]$. The standard fixed-parameter smooth-number asymptotic gives $|J|\asymp_\eta m$; see the stated and quantified uniform form in [Hildebrand--Tenenbaum, *Integers without large prime factors*, (1.8)](https://www.numdam.org/item/JTNB_1993__5_2_411_0.pdf). Alternatively, for every exponent statement below one may avoid the smooth-number asymptotic: even only products of $k>1/\eta$ distinct primes from $[m^{1/k},(3/2)^{1/k}m^{1/k}]$, for fixed $k$, give $\gg_{\eta}m/(\log m)^k$ such numbers by the prime number theorem, and one may take that smaller $J$. This also supplies two coprime members of $J$ using disjoint prime sets. Put $B_0=mJ$, $B_1=(m+1)J\setminus B_0$, $A=B_0\sqcup B_1$. The true intersection before the assignment has at most one element, $m(m+1)$. Both branches have $\asymp n$ roots and $M\asymp n^2$ by the density asymptotic (or $M=n^{2+o(1)}$ by the elementary lower), and $\gcd(A)=1$ since $\gcd(J)=1$. They lie together in a single constant-factor root shell. In any nonzero two-slot raw linear footprint, the two cross-dilate reduced ratios have quotient $(m+1)^2/m^2$; at least one ratio has height $\ge m$, and its map on $J^2$ is injective (or retains a constant fraction when the shell width reaches the height). Both whole-alphabet nontrivial sum and difference footprints, in particular, are $\gg n^2$.
+Take $P(x)=x^3$. Choose a small fixed $\eta>0$ permitted by Trevor Wooley's [*Sums of three cubes, II*, Theorems 1.2 and 1.4](https://www.math.purdue.edu/~twooley/publ/20150506sum3cub2.pdf), and take $J$ to be the $m^\eta$-smooth numbers in $[m,3m/2]$. The standard fixed-parameter smooth-number asymptotic gives $|J|\asymp_\eta m$; see the stated and quantified uniform form in [Hildebrand--Tenenbaum, *Integers without large prime factors*, (1.8)](https://www.numdam.org/item/JTNB_1993__5_2_411_0.pdf). Alternatively, for every exponent statement below one may avoid the smooth-number asymptotic: even only products of $k>1/\eta$ distinct primes from $[m^{1/k},(3/2)^{1/k}m^{1/k}]$, for fixed $k$, give $\gg_{\eta}m/(\log m)^k$ such numbers by the prime number theorem, and one may take that smaller $J$. This also supplies two coprime members of $J$ using disjoint prime sets. Put $B_0=mJ$, $B_1=(m+1)J\setminus B_0$, $A=B_0\sqcup B_1$. The true intersection before the assignment has at most one element, $m(m+1)$. Both branches have $\asymp n$ roots and $M\asymp n^2$ by the density asymptotic (or $M=n^{2+o(1)}$ by the elementary lower), and $\gcd(A)=1$ since $\gcd(J)=1$. They lie together in a single constant-factor root shell. In any nonzero two-slot raw linear footprint, the two cross-dilate reduced ratios have quotient $(m+1)^2/m^2$; at least one ratio has height $\ge m$, and its map on $J^2$ is injective since the shell width is smaller than $m$. Both whole-alphabet nontrivial sum and difference footprints, in particular, are $\gg n^2$.
 
 Write $d=0.24871567$. Wooley's Theorem 1.2 is a **mixed** sixth moment with two complete and four smooth factors; coefficient positivity implies $T_6(J)\ll m^{3+d}$, with no pointwise dominance assertion. Theorem 1.4 gives $T_8(J)\ll m^5$. Later subset, dilation, and Minkowski give $T_6(A)\ll m^{3+d}$, $T_8(A)\ll m^5$. All four sums from the *undilated* $J$ are supported inside an interval of length $O(m^3)$, hence $T_8(A)\ge T_8(B_0)=T_8(J)\gg |J|^8/m^3$ by Cauchy. So $T_8(A)\asymp n^5$ with density (and $n^{5+o(1)}$ even with the elementary lower), and the actual six-weight mean satisfies
 $$
@@ -92,3 +92,34 @@ $$
  \ll n^{(1+d)/2+o(1)}.
 $$
 The block-diagonal part consequently agrees with the full operator up to $n^{-(1-3d)/2+o(1)}$ **relative** error. The larger-norm branch is a true macroscopic aggregate-paid $T_8(B_i)\ll |B_i|^5$ block (with subpower loss if using only the elementary smooth lower), and retains $1-o(1)$ of $\|H\|$. Repeated-root mass $O(nT_6(A))$ is negligible against the $T_8$ endpoint; even the Rayleigh lower after removing the actual raw diagonal keeps the same power. This example is stronger for six-weight localization than the scalar-circle lower alone, but makes no claim to disprove a stronger estimate **conditional on $T_8(A)\ge n^{5+\delta}$** for fixed $\delta>0$.
+
+## 5. Genuine least-case conductance: the exact stock cannot nearly split
+
+The critical obstruction in §4 disappears after a genuine ratio-maximizing subset step, in the **degree-normalized** sense. Suppose for some $a\ge5$ that $A$ maximizes $T_8(B)/|B|^a$ among its nonempty physical subalphabets $B$. Write $d_x=\sum_y H_{xy}>0$, $D(B)=\sum_{x\in B}d_x$, and $W(B,C)=\sum_{x\in B,y\in C}H_{xy}$. Then for every $B$ with $0<|B|\le n/2$, $C=A\setminus B$,
+$$
+ \boxed{\quad W(B,C)\ \ge\ \phi_a D(B),\qquad
+ \phi_a =\frac{1}{7+8/(2^{a-1}-1)}\ \ge\ \frac{15}{113}.\quad}
+$$
+No eigenvector sampling, Fourier restriction, or extra trim is involved.
+
+Indeed put $M_{\rm mix}=T-T_8(B)-T_8(C)$, the exact number of ordered true octets whose physical alphabet meets both sides. Each such octet has $i$ plus roots and $j$ minus roots in $B$, $1\le i+j\le7$. It contains $i(4-j)+(4-i)j\ge4$ cross-block opposite-sign pairs. Averaging over the 16 genuine opposite-sign slot choices, and using the symmetry of the two directions, shows $T_6W(B,C)\ge M_{\rm mix}/8$. The seven-root marginal counts a fraction $(i+j)/8\le7/8$ of that octet (by the exact plus/minus interchange symmetry), so $T_6D(B)\le T_8(B)+7M_{\rm mix}/8$. These claims allow every polynomial-score repeat in the original stock; they do not approximate the exact coincidence count.
+
+With $\theta=|B|/n\le1/2$, extremality gives
+$$
+ M_{\rm mix}\ge T[1-\theta^a-(1-\theta)^a]
+ \ge T(\theta-\theta^a)
+ \ge (2^{a-1}-1)T_8(B).
+$$
+This proves the conductance statement. For a cut with the smaller-cardinality side having *larger* degree volume, its bound is stronger than the one needed with $\min(D(B),D(C))$; hence all cuts have the same normalized conductance.
+
+For completeness this gives two immediate spectral statements without importing a graph theorem. Write $D=\operatorname{diag}(d_x)$ and $K=D^{-1/2}HD^{-1/2}$. If $f\ge0$ is supported in any $B$ of cardinality at most $n/2$, its superlevel sets also have that size and satisfy the displayed conductance. Coarea and Cauchy yield
+$$
+ 2\phi_a \sum_xd_x f_x^2
+ \le \sum_{x,y}H_{xy}|f_x^2-f_y^2|
+ \le \left(8\mathcal E(f)\sum_x d_x f_x^2\right)^{1/2},
+ \qquad
+ \mathcal E(f)=\tfrac12\sum_{x,y}H_{xy}(f_x-f_y)^2 .
+$$
+Thus $\|K_{BB}\|\le 1-\phi_a^2/2$; a nonnegative $f$ suffices because the principal matrix is entrywise nonnegative and PSD. For the full operator take a function of $D$-mean zero, subtract its $D$-weighted median and use its two nonnegative parts. Each part has support of degree volume at most half, so the global conductance version applies. Their squared energies add to at most the original energy (edgewise sign comparison), while their squared norms add to at least the original squared norm (subtracting a constant from a mean-zero function). It follows that all nonstationary eigenvalues of $K$ lie in $[0,1-\phi_a^2/2]$. The sole stationary vector is proportional to $(\sqrt{d_x})_x$.
+
+The ratio-extremal subset replacement with $a=5$ keeps any original power excess $T_8(A_0)/|A_0|^5\ge |A_0|^\delta$. For polynomial original height it also leaves polynomial height in the new size: the binary estimate and the elementary supremum bound give $T_8(B)\le L|B|^6$, so the new size is at least $|A_0|^{\delta-o(1)}$. What is ruled out is near-disconnection of the *old exact normalized matrix on the selected true alphabet*. This is a constant gain, not a power saving, and neither the normalized estimate nor ratio selection itself forces the absolute, unnormalized $H$ to have uniformly bounded row sums, or closes the unrestricted eighth moment.
