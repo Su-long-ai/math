@@ -247,3 +247,27 @@ function checkAuxiliaryCongruences(kept, c) {
   assert.equal(mod(sum(Aa.map(x => words[x])) - sum(Bb.map(y => words[y])), ell), 0);
   console.log('PASS: fixed-k exact modular exclusion has the subset-sum ceiling');
 }
+
+{
+  // Evaluate the Bernstein tail as an exact rational; the endpoints and
+  // strict in-between bounds verify that we used a bounded soft indicator,
+  // not a signed Fourier truncation of the physical angular cutoff.
+  const pow = (b, k) => big(b) ** big(k);
+  const choose = (n, k) => {
+    let answer = 1n;
+    for (let j = 1; j <= k; j++) answer = (answer * big(n - j + 1)) / big(j);
+    return answer;
+  };
+  const tail = (m, k, u, v) => {
+    let z = 0n;
+    for (let j = k; j <= m; j++) z += choose(m, j) * pow(u, j) * pow(v - u, m - j);
+    return [z, pow(v, m)];
+  };
+  const m = 100, k = 20;
+  const [low, lden] = tail(m, k, 1, 10), [high, hden] = tail(m, k, 2, 5);
+  assert(low > 0n && high < hden);
+  assert(10n * low < lden && 10n * (hden - high) < hden);
+  assert.equal(tail(m, k, 0, 1)[0], 0n);
+  assert.equal(tail(m, k, 1, 1)[0], 1n);
+  console.log('PASS: exact rational positive Bernstein cutoff, with both physical amplitude tails');
+}
