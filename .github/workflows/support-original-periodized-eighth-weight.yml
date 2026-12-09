@@ -1,0 +1,17 @@
+name: Verify periodized original eighth-weight support
+on:
+  push:
+    branches:
+      - support/periodized-original-eighth-weight
+    paths:
+      - 'notes/support-original-periodized-eighth-self-weight-and-modular-frames.md'
+      - 'experiments/check_original_periodized_eighth_weight.js'
+      - '.github/workflows/support-original-periodized-eighth-weight.yml'
+permissions:
+  contents: read
+jobs:
+  exact-native-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/check_original_periodized_eighth_weight.js
