@@ -82,6 +82,16 @@ const prod = (a, b) => big(a) * big(b);
     assert(A * A <= alias * B);
     assert.equal(A, Aproj);
     assert.equal(B, Bproj);
+    let rawA = 0n, rawB = 0n;
+    for (const a of roots) for (const b of roots) {
+      if (mod(a - b, ell) !== 0) continue;
+      const d = (a ** 3 + 3 * a) - (b ** 3 + 3 * b);
+      const v = big(unrestricted.get(d) || 0);
+      rawA += v;
+      rawB += v * v;
+    }
+    assert(3n * rawA >= A + big(roots.length) * big(T8));
+    assert(3n * rawB >= B + big(roots.length) * big(T8) ** 2n);
   }
   console.log('PASS: exact actual m_C, T4/T6/T8; residue mixture and Fourier projection; same-residue first and double original weight agree with projection; a generic unshifted mode is lost');
 }
