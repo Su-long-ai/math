@@ -20,6 +20,7 @@ on:
       - experiments/check_original_native_furedi_quartet_exchange.js
       - experiments/check_original_native_exchange_mixed_curl.js
       - experiments/check_original_native_linear_quartet_words.js
+      - experiments/check_original_three_weighted_spectral_chords.js
       - .github/workflows/original-native-cotag.yml
   workflow_dispatch:
 
@@ -51,6 +52,7 @@ jobs:
           node experiments/check_original_native_exchange_mixed_curl.js
 
           node experiments/check_original_native_linear_quartet_words.js
+          node experiments/check_original_three_weighted_spectral_chords.js
 
       - name: Read the immutable same-repository packet fixtures
         uses: actions/checkout@v4
