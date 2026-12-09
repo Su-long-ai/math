@@ -201,3 +201,12 @@ if __name__=="__main__":
     aux_scores = [upper(E0(a,b)) % 47 for a,b in [(65,27),(67,56),(118,28),(123,104)]]
     assert len(set(aux_scores))==4
     print('PASS all 12 true surface normals nonzero in each coordinate at auxiliary q=47', aux_scores, eta[0])
+
+    # A true extra score mark Theta = G+W on the very same physical edge.
+    E,F=[reflected(E0(a,b)) for a,b in [(65,27),(67,56)]]
+    W=lambda T:T[0]**3-T[2]**3
+    t=upper(E)-upper(F)
+    tau=t+W(E)-W(F)
+    assert t and t%101==0 and t%43==0 and t%47!=0
+    assert tau and tau%47==0
+    print("PASS crossed second exact mark at same p stock", t, tau)
