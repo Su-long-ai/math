@@ -198,3 +198,53 @@ for(const [a,b,c,d] of [[1,0,0,0],[1,0,-7,4],[-2,3,5,-4]]) {
  if(a===1&&c===-7){ assert.equal(fs(-2),fs(-1));assert(countZero>0n); }
  console.log('PASS physical cubic raw shifts and affine slot counts: cubic='+[a,b,c,d]+', Eraw='+square(rawDif)+', score four-support='+W.size+', true zero rows='+countZero);
 }
+
+
+// Indexed real square/cube ordinary gaps and the unchanged score progression.
+{
+ const B=[-62,-51,-38,-24,-13,-1,0,12,24,37,50,63];
+ const f3=x=>x**3-7*x, raw=new Map(B.map(x=>[x,1n])), rawR=conv(raw,raw,-1);
+ const score=new Map();for(const x of B)add(score,f3(x),1n);
+ const scoreR=conv(score,score,-1), S4=conv(scoreR,scoreR);
+ const wt=new Set(B), bank=[3,5,7], tested=[];
+ const w=5,J=1000,J2=1300,other=2000; // rank-two proper GAP, with an excluded step prime.
+ // f3(B) in -650000 + 5*i + 2000*j is not generally possible; use unit step 1
+ // for the physical stock, and separately test early stride-prime exclusion arithmetic.
+ const lo=-260000;
+ for(const t of score.keys()){
+  const j=Math.floor((t-lo)/J), i=(t-lo)-j*J;
+  assert(0<=j&&j<J2&&0<=i&&i<J);
+ }
+ for(const rho of [2,3]){
+  let matched=0n, l1=0n, numberOfLengths=0;
+  for(const p of bank){
+   const d=p**rho, map=new Map();
+   for(const [h,r] of rawR)if(h&&h%d===0){
+    numberOfLengths++; matched+=r*r; l1+=r;
+    const vec=B.filter(x=>wt.has(x+h));
+    for(const x of vec)for(const y of vec){
+     const z=f3(x+h)-f3(x)+f3(y+h)-f3(y);
+     assert(z%d===0); assert(S4.has(z)); add(map,z,1n);
+    }
+   }
+   const s4hits=[...S4.keys()].filter(t=>t%d===0).length;
+   assert(map.size<=s4hits);
+   let boxBound=0; // all potential coordinate lifts in 2G-2G
+   for(let j=-2*(J2-1);j<=2*(J2-1);j++){
+    const lower=-2*(J-1), upper=2*(J-1), shift=j*J;
+    boxBound+=Math.floor((upper+shift)/d)-Math.floor((lower-1+shift)/d);
+   }
+   assert(s4hits<=boxBound);
+   if(p===5)assert.equal(w%p,0);
+   else {
+    let rowHits=0;
+    for(let i=0;i<J;i++)if((w*i+other)%d===0)rowHits++;
+    assert(rowHits<=1+Math.floor((J-1)/d));
+   }
+  }
+  assert(l1*l1<=BigInt(numberOfLengths)*matched);
+  assert(matched>0n);
+  tested.push([rho,numberOfLengths,String(matched)]);
+ }
+ console.log('PASS physical restricted raw energy at actual square/cube gaps: '+JSON.stringify(tested));
+}
