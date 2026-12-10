@@ -182,28 +182,63 @@ function activeDir(record,sign,k,p){
  return null;
 }
 function actualActive(){
- for(const p of [7,11,13])for(const [a,b] of [[2,12],[1,2],[1,3],[1,4],[3,5],[4,7],[5,6],[8,11],[11,12],[12,16],[20,24]]){
-  const book=getBooks(p,1,a,b),xdir=new Map(),ydir=new Map();
-  const direction=(x,s,bank)=>{const z=stamp(vec(x,p));if(!bank.has(z))bank.set(z,activeDir(vec(x,p),s,1,p));return bank.get(z);};
-  for(const [lag,L] of book.X){
-   const R=book.Y.get(lag);if(!R)continue;
-   for(const X of L){
-    const Dx=direction(X,s,xdir);if(!Dx)continue;
-    for(const Y of R){
-     if(new Set([a,b,...X,...Y]).size!==8||[...X,...Y].some(x=>mod(3*x*x+1,p)===0))continue;
-     const Dy=direction(Y,t,ydir);if(!Dy)continue;
-     return {p,a,b,lag,X,Y,Dx,Dy};
+ // Modular two-line geometry first. Real lifts with first defect 1
+ // then fix a single exact nonpure cubic, retaining the same p and lines.
+ for(const p of [17,19,23,29,31,37,41,43,47]){
+  const rr=Array.from({length:p},(_,i)=>i), cubeScore=new Map();
+  for(const a of rr){
+   const key=mod(F(a,1),p);
+   if(!cubeScore.has(key))cubeScore.set(key,[]);
+   cubeScore.get(key).push(a);
+  }
+  const bin=new Map();
+  loop(rr,X=>{
+    if(X.some(x=>mod(3*x*x+1,p)===0))return;
+    const Dx=activeDir(X,s,1,p);if(!Dx)return;
+    const key=mod(-eval3(X,s,1),p);
+    for(const a of cubeScore.get(key)??[]){
+      const h=mod(a+X.reduce((c,r,i)=>c+s[i]*r,0),p);
+      if(!bin.has(h))bin.set(h,[]);
+      bin.get(h).push({a,X,Dx});
+    }
+  });
+  const sg=[1,-1,...s,...t], liftLimit=p*p;
+  for(const [h,ll] of bin){
+   const posterior=bin.get(mod(h-1,p));if(!posterior)continue;
+   for(const left of ll)for(const right of posterior){
+    const ar=[left.a,right.a,...left.X,...[...right.X].reverse()];
+    for(let seed=0;seed<7;seed++){
+      const actual=ar.slice(0,7).map((r,i)=>r+p*(i+SeedLift(i,seed)));
+      const dt=sg.slice(0,7).reduce((c,v,i)=>c+v*actual[i],0);
+      actual.push((1-dt)*sg[7]);
+      if(Math.max(...actual.map(Math.abs))>liftLimit||new Set(actual).size!==8)continue;
+      assert.deepEqual(vec(actual,p),ar);
+      const k=-sg.reduce((q,g,i)=>q+g*actual[i]**3,0);
+      if(!k)continue;
+      assert.equal(mod(k,p),1);
+      const [a,b]=actual,X=actual.slice(2,5),Y=actual.slice(5),lag=F(a,k)+eval3(X,s,k);
+      if(!lag)continue;
+      assert.equal(-F(b,k)+eval3(Y,t,k),-lag);
+      assert.equal(mod(lag,p),0);
+      const Dx=activeDir(vec(X,p),s,k,p),Dy=activeDir(vec(Y,p),t,k,p);
+      assert(Dx&&Dy);
+      assert([...X,...Y].every(x=>mod(3*x*x+k,p)!==0));
+      const J=[];
+      for(const [sign,z,pSign,pivot] of [[s,X,1,a],[t,Y,-1,b]])for(let i=0;i<3;i++)J.push(projectionResultant(sign,z,k,pSign,pivot,i));
+      if(!J.some(a=>a!==0n))continue;
+      return {p,a,b,k,lag,X,Y,Dx,Dy};
     }
    }
   }
  }
  assert.fail('missing a true nonpure double all-active line fixture');
 }
+function SeedLift(i,seed){return i===0?seed:0;}
 const allActive=actualActive();
 let offExactProjections=0;
 for(const [sign,record,pivotSign,pivot] of [[s,allActive.X,1,allActive.a],[t,allActive.Y,-1,allActive.b]]){
  for(let i=0;i<3;i++){
-  const J=projectionResultant(sign,record,1,pivotSign,pivot,i);
+  const J=projectionResultant(sign,record,allActive.k,pivotSign,pivot,i);
   assert.equal(J%BigInt(allActive.p),0n);
   if(J!==0n)offExactProjections++;
  }
