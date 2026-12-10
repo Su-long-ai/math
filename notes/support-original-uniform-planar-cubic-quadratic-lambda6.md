@@ -212,7 +212,7 @@ coefficient majorization, independently of the line's offset.
 Let \(F_\gamma\) be the genuine three-moment sum on \((t,t^2,t^3)\)
 and \(W(D)\) the nonnegative Fourier coefficients of \(|F_\gamma|^8\).
 The weighted
-[Bourgain–Demeter–Guth critical moment-curve theorem](https://annals.math.princeton.edu/2016/184-2/p07)
+[Bourgain–Demeter–Guth, discrete Theorem 4.1](https://annals.math.princeton.edu/wp-content/uploads/annals-v184-n2-p07-p.pdf#page=5)
 gives \(\|F_\gamma\|_{12}\ll_\epsilon H^\epsilon\sqrt n\).
 Hausdorff–Young at \(3/2\) therefore gives \(\|W\|_{\ell^3}\ll_\epsilon
 H^\epsilon n^4\), uniformly. Any menu of \(K\) true complete
@@ -287,3 +287,9 @@ not an improvement for arbitrary sparse APs merely by taking
 a full interval of shifts: at \(H=n^{1+\eta}\) and
 \(K\asymp n^{1+5\eta}\), that worst-case comparison reaches
 only \(\eta\le2/21\); use genuine raw shift stability for gains.
+
+The [finite arithmetic regression](../experiments/check_uniform_planar_cubic_moment_lattice.js)
+uses the original raw tuples, verifies that the joint 12-root count
+is the sum on the actual homogeneous axis, checks the interpolation
+and ℓ³ inequalities, and constructs an actual nonzero shift
+receiver with exactly two different physical translations.
