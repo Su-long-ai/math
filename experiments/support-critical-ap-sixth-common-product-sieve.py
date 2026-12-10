@@ -58,6 +58,47 @@ def triple_table(A,r,d,kappa):
                     table[C].append(rec)
     return table
 
+
+def strip_step(u,step):
+    while (m:=gcd(u,step))>1:
+        u//=m
+    return u
+
+def lcm(a,b):
+    return a//gcd(a,b)*b
+
+def audit_alloc(left,Q,score,disc,kappa,step):
+    a,b,c=left
+    if not kappa:
+        assert score
+        g=strip_step(gcd(a,gcd(b,c)),step)
+        a,b,c=[z//g for z in (a,b,c)]
+        R=gcd(Q,score)
+        rem=R//gcd(R,g**3)
+        total=rem
+        # Every primitive prime can belong to only one pair sum.
+        fac=[gcd(rem,u) for u in (b+c,a+c,a+b)]
+        assert prod(fac)==rem
+        assert all(z**3%q==0 for z,q in zip((a,b,c),fac))
+        assert max(fac[0]*fac[1],fac[0]*fac[2],fac[1]*fac[2])**3>=total**2
+    else:
+        R=gcd(Q,abs(disc))
+        rest=R
+        out=[]
+        for pair in (b+c,a+c,a+b):
+            u=gcd(rest,pair)
+            out.append(u)
+            rest//=u
+        assert rest==1
+        assert all(((3*z*z+kappa)**2*(3*z*z+4*kappa))%q==0 for z,q in zip((a,b,c),out))
+        common=gcd(out[0],gcd(out[1],out[2]))
+        assert all((6*kappa)%p==0 for p,e in factors(common))
+        for p,e in factors(common):
+            assert e <= ordp(2,p)+ordp(4*kappa**3,p)+2
+            i=min(range(3),key=lambda j: ordp(out[j],p))
+            out[i]//=p**e
+        assert max(lcm(out[0],out[1]),lcm(out[0],out[2]),lcm(out[1],out[2]))**2>=R//common
+
 def run(H,d,r,kappa):
     c = 3*r*r+kappa
     assert gcd(c,d)==1
@@ -90,6 +131,7 @@ def run(H,d,r,kappa):
                 assert (T**3+kappa*T-C)%N==0
                 sh = lambda R: [r+d*t for t in R[:3]]
                 l,rh = sh(left),sh(right)
+                audit_alloc(l,strip_step(N,step),C,disc,kappa,step)
                 all_good += W>=J
                 all_low += W<J
                 agree_sum += bool({l[a]+l[b] for a,b in ((0,1),(0,2),(1,2))} & {rh[a]+rh[b] for a,b in ((0,1),(0,2),(1,2))})
@@ -115,7 +157,7 @@ def run(H,d,r,kappa):
                 all_cross_unordered=len(edges), all_cross_ordered=sum(w for E,w,W in edges),
                 weighted_complete_gated=sum(w for _,w,W in edges if W>=J),
                 gated_unordered=all_good, ungated_unordered=all_low, same_pair_sum=agree_sum,
-                same_pair_product=agree_prod,max_distinct_sums_one_score=peak_score[0],
+                same_pair_product=agree_prod,max_distinct_sums_one_score=peak_score[0], allocations_checked=len(edges),
                 random_n_weight=rand,greedy_n_weight=greedy,
                 greedy_ratio=round(greedy/budget,12),max_full_possible_ratio=round(sum(w for E,w,W in edges)/budget,12),
                 example_ungated=low_fixture)
@@ -148,7 +190,8 @@ def exponent_good(p,e,k,C):
     if D%p:
         return e
     if k:
-        return max(0,(e-ordp(k,p)-ordp(3,p)+1)//2)
+        ram=max(0,(e-ordp(k,p)-ordp(3,p)+1)//2)
+        return max(ram,e-ordp(D,p)//2) if D else ram
     if not C or C % p**e == 0:
         return (e+2)//3
     b=ordp(C,p)
