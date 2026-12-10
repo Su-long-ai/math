@@ -5,6 +5,7 @@ on:
     paths:
       - experiments/support-original-four-weighted-spectral-chords.js
       - experiments/support-weighted-native-live-and-self-barrier.js
+      - experiments/support-original-weighted-fibre-flattening-beyond-quadratic.js
       - .github/workflows/support-four-weighted-chords.yml
 permissions:
   contents: read
@@ -16,3 +17,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: node experiments/support-original-four-weighted-spectral-chords.js
       - run: node experiments/support-weighted-native-live-and-self-barrier.js
+      - run: node experiments/support-original-weighted-fibre-flattening-beyond-quadratic.js
