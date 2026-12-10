@@ -2366,3 +2366,50 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(gramTests===5&&pairs>100&&exceptions>0&&mixed>0&&critical>0&&rootScope>0&&nontrivOff>0);
   console.log('PASS unmasked native prime-power Gram: '+gramTests+' actual pure/nonpure alphabets, '+pairs+' exact offdiagonal Gram comparisons, '+nontrivOff+' nonzero offdiagonals, '+exceptions+' negative-kappa fixed-gap assignments, '+critical+' simultaneous derivative incidences and '+rootScope+' pure Heath-Brown ray assignments');
 }
+
+
+// Pure arbitrary fixed b: genuine roots with exact depth b, represented
+// by the fixed Eisenstein coefficient equation, including b coprime to 6.
+{
+  const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c-b*d],
+        conj=([a,b])=>[a-b,-b], norm=([a,b])=>a*a-a*b+b*b;
+  const pow=(u,j)=>{let z=[1n,0n];for(let i=0;i<j;i++)z=mul(z,u);return z;};
+  function div(u,v){
+    const w=mul(u,conj(v)),n=norm(v);
+    if(w[0]%n||w[1]%n)return null;
+    return [w[0]/n,w[1]/n];
+  }
+  const ps=[7n,13n,19n];let witnesses=0;
+  for(const p of ps)for(const b of [2,3,4,5,7])for(const orient of [-1n,1n]){
+    let r=2n;
+    while(r<p&&r**3n%p!==1n)r++;
+    assert(r<p&&r!==1n);
+    for(let h=1;h<b;h++){
+      const old=p**BigInt(h);
+      let c=0n;
+      while(c<p&&((r+c*old)**3n-1n)%(p*old)!==0n)c++;
+      assert(c<p);r+=c*old;
+    }
+    const Pb=p**BigInt(b);
+    if((r**3n-1n)%(p*Pb)===0n)r+=Pb;
+    const x=orient,y=orient*r,d=x**3n-y**3n,j=x-y,X=x+y;
+    assert(d%Pb===0n&&d%(p*Pb)!==0n&&j%p!==0n&&d!==0n);
+    const s=d/Pb;
+    assert(s%j===0n);
+    const A=12n*(s/j),U=[3n*X+j,2n*j];
+    assert(norm(U)===A*Pb&&A%p!==0n);
+    let good=null;
+    seek: for(let u=-p;u<=p;u++)for(let v=-p;v<=p;v++){
+      const g=[u,v];
+      if(norm(g)!==p)continue;
+      const alpha=div(U,pow(g,b));
+      if(alpha){good={alpha,g};break seek;}
+    }
+    assert(good&&norm(good.alpha)===A&&norm(good.g)===p);
+    const recovered=mul(good.alpha,pow(good.g,b));
+    assert(recovered[0]===3n*X+j&&recovered[1]===2n*j);
+    witnesses++;
+  }
+  assert(witnesses===30);
+  console.log('PASS fixed Eisenstein prime-power coefficient receiver: '+witnesses+' true signed cubic pairs at b=2,3,4,5,7; each reconstructs the native p and fixed nonzero imaginary coefficient');
+}
