@@ -153,6 +153,12 @@ def main_fixture():
     yfull=real_dft(complete,a,q)
     assert 63.99<yp<=64 and yfull>self
     assert isclose(yfull,psd_value(blocks,a,p,2),rel_tol=1e-12)
+    # On the very same actual alphabet, neither type of positive winner
+    # transfers pointwise to the other, even outside the arc menu.
+    ap, af = 6344, 2437
+    assert all(v%p and v not in taboo for v in (ap,af))
+    assert real_dft(good,ap,q)>21 and real_dft(complete,ap,q)-self < -22
+    assert real_dft(good,af,q)<-19 and real_dft(complete,af,q)-self > 21
     for a0 in range(q):
         f=real_dft(complete,a0,q)
         gp=real_dft(good,a0,q)
@@ -161,6 +167,9 @@ def main_fixture():
     print(f"self={self}, nonzero-native=200, proper=64, bad=136, q={q}")
     print(f"all {count} rich subalphabets exhausted, taboo={len(taboo)}, "
           f"outside a={a}, proper={yp:.10f}, full increment={yfull-self:.10f}")
+    print(f"pointwise nontransference outside taboo: a={ap} "
+          f"proper={real_dft(good,ap,q):.8f}, full inc={real_dft(complete,ap,q)-self:.8f}; "
+          f"a={af} proper={real_dft(good,af,q):.8f}, full inc={real_dft(complete,af,q)-self:.8f}")
 
 
 def depth_and_hidden_lattice_controls():
