@@ -15,6 +15,8 @@ on:
       - 'experiments/check_sublinear_inert_square_band_projection.js'
       - 'notes/support-native-distinct-prime-active-covariance.md'
       - 'experiments/check_cross_prime_active_covariance.js'
+      - 'experiments/check_actual_three_five_residual.js'
+      - 'notes/support-original-three-five-native-and-power-receivers.md'
       - 'notes/support-fixed-lag-shore-literal-live-upper.md'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
@@ -38,3 +40,5 @@ jobs:
       - run: node experiments/check_sublinear_inert_square_band_projection.js
 
       - run: node experiments/check_cross_prime_active_covariance.js
+
+      - run: node experiments/check_actual_three_five_residual.js
