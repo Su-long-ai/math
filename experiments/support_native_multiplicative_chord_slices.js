@@ -74,3 +74,51 @@ for(const [kap,raw] of fixtures){
 }
 assert(checkedRatio&&checkedProduct&&zeroScoreNonEqual&&energyEquality===fixtures.length);
 console.log(JSON.stringify({pairs,checkedRatio,checkedProduct,fiberRatio,fiberProduct,zeroScoreNonEqual,energyEquality,detail}));
+
+let linearPairs=0,splitZero=0,nonsplitZero=0,degPairMaximum=0,linearFiber=0;
+for(const [kap,raw] of fixtures){
+  const U=[...new Set(raw)],n=U.length;
+  const r=new Map();for(const u of U)for(const v of U) inc(r,score(u,kap)-score(v,kap));
+  const W4=cross(r,r),T4=get(W4,0),T8=dot(W4,W4);
+  for(const [a,b] of [[1,1],[1,-1],[1,2],[4,-9],[2,-3],[-9,4]]){
+    assert.equal(gcd(a,b),1);
+    const co=new Map(), good=new Map(), deg=new Map(), pairNames=new Map();
+    let trace=0,total0=0;
+    for(const u of U)for(const v of U){
+      const k=a*u+b*v;
+      if(!co.has(k))co.set(k,[]);
+      co.get(k).push([u,v,score(u,kap)-score(v,kap)]);
+    }
+    const split=a*b<0&&Number.isInteger(Math.sqrt(-a*b));
+    for(const list of co.values()){
+      const B=new Map();for(const [u,v,g] of list)inc(B,g);
+      trace+=dot(W4,cross(B,B));
+      for(const [u,v,g] of list)for(const [U,V,G] of list){
+        const s=g-G;if(!s){total0++;continue;}
+        linearPairs++;
+        const t=(u-U)/b,X=u+U,Y=v+V;
+        assert(t&&Number.isInteger(t));assert.equal(v-V,-a*t);
+        assert.equal(s%t||0,0);
+        assert.equal(4*s/t,3*(b*X*X+a*Y*Y)+(a**3+b**3)*t*t+4*kap*(a+b));
+        if(b*X*X+a*Y*Y===0){
+          if(split){
+            assert(a+b!==0);
+            splitZero++;
+            const key=u+':'+v;inc(pairNames,key);inc(deg,s);
+          }else{
+            nonsplitZero++;
+            assert.equal(X,0);assert.equal(Y,0);inc(good,s);
+          }
+        }else inc(good,s);
+      }
+    }
+    assert(total0<=T4);
+    const cand=Math.max(0,...pairNames.values());assert(cand<=2);degPairMaximum=Math.max(degPairMaximum,cand);
+    assert([...deg.values()].reduce((x,y)=>x+y,0)<=2*n*n);
+    linearFiber=Math.max(linearFiber,0,...good.values());
+    assert.equal(trace,total0*T4+dot(W4,good)+dot(W4,deg));
+    assert(T8<=co.size*trace);
+  }
+}
+assert(linearPairs&&splitZero&&nonsplitZero&&degPairMaximum===2);
+console.log(JSON.stringify({linearPairs,splitZero,nonsplitZero,degPairMaximum,linearFiber}));
