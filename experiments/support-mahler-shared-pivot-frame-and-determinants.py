@@ -109,8 +109,63 @@ def five_frame(N,K,composite):
           sample_prime=sample_prime,composite_bound=24*N*K**4 if composite else None,
           large_mod_cutoff=Mroot),flush=True)
 
+
+def shifted_frame(N,A,B,composite):
+    U,V=N,2*N
+    M=V**4
+    cut=V**2
+    assert B+1<=N//10
+    # Greedy true-root thinning, so consecutive t need not be presumed private.
+    seen={U**4,V**4}
+    Y={}
+    X={}
+    for t in range(A,B+1):
+        Yt,Xt=mh(U,t),mh(V,t+1)
+        if len(set(Yt+Xt))<6 or seen.intersection(Yt+Xt): continue
+        seen.update(Yt+Xt)
+        Y[t],X[t]=Yt,Xt
+    ts=sorted(Y)
+    assert len(ts)>=5
+    assert all(sum(z**3 for z in X[t])-sum(z**3 for z in Y[t])==V**12-U**12 for t in ts)
+    if composite:
+        assert 54*(B-A)**4<cut
+    for Q in combinations(ts,4):
+        e2=sum(a*b for a,b in combinations(Q,2))
+        assert generalized(Q,(0,1,3,4))==va(Q)*e2
+        assert exact_det([[1,*Y[t]] for t in Q])
+        assert exact_det([[1,*X[t]] for t in Q])
+    small_hit=None
+    max_rawbound=mx=0
+    for P in combinations(ts,5):
+        Q,t=P[:4],P[4]
+        e2=sum(a*b for a,b in combinations(Q,2))
+        e2s=sum((1+a)*(1+b) for a,b in combinations(Q,2))
+        D=exact_det([[1,*Y[s]] for s in Q])
+        E=exact_det([[1,*Y[s],X[s][0]] for s in P])
+        di=prod(t-s for s in Q)
+        disc=Fraction(E,D)
+        assert disc==Fraction(54*di,e2)
+        assert (54*di)%disc.numerator==0
+        mx=max(mx,abs(disc.numerator))
+        max_rawbound=max(max_rawbound,54*di)
+        assert 54<cut and all(0<t-s<cut for s in Q)
+        if composite: assert abs(disc.numerator)<cut
+        if not small_hit:
+            for p in (5,7,11,13,17,19,23):
+                if 6*U*e2*e2s%p and any((t-s)%p==0 for s in Q):
+                    assert disc.numerator%p==0 and disc.denominator%p!=0
+                    assert any(all((a-b)%p==0 for a,b in zip(Y[t]+X[t],Y[s]+X[s])) for s in Q)
+                    small_hit=(p,Q,t)
+                    break
+    from math import comb
+    print('SHIFT FRAME',dict(N=N,rows=len(ts),four_checked=comb(len(ts),4),
+          five_checked=comb(len(ts),5),max_numerator=mx,max_unreduced_bound=max_rawbound,
+          large_mod_cutoff=cut,small_repeat_fit=small_hit),flush=True)
+
 if __name__=='__main__':
     physical_pivot(100)
     physical_pivot(1000)
     five_frame(10007,15,False)
     five_frame(1000003,18,True)
+    shifted_frame(1009,39,81,False)
+    shifted_frame(10007,14,30,True)
