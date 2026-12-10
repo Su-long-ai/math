@@ -97,6 +97,44 @@ Combined with \(C_S\ge\lambda/(2b)\), this rules out \(M_H\ge n^{-\eta}\) for su
 \]
 with fixed margins. For \(5<\beta<6\) this extends strictly above \(\beta/6\) on that supplied compact integer-pair branch. The same original receiver already excludes one efficient rational comb covering positive dominant high-angle mass at every excess amplitude; it gives no such cover for a general high band. Nor does a large \(C_S\) give a near-full physical root set in an integer GAP. A generic combinatorial replacement would have to prove structural supply in this same spectrum; applying [Green–Ruzsa Theorem 1.1](https://arxiv.org/pdf/math/0505198) or [Sanders Theorem 1.1](https://arxiv.org/pdf/1011.0107) at polynomial doubling would not give a subpower-size fixed-rank menu. The known [top-band genuine cubic example](https://github.com/Su-long-ai/math/blob/3437ee3c865a3f1ac396cfddbd14a951c21dd682/notes/support-common-angle-top-band-transfer-and-gram-obstruction.md) lies on \(T=n^{5+o(1)}\), with a genuine coherent tall band; neither it nor the recurrence determines the unrestricted tall-excess branch.
 
-## 5. Regression
+## 5. All-amplitude escape requires heavy actual four-root shifts
+
+For a fixed \(\delta=\beta-5>0\), we can convert failure of (4) at **any** dominant dyad into a concrete additional original arithmetic condition. Let
+\[
+ r_4(d)=\#\{(x_1,x_2,y_1,y_2)\in A^4:
+                      f(x_1)+f(x_2)-f(y_1)-f(y_2)=d\};
+\]
+these are the actual coefficients of \(|F|^4\), or \(r*r\). We have \(r_4(0)\ll Ln^2\), \(r_4(d)\le r_4(0)\), and \(\sum_d r_4(d)=n^4\). Put \(K_4=\mu V^4\ge n^{\beta-4a-o(1)}\) and take a small fixed \(\zeta>0\). Use the same positive \(K_j\) as in §1, but with the genuine fourth power:
+\[
+ K_4 A_j\ \le\ r_4(0)+
+   K_4 n^{-\zeta}\sqrt{A_j A_{j-1}}+R_j,\qquad
+ R_j=\sum_{\substack{d\ne0\\r_4(d)>K_4 n^{-\zeta}}}
+                 r_4(d)|c(d)|^{2j-1}.                               \tag{6}
+\]
+All zero-shift weight is explicitly isolated. If \(R_j\le K_4 A_j/2\), (6) gives
+\[
+ A_j\ll Ln^2/K_4+O(n^{-2\zeta})A_{j-1}.                             \tag{7}
+\]
+In contrast to (1), the floor in (7) divided by \(T/(L n^4)\) is already \(\ll L n^{-2\delta}\) **at every amplitude**: \(V\le n,\ \mu V^8\ge T/L\).
+
+Here is a uniform quantitative extraction. Start at a fixed \(j_0\ge2\) with \((2j_0-1)\zeta>10\), and let \(m-j_0\) be a sufficiently large fixed multiple of \(1/\zeta\). If \(M_H\ge n^{-\eta}\) for any nonconservation reading, (2) or (3) with the cut at a small fixed multiple of \(n^{-\eta/2}\) gives
+\[
+ A_j\ge A_m \gg L^{-1}n^{\beta-4-m\eta}\qquad(j_0\le j\le m),
+\]
+provided \(\eta>0\) is sufficiently small and \(m\eta<\delta/4\). If (7) held throughout this range, starting from \(A_{j_0-1}\le\mu^{-1}\le n^{3-\delta+o(1)}\), the geometric contraction and the floor would contradict this lower bound. Thus some \(j\in[j_0,m]\) has \(R_j>K_4 A_j/2\). Terms with \(|c(d)|\le n^{-\zeta}\) contribute at most \(n^4 n^{-(2j_0-1)\zeta}\) and can be deleted. In particular the same true band supplies
+\[
+ \sum_{\substack{d\ne0,\ r_4(d)>K_4 n^{-\zeta}\\ |c(d)|>n^{-\zeta}}}r_4(d)
+         \gg L^{-1} n^{2\beta-4-4a-m\eta},
+ \qquad
+ \#\{\text{such distinct }d\}
+         \gg L^{-1} n^{2\beta-6-4a-m\eta}.                          \tag{8}
+\]
+At the tallest possible \(a=1\), the number is still at least \(n^{2\delta-m\eta-o(1)}\), with \(r_4(d)\ge n^{1+\delta-\zeta-o(1)}\) separately on each one of these nonzero original shifts. This extraction also follows when a genuinely nonconservation mixed mode in (4) is large in mean square: at least one nonconservation coordinate then has \(M_H\) at least the square of that mean. It does not require a target frequency chosen after inspecting four raw roots, or any prime names.
+
+**Physical privacy.** In each \(r_4(d)\) fibre with \(d\ne0\), prescribing any raw root (in any slot) costs \(\ll Ln\) completions. Choose a second raw root; the remaining pair must have one specified nonexceptional exact signed sum or difference, whose fibre is \(\ll L\). A binary difference has the sole equal-score exception; a sum has the sole affine reflection score exception, since the fixed affine normalization makes the nonconstant part of \(f\) odd and gives the divisor factorization on the centered sum. The exceptional binary level arises for only \(O_f(1)\) choices of the second root and then costs \(O_f(n)\). For an internal repetition or centered antipode the cubic scores cancel to a constant or form twice one score. The same argument costs \(\ll Ln\); in the constant case the remaining pair has a nonexceptional level precisely because \(d\ne0\). Therefore each heavy \(d\) in (8) contains \(\gg r_4(d)/(Ln)\) internally private and mutually raw-disjoint physical four-root records, after forbidding any given earlier \(n^{\delta-2\zeta}\) roots when \(\zeta<\delta/10\) and \(n\) is large. This includes the case of forbidding whole earlier true octets. This is a property of each shift, not a claim that all shifts share a common four-tuple, prime, or additional signed weight.
+
+Equation (8) reduces tall escape to a genuine high coefficient coincidence with many heavy nonzero \(2+2\) score levels. The mere estimate \(\sum_d r_4(d)^2=T\) does not exclude that coincidence: via Cauchy, (6) forces only \(\sum_{\rm heavy}r_4(d)^2\gg L^{-1}n^{3\beta-4-8a-m\eta}\), which need not exceed \(T\), e.g. at \(a=1,\ \delta<1\). Thus a global bound on the actual aligned heavy shifts, or a direct upper for tall spectrum, is still needed.
+
+## 6. Regression
 
 The accompanying script checks the original exact cubic octets, low powers of the real nonnegative kernel on one finite Fourier grid, the exact difference Gram identity, joint premasked signed weights, and the physical chord neighbourhood constraint. It also separately thickens the same high grid centres to genuine high circle arcs by a derivative bound and evaluates their exact Fourier integrals at the literal original reading differences. The real-circle theorem above uses the analytic identities, not a sampling limit of the fixtures.

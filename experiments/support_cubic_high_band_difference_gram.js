@@ -33,6 +33,11 @@ for(const [name,roots,f] of fixtures) {
     const w=T%7===0?0:T%3===0?-1:1;
     if(w){take++;add(masked,k,w);}
   }
+  const r4=new Map();
+  for(const [d,w] of n0)for(const [e,v] of n0)add(r4,d+e,w*v);
+  assert.equal([...r4.values()].reduce((s,w)=>s+w*w,0),T);
+  assert.equal(r4.get(0),[...n0.values()].reduce((s,w)=>s+w*w,0));
+  assert([...r4.values()].every(w=>w<=r4.get(0)));
   const F2=range(q).map(j=>scorePower(scores,j));
   // The band itself is selected by the same scalar on the reference grid.
   const V2=0.53*n*n, B=range(q).filter(j=>F2[j]>=V2), mu=B.length/q;
@@ -48,6 +53,7 @@ for(const [name,roots,f] of fixtures) {
   const Q=conv(delta,rev);
   let K=conv(Q,delta);
   const chordCap=Math.max(...[...n0].filter(([d])=>d!==0).map(([,m])=>m));
+  let heavyCount=0,heavyContribution=0,repeatedCap=0;
   for(let m=2;m<=4;m++){
     assert(K.every(z=>z>=0));
     const on=B.reduce((s,j)=>s+K[j],0)/q,full=K.reduce((s,z,j)=>s+z*F2[j],0)/q;
@@ -56,6 +62,14 @@ for(const [name,roots,f] of fixtures) {
     const exact=mu**(2*m-1)*[...n0].reduce((s,[d,num])=>s+num*abs2(c[mod(d)])**(m-1)*c[mod(d)][0],0);
     compare(full,exact);
     assert(mu*V2*A[m]<=n0.get(0)+chordCap*Math.sqrt(A[m]*A[m-1])+1e-8);
+    const full4=K.reduce((s,z,j)=>s+z*F2[j]**2,0)/q;
+    assert(V2**2*on<=full4+1e-8);
+    compare(full4,mu**(2*m-1)*[...r4].reduce((s,[d,w])=>s+w*abs2(c[mod(d)])**(m-1)*c[mod(d)][0],0));
+    const base4=mu*V2**2, thresh4=base4/3;
+    const heavy=[...r4].filter(([d,w])=>d!==0&&w>thresh4);
+    const R=heavy.reduce((s,[d,w])=>s+w*abs2(c[mod(d)])**(m-0.5),0);
+    assert(base4*A[m]<=r4.get(0)+thresh4*Math.sqrt(A[m]*A[m-1])+R+1e-8);
+    if(m===2){heavyCount=heavy.length;heavyContribution=R;}
     K=conv(K,Q);
   }
   function correlation(N){
@@ -109,7 +123,18 @@ for(const [name,roots,f] of fixtures) {
   const C=S.reduce((s,d)=>s+abs2(c[mod(d)]),0);
   const maxdegree=Math.max(...S.map(u=>S.reduce((s,v)=>s+(u===v?0:n0.get(u-v)||0),0)));
   assert(mu*V2*C<=n0.get(0)+maxdegree+1e-8);
-  console.log(JSON.stringify({name,n,T,take,scoreD:n0.size,bandSize:B.length,mu,A2:A[2],A3:A[3],A4:A[4],
+  for(const [d,total] of r4) {
+    if(!d)continue;
+    let t=0,hits=0;
+    for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let c=0;c<n;c++)for(let h=0;h<n;h++){
+      if(scores[a]+scores[b]-scores[c]-scores[h]!==d)continue;
+      t++;
+      if(new Set([a,b,c,h]).size<4)hits++;
+    }
+    assert.equal(total,t);
+    repeatedCap=Math.max(repeatedCap,hits);
+  }
+  console.log(JSON.stringify({name,n,T,take,heavyCount,heavyContribution,repeatedCap,scoreD:n0.size,bandSize:B.length,mu,A2:A[2],A3:A[3],A4:A[4],
     marginal0:M0.M,marginal1:M1.M,oneSlot:Mx.M,jointMean,continuousMu:2*eps0*B.length,cellV,arcM,S:S.length,maxdegree}));
 }
 console.log('PASS: original cubic octets; positive convolution powers; real-angle difference and joint Gram; live arc and physical chord row tests.');
