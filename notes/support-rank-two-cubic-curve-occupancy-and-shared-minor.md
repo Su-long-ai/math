@@ -47,6 +47,18 @@ For any different prime \(p\in[q,2q]\), two of these coordinate points in one \(
 
 On the other side, the **same** actual family occupies full dimension modulo small primes as well. For any \(p\le H/q\), \(p\ne q\), the actual roots cover a complete interval modulo \(pq\), \(p<q\) for large \(q\), and cubing is a permutation mod \(q\). A bin \((u_0,v_0)\bmod p\) occurs if and only if \(u_0+qv_0\) is a cube mod \(p\): necessity follows from the score; for sufficiency choose a true digit \(u\equiv u_0\bmod p\) in \(0\le u<q\), and write \(z=u+qv_0\) with \(0\le v_0<p\). This \(z\) has a cube root modulo \(p\) and modulo \(q\), hence one true \(1\le x\le pq\le H\) with \(x^3\equiv z\bmod pq\). The actual low digits are the requested bin. Consequently \(B_p=p|\{x^3\bmod p\}|\ge p^2/3\) for *all* these primes, and \(B_p=p^2\) on the inert ones. In particular the true sharp family does not satisfy the hypothesis of the polylogarithmic inverse sieve for any fixed \(\kappa<2\).
 
+
+### A genuinely cubic local-polynomial obstruction without a curve core
+
+For the same inert \(q\) and raw height \(H\asymp q^{3/2}\), take \(U=\lfloor q/K_0\rfloor\) for a fixed \(K_0>16\), and retain exactly the true roots whose low digit \(u=x^3\bmod q\) is below \(U\). Put \(v=(x^3-u)/q\) as before. This is a strict proper box with primitive step ratio \(q/U>K_0\), \(m\asymp H/K_0\) and \(W\asymp H^3/K_0\), so it still has \(m\asymp_{K_0} W^{1/3}\). The sizes follow from the permutation of cubes modulo \(q\), whereby each digit has between \(\lfloor H/q\rfloor\) and \(\lceil H/q\rceil\) raw representatives. The previous occupied-bin arguments still give \(B_p\ge m/3\) for \(p\in[q,2q]\), \(p\ne q\), and \(B_p=p|\mathrm{Cube}_p|\) for \(p\le \min(U,H/q)\).
+
+On **every actual additive four-dimensional raw cube entirely in the retained alphabet**, including ordinary five-term progression differences, the alternating fourth differences of both coordinate functions vanish as exact integers. Indeed \(\Delta^4 f(x)=0\), thus \(q\mid\Delta^4u\), while eight positive and eight negative indices give \(|\Delta^4u|\le 8U<q\). Then \(\Delta^4v=0\) by the exact score relation. Nevertheless there is no real algebraic coordinate core of bounded, or even polylogarithmic, degree occupying a fixed proportion of the retained actual roots. A nonzero polynomial of degree \(D\) has at most \(D\) exceptional vertical digits where it vanishes identically in \(v\) (take one nonzero coefficient polynomial in \(u\)); at every other digit there are at most \(D\) vertical values. The exact digit fibre bound gives
+\[
+            |\{(u,v)\in E:P(u,v)=0\}|
+                 \le D\bigl(U+1+\lceil H/q\rceil\bigr)=o(m)
+\]
+for every polylogarithmic degree. In particular, exact local cubic coordinate relations on genuine raw additive cubes do not force a real algebraic core, even in a strict proper box. Taking \(K_0\) polynomially large also yields polynomial primitive-step separation, at the stated cost \(m/W^{1/3}\asymp K_0^{-2/3}\); the construction then no longer saturates the target exponent with constant prefactor. Neither version gives an excess over \(W^{1/3}\).
+
 ## 3. Integer five-row projection, and why two projected determinants do not multiply
 
 Suppose a real raw subset lies in one actual progression \(x=x_0+dX\), with integer parameter in an interval of length \(H\); use a translated parameter so \(|X|\le H\). This can also represent an actual intersection of two raw progressions by using their least common multiple, if the intersection is nonempty. For five actual rows let \(D_u=\det[1,X,X^2,X^3,u]\) and define \(D_v\) likewise. The exact cubic score relation gives
