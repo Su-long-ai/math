@@ -71,3 +71,47 @@ The line-times-line rectangles now cost at most \(L n^2 J\sum_p(\sum_v\sqrt{h_{p
 Indeed \(\sum_{m_p\ge2}m_p^3\le n\sum_{m_p\ge2}m_p^2\ll L n^3\) by the nonzero raw pair divisor count in section 2; no cardinality of the whole prime bank is inserted. On \(m_p=1\), sum \(n^2J\sum_{p,v}\sqrt{h_{p,v}}\le n^2J\sum_p H_p\ll L n^4J\). Therefore any \(J\ge1\) prime-dependent invertible mixed affine charts per genuine pivot accept at most \(L n^5J\) original native pure-cubic octets, even without a balanced raw load assumption and even when no common rational chart has been supplied. Only the given native primes are used.
 
 The same computation in the nonpure case pays line-line rectangles in which **both** lines have a fixed coordinate, and one-line/few-points rectangles in which that line has one. It does not delete a general nonpure line with all direction coordinates nonzero. If all loads are \(L\) and the bank has at most \(L n\) primes, all remaining exceptional rectangles cost \(Ln^5J\) trivially at \(Ln^2\) per \(p,a,b,\text{chart}\), but in general the nonpure all-active branch is still separate.
+
+
+## 4. Remove the nonpure all-active exception by a fixed line-incidence resultant
+
+The last limitation in section 3 is removable. This stronger argument works for the same native lag, for **every fixed cubic**, and all actual loads.
+
+**A fixed polynomial in three real raw slots.** For either native sign choice consider the three homogeneous direction polynomials at \(z=(z_1,z_2,z_3)\),
+\[
+ L_z(d)=\sum_i s_i(3z_i^2+\kappa)d_i,\quad
+ Q_z(d)=\sum_i s_i z_i d_i^2,\quad C(d)=\sum_i s_i d_i^3 .
+\]
+Every point of a line contained in the native level has a nonzero direction annihilating all three. Let \(R(z)\) be their homogeneous resultant. One can equivalently use the following explicit binary Sylvester test, convenient for computation: write \(\ell_i=s_i(3z_i^2+\kappa)\), put \(d=(\ell_3 U,\ell_3 V,-\ell_1U-\ell_2V)\), and take the homogeneous resultant of the binary quadratic and cubic \(Q_z(d),C(d)\). If \(\ell_3=0\) this resultant is automatically zero, since both binary forms are powers of the same linear form up to coefficient. Otherwise it is the ordinary necessary direction test after eliminating \(L_z\). Either choice of \(R\) is nonzero over \(\mathbb Q\): sign-transform \(s_i z_i,s_i d_i\) and take the three transformed \(z_i\) equal to a nonzero \(a\) with \(3a^2+\kappa\ne0\). The direction conditions give the first three power sums of the transformed \(d_i\) all zero, forcing \(d=0\) by Newton's identities. In this example the binary elimination is also valid since \(\ell_3\ne0\).
+
+For each pair of native slot indices \(i,j\) eliminate the remaining \(z_k\) from \(R(z)\) and
+\[
+                              P(v,z)=s_0F(v)+\sum_i s_iF(z_i),
+\]
+where \(s_0=\pm1\) is the actual pivot sign. This gives a fixed polynomial \(J_{ij}(v,z_i,z_j)\) with rational coefficients, of degree bounded independently of \(A\) and all pivots/charts/primes. It is nonzero: \(P\) is geometrically irreducible, since its top form is a smooth signed Fermat cubic in four variables. It is monic up to sign in \(z_k\), hence primitive, so a zero resultant would force \(P\mid R\) over the polynomial ring, impossible because \(R\ne0\) is independent of \(v\). By the two resultant identities \(J_{ij}=0\) on every such projected point of any native line, over each good field, including at singular native levels. One may clear the fixed chart denominators first and omit the finitely many bad primes depending only on \(f\). At \(p\gtrsim\sqrt M\) this costs no asymptotic stock (apart from bounded \(M\)). There is no use of nonsingular residue fibres or rational line lifts.
+
+Now remove **original** octets where any of these fixed \(J_{ij}(v,z_i,z_j)\) equals zero in the actual three physical slots over \(\mathbb Q\), both shores. The product-set zero bound gives \(O_f(n^2)\) possible true three-root prefixes for any one test. For each prefix the other five live slots of the exact scalar equality cost
+\(\int|F_A(\theta)|^5\,d\theta\le \sqrt{T_4(A)T_6(A)}\ll L n^3\), with the original score sum \(F_A\). This is valid for any sign positions by taking absolute values in the circle coefficient. Hence the entire exact-zero deletion costs \(Ln^5\), including the \(L\) divisor marks of the real nonzero native lag. This cutoff has no \(p\)- or chart-menu multiplier.
+
+For each actual pivot \(v\) let \(B_{p,v}\) sum, over the three pairs of slot indices on the shore in question, the counts of **actual integer pairs** \((x,y)\) with \(J_{ij}(v,x,y)\ne0\) exactly but \(p\mid J_{ij}(v,x,y)\) after clearing fixed denominators. Write \(B_p=\sum_v B_{p,v}\), using both shore sign types if convenient. The ordinary true divisor bound gives \(\sum_p B_p\ll L n^3\).
+
+On an exceptional native line restrict to label points supporting a surviving actual original octet. Select two slot coordinates leaving a third that varies on the line; the selected pair also varies injectively, since at least two direction coordinates are nonzero. For each selected residue pair, its two leaf sizes \(m_i,m_j\) satisfy
+\[
+   m_i m_j\ \ll_{f}\ \#\{(x,y)\text{ in those two leaves}:J_{ij}(v,x,y)\ne0\}.
+\]
+Indeed there is a genuine nonzero pair in the retained stock. If both leaf lengths exceed twice the fixed degree, the product-set zero estimate gives the claim. If just one is small, use a nonzero specialization row containing a genuine nonzero pair and univariate root-count in the other leaf; if both are small the claim is immediate. Every one of the counted pairs is a nonzero integer divisor witness for this same \(p\), because its residues are on the line projection. Thus Cauchy--Schwarz using the varying third raw coordinate gives
+\[
+              \sum_{\text{live line labels}}\sqrt{m_i m_j m_k}
+                         \ll_f \sqrt{n B_{p,v}}.
+\]
+This uses original full-leaf Hölder only *after* the exact-zero physical deletion; no claim about complex sums over arbitrary pair masks is needed.
+
+The boundedly many exceptional line-times-line rectangles from section 3 now cost at most \(Ln^2 J\sum_p B_p\ll Ln^5J\) after summing both true pivots. The one-line-times-bounded-points pieces at \(m_p\ge2\) cost
+\[
+                   L n^2 J\sum_p m_p^{3/2}\sqrt{B_p}
+                   \ \ll\ L n^2 J\sqrt{(L n^3)(L n^3)}
+                   \ \ll\ L n^5 J .
+\]
+Here the first \(n^3\) is the already proved marked **raw** pair bound for \(\sum_{m_p\ge2}m_p^3\); the second is the fixed three-slot score-polynomial charge. When \(m_p=1\), sum at most \(Ln^{3/2}J\sum_{p,v}\sqrt{B_{p,v}}\le Ln^{3/2}J\sum_p B_p\ll Ln^{9/2}J\). The regular part of the mask costs \(Ln^5J\) by (1).
+
+**Result:** on the true native \(p\mid t\) stock, for any fixed cubic and any fixed partition of the other six original slots into two triples, **any \(J\) invertible affine charts supplied separately for each \(p,a,b\)** cost \(Ln^5J\). There is no common pre-prime chart list, bounded-load assumption, cardinality bound on the prime bank, or geometric hypothesis on the modified support. Extra tests involving a different prime cannot substitute for the shared original lag mark. This is a stronger obstruction to the proposed low-complexity inverse, not a proof that the unrestricted excess produces a short chart or cannot exist.
