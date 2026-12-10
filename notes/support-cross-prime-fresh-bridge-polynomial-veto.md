@@ -68,3 +68,25 @@ Here \(\sum_{p,b}|\phi_p(b)|^2=\sum_p\gamma_p^{-1}\ll\mathcal L v^2D/g\). Relati
 ## 4. Regression
 
 The [readable JavaScript regression](https://github.com/Su-long-ai/math/blob/6d68a1da80b2344470eabec8ec307c92783d3f50/experiments/support_cross_prime_fresh_bridge_polynomial_veto.js) uses \(f=x^3+5x\) on three disjoint physical colours. It constructs individual exact old four-root lags, two disjoint quartets per old octet, then tests pairwise privacy of the two old octets, \(v_p(t)=v_q(t')=1\), distinct prime names, and the exact equation from four new roots. Including the marked primes, it finds 495,380 valid private bridges across 1,010 old lag names; it checks regular and singular row/column bounds as well as explicitly nonempty exact-zero cases of (2). This finite fixture tests arithmetic, signs of (1), and compatibility of the twenty roots, not an asymptotic excess, a certified choice of spectral winners, or probabilistic equidistribution.
+
+
+## 5. Arbitrary prime-pair palettes on the same twenty-root statistic
+
+This version gives up the divisor attachment of a **shared** polynomial, in exchange for allowing a different palette for every ordered bank pair. Let \(\Gamma\) be any predeclared set of allowable ordered pairs \((p,q)\). At fixed \((p,q)\), gate \(d_1\bmod p\) to an arbitrary set of at most \(J_0\) residues \(\mathcal D_{p,q}\). Unlike section 1, the palettes need not be evaluations of low-height objects or share any complexity across the bank. Then the fixed \((p,q)\) block of the physical matrix has
+\[
+                       \|K_{p,q}\|_{2\to2}\le \mathcal L J_0 n^2.           \tag{5}
+\]
+At the source \((p,t)\), the palette first costs \(\mathcal L J_0 n\) choices for \(d_1\), and \(q\mid t'\) determines \(d_2\equiv-t-d_1\bmod q\) with at most \(\mathcal L n\) choices; then \(t'\) is an exact read. At the target \((q,t')\), the same palette costs \(\mathcal L J_0n\), and \(p\mid t\) determines \(d_2\equiv t'-d_1\bmod p\), also with at most \(\mathcal L n\) choices. Both constraints are from the old marks. None asks that a residue statistically act like a new extra prime.
+
+One can allow a more general intersection: at the source, the palette for \(d_1\bmod p\) may depend on its **own whole physical old octet** and both prime names \(p,q\); independently at the target, its palette for \(d_2\bmod q\) may depend on its own whole old octet and the same names. The source row counts through its own predictor and \(q\mid t'\), ignoring the target predictor; the target column counts through its own predictor and \(p\mid t\), ignoring the source predictor. Averaging each physical cutoff with the actual absolute old ticket fractions is legitimate: at a fixed \(p,t\) normalize the positive absolute weights of its old octets by \(|\lambda_{p,t}|\). In the row bound retain the probability distribution on the source tickets but sum over the normalized opposite ticket law at most one, and vice versa in the column. Any static mask on old ticket pairs, including the private subset, only decreases these nonnegative counts. Mode independence is still required for the later selected-prime lower.
+
+For the pooled conditional means put \(X_p=\|x_{p,\cdot}\|_2\) in the notation of section 2. The paid part is bounded by
+\[
+   \mathcal L J_0 n^2 \sum_{(p,q)\in\Gamma}X_p X_q
+    \ \le\ \mathcal L J_0 n^2\,\|\mathbf1_\Gamma\|_{2\to2}\,v^2 S_0.
+\]
+Thus the condition is \(J_0\|\mathbf1_\Gamma\|\ll V^4/(\mathcal L n^2)\) with power slack. In particular the entire bank \(\|\mathbf1_\Gamma\|\ll P\) permits \(J_0\le n^{\delta-\beta-c}\) at \(P=n^{1+\beta}\), \(0<\beta<\delta\). If actual prime edges are restricted to a sparse prescribed bank graph, one may instead use its true \(\sqrt{\Delta_L\Delta_R}\) bound. This is a second, genuinely two-prime price distinct from (3): locally it saves two factors of \(n\), but without a shared forecast it does pay the real outer-bank norm. An arbitrary predictor depending on the whole source octet alone does **not** give the target column estimate; it needs either a readable block palette or the opposite own-side predictor.
+
+An immediate special case of section 1 deletes nonunits at both original primes: \(d_1,d_2,d_1-d_2,d_1+d_2\) and the opposite old lag can all be required units on every retained edge. On the \(p\) side use \(D,T-D,2D-T,T\), since \(t=0\bmod p\); use the same proof on the \(q\) side after reversing the exact bridge. The old signed supply still uses the same phase means, normalization, and fresh colour classes. This supplies two unit arithmetic ports, not a narrow-palette hypothesis.
+
+The [extended immutable fixture](https://github.com/Su-long-ai/math/blob/e45b314924f60dbc267ccded52ee53414f3b38ef/experiments/support_cross_prime_fresh_bridge_polynomial_veto.js) has 6,760 genuine bridges passing a nonconstant prime-pair residue choice and 99 passing the two differently read one-side predictors. For the shared block palette the measured largest source/target fibre is \(8/9\) versus the elementary bound \(100\).
