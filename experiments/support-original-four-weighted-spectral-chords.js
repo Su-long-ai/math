@@ -2909,3 +2909,113 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(arithmetic>10000&&liveArcs>0&&phasePanels===4&&denominatorBoxes>=50);
   console.log('PASS critical AP high-band arithmetic: '+arithmetic+' exact compatibility comparisons, '+liveArcs+' actual large kernel samples, '+denominatorBoxes+' cubefree/cubefull denominator boxes, '+phasePanels+' original sparse-vs-full same-circle TT* panels');
 }
+
+
+// Composite conductor genuine modular cubic audit. Numerical moments are
+// checked against exact on both the raw interval and the physical leaf board.
+{
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const fac=(n)=>{const out=[]; for(let p=2;p*p<=n;p++)if(n%p===0){let pe=1,e=0;while(n%p===0){pe*=p;n/=p;e++;}out.push([p,e,pe]);}if(n>1)out.push([n,1,n]);return out;};
+  let arc=0, rejected=0, exact=0, noncoprime=0, gapRows=0, alias=0, cfields=0, mixed=0, phaseChecks=0;
+  for(const Q of [4,6,8,9,12,16,18,24,25,27,32,45,49,64,72,81,108,125,144,169,216,225,256,343,729]) {
+    const units=Array.from({length:Q},(_,u)=>u).filter(u=>gcd(u,Q)===1);
+    for(const q of [1,2,3,4,6,8,9,12,16,18,24,25,26,27,32,36,45,49,54,64,72,81,108,125,144,169,216,225,256,343,512,729]) {
+      const d=gcd(q,Q);
+      for(const B of [d-1,d,2*d+1,3*d+2]) {
+        const byK=new Map();
+        for(const u of units) {
+          const b=Math.round(q*u/Q), k=q*u-b*Q;
+          assert.equal(mod(k,d),0);
+          if(k===0){assert.equal(q%Q,0);exact++;}
+          if(k && Math.abs(k)<=B) byK.set(k,(byK.get(k)||0)+1);
+        }
+        let atoms=0;
+        for(const mult of byK.values()){assert(mult<=d); atoms+=mult;}
+        assert(atoms<=2*d*Math.floor(B/d));
+        if(B<d){assert.equal(atoms,0);rejected++;}
+        if(d>1 && atoms)noncoprime+=atoms;
+        arc++;
+      }
+    }
+  }
+  const nf=(vs)=>{const counts=new Map();for(const v of vs)counts.set(v,(counts.get(v)||0)+1);return counts;};
+  for(const m of [4,8,9,16,27,32,45,64,81,125,128,169,256,343,441,625,1001,1024,1728,2025,2310,4096,6561,6750,15625,65536]) {
+    for(const t0 of [-m+3, Math.floor(5*m/12),m-2])for(const fraction of [.38,.52,.72]) {
+      const J=Math.max(2,Math.min(m,Math.floor(m**fraction))), a=gcd(5,m)===1?5:1, b=(t0%2===0?0:6), c=(t0%3===0?0:-18);
+      const raw=Array.from({length:J},(_,i)=>t0+i+1), P=x=>mod(a*mod(x,m)**3+b*mod(x,m)**2+c*mod(x,m),m);
+      const vals=raw.map(P), exactU2=[...nf(vals).values()].reduce((a,r)=>a+r*r,0);
+      let viaGap=J, gapBound=J;
+      for(let h=1;h<J;h++){
+        const g=gcd(h,m),q0=m/g, A=3*a, B=3*a*h+2*b, C=a*h*h+b*h+c;
+        const hits=raw.slice(0,J-h).filter((y,i)=>vals[i+h]===vals[i]);
+        for(const y of hits)assert.equal(mod(A*y*y+B*y+C,q0),0);
+        let classes=1,pitch=1;
+        for(const [p,e,pe] of fac(q0)){
+          const r=p**Math.max(0,Math.ceil((e-(p===3?1:0))/2));
+          const set=new Set(hits.map(y=>mod(y,r)));
+          assert(set.size<=2);
+          classes*=Math.min(2,r);pitch*=r;
+          if(p===2||p===3)alias+=hits.length;
+          assert.equal(mod(pe,r),0);
+        }
+        assert(pitch>=Math.sqrt(q0/3)-1e-9);
+        assert(hits.length<=classes*(1+J/pitch)+1e-9);
+        viaGap+=2*hits.length;gapBound+=2*classes*(1+J/pitch);gapRows++;
+      }
+      assert.equal(viaGap,exactU2); assert(exactU2<=gapBound);cfields++;
+    }
+  }
+  // Genuine cubefull rational alias at nonzero clock of conductor 27.
+  const m=27*211,J=108;
+  const kernel=(s,m,vals)=>{let x=0,y=0;for(const P of vals){const th=2*Math.PI*mod(s*P,m)/m;x+=Math.cos(th);y+=Math.sin(th);}return [x,y];};
+  const sig=Array.from({length:J},(_,i)=>mod((37+i)**3,m));
+  const [x,y]=kernel(211,m,sig);assert(Math.abs(Math.hypot(x,y)-J/3)<1e-8);
+  // Signed, late input weights enter the TT* form, not the complete modular K.
+  for(const m of [225,343,864,1728]){
+    const J=Math.ceil(Math.sqrt(m)),t0=m-7, vals=Array.from({length:J},(_,i)=>mod((t0+i)**3-2*(t0+i),m));
+    const zr=vals.map((_,i)=>i%7===0?0:(i%3===0?-1:2)), zi=vals.map((_,i)=>zr[i]===0?0:(i%2===0?.35:-.25));
+    const l2=zr.reduce((s,z,i)=>s+z*z+zi[i]**2,0);
+    const xz=Array.from({length:m},(_,s)=>{
+      let x=0,y=0;
+      for(let i=0;i<J;i++){const th=2*Math.PI*mod(s*vals[i],m)/m,a=Math.cos(th),b=Math.sin(th);
+        x+=a*zr[i]-b*zi[i]; y+=b*zr[i]+a*zi[i];}
+      return [x,y,Math.hypot(x,y)];
+    });
+    const V=.82*Math.max(...xz.map(x=>x[2])), R=V*V/(2*l2);
+    const S=xz.map(([x,y,r],s)=>[s,x/r,y/r,r]).filter(x=>x[3]>=V);
+    const K=Array.from({length:m},(_,s)=>kernel(s,m,vals));
+    let form=0,tail=0,L1=0;
+    for(const [s,x,y,r] of S){L1+=r;for(const [t,u,v] of S){
+      const [a,b]=K[mod(s-t,m)];form+=(a*x+b*y)*u+(a*y-b*x)*v;
+      const val=Math.hypot(a,b);if(val>R)tail+=val;
+    }}
+    assert(S.length&&L1*L1<=l2*form+1e-7*l2*Math.abs(form));
+    assert(R*S.length**2<=tail+1e-7*tail);phaseChecks++;
+  }
+  // Physical original octets on a composite stride with actual nonuniform
+  // leaf rosters. Absolute leaf moments as inputs, never late circle weights.
+  const realEnergy=(scores)=>{
+    const a=new Map();
+    for(const x of scores)for(const y of scores)add(a,x+y,1n);
+    return Number(S2(conv(a,a)));
+  };
+  const modEnergy=(m,scores,weights)=>{
+    const a=Array(m).fill(0), b=Array(m).fill(0);
+    for(let i=0;i<scores.length;i++)for(let j=0;j<scores.length;j++)a[mod(scores[i]+scores[j],m)]+=weights[i]*weights[j];
+    for(let i=0;i<m;i++)if(a[i])for(let j=0;j<m;j++)if(a[j])b[mod(i+j,m)]+=a[i]*a[j];
+    return b.reduce((s,x)=>s+x*x,0);
+  };
+  for(const m of [35,49,55,65,77,121,125]){
+    const J=9, rs=Array.from({length:J},(_,i)=>m-3+i);
+    const lists=rs.map((r,j)=>Array.from({length:3+j%3},(_,t)=>r+m*(t+1)).filter((_,i)=>(i+2*j)%7!==0));
+    const whole=realEnergy(lists.flat().map(f)), e=lists.map(xs=>realEnergy(xs.map(f))**(1/8));
+    const modE=modEnergy(m,rs.map(f),e);
+    const modFull=modEnergy(m,rs.map(f),rs.map(()=>1));
+    assert(whole<=modE*(1+1e-9));
+    assert(modE<=modFull*Math.max(...e)**8*(1+1e-9));
+    const actualK=Array.from({length:m},(_,s)=>kernel(s,m,rs.map(f))).reduce((a,[x,y])=>a+(x*x+y*y)**4,0)/m;
+    assert(Math.abs(actualK-modFull)<=1e-7*Math.max(actualK,modFull));mixed++;
+  }
+  assert(arc>=3000&&rejected>1000&&exact>0&&noncoprime>100&&gapRows>10000&&alias>0&&cfields===234&&mixed===7&&phaseChecks===4);
+  console.log('PASS all-modulus cubic kernel: '+arc+' integer conductor-residual checks ('+exact+' exact aliases, '+noncoprime+' noncoprime live hits), '+gapRows+' physical gap checks in '+cfields+' complete intervals, '+phaseChecks+' complex-weight TT* panels and '+mixed+' exact original composite-stride octet boards');
+}
