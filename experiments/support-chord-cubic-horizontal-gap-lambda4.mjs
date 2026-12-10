@@ -103,7 +103,7 @@ function exhaustive(A,k,alpha,ledger=true) {
     const reflecting=[...midReflect.values()].reduce((s,[w])=>s+w*w,0);
     assert(Number(sumC[3])<=reflecting+1e-8*Math.max(reflecting,1));
     const sizes=[...gapKeys.values()].map(m=>m.size);
-    console.log(JSON.stringify({cubic:'x^3'+(k?'+('+k+')x':''),n:A.length,alpha:alpha.name,nonzeroChords:C.length,liftBins:alls.size,orderedPairCount:countCollision,realAndImagWeights:true,energy:String(energy),energyOverL2Squared:Number(energy)/(E*E),componentEnergy:sumC.map(String),maxZeroTargetRow:d0,maxGlobalNullNormRow:d2,maxGapPairFibre:Math.max(...sizes),maxRawHeadFibre:Math.max(...headKeys.values()),multipleJNonzeroGCells:twoJ,degenerateCases:gStats}));
+    console.log(JSON.stringify({cubic:'x^3'+(k?'+('+k+')x':''),n:A.length,alpha:alpha.name,nonzeroChords:C.length,liftBins:alls.size,orderedPairCount:countCollision,realAndImagWeights:true,energy:String(energy),energyOverL2Squared:Number(energy)/(E*E),componentEnergy:sumC.map(String),maxZeroTargetRow:d0,maxGlobalNullNormRow:d2,maxGapPairFibre:Math.max(...sizes),maxRawHeadFibre:[...headKeys.values()].reduce((max,v)=>Math.max(max,v),0),multipleJNonzeroGCells:twoJ,degenerateCases:gStats}));
     return {energy,stats:gStats,C};
   }
   return {energy,C};
