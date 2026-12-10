@@ -47,6 +47,16 @@ This is the Gram retaining the **same true anchor score c** on both
 sides; it also pays the more restrictive common physical anchor pair.
 The nonpure shell \(|s|\ge M^2\) suffices, since \(R_2(|s|)\ge\sqrt{|s|}\).
 
+Before any shell restriction, \(B_c(s)\ll LP\) after removing
+\(d=0\), and the preceding \(\ell^1\) bound therefore gives the
+uniform whole same-anchor Gram \(O(Ln^4P)\). With the restored
+zero-target cost below, this is already power-small against an
+actual \(T\ge n^{5+\delta}\) on any selectable bank
+\(P=n^{1+\beta}\), \(\beta<\delta\). Thus \(Ln^5\) for every
+intermediate height is not necessary to beat that particular
+excess benchmark; the missing interface is supply of a genuine
+common anchor or signed control across different anchors.
+
 The elementary congruence count behind the cutoff can be checked
 directly on \(f(x)=x^3+\kappa x\). For modulus \(\ell^e\), four
 different classes modulo \(\ell^{\lceil e/3\rceil}\) would give four
@@ -74,7 +84,7 @@ from a general integer cubic changes only fixed constants.
 There is a separate very short shell without a congruence hypothesis.
 For \(d\ne0\), \(r_2(d)\ll L\) by actual gap factoring. With zero
 physical chord scores removed, \(B_c(s)\ll LP\), so the anchored
-Gram at \(0<|s|\le S\) costs \(Ln^2 P^2 S\), which fits \(Ln^5\)
+Gram on at most \(S\) chosen nonzero quotient labels (even per anchor) costs \(Ln^2 P^2 S\), which fits \(Ln^5\)
 for \(S\le n^3/P^2\). The zero target \(d=0\) may be restored to
 this Gram at \(O(Ln^4)\): for each \(c\ne0\), at most \(L\) primes
 divide \(c\), and each \(s=-c/p\) has at most one such prime; the
@@ -201,3 +211,16 @@ private completion in this nonpure example. It shows why a receiver
 must use a genuine anchor coincidence or nontrivial signed
 cancellation, not merely raw height and removal of deep residue
 records.
+
+One can also show that the nuisance lattice need not divide the actual
+anchor score. Use two raw progressions \(m[1,N]+r\) and \(m[1,N]+r'\)
+for prime \(m\asymp N^\eta\), with fixed \(r,r'\) satisfying
+\(f(r)\ne f(r')\) as integers. Choose one root from each residue class
+on both signs, from lower and upper index intervals respectively.
+The modulus-\(p\) count has the same Weyl bound, taking the two
+lower Fourier factors in the sup norm and the two upper factors in
+Cauchy. The two constant offsets cancel, so \(m\mid D\) and the
+same high-effective pooled lower follows. A true anchor chosen across
+the classes is nonzero mod \(m\). This observation about shifted
+classes does **not** require or assert depth one there; the earlier
+uniqueness of \(D_1,D_3\) does not apply to this shifted refinement.
