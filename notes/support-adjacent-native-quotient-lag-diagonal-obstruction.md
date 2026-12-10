@@ -12,6 +12,16 @@ Indeed \(d_1m_1\) and \(d_2m_2\) are coprime. Full normalized Haar cross-exact-l
 
 One can disable exact-lag multiplicity by refining the same group with one further actual root from each of the two remaining three-root shores. After the usual prescribed binary exceptional deletions, an exact \(t\) at these four anchors has at most \(L\) physical completions, and each original kernel group has at most \(L\) exact lags by the nonzero quadratic norm argument. Hence the total normalized second moment over *all* such refined groups is at most \(L^2T\), including every frequency: each grouped weight is at most \(L^2\), and the sum of the weights is at most \(T\). This refinement removes the possibility of the old fixed-power above-self lower as well. Refining just one shore leaves up to \(Ln\) original completions per exact lag.
 
+There is also a global obstruction at **exactly the published source normalization**, on its original excess stock. Write \(W_{b,b',t}\) for its known nonnegative weight on the two actual pivots and exact lag, let \(T_{\rm good}\) be the total retained weight, and let
+\[
+                           D_{\rm lag}=\sum_{b,b',t} W_{b,b',t}^{\,2}.
+\]
+The full packet and subgroup parameters of the old test are deterministic once \(b,b',t\) are fixed. The number of occupied physical exact-lag blocks is at most \(n^5\): the two actual pivots and one original three-slot shore determine the lag. Therefore Cauchy--Schwarz already gives
+\[
+                           D_{\rm lag}\ \ge\ T_{\rm good}^2/n^5.
+\]
+Its literal diagonal contribution to the high-order Haar sum is at least \((1-Ln^{-\eta})D_{\rm lag}\), since each equal-\(t\) pair has unit phase at every frequency and only a low-order Haar proportion is discarded. This is at least the scale \(T_{\rm good}^2/(Ln^5)\) of the known source bound even before any geometry is applied. The remaining terms may of course have either sign under highpass; the displayed fact is a lower bound for its exact additive diagonal *component*, not for the total at each frequency. Thus one cannot use an upper making this same original diagonal negligible at the known source scale. It has to be subtracted in a new lower bound, or the lower bound has to beat it by another argument.
+
 ## 2. A whole physical critical-height box with only one exact lag
 
 Use \(f(x)=x^3\). Let \(m=2^s\) grow, and take an integer parameter \(u\asymp m^{13}\) specified below. Use the Ramanujan quadratic family, as given by [Ono–Trebat-Leder, (1.3)](https://link.springer.com/article/10.1007/s40993-016-0058-2):
