@@ -67,3 +67,31 @@ At the level of raw support without the edge restrictions, the codegree at \(b,b
                     \cap(\operatorname{supp}r-c)})(C+f(b)).
 \]
 This identifies an exact candidate upper on the same shifted binary data. The elementary restriction to all that support gives a bound \(Ln\sum_tR(t)^3\) for the total squared codegree on the original \(U,b,b'\) with \(f(b')\ne f(b)\): group by \(c\), use the \(L\) possible real ordered \((b,b')\) for each \(c\), bound the three-root prefix at each exact sum by \(Ln\) using binary divisors, then use the identity \(\sum_c\|r*r_c\|_2^2=\sum_tR(t)^3\) from (2) with \(r_0\) replaced by \(r\). This does **not** beat (3) at arbitrary small \(\delta\). In particular section 2 does not turn the shifted rectangles into a fresh-prime phase or replace their unweighted support by independent complete modular classes.
+
+
+## 3. The actual six native moduli cannot be reused across most of the retained pairs
+
+The [six-cut native supply](https://github.com/Su-long-ai/math/blob/356097002406e12b191d301ff279d02ee4239c18/checkpoints/original-six-native-shifts-exact-point-barrier.md) offers a same-stock arithmetic splice at critical height, but it rejects rather than supplies cross-anchor phase coherence. Here take \(M\asymp n^2\), and let \(\mathcal G\) be any genuine retained stock of mass \(T_G\gg T\ge n^{5+\delta}\) with the six first-octet actual moduli \(q_{ij}>B=n^{1+\delta-\epsilon}\), pairwise coprime, where \(0<\epsilon<\delta\). Use the ordinary binary-score deletion already present in the six-cut stock. Write \(W_G(t)\) for the actual retained number at the distinguished nonzero cut \(t=h_{12}-s\). Then
+\[
+ \mathcal W_G=\sum_t W_G(t)^2\ge T_G^3/n^8:
+ \qquad W_G(t)\le R(t)^2,\quad \sum_t \sqrt{W_G(t)}\le n^4.
+\]
+This is a lower on \(\mathcal G\times\mathcal G\), not an unfiltered lower. Its same-stock bad-event estimates use one retained first record and an enlarged second roster: a bounded-degree exact drift condition after reading the whole first record costs at most \(L_D\sum_t W_G(t)R(t)\le L_D\sqrt{\mathcal W_G T_2}\), and raw overlap costs at most \(Ln\sqrt{\mathcal W_G T_2}\). These follow from the per-record bounds in §1, not by comparing an unfiltered fourth moment with a filtered one.
+
+Freeze the entire first original octet and its actual moduli. Consider a second true octet at the same exact designated lag, with first and second positive scores related by \(\xi_i=f(x_i')-f(x_i)\). The equal lag gives \(s'-s=\xi_1+\xi_2\) in integers. Inheriting the first physical grid divisibilities on the other cuts means, explicitly,
+\[
+\begin{array}{ll}
+ q_{13}\mid \xi_3-\xi_2,\quad q_{23}\mid \xi_3-\xi_1,&
+ q_{14}\mid \xi_4-\xi_2,\quad q_{24}\mid \xi_4-\xi_1,\\[2pt]
+ q_{34}\mid \xi_3+\xi_4-\xi_1-\xi_2.&
+\end{array}
+\]
+These are tests on the second record's actual lag numerators. No claim that its own canonical moduli equal the first moduli is required.
+
+Read just the second physical \(x'_1,x'_2\), at cost \(n^2\). If both cuts incident to \(x'_3\) among the four top constraints are inherited, its score is now determined modulo \(q_{13}q_{23}>B^2\); similarly for \(x'_4\). The product is larger than the raw span \(M\) by a power. A cubic congruence at a squarefree modulus of this size has at most \(3^{\omega(q)}\le L\) raw residue classes after deleting the finitely many primes dividing the leading coefficient, and each class has \(O(1)\) raw lifts in \(A\). The fixed-prime deletion changes the product only by a fixed factor. Thus each remaining positive raw root can be read in \(L\) ways. If one of the four top congruences is not inherited but the bottom one is, first solve the target positive root with both top constraints, then solve the other root using its remaining top modulus and \(q_{34}\). This proves the same bound if **any four** of these other five full packets divide the second record's corresponding actual lags. Once the positive quartet is known, the equal exact \(t\) fixes both second negative binary scores, each with at most \(L\) physical pairs. The total such paired mass is at most
+\[
+                       L n^2 T_G=o(\mathcal W_G)
+\]
+on the asserted excess (relative \(L n^{-2\delta}\)). The estimate also works with shared divisors \(d_{ij}\mid q_{ij}\), instead of full packets, whenever the two requisite successive CRT products are \(\gg M\); the first true moduli give only \(L\) divisor choices in total. This is genuinely rerunning the same actual composite on new raw roots, not pricing an independently selected prime.
+
+Almost all of these retained pairs also have different exact lags on every other cut: if the other cut shares one of \(1,2\), equality in that cut gives a fixed nonzero true chord \(f(x'_a)-f(x'_b)=f(x_a)-f(x_b)\) after reindexing. The first scores are distinct on the six-cut good stock. There are \(L\) possible pairs by the integer cubic chord divisor bound and \(n^2\) choices of the other two positive roots, the negative pairs again read from the exact common \(t\). Thus each such equality costs \(Ln^2T_G\). For cut \(34\) the equality is \(e=d\), covered by the exact drift estimate of §1 on the retained pair law. Consequently almost all of this same native paired mass genuinely changes all five other lags and necessarily fails to inherit at least two of their full first packets. These are distinct physical cross-anchor pairs, but this is **not** a positive mixed-frequency result on a common six-cut grid; rather it explains why attempting that grid reuse would miss the positive mass.
