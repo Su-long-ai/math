@@ -274,3 +274,36 @@ for(const [a,b,c,d] of [[1,0,0,0],[1,0,-7,4],[-2,3,5,-4]]) {
  assert(3*(Z[0]*Z[0]-Z[6]*Z[6])%q===0); // a1 and b1 collide; test doesn't assume general position.
  console.log('PASS same-root locked 8-cycle: four q-depth-one true edges, both opposite-row recuts, early residue forecast values='+[adj,opp,three]+' and exact-zero branch');
 }
+
+
+// Next-digit and near-window matrices use exact gaps of the very same physical cube roster.
+{
+ const B=[21,42,47,173,288,99,9,261], q=5;
+ const ordinary=new Map(); const split=new Map();
+ for(const x of B)for(const y of B){
+  const h=x-y;
+  if(h===0||h%q!==0)continue;
+  add(ordinary,h,1n); add(split,h+'@'+mod(x,q),1n);
+ }
+ assert(square(split)<=square(ordinary));
+ function price(test){
+  const hs=[...ordinary.keys()];let counts=0n,dr=0,dc=0;
+  for(const h of hs) {
+    let d=0;
+    for(const k of hs)if(test(h,k)){d++;counts+=ordinary.get(h)*ordinary.get(k);}
+    dr=Math.max(dr,d);
+    dc=Math.max(dc,hs.filter(k=>test(k,h)).length);
+  }
+  assert(counts*counts<=BigInt(dr*dc)*square(ordinary)**2n);
+  return [String(counts),dr,dc];
+ }
+ const e3=99-9, clear=mod((47-42+173-288)/q,q);
+ const digit=price((h,k)=>mod(h/q+k/q,q)===clear);
+ const width=17.25, offset=e3/2;
+ const win=price((h,k)=>offset<=1.5*h-2*k&&1.5*h-2*k<=offset+width);
+ assert(digit[1]<=1+Math.floor((Math.max(...B)-Math.min(...B))*2/(q*q)));
+ assert(win[1]<=1+Math.floor(width/(2*q)));
+ assert(win[2]<=1+Math.floor(width/(1.5*q)));
+ assert(BigInt(digit[0])>0n);
+ console.log('PASS exact raw-gap selector weights on original q=5 roots: next-digit='+digit+', window='+win+', folded E='+square(ordinary));
+}
