@@ -1,0 +1,16 @@
+name: Check the true native odd-mode countercalibration
+on:
+  push:
+    branches: ['support/native-lag-odd-phase-countercalibration']
+    paths:
+      - 'experiments/check_native_lag_odd_phase_countercalibration.js'
+      - 'notes/support-native-lag-odd-phase-countercalibration.md'
+      - '.github/workflows/support-native-lag-odd-countercalibration.yml'
+permissions:
+  contents: read
+jobs:
+  native-odd-mode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/check_native_lag_odd_phase_countercalibration.js
