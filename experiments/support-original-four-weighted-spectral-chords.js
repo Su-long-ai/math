@@ -3173,6 +3173,26 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       stationary++;
     }
     for(let j=0;j<2;j++)assert(Math.abs(lhs[j]-rhs[j])<1e-8*lhs[j]);
+    const energies=(q,rep)=>{
+      const h=Array(q).fill(0),list=[];
+      for(const y of units)h[mod(y**3,q)]+=UG[mod(-3*rep*y*y,Q)][0]/H;
+      let f=h;
+      for(let j=2;j<=3;j++){
+        const out=Array(q).fill(0);
+        for(let i=0;i<q;i++)if(h[i])for(let k=0;k<q;k++)if(f[k])out[(i+k)%q]+=h[i]*f[k];
+        f=out; list.push(f.reduce((s,w)=>s+w*w,0));
+      }
+      return list;
+    };
+    const right=[0,0];
+    for(const rep of [1,r]){
+      const incl=energies(Q,rep), dropped=energies(p,rep);
+      for(let j=0;j<2;j++)right[j]+=(incl[j]-dropped[j]/p)/2;
+    }
+    for(let j=0;j<2;j++){
+      const J=j+2,left=Z**(2*J)*lhs[j]/p**(2*J+2);
+      assert(Math.abs(left-right[j])<1e-8*Math.max(1,left));
+    }
     branchSixth++;
     // Actual numerator stratum is selected by a preset test on raw phases.
     const allowed=units.filter(a=>units.slice(0,4).reduce((s,x)=>s+phase(a*x**3,Q)[0],0)>.35);
@@ -3224,4 +3244,31 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert.deepEqual([stationary,gaussian,uncertainty,branchSixth,realSixGates],[942,1014,6,6,8]);
   assert(exactLag>100&&twoShallow>10&&winnerChecks>15, JSON.stringify({exactLag,twoShallow,winnerChecks}));
   console.log('PASS Davidson native transfer audit: '+stationary+' original/Gaussian stationary comparisons, '+gaussian+' Poisson coefficients, '+checkedLabels+' true signed D4 quartets ('+exactLag+' isolated lags, '+twoShallow+' double-shallow), '+uncertainty+' short-transform tests, '+realSixGates+' original six-slot Holder boards, '+winnerChecks+' actual winner-stratum short gates');
+}
+
+
+// Every original first-digit numerator has a genuine raw p^2 clock lift
+// that preserves all physical p|t phases but avoids all short normals.
+{
+  const A=[1,2,3,4,5,8,12,15,19,25,34,47,64,81,102,136,171];
+  let lifts=0, phases=0;
+  for(const p of [59,61,67,71,73,79,83,89]){
+    const Q=p*p,Z=Math.ceil(Q/289), raw=A.filter(x=>x%p);
+    assert(raw.length*(1+2*Z/p)<p);
+    const lags=[];
+    for(let i=0;i<raw.length;i++)for(let j=i+1;j<raw.length;j++)for(let k=j+1;k<raw.length;k++)for(let l=k+1;l<raw.length;l++){
+      const t=raw[i]**3+raw[j]**3-raw[k]**3-raw[l]**3;
+      if(t%p===0&&t%Q!==0)lags.push(t);
+    }
+    assert(lags.length);
+    for(let b=1;b<p;b++){
+      const lift=Array.from({length:p},(_,k)=>b+p*k).find(a=>raw.every(x=>Math.min(mod(3*a*x*x,Q),mod(-3*a*x*x,Q))>Z));
+      assert(lift);assert.equal(mod(lift,p),b);lifts++;
+      for(const t of lags){
+        assert.equal(mod(lift*t,Q),p*mod(b*(t/p),p));phases++;
+      }
+    }
+  }
+  assert(lifts>400&&phases>1000);
+  console.log('PASS exact original p^2 clock lifts: '+lifts+' genuine first-digit winners avoid every short physical normal while preserving '+phases+' nonzero shallow lag phases');
 }
