@@ -1,0 +1,103 @@
+# Two separate genuine same-prime four-root subbridges, and native-bin Gram control
+
+**The unrestricted eighth moment remains OPEN.** On the genuine all-amplitude power-excess stock, two old signed octets on the same actual prime can be joined by eight pairwise fresh roots with two independent prescribed *congruence* returns. Their two exact nonzero sublags add to the old integer lag difference. This support sharpens the [same-prime bridge forecast ledger](support-same-native-prime-bridge-forecast-ledger.md). It distinguishes two conclusions: total-variation comparison of the broad residue bins with a nonnegative Gram measure, and a signed count surviving arbitrary short additional integer relations. The latter is not asserted to satisfy that comparison after every bin multiplier.
+
+## Four colors, the same prime, and two actual integer sublags
+
+Retain the original same-\(p\) shell, weights and notation of the linked note. In particular \(T\asymp_L\mu V^8=n^{5+\delta}\), \(P=n^{1+\beta}\) with \(0<\beta<\delta\), \(V^4\gg n^{3+\delta}/L\), \(r\gg n^{1+\delta}/L\), \(S=\sum_t|\lambda_t|^2\), and \(P_0=\sum_t\lambda_t e(t\theta)\) on the old color-0 octets. Every old \(t\) is a true nonzero multiple of the same \(p\). We have \(\int_\Omega |P_0|^2\gg S/(LP)\). The typicity requirements are imposed on each prime before the signed shell extraction by the pre-prime ordinary divisor average. For instance
+\[
+ D_p=\sum_{b\bmod p}\#\{x:f(x)\equiv b\}^2\ll Ln,\quad
+ T_p=\sum_{z:\ p\mid z}Q_z^2\ll L(n^4+T/P)\ll LT/P,                 \tag{1}
+\]
+where \(Q_z\) counts **all** ordered four-root returns \(f(x)-f(y)+f(z_1)-f(z_2)=z\) with the original integer alphabet. The exact zero has \(Q_0=T_4\ll Ln^2\); every other polynomial-height integer \(z\) has bounded many marked primes. We may impose both good conditions at the same \(p\) and still run the original common-shell argument.
+
+For \(u\in(\mathbb Z/p\mathbb Z)^\times\), let \(G_u\) be the trigonometric polynomial of all actual two-root chords \(d=f(x)-f(y)\equiv u\bmod p\), and let \(G_{j,u}\) restrict those two roots to fresh color \(j\). Write \(G=\sum_{u\ne0}G_u=(1-E_p)|F|^2\), where \(E_p\) is the ordinary average over true shifts \(a/p\), and set
+\[
+    X=\sum_{u\ne0}|G_u|^2=E_p|G|^2,\qquad
+    J=\int |P_0|^2 X^2 .
+\]
+The equality is finite orthogonality on the original true integer frequencies. Since \(E_p|F|^2\le D_p\) pointwise, \(G\gg V^2\) on \(\Omega\), and \(|P_0|^2\) is exactly \(1/p\)-periodic. Squaring the orbit average before retaining its diagonal gives \(X^2\ge p^{-1}E_p|G|^4\), hence
+\[
+                         J\gg {S V^8\over L P^2}.                    \tag{2}
+\]
+This is the actual two-subbridge benchmark; the one-unrestricted-bridge scale \(S V^8/P\) is not used after imposing the extra residue.
+
+For a prescribed ordered pair \((u,v)\) of units, the true colored unrounded coefficient is
+\[
+ C_{u,v}=\int |P_0|^2 G_{1,u} G_{2,v}G_{3,-u}G_{4,-v}.
+\]
+The conjugate bins really reverse their entire true two-root chord, since \(G_{j,-u}=\overline{G_{j,u}}\). The four fresh chords, in four disjoint colors, satisfy exactly
+\[
+ z_1=d_1+d_3,\quad z_2=d_2+d_4,\quad
+ p\mid z_1,z_2,\quad t+z_1+z_2=t'.
+\]
+In particular the sublag names are genuine integer sums of four raw roots each; no assumption of independence of the chord scores modulo \(p\) is made.
+
+## Total variation on the actual residue bins
+
+Let \(\pi_j\) be the root color probabilities. The already chosen uniform \(F_j=\pi_jF+O(\sqrt n\log n)\) imply a useful bound on the **whole** residue vector, not an independent prediction at every bin:
+\[
+ \sum_{u\ne0}|G_{j,u}(\theta)-\pi_j^2 G_u(\theta)|^2
+  \le E_p\big||F_j|^2-\pi_j^2|F|^2\big|^2(\theta)
+  \ll L(nE_p|F|^2+n^2)\ll Ln^2.                                    \tag{3}
+\]
+This is just Parseval on the \(p\)-orbit, discarding the residue-zero coordinate, and uses the same already fixed colors and actual \(p\).
+
+As a vector in \((u,v)\), the first half \(G_{1,u}G_{2,v}\) differs from \(\pi_1^2\pi_2^2G_uG_v\) in \(\ell^2\) norm by \(O_L(n\sqrt X+n^2)\); expand the two-factor difference and square norms of tensors. The other half obeys the same bound. After integrating its error norm squared against \(|P_0|^2\) the bound is
+\[
+       L(n^2\sqrt{JS}+n^4S)\le J\,n^{\beta-\delta+o(1)}
+\]
+by (2). Hence Cauchy over the bin vector and \(\theta\) gives
+\[
+ \sum_{u,v}\left|C_{u,v}
+      -\Big(\prod_{j=1}^4\pi_j^2\Big)
+        \int |P_0|^2|G_uG_v|^2\right|
+    \le J\,n^{-(\delta-\beta)/2+o(1)}.                              \tag{4}
+\]
+In particular the real signed mass is close in total variation to this nonnegative genuine-gram bin distribution. Its main term need not be uneven or have a nonprincipal Fourier mode. For only four fresh roots the same proof, without the tensor step, gives the analogous statement for the single unit bin \(u\), with benchmark \(\int |P_0|^2X\gg S V^4/(LP)\); (3) then directly bounds the integrated squared error by \(LSn^2\).
+
+Use phase-blind half-ticket rounding on the old \(t,t'\) table as in the previous note. It changes the ordered-bin stock to half of (4), with total additional error \(O_L(Sn^8/r^4)\), even when summed over every bin. Indeed the unsigned total of fresh root lists over *all* exact outputs is at most \(n^8\); at fixed \(t\) the \(t'\)'s index disjoint outputs. The relative bound is
+\[
+                L P^2r^{-4}(n/V)^8\le n^{2\beta-6\delta+o(1)}.
+\]
+All 24 physical roots in its retained terms are distinct. This is a simultaneous signed comparison, not a separate adjustment of the old scale at each bin.
+
+## Real short forecasts, and removal of exact zero sublags
+
+For any fixed total \(w\), the true double-subbridge count, including colored, unit and bin filters, is at most
+\[
+       \sum_{z:\ p\mid z} Q_z Q_{w-z}\le T_p 
+         \qquad(p\mid w).                                          \tag{5}
+\]
+This is Cauchy in exact integer \(z\), using the ordinary same-prime sieve (1) on the full pre-prime physical stock. Thus \(t'=\pm t\), and even one exact \(t'\) prescribed from a completely exposed first old ticket, cost \(O_L(S T_p)\) in absolute mass. The common magnitudes give \(\max|\lambda|\sum_t|\lambda_t|\ll LS\). Relative to (2) this costs \(O_L(PT/V^8)=O_L(n^{\beta-\delta})\), despite the extra factor \(P\) in the denominator of the new main scale. Similarly, an arbitrary prediction of the full pair \((u,v)\) after one revealed old ticket costs \(O_L(Sn^4)\): with all four specified residues each chord has at most \(D_p\) true lifts by Cauchy on the raw score residues, and every fresh list determines the opposite integer lag. That ratio is \(O_L(P^2n^4/V^8)\ll n^{2\beta-2\delta+o(1)}\). Neither argument prices a fully two-old-ticket adaptive prediction of just one residue.
+
+For each fixed integer \(b\), the removal \(z_1=b\) costs \(O_L(n^2\sqrt{JS})\) even in bin TV. Indeed its first paired subbridge polynomial is \(q_{13,u,b} e(b\theta)\), with nonnegative coefficient and \(\sum_u q_{13,u,b}\le Q_b\le T_4\), by the full integer fourth-moment coefficient bound. The other half satisfies
+\[
+ \sum_v|G_{2,v}G_{4,-v}|\le L(X+n^2)
+\]
+by (3) and Cauchy. Integrate against \(|P_0|^2\) and use \(\int|P_0|^2 X\le\sqrt{JS}\) and \(n^2S=o(\sqrt{JS})\). Thus \(z_1,z_2\ne0\) can both be enforced while keeping (4) up to another power-small bin error. This is a signed factorization; an absolute per-old-pair bound by \(Q_0\) times every uncut opposite four-root stock would not be small at low amplitude.
+
+There is a true short **translated** higher-lift version. Fix \(b_0\ge2\), and for each original prime choose any physical center \(B_p\), with no dependence on an individual ticket. The whole number of four-root choices with sublag in \(B_p+p^{b_0}[-W,W]\) is at most a constant times
+\[
+ \int |F|^4 K_{2W}(p^{b_0}\theta)\,d\theta.
+\]
+Here the nonnegative Fourier coefficients of the Fejér kernel majorize the chosen window and the translation factor \(e(-B_p\theta)\) can be bounded in modulus by one against the nonnegative integral. The actual chord pair graph of [the prime-power spectral upper](../checkpoints/original-cubic-spectrum-on-sublinear-prime-squares.md) then gives, on a typical bank,
+\[
+ O_L(n^2+n^3(1+W)/P)
+\]
+for this count, uniformly in the chosen centers. The same holds for the unit-filtered and colored counts by absolute positive majorization. For the left restricted subbridge bound \(\sum_u|H_{13,u}^{\mathrm{window}}|\) by this count; the right side still costs \(L(X+n^2)\) as above. Its bin-TV relative loss on the *double* bridge is
+\[
+                 O_L\big([n^2P+n^3(1+W)]/V^4\big).
+\]
+This is power-small for \(W\le n^{\delta-\epsilon}\) and fixed \(0<\beta<\delta\). In particular it applies to a predicted actual active quotient digit together with those few higher lifts, with different centers/digits at the original primes. For the full zero-residue \(p^{b_0}\)-fibre, replace \(W\) by \(1+Z_D/P^{b_0}\), where \(Z_D\) is the actual chord-score diameter, and impose the resulting explicit amplitude criterion. It does not bound a whole low digit at arbitrary lift height or a window selected from each pair of old tickets.
+
+## Exact-integer irreducibility, for the signed sum
+
+It is possible to remove **all** extra homogeneous relations with coefficients \(\le n^\eta\) among \(t,t',z_1,z_2\), for sufficiently small fixed \(\eta\); the only surviving small equation up to scalar is \(t+z_1+z_2=t'\). The following estimates are on the pre-rounding signed entire bin sum. The old half-ticket operation can then be applied to the final restricted stock, using the same error bound as before since its fresh words are a subset.
+
+Substitute \(t'=t+z_1+z_2\), writing one proposed additional relation \(a z_1+b z_2+c t=0\).
+* If \(ab\ne0\), at each fixed \(t\) it gives a one-to-one map of the exact sublags \(z_1\) and \(z_2\), including their native \(p\) conditions. Sum \(Q_{z_1}Q_{z_2}\le T_p\) by Cauchy. The opposite old lag is determined by the two sublags, so the absolute cost is \(O_L(S T_p)\).
+* If \(a=b=0\), it either was the stipulated relation, or has no terms since \(t\ne0\).
+* Otherwise it fixes one sublag, say \(z_1=g(t)\) with \(g\) rational linear. Let \(q_{13,z}\) count the physical unit-gated first two paired fresh chords with exact sum \(z\) and let \(H_{24}=\sum_v G_{2,v}G_{4,-v}\). The captured **signed** mass is the integral of \(A\,\overline{P_0}\,H_{24}\), where \(A=\sum_t\lambda_t q_{13,g(t)}e((t+g(t))\theta)\). Noninteger \(g(t)\) gives no term. Unless \(g(t)=-t\), the frequencies \(t+g(t)\) are distinct, so \(\|A\|_2\le T_4\sqrt S\), and \(\int|P_0|^2|H_{24}|^2\ll_L J+n^4S\ll_L J\) as above. The signed price is \(O_L(n^2\sqrt{JS})\). In the exceptional case \(g(t)=-t\) the other sublag is exactly \(t'\); the signed sum separates into the two sums \(\sum_t\lambda_t q_{13,-t}\) and \(\sum_{t'}\lambda_{t'}q_{24,t'}\), each at most \(\sqrt{ST_p}\) by Cauchy. All inequalities are symmetric under exchange of the two bridges.
+
+Every one of these errors is power-small relative to (2). For signed removal do not sum the signed bounds as an unsigned union bound. The imposed return defines a 3-dimensional rational plane in the four names. An intersection of two independent extra equations there has dimension at most one. Unless it is empty on the live \(t,t'\ne0\) stock, the one-dimensional line forces \(t'=a t\) with \(a\ne0\), and then (5) bounds its *absolute* mass by \(T_p S\), even with other constraints. The finite intersection-lattice Möbius formula now bounds the whole forbidden union: each flat is generated by at most three of the \(O(n^{4\eta})\) equations, and the absolute value of each integer Möbius coefficient is at most the number of chains, a fixed power of that same polynomial. Take \(\eta\) small relative to \(\delta-\beta\). A positive signed sum of order (2), up to subpower losses, remains on the completely private real 24-root stock with both sublags nonzero and qualifying only for the prescribed short relation. There is no claim of TV control after deleting an arbitrary mixed relation whose price is only signed, nor of a contradiction to any full scalar bound.
