@@ -45,3 +45,23 @@ The same upgrade applies to the actual convex slice area divided by its plane co
   \ \ll\ L |E+S|^4 K^{2/3}|S|^{-1/3}.
 \]
 Keep the separate \(Ln^4\) zero-defect stock. The shift argument is analogous to the actual set enlargement used by [Brandes–Hughes on inhomogeneous Vinogradov systems](https://arxiv.org/abs/2110.02366); here the at-most-two multiplicity is for the *whole original cubic plane* and the frequency norm is evaluated on the genuine enlarged alphabet. No fixed raw translate is assumed to preserve the scalar cubic equality. This pays only when the enlarged cardinality is correspondingly small.
+
+## Anisotropic improvement: the entire homogeneous twelve-slot line, not a per-vector eight-slot sum
+
+Fix a direction \(v\) in the score plane and a nonconstant linear/quadratic reading \(Q\) constant in that direction, independent of \(P\). Suppose the original eight-slot moment defects are contained in \(m_0\) parallel lines with that direction (integer levels of \(Q\), or real exact levels). Let \(k_0\) bound the number of full **twelve**-slot moment vectors on the homogeneous locus \(D_P=D_Q=0\), including zero. An enclosing 12-slot box and the actual lattice suffice. Then
+\[
+                        T\ll L n^4 m_0 k_0^{1/3}.                              \tag{3}
+\]
+Indeed \(\int |F_{P,Q}|^{12}\le L n^6 k_0\) by the full cubic moment-curve critical estimate, termwise for exact twelve-slot vectors. The uniform planar sixth estimate is \(\int|F_{P,Q}|^6\le L n^3\). Hölder with \(8=(2/3)6+(1/3)12\) gives the joint eighth bound \(L n^4 k_0^{1/3}\). Any single other exact eight-slot \(Q\) level is a coefficient of the same positive moment and costs no more than that homogeneous eighth stock. Sum the \(m_0\) levels. The estimate can be combined with the \(n^5\) single-line cap rather than replacing it. Neither the twelve-slot box nor its critical \(n^6\) normalization may be replaced by eight-slot data.
+
+For a fixed nonstationary, noninflection raw residue \(a_0\) with both \(c_1=f'(a_0)\) and \(c_2=3a_f a_0+b_f\) nonzero, use \(Q(t)=t\) on \(A\subset a_0+d[1,H]\). Then \(m_0\ll_f1+H/d\). On the homogeneous twelve-slot line \(D_1=0\) one has \(c_2 D_2=-a_f d D_3\); the step of \(D_2\) is \(\gg_f d\) and \(D_3\) is fixed by \(D_2\). Thus \(k_0\ll_f1+H^2/d\) and
+\[
+       T\ll_f L n^4(1+H/d)(1+H^2/d)^{1/3}.
+\]
+At \(H\asymp n^{1+\eta},\ d\asymp n^{1-\eta}\), this proves the unscaled \(Ln^5\) for **\(0\le\eta\le 2/9\)**, with every internal alphabet allowed. This sharpens the isotropic \(1/10\) range above for this residue. 
+   
+At a fixed *nonstationary inflection residue* (\(c_2=0,\ c_1\ne0\)), the step of \(D_1\) is \(\gg_f d^2\). Here the joint reading \((P(t),t)\) is equivalent for all homogeneous moments to \((t^3,t)\); the cubic coefficient does not stretch the *raw* coordinate length in this exact identity. [Hughes–Wooley, Theorem 2.1](https://www.math.purdue.edu/~twooley/publ/20210304kdv.pdf) gives joint \(L^{10}\) moment \(\le LH n^5\). Interpolate the sharp joint sixth with this tenth to obtain joint eighth \(\le L H^{1/2}n^4\); also retain \(\le Ln^5\) if it is better. Hence
+\[
+                  T\ll_f L n^4 H^{1/2}(1+H/d^2).
+\]
+On the same critical scales this closes **\(0\le\eta\le3/7\)**. A pure cubic at its stationary inflection fails the \(c_1\ne0\) assumption: arbitrary dilation there preserves the entire original cubic problem, so it cannot be treated as a gain.
