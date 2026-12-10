@@ -46,3 +46,29 @@ In particular let \(\Omega\subset\{|F|\ge V\}\) be any measurable band with \(\m
 Indeed their inner products with \(1_\Omega\) are at least \(\mu(\alpha V^2-r_0)\). If \(T=\int |F|^8\ge n^{5+\delta}\) and \(\mu V^8\ge T/L\), (4) is at most \(L n^2 V^4/(\alpha^2T)\le L n^{1-\delta}/\alpha^2\). It is unnecessary to assume near-full amplitude, injectivity modulo a prime, or a low-rank container. For a dominating dyad the elementary scalar fourth moment gives \(V^4\ge T/(Ln^2)\), permitting polynomially small \(\alpha\) under the stated threshold. In the polynomial critical shell, any specified supplier of \(\gg n^{1-\delta+\epsilon}\) distinct primes still has almost all its primes available after discarding a suitable polynomial-sized overlap fraction. **Selection is not creation:** this does not say that any one previously fixed marked prime is automatically good, or that a particular native lag/Fourier reading is itself a dilation of the entire score alphabet. The original undilated \(\int|F|^8\) is not bounded by (1).
 
 **Source distinction.** The proof uses the exact square-divisor split in ordinary integers and ordinary Haar on the circle. It makes no use of a finite-field curve bound, a random-prime model, or any unproved distributional conjecture.
+
+**Optimizing with the original orbit bound: a cube root, not a square root.** Refine (4) for overlaps, without claiming that a Bessel estimate is needed for every amplitude. Write \(H=V^2\). The orbit average over shifts by \(1/p\) obeys
+\[
+ \mathbb E_p1_\Omega\le H^{-1}\mathbb E_p|F|^2
+       \le H^{-1}\left(r_0+\sum_{0\ne d:\ p\mid d}r_d\right).
+\]
+The indicator \(1_\Omega(p^2\theta)\) is invariant under those same shifts. Its full integral is \(\mu\), so an \(\alpha\)-overlap forces \(\sum_{d\ne0,\ p\mid d}r_d\ge\alpha H-r_0\). Summing over **all** primes costs at most \(Ln^2\) by physical divisors. With \(\alpha H\ge2r_0\) and \(\mu V^8\ge T/L\), (4) and this orbit bound together give
+\[
+ \#\left\{p:\ |\Omega\cap[p^2]^{-1}\Omega|\ge\alpha\mu\right\}
+ \le L\min\left\{\frac{n^2}{\alpha H},\
+                   \frac{n^2H^2}{\alpha^2 T}\right\}
+ \le \frac{L n^2}{\alpha^{4/3} T^{1/3}}. \tag{5}
+\]
+Indeed the branches balance at \(H^3=\alpha T\). For \(T\ge n^{5+\delta}\) this is \(L\alpha^{-4/3}n^{(1-\delta)/3}\). An arbitrary band cannot use either the eight-root mass assumption or the rewritten exponent unless it really carries that much mass. A previous prime-orbit argument alone gives the first bound, not the combined cubic-root exponent. For the established superlinear calibrated bank, remove this absolute exceptional set before positive prime averaging/selection, or reapply the supplier to the remaining positive-density bank using its uniform lower estimates. No signed sum is being truncated after cancellation. It is not claimed that the ordinary lag reading, or the finite-field nonprincipal reading of a single marked octet, equals \(F(p^2\theta)\).
+
+**Reciprocal four-prime test on the original eight roots.** Take any \(K\ge4\) distinct positive primes in a bank. For an ordered distinct four-tuple set \(D=\prod_i p_i^2\). Then
+\[
+ \sum_{p_1,\ldots,p_4\ {\rm distinct}}
+    \int_{\mathbb T}\prod_{i=1}^4|F((D/p_i^2)\theta)|^2\,d\theta
+       \le L\{K^4n^4+K^2n^4+Kn^5+n^6\}. \tag{6}
+\]
+There is no restriction on amplitude or height of the primes. In the exact expansion \(\sum_i (D/p_i^2)d_i=0\) forces \(p_i^2\mid d_i\) separately by reducing modulo \(p_i^2\). Write \(d_i=p_i^2s_i\); the surviving relation is \(\sum_i s_i=0\). After choosing positions of the \(k\) nonzero terms, each zero term costs at most \(Kr_0\). Dropping the distinctness restriction for the *remaining positive* sum is legitimate only after the divisibilities are established. For two nonzero positions their sum costs \(\|a\|_2^2\le Ln^2\); three cost at most \(\|a\|_1\|a\|_2^2\le Ln^4\); four cost at most \(\|a\|_1^2\|a\|_2^2\le Ln^6\), by convolution. Exactly one is impossible. This proves (6), a genuine eight-true-root count at four different dilations rather than the original undilated moment. In particular for the same dominating band the proportionate measure of its four simultaneous preimages, averaged over ordered distinct prime tuples, is at most
+\[
+ L\{n^4+n^4/K^2+n^5/K^3+n^6/K^4\}/T
+\]
+relative to \(\mu\), with an absolute factor for \(K\ge4\). Thus if \(K\ge n^{(1-\delta)/4+\epsilon}\), a power fraction of the old mass is lost on average at these four coupled slopes. It does **not** follow that four such simultaneous preimages have been supplied by the undilated excess.
