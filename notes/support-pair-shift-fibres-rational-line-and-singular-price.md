@@ -73,3 +73,18 @@ A singular point requires proportional gradients. At infinity \(Z=0\), if \(h\ne
 ## 4. Relation to prior estimates
 
 [McGrath's original asymmetric additive-energy paper, Theorem 1.1 and the strengthened cubic exponent after it](https://arxiv.org/pdf/2207.03595) prices a fixed nonzero **score-only** lag in a full positive box of diameter \(M\), not a sparse arbitrary input expressed in \(n=|A|\). At \(M\asymp n^2\) its diameter bound does not imply the above line-bearing profile count or the \(n^5\) target. [Mudgal's original diameter-free two-polynomial theorem (Theorems 1.1 and 12.2)](https://arxiv.org/pdf/2008.09247) does retain the second additive equation globally and gives roughly \(n^{5.25}\) for arbitrary real input at the fourth energy, but the scalar target here only matches the score lag and may allow different raw lags on the two original four-root halves. Our restriction in this note is instead a geometric property of an actual marked **one-side** fibre. Neither source supplies a global upper for the remaining scalar residual.
+
+
+## 5. Exact physical regression and saturation
+
+[GitHub Actions run 48631253494, job 149455487120](https://github.com/Su-long-ai/math/actions/runs/48631253494/job/149455487120) passed the [exact fixture at b1e13d9d](https://github.com/Su-long-ai/math/blob/b1e13d9d8f790ab312bfbb03176300e0196ec0e0/experiments/support-original-four-weighted-spectral-chords.js). It checked 54 doubly moving lines, nine singly moving lines, six singular witnesses, and 3,300 proper raw-balanced divisor identities at 804 actual score labels. The line examples and singular witnesses include both pure and fixed nonpure charts.
+
+One genuine proper original octet is built from \(P=(1,10;4,16)\) and \(Q=(3,15;18,9)\), both at \((h,t)=(-9,-3159)\) on \(F=x^3\). Both fail all three necessary true point-on-line identities; nevertheless \((6,w;15,w)\) is an affine rational line on that **same exact fibre**. Thus the whole-fibre charge genuinely covers original rows not on a line.
+
+The fixture also found an actually inhabited fractional-intercept profile: the proper quartet \((15,20;1,2)\) has \(h=32,t=11366\). Its actual same fibre contains the rational line \((87/4,w;-41/4,w)\), which has no integral points. Here \(4t\not\equiv0\bmod h\). This verifies the need for the rational square gate instead of inserting an integer-intercept divisor assumption.
+
+Finally, for all integers \(501\le w\le601\), the raw quartets
+\[
+                   500\,(w+4,\ 2w-1;\ w-4,\ 2w+1)
+\]
+are distinct and proper and lie on the one affine line with \(h=3000,\ t=126\cdot500^3\). Their union has 211 distinct actual roots (101 quartets), and largest absolute raw value 601,500. The construction scales with the parameter: it gives a linear-in-\(n\) *pointwise* fibre even at polynomial near-quadratic raw height. A uniform sublinear two-coordinate pointwise bound before removing affine-line cases is therefore false. This is not an eighth-moment counterexample or numerical evidence of an asymptotic excess.
