@@ -1,0 +1,75 @@
+# Global price of rational-lined and singular two-coordinate pair-shift fibres
+
+Write the fixed cubic in the integral centered chart \(F(x)=x^3+\kappa x\), with actual centered raw alphabet \(A\) of size \(n\) and height \(O(M)\). This includes any fixed integral cubic after a fixed affine raw change and a constant score rescaling (with its additive score constant cancelled in the signed equality). The pure case below means \(\kappa=0\), including a translated/scaled pure cube. Let \(L=M^{o(1)}\), and consider the original pair-shift lift
+\[
+ {\cal S}_{h,t}:\quad
+ x_1+x_2-x_3-x_4=h,\qquad
+ F(x_1)+F(x_2)-F(x_3)-F(x_4)=t.
+\]
+For the usual \(4+4\) eighth moment, one may take \((x_1,x_2)\) from two positive positions and \((x_3,x_4)\) from two negative positions; the other four original roots give a second pair shift with the same \(t\) after relabelling. No raw total is prescribed on the second shift. Throughout the term *rational affine line* excludes any projective line entirely at infinity.
+
+**Global bounds.**
+1. For any fixed \(\kappa\), the original octets whose first exact \((h,t)\) fibre is projectively singular cost \(\ll L n^5\).
+2. For \(\kappa=0\), the original octets whose first exact \((h,t)\) fibre contains **any** rational affine line cost \(\ll L n^5\). The line need not pass through one of the four actual roots' joint point, or through any integral point at all. All the rows on that fibre are paid. This includes all quartets on a rational plane's residual conic about a rational affine line on that fibre.
+3. In either pure or nonpure case, among proper quartets the locus of points **on** actual affine lines of these fibres has only \(Ln^2\) physical four-rows over all \(h,t\), hence costs \(Ln^4\) when attached to the original match. Even a complex affine line through the true point is allowed in this point-on-line assertion.
+
+There is no forecast, small menu of nearby \(h\), or compact raw assumption in these statements. They do not bound the unrestricted eighth moment. The distinction from the older pure Fano projection is that the raw-linear equation has already been imposed: we price a whole family of actual \((h,t)\) fibres, not only points on surfaces from parabolic sections of a score threefold. The proof uses two explicit cubic-twist equations rather than Uniform Mordell–Lang or an Albanese line catalogue.
+
+## 1. The original cardinality ledger for a fixed actual h and t
+
+Without changing the final \(Ln^5\) scale we can first delete any original octet with a centered root zero, or two original centered raw roots equal up to sign. A specified pair of such roots has \(O(n)\) lifts and fixes the residual exact six-score sum, costing \(\ll n T_6\ll L n^2\sqrt T\ll L n^5\). A center root costs \(O(T_7)\ll L n^5\). Here \(T_4\ll L n^2\) follows from the binary factor \(F(x)-F(y)=(x-y)(x^2+xy+y^2+\kappa)\) and the oddness of \(F\), together with \(O(n)\) roots on the zero binary fibre. The inequalities \(T_6\le(T_4T)^{1/2}\), \(T_7\le T_4^{1/4}T^{3/4}\), and \(T\le n^4T_4\) are immediate Fourier Hölder/supremum estimates. The entire \(t=0\) tranche of original octets costs \(T_4^2\ll Ln^4\) without any other restriction.
+
+At fixed \(h,t\) expose one true \(x_1\). The other three signed raw scores \(u=x_2,v=-x_3,w=-x_4\) have a fixed sum \(S\) and a fixed cubic sum \(Q=t-F(x_1)-\kappa S\). Consequently
+\[
+                         S^3-Q=3(u+v)(v+w)(w+u).
+\]
+All three factors are nonzero on the retained proper quartet. The left side has polynomial height, so factorization reads at most \(L\) ordered triples of factors, each decoding the three raw roots by an invertible rational linear map. Thus \({\cal S}_{h,t}\) has at most \(Ln\) physical proper rows. The unsplit same-\(t\) four-root count \(R(t)\) is \(\ll Ln^2\): expose two roots, apply the binary divisor bound on the remaining two when their score difference is nonzero; the exceptional zero residual leaves \(O(n)\) mates but only \(Ln\) appropriate exposed pairs, and \(t=0\) is bounded by \(T_4\). Also \(\sum_tR(t)=n^4\).
+
+It suffices to prove that for each true nonzero \(t\), the chosen whole-fibre property allows at most \(L\) true values of \(h\). The original eight-root count of those properties then is
+\[
+                       \ll Ln\sum_t R(t)\ll Ln^5,
+\]
+after including the harmless absolute deletions above. This is not a count of labelled pairs of four-root fibres: the other shifted quartet has its full original weight at the given \(t\).
+
+## 2. Two scalar square gates from an affine line, with no height assumption on the line
+
+Let \(D=(a,b,c,d)\) be the rational direction of a line in \({\cal S}_{h,t}\). The leading conditions are
+\[
+                            a+b=c+d,\qquad a^3+b^3=c^3+d^3.
+\]
+If the common slope sum is nonzero, then \(ab=cd\); after swapping the negative pair if necessary we have \(D=(a,b,a,b)\). Put \(j=x_1-x_3\), \(k=x_2-x_4\), \(P=x_1+x_3\) and \(Q=x_2+x_4\). The gaps \(j,k\) are constant, and \(j+k=h\). When \(ab\ne0\), the quadratic and linear terms along the line force \(a^2j+b^2k=0\) and \(ajP+bkQ=0\) at any chosen basepoint. If one gap is zero then both are zero and \(t=0\); otherwise one obtains \(P/a=Q/b\). Translate to the point where both cross sums are zero. Writing \(t'=t-\kappa h\), one now has \(4t'=j^3+k^3\). At \(t\ne0\) this forces \(h\ne0\), since \(h=0\) also makes \(t'=0\). The explicit square is
+\[
+                           (j-k)^2=\frac{16t'-h^3}{3h}.             \tag{1}
+\]
+If exactly one of \(a,b\) is zero, the corresponding physically moving opposite roots coincide along the line, and the other fixed opposite pair has gap \(h\) and some rational sum \(p_0\). Necessarily \(h\ne0\) and
+\[
+                           p_0^2=\frac{4t'-h^3}{3h}.                \tag{2}
+\]
+
+If the common slope sum is zero, the direction is \((a,-a,c,-c)\). The raw within-pair sums \(s=x_1+x_2\) and \(r=x_3+x_4\) are constant, so \(s-r=h\). When \(ac\ne0\), quadratic cancellation gives \(a^2s=c^2r\); if either constant sum is zero both are zero and \(t=0\). Otherwise the linear equation along the line permits shifting the within-pair gaps simultaneously to zero, and \(4t'=s^3-r^3\). Now \((s+r)^2\) equals the right side of (1). Again \(h=0\) would imply \(t=0\). If either \(a,c\) is zero, the moving pair has raw sum zero and contributes zero score. The remaining fixed pair has raw sum \(\pm h\); its fixed gap squared equals the right side of (2).
+
+Thus (1) or (2) is necessary for a rational affine line, with rational square root, including when the line has no integer basepoint. Nonintegral intercepts cannot be replaced by the false geometric implication \(h\mid4t\). In the pure case, set \(A_0=16t\) or \(4t\), let \(w^2=(A_0-h^3)/(3h)\), and put \(x=1/h,\ y=w/h\). Then \(3y^2=A_0 x^3-1\). The integral model
+\[
+ X=3A_0x,\qquad Y=9A_0y,\qquad Y^2=X^3-27A_0^2
+\]
+is nonsingular for \(t\ne0\). It has a point of exact order \(3\) over the single fixed field \(\mathbb Q(\sqrt{-3})\), namely \((0,3A_0\sqrt{-3})\), as its horizontal tangent meets the cubic triply. The model and the \(X\)-coordinate of every true \(h\ne0\) have polynomial height in \(M\). [Marta Dujella, Corollary 1.3](https://arxiv.org/pdf/2312.03655) bounds the number of such coordinate lifts over this **fixed** field by \(\exp(O(\log M/\log\log M))\). Since \(X=3A_0/h\) is injective in \(h\), this proves the claimed whole-fibre line price. This application does not need any separate bound on the height of line directions or intercepts. For \(\kappa\ne0\) the same square gates give elliptic models with a nonzero quadratic coefficient, whose just-displayed point is no longer a flex in general; we do not claim the same whole-fibre price from those gates.
+
+For the stronger actual point-on-line price, if the moving-pair case \((a,b,a,b)\) has both slopes active, its linear conditions imply \(jP^2=-kQ^2\) on the true point. On proper real quartets all quantities here are nonzero (otherwise an equal or antipodal raw pair occurs). A nonzero value of \((x-y)(x+y)^2\) has only \(L\) physical ordered raw lifts, exposing the square divisor \(x+y\) and the other divisor \(x-y\). Thus choose one raw pair (\(n^2\) choices) and decode the other. The case \((a,-a,c,-c)\) similarly gives \(s(x_1-x_2)^2=r(x_3-x_4)^2\), also a nonzero integer divisor decoder. The single-moving cases force an equal or antipodal pair and are not proper. This proves \(Ln^2\) globally over all \(h,t\), and the same equations apply to a complex direction since the true evaluated quantities are real and integral. Appending at most \(Ln^2\) same-\(t\) mates gives the stated \(Ln^4\).
+
+## 3. Singular fibres for every fixed centered cubic
+
+The projective closure is the cubic hyperplane section
+\[
+ \sum_i \sigma_i X_i^3=t' Z^3,\qquad
+ \sum_i \sigma_i X_i=hZ,\qquad \sigma=(1,1,-1,-1).
+\]
+A singular point requires proportional gradients. At infinity \(Z=0\), if \(h\ne0\) the proportionality constant vanishes and then all \(X_i=0\), impossible. If \(h=0\) the point with all \(X_i=1,Z=0\) is singular. At \(Z=1\) the four squared coordinates must be equal. If \(h\ne0\), their common square is \(a^2\ne0\); writing \(X_i=\varepsilon_i a\), the constraints are \(h=ma,\ t'=ma^3\) with \(m=\sum_i\sigma_i\varepsilon_i\) in \(\{-4,-2,2,4\}\). Conversely these give proportional gradients. Hence the singular set of profiles is
+\[
+                   h=0,\qquad t-\kappa h=h^3/4,\qquad
+                   t-\kappa h=h^3/16
+\]
+(with “or” between the three entries). For each fixed nonzero \(t\) this is at most seven \(h\)'s. Use §1 to pay the complete singular-fibre tranche. Thus in the pure case any remaining energy excess may be assumed to live on smooth two-coordinate fibres with **no rational affine line**, though geometric lines or rational lines entirely at infinity may of course exist. A uniform upper on the remaining aggregate is open.
+
+## 4. Relation to prior estimates
+
+[McGrath's original asymmetric additive-energy paper, Theorem 1.1 and the strengthened cubic exponent after it](https://arxiv.org/pdf/2207.03595) prices a fixed nonzero **score-only** lag in a full positive box of diameter \(M\), not a sparse arbitrary input expressed in \(n=|A|\). At \(M\asymp n^2\) its diameter bound does not imply the above line-bearing profile count or the \(n^5\) target. [Mudgal's original diameter-free two-polynomial theorem (Theorems 1.1 and 12.2)](https://arxiv.org/pdf/2008.09247) does retain the second additive equation globally and gives roughly \(n^{5.25}\) for arbitrary real input at the fourth energy, but the scalar target here only matches the score lag and may allow different raw lags on the two original four-root halves. Our restriction in this note is instead a geometric property of an actual marked **one-side** fibre. Neither source supplies a global upper for the remaining scalar residual.
