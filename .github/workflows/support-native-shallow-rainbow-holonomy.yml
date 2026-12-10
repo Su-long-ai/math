@@ -40,6 +40,8 @@ on:
       - 'experiments/check_random_root_U5_thinning.js'
       - 'notes/support-original-improved-signed-four-root-band-witnesses.md'
       - 'experiments/check_improved_signed_four_root_band_witnesses.js'
+      - 'notes/support-original-near-full-amplitude-transfer-and-thinning.md'
+      - 'experiments/check_near_full_amplitude_transfer_and_thinning.js'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
   contents: read
@@ -88,3 +90,5 @@ jobs:
       - run: node experiments/check_random_root_U5_thinning.js
 
       - run: node experiments/check_improved_signed_four_root_band_witnesses.js
+
+      - run: node experiments/check_near_full_amplitude_transfer_and_thinning.js
