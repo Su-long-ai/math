@@ -102,3 +102,123 @@ def exercise(u, w):
 
 for u, w in FIXTURES:
     exercise(u, w)
+
+# For the stronger fixture, factor the two entire normalized lags via their
+# short linear/quadratic factorization. Each factor here is <2^64.
+MR64 = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
+
+
+def is_prime64(n):
+    assert 0 < n < 2**64
+    if n == 1:
+        return False
+    for p in (2, 3, 5, 7, 11, 13, 17):
+        if n % p == 0:
+            return n == p
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    for b in MR64:
+        if b % n == 0:
+            continue
+        x = pow(b, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(s - 1):
+            x = x*x % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+def factors64(n):
+    if n == 1:
+        return []
+    if is_prime64(n):
+        return [n]
+    if n % 2 == 0:
+        return [2] + factors64(n//2)
+    if n % 3 == 0:
+        return [3] + factors64(n//3)
+    for c in range(1, 100):
+        x = y = 2
+        for _ in range(200000):
+            x = (x*x+c) % n
+            y = (y*y+c) % n
+            y = (y*y+c) % n
+            g = gcd(x-y, n)
+            if 1 < g < n:
+                return factors64(g) + factors64(n//g)
+            if g == n:
+                break
+    raise AssertionError(f"deterministic rho search exhausted at {n}")
+
+
+def check_full_lags(u, w):
+    from collections import Counter
+    v = -2*w + 1
+    a, d = 36*w*w - 28*w + 6, 3*w*w + 7*w - 3
+    b0, b1 = 30*w*w - 20*w + 4, 27*w*w - 25*w + 5
+    b, bp = u**4*b0, u**4*b1
+    t, tp = b**3 - (u**4*a)**3, bp**3 - (u**4*a)**3
+    c = bp**3 - b**3
+    assert t and tp and c and tp == t + c
+    ls = (8, w-v, -v-w, v*v-v*w+w*w, 19*v*v-11*v*w+19*w*w)
+    rs = (v*v+v*w+7*w*w, 7*v*v+v*w+w*w, 13*v*v-23*v*w+13*w*w)
+    assert prod(ls)*u**12 == -t and prod(rs)*u**12 == -tp
+    qstar, full_odd = [], []
+    for terms, integer_lag in ((ls, t), (rs, tp)):
+        ff = Counter(p for x in terms for p in factors64(x))
+        assert prod(p**e for p, e in ff.items()) == prod(terms)
+        q = prod(p for p, e in ff.items() if e == 1 and gcd(p, 6*a*d*b*bp*c) == 1)
+        qstar.append(q)
+        # u is a power of two, so the exact native odd support away from c
+        # is read from this normalized factorization; c itself is even.
+        assert c % 2 == 0
+        full_odd.append(prod(p for p, e in ff.items() if e % 2 and c % p))
+        assert integer_lag % q == 0 and gcd(abs(integer_lag)//q, q) == 1
+    q1, q2 = qstar
+    assert gcd(q1, q2) == 1 and all(f % q == 0 for f, q in zip(full_odd, qstar))
+    n0 = 8*u*u*w
+    ambient = n0*n0
+    assert -2*ambient**3 <= t <= 2*ambient**3
+    lap = q1*q2
+    assert lap > 4*ambient**3
+    assert (t + 2*ambient**3)//lap + (2*ambient**3 - t)//lap == 0
+
+    eligible = [
+        tri for h in range((u+19)//20, u//10+1)
+        if gcd(prod(tri := mahler(u, h)), lap) == 1
+    ]
+    used, shores = {b, bp}, []
+    for scale in (a, d):
+        side = []
+        for rs in eligible:
+            raw = tuple(scale*x for x in rs)
+            if not (set(raw) & used):
+                used.update(raw)
+                side.append(raw)
+        shores.append(side)
+    left, right = shores
+    assert min(len(left), len(right)) >= max(3, u//64)
+    assert min(used) > 0 and max(used) <= ambient
+    assert all(gcd(3*x*x, lap) == 1 for x in used)
+    for side in shores:
+        for q in (q1, q2, *full_odd):
+            for i in range(3):
+                assert len({r[i] % q for r in side}) == len(side)
+    for x, y, z in left:
+        for xp, yp, zp in right:
+            assert len({b,bp,x,y,z,xp,yp,zp}) == 8
+            assert b**3+x**3-y**3-z**3 == t
+            assert bp**3+x**3-y**3-z**3 == tp
+            assert bp**3+xp**3-yp**3-zp**3 == -t
+    print(f"U={u} w={w}; exact full-range CRT singleton, rectangle "
+          f"{len(left)}x{len(right)}; q1*q2/(4*M**3)>={lap//(4*ambient**3)}")
+
+
+for u, w in (*FIXTURES[:3], (1024, 104857601)):
+    check_full_lags(u, w)
