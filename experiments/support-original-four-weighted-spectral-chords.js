@@ -1652,7 +1652,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     for(let i=0;i<m;i++)for(let j=0;j<=n;j++)mat[n+i][i+j]=B[n-j];
     return det(mat);
   }
-  let panels=0, records=0, families=0, exceptional=0;
+  let panels=0, records=0, families=0, exceptional=0, actualBad=0;
   for(const kappa of [0,-3,5]){
     const f=x=>x**3+kappa*x;
     const chord=[];
@@ -1747,6 +1747,19 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       forced.set(xx,(forced.get(xx)??0)+1);
     }
     exceptional+=forced.size;
+    badHead: for(const [v,roster] of R){
+      for(const o of roster)if(image.has(f(o.x)-v)){
+        const left=roster.find(d=>(d.mask&o.mask)===0);
+        if(!left)continue;
+        const y0=Array.from({length:177},(_,i)=>i-88).find(y=>f(o.x)-f(y)===v);
+        assert(y0!==undefined&&y0!==o.x&&v%(o.x-y0)===0);
+        const bE=[BigInt(v),BigInt(-3*o.x*o.x-kappa),BigInt(3*o.x),-1n];
+        assert(ev(bE,BigInt(o.x-y0))===0n);
+        assert(new Set([left.x,left.y,left.z,left.w,o.x,o.y,o.z,o.w]).size===8);
+        actualBad++;
+        break badHead;
+      }
+    }
     panels++;
   }
   // A genuine nonmonic obstruction to replacing the rational-root test
@@ -1754,6 +1767,6 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const F=x=>8*x**3+2*x,U=F(2)-F(.5);
   assert(U===66&&F(.5)===2&&!Array.from({length:31},(_,i)=>F(i-15)).includes(2));
   assert(2**3*(F(2)-F(.5))===528&&(2**3*U)%(4-1)===0);
-  assert(panels===3&&families===15&&records>=6);
-  console.log('PASS fixed actual five-prefix curve receivers: '+panels+' pure/nonpure quartic pairs, '+records+' proper original eight-root completions, '+families+' direct/reciprocal affine/conic/norm forecasts; '+exceptional+' exact exceptional heads plus nonmonic rational-root guard');
+  assert(panels===3&&families===15&&records>=6&&actualBad>0);
+  console.log('PASS fixed actual five-prefix curve receivers: '+panels+' pure/nonpure quartic pairs, '+records+' proper original eight-root completions, '+families+' direct/reciprocal affine/conic/norm forecasts; '+exceptional+' exact exceptional heads in test cells, '+actualBad+' genuine exceptional-head octets and nonmonic rational-root guard');
 }
