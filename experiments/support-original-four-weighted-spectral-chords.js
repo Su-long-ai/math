@@ -4602,3 +4602,121 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     duplicateScoreGuard:{p1,U,R:R0,C:CC,before:posRow,after:one}
   }));
 }
+
+
+// The auxiliary two-dimensional (raw total, cubic score) shifted pair
+// surface. Physical finite tests distinguish lines through a quartet from a
+// different affine rational line anywhere on that quartet's exact fibre.
+{
+  const f=(x,k=0)=>x*x*x+k*x;
+  const [sg1,sg2,sg3,sg4]=[1,1,-1,-1];
+  const cube=(E,k=0)=>sg1*f(E[0],k)+sg2*f(E[1],k)+sg3*f(E[2],k)+sg4*f(E[3],k);
+  const lin=([a,b,c,d])=>a+b-c-d;
+  function gcd0(a,b){a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;}
+  function rt(w){return Number.isSafeInteger(w)&&w>=0&&Math.round(Math.sqrt(w))**2===w?Math.round(Math.sqrt(w)):null;}
+  function rationalRoot(n,d){
+    if (!d)return null;
+    if (d<0){n=-n;d=-d;}
+    if(n<0)return null;
+    const g=gcd0(n,d),a=rt(n/g),b=rt(d/g);
+    return a===null||b===null?null:[a,b];
+  }
+  const gate=(h,t,D,k=0)=>rationalRoot(D*(t-k*h)-h*h*h,3*h);
+  function lineMarks(E){
+    const [a,b,c,d]=E;
+    return {
+      first:(a-c)*(a+c)**2+(b-d)*(b+d)**2===0,
+      second:(a-d)*(a+d)**2+(b-c)*(b+c)**2===0,
+      internal:(a+b)*(a-b)**2===(c+d)*(c-d)**2
+    };
+  }
+  // Four samples certify the actual cubic restriction is identically fixed.
+  // Use rational numerator arithmetic, keeping exact h,t on the input chart.
+  function checkLine(line,h,t,den,k=0){
+    for(const w of [-3,-1,2,5]){
+      const E=line(w);
+      assert(E.every(Number.isSafeInteger));
+      assert.equal(lin(E),h*den);
+      assert.equal(cube(E)+(k*lin(E))*den**2,t*den**3);
+    }
+  }
+  let full=0,single=0,singular=0;
+  for(const k of [-7,0,11]){
+    for(const a of [1,2,3])for(const b of [1,2,3,4]){
+      if(a===b)continue;
+      const j=2*b*b,l=-2*a*a;
+      const h=j+l,tt=(j**3+l**3)/4+k*h;
+      const cr=w=>[a*w+j/2,b*w+l/2,a*w-j/2,b*w-l/2];
+      checkLine(cr,h,tt,1,k);assert(gate(h,tt,16,k));
+      assert(lineMarks(cr(500)).first);assert.equal(new Set(cr(500)).size,4);
+      const s=2*b*b,r=2*a*a,t0=(s**3-r**3)/4+k*(s-r);
+      const opp=w=>[s/2+a*w,s/2-a*w,r/2+b*w,r/2-b*w];
+      checkLine(opp,s-r,t0,1,k);assert(gate(s-r,t0,16,k));assert(lineMarks(opp(2)).internal);
+      full+=2;
+    }
+    for(const [h,ss,den] of [[-9,21,1],[-1,11,1],[32,1,2]]){
+      const d=2*den,m=ss+h*den,n=ss-h*den;
+      const t=(m**3-n**3)/d**3+k*h;
+      assert(Number.isSafeInteger(t));
+      checkLine(w=>[m,d*w,n,d*w],h,t,d,k);
+      assert(gate(h,t,4,k));
+      single++;
+    }
+    for(const [E,m0] of [[[3,-3,-3,-3],2],[[3,3,-3,-3],4]]){
+      const h=lin(E),t=cube(E,k);
+      assert.equal((t-k*h)*m0*m0,h*h*h);
+      const a=3;
+      assert(E.every(x=>x*x===a*a));
+      assert.equal(3*(t-k*h),3*a*a*h);
+      singular++;
+    }
+  }
+  const genuine=[1,10,4,16,3,15,18,9], P=genuine.slice(0,4),Q=genuine.slice(4);
+  assert.equal(new Set(genuine).size,8);
+  assert.equal(lin(P),-9);assert.equal(lin(Q),-9);
+  assert.equal(cube(P),-3159);assert.equal(cube(Q),-3159);
+  assert(!Object.values(lineMarks(P)).some(Boolean));
+  assert(!Object.values(lineMarks(Q)).some(Boolean));
+  const root=gate(-9,-3159,4);
+  assert.deepEqual(root,[21,1]);
+  checkLine(w=>[6,w,15,w],lin(P),cube(P),1);
+  // Exact chart to the fixed-field 3-torsion Mordell curve.
+  const A=4*cube(P), den=lin(P), xn=3*A,yn=9*A*root[0];
+  assert.equal(yn*yn*den,xn*xn*xn-27*A*A*den**3);
+  assert.equal(9*A*A*(-3),-27*A*A);
+  // A rational-affine line with actual integer h,t for which the invalid
+  // integer-intercept divisibility shortcut is false. It need not pass
+  // through an integral point for the entire-fibre theorem.
+  const frac={h:32,t:8198,num:1,den:2};
+  assert.deepEqual(gate(frac.h,frac.t,4),[frac.num,frac.den]);
+  assert.notEqual((4*frac.t)%frac.h,0);
+  const mult=2*frac.den;
+  const H=frac.h*frac.den;
+  checkLine(w=>[H+frac.num,mult*w,frac.num-H,mult*w],frac.h,frac.t,mult);
+  // A linear-in-n proper actual fibre; therefore a blanket sublinear
+  // pointwise two-coordinate cap is wrong before removing rational lines.
+  const sat=[];
+  for(const w of Array.from({length:101},(_,i)=>501+i)){
+    const E=[w+4,2*w-1,w-4,2*w+1].map(x=>500*x);
+    assert.equal(new Set(E).size,4);
+    assert.equal(lin(E),6*500);
+    assert.equal(cube(E),126*500**3);
+    sat.push(E);
+  }
+  const physA=new Set(sat.flat());
+  assert(sat.length>=physA.size/4);
+  // Enumerate the actual h=0,t≠0 pair-shift locus and its exact divisor key.
+  let shift=0;const dict=new Map();
+  for(let a=1;a<=23;a++)for(let b=a+1;b<=23;b++)
+    for(let c=1;c<=23;c++){
+      const d=a+b-c;
+      if(d<1||d>23||new Set([a,b,c,d]).size!==4)continue;
+      const t=cube([a,b,c,d]);
+      assert.equal(t/3,(a+b)*(a-c)*(a-d)*(-1));
+      if(t){const r=dict.get(t)||new Set();r.add([a+b,a-c,a-d].join(','));dict.set(t,r);shift++;}
+    }
+  console.log('PASS affine-line whole two-dimensional pair-shift fibres: '+JSON.stringify({
+    full,single,singular,genuine,h:lin(P),t:cube(P),offLine:true,
+    torsionModel:{A,x:[xn,den],y:[yn,den]},frac,saturation:[sat.length,physA.size,Math.max(...physA)],shift,shiftLabels:dict.size
+  }));
+}
