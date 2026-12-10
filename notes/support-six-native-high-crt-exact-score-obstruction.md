@@ -85,3 +85,19 @@ The estimate does not bound the exceptional part of this twelve-root statistic u
 Thus this natural attempt at a nonzero-shift Gram is exactly a *weighted three-term progression count* in the actual two-cube score set, squared by the second true pair. Its \(j=0\) term is \((\sum_s r(s)^3)^2\le L T_4^2\ll Ln^4\). Nonzero offsets give \(C_3(j)\le L C_2(j)\) by the uniform binary cap, hence at most \(LT\) total, not a power saving below \(T\). The formula includes some \(d=0\) anchors; deleting those or the six zero cuts only lowers this comparator. One also has the correct but insufficient \(\sum_j C_3(j)\le T_6\) by Hölder on \(\int F(\theta)^4\overline{F(2\theta)^2}\), for the untrimmed binary data (trimmed counts are bounded above by them).
 
 The linked upper-bound inputs do not resolve the remaining proper shifted overlap. For example [Wooley, *Sums of two cubes*, pp. 1–3](https://www.math.purdue.edu/~twooley/publ/1995%20T3P.pdf) estimates equal cube scores at a **shift in the raw linear sum**, not the shifted score equality here. [Brüdern–Wooley, *A Montgomery–Hooley theorem for sums of two cubes*](https://link.springer.com/article/10.1007/s40879-021-00495-4) treats the variance over ordinary progressions for complete positive intervals; it does not fix true four-root anchors or give the arbitrary sparse \(C_3\) overlap with this exact pairing. The \(LT\) comparisons above do not supply a proper shifted positive signal. No unrestricted eighth-moment closure follows.
+
+## 4. A precise sixth-moment threshold for a real shifted saving
+
+Let \(T_6\) be the **full actual** sixth for the same \(A,f\). The untrimmed \(C_2\) is the Fourier coefficient sequence of \(|F|^4\), and it pointwise majorizes the nonnegative trimmed \(C_2\). Hausdorff–Young gives \(\|C_2\|_{\ell^3}\le T_6^{2/3}\). Consequently the adjacent reflected sum in §3 is at most
+\[
+       L\min\!\left(T,\ n^{2/3}T_6^{4/3}\right)
+\]
+by Hölder on at most \(n^2\) actual score differences. For disjoint anchor pairs, \(C_3\le L C_2\) and \(\|C_3\|_1\le T_6\). Interpolating between these actual \(\ell^1,\ell^3\) norms yields the upper
+\[
+                         L\min\!\left(T,\ T_6^{3/2}\right)
+\]
+for the whole anchored progression comparator, including harmless diagonals. Thus a fixed-power saving below \(T=n^{5+\delta}\) would follow from a true sixth below \(n^{(13+3\delta)/4}\) in the adjacent case or \(n^{(10+2\delta)/3}\) in the disjoint case, with fixed-power slack. The general \(T_6\le \sqrt{T_4T}\ll L n\sqrt T\) gives no such power when \(T\le Ln^6\). We do not replace this full sixth by the norm over any selected arc; such a replacement would require a proven transfer for the actual positive integer coefficient vectors.
+
+## 5. Regression over actual source and target octets
+
+[GitHub Actions 48613662532](https://github.com/Su-long-ai/math/actions/runs/48613662532/job/149392525794) checks 1,112 actual true cubic full-stripped cells (940 with every one of six factors larger than its actual alphabet size), 1,112 CRT exact-score singletons, and target stocks with up to 54 distinct exact scores. The test checks 10,028 distinct-score summands, 30,084 physical Gram entries, 1,986 direct modular DFTs, and 1,112 actual shifted forms, plus 1,464 binary and 170 progression identities. These fixtures certify the scope and exact arithmetic but are not examples of \(T\ge n^{5+\delta}\).
