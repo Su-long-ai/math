@@ -246,6 +246,55 @@ run('folded affine rank one',R,f,plainLabel((x,y)=>(2*x-3*y)**2+(2*x-3*y)));
 run('linear in y, one exact gcd-full level',R,f,plainLabel((x,y)=>(x*x+1)*(x+y)+4));
 run('homogeneous quadratic x^2+xy+y^2',R,f,plainLabel((x,y)=>x*x+x*y+y*y));
 run('homogeneous irreducible cubic x^3-2y^3',R,f,plainLabel((x,y)=>x**3-2*y**3));
+
+function adaptiveTrue(left, f, label) {
+  const labels=[...new Set(left.flatMap(x=>left.map(y=>label(x,y))))];
+  const right=new Map(), all=new Map(), byLabel=new Map(), chord=new Map(), score=new Map();
+  const groups=(m,k)=>{if (!m.has(k)) m.set(k,new Map());return m.get(k);};
+  const mod=(x,m)=>((x%m)+m)%m;
+  for (const x of left) {
+    bump(score,-f(x));
+    for (const y of left) {
+      bump(chord,f(x)-f(y));
+      bump(groups(byLabel,label(x,y)),f(x)-f(y));
+      for (const A of left) for (const Z of left) {
+        const C=f(x)-f(y)-f(A)+f(Z),h=label(x,y);
+        if (!right.has(C)) right.set(C,[]);
+        right.get(C).push({C,h,x,y,A,Z});
+        const q=groups(all,C);
+        bump(groups(q,'h'),h);
+        bump(groups(groups(q,'z'),Z),h);
+      }
+    }
+  }
+  const T=[...right.values()].reduce((s,r)=>s+r.length*r.length,0);
+  let budget=0,budgetZ=0,viaRows=0,viaRowsZ=0,viaDirect=0,viaDirectZ=0;
+  for (const [C,items] of right) {
+    const hs=all.get(C).get('h'), zs=all.get(C).get('z');
+    budget+=norm2(hs);
+    for (const m of zs.values()) budgetZ+=norm2(m);
+    for (const E of items) {
+      const next = z => labels[mod(E.x-E.y+2*E.A-3*E.Z+C+z,labels.length)];
+      const accept = (h,z) => h === E.h || h === next(z);
+      const unique = z => [...new Set([E.h,next(z)])];
+      viaRows+=unique(0).reduce((s,h)=>s+(hs.get(h)||0),0);
+      for (const [z,bank] of zs)
+        viaRowsZ+=unique(z).reduce((s,h)=>s+(bank.get(h)||0),0);
+      for (const G of items) {
+        viaDirect+=Number(accept(G.h,0));
+        viaDirectZ+=Number(accept(G.h,G.Z));
+      }
+    }
+  }
+  equal(viaRows,viaDirect);
+  equal(viaRowsZ,viaDirectZ);
+  equal(budget,[...byLabel.values()].reduce((s,b)=>s+norm2(conv(b,chord)),0));
+  equal(budgetZ,left.length*[...byLabel.values()].reduce((s,b)=>s+norm2(conv(b,score)),0));
+  assert(viaDirect**2<=2*T*budget);
+  assert(viaDirectZ**2<=2*left.length*T*budgetZ);
+  console.log(JSON.stringify({trueAdaptiveSameC:true,n:left.length,T,budget,budgetZ,viaDirect,viaDirectZ}));
+}
+adaptiveTrue([-5,-4,-3,-1,0,1,2,4,5],f,(x,y)=>(x+2*y)**2+x-y);
 const distinct = new Set();
 for (let b=5; b<1000; b+=2) {
   const x=(3*b+11)/2, xx=(b-5)/2, y=(3*b+13)/2, yy=(b+13)/2;
