@@ -4712,7 +4712,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       const d=a+b-c;
       if(d<1||d>23||new Set([a,b,c,d]).size!==4)continue;
       const t=cube([a,b,c,d]);
-      assert.equal(t/3,(a+b)*(a-c)*(a-d)*(-1));
+      assert.equal(t/3,(a+b)*(a-c)*(a-d));
       if(t){const r=dict.get(t)||new Set();r.add([a+b,a-c,a-d].join(','));dict.set(t,r);shift++;}
     }
   console.log('PASS affine-line whole two-dimensional pair-shift fibres: '+JSON.stringify({
