@@ -14,7 +14,7 @@ For balanced \(U,V=W^{1/2+o(1)}\) on the critical polynomial-height shell \(N\le
 \[
  \frac13<s\le\frac25,\qquad
  4s-1\le d\le\min(h,2s),\qquad
- d\le h\le\nu\le 2s+o(1),\qquad
+ h\le\nu\le 2s+o(1),\qquad
  \kappa\ge 2\nu+h-1,\quad
  \kappa-\gamma\ge 3s-1.
                                                                     \tag{1}
@@ -57,6 +57,19 @@ Using the projected-Hua bound with the actual difference set rather than its pla
                        \boxed{\gamma\le \rho(1+h-4s)+o(1).}        \tag{5}
 \]
 The improvement over the count-only inequality is \(\rho(3s-1)>0\). At the shortest allowable Hua span \(h=4s-1+o(1)\), the common physical score stride must be subpower, even in the nonpure highly ramified branches. For the sharpness of just the common-root modulus exponents, \(X^3\equiv0\bmod p^{3e}\) has the actual grid \(p^e\mid X\), and \((1+p^e t)^3-3(1+p^e t)\equiv-2\bmod p^{2e}\) has the actual grid \(X\equiv1\bmod p^e\). These grids themselves have small raw differences and do not give a rank-two cubic eighth excess.
+
+
+### A second integer constraint: the true affine lattice index
+
+For genuinely noncollinear \(E\), let \(\Lambda=\langle E-e_0\rangle_{\mathbb Z}\) for one true anchor \(e_0\). Its index \(\Delta>0\) in \(\mathbb Z^2\) is the gcd of the actual \(2\times2\) minors. This is the rotated/sheared **joint** analogue of a simultaneous two-axis divisibility condition, not the common score stride \(g\). The actual coordinates can be re-encoded in a rank-two box of volume \(O(W/\Delta)\) while preserving the exact integer cubic score equation.
+
+Indeed, dilate the axes by \(1/U,1/V\) and let \(v_1\) be a shortest nonzero vector of the resulting lattice \(\Lambda'\), of length \(r\). This vector is lattice-primitive; lift the positive generator of the perpendicular projected one-dimensional lattice to a basis vector \(v_2\), adjusting along \(v_1\) so its parallel component has magnitude at most \(r/2\). Its perpendicular height is \(z=\det\Lambda'/r\). Shortness gives \(z\ge\sqrt3\,r/2\), and the existence of two independent actual difference vectors of norm at most \(\sqrt2\) gives \(z,r\le\sqrt2\). Every actual normalized point relative to \(e_0\) has norm at most \(\sqrt2\), so its integer \(v_2\)-coordinate is \(O(1/z)\); its integer \(v_1\)-coordinate is \(O(1/r+1/z)=O(1/r)\). Scale back to the original integral lattice basis. The new physical score generators are simply \((b,c)\) applied to those two actual integer basis vectors, and its coordinate volume is \(O(1/(rz))=O(W/\Delta)\). Applying the uniform rank-two theorem gives the necessary constraint
+\[
+              \Delta\ll L W/m^{5/2};
+\quad\text{in particular}\quad
+              \log_W\Delta\le 1-\tfrac52s+o(1).
+\]
+Thus a genuine \(s=1/3+\epsilon\) excess cannot concentrate in one affine sublattice of index above \(W^{1/6-5\epsilon/2+o(1)}\). No large-index statement is claimed if only the two separate marginal coordinate sets seem sparse. The search reports the true shared index alongside the raw and score gcds.
 
 ## Exact maximization over translations of a fixed integer coefficient pair
 
