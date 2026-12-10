@@ -70,6 +70,28 @@ For the original integer problem let \(f\) be the fixed cubic with leading coeff
 \]
 This is not treating the \(\theta\)-dependent weights of eight separate Fourier functions as pointwise balanced. When \(m\asymp H\asymp n\) and \(\rho\le L\), any \(J\le n^{5/12}\) suffices, with genuinely composite stride allowed. More generally for \(m\asymp n^{1-\eta}, H\asymp n^{1+\eta}\) and \(\rho\le L\) the stated sufficient exponent is \(\min(4/9-2\eta,5/12-\eta)\), retaining the previous arbitrary-weight or near-zero alternatives whenever better. No theorem supplies these residue windows automatically.
 
+
+## 4. Typical raw placement with an arbitrary preassigned load profile
+
+There is a different quantifier under which the balance factor is not needed. Let \(m\) be square-free and coprime to \(6a\). Choose any fixed complex sequence \(z_x\) on \(1\le x\le J\), \(J\le m\), **before** drawing a uniform translate \(r\bmod m\). Then
+\[
+ \mathbb E_r\mathbb E_s\left|\sum_{x=1}^Jz_x e_m(sP(x+r))\right|^8
+ \ll_\epsilon L\|z\|_2^8\left((1+J^3/m)^{2/3}+J^4/m\right).               \tag{5}
+\]
+The weights can have any holes or load imbalance, but they cannot be chosen after seeing \(r\). This bound does not use a high/low split. Replace the weights by \(|z|\) on exact congruent octets. For a true defect \(v=(D_1,D_2,D_3)\), the translated scalar congruence is
+\[
+ a( D_3+3rD_2+3r^2D_1)+b(D_2+2rD_1)+cD_1=0\bmod m .
+\]
+For every prime \(\ell\mid m\) this polynomial has at most two roots unless \(\ell\) divides all three coordinates of \(v\); this follows by reading its coefficients successively. CRT bounds the probability by \(2^{\omega(m)}(m,D_1,D_2,D_3)/m\), with the same safe upper for the zero vector. Expand the gcd above by the positive majorant \(\sum_{d\mid m,\ d\mid D_1,D_2,D_3}d\). For each \(d\), the full vector has at most \(O(\prod_{i=1}^3(1+J^i/d))\) names in its actual integer box. By [weighted cubic full-twelfth restriction](https://arxiv.org/pdf/1512.01565), Hausdorff–Young on the three-torus legitimately puts the eight-defect coefficients in \(\ell^3\), of norm \(\le L\|z\|_2^8\). Pooling each box gives the factor
+\[
+           \frac1m\sum_{d\mid m}d\prod_{i=1}^3(1+J^i/d)^{2/3}.
+\]
+For \(d\le J\), the summand before the outer \(1/m\) is \(O(J^4/d)\); for \(J<d\le J^2\) it is \(O(J^{10/3}d^{-1/3})\le O(J^3)\); for \(J^2<d\le J^3\) it is \(O(J^2d^{1/3})\); for \(d>J^3\) it is \(O(d)\). Using \(d\le m\) and \(\tau(m)\le L\) proves (5).
+
+For a prime \(m\) with \(16J^2<m\), one may instead only split the original vectors into nonpermanent with at most two \(r\), and permanent \(D_1=D_2=0,\ m\mid D_3\); this directly yields (5) at the exact two stated scales. For fixed weights the exceptional fraction with an extra factor \(m^\epsilon\) is \(O_\epsilon(m^{-\epsilon})\), by Markov with the asymptotic losses chosen smaller. A simultaneous prescribed menu of \(m^{o(1)}\) profiles is also possible. There is no union over all positions of a heavy profile that is fitted after translation.
+
+In the critical original leaves of §3, prechoose any size profile and apply (5) at weights \(z_x=\sqrt{n_x}\). For most translates, (4) is replaced by \(L G n^4((1+J^3/m)^{2/3}+J^4/m)\) for **every** choice of the actual within-leaf roots having that profile and satisfying the same actual leaf bound \(G\). Thus at \(m\asymp n^{1-\eta}\), \(H\asymp n^{1+\eta}\), \(0\le\eta\le2/9\), the sharp \(J\lesssim n^{5/12-\eta}\) range holds for arbitrary preassigned profiles at typical placements. At that scale \(G\) has exponent \(1/3+3\eta\), the principal factor has exponent \(2/3-3\eta\), and the remaining exponent is \((1/6-4\eta/3)_+\), whose sum with \(1/3+3\eta\) is at most one. All of this remains conditional on the original leaf moment certificate at the occupied leaves. It does not assert that an adversarially fixed critical input has one of the typical placements.
+
 ### Audit ledger
 
 The earlier incorrect coefficient step (Fourier \(\ell^{3/2}\) bound \(LJ^2\)) is not used: Hausdorff–Young maps \(L^{3/2}\) to \(\ell^3\), and the full physical four-defect coefficient array satisfies \(\|W\|_1=J^4\), \(\|W\|_2\le LJ^2\) via the full moment curve, hence \(\|W\|_{3/2}\ge J^{8/3}/L\). Main already corrected the prime argument to the second moment in 07940526. No proof of the unrestricted original theorem is claimed.
