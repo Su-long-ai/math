@@ -4218,3 +4218,184 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const K=[twoReadFixture(0,[1,1,1,1],17),twoReadFixture(-7,[1,-1,-1,1],17)];
   console.log('PASS two genuine early-block score forecasts: '+JSON.stringify(K));
 }
+
+
+// An independent physical check of the native quotient with ONE further real
+// high rotation. Find a true signed-alias witness before fixing a static
+// colour table, then enumerate *all* physical edges in that fixed table
+// (do not retain edges selectively according to the sign of c_t).
+{
+  const TAU=2*Math.PI;
+  function sc(d,h){return d===0?1:Math.sin(TAU*d*h)/(TAU*d*h);}
+  const f0=x=>x*x*x;
+  function dyad(x){return x>0 ? 2**Math.floor(Math.log2(Math.min(1,x))) : 0;}
+  function props(A,h){
+    const steps=512,Lip=TAU*A.reduce((r,x)=>r+Math.abs(f0(x)),0);
+    let min=Infinity;
+    for(let k=0;k<=steps;k++){
+      let re=0,im=0;
+      for(const x of A){const t=TAU*f0(x)*h*k/steps;re+=Math.cos(t);im+=Math.sin(t);}
+      min=Math.min(min,Math.hypot(re,im));
+    }
+    return min-Lip*h/(2*steps);
+  }
+  function compatible(a,b){
+    const map=new Map();
+    for(const E of [a.E,a.F,b.E,b.F])for(let i=0;i<4;i++){
+      const x=E.x[i];
+      if(map.has(x)&&map.get(x)!==i)return null;
+      map.set(x,i);
+    }
+    return map;
+  }
+  function searchNative(){
+    for(const [p,R] of [[29,28],[23,22],[41,39],[47,43]]){
+      const A=Array.from({length:R},(_,i)=>i+1),M3=f0(R);
+      assert.equal(new Set(A.map(x=>mod(f0(x),p))).size,R);
+      const legs=[];
+      for(const a of A)for(const b of A)if(a!==b)legs.push({a,b,d:f0(a)-f0(b)});
+      for(const hh of [40,44,48,52,56,60,64,68,72,76,80,84,88,36,92,96]){
+        const h=hh/(100*M3), amp=props(A,h);
+        if(amp<R/2+0.01)continue;
+        for(const tau of [0.5,0.25,0.125]){
+          const alive=legs.filter(e=>dyad(sc(e.d,h))===tau);
+          if(alive.length<80)continue;
+          const bins=new Map(),byDigit=new Map();
+          for(const U of alive)for(const R0 of alive){
+            const C=U.d-R0.d;
+            if(!C||C%p===0)continue;
+            const kappa=dyad(sc(C,h));
+            if(!kappa || U.a===R0.a||U.a===R0.b||U.b===R0.a||U.b===R0.b)continue;
+            const E={x:[U.a,U.b,R0.a,R0.b],u:U.d,r:R0.d,C};
+            const I=C+','+mod(E.u,p), B=bins.get(I)||[];
+            for(const F of B){
+              const t=E.u-F.u;
+              if(t===0 || new Set(E.x.concat(F.x)).size!==8)continue;
+              assert.equal(t,E.r-F.r);assert.equal(t%p===0,true);
+              const ct=sc(t,h), sgn=ct>0.025?1:ct<-0.025?-1:0;
+              if(!sgn)continue;
+              const d=mod(t/p,p);
+              for(const dn of new Set([d,mod(-d,p)])){
+                const tag=kappa+','+dn, G=byDigit.get(tag)||[[],[]];
+                const rec={E,F,t,ct};
+                for(const Q of G[sgn>0?1:0]){
+                  const col=compatible(rec,Q);
+                  if(col){
+                    for(const x of A)if(!col.has(x))col.set(x,x%4);
+                    return {A,p,h,hh,tau,kappa,amp,col,first:rec,second:Q};
+                  }
+                }
+                // Bounded search menu only; after choosing a real example
+                // the verified board below enumerates absolutely all its rows.
+                if(G[sgn>0?0:1].length<70)G[sgn>0?0:1].push(rec);
+                byDigit.set(tag,G);
+              }
+            }
+            B.push(E);bins.set(I,B);
+          }
+        }
+      }
+    }
+    throw new Error('no actual signed same-digit coloured cubic fixture');
+  }
+  const X=searchNative(), {A,p,h,hh,tau,kappa,col,amp}=X;
+  const bins=new Map(), integerRows=[];
+  for(const a of A)if(col.get(a)===0)for(const b of A)if(col.get(b)===1)
+    for(const z of A)if(col.get(z)===2)for(const w of A)if(col.get(w)===3){
+      const u=f0(a)-f0(b),r=f0(z)-f0(w),C=u-r;
+      if(!C||C%p===0||dyad(sc(u,h))!==tau||dyad(sc(r,h))!==tau||dyad(sc(C,h))!==kappa)continue;
+      const rr={x:[a,b,z,w],u,r,C,cC:sc(C,h), b:sc(u,h)*sc(r,h)};
+      integerRows.push(rr);
+      const k=C+','+mod(u,p), B=bins.get(k)||[];
+      B.push(rr);bins.set(k,B);
+    }
+  const ug=new Map(),realLifts=new Map(), badSigns=new Map();
+  function plus(M,k,v){M.set(k,(M.get(k)||0)+v);}
+  function rsum(M){return [...M.values()].reduce((a,b)=>a+b,0);}
+  function convN(M,N){const K=new Map();for(const [x,w] of M)for(const [y,a] of N)plus(K,x+y,w*a);return K;}
+  let count0=0,count1=0,signPos=0,signNeg=0,countZ=0,validWeight=0,zeroWeight=0;
+  for(const B of bins.values())for(const E of B)for(const F of B){
+    const t=E.u-F.u, wt=E.cC*E.b*F.b;
+    assert.equal(E.C,F.C);assert.equal(t,E.r-F.r);assert.equal(t%p===0,true);
+    assert(wt>0);plus(ug,t,wt);
+    if(!t){count0++;zeroWeight+=wt;continue;}
+    assert.equal(new Set(E.x.concat(F.x)).size,8);
+    count1++;validWeight+=wt;
+    const ct=sc(t,h);
+    if(ct>0)signPos++;else if(ct<0)signNeg++;else countZ++;
+    const a=realLifts.get(t)||[];
+    a.push(E.x.concat(F.x));realLifts.set(t,a);
+    badSigns.set(t,ct);
+  }
+  assert(count0>=integerRows.length&&count1>0&&signPos>0&&signNeg>0&&zeroWeight>0&&validWeight>0);
+  const W=rsum(ug), vg=new Map(),og=new Map(),eta=tau**4;
+  const eq=(a,b,tol=1e-8)=>assert(Math.abs(a-b)<=tol*Math.max(1,Math.abs(a),Math.abs(b)),JSON.stringify({a,b}));
+  eq(W,zeroWeight+validWeight);eq(ug.get(0),zeroWeight);
+  for(const [t,w] of ug){eq(w,ug.get(-t));const ct=sc(t,h);vg.set(t,w*ct*ct);og.set(t,w*ct);}
+  const W2=rsum(vg);
+  assert(rsum(og)>=tau*tau*W-1e-10 && W2>=tau**4*W-1e-10);
+  assert([...ug].reduce((a,[t,w])=>a+w*sc(t,h)**4,0)>=eta*W2-1e-10);
+  const alias=new Map();
+  for(const [t,c] of badSigns){const q=mod(t/p,p), a=alias.get(q)||[null,null];a[c>0?0:1]=t;alias.set(q,a);}
+  const ali=[...alias].find(([q,[t,s]])=>t!==null&&s!==null&&t!==s&&q!==0)
+          ||[...alias].find(([q,[t,s]])=>t!==null&&s!==null&&t!==s);
+  assert(ali);
+  const [aliasDigit,[tp,tm]]=ali;
+  assert(sc(tp,h)>0&&sc(tm,h)<0&&Math.abs(og.get(tp)+og.get(tm))<Math.abs(og.get(tp))+Math.abs(og.get(tm)));
+  assert(realLifts.get(tp).length&&realLifts.get(tm).length);
+  const vd=convN(vg,vg), Ig=[...vd].reduce((r,[z,w])=>r+w*sc(z,h)**2,0);
+  assert(Ig>=(eta*W2)**2-1e-8*Math.max(1,W2*W2));
+  const good=[...vd].filter(([z])=>sc(z,h)**2>=eta**2/2), goodMass=good.reduce((r,[,w])=>r+w,0);
+  assert(goodMass>=eta**2*W2**2/2-1e-8*Math.max(1,W2**2));
+  function hat(M,a){let re=0,im=0;for(const [t,w] of M){ const u=TAU*t*a;re+=w*Math.cos(u);im+=w*Math.sin(u);}eq(im,0);return re;}
+  function rawGram(a){
+    let u=0;for(const B of bins.values()){
+      let re=0,im=0;for(const E of B){const z=TAU*E.u*a;re+=E.b*Math.cos(z);im+=E.b*Math.sin(z);}
+      u+=B[0].cC*(re*re+im*im);
+    }
+    return u;
+  }
+  const probes=[];
+  for(let j=1;j<=2;j++){
+    const q=p**j;
+    function fold(map){const m=new Map();for(const [t,w] of map){assert.equal(t%p===0,true);plus(m,mod(t/p,q),w);}return m;}
+    const Fv=fold(vg), F2=fold(vd), conv=convN(Fv,Fv), Fcheck=new Map();
+    for(const [g,w] of conv)plus(Fcheck,mod(g,q),w);
+    for(const i of new Set([...Fcheck.keys(),...F2.keys()]))eq(Fcheck.get(i)||0,F2.get(i)||0);
+    const L2=[...F2.values()].reduce((a,w)=>a+w*w,0), Good=fold(new Map(good)), B=Math.max(1,Good.size);
+    let haar=0,best=null;
+    for(let a=0;a<q;a++){
+      const th=a/(p*q), v=hat(vg,th), foldedV=[...Fv].reduce((r,[d,w])=>r+w*Math.cos(TAU*a*d/q),0);
+      eq(v,foldedV);
+      assert(v>=-1e-8*Math.max(1,W));
+      haar+=v**4;
+      if(a && a%p && (!best||v>best.v))best={a,v,th};
+    }
+    eq(haar/q,L2);
+    assert(haar/q>=eta**4*W2**4/(4*B)-1e-7*Math.max(1,L2));
+    eq(hat(vg,0),W2);
+    assert(best && best.v>0 && best.a>0);
+    const aa=best.th, N=4096;
+    let avg=0,maxJ=-Infinity,gamma=null,firstMax=-Infinity;
+    for(let i=0;i<=N;i++){
+      const g=h*(2*i/N-1), value=hat(og,aa+g);
+      assert(value>=-1e-8*Math.max(1,W)&&value<=W+1e-8*Math.max(1,W));
+      if(i===0||i===N||i===N/2)eq(hat(ug,aa+g),rawGram(aa+g));
+      avg+=(i===0||i===N?0.5:1)*value/N;
+      if(value>maxJ){maxJ=value;gamma=g;}
+      if(!i)firstMax=Math.max(firstMax,value);
+    }
+    const secondBound=[...og].reduce((r,[t,w])=>r+Math.abs(w)*t*t*TAU*TAU,0);
+    const quadErr=(2*h/N)**2*secondBound/12;
+    assert(Math.abs(avg-best.v)<=quadErr+1e-8*Math.max(1,W));
+    assert(gamma!==null&&Math.abs(gamma)<=h&&maxJ>=best.v-quadErr-1e-8*Math.max(1,W));
+    const wv=hat(vg,aa), allSigned=hat(og,aa+gamma);
+    eq(maxJ,allSigned);
+    probes.push({j,a:best.a,W2char:wv,oldUnrotated:hat(og,aa),gamma,maxJ,quadErr,exactSelf:zeroWeight,goodDigits:B,totalDigits:F2.size});
+  }
+  console.log('PASS one genuine high rotation with opposite-sign physical folds: '+JSON.stringify({
+    p,alphabet:A.length,hScale:hh,certifiedAmplitude:amp,tau,kappa,rows:integerRows.length,exactSelf:count0,
+    proper:count1,signPos,signNeg,countZ,signedAlias:{aliasDigit,tp,tm,cp:sc(tp,h),cm:sc(tm,h),
+       rawPositive:realLifts.get(tp)[0],rawNegative:realLifts.get(tm)[0]},W,W2,probes
+  }));
+}
