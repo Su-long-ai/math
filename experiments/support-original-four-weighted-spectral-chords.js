@@ -3059,3 +3059,61 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert.equal(patterns,12);assert(tests>10000&&vetoes>100&&weightedTranslateMoments>1000);
   console.log('PASS preassigned profiles across translates: '+patterns+' actual sparse weighted profiles, '+tests+' exact three-defect pair tests, '+vetoes+' missed true congruences, '+weightedTranslateMoments+' exact translated-circle modular eighth comparisons');
 }
+
+
+// Twelve actual root moments for late arbitrary weights: verify the finite
+// interpolation and the true full three-vector coefficient comparison.
+{
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  let panels=0, simpleGates=0, triples=0, coefficients=0;
+  for(const [m,omega,sqfree] of [[29,1,true],[67,1,true],[35,2,true],[77,2,true],[143,2,true],[25,1,false],[49,1,false],[64,1,false],[81,1,false],[125,1,false],[175,2,false],[225,2,false]]){
+    const P=x=>x**3+2*x*x+x-2, Pd=x=>3*x*x+4*x+1;
+    for(const t0 of [m-5,Math.floor(m/3)]){
+      const raw=Array.from({length:7},(_,i)=>t0+i+1);
+      const z=raw.map((x,i)=>(sqfree||gcd(Pd(x),m)===1)?BigInt([3,0,1,4,0,2,1][i]):0n);
+      assert(z.some(w=>w>0n));
+      const lit=raw.map((_,i)=>i+1), fibres=Array(m).fill(0n);
+      for(let i=0;i<raw.length;i++)if(z[i]>0n){
+        fibres[mod(P(raw[i]),m)]++;
+        if(!sqfree){assert.equal(gcd(Pd(raw[i]),m),1);simpleGates++;}
+      }
+      assert(fibres.every(w=>w<=BigInt(3**omega)));
+      let gamma=new Map([['0,0,0',1n]]), score=Array(m).fill(0n);score[0]=1n;
+      const Um={};
+      for(let j=1;j<=6;j++){
+        const next=new Map(), nxt=Array(m).fill(0n);
+        for(let i=0;i<raw.length;i++)if(z[i]>0n){
+          const r=mod(P(raw[i]),m),v=lit[i],w=z[i];
+          for(const [key,mult] of gamma){
+            const [u1,u2,u3]=key.split(',').map(Number);
+            add(next,[u1+v,u2+v*v,u3+v**3].join(','),w*mult);
+          }
+          for(let k=0;k<m;k++)if(score[k])nxt[(k+r)%m]+=score[k]*w;
+        }
+        gamma=next;score=nxt;
+        if([1,4,6].includes(j))Um[2*j]=score.reduce((s,w)=>s+w*w,0n);
+      }
+      const A=1,B=3*t0+2,C=3*t0*t0+4*t0+1;
+      const bins=Array(m).fill(0n), pts=[];
+      for(const [key,mult] of gamma){
+        const v=key.split(',').map(Number), [u1,u2,u3]=v;
+        bins[mod(A*u3+B*u2+C*u1+6*P(t0),m)]+=mult; pts.push(v);triples++;
+      }
+      assert.deepEqual(bins,score);
+      assert(Um[8]**5n<=Um[2]**2n*Um[12]**3n);
+      const W0=S2(gamma);
+      for(let j=0;j<Math.min(35,pts.length);j++){
+        const v=pts[j],w=pts[(3*j+1)%pts.length],d=v.map((a,i)=>a-w[i]);
+        let W=0n;
+        for(const x of pts){
+          const y=x.map((a,i)=>a-d[i]);
+          W+=gamma.get(x.join(','))*(gamma.get(y.join(','))||0n);
+        }
+        assert(W<=W0); coefficients++;
+      }
+      panels++;
+    }
+  }
+  assert(panels===24&&simpleGates>=40&&triples>1000&&coefficients>300);
+  console.log('PASS arbitrary-weight twelve-root lattice interpolation: '+panels+' complete score-bin comparisons, '+simpleGates+' actual Hensel-unit inputs, '+triples+' exact six-sum moment vectors, '+coefficients+' bounded true twelve-root defect coefficients');
+}
