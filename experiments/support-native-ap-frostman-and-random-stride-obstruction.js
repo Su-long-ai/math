@@ -248,3 +248,29 @@ for(const [a,b,c,d] of [[1,0,0,0],[1,0,-7,4],[-2,3,5,-4]]) {
  }
  console.log('PASS physical restricted raw energy at actual square/cube gaps: '+JSON.stringify(tested));
 }
+
+
+// Reuse the published genuine locked eight-cycle, with all marks attached to their original roots.
+{
+ const Z=[21,42,47,173,288,99,9,261], p=7,q=5,s0=11,s1=13;
+ assert.equal(new Set(Z).size,8);
+ assert.equal(Z.reduce((z,x,i)=>z+(-1)**i*x**3,0),0);
+ for(let i=0;i<8;i++){
+  assert.equal((Z[i]-Z[(i+1)%8])%(i%2?q:p)===0,true);
+  if(i%2)assert.notEqual((Z[i]-Z[(i+1)%8])%(q*q),0);
+ }
+ assert((Z[6]-Z[1])%s0===0&&(Z[5]-Z[2])%s1===0);
+ for(let i=0;i<8;i+=2){
+  const P=Array.from({length:4},(_,j)=>Z[(i+j)%8]),
+        Q=Array.from({length:4},(_,j)=>Z[(i+4+j)%8]);
+  assert((P[0]-Q[3])%q===0&&(P[3]-Q[0])%q===0);
+  assert.equal(P.reduce((v,x,j)=>v+(-1)**j*x**3,0),-Q.reduce((v,x,j)=>v+(-1)**j*x**3,0));
+  assert((P[0]-P[1])%p===0&&(P[1]-P[2])%q===0&&(P[2]-P[3])%p===0);
+  assert((P[2]-P[1])%q===0&&(P[2]-P[3])%p===0);
+ }
+ const opp=Z[3]-Z[0]-2, adj=Z[1]-Z[0]-1, three=Z[3]+2*Z[1]-3*Z[0]-4;
+ for(const v of [opp,adj,three])assert(v!==0&&v%q===0);
+ assert.equal(Z[3]-Z[1]-Z[0]-110,0);
+ assert(3*(Z[0]*Z[0]-Z[6]*Z[6])%q===0); // a1 and b1 collide; test doesn't assume general position.
+ console.log('PASS same-root locked 8-cycle: four q-depth-one true edges, both opposite-row recuts, early residue forecast values='+[adj,opp,three]+' and exact-zero branch');
+}
