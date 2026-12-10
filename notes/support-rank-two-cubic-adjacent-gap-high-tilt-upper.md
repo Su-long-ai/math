@@ -108,3 +108,17 @@ The [undilated raw-projection eighth bound](../checkpoints/original-cubic-eighth
 Indeed the original four-score sums have at most \(O(W)\) outputs, so \(T_8(A)\gg m^8/W\), while the cited proof gives \(T_8(A)\ll Lm^4|A-A|\). In particular near-constant raw density \(H\asymp m\) yields the desired bound **without** a tilt hypothesis, as does an actual small raw difference support here. The new receiver should be combined with this baseline and the \(W^{2/5}\) fixed-rank theorem.
 
 There are nonetheless genuine parameter windows not settled by either baseline: for example on a balanced rank-two box with \(H\asymp N\asymp W^{1/2}\) and \(K\ge W\), (1) gives \(LW^{1/3}\) whereas the better baseline is \(LW^{3/8}\). With \(H\asymp N\asymp W^{3/5}\) and \(K\ge W^{7/5}\) it again gives \(LW^{1/3}\), against \(LW^{2/5}\) in the general case. More generally \(H\le W^{2/3}\) and \(K\gtrsim NH^3/W\) suffice for the sharp branch. These are conditions on the actual given coefficients, without an assertion that the solid band inverse supplies them. Coefficients may lie between the range for the elementary rank-one collapse and this high-tilt range; that is the main surviving case for this route.
+
+
+### A coefficient-free far-tail subcase
+
+Take \(H\) to be the exact span of the actual chosen roots, reducing the left endpoint if needed while keeping it comparable to \(N\); a singleton is trivial. Since the true cubic range on that tail is \(\asymp_f N^2H\) and is at most \(|b|U+|c|V\le2KW\), one has \(K\gg_f N^2H/W\). Therefore (1) implies, with no tilt hypothesis on the given coefficients,
+\[
+   m\ll_{f,\epsilon} M^\epsilon
+      \max\{W^{1/3},\sqrt H,(W H^2/N)^{1/3}\}.
+\]
+In particular \(N\ge H^2\), \(H\le W^{2/3}\) give the sharp bound. For example \(H\asymp W^{1/2}\), \(N\ge W\) is not covered by the earlier \(W^{3/8}\) baseline, and \(H\asymp W^{3/5}\), \(N\ge W^{6/5}\) is not covered by the uniform \(W^{2/5}\) baseline. These are real high-offset, narrow raw windows; neither implication handles \(H\) comparable to \(N\) or the unconditioned arbitrary-height solid band.
+
+## Independent GitHub regression
+
+[Actions 48563916421](https://github.com/Su-long-ai/math/actions/runs/48563916421) passed on [f726412517419a9b79aaf5fcb22580eef72e6486](https://github.com/Su-long-ai/math/tree/f726412517419a9b79aaf5fcb22580eef72e6486). Its true nonpure cubic \(x^3-7x\) fixture has 282 actual roots, 281 true short adjacent edges, six different gap rows and 275 nonzero physical within-gap differences on the verified common direction \((2,3)\), with \(q_0=7\) and all six \(q_h\)'s nontrivial. Separately it checks 168 composite-modulus short-score/coset intersections on actual cubic gaps, with 5,393 total physical root hits including 30 singular target rows, and a genuine 17-line transverse \(\beta\) fixture. Finite tests verify the arithmetic mechanisms, not the asymptotic bound or realization of the open excess.
