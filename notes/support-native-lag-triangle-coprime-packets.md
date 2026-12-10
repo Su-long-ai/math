@@ -62,3 +62,38 @@ The packets of §1 are **complete** stripped individual odd-valuation kernels, n
 The nonzero-norm split/Pell argument in [the original adjacent receiver](https://github.com/Su-long-ai/math/blob/e3269c06129647261f86c07860f468f9c99d3b98/checkpoints/original-adjacent-native-lag-squarefree-supplier.md) bounds the polynomial-height solutions by \(L\) even with variable \(d_i\) of either sign. In particular this reads the **exact** original \(S=t_1-f(a_1)\) to a list of size \(L\), without imposing \(Q>2M\). The remaining \(m_3\) only gives further validation of a candidate. No unproved height-uniform theorem for a family of elliptic curves is needed.
 
 With one actual common-triple root additionally read, the other two in the triple solve a signed binary equation at this exact \(S\); the two slots outside the three pivots and the common triple solve another signed binary equation from the original scalar equality. Each has \(\ll L\) solutions unless it has the single exceptional score of its sign type. The union of these two original exceptional-pair stocks costs \(Ln^5\) independently, as in §2. This bounds a \(J\)-menu for the exact cyclic product chosen after these four physical roots by \(L(n^5+n^4J)\) on the original octets. The same bound follows if the menu sees only the three pivots: for each recovered \(S\) the common triple costs \(Ln\) by exposing any one root and using the same binary argument, and there are only \(n^3\) initial physical pivot choices. Thus at every fixed \(\delta>0\) the product label \(Q\) cannot lie in any such named menu of size \(n^{1+\delta-\epsilon}\) except on a power-small fraction of true excess. This does not remove the need to supply a name for \(Q\). The residue-only receiver in §2 remains distinct: it takes no exact-kernel hypothesis, only a proposed product of raw divisor packets and the true congruences.
+
+## 6. A different common-strip product has a stronger two-pivot menu upper
+
+Fix just two of the three real pivots \(a_1,a_2\). For these two early heads prescribe any nonzero polynomial-height integer \(D=D(a_1,a_2)\), for example \(D=c_{12}\). The single-lag theorem [main e3269c06](https://github.com/Su-long-ai/math/blob/e3269c06129647261f86c07860f468f9c99d3b98/checkpoints/original-single-native-lag-quadratic-twist-menu.md) and its [split-head extension](https://github.com/Su-long-ai/math/blob/11bf2554/checkpoints/original-single-native-lag-quadratic-twist-menu.md) together give
+\[
+ m_D(t_i)>B=n^{(1+\delta)/2-\epsilon}\quad(1\le i\le3)
+\]
+on the same high-excess original octets outside a power-small exception. The early pivots split \(1+1\) across the complementary quartets for \(t_1,t_2\), but are both on the complementary shore for \(t_3\), where the original same-shore estimate applies. Consider the actual integer
+\[
+             Q_\times=\prod_{i=1}^3 m_D(t_i).
+\]
+This is **not** the cyclic coprime product \(Q\) of §1. Shared primes between the factors are permitted (and actually occur). Nor is it the ordinary squarefree kernel of \(t_1t_2t_3\): even overlaps are retained as squared integer factors, not cancelled. It still satisfies \(Q_\times>B^3\).
+
+Given \(a_1,a_2,Q_\times\), its prime multiplicities can be assigned among the three labeled squarefree factors in at most \(3^{\omega(Q_\times)}\) ways; a prime of multiplicity exceeding three is immediately impossible. All three ordinary signed kernels \(d_i\) can be restored to \(\ll L\) possibilities using the **same known support** \(D\). The two-head Pell step of §5 gives \(S\) exactly to \(\ll L\) possibilities, without knowing the third pivot. That actual raw pivot \(z=a_3\) then satisfies
+\[
+                   d_3u^2=f(z)+S,\qquad
+                   |z|\le M,\quad |u|\ll_f M^{3/2}B^{-1/2}.
+\]
+This is an absolutely irreducible plane cubic, for either sign of \(d_3\): a polynomial of odd degree three is not a square in the geometric rational function field. A singular projective closure is harmless. In the homogenized coordinates \(1,z,u\), [Browning–Heath-Brown, *Plane curves in boxes*, p. 2, equation (3)](https://arxiv.org/pdf/math/0506497#page=2) applies to these primitive integer triples. Setting \(U\asymp_f \max(1,M^{3/2}B^{-1/2})\), the maximum monomial box size in (1) is at least \(M^3\) (the term \(z^3\) is always present). Thus the exponential term in (3) is at most \(U^{1/3}\). In particular there are at most
+\[
+              L(1+M^{1/2}B^{-1/6})
+\]
+candidate actual third pivots, uniformly in the polynomial heights of \(d_3,S\) (also cap by \(n\)). An independent, sometimes stronger cap is \(L(1+M/B)\) by applying the cubic congruence modulo squarefree \(|d_3|\), apart from finitely many primes killing all nonconstant coefficients. A weaker bound \(L\max(M^{1/3},M^{1/2}B^{-1/6})\) already follows from [Pila's square-box theorem, p. 1](https://people.maths.ox.ac.uk/pila/alcurves.pdf#page=1).
+
+For each recovered \(S\), exposing one of the common-triple roots costs \(n\), and the two other true roots solve a known binary score equation. After \(a_3\) is known, the two remaining outside roots solve a second such equation using the original scalar equality. Thus an arbitrary early product menu of size \(J\) rooted at just the two pivots has price
+\[
+             L\bigl[n^5+n^3 J\min(n,1+M^{1/2}B^{-1/6})\bigr]
+\]
+(the \(n^5\) is the reusable original exceptional-binary deletion, not multiplied by \(J\)). The identical price holds if the forecaster also sees one actual common-triple root, as that replaces the later \(n\)-choice by one extra early slot. In the critical \(M\asymp n^2\) range this is
+\[
+ L\bigl[n^5+ n^{\,4-(1+\delta)/12+\epsilon/6}J\bigr].
+\]
+This is a fixed-power improvement over \(n^4J\) in the indicated receiver, for a product forced on the unweighted original excess stock. It is also valid as an absolute upper with any original weights of modulus at most one. It does not show that a small menu actually exists and cannot be applied to an arbitrary divisor of \(Q_\times\) or to the cyclic \(Q\) with its different, partly unknown exclusions.
+
+For the \(\kappa=0\) octet of §4 and \(D=c_{12}=999\), the three same-strip kernels are \(10,67,3103\), and the missing third pivot \(17\) satisfies \(3103\cdot1^2=17^3-1810\). For \(\kappa=1\), \(D=1008\), the third same-strip kernel is \(1555=5\cdot311\) and the first is \(5\); thus the real named product contains \(5^2\), which would be lost in the squarefree kernel of the product.
