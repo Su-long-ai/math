@@ -57,7 +57,7 @@ def exercise(u, w):
     assert len(set(p for p, _ in primes1)) == len(primes1)
     assert all(e == 1 for _, e in primes1) and prod(p for p, _ in primes1) == q1
     witness = certify_prime_q2(q2, w)
-    assert gcd(q1, q2) == 1 and gcd(q1*q2, a*d*c*prod(BAD)) == 1
+    assert gcd(q1, q2) == 1 and gcd(q1*q2, a*d*b*bp*c*prod(BAD)) == 1
     # Every constituent prime occurs with exact valuation one in the true selected
     # lag. Thus these physical divisors sit inside the FULL supplied odd kernels.
     for q, lag in ((q1, t), (q2, tp)):
