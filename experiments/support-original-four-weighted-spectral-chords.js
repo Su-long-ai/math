@@ -4089,12 +4089,14 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       const H=g.reduce((a,b)=>a+b,0), u=g[0]+g[1], u2=g[0]+2*g[1], v=g[2]+2*g[3], cross=g[1]+g[3];
       assert.equal(u2+v-H,cross);
       const a=levels.get(H)||[];
-      a.push({roots,score,u,u2,v,cross});
+      const hw=mod(x+3*y+2*w+z,4);
+      const [re,im]=[[1,0],[0,1],[-1,0],[0,-1]][hw];
+      a.push({roots,score,u,u2,v,cross,re,im});
       levels.set(H,a);
     }
     if(!kappa)assert.equal(new Set(A.map(x=>mod(W(x),23))).size,A.length);
     const stats=boards.map(()=>({n:0,proper:0,zeroBoth:0,zero1:0,zero2:0,otherBad:0,
-      cross0:0,verified:0,cr0:0n,ci0:0n,tr:0n,ti:0n,properRe:0,properIm:0,loss:0,offWitness:null,witness:null}));
+      cross0:0,verified:0,cr0:0n,ci0:0n,tr:0n,ti:0n,properRe:0,properIm:0,loss:0,hChecks:0,hZeros:0,phaseChecks:0,offWitness:null,witness:null}));
     let T=0,allPhysical=0,allRawOverlaps=0;
     for(const [H,B] of levels){
       const r2=B.length*B.length;
@@ -4103,16 +4105,18 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       const quadr=mod(H,4), m=mod(H,17)<8 ? 1 : -1;
       const wr=(quadr===0 ? 1 : quadr===2 ? -1 : 0)*m;
       const wi=(quadr===1 ? 1 : quadr===3 ? -1 : 0)*m;
+      const er=B.reduce((a,E)=>a+E.re,0),ei=B.reduce((a,E)=>a+E.im,0),WR2=er*er+ei*ei;
       const expected=boards.map(({tag,p,q})=>{
         const cells=new Map();
         for(const E of B){
           const L=tag==='same'?E.u2:E.u;
           const c=mod(L,p)*q+mod(E.v,q);
-          cells.set(c,1+(cells.get(c)||0));
+          const [count,re,im]=cells.get(c)||[0,0,0];
+          cells.set(c,[count+1,re+E.re,im+E.im]);
         }
-        return [...cells.values()].reduce((s,x)=>s+x*x,0);
+        return [...cells.values()].reduce(([N,W],[count,re,im])=>[N+count*count,W+re*re+im*im],[0,0]);
       });
-      const obs=boards.map(()=>({D:0,bad:0}));
+      const obs=boards.map(()=>({D:0,bad:0,W:0,I:0,badW:0,badI:0}));
       for(const E of B)for(const G of B){
         const du=E.u-G.u, du2=E.u2-G.u2, dv=E.v-G.v, t2=E.cross-G.cross;
         assert.equal(du2+dv,t2);
@@ -4130,34 +4134,50 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
             continue;
           }
           C.D++;S.n++;
+          const wre=E.re*G.re+E.im*G.im,wim=E.im*G.re-E.re*G.im;
+          C.W+=wre;C.I+=wim;
+          function reject(){C.bad++;C.badW+=wre;C.badI+=wim;}
           if(tag==='forced'){
             // The same p supplies both projected congruences, so the two
             // genuinely separate physical roots in the complementary block
             // must alias, not just their sum.
             assert.equal(E.roots[2],G.roots[2]);assert.equal(E.roots[3],G.roots[3]);
           }
-          if(!dx && !dv){S.zeroBoth++;C.bad++;continue;}
-          if(!dx){S.zero1++;C.bad++;continue;}
-          if(!dv){S.zero2++;C.bad++;continue;}
+          if(!dx && !dv){S.zeroBoth++;reject();continue;}
+          if(!dx){S.zero1++;reject();continue;}
+          if(!dv){S.zero2++;reject();continue;}
           if(tag==='same'){
             assert.equal(t2%p===0,true);
-            if(!t2){S.cross0++;C.bad++;continue;}
+            if(!t2){S.cross0++;reject();continue;}
           } else {
             assert.equal(du%p===0,true);
           }
-          if(!live){S.otherBad++;C.bad++;continue;}
+          if(!live){S.otherBad++;reject();continue;}
+          const lag=tag==='same'?t2:du;
+          for(const j of [1,2]){
+            assert.equal(mod(3*lag,p**(j+1)),p*mod(3*(lag/p),p**j));
+            S.phaseChecks++;
+          }
           assert.notEqual(tag,'forced');
           S.proper++;
           if(!S.witness) S.witness={H,roots:E.roots.concat(G.roots),t:tag==='same'?t2:du,extra:dv};
         }
       }
       for(let b=0;b<boards.length;b++){
-        const {p,q}=boards[b], S=stats[b],{D,bad}=obs[b];
-        assert.equal(D,expected[b]);
+        const {p,q}=boards[b], S=stats[b],{D,bad,W,I,badW,badI}=obs[b];
+        assert.equal(D,expected[b][0]);assert.equal(W,expected[b][1]);assert.equal(I,0);
+        assert(p*q*W>=WR2 && W>=0 && Math.hypot(badW,badI)<=bad);
+        if(W>0){
+          const denW=BigInt(p*q*W), numW=BigInt(WR2);
+          assert(numW<=denW);
+          assert.equal(BigInt(p*q)*BigInt(W)*numW/denW,numW);
+          assert(BigInt(Math.abs(badW))*numW<=BigInt(bad)*denW);
+          assert(BigInt(Math.abs(badI))*numW<=BigInt(bad)*denW);
+          S.hChecks++;
+        }else{assert.equal(WR2,0);S.hZeros++;}
         const q0=BigInt(p*q), R2=BigInt(r2), den=q0*BigInt(D);
         assert(R2<=den && D>0 && bad>=0 && bad<=D);
         const exact=BigInt(D)*R2; // numerator before the actual board's denominator
-        assert.equal(exact,D===0?0n:BigInt(D)*R2);
         // Test H-only Fourier at the SAME phase and same signed window:
         // multiply each exact effective contribution by pq before summing.
         assert.equal(q0*exact%den,0n);
@@ -4175,7 +4195,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       }
     }
     assert.equal(T,allPhysical+allRawOverlaps);
-    let mix=0,same=0,forced=0,calib=0,zeros=0,shares=0,off=0;
+    let mix=0,same=0,forced=0,calib=0,herm=0,hermZero=0,phases=0,zeros=0,shares=0,off=0;
     const witnesses={mixed:null,same:null};
     for(let b=0;b<boards.length;b++){
       const {tag,p,q}=boards[b], S=stats[b], q0=p*q;
@@ -4184,7 +4204,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       assert(Math.abs(S.properRe-Number(S.tr)/q0)<=S.loss+1e-7);
       assert(Math.abs(S.properIm-Number(S.ti)/q0)<=S.loss+1e-7);
       assert(S.n*q0>=T);
-      calib+=S.verified;zeros+=S.zero1+S.zero2+S.zeroBoth;shares+=S.otherBad;
+      calib+=S.verified;herm+=S.hChecks;hermZero+=S.hZeros;phases+=S.phaseChecks;zeros+=S.zero1+S.zero2+S.zeroBoth;shares+=S.otherBad;
       if(S.offWitness)off++;
       if(tag==='forced'){assert.equal(S.proper,0);assert(S.n>0);forced+=S.n;}
       if(tag==='mixed'){mix+=S.proper;if(S.witness&&!witnesses.mixed)witnesses.mixed={p,q,...S.witness};}
@@ -4192,7 +4212,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     }
     assert(mix>0 && same>0 && zeros>0 && shares>0 && off>0);
     assert(kappa!==0||forced>0);
-    return {kappa,signs,R,T,allPhysical,mix,same,forced,calib,zeros,shares,off,witnesses};
+    assert(herm>0 && phases===2*(mix+same));
+    return {kappa,signs,R,T,allPhysical,mix,same,forced,calib,herm,hermZero,phases,zeros,shares,off,witnesses};
   }
   const K=[twoReadFixture(0,[1,1,1,1],17),twoReadFixture(-7,[1,-1,-1,1],17)];
   console.log('PASS two genuine early-block score forecasts: '+JSON.stringify(K));
