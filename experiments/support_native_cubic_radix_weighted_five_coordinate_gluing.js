@@ -8,7 +8,7 @@ function audit(Q,kap,R){
   const A=[], leafW=new Map();
   let H=0n,U=0n,R0=0n;
   for(const [r,ys] of R){
-    assert(3n*r*r+kap>0n);
+    assert(3n*r*r+kap!==0n);
     const unique=[...new Set(ys)],lo=unique[0],hi=unique.at(-1),t=(hi+lo)/2n,h=hi-t>t-lo?hi-t:t-lo;
     H=H>h?H:h;const u=t<0n?-t:t;U=U>u?U:u;R0=R0>r?R0:r;
     for(let i=0;i<unique.length;i++){
@@ -62,6 +62,7 @@ for(const kap of [-19n,0n,11n]){
   levels.push(audit(10007n,kap,[[5n,[19n,20n,21n,19n]],[6n,[-3n,-2n,-1n]],[7n,[5n,6n,7n,6n]]]));
   levels.push(audit(7n,kap,[[4n,[1n,2n,3n]],[5n,[2n,3n,4n]],[6n,[0n,1n,2n]]]));
 }
+levels.push(audit(10007n,-15n,[[1n,[1n,2n,3n]],[3n,[4n,5n]],[4n,[2n,3n,4n]]]));
 // The same physical eight roots have nontrivial first and second carries
 // in some genuine low radix; overlap of two declared windows is not a multiplicity.
 let explicit=0,maxCarry=0n;
@@ -96,3 +97,35 @@ for(let i=0;i<first.length;i++)for(let j=0;j<first.length;j++)if(i!==j)
 assert.equal(dif.size,first.length*(first.length-1)*(2*Number(s)-1));
 assert(explicit>0&&maxCarry>10n);
 console.log(JSON.stringify({levels,explicitNonzeroCarry:explicit,maxCarry:String(maxCarry),physicalFarCrossOctets:vals.length/8,farRawDifferences:dif.size}));
+
+
+// Mixed-sign derivative example with genuine common isotropic infinity.
+// On L=0 and r=(3,3,1) its homogeneous C is Q*(a+b)/2, even though
+// fixing a real nonzero conic level cannot make C constant.
+for(const a of [-5n,-1n,0n,3n,4n])for(const b of [-7n,-2n,0n,5n,9n]){
+ const c=a+b,D=3n*a*a+3n*b*b+c*c,W=a**3n+b**3n+c**3n;
+ assert.equal(2n*W,D*(a+b));
+}
+const C4=new Map(),Y4=new Map(),yCells=new Map(),yFiber=new Map(),Real=[];
+const qR=10007n,kR=-15n;
+for(const [r,yy] of [[1n,[1n,2n,3n]],[3n,[4n,5n]],[4n,[2n,3n,4n]]])
+ for(const y of yy){const x=r+qR*y,w=(1+Number((r+y)%3n))**5;
+   Real.push({r,y,x,w,N:f(x,kR)});add(yCells,y,w**(8/5));}
+for(const a of Real)for(const b of Real)for(const c of Real)for(const d of Real){
+ const v=[a,b,c,d],R=a.N+b.N+c.N+d.N;
+ if(!C4.has(R))C4.set(R,[]);C4.get(R).push(v);}
+const yL=[...yCells.keys()];
+for(const a of yL)for(const b of yL)for(const c of yL)for(const d of yL)
+ add(Y4,a**3n+b**3n+c**3n+d**3n,[a,b,c,d].reduce((z,i)=>z*yCells.get(i)**(5/8),1));
+let transposeOctets=0, transW=0, transMax=0, yEnergy=0;
+for(const v of Y4.values())yEnergy+=v*v;
+for(const G of C4.values())for(const a of G)for(const b of G){
+ const W=a.concat(b);assert.equal(W.reduce((v,o,i)=>v+sig(i)*o.y**3n,0n),0n);
+ for(let p=0;p<8;p++){
+   const key=W.map(o=>o.y).join(':')+'/'+p+'/'+W.filter((_,i)=>i===p||(p<4?i>=4:i<4)).map(o=>o.r).join(':');
+   add(yFiber,key,1);const v=yFiber.get(key);assert(v<=6);transMax=Math.max(transMax,v);
+ }
+ transposeOctets++;transW+=W.reduce((z,o)=>z*o.w,1);
+}
+assert(transW<=6*yEnergy*(1+1e-9));
+console.log(JSON.stringify({transposeOctets,transMax,witnessMixedDerivativeInfinity:true}));
