@@ -116,11 +116,14 @@ function stats(box,N,H,U,V,k) {
       const n=(L.get(v)||0)+1;L.set(v,n);line=Math.max(line,n+1);
     }
   }
-  let rawGcd=0n,scoreGcd=0n;
+  let rawGcd=0n,scoreGcd=0n,index=0n;
   for(const x of raw){rawGcd=gcd(rawGcd,BigInt(x-raw[0]));scoreGcd=gcd(scoreGcd,cube(x,k)-cube(raw[0],k));}
+  for(let i=1;i<m-1;i++)for(let j=i+1;j<m;j++)
+    index=gcd(index,BigInt(t[i][1]-t[0][1])*BigInt(t[j][2]-t[0][2])-BigInt(t[i][2]-t[0][2])*BigInt(t[j][1]-t[0][1]));
+  assert((line===m)===(index===0n));
   const first=raw[0],K=Math.max(Number(box.b)/V,Number(box.c)/U),G=Number(box.g),Eraw=[...dif.values()].reduce((s,v)=>s+v*v,0),D=Math.min(dif.size,sum.size,...slopes.map(s=>s.size)),pitches=t.slice(1).map((q,i)=>q[0]-t[i][0]);
   return {m,W,U,V,k,a:String(box.a),b:String(box.b),c:String(box.c),g:String(box.g),actualN:first,actualH:R,plannedN:N,plannedH:H,K,scoreBoxRank:line===m?1:2,largestCoordinateLine:line,
-     WthirdRatio:m/Math.cbrt(W),rawSpanPerRoot:R/m,rawDiff:dif.size,rawSum:sum.size,mixedMinRawProjection:D,rawGcd:String(rawGcd),scoreGcd:String(scoreGcd),rawEnergyRatio:Eraw/m**3,
+     WthirdRatio:m/Math.cbrt(W),rawSpanPerRoot:R/m,rawDiff:dif.size,rawSum:sum.size,mixedMinRawProjection:D,rawGcd:String(rawGcd),scoreGcd:String(scoreGcd),occupiedLatticeIndex:String(index),rawEnergyRatio:Eraw/m**3,
      physicalScaling:{H_over_m2:R/m**2,N_over_m2:first/m**2,N_over_H2:R?first/(R*R):null,highTiltNecessaryRatio:K/(first*Math.pow(Math.max(1,R/m),3)),primitiveRankOneSpanRatio:K/G,rawProjectionNecessaryRatio:D*W/m**4},
      averageGap:R/Math.max(1,m-1),medianGap:pitches.sort((x,y)=>x-y)[pitches.length>>1],points:t,seedFamily:box.family};
 }
@@ -253,10 +256,10 @@ function en(a,b){let x=1,y=0;while(b){const d=Math.floor(a/b);[a,b]=[b,a-d*b];[x
 function complete(L,k,nexp,hexp){
   const W=L*L,N=Math.ceil(W**nexp),H=Math.min(N-1,Math.ceil(W**hexp)),m0=W**(1/3);
   const raw=range(N,H+1).map(x=>({x,F:cube(x,k)}));
-  let total=0,bruteValues=0,rows=0,skipped=0,best=0,coeffByG=[],elite=[],tripleChecks=0,detChecks=0;
+  let total=0,bruteValues=0,rows=0,skipped=0,triangleSkips=0,best=0,coeffByG=[],elite=[],tripleChecks=0,detChecks=0;
   for(const g of [1n,2n,3n,7n,9n]){
-    const Cmin=Math.max(L+1,Math.floor(N*N*Math.max(m0,H/4)/(9*L*Number(g)))),
-          Cmax=Math.max(Cmin,Math.floor(9*L*N*Math.max(1,H/m0)**3/Number(g)));
+    const Cmin=Math.max(L+1,Math.floor(N*N*Math.max(m0,H/2)/(4*L*Number(g)))),
+          Cmax=Math.max(Cmin,Math.floor(5*L*N*Math.max(1,H/m0)**3/Number(g)));
     const originalR=groups(raw,g);
     const C=new Map();const shiftCheck=[];
     function put(num,u1,u2,d1,d2){
@@ -274,7 +277,7 @@ function complete(L,k,nexp,hexp){
           if(b<=0||im(d2-b*u2,c)!==0||en(b,c)[0]!==1)continue;
           const v1=(d1-b*u1)/c,v2=(d2-b*u2)/c;
           if(Math.max(0,v1,v2)-Math.min(0,v1,v2)>=L)continue;
-          const key=b+','+c;if(!C.has(key)){C.set(key,[BigInt(b),BigInt(c)]);}
+          const key=b+','+c;if(!C.has(key)){C.set(key,[BigInt(b),BigInt(c),1]);}else C.get(key)[2]++;
         }
       }
     }
@@ -294,7 +297,12 @@ function complete(L,k,nexp,hexp){
       }
     }
     coeffByG.push([String(g),Cmin,Cmax,C.size]);total+=C.size;
-    for(const [b,c] of C.values())for(const [r,B] of originalR){
+    const ordered=[...C.values()].sort((a,b)=>b[2]-a[2]);
+    for(const [b,c,votes] of ordered){
+      // Any noncollinear m-point set has at least binom(m-1,2)
+      // noncollinear triples; each contributes at least one exact vote.
+      if(votes<best*(best-1)/2){triangleSkips++;continue;}
+      for(const [r,B] of originalR){
       if(B.length<3)continue;
       rows++;
       const z=maximize(B,b,c,g,r,L,L,Math.max(3,best-2));
@@ -302,12 +310,13 @@ function complete(L,k,nexp,hexp){
       bruteValues+=z.hor;
       z.family='complete-three-anchor-domain';check(z,k,L,L);
       best=Math.max(best,z.best);if(z.best>=4)elite.push(stats(z,N,H,L,L,k));
+      }
     }
   }
   const largest=elite.sort((a,b)=>b.m-a.m||b.mixedMinRawProjection/b.m-a.mixedMinRawProjection/a.m||a.largestCoordinateLine/a.m-b.largestCoordinateLine/b.m),distinct=largest.filter(x=>x.scoreBoxRank===2&&x.rawSpanPerRoot>=2.5&&x.mixedMinRawProjection>=2.2*x.m&&x.largestCoordinateLine<=.8*x.m);
   const top=largest.length?{...largest[0],energy:exactEnergy(largest[0],k)}:null;
   const nonDense=distinct.length?{...distinct[0],energy:exactEnergy(distinct[0],k)}:null;
-  console.log(JSON.stringify({complete:{L,k,W,N,H,coeffByG,m0,exactCoefficientPairs:total,triples:tripleChecks,retainedDeterminants:detChecks,allResidueGroups:rows,horizontalCertifiedSkips:skipped,best,bruteValues,
+  console.log(JSON.stringify({complete:{L,k,W,N,H,coeffByG,m0,exactCoefficientPairs:total,triples:tripleChecks,retainedDeterminants:detChecks,allResidueGroups:rows,horizontalCertifiedSkips:skipped,triangleCertifiedSkips:triangleSkips,best,bruteValues,
     scope:'all b,c in the stated primitive positive sorted domain for boxes with a noncollinear coordinate triple; ties use one exact maximizing translate per residue group'},top,nonDense}));
 }
 
@@ -344,7 +353,7 @@ function mathWindowCubicCosets(k){
 }
 for(const k of [0,-3,-7])mathWindowCubicCosets(k);
 if(process.env.RANK2_MODE==='small'){
-  for(const L of [8,12,16,20])for(const k of [0,-7])complete(L,k,.66,.61);
+  for(const L of [8,12,16])for(const k of [0,-7])complete(L,k,.66,.56);
 } else {
 const result=[];
 const full=process.env.EXPAND_RANK2==='1';
