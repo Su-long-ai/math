@@ -35,7 +35,7 @@ for (const p of bank) {
     assert.equal(d-c,p*label);
     assert.equal(mod(label,m),0);
     assert(Math.abs(label)>M*M);
-    assert.equal(mod(f(m*z)-f(m*x),Math.abs(label)),0);
+    assert.equal(mod(f(m*z)-f(m*x)+c,Math.abs(label)),0);
     if (label%p===0) {++localDeep;continue;}
     if (x===y||z===w) {++localRepeated;continue;}
     ++local;
