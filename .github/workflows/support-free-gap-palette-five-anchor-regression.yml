@@ -1,0 +1,16 @@
+name: True free-gap palette five-anchor regression
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-free-gap-palette-five-anchor-regression.py'
+      - '.github/workflows/support-free-gap-palette-five-anchor-regression.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support-free-gap-palette-five-anchor-regression.py
