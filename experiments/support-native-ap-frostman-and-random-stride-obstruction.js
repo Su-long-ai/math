@@ -353,7 +353,10 @@ for(const [a,b,c,d] of [[1,0,0,0],[1,0,-7,4],[-2,3,5,-4]]) {
  for(const v of [e1,e2])assert(norm(v)*40n>=q0&&norm(v)<=100n*q0);
  const p1=11n,p2=13n,m1=p1*p1,m2=p2*p2,B=m1*m2;
  const id=inv(det,B);
- const H=BigInt(Math.floor(Number(q0)**(97/100)));
+ const dy=(x)=>1n<<BigInt(x.toString(2).length-1);
+ const Hrough=BigInt(Math.floor(Number(q0)**(97/100)));
+ const M0=dy(8n*111n**2n*Hrough**4n);
+ const H=BigInt(Math.floor(Number(Hrough)*(1.35*Number(M0)/Number(8n*111n**2n*Hrough**4n))**.25));
  const r0=near(H*e2[1]-10n*H*e2[0],det), s0=near(10n*H*e1[0]-H*e1[1],det);
  const S0=i=>{const a=1n+p1*i,b=1n+p2*i;return md(a+m1*md((b-a)*inv(m1,m2),m2),B);};
  const baseSeeds=[1n,2n,3n,4n].map(i=>{
@@ -391,7 +394,7 @@ for(const [a,b,c,d] of [[1,0,0,0],[1,0,-7,4],[-2,3,5,-4]]) {
  const all=[...im.flat(),...twin.flat()];
  assert.equal(new Set(all).size,16);assert(all.every(x=>x>0n));
  const ordered=all.slice().sort((a,b)=>a<b?-1:a>b?1:0);
- assert(ordered[15]<2n*ordered[0]);
+ assert(ordered[0]>=M0&&ordered[15]<2n*M0);
  let bits=[],bits2=[];
  function lag(F){return F[0][0]**3n-F[0][1]**3n+F[1][0]**3n-F[3][1]**3n;}
  for(const F of [im,twin]) {
@@ -432,4 +435,81 @@ for(const [a,b,c,d] of [[1,0,0,0],[1,0,-7,4],[-2,3,5,-4]]) {
  }
  console.log('PASS live total ordinary/squared signed defects: '+defects.join(',')+', full coarse p^2 transcripts and two genuine native lag valuations');
  console.log('PASS genuine critical cubic ring twins: q='+q0+', p=11,13, common q rows, equal p^2 tapes, opposite signs='+bits.join('')+'/'+bits2.join('')+', exact t equal='+(lag(im)===lag(twin)));
+
+ // Independent nonradial case. A single large known factor gives an exact Pocklington certificate.
+ const p3=11n,p4=17n,m3=p3*p3,m4=p4*p4,B2=m3*m4,c0=6948n,D0=-2n*c0*c0;
+ assert(c0%3n===0n&&md(D0,B2)===1n);
+ const disc=-7n*D0*D0+2n*D0-7n, known=5n**54n;
+ const gcd=(a,b)=>b===0n?ab(a):gcd(b,a%b);
+ let q2=null, cert=null;
+ for(let s=1n;s<100000n&&!q2;s++){
+  const cand=known*s+1n;
+  if(cand%24n!==5n||pow(disc,(cand-1n)/2n,cand)!==1n)continue;
+  for(const a of [2n,3n,7n,11n,13n]){
+   if(pow(a,cand-1n,cand)===1n&&gcd(pow(a,(cand-1n)/5n,cand)-1n,cand)===1n){
+    assert(known*known>cand);q2=cand;cert=a;break;
+   }
+  }
+ }
+ assert(q2&&cert);
+ const rn=md(disc,q2);
+ let rd=pow(rn,(q2+3n)/8n,q2);
+ if(rd*rd%q2!==rn)rd=rd*pow(2n,(q2-1n)/4n,q2)%q2;
+ assert.equal(rd*rd%q2,rn);
+ const kk=md((rd-(1n+D0))*inv(2n*(1n+D0*D0),q2),q2);
+ assert(md(2n+(1n+D0)*kk+(1n+D0*D0)*kk*kk,q2)===0n);
+ assert(md(1n+kk+kk*kk,q2)!==0n&&pow(2n,(q2-1n)/2n,q2)===q2-1n);
+ let w1=[1n,kk],w2=[0n,q2];
+ for(let iter=0;;iter++){
+  assert(iter<200);
+  if(norm(w2)<norm(w1))[w1,w2]=[w2,w1];
+  const mu=near(dot(w1,w2),norm(w1));
+  if(!mu)break;
+  w2=subtract(w2,w1,mu);
+ }
+ const det2=w1[0]*w2[1]-w1[1]*w2[0];assert.equal(ab(det2),q2);
+ const hi0=BigInt(Math.floor(Number(q2)**.97)), M2=dy(8n*hi0**4n);
+ const hi=BigInt(Math.floor(Number(hi0)*(1.5*Number(M2)/Number(8n*hi0**4n))**.25)), vi=hi/(100n*ab(D0));
+ const rowc=near(hi*w2[1]-vi*w2[0],det2), colc=near(vi*w1[0]-hi*w1[1],det2);
+ const combined=(a,b)=>md(a+m3*md((b-a)*inv(m3,m4),m4),B2);
+ const typical=[1n,2n,3n,4n].map((u,i)=>{
+  const next=(u%4n)+1n, s=i===0||i===3?1n:-1n;
+  const target=p=>next+p*md(s*inv(next*next,p),p);
+  const v=combined(target(p3),target(p4));
+  const r=md(inv(det2,B2)*(u*w2[1]-v*w2[0]),B2),t=md(inv(det2,B2)*(v*w1[0]-u*w1[1]),B2);
+  return [rowc+md(r-rowc,B2),colc+md(t-colc,B2)];
+ });
+ const qDigit=([x,y])=>{assert(md(x-y,q2)===0n);return md((x-y)/q2,q2);};
+ let otherWitness;
+ for(let tries=0;tries<200&&!otherWitness;tries++) {
+  const inputs=typical.map(([r,s])=>{r+=B2*rng();s+=B2*rng();return[r*w1[0]+s*w2[0],r*w1[1]+s*w2[1]];});
+  const A=output(inputs),B_=output(inputs.map(([u,v])=>[u,D0*v]));
+  const rows2=A.map(([x,y])=>{assert(md(x-y,q2)===0n);return md(x,q2);});
+  if(rows2.some(x=>x===0n)||new Set(rows2.map(x=>x*x%q2)).size!==4||A.some(t=>!qDigit(t)))continue;
+  otherWitness={A,B_,rows2};
+ }
+ assert(otherWitness);
+ const {A:AA,B_:BB,rows2}=otherWitness;
+ const all2=[...AA.flat(),...BB.flat()];
+ assert.equal(new Set(all2).size,16);assert(all2.every(x=>M2<=x&&x<2n*M2));
+ for(const F of [AA,BB]) {
+  assert(F.reduce((z,[x,y])=>z+x**3n-y**3n,0n)===0n);
+  assert(md(lag(F),q2)!==0n);
+  for(const p of [p3,p4]) {
+   assert.equal(new Set(F.map(([x])=>md(x,p))).size,4);
+   assert(md(lag(F),p)===0n&&md(lag(F),p*p)!==0n);
+   for(let i=0;i<4;i++){
+    let h=F[i][1]-F[(i+1)%4][0];assert(md(h,p)===0n&&md(h,p*p)!==0n);
+   }
+  }
+ }
+ for(let i=0;i<4;i++){
+  assert(md(BB[i][0],q2)===rows2[i]&&md(BB[i][1],q2)===rows2[i]);
+  const l=qDigit(AA[i]),r=qDigit(BB[i]);
+  assert(l&&r&&r===md(-D0*l,q2));
+  assert(pow(l,(q2-1n)/2n,q2)+pow(r,(q2-1n)/2n,q2)===q2);
+  for(const j of [0,1])assert(md(AA[i][j]-BB[i][j],B2)===0n);
+ }
+ console.log('PASS nonradial physical ring twins: exact Pocklington q='+q2+' witness='+cert+', p=11,17 have same p^2 tapes and four distinct rows, depth1 native lags, all q-digit quadratic bits opposite, common fixed dyadic shell');
+
 }
