@@ -23,6 +23,53 @@ function powers(A,k) {
   }
   return m;
 }
+function testRealShift(A,J,q,a,diffs) {
+  const receiverWeights=new Map(), N=A.reduce((s,z)=>s+z.a*z.a,0n),
+       max=A.reduce((s,z)=>z.a>s?z.a:s,0n), W=new Map();
+  for(const {x,a:z} of A)for(let h=1n;h<=J;h++) {
+    const y=x+h;
+    if((receiverWeights.get(y)||0n)<z)receiverWeights.set(y,z);
+  }
+  const B=[...receiverWeights].map(([x,a])=>({x,a,z:[a,0n]}));
+  assert(BigInt(B.length)<=2n*J);
+  assert(B.reduce((s,z)=>s+z.a*z.a,0n)<=2n*J*max*max&&N>0n);
+  const T=(v,h)=>[v[0],v[1]+2n*h*v[0],v[2]+3n*h*v[1]+3n*h*h*v[0]];
+  let original=0n,permanent=0n,permVectors=0n,activeVectors=0n,hasNonzeroPermanent=false;
+  for(const {v,p} of diffs.values()) {
+    if(mod(dot(a,v),q)!==0n)continue;
+    if(v.every(x=>mod(x,q)===0n)) {
+      permanent+=p;permVectors++;hasNonzeroPermanent||=nz(v);
+      for(let h=1n;h<=J;h++)assert(T(v,h).every(t=>mod(t,q)===0n));
+      continue;
+    }
+    original+=p;activeVectors++;
+    for(let h=1n;h<=J;h++) {
+      const w=T(v,h),k=key(w);
+      assert(w.some(t=>mod(t,q)!==0n));
+      assert.deepEqual(T(w,-h),v);
+      if(!W.has(k)) W.set(k,{w,n:0n,lifts:0});
+      const row=W.get(k); row.n+=p; row.lifts++;
+      assert(row.lifts<=2);
+    }
+  }
+  assert(original>0n&&activeVectors>0n&&permanent>0n);
+  if(q===13n)assert(hasNonzeroPermanent);
+  assert(BigInt(W.size)<=J*activeVectors);
+  const B4=powers(B,4);
+  let target=0n,maxLift=0,sourceReceived=0n;
+  for(const {w,n,lifts} of W.values()) {
+    let r=0n;
+    for(const {v,p} of B4.values())r+=p*(B4.get(key(diff(v,w)))?.p||0n);
+    assert(n<=2n*r);
+    target+=r;sourceReceived+=n;maxLift=Math.max(maxLift,lifts);
+  }
+  assert.equal(sourceReceived,J*original);
+  assert(J*original<=2n*target);
+  console.log(JSON.stringify({actualNoncyclicModularShift:true,q,J,original,permanent,permVectors,
+    hasNonzeroPermanent,receivingSupport:B.length,sourceVectors:activeVectors,
+    receivingVectors:W.size,maxLift,target},(_,x)=>fstr(x)));
+}
+
 function oneTest(name,raw,q,origin,a,expectedRank,expectVertical) {
   q=BigInt(q);origin=BigInt(origin);a=a.map(BigInt);raw=raw.map(BigInt);
   assert(gcd(a[2],q)===1n);
@@ -72,6 +119,7 @@ function oneTest(name,raw,q,origin,a,expectedRank,expectVertical) {
       assert.equal(mod((a[0]*b2-a[1]*b1)*h+a[2]*v[2],q),0n);
     }
   }
+  if(q===13n||q===17n)testRealShift(A,J,q,a,diffs);
   if(q<=101n) {
     // Independent actual Fourier sample on the cyclic group.
     let G=0;
@@ -90,6 +138,7 @@ function oneTest(name,raw,q,origin,a,expectedRank,expectVertical) {
     plane,actualCongruentVectors:congruentVectors,modWeighted,modPositive,e12},(_,x)=>fstr(x)));
 }
 oneTest('prime wrap with holes and rank three',[1,2,4,6,8,10],17,15,[5n,3n,1n],3);
+oneTest('nonzero permanent defect and ordinary raw shifts',[-4,-2,-1,0,1,2,4],13,11,[0n,0n,1n]);
 oneTest('prime power wrap arbitrary complex weights',[1,3,4,5,8,10],64,59,[-13n,11n,9n],3);
 oneTest('rank two nonvertical integer cubic recovered',[-3,-2,-1,0,1,2,3,4],1000000006n,1000000002n,[0n,0n,1n],2);
 oneTest('rank one nonvertical actual scalar lift',[-3,-2,-1,0,1,2,3],100000000006n,998877n,[100000n,0n,1n],1);
