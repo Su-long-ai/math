@@ -67,7 +67,12 @@ assert(tents*BigInt(qgrid)**BigInt(d-1)>=BigInt(size)**BigInt(2*d));
 console.log('PASS digit obstruction: random comparable strides '+w+', true Sidon n='+n+', max complete AP='+longest+', tent grid hits='+active);
 
 // Independent actual cubic score dilation check, never the digit model.
-const ac=[2,4,5,8,13,17,23],f=x=>x**3+x, scores=ac.map(f), n0=BigInt(ac.length);
+const base=[20,2520,2670,5645], ac=base.flatMap(y=>[0,3,7,10].map(h=>y+h));
+const f=x=>x**3, scores=ac.map(f), n0=BigInt(ac.length);
+const word=y=>f(y+10)-f(y+7)-f(y+3)+f(y);
+assert.equal(word(2520),101*word(20));
+assert.equal(word(2670),107*word(20));
+assert.equal(word(5645),2*113*word(20));
 const rootLeg=new Map(),all=new Map();
 for(const x of ac)for(const y of ac){
  const h=f(x)-f(y);
@@ -77,8 +82,8 @@ for(const x of ac)for(const y of ac){
  all.get(h).push([x,y]);
 }
 const C=conv(rootLeg,rootLeg,-1);
-const primes=[101,103,107,109,113,127,131].filter(p=>new Set(scores.map(z=>mod(z,p))).size===ac.length).slice(0,3);
-assert.equal(primes.length,3);
+const primes=[101,107,113];
+assert(primes.every(p=>new Set(scores.map(z=>mod(z,p))).size===ac.length));
 const L0=[...rootLeg.values()].reduce((z,v)=>v>z?v:z,1n);
 for(const p of primes){
  const roots=new Map(ac.map(x=>[mod(f(x),p),x])), read=new Map();
@@ -95,11 +100,13 @@ for(const p of primes){
  for(const [z,v] of read)if(z!==0)counted+=v*(C.get(z/p)||0n);
  assert.equal(energy,C.get(0)**2n+counted);
  assert(counted<=L0*n0**5n);
+ if(p===101||p===107)assert(counted>0n);
 }
 const qq=primes.map(p=>primes.reduce((a,b)=>a*b,1)/p);
 let total=0n;
 const activeBy=Array.from({length:4},()=>0n);
-for(const [a,ca] of C)for(const [b,cb] of C){
+const slots=primes.map(p=>[...C].filter(([z])=>mod(z,p)===0));
+for(const [a,ca] of slots[0])for(const [b,cb] of slots[1]){
  const c=-(a*qq[0]+b*qq[1])/qq[2],cc=C.get(c);
  if(!cc)continue;
  const k0=Number(a!==0)+Number(b!==0)+Number(c!==0);
@@ -110,6 +117,7 @@ for(const [a,ca] of C)for(const [b,cb] of C){
  assert.equal(mod(c,primes[2]),0);
 }
 assert.equal(activeBy[0],C.get(0)**3n);assert.equal(activeBy[1],0n);
+assert(activeBy[2]>0n&&activeBy[3]>0n);
 for(let k0=2;k0<=3;k0++){
  const choose=BigInt(k0===2?3:1);
  assert(activeBy[k0]<=choose*(C.get(0)**BigInt(3-k0))*L0*n0**BigInt(3*k0-1));
