@@ -1,0 +1,14 @@
+name: Native same-lag split CRT rectangle
+on:
+  push:
+    branches:
+      - support/native-split-crt-rich-cell
+    paths:
+      - 'experiments/support_native_split_crt_rich_cell.py'
+      - '.github/workflows/support-native-split-crt-rich-cell.yml'
+jobs:
+  exact-native-rectangle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_native_split_crt_rich_cell.py
