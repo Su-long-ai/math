@@ -3891,3 +3891,49 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(adjAll>1000&&adjDup>100&&apAll>1000&&apDup>100&&sourceAlias>0&&awayShare>0);
   console.log('PASS genuine twelve-slot shifted overlap: '+adjAll+' adjacent actual anchor records ('+adjDup+' raw overlaps; '+sourceAlias+' source/target-only), '+apAll+' proper-step disjoint-AP records ('+apDup+' raw overlaps; '+awayShare+' cross-progression-only; '+proper+' fully private)');
 }
+
+
+// Nonempty hard residue: find actual all-twelve-distinct adjacent and disjoint
+// anchor-shift examples, not padded or coordinate aliases.
+{
+  let foundProper=0;
+  for(const kap of [0,1]){
+    const A=Array.from({length:72},(_,i)=>i+1),F=x=>x**3+kap*x,P=new Map(),byD=new Map();
+    for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){
+      const a=A[i],b=A[j],s=F(a)+F(b);
+      if(!P.has(s))P.set(s,[]);P.get(s).push([a,b]);
+    }
+    const W=[...P.keys()].sort((a,b)=>a-b);
+    const score=rec=>rec.reduce((v,x)=>v+F(x),0);
+    let ex=null;
+    search:for(const s of W)for(const t of W){
+      if(t<=s||!P.has(2*s-t))continue;
+      const d=t-s;
+      if(!byD.has(d))byD.set(d,[]);
+      const B=byD.get(d);
+      for(const p0 of P.get(2*s-t))for(const p1 of P.get(s))for(const p2 of P.get(t)){
+        const U=[p0,p1,p2],UR=U.flat();
+        if(new Set(UR).size!==6)continue;
+        for(const V of B){
+          if(new Set([...UR,...V.flat()]).size!==12)continue;
+          const h=score([...U[1],...V[1]]),r0=score(V[1])-score(U[1]);
+          if(!r0)continue;
+          const xi=[...V[1],...U[1]],hi=[];
+          for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)hi.push(score([xi[i],xi[j]]));
+          const s1=score(U[0]),s2=score(V[0]);
+          if(new Set(hi).size!==6||hi.includes(s1)||hi.includes(s2))continue;
+          assert.equal(score([...U[0],...V[2]]),h);
+          assert.equal(score([...V[0],...U[2]]),h);
+          assert.equal(s2-s1,r0);
+          assert.equal(score(U[2])-score(U[1]),d);
+          assert.equal(score(V[2])-score(V[1]),d);
+          ex={anchor:xi,first:[...U[0],...V[2]],second:[...V[0],...U[2]],H:h,s1,s2,d:r0,apStep:d};
+          break search;
+        }
+        if(B.length<64)B.push(U);
+      }
+    }
+    if(ex){foundProper++;console.log('PASS real all-private disjoint shifted exemplar κ='+kap+': '+JSON.stringify(ex));}
+  }
+  assert(foundProper>0);
+}
