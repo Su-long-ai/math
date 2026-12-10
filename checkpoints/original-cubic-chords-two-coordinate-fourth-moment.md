@@ -49,3 +49,25 @@ For the remaining \(x\), \(E\) is irreducible of degree three over \(\mathbb Q\)
 The polynomial \(P(Z,0)\) is nonzero of degree at most two (the line \(W=0\) is excluded), so it is coprime to \(E(Z)\). Multiplying a rational Bézout identity to an integer identity supplies a nonzero constant \(R\) of polynomial height, one may take an appropriate resultant. At every actual solution \(k\mid P(j,0)\) and \(k\mid E(j)\), whence \(k\mid R\). There are \(L\) signed choices of \(k\), and \(P(Z,k)\) is not identically zero because there is no horizontal component. Thus \(j\) and all remaining true endpoints cost only \(L\). The same proof works at higher bounded degree whenever a polynomial-height defining equation with **no horizontal component** and \(\gcd(P(Z,0),E(Z))=1\) is available. A genuinely horizontal line fixed *after* exposing a root in the other chord is not covered by this argument: the specialization in the last step vanishes. An arbitrary cubic cut may also contain \(E\) on its \(W=0\) boundary. Neither failure is an upper bound on the unrestricted residual.
 
 This applies at any physical height. For the original nonmonic polynomial, do the fixed affine lattice change first. Alternatively rational roots have bounded denominators dividing its leading coefficient, so their uniform chord-price statement follows after clearing one of these finitely many denominators in a fixed integral cubic.
+
+## A genuinely summed exceptional family for pure cubes: arbitrary rational cube classes
+
+Suppose now \(f(x)=x^3\), and keep the same actual split and nonzero \(u\). After exposing the left four roots, prescribe any \(J_0\) multiplicative cube classes in \(\mathbb Q^\times/(\mathbb Q^\times)^3\). The total number of unrestricted original eight-root records with
+\[
+                    m=x^3-u
+\]
+zero or in one of these classes, where \(x\) is the specified first right root, is \(O(Ln^5(1+J_0))\). This is uniform in the classes; they may be selected separately for each physical left tuple. In particular the entire levels “a cube” and “twice a cube” for the remaining signed three-cube equation are both paid, not just the raw permutations or lines on those surfaces.
+
+Indeed a nonempty class of nonzero integers in this polynomial-height interval has a unique positive cube-free integer representative \(b\ll M^3\) (the sign is absorbed into a rational cube). Every integer in the class has the form \(b y^3\) with \(y\in\mathbb Z\), since a reduced denominator cubed cannot divide cube-free \(b\). We need all integral solutions of
+\[
+                       x^3-b y^3=u\ne0 .
+\]
+For \(b=1\) the ordinary difference-of-cubes divisor bound gives \(L\). For \(b>1\), \(W^3-b\) is irreducible and the equation is
+\(\operatorname{Norm}_{\mathbb Q(\sqrt[3]b)/\mathbb Q}(x-y\sqrt[3]b)=u\).
+The associated principal ideal divides \((u)\). A rational prime has at most three primes above it and ramification indices at most three, so there are at most \(\prod_{\ell^a\parallel u}(3a+1)^3=L\) possible ideals, uniformly in \(b\). In each principal ideal the generators in question differ by algebraic units; the heights of all their conjugates and their inverses are polynomial, using \(|u|\ge1\). The logarithmic embedding vectors therefore lie in a box of diameter \(O(\log M)\), and their mutual distances modulo torsion are bounded below uniformly in fields of degree at most three: by Northcott there is a positive minimum nonzero height of non-torsion algebraic units of bounded degree. Torsion is itself uniformly bounded in bounded degree. Ordinary packing now gives only \(L\) eligible elements of the ideal. The pair \((x,y)\) is recovered uniquely from the element. All height constants here are uniform because the representative of any class actually hit satisfied \(b\ll M^3\). For \(m=0\) at most one \(x\) occurs. Finally each such \(x\) and left tuple support at most \(Ln\) actual three-root completions, by fixing its true mate and using the remaining binary cubic score divisor bound. This proves the assertion.
+
+Why remove these classes rather than presume a uniform small representation bound? The elementary identity
+\[
+                  (1+6t^3)^3+(1-6t^3)^3+(-6t^2)^3=2
+\]
+already furnishes polynomially many signed representations of a **fixed noncube** at growing height (and rescaling gives twice cubes). The calculation above pays that whole class in the original summed problem without assuming anything about its individual representation counts. A different treatment is still needed when the three-cube right sides range over many other classes. The argument for \(x^3-b y^3=u\) is homogeneous and is not asserted for \(x^3+\kappa x-b y^3=u\). For the literature distinction between generic heuristics, special parameterizations and actual estimates, see [Browning–Wilsch, §§1,5–6](https://link.springer.com/article/10.1007/s00029-025-01074-1).
