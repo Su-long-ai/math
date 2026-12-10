@@ -146,3 +146,55 @@ for(const p0 of [3,101,107]){
  assert(totalAbs<=first*square(rwa));
 }
 console.log('PASS full complex-sign weight dilation majorant: actual p=3 folded and p=101,107 score-isolated');
+
+
+// Actual ordinary raw energy transferred to the same cubic score support.
+for(const [a,b,c,d] of [[1,0,0,0],[1,0,-7,4],[-2,3,5,-4]]) {
+ const roots=[-7,-4,-2,-1,0,2,3,5,6,7];
+ const fs=x=>a*x**3+b*x**2+c*x+d;
+ const S=new Map();
+ for(const x of roots)add(S,fs(x),1n); // Keep score multiplicity.
+ const dif=conv(S,S,-1), W=conv(dif,dif), Wplus=conv(W,S);
+ const raw=new Map(roots.map(x=>[x,1n])), rawDif=conv(raw,raw,-1);
+ const ht=new Map(); let countNZ=0n, countZero=0n, localSq=0n;
+ const includes=new Set(roots);
+ for(const [h,bh] of rawDif){
+  if(!h)continue;
+  const rows=roots.filter(x=>includes.has(x+h));
+  assert.equal(BigInt(rows.length),bh);
+  const vals=new Map();
+  const u=3*a,v=3*a*h+2*b,w=a*h*h+b*h+c;
+  for(const x of rows)for(const y of rows) {
+   const z=fs(x+h)-fs(x)+fs(y+h)-fs(y);
+   assert.equal(z%h===0,true);
+   assert.equal((2*u*x+v)**2+(2*u*y+v)**2,4*u*z/h+2*v*v-8*u*w);
+   assert(W.has(z));
+   add(vals,z,1n);
+   add(ht,z,1n);
+   if(z)countNZ++;else countZero++;
+  }
+  localSq+=bh*bh;
+  const reps=new Map();
+  for(const s of S.keys())reps.set(mod(s,Math.abs(h)),s);
+  const disjoint=new Set();
+  for(const s of reps.values())for(const z of vals.keys()){
+   assert(Wplus.has(s+z)); disjoint.add(s+z);
+  }
+  assert.equal(disjoint.size,reps.size*vals.size);
+ }
+ assert.equal(countNZ+countZero,localSq);
+ assert.equal(localSq+BigInt(roots.length)**2n,square(rawDif));
+ const largest=max=>[...max.values()].reduce((t,x)=>x>t?x:t,0n);
+ function foldRaw(coeff) {
+  let M=new Map([[0,1n]]);
+  for(const k of coeff)M=conv(M,new Map(roots.map(x=>[k*x,1n])));
+  return M;
+ }
+ const m3=largest(foldRaw([2,-3,5])),m4=largest(foldRaw([2,-3,5,-2]));
+ assert(m3*m3<=BigInt(roots.length)*square(rawDif));
+ assert(m4<=square(rawDif));
+ const actualFour=foldRaw([1,1,-1,-1]);
+ assert.equal(actualFour.get(0),square(rawDif));
+ if(a===1&&c===-7){ assert.equal(fs(-2),fs(-1));assert(countZero>0n); }
+ console.log('PASS physical cubic raw shifts and affine slot counts: cubic='+[a,b,c,d]+', Eraw='+square(rawDif)+', score four-support='+W.size+', true zero rows='+countZero);
+}
