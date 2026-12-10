@@ -425,6 +425,61 @@ def shared_plane_nonpure():
         rows.append(got)
     print('SHARED NONPURE TWO ACTIVE CONIC',rows,flush=True)
 
+
+def shared_plane_positive_kappa():
+    from math import gcd,isqrt
+    rows=[]
+    for q in (5,11,17):
+        e1,e2=2*q+1,-3*q-1
+        E3=e1**3+e2**3
+        ac=q**3-4*E3
+        got=None
+        for s in range(40*q+1,120*q+160):
+            if gcd(s,q)!=1: continue
+            t=s-q
+            for b in range(2*s,2*s+q*q+40):
+                for c in range(3*q+10,3*q+40):
+                    if (b**3+c**3)%q==0: continue
+                    nn=3*q*q*(e1*b*b+e2*c*c)+3*q*(e1*e1*b+e2*e2*c)*s+E3*s*s
+                    if nn%q**3: continue
+                    Knum=ac*(2*s-q)+12*q*(e1*e1*b+e2*e2*c)+12*s*E3
+                    if Knum%(3*q*q): continue
+                    KK=Knum//(3*q*q)
+                    if KK<=0: continue
+                    for dd in range(1,isqrt(KK)+1):
+                        if KK%dd: continue
+                        ee=KK//dd
+                        if (ee-dd)%2: continue
+                        j,jj=(ee-dd)//2,(ee+dd)//2
+                        if j%2!=s%2 or jj%2!=t%2 or j>=s or jj>=t: continue
+                        X=((s+j)//2,(s-j)//2,b,c)
+                        Y=((t+jj)//2,(t-jj)//2,b+e1,c+e2)
+                        if min(X+Y)<=0 or len(set(X+Y))!=8: continue
+                        k0=nn//q**3-(s*s+3*j*j)//4
+                        if k0%2 or k0<=0: continue
+                        k=k0//2
+                        C=(Fraction(b)+Fraction(e1*s,q),Fraction(c)+Fraction(e2*s,q))
+                        H=sum(cf(z,k) for z in X)
+                        assert H>0 and H==sum(cf(z,k) for z in Y)==sum(cf(z,k) for z in C)
+                        assert C[0].denominator==C[1].denominator==q
+                        assert (Fraction(X[2])-C[0])/s==(Fraction(Y[2])-C[0])/t
+                        assert (Fraction(X[3])-C[1])/s==(Fraction(Y[3])-C[1])/t
+                        D1=(3*b*b+k)*e1+(3*c*c+k)*e2
+                        D2=3*(b*e1**2+c*e2**2)
+                        assert E3%q==0 and D2%q and (3*(b**3+c**3))%q
+                        assert ((E3//q)*s*s+D2*s+D1*q)%q**2==0
+                        assert sum((((E3//q)*S*S+D2*S+D1*q)%q**2==0) for S in range(1,q*q) if S%q)==1
+                        assert j and jj and ac>0
+                        got=dict(q=q,kappa=k,H=H,listings=(X,Y),centre=tuple(map(str,C)),
+                                 q_squares=q*q,S_mod_q_square=s%(q*q),residual_type="ellipse")
+                        break
+                    if got: break
+                if got: break
+            if got: break
+        assert got, q
+        rows.append(got)
+    print('SHARED MONOTONE-POSITIVE NONPURE TWO ACTIVE CONIC',rows,flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -443,3 +498,4 @@ if __name__=='__main__':
     nonparabolic_presentations(25000)
     repeated_readout_resonance()
     shared_plane_nonpure()
+    shared_plane_positive_kappa()
