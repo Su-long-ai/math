@@ -80,3 +80,28 @@ Over the real numbers a genuine affine plane cannot lie in the nonzero fixed-\(C
 Hence each supplied **actual** plane carries \(O_f(n)\) private rows at fixed \(C\) (a nonzero polynomial of degree at most three on the two free raw slots in a plane coordinate chart, and each free raw slot has at most \(n\) true values). A union of \(J\) such planes carries \(O_f(nJ)\), and a bounded-weight marked signed matrix whose two endpoints are restricted to those rows has \(S^\ell\) at most \(\mathcal L nJ\) for \(\ell\ge2\) by the Hilbert–Schmidt bound. Thus a fully plane-carried signed signal with \(J\ll M/(\mathcal L n\sqrt K)\) by a power is excluded. Conversely, neither \(\sum_i t_i=0\) nor the original first-active digit at each edge places the corresponding raw rows in such planes. If a separate same-\(C\) carrier furnishes two independent raw affine forecasts for an intermediate row **modulo one actual incident prime**, §2 makes its physical completion bounded, regardless of bad rectangle multipliers or approximants; (2) does the same for the specified two signed moments. A forecast in the scalar score \(G\) or one raw equality at each of different primes is not that input. The present note does not derive the requisite forecasts from the original circulation, does not identify the same physical measure with a uniformly sampled multiplier, and does not give the unrestricted signed upper.
 
 The [immutable exact regression](https://github.com/Su-long-ai/math/blob/8c78510194460db7c8945b9720b34c0e02ef60a4/experiments/support_same_c_signed_moment_and_affine_plane.js) checks 96,048 actual signed raw-moment tuples, the zero-\(L\) and degenerate norm tests, and 46,149 finite-field affine graphs across pure and nonpure cases. Its split-prime \(p=13\) example \((x,y,u,v)=(1,2,4,7)\) has \(G=6,R=7\) modulo 13; \(uy-vx\) is nonzero but its cubic-root-of-unity quadratic test is \(169\), and the signed raw coordinates are private. Thus keeping only the two rational determinant menus would omit a genuine native split alias.
+
+
+## 4. A genuinely unconditional raw translation bound in an already native bin
+
+There is a stronger difference estimate without supplying any affine-plane labels. Stay on the same raw-clean old \(p\), fixed exact \(C\), and fixed upper score \(G\bmod p\), with both chord curves smooth as in §2. For any **nonzero** raw translation \(\delta=(\delta_x,\delta_y,\delta_u,\delta_v)\in\mathbb F_p^4\), there are at most \(\mathcal L\) ordered actual pairs \(E,E'\) in this bin with \(E'-E=\delta\) in the four raw coordinates. Here one only needs the singular-score peel, not the pure affine-plane peel.
+
+Indeed for the upper chord the two members satisfy its degree-three smooth equation of score \(G\), and subtraction gives
+\[
+ f(x+\delta_x)-f(x)-f(y+\delta_y)+f(y)=0\bmod p .
+\]
+Its degree-two part is \(3\delta_x x^2-3\delta_y y^2\), genuinely nonzero if the upper part of \(\delta\) is nonzero; hence there are at most six modular starting pairs by irreducibility and Bézout. The lower chord gives the identical statement when its translation is nonzero. If both translations are nonzero there are at most 36 modular starting rows, each reading at most one actual pair by raw injection. If one is zero, the other has at most six physical starting chords, so knows its **exact ordinary** score. The already equal exact \(C\) then pins the exact score of the untranslated chord, with at most \(\mathcal L\) physical lifts; this last step really needs exact \(C\), not \(C\bmod p\). The entire zero translation off the diagonal is impossible by actual root injection.
+
+Consequently for arbitrary complex vertex weights \(w_E\) on this actual bin,
+\[
+ \mathbb E_{\xi\in\mathbb F_p^4}
+   \left|\sum_E w_E e_p(\xi\cdot E)\right|^4
+ \ \ll\mathcal L\Big(\sum_E|w_E|^2\Big)^2 .
+\]
+This follows by grouping ordered terms into raw translations; use Cauchy in each bounded nonzero fibre and the displayed usual diagonal for zero. It still holds if one includes the actual first-active unary phase in \(w_E\) on a compatible single-bin valuation class. More generally any static coupled edge weights \(W_{E,F}\), **including** the actual old sign, first-active phase and original exact-lag shell, satisfy
+\[
+ \mathbb E_\xi
+   \left|\sum_{E\ne F} W_{E,F} e_p(\xi\cdot(E-F))\right|^2
+ \ \ll\mathcal L\sum_{E\ne F}|W_{E,F}|^2 .
+\]
+This last identity is a raw-difference Haar upper on exactly the retained physical pairs, valid even with late masks fixed before the Haar average. It is not an upper at \(\xi=0\), and is not the Haar average of the old scalar \(t/p^e\). Many different raw translation values can still have one scalar first-active digit; the missing step is to price that coarsening on the genuine stock.
