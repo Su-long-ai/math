@@ -101,6 +101,56 @@ test(17,3,false);
 test(17,3,true);
 test(23,7,false);
 test(23,7,true);
+function testWholeGauge(p,a) {
+  const chords=[], freq=new Map(), unary=new Map(), bins=new Map(), cCounts=new Map();
+  for (const x of roots) for (const y of roots) {
+    const d=f(x)-f(y), j=mod(x-y,p);
+    chords.push({x,y,d,j});
+    freq.set(d,(freq.get(d)||0)+1);
+    const key=[mod(d,p),j].join(',');
+    unary.set(key,(unary.get(key)||0)+1);
+  }
+  const maxR=Math.max(...[...freq].filter(([d])=>d!==0).map(([,n])=>n));
+  for (const U of chords) for (const R of chords) if (R.d!==0) {
+    const C=U.d-R.d, u=mod(U.d,p), j=U.j;
+    const key=[C,u].join(',');
+    if (!bins.has(key)) bins.set(key,[]);
+    const gauge=e((U.x*R.y+U.y*R.x)/137), other=e((U.y*R.y-U.x*R.x)/101);
+    bins.get(key).push({U,j,gauge,other});
+    const tag=[C,u,j].join(',');
+    cCounts.set(tag,(cCounts.get(tag)||0)+1);
+    assert(cCounts.get(tag)<=maxR*unary.get([u,j].join(',')));
+  }
+  const countEnergy=[...cCounts.values()].reduce((s,n)=>s+n*n,0);
+  assert(countEnergy<=maxR*roots.length**2*[...unary.values()].reduce((s,n)=>s+n*n,0));
+  let direct=Z, grouped=Z, rows=0, opt=0;
+  const theta=2/113;
+  for (const lane of bins.values()) {
+    const A=new Map(),B=new Map();
+    for(const E of lane) {
+      put(A,E.j,mul(E.gauge,e(theta*E.U.d)));
+      put(B,E.j,mul(E.other,e(theta*E.U.d)));
+    }
+    let row=Z;
+    for(const [j,x] of A) for(const [k,y] of B)
+      row=add(row,mul(mul(x,conj(y)),e(a*mod(j*k,p)/p)));
+    assert(abs2(row)<=p*norm2(A)*norm2(B)+1e-7);
+    grouped=add(grouped,row);
+    opt+=Math.sqrt(p*norm2(A)*norm2(B));
+    for(const E of lane) for(const F of lane) {
+      const t=E.U.d-F.U.d;
+      assert.equal(mod(t,p),0);
+      ++rows;
+      direct=add(direct,mul(mul(E.gauge,conj(F.other)),e(theta*t+a*mod(E.j*F.j,p)/p)));
+    }
+  }
+  eq(direct,grouped);
+  assert(Math.sqrt(abs2(direct))<=opt+1e-7);
+  console.log(JSON.stringify({arbitrarySourceQuartetGauge:'PASS',p,rows,bins:bins.size,
+    countEnergy,direct}));
+}
+testWholeGauge(17,3);
+testWholeGauge(23,7);
 const p=17,g=3,log=new Map();
 for (let t=1,i=0;i<p-1;i++,t=mod(t*g,p)) log.set(t,i);
 assert.equal(log.size,p-1);
