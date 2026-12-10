@@ -43,7 +43,7 @@ for(let u=1007;u<1300;u+=2){
 }
 assert(param);
 const {u,A,B,C,b0,m1,m2,d1,d2,q,M,t0,t1}=param;
-const b=m**4n*b0, bp=-m**4n*C,t=m**12n*t0,tp=m**12n*t1,c=tp-t;
+const b=m**4n*b0, bp=-(m**4n)*C,t=m**12n*t0,tp=m**12n*t1,c=tp-t;
 const f=x=>x**3n;
 assert(t!==0n&&tp!==0n&&c!==0n&&gcd(q,c)===1n&&gcd(m1,m2)===1n);
 assert.equal(t%d1,0n);assert.equal(tp%d2,0n);
