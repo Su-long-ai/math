@@ -6,6 +6,7 @@ on:
       - .github/workflows/literal-true-cubic-positive-dyad-walk.yml
       - experiments/check_true_cubic_positive_dyad_walk.js
       - experiments/check_fixed_rank_gap_prime_power_fibre_sieve.js
+      - experiments/check_private_native_vector_projection_and_haar.js
 permissions:
   contents: read
 jobs:
@@ -18,3 +19,4 @@ jobs:
           persist-credentials: false
       - run: node experiments/check_true_cubic_positive_dyad_walk.js
       - run: node experiments/check_fixed_rank_gap_prime_power_fibre_sieve.js
+      - run: node experiments/check_private_native_vector_projection_and_haar.js
