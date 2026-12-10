@@ -118,3 +118,26 @@ In particular, even when the original lag has **exact valuation one**, a propose
 Its contribution is power-small on the same original first signed budget for \(W\le n^{\delta-\epsilon}\) and fixed \(\beta<\delta\), uniformly in the prime-dependent choices of both \(u_p,k_p\). The same is true for predictions of the first two active digits using a \(p^3\) step, or at arbitrary higher actual valuation. A common or prime-dependent extra \(b\)-th-power stride is allowed as above. This does **not** price an entire predicted low digit when its unrestricted high lifts range over too many packets, nor a late, different forecast for each individual underlying row when not divided into a priced menu. The remaining general adaptive upper is precisely of that harder kind.
 
 [Independent higher-power norm/count audit](https://github.com/Su-long-ai/math/blob/6a90c73d5c4caeee8c5944e878f079f44383d63a/notes/support-higher-prime-power-raw-pair-norm-and-critical-restoration.md); [actual signed-cube and orbital Parseval GitHub regression](https://github.com/Su-long-ai/math/actions/runs/48544549103), support revision **3d5931216f9f7f48b302647b66ed2260e2a04b7f**. The latter tests 192 signed cubic roots, mixed and equal real prime marks, and both the orbit average and deep-vs-first frequency split on an independently enumerated finite cyclic group. Its explicit nonpure example rejects treating a nonpure cubic as a permutation at an inert prime; the general proof uses simple-root Hensel transfer instead.
+
+## Stronger unshifted all-depth upper by a genuine integer fourth-norm sieve
+
+For \(b\ge2\), let \({\cal H}\) be any collection of nonzero physical integer labels of the form \(t=k p^b\) at bank primes. Suppose their *pooled vocabulary of signed quotients* \(k\) has cardinality \(A\). As before every nonzero physical label has at most \(L\) bank prime names. For \(\Delta\ne0\) the number of ordered pairs of marked labels with difference \(\Delta\) is at most \(LA^2\), by the same integer norm argument for each specific \(k,l\). This applies to genuine members of the vocabulary and does not require filling a quotient interval. Grouping the fourth moment by \(\Delta\), applying Cauchy only to the nonzero differences and handling the zero difference by bounded mark multiplicity, gives
+\[
+              \Big\|\sum_{t} b_t e(t\theta)\Big\|_4
+                   \le L A^{1/2}\Big(\sum_t|b_t|^2\Big)^{1/2}
+\]
+for arbitrary complex coefficients on the marked names. In particular take the original band readings on these names and apply Hölder on the original \(\Omega\) to their common Fourier inner product. If \(D=\sum_{p,t\in{\cal H}_p}|c_t|^2\), then \(\mu D\le L\mu^{3/4}A^{1/2}\sqrt{D}\), i.e.
+\[
+                 \boxed{\qquad \mu D\le L\, A\sqrt\mu.\qquad}            \tag{7}
+\]
+This is an actual upper for *all* original readings on such a marked population, with arbitrary signs, independent of any calibration. The trivial upper \(\mu D\le L\mu PA\) is available too; (7) is the stronger comparison in the lower-amplitude corner \(\mu P^2\gg1\). It improves the previous full-depth thresholds even at the worst dominant-band amplitude. It is **not** interchangeable with the arbitrary different shifted windows of (6), whose centers could destroy the pooled nonzero-difference codegree.
+
+With the common true magnitude bound \(|t|\le Z\) one may take \(A\le 2Z/P^b\) up to fixed factors, so removing every \(p^b\)-divisible lag is affordable in the original first Gram whenever \(Z/P^b\ll\mu^{-1/2}\) by a fixed power. A zero quotient is excluded, as the exact zero Gram term was already dealt with. At \(M\le n^{2+o(1)}\), \(Z\ll n^{6+o(1)}\), \(\mu\ll n^{-1-\delta+o(1)}\), and \(P=n^{1+\beta}\) with \(\beta\) close below \(\delta\), the sufficient condition is \((b+1/2)(1+\delta)>6\). Thus the stronger critical-shell full-depth thresholds are
+\[
+ \begin{array}{c|ccc} \text{exclude all }e\ge b & b=3&b=4&b=5\\\hline
+       \delta\text{ strictly greater than}&5/7&1/3&1/11 .
+ \end{array}
+\]
+This improves \(3/4,2/5,1/6\), respectively. It discards the deep contribution by (4) *before* selecting adaptive modes, not by unsigned deletion from an already small post-mode signal.
+
+[Independent proof and primary-source comparison](https://github.com/Su-long-ai/math/blob/7f8b595a29fcc3f1e36874133c6c0124ca730aef/notes/support-native-deep-lag-lambda4.md), [GitHub regression on the actual signed Fourier coefficients and 2,366 labelled proper cubic lag occurrences](https://github.com/Su-long-ai/math/actions/runs/48547984653). [Independent short-window Cauchy and Weyl comparisons](https://github.com/Su-long-ai/math/blob/2bb33359d8728c089e5940cacd0f8c135b711d6e/notes/support-original-local-fejer-cauchy-weyl-prime-depth.md) further price explicit short-lag subbranches using full-interval Weyl estimates only after a nonnegative upper replacement, not on an arbitrary sparse root sum.
