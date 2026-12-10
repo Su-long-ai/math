@@ -19,6 +19,7 @@ on:
       - experiments/support_native_pivot_adaptive_residue_operator.js
       - experiments/support_adjacent_native_one_exact_lag.js
       - experiments/support_native_four_anchor_shifted_binary_corr.js
+      - experiments/support_common_angle_top_band_gram.js
   workflow_dispatch:
 
 permissions:
@@ -58,3 +59,5 @@ jobs:
         run: node experiments/support_adjacent_native_one_exact_lag.js
       - name: Cross-four-anchor exact shifts and four physical octets on a two-binary rectangle
         run: node experiments/support_native_four_anchor_shifted_binary_corr.js
+      - name: Conditioned scalar high-band common-angle Gram on actual cube rows
+        run: node experiments/support_common_angle_top_band_gram.js
