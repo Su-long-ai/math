@@ -47,6 +47,17 @@ In the pure case use four points, the third divided difference, and \(p^{\lceil 
 \]
 The rest of the obstruction is not simply a very large score content in a short raw interval.
 
+
+In fact the residue description, not merely its root count, improves (4). All true roots \(A\) lie in \(O_L(1)\) classes of **one common actual modulus** \(q_*\gg_f g^{1/\rho}\), where \(\rho=2\) for nonpure and \(3\) in the general bound; for the nonmonic affine transform, difference counts in the depressed alphabet equal those in the original raw alphabet. Therefore their true \(A-A\) fits in at most \(O_L(1)\) classes of this very modulus, with true span \(O_f(H)\). Hence
+\[
+              |A-A|\ll L(1+H/g^{1/\rho}).
+\]
+Using the projected-Hua bound with the actual difference set rather than its plain diameter gives \(m^4\ll L W(1+H/g^{1/\rho})\). In the surviving excess window this improves (4) to
+\[
+                       \boxed{\gamma\le \rho(1+h-4s)+o(1).}        \tag{5}
+\]
+The improvement over the count-only inequality is \(\rho(3s-1)>0\). At the shortest allowable Hua span \(h=4s-1+o(1)\), the common physical score stride must be subpower, even in the nonpure highly ramified branches. For the sharpness of just the common-root modulus exponents, \(X^3\equiv0\bmod p^{3e}\) has the actual grid \(p^e\mid X\), and \((1+p^e t)^3-3(1+p^e t)\equiv-2\bmod p^{2e}\) has the actual grid \(X\equiv1\bmod p^e\). These grids themselves have small raw differences and do not give a rank-two cubic eighth excess.
+
 ## Exact maximization over translations of a fixed integer coefficient pair
 
 After a reflection/swap for square boxes assume positive primitive \(b',c'\), \(b'\le c'\), original \(b=gb',c=gc'\), and \(c'>U\). For each residue \(r\) of the actual scores mod \(g\), write \(F_x=(f(x)-r)/g\) on that genuine group. For fixed primitive \(b',c'\) each \(x\) gives integer digits
