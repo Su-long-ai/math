@@ -3561,7 +3561,9 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   let grids=0,zeroMixed=0,parityLoss=0,privateTotal=0,strictTotal=0,primesOver=0;
   let exactNorms=0,finiteInverse=0,zeroInverse=0,reverse=0;
   const mini=[];
-  for(const kap of [0,1,-7,13]){
+  // At center=9, kappa=-264 the two symmetric pivot shifts agree
+  // up to sign while all eight raw roots and the four lags stay live.
+  for(const kap of [0,1,-7,13,-264]){
     const F=x=>x**3+kap*x;
     for(let center=9;center<=25;center++){
       const A=[center-1,center+1,center-8,center+8];
@@ -3657,7 +3659,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     assert((pairs.get(z.h)||[]).some(([a,b])=>a===z.y[1]&&b===z.y[0]));
     reverse++;
   }
-  assert(grids>1000&&exactNorms===2*grids&&parityLoss>200&&privateTotal>1000&&primesOver>1000);
+  assert(grids>1000&&exactNorms===2*grids&&parityLoss>200&&privateTotal>1000&&primesOver>1000&&zeroMixed>0);
   assert(finiteInverse>0&&zeroInverse===finiteInverse&&reverse===finiteInverse);
   console.log('PASS real native 2x2 lag grid supports: '+grids+' proper eight-root grids, '+exactNorms+' Pell columns, '+parityLoss+' parity-product losses, '+primesOver+' raw-overheight unions, '+privateTotal+' genuine four-anchor private primes, '+strictTotal+' additionally stripped private cases, '+zeroMixed+' zero-diagonal shift checks and '+finiteInverse+' exhaustive two-head plus '+zeroInverse+' exhaustive zero-head physical inverses');
 }
