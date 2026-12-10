@@ -215,7 +215,7 @@ def polycase(coeff,m,pairs):
             else: integer_nonzero+=1
             tests+=1
     # Retain a single solid label with singleton leaves to exercise a truly thin completion.
-    assert all(len({z%m for xy in pairs for z in xy})==8 for _ in range(1))
+    assert len({z%m for xy in pairs for z in xy})==8
     return dict(P=P,tests=tests,R_zero=bad,R_nonzero=integer_nonzero,records=records,
                 actual_extra_resultant=secondary(P,actual,0,1,h[1]))
 
@@ -229,7 +229,57 @@ def exceptional():
     assert sum(evalf(C,y+1)-evalf(C,y) for _,y in pairs)==0
     return pairs
 
+
+def hand_certificates():
+    # Checked direct by D1=-9, D3=12483 and all eight residues different.
+    coeff=(1,0,1387,0); m=13
+    pairs=((42,41),(45,44),(35,34),(1,13))
+    value=lambda k:sum(x**k-y**k for x,y in pairs)
+    assert value(1)==-9 and value(3)==12483 and value(3)+1387*value(1)==0
+    assert len({u%m for pair in pairs for u in pair})==8
+    E={z for p in pairs for z in p}
+    lanes,_=counts(coeff,sorted(E|{z+m for z in E}),m,pairs)
+    mob=0
+    for i,bits in PATTERNS:
+        sl=pattern_slots(i,bits)
+        for anchors in product(*(lanes[j][s] for j,s in sl)):
+            xy=dict(zip(sl,anchors))
+            x,y=xy[i,0],xy[i,1]
+            assert gcd(x*y-1,m)==1
+            u=Fraction(y+x*y-x,x*y-1)
+            assert (u.numerator-u.denominator)%m==0
+            assert gcd((1-u*(u-1)).numerator,m)==1
+            delta=0
+            for j in range(4):
+                if j==i:
+                    X,Y=x,y
+                elif (j,1) in xy:
+                    Y=xy[j,1]
+                    assert gcd(((u-1)*Y+1).numerator,m)==1
+                    X=(Y+u)/((u-1)*Y+1)
+                else:
+                    X=xy[j,0]
+                    assert gcd((X*(u-1)-1).numerator,m)==1
+                    Y=(u-X)/(X*(u-1)-1)
+                delta+=evalf(coeff,X)-evalf(coeff,Y)
+            assert gcd(delta.denominator,m)==1 and delta.numerator%m==0
+            mob+=1
+    assert (54-41)%m==0 and 54!=41   # a genuine extra root in an anchored leaf
+    print('HAND PRIME',dict(octet=pairs,mobius_anchors=mob,nonlinear=polycase(coeff,m,pairs)),flush=True)
+
+    coeff=(1,0,4562,0); m=10
+    comp=((12,10),(18,14),(17,11),(93,95))
+    value=lambda k:sum(x**k-y**k for x,y in comp)
+    assert value(1)==10 and value(3)==-45620 and value(3)+4562*value(1)==0
+    assert len({u%m for pair in comp for u in pair})==8
+    E={z for p in comp for z in p}
+    lanes,_=counts(coeff,sorted(E|{z+m for z in E}),m,comp)
+    total=linear_check(coeff,m,(2,4,6,8),1,comp,lanes)
+    print('HAND COMPOSITE',dict(octet=comp,anchors=total,
+              nonlinear=polycase(coeff,m,comp)),flush=True)
+
 def main():
+    hand_certificates()
     cases=[
         ((1,0,0,0),13,(1,1,1,1),1,True,9,121),
         ((1,0,-7,0),17,(1,1,1,1),2,True,9,121),
