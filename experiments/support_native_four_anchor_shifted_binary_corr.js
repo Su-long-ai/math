@@ -77,7 +77,9 @@ function realRectangle(N){
            assert.equal(sum([...U,e.b].map(f)),sum([...col.S,...e.P].map(f)));
          }
        }
-       return {N,U,C,c,d,old,col,distinctRawInUnion:new Set([...U,p.b,q.b,...old.S,...old.p.P,...old.q.P,...S,...p.P,...q.P]).size};
+       const distinctRawInUnion=new Set([...U,p.b,q.b,...old.S,...old.p.P,...old.q.P,...S,...p.P,...q.P]).size;
+       if(distinctRawInUnion!==17)continue;
+       return {N,U,C,c,d,old,col,distinctRawInUnion};
      }
      wedges.get(k).push(col);
    }
@@ -88,4 +90,55 @@ function realRectangle(N){
 let rect;
 for(const N of [32,48,64,84]){rect=realRectangle(N);if(rect)break;}
 assert(rect,'missing genuine physical shifted rectangle');
-console.log(JSON.stringify({driftChecks,rect}));
+
+function realSixGrid(){
+ const X=Array.from({length:48},(_,i)=>i+1), pairs=new Map();
+ for(const x of X)for(const y of X)if(x<y){
+   const q=f(x)+f(y);
+   if(!pairs.has(q))pairs.set(q,[]);
+   pairs.get(q).push([x,y]);
+ }
+ const seed=[4,8,11,15], firstNeg=[5,6], secondNeg=[13,14];
+ const sc=pairScore(firstNeg),H=sum(seed.map(f)), base=pairScore(seed.slice(0,2))-sc;
+ assert.equal(H-sc,pairScore(secondNeg));assert.equal(base,235);
+ const cuts=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]], mods=[47,527,1549,751,197,97];
+ const lags=positive=>cuts.map(([i,j])=>f(positive[i])+f(positive[j])-(pairScore(positive.slice(0,2))-base));
+ const L0=lags(seed);L0.forEach((v,i)=>assert(v%mods[i]===0));
+ const fst=[],snd=[], goodByHeads=new Map();
+ const seedAll=new Set([...seed,...firstNeg,...secondNeg]);
+ for(const u of X)for(const v of X)if(u<v){
+  const s=f(u)+f(v);
+  for(const neg of pairs.get(s-base)??[])if(new Set([u,v,...neg]).size===4)fst.push([u,v,neg]);
+  for(const neg of pairs.get(s+base)??[])if(new Set([u,v,...neg]).size===4)snd.push([u,v,neg]);
+ }
+ let originals=0, liveAnyFour=0, full=0, allOtherNew=0, distinctAll16=null;
+ for(const [a,b,N1] of fst)for(const [c,d,N2] of snd){
+  const X2=[a,b,c,d], all=[...X2,...N1,...N2];
+  if(new Set(all).size!==8)continue;
+  originals++;
+  const L2=lags(X2), xi=X2.map((x,j)=>f(x)-f(seed[j]));
+  assert.equal(L2[0],L0[0]);
+  assert.deepEqual(L2.slice(1).map((v,j)=>v-L0[j+1]),[xi[2]-xi[1],xi[3]-xi[1],xi[2]-xi[0],xi[3]-xi[0],xi[2]+xi[3]-xi[0]-xi[1]]);
+  const match=L2.slice(1).map((v,j)=>v%mods[j+1]===0);
+  const num=match.filter(Boolean).length;
+  if(num>=4){
+   liveAnyFour++;
+   if(num===5)full++;
+   const key=[a,b,match.join(':')].join(';');
+   if(!goodByHeads.has(key))goodByHeads.set(key,new Set());
+   goodByHeads.get(key).add([c,d].join(','));
+   // At least one unresolved root is fixed by two incident CRT legs.
+   assert((match[0]&&match[2])||(match[1]&&match[3]));
+  }
+  if(L2.slice(1).every((v,j)=>v!==L0[j+1])){
+    allOtherNew++;
+    if(all.every(z=>!seedAll.has(z))&&!distinctAll16)distinctAll16={positive:X2,N1,N2,lag:L2};
+  }
+ }
+ assert(originals>0&&full>0&&allOtherNew>0&&distinctAll16);
+ const maxRawTargetsPerFixedHeads=Math.max(...[...goodByHeads.values()].map(S=>S.size));
+ return {seed,firstNeg,secondNeg,L0,mods,originals,liveAnyFour,full,allOtherNew,distinctAll16,maxRawTargetsPerFixedHeads};
+}
+const sixGrid=realSixGrid();
+
+console.log(JSON.stringify({driftChecks,rect,sixGrid}));
