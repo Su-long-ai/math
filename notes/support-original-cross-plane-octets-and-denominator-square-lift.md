@@ -98,3 +98,31 @@ Two **disjoint** swaps, each specified by its nonzero difference in a fixed menu
 * Three **monotone-positive nonpure** fixtures have eight distinct original roots, \(\kappa>0,H>0\), one exact common elliptic plane and genuine affine two-active intercept denominators \(q=5,11,17\). The true shared line centers are \((4257/5,-3007/5)\), \((20891/11,-14236/11)\) and \((48724/17,-33985/17)\). In each case the simultaneous reduced denominator is genuinely \(q\), it is good on the actual first inactive stock, and the exact condition (4) has its unique unit class modulo \(q^2=25,121,289\) respectively. The same run also checks three independent positive-root, nonmonotone examples with negative \(H\); those are arithmetic fixtures only, not used as positive-wing theorem examples.
 * On two actual private positive quartets of the same raw total and cubic score, all 24 matchings each for \(\kappa=0,-7,13\) (72 cases) satisfy the exact gap-cube/midpoint conservation. The 432 transposition edges satisfy (6), all are nonzero in this fixture, and 216 exact common-translation block identities verify the simultaneous-forecast score polynomial.
 * This particular genuine pair has **24 distinct and nonzero actual \(J\)'s** on the pure score (and the same \(J\)'s on the fixed-linear scores with unchanged raw total). Thus no matching need have a vanishing gap-cube reading even when the two genuine quartets do share a rational plane containing a line. Scaling the two pure quartets by any positive integer preserves all these differences at cubic scale; it does not produce an eighth-moment excess or contradict a small data-dependent forecast on other inventories.
+
+## 7. All-recut obstruction to a universally supplied common rational line
+
+The common-plane hypothesis is not automatic from true original conservation, even if *all* opposite matchings and all rational lines may be chosen after seeing both quartets. The following is an exact certificate for one physical **pure** pair, not a density claim.
+
+Use rational normalization \(H=35\). For any \(c^3+d^3=35\) set
+\[
+ u=\frac{c^2+d^2-2w^2}{c+d},\qquad \mathbf z(c,d,w)=(u+w,u-w,c-u,d-u).
+\]
+This is the earlier line-times-parabola parametrization. The first row uses \((c,d,w)=(2,3,13/10)\), thus \(X=(806,156,19,269)/250\). For the second row take the rational centers from the tenth multiple of \((84,-252)\) on \(Y^2=X^3-529200\), by \(s=420/X,\ c-d=sY/1260,\ c+d=s\), and take \(w=11/10\). Both rows are positive with all eight coordinates distinct, both have exact cube score 35, and their true raw totals differ. Clear the common positive denominator to get genuine original integer roots without affecting rational line incidence. Both individual rows still admit their own rational parabolic plane and their non-torsion-level ellipse presentations.
+
+For each ordering \(Y\) of the second row, let \(d=Y-X\). All 24 true cube-gap sums \(A=\sum d_i^3\) are nonzero in this certificate. The affine third secant point is the exact rational
+\[
+          P=X+\frac{3\sum_i X_i^2d_i}{A}\,d
+\]
+at score 35, distinct from the two positive endpoints. If a rational plane contains the two true rows and any score line, that line intersects the projective chord at \(P\) (the two positive endpoints cannot lie on any real score line, by strict convexity, and there are exactly three distinct intersections). Thus it suffices to exclude any rational line through \(P\), separately for each pairing.
+
+For each of the 24 \(\mathrm{perm}(Y)\) in natural tuple permutation order the following prime is an obstruction:
+\[
+ 19,19,19,11,19,11,\ 19,19,19,11,19,11,\ 
+ 11,29,11,29,19,19,\ 11,17,11,19,17,19.
+\]
+At the indicated prime \(p\) the rational affine coordinates \(P\) are integral and the reduced cubic level is smooth. The exact enumerator chooses an index \(i\) with \(P_i\ne0\), solves the linear tangent equation for \(D_i\), and enumerates the remaining free projective triple. None solves all
+\[
+            \sum P_i^2D_i=0,\qquad
+            \sum P_iD_i^2=0,\qquad \sum D_i^3=0 .
+\]
+These are precisely the equations for the direction of a line through the affine point on the projective cubic. Properness of the Grassmannian means a rational line through \(P\) would specialize to a line through its reduced point, so a single such prime excludes it over \(\mathbb Q\). Coordinate symmetry lets one fix the first row's ordering without loss, hence all across-shore matchings are excluded. The [exact GitHub certificate](https://github.com/Su-long-ai/math/actions/runs/48632318589/job/149459253193) is reproducible from [the source at 787cad3e](https://github.com/Su-long-ai/math/blob/787cad3e5524b09ca09d6f881c0a49b8486bbce7/experiments/support-positive-hadamard-plane-forecast-and-sharp-parabola.py). This is a counterexample to an automatic common-rational-plane supplier, not an obstruction to forcing one on a positive fraction of a hypothetical exact eighth-moment excess.
