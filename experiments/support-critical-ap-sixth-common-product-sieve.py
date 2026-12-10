@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Exact cross-sum matches of actual shifted/perturbed cubic sextuples."""
+from collections import Counter, defaultdict
+from functools import lru_cache
+from math import gcd, isqrt, log, prod
+from random import Random
+
+@lru_cache(maxsize=32768)
+def factors(m):
+    out = []
+    p = 2
+    while p*p <= m:
+        if m % p == 0:
+            e = 0
+            while m % p == 0:
+                e += 1
+                m //= p
+            out.append((p,e))
+        p = 3 if p == 2 else p+2
+    if m > 1:
+        out.append((m,1))
+    return tuple(out)
+
+def modulus(g,step,disc):
+    # stripping step-supported prime powers by gcd, not primality heuristics
+    while (b := gcd(g,step)) > 1:
+        g //= b
+    # prime powers on the discriminant support alone may lose exponent
+    bad = gcd(g, abs(disc))
+    if not bad:
+        return 1
+    saturated = bad
+    while (b := gcd(g//saturated,saturated)) > 1:
+        saturated *= b
+    return (g//saturated)*prod(p**((e+2)//3) for p,e in factors(saturated))
+
+def triple_table(A,r,d,kappa):
+    N = len(A)
+    pre = [(t, r+d*t, (r+d*t)**3+kappa*(r+d*t)) for t in A]
+    table = defaultdict(list)
+    # Store only packs with potential same-score matches beyond permutations.
+    single = {}
+    for i in range(N):
+        x,X,u = pre[i]
+        for j in range(i,N):
+            y,Y,v = pre[j]
+            for k in range(j,N):
+                z,Z,w = pre[k]
+                C = u+v+w
+                rec = (x,y,z,X+Y+Z,(X+Y)*(Y+Z)*(Z+X),
+                       1 if i == k else (3 if i==j or j==k else 6))
+                old = single.get(C)
+                if old is None:
+                    single[C] = rec
+                else:
+                    if C not in table:
+                        table[C].append(old)
+                    table[C].append(rec)
+    return table
+
+def run(H,d,r,kappa):
+    c = 3*r*r+kappa
+    assert gcd(c,d)==1
+    step = d*d
+    A = list(range(1,H+1))
+    n = isqrt(H*d)
+    eta = log(H/n)/log(n)
+    budget = n**(13/4-3*eta/4)
+    J = n**((11*eta-1)/4)
+    table = triple_table(A,r,d,kappa)
+    edges = []
+    rawdict = defaultdict(set)
+    all_good, all_low, agree_sum, agree_prod = 0,0,0,0
+    peak_score = (0,None)
+    low_fixture = None
+    for C,pack in table.items():
+        if len({R[3] for R in pack}) > peak_score[0]:
+            peak_score = (len({R[3] for R in pack}),C)
+        disc = -4*kappa**3-27*C*C
+        for i,left in enumerate(pack):
+            a,b,c0,S,U,nl = left
+            assert 3*U == S**3+kappa*S-C
+            for right in pack[:i]:
+                x,y,z,T,V,nr = right
+                if T==S:
+                    continue
+                assert (T-S)%step==0 and 3*(V-U)==(T-S)*(T*T+T*S+S*S+kappa)
+                N = gcd(U,V)
+                W = modulus(N,step,disc)
+                assert (T**3+kappa*T-C)%N==0
+                sh = lambda R: [r+d*t for t in R[:3]]
+                l,rh = sh(left),sh(right)
+                all_good += W>=J
+                all_low += W<J
+                agree_sum += bool({l[a]+l[b] for a,b in ((0,1),(0,2),(1,2))} & {rh[a]+rh[b] for a,b in ((0,1),(0,2),(1,2))})
+                agree_prod += bool({l[a]*l[b] for a,b in ((0,1),(0,2),(1,2))} & {rh[a]*rh[b] for a,b in ((0,1),(0,2),(1,2))})
+                if W==1 and low_fixture is None:
+                    low_fixture = dict(left=l,right=rh,actual_score=C,gcd=N,period=W)
+                j=len(edges)
+                stock=frozenset(left[:3]+right[:3])
+                edges.append((stock,2*nl*nr,W))
+                for t in stock:
+                    rawdict[t].add(j)
+    # A genuine n-subset of the original roots chosen by actual induced energy.
+    rng=Random(161006+H+19*d+r+kappa)
+    random_stock=frozenset(rng.sample(A,n))
+    chosen,live=set(A),set(range(len(edges)))
+    while len(chosen)>n:
+        x=min(chosen,key=lambda t:(len(live & rawdict[t]),-t))
+        live.difference_update(rawdict[x])
+        chosen.remove(x)
+    rand=sum(w for E,w,_ in edges if E<=random_stock)
+    greedy=sum(edges[i][1] for i in live)
+    return dict(kappa=kappa,H=H,d=d,r=r,n=n,eta_round=round(eta,5),triples=H*(H+1)*(H+2)//6,
+                all_cross_unordered=len(edges), all_cross_ordered=sum(w for E,w,W in edges),
+                weighted_complete_gated=sum(w for _,w,W in edges if W>=J),
+                gated_unordered=all_good, ungated_unordered=all_low, same_pair_sum=agree_sum,
+                same_pair_product=agree_prod,max_distinct_sums_one_score=peak_score[0],
+                random_n_weight=rand,greedy_n_weight=greedy,
+                greedy_ratio=round(greedy/budget,12),max_full_possible_ratio=round(sum(w for E,w,W in edges)/budget,12),
+                example_ungated=low_fixture)
+
+def root_ball_tests():
+    count=0
+    for p,e in [(2,8),(3,6),(5,4),(7,3),(11,3),(17,3)]:
+        q=p**e
+        for x in [-21,-3,-1,0,1,4,7,12,25,873,1321]:
+            for k in [-19,-7,0,1,17]:
+                C=x*x*x+k*x
+                D=-4*k**3-27*C*C
+                L=p**e if D%p else p**((e+2)//3)
+                hits={i%L for i in range(q) if (i*i*i+k*i-C)%q==0}
+                assert 1<=len(hits)<=3
+                count+=1
+    return count
+
+if __name__=='__main__':
+    print('EXACT ROOT-BALL TESTS:',root_ball_tests(),flush=True)
+    settings=[
+      (60,13,1,0),(60,11,2,-7),(72,11,1,0),(72,13,2,-7),
+      (100,13,1,0),(100,17,2,-7),(124,17,1,0),(124,19,2,-7),
+      (150,19,1,0),(150,23,2,-7),(166,19,1,0),(166,23,2,-7),
+      (150,16,1,0),(150,25,2,-7),(150,20,1,0),(150,22,3,-7),
+    ]
+    for H,d,r,k in settings:
+        print(run(H,d,r,k),flush=True)
