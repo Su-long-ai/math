@@ -230,6 +230,77 @@ function tune(L,k,hExp,nExp,id){
   console.log(JSON.stringify({scenario:row,best:cut(sorted[0]),bestNonDense:cut(diverse[0]),bestFiniteCritical:cut(fairlyCritical[0])}));
   return {row,best:sorted[0],diverse:diverse[0],critical:fairlyCritical[0]};
 }
+
+function im(a,q){return ((a%q)+q)%q;}
+function en(a,b){let x=1,y=0;while(b){const d=Math.floor(a/b);[a,b]=[b,a-d*b];[x,y]=[y,x-d*y];}return [a,x];}
+
+// Complete coefficient-domain enumeration for a finite small shell. Any
+// noncollinear coordinate triple has a minimal-u anchor; then Cramer's
+// determinant shows c | d_1 u_2 - d_2 u_1. We try all those determinants
+// and every resulting acceptable b, and independently maximize all a.
+function complete(L,k,nexp,hexp){
+  const W=L*L,N=Math.ceil(W**nexp),H=Math.min(N-1,Math.ceil(W**hexp)),m0=W**(1/3);
+  const raw=range(N,H+1).map(x=>({x,F:cube(x,k)}));
+  let total=0,bruteValues=0,rows=0,skipped=0,best=0,coeffByG=[],elite=[],tripleChecks=0,detChecks=0;
+  for(const g of [1n,2n,3n,7n,9n]){
+    const Cmin=Math.max(L+1,Math.floor(N*N*Math.max(m0,H/4)/(9*L*Number(g)))),
+          Cmax=Math.max(Cmin,Math.floor(9*L*N*Math.max(1,H/m0)**3/Number(g)));
+    const originalR=groups(raw,g);
+    const C=new Map();const shiftCheck=[];
+    function put(num,u1,u2,d1,d2){
+      const D=Math.abs(num);if(!D)return;
+      const maxV=Math.min(2*(L-1)**2,Math.floor(D/Cmin));
+      const minV=Math.max(1,Math.ceil(D/Cmax));
+      for(let R=minV;R<=maxV;R++){
+        if(D%R!==0)continue;
+        detChecks++;
+        const c=D/R;
+        const [h,iv]=en(u1,c);if(d1%h!==0)continue;
+        if(c/h===1)continue;
+        const off=im((d1/h)*iv,c/h);
+        for(let b=off;b<c;b+=c/h){
+          if(b<=0||im(d2-b*u2,c)!==0||en(b,c)[0]!==1)continue;
+          const v1=(d1-b*u1)/c,v2=(d2-b*u2)/c;
+          if(Math.max(0,v1,v2)-Math.min(0,v1,v2)>=L)continue;
+          const key=b+','+c;if(!C.has(key)){C.set(key,[BigInt(b),BigInt(c)]);}
+        }
+      }
+    }
+    for(const [,B] of originalR){
+      if(B.length<3)continue;
+      const F=B.map(p=>Number(p.S));
+      for(let i=0;i<F.length-2;i++)for(let j=i+1;j<F.length-1;j++)for(let l=j+1;l<F.length;l++){
+        tripleChecks++;
+        const d1=F[j]-F[i],d2=F[l]-F[i];
+        for(const [h1,h2] of [[d1,d2],[-d1,d2-d1],[-d2,d1-d2]]){
+          // Other two anchors may tie at the minimum-u digit.
+          for(let u=1;u<L;u++)for(let v=0;v<L;v++){
+            put(h1*v-h2*u,u,v,h1,h2);
+            if(v===0)put(h2*v-h1*u,u,v,h2,h1);
+          }
+        }
+      }
+    }
+    coeffByG.push([String(g),Cmin,Cmax,C.size]);total+=C.size;
+    for(const [b,c] of C.values())for(const [r,B] of originalR){
+      if(B.length<3)continue;
+      rows++;
+      const z=maximize(B,b,c,g,r,L,L,Math.max(3,best-2));
+      if(z.skipped){skipped++;continue;}
+      bruteValues+=z.hor;
+      z.family='complete-three-anchor-domain';check(z,k,L,L);
+      best=Math.max(best,z.best);if(z.best>=4)elite.push(stats(z,N,H,L,L,k));
+    }
+  }
+  const largest=elite.sort((a,b)=>b.m-a.m||b.mixedMinRawProjection/b.m-a.mixedMinRawProjection/a.m||a.largestCoordinateLine/a.m-b.largestCoordinateLine/b.m),distinct=largest.filter(x=>x.scoreBoxRank===2&&x.rawSpanPerRoot>=2.5&&x.mixedMinRawProjection>=2.2*x.m&&x.largestCoordinateLine<=.8*x.m);
+  const top=largest.length?{...largest[0],energy:exactEnergy(largest[0],k)}:null;
+  const nonDense=distinct.length?{...distinct[0],energy:exactEnergy(distinct[0],k)}:null;
+  console.log(JSON.stringify({complete:{L,k,W,N,H,coeffByG,m0,exactCoefficientPairs:total,triples:tripleChecks,retainedDeterminants:detChecks,allResidueGroups:rows,horizontalCertifiedSkips:skipped,best,bruteValues,
+    scope:'all b,c in the stated primitive positive sorted domain for boxes with a noncollinear coordinate triple; ties use one exact maximizing translate per residue group'},top,nonDense}));
+}
+if(process.env.RANK2_MODE==='small'){
+  for(const L of [8,12,16,20])for(const k of [0,-7])complete(L,k,.66,.61);
+} else {
 const result=[];
 const full=process.env.EXPAND_RANK2==='1';
 for(const L of (full?[16,28,44,72,112,176,256,352]:[16,28,44,72,112,176,256,352])){
@@ -243,3 +314,5 @@ for(const mode of ['best','diverse','critical']){
   console.log(JSON.stringify({summary:mode,topExact:elite,topLGe112:last}));
 }
 console.log(JSON.stringify({searchTotals:{scenarios:result.length,coefficientPairs:result.reduce((s,x)=>s+x.row.candidatePairs,0),actualCandidateResidueGroups:result.reduce((s,x)=>s+x.row.actualCandidateResidueGroups,0),rawDigitLifts:result.reduce((s,x)=>s+x.row.actualRawDigitLifts,0),maxExactOccupancy:Math.max(...result.map(x=>x.row.exactBest))}}));
+
+}
