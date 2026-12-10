@@ -203,6 +203,8 @@ function realMiddleFixture(){
     table.set(prime,E);
   }
   let explicit=0, truePaths=0, privateFresh=0, gate=0, gatedWeighted=0, readouts=0;
+  let moduloB=0, moduloNull=0;
+  const bRow=Array(names.length).fill(0),bCol=Array(names.length).fill(0);
   const radRow=Array(names.length).fill(0),radCol=Array(names.length).fill(0);
   const mats=[[[1,1],[1,1]],[[0,1],[-1,0]],[[0,1],[2,0]],[[9,-4],[9,-3]]];
   const eqZ=(a,b)=>assert(a===b,JSON.stringify({a,b}));
@@ -247,6 +249,8 @@ function realMiddleFixture(){
       if(rootset([a,b]).size!==4)continue;
       privateFresh++;
       verifyB(j,k1,S,W);
+      if(!mod(a.v,mid.prime)||!mod(b.v,mid.prime))moduloNull++;
+      else if(mod(j*W+k1*S-mid.t/mid.prime,mid.prime)===0){moduloB++; bRow[i]++;bCol[k]++;}
       if(mod(k1-j-mid.t/mid.prime,mid.prime)===0){
         gate++;gatedWeighted+=signed[i]*signed[k];
         radRow[i]++;radCol[k]++;
@@ -258,14 +262,16 @@ function realMiddleFixture(){
   const bound=pool.length*(pool.length-1)*bank.reduce((x,prime)=>x+table.get(prime),0)*
               Math.max(...[...new Set(names.map(t=>t.t))].map(t=>names.filter(x=>x.t===t).length));
   assert(Math.max(...radRow,...radCol)<=bound);
+  assert(moduloB>0&&moduloNull>0&&Math.max(...bRow,...bCol)<=3*bound);
   // A separate genuine nontrivial raw-null four-root fixture.
   const A={x:14,y:6,v:f(14)-f(6)},B0={x:19,y:21,v:f(19)-f(21)};
   assert.equal(rootset([A,B0]).size,4);
   assert.equal(gap(A)*midpoint(A)**2+gap(B0)*midpoint(B0)**2,0);
   assert.equal(A.v+B0.v,108);
   verifyB(gap(A),gap(B0),pitch(A),pitch(B0));
-  return {bank,markedLags:names.length,truePaths,privateFresh,gate,gatedWeighted,rayleigh,readouts,
+  return {bank,markedLags:names.length,truePaths,privateFresh,gate,gatedWeighted,rayleigh,readouts,moduloB,moduloNull,
           residueRowMax:Math.max(...radRow),residueColumnMax:Math.max(...radCol),
+          modularBilinearRowMax:Math.max(...bRow),modularBilinearColumnMax:Math.max(...bCol),
           genuineSeparateRawNullDisplacement:108};
 }
 console.log(JSON.stringify({trueMiddleBilinear:"PASS",finiteAsymptoticClaim:false,
