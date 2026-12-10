@@ -1,10 +1,11 @@
-name: True cubic positive-dyad and integer-walk checks
+name: True cubic integer-walk and GAP-fibre checks
 on:
   push:
     branches: [research/literal-two-ports-triple-image]
     paths:
       - .github/workflows/literal-true-cubic-positive-dyad-walk.yml
       - experiments/check_true_cubic_positive_dyad_walk.js
+      - experiments/check_fixed_rank_gap_prime_power_fibre_sieve.js
 permissions:
   contents: read
 jobs:
@@ -16,3 +17,4 @@ jobs:
         with:
           persist-credentials: false
       - run: node experiments/check_true_cubic_positive_dyad_walk.js
+      - run: node experiments/check_fixed_rank_gap_prime_power_fibre_sieve.js
