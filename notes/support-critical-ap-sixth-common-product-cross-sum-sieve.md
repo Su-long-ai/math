@@ -46,6 +46,32 @@ At any of the finitely many fixed bad primes write \(b=v_p(\kappa)\), and first 
 
 For the pure case \(\kappa=0\), \(\lceil e/3\rceil\) is needed only if \(p^e\mid w\). Otherwise a root forces \(v_p(w)=3j<e\); divide off \(p^j\) from the root and take a unit cube root mod \(p^{e-3j}\). There are at most three such classes (in the unit group also at 2 and 3), yielding period \(p^{e-2j}\) for the genuine original \(s'\). This gives an exact score-dependent period without dropping ramified true cases. The four-representative proof above remains an independent coefficient-free fallback.
 
+
+**A globally cheaper discriminant-bad branch, without a ramification hypothesis.** A useful sharper general root-ball estimate is independent of the divided differences. If \(\mathfrak D\ne0\), let \(\alpha_1,\alpha_2,\alpha_3\) be the roots of \(G_w\) in a \(p\)-adic splitting field, normalized with \(v_p(p)=1\). They are all integral since \(G_w\) is monic. If \(G_w(x)\equiv0\pmod{p^e}\), pick a closest root \(\alpha_i\) in the valuation metric. For \(j\ne i\),
+\[
+ v_p(x-\alpha_j)\le v_p(\alpha_j-\alpha_i)
+\]
+by the ultrametric inequality and nearest-root choice. Summing gives \(\sum_{j\ne i}v_p(x-\alpha_j)\le v_p(\mathfrak D)/2\), since all inter-root valuations are nonnegative. Hence \(x\) lies in one of at most three balls whose intersections with the integers are single residue classes mod \(p^{\max(0,e-\lfloor v_p(\mathfrak D)/2\rfloor)}\). If \(x\) is itself a root the same conclusion is immediate. Choose the larger of this modulus and the preceding half-exponent modulus at each prime. In the fixed nonpure case the resulting effective period \(W\) thus satisfies, with bounded coefficient-dependent losses,
+\[
+ W\gg_f Q_0^{1/2},\qquad
+ W\gg_f Q_0/\sqrt{(Q_0,|\mathfrak D|)}.                              \tag{4}
+\]
+With zero discriminant the second statement just restates the first.
+
+Suppose \(Q_0\ge N\) but \(W<J\) in this improved sense. Then \(R=(Q_0,|\mathfrak D|)\gg_f (N/J)^2\). Allocate the prime powers of \(R\) among three integers \(q_i\) dividing, respectively, the three actual left pair sums \(s-z_i\); such an allocation with product \(R\) exists since \(R\mid U\). Each \(q_i\) also divides
+\[
+                 (3z_i^2+\kappa)^2(3z_i^2+4\kappa) .
+\]
+At any prime not dividing \(6\kappa\), the same prime cannot divide all three \(q_i\): then all \(z_i\equiv0\pmod p\), giving \(\mathfrak D\equiv-4\kappa^3\ne0\pmod p\). At the finitely many other primes the minimum of the three valuations is \(O_f(1)\). Indeed if all pair sums are divisible by a sufficiently high power, then \(2z_i\) are as well, forcing \(27w^2\) to be divisible by a higher power than \(4\kappa^3\); the discriminant valuation is then fixed. Strip these bounded common powers from an index of least valuation at each such prime. The remaining \(q_i\)'s have product \(\gg_f R\) and each prime occupies at most two of them. At a prime with one or two nonzero exponents \(a\ge b\ge0\) the sum of the valuations of the three pairwise least common multiples is \(2a+b\ge3(a+b)/2\). Thus **some two** \(q_i\) have \(\operatorname{lcm}(q_i,q_j)\gg_f R^{1/2}\).
+
+Freeze the two corresponding complementary true left roots \(z_i,z_j\). Their two moduli \(q_i,q_j\) are among \(L\) divisors of the two explicit fixed nonzero values displayed above. If one value is zero, the corresponding root belongs to a fixed finite set and all those left triples cost \(O_f(n^2)\) with no modular condition. Otherwise the remaining third root is in one compatible class modulo that lcm; the stride \(D\) of its actual alphabet is coprime to it. Summing all choices costs \(L n^2(1+H J/N)\) true left triples. For each such triple, the right side still has at most \(L(1+K/\sqrt N)\) completions by the first part of (4) and the fixed left product's divisor bank, **without** using that its effective period is small. Therefore the combined cross-sum bound on the original subset \(Q_0\ge N\) is
+\[
+ L\left[n^3(1+K/J)+n^2(1+H J/N)(1+K/\sqrt N)\right].                \tag{5}
+\]
+All possible right-side product choices were counted only through the left divisors, not through an independent enumeration of right sums.
+
+In the stated critical range let \(\delta=(1-3\eta)/4\), so the desired count is \(L n^{3+\delta}\). Take \(J=n^{2\eta-\delta}\) and \(N=n^{(13\eta-1)/3}\). Here \(J<N<J^2\), and the second term in (5) has exponent \(3+3\eta+(2\eta-\delta)-3(13\eta-1)/6=3+\delta\). Thus in the **fixed nonpure** case **all** true pairs with \(Q_0\ge n^{(13\eta-1)/3}\) are paid, without a prior lower bound on their unramified part. This is sharper than the single-source sufficient \(Q_0\ge J^2=n^{(11\eta-1)/2}\). Nothing here forces a large \(Q_0\) on the rest of the original stock.
+
 ## 2. Exact and degenerate physical subfamilies
 
 If \(U=0\), a left pair cancels and there are \(O(n^2)\) left triples; on \(U'\ne0\) each has at most \(L K\) completions by (1) and the signed factors. If both products are zero, each isolated root takes at most three values once the other is fixed, and each opposite pair allows \(O(n)\) choices. Thus all zero-product tuples cost \(L(n^2K+n^3)\). One cross-side shared root costs \(n T_4\ll L n^3\), using the cubic difference divisor bound. A repeated root on one side also costs at most \(L n^{5/2}K^{1/2}\): the actual scalar Fourier integral uses \(F_E(2\theta)F_E(\theta)\) on that side and \(F_E(\theta)^3\) on the other, hence is at most \(L n\sqrt{T_6}\ll L n^{5/2}K^{1/2}\) by the fourth bound and (3) of the [high-band note](https://github.com/Su-long-ai/math/blob/8d23878666c298c9420ac919d1e99829695c1b76/notes/support-critical-ap-highband-and-sixth-gap.md). In the critical range \(K\le Ln\) these all cost \(L n^3\).
