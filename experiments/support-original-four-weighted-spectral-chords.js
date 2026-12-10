@@ -1481,3 +1481,140 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(pitches===560&&nontrivial>0&&hPanels>=20&&cutCount>1);
   console.log('PASS radial original lag slopes: '+pitches+' nonpure p^a residue pitch panels, '+hPanels+' pure physical scale packets, '+nontrivial+' ordered nonidentity congruences; '+cutCount+' genuine roots trimmed with the original real band retained');
 }
+
+
+// Genuine native 18-root mixed convolution fixture. We test the signed
+// coefficient cap, deterministic intermediate-bin and actual score-anchor
+// masks, and the independent means versus actual original winner words.
+// The finite B is a selected genuine bin set; it is not testing BSG bounds.
+{
+  const core=Array.from({length:24},(_,i)=>i+1), fresh=Array.from({length:8},(_,i)=>i+25);
+  const all=[...core,...fresh], np=65536, primes=[5,7,11,13];
+  const add=([a,b],[c,d])=>[a+c,b+d],mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],
+        cj=([a,b])=>[a,-b],m2=([a,b])=>a*a+b*b,sc=([a,b],c)=>[a*c,b*c];
+  const E=(x,q)=>{const a=2*Math.PI*mod(x,q)/q;return [Math.cos(a),Math.sin(a)];};
+  const close=(a,b)=>assert(Math.abs(a-b)<2e-8*Math.max(1,Math.abs(a),Math.abs(b)));
+  let panels=0, bins=0, tuples=0, rootsChecked=0, choices=0, droppedNames=0;
+  for(const kappa of [0,-3]){
+    const f=x=>x**3+kappa*x;
+    const band=[];
+    for(let i=0;i<np;i++){
+      const F=all.reduce((z,x)=>add(z,E(i*f(x),np)),[0,0]);
+      if(m2(F)>(.83*all.length)**2)band.push(i);
+    }
+    assert(band.length>0);
+    const memo=new Map();
+    function C(t){
+      t=Math.abs(t);
+      if(!memo.has(t))memo.set(t,band.reduce((z,i)=>z+E(i*t,np)[0],0)/band.length);
+      return memo.get(t);
+    }
+    const chords=[];
+    for(const a of core)for(const b of core)if(a!==b){
+      const d=f(a)-f(b),w=C(d);
+      if(w>0)chords.push({a,b,d,w,mask:(1<<(a-1))|(1<<(b-1))});
+    }
+    const quarter=new Map();
+    for(const a of chords)for(const b of chords){
+      const t=a.d-b.d;
+      if(t<=0||(a.mask&b.mask)!==0||!primes.some(p=>t%p===0&&t%(p*p)!==0))continue;
+      if(!quarter.has(t))quarter.set(t,new Map());
+      const masks=quarter.get(t),uid=a.mask|b.mask;
+      if(masks.size<24&&!masks.has(uid))masks.set(uid,{r:[a.a,a.b,b.a,b.b],mask:uid,w:a.w*b.w});
+    }
+    const names=[];
+    for(const [t,qu] of quarter){
+      const c=C(t), Q=[...qu.values()], tickets=[];
+      for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++)if(tickets.length<4&&(Q[i].mask&Q[j].mask)===0){
+        tickets.push({L:Q[i].r,R:Q[j].r,mask:Q[i].mask|Q[j].mask,w:Q[i].w*Q[j].w*c});
+      }
+      if(!tickets.length||Math.abs(c)<1e-10)continue;
+      for(const p of primes)if(t%p===0&&t%(p*p)!==0){
+        const lam=tickets.reduce((s,v)=>s+v.w,0);
+        names.push({p,t,c,lam,tickets});
+        names.push({p,t:-t,c,lam,tickets:tickets.map(q=>({...q,L:q.L.slice(2).concat(q.L.slice(0,2)),R:q.R.slice(2).concat(q.R.slice(0,2))}))});
+      }
+    }
+    const modes=new Map();
+    for(const p of primes){
+      const old=names.filter(o=>o.p===p);
+      const samples=[];
+      for(let a=1;a<p*p;a++){
+        const v=old.reduce((s,o)=>add(s,sc(E(a*o.t/p,p*p),o.lam*o.c)),[0,0]);
+        close(v[1],0);
+        if(v[0]>1e-9)samples.push({a,response:v[0]});
+      }
+      samples.sort((a,b)=>b.response-a.response);
+      if(samples.length>=2)modes.set(p,samples.slice(0,2).map(o=>o.a));
+    }
+    assert(modes.size>=2);
+    const mean=[];
+    for(const o of names)if(modes.has(o.p)){
+      const ph=modes.get(o.p).reduce((s,a)=>add(s,sc(E(a*o.t/o.p,o.p*o.p),1/modes.get(o.p).length)),[0,0]);
+      mean.push({...o,ph,w:sc(ph,o.lam)});
+    }
+    const cutoff=Math.max(...mean.map(o=>Math.sqrt(m2(o.w))))*(1-1e-9);
+    const live=mean.filter(o=>m2(o.w)<=cutoff*cutoff),lost=mean.filter(o=>m2(o.w)>cutoff*cutoff);
+    assert(lost.length>0);
+    droppedNames+=lost.length;
+    const coherence=rows=>rows.reduce((s,o)=>add(s,sc(o.w,o.c)),[0,0]);
+    assert(coherence(live)[0]>.5*coherence(mean)[0]);
+    const L2=mean.reduce((s,o)=>s+m2(o.w),0);
+    assert(lost.reduce((s,o)=>s+Math.sqrt(m2(o.w)),0)<=L2/cutoff+1e-8);
+    const by=new Map();
+    for(const o of live)for(const x of fresh){
+      const u=o.t+f(x);
+      if(!by.has(u))by.set(u,[]);
+      by.get(u).push({o,x});
+    }
+    const good=[];
+    for(const [u,row] of by)if(row.length>=2){
+      const links=[];
+      for(let i=0;i<row.length;i++)for(let j=i+1;j<row.length;j++){
+        const a=row[i],b=row[j];
+        if(a.o.p===b.o.p||Math.abs(a.o.t)===Math.abs(b.o.t)||a.x===b.x)continue;
+        for(const y of a.o.tickets)for(const z of b.o.tickets)if((y.mask&z.mask)===0){
+          const v=sc(mul(a.o.ph,cj(b.o.ph)),y.w*z.w);
+          links.push({a,b,y,z,v});
+        }
+      }
+      const meanReal=links.reduce((s,d)=>s+d.v[0],0);
+      if(meanReal>1e-11)good.push({u,links,meanReal});
+    }
+    const B=good.slice(0,24);
+    assert(B.length>=2);
+    const Bset=new Set(B.map(o=>o.u));
+    const slots=[1,-1,-1,1];
+    for(const {u,links} of B)for(const {a,b,y,z} of links){
+      assert(a.o.t-b.o.t===f(b.x)-f(a.x));
+      assert(new Set([...y.L,...y.R,...z.L,...z.R,a.x,b.x]).size===18);
+      for(const [g,t] of [[y.L,a.o.t],[y.R,a.o.t],[z.L,b.o.t],[z.R,b.o.t]]){
+        assert(g.reduce((s,r,i)=>s+slots[i]*f(r),0)===t);
+        for(let j=0;j<4;j++){
+          const anchor=g.reduce((s,r,i)=>s+(i===j?0:slots[i]*f(r)),0);
+          const shift=(t===a.o.t?f(a.x):f(b.x))+anchor;
+          assert(u-shift===slots[j]*f(g[j])&&Bset.has(shift+slots[j]*f(g[j])));
+          rootsChecked++;
+        }
+      }
+      assert(Bset.has(a.o.t+f(a.x))&&Bset.has(b.o.t+f(b.x)));
+      tuples++;
+    }
+    const pList=[...modes.keys()];
+    let realized=0,maxReal=-Infinity,num=0;
+    for(let j=0;j<2**pList.length;j++){
+      const win=new Map(pList.map((p,i)=>[p,modes.get(p)[(j>>i)&1]]));
+      const s=B.reduce((a,G)=>a+G.links.reduce((b,{a:X,b:Y,y,z})=>{
+        const x=E(win.get(X.o.p)*X.o.t/X.o.p,X.o.p**2),w=E(win.get(Y.o.p)*Y.o.t/Y.o.p,Y.o.p**2);
+        return b+mul(x,cj(w))[0]*y.w*z.w;
+      },0),0);
+      realized+=s;num++;maxReal=Math.max(maxReal,s);
+    }
+    const expected=B.reduce((a,G)=>a+G.meanReal,0);
+    close(realized/num,expected);
+    assert(maxReal>0&&maxReal>=expected-1e-9);
+    choices+=num;bins+=B.length;panels++;
+  }
+  assert(panels===2&&tuples>0&&rootsChecked===16*tuples&&droppedNames>0);
+  console.log('PASS compact signed native 18-root bridge: '+panels+' actual cubic bands, '+bins+' same intermediate bins, '+tuples+' fully private genuine bridges, '+rootsChecked+' old score/triple translations and '+choices+' honest simultaneous winner vectors');
+}
