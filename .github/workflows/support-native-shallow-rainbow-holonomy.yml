@@ -1,0 +1,17 @@
+name: native shallow rainbow holonomy
+on:
+  push:
+    branches: [support/native-shallow-rainbow-holonomy]
+    paths:
+      - 'notes/support-native-shallow-rainbow-holonomy.md'
+      - 'experiments/check_native_shallow_rainbow_holonomy.js'
+      - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
+permissions:
+  contents: read
+jobs:
+  actual-four-prime-cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/check_native_shallow_rainbow_holonomy.js
