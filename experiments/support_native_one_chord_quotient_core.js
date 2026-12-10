@@ -58,3 +58,28 @@ for(const kappa of [-9,-1,0,11])for(const P of [2,5,11,23,53]){
 }
 assert(sameRaw&&mixedRaw&&cbad&&noMask2&&noMask3&&czero&&critcharges&&pitchCases);
 console.log(JSON.stringify({sameRaw,mixedRaw,cbad,noMask3,noMask2,czero,critcharges,gmax,goodMax,pitchCases}));
+
+let gramPooled=0,gramDirect=0,gramDiagonal=0,gramDistinctNames=0,gramTrueCubes=0;
+for(const kappa of [-21,0,11])for(const P of [3,7,17]){
+  const A=Array.from({length:53},(_,i)=>i-27).filter(x=>(x*x+3*x+20)%7!==0);
+  const f=x=>x*x*x+kappa*x,qMap=new Map(),pairs=[];
+  for(const x of A)for(const y of A){const d=f(x)-f(y);if(!d)continue;pairs.push(d);qMap.set(d,(qMap.get(d)||0)+1);}
+  const bank=Array.from({length:P+1},(_,i)=>P+i).filter(prime), loc=new Map(),pool=new Map();
+  for(const p of bank){
+    const a=new Map();
+    for(const [d,c] of qMap)if(d%p===0){const s=d/p; a.set(s,c); pool.set(s,(pool.get(s)||0)+c);}
+    loc.set(p,a);
+  }
+  let all=0,self=0,J=0;
+  for(const [s,m] of pool){assert(s);all+=m*m;}
+  for(const p of bank)for(const [s,m] of loc.get(p))self+=m*m;
+  for(const p of bank)for(const q of bank)if(p!==q){
+    for(const d of pairs) if(p*d%q===0)J+=qMap.get(p*d/q)||0;
+  }
+  assert.equal(J,all-self);
+  gramPooled+=all;gramDirect+=J;gramDiagonal+=self;
+  if(kappa===0)gramTrueCubes+=J;
+  gramDistinctNames+=bank.length*(bank.length-1);
+}
+assert(gramPooled&&gramDirect&&gramTrueCubes);
+console.log(JSON.stringify({gramPooled,gramDirect,gramDiagonal,gramDistinctNames,gramTrueCubes}));
