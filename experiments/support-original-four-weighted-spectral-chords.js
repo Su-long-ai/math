@@ -3685,3 +3685,138 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(finiteInverse>0&&zeroInverse===finiteInverse&&reverse===finiteInverse&&pairNorms===6*(grids-zeroMixed)&&nativeCharts>0);
   console.log('PASS real native 2x2 lag grid supports: '+grids+' proper eight-root grids, '+exactNorms+' Pell columns, '+parityLoss+' parity-product losses, '+primesOver+' raw-overheight unions, '+privateTotal+' genuine four-anchor private primes, '+strictTotal+' additionally stripped private cases, '+zeroMixed+' zero-diagonal shift checks and '+finiteInverse+' exhaustive two-head plus '+zeroInverse+' exhaustive zero-head physical inverses, '+pairNorms+' pair-product Pell tests, '+nativeCharts+' actual score-injected native primes and '+liveRecuts+' same-prime live recuts');
 }
+
+
+// The complete six-native high CRT filter, using actual same-level residual
+// weights and only full stripped radicals of six literal cubic signed cuts.
+{
+  const abs=n=>n<0n?-n:n;
+  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){const c=a%b;a=b;b=c;}return a;};
+  const primes=x=>{const p=[];x=Math.abs(x);for(let k=2;k*k<=x;k++)if(x%k===0){p.push(k);while(x%k===0)x/=k;}if(x>1)p.push(x);return p;};
+  const prod=A=>A.reduce((a,b)=>a*b,1n);
+  const factorDivs=A=>A.reduce((v,p)=>v.concat(v.map(([d,ps])=>[d*p,[...ps,p]])),[[1,[]]]);
+  const incr=(m,k,v=1)=>m.set(k,(m.get(k)||0)+v);
+  const inv=(a,b)=>{let x=1n,y=0n,c=b;while(b){let q=a/b;[a,b]=[b,a%b];[x,y]=[y,x-q*y];}assert.equal(a,1n);return (x%c+c)%c;};
+  const C=(qr,z,D,den)=>{
+    let u=0n;
+    for(const [d,ps] of D)if(den*d<=qr)u+=prod(ps.map(p=>z%p===0?BigInt(p-1):-1n));
+    return (z%qr===0?BigInt(qr):0n)-u;
+  };
+  let cells=0,allSuper=0,overheight=0,proper=0,off=0,gram=0,direct=0,maxStock=0,shiftChecks=0;
+  for(const kap of [0,1,-7,13]){
+    const F=x=>x**3+kap*x;
+    for(let c=37;c<=320;c+=11){
+      const A=Array.from({length:49},(_,i)=>c-24+i), r2=new Map();
+      for(const u of A)for(const v of A) incr(r2,F(u)+F(v));
+      for(const [ds,es] of [[[1,8],[4,7]],[[2,16],[8,14]],[[1,18],[6,17]],[[3,18],[6,17]]]){
+        if(ds[0]**2+ds[1]**2!==es[0]**2+es[1]**2)continue;
+        const aa=[c-ds[0],c+ds[0],c-ds[1],c+ds[1]],tt=[c-es[0],c+es[0],c-es[1],c+es[1]];
+        const H=aa.reduce((a,b)=>a+F(b),0);
+        assert.equal(H,tt.reduce((a,b)=>a+F(b),0));
+        assert.equal(new Set([...aa,...tt]).size,8);
+        const h=[];
+        for(let a=0;a<4;a++)for(let b=a+1;b<4;b++)h.push(F(aa[a])+F(aa[b]));
+        if(new Set(h).size!==6)continue;
+        const anchorDiff=[];
+        for(let a=0;a<6;a++)for(let b=a+1;b<6;b++)anchorDiff.push(h[a]-h[b]);
+        const stock=[...r2].filter(([s])=>r2.has(H-s)&&!h.includes(s)).map(([s,q])=>[s,q*r2.get(H-s)]).sort((a,b)=>a[0]-b[0]);
+        if(stock.length===0)continue;
+        maxStock=Math.max(maxStock,stock.length);
+        const delta=stock.at(-1)[0]-stock[0][0];
+        const mid=[];
+        for(let a=0;a<4;a++)for(let b=a+1;b<4;b++)mid.push(F(tt[a])+F(tt[b]));
+        for(const s0 of mid){
+          const w0=stock.find(([s])=>s===s0)?.[1];
+          if(!w0)continue;
+          const pp=h.map(hh=>primes(s0-hh).filter(p=>anchorDiff.every(d=>d%p!==0)));
+          const q=pp.map(ps=>ps.reduce((m,p)=>m*p,1));
+          if(q.some(v=>v<=1))continue;
+          const Q=prod(q.map(BigInt)), dd=pp.map(factorDivs), tau=prod(dd.map(v=>BigInt(v.length)));
+          assert.equal(new Set(pp.flat()).size,pp.reduce((n,a)=>n+a.length,0));
+          assert.equal(h.filter((v,i)=>(s0-v)%q[i]===0).length,6);
+          if(q.every(v=>v>A.length))allSuper++;
+          if(Q>BigInt(delta)){
+            assert.equal(stock.filter(([s])=>h.every((v,i)=>(s-v)%q[i]===0)).length,1);
+            overheight++;
+          }
+          const denom=7, R=prod(dd.map(v=>BigInt(1+v.length)));
+          const g=(i,z)=>C(q[i],z,dd[i],denom);
+          const num=z=>prod(q.map((_,i)=>g(i,z)));
+          const diag=num(0), units=q.map(v=>inv(Q/BigInt(v)%BigInt(v),BigInt(v)));
+          assert.equal(q.reduce((s,v,i)=>s+(Q/BigInt(v))*units[i],0n)%Q,1n);
+          for(let i=0;i<6;i++)assert.equal(gcd(units[i],BigInt(q[i])),1n);
+          let main=0n,absoff=0n;
+          for(const [s,w] of stock){
+            const nn=prod(q.map((_,i)=>g(i,s-h[i])));
+            assert.equal(nn,num(s-s0));
+            assert(abs(nn)<=R*gcd(Q,BigInt(s-s0)));
+            main+=nn*BigInt(w);if(s!==s0){absoff+=abs(nn)*BigInt(w);off++;}
+          }
+          assert(abs(main-diag*BigInt(w0))<=absoff);
+          const maxW=Math.max(...stock.map(x=>x[1]));
+          assert(absoff<=2n*BigInt(delta*maxW)*tau*R);
+          const byS=new Map(stock), shift=h[2]-h[0];
+          let shifted=0n,real=0n,remainder=0n;
+          for(const [s,w] of stock)for(const [v,b] of stock){
+            const k=num(s-v-shift);
+            assert(abs(k)<=R*gcd(Q,BigInt(s-v-shift)));
+            shifted+=k*BigInt(w*b);
+            if(s-v===shift)real+=BigInt(w*b);else remainder+=abs(k)*BigInt(w*b);
+          }
+          assert.equal(real,BigInt(stock.reduce((z,[s,w])=>z+w*(byS.get(s-shift)||0),0)));
+          assert(abs(shifted-diag*real)<=remainder);
+          for(const [s] of stock.slice(0,3)){
+            let row=0n,z=0n;
+            for(const [v] of stock)if(v!==s){row+=abs(num(s-v));z+=gcd(Q,BigInt(s-v));gram++;}
+            assert(row<=R*z&&row<=2n*R*tau*BigInt(delta));
+          }
+          for(let i=0;i<6;i++)if(q[i]<=250){
+            const ok=(a)=>BigInt(q[i])/gcd(BigInt(q[i]),BigInt(a))>BigInt(Math.floor(q[i]/denom));
+            for(const z of [0,1,delta]){
+              let re=0,im=0;
+              for(let a=0;a<q[i];a++)if(ok(a)){const th=2*Math.PI*mod(a*mod(z,q[i]),q[i])/q[i];re+=Math.cos(th);im+=Math.sin(th);}
+              assert(Math.abs(re-Number(g(i,z)))<1e-7&&Math.abs(im)<1e-7);
+              direct++;
+            }
+          }
+          if(stock.length>12)proper++;shiftChecks++;cells++;
+        }
+      }
+    }
+  }
+  assert(cells>0&&allSuper>0&&overheight>0&&proper>0&&off>100&&gram>100&&direct>0);
+  let A2checks=0,A3checks=0,adjacent=0,disjoint=0;
+  for(const kap of [0,1,-7,13]){
+    const A=[1,2,3,4,5,6,9],F=x=>x**3+kap*x,r=new Map();
+    const cf=new Map(),chords=new Map();
+    for(const x of A)for(const y of A){incr(r,F(x)+F(y));incr(chords,F(x)-F(y));}
+    const Hs=new Map(),Ap=new Map(),AP=new Map(),C3=new Map(),Anch=new Map();
+    for(const [s,c] of r)for(const [t,d] of r){
+      incr(cf,t-s,c*d);
+      if(!Hs.has(s+t))Hs.set(s+t,new Map());
+      incr(Hs.get(s+t),s,c*d);
+      if(r.has(2*s-t))incr(C3,t-s,c*d*r.get(2*s-t));
+    }
+    for(const [H,rs] of Hs){
+      const ac=new Map();
+      for(const [s,c] of rs)for(const [t,d] of rs){
+        incr(ac,t-s,c*d);incr(Ap,t-s,c*d);
+        if(rs.has(2*s-t))incr(AP,t-s,c*d*rs.get(2*s-t));
+      }
+      for(const [s,c] of rs)disjoint+=c*(ac.get(2*s-H)||0);
+      Anch.set(H,ac);
+    }
+    for(const [d,v] of Ap){assert.equal(v,cf.get(d)**2);A2checks++;}
+    for(const [d,v] of AP){assert.equal(v,C3.get(d)**2);A3checks++;}
+    let adj=0;
+    for(const a of A)for(const b of A)for(const c of A)for(const d of A){
+      const shift=F(a)-F(b);
+      if(shift)adj+=Anch.get(F(a)+F(b)+F(c)+F(d)).get(shift)||0;
+    }
+    const br=Math.max(...r.values()), bt=Math.max(...[...chords].filter(([v])=>v!==0).map(([,v])=>v));
+    assert(adj<=br*bt*[...cf].filter(([v])=>v&&chords.has(v)).reduce((s,[,v])=>s+v*v,0));
+    adjacent+=adj;
+  }
+  assert(A2checks>100&&A3checks>10&&adjacent>0&&disjoint>0);
+  console.log('PASS actual six-CRT high-filter diagonal: '+cells+' true full-stripped cells, '+allSuper+' with six superlinear factors, '+overheight+' exact-score CRT singletons, '+maxStock+' max true residual scores, '+off+' physical off-score factors, '+gram+' Schur entries, '+direct+' independent modular DFTs, '+shiftChecks+' shifted forms; '+A2checks+' binary correlation and '+A3checks+' AP identities ('+adjacent+' adjacent and '+disjoint+' disjoint anchor-weighted counts)');
+}
