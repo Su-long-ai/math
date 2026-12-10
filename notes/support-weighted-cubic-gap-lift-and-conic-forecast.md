@@ -31,7 +31,7 @@ The same proof also works for \(g(j)=j^2+\alpha j\), and for \(g(j)=j^m+\alpha j
 
 ## Arbitrary real conics after four old roots and one true new root
 
-For this separate receiver keep only **proper** octets, in particular with no true zero signed two-root subsum. Fix a right nonzero score sum \(u=d_1+d_2\) coming from the four already exposed left roots and fix **any one right true raw root** in a specified slot. Define
+For this separate receiver keep only **proper** octets, in particular with no true zero signed two-root subsum of the centered depressed score. Subtracting the constant from a general cubic preserves the full balanced equality; if using the original rather than centered proper gate, take the usual one-sign depressed-coordinate chart, where a canceled signed pair has opposite score signs and the constants cancel as well. Fix a right nonzero score sum \(u=d_1+d_2\) coming from the four already exposed left roots and fix **any one right true raw root** in a specified slot. Define
 \[
                 J=j+k,\qquad R_0=j^3+k^3=J K .
 \]
@@ -50,7 +50,7 @@ The actual hit points are polynomial-height integers. Their six-component evalua
 \]
 Clear denominators and use a fixed positive-definite quadratic norm (or one zero pair) to price \(O(L)\) gaps.
 
-Thus any menu of \(H\) such conics per actually exposed five-prefix costs \(O(Ln^5H)\) in the full proper exact eighth ledger, before spectral or prime marking. This also covers arbitrary axis-aligned lines, e.g. a fixed \(J\) forecast, once properness is imposed. The original **nonvertical straight-line** receiver does not need properness: the first gap-count argument for \(G=R_0+\alpha J\) plus its first true root works on all nonzero-\(u\) input. The \(u=0\) whole layer has \(O(Ln^4)\) eight-root configuration count, by its fixed opposite-score graph. The use of properness in the conic theorem is genuine; a horizontal on a zero triple-factor family would not have the stated divisor price.
+Thus any menu of \(H\) such conics per actually exposed five-prefix costs \(O(Ln^5H)\) in the full proper exact eighth ledger, before spectral or prime marking. This also covers arbitrary axis-aligned lines, e.g. a fixed \(J\) forecast, once properness is imposed. The original **nonvertical straight-line** receiver does not need properness: the first gap-count argument for \(G=R_0+\alpha J\) plus its first true root works on all nonzero-\(u\) input. The \(u=0\) whole layer has \(O(Ln^4)\) eight-root configuration count, by its fixed opposite-score graph. The use of properness in the conic theorem is genuine; a horizontal on a zero triple-factor family would not have the stated divisor price. The centered improper layer itself costs \(O(Ln^5)\) in the full eighth ledger. For an arbitrary sign pattern, a fixed nonzero last binary score has \(L\) lifts and a fixed zero has \(O(n)\), so the number \(N_r\) of exact zero signed \(r\)-tuples satisfies \(N_r\le L n^{r-2}+O(n)N_{r-2}\), with \(N_1=O(1)\), \(N_2=O(n)\). If a proper subsum is zero, both it and its complement are zero, and summing the finite splits of sizes \(j,8-j\) gives \(O(Ln^5)\) from this recurrence. This argument covers exact centered score zeros and does not rely on the centered roots being injective modulo any prime.
 
 ## Exact independent test
 
