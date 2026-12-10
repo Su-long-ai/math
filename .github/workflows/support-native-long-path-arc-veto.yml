@@ -9,6 +9,7 @@ on:
       - experiments/support_long_rainbow_native_fresh_path.js
       - experiments/support_native_microlocal_arc_veto.js
       - experiments/support_compact_raw_parallelogram_sieve.js
+      - experiments/support_masked_cubic_linear_dilation_core.js
   workflow_dispatch:
 
 permissions:
@@ -28,3 +29,5 @@ jobs:
         run: node experiments/support_native_microlocal_arc_veto.js
       - name: Compact score raw quadruple divisor decoder
         run: node experiments/support_compact_raw_parallelogram_sieve.js
+      - name: Linear-dilation dictionary and sparse mask obstruction
+        run: node experiments/support_masked_cubic_linear_dilation_core.js
