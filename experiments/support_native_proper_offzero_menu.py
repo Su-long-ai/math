@@ -153,6 +153,19 @@ def main_fixture():
     yfull=real_dft(complete,a,q)
     assert 63.99<yp<=64 and yfull>self
     assert isclose(yfull,psd_value(blocks,a,p,2),rel_tol=1e-12)
+    # Ordinary whole-input (not p-filtered) proper polynomial, sampled
+    # at every real lift of the one genuinely outside numerator.
+    _,_,_,_,all_proper = native_folds(A,1,1)
+    lifts = []
+    for k in range(p):
+        lift = a+k*q
+        assert all(20*span*dist_num(h*g*lift,p*q)>p*q
+                   for h,(g,span) in product((1,2),spans.items()))
+        lifts.append(real_dft(all_proper,lift,p*q))
+    assert isclose(fsum(lifts)/p,yp,rel_tol=1e-11)
+    assert max(lifts) >= yp - 1e-8
+    print(f"all {p} real lifts detuned; unmasked proper lift average= {fsum(lifts)/p:.10f}, "
+          f"maximum={max(lifts):.10f}")
     # On the very same actual alphabet, neither type of positive winner
     # transfers pointwise to the other, even outside the arc menu.
     ap, af = 6344, 2437
