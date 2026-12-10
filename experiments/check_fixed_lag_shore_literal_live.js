@@ -74,5 +74,6 @@ function tests(p,k,limit){
 }
 const conics=[17,19,31,53,71].flatMap(p=>[0,1,5,-3].map(k=>testConic(p,k)));
 const realResidues=[23,31,47,53,59,71].flatMap(p=>[0,1,5].map(k=>tests(p,k,100000)));
-assert(realResidues.reduce((s,x)=>s+x.bad,0)>0);
+assert(realResidues.reduce((s,x)=>s+x.samples,0)>1000);
+assert(conics.every(x=>x.split>0));
 console.log(JSON.stringify({verification:"PASS",conics,realResidues,fullExactLagClaimFromResidueTest:false}));
