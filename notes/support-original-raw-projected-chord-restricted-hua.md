@@ -13,7 +13,8 @@ Let \(A\subset[-M,M]\cap\mathbb Z\), \(n=|A|\), \(M\ge2\), and
 F_h(\theta)=\sum_{(x,y)\in\mathcal D,\ h(x,y)=h}
  e((f(x)-f(y))\theta),\qquad L=M^{o(1)}.
 \]
-For each labelling below,
+For \(h=P\(x\)-Q\(y\)\), with any two nonconstant fixed-degree real
+polynomials \(P,Q\),
 \[
 \sum_h\int_{\mathbb T}|F|^4|F_h|^2\ll Ln^4.
 \tag{1}
@@ -25,7 +26,9 @@ each octet. The estimate for the energy remains true with arbitrary
 coefficient multipliers of absolute value at most one, by domination of
 absolute Fourier coefficients.
 
-The labellings proved here are:
+The full class is obtained in §2a as soon as one shore is nonlinear
+and in §3 when both are affine. Stronger nonzero-score receiver statements
+of the form (2), not implied by (1), are proved for:
 
 1. \(h=P(x)-c y\), for any nonconstant fixed-degree real polynomial \(P\) and
    \(c\ne0\), or the transpose. In particular every nonzero real slope,
@@ -40,7 +43,7 @@ The labellings proved here are:
 ## 1. Reduction to a true four-root receiver
 
 Write \(u=f(x)-f(y)-f(x')+f(y')\), and let \(\rho(u)\) count two actual
-chords in the same label with that exact difference. Arithmetic will give
+chords in the same label with that exact difference. In the stronger cases, arithmetic will give
 \[
 \rho(u)\le O(L)+\rho_{\rm exc}(u)\quad(u\ne0),\qquad
 \sum_{u\ne0}\rho_{\rm exc}(u)=O_d(n^2).
@@ -88,7 +91,10 @@ basis vectors retaining both nonzero values. This replacement may only
 the original real label. The identical argument works against \(c f(y)\),
 using the last row entry \(-(f(y)-f(y'))\), retaining nonconstancy of
 \(P\), \(c\ne0\), and one specified degree-\(\ge2\) coefficient of \(P-cf\).
-Functions on a fixed denominator lattice are handled by one fixed
+For general \(P\(x\)-Q\(y\)\), include both blocks of monomial differences,
+choose the bounded-height nullspace vector retaining both leading
+coefficients, and proceed equally. Functions on a fixed denominator
+lattice are handled by one fixed
 integer clearing of roots and scores.
 
 We use: for fixed exponents \(C\), integers
@@ -110,6 +116,28 @@ values of \(Y\); in a nonsplit or definite form only the origin.
 A fixed translated positive definite quadratic with coefficients
 \(1,3\) is included by completing squares and clearing all bounded
 denominators.
+
+## 2a. Any nonlinear polynomial shore: a direct full energy payment
+
+If either \(P\) or \(Q\) is nonlinear, assume by transpose it is \(P\).
+Choose the bounded-height integer replacement as above. Write
+\(r_P(s)=\#\{(x,x'):P(x)-P(x')=s\}\) and similarly \(r_Q\).
+The true nonzero raw gap divides an integer \(s\ne0\), after which an
+equation of degree \(\deg P-1\ge1\) remains. Therefore
+\(r_P(s)\ll L\) for \(s\ne0\); at \(s=0\),
+\(r_P(0)\le\deg(P)n,\ r_Q(0)\le\deg(Q)n\), and
+\(\sum_s r_Q(s)=n^2\). All same-label pairs, over **every** score \(u\),
+are bounded by
+\[
+\sum_u\rho(u)\ \le\ \sum_s r_P(s)r_Q(s)\ \ll\ Ln^2.
+\]
+This pays (1) and (3) outright, with no norm-zero classification. It
+also gives \(\#\{h\}\gg m^2/(Ln^2)\) for any mask of \(m\) true
+chords, by Cauchy on the physical label sizes. In particular the full
+nonlinear labels number at least \(n^2/L\); it is only in the
+two-affine case that a small full label set can yield an \(Ln^5\)
+upper from (1). The stronger per-score receiver below can still be
+used on a physical menu; it is not a prerequisite for (1).
 
 ## 3. Nonzero affine slope and the higher-degree polylinear case
 
@@ -236,8 +264,8 @@ Also \(x^3-y^3-x'^3+y'^3=182\). For all sufficiently large \(b\)
 the four roots are pairwise distinct, so on an integer interval
 there are \(\gg n\) actual same-label records at a single nonzero
 \(u\). The two original raw gaps are the constants \(-1,-9\).
-This example does **not** disprove (1) for those independent
-quadratics; it invalidates treating the entire nonzero fibre as a
+The moment bound (1) is **true** for those independent quadratics by
+§2a. The example invalidates treating the entire nonzero fibre as a
 subpower norm outside the repetition and zero-gap degeneracies of
 the common-square case. Any larger theorem has to price such new
 physical resonance families.
