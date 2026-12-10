@@ -29,7 +29,7 @@ There is a stronger ceiling than counting that one intersection. In the genuine 
    &\le L n^3\mu V^2\le L n^5/V^2 .                                          \tag{2}
  \end{split}
 \]
-The last inequality uses \(\mu V^4\le\int|F|^4\le Ln^2\). If the band carries \(T/L\) and \(T\ge n^{5+\delta}\), then \(V\ge n^{(3+\delta)/4}/L\), so (2) is at most \(Ln^{7/2-\delta/2}\), below the true \(n^4\) constant four-leg diagonal **per prime tuple**. It remains below after summing those tuples. No assumption on \(\Omega\) being an interval, or on positivity of its Fourier coefficients, is needed. Outside-band terms or a more selective signed null are not covered. For example, the full four-two-slot upper in the [actual linear prime-chord theorem](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-first-power-prime-chord-gram-and-octet-cost.md) is a whole-circle count; its diagonal cannot be beaten by merely forcing a hit in this same high band.
+The last inequality uses \(\mu V^4\le\int|F|^4\le Ln^2\). If the band carries \(T/L\) and \(T\ge n^{5+\delta}\), then \(V\ge n^{(3+\delta)/4}/L\), so (2) is at most \(Ln^{7/2-\delta/2}\), below the true \(n^4\) constant four-leg diagonal **per prime tuple**. It remains below after summing those tuples. No assumption on \(\Omega\) being an interval, or on positivity of its Fourier coefficients, is needed. Outside-band terms or a more selective signed null are not covered. For example, the full four-two-slot upper in the [actual linear prime-chord theorem](https://github.com/Su-long-ai/math/blob/2cc7e46252b75c1a573b149cd911c4b9506e5fd0/checkpoints/original-first-power-prime-chord-gram-and-octet-cost.md) is a whole-circle count; its diagonal cannot be beaten by merely forcing a hit in this same high band.
 
 ## 2. Two four-slot blocks are different
 
@@ -55,7 +55,7 @@ Equations (1) and (3) therefore give a robust sufficient criterion \(U\ll\min(\m
 
 ## 3. Eccentric solid band: large overlap but no inherited high intensity
 
-Take the actual endpoint alphabet \(m[1,N]\cup(m+1)[1,N]\) with \(m=N+1\), \(f(x)=x^3\), and the same bank of inert ordinary primes \(p\in[P,2P]\), \(P=N^{1+\beta}\), \(0<\beta<1\), as in the [original private sixteen-root endpoint construction](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-four-root-prime-quotient-dense-endpoint.md). Fix small absolute \(0<a<b\ll1\) with \(b>2a\). Instead of its central solid band use the true eccentric subband
+Take the actual endpoint alphabet \(m[1,N]\cup(m+1)[1,N]\) with \(m=N+1\), \(f(x)=x^3\), and the same bank of inert ordinary primes \(p\in[P,2P]\), \(P=N^{1+\beta}\), \(0<\beta<1\), as in the [original private sixteen-root endpoint construction](https://github.com/Su-long-ai/math/blob/2cc7e46252b75c1a573b149cd911c4b9506e5fd0/checkpoints/original-four-root-prime-quotient-dense-endpoint.md). Fix small absolute \(0<a<b\ll1\) with \(b>2a\). Instead of its central solid band use the true eccentric subband
 \[
   \Omega=\{\theta:aN^{-3}\le\|m^3\theta\|\le bN^{-3},
                      \quad |F_2(\theta)|\le N/4\},
@@ -83,7 +83,31 @@ The eighth weight version follows from \(|F_2|\le N\) and that same exact alias 
 \]
 These are power savings relative to genuine same-image overlap at the original band intensity. They are not a claim about the intensity at the two independent *lifts*, which is indeed large. This distinguishes proposed receivers that use the original spectrum at the joined circle coordinate from (3), which uses actual lifts.
 
-## 4. The exact shared-anchor spatial observable
+
+## 4. Exact failure of the signed image transfer for the already used primitive probes
+
+This example can be made stronger **on the same selected true sixteen-root pairs and the same nonprincipal numerators**, not by testing a fresh unrelated frequency. Reduce the fixed eccentric band constant further, for example \(b=1/1024\) and \(0<a<b/2\). In the cited endpoint construction the true common divided integer is \(m^3s\) with \(0<S\le s<2S\) and \(S\le 2N^3/P\), and its two prime colours use the actual unit probes
+\[
+ k_p/p^2=1/(12S)+O(P^{-2}),\qquad
+ k_q/q^2=1/(48S)+O(P^{-2}),\qquad
+ a_j\equiv k_j(m^3)^{-1}\pmod {j^2}.
+\]
+They were chosen once per prime on each colour. Denote \(\tau_j=a_j/j^2\) and \(b_j^\sharp(u)=b_j(u+\tau_j)\). This is the precise signed circle transport: the Fourier coefficient at physical quotient \(m^3s\) is
+\[
+ \widehat{b_j^\sharp}(m^3s)
+   =\widehat {1_\Omega}(j m^3s)\, e_{j^2}(a_j m^3s)
+   =\widehat {1_\Omega}(j m^3s)\,e(k_j s/j^2).
+\]
+No new sign is introduced. On the selected true match the two phase values and their actual phase difference stay in the separate positive arcs of the cited proof, so its real positive count and \(16\) private slots persist. The original solid high intensity and actual positive old Fourier readings on the smaller eccentric band are still at fixed-fraction scale.
+
+Nevertheless, the two translated images in normalized phase \(m^3u\bmod1\) are **disjoint** for every pair of these opposite colours. Their centers are \(-k_p/p^2\) and \(-k_q/q^2\), at ordinary distance \(1/(16S)+O(P^{-2})\ge P/(32N^3)+O(P^{-2})\), while their candidate half-widths sum to at most \(4bP/N^3\). The rounding error is \(o(P/N^3)\), since \(P/N\) grows as a fixed power. The centers are inside a short common lift of the circle, so the distance is also the circular one. Therefore
+\[
+ \int b_p^\sharp(u)b_q^\sharp(u)\,du=0,\qquad
+ \langle b_p^\sharp-\mu,b_q^\sharp-\mu\rangle=-\mu^2,
+\]
+and the first equality remains exact after multiplication by **any** nonnegative original spectral intensity at \(u\). This is the same selected positive family of actual quotient coefficients, but the unfiltered spatial overlap has complete cancellation. In Fourier language the positive weighted actual frequencies on that dyad are not all the coefficients of the circle inner product; the rest cannot be discarded when translating it into geometry. This is an arithmetic endpoint obstruction, not a proof against an excess-only receiver with genuinely controlled complementary frequencies.
+
+## 5. The exact shared-anchor spatial observable
 
 For a genuine binary score \(c\) define
 \[
@@ -100,3 +124,6 @@ The expectation means independent uniform lifts at the fixed point \(u\). This i
 In (4) the unweighted complete \(s=0\) term is \(\sum_c r_c^3\) per prime pair. For **nonzero** \(c\) it is \(O(Ln^2)\); \(c=0\) can be of order \(n^3\) and must be treated separately. Deleting zero anchors replaces the third spatial factor by \(|F(\phi-\theta)|^2-r_0\), which is signed. In particular positive mass on a band restriction cannot simply be lower bounded in the full centered anchor Gram. Restricting the two lift factors to \(\Omega\) would also convolve their Fourier coefficients, so their unfiltered same-score arithmetic upper then needs a separate proof.
 
 For scale only: if two original angles each have \(|F|\ge c n\) with \(c>1/\sqrt2\), Cauchy after removing their constant means gives \(|F(\phi-\theta)|\ge (2c^2-1)n\). Thus a genuine overlap at \(\mu/P\) could produce inside this near-unit band a positive local shared-anchor contribution at scale \(V^6\mu/P=T/(PV^2)\) per pair. At \(V\asymp n\), even \(T=n^{5+\delta}\) gives only \(P n^{3+\delta}\) after pooling \(K\asymp P\) names, below the known \(Ln^4P\) unpruned same-anchor cap for \(0<\delta<1\). This does not rule out an improved shell-specific or signed receiver. It identifies exactly why neither solid geometric overlap nor an automatically near-unit difference angle, by itself, defeats the known physical count.
+
+
+The \(n^2\) coalescence loss is sharp for the **same-band spatial model** even with nonzero genuine anchors. In the eccentric endpoint let \(r_c^{(1)}\) count first-slab physical chords and insert \(1_\Omega|F_1|^2\) in the lift averages defining \(W^\Omega_{p,c}\). On the unshifted common image there are unique retained lifts \(\theta,\phi\), and all first-slab phases at \(\theta,\phi,\phi-\theta\) are uniformly close to \(1\). Thus each \(\sum_{c\ne0}r_c^{(1)}W^\Omega_{p,c}\) is comparable to \(N^4/p\): the extra anchor sum is exactly \(|F_1(\theta)|^2-N\). The same-anchor product \(\sum_{c\ne0}r_c^{(1)}W^\Omega_{p,c}\overline{W^\Omega_{q,c}}\) is instead comparable to \(N^6/(pq)\), since the anchor sum is \(|F_1(\phi-\theta)|^2-N\). Integrating on the same actual common image leaves a ratio \(\asymp N^2\) between the coalesced product and the genuine common-anchor product. Both have the physical nonzero anchors; phase coherence alone does not supply anchor coincidence or improve this loss. As already noted, the restricted lift averages are not the unrestricted integer anchored Gram.
