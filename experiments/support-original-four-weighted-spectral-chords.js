@@ -2052,3 +2052,100 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(panels===5&&sameP>0&&pairedRight>0&&omissions>0&&observedCodeg>0);
   console.log('PASS physical pure cubic GAP dilation graph: ranks 1–5, '+edgesTotal+' true edges, '+sameP+' actual same-prime neighbour collisions, '+pairedRight+' dual readout checks, '+omissions+' nonprimitive edges excluded, max tested codegree '+observedCodeg);
 }
+
+
+// Single- and square-prime dilation on genuine pure/nonpure cubic scores.
+// The physical pair codegrees are compared with their true factor banks.
+{
+  const J=5, primes=[5n,7n], profiles=[[1000],[1000,24,3],[1000,24,3,34,2]];
+  const gc=(x,y)=>{x=x<0n?-x:x;y=y<0n?-y:y;while(y)[x,y]=[y,x%y];return x;};
+  function box(H,i=0,pre=[]){
+    if(i===H.length)return [pre];
+    return Array.from({length:H[i]},(_,j)=>j).flatMap(j=>box(H,i+1,[...pre,j]));
+  }
+  let panels=0, arcs=0, codegrees=0, p1=0,p0=0,p2Norm=0,p2Mixed=0,p2Pell=0,guarded=0;
+  for(const kappa of [0,-1,-3,7])for(const power of [1,2])for(const prof of profiles){
+    const f=x=>x*x*x+BigInt(kappa)*x, K=BigInt(kappa);
+    const scale=(2*J)**power;
+    const H=prof.slice();
+    if(power===2) H[0]=15000;
+    const r=H.length, offset=f(-4n), axes=[1n], high=[];
+    for(let i=1;i<r;i++){
+      const x=1000n*20n**BigInt(i-1);
+      high.push(x);axes.push(f(x));
+      assert(axes[i]>axes.slice(0,i).reduce((z,a,j)=>z+2n*BigInt(H[j]-1)*a,0n));
+    }
+    const value=v=>axes.reduce((s,w,j)=>s+w*BigInt(v[j]),0n);
+    const Z=box(H.map(s=>Math.max(1,Math.floor(s/scale)))).map(v=>({v,z:value(v)}));
+    assert(Z.length>0&&Z[0].z===0n&&new Set(Z.map(x=>x.z.toString())).size===Z.length);
+    const A=new Map();
+    for(let x=-4n;x<=24n;x++){
+      const a=f(x)-offset;
+      if(a>=0n&&a<BigInt(H[0])&&!A.has(f(x).toString()))A.set(f(x).toString(),{x,v:[Number(a),...Array(r-1).fill(0)]});
+    }
+    for(let i=1;i<r;i++){
+      const x=high[i-1],v=Array(r).fill(0);
+      v[0]=Number(-offset);v[i]=1;
+      A.set(f(x).toString(),{x,v});
+    }
+    const vertices=[...A.values()];
+    assert(vertices.length>6&&vertices.every(o=>offset+value(o.v)===f(o.x)));
+    const isBad=(x,p)=>power===2&&kappa===-1&&( (2n*x-2n)===0n||(2n*x+2n)===0n||
+                                                           (2n*x-2n)%p===0n||(2n*x+2n)%p===0n );
+    if(power===2&&kappa===-1){
+      assert(f(6n)-f(4n)===6n*25n&&((6n-4n)**2n+4n*K)===0n);
+      assert(isBad(6n,5n)&&isBad(4n,5n));
+    }
+    const R=new Map();
+    for(let i=0;i<Z.length;i++)for(const p of primes)for(const x of vertices){
+      if(isBad(x.x,p)){guarded++;continue;}
+      const pp=p**BigInt(power),v=x.v.map((u,j)=>u+Number(pp)*Z[i].v[j]);
+      assert(v.every((u,j)=>u>=0&&u<2*H[j]));
+      const D=offset+value(v), key=p+','+D;
+      assert(D===f(x.x)+pp*Z[i].z);
+      if(!R.has(key))R.set(key,[]);
+      R.get(key).push({i,p,D,x:x.x});
+      arcs++;
+    }
+    const count=new Map(), obs=new Map();
+    for(const p of primes)for(const a of vertices)for(const b of vertices){
+      if(isBad(a.x,p)||isBad(b.x,p))continue;
+      const pp=p**BigInt(power),d=f(a.x)-f(b.x);
+      if(!d||d%pp!==0n)continue;
+      const s=d/pp, j=a.x-b.x, X=a.x+b.x, W=a.x*a.x+a.x*b.x+b.x*b.x+K;
+      assert(s*pp===j*W&&j!==0n&&W!==0n);
+      if(power===1){
+        if(j%p===0n){assert((j/p)*W===s);p1++;}
+        else{assert(s%j===0n&&W===(s/j)*p);p0++;}
+      }else{
+        if(j%(p*p)===0n){assert((j/(p*p))*W===s);p2Norm++;}
+        else if(j%p===0n){
+          const a0=j/p,b0=W/p;
+          assert(W%p===0n&&a0*b0===s);
+          const p1=a0*a0*p-2n*b0;
+          assert(p1*p1+3n*a0*a0*X*X===4n*b0*b0-4n*K*a0*a0);
+          p2Mixed++;
+        }else{
+          assert(s%j===0n&&j*j+4n*K!==0n);
+          assert(3n*X*X-4n*(s/j)*p*p===-j*j-4n*K);
+          p2Pell++;
+        }
+      }
+      const key=s.toString();
+      count.set(key,(count.get(key)??0)+1);
+    }
+    for(const es of R.values()){
+      assert(new Set(es.map(o=>o.i)).size===es.length);
+      for(let i=0;i<es.length;i++)for(let j=i+1;j<es.length;j++){
+        const a=es[i],b=es[j],delta=Z[b.i].z-Z[a.i].z,key=a.i+','+b.i;
+        assert(a.i<b.i&&a.D===b.D&&a.p===b.p&&delta!==0n&&f(a.x)-f(b.x)===delta*(a.p**BigInt(power)));
+        obs.set(key,(obs.get(key)??0)+1);codegrees++;
+      }
+    }
+    for(let i=0;i<Z.length;i++)for(let j=i+1;j<Z.length;j++)
+      assert((obs.get(i+','+j)??0)===(count.get((Z[j].z-Z[i].z).toString())??0));
+    panels++;
+  }
+  assert(panels===24&&arcs>10000&&codegrees>0&&p1>0&&p0>0&&p2Norm>0&&p2Mixed>0&&p2Pell>0&&guarded>0);
+  console.log('PASS elementary cubic GAP prime/square dilation: '+panels+' pure/nonpure shape panels, '+arcs+' physical edges, '+codegrees+' observed codegrees, first-depth arms '+p1+'/'+p0+', square arms '+p2Norm+'/'+p2Mixed+'/'+p2Pell+', '+guarded+' degenerate prime incidences excluded');
+}
