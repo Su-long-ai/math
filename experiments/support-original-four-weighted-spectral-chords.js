@@ -280,3 +280,105 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     if(i*ds[0]+j*ds[1]+k*ds[2]+l*ds[3]===0)assert(i===j&&j===k&&k===l);
   console.log('PASS all-amplitude algebra: exact signed Abel, true p='+pp+', 32 distinct signed-score-isolated cubic roots, four private octets, non-permutation integer lag return');
 }
+
+
+// The fixed-lag two-zero-type conic cap, and an actual eight-octet joint
+// literal return. This second sample has extra (known) lag relations; the
+// earlier four-octet sample tests short-lag irreducibility separately.
+{
+  let tested=0;
+  for(const pp of [17,23,31,41])for(const kappa of [-3,0,2]){
+    const inv2=(pp+1)/2;
+    for(let a=0;a<pp;a++){
+      const heights=new Map();
+      for(let r=0;r<pp;r++)for(let s=0;s<pp;s++)if(r!==s){
+        const S=mod(2*a-r,pp);
+        if(mod(r*r+r*s+s*s+3*S*S+4*kappa,pp))continue;
+        const H=mod(4*S*S-(r-s)**2,pp);
+        heights.set(H,(heights.get(H)??0)+1);
+        assert(heights.get(H)<=4);
+        // The readable bottom score combination has different pair type
+        // in the minus case and the plus case.
+        for(const ep of [-1,1]){
+          const aa=a,bb=mod(a-r,pp),cc=mod((S+s)*inv2,pp),dd=mod((S-s)*inv2,pp);
+          const ff=v=>v**3+kappa*v;
+          assert.equal(mod(ff(aa)-ff(bb)-ff(cc)+ff(dd),pp),0);
+          const T=mod((ff(aa)+ff(bb)+ep*(ff(cc)+ff(dd)))*inv2,pp);
+          assert.equal(mod(ep===1?ff(aa)+ff(dd):ff(aa)-ff(cc),pp),T);
+        }
+        tested++;
+      }
+    }
+  }
+  assert(tested>100);
+  const fm=x=>x*x*x;
+  const powmod=(x,k,p)=>{let r=1;for(let y=mod(x,p),e=k;e>0;e>>=1,y=y*y%p)if(e&1)r=r*y%p;return r;};
+  const score=(a,b)=>fm(a)-fm(b);
+  const rec=(X,h)=>{
+    const [a,b,c,d]=X;
+    return [[a,b,c,d],[a,c,b,d],[a,-d,b,-c]][h];
+  };
+  const port=(X,Y,p,h,mask)=>{
+    const [a,b,c,d]=rec(X,h),[e,f,g,l]=rec(Y,h);
+    const C=score(a,b)-score(e,f), t=score(a,b)-score(c,d);
+    assert.equal(C,score(c,d)-score(g,l));
+    assert.equal(t,score(e,f)-score(g,l));
+    const j=a-b,k=c-d,r=e-f,s=g-l;
+    let I=1;
+    for(const q of [C,j-r,k,s,k-s,j*k-r*s])I=I*mod(q,p)%p;
+    if(!I)return null;
+    const R=(a,b,i)=>mask>>i&1?[-b,-a]:[a,b];
+    const [x,y]=R(a,b,0),[u,v]=R(c,d,1),[A,Z]=R(e,f,2),[U,V]=R(g,l,3);
+    assert.equal(score(x,y)-score(u,v),t);
+    assert.equal(score(A,Z)-score(U,V),t);
+    const gx=x-u,gy=y-v,gX=A-U,gY=Z-V;
+    const cp=mod(fm(x)-fm(u)-fm(A)+fm(U),p);
+    const N=mod(gx*gy-gX*gY,p),D=mod((gx-gX)*(gy-gY),p);
+    if(!cp||!N||!D)return null;
+    return {H:cp*N%p*powmod(D,p-2,p)%p,I,C,t};
+  };
+  const scales=[1,12,18,20,9,10,2,24], signs=[1,1,1,1,-1,-1,-1,-1];
+  let hit;
+  const prim=q=>q>=2&&Array.from({length:Math.floor(Math.sqrt(q))-1},(_,i)=>i+2).every(d=>q%d);
+  outer: for(let pp=401;pp<1900;pp++){
+    if(!prim(pp)||pp%3!==2)continue;
+    const bins=Array.from({length:pp},()=>[]);
+    for(let a=1;a<=42;a++)for(let b=1;b<=42;b++)if(a!==b)bins[mod(score(a,b),pp)].push([a,b,score(a,b)]);
+    const lagR=new Map();
+    for(const L of bins)for(const a of L)for(const b of L)if(a[2]>b[2]&&new Set([...a.slice(0,2),...b.slice(0,2)]).size===4){
+      const t=a[2]-b[2];if(!lagR.has(t))lagR.set(t,[]);
+      lagR.get(t).push([...a.slice(0,2),...b.slice(0,2)]);
+    }
+    for(const [t,B] of lagR)for(const A of B)for(const D of B){
+      if(score(A[0],A[1])===score(D[0],D[1]))continue;
+      const raw=[...A,...D];
+      if(new Set(raw).size!==8)continue;
+      const scaled=scales.flatMap(k=>raw.map(x=>k*x));
+      if(new Set(scaled).size!==64)continue;
+      const signedres=scaled.map(x=>Math.min(mod(fm(x),pp),mod(-fm(x),pp)));
+      if(signedres.includes(0)||new Set(signedres).size!==64)continue;
+      const signed=[1,-1,-1,1,-1,1,1,-1];
+      let subsets=[0];
+      for(let j=0;j<8;j++)subsets=subsets.concat(subsets.map(x=>x+signed[j]*fm(raw[j])));
+      if(subsets.slice(1,-1).includes(0))continue;
+      for(let h=0;h<3;h++)for(let mask=0;mask<16;mask++)if(port(A,D,pp,h,mask)){
+        hit={A,D,t,pp,h,mask,scaled};
+        break outer;
+      }
+    }
+  }
+  assert(hit);
+  const {A,D,t,pp,h,mask,scaled}=hit, base=port(A,D,pp,h,mask);
+  let T=0,C=0,H=0,I0=1,I1=1;
+  scales.forEach((s,j)=>{
+    const v=port(A.map(z=>s*z),D.map(z=>s*z),pp,h,mask);
+    assert(v);
+    assert.equal(v.t,s**3*t);assert.equal(mod(v.t,pp),0);
+    assert.equal(v.H,base.H*powmod(s,3,pp)%pp);
+    assert.equal(v.I,base.I*powmod(s,9,pp)%pp);
+    T+=signs[j]*v.t;C+=signs[j]*v.C;H=mod(H+signs[j]*v.H,pp);
+    if(j<4)I0=I0*v.I%pp;else I1=I1*v.I%pp;
+  });
+  assert.equal(T,0);assert.equal(C,0);assert.equal(H,0);assert.equal(I0,I1);
+  console.log('PASS live native fixed-lag chart: '+tested+' two-zero conic points, 64 distinct signed-isolated pure cubic roots at p='+pp+', literal chart '+h+'/'+mask+', actual joint (t,C,H,I) return');
+}
