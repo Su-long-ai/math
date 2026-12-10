@@ -1,0 +1,37 @@
+# Original eight-root union over a free modulus and a free polynomial gap parameter
+
+Let \(A\subset[-M,M]\cap\mathbb Z,\ n=|A|\); let \(f\) be any fixed cubic over the integers with nonzero leading coefficient. Fix four nonconstant integer polynomials \(P_1,\dots,P_4\). In an original scalar equality \(\sum_{j=1}^4f(x_j)=\sum_{j=1}^4 f(y_j)\), put \(h_j=x_j-y_j\). Count the octet if, for **some** large prime \(p\) and **some** parameter \(u\bmod p\),
+\[
+                        h_j\equiv P_j(u)\pmod p \qquad(1\le j\le4).        \tag{1}
+\]
+No gap value, prime, parameter, or four pairs of residue names is specified in advance. At this witness require only that each used true raw residue leaf \(E_r=A\cap(r+p\mathbb Z)\) satisfies the original scalar bound \(T_8(E_r)\ll L|E_r|^5\), where \(L=M^{o(1)}\) uniformly. Exclude finitely many primes where some \(P_i\) reduces to a constant. Then the **union of original octets** costs \(O(L n^5)\). The eight raw residues can all be different. In particular this includes the freely translated matching of two four-point residue configurations (\(P_j(u)=u\) for all \(j\)); it is not the previous theorem for repeated raw names. One can take the finite union over pairings, or \(M^{o(1)}\) polynomial templates of fixed degrees and polynomially bounded coefficient height, provided the reduction and uniformity conditions hold.
+
+For every \(p\gtrsim\sqrt M\) the leaf condition is guaranteed on all used nonstationary classes \(p\nmid f'(r)\) by the [horizontal-level sixth and five-anchor theorem](original-all-moduli-repeated-label-octet-union.md). Thus (1) gives an unconditional deletion on general raw sets for all such witnesses. The proof does not assert that an arbitrary above-endpoint octet has such a witness.
+
+**Separate the exact algebraic configurations first; these need not have few prime marks.** For each \(i\) and each integer \(h\), define the finite (complex) menu
+\[
+             \mathcal V_{ij}(h)=\{P_j(\alpha):P_i(\alpha)=h,\ \alpha\in\mathbb C\}.
+\]
+This has at most \(\deg P_i\) members. If for at least one \(i\) all \(h_j\in\mathcal V_{ij}(h_i)\), count the original octet just once, irrespective of any witnesses. Fix the \(i\)-th physical pair and one physical endpoint in each other pair (five actual roots). The three other integer endpoints now have \(O_P(1)\) possibilities; the condition is necessary even if different \(\alpha\)'s are used for different \(j\). Hence the full exceptional stock is \(O_P(n^5)\) without any modular or scalar counting. One must not mark this part over all moduli: a true exact parallel-gap pattern may have arbitrarily many marks.
+
+**Five physical anchors for the remaining octets.** Fix a witness \((p,u)\) and four negative-shore residue labels. Equation (1) determines the four positive-shore labels. Keep only patterns having at least one true nonexceptional realization and satisfying the necessary modular score equality. Let \(n_{j,+},n_{j,-}\) be the eight actual leaf sizes. By Hölder on the true integral and the individual leaf hypotheses this label pattern costs at most \(L\prod_j(n_{j,+}n_{j,-})^{5/8}\). No distinctness of the residue names or independence among labels is required.
+
+Choose a completed pair \(i\) uniformly, anchor both its shores, and independently choose one of the two shores of each remaining pair. Every slot is selected with probability \(1/4+(3/4)(1/2)=5/8\); AM–GM bounds the fractional cost by the mean of the 32 ordinary five-anchor products. The enumerating anchors range independently over their prescribed true leaves. In particular they need not themselves belong to a single scalar-equal octet.
+
+For a fixed ordered five-anchor list, set \(h_i\) equal to its actual completed difference. Predict the four actual-score differences over \(\mathbb Z[T]\): the completed pair contributes its actual \(f(x_i)-f(y_i)\); an anchored negative root \(z\) on another pair contributes \(f(z+P_j(T))-f(z)\); an anchored positive root \(z\) contributes \(f(z)-f(z-P_j(T))\). Call the sum \(S_i(T)\). The modular score compatibility of the *whole label pattern* gives \(S_i(u)=0\bmod p\), while \(P_i(u)=h_i\bmod p\). Consequently
+\[
+          p\mid R=\operatorname{Res}_T(P_i(T)-h_i,S_i(T)).
+\]
+As a polynomial in the five independent anchors, \(R\) is **not identically zero**. Over the rational-function field in the two completed anchors, every root \(\alpha\) of \(P_i(T)-h_i\) is transcendental over \(\mathbb Q\); in particular \(P_j(\alpha)\ne0\). The other three anchor variables are algebraically independent even after adjoining \(\alpha\). For any of them \(z\), the coefficient of \(z^2\) in \(S_i(\alpha)\) is \(3\,\mathrm{lc}(f)\,P_j(\alpha)\ne0\), for either anchored shore. Thus the two polynomials have no common root generically. This proof does not use a sign assumption on the polynomial gap rates.
+
+If \(R\ne0\) at the five integers, its polynomial height gives at most \(L\) possible primes. For each, \(P_i(u)=h_i\) has boundedly many solutions; all eight classes are then determined by the anchors and \(u\). This prices this branch by \(L n^5\).
+
+**Specialization \(R=0\) does not cost a free extra parameter.** The elementary product-set zero bound (induct on variables, or Schwartz–Zippel over characteristic zero) gives \(O_P(n^4)\) exceptional ordered five-anchor lists on \(A^5\). The two completed slots and all three single anchored slots each predict exactly their fixed anchor as integer. For each of the other three slots the predicted integers lie in the finite menu \(z\pm\mathcal V_{ij}(h_i)\), with the sign determined by the anchored shore. At least one of the eight actual leaves must contain an extra true root outside its predicted menu. Otherwise every true realization of that label pattern would have the same completed pair and three single anchors, and all its actual \(h_j\)'s would be in \(\mathcal V_{ij}(h_i)\): it would belong to the exact stock already removed. This argument applies even when some leaf names coincide.
+
+Adjoin one such root \(v\in A\) and its slot, at cost \(O(n)\). At an anchored slot this supplies a genuine nonzero raw difference divisible by \(p\). At an unanchored slot let \(b\) be the actual signed difference between this extra root and the relevant fixed anchor. The nonzero integer
+\[
+               \operatorname{Res}_T(P_i(T)-h_i,\ P_j(T)-b)
+\]
+is divisible by \(p\): it is nonzero precisely because \(b\) was not predicted by any complex root of \(P_i(T)=h_i\). Both certificates are polynomially bounded, hence afford only \(L\) choices of prime, then \(O_P(1)\) choices of its parameter and a unique list of labels. The exceptional-anchor surcharge is therefore \(O_P(n^4)\cdot O(nL)\), as claimed. All nonexact patterns may in fact be counted with their witnesses, while the exact branch is only claimed in the unmarked union.
+
+The same proof permits **composite** witnesses if the number of admissible solutions \(P_i(u)=h_i\bmod m\) is subpower uniformly for the completed index; the nonzero resultants or differences have at most \(L\) divisors, not just \(L\) prime divisors. For example this covers \(P_i(t)=a_it+b_i\) with fixed nonzero integer rates \(a_i\) and arbitrary fixed offsets of polynomial height. It does not assume a ramified polynomial has boundedly many roots mod every prime power. Nor does it remove the case of four unrelated gap residues at every useful large modulus.
