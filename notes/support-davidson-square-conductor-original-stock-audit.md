@@ -30,6 +30,8 @@ For arbitrary \(w\), the same finite proof has complex \(\widehat w(v)\) and its
 \]
 Thus the unit moment is \(p^2 E_{j,p^2}(w)-pE_{j,p}(w)\), not a positive physical count to which an input cutoff can simply be majorized. Majorizing only at the all-numerator level adds \(pE_{j,p}\) of the Gaussian. In particular the \(a=0\) term in that majorant is of order \(H^{2j}\). This cannot be erased by an assumed monotonicity of unit moments.
 
+There is even a literal positive-weight monotonicity counterexample inside the original raw-height range: take the distinct actual roots \(x=1,\ y=1+p\), both units. Then \(y^3-x^3\) has exact \(p\)-depth one. Starting from weight 1 at \(x\), adding weight \(\varepsilon>0\) at \(y\) changes \(\sum_a^*|F_w(a)|^{2j}\) by \(-2jp\varepsilon+O_j(p^2\varepsilon^2)\), directly by the Ramanujan formula. For sufficiently small \(\varepsilon<c_j/p\) the change is negative, including \(j=2,3\). This disproves the proposed monotonicity on nonnegative original root weights, without claiming the same phenomenon for every unweighted alphabet size.
+
 There is a quantitative obstruction to inserting the actual sparse raw alphabet in (A) while keeping Davidson's short dual window. For \(w\) supported on at most \(n\) distinct residues modulo \(Q\), Parseval and Cauchy give, for *any* frequency set \(B\),
 \[
  {\sum_{v\in B}|\widehat w(v)|^2\over\sum_v|\widehat w(v)|^2}
