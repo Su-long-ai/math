@@ -39,7 +39,7 @@ For fixed \(f(x)=a x^3+b x^2+c x+d\) apply the same argument to the integral coo
 \]
 An original congruence implies the transformed one, and the transformed raw interval still has length \(O_f(M)\). In particular this reduction does not require that primes dividing fixed coefficients be invertible; the implied bound is an upper. The fixed nonzero depressed coefficient assumption is essential to a uniform quadratic pitch.
 
-## 3. Pure cubic: prize the divisorial packet, then trim on the very same band
+## 3. Pure cubic: price the divisorial packet, then trim on the very same band
 
 For \(f(x)=x^3\), congruent cubes modulo \(|k|\) have the same divisor label
 \[
@@ -72,3 +72,7 @@ For the full audit, \(\mathcal H\) consists of true names \((p,t)\), \(t\ne0\) a
 In the last through-origin line branch, the original \(nP^{1/3}/V^2\) term can therefore be replaced by, respectively, (3) or (4) divided by \(V^2\), with \(|k|\asymp Z/P\). At \(M=n^{2+o(1)}\), genuinely top lag \(Z\asymp M^3\), \(P=n^{1+\beta}\), \(0<\beta<\delta\le1\), both become \(L n/V^2\); indeed \(P\ll M\) and \(P/V\ll n\). The linear term, \(\sqrt\mu\), \(\mu\sqrt P\), and \(P^{-1}\) then all save at least \(n^{-(1+\delta)/2+o(1)}\) because \(V^4\gg T/(Ln^2)\). Thus a **globally shared** menu of \(J\le n^{(1+\delta)/2-\varepsilon}\) bounded-degree curves on this highest exact-lag shell costs power-small original absolute signed mass. The existing lesser bound still applies to arbitrary lower heights by reverting to the unconditional score AP estimate.
 
 Finally, for any adapted equation \(G(p,t)\), if \(m\) is the least total degree of its monomials, the true shallow substitution \(p^{-m}G(p,pk)\) has special fibre \(G_m(1,k)\), the initial homogeneous form evaluated at \(p=1\). If this is a monomial, \(p\nmid k\) makes the entire branch divisor-paid. If not, it predicts only boundedly many actual first-active-digit residues for each good \(p\), but this alone is not a simultaneous bound on high quotient values or a supplier of a small actual menu. In particular there is no assertion that an arbitrary six- or eight-root stock comes with such a menu.
+
+## Regression receipts
+
+[GitHub Actions 48549684702](https://github.com/Su-long-ai/math/actions/runs/48549684702), job 149163057988, verified 12 pure/nonpure fitted curve panels on 2,450 actual depth-one proper lag names, including the affine divisor, rational resultant, implicit integer locus and signed polynomial lag differences. The stronger physical-square-pitch and same-band receiver ran in [GitHub Actions 48550158729](https://github.com/Su-long-ai/math/actions/runs/48550158729), job 149164694867, on the exact [test commit 4cfcf09d](https://github.com/Su-long-ai/math/commit/4cfcf09df20fa8e81cc952259f70d33a212c5fb7): 560 nonpure prime-power residue panels, 34 genuine pure divisor packets and 546 exact ordered nonidentity congruences checked; one actual six-root deletion keeps the original sampled high band. These validate the formulas, not the asymptotic determinant-method estimate.
