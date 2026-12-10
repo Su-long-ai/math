@@ -917,3 +917,135 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(Math.abs(measured/Q-expected)<1e-8*expected);
   console.log('PASS oscillatory linked-loop relation gate: exact-score alias-aware Haar Hilbert-Schmidt Parseval, '+Q+' frequencies, grouped square '+expected);
 }
+
+
+// Adaptive-mode variance on true cubic octets. The small-p panel calibrates
+// the exact algebra and the physical root projections, not asymptotic
+// superlinear isolation or any putative eighth-moment excess.
+{
+  const N=29,cube=x=>x*x*x;
+  const legs=[],byScore=new Map();
+  for(let a=1;a<=N;a++)for(let b=1;b<=N;b++)if(a!==b){
+    const U=cube(a)-cube(b),e={U,a,b};
+    legs.push(e);
+    if(!byScore.has(U))byScore.set(U,[]);
+    byScore.get(U).push(e);
+  }
+  const proper=(A,B)=>{
+    const z=[...A.raw,...B.raw], signs=[1,-1,-1,1,-1,1,1,-1];
+    if(new Set(z).size!==8)return false;
+    let v=[0];
+    for(let i=0;i<8;i++)v=v.concat(v.map(x=>x+signs[i]*cube(z[i])));
+    return v[255]===0&&!v.slice(1,255).includes(0);
+  };
+  let panel;
+  search: for(const p of [5,7,11])for(let C=-1200;C<=1200;C++){
+    if(!mod(C,p))continue;
+    const bins=Array.from({length:p},()=>[]);
+    const found=new Set();
+    for(const E of legs)for(const F of byScore.get(E.U-C)??[]){
+      const raw=[E.a,E.b,F.a,F.b];
+      if(new Set(raw).size!==4||found.has(E.U))continue;
+      found.add(E.U);bins[mod(E.U,p)].push({U:E.U,R:F.U,core:[E.a,E.b],raw});
+    }
+    for(const source of bins){
+      if(source.length<4)continue;
+      const rows=source.slice(0,18),n=rows.length,q=p*p,may=Array.from({length:n},()=>Array(n).fill(false)),at=new Map();
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+        const t=rows[i].U-rows[j].U;
+        if(!mod(t,p*p)||!proper(rows[i],rows[j]))continue;
+        may[i][j]=may[j][i]=true;
+        for(const v of [t,-t]){
+          const b=mod(v/p,q);
+          if(!at.has(b))at.set(b,new Set());
+          at.get(b).add(v);
+        }
+      }
+      for(let g0=2;g0<=64;g0*=2){
+        const occ=new Map([...at].filter(([,l])=>l.size>=g0&&l.size<2*g0));
+        const tick=new Map();
+        for(const {U,R} of rows)for(const s of [U,R]){tick.set(s,2);tick.set(-s,2);}
+        let seenNeg=false;
+        const W=rows.map((E,i)=>rows.map((F,j)=>{
+          const t=E.U-F.U;
+          if(!may[i][j]||!occ.has(mod(t/p,q)))return 0;
+          if(!tick.has(t)){
+            const z=!seenNeg?-1:1;seenNeg=true;tick.set(t,z);tick.set(-t,z);
+          }
+          return tick.get(E.U)*tick.get(E.R)*tick.get(F.U)*tick.get(F.R)*tick.get(t);
+        }));
+        if(!seenNeg||W.reduce((s,r)=>s+r.reduce((x,y)=>x+y,0),0)<=0)continue;
+        const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((z,a,i)=>z+a*B[i][j],0)));
+        const W2=mm(W,W);
+        const deep=rows.map((E,i)=>rows.map((F,j)=>mod(E.U-F.U,p**3)===0?W2[i][j]:0));
+        const nonzeroDeep=deep.reduce((s,r,i)=>s+r.filter((v,j)=>j!==i&&v!==0).length,0);
+        const expensiveRemoved=W2.reduce((s,r,i)=>s+r.filter((v,j)=>v!==0&&deep[i][j]===0).length,0);
+        const rawDeg=new Map();
+        for(const row of rows)for(const x of row.core)rawDeg.set(x,(rawDeg.get(x)??0)+1);
+        if(nonzeroDeep&&expensiveRemoved&&Math.max(...rawDeg.values())>1){
+          panel={p,q,C,rows,g0,occ,W,W2,deep,rawDeg,nonzeroDeep,expensiveRemoved,tick};
+          break search;
+        }
+      }
+    }
+  }
+  assert(panel);
+  const {p,q,C,rows,g0,occ,W,W2,deep,rawDeg,nonzeroDeep,expensiveRemoved,tick}=panel;
+  const n=rows.length;
+  const denom=2+2*[...tick].filter(([d])=>d>0).reduce((v,[,w])=>v+Math.abs(w),0);
+  assert(denom>0); // W entries are a common scaling of a real even density's five readings.
+  const z=()=>[0,0];
+  const plus=([a,b],[c,d])=>[a+c,b+d];
+  const sub=([a,b],[c,d])=>[a-c,b-d];
+  const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c];
+  const conj=([a,b])=>[a,-b];
+  const scl=([a,b],c)=>[a*c,b*c];
+  const abs2=([a,b])=>a*a+b*b;
+  const close=(a,b)=>assert(Math.abs(a-b)<1e-7*Math.max(1,Math.abs(a),Math.abs(b)));
+  const eq=(A,B)=>{for(let i=0;i<n;i++)for(let j=0;j<n;j++){close(A[i][j][0],B[i][j][0]);close(A[i][j][1],B[i][j][1]);}};
+  const mat=()=>Array.from({length:n},()=>Array.from({length:n},z));
+  const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,i)=>plus(s,mul(v,B[i][j])),z())));
+  const rowsum=A=>A.reduce((z,r)=>r.reduce((x,y)=>plus(x,y),z),[0,0]);
+  const addMat=(A,B,c=1)=>A.map((r,i)=>r.map((u,j)=>plus(u,scl(B[i][j],c))));
+  const angle=(a,b)=>{const v=2*Math.PI*mod(a*b,q)/q;return [Math.cos(v),Math.sin(v)];};
+  const samples=[];
+  for(let a=0;a<q;a++){
+    const J=rows.map((E,i)=>rows.map((F,j)=>W[i][j]?scl(angle(a,(E.U-F.U)/p),W[i][j]):z()));
+    const J2=mm(J,J);
+    const T=rows.map((E,i)=>rows.map((F,j)=>W2[i][j]?scl(angle(a,(E.U-F.U)/p),W2[i][j]):z()));
+    eq(J2,T);
+    const [re,im]=rowsum(J);close(im,0);
+    samples.push({a,J,J2,re});
+  }
+  const uniform=samples.reduce((A,{J2})=>addMat(A,J2,1/q),mat());
+  eq(uniform,deep.map(r=>r.map(x=>[x,0])));
+  const ranked=samples.slice(1).filter(d=>d.re>0).sort((A,B)=>B.re-A.re);
+  const high=ranked.slice(0,Math.max(1,Math.floor(ranked.length/2)));
+  const set=new Set(high.map(d=>d.a)),gamma=high.length/q;
+  assert(high.length>0&&gamma<1);
+  const cond=high.reduce((A,{J2})=>addMat(A,J2,1/high.length),mat());
+  const omitted=samples.filter(d=>!set.has(d.a)).reduce((A,{J2})=>addMat(A,J2,1/q),mat());
+  eq(addMat(uniform,cond,-gamma),omitted);
+  for(let a=0;a<231;a++){
+    const v=rows.map((_,j)=>angle((a+1)*(j+2),j*j+1));
+    const test=omitted.reduce((A,row,i)=>row.reduce((B,e,j)=>plus(B,mul(mul(conj(v[i]),e),v[j])),A),z());
+    close(test[1],0);assert(test[0]>=-1e-8);
+  }
+  const mean=high.reduce((A,{J})=>addMat(A,J,1/high.length),mat());
+  const phi=Array.from({length:q},(_,b)=>high.reduce((w,s)=>plus(w,scl(angle(s.a,b),1/high.length)),z()));
+  close(phi.reduce((s,v)=>s+abs2(v),0),1/gamma);
+  const lim=Math.max(...W.flat().map(x=>x*x)), gmax=Math.max(...[...occ.values()].map(x=>x.size));
+  for(let j=0;j<n;j++){
+    let exact=0,viaPhi=0;
+    for(let i=0;i<n;i++)if(W[i][j]){
+      exact+=abs2(mean[i][j]);viaPhi+=W[i][j]**2*abs2(phi[mod((rows[i].U-rows[j].U)/p,q)]);
+    }
+    close(exact,viaPhi);assert(exact<=lim*gmax/gamma+1e-7);
+  }
+  for(const [root,d] of rawDeg){
+    let score=0;
+    for(let j=0;j<n;j++)if(rows[j].core.includes(root))for(let i=0;i<n;i++)score+=abs2(mean[i][j]);
+    assert(score<=d*lim*gmax/gamma+1e-7);
+  }
+  console.log('PASS adaptive native variance on true cubic octets: p='+p+', C='+C+', '+n+' actual cores, occupancy g='+g0+'..'+gmax+', '+nonzeroDeep+' off-diagonal deep entries, '+expensiveRemoved+' removed by exact p^(e+2), '+high.length+'/'+q+' winning-mode conditional PSD and '+rawDeg.size+' actual root leverage panels');
+}
