@@ -1,6 +1,6 @@
 # A same-prime whole-lag compression test above the original four-spectral diagonal
 
-**Unrestricted cubic eighth moment OPEN.** This test keeps the four original chord coefficients **as weights**, and measures the actual fifth coefficient \(c_t\) for the exact integer lag at its genuine prime. It gives a quantitative alternative in terms of the measured lag spectrum on one positive dyad. There is no theorem forcing that spectrum to meet the compression criterion, and no asserted finite-field character bias.
+**Unrestricted cubic eighth moment OPEN.** This test keeps the four original chord coefficients **as weights**, and measures the actual fifth coefficient \(c_t\) for the exact integer lag at its genuine prime. It gives a direct net-lower test from the actual fourth energy of one positive dyad, and a separate exact-weight refolding test from the measured lag spectrum. There is no theorem forcing that spectrum to meet the compression criterion, and no asserted finite-field character bias.
 
 This is different from the [four-spectral-leg supplier](../checkpoints/original-four-signed-chords-in-one-physical-colour.md) (no whole-lag coefficient) and the [balanced unit-weight whole-lag choice](https://github.com/Su-long-ai/math/blob/441143c72ca9453bb973d68bc33a59dfd71efa03/notes/support-original-band-native-whole-lag.md) (its unconditional scale does not dominate the complete four-chord diagonal). The refolding below preserves the exact four-chord weight and can beat that genuine full reference on a broader measured branch than \(\mu S_D^2\tau^2\gg P\).
 
@@ -31,6 +31,30 @@ The following deletions are permissible **before** the selection below:
 * Use the [true lag-class thin/hub and graph pruning](https://github.com/Su-long-ai/math/blob/441143c72ca9453bb973d68bc33a59dfd71efa03/notes/support-original-band-native-whole-lag.md#3-an-all-band-signed-native-octet-supplier-through-the-true-four-root-lag-classes), with \(\ell=1\). Its losses are absolute unweighted signed-measure losses \(o(V^4/L)\). Here each source weight is at most \(4\tau^2\), so these losses are \(o(S_D^2/L)\) since \(S_D/\tau\gg V^2/L\). In particular actual rosters at the same \((p,t)\) can be assumed large (\(m_{p,t}\gg n^{\epsilon_1}\)) and without raw-root hubs. Thus between two copies of the roster there is a proper compatibility graph whose degrees are \((1-o(1))m_{p,t}\) on **both** shores. A pair is allowed only if the two tuples use eight distinct original roots and the true refolded level \(C\ne0\). Optional fixed-degree unary and genuine chart masks can be included by the cited \(\S4\) density peeling, with \(\beta+2u<\delta\) and small \(u>0\). Those optional masks can supply a live signed physical re-presentation, not necessarily the old measured chord cut.
 
 After these deletions, absorbed over actual primes, each remaining density-one prime still has \(\gg S_D^2/p\) of raw signed weight \(w_U c_t\).
+
+## 1a. The simpler direct whole-board improvement: keep the actual ancestor energy
+
+Before using sparse-lag refolding, compute the true positive spectrum polynomial and its actual fourth energy
+\[
+ A_D(\theta)=\sum_{d\in D}r(d)c_d e(d\theta),\quad
+ x_C=\sum_{E:C} c_Uc_R,\quad E_D=\int |A_D|^4=\sum_C x_C^2.
+\]
+Unlike estimating \(E_D\) only by \(\mu S_D^4\), the **actual** ancestor can be much larger. In a native physical \((C,U\bmod p)\) bin use the original row weight \(b(E)=c_Uc_R\) and \(Z=\sum_E b(E)e(U\theta)\). The same original band gives \(\mathbb E_\Omega Z=\sum_E b(E)c_U\ge\tau\sum_E b(E)\). Jensen and native bin Cauchy therefore give ordinary signed whole-lag mass at least \(\tau^2 E_D/p\) on the untrimmed ledger. This expansion is precisely the original four-spectrum weighted sum of \(c_t\), including its old \(t=0\) term.
+
+For physical screens, preserve the ancestor itself: a true bad row \(E\) is charged at most \(x_{C(E)}b(E)\) in combined squared-vector loss at each bad prime. Signed raw/score aliases spoil \(O(n)\) primes per row, so the pooled squared loss is \(O(n)E_D\), not \(n\) times a different unconditioned energy used against a smaller lower. Nonzero actual unary flag values have \(O(1)\) bad native primes per row. At the exact degenerate nonzero \(C\) row flags (e.g. equal signed gap magnitudes or square-midpoint equality), the usual fixed-row estimates \(\ll Ln\) at each level give squared-vector loss \(\ll Ln S_D^2\); the zero level costs \(L S_D^2\). The excited scale here satisfies \(E_D\ge \mu S_D^4\gg LnS_D^2\) because \(D\) was chosen on the dominant band. After prime isolation, the originally weighted \(t=0\), cross-root contacts, proper subsums of the four directed **chord** scores, and bounded entire-chart failures cost \(LS_D^2\) per prime. True reciprocal-unit requirements, if desired, are imposed by a fixed two-colour unary split **before** Cauchy, not by discarding half a potentially signed sum. Consequently the direct condition
+\[
+                      \tau^2 E_D\gg L P S_D^2
+\]
+gives a genuine *net signed* lower on the full resulting eligible physical ledger, exceeding its untrimmed positive-dyad diagonal from §3. No later filtering by the sign of \(c_t\) is needed.
+
+Two useful stronger-than-the-crude-ancestor tests follow. Write \(K_D=|D-D|/N_D\) (up to the divisor multiplicity). Since \(\sum_Cx_C=(\sum r(d)c_d)^2\), ordinary Cauchy gives \(E_D\gg \tau^4 N_D^3/K_D\). Thus \(S_D/K_D\gg P\) suffices, which is the preferred direct **small doubling** test. Also
+\[
+ S_D^2\le \mathbb E_\Omega |A_D|^2=\sum_C x_C c_C,\qquad
+ E_D\ge \frac{S_D^4}{1+\sum_{0\ne t\in D-D}c_t^2}
+\]
+by a second Cauchy. So the direct board also succeeds if
+\(S_D^2\tau^2\gg P(1+\sum_{0\ne t\in D-D}c_t^2)\).
+These are actual unshifted-circle identities. They do not force small doubling or spectral compression on every measured dyad.
 
 ## 2. Exact four-spectral weighted refolding, with no selection by lag sign inside one roster
 
@@ -86,7 +110,7 @@ For a data-level certificate set \(D_*= \{t\in(D-D)\setminus\{0\}: |c_t|\ge a_0\
  \mathcal L_p\ll LB_*/P
  \le \frac{L}{P}\min\!\left( \sqrt{|D_*|G_*},\,G_*/a_0\right).
 \]
-In particular it suffices that \(P B_*\ll S_D^2/L\). The previous high-coefficient test \(\mu S_D^2\tau^2\gg P\) follows by \(G_*\le1/\mu\) and \(a_0=\tau^2n^{-\epsilon_0}\). A genuine power reduction in the **measured** spectral energy \(G_*\) on the actual difference set improves it. Alternatively, no cutoff calculation is needed for the sufficient geometric condition
+In particular it suffices that \(P B_*\ll S_D^2/L\). This is an **actual lag-spectrum \(\ell^1\)** criterion. The size and energy estimates on \(B_*\) alone need not improve the direct ancestor tests in §1a. A sufficient geometric condition for the flow proof is
 \[
  |D-D|\ll \mu S_D^4/(L P^2).
 \]
@@ -94,7 +118,7 @@ Indeed \(B_*\le\sqrt{|D-D|/\mu}\). Writing \(|D-D|\asymp K_D N_D\) up to divisor
 \[
  \tau\sqrt{S_D H_D/K_D}\gg P,\qquad H_D=\mu S_D^2.
 \]
-If \(\mu S_D\asymp_L1\), it becomes \(\tau H_D/\sqrt{K_D}\gg P\), which can hold when the old \(\tau^2 H_D\gg P\) test fails (for small true doubling \(K_D\)). One does not get the needed small doubling from the usual energy-to-BSG implication alone: \(\mu\tau^4 |D|^4\) only supplies relative energy of order at least \(\mu S_D\tau^2\), not the stronger quantitative bound on \(K_D\) needed here. The alternative is expressed in already measurable quantities; no interpolation substitutes a freely chosen difference sequence for the real one.
+Under spectral saturation this becomes \(\tau H_D/\sqrt{K_D}\gg P\), but for small doubling the direct energy test in §1a is preferable whenever the old \(\tau^2 H_D\) threshold itself fails. The extra use of the flow criterion is a **small actual \(B_*\)** not adequately reflected by doubling or the \(\ell^2\) test, for example when the relevant lag coefficients are sparse but sharper than \(\tau^2\). No claim is made that such a branch covers the observed spectrum. If comparison is required against the diagonal on the entire spectrum rather than on \(D\), replace \(S_D^2\) in the benchmark by \(S_{\rm all}^2=(\sum_{d\ne0}r(d)c_d^2)^2\). On a fourth-saturated band the dominant-contraction dyad above already has \(S_D\gg S_{\rm all}/L\) by Parseval; this is not assumed on all bands.
 
 ## 4. A complementary level-local projection
 
