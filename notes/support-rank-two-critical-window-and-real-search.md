@@ -1,0 +1,70 @@
+# Remaining balanced rank-two cubic window: exact translate search and a gcd exclusion
+
+**Unrestricted \(n^5\) remains OPEN.** This records the parameters not covered by the genuine raw-projection bound and the preceding high-tilt/far-shell theorem. The finite computations are on fixed pure/nonpure cubics and actual scores, not a random model in place of the integer equation. A negative search within sampled coefficients is not a theorem about the full parameter window.
+
+## Necessary physical parameters
+
+Take a fixed cubic, a genuine one-sign raw interval of span \(H\le N\) starting at true raw height \(N\), and \(m\) distinct root scores in one integer rank-two GAP with sides \(U,V\), \(W=UV\), physical steps \(b,c\), common stride \(g=\gcd(b,c)>0\), and \(K=\max(|c|/U,|b|/V)\). Use an actual narrow height shell and actual end-to-end raw span, not a containing interval padded with zero stock. Write
+\[
+ s=\log_W m,\quad h=\log_W H,\quad \nu=\log_W N,\quad
+ \kappa=\log_W K,\quad \gamma=\log_W g,\quad
+ d=\log_W |A-A|.
+\]
+For balanced \(U,V=W^{1/2+o(1)}\) on the critical polynomial-height shell \(N\le m^{2+o(1)}\), an alleged fixed-power excess \(s>1/3\) must satisfy, up to the usual subpower slacks,
+\[
+ \frac13<s\le\frac25,\qquad
+ 4s-1\le d\le\min(h,2s),\qquad
+ d\le h\le\nu\le 2s+o(1),\qquad
+ \kappa\ge 2\nu+h-1,\quad
+ \kappa-\gamma\ge 3s-1.
+                                                                    \tag{1}
+\]
+The existing fixed-rank theorem gives \(s\le2/5\). The [true raw projected eighth bound](../checkpoints/original-cubic-eighth-raw-projection-slices.md) gives \(T_8(A)\ll Lm^4 |A-\lambda A|\) for every fixed real \(\lambda\ne0\); Cauchy on the actual four-score sum box gives \(T_8(A)\gg m^8/W\). In particular \(d\ge4s-1\), and small raw sumsets are disallowed too. The exact full score diameter is \(\asymp_f N^2H\le |b|U+|c|V\), giving the first tilt lower. The whole score box fits in a rank-one progression of step \(g\) and length \(O(1+WK/g)\), so the rank-one theorem gives the second. In particular the interesting finite cases are not the known simple mixed-radix interval model and must use genuinely primitive-high steps or nontrivial geometry.
+
+On the interior \(h<2s\) with a fixed margin, the [real adjacent-gap high-tilt upper](support-rank-two-cubic-adjacent-gap-high-tilt-upper.md) additionally forces
+\[
+             \kappa\le \nu+3(h-s),
+                  \qquad \nu\le 2h+1-3s .                            \tag{2}
+\]
+The second is also obtained from the two opposing tilt inequalities. The \(h=2s\) sparse boundary cannot be removed with the adjacent-gap argument, since its \(\sqrt H\) term may itself be \(m\). On the genuinely critical height \(\nu=2s\), the offset consequence of (2) is weaker than \(h\ge4s-1\) in (1), so do not count that offset comparison twice. The actual coefficient \(K\) restriction itself can be stronger and is observed by the search.
+
+### Uniform common-divisor exclusion with exact arbitrary higher lifts
+
+For the fixed depressed cubic \(X^3+\kappa_f X\) with \(\kappa_f\ne0\), the number of actual \(X\) in an interval of length \(H\) having a specified score modulo \(q\) is
+\[
+                      O_L(1+H/\sqrt q).                            \tag{3}
+\]
+For a pure cubic, or without a nonzero centered linear coefficient hypothesis, the analogous elementary worst-case bound is \(O_L(1+H/q^{1/3})\). The bounds are used only at moduli of polynomial physical height. For instance the common step \(g\) divides two distinct true score differences and so is \(O_f(M^3)\).
+
+Here is a divided-difference proof of (3), avoiding derivative-lifting assumptions on a variable target. Fix a prime power \(p^e\). At \(p\nmid 3\kappa_f\), any residue \(X\equiv0\bmod p\) in the target is simple: the divided difference \(X^2+XY+Y^2+\kappa_f\) is a unit for two such roots, so that there is only one raw residue mod \(p^e\) on this branch. At any other raw residue \(t\bmod p\), three solutions in three distinct classes mod \(p^{\lceil e/2\rceil}\) would have second divided difference \(X_1+X_2+X_3\) divisible by \(p\), since its Lagrange formula uses three values \(f(X_i)-\mathrm{target}\) all divisible by \(p^e\) and products of two denominator differences of total valuation \(<e\). This contradicts \(3t\ne0\bmod p\). There are at most three initial raw roots mod \(p\), so at most six classes at the stated square-root stride.
+
+For each of the finitely many primes dividing \(3\kappa_f\), choose a fixed \(B\) with \(2(B-v_p(3))>v_p(\kappa_f)\) and partition modulo \(p^B\). In a cluster \(3t\not\equiv0\bmod p^B\) the same three-value formula, at distinct classes modulo \(p^{\max(0,\lceil(e-B+1)/2\rceil)}\), gives divisibility by \(p^B\), a contradiction. In the other clusters \(X^2+XY+Y^2\) has valuation larger than \(v_p(\kappa_f)\), so the first divided difference has valuation exactly \(v_p(\kappa_f)\); all such roots within the cluster agree mod \(p^{\max(0,e-v_p(\kappa_f))}\). Refining or coarsening to one common modulus \(p^{\max(0,\lfloor e/2\rfloor-C_f)}\) thus leaves \(O_{f,p}(1)\) classes for that fixed bad prime. Combine these with the good powers by CRT; the total modulus is \(\gg_f\sqrt q\) and the number of classes is \(O_L(1)\). The original fixed nonmonic cubic is transferred by the injective affine map \(X=3a_f x+b_f\): an original congruence implies the centered congruence at the same \(q\), and the raw interval grows by only a fixed factor. No inversion mod a bad prime is required.
+
+In the pure case use four points, the third divided difference, and \(p^{\lceil e/3\rceil}\) with the same proof: four distinct residues there would make a unit leading coefficient divisible by \(p\). A fixed nonunit leading coefficient can instead lose a fixed number of powers at its finitely many primes. All solutions to the common GAP residue are covered by these statements. Thus on a genuine \(m\gg L\) excess the remaining parameters also have
+\[
+  \gamma\le 2(h-s)\quad\text{for the nonpure depressed cubic},\qquad
+  \gamma\le 3(h-s)\quad\text{in the pure/general cube-root bound}.    \tag{4}
+\]
+The rest of the obstruction is not simply a very large score content in a short raw interval.
+
+## Exact maximization over translations of a fixed integer coefficient pair
+
+After a reflection/swap for square boxes assume positive primitive \(b',c'\), \(b'\le c'\), original \(b=gb',c=gc'\), and \(c'>U\). For each residue \(r\) of the actual scores mod \(g\), write \(F_x=(f(x)-r)/g\) on that genuine group. For fixed primitive \(b',c'\) each \(x\) gives integer digits
+\[
+ r_x\equiv (b')^{-1}F_x\bmod c',\quad 0\le r_x<c',\qquad
+ y_x=(F_x-b' r_x)/c' .
+\]
+If \(a=r+g(b'l+c'k)\), membership in the actual GAP is equivalent to finding the circular representative \(r_x+c'\epsilon\in[l,l+U)\) and requiring \(y_x-b'\epsilon\in[k,k+V)\). Thus finding the best \(a\) is an exact integer rectangle maximum on actual digits, with a single lifted copy at the horizontal wrap. It suffices to start each horizontal or vertical window at an observed digit: shift its left edge to the first point retained. The runner uses a sweep and a range-add maximum tree for the vertical intervals. When a candidate is discarded by the horizontal marginal count, that count is a certified upper on all its translates, not a sampling heuristic. Five small cases with nonprimitive score steps and signed nonpure inputs were checked against brute enumeration of the integer translate histogram.
+
+The first scan proposed coefficients by genuine three/four raw-anchor score determinants, true score differences, a short-direction Bézout constraint, and prime-power/modular seeds. The proposals are sampled, but the translate stage is exact on each. It is useful to distinguish a high true occupancy from four related seed anchors, and to measure actual raw span, both raw sum and difference support, several affine projection supports, actual additive energy of the raw roots, coordinate straight-line occupancy, and exact cubic eighth energy above its finite permutation diagonal. In particular a small count with no eight distinct roots is not a genuine private-octet excess even if the uncentered finite eighth/m^5 normalization happens to exceed one.
+
+The companion *complete small-domain* job chooses four small box widths, a fixed finite list of \(g\)'s and an explicitly logged interval for the largest reduced generator \(c'\). It enumerates all true raw triples and all possible relative \(u\) digits using the minimal-\(u\) anchor. For any noncollinear occupied coordinate triple, with true reduced score differences \(d_1,d_2\), Cramer's rule gives
+\[
+ 0\ne d_1\Delta u_2-d_2\Delta u_1
+        = c'\big(\Delta v_1\Delta u_2-\Delta v_2\Delta u_1\big).
+\]
+Enumerating every possible bounded determinant divisor, solving both congruences for \(b'\), and checking the actual compatible vertical digit span therefore covers **every** coefficient pair in the logged domain which can have a noncollinear coordinate triple. Then apply the exact translate sweep. The resulting maximum is consequently an upper on all genuine noncollinear boxes in these finite windows; collinear support is a separate rank-one pattern. One maximizing witness per candidate-residue group is recorded, not all tied witnesses.
+
+## First targeted scan
+
+[GitHub Actions 48566489226](https://github.com/Su-long-ai/math/actions/runs/48566489226) passed on [251cbb8c55a03a6d1da422f724cb8295014f3a7ccc722f61f9265dc](https://github.com/Su-long-ai/math/tree/251cbb8c55a03a6d1da422f724cb8295014f3a7ccc722f61f9265dc). It covered 32 planned shells, 24,765 distinct proposed coefficient pairs (within their individual shell), 99,092 candidate-residue groups, and 4,417,840 actual digit lifts. Square side lengths ranged from 16 to 352, with \(x^3\) and \(x^3-7x\). Its maximum exact occupancy was five; the best observed \(m/W^{1/3}\) was \(4/16^{2/3}\simeq0.630\). For sides at least 112 the best was \(5/112^{2/3}\simeq0.215\). The latter has 19 actual signed raw difference labels among five roots over span 60, with no three on one coordinate line. Thus the returned witnesses are genuinely two-dimensional sparse finite configurations but not close to a power excess. This is a negative diagnostic for these coefficient proposals, not an upper bound for the unsearched coefficients.
