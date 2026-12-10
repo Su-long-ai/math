@@ -1398,3 +1398,86 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(ntest===12&&neg>0);
   console.log('PASS native shallow algebraic forecasts: '+ntest+' pure/nonpure curve panels on '+total+' true p-depth-one proper octet names; affine divisor, rational resultant, implicit integer locus, and signed polynomial lag difference');
 }
+
+
+// Large-radial slope lattice: finite nonpure p^a pitches, and pure scaled
+// unit packets with exact same-band trimming on the PHYSICAL alphabet.
+{
+  const va=(u,p)=>{
+    if(!u)return Infinity;
+    let a=0;
+    while(u%p===0){u/=p;a++;}
+    return a;
+  };
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;};
+  function fac(k){
+    const r=[];
+    for(let p=2;p*p<=k;p++)if(k%p===0){
+      let a=0;while(k%p===0){k/=p;a++;}
+      r.push([p,a]);
+    }
+    if(k>1)r.push([k,1]);
+    return r;
+  }
+  let pitches=0;
+  for(const kappa of [-3,-1,1,7])for(const p of [2,3,5,7])for(const a of [1,2,3,4,5]){
+    const q=p**a,Cp=va(3*kappa,p),pitch=p**Math.max(0,Math.ceil((a-Cp)/2));
+    const f=x=>mod(mod(x*x,q)*x+kappa*x,q);
+    for(const x of [-17,-6,-1,0,1,7,23]){
+      const c=f(x), residues=new Set();
+      for(let y=0;y<q;y++)if(f(y)===c)residues.add(y%pitch);
+      assert(residues.size>0&&residues.size<=3);
+      pitches++;
+    }
+  }
+  let hPanels=0, nontrivial=0, cutCount=0;
+  const alphabet=[-31,-22,-11,-7,-3,0,1,2,3,4,5,6,7,8,9,10,11,12,14,16,18,19,21,22,23,26,30,33,36];
+  const M=Math.max(...alphabet.map(Math.abs)), V=.58*alphabet.length;
+  for(const k of [8,27,64,125,343,512,729,1331,1728,3087,5041,14087]){
+    const D=fac(k);
+    const H=x=>D.reduce((h,[p,a])=>h*p**Math.min(va(x,p),Math.ceil(a/3)),1);
+    const pack=new Map();
+    for(const x of alphabet){
+      const h=H(x);
+      if(!pack.has(h))pack.set(h,[]);
+      pack.get(h).push(x);
+    }
+    for(const [h,rows] of pack){
+      const q=k/gcd(k,h**3), maxRoots=3**fac(q).length;
+      for(const x of rows){
+        const residues=new Set();
+        for(const y of alphabet)if((x**3-y**3)%k===0){
+          assert(H(y)===h&&x%h===0&&y%h===0);
+          assert(gcd(x/h,q)===1&&gcd(y/h,q)===1);
+          assert(((x/h)**3-(y/h)**3)%q===0);
+          if(x!==y)nontrivial++;
+          residues.add(mod(y/h,q));
+        }
+        assert(residues.size<=maxRoots);
+      }
+      const exact=rows.reduce((s,x)=>s+rows.filter(y=>(x**3-y**3)%k===0).length,0);
+      assert(exact<=maxRoots*rows.length*(1+2*M/(h*q))+1e-8);
+      hPanels++;
+    }
+    if(k===1331){
+      const untrim=alphabet.reduce((s,x)=>s+alphabet.filter(y=>(x**3-y**3)%k===0).length,0);
+      const trimmed=alphabet.filter(x=>H(x)<=10);
+      const trim=trimmed.reduce((s,x)=>s+trimmed.filter(y=>(x**3-y**3)%k===0).length,0);
+      cutCount=alphabet.length-trimmed.length;
+      assert(cutCount>1&&cutCount<V/2&&trim<untrim-cutCount);
+      let high=0;
+      for(let j=0;j<32768;j++){
+        const F=A=>A.reduce(([a,b],x)=>{const u=2*Math.PI*mod(j*x**3,32768)/32768;return [a+Math.cos(u),b+Math.sin(u)];},[0,0]);
+        const a=Math.hypot(...F(alphabet));
+        if(a>=V){
+          high++;
+          const b=Math.hypot(...F(trimmed));
+          assert(b>=V-cutCount-1e-8&&b>=V/2);
+        }
+      }
+      assert(high>0);
+    }
+  }
+  assert(pitches===560&&nontrivial>0&&hPanels>=20&&cutCount>1);
+  console.log('PASS radial original lag slopes: '+pitches+' nonpure p^a residue pitch panels, '+hPanels+' pure physical scale packets, '+nontrivial+' ordered nonidentity congruences; '+cutCount+' genuine roots trimmed with the original real band retained');
+}
