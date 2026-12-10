@@ -263,17 +263,69 @@ def nonpure_fano_counts():
           double_line_cases_h_eq_0=degenerate[0],h_eq_minus_3=degenerate[1]), flush=True)
 
 
+
+def interior_E35_centres():
+    def add_E(P,Q):
+        if P is None: return Q
+        if Q is None: return P
+        x,y=P
+        u,v=Q
+        if x==u:
+            if y+v==0: return None
+            m=3*x*x/(2*y)
+        else: m=(v-y)/(u-x)
+        xx=m*m-x-u
+        yy=m*(x-xx)-y
+        assert yy*yy==xx**3-529200
+        return xx,yy
+    base=(Fraction(84),Fraction(-252))
+    R=None
+    for i in range(1,121):
+        R=add_E(R,base)
+        if R is None: continue
+        x,y=R
+        ss=420/x
+        dif=ss*y/1260
+        c,d=(ss+dif)/2,(ss-dif)/2
+        assert c**3+d**3==35
+        if 2<c<3 and 2<d<3 and ss!=5:
+            return i,c,d
+    raise AssertionError('no interior rational centre found')
+
+def repeated_readout_resonance():
+    checks=[]
+    for k,d in ((0,6),(74,8)):
+        x,y,z=5,3,4
+        s=y+z
+        j=y-z
+        lam=Fraction(x-d,s)
+        H=sum(cf(w,k) for w in (x,y,z))
+        assert H==cf(d,k)
+        A=4*lam**3+1
+        assert A!=0
+        assert A*s*s+3*j*j+12*d*lam*lam*s+12*d*d*lam+4*k*(lam+1)==0
+        checks.append(dict(kappa=k,raw=(x,y,z),centre=d,lambda_=str(lam),leading=str(A)))
+        lam=Fraction(1,2)
+        d=Fraction(x)-lam*s
+        assert H!=cf(d,k)
+        assert H-cf(d,k)==s*((lam**3+1)*s*s+3*d*lam*lam*s+3*d*d*lam-3*y*z+k*(lam+1))
+    print('REPEATED READOUT EXACT RESONANCE',checks,flush=True)
+
 def nonparabolic_presentations(N):
     from math import isqrt
     assert N%5==0
     H=35*N**6
     lines=((Fraction(2*N*N),Fraction(3*N*N)),(Fraction(-124*N*N,19),Fraction(129*N*N,19)))
-    assert all(c**3+d**3==H for c,d in lines)
+    ix,ic,id=interior_E35_centres()
+    interior_line=(ic*N*N,id*N*N)
+    assert all(c**3+d**3==H for c,d in lines+(interior_line,))
+    interior_other=set()
+    interior_squares=0
     num=0; ell=set(); hyp=set(); forced_split=set(); split=0; mixed=0
     for t in range((26*N+99)//100,28*N//100+1):
         q,w=13*N*N//5-10*t*t,5*N*t
         old=(q+w,q-w,2*N*N-q,3*N*N-q)
-        for kind,z,(c,d) in (('P',old,lines[0]),('E',old,lines[1]),('S',old,lines[0][::-1]),('H',old[2:]+old[:2],lines[0])):
+        for kind,z,(c,d) in (('P',old,lines[0]),('E',old,lines[1]),('S',old,lines[0][::-1]),('H',old[2:]+old[:2],lines[0]),('G',old[2:]+old[:2],interior_line)):
             assert min(z)>0 and len(set(z))==4 and sum(x**3 for x in z)==H
             A=z[0]+z[1]
             B=z[0]**2-z[1]**2
@@ -294,6 +346,9 @@ def nonparabolic_presentations(N):
                 if kind=='S':
                     assert is_square and standard_disc==(3*A*((z[2]-c)-(z[3]-d)))**2
                     forced_split.add(((z[2]-c)/A,(z[3]-d)/A))
+                elif kind=='G':
+                    interior_other.add(((z[2]-c)/A,(z[3]-d)/A))
+                    interior_squares+=is_square
                 else:
                     hyp.add(((z[2]-c)/A,(z[3]-d)/A))
                     split+=is_square
@@ -309,8 +364,10 @@ def nonparabolic_presentations(N):
             mixed+=1
         num+=1
     assert len(ell)*2>=num and len(hyp)*2>=num and len(forced_split)*2>=num
-    print('SAME ROW FOUR PRESENTATIONS',dict(N=N,original_rows=num,ellipse_planes=len(ell),forced_split_planes=len(forced_split),
-          alternative_hyperbola_planes=len(hyp),alternative_split=split,alternative_nonsplit=num-split,exact_triple_factorizations=mixed),flush=True)
+    print('SAME ROW FIVE PRESENTATIONS',dict(N=N,original_rows=num,ellipse_planes=len(ell),forced_split_planes=len(forced_split),
+          alternative_hyperbola_planes=len(hyp),alternative_split=split,alternative_nonsplit=num-split,
+          interior_centre_multiple=ix,interior_hyperbola_planes=len(interior_other),interior_split=interior_squares,
+          interior_nonsplit=num-interior_squares,exact_triple_factorizations=mixed),flush=True)
 
 if __name__=='__main__':
     general()
@@ -328,3 +385,4 @@ if __name__=='__main__':
     nonparabolic_presentations(500)
     nonparabolic_presentations(5000)
     nonparabolic_presentations(25000)
+    repeated_readout_resonance()
