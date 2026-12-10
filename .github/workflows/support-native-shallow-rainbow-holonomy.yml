@@ -7,6 +7,7 @@ on:
       - 'experiments/check_native_shallow_rainbow_holonomy.js'
       - 'experiments/check_fixed_lag_shore_literal_live.js'
       - 'experiments/check_rainbow_incident_pole_receiver.js'
+      - 'experiments/check_native_active_digit_abel_trace.js'
       - 'notes/support-native-rainbow-incident-pole-receiver.md'
       - 'notes/support-fixed-lag-shore-literal-live-upper.md'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
@@ -23,3 +24,5 @@ jobs:
       - run: node experiments/check_fixed_lag_shore_literal_live.js
 
       - run: node experiments/check_rainbow_incident_pole_receiver.js
+
+      - run: node experiments/check_native_active_digit_abel_trace.js
