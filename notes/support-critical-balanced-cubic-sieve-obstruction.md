@@ -94,3 +94,41 @@ This is a real signed cancellation statement; e.g. (5) and the elementary diagon
 The unrestricted main problem and the stronger balanced-box occupancy problem are consequently not closed by these sieve identities. The new conclusions are the full-score-span barrier for absolute completion, and the exact signed averaging range that a real translation supplier would have to meet.
 
 [Exact finite script](../experiments/support_balanced_cubic_sieve_crt_checks.js) compares the integer numerator of (2) for five cases, including a nonproper reduction and two four-factor moduli; verifies exact cancellation between three different pairs of reduced conductors; and checks a literal cube-free gapped rank-two box \(H=4,D=1087,s=4506\) whose six split-prime pair sums have squared norms \(61,36,52,81,7,39\). These are arithmetic checks, not evidence for an arbitrary pairwise distribution.
+
+## 4. Weighted local spacing also admits a critical-span obstruction
+
+One natural attempt to improve (5) is to keep the true Fourier coefficients of the coefficient box and use local rather than minimum spacing. If \(\mathcal I\) is the subdivision of the frequency circle into arcs of length \(1/X\), a weighted absolute local-spacing estimate involves
+\[
+             X\sum_{I\in\mathcal I}\Big(\sum_{\alpha\in I}|b_\alpha|\Big)^2,
+ \qquad A(s)=\sum_\alpha b_\alpha e(\alpha s).
+\]
+The standard inequality bounding the translation-interval square norm by a constant times this expression follows by periodizing a smooth majorant of the tested integer interval with Fourier support \(O(1/X)\), then expanding and pairing adjacent frequency intervals. The question here is the size of this *upper-bound expression* on a true box, not a lower for the signed square norm it bounds.
+
+With \(V=H^2,\ X\asymp H^6\) and \(H^{1+\epsilon}\le P\le H^{5/2-\epsilon}\), some true gapped rank-two box \(Q_D\) above, even with a cube-free high translation if desired, satisfies
+\[
+                     \sum_{I\in\mathcal I}
+                            \Big(\sum_{\alpha\in I}|b_\alpha|\Big)^2
+                     \gg P^2/H^4 .                                   \tag{6}
+\]
+In particular \(X\) times (6) is \(\gg P^2 V\), the \(P^4 V/J^2\) loss up to logarithms. This treats the actual coefficients of the **signed** statistic after combining the two orientations with equal reduced denominator; the absolute values are then taken inside the local spacing estimate. It is stronger than just observing that two reduced fractions can be as close as \(P^{-4}\).
+
+Here are the details. Fix an unordered bank pair with \(m=pq\) and its primitive order-three product character \(\chi_m\). Put \(D_H(u)=\sum_{i=0}^{H-1}e(iu)\). On small positive reduced fractions \(t/m\le c/H\), for a small fixed \(c>0\), the true coefficient is
+\[
+ b_{t/m}={1\over J^2}\,
+          {2\Re(\tau(\chi_m)\overline{\chi_m(t)})\over m}\,
+          D_H(t/m)D_H(Dt/m),
+\]
+up to the common harmless sign convention or a unit translation factor. Both cubic characters are even, so the reversed orientation conjugates the Gauss coefficient at the same frequency. By ordinary Pólya–Vinogradov in the integer numerator interval of length \(\asymp m/H\), the three classes of \(\chi_m(t)\) among units each have \(\gg m/H\) points: use the two nontrivial powers of \(\chi_m\), both primitive, and \(P\log P=o(m/H)\). At least one of the three rotations of the Gauss phase has the absolute real part \(\gg \sqrt m\), independently of both chosen prime orientations. On that true set of numerators, \(|D_H(t/m)|\gg H\).
+
+Pick a genuine integer \(D\in[H^5,2H^5]\). For each such unit numerator, averaging over \(D\) meets \(\|Dt/m\|\le c/H\) with probability \(\gg 1/H\), because \(D\) covers whole periods and \(m=o(H^5)\). This condition also gives \(|D_H(Dt/m)|\gg H\). Taking one \(D\) by averaging therefore gives \(\gg J^2P^2/H^2\) **different** frequencies with \(|b_{t/m}|\gg V/(P J^2)\). Their total absolute mass is \(\gg P\). Differences across unordered prime pairs cannot coincide, as these frequencies are reduced. All of them lie in only \(O(H^4)\) frequency intervals of width \(O(1/X)\): the condition \(0<t/m\le c/H\) and the second peak place them within \(O(1/(DH))\) of \(k/D\) with \(0\le k\ll D/H\). Cauchy proves (6). Translating the score box only changes each coefficient by a unit phase, so the earlier genuine cube-free shift choice applies. No modular properness is used for this spacing obstruction; the additive Fourier expansion of a primitive character summed over the actual integer box holds in all cases.
+
+Thus a replacement for (5) on the genuine carrier cannot generally come from bounding a local density of the additive frequencies even with their correct magnitudes. It would have to exploit **signed** cancellation inside exactly these arcs or impose an additional verified physical condition.
+
+The literal local signed problem can be written without complex rational frequency ambiguity. In the arc at \(k/D\) put \(\Delta=Dt-kpq\), with \(|\Delta|\ll pq/H\) and \(\Delta\equiv-kpq\bmod D\). Outside the finitely many large primes dividing the actual stride \(D\), primitivity makes \(\Delta\) a unit at \(pq\). The still-signed orientation, before adding its conjugate at the same frequency, has Gauss factor
+\[
+ { \tau_p(\chi_p)\overline{\tau_q(\chi_q)}\over pq}
+   \chi_p(q)\overline{\chi_q(p)}\,
+   \overline{\chi_p(\Delta)}\chi_q(\Delta)\,
+   \chi_p(D)\overline{\chi_q(D)} .
+\]
+This follows directly by CRT in the Gauss sum and \(Dt\equiv\Delta\bmod pq\). The coefficient-box factor is the actual \(D_H(t/(pq))D_H(\Delta/(pq))\), and a fixed true translation contributes \(e(st/(pq))\). On each small arc the translation is a common phase times \(e(s\Delta/(Dpq))\), with bounded angle variation at critical score height. A theorem for an unconditional first moment of individual cubic Gauss sums is not a theorem for this pairwise, moving-numerator, same-arc congruence. The needed signed estimate on these literal lists is left open.
