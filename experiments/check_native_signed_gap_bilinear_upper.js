@@ -47,7 +47,7 @@ function test(p,a,ratio) {
     const t=U.d-V.d;
     if (t%p) continue;
     put(lower,t,[U.r*V.s,0]);
-    put(endpoint,t,scale(e(a*mod(U.x*U.y,p)/p),V.v));
+    put(endpoint,t,scale(e(a*mod(U.x*U.y,p)/p),tauV*(V.x<0?-1:1)*(V.y<0?-1:1)));
     if (ratio&&(!U.j||!V.j)) continue;
     ++pairs;
     put(upper,t,scale(char(U.j,V.j),U.u*V.v));
@@ -89,7 +89,7 @@ function test(p,a,ratio) {
   const endpointReal=new Map(),otherReal=new Map();
   for (const U of all) {
     put(endpointReal,U.d,e(a*mod(U.x*U.y,p)/p));
-    put(otherReal,U.d,[U.v,0]);
+    put(otherReal,U.d,[tauV*(U.x<0?-1:1)*(U.y<0?-1:1),0]);
   }
   const l1=Math.sqrt(norm2(endpointReal)*norm2(otherReal));
   assert(norm2(endpoint)<=Math.sqrt(p)*rawN*scoreN*tauV*l1+1e-7);
