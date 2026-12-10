@@ -40,3 +40,19 @@ for(let i=0;i<pairs.length;i++)for(let j=i+1;j<pairs.length;j++){
 // Verify literal nonproper residue pairs are accepted by the exact identity.
 assert(tests.some(([T,P])=>r(T,multiply(P))>T.length),'missing nonproper fixture');
 console.log(JSON.stringify({tests:tests.length,crtNormNumerators:values,orthogonalDistinctPairs:3}));
+// One literal high-translation, large-stride box passing the actual no-cube test.
+const H=4,Qg=grid(H,1087),Pg=[19,31,37,43],mods=[];
+for(let i=0;i<Pg.length;i++)for(let j=i+1;j<Pg.length;j++){
+  const pp=[Pg[i],Pg[j]];
+  assert(r(Qg,multiply(pp))===H*H,'expected proper large-span fixture');
+  mods.push(charBank(pp,[1,-1]));
+}
+let witness;
+for(let s=H**6;s<=2*H**6;s++){
+  if(Qg.some(z=>Math.round(Math.cbrt(s+z))**3===s+z))continue;
+  const norms=mods.map(ch=>{const c=[0,0,0];for(const z of Qg){const a=ch(s+z);if(a>=0)c[a]++;}return norm2(c);});
+  const l2=norms.reduce((a,b)=>a+b,0);
+  if(!witness||l2>witness.l2)witness={s,l2,norms};
+}
+assert(witness&&witness.l2>=mods.length*H*H,'no cube-free critical-span test witness');
+console.log(JSON.stringify({cubeFreeCriticalSpan:witness,span:Qg.at(-1),H}));
