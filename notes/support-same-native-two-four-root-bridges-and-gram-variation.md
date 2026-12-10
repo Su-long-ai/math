@@ -1,6 +1,6 @@
 # Two separate genuine same-prime four-root subbridges, and native-bin Gram control
 
-**The unrestricted eighth moment remains OPEN.** On the genuine all-amplitude power-excess stock, two old signed octets on the same actual prime can be joined by eight pairwise fresh roots with two separate *congruence* returns on disjoint four-root groups. There is only one additional congruence once the total is known to be (p)-divisible. Their two exact nonzero sublags add to the old integer lag difference. This support sharpens the [same-prime bridge forecast ledger](support-same-native-prime-bridge-forecast-ledger.md). It distinguishes two conclusions: total-variation comparison of the broad residue bins with a nonnegative Gram measure, and a signed count surviving arbitrary short additional integer relations. The latter is not asserted to satisfy that comparison after every bin multiplier.
+**The unrestricted eighth moment remains OPEN.** On the genuine all-amplitude power-excess stock, two old signed octets on the same actual prime can be joined by eight pairwise fresh roots with two separate *congruence* returns on disjoint four-root groups. There is only one additional congruence once the total is known to be divisible by the original prime. Their two exact nonzero sublags add to the old integer lag difference. This support sharpens the [same-prime bridge forecast ledger](support-same-native-prime-bridge-forecast-ledger.md). It distinguishes two conclusions: total-variation comparison of the broad residue bins with a nonnegative Gram measure, and a signed count surviving arbitrary short additional integer relations. The latter is not asserted to satisfy that comparison after every bin multiplier.
 
 ## Four colors, the same prime, and two actual integer sublags
 
@@ -90,6 +90,21 @@ for this count, uniformly in the chosen centers. The same holds for the unit-fil
                  O_L\big([n^2P+n^3(1+W)]/V^4\big).
 \]
 This is power-small for \(W\le n^{\delta-\epsilon}\) and fixed \(0<\beta<\delta\). In particular it applies to a predicted actual active quotient digit together with those few higher lifts, with different centers/digits at the original primes. For the full zero-residue \(p^{b_0}\)-fibre, replace \(W\) by \(1+Z_D/P^{b_0}\), where \(Z_D\) is the actual chord-score diameter, and impose the resulting explicit amplitude criterion. It does not bound a whole low digit at arbitrary lift height or a window selected from each pair of old tickets.
+
+
+## Whole ordinary-horizontal forecasts, before the fresh roots are exposed
+
+One can also price horizontal, rather than modular score, predictions at this same prime. Restore the ordinary raw-coordinate collision count \(D_p^{\rm raw}=\sum_a\#\{x:x\equiv a\bmod p\}^2\ll Ln\) on the same typical bank. This needs only the same true nonzero-difference divisor ledger, now applied to raw integers. Do not demand that the complete raw alphabet be injective modulo \(p\).
+
+For one four-root fresh subbridge, fix the exact ordinary translated horizontal sum \(H=\sum_{i=1}^4\epsilon_i X_i\), with \(\epsilon_i\in\{1,-1\}\), two of each, \(X_i=3a x_i+b\) for \(f(x)=a x^3+b x^2+c x+d\). This \(H\) is just \(3a\) times the usual signed raw sum, with no translation left. Also fix one raw root in a specified slot and let \(z_1=\epsilon_1X_1\) and \(u_2,u_3,u_4\) be the other signed transformed roots. Since \(27a^2 f(x)=X^3+\kappa X+\text{constant}\) where \(\kappa=9ac-3b^2\), the exact condition \(p\mid z_{\rm subbridge}\) is
+\[
+  S_0=u_2+u_3+u_4=H-z_1,\qquad
+  3(S_0-u_2)(S_0-u_3)(S_0-u_4)
+                  \equiv S_0^3+z_1^3+\kappa H \pmod p .
+\]
+The first equation is over the integers; the second is only a congruence. If the right side is nonzero, projection to \(u_2,u_3\bmod p\) has each row and column of degree at most 2, as substitution \(u_4=S_0-u_2-u_3\) leaves a quadratic in the other residue and the excluded factor \(S_0-u_2\) cannot be zero. Weight with the actual raw residue occupancies for these two slots, whose squared norms are \(D_p^{\rm raw}\), and use Cauchy on this bipartite graph to obtain at most \(2D_p^{\rm raw}\) physical pairs. The third remaining root is fixed *exactly* by the horizontal sum, not counted via another residue occupancy. If the right side vanishes, one of the \(u_i\) equals \(S_0\bmod p\). Expose the other two raw roots, whose signed residues are opposite; their total pairing count is at most \(D_p^{\rm raw}\), and the first again is fixed exactly by their sum. Sum the three cases. Only finitely many ramified coefficient primes \(p\mid 3a\) are excluded. This proves a uniform \(O(Ln)\) price for \(H\) and a fixed root, or \(O(Ln^2)\) for \(H\) alone, **across the entire range of exact integer lifts** of the native divisibility.
+
+Thus a forecast of both exact \(H_1,H_2\), after one old full ticket \(E\) only, incurs \(O(Ln^4)\) possible double-bridge lists at this ticket; each list fixes the opposite old lag. It costs \(O_L(Sn^4)\) in the genuine double-bridge signed stock, or a power-small relative \(O_L(P^2 n^4/V^8)\ll n^{2\beta-2\delta+o(1)}\). One can instead predict \(H_1\) and the unit coordinate \(v\) of the other bridge, or prescribe a fixed root as well, gaining another \(n\). In the single-bridge four-fresh-root version one exact fresh ordinary \(H\) predicted after one old ticket similarly costs relative \(O_L(Pn^2/V^4)\ll n^{\beta-\delta+o(1)}\). These are one-old-ticket forecasts; arbitrary dependence on both old tickets does not allow that varying-lag summation.
 
 ## Exact-integer irreducibility, for the signed sum
 
