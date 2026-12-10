@@ -82,7 +82,7 @@ for(let t=0;t<22000&&!ordinary;t++){
  ordinary=bundle(anchor,ordinaryA,ordinaryUV);
 }
 assert(ordinary,'no literal many-b ordinary anchor');
-const symmetricA=Array.from({length:69},(_,i)=>i-28).filter(x=>x!==0),
+const symmetricA=Array.from({length:81},(_,i)=>i-40).filter(x=>x!==0),
       symmetricUV=makeUV(symmetricA),positive=symmetricA.filter(x=>x>0);
 let center=null,centerB=null;
 for(let t=0;t<17000&&!center;t++){
