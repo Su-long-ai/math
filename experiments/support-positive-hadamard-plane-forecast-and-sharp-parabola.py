@@ -493,12 +493,14 @@ def original_gap_matching_receivers():
     edges=0
     nonzero=0
     changes=0
+    Jvalues=set()
     for k in (0,-7,13):
         assert sum(cf(x,k) for x in X)==sum(cf(y,k) for y in Y0)
         for Y in permutations(Y0):
             d=tuple(x-y for x,y in zip(X,Y))
             m=tuple(x+y for x,y in zip(X,Y))
             JJ=sum(x**3 for x in d)
+            Jvalues.add(JJ)
             assert JJ+3*sum(x*y*y for x,y in zip(d,m))+4*k*sum(d)==0
             methods+=1
             for i,j in combinations(range(4),2):
@@ -520,7 +522,8 @@ def original_gap_matching_receivers():
                     changes+=1
     assert methods==72 and edges==432 and nonzero>0 and changes>0
     print('ORIGINAL GAP-CUBE MATCHINGS',dict(exact_conservation_cases=methods,transposition_edges=edges,
-          nonzero_transposition_edges=nonzero,two_block_exact_quadratic_checks=changes),flush=True)
+          nonzero_transposition_edges=nonzero,two_block_exact_quadratic_checks=changes,
+          number_actual_J_labels=len(Jvalues),has_zero_matching=0 in Jvalues,min_abs_J=min(map(abs,Jvalues))),flush=True)
 
 if __name__=='__main__':
     general()
