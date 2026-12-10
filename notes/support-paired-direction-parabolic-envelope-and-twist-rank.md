@@ -12,7 +12,7 @@ No assumptions on the raw total \(S=\sum z_i\); line, plane, arrangement and \(S
 
 ## 1. Physical envelope and height from a single actual quartet
 
-Since the coefficient of the squared line parameter in the score vanishes, write the two line midpoints \(u,v\) with \(a^2u+b^2v=0\). If \(u=v=0\), the entire line has score zero. Otherwise they have opposite signs; exchange pairs so \(u>0>v\). The linear coefficient then implies the two line half-gaps \(j_0,k_0\) satisfy \(k_0=(b/a)j_0\). Translating along the line gives its centered basepoint \(C=(u,u,v,v)\), with
+The affine line is rational: the rational cubic restriction has a unique degree-one factor over the algebraic closure, since the nonsingular parabola is geometrically irreducible; Galois therefore fixes the line. Since the coefficient of the squared line parameter in the score vanishes, write the two line midpoints \(u,v\) with \(a^2u+b^2v=0\). If \(u=v=0\), the entire line has score zero. Otherwise they have opposite signs; exchange pairs so \(u>0>v\). The linear coefficient then implies the two line half-gaps \(j_0,k_0\) satisfy \(k_0=(b/a)j_0\). Translating along the line gives its centered basepoint \(C=(u,u,v,v)\), with
 \[
             u^3+v^3+\kappa(u+v)=h=H/2.
 \]
