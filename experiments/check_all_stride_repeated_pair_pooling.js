@@ -95,6 +95,22 @@ for (const q of bank) {
 assert(constr>=6);
 assert(scoreExtra>0);
 const sq = (B,skip0=false) => [...B].reduce((s,[k,x])=>s+(k===0&&skip0?0:x*x),0);
+const directSigned = {sum:new Map(),diff:new Map()};
+for (const q of bank) for (const x of A) for (const y of A) {
+  if (x===y || (x-y)%q!==0) continue;
+  add(directSigned.sum,f0(x)+f0(y));
+  add(directSigned.diff,f0(x)-f0(y));
+}
+assert.equal([...directSigned.sum.values()].reduce((a,b)=>a+b,0),
+             [...directSigned.diff.values()].reduce((a,b)=>a+b,0));
+assert(directSigned.sum.get(0)>0);
+for (const [s,n] of directSigned.sum) {
+  if (s===0) continue;
+  for (const x of A) for (const y of A) {
+    if (f0(x)+f0(y)!==s) continue;
+    assert(x+y!==0 && s%(x+y)===0);
+  }
+}
 const counts = [...pooled].reduce((s,[k,x])=>s+(k===0?0:x*x),0);
 assert.equal(sq(pooled,true),counts);
 const byDivisor = new Map();
