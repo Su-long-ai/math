@@ -262,6 +262,49 @@ def nonpure_fano_counts():
     print('NONPURE FANO V4 COUNTS',dict(distinct_good_levels=levels,full_affine_fibers=fibers,
           double_line_cases_h_eq_0=degenerate[0],h_eq_minus_3=degenerate[1]), flush=True)
 
+
+def nonparabolic_presentations(N):
+    from math import isqrt
+    assert N%5==0
+    H=35*N**6
+    lines=((Fraction(2*N*N),Fraction(3*N*N)),(Fraction(-124*N*N,19),Fraction(129*N*N,19)))
+    assert all(c**3+d**3==H for c,d in lines)
+    num=0; ell=set(); hyp=set(); split=0; mixed=0
+    for t in range((26*N+99)//100,28*N//100+1):
+        q,w=13*N*N//5-10*t*t,5*N*t
+        old=(q+w,q-w,2*N*N-q,3*N*N-q)
+        for kind,z,(c,d) in (('P',old,lines[0]),('E',old,lines[1]),('H',old[2:]+old[:2],lines[0])):
+            assert min(z)>0 and len(set(z))==4 and sum(x**3 for x in z)==H
+            A=z[0]+z[1]
+            B=z[0]**2-z[1]**2
+            P=z[0]**3+z[1]**3+(z[2]-c)**3+(z[3]-d)**3
+            disc=3*B*B-4*A*P
+            assert disc==-A*(A**3+4*((z[2]-c)**3+(z[3]-d)**3))
+            assert 3*B!=0
+            if kind=='P':
+                assert disc==0
+            elif kind=='E':
+                assert disc<0
+                ell.add(((z[2]-c)/A,(z[3]-d)/A))
+            else:
+                assert disc>0
+                hyp.add(((z[2]-c)/A,(z[3]-d)/A))
+                split+=(isqrt(disc.numerator)**2==disc.numerator and isqrt(disc.denominator)**2==disc.denominator)
+        # The same unmodified true rows also verify both signed-triple factorizations.
+        for k in (0,-7,13):
+            x,y,z=old[:3]
+            s=y+z
+            delta=x-s
+            h=sum(cf(a,k) for a in (x,y,z))
+            assert h-cf(delta,k)==s*(2*s*s+3*delta*s+3*delta*delta-3*y*z+2*k)
+            s0=x+y+z
+            assert s0**3+k*s0-h==3*(x+y)*(y+z)*(z+x)
+            mixed+=1
+        num+=1
+    assert len(ell)*2>=num and len(hyp)*2>=num
+    print('SAME ROW THREE PRESENTATIONS',dict(N=N,original_rows=num,ellipse_planes=len(ell),hyperbola_planes=len(hyp),
+          split_chosen_hyperbolas=split,non_split_chosen_hyperbolas=num-split,exact_triple_factorizations=mixed),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -275,3 +318,6 @@ if __name__=='__main__':
     nonconstant_paired_parabola(25000)
     unpaired_nonpure_envelope()
     nonpure_fano_counts()
+    nonparabolic_presentations(500)
+    nonparabolic_presentations(5000)
+    nonparabolic_presentations(25000)
