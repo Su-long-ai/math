@@ -52,3 +52,17 @@ If both residual infinity directions are opposite-paired (including two-active),
 ## 5. Sharpness of the presentation distinction
 
 One can re-use the earlier genuinely positive pure private stock of score \(35N^6\) from the first parabolic note. On its original two-active line with inactive centers \((2,3)N^2\), the residual is parabolic. The same row with the same active pair and centers changed to \((-124/19,129/19)N^2\) (same rational cube sum) lies in an ellipse. Switching the active pair to the complementary true pair while keeping \((2,3)N^2\) gives a true hyperbola. All original coordinates remain positive and unchanged, and the resulting plane cuts are nonsingular by the nonzero derivative along their active line at the genuine point (each chosen active pair has distinct actual roots). These families supply an order-\(n\) number of distinct planes through fixed affine lines: a plane in either new family could not contain three of the private points on the old parabola unless it were the old plane, and the residual discriminant sign would then be the same. This is an obstruction to a small *plane count*, not a counterexample to the eighth-moment estimate. The more general ellipse-density argument in §1 needs no fixed parametric stock at all.
+
+[GitHub Actions 48624189238, job 149430297552](https://github.com/Su-long-ai/math/actions/runs/48624189238/job/149430297552) ran [the exact physical regression at c147c4a6](https://github.com/Su-long-ai/math/blob/c147c4a609a874e27938c17d3a98c9dbd8f15f03/experiments/support-positive-hadamard-plane-forecast-and-sharp-parabola.py). At parameters \(N=500,5000,25000\), the 11, 101 and 501 unchanged true rows gave respectively 11, 101 and 501 **different ellipse planes and different hyperbola planes**, alongside the original parabolic plane. The chosen hyperbolas were all nonsplit (positive non-square discriminants), so this is not a split witness. The largest panel also checked 1,503 exact same-sign and mixed-sign triple identities, with cube and fixed-linear cubics. It tests presentation geometry and the arithmetic identities, not aggregate closure.
+
+### A real hyperbola test, not a discrete price
+
+For a two-active line with centers \(c,d\), write \(x=z_3,y=z_4,a=z_1+z_2,j=z_1-z_2\). The positive-discriminant condition can also be written as
+\[
+                    a j^2>4[xc(c-x)+yd(d-y)].
+\]
+Put \(b=a/4^{1/3}\). On a level with rational non-torsion, choosing rational centers near the real centers \(c=x,\ d=(H-x^3)^{1/3}\) proves true hyperbolic presentation for any actual point satisfying the strict criterion
+\[
+            (3/4)a j^2>3y b(y+b).
+\]
+Indeed it forces \(d>y+b\) by the exact score, and makes the discriminant positive on an open arc of rationally densely approximable centers. One can ensure nonsingularity there as well: the strict criterion already gives \(j\ne0\), so the line-direction derivative at the actual point is nonzero. In contrast, if the four actual roots all lie in \([m,1.01m]\), *no* two-active line through a rational score plane can produce a hyperbola for that quartet. At least one center is \(\ge 2^{1/3}m\) since \(H\ge4m^3\), while the other term in square brackets is at least \(-(1.01m)^3/4\) by completion of the square; the resulting positive lower bound exceeds \(a j^2/4\). These restrictions distinguish ellipse and hyperbola geometrically, but do not bound the unrestricted positive stock by a multiplicative-power saving.
