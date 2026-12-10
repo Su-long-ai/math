@@ -1,0 +1,17 @@
+name: angular energy and compact true root block
+on:
+  push:
+    branches: [support/angular-energy-compact-root-block]
+    paths:
+      - 'notes/support-angular-energy-compact-true-root-block.md'
+      - 'experiments/check_angular_energy_compact_true_root_block.js'
+      - '.github/workflows/support-angular-energy-compact-true-root-block.yml'
+permissions:
+  contents: read
+jobs:
+  genuine-angular-spectrum-star:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/check_angular_energy_compact_true_root_block.js
