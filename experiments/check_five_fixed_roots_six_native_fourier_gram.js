@@ -188,3 +188,264 @@ function grams(y,targetCenter){
   centered};
 }
 console.log(JSON.stringify({ordinary:grams(ordinary,null),center:grams(center,centerB)},(_,v)=>typeof v==='bigint'?v.toString():v));
+
+
+// Cross-check the entire physical (u,v,b) population, not the one-root P_b
+// marginal, against original-global-common-angle-rank-classification.md.
+function actualPoints(y) {
+ const found=new Set(),pointRows=[];
+ const rawByScore=new Map(y.A.map(x=>[bn(F(x)),x]));
+ for(const u of y.A)for(const v of y.A) {
+  const x=bn(F(u)),z=bn(F(v)),b=rawByScore.get(x+z-y.k);
+  if(b===undefined)continue;
+  const k=[b,u,v].join(',');
+  assert(!found.has(k));found.add(k);
+  pointRows.push({u,v,b,x,z});
+ }
+ assert.deepEqual(found,new Set(y.records.map(r=>[r.b,r.u,r.v].join(','))));
+ return pointRows;
+}
+const freeGates=r=>[r.u===-r.v,r.u===r.b,r.v===r.b,
+ r.u===0||r.v===0||r.b===0];
+const allDistinctUpToReflection=(y,r)=>new Set([...y.anchors,r.b,r.u,r.v].map(Math.abs)).size===8;
+const ga=(m,k,a)=>m.set(k,cplus(m.get(k)||[0n,0n],a));
+const cplus=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const conj=a=>[a[0],-a[1]];
+const cabs=a=>a[0]*a[0]+a[1]*a[1];
+const cenergy=m=>sum([...m.values()].map(cabs));
+const key2=(x,y)=>x+','+y;
+const max=(a,b)=>a>b?a:b;
+const lin=(mat,x,y)=>[mat[0]*x+mat[1]*y,mat[2]*x+mat[3]*y];
+function tensorCounts(rows,mat,Q=null) {
+ const mp=new Map(),ms=new Map(),md=new Map();
+ const key=Q===null?key2:(x,y)=>key2(mod(x,Q),mod(y,Q));
+ const a=rows.map(r=>({d:lin(mat,r.x,r.z),w:r.w}));
+ for(const {d:[x,z],w} of a){
+  ga(mp,key(x,z),w);
+  for(const {d:[y,t],w:v} of a) {
+   ga(ms,key(x+y,z+t),cmul(w,v));
+   ga(md,key(x-y,z-t),cmul(w,conj(v)));
+  }
+ }
+ assert.equal(cenergy(ms),cenergy(md));
+ return [cenergy(mp),cenergy(ms)];
+}
+function tensorDFT(rows,mat,P) {
+ const a=rows.map(r=>({d:lin(mat,r.x,r.z).map(x=>Number(mod(x,P))),w:r.w.map(Number)}));
+ const p=Number(P);
+ const cos=[],sin=[];
+ for(let i=0;i<p;i++){
+  cos.push(Math.cos(2*Math.PI*i/p));sin.push(Math.sin(2*Math.PI*i/p));
+ }
+ let second=0,fourth=0;
+ for(let i=0;i<p;i++)for(let j=0;j<p;j++){
+  let real=0,imag=0;
+  for(const {d:[x,z],w:[u,v]} of a){
+   const d=(i*x+j*z)%p,c=cos[d],s=sin[d];
+   real+=u*c-v*s;imag+=u*s+v*c;
+  }
+  const m=real*real+imag*imag;second+=m;fourth+=m*m;
+ }
+ return [second/p/p,fourth/p/p];
+}
+function closelist(a,b){
+ for(let i=0;i<a.length;i++)assert(Math.abs(a[i]-Number(b[i]))<1e-7*Math.max(1,Number(b[i])));
+}
+function checkTensor(y,raw,small,wTag) {
+ const unit=[1n,0n], units=[unit,[-1n,0n],[0n,1n],[0n,-1n],[0n,0n]];
+ const rows=raw.map((r,i)=>({...r,w:wTag===0?unit:units[(i+Math.abs(r.b+2*r.u-3*r.v))%5]}));
+ assert(rows.length>6);
+ const N=sum(rows.map(r=>cabs(r.w)));
+ assert(N>6n);
+ const I=[1n,0n,0n,1n],T=[2n,1n,3n,5n],S=[2n,-3n,4n,2n];
+ const exact=tensorCounts(rows,I);
+ assert.equal(exact[0],N);
+ assert.deepEqual(tensorCounts(rows,T),exact); // det=7
+ assert.deepEqual(tensorCounts(rows,S),exact); // det=16
+ let aperture=0n;
+ for(const r of rows)for(const m of [I,T,S])
+  for(const x of lin(m,r.x,r.z))aperture=max(aperture,abs(x));
+ assert(y.Q>4n*aperture);
+ for(const m of [I,T,S])assert.deepEqual(tensorCounts(rows,m,y.Q),exact);
+ const direct=tensorDFT(rows,I,small),smallExact=tensorCounts(rows,I,small);
+ closelist(direct,smallExact);
+ assert.equal(gcd(7n,small),1n);
+ assert.deepEqual(tensorCounts(rows,T,small),smallExact);
+ closelist(tensorDFT(rows,T,small),smallExact);
+ assert(gcd(16n,small)>1n);
+ const alias=tensorCounts(rows,S,small);
+ closelist(tensorDFT(rows,S,small),alias);
+ // Tensor weighted Lambda(4) control via the actual one-dimensional
+ // difference multiplicity. This finite check is not an asymptotic proof.
+ const D=new Map();
+ for(const s of y.A)for(const t of y.A)if(s!==t)add(D,bn(F(s)-F(t)));
+ const mu=[...D.values()].reduce(max,0n);
+ assert(exact[1]<=(1n+mu)**2n*N*N);
+ return {rows:rows.length,weightLabel:wTag===0?'unit':'gaussian-unit-or-zero',
+  weightedSquareMass:N,exactSecond:exact[0],exactFourth:exact[1],cubicDifferenceMaximum:mu,
+  smallCharModulus:small,smallGridExact:smallExact,direct2D:direct,smallSingularMatrixExact:alias};
+}
+function normalize(a,b) {
+ const g=gcd(a,b);assert(g>0n);
+ const s=a<0n||(a===0n&&b<0n)?-g:g;
+ return [a/s,b/s];
+}
+function rankOne(y,all,retained){
+ const bank=new Map();
+ const mark=(a,b)=>{const d=normalize(a,b);bank.set(d.join(','),d);};
+ for(let a=-10n;a<=10n;a++)for(let b=-10n;b<=10n;b++)if(a||b)mark(a,b);
+ for(const {x,z} of retained)mark(z,-x); // every actual non-axis centered-zero direction
+ let maxFibre=0n,maxZero=0n,zeroDirs=0,levels=0,activeDirections=0,zeroExample=null,largestSecond=0n;
+ for(const [a,b] of bank.values()){
+  const L=new Map();let ray=null;
+  for(const r of retained){
+   const t=a*r.x+b*r.z;
+   add(L,t);
+   assert.equal(r.x+r.z-bn(F(r.b)),y.k);
+   if(t!==0n)continue;
+   assert(a&&b);
+   assert.notEqual(a,b); // a=b would be the physical u=-v gate
+   const [p,q]=normalize(bn(r.u),bn(r.v)), z=bn(r.u)/p;
+   assert.equal(bn(r.u),p*z);assert.equal(bn(r.v),q*z);
+   assert.equal(a*p**3n+b*q**3n,0n);
+   assert(p**3n+q**3n);
+   assert.equal(bn(F(r.b))-(p**3n+q**3n)*z**3n,-y.k);
+   const rr=[p,q].join(',');
+   if(ray!==null)assert.equal(ray,rr);
+   ray=rr;
+   if(zeroExample===null)zeroExample={direction:[a,b],root:[r.u,r.v,r.b],ray:[p,q],z};
+  }
+  let E2=sum([...L.values()].map(square));
+  const div=[...L.values()].reduce(max,0n);
+  assert(E2<=div*bn(retained.length));
+  // Rank-one matrix on the same two angles: the character uses
+  // (aX+bY)*(2alpha-3beta), with exact integer second moment.
+  const lifted=new Map();
+  for(const r of retained){const t=a*r.x+b*r.z;add(lifted,key2(2n*t,-3n*t));}
+  assert.equal(sum([...lifted.values()].map(square)),E2);
+  const zero=L.get(0n)||0n;
+  if(zero>0n){zeroDirs++;maxZero=max(zero,maxZero);}
+  maxFibre=max(maxFibre,div);largestSecond=max(largestSecond,E2);levels+=L.size;
+  const [i,j]=[a,b].map(Number);
+  if(Math.abs(i)<=10&&Math.abs(j)<=10)activeDirections++;
+ }
+ assert(zeroDirs>0);assert(zeroExample);
+ const before=all.filter(r=>r.u===-r.v).length,
+  afterward=retained.filter(r=>r.u===-r.v).length;
+ assert.equal(afterward,0);
+ return {directions:bank.size,smallPrimitiveDirections:activeDirections,totalLevels:levels,
+  largestFibre:maxFibre,largestSecond,maxZero,zeroDirs,zeroExample,centeredReflectionBefore:before,
+  centeredReflectionAfter:afterward};
+}
+function reflectDiagnostics(y,all,retained){
+ const c=all.find(r=>r.u===r.b)?.v;
+ const d=all.find(r=>r.v===r.b)?.u;
+ assert(Number.isInteger(c)&&Number.isInteger(d));assert.equal(c,d);
+ const centre=all.filter(r=>r.u===-r.v).length,
+  left=all.filter(r=>r.u===r.b).length,right=all.filter(r=>r.v===r.b).length;
+ assert(centre>6&&left>6&&right>6);
+ const axisRaw=all.filter(r=>r.u===c).length;
+ const axisLive=retained.filter(r=>r.u===c).length;
+ assert(axisRaw>6);assert.equal(axisLive,0); // true u=-29, while v=b.
+ assert.equal(retained.filter(r=>r.u===-r.v).length,0);
+ return {rawRows:all.length,ordinaryBinaryCenterRows:centre,rawLeftDifferenceCenterRows:left,
+  rawRightDifferenceCenterRows:right,axisCenterRoot:c,axisRaw,axisLive,
+  removedUnion:all.length-retained.length,live:retained.length};
+}
+function roleCheck(y,r){
+ const e=[1n,1n,-1n,-1n,1n,1n,-1n,-1n], a=[...y.anchors,r.b,r.u,r.v].map(x=>bn(F(x)));
+ assert.equal(sum(a.map((x,i)=>x*e[i])),0n);
+ const B=[0n,0n],f=b=>b.map(bn);
+ const redundant=Array.from({length:8},()=>f([1,-2]));
+ const line=redundant.map(z=>[...z]);line[0]=f([3,-6]);
+ const oneShore=Array.from({length:8},()=>[...B]);
+ oneShore[0]=f([1,0]);oneShore[1]=f([2,0]);oneShore[4]=f([0,1]);
+ const split=redundant.map(z=>[...z]);split[2]=f([1,-1]);split[4]=f([2,0]);
+ const labels=[redundant,line,oneShore,split];
+ const sdiff=(x,y)=>x.map((v,i)=>v-y[i]);
+ const determinant=(x,y)=>x[0]*y[1]-x[1]*y[0];
+ const nonzero=x=>x.some(a=>a!==0n);
+ const frequencies=[2n,3n];
+ return labels.map((p,l)=>{
+  const c=p.map((z,i)=>z.map(v=>v*e[i]));
+  let roles=0,full=0,rankOne=0;
+  for(let u=0;u<8;u++)for(let v=u+1;v<8;v++)if(e[u]===e[v]){
+   for(let b=0;b<8;b++)if(e[b]===-e[u]){
+    const A=[...a.keys()].filter(i=>i!==u&&i!==v&&i!==b);
+    const k=-e[u]*sum(A.map(i=>a[i]*e[i]));
+    assert.equal(a[u]+a[v]-a[b],k);
+    const d=c[u].map((x,j)=>x+c[b][j]),g=c[v].map((x,j)=>x+c[b][j]);
+    assert.deepEqual(d,sdiff(p[u],p[b]).map(x=>x*e[u]));
+    assert.deepEqual(g,sdiff(p[v],p[b]).map(x=>x*e[u]));
+    const calc=j=>sum(A.map(i=>c[i][j]*a[i]))-c[b][j]*k+d[j]*a[u]+g[j]*a[v];
+    const original=j=>sum(a.map((s,i)=>s*c[i][j]));
+    assert.deepEqual([calc(0),calc(1)],[original(0),original(1)]);
+    assert.equal(sum(frequencies.map((x,j)=>x*calc(j))),sum(frequencies.map((x,j)=>x*original(j))));
+    roles++;
+    if(determinant(d,g)!==0n)full++;
+    else if(nonzero(d)||nonzero(g))rankOne++;
+   }
+  }
+  assert.equal(roles,48);
+  if(l===0){assert.equal(full+rankOne,0);}
+  if(l===1){assert.equal(full,0);assert(rankOne>0);}
+  if(l>=2)assert(full>0);
+  return {roles,full,rankOne};
+ });
+}
+// The positive-arm fixtures' >=3 proper choices of b yield >=18
+// distinct triples by permuting the three signed nonzero roots, on the
+// same anchors, same k and same six original lags, now in a real ± alphabet.
+const tensorA=Array.from({length:109},(_,i)=>i-54).filter(x=>x!==0);
+const tensorY=bundle(ordinary.anchors,tensorA,makeUV(tensorA));
+assert(tensorY);assert.deepEqual(tensorY.qs,ordinary.qs);
+const tensorAll=actualPoints(tensorY);
+const tensorRetained=tensorAll.filter(r=>!freeGates(r).some(Boolean));
+const tensorStrict=tensorRetained.filter(r=>allDistinctUpToReflection(tensorY,r));
+assert(tensorStrict.length>=18);
+assert(tensorStrict.some(r=>[r.b,r.u,r.v].some(x=>x<0)));
+assert(tensorStrict.some(r=>[r.b,r.u,r.v].some(x=>x>0)));
+const centerAll=actualPoints(center),centerRetained=centerAll.filter(r=>!freeGates(r).some(Boolean));
+const rank1=rankOne(tensorY,tensorAll,tensorRetained);
+const centerDiag=reflectDiagnostics(center,centerAll,centerRetained);
+console.log(JSON.stringify({
+ completePhysicalTensor:{anchors:tensorY.anchors,k:tensorY.k,originalModuli:tensorY.qs,
+  n:tensorA.length,all:tensorAll.length,retained:tensorRetained.length,strict:tensorStrict.length,
+  fullPopulation:checkTensor(tensorY,tensorAll,110n,0),
+  strictlyPrivateWeighted:checkTensor(tensorY,tensorStrict,110n,1)},
+ pureRankOne:rank1,physicalExclusion:centerDiag,
+ roleGate:roleCheck(tensorY,tensorStrict[0])
+},(_,v)=>typeof v==='bigint'?v.toString():v));
+
+function commonNativeRepresentatives(columns){
+ const angles=[[7n,23n],[9n,31n]];
+ const c=[[2,1],[3,5],[0,1],[-1,2],[3,-1],[-3,2],[4,-3],[1,-2]];
+ return columns.map((y,iy)=>{
+  const round=([a,d])=>{
+   const floor=a*y.Q/d;
+   for(let j=0n;j<1000n;j++)for(const z of j===0n?[floor]:[floor+j,floor-j]){
+    if(gcd(z,y.Q)!==1n)continue;
+    assert(y.qs.every(q=>gcd(z,q)===1n));return [z,abs(d*z-a*y.Q)];
+   }
+   assert.fail('no full-order representative');
+  };
+  const rep=angles.map(round);
+  const den=angles[0][1]*angles[1][1];
+  let largestNumError=0n,bound=0n;
+  const R=actualPoints(y);
+  for(const {u,v,b} of R){
+   const a=[...y.anchors,b,u,v].map(z=>bn(F(z)));
+   const h=[0,1].map(j=>sum(a.map((z,i)=>z*bn(c[i][j]))));
+   const hero=sum(rep.map(([z],j)=>h[j]*(z*angles[j][1]-y.Q*angles[j][0])*(den/angles[j][1])));
+   const error=sum(rep.map(([,eb],j)=>abs(h[j])*eb*(den/angles[j][1])));
+   assert(abs(hero)<=error);
+   largestNumError=max(largestNumError,abs(hero));bound=max(bound,error);
+  }
+  assert(largestNumError*100000n<den*y.Q);
+  return {column:iy+1,anchors:y.anchors,Q:y.Q,commonAngles:angles,
+   numerator:rep.map(x=>x[0]),CRTFullOrder:y.qs,rawRows:R.length,
+   largestNormalizedError:[largestNumError,den*y.Q],upperNormalizedError:[bound,den*y.Q]};
+ });
+}
+console.log(JSON.stringify({commonNativeAngles:commonNativeRepresentatives([tensorY,center])},(_,v)=>typeof v==='bigint'?v.toString():v));
