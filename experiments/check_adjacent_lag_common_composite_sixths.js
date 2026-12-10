@@ -270,3 +270,89 @@ assert(pooledMasked*pooledMasked<=4n*pooledA*pooledB);
 assert(pooledMasked>0n&&maskChecks>0&&originalProper>0n);
 assert(finiteActiveLarge>0&&finiteActiveSmall>0&&deletedLagCopies>0);
 console.log(JSON.stringify({fixture:{k,h,b,bp,U,V,t,c,tPrime:v,signedD:K.d,PellXY:[K.X,K.Y],actualQ:q,leftFactor:K.left,rightFactor:K.right,pa,pb,actualM:M,sqrtM:rootM,derivativeGcds:gs,effectiveEach:ge,effectiveStripAll:qall,physicalN:A.length,exactLeafSixths:T6used},cuts:{adjacent,negativePell,comp,threshold,aboveCount,aboveUpToSign:aboveCount/2,combinatorialMaxLow,admissibleMasks},bank:{pooledA,pooledB,pooledMasked,finiteActiveLarge,finiteActiveSmall,deletedLagCopies,maskChecks,originalProper,markLedger}},(_,v)=>typeof v==='bigint'?v.toString():v));
+
+/* Independent original fixture: the first whole lag has no odd prime in its
+   squareclass, yet its true full radical is > sqrt(actual raw height). */
+const PQ=[15n,19n,22n,26n],NQ=[16n,17n,24n,25n];
+const cub=x=>x*x*x, derivative=x=>3n*x*x;
+assert.equal(sum(PQ.map(cub)),sum(NQ.map(cub)));
+assert.equal(new Set(PQ.concat(NQ)).size,8);
+const wholeRad=(x,D=1n)=>[...fac(x)].reduce((s,[p,e])=>D%p?s*p:s,1n);
+const oddRad=(x,D=1n)=>[...fac(x)].reduce((s,[p,e])=>D%p&&e%2?s*p:s,1n);
+const individualT=PQ.slice(1).map(x=>cub(PQ[0])+cub(x)-cub(NQ[0])-cub(NQ[1]));
+const cyclicC=PQ.slice(1).map((x,i)=>cub(PQ[1+((i+1)%3)])-cub(x));
+for(let i=0;i<3;i++) assert.equal(individualT[(i+1)%3], individualT[i]+cyclicC[i]);
+assert.deepEqual(individualT,[1225n,5014n,11942n]);
+assert.equal(cyclicC[0],3789n);
+assert.deepEqual([...fac(individualT[0])],[[5n,2],[7n,2]]);
+assert.equal(oddRad(individualT[0],cyclicC[0]),1n);
+assert.equal(wholeRad(individualT[0],cyclicC[0]),35n);
+const uncoupledSecond=wholeRad(individualT[1],cyclicC[0]);
+assert.equal(uncoupledSecond,5014n);
+const cyclicQ=individualT.map((z,i)=>wholeRad(z,cyclicC[i]));
+assert.deepEqual(cyclicQ,[35n,2507n,1706n]);
+for(let i=0;i<3;i++) for(let j=i+1;j<3;j++)assert.equal(gcd(cyclicQ[i],cyclicQ[j]),1n);
+
+const augmented=[...new Set([...PQ,...NQ,...PQ.concat(NQ).map(z=>z-35n)])];
+const tinyM=augmented.reduce((a,z)=>a>abs(z)?a:abs(z),0n);
+assert.equal(tinyM,26n);
+const goodAll=cyclicQ.map((modulus,i)=>PQ.concat(NQ).map(z=>{
+ const derived=modulus/gcd(modulus,derivative(z));
+ assert.equal(derived,wholeRad(individualT[i],cyclicC[i]*derivative(z)));
+ assert(derived*derived>tinyM);
+ return derived;
+}));
+assert.equal(new Set(augmented.map(z=>cyclicQ.map(q=>mod(z,q)).join(','))).size,augmented.length);
+let finiteWholeSixthPairs=0;
+for(let i=0;i<3;i++) for(const z of PQ.concat(NQ)){
+ const modulus=cyclicQ[i],r=mod(z,modulus),eff=modulus/gcd(modulus,derivative(r));
+ const leave=augmented.filter(x=>mod(x,modulus)===r), by=new Map();
+ for(const a of leave)for(const b of leave)for(const c of leave){
+  const t=cub(a)+cub(b)+cub(c), u=(a+b+c-3n*r)/modulus;
+  if(by.has(t)){
+    assert.equal((u-by.get(t))%eff,0n);
+    finiteWholeSixthPairs++;
+  } else by.set(t,u);
+ }
+}
+assert(finiteWholeSixthPairs>0);
+
+// Beyond this one record, frozen actual two-root straddling anchors and a
+// small menu are evaluated on every literal 2+2-by-2+2 row of this alphabet.
+// Whole-radical membership implies the prime support is in D times the menu
+// word, even though that word need not see valuations. The odd menu differs.
+const D=cyclicC[0],menu=new Set([1n,35n,5014n]);
+const J1=PQ[1],J2=PQ[2], tinyF=new Map(augmented.map(x=>[x,cub(x)]));
+const bank=[new Map(),new Map()];
+for(const x of augmented)for(const y of augmented)for(const z of augmented){
+ const a=cub(J1)+tinyF.get(x)-tinyF.get(y)-tinyF.get(z);
+ const b=-cub(J2)-tinyF.get(x)+tinyF.get(y)+tinyF.get(z);
+ add(bank[0],a);add(bank[1],b);
+}
+let menuWholeMass=0n,menuOddMass=0n,menuLagDisagreements=0;
+const lagTally=[];
+for(const [t,a] of bank[0]){
+ const bb=bank[1].get(t)||0n;if(!t||!bb)continue;
+ const R=wholeRad(t,D),O=oddRad(t,D);
+ if(menu.has(R)){
+   for(const p of fac(t).keys())assert.equal(D*R%p,0n);
+   menuWholeMass+=a*bb;
+ }
+ if (menu.has(O))menuOddMass+=a*bb;
+ if(menu.has(R)!==menu.has(O))menuLagDisagreements++;
+ if(t===individualT[0]){
+   assert(menu.has(R)&&menu.has(O));  // both words are in this diagnostic menu
+   assert(R!==O&&R===35n&&O===1n);
+   lagTally.push({t,full:R,odd:O,actualMass:a*bb});
+ }
+}
+assert(lagTally.length===1&&menuWholeMass>0n&&menuOddMass>0n);
+const oneWord=new Set([1n]);
+let fullWord=0n,oddWord=0n;
+for(const [t,a] of bank[0]){
+ const b=bank[1].get(t)||0n;if(!t||!b)continue;
+ if(oneWord.has(wholeRad(t,D)))fullWord+=a*b;
+ if(oneWord.has(oddRad(t,D)))oddWord+=a*b;
+}
+assert(oddWord>fullWord); // true finite mask now distinguishes by counts
+console.log(JSON.stringify({wholeSupportFixture:{positive:PQ,negative:NQ,actualM:tinyM,adjacentLags:individualT,cyclicDifferences:cyclicC,firstKernel1:oddRad(individualT[0],cyclicC[0]),firstRad35:wholeRad(individualT[0],cyclicC[0]),uncoupledSecond,cyclicQ,effectiveAll8:goodAll,finiteWholeSixthPairs},wholeVsOddFiniteMenu:{lagTally,menuLagDisagreements,menuWholeMass,menuOddMass,fullWord,oddWord}},(_,v)=>typeof v==='bigint'?v.toString():v));
