@@ -194,11 +194,13 @@ def signed_mixed_fixture():
     M = roots[-1]
     eps = 1/(1000*M**3)
     mu = 20*eps
-    # An ordinary, symmetric union around 0,+1/5,-1/5. Twelve roots on
-    # each component contribute real part >= cos(7*pi/1000); the other
-    # four cost at most 4, so V=7 holds on the entire union.
-    V = 7
-    assert 12*cos(7*pi/1000)-4 > V
+    # An ordinary, symmetric union around 0,+1/5,-1/5. At the two
+    # nonzero centers the twelve main roots contribute 12, and the
+    # extra four scores have residues 3,1,1,3, so Re F=11. Moving
+    # anywhere on a window costs <=16*7*pi/1000. Thus V<=|F|<2V.
+    V = 10
+    center_floor = 12 + 2*cos(2*pi/5) + 2*cos(6*pi/5)
+    assert center_floor - 16*7*pi/1000 > V and len(roots) < 2*V
     c = lambda z: .3*sinc(6*pi*z*eps) + .7*cos(2*pi*(z % 5)/5)*sinc(7*pi*z*eps)
     chords = raw_chords(roots)
     D = {d:pairs for d,pairs in chords.items() if c(d) >= .5}
