@@ -216,7 +216,7 @@ function actualActive(){
       const k=-sg.reduce((q,g,i)=>q+g*actual[i]**3,0);
       if(!k)continue;
       assert.equal(mod(k,p),1);
-      const [a,b]=actual,X=actual.slice(2,5),Y=actual.slice(5),lag=F(a,k)+eval3(X,s,k);
+      const [a,b]=actual;if(!a||!b)continue;const X=actual.slice(2,5),Y=actual.slice(5),lag=F(a,k)+eval3(X,s,k);
       if(!lag)continue;
       assert.equal(-F(b,k)+eval3(Y,t,k),-lag);
       assert.equal(mod(lag,p),0);
@@ -246,4 +246,30 @@ for(const [sign,record,pivotSign,pivot] of [[s,allActive.X,1,allActive.a],[t,all
 assert(offExactProjections>0);
 for(const k of [0,1,-3])assert(directionResultant(s,[pt(2),pt(-2),pt(-2)],k).some(x=>x!==0n));
 
-console.log(JSON.stringify({pure,nonpure,zero,lineX,lineY,fixedDirectionLines,allActive,offExactProjections,pureSurface,nonpureSurface,zeroSurface,transverse,liveAnchorResidueCounts:pureBook.tested+nonpureBook.tested+zeroBook.tested}));
+
+function checkConeBreakdown(p,pivot,sign,k){
+ assert.equal(k,0);
+ assert.equal(mod(pivot,p),0);
+ const rr=[...Array(p).keys()], rays=new Map(), vertex=[0,0,0], nv=roots.filter(x=>mod(x,p)===0).length;
+ const loads=rr.map(r=>roots.filter(x=>mod(x,p)===r).length);
+ loop(rr,r=>{
+  if(stamp(r)===stamp(vertex)||mod(eval3(r,sign,0),p)!==0)return;
+  const b=r.find(x=>x!==0), inv=rr.find(x=>mod(x*b,p)===1);
+  const key=stamp(r.map(x=>mod(x*inv,p)));
+  if(!rays.has(key))rays.set(key,[]);rays.get(key).push(r);
+ });
+ let pairProducts=0, rows=0;
+ for(const [key,L] of rays){
+  const dd=key.split(',').map(Number), k=dd.findIndex(x=>x!==0), pair=[0,1,2].filter(i=>i!==k);
+  assert(pair.some(i=>dd[i]!==0));
+  assert.equal(new Set(L.map(r=>r[k])).size,L.length);
+  assert.equal(new Set(L.map(r=>stamp(pair.map(i=>r[i])))).size,L.length);
+  for(const r of L)pairProducts+=loads[r[pair[0]]]*loads[r[pair[1]]];
+  rows+=L.length;
+ }
+ assert(pairProducts<=9*N*N);
+ return {rays:rays.size,rows,pairProducts,vertexLiftCount:nv**3};
+}
+const cone=checkConeBreakdown(7,7,s,0);
+
+console.log(JSON.stringify({pure,nonpure,zero,cone,lineX,lineY,fixedDirectionLines,allActive,offExactProjections,pureSurface,nonpureSurface,zeroSurface,transverse,liveAnchorResidueCounts:pureBook.tested+nonpureBook.tested+zeroBook.tested}));
