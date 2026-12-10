@@ -38,6 +38,8 @@ on:
       - 'experiments/check_five_fixed_roots_six_native_fourier_gram.js'
       - 'notes/support-original-random-root-U5-thinning.md'
       - 'experiments/check_random_root_U5_thinning.js'
+      - 'notes/support-original-improved-signed-four-root-band-witnesses.md'
+      - 'experiments/check_improved_signed_four_root_band_witnesses.js'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
   contents: read
@@ -84,3 +86,5 @@ jobs:
       - run: node experiments/check_five_fixed_roots_six_native_fourier_gram.js
 
       - run: node experiments/check_random_root_U5_thinning.js
+
+      - run: node experiments/check_improved_signed_four_root_band_witnesses.js
