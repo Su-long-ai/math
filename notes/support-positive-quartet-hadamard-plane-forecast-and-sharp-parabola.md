@@ -71,3 +71,33 @@ Ordinary integral Markoff descent does not replace the above argument: normalizi
 ## 4. Exact true-root regression
 
 [GitHub Actions 48615134111](https://github.com/Su-long-ai/math/actions/runs/48615134111), job 149397783981, passed [the full exact source](https://github.com/Su-long-ai/math/blob/ba0898dc63c1e1c0d1bf7552df651516352d7ace/experiments/support-positive-hadamard-plane-forecast-and-sharp-parabola.py): 335,790 full positive Hadamard/paired-score identity rows, 3,000 mixed rational affine slices, and three actual disjoint-root parabolic families at \(\kappa=0,-7,13\). The largest finite panel has 2,004 original alphabet roots and 501 private positive quartets on the same raw plane and original level. These arithmetic checks do not claim to test the asymptotic determinant theorem or an unrestricted \(n^5\) upper.
+
+## 5. Unmarked global charge for the entire two-active parabolic family
+
+There is one geometric family which does not require predictions at all. Take the union over all rational raw two-planes whose score-$H$ plane cut factors as an affine line and an irreducible parabola, with exactly two active coordinates in the line direction. The plane and coordinate permutation may be chosen after seeing the actual octet. Then all positive quartets in this union number at most $Ln$ at each $H$, and attaching an arbitrary opposite original quartet of score $H$ costs
+\[
+                       \sum_H (Ln)\,m_H\ll Ln^5.                       \tag{5}
+\]
+
+To see this, the line factor is rational: the irreducible real parabola remains geometrically irreducible, so the unique linear factor is Galois invariant. Its rational direction, up to permutation and rescaling, is $D=(1,-1,0,0)$, since only two coordinates are active and their two cubes have sum zero. The quadratic term of the score along this line forces the first two coordinates of its basepoint to sum to zero, so write the line $(t,-t,c,d)$. Its constant term gives
+\[
+                     H=c^3+d^3+\kappa(c+d).
+\]
+Let $U$ be the repeated leading direction of the parabola. It is rational because the quadratic leading part of the rational parabola has rank one. The leading restricted binary cubic has the line direction as one simple root and $U$ as a double root (the coincident-direction case is excluded below). More explicitly, if the directions were equal, the cubic and its derivative in any in-plane direction $V$ would vanish at $D$, giving $\sum D_i^2 V_i=V_1+V_2=0$. In that case $z_1+z_2=0$ identically on the plane, eliminating all positive points. Discard this case. Therefore
+\[
+                 \sum_i U_i^3=0,\qquad
+                 \sum_i U_i^2 D_i=U_1^2-U_2^2=0 .
+\]
+If $U_1=-U_2$ (including both zero), then $U_3=-U_4$ and the entire homogeneous cubic vanishes on the plane, contrary to its having exact degree three. Otherwise $U_1=U_2=a\ne0$. The classical Euler theorem on the impossibility of a nonconstant three-term arithmetic progression of rational cubes gives $U_3=U_4=-a$ from $U_3^3+U_4^3=-2a^3$. See the [published exposition, p. 32 of the scan](https://math.berkeley.edu/~avizeff/Fermat/Hellegouarch-Schneps.pdf#page=23), which places this fact in Euler's rational-cube treatment.
+
+Thus, in physical coordinates, the plane is exactly
+\[
+                      (y+t,\ y-t,\ c-y,\ d-y).
+\]
+Any true positive integer point makes $y=(z_1+z_2)/2>0$ and makes $2c=2z_3+2y$, $2d=2z_4+2y$ positive integers. Since
+\[
+             8H=(2c)^3+(2d)^3+4\kappa(2c+2d),
+\]
+the positive integer $2c+2d$ divides the nonzero integer $8H$. At each divisor, the product, hence the two integers up to order, is fixed by the sum of their cubes. This produces only $L$ candidates for the actual plane, up to the constant number of raw permutations. On each plane one actual root $z_3$ reads $y$ and $z_4$, and fixing the exact score gives a quadratic in $t$ with nonzero coefficient $6y$, at most two completions. This proves (5).
+
+Fermat's cubic theorem rules out exactly three active coordinates in a rational line direction with zero cube sum. The four-active direction case is not treated by (5), and the irreducible-cubic plane cuts and quartets with no common cut remain outside this unmarked global charge.
