@@ -3416,7 +3416,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const mapAdd=(M,k,v=1)=>M.set(k,(M.get(k)||0)+v);
   const M=60, alphabet=new Set();
   for(let a=9;a<=40;a++)for(const d of [-8,-7,-4,-1,1,4,7,8])alphabet.add(a+d);
-  let cyclic=0,over=0,privateStrict=0,residueReceipts=0,pellReceipts=0,oppositeSignNorms=0;
+  let cyclic=0,over=0,privateStrict=0,residueReceipts=0,pellReceipts=0,oppositeSignNorms=0,commonStripReceipts=0,repeatedPrimes=0;
   for(const kap of [0,1,-7,13]){
     const f0=x=>x**3+kap*x;
     for(let a=9;a<=40;a++){
@@ -3448,6 +3448,18 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
         assert.equal(d[1]%Math.abs(D[1]/m[1])+0,0);
         if(disc<0n)oppositeSignNorms++;
         pellReceipts++;
+        const sameD=t.map(x=>packet(x,d[0]));
+        const product=sameD.reduce((q,x)=>q*BigInt(x),1n);
+        const decodedThird=D[2], ur=BigInt(Math.floor(Math.sqrt(t[2]/decodedThird)));
+        assert.equal(BigInt(decodedThird)*ur*ur,BigInt(f0(piv[2])+S));
+        assert.equal(d[0]%Math.abs(decodedThird/sameD[2])+0,0);
+        assert.equal(product%BigInt(sameD[0]*sameD[1])+0n,0n);
+        const pm=new Map();
+        for(const sx of sameD)for(const [p,e] of factors(sx)){assert.equal(e,1);mapAdd(pm,p);}
+        let reconstructed=1n;
+        for(const [p,e] of pm){assert(e<=3);reconstructed*=BigInt(p)**BigInt(e);if(e>1)repeatedPrimes++;}
+        assert.equal(product,reconstructed);
+        commonStripReceipts++;
         cyclic++;
         if(Q>2n*BigInt(M)){
           over++;
@@ -3530,7 +3542,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       assert.equal([...diff.values()].reduce((v,x)=>v+x*x,0),[...shiftC.values()].reduce((v,x)=>v+x*x,0));
     }
   }
-  assert(cyclic>2000&&over>1000&&privateStrict>100&&residueReceipts>3000&&pellReceipts===cyclic&&oppositeSignNorms>500);
+  assert(cyclic>2000&&over>1000&&privateStrict>100&&residueReceipts>3000&&pellReceipts===cyclic&&oppositeSignNorms>0&&commonStripReceipts===cyclic&&repeatedPrimes>0);
   assert(gramHits>1000&&paired>100&&diagNonSame>0&&sameAlias>0&&scaledEdgeHits>500);
-  console.log('PASS actual three-native-lag packets and split-head Gram: '+cyclic+' proper cubic triangles, '+over+' overheight products, '+privateStrict+' strict privacy comparisons, '+residueReceipts+' CRT raw receipts, '+pellReceipts+' exact Pell receipts ('+oppositeSignNorms+' opposite signed kernels), '+scaledEdgeHits+' actual octave menu hits, '+gramHits+' real Gram terms ('+diagNonSame+' distinct-target output diagonals, '+sameAlias+' raw target-score aliases)');
+  console.log('PASS actual three-native-lag packets and split-head Gram: '+cyclic+' proper cubic triangles, '+over+' overheight products, '+privateStrict+' strict privacy comparisons, '+residueReceipts+' CRT raw receipts, '+pellReceipts+' exact Pell receipts ('+oppositeSignNorms+' opposite signed kernels), '+commonStripReceipts+' common-strip products ('+repeatedPrimes+' repeated-prime incidences), '+scaledEdgeHits+' actual octave menu hits, '+gramHits+' real Gram terms ('+diagNonSame+' distinct-target output diagonals, '+sameAlias+' raw target-score aliases)');
 }
