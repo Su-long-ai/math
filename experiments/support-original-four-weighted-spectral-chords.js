@@ -1770,3 +1770,105 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(panels===3&&families===15&&records>=6&&actualBad>0);
   console.log('PASS fixed actual five-prefix curve receivers: '+panels+' pure/nonpure quartic pairs, '+records+' proper original eight-root completions, '+families+' direct/reciprocal affine/conic/norm forecasts; '+exceptional+' exact exceptional heads in test cells, '+actualBad+' genuine exceptional-head octets and nonmonic rational-root guard');
 }
+
+
+// Uniform origin chord comb: exact two-factor stride allocation even for
+// negative midpoint norm shifts, signed gaps, bad primes and odd parities.
+{
+  const alphabet=Array.from({length:47},(_,i)=>i-23).filter(a=>a%7!==4);
+  const qs=[1,2,3,4,5,6,7,8,9,12,25,36,71,127,715,1000000000];
+  const Hs=[1,2,6,17,54,149,512];
+  const close=(x,y,eps)=>assert(Math.abs(x-y)<=eps*Math.max(1,Math.abs(x),Math.abs(y)),[x,y].join(" vs "));
+  const gc=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;};
+  function tau(m){
+    m=Math.abs(m);assert(m>0);
+    let v=1;
+    for(let p=2;p*p<=m;p++)if(m%p===0){let a=0;while(m%p===0){m/=p;a++;}v*=a+1;}
+    return m>1?2*v:v;
+  }
+  let panels=0, allocations=0, negatives=0, parities=0, combs=0, spectral=0;
+  for(const [a,b,c,d] of [[1,0,0,0],[1,0,-10,0],[1,0,-3,0],[1,0,5,0],[2,3,-4,5]]){
+    const change=x=>3*a*x+b, kappa=9*a*c-3*b*b, scale=27*a*a;
+    const f=x=>a*x**3+b*x**2+c*x+d;
+    const dep=x=>x**3+kappa*x;
+    const direct=(a===1&&b===0&&d===0);
+    const g=direct?f:dep, tr=direct?(x=>x):change, K=direct?c:kappa, Q0=direct?1:scale;
+    for(const q of qs)for(const H of Hs){
+      const q0=q*Q0,s=Math.cbrt(H);
+      const small=new Map(),large=new Map();
+      let N=0;
+      for(const x0 of alphabet)for(const y0 of alphabet){
+        const score=f(x0)-f(y0);
+        if(!score||Math.abs(score)>q*H||score%q!==0)continue;
+        const x=tr(x0),y=tr(y0),j=x-y,X=x+y,dd=g(x)-g(y),W=x*x+x*y+y*y+K;
+        assert(dd===Q0*score&&dd===j*W&&dd===j*(j*j+3*X*X+4*K)/4);
+        assert((X+j)%2===0&&(X-j)%2===0);
+        const q1=gc(q0,j),q2=q0/q1,A=j/q1,B=W/q2;
+        assert(Number.isInteger(A)&&Number.isInteger(B)&&A*B===score/q&&A*B!==0);
+        if(W<0)negatives++;
+        if(j%2!==0)parities++;
+        if(Math.abs(A)<=s){
+          const key=q1+','+A;
+          if(!small.has(key))small.set(key,{q2,A,j,records:[]});
+          small.get(key).records.push({x,y,W,B});
+        }else{
+          assert(Math.abs(B)<=H**(2/3)+1e-10);
+          const key=q1+','+B;
+          if(!large.has(key))large.set(key,{W,records:[]});
+          large.get(key).records.push({x,y});
+        }
+        N++;
+      }
+      for(const {q2,A,j,records} of small.values()){
+        const x0=records[0].x,W0=records[0].W;
+        for(const {x,W} of records)assert(W===3*x*x-3*j*x+j*j+K&&(W-W0)%q2===0);
+        assert(records.length<=2+2*tau(q2)*(2*Math.sqrt(2*H/Math.abs(A))+1)+1e-8);
+      }
+      for(const {W,records} of large.values()){
+        const norm=W-K;
+        assert(norm>0&&records.length<=6*tau(norm));
+      }
+      allocations+=N;panels++;
+    }
+
+    if(direct&&c<=0){
+      const raw=alphabet.filter(x=>x>=-6&&x<=8), terms=[];
+      for(const x of raw)for(const y of raw)terms.push(f(x)-f(y));
+      const F2=t=>{
+        let re=0,im=0;
+        for(const x of raw){const a0=2*Math.PI*f(x)*t;re+=Math.cos(a0);im+=Math.sin(a0);}
+        return re*re+im*im;
+      };
+      for(const q of [1,4,9])for(const ell of [1/9,1/3]){
+        const theta=.038172/Math.sqrt(2), h=ell/q, Mq=4096;
+        let exact=0,integral=0;
+        for(const d of terms)if(d%q===0){
+          const v=Math.PI*d*h;
+          exact+=ell*(v===0?1:Math.sin(v)/v)*Math.cos(2*Math.PI*d*(theta+h/2));
+        }
+        for(let i=0;i<q;i++)for(let j=0;j<Mq;j++)integral+=F2(theta+i/q+(j+.5)*h/Mq)*h/Mq;
+        close(exact,integral,2e-4);
+        assert(exact>=-1e-8);
+        combs++;
+      }
+      const Q=8192,V=.72*raw.length, B=[];
+      for(let v=0;v<Q;v++)if(F2(v/Q)>=V*V-1e-8)B.push(v);
+      assert(B.length&&B.length<Q);
+      const mu=B.length/Q;
+      for(const q of [1,5,11])for(const H of [3,11,19])for(const shift of [-137,0,162]){
+        let l2=0;
+        for(let j=0;j<H;j++){
+          const t=shift+j*q,c=B.reduce((s,v)=>s+Math.cos(2*Math.PI*mod(t*v,Q)/Q),0)/B.length;
+          l2+=c*c;
+        }
+        assert(2*q*H+Math.max(...terms.map(Math.abs))<Q);
+        const projected=terms.filter(d=>d%q===0&&Math.abs(d)<2*q*H)
+          .reduce((z,d)=>z+1-Math.abs(d)/(2*q*H),0);
+        assert(mu*l2<=2*projected/V**2+1e-8);
+        spectral++;
+      }
+    }
+  }
+  assert(panels===560&&allocations>10000&&negatives>0&&parities>negatives&&combs===18&&spectral===81);
+  console.log('PASS origin physical stride/comb bound: '+panels+' pure/nonpure stride-window panels, '+allocations+' actual ordered allocations, '+negatives+' negative score-cofactors, '+parities+' odd parity instances, '+combs+' comb integrals and '+spectral+' shifted AP true-band comparisons');
+}
