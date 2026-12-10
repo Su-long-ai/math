@@ -1,0 +1,17 @@
+name: nondominant original signed native six
+on:
+  push:
+    branches: [support/nondominant-unrotated-native-six]
+    paths:
+      - 'notes/support-nondominant-unrotated-native-signed-six.md'
+      - 'experiments/check_nondominant_unrotated_native_signed_six.js'
+      - '.github/workflows/support-nondominant-unrotated-native-six.yml'
+permissions:
+  contents: read
+jobs:
+  actual-native-signed-six:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/check_nondominant_unrotated_native_signed_six.js
