@@ -18,6 +18,7 @@ on:
       - experiments/support_critical_ap_sixth_low_curve_exact_levels.js
       - experiments/support_native_pivot_adaptive_residue_operator.js
       - experiments/support_adjacent_native_one_exact_lag.js
+      - experiments/support_native_four_anchor_shifted_binary_corr.js
   workflow_dispatch:
 
 permissions:
@@ -55,3 +56,5 @@ jobs:
         run: node experiments/support_native_pivot_adaptive_residue_operator.js
       - name: One exact old lag supplies both high-order quotient waves
         run: node experiments/support_adjacent_native_one_exact_lag.js
+      - name: Cross-four-anchor exact shifts and four physical octets on a two-binary rectangle
+        run: node experiments/support_native_four_anchor_shifted_binary_corr.js
