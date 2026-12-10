@@ -2824,3 +2824,88 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(regs===6&&baseCorrections>0&&rootCorrections>0&&octets>1000&&cells>1000&&windows>1000);
   console.log('PASS genuine same-p gap Fourier null: '+regs+' actual four-/eight-root amplitude panels; '+cells+' injective physical score-gap cells, '+baseCorrections+' non-self exact score ties, '+rootCorrections+' physical overlap corrections, '+octets+' actual bottom-coupled top pairs; '+windows+' window mask Fourier bounds, '+rms+' mean-square occupancy ceilings; normalized centered max '+maxRel.toFixed(6));
 }
+
+
+// Physical AP restriction: exact two-high-coefficient centers in actual
+// one-dimensional frequency, and a same-original-angle TT* sanity check.
+{
+  const mod=(a,b)=>(a%b+b)%b, pi2=2*Math.PI;
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+  const cup=q=>{if(q===1)return [1,1];let U=1,V=1,Q=q;for(let p=2;p*p<=Q;p++){
+    let e=0;while(Q%p===0){Q/=p;e++;}
+    if(e>2)V*=p**e;else if(e)U*=p**e;
+  }if(Q>1)U*=Q;return [U,V];};
+  let arithmetic=0,liveArcs=0,phasePanels=0,denominatorBoxes=0;
+  const boxes=new Map();
+  for(let q=1;q<=30000;q++){
+    const [u,v]=cup(q),d1=Math.floor(Math.log2(u)),d2=Math.floor(Math.log2(v)),
+      b=d1+':'+d2,P=Math.sqrt(u)*Math.cbrt(v);
+    if(!boxes.has(b))boxes.set(b,{f:0,g:0,u:2**d1,v:2**d2});
+    const o=boxes.get(b);o.f+=q/P**3;o.g+=q*q/P**6;
+  }
+  for(const {f,g,u,v} of boxes.values()){
+    assert(f<12*Math.sqrt(u)*Math.cbrt(v)&&g<12*Math.cbrt(v));
+    denominatorBoxes++;
+  }
+  const abc=[
+    {A:1,B:3,C:3,d:41,H:97},
+    {A:1,B:6,C:12,d:61,H:149},
+    {A:2,B:7,C:5,d:89,H:233},
+    {A:2,B:-5,C:1,d:47,H:137}
+  ];
+  for(const {A,B,C,d,H} of abc){
+    const g=gcd(A*d,B), a3=A*d*d,a2=B*d;
+    const P=x=>C*x+a2*x*x+a3*x*x*x;
+    const E=Array.from({length:H},(_,i)=>i+1).filter(i=>(i*17+5)%11<7);
+    for(let q=1;q<=39;q++)for(let l=1;l<=2*g*d*q;l+=Math.max(1,Math.floor(g*d/11))){
+      const b=mod(C*l,g*d),bb=Math.min(b,g*d-b),u2=B/g*l,u3=A*d/g*l;
+      const lhs=A*d*u2-B*u3;
+      assert(lhs===0); arithmetic++;
+      if(bb>2)continue;
+      const a1=Math.round(C*l/(g*d));
+      assert(Math.abs(C*l-g*d*a1)===bb);
+      const den=BigInt(g*d*q),L=BigInt(l);
+      let re=0,im=0;
+      for(let r=1;r<=H;r++){
+        const ph=pi2*Number(((BigInt(P(r))*L)%den+den)%den)/Number(den);
+        re+=Math.cos(ph);im+=Math.sin(ph);
+      }
+      if(Math.hypot(re,im)>H**.75)liveArcs++;
+    }
+    // Finite true-angle TT*: Ω consists of deliberately planted exact
+    // near-zero samples from the SAME phase. Ties are bounded by the
+    // complete interval kernel, not an interval pointwise claim about E.
+    const T=160;
+    const circle=Array.from({length:T},(_,j)=>
+      j<18?j/(1500*a3*H**3):(((j-18)*9059+129)%10007)/10007);
+    const F=(th,roots)=>{
+      let a=0,b=0;
+      for(const x of roots){
+        const ph=pi2*(P(x)*th-Math.round(P(x)*th));
+        a+=Math.cos(ph);b+=Math.sin(ph);
+      }
+      return [a,b];
+    };
+    const Efull=Array.from({length:H},(_,i)=>i+1),
+      chopped=circle.map(th=>F(th,E)),
+      v=.86*E.length, nn=E.length, R=v*v/(2*nn), psi=[];
+    for(let j=0;j<T;j++){
+      const [x,y]=chopped[j],u=Math.hypot(x,y);
+      if(u>=v)psi.push([circle[j],x/u,y/u,u]);
+    }
+    assert(psi.length>=18);
+    let form=0,tail=0;
+    for(const [s,x,y] of psi)for(const [t,u,v0] of psi){
+      const [a,b]=F(s-t,Efull);
+      form+=(a*x+b*y)*u+(a*y-b*x)*v0;
+      const z=Math.hypot(a,b);
+      if(z>R)tail+=z;
+    }
+    const raw=psi.reduce((a,x)=>a+x[3],0);
+    assert(raw*raw<=nn*form+1e-7*nn*form);
+    assert(R*psi.length**2<=tail+1e-7*tail);
+    phasePanels++;
+  }
+  assert(arithmetic>10000&&liveArcs>0&&phasePanels===4&&denominatorBoxes>=50);
+  console.log('PASS critical AP high-band arithmetic: '+arithmetic+' exact compatibility comparisons, '+liveArcs+' actual large kernel samples, '+denominatorBoxes+' cubefree/cubefull denominator boxes, '+phasePanels+' original sparse-vs-full same-circle TT* panels');
+}
