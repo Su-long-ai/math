@@ -356,3 +356,171 @@ for(const [t,a] of bank[0]){
 }
 assert(oddWord>fullWord); // true finite mask now distinguishes by counts
 console.log(JSON.stringify({wholeSupportFixture:{positive:PQ,negative:NQ,actualM:tinyM,adjacentLags:individualT,cyclicDifferences:cyclicC,firstKernel1:oddRad(individualT[0],cyclicC[0]),firstRad35:wholeRad(individualT[0],cyclicC[0]),uncoupledSecond,cyclicQ,effectiveAll8:goodAll,finiteWholeSixthPairs},wholeVsOddFiniteMenu:{lagTally,menuLagDisagreements,menuWholeMass,menuOddMass,fullWord,oddWord}},(_,v)=>typeof v==='bigint'?v.toString():v));
+
+/* Native frequency regression on the full fixed-pivot true stock: each actual
+   t remains in W until after readback of its two native moduli. */
+const fullPivot=new Map();
+for(const [t,v0] of bank[0]){
+ if(!t||t===-D)continue;
+ const mass=v0*(bank[1].get(t)||0n);
+ if(mass)fullPivot.set(t,mass);
+}
+const active=new Map(),deg1=new Map(),deg2=new Map();
+const floorQ=7n;
+for(const [t,mass] of fullPivot){
+ const p1=wholeRad(t,D),p2=wholeRad(t+D,D);
+ if(p1<=floorQ||p2<=floorQ)continue;
+ assert.equal(gcd(p1,p2),1n);
+ const key=p1+'|'+p2;
+ if(!active.has(key)){
+   active.set(key,{p1,p2,assigned:0n});
+   add(deg1,p1);add(deg2,p2);
+ }
+ active.get(key).assigned+=mass;
+}
+const fpMemo=new Map(),dsMemo=new Map();
+const primesFor=q=>{if(!fpMemo.has(q))fpMemo.set(q,[...fac(q).keys()]);return fpMemo.get(q);};
+const ds=q=>{if(!dsMemo.has(q))dsMemo.set(q,primesFor(q).reduce((s,p)=>s.concat(s.map(d=>p*d)),[1n]));return dsMemo.get(q);};
+const ram=(d,t)=>primesFor(d).reduce((s,p)=>s*(t%p===0n?p-1n:-1n),1n);
+const low=(q,t,L0)=>sum(ds(q).filter(d=>d<=L0).map(d=>ram(d,t)));
+const whole=(q,t)=>t%q===0n?q:0n;
+const Tbig=sum([...fullPivot.values()]);
+let activeMass=0n,massH=0n,ramHH=0,absLow1=0,absLow2=0,absLowBoth=0,badH=0n;
+let bothNonNativeNonzero=0,reported=null,gcdPartitions=0;
+const maxDeg=[...deg1.values(),...deg2.values()].reduce((a,b)=>a>b?a:b,0n);
+for(const C of active.values()){
+ const {p1,p2,assigned}=C;
+ let H=0n,S1=0n,S2=0n,S12=0n,high=0n;
+ const L1=p1/5n, L2=p2/5n;
+ for(const [t,W] of fullPivot){
+  const F1=whole(p1,t),F2=whole(p2,t+D);
+  const R1=low(p1,t,L1),R2=low(p2,t+D,L2);
+  if(F1&&F2)H+=W;
+  S1+=W*R1*F2;S2+=W*F1*R2;S12+=W*R1*R2;
+  high+=W*(F1-R1)*(F2-R2);
+  if(!F1&&!F2&&R1&&R2)bothNonNativeNonzero++;
+ }
+ assert(H>=assigned);
+ const den=p1*p2;
+ assert.equal(high,H*den-S1-S2+S12);
+ massH+=H;activeMass+=assigned;
+ ramHH+=Number(high)/Number(den);
+ absLow1+=Number(abs(S1))/Number(den);absLow2+=Number(abs(S2))/Number(den);
+ absLowBoth+=Number(abs(S12))/Number(den);
+ if(2n*high<H*den)badH+=H;
+ if(p1===35n&&p2===5014n){
+   // Do not call Ramanujan formulas in the route below: sum literal roots
+   // of unity, explicitly testing the multiplicative order of each frequency.
+   const roots=(q,n,L0,cut)=>{
+    let r=0,im=0;
+    for(let a=0;a<Number(q);a++){
+     if(cut&&q/gcd(q,B(a))>L0)continue;
+     const arg=2*Math.PI*Number(mod(B(a)*n,q))/Number(q);
+     r+=Math.cos(arg);im+=Math.sin(arg);
+    }
+    return {r,im};
+   };
+   let hDirect=0,aDirect=0,bDirect=0,llDirect=0,hhDirect=0;
+   for(const [t,W] of fullPivot){
+    const U=roots(p1,t,L1,false),V=roots(p2,t+D,L2,false),
+          U0=roots(p1,t,L1,true),V0=roots(p2,t+D,L2,true);
+    assert(Math.abs(U.im)+Math.abs(V.im)+Math.abs(U0.im)+Math.abs(V0.im)<1e-7);
+    const w=Number(W),den0=Number(p1*p2);
+    hDirect+=w*U.r*V.r/den0;
+    aDirect+=w*U0.r*V.r/den0;
+    bDirect+=w*U.r*V0.r/den0;
+    llDirect+=w*U0.r*V0.r/den0;
+    hhDirect+=w*(U.r-U0.r)*(V.r-V0.r)/den0;
+   }
+   const close=(u,v)=>assert(Math.abs(u-v)<1e-7,[u,v].join(' '));
+   close(hDirect,Number(H));
+   close(aDirect,Number(S1)/Number(den));
+   close(bDirect,Number(S2)/Number(den));
+   close(llDirect,Number(S12)/Number(den));
+   close(hhDirect,Number(high)/Number(den));
+   // Primitive common running index on this observed cell: each literal CRT
+   // pair occurs once over the period.
+   const hits=new Set();
+   for(let a=0n;a<den;a++)hits.add(mod(a,p1)+','+mod(a,p2));
+   assert.equal(B(hits.size),den);
+   reported={p1,p2,L1,L2,assigned,H,hDirect,LLNumerator:S12,HHNumerator:high,hhDirect,CRTIndexPairs:hits.size};
+ }
+}
+assert(reported&&bothNonNativeNonzero>0&&Tbig>=activeMass);
+assert(Number(badH)<=2*(absLow1+absLow2+absLowBoth)+1e-7);
+let maximumLLFixedT=0;
+for(const [t] of fullPivot){
+ const gMemo=new Map();
+ for(const {p1,p2} of active.values()){
+  const g1=gcd(p1,t),g2=gcd(p2,t+D),key=g1+','+g2;
+  if(!gMemo.has(key))gMemo.set(key,{qa:new Set(),qb:new Set()});
+  gMemo.get(key).qa.add(p1);gMemo.get(key).qb.add(p2);
+ }
+ gcdPartitions+=gMemo.size;
+ let e=0;
+ for(const {p1,p2} of active.values())e+=Math.abs(Number(low(p1,t,p1/5n)*low(p2,t+D,p2/5n))/Number(p1*p2));
+ maximumLLFixedT=Math.max(maximumLLFixedT,e);
+}
+console.log(JSON.stringify({fullPivotFourier:{trueStock:Tbig,lagSupport:fullPivot.size,activeCells:active.size,activeAssigned:activeMass,unfilteredMassSummed:massH,ramHH,maxDeg,absLow1,absLow2,absLowBoth,badH,bothNonNativeNonzero,gcdPartitions,maximumLLFixedT,reported}},(_,v)=>typeof v==='bigint'?v.toString():v));
+
+/* The same Tarry–Escott family supplies a genuinely larger six-modulus
+   fixture, using real negative quartets and a fixed four-positive anchor. */
+let six=null;
+for(let h=2n;h<=300n;h++){
+ const P=plus.map(x=>B(x)+h),N=minus.map(x=>B(x)+h);
+ const hs=pairs.map(I=>cub(P[I[0]])+cub(P[I[1]])),s0=cub(N[0])+cub(N[1]);
+ if(new Set(hs).size!==6)continue;
+ const fixedD=hs.reduce((l,x,i)=>l*hs.slice(i+1).reduce((a,y)=>a*(x-y),1n),1n);
+ const ts=hs.map(u=>u-s0);
+ if(ts.some(t=>!t))continue;
+ const mods=ts.map(t=>wholeRad(t,fixedD)),M=h+11n,prod=mods.reduce((a,b)=>a*b,1n);
+ if(mods.some(q=>q*q<=M)||prod<=4n*M**3n)continue;
+ for(let j=0;j<6;j++)for(let k=j+1;k<6;k++)assert.equal(gcd(mods[j],mods[k]),1n);
+ six={P,N,hs,s0,fixedD,ts,mods,M,prod};
+ break;
+}
+assert(six,'no six-modulus real fixture');
+const A6=Array.from({length:12},(_,j)=>six.P[0]+B(j));
+const totalP=sum(six.P.map(cub));
+assert.equal(totalP,sum(six.N.map(cub)));
+const rawNegPairs=new Map();
+for(const a of A6)for(const b of A6)add(rawNegPairs,cub(a)+cub(b));
+const bySdirect=new Map();
+for(const a of A6)for(const b of A6)for(const c of A6)for(const d of A6){
+ const s=cub(a)+cub(b);
+ if(s+cub(c)+cub(d)===totalP&&!six.hs.includes(s))add(bySdirect,s);
+}
+const bySpairs=new Map();
+for(const [s,n] of rawNegPairs){
+ const p=rawNegPairs.get(totalP-s)||0n;
+ if(p&&!six.hs.includes(s))bySpairs.set(s,n*p);
+}
+assert.equal(bySpairs.size,bySdirect.size);
+for(const [s,v] of bySdirect)assert.equal(v,bySpairs.get(s));
+assert(bySdirect.size>=6&&bySdirect.has(six.s0));
+const eg=(a,b)=>{
+ if(b===0n)return [a,1n,0n];
+ const [d,x,y]=eg(b,a%b);return [d,y,x-(a/b)*y];
+};
+let readSix=0n,N6=1n;
+for(let i=0;i<6;i++){
+ const q=six.mods[i],[d,u,v]=eg(N6,q);
+ assert.equal(d,1n);
+ readSix+=N6*mod((six.hs[i]-readSix)*u,q);N6*=q;
+}
+assert.equal(N6,six.prod);
+assert.equal(readSix,six.s0);
+let actualH=0n,filled=0,sixHH=0,sixFull=0;
+for(const [s,v] of bySdirect){
+ const fs=six.mods.map((q,i)=>whole(q,six.hs[i]-s));
+ let rom=1;
+ for(let i=0;i<6;i++){
+   const q=six.mods[i],r=low(q,six.hs[i]-s,q/5n);
+   rom*=Number(fs[i]-r)/Number(q);
+ }
+ sixHH+=Number(v)*rom;
+ if(fs.every(x=>x>0n)){actualH+=v;filled++;assert.equal(s,six.s0);}
+ sixFull+=Number(v)*fs.reduce((a,b,i)=>a*Number(b)/Number(six.mods[i]),1);
+}
+assert.equal(actualH,bySdirect.get(six.s0));assert.equal(filled,1);assert.equal(sixFull,Number(actualH));
+console.log(JSON.stringify({sixReal:{positive:six.P,negative:six.N,M:six.M,actualShifts:six.ts,moduli:six.mods,product:six.prod,fullWCount:sum([...bySdirect.values()]),fullSLags:bySdirect.size,crtExactly:readSix,assignedMass:actualH,sixHH,sixFull}},(_,v)=>typeof v==='bigint'?v.toString():v));
