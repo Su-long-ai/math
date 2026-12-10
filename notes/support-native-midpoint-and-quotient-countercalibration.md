@@ -62,3 +62,14 @@ For one test the \(2r\)-th absolute moment of its off-diagonal sum is \(O((2r)^{
 ## 4. Exact limit of the claim
 
 This supplements the [previous Mahler countercalibration at the old odd \(I\) phase](https://github.com/Su-long-ai/math/blob/b555d554599ae4405e2feb4463a3441da3df86f7/notes/support-native-lag-odd-phase-countercalibration.md): here the whole fixed \(C=2\) cut is identified, exact raw energy is essentially minimal, and the *arithmetic next digit* rather than a presentation-reversal sign can be made only self-scale up to logarithms. It does not make the full-eighth-moment cut over all \(C\)'s exhibit power excess, gives no height \(\asymp n^2\), and uses a band of very high amplitude that is not asserted to dominate \(T_8\). It rules out deriving a power nonprincipal upper-digit signal from just the true scalar above-self inequality, near-minimal raw energy, and these actual modular identities. A critical-height or dominant intermediate-band bridge must use additional physical input.
+
+
+### Critical-height check: a short anchored raw-lift phase is not a shared lag digit
+
+There is a different unconditional observation at \(M\ll n^2\), for any fixed depressed cubic. At a genuine \(p\gg n\), make the actual first head \(x_0\in[0,p)\) its residue representative and keep the *integer* gap \(h=x-y\), not merely its residue. Put \(U_0=f(x_0)-f(x_0-h)\). For \(p\nmid 6h(2x_0-h)\), the exact Taylor expansion at fixed \(h\) gives
+\[
+\frac{(U-U_0)/p}{3h(2x_0-h)}\equiv \frac{x-x_0}{p}\pmod p .
+\]
+The common integer interval for the right side has length \(O(1+M/p)\). Hence a unit-frequency character of the difference of **these separately anchored digits** is \(1+O(M/p^2+1/p)\) on every pair, and its real part is \(1+O((M/p^2+1/p)^2)\). It transfers an original signed whole-lag excess whenever this uniform error times the physical total-variation mass is negligible relative to the original margin (with nonnegative weights one can instead compare relative error directly). This is a raw-lift gauge; its reference \(U_0\) and derivative are named separately on both rows. It is not \(t/p\) and does not give upper-digit mixing or a contradiction. The distinction persists if the ordinary gap is unique.
+
+If only \(x\bmod p,y\bmod p\) are frozen, with no exact integer gap, the digit of \(f(x)-f(y)\) instead has linear part \(f'(x_0)i-f'(y_0)j\) for two independently admissible bounded raw lifts \(i,j\) before enforcing the actual row condition. At \(p\asymp n^{1+\beta}\), \(M\asymp n^2\), the full lift rectangle has \(O((1+M/p)^2)\) candidates, which need not be below \(p\) when \(\beta<1/3\). This is only a dimension check, not a uniform surjectivity result, and it does not retain the integer \(C\) equation. It locates one place where a genuinely critical-height argument needs more than the formal low-digit quadratic identity.
