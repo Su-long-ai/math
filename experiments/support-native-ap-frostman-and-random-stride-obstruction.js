@@ -1,0 +1,117 @@
+'use strict';
+const assert=require('node:assert/strict');
+const mod=(x,p)=>((x%p)+p)%p;
+const add=(m,k,v)=>m.set(k,(m.get(k)||0n)+v);
+const square=m=>[...m.values()].reduce((a,b)=>a+b*b,0n);
+function conv(ma,mb,sign=1){
+ const m=new Map();
+ for(const [a,x] of ma)for(const [b,y] of mb)add(m,a+sign*b,x*y);
+ return m;
+}
+
+// Random stride finite Sidon example: score integers, not cubes.
+const q=5,k=2,d=2*k,n=q**k;
+const vectors=[];
+for(let a=0;a<q;a++)for(let b=0;b<q;b++)vectors.push([a,b,mod(a*a+2*b*b,q),mod(2*a*b,q)]);
+let seed=0x3c9bf5d2;
+const rnd=()=>seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+const R=Math.floor(n**6/(10*d*q));
+let w=null;
+for(let trial=0;trial<64;trial++){
+ const x=Array.from({length:4},()=>Math.ceil(R/2)+rnd()%Math.floor(R/2));
+ const seen=new Set();let good=true;
+ outer:for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++)
+ for(let l=-4;l<=4;l++)for(let z=-4;z<=4;z++){
+   const u=i*x[0]+j*x[1]+l*x[2]+z*x[3];
+   if(seen.has(u)){good=false;break outer;}
+   seen.add(u);
+ }
+ if(good&&x.reduce(gcd)===1){w=x;break;}
+}
+assert(w);
+const dot=v=>v.reduce((sum,x,i)=>sum+x*w[i],0);
+const B=vectors.map(v=>1+dot(v));
+assert.equal(new Set(B).size,n);
+const b0=new Map(B.map(v=>[v,1n])),D=conv(b0,b0,-1);
+assert.equal(D.get(0),BigInt(n));
+assert([...D].every(([x,v])=>x===0||v===1n));
+const b2=conv(b0,b0), b4=conv(b2,b2);
+assert(square(b4)*BigInt(b4.size)>=BigInt(n)**8n);
+function gcd(a,b){while(b)[a,b]=[b,a%b];return Math.abs(a);}
+assert.equal(Object.values(w).reduce(gcd),1);
+const ds=[...D.keys()], seenD=new Set(ds);
+let longest=1;
+for(const p of ds)for(const s0 of ds){
+ const h=s0-p;
+ if(h<=0||seenD.has(p-h))continue;
+ let l=2;while(seenD.has(p+l*h))l++;
+ if(l>longest)longest=l;
+}
+assert(longest>=2&&longest<n);
+const qgrid=65521, span=Math.floor(qgrid/(40*d*q));
+const size=2*span+1;
+let tents=0n,active=0;
+for(let j=0;j<qgrid;j++){
+ let prod=1n;
+ for(const a of w){
+   const u=mod(a*j,qgrid);
+   prod*=BigInt(Math.max(0,size-Math.min(u,qgrid-u)));
+ }
+ if(prod){
+   active++;tents+=prod;
+   const re=B.reduce((z,b)=>z+Math.cos(2*Math.PI*mod((b-1)*j,qgrid)/qgrid),0);
+   assert(re>=0.9*n);
+ }
+}
+assert(tents*BigInt(qgrid)**BigInt(d-1)>=BigInt(size)**BigInt(2*d));
+console.log('PASS digit obstruction: random comparable strides '+w+', true Sidon n='+n+', max complete AP='+longest+', tent grid hits='+active);
+
+// Independent actual cubic score dilation check, never the digit model.
+const ac=[2,4,5,8,13,17,23],f=x=>x**3+x, scores=ac.map(f), n0=BigInt(ac.length);
+const rootLeg=new Map(),all=new Map();
+for(const x of ac)for(const y of ac){
+ const h=f(x)-f(y);
+ if(h===0||Math.abs(h)%5===0)continue;
+ add(rootLeg,h,1n);
+ if(!all.has(h))all.set(h,[]);
+ all.get(h).push([x,y]);
+}
+const C=conv(rootLeg,rootLeg,-1);
+const primes=[101,103,107,109,113,127,131].filter(p=>new Set(scores.map(z=>mod(z,p))).size===ac.length).slice(0,3);
+assert.equal(primes.length,3);
+const L0=[...rootLeg.values()].reduce((z,v)=>v>z?v:z,1n);
+for(const p of primes){
+ const roots=new Map(ac.map(x=>[mod(f(x),p),x])), read=new Map();
+ for(const a of ac)for(const y of ac)for(const A of ac){
+   const Y=roots.get(mod(f(A)+f(y)-f(a),p));
+   if(Y===undefined)continue;
+   const U=f(a)-f(y), R=f(A)-f(Y);
+   if(rootLeg.has(U)&&rootLeg.has(R))add(read,U-R,1n);
+ }
+ assert.equal(read.size,[...C.keys()].filter(z=>mod(z,p)===0).length);
+ for(const [z,v] of read)assert.equal(C.get(z),v);
+ let energy=0n, counted=0n;
+ for(const [t,v] of C)energy+=v*(C.get(p*t)||0n);
+ for(const [z,v] of read)if(z!==0)counted+=v*(C.get(z/p)||0n);
+ assert.equal(energy,C.get(0)**2n+counted);
+ assert(counted<=L0*n0**5n);
+}
+const qq=primes.map(p=>primes.reduce((a,b)=>a*b,1)/p);
+let total=0n;
+const activeBy=Array.from({length:4},()=>0n);
+for(const [a,ca] of C)for(const [b,cb] of C){
+ const c=-(a*qq[0]+b*qq[1])/qq[2],cc=C.get(c);
+ if(!cc)continue;
+ const k0=Number(a!==0)+Number(b!==0)+Number(c!==0);
+ activeBy[k0]+=ca*cb*cc;
+ total+=ca*cb*cc;
+ assert.equal(mod(a,primes[0]),0);
+ assert.equal(mod(b,primes[1]),0);
+ assert.equal(mod(c,primes[2]),0);
+}
+assert.equal(activeBy[0],C.get(0)**3n);assert.equal(activeBy[1],0n);
+for(let k0=2;k0<=3;k0++){
+ const choose=BigInt(k0===2?3:1);
+ assert(activeBy[k0]<=choose*(C.get(0)**BigInt(3-k0))*L0*n0**BigInt(3*k0-1));
+}
+console.log('PASS exact physical dilates: genuine cubic roots, primes='+primes+', active 0/2/3='+activeBy[0]+'/'+activeBy[2]+'/'+activeBy[3]+', total='+total);
