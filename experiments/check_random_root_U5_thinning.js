@@ -135,9 +135,29 @@ function locatePhysicalStock(){
  }
  A.equal(H,4n**BigInt(n));
  A.equal(weighted,formula);
+ // A dependent centered packet test: pair the eight true roots of one
+ // preserved row, and give every other actual root its own centered sign.
+ const first=raw.map((_,i)=>i).filter(i=>edges[0]&(1<<i));
+ const packet=Array(n);
+ let groups=0;
+ for(let i=0;i<first.length;i+=2)packet[first[i]]=packet[first[i+1]]=groups++;
+ for(let i=0;i<n;i++)if(packet[i]===undefined)packet[i]=groups++;
+ let nonSingleton=0,signedAverageNumerator=0;
+ for(const e of edges){
+  const loads=Array(groups).fill(0);
+  for(let i=0;i<n;i++)if(e&(1<<i))loads[packet[i]]++;
+  if(!loads.includes(1))nonSingleton++;
+  for(let mask=0;mask<(1<<groups);mask++){
+   let negative=0;
+   for(let j=0;j<groups;j++)if(mask&(1<<j))negative+=loads[j];
+   signedAverageNumerator+=negative%2?-1:1;
+  }
+ }
+ A(nonSingleton>=1&&nonSingleton<edges.length);
+ A.equal(signedAverageNumerator,nonSingleton*(1<<groups));
  return {raw,physicalUnordered8Records:edges.length,uniformStockNumerator:unrestricted,
   uniformGoodNumerator:success,sampleSpace:Q,conditionalGoodCountRange:[min,max],
-  conditionedSampleSpace:2**(n-8),nonuniformStockNumerator:weighted,nonuniformDenominator:H};
+  conditionedSampleSpace:2**(n-8),nonuniformStockNumerator:weighted,nonuniformDenominator:H,dependentDegreeOne:{nonSingleton,signedAverageNumerator,signAssignments:1<<groups}};
 }
 function actualWeakSidon(){
  const p=503, S=Array.from({length:p},(_,i)=>2*p*i+(i*i)%p);
