@@ -525,6 +525,64 @@ def original_gap_matching_receivers():
           nonzero_transposition_edges=nonzero,two_block_exact_quadratic_checks=changes,
           number_actual_J_labels=len(Jvalues),has_zero_matching=0 in Jvalues,min_abs_J=min(map(abs,Jvalues))),flush=True)
 
+
+def common_plane_no_line_obstruction():
+    from itertools import permutations
+    primes=(2,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67)
+    primes=tuple(p for p in primes if 35%p)
+    triples={p:[(1,a,b) for a in range(p) for b in range(p)]+[(0,1,b) for b in range(p)]+[(0,0,1)]
+             for p in primes}
+    def no_direction(P,p):
+        if any(x.denominator%p==0 for x in P): return False
+        coords=tuple(x.numerator*pow(x.denominator,-1,p)%p for x in P)
+        assert sum(x**3 for x in coords)%p==35%p
+        k=next(i for i,x in enumerate(coords) if x)
+        I=[i for i in range(4) if i!=k]
+        inv=pow(coords[k]**2,-1,p)
+        qi=[coords[i] for i in I]
+        for a,b,c in triples[p]:
+            d=-(qi[0]**2*a+qi[1]**2*b+qi[2]**2*c)*inv%p
+            if (qi[0]*a*a+qi[1]*b*b+qi[2]*c*c+coords[k]*d*d)%p: continue
+            if (a**3+b**3+c**3+d**3)%p==0: return False
+        return True
+    def quartet(c,d,w):
+        u=(c*c+d*d-2*w*w)/(c+d)
+        return (u+w,u-w,c-u,d-u)
+    def third(X,Y):
+        D=tuple(y-x for x,y in zip(X,Y))
+        cubic=sum(d**3 for d in D)
+        if cubic==0: return None
+        t3=3*sum(x*x*d for x,d in zip(X,D))/cubic
+        assert t3 not in (0,1)
+        P=tuple(x+t3*d for x,d in zip(X,D))
+        assert sum(x**3 for x in P)==35
+        return P
+    ix,c,d=interior_E35_centres()
+    found=None
+    tries=0
+    for i in range(130,141):
+        X=quartet(Fraction(2),Fraction(3),Fraction(i,100))
+        for j in range(7,16):
+            Y0=quartet(c,d,Fraction(j,10))
+            if not min(X+Y0)>0 or len(set(X+Y0))!=8: continue
+            assert sum(x**3 for x in X)==sum(y**3 for y in Y0)==35 and sum(X)!=sum(Y0)
+            cert=[]
+            tries+=1
+            for Y in permutations(Y0):
+                P=third(X,Y)
+                if P is None: break
+                q=next((p for p in primes if no_direction(P,p)),None)
+                if q is None: break
+                cert.append(q)
+            if len(cert)==24:
+                found=(i,j,tuple(cert))
+                break
+        if found is not None: break
+    assert found is not None, tries
+    print('NO COMMON RATIONAL LINE ACROSS ANY FULL MATCHING',
+          dict(interior_centre_multiple=ix,parameters=found[:2],permutation_obstruction_primes=found[2],
+               tried_private_two_quartet_pairs=tries),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -545,3 +603,4 @@ if __name__=='__main__':
     shared_plane_nonpure()
     shared_plane_positive_kappa()
     original_gap_matching_receivers()
+    common_plane_no_line_obstruction()
