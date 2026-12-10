@@ -211,8 +211,56 @@ def unpaired_nonpure_envelope():
     for s,w in ((0,0),(0,23),(y,0),(y+1,4),(y-3,-10)):
         Z1=tuple(c+s*x+w*d for c,x,d in zip(C,U,D))
         assert sum(cf(z,kappa) for z in Z1)-H==3*s*(AA*w*w+L*w+E+K*s)
+
+    w1=-Fraction(C[0]+C[1],D[0]+D[1])
+    w2=-Fraction(C[2]+C[3],D[2]+D[3])
+    X=tuple(c+w1*d for c,d in zip(C,D))
+    Y=tuple(c+w2*d for c,d in zip(C,D))
+    assert w1!=w2 and X[0]==-X[1] and Y[2]==-Y[3]
+    p,u,v=X[0],X[2],X[3]
+    r,s,q=Y[0],Y[1],Y[2]
+    a,b=r+s,u+v
+    assert a and b and cf(u,kappa)+cf(v,kappa)==cf(r,kappa)+cf(s,kappa)==H
+    assert 3*(a*p*p+(u*u-v*v)*q)==3*H-kappa*(a+2*b)
+    assert 3*((r*r-s*s)*p+b*q*q)==3*H-kappa*(b+2*a)
     print('UNPAIRED NONPURE ENVELOPE',dict(D=D,U=U,kappa=kappa,H=H,true_roots=Z,
           discriminant_zero=3*B*B-4*A*P,positive_open=(A>0,K>0)),flush=True)
+
+
+def nonpure_fano_counts():
+    levels=0; fibers=0; degenerate=[0,0]
+    for p in (5,7,11,13,17,19,23):
+        sq={x*x%p for x in range(1,p)}
+        chi=lambda x: 0 if x%p==0 else (1 if x%p in sq else -1)
+        pair0=[sum((x**3+y**3)%p==a for x in range(p) for y in range(p)) for a in range(p)]
+        infinity=(sum(pair0[a]*pair0[-a%p] for a in range(p))-1)//(p-1)
+        for k,H in [(-7,1),(-7,2),(-3,7),(1,1),(2,3),(5,4),(13,11)]:
+            if not (H*(27*H**2+16*k**3)*(27*H**2+64*k**3)*k)%p:
+                continue
+            h=[(1+16*k*t*t-16*H*t**3)%p for t in range(p)]
+            counts=[]
+            for h0 in h:
+                size=sum((36*a*b*c-(h0+3*(a+b+c))**2)%p==0
+                         for a in range(p) for b in range(p) for c in range(p))
+                assert size==p*p+1+p*chi(h0*(h0+3))
+                counts.append(size)
+                degenerate[0]+=h0==0
+                degenerate[1]+=h0==(-3)%p
+                fibers+=1
+            Y=sum(counts)+(p-1)**2+3*p
+            C=2+sum(1+chi(h0*(h0+3)) for h0 in h)
+            E=1+sum(1+chi(x**3-12*k*x*x-432*H**2) for x in range(p))
+            thC,thE=p+1-C,p+1-E
+            assert Y==p**3+p*p+p+1-p*thC
+            pair=[0]*p
+            for x in range(p):
+                for y in range(p): pair[(cf(x,k)+cf(y,k))%p]+=1
+            X=infinity+sum(pair[a]*pair[(H-a)%p] for a in range(p))
+            assert X==p**3+p*p+p+1-p*(3*thE+thC)
+            levels+=1
+    assert levels>15 and min(degenerate)>0
+    print('NONPURE FANO V4 COUNTS',dict(distinct_good_levels=levels,full_affine_fibers=fibers,
+          double_line_cases_h_eq_0=degenerate[0],h_eq_minus_3=degenerate[1]), flush=True)
 
 if __name__=='__main__':
     general()
@@ -226,3 +274,4 @@ if __name__=='__main__':
     nonconstant_paired_parabola(5000)
     nonconstant_paired_parabola(25000)
     unpaired_nonpure_envelope()
+    nonpure_fano_counts()
