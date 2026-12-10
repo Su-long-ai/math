@@ -104,14 +104,14 @@ For a fixed \(\delta=\beta-5>0\), we can convert failure of (4) at **any** domin
  r_4(d)=\#\{(x_1,x_2,y_1,y_2)\in A^4:
                       f(x_1)+f(x_2)-f(y_1)-f(y_2)=d\};
 \]
-these are the actual coefficients of \(|F|^4\), or \(r*r\). We have \(r_4(0)\ll Ln^2\), \(r_4(d)\le r_4(0)\), and \(\sum_d r_4(d)=n^4\). Put \(K_4=\mu V^4\ge n^{\beta-4a-o(1)}\) and take a small fixed \(\zeta>0\). Use the same positive \(K_j\) as in §1, but with the genuine fourth power:
+these are the actual coefficients of \(|F|^4\), or \(r*r\). We have \(r_4(0)\ll Ln^2\), \(r_4(d)\le r_4(0)\), and \(\sum_d r_4(d)=n^4\). Put \(K_4=\mu V^4\ge n^{\beta-4a-o(1)}\) and take a small fixed \(\zeta>0\). Fix any optional set of at most \(n^{\delta-2\zeta}\) forbidden true roots per nonzero \(d\); it need not be the same set for every \(d\). Let \(r_4^{\rm priv}(d)\) keep only genuine quartets avoiding that set, raw repetitions and centered antipodes. The physical divisor argument below shows that the deleted coefficient at any nonzero level is \(\ll Ln^{1+\delta-2\zeta}\), which is \(O(K_4 n^{-\zeta})\) because \(a\le1\). Use the same positive \(K_j\) as in §1, now with the genuine fourth power. Keep the actual real sign on the heavy part:
 \[
  K_4 A_j\ \le\ r_4(0)+
-   K_4 n^{-\zeta}\sqrt{A_j A_{j-1}}+R_j,\qquad
+   O(K_4 n^{-\zeta}\sqrt{A_j A_{j-1}})+R_j,\qquad
  R_j=\sum_{\substack{d\ne0\\r_4(d)>K_4 n^{-\zeta}}}
-                 r_4(d)|c(d)|^{2j-1}.                               \tag{6}
+                 r_4^{\rm priv}(d)|c(d)|^{2j-2}\Re c(d).                               \tag{6}
 \]
-All zero-shift weight is explicitly isolated. If \(R_j\le K_4 A_j/2\), (6) gives
+All zero-shift weight is explicitly isolated. The lost private-root terms are included with the light terms in the Cauchy error; no estimate of a filtered trigonometric polynomial by a positive function is used. If \(R_j\le K_4 A_j/2\), (6) gives
 \[
  A_j\ll Ln^2/K_4+O(n^{-2\zeta})A_{j-1}.                             \tag{7}
 \]
@@ -121,7 +121,7 @@ Here is a uniform quantitative extraction. Start at a fixed \(j_0\ge2\) with \((
 \[
  A_j\ge A_m \gg L^{-1}n^{\beta-4-m\eta}\qquad(j_0\le j\le m),
 \]
-provided \(\eta>0\) is sufficiently small and \(m\eta<\delta/4\). If (7) held throughout this range, starting from \(A_{j_0-1}\le\mu^{-1}\le n^{3-\delta+o(1)}\), the geometric contraction and the floor would contradict this lower bound. Thus some \(j\in[j_0,m]\) has \(R_j>K_4 A_j/2\). Terms with \(|c(d)|\le n^{-\zeta}\) contribute at most \(n^4 n^{-(2j_0-1)\zeta}\) and can be deleted. In particular the same true band supplies
+provided \(\eta>0\) is sufficiently small and \(m\eta<\delta/4\). If (7) held throughout this range, starting from \(A_{j_0-1}\le\mu^{-1}\le n^{3-\delta+o(1)}\), the geometric contraction and the floor would contradict this lower bound. Thus some \(j\in[j_0,m]\) has \(R_j>K_4 A_j/2\). Terms with \(|c(d)|\le n^{-\zeta}\) contribute in absolute value at most \(n^4 n^{-(2j_0-1)\zeta}\) and can be deleted. The remaining signed, private real sum is still positive of order \(K_4 A_j\), since its sign is the original band Fourier sign \(\Re c(d)\). In particular the same true band supplies
 \[
  \sum_{\substack{d\ne0,\ r_4(d)>K_4 n^{-\zeta}\\ |c(d)|>n^{-\zeta}}}r_4(d)
          \gg L^{-1} n^{2\beta-4-4a-m\eta},
