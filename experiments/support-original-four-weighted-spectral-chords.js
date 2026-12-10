@@ -2245,3 +2245,124 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(panels===28&&edges>10000&&codeg>0&&aliases>0&&pruned>0&&wNorm>0);
   console.log('PASS saturated cubic GAP prime incidence: '+panels+' proper/nonproper actual shape panels, '+edges+' true edges, '+codeg+' live codegrees, '+aliases+' distinct zero-image direction pairs excluded, '+pruned+' raw inverse classes pruned');
 }
+
+
+// Unmasked all-height native prime-power Gram. All Haar/complex Gram
+// expansions are exact integers. We separately test actual band Bessel,
+// adaptive even powers, and genuine centered-gap exceptional collisions.
+{
+  const primes=[2n,3n,5n,7n,11n,13n,17n,19n];
+  const modn=(a,p)=>(a%p+p)%p;
+  const uniq=A=>[...new Set(A.map(String))].map(BigInt);
+  const base=Array.from({length:23},(_,i)=>BigInt(i-11));
+  const rings=[
+    {c:0n,A:base,kind:'square'},
+    {c:-1n,A:uniq([...base,...primes.flatMap(p=>[p-1n,p+1n])]),kind:'square'},
+    {c:-3n,A:base,kind:'adaptive'},
+    {c:7n,A:base,kind:'adaptive'},
+    {c:0n,A:uniq([...base,49n,98n,343n,686n,117649n]),kind:'pure-ray'}
+  ];
+  const ri=(A,p)=>A.findIndex(x=>x===p);
+  let gramTests=0,pairs=0,critical=0,exceptions=0,mixed=0,rootScope=0,nontrivOff=0;
+  for(const {c,A,kind} of rings){
+    const f=x=>x*x*x+c*x;
+    const e=p=>kind==='adaptive' ? 2n*BigInt(1+ri(primes,p)%3)
+                 : kind==='pure-ray' ? 3n*BigInt(1+ri(primes,p)%2) : 2n;
+    const Ps=primes.map(p=>p**e(p));
+    const r=new Map(),spec=new Map(),a=new Map(),exceptional=new Map(),cps=new Map();
+    let diag0=0, nonzero=0;
+    for(const x of A)for(const y of A){
+      const d=f(x)-f(y);
+      if(!d){diag0++;continue;}
+      nonzero++;r.set(d,(r.get(d)??0n)+1n);
+      for(let i=0;i<Ps.length;i++)if(d%Ps[i]===0n){
+        const p=primes[i],s=d/Ps[i],j=x-y,X=x+y,W=x*x+x*y+y*y+c;
+        a.set(s,(a.get(s)??0n)+1n);
+        assert(j*W===d&&W!==0n);
+        if(kind==='pure-ray'){
+          if(x%p===0n){assert(y%p===0n);rootScope++;}
+          else{assert(y%p!==0n);rootScope++;}
+        }else if(j*j+4n*c===0n){
+          exceptional.set(s,(exceptional.get(s)??0n)+1n);exceptions++;
+        }else if(j%p!==0n){
+          assert(s%j===0n&&3n*X*X-4n*(s/j)*(p**(e(p)/2n))**2n===-j*j-4n*c);
+        }else if(W%p!==0n){
+          assert(j%Ps[i]===0n&&s%W===0n);
+        }else{
+          const d1=3n*x*x+c,d2=3n*y*y+c;
+          assert(d1%p===0n&&d2%p===0n);
+          critical++;
+          const T=cps.get(i)??new Set();
+          if(d1)T.add(x);if(d2)T.add(y);cps.set(i,T);
+          if(e(p)===2n&&j%(p*p)!==0n&&W%p===0n){
+            const U=j/p,V=W/p;
+            assert(U*V===s&&(U*U*p-2n*V)**2n+3n*U*U*X**2n===4n*V*V-4n*c*U*U);
+            mixed++;
+          }
+        }
+      }
+    }
+    assert(diag0+nonzero===A.length**2);
+    if(c===-1n&&kind==='square'){
+      // All prescribed p≥5 contribute physical j=2 exceptional chords at s=6.
+      assert((exceptional.get(6n)??0n)>=BigInt(primes.filter(p=>p>=5n).length));
+    }
+    if(kind==='adaptive'){
+      for(const [i,T] of cps)for(const x of T)assert((3n*x*x+c)%primes[i]===0n);
+    }
+    const rr=(d)=>r.get(d)??0n;
+    const L2=[...r.values()].reduce((u,v)=>u+v*v,0n), aa=[...a.values()].reduce((u,v)=>u+v*v,0n);
+    const gram=Ps.map((p,i)=>Ps.map((q,j)=>{
+      if(i===j)return L2;
+      let x=0n,y=0n;
+      for(const [d,z] of r)if(p*d%q===0n)x+=z*rr(p*d/q);
+      for(const [s] of a)y+=rr(p*s)*rr(q*s);
+      assert(x===y&&x>=0n);
+      pairs++;
+      if(x)nontrivOff++;
+      return x;
+    }));
+    const alloff=gram.reduce((s,row,i)=>s+row.reduce((t,w,j)=>t+(i===j?0n:w),0n),0n);
+    assert(alloff<=aa);
+    const coeff=Ps.map((p,i)=>[BigInt((i*i+5)%11-5),BigInt((3*i+i*i)%13-6)]);
+    for(let i=0;i<Ps.length;i++)for(const [d,m] of r){
+      const w=Ps[i]*d,[a,b]=spec.get(w)??[0n,0n];
+      spec.set(w,[a+coeff[i][0]*m,b+coeff[i][1]*m]);
+    }
+    const exact=[...spec.values()].reduce((t,[x,y])=>t+x*x+y*y,0n),
+         expected=gram.reduce((u,row,i)=>u+row.reduce((v,w,j)=>v+w*(coeff[i][0]*coeff[j][0]+coeff[i][1]*coeff[j][1]),0n),0n);
+    assert(exact===expected);
+    const B2=coeff.reduce((z,[x,y])=>z+x*x+y*y,0n);
+    assert(exact<=(L2+aa)*B2);
+    if(kind==='square'){
+      const F=Math.max(...A.map(x=>Math.abs(Number(f(x))))), d0=1/(30*F), mu=2*d0,V=.9*A.length;
+      let bessel=0;
+      for(let i=0;i<Ps.length;i++){
+        let av=0,quadrature=0;
+        for(const [d,count] of r){
+          const v=2*Math.PI*Number(Ps[i]*d)*d0;
+          av+=Number(count)*Math.sin(v)/v;
+        }
+        for(let k=0;k<1024;k++){
+          const tt=-d0+mu*(k+.5)/1024;
+          let ra=0,rb=0,ba=0;
+          for(const x of A){
+            const a0=2*Math.PI*Number(f(x))*tt, a1=a0*Number(Ps[i]);
+            ra+=Math.cos(a0);rb+=Math.sin(a0);
+            ba+=Math.cos(a1);
+          }
+          assert(ra*ra+rb*rb>=V*V);
+          let bb=0;
+          for(const x of A)bb+=Math.sin(2*Math.PI*Number(f(x))*tt*Number(Ps[i]));
+          quadrature+=(ba*ba+bb*bb-diag0)/1024;
+        }
+        assert(Math.abs(av-quadrature)<=.03*Math.max(1,Math.abs(av)));
+        bessel+=av*av;
+      }
+      assert(bessel<=Number(L2+aa)/mu+1e-5);
+    }
+    gramTests++;
+  }
+  assert(gramTests===5&&pairs>100&&exceptions>0&&mixed>0&&critical>0&&rootScope>0&&nontrivOff>0);
+  console.log('PASS unmasked native prime-power Gram: '+gramTests+' actual pure/nonpure alphabets, '+pairs+' exact offdiagonal Gram comparisons, '+nontrivOff+' nonzero offdiagonals, '+exceptions+' negative-kappa fixed-gap assignments, '+critical+' simultaneous derivative incidences and '+rootScope+' pure Heath-Brown ray assignments');
+}
