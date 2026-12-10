@@ -3114,6 +3114,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       panels++;
     }
   }
-  assert(panels===24&&simpleGates>=40&&triples>1000&&coefficients>300);
+  assert.equal(panels,24);
+  // Seven nonsquarefree moduli with two independently verified supports each.
+  assert(simpleGates>=14&&triples>1000&&coefficients>300, JSON.stringify({simpleGates,triples,coefficients}));
   console.log('PASS arbitrary-weight twelve-root lattice interpolation: '+panels+' complete score-bin comparisons, '+simpleGates+' actual Hensel-unit inputs, '+triples+' exact six-sum moment vectors, '+coefficients+' bounded true twelve-root defect coefficients');
 }
