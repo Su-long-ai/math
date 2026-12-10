@@ -128,7 +128,17 @@ function exactEnergy(t,k){
   for(const [u,r] of d)for(const [v,s] of d)q.set(u+v,(q.get(u+v)||0)+r*s);
   let T=0;for(const n of q.values())T+=n*n;
   assert(Number.isSafeInteger(T));
-  return {T4:[...d.values()].reduce((s,v)=>s+v*v,0),T8:T,T8overM5:T/t.m**5,T8overCauchyLower:T*t.W/t.m**8};
+  const m=t.m,bin2=n=>n*(n-1)/2,bin4=n=>n*(n-1)*(n-2)*(n-3)/24;
+  const perm=m+16*m*(m-1)+36*bin2(m)+144*m*bin2(m-1)+576*bin4(m);
+  assert(T>=perm);
+  let allEightDistinct=0;
+  if(m>=8&&m<=22){
+    const S=new Map();
+    for(let a=0;a<m-3;a++)for(let b=a+1;b<m-2;b++)for(let c=b+1;c<m-1;c++)for(let e=c+1;e<m;e++)
+      push(S,A[a]+A[b]+A[c]+A[e],(1<<a)|(1<<b)|(1<<c)|(1<<e));
+    for(const J of S.values())for(const A of J)for(const B of J)if((A&B)===0)allEightDistinct+=576;
+  }
+  return {T4:[...d.values()].reduce((s,v)=>s+v*v,0),T8:T,permutationDiagonal:perm,abovePermutation:T-perm,allEightDistinct:m<=22?allEightDistinct:null,T8overM5:T/m**5,T8overCauchyLower:T*t.W/m**8};
 }
 const primitiveMenu=[1n,1n,1n,1n,2n,3n,4n,5n,7n,9n,13n,16n,27n,64n];
 function tune(L,k,hExp,nExp,id){
