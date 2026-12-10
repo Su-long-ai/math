@@ -141,25 +141,32 @@ factorization. In particular the full \(c_U\) is permitted with
 \(A_U=1\), but its dyad bound \(|c_U|\le\tau_U\) by itself is not a
 proof of multiplier norm \(O(\tau_U)\).
 
-The projected upper quartet polynomial now factors before averaging
-the native residue filter into the marked chord polynomial and
-another weighted true chord polynomial. By Hölder its \(L^1\) norm
-is at most \(L A_U\tau_V n^2\), while its sup norm is
-\(L A_U\tau_V n^2\sqrt p\), using the typical mod-\(p\) score
-norm for the opposite chord as in §1. Thus its \(L^2\) norm is
-at most \(L A_U\tau_V n^2 p^{1/4}\).
+The other upper chord also needs factorized endpoint weights, or
+a chord-score Fourier--Stieltjes multiplier with true norm \(A_V\).
+The projected upper quartet polynomial factors before averaging
+the native residue filter into these two chord polynomials.
+By Hölder its \(L^1\) norm is at most \(L A_U A_V n^2\).
+Its sup norm is \(L A_U A_V n^2\sqrt p\): on the unmarked
+opposing chord, the average over shifted angles of the absolute
+product of its two endpoint Fourier sums is \(\ll Ln\) by
+Cauchy and the typical score residue collision count. Integrating
+the chord-score multiplier as a superposition of such shifts
+preserves the bound at its actual measure norm. A general bounded
+opposing-chord mask is not licensed by this argument. Thus the
+projected polynomial's \(L^2\) norm is at most
+\(L A_U A_V n^2p^{1/4}\).
 The lower quartet on nonzero native lags has \(L^2\) coefficient
 norm at most \(L\tau_R\tau_S\sqrt{T_8/P}\), by (1).
 Consequently any lag-only weight of magnitude at most \(s\),
 including a freely cut fifth dyad or its first-digit phase, gives
 \[
- L s A_U\tau_V\tau_R\tau_S n^2 \sqrt{T_8}\,P^{-1/4}.
+ L s A_U A_V\tau_R\tau_S n^2 \sqrt{T_8}\,P^{-1/4}.
 \tag{4}
 \]
-When \(A_U\le L\tau_U\), this has precisely the relative native
+When \(A_U\le L\tau_U,\ A_V\le L\tau_V\), this has precisely the relative native
 power saving \(\delta>1/2+3\beta/2\) after **all five** amplitudes
-are compared. For the full original \(c_U\) with \(A_U=1\), the
-comparison instead loses \(1/\tau_U\); it may still be useful at
+are compared. For the full original \(c_U,c_V\) with \(A_U=A_V=1\), the
+comparison instead loses \(1/(\tau_U\tau_V)\); it may still be useful at
 subpower-amplitude compact bands. The distinction between (3)
 and (4) prevents a false arbitrary-mask argument.
 
