@@ -251,3 +251,16 @@ def exact_profile():
 
 
 exact_profile()
+
+# On the odd parameter progression the true 2-adic congruence already singles
+# out each first/second join; the remaining score equality singles out the third.
+for u in (64, 128, 256, 512):
+    hh = list(range(1, u//10 + 1, 2))
+    tri = {h: mahler(u, h) for h in hh}
+    assert len({(p**3) % u**3 for _, p, _ in tri.values()}) == len(hh)
+    diagonal = [
+        (i, j, k) for i in hh for j in hh for k in hh
+        if tri[i][0]**3 - tri[j][1]**3 - tri[k][2]**3 == -u**12
+    ]
+    assert diagonal == [(i, i, i) for i in hh]
+print("odd-parameter Mahler rigidity checked on four full true triple stocks")
