@@ -71,4 +71,22 @@ If \(J=n^\ell\), (5) gives \(E_\rho\ll L n^{3-\delta-\kappa_\rho}\) with \(\kapp
 
 For context only, with \(a,\beta>0\) sufficiently small and the bounded rank actually at most \(d\), take \(\ell\ge(3-\delta)/d-o(1)\). The common-depth-two thresholds are respectively \(1/6\) for \(d\le2\), \(3/16\) for \(d=3\), \(3/11\) for \(d=4\), and \(9/28\) for \(d=5\), always with strict exponent slack. In rank at most two the single depth-three branch is removed for every fixed \(\delta>0\), and the single depth-two branch for \(\delta>1/3\). In rank three the single depth-three threshold is \(3/16\). These statements do **not** assert that the original solid inverse has rank at most five. For an arbitrary bounded-rank progression we can always retain the earlier \(1/3\)-type common-depth-two gate from (1), regardless of (5).
 
+
+## 5. Distinct-eight extension in the same original crossing
+
+If the [same locked supplier](locked-q-row-octagons-or-large-q-hexagons.md) instead preserves the distinct-eight branch, its unnormalised count is \(\gtrsim_L T_x/(P_0^2 Q^2)\). Its four \(q\)-contacts are four disjoint actual chords on these very eight roots. For a prescribed one of these contacts at depth at least \(\rho\), expose that contact and any two others; for prescribed two deep contacts, expose both and one other. The complete remaining signed binary score is exact and nonzero, since its two roots are distinct on the injective tail. Thus it has divisor-many physical lifts. The \(p,s\) labels in the underlying two original blocks append by their real nonzero gaps; they do not cost any whole prime band after this exposure. The true light \(q\)-row bound gives at most \(L n^2/Q\) ordinary chords per \(q\).
+
+For a single deep mark, Cauchy across the actual \((q,h)\) support bounds the number of labelled deep chords by \(L\sqrt{M E_\rho/Q^{\rho-1}}\). For two deep marks, squaring and summing at the same \(q\) costs at most \(L(M/Q^\rho)E_\rho\), as in the six-root proof. At the stated critical parameters \(\rho=2,3\), \(\beta\) sufficiently small, these yield
+\[
+ N_8^{(1,\rho)} \ll L (n^2/Q)^2\sqrt{M E_\rho/Q^{\rho-1}},
+ \qquad
+ N_8^{(2,\rho)} \ll L (n^2/Q)(M/Q^\rho) E_\rho .                              \tag{6}
+\]
+A missing prescribed position may be chosen from the four positions at constant factor. For input \(E_\rho\le L n^{3-\delta-\kappa_\rho}\), (6) is power-small relative to the actual locked lower when, respectively,
+\[
+ 3\delta>3+4a-(\rho-1)b-\kappa_\rho,\qquad
+ 2\delta>2+2a-(\rho-1)b-\kappa_\rho .
+\]
+In particular, even without further progression geometry, on the solid rather-high moment branch \(\delta>5/6\) with fixed margin, \(a,\beta\) sufficiently small and positive, the real \(q\) in the retained distinct-eight branch can be required to have exact ordinary depth one in **all four** actual contacts. No derivative comparison is needed. This removes deeper literal rows while leaving the depth-one stock, and is not an unrestricted eight-root upper.
+
 The exact fixture in the existing support regression checks true pure and nonpure cubics on signed integer roots, mixed affine raw counts, and the non-injective zero-score branch.
