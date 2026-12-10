@@ -256,6 +256,20 @@ function en(a,b){let x=1,y=0;while(b){const d=Math.floor(a/b);[a,b]=[b,a-d*b];[x
 function complete(L,k,nexp,hexp){
   const W=L*L,N=Math.ceil(W**nexp),H=Math.min(N-1,Math.ceil(W**hexp)),m0=W**(1/3);
   const raw=range(N,H+1).map(x=>({x,F:cube(x,k)}));
+
+  const maxD=2*(L-1)*Number(raw.at(-1).F-raw[0].F),spf=new Int32Array(maxD+1);
+  for(let p=2;p*p<=maxD;p++)if(!spf[p])for(let i=p*p;i<=maxD;i+=p)if(!spf[i])spf[i]=p;
+  function smallDivisors(n,bound){
+    const A=[1];
+    while(n>1){
+      const p=spf[n]||n;let pe=1,len=A.length;
+      do {
+        n/=p;pe*=p;
+        if(pe<=bound)for(let i=0;i<len;i++){const t=pe*A[i];if(t<=bound)A.push(t);}
+      } while(n%p===0);
+    }
+    return A;
+  }
   let total=0,bruteValues=0,rows=0,skipped=0,triangleSkips=0,best=0,coeffByG=[],elite=[],tripleChecks=0,detChecks=0;
   for(const g of [1n,2n,3n,7n,9n]){
     const Cmin=Math.max(L+1,Math.floor(N*N*Math.max(m0,H/2)/(4*L*Number(g)))),
@@ -266,8 +280,9 @@ function complete(L,k,nexp,hexp){
       const D=Math.abs(num);if(!D)return;
       const maxV=Math.min(2*(L-1)**2,Math.floor(D/Cmin));
       const minV=Math.max(1,Math.ceil(D/Cmax));
-      for(let R=minV;R<=maxV;R++){
-        if(D%R!==0)continue;
+      if(minV>maxV)return;
+      for(const R of smallDivisors(D,maxV)){
+        if(R<minV)continue;
         detChecks++;
         const c=D/R;
         const [h,iv]=en(u1,c);if(d1%h!==0)continue;
