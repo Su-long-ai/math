@@ -6,7 +6,7 @@ Let \(f\in\mathbb Z[x]\) be a fixed cubic and choose exactly one input and one i
 
 ## 1. Real algebraic occupancy gives the sharp exponent
 
-Suppose a fixed positive fraction of the true coordinates lies on a real algebraic curve of bounded total degree; equivalently it suffices to have a bounded number of line or strictly convex/concave monotone pieces. Then
+Suppose a fixed positive fraction of the true coordinates lies on a real algebraic curve of bounded total degree; more generally it suffices to have a bounded number of line or strictly convex/concave monotone pieces. Then
 \[
                      m\ll_{f,D,\epsilon} M^\epsilon W^{1/3}.       \tag{1}
 \]
@@ -31,6 +31,13 @@ If the true \(E\) is contained in \(K\) actual simultaneous cosets of \(q_1\math
 hence (1) when \(q_1q_2\gg K^{5/2}W^{1/6}\), up to subpower slack. These are co-occupied two-axis cosets, not two independently counted marginal collisions later treated as though they belong to the same root.
 
 There is also the elementary primitive-step branch. If \(|B|U+|C|V\ll W\), the true outputs are inside one rank-one GAP of length \(O(W)\) and step \(g\). In particular an actual nonproper rank-two presentation with both steps nonzero and both axes live has this property: a nonzero relation of two box elements has vector \(t(C,-B)\), so \(|C|<U\) and \(|B|<V\). A zero step is rank one outright. Thus the genuinely difficult case is **proper** with a primitive generator large relative to the opposite side. Sharpness in order is already attained by a true line: the progression with first side \([0,H^3]\) and second translated side of length two far away contains the \(H\) actual cubes \(1^3,\ldots,H^3\), with \(W\asymp H^3\).
+
+
+### A genuine \(W^{1/3}\)-sharp obstruction to universal dyadic compression
+
+Take any prime \(q\equiv2\bmod3\), choose \(H\asymp K_0q^{3/2}\) for a fixed arbitrary \(K_0>0\), and retain the actual cubes \(f(x)=x^3\) for \(1\le x\le H\). Use the true proper mixed-radix GAP \(u+qv\), \(0\le u<q\), \(0\le v\le\lfloor H^3/q\rfloor\). Then \(m=H\), \(W\asymp H^3\), and \(q\asymp K_0^{-2/3}m^{2/3}\), which is exactly the scale in the residue criterion with any fixed small prefactor.
+
+For any different prime \(p\in[q,2q]\), two of these coordinate points in one \(p\)-bin have the same exact \(u\), since \(u<p\). Therefore \(x^3\equiv y^3\bmod q\) and \(x^3\equiv y^3\bmod p\). Cubing is injective mod \(q\), so \(x,y\) have the same raw residue mod \(q\), while any fixed cube mod \(p\) has at most three residues. Since \(pq>H\) for all sufficiently large \(q\), a bin has at most three actual inputs. In particular \(B_p\ge m/3\) on this **entire** dyadic bank, and \(B_p=m\) on its \(p\equiv2\bmod3\) primes, where cubing is injective again; no additional slice assumptions are needed. At \(p=q\), the coordinates modulo \(q\) encode the cube modulo \(q^2\), so are injective on the units because the cube map on \((\mathbb Z/q^2\mathbb Z)^\times\) is bijective. Thus \(B_q\ge m-\lfloor m/q\rfloor\) as well. This is a sharp genuine counterexample to assuming \(B_p\le m/6\) at that scale from *cubic truth, a proper box, and balanced-size raw count conditions alone*. The example is still in the elementary primitive-step branch above, so it does not exclude a new occupation theorem conditioned on both a genuinely high primitive step and cubic excess above \(W^{1/3}\).
 
 ## 3. Integer five-row projection, and why two projected determinants do not multiply
 
