@@ -50,6 +50,27 @@ This distinguishes two different rank-one assertions: \(O(V^{1/3})\) cubic **hit
 
 For a general cheap label \(B\le L\) and an original excess \(T_8\ge n^{5+\delta}\), (1) forces some actual fibre with \(T_c/n_c^5\gg_L n^\delta\). If one could choose such a label with **every** fibre size at most \(n^{1-\eta}\), this would improve the relative excess exponent to \(\delta/(1-\eta)-o(1)\) in a smaller fibre. A rank-two box does not currently provide this choice: in the trivial little-prime labels the restriction loss accumulates, while the coordinate labels with a one-direction kernel are ruled out by the preceding exact count. The remaining potential is an internally rank-two kernel with a truly cheap palette and a genuine size contraction, not an automatic consequence of bounded rank.
 
+
+### The image-size barrier, including true rank-two fibres
+
+Consider any finite-image additive box projection and write \(Q_0=|\pi(\mathbb Z^2)|=[\mathbb Z^2:\Lambda]\), not the ambient modulus (for a cyclic score label it is the modulus divided by its common gcd with the physical steps). If there are two linearly independent kernel vectors in the difference rectangle, each actual fibre is re-encoded in a genuine rank-two progression of volume \(O(W/Q_0)\) with no change to its raw roots or true scores. Indeed, normalize the box to unit side lengths, take a shortest lattice vector of length \(r\), and lift a generator of the perpendicular projected lattice of height \(z=\det(\Lambda')/r\). Reduce the parallel component of the second basis vector to at most \(r/2\). Shortness gives \(z\ge\sqrt3 r/2\) and two independent short vectors give \(r,z\ll1\). In that integer basis, the actual fibre after a true anchor translation has sides \(O(1/r),O(1/z)\), hence volume \(O((rz)^{-1})=O(W/Q_0)\). This is the same elementary exact lattice compression for every genuine observed fibre; no assumption on its internal cube distribution is made.
+
+The [uniform rank-two occupancy bound](../checkpoints/original-fixed-rank-cubic-score-prime-quotient.md) now gives \(n_c\ll L(W/Q_0)^{2/5}\). Hence \(s=|\mathcal C|\gg n/(L(W/Q_0)^{2/5})\). Since \(|3\mathcal C|\le Q_0\), the all-one palette test proves
+\[
+                \boxed{\displaystyle
+                   B\gg L^{-1}\frac{n^3 Q_0^{1/5}}{W^{6/5}}
+                }\qquad\text{(two short independent kernel directions).}
+\]
+In a genuine \(n=W^\sigma\) excess above \(\sigma=1/3\), a cheap \(B\le L\) therefore forces
+\[
+         Q_0\ll L W^6/n^{15}=L W^{6-15\sigma};
+\]
+the one-direction-kernel alternative was already excluded by the rank-one count. In particular, at the \(W^{2/5}\) endpoint, no cheap label can have polynomial image size. More quantitatively, a putative cheap label with all true fibre sizes at most \(n^{1-\eta}\) must have \(Q_0\gtrsim n^{3\eta}/L\), since \(s\le(BQ_0)^{1/3}\). These are independent constraints on a proposed choice, not just an assumed balanced split.
+
+There is still a legitimate descent formulation. A cheap label whose image has polynomial size \(Q_0\) produces a true fibre with \(n_c\ge n/(BQ_0)^{1/3}\) in genuine volume \(W_c=O(W/Q_0)\). Thus \(n_c/W_c^{1/3}\gg n/(B^{1/3}W^{1/3})\): an actual excess survives the smaller box. On a sequence of genuine \(Q_0\ge W^\eta\) steps this would amplify the excess exponent until it contradicts the \(2/5\) theorem. What is missing is precisely a **supply** of such a label on every surviving box. The image-size barrier explains why trying to arrange one at or near the \(2/5\) endpoint cannot work with subpower \(B\).
+
+At a good score-prime \(q\), the raw roots already imply \(s\gg n/(1+H/q)\) without a GAP. Consequently a cheap palette must satisfy \(q\ll L(H/n)^{3/2}\) on the \(q\le H\) side, or \(q\gg n^3/L\) on the \(q\ge H\) side; together with the two-dimensional image-size estimate this excludes a broad intermediate prime bank. It does not exclude all small prime labels or prove that any such label contracts actual fibres by a fixed power.
+
 ## 3. An automatic-fibre range for prime score labels
 
 Suppose original roots lie in a real raw interval of span \(H\), and label by the original score modulo a good prime \(q\) where \(f\) remains a nonconstant cubic. For a fixed actual label there are at most three raw residue classes mod \(q\). Its true raw-difference support is therefore \(O(1+H/q)\), using at most nine actual difference classes. The [raw-projection cubic bound](../checkpoints/original-cubic-eighth-raw-projection-slices.md) gives \(T_c\ll L n_c^4(1+H/q)\), regardless of the genuine fibre's internal density. Insert this in (1) and use \((\sum n_c^{4/5})^5\le s n^4\), where \(s=|\mathcal C|\). Since \(s^3\le Bq\), this yields
