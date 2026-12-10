@@ -138,3 +138,67 @@ does not shrink the curvature body or uniformly replace the
 vertical rank one and two with complex weights, among other cases.
 
 [Exact finite regression](../experiments/check_modular_cubic_eighth_shifted_interval_true.js).
+
+## Balanced weights: a real modular shift amplifier
+
+Let \(q=p>3\) be prime and let
+\(\rho=J\|z\|_\infty^2/\|z\|_2^2\) for a nonzero weight vector.
+In rank three, or in the vertical rank-two counting case, let \(K\)
+be any bound for the number of true allowed eight-defect vectors;
+the original proof gives \(O(J^6/p)\). An allowed defect \(v\) is
+**permanent** if \(v=0\bmod p\); all other ones are called transient.
+Translate all eight actual physical integers by each
+\(h=1,\ldots,J\), with no cyclic wrap on the receiving alphabet.
+The same exact moment change
+\[
+T_hv=(v_1,v_2+2hv_1,v_3+3hv_2+3h^2v_1)
+\]
+holds. For a fixed exact receiver \(w\not\equiv0\pmod p\), the
+condition \(a\cdot T_{-h}w=0\bmod p\) is a **nonzero** polynomial
+of degree at most two in \(h\bmod p\). To see nonzeroness, its
+quadratic, linear and constant coefficients would otherwise
+successively give \(w_1=w_2=w_3=0\bmod p\), since \(3a_3\) is
+a unit. As \(J\le p\), there are at most two actual shift choices,
+and hence at most two physical senders per receiver tuple.
+
+On \(E+[1,J]\), use the positive receiver weight
+\(w_x=\max_{h=1,\ldots,J}|z_{x-h}|\), with absent weights zero.
+Then \(\sum_x w_x^2\le2\rho\|z\|_2^2\). For any actual transient
+tuple its weight is majorized after each shift by the receiver
+weight product. The true receiving menu has size at most \(KJ\).
+The full-moment \(\ell^3\) bound applied to this receiving stock
+and division by the \(J\) shifts gives
+\[
+\mathcal T_{8,\mathrm{trans}}
+ \ll L\,\rho^4 J^{-1/3}K^{2/3}\|z\|_2^8 .
+\]
+For permanent defects, simply apply that same original three-moment
+estimate to the actual vectors divisible by \(p\) componentwise.
+Their number is \(O(\prod_{i=1}^3(1+J^i/p))\).
+In the nonvertical rank cases retain the independent scalar \(LJ\)
+bound, with no amplification needed.
+
+For the genuine AP gluing, expand the exact octets by their eight
+raw residue labels before estimating any Fourier integral.
+An admissible word is guaranteed by the raw cubic-score congruence.
+Each word's physical count is bounded by the product of the eight
+actual scalar leaf \(L^8\) norms by Hölder. Using the uniform leaf
+bound \(T_r\le L G n_r^4\) therefore produces exactly the one
+fixed positive modular weight vector \(z_r=\sqrt{n_r}\), and the
+upper \(L G\,\mathcal T_{8,\mathrm{mod}}(z)\).
+At \(p\asymp n^{1-\eta}\), \(H\asymp n^{1+\eta}\), this gives
+\(L n^5\) whenever
+\[
+ J\lesssim n^{\min(2/3-3\eta,\ 4/11-\eta)},\qquad
+ 0\le\eta\le 2/9,\qquad J\max_r n_r/n\le L.
+\]
+Here \(G\le L n^{1/3+3\eta}\). The permanent term has only the
+possibly growing \(D_3\) coordinate in this range:
+\(J^2\ll p\) and its exponent is at most
+\((2/3)\max(0,1/11-2\eta)\), below the available exponent.
+At the critical balanced endpoint \(p\asymp H\asymp n\)
+this reaches arbitrary translated windows \(J\le n^{4/11}\).
+Balance is relative to the whole containing window; equal sizes
+only on a much smaller set of used residues are not sufficient
+for the displayed \(\rho\) bound. Exceptional leaf residues
+still need their separate leaf certificate.
