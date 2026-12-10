@@ -84,6 +84,22 @@ function box(q,H) {
     runs.push({p,bins:bins.size,maxOcc,inert:p%3===2});
   }
   assert(runs.filter(z=>z.p!==q&&z.inert).length>4);
-  return {q,H,W,primeCount:runs.length,inertInjective:runs.filter(z=>z.p!==q&&z.inert).length,minOrdinaryBinCount:Math.min(...runs.filter(z=>z.p!==q).map(z=>z.bins)),digitPrimeBinCount:runs[0].bins};
+
+  const small=[];
+  for(let p=2;p<=Math.floor(H/q);p++)if(prime(p)) {
+    const C=new Set(Array.from({length:p},(_,x)=>(x**3)%p));
+    const bins=new Set();
+    for(const {u,v} of vals){
+      const uu=u%p,vv=v%p;
+      assert(C.has((uu+q*vv)%p));
+      bins.add(uu+','+vv);
+    }
+    assert.equal(bins.size,p*C.size);
+    assert(bins.size>=p*p/3);
+    small.push([p,bins.size]);
+  }
+  assert(small.length>4);
+
+  return {q,H,W,smallPrimeExactBins:small,primeCount:runs.length,inertInjective:runs.filter(z=>z.p!==q&&z.inert).length,minOrdinaryBinCount:Math.min(...runs.filter(z=>z.p!==q).map(z=>z.bins)),digitPrimeBinCount:runs[0].bins};
 }
 console.log(JSON.stringify({genuineProperMixedRadixCubeObstruction:[box(101,3000),box(137,4700),box(197,8100)],scope:'sharp W^1/3 stock, not a counterexample to the proposed upper'}));
