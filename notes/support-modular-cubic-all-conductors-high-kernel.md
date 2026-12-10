@@ -119,6 +119,19 @@ Insert (6) at \(z_r=\sqrt{n_r}\) in the same original gluing as §3, without rep
 \]
 In particular at \(\eta=0\) the unconditional arbitrary-load window improves from \(n^{1/3}\) to \(n^{19/54}\). The larger \(n^{5/12}\) interval is still only available here under the balance condition or the preassigned-profile/typical-placement quantifier. This does not assume that one may choose the favorable translate for a given actual alphabet.
 
+
+## 6. Remaining necessary low-amplitude sector at the larger critical window
+
+Assume \(m,H\asymp n,\ J\asymp n^{5/12}\) and the genuine good-leaf hypotheses of §5. If the original unrestricted loads within this particular raw window give \(T_8(A)\ge n^{5+\delta}\), Minkowski over the dyads of actual leaf sizes yields one genuine leaf-size dyad with eighth count \(\ge T_8(A)/L\). Let it use \(k\) genuine leaves and have true profile \(z_x=\sqrt{n_x}\) on their labels (zero elsewhere). The physical Hölder gluing implies
+\[
+ U_8(z)\gtrsim_L n^{2/3+\delta}\|z\|_2^8 .
+\]
+The trivial \(U_8(z)\le L k^3\|z\|_2^8\) and the complete interval \(\rho^4\) price \(U_8(z)\le L(J/k)^4n^{2/3}\|z\|_2^8\) force
+\(n^{2/9+\delta/3-o(1)}\lesssim k\lesssim n^{5/12-\delta/4+o(1)}\).
+Also (6) implies \(\delta\le7/30+o(1)\) in this geometry. For every fixed \(\sigma>0\), using \(U_2(z)\le L\|z\|_2^2\) below \(n^{1/9+\delta/6-\sigma}\|z\|_2\) and (2) above \(J^{3/8+\sigma}\|z\|_2\), the same actual fixed profile must have \(\gtrsim_L n^{2/3+\delta}\|z\|_2^8\) modular eighth mass in between. This is a necessary spectral band of the **leaf-label majorant**, not a claim that original integer octets can be reweighted by an arbitrary spectral mask without loss.
+
+At \(m\asymp J^{12/5}\), \(L^2\) alone could reach the target \(D\asymp J^{8/5}\) if the weighted TT* bound reached normalized level \(V\asymp J^{4/15}\), equivalently complete-kernel threshold \(R\asymp J^{8/15}\). The audited inverse theorem starts at \(J^{3/4+\epsilon}\), leaving a real gap. Typical \(\sqrt J\) size of a complete kernel is not itself a counterexample at \(R=J^{8/15}\); it only defeats an absolute-tail approach to the much stronger target \(D\asymp J\), for which the analogous cutoff would be below \(\sqrt J\). No hereditary \(J^{5/12}\) all-profile theorem has been obtained.
+
 ### Audit ledger
 
 The earlier incorrect coefficient step (Fourier \(\ell^{3/2}\) bound \(LJ^2\)) is not used: Hausdorff–Young maps \(L^{3/2}\) to \(\ell^3\), and the full physical four-defect coefficient array satisfies \(\|W\|_1=J^4\), \(\|W\|_2\le LJ^2\) via the full moment curve, hence \(\|W\|_{3/2}\ge J^{8/3}/L\). Main already corrected the prime argument to the second moment in 07940526. No proof of the unrestricted original theorem is claimed.
