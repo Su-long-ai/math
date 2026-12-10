@@ -1,0 +1,14 @@
+name: Same four-ring unrotated native path Gram
+on:
+  push:
+    branches:
+      - support/unrotated-native-fused-four-ring
+    paths:
+      - 'experiments/support_unrotated_native_fused_four_ring.py'
+      - '.github/workflows/support-unrotated-native-fused-four-ring.yml'
+jobs:
+  physical-native-path-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_unrotated_native_fused_four_ring.py
