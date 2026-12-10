@@ -4,6 +4,7 @@ on:
     branches:
       - support/native-proper-offzero-menu-audit
     paths:
+      - 'notes/support-native-proper-offzero-menu-audit.md'
       - 'experiments/support_native_proper_offzero_menu.py'
       - '.github/workflows/support-native-proper-offzero-menu.yml'
 jobs:
