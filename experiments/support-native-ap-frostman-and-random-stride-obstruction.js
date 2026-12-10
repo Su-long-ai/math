@@ -378,6 +378,7 @@ for(const [a,b,c,d] of [[1,0,0,0],[1,0,-7,4],[-2,3,5,-4]]) {
   const im=output(seed), twin=output(seed.map(([u,v])=>[v,2n*u]));
   const rows=im.map(([x])=>md(x,q0)), digits=im.map(([x,y])=>md((x-y)/q0,q0));
   if(rows.some(x=>x===0n)||digits.some(x=>x===0n)||new Set(rows.map(x=>x*x%q0)).size!==4)continue;
+  if(!md(digits.reduce((z,v)=>z+v,0n),q0)||!md(digits.reduce((z,v,i)=>z+v*rows[i],0n),q0))continue;
   witness={seed,im,twin,rows,digits};
  }
  assert(witness);
@@ -414,5 +415,21 @@ for(const [a,b,c,d] of [[1,0,0,0],[1,0,-7,4],[-2,3,5,-4]]) {
   for(const modulus of [m1,m2]) assert(md(x,modulus)===md(xp,modulus)&&md(y,modulus)===md(yp,modulus));
  }
  assert(md(lag(im)-lag(twin),B*q0)===0n);
+ function whole(F,j) {
+  const t=F.reduce((z,[x,y])=>z+x**j-y**j,0n);
+  assert.equal(t%q0===0n,true);
+  return md(t/q0,q0);
+ }
+ const defects=[];
+ for(const j of [1n,2n]){
+  const s=whole(im,j),tt=whole(twin,j);
+  assert(s&&tt&&tt===md(2n*s,q0));
+  assert(pow(s,(q0-1n)/2n,q0)+pow(tt,(q0-1n)/2n,q0)===q0);
+  defects.push(pow(s,(q0-1n)/2n,q0)===constrain?'-/+':'+/-');
+ }
+ for(let i=0;i<4;i++){
+  assert(whole([twin[i]],3n)===md(2n*whole([im[i]],3n),q0));
+ }
+ console.log('PASS live total ordinary/squared signed defects: '+defects.join(',')+', full coarse p^2 transcripts and two genuine native lag valuations');
  console.log('PASS genuine critical cubic ring twins: q='+q0+', p=11,13, common q rows, equal p^2 tapes, opposite signs='+bits.join('')+'/'+bits2.join('')+', exact t equal='+(lag(im)===lag(twin)));
 }
