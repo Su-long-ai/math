@@ -1,0 +1,102 @@
+# What a common physical band can (and cannot) pay after prime dilation
+
+**Unrestricted eighth moment OPEN.** This note compares the same original amplitude band under several actual prime maps on one circle. It gives (i) an all-amplitude obstruction to paying the full four two-slot reciprocal diagonal from even one original high-band lift, (ii) an exact still-open overlap threshold for *two four-slot* blocks, (iii) a true solid-band endpoint where large centered image covariance is separated from high original intensity on the common image, and (iv) the actual common-anchor spatial identity. No physical roots or prime names are replaced in the example.
+
+## 1. True image densities and the four-two-slot ceiling
+
+Write \(F(\theta)=\sum_{x\in A}e(f(x)\theta)\), \(T=\int|F|^8\), \(r_d=\#\{(x,y):f(x)-f(y)=d\}\), and \(L=M^{o(1)}\). On the fixed band \(\Omega\) of measure \(\mu\), assume \(V\le |F|\le 2V\). For the actual original circle map put
+\[
+ b_p(u)=p^{-1}\sum_{p\theta=u}1_\Omega(\theta),\qquad
+ A_p^{(k)}(u)=p^{-1}\sum_{p\theta=u}|F(\theta)|^k,\qquad
+ C_p(u)=p^{-1}\sum_{p\theta=u}|F(\theta)|^2 1_\Omega(\theta).
+\]
+Thus \(\widehat b_p(s)=\widehat{1_\Omega}(ps)\) and \(\int b_p=\mu\). In general \(b_p\ne1_{p\Omega}\), and their units must not be exchanged.
+
+For a true good \(p\asymp P\ge n\), \(\|A_p^{(2)}\|_\infty\le L n\). This is immediate under full score injection; without injection the triangle bound is \(\sum_{p\mid d}r_d\), with \(r_0\le3n\) and a typical-prime bound \(Ln^2/P\) for its nonzero part by genuine divisor charging. Here one may restrict to typical primes of a sufficiently large dyadic bank, or assume the displayed bound on the particular primes used. This by itself does not prove that an adaptive marked subpopulation supplies most of its weight on those primes. Similarly one may require the typical fourth bound \(\|A_p^{(4)}\|_\infty\le L(n^2+n^4/P)\). This gives on a common good bank
+\[
+           B:=\max_p\|b_p\|_\infty
+            \le L\min\left(\frac n{V^2},\,\frac{n^2+n^4/P}{V^4}\right).       \tag{1}
+\]
+
+For distinct actual primes \(p_1,\ldots,p_k\), \(D=\prod p_i\), condition on \(u=D\theta\). The \(k\) reciprocal arguments \(D\theta/p_i\) then have exactly the independent uniform choices in \(p_i^{-1}(u)\), by CRT on the single index modulo \(D\). In particular the physical condition that all four arguments lie in \(\Omega\) has measure \(\int\prod_{i=1}^4 b_{p_i}\).
+
+There is a stronger ceiling than counting that one intersection. In the genuine **four two-slot** reciprocal moment, require just the first lift in the very same original band and leave all three other inputs unfiltered. For the other three good primes the resulting contribution is
+\[
+ \begin{split}
+ \int |F((D/p_1)\theta)|^2 1_\Omega((D/p_1)\theta)
+            \prod_{i=2}^4|F((D/p_i)\theta)|^2\,d\theta
+   &=\int C_{p_1}(u)\prod_{i=2}^4 A_{p_i}^{(2)}(u)\,du\\
+   &\le L n^3\mu V^2\le L n^5/V^2 .                                          \tag{2}
+ \end{split}
+\]
+The last inequality uses \(\mu V^4\le\int|F|^4\le Ln^2\). If the band carries \(T/L\) and \(T\ge n^{5+\delta}\), then \(V\ge n^{(3+\delta)/4}/L\), so (2) is at most \(Ln^{7/2-\delta/2}\), below the true \(n^4\) constant four-leg diagonal **per prime tuple**. It remains below after summing those tuples. No assumption on \(\Omega\) being an interval, or on positivity of its Fourier coefficients, is needed. Outside-band terms or a more selective signed null are not covered. For example, the full four-two-slot upper in the [actual linear prime-chord theorem](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-first-power-prime-chord-gram-and-octet-cost.md) is a whole-circle count; its diagonal cannot be beaten by merely forcing a hit in this same high band.
+
+## 2. Two four-slot blocks are different
+
+For \(p\ne q\) the exact same-circle identity is
+\[
+  \int |F(q\theta)|^4 |F(p\theta)|^4\,d\theta
+       =\int A_p^{(4)}(u)A_q^{(4)}(u)\,du
+       \ \ge\ V^8\langle b_p,b_q\rangle .                                  \tag{3}
+\]
+The natural diagonal is \(T_4^2=(\int|F|^4)^2\le Ln^4\). Thus the sufficient relative overlap level is an actual
+\[
+ \langle b_p,b_q\rangle\gg Ln^4/V^8
+       \asymp (\mu/P)\,\frac{Ln^4P}{T}
+\]
+on a dominant band, with the necessary \(L\) slack made explicit. At \(P=n^{1+\beta}\), \(\beta<\delta\), this is a small but prescribed power relative to the ideal separated-lift self scale \(\mu/P\). Merely beating a pooled geometric self by any power is not this condition.
+
+If \(K\) prime names have actual image supports with union measure \(U\), positivity and Cauchy give
+\[
+ \sum_{p\ne q}\langle b_p,b_q\rangle
+       \ge K^2\mu^2/U-K\mu B.
+\]
+Equations (1) and (3) therefore give a robust sufficient criterion \(U\ll\min(\mu T/(Ln^4), K\mu/B)\), with a strict surplus margin, for this *two-four-slot* Gram to beat the complete diagonal in aggregate. Neither such a small union nor the needed signed excess over the actual unanchored background is established for a general dominant band. In the near-full \(V\asymp n\) regime the first volume cutoff is of order \(n^{-2+2\delta}\) when \(T\asymp n^{5+\delta}\). No exact anchor identification follows from (3).
+
+## 3. Eccentric solid band: large overlap but no inherited high intensity
+
+Take the actual endpoint alphabet \(m[1,N]\cup(m+1)[1,N]\) with \(m=N+1\), \(f(x)=x^3\), and the same bank of inert ordinary primes \(p\in[P,2P]\), \(P=N^{1+\beta}\), \(0<\beta<1\), as in the [original private sixteen-root endpoint construction](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-four-root-prime-quotient-dense-endpoint.md). Fix small absolute \(0<a<b\ll1\) with \(b>2a\). Instead of its central solid band use the true eccentric subband
+\[
+  \Omega=\{\theta:aN^{-3}\le\|m^3\theta\|\le bN^{-3},
+                     \quad |F_2(\theta)|\le N/4\},
+\]
+where \(F_2\) is the actual second-slab sum. At fixed normalized phase \(\alpha=m^3\theta\bmod1\), the exact average of \(|F_2|^2\) over the \(m^3\) aliases is \(N\). Indeed \((m+1)^3\) is a unit modulo \(m^3\) and the differences \(i^3-j^3\) are nonzero of size \(<m^3\) for \(i\ne j\). Thus only \(O(1/N)\) of the aliases are deleted at each phase. On the rest \(|F|\asymp N\), \(\mu\asymp N^{-3}\), and \(T\asymp N^5\) by the same endpoint interval eighth bound. All actual bounded signed sums of first-slab scores still have the original positive band readings, since their phases are bounded by \(O(b)\) on this subband. The original sixteen-root selection and its separated native numerators depend on the physical lag labels, not the omitted central interval, and are therefore unchanged.
+
+For \(p\nmid m\), the map from this narrow phase band has at most one preimage in \(\Omega\) at any \(u\). On \(p\Omega\), \(b_p=1/p\). Its candidate normalized phase interval is \(J_p=\{ap/N^3\le\|m^3u\|\le bp/N^3\}\). The map bijects the \(m^3\) aliases in each phase, so the \(O(1/N)\) deletion remains pointwise in the normalized phase. Consequently, uniformly **for every distinct pair** in the dyad,
+\[
+ \langle b_p,b_q\rangle
+    =\frac{\operatorname{meas}(J_p\cap J_q)}{pq}(1+O(1/N))
+    \asymp\mu/P,\qquad
+ \langle b_p-\mu,b_q-\mu\rangle\asymp\mu/P.
+\]
+Here the interval measure is physical Haar, equivalently its normalized phase measure. The two projection self terms are \(\mu/p\) and \(\mu/q\), before centering. The full off-diagonal therefore exceeds pooled self by order \(K\), with true private original records and solid band, but at the \(T\asymp N^5\) endpoint. In fact the common normalized correlation is diffusely present and not any evidence of a high-rank excess.
+
+Even with this large geometric overlap there is **no direct inheritance of the original high amplitude on the common image**. First \(\Omega\cap p\Omega=\varnothing\) exactly for \(p>b/a\). Further, on every \(J_p\), the first slab is uniformly \(O(NP^{-1/3}+\sqrt P)=o(N)\). To check it use the second-derivative estimate \(O(X\sqrt{|\alpha|X}+(|\alpha|X)^{-1/2})\) on true index dyads \(X\), splitting at \(X=|\alpha|^{-1/3}\) and summing geometric tails; \(|\alpha|\asymp P/N^3\). For every fixed \(c>0\), the exact second-slab alias mean square now implies
+\[
+  \int b_p b_q\,1_{\{|F(u)|\ge cN\}}\,du\ll_c \frac{\mu}{PN}.
+\]
+The eighth weight version follows from \(|F_2|\le N\) and that same exact alias mean square:
+\[
+ \int b_p b_q |F(u)|^8\,du
+       \ll \frac{\mu N^8}{P}
+                    \left(P^{-8/3}+P^4/N^8+N^{-1}\right).
+\]
+These are power savings relative to genuine same-image overlap at the original band intensity. They are not a claim about the intensity at the two independent *lifts*, which is indeed large. This distinguishes proposed receivers that use the original spectrum at the joined circle coordinate from (3), which uses actual lifts.
+
+## 4. The exact shared-anchor spatial observable
+
+For a genuine binary score \(c\) define
+\[
+      W_{p,c}(u)=p^{-1}\sum_{p\theta=u} e(-c\theta)|F(\theta)|^2 .
+\]
+Its \(s\)-coefficient is \(r_{c+ps}\), including \(s=0\). Summing both sides with the actual anchor multiplicity, one obtains the pointwise identity
+\[
+ \sum_c r_c W_{p,c}(u)\overline{W_{q,c}(u)}
+  =\mathbb E_{p\theta=q\phi=u}
+         |F(\theta)|^2|F(\phi)|^2 |F(\phi-\theta)|^2 .                    \tag{4}
+\]
+The expectation means independent uniform lifts at the fixed point \(u\). This is exactly the same-anchor arithmetic coefficient expansion in the [paid anchored Gram](https://github.com/Su-long-ai/math/blob/326f12e1/notes/support-original-ordinary-prime-quotient-anchored-gram.md), once \(s=0\) is subtracted. It uses an actual common two-root score; two disjoint original octets cannot be assumed to share the same physical root pair. Giving each octet a different genuine pair of the same score still requires that equality, and its distinct physical choices and completions must be paid.
+
+In (4) the unweighted complete \(s=0\) term is \(\sum_c r_c^3\) per prime pair. For **nonzero** \(c\) it is \(O(Ln^2)\); \(c=0\) can be of order \(n^3\) and must be treated separately. Deleting zero anchors replaces the third spatial factor by \(|F(\phi-\theta)|^2-r_0\), which is signed. In particular positive mass on a band restriction cannot simply be lower bounded in the full centered anchor Gram. Restricting the two lift factors to \(\Omega\) would also convolve their Fourier coefficients, so their unfiltered same-score arithmetic upper then needs a separate proof.
+
+For scale only: if two original angles each have \(|F|\ge c n\) with \(c>1/\sqrt2\), Cauchy after removing their constant means gives \(|F(\phi-\theta)|\ge (2c^2-1)n\). Thus a genuine overlap at \(\mu/P\) could produce inside this near-unit band a positive local shared-anchor contribution at scale \(V^6\mu/P=T/(PV^2)\) per pair. At \(V\asymp n\), even \(T=n^{5+\delta}\) gives only \(P n^{3+\delta}\) after pooling \(K\asymp P\) names, below the known \(Ln^4P\) unpruned same-anchor cap for \(0<\delta<1\). This does not rule out an improved shell-specific or signed receiver. It identifies exactly why neither solid geometric overlap nor an automatically near-unit difference angle, by itself, defeats the known physical count.
