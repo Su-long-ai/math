@@ -28,12 +28,12 @@ function getBooks(p,k,a,b){
  }
  return {X,Y,tested};
 }
-function physical(p,k,a,b,code,book){
+function physical(p,k,a,b,code,book,screen=true){
   for(const [lag,L] of book.X){
    const R=book.Y.get(lag); if(!R)continue;
    for(const Y of R)for(const X of L){
     if(new Set([a,b,...X,...Y]).size!==8)continue;
-    if([...X,...Y].some(x=>mod(3*x*x+k,p)===0))continue;
+    if(screen&&[...X,...Y].some(x=>mod(3*x*x+k,p)===0))continue;
     if(code&&stamp(code(Y))!==stamp(vec(X,p)))continue;
     assert.equal(F(a,k)+eval3(X,s,k),lag);
     assert.equal(-F(b,k)+eval3(Y,t,k),-lag);
@@ -80,9 +80,48 @@ for(let lam=1;lam<P;++lam){
  assert(witness);
 }
 const zeroB=diagonal(s.map((x,i)=>mod(-2*x*t[i],P)));
-const zeroBook=getBooks(P,0,7,14),zero=physical(P,0,7,14,y=>mul(zeroB,y,off,P),zeroBook);
+const zeroBook=getBooks(P,0,7,14),zero=physical(P,0,7,14,y=>mul(zeroB,y,off,P),zeroBook,false);
 const zeroSurface=checkEq(P,0,7,14,zeroB,off,mod(-(2**3),P),true);
 // A distinct proportional scalar is permissible when both pivot residues are zero.
 const zeroB2=diagonal(s.map((x,i)=>mod(x*t[i],P)));
 assert.equal(checkEq(P,0,7,14,zeroB2,off,1,true),zeroSurface);
-console.log(JSON.stringify({pure,nonpure,zero,pureSurface,nonpureSurface,zeroSurface,transverse,liveAnchorResidueCounts:pureBook.tested+nonpureBook.tested+zeroBook.tested}));
+
+let fixedDirectionLines=0;
+for (const p of [5,7,11]) for (const k of [0,1]) for (const pivot of [0,1,2]) {
+ const field=Array.from({length:p},(_,i)=>i);
+ loop(field, d=>{
+  const axis=d.findIndex(x=>x!==0);
+  if(axis<0||d[axis]!==1||mod(eval3(d,s,0),p)!==0)return;
+  let contained=0;
+  loop(field,z=>{
+    if(z[axis]!==0)return;
+    for (const h of [0,1,2,3]){
+      if(mod(F(pivot,k)+eval3(z.map((u,i)=>u+h*d[i]),s,k),p)!==0)return;
+    }
+    contained++;
+    if(k===0&&pivot!==0)assert(d.includes(0));
+  });
+  assert(contained<=3); fixedDirectionLines+=contained;
+ });
+}
+// Construct a truly mixed 3+3 invertible chart whose natural
+// 4+4-quadruple re-projection carries the live line/line rectangle.
+function pureLine(record,sign,constScore){
+ const rr=vec(record,P);
+ const i=rr.findIndex((z,k)=>mod(sign[k]*F(z,0)+constScore,P)===0);
+ assert(i>=0);
+ const [j,l]=[0,1,2].filter(k=>k!==i);
+ const unit=Array.from({length:P},(_,k)=>k).find(k=>mod(k*rr[l],P)===rr[j]);
+ assert(unit!==0);
+ for(let h=0;h<P;h++){
+  const z=[0,0,0];z[i]=rr[i];z[j]=mod(unit*h,P);z[l]=h;
+  assert.equal(mod(eval3(z,sign,0)+constScore,P),0);
+ }
+ return {i,j,l,unit,fix:rr[i]};
+}
+const lineX=pureLine(pure.X,s,F(A,0)),lineY=pureLine(pure.Y,t,-F(B,0));
+const mixedInput=[pure.X[lineX.l],pure.Y[lineY.l],pure.Y[lineY.i]];
+const mixedOutput=[pure.X[lineX.j],pure.Y[lineY.j],pure.X[lineX.i]];
+assert.deepEqual(vec(mixedOutput,P),mul(diagonal([lineX.unit,lineY.unit,1]),mixedInput,[0,0,lineX.fix-lineY.fix],P));
+
+console.log(JSON.stringify({pure,nonpure,zero,lineX,lineY,fixedDirectionLines,pureSurface,nonpureSurface,zeroSurface,transverse,liveAnchorResidueCounts:pureBook.tested+nonpureBook.tested+zeroBook.tested}));
