@@ -20,6 +20,7 @@ on:
       - experiments/support_adjacent_native_one_exact_lag.js
       - experiments/support_native_four_anchor_shifted_binary_corr.js
       - experiments/support_common_angle_top_band_gram.js
+      - experiments/support_cubic_fourier_four_cube.js
   workflow_dispatch:
 
 permissions:
@@ -61,3 +62,5 @@ jobs:
         run: node experiments/support_native_four_anchor_shifted_binary_corr.js
       - name: Conditioned scalar high-band common-angle Gram on actual cube rows
         run: node experiments/support_common_angle_top_band_gram.js
+      - name: Actual cubic Fourier fourth cube and affine jump dual
+        run: node experiments/support_cubic_fourier_four_cube.js
