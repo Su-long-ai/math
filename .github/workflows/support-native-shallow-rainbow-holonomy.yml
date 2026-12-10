@@ -21,6 +21,8 @@ on:
       - 'experiments/check_raw_projected_chord_hua.js'
       - 'notes/support-original-raw-projected-chord-restricted-hua.md'
       - 'notes/support-five-root-adaptive-raw-projection-receivers.md'
+      - 'notes/support-original-ordinary-prime-quotient-anchored-gram.md'
+      - 'experiments/check_ordinary_prime_quotient_anchored_gram.js'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
   contents: read
@@ -47,3 +49,5 @@ jobs:
       - run: node experiments/check_actual_three_five_residual.js
 
       - run: node experiments/check_raw_projected_chord_hua.js
+
+      - run: node experiments/check_ordinary_prime_quotient_anchored_gram.js
