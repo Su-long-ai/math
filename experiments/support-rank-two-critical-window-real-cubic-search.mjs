@@ -246,6 +246,25 @@ function tune(L,k,hExp,nExp,id){
   return {row,best:sorted[0],diverse:diverse[0],critical:fairlyCritical[0]};
 }
 
+
+function everyAtLeast(group,b,c,g,r0,U,V,target){
+  const cn=Number(c),bn=Number(b),A=exactDigits(group,b,c).sort((a,b)=>a.r-b.r||a.x-b.x);
+  const n=A.length,R=A.concat(A.filter(p=>p.r<U).map(p=>({r:p.r+cn,y:p.y-bn,x:p.x})));
+  let hi=0,out=[];
+  for(let lo=0;lo<n;){
+    const l=R[lo].r;while(hi<R.length&&R[hi].r<l+U)hi++;
+    if(hi-lo>=target){
+      const here=R.slice(lo,hi),keys=[...new Set(here.map(P=>P.y))];
+      for(const k of keys){
+        const P=here.filter(p=>k<=p.y&&p.y<k+V).map(p=>[p.x,p.r-l,p.y-k]).sort((a,b)=>a[0]-b[0]);
+        if(P.length>=target)out.push({points:P,a:r0+g*(b*BigInt(l)+c*BigInt(k)),b:g*b,c:g*c,g,family:'complete-all-translates-at-cut'});
+      }
+    }
+    do lo++;while(lo<n&&R[lo].r===l);
+  }
+  return out;
+}
+
 function im(a,q){return ((a%q)+q)%q;}
 function en(a,b){let x=1,y=0;while(b){const d=Math.floor(a/b);[a,b]=[b,a-d*b];[x,y]=[y,x-d*y];}return [a,x];}
 
@@ -271,6 +290,7 @@ function complete(L,k,nexp,hexp){
     return A;
   }
   let total=0,bruteValues=0,rows=0,skipped=0,triangleSkips=0,best=0,coeffByG=[],elite=[],tripleChecks=0,detChecks=0;
+  const tieCensus=new Map();
   for(const g of [1n,2n,3n,7n,9n]){
     const Cmin=Math.max(L+1,Math.floor(N*N*Math.max(m0,H/2)/(4*L*Number(g)))),
           Cmax=Math.max(Cmin,Math.floor(5*L*N*Math.max(1,H/m0)**3/Number(g)));
@@ -314,6 +334,15 @@ function complete(L,k,nexp,hexp){
     coeffByG.push([String(g),Cmin,Cmax,C.size]);total+=C.size;
     const ordered=[...C.values()].sort((a,b)=>b[2]-a[2]);
     for(const [b,c,votes] of ordered){
+      if(L===8&&k===-7&&votes>=6)for(const [r,B] of originalR){
+        if(B.length<5)continue;
+        for(const box of everyAtLeast(B,b,c,g,r,L,L,5)){
+          check(box,k,L,L);const t=stats(box,N,H,L,L,k);if(t.scoreBoxRank!==2)continue;
+          const key=t.points.map(p=>p[0]).join(',');
+          if(!tieCensus.has(key))tieCensus.set(key,{one:t,representations:0,latticeIndices:new Set()});
+          const E=tieCensus.get(key);E.representations++;E.latticeIndices.add(t.occupiedLatticeIndex);
+        }
+      }
       // Any noncollinear m-point set has at least binom(m-1,2)
       // noncollinear triples; each contributes at least one exact vote.
       if(votes<best*(best-1)/2){triangleSkips++;continue;}
@@ -331,6 +360,11 @@ function complete(L,k,nexp,hexp){
   const largest=elite.sort((a,b)=>b.m-a.m||b.mixedMinRawProjection/b.m-a.mixedMinRawProjection/a.m||a.largestCoordinateLine/a.m-b.largestCoordinateLine/b.m),distinct=largest.filter(x=>x.scoreBoxRank===2&&x.rawSpanPerRoot>=2.5&&x.mixedMinRawProjection>=2.2*x.m&&x.largestCoordinateLine<=.8*x.m);
   const top=largest.length?{...largest[0],energy:exactEnergy(largest[0],k)}:null;
   const nonDense=distinct.length?{...distinct[0],energy:exactEnergy(distinct[0],k)}:null;
+  if(L===8&&k===-7){
+    const ties=[...tieCensus].map(([raw,o])=>({raw,representations:o.representations,latticeIndices:[...o.latticeIndices],minRawProjection:o.one.mixedMinRawProjection,actualH:o.one.actualH,commonScoreStride:o.one.scoreGcd,maxLine:o.one.largestCoordinateLine,energy:exactEnergy(o.one,k)}));
+    const byEnergy=[...ties].sort((a,b)=>b.energy.abovePermutation-a.energy.abovePermutation);
+    console.log(JSON.stringify({tieCensus:{L,k,target:5,allDistinctActualRawSets:ties.length,totalGenuineRankTwoRepresentations:ties.reduce((s,t)=>s+t.representations,0),primitiveIndexOneSets:ties.filter(t=>t.latticeIndices.includes('1')).length,withAnyAbovePermutation:ties.filter(t=>t.energy.abovePermutation>0).length,highestRawSpan:Math.max(...ties.map(x=>x.actualH)),highestRawProjection:Math.max(...ties.map(x=>x.minRawProjection)),allRawSets:ties.slice(0,15),leadingNonPermutation:byEnergy.slice(0,8)}}));
+  }
   console.log(JSON.stringify({complete:{L,k,W,N,H,coeffByG,m0,exactCoefficientPairs:total,triples:tripleChecks,retainedDeterminants:detChecks,allResidueGroups:rows,horizontalCertifiedSkips:skipped,triangleCertifiedSkips:triangleSkips,best,bruteValues,
     scope:'all b,c in the stated primitive positive sorted domain for boxes with a noncollinear coordinate triple; ties use one exact maximizing translate per residue group'},top,nonDense}));
 }
