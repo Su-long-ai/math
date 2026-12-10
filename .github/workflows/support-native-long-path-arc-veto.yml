@@ -14,6 +14,7 @@ on:
       - experiments/support_native_multiplicative_chord_slices.js
       - experiments/support_original_native_DK_wide_private_family.js
       - experiments/support_native_prime_image_eccentric_band.js
+      - experiments/support_native_cubic_radix_weighted_five_coordinate_gluing.js
   workflow_dispatch:
 
 permissions:
@@ -43,3 +44,5 @@ jobs:
         run: node experiments/support_original_native_DK_wide_private_family.js
       - name: Eccentric actual prime image and shared-anchor intensity checks
         run: node experiments/support_native_prime_image_eccentric_band.js
+      - name: True weighted radix carries and same-sign five-coordinate gluing
+        run: node experiments/support_native_cubic_radix_weighted_five_coordinate_gluing.js
