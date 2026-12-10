@@ -78,6 +78,57 @@ original octets. For example, labels of physical multiplicity
 \(\ge n^{1-\delta+\epsilon}\) form such a menu. Neither formula implies
 that a chosen menu captures the original moment.
 
+
+### Source-adaptive straight on the original octets
+
+Write the left and right true quartet equations as \(C(E)=C(F)\),
+each \(C\) a difference of two actual cubic chords, and \(r_C\) for
+the ordinary full number of left quartets. With one **fixed projection
+map** on a named right chord, let
+\(a_C(h)=[e(C\theta)]F_h|F|^2\) count true right quartet completions.
+Then
+\[
+\sum_{C,h}a_C(h)^2=\sum_h\int |F|^4|F_h|^2\ll Ln^4.
+\]
+After reading any entire left physical quartet \(E\), one may choose
+an arbitrary list \(H_E\) of at most \(J\) original labels (and impose
+additional physical filters). Each such \(E\) affords at most
+\(\sqrt{J}(\sum_h a_{C(E)}(h)^2)^{1/2}\) right quartets. Multiply by
+the full \(r_C\), and apply Cauchy in \(C\) with
+\(\sum_C r_C^2=T_8\), to obtain exactly the same upper
+\[
+T_{\rm gate}^2\ll L J T_8 n^4.
+\tag{3a}
+\]
+Thus the high trigger for a raw projection may be selected after
+seeing the full opposite quartet. For a fixed bank of \(K\) projection
+maps one can count across pairs (map index, label); if the source
+selects at most \(J\) such pairs in total, replace \(J\) by \(KJ\)
+in the bound. This does not allow an uncharged arbitrary new map
+chosen by every source.
+
+One may also read one additional true right root \(z\) on the
+**other, unlabelled chord** before selecting its list \(H_{E,z}\).
+Its coefficient \(a_{C,z}(h)\) is the coefficient in
+\(e(\pm f(z)\theta)F_h F_{\pm}\), where \(F_{\pm}=F\) or
+\(\overline F\) as required by its role. For each fixed \(z\),
+\[
+\sum_{C,h}a_{C,z}(h)^2=\sum_h\int |F|^2 |F_h|^2\ll Ln^3.
+\]
+Indeed the zero-score contribution is at most
+\(r(0)\rho(0)\ll Ln^3\). Nonzero scores have \(r(u)\ll L\);
+apply either the all-collision budget or (2), using
+\(\sum_u r(u)=n^2\). Cauchy over both \(C,z\) now gives
+\[
+T_{\rm gate}^2\ll L J T_8 n^5,
+\tag{3b}
+\]
+or the same with \(KJ\) for a fixed bank. In particular
+\(J\le n^{\delta-\epsilon}\) is negligible at \(T_8\ge n^{5+\delta}\),
+even after this fifth genuine physical root has been read. As before
+these are deletion receivers, not an assertion that the original
+octets lie in a small adaptive menu.
+
 ## 2. Real coefficients and a uniform quadratic-norm elementary fact
 
 For \(P(x)-cy\), the collision equations in the coefficients
@@ -462,6 +513,6 @@ formula, and a direct convolution of the original true cubic chords.
 It checks the true sub-menu eight-root Cauchy identity, affine
 split/Pell/definite forms, rational/irrational projections, common-square
 zero branches, mixed degree \(2/1\), \(3/1\) and \(4/1\), the physical
-reflection recut, the opposite-score case, and the independent-centre
-counterexample. It is a finite arithmetic check, not a simulation of
+reflection recut, the opposite-score case, the independent-centre
+counterexample, and rotated algebraic integer/divisor fixtures. It is a finite arithmetic check, not a simulation of
 the asymptotic gain in (3).
