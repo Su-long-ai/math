@@ -3119,3 +3119,108 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(simpleGates>=14&&triples>1000&&coefficients>300, JSON.stringify({simpleGates,triples,coefficients}));
   console.log('PASS arbitrary-weight twelve-root lattice interpolation: '+panels+' complete score-bin comparisons, '+simpleGates+' actual Hensel-unit inputs, '+triples+' exact six-sum moment vectors, '+coefficients+' bounded true twelve-root defect coefficients');
 }
+
+
+// Davidson's exact finite Poisson stationary branch, and the genuinely
+// original sparse support versus dual short-window distinction.
+{
+  const cg=(m)=>Math.cos(2*Math.PI*m), sg=(m)=>Math.sin(2*Math.PI*m);
+  const cabs=(z)=>Math.hypot(...z);
+  const phase=(a,Q)=>[cg(mod(a,Q)/Q),sg(mod(a,Q)/Q)];
+  const cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+  const cadd=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+  const cs=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+  const inv=(t,Q)=>{for(let i=1;i<Q;i++)if(mod(t*i,Q)===1)return i;throw Error("not unit");};
+  const transform=(Q,w)=>Array.from({length:Q},(_,v)=>w.reduce((s,z,x)=>cadd(s,cmul(z,phase(-v*x,Q))),[0,0]));
+  let stationary=0,gaussian=0,uncertainty=0,branchSixth=0,exactLag=0,twoShallow=0,checkedLabels=0, realSixGates=0, winnerChecks=0;
+  for(const p of [5,7,11,13,17,19]){
+    const Q=p*p, H=p**(4/3), Z=Q/H;
+    const units=Array.from({length:Q},(_,x)=>x).filter(x=>x%p);
+    const squares=new Set(units.map(x=>mod(x*x,Q))), r=units.find(x=>!squares.has(x));
+    const U=Array.from({length:Q},()=>[0,0]);
+    for(let x=-Math.ceil(8*H);x<=Math.ceil(8*H);x++)U[mod(x,Q)][0]+=Math.exp(-Math.PI*(x/H)**2);
+    const UG=transform(Q,U);
+    const n=Math.ceil(p**(2/3)), raw=Array.from({length:n},(_,i)=>1+i*(i+2));
+    const rawDistinct=[...new Set(raw.map(x=>mod(x,Q)))];
+    const W=Array.from({length:Q},()=>[0,0]);
+    for(const [i,x] of rawDistinct.entries())W[x]=[1+(i%3)/3,(i%4===0?-1:1)/4];
+    const FW=transform(Q,W), L2=FW.reduce((s,x)=>s+cabs(x)**2,0);
+    assert(Math.abs(L2-Q*W.reduce((s,x)=>s+cabs(x)**2,0))<1e-7*L2);
+    const short=FW.filter((_,v)=>Math.min(v,Q-v)<=Z);
+    assert(short.reduce((s,x)=>s+cabs(x)**2,0)<=L2*short.length*rawDistinct.length/Q+1e-8*L2);
+    uncertainty++;
+    for(let v=0;v<Q;v++){
+      let expected=0;
+      for(let k=-8;k<=8;k++)expected+=H*Math.exp(-Math.PI*((v+k*Q)/Z)**2);
+      assert(cabs(cs(UG[v],[expected,0]))<=2e-9*H);gaussian++;
+    }
+    const lhs=[0,0], rhs=[0,0];
+    for(const a of units) {
+      let rep=0,t=0;
+      for(const b of [1,r]){
+        t=units.find(x=>mod(b*x*x-a,Q)===0)||0;
+        if(t){rep=b;break;}
+      }
+      assert(t&&rep);
+      const k=mod(-2*rep*inv(t,Q),Q);
+      const liveA=units.reduce((s,x)=>cadd(s,cmul(W[x],phase(a*x**3,Q))),[0,0]);
+      const liveG=units.reduce((s,x)=>cadd(s,cmul(U[x],phase(a*x**3,Q))),[0,0]);
+      const dualW=units.reduce((s,y)=>cadd(s,cmul(FW[mod(-3*rep*y*y,Q)],phase(k*y**3,Q))),[0,0]).map(x=>x/p);
+      const dualG=units.reduce((s,y)=>cadd(s,cmul(UG[mod(-3*rep*y*y,Q)],phase(k*y**3,Q))),[0,0]).map(x=>x/p);
+      assert(cabs(cs(liveA,dualW))<1e-8*n);
+      assert(cabs(cs(liveG,dualG))<1e-8*H);
+      lhs[0]+=cabs(liveG)**4;rhs[0]+=cabs(dualG)**4;lhs[1]+=cabs(liveG)**6;rhs[1]+=cabs(dualG)**6;
+      stationary++;
+    }
+    for(let j=0;j<2;j++)assert(Math.abs(lhs[j]-rhs[j])<1e-8*lhs[j]);
+    branchSixth++;
+    // Actual numerator stratum is selected by a preset test on raw phases.
+    const allowed=units.filter(a=>units.slice(0,4).reduce((s,x)=>s+phase(a*x**3,Q)[0],0)>.35);
+    assert(allowed.length);
+    for(const x of rawDistinct)if(x%p){
+      const count=allowed.filter(a=>Math.min(...[mod(3*a*x*x,Q),mod(-3*a*x*x,Q)])<=Z).length;
+      assert(count<=2*Math.floor(Z)+1);winnerChecks++;
+    }
+  }
+  const D4=v=>{
+    const s=v.map(x=>BigInt(x)**3n);let a=Array(16).fill(0n);a[0]=1n;
+    for(let mask=0;mask<8;mask++){
+      const b=Array(16).fill(0n);
+      for(let i=0;i<16;i++)if(a[i])for(let k=0;k<4;k++){
+        const idx=1<<k, sg=k>0&&(mask>>(k-1)&1)?-1n:1n;
+        b[i^idx]+=a[i]*sg*(idx&i?s[k]:1n);
+      }
+      a=b;
+    }
+    assert(a.slice(1).every(x=>x===0n));return a[0];
+  };
+  for(const p of [7,11,13,17,19,23,31,37,41]){
+    const Q=p*p, raw=Array.from({length:18},(_,i)=>1+i).filter(x=>x%p);
+    for(let a=0;a<raw.length;a++)for(let b=a+1;b<raw.length;b++)for(let c=b+1;c<raw.length;c++)for(let d=c+1;d<raw.length;d++){
+      const X=[raw[a],raw[b],raw[c],raw[d]], legs=Array.from({length:8},(_,k)=>X.reduce((s,x,i)=>s+x**3*(i>0&&(k>>(i-1)&1)?-1:1),0));
+      if(!legs.some(x=>x%p===0)||legs.some(x=>x===0))continue;
+      const v=X.map(x=>x*x), nlegs=legs.filter(t=>t%p===0);
+      assert.equal(D4(v),legs.reduce((s,t)=>s*BigInt(t),1n));
+      const short=X.map(x=>mod(-6*x*x,Q));
+      const D=D4(short), L=BigInt(p);
+      if(nlegs.length===1){assert.equal(D%(L*L)===0n,nlegs[0]%Q===0);exactLag++;}
+      if(nlegs.length>=2 && nlegs.every(t=>t%Q!==0)){assert.equal(D%(L*L),0n);twoShallow++;}
+      checkedLabels++;
+      if(checkedLabels>8000)break;
+    }
+  }
+  const energy=(A,B)=>{
+    let a=new Map(),b=new Map();for(const x of A)for(const y of A)add(a,x+y,1n);
+    for(const x of A)for(const y of B)add(b,x+y,1n);
+    return S2(conv(a,b));
+  };
+  const real=[1,2,3,4,5,8,12,15,19,25,34,47,64,81,102,136,171], mass=energy(real.map(x=>x**3),real.map(x=>x**3));
+  for(const p of [59,61,67,71,73,79,83,89]){
+    const Q=p*p,Z=Math.ceil(Q/289), A=real.filter(x=>x%p&&Math.min(mod(3*x*x,Q),mod(-3*x*x,Q))<=Z).map(x=>x**3);
+    assert(A.length>0);
+    const gate=energy(A,real.map(x=>x**3)), E=energy(A,A);
+    assert(gate**4n<=mass*E**3n);realSixGates++;
+  }
+  assert(stationary>1000&&gaussian>1000&&uncertainty===6&&branchSixth===6&&exactLag>100&&twoShallow>10&&realSixGates===8&&winnerChecks>15);
+  console.log('PASS Davidson native transfer audit: '+stationary+' original/Gaussian stationary comparisons, '+gaussian+' Poisson coefficients, '+checkedLabels+' true signed D4 quartets ('+exactLag+' isolated lags, '+twoShallow+' double-shallow), '+uncertainty+' short-transform tests, '+realSixGates+' original six-slot Holder boards, '+winnerChecks+' actual winner-stratum short gates');
+}
