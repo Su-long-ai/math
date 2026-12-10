@@ -51,3 +51,21 @@ Thus \(|z|\ll n^{4+u}\), \(d\mid z\), and \(z\in B=2S-2S\). For \(z\ne0\) there 
 Take \(D=(B\cap[-C_f n^{4+u},C_f n^{4+u}])\setminus\{0\}\). If \(|D|\le n^{h-\epsilon}\) for a suitably small fixed \(\epsilon\), total nonzero-\(z\) counting already pays the whole branch (each \(z\) counts only \(n^{o(1)}\) true records). Otherwise apply (1)–(2) with \(C=4+u\). Its nonexceptional largest-fibre sum bounds the union of all nonzero \(z\) divisible by a genuine bank prime power. For the at most \(k-1\) exceptional primes, *ignore \(z\) altogether*: the true raw bound \(r(d)\le n\), with \(O(n^u/p^\rho)\) candidate lengths per prime, gives \(E_{\rm exceptional}\ll_k n^{2+u-\rho b}\), covered by (3). This treats the exceptional bank without any assumptions on its stock or prime independence. A product larger than the true \(d\)-height contributes no nonzero gaps.
 
 **Visible numerical regimes.** If \(h=3-\delta\), \(\rho=2\), \(b=1/2+\beta\), then taking \(k=5\) gives, for instance, the nonvacuous strip \(1+2\beta<u<1+10\beta\) when \(\delta+5\beta<1/2\), with fixed margins (and \(2+u-2b<h\) enforced if necessary). The full CRT condition is wider than this illustrative strip: it also allows \(4+u>2kb\) while \(4+u-h<kb<h\). For deeper prime powers the full height \(C=6\) can pass (2) if \(6-h<(\rho-1)kb<(\rho-1)h\), with enough true raw gaps and the exceptional cost still checked. In contrast the unrestricted full score-height \(C=6,\rho=2,h\le3\) cannot satisfy (2) for any \(k\). In the pinned stationary branch the existing lower uses lengths up to the full \(M\); an additional concentration on this short-length strip is **not** assumed or supplied by this receiver.
+
+## Same receiver even for long gaps when the true quotient has a small menu
+
+One can take \(d=m p^\rho\) with **arbitrarily large** signed true \(m\) subject to \(|d|\ll M\), rather than requiring a short gap. Suppose all such measurements use a prescribed menu \(\mathcal M\) of at most \(n^{\omega+o(1)}\) possible nonzero integers \(m\). There is no restriction on the magnitude of a value in the menu beyond the physical height. Then the corresponding true raw energy is \(n^{h-\zeta+o(1)}\), again without properness or rank, whenever a fixed integer \(k\) has
+\[
+    h-\omega>kb+(4+\rho b-\rho kb)_+,\qquad h>2+\omega       \tag{4}
+\]
+with fixed margin. If \(p^\rho\) exceeds the raw height range, there are no nonzero records.
+
+For fixed \(m\) replace the genuine integer \(z\ne0\) by \(z/m\). For any of its physical measurements, \(p^\rho\mid z/m\) and \(|z/m|\ll M^2 p^\rho\), even when \(|m|\) is a large power. Define \(D_m\) from *all* nonzero \(z\in2S-2S\) satisfying \(m\mid z\) and this band height bound. Each difference of two members of \(D_m\) is \(v/m\) for \(v\in(4S-4S)\cap m\mathbb Z\). Hence
+\[
+        \sum_{m\in\mathcal M}|D_m-D_m|\ll n^{h+o(1)}+|\mathcal M|:
+\]
+every nonzero \(v\) has \(n^{o(1)}\) signed divisors, and zero costs one per nonempty \(D_m\). There is no extraneous factor \(|\mathcal M|\) multiplying \(n^h\).
+
+Choose \(\epsilon>\omega\) close enough to \(\omega\) to retain (4). Menus with \(|D_m|\le n^{h-\epsilon}\) cost at most \(n^{h-\epsilon+\omega+o(1)}\) true nonzero records, because each such value recovers a definite \(z\) and the same divisor-square bound applies. For larger \(D_m\) apply (1) with \(B=D_m\), \(C=4+\rho b\). Summing the ordinary largest-fibre bounds over \(m\) uses the displayed difference-stock inequality and gives a fixed-power saving by (4). There may be different exceptional primes at different \(m\)'s; for each \(m\) there are at most \(k-1\), and one such true \(p\) fixes the single length \(d=m p^\rho\). All of these raw energies cost \(O_k(n^2|\mathcal M|)\) in total, with no shift/gauge or score-container estimate. For \(z=0\), each fixed \((m,p)\) is worth only \(n^{o(1)}\), giving \(n^{b+\omega+o(1)}\), smaller than \(n^{2+\omega}\) in the nonempty range. This proves the claim.
+
+For example \(b=1/2+\beta,\rho=2,h=3-\delta,k=5\) works for a subpower menu when \(\delta+5\beta<1/2\). The menu can contain physically long gaps since it is a menu of quotients, not a maximum \(|d|\). A colour that fixes length separately after fixing each prime does **not** give the same small menu of quotients across the genuine prime bank.
