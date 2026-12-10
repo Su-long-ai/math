@@ -866,3 +866,54 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(Math.abs(sumExpected*ell**(5*ell)-sumPrivate)<1e-10*sumPrivate);
   console.log('PASS fixed-C long loop: exact C='+C+', '+raw.size+' physical roots and '+ell+' true primes '+marks.join(',')+', '+admissible+'/'+allWalks+' private rainbow walks, nonzero first clock and exact role survival multiplier '+ell+'^-'+5*ell+' (search '+pass+')');
 }
+
+
+// Oscillatory compressed block in the linked-loop small-relation sieve.
+// There is a real repeated cube-difference score (12^3-10^3=9^3-1),
+// so testing exact-score groups here is stronger than assuming distinct U.
+{
+  const cords=[[12,10],[9,1],[10,12],[3,1],[8,6],[7,2],[4,7],[5,6],[9,6],[2,3],[8,3]];
+  const U=cords.map(([x,y])=>x*x*x-y*y*y), n=U.length;
+  assert.equal(U[0],U[1]);assert.equal(U[2],-U[0]);
+  const A=U.map((_,i)=>U.map((__,j)=>((i+j+1)*(Math.min(i,j)+7)%23)-10));
+  const B=U.map((_,i)=>U.map((__,j)=>((i+j+3)*(Math.min(i,j)+9)%17)-8));
+  const keep=U.map((_,i)=>i%3!==2);
+  assert(keep[0]&&keep[1]&&!keep[2]);
+  const Q=4093, c=5;
+  assert(Q%5!==0&&Q>Math.max(...U)-Math.min(...U));
+  const stats=new Map();
+  let colBound=0,expected=0;
+  for(let v=0;v<n;v++)if(keep[v]){
+    stats.set(U[v],(stats.get(U[v])??0)+1);
+    const a=A.reduce((s,r)=>s+r[v]**2,0), b=B[v].reduce((s,x)=>s+x*x,0);
+    colBound+=a*b;
+  }
+  let strictAliasEffect=false;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    const z=new Map();
+    let split=0;
+    for(let v=0;v<n;v++)if(keep[v]){
+      const a=A[i][v]*B[v][j];
+      z.set(U[v],(z.get(U[v])??0)+a);split+=a*a;
+    }
+    const trueSq=[...z.values()].reduce((s,w)=>s+w*w,0);
+    if(trueSq!==split)strictAliasEffect=true;
+    expected+=trueSq;
+  }
+  assert(strictAliasEffect);
+  assert(expected<=Math.max(...stats.values())*colBound);
+  let measured=0;
+  for(let a=0;a<Q;a++){
+    const cos=U.map(u=>Math.cos(2*Math.PI*mod(a*c*u,Q)/Q));
+    const sin=U.map(u=>Math.sin(2*Math.PI*mod(a*c*u,Q)/Q));
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      let re=0,im=0;
+      for(let v=0;v<n;v++)if(keep[v]){
+        const w=A[i][v]*B[v][j];re+=w*cos[v];im+=w*sin[v];
+      }
+      measured+=re*re+im*im;
+    }
+  }
+  assert(Math.abs(measured/Q-expected)<1e-8*expected);
+  console.log('PASS oscillatory linked-loop relation gate: exact-score alias-aware Haar Hilbert-Schmidt Parseval, '+Q+' frequencies, grouped square '+expected);
+}
