@@ -101,4 +101,114 @@ for(const [t0,K,l] of charts)for(const b of [1n,3n,7n])for(const a of [-1n,0n,1n
   }
   identities++;
 }
+
+const asKey=v=>v.join(',');
+function momentHist(A,m,project = v=>v) {
+  const out=new Map();
+  function visit(k,v) {
+    if(k===m) {
+      const u=project(v),tag=asKey(u);
+      if(out.has(tag)) out.get(tag).n++;
+      else out.set(tag,{v:u,n:1n});
+      return;
+    }
+    for(const x of A)visit(k+1,plus(v,V(x)));
+  }
+  visit(0,z);return out;
+}
+const moment0=h=>[...h.values()].reduce((s,x)=>s+x.n*x.n,0n);
+function rFull(h) {
+  const out=new Map();
+  for(const x of h.values())for(const y of h.values()) {
+    const v=minus(x.v,y.v),key=asKey(v);
+    if(out.has(key))out.get(key).n+=x.n*y.n;
+    else out.set(key,{v,n:x.n*y.n});
+  }
+  return out;
+}
+function coeff(h,v) {
+  let s=0n;
+  for(const x of h.values())s+=x.n*(h.get(asKey(minus(x.v,v)))?.n||0n);
+  return s;
+}
+function axis(A,a,d,x0,fB,fC) {
+  A=A.map(BigInt);
+  const c1=3n*a*x0*x0+2n*fB*x0+fC,c2=3n*a*x0+fB,
+    w=[c1,c2*d,a*d*d],H=A.reduce((h,x)=>abs(x)>h?abs(x):h,1n);
+  const xraw=t=>x0+d*t,fold=x=>a*x**3n+fB*x*x+fC*x;
+  for(const t of A)assert.equal(fold(xraw(t))-fold(x0),d*dot(w,V(t)));
+  const orig=rFull(momentHist(A,4)),
+    E6=moment0(momentHist(A,3,v=>[dot(w,v),v[0]])),
+    E8=moment0(momentHist(A,4,v=>[dot(w,v),v[0]])),
+    E12=moment0(momentHist(A,6,v=>[dot(w,v),v[0]])),
+    g=momentHist(A,6),E12full=moment0(g);
+  const firstPitch=gcd(w[1],w[2])/w.reduce(gcd,0n),
+    secondPitch=abs(w[2])/gcd(w[1],w[2]),lines=new Map();
+  let count=0n;
+  for(const {v,n} of orig.values())if(dot(w,v)===0n) {
+    assert.equal(v[0]%firstPitch,0n);
+    lines.set(v[0],(lines.get(v[0])||0n)+n);count+=n;
+  }
+  assert(BigInt(lines.size)<=1n+16n*H/firstPitch);
+  assert.equal(lines.get(0n),E8);
+  for(const v of lines.values()) assert(v<=E8);
+  let k=0n, sumAxis12=0n;
+  for(let s=-12n*H*H/secondPitch;s<=12n*H*H/secondPitch;s++) {
+    const v2=s*secondPitch, v3=-w[1]*v2/w[2];
+    assert.equal(w[1]*v2+w[2]*v3,0n);
+    if(abs(v3)>12n*H**3n)continue;
+    k++;
+    sumAxis12+=coeff(g,[0n,v2,v3]);
+  }
+  assert.equal(sumAxis12,E12);
+  assert(E12<=k*E12full);
+  assert(E8**3n<=E6**2n*E12);
+  const ell3=[...orig.values()].reduce((s,x)=>s+x.n**3n,0n);
+  assert(ell3<=E12full**2n);
+  let zero=0,c2Checked=0;
+  for(const x1 of A)for(const x2 of A)for(const y1 of A) {
+    const S=x1+x2,y2=S-y1;
+    if(!A.includes(y2))continue;
+    const u=x1-y1,v=x2-y1,l=dot(w,minus(plus(V(x1),V(x2)),plus(V(y1),V(y2))));
+    assert.equal(l,-(3n*w[2]*S+2n*w[1])*u*v);
+    if(l===0n)zero++;
+    c2Checked++;
+  }
+  assert(zero<=3*A.length**2);
+  console.log(JSON.stringify({actualEightAxis:true,c1,c2,d,H,firstPitch,secondPitch,
+    lines:lines.size,k,E6,E8,E12,E12full,ell3,actualScalar:count,c2Checked},(_,v)=>fmt(v)));
+}
+axis([-4,-3,-2,-1,0,1,2,3],1n,7n,1n,0n,0n);
+axis([-4,-3,-2,-1,0,1,2,3],1n,7n,0n,0n,-1n);
+axis([-4,-3,-2,-1,0,1,2,3],1n,7n,7n,0n,-1n);
+const orig=[-3n,-2n,-1n,0n,1n,2n,3n,4n],shifts=[0n,1n,-2n,3n];
+const recv=[...new Set(orig.flatMap(x=>shifts.map(h=>x+h)))],
+  rg=rFull(momentHist(orig,4)), recv8=rFull(momentHist(recv,4));
+const plane=[...rg.values()].filter(x=>x.v[2]===0n&&nz(x.v)),
+  Ty=(v,h)=>[v[0],v[1]+2n*h*v[0],v[2]+3n*h*v[1]+3n*h*h*v[0]],
+  multiplicity=new Map(), received=new Map();
+let srcCount=0n;
+for(const {v,n} of plane) {
+  srcCount+=n;
+  for(const h of shifts) {
+    const w=Ty(v,h),id=asKey(w);
+    assert(!isZero(w));
+    assert.deepEqual(Ty(w,-h),v);
+    multiplicity.set(id,(multiplicity.get(id)||0)+1);
+    received.set(id,(received.get(id)||0n)+n);
+  }
+}
+const maxLift=Math.max(...multiplicity.values());
+assert.equal(maxLift,2);
+assert(received.size<=plane.length*shifts.length);
+let receivedCount=0n;
+for(const [key,n] of received) {
+  assert(n<=2n*recv8.get(key).n);
+  receivedCount+=recv8.get(key).n;
+}
+assert(srcCount*BigInt(shifts.length)<=2n*receivedCount);
+console.log(JSON.stringify({actualMomentShiftUnion:true,original:orig.length,received:recv.length,
+  shifts:shifts.length,originalVectors:plane.length,receivedVectors:received.size,maxLift,
+  srcCount,receivedCount},(_,v)=>fmt(v)));
+
 console.log(JSON.stringify({coefficientUniformPlanarMomentLattice:'PASS',identities,finiteOnly:true}));
