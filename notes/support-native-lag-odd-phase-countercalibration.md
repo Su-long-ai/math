@@ -4,7 +4,7 @@
 
 ## 1. A large one-prime no-alias true chart
 
-Let \(p\equiv11\pmod{12}\) be a sufficiently large prime. Cubes are bijections on \(\mathbb F_p\). Use \(f(x)=x^3\) and the explicit Mahler chart already used for the [same-native two-mark calibration](https://github.com/Su-long-ai/math/blob/93cc639b099cd71d42f818bcaf064610731e8a61/experiments/support_reflected_native_two_literal_gap_words.py):
+Let \(p\equiv107\pmod{420}\) be a sufficiently large prime. In particular \(p\equiv11\pmod{12}\). Cubes are bijections on \(\mathbb F_p\). Use \(f(x)=x^3\) and the explicit Mahler chart already used for the [same-native two-mark calibration](https://github.com/Su-long-ai/math/blob/93cc639b099cd71d42f818bcaf064610731e8a61/experiments/support_reflected_native_two_literal_gap_words.py):
 \[
  L=a^3-b^3,\quad w=6L^2,\quad
  E=(x,y,X,Y)=(w+1,6aL,w-1,6bL).
@@ -37,7 +37,7 @@ They have no common positive-dimensional component, even over the algebraic clos
 \]
 Here the big-\(O\)'s refer to order at a place on the projective normalization, not an analytic approximation over \(\mathbb F_p\). Substitution in the second equation gives \(G/\lambda\,(1-4/u+O(u^{-2}))\). Equality to the constant \(G-2\) first forces equality of constant terms, then contradicts the nonzero coefficient \(-4G/\lambda\). Hence there are at most nine affine candidates by Bézout. This prices the genuine unit failure without selecting on the finite-field sign.
 
-The two directed compatibility degrees are bounded since \(H'\) liveness and \(jk-rs\ne0\) are symmetric as predicates. Delete all conflicts by greedy selection to keep \(\gg p\) mutually compatible row residues. Fix any \(0<\alpha<1\), and take \(m=\lfloor p^\alpha\rfloor\) such rows, so the genuine physical alphabet below has \(n=4m\) and \(p\asymp n^{1/\alpha}\). Lift the parameters to positive integers with \(a>b\) and the same residues, making all exact first chord scores distinct. This is possible with polynomial height: for each fixed \(b\), the first score is a nonconstant polynomial of degree 18 in \(a\), hence each previous score forbids at most 18 integer lifts \(a\); choose among \(O(m)\) multiples of \(p\) added to its residue. All distinctions and units already obtained at \(p\) persist. Each exact physical lag between two different rows is nonzero and really divisible by this same \(p\).
+One may also forbid repeated residue ratios \(j/r\) between different rows, at the same bounded price by the fixed-ratio argument. The two directed compatibility degrees are bounded since \(H'\) liveness and \(jk-rs\ne0\) are symmetric as predicates. Delete all conflicts by greedy selection to keep \(\gg p\) mutually compatible row residues. Fix any \(0<\alpha<1\), and take \(m=\lfloor p^\alpha\rfloor\) such rows, so the genuine physical alphabet below has \(n=4m\) and \(p\asymp n^{1/\alpha}\). Lift the parameters to positive integers with \(a>b\) and the same residues, making all exact first chord scores distinct. This is possible with polynomial height: for each fixed \(b\), the first score is a nonconstant polynomial of degree 18 in \(a\), hence each previous score forbids at most 18 integer lifts \(a\); choose among \(O(m)\) multiples of \(p\) added to its residue. All distinctions and units already obtained at \(p\) persist. Each exact physical lag between two different rows is nonzero and really divisible by this same \(p\).
 
 ## 2. Same original ordinary band, full signed lag above this table's self
 
@@ -88,7 +88,7 @@ Each cubic is irreducible. A rational root would be polynomial by integrality an
 \]
 have the same leading coefficient but different \(u^5\) coefficients, so on the regular branch cannot have the same set of six roots. The two cubic extensions hence cannot be the same over \(K\). If the second cubic factored over the first irreducible cubic extension, it would have a linear factor there and force that equality. In either case the simultaneous equations thus give one geometrically integral degree-nine curve over the \(u\)-line.
 
-At infinity the nine branches have independent choices \(v/u\to\zeta,\ V/u\to\xi\), where \(\zeta^3=\xi^3=1\), with expansions \(v=\zeta u+O(u^{-1})\), \(V=\xi(u-d)+O(u^{-1})\). For the fixed lower-reflected chart,
+At infinity the nine branches have independent choices \(v/u\to\zeta,\ V/u\to\xi\), where \(\zeta^3=\xi^3=1\), with expansions \(v=\zeta u+O(u^{-1})\), \(V=\xi(u-d)+O(u^{-1})\). These branches are unramified at infinity, so \(u\) itself has pole order one. For the fixed lower-reflected chart,
 \[
  H'=
  \frac{\{f(x)+f(Y)-f(u)-f(V)\}\,(x-u)\{(y-Y)-(v-V)\}}
@@ -101,3 +101,31 @@ Thus the two pole pairs are \((3,4)\) and \((2,3)\). In the reverse fixed-target
 * A nontrivial affine combination of the two literal values also has at most 54 affine targets or 45 sources: in the first pole pair the orders differ, so no leading cancellation is possible; the cleared equation has degree at most 6 or 5.
 * For every nonzero integer monomial \(H'^a I^b\) the two pole/zero orders cannot both vanish. If the word were an \(\ell\)-th power in the geometric function field, both would be multiples of \(\ell\), forcing both \(a,b\) divisible by \(\ell\). This excludes the trivial power degeneration of nonprincipal complete multiplicative-word tests on this exact carrier. It does **not** by itself transfer cancellation or positive bias to the arbitrary incomplete original physical stock. A nonzero mixed monomial forecast of height \(J\) costs \(O(J+1)\) geometric points by the same degree argument.
 
+
+## 5. The unshifted literal operator on this affine carrier
+
+A stronger negative calibration holds for all nonprincipal readings relative to the actual scalar principal size, not just the odd ones. The comparison is still not a bound at the finer sparse self fluctuation scale. Here is the genuine complete-curve operator used for it.
+
+For two different full source residue points \(E,E^*\) in one affine-shift score curve, the difference \(H'_E(F)-H'_{E^*}(F)\) has a pole of order **two** at some actual place at infinity. Indeed for \(\zeta\ne\xi\) the leading cubic term of \(H'_E\) is source-independent. Put \(A=x+Y,\ B=x+y\) on the source, and denote differences of source constants by \(\Delta x,\Delta A,\Delta B\). If \(q=(1+\zeta)/(1+\xi)\), the \(u^2\) coefficient of the difference is a fixed nonzero factor for this branch times
+\[
+ -\Delta x+\frac{q\Delta A-q^{-1}\Delta B}{\zeta-\xi}.
+\]
+To see the formula, expand the last quotient in §4 to order \(u^{-1}\): \(v=\zeta u+O(u^{-1})\), \(V=\xi u-\xi d+O(u^{-1})\), and \(y-Y=B-A\). The cubic and quadratic terms of the separate score factor \(C'\) do not depend on the source. If these linear forms all vanished, the pair \((\omega,\omega^2)\) and its reversal would give \(\Delta A=\Delta B\) and \(2\Delta x=\Delta A+\Delta B\), using \(\omega+\omega^2=-1\). The pair \((1,\omega)\) and its reversal would give \(2\Delta x=(1/2-\omega)(\Delta A+\Delta B)\). The difference forces \(\Delta A+\Delta B=0\) in characteristic \(p>3\), whence every difference is zero. The source points were distinct, giving a contradiction.
+
+Let \(\mathcal K(E,F)=e_p(aH'_E(F))\chi(I_E(F))\) be the complete kernel of this actual curve, extended by zero at its chart failures. Its number of residue states is \(O(p)\), since each \(u\) has at most nine pairs of other heads. For \(a\ne0\) and any multiplicative character, differing source rows have complete Hermitian correlation \(O(\sqrt p)\): the additive difference just exhibited is not an Artin--Schreier degeneration (one pole has order 2), while the multiplicative ratio is at worst tamely ramified and does not cancel that wild ramification. All degrees, exceptional punctures and the genus are uniformly bounded by the fixed-degree curve and rational formulas. The square-root bound is the trace-formula consequence of the [Riemann hypothesis for curves in Deligne's Weil I](https://www.numdam.org/articles/10.1007/BF02684373/): in the finite-order rank-one isotypic class the compactly supported first cohomology has uniformly bounded dimension by its conductor, the second vanishes by geometric nontriviality, and at most bounded boundary points are removed. The diagonal row correlation is \(O(p)\). Schur applied to \(\mathcal K\mathcal K^*\) gives
+\[
+                           \|\mathcal K\|_{\mathrm{op}}\ll p^{3/4}.
+\]
+Restricting either shore to actual signed-isolated physical data cannot increase this norm. This upper concerns the full unshifted literal test \(e_p(aH')\chi(I)\), not a different Hilbert-space operator built by changing the chart on individual edges.
+
+For \(a=0\) the same bound applies to the source submatrix with pairwise distinct \(j/r\) if \(\chi\) has order \(>9\). For two sources, the quotient of their canonical \(I\)'s is a nonzero constant times \((jk-rs)/(j'k-r's)\). This is a nonconstant Möbius transformation of the actual target gap ratio \(k/s\) because the source ratios differ. The ratio on the curve is nonconstant (compare its limits at equal and unequal nontrivial cube-root branches); its degree is at most 9 as a ratio of two linear forms on a degree-at-most-nine curve. Equivalently intersect its fibre hyperplane on the projective closure and cancel any common base divisor. Hence the quotient has some nonzero order of size at most 9 in its divisor and is not an \(\operatorname{ord}(\chi)\)-th power. The tame trace formula gives the same row correlation bound and then the same Schur estimate. The selected Mahler sources in §1 meet the needed distinct-ratio condition.
+
+Finally use the **same old exact** coefficient \(c_t\) on this actual physical table. Since \(c_t=\int_\Omega e(-t\theta)\,d\theta/\mu\), for every angle the old real row weights \(b_E=c_Uc_R\) acquire only the separated harmless factors \(e(-U(E)\theta)\) and \(e(U(F)\theta)\). Hence the complete operator bound gives a genuine same-stock upper
+\[
+ \left|\sum_{E,F}b_E b_F\,c_{U(E)-U(F)}\,
+                   e_p(aH'_{EF})\chi(I_{EF})\right|
+                       \ll p^{3/4}\sum_E b_E^2
+\]
+on the original cohort. The conjugate cohort has the same bound. This argument retains the measured ordinary weight through the finite operator rather than falsely treating the ordinary lag as a finite character.
+
+For the chosen primes, \(v_2(p-1)=1\) and \(3,5,7\nmid p-1\). Hence every even nonprincipal multiplicative character has order at least 11. Odd characters still cancel exactly. Taking \(3/4<\alpha<1\) in §1 therefore gives a family where **every nonprincipal genuine finite mixed harmonic** is \(O(p^{3/4}m)=o(m^2)\), while the unchanged genuine ordinary weighted sum is \(\asymp m^2\) and above its actual self by a power. An individual even harmonic may still exceed a smaller physical RMS benchmark; this argument disproves transfer at the scalar principal scale, not every conceivable nonprincipal above-RMS theorem on all original alphabets.
