@@ -2740,10 +2740,10 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       let L2A=0,L2M=0,cur=0;
       for(let k=0;k<p-1;k++){
         const [M,Im]=cf(allRatio,p,k,logs);
-        assert(M>-1e-8&&close(Im,0));
+        assert(M>=-1e-9*diag&&Math.abs(Im)<=1e-9*diag, 'signed real PSD roundoff check '+[N,p,k,M,Im,diag]);
         if(k===0)continue;
         const a=cf(zeroRatio,p,k,logs),b=cf(overlapRat,p,k,logs),v=cf(propRatio,p,k,logs);
-        assert(close(M-a[0]-b[0],v[0])&&close(Im-a[1]-b[1],v[1]));
+        assert(Math.abs(M-a[0]-b[0]-v[0])<=1e-9*diag&&Math.abs(Im-a[1]-b[1]-v[1])<=1e-9*diag);
         L2M+=power([v[0]+W/(p-2),v[1]]);
       }
       for(let xi=1;xi<p;xi++){
@@ -2755,7 +2755,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       }
       assert(close(L2A,p/(p-1)*L2M));
       const Q1=cf(propRatio,p,(p-1)/2,logs),Q2=cf(propProd,p,(p-1)/2,logs);
-      assert(close(Q1[0],Q2[0])&&close(Q1[1],Q2[1]));
+      assert(Math.abs(Q1[0]-Q2[0])<=1e-9*diag&&Math.abs(Q1[1]-Q2[1])<=1e-9*diag);
       maxRel=Math.max(maxRel,cur/(Math.sqrt(p)*diag));
       regs++;
     }
