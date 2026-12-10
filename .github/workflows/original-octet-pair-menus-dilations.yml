@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'experiments/verify_original_octet_pair_menus_and_fixed_dilations.py'
+      - 'experiments/verify_sampled_true_chord_growing_moment.py'
+      - 'checkpoints/original-growing-moments-near-unit-full-chord-inverse.md'
       - 'checkpoints/original-octet-pair-menus-before-spectral-selection.md'
       - 'checkpoints/original-high-amplitude-fixed-dilations-and-physical-affine-chords.md'
       - '.github/workflows/original-octet-pair-menus-dilations.yml'
@@ -17,3 +19,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 experiments/verify_original_octet_pair_menus_and_fixed_dilations.py
+      - run: python3 experiments/verify_sampled_true_chord_growing_moment.py
