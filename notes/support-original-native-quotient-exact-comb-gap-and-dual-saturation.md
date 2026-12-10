@@ -105,3 +105,52 @@ One simple sufficient condition for typical full rank when \(r\ge2\) is that eve
 The [immutable V8 regression](https://github.com/Su-long-ai/math/blob/6a0ffc5b5c1522738632b8c486b933c5f5f6df1e/experiments/support_original_native_quotient_comb_saturation.js) uses actual roots \(1,\dots,12\), \(f(x)=x^3\), \(p=59\), \(a=p^2-1\), \(j=2\), and the genuine symmetric interval \([-1/20000,1/20000]\) with its normalized Lebesgue readings. It evaluates the comb, the \(p\)-masked Fourier sum and the independent physical exact \(C\) bin expansion; the three outputs agree to \(10^{-6}\). The \(b=58\) mouth has \(210621.99\ldots\) compared to \(S(0)=210701.31\ldots\) whereas \(b=0\) gives \(15373.98\ldots\). The fixture also verifies an actual eight-private example with \(C=721\not\equiv0\bmod 59\) and \(t=-826=-14\cdot59\) not divisible by \(59^2\): the four distinct directed raw chords \((1,2),(10,12),(11,8),(5,3)\). All twelve scores are injective modulo 59 up to the required signed distinctions. This is a real finite phase and normalization test, **not** a construction satisfying an asymptotic eighth-moment excess, rank/volume optimality or the full original spectral-band hypotheses.
 
 The missing upper is now narrower in the proper-box branch: either force e75's excess-sensitive modes outside (4) on a sufficiently large bank with their common frequency, or price the original weight when its true lag lattice has these dual near-alignments. An absolute all-numerator nonprincipal estimate already fails on the conditional stock by (4). The named theorem, a one-mouth cut, and lattice packing alone do not guarantee a common-numerator upper on the thin winning prime set, and neither closes the unrestricted eighth moment.
+
+
+## 5. Fixed ordinary numerator: exact winding and its genuine size restriction
+
+The preceding full-rank construction gives more than existence of a good \(b\): for the same literal fraction \(\beta=a/p^\ell+b/p\) there are integers \(z_i\) with
+\[
+ |\beta w_i-z_i|\le C_r\epsilon/H_i .
+\]
+Use only this actual coefficient-box condition in what follows. All necessary conditions are on the same \((p,a,b)\); there is no prime or target replanting. Assume primes not dividing the relevant fixed nonzero strides, a harmless \(O_r(1)\) exclusion. With
+\[
+ l_i=bw_i-pz_i,\qquad E_i=a w_i+p^j l_i,\qquad
+ |E_i|\le C_r\epsilon (2P)^{j+1}/H_i,                        \tag{5}
+\]
+we can count prime names for a **fixed ordinary \(a\)** (of polynomial height). If \(l_i\ne0\), the nonzero integer \(E_i-aw_i\) names \(p\); enumerate the signed integers \(E_i\) in the displayed interval. If \(l_i=0\) then \(b=0\) because \(p\nmid w_i\). Thus the total number of such primes with a saturated \(b\ne0\) is
+\[
+ \ll_{r,C_0} 1+\epsilon P^{j+1}/H_i                               \tag{6}
+\]
+for every supplied nonzero axis. This does not need a bound on \(a w_i/P^j\) or a root-probability model. Since all significant primes in this discussion are superlinear, each nonzero polynomial-height integer indeed names \(O_{C_0}(1)\) primes, not \(P^{o(1)}\) separate lifts. (For a single given \((p,b)\), \(z_i\) is unique once the tolerance is \(<1/2\).)
+
+There is a real absolute limit to (6). The same compact \(D\) contains \(n^{2-o(1)}\) **physical directed chords**. Some fixed actual root has \(n^{1-o(1)}\) actual mates whose scores lie in a single ordinary translate of the full box. The [fixed-rank occupancy bound, 75e01609](https://github.com/Su-long-ai/math/blob/75e016091b35223b8ee349522ca1eb1c1ddd1454/notes/support-fixed-rank-long-axis-cubic-occupancy.md) then forces
+\[
+ H_i\le \max_k H_k\le L V/n^{1-o(1)}
+\]
+for every axis, because its \(L V^{1/3}\) term is power-smaller than the mate count. Hence, in the first-digit case \(K=n^{2\rho-h-o(1)}\), the main upper term in (6) still loses at least \(\epsilon n^{1-o(1)}\) compared to the natural thin common-\(a\) bank size \(P^2/V\). It can beat the *full* bank when some \(H_i\) is sufficiently large, but one-axis enumeration alone cannot prove the sought thin-bank contradiction at the small \(\chi\) used in §3.
+
+For a genuine multi-axis test set \(g=\gcd_i |w_i|\), \(u_i=w_i/g\) and \(X=\max_i H_i|u_i|\). True \(D\) lies in a translated integer progression of step \(g\), with **normalized** width \(O_r(X)\). The same [four-pair cubic aperture bound](https://github.com/Su-long-ai/math/blob/3cff454e/checkpoints/original-octet-pair-menus-before-spectral-selection.md#direct-block-argument), now with common difference \(g\) and test coefficients \(1,-1\), gives
+\[
+ X\gtrsim n^{3(4-h)-o(1)}\gg P^\ell,\qquad \ell=2,3.
+                                                                    \tag{7}
+\]
+The normalized bound is uniform in the size of \(g\); applying the ordinary width bound and dividing its conclusion by \(g\) would not give (7).
+
+**All-collinear windings are impossible.** If all \(u_i l_k-u_k l_i\) vanish, primitive \(\mathbf u\) gives \(\mathbf l=m\mathbf u\) for an integer \(m\). At a maximizing axis in (7), (5) implies
+\[
+ |a g+p^j m|\le C_r\epsilon (2P)^{j+1}/X<1.
+\]
+So \(p^j\mid a\) for \(p\nmid g\), which is a principal mode, contrary to the premise. Thus a genuinely near-principal but formally nonprincipal sample on the actual stock has a **nonzero** winding
+\[
+ 0\ne u_i l_k-u_k l_i\equiv0\bmod p,\qquad
+ |u_i l_k-u_k l_i|\ll \epsilon P (|u_i|/H_k+|u_k|/H_i)
+\]
+for at least one pair. This follows from the true original sample, not only from a pair of independent abstract endpoint grids. It is not a small menu of winding values.
+
+**Rank-two thin-menu version (if supplied).** Let \(r=2\), choose an index maximizing \(X\), say 1, and for one prescribed exact winding \(d=u_1 z_2-u_2 z_1\) pick any fixed integer solution \((z_1^*,z_2^*)\). All solutions differ by an integer multiple of \(\mathbf u\). Then every actual sample with this \(d\) lies, after the identity \(g\beta=ag/p^\ell+bg/p\), in the circle window
+\[
+ \left\|ag/p^\ell+(bg\bmod p)/p-z_1^*/u_1\right\|
+                 \ll_r \epsilon/X .
+\]
+The radius is power-smaller than \(P^{-2}\) by (7). If \(|ag|\lesssim P^{\ell-2}\), at most \(O_r(1)\) prime names with \(b\ne0\) hit this one prescribed \(d\), by the thin-mouth separation argument in §1 with numerator \(ag\). More generally the bound is \(O_r(1+|ag|/P^{\ell-2})\), by subdividing the bank into that many relative intervals so the translation varies by \(o(P^{-2})\) within each. For unrestricted \(a\) this bound may be vacuous. Per fixed \(p\), a prescribed \(d\) actually allows at most one \(b\): subtract two alignments and multiply \(\|(b-b')g/p\|\ll\epsilon/X\) by \(p\). Because \(X\gg P\), the integer must be exactly zero. A small **early supplied** menu of such exact integer windings therefore gives a same-original-prime common-\(a\) price; neither the near-principal supplier nor the positivity of the original fifth sign is known to force that menu. The full a priori winding range and its physical long-stride cost need not be small.
