@@ -142,6 +142,50 @@ function dispersedBounds(){
  return {reading:'true signed two-plus two-minus complementary recut',T,T4,rawHistSq,pairSq,
   physicalPairSupport:pair.size,M:m,histogramUpper:bound,CauchyUpper:Math.sqrt(bound*A2),thresholds:Ms};
 }
+
+function literalChordBounds(){
+ const r6=new Map();
+ for(const [x,w] of r)for(const [y,z] of r4)add(r6,x+y,w*z);
+ const T6=r6.get(0);
+ A(T6*T6<=T4*T);
+ const dmax=Math.max(...[...r].filter(([d])=>d!==0).map(([,v])=>v));
+ const single=new Map();
+ for(const [d,w] of r)single.set(d,w*(r6.get(-d)||0));
+ A.equal(sum([...single.values()]),T);
+ const centerMass=single.get(0)/T;
+ A(centerMass===n*T6/T);
+ const qstar=dmax*T6/T;
+ A([...single].every(([d,w])=>d===0||w/T<=qstar+1e-12));
+ let Tpair=0,jMax=0,deletedJoint=0;
+ for(const [d,u] of r)for(const [e,v] of r){
+  const w=u*v*(r4.get(-d-e)||0);
+  Tpair+=w;
+  if(d===0||e===0)deletedJoint+=w;
+  else jMax=Math.max(jMax,w/T);
+ }
+ A.equal(Tpair,T);A(deletedJoint/T<=2*centerMass+1e-12);
+ A(jMax<=dmax*dmax*T4/T+1e-12);
+ let M=0,Mkept=0,W=0;
+ const threshold=.72,Ctof=new Set();
+ for(const [a,u] of single)for(const [b,v] of single){
+  const w=u*v/T**2,coef=c(a-b)**2;
+  M+=w*coef;
+  if(a!==0&&b!==0){Mkept+=w*coef;W+=w;if(Math.abs(c(a-b))>=threshold)Ctof.add(a-b);}
+ }
+ near(W,(1-centerMass)**2);
+ const cutC=sum([...Ctof].map(d=>c(d)**2));
+ A(M<=2*centerMass+Mkept+1e-12);
+ A(Mkept<=threshold**2+qstar*cutC+1e-12);
+ A(Mkept<=Math.sqrt(qstar*A2)+1e-12);
+ for(const d of [.12,.15,.5,.9]){
+  const b=5+d,edge=(5.5*b-6)/26;
+  near(edge,(43+11*d)/52,1e-12);
+  A((edge>b/6)===(d>1/7));
+ }
+ return {T6,centerMass,qstar,jointObserved:jMax,jointBound:dmax*dmax*T4/T,
+  bothCenterDeletion:deletedJoint/T,M,Mkept,threshold,physicalLargeCoefficients:cutC};
+}
+
 function exponentGrid(){
  let tested=0,checkedExtWhen=0;
  for(const sigma of [.01,.3,.63,.8,1]){
@@ -165,5 +209,5 @@ function exponentGrid(){
 console.log(JSON.stringify({
  actualBand:{raw,score,T,T4,V,Vhi,mu,centerInts,rootsGrid,width,A1,A2,muA2:mu*A2},
  compactAndStar:compactAndStar(),dispersedBounds:dispersedBounds(),
- exponentGrid:exponentGrid()
+ exponentGrid:exponentGrid(),literalChordBounds:literalChordBounds()
 }));

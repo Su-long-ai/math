@@ -126,3 +126,31 @@ A single-slot reading has a separately paid diagonal \(\ll p_*\) with \(p_*\le L
 On a dominant dyad \(\beta_T=\beta_\Omega=\beta=5+\delta\) up to subpower errors, one can choose \(\gamma\) satisfying both strict inequalities whenever \(26a<7\beta-15\), equivalently \(a<(3+\delta)/4+(1+\delta)/52\). For \(\delta>5/8\) this reaches strictly beyond the previous unconditional suppression range \(a<\beta/6\), but it is a dichotomy: either a genuine compact-root receiver supplies the selected native signed above-self peak, **or** same-band mixed nonconservation modes are small. Neither outcome contradicts the scalar excess by itself.
 
 If only the simpler statement \(\mu A_2\le n^{-\gamma_2}\) is given, Cauchy gives \(M_H\le\sqrt{(Ln^4/T)A_2}\) in the multi-slot case, since \(\|P_H\|_2^2\le\|P_H\|_\infty\). The corresponding direct range is \(8a-\beta_T-\beta_\Omega+4<\gamma_2\); in the single-slot case replace \(Ln^4/T\) by \(Lp_*^2\) off zero. A very small saving in \(A_2\) cannot automatically suppress arbitrary intermediate amplitudes. The remaining global task is to force a useful alternative or contradict it on the original stock, not merely to separate it from the conservation mode.
+
+
+### A wider dispersed-side window for literal two-root readings
+
+A genuinely read chord \(H=f(x)-f(y)\) on two specified slots (or a genuinely read same-sign two-root sum after removing its binary center) admits a stronger absolute histogram on the original eight-root stock. Outside its sole binary center, each score level comes from at most \(L\) pairs of real roots; completing the remaining six true slots costs at most \(T_6\le Ln\sqrt T\). The center itself has \(O(n)\) pair representations, hence its original relative mass costs at most \(q_0=Ln^2/\sqrt T\), power-small in the excess regime. Let \(p'_H\) be the histogram of noncentral records, still normalized by the original \(T\). Then
+\[
+ \sup_h p'_H(h)\le Ln/\sqrt T,\qquad
+ \sup_d(p'_H*\widetilde p'_H)(d)\le Ln/\sqrt T.
+\]
+All bounds refer to this **actual two-root reading**, not to an arbitrary pair of unequal score slopes in the nonpure cubic.
+
+In the dispersed alternative to (5) this yields
+\[
+ M_H\ \le\ O(q_0)+n^{-2\eta}
+            +L n^{1-\beta_T/2}\mu^{-1}n^{-\gamma}.
+ \tag{7}
+\]
+Indeed all normalized pairs in which a deleted row occurs cost at most \(2q_0\) and the rest split by \(|c|\). The version using only \(A_2\) replaces the last two terms by \(\sqrt{Ln^{1-\beta_T/2}A_2}\) by Cauchy. With one such component and any other fixed component, (7) suppresses the mixed two-angle mode via the same physical-pair inequality. This leaves arbitrary modes which have no such readout untouched.
+
+For two such literal, disjoint-slot two-root readings \(H,J\) there is also a joint bound, after paying both centers. Fixed noncentral \((h,j)\) fixes four actual roots up to \(L^2\) choices, leaving a signed four-root coefficient at most \(T_4\). The joint normalized atom bound and its translated-pair bound are therefore \(Ln^2/T\). Where either \(|c|\) is below \(n^{-\eta}\) charge \(n^{-\eta}\); where both are large charge \(Ln^2 T^{-1} n^{2\eta} C_{\rm large}^2\), by Cauchy on each copy of the common spectral set. The same holds for a preset extra row weight \(|w_E|\le1\), using absolute pair weights dominated by the actual joint stock. This variant does not take a square root of two separate mode bounds.
+
+On a dominant dyad, the common exponent window for these literal-chord variants and the compact alternative is
+\[
+ 8a+1-\tfrac32\beta<\gamma<(\beta-3-2a)/3,
+ \quad\text{i.e.}\quad
+ 26a<\tfrac{11}{2}\beta-6.
+\]
+For \(\beta=5+\delta\) this reads \(a<(43+11\delta)/52\), reaching beyond \(\beta/6\) when \(\delta>1/7\). The result is still a dichotomy and does not suppress the original conservation mode.
