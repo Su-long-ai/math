@@ -69,3 +69,19 @@ For a fixed genuine first step \(u\to v'\) at prime \(p\), any second step contr
                       \le L\,Kz^2/m\ \le L K_0/m .
 \]
 As above \(K_0/m\ll n^{-c}\) for *every* \(\delta>0\). This cancellation of \(g\) uses the same pre-frequency real-ledger split on both sides; it would be invalid to assume unbiased maximizing modes or to count fictitious intermediate residues. The single-prime degree bound and all margin, role, balanced-completion and signed-trace estimates proved above now apply verbatim. Thus at every fixed power excess there is a positive signed rainbow circulation with \(\ell\) distinct absolute integer lags, \(\ell\) distinct absolute core scores, proper original five-factor octets and private tickets, at **only the first or the first two active digits** on an original \(P/L\) bank. The choice of active depth is common, not separately prescribed in advance. For \(0<\delta\le1/3\) this does not force *only* the first digit; nor does it force full pairwise disjointness of all core endpoints or a common level \(C\). This is a lower on necessary structure, not a proof of the unrestricted eighth moment.
+
+## On the same winner vector all core raw endpoints can be kept disjoint, even at small excess
+
+In the strengthened conclusion just proved, **all \(6\ell\) physical roots can in fact be required pairwise distinct at every fixed \(\delta>0\)**. The old coarse \(O(nm)\) bound for raw-root column leverage is unnecessary once the genuine mode distribution above is available.
+
+Write \(\Pi_x\) for the diagonal projection to all core chord occurrences through one given actual raw root \(x\) (at most \(2n\)). Put \(\bar J=\sum_p {\mathbb E}_{E_p}J_p\). If \(\phi_p(b)=|E_p|^{-1}\sum_{a\in E_p}e(ab/p^2)\), then \(\sum_b|\phi_p(b)|^2=1/\gamma_p\). At one genuine source \(v'\), at most \(2g\) exact lags can have any one prescribed active residue, and each determines the other score, with at most \(L\) physical lifts. Thus \(\sum_u|({\mathbb E}J_p)_{u,v'}|^2\le Lg/\gamma_p\le LK v^2\), where \(v\) on the right denotes the response size. Because any nonzero marked pair occurs on at most \(L\) true primes, Cauchy and the preceding column bound show
+\[
+   \|\bar J\Pi_x\|_{op}^2\le\|\bar J\Pi_x\|_{HS}^2
+       \le L n P K v^2,\qquad
+   L n P K v^2/B^2\le L n m^2/T\ll n^{-c}.
+\]
+For the independent rectangular fluctuations \(Y_p=(J_p-{\mathbb E}J_p)\Pi_x\), both variance parameters \(\|\sum_p{\mathbb E}Y_p^*Y_p\|\) and \(\|\sum_p{\mathbb E}Y_pY_p^*\|\) are bounded by the preceding unprojected \(LmKv^2\) operator estimate (subtracting the squared mean is PSD-safe; insert the contraction on the appropriate side). Also \(\|Y_p\|\le 2Ld=o(B)\) by a power. Rectangular matrix Bernstein and a union bound over all actual roots yield with exponentially high probability
+\[
+                     \max_x\|J\Pi_x\|_{op}\le n^{-c'}B.
+\]
+This event involves just the selected modes and can be imposed simultaneously with the prime-role success. Freeze such a vector. The raw root-colouring proof in the [long-circuit checkpoint](original-long-first-active-native-circulations.md) uses the true matrices \(T_x=J\Pi_xJ\), so one substitutes \(\max_x\|T_x\|\le n^{-2c'}B^2\) for its old coarse \(Lmn\) estimate: \(\sum_xT_x=2J^2\), predictable variation is bounded by \((\max_x\|T_x\|)\,2J^2\), and the same relative-error, large-fixed-length and expectation arguments follow. One may additionally retain absolute-score separation by treating each exact absolute score as one extra vertex constituent; those group sizes are \(L\), and padding to fixed arity does not change the power margins. Absolute lag edge roles and the genuine balanced private ticket lift are unchanged. This asserts all raw roots are disjoint, including across nonadjacent core chords; it still permits varying \(C\) between the physical edges and still need not be only one active digit.
