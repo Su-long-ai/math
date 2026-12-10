@@ -1,0 +1,33 @@
+# Raw affine slices of an arbitrary cubic eighth moment, and adaptive projective-gap forecasts
+
+**Unrestricted \(T_8\ll M^\epsilon n^5\) remains open.** This is an upper directly on the undilated scalar moment, without a dominant-band, compactness, or prime hypothesis. Let \(A\subset[-M,M]\cap\mathbb Z\), \(|A|=n\), \(f\) any fixed integer cubic, \(F=\sum_{x\in A}e(f(x)\theta)\), \(T=\int|F|^8\), \(L=M^{o(1)}\). For any real \(\lambda\ne0\), including negative or very large slopes,
+\[
+    T \le L n^4 |A-\lambda A| . \tag{1}
+\]
+In particular for a true raw alphabet with \(|A-A|\) **or** \(|A+A|\le Kn\), the original eighth moment is at most \(LKn^5\), at every amplitude. This need not confine \(A\) to any short ordinary interval. For example, subsets of fixed positive relative density in a fixed-rank raw GAP need not have small diameter but have \(|A-A|\ll_r n\). This is a statement about raw inputs, not a small-doubling container of cubic outputs.
+
+**Stronger vector inequality.** Write \(B_h=\sum_{x-\lambda y=h}w_{x,y} e((f(x)-f(y))\theta)\) with arbitrary complex weights satisfying \(|w_{x,y}|\le1\). Then
+\[
+       \sum_h\int |F|^4 |B_h|^2\le Ln^4. \tag{2}
+\]
+Over any \(J\) actual projection labels, the original eighth count with the two tested chords restricted to those labels and the four other roots unrestricted is \(\le LJn^4\), by Cauchy. For the full alphabet, \(\sum B_h=|F|^2\) at unit weights, giving (1). Quadratic and multiplicative projections are distinguished below.
+
+**Accounting.** Pass by the fixed integer-affine change to the depressed cubic \(g(u)=u^3+\kappa u\) on the actual affine raw lattice (the score rescaling only rescales the integer equality and Haar). A raw affine label changes by scaling/translation, with its equality preserved. In the expansion of (2) the other four roots have signed score \(s\), of mass \(r_4(s)\); \(\sum_s r_4(s)=n^4\) and \(\sup_s r_4(s)\le T_4\le Ln^2\). The last inequality follows from the fixed-nonzero-difference divisor bound and \(r_0\le3n\). For the two equal-label chords write \(j=x-x'\), \(k=y-y'\), \(X=x+x'\), \(Y=y+y'\), giving \(j=\lambda k\). The tested residual is \(s=g(x)-g(y)-g(x')+g(y')\); signs of the opposite residual do not affect counts. The \(s=0\) tuples number at most \(T_4\) before the label constraint and thus cost \(Ln^4\). When \(j=0\) or \(k=0\), both are zero and \(s=0\). Any nontrivial equality thus forces \(\lambda=a/b\) in lowest terms with nonzero signed \(a,b\) of size \(O_f(M)\), and \(j=a t,\ k=b t\). The exact identity is
+\[
+       4s=t[(a^3-b^3)t^2+4\kappa(a-b)+3(aX^2-bY^2)] .
+\]
+For \(s\ne0\) and fixed \(\lambda\), the signed \(t\) divides \(4s\). When \(aX^2-bY^2\ne0\) its value is now fixed. This binary quadratic norm has at most \(L\) actual polynomial-height representations, uniformly in all the coefficients: multiply by \(a\), clear the square part of \(ab\), count divisors if split and otherwise principal ideals dividing the fixed nonzero norm and the logarithmically many admissible unit powers as in the [quadratic norm proof](original-cubic-intensity-prime-square-bessel.md). Thus all regular same-label tuples on a nonzero fixed residual cost \(L\), not \(L\) per shift \(h\).
+
+The zero-norm cases can be discharged globally even **across all slopes at once**, since they imply \(jX^2=kY^2\). At \(jX^2\ne0\), fixing the first true pair \((x,x')\) leaves at most \(L\) choices for the divisor \(k\) and its genuine midpoint \(Y\). If \(j,k\ne0\) and \(X=0\), then \(Y=0\); these two reflected pairs have altogether at most \(n^2\) choices. Summing their opposite completions at price \(Ln^2\) gives at most \(Ln^4\). The proof applies to complex weights by positive majorization at expansion. This proves (2).
+
+**After the entire opposite quartet is seen.** Predict any menu of \(J\) nonzero real ratios for the right raw gaps \(j/k\); this prediction may use the full ordered left four roots and change with each such quartet. On nonzero gaps and nonzero \(s\), the regular cost is \(L\) per such prediction per quartet, and the global exception just proved is unchanged even by adversarial predictions. Thus the total kept records are
+\[
+                         \le Ln^4(1+J).
+\]
+The \(s=0\) component, if included, is at most \(Ln^4\) by the scalar fourth-moment bound. Individual zero-gap equalities are not covered by an undefined ratio; their unrestricted contribution to all octets is \(O(nT_6)\le Ln^2\sqrt T\), negligible in any fixed excess. Hence an alleged \(T\ge n^{5+\delta}\) cannot be explained by \(n^{1+\delta-\epsilon}\) such adaptive directions per original opposite quartet in the polynomial critical shell. A true raw-gap ratio is not a finite-field direction.
+
+**Robust variant.** The projections need not exhaust every pair. If a union of systems \((\lambda_i,H_i)\) covers all but \(B\) true ordered pairs, assign every covered pair to one system. Apply (2) with its assigned mask and Minkowski; the uncovered pair polynomial is pointwise at most \(B\), so its contribution to \(\||F|^2\sum B_h\|_2\) is \(\le LB n\). Thus
+\[
+      T^{1/2}\le L\big(n^2\sum_i\sqrt{|H_i|} + nB\big).
+\]
+For instance \(O(1)\) real projections with \(O(n)\) labels each and \(O(n^{3/2})\) missed true ordered chords suffice for the full desired \(Ln^5\) bound on that input. Conversely, the current general argument does not produce such a cover.
