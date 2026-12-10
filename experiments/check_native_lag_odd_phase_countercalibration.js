@@ -78,6 +78,10 @@ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
   const [H,I]=labels(chart(E),chart(F)),[Ht,It]=labels(tr(chart(E)),tr(chart(F)));
   assert.equal(H,Ht);assert.equal(It,mod(-I));
   assert.equal(chi(I),-chi(It));
+  const [j0,r0,k0,s0]=[m(E[0]-E[1]),m(E[2]-E[3]),m(F[0]-F[1]),m(F[2]-F[3])];
+  const ar=mod(j0*pow(r0,p-2)),br=mod(k0*pow(s0,p-2));
+  const unaryA=mod(2*(j0-r0)*r0), unaryB=mod(k0*mod(s0*s0)*(k0-s0));
+  assert.equal(chi(I),chi(unaryA)*chi(unaryB)*chi(mod(ar*br-1)));
   const freq=(A,B)=>[g(A),score(A,2),g(B),score(B,2),g(A)-g(B)].map(x=>x<0n?-x:x).map(String).sort();
   assert.deepEqual(freq(E,F),freq(G,K));
   multiplicative.set(H,(multiplicative.get(H)||0)+chi(I)+chi(It));
@@ -184,4 +188,27 @@ console.log('PASS genuine ordinary-band above-self and exact cancellation of eve
   }
   assert(evenOrders.every(x=>x===53));
   console.log('PASS exact independence of all infinity two-source coefficient forms and the actual prime even-order gate');
+}
+
+{
+  // Independent all-character finite check of the exact Paley decomposition.
+  for(const p1 of [13,17,23]){
+    let logs;
+    for(let g=2;g<p1;g++){
+      const L=new Map(); let x=1;
+      for(let e=0;e<p1-1;e++,x=x*g%p1)L.set(x,e);
+      if(L.size===p1-1){logs=L;break;}
+    }
+    assert(logs);
+    for(let chiIndex=1;chiIndex<p1-1;chiIndex++)for(let rhoIndex=0;rhoIndex<p1-1;rhoIndex++){
+      let re=0,im=0;
+      for(let y=2;y<p1;y++){
+        const phase=2*Math.PI*(chiIndex*logs.get(y-1)+rhoIndex*logs.get(y))/(p1-1);
+        re+=Math.cos(phase);im+=Math.sin(phase);
+      }
+      const exact=(rhoIndex===0||(chiIndex+rhoIndex)%(p1-1)===0)?1:p1;
+      assert(Math.abs(re*re+im*im-exact)<1e-8);
+    }
+  }
+  console.log('PASS canonical I unary factorization on true octets and all Jacobi moduli in three finite fields');
 }
