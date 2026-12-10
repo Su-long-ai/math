@@ -2425,7 +2425,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const f = x => x*x*x;
   const fB = x => BigInt(x)**3n;
   let bankChecks=0, realOctets=0, isolatedOctets=0, centeredHaarCases=0, foldedBandChecks=0, signVetoes=0;
-  const actual=[];let shared16=0, rated16=0;
+  const actual=[];let shared16=0, rated16=0, mixed16=0;
   const modB=(a,p)=>(a%p+p)%p;
   function inv(a,p){let u=modB(a,p),v=p,b=1n,c=0n;while(v){const q=u/v;[u,v]=[v,u-q*v];[b,c]=[c,b-q*c];}assert(u===1n);return modB(b,p);}
   function nearUnit(p,d){const N=p*p;let k=(N+d/2n)/d;if(k%p===0n)k+=(N>=k*d?1n:-1n);assert(k>0n&&k%p!==0n&&((k*d<N)?N-k*d:k*d-N)<=d);return k;}
@@ -2509,7 +2509,18 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
         }
         return Math.hypot(u,v);
       };
-      const s={measure:x=>Math.max(c(a,x),c(b,x))/(Math.sqrt(p)*D),K};phaseStats.set(p,s);return s;
+      function mixed(x,k){
+        let pr=0,pi=0,rr=0,ri=0,br=0,bi=0;
+        for(const r of rows)for(const [u,g,w] of r)for(const [v,h,ww] of r){
+          const s0=(u-v)/p, b0=2*Math.PI*k*s0/(p*p), z0=w*ww*Math.cos(2*Math.PI*(u-v)*z),
+            A=b0+2*Math.PI*(x*(g*h%p)%p)/p,B=b0+2*Math.PI*(x*(g*invs[h]%p)%p)/p;
+          pr+=z0*Math.cos(A);pi+=z0*Math.sin(A);
+          rr+=z0*Math.cos(B);ri+=z0*Math.sin(B);
+          br+=z0*Math.cos(b0);bi+=z0*Math.sin(b0);
+        }
+        return Math.max(Math.hypot(pr+br/(p-1),pi+bi/(p-1)),Math.hypot(rr+br/(p-1),ri+bi/(p-1)))/(Math.sqrt(p)*D);
+      }
+      const s={measure:x=>Math.max(c(a,x),c(b,x))/(Math.sqrt(p)*D),mixed,K};phaseStats.set(p,s);return s;
     }
     function balanced(w,Den,S){
       const p=w.p,H=p*p/Number(S),lo=Math.ceil(H*(1/Den-.002)),hi=Math.floor(H*(1/Den+.002)),
@@ -2544,6 +2555,9 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
         const e=Number(s)*(A.k0/Number(p*p)-B.k0/Number(q*q));
         assert(A.score<.75&&B.score<.75&&e>.05&&e<.14);
         rated16++;
+        const x=Number(modB(BigInt(A.k0)*inv(m3,p),p)),y=Number(modB(BigInt(B.k0)*inv(m3,q),q));
+        assert(stats(U.p).mixed(x,A.k0)<.75&&stats(V.p).mixed(y,B.k0)<.75);
+        mixed16++;
       }
     }
     assert(witnessByP.size>=4, 'N='+N+' isolated primes='+witnessByP.size+' proper count so far='+realOctets);
@@ -2589,8 +2603,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     foldedBandChecks+=good;
     actual.push(first.map(w=>w.p).join(','));
   }
-  assert(bankChecks>=50&&realOctets>=30&&isolatedOctets>=20&&centeredHaarCases===3&&shared16>0&&rated16>0);
-  console.log('PASS four reciprocal square inert bank obstruction: '+bankChecks+' true full-alphabet p² injections, '+realOctets+' proper shallow same-level octets, '+isolatedOctets+' full-palette isolated, '+centeredHaarCases+' exact distinct-prime Haar convolutions, '+foldedBandChecks+' actual same-circle high points, '+shared16+' shared-quotient private 16-root nonprincipal phase pairs, '+rated16+' with compatible short-menu flat gap phase; banks '+actual.join(' | '));
+  assert(bankChecks>=50&&realOctets>=30&&isolatedOctets>=20&&centeredHaarCases===3&&shared16>0&&rated16>0&&mixed16===rated16);
+  console.log('PASS four reciprocal square inert bank obstruction: '+bankChecks+' true full-alphabet p² injections, '+realOctets+' proper shallow same-level octets, '+isolatedOctets+' full-palette isolated, '+centeredHaarCases+' exact distinct-prime Haar convolutions, '+foldedBandChecks+' actual same-circle high points, '+shared16+' shared-quotient private 16-root nonprincipal phase pairs, '+rated16+' with compatible short-menu flat gap phase and '+mixed16+' direct mixed-phase checks; banks '+actual.join(' | '));
 }
 
 
