@@ -126,6 +126,57 @@ the analogous scale comparison. This is an **upper**; there is
 no lower calibrated genuinely oscillating \(jk\) or \(j/k\)
 mode asserted here.
 
+
+### Whole-quartet source and target gauges on the same old bins
+
+In fact (3) permits arbitrary *source-only* and *target-only* weights
+on the two genuine four-root rows \(E=(U,R)\), \(F=(V,S)\), bounded
+in magnitude by their stated chord-amplitude products. The forecasts
+may depend on the full relevant row, including its own four roots,
+but not on the opposing row. This does not follow from factoring
+each of the four chord weights; instead work in the true
+\((C,u)\) bins with \(u=U\bmod p=V\bmod p\).
+Keep \(R\ne0\) as an exact score (and \(S\ne0\) on the other
+shore); the usual physical masks may then be included in the
+unary weights. Omitting the zero-score chord costs \(O(Ln^4)\)
+on the typical native \(p\) as in the repeated-slot estimate.
+
+Let \(m_{C,u,j}\) be the actual number of source rows in this bin
+with upper raw gap residue \(j\), and \(N_{u,j}\) the upper binary
+raw-gap/score residue count from §1. Each choice of a true upper
+pair fixes the exact lower score \(R=U-C\), with at most \(L\)
+true pairs, so \(m_{C,u,j}\le L N_{u,j}\). Moreover
+\(\sum_C m_{C,u,j}\le n^2 N_{u,j}\), since all possible true
+opposite partial rows total at most \(n^2\) per actual upper chord.
+Consequently
+\[
+\sum_{C,u,j}m_{C,u,j}^2
+\le L n^2\sum_{u,j}N_{u,j}^2\ll L n^4.
+\]
+The same holds on the other shore. Inside each bin the additive
+matrix \(e_p(ajk)\) or \(e_p(aj/k)\) acts on the two vectors of
+gauge-weighted \(j,k\) fibres with norm at most \(\sqrt p\).
+Cauchy over \((C,u)\) proves (3), without imposing raw-injectivity
+pruning or factorization inside a four-root row. For the full
+circle coefficient \(c_t\), the integrand \(e(\alpha t)\)
+factors into source phase \(e(\alpha U)\) and target phase
+\(e(-\alpha V)\), as does a first effective digit phase at depth
+one. These are covered by the arbitrary unary gauges.
+A general pairwise fifth dyad mask still need not have small
+Fourier--Stieltjes norm.
+
+This upper even covers source gauges chosen after a mode is selected.
+Nevertheless a genuine-source-only square-root calibration does not
+surpass it. On a true level-size \(U_0\) layer of moment \(T_0\),
+a raw-alias-pruned bin has bounded mass per \(j\) fibre and the
+above upper improves to \(L\sqrt p\,T_0/U_0\). If its per-prime
+mass is \(T_0/p\) with degree \(R\asymp U_0/p\), independent target
+signs and a source gauge produce only the unconditional benchmark
+\(T_0/\sqrt{p U_0}\) by Khintchine. The ratio of these two
+benchmarks is \(\sqrt{U_0}/p\le L n/p\), since a true exact
+four-root level has at most \(Ln^2\) rows. No inference of a
+contradiction on a superlinear bank follows from RMS alone.
+
 ## 3. A one-chord endpoint marker with a fifth-mask alternative
 
 Use instead \(e_p(a x y)\) on the two endpoints of one actual
