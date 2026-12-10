@@ -88,7 +88,7 @@ Let $U$ be the repeated leading direction of the parabola. It is rational becaus
                  \sum_i U_i^3=0,\qquad
                  \sum_i U_i^2 D_i=U_1^2-U_2^2=0 .
 \]
-If $U_1=-U_2$ (including both zero), then $U_3=-U_4$ and the entire homogeneous cubic vanishes on the plane, contrary to its having exact degree three. Otherwise $U_1=U_2=a\ne0$. The classical Euler theorem on the impossibility of a nonconstant three-term arithmetic progression of rational cubes gives $U_3=U_4=-a$ from $U_3^3+U_4^3=-2a^3$. See the [published exposition, p. 32 of the scan](https://math.berkeley.edu/~avizeff/Fermat/Hellegouarch-Schneps.pdf#page=23), which places this fact in Euler's rational-cube treatment.
+If $U_1=-U_2$ (including both zero), then $U_3=-U_4$ and the entire homogeneous cubic vanishes on the plane, contrary to its having exact degree three. Otherwise $U_1=U_2=a\ne0$. The classical Euler theorem on the impossibility of a nonconstant three-term arithmetic progression of rational cubes gives $U_3=U_4=-a$ from $U_3^3+U_4^3=-2a^3$. See [Euler, Elements of Algebra, Part II §247](https://www.hlevkin.com/hlevkin/90MathPhysBioBooks/Math/Euler/ElementsOfAlgebra_LeonhardEuler_Edition2015.pdf#page=403), and clear denominators to pass from integers to rationals.
 
 Thus, in physical coordinates, the plane is exactly
 \[
