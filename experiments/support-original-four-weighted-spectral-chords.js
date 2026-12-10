@@ -3416,7 +3416,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const mapAdd=(M,k,v=1)=>M.set(k,(M.get(k)||0)+v);
   const M=60, alphabet=new Set();
   for(let a=9;a<=40;a++)for(const d of [-8,-7,-4,-1,1,4,7,8])alphabet.add(a+d);
-  let cyclic=0,over=0,privateStrict=0,residueReceipts=0;
+  let cyclic=0,over=0,privateStrict=0,residueReceipts=0,pellReceipts=0,oppositeSignNorms=0;
   for(const kap of [0,1,-7,13]){
     const f0=x=>x**3+kap*x;
     for(let a=9;a<=40;a++){
@@ -3437,6 +3437,17 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
           if(m[i]>own[i])privateStrict++;
         }
         const Q=m.reduce((q,x)=>q*BigInt(x),1n);
+        const D=t.map(x=>sf(x,1));
+        const u1=BigInt(Math.floor(Math.sqrt(t[0]/D[0]))),u2=BigInt(Math.floor(Math.sqrt(t[1]/D[1])));
+        assert.equal(BigInt(D[0])*u1*u1,BigInt(t[0]));
+        assert.equal(BigInt(D[1])*u2*u2,BigInt(t[1]));
+        const pX=BigInt(D[0])*u1, disc=BigInt(D[0])*BigInt(D[1]);
+        assert.equal(pX*pX-disc*u2*u2,BigInt(D[0])*BigInt(d[0]));
+        assert.equal(pX*pX/BigInt(D[0])-BigInt(f0(piv[0])),BigInt(S));
+        assert.equal(d[0]%Math.abs(D[0]/m[0])+0,0);
+        assert.equal(d[1]%Math.abs(D[1]/m[1])+0,0);
+        if(disc<0n)oppositeSignNorms++;
+        pellReceipts++;
         cyclic++;
         if(Q>2n*BigInt(M)){
           over++;
@@ -3519,7 +3530,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       assert.equal([...diff.values()].reduce((v,x)=>v+x*x,0),[...shiftC.values()].reduce((v,x)=>v+x*x,0));
     }
   }
-  assert(cyclic>2000&&over>1000&&privateStrict>100&&residueReceipts>3000);
+  assert(cyclic>2000&&over>1000&&privateStrict>100&&residueReceipts>3000&&pellReceipts===cyclic&&oppositeSignNorms>500);
   assert(gramHits>1000&&paired>100&&diagNonSame>0&&sameAlias>0&&scaledEdgeHits>500);
-  console.log('PASS actual three-native-lag packets and split-head Gram: '+cyclic+' proper cubic triangles, '+over+' overheight products, '+privateStrict+' strict privacy comparisons, '+residueReceipts+' CRT raw receipts, '+scaledEdgeHits+' actual octave menu hits, '+gramHits+' real Gram terms ('+diagNonSame+' distinct-target output diagonals, '+sameAlias+' raw target-score aliases)');
+  console.log('PASS actual three-native-lag packets and split-head Gram: '+cyclic+' proper cubic triangles, '+over+' overheight products, '+privateStrict+' strict privacy comparisons, '+residueReceipts+' CRT raw receipts, '+pellReceipts+' exact Pell receipts ('+oppositeSignNorms+' opposite signed kernels), '+scaledEdgeHits+' actual octave menu hits, '+gramHits+' real Gram terms ('+diagNonSame+' distinct-target output diagonals, '+sameAlias+' raw target-score aliases)');
 }
