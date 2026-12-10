@@ -51,6 +51,26 @@ For comparison, the [Hughes–Wooley Theorem 3.4](https://www.math.purdue.edu/~t
 
 ## 3. Actual complete finite checks, not an asymptotic counterexample
 
-[GitHub Actions 48596864604](https://github.com/Su-long-ai/math/actions/runs/48596864604), job 149331798538, ran the [exact regression](https://github.com/Su-long-ai/math/blob/fe4b3776ff059870d7f5a2dab53048ab63021f2f/experiments/support-critical-ap-sixth-common-product-sieve.py). It checked 330 prime-power root-ball cases and 16 finite full-band AP stocks: \(H=60,\ldots,166\), positive pure and perturbed cubics, prime and composite strides, with \((C_1,d)=1\). About \(6.8\cdot10^6\) original unordered triples are enumerated, grouping by **exact** integer score and reweighting permutations exactly. The complete-stock six-root figures also bound every \(n=\lfloor\sqrt{Hd}\rfloor\) induced subset of each finite stock. The worst complete-stock numerator relative to the prescribed \(n^{13/4-3\eta/4}\) budget is <0.284, and a greedy true physical \(n\)-subset reaches <0.046. A finite sample is not a uniform upper.
+[GitHub Actions 48596864604](https://github.com/Su-long-ai/math/actions/runs/48596864604), job 149331798538, ran the [exact regression](https://github.com/Su-long-ai/math/blob/fe4b3776ff059870d7f5a2dab53048ab63021f2f/experiments/support-critical-ap-sixth-common-product-sieve.py). It checked 330 prime-power root-ball cases and 16 finite full-band AP stocks: \(H=60,\ldots,166\), positive pure and perturbed cubics, prime and composite strides, with \((C_1,d)=1\). Exactly 6,194,920 original unordered triples are enumerated, grouping by **exact** integer score and reweighting permutations exactly. The complete-stock six-root figures also bound every \(n=\lfloor\sqrt{Hd}\rfloor\) induced subset of each finite stock. The worst complete-stock numerator relative to the prescribed \(n^{13/4-3\eta/4}\) budget is <0.284, and a greedy true physical \(n\)-subset reaches <0.046. A finite sample is not a uniform upper.
 
 There are genuine primitive failures of the receiver assumption. Pure \(F(z)=z^3\) at \(r=1,d=16\) has actual common score \(12045533843\) on \((1089,1249,2065)\) and \((241,337,2289)\). The actual sums differ by 1536; the product gcd is 8, all on the stride, so \(W(Q_0)=1\). For \(F(z)=z^3-7z\), actual roots \((618,2092,2796)\) and \((46,376,3148)\) share \(31249607514\) on \(r=2,d=22\), differ in raw sum by 1936 and have product gcd 16, again \(W=1\). These examples are not threshold counterexamples, but the needed genuinely shared modulus cannot be deduced from the exact factorization/congruence alone. The next discriminating step is to price or force an independent period on the original low-\(W\) stock, not to repeat the fixed-target-sum estimate.
+
+## 4. A separate full-defect receiver, and precisely where its sum loses
+
+For any fixed nonzero full defect \(v=(v_1,v_2,v_3)\), the six-root count is \(L n^2\), even with arbitrary true \(E\) and no scalar assumption. This follows directly from the three elementary coefficients and is uniform in polynomial-height \(v\). Define \(b_i\) by
+\[
+1+b_1Z+b_2Z^2+b_3Z^3
+   =\exp(-v_1Z+v_2Z^2/2-v_3Z^3/3)\pmod{Z^4}.
+\]
+They are integers whenever there is a genuine solution, by dividing the two elementary generating series in \(\mathbb Z[[Z]]\). Fix two actual left roots \(a,b\), write \(A=a+b,\ B=ab\), and let the last unknown left root be \(x\). The target monic root cubic is
+\[
+ (T-x)Q(T)-D,\quad
+ Q(T)=T^2-(A+b_1)T+(B+Ab_1+b_2),\quad D=Bb_1+Ab_2+b_3.
+\]
+If \(D\ne0\), an integer target \(y\) gives \(Q(y)\mid D\), and each signed divisor has at most two quadratic preimages. Then \(x=y-D/Q(y)\) and the target polynomial are fixed. If \(D=0\), it is a nonzero bilinear polynomial condition in \((a,b)\) because \(v\ne0\); at most \(O(n)\) actual pairs qualify, including its one possible vertical component. Each such pair and last root already fixes the target polynomial. This proves the claim. The argument, unlike the fixed-defect theorem of Brandes–Hughes, yields an \(n^2\) bound with no replacement of the alphabet by \(H\).
+
+It does **not** yield an unconditional gain by summing the whole scalar plane. For instance in the normalized \(f(z)=z^3\), raw offset 1 and \((d,3)=1\) case, all permitted defect labels are
+\[
+  (v_1,v_2,v_3)=(d k,-k+d j,-3j),\quad |k|\ll H/d,\quad |j|\ll H^2/d.
+\]
+This already costs \(L n^2 H^3/d^2\) at the encloser size, worse than \(L n^3 H/d\) in the critical unresolved range. One can eliminate \(j\) from the necessary divisor condition without a target first-sum forecast: with \(k,a,b\) fixed, both \(Q(y)\) and \(D\) are affine in \(j\), and \(Q(y)\mid Q_jD-D_jQ(y)\), where subscripts mean the \(j\) coefficient. The right side is independent of \(j\), but it still depends on the genuine choices \((a,b,y,k)\). Controlling how often its divisors land in the necessary \(j\)-progression would be an actual cross-label improvement; its divisor bound alone merely recovers the cost \(L n^3(1+H/d)\).
