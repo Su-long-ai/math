@@ -56,3 +56,24 @@ for(let s=H**6;s<=2*H**6;s++){
 }
 assert(witness&&witness.l2>=mods.length*H*H,'no cube-free critical-span test witness');
 console.log(JSON.stringify({cubeFreeCriticalSpan:witness,span:Qg.at(-1),H}));
+// Direct Fourier-vs-CRT check at actual shifted coefficient numerators.
+const cprod=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const conj=a=>[a[0],-a[1]];
+const root=t=>[Math.cos(2*Math.PI*t),Math.sin(2*Math.PI*t)];
+const unit=e=>e<0?[0,0]:root(e/3);
+function gauss(ch,v,t){
+  let z=[0,0];
+  for(let x=0;x<v;x++){const w=cprod(unit(ch(x)),root(t*x/v));z=[z[0]+w[0],z[1]+w[1]];}
+  return z;
+}
+for(const [p,q,d,t] of [[31,37,1087,11],[19,43,3203,17],[37,43,1087,2]]){
+  const m=p*q, cp=charBank([p],[1]), cq=charBank([q],[1]);
+  const cm=charBank([p,q],[1,-1]), dl=d*t-Math.round(d*t/m)*m;
+  assert(cp(d)>=0&&cq(d)>=0&&cm(t)>=0&&cm(dl)>=0,'bad exact D/t local fixture');
+  const actual=gauss(cm,m,-t);
+  const factors=[gauss(cp,p,1),conj(gauss(cq,q,1)),unit(cp(q)),conj(unit(cq(p))),
+    conj(unit(cp(dl))),unit(cq(dl)),unit(cp(d)),conj(unit(cq(d)))];
+  const expect=factors.reduce(cprod,[1,0]);
+  assert(Math.hypot(actual[0]-expect[0],actual[1]-expect[1])<1e-9,'CRT arc phase mismatch');
+}
+console.log(JSON.stringify({literalCRTGaussArcs:3}));
