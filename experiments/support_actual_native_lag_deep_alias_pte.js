@@ -90,3 +90,26 @@ if(typeof console!=='undefined')console.log(JSON.stringify(shapes));
  shapes.push(whole);
  if(typeof console!=='undefined')console.log(JSON.stringify(whole));
 }
+
+
+// Fully dense directed dyad: inverse cube representatives of scores 1..89 mod 359^2.
+{
+ const p=359n,n=89,p2=p*p,rr=Array(n+1).fill(0n);
+ for(let x=1n;x<p2;x++){const s=mod(f(x),p2);if(s>=1n&&s<=BigInt(n)){fail(rr[Number(s)]===0n);rr[Number(s)]=x;}}
+ fail(rr.slice(1).every(x=>x!==0n));
+ const signedResidues=new Set(rr.slice(1).flatMap(x=>[mod(f(x),p),mod(-f(x),p)]));
+ fail(signedResidues.size===2*n&&!signedResidues.has(0n));
+ const coarse=new Map();
+ for(let i=1;i<=n;i++)for(let j=1;j<=n;j++)if(i!==j){
+   const u=f(rr[i])-f(rr[j]),r=mod(u,p),s=mod(u,p2);
+   if(coarse.has(r))fail(coarse.get(r)===s);else coarse.set(r,s);
+ }
+ const ii=[47,49,11,13,57,58,9,10],w=ii.map(i=>rr[i]),F=w.map(f),v=[F[0]-F[1],F[2]-F[3],F[4]-F[5],F[6]-F[7]];
+ const t=v[0]-v[1],C=v[0]-v[2];
+ fail(t===v[2]-v[3]&&C===v[1]-v[3]&&C%p!==0n&&valuation(t,p)===2);
+ const sig=[1n,-1n,-1n,1n,-1n,1n,1n,-1n];
+ for(let mask=1;mask<255;mask++)fail(F.reduce((s,x,i)=>s+((mask>>i)&1?sig[i]*x:0n),0n)!==0n);
+ const dense={p:String(p),n,m:n*(n-1),t:String(t),C:String(C),raw:w.map(String),depth:valuation(t,p)};
+ shapes.push(dense);
+ if(typeof console!=='undefined')console.log(JSON.stringify(dense));
+}
