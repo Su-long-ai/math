@@ -16,3 +16,11 @@ jobs:
       - run: node experiments/support-rank-two-critical-window-real-cubic-search.mjs
         env:
           EXPAND_RANK2: '0'
+  complete-small:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-rank-two-critical-window-real-cubic-search.mjs
+        env:
+          RANK2_MODE: 'small'
