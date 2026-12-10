@@ -125,6 +125,56 @@ def four_active_parabola(N,K):
     print('FOUR ACTIVE CONSTANT TOTAL',dict(N=N,kappa=K,n=len(roots),M=max(roots),real_rows=len(rows),S=S,H=H,
           monic_recovery=len(rows),not_in_two_active_union=len(rows)),flush=True)
 
+
+def nonconstant_paired_parabola(N):
+    D=(19,-19,-143,143)
+    U=(1,12,-9,-10)
+    C=(20449,20449,-361,-361)
+    AA=sum(x*d*d for x,d in zip(U,D))
+    BB=sum(c*x*x for c,x in zip(C,U))
+    CC=2*sum(c*x*d for c,x,d in zip(C,U,D))
+    EE=sum(c*c*x for c,x in zip(C,U))
+    assert (AA,BB,CC)==(-383838,2899764,-8444436)
+    assert sum(x**3 for x in U)==sum(d**3 for d in D)==0
+    assert sum(x*x*d for x,d in zip(U,D))==0
+    assert sum(c*d*d for c,d in zip(C,D))==sum(c*c*d for c,d in zip(C,D))==0
+    L=BB*N*N
+    H=sum((L*c)**3 for c in C)
+    rows=[]
+    kept=[]
+    plane_labels=set()
+    a,b=D[0],D[2]
+    for t in range((-571*N+9)//10,-569*N//10+1):
+        w=BB*N*t
+        y=-(AA*t*t+CC*t*N+EE*N*N)
+        z=tuple(L*c+y*x+w*d for c,x,d in zip(C,U,D))
+        assert min(z)>0 and len(set(z))==4
+        assert sum(x**3 for x in z)==H
+        for dy,dw in [(0,0),(1,-3),(-2,5)]:
+            U0,W0=y+dy,w+dw
+            zz=tuple(L*c+U0*x+W0*d for c,x,d in zip(C,U,D))
+            assert sum(x**3 for x in zz)-H==3*U0*(AA*W0**2+L*BB*U0+L*CC*W0+L*L*EE)
+        P,Q=Fraction(z[0]+z[1],2),Fraction(z[2]+z[3],2)
+        J,K=Fraction(z[0]-z[1],2),Fraction(z[2]-z[3],2)
+        p,q=P-L*C[0],Q-L*C[2]
+        W=b*J-a*K
+        rho=-p/q
+        Y=rho*W/q
+        assert q>0 and 0<rho<=1
+        assert 3*p*q*W**2+(a*a*p+b*b*q)*(p**3+q**3)==0
+        assert 3*Y**2==rho*(b*b-a*a*rho)*(1-rho**3)
+        assert sum(z)==L*sum(C)+y*sum(U)
+        plane_labels.add((rho,Y))
+        rows.append(z)
+        if (4*H)%sum(z): kept.append(z)
+    assert len({sum(z) for z in rows})==len(rows)
+    assert len(plane_labels)==1
+    roots={x for row in kept for x in row}
+    assert len(roots)==4*len(kept) and len(kept)>len(rows)//2
+    print('NONCONSTANT PAIRED PARABOLA',dict(N=N,n=len(roots),M=max(roots),H=H,
+          real_rows=len(rows),distinct_S=len(rows),outside_every_old_constant_total_plane=len(kept),
+          actual_genus_two_label=tuple(map(str,next(iter(plane_labels))))),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -133,3 +183,6 @@ if __name__=='__main__':
     four_active_parabola(500,0)
     four_active_parabola(5000,-7)
     four_active_parabola(25000,13)
+    nonconstant_paired_parabola(500)
+    nonconstant_paired_parabola(5000)
+    nonconstant_paired_parabola(25000)
