@@ -13,6 +13,7 @@ on:
       - experiments/support_native_one_chord_quotient_core.js
       - experiments/support_native_multiplicative_chord_slices.js
       - experiments/support_original_native_DK_wide_private_family.js
+      - experiments/support_native_prime_image_eccentric_band.js
   workflow_dispatch:
 
 permissions:
@@ -40,3 +41,5 @@ jobs:
         run: node experiments/support_native_multiplicative_chord_slices.js
       - name: True depth-one D,K private family with live literal H-prime and I
         run: node experiments/support_original_native_DK_wide_private_family.js
+      - name: Eccentric actual prime image and shared-anchor intensity checks
+        run: node experiments/support_native_prime_image_eccentric_band.js
