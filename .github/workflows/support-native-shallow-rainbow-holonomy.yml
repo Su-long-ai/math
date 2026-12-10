@@ -18,6 +18,7 @@ on:
       - 'experiments/check_actual_three_five_residual.js'
       - 'notes/support-original-three-five-native-and-power-receivers.md'
       - 'notes/support-fixed-lag-shore-literal-live-upper.md'
+      - 'experiments/check_raw_projected_chord_hua.js'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
   contents: read
@@ -42,3 +43,5 @@ jobs:
       - run: node experiments/check_cross_prime_active_covariance.js
 
       - run: node experiments/check_actual_three_five_residual.js
+
+      - run: node experiments/check_raw_projected_chord_hua.js
