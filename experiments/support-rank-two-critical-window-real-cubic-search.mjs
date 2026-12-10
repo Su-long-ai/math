@@ -41,7 +41,7 @@ class Intervals{
 function exactDigits(group,b,c) {
   const bn=Number(b),cn=Number(c),I=inv(b,c),inN=Number(I),fast=cn<60000000;
   if(fast)return group.map(w=>{
-    const r=(inN*(Number(w.S)%cn))%cn;
+    const S=(Number(w.S)%cn+cn)%cn,r=(inN*S)%cn;
     return {r,y:(Number(w.S)-bn*r)/cn,x:w.x};
   });
   return group.map(w=>{
@@ -214,7 +214,7 @@ function tune(L,k,hExp,nExp,id){
   for(const C of candidates.values())for(const [r,A] of gg(C.g)){
     if(A.length<3)continue;
     total++;rawLifts+=A.length;
-    const z=maximize(A,C.b,C.c,C.g,r,U,V,Math.max(3,best-2));
+    const z=maximize(A,C.b,C.c,C.g,r,U,V,Math.max(1,Math.min(best+1,Math.max(3,best-2))));
     maxHor=Math.max(maxHor,z.hor);
     if(z.skipped){skipped++;continue;}
     z.family=C.family;
