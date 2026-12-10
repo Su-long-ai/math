@@ -1,0 +1,14 @@
+name: Original nested-positive four-ring regression
+on:
+  push:
+    branches:
+      - support/nested-positive-four-ring-audit
+    paths:
+      - 'experiments/support_nested_positive_four_ring.py'
+      - '.github/workflows/support-nested-positive-four-ring.yml'
+jobs:
+  physical-score-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_nested_positive_four_ring.py
