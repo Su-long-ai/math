@@ -35,3 +35,19 @@ In the [true prime–lag curve theorem](original-native-prime-lag-curve-menu-upp
         L J\big(P^{-1}+\mu\sqrt P+\sqrt\mu+(n+P^{2/3})/V^2\big).
 \]
 In particular on a selectable superlinear bank \(P=n^{1+\beta}\), \(0<\beta<\min(1/2,\delta)\), the whole original signed-first absolute spectrum fraction is power-small for \(J\le n^{(1+\delta)/2-\epsilon}\) at **every height and amplitude** under the earlier dominance hypotheses (\(V^4\gg n^{3+\delta}/L,\ \mu\ll L n^{-1-\delta}\)). On banks with \(\beta>1/2\) use the displayed bound, or the stronger radial bound at known top height. For the earlier lag-shell \(H_0\) with \(|H_0|\le L n^{3-\delta}\) and \(\mu s^2 |H_0|\asymp_L1\), (2) also pays a subpower union of rank-one progressions of comparable size at all amplitudes when \(\delta>3/7\), by \(2-2\delta/3<(3+\delta)/2\). What remains is to control a general unstructured shell or to prove that it actually falls in such progressions/curves; neither follows from (1).
+
+## A second comparison with the same genuine Fourier coefficients
+
+For a positive triangular Fejér window on the centered progression set \(S=\sum_{q\mid d} w_d |c_d|^2\) (including 0). Replacing \(1_\Omega\) on just one side of its positive convolution by \(|F|^2/V^2\) yields
+\[
+ \mu S\le V^{-2}\bigl(O(n)+\sum_{d\ne0}w_d r_d c_d\bigr).
+\]
+The nonzero term is bounded by \(L H^{1/3}\sqrt S\), by Cauchy on the **same** coefficients, \(r_d\le L\) off zero and (1). The original diagonal is not squared. The triangular-window majorant after a translation consequently improves (2) to
+\[
+     \mu\sum_{t\in U}|c_t|^2
+     \ll L\left[\frac n{V^2}+
+        \frac{H^{2/3}}{V^2}\min\{1,(\mu V^2)^{-1}\}\right].               \tag{4}
+\]
+On the typical scalar shell with \(|H_0|\le L n^{3-\delta}\), this pays a subpower family of comparable-size ordinary progressions on *every* amplitude already for \(\delta>1/3\), rather than \(3/7\): \(\max(V^2,\mu V^4)\gg T^{1/3}/L\) by \(\mu V^8\asymp_L T\), and \((n^{3-\delta})^{2/3}\ll T^{1/3}\) with a power margin precisely when \(\delta>1/3\). At other amplitudes compare the actual quantities, not this worst case.
+
+[Complete self-comparison, plus an adaptive original two-chord application](https://github.com/Su-long-ai/math/blob/4faa9e5ff18a60bbe00b2200bde7f653e9ac0495/notes/support-original-centered-stride-two-sided-feedback.md); [GitHub regression](https://github.com/Su-long-ai/math/actions/runs/48555734981). Checks cover 560 pure/nonpure progression windows, genuine negative pitches, translated APs and actual comb integrals, and 421,965 original eighth records for the dyad-window calculation. In the small-\(a\) proof of (1) the quoted quadratic theorem can also be verified directly: subtract the polynomial at one hit \(y_0\), obtaining \(3(y-y_0)(y+y_0+j)\). Split its progression stride between the two affine factors. Their integer quotients have product \(O(H/|a|)\), so one of the two has size \(O(\sqrt{H/|a|})\); each specifies at most one \(y\) per sign and divisor allocation, with the zero-product cases bounded.
