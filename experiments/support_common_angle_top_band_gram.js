@@ -21,7 +21,7 @@ for(const a of centers)for(const h of shifts){
  assert(val>=(1-epsilon)*n);
  peaks.push({a:String(a),h,amplitude:val/n,A});
 }
-const U=[6n*m**4n,-m**4n].map(x=>d*x),V=[3n*m**4n,4n*m**4n,5n*m**4n].map(x=>d*x),rows=[];
+const U=[6n*m**4n,-(m**4n)].map(x=>d*x),V=[3n*m**4n,4n*m**4n,5n*m**4n].map(x=>d*x),rows=[];
 for(let r=1n;r<=5n;r++){
  const H=[9n*r**4n,3n*m**3n*r-9n*r**4n,m**4n-9n*m*r**3n];
  assert.equal(sum(H.map(f)),m**12n);
