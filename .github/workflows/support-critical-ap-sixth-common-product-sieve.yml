@@ -1,0 +1,16 @@
+name: True AP cubic sextuples and common-product sieve
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-critical-ap-sixth-common-product-sieve.py'
+      - '.github/workflows/support-critical-ap-sixth-common-product-sieve.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support-critical-ap-sixth-common-product-sieve.py
