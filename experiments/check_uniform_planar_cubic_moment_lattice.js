@@ -150,6 +150,7 @@ function axis(A,a,d,x0,fB,fC) {
     lines.set(v[0],(lines.get(v[0])||0n)+n);count+=n;
   }
   assert(BigInt(lines.size)<=1n+16n*H/firstPitch);
+  if(d===1n)assert(lines.size>1);
   assert.equal(lines.get(0n),E8);
   for(const v of lines.values()) assert(v<=E8);
   let k=0n, sumAxis12=0n;
@@ -178,6 +179,7 @@ function axis(A,a,d,x0,fB,fC) {
   console.log(JSON.stringify({actualEightAxis:true,c1,c2,d,H,firstPitch,secondPitch,
     lines:lines.size,k,E6,E8,E12,E12full,ell3,actualScalar:count,c2Checked},(_,v)=>fmt(v)));
 }
+axis([-4,-3,-2,-1,0,1,2,3],1n,1n,1n,0n,0n);
 axis([-4,-3,-2,-1,0,1,2,3],1n,7n,1n,0n,0n);
 axis([-4,-3,-2,-1,0,1,2,3],1n,7n,0n,0n,-1n);
 axis([-4,-3,-2,-1,0,1,2,3],1n,7n,7n,0n,-1n);
