@@ -89,3 +89,64 @@ console.log(JSON.stringify({p,params:param.map(({a,b})=>[String(a),String(b)]),C
  origG:m(g(active[0])),tauG:m(g(other[0])),proper:count,selfAtMost:2*active.length,
  signedFourAndCLagLower:count*cdLower**4*ctLower}));
 console.log('PASS genuine ordinary-band above-self and exact cancellation of every additive-twisted odd literal I character');
+
+{
+  // Enumerate the complete one-prime affine-shift chart, including deformed
+  // cubics and primes which do not have a unique cube root for every score.
+  let edges=0, hZero=0, heights=[0,0,0,0];
+  for(const p0 of [17,23,31])for(const kap of [0,1,-3])for(const shift of [1,2,3]){
+    const md=a=>(a%p0+p0)%p0, ff=x=>md(x*x*x+kap*x);
+    const inv=a=>{
+      for(let j=1;j<p0;j++)if(md(a*j)===1)return j;
+      throw new Error('inverse of nonunit');
+    };
+    const standard=g=>g!==0 && (kap===0 || md(27*g*g+16*kap**3)!==0);
+    const lead=Array.from({length:p0},()=>[]);
+    for(let u=0;u<p0;u++)lead[ff(u)].push(u);
+    for(let G=1;G<p0;G++)for(let R=1;R<p0;R++){
+      if(!standard(G)||!standard(R)||G===R)continue;
+      const list=[];
+      for(let u=0;u<p0;u++){
+        const X=md(u-shift);
+        for(const v of lead[md(ff(u)-G)])for(const V of lead[md(ff(X)-R)]){
+          const j=md(u-v),r=md(X-V);
+          if(j&&r&&j!==r)list.push([u,v,X,V,j,r]);
+        }
+      }
+      const added=row=>[new Map(),new Map(),new Map(),new Map()];
+      const cols=list.map(added);
+      for(const [x,y,X,Y,j,r] of list){
+        const hm=new Map(), im=new Map(), am=new Map();
+        for(let i=0;i<list.length;i++){
+          const [u,v,U,V,k,s]=list[i];
+          const I=[G-R,j-r,k,s,k-s,j*k-r*s].reduce((w,a)=>md(w*md(a)),1);
+          im.set(I,(im.get(I)||0)+1);
+          cols[i][1].set(I,(cols[i][1].get(I)||0)+1);
+          const den=md((x+Y-u-V)*(x+y-u-v));
+          if(!den)continue;
+          const num=md((ff(x)+ff(Y)-ff(u)-ff(V))*(x-u)*((y-Y)-(v-V)));
+          const H=md(num*inv(den)); if(!H)hZero++;
+          const J=md(H+I);
+          hm.set(H,(hm.get(H)||0)+1);am.set(J,(am.get(J)||0)+1);
+          cols[i][0].set(H,(cols[i][0].get(H)||0)+1);
+          cols[i][2].set(J,(cols[i][2].get(J)||0)+1);
+          edges++;
+        }
+        assert([...hm.values()].every(x=>x<=45));
+        assert([...im.values()].every(x=>x<=36));
+        assert([...am.values()].every(x=>x<=54));
+        heights[0]=Math.max(heights[0],...hm.values());
+        heights[1]=Math.max(heights[1],...im.values());
+      }
+      for(const [hm,im,am] of cols){
+        assert([...hm.values()].every(x=>x<=45));
+        assert([...im.values()].every(x=>x<=18));
+        assert([...am.values()].every(x=>x<=45));
+        heights[2]=Math.max(heights[2],...hm.values());
+        heights[3]=Math.max(heights[3],...im.values());
+      }
+    }
+  }
+  assert(edges>10000&&hZero>0);
+  console.log('PASS affine-shift H-only/I-only and real mixed output; genuine geometric residues='+edges+', H=0='+hZero+', four observed maxima '+heights.join(','));
+}
