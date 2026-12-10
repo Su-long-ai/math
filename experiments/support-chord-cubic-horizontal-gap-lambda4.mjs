@@ -158,3 +158,56 @@ for(const k of [0,-7]){
   fourier(rootSmall,k,R(0));
   fourier(rootSmall,k,R(5,3));
 }
+
+
+// Independent finite conic forecast audit: all true proper four-root completions
+// at fixed score u and one designated exposed first raw root.
+function conics(kappa) {
+  const C=chords(rootLarge,kappa), groups=new Map();
+  let total=0,jZero=0;
+  for(const a of C)for(const b of C) {
+    const roots=[a.x,a.y,b.x,b.y];
+    if(new Set(roots).size!==4)continue;
+    const zz=[f(a.x,kappa),-f(a.y,kappa),f(b.x,kappa),-f(b.y,kappa)];
+    if(zz.some(v=>v===0))continue;
+    if(zz.some((v,i)=>zz.some((w,l)=>l>i&&v+w===0)))continue;
+    const u=a.d+b.d; if(!u)continue;
+    const J=a.j+b.j,R=a.j**3+b.j**3,K=a.j*a.j-a.j*b.j+b.j*b.j,Y=a.j-b.j;
+    assert(R===J*K && 4*K===J*J+3*Y*Y && K>0);
+    const A=J-a.x,z=[-a.y,b.x,-b.y],T=A**3-(u-a.x**3-kappa*J);
+    assert(T===3*(z[0]+z[1])*(z[0]+z[2])*(z[1]+z[2]) && T!==0);
+    if(!J){jZero++;assert((4*u)%a.j===0);}
+    add(groups,u+','+a.x,{a,b,u,J,R,K,Y});
+    total++;
+  }
+  let maxHit=0,nTests=0,alZero=0,nonzeroConstant=0,gcdRoot=0,gcdGeneral=0,remainingNorm=0,vert=0;
+  for(const L of groups.values()){
+    const z=L.find(r=>r.J!==0); if(!z)continue;
+    const other=L.find(r=>r.K!==z.K && r.J!==0)||z;
+    // All equations below really contain at least one actual old/right-head cell.
+    const C0=z.R*z.R,B0=z.K+z.J*(z.K*z.K+1),C1=other.J*(other.K+1),C2=2*z.K+z.J;
+    const K=[0,0,0,0,0];
+    for(const q of L){
+      if(q.R*q.R===C0){
+        assert(q.J!==0&&C0%q.J===0);K[0]++;nonzeroConstant++;
+      }
+      if(q.J===z.J){K[1]++;vert++;}
+      if(q.J*(q.K*q.K+1)+(q.K-B0)===0) {
+        assert((B0*B0+1)%(q.K*q.K+1)===0);K[2]++;alZero++;
+      }
+      if((q.K-z.K)*(q.J*(q.K+1)-C1)===0) {
+        if(q.K===z.K)gcdRoot++;else {assert(C1%(q.K+1)===0);gcdGeneral++;}
+        K[3]++;
+      }
+      if(q.J+2*q.K-C2===0) {
+        assert((2*q.J+2)**2+12*q.Y*q.Y===8*C2+4);K[4]++;remainingNorm++;
+      }
+    }
+    assert(K.every(r=>r>0));
+    maxHit=Math.max(maxHit,...K);nTests+=5;
+  }
+  assert(jZero&&alZero&&nonzeroConstant&&gcdRoot&&gcdGeneral&&remainingNorm&&vert);
+  console.log(JSON.stringify({conicForecast:{cubic:kappa?'x^3-7x':'x^3',properRawQuartets:total,actualScoreAndHeadCells:groups.size,conicChecks:nTests,maxHit,Jzero:jZero,nonzeroConstant,resultantHits:alZero,gcdRoot,gcdGeneral,remainingNorm,vertical:vert}}));
+}
+conics(0);
+conics(-7);
