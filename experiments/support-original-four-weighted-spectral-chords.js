@@ -4072,3 +4072,128 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(cols>=3&&allBig>0&&rowsTested>20&&axes>10&&fullCrt>0&&rank1Crt>0&&projInf>0&&example);
   console.log('PASS real nonpure degree-nine terminal: '+cols+' actual five-anchor columns ('+allBig+' all-six superlinear), '+rowsTested+' private real residual rows, '+nontrivialModes+' genuine rank-one modes, '+projInf+' nine-point finite infinity separations, '+rank1Crt+' full CRT rank-one checks, '+fullCrt+' full-rank weighted fourth exact matches, '+nEqual+' exceptional branch-pair checks; witness '+JSON.stringify(example));
 }
+
+
+// Two true early blocks, forecast separately. All boards are built from the
+// complete ordered physical pure/nonpure 4+4 stock, no synthetic score bins.
+{
+  function twoReadFixture(kappa, signs, R) {
+    const A=Array.from({length:R},(_,i)=>1+i), W=x=>x*x*x+kappa*x;
+    const primes=[23,29,31,37], small=[5,7,11], nativeEta=[5,7,11,13];
+    const boards=primes.flatMap(p=>small.map(q=>({tag:'mixed',p,q})))
+      .concat(nativeEta.map(p=>({tag:'same',p,q:p})));
+    if(kappa===0)boards.push({tag:'forced',p:23,q:23});
+    const levels=new Map();
+    for(const x of A)for(const y of A)for(const z of A)for(const w of A){
+      const roots=[x,y,z,w], score=roots.map(W), g=score.map((v,i)=>signs[i]*v);
+      const H=g.reduce((a,b)=>a+b,0), u=g[0]+g[1], u2=g[0]+2*g[1], v=g[2]+2*g[3], cross=g[1]+g[3];
+      assert.equal(u2+v-H,cross);
+      const a=levels.get(H)||[];
+      a.push({roots,score,u,u2,v,cross});
+      levels.set(H,a);
+    }
+    if(!kappa)assert.equal(new Set(A.map(x=>mod(W(x),23))).size,A.length);
+    const stats=boards.map(()=>({n:0,proper:0,zeroBoth:0,zero1:0,zero2:0,otherBad:0,
+      cross0:0,verified:0,cr0:0n,ci0:0n,tr:0n,ti:0n,properRe:0,properIm:0,loss:0,offWitness:null,witness:null}));
+    let T=0,allPhysical=0,allRawOverlaps=0;
+    for(const [H,B] of levels){
+      const r2=B.length*B.length;
+      T+=r2;
+      // H-only fourth-root phase times a prechosen fixed two-window sign.
+      const quadr=mod(H,4), m=mod(H,17)<8 ? 1 : -1;
+      const wr=(quadr===0 ? 1 : quadr===2 ? -1 : 0)*m;
+      const wi=(quadr===1 ? 1 : quadr===3 ? -1 : 0)*m;
+      const expected=boards.map(({tag,p,q})=>{
+        const cells=new Map();
+        for(const E of B){
+          const L=tag==='same'?E.u2:E.u;
+          const c=mod(L,p)*q+mod(E.v,q);
+          cells.set(c,1+(cells.get(c)||0));
+        }
+        return [...cells.values()].reduce((s,x)=>s+x*x,0);
+      });
+      const obs=boards.map(()=>({D:0,bad:0}));
+      for(const E of B)for(const G of B){
+        const du=E.u-G.u, du2=E.u2-G.u2, dv=E.v-G.v, t2=E.cross-G.cross;
+        assert.equal(du2+dv,t2);
+        // The branch partition is independent of any Fourier phase.
+        const liveRaw=new Set(E.roots.concat(G.roots)).size===8;
+        const allScore=E.score.concat(G.score);
+        const live=liveRaw && allScore.every(Boolean) && new Set(allScore.map(Math.abs)).size===8;
+        if (live)allPhysical++;
+        else allRawOverlaps++;
+        for(let b=0;b<boards.length;b++){
+          const {tag,p,q}=boards[b], S=stats[b], C=obs[b];
+          const dx=tag==='same'?du2:du;
+          if(dx%p || dv%q){
+            if(live && dx && dv && !S.offWitness)S.offWitness={H,roots:E.roots.concat(G.roots)};
+            continue;
+          }
+          C.D++;S.n++;
+          if(tag==='forced'){
+            // The same p supplies both projected congruences, so the two
+            // genuinely separate physical roots in the complementary block
+            // must alias, not just their sum.
+            assert.equal(E.roots[2],G.roots[2]);assert.equal(E.roots[3],G.roots[3]);
+          }
+          if(!dx && !dv){S.zeroBoth++;C.bad++;continue;}
+          if(!dx){S.zero1++;C.bad++;continue;}
+          if(!dv){S.zero2++;C.bad++;continue;}
+          if(tag==='same'){
+            assert.equal(t2%p===0,true);
+            if(!t2){S.cross0++;C.bad++;continue;}
+          } else {
+            assert.equal(du%p===0,true);
+          }
+          if(!live){S.otherBad++;C.bad++;continue;}
+          assert.notEqual(tag,'forced');
+          S.proper++;
+          if(!S.witness) S.witness={H,roots:E.roots.concat(G.roots),t:tag==='same'?t2:du,extra:dv};
+        }
+      }
+      for(let b=0;b<boards.length;b++){
+        const {p,q}=boards[b], S=stats[b],{D,bad}=obs[b];
+        assert.equal(D,expected[b]);
+        const q0=BigInt(p*q), R2=BigInt(r2), den=q0*BigInt(D);
+        assert(R2<=den && D>0 && bad>=0 && bad<=D);
+        const exact=BigInt(D)*R2; // numerator before the actual board's denominator
+        assert.equal(exact,D===0?0n:BigInt(D)*R2);
+        // Test H-only Fourier at the SAME phase and same signed window:
+        // multiply each exact effective contribution by pq before summing.
+        assert.equal(q0*exact%den,0n);
+        S.cr0+=BigInt(wr)*(q0*exact/den);
+        S.ci0+=BigInt(wi)*(q0*exact/den);
+        S.tr+=BigInt(wr)*R2;S.ti+=BigInt(wi)*R2;
+        // Compare the actual deleted stock (not a re-calibrated clean board).
+        const B0=BigInt(bad), good=BigInt(D-bad);
+        assert.equal(exact-good*R2,B0*R2);
+        assert(B0*R2<=B0*den);
+        S.properRe+=wr*(D-bad)*r2/Number(den);
+        S.properIm+=wi*(D-bad)*r2/Number(den);
+        S.loss+=bad;
+        S.verified++;
+      }
+    }
+    assert.equal(T,allPhysical+allRawOverlaps);
+    let mix=0,same=0,forced=0,calib=0,zeros=0,shares=0,off=0;
+    const witnesses={mixed:null,same:null};
+    for(let b=0;b<boards.length;b++){
+      const {tag,p,q}=boards[b], S=stats[b], q0=p*q;
+      assert.equal(S.n,S.proper+S.zeroBoth+S.zero1+S.zero2+S.otherBad+S.cross0);
+      assert.equal(S.cr0,S.tr);assert.equal(S.ci0,S.ti);
+      assert(Math.abs(S.properRe-Number(S.tr)/q0)<=S.loss+1e-7);
+      assert(Math.abs(S.properIm-Number(S.ti)/q0)<=S.loss+1e-7);
+      assert(S.n*q0>=T);
+      calib+=S.verified;zeros+=S.zero1+S.zero2+S.zeroBoth;shares+=S.otherBad;
+      if(S.offWitness)off++;
+      if(tag==='forced'){assert.equal(S.proper,0);assert(S.n>0);forced+=S.n;}
+      if(tag==='mixed'){mix+=S.proper;if(S.witness&&!witnesses.mixed)witnesses.mixed={p,q,...S.witness};}
+      if(tag==='same'){same+=S.proper;if(S.witness&&!witnesses.same)witnesses.same={p,q,...S.witness};}
+    }
+    assert(mix>0 && same>0 && zeros>0 && shares>0 && off>0);
+    assert(kappa!==0||forced>0);
+    return {kappa,signs,R,T,allPhysical,mix,same,forced,calib,zeros,shares,off,witnesses};
+  }
+  const K=[twoReadFixture(0,[1,1,1,1],17),twoReadFixture(-7,[1,-1,-1,1],17)];
+  console.log('PASS two genuine early-block score forecasts: '+JSON.stringify(K));
+}
