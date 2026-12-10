@@ -12,11 +12,11 @@ F_* carries actual label multiplicities; F_A carries each actual root once. All 
 
 ## 1. Inverse aperture and an unequal-period comb
 
-Primary input: [Baker–Chen–Shparlinski, arXiv:2108.10439, Lemma 5.5 and (2.1)](https://arxiv.org/pdf/2108.10439), the sharp denominator type form of large-value Weyl inversion. In degree 3, if |F_d|>=m x with x>=m^{-1/4+eta}, then with q=q2 q3, coprime factors, q2 cube-free, q3 cube-full, and W=q2^{1/2}q3^{1/3}, we have
+Primary input: [Baker–Chen–Shparlinski, arXiv:2108.10439, Lemma 5.5 and (2.1)](https://arxiv.org/html/2108.10439#S5.SS3), the sharp denominator type form of large-value Weyl inversion. In degree 3, if |F_d|>=m x with x>=m^{-1/4+eta}, then with q=q2 q3, coprime factors, q2 cube-free, q3 cube-full, and W=q2^{1/2}q3^{1/3}, we have
 
     W<=L/x, q<=Lx^{-3},   ||q a3 d³ theta||<=w_q=L m^{-3}x^{-3} q/W³.
 
-The leading coefficient of the PHYSICAL cubic in progression coordinate i is a3 d³, even after arbitrary translation and with nonzero lower coefficients. Equivalently one can use the degree-three conductor weight in [Brüdern, A Montgomery–Hooley theorem, Lemmas 2.3–2.4](https://link.springer.com/article/10.1007/s40879-021-00495-4), with the same two weighted estimates below. Using the elementary counting bound O(Y^{1/3}) for cube-full integers <=Y gives
+The leading coefficient of the PHYSICAL cubic in progression coordinate i is a3 d³, even after arbitrary translation and with nonzero lower coefficients. For an unshifted monomial block one can instead use the degree-three conductor weight in [Brüdern, A Montgomery–Hooley theorem, Lemmas 2.3–2.4](https://link.springer.com/article/10.1007/s40879-021-00495-4), with the same two weighted estimates below. The translated/general statement here uses BCS, not a translation of Brüdern’s pure main term. Using the elementary counting bound O(Y^{1/3}) for cube-full integers <=Y gives
 
     sum w_q <= L m^{-3}x^{-4},             w_q <= L m^{-3}x^{-3}.
 
@@ -93,4 +93,4 @@ If |A'|=N^{1-o(1)} and V>=|A'|^{1-o(1)}, this is the sharp |A'|^{5+o(1)} at the 
 
 ## 4. Regression
 
-The scoped experiment in [the original physical weighted spectral script](../experiments/support-original-four-weighted-spectral-chords.js) constructs three actual complete progression collections (pure, nonpure with cubic-score aliases, and leading coefficient 2, with real overlaps). It checks labelled versus unique-root even moments by exact convolution; tests the unlabelled band transfer by a whole Haar grid with no alias at the twelfth moment; finds numerous angles where the true unlabelled absolute sum exceeds the labelled one; and checks the exact two-comb overlap remainder on 252 width/frequency tuples including unequal widths. These finite tests do not certify a Weyl inverse hypothesis or emulate a large-n excess.
+The scoped experiment in [the original physical weighted spectral script](../experiments/support-original-four-weighted-spectral-chords.js) constructs three actual complete progression collections (pure, nonpure with cubic-score aliases, and leading coefficient 2, with real overlaps). It checks labelled versus unique-root even moments by exact convolution; tests the unlabelled band transfer by a whole Haar grid with no alias at the twelfth moment; finds numerous angles where the true unlabelled absolute sum exceeds the labelled one; and checks the exact two-comb overlap remainder on 252 width/frequency tuples including unequal widths. These finite tests do not certify a Weyl inverse hypothesis or emulate a large-n excess. The official [Actions run 48633779096, job 149464469872](https://github.com/Su-long-ai/math/actions/runs/48633779096/job/149464469872) passed on exact script commit [31f3d457](https://github.com/Su-long-ai/math/commit/31f3d457a4c05f04ccc0e6c046c0bcb90aa95a34), finding 547 genuine sample angles that fail absolute pointwise majorization.
