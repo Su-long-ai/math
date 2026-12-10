@@ -35,6 +35,7 @@ on:
       - 'experiments/check_adjacent_lag_common_composite_sixths.js'
       - 'notes/support-original-chord-supported-four-root-second-moment.md'
       - 'experiments/check_chord_supported_four_root_second_moment.js'
+      - 'experiments/check_five_fixed_roots_six_native_fourier_gram.js'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
   contents: read
@@ -77,3 +78,5 @@ jobs:
       - run: node experiments/check_adjacent_lag_common_composite_sixths.js
 
       - run: node experiments/check_chord_supported_four_root_second_moment.js
+
+      - run: node experiments/check_five_fixed_roots_six_native_fourier_gram.js
