@@ -99,3 +99,18 @@ with a power margin. In contrast to (1), \(v^2h\gg1/L\) alone does **not** remov
 For comparison, on a single-vector three-vertex path the scalar sum of the consecutive phases cancels the middle prime exactly. Its reduced denominator can name only the endpoints. After the two exact fresh chords and one endpoint lag are known, the middle exact \(t_1\) still names \(q\) by divisibility, so there is no additional multiplicative bank cost, but it cannot supply the third CRT modulus. This distinction is arithmetic, not a choice of notation.
 
 The [independent finite regression](https://github.com/Su-long-ai/math/blob/7cbc7369c5e1b2cdd524abefceaaae132c847bf9/experiments/support_three_prime_nontelescoping_fresh_path.js) uses the fixed nonpure \(f=x^3+5x\) and finds a genuine 28-root private path with \((p,q,r)=(73,83,101)\) and \((t_0,t_1,t_2)=(-2190,-8964,7272)\), fresh chords \((47,48),(53,51)\). It checks full reduced denominators and exact CRT readback at both orders, including the distinct primes with a middle digit drop, and independently enumerates the middle equality subtraction over 180 mode choices. It is not a synthetic positive-excess numerical example.
+
+
+## 4. Wider angular windows for the square-denominator branch
+
+For the two-prime \(d=2\) branch, the actual angle denominator is \((pq)^2\), with \(pq\ll P^2\). This allows the published-v1 square-modulus cluster bound in [Baier–Corrigan–Lynch–Zhao, *Clusters of Farey fractions with polynomial denominators*, arXiv:2611.38704v1, Theorem 5](https://arxiv.org/html/2611.38704v1#S1.Thmtheorem5). Take their \(Q\asymp P^2\), \(N\asymp1/\eta\); the counting-to-sieve equivalence (or test the large sieve with a Dirichlet kernel centred on the arc) bounds the number of possible **reduced rational angle values** in an arbitrary arc of length \(\eta\) by
+\[
+                      L(1+P^6\eta+P^{16/5}\eta^{2/5}).
+\]
+This is combined with (2) by taking the minimum; it is an actual uniform range-list bound before CRT, not a square-modulus estimate applied to a weight that has already been selected by the numerator. For \(e=1,d=2\) at critical raw height, put \(a=\tfrac12+\beta+\tfrac12\delta,\ J=n^j,\ \eta=P^{-u}\). A sufficient strict exponent condition for the resulting arc-menu veto is
+\[
+     j<a,\qquad
+     u>\max\!\left(6-\frac{a-j}{1+\beta},\quad
+                    8-\frac{5(a-j)}{2(1+\beta)}\right).
+\]
+For small \(\beta,\delta\) and \(j=0\), this permits exponents just above \(6.75\) instead of just above \(7.5\) via elementary separation; the main lower has not forced its angles into arcs anywhere near this short. The bound from this source improves the preceding Baier--Zhao cluster term in its stated range \(Q^{11/4}<N<Q^4\). For the 28-root path when \(d=d'=2\), the same argument holds with \(Q\asymp P^3\); its mixed-order \(d=2,d'=1\) denominator is not a square, and this particular stronger arc estimate does not automatically apply.
