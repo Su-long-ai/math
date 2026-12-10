@@ -1159,3 +1159,112 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(far>0);
   console.log('PASS physical local prime-depth bounds: '+npanels+' pure/nonpure sampled original-band Fejér panels, '+nonzeroLags+' nonzero actual lag terms, exact mixed quadratic/cubic Weyl counts and '+completed+' rational-plus-twist completions');
 }
+
+
+// Deep native Lambda(4): true p^b marks of actual proper signed cubic octets.
+// The finite band is evaluated on a Nyquist-safe grid. All integer lag,
+// four-pair, and score-coefficient identities use exact frequencies.
+{
+  const roots=Array.from({length:20},(_,i)=>i+2);
+  const primes=[3,5,7,11,13], Qgrid=32768;
+  const close=(a,b,eps=3e-7)=>assert(Math.abs(a-b)<=eps*Math.max(1,Math.abs(a),Math.abs(b)),[a,b].join(' vs '));
+  const plus=(a,b)=>[a[0]+b[0],a[1]+b[1]],
+        mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+        conj=a=>[a[0],-a[1]], abs2=a=>a[0]**2+a[1]**2;
+  const E=(x,q)=>{const a=2*Math.PI*mod(x,q)/q;return [Math.cos(a),Math.sin(a)];};
+  let panels=0, octets=0, namedLags=0, signed=0;
+  const tested=new Set();
+  for(const kappa of [0,-3]){
+    const f=x=>x**3+kappa*x;
+    const actualChords=[];
+    for(const x of roots)for(const y of roots)if(x!==y){
+      actualChords.push({d:f(x)-f(y),mask:(1<<(x-2))|(1<<(y-2)),a:x,b:y});
+    }
+    const band=[];
+    for(let m=0;m<Qgrid;m++){
+      let re=0,im=0;
+      for(const x of roots){
+        const z=E(f(x)*m,Qgrid);
+        re+=z[0];im+=z[1];
+      }
+      if(re**2+im**2>=(.65*roots.length)**2)band.push(m);
+    }
+    assert(band.length>0&&band.length<Qgrid);
+    const c=new Map(), mu=band.length/Qgrid;
+    function getC(t){
+      if(!c.has(t))c.set(t,band.reduce((s,m)=>s+E(t*m,Qgrid)[0],0)/band.length);
+      return c.get(t);
+    }
+    for(const b of [2,3,4,5]){
+      const r=new Map();
+      for(const a of actualChords)for(const d of actualChords){
+        const t=a.d-d.d;
+        if(t<=0||t>13000||(a.mask&d.mask)!==0||!primes.some(p=>t%(p**b)===0))continue;
+        if(!r.has(t))r.set(t,[]);
+        r.get(t).push(a.mask|d.mask);
+      }
+      for(const Z of [4000,13000]){
+        assert(Qgrid>2*Z);
+        const records=[];
+        for(const [t,masks] of r){
+          if(t>Z)continue;
+          let found=false;
+          findOctet: for(let i=0;i<masks.length;i++)for(let j=i+1;j<masks.length;j++)if((masks[i]&masks[j])===0){
+            found=true;
+            break findOctet;
+          }
+          if(!found)continue;
+          for(const p of primes)if(t%(p**b)===0){
+            for(const s of [-1,1])records.push({p,t:s*t,k:s*t/(p**b),c:getC(t)});
+            octets++;
+          }
+        }
+        if(records.length<4)continue;
+        tested.add(b);
+        const qnames=new Set(records.map(d=>d.k)), K=qnames.size;
+        const H=new Map(),coarse=new Map(), R=new Map(),N=new Map();
+        let D=0;
+        for(const {p,t,c} of records){
+          H.set(t,plus(H.get(t)??[0,0],[c,0]));
+          N.set(t,(N.get(t)??0)+1);
+          D+=c*c;
+        }
+        // Codegree with signed quotient signs retained; powers are literal.
+        for(const a of records)for(const d of records)if(a.t!==d.t){
+          const delta=a.t-d.t,key=[delta,a.k,d.k].join(',');
+          assert(a.k*a.p**b-d.k*d.p**b===delta);
+          R.set(delta,(R.get(delta)??0)+1);
+          coarse.set(key,(coarse.get(key)??0)+1);
+        }
+        const Cmax=Math.max(1,...coarse.values()), codeg=Math.max(1,...R.values());
+        assert(codeg<=Cmax*K*K);
+        const J=Math.max(...N.values());
+        const A=[...H];
+        let S=0,haar=0,bandMean=0;
+        const corr=new Map();
+        for(const [t,a] of A){
+          S+=abs2(a);
+          for(const [u,d] of A) corr.set(t-u,plus(corr.get(t-u)??[0,0],mul(a,conj(d))));
+        }
+        for(const w of corr.values())haar+=abs2(w);
+        assert(S<=J*D+1e-8);
+        close(corr.get(0)[0],S);
+        assert(haar<=codeg*S*S+1e-7*Math.max(1,haar));
+        for(const m of band){
+          let B=[0,0];
+          for(const [t,a] of A)B=plus(B,mul(a,E(t*m,Qgrid)));
+          close(B[1],0);
+          bandMean+=B[0]/Qgrid;
+        }
+        close(bandMean,mu*D);
+        assert(mu*D<=Math.sqrt(mu)*J*Math.sqrt(codeg)+1e-7);
+        namedLags+=records.length;
+        if(records.some(a=>a.c<0)&&records.some(a=>a.c>0))signed++;
+        panels++;
+      }
+    }
+  }
+  assert(panels>=8&&octets>10&&namedLags>100&&signed>0);
+  assert(tested.has(2)&&tested.has(3)&&tested.has(4)&&tested.has(5));
+  console.log('PASS native deep Lambda(4): '+panels+' pure/nonpure panels, '+namedLags+' genuine p^b-labelled proper octet lags, signs mixed in '+signed+', exact quotient codegrees and weighted same-band inequality, depths '+[...tested].join(','));
+}
