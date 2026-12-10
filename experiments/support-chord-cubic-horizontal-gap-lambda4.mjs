@@ -17,7 +17,7 @@ function chords(A,k) {
   const C=[];
   for(const x of A)for(const y of A)if(x!==y){
     const [a,b]=origWeights([x,y],C.length),j=x-y,X=x+y,d=f(x,k)-f(y,k);
-    assert.equal(4*d,j**3+3*j*X*X+4*k*j);
+    assert(4*d===j**3+3*j*X*X+4*k*j);
     C.push({x,y,a,b,j,X,d});
   }
   assert(C.some(z=>z.a<0)&&C.some(z=>z.a>0)&&C.some(z=>z.b!==0));
@@ -40,7 +40,7 @@ function exhaustive(A,k,alpha,ledger=true) {
   for(let i=0;i<C.length;i++)for(let l=0;l<C.length;l++) {
     const x=C[i],y=C[l],u=x.d+y.d,J=x.j+y.j,h=x.j**3+y.j**3,
       G=phi(alpha,h,J),key=u+'|'+G,el=x.j*x.X*x.X+y.j*y.X*y.X;
-    assert.equal(3*el,4*u-h-4*k*J);
+    assert(3*el===4*u-h-4*k*J);
     const a=x.a*y.a-x.b*y.b,b=x.a*y.b+x.b*y.a;
     put(alls,key,a,b);countCollision++;
     if(!ledger)continue;
@@ -53,7 +53,7 @@ function exhaustive(A,k,alpha,ledger=true) {
     } else {
       cls=3;gStats.doubleReflection++;
       assert(x.x===-x.y&&y.x===-y.y);
-      assert.equal(x.d,2*f(x.x,k));assert.equal(y.d,2*f(y.x,k));
+      assert(x.d===2*f(x.x,k));assert(y.d===2*f(y.x,k));
       put(midReflect,u,Math.hypot(x.a,x.b)*Math.hypot(y.a,y.b),0);
     }
     put(categories[cls],key,a,b);
@@ -64,7 +64,7 @@ function exhaustive(A,k,alpha,ledger=true) {
         assert(alpha.kind==='r'&&alpha.b===1n);
         assert.equal(BigInt(x.j*x.j-x.j*y.j+y.j*y.j),-alpha.a);
       }
-      if(isG0&&!J) {gStats.zeroJ0++;assert.equal((4*u)%x.j,0);}
+      if(isG0&&!J) {gStats.zeroJ0++;assert((4*u)%x.j===0);}
       if(!gapKeys.has(key))gapKeys.set(key,new Map());
       gapKeys.get(key).set(x.j+','+y.j,[x.j,y.j]);
       for(const slot of ['x','y']){
