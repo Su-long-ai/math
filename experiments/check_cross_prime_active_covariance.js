@@ -205,6 +205,7 @@ function realMiddleFixture(){
   let explicit=0, truePaths=0, privateFresh=0, gate=0, gatedWeighted=0, readouts=0;
   const radRow=Array(names.length).fill(0),radCol=Array(names.length).fill(0);
   const mats=[[[1,1],[1,1]],[[0,1],[-1,0]],[[0,1],[2,0]],[[9,-4],[9,-3]]];
+  const eqZ=(a,b)=>assert(a===b,JSON.stringify({a,b}));
   function verifyB(j,k,S,W){
     const J=[j,k], U=[S,W], u=j*S+k*W;
     const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
@@ -218,12 +219,12 @@ function realMiddleFixture(){
       }
       const D=det(basis,other), Xn=det(U,other), Yn=det(basis,U);
       const a=dot(J,basis), b=dot(J,other), r=b-tr*a;
-      assert.equal(r*Xn-a*Yn*db,D*(v-tr*u));
-      assert.equal(r*Yn+a*Xn+a*Yn*tr,D*u);
+      eqZ(r*Xn-a*Yn*db,D*(v-tr*u));
+      eqZ(r*Yn+a*Xn+a*Yn*tr,D*u);
       if(tr*tr===4*db){
         const L=2*j+3*k, M=3*S-2*W;
-        assert.equal(v-3*u,L*M);
-        assert.equal(L*S,2*u+k*M);
+        eqZ(v-3*u,L*M);
+        eqZ(L*S,2*u+k*M);
       }
       readouts++;
     }
@@ -233,7 +234,7 @@ function realMiddleFixture(){
     const [src,mid,dst]=[names[i],names[z],names[k]];
     if(src.prime===dst.prime||src.t===dst.t||src.t===-dst.t)continue;
     assert.equal(new Set([src.prime,mid.prime,dst.prime]).size,3);
-    assert.equal(mid.t%mid.prime,0);
+    eqZ(mod(mid.t,mid.prime),0);
     assert(src.t%(src.prime*src.prime)!==0&&mid.t%(mid.prime*mid.prime)!==0);
     for(const a of X)for(const b of Y){
       assert.equal(src.t+a.v,mid.t);assert.equal(mid.t+b.v,dst.t);
@@ -248,7 +249,7 @@ function realMiddleFixture(){
       verifyB(j,k1,S,W);
       if(mod(k1-j-mid.t/mid.prime,mid.prime)===0){
         gate++;gatedWeighted+=signed[i]*signed[k];
-        radRow[i]++;radCol[names.indexOf(dst)]++;
+        radRow[i]++;radCol[k]++;
       }
     }
   }
