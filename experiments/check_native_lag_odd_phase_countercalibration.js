@@ -7,6 +7,7 @@ const f=x=>x**3n;
 const score=(E,i)=>f(E[i])-f(E[i+1]);
 const g=E=>score(E,0), C=E=>g(E)-score(E,2);
 const tr=([a,y,A,Z])=>[Z,A,y,a];
+const chart=([a,y,A,Z])=>[a,y,-Z,-A];
 const keyR=x=>Math.min(m(x),mod(-m(x)));
 const E0=(a,b)=>{
   const L=a**3n-b**3n,w=6n*L*L;
@@ -46,7 +47,7 @@ function find(list,picked=[]){
   for(let j=0;j<list.length;j++){
     const row=list[j];
     const compatible=w=>g(w.R)!==g(row.R) && !w.keys.some(x=>row.keys.includes(x)) &&
-      labels(w.R,row.R) && labels(row.R,w.R);
+      labels(chart(w.R),chart(row.R)) && labels(chart(row.R),chart(w.R));
     if(!picked.every(compatible))continue;
     const out=find(list.slice(j+1),[...picked,row]);
     if(out)return out;
@@ -72,7 +73,7 @@ for(let i=0;i<4;i++)for(let j=0;j<4;j++){
   assert.equal(C(E),2n);assert.equal(C(F),2n);
   assert.equal(C(G),2n);assert.equal(C(K),2n);
   assert.equal(g(G)-g(K),-t);
-  const [H,I]=labels(E,F),[Ht,It]=labels(G,K);
+  const [H,I]=labels(chart(E),chart(F)),[Ht,It]=labels(tr(chart(E)),tr(chart(F)));
   assert.equal(H,Ht);assert.equal(It,mod(-I));
   assert.equal(chi(I),-chi(It));
   const freq=(A,B)=>[g(A),score(A,2),g(B),score(B,2),g(A)-g(B)].map(x=>x<0n?-x:x).map(String).sort();
