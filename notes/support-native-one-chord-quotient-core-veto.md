@@ -35,3 +35,8 @@ satisfies \(d\mid C,m\) and \(d\ge\sqrt{g/3}\). Since \(4(x^2+\kappa)=C+2hm+m^2\
 ## Physical scope
 
 If a proposed prime/quotient mask uses only shifts \(pz\) taken from the original binary chord set on \(A\), its support has column degree at most \(L(1+B)\) after removing the actual records charged by (1). Taking \(B=1\) when \(P\le n^{1-\sigma}\) removes at most \(Ln^{2-\sigma}\) records and leaves subpowerly many different \(p\)'s per \(z\). More generally \(B=\max(1,P/n^{1-\sigma})\) removes at most \(Ln^{2-\sigma}\) and leaves degree \(L\max(1,P/n^{1-\sigma})\); this is useful even for a bank with \(P>n\), provided the true named bank is much larger than that degree. It rules out obtaining a dense simultaneous dilation core **just by dividing individual physical chord differences by their own prime names**, on the surviving measure. It does not rule out a core obtained from extra summed-chord structure in the actual 18-root compact set, nor give weighted cancellation of a signed eighth-moment stock.
+
+
+## Verification
+
+[Immutable exact regression](https://github.com/Su-long-ai/math/blob/17f0eec066d009b4d9d22393b0cd521bd1430c52/experiments/support_native_one_chord_quotient_core.js), PASS in [Actions run 48559646588, job 149198201759](https://github.com/Su-long-ai/math/actions/runs/48559646588/job/149198201759). It checks 6,552 finite square-pitch inputs, plus 1,180,788 same-raw and 1,080,210 different-raw true marked chords across pure and nonpure cubics. The different-raw set includes 257,040 true records at 2, 228,528 at 3, and 2,340 with \(C=0\); the explicit divisor certificate was tested on 69,590 genuine charged records. This finite experiment checks arithmetic branches; the asymptotic selector and all-bank price are proved above.
