@@ -1132,19 +1132,19 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     }
   }
   assert(npanels===24&&nonzeroLags>10);
-  const P=128,theta0=.75,H=P**theta0,e=a=>[Math.cos(2*Math.PI*a),Math.sin(2*Math.PI*a)];
+  const P=128,theta0=.75,H=P**theta0,e=a=>{const x=a-Math.floor(a);return [Math.cos(2*Math.PI*x),Math.sin(2*Math.PI*x)];};
   const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],scale=(a,t)=>[a[0]*t,a[1]*t];
   let completed=0,far=0;
   for(const b of [2,3])for(const q of [3,7,8,13,29,37])for(const dir of [-1,0,1]){
     assert(q<=H);
-    const beta=.9*dir*H/(q*P**b),alpha=1/q+beta;
+    const beta=.9*dir*H/(q*P**b);
     let direct=[0,0],formula=[0,0];
-    for(let h=P;h<=2*P;h++)direct=add(direct,e(alpha*h**b));
+    for(let h=P;h<=2*P;h++)direct=add(direct,e(mod(h**b,q)/q+beta*h**b));
     for(let m=0;m<q;m++){
       const j=m<=Math.floor(q/2)?m:m-q;
       let gauss=[0,0],phase=[0,0];
-      for(let x=0;x<q;x++)gauss=add(gauss,e((x**b+j*x)/q));
-      for(let h=P;h<=2*P;h++)phase=add(phase,e(beta*h**b-j*h/q));
+      for(let x=0;x<q;x++)gauss=add(gauss,e(mod(x**b+j*x,q)/q));
+      for(let h=P;h<=2*P;h++)phase=add(phase,e(beta*h**b+mod(-j*h,q)/q));
       formula=add(formula,scale(mul(gauss,phase),1/q));
       if(Math.abs(j)>2*b*2**(b-1)*H/P+2){
         far++;
