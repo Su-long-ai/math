@@ -4399,3 +4399,206 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
        rawPositive:realLifts.get(tp)[0],rawNegative:realLifts.get(tm)[0]},W,W2,probes
   }));
 }
+
+
+// Frozen same band, a real occurrence-biased P0, and the *unrotated* signed
+// compact physical board. The finite B is an actual subset of one weight
+// dyad, not asserted to verify the asymptotic BSG constants.
+{
+  const tp=2*Math.PI;
+  const sq=new Map();
+  const cc=(d,h)=>d===0?1:Math.sin(tp*d*h)/(tp*d*h);
+  const zadd=(m,k,v)=>m.set(k,(m.get(k)||0n)+v);
+  const nadd=(m,k,v)=>m.set(k,(m.get(k)||0)+v);
+  const zs=m=>[...m.values()].reduce((s,v)=>s+v,0n);
+  const ns=m=>[...m.values()].reduce((s,v)=>s+v,0);
+  const ze=m=>[...m.values()].reduce((s,v)=>s+v*v,0n);
+  function zm(A,B){const M=new Map();for(const [a,r] of A)for(const [b,s] of B)zadd(M,a+b,r*s);return M;}
+  function nm(A,B){const M=new Map();for(const [a,r] of A)for(const [b,s] of B)nadd(M,a+b,r*s);return M;}
+  const eq=(a,b)=>assert(Math.abs(a-b)<2e-8*Math.max(1,Math.abs(a),Math.abs(b)),JSON.stringify({a,b}));
+  const setSum=(A,B)=>new Set([...A].flatMap(a=>[...B].map(b=>a+b)));
+  const setDiff=(A,B)=>new Set([...A].flatMap(a=>[...B].map(b=>a-b)));
+  const powFloor=w=>1n<<BigInt(w.toString(2).length-1);
+  function score(x){return x*x*x;}
+  const A=Array.from({length:28},(_,i)=>1+i),p=29,h=0.56/28**3;
+  const all=new Map(), chordLifts=new Map();
+  for(const x of A)for(const y of A){
+    const d=score(x)-score(y);
+    zadd(all,d,1n);
+    const row=chordLifts.get(d)||[];row.push([x,y]);chordLifts.set(d,row);
+  }
+  assert.equal(new Set(A.map(x=>mod(score(x),p))).size,A.length);
+  const witnessPos=[[1,4,16,10],[3,18,9,15]],witnessNeg=[[21,2,26,20],[13,24,22,28]];
+  function readings(E){
+    const U=score(E[0])-score(E[1]),R=score(E[2])-score(E[3]);
+    return {U,R,C:U-R};
+  }
+  function labels(pair){return pair.flatMap(E=>{const {U,R}=readings(E);return [U,R];});}
+  function buildRead(){
+    for(const tail of [[...witnessPos,...witnessNeg],witnessNeg]){
+      const wanted=new Set(tail.flatMap(E=>{const {U,R}=readings(E);return [U,R];}));
+      const holder=new Set([...wanted].flatMap(d=>[d,-d]));
+      const unused=[...all].filter(([d,r])=>d>0&&!holder.has(d)&&cc(d,h)>=.5&&cc(d,h)<1);
+      const bias=unused.find(([,r])=>r>1n);
+      assert(bias);
+      for(let extra=0;extra<=2;extra++){
+        const D=new Set(holder);
+        for(const [v] of [bias,...unused.filter(([v])=>v!==bias[0]).slice(0,extra)]){D.add(v);D.add(-v);}
+        const R=new Map([...D].map(d=>[d,all.get(d)]));
+        const m=zs(R),p2=zm(R,R),p3=zm(p2,R),p4=zm(p2,p2);
+        assert.equal(zs(p4),m**4n);
+        assert([...p4.values()].every(w=>w<=ze(p2)));
+        assert(new Set(R.values()).size>1);
+        for(const y of p3.keys()){
+          const B=new Set([...wanted].map(d=>d+y));
+          const vals=[...B].map(v=>p4.get(v)||0n);
+          if(!vals.every(v=>v>0n&&powFloor(v)===powFloor(vals[0])))continue;
+          const lower=powFloor(vals[0]), X=[...p4].filter(([,w])=>w>=lower&&w<2n*lower).map(([v])=>v);
+          assert([...B].every(v=>X.includes(v)));
+          const z=-y, DP=new Set([...D].filter(d=>B.has(d-z))), cap=[...DP].reduce((a,d)=>a+R.get(d),0n);
+          const prob4=vals.reduce((a,w)=>a+w,0n);
+          if(cap*m**3n<prob4||![...DP].some(d=>!DP.has(-d)))continue;
+          // Verify the literal convolution-translate averaging identity by
+          // actual weighted support: m^4 P0^4(B) is an integer count.
+          let avg=0n;
+          for(const [yy,w] of p3)for(const v of B)avg+=w*(R.get(v-yy)||0n);
+          assert.equal(avg,prob4);
+          return {tail,wanted,D,DP,B,z,R,p2,p3,p4,m,X,lower,cap,prob4,bias};
+        }
+      }
+    }
+    throw new Error('No actual asymmetric compact extract returned through one biased dyadic level');
+  }
+  const P=buildRead(), {D,DP,B,z,R,p2,p4,m,X,lower,cap}=P;
+  assert(DP.size>=4&&DP.size<D.size&&[...DP].some(d=>!DP.has(-d)));
+  const fullT=ze(zm(all,all)); const a2=ze(p2);
+  assert(a2<=fullT);
+  const R8=zm(p4,p4),a8=ze(R8);
+  assert.equal(zs(R8),m**8n);
+  const dyadic=new Map();
+  for(const [v,w] of p4){
+    const u=powFloor(w), Xj=dyadic.get(u)||[];Xj.push(v);dyadic.set(u,Xj);
+  }
+  let maxDyad=0n, whichDyad=null, WX=0n;
+  for(const [u,Xj] of dyadic){
+    const Z=new Map();for(const a of Xj)for(const b of Xj)zadd(Z,a+b,1n);
+    const w=u**4n*ze(Z);
+    if(u===lower)WX=w;
+    if(w>maxDyad){maxDyad=w;whichDyad=u;}
+  }
+  assert(maxDyad*(BigInt(dyadic.size)**4n)*16n>=a8);
+  assert(WX>0n&&whichDyad!==null);
+  // The finite B from the chosen real dyad has its actual additive
+  // descriptor (recorded, not an asymptotic relative BSG claim).
+  const bb=setDiff(B,B), ppPlus=setSum(DP,DP), bbPlus=setSum(B,B);
+  assert.equal([...B].every(d=>X.includes(d)),true);
+  assert([...ppPlus].every(v=>bbPlus.has(v-2*z)));
+  // Reconstruct the actual positive next level from D', after the cut.
+  const cCounts=new Map();
+  for(const U of DP)for(const R0 of DP)zadd(cCounts,U-R0,R.get(U)*R.get(R0));
+  assert.equal(zs(cCounts),cap**2n);
+  const levels=new Set([...cCounts.keys()].filter(C=>C!==0&&C%p!==0&&cc(C,h)>=.5&&cc(C,h)<1));
+  assert(levels.size>0);
+  const levelOld=ze(new Map([...cCounts].filter(([C])=>levels.has(C))));
+  const originalCS=[...cCounts].reduce((s,[C,w])=>s+Number(w)*cc(C,h),0);
+  assert(originalCS+1e-8>=(.5*Number(cap))**2);
+  const col=new Map();
+  for(const E of P.tail)E.forEach((x,i)=>{if(col.has(x))assert.equal(col.get(x),i);col.set(x,i);});
+  for(const x of A)if(!col.has(x))col.set(x,x%4);
+  const bins=new Map(),L1=new Map(),L2=new Map();
+  let rows=0,zero=0,active=0,pos=0,neg=0,alias=null;
+  for(const U of DP)for(const R0 of DP){
+    const C=U-R0;
+    if(!levels.has(C))continue;
+    for(const [a,b] of chordLifts.get(U))for(const [c,d] of chordLifts.get(R0)){
+      if(col.get(a)!==0||col.get(b)!==1||col.get(c)!==2||col.get(d)!==3)continue;
+      const key=C+','+mod(U,p), list=bins.get(key)||[];
+      list.push({U,R:R0,C,x:[a,b,c,d],b:cc(U,h)*cc(R0,h)});bins.set(key,list);rows++;
+    }
+  }
+  let Epre=0;const colorLevels=new Map();
+  for(const list of bins.values())colorLevels.set(list[0].C,(colorLevels.get(list[0].C)||0)+list.length);
+  for(const n of colorLevels.values())Epre+=n*n;
+  assert(Epre<=Number(levelOld));
+  const aliasCells=new Map();
+  const originalSelf=ze(new Map([...all].filter(([d])=>d!==0)))**2n;
+  for(const list of bins.values())for(const E of list)for(const F of list){
+    const t=E.U-F.U, old=cc(t,h), factor=cc(E.C,h)*E.b*F.b;
+    assert.equal(t,E.R-F.R);assert(t%p===0);
+    nadd(L1,t,factor*old);nadd(L2,t,factor*old*old);
+    if(!t)zero++;
+    else{
+      assert.equal(new Set(E.x.concat(F.x)).size,8);active++;
+      if(old<0)neg++;else if(old>0)pos++;
+      const d=mod(t/p,p), row=aliasCells.get(d)||[null,null];
+      row[old>0?0:1]=[t,E.x.concat(F.x)];aliasCells.set(d,row);
+    }
+  }
+  alias=[...aliasCells].find(([,r])=>r[0]&&r[1])||null;
+  assert(rows>0&&zero>0&&active>0&&neg>0);
+  assert(BigInt(zero)<=originalSelf);
+  assert([...L1].some(([t,w])=>t!==0&&w<0));
+  assert([...L2].every(([,w])=>w>=0));
+  const W=ns(L1);
+  assert(W>0&&W+1e-8>=.5**7*Epre/p);
+  const base=(s)=>[...L1].reduce((r,[t,w])=>r+w*Math.cos(tp*t*s),0);
+  const checks=[];
+  for(const j of [1,2]){
+    const q=p**j;
+    const fold=tab=>{const m=new Map();for(const [t,v] of tab){assert(t%p===0);nadd(m,mod(t/p,q),v);}return m;};
+    for(const k of [1,2,3]){
+      let lit=new Map([[0,1]]), sumset=new Set([0]), caps=new Set([0]);
+      for(let i=0;i<k;i++){
+        lit=nm(lit,L1);sumset=setSum(sumset,DP);caps=setSum(caps,B);
+      }
+      const trueSupport=setDiff(sumset,sumset), container=setDiff(caps,caps);
+      assert([...trueSupport].every(v=>container.has(v)));
+      assert([...lit.keys()].every(v=>trueSupport.has(v)&&v%p===0));
+      const H=new Set([...trueSupport].filter(v=>v%p===0).map(v=>mod(v/p,q)));
+      const Cq=fold(lit), F0=fold(L1);
+      assert([...Cq.keys()].every(g=>H.has(g)));
+      let circ=new Map([[0,1]]);
+      for(let i=0;i<k;i++){
+        const N=new Map();for(const [a,x] of circ)for(const [b,y] of F0)nadd(N,mod(a+b,q),x*y);circ=N;
+      }
+      for(const g of new Set([...circ.keys(),...Cq.keys()]))eq(circ.get(g)||0,Cq.get(g)||0);
+      let Haar=0,nposit=0;
+      for(let a=0;a<q;a++){
+        const d=base(a/(p*q)), fd=[...F0].reduce((r,[g,v])=>r+v*Math.cos(tp*g*a/q),0);
+        eq(d,fd);assert(d>=-1e-8);
+        Haar+=d**(2*k);if(a&&d>0)nposit++;
+      }
+      const l2=[...Cq.values()].reduce((r,x)=>r+x*x,0);
+      eq(Haar/q,l2);
+      assert(l2+1e-8*Math.max(1,l2)>=W**(2*k)/H.size);
+      assert(nposit>0);
+      checks.push({j,k,exact:lit.size,folded:Cq.size,localSupport:H.size,integerLocal:trueSupport.size,nposit});
+    }
+  }
+  // Distinct integer-score aliases are prime-collision tests; an exact equal
+  // score must instead be split by the original slot index.
+  const non=[1,2,4,5,7], f1=x=>x*x*x-7*x, p1=31, h1=1/3000;
+  assert.equal(f1(1),f1(2));
+  const M=new Map(), rp=new Map();
+  for(const x of non){
+    const s=f1(x), a=M.get(s)||[]; a.push(x); M.set(s,a);
+    const rs=rp.get(mod(s,p1))||new Set();rs.add(s);rp.set(mod(s,p1),rs);
+  }
+  assert([...rp.values()].every(a=>a.size===1));
+  const U=f1(4)-f1(1),R0=f1(7)-f1(5),CC=U-R0;
+  assert.equal(U,f1(4)-f1(2));assert(CC!==0&&CC%p1!==0);
+  const DP1=new Set([U,R0]);
+  const posRow=[[4,1,7,5],[4,2,7,5]];
+  assert(posRow.every(E=>DP1.has(f1(E[0])-f1(E[1]))&&DP1.has(f1(E[2])-f1(E[3]))&&cc(CC,h1)>0));
+  assert.equal(posRow.filter(E=>rp.get(mod(f1(E[1]),p1)).size===1).length,2);
+  const index=x=>M.get(f1(x)).indexOf(x);
+  assert.deepEqual(posRow.map(E=>E.map(index)),[[0,0,0,0],[0,1,0,0]]);
+  const one=posRow.filter(E=>E.map(index).every(k=>k===0));
+  assert.deepEqual(one,[[4,1,7,5]]);
+  console.log('PASS frozen-band compact unrotated signed readings: '+JSON.stringify({
+    p,m:String(m),D:D.size,lower:String(lower),sizeX:X.length,whichDyad:String(whichDyad),dyads:dyadic.size,
+    chosenHeightEnergy:String(WX),a8Numerator:String(a8),z,B:[...B],DP:[...DP],cap:String(cap),bias:[P.bias[0],String(P.bias[1])],
+    rows,levels:levels.size,zero,active,pos,neg,alias,originalSelf:String(originalSelf),checks,
+    duplicateScoreGuard:{p1,U,R:R0,C:CC,before:posRow,after:one}
+  }));
+}
