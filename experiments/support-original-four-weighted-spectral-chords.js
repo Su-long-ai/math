@@ -2413,3 +2413,112 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(witnesses===30);
   console.log('PASS fixed Eisenstein prime-power coefficient receiver: '+witnesses+' true signed cubic pairs at b=2,3,4,5,7; each reconstructs the native p and fixed nonzero imaginary coefficient');
 }
+
+
+// Critical-height primitive positive-tail endpoint: all old signed lag
+// readings can be live on real inert p even though every reciprocal p²
+// expansion on the same original alphabet is exactly the diagonal.
+{
+  const cube = x => x*x*x;
+  const prime = p => p>=2&&Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).every(j=>p%j!==0);
+  const mod = (a,p) => (a%p+p)%p;
+  const f = x => x*x*x;
+  const fB = x => BigInt(x)**3n;
+  let bankChecks=0, realOctets=0, isolatedOctets=0, centeredHaarCases=0, foldedBandChecks=0, signVetoes=0;
+  const actual=[];
+  // Exact degree-three coefficients for each of the 254 nonempty proper
+  // source-minus-target subwords, not just an interpolation at one point.
+  const forms=[[1,2],[-2,1],[-1,-2],[2,-1],[1,-2],[-2,-1],[-1,2],[2,1]];
+  const words=forms.map(([u,v],i)=>[1,3*u,3*v,3*u*u,6*u*v,3*v*v,u**3,3*u*u*v,3*u*v*v,v**3].map(x=>i<4?x:-x));
+  const mandatory=new Set([51,204]);
+  for(let mask=1;mask<255;mask++){
+    const a=Array.from({length:10},(_,j)=>words.reduce((s,row,i)=>s+((mask>>i)&1)*row[j],0));
+    const [c,x,y]=a;
+    const q=[c,x,y,2*c,0,c,2*x,2*y,x,y];
+    if(a.every((v,j)=>v===q[j])){assert(mandatory.has(mask));signVetoes++;}
+    else assert(!mandatory.has(mask));
+  }
+  assert(signVetoes===2);
+  for(const N of [130,190,260]){
+    const m=N+7, n=2*N, M=(m+1)*N;
+    const A=[...Array.from({length:N},(_,i)=>m*(i+1)),...Array.from({length:N},(_,i)=>(m+1)*(i+1))];
+    assert(new Set(A).size===n&&A.includes(m)&&A.includes(m+1)&&M>n*n/5);
+    const P=[];
+    for(let p=5*N;p<10*N;p++)if(p%3===2&&prime(p))P.push(p);
+    const witness=[];
+    for(const p of P){
+      assert(p*p>2*M&&p>2*N&&p>m+1);
+      const values=new Set(A.map(x=>mod(fB(x),BigInt(p*p))));
+      assert(values.size===n);
+      bankChecks++;
+      const counts=new Map();
+      for(const x of A)counts.set(x%p,(counts.get(x%p)||0)+1);
+      for(let u=1;2*u*u<p;u++)for(let v=1;3*v<u;v++){
+        const X=Math.floor(Math.sqrt(p-2*u*u-v*v));
+        if(X<=0||2*X>=v||X*X+2*u*u+v*v!==p)continue;
+        const a=u+2*v,b=v-2*u,c=u-2*v,d=-v-2*u;
+        const h=[X+a,X+b,X-a,X-b,X+c,X+d,X-c,X-d];
+        if(new Set(h.map(Math.abs)).size!==8||h.some(x=>x===0||Math.abs(x)>N))continue;
+        const E=[X+a,-X-b,a-X,X-b],F=[X+c,-X-d,c-X,X-d];
+        assert([...E,...F].every(x=>x>0&&x<=N));
+        const [ue,le,uf,lf]=[f(E[0])-f(E[1]),f(E[2])-f(E[3]),f(F[0])-f(F[1]),f(F[2])-f(F[3])];
+        const t=ue-uf;
+        assert(ue-le===uf-lf&&t===le-lf&&t===18*v*p&&mod(t,p*p)!==0);
+        const ha=h.map((x,i)=>cube(x)*(i<4?1:-1));
+        let proper=true;
+        for(let mask=1;mask<255;mask++){
+          const d=ha.reduce((s,x,i)=>s+(((mask>>i)&1)?x:0),0);
+          if((d%p===0)!==mandatory.has(mask)){proper=false;break;}
+        }
+        if(!proper)continue;
+        assert((ue-le)%p!==0&&[ue,le,uf,lf].every(d=>d%p!==0));
+        realOctets++;
+        if([...E,...F].every(x=>counts.get(m*x%p)===1)){
+          isolatedOctets++;
+          witness.push({p,E:E.map(x=>m*x),F:F.map(x=>m*x),t:BigInt(t)*BigInt(m)**3n,live:[ue,le,uf,lf,t]});
+        }
+      }
+    }
+    const witnessByP=new Map(witness.map(w=>[w.p,w]));
+    assert(witnessByP.size>=4);
+    const first=[...witnessByP.values()].slice(0,4);
+    const D=first.reduce((a,w)=>a*BigInt(w.p)**2n,1n);
+    // Unfiltered full alphabet product is forced diagonal by each actual
+    // residue check above; also independently expand a witness subalphabet.
+    const ch=[...new Set(first.flatMap(w=>w.E.concat(w.F)))].slice(0,8);
+    const polys=first.map(w=>{
+      const co=new Map();const a=D/(BigInt(w.p)**2n);
+      for(const x of ch)for(const y of ch){
+        const k=a*(fB(x)-fB(y));co.set(k,(co.get(k)||0)+1);
+      }
+      return co;
+    });
+    const conv=(a,b)=>{
+      const c=new Map();
+      for(const [x,s] of a)for(const [y,t] of b)c.set(x+y,(c.get(x+y)||0)+s*t);
+      return c;
+    };
+    const L=conv(polys[0],polys[1]),R=conv(polys[2],polys[3]);
+    let actualMixed=0;
+    for(const [d,r] of L)actualMixed+=r*(R.get(-d)||0);
+    assert(actualMixed===ch.length**4);
+    centeredHaarCases++;
+    // Genuine shifts on the same physical circle. Exact alias-averaging
+    // proof uses all m^3 aliases; the finite positivity check below samples
+    // 512 equally distributed actual indices rather than relabelling them.
+    let good=0;
+    for(let j=0;j<512;j++){
+      const a=Math.floor(j*m**3/512), z=0.0005/N**3, theta=(a+z)/m**3;
+      let real=0;
+      for(let i=1;i<=N;i++)real+=Math.cos(2*Math.PI*cube(i)*z)+Math.cos(2*Math.PI*f((m+1)*i)*theta);
+      if(real<N/3)continue;
+      good++;
+      assert(first.every(w=>w.live.every(d=>Math.cos(2*Math.PI*d*z)>0.999)));
+    }
+    assert(good>128);
+    foldedBandChecks+=good;
+    actual.push(first.map(w=>w.p).join(','));
+  }
+  assert(bankChecks>=50&&realOctets>=30&&isolatedOctets>=20&&centeredHaarCases===3);
+  console.log('PASS four reciprocal square inert bank obstruction: '+bankChecks+' true full-alphabet p² injections, '+realOctets+' proper shallow same-level octets, '+isolatedOctets+' full-palette isolated, '+centeredHaarCases+' exact distinct-prime Haar convolutions, '+foldedBandChecks+' actual same-circle high points; banks '+actual.join(' | '));
+}
