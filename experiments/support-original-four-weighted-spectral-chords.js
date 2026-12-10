@@ -171,3 +171,112 @@ const full=num(1), lower=num((vmin+vmax)/2);
 assert(full.s+tolerant(full.s,aveF2)>=(aveF2-A0.length)**2/A0.length**2);
 assert(lower.s>0&&lower.s<full.s);
 console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', S='+full.s.toFixed(6)+', S_low='+lower.s.toFixed(6));
+
+
+// All-amplitude native lag audit. This is a finite identity/geometry check,
+// not a stock with hypothesised power excess. The scaled test is pure cubic;
+// its true coefficient signs come from a positive even cosine density.
+{
+  const cube=x=>x*x*x;
+  const scales=[1,12,9,10];
+  const isPowFree = a=>{
+    const ss=[0];
+    for(const z of a) {
+      const n=ss.length;
+      for(let j=0;j<n;j++)ss.push(ss[j]+z);
+    }
+    return ss.slice(1,-1).every(z=>z!==0);
+  };
+  let fixture;
+  for(const pp of [107,131,137,149,167,179,191,197,227,233,239,251,257,263,269,281,293,311,347,401,443,479,521,557,599,641,683,719,773,821,857,887,911,947,983]) {
+    if(pp%3!==2)continue;
+    const chords=Array.from({length:pp},()=>[]);
+    for(let x=1;x<=32;x++)for(let y=1;y<=32;y++)if(x!==y){
+      const d=cube(x)-cube(y);
+      chords[mod(d,pp)].push([x,y,d]);
+    }
+    const lags=new Map();
+    for(const box of chords)for(const a of box)for(const b of box)if(a[2]>b[2]) {
+      const t=a[2]-b[2];
+      if(new Set([a[0],a[1],b[0],b[1]]).size!==4)continue;
+      if(!lags.has(t))lags.set(t,[]);
+      lags.get(t).push([a,b]);
+    }
+    for(const [t,rs] of lags){
+      seek: for(const [a,b] of rs)for(const [c,d] of rs){
+        if(!mod(a[2]-c[2],pp))continue;
+        const z=[...a.slice(0,2),...b.slice(0,2),...c.slice(0,2),...d.slice(0,2)];
+        if(new Set(z).size!==8)continue;
+        const signs=[1,-1,-1,1,-1,1,1,-1];
+        const scores=z.map((r,i)=>signs[i]*cube(r));
+        if(!isPowFree(scores))continue;
+        const all=scales.flatMap(k=>z.map(x=>k*x));
+        if(new Set(all).size!==32)continue;
+        const residues=all.map(x=>Math.min(mod(cube(x),pp),mod(-cube(x),pp)));
+        if(new Set(residues).size!==32||residues.includes(0))continue;
+        const labels=scales.flatMap(k=>[a,b,c,d].map(e=>Math.abs(k**3*e[2])));
+        const lagLabels=scales.map(k=>k**3*t);
+        if(new Set([...labels,...lagLabels]).size!==20)continue;
+        fixture={pp,t,z,signs,labels,all,lagLabels,C:a[2]-c[2]};
+        break seek;
+      }
+      if(fixture)break;
+    }
+    if(fixture)break;
+  }
+  assert(fixture);
+  const {pp,t,z,signs,labels,all,lagLabels,C}=fixture;
+  const ticks2=new Map();
+  for(const d of labels){ticks2.set(d,3n);ticks2.set(-d,3n);}
+  for(const [j,d] of lagLabels.entries()) {
+    const v=[2n,-2n,-2n,2n][j];ticks2.set(d,v);ticks2.set(-d,v);
+  }
+  const denom=128n;
+  assert(2n*[...ticks2].filter(([d])=>d>0).reduce((s,[,c])=>s+abs(c),0n)<denom);
+  // a_t computed twice: on chord labels and on actual raw oriented pairs.
+  const legs=[];
+  for(const x of all)for(const y of all){const d=cube(x)-cube(y);if(labels.includes(Math.abs(d)))legs.push({x,y,d,k:ticks2.get(d)});}
+  const wd=new Map(), lagsByRoot=new Map(), lagsByLabel=new Map();
+  for(const {d,k} of legs)add(wd,d,k);
+  for(const a of legs)for(const b of legs)if(a.d!==b.d&&!mod(a.d-b.d,pp))add(lagsByRoot,a.d-b.d,a.k*b.k);
+  for(const [a,x] of wd)for(const [b,y] of wd)if(a!==b&&!mod(a-b,pp))add(lagsByLabel,a-b,x*y);
+  assert.equal(lagsByRoot.size,lagsByLabel.size);
+  for(const [d,k] of lagsByRoot)assert.equal(lagsByLabel.get(d),k);
+  // Signed Abel: descending cumulative a^2*c can recover the original
+  // signed two-leg sum, including negative c, without choosing a sign class.
+  const bins=new Map();
+  for(const [d,a] of lagsByRoot)if(ticks2.has(d))add(bins,a,a*a*ticks2.get(d));
+  const bs=[...bins].sort(([a],[b])=>a<b?-1:1);
+  const dprod=bs.reduce((v,[a])=>v*a,1n);
+  let signed1=0n, signed2=0n, accum=0n;
+  for(let i=0;i<bs.length;i++){
+    const [a,w]=bs[i];
+    signed1+=(dprod/a)*w;
+    accum+=w;
+    signed2+=(dprod/a-(i+1===bs.length?0n:dprod/bs[i+1][0]))*accum;
+  }
+  assert.equal(signed1,signed2);
+  assert(lagLabels.some(d=>ticks2.get(d)<0n)&&lagLabels.some(d=>ticks2.get(d)>0n));
+  // The four rows are genuine original exact native octets, and their
+  // separately rooted colour polynomials have exactly the intended returns.
+  const ns=[];
+  for(const [j,s] of scales.entries()){
+    const zz=z.map(x=>s*x), v=zz.map((x,i)=>signs[i]*cube(x));
+    assert.equal(v.reduce((a,b)=>a+b,0),0);
+    assert(isPowFree(v));
+    assert.notEqual(mod(s**3*C,pp),0);
+    assert.equal(mod(lagLabels[j],pp),0);
+    assert.equal(v.slice(0,4).reduce((a,b)=>a+b,0),lagLabels[j]);
+    const hh=lagLabels[j]/pp, w=3n**4n*ticks2.get(lagLabels[j]);
+    ns.push(new Map([[hh,w],[-hh,w]]));
+  }
+  const nu4=ns.reduce((a,b)=>conv(a,b));
+  const target=2n*ns.reduce((w,m)=>w*[...m.values()][0],1n);
+  assert(target>0n);
+  assert.equal(nu4.get(0),target);
+  // Small additional lag relations are absent in this concrete orientation.
+  const ds=lagLabels.map((a,i)=>(i<2?1:-1)*a/t);
+  for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)for(let l=-2;l<=2;l++)
+    if(i*ds[0]+j*ds[1]+k*ds[2]+l*ds[3]===0)assert(i===j&&j===k&&k===l);
+  console.log('PASS all-amplitude algebra: exact signed Abel, true p='+pp+', 32 distinct signed-score-isolated cubic roots, four private octets, non-permutation integer lag return');
+}
