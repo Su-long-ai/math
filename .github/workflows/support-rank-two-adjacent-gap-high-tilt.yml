@@ -1,0 +1,16 @@
+name: True rank-two cubic adjacent-gap high-tilt upper
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-rank-two-adjacent-gap-high-tilt.mjs'
+      - '.github/workflows/support-rank-two-adjacent-gap-high-tilt.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-rank-two-adjacent-gap-high-tilt.mjs
