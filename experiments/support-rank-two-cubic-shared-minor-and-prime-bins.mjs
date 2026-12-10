@@ -103,3 +103,32 @@ function box(q,H) {
   return {q,H,W,smallPrimeExactBins:small,primeCount:runs.length,inertInjective:runs.filter(z=>z.p!==q&&z.inert).length,minOrdinaryBinCount:Math.min(...runs.filter(z=>z.p!==q).map(z=>z.bins)),digitPrimeBinCount:runs[0].bins};
 }
 console.log(JSON.stringify({genuineProperMixedRadixCubeObstruction:[box(101,3000),box(137,4700),box(197,8100)],scope:'sharp W^1/3 stock, not a counterexample to the proposed upper'}));
+
+
+// True strongly proper truncated digit box: every fully supported 5-term
+// raw AP has zero fourth difference in each individual integer coordinate.
+{
+  const q=1013,H=33000,K=19,U=Math.floor(q/K),N=H+1;
+  assert(prime(q)&&q%3===2&&8*U<q);
+  const stock=new Map(),byDigit=new Map(),roots=[];
+  for(let x=1;x<N;x++) {
+    const y=x**3,u=y%q,v=(y-u)/q;
+    if(u>=U)continue;
+    stock.set(x,[u,v]);byDigit.set(u,(byDigit.get(u)||0)+1);roots.push(x);
+    assert(u+q*v===y);
+  }
+  const W=U*(1+Math.floor(H**3/q)),maxRawPerDigit=Math.max(...byDigit.values());
+  assert(maxRawPerDigit<=1+Math.floor(H/q));
+  const w=[1,-4,6,-4,1];
+  let ap=0,varied=0;
+  for(let i=0;i<roots.length;i++)for(let j=i+1;j<roots.length;j++){
+    const x=roots[i],d=roots[j]-x;if(x+4*d>H)break;
+    if(!stock.has(x+2*d)||!stock.has(x+3*d)||!stock.has(x+4*d))continue;
+    const L=w.map((_,l)=>stock.get(x+l*d));
+    for(const slot of [0,1])assert(L.reduce((s,z,i)=>s+z[slot]*w[i],0)===0);
+    if(new Set(L.map(z=>z[0])).size>1)varied++;
+    ap++;
+  }
+  assert(varied>0);
+  console.log(JSON.stringify({strongProperLocalCubic:{q,H,U,m:roots.length,W,primitiveStepToDigitRatio:q/U,nonemptyDigits:byDigit.size,maxRawPerDigit,fiveTermAPs:ap,withNonconstantFirstDigit:varied,curveFibreLedger:{a_generic_univariate_D_y_slice_bound:U,max_vertical_line_bound:maxRawPerDigit}}}));
+}
