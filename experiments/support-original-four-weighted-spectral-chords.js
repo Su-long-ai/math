@@ -4693,6 +4693,30 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const mult=2*frac.den;
   const H=frac.h*frac.den;
   checkLine(w=>[H+frac.num,mult*w,frac.num-H,mult*w],frac.h,frac.t,mult);
+  // Find an actually inhabited fractional-intercept fibre as well. A
+  // single globally computed pair dictionary suffices; no proof premise is
+  // supplied by the search. If none appears at this size, print that fact.
+  const rawPairs=new Map();
+  for(let a=1;a<=180;a++)for(let b=a+1;b<=180;b++){
+    rawPairs.set((a+b)+','+(f(a)+f(b)),[a,b]);
+  }
+  let inhabitedFrac=null;
+  outer:for(const [str,Q0] of rawPairs){
+    const [s0,c0]=str.split(',').map(Number);
+    for(const h0 of [32,64,96,128])for(let rr=1;rr<=79;rr+=2){
+      const S0=rr/2,T0=h0*(h0*h0+3*S0*S0)/4;
+      const P0=rawPairs.get((s0+h0)+','+(c0+T0));
+      if(!P0)continue;
+      const E=P0.concat(Q0);
+      if(new Set(E).size!==4||Object.values(lineMarks(E)).some(Boolean))continue;
+      assert.equal(lin(E),h0);assert.equal(cube(E),T0);
+      assert.deepEqual(gate(h0,T0,4),[rr,2]);
+      assert.notEqual((4*T0)%h0,0);
+      checkLine(w=>[2*h0+rr,4*w,rr-2*h0,4*w],h0,T0,4);
+      inhabitedFrac={E,h:h0,t:T0,z:[rr,2]};
+      break outer;
+    }
+  }
   // A linear-in-n proper actual fibre; therefore a blanket sublinear
   // pointwise two-coordinate cap is wrong before removing rational lines.
   const sat=[];
@@ -4717,6 +4741,6 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     }
   console.log('PASS affine-line whole two-dimensional pair-shift fibres: '+JSON.stringify({
     full,single,singular,genuine,h:lin(P),t:cube(P),offLine:true,
-    torsionModel:{A,x:[xn,den],y:[yn,den]},frac,saturation:[sat.length,physA.size,Math.max(...physA)],shift,shiftLabels:dict.size
+    torsionModel:{A,x:[xn,den],y:[yn,den]},frac,inhabitedFrac,saturation:[sat.length,physA.size,Math.max(...physA)],shift,shiftLabels:dict.size
   }));
 }
