@@ -1,0 +1,17 @@
+name: Verify exact original four-weight native lag diagonal test
+on:
+  push:
+    branches:
+      - support/native-lag-original-diagonal-compression
+    paths:
+      - 'notes/support-original-native-lag-positive-spectrum-diagonal.md'
+      - 'experiments/check_original_native_lag_positive_diagonal.js'
+      - '.github/workflows/support-native-lag-positive-diagonal.yml'
+permissions:
+  contents: read
+jobs:
+  exact-compression-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/check_original_native_lag_positive_diagonal.js
