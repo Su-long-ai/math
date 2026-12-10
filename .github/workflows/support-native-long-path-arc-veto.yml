@@ -24,6 +24,7 @@ on:
       - experiments/support_cubic_high_band_difference_gram.js
       - experiments/support_same_C_native_signed_digit.js
       - experiments/support_critical_endpoint_active_native_inverse.js
+      - experiments/support_cubic_many_core_mixed_eighth.js
   workflow_dispatch:
 
 permissions:
@@ -73,3 +74,5 @@ jobs:
         run: node experiments/support_same_C_native_signed_digit.js
       - name: Critical primitive endpoint active inverse and private deep carry
         run: node experiments/support_critical_endpoint_active_native_inverse.js
+      - name: Actual disjoint cubic cores and hypergeometric exact moment ledger
+        run: node experiments/support_cubic_many_core_mixed_eighth.js
