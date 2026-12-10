@@ -1,0 +1,72 @@
+# An arbitrarily thick true native table: scalar whole-lag excess does not force an odd literal mode
+
+**The unrestricted scalar eighth moment remains open.** This provides a physical countercalibration to a proposed implication, not an upper bound on an arbitrary \(T_8\) stock. At arbitrarily large genuine superlinear primes, a signed/reflected exact \(C=2\) table has positive original four-chord weights and whole-lag \(c_t\) above its own original self by a power. Nonetheless **every** additive-twisted odd multiplicative character of the canonical \(I\) vanishes on the same symmetric live table. The exact mode obstruction is the [known raw involution](../checkpoints/original-true-two-scale-large-prime-cotag-and-literal-crt-signs.md); what is shown here is that ordinary scalar excess and this obstruction actually coexist on a thick honest table, not just on an abstract weight model.
+
+## 1. A large one-prime no-alias true chart
+
+Let \(p\equiv11\pmod{12}\) be a sufficiently large prime. Cubes are bijections on \(\mathbb F_p\). Use \(f(x)=x^3\) and the explicit Mahler chart already used for the [same-native two-mark calibration](https://github.com/Su-long-ai/math/blob/93cc639b099cd71d42f818bcaf064610731e8a61/experiments/support_reflected_native_two_literal_gap_words.py):
+\[
+ L=a^3-b^3,\quad w=6L^2,\quad
+ E=(x,y,X,Y)=(w+1,6aL,w-1,6bL).
+\]
+It has the true identity \(x^3-y^3-X^3+Y^3=2\), and \(X=x-2\). In \(\mathbb F_p^2\) exclude \(L=0\), the raw zero/duplicate/opposite-alias conditions within one row, \(G=x^3-y^3\in\{0,1,2\}\), and zero gaps \(j=x-y\), \(r=X-Y\) or \(j=\pm r\). These are fixed, nonzero polynomial conditions and cost \(O(p)\) parameter pairs; for the raw same-pair squares the sums and differences follow explicitly from \(x-X=2\), \(x+X=12L^2\), and \(y\pm Y=6L(a\pm b)\). Thus there is a \(G\)-bin of \(\gg p\) good parameters.
+
+In that one bin, any one given raw coordinate residue or its sign is shared by only \(O(1)\) parameter pairs. Indeed \(G\) and \(G-2\) read the partner score uniquely by cubic bijectivity. From \(x\) or \(X\) we obtain \(L^2\), at most two \(L\)'s, then from \(y\) or \(Y\) the corresponding parameter \(a\) or \(b\), and finally the other from \(a^3-b^3=L\). Signed raw and score aliases therefore define a bounded-degree exclusion graph on the whole bin.
+
+Use the **fixed lower reflection** \((x,y,-Y,-X)\) for both rows in this first cohort. It preserves actual chord scores and gaps and does not add negative raw names to the physical palette. For a fixed source \(E\), all but \(O(1)\) target parameters in the same \(G\)-bin give live \(H'\) on this actual fixed chart. Indeed for target \(F=(u,v,U,V)\) with \(U=u-2\), the denominator factors are differences of \(u+V\) and \(u+v\) from source constants. Fixing either makes the known signed score a one-variable cubic of leading coefficient \(2\), so gives \(O(1)\) targets. The scalar numerator factor \(C'\) uses \(u^3+V^3=u^3+(u-2)^3-(G-2)\), another such cubic. The remaining numerator is
+\[
+  (x-u)(y-v)-(Y-V)(X-U)
+     =(x-u)\big((y-Y)-(v-V)\big).
+\]
+The first factor is handled by raw isolation. For a fixed second-head difference \(d=v-V\), the two exact scores modulo \(p\) imply
+\[
+  (u-1)^2-\frac d2(v-d/2)^2=d^3/24,\qquad u^3-v^3=G .
+\]
+If \(d=0\) then \(u=1\). Otherwise the displayed conic is nonsingular and irreducible, and the projective diagonal cubic with \(G\ne0\) is smooth and geometrically irreducible. Bézout gives at most six target pairs, and the raw-parameter decoding above is bounded. No generic empirical hypothesis enters.
+
+### The canonical \(I\) failure also has bounded degree on this chart
+
+The only additional factor not already a unit from the unary gates is \(jk-rs\), where \(k,s\) are the target's two gaps. At fixed source its failure fixes a ratio \(k/s=\lambda\in\mathbb F_p^\times\setminus\{1\}\). Writing \(s\) for the target gap, the conditions in raw target coordinates are
+\[
+ u^3-(u-\lambda s)^3=G,\qquad
+ (u-2)^3-(u-2-s)^3=G-2.
+\]
+They have no common positive-dimensional component, even over the algebraic closure. Such a component would have a point at infinity. If its projective \(s\)-coordinate is nonzero, \(u/s\) is a root of \(3z^2-3z+1\) and also \(\lambda\) times one of those roots. Thus either \(\lambda=1\) or \(\lambda^2-\lambda+1=0\). The latter has no root in \(\mathbb F_p\) for \(p\equiv2\bmod3\), and the former was excluded. At the only other possible infinity point \(s/u\to0\), the first equation forces the local expansion
+\[
+ s=\frac{G}{3\lambda u^2}(1+O(u^{-3})).
+\]
+Here the big-\(O\)'s refer to order at a place on the projective normalization, not an analytic approximation over \(\mathbb F_p\). Substitution in the second equation gives \(G/\lambda\,(1-4/u+O(u^{-2}))\). Equality to the constant \(G-2\) first forces equality of constant terms, then contradicts the nonzero coefficient \(-4G/\lambda\). Hence there are at most nine affine candidates by Bézout. This prices the genuine unit failure without selecting on the finite-field sign.
+
+The two directed compatibility degrees are bounded since \(H'\) liveness and \(jk-rs\ne0\) are symmetric as predicates. Delete all conflicts by greedy selection to keep \(\gg p\) mutually compatible row residues. Fix any \(0<\alpha<1\), and take \(m=\lfloor p^\alpha\rfloor\) such rows, so the genuine physical alphabet below has \(n=4m\) and \(p\asymp n^{1/\alpha}\). Lift the parameters to positive integers with \(a>b\) and the same residues, making all exact first chord scores distinct. This is possible with polynomial height: for each fixed \(b\), the first score is a nonconstant polynomial of degree 18 in \(a\), hence each previous score forbids at most 18 integer lifts \(a\); choose among \(O(m)\) multiples of \(p\) added to its residue. All distinctions and units already obtained at \(p\) persist. Each exact physical lag between two different rows is nonzero and really divisible by this same \(p\).
+
+## 2. Same original ordinary band, full signed lag above this table's self
+
+Let \(A\) consist of all \(4m\) distinct **positive physical names** in the original rows and \(F_A=\sum_{x\in A}e(x^3\theta)\). Take the actual full-circle band
+\[
+  \Omega=\{|F_A|\ge (1-(1000n^2)^{-1})\,n\}.
+\]
+It is even, of positive measure by continuity at zero, and of the form \(V\le |F_A|<2V\). No model weight or Fourier resampling is used. For every true directed chord score \(d\),
+\[
+ n^2-|F_A(\theta)|^2=\sum_{x,y\in A}(1-\cos(2\pi(x^3-y^3)\theta))
+\]
+shows that \(1-\cos(2\pi d\theta)\le.002\) at each \(\theta\in\Omega\). Thus its original \(c_d\ge.998\). For any true two-chord lag \(t=d-d'\) the triangle inequality on the two unit-circle displacements gives \(1-\cos(2\pi t\theta)\le.008\) and hence \(c_t\ge.992\). Signed reflections only preserve the old scores or negate/swap them, and the band coefficients are even.
+
+Adjoin to the original cohort its physical raw involution
+\[
+  \mathfrak r(x,y,X,Y)=(Y,X,y,x).
+\]
+Use the conjugate of the already fixed reflection presentation on this second cohort. It preserves exact \(C=2\), sends \(G\) to \(2-G\), and pairs the same actual physical root inventory. The two cohorts are distinct native bins because \(G\ne1\pmod p\). Each is a complete proper ordered nondiagonal graph on \(m\) true rows, with both literals live in all edges and exact nonzero native \(t\). This is the specified real original table (the two true rosters and their native bins), not every original \(C\)-level or every root quartet of \(A\).
+
+With the genuine original weight \(b_{EF}=c_U c_R c_{U'}c_{R'}c_t\), its off-diagonal ordinary sum is at least \(2m(m-1)(.998)^4(.992)\). The true table's physical self, with \(t=0\), has total at most \(2m\); exact first chord values within a cohort are distinct. Thus the ordinary signed whole-lag lower exceeds this **actual** diagonal by \(\gg m\), with no sign-based thinning.
+
+## 3. Exact cancellation of the odd literal harmonic, even after any additive twist
+
+The conjugate presentation on the paired row preserves \(H'\) and sends \(I\) to \(-I\). To check directly, under simultaneous \(\mathfrak r\) the upper and lower gaps become \((-r,-j)\) and \((-s,-k)\), so in the canonical formula only \(jk-rs\) changes sign. For \(H'\), the two raw denominator differences exchange and negate, while both numerator factors change sign (the equality of the two signed row levels identifies the first and second score-coordinate differences). This is exactly the known symmetric raw identity, now on the verified above-self table. The four chord scores swap/negate and \(t\mapsto-t\); all five ordinary coefficients' product is unchanged.
+
+For any odd multiplicative character of \(\mathbb F_p^\times\), \(\chi(-1)=-1\), and **every** additive index \(a\in\mathbb F_p\),
+\[
+    \sum_{\text{same whole live table}} b_{EF}\, e_p(aH')\,\chi(I)=0
+\]
+by pairing the two physical cohorts. In particular this includes the quadratic character at these \(p\equiv3\pmod4\). The result does not force cancellation for even characters, for a noninvariant orientation-dependent unary gauge, or on a nonsymmetrically masked table. Nor does the near-full band of this finite construction need to be dominant for the full eighth moment. The rigorous consequence is that even a power scalar above-self on the same truthful native rosters and original five-read weighting cannot by itself supply the odd literal bias.
+
+The GitHub regression gives a physical \(p=107\) example with four original chart rows at residue \(G=16\), the four conjugate rows at residue \(93\), 24 true nondiagonal octets, and rigorously \(>23.6\) ordinary weighted mass against physical self at most 8, but exactly zero every odd additive-twisted response. The algebraic bounded-conflict proof, not the finite search, supplies the asymptotic size of the tables.
