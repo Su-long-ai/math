@@ -1,0 +1,17 @@
+name: support native midpoint and quotient
+on:
+  push:
+    branches: [support/native-midpoint-and-quotient-countercalibration]
+    paths:
+      - 'notes/support-native-midpoint-and-quotient-countercalibration.md'
+      - 'experiments/check_native_midpoint_and_quotient_countercalibration.js'
+      - '.github/workflows/support-native-midpoint-quotient.yml'
+permissions:
+  contents: read
+jobs:
+  exact-real-cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/check_native_midpoint_and_quotient_countercalibration.js
