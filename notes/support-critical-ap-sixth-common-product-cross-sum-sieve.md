@@ -72,6 +72,40 @@ All possible right-side product choices were counted only through the left divis
 
 In the stated critical range let \(\delta=(1-3\eta)/4\), so the desired count is \(L n^{3+\delta}\). Take \(J=n^{2\eta-\delta}\) and \(N=n^{(13\eta-1)/3}\). Here \(J<N<J^2\), and the second term in (5) has exponent \(3+3\eta+(2\eta-\delta)-3(13\eta-1)/6=3+\delta\). Thus in the **fixed nonpure** case **all** true pairs with \(Q_0\ge n^{(13\eta-1)/3}\) are paid, without a prior lower bound on their unramified part. This is sharper than the single-source sufficient \(Q_0\ge J^2=n^{(11\eta-1)/2}\). Nothing here forces a large \(Q_0\) on the rest of the original stock.
 
+
+**Keep the two divisors on the same size bin: nonpure final all-ramification threshold.** Take the actual \(Q_0\asymp V\), \(R\asymp U\) jointly, rather than multiplying the smallest possible \(R\) by the least possible right root period. The two-modulus source argument costs \(L n^2(1+H/U^{1/2})\) left triples in this bin; by (4) each has at most \(L(1+K U^{1/2}/V)\) true target completions in the same bin. If \(W<J\), then \(U^{1/2}\gg_f V/J\) while \(U\ll V\), so their product is at most
+\[
+ L n^2(1+K/\sqrt V+HK/V)
+\]
+when \(J\le K\). The cross term has exactly canceled \(U\). Dyadic summation and the \(W\ge J\) part of (3) show that, for the same critical \(J=n^{2\eta-\delta}\), it is enough to take \(N=H K/n^{1+\delta}\) up to \(L\), equivalently
+\[
+      Q_0\ \ge n^{(15\eta-1)/4}\quad(\text{fixed nonpure } f).
+\]
+This improves the conservative (5) threshold and is still an upper only on the actual large-shared-product subfamily.
+
+**Pure analogue using primitive true root content.** Here assume \(w\ne0\) (automatic on the positive or negative AP wing). If \(w=0\), the fact that a cubic sum of three nonzero integer cubes cannot vanish is Fermat's exponent-three theorem, so one root is zero and the other two are opposite; this is a zero-product case below. Let \(R=(Q_0,|w|)\). The exact pure periods above give
+\[
+                  W\ge Q_0^{1/3},\qquad W\ge Q_0/R^{2/3}.
+\]
+Let \(g\) be the prime-to-\(D\) part of the common gcd of the three actual left roots, and divide each by \(g\), writing \(\bar z_i=z_i/g\), \(\bar w=w/g^3\). The integer \(R_1=R/(R,g^3)\) divides the primitive pair-product and \(\bar w\). For each prime of \(R_1\) at most one primitive pair-sum can vanish mod \(p\): if two vanish, the triple is congruent to \((z,-z,-z)\) in some order, so \(\bar w\equiv-z^3\), forcing all three normalized roots to be divisible by \(p\), impossible off \(D\). This holds at 2 and 3 as well. Allocate \(R_1\) to the three primitive pair sums as three pairwise coprime factors. Each factor \(q_i\) divides \(\bar z_i^3\) for its true complementary root, by the cancellation identity mod \(q_i\); some two multiply to at least \(R_1^{2/3}\).
+
+For \(R\asymp U\), \(g\asymp G\), freeze the first such complementary root. Enumerate its \(L\) possible divisors \(g\), then the other corresponding root, which is a multiple of \(g\), and both \(q_i,q_j\), which are among the \(L\) divisors of the two normalized cubes. The third real root is in a single class modulo \(gq_iq_j\) (the two constraints are on its normalized value, which justifies multiplication by \(g\) even when not coprime to \(q_iq_j\)). A zero frozen root can instead be paid as a separate \(O(n^2)\) left stock. For a nonzero pair the sum over physical left triples is at most
+\[
+ L n\,\min(n,1+H/G)\,
+        \min\!\left(n,1+\frac{H}{G\max(1,(U/G^3)^{2/3})}\right)
+       \ll L n(n+H^2/U^{2/3}).
+\]
+The product of the two raw-window lengths before adding 1 is at most \(H^2/U^{2/3}\) for both \(G\le U^{1/3}\) and \(G\ge U^{1/3}\), and the individual caps handle the single terms. Sum the \(L\) dyadic \(G\)'s. When \(Q_0\asymp V,\ R\asymp U,\ W<J\), the right side costs \(L(1+K U^{2/3}/V)\) per actual left triple and \(U^{2/3}\ge c V/J\), \(U\ll V\). This bounds the same raw bin by
+\[
+                 L\bigl(n^2+n^2 K/V^{1/3}+n H^2 K/V\bigr).
+\]
+Together with (3), the same critical \(J\) therefore pays all true pairs with
+\[
+      Q_0\ \ge H^2 K/n^{2+\delta}
+                     \asymp n^{(19\eta-1)/4}\quad(\text{pure } f).
+\]
+The \(n^2 K/V^{1/3}\) term is harmless for \(2/9<\eta<1/3\). This pure result is likewise conditional on a genuinely shared value divisor and leaves the small-\(Q_0\) stock open.
+
 ## 2. Exact and degenerate physical subfamilies
 
 If \(U=0\), a left pair cancels and there are \(O(n^2)\) left triples; on \(U'\ne0\) each has at most \(L K\) completions by (1) and the signed factors. If both products are zero, each isolated root takes at most three values once the other is fixed, and each opposite pair allows \(O(n)\) choices. Thus all zero-product tuples cost \(L(n^2K+n^3)\). One cross-side shared root costs \(n T_4\ll L n^3\), using the cubic difference divisor bound. A repeated root on one side also costs at most \(L n^{5/2}K^{1/2}\): the actual scalar Fourier integral uses \(F_E(2\theta)F_E(\theta)\) on that side and \(F_E(\theta)^3\) on the other, hence is at most \(L n\sqrt{T_6}\ll L n^{5/2}K^{1/2}\) by the fourth bound and (3) of the [high-band note](https://github.com/Su-long-ai/math/blob/8d23878666c298c9420ac919d1e99829695c1b76/notes/support-critical-ap-highband-and-sixth-gap.md). In the critical range \(K\le Ln\) these all cost \(L n^3\).
