@@ -1,0 +1,16 @@
+name: Genuine Hadamard plane forecasts and sharp parabolic quartet
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-positive-hadamard-plane-forecast-and-sharp-parabola.py'
+      - '.github/workflows/support-positive-hadamard-plane-forecast.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support-positive-hadamard-plane-forecast-and-sharp-parabola.py
