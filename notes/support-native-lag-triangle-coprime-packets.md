@@ -1,0 +1,53 @@
+# Three mutually coprime packets on one real native-lag triangle
+
+This is a consequence and extension of the two-head squareclass estimate in [main 11bf2554](https://github.com/Su-long-ai/math/blob/11bf2554/checkpoints/original-single-native-lag-quadratic-twist-menu.md). It is not a proof of the unrestricted eighth moment. Keep the eight physical slots and their original exact cubic score equality. Write \(f\) for the fixed integral cubic, \(T_j=\int_{\mathbb T}|F|^j\) for \(F(\theta)=\sum_{x\in A}e(f(x)\theta)\), \(T=T_8\), \(n=|A|\), and \(L=M^{o(1)}\). For a nonzero integer \(z\), \(m_D(z)\) is the product of the primes not dividing \(D\) at which \(z\) has odd valuation.
+
+## 1. Three packets, each at the two-head scale
+
+Take one common signed raw triple, for example \(S=f(x_1)-f(y_1)-f(y_2)\), and take the three remaining positive roots \(a_1=x_2,a_2=x_3,a_3=x_4\) as the swappable heads. The three physical \(2+2\) lags are
+\[
+ t_i=S+f(a_i),\qquad c_{ij}=t_i-t_j=f(a_i)-f(a_j).
+\]
+Other triangles of pairwise adjacent cuts give the same cyclic argument. Omit zero lags and equal pivot scores. For each fixed lag, the former have mass \(T_4^2\ll Ln^4\); for each fixed equal-score same-sign pivot pair, there are \(O_f(n)\) possible pairs and the resulting complete scalar count is at most \(O_f(n)T_6\ll Ln^5\). The claim below is about actual excess above those costs.
+
+For \(B=n^{(1+\delta)/2-\epsilon}\) and \(T\ge n^{5+\delta}\), main 11bf2554 applied separately in the cyclic order gives, on the same original stock outside a power-small exception,
+\[
+ m_1=m_{c_{12}}(t_1)>B,\qquad
+ m_2=m_{c_{23}}(t_2)>B,\qquad
+ m_3=m_{c_{31}}(t_3)>B.
+\]
+These three integer moduli are pairwise coprime: if a prime divides two of the corresponding lags it divides their difference, and **one** of those two selections excludes precisely that difference. Each of the three requirements involves only the indicated two swapped physical heads, one on each complementary quartet for its own lag. Applying the theorem to three fixed tests uses a union bound on the original octets, not a product of densities or a choice of new weights. One may also remove an arbitrary nonzero polynomial-height \(D_i(a_i,a_{i+1})\) in that cyclic test (indices modulo three).
+
+Thus \(Q=m_1m_2m_3>B^3\) from those **same three lags of the same eight roots**. At \(M\asymp n^2\) this passes raw height when \(\delta>1/3\), upon choosing \(\epsilon<(3\delta-1)/6\). This does not say each \(m_i>M\), that all of \(Q\) divides one lag, that individual primes are large, or that the labels are early known.
+
+## 2. The actual overheight receiver is valid even when only the PRODUCT is named
+
+Suppose a proposed name \(Q>2M\) is known together with the three actual pivots. There are at most \(3^{\omega(Q)}\le L\) assignments of its primes to the three pairwise-coprime factors. Each assignment imposes \(S\equiv-f(a_i)\pmod {m_i}\), giving exactly one residue \(S\pmod Q\). No assignment that fails the actual cyclic exclusions needs to be used; allowing it only enlarges the receiver.
+
+Read two actual heads of the common triple. The third now satisfies a known congruence \(f(z)\equiv v\pmod Q\) (with its original sign). Outside the fixed primes dividing every nonconstant coefficient of \(f\), every prime admits at most three solutions. Those fixed primes contribute only a constant factor (they can instead be removed in the original tests). CRT hence gives at most \(L\) residue classes \(z\bmod Q\), each containing at most one actual raw candidate in \([-M,M]\). With the resulting six roots fixed, the last two solve a true signed binary score equation; apart from its single standard exceptional score, this has \(\ll L\) lifts by the integer cubic difference/sum factorization. All octets at that exceptional score for the chosen two slots cost \(O(Ln^5)\) globally, independently of any menu: the exceptional binary has \(O_f(n)\) physical pairs and the complementary equation costs at most \(T_6\) by Fourier absolute value.
+
+Hence an arbitrary \(J\)-element product menu rooted at these five actual heads captures at most \(L(n^5+n^5J)\) original octets on this overheight branch. At four heads (three pivots and one common-triple root) the same bound follows by exposing a further common-triple root, not by claiming a bounded true binary fibre modulo \(Q\). No short product menu or physical phase lower bound is supplied here.
+
+## 3. If each packet must avoid BOTH other complete lags
+
+This is stronger privacy, but with a smaller unconditional size. The following extension to three genuine early heads is useful. For one \(2+2\) lag read \(r\) actual roots on its first complementary quartet and \(s\) on the second, \(r+s\le4\), with signed partial sums \(\alpha_i,\beta_j\) in the same orientation of the lag. At each physical ordered head pair of tuples \((i,j)\) let \(S_{ij}\) allow \(J\ge1\) squareclasses, with arbitrary polynomial-height support \(D_{ij}\) removed. The old two-kernel norm bound shows uniformly, for any two such menus and every nonzero shift, at most \(LJ^2\) possible pairs of accepted integer lags at that difference. Sign choices and exceptional head scores are allowed.
+
+The two true residual multiplicity vectors \(u,v\) have squares of norms \(T_{8-2r},T_{8-2s}\). Define
+\[
+ K_{\ell,\ell'}=\sum_{i,j}{\bf1}_{\ell+\alpha_i=\ell'+\beta_j\in S_{ij}}.
+\]
+The original count is exactly \(\langle u,Kv\rangle\). In \(KK^*\), separate pairs of terms whose target head scores \(\beta_j,\beta_{j'}\) agree. For a fixed physical tuple \(j\), transpose its matrix and re-index the row by \(t=\ell'+\beta_j\). The diagonal of the resulting lag-Gram is at most \(T_{2r}\), by grouping repeated source scores. Off each nonzero difference \(d\), entries are at most \(C_r(d)=\#\{(i,i'):\alpha_i-\alpha_{i'}=d\}\) and sum at most \(LJ^2 C_r(d)\). Thus its off-diagonal Hilbert–Schmidt norm is at most \(LJ\sqrt{T_{4r}}\). If \(r=0\) it is simply a partial shift and the same bound uses \(T_0=1\). Grouping \(j\)'s by equal \(\beta\), triangle inequality then bounds the same-score part of \(KK^*\) by \(LJ T_{2s}\sqrt{T_{4r}}\). Here \(\sum_\beta(\#j:\beta_j=\beta)^2=T_{2s}\), **including** any centered binary exceptional score. The inequality \(T_{2s}\sqrt{T_{4r}}\le \sqrt{T_{4(r+s)}}\) follows by Cauchy for \(T_{2s}\) and positive correlation of two increasing powers of the same nonnegative variable \(|F(\theta)|\) on probability Haar.
+
+For different target scores, a fixed four head-tuples force a nonzero difference between the two true lags at a common middle index \(\ell'\). The count is at most \(LJ^2\), including when the difference of the two output indices is zero. If \(C(d)\) counts the four true head-tuples at output difference \(d=(\beta_j-\alpha_i)-(\beta_{j'}-\alpha_{i'})\), each entry is at most \(C(d)\) and its sum along that difference at most \(LJ^2C(d)\). Parseval gives \(\sum C^2=T_{4(r+s)}\). Therefore
+\[
+ W_{r,s}\ll L\sqrt J\,(T_{8-2r}T_{8-2s})^{1/2}T_{4(r+s)}^{1/4}.
+\]
+For \(r=1,s=2\), use \(T_4\ll Ln^2\), \(T_6\le\sqrt{T_4T}\), and \(T_{12}\le n^4T\). The result is \(W_{1,2}\ll L n^{5/2}\sqrt{JT}\), so \(J=n^{\delta-\epsilon}\) is power-small at the original \(T\ge n^{5+\delta}\). In the triangle, take the first head to be \(a_i\) and the second-shore ordered pair to be the remaining two \(a_j\)'s, and remove both \(c_{ij}\)'s. Thus the three actual
+\[
+ m_{\,\prod_{j\ne i}c_{ij}}(t_i)>n^{\delta-\epsilon}
+\]
+can simultaneously be made prime to **each of the other two complete integers** \(t_j\). They are contained in their own larger cyclic packets when no unrelated exclusions are introduced. One cannot replace this smaller threshold by \(n^{(1+\delta)/2-o(1)}\) merely by applying the two-head theorem twice, since the prime sets left after the two different exclusions can be largely disjoint.
+
+## 4. Exact critical-shell arithmetic example, not an excess example
+
+For any \(f(X)=X^3+\kappa X\), the positive quartet \((8,10,1,17)\) and negative quartet \((5,13,2,16)\) have equal cubic scores and all eight roots distinct. They are the symmetric pairs with offsets \(1,8\) and \(4,7\) about 9; both offset square-sums are 65 and both raw sums are 36. Choose \(S=f(8)-f(5)-f(13)\) and pivots \(10,1,17\). At \(\kappa=0\), the three lags are \(-810,-1809,3103\) and the above cyclic packets are \(10,201,3103\), which are pairwise coprime and have product \(6\,237\,030>34\). At \(\kappa=1\) the lags are \(-810,-1818,3110\) and the cyclic packets \(5,101,311\), whose product is \(157\,055>34\). The example verifies the actual signs, shifted residues, allocation and receiver, but says nothing about forcing a short menu or the existence of original excess.
