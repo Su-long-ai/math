@@ -6,9 +6,10 @@ const f=x=>x*x*x;
 const mod=(x,p)=>(x%p+p)%p;
 function gcd(a,b){while(b)[a,b]=[b,a%b];return a;}
 const cx=(x,y)=>[x,y],zero=()=>cx(0,0);
+const ratio=(x,y)=>Number((x*(1n<<54n))/y)/2**54;
 const add=(a,b)=>cx(a[0]+b[0],a[1]+b[1]);
 const mul=(a,b)=>cx(a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]);
-const e=(q,m)=>{const x=2*Math.PI*Number(mod(q,m))/Number(m);return cx(Math.cos(x),Math.sin(x));};
+const e=(q,m)=>{const x=2*Math.PI*ratio(mod(q,m),m);return cx(Math.cos(x),Math.sin(x));};
 const close=(a,b,tol=1e-7)=>assert(Math.abs(a-b)<tol*Math.max(1,Math.abs(a),Math.abs(b)),JSON.stringify({a,b}));
 function scales(A,depth){
   const blocks=[], D=new Map();
@@ -104,7 +105,7 @@ function enumerate(blocks,localByPair,edges,Z,weight){
             close(gauge[0],1);close(gauge[1],0);
             for(const x of seq){
               const p=e(x.t,off),q=Math.hypot(p[0]-1,p[1]);
-              assert(q<=4*Math.PI*Number(Z)/Number(off)+1e-13);
+              assert(q<=4*Math.PI*ratio(Z,off)+1e-13);
               offsetErr=Math.max(offsetErr,q);
             }
           }
@@ -129,8 +130,8 @@ function one(rows,depth){
     // separate symmetric two-interval band about ±1/(3Z) these same lags
     // have negative c_t between −1 and −1/2 up to the sinc factor.
     const Q=Z*(1n<<26n);
-    const a= t=> {const x=2*Math.PI*Number(t)/Number(Q);return x?Math.sin(x)/x:1;};
-    const b= t=> a(t)*Math.cos(2*Math.PI*Number(t)/Number(3n*Z));
+    const a= t=> {const x=2*Math.PI*ratio(t,Q);return x?Math.sin(x)/x:1;};
+    const b= t=> a(t)*Math.cos(2*Math.PI*ratio(t,3n*Z));
     for(const x of edges){assert(a(x.t)>.99999999);assert(b(x.t)<=-.5+1e-7 && b(x.t)>=-1-1e-7);}
     const raw=enumerate(blocks,localByPair,edges,Z,()=>1);
     if(!raw.literal)continue;
