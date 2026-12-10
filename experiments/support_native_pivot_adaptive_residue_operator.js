@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const mod=(x,p)=>(x%p+p)%p;
 const F=(x,k)=>x*x*x+k*x;
-const s=[1,-1,-1], t=[1,1,-1], N=42; // p>=7 >= sqrt(N)
+const s=[1,-1,-1], t=[1,1,-1], N=49; // p>=7 >= sqrt(N)
 const roots=Array.from({length:N},(_,i)=>1+i);
 const loop=(L,fn)=>{for(const x of L)for(const y of L)for(const z of L)fn([x,y,z]);};
 const stamp=x=>x.join(',');
@@ -33,6 +33,7 @@ function physical(p,k,a,b,code,book){
    const R=book.Y.get(lag); if(!R)continue;
    for(const Y of R)for(const X of L){
     if(new Set([a,b,...X,...Y]).size!==8)continue;
+    if([...X,...Y].some(x=>mod(3*x*x+k,p)===0))continue;
     if(code&&stamp(code(Y))!==stamp(vec(X,p)))continue;
     assert.equal(F(a,k)+eval3(X,s,k),lag);
     assert.equal(-F(b,k)+eval3(Y,t,k),-lag);
