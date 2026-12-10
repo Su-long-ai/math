@@ -176,4 +176,40 @@ const receipts=[one(24,53,137),one(30,71,149)];
 assert(receipts.some(r=>r.numbers.negativeFull>0),"nonvacuous signed complete ledger");
 assert(receipts.some(r=>r.gates.keep>0),"actual proper gated eight-root pairs");
 assert(receipts.some(r=>r.gates.Cmod && r.gates.alias),"exercise real gate removals");
-console.log(JSON.stringify({verification:"PASS",claimsAsymptoticScale:false,receipts}));
+
+// Separate exact true-C stress for the integer proper-subsum gate. The main
+// palettes above exercise the modular-only gate after all earlier filters.
+function exactPartialFixture(){
+  function permutations(xs){
+    if(!xs.length)return [[]];
+    return xs.flatMap((x,i)=>permutations(xs.filter((_,j)=>i!==j)).map(ys=>[x,...ys]));
+  }
+  const isprime=q=>q>1&&Array.from({length:Math.floor(Math.sqrt(q))-1},(_,i)=>i+2).every(d=>q%d);
+  for(let d=2;d<=7;d++){
+    const ps=[1,12,d,12*d], ms=[9,10,9*d,10*d], hi=Math.max(...ps,...ms);
+    if(new Set([...ps,...ms]).size!==8)continue;
+    for(const [x, Y, v, X1] of permutations(ps))for(const [y, X, u, Y1] of permutations(ms)){
+      const f=CUBE, U=f(x)-f(y), R=f(X)-f(Y), U1=f(u)-f(v), R1=f(X1)-f(Y1);
+      const C=U-R,t=U-U1;
+      assert.equal(C,U1-R1);assert.equal(t,R-R1);
+      if(!C||!t)continue;
+      for(let p=2*hi+1;p<=1000;p++){
+        if(t%p || !(C%p) || p%3!==2 || !isprime(p))continue;
+        const roots=[x,y,X,Y,u,v,X1,Y1];
+        const signs=[1,-1,-1,1,-1,1,1,-1];
+        let witness=0, sum=0;
+        for(const [i,z] of roots.entries())if([1,12,9,10].includes(z)){
+          witness|=1<<i;
+          sum+=signs[i]*f(z);
+        }
+        assert(!sum && witness!==0x33 && witness!==0xcc && witness!==255);
+        assert.equal(new Set(roots.flatMap(z=>[mod(f(z),p),mod(-f(z),p)])).size,16);
+        return {p,C,t,roots,witness};
+      }
+    }
+  }
+  throw Error("no exact integer proper-subsum stress");
+}
+const integerPartial=exactPartialFixture();
+console.log(JSON.stringify({verification:"PASS",claimsAsymptoticScale:false,integerPartial,receipts}));
+
