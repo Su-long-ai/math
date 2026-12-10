@@ -28,6 +28,8 @@ on:
       - 'notes/support-original-uniform-planar-cubic-quadratic-lambda6.md'
       - 'experiments/check_native_signed_gap_bilinear_upper.js'
       - 'experiments/check_ordinary_prime_quotient_anchored_gram.js'
+      - 'notes/support-original-all-stride-repeated-pair-fourier-pooling.md'
+      - 'experiments/check_all_stride_repeated_pair_pooling.js'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
   contents: read
@@ -62,3 +64,5 @@ jobs:
       - run: node experiments/check_uniform_planar_cubic_moment_lattice.js
 
       - run: node experiments/check_modular_cubic_eighth_shifted_interval_true.js
+
+      - run: node experiments/check_all_stride_repeated_pair_pooling.js
