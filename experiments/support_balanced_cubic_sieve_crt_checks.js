@@ -1,0 +1,42 @@
+'use strict';
+function assert(ok,msg){if(!ok)throw Error(msg);}
+const mod=(x,p)=>(x%p+p)%p;
+function pow(x,k,p){let a=1;for(;k;k>>=1,x=x*x%p)if(k&1)a=a*x%p;return a;}
+function grades(p){
+  const r=Array.from({length:p-2},(_,j)=>j+2).find(x=>x*x*x%p===1);
+  assert(r!==undefined,'missing cube root of unity');
+  return Array.from({length:p},(_,n)=>n===0?-1:[1,r,r*r%p].indexOf(pow(n,(p-1)/3,p)));
+}
+function charBank(P,sgn){
+  const T=P.map(grades);
+  return x=>{let a=0;for(let j=0;j<P.length;j++){const b=T[j][mod(x,P[j])];if(b<0)return -1;a+=sgn[j]*b;}return mod(a,3);};
+}
+const multiply=P=>P.reduce((a,b)=>a*b,1);
+function norm2(a){return a[0]**2+a[1]**2+a[2]**2-a[0]*a[1]-a[1]*a[2]-a[2]*a[0];}
+function r(Q,d){const c=new Map();for(const x of Q)c.set(mod(x,d),1+(c.get(mod(x,d))||0));return [...c.values()].reduce((a,b)=>a+b*b,0);}
+function autocorr(Q,P,sgn){
+  const m=multiply(P),ch=charBank(P,sgn); let auto=0, formula=0;
+  for(let s=0;s<m;s++){const a=[0,0,0];for(const z of Q){const c=ch(s+z);if(c>=0)a[c]++;}auto+=norm2(a);}
+  for(let b=0;b<2**P.length;b++){let d=1,sign=1;for(let j=0;j<P.length;j++){if(b&(1<<j))d*=P[j];else sign=-sign;} formula+=sign*d*r(Q,d);}
+  assert(auto===formula,'CRT autocorrelation mismatch');return auto;
+}
+const grid=(H,D)=>Array.from({length:H*H},(_,j)=>j%H+D*Math.floor(j/H));
+const tests=[
+  [grid(4,1087),[19,31],[1,-1]],
+  [grid(4,589),[13,19],[1,1]], // one stride vanishes mod both primes
+  [grid(6,8111),[19,31],[-1,1]],
+  [grid(3,318),[7,13,19,31],[1,-1,-1,1]],
+  [grid(4,2531),[7,13,19,31],[1,1,-1,1]],
+];
+const values=tests.map(([Q,P,sgn])=>autocorr(Q,P,sgn));
+const Q=grid(3,318),P=[7,13,19],X=multiply(P),pairs=[[7,13],[7,19],[13,19]];
+for(let i=0;i<pairs.length;i++)for(let j=i+1;j<pairs.length;j++){
+  const ci=charBank(pairs[i],[1,-1]),cj=charBank(pairs[j],[1,-1]);
+  const gradeCount=[0,0,0];for(let s=0;s<X;s++)for(const z of Q)for(const v of Q){
+    const a=ci(s+z),b=cj(s+v);if(a>=0&&b>=0)gradeCount[mod(a-b,3)]++;
+  }
+  assert(norm2(gradeCount)===0,'two different reduced conductors must be orthogonal');
+}
+// Verify literal nonproper residue pairs are accepted by the exact identity.
+assert(tests.some(([T,P])=>r(T,multiply(P))>T.length),'missing nonproper fixture');
+console.log(JSON.stringify({tests:tests.length,crtNormNumerators:values,orthogonalDistinctPairs:3}));
