@@ -1,0 +1,20 @@
+name: Cubic AP, rank-two and trace support certificates
+on:
+  push:
+    branches: [support/cubic-ap-rank-two-trace-audit]
+    paths:
+      - 'notes/support-sparse-hw-on-physical-parameter-aps.md'
+      - 'notes/support-asymmetric-rank-two-score-dyad.md'
+      - 'notes/support-no-lossless-cubic-trace-transfer.md'
+      - 'experiments/support_cubic_ap_rank_two_trace_audit.py'
+      - '.github/workflows/support-cubic-ap-rank-two-trace-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-integer-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_cubic_ap_rank_two_trace_audit.py
