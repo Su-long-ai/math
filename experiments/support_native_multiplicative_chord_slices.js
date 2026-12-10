@@ -13,6 +13,8 @@ const x=[-14,-11,-9,-8,-5,-4,-1,0,1,2,3,4,5,7,9,10,12,14];
 const [a,b,c,d]=[2,-3,1,9],k=9*a*c-3*b*b;
 for(const v of x)assert.equal(27*a*a*(a*v**3+b*v**2+c*v+d),score(3*a*v+b,k)+2*b**3-9*a*b*c+27*a*a*d);
 fixtures.push([k,x.map(y=>3*a*y+b)]);
+// At a=4,b=-9 the true source (79,109) has both null directions: t=-2 and t=-26.
+fixtures.push([11,[79,109,61,101,-155,5,-3,3,-2,2,0]]);
 let pairs=0,checkedRatio=0,checkedProduct=0,fiberRatio=0,fiberProduct=0,zeroScoreNonEqual=0,energyEquality=0;
 const detail=[];
 for(const [kap,raw] of fixtures){
@@ -120,5 +122,5 @@ for(const [kap,raw] of fixtures){
     assert(T8<=co.size*trace);
   }
 }
-assert(linearPairs&&splitZero&&nonsplitZero&&degPairMaximum===2);
 console.log(JSON.stringify({linearPairs,splitZero,nonsplitZero,degPairMaximum,linearFiber}));
+assert(linearPairs&&splitZero&&nonsplitZero&&degPairMaximum===2);
