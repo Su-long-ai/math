@@ -26,7 +26,8 @@ each octet. The estimate for the energy remains true with arbitrary
 coefficient multipliers of absolute value at most one, by domination of
 absolute Fourier coefficients.
 
-The full class is obtained in §2a as soon as one shore is nonlinear
+Nonseparated classes are stated and proved in §6. The full separated
+class is obtained in §2a as soon as one shore is nonlinear
 and in §3 when both are affine. Stronger nonzero-score receiver statements
 of the form (2), not implied by (1), are proved for:
 
@@ -288,7 +289,164 @@ all those exceptions cost at most \(3\deg(P)n^2\).
 This is a separate label receiver, not permission to replace the true
 scores by arbitrary quadratic projections.
 
-## 6. Relation to prior work and finite regression
+
+## 6. Nonseparated projections: binary quadratics, rotated polynomials and factorable rows
+
+The same energy and menu estimates (1), (3) also hold for all of the
+following fixed-degree labels, including arbitrary real coefficients:
+
+- every bivariate polynomial of total degree at most two that depends
+  on both coordinates;
+- \(h=P(ax+by)+d x+e y\), with \(P\) nonconstant and the resulting
+  label depending on both coordinates;
+- \(h=P(x)y+Q(x)\) and its transpose, when both coordinates matter;
+- every homogeneous binary form that depends on both coordinates.
+
+Fixed-degree ordinary one-variable functions of any of these labels
+merely merge a bounded number of labels; Cauchy costs their degree.
+There is no coordinate-only assertion. In each non-affine case proved
+by a total collision bound below there are at least \(n^2/L\) full
+labels, so these are marked-octet receivers, not full-moment
+compression statements.
+
+**Quadratic part of rank two.** Write the integer replacement as
+\(Ax^2+Bxy+Cy^2+Dx+Ey+F_0\), and \(K=4AC-B^2\ne0\).
+One may assume \(A\ne0\) after swapping or a fixed invertible integer
+change of variables. The identity
+\[
+4AK(h-F_0)+KD^2+(2AE-BD)^2
+=K(2Ax+By+D)^2+(Ky+2AE-BD)^2
+\]
+reduces each level to §2's norm. At the unique zero-norm level the
+solution set has at most two affine lines (or a point), each meeting
+the original grid in at most \(n\) entries. At all other levels there
+are \(O(L)\) entries. Thus the all-level collision sum is \(O(Ln^2)\).
+A bounded integer replacement preserving \(K\ne0\) exists: on the
+actual collision kernel the determinant is a nonzero polynomial, and
+a polynomial of fixed degree cannot vanish throughout a product grid
+with more than that degree's number of choices in each coordinate.
+Use the bounded basis of §2 for that grid. The original quadratic
+rank-one cases are included in the rotated result next.
+
+**Rotated polynomial plus an independent linear term.** A one-coordinate
+orientation (\(a=0\) or \(b=0\)) is separated. If \(P\) has degree one,
+or \(ae-bd=0\), the entire labelling is a fixed-degree folding of a
+two-coordinate affine label. Otherwise assume \(a,b,ae-bd\ne0\)
+and \(P\) has degree \(D\ge2\). First do the count when all parameters
+are algebraic integers in a bounded-degree field with all embeddings
+polynomially bounded. For an actual collision write
+\[
+j=x-x'=gr,\quad k=y-y'=gs,\quad \gcd(r,s)=1,\quad
+p=ar+bs,\quad q=dr+es,\quad u'=ax'+by'.
+\]
+The identity \(P(u'+gp)-P(u')=-gq\) implies \(p\mid q\) in the
+integer ring of this field. If \(p=0\), the equation forces \(q=0\),
+which implies \(r=s=0\), impossible for a nontrivial collision.
+Thus \(p\ne0\). The identities
+\(aq-dp=(ae-bd)s\) and \(bq-ep=-(ae-bd)r\), and rational-integer
+Bézout for \(r,s\), now imply \(p\mid ae-bd\).
+Given the actual \((x,x')\) with \(j\ne0\), enumerate the \(O(L)\)
+\(g\mid j\) and the \(O(L)\) elements \(p\) dividing the fixed nonzero
+algebraic integer \(ae-bd\) in the bounded embedding box. Then
+\(r\), \(s\), \(k\) are determined and \(u'\) solves a true polynomial
+of degree \(D-1\) with nonzero leading coefficient. Since \(b\ne0\)
+this gives at most \(D-1\) pairs \((y,y')\). For \(j=0\), the chosen
+\(x,y\) leave at most \(D\) possibilities for \(y'\) by the original
+label. Hence total same-label collisions are \(O(Ln^2)\).
+
+The auxiliary field and bounds can always be arranged while preserving
+all actual collisions. Normalize the inner linear form to
+\(x+\lambda y\), absorbing its overall factor and the constant and
+linear terms of \(P\) into the remaining coefficients. At fixed
+\(\lambda\), all collision rows form a linear system \(B(\lambda)v=0\)
+in the coefficients of \(P\) of degrees \(2,\ldots,D\), and in \(d,e\).
+The entries are bounded-height integer polynomials in \(\lambda\):
+the coefficient of \(P_i\), for example, is
+\((x+\lambda y)^i-(x'+\lambda y')^i\).
+The conditions \(P_D\ne0,\ e-\lambda d\ne0\) each require that their
+functional row increase the rank when separately adjoined to \(B\).
+If any nonzero polynomial minor of these three matrices vanishes at
+the original \(\lambda\), it witnesses bounded degree and height for
+that \(\lambda\); a minimal polynomial factor has bounded height.
+Otherwise the three ranks here are the generic ranks, and selecting a
+small integer \(\lambda\ne0\) avoiding one witnessing minor for each
+positive rank retains all three ranks. In both cases a bounded-height
+kernel basis follows by Gaussian elimination using a nonzero minor,
+and a small integer combination keeps the two functionals nonzero.
+In the algebraic case the needed inverses have bounded embeddings:
+the nonzero minor has polynomially bounded embeddings and its nonzero
+norm has bounded numerator and denominator. Clear the bounded
+denominator of the inner form and then those of all remaining
+coefficients, by scaling the argument of \(P\) and the entire label.
+This does not split an original collision. It makes the parameters
+algebraic integers with polynomially bounded embeddings.
+
+For completeness, in a number field of bounded degree the number of
+algebraic integers \(p\) of bounded embeddings dividing a nonzero
+element \(D_0\) of polynomially bounded embeddings is \(O(L)\).
+The ideals \((p)\) divide \((D_0)\); prime-ideal factorization gives
+at most \(\tau(|\operatorname{Norm}D_0|)^{O(1)}\) choices.
+In an ideal all generators differ by units. All absolute embedding
+values of \(p\) are bounded below by negative powers of \(M\) as
+well since its nonzero integer norm has magnitude at least one.
+The logarithmic vectors of units, modulo the bounded group of roots
+of unity, are uniformly separated in bounded degree: if all absolute
+embeddings of a unit are at most \(e\), its minimal polynomial has
+uniformly bounded integer coefficients, so only finitely many unit
+values can occur in that small box. If all embeddings have modulus
+one it is a root of unity, as may be seen by applying the same
+coefficient bound to all powers. Differences of log vectors are unit
+log vectors, so a box of radius \(O(\log M)\) contains only
+\((\log M)^{O(1)}\) classes. This proves the required fixed-degree,
+field-uniform estimate without a regulator lower bound.
+
+**Coefficient of one coordinate has a nonconstant divisor.** For
+\(h=P(x)y+Q(x)\), the case of nonzero constant \(P\) is separated;
+otherwise the bounded integer replacement from all original
+collision rows can keep \(P\) nonconstant. At a fixed integer level
+\(v\), each \(x\) with \(P(x)\ne0\) requires \(P(x)\mid v-Q(x)\).
+As in §3, cancel the polynomial gcd and price the remaining divisor
+by the nonzero resultant. If the quotient of \(P\) by the gcd is
+nonconstant, this gives \(O(L)\) possible \(x\), with at most one \(y\)
+per \(x\). Otherwise \(P\mid v-Q\) as polynomials, which can occur
+for at most one \(v\), and the level contains at most \(O_d(n)\)
+points. Values \(Q(x)\) with \(P(x)=0\) add only a bounded number of
+exceptional levels, each again with \(O_d(n)\) points. Thus total
+collisions are \(O(Ln^2)\). This same integer argument applies to
+\(h=Q(x)+P(x)R(x,y)\) with nonconstant \(P\) and positive \(y\)-degree
+of \(R\): outside a bounded set of \(x\) where all nonconstant
+\(y\)-coefficients vanish, each possible \(x\) affords a bounded number
+of \(y\). The arbitrary-real extension here is asserted for
+\(P(x)y+Q(x)\), not for an assumed preservation of a common polynomial
+factor under a generic rationalization.
+
+**Homogeneous forms.** A pure power of a real linear form folds an
+affine label. Otherwise choose an integer replacement from the
+homogeneous coefficient collision kernel still not a pure power,
+by keeping one nonzero coefficient of its Hessian determinant.
+For binary forms of degree \(D\ge2\), the Hessian identically vanishes
+only for pure powers: on \(y=1\) it is proportional to
+\(D\phi\phi''-(D-1)(\phi')^2\), where \(\phi(t)=h(t,1)\), and a root
+of multiplicity \(m\) contributes a leading factor \(m(m-D)\) if
+\(m<D\). The constant \(\phi\) case is itself a pure power.
+At nonzero level, the integer value of each primitive irreducible
+factor divides the label, up to harmless content. Two nonproportional
+linear factors immediately recover \(x,y\) from their divisor values.
+For a nonlinear irreducible binary factor \(H\) of degree \(D_1\) and
+leading coefficient \(a_1\), choose a root \(\beta/a_1\) of \(H(z,1)\);
+then \(\beta\) is an algebraic integer and
+\[
+\operatorname{Norm}(a_1x-\beta y)=a_1^{D_1-1}H(x,y).
+\]
+One fixes the true value of \(H\) by a signed divisor choice. The same
+bounded-embedding ideal and unit count above gives \(O(L)\) possible
+\(a_1x-\beta y\); it determines \((x,y)\) since \(\beta\) is irrational.
+At level zero there are at most \(D\) lines meeting the grid in
+\(O_D(n)\) entries. This proves the required all-level collision
+estimate. This bounded-box proof uses no uniform bound on the number
+of unbounded Thue solutions.
+
+## 7. Relation to prior work and finite regression
 
 [Hughes–Wooley, arXiv:1911.12262v1, §3, (3.6)–(3.9)](https://arxiv.org/pdf/1911.12262#page=9)
 provides the ordinary signed raw-gap foliation and divisor product for
