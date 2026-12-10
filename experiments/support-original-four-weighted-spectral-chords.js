@@ -1269,3 +1269,132 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(tested.has(2)&&tested.has(3)&&tested.has(4)&&tested.has(5));
   console.log('PASS native deep Lambda(4): '+panels+' pure/nonpure panels, '+namedLags+' genuine p^b-labelled proper octet lags, signs mixed in '+signed+', exact quotient codegrees and weighted same-band inequality, depths '+[...tested].join(','));
 }
+
+
+// Globally shared e=1 algebraic forecasts: fit actual whole marked lag
+// names, not invented p-to-score evaluations. Verify the simple special
+// fibres, norm/difference divisibility, and signs on the same scalar band.
+{
+  const roots=Array.from({length:20},(_,i)=>i+2);
+  const primes=[5,7,11,13,17,19], grid=65536, Z=7000;
+  const evalB=(P,x)=>P.reduceRight((s,a)=>s*x+a,0n);
+  const times=(P,Q)=>{
+    const R=Array(P.length+Q.length-1).fill(0n);
+    for(let i=0;i<P.length;i++)for(let j=0;j<Q.length;j++)R[i+j]+=P[i]*Q[j];
+    return R;
+  };
+  function interp(list){
+    const denominators=list.map(([p],i)=>list.reduce((a,[q],j)=>j===i?a:a*(p-q),1n));
+    const D=denominators.reduce((a,b)=>a*b,1n);
+    const B=Array(list.length).fill(0n);
+    list.forEach(([p,t],i)=>{
+      let N=[1n];
+      for(let j=0;j<list.length;j++)if(j!==i)N=times(N,[-list[j][0],1n]);
+      for(let j=0;j<N.length;j++)B[j]+=N[j]*t*(D/denominators[i]);
+    });
+    return [D,B];
+  }
+  let total=0, ntest=0, neg=0;
+  for(const kappa of [0,-3]){
+    const f=x=>x**3+kappa*x;
+    const chord=[];
+    for(const x of roots)for(const y of roots)if(x!==y)chord.push({d:f(x)-f(y),mask:(1<<(x-2))|(1<<(y-2))});
+    const half=new Map();
+    for(const A of chord)for(const B of chord){
+      const t=A.d-B.d;
+      if(t<=0||t>Z||(A.mask&B.mask)!==0||!primes.some(p=>t%p===0&&t%(p*p)!==0))continue;
+      if(!half.has(t))half.set(t,[]);
+      half.get(t).push(A.mask|B.mask);
+    }
+    const names=[];
+    for(const [t,Q] of half){
+      let octet=null;
+      witness: for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++)if((Q[i]&Q[j])===0){
+        octet=[Q[i],Q[j]];
+        break witness;
+      }
+      if(octet)for(const p of primes)if(t%p===0&&t%(p*p)!==0)names.push({p,t,k:t/p,octet});
+    }
+    assert(names.length>100);
+    total+=names.length;
+    const g=new Map();
+    for(const ob of names){
+      if(!g.has(ob.k))g.set(ob.k,[]);
+      g.get(ob.k).push(ob);
+      assert((ob.octet[0]&ob.octet[1])===0&&ob.k%ob.p!==0);
+    }
+    const line=[...g].find(([,rows])=>new Set(rows.map(o=>o.p)).size>=3);
+    assert(line);
+    const [k,witnessLine]=line;
+    const linear={name:'origin affine',hit:(p,t)=>t===BigInt(k)*p};
+    for(const o of witnessLine)assert(linear.hit(BigInt(o.p),BigInt(o.t)));
+    assert(new Set(witnessLine.map(o=>o.t)).size===witnessLine.length);
+
+    const x=names.find(o=>o.p===5),y=names.find(o=>o.p===7&&o.k!==x.k);
+    assert(x&&y);
+    const z=names.find(o=>o.p===11&&(y.p-x.p)*(o.t-x.t)!==(o.p-x.p)*(y.t-x.t));
+    assert(z);
+    const anchor=[x,y,z].map(o=>[BigInt(o.p),BigInt(o.t)]);
+    const [DL,BL]=interp(anchor.slice(0,2));
+    assert(BL[0]!==0n);
+    const moved={name:'nonzero-intercept affine',hit:(p,t)=>DL*t===evalB(BL,p)};
+    const [DP,BP]=interp(anchor);
+    assert(BP[2]!==0n);
+    const poly={name:'parabolic polynomial graph',hit:(p,t)=>DP*t===evalB(BP,p)};
+    let AR=1n,DR,BR;
+    for(;AR<20n;AR++){
+      [DR,BR]=interp(anchor.map(([p,t])=>[p,t*(p+AR)]));
+      if(evalB(BR,-AR)!==0n)break;
+    }
+    assert(AR<20n&&evalB(BR,-AR)!==0n);
+    const rational={name:'nonconstant-denominator graph',hit:(p,t)=>DR*(p+AR)*t===evalB(BR,p)};
+    const [DI,BI0]=interp(anchor.map(([p,t])=>[p,t*t]));
+    const addCubic=anchor.reduce((s,[p])=>times(s,[-p,1n]),[1n]);
+    const BI=addCubic.map((v,i)=>v+(BI0[i]??0n));
+    assert(BI[3]===1n); // Odd polynomial degree certifies nonsquare in Q(p).
+    const implicit={name:'irreducible t-degree-two implicit curve',hit:(p,t)=>DI*t*t===evalB(BI,p)};
+    const vertical={name:'vertical line',hit:p=>p===5n};
+    const families=[linear,moved,poly,rational,implicit,vertical];
+
+    const band=[];
+    for(let j=0;j<grid;j++){
+      let re=0,im=0;
+      for(const a of roots){
+        const u=2*Math.PI*mod(j*f(a),grid)/grid;
+        re+=Math.cos(u);im+=Math.sin(u);
+      }
+      if(re*re+im*im>(.61*roots.length)**2)band.push(j);
+    }
+    const mu=band.length/grid, cf=new Map();
+    assert(mu>0&&mu<1&&grid>4*Z);
+    for(const fam of families){
+      const hits=names.filter(o=>fam.hit(BigInt(o.p),BigInt(o.t)));
+      assert(hits.length>=2);
+      let D=0;
+      for(const O of hits){
+        const p=BigInt(O.p),t=BigInt(O.t);
+        if(fam===moved)assert(BL[0]%p===0n); // Mod p before any denominator division.
+        if(fam===rational)assert(evalB(BR,-AR)%(p+AR)===0n);
+        if(fam===implicit)assert(BI[0]%p===0n&&BI[0]!==0n); // This actual implicit curve has nonzero constant.
+        if(fam===vertical)assert(O.p===5);
+        if(!cf.has(O.t))cf.set(O.t,band.reduce((acc,j)=>acc+Math.cos(2*Math.PI*mod(O.t*j,grid)/grid),0)/band.length);
+        const v=cf.get(O.t);
+        D+=v*v;
+        if(v<0)neg++;
+      }
+      assert(D>0&&mu*D<=1+1e-8); // This fixture has no duplicate name in each selected hit set, checked next.
+      assert(new Set(hits.map(o=>o.t)).size===hits.length);
+      if(fam===poly){
+        for(const a of hits)for(const b of hits)if(a.t!==b.t){
+          assert(a.p!==b.p);
+          const dis=BigInt(a.p-b.p),difference=DP*BigInt(a.t-b.t);
+          assert(difference%dis===0n);
+          assert(difference===evalB(BP,BigInt(a.p))-evalB(BP,BigInt(b.p)));
+        }
+      }
+      ntest++;
+    }
+  }
+  assert(ntest===12&&neg>0);
+  console.log('PASS native shallow algebraic forecasts: '+ntest+' pure/nonpure curve panels on '+total+' true p-depth-one proper octet names; affine divisor, rational resultant, implicit integer locus, and signed polynomial lag difference');
+}
