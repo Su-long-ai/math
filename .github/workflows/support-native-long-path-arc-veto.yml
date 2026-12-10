@@ -1,0 +1,27 @@
+name: Actual native long path and angular veto
+on:
+  push:
+    branches:
+      - research/support-fresh-pricing
+    paths:
+      - .github/workflows/support-native-long-path-arc-veto.yml
+      - experiments/support_three_prime_nontelescoping_fresh_path.js
+      - experiments/support_long_rainbow_native_fresh_path.js
+      - experiments/support_native_microlocal_arc_veto.js
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-native-path:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Three prime denominators and conditional means
+        run: node experiments/support_three_prime_nontelescoping_fresh_path.js
+      - name: Four-leg private path
+        run: node experiments/support_long_rainbow_native_fresh_path.js
+      - name: Mode-dependent angular determinant veto
+        run: node experiments/support_native_microlocal_arc_veto.js
