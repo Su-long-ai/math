@@ -24,3 +24,24 @@ this uses \((Su)\times(Sv)=\det(S)S^{-T}(u\times v)\). All actual normalized vec
 **A computable sharper version.** One can use any centrally symmetric plane convex body \(K\) known to contain *all* unscaled actual \(P\)-zero defects: in particular \(K=4(\operatorname{conv}\gamma(E)-\operatorname{conv}\gamma(E))\cap a^\perp\). The same dichotomy gives \(T\ll Ln^4[n+\operatorname{area}(K)\sigma_E/(\Delta_E\|a\|)]\), with an absolute constant. Affinely normalize the actual plane body by its John ellipse before the lattice count; if it is a segment use the line price directly. This does not assume a small high-energy subset. Although direct enumeration of true octets is unnecessary for this certificate, it need not be small.
 
 **Arithmetic-progression inputs.** For a raw set contained in \(x_0+d[-H,H]\), use its true coordinate \(t=(x-x_0)/d\), an integer, and divide the score difference by \(d\): \(A_1=f'(x_0), A_2=d(3a_f x_0+b_f), A_3=a_f d^2\). Formula (1) is on those exact same roots, even in stationary or highly ramified classes. An independent useful saving is that \(D_1\) is a multiple of \(d/\gcd(d,f'(x_0))\). If this exceeds \(8H\), every original octet also preserves the raw sum and the single-line upper applies. The criterion does not say every sparse critical-height input is an AP of advantageous stride.
+
+## Stronger actual bound: pool the defects rather than paying them individually
+
+For \(K\) distinct full three-moment vectors, the cost is only \(L n^4 K^{2/3}\), not \(L n^4 K\). Indeed the positive moment density \(|F_\gamma|^8\) has \(L^{3/2}\) norm \(\|F_\gamma\|_{12}^8\le Ln^4\). Hausdorff–Young on the *three*-torus bounds the \(\ell^3\) norm of **all** its exact defect coefficients by \(Ln^4\) simultaneously. Hölder on the selected vectors proves the claim. Consequently, for
+\[
+ \mathcal V=\frac{\sigma_E H^6}{\Delta_E\max(|A_1|H,|A_2|H^2,|A_3|H^3)}
+\]
+one actually has
+\[
+                   T\ll L n^4\bigl(n+\mathcal V^{2/3}\bigr).                  \tag{2}
+\]
+The same upgrade applies to the actual convex slice area divided by its plane covolume. Use the single-line argument in the rank-one case, so no thin-body lattice error is hidden. Thus \(\mathcal V\lesssim_L n^{3/2}\), rather than just \(n\), suffices for the full desired upper. A putative \(n^{5+\delta}\) furthermore needs at least \(n^{(3+3\delta)/2}/L\) different actual three-moment defects.
+
+**A genuine sparse critical-height range.** Let \(a_0\) be any fixed integer with \(f'(a_0)\ne0\), and allow *any* \(n\)-point subset of \(a_0+d[1,H]\). The normalized polynomial of the AP paragraph has primitive gcd at most \(|f'(a_0)|\), and cubic coefficient \(a_f d^2\); so \(\mathcal V\ll_f H^3/d^2\), without any internal distribution assumption. Hence (2) gives the full original \(Ln^5\) whenever \(d\gtrsim H^{3/2}n^{-3/4}\). In particular for \(H\asymp n^{1+\eta},\ d\asymp n^{1-\eta}\), i.e. critical ambient height \(dH\asymp n^2\), this holds for **all \(0\le\eta\le1/10\)**. For positive \(\eta\), density inside the raw progression may tend to zero by a power; neither a small raw difference set nor a bounded number of horizontal defects is required. The stationary case \(f'(a_0)=0\), or arbitrary unrelated nearby residues, is not covered by this corollary.
+
+**Optional true shift reservoir for nonzero defects.** Let \(S\) be any nonempty finite set of integer shifts and \(E^+=E+S\) (allow the divisor loss at the enlarged polynomial height). Write \(D\) for any \(K\) distinct nonzero vectors in the original scalar plane \(a\cdot v=0\). Translating every original octet by \(h\in S\) sends its moment vector to \(\tau_h v=(v_1,v_2+2hv_1,v_3+3hv_2+3h^2v_1)\), a full-vector count on the *actual enlarged raw alphabet* \(E^+\). Each resulting vector \(w\) has at most two preimages \((h,v)\): the original scalar condition \(a\cdot\tau_{-h}w=0\) is a polynomial of degree at most two in \(h\), and can vanish identically only when \(w=0\), since \(A_3\ne0\). For chosen \(h\), \(v=\tau_{-h}w\) is fixed. Using the same full-vector \(\ell^3\) bound on \(E^+\) gives the original true cost
+\[
+ \sum_{v\in D}W_E(v)
+  \ \ll\ L |E+S|^4 K^{2/3}|S|^{-1/3}.
+\]
+Keep the separate \(Ln^4\) zero-defect stock. The shift argument is analogous to the actual set enlargement used by [Brandes–Hughes on inhomogeneous Vinogradov systems](https://arxiv.org/abs/2110.02366); here the at-most-two multiplicity is for the *whole original cubic plane* and the frequency norm is evaluated on the genuine enlarged alphabet. No fixed raw translate is assumed to preserve the scalar cubic equality. This pays only when the enlarged cardinality is correspondingly small.
