@@ -71,6 +71,14 @@ Indeed, dilate the axes by \(1/U,1/V\) and let \(v_1\) be a shortest nonzero vec
 \]
 Thus a genuine \(s=1/3+\epsilon\) excess cannot concentrate in one affine sublattice of index above \(W^{1/6-5\epsilon/2+o(1)}\). No large-index statement is claimed if only the two separate marginal coordinate sets seem sparse. The search reports the true shared index alongside the raw and score gcds.
 
+
+Both this modulus bound and the rank-one span restriction may use the **actual** common score divisor \(g_0=\gcd_{x\in A}(f(x)-f(x_0))\), even when \(g_0>g\). If \(\gamma_0=\log_W g_0\), the stronger actual conditions are
+\[
+            \gamma_0\le\rho(1+h-4s)+o(1),\qquad
+            \kappa-\gamma_0\ge3s-1-o(1).
+\]
+For noncollinear coordinates this content also satisfies \(g_0/g\mid\Delta\): the primitive integer score map \((b/g,c/g):\mathbb Z^2\to\mathbb Z\) is onto and its image on the actual difference lattice is \((g_0/g)\mathbb Z\); that lattice contains \(\Delta\mathbb Z^2\). This is an exact relation between the observed constraints, not a reason to multiply their theoretical gains as if independent.
+
 ## Exact maximization over translations of a fixed integer coefficient pair
 
 After a reflection/swap for square boxes assume positive primitive \(b',c'\), \(b'\le c'\), original \(b=gb',c=gc'\), and \(c'>U\). For each residue \(r\) of the actual scores mod \(g\), write \(F_x=(f(x)-r)/g\) on that genuine group. For fixed primitive \(b',c'\) each \(x\) gives integer digits
