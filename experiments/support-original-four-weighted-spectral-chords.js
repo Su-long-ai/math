@@ -3272,3 +3272,134 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(lifts>400&&phases>1000);
   console.log('PASS exact original p^2 clock lifts: '+lifts+' genuine first-digit winners avoid every short physical normal while preserving '+phases+' nonzero shallow lag phases');
 }
+
+
+// Real shifted three-sum stock and complete rational-shape cones.
+{
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const fact=new Map();
+  const factor=(x)=>{
+    x=Math.abs(x);if(fact.has(x))return fact.get(x);
+    let y=x;const out=[];
+    for(let p=2;p*p<=y;p++)if(y%p===0){let e=0;while(y%p===0){e++;y/=p;}out.push([p,e]);}
+    if(y>1)out.push([y,1]);fact.set(x,out);return out;
+  };
+  const pack=(s,k,R,q,fb)=>{
+    let e=Math.sign(s),d=1,v=1;
+    for(const [p,j] of factor(s)){
+      const r=j%k, a=p**r;v*=p**Math.floor(j/k);
+      if(R%p===0||q%p===0){d*=a;if(q%p===0&&r>0)assert.equal(mod(fb,p),0);}
+      else e*=a;
+    }
+    assert.equal(e*d*v**k,s);
+    return {e,d,u:v**(k/2),s};
+  };
+  let physical=0,cod=0,forgot=0,mixedExponent=0,tripleMenuHits=0,shape=0,nonintScale=0,stars=0;
+  for(const [f,A] of [
+    [x=>x**3,[-13,-12,-10,-7,-4,-3,-1,1,2,4,6,8,11,14]],
+    [x=>x**3+x,[-10,-9,-6,-5,-3,-2,1,3,4,5,7,8,10,12]],
+    [x=>x**3+3*x,[-17,-12,-9,-6,-4,-1,1,2,4,8,10,13,16,19]]
+  ]){
+    const values=A.map(f), triples=[],r3=new Map(),r4=new Map(), shift=new Map();
+    const put=(m,k,v=1)=>m.set(k,(m.get(k)||0)+v);
+    for(const a of values)for(const b of values){if(a!==b)put(shift,a-b);for(const c of values){const s=a+b+c;put(r3,s);triples.push([a,b,c,s]);}}
+    for(const [s,m] of r3)for(const b of values)put(r4,s+b,m);
+    const G=new Map(), bad=new Map(), pairs=new Map();let degreePairs=0,Esquare=0,maximum=0;
+    for(const [q] of r4){
+      if(q===0)continue;
+      const byE=new Map();
+      for(let i=0;i<values.length;i++){
+        const b=values[i],s=q-b,R=(Math.abs(A[i])+7)*(Math.abs(A[i])+13);
+        if(s===0||!r3.has(s))continue;
+        // Keep every distinct label with exponent any chosen multiple of 2.
+        for(const k of [2,4,6,8,20]){
+          const z=pack(s,k,R,q,b);
+          if(z.d>1)forgot++;
+          if(!byE.has(z.e))byE.set(z.e,new Map());
+          byE.get(z.e).set(i,{...z,b,k});physical++;
+        }
+      }
+      const seen=new Set(); let labelCount=0;
+      for(const [e,group] of byE){
+        if(group.size<2)continue;
+        const g=[...group.entries()];labelCount++;Esquare+=g.length**2;
+        for(const [i] of g)seen.add(i);
+        for(let a=0;a<g.length;a++)for(let b=a+1;b<g.length;b++){
+          const [i,X]=g[a],[j,Y]=g[b], d=Y.b-X.b;
+          assert(d!==0);assert.equal(mod(d,Math.abs(e)),0);
+          assert.equal(e*(X.d*X.u**2-Y.d*Y.u**2),d);
+          assert.equal(X.s-Y.s,d);
+          if(X.k!==Y.k)mixedExponent++;
+          put(pairs,[i,j].sort((x,y)=>x-y).join(','));degreePairs++;cod++;
+        }
+      }
+      maximum=Math.max(maximum,labelCount);
+      if(seen.size)bad.set(q,[...seen].reduce((k,i)=>k+r3.get(q-values[i]),0));
+    }
+    assert.equal([...pairs.values()].reduce((x,y)=>x+y,0),degreePairs);
+    const maximumR=Math.max(...r3.values()), C=[...bad.values()].reduce((s,t)=>s+t*t,0);
+    assert(C<=maximum*maximumR*maximumR*Esquare);
+    const T=[...r4.values()].reduce((s,t)=>s+t*t,0), B=[...bad].reduce((s,[q,b])=>s+b*r4.get(q),0);
+    assert(B*B<=T*C+1e-6*T*C);
+    // Actual three-root-dependent menus, fixed before the eventual pivot.
+    const menu=(x,y,z,s)=>{
+      const selected=[s+x-y,s+y-z,s+z-values[0]].filter(t=>t!==0);
+      return [...new Set(selected.map(t=>{let k=Math.sign(t);for(const [p,j] of factor(t))k*=p**(j%2);return k;}))];
+    };
+    const nu=new Map();let direct=0;
+    for(const [x,y,z,s] of triples) {
+      const e=menu(x,y,z,s);for(const v of e)put(nu,s+','+v);
+      for(const [c,cm] of shift){
+        const t=s+c;if(t===0||!r3.has(t))continue;
+        let E=Math.sign(t);for(const [p,j] of factor(t))E*=p**(j%2);
+        if(e.includes(E))direct+=cm*r3.get(t);
+      }
+    }
+    let byLabel=0;for(const [key,w] of nu){
+      const [s,E]=key.split(',').map(Number);
+      assert(w<=r3.get(s));
+      for(const [c,cm] of shift){
+        const t=s+c;if(t===0||!r3.has(t))continue;
+        let e=Math.sign(t);for(const [p,j] of factor(t))e*=p**(j%2);
+        if(e===E)byLabel+=w*cm*r3.get(t);
+      }
+    }
+    assert.equal(byLabel,direct);
+    assert([...nu.values()].reduce((s,w)=>s+w*w,0)<=3*[...r3.values()].reduce((s,w)=>s+w*w,0));
+    tripleMenuHits+=direct;
+  }
+  const mah=(u,v)=>[v**4,9*u**4,v**4-9*u**3*v,3*u*v**3-9*u**4];
+  const two=(u,v)=>[v**3,v**3+6*u**3,v**3-6*u**3,-6*u*u*v];
+  for(const [F,D,k,G0] of [[mah,4,1,9],[two,3,2,6]])for(const transform of [0,1]){
+    const G=G0*(transform?3**D:1), byHead=new Map();
+    for(let u=-8;u<=8;u++)for(let v=1;v<=9;v++)if(gcd(u,v)===1){
+      const U=transform?2*u+v:u,V=transform?u+2*v:v,
+         [a,b,c,d]=F(U,V), rs=[b,c,d], g=rs.reduce((x,y)=>gcd(x,y),0);
+      assert.equal(rs.reduce((x,y)=>x+BigInt(y)**3n,0n),BigInt(k)*BigInt(a)**3n);
+      assert(g);assert.equal(mod(G,g),0);
+      for(const m of [-3,-1,1,2,5]){
+        const xs=rs.map(x=>m*x/g);
+        assert(xs.every(Number.isInteger)); if(m%g!==0)nonintScale++;
+        const q=m*G/g,i=k===1?2:2;
+        assert.equal(G*xs[i],q*rs[i]); shape++;
+        if(xs[i]!==0){assert.equal(mod(G*xs[i],Math.abs(q)),0);byHead.set(xs[i],q);}
+      }
+    }
+    assert(byHead.size>=40);
+  }
+  const cubic=a=>BigInt(a)**3n;
+  for(const t of [2,3,5,7,11,13,17,19]){
+    const V=1+6*t**3, a=1-6*t**3,b=6*t*t,c=cubic(a)-cubic(b);
+    assert.equal(2n-cubic(V),c);
+    let proper=0;
+    for(let j=1;j<=23;j++)for(let m=1;m<=9;m++){
+      const [,x,y,z]=two(j,1),[,u,v,w]=mah(m,1);
+      const left=[b,x,y,z],right=[a,V*u,V*v,V*w],X=left.concat(right);
+      assert.equal(left.reduce((s,r)=>s+cubic(r),0n),right.reduce((s,r)=>s+cubic(r),0n));
+      if(new Set(X).size===8){proper++;stars++;}
+    }
+    assert(proper>=150);
+  }
+  assert(physical>1000&&cod>100&&forgot>100&&mixedExponent>10&&tripleMenuHits>100&&shape>1000&&nonintScale>10&&stars>1000);
+  console.log('PASS actual shifted-rich kernels and rational cones: '+physical+' label incidences ('+forgot+' forgotten-prime instances), '+cod+' actual cohead collisions ('+mixedExponent+' mixed even powers), '+tripleMenuHits+' physical three-prefix-menu completions, '+shape+' rational curve scaling records, '+nonintScale+' nonintegral scales and '+stars+' genuine distinct-root mixed-cubeclass star completions');
+}
