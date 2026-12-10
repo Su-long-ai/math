@@ -382,3 +382,157 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert.equal(T,0);assert.equal(C,0);assert.equal(H,0);assert.equal(I0,I1);
   console.log('PASS live native fixed-lag chart: '+tested+' two-zero conic points, 64 distinct signed-isolated pure cubic roots at p='+pp+', literal chart '+h+'/'+mask+', actual joint (t,C,H,I) return');
 }
+
+
+// Core vertices are the actual two-root chords, NOT four-root vertices in
+// one common exact C. Their four edges use disjoint four-root ticket pools.
+// Check both full 24-root privacy and the 22-root opposite-overlap geometry.
+{
+  const M=71, cube=x=>x*x*x;
+  const phasePrimes=[149,167,173,179,191,197,227,233,239,251,257,263,269,281,293,311,317,347,353,359,383,401,419,431,443,449,461,467,479,491,503,509,521,557,563,569,587,599];
+  for(const p of phasePrimes) {
+    assert(p>2*M&&p%3===2);
+    for(let j=2;j*j<=p;j++)assert(p%j);
+  }
+  const diff=new Map();
+  for(let x=1;x<=M;x++)for(let y=1;y<=M;y++)if(x!==y){
+    const d=cube(x)-cube(y);
+    if(!diff.has(d))diff.set(d,[]);
+    diff.get(d).push([x,y]);
+  }
+  let state=0x91e10da5;
+  const raw=()=>{
+    state^=state<<13;state^=state>>>17;state^=state<<5;
+    return 1+(state>>>0)%M;
+  };
+  const isProper=(roots,sgn)=>{
+    let seen=[0];
+    for(let j=0;j<roots.length;j++)seen=seen.concat(seen.map(w=>w+sgn[j]*cube(roots[j])));
+    return seen[seen.length-1]===0&&!seen.slice(1,-1).includes(0);
+  };
+  const sgn=[1,-1,-1,1,-1,1,1,-1];
+  function makeStock(overlap) {
+    for(let attempt=0;attempt<220000;attempt++){
+      const rawGuess=Array.from({length:overlap?6:8},raw);
+      if(new Set(rawGuess).size!==rawGuess.length)continue;
+      const z=rawGuess;
+      const core=overlap?[[z[0],z[1]],[z[2],z[3]],[z[0],z[4]],[z[2],z[5]]]:
+        [[z[0],z[1]],[z[2],z[3]],[z[4],z[5]],[z[6],z[7]]];
+      const U=core.map(([x,y])=>cube(x)-cube(y));
+      const ts=U.map((v,i)=>v-U[(i+1)%4]);
+      const ids=[...U,...ts].map(Math.abs);
+      if(new Set(ids).size!==ids.length||ids.includes(0))continue;
+      const poss=ts.map(t=>phasePrimes.filter(p=>t%p===0&&t%(p*p)!==0));
+      if(poss.some(v=>!v.length))continue;
+      let ps=null;
+      pchoose: for(const p0 of poss[0])for(const p1 of poss[1])for(const p2 of poss[2])for(const p3 of poss[3])
+        if(new Set([p0,p1,p2,p3]).size===4){ps=[p0,p1,p2,p3];break pchoose;}
+      if(!ps)continue;
+      const used=new Set(z), labels=new Set(ids), tickets=[], Cs=[];
+      for(let i=0;i<4;i++){
+        let pick=null;
+        search: for(const [R,rows] of diff){
+          const S=R-ts[i],C=U[i]-R;
+          if(!C||!(C%ps[i])||Cs.includes(C)||labels.has(Math.abs(R))||labels.has(Math.abs(S))||Math.abs(R)===Math.abs(S)||!diff.has(S))continue;
+          for(const a of rows)for(const b of diff.get(S)){
+            const pair=[...a,...b];
+            if(new Set(pair).size!==4||pair.some(x=>used.has(x)))continue;
+            if(!isProper([...core[i],...core[(i+1)%4],...pair],sgn))continue;
+            pick={a,b,R,S,C};
+            break search;
+          }
+        }
+        if(!pick)break;
+        tickets.push(pick);Cs.push(pick.C);
+        labels.add(Math.abs(pick.R));labels.add(Math.abs(pick.S));
+        for(const r of [...pick.a,...pick.b])used.add(r);
+      }
+      if(tickets.length===4)return {core,U,ts,ps,tickets,Cs,used,attempt};
+    }
+    return null;
+  }
+  const ord=(x,p)=>{for(let y=1;y<p;y++)if(mod(x*y,p)===1)return y;return 0;};
+  const Z=()=>[0,0];
+  const plus=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+  const times=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+  const bar=a=>[a[0],-a[1]];
+  const matrix=()=>Array.from({length:4},()=>Array.from({length:4},Z));
+  const MM=(A,B)=>A.map((r,i)=>r.map((_,j)=>r.reduce((a,v,k)=>plus(a,times(v,B[k][j])),Z())));
+  const close=(a,b)=>assert(Math.abs(a-b)<1e-9*Math.max(1,Math.abs(a),Math.abs(b)));
+  let covChecked=false;
+  for(const overlap of [false,true]){
+    const found=makeStock(overlap);
+    assert(found);
+    const {core,U,ts,ps,tickets,Cs,used,attempt}=found;
+    assert.equal(used.size,overlap?22:24);
+    assert.equal(new Set(Cs).size,4);
+    assert.equal(new Set(ps).size,4);
+    assert.equal(ts.reduce((u,v)=>u+v,0),0);
+    for(const p of ps)assert.equal(new Set([...used].map(x=>Math.min(mod(cube(x),p),mod(-cube(x),p)))).size,used.size);
+    const ticksCore=new Map();
+    for(const d of [...U,...tickets.flatMap(o=>[o.R,o.S])]){ticksCore.set(d,3);ticksCore.set(-d,3);}
+    for(const [i,t] of ts.entries()){
+      const x=[2,-2,2,-2][i];ticksCore.set(t,x);ticksCore.set(-t,x);
+    }
+    const densityDen=128;
+    assert(2*[...ticksCore.entries()].filter(([d])=>d>0).reduce((s,[,r])=>s+Math.abs(r),0)<densityDen);
+    const blocks=[matrix(),matrix(),matrix(),matrix()], base=matrix();
+    let product=[1,0],prodDen=1n,voltage=0n;
+    for(const [i,p] of ps.entries()){
+      const j=(i+1)%4,{a,b,R,S,C}=tickets[i], t=ts[i];
+      assert.equal(R-S,t);
+      assert.equal(U[i]-R,C);assert.equal(U[j]-S,C);
+      assert(mod(C,p)!==0);
+      assert(isProper([...core[i],...core[j],...a,...b],sgn));
+      const d=mod(t/p,p), step=Math.floor(p/32);
+      const ap=mod(step*ord(d,p),p);
+      assert.equal(mod(ap*d,p),step);
+      assert(ap>0&&step>0);
+      const W=[U[i],U[j],R,S,t].reduce((w,z)=>w*ticksCore.get(z),1);
+      const angle=2*Math.PI*step/p;
+      const entry=[W*Math.cos(angle),W*Math.sin(angle)];
+      blocks[i][i][j]=entry;blocks[i][j][i]=bar(entry);
+      base[i][j]=entry;base[j][i]=bar(entry);
+      product=times(product,entry);
+      voltage=voltage*BigInt(p)+BigInt(step)*prodDen;
+      prodDen*=BigInt(p);
+    }
+    const result=blocks.reduce(MM);
+    const trace=result.reduce((s,r,i)=>plus(s,r[i]),Z());
+    close(trace[0],product[0]);close(trace[1],product[1]);
+    assert(trace[0]>0&&trace[1]>0);
+    for(const p of ps)assert(voltage%BigInt(p)!==0n);
+    close(Number(voltage)/Number(prodDen),ps.reduce((s,p)=>s+Math.floor(p/32)/p,0));
+    assert(Number(voltage)/Number(prodDen)>0.07&&Number(voltage)/Number(prodDen)<0.15);
+    if(!covChecked){
+      // Actual extra same-lag tickets on one true edge. On a four-colour
+      // draw, scaled covariance is 4^(8-|union|)-1, zero precisely for
+      // disjoint pairs; root multiplicity squares bound all collision terms.
+      const C0=new Set(core.flat()), Qs=[];
+      for(const [R,rows] of diff){
+        const S=R-ts[0];
+        if(!diff.has(S)||mod(U[0]-R,ps[0])===0)continue;
+        for(const a of rows)for(const b of diff.get(S)){
+          const q=[...a,...b];
+          if(new Set(q).size===4&&q.every(x=>!C0.has(x))&&isProper([...core[0],...core[1],...q],sgn))Qs.push(q);
+        }
+      }
+      assert(Qs.length>=2);
+      const nr=new Map();
+      for(const q of Qs)for(const x of q)nr.set(x,(nr.get(x)??0)+1);
+      let cov=0,disjoint=0,properOverlap=0;
+      for(const a of Qs)for(const b of Qs){
+        const union=new Set([...a,...b]).size;
+        const num=4**(8-union)-1;
+        cov+=num;
+        if(union===8){assert.equal(num,0);disjoint++;}
+        if(union>4&&union<8)properOverlap++;
+      }
+      assert(cov<=255*[...nr.values()].reduce((s,r)=>s+r*r,0));
+      assert(disjoint>0);
+      covChecked=true;
+      console.log('PASS physical ticket covariance: '+Qs.length+' true same-lag tickets, '+disjoint+' disjoint ordered pairs, '+properOverlap+' proper overlap pairs');
+    }
+    console.log('PASS real core/ticket rainbow: '+used.size+' roots, native first digits at '+ps.join(',')+', four distinct exact C '+Cs.join(',')+', signed trace Re>0, voltage='+voltage+'/'+prodDen+' (search '+attempt+')');
+  }
+}
