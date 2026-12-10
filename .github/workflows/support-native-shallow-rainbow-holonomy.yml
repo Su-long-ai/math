@@ -24,6 +24,7 @@ on:
       - 'notes/support-original-ordinary-prime-quotient-anchored-gram.md'
       - 'notes/support-original-native-signed-gap-bilinear-upper.md'
       - 'experiments/check_uniform_planar_cubic_moment_lattice.js'
+      - 'experiments/check_modular_cubic_eighth_shifted_interval_true.js'
       - 'notes/support-original-uniform-planar-cubic-quadratic-lambda6.md'
       - 'experiments/check_native_signed_gap_bilinear_upper.js'
       - 'experiments/check_ordinary_prime_quotient_anchored_gram.js'
@@ -59,3 +60,5 @@ jobs:
       - run: node experiments/check_native_signed_gap_bilinear_upper.js
 
       - run: node experiments/check_uniform_planar_cubic_moment_lattice.js
+
+      - run: node experiments/check_modular_cubic_eighth_shifted_interval_true.js
