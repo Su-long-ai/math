@@ -46,3 +46,26 @@ by a fixed power, using \(Kz^2\le LK_0,\ K_0h/m\le n^{-\eta}\). This is why a be
 Independently assign every bank prime an edge role, uniform on the \(\ell\) slots. For each \(j\), the centred matrices \(({\bf1}_{p:j}-1/\ell)J_p(a_p)\) are independent across \(p\) and mean zero under this *joint* randomization. Matrix Bernstein with the preceding variance and norm bounds gives exponentially small failure of \(\|J_j-J/\ell\|_{op}\le n^{-c}B\); sufficiently large fixed \(\ell\) allows conversion to \(S^\ell\). By averaging fix the actual numerators so conditional role failure remains exponentially small. Score-group and absolute-integer-lag roles now cost \(n^{o(1)}\sqrt m=o(B)\) with power margin since \(m/K_0\gg n^c\). Apply the [long-cycle projection and ticket balance proof](original-long-first-active-native-circulations.md) without using the old coarse \(md\) variance bound. The rounding error for private completions is negligible as \(r B/m\gg T^2/(Lm^5)\) up to the original small power in \(P\), a positive power. This proves (S).
 
 The alternative is exhaustive, not exclusive: either a positive fraction of typical primes loses a positive fraction of their dyad to \(p^3\)-heavy bins, or a positive fraction retain enough for the signed proof. The deep comparison has pre-Jensen physical weights on its two chords, not the full signed fifth measurement. A single optimized phase is not treated as an unbiased measurement, and this argument makes no assertion about \(n^5\) without pricing one or both remaining branches.
+
+## Removing the deep-bin hypothesis on the full original completed chord kernel
+
+**Stronger unconditional necessary consequence of every power excess.** Alternative (S) holds without assuming any upper on deep raw-score bin occupancy and without \(p^3\)-bin trimming. The crucial distinction is between the size of a deep *vertex* bin and the number of actually occurring exact lag names with a prescribed active residue. This second count limits the possible ends of a genuine two-step path, and the very same number improves the Fourier response. Consequently the dense-deep branch above need not be eliminated in order to obtain the circuit. It could still occur; no unconditional upper on \(T\) follows.
+
+Start on the original per-prime true dyad with just the usual raw palette and light **mod-\(p\)** trim, not the optional mod-\(p^3\) deletion. Extract its signed shell as above. For each of its realized \(K_p\le K\) distinct signed integer lags define
+\[
+  g_b=\#\{t\text{ realized on that prime's shell}:\ t/p^e\equiv b\bmod p^2\}.
+\]
+Before testing any frequency, split the shell at that prime by ordinary dyadic sizes \(g\le g_b<2g\). This uses only exact labels and is symmetric under negation. One dyad has signed sum at least the original per-prime positive net divided by the number of dyads; the original total variation still bounds the entire retained variation. Choose a common \(g\) on a \(P/L\) bank. Only **at most \(K/g\) active residues** remain; each has at most \(2g\) actual integer lags. These facts remain true even if some aggregated signed residues vanish. No signs were selected, and all the true proper ticket completions at a kept exact lag remain available.
+
+In the preceding Parseval argument use the smaller support \(K/g\). The common response dyad \(v\) comes on a fraction
+\[
+                 \gamma_p\gg g/(LK v^2),\qquad
+                 v\gg L^{-1}\sqrt{g/K}.
+\]
+For a fixed genuine first step \(u\to v'\) at prime \(p\), any second step contributing to the full-frequency expectation of the square must have active residue *opposite* that of the first. There are at most \(2g\) such exact integer lag names, not \(h\) choices from a deep vertex bin. For each named lag the middle vertex determines the final exact chord score and hence at most \(L\) physical occurrences. Therefore the absolute row-sum bound on the summed unconditioned block squares is at most \(Lmg\). The conditioned variance is at most
+\[
+                 Lmg/\min\gamma_p\ \le\ LmKv^2,
+         \qquad \frac{LmKv^2}{B^2}
+                      \le L\,Kz^2/m\ \le L K_0/m .
+\]
+As above \(K_0/m\ll n^{-c}\) for *every* \(\delta>0\). This cancellation of \(g\) uses the same pre-frequency real-ledger split on both sides; it would be invalid to assume unbiased maximizing modes or to count fictitious intermediate residues. The single-prime degree bound and all margin, role, balanced-completion and signed-trace estimates proved above now apply verbatim. Thus at every fixed power excess there is a positive signed rainbow circulation with \(\ell\) distinct absolute integer lags, \(\ell\) distinct absolute core scores, proper original five-factor octets and private tickets, at **only the first or the first two active digits** on an original \(P/L\) bank. The choice of active depth is common, not separately prescribed in advance. For \(0<\delta\le1/3\) this does not force *only* the first digit; nor does it force full pairwise disjointness of all core endpoints or a common level \(C\). This is a lower on necessary structure, not a proof of the unrestricted eighth moment.
