@@ -102,3 +102,14 @@ Almost all of these retained pairs also have different exact lags on every other
                     q'_{ij}/g_{ij}\ >\ n^{3\delta/2-\epsilon-\eta}
 \]
 coprime both to the **entire** first supplied grid and to each other. This is a same-stock different-anchor prime-support statement. It supplies no common-grid positive mixed phase; it identifies how the two actual stocks must differ.
+
+
+The same arithmetic bound takes a product of any fixed number of previously acquired actual complete grids in place of \(Q\): the product still has polynomial height, the gcd's with the next squarefree packets are squarefree coprime, and the count of possible divisor tuples remains subpower. This gives a longer true fresh-factor construction at **one fixed native integer lag**, with no repeated physical roots. Indeed, discard exact \(t\)'s for which \(W_G(t)\) is a small constant times \(T_G^2/n^8\) or smaller; they contribute only that constant times the lower bound for \(\mathcal W_G\). Also discard exact \(t\)'s where \(W_G(t)<n^{1+\delta-\eta}R(t)\); their paired mass is at most
+\[
+ n^{1+\delta-\eta} \sum_t W_G(t)R(t)
+       \le n^{1+\delta-\eta}\sqrt{\mathcal W_GT_2}
+       \ll n^{-\eta}\mathcal W_G.
+\]
+Thus on a constant fraction of the true paired mass both pointwise inequalities hold. At any such exact \(t\), choose new actual octets one by one. Avoid finitely many old roots at cost \(LnR(t)\) and finitely many equalities to the old five other lags at cost \(Ln^2+LR(t)\) per old record: on a cut sharing a base positive position use the fixed nonzero chord as above (zero is impossible on the good distinct-score stock), and on the complementary cut use the exact translated line \(e-d=\mathrm{constant}\). The entire-grid large-overlap event for the new octet costs at most \(L n^{2+2\delta-4\eta}\). These are all \(o(W_G(t))\) for fixed many earlier records. The two new nonbase packets then carry fresh factors as above, coprime to **all** earlier full packets. One can also avoid any previously read raw signed score, in the same privacy ledger, since a fixed cubic has bounded score fibres.
+
+For any fixed integer \(\ell\ge2\), this produces \(\gg_\ell W_G(t)^\ell\) ordered \(\ell\)-octet records at any retained exact \(t\), with pairwise distinct physical raw roots and distinct five alternate lags, except for the intentionally shared base \(t\). Globally their number is at least \(T_G^{2\ell-1}/(Ln^{8\ell-8})\), by interpolating the true paired lower on the retained lag set between the \(\ell\)-th power and the half-power sum \(\sum\sqrt{W_G}\le n^4\). The fresh primes of each new record are not assumed to determine an old conductor or to align its phase with any earlier record.
