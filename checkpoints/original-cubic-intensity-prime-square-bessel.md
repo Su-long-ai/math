@@ -72,3 +72,18 @@ There is no restriction on amplitude or height of the primes. In the exact expan
  L\{n^4+n^4/K^2+n^5/K^3+n^6/K^4\}/T
 \]
 relative to \(\mu\), with an absolute factor for \(K\ge4\). Thus if \(K\ge n^{(1-\delta)/4+\epsilon}\), a power fraction of the old mass is lost on average at these four coupled slopes. It does **not** follow that four such simultaneous preimages have been supplied by the undilated excess.
+
+**Prime-dependent masks, phases and even depths.** The operator (1) also holds when at each prime the coefficient at \(d\ne0\) is chosen independently with absolute value at most the full original \(r_d\). Indeed each absolute Gram entry is dominated term-by-term by the full nonnegative Gram entry. In particular, writing \(c_t=\mu^{-1}\int_\Omega e(t\theta)\,d\theta\), one has the sign-free original-spectrum estimate
+\[
+ \mu\sum_p\left(\sum_{d\ne0} r_d\,|c_{p^2d}|\right)^2\le L n^2.
+\]
+This allows arbitrary phases/masks of actual cubic chords, not unpriced coefficients at integer lags which need not be such chords.
+
+For every fixed cubic, one may additionally choose **any positive depth \(h(p)\) independently for each prime**, replacing \(p^2\) in (1), (3), the last display and the overlap bound (5) by \(p^{2h(p)}\), with the same constants. Consequently for the *scalar* Bessel bound (3) one can take the supremum over positive even depths separately inside each prime term. The assertions apply to a selected exponent per prime; they do not claim that two distinct exponents of the same prime are coprime.
+
+Here are details to avoid applying the \(e=1,2\) square split with unchanged exponents. Put \(m_p=p^{2h(p)}\) and \(a_s=\sum_p r_{m_p s}\), still \(\|a\|_1\le Ln^2\). The \(p\mid 6s'\) exceptions in a fixed \(s\)-fibre still cost \(L\) by fixed nonzero difference; the selected depth is fixed at \(p\). For all remaining records:
+1. If \(p\nmid j\), then \(j\mid s'\) and the same fixed-gap norm in the \(e=0\) argument has second coordinate \(p^{h(p)}\) rather than \(p\); each integer of that form recovers at most one prime. The zero-norm exceptional fixed gaps still have across-all-primes mass \(Ln\).
+2. If \(p\mid j\) but \(p\nmid Q=(h(u)-h(v))/(u-v)\) for the depressed polynomial \(h(u)=u^3+\kappa u\), all of \(m_p\) divides \(j\), so \(Q\mid s'\). Each \(Q\) gives \(L\) input pairs by the positive-definite cubic divided-difference norm in the [fixed-rank proof](original-fixed-rank-cubic-score-prime-quotient.md); the nonzero difference and \(s'\) force \(m_p\).
+3. For \(p\mid j,\ p\mid Q\), both \(u,v\) are critical modulo \(p\), since \(Q\equiv3u^2+\kappa\bmod p\) and \(u\equiv v\bmod p\). Pairs incident to an actual integer root \(3u^2+\kappa=0\) have across-all-primes nonzero mass \(Ln\) by fixed endpoints and prime divisors. For the remaining roots let \(n_p\) count inputs with nonzero derivative divisible by \(p\); \(\sum_p n_p\le Ln\). For each individual prime the exceptional measure in \(s\) has \(\ell^1\le n_p^2\) and pointwise height at most \(L\) by the nonzero fixed-difference bound. Its \(\ell^2\) norm is \(\le L n_p\). Minkowski gives \(\ell^2\le Ln\) for their sum, which is sufficient even though their combined \(\ell^1\) need not be \(Ln\).
+
+Thus \(\|a\|_2\le Ln\); coprimality of the \(m_p\)'s for distinct primes proves the result. In (6), use \(D=\prod_i m_{p_i}\), giving the same estimate. No extension to every odd exponent for a general nonpure cubic is asserted.
