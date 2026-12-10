@@ -202,7 +202,8 @@ def depth_and_hidden_lattice_controls():
     assert spans[gcore]<= (score(core[-1])-score(core[0]))//gcore
     taboo=rational_excision(spans,p,[1,2],20)
     assert taboo and len(taboo)<p*p
-    print(f"val>=3 control collapses {good[0]} genuine proper nonzero lags to digit zero")
+    print(f"val>=3 control collapses {good[0]} proper original octets on "
+          f"{len(exact_good)} distinct nonzero integer lags to digit zero")
     print(f"primitive-padding control: {count} raw subsets, hidden step 125, "
           f"{len(spans)} admissible divisor names, taboo={len(taboo)}")
 
