@@ -222,3 +222,32 @@ def check_full_lags(u, w):
 
 for u, w in (*FIXTURES[:3], (1024, 104857601)):
     check_full_lags(u, w)
+
+# Independent finite residue certificate for the full-proper-pivot refinement.
+def exact_profile():
+    from itertools import combinations_with_replacement
+    modulus, w, h, j = 10007, 11, 17, 31
+    assert small_factor(modulus) == {modulus: 1}
+    a, d = 36*w*w - 28*w + 6, 3*w*w + 7*w - 3
+    b, c = 30*w*w - 20*w + 4, 27*w*w - 25*w + 5
+    # Use the polynomial residues for U=1; these are not physical Mahler sizes.
+    raw_h = (3*h + 9*h**4, 9*h**4, 1 + 9*h**3)
+    raw_j = (3*j + 9*j**4, 9*j**4, 1 + 9*j**3)
+    values = [0] + [(a*x)**3 % modulus for x in raw_h]
+    values += [(d*x)**3 % modulus for x in raw_j]
+    values += [b**3 % modulus, c**3 % modulus]
+    assert len(set(values)) == 9
+    assert (b**3-a**3) % modulus and (c**3-a**3) % modulus
+    ok = []
+    positive = list(combinations_with_replacement(range(7), 2))
+    negative = list(combinations_with_replacement(range(7), 4))
+    for ii in positive:
+        for jj in negative:
+            if (values[7] + values[8] + sum(values[i] for i in ii)
+                    - sum(values[i] for i in jj)) % modulus == 0:
+                ok.append((ii, jj))
+    assert ok == [((1, 4), (2, 3, 5, 6))]
+    print(f"{len(positive)*len(negative)} signed auxiliary profiles; exactly 1 proper type")
+
+
+exact_profile()
