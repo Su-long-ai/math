@@ -73,4 +73,23 @@ For fixed *different* \(p,q\) and one exact actual fresh difference \(u\), write
 \]
 For one \((p,q,u)\) this is a **linear additive character**, not a Kloosterman sum. Completion of a constant-weight block vanishes over a full period but does not bound the physical weight \(j\mapsto\lambda_{p,p(k_0+qj)}\lambda_{q,q(l_0+pj)}\). The two original higher-lift patterns enter this same integer \(j\). A bounded-variation, Fourier-flatness, or decorrelation estimate must apply to their product on the actual bridge, not only separately to the monotone integer enclosing windows. In the two-digit case at critical raw height and \(P>n\), a pair of *active cells* has at most one exact \((t,t')\) for a given \(u\), since moving both exact labels preserves their difference only in steps divisible by \(p^3q^3\gg Z\). This injectivity does not prevent different \(u\)'s from accumulating in that same cell with signed coherence. Squaring and summing across those \(u\)'s is exactly the additional arithmetic burden identified in (1)–(2).
 
+### Quantitative conditional prices directly on the relative CRT lifts
+
+Two additional sufficient conditions can be tested on the actual triple \((p,q,u)\) or individual active cells. Neither follows from a one-leg forecast.
+
+* Define \(D\) to bound the number of **different fresh differences** \(u\) with \(Q(u)>0\) represented in any one true active cell pair. For fixed \(u\) and a fixed active cell pair, the possible \((t,t')\) lie on a common arithmetic line with step \(p^{d+1}q^{d+1}\) in both coordinates. On \(|t|,|t'|\le Z\) there are at most \(K=O(1+Z/P^{2(d+1)})\) pairs on it. Instead of Cauchy with the crude \(O(G^2)\) total exact products per cell, use the smaller of \(O(G^2)\) and \(KD\). Thus the known trivial \(\sum_u R_H^\ne(u)Q(u)^2\ll L PhT\) suffices if
+\[
+             K D \ll n^{-\epsilon}\frac{G^2 V^8}{PhT}.
+\]
+For two active digits at critical height \(K=O(1)\), the required saving against \(G^2\) at the weakest band is only the fresh bridge occupancy ratio \(n^{-2+2\delta-\epsilon}\). This condition concerns actual physical cubic realizability of the *difference* in a paired lattice, not just the number of available high lift names of either side.
+
+* For fixed \(p,q,u\), extend the actual product coefficient \(w_{p,q,u}(j)\) on the relative CRT lift line by zero outside its physical support, including all reality, sign and pair filters. Let \(\operatorname{TV}(w)=\sum_j|w(j+1)-w(j)|\). As \((a,b)\) range over \(E'_p,E'_q\), the resulting \(\alpha\)'s are distinct reduced classes in \(\mathbb Z/(pq)^d\), each of probability \(1/(|E'_p||E'_q|)\). Partial summation and the elementary geometric progression bound therefore give the rigorous conditional upper for the full original mean cross signal:
+\[
+  |\mathcal B|
+    \ll \log(2P)\sum_{p\ne q,u}
+             \frac{Q(u)\operatorname{TV}(w_{p,q,u})}
+                  {\gamma'_p\gamma'_q}.
+\]
+The numerator-dependent initial phase at \(j=0\) is harmless for this absolute upper. In fact the geometric sums are bounded by \(1/\|\alpha\|\), whose average over the full nonzero residue set is \(O(\log P)\); conditioning loses only the displayed density product. Thus a sufficiently smooth **joint** normalized lift ledger would close the adaptive statistic if the right-hand side were \(o(v^2 S_0 V^4/L)\). Low total variation of unmasked integer intervals is irrelevant if the actual cubic lift products are sparse or oscillatory within those intervals.
+
 Finite check: run the scoped GitHub workflow with `experiments/check_cross_prime_active_covariance.js`. It uses a genuine fixed nonpure cubic and finite actual old/fresh roots. It tests normalization and exact identities, not a presumed asymptotic excess lower.
