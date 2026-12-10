@@ -13,6 +13,8 @@ on:
       - 'notes/support-static-lag-CRT-stride-barrier-and-cubic-upper.md'
       - 'experiments/check_static_lag_CRT_stride_barrier.js'
       - 'experiments/check_sublinear_inert_square_band_projection.js'
+      - 'notes/support-native-distinct-prime-active-covariance.md'
+      - 'experiments/check_cross_prime_active_covariance.js'
       - 'notes/support-fixed-lag-shore-literal-live-upper.md'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
@@ -34,3 +36,5 @@ jobs:
       - run: node experiments/check_static_lag_CRT_stride_barrier.js
 
       - run: node experiments/check_sublinear_inert_square_band_projection.js
+
+      - run: node experiments/check_cross_prime_active_covariance.js
