@@ -2453,9 +2453,9 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       bankChecks++;
       const counts=new Map();
       for(const x of A)counts.set(x%p,(counts.get(x%p)||0)+1);
-      for(let u=1;2*u*u<p;u++)for(let v=1;3*v<u;v++){
+      for(let u=1;2*u*u<p;u++)for(let v=1;2*v<u;v++){
         const X=Math.floor(Math.sqrt(p-2*u*u-v*v));
-        if(X<=0||2*X>=v||X*X+2*u*u+v*v!==p)continue;
+        if(X<=0||X>=u-2*v||X*X+2*u*u+v*v!==p)continue;
         const a=u+2*v,b=v-2*u,c=u-2*v,d=-v-2*u;
         const h=[X+a,X+b,X-a,X-b,X+c,X+d,X-c,X-d];
         if(new Set(h.map(Math.abs)).size!==8||h.some(x=>x===0||Math.abs(x)>N))continue;
@@ -2480,7 +2480,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       }
     }
     const witnessByP=new Map(witness.map(w=>[w.p,w]));
-    assert(witnessByP.size>=4);
+    assert(witnessByP.size>=4, 'N='+N+' isolated primes='+witnessByP.size+' proper count so far='+realOctets);
     const first=[...witnessByP.values()].slice(0,4);
     const D=first.reduce((a,w)=>a*BigInt(w.p)**2n,1n);
     // Unfiltered full alphabet product is forced diagonal by each actual
@@ -2508,9 +2508,13 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     // 512 equally distributed actual indices rather than relabelling them.
     let good=0;
     for(let j=0;j<512;j++){
-      const a=Math.floor(j*m**3/512), z=0.0005/N**3, theta=(a+z)/m**3;
+      const a=Math.floor(j*m**3/512), z=0.0005/N**3, H=BigInt(m)**3n;
       let real=0;
-      for(let i=1;i<=N;i++)real+=Math.cos(2*Math.PI*cube(i)*z)+Math.cos(2*Math.PI*f((m+1)*i)*theta);
+      for(let i=1;i<=N;i++){
+        const b=fB((m+1)*i);
+        const u=(Number((BigInt(a)*b)%H)+Number(b)*z)/Number(H);
+        real+=Math.cos(2*Math.PI*cube(i)*z)+Math.cos(2*Math.PI*u);
+      }
       if(real<N/3)continue;
       good++;
       assert(first.every(w=>w.live.every(d=>Math.cos(2*Math.PI*d*z)>0.999)));
