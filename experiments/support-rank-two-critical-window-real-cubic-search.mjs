@@ -116,9 +116,11 @@ function stats(box,N,H,U,V,k) {
       const n=(L.get(v)||0)+1;L.set(v,n);line=Math.max(line,n+1);
     }
   }
+  let rawGcd=0n,scoreGcd=0n;
+  for(const x of raw){rawGcd=gcd(rawGcd,BigInt(x-raw[0]));scoreGcd=gcd(scoreGcd,cube(x,k)-cube(raw[0],k));}
   const first=raw[0],K=Math.max(Number(box.b)/V,Number(box.c)/U),G=Number(box.g),Eraw=[...dif.values()].reduce((s,v)=>s+v*v,0),D=Math.min(dif.size,sum.size,...slopes.map(s=>s.size)),pitches=t.slice(1).map((q,i)=>q[0]-t[i][0]);
   return {m,W,U,V,k,a:String(box.a),b:String(box.b),c:String(box.c),g:String(box.g),actualN:first,actualH:R,plannedN:N,plannedH:H,K,scoreBoxRank:line===m?1:2,largestCoordinateLine:line,
-     WthirdRatio:m/Math.cbrt(W),rawSpanPerRoot:R/m,rawDiff:dif.size,rawSum:sum.size,mixedMinRawProjection:D,rawEnergyRatio:Eraw/m**3,
+     WthirdRatio:m/Math.cbrt(W),rawSpanPerRoot:R/m,rawDiff:dif.size,rawSum:sum.size,mixedMinRawProjection:D,rawGcd:String(rawGcd),scoreGcd:String(scoreGcd),rawEnergyRatio:Eraw/m**3,
      physicalScaling:{H_over_m2:R/m**2,N_over_m2:first/m**2,N_over_H2:R?first/(R*R):null,highTiltNecessaryRatio:K/(first*Math.pow(Math.max(1,R/m),3)),primitiveRankOneSpanRatio:K/G,rawProjectionNecessaryRatio:D*W/m**4},
      averageGap:R/Math.max(1,m-1),medianGap:pitches.sort((x,y)=>x-y)[pitches.length>>1],points:t,seedFamily:box.family};
 }
@@ -308,6 +310,39 @@ function complete(L,k,nexp,hexp){
   console.log(JSON.stringify({complete:{L,k,W,N,H,coeffByG,m0,exactCoefficientPairs:total,triples:tripleChecks,retainedDeterminants:detChecks,allResidueGroups:rows,horizontalCertifiedSkips:skipped,best,bruteValues,
     scope:'all b,c in the stated primitive positive sorted domain for boxes with a noncollinear coordinate triple; ties use one exact maximizing translate per residue group'},top,nonDense}));
 }
+
+function pheight(a,p){let e=0;while(a!==0&&a%p===0){a/=p;e++;}return e;}
+function mathWindowCubicCosets(k){
+  let checks=0,rootRecords=0,tightExample=[];
+  for(const q of [125,128,256,625,1024,2187,2401,3125,6561,49*125,16*27*49]){
+    let n=q,qd=1,allowed=1,del=[];
+    for(let p=2;p<=n;p++)if(n%p===0){
+      let e=0;while(n%p===0){n/=p;e++;}
+      if(k===0){qd*=p**Math.ceil(e/3);allowed*=3;del.push([p,e,'cube']);}
+      else if(3*k%p!==0){
+        qd*=p**Math.ceil(e/2);allowed*=6;del.push([p,e,'good']);
+      } else {
+        const B=1+pheight(3,p)+Math.ceil(pheight(k,p)/2),z=Math.max(0,Math.ceil((e-B+1)/2));
+        qd*=p**z;allowed*=2*p**B;del.push([p,e,'bad',B]);
+      }
+    }
+    const R=Array.from({length:q},(_,x)=>im(x**3+k*x,q));
+    for(const x0 of [0,1,2,3,5,7,11,13,27,111,153,197]){
+      const r=im(x0**3+k*x0,q),roots=[];
+      for(let x=0;x<q;x++)if(R[x]===r)roots.push(x);
+      const classes=new Set(roots.map(x=>x%qd));assert(classes.size<=allowed);
+      for(const [p,e,mode,B] of del){
+        const pe=p**e,depth=mode==='cube'?Math.ceil(e/3):mode==='good'?Math.ceil(e/2):Math.max(0,Math.ceil((e-B+1)/2));
+        const local=new Set();for(let X=0;X<pe;X++)if(im(X**3+k*X-r,pe)===0)local.add(X%(p**depth));
+        assert(local.size<=(mode==='cube'?3:mode==='good'?6:2*p**B));
+      }
+      if(k===-3&&q===625&&x0===1 || k===0&&q===3125&&x0===0)tightExample.push([q,r,roots.length,qd,classes.size]);
+      checks++;rootRecords+=roots.length;
+    }
+  }
+  console.log(JSON.stringify({centeredScoreCosets:{cubicKappa:k,checks,rootRecords,tightExample}}));
+}
+for(const k of [0,-3,-7])mathWindowCubicCosets(k);
 if(process.env.RANK2_MODE==='small'){
   for(const L of [8,12,16,20])for(const k of [0,-7])complete(L,k,.66,.61);
 } else {
