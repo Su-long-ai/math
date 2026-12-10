@@ -2425,7 +2425,10 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const f = x => x*x*x;
   const fB = x => BigInt(x)**3n;
   let bankChecks=0, realOctets=0, isolatedOctets=0, centeredHaarCases=0, foldedBandChecks=0, signVetoes=0;
-  const actual=[];
+  const actual=[];let shared16=0;
+  const modB=(a,p)=>(a%p+p)%p;
+  function inv(a,p){let u=modB(a,p),v=p,b=1n,c=0n;while(v){const q=u/v;[u,v]=[v,u-q*v];[b,c]=[c,b-q*c];}assert(u===1n);return modB(b,p);}
+  function nearUnit(p,d){const N=p*p;let k=(N+d/2n)/d;if(k%p===0n)k+=(N>=k*d?1n:-1n);assert(k>0n&&k%p!==0n&&((k*d<N)?N-k*d:k*d-N)<=d);return k;}
   // Exact degree-three coefficients for each of the 254 nonempty proper
   // source-minus-target subwords, not just an interpolation at one point.
   const forms=[[1,2],[-2,1],[-1,-2],[2,-1],[1,-2],[-2,-1],[-1,2],[2,1]];
@@ -2480,6 +2483,25 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       }
     }
     const witnessByP=new Map(witness.map(w=>[w.p,w]));
+    // Exact cross-prime p²-digit phases on true disjoint 16-root records
+    // sharing their real ordinary quotient s after the common slab scale.
+    const m3=BigInt(m)**3n;
+    for(let i=0;i<witness.length;i++)for(let j=i+1;j<witness.length;j++){
+      const U=witness[i],V=witness[j],p=BigInt(U.p),q=BigInt(V.p);
+      if(p===q||new Set(U.E.concat(U.F,V.E,V.F)).size!==16)continue;
+      const s=U.t/(p*m3);
+      if(s<=0n||U.t!==p*m3*s||V.t!==q*m3*s)continue;
+      let S=1n;while(2n*S<=s)S*=2n;
+      const kp=nearUnit(p,12n*S),kq=nearUnit(q,48n*S),
+        ap=modB(kp*inv(m3,p*p),p*p),aq=modB(kq*inv(m3,q*q),q*q);
+      assert(ap%p!==0n&&aq%q!==0n&&U.t%(p*p)!==0n&&V.t%(q*q)!==0n);
+      const A0=modB(ap*(U.t/p),p*p),B0=modB(aq*(V.t/q),q*q);
+      assert(A0===kp*s&&B0===kq*s);
+      const d=Number(A0)/Number(p*p)-Number(B0)/Number(q*q);
+      assert(Math.abs(d-Number(s)/Number(16n*S))<=Number(s)*(1/Number(p*p)+1/Number(q*q)));
+      assert(d>0.06&&d<0.13&&Math.cos(2*Math.PI*d)>.6);
+      shared16++;
+    }
     assert(witnessByP.size>=4, 'N='+N+' isolated primes='+witnessByP.size+' proper count so far='+realOctets);
     const first=[...witnessByP.values()].slice(0,4);
     const D=first.reduce((a,w)=>a*BigInt(w.p)**2n,1n);
@@ -2523,6 +2545,112 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     foldedBandChecks+=good;
     actual.push(first.map(w=>w.p).join(','));
   }
-  assert(bankChecks>=50&&realOctets>=30&&isolatedOctets>=20&&centeredHaarCases===3);
-  console.log('PASS four reciprocal square inert bank obstruction: '+bankChecks+' true full-alphabet p² injections, '+realOctets+' proper shallow same-level octets, '+isolatedOctets+' full-palette isolated, '+centeredHaarCases+' exact distinct-prime Haar convolutions, '+foldedBandChecks+' actual same-circle high points; banks '+actual.join(' | '));
+  assert(bankChecks>=50&&realOctets>=30&&isolatedOctets>=20&&centeredHaarCases===3&&shared16>0);
+  console.log('PASS four reciprocal square inert bank obstruction: '+bankChecks+' true full-alphabet p² injections, '+realOctets+' proper shallow same-level octets, '+isolatedOctets+' full-palette isolated, '+centeredHaarCases+' exact distinct-prime Haar convolutions, '+foldedBandChecks+' actual same-circle high points, '+shared16+' shared-quotient private 16-root nonprincipal phase pairs; banks '+actual.join(' | '));
+}
+
+
+// Same exact levels and genuine nonuniform raw weights. Test collisions,
+// worst-case complete-source forecasts, same-sign unrelated window edges,
+// genuinely late interval offsets, and the high-shell sorted short lag.
+{
+  const cv=(a,b)=>{
+    const c=new Map();
+    for(const [x,s] of a)for(const [y,t] of b)c.set(x+y,(c.get(x+y)||0)+s*t);
+    return c;
+  };
+  const ae=a=>[...a.values()].reduce((s,x)=>s+x*x,0);
+  let modes=0, late=0, slots=0, signed=0, nests=0, normLinks=0;
+  for(const kap of [0,-7,5])for(const seed of [0,1]){
+    const A=[96,99,100,106,109,116,120,127,129,136,141,144].map((x,i)=>x+seed*(i%4));
+    assert(new Set(A).size===A.length);
+    const w=x=>1+((x+2*seed)%5),f=x=>x**3+kap*x;
+    const W=[5,11,17,23],bin=(x,l)=>Math.floor((x+3*l)/W[l]);
+    const Q=new Map(),coef=new Map(),local=[];
+    for(let l=0;l<4;l++){
+      const p=new Map();
+      for(const x of A)for(const y of A)if(bin(x,l)===bin(y,l)){
+        const d=f(x)-f(y);p.set(d,(p.get(d)||0)+w(x)*w(y));
+      }
+      local.push(ae(cv(p,p)));
+    }
+    for(const x of A)for(const y of A)for(const z of A)for(const v of A){
+      const a=[x,y,z,v],C=f(x)-f(y)+f(z)-f(v),m=w(x)*w(y)*w(z)*w(v),
+        t=a.map(bin).join(',');
+      if(!Q.has(C))Q.set(C,[]);
+      Q.get(C).push({a,m,t});
+      coef.set(C,(coef.get(C)||0)+m);
+    }
+    const T=ae(coef),G0=local[0]**.25*T**.75;
+    let plus=0,mixed=0;
+    for(const [C,rows] of Q)for(const E of rows){
+      if(bin(E.a[2],0)===bin(E.a[0],0)+1)plus+=coef.get(C)*E.m;
+      if(bin(E.a[1],0)===bin(E.a[0],0)+1)mixed+=coef.get(C)*E.m;
+    }
+    assert(plus>0&&mixed>0&&Math.max(plus,mixed)<=G0*(1+1e-10));
+    signed+=2;
+    for(let k=1;k<=4;k++){
+      let R=0, hits=0,lateIntervalHits=0;
+      const J=3;
+      for(const rows of Q.values()){
+        const C=new Map();
+        for(const E of rows){
+          const t=E.t.split(',').slice(0,k).join(',');
+          C.set(t,(C.get(t)||0)+E.m);
+        }
+        R+=ae(C);
+        const choices=[...C.entries()].sort((a,b)=>b[1]-a[1]);
+        for(const E of rows){
+          const m=choices.length, S=new Set();
+          for(let j=0;j<Math.min(J,m);j++){
+            const i=(j+(E.a[0]+E.a[3])%m)%m;
+            if(!S.has(i)){hits+=E.m*choices[i][1];S.add(i);}
+          }
+          // Late offsets depend on the whole source, not on C alone.
+          const lo=E.a.slice(0,k).map((x,l)=>x-(E.a[(l+1)%4]%W[l]));
+          const ids=new Set();
+          for(let b=0;b<(1<<k);b++)ids.add(lo.map((x,l)=>bin(x+((b>>l)&1)*W[l],l)).join(','));
+          assert(ids.size<=2**k);
+          for(const F of rows)if(F.a.slice(0,k).every((x,l)=>x>=lo[l]&&x<=lo[l]+W[l])){
+            assert(ids.has(F.t.split(',').slice(0,k).join(',')));
+            lateIntervalHits+=E.m*F.m;
+          }
+        }
+      }
+      const U=local.slice(0,k).reduce((p,x)=>p*x**.25,1)*T**(1-k/4);
+      assert(R>0&&R<=U*(1+1e-10)&&hits<=Math.sqrt(J*T*R)*(1+1e-10));
+      assert(lateIntervalHits>0&&lateIntervalHits<=Math.sqrt(2**k*T*R)*(1+1e-10));
+      modes++;late++;slots+=k;
+    }
+    // Independent genuine first/second raw windows, high same tail, one
+    // integer lag rather than separate score labels predicted modulo a prime.
+    const I=A.slice(0,5),J=A.slice(-5), cI=101+seed,cJ=137+seed,
+      der=x=>3*x*x+kap, pairs=new Map();
+    for(const x of I)for(const y of I)if(x!==y)for(const u of J)for(const v of J)if(u!==v){
+      const j=x-y,k=u-v,t=f(x)-f(y)-f(u)+f(v),X=x+y,Y=u+v;
+      if(t===0)continue;
+      assert(4*t===j*(3*X*X+j*j+4*kap)-k*(3*Y*Y+k*k+4*kap));
+      const err=Math.abs(der(cI)*j-der(cJ)*k-t);
+      assert(err<=12*Math.max(...A)*(Math.abs(j)*12+Math.abs(k)*12));
+      if(!pairs.has(t))pairs.set(t,new Set());
+      pairs.get(t).add(j+':'+k);
+      normLinks++;
+    }
+  }
+  const kap=0,f=x=>x**3+kap*x,Y=120,W=3,H=Y*W*W;
+  for(let a=Y;a<184;a++)for(let b=a+W+1;b<193;b++)for(let c=b+W+1;c<203;c++){
+    const d0=Math.cbrt(f(b)+f(c)-f(a));
+    for(const d of [Math.floor(d0),Math.ceil(d0)]){
+      if(d<=c+W||d>235)continue;
+      const vals=[f(a),f(b),f(c),f(d)];
+      const t=vals[0]-vals[1]-vals[2]+vals[3];
+      if(t===0||Math.abs(t)>H)continue;
+      assert(b-a>d-c);
+      assert(Math.abs(vals[0]+vals[1]-vals[2]-vals[3])>H);
+      assert(Math.abs(vals[0]-vals[1]+vals[2]-vals[3])>H);
+      nests++;
+    }
+  }
+  assert(modes===24&&late===24&&slots===60&&signed===12&&nests>20&&normLinks>100);
+  console.log('PASS true raw window and short-lag receivers: '+modes+' weighted exact-C family collisions, '+late+' fully source-adaptive interval forecasts, '+signed+' signed static operator masks, '+normLinks+' different high-center lag comparisons, '+nests+' genuine nested nonzero short-lag cases');
 }
