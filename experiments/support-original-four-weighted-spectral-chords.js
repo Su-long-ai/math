@@ -2654,3 +2654,112 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(modes===24&&late===24&&slots===60&&signed===12&&nests>20&&normLinks>100);
   console.log('PASS true raw window and short-lag receivers: '+modes+' weighted exact-C family collisions, '+late+' fully source-adaptive interval forecasts, '+signed+' signed static operator masks, '+normLinks+' different high-center lag comparisons, '+nests+' genuine nested nonzero short-lag cases');
 }
+
+
+// Actual p|t gap phases, original-band chord factors, raw-window operator
+// masks and proper centered ratio Fourier/Mellin. Includes exact same-score
+// and repeated-root corrections before reading a nonprincipal deviation.
+{
+  const mod=(x,p)=>(x%p+p)%p, pi2=2*Math.PI;
+  const close=(x,y,tol=1e-8)=>Math.abs(x-y)<=tol*Math.max(1,Math.abs(x),Math.abs(y));
+  const inv=(a,p)=>{for(let i=1;i<p;i++)if(a*i%p===1)return i;throw new Error('nonunit');};
+  const indexes=(p)=>{
+    for(let g=2;g<p;g++){
+      const out=new Array(p).fill(-1); let u=1,l=0;
+      while(out[u]<0){out[u]=l++;u=u*g%p;}
+      if(l===p-1)return out;
+    }
+    throw new Error('no primitive root');
+  };
+  const cf=(a,p,k,logs=null)=>{
+    let re=0,im=0;
+    for(let j=0;j<p;j++)if(a[j]){
+      const r=pi2*k*(logs?logs[j]/(p-1):j/p);
+      re+=a[j]*Math.cos(r);im+=a[j]*Math.sin(r);
+    }
+    return [re,im];
+  };
+  const power=([x,y])=>x*x+y*y;
+  const size=([x,y])=>Math.hypot(x,y);
+  let regs=0,baseCorrections=0,rootCorrections=0,octets=0,cells=0,maxRel=0,windows=0;
+  for(const [N,p] of [[27,101],[39,149],[51,197]]){
+    const m=N+1, H=m**3, A=Array.from({length:N},(_,i)=>i+1),
+      full=A.map(x=>m*x).concat(A.map(x=>(m+1)*x)),
+      f=x=>x**3, logs=indexes(p), invs=Array.from({length:p},(_,x)=>x?inv(x,p):0);
+    assert(p%3===2&&p>2*N);
+    const band=[];
+    for(let b=0;b<64;b++){
+      const k=Math.floor(H*b/64),z=(1+(b%5))*.0004/(N**3);
+      const th=(k+z)/H;
+      let re=0,im=0;
+      for(const x of full){
+        const v=f(x);
+        const rr=pi2*((Number((BigInt(k)*BigInt(v))%BigInt(H))+v*z)/H);
+        re+=Math.cos(rr);im+=Math.sin(rr);
+      }
+      if(Math.hypot(re,im)>=N)band.push(z,-z);
+    }
+    assert(band.length>=32);
+    const memo=new Map(),c=t=>{
+      const h=Math.abs(t);if(!memo.has(h))memo.set(h,band.reduce((a,z)=>a+Math.cos(pi2*h*z),0)/band.length);
+      return memo.get(h);
+    };
+    const byP=Array.from({length:p},()=>[]), raw=[];
+    for(const x of A)for(const y of A)if(x!==y){
+      const gap=mod(m*(x-y),p),d=f(x)-f(y),u=mod(d,p);
+      const h=[x,y,gap,d,c(d),Math.floor((x-1)/7)*16+Math.floor((y-1)/7)];
+      byP[u].push(h);raw.push(h);
+    }
+    for(const row of byP){
+      assert(row.length===new Set(row.map(x=>x[2])).size);
+      cells+=row.length;
+    }
+    const ar=()=>new Array(p).fill(0), B=new Map();
+    for(const row of byP)for(const X of row)for(const Y of row){
+      const t=X[3]-Y[3];B.set(t,(B.get(t)||0)+X[4]*Y[4]);
+    }
+    for(const fullOctet of [false,true]){
+      const allRatio=ar(),zeroRatio=ar(),overlapRat=ar(),propRatio=ar(),propProd=ar(),winProd=ar(),winRatio=ar();
+      let diag=0,winDiag=0;
+      for(const row of byP)for(const X of row)for(const Y of row){
+        const t=X[3]-Y[3],v=X[4]*Y[4]*c(t)*(fullOctet?B.get(t):1);
+        const h=X[2]*invs[Y[2]]%p,g=X[2]*Y[2]%p;
+        allRatio[h]+=v;
+        if(h===1){assert(X===Y);diag+=v;}
+        if(X[5]===Y[5]+1){winProd[g]+=v;winRatio[h]+=v;}
+        if(t===0){zeroRatio[h]+=v;if(h!==1)baseCorrections++;continue;}
+        if(new Set([X[0],X[1],Y[0],Y[1]]).size<4){overlapRat[h]+=v;rootCorrections++;continue;}
+        propRatio[h]+=v; propProd[g]+=v;
+        if(fullOctet)octets++;
+      }
+      assert(close(diag,raw.reduce((s,X)=>s+X[4]**2,0)*(fullOctet?B.get(0):1)));
+      assert(propRatio[0]===0&&propRatio[1]===0);
+      const W=propRatio.reduce((a,b)=>a+b,0), nullBase=ar(); 
+      for(let h=2;h<p;h++)nullBase[h]=W/(p-2);
+      const rest=propRatio.map((x,j)=>x-nullBase[j]);
+      let L2A=0,L2M=0,cur=0;
+      for(let k=0;k<p-1;k++){
+        const [M,Im]=cf(allRatio,p,k,logs);
+        assert(M>-1e-8&&close(Im,0));
+        if(k===0)continue;
+        const a=cf(zeroRatio,p,k,logs),b=cf(overlapRat,p,k,logs),v=cf(propRatio,p,k,logs);
+        assert(close(M-a[0]-b[0],v[0])&&close(Im-a[1]-b[1],v[1]));
+        L2M+=power([v[0]+W/(p-2),v[1]]);
+      }
+      for(let xi=1;xi<p;xi++){
+        const v=cf(rest,p,xi);
+        L2A+=power(v);cur=Math.max(cur,size(v));
+        assert(size(cf(allRatio,p,xi))<=Math.sqrt(p)*diag*(1+1e-10));
+        assert(Math.max(size(cf(winProd,p,xi)),size(cf(winRatio,p,xi)))<=Math.sqrt(p)*diag*(1+1e-10));
+        windows+=2;
+      }
+      assert(close(L2A,p/(p-1)*L2M));
+      const Q1=cf(propRatio,p,(p-1)/2,logs),Q2=cf(propProd,p,(p-1)/2,logs);
+      assert(close(Q1[0],Q2[0])&&close(Q1[1],Q2[1]));
+      maxRel=Math.max(maxRel,cur/(Math.sqrt(p)*diag));
+      regs++;
+    }
+  }
+  assert(regs===6&&baseCorrections>0&&rootCorrections>0&&octets>1000&&cells>1000&&windows>1000);
+  console.log('PASS genuine same-p gap Fourier null: '+regs+' actual four-/eight-root amplitude panels; '+cells+' injective physical score-gap cells, '+baseCorrections+' non-self exact score ties, '+rootCorrections+' physical overlap corrections, '+octets+' actual bottom-coupled top pairs; '+windows+' window mask Fourier bounds; normalized centered max '+maxRel.toFixed(6));
+}
