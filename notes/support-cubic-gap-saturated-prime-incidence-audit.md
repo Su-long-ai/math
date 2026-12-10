@@ -43,3 +43,7 @@ The [solid high-band theorem](https://github.com/Su-long-ai/math/blob/9978a00a8a
                                    M^\varepsilon n^{6-1/r}.
 \]
 Equivalently it excludes genuine scalar excess \(n^{5+\delta}\) in that fixed-constant branch when \(\delta>1-1/r\) with margin. Using the actual axis profile may be better: when \(W=n^{3-\delta+o(1)}\), take \(J=n^{1-\delta+\epsilon}\); then occupancy \(\gg n\) forces \(\prod_i\min(H_i,O(J))\ge n^{1-o(1)}\). None of these proves that the subpower-loss 18-root compact model itself has a fixed rank, or yields a rank-uniform power saving when the number of actual long directions grows.
+
+## Official real regression
+
+The [GitHub Actions run 48558018831](https://github.com/Su-long-ai/math/actions/runs/48558018831), job 149192425005 at [60215a90](https://github.com/Su-long-ai/math/commit/60215a9050344419d8f5f74b1d2f52995de2dc1b), ran the actual cubic coefficient graphs. The pure cubic-prime audit passed ranks 1–5, 54,530 true edges, 3,825 actual same-prime collisions, and 34,685 dual fibre checks. The elementary unpruned single/square dilation passed 24 pure/nonpure shapes, 215,000 physical edges, all \(p\)-adic codegree arms and the actual nonpure degeneracy cut. The saturated graph passed 28 proper/nonproper shape panels, 347,880 true edges, 84,979 live codegrees and 7,120 distinct zero-image directions that correctly produced no common right vertex. These checks validate the exact physical graph and pruning, not the asymptotic divisor or rank bound.
