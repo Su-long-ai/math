@@ -32,15 +32,16 @@ const pp=primes.map(p=>p**3n);
 const crtMod=pp.reduce((a,b)=>a*b,1n);
 let st=60781023;
 function mix(){st^=st<<13;st^=st>>>17;st^=st<<5;return BigInt(st>>>0);}
+function buildRows(depth){
 const rows=[];
 for(let i=0;i<m;i++){
   let a=0n,b=0n,q=1n;
   for(const [j,p] of primes.entries()){
-    const {G,rs}=banks[j],r=rs[i];
-    const a1=r.a+p*mod((BigInt(i)-(chart(r.a,r.b).U-G)/p)*inv(r.J,p),p);
-    const d2=((chart(a1,r.b).U-G)/p-BigInt(i))/p;
+    const {G,rs}=banks[j],r=rs[i], digit=p**BigInt(depth-1)*BigInt(i);
+    const a1=r.a+p*mod((digit-(chart(r.a,r.b).U-G)/p)*inv(r.J,p),p);
+    const d2=((chart(a1,r.b).U-G)/p-digit)/p;
     const a2=a1+p*p*mod(-d2*inv(r.J,p),p);
-    assert.equal(mod((chart(a2,r.b).U-G)/p,p*p),BigInt(i));
+    assert.equal(mod((chart(a2,r.b).U-G)/p,p*p),digit);
     a=crt(a,q,a2,pp[j]);b=crt(b,q,r.b,pp[j]);q*=pp[j];
   }
   a+=crtMod*(2_000_000n+mix()%900_000n);
@@ -48,10 +49,13 @@ for(let i=0;i<m;i++){
   const E=chart(a,b);assert.equal(E.U-E.R,2n);
   for(const [j,p] of primes.entries()){
     assert.equal(mod(E.U,p),banks[j].G);
-    assert.equal(mod((E.U-banks[j].G)/p,p*p),BigInt(i));
+    assert.equal(mod((E.U-banks[j].G)/p,p*p),p**BigInt(depth-1)*BigInt(i));
   }
   rows.push(E);
 }
+return rows;
+}
+const rows=buildRows(1);
 assert.equal(new Set(rows.flatMap(x=>x.raw)).size,4*m);
 assert.equal(new Set(rows.map(x=>x.U)).size,m);
 for(const i of rows)for(const j of rows)if(i!==j)for(const p of primes){
@@ -130,3 +134,5 @@ console.log(JSON.stringify({verification:"PASS",C:2,actualRoots:4*m,
   minimumCosine:min,wholePhysicalCyclicRealLower:weight-originalWeightError,
   latePrimeForecasts:forecasts,CRTActualResidueRecoveries:uniqueResidue,
   criticalHeightOrFullEighthExcessClaim:false}));
+
+module.exports={buildRows,rows,primes};
