@@ -56,3 +56,19 @@ for(let {J,singular} of tests){
 }
 if(!pow.regular||!pow.singular||!pow.exactzero)throw Error("missing required branches");
 console.log(JSON.stringify({realOldLagNames:h.size,privateTwentyRootBridges:br.length,example:z,maxFreshChordResidue:B,tests:pow}));
+
+const positiveMod=(x,p)=>(x%p+p)%p;
+const row=new Map(),col=new Map();
+let passed=0, opposite=0;
+for(let E of br){
+ const r=(E.p*17+E.q*23)%E.p;
+ if(positiveMod(E.d1,E.p)===r){
+  const a=E.p+":"+E.q+":"+E.t,b=E.p+":"+E.q+":"+E.T;
+  row.set(a,(row.get(a)||0)+1); col.set(b,(col.get(b)||0)+1);passed++;
+ }
+ const r1=positiveMod(E.t+17*E.q,E.p),r2=positiveMod(E.T-23*E.p,E.q);
+ if(positiveMod(E.d1,E.p)===r1 && positiveMod(E.d2,E.q)===r2)opposite++;
+}
+let mr=Math.max(...row.values()),mc=Math.max(...col.values());
+if(!passed||!opposite||mr>B*B||mc>B*B)throw Error("missing or overfull crossed palette");
+console.log(JSON.stringify({arbitraryPrimePairPalette:passed,overlappingSidePredictors:opposite,maxBlockRow:mr,maxBlockColumn:mc,bound:B*B}));
