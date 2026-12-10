@@ -744,3 +744,125 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(trace[0]>0&&Number(trimW)/Number(fullW)>0.45);
   console.log('PASS native long loop: 6 real first-active prime roles '+ps.join(',')+', levels '+levels.join(',')+', 36 roots in every retained completion, '+privateOut.length+'/'+outs.length+' physically private, '+chosenCount+' selected by phase-blind weighted prefix, voltage '+Uclock+'/'+Dclock+' (search '+attempt+')');
 }
+
+
+// Fixed-C specialization: keep full actual four-root vertices, not the
+// earlier variable-C core/ticket graph. Verify the exact survival multiplier
+// of independent prime roles and physical root roles on all closed walks.
+{
+  const L=83,ell=6,g=x=>x*x*x;
+  const prime=p=>{for(let d=2;d*d<=p;d++)if(!mod(p,d))return false;return p>1;};
+  const bank=Array.from({length:670},(_,i)=>i+173).filter(p=>p%3===2&&prime(p));
+  const roots=[];
+  const chords=new Map();
+  for(let a=1;a<=L;a++)for(let b=1;b<=L;b++)if(a!==b){
+    const U=g(a)-g(b);
+    if(!chords.has(U))chords.set(U,[]);
+    chords.get(U).push([a,b]);roots.push({U,a,b});
+  }
+  const goodOctet=(e,f)=>{
+    const z=[...e.z,...f.z], gs=[1,-1,-1,1,-1,1,1,-1];
+    if(new Set(z).size!==8)return false;
+    let s=[0];
+    for(let i=0;i<8;i++)s=s.concat(s.map(w=>w+gs[i]*g(z[i])));
+    return s[255]===0&&!s.slice(1,255).includes(0);
+  };
+  let state=0x8602513a;
+  const next=n=>{state^=state<<13;state^=state>>>17;state^=state<<5;return (state>>>0)%n;};
+  let chosen=null, tried=new Set();
+  choose: for(let pass=0;pass<220;pass++){
+    const C=roots[next(roots.length)].U-roots[next(roots.length)].U;
+    if(!C||tried.has(C))continue;
+    tried.add(C);
+    const R=[];
+    for(const {U,a,b} of roots)if(chords.has(U-C))for(const [c,d] of chords.get(U-C)){
+      if(new Set([a,b,c,d]).size===4)R.push({U,V:U-C,z:[a,b,c,d]});
+    }
+    if(R.length<14)continue;
+    if(R.length>180)R.splice(180);
+    const names=R.map((_,i)=>R.map((__,j)=>{
+      if(i===j||!goodOctet(R[i],R[j]))return [];
+      const t=R[i].U-R[j].U;
+      if(!t)return [];
+      return bank.filter(p=>t%p===0&&t%(p*p)!==0&&C%p!==0);
+    }));
+    for(let sample=0;sample<1400;sample++){
+      const first=next(R.length), ids=[first], raw=new Set(R[first].z),marks=[];
+      const seenLabels=new Set([Math.abs(R[first].U),Math.abs(R[first].V)]);
+      if(seenLabels.size!==2)continue;
+      for(let i=1;i<ell;i++){
+        const prev=ids[i-1],options=[];
+        for(let j=0;j<R.length;j++){
+          if(R[j].z.some(x=>raw.has(x)))continue;
+          const U=Math.abs(R[j].U),V=Math.abs(R[j].V),T=Math.abs(R[prev].U-R[j].U);
+          if(new Set([U,V,T]).size!==3||[U,V,T].some(x=>seenLabels.has(x)))continue;
+          for(const p of names[prev][j])if(!marks.includes(p)){
+            if(i<ell-1)options.push([j,p,0]);
+            else {
+              const T0=Math.abs(R[j].U-R[first].U);
+              if([U,V,T].includes(T0)||seenLabels.has(T0))continue;
+              for(const q of names[j][first])if(p!==q&&!marks.includes(q))options.push([j,p,q]);
+            }
+          }
+        }
+        if(!options.length)break;
+        const [j,p,q]=options[next(options.length)];
+        ids.push(j);marks.push(p);if(q)marks.push(q);
+        R[j].z.forEach(x=>raw.add(x));
+        [R[j].U,R[j].V,R[prev].U-R[j].U].forEach(x=>seenLabels.add(Math.abs(x)));
+      }
+      if(ids.length===ell){chosen={rows:ids.map(i=>R[i]),C,marks,raw,pass};break choose;}
+    }
+  }
+  assert(chosen);
+  const {rows,C,marks,raw,pass}=chosen;
+  assert.equal(raw.size,4*ell);
+  assert.equal(new Set(marks).size,ell);
+  const edges=rows.map((r,i)=>{
+    const s=rows[(i+1)%ell],p=marks[i],t=r.U-s.U;
+    assert.equal(r.U-r.V,C);assert.equal(s.U-s.V,C);assert.equal(t,r.V-s.V);
+    assert(t%p===0&&t%(p*p)!==0&&C%p!==0&&goodOctet(r,s));
+    assert.equal(new Set([...raw].map(x=>Math.min(mod(g(x),p),mod(-g(x),p)))).size,raw.size);
+    const digit=mod(t/p,p), b=Math.floor(p/48);
+    let a=1;while(mod(a*digit,p)!==b)a++;
+    assert(a>0&&a<p);
+    return {p,t,b,a};
+  });
+  const ticks=new Map();
+  for(const {U,V} of rows)for(const d of [U,V]){ticks.set(d,3);ticks.set(-d,3);}
+  for(const [i,{t}] of edges.entries()){
+    const a=(i===1||i===3)?-2:2;
+    assert(!ticks.has(t)&&!ticks.has(-t));ticks.set(t,a);ticks.set(-t,a);
+  }
+  assert(2*[...ticks].filter(([d])=>d>0).reduce((s,[,c])=>s+Math.abs(c),0)<512);
+  let sumPrivate=0,sumExpected=0,admissible=0,allWalks=0;
+  const step=(path)=>{
+    if(path.length===ell+1){
+      if(path[0]!==path[ell])return;
+      allWalks++;
+      const pp=[],rr=[];
+      let arg=0,W=1;
+      for(let i=0;i<ell;i++){
+        const a=path[i],b=path[i+1],forward=b===(a+1)%ell;
+        const {p,t,b:digit}=edges[forward?a:b];
+        arg+=(forward?1:-1)*digit/p;pp.push(p);rr.push(...rows[a].z);
+        W*=ticks.get(rows[a].U)*ticks.get(rows[a].V)*ticks.get(rows[b].U)*ticks.get(rows[b].V)*ticks.get(t);
+      }
+      // Actual shared roots or repeated colours would demand two incompatible
+      // role colours. Otherwise each of 4ell roots and ell primes is free.
+      const survive=new Set(pp).size===ell&&new Set(rr).size===4*ell;
+      if(survive){
+        admissible++;
+        sumPrivate+=W*Math.cos(2*Math.PI*arg);
+        sumExpected+=W*Math.cos(2*Math.PI*arg)/ell**(5*ell);
+      }
+      return;
+    }
+    const x=path[path.length-1];step([...path,(x+1)%ell]);step([...path,(x+ell-1)%ell]);
+  };
+  for(let i=0;i<ell;i++)step([i]);
+  assert.equal(admissible,2*ell);
+  assert(allWalks>admissible&&sumPrivate>0);
+  assert(Math.abs(sumExpected*ell**(5*ell)-sumPrivate)<1e-10*sumPrivate);
+  console.log('PASS fixed-C long loop: exact C='+C+', '+raw.size+' physical roots and '+ell+' true primes '+marks.join(',')+', '+admissible+'/'+allWalks+' private rainbow walks, nonzero first clock and exact role survival multiplier '+ell+'^-'+5*ell+' (search '+pass+')');
+}
