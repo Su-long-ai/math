@@ -1,0 +1,16 @@
+name: Shared Mahler pivot and exact affine frame determinants
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-mahler-shared-pivot-frame-and-determinants.py'
+      - '.github/workflows/support-mahler-shared-pivot-frame-and-determinants.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support-mahler-shared-pivot-frame-and-determinants.py
