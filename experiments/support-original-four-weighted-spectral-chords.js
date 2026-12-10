@@ -3016,6 +3016,46 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     const actualK=Array.from({length:m},(_,s)=>kernel(s,m,rs.map(f))).reduce((a,[x,y])=>a+(x*x+y*y)**4,0)/m;
     assert(Math.abs(actualK-modFull)<=1e-7*Math.max(actualK,modFull));mixed++;
   }
-  assert(arc>=3000&&rejected>1000&&exact>0&&noncoprime>100&&gapRows>10000&&alias>0&&cfields===234&&mixed===7&&phaseChecks===4);
+  assert.deepEqual([arc,rejected,cfields,mixed,phaseChecks],[3200,800,234,7,4]);
+  assert(exact>0&&noncoprime>100&&gapRows>10000&&alias>0, JSON.stringify({exact,noncoprime,gapRows,alias}));
   console.log('PASS all-modulus cubic kernel: '+arc+' integer conductor-residual checks ('+exact+' exact aliases, '+noncoprime+' noncoprime live hits), '+gapRows+' physical gap checks in '+cfields+' complete intervals, '+phaseChecks+' complex-weight TT* panels and '+mixed+' exact original composite-stride octet boards');
+}
+
+
+// Fixed nonuniform profile before drawing actual translations.
+{
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  let patterns=0,tests=0,vetoes=0,weightedTranslateMoments=0;
+  for(const [m,ps] of [[35,[5,7]],[55,[5,11]],[77,[7,11]],[91,[7,13]],[221,[13,17]],[385,[5,7,11]]])for(const z of [[2,0,1,3,1],[1,0,2,0,4,1,0,2]]){
+    const four=new Map(), support=z.map((_,i)=>i+1).filter(x=>z[x-1]);
+    for(const a of support)for(const b of support)for(const c of support)for(const d of support){
+      const v=[a+b+c+d,a*a+b*b+c*c+d*d,a**3+b**3+c**3+d**3];
+      add(four,v.join(','),BigInt(z[a-1]*z[b-1]*z[c-1]*z[d-1]));
+    }
+    const V=[...four].map(([s,w])=>[s.split(',').map(Number),w]), desired=Array(m).fill(0n), P=x=>x**3+2*x*x-3*x;
+    for(const [x,A] of V)for(const [y,B] of V){
+      const v=x.map((u,i)=>u-y[i]), [d1,d2,d3]=v;
+      const pa=3*d1,pb=3*d2+4*d1,pc=d3+2*d2-3*d1;
+      let roots=0; for(let r=0;r<m;r++)if(mod(pa*r*r+pb*r+pc,m)===0){desired[r]+=A*B;roots++;}
+      let bound=1;
+      for(const p of ps){
+        const permanent=v.every(z=>mod(z,p)===0);
+        let rr=0;for(let r=0;r<p;r++)if(mod(pa*r*r+pb*r+pc,p)===0)rr++;
+        assert(permanent?rr===p:rr<=2); bound*=permanent?p:2;
+      }
+      assert(roots<=bound);assert(roots<=2**ps.length*v.reduce((d,h)=>gcd(d,h),m));tests++;
+      if(!roots)vetoes++;
+    }
+    for(let r=0;r<m;r++){
+      const counts=Array(m).fill(0n);
+      for(const [v,w] of V){
+        const [d1,d2,d3]=v;
+        counts[mod(d3+(3*r+2)*d2+(3*r*r+4*r-3)*d1+4*P(r),m)]+=w;
+      }
+      assert.equal(counts.reduce((s,w)=>s+w*w,0n),desired[r]);weightedTranslateMoments++;
+    }
+    patterns++;
+  }
+  assert.equal(patterns,12);assert(tests>10000&&vetoes>100&&weightedTranslateMoments>1000);
+  console.log('PASS preassigned profiles across translates: '+patterns+' actual sparse weighted profiles, '+tests+' exact three-defect pair tests, '+vetoes+' missed true congruences, '+weightedTranslateMoments+' exact translated-circle modular eighth comparisons');
 }
