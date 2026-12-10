@@ -1955,3 +1955,100 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(panels===27&&directed>30);
   console.log('PASS same-band two-sided stride feedback: '+panels+' actual Fejér projection panels, '+directed+' positive dyad physical chord rows and '+actualTerms+' exact eight-root products in adaptive translated AP vetoes');
 }
+
+
+// Physically genuine pure cubic GAP dilation graph, ranks 1 through 5.
+// Checks both codegrees, the origin of the short box, and exact primitivity.
+// Heath-Brown's uniform asymptotic bound is not inferred from this fixture.
+{
+  const profiles=[[15120],[15120,432],[15120,432,4],[15120,432,4,648],[15120,432,4,648,3]];
+  const J=3, primes=[3n,5n], size=(2*J)**3, offset=-64n;
+  const cube=x=>x*x*x;
+  const gc=(x,y)=>{x=x<0n?-x:x;y=y<0n?-y:y;while(y)[x,y]=[y,x%y];return x;};
+  function box(H,i=0,pre=[]){
+    if(i===H.length)return [pre];
+    return Array.from({length:H[i]},(_,j)=>j).flatMap(j=>box(H,i+1,[...pre,j]));
+  }
+  let panels=0, edgesTotal=0, sameP=0, pairedRight=0, omissions=0, observedCodeg=0;
+  for(const H of profiles){
+    const r=H.length, axes=[1n], xHigh=[];
+    for(let i=1;i<r;i++){
+      const x=1000n*20n**BigInt(i-1);
+      xHigh.push(x);
+      axes.push(cube(x));
+      assert(axes[i]>axes.slice(0,i).reduce((s,w,j)=>s+2n*BigInt(H[j]-1)*w,0n));
+    }
+    const number=v=>axes.reduce((s,w,j)=>s+w*BigInt(v[j]),0n);
+    const Hsmall=H.map(s=>Math.max(1,Math.floor(s/size)));
+    const Z=box(Hsmall).map(v=>({v,z:number(v)}));
+    assert(Z[0].z===0n && new Set(Z.map(o=>o.z.toString())).size===Z.length);
+    const A=[];
+    for(let x=-4n;x<=24n;x++){
+      const u=cube(x)-offset;
+      if(u>=0n&&u<BigInt(H[0]))A.push({x,v:[Number(u),...Array(r-1).fill(0)]});
+    }
+    for(let i=1;i<r;i++){
+      const v=Array(r).fill(0);
+      v[0]=64;v[i]=1;
+      A.push({x:xHigh[i-1],v});
+    }
+    assert(A.every(o=>offset+number(o.v)===cube(o.x)));
+    const W=H.reduce((s,t)=>s*BigInt(t),1n);
+    const WR=H.reduce((s,t)=>s*BigInt(t+1+(size*(Math.max(1,Math.floor(t/size))-1))),1n);
+    assert(BigInt(Z.length)*BigInt(size)**BigInt(r)>=W/2n**BigInt(r));
+    const right=new Map(),left=Z.map(()=>[]);
+    let E0=0;
+    for(let i=0;i<Z.length;i++)for(const p of primes)for(const x of A){
+      if(x.x%p===0n){omissions++;continue;}
+      const pv=Number(cube(p)),v=x.v.map((a,j)=>a+pv*Z[i].v[j]);
+      assert(v.every((a,j)=>a>=0&&a<2*H[j]));
+      const D=offset+number(v), id=p+','+D;
+      assert(D===cube(x.x)+cube(p)*Z[i].z);
+      if(!right.has(id))right.set(id,[]);
+      right.get(id).push({i,p,D,x:x.x});
+      left[i].push({id,p,D,x:x.x});
+      E0++;
+    }
+    assert(BigInt(right.size)<=2n*WR);
+    const obs=new Map(),prim=new Map();
+    for(const p of primes)for(const x of A)for(const y of A){
+      const d=cube(x.x)-cube(y.x);
+      if(!d||d%cube(p)!==0n||x.x%p===0n||y.x%p===0n)continue;
+      assert(gc(gc(x.x,y.x),p)===1n);
+      const k=(d/cube(p)).toString();
+      prim.set(k,(prim.get(k)??0)+1);
+    }
+    let E2=0;
+    for(const es of right.values()){
+      assert(new Set(es.map(e=>e.i)).size===es.length);
+      E2+=es.length**2;
+      for(let a=0;a<es.length;a++)for(let b=a+1;b<es.length;b++){
+        const x=es[a],y=es[b];
+        assert(x.p===y.p&&x.D===y.D&&x.i<y.i);
+        const dz=Z[y.i].z-Z[x.i].z;
+        assert(dz!==0n&&cube(x.x)-cube(y.x)===dz*cube(x.p)&&gc(gc(x.x,y.x),x.p)===1n);
+        const id=x.i+','+y.i;
+        obs.set(id,(obs.get(id)??0)+1);
+        sameP++;
+      }
+    }
+    for(let i=0;i<Z.length;i++)for(let j=i+1;j<Z.length;j++){
+      const d=(Z[j].z-Z[i].z).toString(),hits=obs.get(i+','+j)??0;
+      assert(hits===(prim.get(d)??0));
+      observedCodeg=Math.max(observedCodeg,hits);
+    }
+    assert(E0**2<=right.size*E2&&E2-E0===2*[...obs.values()].reduce((s,o)=>s+o,0));
+    for(const es of left.slice(0,7)){
+      assert(new Set(es.map(e=>e.id)).size===es.length);
+      for(let i=0;i<es.length;i++)for(let j=i+1;j<es.length;j++){
+        const x=es[i], y=es[j];
+        const delta=cube(y.p)*x.D-cube(x.p)*y.D;
+        assert(delta!==0n&&cube(y.p*x.x)-cube(x.p*y.x)===delta);
+        pairedRight++;
+      }
+    }
+    edgesTotal+=E0;panels++;
+  }
+  assert(panels===5&&sameP>0&&pairedRight>0&&omissions>0&&observedCodeg>0);
+  console.log('PASS physical pure cubic GAP dilation graph: ranks 1–5, '+edgesTotal+' true edges, '+sameP+' actual same-prime neighbour collisions, '+pairedRight+' dual readout checks, '+omissions+' nonprimitive edges excluded, max tested codegree '+observedCodeg);
+}
