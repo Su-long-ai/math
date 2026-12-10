@@ -2149,3 +2149,99 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(panels===24&&arcs>10000&&codegrees>0&&p1>0&&p0>0&&p2Norm>0&&p2Mixed>0&&p2Pell>0&&guarded>0);
   console.log('PASS elementary cubic GAP prime/square dilation: '+panels+' pure/nonpure shape panels, '+arcs+' physical edges, '+codegrees+' observed codegrees, first-depth arms '+p1+'/'+p0+', square arms '+p2Norm+'/'+p2Mixed+'/'+p2Pell+', '+guarded+' degenerate prime incidences excluded');
 }
+
+
+// Saturate only the actual p-divisible raw-gap arm. Left and right
+// coefficient vectors, rather than their possibly repeated scalar
+// GAP images, also allow genuinely nonproper GAP fixtures.
+{
+  const J=5, primes=[5n,7n], mods=(x,p)=>(x%p+p)%p;
+  const profiles=[[1200],[1200,36],[1200,36,3],[1200,36,3,35]];
+  function box(H,i=0,pre=[]){
+    if(i===H.length)return [pre];
+    return Array.from({length:H[i]},(_,j)=>j).flatMap(j=>box(H,i+1,[...pre,j]));
+  }
+  let panels=0,edges=0,codeg=0,aliases=0,pruned=0,wNorm=0;
+  for(const kappa of [0,-1,-3,4])for(const H of profiles)for(const proper of (H.length>1?[true,false]:[true])){
+    const f=x=>x*x*x+BigInt(kappa)*x, r=H.length, K=BigInt(kappa);
+    const offset=f(-4n),axes=[1n],high=[];
+    for(let i=1;i<r;i++){
+      const x=1000n*20n**BigInt(i-1);
+      high.push(x);axes.push(i===1&&!proper?1n:f(x));
+    }
+    const val=v=>axes.reduce((s,w,j)=>s+w*BigInt(v[j]),0n);
+    const A=new Map();
+    for(let x=-4n;x<=12n;x++){
+      const a=f(x)-offset, v=[Number(a),...Array(r-1).fill(0)];
+      if(a<0n||a>=BigInt(H[0])||A.has(f(x).toString()))continue;
+      if(!proper&&a>=mods(x,5n)){v[1]=Number(mods(x,5n));v[0]-=v[1];}
+      A.set(f(x).toString(),{x,v});
+    }
+    for(let j=1;j<r;j++){
+      if(!proper&&j===1)continue;
+      const x=high[j-1],v=Array(r).fill(0);
+      v[0]=Number(-offset);v[j]=1;
+      A.set(f(x).toString(),{x,v});
+    }
+    const roots=[...A.values()];
+    assert(roots.length>6&&roots.every(o=>offset+val(o.v)===f(o.x)));
+    const Z=box(H.map(h=>Math.max(1,Math.floor(h/(2*J)))));
+    assert(Z[0].every(x=>x===0));
+    const Rs=new Map(), allowed=new Map(), candidate=new Map();
+    for(const p of primes){
+      const b=new Map();
+      for(const a of roots){
+        const u=String(mods(f(a.x),p)),v=String(mods(a.x,p));
+        if(!b.has(u))b.set(u,new Map());
+        const m=b.get(u);
+        if(!m.has(v))m.set(v,[]);
+        m.get(v).push(a);
+      }
+      const keep=[];
+      for(const m of b.values()){
+        assert(m.size<=3);
+        keep.push(...[...m.values()].sort((a,b)=>b.length-a.length)[0]);
+      }
+      assert(keep.length*3>=roots.length);
+      allowed.set(p,keep);
+      pruned+=roots.length-keep.length;
+      for(const x of keep)for(const y of keep){
+        if(x.x===y.x)continue;
+        const diff=x.v.map((a,j)=>a-y.v[j]);
+        if(diff.some(t=>BigInt(t)%p!==0n))continue;
+        const s=(f(x.x)-f(y.x))/p, j=x.x-y.x, W=x.x*x.x+x.x*y.x+y.x*y.x+K;
+        assert(j%p===0n&&s!==0n&&s===(j/p)*W&&W!==0n&&s%W===0n);
+        const id=diff.map(t=>t/Number(p)).join(',');
+        candidate.set(id,(candidate.get(id)??0)+1);wNorm++;
+      }
+      for(let i=0;i<Z.length;i++)for(const {x,v:a} of keep){
+        const h=a.map((t,j)=>t+Number(p)*Z[i][j]);
+        assert(h.every((s,j)=>s>=0&&s<2*H[j])&&offset+val(h)===f(x)+p*val(Z[i]));
+        const id=p+':'+h.join(',');
+        if(!Rs.has(id))Rs.set(id,[]);
+        Rs.get(id).push({i,p,x,h});edges++;
+      }
+    }
+    assert(BigInt(Rs.size)<=2n*H.reduce((a,b)=>a*BigInt(2*b),1n));
+    const obs=new Map();
+    for(const row of Rs.values()){
+      assert(new Set(row.map(x=>x.i)).size===row.length);
+      for(let i=0;i<row.length;i++)for(let j=i+1;j<row.length;j++){
+        const a=row[i],b=row[j];
+        const s=val(Z[b.i])-val(Z[a.i]);
+        const j0=a.x-b.x, W=a.x*a.x+a.x*b.x+b.x*b.x+K;
+        assert(a.i<b.i&&a.p===b.p&&s!==0n&&f(a.x)-f(b.x)===a.p*s&&j0%a.p===0n&&s===(j0/a.p)*W);
+        const key=a.i+','+b.i;
+        obs.set(key,(obs.get(key)??0)+1);codeg++;
+      }
+    }
+    for(let i=0;i<Z.length;i++)for(let j=i+1;j<Z.length;j++){
+      const s=Z[j].map((a,k)=>a-Z[i][k]),key=i+','+j;
+      assert((obs.get(key)??0)===(candidate.get(s.join(','))??0));
+      if(val(s)===0n){assert(!obs.has(key));aliases++;}
+    }
+    panels++;
+  }
+  assert(panels===28&&edges>10000&&codeg>0&&aliases>0&&pruned>0&&wNorm>0);
+  console.log('PASS saturated cubic GAP prime incidence: '+panels+' proper/nonproper actual shape panels, '+edges+' true edges, '+codeg+' live codegrees, '+aliases+' distinct zero-image direction pairs excluded, '+pruned+' raw inverse classes pruned');
+}
