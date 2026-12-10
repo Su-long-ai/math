@@ -56,6 +56,12 @@ for(let i=0;i<rows.length;i++){
   weight*=origFrequency(a-b)*origFrequency(c-d)*origFrequency(a1-b1)*origFrequency(c1-d1)*origFrequency(t[i]);
 }
 assert(weight>.99&&Math.cos(2*Math.PI*theta)>.98);
+let displaced=theta+2*t[0]/(pbank[0]*pbank[0]);
+assert(displaced>.01&&displaced<.125&&Math.cos(2*Math.PI*displaced)>.98);
+const u0=inv(Number(Q%BigInt(pbank[0])),pbank[0]);
+assert(rf(3*u0,pbank[0])!==0);
+assert.equal(rf(3*u0*Number(toScore(t[0])/BigInt(pbank[0])%BigInt(pbank[0])),pbank[0]),
+  rf(3*t[0]/pbank[0],pbank[0]));
 for(const p of pbank){
   assert(2*N<p*p);
   for(const u of used)for(const v of used)for(const x of used)for(const y of used){
@@ -71,7 +77,7 @@ function pitchTest(kappa,qs,degree){
     if(!residues.has(f))residues.set(f,new Set());
     residues.get(f).add(x%R);
   }
-  const max=Math.max(...[...residues.values()].map(s=>s.size));
+  const max=[...residues.values()].reduce((m,s)=>Math.max(m,s.size),0);
   assert(max<=3**qs.length);
   const A=Array.from({length:137},(_,i)=>i*7+2),B=Math.max(...[...A.reduce((m,x)=>{
     const z=Number(((BigInt(x)**3n+BigInt(kappa)*BigInt(x))%BigInt(Q)+BigInt(Q))%BigInt(Q));
@@ -92,7 +98,7 @@ function pitchTest(kappa,qs,degree){
   }
   return {kappa,Q,R,max,actualRootResidueCap:B,actualChordResidueCap:dmax,lagResidueCapTested:amax};
 }
-const rootUpper=[pitchTest(0,[[5,4],[7,2]],3),pitchTest(1,[[5,4],[7,2]],2)];
+const rootUpper=[pitchTest(0,[[5,6],[7,1]],3),pitchTest(1,[[5,6],[7,1]],2),pitchTest(0,[[2,6],[3,4]],3)];
 console.log(JSON.stringify({staticLagStrideBarrier:"PASS",abstractNotCubic:true,actualC:String(Q),
   actualScores:used.size,truePrimes:pbank,unscaledLag:t,allDeepNonzeroZero:true,
-  primitiveCircularAngle:theta,originalWeightedCosine:weight*Math.cos(2*Math.PI*theta),rootUpper}));
+  primitiveCircularAngle:theta,displacedFirstActiveAngle:displaced,originalWeightedCosine:weight*Math.cos(2*Math.PI*theta),rootUpper}));
