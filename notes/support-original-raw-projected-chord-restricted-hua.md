@@ -13,7 +13,7 @@ Let \(A\subset[-M,M]\cap\mathbb Z\), \(n=|A|\), \(M\ge2\), and
 F_h(\theta)=\sum_{(x,y)\in\mathcal D,\ h(x,y)=h}
  e((f(x)-f(y))\theta),\qquad L=M^{o(1)}.
 \]
-For \(h=P\(x\)-Q\(y\)\), with any two nonconstant fixed-degree real
+For \(h=P(x)-Q(y)\), with any two nonconstant fixed-degree real
 polynomials \(P,Q\),
 \[
 \sum_h\int_{\mathbb T}|F|^4|F_h|^2\ll Ln^4.
@@ -64,7 +64,7 @@ The coefficients \(b(u)\) of \(|F|^4\) are nonnegative and even,
 For the full alphabet, \(G=\sum_h F_h=|F|^2\). Cauchy gives
 \(T_8\ll Ln^4\#\{h(x,y):x,y\in A\}\). There is also a conclusion directly
 on an arbitrary \(J\)-label subset: let \(G_J\) collect the true chords
-with one chord in that menu, possibly with a further physical filter.
+in that menu, possibly with a further physical filter.
 Then \(T_J=\int|F|^6 G_J\) is precisely the count of corresponding original
 eight-root records (one designated chord). Since
 \[
@@ -91,7 +91,7 @@ basis vectors retaining both nonzero values. This replacement may only
 the original real label. The identical argument works against \(c f(y)\),
 using the last row entry \(-(f(y)-f(y'))\), retaining nonconstancy of
 \(P\), \(c\ne0\), and one specified degree-\(\ge2\) coefficient of \(P-cf\).
-For general \(P\(x\)-Q\(y\)\), include both blocks of monomial differences,
+For general \(P(x)-Q(y)\), include both blocks of monomial differences,
 choose the bounded-height nullspace vector retaining both leading
 coefficients, and proceed equally. Functions on a fixed denominator
 lattice are handled by one fixed
