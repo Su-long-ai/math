@@ -46,8 +46,8 @@ for(const kappa of [-9,-1,0,11])for(const P of [2,5,11,23,53]){
         cbad++;let d=1;
         for(const [l,e] of fac(g))d*=l**Math.max(0,Math.ceil((e-(l===3?1:0))/2));
         const d0=d/gcd(d,4);
-        assert.equal(m%d,0);assert.equal(C%d,0);assert.equal((x*x+kappa)%d0,0);
-        assert.equal((x+y)%d0,0);assert(3*d*d>=g);
+        assert.equal(mod(m,d),0);assert.equal(mod(C,d),0);assert.equal(mod(x*x+kappa,d0),0);
+        assert.equal(mod(x+y,d0),0);assert(3*d*d>=g);
         assert.equal((4*r*p-C)/3,m*m);
         if(g>1)critcharges++;
       }
