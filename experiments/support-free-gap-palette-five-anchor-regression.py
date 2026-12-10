@@ -281,7 +281,66 @@ def hand_certificates():
     print('HAND COMPOSITE',dict(octet=comp,anchors=total,
               nonlinear=polycase(coeff,m,comp)),flush=True)
 
+
+def batch_affine_and_curve_tests():
+    tri=lambda Y:(Y[0]+Y[1],Y[1]+Y[2],Y[2])
+    calc=lambda f, X, Y: sum(evalf(f,x)-evalf(f,y) for x,y in zip(X,Y))
+    plus=lambda x,y:tuple(a+b for a,b in zip(x,y))
+    cf=(1,0,1387,0)
+    c=evalf(cf,42)-evalf(cf,41)
+    X,Y=(45,35,1),(44,34,13)
+    assert c==6554 and c+calc(cf,X,Y)==0
+    XP=plus(tri(Y),(-20,1,1))
+    assert XP==(58,48,14) and c+calc(cf,XP,Y)==228540
+    assert (c+calc(cf,XP,Y))%13==0 and all((x-v)%13==0 for x,v in zip(X,XP))
+    # Three double-valued genuine physical curves with different coefficients.
+    menus=[(x+13,x+1) for x in X]
+    curve_R=prod(c+calc(cf,V,Y) for V in product(*menus))
+    assert curve_R>0 and curve_R%13==0
+
+    # Batch rank-2 inverse line: anisotropic and a truly score-flat isotropic case.
+    R2=((Y[0]+Y[1])+(-20),Y[1]+1,Y[1]-20)
+    assert R2==(58,35,14) and c+calc(cf,R2,Y)==142792
+    assert (X[2]-X[1])-(-20-1)==-13
+    roots=[v for v in range(13) if (c+calc(cf,X,(44,34,v)))%13==0]
+    assert 0 in roots and len(roots)<=3
+    iso_b=(-20,9,-12)
+    for t in range(13):
+        W=(Y[0]+t,Y[1]-t,Y[2])
+        pred=plus((W[0]+W[1],W[2],W[0]+W[1]+W[2]),iso_b)
+        assert all((a-b)%13==0 for a,b in zip(pred,X))
+        assert (c+calc(cf,X,W))%13==0
+
+    # Actual R=0 with physical sixth-root certificate, not an exact record.
+    cf2=(1,0,-7,0)
+    c2=evalf(cf2,9)-evalf(cf2,14)
+    X2,Y2=(11,31,10),(21,26,15)
+    swap=(31,11,10)
+    assert c2==-1980 and c2+calc(cf2,X2,Y2)==0
+    XP2=plus(tri(Y2),(-16,-30,-5))
+    assert XP2==swap and c2+calc(cf2,XP2,Y2)==0
+    assert all((x-v)%5==0 for x,v in zip(X2,XP2)) and X2[0]-XP2[0]==-20
+    menus2=[(x,x+1) for x in swap]
+    assert prod(c2+calc(cf2,V,Y2) for V in product(*menus2))==0
+    second=(X2[0]-menus2[0][0])*(X2[0]-menus2[0][1])
+    assert second==420 and second%5==0
+
+    # An irreducible finite H chart with genuine parameter root 6 mod17.
+    c3=evalf(cf2,32)-evalf(cf2,81)
+    X3,Y3=(104,9,12),(85,24,10)
+    assert c3+calc(cf2,X3,Y3)==0
+    S=(c3-sum(evalf(cf2,y) for y in Y3),)
+    for x in X3:
+        S=add(S,pred_f(cf2,(x-6,1)))
+    hres=resultant((-2,0,1),S)
+    assert evalp(S,6)==0 and (6*6-2)%17==0 and hres!=0 and hres%17==0
+    print('BATCH CURVES',dict(batch_R=228540,quadratic_curve_R=curve_R,rank2_R=142792,
+          anisotropic_inverse_roots=roots,isotropic_inverse_roots=13,
+          rank2_image_certificate=-13,batch_R_zero_extra=-20,
+          quadratic_R_zero_extra=second,H_quadratic_resultant=hres),flush=True)
+
 def main():
+    batch_affine_and_curve_tests()
     hand_certificates()
     cases=[
         ((1,0,0,0),13,(1,1,1,1),1,True,9,121),
