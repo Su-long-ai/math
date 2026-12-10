@@ -212,3 +212,45 @@ console.log('PASS genuine ordinary-band above-self and exact cancellation of eve
   }
   console.log('PASS canonical I unary factorization on true octets and all Jacobi moduli in three finite fields');
 }
+
+{
+  let seen=0, h0=0, maximum=0;
+  for(const p1 of [17,23,31])for(const kap of [0,1,-3]){
+    const md=a=>(a%p1+p1)%p1, ff=x=>md(x*x*x+kap*x);
+    const inv=a=>{
+      for(let y=1;y<p1;y++)if(md(a*y)===1)return y;
+      throw new Error('nonunit denominator');
+    };
+    const back=Array.from({length:p1},()=>[]);
+    for(let u=0;u<p1;u++)back[ff(u)].push(u);
+    for(const effectiveSlope of [-1,2])for(let G=1;G<=5;G++)for(let R=1;R<=5;R++)for(let beta=1;beta<p1;beta++){
+      if(G===R)continue;
+      if(effectiveSlope===-1){
+        const ss=[G,beta,md(beta-R)];
+        if(ss.some(x=>!x)||new Set(ss).size!==3)continue;
+        if(kap!==0 && [...ss,...ss.flatMap(a=>ss.filter(b=>b!==a).map(b=>md(a-b)))]
+             .some(x=>md(27*x*x+16*kap**3)===0))continue;
+      }
+      const rows=[];
+      for(let u=0;u<p1;u++)for(const v of back[md(ff(u)-G)])
+        for(const U of back[md(effectiveSlope*ff(u)+beta)])
+          for(const V of back[md(effectiveSlope*ff(u)+beta-R)])rows.push([u,v,U,V]);
+      for(const [x,y,X,Y] of rows.slice(0,Math.min(4,rows.length))){
+        const out=new Map();
+        for(const [u,v,U,V] of rows){
+          const a1=md(x-u), a2=md(y-v), a3=md(X-U), a4=md(Y-V);
+          const den=md((a1-a3)*(a2-a4));
+          if(!den)continue;
+          const main=md(ff(x)-ff(X)-ff(u)+ff(U));
+          const h=md(main*(a1*a2-a3*a4)*inv(den));
+          if(!h)h0++;
+          out.set(h,(out.get(h)||0)+1);
+          seen++;
+        }
+        maximum=Math.max(maximum,...out.values());
+      }
+    }
+  }
+  assert(seen>10000&&h0>0&&maximum<=135);
+  console.log('PASS wider affine-score single H-prime receiver on '+seen+' true residues, H=0='+h0+', observed max='+maximum);
+}
