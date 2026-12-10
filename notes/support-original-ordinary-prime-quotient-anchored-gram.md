@@ -47,6 +47,30 @@ This is the Gram retaining the **same true anchor score c** on both
 sides; it also pays the more restrictive common physical anchor pair.
 The nonpure shell \(|s|\ge M^2\) suffices, since \(R_2(|s|)\ge\sqrt{|s|}\).
 
+The elementary congruence count behind the cutoff can be checked
+directly on \(f(x)=x^3+\kappa x\). For modulus \(\ell^e\), four
+different classes modulo \(\ell^{\lceil e/3\rceil}\) would give four
+actual solutions whose third divided difference is \(1\); in its
+Lagrange expression every numerator is divisible by \(\ell^e\)
+after subtracting the fixed right side, and each three-difference
+denominator has valuation below \(e\), a contradiction. For
+\(\kappa\ne0\) and \(\ell\nmid 6\kappa\), simple roots mod \(\ell\)
+lift uniquely. A singular mod-\(\ell\) root \(r\) is nonzero and the
+second divided difference of any three lifts is \(x+y+z\equiv3r\)
+a unit. Three different classes modulo
+\(\ell^{\lceil e/2\rceil}\) contradict the same interpolation
+formula. At each fixed bad \(\ell\), first partition modulo
+\(\ell^B\), \(B>v_\ell(6\kappa)+2\). When
+\(v_\ell(f'(r))<B\) the first divided difference within the class
+has exactly that valuation, forcing a single class modulo
+\(\ell^{e-O_f(1)}\). Otherwise \(3r^2+\kappa\equiv0\pmod{\ell^B}\)
+implies \(v_\ell(3r)<B\), and the second divided difference in
+that class has this fixed valuation. The same three-lift argument
+loses only \(O_f(1)\) powers of \(\ell\) from the square-root
+exponent. The finite losses are constants, and CRT gives
+\(L(1+M/R_k(|s|))\) actual roots. A fixed affine lattice change
+from a general integer cubic changes only fixed constants.
+
 There is a separate very short shell without a congruence hypothesis.
 For \(d\ne0\), \(r_2(d)\ll L\) by actual gap factoring. With zero
 physical chord scores removed, \(B_c(s)\ll LP\), so the anchored
