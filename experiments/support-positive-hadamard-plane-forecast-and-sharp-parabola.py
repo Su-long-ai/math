@@ -175,6 +175,45 @@ def nonconstant_paired_parabola(N):
           real_rows=len(rows),distinct_S=len(rows),outside_every_old_constant_total_plane=len(kept),
           actual_genus_two_label=tuple(map(str,next(iter(plane_labels))))),flush=True)
 
+
+def unpaired_nonpure_envelope():
+    D=(3,-323,414,-334)
+    U=(1,-1,2,-2)
+    assert sum(d**3 for d in D)==sum(x**3 for x in U)==sum(d*x*x for d,x in zip(D,U))==0
+    assert all(sum(D[i]**3 for i in I) for k in (1,2,3) for I in combinations(range(4),k))
+    AA=sum(d*d*x for d,x in zip(D,U))
+    assert AA==15360
+    V=(32,1,1,1)
+    VV=AA*sum(x*v*v for x,v in zip(U,V))-sum(d*d*v for d,v in zip(D,V))*sum(x*x*v for x,v in zip(U,V))
+    GV=AA*sum(x*x*v for x,v in zip(U,V))
+    assert (VV,GV)==(-177049,629760)
+    proto=tuple(GV*v-VV*x for v,x in zip(V,U))
+    Z=tuple(80*AA*p for p in proto)
+    y=80*sum(d*d*p for p,d in zip(proto,D))
+    C=tuple(z-y*x for z,x in zip(Z,U))
+    assert min(Z)>0 and len(set(Z))==4
+    kappa=sum(c*c*d for c,d in zip(C,D))//80
+    assert kappa and sum(C)%80==0
+    H=sum(cf(c,kappa) for c in C)
+    assert H
+    assert sum(cf(z,kappa) for z in Z)==H
+    assert sum(c*d*d for c,d in zip(C,D))==0
+    assert 3*sum(c*c*d for c,d in zip(C,D))+kappa*sum(D)==0
+    CZ=tuple(z-c for z,c in zip(Z,C))
+    A=sum(d*d*z for d,z in zip(D,CZ))
+    B=sum(d*z*z for d,z in zip(D,CZ))
+    P=sum(z**3 for z in CZ)
+    R=tuple(2*A*z-B*d for z,d in zip(CZ,D))
+    assert 3*B*B==4*A*P and A>0 and sum(c*r*r for c,r in zip(C,R))>0
+    K=sum(c*x*x for c,x in zip(C,U))
+    L=2*sum(c*d*x for c,d,x in zip(C,D,U))
+    E=sum(c*c*x for c,x in zip(C,U))
+    for s,w in ((0,0),(0,23),(y,0),(y+1,4),(y-3,-10)):
+        Z1=tuple(c+s*x+w*d for c,x,d in zip(C,U,D))
+        assert sum(cf(z,kappa) for z in Z1)-H==3*s*(AA*w*w+L*w+E+K*s)
+    print('UNPAIRED NONPURE ENVELOPE',dict(D=D,U=U,kappa=kappa,H=H,true_roots=Z,
+          discriminant_zero=3*B*B-4*A*P,positive_open=(A>0,K>0)),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -186,3 +225,4 @@ if __name__=='__main__':
     nonconstant_paired_parabola(500)
     nonconstant_paired_parabola(5000)
     nonconstant_paired_parabola(25000)
+    unpaired_nonpure_envelope()
