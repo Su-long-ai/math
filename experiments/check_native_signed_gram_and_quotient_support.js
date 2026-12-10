@@ -40,7 +40,7 @@ function one(N,p,shiftDenom){
 
   const gram=new Map(), filtered=new Map(), deleted=new Map(), gates={self:0,Cmod:0,alias:0,partial:0,modpartial:0,keep:0};
   const numbers={negativeFull:0,negativeProper:0,proper:0,full:0};
-  const unweighted=new Map(),removed=new Map(),byLag=new Map();
+  const unweighted=new Map(),removed=new Map();
   let diagonal=0, tvDeleted=0;
   const alias=(xs)=>new Set(xs).size<8;
   function gate(E,F,t){
@@ -144,7 +144,7 @@ function one(N,p,shiftDenom){
       return [...m0];
     }).filter(cell=>cell.length>1);
     const constPart=[...groups.values()].reduce((s,cell)=>{
-      if(!cell.every(E=>E.d.d===cell[0].d))return s;
+      if(!cell.every(E=>E.d.d===cell[0].d.d))return s;
       return s+cell.reduce((q,E)=>q+E.w,0)**2;
     },0);
     for(let j=0;j<=NB;j++){
