@@ -23,6 +23,7 @@ on:
       - experiments/support_cubic_fourier_four_cube.js
       - experiments/support_cubic_high_band_difference_gram.js
       - experiments/support_same_C_native_signed_digit.js
+      - experiments/support_critical_endpoint_active_native_inverse.js
   workflow_dispatch:
 
 permissions:
@@ -70,3 +71,5 @@ jobs:
         run: node experiments/support_cubic_high_band_difference_gram.js
       - name: Same-C original signed fold and primitive overheight levels
         run: node experiments/support_same_C_native_signed_digit.js
+      - name: Critical primitive endpoint active inverse and private deep carry
+        run: node experiments/support_critical_endpoint_active_native_inverse.js
