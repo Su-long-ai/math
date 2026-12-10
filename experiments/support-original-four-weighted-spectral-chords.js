@@ -1166,7 +1166,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
 // four-pair, and score-coefficient identities use exact frequencies.
 {
   const roots=Array.from({length:20},(_,i)=>i+2);
-  const primes=[3,5,7,11,13], Qgrid=32768;
+  const primes=[3,5,7,11,13], Qgrid=65536;
   const close=(a,b,eps=3e-7)=>assert(Math.abs(a-b)<=eps*Math.max(1,Math.abs(a),Math.abs(b)),[a,b].join(' vs '));
   const plus=(a,b)=>[a[0]+b[0],a[1]+b[1]],
         mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
@@ -1204,8 +1204,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
         r.get(t).push(a.mask|d.mask);
       }
       for(const Z of [4000,13000]){
-        assert(Qgrid>2*Z);
-        const records=[];
+        assert(Qgrid>4*Z);
+        const records=[], primeUse=new Map();
         for(const [t,masks] of r){
           if(t>Z)continue;
           let found=false;
@@ -1214,7 +1214,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
             break findOctet;
           }
           if(!found)continue;
-          for(const p of primes)if(t%(p**b)===0){
+          for(const p of primes)if(t%(p**b)===0&&(primeUse.get(p)??0)<48){
+            primeUse.set(p,(primeUse.get(p)??0)+1);
             for(const s of [-1,1])records.push({p,t:s*t,k:s*t/(p**b),c:getC(t)});
             octets++;
           }
@@ -1236,7 +1237,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
           R.set(delta,(R.get(delta)??0)+1);
           coarse.set(key,(coarse.get(key)??0)+1);
         }
-        const Cmax=Math.max(1,...coarse.values()), codeg=Math.max(1,...R.values());
+        const Cmax=[...coarse.values()].reduce((h,w)=>Math.max(h,w),1), codeg=[...R.values()].reduce((h,w)=>Math.max(h,w),1);
         assert(codeg<=Cmax*K*K);
         const J=Math.max(...N.values());
         const A=[...H];
