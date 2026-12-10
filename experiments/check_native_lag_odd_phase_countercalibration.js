@@ -46,7 +46,9 @@ function find(list,picked=[]){
   if(picked.length===4)return picked;
   for(let j=0;j<list.length;j++){
     const row=list[j];
-    const compatible=w=>g(w.R)!==g(row.R) && !w.keys.some(x=>row.keys.includes(x)) &&
+    const ratio=T=>mod(m(T[0]-T[1])*pow(m(T[2]-T[3]),p-2));
+    const compatible=w=>g(w.R)!==g(row.R) && ratio(w.R)!==ratio(row.R) &&
+      !w.keys.some(x=>row.keys.includes(x)) &&
       labels(chart(w.R),chart(row.R)) && labels(chart(row.R),chart(w.R));
     if(!picked.every(compatible))continue;
     const out=find(list.slice(j+1),[...picked,row]);
@@ -149,4 +151,37 @@ console.log('PASS genuine ordinary-band above-self and exact cancellation of eve
   }
   assert(edges>10000&&hZero>0);
   console.log('PASS affine-shift H-only/I-only and real mixed output; genuine geometric residues='+edges+', H=0='+hZero+', four observed maxima '+heights.join(','));
+}
+
+{
+  // Exact test of the infinity linear coefficient forms. Character sums
+  // are not numerically used to infer the asymptotic operator theorem.
+  for(const z of [13,19,31]){
+    const md=a=>(a%z+z)%z;
+    const iv=a=>{
+      for(let b=1;b<z;b++)if(md(a*b)===1)return b;
+      throw new Error('nonunit denominator');
+    };
+    const roots=Array.from({length:z},(_,a)=>a).filter(a=>md(a**3)===1);
+    assert(roots.length===3);
+    const coeff=[];
+    for(const a of roots)for(const b of roots)if(a!==b){
+      const ratio=md((1+a)*iv(1+b)), delta=iv(a-b);
+      coeff.push([-1,md(ratio*delta),md(-iv(ratio)*delta)]);
+    }
+    const kernel=[];
+    for(let x=0;x<z;x++)for(let A=0;A<z;A++)for(let B=0;B<z;B++)
+      if(coeff.every(([j,k,l])=>md(j*x+k*A+l*B)===0))kernel.push([x,A,B]);
+    assert.deepEqual(kernel,[[0,0,0]]);
+  }
+  // The actual CRT class has no small even nonprincipal I character:
+  // mod 107 the only possible even nonprincipal order is 53.
+  const evenOrders=[];
+  for(let harmonic=2;harmonic<p-1;harmonic+=2){
+    let g=harmonic,z=p-1;
+    while(z){const v=g%z;g=z;z=v;}
+    evenOrders.push((p-1)/g);
+  }
+  assert(evenOrders.every(x=>x===53));
+  console.log('PASS exact independence of all infinity two-source coefficient forms and the actual prime even-order gate');
 }
