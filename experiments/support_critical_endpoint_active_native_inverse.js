@@ -43,7 +43,7 @@ function endpoint(N,p){
   for(const B of forms){
     for(const a of B)for(const b of B){
       const s=a.u-b.u;
-      assert.equal(s%p,0);
+      assert.equal(mod(s,p),0);
       if(!s){
         add(lag,s);
         continue;
@@ -128,7 +128,7 @@ function deepWitness(){
         if(C0%p===0||!hasPrivate(raw,p,true))continue;
         assert.equal(C0,B.U-D.U);
         assert.equal(s,C.U-D.U);
-        assert.equal(s%q,0);
+        assert.equal(mod(s,q),0);
         // Each actual raw root has only one low residue in this chart.
         for(const x of raw){
           const l=mod(x,p),h=(x-l)/p;

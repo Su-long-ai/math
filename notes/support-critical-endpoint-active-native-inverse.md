@@ -67,6 +67,28 @@ One positive conditional whole-bank deep estimate for the actual six weights is 
 \]
 Indeed Cauchy uses the square sum \(LT^2/K\) of actual raw counts against the stated sieve's \(\sum_{p,p^3\mid t\ne0}|c_t|^2\ll L(Z/P^3)/\sqrt\mu\). All other actual signed readings are bounded by one. This is an **absolute estimate on that true depth**, and includes the exact same original untruncated \(c_t\). For near-full amplitude at critical height, \(T=n^{5+\delta}\), \(K\gtrsim n^{1+\delta-o(1)}\), \(P\) close below \(n^{1+\delta}\), it yields typical depth-three offzero \(o(T/P)\) with a power when \(\delta>7/9\). It is not the stronger threshold for the earlier two-chord *first* Gram, and it does not control the remaining active part.
 
+## 5. A genuine excess can avoid this low-detuning mechanism
+
+There is a precise selection refinement, using the physical chords rather than the primitive gcd of the whole raw alphabet. Suppose the genuine near-full excess and static BSG supply for the actual original six weights is in force: \(T=n^{5+\delta+o(1)}\), \(h=3-\delta\), \(V=n^{1-b+o(1)}\), \(b\le\delta^2/4096\), and \(p\asymp n^\rho,\ \rho=1+\delta/4\). Take \(k=\lceil4/\delta\rceil\) and \(q=p^2\). The true compact source retains \(m'\tau\gtrsim n^{2-14b}/L\) physical chord weight before choosing exact positive C-levels. The selected C dyad retains \(\sum_C n_C c_C\gtrsim(m'\tau)^2/L\); do not replace this by only its square-count lower. The static four-slot coloring can keep a constant fraction of that original row mass, and then Cauchy on the same multiplicity interval retains the requisite \(\sum_C n_C^2\) as well. The typical prime cleanings (score injection, no \(C\equiv0\)) keep it by static divisor averaging. Thus after these real pre-mode operations the actual upper-chord roster \(D_{*,p}\) has at least \(n^{2-28b}/L\) physical occurrences: each genuine upper chord has at most \(n^2\) lower partners, and the weighted row mass is \(\gtrsim n^{4-28b}/L\).
+
+Let \(g_p=\gcd(D_{*,p}-D_{*,p})>0\) computed on its actual score labels, and \(W_p=\operatorname{diam}(D_{*,p})/g_p\). Some actual head of an upper chord has at least \(n^{1-28b}/L\) genuine tails from this roster. Their pairwise score differences are themselves true nonzero **binary** chords, on the centered progression \(g_p[-W_p,W_p]\). The [centered chord bound](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-centered-cubic-chord-progression-upper.md) therefore gives
+\[
+          W_p\ge n^{3-84b}/L .
+\]
+Raw modular score injection also shows \(p\nmid g_p\): if all upper scores were in one residue, at most \(O(n)\) physical upper chords could lie there (fix the head and solve the mate by injectivity), contradicting the actual upper roster. This is why it is legitimate to use the exact **p-clean** roster rather than extrapolating from a broader pre-prime primitive denominator.
+
+On the true six-factor signed Gram, the exact k-fold lag support bound is \(H\le n^{h+(24+192k)b-\rho+o(1)}+1\); its positive principal is \(T/(Pn^{O(b)+o(1)})\), and the absolute whole mass is \(LT/P\) on typical primes. With \(b>0\), the quantitative small-power loss in the absolute-mass-to-principal ratio must be retained: from the actual-six principal bound \(T n^{-64b}/(LP)\), the \(2k\)-moment and the supremum bound give at least \(q/(H n^{128kb+o(1)})\) above-self sampled modes, not merely \(q/(HL)\). Principal removal must also use this same \(n^{128kb}\) loss. Consequently we discard the following bands with the quantitative slack adjusted, e.g. use \(b\le\delta^2/8192\) (the cutoff at the start can be strengthened to this value for this refinement).
+
+For each \(1\le h_0\le n^{\delta/8}\), the condition
+\[
+       \Big\|h_0 a g_p/q\Big\|\le n^{\delta/8}p/W_p
+\]
+occupies at most \(O(1+q n^{\delta/8}p/W_p)\) grid positions: \(h_0 g_p\) is a unit modulo \(q\). Even their union is \(o(q/(H n^{128kb+o(1)}))\), since the interval-size ratio is
+\[
+     \ll L n^{-\delta+\delta/4+(108+320k)b},
+\]
+and the mesh term is power-small by \(q/H\) and the same slack. Therefore a genuine original above-self winner survives **outside all** these primitive-scale small denominator arcs. The endpoint inverse \(a_p\) of §3 is precisely a low-detuning mode on its true primitive lattice and is excluded in this excess refinement. This does not guarantee the motion of every individual lag nor exclude concentration in a different smaller sublattice or a folded deep packet. An upper against the surviving genuinely detuned active coefficient is still open.
+
 ## Regression
 
 The script directly enumerates actual eight distinct roots on several original inert prime marks for the endpoint family, verifies the true periodization identity, the original six weights, exact inverse primitive phases, and absence of deep aliases. Separately, a finite witness with \(p^2>M\), all eight raw residues private even up to sign, \(C\ne0\bmod p\), and all six signs positive has a genuine **nonzero** \(p^3\)-divisible lag. This latter witness only refutes an algebraic no-deep assertion; it says nothing about the global magnitude of that branch.
