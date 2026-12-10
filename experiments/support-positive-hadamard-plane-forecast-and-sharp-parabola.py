@@ -480,6 +480,48 @@ def shared_plane_positive_kappa():
         rows.append(got)
     print('SHARED MONOTONE-POSITIVE NONPURE TWO ACTIVE CONIC',rows,flush=True)
 
+
+def original_gap_matching_receivers():
+    from itertools import permutations
+    N=500
+    def quartet(t):
+        q,w=13*N*N//5-10*t*t,5*N*t
+        return (q+w,q-w,2*N*N-q,3*N*N-q)
+    X,Y0=quartet(131),quartet(139)
+    assert min(X+Y0)>0 and len(set(X+Y0))==8
+    methods=0
+    edges=0
+    nonzero=0
+    changes=0
+    for k in (0,-7,13):
+        assert sum(cf(x,k) for x in X)==sum(cf(y,k) for y in Y0)
+        for Y in permutations(Y0):
+            d=tuple(x-y for x,y in zip(X,Y))
+            m=tuple(x+y for x,y in zip(X,Y))
+            JJ=sum(x**3 for x in d)
+            assert JJ+3*sum(x*y*y for x,y in zip(d,m))+4*k*sum(d)==0
+            methods+=1
+            for i,j in combinations(range(4),2):
+                Y1=list(Y)
+                Y1[i],Y1[j]=Y[j],Y[i]
+                Delta=JJ-sum((x-y)**3 for x,y in zip(X,Y1))
+                assert Delta==-3*(X[i]-X[j])*(Y[i]-Y[j])*(X[i]+X[j]-Y[i]-Y[j])
+                nonzero+=Delta!=0
+                edges+=1
+            # For two disjoint marked swaps, check the exact degree-two score variation
+            # on the second four-root block, with the first kept completely fixed.
+            C0=X[2]+X[3]-Y[2]-Y[3]
+            if C0 and X[0]+X[1]-Y[0]-Y[1]:
+                for t in (-11,0,31):
+                    val=sum(cf(x+t,k) for x in X[2:])-sum(cf(y+t,k) for y in Y[2:])
+                    base=sum(cf(x,k) for x in X[2:])-sum(cf(y,k) for y in Y[2:])
+                    coeff=3*(sum(x*x for x in X[2:])-sum(y*y for y in Y[2:]))
+                    assert val==base+coeff*t+3*C0*t*t
+                    changes+=1
+    assert methods==72 and edges==432 and nonzero>0 and changes>0
+    print('ORIGINAL GAP-CUBE MATCHINGS',dict(exact_conservation_cases=methods,transposition_edges=edges,
+          nonzero_transposition_edges=nonzero,two_block_exact_quadratic_checks=changes),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -499,3 +541,4 @@ if __name__=='__main__':
     repeated_readout_resonance()
     shared_plane_nonpure()
     shared_plane_positive_kappa()
+    original_gap_matching_receivers()
