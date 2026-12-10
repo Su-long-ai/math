@@ -3546,3 +3546,118 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(gramHits>1000&&paired>100&&diagNonSame>0&&sameAlias>0&&scaledEdgeHits>500);
   console.log('PASS actual three-native-lag packets and split-head Gram: '+cyclic+' proper cubic triangles, '+over+' overheight products, '+privateStrict+' strict privacy comparisons, '+residueReceipts+' CRT raw receipts, '+pellReceipts+' exact Pell receipts ('+oppositeSignNorms+' opposite signed kernels), '+commonStripReceipts+' common-strip products ('+repeatedPrimes+' repeated-prime incidences), '+scaledEdgeHits+' actual octave menu hits, '+gramHits+' real Gram terms ('+diagNonSame+' distinct-target output diagonals, '+sameAlias+' raw target-score aliases)');
 }
+
+
+// Literal native 2x2 grid: exact physical deletion/prime supports and bounded
+// brute receivers, independently assembling all true score lifts after menus.
+{
+  const fact=n=>{const a=[];n=Math.abs(n);for(let p=2;p*p<=n;p++)if(n%p===0){let e=0;while(n%p===0){n/=p;e++;}a.push([p,e]);}if(n>1)a.push([n,1]);return a;};
+  const odd=(n,D=1)=>fact(n).filter(([p,e])=>(e&1)&&D%p!==0).map(([p])=>p);
+  const product=l=>l.reduce((m,p)=>m*BigInt(p),1n);
+  const setUnion=(...ss)=>[...new Set(ss.flat())].sort((a,b)=>a-b);
+  const sum=(A,F)=>A.reduce((m,x)=>m+F(x),0);
+  const support=n=>fact(n).map(([p])=>p);
+  const sf=(n)=>Math.sign(n)*odd(n).reduce((a,b)=>a*b,1);
+  let grids=0,zeroMixed=0,parityLoss=0,privateTotal=0,strictTotal=0,primesOver=0;
+  let exactNorms=0,finiteInverse=0,zeroInverse=0,reverse=0;
+  const mini=[];
+  for(const kap of [0,1,-7,13]){
+    const F=x=>x**3+kap*x;
+    for(let center=9;center<=25;center++){
+      const A=[center-1,center+1,center-8,center+8];
+      const B=[center-4,center+4,center-7,center+7];
+      assert.equal(sum(A,F),sum(B,F));assert.equal(new Set([...A,...B]).size,8);
+      for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)for(let k=0;k<4;k++)for(let l=k+1;l<4;l++){
+        const a=[A[i],A[j]],y=[B[k],B[l]], [x,xp]=A.filter((_,u)=>u!==i&&u!==j), [b,yp]=B.filter((_,u)=>u!==k&&u!==l);
+        const c=F(a[0])-F(a[1]),h=F(y[1])-F(y[0]),G=F(x)-F(b), tail=F(xp)-F(yp),D=c;
+        const t=[F(a[0])+G-F(y[0]),F(a[0])+G-F(y[1]),F(a[1])+G-F(y[0]),F(a[1])+G-F(y[1])];
+        if(!c||!h||!G||!tail||t.some(u=>!u))continue;
+        assert.equal(t[0]-t[2],c); assert.equal(t[1]-t[3],c);
+        assert.equal(t[0]-t[1],h); assert.equal(t[2]-t[3],h);
+        for(let col=0;col<2;col++){
+          const d=sf(t[col]),e=sf(t[2+col]),u=BigInt(Math.floor(Math.sqrt(t[col]/d))),v=BigInt(Math.floor(Math.sqrt(t[2+col]/e)));
+          const X=BigInt(d)*u;
+          assert.equal(X*X-BigInt(d)*BigInt(e)*v*v, BigInt(d)*BigInt(c));
+          assert.equal(X*X/BigInt(d),BigInt(t[col]));
+          exactNorms++;
+        }
+        const stripped=t.map(u=>odd(u,D)), full=t.map(u=>odd(u)), R=setUnion(...stripped);
+        const mixed=setUnion(R,support(c));
+        assert.equal(product(mixed)%product(support(c)),0n);
+        if(product(R)>2n*BigInt(center+8))primesOver++;
+        const parity=new Map();
+        for(const seq of stripped)for(const p of seq)parity.set(p,1-(parity.get(p)||0));
+        if(R.some(p=>parity.get(p)===0))parityLoss++;
+        const one=t.map((v,j)=>odd(v).filter(p=>t.every((w,k)=>k===j||w%p!==0)));
+        for(let col=0;col<2;col++){
+          const fixed=1-col;
+          assert.deepEqual(setUnion(...full).filter(p=>!([c,t[fixed],t[fixed+2]].some(v=>v%p===0))),setUnion(one[col],one[col+2]));
+        }
+        for(let row=0;row<2;row++){
+          const fixed=2*(1-row);
+          assert.deepEqual(setUnion(...full).filter(p=>!([h,t[fixed],t[fixed+1]].some(v=>v%p===0))),setUnion(one[2*row],one[2*row+1]));
+        }
+        if(c===h||c===-h){zeroMixed++;}
+        else{
+          const priv=setUnion(...full).filter(p=>[c,h,c+h,c-h].every(v=>v%p!==0));
+          assert(priv.every(p=>one.filter(s=>s.includes(p)).length===1));
+          privateTotal+=priv.length;
+          if(priv.length<setUnion(...one).length)strictTotal++;
+        }
+        if(mini.length<8 && i+j+k+l>=4 && center===9 && mixed.length<=10){
+          mini.push({a,y,x,xp,b,yp,c,h,G,tail,t,R,mixed,A:[...A,...B],F});
+        }
+        grids++;
+      }
+    }
+  }
+  // Only the literal support name and the actual alphabet enter this decoder.
+  // For this small fixture directly loop integer lag candidates, not given slots.
+  for(const z of mini){
+    const pairs=new Map(), Fs=z.A.map(z.F), lim=2*(Math.max(...Fs)-Math.min(...Fs));
+    for(const x of z.A)for(const y of z.A){
+      const d=z.F(x)-z.F(y);
+      if(d!==0){if(!pairs.has(d))pairs.set(d,[]);pairs.get(d).push([x,y]);}
+    }
+    const run=(A1,A2,R,allow)=> {
+      const C=z.F(A1)-z.F(A2), cols=[];
+      if(!C)return [];
+      for(let t=-lim;t<=lim;t++){
+        const s=t-C;
+        if(!t||!s||Math.abs(s)>lim)continue;
+        if(odd(t,C).every(p=>R.includes(p))&&odd(s,C).every(p=>R.includes(p)))cols.push([t,s]);
+      }
+      const out=[];
+      for(const [t11,t21] of cols)for(const [t12,t22] of cols){
+        const H=t11-t12;
+        if(!H||H!==t21-t22)continue;
+        if(!allow && setUnion(...[t11,t12,t21,t22].map(t=>odd(t,C))).join()!==R.join()) continue;
+        for(const [y2,y1] of pairs.get(H)||[]){
+          const G=t11-z.F(A1)+z.F(y1);
+          for(const [x,b] of pairs.get(G)||[]){
+            const D=z.F(b)+z.F(y1)+z.F(y2)-z.F(A1)-z.F(A2)-z.F(x);
+            for(const [xp,yp] of pairs.get(D)||[]){
+              assert.equal(z.F(A1)+z.F(A2)+z.F(x)+z.F(xp),z.F(b)+z.F(y1)+z.F(y2)+z.F(yp));
+              assert.equal(z.F(A1)+z.F(x)-z.F(b)-z.F(y1),t11);
+              out.push([A1,A2,x,xp,b,y1,y2,yp].join(','));
+            }
+          }
+        }
+      }
+      return out;
+    };
+    const target=[...z.a,z.x,z.xp,z.b,...z.y,z.yp].join(',');
+    assert(run(z.a[0],z.a[1],z.R,false).includes(target));finiteInverse++;
+    const unpack=[];
+    for(let C=-lim;C<=lim;C++)if(C&&support(C).every(p=>z.mixed.includes(p)))for(const [a1,a2] of pairs.get(C)||[]){
+      for(const word of run(a1,a2,z.mixed,true))unpack.push(word);
+    }
+    assert(unpack.includes(target));zeroInverse++;
+    for(let r=0;r<2;r++)assert.equal(z.t[2*r]-z.t[2*r+1],z.h);
+    assert((pairs.get(z.h)||[]).some(([a,b])=>a===z.y[1]&&b===z.y[0]));
+    reverse++;
+  }
+  assert(grids>1000&&exactNorms===2*grids&&parityLoss>200&&privateTotal>1000&&primesOver>1000);
+  assert(finiteInverse>0&&zeroInverse===finiteInverse&&reverse===finiteInverse);
+  console.log('PASS real native 2x2 lag grid supports: '+grids+' proper eight-root grids, '+exactNorms+' Pell columns, '+parityLoss+' parity-product losses, '+primesOver+' raw-overheight unions, '+privateTotal+' genuine four-anchor private primes, '+strictTotal+' additionally stripped private cases, '+zeroMixed+' zero-diagonal shift checks and '+finiteInverse+' exhaustive two-head plus '+zeroInverse+' exhaustive zero-head physical inverses');
+}
