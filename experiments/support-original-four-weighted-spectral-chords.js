@@ -1872,3 +1872,86 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(panels===560&&allocations>10000&&negatives>0&&parities>negatives&&combs===18&&spectral===81);
   console.log('PASS origin physical stride/comb bound: '+panels+' pure/nonpure stride-window panels, '+allocations+' actual ordered allocations, '+negatives+' negative score-cofactors, '+parities+' odd parity instances, '+combs+' comb integrals and '+spectral+' shifted AP true-band comparisons');
 }
+
+
+// Same-band origin-projection feedback: the nonzero chord Cauchy term
+// uses the SAME central Fejér spectrum, while the literal diagonal is
+// retained once. Also verify an actual D-to-D per-row variable AP mask.
+{
+  const raw=Array.from({length:16},(_,i)=>i-7).filter(x=>x!==0);
+  const Q=8192;
+  let panels=0, directed=0, actualTerms=0;
+  for(const kappa of [0,-3,5]){
+    const f=x=>x**3+kappa*x;
+    const freq=raw.map(f), V=.71*raw.length, omega=[];
+    for(let i=0;i<Q;i++){
+      let r=0,s=0;
+      for(const f0 of freq){
+        const a=2*Math.PI*mod(i*f0,Q)/Q;
+        r+=Math.cos(a);s+=Math.sin(a);
+      }
+      if(r*r+s*s>=V*V-1e-10)omega.push(i);
+    }
+    const mu=omega.length/Q;
+    assert(mu>0&&mu<1);
+    const chord=[], r=new Map(),memo=new Map();
+    for(const x of raw)for(const y of raw){
+      const d=f(x)-f(y);
+      if(d)chord.push({x,y,d});
+      r.set(d,(r.get(d)??0)+1);
+    }
+    const D0=r.get(0), rm=Math.max(...[...r].filter(([d])=>d!==0).map(([,a])=>a));
+    function C(d){
+      d=Math.abs(d);
+      if(!memo.has(d))memo.set(d,omega.reduce((s,j)=>s+Math.cos(2*Math.PI*mod(d*j,Q)/Q),0)/omega.length);
+      return memo.get(d);
+    }
+    const upper=new Map();
+    for(const q of [1,5,11])for(const H of [3,11,19]){
+      const key=q+','+H;
+      const W=i=>1-Math.abs(i)/(2*H);
+      let S=0,mixed=D0,RR=0;
+      for(let i=-2*H+1;i<2*H;i++){
+        const c=C(q*i),v=r.get(q*i)??0;
+        S+=W(i)*c*c;
+        if(i){mixed+=W(i)*v*c;RR+=W(i)*v*v;}
+      }
+      assert(2*q*H+Math.max(...[...r.keys()].map(Math.abs))<Q);
+      assert(mu*S<=mixed/V**2+1e-8);
+      assert((mixed-D0)**2<=RR*(S-1)+1e-7);
+      const price=2*D0/(mu*V**2)+RR/(mu**2*V**4);
+      assert(S<=price+1e-8);
+      upper.set(key,2*price);
+      for(const center of [-319,-7,0,61,272]){
+        const T=Array.from({length:H},(_,i)=>C(center+q*i)**2).reduce((s,w)=>s+w,0);
+        assert(T<=2*S+1e-8);
+      }
+      panels++;
+    }
+    const choices=[1/64,1/32,1/16,1/8,1/4,1/2];
+    const groups=choices.map(t=>chord.filter(o=>C(o.d)>=t&&C(o.d)<2*t+(t===.5?1e-9:0)));
+    const index=groups.reduce((i,g,j)=>g.length>groups[i].length?j:i,0), D=groups[index], tau0=choices[index];
+    assert(D.length>=6);
+    const L=rm*Math.max(...upper.values())/tau0**2;
+    const A=new Map(),B=new Map();
+    let rowMax=0;
+    for(const x of D){
+      const q=[1,5,11][mod(x.d,3)], H=[3,11,19][mod(x.x,3)], t0=x.d+mod(x.y,5)-3;
+      let ri=0;
+      for(const y of D){
+        const t=y.d-x.d;
+        A.set(t,(A.get(t)??0)+1);
+        if((y.d-t0)%q===0&&y.d>=t0&&y.d<t0+q*H){
+          B.set(t,(B.get(t)??0)+1);ri++;
+        }
+      }
+      rowMax=Math.max(ri,rowMax);
+      assert(ri<=rm*upper.get(q+','+H)/tau0**2+1e-7);
+    }
+    const T=[...A.values()].reduce((s,w)=>s+w*w,0), cut=[...B].reduce((s,[t,k])=>s+k*A.get(t),0);
+    assert(cut>0&&B.size>=2&&cut**2<=T*D.length**2*rm*Math.min(L,rowMax)+1e-7);
+    directed+=D.length;actualTerms+=cut;
+  }
+  assert(panels===27&&directed>30);
+  console.log('PASS same-band two-sided stride feedback: '+panels+' actual Fejér projection panels, '+directed+' positive dyad physical chord rows and '+actualTerms+' exact eight-root products in adaptive translated AP vetoes');
+}
