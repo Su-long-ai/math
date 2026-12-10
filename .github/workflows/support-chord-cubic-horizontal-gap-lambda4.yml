@@ -1,0 +1,16 @@
+name: Real directed cubic gap-lift weighted fourth moment
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-chord-cubic-horizontal-gap-lambda4.mjs'
+      - '.github/workflows/support-chord-cubic-horizontal-gap-lambda4.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-chord-cubic-horizontal-gap-lambda4.mjs
