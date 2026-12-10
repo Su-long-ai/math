@@ -10,6 +10,7 @@ on:
       - experiments/support_native_microlocal_arc_veto.js
       - experiments/support_compact_raw_parallelogram_sieve.js
       - experiments/support_masked_cubic_linear_dilation_core.js
+      - experiments/support_native_one_chord_quotient_core.js
   workflow_dispatch:
 
 permissions:
@@ -31,3 +32,5 @@ jobs:
         run: node experiments/support_compact_raw_parallelogram_sieve.js
       - name: Linear-dilation dictionary and sparse mask obstruction
         run: node experiments/support_masked_cubic_linear_dilation_core.js
+      - name: True prime quotient and singular square-pitch checks
+        run: node experiments/support_native_one_chord_quotient_core.js
