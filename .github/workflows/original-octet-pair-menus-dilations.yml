@@ -5,6 +5,8 @@ on:
     paths:
       - 'experiments/verify_original_octet_pair_menus_and_fixed_dilations.py'
       - 'experiments/verify_sampled_true_chord_growing_moment.py'
+      - 'notes/support-fixed-rank-long-axis-cubic-occupancy.md'
+      - 'experiments/support_fixed_rank_long_axis_cubic_checks.js'
       - 'checkpoints/original-growing-moments-near-unit-full-chord-inverse.md'
       - 'checkpoints/original-octet-pair-menus-before-spectral-selection.md'
       - 'checkpoints/original-high-amplitude-fixed-dilations-and-physical-affine-chords.md'
@@ -20,3 +22,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 experiments/verify_original_octet_pair_menus_and_fixed_dilations.py
       - run: python3 experiments/verify_sampled_true_chord_growing_moment.py
+      - run: node experiments/support_fixed_rank_long_axis_cubic_checks.js
