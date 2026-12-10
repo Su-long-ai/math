@@ -3937,3 +3937,138 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   assert(foundProper>0);
 }
+
+
+// Real nonpure five-anchor columns: degree-nine dark axes, finite infinity
+// specialization, and the exact multi-modulus integer/CRT transform.
+{
+  const GC=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  const GCB=(a,b)=>{while(b){const t=a%b;a=b;b=t;}return a<0n?-a:a;};
+  const MB=(a,q)=>(a%q+q)%q;
+  const fs=x=>{const ps=[];x=Math.abs(x);for(let p=2;p*p<=x;p++)if(x%p===0){ps.push(p);while(x%p===0)x/=p;}if(x>1)ps.push(x);return ps;};
+  const push=(m,k,v)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(v);};
+  const rad=(x,avoid)=>fs(x).filter(p=>avoid.every(d=>d%p!==0)).reduce((a,b)=>a*b,1);
+  const sumweights=m=>[...m.values()].reduce((a,b)=>a+b*b,0);
+  const inc=(m,k,v)=>m.set(k,(m.get(k)||0)+v);
+  const pList=[];for(let p=53;p<=1024;p++)if(p%3===1&&fs(p).length===1&&fs(p)[0]===p)pList.push(p);
+  const cubeRootSets=(A,C,S)=>{
+    for(const p of pList){
+      if(S%p===0||A%p===0||C%p===0)continue;
+      const V=[],W=[];
+      for(let u=0;u<p;u++){if(mod(S*u*u*u-A,p)===0)V.push(u);if(mod(S*u*u*u-C,p)===0)W.push(u);}
+      if(V.length!==3||W.length!==3)continue;
+      for(let L=1;L<=46;L++){
+        const sums=V.flatMap(v=>W.map(w=>mod(v+L*w,p)));
+        if(new Set(sums).size===9&&!sums.includes(0))return [p,L,sums];
+      }
+      assert.fail('degree-nine infinity separation: 37+9 possible constants');
+    }
+    return null;
+  };
+  const sameBranch=([a,b,d],[e,f,g])=>b*e===f*a && Math.abs(a*g)===Math.abs(e*d);
+  const branch=(r,s,h,k)=>[[1,0,1],[-r,h,s],[s-r,h-s*k,s]];
+  let cols=0,allBig=0,rowsTested=0,axes=0,fullCrt=0,rank1Crt=0,projInf=0,nEqual=0,nontrivialModes=0,example=null;
+  for(const kap of [1,-3,-7]){
+    const A=Array.from({length:42},(_,i)=>i+1),F=x=>x**3+kap*x, pairs=new Map(), B=new Map();
+    for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){
+      const u=A[i],v=A[j];push(pairs,F(u)+F(v),[u,v]);
+      for(const b of A){
+        if(new Set([u,v,b]).size!==3||[u,v,b].some((x,i)=>[u,v,b].some((y,j)=>i!==j&&Math.abs(F(x))===Math.abs(F(y)))))continue;
+        push(B,F(u)+F(v)-F(b),[u,v,b]);
+      }
+    }
+    let rnd=11235813+kap,got=0;
+    const pick=()=>A[((rnd=Math.imul(rnd,1664525)+1013904223>>>0)>>>9)%A.length];
+    const K=[...B].sort((a,b)=>b[1].length-a[1].length).slice(0,65);
+    scan:for(const [k,raw] of K)for(let attempt=0;attempt<100;attempt++){
+      const ps=[pick(),pick(),pick()];
+      if(new Set(ps).size!==3)continue;
+      const need=ps.reduce((a,b)=>a+F(b),0)-k;
+      for(const ns of pairs.get(need)||[]){
+        const aa=[...ps,...ns];
+        if(new Set(aa).size!==5)continue;
+        const P=raw.filter(t=>t.every(v=>!aa.includes(v)));
+        if(P.length<4)continue;
+        const vv=[...ps.map(F),...ns.map(v=>-F(v))];
+        assert.equal(vv.reduce((a,b)=>a+b,0),k);
+        const pp=[1,0,3,2],cc=[2,3,1,0],d12=vv[0]+vv[1],d34=vv[2]+vv[3];
+        const tt=[...vv.slice(0,4).map(v=>k-v),d12,d34];
+        const D=vv.slice(0,4).map((v,i)=>[v-vv[pp[i]],v-vv[cc[i]],v+vv[pp[i]]]);
+        D.push([d34,vv[2]+vv[4],vv[3]+vv[4]],[d12,vv[0]+vv[4],vv[1]+vv[4]]);
+        if(tt.some(v=>v===0)||D.some(v=>v.includes(0)))continue;
+        const q=tt.map((t,i)=>rad(t,D[i]));
+        if(q.some(x=>x<=1))continue;
+        for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)assert.equal(GC(q[i],q[j]),1);
+        if(!q.every(v=>v>A.length)&&got>=3)continue;
+        const Q=q.reduce((a,b)=>a*BigInt(b),1n), score=P.map(([u,v,b])=>[F(u),F(v),F(b)]);
+        for(const [x,y,b] of score)assert.equal(x+y-b,k);
+        const modes=new Map();let nCases=0;
+        for(let i=0;i<score.length;i++)for(let j=i+1;j<score.length;j++){
+          let r=score[i][1]-score[j][1],s=score[j][0]-score[i][0];
+          if(!r||!s||r===s)continue;
+          const g=GC(r,s);r/=g;s/=g;
+          if(r<0){r=-r;s=-s;}
+          if(!modes.has(r+','+s))modes.set(r+','+s,[i,j,r,s]);
+        }
+        if(!modes.size)continue;
+        cols++;got++;rowsTested+=P.length;
+        if(q.every(v=>v>A.length))allBig++;
+        for(const [i,j,r,s] of [...modes.values()].slice(0,9)){
+          const h=r*score[i][0]+s*score[i][1];
+          assert.equal(h,r*score[j][0]+s*score[j][1]);
+          const v=branch(r,s,h,k);
+          for(let z=0;z<3;z++)for(let t=z+1;t<3;t++)assert(!sameBranch(v[z],v[t]));
+          const cert=cubeRootSets(-r,s-r,s);
+          if(cert){
+            const [p,L,out]=cert;
+            assert(out.every(x=>x!==0));assert.equal(out.length,new Set(out).size);
+            assert(p>46&&L<=46);projInf++;
+          }
+          const val=score.map(([x,y])=>BigInt(r)*BigInt(x)+BigInt(s)*BigInt(y));
+          const exact=new Map(),crt=new Map();
+          let lo=val[0],hi=val[0];
+          for(let z=0;z<val.length;z++){
+            const w=(-1)**z*(1+(z%3));
+            inc(exact,val[z],w);inc(crt,MB(val[z],Q),w);
+            if(val[z]<lo)lo=val[z];if(val[z]>hi)hi=val[z];
+          }
+          if(Q>hi-lo){assert.equal(sumweights(exact),sumweights(crt));rank1Crt++;}
+          axes++;nCases++;
+        }
+        const modes2=[[1,1,2,-1],[2,1,1,2],[1,-3,4,1]];
+        for(const [a,b,c,d] of modes2){
+          const det=BigInt(a*d-b*c), eff=Q/GCB(Q,det);
+          const X=new Map(), Y=new Map();
+          for(let i=0;i<score.length;i++)for(let j=0;j<score.length;j++){
+            const x=score[i][0]+score[j][0],y=score[i][1]+score[j][1],w=(-1)**(i+j)*(1+i%3)*(1+j%3);
+            inc(X,x+','+y,w);
+            const K=MB(BigInt(a*x+c*y),Q)+','+MB(BigInt(b*x+d*y),Q);
+            inc(Y,K,w);
+          }
+          const MM=BigInt(4*Math.max(...score.flat().map(Math.abs)));
+          if(eff>MM){assert.equal(sumweights(X),sumweights(Y));fullCrt++;}
+        }
+        if(!example&&q.every(v=>v>A.length)&&nCases>=2)example={kap, anchors:aa,k, q, actualRows:P.slice(0,4), directions:[...modes.values()].slice(0,2).map(v=>v.slice(2))};
+        nontrivialModes+=nCases;
+        if(got>=8)break scan;
+      }
+    }
+  }
+  // All real pair-equality cases in the branch argument, including distinct
+  // physical u and b with opposite centered scores.
+  for(const [U,V,W,r,s] of [[2,2,4,1,-1],[2,4,-2,2,1],[2,4,-4,1,2]]){
+    const F=x=>x**3+x,k=F(U)+F(V)-F(W),h=r*F(U)+s*F(V), cmb=branch(r,s,h,k);
+    assert(cmb.some((a,i)=>cmb.some((b,j)=>j>i&&sameBranch(a,b))));
+    assert([U,V,W].some((u,i)=>[U,V,W].some((v,j)=>j!==i&&Math.abs(F(u))===Math.abs(F(v)))));
+    nEqual++;
+  }
+  // One shared branch point, not shared unordered branch pairs.
+  {
+    const F=x=>x**3-3*x,U=0,V=2,W=4,r=2,s=1,k=F(U)+F(V)-F(W),h=r*F(U)+s*F(V), cmb=branch(r,s,h,k);
+    const b0=cmb.map(([a,b,d])=>[(-2*d-b)/a,(2*d-b)/a]);
+    assert(b0[0].includes(2)&&b0[1].includes(2)&&!sameBranch(cmb[0],cmb[1]));
+    assert.equal(new Set([F(U),F(V),F(W)].map(Math.abs)).size,3);
+  }
+  assert(cols>=3&&allBig>0&&rowsTested>20&&axes>10&&fullCrt>0&&rank1Crt>0&&projInf>0&&example);
+  console.log('PASS real nonpure degree-nine terminal: '+cols+' actual five-anchor columns ('+allBig+' all-six superlinear), '+rowsTested+' private real residual rows, '+nontrivialModes+' genuine rank-one modes, '+projInf+' nine-point finite infinity separations, '+rank1Crt+' full CRT rank-one checks, '+fullCrt+' full-rank weighted fourth exact matches, '+nEqual+' exceptional branch-pair checks; witness '+JSON.stringify(example));
+}
