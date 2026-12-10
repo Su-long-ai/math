@@ -6,6 +6,7 @@ on:
       - experiments/support-original-four-weighted-spectral-chords.js
       - experiments/support-weighted-native-live-and-self-barrier.js
       - experiments/support-original-weighted-fibre-flattening-beyond-quadratic.js
+      - experiments/support-native-ap-frostman-and-random-stride-obstruction.js
       - .github/workflows/support-four-weighted-chords.yml
 permissions:
   contents: read
@@ -18,3 +19,4 @@ jobs:
       - run: node experiments/support-original-four-weighted-spectral-chords.js
       - run: node experiments/support-weighted-native-live-and-self-barrier.js
       - run: node experiments/support-original-weighted-fibre-flattening-beyond-quadratic.js
+      - run: node experiments/support-native-ap-frostman-and-random-stride-obstruction.js
