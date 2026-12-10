@@ -4739,8 +4739,31 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       assert.equal(t/3,(a+b)*(a-c)*(a-d));
       if(t){const r=dict.get(t)||new Set();r.add([a+b,a-c,a-d].join(','));dict.set(t,r);shift++;}
     }
+  // Exact obstruction to an automatic re-cut into one of the paid
+  // fibres. Test every four-of-eight actual signed cut, not just one lag.
+  const fourRows=new Map(), cuts=[];
+  for(let a=0;a<8;a++)for(let b=a+1;b<8;b++)for(let c=b+1;c<8;c++)
+    for(let d=c+1;d<8;d++)cuts.push([a,b,c,d]);
+  assert.equal(cuts.length,70);
+  const allUnlined=[];let checkedOriginal=0;
+  find:for(let a=1;a<=32;a++)for(let b=a+1;b<=32;b++)
+    for(let c=b+1;c<=32;c++)for(let d=c+1;d<=32;d++){
+      const E=[a,b,c,d],K=E.reduce((r,y)=>r+f(y),0), F=fourRows.get(K)||[];
+      for(const G of F){
+        const H=E.concat(G);
+        if(new Set(H).size!==8)continue;
+        checkedOriginal++;
+        const sdata=cuts.map(I=>I.reduce(([h,t],i)=>[h+(i<4?1:-1)*H[i],t+(i<4?1:-1)*f(H[i])],[0,0]));
+        if(!sdata.every(([h,t])=>h!==0&&t!==0&&4*t!==h**3&&16*t!==h**3&&
+                       gate(h,t,4)===null&&gate(h,t,16)===null))continue;
+        allUnlined.push({K,H,count:sdata.length});
+        if(allUnlined.length>=25)break find;
+      }
+      F.push(E);fourRows.set(K,F);
+    }
+  assert.equal(allUnlined.length,25);
   console.log('PASS affine-line whole two-dimensional pair-shift fibres: '+JSON.stringify({
     full,single,singular,genuine,h:lin(P),t:cube(P),offLine:true,
-    torsionModel:{A,x:[xn,den],y:[yn,den]},frac,inhabitedFrac,saturation:[sat.length,physA.size,Math.max(...physA)],shift,shiftLabels:dict.size
+    torsionModel:{A,x:[xn,den],y:[yn,den]},frac,inhabitedFrac,saturation:[sat.length,physA.size,Math.max(...physA)],shift,shiftLabels:dict.size,checkedOriginal,allUnlined:allUnlined.length,allCutsWitness:allUnlined[0]
   }));
 }
