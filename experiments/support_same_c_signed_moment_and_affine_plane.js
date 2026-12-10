@@ -23,15 +23,14 @@ for(const kappa of [0,1,-7,21]){
 let seed=125809;const next=p=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%p;};
 const run=(p,kappa,a,b,c,d,i,k)=>{
   if(!mod(a*d-b*c,p))return;
-  const f=x=>mod(x**3+kappa*x,p),critical=new Set([0]);
-  for(let x=0;x<p;x++)for(let y=0;y<p;y++)if(!mod(3*x*x+kappa,p)&&!mod(3*y*y+kappa,p))critical.add(mod(f(x)-f(y),p));
+  const f=x=>mod(x**3+kappa*x,p);
   const buckets=new Map();planes++;
   for(let x=1;x<p;x++)for(let y=1;y<p;y++){
     const u=mod(a*x+b*y+i,p),v=mod(c*x+d*y+k,p);
     const rr=[x,y,u,v],ss=rr.flatMap(z=>[z,mod(-z,p)]);
     if(new Set(ss).size!==8||ss.includes(0))continue;
     const G=mod(f(x)-f(y),p),R=mod(f(u)-f(v),p);
-    if(G===R||critical.has(G)||critical.has(R))continue;
+    if(G===R||!G||!R)continue;
     if(!kappa){
       const [A,B,D,E]=[u*y,v*x,u*x,v*y];
       if(!mod(A**3-B**3,p)||!mod(D**3-E**3,p)){peeled++;if(!alias&&p%3===1&&mod(A-B,p)&&!mod(A*A+A*B+B*B,p))alias={p,x,y,u,v,G,R};continue;}
@@ -48,4 +47,28 @@ for(const p of [11,13,17,19,23,29]) for(const kappa of [0,1,3]) for(let i=0;i<40
 }
 assert(alias!==null,'explicit split root-of-unity alias missing');
 const report={raw,zeroL,planes,rows,peeled,alias};
+
+let translations=0,maxFibre=0;
+for(const p of [7,11,13])for(const kappa of [0,1,3]){
+ const f=x=>mod(x**3+kappa*x,p),bins=new Map();
+ for(let x=0;x<p;x++)for(let y=0;y<p;y++)for(let u=0;u<p;u++)for(let v=0;v<p;v++){
+   const G=mod(f(x)-f(y),p),R=mod(f(u)-f(v),p);
+   if(!G||!R||G===R)continue;
+   const key=G*p+R;
+   if(!bins.has(key))bins.set(key,[]);
+   bins.get(key).push([x,y,u,v]);
+ }
+ for(const B of bins.values()){
+   const hist=new Map();
+   for(const x of B)for(const y of B){
+     const d=x.map((r,i)=>mod(y[i]-r,p));
+     if((!d[0]&&!d[1])||(!d[2]&&!d[3]))continue;
+     const k=d.reduce((s,r)=>s*p+r,0), c=(hist.get(k)||0)+1;
+     assert(c<=36,'both active raw translations must be bounded');
+     hist.set(k,c);if(c>maxFibre)maxFibre=c;translations++;
+   }
+ }
+}
+Object.assign(report,{translations,maxFibre});
+
 if(typeof console!=='undefined')console.log(report);
