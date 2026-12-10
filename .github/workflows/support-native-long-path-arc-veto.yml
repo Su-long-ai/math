@@ -16,6 +16,7 @@ on:
       - experiments/support_native_prime_image_eccentric_band.js
       - experiments/support_native_cubic_radix_weighted_five_coordinate_gluing.js
       - experiments/support_critical_ap_sixth_low_curve_exact_levels.js
+      - experiments/support_native_pivot_adaptive_residue_operator.js
   workflow_dispatch:
 
 permissions:
@@ -49,3 +50,5 @@ jobs:
         run: node experiments/support_native_cubic_radix_weighted_five_coordinate_gluing.js
       - name: True critical-AP cross-D1 low-curve levels and smooth lifts
         run: node experiments/support_critical_ap_sixth_low_curve_exact_levels.js
+      - name: Native two-cubic affine proportionality and actual residue-mask anchors
+        run: node experiments/support_native_pivot_adaptive_residue_operator.js
