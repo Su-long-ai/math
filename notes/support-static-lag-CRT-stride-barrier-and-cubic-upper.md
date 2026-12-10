@@ -42,7 +42,7 @@ Return to the actual integer cubic palette with height \(M\). For a proposed com
 \[
  B_Q=L(1+M/R_Q),\qquad R_Q=\prod_{q^k\parallel Q}q^{\lceil k/3\rceil}.
 \]
-Every residue class of actual cubic scores modulo \(Q\) contains at most \(B_Q\) roots. For a monic cubic, four distinct classes modulo \(q^{\lceil k/3\rceil}\) with \(f(x_i)\equiv b\bmod q^k\) would make the third divided difference of \(f-b\) divisible by \(q\): every denominator is a product of three differences of valuation at most \(\lceil k/3\rceil-1\). But that divided difference is 1. CRT gives \(3^{\omega(Q)}\) progressions with that pitch factor; fixed normalizations can absorb the finitely many leading-coefficient primes. On a fixed nonpure cubic use instead the [true square-root root-residue receiver](../checkpoints/original-fixed-rank-large-square-fibre-sieve.md) / existing nonpure effective pitch result with \(R_{2,Q}=\prod q^{\lceil k/2\rceil}\), up to fixed bad-prime factors: simple roots lift uniquely, and three different such classes at one critical root would make the second divided difference \(x+y+z\) nonunit despite the critical root being a unit. At finitely many bad primes separate the fixed derivative valuation strata.
+Every residue class of actual cubic scores modulo \(Q\) contains at most \(B_Q\) roots. For a monic cubic, four distinct classes modulo \(q^{\lceil k/3\rceil}\) with \(f(x_i)\equiv b\bmod q^k\) would make the third divided difference of \(f-b\) divisible by \(q\): every denominator is a product of three differences of valuation at most \(\lceil k/3\rceil-1\). But that divided difference is 1. CRT gives \(3^{\omega(Q)}\) progressions with that pitch factor; fixed normalizations can absorb the finitely many leading-coefficient primes. On a fixed nonpure cubic use instead the square-root root-residue receiver with \(R_{2,Q}=\prod q^{\lceil k/2\rceil}\), up to fixed bad-prime factors: simple roots lift uniquely, and three different such classes at one critical root would make the second divided difference \(x+y+z\) nonunit despite the critical root being a unit. At the finitely many bad primes split into classes modulo a fixed depth (p^D) beyond (v_p(6\kappa)+4). A lower derivative valuation (d<D) on the class forces equal roots modulo (p^{k-d}) by the first divided difference. Otherwise (3x^2\equiv-\kappa\pmod {p^D}) pins (v_p(3x)) at a fixed finite value, and the second divided difference is valid with at most a fixed loss in depth. Both cases cost only fixed extra classes.
 
 For any actual true chord subset \(D\) of mass \(m\), no score residue modulo \(Q\) has more than \(nB_Q\) actual chords (fix one actual endpoint). With \(a_t\) the **unweighted** physical two-chord lag counts, it follows that
 \[
@@ -60,6 +60,24 @@ To compare with the actual adapted native lower, use the common shell's \(r\asym
  \frac{Lr m n B_Q\sqrt{1+K_0}}{T}
    \ll L\,\frac{(s/\tau^2)n B_Q}{m}\sqrt{1+K_0}.
 \]
-When \(K_0\ge1\) up to subpowers, the amplitude ratio cancels exactly: it is \(L n B_Qm/\sqrt{PT}\). When \(K_0<1\), retain the preceding noncancelled expression (or use the trivial \(r\le Lm\)); do not claim the cancellation improves this case. Since the bound is on the aggregate actual removed terms, any fixed-power ratio saving also preserves the trace lower by choosing the bank's normal upper/lower slack before the modes.
+When \(K_0\ge1\) up to subpowers, the amplitude ratio cancels exactly: it is \(L n B_Qm/\sqrt{PT}\). If the true count of realized labels is bounded by \(L K_0\) and is nonzero, \(K_0\ge1/L\) already, so the same cancellation applies up to subpowers. Without this support-count input retain the preceding noncancelled comparison when \(K_0<1\). Since the bound is on the aggregate actual removed terms, any fixed-power ratio saving also preserves the trace lower by choosing the bank's normal upper/lower slack before the modes.
 
 At \(M\asymp n^2,\ Q\asymp n^{3+\delta},\ P\) close below \(n^{1+\delta}\), taking \(m\le n^2\) makes that ratio a power saving for a pure cubic at \(\delta>3/4\) and for a nonpure cubic at \(\delta>1/3\), with fixed margins. In pure cases the actual \(m\) may improve this condition. Thus an alleged full late response explained by the large exact pitch of the toy model can be removed on these true cubic stocks. What is still missing is an inverse or analytic argument forcing a similarly priced structure on the **arbitrary sign-adapted modes**. An exact common pitch is not supplied by the existence of the positive rainbow trace.
+
+
+## 3. The direct square-/power-modulus large sieve loses a power even on the static shell
+
+There is an exact single-sequence reduction, so the issue is not failure to freeze the integer coefficients. Write \(g(t)\) for the signed \(\alpha_t^2 c_t\) kernel divided by its \(\tau^4s\) normalization and cut to the static true shell, and \(G(\theta)=\sum_tg(t)e(t\theta)\). Then for units \(a\bmod p\)
+\[
+ \sum_{p^e\parallel t} g(t)e(a t/p^{e+1})
+ =\frac1{p^e}\sum_{b\bmod p^e}G\big((a+bp)/p^{e+1}\big)
+      -\sum_{p^{e+1}\mid t}g(t).
+\]
+The subtraction is genuine deep mass, not an independent sequence per prime. Jensen and a square-/power-modulus large sieve at moduli \(p^{e+1}\) give for the first term's summed squares at best
+\[
+ L\,\frac{\Delta(P,Z)}{P^e}\|g\|_2^2
+       \ll L\,\frac{\Delta(P,Z)}{P^e}r^2 T .
+\]
+The sequence lies in two intervals of ordinary length \(O(Z)\), which can be separated at constant cost. The comparison needed for the adapted lower is \(T^2/(P K)\), while the actual shell has \(K\asymp_L T/(P r^2)\). The ratio is thus \(\Delta(P,Z)/P^e\), not \(1/\sqrt{P}\) or a saving from the number of local digits. Even the usual conjecturally optimal scale \(\Delta\asymp Z+P^{e+2}\) would lose a power; using just selected numerator classes would not by itself remove the interval-length loss \(Z/P^e\). For the deep subtraction a plain divisor average and the typical absolute cap give only \(LT^2/P\), not a saving against \(T^2/(P K)\). There is no upper at the required scale here.
+
+Relevant primary formulas are [Baier, *The large sieve for square moduli, revisited*, (3)–(6) and §1.3](https://arxiv.org/pdf/2503.18009) and [Baker–Munsch–Shparlinski, *Additive energy and a large sieve inequality for sparse sequences*, §1](https://arxiv.org/pdf/2103.12659). Their moduli savings for arbitrary coefficient sequences do not remove the specific cubic inverse step identified above. In the toy family of §1, the common pitch makes the true adaptive response large even at physically long \(Z\), so an argument using only that static coefficient formulation and CRT cannot prove a universal upper.
