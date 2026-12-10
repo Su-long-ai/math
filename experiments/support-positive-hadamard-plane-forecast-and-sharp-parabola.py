@@ -269,11 +269,11 @@ def nonparabolic_presentations(N):
     H=35*N**6
     lines=((Fraction(2*N*N),Fraction(3*N*N)),(Fraction(-124*N*N,19),Fraction(129*N*N,19)))
     assert all(c**3+d**3==H for c,d in lines)
-    num=0; ell=set(); hyp=set(); split=0; mixed=0
+    num=0; ell=set(); hyp=set(); forced_split=set(); split=0; mixed=0
     for t in range((26*N+99)//100,28*N//100+1):
         q,w=13*N*N//5-10*t*t,5*N*t
         old=(q+w,q-w,2*N*N-q,3*N*N-q)
-        for kind,z,(c,d) in (('P',old,lines[0]),('E',old,lines[1]),('H',old[2:]+old[:2],lines[0])):
+        for kind,z,(c,d) in (('P',old,lines[0]),('E',old,lines[1]),('S',old,lines[0][::-1]),('H',old[2:]+old[:2],lines[0])):
             assert min(z)>0 and len(set(z))==4 and sum(x**3 for x in z)==H
             A=z[0]+z[1]
             B=z[0]**2-z[1]**2
@@ -288,8 +288,15 @@ def nonparabolic_presentations(N):
                 ell.add(((z[2]-c)/A,(z[3]-d)/A))
             else:
                 assert disc>0
-                hyp.add(((z[2]-c)/A,(z[3]-d)/A))
-                split+=(isqrt(disc.numerator)**2==disc.numerator and isqrt(disc.denominator)**2==disc.denominator)
+                standard_disc=3*disc
+                is_square=(isqrt(standard_disc.numerator)**2==standard_disc.numerator and
+                           isqrt(standard_disc.denominator)**2==standard_disc.denominator)
+                if kind=='S':
+                    assert is_square and standard_disc==(3*A*((z[2]-c)-(z[3]-d)))**2
+                    forced_split.add(((z[2]-c)/A,(z[3]-d)/A))
+                else:
+                    hyp.add(((z[2]-c)/A,(z[3]-d)/A))
+                    split+=is_square
         # The same unmodified true rows also verify both signed-triple factorizations.
         for k in (0,-7,13):
             x,y,z=old[:3]
@@ -301,9 +308,9 @@ def nonparabolic_presentations(N):
             assert s0**3+k*s0-h==3*(x+y)*(y+z)*(z+x)
             mixed+=1
         num+=1
-    assert len(ell)*2>=num and len(hyp)*2>=num
-    print('SAME ROW THREE PRESENTATIONS',dict(N=N,original_rows=num,ellipse_planes=len(ell),hyperbola_planes=len(hyp),
-          split_chosen_hyperbolas=split,non_split_chosen_hyperbolas=num-split,exact_triple_factorizations=mixed),flush=True)
+    assert len(ell)*2>=num and len(hyp)*2>=num and len(forced_split)*2>=num
+    print('SAME ROW FOUR PRESENTATIONS',dict(N=N,original_rows=num,ellipse_planes=len(ell),forced_split_planes=len(forced_split),
+          alternative_hyperbola_planes=len(hyp),alternative_split=split,alternative_nonsplit=num-split,exact_triple_factorizations=mixed),flush=True)
 
 if __name__=='__main__':
     general()
