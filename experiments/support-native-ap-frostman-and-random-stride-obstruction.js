@@ -307,3 +307,112 @@ for(const [a,b,c,d] of [[1,0,0,0],[1,0,-7,4],[-2,3,5,-4]]) {
  assert(BigInt(digit[0])>0n);
  console.log('PASS exact raw-gap selector weights on original q=5 roots: next-digit='+digit+', window='+win+', folded E='+square(ordinary));
 }
+
+
+// Genuine critical-height cubic rings: two equal p^2 tapes and four opposite q-digit symbols.
+{
+ const md=(x,m)=>(x%m+m)%m, ab=x=>x<0n?-x:x;
+ const pow=(a,e,m)=>{let z=1n;a=md(a,m);while(e){if(e&1n)z=z*a%m;a=a*a%m;e>>=1n;}return z;};
+ const bez=(a,b)=>b===0n?[a,1n,0n]:(()=>{const [g,u,v]=bez(b,a%b);return[g,v,u-(a/b)*v];})();
+ const inv=(a,m)=>{const [g,u]=bez(md(a,m),m);assert.equal(g,1n);return md(u,m);};
+ const prime=n=>{
+  if(n<2n||n%2n===0n)return n===2n;
+  let d=n-1n,e=0;while((d&1n)===0n){d/=2n;e++;}
+  for(const a of [2n,325n,9375n,28178n,450775n,9780504n,1795265022n]){
+   if(a%n===0n)continue;
+   let z=pow(a,d,n);if(z===1n||z===n-1n)continue;
+   let ok=false;for(let i=1;i<e;i++){z=z*z%n;if(z===n-1n){ok=true;break;}}
+   if(!ok)return false;
+  }
+  return true;
+ };
+ let q0=125n+744n*((4000000000000000n-125n+743n)/744n);
+ while(!prime(q0))q0+=744n;
+ assert(q0<2n**64n&&q0%24n===5n&&q0%31n===1n);
+ const rr=md(-31n,q0);
+ let rt=pow(rr,(q0+3n)/8n,q0);
+ if(rt*rt%q0!==rr)rt=rt*pow(2n,(q0-1n)/4n,q0)%q0;
+ assert.equal(rt*rt%q0,rr);
+ const k=md((-3n+rt)*inv(4n,q0),q0),Nk=md(1n+k+k*k,q0);
+ assert.equal(md(2n*k*k+3n*k+5n,q0),0n);
+ assert(Nk&&pow(2n,(q0-1n)/2n,q0)===q0-1n);
+
+ const dot=(x,y)=>x[0]*y[0]+x[1]*y[1],norm=x=>dot(x,x);
+ const subtract=(x,y,a)=>[x[0]-a*y[0],x[1]-a*y[1]];
+ const near=(x,y)=>y<0n?near(-x,-y):x<0n?-near(-x,y):(2n*x+y)/(2n*y);
+ let e1=[1n,k],e2=[0n,q0];
+ for(let iter=0;;iter++){
+  assert(iter<100);
+  if(norm(e2)<norm(e1))[e1,e2]=[e2,e1];
+  const mu=near(dot(e1,e2),norm(e1));
+  if(!mu)break;
+  e2=subtract(e2,e1,mu);
+ }
+ const det=e1[0]*e2[1]-e1[1]*e2[0];
+ assert.equal(ab(det),q0);
+ for(const v of [e1,e2])assert(norm(v)*40n>=q0&&norm(v)<=100n*q0);
+ const p1=11n,p2=13n,m1=p1*p1,m2=p2*p2,B=m1*m2;
+ const id=inv(det,B);
+ const H=BigInt(Math.floor(Number(q0)**(97/100)));
+ const r0=near(H*e2[1]-10n*H*e2[0],det), s0=near(10n*H*e1[0]-H*e1[1],det);
+ const S0=i=>{const a=1n+p1*i,b=1n+p2*i;return md(a+m1*md((b-a)*inv(m1,m2),m2),B);};
+ const baseSeeds=[1n,2n,3n,4n].map(i=>{
+  const u=S0(i),v=md(-3n*u,B);
+  const rr=md(id*(u*e2[1]-v*e2[0]),B),ss=md(id*(v*e1[0]-u*e1[1]),B);
+  return [r0+md(rr-r0,B),s0+md(ss-s0,B)];
+ });
+ const N=(u,v)=>u*u+u*v+v*v;
+ function output(F){
+  const K=3n*F.reduce((z,[u,v])=>z+(u+v)*N(u,v),0n);
+  const L=F.reduce((z,[u,v])=>z+u**3n-v**3n,0n);
+  return F.map(([u,v])=>[K*u-L*(u+2n*v),K*v+L*(2n*u+v)]);
+ }
+ const constrain=q0-1n;
+ let st=4390177n;const rng=()=>{st=(st*6364136223846793005n+1442695040888963407n)%2n**64n;return st%13n-6n;};
+ let witness=null;
+ for(let tries=0;tries<100&&!witness;tries++){
+  const seed=baseSeeds.map(([r,s])=>{
+   r+=B*rng();s+=B*rng();
+   return [r*e1[0]+s*e2[0],r*e1[1]+s*e2[1]];
+  });
+  const im=output(seed), twin=output(seed.map(([u,v])=>[v,2n*u]));
+  const rows=im.map(([x])=>md(x,q0)), digits=im.map(([x,y])=>md((x-y)/q0,q0));
+  if(rows.some(x=>x===0n)||digits.some(x=>x===0n)||new Set(rows.map(x=>x*x%q0)).size!==4)continue;
+  witness={seed,im,twin,rows,digits};
+ }
+ assert(witness);
+ const {seed,im,twin,rows,digits}=witness;
+ const us=seed.map(([u])=>md(u,q0)), Vs=seed.map(([u,v])=>{assert.equal((v-k*u)%q0===0n,true);return md((v-k*u)/q0,q0);});
+ const S=us.reduce((z,u)=>z+u**3n,0n), T=us.reduce((z,u,i)=>z+u*u*Vs[i],0n);
+ const targetRows=us.map(u=>md(2n*Nk*Nk*S*u,q0)),
+       targetD=us.map((u,i)=>md(6n*Nk*(u*T-S*Vs[i]),q0));
+ assert.deepEqual(rows,targetRows);assert.deepEqual(digits,targetD);
+ const all=[...im.flat(),...twin.flat()];
+ assert.equal(new Set(all).size,16);assert(all.every(x=>x>0n));
+ const ordered=all.slice().sort((a,b)=>a<b?-1:a>b?1:0);
+ assert(ordered[15]<2n*ordered[0]);
+ let bits=[],bits2=[];
+ function lag(F){return F[0][0]**3n-F[0][1]**3n+F[1][0]**3n-F[3][1]**3n;}
+ for(const F of [im,twin]) {
+  assert.equal(F.reduce((z,[x,y])=>z+x**3n-y**3n,0n),0n);
+  assert(md(lag(F),q0)!==0n);
+  for(const p of [p1,p2]){
+   assert(md(lag(F),p)===0n&&md(lag(F),p*p)!==0n);
+   for(let i=0;i<4;i++){
+    const h=F[i][1]-F[(i+1)%4][0];assert(md(h,p)===0n&&md(h,p*p)!==0n);
+   }
+  }
+ }
+ for(let i=0;i<4;i++){
+  const [x,y]=im[i],[xp,yp]=twin[i];
+  assert(md(x,q0)===md(y,q0)&&md(xp,q0)===md(yp,q0)&&md(x,q0)===md(xp,q0));
+  const d=md((x-y)/q0,q0),dp=md((xp-yp)/q0,q0);
+  assert(d&&dp&&dp===md(2n*d,q0));
+  const xi=pow(d,(q0-1n)/2n,q0),yi=pow(dp,(q0-1n)/2n,q0);
+  assert(xi+yi===q0);
+  bits.push(xi===constrain?'-':'+');bits2.push(yi===constrain?'-':'+');
+  for(const modulus of [m1,m2]) assert(md(x,modulus)===md(xp,modulus)&&md(y,modulus)===md(yp,modulus));
+ }
+ assert(md(lag(im)-lag(twin),B*q0)===0n);
+ console.log('PASS genuine critical cubic ring twins: q='+q0+', p=11,13, common q rows, equal p^2 tapes, opposite signs='+bits.join('')+'/'+bits2.join('')+', exact t equal='+(lag(im)===lag(twin)));
+}
