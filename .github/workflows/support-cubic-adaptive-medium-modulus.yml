@@ -1,0 +1,14 @@
+name: Cubic shifted palette regression
+on:
+  push:
+    branches: [support/cubic-palette-adaptive-obstruction]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_cubic_gluing_and_shifted_placements.py
