@@ -92,6 +92,33 @@ For a prime \(m\) with \(16J^2<m\), one may instead only split the original vect
 
 In the critical original leaves of §3, prechoose any size profile and apply (5) at weights \(z_x=\sqrt{n_x}\). For most translates, (4) is replaced by \(L G n^4((1+J^3/m)^{2/3}+J^4/m)\) for **every** choice of the actual within-leaf roots having that profile and satisfying the same actual leaf bound \(G\). Thus at \(m\asymp n^{1-\eta}\), \(H\asymp n^{1+\eta}\), \(0\le\eta\le2/9\), the sharp \(J\lesssim n^{5/12-\eta}\) range holds for arbitrary preassigned profiles at typical placements. At that scale \(G\) has exponent \(1/3+3\eta\), the principal factor has exponent \(2/3-3\eta\), and the remaining exponent is \((1/6-4\eta/3)_+\), whose sum with \(1/3+3\eta\) is at most one. All of this remains conditional on the original leaf moment certificate at the occupied leaves. It does not assert that an adversarially fixed critical input has one of the typical placements.
 
+
+## 5. All-amplitude, all-weight interpolation on the true modular defect lattice
+
+There is a smaller genuinely **uniform** improvement, independent of the typical placement assertion in §4 and valid for arbitrarily late complex weights. Under the assumptions of §1, additionally suppose either \(m\) is square-free or the actual support of \(z\) has \(\gcd(P'(x),m)=1\). Then
+\[
+ \mathbb E_s|F(s)|^8
+ \ll_\epsilon L\|z\|_2^8
+      \left[J+(J^6/m)^{3/5}\right].                                        \tag{6}
+\]
+This improves the \(J+J^4/m^{2/3}\) full-rank term of the [unweighted-placement-independent/weighted modular argument](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-modular-cubic-eighth-shifted-interval.md) when \(J^6/m\) is large. The proof works at **all** amplitudes, not just the kernel high band. No bound for arbitrary unknown coefficients in a ramified raw leaf is claimed.
+
+Use positive input weights for upper bounds on finite congruent moments. In the second moment every score has at most \(3^{\omega(m)}\) admissible raw inverse lifts modulo \(m\): for square-free \(m\), degree at most three at each prime; for general \(m\), use the stated unit-derivative gate and unique Hensel lifting for each admissible root modulo a prime. Because \(J\le m\), each residue has at most one literal raw representative. Cauchy within the score bins gives \(U_2(z)\le 3^{\omega(m)}\|z\|_2^2\).
+
+Use the **12-root** box \(|D_i|\le12J^i\) for the lattice \(aD_3+bD_2+cD_1=0\bmod m\). Its index is \(m\). If its true integer span in this box has rank three, diagonally rescale the box to a cube; all three successive minima are bounded, and the lattice count is \(O(J^6/m)\), with no extra thin-boundary term. Each *fixed exact full three-moment vector* has weighted twelve-root count at most \(L\|z\|_2^{12}\) by the actual cubic moment-curve critical \(L^{12}\) theorem, since it is a Fourier coefficient of \(|F_\gamma|^{12}\). Thus \(U_{12}(z)\le L(J^6/m)\|z\|_2^{12}\). Hölder
+\[
+                        U_8(z)\le U_2(z)^{2/5}U_{12}(z)^{3/5}
+\]
+gives the desired rank-three bound.
+
+If the span has rank two with a purely lower-degree normal \(b_1 D_1+b_2 D_2=0\), choose \(b_1,b_2\) coprime. Write \((D_1,D_2)=(b_2,-b_1)h\), \(|h|\ll J^2\). The genuine two-dimensional lattice in \((h,D_3)\) still has index \(m\), thanks to the unit \(a\). Its actual enclosing box has rank two, so its count is \(O(J^5/m)\) by the same rescaling, and the preceding \(L^2/L^{12}\) interpolation applies. In the other rank-two case its span is cut by a cubic integer normal of polynomial height in \(J\) (a cross product of two true box vectors). In ranks zero or one choose such a cubic normal as well, except for a purely vertical line. In the cubic-normal cases every admissible **eight-root** record is an exact scalar record for that cubic integer polynomial. The usual exact same-gap divisor proof, as given in the cited original modular argument, is uniform in this bounded polynomial height and gives \(LJ\|z\|_2^8\). In the purely vertical case \(D_1=D_2=0\) exactly; the planar parabola sharp sixth bound and the trivial two remaining factors also give \(LJ\|z\|_2^8\). This exhausts the rank alternatives even if the physical eight-root span is smaller than the enclosing twelve-root one.
+
+Insert (6) at \(z_r=\sqrt{n_r}\) in the same original gluing as §3, without replacing these actual weights by their maximum. At \(m\asymp n^{1-\eta}, H\asymp n^{1+\eta}\), provided the actual leaf certificate of §3 holds and the modular score support has the stated inverse condition, **arbitrary** leaf loads and arbitrary adversarial translated placement satisfy \(T_8(A)\ll Ln^5\) when
+\[
+              J\lesssim n^{\min(2/3-3\eta,\ 19/54-\eta)},\qquad 0\le\eta\le 2/9.
+\]
+In particular at \(\eta=0\) the unconditional arbitrary-load window improves from \(n^{1/3}\) to \(n^{19/54}\). The larger \(n^{5/12}\) interval is still only available here under the balance condition or the preassigned-profile/typical-placement quantifier. This does not assume that one may choose the favorable translate for a given actual alphabet.
+
 ### Audit ledger
 
 The earlier incorrect coefficient step (Fourier \(\ell^{3/2}\) bound \(LJ^2\)) is not used: Hausdorff–Young maps \(L^{3/2}\) to \(\ell^3\), and the full physical four-defect coefficient array satisfies \(\|W\|_1=J^4\), \(\|W\|_2\le LJ^2\) via the full moment curve, hence \(\|W\|_{3/2}\ge J^{8/3}/L\). Main already corrected the prime argument to the second moment in 07940526. No proof of the unrestricted original theorem is claimed.
