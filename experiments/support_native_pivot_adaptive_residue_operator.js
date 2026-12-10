@@ -124,4 +124,91 @@ const mixedInput=[pure.X[lineX.l],pure.Y[lineY.l],pure.Y[lineY.i]];
 const mixedOutput=[pure.X[lineX.j],pure.Y[lineY.j],pure.X[lineX.i]];
 assert.deepEqual(vec(mixedOutput,P),mul(diagonal([lineX.unit,lineY.unit,1]),mixedInput,[0,0,lineX.fix-lineY.fix],P));
 
-console.log(JSON.stringify({pure,nonpure,zero,lineX,lineY,fixedDirectionLines,pureSurface,nonpureSurface,zeroSurface,transverse,liveAnchorResidueCounts:pureBook.tested+nonpureBook.tested+zeroBook.tested}));
+
+const P0=[0n],pt=c=>[BigInt(c)];
+function addPoly(a,b){return Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]??0n)+(b[i]??0n));}
+const scPoly=(a,c)=>a.map(u=>u*BigInt(c));
+function mulPoly(a,b){
+ const z=Array(a.length+b.length-1).fill(0n);
+ for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)z[i+j]+=a[i]*b[j];
+ return z;
+}
+function detPoly(M){
+ if(M.length===1)return M[0][0];
+ let r=P0;
+ for(let j=0;j<M.length;j++)if(M[0][j].some(x=>x!==0n))r=addPoly(r,scPoly(mulPoly(M[0][j],detPoly(M.slice(1).map(row=>row.filter((_,i)=>i!==j)))),j%2?-1:1));
+ return r;
+}
+function mulBin(a,b){
+ const z=Array(a.length+b.length-1).fill(P0);
+ for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)z[i+j]=addPoly(z[i+j],mulPoly(a[i],b[j]));
+ return z;
+}
+function directionResultant(sign,z,k){
+ const l=z.map((v,i)=>scPoly(addPoly(scPoly(mulPoly(v,v),3),pt(k)),sign[i]));
+ const d=[[l[2],P0],[P0,l[2]],[scPoly(l[0],-1),scPoly(l[1],-1)]];
+ const q=Array(3).fill(P0), c=Array(4).fill(P0);
+ for(let i=0;i<3;i++){
+  const ds=mulBin(d[i],d[i]), dc=mulBin(ds,d[i]);
+  for(let j=0;j<3;j++)q[j]=addPoly(q[j],scPoly(mulPoly(z[i],ds[j]),sign[i]));
+  for(let j=0;j<4;j++)c[j]=addPoly(c[j],scPoly(dc[j],sign[i]));
+ }
+ const rows=[];
+ for(const [poly,n] of [[q,3],[c,2]])for(let i=0;i<n;i++){
+  const row=Array(5).fill(P0);for(let j=0;j<poly.length;j++)row[i+j]=poly[j];
+  rows.push(row);
+ }
+ return detPoly(rows);
+}
+function projectionResultant(sign,record,k,pivotSign,pivot,index){
+ const z=record.map((v,i)=>i===index?[0n,1n]:pt(v));
+ const R=directionResultant(sign,z,k);
+ const constant=BigInt(sign[index]*(pivotSign*F(pivot,k)+record.reduce((r,v,i)=>r+(i===index?0:sign[i]*F(v,k)),0)));
+ function reduce(h){
+   const p=[...h,0n,0n,0n];
+   for(let i=p.length-1;i>=3;i--){const c=p[i];p[i-2]-=BigInt(k)*c;p[i-3]-=constant*c;}
+   return p.slice(0,3);
+ }
+ const cols=[0,1,2].map(j=>reduce(Array(j).fill(0n).concat(R)));
+ return detPoly([0,1,2].map(i=>cols.map(v=>[v[i]])))[0];
+}
+function activeDir(record,sign,k,p){
+ for(let i=1;i<p;i++)for(let j=1;j<p;j++){
+  const d=[1,i,j];
+  if(mod(eval3(d,sign,0),p)!==0)continue;
+  let l=0,q=0;for(let m=0;m<3;m++){l+=sign[m]*(3*record[m]**2+k)*d[m];q+=sign[m]*record[m]*d[m]**2;}
+  if(mod(l,p)===0&&mod(q,p)===0)return d;
+ }
+ return null;
+}
+function actualActive(){
+ for(const p of [7,11,13])for(const [a,b] of [[2,12],[1,2],[1,3],[1,4],[3,5],[4,7],[5,6],[8,11],[11,12],[12,16],[20,24]]){
+  const book=getBooks(p,1,a,b),xdir=new Map(),ydir=new Map();
+  const direction=(x,s,bank)=>{const z=stamp(vec(x,p));if(!bank.has(z))bank.set(z,activeDir(vec(x,p),s,1,p));return bank.get(z);};
+  for(const [lag,L] of book.X){
+   const R=book.Y.get(lag);if(!R)continue;
+   for(const X of L){
+    const Dx=direction(X,s,xdir);if(!Dx)continue;
+    for(const Y of R){
+     if(new Set([a,b,...X,...Y]).size!==8||[...X,...Y].some(x=>mod(3*x*x+1,p)===0))continue;
+     const Dy=direction(Y,t,ydir);if(!Dy)continue;
+     return {p,a,b,lag,X,Y,Dx,Dy};
+    }
+   }
+  }
+ }
+ assert.fail('missing a true nonpure double all-active line fixture');
+}
+const allActive=actualActive();
+let offExactProjections=0;
+for(const [sign,record,pivotSign,pivot] of [[s,allActive.X,1,allActive.a],[t,allActive.Y,-1,allActive.b]]){
+ for(let i=0;i<3;i++){
+  const J=projectionResultant(sign,record,1,pivotSign,pivot,i);
+  assert.equal(J%BigInt(allActive.p),0n);
+  if(J!==0n)offExactProjections++;
+ }
+}
+assert(offExactProjections>0);
+for(const k of [0,1,-3])assert(directionResultant(s,[pt(2),pt(-2),pt(-2)],k).some(x=>x!==0n));
+
+console.log(JSON.stringify({pure,nonpure,zero,lineX,lineY,fixedDirectionLines,allActive,offExactProjections,pureSurface,nonpureSurface,zeroSurface,transverse,liveAnchorResidueCounts:pureBook.tested+nonpureBook.tested+zeroBook.tested}));
