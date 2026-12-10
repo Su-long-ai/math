@@ -1,0 +1,16 @@
+name: Same-prime signed fresh bridge forecast regression
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-same-prime-fresh-bridge-forecast.mjs'
+      - '.github/workflows/support-same-prime-fresh-bridge-forecast.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-same-prime-fresh-bridge-forecast.mjs
