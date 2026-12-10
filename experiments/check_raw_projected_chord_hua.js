@@ -3,6 +3,7 @@
 // Exact coefficient checks for raw-label restricted-Hua bounds. This is not
 // a finite proxy for the asymptotic divisor estimate or the open T8 problem.
 const assert = require('node:assert/strict');
+const equal = (a,b) => assert(a === b, `${a} versus ${b}`);
 const bump = (m, k, v = 1) => m.set(k, (m.get(k) || 0) + v);
 const norm2 = m => [...m.values()].reduce((s, x) => s + x * x, 0);
 const total = m => [...m.values()].reduce((s, x) => s + x, 0);
@@ -25,15 +26,15 @@ function affine(f, a, b) {
     label: (x, y) => b * x - a * y,
     classify(x, y, xx, yy, u) {
       const j = x - xx, k = y - yy, X = x + xx, Y = y + yy;
-      assert.equal(j * b, k * a);
+      equal(j * b, k * a);
       if (!u) return 'zeroScore';
       const t = j / a;
       assert(t && Number.isInteger(t) && Number.isInteger(4 * u / t));
       const apr = 3 * f.A * X + 2 * f.B, bpr = 3 * f.A * Y + 2 * f.B;
       const D = 3 * f.A * (4 * u / t - f.A * (a**3 - b**3) * t * t
         - 4 * f.K * (a - b)) + 4 * f.B**2 * (a - b);
-      assert.equal(D, a * apr * apr - b * bpr * bpr);
-      if (!D && a * b < 0) assert.equal(apr * apr + bpr * bpr, 0);
+      equal(D, a * apr * apr - b * bpr * bpr);
+      if (!D && a * b < 0) equal(apr * apr + bpr * bpr, 0);
       return D ? 'regular' : 'nullNorm';
     },
   };
@@ -47,8 +48,8 @@ function square(f, num, den) {
     classify(x, y, xx, yy, u) {
       x=z(x);y=z(y);xx=z(xx);yy=z(yy);u*=den**3;
       const j=x-xx, k=y-yy, X=x+xx, Y=y+yy;
-      assert.equal(j * X, k * Y);
-      assert.equal(4*u, fourScore(g,j,X)-fourScore(g,k,Y));
+      equal(j * X, k * Y);
+      equal(4*u, fourScore(g,j,X)-fourScore(g,k,Y));
       if (!u) return 'zeroScore';
       if (!j || !k) {
         assert((j===0 && Y===0) || (k===0 && X===0));
@@ -57,7 +58,7 @@ function square(f, num, den) {
       const G=gcd(j,k), a=j/G, b=k/G, v=X/b, m=a+b, d=a-b;
       assert(d && Number.isInteger(v) && v*a===Y && Number.isInteger(4*u/(G*d)));
       const D = 16*u/(G*d) - 4*g.A*d*d*G*G - 16*g.K;
-      assert.equal(D, 3*g.A*(m*m-d*d)*(G*G-v*v));
+      equal(D, 3*g.A*(m*m-d*d)*(G*G-v*v));
       if (!D) assert((x===y && xx===-yy) || (xx===yy && x===-y));
       return D ? 'regular' : 'nullNorm';
     },
@@ -68,21 +69,44 @@ function mixed(f, a, b, c) {
     label: (x, y) => a*x*x+b*x-c*y,
     classify(x, y, xx, yy, u) {
       const j=x-xx, k=y-yy, X=x+xx, Y=y+yy;
-      assert.equal(c*k, j*(a*X+b));
-      assert.equal(4*u, fourScore(f,j,X)-fourScore(f,k,Y));
+      equal(c*k, j*(a*X+b));
+      equal(4*u, fourScore(f,j,X)-fourScore(f,k,Y));
       if (!u) return 'zeroScore';
       assert(j && Number.isInteger(4*c*u/j));
       if (!k) {
-        assert.equal(a*X+b, 0);
+        equal(a*X+b, 0);
         return 'zeroGap';
       }
       const D=j*j*(f.A*(a*a*j*j+3*b*b)-4*f.B*a*b+4*f.K*a*a)-4*a*a*j*u;
-      assert.equal(D % k === 0, true);
+      equal(D % k === 0, true);
       if (!D) {
         const rhs=3*f.A*c*c*k+c*j*(4*f.B*a-6*f.A*b);
-        assert.equal(a*a*j*(f.A*(k*k+3*Y*Y)+4*f.B*Y+4*f.K),rhs);
+        equal(a*a*j*(f.A*(k*k+3*Y*Y)+4*f.B*Y+4*f.K),rhs);
       }
       return D ? 'regular' : 'companionConic';
+    },
+  };
+}
+function projectLinear(f, P, c, companionAlpha) {
+  return {
+    label:(x,y)=>P(x)-c*y,
+    classify(x,y,xx,yy,u) {
+      const j=x-xx,k=y-yy;
+      equal(P(x)-P(xx),c*k);
+      if (!u) return 'zeroScore';
+      assert(j&&Number.isInteger(c*u/j));
+      if (!k) return 'zeroGap';
+      const K=(P(x)-P(xx))/j;
+      const H=c*(f(x)-f(xx)-u);
+      assert(Number.isInteger(K)&&K&&Number.isInteger(H/K));
+      equal(H/K,j*(f(y)-f(yy))/k);
+      if (companionAlpha!==undefined && u===-companionAlpha*j) {
+        // Here both degree-two polynomials are proportional, so there is
+        // no nonconstant factor left to price by the resultant.
+        equal((f(y)-f(yy))/k,c);
+        return 'companionConic';
+      }
+      return 'regular';
     },
   };
 }
@@ -95,13 +119,18 @@ function run(name, roots, f, one) {
     byH.get(h).push({x,y,d});
   }
   const B=conv(chord,chord), T4=norm2(chord), T8=norm2(B);
-  assert.equal(B.get(0),T4);
-  assert.equal(total(B),n**4);
+  equal(B.get(0),T4);
+  equal(total(B),n**4);
   const rho=new Map(), regular=new Map(), types=new Map();
-  let physical=0, byConvolution=0;
+  let physical=0, byConvolution=0, index=0, markedLabels=0;
+  const mark=new Map();
   for (const rows of byH.values()) {
     const D=new Map();
     for (const {d} of rows) bump(D,d);
+    if (index++ % 5===0) {
+      ++markedLabels;
+      for (const [d,num] of D) bump(mark,d,num);
+    }
     byConvolution+=norm2(conv(chord,D));
     for (const {x,y,d} of rows) for (const {x:xx,y:yy,d:dd} of rows) {
       const u=d-dd, type=one.classify(x,y,xx,yy,u);
@@ -111,19 +140,24 @@ function run(name, roots, f, one) {
     }
   }
   const viaReceiver=[...rho].reduce((s,[u,count])=>s+(B.get(u)||0)*count,0);
-  assert.equal(physical,viaReceiver);
-  assert.equal(byConvolution,physical);
+  equal(physical,viaReceiver);
+  equal(byConvolution,physical);
   assert((rho.get(0)||0)<=T4);
   assert((types.get('zeroGap')||0)+(types.get('nullNorm')||0)<=6*n*n);
   assert(T8<=byH.size*physical);
+  const K=conv(chord,mark);
+  const markedOriginal=[...K].reduce((s,[u,count])=>s+count*(B.get(u)||0),0);
+  assert(markedOriginal**2<=T8*norm2(K));
+  assert(norm2(K)<=markedLabels*physical);
   const peak=Math.max(0,...regular.values());
   assert(physical<=((rho.get(0)||0)+(types.get('zeroGap')||0)+(types.get('nullNorm')||0))*T4+peak*n**4);
-  console.log(JSON.stringify({name,n,labels:byH.size,physical,T4,T8,peak,types:Object.fromEntries(types)}));
+  console.log(JSON.stringify({name,n,labels:byH.size,physical,T4,T8,peak,markedLabels,markedOriginal,types:Object.fromEntries(types)}));
   return types;
 }
 const R=[-17,-12,-10,-9,-7,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,11,14,19];
 const f=cube(1,0,-16), g=cube(2,3,-7);
 assert(run('rational affine (4)',R,f,affine(f,4,1)).get('nullNorm')>0);
+run('Pell affine nondepressed (2)',R,g,affine(g,2,1));
 run('negative affine nondepressed (-3/2)',R,g,affine(g,-3,2));
 run('negative affine (-1)',R,f,affine(f,-1,1));
 run('large rational slope with singleton groups',R,f,{
@@ -135,11 +169,14 @@ assert(dense.get('nullNorm')>0 && dense.get('zeroGap')>0);
 run('common squares nonintegral center 1/2, nondepressed cubic',R,g,square(g,1,2));
 run('common irrational centered squares (exact symbolic)',R,f,{
   label:(x,y)=>[x*x-y*y,x-y].join(','),
-  classify:(x,y,xx,yy,u)=>{assert.equal(u,0);return 'zeroScore';},
+  classify:(x,y,xx,yy,u)=>{equal(u,0);return 'zeroScore';},
 });
 const m=run('mixed degree 2/1, actual D=0 conic and zero gap',R,f,mixed(f,1,0,1));
 assert(m.get('companionConic')>0 && m.get('zeroGap')>0);
 run('mixed degree 2/1 signed and shifted',R,g,mixed(g,2,3,-5));
+const P3=x=>x**3-58*x;
+assert(run('mixed degree 3/1 with full gcd and definite receiver',R,f,projectLinear(f,P3,3,-42)).get('companionConic')>0);
+assert(run('mixed degree 4/1 with nonconstant quotient',R,g,projectLinear(g,x=>x**4+3*x*x-7*x,1)).get('regular')>0);
 const S=square(f,1,1);
 run('two reflected centers, opposite sign, exact physical recut',R,f,{
   label:(x,y)=>(x-1)**2+(y+1)**2,
