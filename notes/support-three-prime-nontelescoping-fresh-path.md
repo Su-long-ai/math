@@ -38,7 +38,7 @@ by a fixed power. The true winning-set calibration gives \(v^2h\gg g/L\), with \
 \]
 allowable reduced rationals, since distinct denominators are at most \(O(P^{2d})\), and there are \(O(P^2)\) unordered products. Use this factor in (1). In particular \(O(P^{-4d})\) arcs are essentially exact angular menus. A sharper concrete case is an arc about a reduced rational \(a/s\), with any denominator \(s\): if its radius is \(<1/(C sP^{2d})\), for a sufficiently large fixed \(C\), it captures only the exact angle \(a/s\) when allowed. Indeed the integer difference of cross products of a nonidentical fraction and the centre cannot vanish. The centre may be \(0\), in which case no such live fraction is captured. Neither (1) nor (2) assumes a fixed positive separation from principal phases in the original signed supply.
 
-## 2. A real two-step three-prime signed lower with two global winners
+## 2. A real two-step three-prime signed lower with two vectors of certified native modes
 
 Choose the same old raw colour and **one** fresh raw colour as for the one-chord stock. Let \(K\) be the symmetric nonnegative count matrix on marked lag names \(z=(q,t_z)\), with entry \(K_{z,u}\) the number of true one-chord differences from that fresh colour connecting them, and with \(p(u)\ne p(z),\ t(u)\ne\pm t_z\). All lags are nonzero. Use the original winning sets \(\mathcal E_q\) at their common effective order (reduce the numerators by \(q\) when necessary), and write
 \[
@@ -103,7 +103,7 @@ The [independent finite regression](https://github.com/Su-long-ai/math/blob/7cbc
 
 ## 4. Wider angular windows for the square-denominator branch
 
-For the two-prime \(d=2\) branch, the actual angle denominator is \((pq)^2\), with \(pq\ll P^2\). This allows the published-v1 square-modulus cluster bound in [Baier–Corrigan–Lynch–Zhao, *Clusters of Farey fractions with polynomial denominators*, arXiv:2611.38704v1, Theorem 5](https://arxiv.org/html/2611.38704v1#S1.Thmtheorem5). Take their \(Q\asymp P^2\), \(N\asymp1/\eta\); the counting-to-sieve equivalence (or test the large sieve with a Dirichlet kernel centred on the arc) bounds the number of possible **reduced rational angle values** in an arbitrary arc of length \(\eta\) by
+For the two-prime \(d=2\) branch, the actual angle denominator is \((pq)^2\), with \(pq\ll P^2\). This allows the public-v1 square-modulus cluster bound in [Baier–Corrigan–Lynch–Zhao, *Clusters of Farey fractions with polynomial denominators*, arXiv:2611.38704v1, Theorem 5](https://arxiv.org/html/2611.38704v1). Take their \(Q\asymp P^2\), \(N\asymp1/\eta\); the counting-to-sieve equivalence (or test the large sieve with a Dirichlet kernel centred on the arc) bounds the number of possible **reduced rational angle values** in an arbitrary arc of length \(\eta\) by
 \[
                       L(1+P^6\eta+P^{16/5}\eta^{2/5}).
 \]
