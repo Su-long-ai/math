@@ -5,6 +5,7 @@ on:
     paths:
       - 'notes/support-native-midpoint-and-quotient-countercalibration.md'
       - 'experiments/check_native_midpoint_and_quotient_countercalibration.js'
+      - 'experiments/check_native_signed_gram_and_quotient_support.js'
       - '.github/workflows/support-native-midpoint-quotient.yml'
 permissions:
   contents: read
@@ -15,3 +16,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node experiments/check_native_midpoint_and_quotient_countercalibration.js
+
+      - run: node experiments/check_native_signed_gram_and_quotient_support.js
