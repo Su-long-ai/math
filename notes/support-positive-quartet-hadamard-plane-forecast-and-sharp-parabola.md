@@ -101,3 +101,39 @@ Any true positive integer point makes $y=(z_1+z_2)/2>0$ and makes $2c=2z_3+2y$, 
 the positive integer $2c+2d$ divides the nonzero integer $8H$. At each divisor, the product, hence the two integers up to order, is fixed by the sum of their cubes. This produces only $L$ candidates for the actual plane, up to the constant number of raw permutations. On each plane one actual root $z_3$ reads $y$ and $z_4$, and fixing the exact score gives a quadratic in $t$ with nonzero coefficient $6y$, at most two completions. This proves (5).
 
 Fermat's cubic theorem rules out exactly three active coordinates in a rational line direction with zero cube sum. The four-active direction case is not treated by (5), and the irreducible-cubic plane cuts and quartets with no common cut remain outside this unmarked global charge.
+
+## 6. All constant-raw-total parabolic slices are globally payable
+
+The bound (5) also holds for the whole union of rational line-times-parabola plane cuts on which the raw total $S$ is constant. In particular, both $S$ and the raw permutation may be chosen after seeing all eight original roots. This includes an additional family with all four line slots active, which really does occur outside the two-active union of §5.
+
+**Direction classification.** Any directional vector $W$ in this plane has $\sum W_i=0$. Any such vector with $\sum W_i^3=0$ has its four coordinates in opposite pairs: substituting $W_4=-W_1-W_2-W_3$ gives the negated triple product $-3(W_1+W_2)(W_1+W_3)(W_2+W_3)$. In particular, reorder so the line direction is $D=(a,-a,b,-b)$. If a coefficient is zero use §5; otherwise $|a|\ne |b|$, since the quadratic-in-line coefficient $\sum C_iD_i^2$ for any basepoint $C$ would otherwise be $a^2 S\ne0$. As in §5, the repeated leading direction $U$ has $\sum U_i^3=\sum D_i U_i^2=0$. If $U$ is proportional to $D$, then the double-root condition $\sum D_i^2 V_i=0$ for an independent in-plane direction $V$ with $\sum V_i=0$ would make $V$ lie in the same opposite-pair subspace as $D$; then the entire homogeneous cubic vanishes on the plane, contrary to its exact degree three. For the same reason $U$ cannot have both of its opposite pairs ordered identically to $D$. In either of the other two possible pairings, $\sum D_iU_i^2=0$ becomes $(a\pm b)(U_1^2-U_2^2)=0$. Hence, up to scaling, the only remaining $U$ is $(1,1,-1,-1)$.
+
+**Exact intercept and count.** Write the initial midpoint of the first line pair as $u$ and of the second as $v$. The quadratic-in-line coefficient gives $a^2u+b^2v=0$, and $2(u+v)=S>0$, so both are nonzero. If $j_0,k_0$ are the two initial half-gaps, the linear-in-line coefficient gives $au j_0+bv k_0=0$, or $k_0=(b/a)j_0$. Translating along $D$ makes both half-gaps zero. Thus the plane is
+\[
+              (u+y+aw,u+y-aw,v-y+bw,v-y-bw).
+\]
+The level is $H=2(u^3+v^3)+2\kappa(u+v)$ and its exact residual is
+\[
+  \sum f(z_i)-H=6y\big((a^2-b^2)w^2+(u+v)y+(u^2-v^2)\big).
+\]
+The first linear component cannot contain a positive physical point, since $u,v$ have opposite signs. On the parabolic piece, the exact second physical midpoint and half-gap are $Q=(z_3+z_4)/2=v-y$, $K=(z_3-z_4)/2=bw$. The plane equation and $a^2u+b^2v=0$ simplify to
+\[
+                             Q=u-K^2/u .
+\]
+Thus the *rational* $2u$ is a root of the monic integer quadratic
+\[
+                  X^2-(z_3+z_4)X-(z_3-z_4)^2=0
+\]
+and is itself an integer. Also $2v=S-2u$ is an integer. Positivity at the actual point gives $S>0$, while the exact score gives
+\[
+                  4H=S^3-3S(2u)(2v)+4\kappa S .
+\]
+Hence $S\mid 4H$ as a positive integer. There are only $L$ possible $(u,v)$ even when $S$ varies, and $a^2/b^2=-v/u$ determines $D$ up to sign choices and overall scale (constant multiplicity). Finally one actual $z_3$ gives $u-z_3=K^2/u-K$, so at most two $K$, each recovering $w,y$ and all remaining true roots. Each $H$ has $Ln$ real quartets in the whole union. Summing against all opposite original quartets proves (5), with no size or primality restrictions on raw roots after positivity.
+
+**Genuinely additional physical family.** Choose large integer $N$ and integers $1.90N\le t\le1.92N$. Take
+\[
+ \big(t^2-N^2+Nt,\ t^2-N^2-Nt,\ 16N^2-t^2+4Nt,\ 16N^2-t^2-4Nt\big).
+\]
+This is the plane with $(a,b)=(1,4)$, $(u,v)=(16N^2,-N^2)$ and $(y,w)=(t^2-17N^2,Nt)$. The score is $8190N^6+30\kappa N^2$ at $S=30N^2$. All four coordinates are monotone on the interval with disjoint positive images, making $\asymp\sqrt M$ true private quartets at critical height $M\asymp n^2$. None is in the two-active union of §5: for such an alternative matching its opposite pair would have absolute raw gap $|c-d|=8N^2$, found by solving $4H=S^3+3S(c-d)^2+4\kappa S$. But in this stock every within-row raw gap has absolute value $<4.1N^2$ or $>15N^2$. The new four-active branch is therefore not absorbed by a different two-active presentation.
+
+This argument does not treat four-active planes with nonconstant raw total, nor any union of arbitrary irreducible plane cuts. It is a genuine contribution at the original global scale only for the classified parabolic subfamily.
