@@ -94,6 +94,22 @@ assert(cLag>0.9);
   const expected=sq(sum([...counts].map(([ds,n])=>n*n*sq(coeff(B(ds))))));
   near(d0,expected);
   assert(d0>0);
+  const x=new Map(), native=new Map();
+  for(const row of rows){
+    const C0=String(row.C), bucket=C0+':'+String((row.U%B(p)+B(p))%B(p));
+    x.set(C0,(x.get(C0)||0)+row.n*row.W);
+    if(!native.has(bucket))native.set(bucket,[]);
+    native.get(bucket).push(row);
+  }
+  const ED=sum([...x.values()].map(sq)), ASD=sum([...counts].map(([ds,n])=>n*sq(coeff(B(ds)))));
+  const directedBinSum=sum([...native.values()].map(z=>sum(z.flatMap(a=>
+    z.map(b=>a.n*b.n*a.W*b.W*coeff(a.U-b.U))))));
+  assert(directedBinSum+1e-8>=tau*tau*ED/p);
+  assert(ED*x.size+1e-8>=sq(sum(x.values())));
+  const observedBand=sum([...x].map(([C,quantity])=>quantity*coeff(B(C))));
+  assert(observedBand+1e-8>=ASD*ASD);
+  assert(ED*sum([...x.keys()].map(C=>sq(coeff(B(C)))))+1e-8>=ASD**4);
+  console.log('PASS: actual whole-board weighted native signed sum and both ancestor energy bounds');
 
   const C=d(banks[0][0])-d(banks[1][0]);
   const sameBin=rows.filter(row=>row.C===C && (row.U-d(banks[0][0]))%B(p)===0n);
