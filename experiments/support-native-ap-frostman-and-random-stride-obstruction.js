@@ -123,3 +123,26 @@ for(let k0=2;k0<=3;k0++){
  assert(activeBy[k0]<=choose*(C.get(0)**BigInt(3-k0))*L0*n0**BigInt(3*k0-1));
 }
 console.log('PASS exact physical dilates: genuine cubic roots, primes='+primes+', active 0/2/3='+activeBy[0]+'/'+activeBy[2]+'/'+activeBy[3]+', total='+total);
+
+const vv=ac.map((x,j)=>BigInt((j%4)+1)*(j%3?-1n:1n)), ww=ac.map((x,j)=>BigInt((j%3)+1)*(j%5?-1n:1n));
+const abs=x=>x<0n?-x:x;
+function fourWeights(v,useAbs) {
+ const a=new Map(ac.map((x,i)=>[f(x),useAbs?abs(v[i]):v[i]]));
+ const pair=conv(a,a,-1);
+ return [pair,conv(pair,pair,-1)];
+}
+const [rv,Cv]=fourWeights(vv,false),[rw,Cw]=fourWeights(ww,false);
+const [rva,Cva]=fourWeights(vv,true),[rwa,Cwa]=fourWeights(ww,true);
+for(const p0 of [3,101,107]){
+ const rmod=new Map();
+ for(let j=0;j<ac.length;j++)add(rmod,mod(f(ac[j]),p0),abs(vv[j]));
+ const l1=vv.reduce((z,x)=>z+abs(x),0n);
+ let totalSigned=0n,totalAbs=0n,first=0n;
+ for(const [t,w] of Cw)totalSigned+=w*(Cv.get(p0*t)||0n);
+ for(const [t,w] of Cwa)totalAbs+=w*(Cva.get(p0*t)||0n);
+ for(const [t,w] of Cva)if(mod(t,p0)===0)first+=w;
+ assert(0n<=totalSigned&&totalSigned<=totalAbs);
+ assert(first<=l1*l1*square(rmod));
+ assert(totalAbs<=first*square(rwa));
+}
+console.log('PASS full complex-sign weight dilation majorant: actual p=3 folded and p=101,107 score-isolated');
