@@ -536,3 +536,211 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     console.log('PASS real core/ticket rainbow: '+used.size+' roots, native first digits at '+ps.join(',')+', four distinct exact C '+Cs.join(',')+', signed trace Re>0, voltage='+voltage+'/'+prodDen+' (search '+attempt+')');
   }
 }
+
+
+// Long-loop regression: a genuine six-prime, six-core-chord construction,
+// an exact finite root-reveal martingale identity, and deterministic
+// coefficient trimming without inspecting the tested cyclic phase.
+{
+  const mm=(A,B)=>A.map(row=>B[0].map((_,j)=>row.reduce((s,v,i)=>s+v*B[i][j],0)));
+  const tr=A=>A.reduce((s,r,i)=>s+r[i],0);
+  const scale=(A,c)=>A.map(r=>r.map(x=>c*x));
+  const addm=(A,B)=>A.map((r,i)=>r.map((x,j)=>x+B[i][j]));
+  const diffm=(A,B)=>addm(A,scale(B,-1));
+  const diag=d=>d.map((v,i)=>d.map((_,j)=>i===j?v:0));
+  const eq=(A,B)=>{for(let i=0;i<A.length;i++)for(let j=0;j<A[0].length;j++)assert(Math.abs(A[i][j]-B[i][j])<1e-8);};
+  const close=(a,b)=>assert(Math.abs(a-b)<1e-9*Math.max(1,Math.abs(a),Math.abs(b)));
+  const V=[[1,2],[2,3],[4,2],[5,6],[1,6],[7,3],[4,7],[8,5],[8,6]];
+  const h=6,q=1/h;
+  const M=V.map((_,i)=>V.map((_,j)=>i===j?0:((i+j+2)*(Math.min(i,j)+1)%13)-6));
+  const Z=scale(M,0), sq=mm(M,M);
+  const fixedRole=[0,0,3,1,4,0,2,5], order=[2,7,1,8,3,6,4,5];
+  const revealed=new Set();
+  const probable=(v,pre)=>v.reduce((w,x)=>w*(pre.has(x)?Number(fixedRole[x-1]===0):q),1);
+  let prev=scale(sq,q*q), totalIncs=Z, variance=Z, totalT=Z,maxT=0,tricky=0;
+  for(const x of order){
+    const Tx=mm(mm(M,diag(V.map(v=>Number(v.includes(x))))),M);
+    const ax=V.map(v=>{
+      if(!v.includes(x))return 0;
+      const y=v[0]===x?v[1]:v[0];
+      if(revealed.has(y)){tricky++;return Number(fixedRole[y-1]===0);}
+      return q;
+    });
+    assert(ax.every((c,i)=>0<=c&&c<=Number(V[i].includes(x))));
+    const Bx=mm(mm(M,diag(ax)),M);
+    revealed.add(x);
+    const now=mm(mm(M,diag(V.map(v=>probable(v,revealed)))),M);
+    const delta=diffm(now,prev);
+    eq(delta,scale(Bx,Number(fixedRole[x-1]===0)-q));
+    totalIncs=addm(totalIncs,delta);totalT=addm(totalT,Tx);
+    variance=addm(variance,scale(mm(Bx,Bx),q*(1-q)));
+    maxT=Math.max(maxT,tr(Tx));prev=now;
+  }
+  assert(tricky===V.length);
+  eq(totalT,scale(sq,2));
+  eq(totalIncs,diffm(prev,scale(sq,q*q)));
+  for(let code=0;code<3**V.length;code++){
+    let a=code;
+    const v=V.map(()=>{const d=a%3-1;a=Math.floor(a/3);return [d];});
+    const dot=(A)=>mm(mm(v.map(r=>r[0]).length?[v.map(r=>r[0])]:[],A),v)[0][0];
+    assert(dot(variance)<=2*maxT*dot(sq)+1e-8);
+  }
+  const roles=[0,1,2,3,4,5,0,1,2];
+  const Ps=Array.from({length:h},(_,j)=>diag(roles.map(i=>Number(i===j))));
+  const chain=matrices=>matrices.reduce(mm);
+  const rawTr=tr(chain(Ps.flatMap(P=>[P,M])));
+  close(rawTr,tr(chain(Array.from({length:h/2},(_,i)=>[Ps[2*i],chain([M,Ps[2*i+1],M])]).flat())));
+  const Q=scale(sq,q*q);
+  close(tr(chain(Array.from({length:h/2},(_,i)=>[Ps[2*i],Q]).flat())),
+    q**h*tr(chain(Array.from({length:h/2},(_,i)=>chain([M,Ps[2*i],M])))));
+  console.log('PASS long-loop matrix: exact noncommuting even/odd gate regrouping, root-reveal increments and predictable variance on '+3**V.length+' probes');
+
+  const N=106,cube=x=>x*x*x;
+  const prime=p=>{for(let d=2;d*d<=p;d++)if(p%d===0)return false;return p>1;};
+  const bank=Array.from({length:800},(_,i)=>i+223).filter(p=>p%3===2&&prime(p));
+  assert(bank.length>50&&bank.every(p=>p>2*N));
+  const D=new Map();
+  for(let x=1;x<=N;x++)for(let y=1;y<=N;y++)if(x!==y){
+    const d=cube(x)-cube(y);
+    if(!D.has(d))D.set(d,[]);
+    D.get(d).push([x,y]);
+  }
+  const signs=[1,-1,-1,1,-1,1,1,-1];
+  const proper=arr=>{
+    let s=[0];
+    for(let i=0;i<8;i++)s=s.concat(s.map(w=>w+signs[i]*cube(arr[i])));
+    return s[255]===0&&!s.slice(1,255).includes(0);
+  };
+  let seed=0xbad5eed1;
+  const pick=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return 1+(seed>>>0)%N;};
+  const providers=(t,ps)=>bank.filter(p=>!ps.includes(p)&&t%p===0&&t%(p*p)!==0);
+  const score=([x,y])=>cube(x)-cube(y);
+  let sample=null;
+  attempts: for(let attempt=0;attempt<18000;attempt++){
+    const v0=[pick(),pick()];
+    if(v0[0]===v0[1])continue;
+    const core=[v0],U=[score(v0)],ps=[];
+    const raw=new Set(v0);
+    for(let i=1;i<h;i++){
+      let next=null;
+      for(let j=0;j<180;j++){
+        const v=[pick(),pick()];
+        if(v[0]===v[1]||v.some(x=>raw.has(x)))continue;
+        const u=score(v);
+        if(U.some(w=>Math.abs(w)===Math.abs(u)))continue;
+        const p0=providers(U[i-1]-u,ps);
+        if(!p0.length)continue;
+        const p=p0[0];
+        if(i===h-1){
+          const pq=providers(u-U[0],[...ps,p]);
+          if(!pq.length)continue;
+          next={v,u,p,r:pq[0]};break;
+        }
+        next={v,u,p};break;
+      }
+      if(!next)continue attempts;
+      core.push(next.v);U.push(next.u);ps.push(next.p);if(next.r)ps.push(next.r);
+      next.v.forEach(x=>raw.add(x));
+    }
+    const ts=U.map((v,i)=>v-U[(i+1)%h]);
+    assert(ps.length===h&&new Set(ps).size===h);
+    const labels=new Set([...U,...ts].map(Math.abs));
+    if(labels.size!==2*h)continue;
+    const options=[],used=new Set(raw),levels=[];
+    for(let i=0;i<h;i++){
+      const A=[...core[i],...core[(i+1)%h]],p=ps[i],t=ts[i], chosen=[],these=new Set();
+      enumerate: for(const [g,chords] of D){
+        const g2=g-t,C=U[i]-g;
+        if(!mod(C,p)||labels.has(Math.abs(g))||labels.has(Math.abs(g2))||!D.has(g2)||Math.abs(g)===Math.abs(g2))continue;
+        for(const L of chords)for(const R of D.get(g2)){
+          const X=[...L,...R];
+          if(new Set(X).size!==4||X.some(x=>used.has(x))||!proper([...A,...X]))continue;
+          chosen.push({X,g,g2,C});
+          labels.add(Math.abs(g));labels.add(Math.abs(g2));
+          X.forEach(x=>these.add(x));
+          if(chosen.length===2)break enumerate;
+          // This score pair has just been handed to its real physical ticket.
+          // The second pool member must use two new score labels.
+          break;
+        }
+      }
+      if(chosen.length!==2)continue attempts;
+      these.forEach(x=>used.add(x));
+      options.push(chosen);levels.push(chosen[0].C);
+    }
+    if(new Set(levels).size<5)continue;
+    // A third, locally genuine ticket for one edge, but not globally private:
+    // it touches a different (nonincident) core root.
+    let foundBad=false;
+    for(let i=0;i<h&&!foundBad;i++){
+      const A=[...core[i],...core[(i+1)%h]],adj=new Set(A),p=ps[i],t=ts[i];
+      bad: for(const [g,chords] of D){
+        const g2=g-t,C=U[i]-g;
+        if(!mod(C,p)||labels.has(Math.abs(g))||labels.has(Math.abs(g2))||!D.has(g2)||Math.abs(g)===Math.abs(g2))continue;
+        for(const L of chords)for(const R of D.get(g2)){
+          const X=[...L,...R];
+          if(new Set(X).size!==4||X.some(x=>adj.has(x))||!X.some(x=>raw.has(x))||!proper([...A,...X]))continue;
+          options[i].push({X,g,g2,C,bad:true});foundBad=true;break bad;
+        }
+      }
+    }
+    if(foundBad){sample={core,U,ps,ts,options,raw,levels,attempt};break;}
+  }
+  assert(sample);
+  const {core,U,ps,ts,options,raw,levels,attempt}=sample;
+  const ticks=new Map();
+  for(const u of U){ticks.set(u,3n);ticks.set(-u,3n);}
+  for(const [i,t] of ts.entries()){
+    const c=(i===1||i===4)?-2n:2n;
+    ticks.set(t,c);ticks.set(-t,c);
+  }
+  for(const [i,oo] of options.entries())for(const [j,o] of oo.entries()){
+    const c=i===0&&j===1?4n:3n;
+    ticks.set(o.g,c);ticks.set(-o.g,c);ticks.set(o.g2,3n);ticks.set(-o.g2,3n);
+  }
+  assert(2n*[...ticks].filter(([d])=>d>0).reduce((a,[,b])=>a+abs(b),0n)<512n);
+  const rootsOf=words=>new Set([...raw,...words.flatMap(o=>o.X)]).size;
+  let outs=[[]];
+  for(const oo of options)outs=outs.flatMap(row=>oo.map(w=>[...row,w]));
+  const privateOut=outs.filter(out=>rootsOf(out)===6*h);
+  assert.equal(outs.length,96);assert.equal(privateOut.length,64);
+  const weight=words=>words.reduce((w,o,i)=>w*ticks.get(U[i])*ticks.get(U[(i+1)%h])*ticks.get(ts[i])*ticks.get(o.g)*ticks.get(o.g2),1n);
+  assert(outs.every(out=>weight(out)>0n)); // two negative fifth coefficients
+  const fullW=outs.reduce((w,v)=>w+weight(v),0n);
+  const avail=privateOut.reduce((w,v)=>w+weight(v),0n);
+  assert(2n*avail>fullW);
+  // This is the lexicographic weighted-prefix rule; no phase is used here.
+  privateOut.sort((v,w)=>v.flatMap(o=>o.X).join(',').localeCompare(w.flatMap(o=>o.X).join(',')));
+  let trimW=0n, chosenCount=0;
+  for(const out of privateOut){
+    const s=weight(out);
+    if(2n*(trimW+s)>fullW){assert(0n<=fullW-2n*trimW&&fullW-2n*trimW<2n*s);break;}
+    trimW+=s;chosenCount++;
+  }
+  assert(trimW>0n&&chosenCount<privateOut.length);
+  let Uclock=0n,Dclock=1n;
+  for(const [i,p] of ps.entries()){
+    const t=ts[i], d=mod(t/p,p),want=Math.floor(p/48);
+    assert(d>0&&t%p===0&&t%(p*p)!==0);
+    let a=1;while(mod(a*d,p)!==want)a++;
+    assert(a<p);
+    Uclock=Uclock*BigInt(p)+BigInt(want)*Dclock;Dclock*=BigInt(p);
+  }
+  for(const p of ps)assert(Uclock%BigInt(p)!==0n);
+  assert(Number(Uclock)/Number(Dclock)>0.10&&Number(Uclock)/Number(Dclock)<0.15);
+  const complex=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+  const z0=()=>[0,0], Aps=[];
+  for(const [i,p] of ps.entries()){
+    const M=Array.from({length:h},()=>Array.from({length:h},z0)),
+      W=Number(options[i].reduce((w,o)=>w+abs(ticks.get(ts[i]))*ticks.get(o.g)*ticks.get(o.g2),0n)*ticks.get(U[i])*ticks.get(U[(i+1)%h]))*(ticks.get(ts[i])<0n?-1:1),
+      ang=2*Math.PI*Math.floor(p/48)/p,j=(i+1)%h;
+    M[i][j]=[W*Math.cos(ang),W*Math.sin(ang)];
+    M[j][i]=[W*Math.cos(ang),-W*Math.sin(ang)];Aps.push(M);
+  }
+  const cm=(A,B)=>A.map(row=>B[0].map((_,j)=>row.reduce((s,v,i)=>{const w=complex(v,B[i][j]);return [s[0]+w[0],s[1]+w[1]];},z0())));
+  const trace=Aps.reduce(cm).reduce(([r,i],row,j)=>[r+row[j][0],i+row[j][1]],z0());
+  close(trace[0],Number(fullW)*Math.cos(2*Math.PI*Number(Uclock)/Number(Dclock)));
+  close(trace[1],Number(fullW)*Math.sin(2*Math.PI*Number(Uclock)/Number(Dclock)));
+  assert(trace[0]>0&&Number(trimW)/Number(fullW)>0.45);
+  console.log('PASS native long loop: 6 real first-active prime roles '+ps.join(',')+', levels '+levels.join(',')+', 36 roots in every retained completion, '+privateOut.length+'/'+outs.length+' physically private, '+chosenCount+' selected by phase-blind weighted prefix, voltage '+Uclock+'/'+Dclock+' (search '+attempt+')');
+}
