@@ -35,11 +35,11 @@ function coords(H){
 }
 const dot=(u,v)=>u.reduce((t,x,i)=>t+x*v[i],0);
 function rank(M){
-  const a=M.map(e=>e.slice());let r=0;
+  const a=M.map(e=>e.map(BigInt));let r=0;
   for(let j=0;j<(a[0]||[]).length;j++){
-    let i=a.findIndex((x,k)=>k>=r&&Math.abs(x[j])>1e-9);if(i<0)continue;
+    let i=a.findIndex((x,k)=>k>=r&&x[j]!==0n);if(i<0)continue;
     [a[r],a[i]]=[a[i],a[r]];const x=a[r][j];
-    for(let l=r+1;l<a.length;l++){const z=a[l][j];for(let k=j;k<a[l].length;k++)a[l][k]-=a[r][k]*z/x;}
+    for(let l=r+1;l<a.length;l++){const z=a[l][j];for(let k=j;k<a[l].length;k++)a[l][k]=x*a[l][k]-a[r][k]*z;}
     r++;
   }
   return r;
