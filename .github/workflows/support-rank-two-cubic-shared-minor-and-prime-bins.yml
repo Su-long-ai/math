@@ -1,0 +1,16 @@
+name: Rank-two real cubic projected minors and prime-bin obstruction
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-rank-two-cubic-shared-minor-and-prime-bins.mjs'
+      - '.github/workflows/support-rank-two-cubic-shared-minor-and-prime-bins.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-rank-two-cubic-shared-minor-and-prime-bins.mjs
