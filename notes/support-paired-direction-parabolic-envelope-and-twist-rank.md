@@ -1,0 +1,80 @@
+# Paired-direction parabolic envelopes: an unmarked pure-cubic bound
+
+Let \(f(z)=z^3+\kappa z\) with fixed integer \(\kappa\), and \(A\subset[1,M]\cap\mathbb Z\) the actual positive raw alphabet, \(n=|A|\), \(L=M^{o(1)}\). Work on genuine \(H\ne0\) (discarding a fixed finite initial range or fixed finite exceptional levels, when needed, is harmless). A positive quartet is **accepted** if it belongs to some rational affine two-plane whose cut at its score \(H=\sum f(z_i)\) is the union of an affine line and an irreducible parabola, and, up to permutation, the line direction is
+\[
+                   D=(a,-a,b,-b),\qquad ab\ne0 .
+\]
+No assumptions on the raw total \(S=\sum z_i\); line, plane, arrangement and \(S\) may all be selected after seeing all eight true roots.
+
+**Unmarked pure bound.** For \(\kappa=0\), at each \(H\) there are at most \(Ln\) accepted physical quartets. Thus all associated original four-against-four octets number at most \(Ln^5\). This extends the [constant-\(S\) case](./support-positive-quartet-hadamard-plane-forecast-and-sharp-parabola.md) to arbitrarily varying \(S\) in this entire paired-direction class. Two-active directions were already dealt with there. Four-active directions without opposite partners are not included.
+
+**General prediction.** For any fixed \(\kappa\), the union of all accepted parabola points sharing **one predicted affine line** costs \(Ln\) per exact score \(H\). Consequently, even if every complete opposite true quartet separately proposes \(J_H\) affine lines, the entire original tally is at most \(L n\sum_H J_H m_H\). The arbitrary-line envelope is stronger than bounding one parabolic cut per prediction. To use it, the prediction must specify the line, not just assert the existence of some parabola.
+
+## 1. Physical envelope and height from a single actual quartet
+
+Since the coefficient of the squared line parameter in the score vanishes, write the two line midpoints \(u,v\) with \(a^2u+b^2v=0\). If \(u=v=0\), the entire line has score zero. Otherwise they have opposite signs; exchange pairs so \(u>0>v\). The linear coefficient then implies the two line half-gaps \(j_0,k_0\) satisfy \(k_0=(b/a)j_0\). Translating along the line gives its centered basepoint \(C=(u,u,v,v)\), with
+\[
+            u^3+v^3+\kappa(u+v)=h=H/2.
+\]
+Here \(a^2\ne b^2\) because otherwise \(v=-u\) and \(h=0\). The line itself has no positive quartet.
+
+Given a physical accepted \(z\), put
+\[
+ P=\tfrac12(z_1+z_2),\quad Q=\tfrac12(z_3+z_4),\quad
+ J=\tfrac12(z_1-z_2),\quad K=\tfrac12(z_3-z_4),\quad
+ p=P-u,\quad q=Q-v,\quad W=bJ-aK .
+\]
+As \(z\) is not on the line, the selected plane is exactly the span of the line and \(z\). Let \(Z=z-C\). The highest cubic of the restriction to this plane is \(\sum_i(sZ_i+tD_i)^3\); its \(t^3\) term vanishes. The \(st^2\) coefficient is \(3\sum D_i^2 Z_i=3\sum D_i^2z_i>0\), so the line direction is a simple leading root. The remaining binary quadratic has a repeated root, since the other component is a parabola. Its discriminant vanishes and gives
+\[
+ 3(\textstyle\sum D_i Z_i^2)^2-4(\textstyle\sum D_i^2 Z_i)(\textstyle\sum Z_i^3)=0,
+ \qquad 3pqW^2+(a^2p+b^2q)(p^3+q^3)=0.                 \tag{1}
+\]
+The second identity follows by expanding the two pairs and using
+\((a^2p+b^2q)(pJ^2+qK^2)-(apJ+bqK)^2=pq(bJ-aK)^2\).
+This step needs neither a third observed plane point nor a supplied height for an adaptive line.
+
+Normalize \(b=1,\lambda=a/b\), so \(v=-\lambda^2u\). Then
+\[
+ F(\lambda,u)=(1-\lambda^6)u^3+\kappa(1-\lambda^2)u-h=0.          \tag{2}
+\]
+Regarding \(F\) as a cubic over \(\mathbb C(\lambda)\), a rational-function root cannot be finite at \(\lambda=1\) because \(h\ne0\); if it has an integer pole order \(m\ge1\), then the cubic term has order \(1-3m\), strictly below the order \(1-m\) of the linear term (or that term vanishes) and the constant order zero. Thus \(F\) is irreducible over \(\mathbb C(\lambda)\). Its constant \(-h\) also makes it primitive in \(\mathbb C[\lambda][u]\). Let \(G\) be the left side of the second equation (1) in these variables, with the true \(P,Q,J,K\) now held fixed. At \(\lambda=0\),
+\[
+              G(0,u)=Q\big((P-u)^3+3J^2(P-u)+Q^3\big).
+\]
+This degree-three polynomial has nonzero \(u^2\) coefficient \(3PQ\), whereas \(F(0,u)=u^3+\kappa u-h\) has none. Therefore \(F\) cannot divide \(G\) in \(\mathbb C[\lambda,u]\), and their resultant in \(u\) is nonzero. After clearing the fixed denominators from the true half-sums and \(h\), this is a bounded-degree integer polynomial of height \(M^{O(1)}\), uniformly for actual \(z\). Every rational \(\lambda\) arising from an accepted quartet is a root of it; rational-root divisibility gives polynomial height (strip an initial power of \(\lambda\) if necessary). Taking coprime integer representatives \(a,b\) therefore gives \(|a|,|b|\le M^{O(1)}\), and applying rational-root divisibility again to (2), whose \(u^3\) coefficient is nonzero, gives \(u,v\) of polynomial height. The proof is valid even when the chosen plane contains only one actual inventory row.
+
+## 2. All parabolic planes over a line form a small rational menu
+
+Because \(q=Q-v>0\) and \(a^2p+b^2q=a^2P+b^2Q>0\), (1) rules out \(p\ge0\). Thus \(\rho=-p/q>0\), and (1) implies \(\rho\le1\). With \(Y=\rho W/q\), the exact plane invariant satisfies
+\[
+                        3Y^2=\rho(b^2-a^2\rho)(1-\rho^3).           \tag{3}
+\]
+Each such \((\rho,Y)\) prescribes the two independent linear relations \(p=-\rho q\) and \(W=(Y/\rho)q\), hence the entire affine plane. The case \(\rho=1,Y=0\) is included. Since \(ab(a^2-b^2)\ne0\), the quintic has distinct roots \(0,b^2/a^2,1,\zeta_3,\zeta_3^2\); the smooth completion is genus 2. The branch points (including infinity) are individually rational over the **fixed** field \(k=\mathbb Q(\zeta_3)\), so the Jacobian has all its \(2\)-torsion rational over \(k\), generated by branch-point differences. A smooth integral genus-two model and its Jacobian have good reduction away from primes over \(6ab(a^6-b^6)\), by the distinct branch-point model.
+
+Here is the full rank bookkeeping used both here and below. At any prime away from the isogeny degree and the bad-reduction set, every Kummer class of a rational point is unramified: extend the isogeny to the good abelian scheme, where it is finite étale, so the fibre above the section is finite étale over the local integers. For the Jacobian in (3), rational \(2\)-torsion identifies all Kummer coordinates over \(k\) with \(k^\times/k^{\times2}\). Being unramified at a prime away from 2 forces the valuation to be even. The field \(k\) has class number one, so these classes have representatives in \(S\)-units with dimension \(O(1+|S|)\) for the fixed field, where \(S\) includes the primes above \(6ab(a^6-b^6)\). Four Kummer coordinates give Jacobian rank \(O(1+\omega(6ab(a^6-b^6)))\). This is \(O(\log M/\log\log M)\) for a line with an actual hit by §1. By [Dimitrov–Gao–Habegger, Annals of Mathematics 194 (2021), Theorem 1.1](https://annals.math.princeton.edu/2021/194-1/p04), the number of rational points of a smooth genus-two curve is at most \(c^{1+\mathrm{rank(Jac)}}\), with \(c\) absolute over a fixed degree field. Applying it over \(k\) gives \(L\) possible planes per line. Faltings alone, without this rank bound and uniform quantitative theorem, would not give an acceptable absolute constant for a line varying with the original data.
+
+For any such plane the irreducible conic panel meets the true hyperplane \(z_3=\text{given original root}\) in at most two points: \(z_3\) is nonconstant on the plane since its coefficient on \(D\) is \(b\ne0\), and a line in the plane cannot be contained in the irreducible conic. One actual root therefore gives at most two admissible quartets in that plane. This gives \(Ln\) at every named predicted line and proves the general prediction.
+
+## 3. Pure-cubic intercept catalogue without predictions
+
+When \(\kappa=0\), it remains to count the possible lines for a fixed \(H\), since \(u,v\) determine \(a^2/b^2=-v/u\) up to finitely many slope signs and give the centered line exactly. We use the following bounded-height twist estimate:
+\[
+     \#\{(u,v)\in\mathbb Q^2:u^3+v^3=h,\ 
+           \operatorname{ht}(u),\operatorname{ht}(v)\le M^{O(1)}\}
+                 \ll M^{o(1)}                                         \tag{4}
+\]
+uniformly for \(h\ne0\) of polynomial height. Fix bounds for the polynomial-height exponents. Write \(h=s^3 h_0\) with \(s\) rational and \(h_0\) a signed cube-free integer of polynomial height, and work on \(E_{h_0}:\ x^3+y^3=h_0\), after division by \(s\). Take a flex at infinity as origin. Over \(k=\mathbb Q(\zeta_3)\) the CM automorphism \([\zeta_3]\) scales the projective third coordinate. The degree-three isogeny \(\varphi=1-[\zeta_3]\) has kernel the three \(k\)-rational points at infinity, and \([3]\) is a unit times \(\varphi^2\). The same unramified finite-étale Kummer argument as in §2, now for \(\varphi\), bounds \(E_{h_0}(k)/\varphi E_{h_0}(k)\) by cube classes in \(S\)-units, where \(S\) is above \(3h_0\). Indeed the diagonal plane cubic is smooth away from \(3h_0\), and the kernel, cyclic of order three, is identified with \(\mu_3\) over \(k\). Passing through \(\varphi^2\) gives the ordinary rational rank \(r\ll 1+\omega(3h_0)\).
+
+Map \(E_{h_0}\) into the fixed \(E_1\) by \((x,y)\mapsto (x/\sqrt[3]{h_0},y/\sqrt[3]{h_0})\). The fixed-curve comparison between the canonical height and the logarithmic affine coordinate heights holds with absolute constants (the hyperplane at infinity is linearly equivalent to \(3O\)). A nonzero affine coordinate \(X\) of an image point has \(X^3=x^3/h_0\) rational with nonzero \(p\)-valuation for every \(p\mid h_0\); the numerator times denominator of \(X^3\) is at least \(\operatorname{rad}(h_0)\). Thus its height \(h(X)=h(X^3)/3\) is at least \(\tfrac16\log\operatorname{rad}(h_0)\). A non-torsion point cannot be only at infinity, so the minimal positive canonical height is \(\gg 1+\log\operatorname{rad}(h_0)\): the comparison gives this for large radicals, and for the finitely many small cube-free twists the positive lower bound follows from Northcott (indeed all images have degree at most three). The torsion subgroup is uniformly bounded by Northcott for height-zero degree-at-most-three points of the fixed \(E_1\).
+
+All points being counted have canonical height \(O(\log(2M))\). In the free rank-\(r\) group the square root of the canonical height is a Euclidean norm with the above lower bound for nonzero differences, so packing half-spacing balls bounds the count by
+\[
+             C(1+C\sqrt{\log(2M)/(1+\log\operatorname{rad}(h_0))})^r.
+\]
+Put \(B=\log(2M)\), \(D=1+\log\operatorname{rad}(h_0)\). For \(D\ge\sqrt B\), use \(r\ll D/\log(2D)\) and the boundedness of \(x\log(1+C/\sqrt x)\) for \(0<x\ll1\), \(x=D/B\), to get logarithm \(O(B/\log B)\). For \(D\le\sqrt B\) the logarithm is \(O(\sqrt B\log B)\). This proves (4) uniformly. Combining (4), the true one-hit height guard and the per-line genus-two menu proves the unmarked \(Ln\) quartet bound. No uniform integral-point conjecture, BSD or GRH is used.
+
+## 4. Open distinctions
+
+* For fixed \(\kappa\ne0\), the remaining catalogue for paired \(D\) imposes \(u^3+v^3+\kappa(u+v)=h\) and \(-uv\) a rational square. With \(t=u+v\ne0,\ X=1/t,\ s^2=-uv,\ d=u-v\), its exact relations are \(3(s/t)^2=hX^3-\kappa X^2-1\) and \(3(d/t)^2=4hX^3-4\kappa X^2-1\). In general this is the genus-four biquadratic fibre product of two elliptic covers of the \(X\)-line. The branch cubics have \(h\)-dependent splitting fields; the fixed-field Kummer rank argument in §2 cannot simply be used on this catalogue. The conditional per-line result is nevertheless unconditional for a supplied line.
+* Four-active nonpaired directions are not handled by this catalogue. In the pure case one necessary condition for such a line is that the product of its four rational direction entries be a square: using \(B_D(x,y)=\sum D_ix_iy_i\), the direction is isotropic, the centered intercept is an isotropic vector in \(D^\perp\) not proportional to \(D\) because \(H\ne0\), and the induced nondegenerate binary form on \(D^\perp/\langle D\rangle\) must be split. Its discriminant condition is exactly \(\prod D_i\in\mathbb Q^{\times2}\). This is only a necessary condition, not a count or classification.
+* For the strictly positive score, no real line contains three physical same-level points: the restriction of the real score to a line segment in the positive orthant is strictly convex. Consequently three physical same-level points on a real plane determine a rational plane, and an irreducible parabola with a unique linear residual factor on that rational plane has rational factorization. This rules out irrationality as a loophole for physically rich planes; it does not imply that general quartets lie on any accepted parabola, or bound unions over one- or two-point irrational presentation planes. Generic absolutely irreducible cubic cuts and nonparabolic cuts are outside the envelope theorem. The unrestricted eighth moment remains open.
