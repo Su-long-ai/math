@@ -198,6 +198,54 @@ run('two reflected centers, opposite sign, exact physical recut',R,f,{
   label:(x,y)=>(x-1)**2+(y+1)**2,
   classify:(x,y,xx,yy,u)=>S.classify(x,-yy,xx,-y,u),
 });
+function gcdSigned(j,k){return gcd(j,k);}
+function rotated(f,a,b,d,e,P) {
+  const delta=a*e-b*d;
+  assert(a&&b&&delta);
+  return {
+    label:(x,y)=>P(a*x+b*y)+d*x+e*y,
+    classify(x,y,xx,yy,u) {
+      if (!u) return 'zeroScore';
+      const j=x-xx,k=y-yy,g=gcdSigned(j,k), r=j/g,s=k/g;
+      const p=a*r+b*s,q=d*r+e*s, base=a*xx+b*yy;
+      assert(g&&p&&delta%p===0&&q%p===0);
+      equal(P(base+g*p)-P(base),-g*q);
+      return 'regular';
+    },
+  };
+}
+const pairAdd=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const pairMul=(a,b)=>[a[0]*b[0]+2*a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+function irrationalRotated() {
+  return {
+    label(x,y){return pairAdd(pairMul([x,y],[x,y]),[x+y,0]).join(',');},
+    classify(x,y,xx,yy,u) {
+      if (!u) return 'zeroScore';
+      const j=x-xx,k=y-yy,g=gcd(j,k),r=j/g,s=k/g, p=[r,s], q=r+s, norm=r*r-2*s*s;
+      assert(g&&norm);
+      // In Z[sqrt(2)], multiply by the conjugate and divide by N(p).
+      const quotient=pairMul([1,-1],[r,-s]);
+      assert(quotient.every(c=>c%norm===0));
+      assert([q*r,-q*s].every(c=>c%norm===0));
+      return 'regular';
+    },
+  };
+}
+function plainLabel(label) {
+  return {label,classify(x,y,xx,yy,u) {
+    equal(label(x,y),label(xx,yy));
+    return u?'regular':'zeroScore';
+  }};
+}
+run('two unrelated nonlinear polynomial shores',R,g,plainLabel((x,y)=>x**4+3*x*x-y**3+5*y));
+run('binary nondegenerate norm with zero split level',R,f,plainLabel((x,y)=>x*y));
+run('translated positive quadratic norm',R,f,plainLabel((x,y)=>2*x*x+3*x*y+5*y*y+3*x-7*y+4));
+assert(run('rotated cubic and independent linear, nonunit primitive divisor',R,f,rotated(f,1,3,-2091,-1,x=>x**3)).get('regular')>0);
+assert(run('rotated quadratic in exact Z[sqrt(2)]',R,f,irrationalRotated()).get('regular')>0);
+run('folded affine rank one',R,f,plainLabel((x,y)=>(2*x-3*y)**2+(2*x-3*y)));
+run('linear in y, one exact gcd-full level',R,f,plainLabel((x,y)=>(x*x+1)*(x+y)+4));
+run('homogeneous quadratic x^2+xy+y^2',R,f,plainLabel((x,y)=>x*x+x*y+y*y));
+run('homogeneous irreducible cubic x^3-2y^3',R,f,plainLabel((x,y)=>x**3-2*y**3));
 const distinct = new Set();
 for (let b=5; b<1000; b+=2) {
   const x=(3*b+11)/2, xx=(b-5)/2, y=(3*b+13)/2, yy=(b+13)/2;
