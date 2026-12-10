@@ -4767,3 +4767,104 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     torsionModel:{A,x:[xn,den],y:[yn,den]},frac,inhabitedFrac,saturation:[sat.length,physA.size,Math.max(...physA)],shift,shiftLabels:dict.size,checkedOriginal,allUnlined:allUnlined.length,allCutsWitness:allUnlined[0]
   }));
 }
+
+{
+  // Actual complete translated APs, no invented label reassignment. Finite
+  // identities only: the asymptotic inverse theorem is not regression-tested.
+  const gcd = (a,b) => b ? gcd(b,a%b) : Math.abs(a);
+  const ap = (a,d,m) => Array.from({length:m},(_,i)=>a+d*(i+1));
+  const counts = A => {
+    const r=new Map(); for(const x of A) r.set(x,(r.get(x)??0)+1); return r;
+  };
+  const moment = (A,poly,j) => {
+    const F0=new Map();
+    for(const x of A) add(F0,poly(x),1n);
+    let B=new Map([[0,1n]]);
+    for(let i=0;i<j;++i) B=conv(B,F0);
+    return S2(B);
+  };
+  const mag = (A,poly,t) => {
+    let re=0,im=0;
+    for(const x of A) {const a=2*Math.PI*((poly(x)*t)%1);re+=Math.cos(a);im+=Math.sin(a);}
+    return Math.hypot(re,im);
+  };
+  let intervals=0, maxRatio=0, monotonicityFailures=0;
+  const boxResults=[];
+  for(const [m,D,offsets,poly] of [
+    [6,[1,2,3,4,5],[0,0,0,0,0],x=>x**3],
+    [6,[1,2,3,4,5],[0,-4,2,-7,3],x=>x**3-7*x],
+    [7,[2,3,4,5,6,8],[1,-3,5,0,-2,4],x=>2*x**3+x*x-5*x+1]
+  ]) {
+    const blocks=D.map((d,i)=>ap(offsets[i],d,m)), labelled=blocks.flat();
+    const w=counts(labelled), A=[...w.keys()];
+    let direct=0, upper=0;
+    for(let i=0;i<D.length;++i) for(let j=i+1;j<D.length;++j){
+      const inter=blocks[i].filter(v=>blocks[j].includes(v)).length;
+      const B=Math.max(D[i],D[j])/gcd(D[i],D[j]);
+      assert.ok(inter<=1+(m-1)/B);
+      direct+=inter;upper+=1+(m-1)/B;maxRatio=Math.max(B,maxRatio);
+    }
+    assert.equal([...w.values()].reduce((s,z)=>s+z*z,0),labelled.length+2*direct);
+    assert.ok([...w.values()].reduce((s,z)=>s+z*z,0)<=labelled.length+2*upper+1e-9);
+    const [e4,e8,e12]=[2,4,6].map(j=>moment(A,poly,j));
+    const [l4,l8,l12]=[2,4,6].map(j=>moment(labelled,poly,j));
+    assert.ok(e4<=l4&&e8<=l8&&e12<=l12);
+    const M0=Math.max(...A.map(poly))-Math.min(...A.map(poly));
+    const grid=6*M0+1;
+    let sum12=0,band8=0,high=0;
+    const V=.72*A.length;
+    for(let i=0;i<grid;++i){
+      const h=mag(A,poly,i/grid);sum12+=h**12/grid;
+      if(h>=V){band8+=h**8/grid;high++;}
+    }
+    assert.ok(high>0&&grid>6*M0);
+    assert.ok(Math.abs(sum12/Number(e12)-1)<2e-10);
+    assert.ok(band8*V**4<=Number(e12)*(1+1e-11));
+    const prev=monotonicityFailures;
+    for(let i=0;i<2048;++i){
+      const t=(i+.125)/2048;
+      if(mag(A,poly,t)>mag(labelled,poly,t)+1e-8)monotonicityFailures++;
+    }
+    assert.ok(monotonicityFailures>prev);
+    boxResults.push({m,k:D.length,N:labelled.length,n:A.length,overlaps:direct,
+      E4:String(e4),E8:String(e8),E12:String(e12),high,grid});
+  }
+  function pieces(a,wi,S) {
+    const rad=S/a/240*wi, out=[];
+    for(let j=0;j<a;++j){
+      assert.ok(Number.isInteger(rad));
+      const c=j*(S/a),lo=c-rad,hi=c+rad;
+      if(lo<0){out.push([0,hi],[S+lo,S]);}
+      else if(hi>S){out.push([lo,S],[0,hi-S]);}
+      else out.push([lo,hi]);
+    }
+    return out.sort((a,b)=>a[0]-b[0]);
+  }
+  for(const [d,e] of [[2,3],[3,4],[4,6],[6,10],[1,7],[2,4]])
+    for(const [q,r] of [[1,1],[1,8],[2,4],[3,9],[4,8],[5,2],[8,9]])
+      for(const [u,v] of [[1,1],[1,7],[11,1],[2,21],[79,119],[119,119]]){
+        const aa=q*d**3,bb=r*e**3,g=gcd(aa,bb);
+        const a=aa/g,b=bb/g,S=240*a*b;
+        const A=pieces(a,u,S),B=pieces(b,v,S);
+        let ov=0,i=0,j=0;
+        while(i<A.length&&j<B.length){
+          ov+=Math.max(0,Math.min(A[i][1],B[j][1])-Math.max(A[i][0],B[j][0]));
+          if(A[i][1]<B[j][1])++i;else ++j;
+        }
+        const base=(4*u*v/240**2)*S;
+        const rem=4*Math.min(u*b,v*a);
+        assert.ok(Math.abs(ov-base)<=rem+1e-8);
+        intervals++;
+      }
+  // Exact dyadic gcd-separation/covariance ingredients use actual d^3 labels.
+  for(let x=2;x<=30;++x) for(let y=x+1;y<=31;++y){
+    const g=gcd(x,y),A=x/g,B=y/g;
+    for(let q=1;q<=12;++q) for(let r=1;r<=12;++r){
+      assert.ok(gcd(q*A**3,r*B**3)
+        <=gcd(q,r*B**3)*gcd(r,A**3));
+    }
+  }
+  console.log('translated-many-dilate PASS',JSON.stringify({
+    isotope:'pure/nonpure/leading-2',intervals,maxRatio,monotonicityFailures,boxes:boxResults
+  }));
+}
