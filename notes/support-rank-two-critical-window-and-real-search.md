@@ -100,3 +100,25 @@ Enumerating every possible bounded determinant divisor, solving both congruences
 ## First targeted scan
 
 [GitHub Actions 48566489226](https://github.com/Su-long-ai/math/actions/runs/48566489226) passed on [251cbb8c55a03a6d1da422f724cb8295014f3a7ccc722f61f9265dc](https://github.com/Su-long-ai/math/tree/251cbb8c55a03a6d1da422f724cb8295014f3a7ccc722f61f9265dc). It covered 32 planned shells, 24,765 distinct proposed coefficient pairs (within their individual shell), 99,092 candidate-residue groups, and 4,417,840 actual digit lifts. Square side lengths ranged from 16 to 352, with \(x^3\) and \(x^3-7x\). Its maximum exact occupancy was five; the best observed \(m/W^{1/3}\) was \(4/16^{2/3}\simeq0.630\). For sides at least 112 the best was \(5/112^{2/3}\simeq0.215\). The latter has 19 actual signed raw difference labels among five roots over span 60, with no three on one coordinate line. Thus the returned witnesses are genuinely two-dimensional sparse finite configurations but not close to a power excess. This is a negative diagnostic for these coefficient proposals, not an upper bound for the unsearched coefficients.
+
+
+## Complete finite small-domain results
+
+[GitHub Actions 48567811338](https://github.com/Su-long-ai/math/actions/runs/48567811338) passed on [3eb637150a890c711bf1234fea60cabb3f4803db](https://github.com/Su-long-ai/math/tree/3eb637150a890c711bf1234fea60cabb3f4803db); the same results were reproduced with a divisor sieve in [48568180967](https://github.com/Su-long-ai/math/actions/runs/48568180967). The complete job covered six stated shell/polynomial domains, \(U=V=8,12,16\), \(f=x^3,x^3-7x\), \(g\in\{1,2,3,7,9\}\), with the inclusive \(c'\)-interval explicitly printed for every case. It derived 11,791,510 distinct coefficient pairs having a real noncollinear witness triple within those domains. In addition to the exact translate sweep a rigorously counted triple gate can skip a coefficient: any \(j\)-point noncollinear set contains at least \(\binom{j-1}{2}\) noncollinear triples. To see this, start from one noncollinear triple, and each next point sees at least two directions among previous points; cross-direction pairs number at least the number of previous points minus one. Each such triangle generates at least one exact witness vote for its coefficient pair. Overcounting votes across anchors, residues, and multiple candidate placements is harmless for this straight upper. Thus failed-candidate pruning is not a randomized occupancy test.
+
+| Square side | Actual pure maximum | Actual nonpure maximum | Best \(m/W^{1/3}\) |
+|---:|---:|---:|---:|
+| 8 | 4 | 5 | 1.250 |
+| 12 | 5 | 5 | 0.954 |
+| 16 | 5 | 5 | 0.787 |
+
+At the smallest nonpure scale, an actual point above the constant-free \(W^{1/3}\) normalization is
+\[
+ A=\{17,18,23,26,27\},\qquad
+ f(x)=x^3-7x,\quad a=-594,\quad b=898,\quad c=2100 .
+\]
+The real coordinate rows are \((6,0),(0,3),(0,6),(6,6),(6,7)\) in the \(8\times8\) box. This is not an asymptotic violation. Its occupied index is \(\Delta=6\), and actual score content is \(g_0=12\) versus original step content \(g=2\); the two vertical lines are exposed by dividing the first coordinate by six. Raw span \(H=10\) is only twice the root count. Its exact \(T_4=45\) is diagonal, and \(T_8=8685=7885+800\), with **no** eight distinct roots. There are real repeated-root identities, e.g. \(2f(23)+f(17)=2f(18)+f(26)\) and \(f(23)+3f(26)=f(18)+3f(27)\), but not the target private population. Thus this finite point is consistent with the independent lattice and raw-content mechanisms rather than evidence of an unrestricted power excess.
+
+At side 12 the pure five-root \(\{30,32,38,39,43\}\) maximizing box has primitive joint occupied lattice (\(\Delta=1\)), yet both that pure witness and the nonpure five-root witness \(\{27,28,29,39,42\}\) have \(T_8=7885\) exactly equal to the permutation baseline. The side 16 witnesses are more dispersed and also have only the permutation baseline. The larger proposed-coefficient scan's leading five-root example at side 112 also has only that baseline. These are honest diagnostics for the stated small domains and examined large coefficient proposals; neither procedure certifies absence of a higher-scale true coupled excess.
+
+The same Actions check enumerates the actual centered-square/cube residue cosets on 396 pure, \(\kappa_f=-3\), or \(\kappa_f=-7\) test rows. In particular \(X^3\equiv0\bmod3125\) has 125 true residues in one class mod 25, and \(X^3-3X\equiv623\bmod625\) has 26 true residues in two classes mod 25, testing both natural root-stride scales in (3). These finite checks are independent of the high-moment conjecture.
