@@ -264,3 +264,29 @@ for u in (64, 128, 256, 512):
     ]
     assert diagonal == [(i, i, i) for i in hh]
 print("odd-parameter Mahler rigidity checked on four full true triple stocks")
+
+def unfiltered_residue_profile():
+    from itertools import combinations_with_replacement
+    modulus, w, h, j = 10007, 114, 240, 308
+    a, d = 36*w*w - 28*w + 6, 3*w*w + 7*w - 3
+    b, c = 30*w*w - 20*w + 4, 27*w*w - 25*w + 5
+    raw_h = (3*h + 9*h**4, 9*h**4, 1 + 9*h**3)
+    raw_j = (3*j + 9*j**4, 9*j**4, 1 + 9*j**3)
+    vals = [0] + [(a*x)**3 % modulus for x in raw_h]
+    vals += [(d*x)**3 % modulus for x in raw_j] + [b**3 % modulus, c**3 % modulus]
+    assert len(set(vals)) == 9
+    assert a**3 % modulus not in vals and d**3 % modulus not in vals
+    target, targetp = (b**3-a**3) % modulus, (c**3-a**3) % modulus
+    assert target and targetp
+    assert all((x-y) % modulus not in (target,targetp) for x in vals for y in vals)
+    pos = list(combinations_with_replacement(range(9), 2))
+    neg = list(combinations_with_replacement(range(9), 4))
+    ok = {(ii,jj) for ii in pos for jj in neg if
+          (vals[7]+vals[8]+sum(vals[i] for i in ii)-sum(vals[i] for i in jj)) % modulus == 0}
+    diagonals = {(ii, tuple(sorted((*ii,7,8)))) for ii in pos}
+    assert ok == diagonals | {((1,4),(2,3,5,6))}
+    print(f"{len(pos)*len(neg)} unfiltered profiles; 1 proper type and "
+          f"{len(diagonals)} repeated types, all repeated types excluded at the target lag")
+
+
+unfiltered_residue_profile()
