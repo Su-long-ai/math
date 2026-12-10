@@ -22,6 +22,8 @@ on:
       - 'notes/support-original-raw-projected-chord-restricted-hua.md'
       - 'notes/support-five-root-adaptive-raw-projection-receivers.md'
       - 'notes/support-original-ordinary-prime-quotient-anchored-gram.md'
+      - 'notes/support-original-native-signed-gap-bilinear-upper.md'
+      - 'experiments/check_native_signed_gap_bilinear_upper.js'
       - 'experiments/check_ordinary_prime_quotient_anchored_gram.js'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
@@ -51,3 +53,5 @@ jobs:
       - run: node experiments/check_raw_projected_chord_hua.js
 
       - run: node experiments/check_ordinary_prime_quotient_anchored_gram.js
+
+      - run: node experiments/check_native_signed_gap_bilinear_upper.js
