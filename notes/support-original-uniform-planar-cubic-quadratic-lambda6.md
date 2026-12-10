@@ -146,3 +146,144 @@ In particular \(K\) arbitrary translated lines cost
 This is not permission to select a line separately after reading
 each octet. Parallel-line counts from an actual bounded moment
 lattice use (3) without a dependence on their arithmetic coefficients.
+
+## 5. Uniform Hughes–Wooley tenth moment when the lower reading is linear
+
+When \(Q\) is nonzero linear modulo a constant, the argument for
+[Hughes–Wooley, arXiv:1911.12262v1, Theorem 2.1 and (2.2)–(2.3)](https://arxiv.org/pdf/1911.12262#page=3)
+actually gives the coefficient-uniform bound
+\[
+{\mathbb E}|F_{P,t}|^{10}\ll_\epsilon
+       H^{1+\epsilon}n^5,\qquad
+{\mathbb E}|F_{P,t}|^{8}\ll_\epsilon
+       H^{1/2+\epsilon}n^4
+\tag{4}
+\]
+for unweighted sets of \(n\) true lattice inputs in an interval of
+length \(H\). This includes varying quadratic terms in \(P\); an
+integer translation to an odd cubic is not needed. The second bound
+is Cauchy interpolation of the tenth and (1).
+
+Here is the coefficient check. Translate the physical input lattice
+to integer parameters of height \(O(H)\). If necessary replace the
+three nonconstant coefficients of \(P\) by bounded-height integers
+preserving all genuine \((P,t)\) exact tenth-moment equalities, and
+preserving the nonzero cubic leading coefficient. Indeed all such
+coefficient constraints are integer rows \(D_1,D_2,D_3\) of
+height \(H^{O(1)}\) in dimension three; a Cramer's-rule nullspace
+basis has polynomial height, and one of its members keeps the cubic
+coefficient nonzero. This may only enlarge the unweighted count.
+The fixed-origin affine parameter change does not change any
+balanced linear reading.
+
+For the resulting integer \(P(t)=At+Bt^2+Ct^3+\text{constant}\),
+foliate the true ten-root equality over the common linear difference
+\(h\) of the four- and six-root portions. There are \(O(H)\) choices.
+The absolute \(h\)-Fourier coefficients of \(|F|^4,|F|^6\) in the
+linear variable are bounded by the zero coefficients, for each
+fixed cubic angle, since the integrands are nonnegative.
+After replacing both common reads by zero, cubic orthogonality
+bounds the moment by
+\[
+O(H)\sum_l b_2(l)b_3(l),
+\]
+where \(b_i(l)\) counts true \(2i\)-root raw-zero-difference
+records at exact cubic difference \(l\).
+
+For \(b_2\), write \(x_1+x_2=y_1+y_2=S\),
+\(u=x_1-y_1,\ v=x_2-y_1\). On these exact rows,
+\[
+D_2=-2uv,\quad D_3=-3Suv,\quad l=-(3CS+2B)uv.
+\]
+If \(l\ne0\), the three factors are signed integer divisors of
+\(l\) (polynomial height). Each choice recovers \(S,u,v\) and all
+four actual roots, so \(b_2(l)\ll H^\epsilon\). At zero, a zero
+\(u\) or \(v\) gives equality up to permutation, and
+\(3CS+2B=0\) fixes one raw pair sum; together these cost \(O(n^2)\).
+Also \(b_3(0)\ll H^\epsilon n^3\) by (1), and
+\(\sum_l b_3(l)\le n^5\) by fixing five raw roots in a balanced
+linear equality. This proves (4).
+For a translated line \(D_1=b\) in the scalar eighth ledger, (4)
+also bounds its count by the latter eighth moment via Fourier
+coefficient majorization, independently of the line's offset.
+
+## 6. Full-moment \(\ell^3\), directed mixed line interpolation, and shifts
+
+Let \(F_\gamma\) be the genuine three-moment sum on \((t,t^2,t^3)\)
+and \(W(D)\) the nonnegative Fourier coefficients of \(|F_\gamma|^8\).
+The weighted
+[Bourgain–Demeter–Guth critical moment-curve theorem](https://annals.math.princeton.edu/2016/184-2/p07)
+gives \(\|F_\gamma\|_{12}\ll_\epsilon H^\epsilon\sqrt n\).
+Hausdorff–Young at \(3/2\) therefore gives \(\|W\|_{\ell^3}\ll_\epsilon
+H^\epsilon n^4\), uniformly. Any menu of \(K\) true complete
+moment defects costs \(H^\epsilon n^4 K^{2/3}\). This is stronger
+than paying every vector separately when \(K\) is large.
+
+For a primitive line direction \(v\) of the genuine scalar plane,
+choose a nonconstant \(Q\) of degree at most two whose moment
+functional vanishes on \(v\). Such a \(Q\) exists because the
+projection of any nonzero scalar-plane direction to the first
+two moment components is nonzero (\(C\ne0\)).
+If its homogeneous joint 12-root line contains at most \(k\) lattice
+vectors in the physical 12-slot box, then
+\(\mathbb E|F_{P,Q}|^{12}\ll H^\epsilon k n^6\): each exact complete
+defect costs at most the full three-moment twelfth moment.
+Interpolating with (1) gives a joint eighth bound
+\(H^\epsilon k^{1/3}n^4\). If the real 8-slot scalar vectors lie
+on \(m\) translated parallels to \(v\), apply the same bound
+to each line's coefficient and get \(H^\epsilon m k^{1/3}n^4\).
+One must count \(k\) in the **12-slot** box and \(m\) in the
+**8-slot** box; bounded slot-size constants are harmless.
+
+For the AP \(x=x_0+dt\), divide its cubic nonconstant coefficient
+vector by \(d\), giving \(P=(c_1,c_2d,ad^2)\) with
+\(c_1=f'(x_0)\), \(c_2=3a x_0+b\). For the \(D_1\) lines,
+\[
+m\ll1+H\,\gcd(c_1,d)/d,\qquad
+k\ll1+H^2\,\gcd(c_2,ad)/(|a|d)\quad(c_1c_2\ne0).
+\]
+The first follows directly mod \(d\); for the second put \(D_1=0\)
+and solve \(c_2D_2+ad D_3=0\). If both \(c_1,c_2\) are fixed
+nonzero, \(H\asymp n^{1+\eta},d\asymp n^{1-\eta}\) gives
+\(mk^{1/3}\ll n^{1/3+3\eta}\), sufficient for \(\eta\le2/9\).
+The exact period on \(D_1\) is
+\(\gcd(c_2d,ad^2)/\gcd(c_1,c_2d,ad^2)\).
+If it is comparable to \(d^2\), use (4) for the \(D_1\) reading:
+\(m H^{1/2}\ll n^{\max(0,3\eta-1)+(1+\eta)/2}\), which fits
+\(n\) for \(\eta\le3/7\). The fixed nonpure inflection
+\(c_2=0,\ c_1\ne0\) is one case, but the exact period formulation
+can also cover nonzero \(c_2\). A pure cubic at its true
+inflection has \(c_1=c_2=0\) and is not such a case.
+
+Finally, if \(S\) is a finite reservoir of allowed **actual
+integer** shifts, set \(B=T+S\) as an unweighted union of
+distinct values. A balanced moment vector \(v\) is sent by
+shifting every physical root by \(h\) to
+\[
+T_hv=(v_1,\ v_2+2h v_1,\ v_3+3h v_2+3h^2v_1).
+\]
+For fixed \(w\ne0\), the polynomial
+\((A,B_2,C)\cdot T_{-h}w\) has degree at most two and is not
+identically zero: successively its quadratic, linear, constant
+coefficients would give \(w_1=w_2=w_3=0\), since \(C\ne0\).
+A receiver therefore has at most two representations
+\((h,v)\) on the original scalar plane. Translating every actual
+tuple by every \(h\in S\), a chosen \(K\)-vector nonzero original
+menu is bounded by twice the received stock in \(B^8\) on a
+menu of at most \(K|S|\) true vectors. The preceding \(\ell^3\)
+bound and division by \(|S|\) give
+\[
+ \#\{\text{selected nonzero original records}\}
+ \ll_\epsilon H_B^\epsilon |B|^4 K^{2/3}|S|^{-1/3}.
+\tag{5}
+\]
+Here \(H_B\) is the real diameter of the receiving arithmetic
+lattice index set, and \(B_2\) in the polynomial is the original
+quadratic coefficient. The zero vector is excluded from the
+two-to-one statement and separately costs \(H^\epsilon n^4\).
+Writing \(|B|=g n\), (5) fits \(n^5\) whenever
+\(K\ll n^{3/2}|S|^{1/2}/g^6\), up to the subpower losses. It is
+not an improvement for arbitrary sparse APs merely by taking
+a full interval of shifts: at \(H=n^{1+\eta}\) and
+\(K\asymp n^{1+5\eta}\), that worst-case comparison reaches
+only \(\eta\le2/21\); use genuine raw shift stability for gains.
