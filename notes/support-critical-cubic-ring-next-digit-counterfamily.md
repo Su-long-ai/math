@@ -1,6 +1,6 @@
 # Critical-height cubic rings: the same coarse rows and true ordinary-prime tape do not fix a quadratic next-digit sign
 
-**The unrestricted cubic eighth moment is OPEN.** This is a genuine integer counterfamily to a local implication, not a model of excess eighth mass. Two disjoint actual positive pure-cubic octets can have the same four \(q\)-rows and the same complete ordinary raw data to fixed depths at actual primes \(p_1,p_2,\ldots\), yet have opposite quadratic signs on each of their four true \(q\)-gap first digits. The two original cycle levels need not agree as exact integers, and a whole third true chord is not shared. The extra near-square-root \(s_i\) labels of a mixed supplier, nonradial \(p\)-rows, and inherited signed weight concentration are not asserted.
+**The unrestricted cubic eighth moment is OPEN.** This is a genuine integer counterfamily to a local implication, not a model of excess eighth mass. Two disjoint actual positive pure-cubic octets can have the same four \(q\)-rows and the same complete ordinary raw data to fixed depths at actual primes \(p_1,p_2,\ldots\), yet have opposite quadratic signs on each of their four true \(q\)-gap first digits. The two original cycle levels need not agree as exact integers, and a whole third true chord is not shared. The extra near-square-root \(s_i\) labels and inherited signed weight concentration of a mixed supplier are not asserted. The fixed \(q\)-progression version in §§1–3 uses radial coarse \(p\)-rows. Section 4 also gives a separate nonradial version with genuinely growing \(p_1,p_2\), at an actively constructed \(q\), not at a freely prescribed supplier prime.
 
 The parameter \(n\) below is ambient alphabet size, not the number of roots in a single fixture. Take \(q\asymp n^{1/2+\beta}\) for a sufficiently small fixed \(\beta>0\), and critical height \(M\asymp n^2\). We can use every sufficiently large prime
 \[
@@ -77,3 +77,41 @@ Finally for every true \(q\)-edge, \(\chi_q(d_i')=-\chi_q(d_i)\). Its actual cub
  \frac{\sum_i(X_i^2-Y_i^2)}q\bmod q
 \]
 can both be live and change quadratic sign. A homogeneous next-digit word of odd degree changes sign if its coefficients are functions of the same coarse tape, and all needed denominators are units; a word of even degree is not shown to flip. In particular no assertion is made about an unrelated exact literal rational word merely because it is signed. A deterministic test seeing only \(q\)-rows and the above ordinary prime tape cannot read this signed digit on all such physical records. A mask also given the *exact* scalar level, the true fourth or third chord, or the full \(q^2\) tape is a different test. The global true sampler in [the locked-ring branch](locked-q-row-octagons-or-large-q-hexagons.md) may retain original independent \(s\)-marks and additional weights and must still be analysed on its genuine stock. This note does not remove or replace any of those requirements. The companion and original need not have the same exact scalar \(t\) or a common actual complete chord, which also prevents using this family as a counterexample to the [early full-chord receiver](support-score-container-original-raw-energy.md#7-adaptive-true-gap-operators-and-near-height-windows-on-the-same-eight-paths).
+
+
+## 4. Nonradial extension with two genuine simultaneous growing ordinary primes
+
+It is possible to keep **all four coarse \(p_j\)-rows pairwise distinct** and still keep the two entire \(p_j^{e}\) tapes identical. This version chooses a different companion map and a prime whose splitting is actually proved; the fixed \(q\)-progression of §§1–3 is not used here.
+
+Choose distinct \(p_1,p_2\asymp V_0\) greater than seven where \(-2\) is a square (fixed residue classes), and fix \(e\ge2\). For \(B=p_1^e p_2^e\), take \(0<c\le3B\) with \(3\mid c\) and \(-2c^2\equiv1\bmod B\) by Hensel/CRT. Put \(D=-2c^2\) and use the integral companion map
+\[
+                         A(u,v)=(u,Dv),\qquad A\equiv I\bmod B .
+\]
+Its norm-negative slope condition is
+\[
+ 2+(1+D)k+(1+D^2)k^2=0\bmod q,\qquad \Delta=-7D^2+2D-7.
+\]
+The square class of \(\Delta\) is independent of \(2,-3\): it is negative and odd and coprime to \(3\), so cannot be \(1,2,-3,-6\) modulo rational squares. Thus the three requested quadratic symbols \(\chi_q(2)=-1,\ \chi_q(-3)=-1,\ \chi_q(\Delta)=1\) occur in some reduced progression of modulus \(O(|\Delta|)\), by quadratic reciprocity and the independent characters on its unit group. To find an actual \(q\) at a scale *sufficiently larger than* \(V_0\), take an additional prime \(R\asymp V_0^E\) greater than that modulus and add \(q\equiv(R+1)/2\bmod R\). By [Linnik's least-prime theorem, e.g. Xylouris, Theorem 1.1](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/150/1/83078/on-the-least-prime-in-an-arithmetic-progression-and-estimates-for-the-zeros-of-dirichlet-l-functions),
+\[
+                      V_0^E\ll q\ll V_0^{L_0(E+8e)+o(1)}
+\]
+for an absolute \(L_0\); the lower bound follows from the specified actual residue modulo \(R\), not from a dyadic prime theorem. Take \(E\) a sufficiently large fixed constant in terms of \(e,\beta\). This actively chooses a construction prime. It cannot be used to claim that primes independently sampled from a native supplier hit this progression.
+
+At this actual \(q\) the slope has a root. Its \(N_k\) is a unit: if \(N_k=0\), subtract \( (1+D^2)N_k\) from the slope equation to get
+\[
+               1-D^2 +(D-D^2)k=(1-D)(1+D+D k)=0 .
+\]
+For \(q\gg |D|^2\), \(D\ne1,0\bmod q\), so \(k=-(1+D)/D\bmod q\). Its substituted norm is \((D^2+D+1)/D^2\ne0\bmod q\), contradiction. Hence (1) and (2) apply, with the norm ratio \(-1\) and digit multiplier \(-D=2c^2\), again a genuine quadratic nonsquare. The prime is inert for cubing by \(\chi_q(-3)=-1\).
+
+The congruence lattice still has covolume \(q\). The fixed-at-this-step positive definite real quadratic form
+\[
+                  2u^2+(1+D)uv+(1+D^2)v^2
+\]
+is a nonzero multiple of \(q\) on its nonzero vectors and has coefficients \(O(D^2)\). The same argument gives a basis of lengths \(O(|D|\sqrt q)\). With \(H\asymp q^{1/(1+2\beta)}\), take physical seed pairs in small adapted boxes around \(u=H,\ v=\epsilon H/|D|\) for a sufficiently small fixed positive \(\epsilon\). At the proportional centre, \(A\) changes \(v\) to \(-\epsilon H\); the two quartic output scales differ by a fixed factor strictly between \(1/2\) and \(1\), uniformly in \(D\). The physical boxes can be chosen narrow enough to preserve positivity, separated intervals and a common upper-to-lower shell ratio below two. Each inverse-coordinate grid has room of side \(\gg H/(D^2\sqrt q)\) before CRT. Since \(|D|\ll V_0^{4e}\), \(B\ll V_0^{2e}\), and \(q\gg V_0^E\), the side after the prescribed CRT is still at least a fixed positive power of \(q\) for sufficiently large \(E\), and distinct mod \(q\). The unimodular change to \((u,(v-ku)/q)\) and all finite-grid exclusions above apply without change. With \(n\asymp H^2\) this gives the same critical height \(M\asymp n^2\), \(q\asymp n^{1/2+\beta}\), and \(p_j=n^{a+o(1)}\) along a subsequence for a fixed \(a>0\). Both \(p_j\)'s are comparable to each other, but no exact predetermined \(a\)-dyadic supplier bank is claimed.
+
+Here is a nonradial actual \(p_j^e\) tape. At each \(p=p_j\), set \(u_i\equiv a_i,\ v_i\equiv a_{i+1}+p b_i\bmod p^e\), cyclic \(a_i=i\in\{1,2,3,4\}\), with
+\[
+   a_{i+1}^2 b_i\equiv+1\quad(i=1,4),\qquad
+   a_{i+1}^2 b_i\equiv-1\quad(i=2,3)\pmod p.
+\]
+Then \(L\equiv0\bmod p^2,\ K\equiv1440\bmod p\), a unit. Modulo \(p\) the four bridge rows are \(K a_{i+1}\), pairwise distinct. Each bridge \(Y_i-X_{i+1}\equiv K p b_i\bmod p^2\) has exact depth one. The above actual path score \(t\) satisfies \(t/p\equiv-6K^3\ne0\bmod p\), since exactly bridges \(i=1,4\) appear with these signs. Because \(A\equiv I\bmod B\), the two complete physical output tapes agree mod \(B\) with these genuine distinct rows and depths. At \(q\) all four coarse rows likewise agree, each actual ordinary contact has exact depth one, the displayed nonprincipal signs are opposite, and \(q\nmid t,t'\). This removes the radial caveat of §3, not the exact-\(t\), complete-third-chord, or unsupplied-\(s_i\) caveats.
