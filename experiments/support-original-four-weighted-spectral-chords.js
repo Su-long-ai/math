@@ -3403,3 +3403,123 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(physical>1000&&cod>100&&forgot>100&&mixedExponent>10&&tripleMenuHits>100&&shape>1000&&nonintScale>10&&stars>1000);
   console.log('PASS actual shifted-rich kernels and rational cones: '+physical+' label incidences ('+forgot+' forgotten-prime instances), '+cod+' actual cohead collisions ('+mixedExponent+' mixed even powers), '+tripleMenuHits+' physical three-prefix-menu completions, '+shape+' rational curve scaling records, '+nonintScale+' nonintegral scales and '+stars+' genuine distinct-root mixed-cubeclass star completions');
 }
+
+
+// Original three-pivot lag triangle: actual CRT packet compatibility and
+// full 1+2/head-dependent Gram, including equal-target scored head aliases.
+{
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const r=a%b;a=b;b=r;}return a;};
+  const factors=x=>{const a=[];x=Math.abs(x);for(let p=2;p*p<=x;p++)if(x%p===0){let e=0;while(x%p===0){x/=p;e++;}a.push([p,e]);}if(x>1)a.push([x,1]);return a;};
+  const packet=(x,D)=>factors(x).reduce((q,[p,e])=>e%2&&D%p!==0?q*p:q,1);
+  const sf=(x,D)=>Math.sign(x)*packet(x,D);
+  const sum=(a,f0)=>a.reduce((s,x)=>s+f0(x),0);
+  const mapAdd=(M,k,v=1)=>M.set(k,(M.get(k)||0)+v);
+  const M=60, alphabet=new Set();
+  for(let a=9;a<=40;a++)for(const d of [-8,-7,-4,-1,1,4,7,8])alphabet.add(a+d);
+  let cyclic=0,over=0,privateStrict=0,residueReceipts=0;
+  for(const kap of [0,1,-7,13]){
+    const f0=x=>x**3+kap*x;
+    for(let a=9;a<=40;a++){
+      const X=[a-1,a+1,a-8,a+8],Y=[a-4,a+4,a-7,a+7];
+      assert.equal(new Set([...X,...Y]).size,8);
+      assert.equal(sum(X,f0),sum(Y,f0));
+      for(let xh=0;xh<4;xh++)for(let u=0;u<4;u++)for(let v=u+1;v<4;v++){
+        const z=X[xh], piv=X.filter((_,i)=>i!==xh), S=f0(z)-f0(Y[u])-f0(Y[v]);
+        const t=piv.map(x=>S+f0(x));
+        if(t.some(x=>x===0)||new Set(t).size!==3) continue;
+        const d=t.map((x,i)=>x-t[(i+1)%3]);
+        const m=t.map((x,i)=>packet(x,d[i]));
+        const own=t.map((x,i)=>packet(x,d[i]*d[(i+2)%3]));
+        for(let i=0;i<3;i++){
+          assert.equal(t[i]%m[i]+0,0);
+          assert.equal(m[i]%own[i],0);
+          for(let j=0;j<3;j++)if(i!==j){assert.equal(gcd(m[i],m[j]),1);assert.equal(gcd(own[i],t[j]),1);}
+          if(m[i]>own[i])privateStrict++;
+        }
+        const Q=m.reduce((q,x)=>q*BigInt(x),1n);
+        cyclic++;
+        if(Q>2n*BigInt(M)){
+          over++;
+          const score=f0(z);
+          const lifts=[...alphabet].filter(w=>(BigInt(f0(w))-BigInt(score))%Q===0n);
+          assert(lifts.includes(z));
+          assert(lifts.length<=3**m.reduce((w,x)=>w+factors(x).length,0));
+          for(const w of lifts)for(let i=0;i<3;i++){
+            const cand=f0(w)-f0(Y[u])-f0(Y[v]);
+            assert.equal((cand+f0(piv[i]))%m[i]+0,0);
+            residueReceipts++;
+          }
+        }
+      }
+    }
+  }
+  const psi=(list,a)=>list.reduce((v,i,j)=>v+a[j]*i,0);
+  const tuples=(A,k)=>k===0?[[]]:tuples(A,k-1).flatMap(t=>A.map(x=>[...t,x]));
+  let gramHits=0,paired=0,diagNonSame=0,sameAlias=0,scaledEdgeHits=0;
+  for(const kap of [0,-7,1]){
+    const A=[-3,-1,0,2,4,6], F=x=>x**3+kap*x;
+    for(const r of [1,2])for(const s of [1,2]){
+      if(r+s>3)continue;
+      const signs=[1,-1,1,-1], signs2=[-1,-1,1,1];
+      const heads=tuples(A,r).map(xs=>({xs,h:psi(xs.map(F),signs)}));
+      const heads2=tuples(A,s).map(xs=>({xs,h:psi(xs.map(F),signs2)}));
+      const rU=new Map(),rV=new Map();
+      for(const t of tuples(A,4-r))mapAdd(rU,psi(t.map(F),signs.slice(r)));
+      for(const t of tuples(A,4-s))mapAdd(rV,psi(t.map(F),signs2.slice(s)));
+      const Mx=new Map(),shiftC=new Map(),byMid=new Map(),early=new Map();
+      const allowed=(t,i,j)=>{
+        const b=heads[i].xs[0],c=heads2[j].xs[0],D=Math.abs(b-c)+1;
+        return t!==0 && Math.abs(t)<=170 && [1,2,1+(i+2*j)%9].includes(Math.abs(sf(t,D)));
+      };
+      for(let i=0;i<heads.length;i++)for(let j=0;j<heads2.length;j++){
+        const dh=heads2[j].h-heads[i].h;
+        mapAdd(early,dh);
+        for(let t=-170;t<=170;t++)if(allowed(t,i,j)){
+          const l=t-heads[i].h,m=t-heads2[j].h;
+          if(!rU.has(l)||!rV.has(m))continue;
+          mapAdd(Mx,l+','+m);
+          if(!byMid.has(m))byMid.set(m,[]);
+          byMid.get(m).push([l,t,i,j]);
+        }
+      }
+      const groups=new Map();
+      for(const [d,a] of early)for(const [e,b] of early)mapAdd(shiftC,d-e,a*b);
+      const realA=tuples(A,4).map(xs=>psi(xs.map(F),signs)), realB=tuples(A,4).map(xs=>psi(xs.map(F),signs2));
+      const first=new Map(),second=new Map();
+      for(let k=0;k<realA.length;k++){
+        if(!first.has(realA[k]))first.set(realA[k],[]);
+        if(!second.has(realB[k]))second.set(realB[k],[]);
+        first.get(realA[k]).push(k);second.get(realB[k]).push(k);
+      }
+      let actual=0;
+      for(const [t,rows] of first)if(second.has(t)&&Math.abs(t)<=170&&t!==0){
+        for(const a of rows)for(const b of second.get(t)){
+          const i=Math.floor(a/(A.length**(4-r))),j=Math.floor(b/(A.length**(4-s)));
+          if(allowed(t,i,j))actual++;
+        }
+      }
+      let matrix=0;
+      for(const [key,w] of Mx){const [l,m]=key.split(',').map(Number);matrix+=w*rU.get(l)*rV.get(m);}
+      assert.equal(matrix,actual);
+      scaledEdgeHits+=actual;
+      for(const z of byMid.values())for(const [l,t,i,j] of z)for(const [l2,t2,i2,j2] of z){
+        assert.equal(l-l2+0,(heads2[j].h-heads[i].h)-(heads2[j2].h-heads[i2].h)+0);
+        assert.equal(t-t2+0,heads2[j].h-heads2[j2].h+0);
+        if(heads2[j].h!==heads2[j2].h){
+          mapAdd(groups,l+','+l2);
+          if(l===l2)diagNonSame++;
+          paired++;
+        }else if(j!==j2)sameAlias++;
+        gramHits++;
+      }
+      for(const [key,w] of groups){const [l,l2]=key.split(',').map(Number);assert(w<=shiftC.get(l-l2));}
+      const four=tuples(A,r+s).map(x=>sum(x,F));
+      const diff=new Map();
+      for(const a of four)for(const b of four)mapAdd(diff,a-b);
+      assert.equal([...diff.values()].reduce((v,x)=>v+x*x,0),[...shiftC.values()].reduce((v,x)=>v+x*x,0));
+    }
+  }
+  assert(cyclic>2000&&over>1000&&privateStrict>100&&residueReceipts>3000);
+  assert(gramHits>1000&&paired>100&&diagNonSame>0&&sameAlias>0&&scaledEdgeHits>500);
+  console.log('PASS actual three-native-lag packets and split-head Gram: '+cyclic+' proper cubic triangles, '+over+' overheight products, '+privateStrict+' strict privacy comparisons, '+residueReceipts+' CRT raw receipts, '+scaledEdgeHits+' actual octave menu hits, '+gramHits+' real Gram terms ('+diagNonSame+' distinct-target output diagonals, '+sameAlias+' raw target-score aliases)');
+}
