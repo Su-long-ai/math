@@ -164,3 +164,108 @@ function M(d){
 console.log(JSON.stringify({crossPrimeActiveCovariance:"PASS",cubic:"x^3-3x",
   originalRoots:roots.length,primes:[p,q],oldTrueLagCounts:[Hp.length,Hq.length],
   trueFreshBridgeNames:Q.size,noAsymptoticConclusion:true,receipts:[M(1),M(2)]}));
+
+
+// R^2 with an actual old middle lag, not unrestricted four-root convolution.
+function realMiddleFixture(){
+  const third=11, bank=[p,q,third], names=[[p,Hp],[q,Hq],[third,old(third)]]
+    .flatMap(([prime,A])=>A.map(data=>({...data,prime})));
+  const pool=[...B,...C], T=new Map();
+  for(const chord of chords(pool)){
+    if(!T.has(chord.v))T.set(chord.v,[]);
+    T.get(chord.v).push(chord);
+  }
+  const adj=names.map((x,i)=>{
+    const out=[];
+    names.forEach((y,j)=>{
+      if(i!==j&&x.prime!==y.prime&&x.t!==y.t&&x.t!==-y.t&&T.has(y.t-x.t))
+        out.push({j,V:T.get(y.t-x.t)});
+    });
+    return out;
+  });
+  const midpoint=r=>r.x+r.y, gap=r=>r.x-r.y;
+  const pitch=r=>r.v/gap(r);
+  const signed=names.map(({prime,t,weight})=>{
+    const m=prime*prime, Es=[1,2,4,6].filter(x=>x%prime);
+    return weight*Es.reduce((v,a)=>v+e(a*t/prime,m)[0],0)/Es.length;
+  });
+  const Rx=adj.map(es=>es.reduce((s,{j,V})=>s+V.length*signed[j],0));
+  const rayleigh=Rx.reduce((s,x)=>s+x*x,0);
+  const table=new Map();
+  for(const prime of bank){
+    const a=Array(prime).fill(0);
+    pool.forEach(x=>a[mod(x,prime)]++);
+    const E=a.reduce((s,x)=>s+x*x,0);
+    for(let r=0;r<prime;r++){
+      const count=chords(pool).filter(d=>mod(gap(d),prime)===r).length;
+      assert(count<=E);
+    }
+    table.set(prime,E);
+  }
+  let explicit=0, truePaths=0, privateFresh=0, gate=0, gatedWeighted=0, readouts=0;
+  const radRow=Array(names.length).fill(0),radCol=Array(names.length).fill(0);
+  const mats=[[[1,1],[1,1]],[[0,1],[-1,0]],[[0,1],[2,0]],[[9,-4],[9,-3]]];
+  function verifyB(j,k,S,W){
+    const J=[j,k], U=[S,W], u=j*S+k*W;
+    const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
+    const det=(a,b)=>a[0]*b[1]-a[1]*b[0];
+    for(const B of mats){
+      const mat=x=>[dot(B[0],x),dot(B[1],x)];
+      const tr=B[0][0]+B[1][1], db=det(B[0],B[1]), v=dot(J,mat(U));
+      let basis,other;
+      for(const a of [[1,0],[0,1],[1,1]])if(det(a,mat(a))){
+        basis=a;other=mat(a);break;
+      }
+      const D=det(basis,other), Xn=det(U,other), Yn=det(basis,U);
+      const a=dot(J,basis), b=dot(J,other), r=b-tr*a;
+      assert.equal(r*Xn-a*Yn*db,D*(v-tr*u));
+      assert.equal(r*Yn+a*Xn+a*Yn*tr,D*u);
+      if(tr*tr===4*db){
+        const L=2*j+3*k, M=3*S-2*W;
+        assert.equal(v-3*u,L*M);
+        assert.equal(L*S,2*u+k*M);
+      }
+      readouts++;
+    }
+  }
+  for(let i=0;i<names.length;i++)for(const {j:z,V:X} of adj[i])for(const {j:k,V:Y} of adj[z]){
+    explicit+=signed[i]*signed[k]*X.length*Y.length;
+    const [src,mid,dst]=[names[i],names[z],names[k]];
+    if(src.prime===dst.prime||src.t===dst.t||src.t===-dst.t)continue;
+    assert.equal(new Set([src.prime,mid.prime,dst.prime]).size,3);
+    assert.equal(mid.t%mid.prime,0);
+    assert(src.t%(src.prime*src.prime)!==0&&mid.t%(mid.prime*mid.prime)!==0);
+    for(const a of X)for(const b of Y){
+      assert.equal(src.t+a.v,mid.t);assert.equal(mid.t+b.v,dst.t);
+      truePaths++;
+      const j=gap(a),k1=gap(b), S=pitch(a),W=pitch(b),u=dst.t-src.t;
+      assert(Number.isInteger(S)&&Number.isInteger(W));
+      assert.equal(j*S+k1*W,u);
+      assert.equal(4*S,j*j+3*midpoint(a)**2-12);
+      assert.equal(4*W,k1*k1+3*midpoint(b)**2-12);
+      if(rootset([a,b]).size!==4)continue;
+      privateFresh++;
+      verifyB(j,k1,S,W);
+      if(mod(k1-j-mid.t/mid.prime,mid.prime)===0){
+        gate++;gatedWeighted+=signed[i]*signed[k];
+        radRow[i]++;radCol[names.indexOf(dst)]++;
+      }
+    }
+  }
+  close(explicit,rayleigh);
+  assert(truePaths>0&&privateFresh>0&&readouts>0&&gate>0);
+  const bound=pool.length*(pool.length-1)*bank.reduce((x,prime)=>x+table.get(prime),0)*
+              Math.max(...[...new Set(names.map(t=>t.t))].map(t=>names.filter(x=>x.t===t).length));
+  assert(Math.max(...radRow,...radCol)<=bound);
+  // A separate genuine nontrivial raw-null four-root fixture.
+  const A={x:14,y:6,v:f(14)-f(6)},B0={x:19,y:21,v:f(19)-f(21)};
+  assert.equal(rootset([A,B0]).size,4);
+  assert.equal(gap(A)*midpoint(A)**2+gap(B0)*midpoint(B0)**2,0);
+  assert.equal(A.v+B0.v,108);
+  verifyB(gap(A),gap(B0),pitch(A),pitch(B0));
+  return {bank,markedLags:names.length,truePaths,privateFresh,gate,gatedWeighted,rayleigh,readouts,
+          residueRowMax:Math.max(...radRow),residueColumnMax:Math.max(...radCol),
+          genuineSeparateRawNullDisplacement:108};
+}
+console.log(JSON.stringify({trueMiddleBilinear:"PASS",finiteAsymptoticClaim:false,
+  ...realMiddleFixture()}));
