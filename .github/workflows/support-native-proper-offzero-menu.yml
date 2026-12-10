@@ -1,0 +1,14 @@
+name: Proper offzero native mode and rich-lattice menu
+on:
+  push:
+    branches:
+      - support/native-proper-offzero-menu-audit
+    paths:
+      - 'experiments/support_native_proper_offzero_menu.py'
+      - '.github/workflows/support-native-proper-offzero-menu.yml'
+jobs:
+  exact-integer-origin-and-menu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_native_proper_offzero_menu.py
