@@ -1,0 +1,16 @@
+name: Two actual native four-root bridges and gram checks
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-double-native-bridge-gram.mjs'
+      - '.github/workflows/support-double-native-bridge-gram.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-double-native-bridge-gram.mjs
