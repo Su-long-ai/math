@@ -3559,7 +3559,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const support=n=>fact(n).map(([p])=>p);
   const sf=(n)=>Math.sign(n)*odd(n).reduce((a,b)=>a*b,1);
   let grids=0,zeroMixed=0,parityLoss=0,privateTotal=0,strictTotal=0,primesOver=0;
-  let exactNorms=0,finiteInverse=0,zeroInverse=0,reverse=0;
+  let exactNorms=0,finiteInverse=0,zeroInverse=0,reverse=0,pairNorms=0,nativeCharts=0,liveRecuts=0;
   const mini=[];
   // At center=9, kappa=-264 the two symmetric pivot shifts agree
   // up to sign while all eight raw roots and the four lags stay live.
@@ -3605,6 +3605,28 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
           assert(priv.every(p=>one.filter(s=>s.includes(p)).length===1));
           privateTotal+=priv.length;
           if(priv.length<setUnion(...one).length)strictTotal++;
+          const shifts=[c,h,c+h,c-h];
+          for(let aa=0;aa<4;aa++)for(let bb=aa+1;bb<4;bb++){
+            const d=sf(t[aa]*t[bb]),u=BigInt(Math.floor(Math.sqrt(t[aa]*t[bb]/d)));
+            assert.equal(BigInt(t[aa]+t[bb])**2n-4n*BigInt(d)*u*u,BigInt(t[aa]-t[bb])**2n);
+            const d1=full[aa].filter(p=>shifts.every(v=>v%p!==0)),d2=full[bb].filter(p=>shifts.every(v=>v%p!==0));
+            assert.equal(setUnion(d1,d2).length,d1.length+d2.length);
+            assert.deepEqual(setUnion(d1,d2),odd(t[aa]*t[bb]).filter(p=>shifts.every(v=>v%p!==0)));
+            pairNorms++;
+          }
+        }
+        for(const [p] of fact(t[0]))if(p>2&&new Set([...A,...B].map(v=>mod(F(v),p))).size===8){
+          let good=0;
+          for(const otherPos of [a[1],xp])for(const otherNeg of [y[1],yp]){
+            const native=[a[0],otherPos].flatMap(P=>[y[0],otherNeg].map(N=>F(P)+G-F(N)));
+            const residues=native.map(v=>mod(v,p));
+            assert.equal(residues[0],0);
+            if(new Set(residues).size===4){
+              assert.equal(residues.filter(v=>v===0).length,1);
+              good++;
+            }
+          }
+          assert(good>=2);nativeCharts++;liveRecuts+=good;
         }
         if(mini.length<8 && i+j+k+l>=4 && center===9 && mixed.length<=10){
           mini.push({a,y,x,xp,b,yp,c,h,G,tail,t,R,mixed,A:[...A,...B],F});
@@ -3660,6 +3682,6 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     reverse++;
   }
   assert(grids>1000&&exactNorms===2*grids&&parityLoss>200&&privateTotal>1000&&primesOver>1000&&zeroMixed>0);
-  assert(finiteInverse>0&&zeroInverse===finiteInverse&&reverse===finiteInverse);
-  console.log('PASS real native 2x2 lag grid supports: '+grids+' proper eight-root grids, '+exactNorms+' Pell columns, '+parityLoss+' parity-product losses, '+primesOver+' raw-overheight unions, '+privateTotal+' genuine four-anchor private primes, '+strictTotal+' additionally stripped private cases, '+zeroMixed+' zero-diagonal shift checks and '+finiteInverse+' exhaustive two-head plus '+zeroInverse+' exhaustive zero-head physical inverses');
+  assert(finiteInverse>0&&zeroInverse===finiteInverse&&reverse===finiteInverse&&pairNorms===6*(grids-zeroMixed)&&nativeCharts>0);
+  console.log('PASS real native 2x2 lag grid supports: '+grids+' proper eight-root grids, '+exactNorms+' Pell columns, '+parityLoss+' parity-product losses, '+primesOver+' raw-overheight unions, '+privateTotal+' genuine four-anchor private primes, '+strictTotal+' additionally stripped private cases, '+zeroMixed+' zero-diagonal shift checks and '+finiteInverse+' exhaustive two-head plus '+zeroInverse+' exhaustive zero-head physical inverses, '+pairNorms+' pair-product Pell tests, '+nativeCharts+' actual score-injected native primes and '+liveRecuts+' same-prime live recuts');
 }
