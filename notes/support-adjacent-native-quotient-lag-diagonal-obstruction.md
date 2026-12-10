@@ -12,6 +12,13 @@ Indeed \(d_1m_1\) and \(d_2m_2\) are coprime. Full normalized Haar cross-exact-l
 
 One can disable exact-lag multiplicity by refining the same group with one further actual root from each of the two remaining three-root shores. After the usual prescribed binary exceptional deletions, an exact \(t\) at these four anchors has at most \(L\) physical completions, and each original kernel group has at most \(L\) exact lags by the nonzero quadratic norm argument. Hence the total normalized second moment over *all* such refined groups is at most \(L^2T\), including every frequency: each grouped weight is at most \(L^2\), and the sum of the weights is at most \(T\). This refinement removes the possibility of the old fixed-power above-self lower as well. Refining just one shore leaves up to \(Ln\) original completions per exact lag.
 
+One can nevertheless isolate the precise sufficient missing input without a balance assumption. For one original group put \(R=\sum_{t\ne u}W_tW_u\) and \(G=|V|^2-\sum_t W_t^2\), using the literal old two-packet wave. The Fourier expansion of \(G\) has nonnegative coefficients summing to \(R\), supported on at most \(L^2\) differences of true packet labels, including a possible constant alias. Thus \(\mathbb E G\ge0\), \(\|G\|_\infty\le R\), and \(\mathbb E G^2\ge R^2/L^2\) by Parseval. Hence
+\[
+                  \mathbb E G_+\ge \tfrac12\mathbb E|G|
+                                     \ge R/(2L^2).
+\]
+Deleting both low-order families costs \(O(L n^{-\eta}R)\) here, not \(O(L n^{-\eta}W^2)\), because \(G\) is already centered by the exact lag diagonal. Therefore every old group with two genuinely different lags gives a positive cross-lag value at high conductor, and its normalized high-order positive-part signal is \(\gg R/L^2\), with no need for comparable weights. This is a per-group adaptive positive-part conclusion. It is not the unconditioned signed high-order mean, nor does it force the original mass to furnish \(R>0\) in the first place.
+
 There is also a global obstruction at **exactly the published source normalization**, on its original excess stock. Write \(W_{b,b',t}\) for its known nonnegative weight on the two actual pivots and exact lag, let \(T_{\rm good}\) be the total retained weight, and let
 \[
                            D_{\rm lag}=\sum_{b,b',t} W_{b,b',t}^{\,2}.
