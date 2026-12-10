@@ -57,6 +57,22 @@ There is an input-level consequence. Let \(B_p\) be the set of **actual raw root
 \]
 At a power excess this puts the required bad-leaf root mass \(\gg n^\delta/L\) at almost every small prime up to \(n^{\delta/3-\varepsilon}\) in the bank. It does not rule such bad leaves out: the previously known uniform large-prime leaf bounds need \(p\gtrsim\sqrt M\), and no proof here transfers them into this small-prime range. This is a new necessary condition on the real input, not an assumed local-to-global cancellation or a proof of the main theorem.
 
+
+The star estimate also keeps the **weight on each original completion** and yields a sharper quantitative consequence. Put \(B=|\mathcal P|\), let \(g(Q)\) count primes of this fixed bank on which all six original leaves of a completion \(Q\) pass the gate, and put \(d(\theta)=\#\{Q:g(Q)\ge \theta B\}\). Apply the star to these \(d(\theta)\) original completions. If \(\theta>C\log M/B\) (with \(C\) large enough), (2)–(3) give
+\[
+                   d(\theta)\ll \frac{L n^3 P^3}{\theta},
+\]
+also trivially true when there are too few completions to select a star. Integrating the finite distribution (and using \(d(\theta)\le D\) below that cutoff) gives
+\[
+ \frac1B \sum_{Q}g(Q)
+       \ll D\frac{\log M}{B}+L n^3 P^3\log(2B).                         \tag{4}
+\]
+The same proof works on any true subset of the pivot stock; it is not a uniformity assertion about residue boxes. Summing (4) over all genuine unequal-score pivots, with the equal-score pivots separately paid, bounds the average original eight-root mass with **six good leaves on this prime** by
+\[
+     O\!\left(T\frac{\log M}{B}+L n^5 P^3\log(2B)+L n^5\right).
+\]
+At \(T\ge n^{5+\delta}\), \(P\le n^{\delta/3-\varepsilon}\), and \(B\) of polynomial size, this is a power-small fraction of the original mass (for any sufficiently small exponent in the subpower factors). The conclusion is a conditional-on-excess **inverse**: almost all pairs of an original octet and a small prime have a bad leaf among the selected six. It provides no upper on those bad-leaf records.
+
 ## 4. One combined exact regression
 
 [GitHub Actions 48605494876](https://github.com/Su-long-ai/math/actions/runs/48605494876), job 149363136786, passed the [combined source](https://github.com/Su-long-ai/math/blob/7c3dc7b3256a5d495f198ca4af071131a2626ae1/experiments/support-mahler-shared-pivot-frame-and-determinants.py). The actual coupled levels at \(N=100,1000\) have respectively 90 and 9,900 fully distinct original completions. Across four genuine frame panels it checked 42,456 five-row determinant identities (including two \(X(t)=C_V(t^2)\) panels for the independent \(t^2\) superposition identity). The shifted panel at \(N=10007\) has nine actual private rows: its maximum unreduced discrepancy-numerator bound is 1,451,520, below \(\sqrt M=400,560,196\). The shifted panels also contain the expected genuine small-\(p=5\) repeated-parameter fits on unit charts, not evidence of absence of smaller moduli. The asymptotic star implication in §3 is proved by the exact chart and determinant count, not inferred from the finite panels.
