@@ -107,7 +107,7 @@ function defects4(B){
   return Q;
 }
 function checkNonpureShortMix(){
-  const p=11,q=13,kappa=-7,m=(q**3-1)/2,n=(p**3-1)/2;
+  const p=11,q=13,kappa=-5,m=(q**3-1)/2,n=(p**3-1)/2;
   // Two genuine V=0 defects with equal nonzero score: U_i=-6q^3,U_j=-6p^3.
   const X=[m-2,m-1,m,m+1,m+2,m+3],Y=[n-1,n,n+1,n+2];
   assert(p>Math.max(...Y)-Math.min(...Y));
@@ -131,6 +131,36 @@ function checkNonpureShortMix(){
   console.log(JSON.stringify({name:'nonpure translated private-prime cores',p,q,kappa,X,Y,congruentFourth:r,matchedNonzero:h.total-F.get(0)*G.get(0),...h}));
 }
 checkNonpureShortMix();
+
+
+function checkAffinePrivatePrime(){
+  const p=17,q=19,a=292,b=231,H=3,D=[-1,0,1,2], l=5;
+  const f=x=>cube(x)+x*x-2*x;
+  const der=x=>3*x*x+2*x-2;
+  const X=D.map(x=>a+p*x),Y=D.map(y=>b+q*y);
+  assert(p>4*H&&q>4*H);
+  assert(der(a)%p&&der(b)%q&&a%p&&b%q);
+  assert.equal(new Set([...X,...Y]).size,X.length+Y.length);
+  const F=fourth(X.map(f)),G=fourth(Y.map(f)),h=mixed(F,G);
+  const witness=2*(p*q)**2*l;
+  assert(h.aliases.includes(witness)&&h.aliases.includes(-witness));
+  for(const [A,step,base] of [[X,p,a],[Y,q,b]]){
+    const W=new Map();
+    for(let u=0;u<A.length;u++)for(let v=0;v<A.length;v++)
+      for(let s=0;s<A.length;s++)for(let t=0;t<A.length;t++){
+        const eta=f(A[u])+f(A[v])-f(A[s])-f(A[t]),V=D[u]+D[v]-D[s]-D[t];
+        assert.equal(Math.abs(eta%step),0);
+        assert.equal(Math.abs((eta/step-der(base)*V)%step),0);
+        if(eta!==0){if(W.has(eta))assert.equal(W.get(eta),V);W.set(eta,V);}
+      }
+  }
+  let modJ=0;
+  for(const x of Y)for(const y of Y)for(const u of Y)for(const v of Y)
+    if((f(x)+f(y)-f(u)-f(v))%p===0)modJ++;
+  assert(modJ<=3*Y.length**3);
+  console.log(JSON.stringify({name:'affine nonzero-residue private-prime cores',p,q,a,b,X,Y,witness,modJ,...h}));
+}
+checkAffinePrivatePrime();
 
 function choose(n,k){
   if(k<0||k>n)return 0;
