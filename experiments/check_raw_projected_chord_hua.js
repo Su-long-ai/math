@@ -177,9 +177,36 @@ run('mixed degree 2/1 signed and shifted',R,g,mixed(g,2,3,-5));
 const P3=x=>x**3-58*x;
 assert(run('mixed degree 3/1 with full gcd and definite receiver',R,f,projectLinear(f,P3,3,-42)).get('companionConic')>0);
 assert(run('mixed degree 4/1 with nonconstant quotient',R,g,projectLinear(g,x=>x**4+3*x*x-7*x,1)).get('regular')>0);
+function scoreOpposite(f,P,c) {
+  return {
+    label:(x,y)=>P(x)-c*f(y),
+    classify(x,y,xx,yy,u) {
+      equal((P(x)-c*f(x))-(P(xx)-c*f(xx)),-c*u);
+      if (!u) return 'zeroScore';
+      if (f(y)===f(yy)) {
+        equal(P(x),P(xx));
+        return 'zeroGap';
+      }
+      return 'regular';
+    },
+  };
+}
+assert(run('raw polynomial opposite the true cubic score',R,f,scoreOpposite(f,x=>x*x,1)).get('zeroGap')>0);
+run('opposite identical cubic, only zero score',R,g,scoreOpposite(g,g,1));
 const S=square(f,1,1);
 run('two reflected centers, opposite sign, exact physical recut',R,f,{
   label:(x,y)=>(x-1)**2+(y+1)**2,
   classify:(x,y,xx,yy,u)=>S.classify(x,-yy,xx,-y,u),
 });
+const distinct = new Set();
+for (let b=5; b<1000; b+=2) {
+  const x=(3*b+11)/2, xx=(b-5)/2, y=(3*b+13)/2, yy=(b+13)/2;
+  assert(new Set([x,xx,y,yy]).size===4);
+  const label=(x,y)=>(2*x-3)**2-(2*y+3)**2;
+  equal(label(x,y),label(xx,yy));
+  equal(x**3-y**3-xx**3+yy**3,182);
+  distinct.add([x,xx,y,yy].join(','));
+}
+equal(distinct.size,498);
+console.log(JSON.stringify({independentQuadratics: 'nonzero physical shell has linear size', rows: distinct.size, u:182}));
 console.log('restricted-Hua coefficient identities and all named exceptional branches PASS');
