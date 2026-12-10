@@ -5,6 +5,8 @@ on:
     paths:
       - 'notes/support-native-shallow-rainbow-holonomy.md'
       - 'experiments/check_native_shallow_rainbow_holonomy.js'
+      - 'experiments/check_fixed_lag_shore_literal_live.js'
+      - 'notes/support-fixed-lag-shore-literal-live-upper.md'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
   contents: read
@@ -15,3 +17,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node experiments/check_native_shallow_rainbow_holonomy.js
+
+      - run: node experiments/check_fixed_lag_shore_literal_live.js
