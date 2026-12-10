@@ -87,3 +87,30 @@ All these quadratics have positive leading coefficients. The finitely many norms
 The good-prime part of **each complete lag** is consequently squarefree, coprime to the other lag and the pivot shift, prime to all four multipliers, and \(\asymp w^6\). These are genuine first-valuation divisors on the selected lags themselves. Use them as the designated divisors in the same Mahler parameter sieve; again \(U^{1-o(1)}\) parameters on each shore remain. The same injection and disjointness proofs apply.
 
 This time choose \(w\asymp K U^2\) with a sufficiently large fixed \(K\). For \(N=8U^2w,\ M=N^2,\ n=N+O(U)\), the two designated divisors are each \(\asymp n^3\), while their product, \(\gg w^{12}\), exceeds \(4M^3\) by the choice of \(K\). Thus the set of integers in the entire genuine \(2+2\) lag range \([-2M^3,2M^3]\) satisfying \(\tilde t\equiv0\bmod q_1,\ \tilde t\equiv-c\bmod q_2\) is **exactly \(\{t\}\)**, even when the full native marks are used. The complete bilateral cell still contains a root-private rectangle with \(m=n^{1/4-o(1)}\) labels per shore, without any competing lag from the padding or other completions. Alternatively \(w\asymp U^{2(3+\xi)/(3-\xi)}\), \(0<\xi<3\), gives separate effective marks \(\gg n^{3+\xi}\) and \(m=n^{(3-\xi)/12-o(1)}\) with the same exact-lag conclusion. This shows that even unique decoding of the integer lag from the combined CRT name, above the entire physical lag range, cannot give low support inside that lag. It does not estimate the aggregate mass in many such cells.
+
+
+## The exact cell can occupy a fixed fraction of the entire proper pivot stock
+
+The preceding adversarial cell need not be chosen from a much larger stock of eight-distinct completions at its two pivots. For every \(\varepsilon>0\) the same construction can make it a fixed positive fraction of that complete proper pivot stock, still with no CRT aliases, and with \(m\ge n^{9/40-\varepsilon}\) labels per shore.
+
+Use the full-factor construction and keep \(w\asymp K U^2\). Choose a fixed auxiliary prime \(R\) and generic residue tuple \((w_0,h_A,h_D)\) modulo \(R\); restrict to \(U=2^j\equiv1\bmod R\), \(w\equiv w_0\bmod R\), and the two Mahler parameter lists respectively to \(h\equiv h_A,h_D\bmod R\). The \(w\) squarefree sieve works in this further fixed progression (choose \(R\) outside the previous fixed primes). Choose the core scale \(N\) divisible by \(R\) and within \(R\) of \(8U^2w\), so its scores are all zero modulo \(R\). There are exactly seven available free residue types: the six Mahler types and the core. The prescribed pivots cannot reoccur in any eight-distinct completion.
+
+Here is why a generic residue tuple exists. With \(U=1\), view \(w,H,J\) as formal variables, and list all finitely many two-positive/four-negative profiles in those seven types. A profile contributes a polynomial identity
+\[
+ B(w)^3+C(w)^3+
+  A(w)^3\sum_{\nu\in\{r,p,v\}}m_{A,\nu}\nu_H^3+
+  D(w)^3\sum_{\nu\in\{r,p,v\}}m_{D,\nu}\nu_J^3=0
+\]
+only if on each family the three coefficients are \((s,-s,-s)\), because \(r_H^3=p_H^3+v_H^3-1\) and \(p_H^3,v_H^3\) are independent modulo constants. Then \(B^3+C^3=A^3+D^3\) and nonproportionality of \(A^3,D^3\) force \(s=1\) on each family. The \(\ell^1\) sum of these six nonzero coefficients is already six, so each of the six actual slots must be used once and no core slot is allowed. All other signed profiles define nonzero polynomials. Likewise the nine score types including the pivots can be made nonzero except for the core and mutually distinct, and the native factors may be required to be nonzero. Avoid the finitely many zeros over a sufficiently large fixed prime, by the elementary polynomial zero bound; coefficients cannot all reduce to zero once the prime is sufficiently large. For example the separate finite regression exhibits a palette at \(R=10007\) with \((w_0,h_A,h_D)=(11,17,31)\) and exactly one allowed unordered profile.
+
+Choose each parameter interval to be \([U^\alpha,2U^\alpha]\) with fixed \(0<\alpha<9/10\). The previous full inclusion-exclusion works equally in each fixed residue progression (the native factors can be chosen prime to \(R\)), giving \(U^{\alpha-o(1)}\) allowed elements on each side. Put precisely \(m=U^{\alpha-o(1)}\) of each into \(A\), in addition to the core and pivots. The six type classes are all distinct, so the lists are automatically jointly root-private.
+
+In any actual eight-distinct completion with these two positive pivots, the finite residue check requires the unique six-type profile. Thus its literal equality is
+\[
+ a^3\Delta_A+d^3\Delta_D=0,\qquad
+ \Delta_A=r_i^3-p_j^3-v_k^3+U^{12},\qquad
+ \Delta_D=r_{i'}^3-p_{j'}^3-v_{k'}^3+U^{12}.
+\]
+Both defects are \(O(U^{12})\). Also \(\gcd(a,d)\) divides their fixed nonzero polynomial resultant, so their two reduced cubes are both \(\gg w^6\). With \(K\) sufficiently large this forces \(\Delta_A=\Delta_D=0\). The first equality is \(p_i^3-p_j^3=v_k^3-v_i^3\), by Mahler. The whole span of the \(p_h^3\) terms is \(O(U^{12\alpha})\), while any two different \(v_h^3\) terms have separation \(\gg U^{9+2\alpha}\) by the mean value theorem. Consequently \(k=i\) and then \(j=i\); on the other shore likewise. Thus there are at most \(2!4!\,m^2\) proper pivot completions including all slot permutations, while the particular exact lag \(t\) contains the original rectangle of \(m^2\) completions. Taking \(\alpha\) close to \(9/10\) gives the asserted exponent.
+
+In particular the normalized high/high character sum of the **full proper pivot** Fourier transform differs from the exact-cell mass \(H\) by \(o(H)\): in either factor, deleting characters of order \(\le q n^{-\rho}\) changes its exact divisor indicator pointwise by \(\le\tau(q)n^{-\rho}\), and the entire proper pivot mass is \(\le48H\). Every contribution to \(H\) has precisely the same exact lag, while it contains power-many independent true residue labels on both shores. This is not a bound or example for the all-pivots aggregate, and it makes no assertion about the repeated-root diagonal in an unfiltered pivot stock.
