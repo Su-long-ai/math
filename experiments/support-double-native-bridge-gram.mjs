@@ -151,3 +151,40 @@ assert(Math.abs(actual+full*bridges.length/2)<=max*bridges.length+1e-8);
 const exactV=[...Q13].reduce((sum,[z,D])=>sum+D.length*(Q24.get(v-z)||[]).length,0);
 assert(exactV>=bridges.length);
 console.log(JSON.stringify({n:A.length,cubic:'x^3-3x',prime:P,t,s,v,n13,n24,freshOutputs:fresh.size,projection:{angle:theta,XFromBins:X,XFromOrbit:orbitX,orbitFourth,errorOrbitByColor:projectionError},oldStock:[R.length,S.length],inspected,legalFraction:good/full,retained:kept.length,bridgeTickets:bridges.length,exactVBeforeFreshGates:exactV,zPairs:[...zPairs],bins:[...residues],halfTicketError:mass-full/2,maxOldTicket:max,actualSignedBridge:actual,totalTwentyFourRootRecords:kept.length*bridges.length,scope:'finite roots and orbit identity; not asymptotic signed positivity or n^5'}));
+
+
+// Whole-horizontal congruence lemma on an alphabet with genuine raw aliases.
+const p2=17, raw=[2,3,6,8,9,11,13,18,19,20,23,25,26,28,30,37,42,59];
+const rr=new Map();
+for(const x of raw)rr.set(mod(x,p2),(rr.get(mod(x,p2))||0)+1);
+const D=[...rr.values()].reduce((n,a)=>n+a*a,0);
+assert(D>raw.length);
+const hh=new Map();
+for(const x of raw)for(const y of raw)for(const u of raw)for(const v of raw) {
+  if(new Set([x,y,u,v]).size!==4||mod(f(x)-f(y)+f(u)-f(v),p2)!==0)continue;
+  const z1=3*x,z2=-3*y,z3=3*u,z4=-3*v,H=z1+z2+z3+z4,S=H-z1;
+  const rhs=mod(S**3+z1**3-27*H,p2);
+  assert.equal(mod(3*(S-z2)*(S-z3)*(S-z4),p2),rhs);
+  add(hh,x+','+H,[z2,z3,z4,rhs]);
+}
+let generics=0,degenerates=0,maxGen=0,maxDeg=0;
+for(const [key,L] of hh) {
+  const [x,H]=key.split(',').map(Number),S=H-3*x,[,,,rhs]=L[0];
+  if(rhs) {
+    generics++; maxGen=Math.max(maxGen,L.length);
+    assert(L.length<=2*D);
+    const R=new Map(),C=new Map();
+    for(const [z2,z3] of L) {assert(mod(z2-S,p2)&&mod(z3-S,p2));add(R,mod(z2,p2),mod(z3,p2));add(C,mod(z3,p2),mod(z2,p2));}
+    for(const L of [...R.values(),...C.values()]) assert(new Set(L).size<=2);
+  } else {
+    degenerates++; maxDeg=Math.max(maxDeg,L.length);
+    assert(L.length<=3*D);
+    for(let i=0;i<3;i++) {
+      const B=L.filter(r=>mod(r[i]-S,p2)===0);
+      assert(B.length<=D);
+      for(const z of B) assert.equal(mod(z[(i+1)%3]+z[(i+2)%3],p2),0);
+    }
+  }
+}
+assert(generics&&degenerates);
+console.log(JSON.stringify({horizontalForecast:{nonpure:'x^3-3x',prime:p2,n:raw.length,actualRawResidueSquareSum:D,genericCells:generics,degenerateCells:degenerates,maxGenericLifts:maxGen,maxDegenerateLifts:maxDeg}}));
