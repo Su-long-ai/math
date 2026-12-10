@@ -121,6 +121,36 @@ for (const [d,b] of budget) {
 }
 for (const d of pooledTr.keys()) assert(d===0 || bank.some(q=>d%q===0));
 
+// Signed, shifted modular labels are not the physical signs. Compare actual
+// mixed equality counts with the score-leaf B_q^2 majorant on each modulus.
+const FP = new Map(), FN = new Map();
+for (const x of A) { add(FP,f0(x)); add(FN,-f0(x)); }
+const F13 = conv(conv(FP,FN),conv(FN,FN));
+let signedMixedModuli=0, signedMixedTrue=0;
+for (const q of bank) {
+  const good=A.filter(x=>scoreIsGood(x,q,der0));
+  const activeScores=new Set(), P1=new Map(), P2=new Map();
+  for (const x of good) for (const y of good) {
+    if (x===y) continue;
+    if (f0(x)+f0(y)-19!==0 && residue(f0(x)+f0(y)-19,q)===0) {
+      activeScores.add(residue(f0(x),q)); activeScores.add(residue(f0(y),q));
+      add(P1,f0(x)-f0(y));
+    }
+    if (f0(x)-f0(y)-5!==0 && residue(f0(x)-f0(y)-5,q)===0) {
+      activeScores.add(residue(f0(x),q)); activeScores.add(residue(f0(y),q));
+      add(P2,f0(x)+f0(y));
+    }
+  }
+  const active=good.filter(x=>activeScores.has(residue(f0(x),q)));
+  const B=new Map();
+  for(const E of collect(active,q,f0).values()) addMap(B,chord(E,f0));
+  const exact=coeffIP(conv(P1,P2),F13);
+  assert(exact<=coeffIP(conv(B,B),H4));
+  if(exact>0) signedMixedModuli++;
+  signedMixedTrue+=exact;
+}
+assert(signedMixedModuli>0);
+
 // Actual 8-distinct equality with different within-pair signs and multiple
 // doubled patterns. These are not selected from abstract modular colours.
 const universal = [0,4,7,11,1,2,9,10];
