@@ -1,0 +1,18 @@
+name: True-band fractal uncertainty support checks
+on:
+  push:
+    branches: [support/true-band-fractal-uncertainty]
+    paths:
+      - 'notes/support-fractal-uncertainty-true-band-obstruction.md'
+      - 'experiments/support_true_band_fup_obstruction.py'
+      - '.github/workflows/support-true-band-fractal-uncertainty.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_true_band_fup_obstruction.py
