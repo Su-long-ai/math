@@ -1,0 +1,18 @@
+name: Common original near-unit chord spectrum
+on:
+  push:
+    branches: [support/near-unit-true-chord-spectrum]
+    paths:
+      - 'notes/support-near-unit-true-chord-spectrum.md'
+      - 'experiments/support_near_unit_true_chord_spectrum.py'
+      - '.github/workflows/support-near-unit-true-chord-spectrum.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_near_unit_true_chord_spectrum.py
