@@ -98,6 +98,40 @@ outer: for(let mi=3;mi<=35;mi++)for(let b=mi+1;b<1.26*mi;b++){
 }
 console.log(JSON.stringify({literalPossibleNonzeroBoundaryAlias:boundary}));
 
+
+function defects4(B){
+  const S=[];
+  for(const a of B)for(const b of B)S.push([cube(a)+cube(b),a+b]);
+  const Q=[];
+  for(const a of S)for(const b of S)Q.push([a[0]-b[0],a[1]-b[1]]);
+  return Q;
+}
+function checkNonpureShortMix(){
+  const p=11,q=13,kappa=-7,m=(q**3-1)/2,n=(p**3-1)/2;
+  // Two genuine V=0 defects with equal nonzero score: U_i=-6q^3,U_j=-6p^3.
+  const X=[m-2,m-1,m,m+1,m+2,m+3],Y=[n-1,n,n+1,n+2];
+  assert(p>Math.max(...Y)-Math.min(...Y));
+  assert(p*p>4*Math.abs(kappa)*(Math.max(...X)-Math.min(...X)));
+  assert.equal(new Set([...X.map(x=>p*x),...Y.map(y=>q*y)]).size,X.length+Y.length);
+  const f=z=>cube(z)+kappa*z;
+  const F=fourth(X.map(x=>f(p*x))), G=fourth(Y.map(y=>f(q*y)));
+  const h=mixed(F,G);
+  assert(h.aliases.includes(6*p**3*q**3)&&h.aliases.includes(-6*p**3*q**3));
+  const W=new Map();
+  for(const [u,v] of defects4(X)){
+    const s=p*(p*p*u+kappa*v);
+    if(s===0)continue;
+    const label=JSON.stringify([u,v]);if(W.has(s))assert.equal(W.get(s),label);
+    W.set(s,label);
+  }
+  const r=defects4(Y).filter(([u,v])=>(q*(q*q*u+kappa*v))%p===0).length;
+  assert(r<=3*Y.length**3);
+  const mixedSums=conv(hist(X.map(x=>f(p*x))),hist(Y.map(y=>f(q*y))));
+  assert.equal(h.total,energy(conv(mixedSums,mixedSums)));
+  console.log(JSON.stringify({name:'nonpure translated private-prime cores',p,q,kappa,X,Y,congruentFourth:r,matchedNonzero:h.total-F.get(0)*G.get(0),...h}));
+}
+checkNonpureShortMix();
+
 function choose(n,k){
   if(k<0||k>n)return 0;
   let r=1;
