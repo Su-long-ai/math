@@ -1,0 +1,19 @@
+name: Original octet signed pair and fixed dilation evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/verify_original_octet_pair_menus_and_fixed_dilations.py'
+      - 'checkpoints/original-octet-pair-menus-before-spectral-selection.md'
+      - 'checkpoints/original-high-amplitude-fixed-dilations-and-physical-affine-chords.md'
+      - '.github/workflows/original-octet-pair-menus-dilations.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  signed-physical-records:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/verify_original_octet_pair_menus_and_fixed_dilations.py
