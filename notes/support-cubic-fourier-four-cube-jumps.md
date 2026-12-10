@@ -51,6 +51,26 @@ For instance the divisor cap gives \(\int|F|^4=\sum_d r(d)^2\ll L n^2\), so near
 \]
 Here the first inequality is the Gowers norm lower bound by the modulus of the mean, and the last follows from \(\|F\|_2\le \|F\|_1^{1/3}\|F\|_4^{2/3}\) and \(\|F\|_2\ge\sqrt n\). This obstruction is on the very same cubic alphabet. When \(T\ll n^{6-c}\), (1) gives a genuine signed power saving (up to \(L\)), whereas the bound with the positive singleton would have no such decay. In particular bounding the four other factors by constants cannot repair that replacement.
 
-## 4. Independent regression
+## 4. A tail estimate when the total power is below eight
 
-See `experiments/support_cubic_fourier_four_cube.js` (literal cubic raw roots). It compares two independent exact integer counts: one takes the alternating Fourier moments of the two genuine eight-slot slices, while the other enumerates affine jumps and directly convolves their physical cubic score lifts, retaining the slice parity. For two small fixtures it also compares the actual sixteen-complex-factor cube integral on a five-variable Haar grid beyond every possible nonzero Fourier constraint, with deliberately aliased grid modulus \(2\) as a negative check. Repeated cubic scores are preserved, and the zero-jump count is separately checked against the squared-coefficient ordinary eighth moment.
+For the five forms above, any two of them give an onto integer linear map \(\mathbb T^2\to\mathbb T^2\); thus their output coordinates have independent Haar marginals. The pair estimates imply
+\[
+ \int_{\mathbb T^2}\prod_i G_i(L_i)\le\prod_i\|G_i\|_{p_i}
+ \quad(G_i\ge0,\quad 1\le p_i\le\infty,\quad\textstyle\sum_i1/p_i=2).
+\]
+Indeed \((1/p_i)_i\) is a convex combination of vectors with two \(1\)'s and all other entries \(0\), and applying Hölder to the corresponding pairwise product integrands gives the inequality, with limiting interpretation for \(p_i=\infty\).
+
+Put \(h=F/\sqrt n\), take powers \(r_i\in\mathbb N\), \(m=\sum_i r_i<8\), \(r_0=1\), and other factors with magnitudes bounded by \(|h|^{r_i}\). The singleton is still signed \(h\) (or its conjugate). Choose \(1/p_i=2r_i/m\), which is at most one because there are five positive powers and \(m\le7\). For a truncation at \(B\ge1\) on any one of the other factors the tail costs
+\[
+ \int \prod_i |h(L_i)|^{r_i}\,1_{\{|h(L_j)|>B\}}
+ \ll L\, B^{-r_j(8-m)/m};
+\]
+this follows by bounding the \(p_j\)-moment of its tail by \(B^{m/2-4}\int|h|^4\) and bounding the four other marginals using that same fourth-moment cap. There is no truncation on the signed singleton. With \(\eta=(8-m)/m\) the original signed product integral is therefore bounded by
+\[
+ L\left(B^{m-1}(T/n^6)^{1/16}+B^{-\eta}\right).
+\]
+If \(T\le n^{6-c}\) with \(c>0\), balancing \(B=n^{c/[16(m-1+\eta)]}\) saves the exponent \(c\eta/[16(m-1+\eta)]\), up to \(L\). For five first powers this is \(3c/(16\cdot23)\). This estimate is against full Haar, not Haar conditioned and renormalized on an event; at total power eight it supplies no tail saving. It permits additional cutoffs separately measurable on the four other forms, but not a new cutoff on the signed singleton.
+
+## 5. Independent regression
+
+The [immutable test](https://github.com/Su-long-ai/math/blob/b7043f3e036a0a84a4476d7811824ac5af0aea52/experiments/support_cubic_fourier_four_cube.js) passed in [public GitHub Actions job 149414791415](https://github.com/Su-long-ai/math/actions/runs/48619841057/job/149414791415). It includes six literal cubic alphabets and exhibits every possible zero-jump class. Its no-fold nonpure wide-difference example gives exact counts T=21645 and dual cube count 276509; 24448 of those cubes have exactly one zero jump. It compares two independent exact integer counts: one takes the alternating Fourier moments of the two genuine eight-slot slices, while the other enumerates affine jumps and directly convolves their physical cubic score lifts, retaining the slice parity. For two small fixtures it also compares the actual sixteen-complex-factor cube integral on a five-variable Haar grid beyond every nonzero constraint in the equivalent slice equations, with deliberately aliased grid modulus \(2\) as a negative check. Repeated cubic scores are preserved, and the zero-jump count is separately checked against the squared-coefficient ordinary eighth moment.
