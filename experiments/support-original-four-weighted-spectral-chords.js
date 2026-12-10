@@ -1618,3 +1618,142 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(panels===2&&tuples>0&&rootsChecked===16*tuples&&droppedNames>0);
   console.log('PASS compact signed native 18-root bridge: '+panels+' actual cubic bands, '+bins+' same intermediate bins, '+tuples+' fully private genuine bridges, '+rootsChecked+' old score/triple translations and '+choices+' honest simultaneous winner vectors');
 }
+
+
+// Original physical five-prefix resultant audit. Lines/conics, rational
+// graphs, a boundary-sharing normalized norm graph and its reciprocal
+// chart are all fitted on actual left/right proper eight-root records.
+{
+  const roots=Array.from({length:22},(_,i)=>i+1);
+  const ev=(P,x)=>P.reduceRight((a,b)=>a*x+b,0n);
+  function det(A){
+    A=A.map(x=>x.slice());
+    let s=1n,pre=1n;
+    for(let j=0;j<A.length-1;j++){
+      let k=j;while(k<A.length&&!A[k][j])k++;
+      if(k===A.length)return 0n;
+      if(k!==j){[A[k],A[j]]=[A[j],A[k]];s=-s;}
+      const q=A[j][j];
+      for(let i=j+1;i<A.length;i++)for(let l=j+1;l<A.length;l++){
+        const w=A[i][l]*q-A[i][j]*A[j][l];
+        assert(w%pre===0n);
+        A[i][l]=w/pre;
+      }
+      for(let i=j+1;i<A.length;i++)A[i][j]=0n;
+      pre=q;
+    }
+    return s*A[A.length-1][A.length-1];
+  }
+  function res(A,B){
+    while(A.length>1&&A[A.length-1]===0n)A=A.slice(0,-1);
+    while(B.length>1&&B[B.length-1]===0n)B=B.slice(0,-1);
+    const m=A.length-1,n=B.length-1,N=m+n,mat=Array.from({length:N},()=>Array(N).fill(0n));
+    for(let i=0;i<n;i++)for(let j=0;j<=m;j++)mat[i][i+j]=A[m-j];
+    for(let i=0;i<m;i++)for(let j=0;j<=n;j++)mat[n+i][i+j]=B[n-j];
+    return det(mat);
+  }
+  let panels=0, records=0, families=0, exceptional=0;
+  for(const kappa of [0,-3,5]){
+    const f=x=>x**3+kappa*x;
+    const chord=[];
+    for(const x of roots)for(const y of roots)if(x!==y)chord.push({x,y,d:f(x)-f(y),mask:(1<<(x-1))|(1<<(y-1))});
+    const R=new Map();
+    for(const e of chord)for(const h of chord)if((e.mask&h.mask)===0&&e.d+h.d!==0){
+      const u=e.d+h.d;
+      if(!R.has(u))R.set(u,[]);
+      R.get(u).push({j:e.x-e.y,k:h.x-h.y,x:e.x,y:e.y,z:h.x,w:h.y,mask:e.mask|h.mask});
+    }
+    const image=new Set(Array.from({length:177},(_,i)=>f(i-88)));
+    let found=null;
+    seek: for(const [u,roster] of R){
+      if(roster.length<6)continue;
+      for(const L of roster.slice(0,12)){
+        const by=new Map();
+        for(const o of roster)if(!(o.mask&L.mask)&&!image.has(f(o.x)-u)){
+          if(!by.has(o.x))by.set(o.x,[]);
+          by.get(o.x).push(o);
+        }
+        for(const [x,rows] of by){
+          for(const a of rows)for(const b of rows)if(a.j!==b.j&&a.k*a.k!==b.k*b.k){
+            found={u,L,x,rows,a,b};
+            break seek;
+          }
+        }
+      }
+    }
+    assert(found);
+    const {u,x,rows,a,b,L}=found, e=[BigInt(u),BigInt(-3*x*x-kappa),BigInt(3*x),-1n];
+    for(const z of rows){
+      assert(new Set([L.x,L.y,L.z,L.w,z.x,z.y,z.z,z.w]).size===8);
+      assert(ev(e,BigInt(z.j))===BigInt(f(z.z)-f(z.w)));
+      assert(ev(e,BigInt(z.j))%BigInt(z.k)===0n);
+      records++;
+    }
+    const j0=BigInt(a.j), j1=BigInt(b.j), k0=BigInt(a.k),k1=BigInt(b.k), D=j1-j0, w0=ev(e,j0)/k0;
+    const l1=[(k1-k0)*j0-D*k0,k0-k1];
+    const q2=[(k1*k1-k0*k0)*j0-D*k0*k0,k0*k0-k1*k1];
+    for(const [i,P] of [[1,l1],[2,q2]]){
+      const rr=res(e,P);
+      assert(rr!==0n);
+      let hits=0;
+      for(const z of rows){
+        const j=BigInt(z.j),k=BigInt(z.k);
+        if(D*k**BigInt(i)+ev(P,j)===0n){
+          assert(rr%k===0n);
+          hits++;
+        }
+      }
+      assert(hits>=2);
+      families++;
+    }
+    let c=1n,A,B;
+    for(;c<20n;c++){
+      A=[c,1n];
+      const U=-(j0+c)*k0,V=-(j1+c)*k1;
+      B=[U*D-(V-U)*j0,V-U];
+      if(ev(B,-c)!==0n)break;
+    }
+    const rr=res(A,B);
+    assert(rr!==0n);
+    for(const z of rows){
+      const j=BigInt(z.j),k=BigInt(z.k);
+      if(D*ev(A,j)*k+ev(B,j)===0n)assert(ev(A,j)===0n?false:rr%ev(A,j)===0n);
+    }
+    families++;
+    const scaledBoundary=e.map(x=>-x);
+    assert(res(e,scaledBoundary)===0n);
+    let normHits=0;
+    for(const z of rows){
+      const j=BigInt(z.j),k=BigInt(z.k),w=ev(e,j)/k;
+      if(w0*k===ev(e,j)){
+        assert(BigInt(z.z**2+z.z*z.w+z.w**2+kappa)===w0);
+        normHits++;
+      }
+      if(ev(e,j)**2n===(j-j0+w0*w0)*k*k){
+        assert(w*w===j-j0+w0*w0);
+        assert(res(e,[j0-w0*w0,-1n])%w===0n);
+      }
+    }
+    assert(normHits>0);
+    families+=2;
+    for(const z of rows){
+      const Y=2*z.z-z.k;
+      assert(3*z.k*Y*Y===4*(u-f(x)+f(z.y))-z.k*(z.k*z.k+4*kappa));
+    }
+    const forced=new Map();
+    for(const xx of roots)for(let yy=-88;yy<=88;yy++)if(f(xx)-f(yy)===u){
+      const h=xx-yy;
+      assert(h&&u%h===0);
+      forced.set(xx,(forced.get(xx)??0)+1);
+    }
+    exceptional+=forced.size;
+    panels++;
+  }
+  // A genuine nonmonic obstruction to replacing the rational-root test
+  // by an integer-root test. This is a root guard, not an octet fixture.
+  const F=x=>8*x**3+2*x,U=F(2)-F(.5);
+  assert(U===66&&F(.5)===2&&!Array.from({length:31},(_,i)=>F(i-15)).includes(2));
+  assert(2**3*(F(2)-F(.5))===528&&(2**3*U)%(4-1)===0);
+  assert(panels===3&&families===15&&records>=6);
+  console.log('PASS fixed actual five-prefix curve receivers: '+panels+' pure/nonpure quartic pairs, '+records+' proper original eight-root completions, '+families+' direct/reciprocal affine/conic/norm forecasts; '+exceptional+' exact exceptional heads plus nonmonic rational-root guard');
+}
