@@ -1,0 +1,18 @@
+name: True cubic positive-dyad and integer-walk checks
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - .github/workflows/literal-true-cubic-positive-dyad-walk.yml
+      - experiments/check_true_cubic_positive_dyad_walk.js
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node experiments/check_true_cubic_positive_dyad_walk.js
