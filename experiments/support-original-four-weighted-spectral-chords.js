@@ -3820,3 +3820,74 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(A2checks>100&&A3checks>10&&adjacent>0&&disjoint>0);
   console.log('PASS actual six-CRT high-filter diagonal: '+cells+' true full-stripped cells, '+allSuper+' with six superlinear factors, '+overheight+' exact-score CRT singletons, '+maxStock+' max true residual scores, '+off+' physical off-score factors, '+gram+' Schur entries, '+direct+' independent modular DFTs, '+shiftChecks+' shifted forms; '+A2checks+' binary correlation and '+A3checks+' AP identities ('+adjacent+' adjacent and '+disjoint+' disjoint anchor-weighted counts)');
 }
+
+
+// Exhaust all original raw role overlaps in translated 12-slot comparisons.
+{
+  const addN=(m,k,n=1)=>m.set(k,(m.get(k)||0)+n);
+  const push=(m,k,v)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(v);};
+  let adjAll=0,adjDup=0,apAll=0,apDup=0,proper=0,sourceAlias=0,awayShare=0;
+  for(const [kap,n] of [[0,12],[1,11],[-7,11],[0,18]]){
+    const A=Array.from({length:n},(_,i)=>i+1), F=x=>x**3+kap*x,Y=new Map(),rr=new Map();
+    for(const a of A)for(const b of A){const s=F(a)+F(b);if(!s)continue;push(Y,s,[a,b]);addN(rr,F(a)-F(b));}
+    const C2=new Map(),H=new Map(),hs=[...Y.keys()],C3=new Map();
+    for(const s of hs)for(const t of hs){
+      addN(C2,t-s,Y.get(s).length*Y.get(t).length);
+      if(!H.has(s+t))H.set(s+t,new Map());
+      addN(H.get(s+t),s,Y.get(s).length*Y.get(t).length);
+      if(t!==s&&Y.has(2*s-t)) addN(C3,t-s,Y.get(s).length*Y.get(t).length*Y.get(2*s-t).length);
+    }
+    const T6=[...rr].reduce((z,[d,k])=>z+k*(C2.get(d)||0),0), br=Math.max(...[...Y.values()].map(v=>v.length));
+    const T6d=[...C2].reduce((z,[d,k])=>z+k*(rr.get(2*d)||0),0);
+    const full3=new Map();
+    for(const s of hs)for(const t of hs){
+      const d=t-s,a=Y.get(2*s-t);
+      if(d&&a)for(const u of a)for(const v of Y.get(s))for(const w of Y.get(t))push(full3,d,[...u,...v,...w]);
+    }
+    let apD=0;
+    for(const [d,rows] of full3){
+      assert.equal(rows.length,C3.get(d));
+      const partner=full3.get(-d);
+      assert(partner);
+      let local=0,cp=0;
+      for(const l of rows)for(const r of partner){
+        local++;
+        if(new Set([...l,...r]).size<12){
+          if(new Set(l).size===6&&new Set(r).size===6)cp++;
+          apD++;
+        }else proper++;
+      }
+      awayShare+=cp;apAll+=local;
+      assert.equal(local,C3.get(d)*C3.get(-d));
+    }
+    assert(apD<=1000*n*(br**4)*Math.max(T6,T6d));apDup+=apD;
+    // Direct integer scan of the two true transitions plus all actual anchors.
+    if(n<=12){
+      let adD=0,ad=0,fit=0;
+      const C4=new Map();
+      for(const a of A)for(const b of A)for(const c of A)for(const d of A){
+        const h=F(a)+F(b)+F(c)+F(d),j=F(a)-F(b);
+        if(!j)continue;
+        if(!C4.has(j))C4.set(j,new Map());
+        push(C4.get(j),h,[a,b,c,d]);
+      }
+      for(const [d,byH] of C4){
+        for(const [h,anc] of byH){
+          if(!H.has(h))continue;
+          for(const [s,w] of H.get(h)){
+            if(Y.has(s+d)&&Y.has(h-s-d))fit+=anc.length*w*Y.get(s+d).length*Y.get(h-s-d).length;
+            if(!Y.has(s+d)||!Y.has(h-s-d))continue;
+            for(const a of anc)for(const x of Y.get(s))for(const y of Y.get(h-s))for(const u of Y.get(s+d))for(const v of Y.get(h-s-d)){
+              ad++;
+              if(new Set([...a,...x,...y,...u,...v]).size<12)adD++;
+              if(new Set(a).size===4&&new Set([...x,...y,...u,...v]).size===8&&new Set([...a,...x,...y,...u,...v]).size<12)sourceAlias++;
+            }
+          }
+        }
+      }
+      assert.equal(ad,fit);assert(adD<=1000*n*(br**4)*T6);adjDup+=adD;adjAll+=ad;
+    }
+  }
+  assert(adjAll>1000&&adjDup>100&&apAll>1000&&apDup>100&&sourceAlias>0&&awayShare>0);
+  console.log('PASS genuine twelve-slot shifted overlap: '+adjAll+' adjacent actual anchor records ('+adjDup+' raw overlaps; '+sourceAlias+' source/target-only), '+apAll+' proper-step disjoint-AP records ('+apDup+' raw overlaps; '+awayShare+' cross-progression-only; '+proper+' fully private)');
+}
