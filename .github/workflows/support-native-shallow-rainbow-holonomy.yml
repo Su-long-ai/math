@@ -19,6 +19,7 @@ on:
       - 'notes/support-original-three-five-native-and-power-receivers.md'
       - 'notes/support-fixed-lag-shore-literal-live-upper.md'
       - 'experiments/check_raw_projected_chord_hua.js'
+      - 'notes/support-original-raw-projected-chord-restricted-hua.md'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
   contents: read
