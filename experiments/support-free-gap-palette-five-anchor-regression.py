@@ -183,6 +183,9 @@ def polycase(coeff,m,pairs):
     actual={(j,s):pairs[j][s] for j,s in slots}
     assert primary(coeff,P,actual,i)[0]==0
     assert secondary(P,actual,i,1,h[1])!=0 and secondary(P,actual,i,1,h[1])%m==0
+    for i,j in ((0,1),(1,0),(2,0),(3,1)):
+        C={k:pairs[k[0]][k[1]] for k in pattern_slots(i,(1,1,1))}
+        assert secondary(P,C,i,j,h[j])!=0
     # The same true record is unmarked-forecastable under a different family at all p.
     all_pred=[(u, j+1,1) for j,u in enumerate(h)]
     for i,bits in PATTERNS:
