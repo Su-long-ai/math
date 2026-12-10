@@ -8,6 +8,7 @@ on:
       - experiments/support_three_prime_nontelescoping_fresh_path.js
       - experiments/support_long_rainbow_native_fresh_path.js
       - experiments/support_native_microlocal_arc_veto.js
+      - experiments/support_compact_raw_parallelogram_sieve.js
   workflow_dispatch:
 
 permissions:
@@ -25,3 +26,5 @@ jobs:
         run: node experiments/support_long_rainbow_native_fresh_path.js
       - name: Mode-dependent angular determinant veto
         run: node experiments/support_native_microlocal_arc_veto.js
+      - name: Compact score raw quadruple divisor decoder
+        run: node experiments/support_compact_raw_parallelogram_sieve.js
