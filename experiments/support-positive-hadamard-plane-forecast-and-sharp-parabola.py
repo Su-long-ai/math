@@ -99,8 +99,37 @@ def parabola(N,K):
                          square_root_M_ratio=round(len(rows)/(max(roots)**0.5),7),
                          actual_level=35*N**6+5*K*N*N),flush=True)
 
+
+def four_active_parabola(N,K):
+    S,H=30*N*N,8190*N**6+30*K*N*N
+    rows=[]
+    for t in range((190*N+99)//100,192*N//100+1):
+        dy,w=t*t-17*N*N,N*t
+        z=(16*N*N+dy+w,16*N*N+dy-w,-N*N-dy+4*w,-N*N-dy-4*w)
+        assert min(z)>0 and len(set(z))==4
+        assert sum(z)==S and sum(cf(x,K) for x in z)==H
+        for du,dw in [(0,0),(1,-3),(-2,5)]:
+            U,W=dy+du,w+dw
+            zz=(16*N*N+U+W,16*N*N+U-W,-N*N-U+4*W,-N*N-U-4*W)
+            assert sum(cf(x,K) for x in zz)-H==6*U*(-15*W**2+15*N*N*U+255*N**4)
+        twoU=32*N*N
+        assert twoU**2-(z[2]+z[3])*twoU-(z[2]-z[3])**2==0
+        twoV=S-twoU
+        assert (twoU**3+twoV**3)+4*K*S==4*H
+        required_diff_sq=(4*H-S**3-4*K*S)//(3*S)
+        assert required_diff_sq==64*N**4
+        assert all((x-y)**2!=required_diff_sq for x,y in combinations(z,2))
+        rows.append(z)
+    roots={x for row in rows for x in row}
+    assert len(roots)==4*len(rows)
+    print('FOUR ACTIVE CONSTANT TOTAL',dict(N=N,kappa=K,n=len(roots),M=max(roots),real_rows=len(rows),S=S,H=H,
+          monic_recovery=len(rows),not_in_two_active_union=len(rows)),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
     parabola(5000,-7)
     parabola(25000,13)
+    four_active_parabola(500,0)
+    four_active_parabola(5000,-7)
+    four_active_parabola(25000,13)
