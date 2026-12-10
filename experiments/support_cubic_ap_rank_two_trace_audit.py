@@ -6,7 +6,7 @@ inequalities and random-padding existence claim are proved in the notes.
 """
 from collections import Counter, defaultdict
 from itertools import product
-from math import gcd
+from math import comb, gcd
 from random import Random
 
 
@@ -148,7 +148,24 @@ def trace():
     assert strict > 0
 
 
+def effective_rank_counterexample():
+    plus = lambda x, y: x+y
+    for d in [2, 3, 4]:
+        labels = [sum(sign*8**i for i, sign in enumerate(eps))
+                  for eps in product((-1, 1), repeat=d)]
+        assert len(set(labels)) == 2**d
+        assert gcd(*labels) == 1
+        current = Counter({0: 1})
+        first = Counter(labels)
+        for k in range(1, 8):
+            current = conv(current, first, plus)
+            assert len(current) == (k+1)**d
+            assert sum(value*value for value in current.values()) == comb(2*k, k)**d
+    print("effective-rank barrier: exact carry-free energies through seven steps")
+
+
 if __name__ == "__main__":
+    effective_rank_counterexample()
     sparse_mixed_difference()
     crt_and_rank_two()
     trace()
