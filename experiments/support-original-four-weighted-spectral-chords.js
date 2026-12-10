@@ -1049,3 +1049,113 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   console.log('PASS adaptive native variance on true cubic octets: p='+p+', C='+C+', '+n+' actual cores, occupancy g='+g0+'..'+gmax+', '+nonzeroDeep+' off-diagonal deep entries, '+expensiveRemoved+' removed by exact p^(e+2), '+high.length+'/'+q+' winning-mode conditional PSD and '+rawDeg.size+' actual root leverage panels');
 }
+
+
+// Physical Fejér prime-depth cutoff on an actual scalar band, and the exact
+// mixed full-interval Weyl identity. No asymptotic saving is inferred from
+// this grid; the unitary projector and all coefficient counts are exact.
+{
+  const root=[2,3,4,6,7,9,10],V=4.4,V4=V**4;
+  const close=(x,y)=>assert(Math.abs(x-y)<=2e-8*Math.max(1,Math.abs(x),Math.abs(y)));
+  let npanels=0,nonzeroLags=0;
+  for(const kappa of [0,-3]){
+    const f=x=>x**3+kappa*x,span=f(root[root.length-1])-f(root[0]);
+    const chord=new Map();
+    for(const x of root)for(const y of root)if(x!==y){
+      const d=f(x)-f(y);
+      chord.set(d,(chord.get(d)??0)+1);
+    }
+    const aa=new Map();
+    for(const [d,a] of chord)for(const [r,b] of chord)aa.set(d-r,(aa.get(d-r)??0)+a*b);
+    for(const [p,b] of [[5,2],[7,2],[5,3],[7,3]]){
+      const q=p**b,Q=q*Math.ceil((12*span+1)/q);
+      const Omega=[],on=new Uint8Array(Q),G=new Float64Array(Q);
+      for(let j=0;j<Q;j++){
+        const x=Math.min(j,Q-j);let g=0;
+        for(const [d,u] of chord)g+=u*Math.cos(2*Math.PI*mod(d*x,Q)/Q);
+        G[j]=g;
+        if(g+root.length>=V*V&&g+root.length<4*V*V){Omega.push(j);on[j]=1;assert(g>=V*V/2);}
+      }
+      assert(Omega.length>0&&Omega.length<Q);
+      const mu=Omega.length/Q;
+      for(const Z of [146,348,672]){
+        const terms=[];
+        for(let t=0;t<2*Z;t+=q){
+          const C=Omega.reduce((s,j)=>s+Math.cos(2*Math.PI*mod(t*j,Q)/Q),0)/Omega.length;
+          const w=1-t/(2*Z),mult=t?2:1;
+          terms.push({t,C,w,mult,a:aa.get(t)??0});
+        }
+        const cutoff=mu*terms.reduce((s,d)=>s+(d.t<=Z?d.mult*d.C*d.C:0),0);
+        const smooth=mu*terms.reduce((s,d)=>s+d.mult*d.w*d.C*d.C,0);
+        assert(cutoff<=2*smooth+1e-9);
+        const projected0=terms.reduce((s,d)=>s+d.mult*d.w*d.a,0);
+        assert(smooth<=4*projected0/V4+1e-9);
+        let integral=0,dominant=0;
+        for(const j of Omega){
+          let indicatorConv=0, G2Conv=0;
+          for(const d of terms){
+            const x=Math.cos(2*Math.PI*mod(d.t*j,Q)/Q);
+            indicatorConv+=mu*d.mult*d.C*d.w*x;
+            G2Conv+=d.mult*d.a*d.w*x;
+          }
+          assert(indicatorConv>=-1e-8);
+          assert(indicatorConv<=4*G2Conv/V4+1e-8);
+          assert(G2Conv<=projected0+1e-8);
+          integral+=indicatorConv;dominant+=G2Conv;
+        }
+        close(integral/Omega.length,smooth);
+        assert(cutoff<=8*(dominant/Omega.length)/V4+1e-8);
+        nonzeroLags+=terms.filter(s=>s.t&&s.a).length;
+        npanels++;
+      }
+      // Without cutoff, project directly by actual arc translations.
+      let intersect=0;
+      for(const j of Omega)for(let h=0;h<q;h++)intersect+=on[(j+h*(Q/q))%Q];
+      const sc=intersect/(Omega.length*q);
+      const atZero=(aa.get(0)??0)+2*[...aa].filter(([t])=>t>0&&t%q===0).reduce((s,[,a])=>s+a,0);
+      assert(sc<=4*atZero/V4+1e-8);
+    }
+    const Q=16384,P=5,Ak=4;
+    for(const b of [2,3]){
+      const expected=Array.from({length:Ak},(_,i)=>i+1).reduce((s,k)=>
+        s+Array.from({length:P+1},(_,i)=>P+i).reduce((u,h)=>u+(aa.get(k*h**b)??0),0),0);
+      const actualPrimes=[5,7].reduce((s,p)=>s+Array.from({length:Ak},(_,i)=>i+1).reduce((u,k)=>u+(aa.get(k*p**b)??0),0),0);
+      assert(expected>=actualPrimes&&expected>0);
+      let mixed=0;
+      for(let j=0;j<Q;j++){
+        let x=0,S=0;
+        for(const [d,z] of chord)x+=z*Math.cos(2*Math.PI*mod(d*j,Q)/Q);
+        for(let k=1;k<=Ak;k++)for(let h=P;h<=2*P;h++)S+=Math.cos(2*Math.PI*mod(k*h**b*j,Q)/Q);
+        mixed+=x*x*S;
+      }
+      close(mixed/Q,expected);
+    }
+  }
+  assert(npanels===24&&nonzeroLags>10);
+  const P=128,theta0=.75,H=P**theta0,e=a=>[Math.cos(2*Math.PI*a),Math.sin(2*Math.PI*a)];
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],scale=(a,t)=>[a[0]*t,a[1]*t];
+  let completed=0,far=0;
+  for(const b of [2,3])for(const q of [3,7,8,13,29,37])for(const dir of [-1,0,1]){
+    assert(q<=H);
+    const beta=.9*dir*H/(q*P**b),alpha=1/q+beta;
+    let direct=[0,0],formula=[0,0];
+    for(let h=P;h<=2*P;h++)direct=add(direct,e(alpha*h**b));
+    for(let m=0;m<q;m++){
+      const j=m<=Math.floor(q/2)?m:m-q;
+      let gauss=[0,0],phase=[0,0];
+      for(let x=0;x<q;x++)gauss=add(gauss,e((x**b+j*x)/q));
+      for(let h=P;h<=2*P;h++)phase=add(phase,e(beta*h**b-j*h/q));
+      formula=add(formula,scale(mul(gauss,phase),1/q));
+      if(Math.abs(j)>2*b*2**(b-1)*H/P+2){
+        far++;
+        for(const x of [P,2*P]){
+          const deriv=b*beta*x**(b-1)-j/q;
+          assert(Math.abs(deriv-Math.round(deriv))>=Math.abs(j)/(3*q));
+        }
+      }
+    }
+    close(direct[0],formula[0]);close(direct[1],formula[1]);completed++;
+  }
+  assert(far>0);
+  console.log('PASS physical local prime-depth bounds: '+npanels+' pure/nonpure sampled original-band Fejér panels, '+nonzeroLags+' nonzero actual lag terms, exact mixed quadratic/cubic Weyl counts and '+completed+' rational-plus-twist completions');
+}
