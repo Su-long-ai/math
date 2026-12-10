@@ -62,6 +62,14 @@ If the weighted outer eighth estimate is known, it is inherited up to \(6C_1C_2\
 
 Positive and negative representatives can be split (use the odd reflection for the negative class) and the actual \(L^8\) norms added. A single positive derivative-zero residue of a nonpure cubic can also be set aside and its true leaf norm added if known independently. A zero slope \(3r^2+\kappa=0\) on an entire remaining triple kills the first equation; formula (1) is not claimed across that case for free. In particular the pure residue class \(r=0\) can be an arbitrarily hard scaled cubic alphabet.
 
+
+**The actual conditional carries can replace a uniform window bound.** Fix a compatible ordered residue octet and one of the eight projections \(J\). For a genuine five-prefix \(\mathbf y_J\), let \(D_J(\mathbf y_J)\) be the number of different carry pairs from its actual completions in that outer tuple (zero if none). Give each of the five physical slots the independent probability proportional to \(|w_{r,y}|^{8/5}\) on its genuine leaf. The same proof bounds the contribution of this outer tuple by
+\[
+                       6\left(\prod_i v_{r_i}\right)
+                        \left(\prod_{J}\mathbb E_{\mathbf y_J}D_J\right)^{1/8};
+\]
+zero-mass leaves have zero contribution. Indeed the inequality before each projection's Hölder factor is an exact sum over these prefix weights with fibre bound \(6D_J(\mathbf y_J)\). This can be summed against the genuine outer weighted eighth relation mass. In particular, if that outer mass is already cheap but the original moment has excess, the excess requires a large **weighted actual** geometric carry mean somewhere, not merely a large worst-case geometric window. This gives a physical low-coordinate diagnostic even when there is no one small uniform interval containing every completion; it does not prove the existence of a good radix.
+
 ## 3. True disjoint windows and scalar collisions without a whole-alphabet raw-doubling bound
 
 For a concrete polynomial-height family, set \(R=[k,2k-1]\), \(k\) a multiple of \(14\), large for fixed \(\kappa\). On the \(h\)-th block of fourteen consecutive residues, give position \(j\in[0,13]\) its own genuine interval \(Y_r=t_{h,j}+[1,s]\), where
