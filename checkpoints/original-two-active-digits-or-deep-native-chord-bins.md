@@ -1,0 +1,48 @@
+# All power excesses: a two-active-digit signed circuit or many deeply congruent true chords
+
+**The unrestricted eighth moment remains open.** This is a power-scale necessary alternative at every fixed \(T=T_8\ge n^{5+\delta}\), including \(0<\delta\le 1/3\). It concerns the original physical positive chord dyad on the dominant band. The alternative addresses the poor single-prime degree in the [long circuit theorem](original-long-first-active-native-circulations.md); it does not posit that optimizing Fourier modes are independent uniformly distributed characters, or that the deeper branch is impossible.
+
+Keep the usual \(m\le n^2,\tau,\mu,Q\asymp_L T\), \(L=n^{o(1)}\). Let \(P\) be a sufficiently small fixed power below \(T/m^2\), still a fixed power above \(n\). We may impose \(K_0=m^4/(PT)\ge 1/L\) whenever the light branch below is being considered (its nonempty spectrum will force this); to avoid rounding degeneracies replace \(K_0\) by \(\max(1,m^4/(PT))\). Take \(h=n^{-\eta}m/K_0\) with sufficiently small fixed \(\eta>0\), and truncate at \(m\) if necessary. In the worst \(m=n^2\), \(h\) is as close in exponent to \(n^{2\delta}\) as desired. More generally \(m/K_0\gg n^c\): for the untruncated term this follows from \(PT/m^3\asymp (T^2/m^5)n^{-o_\delta(1)}\) and \(T^2/m^5\ge n^{2\delta}\); the small deliberate loss in the choice of \(P\) is fixed, not a universal subpower.
+
+On the fixed original dyad, first carry out the usual typical-\(p\) raw-score palette cleanup (injectivity of raw scores mod \(p\)) and the preliminary light-bin trimming **modulo \(p\)** before the signed Jensen lower. These lose \(o(m)\) true occurrences for a \(1-o(1)\) fraction of the primes as in the [chord theorem](original-first-active-chord-circuits-with-private-quartet-completions.md); denote the surviving per-prime dyad by \(D_p\). Its maximum row degree within a score residue is \(d\le L(1+m/P)\). All counts below refer to genuine chord occurrences, not to freely selected integers.
+
+**(D) Deep squares of the quotient.** For \(\gg P/L\) original primes a positive absolute fraction of the \(m\) true chords is in score bins mod \(p^3\) containing at least \(h\) occurrences *at that prime*. In particular these primes carry in total
+\[
+       \gg Pmh/L
+\]
+marked, nonzero differences \(U-V\equiv0\bmod p^3\), counted with their genuine two-chord multiplicities, on four distinct actual roots, each chord still carrying its original positive \(c_U,c_V\asymp\tau\). A fixed exact score has at most \(L\) true lifts; and for a fixed chord, each common-root/endpoint orientation and target score residue mod \(p\) leaves \(O(1)\) other choices by raw palette injectivity. These exceptions are negligible relative to \(h\). No conclusion that \(c_{U-V}\) is large or positive is built into this deep branch.
+
+**(S) Shallow genuine signed circuit.** Otherwise for a positive fraction of typical primes one may discard all the above \(p^3\)-heavy bins and still retain at least a fixed positive fraction of the original true chord dyad. Apply the signed first Gram and its shell extraction to this genuine pre-Jensen restriction: it permits such constant retention since \(\sum_d w_dc_d\gg m\tau^2\), with the same zero and static prime-averaged upper bounds. It gives \(P/L\) primes with original five-signed mass \(\gg T/(PL)\) after dividing by \(\tau^4s\), with common \(r\asymp_L Tz/m^2,\ z=s/\tau^2\ge1/L,\ K\le LK_0/z^2\) distinct exact lag names per prime, and sum of absolute weights \(\le LT/P\). The trim is invariant under reversal (use symmetric absolute-score criteria, or simultaneously discard each bad bin and its reflected bin on a symmetric dyad). The same original \(\Omega\), raw endpoints, and original Fourier readings are kept. Each surviving bin modulo \(p^{e+2}\) has at most \(h\) occurrences for every subsequent \(e=v_p(t)\ge1\), because it is contained in an already light bin mod \(p^3\).
+
+Then for one sufficiently large fixed even length \(\ell\) there is a positive real signed circulation of genuine proper physical octets on \(\ell\) distinct native primes, with a **common choice of at most two active digits**, that is, testing \(a_pt/p^e\) modulo \(p^b\), \(b=1\) or \(2\), \(a_p\) a unit. The \(\ell\) absolute core chord scores and the \(\ell\) absolute integer edge lags are each pairwise distinct. Every edge receives a separate true quartet of ticket roots; all \(4\ell\) ticket roots are distinct and avoid every core root. Its positive signed sum is on the same sign- and phase-blind calibrated selection of ticket completions as in the long chord theorem. Exact \(C\) may vary from edge to edge, and different core chords may still share endpoints. This is not the earlier full signed one-common-\(C\) statistic.
+
+### Conditioning on a proven density of winning modes, then averaging matrices
+
+Use the chord kernel of the long theorem, with all proper ticket choices and the same normalization \(\tau^4 s r\). Write \(W_p\) for its real Hermitian matrix before testing a native phase. Across all primes, \(\sum_p|W_p(u,v)|\le L\) entrywise: nonzero \(t=U_u-U_v\) has only a bounded number of bank primes and comparable true ticket multiplicity. Each \(\|W_p\|_{op}\le Ld\). Let \(w_p=\mathbf1^*W_p\mathbf1\gg T/(PLr)>0\), with total variation at most \(Lw_p\). For \(a\in\mathbb Z/p^2\), let \(J_p(a)_{uv}=W_p(u,v)e(a(U_u-U_v)/p^{e+2})\). This is well-defined mod \(p^2\) on genuine nonzero entries because \(p^e\mid U_u-U_v\); it is Hermitian. Its row-sum response \(F_p(a)\) is real. The support of the signed marginal for \(t/p^e\bmod p^2\) has at most \(K\) residues, so Parseval and Cauchy give
+\[
+   p^{-2}\sum_{a\ne 0}|F_p(a)|^2\ \ge\ w_p^2(1/K-1/p^2).
+\]
+Here \(p^2\gg K\) by a power: at \(P\) close to \(T/m^2\), \(P^2/K_0\) is close to \(T^4/m^{10}\ge n^{4\delta}\) in exponent. By a dyadic split into magnitude, sign and whether \(p\mid a\), for \(P/L\) bank primes there is one common relative size \(v\) and sign with a corresponding set \(E_p\) of modes of measure \(\gamma_p=|E_p|/p^2\gg1/(LK v^2)\) and response of that sign of magnitude \(\ge vw_p\). We have \(v\gg1/(L\sqrt K)\); ranges up to \(L\), and all cutoffs can be fixed before measuring priors. After division by \(p\) if necessary, these modes have a common one- or two-digit active depth.
+
+For each prime choose \(a_p\) independently uniformly **from \(E_p\)**, not from the full unit group. Every choice already has
+\[
+      \|J\|_{S^\ell}\ge |\mathbf1^*J\mathbf1|/m\gg
+      B:=m v/(Lz),\qquad J=\sum_p J_p(a_p).
+\]
+There is an exact positive-semidefinite upper
+\[
+   {\mathbb E}_{E_p}J_p(a)^2\ \preceq\
+      \gamma_p^{-1}{\mathbb E}_{\mathbb Z/p^2}J_p(a)^2
+     =\gamma_p^{-1}\big[{\bf1}_{p^{e+2}\mid U_u-U_w}
+                                 (W_p^2)_{uw}\big]_{u,w}.
+\]
+The identity uses an actual two-step path, so both component differences are \(p^e\)-divisible, and their sum telescopes. The inequality uses positivity of each matrix square, not an entrywise comparison of signed conditional characteristic functions. To bound the sum of these averaged squares in operator norm, use absolute row sums of the displayed blocks *before* scalar conditioning: for a fixed \(u\), original neighbor \(v'\) and mark \(p\) on the first edge, at most \(h\) final chord occurrences \(w\) have \(U_w\equiv U_u\bmod p^{e+2}\). Each nonzero pair has at most \(L\) prime names and all entries have absolute value at most \(L\). Thus the sum of block row sums is at most \(Lmh\), and semidefinite domination gives
+\[
+            \left\|\sum_p{\mathbb E}_{E_p}J_p(a_p)^2\right\|_{op}
+                   \le L K v^2 m h=o(B^2)
+\]
+by a fixed power, using \(Kz^2\le LK_0,\ K_0h/m\le n^{-\eta}\). This is why a better-than-RMS response is allowed to be scarcer: its squared size exactly pays the conditional density in the variance. Maximal single-prime norm \(Ld=o(B)\) also has power slack: \(B\gg m/(L\sqrt{K_0})\), and close to \(P=T/m^2\) this is at least of order \(T/m^2\) up to the explicit small power; in particular \(d/B\) is bounded by a small power times \(m^5/T^2+ m^0/P\), power-small for the stated parameters. If \(K_0\) was truncated to 1 use \(m\gg d\) directly.
+
+Independently assign every bank prime an edge role, uniform on the \(\ell\) slots. For each \(j\), the centred matrices \(({\bf1}_{p:j}-1/\ell)J_p(a_p)\) are independent across \(p\) and mean zero under this *joint* randomization. Matrix Bernstein with the preceding variance and norm bounds gives exponentially small failure of \(\|J_j-J/\ell\|_{op}\le n^{-c}B\); sufficiently large fixed \(\ell\) allows conversion to \(S^\ell\). By averaging fix the actual numerators so conditional role failure remains exponentially small. Score-group and absolute-integer-lag roles now cost \(n^{o(1)}\sqrt m=o(B)\) with power margin since \(m/K_0\gg n^c\). Apply the [long-cycle projection and ticket balance proof](original-long-first-active-native-circulations.md) without using the old coarse \(md\) variance bound. The rounding error for private completions is negligible as \(r B/m\gg T^2/(Lm^5)\) up to the original small power in \(P\), a positive power. This proves (S).
+
+The alternative is exhaustive, not exclusive: either a positive fraction of typical primes loses a positive fraction of their dyad to \(p^3\)-heavy bins, or a positive fraction retain enough for the signed proof. The deep comparison has pre-Jensen physical weights on its two chords, not the full signed fifth measurement. A single optimized phase is not treated as an unbiased measurement, and this argument makes no assertion about \(n^5\) without pricing one or both remaining branches.
