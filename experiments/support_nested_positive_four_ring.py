@@ -114,7 +114,7 @@ def full_native_fixture():
     c = lambda z: sinc(2*pi*width*z)
     # On the genuine ordinary interval [-width,width] every raw phase
     # has absolute argument <= pi/4. No sampled/modular majorant is used.
-    assert 2*pi*width*M**3 <= pi/4
+    assert isclose(2*pi*width*M**3, pi/4, rel_tol=1e-15)
     chords = raw_chords(roots)
     assert all(.5 < c(d) <= 1 for d in chords)
     D = chords  # this fixture happens to allow D'=D, as all link signs are positive.
