@@ -134,8 +134,45 @@ def root_ball_tests():
                 count+=1
     return count
 
+
+def ordp(z,p):
+    assert z
+    e=0
+    while z%p==0:
+        e+=1
+        z//=p
+    return e
+
+def exponent_good(p,e,k,C):
+    D = -4*k**3-27*C*C
+    if D%p:
+        return e
+    if k:
+        return max(0,(e-ordp(k,p)-ordp(3,p)+1)//2)
+    if not C or C % p**e == 0:
+        return (e+2)//3
+    b=ordp(C,p)
+    assert b%3==0       # all test C values come from an actual modular root
+    return e-2*(b//3)
+
+def refined_root_ball_tests():
+    states=0
+    for p,e in [(2,8),(3,6),(5,4),(7,3),(11,3),(17,3)]:
+        q=p**e
+        for x in [-21,-3,-1,0,1,4,7,12,25,873,1321]:
+            for k in [-81,-49,-19,-18,-12,-7,-2,0,1,3,16,17]:
+                C=x*x*x+k*x
+                m=exponent_good(p,e,k,C)
+                l=p**m
+                hits={i%l for i in range(q) if (i*i*i+k*i-C)%q==0}
+                cap = 3 if not k or (6*k)%p else 2*p**(ordp(k,p)+ordp(3,p)+3)
+                assert 1<=len(hits)<=cap
+                states+=1
+    return states
+
 if __name__=='__main__':
     print('EXACT ROOT-BALL TESTS:',root_ball_tests(),flush=True)
+    print('REFINED ROOT-BALL TESTS:',refined_root_ball_tests(),flush=True)
     settings=[
       (60,13,1,0),(60,11,2,-7),(72,11,1,0),(72,13,2,-7),
       (100,13,1,0),(100,17,2,-7),(124,17,1,0),(124,19,2,-7),
