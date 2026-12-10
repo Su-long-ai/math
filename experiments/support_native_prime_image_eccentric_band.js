@@ -75,3 +75,74 @@ for(const u of [0,.013,.148,.232,.489,.932]){
   assert(eps(crt1,crt2));crt++;
 }
 console.log(JSON.stringify({N,images,anchor,crt}));
+
+
+// The immutable 16-root endpoint's physical parameter family, with the
+// same two actual prime-square probe numerators; test only the new signed
+// translation comparison, not its asymptotic counting lower.
+const actPrime=p=>p>=2&&Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).every(j=>p%j!==0);
+const BM=(a,p)=>(a%p+p)%p;
+function BI(a,p){let u=BM(a,p),v=p,b=1n,c=0n;while(v){const q=u/v;[u,v]=[v,u-q*v];[b,c]=[c,b-q*c];}assert.equal(u,1n);return BM(b,p);}
+function near(p,d){const z=p*p;let k=(z+d/2n)/d;if(k%p===0n)k+=(z>=k*d?1n:-1n);assert(k>0n&&k%p!==0n);return k;}
+let true16=0,edited16=0,proper8=0,coherentAlias=0;
+for(const N of [130,190,260]){
+  const m=N+7,m3=BigInt(m)**3n;
+  const A=[...Array.from({length:N},(_,i)=>m*(i+1)),...Array.from({length:N},(_,i)=>(m+1)*(i+1))];
+  const C=x=>x*x*x, w=[];
+  for(let p=5*N;p<10*N;p++)if(p%3===2&&actPrime(p)){
+    const occ=new Map();
+    for(const u of A){const s=u%p;occ.set(s,(occ.get(s)||0)+1);}
+    for(let u=1;2*u*u<p;u++)for(let v=1;2*v<u;v++){
+      const X=Math.floor(Math.sqrt(p-2*u*u-v*v));if(X<=0||X>=u-2*v||X*X+2*u*u+v*v!==p)continue;
+      const a=u+2*v,b=v-2*u,c=u-2*v,d=-v-2*u;
+      const h=[X+a,X+b,X-a,X-b,X+c,X+d,X-c,X-d];
+      if(new Set(h.map(Math.abs)).size!==8||h.some(x=>x===0||Math.abs(x)>N)||h.some(x=>occ.get(Math.abs(x)*m%p)!==1))continue;
+      const words=h.map((x,i)=>C(x)*(i<4?1:-1));let good=true;
+      for(let M=1;M<255;M++){
+        const z=words.reduce((s,t,j)=>s+(((M>>j)&1)?t:0),0);
+        if((z%p===0)!==(M===51||M===204)){good=false;break;}
+      }
+      if(!good)continue;
+      assert.equal(words.reduce((a,b)=>a+b,0),0);
+      const E=[X+a,-X-b,a-X,X-b],F=[X+c,-X-d,c-X,X-d],s=18*v;
+      const t=C(E[0])-C(E[1])-C(F[0])+C(F[1]);
+      assert.equal(t,p*s);
+      assert.equal(t,C(E[2])-C(E[3])-C(F[2])+C(F[3]));
+      assert(t%(p*p)!==0);
+      w.push({p:BigInt(p),h:E.concat(F).map(x=>x*m),s:BigInt(s),t:BigInt(t)*m3});
+      proper8++;
+    }
+  }
+  for(let i=0;i<w.length;i++)for(let j=i+1;j<w.length;j++){
+    const U=w[i],V=w[j],p=U.p,q=V.p,s=U.s;
+    if(p===q||s!==V.s||new Set(U.h.concat(V.h)).size!==16)continue;
+    true16++;
+    let S=1n;while(2n*S<=s)S*=2n;
+    const kp=near(p,12n*S),kq=near(q,48n*S),ap=BM(kp*BI(m3,p*p),p*p),aq=BM(kq*BI(m3,q*q),q*q);
+    assert(ap%p!==0n&&aq%q!==0n);
+    assert.equal(BM(ap*U.t/p,p*p),kp*s);
+    assert.equal(BM(aq*V.t/q,q*q),kq*s);
+    const numerator=kp*q*q-kq*p*p, denominator=p*p*q*q;
+    assert(numerator>0n&&2n*numerator<denominator);
+    assert(numerator*1024n*BigInt(N)**3n>(p+q)*denominator);
+    const phase=Number(numerator*s)/Number(denominator);
+    assert(phase>.06&&phase<.13&&Math.cos(TAU*phase)>.6);
+    edited16++;
+  }
+  // Same original eccentric band, finite real alias and physical-score
+  // checks. These samples do not stand in for the exact alias average.
+  const z=(1/4096+1/1024)/2/N**3;
+  for(let a=0;a<64;a++){
+    const h=Number(m3), j=Math.floor(a*h/64);
+    let re=0,im=0;
+    for(let i=1;i<=N;i++){
+      const f=BigInt((m+1)*i)**3n, t=TAU*(Number(f*BigInt(j)%m3)+Number(f)*z)/h;
+      re+=Math.cos(t);im+=Math.sin(t);
+    }
+    if(Math.hypot(re,im)>N/4)continue;
+    coherentAlias++;
+    assert(w.every(Q=>Math.cos(TAU*Number(Q.t/m3)*z)>.999));
+  }
+}
+assert(true16===7&&edited16===7&&coherentAlias>0);
+console.log(JSON.stringify({true16,translatedDisjoint16:edited16,proper8,coherentAlias}));
