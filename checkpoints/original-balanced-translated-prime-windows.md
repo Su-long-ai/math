@@ -1,4 +1,4 @@
-# Any translated critical digit window with balanced loads: shift the actual congruent records, not an arbitrary sparse Weyl sum
+# Balanced critical digit windows: use the complete kernel, not a pointwise sparse Weyl bound
 
 Let \(p>3\) be prime and \(P\in\mathbb F_p[t]\) cubic with nonzero leading coefficient. In an arbitrary cyclic raw interval of length \(J\) write \(t=1,\ldots,J\) after translating \(P\); there is no bound on the new coefficients. Assume \(1\le J\le p\). Put \(K(s)=\sum_{t=1}^J e_p(sP(t))\), \(U_j=p^{-1}\sum_s |K(s)|^j\). We prove
 \[
@@ -29,3 +29,23 @@ The entire nonprincipal high eighth moment is at most \(LJ^5\), summing dyads up
 This is not obtained by assuming pointwise balance of the \(\theta\)-dependent leaf Fourier functions. Counts may vary arbitrarily within each physical leaf.
 
 At \(p\asymp n,\ H\asymp n\), balanced loads \(\rho\ll L\) give the original \(M^\epsilon n^5\) for any translated window \(J\lesssim n^{5/12}\), not just small representatives near zero. At \(J\asymp n^{5/12}\) the principal modular mass has the endpoint order for this upper argument. For \(p\asymp n^{1-\eta}, H\asymp n^{1+\eta}\), the sufficient exponent for balanced \(J\) is \(\min(4/9-2\eta,\;5/12-\eta)\) when \(0\le\eta\le2/9\). Boundedly many derivative-exceptional leaves can be treated separately under the same size or moment conditions as in the physical gluing theorem. With **arbitrarily unbalanced** loads the [previous any-placement \(n^{1/3}\) result](original-modular-cubic-eighth-shifted-interval.md) remains valid. There is not a proof that arbitrary input can be concentrated in one of these windows. **The unrestricted problem remains open.**
+
+## Composite strides, including repeated prime powers
+
+The bound \(U_8\ll_\epsilon m^\epsilon(J^{11/2}+J^8/m)\) holds for **every** \(m\ge2,\ 1\le J\le m\), not just primes, for every cubic with \(\gcd(a_3,m)=1\) on a translated full interval. For fixed-polynomial, good-derivative composite raw leaves the same balanced mixed-octet consequence then holds: in (2) replace \(p\) with \(m\), and allow the subpower losses in the explicit gcd leaf estimates from the [true AP theorem](original-cubic-eighth-actual-moment-plane-lattice.md). The full kernel computation itself does not throw away any singular residue.
+
+**Second moment.** A nonzero integer gap \(h\), \(|h|<J\), has \(g=\gcd(h,m)\le J,\ q=m/g\). Each companion start must solve \(Q_h(t)=0\bmod q\), where \(Q_h(t)=(P(t+h)-P(t))/h\) is a quadratic with leading coefficient \(3a_3\). For \(\ell^e\Vert q\), put \(c=v_\ell(3a_3)\), \(d=\max(0,\lceil(e-c)/2\rceil)\). The roots occupy at most two classes modulo \(\ell^d\): if three were distinct modulo that power, evaluate the leading coefficient by quadratic Lagrange interpolation at three such roots. Every term would have valuation at least \(e-2(d-1)>c\), a contradiction. When \(d=0\) use the single trivial class. CRT gives \(\le2^{\omega(q)}\) classes of common pitch at least \(\sqrt{q/3}\). For each \(g\mid m\) there are at most \(2J/g\) nonzero gaps (no endpoint \(+1\)); thus
+\[
+ U_2\ll m^{o(1)}\left[J+\sum_{g\mid m,\ g\le J}\frac{J}{g}\left(1+J\sqrt{3g/m}\right)\right]
+       \ll m^{o(1)}(J+J^2/\sqrt m).
+\]
+This proves the low eighth bound \(L(J^{11/2}+J^{13/2}/\sqrt m)\). If \(J\le\sqrt m\) the second term is no larger than the first; otherwise it is no larger than \(J^8/m\).
+
+**Large-value arithmetic and nonprimitive frequencies.** Reduce each \(s/m\) to exact conductor \(Q=m/\gcd(m,s)\), writing \(s'/Q\) in lowest terms. In the preceding large-value proof the integer \(k=q(a_3s'\bmod Q)-bQ\) is a multiple of \(d_0=\gcd(q,Q)\). If nonzero, there are at most \(O(LQq/(d_0V^3W^3))\) possibilities; fixing \(k\) gives at most \(d_0\) possible \(s'\bmod Q\). The factors \(d_0\) cancel. The same denominator sum gives at most \(LQJ/V^4\) such frequencies at that conductor; now \(\sum_{Q\mid m}Q\le m\tau(m)\). If \(k=0\), primitivity of \(a_3s'\bmod Q\) gives \(Q\mid q\), hence \(Q^{1/3}\le q^{1/3}\le W\) and \(V\le LJ/Q^{1/3}\). On each dyad, all eight-moment contributions of this type sum to at most
+\[
+             \frac{LJ^8}{m}\sum_{Q\mid m}\frac{\phi(Q)}{Q^{8/3}}\ll LJ^8/m.
+\]
+This includes the actual principal frequency \(Q=1\). The proof uses the same primary large-value theorem only on the complete raw interval; neither prime-power differencing nor reduction to primitive frequencies is being applied pointwise to the sparse original polynomial sum.
+
+**Genuinely arbitrary coefficients, but only on the high-amplitude set.** Define \(F_z(s)=\sum_{t=1}^J z_t e_m(sP(t))\) and \(X=\sum_t|z_t|^2\). On every dyad \(V\le |F_z|<2V\) with \(R=V^2/(2X)\ge J^{3/4+\epsilon}\), the actual weighted moment on that dyad is at most \(L X^4(J+J^4/m)\), without any balance assumption on \(z\). Indeed the preceding count gives
+\(\mu\{|K|>u\}\le L(J/u^4+(J/u)^3/m)\) throughout \(u\ge R\): for the exact aliases use \(\sum_{Q\mid m,Q\le (LJ/u)^3}\phi(Q)\le \tau(m)(LJ/u)^3\). Integrating the tail yields \(\|K1_{\{|K|>R\}}\|_1\le L(J/R^3+J^3/(m R^2))\). Test against the phase of \(F_z\) on the dyad and apply Cauchy–Schwarz in the raw variable. For dyad measure \(\mu\) the full-kernel double integral gives \(V^2\mu^2/X\le R\mu^2+\mu\|K1_{\{|K|>R\}}\|_1\). Multiplying the resulting bound by \(V^8\) gives \(L X^4(J+J^3R/m)\), as asserted since \(R\le J\). Level constants can be absorbed by adjusting the cutoff. It remains necessary to handle low amplitudes separately for arbitrary unbalanced weights. No conclusion about unrestricted original \(T_8\) follows from this high bound alone.
