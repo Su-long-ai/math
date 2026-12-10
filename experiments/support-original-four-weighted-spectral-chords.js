@@ -2562,7 +2562,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const ae=a=>[...a.values()].reduce((s,x)=>s+x*x,0);
   let modes=0, late=0, slots=0, signed=0, nests=0, normLinks=0;
   for(const kap of [0,-7,5])for(const seed of [0,1]){
-    const A=[96,99,100,106,109,116,120,127,129,136,141,144].map((x,i)=>x+seed*(i%4));
+    const A=[96,99,100,106,109,116,120,127,129,136,141,144].map((x,i)=>x+seed*(i%4===3?1:0));
     assert(new Set(A).size===A.length);
     const w=x=>1+((x+2*seed)%5),f=x=>x**3+kap*x;
     const W=[5,11,17,23],bin=(x,l)=>Math.floor((x+3*l)/W[l]);
