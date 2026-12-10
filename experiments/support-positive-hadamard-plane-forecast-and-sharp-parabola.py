@@ -369,6 +369,62 @@ def nonparabolic_presentations(N):
           interior_centre_multiple=ix,interior_hyperbola_planes=len(interior_other),interior_split=interior_squares,
           interior_nonsplit=num-interior_squares,exact_triple_factorizations=mixed),flush=True)
 
+
+def shared_plane_nonpure():
+    from math import gcd,isqrt
+    rows=[]
+    for q in (5,11,17):
+        e=2*q-1
+        E3=1+e**3
+        ac=q**3-4*E3
+        got=None
+        for s in range(8*q+1,36*q+160):
+            if gcd(s,q)!=1: continue
+            t=s-q
+            for b in range(5,37):
+                for c in range(6,49):
+                    if (b**3+c**3)%q==0: continue
+                    nn=3*q*q*(b*b+e*c*c)+3*q*(b+e*e*c)*s+E3*s*s
+                    if nn%q**3: continue
+                    Knum=ac*(2*s-q)+12*q*(b+e*e*c)+12*s*E3
+                    if Knum%(3*q*q): continue
+                    KK=Knum//(3*q*q)
+                    if KK<=0: continue
+                    for dd in range(1,isqrt(KK)+1):
+                        if KK%dd: continue
+                        ee=KK//dd
+                        if (ee-dd)%2: continue
+                        j,jj=(ee-dd)//2,(ee+dd)//2
+                        if j%2!=s%2 or jj%2!=t%2 or j>=s or jj>=t: continue
+                        X=((s+j)//2,(s-j)//2,b,c)
+                        Y=((t+jj)//2,(t-jj)//2,b+1,c+e)
+                        if min(X+Y)<=0 or len(set(X+Y))!=8: continue
+                        k=(s*s+3*j*j)//4-nn//q**3
+                        if not k: continue
+                        C=(Fraction(b)+Fraction(s,q),Fraction(c)+Fraction(e*s,q))
+                        H=sum(cf(z,k) for z in X)
+                        if not H: continue
+                        assert H==sum(cf(z,k) for z in Y)==sum(cf(z,k) for z in C)
+                        assert C[0].denominator==C[1].denominator==q
+                        assert (Fraction(X[2])-C[0])/s==(Fraction(Y[2])-C[0])/t
+                        assert (Fraction(X[3])-C[1])/s==(Fraction(Y[3])-C[1])/t
+                        D1=(3*b*b+k)+e*(3*c*c+k)
+                        D2=3*(b+e*e*c)
+                        assert E3%q==0 and D2%q and (3*(b**3+c**3))%q
+                        assert ((E3//q)*s*s+D2*s+D1*q)%q**2==0
+                        assert sum((((E3//q)*S*S+D2*S+D1*q)%q**2==0) for S in range(1,q*q) if S%q)==1
+                        assert sum((3*(b+e*e*c)+2*(E3//q)*i)%q==0 for i in [s])==0
+                        assert j and jj and ac!=0
+                        got=dict(q=q,kappa=k,H=H,listings=(X,Y),centre=tuple(map(str,C)),
+                                 q_squares=q*q,S_mod_q_square=s%(q*q),j_gap_square_shift=KK)
+                        break
+                    if got: break
+                if got: break
+            if got: break
+        assert got, q
+        rows.append(got)
+    print('SHARED NONPURE TWO ACTIVE CONIC',rows,flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -386,3 +442,4 @@ if __name__=='__main__':
     nonparabolic_presentations(5000)
     nonparabolic_presentations(25000)
     repeated_readout_resonance()
+    shared_plane_nonpure()
