@@ -65,3 +65,16 @@ At a fixed *nonstationary inflection residue* (\(c_2=0,\ c_1\ne0\)), the step of
                   T\ll_f L n^4 H^{1/2}(1+H/d^2).
 \]
 On the same critical scales this closes **\(0\le\eta\le3/7\)**. A pure cubic at its stationary inflection fails the \(c_1\ne0\) assumption: arbitrary dilation there preserves the entire original cubic problem, so it cannot be treated as a gain.
+
+**The stride conditions are genuinely modular, not limited to a small fixed raw representative.** In the notation \(c_1=f'(a_0)\), \(c_2=3a_fa_0+b_f\), the two factors of (3) satisfy
+\[
+ m_0\ \ll\ 1+\frac{H\,\gcd(c_1,d)}d,\qquad
+ k_0\ \ll\ 1+\frac{H^2\gcd(c_2,|a_f|d)}{|a_f|d}.
+\]
+Thus the \(\eta\le2/9\) range also holds whenever both gcd losses are subpower, including arbitrary growing \(a_0\). For large **prime** stride, this covers every class but at most two derivative roots and one possible inflection class. In a nonpure inflection class modulo the prime, the fixed depressed change of variables \(v=3a_fx+b_f\) puts every \(v\) in \(d\mathbb Z\). After \(v=dt\) the score is a fixed multiple of \(d^2t^3+\kappa t\), up to harmless constants, with \(\kappa\ne0\). If \(|x|\ll dH\), the new integer \(t\) has height \(O_f(H)\). Thus the stronger \(\eta\le3/7\) estimate applies there too, except for finitely many primes dividing the fixed coefficients. A nonpure cubic whose derivative has no root at the prime in question therefore has the \(\eta\le2/9\) bound on **every single residue class**, without asserting it on arbitrary unions of those classes.
+
+For nonpure \(f\), one also has the **uniform average over residue classes of any composite stride**. Let a different adversarial \(n\)-point subset of \(r+d[1,H]\) be chosen for each \(r\bmod d\), using least representatives. For \(H\ge d\), the mean of these original eighth counts is at most
+\[
+            L n^4 (H/d)(H^2/d)^{1/3}.
+\]
+Indeed \(U_r=\gcd(f'(r),d)\) and \(V_r=\gcd(3a_fr+b_f,|a_f|d)\) have \(\gcd(U_r,V_r)\) bounded solely in terms of \(f\), since \((3a_fr+b_f)^2-3a_f f'(r)=b_f^2-3a_fc_f\ne0\). One may replace \(V_r\) by \(O_f(\gcd(3a_fr+b_f,d))\). For each \(u,v\mid d\), the simultaneous divisibilities \(u\mid f'(r),v\mid3a_fr+b_f\) admit at most \(d^{o(1)}\) classes modulo \(\operatorname{lcm}(u,v)\) (a fixed quadratic of nonzero discriminant and a fixed nonconstant linear polynomial have bounded prime-power root counts per good prime, with a fixed cost for the finitely many bad primes). Their common divisor is \(O_f(1)\) whenever the pair occurs. Expanding \(U_r V_r^{1/3}\) by the trivial positive divisor majorant gives its average \(\ll_f\sum_{u,v\mid d}L u v^{1/3}/\operatorname{lcm}(u,v)\ll L\). Apply (3) with the displayed gcd factors. This proves the average at the same critical \(2/9\) threshold even though each class may choose different adversarial raw lifts. This averaging alone cannot pay the real mixed octets between different residue classes.
