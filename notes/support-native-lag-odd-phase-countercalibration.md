@@ -70,3 +70,34 @@ For any odd multiplicative character of \(\mathbb F_p^\times\), \(\chi(-1)=-1\),
 by pairing the two physical cohorts. In particular this includes the quadratic character at these \(p\equiv3\pmod4\). The result does not force cancellation for even characters, for a noninvariant orientation-dependent unary gauge, or on a nonsymmetrically masked table. Nor does the near-full band of this finite construction need to be dominant for the full eighth moment. The rigorous consequence is that even a power scalar above-self on the same truthful native rosters and original five-read weighting cannot by itself supply the odd literal bias.
 
 The GitHub regression gives a physical \(p=107\) example with four original chart rows at residue \(G=16\), the four conjugate rows at residue \(93\), 24 true nondiagonal octets, and rigorously \(>23.6\) ordinary weighted mass against physical self at most 8, but exactly zero every odd additive-twisted response. The algebraic bounded-conflict proof, not the finite search, supplies the asymptotic size of the tables.
+
+## 4. A separate one-port finite receiver on every fixed nonzero affine head-shift carrier
+
+The following is independent of the odd-mode countercalibration. On the genuine raw affine carrier \(X=x-d\), with \(d\ne0\) in the prime field, fix the exact native residues \(G,G-C\ne0\) and the indicated lower-reflected chart. For \(f=x^3+\kappa x\), work over characteristic \(p>3\), with the usual units \(j,r,k,s,j-r,k-s\) on the two physical rows. In the nonpure case additionally exclude the finitely many score values \(G\) or \(G-C=\pm2v_0,0\), where \(\pm v_0\) are the two critical values of \(f\) over the algebraic closure. There is no such extra exclusion for the pure cubic. Then, with actual source fixed, a prescribed **single** \(H'\) gives at most 45 affine target residues; a single canonical \(I\) gives at most 36. With fixed target the respective bounds are 45 and 18. These are geometric upper bounds and become physical without extra lifting under signed raw isolation. They do not assume that a positive scalar container consists of such an affine carrier.
+
+### Geometric integrality and compulsory two different pole pairs
+
+Over \(K=\overline{\mathbb F}_p(u)\), the target curve is
+\[
+               f(v)=f(u)-G,\qquad f(V)=f(u-d)-(G-C).
+\]
+Each cubic is irreducible. A rational root would be polynomial by integrality and therefore affine by degree, \(v=\zeta u+b\) with \(\zeta^3=1\); comparing the quadratic and constant terms forces \(b=0,G=0\). The second identity is the same after translating \(u\). In the pure case the two Kummer classes are independent: their separable monic cubics in \(u\) have distinct root supports (the \(u^2\) coefficients differ); comparing valuations at a root in only one support rules out any nontrivial dependence modulo cubes. In the nonpure case each cubic extension ramifies precisely at the six simple zeros of its discriminant, with no ramification at infinity. Simplicity follows from the stated critical-value exclusion; a simple discriminant zero is a simple double-root branch, and at infinity \(v/u\) (or \(V/u\)) has three distinct formal unramified limits by Hensel. The two discriminant polynomials
+\[
+ -4\kappa^3-27(f(u)-G)^2,\quad
+ -4\kappa^3-27(f(u-d)-(G-C))^2
+\]
+have the same leading coefficient but different \(u^5\) coefficients, so on the regular branch cannot have the same set of six roots. The two cubic extensions hence cannot be the same over \(K\). If the second cubic factored over the first irreducible cubic extension, it would have a linear factor there and force that equality. In either case the simultaneous equations thus give one geometrically integral degree-nine curve over the \(u\)-line.
+
+At infinity the nine branches have independent choices \(v/u\to\zeta,\ V/u\to\xi\), where \(\zeta^3=\xi^3=1\), with expansions \(v=\zeta u+O(u^{-1})\), \(V=\xi(u-d)+O(u^{-1})\). For the fixed lower-reflected chart,
+\[
+ H'=
+ \frac{\{f(x)+f(Y)-f(u)-f(V)\}\,(x-u)\{(y-Y)-(v-V)\}}
+      {(x+Y-u-V)(x+y-u-v)} .
+\]
+If \(\zeta,\xi\) are the distinct nontrivial cube roots, \(H'\) has pole order 3. The target gaps have \(k\sim(1-\zeta)u,\ s\sim(1-\xi)u\). Choose the order of the two roots so that \(j(1-\zeta)-r(1-\xi)\ne0\); at most one order can fail. Then the canonical \(I\) has pole order 4 on that same branch. If \(\zeta=\xi=\omega\ne1\) choose one of the two options with \(y-Y\ne d\omega\). The denominator factors still have order one, while \(v-V\to d\omega\), so \(H'\) has pole order 2. Also \(k-s\to d(1-\omega)\ne0\) and \(jk-rs\) has pole order one, giving pole order 3 for \(I\).
+
+Thus the two pole pairs are \((3,4)\) and \((2,3)\). In the reverse fixed-target calculation \(H'\) only changes sign under exchange of the rows; the source-variable canonical \(I\) is a nonzero fixed factor times \((j-r)(kj-sr)\), and the same two choices give \((3,2)\), \((2,1)\). Both matrices have determinant a unit over the integers. Consequently:
+* The degree bounds stated above follow by clearing a linear numerator/denominator of the actual reading and intersecting the two cubics: degrees 5 for \(H'\), 4 or 2 for \(I\). The pole proves nonconstancy; discarded chart denominators do not create additional live points.
+* A nontrivial affine combination of the two literal values also has at most 54 affine targets or 45 sources: in the first pole pair the orders differ, so no leading cancellation is possible; the cleared equation has degree at most 6 or 5.
+* For every nonzero integer monomial \(H'^a I^b\) the two pole/zero orders cannot both vanish. If the word were an \(\ell\)-th power in the geometric function field, both would be multiples of \(\ell\), forcing both \(a,b\) divisible by \(\ell\). This excludes the trivial power degeneration of nonprincipal complete multiplicative-word tests on this exact carrier. It does **not** by itself transfer cancellation or positive bias to the arbitrary incomplete original physical stock. A nonzero mixed monomial forecast of height \(J\) costs \(O(J+1)\) geometric points by the same degree argument.
+
