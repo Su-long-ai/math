@@ -118,11 +118,69 @@ function dynamicGate(){
  A(new Set(selected.map(z=>z.B.join(','))).size>=2);
  return {X,trials,unorderedFourSums:cert.size,T8:exactK(X.map(f),4).moment,selected};
 }
+
+function genuineTopWalk(){
+ const raw=Array.from({length:10},(_,i)=>i+1),score=raw.map(f),
+  arcRadius=1/(100*sum(score.map(Math.abs)));
+ const r=new Map();
+ for(const x of score)for(const y of score)if(x!==y)add(r,x-y);
+ const cn=d=>{const t=2*Math.PI*d*arcRadius;return t===0?1:Math.sin(t)/t;};
+ const Z=sum([...r].map(([d,w])=>w*cn(d)));
+ const P=new Map([...r].map(([d,w])=>[d,w*cn(d)/Z]));
+ A([...P].every(([d,c])=>d!==0&&cn(d)>0));
+ near(sum([...P.values()]),1);
+ const nn=2,runs=new Map([[1,P]]);
+ for(let j=2;j<=2*nn;j++){
+  const X=new Map();
+  for(const [u,a] of runs.get(j-1))for(const [v,b] of P)add(X,u+v,a*b);
+  runs.set(j,X);near(sum([...X.values()]),1);
+ }
+ const a=j=>sum([...runs.get(j).values()].map(x=>x*x));
+ const Xj=runs.get(nn),Xmax=Math.max(...Xj.values());
+ A(Xmax<=a(nn/2)+1e-12);
+ const buckets=new Map();
+ for(const [d,w] of Xj){
+  const h=Math.floor(Math.log2(w));
+  if(!buckets.has(h))buckets.set(h,[]);
+  buckets.get(h).push(d);
+ }
+ function actualEnergy(B){
+  const d=new Map(),s=new Set();
+  for(const x of B)for(const y of B){add(d,x-y);s.add(x+y);}
+  return {E:sum([...d.values()].map(x=>x*x)),sums:s.size};
+ }
+ const order=[...buckets].map(([h,D])=>({h,D,quality:2**(4*h)*actualEnergy(D).E}))
+  .sort((a,b)=>b.quality-a.quality);
+ const {h,D,quality}=order[0],u=2**h,Xd=new Set(D),mass=sum(D.map(d=>Xj.get(d)));
+ A(D.length>0&&mass>0);A(u*D.length<=1+1e-12);A(quality<=u+1e-12);
+ A(quality*buckets.size**4+1e-12>=a(2*nn)/16);
+ let mean=0,best=0,zbest=null;
+ for(const [z,pz] of runs.get(nn-1)){
+  const tz=sum([...P].filter(([d,p])=>Xd.has(d+z)).map(([d,p])=>p));
+  mean+=pz*tz;if(tz>best){best=tz;zbest=z;}
+ }
+ near(mean,mass);A(best>=mass-1e-12);
+ let realPairs=0,star=[];
+ for(let i=0;i<raw.length;i++){
+  const picked=raw.filter((x,j)=>i!==j&&Xd.has(score[j]-score[i]+zbest));
+  realPairs+=picked.length;
+  if(picked.length>star.length)star=picked;
+ }
+ A(star.length>0);A(star.length*raw.length>=realPairs);
+ A(D.every(d=>Xj.has(d)));
+ const {E,sums}=actualEnergy(D);
+ const V=raw.length-2*Math.PI*sum(score.map(Math.abs))*arcRadius;
+ return {raw,arcRadius,certifiedPointwiseTopAmplitude:V,a1:a(1),a2:a(2),a4:a(4),
+  actualDyadicLabelCount:D.length,actualDyadicFourierLower:quality,doubling:sums/D.length,
+  trueDyadicAdditiveEnergy:E,walkMass:mass,reconstructedWalkMass:mean,bestTranslate:zbest,
+  bestChordMass:best,realPairs,realStar:star};
+}
+
 const n=20,mask=Array.from({length:n},(_,i)=>i===7||i===16?0:1);
 const nonuniform=Array.from({length:n},(_,i)=>(i===7||i===16) ? .52 : .94+(i%3)*.02);
 console.log(JSON.stringify({
  trueSupportAndHighMass:actualHigh(),
  wholeCircleThinning:[assessThinning(mask.map(()=>.9),mask,'uniform Bernoulli possible outcome'),
   assessThinning(nonuniform,mask,'nonuniform positive actual root means')],
- dynamicPhaseObstacle:dynamicGate()
+ dynamicPhaseObstacle:dynamicGate(),positiveWalkReverseTopology:genuineTopWalk()
 }));
