@@ -92,7 +92,7 @@ for(const N of [32,48,64,84]){rect=realRectangle(N);if(rect)break;}
 assert(rect,'missing genuine physical shifted rectangle');
 
 function realSixGrid(){
- const X=Array.from({length:48},(_,i)=>i+1), pairs=new Map();
+ const X=Array.from({length:97},(_,i)=>i-48).filter(x=>x!==0), pairs=new Map();
  for(const x of X)for(const y of X)if(x<y){
    const q=f(x)+f(y);
    if(!pairs.has(q))pairs.set(q,[]);
