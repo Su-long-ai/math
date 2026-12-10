@@ -10,6 +10,8 @@ on:
       - 'experiments/check_native_active_digit_abel_trace.js'
       - 'notes/support-native-rainbow-incident-pole-receiver.md'
       - 'notes/support-native-first-active-shell-receivers.md'
+      - 'notes/support-static-lag-CRT-stride-barrier-and-cubic-upper.md'
+      - 'experiments/check_static_lag_CRT_stride_barrier.js'
       - 'notes/support-fixed-lag-shore-literal-live-upper.md'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
@@ -27,3 +29,5 @@ jobs:
       - run: node experiments/check_rainbow_incident_pole_receiver.js
 
       - run: node experiments/check_native_active_digit_abel_trace.js
+
+      - run: node experiments/check_static_lag_CRT_stride_barrier.js
