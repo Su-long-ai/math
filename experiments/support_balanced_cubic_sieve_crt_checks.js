@@ -23,7 +23,7 @@ function autocorr(Q,P,sgn){
 const grid=(H,D)=>Array.from({length:H*H},(_,j)=>j%H+D*Math.floor(j/H));
 const tests=[
   [grid(4,1087),[19,31],[1,-1]],
-  [grid(4,589),[13,19],[1,1]], // one stride vanishes mod both primes
+  [grid(4,494),[13,19],[1,1]], // one stride vanishes mod both primes
   [grid(6,8111),[19,31],[-1,1]],
   [grid(3,318),[7,13,19,31],[1,-1,-1,1]],
   [grid(4,2531),[7,13,19,31],[1,1,-1,1]],
