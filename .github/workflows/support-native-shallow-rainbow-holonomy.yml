@@ -33,6 +33,8 @@ on:
       - 'notes/support-original-resonant-pivot-three-offsets.md'
       - 'experiments/check_resonant_pivot_three_offsets.js'
       - 'experiments/check_adjacent_lag_common_composite_sixths.js'
+      - 'notes/support-original-chord-supported-four-root-second-moment.md'
+      - 'experiments/check_chord_supported_four_root_second_moment.js'
       - '.github/workflows/support-native-shallow-rainbow-holonomy.yml'
 permissions:
   contents: read
@@ -73,3 +75,5 @@ jobs:
       - run: node experiments/check_resonant_pivot_three_offsets.js
 
       - run: node experiments/check_adjacent_lag_common_composite_sixths.js
+
+      - run: node experiments/check_chord_supported_four_root_second_moment.js
