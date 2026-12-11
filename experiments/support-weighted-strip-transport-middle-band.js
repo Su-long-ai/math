@@ -153,7 +153,42 @@ for(let c=b+1;c<=28;++c)for(let v=c+1;v<=28;++v){
   quartets.get(s).push(q);
 }
 assert(witness);
-console.log(JSON.stringify({m,d:String(d),D:String(D),arcCount:arcs.reduce((a,b)=>a+b.length,0),
+function bandwidthAudit(){
+  const A=[1,2,3,4,6,8,11],f=x=>x*x*x,rt=new Map(),T=new Map();
+  for(const a of A)for(const b of A)for(const c of A)for(const d of A){
+    const s=f(a)+f(b)+f(c)+f(d);rt.set(s,(rt.get(s)||0)+1);
+  }
+  for(const [s,u] of rt)for(const [r,v] of rt)T.set(s-r,(T.get(s-r)||0)+u*v);
+  const B=Math.max(...T.keys()),E=T.get(0),h=.01;
+  const stripIntegral=(q,g)=>{
+    let w=2*h*E;
+    for(let j=1;j*q<=B;++j){
+      const osc=Math.sin(2*Math.PI*j*h)*Math.cos(2*Math.PI*j*g)/(Math.PI*j);
+      w+=2*osc*(T.get(j*q)||0);
+    }
+    return w;
+  };
+  const firstHeights=[5**2,7**2],primitive=[5**3,7**3];
+  const qlow=firstHeights[0]*firstHeights[1],qhigh=primitive[0]*primitive[1];
+  assert(qlow<=B&&qhigh>B);
+  for(const q of [1,5,17,qlow,qhigh,2*qhigh])for(const gamma of [0,0.1,0.3]){
+    const j=stripIntegral(q,gamma);
+    assert(j>=-1e-7&&j<=2*h*E*(1+2*B/q)+1e-7);
+    if(q>B)assert.equal(j,2*h*E);
+  }
+  const P=17,AA=Array.from({length:P*P-1},(_,i)=>i+1),k=BigInt(P)**3n;
+  const get=q=>AA.filter(a=>Array.from({length:P},(_,i)=>i).some(i=>{
+    const x=(BigInt(q)*BigInt(a+i*P*P))%k;
+    // h=1/100, counting actual primitive or first lower active lifts.
+    return 100n*(x<k-x?x:k-x)<=k;
+  }));
+  const v0=get(7),v1=get(7*P),v2=get(7*P*P);
+  assert(v0.length<=2*Math.floor(P**3*h)+1);
+  assert(v1.length<=2*Math.floor(P**2*h)+1&&v1.length>0);
+  assert(v2.every(x=>x%P===0)&&v2.length>0);
+  return {B,E,qlow,qhigh,haarAboveBandwidth:stripIntegral(qhigh,.123),actualLiftNames:[v0.length,v1.length,v2.length]};
+}
+console.log(JSON.stringify({bandwidth:bandwidthAudit(),m,d:String(d),D:String(D),arcCount:arcs.reduce((a,b)=>a+b.length,0),
   amplitudes:amph,geometry:probes.map(({exact,...o})=>o),
   stationarity:{states:state.length,phaseBins:hist.size,flux,weightedTruePhaseDrift:drift,actualRationalDrift},
   genuineEightRoots:witness,notAnExcessClaim:true},null,2));
