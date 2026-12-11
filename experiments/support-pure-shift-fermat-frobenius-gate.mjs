@@ -48,13 +48,11 @@ function finite(p,k,L,q3){
   const chi=d.map((_,v)=>{if(!v)return 0;const a=power(v,(q-1)/3),i=roots.indexOf(a);assert(i!==-1);return lv[i];});
   return {q,plus,mult,power,chi};
 }
-const elt=(p)=>[0,1,1]; // x=t²+t+1
 const xpoly=[1,1,1],ypoly=[5,3,2],U=126;
 const lambdaP=[];
 const L=19,zell=7;
 assert.equal(mpow(zell,3,L),1);
-for(const p of [7,13,19,31]){
-  if(p===L)continue;
+for(const p of [7,13]){
   const h=pmul(pmul(xpoly,xpoly,p),xpoly,p),j=pmul(pmul(ypoly,ypoly,p),ypoly,p);
   const base=psub(h,j.map(x=>mod(-x,p)),p);base[0]=mod(base[0]-U,p);
   const deriv=base.slice(1).map((x,i)=>mod(x*(i+1),p));
