@@ -8205,3 +8205,137 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     allOriginalAndAddedScoreClean:true, genuinePhysicalPellNotReflection:true
   });
 }
+
+/* Different genuine Pell ratios glued over the integers: four fresh real readings. */
+{
+  const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;++d)if(n%d===0)return false;return true;};
+  const old=2003,p=BigInt(old), fresh=3001,q=BigInt(fresh);
+  assert(isPrime(old)&&isPrime(fresh));
+  const jf=[0,1,5,6,7,8,9], js=[3,4,5,6,7,8,9,10,11];
+  const rem=(x,m)=>((x%m)+m)%m, score=(x,m)=>rem(x*x*x-7*x,m);
+  const inv=(a,m)=>{let b=1;while(rem(a*b,m)!==1)++b;return b;};
+  const half=inv(2,old), fourth=inv(4,old), seventh=inv(7,old);
+  const square=new Map();for(let x=0;x<old;++x){const s=x*x%old,H=square.get(s)??[];H.push(x);square.set(s,H);}
+  const roles=(X,Y,g,sel,other)=>{
+    let x=X,y=Y, reads=[];
+    for(let j=0;j<=11;++j){
+      if(sel.includes(j)){
+        const H=other?fourth:half,d=other?4*g:g;
+        reads.push(...[(x+g)*half,y*H-d,(x-g)*half,y*H+d].map(z=>rem(z,old)));
+      }
+      [x,y]=[rem(3*x+4*y,old),rem(2*x+3*y,old)];
+    }
+    return reads;
+  };
+  let choices=[],used=new Set(),fibresTested=0;
+  outer:
+  for(let X=0;X<old;++X)for(let Y=0;Y<old;++Y){
+    if(rem(164*X**3+558*X*X*Y+603*X*Y*Y+207*Y**3+28*X-84*Y,old)!==0)continue;
+    const Q=rem(X*X-2*Y*Y,old);
+    if(rem(73*Q+616,old)===0)continue;
+    for(const g of square.get(rem((3*Q+28)*seventh,old))??[]){
+      if(g===0)continue;
+      const v0=roles(X,Y,g,jf,false).map(x=>score(x,old));
+      if(new Set(v0).size!==v0.length||v0.some(x=>used.has(x))||rem(v0[2]+v0[3],old)===0)continue;
+      ++fibresTested;
+      let found=false;
+      for(let V=0;V<old&&!found;++V)for(const U of square.get(rem(2*V*V+73*Q+616,old))??[]){
+        if(U===X)continue;
+        const z0=roles(U,V,g,js,true).map(x=>score(x,old)), both=[...v0,...z0];
+        if(new Set(both).size!==64||z0.some(x=>used.has(x)))continue;
+        const a=rem(U-X,old), z=rem((V-Y-2)*inv(a,old),old), w=rem((V+Y+42*g*g-14)*inv(a,old),old);
+        assert.equal(rem(2*z*(V+Y)+4*w-(U+X),old),0);
+        choices.push([a,z,w,g]);both.forEach(x=>used.add(x));found=true;break;
+      }
+      if(choices.length===5)break outer;
+    }
+  }
+  assert(choices.length>=3);
+  const F=x=>x**3n-7n*x, lo=A=>F(A[2])+F(A[3]), up=A=>F(A[0])+F(A[1]);
+  const lift=(r,from,step)=>{
+    let v=from+mod(BigInt(r)-from,p);while(v%step!==0n)v+=p;return v;
+  };
+  const lambda=4n*p, oldA=new Set(), newA=new Set();
+  const iter=(X,Y,g,sel,other)=>{
+    const cards=new Map();
+    for(let j=0;j<=11;++j){
+      if(sel.includes(j)){
+        const d=other?4n*g:g, H=other?4n:2n;
+        assert(X%2n===0n&&Y%H===0n);
+        cards.set(j,[(X+g)/2n,Y/H-d,(X-g)/2n,Y/H+d]);
+      }
+      [X,Y]=[3n*X+4n*Y,2n*X+3n*Y];
+    }
+    return cards;
+  };
+  const build=(a,z,w,g)=>{
+    assert(a%8n===0n&&g%2n===0n);
+    const c0=2n+a*z,d=-42n*g*g+14n+a*w,b=2n*z*d+4n*w;
+    assert.equal(a*b-2n*c0*d,168n*g*g-56n);
+    const X=(b-a)/2n,U=(b+a)/2n,Y=(d-c0)/2n,V=(d+c0)/2n;
+    const I=iter(X,Y,g,jf,false),II=iter(U,V,g,js,true);
+    const c=up(I.get(0))-lo(I.get(0)), k=lo(I.get(1))-lo(I.get(0));
+    return {I,II,c,k,S:[...[5,6,7,8,9].map(j=>c+lo(I.get(0))+lo(I.get(j))),
+      ...[5,6,7,8,9,10,11].map(j=>c+lo(I.get(0))+lo(II.get(j)))]};
+  };
+  const vars=choices.map(([a,z,w,g])=>[lift(a,100n*lambda,8n),lift(z,10n*lambda,1n),lift(w,1000n*lambda,1n),lift(g,lambda,2n)]);
+  let edges=0;
+  for(const Z of vars){
+    const {I,II,c,k}=build(...Z);
+    assert(c>0n&&k>0n&&c%p===0n&&k%p===0n);
+    const B=[...I.values(),...II.values()];
+    assert.equal(new Set(B.flat()).size,64);
+    assert(B.flat().every(x=>x>0n));
+    for(const A of B){
+      assert.equal(up(A)-lo(A),c);
+      for(const R of [I.get(0),I.get(1)]){assert.equal(up(R)+lo(A),lo(R)+up(A));++edges;}
+    }
+    for(const [j,A] of I)for(const x of A)(j<=1?oldA:newA).add(x);
+    for(const [j,A] of II)for(const x of A)(j<=4?oldA:newA).add(x);
+  }
+  const scoreP=x=>Number(mod(F(x),p)), n0=300;
+  const fill=new Set(used);
+  for(let x=100000n;x<100000n+p&&oldA.size<n0;++x){
+    const s=scoreP(x);if(fill.has(s))continue;fill.add(s);oldA.add(x);
+  }
+  assert.equal(oldA.size,n0);assert.equal(newA.size,48*choices.length);
+  assert.equal(new Set([...oldA,...newA].map(scoreP)).size,n0+newA.size);
+  const qi=n=>BigInt(inv(Number(mod(n,q)),fresh));
+  const jac=(Z)=>{
+    const cols=[];
+    for(let a=0;a<4;++a){
+      const samples=[];
+      for(let s=0n;s<=9n;++s){
+        const X=Z.slice();X[a]+=(a===0?8n:a===3?2n:1n)*s;
+        samples.push(build(...X).S.map(y=>mod(y,q)));
+      }
+      const d=Array(12).fill(0n);let cur=samples;
+      for(let h=1;h<=9;++h){
+        const next=cur.slice(1).map((row,i)=>row.map((y,j)=>mod(y-cur[i][j],q)));
+        const factor=(h%2?1n:-1n)*qi(BigInt(h));
+        for(let i=0;i<12;++i)d[i]=mod(d[i]+factor*next[0][i],q);
+        cur=next;
+      }
+      cols.push(d);
+    }
+    return cols[0].map((_,j)=>cols.map(C=>C[j]));
+  };
+  const rows=jac(vars[0]);let basis=[], piv=[];
+  for(let i=0;i<rows.length&&basis.length<4;++i){
+    let v=rows[i].slice();
+    for(const b of basis){const h=v[b.p];v=v.map((x,k)=>mod(x-h*b.v[k],q));}
+    const k=v.findIndex(x=>x!==0n);
+    if(k>=0){v=v.map(x=>mod(x*qi(v[k]),q));basis.push({v,p:k});piv.push(i);}
+  }
+  assert.equal(basis.length,4);
+  const peak=[...oldA,...newA].reduce((a,b)=>a>b?a:b,0n),theta=1/(10000*Number(peak**3n));
+  for(const S of [oldA,new Set([...oldA,...newA])]){
+    let value=0;for(const x of S)value+=Math.cos(2*Math.PI*theta*Number(F(x)));
+    assert(value>.999*S.size);
+  }
+  console.log('actual glued two-ratio four-coordinate native nonpure Pell stars',{
+    old,fresh,charts:choices.length,fibresTested,n:oldA.size,newRoots:newA.size,edges,
+    rank:basis.length,literalFourReadings:piv,theta,peak:String(peak),
+    oldAndNewPClean:true,trueEqualitiesNotTranslations:true
+  });
+}
