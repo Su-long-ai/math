@@ -59,8 +59,8 @@ The rank terms \(n^5/H,\ n^6/H^{3-2/\sqrt3},\ n^7/H^{9/4}\) are each at most \(n
 \[
    \mathbb E T_{\mathrm{lab}}
        \ll_{f,\epsilon}(2+M)^\epsilon A_D^{O(1)}
-                       (\log(2H))^{O(1)}(n^4+n^8/H^3).
+                       (n^4+n^8/H^3).
 \]
-The logarithm comes only with the rank-six term and can also be absorbed using its fixed slack when \(H\) is near the endpoint. Independent one-hot score capacity gives actual sharpness of the \(H\asymp n^{4/3}\) threshold, as in the first note. No arbitrary frozen input is identified as a typical random small-digit sample.
+There is no global logarithm: replace the rank-six probability by \(O(H^{-7/4})\), absorbing its logarithm into the fixed slack \(3-2/\sqrt3>7/4\); the same comparison now has ratio \(H^{5/4}/n^2\). Independent one-hot score capacity gives actual sharpness of the \(H\asymp n^{4/3}\) threshold, as in the first note. No arbitrary frozen input is identified as a typical random small-digit sample.
 
-The independent [regression source](../experiments/support-cubic-random-binary-code-audit.mjs) adds signed rank-seven raw relations with supports \(1,2,3,4,5,8\), exact integer BigInt checks at genuine raw height over four million, and a separate far-translated nonpure planar moment and nonzero divisor-defect computation. These finite checks do not stand in for the determinant theorem, plane-curve theorem, or the rank-seven asymptotic estimates.
+The independent [GitHub Actions PASS](https://github.com/Su-long-ai/math/actions/runs/48804550593/job/150051256891) and [regression source](../experiments/support-cubic-random-binary-code-audit.mjs) adds signed rank-seven raw relations with supports \(1,2,3,4,5,8\), exact integer BigInt checks at genuine raw height over four million, and a separate far-translated nonpure planar moment and nonzero divisor-defect computation. These finite checks do not stand in for the determinant theorem, plane-curve theorem, or the rank-seven asymptotic estimates.
