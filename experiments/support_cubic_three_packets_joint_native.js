@@ -16,7 +16,20 @@ function checks(N,nSingleton){
       return !F.some(S=>F.some(U=>incomparable(S,U)));
     }))continue;
     pass++;
-    const tri=triple.some(T=>edges.filter(S=>sub(S,T)).length===3);
+    for(let shore=1;shore<(1<<N)-1;shore++){
+      // With two named singleton vertices one needs both actual native shores
+      // nonempty; the full-triple edge below is added only to cover a real hole.
+      const exists=triple.some(T=>{
+        if(!(T&shore)||!(T&~shore))return false;
+        const vertices=Array.from({length:N},(_,i)=>1<<i).filter(v=>sub(v,T));
+        const F=sup.filter(S=>sub(S,T));
+        if(vertices.some(v=>!F.some(S=>sub(v,S))))F.push(T);
+        return F.some((x,i)=>sub(vertices[0],x)&&F.some((y,j)=>j!==i&&sub(vertices[1],y)
+          &&F.some((z,k)=>k!==i&&k!==j&&sub(vertices[2],z))));
+      });
+      assert(exists);
+    }
+    const tri=triple.some(T=>T>0&&(T&((1<<nSingleton)-1))===0&&edges.filter(S=>sub(S,T)).length===3);
     if(tri){foundTri++;continue;}
     let path=false;
     for(const a of sing)for(const e of edges)if(sub(a,e)&&pc(a^e)===1){
@@ -62,6 +75,9 @@ for(let m=100n;m<110n;m++){
   assert(t!==0n&&t%p===0n&&t%(p*p)!==0n);
   const H=new Map();for(const u of scr){const x=md(u,p);H.set(x,(H.get(x)||0)+1);}
   assert.equal(Math.max(...H.values()),2);
+  const cL=(cube(X[1])-cube(X[1]))-(cube(X[4])-cube(X[1]))-(cube(X[5])-cube(X[1]));
+  const cR=(cube(X[6])-cube(X[1]))+(cube(X[7])-cube(X[1]));
+  assert.equal(md(t-cL,17n*23n),0n);assert.equal(md(t-cR,19n),0n);
   const z=X.map(x=>x-X[1]);
   for(let i=0;i<modsTags.length;i++){
     const q=modsTags[i];
