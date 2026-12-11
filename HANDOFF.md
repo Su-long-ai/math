@@ -1,3 +1,7 @@
+# Current aggregate test: can the modular self be paid for all excesses?
+
+[Original two-evaluation and irreducible-quadratic projection](checkpoints/original-paired-evaluations-and-negative-quartic-difference-discriminant.md) forces a nonsquare discriminant on half the original stock and a disjoint split class for $\delta>1/3$. The direct remaining arithmetic question below that threshold is the prime-normalized all-residue-matched term $p^2 Z_p$, not the count at one already evaluated quadratic. Distinguish multiple integer roots in the split branch from the genuinely unramified negative branch.
+
 # Five-anchor arithmetic frontier: account for the labels, not a sixth given root
 
 The [rank-two native Gram](https://github.com/Su-long-ai/math/blob/d2a0050400be4a0f8acd55e087399f5d4b321105/notes/support-native-general-position-side-gram.md#5-rank-two-variant-actual-five-anchor-overheight-raw-decoding) supplies an overheight five-root decoder even for small fixed excess at critical raw height. Its output is divisor-small **per known tuple of prime names**, not per five-root prefix averaged over these names. A separate [full-word determinant test](checkpoints/original-full-word-raw-projection-lattice-and-tagged-supply.md) supplies actual raw mo­ment cells up to superlinear determinant at all amplitudes. Do not freely multiply their moduli: they share the same original word and the joint self-terms have to be paid. Seek a quantitative saving on names or on surviving prefixes at the original positive weights; a local CRT count alone is not one.
