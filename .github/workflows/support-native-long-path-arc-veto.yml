@@ -36,6 +36,7 @@ on:
       - experiments/support_level_adaptive_augmented_rank_bilinear_cubic_octets.js
       - experiments/support_three_native_faces_crossed_chord_budget.js
       - experiments/support_same_score_genuine_s3_cliques.js
+      - experiments/support_heavy_score_true_root_link_graph.js
   workflow_dispatch:
 
 permissions:
@@ -109,3 +110,5 @@ jobs:
         run: node experiments/support_three_native_faces_crossed_chord_budget.js
       - name: Complete genuine same-score quartet S3 graphs
         run: node experiments/support_same_score_genuine_s3_cliques.js
+      - name: True cross-layer directional energy and private complete ladder
+        run: node experiments/support_heavy_score_true_root_link_graph.js
