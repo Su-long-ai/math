@@ -43,3 +43,43 @@ At fixed permitted \(c,R\), set \(z=Ry\in\mathbb Z^4\). Then \(\sum z_i=0\) and
 The RHS is nonzero of polynomial height by §2. Each ordered triple of linear factors is determined among \(L\) signed divisor triples; the map to \((z_1,z_2,z_3)\) is invertible over \(\mathbb Q\) and \(z_4\) is fixed by its sum. Thus there are at most \(L\) candidate \(y\), each with at most six lines by §1. On an affine line select any slot of nonzero velocity; at most \(n\) true roots occur in that slot, and the remaining slots are uniquely determined. This bounds the whole actual unmarked vertex union by \(LJ n\) at fixed exact \(c\). If \(q_c\) is the physical opposing population, summing \(LJn q_c\) gives \(LJ n^5\) since \(\sum_c q_c\le n^4\). The directly paid crossed exceptions and the \(\sigma=0\) directions give the stated optional \(+1\). Either orientation of the physical octet only doubles the bound.
 
 A check on nonpure genuinely off-diagonal behavior uses \(\kappa=-666\) and signed \(x=(1,21,-25,-10)\), \(u=(1,12,-9,-10)\) from the preceding note. The old actual \(c\) is \(1295\), \(b=-13,\ \sigma=-6\), so the least denominator is \(6\), not a divisor of \(c\). Explicitly \(6y=(-7,-30,-33,70)\); the three factors are \(-37,-40,-63\) and the displayed product equals \(6^3c\). Thus divisibility \(R\mid |c|\) is a **receiver condition**, not a formal identity. The example has true positive original roots and preserves the exact old gap for all rational points on the line.
+
+
+## 4. The actual intercept prime factors have an original-stock ledger
+
+For each of the three unordered pair matchings, use notation
+\[
+ r=x_i+x_j,\quad s=x_k+x_l,\quad X=x_i-x_j,\quad Y=x_k-x_l,\quad K=rX^2+sY^2 .
+\]
+By properness every \(r,s\ne0\). If any actual \(K=0\), exactly the binary divisor argument of the diagonal case pays \(Ln\) original vertices per \(c\), with **no supplied line**: \(4c=r^3+s^3+4\kappa(r+s)\) fixes \(r,s\) up to \(L\), and given \(x_i\) the identity \(K=0\) fixes \(Y\) up to sign. So that union is paid at \(Ln^5\). On its complement set
+\[
+                    G(x)=\prod_{\text{three matchings}}rsK\ne0 .
+\tag{3}
+\]
+This is one fixed polynomial of size \(O_f(M^{15})\) on the original signed raw roots.
+
+For any primitive off-diagonal direction \(u\) at this \(x\),
+\[
+                     |\sigma| \mid 3G(x)^3,\qquad R(y)\mid 3G(x)^3 .
+\tag{4}
+\]
+To see this, fix \(p^e\mid\sigma\). From \(\sum u_i^3=0\) and \(\sum u_i=0\bmod p^e\) one gets
+\[
+                3(u_1+u_2)(u_1+u_3)(u_2+u_3)\equiv0\bmod p^e .
+\]
+For \(t=\lceil(e-\mathbf 1_{p=3})/3\rceil\), one of these pairs and also its complementary pair have zero sum mod \(p^t\); use that corresponding matching, with \(u\equiv(U,-U,V,-V)\bmod p^t\) in that ordering. The case \(t=0\) is immediate. Otherwise at least one of \(U,V\) is a \(p\)-unit by primitivity. The two other Taylor equations give \(rU^2+sV^2=0\) and \(rUX+sVY=0\bmod p^t\). For the latter we can divide the derivative coefficient by 3 since \(3\sum x_i^2u_i=-\kappa\sigma\) and \(t\le e-\mathbf 1_{p=3}\). Squaring the last identity gives
+\[
+ rU^2 K=(rUX)^2+rsU^2Y^2
+             \equiv sY^2(sV^2+rU^2)\equiv0\bmod p^t
+\]
+and likewise \(sV^2K\equiv0\). Hence \(p^t\mid rsK\), proving (4).
+
+In particular an independent average over \(P\) actual primes captures \(\le L/P\) of any fixed nonnegative original-octet mass in this clean population if capture requires that prime to divide \(R\), even if both the line and its denominator selection depend on the chosen prime. Charge each original record only at the prime divisors of its true nonzero \(3G(x)\); do not replace the physical original weights by signed sums. This is not an assertion about weights assigned afresh depending on the prime or about a prime forced to divide another line parameter.
+
+There is an exact improvement at a selected \(p>3\) on the signed-injective uncentered chart where all \(x_i\pm x_j\) for \(i\ne j\) are \(p\)-units. If \(b=\sum x_i\) is a \(p\)-unit, any \(p^e\mid R\) forces
+\[
+      p^e\mid K \quad\text{for a unique matching modulo }p. \tag{5}
+\]
+Indeed
+\(3K=4c-b^3-4\kappa b+3brs\).
+For instance \(K_{12|34}-K_{13|24}=b(x_2-x_3)(x_4-x_1)\), and the other differences permute indices, so at most one \(K\) is zero mod \(p\). If two of the three Fermat matching factors of \(u\) vanished mod \(p\), the preceding Taylor argument with unit \(r,s\) would force two \(K\)'s zero. Thus only one such factor vanishes, and it vanishes modulo the full \(p^e\) by the displayed product. Use the same Taylor argument to depth \(e\), with unit \(r,s\). Given the actual \(b,c\), the pair-sum \(r\) therefore satisfies one quadratic mod \(p^e\), with at most two solutions if its discriminant \((r-s)^2\) is a \(p\)-unit; no nonsingular lift is claimed otherwise. If \(p\mid b\), the weaker mod-\(p\) matching still gives \(p\mid K\), so \(p\mid c\) is required as well. Neither case makes the menus in §3 automatic from an unrestricted original octet.
