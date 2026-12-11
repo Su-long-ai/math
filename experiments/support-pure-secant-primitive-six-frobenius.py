@@ -80,6 +80,8 @@ def qparam(P,c,p):
     if d==6 and dims==[0,0,0]:return F,'6'
     if (d==6 and dims==[1,1,1]) or (d==5 and dims==[0,0,0]):return F,'5+1'
     if (d==6 and dims in ([1,3,4],[4,6,4])) or (d==5 and dims in ([0,2,3],[3,5,3])):return F,'transposition-power'
+    if d==6 and dims==[0,6,0]:return F,'2+2+2'
+    if d==6 and dims==[0,0,6]:return F,'3+3'
     return F,'other'
 
 def seek():
@@ -110,3 +112,63 @@ def seek():
     raise RuntimeError('no primitive witness in fixed true grid')
 
 print(seek())
+
+
+# An actual transitive proper S3 instance: the rational S3 permuting
+# the first three equal coordinates acts regularly on the 6 geometric lines.
+# Certify both a 2 and a 3 in its centralizer by distinct ordinary Frobenius.
+from fractions import Fraction as Q
+from itertools import product
+from math import lcm
+
+def cf(v):
+    return sum(a**3 for a in v)
+
+def move(x, match, t):
+    i,j,k,l=match
+    r,s,u,v=x[i]+x[j],x[k]+x[l],x[i]-x[j],x[k]-x[l]
+    K=r*u*u+s*v*v
+    D=1-2*r*u*t+r*K*t*t
+    if not D:return None
+    U=-s*v*v*t/D
+    V=v*(r*u*t-r*K*t*t)/D
+    z=list(x)
+    z[i]+=U;z[j]-=U;z[k]+=V;z[l]-=V
+    assert cf(z)==cf(x)
+    return tuple(z)
+
+def transitive_s3():
+    primes=[p for p in range(7,151)if all(p%q for q in range(2,isqrt(p)+1))]
+    asks=[Q(i,j)for i in (-3,-2,-1,1,2,3)for j in (7,11,13,17,19)]
+    for a,b in [(1,-2),(1,-3),(2,-3),(2,-5)]:
+        third=(a,a,a,b); v=tuple(map(Q,third)); d0=cf(v)
+        # The transposition-fixed smooth cubic surface has no line
+        # through this point: none of its four corner terms cancel pairwise.
+        assert all(x+y for x,y in combinations([2*a**3,a**3,b**3,-d0],2))
+        c0={};pp=[*third,1]
+        for q in primes:
+            r=qparam(pp,d0,q)
+            if r is not None and r[1] in ('2+2+2','3+3'):c0[r[1]]=(q,r[0])
+        if len(c0)<2:continue
+        for s,t in product(asks,repeat=2):
+            z=move(v,(0,1,2,3),s)
+            if z is None: continue
+            x=move(z,(0,2,1,3),t)
+            if x is None: continue
+            z=[q-r for q,r in zip(x,v)]; C=cf(z)
+            A=3*sum(r*r*q for r,q in zip(v,z))
+            if not C or A in (0,C):continue
+            y=tuple(r+A*q/C for r,q in zip(v,z))
+            if not all(x+y) or len(set(map(abs,x+y)))!=8:continue
+            h=lcm(*(q.denominator for q in x+y)); opt={}
+            for q in primes:
+                if h%q==0:continue
+                cert=qparam(pp,d0,q)
+                if cert is not None and cert[1] in ('2+2+2','3+3'):opt[cert[1]]=(q,cert[0])
+            if len(opt)<2:continue
+            xx=tuple(int(h*q) for q in x); yy=tuple(int(h*q) for q in y)
+            assert cf(xx)==cf(yy)==h**3*d0
+            return dict(originalSignedX=xx,originalSignedY=yy,trueC=cf(xx),
+                        actualThirdUpToScaling=third,basepointScale=h,cert=opt)
+    raise RuntimeError('no actual S3 witness')
+print(dict(transitive_regular_S3=transitive_s3()))
