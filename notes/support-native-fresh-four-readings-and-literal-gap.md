@@ -111,7 +111,7 @@ The estimates are uniform on the stated physical head lower bounds.
 Thus if several eligible old configurations are themselves sampled
 with any pre-fresh original probability, average over that configuration
 as well. One common integer $\xi$ and one common actual fresh prime
-$q$ then work for all but the indicated power-small fraction of that
+$q$ then work (by Markov, with a smaller fixed saving) for all but a power-small fraction of that
 **weighted** old population, with the appropriate menu thresholds and
 fixed-power slack. The old prime, angle, and actual roots remain those
 of each configuration. This is Fubini on the positive ledgers, not a
@@ -278,3 +278,12 @@ exact $u$, and good path recovery would then prohibit two
 different exact $v$ in the same fresh residue. This is a
 countercheck to exact literal decoding, not an asymptotic
 counterexample to near-full fresh volume or to the main bound.
+
+The [expanded exact witness log](https://github.com/Su-long-ai/math/actions/runs/48857006349/job/150237382151)
+includes the fresh prime $q=71>48$: the two original nonzero
+old residues are $5,30\bmod59$, the two actual $v$ values are
+$9775116288,1420554240$, and the actual $c$ values are
+$2512097280,6681526272$. Both differences are nonzero, $71$
+divides the first, and $59\cdot71$ divides the second.
+The triples unambiguously recover in their row paths at $71$,
+but the uncorrected $(v,c)$ residue cell identifies them.
