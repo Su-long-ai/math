@@ -61,3 +61,22 @@ Accordingly there is **no** claim that these are counterexamples on the final cl
 ## Exact GitHub regression
 
 [Run 48784383212, job 149980816457](https://github.com/Su-long-ai/math/actions/runs/48784383212/job/149980816457) at [e9385e04](https://github.com/Su-long-ai/math/commit/e9385e04acb5a7fefed15fc45e781a47d9cccac9) checked each family at \(N=2304\), with 13,826 different actual positive roots per case, and all 4,096 sampled cross-octets in each case passed the exact proper-subsum test. The tested individual six-bit character tables at the 17 displayed primes had best single-pattern fractions no larger than \(0.095\) (the exact values and both physical rosters are logged). This is a finite consistency check, not the asymptotic proof.
+
+
+## 4. Even the ordered real score CRT data need not carry the raw probe signs
+
+The Werebrusov family gives a sharper obstruction to a score-only transfer. Fix its true \(t=1459\) and five anchors. At any good prime \(p\equiv1\bmod3\) choose a primitive cube root \(\omega\bmod p\). On the three parameter branches \(s,\omega s,\omega^2s\bmod p\), the individual active cubic score residues are **exactly identical, coordinate by coordinate**:
+\[
+  \mathcal W(\omega s)=\bigl(1+6s^3,\ 1-6s^3,\ -6\omega^2s^2\bigr).
+\]
+The first two coordinates are unchanged; the third is multiplied by \(\omega^2\), and its cube is unchanged. All anchors on this real comparison are literally the same. The true raw \(h\) is \(19-24s^2\) and need not agree at all on these three branches.
+
+For the genuine one-bit probe with \(k=2,\beta=1\), on its unit chart the sign is \(\chi_p(P(s))\) with
+\[
+                     P(s)=1459-(19-24s^2)^2 .
+\]
+Over \( \mathbb Q(\zeta_3)\) the three rotated polynomials \(P(s),P(\zeta_3s),P(\zeta_3^2s)\) are individually square-free and pairwise coprime. The two roots in the \(s^2\) variable for the unrotated polynomial are the two distinct real nonzero numbers \((19\pm\sqrt{1459})/24\). Their nonreal rotations cannot coincide with either of them. Therefore outside a fixed finite prime set the same conclusions hold after reduction, and every joint Legendre sign vector in those three branches occurs at \(p/8+O(\sqrt p)\) parameters in \(\mathbb F_p\) by the same Weil expansion. Removing \(h=0\) in any branch or nonunit real-score slots changes this by \(O(1)\). Thus at every sufficiently large good split prime there is a common score fibre with both raw signs.
+
+The statement iterates over a bank. For any \(p_j\equiv1\bmod3\) selected as above and any exponents \(e_j\ge1\), Hensel lifts \(\omega\) to a cube root modulo \(p_j^{e_j}\); the three rotations still preserve all the genuine ordered individual score residues modulo that prime power. Choose at each prime one orbit supplying both probe signs, and one residue lift for each sign. CRT combines these independently at \(Q=\prod_j p_j^{e_j}\). If the genuine parameter interval length \(N\) is at least a large fixed multiple of \(Q\), each assignment of signs has a physical completion in the same true stock with precisely the same eight ordered score residues modulo \(Q\). Choose one common opposite anchor stock at parameter \(v\in[3N,4N)\) outside the finitely many properness failures and any requested unit conditions; the \(O(1)\) improper active lifts per early cell then do not exhaust a sign assignment. Marks and all opposite roots are identical across all assignments.
+
+This disproves a universal identification of these raw bits from the full modular ordered cubic scores, even allowing genuine prime-square score readings. It is not an obstruction to a method that also reads raw coordinates, is limited to checking banks with enough actual parameter periods, and uses the already payable Werebrusov stock. It asserts no contradiction on a surviving \(n^{5+\delta}\) excess. As a concrete exact check, [GitHub Actions 48787419669, job 149991285153](https://github.com/Su-long-ai/math/actions/runs/48787419669/job/149991285153) exhibited one fixed five-anchor cell with eight genuine proper completions of pairwise distinct \(h\), all eight sign vectors at primes \(31,37,43\), and the same **ordered** eight cubed residues modulo \(31^2\,37^2\,43^2=2432561041\).
