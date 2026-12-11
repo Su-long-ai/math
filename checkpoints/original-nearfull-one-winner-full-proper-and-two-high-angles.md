@@ -52,4 +52,16 @@ The forbidden terms, principal included, cost at most their count times $(W^2)^{
 
 On the actual $E$, $|G'|^2\le n^4\le n^{o(1)}|F|^4$ by near-fullness. Thus $J'_p\le n^{o(1)}J_p$ for the original $J_p={\rm avg}_p\,g_E$ and $h_E(a)\ge h'(a)/n^{o(1)}$. Finally the complete exact self is at most $n^{4+o(1)}$, and all deleted nonzero bad stock at this same $p$ costs $n^{o(1)}n^5/P$. Both are power-small against $W/n^{o(1)}$. Subtracting them proves the simultaneous result even though the proper transform by itself need not be nonnegative.
 
+## Same compact host for the original angular spectrum (no extra primes or symmetrization)
+
+There is a short direct consequence on the very same $E$. Put $S=D'-D'$, the actual difference of selected chord labels, so $|S|\le\mu^{-1}n^{o(1)}$. The ordinary integer Fourier coefficients of $|G'|^2$ are nonnegative and dominated termwise by $r(t)$; hence $\int |G'|^4\le T$. On the other hand $\int_E|G'|^2\ge \mu|\mu^{-1}\int_EG'|^2\ge\mu n^{4-o(1)}$. Cauchy on exactly $S$ gives
+\[
+ \sum_{t\in S}|\widehat{1_E}(t)|^2\ge
+       (\int_E|G'|^2)^2/T\ge\mu/n^{o(1)},\qquad
+ \sum_{t\in S}|\widehat{1_E}(t)|^4
+      \ge |S|^{-1}\left(\sum_{t\in S}|\widehat{1_E}(t)|^2\right)^2
+      \ge\mu^3/n^{o(1)} .
+\]
+Thus the *unweighted cutoff itself* has near-maximal continuous additive energy already on the polynomial-height compact host $D'-D'$. At least $\mu^{-1}/n^{o(1)}$ of its actual labels have $|\widehat{1_E}(t)|\ge\mu/n^{o(1)}$ (dyadic pigeonhole, or discard smaller fourth powers using Parseval). This supplies, rather than assumes, the angular energy input of [the actual compact cubic root block receiver](https://github.com/Su-long-ai/math/blob/572be49e6c486b445ae02d82a806d539cdffb4a6/notes/support-angular-energy-compact-true-root-block.md) in this near-full regime, including irregular subsets without a connected-component argument. It does not give bounded rank of that host or supply low prime-power digital entropy for arbitrary true compact score sets.
+
 This gives a genuine same-numerator strengthening of both the prior near-top unmasked result and the weak all-amplitude joint lower. It is not an upper on this observable, and the compact dictionary and near-full comparison on $E$ have not been supplied without fixed-power loss on every intermediate-amplitude band.
