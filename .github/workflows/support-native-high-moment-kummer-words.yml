@@ -1,0 +1,16 @@
+name: Support original native high moment Kummer words
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - experiments/support-native-high-moment-kummer-words.js
+      - .github/workflows/support-native-high-moment-kummer-words.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-native-high-moment-kummer-words.js
