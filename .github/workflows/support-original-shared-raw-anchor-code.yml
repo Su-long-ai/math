@@ -1,0 +1,15 @@
+name: Original shared raw anchor code
+on:
+  push:
+    branches: [research/support-fresh-pricing]
+    paths:
+      - 'experiments/support-original-shared-raw-anchor-code.js'
+      - '.github/workflows/support-original-shared-raw-anchor-code.yml'
+  workflow_dispatch:
+jobs:
+  original_shared_anchor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pure and nonpure physical raw-anchor and native-lift arithmetic
+        run: node experiments/support-original-shared-raw-anchor-code.js
