@@ -75,3 +75,16 @@ also power-small compared with \(n\). This is a genuine saving in the previously
 The need to pay \(J/H\) is essential in this range. For example, the classical exponent pair \((2/7,4/7)\) has a promising first term with \(H\) only subpower, but this leaves \(J/H\) much larger than \(n\). After choosing a valid Fejér resolution its threshold here is only \(\lambda<5/4\), not \(3/2\). Optimizing the harmonic error is not a way to pretend the extra residue progression was imposed.
 
 Neither actual width normalization by [thin-strip reboxing](https://github.com/Su-long-ai/math/blob/f1dbbc711aca9613706d56def5eccc7660ba00a2/notes/support-rank-two-true-score-strip-area-reboxing.md), properness of the original GAP, nor the fact that an occupancy count is almost linear implies the favorable small remainder used in this note. The balanced generic strides and actual dispersed raw alphabet outside the stated hypotheses remain unrestricted.
+
+
+### Exact small rational direction, without formally independent slope assumptions
+
+The direct grid version works for any actual integers \(p,q\), \(q\ne0\), with score-stride remainder \(r=q h-p g\). Indeed on the true coefficient rows
+\[
+       q(P(x)-a)=g(q u+p v)+r v ,
+\]
+so \(k=q u+p v\) is the single exact integer grid label, the real physical spacing is \(b=g/q\), and the genuine score pad is \(B_0\ll |r|V/|q|\). The parameters become \(J\asymp |q| N^3/|g|\) and \(E\ll |r|V/(|q|N^2)\), without paying the coefficient volume of a formal unimodular change of coordinates. Thus a supplied small-denominator rational relation between the two true strides suffices whenever these **same** pad and index conditions hold. Increasing the denominator worsens \(J\), so Dirichlet's theorem with a large free denominator does not supply either theorem's hypotheses. This is not a product of two separate projected minors.
+
+### Exact GitHub validation
+
+[Run 48793592996, job 150012777033](https://github.com/Su-long-ai/math/actions/runs/48793592996/job/150012777033) at [fa6bda92](https://github.com/Su-long-ai/math/commit/fa6bda926e65d9f0206822746771342b86ceccf9) checks exact integer score grids for the pure cubic and \(x^3-7x\), with four genuinely different original \(x\)'s on a local rational inverse quadratic, and rejects the adjacent spurious lift by the actual score interval. It also checks 18 actual cubic roots of one proper primitive near-parallel box whose terminal denominator is \(1000000000000000001\) and predecessor denominator is 1, including its explicit native digit congruence. The finite evidence validates the arithmetic interfaces; the smooth estimates and asymptotic exponent thresholds are the proofs above.
