@@ -107,3 +107,30 @@ One can now evaluate the second Taylor coefficient on the **actually supplied** 
  rXU+sYV=-rU^2-sV^2,\qquad r(U/t)^2+s(V/t)^2\equiv rsY^2K\not\equiv0\bmod p .
 \]
 Hence the actual normalized second coefficient is a \(p\)-unit and the defect from its linear tangent has valuation exactly \(2v_p(t)\), even when the conic preserves the original gap and all of its old prime powers. In particular, at that same original prime, making the conic arbitrarily close **does not** make its residual second Taylor coefficient vanish mod \(p\) for its primitive local displacement. This applies to the stated canonical deformation; it does not claim arbitrary rational or modular companions come from it.
+
+
+## 6. On the same native \(p\), the actual changing binary score is a Hensel coordinate
+
+This is a positive supply on the canonically deformed stock, distinct from the lack of extra original equalities. Use actual cross-shore roots \(A,a;B,b\) with \(r=A-a,s=B-b,X=A+a,Y=B+b\) on the cleaned native \(p\mid c\) of §5. Also require the original cubic score to be residue-injective for distinct true roots. This can be ensured by the usual deletion of accidental score collisions on a bank of size \(P\) at average cost \(Ln^2/P\); exact score aliases of the fixed cubic occur only among bounded-size raw roots, since \(f(A)-f(a)=(A-a)(A^2+Aa+a^2+\kappa)\). The claim below directly needs only \(f(A)\ne f(a)\bmod p\) and the stated raw unit conditions at the actual vertex. Let
+\[
+ \ell(t)=f(a+U(t))+f(b+V(t)),\qquad
+ \ell'(0)=YJ,\qquad
+ J=rX f'(b)-sY f'(a).
+\]
+The companion upper score is exactly \(\ell(t)+c\), and its derivative is the same.
+
+At fixed \(p\), the actual native vertices with \(J=0\bmod p\) cost only \(O(n^2)\) in the cleaned alphabet. Fix the actual two roots \(A,a\), so \(C=-[f(A)-f(a)]\ne0\bmod p\). Then the possible other two coordinates obey
+\[
+       f(B)-f(b)=C,\qquad
+       (B^2-b^2)f'(a)=rX(3b^2+\kappa)\pmod p .
+\]
+The latter is a nonzero polynomial of degree two, since \(rX\) is a unit (even when \(f'(a)=0\bmod p\)). The former is absolutely irreducible for \(p>3\) and \(C\ne0\bmod p\). A reducible plane cubic over the algebraic closure would have a line. The line at infinity, a vertical line, and a horizontal line cannot divide this polynomial by the cubic terms; on a remaining line \(B=\lambda b+d\) the cubic and quadratic coefficients force \(\lambda^3=1,d=0\), leaving nonzero constant \(-C\). Thus Bézout gives at most six geometric pairs \((b,B)\), and each residue has bounded actual lift multiplicity on the cleaned raw alphabet. The argument may be used after the choice of either of the two canonical cross-shore matchings, since the union costs only a constant factor. Thus \(J=0\bmod p\) costs \(Ln^4\) original octets, with the same exact-partner and positive-weight interpretation as §5. This proof does not assume an asymptotically small derivative exceptional locus on a generic finite-field complex without checking the actual fibres.
+
+Outside this original bad substock, \(\ell'(0)\in\mathbb Z_p^\times\). The rational denominator \(D\) of §5 is a unit on \(p\mathbb Z_p\). Because the coefficients are \(p\)-integral, on \(p^e\mathbb Z_p\) with any \(e\ge1\) ordinary successive lifting of the first derivative gives a bijection
+\[
+ \frac{\ell(p^e v)-\ell(0)}{p^e}\pmod {p^k}
+                           \quad(v\bmod p^k), \qquad k\ge1 .
+\]
+For example subtract the outputs at \(v,v'\): the difference is \(v-v'\) times a \(p\)-unit, by the unit linear term and the higher terms divisible by \(p\). Injectivity implies bijectivity on each finite ring. At a native \(p\mid c\), taking \(e=v_p(c)\) preserves the full old \(p\)-mark while letting each column realize **any specified next \(k\) binary-score digits**. The upper block has precisely the same digit increment. Old marks at every other prime dividing \(c\) are preserved by taking the original canonical parameter with its factor \(c\) (and the fixed depression factor if needed). Independently for each column, any finitely many compatible prime-digit prescriptions with polynomial-size modulus product can be implemented by CRT in that parameter's numerator, then a sufficiently large shared prime denominator \(H\) ensures arbitrarily small fixed-polynomial real changes. Choose \(H\) first, so the one residue prescription for the numerator incorporates its modular inverse; a period multiple can make the parameter nonzero without adding more than a constant factor to the height.
+
+These are controlled true scores on the **deformed** alphabet, with old gap/angle preserved. In a crossed rectangle a fixed column adds the same exact change to all incident edges, so the statement does not give four freely chosen independent edge increments, an old score replacement, or an unchanged normalized fourth-order numerator.
