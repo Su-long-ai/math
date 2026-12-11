@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const prior=fs.readFileSync(path.join(__dirname,'support_double_reflection_six_conics.js'),'utf8').split('const X=[1,3,-5,-8]');
 assert.equal(prior.length,2);
-const {rr,mm,signedC,reflect,H,IH,surface,cvalue,bs,close,mod,mb,inv}=Function(prior[0]+'\nreturn {rr,mm,signedC,reflect,H,IH,surface,cvalue,bs,close,mod,mb,inv};')();
+const {rr,mm,signedC,reflect,H,IH,surface,cvalue,bs,close,mod,mb,inv}=Function('require',prior[0]+'\nreturn {rr,mm,signedC,reflect,H,IH,surface,cvalue,bs,close,mod,mb,inv};')(require);
 const prim=p=>p>3&&Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).every(d=>p%d!==0);
 const oldPrimes=Array.from({length:949},(_,i)=>53+i).filter(prim), newPrimes=[11,13,17,19,23,29,31,37,41];
 function directions(p){
