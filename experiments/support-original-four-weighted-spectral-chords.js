@@ -5048,3 +5048,104 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     centeredExceptionalSum:shifted(0)+shifted(2)
   }));
 }
+
+{
+  // Actual mixed native Hermite lifts; no two charts are identified.
+  function sylvester(p,a,b,c,kappa){
+    const A=mod(3*a*a+kappa,p),B=mod(3*b*b+kappa,p),C=mod(3*c*c+kappa,p);
+    if(!A||!B||!C||!a||!b||!c)return 0;
+    const q=[C*C*a+c*A*A,2*c*A*B,C*C*b+c*B*B];
+    const r=[C**3-A**3,-3*A*A*B,-3*A*B*B,C**3-B**3];
+    const Mtx=[q.concat([0,0]),[0,...q,0],[0,0,...q],r.concat([0]),[0,...r]].map(x=>x.map(z=>mod(z,p)));
+    let D=1;
+    for(let j=0;j<5;++j){
+      let i=j;while(i<5&&!Mtx[i][j])++i;if(i===5)return 0;
+      if(i!==j){[Mtx[i],Mtx[j]]=[Mtx[j],Mtx[i]];D=mod(-D,p);}
+      const u=Mtx[j][j]; D=mod(D*u,p);
+      let v=1;while(mod(u*v,p)!==1)++v;
+      for(let i=j+1;i<5;++i){
+        const z=mod(Mtx[i][j]*v,p);
+        for(let l=j;l<5;++l)Mtx[i][l]=mod(Mtx[i][l]-z*Mtx[j][l],p);
+      }
+    }
+    return D;
+  }
+  const build=(p,kappa)=>{
+    const A=Array.from({length:p-1},(_,i)=>i+1).filter(x=>mod(3*x*x+kappa,p));
+    const key=(x,y,z)=>x+p*y+p*p*z;
+    const bad=new Uint8Array(p**3), cube=x=>mod(x**3,p);
+    const anti=(a,b)=>mod(cube(a)+cube(b),p)===0;
+    let maxBad=0,allBad=0,maxFiber=0,nontrivialAnti=0,good=0;
+    const witnesses=[],types=[0,0,0,0];
+    for(const a of A)for(const b of A){
+      let cnt=0;
+      if(anti(a,b)&&mod(a+b,p))nontrivialAnti++;
+      for(const c of A){
+        const r=sylvester(p,a,b,c,kappa);
+        if(!r){bad[key(a,b,c)]=1;cnt++;}
+        else if(witnesses.length<10){witnesses.push([a,b,c]);}
+        if(r)good++;
+      }
+      if(!anti(a,b)){assert.ok(cnt<=24);maxBad=Math.max(maxBad,cnt);}
+    }
+    for(const w of witnesses){
+      const fibers=new Uint8Array(p**3);
+      for(let u=0;u<p;++u)for(let v=0;v<p;++v)for(let z=0;z<p;++z){
+        const t=[u,v,z],K=[
+          mod(w.reduce((s,a,i)=>s+(3*a*a+kappa)*t[i],0),p),
+          mod(w.reduce((s,a,i)=>s+3*a*t[i]**2,0),p),
+          mod(t.reduce((s,a)=>s+a**3,0),p)
+        ];
+        const count=++fibers[key(...K)]; assert.ok(count<=6);maxFiber=Math.max(maxFiber,count);
+      }
+    }
+    for(const a of A)for(const b of A)for(const c of A)for(const d of A){
+      if([key(a,b,c),key(a,b,d),key(a,c,d),key(b,c,d)].some(id=>!bad[id]))continue;
+      allBad++;
+      const edges=[[a,b],[a,c],[a,d],[b,c],[b,d],[c,d]].map(q=>anti(...q));
+      const E=edges.filter(Boolean).length;
+      if(!E)types[0]++;
+      else if((edges[0]&&edges[5])||(edges[1]&&edges[4])||(edges[2]&&edges[3]))types[1]++;
+      else if(E===1)types[2]++;
+      else types[3]++;
+    }
+    assert.ok(witnesses.length>0&&allBad>0);
+    return {p,kappa,eligible:A.length,maxBad,allBad,maxFiber,nontrivialAnti,good,types,bad,key,A};
+  };
+  const pure=build(31,0),np=build(31,-7);
+  assert.ok(pure.nontrivialAnti>0&&pure.types[1]>0&&pure.types[3]>0);
+  const p=31,kappa=-7,fc=x=>x**3+kappa*x,f=x=>fc(x)+7;
+  const A=Array.from({length:28},(_,i)=>i+1).filter(x=>np.A.includes(x));
+  const Z=new Map();
+  for(let i=0;i<A.length;++i)for(let j=i+1;j<A.length;++j)
+    for(let k=j+1;k<A.length;++k)for(let l=0;l<A.length;++l){
+      const x=[A[i],A[j],A[k],A[l]];
+      if(new Set(x).size!==4)continue;
+      const t=f(x[0])+f(x[1])+f(x[2])-f(x[3]);if(!t||t%p)continue;
+      const y=[x[0],x[1],x[2],-x[3]],a=y.map(x=>mod(x+15,p)-15);
+      const z=y.map((x,i)=>(x-a[i])/p);
+      const good=[0,1,2,3].filter(h=>!np.bad[np.key(...a.filter((_,i)=>i!==h).map(x=>mod(x,p)))]);
+      if(good.length===0)continue;
+      const U=a.reduce((s,x,i)=>s+(3*x*x+kappa)*z[i],0);
+      const V=a.reduce((s,x,i)=>s+3*x*z[i]**2,0);
+      const C=z.reduce((s,x)=>s+x**3,0);
+      const level=t-14;assert.ok(p&&mod(level,p)===17);
+      const W=(level-a.reduce((s,x)=>s+fc(x),0))/p;
+      assert.ok(W===U+p*V+p*p*C);
+      const u3=mod(U,p**3), v2=mod(V,p*p);
+      assert.ok(mod(W,p)===mod(U,p));
+      assert.ok(mod((W-u3)/p,p)===mod(V,p));
+      assert.ok(mod((W-u3-p*v2)/(p*p),p)===mod(C,p));
+      if(!Z.has(t))Z.set(t,[]);Z.get(t).push({x,good});
+    }
+  let trueOctets=0,goodShoreHeads=0,shallow=0;
+  for(const [t,L] of Z)for(const x of L)for(const y of L){
+    if(new Set([...x.x,...y.x]).size!==8)continue;
+    trueOctets++;goodShoreHeads+=x.good.length;if(t%(p*p))shallow++;
+  }
+  assert.ok(trueOctets>0&&shallow>0);
+  const summary=({bad,key,A,...s})=>s;
+  console.log('native-mixed-hermite-heads PASS',JSON.stringify({
+    pure:summary(pure),nonpure:summary(np),trueOctets,shallow,goodShoreHeads,unbalancedCenterOffset:14
+  }));
+}
