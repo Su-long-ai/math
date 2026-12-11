@@ -114,6 +114,34 @@ function evaluate(f,label) {
     wHat.set(t,[count,0]);
   }
 
+  // Read every conflicting root's physical mate and compare exact r4
+  // cross charges by the unmasked PSD, not by a signed mask subtraction.
+  const stars=new Map();
+  const slots=z=>[...z.l.x,...z.u.x];
+  for(let y=0;y<cols.length;++y)for(let j=0;j<4;++j){
+    const name=j+':'+slots(cols[y])[j];
+    if(!stars.has(name))stars.set(name,{j,z:slots(cols[y])[j],ys:[]});
+    stars.get(name).ys.push(y);
+  }
+  const cWeight=(xs,ys)=>xs.reduce((w,x)=>w+ys.reduce((v,y)=>v+r4(beta[y]-beta[x]),0),0);
+  const starArray=[...stars.values()];
+  for(const s of starArray){
+    const mates=s.ys.map(y=>slots(cols[y])[s.j^1]), off=f(s.z)-(s.j<2?0:c);
+    assert(s.ys.every((y,j)=>beta[y]===off+f(mates[j])));
+    s.self=cWeight(s.ys,s.ys);
+    assert.equal(s.self,mates.reduce((w,a)=>w+mates.reduce((v,b)=>v+r4(f(b)-f(a)),0),0));
+  }
+  let rawCharge=0, pairCharge=0,starBound=0, badPairs=0;
+  for(const s of starArray)for(const t of starArray)if(Math.abs(s.z)===Math.abs(t.z)){
+    const wt=cWeight(s.ys,t.ys);
+    assert(wt*wt<=s.self*t.self);
+    pairCharge+=wt;starBound+=(s.self+t.self)/2;
+  }
+  for(let j=0;j<cols.length;++j)for(let k0=0;k0<cols.length;++k0)
+    if(!dis(cols[j].ids,cols[k0].ids)){
+      rawCharge+=r4(beta[k0]-beta[j]);if(j!==k0)++badPairs;
+    }
+  assert(rawCharge<=pairCharge&&pairCharge<=starBound);
   let checks=0, negBand=0;const reports=[];
   for(const skew of [false,true]) {
     const index=[];
@@ -192,7 +220,7 @@ function evaluate(f,label) {
     reports.push({skew,bandPoints:index.length,exact,proper,mixed,square,integral});
   }
   console.log(JSON.stringify({label,n,p,c,k,cols:cols.length,
-    ell:cols[1].alpha-cols[0].alpha,q,fullModes:freqs.length,checks,negBand,reports}));
+    ell:cols[1].alpha-cols[0].alpha,q,fullModes:freqs.length,checks,negBand,badPairs,rawCharge,pairCharge,starBound,reports}));
 }
 
 evaluate(x=>x**3,'pure');

@@ -77,3 +77,37 @@ Writing \(V=n^{a_0}\), at the natural \(g\ge T/(Ln^4)\) scale
 Since \(Q^{-1}\le L n^{-1-\delta}\), (2) holds with a fixed-power margin if \(12a_0>25/2-3\delta/2\), with epsilon chosen smaller than the slack. This covers near-full bands \(a_0=1-o(1)\) for any fixed \(\delta>1/3\). Every dominant band has \(a_0\ge (3+\delta)/4-o(1)\) by \(T_E\le 16V^4 I_4\), so all dominant amplitudes are covered when \(\delta>7/9\). These are sufficient, strict gates; they may improve with the measured \(I_4,T_6,Q,g,D\). At an already fixed symmetric \(A\), the actual-\(\rho\) form (2) is the appropriate conditional statement independently of the contradiction reduction.
 
 There is no proof of the global fifth-power theorem from (2). The same proper, positive histogram satisfies \(\|\sum_{R:\ell_R=\ell}\omega_R\|_{\ell^\infty_\ell}\le LR/Q\): at each fixed actual row pair one integer column difference determines the second score given the first, and all its noncentral binary lifts are divisor-small. Thus absolute scores in the **same** weighted sum give the upper \(LR\sqrt{T_E T}/Q\) by Fourier Cauchy. The resulting \(Qg^4\le LD^2\sqrt{T_ET}\) is still at a sixth-power endpoint on the natural near-full scales. A sharper global matched upper, or a sharper real privacy-frequency subtraction, is required. There is no supply of a second ordinary-prime divisor of \(\ell\) in this argument.
+
+## 5. A stronger strict gate from the real conflicting-root stars
+
+The previous worst-entry bound is unnecessary for actual raw conflicts. Continue on **the same** native and angle-blind column trim, and fix the same two actual rows and active common columns \(Y\) as in §3. For each slot \(j\) and named raw value \(z\), form the physical star \(Y_{j,z}=\{y\in Y:y_j=z\}\). The \(\beta_y\) on this star are exactly \(\operatorname{offset}+P(b)\) for its actual mate \(b\) in that binary pair (offset \(P(z)\) or \(P(z)-c\)). The same mate occurs at most \(L\) times because the other pair's off-center score is exact. Thus for the actual mate set \(B\subset A\), \(d=|B|\), the nonnegative quadratic form with unweighted star incidences satisfies
+\[
+ S_{j,z}:=\sum_{y,y'\in Y_{j,z}}r_4(\beta_{y'}-\beta_y)
+ \ \le\ L\int |F_A|^4|F_B|^2
+ \ \le\ L I_4^{1/2} T^{1/2}(2d/n)^{5/4}.
+ \tag{3}
+\]
+For the last inequality apply Hölder \(\|F_A\|_{16/3}^4\|F_B\|_8^2\), then interpolate the first factor by \(I_4^{1/2}T^{1/4}\). The second is bounded by \(T^{1/4}(2d/n)^{5/4}\), because \(B\cup(-B)\subset A\) is symmetric, its unweighted \(T_8\) dominates \(T_8(B)\), and exact symmetric ratio extremality applies to this actual set. This is the new saving over interpolating by the size of the entire alphabet. It remains valid for nonsymmetric mate sets; their precise inherited upper need not have constant one.
+
+For stars \(Y_{j,z},Y_{j',\pm z}\), the unweighted cross sum with \(r_4\) is at most \((S_{j,z}S_{j',\pm z})^{1/2}\) by Cauchy in \(K_W\), and its entries are nonnegative. Every bad opposite-column pair with a shared actual root or antipode appears in at least one such cross sum. Sum over the finitely many slot/sign patterns and use the arithmetic-geometric mean inequality in each. Since the actual \(w_y\) have bounded subpower variation, \(|g_4|\le D\), \(\sum_{j,z}|B_{j,z}|\le4|Y|\ll Q\), and \(\max d\le \rho Q\), this pays the **absolute** mixed contribution of all these pairs by
+\[
+  L D I_4^{1/2} T^{1/2} Q\,(\rho Q)^{1/4}/n^{5/4}
+\]
+at each true row pair. In particular there is no assumption that bad terms have a favorable sign, nor an inclusion-exclusion deduction from a signed bound on overlapping stars. The diagonal and the three exact repeated-score cases still cost \(L D I_4 Q\). Some cases are counted twice, harmless for an absolute upper.
+
+Consequently an alternative to (2)'s proper gate, with its identical signed conclusion, source, weights, lag, and histogram upper, is
+\[
+ \frac{g^4}{D^2}
+ \ \gg\ \frac{L D}{Q}
+      \left[I_4+\sqrt T\,(\rho Q/n)^{1/4}\right] .
+ \tag{4}
+\]
+This used \(I_4^{1/2}\le Ln\); retain the corresponding \(I_4^{1/2}/n\) factor in (4) for finer actual parameters. Either gate may be used when supplied by the measured dyad. In the natural regime the right side decreases as \(Q\) increases, so use \(Q=T/(Ln^4)\) and the \(\rho\) from §2. Dividing by \(D n^2\), the new raw-conflict expenditure is \(\ll L n^{-(5+3\delta)/8+\epsilon/4}\), and the exact repeated-score expenditure \(\ll L n^{-1-\delta}\). The natural mixed lower divided by \(D n^2\) is \(\gg L^{-1} n^{\delta+12a_0-13}\). The new strict gate is therefore
+\[
+                12a_0>(99-11\delta)/8.
+\]
+This covers near-full bands when **\(\delta>3/11\)**, and all dominant amplitudes when **\(\delta>27/35\)**. The fixed positive margins absorb \(\epsilon\) and the subpower losses. No new prime or alphabet is introduced by this improvement, and it does not touch the sixth-power matched upper in §4.
+
+One can additionally require the fourth multiplicity to count **new physical quartets**, avoiding all sixteen roots and their antipodes and internally distinct up to sign, while keeping the same \(g_4(\ell)\). For \(\ell\ne0\), any one forbidden named root or any one specified repeat/antipode pattern in that quartet costs \(Ln\): fix the common root or one remaining slot, then price an exact pair; a central residual can occur for only \(O_P(1)\) choices (unless an antipodal matched pair cancels, in which case the residual is the nonzero \(\ell\)). Thus replacing \(r_4\) by this rectangle-dependent physical \(r_4^{\mathrm{new}}\) changes the signed sum by at most \(RDLn\), even if some removed terms had the opposite sign. Whenever \(g^4/D^3\gg Ln\) this leaves the signed lower intact. In particular the explicit sufficient gate \(12a_0>(99-11\delta)/8\) implies this at the natural scales, since the standard \(T\le Ln^6\) gives \(\delta\le1+o(1)\). The new roots can lie anywhere in the same measured \(A\); this last claim does not place them in \(A_p\). More generally the same proof permits any bounded menu of additional true early forbidden roots, at the same linear cost in its size, selected separately for each original rectangle.
+
+The accompanying finite true-cubic regression tests the exact four-root recuts and the real overlap-star cross charges, as well as the two mixed quadratic forms on a finite torus whose full fourth coefficients have no aliases. It does not presume exact ratio extremality for the fixture or certify an asymptotic gate.
