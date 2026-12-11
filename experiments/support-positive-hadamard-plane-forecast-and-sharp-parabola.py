@@ -842,6 +842,78 @@ def matching_power_probe_banks():
             print('REAL MATCHING-POWER PROBE BANK',dict(kappa=kappa,exponent=k,actual_equal_octet=(A,D),
                 native_h=hs,native_t=ts,shifts=B,rank=len(hs)*len(B),private=ports(B)),flush=True)
 
+
+def heavy_markoff_fibre_obstruction():
+    from collections import Counter
+    def mahler(s):
+        return (9*s**4,3*s-9*s**4,1-9*s**3)
+    def were(s):
+        return (1+6*s**3,1-6*s**3,-6*s*s)
+    def tet(a,c,s,F):
+        return (a,)+tuple(c*x for x in F(s))
+    def signed_proper(L,R):
+        A=[x for x in L if x>0]+[-x for x in R if x<0]
+        B=[x for x in R if x>0]+[-x for x in L if x<0]
+        assert len(A)==len(B)==4
+        def sub(S):
+            S=[x**3 for x in S]
+            return {sum(Y) for k in range(5) for Y in combinations(S,k)}
+        return sub(A)&sub(B)=={0,sum(x**3 for x in A)}
+    seen={}
+    base=None
+    for a in range(1,101):
+        for c in range(1,101):
+            t=a**3+2*c**3
+            if t in seen and len({a,c,*seen[t]})==4:
+                b,d=seen[t]
+                base=(a,c,b,d,t)
+                break
+            seen[t]=(a,c)
+        if base is not None: break
+    assert base is not None
+    ds=((12,1,10,9,1729,mahler,1),(*base,were,2))
+    for a,c,b,d,T,F,offset in ds:
+        assert a**3+offset*c**3==b**3+offset*d**3==T
+        N=2304
+        if offset==1: xs=ys=range(7,6*N+7,6)
+        else:
+            K=3
+            while d*K*K<=4*c or d*K**3<=8*c: K+=1
+            assert c*N>d*(K+1)**2
+            xs=range(N,2*N); ys=range(K*N,(K+1)*N)
+        rows=[tet(a,c,s,F) for s in xs]
+        other=[tet(b,d,s,F) for s in ys]
+        A={a,b}|{abs(x) for L in rows+other for x in L[1:]}
+        assert len(A)==6*N+2 and all(sum(x**3 for x in L)==T for L in rows+other)
+        H=[sum(z) for z in rows]; assert len(set(H))==N and max(H)<0
+        for L in rows[:12]:
+            h,U,V,W=had(L)
+            X,Y,Z=(Fraction(-2*u,h) for u in (U,V,W))
+            mu=X*X+Y*Y+Z*Z-X*Y*Z
+            assert mu==Fraction(64*T-4*h**3,3*h**3)<0
+        prop=sum(signed_proper(L,R) for L in rows[:64] for R in other[:64])
+        assert prop>4000
+        perprime=[]
+        menu=tuple(range(1,7))
+        for q in (101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181):
+            assert T%q
+            squares={x*x%q for x in range(1,q)}
+            def pattern(h):
+                h%=q
+                if not h: return None
+                lam=T*pow(h*h,-1,q)%q
+                if lam in menu: return None
+                return tuple(int((lam-b)%q in squares) for b in menu)
+            allowed=Counter(u for h in range(q) if (u:=pattern(h)) is not None)
+            obs=Counter(u for h in H if (u:=pattern(h)) is not None)
+            deg=3 if offset==1 else 2
+            mingap=deg*((N+q-1)//q)
+            assert all(m<=mingap*allowed[u] for u,m in obs.items())
+            perprime.append((q,max(obs.values())/N))
+        print('TRUE HEAVY LINE-FREE MARKOFF NO-RARE-PATTERN SUPPLY',dict(
+            target_class=offset,base_constants=(a,c,b,d,T),early_cells=N,completions=N,alphabet=len(A),
+            maxroot=max(A),proper_checked=(prop,4096),best_fixed_pattern_audit=perprime),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -867,3 +939,4 @@ if __name__=='__main__':
     markoff_recut_forecast_rank()
     actual_five_markoff_kummer_receipt()
     matching_power_probe_banks()
+    heavy_markoff_fibre_obstruction()
