@@ -2,7 +2,7 @@
 
 This follows the [stable two-orbit](support-pure-secant-galois-two-orbit-receiver.md) and [stable three-orbit theta](support-pure-secant-galois-three-orbit-theta.md) receivers for the old pure integer octets. Those concern **stable subsets over \(\mathbb Q\)**. Here the six lines at the actual third secant point \(p\) form one transitive orbit, but the action may preserve a block system. A stable block *partition* does not give a stable individual block. The two block sizes lead to different geometric objects and different arithmetic field quotients.
 
-Work on the original \(X_c:\sum_{i=1}^4Z_i^3=cT^3\), \(c\ne0\), in the nodal direction chart with six distinct lines. The root absorbs the degenerate direction charts separately. Heights of the true third \(p\) are \(M^{O(1)}\). Over \(K_c=\mathbb Q(\zeta_3,\sqrt[3]c)\), carry \(X_c\) to the fixed Fermat threefold and use its fixed Fano \(S\), theta \(\Theta\), and intermediate Jacobian \(B\). Write \(L=M^{o(1)}\).
+Work on the original \(X_c:\sum_{i=1}^4Z_i^3=cT^3\), \(c\ne0\), in the nodal direction chart with six distinct lines. Degenerate direction charts are treated separately in the main line. Heights of the true third \(p\) are \(M^{O(1)}\). Over \(K_c=\mathbb Q(\zeta_3,\sqrt[3]c)\), carry \(X_c\) to the fixed Fermat threefold and use its fixed Fano \(S\), theta \(\Theta\), and intermediate Jacobian \(B\). Write \(L=M^{o(1)}\).
 
 ## 1. Two size-three blocks: a quadratic Kummer point, not a rational theta point
 
