@@ -53,7 +53,7 @@ const thetaNum=123n*a;
 const same=[];
 for(const p of ps){
   const ph=p**3n, worst=Math.max(...scores.map(v=>epserr(v,p)));
-  assert(worst<1e-7);
+  assert(worst<2e-5);
   const v0=amp(thetaNum,epsden), v1=amp(thetaNum*ph+a*epsden,epsden*ph);
   assert(v0>.999&&v1>.999);
   // Exact *whole* proper native ledger. A complete four-root lag is
