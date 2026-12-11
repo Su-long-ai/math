@@ -1,0 +1,18 @@
+name: Fixed c quadratic gap field receivers
+on:
+  push:
+    branches: [support/fixed-c-quadratic-gap-field-receivers]
+    paths:
+      - 'experiments/support-fixed-c-quadratic-gap-field-receivers.py'
+      - '.github/workflows/support-fixed-c-quadratic-gap-field-receivers.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    name: Original integer fixed levels and same-native modular cuts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B experiments/support-fixed-c-quadratic-gap-field-receivers.py
