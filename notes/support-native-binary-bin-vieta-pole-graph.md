@@ -165,7 +165,13 @@ relations. The $w^2$ and $1/w$ coefficients in
 \[
  u+v'\mu^{-2}=0,\qquad u t_1+v' t_2\mu=0.
 \]
-If $u=0$ then all four $S$ coordinates are zero,
+If one uses the stronger usual original score-injective
+palette, there is a shortcut: $S_2=a^2S_1$ in the pure
+case identifies the scores of two distinct true roots;
+if $a=1$ it identifies the true residues directly.
+Either contradiction suffices. For the stated weaker
+role-wise hypothesis, continue as follows. If $u=0$
+then all four $S$ coordinates are zero,
 contrary to $t\ne0$. Hence $t_1=\mu^3t_2$, so
 $\mu^3=-1$ in the native bin. In the pure case
 this means (3) actually has equal squareclasses.
@@ -342,3 +348,28 @@ $Ln^4$ deletion costs a power-small proportion
 whenever this genuine aggregate $W\gg T/(LP)$ and
 $P<n^{1+\delta-\epsilon}$. No newly sampled modular
 vertices or relocated prime are used in this comparison.
+
+
+## Independent GitHub evidence
+
+[The native-bin regression passed](https://github.com/Su-long-ai/math/actions/runs/48879149818/job/150315764532)
+on the [pinned source](https://github.com/Su-long-ai/math/blob/d1373c32d4e7d490d81437d4245f7f355c49b96a/experiments/support-native-binary-bin-vieta-pole-graph.js).
+The finite algebra test enumerates the signed anti-clean
+residue vertices at $p=31,37,43,61$, with one pure and
+three nonpure profiles. Across those checks the maximum
+tag-atom neighbor count was ten and the maximum sampled
+good codegree was twelve. The pure matched graphs were
+all excluded as predicted; each nonpure profile retains
+four matched atoms on which the nonlinear deck analysis
+is genuinely needed. These are finite residue tests.
+
+A separate construction inside the same run finds six
+actual integer original octets, all with eight distinct
+old raw and score residues, a common exact nonzero $c$
+and a nonzero row-score lag both divisible by the same
+old prime. Three have a genuine rational Vieta pole
+there and three do not: at $p=29$ the pure denominators
+are $4031,5$, the $\kappa=-7$ denominators are $58,21$,
+and at $p=41$ the $\kappa=1$ denominators are
+$6519,10220$. This explicitly verifies that the native
+matching does not imply pointwise absence of poles.
