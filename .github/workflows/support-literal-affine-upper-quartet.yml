@@ -1,0 +1,19 @@
+name: Literal affine upper-pair quartets and fresh collision cases
+on:
+  push:
+    branches:
+      - research/support-fresh-pricing
+    paths:
+      - .github/workflows/support-literal-affine-upper-quartet.yml
+      - experiments/support_literal_affine_upper_quartet_collision.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  true-pure-and-nonpure-quartets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Physical CRT images and exact small-field collision counts
+        run: node experiments/support_literal_affine_upper_quartet_collision.js
