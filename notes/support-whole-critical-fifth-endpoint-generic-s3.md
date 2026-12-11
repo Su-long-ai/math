@@ -218,3 +218,145 @@ the full unmasked true stock. A density conclusion for reducibility
 from fifth-scale mass alone is therefore false even at the intended
 critical height; any valid excess-sensitive version needs an
 additional quantitative mechanism.
+
+## 5. Independent \(S_3\) edge fields at the full fifth-scale endpoint
+
+There is also an endpoint analogue of the [original high-excess graph
+statement](https://github.com/Su-long-ai/math/blob/d370007fba62fee2c904cd9a5700f7d3445b71e7/checkpoints/original-quartic-difference-discriminant-fourier-and-square-sieve.md#a-complete-graph-of-genuine-quartet-differences-can-have-independent-s_3-fields),
+with fewer edges. Choose \(s\) with probability \(r(s)^2/T\), where
+\(r(s)\) is the original ordered four-root representation count
+on \([1,N]\). Sample \(v\) independent genuine quartets conditioned
+on this exact integer \(s\). Given a fixed simple graph on those vertices
+with \(m\le(3/10-\epsilon)\log_2\log N\), \(v=O(\log\log N)\), with
+probability \(1-o(1)\) all the raw roots are distinct, all its edges
+are proper, and the joint splitting-field Galois group is \(S_3^m\).
+This is genuinely the true \(r(s)^2\)-weighted model, not the
+\(r(s)^v\) model. No corresponding conclusion is reached for general
+sparse input, or for edge counts comparable to \(\log N\).
+
+### A true conditional approximation for the four-root roster
+
+Take \(L=\log N\), \(K=L^{100}\), and \(Q\) a product of at most two
+distinct inert primes near \(P=L^{3/10}\).
+Let \(R_{s,Q}(\mathbf r)\) count actual ordered quartets at that exact
+\(s\) and in raw residue \(\mathbf r\bmod Q\). A residue vector is called
+good here if at every \(p\mid Q\) at least one of its four slots is a
+\(p\)-unit. For good vectors there is a scalar \(B_s\), independent of
+\(\mathbf r\), such that
+\[
+ \sum_s\sum_{\mathbf r\ {\rm good}}
+ \left|R_{s,Q}(\mathbf r)-Q^{-3}B_s\,
+  {\bf1}_{\sum r_i^3\equiv s\ (Q)}\right|^2
+ \ll_\epsilon N^5 L^{-3+\epsilon}.
+ \tag{*}
+\]
+To see the key no-loss Parseval step, use aligned arcs centered at
+\(a/b+j/Q\), \((b,Q)=1\), \(b\le K\), \(j\bmod Q\), with common
+width \(K/N^3\). These centers are distinct for reduced \(a/b\), and
+the arcs are disjoint for large \(N\). On such an arc the bounded
+period approximation of each restricted Weyl sum has coefficient
+\[
+ Q^{-1} b^{-1} S(b,a)\, e_Q(j r_i^3).
+\]
+The four-fold product and the Fourier coefficient at \(s\) sum
+over \(j\) to \(Q^{-3}\mathbf1_{\sum r_i^3=s\ (Q)}\) times one scalar
+\(B_s\), incorporating the common archimedean integral.
+By Parseval and the same bounded-period errors as above, the
+total squared error here, over all residue labels, is
+\(O(N^3 L^{O(1)})\).
+
+On any remaining arc of \(\mathcal M_{QK}\) whose center denominator
+is divisible by \(p^2\) for some \(p\mid Q\), the fixed residue
+complete average for a \(p\)-unit slot is exactly zero: translate
+the summation variable by the top local digit; its phase is
+a nonconstant linear character since \(3r_i^2\ne0\bmod p\).
+For a good label this makes the product of the four sums
+\(O(N^3L^{O(1)})\), again giving \(O(N^3L^{O(1)})\) squared error
+after integration and the polylogarithmic label count.
+Every other point outside the aligned arcs has all its shifts by
+\(j/Q\) outside \(\mathcal M_K\). Indeed this is already known outside
+\(\mathcal M_{QK}\); inside it, when the \(Q\)-part of the reduced
+denominator is squarefree, the coprime denominator \(b\) is
+unchanged under these shifts. If \(b\le K\) then the unaligned point
+has displacement \(>K/N^3\), and if \(b>K\) none of its centers can
+enter \(\mathcal M_K\). Different small-denominator centers are much
+further apart than these polylogarithmic widths. On this last set use
+the exact finite Fourier identity
+\[
+ \sum_{r\bmod Q}|f_{N,r;Q}(\alpha)|^2
+      =Q^{-1}\sum_{j\bmod Q}|f_N(\alpha+j/Q)|^2
+\]
+and its fourth power (Jensen). It bounds the sum over all four-slot
+label vectors of the relevant squared product integral by the ordinary
+eighth-moment minor bound, \(O_\epsilon(N^5 L^{-3+\epsilon})\).
+This proves (*) with no \(Q\) penalty in its squared label norm.
+
+Let \(\nu_{s,Q}=R_{s,Q}/r(s)\) and \(U_{s,Q}\) be uniform on the
+full set of \(Q^3\) raw residue vectors with prescribed cube score
+\(s\bmod Q\). The good part of the model in (*) is a constant on
+its allowed labels; subtracting the actual good-part mean loses at most
+a factor two in its \(\ell^1\) error, regardless of the value of \(B_s\).
+Cauchy over \(Q^4\) labels and then with the true \(r(s)^2/T\) measure
+costs \(O_\epsilon(Q^2 L^{-3/2+\epsilon})\) in expected total variation.
+Under \(U_{s,Q}\) the bad part costs \(O(P^{-3})\). Under the actual
+weighted stock it costs \(O(P^{-4}+L^{-3/8+\epsilon})\): by the one-prime
+count from §3 the event that the four source coordinates are zero
+modulo \(p\) has probability \(O(p^{-4})\) in the local model (the
+opposite four raw coordinates have only \(p^3\) admissible vectors,
+with the all-zero eight-vector separately having mass \(p^{-5}\)).
+It follows that
+\[
+ \mathbb E_{s\sim r(s)^2/T}\|\nu_{s,Q}-U_{s,Q}\|_{\rm TV}
+  \ll_\epsilon L^{-3/10+\epsilon}.
+\]
+Taking \(v\) independent vertices at this same exact \(s\) multiplies
+the error by at most \(v\), by the product total-variation estimate.
+The model \(U_{s,Q}\) is exactly the product over the named primes
+at this same true score.
+
+### No need to avoid primes dividing a product of discriminants
+
+For a nonempty subset \(J\) of the graph edges, write \(D_e\) for the
+literal discriminant and use the centered quantity
+\[
+ Z_p={\bf1}_{\prod_{e\in J}(\frac{D_e}{p})=-1}-\tfrac12 .
+\]
+If \(\prod_{e\in J} D_e\) is a rational square or zero,
+\(Z_p=-1/2\) at **every** bank prime. This avoids the false
+claim that a fixed prime bank of polylogarithmic size must miss
+many divisors of each polynomial-height product.
+
+In the uniform local model at any fixed \(s\), the mean of
+\(\prod_{e\in J}(\frac{D_e}{p})\) is \(O(1/p)\). Condition on
+all but the endpoints of one actual edge: all other factors now
+give independent bounded gauges on the two remaining vertices,
+and the discriminant-sign kernel \(O(p^2)\) on the \(p^3\)-row
+roster gives the normalized \(O(1/p)\) using coefficient-label
+multiplicity at most 24. The singular-indicator bound in that same
+kernel and a union bound give \(O(m/p)\) probability of any zero
+sign. Thus the model's conditional mean of \(Z_p\) is \(O(m/p)\).
+At distinct \(p,q\) their conditional model expectations multiply,
+so the true cross moment is
+\(O_\epsilon(m^2/P^2+vL^{-3/10+\epsilon})\).
+The \(p=q\) terms cost \(O(1/|\Pi|)\).
+Squaring the prime-bank mean thus bounds each square-or-zero
+relation by \(O_\epsilon((1+v)L^{-3/10+\epsilon})\).
+The union over \(2^m-1\) nonempty subsets remains \(o(1)\) for the
+stated strict exponent (choose the auxiliary analytic \(\epsilon\)
+smaller than the graph margin). The marginal results of §3 also
+exclude non-\(S_3\) edge types and improper or overlapping
+root pairs with probability \(o(1)\), by a union over \(O(v^2)\) pairs.
+Independent discriminant classes then give linearly disjoint
+normal \(S_3\) fields, by the sign/normal-subgroup argument in the
+linked checkpoint.
+
+The same statement holds on the critical primitive alphabet of §4:
+full original pair law differs from the dilated core by \(o(1)\),
+and conditional sampling of \(v\) vertices as a whole adds
+at most \(O(v)\) times this error. More explicitly, the probability
+of an external-root quartet at the \(r(s)^2\)-weighted score is
+at most the probability, up to the same marginal factor, of a pair
+containing that root; replacing all conditional vertex laws therefore
+loses \(O(vN^{-5/8})\). Common dilation changes neither a field
+nor a discriminant squareclass. The log-size graph supply by itself
+does not identify a fixed-power excess.
