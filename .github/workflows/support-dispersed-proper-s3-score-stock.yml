@@ -1,0 +1,16 @@
+name: Dispersed actual proper S3 score stock
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-dispersed-proper-s3-score-stock.mjs'
+      - '.github/workflows/support-dispersed-proper-s3-score-stock.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-dispersed-proper-s3-score-stock.mjs
