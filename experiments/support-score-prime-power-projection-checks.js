@@ -204,4 +204,70 @@ for(let t=0n;t<Q;++t) {
 const same=[...buckets.values()].reduce((a,b)=>a+b*b,0n);
 assert(BigInt(bohr)*Q>=same && same*BigInt(buckets.size)>=Q*Q);
 assert(bohr>1);
-console.log(JSON.stringify({outcomes,log,bohr:{group:Number(Q),points:bohr,cells:buckets.size}},null,2));
+// Same physical small composite score host, allowing unequal critical depths.
+const primes30=[{p:2n,b:1},{p:3n,b:1},{p:5n,b:1}];
+const primes100=[{p:2n,b:2},{p:5n,b:2}];
+const mixedOut=[];
+for(const spec of [
+  {B:30n,ps:primes30,P:simple,m:2,x0:31n,shift:6n,r:4,L:8n},
+  {B:30n,ps:primes30,P:pure,m:3,x0:18n,shift:4n,r:4,L:7n},
+  {B:100n,ps:primes100,P:pure,m:3,x0:20n,shift:5n,r:3,L:8n},
+  {B:30n,ps:primes30,P:bad3,m:2,x0:28n,shift:3n,r:4,L:8n}
+]) {
+  const {B,ps,P,m,x0,shift,r,L}=spec,c=P.f(x0)-shift;
+  let X=[c];
+  for(let i=0;i<r;++i) X=X.flatMap(x=>range(0n,L-1n).map(y=>x+pow(B,i)*y));
+  const Xs=new Set(X),lo=x0-75n,hi=x0+75n;
+  const physical=range(lo,hi).filter(x=>Xs.has(P.f(x))&&P.der(x)!==0n);
+  assert(physical.includes(x0));
+  const groups=new Map();
+  for(const x of physical) {
+    const loc=ps.map(({p,b})=>{
+      const regularC=p===2n&&m===2?5:p===3n?5:0;
+      const threshold=p===2n&&m===2?4:p===3n&&m===2?2:1;
+      const alphas=m===3?[0n]:[1n,-1n];
+      const as=alphas.filter(t=>valuation(x-t,p)>=threshold);
+      assert(as.length<=1);
+      if(!as.length) {
+        assert(valuation(P.der(x),p)<=regularC);
+      }
+      return {p,b,C:regularC,a:as[0],d:as.length?valuation(x-as[0],p):0};
+    });
+    const key=loc.map(z=>z.d+':'+String(z.a)).join('|');
+    if(!groups.has(key)) groups.set(key,{loc,rows:[]});
+    groups.get(key).rows.push(x);
+  }
+  for(const {loc,rows} of groups.values()) {
+    const rawRead=(k,loss)=>loc.reduce((prod,z)=>{
+      const ideal=z.d+k*z.b-Math.min(m*z.d,k*z.b);
+      return prod*pow(z.p,Math.max(z.d,ideal-(loss?z.C:0)));
+    },1n);
+    let k=1;
+    const loss=loc.reduce((prod,z)=>prod*pow(z.p,z.C),1n);
+    while(rawRead(k,false)<=(hi-lo)*loss) ++k;
+    const Qx=rawRead(k,true), scoreMod=pow(B,k), Q0=loc.reduce((prod,z)=>
+      prod*pow(z.p,Math.min(m*z.d,k*z.b)),1n);
+    assert(Qx>hi-lo);
+    const targets=loc.filter(z=>z.d>0).map(z=>
+      ({q:pow(z.p,Math.min(m*z.d,k*z.b)),v:P.f(z.a)}));
+    const fixed=X.filter(y=>targets.every(z=>mod(y-z.v,z.q)===0n));
+    const projs=new Set(fixed.map(y=>mod(y,scoreMod)));
+    let prod=1n,ds=1n;
+    for(let i=0;i<k;++i) {
+      const di=loc.reduce((acc,z)=>acc*pow(z.p,Math.min(z.b,
+        Math.max(0,Math.min(m*z.d,k*z.b)-i*z.b))),1n);
+      ds*=di;
+      prod*=1n+(L-1n)/di;
+    }
+    assert.equal(ds,Q0);
+    assert(BigInt(projs.size)<=prod);
+    assert.equal(new Set(rows.map(x=>mod(x,Qx))).size,rows.length);
+    assert(rows.every(x=>projs.has(mod(P.f(x),scoreMod))));
+    mixedOut.push({B:String(B),depths:loc.map(z=>z.d),k,rows:rows.length,
+      frozen:String(Q0),eligible:projs.size,pitch:String(Qx)});
+  }
+}
+assert(mixedOut.some(x=>x.depths.filter(d=>d>0).length>=2 &&
+  new Set(x.depths.filter(d=>d>0)).size>=2));
+
+console.log(JSON.stringify({outcomes,log,mixedOut,bohr:{group:Number(Q),points:bohr,cells:buckets.size}},null,2));

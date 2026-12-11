@@ -57,7 +57,45 @@ using nonnegative integer endpoints. In fact only the regular prefix and the exa
 
 For equal widths \(b_i=b\) with \(|S_i|\le L\), this gives \(O_f((1+rb)L^{r/3+O_f(1)})\) actual roots. More generally a mixed box works at the cubic exponent if every relevant window has \(\log K\le(\log W)/3+o(\log W)\). When \(W=L^r\), \(r\to\infty\), and \(rb\le W^{o(1)}\), the equal-width conclusion is \(W^{1/3+o(1)}\). In particular at \(W\le m^{3-\sigma}\) and \(m\) genuine roots, with any fixed \(\sigma>0\) and the stated subpower errors, such a digital score host is impossible. This excludes this structured case even at the critical raw height \(M\asymp m^2\). It is not the raw small-doubling upper: the box contains scores, need not give any dense raw-AP cover, and has no bounded-rank or small-side-number premise. At any supplied \(\ell\), not necessarily large enough to separate roots and with any genuine raw interval of span \(H\), the same count multiplied by \(1+H/p^\ell\) also gives a common-pitch raw AP cover, with no claim that it has comparable total cardinality in arbitrary cases.
 
-## 3. Small doubling alone supplies no low prime-power projection
+## 3. Arbitrary composite bases for uniformly distributed individual digits
+
+There is a separate extension where the base is an **arbitrary** integer \(B_0\ge2\), not one prime power. Let
+\[
+X=c+\sum_{i=0}^{r-1} B_0^i S_i,\qquad
+ S_i\subset[0,B_0)\cap\mathbb Z,\qquad 1\le L\le B_0.
+\]
+Assume each \(S_i\) is an interval of at most \(L\) integers, or more generally for every divisor \(q\mid B_0\) each mod-\(q\) class contains \(O(1+L/q)\) members of \(S_i\), with one uniform fixed constant. For \(B_0\le M^{O(1)}\), the true occupancy in \([-M,M]\) is
+\[
+M^{o(1)}\,C^{O_f(r+1)} L^{\,r/3+O_f(1)}.                         \tag{4}
+\]
+Here \(C\) can absorb the fixed digit-distribution constant. For \(W=L^r\) and \(r,L\to\infty\), the exponential factor is \(W^{o(1)}\), so this gives the cubic scale, subject to the indicated ordinary height loss. Unlike (2), this extension uses the partial-divisor distribution of the individual digits, not injectivity of an arbitrary alphabet modulo a prime factor.
+
+By the real argument in §2, fix one raw interval \(I\) of span \(H\ll_f B_0^{r/3}\). Remove any actual derivative-zero roots (at most two). Factor \(B_0=\prod p^{b_p}\). At each prime, classify the raw root as regular or in one of the genuinely deep integral critical regions used in §1; set \(d_p=0\) on the regular branch and \(d_p=v_p(x-\alpha_p)\) on a critical branch of order \(m_p\in\{2,3\}\). For good primes critical depth starts at 1. For bad primes it starts at a fixed polynomial-dependent depth and regular branch incurs only a fixed chart loss. The product \(\prod p^{d_p}\) divides the nonzero \(f'(x)\); indeed a polynomial over \(\mathbb Z_p\) with a root \(\alpha_p\in\mathbb Z_p\) factors by \(x-\alpha_p\) over \(\mathbb Z_p\). Thus the product is \(O_f(M^2)\). The number of such depth products supported on primes of \(B_0\) is \(M^{o(1)}\). For example Rankin with any fixed \(\epsilon>0\) gives \((1+M)^{2\epsilon}\prod_{p\mid B_0}(1-p^{-\epsilon})^{-1}=M^{2\epsilon+o(1)}\), since \(\omega(B_0)=o(\log M)\). For each depth vector there are at most \(2^{\omega(B_0)}\) choices of the critical point labels, also subpower. The bounded exceptional prime charts do not affect this.
+
+Fix one such vector and critical-point choice, taking \(m_pd_p=0\) on the regular leaves, and define
+\[
+S=\sum_p d_p\log_{B_0}p,\qquad
+F(k)=\sum_p \min(m_pd_p,kb_p)\log_{B_0}p,\qquad
+R(k)=S+k-F(k).
+\]
+Reading the score modulo \(B_0^k\) imposes a frozen CRT congruence of modulus
+\(D_{\rm fr}=\prod_p p^{\min(m_pd_p,kb_p)}\), centred at the corresponding \(f(\alpha_p)\) in each fixed critical component. The regular component imposes no frozen score digits. For every such score read, raw roots in the chosen branch are in at most \(3^{\omega(B_0)}O_f(1)\) raw CRT classes, of common pitch \(\gg_f B_0^{R(k)}\). To see this, a critical prime has raw pitch exponent at least
+\[
+\max(d_p,kb_p-(m_p-1)d_p-C_p)
+  \ \ge\ d_p+kb_p-\min(m_pd_p,kb_p)-C_p.
+\]
+Use the ordinary local unit-parameter calculation of §1 when the read reveals any *new* digits beyond its critical centre, and otherwise just use the already known raw class mod \(p^{d_p}\). Here \(C_p=0\) for good primes; the fixed \(C_p\) on bad primes covers the higher Taylor offset and the bounded valuation of the unit divided difference. The regular simple or bad-prime chart argument gives the same lower pitch with \(d_p=0\). Products of the finitely many \(p^{C_p}\) are a single polynomial-dependent constant. A high valuation at one prime does not demand proportionally high valuation at the others.
+
+Take the first \(k\ge1\) for which \(B_0^{R(k)}\) exceeds \(H\) times that fixed constant. Each step increases \(R\) by at most 1, and \(R(k)\ge k-2S\). If \(k>1\), then \(S\le R(k-1)\le r/3+O_f(1)\); hence \(k\le r+O_f(1)\) and \(k-F(k)=R(k)-S\le r/3+O_f(1)\). For \(k=1\) these conclusions hold directly. Within \(I\) each eligible CRT class has at most one real integer.
+
+It remains to count the possible score residues **in the frozen class** modulo \(B_0^k\). Read base digits in increasing order. After fixing lower digits, the \(i\)-th digit must obey one residue modulo
+\[
+D_i=\prod_p p^{\min(b_p,\max(0,\min(m_pd_p,kb_p)-i b_p))}\mid B_0 .
+\]
+This is necessary simply by subtracting the previous digits and dividing by \(B_0^i\) at each prime where the frozen congruence still has depth. Higher digits are zero at the precision used here. Extra positions \(i\ge r\) may be padded by the singleton \(0\). With \(\gamma=\log_{B_0} L\) the digit hypothesis bounds each step by
+\(O(1+L/D_i)\le O(LD_i^{-\gamma})\). Since \(\prod_{i=0}^{k-1}D_i=D_{\rm fr}\), the total number is \(\ll C^k L^{k-F(k)}\). Multiply by the number of branches and CRT classes to get (4). This is a real score-host bound, not a covering claim on the unrestricted original input.
+
+## 4. Small doubling alone supplies no low prime-power projection
 
 Fix \(0<\sigma<1\). There are polynomial-height integer hosts \(X\), of size \(W=n^{3-\sigma+o(1)}\), with \(X\) and all its fixed-fold sum and difference sets having at most \(W n^{o(1)}\) points, such that for any fixed \(0<\lambda<C\le 5\) and \(\varepsilon>0\) (choose the construction for these constants),
 \[
@@ -86,4 +124,4 @@ Each frequency in \(X\), and indeed each frequency in any prescribed fixed-fold 
 
 ## Finite verification and limit
 
-The [exact GitHub-only regression](../experiments/support-score-prime-power-projection-checks.js) enumerates actual roots, not merely valid residues, and compares full host and conditional host projections with raw fibres and digit-window budgets. It includes real translated score boxes, mixed widths, critical roots that are only \(p\)-adic, and the fixed bad primes \(2,3\). The exact [first GitHub run](https://github.com/Su-long-ai/math/actions/runs/48783397946/job/149977386777) passed seven fixtures, checking 39,770 host entries, 126 physical root hits, 52 nontrivial critical lifts, eight deep roots, and 12,233 discarded inadmissible conditional residues. The follow-on also checks the finite cyclic version of the real Bohr lower and phase constraints with exact integer arithmetic. These are finite checks, not proofs of asymptotics. A large modular projection is not evidence that a particular true cubic alphabet exists inside the countermodel of §3.
+The [exact GitHub-only regression](../experiments/support-score-prime-power-projection-checks.js) enumerates actual roots, not merely valid residues, and compares full host and conditional host projections with raw fibres and digit-window budgets. It includes real translated score boxes, mixed widths, critical roots that are only \(p\)-adic, and the fixed bad primes \(2,3\). The exact [first GitHub run](https://github.com/Su-long-ai/math/actions/runs/48783397946/job/149977386777) passed seven fixtures, checking 39,770 host entries, 126 physical root hits, 52 nontrivial critical lifts, eight deep roots, and 12,233 discarded inadmissible conditional residues. The follow-on also checks the finite cyclic version of the real Bohr lower and phase constraints with exact integer arithmetic. These are finite checks, not proofs of asymptotics. A large modular projection is not evidence that a particular true cubic alphabet exists inside the countermodel of §4.
