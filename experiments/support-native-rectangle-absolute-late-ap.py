@@ -138,17 +138,18 @@ def main():
     local = dilation_checks(A,m,cut,good,p)
     # Check early intersection for step prime-to-p and a truly p-adaptive
     # step. Every stored row and column is a genuine pair of binary scores.
-    alpha = rects[0][0][0]
+    labels = sorted({r[0] for r in rows})
+    alpha = labels[0]
+    W = 1 + (labels[1]-alpha)//p
     early = {}
     for q in (1, 2, p, p**2):
-        W = 2 + max(abs(r[0]-alpha) for r in rows)//q
-        a = alpha - q*(W//3)
-        number_labels = sum(ap_contains(a,q,W,r[0]) for r in rows)
-        admitted = {r[0] for r in rows if ap_contains(a,q,W,r[0])}
+        number_labels = sum(ap_contains(alpha,q,W,r[0]) for r in rows)
+        admitted = {r[0] for r in rows if ap_contains(alpha,q,W,r[0])}
         exact_lift = Counter(r[0] for r in rows)
         assert number_labels <= len(admitted)*max(exact_lift.values())
         assert len(admitted) <= (1+(W-1)//p if q % p else W)
         early[q] = len(admitted)
+    assert early[1] == 1 < early[p]
 
     n = len(A)
     # A genuinely asymmetric high subset of the original true A. In particular
@@ -167,6 +168,39 @@ def main():
     D = sum(H)
     hats = {}
     hhat = {}
+
+    def g_coeff(s):
+        if s not in hats:
+            ghat = sum(w*exp(-2j*pi*s*t) for (t,_),w in zip(grid,G))
+            count = sum(v*pair_count[s-u] for u,v in pair_count.items())
+            assert count and abs(ghat) > 0
+            hats[s] = (ghat, count)
+        return hats[s]
+
+    # Count real before/after edges in the same c-bank before building the
+    # signed rectangle. Loss at a fixed native c is a statement about the
+    # same unmodified score Fourier coefficient, not about F of the survivors.
+    original_pairs = defaultdict(list)
+    for x,y in combinations(A,2):
+        original_pairs[x**3+y**3].append((x,y))
+    marks = [(L,U,frozenset(L+U),good(*L) and good(*U),u)
+             for u,P in original_pairs.items() for L in P
+             for U in original_pairs.get(u+c,()) if not set(L) & set(U)]
+    marked_edges = marked_removed = 0
+    marked_squared = lost_active = 0.0
+    for x,y in product(marks,repeat=2):
+        if x[2] & y[2]:
+            continue
+        s = c+x[4]+y[4]
+        ghat,rs = g_coeff(s)
+        active = abs(ghat)/rs
+        marked_edges += 1
+        marked_squared += active**2
+        if not (x[3] and y[3]):
+            marked_removed += 1
+            lost_active += active
+    assert 0 < marked_removed < marked_edges
+    assert lost_active**2 <= marked_removed*marked_squared*(1+1e-12)
     full_mass = full_sign = 0.0
     minimum_imag = 0
     masks = Counter()
@@ -180,14 +214,8 @@ def main():
             assert good(*r[1]) and good(*r[2])
         for r,s in product((x,xx),(y,yy)):
             assert sum(z**3 for z in r[2]+s[1]) == sum(z**3 for z in r[1]+s[2])
-        for s in ss:
-            if s not in hats:
-                ghat = sum(w*exp(-2j*pi*s*t) for (t,_),w in zip(grid,G))
-                count = sum(v*pair_count[s-u] for u,v in pair_count.items())
-                assert count and abs(ghat) > 0
-                minimum_imag = max(minimum_imag, abs(ghat.imag)/abs(ghat))
-                hats[s] = (ghat, count)
-        ga,gb,gc,gd = (hats[s] for s in ss)
+        ga,gb,gc,gd = (g_coeff(s) for s in ss)
+        minimum_imag = max(minimum_imag, *(abs(z[0].imag)/abs(z[0]) for z in (ga,gb,gc,gd)))
         omega = (abs(gb[0])/gb[1])**2*(abs(gd[0])/gd[1])**2
         k = x[0]-xx[0]
         assert k % p == 0 and k
@@ -239,6 +267,8 @@ def main():
     assert saw_selective and saw_double
     print(dict(n=n, prime=p, c=c, retainedRows=len(rows), retainedColumns=len(cols),
                actualOrderedPrivateRectangles=len(rects), earlyLabels=early,
+               fixedNativeEdges=marked_edges, fixedNativeEdgesPruned=marked_removed,
+               fixedNativePrunedFourierWeight=lost_active,
                nativeLateMaskVersions=len(budgets), localDilationChecks=local,
                removedRoots=len(cut), unmodifiedFourierMass=D,
                nonrealEdgeRatio=minimum_imag, signedWeight=full_sign, rectangleWeight=full_mass))
