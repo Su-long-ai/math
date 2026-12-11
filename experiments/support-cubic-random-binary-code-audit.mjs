@@ -141,3 +141,40 @@ fixtures({name:'dependent-nonpure',B:[0,1,2,3,4,5,6,9,16],b:[0,0,1,-1,0,7,-3,1,0
 fixtures({name:'independent-perturbed',B:[1,2,4,8,16,32,64,128,3,12],b:[0,0,0,0,0,0,0,0,-1,1],start:[-1,0,3,-2,1,-1,3,0],H:2,f:x=>2*x**3-3*x*x+5*x-7});
 fixtures({name:'clean-pure-taxicab',B:[0,1,2,4,8,16,3,12],b:[1,12,2,24,9,10,18,20],start:[0,0,0,0,0],H:3,f:x=>x**3});
 console.log("PASS rank, highest cubic digits, mixed intervals, set-vs-labelled aliases");
+
+function multivarSig(A) {
+  const n=A[0].length, coeff=[];
+  for(let i=0;i<n;i++)for(let j=i;j<n;j++)for(let k=j;k<n;k++)coeff.push(A.reduce((s,row)=>s+row[i]*row[j]*row[k],0));
+  return coeff.join(',');
+}
+const axes=Array.from({length:4},(_,i)=>Array.from({length:4},(_,j)=>Number(j===i)));
+const opp=a=>a.map(x=>-x);
+const first=[axes[0],opp(axes[0]),axes[1],opp(axes[1])];
+const second=[axes[2],opp(axes[2]),axes[3],opp(axes[3])];
+assert.equal(multivarSig(first),multivarSig(second));
+assert.equal(new Set(first.concat(second).map(String)).size,8);
+chains([-2,-3,1,0],3,g=>{
+  const x=first.concat(second).map(row=>row.reduce((s,v,i)=>s+v*g[i],0));
+  assert.equal(evalScore(x,x=>x**3),0);
+  for(let i=0;i<4;i++)assert.equal(x[2*i]+x[2*i+1],0); // no positive functional on all rows
+});
+const ns=[];
+chains([0,0,0],3,v=>ns.push(v));
+const nsig=new Map();let ternaryIdentity=null;
+for(const r of tuples(ns.length,4)){
+  const a=multivarSig(r.map(i=>ns[i]));
+  if(nsig.has(a)){
+    if(!ternaryIdentity)ternaryIdentity=[nsig.get(a).map(i=>ns[i]),r.map(i=>ns[i])];
+  }else nsig.set(a,r);
+}
+const t=[5,5], add=(x,y)=>x.map((v,i)=>v+y[i]);
+const big1=[[5,0],[-5,0],[0,5],[0,-5]].map(x=>add(t,x));
+const big2=[[3,4],[-3,-4],[-4,3],[4,-3]].map(x=>add(t,x));
+assert.equal(multivarSig(big1),multivarSig(big2)); // a nonnegative rank-2 identity
+assert.equal(new Set(big1.concat(big2).map(String)).size,8);
+chains([-3,1],4,g=>{
+  const x=big1.concat(big2).map(row=>row.reduce((s,v,i)=>s+v*g[i],0));
+  assert.equal(evalScore(x,x=>x**3),0);
+});
+console.log(JSON.stringify({signedTernaryGenuineRank:4,signedTernaryDistinctRows:8,ternaryNonnegative3DPatterns:nsig.size,ternaryIdentity,nonnegativeIdentityRank:2,nonnegativeIdentityRows:big1.concat(big2)}));
+console.log("PASS signed Hessian scope and genuine small-rank cube identities");
