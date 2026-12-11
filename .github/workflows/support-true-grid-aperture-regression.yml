@@ -1,0 +1,15 @@
+name: True cubic shifted-grid aperture regression
+on:
+  push:
+    branches:
+      - support/true-grid-aperture-regression
+    paths:
+      - 'notes/support-true-grid-aperture-regression.md'
+      - 'experiments/support_true_grid_aperture_regression.py'
+      - '.github/workflows/support-true-grid-aperture-regression.yml'
+jobs:
+  exact-integer-grid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_true_grid_aperture_regression.py

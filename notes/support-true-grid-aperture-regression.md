@@ -1,0 +1,9 @@
+# Independent regression: exact cubic aperture ledgers and every-offset native grids
+
+Proof target: [original periodic apertures, §3](https://github.com/Su-long-ai/math/blob/e99be27d2fcdf3af1d518f2c6dad4c241e5235eb/checkpoints/original-true-spectrum-periodic-apertures.md#3-full-original-even-moments-deep-major-cutoff-and-an-every-offset-receiver). This is source verification, not an asymptotic excess example or a universal minor-arc estimate.
+
+- `experiments/support_true_grid_aperture_regression.py` computes the T4 and T8 signed-score distributions by independent ordered physical-root tuple enumeration. It reconstructs the same quotient Fourier polynomial by first grouping positive half-sums into residues and then taking quotient Grams. Exact coefficient equality is the identity for every real offset; the separate direct evaluation at distinct genuine shifted grids is a numerical check, not a continuum argument.
+- There is a pure fixture and a nonpure fixture with three **distinct** original roots giving the same score. The very same modulus is good for both moments and has nonzero aliases in both. Its double retains a genuine T8 alias, while its triple is honestly alias-free. Exact coefficient checks include twelve multiples; the true-threshold and changing winner labels are separately checked across eight actual offsets and the first three multiples.
+- Arbitrarily retuned, disconnected aperture patterns at three different moduli test the pullback integral and overlap accounting using exact rational intervals and Fourier antiderivatives. Nonzero-lag sums over the bank are computed again using integer divisors.
+
+The proof threshold uses the original T4 and n, not the number of distinct scores. Aliasing can only decrease on multiples, though the winning lift labels need not stay fixed. This support does not treat the dense-grid condition as sufficient to reach the open endpoint.
