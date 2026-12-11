@@ -41,7 +41,7 @@ def growth_original(kappa):
     assert len(true_hits)==ints[best]
     assert ints[best]*len(ints)>=len(B)*len(P)
     assert B<=C
-    assert all((rows[2*m] >> (b+a))&1 for b in B for a in C)
+    assert all(((rows[m] << b) & ~rows[2*m]) == 0 for b in B)
     print(f"actual cubic kappa={kappa}, raw n={len(raw)}, "
           f"dyadic counts={[(j,x.bit_count()) for j,x in rows.items()]}, "
           f"m={m}, same translate physical roots={len(true_hits)}")
