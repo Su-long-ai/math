@@ -49,7 +49,7 @@ def check(weights,sides,scores):
 
 if __name__=='__main__':
     rich=[x**3 for x in range(-10,11)]
-    cap,cnt,j=check((7,26,159),(4,3,2),rich)
+    cap,cnt,j=check((4,27,159),(4,3,2),rich)
     assert cap>=3 and cnt[1]>0 and j
     cap,cnt,_=check((6,83,503),(4,3,2),[x**3+5*x for x in range(-12,13)])
     assert cap>=3 and cnt[0]>0
