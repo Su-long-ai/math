@@ -41,6 +41,7 @@ on:
       - experiments/support_ap_cold_primitive_cubic_endpoint.js
       - experiments/support_et_short_cube_true_lifts.js
       - experiments/support_generic_raw_address_rank_increments.js
+      - experiments/support_true_110_root_affine_mod6_certificate.js
   workflow_dispatch:
 
 permissions:
@@ -124,3 +125,5 @@ jobs:
         run: node experiments/support_et_short_cube_true_lifts.js
       - name: Exact generic raw rank increments and post-selected cubic
         run: node experiments/support_generic_raw_address_rank_increments.js
+      - name: True 110-root affine and collective modulus-six certificate
+        run: node experiments/support_true_110_root_affine_mod6_certificate.js
