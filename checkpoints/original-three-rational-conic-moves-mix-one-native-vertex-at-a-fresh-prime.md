@@ -1,0 +1,64 @@
+# Three exact conic moves from one genuine old vertex mix the full fixed-(c,h) surface at a fresh prime
+
+This is a constructive *local* statement on a hypothetical genuine scalar excess. It is strictly stronger than getting broad fresh readings by pooling many different starting vertices. Even **one specified** surviving original vertex gives nearly Haar-distributed fresh lower binary scores and can attain each regular prescribed fresh score by rational solutions conserving its actual cubic gap, its original signed raw defect, its original prime-power residues, and the real phase. The lower binary label is not a formal polynomial interpolant. This is not an upper on the untouched input.
+
+## 1. The genuine fixed surface and harmless exceptional original stock
+
+Depress the fixed cubic as in the [one-chord-pair conic checkpoint](original-native-and-real-conservative-chord-deformation.md), using integer coordinates and an affine scaling of its score, so the normalized polynomial is \(f(x)=x^3+\kappa x\). A true ordered column has upper raw roots \(a,b\), lower roots \(x,y\). Write
+\[
+ h=a+b-x-y,\quad c=f(a)+f(b)-f(x)-f(y),\quad
+ u=a+b+x+y,\quad z=a-b-x+y,\quad v=a-b+x-y .
+\]
+The linear change is invertible away from 2, and the exact cubic equation is
+\[
+ h(u^2+v^2+z^2)+2uvz=t,\qquad t=(16c-h^3-16\kappa h)/3.
+\]
+Indeed fixing the first matching \((a,x),(b,y)\) keeps \(r=(h+z)/2,s=(h-z)/2\) fixed. In the other matching \((a,y),(b,x)\) the corresponding gaps are \((h+v)/2,(h-v)/2\).
+
+Use the same genuine nonzero-gap private source as in the parent notes. Remove \(h=0\), \(t=h^3\), any antipodal pair within the column in the depressed coordinates, and zero midpoint norm for either matching. Their original scalar edge count is \(Ln^5\) in total. To check: for a given nonzero \(c\), the second condition specifies at most three \(h\) via \(4c=h^3+4\kappa h\), and a prescribed \((c,h)\) has at most \(Ln\) proper noncentral vertices by the three-root factorization already proved. Sum these per-level caps against \(\sum_c q_c\le n^4\). A raw linear coincidence specifies a fourth root from three, with \(Ln^2\) opposite vertices at its gap. For zero norm on a matching, \(4c=r^3+s^3+4\kappa(r+s)\ne0\), a fixed noncentered binary score with divisor-many possible integer \((r,s)\); and \(r(a+x)^2+s(b+y)^2=0\) then gives at most two midpoint slopes, hence at most \(O(n)\) physical vertices per matching and chosen pair of gaps. All estimates are on the genuine initial A, before fresh modulo testing. They can be charged over the old \(p\)-bank by the divisors of the original nonzero gap, as in the earlier source.
+
+At such a starting vertex, for all but \(L\) fresh primes in a polynomial-scale bank, its reductions have \(q\nmid 6hc(t-h^3)\), \(z_0^2\ne h^2\), and \(hz_0^2\ne t\), with fixed denominators cleared. The last test is exactly nonzero first midpoint norm up to a nonzero fixed factor. Other prescribed initial nonzeros such as the initial chart's chosen midpoint can be included at the same cost. Below \(q\) is a good odd prime and all counts refer to this actual surface over \(\mathbb F_q\).
+
+## 2. Three moves and a uniform estimate with actual transition weights
+
+First fix \(z=z_0\) and independently redraw a point on its affine conic; next fix its new \(v\) and redraw; finally fix the resulting \(z\) and redraw once more. Each redraw is uniform on the relevant affine conic where regular. The same conclusion holds, up to \(O(q^{-1})\) in total variation, for the ordinary rational line parametrization with a uniform affine parameter and its finite number of omitted/bad points per *good* conic.
+
+For fixed \(z,v\) the exact number of possible \(u\)'s is
+\[
+ N(z,v)=1+\chi(D_z(v)),\qquad
+ D_z(v)=(z^2-h^2)v^2+h(t-hz^2)
+\]
+with \(\chi(0)=0\). This kernel is symmetric in \(z,v\). Call \(z\) regular if \((z^2-h^2)(t-hz^2)\ne0\). On these rows \(d(z)=\sum_vN(z,v)=q+O(1)\), by the quadratic character sum. There are at most four exceptional rows of size at most \(2q\); the first move enters an exceptional intermediate \(v\) with probability \(O(1/q)\) since \(N\le2\). Such events may be marked failed without a false lower bound on their degree.
+
+The two nonzero branch locations of \(D_z(v)\) have squares
+\[
+                    \lambda(z)=h(hz^2-t)/(z^2-h^2).
+\]
+This is a nonconstant fractional-linear function of \(z^2\) because \(t\ne h^3\). If \(z'\) is regular with \(z'\ne\pm z_0\), the two quadratics in \(v\) have disjoint simple zeros over the algebraic closure. Their product has four simple zeros, so the ordinary one-variable quadratic character bound gives \(\left|\sum_v\chi(D_{z_0}(v)D_{z'}(v))\right|=O(\sqrt q)\). The two single terms have bounded sums. Removing the finitely many singular intermediates changes the unweighted sum by \(O(1)\). With the actual row denominators retained,
+\[
+ \mathbb P(z')=\sum_{v\,\mathrm{regular}}
+       \frac{N(z_0,v)N(z',v)}{d(z_0)d(v)}
+       =q^{-1}+O(q^{-3/2}) .
+\]
+Each of the remaining boundedly many final coordinates has probability \(O(1/q)\) on these nonfailed moves. Thus after two moves the final *one* coordinate is within \(O(q^{-1/2})\) in total variation of uniform. The true surface has \(q^2+O(q)\) affine points by the same row count; its uniform law's \(z'\)-marginal differs from uniform by \(O(1/q)\). Redrawing the **third** conic at \(z'\) therefore makes the whole ordered surface point \(O(q^{-1/2})\)-close to uniform. Two consecutive moves do not assert that the entire point is already uniform: the old conditional bias in the intermediate coordinate matters. This is an average over all conic rotations, not a spectral-gap claim for a fixed Markoff group generator or for integral Vieta moves.
+
+## 3. The measured lower cubic score, not just one rotation coordinate
+
+Let \(\beta=f(x)+f(y)\) be the new lower binary score and \(S=x+y\). For the regular \(S\ne0,-h\), the two independent physical binary lifts (lower and upper) at fixed \(\beta\) have squared raw differences
+\[
+ R_1(S)=\frac{4\beta-S^3-4\kappa S}{3S},\qquad
+ R_2(S)=\frac{4(\beta+c)-(S+h)^3-4\kappa(S+h)}{3(S+h)}.
+\]
+Outside a bounded list of \(\beta\)'s (exclude \(0,-c\) and the two numerator zeros at the other denominator's pole), \(R_1\) has a simple pole at zero where \(R_2\) is a unit, and \(R_2\) has its own simple pole at \(-h\) where \(R_1\) is a unit. Neither they nor their product are squares in the function field. The sum of \((1+\chi(R_1))(1+\chi(R_2))\) over regular \(S\) is therefore \(q+O(\sqrt q)\) with an absolute constant (bounded degree). This is exactly the number of ordered original-coordinate surface points in that generic fibre. The omitted \(S\)'s add nothing for generic \(\beta\); even at their exceptional values, each centered lower or upper pair contributes at most \(O(q)\) because the other sum is nonzero and has at most two choices. Every exceptional fibre has \(O(q)\) points. The actual \(\beta\)-pushforward of surface Haar is consequently \(O(q^{-1/2})\)-close in total variation to uniform on \(\mathbb F_q\). This holds for each single initial regular true column after the three moves, not just on a bank-averaged population of different columns.
+
+A deterministic existence strengthening is useful. For each nonexceptional \(\beta\) its \(q+O(\sqrt q)\) solutions include points at regular \(z'\ne\pm z_0\): the finitely many forbidden \(z'\)-conics have at most \(O(1)\) intersections with a generic score fibre, except for possibly finitely many further constant values on degenerate components. This also follows by the two distinct poles at infinity on every nonsingular matched conic, where a positive lower binary score cannot be constant. For degenerate conics use their boundedly many line components and exclude any constant value; the bound is independent of \(q\). Every usable regular final \(z'\ne\pm z_0\) in the two-step formula has \(\gg q\) possible intermediate \(v\)'s (each individual summand counts at most four pairs). Then fixing that final \(z'\) reaches its chosen regular point on the third conic. Omitted affine parameter directions and bad intermediate midpoint chart positions exclude at most boundedly many of these choices: on a nonsingular conic a forbidden midpoint-zero line has bounded intersection, and a fixed target's missing vertical-direction predecessor is confined to a bounded coordinate fibre. Alternatively use the full projective conic parametrization and overlapping regular charts. Thus **every** fresh lower score outside a bounded exceptional set can be prescribed, not merely some positive-density family. The same proof realizes an individually named final point with generic \(z'\) and avoids a finite list of intermediate degeneracies. The target's upper score is then forced to be \(\beta+c\); it is not an additional independent free coordinate.
+
+## 4. Honest rational realization with the earlier old-prime, real-place and Fourier requirements
+
+Each genuine conic redraw is the literal two-chord exact continuation from the preceding checkpoint, with the alternate pairing on the second move. At rational level each move preserves both \(h\) and \(c\). The original fixed chord pair is **not** generally preserved by their composition. At any prime power dividing the old gap all coordinates can remain congruent to their initial values: choose the rational line parameter in the suitably normalized near-zero chart, a multiple of the old gap (with fixed coefficient factors as necessary) and unit denominator there. This argument also holds at later steps since their old-prime coordinates are integral and already congruent to the starting ones. Three independently tiny real parameters retain any prescribed fixed inverse-polynomial closeness of true raw roots and quartet phases; all coordinate heights remain polynomial after the fixed number of rational operations. The input's surviving true row or row pair can stay untouched.
+
+At one or a fixed number of suitably good fresh primes, a desired triple of allowed conic parameters is imposed by the ordinary Chinese remainder theorem simultaneously with the old constraints. For the generic targets above finite projective exceptional directions can be avoided as just explained. For random realizations at a bank of primes, choose each independent parameter from a polynomial grid much larger than the fresh modulus, scaled by the old-gap factor and a common huge prime denominator. Its distribution modulo each eligible fresh prime differs negligibly from the uniform parameter; at later stages reductions are rational functions of earlier parameters. Over regular intermediates all chosen charts reduce to an ordinary rational conic parametrization except for \(O(1)\) bad points; it suffices to use the alternate endpoint chart when the chosen midpoint vanishes. A fixed polynomial bank can be treated marginally in this distribution; simultaneously prescribing values by direct CRT is asserted for only boundedly many primes. Identical fresh readings forced by a shared old cell are not counted as independent coordinates.
+
+The finite algebraic avoidance used to compute the exact old and new Fourier ratios in [§2 of the previous proof](original-native-and-real-conservative-chord-deformation.md#2-exact-recomputed-numerator-and-denominator-at-a-new-mixed-reading) still works, even after finitely many such fresh prescriptons: setting the second and third conic parameters formally to zero recovers the original one-move parametrization, so its nonidentity exclusions remain nonidentities on three independent parameters. Choosing their free polynomial ranges inside specified congruence classes does not erase a nonzero rational identity test; denominators and a finite union of unwanted coincidences can be avoided with polynomial ranges. In a bounded true star, one can therefore prescribe the \(k\) fresh residues of its real conserved mixed scores independently, modulo their bounded per-column exception lists, while keeping actual old high angles, numerator identities, and the old full raw congruences. For pure cubes the earlier polynomial-height integer clearing still applies to a bounded record (with its genuine projective calibration if the new scale is not 1 at a fresh prime; for boundedly many fresh primes where the realized denominators are units choose the clearing multiplier itself 1 there by CRT). Nonpure blind dilation is not asserted.
+
+What is missing remains an estimate for the untouched original \(A\): the locally reachable rational points are not additional original integer roots. In particular neither an actual local mixing theorem nor the existence of all prescribed residue choices means that a single small unweighted integer host realizes the resulting families on a large share of original stock. A non-renormalized global transfer or a direct price for the untouched dispersed families is still needed.
