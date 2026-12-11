@@ -138,10 +138,35 @@ for(const r of primes) for(const power of [1,2,3]) {
     depthSamples++;
   }
 }
+// Above the separation threshold, the very same two true arc families
+// meet at a nonprincipal physical p^8 rotation. The exact inverse and the
+// shifted-centre identity are checked as integers, not as float differences.
+const invBig=(x,m)=>{
+  let [a,b,m1,m2]=[x,m,1n,0n];
+  while(b!==0n){const q=a/b;[a,b,m1,m2]=[b,a-q*b,m2,m1-q*m2];}
+  assert.equal(a,1n);
+  return (m1%m+m)%m;
+};
+const A1=125n,A2=343n,D=A1*A2,B=pShallow**8n;
+const v=invBig(B,D), b=v*invBig(A2,A1)%A1;
+const cArc=((-v*invBig(A1,A2))%A2+A2)%A2;
+const rawV=b*A2-cArc*A1;
+assert.equal((rawV*B-1n)%D,0n);
+const a0=((rawV*B-1n)/D %B+B)%B;
+const physicalA=a0*invBig(d3,B)%B;
+assert.equal((d3*physicalA-a0)%B,0n);
+assert.notEqual(physicalA%pShallow,0n);
+assert.notEqual(b%5n,0n);
+assert.notEqual(cArc%7n,0n);
+const halfOffset=Number(BigInt(n)**3n)/Number(2n*B*D);
+assert.ok(halfOffset < eta);
+const highLater=physicalValue(Number(b),Number(A1),-halfOffset,0);
+const highBefore=physicalValue(Number(cArc),Number(A2),halfOffset,0);
+for(const x of [highLater,highBefore]) assert.ok(x>=V+2 && x<2*V-2);
 const cC=coeff(c), cK=coeff(k);
 assert.ok(cC>0 && cK>0);
 assert.ok(coeff(25n*d3)<0 && Math.abs(coeff(7n*d3))<1e-12 && coeff(0n)===1);
 console.log(JSON.stringify({n,d,p,V,completeChecks,normalizedArcs,shiftSamples,leastHi,greatestHi,greatestShift,
   signedProperSubsets:254,raw:raw.map(x=>String(BigInt(x)*scale*dBig)),c:String(c),k:String(k),cC,cK,
-  coeffChecks, depthSamples,greatestDepth,pShallow:Number(pShallow),lowerGap:String(lowerGap)}));
+  coeffChecks, depthSamples,greatestDepth,pShallow:Number(pShallow),aboveThreshold:{B:String(B),physicalA:String(physicalA),highBefore,highLater},lowerGap:String(lowerGap)}));
 console.log('PASS literal power-midband, unit-shift samples, and proper native signed two-reading coincidence');
