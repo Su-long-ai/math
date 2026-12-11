@@ -194,3 +194,79 @@ console.log(JSON.stringify({sameNativeDirectGram:{
   signedPrivateOffDiagonal:gramOff,rowSigned1,rowSigned2,checkedSwitched,maxMarked,
   finiteQuadratureNotAsymptotic:true
 }},null,2));
+
+// Fixed native p source, now retain the actual physical pair objects in (7).
+const primitivePairs=[];
+for(let a=1;a<=N;++a)for(let b=a+1;b<=N;++b)
+  primitivePairs.push({x:[a,b],s:scale*(cube(a)+cube(b))});
+const trueNative=new Map();
+for(const lo of primitivePairs)for(const up of primitivePairs){
+  const c0=up.s-lo.s;
+  if(!c0||c0%p||!dis(lo.x,up.x))continue;
+  if(!trueNative.has(c0))trueNative.set(c0,[]);
+  trueNative.get(c0).push({lo,up});
+}
+const fixedPGroups=new Map();
+let trueMarkedRows=0;
+for(const [c0,vs] of trueNative)for(const a of vs)for(const b of vs){
+  const k0=b.lo.s-a.lo.s;
+  if(!k0||k0%p||k0===c0||k0===-c0)continue;
+  const raw=[...a.lo.x,...a.up.x,...b.lo.x,...b.up.x];
+  if(new Set(raw).size!==8)continue;
+  assert([a.lo.s,a.up.s,b.lo.s,b.up.s].every(s=>s%p===a.lo.s%p));
+  assert.equal(a.lo.s+b.up.s,a.up.s+b.lo.s);
+  ++trueMarkedRows;
+  for(const [i,j] of [[0,1],[0,2],[0,4],[0,6]]){
+    const t=(i+':'+j+':'+raw[i]+':'+raw[j]);
+    if(!fixedPGroups.has(t))fixedPGroups.set(t,[]);
+    fixedPGroups.get(t).push({c:c0,k:k0,alpha:a.lo.s});
+  }
+}
+assert(trueMarkedRows>0);
+const diffCaps=new Map();
+for(let a=1;a<=N;++a)for(let b=1;b<=N;++b)if(a!==b)
+  add(diffCaps,scale*(cube(a)-cube(b)),1);
+const dmax=Math.max(...diffCaps.values()),bmax=Math.max(...bb.values());
+const lineCap=N*dmax*bmax**4;
+const testBank=[3,5,7,11,13,17,19,23,31];
+const det=(a,b,c)=>BigInt(b.c-a.c)*BigInt(c.k-a.k)-BigInt(b.k-a.k)*BigInt(c.c-a.c);
+let groupN=0,realLineMax=0,exactPointMax=0,lateChoiceCount=0,nonzeroCollapsed=0;
+for(const grp of fixedPGroups.values()){
+  ++groupN;
+  const howMany=new Map();
+  for(const x of grp)add(howMany,x.c+','+x.k,1);
+  const pm=Math.max(...howMany.values());
+  assert(pm<=dmax*bmax**4);
+  exactPointMax=Math.max(exactPointMax,pm);
+  for(let i=0;i<grp.length;++i)for(let j=i+1;j<grp.length;++j){
+    if(grp[i].c===grp[j].c&&grp[i].k===grp[j].k)continue;
+    let occ=0;for(const t of grp)if(det(grp[i],grp[j],t)===0n)++occ;
+    assert(occ<=lineCap);realLineMax=Math.max(realLineMax,occ);
+  }
+  for(const q0 of testBank){
+    if(q0===p)continue;
+    let best=[];
+    for(let A0=0;A0<q0;++A0)for(let B0=0;B0<q0;++B0){
+      if(A0+B0===0)continue;
+      const by=new Map();
+      for(const g of grp){
+        const k0=mod(A0*g.c+B0*g.k,q0);
+        if(!by.has(k0))by.set(k0,[]);
+        by.get(k0).push(g);
+        if(by.get(k0).length>best.length)best=by.get(k0).slice();
+      }
+    }
+    ++lateChoiceCount;
+    for(let i=0;i<best.length;++i)for(let j=i+1;j<best.length;++j)
+      for(let k0=j+1;k0<best.length;++k0){
+        const d=det(best[i],best[j],best[k0]);
+        if(d===0n)continue;
+        assert.equal(d%BigInt(q0),0n);++nonzeroCollapsed;
+      }
+  }
+}
+assert(groupN>10&&lateChoiceCount>10);
+console.log(JSON.stringify({actualFixedNativeFreshLateBank:{
+  p,trueMarkedRows,groupN,exactPointMax,realLineMax,lateChoiceCount,
+  nonzeroCollapsed,finiteRegressionsAreNotAsymptotic:true
+}},null,2));
