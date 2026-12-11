@@ -74,7 +74,7 @@ There is already a \(p^{3/2}\) obstruction to a stronger zero-mode exponent on t
 
 ## 4. Original stock consequence and limits
 
-For the actual integer quartets at a common integer score, with arbitrary separate bounded shore gauges, let \(N_{\text{score},a,b}\) be the unweighted number folded on \(a,b\bmod p\) after the fixed variable depression. The squared norm of either zero-mode projection is at most \(p^{-1}\sum N_{\text{score},a,b}^2\) (it is exactly that for unit positive gauges). The actual unweighted fold includes all modular \(d\)'s; it is **not** the equal-polynomial self. The two affected exact integer moments can equivalently be read before the depression after excluding primes dividing its fixed denominator. If a true pair has a nonzero integer defect in either lower raw moment, at most \(O(1)\) primes in a polynomial-size dyad divide both; the actual integer triple-moment self is \(L n^4\) by the weighted degree-three Vinogradov restriction bound (apply it in a containing interval and use an \(\ell^2\) coefficient supported only on the actual roots). For the external theorem see [Bourgain–Demeter–Guth, Theorem 1.2](https://arxiv.org/pdf/1512.01565), in its discrete restriction form. Consequently the dyad average absolute zero-mode contribution to the original signed cut is
+For the actual integer quartets at a common integer score, with arbitrary separate bounded shore gauges, let \(N_{\text{score},a,b}\) be the unweighted number folded on \(a,b\bmod p\) after the fixed variable depression. The squared norm of either zero-mode projection is at most \(p^{-1}\sum N_{\text{score},a,b}^2\) (it is exactly that for unit positive gauges). The actual unweighted fold includes all modular \(d\)'s; it is **not** the equal-polynomial self. The two affected exact integer moments can equivalently be read before the depression after excluding primes dividing its fixed denominator. If a true pair has a nonzero integer defect in either lower raw moment, at most \(O(1)\) primes in a polynomial-size dyad divide both; the actual integer triple-moment self is \(L n^4\) by the weighted degree-three Vinogradov restriction bound (apply it in a containing interval and use an \(\ell^2\) coefficient supported only on the actual roots). For the external theorem see [Bourgain–Demeter–Guth, Theorem 4.1](https://arxiv.org/pdf/1512.01565), in its discrete restriction form. Consequently the dyad average absolute zero-mode contribution to the original signed cut is
 \[
                        \ll L(P^{5/6}n^4+T P^{-1/6}) .
 \]
@@ -83,3 +83,24 @@ Here \(L=M^{o(1)}\) in the polynomial-height setting. Exact integer moment self 
 No bound on the sum of all nonzero modes follows. A term using only an averaged constant coefficient is not the original unaveraged Legendre symbol. In particular, nothing here changes the original threshold for the rationally reducible or prescribed-field sieves, and even the rational square-class threshold does not change without nonzero-mode control or a different positive detection. The unrestricted cubic eighth moment remains open.
 
 Independent exact cyclotomic coefficient checks and the mod-13 Jacobian certificate are in [the regression](../experiments/support-original-discriminant-zero-mode-weil.mjs). The tests include actual distinct split quartets grouped by their true finite-field cubic score, both pure and nonpure; finite calculations are checks of the identities, not a proof of a spectral asymptotic.
+
+## 5. Nonzero modes: exact area covariance, not an asserted norm saving
+
+For the Fourier coordinates \(x=(a,s)\), \(y=(a',s')\), put \(D(x,y)=as'-a's\). In any \(j\) mode and for \(h\in\mathbb F_p\), the simultaneous affine change
+\[
+ T_h(a,s)=(a-2h,s+jha-jh^2)
+\]
+sends the pinned \((r,v)\) to \((r+jh,v+2hr+jh^2)\). The dual translate of \(u\) is \(u+3hv+3h^2r+jh^3\), by translating both twisted-cubic sites. Substituting in the exact formula in §1 gives
+\[
+ K_j(T_hx,T_hy)=\psi(hD(x,y)+G_h(x)-G_h(y))K_j(x,y)
+\]
+with \(G_h(a,s)=h(2as-ja^3/3)+h^2(-s+2ja^2)-3jh^3a\). This also holds on the diagonal (zero with \(a=a',s\ne s'\); on the actual diagonal its dependence on \(W\) is unchanged). Consequently Schur twisting a block by the area phase \(\psi(hD)\) preserves its spectrum. The same holds after removing the entire diagonal.
+
+In particular averaging a cyclic trace over this single parameter restricts it exactly to polygons with zero signed area, **without altering the block**. For \(j\ne0\) the off-diagonal block \(\widetilde K_j\) has the exact checks
+\[
+ \operatorname{tr}(\widetilde K_j^2)=p^3(p-1)^2,\qquad
+ \operatorname{tr}(\widetilde K_j^3)=2p^3(p-1)(p-2).
+\]
+For the cubic trace, zero-area triples with distinct vertices lie on a nonvertical line of the \((a,s)\)-plane (vertical off-diagonal entries are zero). On a line \(s=ra+v\), \(W\) is constant, and the \(a\)-dependent phase in §1 is a removable gauge. Thus the line restriction before diagonal deletion has circulant eigenvalues \(p m(u,v,r,j)\). The diagonal to delete *in this line formula* is \(\sum_u m(u,v,r,j)\), not the diagonal of the unrestricted two-dimensional block. For \(W\ne0\), write \(z=1+\chi(-W)\) for the number of roots of the dual quadratic in \(u\); then the line sum of cubes is \(2p^3-3p^2z-2p\), and the sum of squares is \(p^2(p-z)-p\). For \(W=0\) these are \((p-1)-(p-1)^3\) and \(p(p-1)\). There are exactly \(p\) such lines for each \(W\), and \(\sum_{W\ne0}z=p-1\), proving both identities. For the square trace no area averaging is needed: each distinct nonvertical pair determines its line.
+
+Thus \(\|\widetilde K_j\|\gg p^{3/2}\) also in every nonzero mode, merely by Frobenius over dimension \(p^2\); adding the \(O(p)\) diagonal preserves that lower scale. This does not show \(p^2\) sharp. Just imposing area zero in a higher trace does not suffice by a trivial absolute estimate. A usable next upper would need substantive signed cancellation on the area-zero polygons, or a different spectral mechanism that is effective on the full fixed-score graph. The [area regression](../experiments/support-original-discriminant-nonzero-mode-twist.mjs) checks covariance entrywise, the trace laws, and reports explicitly nonrigorous finite power-iteration lower estimates.
