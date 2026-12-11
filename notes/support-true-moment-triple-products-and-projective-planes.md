@@ -122,3 +122,37 @@ when \(T=n^{5+\delta}\) and the bank is superlinear. In the last step absorb the
  L^{-1}\min\{q^2,\ n^{1/2+\delta},\ n^{2(\delta-\sigma)}\},\qquad Q=n^{1+\sigma}.
 \]
 This is a power more than \(q\) when \(\delta>1/2\) and \(0<\sigma<(2\delta-1)/3\) with fixed margins. Deleting the improper \(Ln^5\) octets afterwards changes total mass by \(o(T)\) and cannot increase the unnormalized squared ray mass, so the same effective lower persists on the proper words. No such stronger ray lower follows from flatness alone, as the subspace example shows. This does not bound the original scalar eighth moment without further arithmetic use of the extra rays.
+
+## 8. Every true affine line after three anchors, including the lower-moment vertical family
+
+The \(Ln\)-per-prefix conclusion in §6 holds for **every actual affine line** in \((D_1,D_2,D_4)\), now with no caveat on its direction. Its affine offset and direction may be specified after the three crossed anchors. A line with at least two represented integer defect vectors has a polynomial-height integer basepoint and primitive direction, and its integer parameter \(t\) is integral; singleton support uses the fixed full-defect decoder. The affine offset only changes lower terms in §6 when \(v_1\ne0\); if \(v_1=v_2=0\), every full defect \((D_1,D_2,D_3)\) is already fixed and §1 applies.
+
+Suppose \(v_1=0,v_2\ne0\) and put \(k=v_2/2\ne0\). Then \(F_2(b)\) has degree one in \(t\), with lead \(k\); \(C_3\) has degree at most one; \(C_4\) has degree two lead \(k^2/2\). Hence the same elimination \(K=F_2(b)(C_4-bC_3)-C_3^2\) has nonzero degree-three lead \(k^3/2\). If the universal gcd \(G\) of the three polynomials is constant, the preceding proof is unchanged: generic \(d\) gives a nonconstant \(N\), and finitely many nongeneric ones use divisor counting or the nonconstant affine \(\xi\). If \(G\) is nonconstant it is linear and has a rational zero \(t_0\) with \(F_2(b,t_0)=C_3(t_0)=C_4(t_0)=0\). Let \(u=t-t_0\). For true constants \(\beta,g,\ell\) one can write
+\[
+ F_2(X)=(X-b)(X-\beta)+ku,\qquad C_3=kgu,\qquad
+ C_4=k\ell u+(k^2/2)u^2.
+\]
+At \(u=0\) the two moving left roots remain on the right too, impossible for a distinct proper word. Thus \(u\ne0\).
+
+Expose one other true right root \(z\ne b\). With \(s=d+\xi\) and \(p=d\xi\) (here \(p\) is a raw product, not a prime), the precise truncated identity is
+\[
+ Q(X)=(X^2-sX+p)F_2(X)+(X-s)C_3+C_4.
+\]
+The equation at \(b\), divided by \(ku\), gives \(p=(b+g)(s-b)-\ell-ku/2\). After using it, the equation at \(z\), divided by \(z-b\), is
+\[
+ (z-\beta)\big[(z-b)(z+b-s)+g(s-b)-\ell-ku/2\big]
+        +ku(z+b+g-s)=0 .
+\]
+This is linear in \(s\), with coefficient \((z-\beta)(b+g-z)-ku\); both coefficient and constant term are affine in \(u\). Evaluate the constant term at the zero of the \(s\)-coefficient. Up to a harmless fixed normalization it is
+\[
+ (z-\beta)\big[g(b+g)-\ell-\tfrac12(z-\beta)(b+g-z)\big],
+\]
+a genuine nonzero cubic in the read \(z\). Except for at most three actual \(z\)'s, clear bounded-height denominators and count \(u\) by divisors of the resulting nonzero remainder. Each \(u\) fixes \(s,p\), then \(d,\xi\), then the remaining right roots from \(Q\). Summing costs \(Ln\) over ordinary \(z\). At each exceptional \(z\), when the \(s\)-coefficient is nonzero one has constant \(s\), so choose \(d\) to read \(\xi,u\). When that coefficient is zero, \(u\) is fixed and the equation for \(p\) becomes \((d-b-g)(\xi-b-g)=\text{constant}\), also \(O(n)\) true choices including zero product. This handles the universal common factor without declaring it rare in the actual early anchors. The full per-prefix bound is therefore \(Ln\) on an arbitrary true affine line, and the total price for \(J\) such adaptive lines is \(LJ n^4\).
+
+As a modular consequence, for each true \(2+1\) prefix \(h\) of original mass \(T_h\), count triples with \(({\bf W}_2-{\bf W}_1)\times({\bf W}_3-{\bf W}_1)=0\bmod q\). A nonzero integer cross product costs a divisor factor \(L/Q\) on the actual prime bank. An exact zero forces the third vector into a true affine line, unless the first two coincide, when the fixed-vector bound pays those two. Hence the averaged triple count is \(L(T_h^3/Q+nT_h^2)\). Assign accepted records to at most \(J\) chosen modular **affine** lines at each prefix and prime, and apply Hölder and \(\sum_h T_h^{2/3}\le n T^{2/3}\). For almost every genuine prime, uniformly over these adaptive modular menus, the accepted original fraction is
+\[
+          \ll L J^{2/3}\big(Q^{-1/3}+(n^4/T)^{1/3}\big).
+\]
+For the available superlinear banks this excludes \(J\ll\sqrt Q\) by a power. This is a same-prefix, true-lattice upper, not a claim that the independent raw congruences force a sufficiently short line cover of their remaining two-dimensional spread.
+
+The real common-factor regression below uses the two cube-pairs \(1^3+12^3=9^3+10^3\) and selects a distinct true residual triple match with both its linear and cubic sums equal. It verifies the actual affine line and the \(G\ne1\) formulas, not an artificial point of the parameterization.

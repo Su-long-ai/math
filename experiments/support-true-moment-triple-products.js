@@ -159,3 +159,56 @@ for(const {name,a3,f} of configs){
 }
 assert(output.some(a=>a.physicalDoubleZeroExample));
 console.log(JSON.stringify(output,null,2));
+
+function verticalAffineCommonFactor(){
+  const a=1n,c=12n,b=9n,beta=10n,f=x=>x**3n;
+  const A=Array.from({length:77},(_,i)=>BigInt(i-34)).filter(x=>![0n,a,c,b,beta].includes(x));
+  const bin=new Map(), key=L=>sum(L)+':'+sum(L.map(f));
+  for(let i=0;i<A.length;++i)for(let j=i+1;j<A.length;++j)for(let l=j+1;l<A.length;++l){
+    const R=[A[i],A[j],A[l]],s=key(R);
+    if(!bin.has(s))bin.set(s,[]);
+    bin.get(s).push(R);
+  }
+  let row;
+  for(let i=0;i<A.length&&!row;++i)for(let j=i+1;j<A.length&&!row;++j)
+    for(const R of bin.get(key([A[i],A[j],beta]))||[]){
+      const L=[a,c,A[i],A[j]],U=[b,...R];
+      if(new Set([...L,...U]).size!==8||!exactInfix(L,U,f))continue;
+      row={L,R:U};
+      break;
+    }
+  assert(row,'no actual vertical bad-gcd residual with proper roots');
+  const {L,R}=row,d=L[2],xi=L[3],s=d+xi,p=d*xi;
+  const D0=[null,...[1,2,3,4].map(j=>W([a,c],[b,beta],j))];
+  const D1=[null,...[1,2,3,4].map(j=>W(L,R,j))];
+  assert.equal(D0[1],D1[1]);
+  assert.equal(D0[3],D1[3]);
+  assert.equal(D0[3],0n);
+  assert(D0[2]!==D1[2]);
+  const k=(D1[2]-D0[2])/2n;
+  assert(k!==0n&&2n*k===D1[2]-D0[2]);
+  const g=D1[1]-a-c;
+  const data=D=>{
+    const e=D[1],E=(e*e+D[2])/2n,F=(e**3n+3n*e*D[2]+2n*D[3])/6n;
+    const U=(e**4n+6n*e*e*D[2]+3n*D[2]*D[2]+8n*e*D[3]+6n*D[4])/24n;
+    return {F2:[1n,e-a-c,E-(a+c)*e+a*c], C3:F-(a+c)*E+a*c*e,C4:U-(a+c)*F+a*c*E};
+  };
+  const G0=data(D0), G1=data(D1);
+  const {F2,C3,C4}=G1;
+  assert.deepEqual(G0.F2,[1n,-b-beta,b*beta]);
+  assert(G0.C3===0n&&G0.C4===0n);
+  assert.deepEqual(F2,[1n,-b-beta,b*beta+k]);
+  assert.equal(C3,k*g);
+  assert.equal(k*p,k*(b+g)*(s-b)-C4);
+  for(const z of R.slice(1)){
+    const q=(z*z-s*z+p)*evaluate(F2,z)+(z-s)*C3+C4;
+    assert.equal(q,0n);
+    const nonzero=2n*k*(z-beta)*(g*(b+g))-(z-beta)*(2n*C4-k*k)
+      -k*(z-beta)**2n*(b+g-z);
+    assert(nonzero!==0n||z===beta||2n*k*(g*(b+g))-(2n*C4-k*k)===k*(z-beta)*(b+g-z));
+  }
+  return {physicalLeft:L.map(Number),physicalRight:R.map(Number),invisibleCounterpart:Number(beta),
+    firstMomentDifference:Number(D0[1]),actualNonzeroK:Number(k),
+    baseMoments:D0.slice(1).map(Number),realMoments:D1.slice(1).map(Number)};
+}
+console.log(JSON.stringify({verticalAffineCommonFactor:verticalAffineCommonFactor()},null,2));
