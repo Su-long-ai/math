@@ -107,6 +107,22 @@ const b=s-2*q;
 const hits=[1,2,3,4,5,6].map(i=>b+i*q).filter(s0=>s0%star**3===0);
 assert.ok(hits.includes(s)); assert.ok(hits.every(t=>mod(t/star**3-s/star**3,q2)===0));
 
+// Exact primitive three-slot offset: each of the three candidate
+// pairs has a distinct nontrivial removed divisor. Still one period
+// survives the 2/3 log selection; square it/cube it with BigInt.
+const prime3=[11,13,17];
+const full3=BigInt(prime3.reduce((a,b)=>a*b,1))**3n;
+const three=[23*11*17,23*11*13,23*13*17];
+const gcdb=(a,b)=>b===0n?(a<0n?-a:a):gcdb(b,a%b);
+const native3=BigInt(three[0])**3n-BigInt(three[1])**3n+BigInt(three[2])**3n;
+const Qeff=full3/gcdb(full3,native3);
+const threeReducts=[[0,1],[0,2],[1,2]].map(([i,j])=>
+  full3/gcdb(full3,BigInt(gcd(three[i],three[j]))**3n));
+assert.equal(Qeff,full3);
+assert.ok(threeReducts.every(q=>q>1n && q<full3));
+assert.ok(threeReducts.some(q=>q**3n>=Qeff**2n));
+console.log({pureThree:three,primitiveModulus:String(full3),pureReducedThree:threeReducts.map(String)});
+
 // Two true anchors, three mixed-shore slots, three unseen original
 // signed slots. Compare original octet ledger to direct six-prefix
 // completion. All adaptive tests below are selected from anchors only.
