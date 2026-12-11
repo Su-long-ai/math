@@ -97,9 +97,9 @@ for(const [r,base] of [[2,23],[3,11],[4,7]]) {
 const A=Array.from({length:14},(_,i)=>i-4);
 const C=A.filter((_,i)=>i%3!==2);
 const ra=histogram(A,2), rc=histogram(C,2);
-const Hs=[7,11,31], w=[1,7,77], V=mul(Hs), p=13, apStep=5, g=7;
+const Hs=[7,11,31], w=[1,7,77], V=mul(Hs), p=5, apStep=3, g=7;
 const bins=new Map();
-for(const [t,z] of rc) if(t>0&&t<V&&!mod(t,p)&&mod(t/p,apStep)===1) {
+for(const [t,z] of rc) if(t>0&&t<V&&!mod(t,p)&&mod(t/p,apStep)===0) {
   const a=digits(t,Hs), b=a[0];
   if(!bins.has(b)) bins.set(b,[]);
   bins.get(b).push({t,z,a});

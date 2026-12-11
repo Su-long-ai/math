@@ -117,3 +117,13 @@ Suppose the actual \(\lambda_{p,A}\) has an RMS width \(R_p\) (about any chosen 
 with fixed power slack. Indeed the diffusive time is \(\max(\log n,(L R_p/W_{p,C})^2)\) up to constants and subpower factors, distinct genuine auxiliary primes have bounded divisor multiplicity, and the condition here pays the actual number of auxiliary primes \(Q/L\). The moduli, centers and units can be chosen for each primary \(p\), but within its inverse the compact law is frozen before summing the auxiliary bank. Nonunit readings must reduce to their true denominator first; they do not supply a once-prime bank.
 
 If in addition \(R_p\le n^{3-\varepsilon}/P\) by a fixed margin, the genuine compact-host upper rules out this combined RMS condition on all but \(LPn^{-c}\) primary primes. For \(P=n^{2-\nu}\), \(Q=n^{1+\mu}\), the auxiliary square-root boundary \(\sqrt{QW/P}\) lies below the geometric late AP cutoff with fixed slack whenever \(\mu<\delta+\nu\) by a fixed margin. This conclusion is still a restriction on externally obtained **measured RMS supplied on the actual occurrence law**. It does not improve the diffusive inverse at its own equality boundary and does not assert that a mixed or matched fourth-moment distribution supplies these RMSs.
+
+
+### If only the true matched law is available
+
+There is a different, weaker bridge from the genuine normalized matched law \(\mu_{p,A}(u)\propto r_{4,A}(pu)^2 1_{u\ne0}\). For any nonnegative test \(g(u)\),
+\[
+                \mathbb E_{\lambda_{p,C}}g
+                    \ll L\big(\mathbb E_{\mu_{p,A}}g^2\big)^{1/2}.        \tag{6}
+\]
+Apply Cauchy to \(\sum_{u:pu\in S} r_{4,C}(pu)g(u)\), bounding one factor by the matched square integral and the other by \(|S\cap p\mathbb Z|^{1/2}\). The actual normalizations \(U_{p,C}\ge n^4/(LP)\), matched \(M_{p,A}\le LT/P\), and \(|S\cap(p\mathbb Z\setminus\{0\})|\le LW/P\) give (6). Thus a **fourth** centered-residue moment of width \(R\) on the true matched law suffices for an RMS of width \(LR\) on \(\lambda_{p,C}\). Only a matched *second* moment of width \(R\) costs \(L(qR)^{1/2}\) in resulting occurrence RMS, by the actual bound \(|\text{centered residue}|\le q/2\). A matched near-unit real phase deficit \(\eta\) similarly gives width only \(Lq\eta^{1/4}\). The corresponding modular interval miss costs the square root of its matched-law probability. These are genuine weighted transfers, not claims that a positive \(T/(LP)\) crossed reading is a near-unit hypothesis, or that an arbitrary mixed signed weight is the true matched law.
