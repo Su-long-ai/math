@@ -75,3 +75,90 @@ function recut(coeff,p,r,s,H,start,width,offset,kappa){
 }
 recut(pure,1093n,29n,7n,100n,1425n,96n,0n,0n);
 recut(mixed,101n,112n,11n,3n,123n,90n,-1n,-1n);
+
+
+// Two formal distinctions: determinant zero over Z or only modulo late q,
+// and a genuinely parabolic old-p chart whose score stays nonconstant.
+const row=([a,b])=>[1n,a,b,a*a,a*b,b*b];
+const prs=n=>{if(n<2n)return false;for(let d=2n;d*d<=n;d++)if(n%d===0n)return false;return true;};
+function comb(n,k){
+  const ans=[];function go(a,j){
+    if(a.length===k){ans.push(a);return;}
+    for(let i=j;i<=n-(k-a.length);i++)go([...a,i],i+1);
+  }
+  go([],0);return ans;
+}
+function determinant(matrix){
+  const x=matrix.map(y=>[...y]);let sign=1n,previous=1n;
+  for(let k=0;k<x.length-1;k++){
+    const j=x.findIndex((r,i)=>i>=k&&r[k]!==0n);
+    if(j<0)return 0n;
+    if(j!==k){[x[k],x[j]]=[x[j],x[k]];sign=-sign;}
+    for(let i=k+1;i<x.length;i++)for(let j=k+1;j<x.length;j++){
+      const num=x[i][j]*x[k][k]-x[i][k]*x[k][j];
+      assert.equal(num%previous,0n);
+      x[i][j]=num/previous;
+    }
+    for(let i=k+1;i<x.length;i++)x[i][k]=0n;
+    previous=x[k][k];
+  }
+  return x.at(-1).at(-1)*sign;
+}
+function adaptiveTest(coeff,p,centre) {
+  const reps=new Map();
+  let x=12n;
+  for(let j=0;j<1000;j++){
+    x=(x*1237n+157n)%100003n;
+    const a=x-50000n, s=mod(f(coeff,a),p);
+    if(!reps.has(s))reps.set(s,a);
+  }
+  let points=[], old=0n;
+  for(let r=0n;r<p;r++){
+    if(r===mod(centre,p))continue;
+    const pts=[...reps].flatMap(([s,a])=>{
+      const b=reps.get(mod(r-s,p));return b===undefined||a>=b?[]:[[a,b]];
+    });
+    if(pts.length>points.length){points=pts;old=r;}
+  }
+  assert(points.length>=12);points=points.slice(0,12);
+  assert(points.every(([a,b])=>mod(f(coeff,a)+f(coeff,b),p)===old));
+  const rows=points.map(row), anchor=comb(rows.length,5), sets=comb(rows.length,6),
+    determinants=sets.map(S=>determinant(S.map(i=>rows[i]))),
+    // The kernel vector of a 5x6 matrix of independent evaluations.
+    probes=anchor.map(C=>[...Array(6).keys()].map(k=>
+        (k%2===0?1n:-1n)*determinant(C.map(i=>rows[i].filter((_,j)=>j!==k))))),
+    numExactZero=determinants.filter(d=>d===0n).length;
+  assert(numExactZero<sets.length);
+  let modularOnly=0,maxHit=0,bank=0;
+  for(let q=151n;q<=479n;q++)if(prs(q)&&q!==p){
+    bank++;
+    const qOnly=determinants.filter(d=>d!==0n&&d%q===0n).length;
+    modularOnly+=qOnly;
+    let best=0;
+    for(const P of probes)if(P.some(c=>c%q!==0n)){
+      const hits=rows.filter(R=>R.reduce((n,x,j)=>n+x*P[j],0n)%q===0n).length;
+      if(hits>best)best=hits;
+    }
+    maxHit=Math.max(maxHit,best);
+    const distinct=sets.length*720, repeated=rows.length**6-distinct;
+    assert(best**6<=repeated+720*(numExactZero+qOnly));
+  }
+  assert(modularOnly>0);
+  // Affine image of a true parabola: independent degree-two and linear columns.
+  let maximumParabolaScoreFibre=0;
+  for(let u=1n;u<=7n;u++)for(let v=1n;v<=7n;v++){
+    const counts=new Map();
+    for(let t=0n;t<p;t++){
+      const a=t*t+u*t+2n,b=v*t*t+(v*u+1n)*t-3n,
+         score=mod(f(coeff,a)+f(coeff,b),p);
+      counts.set(score,(counts.get(score)||0)+1);
+    }
+    maximumParabolaScoreFibre=Math.max(maximumParabolaScoreFibre,...counts.values());
+  }
+  assert(maximumParabolaScoreFibre<=6);
+  console.log(JSON.stringify({read:'old-score real pairs + independent q-adaptive conics',oldP:Number(p),
+      oldResidue:Number(old),truePairs:points.length,sampleRankExactZeros:numExactZero,bank,
+      sampleRankModularOnlyZeros:modularOnly,maxAdaptiveConicHit:maxHit,maximumParabolaScoreFibre}));
+}
+adaptiveTest(pure,109n,0n);
+adaptiveTest(mixed,127n,8n);
