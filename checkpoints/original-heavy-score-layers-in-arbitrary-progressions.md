@@ -70,3 +70,26 @@ For each fixed \(x\), put \(b'=b-f(x)\) with the progression's offset \(b\). Whe
 The valuation of the right side is at most \(e-h\); at least one \(v_p(y-\rho_i)\) is therefore at least \(h-e\). Exact equalities are already at a root. Thus the \(y\)'s for every actual \(x\) occupy at most three balls of precision at least \(h-e-O(c_p)\). Notice that the orientation of the singular coordinate did not have to agree at different prime factors.
 
 Take CRT of these local charts. The cost of choosing the \(e\)'s, the derivative balls, the possible \(x\)-classes and the \(y\)-classes for fixed \(x\) is bounded by a fixed power of \(\tau(q)\). The resulting outer modulus \(g\) and inner modulus \(U\) satisfy \(gU\gg_f q\), since all losses are confined to fixed primes and fixed exponents. The same dyadic real-window proof above therefore gives \(L(n+W^{2/3}q^{-1/3})\) in the nondegenerate case, for arbitrary \(q\). The \(q^{-1/3}\) refinement is in general not uniform for pure cubics with a common raw dilation, but is not needed for the main progression receiver. Finally if \(B^2-3AC=0\), the integral change \(z=3Ax+B\) makes the score a fixed affine function of \(z^3\); the image of any progression under the corresponding fixed integral score transformation is still a progression. This uses the already proved pure case, completing all cubics.
+
+
+## Long periods buy density even on a sparse score progression
+
+In the nonpure case \(B^2-3AC\ne0\), the extra \(q^{-1/3}\) in the binary bound survives summation. If the progression steps are \(q_j\), the true layer upper improves to
+\[
+          T(S)\ll L n^5\left[J+K\left(\sum_{j=1}^J q_j^{-1}\right)^{1/2}\right].
+\]
+Indeed sum \(W_j^{2/3}q_j^{-1/3}\) by Hölder before the same two-term argument. A single sparse progression can thus still meet the fifth-power target when its occupied-density reciprocal \(K\) is as large as \(\sqrt q\); the raw \(n\) term is unaffected.
+
+For actual pure cubes there is an original **four-root** substitute for part of this gain, even though the unconditioned two-root bound has a common-dilation obstruction. For a score progression \(s=b+q[1,W]\), write \(Q=q/(q,b)\). For any genuine contributing quartet \(Y=(y_1,\dots,y_4)\), there is a choice of two suffix indices \(i<j\) for which the reduced period in the pure binary proof satisfies
+\[
+       \frac{q}{(q,\gcd(y_i,y_j)^3)}\ \ge\ \sqrt Q .
+\]
+Indeed, at each \(p^h\Vert q\), write \(t_i=\min(h,3v_p(y_i))\), taking \(v_p(0)=+\infty\). A uniformly chosen unordered pair has \(\mathbb E[h-\min(t_i,t_j)]\ge(h-\min_i t_i)/2\): at least half of all pairs contain one index with the minimum. One can use the index of a minimum directly; the probability is exactly \(1/2\). Since \(p^{\min_i t_i}\) divides \(s\) to this truncated precision, \(h-\min_i t_i\ge h-\min(v_p(b),h)\). Sum after multiplying by \(\log p\) and choose a single winning pair for the entire composite \(q\). In the pure binary proof, its reduced modulus is exactly \(q/(q,\gcd(y_i,y_j)^3)\). The cost of selecting which two among four slots form the suffix is only six; use the strong reduced-period part of the previous bound under that suffix constraint and keep the unrestricted \(Ln\) term. Pairs with a zero root are already within that term.
+
+Consequently for pure cubic scores, with \(Q_j=q_j/(q_j,b_j)\) formed from the **complete quartet score offset**, not from the translated two-root progression after fixing the other two roots,
+\[
+           T(S)\ll L n^5\left[J+K\left(\sum_j Q_j^{-1/2}\right)^{1/2}\right].
+\]
+In particular the target allows \(K\lesssim q^{1/4}\) for one progression of coprime offset and period. A central progression \(b=0\) may indeed carry highly dilated raw inputs; no period saving for it follows from this selection rule.
+
+Finally one can price a different cover for each actual pair of early roots, not just a global cover of every score. If \(C\) is the set of actual possible two-suffix sums on that prefix in a given score collection, and its own \(J\)-progression cover has total length \(K|C|\), its full suffix *occurrence* count \(w\ge |C|\) satisfies \(w\le L(Jn+J^{1/3}(Kw)^{2/3})\), hence \(w\ll L J(n+K^2)\). If every prefix has such a cover with common budgets, summing over actual prefixes and using \(r(s)\ll Ln^2\) charges at most \(L n^5 J(1+K^2/n)\) original words. No prefix may predict a shore using the as-yet-unread suffix. The cover may, however, be taken for the whole true suffix population after fixing the prefix, just as in the global energy bound.
