@@ -5609,3 +5609,114 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     physicalRepresentations:chosen.size,regularRawClasses:rawClasses.size,criticalRoots:critical.length,normalized,
   }));
 }
+
+
+{
+  // Real occurrence and proper matched laws: analyze NONZERO integer aliases, not folded self.
+  const N=22,N2=14,m=2203,p=59,A=[...Array.from({length:N},(_,i)=>i+1),
+      ...Array.from({length:N2},(_,i)=>m*(i+1))],n=A.length,Y=A.map(x=>x**3);
+  const modp=(x,q)=>((x%q)+q)%q;
+  const isprime=q=>q>=2&&Array.from({length:Math.max(0,Math.floor(Math.sqrt(q))-1)},(_,i)=>i+2).every(j=>q%j);
+  assert.ok(isprime(p)&&p%3===2&&m%p&&m**3>10*N**3&&new Set(A).size===n);
+  const add=(M,k,w)=>M.set(k,(M.get(k)??0n)+BigInt(w)), sum=M=>[...M.values()].reduce((s,v)=>s+v,0n);
+  const ss=M=>[...M.values()].reduce((s,v)=>s+v*v,0n);
+  function cv(A,B,q=null){
+    const C=new Map();
+    for(const [x,c] of A)for(const [y,d] of B)add(C,q?modp(x+y,q):x+y,c*d);
+    return C;
+  }
+  function fold(M,q,scale=1){
+    const C=new Map();for(const [x,w] of M)add(C,modp(modp(x,q)*modp(scale,q),q),w);
+    return C;
+  }
+  function rms(M,q,hi=null){
+    let w=0n;
+    for(const [u,k] of M){const v=modp(u,q);w+=BigInt(Math.min(v,q-v)**2)*k;}
+    if(hi)for(const [u,k] of hi){const v=modp(modp(u,q)*modp(m**3,q),q);w+=BigInt(Math.min(v,q-v)**2)*k;}
+    return Number(w)/Number(sum(M)+(hi?sum(hi):0n));
+  }
+  const pl=[];
+  for(let i=0;i<n;++i)for(let j=i;j<n;++j)
+    pl.push([i,j,Y[i]+Y[j],i===j?1:2]);
+  const bits=A.map((_,i)=>1n<<BigInt(i));
+  const realNative=q=>{
+    const all=new Map(),low=new Map(),oneUpper=new Map(),pool=new Map();
+    const mc0=new Map(),mc1=new Map();let mixedProper=0;
+    for(const [i,j,x,c] of pl)for(const [k,l,y,e] of pl){
+      const t=x-y;if(!t||t%q)continue;
+      add(all,t/q,c*e);
+      if(j<N&&l<N)add(low,t/q,c*e);
+      if(i<N&&j>=N+Math.floor(N2/2)&&l<N)add(oneUpper,t/q,c*e/2);
+      if(i===j||k===l||i===k||i===l||j===k||j===l)continue;
+      const w=j<N&&l<N?0:(i>=N&&k>=N?1:-1);
+      const z=[i,j,k,l,bits[i]|bits[j]|bits[k]|bits[l],w];
+      let arr=pool.get(t);if(!arr)pool.set(t,arr=[]);arr.push(z);
+    }
+    for(const [t,arr] of pool)for(const x of arr)for(const y of arr){
+      if(x[4]&y[4])continue;
+      const v=[Y[x[0]],Y[x[1]],-Y[x[2]],-Y[x[3]],-Y[y[0]],-Y[y[1]],Y[y[2]],Y[y[3]]];
+      const w=new Float64Array(255);let ok=true;
+      for(let i=1;i<255;++i){const j=i&-i;w[i]=w[i^j]+v[31-Math.clz32(j)];if(w[i]===0){ok=false;break;}}
+      if(!ok)continue;
+      if(x[5]===0&&y[5]===0)add(mc0,t/q,16);
+      else if(x[5]===1&&y[5]===1){
+        assert.equal(t%(q*m**3),0);
+        add(mc1,t/(q*m**3),16);
+      }else mixedProper++;
+    }
+    assert.equal(mixedProper,0);
+    return {all,low,oneUpper,mc0,mc1};
+  };
+  const B=realNative(p);
+  assert.ok(sum(B.oneUpper)>0&&sum(B.mc0)>0&&sum(B.mc1)>0);
+  const oneOfEach=cv(B.low,B.oneUpper),base0=ss(oneOfEach),nf=sum(oneOfEach)**2n;
+  const cut=A=>[...A.keys()].reduce((a,x)=>Math.max(a,Math.abs(x)),0);
+  const occBand=[277,281,293,307,313,331,337,347,349].filter(isprime);
+  const occ=[];
+  for(const q of occBand){
+    const cq=ss(fold(oneOfEach,q));
+    assert.ok(cq*BigInt(q)>=nf&&cq>base0);
+    if(base0*BigInt(q)<nf)occ.push({q,RMS2:rms(B.all,q),exact:Number(base0)/Number(nf),
+      mod:Number(cq)/Number(nf),nonzero:Number(cq-base0)/Number(nf)});
+  }
+  assert.ok(occ.length>=2);
+  const highWeight=Number(sum(B.mc1))/Number(sum(B.mc0)+sum(B.mc1));
+  const h=Math.max(2,Math.ceil(1/highWeight));
+  assert.ok(h<=100&&2*h*cut(B.mc0)<m**3);
+  let lowH=new Map([[0,1n]]);
+  for(let j=1;j<h;++j)lowH=cv(lowH,B.mc0);
+  const baseM=ss(lowH)*ss(B.mc1), nff=(sum(lowH)*sum(B.mc1))**2n;
+  const Qm=Math.max(2*cut(B.mc0)+20,Math.ceil(N**3*h/p*.9));
+  const matched=[];
+  for(let q=Qm;q<Qm+400&&matched.length<5;++q){
+    if(!isprime(q)||q===p||m%q===0||q<=cut(B.mc0)||q<=cut(B.mc1))continue;
+    const cq=ss(cv(fold(lowH,q),fold(B.mc1,q,m**3),q));
+    assert.ok(cq*BigInt(q)>=nff&&cq>baseM);
+    if(baseM*BigInt(q)<nff)matched.push({q,RMS2:rms(B.mc0,q,B.mc1),exact:Number(baseM)/Number(nff),
+      mod:Number(cq)/Number(nff),nonzero:Number(cq-baseM)/Number(nff)});
+  }
+  assert.ok(matched.length>=2);
+  const cos=(t,p,q)=>Math.cos(2*Math.PI*modp(t,p*q)/(p*q));
+  let signed=null;
+  for(const {q} of matched){
+    const C=realNative(q);if(sum(C.mc0)===0n)continue;
+    const prop=(K,own,other)=>{
+      let x=0;for(let i=0;i<2;++i)for(const [u,w] of (i?K.mc1:K.mc0)){
+        const t=own*u*(i?m**3:1);if(t%other)x+=Number(w)*cos(t,p,q);
+      }
+      return x;
+    };
+    const x=prop(B,p,q),y=prop(C,q,p),d=1/(p*q);
+    const amp=s=>Math.hypot(Y.reduce((a,v)=>a+Math.cos(2*Math.PI*s*v),0),
+                             Y.reduce((a,v)=>a+Math.sin(2*Math.PI*s*v),0));
+    if(x>0&&y>0&&amp(d)>.25*n){
+      signed={q,d,pOnly:x,qOnly:y,amplitude:amp(d)};
+      break;
+    }
+  }
+  assert.ok(signed);
+  console.log('true-conditioned-critical-rms-time-sieve PASS',JSON.stringify({
+    n,N,N2,m,p,occurrences:Number(sum(B.all)),frozenJActual:Number(sum(B.oneUpper)),
+    lowerMatched:Number(sum(B.mc0)),upperMatched:Number(sum(B.mc1)),highWeight,h,occ,matched,signed
+  }));
+}
