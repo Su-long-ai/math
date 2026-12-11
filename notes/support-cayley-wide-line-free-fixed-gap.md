@@ -64,3 +64,30 @@ In particular even arbitrary APs of at most $m^{177-\epsilon}$ terms capture a p
 **A separate line corollary.** In the [matched support-four depressed residual-line normal form](depressed-cubic-parabolic-residual-lines.md#3-matched-support-four-directions-have-a-restricted-cube-class), if the affine line itself contains an integer point then the two constant signed pair sums $h=B^2 t$, $j=-A^2t$ are integers. Coprimality of the primitive $A,B$ gives $t\in\mathbb Z$. Thus $B^2-A^2$ is a nonzero divisor of $4d$ in its exact level identity, so both $B-A$ and $B+A$ have only a divisor-small menu. Each has at most three normal-form shifts, proving $L$ such matched lines regardless of height, also with the depressed linear term. An integral point on a parabola is not in general an integral point on its residual line; this corollary does not prune the full high residual stratum.
 
 [Reproduction experiment](../experiments/support-cayley-wide-line-free-fixed-gap.mjs). The finite tests check raw signs, exact gaps, complete fibres and widths, not an exhaustive geometric classification by experiment.
+
+## 5. The entire same Cayley slice is smaller at critical height
+
+There is also a positive unconditional upper on this particular affine slice. For any four actual integer roots of height $\le M$ at signed level $16$ and signed raw sum $4$, invert the same linear map:
+\[
+ u=(a-d_1)/2-1,\qquad
+ Z=(b+d_2-a-d_1)/4,\qquad
+ V=(a+b+d_1+d_2)/4 .
+\]
+All three numbers are half integers: $a+d_1$ and $b+d_2$ have the same parity since $(a-d_1)+(b-d_2)=4$. They satisfy
+\[
+ (V-uZ)^2=(u^2-1)(Z^2-1).
+\]
+If either $|u|$ or $|Z|$ is strictly less than 1, the other is at most 1 and there are only finitely many half-integral triples. If one is exactly 1 in magnitude, $V=\pm Z$ or $V=\pm u$, and the actual point lies on an affine rational line. Otherwise change signs of $u,Z,V$ in a product-preserving way until $u,Z>1$. Both positive norms
+\[
+ \alpha=u+\sqrt{u^2-1},\qquad \beta=Z+\sqrt{Z^2-1}
+\]
+are then algebraic integer units of norm one, since their traces are the integers $2u,2Z$. Neither is rational: a rational integer unit of norm one would be $\pm1$. The displayed square relation forces their two real quadratic fields to agree. Their nontrivial conjugates are positive as well. In this one real quadratic field the totally positive integral norm-one units form a cyclic group; write $\alpha=\eta^r,\beta=\eta^s$ for a fundamental such unit $\eta>1$ and $r,s\ge1$. With $t=(\eta+\eta^{-1})/2$ a positive half integer greater than 1, the three coordinates, with the original bounded sign choices restored, are
+\[
+                T_r(t),\quad T_s(t),\quad T_{r+s}(t)\ \text{or }T_{|r-s|}(t).
+\]
+These families lie on the actual fixed Cayley slice for every value of their parameter. If the maximum of the three actual indices is at most two, the corresponding curve is either a line or a plane conic with a double point at infinity: the linear inverse has coordinate polynomials of degree at most two in a single parameter, with a nonconstant image. Thus an actual line-free, parabola-free point must have an index at least three. All three coordinates are $O(M)$, whereas $T_j(t)\ge t^j$ for $t\ge1$. Consequently $t\ll M^{1/3}$; every index is $O(\log M)$ because $t\ge3/2$ fixes an absolute gap of $\eta$ from 1. Enumerating the half-integer traces and the two indices gives
+\[
+       \#\{\text{actual line-free, parabola-free integer points in this slice}\}
+                         \ll M^{1/3}(1+\log M)^2 .
+\]
+The same argument works at signed raw sum $2$ and signed cube level $2$, or their simultaneous negatives: use the normalized linear formulas for general Cayley scaling and the denominator divides two for these fixed constants. It does **not** assert the units are integral for arbitrary signed raw sum $C$ at level $C^3/4$; the inverse then has denominator $C$ and introduces a real $S$-unit dependence. At critical $M\asymp n^2$ this proof pays the whole line/parabola-free part of the displayed fixed slice well below linear depth. This also isolates why the wide example above cannot be turned into a critical-height obstruction just by selecting different integral points on the same Cayley section.
