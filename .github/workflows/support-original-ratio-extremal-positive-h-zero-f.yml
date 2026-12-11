@@ -1,0 +1,15 @@
+name: Support cubic ratio-extremal H cancellation
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - experiments/support-original-ratio-extremal-positive-h-zero-f.js
+      - .github/workflows/support-original-ratio-extremal-positive-h-zero-f.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-original-ratio-extremal-positive-h-zero-f.js
