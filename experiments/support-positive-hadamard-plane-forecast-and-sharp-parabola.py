@@ -585,7 +585,7 @@ def common_plane_no_line_obstruction():
 
 
 def markoff_raw_denominator_and_pell():
-    from itertools import product
+    from itertools import chain, product
     def signed_data(z,k=0):
         a,b,c,d=z[0],z[1],-z[2],-z[3]
         h=a+b+c+d
@@ -605,7 +605,7 @@ def markoff_raw_denominator_and_pell():
     def mu(z): return sum(x*x for x in z)-z[0]*z[1]*z[2]
     lp=0; rpos=0; maxe=0
     for k in (0,13):
-        for z in product(range(1,15),repeat=4):
+        for z in chain(product(range(1,15),repeat=4),((1,100,8,44),)):
             if len(set(z))<4: continue
             h,t,U,V,W=signed_data(z,k)
             if h==0 or t==0: continue
