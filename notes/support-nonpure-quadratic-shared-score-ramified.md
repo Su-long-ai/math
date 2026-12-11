@@ -57,3 +57,19 @@ over \(\mathbb Q\). The resulting identities are \(q^2=2pr\), \(r^2=\gamma^3/(4C
 The requirement \(C-B\in\mathbb Z\) leaves only \(L\) such rational \(w\), irrespective of the real location of \(C\). Indeed at a prime write \(g=v_p(\gamma)\), \(k=v_p(\kappa)\), \(b_0=\min(0,v_p(B))\) (zero also if \(B=0\)), \(j=v_p(4)\), and \(v=v_p(w)\). One needs \(v_p(C)\ge b_0\). If \(2g<k+4v\), its valuation from (2) is \(3g-j-6v\); if \(2g>k+4v\), it is \(2k+2v-j-g\). These give upper and lower bounds on \(v\) respectively, with the opposite bound given by each strict comparison. In the equality case \(v\) is fixed by the comparison itself. Thus \(v=0\) outside the fixed prime support of \(\gamma,\kappa,\operatorname{den}(B),4\), and the number of choices at each supported prime is \(O(1+|g|+|k|+|b_0|+j)\). The product is subpower by the polynomial-height divisor bound. The sign and all valuations fix the rational \(w\), and hence \(u\).
 
 Combining the three branches proves the claimed bound. This is an obstruction to **one exact shared quadratic increment formula**, not an impossibility of nonpure individual rational recuts, a higher-degree shift, or enlarged true score mass by some other construction. With both branch values finite the twist generically becomes a K3 surface rather than the rank-three rational surface used here, so the present basis argument does not transfer.
+
+
+## 3. The unramified-infinity K3 alternative really occurs
+
+It cannot be omitted by an absolute nonexistence argument. For \(P=t^2+t+1\), define actual rational functions
+\[
+          X=\frac{6t^2+12t}{P}-t-3+\frac1t,\qquad
+          Y=\frac{-6t^2+6t}{P}+t+3-\frac1t .
+\]
+For the fixed nonpure \(f_\star(x)=x^3-54x\) a direct identity is
+\[
+          f_\star(X)+f_\star(Y)=54(t+t^{-1}-7).
+\]
+One check is to use the half-scale variables \(s=(X+Y)/2=9t/P\), \(d=(X-Y)/2=3t(2t+1)/P-t-3+1/t\), and \(\kappa_\star=-27/2\) before scaling: \(s^2+3d^2+4\kappa_\star=3P(t^2-7t+1)/t^2\), and the final scaling doubles the roots and multiplies scores by eight. The two poles \(0,\infty\) on the source are simple, so both branch values of the score map are finite and this is genuinely the other alternative. At \(t=2\) the roots are \(33/14,39/14\); multiplying by 14 gives the actual distinct positive integer pair \(33,39\) for the fixed \(x^3-10584x\), with true old score \(-666792\) and exact degree-two common-increment parameter \(148176(t+t^{-1}-5/2)\). This gives one genuine label, not a growing same-increment family.
+
+The cyclotomic poles visible here also have a necessary geometric explanation for a simple-pole score map. At a pole of either raw coordinate whose residue field does **not** contain a primitive cube root of unity, cancellation of the cubic leading terms in a score with at most a simple pole forces equal raw pole orders \(m>0\) and opposite leading coefficients. Thus the difference \(d\) has pole order \(m\), while the sum \(s\) has strictly smaller pole order. In \(4L=s(s^2+3d^2+4\kappa)\) the second factor has pole order exactly \(2m\); to keep a regular score or merely a simple score pole the sum \(s\) must vanish at that place. Therefore a nonconstant sum \(s\) must have some pole at a place with residue field containing \(\mathbb Q(\sqrt{-3})\); if all raw poles were in residue fields without it, \(s\) would be regular everywhere and zero (the raw functions must have a pole since the score is nonconstant). In particular one cannot simulate this alternative just by polynomial or all-rational-pole raw families. This is not an upper bound for the remaining K3 family with genuine cyclotomic poles.
