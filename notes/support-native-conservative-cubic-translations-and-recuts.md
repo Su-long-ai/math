@@ -1,0 +1,247 @@
+# What can conserve the original cubic rectangle under raw translation?
+
+This addresses the equality gap in
+[the actual translated quartet construction](https://github.com/Su-long-ai/math/blob/a647ab204e048c414b8e28401f6b85bc53a1bcb7/checkpoints/original-five-reading-genuine-translated-quartet-receiver.md).
+It retains the original native prime and actual raw rectangle.
+The results below do not infer conservation from the new Fourier
+numerators, and do not prove the unrestricted scalar upper.
+
+Use the fixed depressed cubic normalization $f(x)=x^3+\kappa x$;
+this is a fixed rational affine change of the original scores
+and raw positions, so denominators below are fixed, and height
+remains polynomial. The **same actual** $4$-root vertex has upper
+pair $(a,b)$ and lower pair $(x,y)$, with
+\[
+ c=f(a)+f(b)-f(x)-f(y),\quad
+ h=a+b-x-y,\quad D=a^2+b^2-x^2-y^2 .
+\]
+All four raw roots in each vertex are distinct, and binary
+central-score degeneracies are already removed in the old source.
+The $K_{2,2}$ rectangle has the same nonzero exact $c$ at all its
+vertices; the two row vertices also use the same residue of their true
+lower score modulo the old $p$. A translated rectangle still has
+its four corresponding $4+4$ equations if and only if its four
+new vertex gaps agree. Keeping just a numerical rectangle of the
+four measured whole scores is not this assertion.
+
+## 1. An exact proper vertex has only divisor-many realizations of $(c,h,D)$
+
+Put $B=x+y$, $A=B+h$. The binary identities for cubes give
+\[
+ 2c=3(B+h)D+h[-6xy-3h B-h^2+2\kappa].                    \tag{1}
+\]
+If $h\ne0$, this gives
+\[
+ (6hx-3(D-h^2))(6hy-3(D-h^2))
+              =9D^2+3h^4+12\kappa h^2-12hc .              \tag{2}
+\]
+On a nonzero right-hand side, divisors determine the two lower
+roots up to $L=M^{o(1)}$ ordered choices. The upper pair is then
+determined up to order by its sum and sum of squares. A zero
+right-hand side must have one lower root, say $x=(D-h^2)/(2h)$.
+Then the upper pair is exactly $\{x+h,y\}$, because those roots
+have the required sum and sum of squares. This shares an actual
+root with the lower pair and is excluded, not an exceptional
+$n$-fold proper branch.
+
+For $h=0$, equation (1) is $2c=3BD$. Since $c\ne0$, this fixes
+$B=A$ and gives $D\ne0$. The upper and lower raw gaps have square
+difference $2D$, so factor its difference of squares and recover
+both pairs in $L$ ways. Thus the cap $L$ holds with no exception
+in the actual proper source, for arbitrary fixed real forecasts
+of $h,D$ too: only genuine integer or fixed-denominator values
+can occur.
+
+## 2. One unshifted vertex, upper-only shifts, and genuine common spreads
+
+A full common raw shift $s$ of all four roots of a vertex changes
+its gap by
+\[
+                3sD+3s^2h.                                \tag{3}
+\]
+If some reference vertex is left unchanged, a free vertex shifted
+by a specified $s\ne0$ must have $D=-sh$. In the coordinate system
+where all its raw roots are first increased by $s/2$, the new
+moment difference $D_*=D+sh$ is zero, $h$ is unchanged, and the
+old original gap equals the gap for the fixed-in-that-receiver
+cubic $x^3+(\kappa+3s^2/4)x$. Equation (1) then has $h\ne0$,
+and $h$ divides $2c$ after a fixed clearing of denominators.
+For each divisor use (2) in this coordinate system. The zero
+product is still excluded by distinct original raw roots.
+Hence only $L$ true proper vertices in the entire old $c$-stock
+can conserve the gap at one specified nonzero full shift.
+The shift can be chosen after the old prime, the gap, and the
+frozen reference row; it cannot be chosen after seeing the
+otherwise free column for this bound.
+
+The eight independent **upper-root-only** translations used
+to hash true quartets have a different but simple bound.
+Freeze a full physical reference vertex and its chosen shifts,
+so the required common new gap is known. On a second vertex
+with unchanged lower pair and specified upper shifts $s_1,s_2$,
+the upper roots satisfy
+\[
+   f(a+s_1)-f(a)+f(b+s_2)-f(b)=d
+\]
+for this fixed correction $d$. If at least one shift is nonzero,
+fix the other raw root in at most $n$ ways, and solve a true
+nonconstant quadratic for the shifted root. The old lower pair
+then has its fixed noncentral exact score and costs $L$. Hence
+the cap is $Ln$ even for arbitrarily correlated shifts chosen
+after the physical reference, provided they do not see the free
+column. If $d=0$ and the upper shifts are exact opposites $s,-s$
+in depressed coordinates, the condition is
+$(a+s/2)^2=(b-s/2)^2$. Either the new pair is just the old pair
+with its two roots exchanged, or $a+b=0$ is the removed central
+pair. This opposite shift supplies no new proper changed upper pair.
+
+For a true common parameter spread, let the complete vertices move
+by full shifts $m_i s$, with fixed velocities $m_i$ and any
+common real or integer parameter $s$ in a set of $H$ distinct
+nonzero values. The oppositely directed groups $m_i=1,-1$
+are allowed. Freeze a physical reference vertex. A second vertex
+matching the reference gap error at two distinct $s$ must satisfy
+\[
+       m_iD_i=m_0D_0,\qquad m_i^2h_i=m_0^2h_0 .
+\]
+For $m_i\ne0$ there are only $L$ such persistent proper vertices,
+by §1. Each nonpersistent vertex matches at at most one nonzero
+$s$. The same conclusion, with at most two for nonpersistent
+vertices, holds for full shifts $a_i+m_i s$ with separate fixed
+starting positions $a_i$: subtract the two quadratic errors and
+compare their leading and linear coefficients if it has three
+roots. A zero-velocity column is not a source of a new
+translation direction and must be counted separately.
+
+For example take two actually moving columns from a real
+dyad with at most $Q$ vertices apiece, and condition on a
+physical row with total fixed-bin positive column weight
+$\gg\lambda Q^2/(Lt^8)$ as in the original source. The average
+fraction of that original weight that can conserve both columns
+at a uniformly chosen $s$ is
+\[
+             \ll \frac{Lt^8}{\lambda}
+                         \left(\frac1H+\frac1{Q^2}\right).       \tag{4}
+\]
+Freeze reference and shifts of the two rows before the two
+column choices. The nonpersistent column pools over the $H$
+parameters have total size at most $2Q$ each; their mixed
+sum of products is at most $4Q^2$, and each persistent pool
+contributes at most $L$ vertices per parameter. Absolute
+weights stay bounded by $L$; no sign change is counted as a
+new positive record. With only one moving column the analogous
+bound is $Lt^8\lambda^{-1}(H^{-1}+Q^{-1})$.
+This permits late choice of the parameter bank after the fixed
+row, but not an adaptive choice of the parameter separately
+for every free column pair. It is a quantitative obstruction to
+a spread of common/opposite translations, not a pointwise
+claim about every prescribed exceptional parameter.
+
+## 3. A bank-wide conservative translation is priced at the $n^5$ scale
+
+For any true original $4+4$ edge octet, suppose a specified
+assignment of raw shifts to its eight slots keeps the exact equality.
+Then the actual original octet satisfies the additional separable
+equation
+\[
+           \sum_{i=1}^8\epsilon_i
+                   \big(f(x_i+s_i)-f(x_i)\big)=0 .              \tag{5}
+\]
+Each term is of degree at most two, and a genuinely shifted
+free slot is a nonconstant quadratic. The
+[two-anchor exact receiver](https://github.com/Su-long-ai/math/blob/625633fc/checkpoints/original-two-anchor-arbitrary-cubic-separable-readings.md)
+therefore pays $Ln^5$ for all original edges conserving such
+a rule. The rule can be chosen in a $J$-element menu after
+reading two designated actual roots of that edge, provided it
+does not use the old prime or any additional free roots, and at
+least one free slot is genuinely shifted. The cost becomes
+$LJn^5$. For a globally fixed nonzero shift rule one can of
+course choose the two anchors away from a moved slot. The
+same holds if the transformation is a true fixed raw labeling
+on the whole alphabet and (5) then has the stated separable
+polynomial form; an arbitrary lookup on raw values is not
+silently treated as a polynomial.
+
+Here one can cancel the **actual** edge-to-rectangle multiplicity
+without the loss from the largest possible old row cell. On the
+old bank, within each actual column dyad $Q$, further dyadize
+the size $K$ of its actual native row cells, before choosing
+the angle or positivity mask. On a dyad retaining
+$E\gg T/(LP)$ true active edges, the original density/proper
+gate provides $R\gg EKQ/L$ private rectangles, since there
+are $K$ original rows and $Q$ original columns in each
+charged dense cell, up to the dyad factors. This is the same
+relative Gram; its positivity gives at the original chosen
+angle a subpopulation of weight $\gg\lambda EKQ/L$ with
+positive sign margin. This refinement uses only the actual
+old cell labels and does not replace the original weights.
+For each fixed prime and true edge, in this retained dyad
+at most $LKQ$ rectangles contain it: choose the other actual
+row and other actual column in the same $c$ and old row
+residue. Divide the same summed nonnegative weights by this
+bound, not by an estimate on a different stock.
+
+Suppose on a bank of $\gg P/L$ old primes a fraction $\rho$
+of this total positive dyad weight (or the corresponding
+$KQ$-normalized bank weight for nonconstant $K,Q$) has a true
+conserving translated rectangle under such a shared rule.
+If the chosen conserving edge can vary among four edges, use
+a first admissible one; this is just a constant list of slot
+charts. Each genuine chosen edge has nonzero exact $c$ and so
+has at most $L$ eligible old primes. Reversing the rectangle
+count gives
+\[
+                       \rho\lambda T\ll L J n^5 .              \tag{6}
+\]
+Here the prime-bank rule or menu is fixed before its primes
+are chosen; unrestricted late shifts after entire true rows
+are read do **not** fall under (6).
+Equation (6) rules out subpower conservation loss/menus for
+every fixed excess in the near-full regime. With the original
+all-amplitude $\lambda\ge n^{-2(1-\delta)-o(1)}$ margin it
+does so for $\delta>2/3$, exactly the already verified proper
+Gram regime. A statement about one old prime and one specially
+chosen true head need not have this bank mass; the assertion
+does not forbid such an isolated proof-of-concept.
+
+## 4. Universal coordinatewise raw recuts give no hidden degree of freedom
+
+For this algebraic observation consider all complex original raw
+tuples on the true parallel-gap equations, not an arbitrary
+finite subset of that algebraic set. The original score
+coordinates are independent except for the linear relations
+$G_i=G_j$ between the four actual disjoint signed blocks. A
+fixed coordinatewise affine raw map sending the full algebraic
+source to conserving rectangles must, on each coordinate,
+replace $f$ by $\alpha_i f+\beta_i$: hold the original scores
+and all other raw coordinates fixed, and independently choose
+any of the three generic roots of that coordinate's score.
+In a conserving output equation containing this coordinate,
+its transformed score must remain the same on the three points.
+Divide its degree-$3$ polynomial by $f$; the remainder
+has degree at most two, and is constant by these three values.
+At fixed roles the new equal-gap linear forms on the score
+space force a common nonzero $\alpha_i$ across all slots
+(ignore degenerate maps collapsing a slot to an actual repeated
+root). For a depressed cubic, the quadratic coefficient then
+forces every affine intercept to be zero. For pure cubic the
+only surviving continuous affine family is common centered
+raw dilation; in the nonpure case the linear term forces
+unit dilation or centered reflection. None changes joint
+fresh-prime coverage by a fixed common invertible dilation.
+
+Even allowing a fixed permutation and sign reassignment into
+four new disjoint proper vertices does not genuinely mix the
+old 4-root blocks. The difference of any two new vertex-gap
+forms has eight nonzero positions. It lies in the span of the
+original gap differences, in which every supported old
+block occurs whole. Its support is therefore precisely the union
+of two old blocks. Were one new block to meet two old blocks,
+its union with each of the other three would be confined to
+these same eight old positions, impossible by disjointness.
+Thus only whole old blocks can be permuted, with role sign flips
+compatible with the scalar relation. There is no large supply
+of independently translated new vertices in this universal
+coordinatewise class. These linear-algebra observations do not
+by themselves bound concentration on a special finite genuine
+root stock; §§1–3 give actual payments where applicable.
