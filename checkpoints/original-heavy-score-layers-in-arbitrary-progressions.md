@@ -116,3 +116,20 @@ Finally the dense-dyad union bound improves from \(L n^5(J+\sqrt J K)\) to
                     T(S)\ll L n^5(J+K)
 \]
 for **every fixed cubic and every step**. Indeed now \(R m\le L(Jn^3+n K m)\). If the first term dominates use \(R\ll Ln^2\). Otherwise \(R\ll LnK\) and \(T(S)\ll n^4R\) by the total number of physical quartets. The earlier long-period refinements can still be stronger and remain valid. In particular this new bound is not deduced by charging the loss once for every possible arbitrary score label.
+
+
+## Full original-stock smoothing, and a fifth-scale Fourier upper on every rational strip
+
+Write \(T_h=\sum_s r(s)r(s+h)\). It counts the same physical eight entries with scalar defect \(h\) (the target is \(T_0\)). The whole-quartet bound implies, **without any assumptions on \(A\) or on the scalar defect**,
+\[
+ \sum_{j=1}^{W}T_{b+qj}\ll L n^4(n^3+n W),\qquad
+ \frac1W\sum_{j=1}^{W}T_{b+qj}\ll L(n^5+n^7/W)
+\]
+for every progression. Fix the first physical quartet: the other quartet's score ranges over a translate of the same progression. Thus arbitrary-step smoothing at width \(W\ge n^2\) already gives the intended fifth-power upper on the full original stock, but averaging neighboring defects does **not** bound the single defect \(T_0\) at this price.
+
+Equivalently, for \(F_w(\alpha)=\sum_{x\in A}w_x e(\alpha f(x))\), \(|w_x|\le1\), every nonzero integer \(q\), every real center \(\gamma\), and \(0<\eta\le 1/2\),
+\[
+      \int_{\|q\alpha-\gamma\|\le\eta} |F_w(\alpha)|^8\,d\alpha
+                     \ll L(n^5+n^7\eta).
+\]
+Use the Fejér kernel \(K_N(\theta)=N^{-1}|\sum_{j=0}^{N-1}e(j\theta)|^2\). For small \(\eta\), choose \(N\asymp1/\eta\) with \(N\eta\le1/4\). On the displayed strip \(K_N(q\alpha-\gamma)/N\gg 1\); the Fourier coefficient at index \(j\) has absolute value at most \(1/N\) and vanishes for \(|j|\ge N\). The absolute Fourier coefficients of \(|F_w|^8\) at the resulting frequencies \(jq\) are bounded by the unweighted true \(T_{jq}\). Apply the preceding estimate with the symmetric progression. Large \(\eta\) is trivial, and if \(q\) exceeds the scalar diameter at most one true defect in the progression is occupied, so this statement has no oversized-period exception. In particular one actual strip of width \(O(n^{-2})\), containing all \(q\) component arcs, costs only \(Ln^5\), at every denominator, center and amplitude. On \(T_0=n^{5+\delta}\), any chosen union of \(n^{\delta-\epsilon}\) such strips misses all but a power-small fraction of the hypothetical excess mass (that is, the mass **inside** the union is power-small). This conclusion excludes a concrete Fourier carrier; there is no proof that an arbitrary sparse alphabet's spectrum is contained in such a union.
