@@ -7617,7 +7617,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const hist=(D,read)=>{const B=new Map();for(const d of D)floatAdd(B,read(d),d.w);return B;};
   const col=(D,read)=>[...hist(D,read).values()].reduce((a,b)=>a+b*b,0);
   const Qbank=[11n,13n,17n,19n,23n,29n,31n,37n,41n,43n,47n,53n,61n,67n,71n,73n,79n,83n,89n,97n,101n];
-  let tripleCellTests=0, literalMerges=0, trueCleanRows=0, actualShears=0, underVol=0, candidateHits=0;
+  let tripleCellTests=0, literalMerges=0, literalBothDiff=0, trueCleanRows=0, actualShears=0, underVol=0, candidateHits=0;
   const Z=physical.reduce((a,b)=>a+b.w,0);
   for(const d of physical)d.w/=Z;
   for(const q of Qbank){
@@ -7634,11 +7634,21 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     assert.equal(chk.size,goodMap.size);
     const maxExact=Math.max(...hist(physical,r=>r.key).values());
     assert([...chk.values()].every(z=>z<=maxExact+1e-13));
+    const vAliases=new Map(), rrByVC=new Map();
+    for(const v of vvSet)floatAdd(vAliases,key(v),1);
     for(const r of pool){
-      const all=[...goodMap.values()];assert(all.includes(r.key));++tripleCellTests;
-      const candidates=[...vvSet].filter(x=>mod(x-r.v,q)===0n).length;candidateHits+=candidates;
-      const rr=pool.filter(v=>key(r.v,r.c)===key(v.v,v.c)&&r.v!==v.v);
-      if(rr.length)++literalMerges;
+      const label=key(r.v,r.c), rr=rrByVC.get(label)??new Map();
+      if(!rr.has(r.key))rr.set(r.key,r); rrByVC.set(label,rr);
+    }
+    for(const r of pool){
+      assert.equal(goodMap.get(key(r.u,r.v,r.c)),r.key);++tripleCellTests;
+      candidateHits+=vAliases.get(key(r.v));
+      const rr=[...rrByVC.get(key(r.v,r.c)).values()];
+      if(rr.some(v=>r.v!==v.v))++literalMerges;
+      if(rr.some(v=>r.v!==v.v&&r.c!==v.c)){
+        assert(rr.some(v=>r.v!==v.v&&r.c!==v.c&&(r.v-v.v)%q===0n&&(r.c-v.c)%(p*q)===0n));
+        ++literalBothDiff;
+      }
     }
     const cvk=col(pool,r=>key(r.u,r.v,r.c)), VV=col(pool,r=>key(r.v)), UV=col(pool,r=>key(r.u,r.v));
     let mean=0;
@@ -7649,10 +7659,10 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     if(VKYZ<Number(q)**4)++underVol;
   }
   assert(tripleCellTests>10&&trueCleanRows>10&&actualShears>50&&underVol>1);
-  assert(literalMerges>0&&candidateHits>tripleCellTests);
+  assert(literalMerges>0&&literalBothDiff>0&&candidateHits>tripleCellTests);
   console.log('actual fresh signed native weighted literal and affine readings',{
     n,p:String(p),fixedHead:String(head),smooth:true,rectangles:physical.length,rows:rs.length,
-    exactV:vvSet.size,tripleCellTests,trueCleanRows,literalMerges,actualShears,underVol,candidateHits,
+    exactV:vvSet.size,tripleCellTests,trueCleanRows,literalMerges,literalBothDiff,actualShears,underVol,candidateHits,
     finiteFixtureNotAnAsymptoticClaim:true
   });
 }
