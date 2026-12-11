@@ -480,3 +480,165 @@ observable direction, not three-dimensional Haar support
 from a portfolio of only $R$ actual records. The fourth
 independent direction is absent from this particular fixed
 Pell ratio model, which has only three lift variables.
+
+
+## 5. Gluing two true Pell ratios gives four actual fresh directions
+
+The three-coordinate ceiling of the fixed-ratio construction is
+not a universal barrier to nonpure integer conservation. Still
+with the **same fixed** $f(x)=x^3-7x$, keep the original rows in
+the first ratio $(r,s)=(g,-2g)$. Use second-ratio vertices
+$(r,s)=(g,-8g)$ for the two original columns and some new ones.
+In this second ratio write $(U,V)=(X_2,2Y_2)$, so its norm
+coordinate is $U^2-2V^2$ and the same integral Pell matrix
+$T$ acts on $(U,V)$. By (1) the two genuine gaps agree exactly
+when
+\[
+                  U^2-2V^2=X^2-2Y^2+168g^2-56.           \tag{5}
+\]
+This is an exact integer restriction, not just a fresh residue
+condition. It has a four-free-coordinate integer chart
+respecting every raw parity:
+\[
+\begin{gathered}
+ \mathfrak a=U-X,\quad \mathfrak b=U+X,\quad
+ \mathfrak c=V-Y,\quad \mathfrak d=V+Y,\quad
+ \mathfrak a\in8\mathbb Z,\quad g\in2\mathbb Z,\\
+ \mathfrak c=2+\mathfrak a z,\qquad
+ \mathfrak d=-42g^2+14+\mathfrak a w,\qquad
+ \mathfrak b=2z\mathfrak d+4w .
+                                                               \tag{6}
+\end{gathered}
+\]
+Indeed $\mathfrak a\mathfrak b-2\mathfrak c\mathfrak d
+=168g^2-56$. With the displayed parities $X,U,Y$ are
+even and $V$ divisible by $4$, so $Y_2$ is even.
+The matrix $T$ preserves these parities in each ratio,
+including $4\mid V$ in the second ratio. The parameters
+$\mathfrak a,z,w,g$ are rationally recoverable from the
+five coordinates on the open set $\mathfrak a\ne0$.
+
+### Actual common old-prime roots and positive lifts
+
+Over the old prime take the first-ratio row chart from (3).
+Then choose a second-ratio point on the actual conic
+\[
+                    U^2-2V^2=73Q+616 \pmod p .                \tag{7}
+\]
+Discard the bounded base points where the right side is zero
+or the earlier row conditions fail, and discard $U=X$.
+For each remaining base point (7) has $p+O(1)$ points.
+There are thus $\gg p^2$ eligible total points of the two
+glued ratios before the remaining score-clean deletions.
+On $\mathfrak a\ne0$ each mod-$p$ point specifies unique
+parameter residues in (6).
+
+Use old rows $j=0,1$ in the first ratio and old columns
+$j=3,4$ in the second ratio; potential new columns are
+$j=5,\ldots,9$ in the first and $j=5,\ldots,11$ in the
+second. The polynomial count of roles is fixed. For the
+first-ratio roles, the earlier base deletions still apply.
+For each fixed smooth base fibre (7), every second-ratio
+root is a nonconstant affine linear function of $U,V$.
+At the two opposite slopes at infinity its homogeneous raw
+coefficient is respectively of upper/lower type
+$\pm\sqrt2\lambda_*^{\pm j}/2$ for $U_j/2$, or
+$\lambda_*^{\pm j}/4$ for $V_j/4$. Thus two different
+score roles in the second ratio cannot agree identically:
+different iterate/type is distinguished by these leading
+cubic coefficients on at least one slope, and opposite
+roles of a fixed iterate and type differ by a genuine
+nonzero quadratic, since $g\ne0$. A first-ratio role
+is constant on this fibre and cannot agree identically
+with one of its varying second-ratio roles. Likewise
+the score of a binary pair in the second ratio is not
+identically central (its leading sum on the positive slope
+does not vanish). All these deletions cost only $O(1)$
+per fibre by Bézout, after excluding finitely many fixed
+bad primes. So the $\gg p^2$ good choices above survive.
+
+For any specified old score residue, a first-ratio role
+has $O(1)$ possible base points with $O(p)$ points per
+fibre; a second-ratio role has $O(1)$ points in each
+smooth fibre. Thus any specified score residue rules
+out only $O(p)$ complete choices. Greedily choose
+$\gg p$ entire role-disjoint charts; they are fully
+score-clean across original and new roots on the same
+old prime. No small-regulator distribution assumption
+on an adaptive input is being used.
+
+Now lift $\mathfrak a,z,w,g$ in the specified residues
+in four independent actual integer windows, with the
+parities in (6). For instance let $\Lambda=pH$, where
+$H$ tends to infinity polynomially in $n$, and take
+\[
+ \mathfrak a\in[100\Lambda,101\Lambda],\quad
+ z\in[10\Lambda,11\Lambda],\quad
+ w\in[1000\Lambda,1001\Lambda],\quad g\in[\Lambda,2\Lambda].
+\]
+Each window has $\gg H$ eligible values and can be
+trimmed to the same exact length at fixed step $p$ or
+a fixed multiple of $p$. Equations (6) give $X,U$ at
+scale $\Lambda^3$, $Y,V$ positive at scale $\Lambda^2$,
+and $g$ smaller. Hence $c>0$, the old row's actual
+$u_1-u_0>0$, all roots of all iterates are positive,
+and both $c$ and this row lag are genuinely divisible
+by the same old $p$. Every new column has the old
+exact $c$ by (5); both old rows are left unchanged.
+All the old and new $4+4$ integer equations now hold,
+not merely mod $p$. Heights are polynomial, but
+**this four-parameter positive construction does not
+assert the critical $M=O(n^2)$ height**.
+
+Select $R=\lfloor n/\log(2n)\rfloor$ charts at a common
+$p\asymp n^{1+\sigma}$, pad their original alphabet
+with actual distinct-score filler, and adjoin the
+bounded number of new roots per chart. The shared old
+and enlarged alphabets are both $p$-score-clean; the
+enlargement is $o(n)$ roots. Exactly as before one
+true short centered arc has both Fourier sums near-full
+and positive real old and new quartet numerators on
+their actual edges; we only need its original nonzero
+angle, not its dominance in the eighth moment.
+
+### Four independent true measurements, not four formal hashes
+
+The first-ratio companion scores at $j=5,\ldots,9$
+algebraically recover $X,Y,g$ by the four-mode argument
+of §4. Hence the actual $c,u_0$ are known algebraically
+from them. Each second-ratio companion edge score is
+$c+u_0+u^{(2)}_j$, so the latter true lower scores can
+be read algebraically as well. On the eigenbasis of
+$T$, the expressions $u^{(2)}_j$ are linear
+combinations of the seven exponential modes
+\[
+               \lambda_*^{3j},\lambda_*^{2j},
+               \lambda_*^j,1,\lambda_*^{-j},
+               \lambda_*^{-2j},\lambda_*^{-3j}.
+\]
+The coefficient at each of the extreme modes is a
+nonzero fixed multiple of the corresponding eigen-coordinate
+cubed: the linear root terms on that eigenline are
+$\pm\sqrt2/2$ and $1/4$, whose cubes do not cancel.
+Seven consecutive $j=5,\ldots,11$ recover these
+coefficients by Vandermonde. Thus these genuine
+second-ratio scores algebraically recover both $U,V$.
+
+The whole family of actual new edge scores therefore
+has transcendence degree four: by (6) the four free
+parameters are rational functions of the recovered
+coordinates. Some fixed four of those true quartet
+scores have nonzero Jacobian in the four integer
+lift variables, and the same holds over every good
+fresh prime. The fixed polynomials' bounded degrees
+allow the same Schwartz–Zippel and Hoeffding argument
+as before on the **four** actual lift windows. One
+single shared clean integer portfolio can thus be
+chosen so that almost no true positive charts lie on
+any late bounded-degree hypersurface in these four
+genuine same-fresh-prime measurements. Neither
+calibration nor formal translations replace their
+true equalities. This remains a constructed family,
+spread over exact $c$, not four-dimensional total
+variation and not a supply of integer successors
+for arbitrary deep original fixed-gap stars.
