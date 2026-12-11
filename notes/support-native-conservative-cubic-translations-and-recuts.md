@@ -566,3 +566,13 @@ nonzero high angle. The actual original input is uniquely
 scored mod $p$; the enlarged input is not asserted to be.
 This finite replay checks the arithmetic, not the asymptotic
 growth exponents or a dominant-band phase assumption.
+
+
+The [mixed-mode regression](https://github.com/Su-long-ai/math/actions/runs/48862685880/job/150257568302)
+checks 69,458 genuine proper reverse-mode factorizations,
+including 7,374 zero-norm-constraint branches and 23,160
+pure cubic checks of strict monotonicity. It verifies the
+explicit nonpure mixed pair for seven integer parameters
+with eight distinct true shifted roots and finds exactly
+one bounded critical profile and one compatible old reverse
+vertex in its checked range at old gap $-186624$.
