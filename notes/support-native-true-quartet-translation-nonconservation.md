@@ -1,0 +1,60 @@
+# Non-conservation of true equalities under fixed physical quartet translations
+
+This is an absolute **same-law** limit to the genuine translated quartet construction in [1e456080](https://github.com/Su-long-ai/math/blob/1e456080/checkpoints/original-five-reading-genuine-translated-quartet-receiver.md). Keep exactly the original ordinary prime \(p\asymp P\), the original high angle \(\theta\), physical head, fifteen early colors and positive weight law \(\mu\). The sixteen true raw roots are unchanged before translating. At each of the four actual vertices \(i\), write \(w_i\) for its lower score, \((a_i,b_i)\) for its upper raw pair and \(c\ne0\) for the same genuine gap. For any eight fixed polynomial-height shifts, with at least one nonzero shift in each pair being tested, put
+\[
+   D_i=f(a_i+s_i)+f(b_i+t_i)-f(a_i)-f(b_i).
+\]
+The new gap of that vertex is exactly \(c+D_i\); the new quartet score is \(2w_i+c+D_i\). In particular preserving a row or column's **old paired four-plus-four equality** means equality of the two appropriate \(D_i\)'s, not equality of the newly hashed quartet scores. The arguments below do not invoke fresh-prime total variation. They apply to any of the fixed shifts chosen by that construction and do not sample new roots.
+
+Let \(T=n^{5+\delta}\), \(P=n^{1+\sigma}\), \(Q\ge T/(Ln^4)\) be the genuine gap-vertex dyad, \(t\) be the number of early bins, \(L=M^{o(1)}\), and \(\lambda\) the genuine angular threshold. The bounds are
+\[
+\begin{array}{ll}
+ \mu\{D_1=D_2\}\ll L t^{15} n^2P^2/(\lambda T), &\text{rows},\\[2pt]
+ \mu\{D_3=D_4\}\ll L t^8 W/(\lambda Q),&\text{columns},\\[2pt]
+ \mu\{D_1=D_2=D_3=D_4\}\ll L t^{15} n^3P^2 W^2/(\lambda TQ^2),&\text{all four},       \tag{1}
+\end{array}
+\]
+where \(W=1\) if each relevant column shift pair consists of two nonzero integers of the same sign (in particular all eight shifts may be chosen positive in the forward construction), and \(W=n\) for arbitrary nontrivial pairs. The first line, more generally, covers any nontrivial affine equation of the row defects. The second covers any genuine affine constraint involving a column defect and any earlier retained defects; the prediction for that single defect may be an arbitrary real value selected after the **entire true row** and the **other** complete column are read, but not after reading the target column. A menu of \(J\) such predictions costs a factor \(J\). Deterministically ignoring some roots in an upper bound below never creates a new record in \(\mu\).
+
+## 1. One fixed defect is a true quadratic norm, uniformly at arbitrary polynomial height
+
+Write \(f(x)=A_0x^3+B_0x^2+C_0x+E_0\), \(A_0\ne0\), with integer coefficients (clear fixed denominators if needed). Define
+\[
+   X_s(a)=6A_0a+3A_0s+2B_0,\qquad
+   K(s)=3A_0^2s^3+(12A_0C_0-4B_0^2)s.
+\]
+An exact expansion gives
+\[
+                  12A_0[f(a+s)-f(a)]=sX_s(a)^2+K(s).
+\]
+Therefore the two-root defect target \(d\), if attained, is a genuine integer and is equivalent to
+\[
+       s X_s(a)^2+t X_t(b)^2=N,\qquad N=12A_0d-K(s)-K(t).        \tag{2}
+\]
+All values have polynomial height uniformly over the shifts and over actual targets. If \(st>0\), the norm of
+\(
+ sX_s(a)+\sqrt{-st}\,X_t(b)
+\)
+in the imaginary quadratic field is \(sN\). A given nonzero norm admits at most \(\tau(|sN|)^2\) ideals, with at most six unit multiples per generator. Distinct actual pairs give distinct algebraic integers. There is at most one pair if the norm is zero, since both completed squares must vanish. The constants are uniform even if the discriminant grows with the shifts; the ideal factor bound uses only degree two, not the class group or a fixed quadratic field. This proves the same-sign assertion for non-pure cubics too.
+
+If \(st<0\) and \(-st\) is nonsquare, use the same algebraic integer in the real quadratic field. Its two absolute embeddings on all actual solutions are bounded above by \(M^{O(1)}\), and by \(M^{-O(1)}\) below when the norm is nonzero. Since a real quadratic fundamental unit is uniformly bounded away from 1, each ideal has at most \(O(\log M)\) generators in this height range. The zero norm solution is again only \(X_s=X_t=0\). If \(st<0\) and \(-st=k^2\) is square, factor
+\(
+ (sX_s+kX_t)(sX_s-kX_t)=sN.
+\)
+A nonzero target costs at most \(L\); at \(N=0\) the two possibilities are rational affine lines. If exactly one shift is zero, there are at most two axis-parallel rational affine lines at any attained target. This final case has at most \(O(n)\) actual upper pairs for an unrestricted score residue, as do the two split-zero lines.
+
+A genuine score residue restriction improves the split-zero exception on the **original** \(p\)-clean rows. On any such rational affine line use a primitive integer equation. If both raw slopes reduce to zero modulo \(p\), there is no actual point (the constant cannot reduce to zero by primitivity). Otherwise the line reduces nontrivially, and substituting its linear parametrization into \(f(a)+f(b)\) gives a polynomial of degree at most three. If this polynomial is nonconstant, every fixed old residue allows at most three raw residue pairs per line, each corresponding to at most one actual pair by score injectivity on the original roster. For a non-axis line any constant restriction has the **one** possible residue \(2f(-B_0/(3A_0))\bmod p\) in good characteristic: depress the two variables, substitute \(Y=\alpha X+\beta\), and the top cubic and quadratic coefficients force \(\alpha^3=-1,\ \beta=0\). An axis line never has constant restriction. Thus all targets have at most \(L\) upper-pair lifts when the original row's common residue is not this one centre. No restriction is claimed on the independently enlarged alphabet.
+
+## 2. Row, column and four-vertex accounting with the unchanged original weights
+
+Each true binary score in the parent source is noncentral over the integers and has \(L\) exact lifts. In any fixed old \(p\) score residue there are at most \(n\) original pairs: choose one raw root (\(\le n\)), then use the actual old score injectivity to recover its mate. The fixed original first **lower** raw head has at most one mate for each fixed such residue. The parent source has genuine total weight
+\(\gg \lambda TQ^2/(Ln P^2 t^{15})\);
+each complete row word supports at most \(LQ^2\) column weight. These are the pre-existing physical caps and lower, not counts after changing the weights on the enlarged alphabet.
+
+For any nontrivial affine prediction on the two row defects whose second-row coefficient is nonzero, choose the first full vertex after the fixed lower head: choose its mate (\(\le n\)), then its upper pair in the same old score residue (\(\le n\)). It determines \(c\), the common residue, and the exact target for \(D_2\). Outside the exceptional centre the second upper pair costs \(L\) by §1, and its true lower score is exact from \(c\), costing \(L\). If only \(D_1\) is active in the affine equation, choose the first lower head's mate, price the first upper pair by the exact target and old residue, and choose the second lower pair in that residue (\(\le n\)); the second upper score is now exact. Either way there are \(\ll Ln^2\) row words. At the exceptional old residue the initial mate is fixed; the first upper pair and second lower pair may each be freely chosen in that residue at cost \(n^2\), and the remaining score is then exact. This pays the whole exceptional row subpopulation, with no assumption that it is absent. Multiply by the column weight cap and divide by the actual normalized weight to obtain the first estimate in (1).
+
+Given the actual entire row, \(c\) is fixed. For any prediction after the other complete column, the target \(D_i=d\) allows \(LW\) upper pairs and then \(L\) lower pairs from their true score and \(c\). There are \(O(Q)\) choices for the other column. Weight of any record is at most \(L\). The genuine lower weight for these independently fixed eight bins on that retained row is \(D_r\gg \lambda Q^2/(Lt^8)\). Division gives the second bound uniformly for each such true row (after integrating its first completed column, not a claimed lower for each conditional first-column weight). Thus two shifts of like sign buy \(W=1\), while arbitrary signs still pay the original \(Q\gg n\) excess.
+
+If all four gaps must remain a new common gap, first perform the \(\ll Ln^2\) physical row count with \(D_1=D_2\). Its first vertex fixes the exact common defect. Each column must match this same predicted defect; both together cost \(\ll LW^2\) true pairs of column vertices. Multiplying and dividing by the actual full weight proves the last line. For the near-full exponents, the individual tests in (1) are power-small even with \(W=n\) under the original positive-source slack. Thus for a typical original positive record, the forward translated quartet construction cannot simultaneously preserve even the two-row original equality, let alone every original crossed edge. This is not a claim that some *different* equality cannot occur in the new alphabet. It does not obstruct methods that construct a new receiver without needing to transport the old equalities.
+
+These estimates are uniform **before** the optional enlargement thinning. If the shifts and one equality test are fixed, independent common \(\tau\)-thinning of the eight translated roles multiplies its expected actual surviving weight by exactly \(\tau^8\). Markov with any fixed smaller power and the existing mass-concentration argument gives a simultaneous version for a choice of marks with the same favorable translated-quartet behavior (when that behavior is ensured by a power-small mean failure). This does not assert preservation of the bound by every arbitrary thinning, or by recomputing an unrelated positivity law.
