@@ -6534,13 +6534,23 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       for(let s=0;s<=p;++s)if(t!==s)
         for(const a of allp)for(const b of allp)ns[pack(tw[t].map((x,i)=>x*a+tw[s][i]*b))]++;
     }
-    const K=U.map(Disc).map(chi),sing=K.map(x=>Number(x===0));
+    const K=U.map(Disc).map(chi),sing=K.map(x=>Number(x===0)),types=[0,0,0];let triple=0;
     for(let k=0;k<pp;++k){
       const D=U[k],r=tw.filter((_,t)=>ev(D,t)===0).length,
         sn=tw.filter((_,t)=>ev(D,t)===0&&der(D,t)===0).length-(k===0?p+1:0);
       assert.equal(r*(r-1)-2*r+1+sn-(k===0?p*p-p-1:0),K[k]);
       assert.equal(sn+(k===0?1:0),sing[k]);
+      const j=Number(k!==0&&sing[k]&&r===1);triple+=j;
+      const rs=r-2*sing[k]+j-(p-1)*Number(k===0);
+      assert.equal(rs,sing[k]?0:r);
+      const i12=(1-sing[k]-K[k])/2,i3=(rs-i12)/3,i0=(1-sing[k]+K[k])/2-i3;
+      assert.ok([i0,i12,i3].every(v=>v===0||v===1));
+      assert.equal(i0+i12+i3,1-sing[k]);
+      types[0]+=i3;types[1]+=i12;types[2]+=i0;
     }
+    assert.equal(triple,p*p-1);
+    const dt=p*(p+1)*(p-1)**2;
+    assert.deepEqual(types,[dt/6,dt/2,dt/3]);
     const R=allp.map(i=>Math.cos(2*Math.PI*i/p)),I=allp.map(i=>Math.sin(2*Math.PI*i/p));
     function ft(V){
       let re=Float64Array.from(V),im=new Float64Array(pp);
@@ -6599,7 +6609,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       assert.ok(maxGersh<2);
       frames.push({alpha,beta,gamma,C,frames:cols.length,maxOff,maxGersh});
     }
-    receipts.push({p,norm,normS,tally,frames});
+    receipts.push({p,norm,normS,tally,types,triple,frames});
   }
   // Direct weighted r kernel on actual complete fixed exact-C pure-cubic quartets.
   const p=7,n=27,C=9828,A=Array.from({length:n},(_,i)=>i+1),mod=x=>((x%p)+p)%p,
