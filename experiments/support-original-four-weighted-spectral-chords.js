@@ -8123,7 +8123,10 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     }
     return {p,basePts,doublePts,charts,used};
   }
-  const chosen=[1009,2003,3001].filter(prime).map(pick).find(r=>r.charts.length>=5);
+  let chosen;
+  for(const pc of [2003,3001,4001])if(prime(pc)){
+    const got=pick(pc);if(got.charts.length>=5){chosen=got;break;}
+  }
   assert(chosen);
   const {p,charts,used}=chosen, P=BigInt(p), q0=[3001,4001,5003].find(x=>x!==p&&prime(x)), q=BigInt(q0);
   const nh=300, M=BigInt(nh*nh), cube=x=>x**3n-7n*x;
@@ -8165,7 +8168,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   function jet(r,j){
     let U=1n,V=0n;for(let d=0;d<j;++d)[U,V]=[3n*U+4n*V,2n*U+3n*V];
     const {X,Y,g}=r,A0=r.B.get(0), Aj=r.B.get(j), d=x=>3n*x*x-7n;
-    // Derivatives of twice the actual S=c+u0+uj for all three literal lift variables.
+    // Derivatives of twice the actual S=c+u0+uj for the three even integer lifts.
     const deg=3n*(X*X-2n*Y*Y)-21n*g*g+28n;
     return [3n*g*X+d(A0[2])+U*d(Aj[2])+V*d(Aj[3]),
       -6n*g*Y+d(A0[3])+2n*V*d(Aj[2])+U*d(Aj[3]),
@@ -8174,10 +8177,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const det=(a,b,c)=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]);
   let jTriple, witness;
   for(const r of sRows)for(let a=5;a<=7;++a)for(let b=a+1;b<=8;++b)for(let c=b+1;c<=9;++c){
-    // Since the split g derivative above is displayed as an integer division, use an exact twice-jet
-    // to retain the factor 1/2 even on arbitrary p-grid representatives.
-    const twice=j=>{const d=jet(r,j);return [2n*d[0],2n*d[1],2n*d[2]+(3n*(r.X*r.X-2n*r.Y*r.Y)-21n*r.g*r.g+28n)%2n];};
-    if(mod(det(twice(a),twice(b),twice(c)),q)!==0n){jTriple=[a,b,c];witness=r;}
+    if(mod(det(jet(r,a),jet(r,b),jet(r,c)),q)!==0n){jTriple=[a,b,c];witness=r;}
   }
   assert(jTriple&&witness);
   let mass=0, trials=0;
