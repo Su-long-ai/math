@@ -103,3 +103,77 @@ for(const predicate of [(h,k)=>abs(h)<=2n*gcd(h,k)&&abs(k)<=2n*gcd(h,k),
 console.log(JSON.stringify({checked,sparseCheck, lambda:String(lambda), activePhysicalRoots:plant.length,
   gaps:gaps.map(String), gcds:[gcd(gaps[0],gaps[1]),gcd(gaps[0],gaps[2]),gcd(gaps[1],gaps[2])].map(String),
   conflicts, strictSidonAlphabet:final.length}));
+
+// Whole conic: all physical pairings, not only the cyclic chart above.
+const C=plant.map(x=>2n*x), centers=[], tt=[], eps=[1n,1n,-1n,-1n];
+for(let i=0;i<4;i++) {
+  centers.push((C[2*i]+C[2*i+1])/2n);
+  tt.push((C[2*i]-C[2*i+1])/2n);
+}
+assert.equal(new Set(centers).size,4);
+const diagonal=centers.map((x,i)=>x*eps[i]);
+const dot=(a,b)=>a.reduce((z,x,i)=>z+x*b[i],0n);
+const product=(a,b)=>dot(diagonal,a.map((x,i)=>x*b[i]));
+assert.notEqual(centers.reduce((z,x,i)=>z+eps[i]*cube(x),0n),0n);
+assert.equal(3n*product(tt,tt)+centers.reduce((z,x,i)=>z+eps[i]*cube(x),0n),0n);
+const edges=[];
+for(let i=0;i<8;i++) for(let j=i+1;j<8;j++) edges.push([i,j,(1<<i)|(1<<j)]);
+const pairIndices=[], tripleIndices=[];
+for(let i=0;i<edges.length;i++) for(let j=i+1;j<edges.length;j++) {
+  if(edges[i][2]&edges[j][2]) continue;
+  pairIndices.push([i,j]);
+  for(let k=j+1;k<edges.length;k++)
+    if(!((edges[i][2]|edges[j][2])&edges[k][2])) tripleIndices.push([i,j,k]);
+}
+assert.equal(pairIndices.length,210); assert.equal(tripleIndices.length,420);
+const res2=(p,q)=>{
+  // Full homogeneous Sylvester resultant, including the two infinity slots.
+  const A=[[...p,0n],[0n,...p],[...q,0n],[0n,...q]];
+  return A[0].reduce((s,v,i)=>
+    s+(i%2?-1n:1n)*v*det(...A.slice(1).map(r=>r.filter((_,j)=>i!==j))),0n);
+};
+let rand=20261211n;
+const sample=()=>{rand=(1103515245n*rand+12345n)&2147483647n; return (rand/8192n)%31n-15n;};
+const primitive=v=>{const h=v.reduce((q,r)=>gcd(q,r),0n);return h?v.map(x=>x/h):v;};
+let certificate=null;
+for(let iteration=1;iteration<=2000;iteration++) {
+  const raw=Array.from({length:4},sample), w=Array.from({length:4},sample);
+  const g=diagonal.map((x,i)=>x*tt[i]);
+  const v=primitive(raw.map((x,i)=>x*g[3]-(i===3?dot(g,raw):0n)));
+  assert.equal(dot(g,v),0n);
+  const B=2n*product(tt,w), D0=product(v,v), D1=2n*product(v,w), D2=product(w,w);
+  if(!B||!D0) continue; // Guarantees smooth section with a live tangent at the seed.
+  const W=[D0,D1,D2];
+  const rawPolys=C.map((x,i)=> {
+    const j=i>>1, s=i%2?-1n:1n;
+    return [x*D0,x*D1-s*B*v[j],x*D2-s*B*w[j]];
+  });
+  const gapPolys=edges.map(([i,j])=>rawPolys[i].map((x,k)=>x-rawPolys[j][k]));
+  if(pairIndices.some(([i,j])=>res2(gapPolys[i],gapPolys[j])===0n)) continue;
+  if(tripleIndices.some(triple=>det(...triple.map(i=>gapPolys[i]))===0n)) continue;
+  certificate={rawPolys,gapPolys,W,iteration}; break;
+}
+assert(certificate);
+const {rawPolys,gapPolys,W,iteration}=certificate;
+const bound=gapPolys.flat().reduce((s,x)=>s+abs(x),0n), q2=(1n<<521n)-1n;
+assert(q2>1000n*bound);
+const hom=([a,b,c])=>a*q2*q2+b*q2+c;
+const sign=hom(W)>0n?1n:-1n;
+const whole=rawPolys.map(x=>sign*hom(x)), wholeGaps=gapPolys.map(x=>sign*hom(x));
+strictSidon(whole);
+assert(whole.every(x=>x>0n));
+const wholeScores=whole.map((x,i)=>(i<4?1n:-1n)*cube(x));
+assert.equal(wholeScores.reduce((a,b)=>a+b,0n),0n);
+for(let mask=1;mask<255;mask++)
+  assert.notEqual(wholeScores.reduce((a,x,i)=>a+(((mask>>i)&1)?x:0n),0n),0n);
+for(const [i,j] of pairIndices) {
+  assert.equal(res2(gapPolys[i],gapPolys[j])%gcd(wholeGaps[i],wholeGaps[j]),0n);
+}
+let tripleChecks=0;
+for(const [i,j,k] of tripleIndices) for(let a=-2n;a<=2n;a++) for(let b=-2n;b<=2n;b++)
+for(let c=-2n;c<=2n;c++) if(a||b||c) {
+  assert.notEqual(a*wholeGaps[i]+b*wholeGaps[j]+c*wholeGaps[k],0n);
+  tripleChecks++;
+}
+console.log(JSON.stringify({iteration, testedDisjointPairResultants:pairIndices.length,
+  testedDisjointTripleDeterminants:tripleIndices.length, tripleChecks, rawBits:whole[0].toString(2).length}));
