@@ -4868,3 +4868,86 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     isotope:'pure/nonpure/leading-2',intervals,maxRatio,monotonicityFailures,boxes:boxResults
   }));
 }
+
+{
+  // Actual common-step translated cores: two native digits, honest
+  // three-moment fibres, and exact unmasked cross fourth.
+  const gcd = (a,b)=>b?gcd(b,a%b):Math.abs(a);
+  const max0 = xs => Math.max(0,...xs);
+  const inv = (a,p)=>{for(let i=1;i<p;++i)if(mod(i*a,p)===1)return i;throw Error('nonunit');};
+  const test = (p,m,a,T,F) => {
+    const [A,B,C,D]=F, f=x=>((A*x+B)*x+C)*x+D;
+    const scores=[],M4=[],profiles=[];
+    let modesTotal=0,cancelled=0,singular=0,negativeH=0,nativeDigits=0;
+    const rcmp=a.map(x=>mod(3*A*x*x+2*B*x+C+p/2,p)-p/2);
+    assert.ok(rcmp.every(x=>Number.isInteger(x)&&0<Math.abs(x)&&Math.abs(x)<=16*m));
+    for(let l=0;l<a.length;++l) {
+      const a0=a[l]+p*T[l], legs=Array.from({length:m},(_,i)=>f(a0+p*(i+1)));
+      const d1=3*A*a0*a0+2*B*a0+C,d2=3*A*a0+B;
+      const iv1=inv(d1,p),iv2=inv(d2,p);
+      assert.ok(new Set(legs).size===m);
+      scores.push(legs);
+      const freq=new Map(), prof=new Map();
+      for(let x=1;x<=m;++x) for(let y=1;y<=m;++y)
+        for(let u=1;u<=m;++u) for(let v=1;v<=m;++v){
+          const h=x+y-u-v,q=x*x+y*y-u*u-v*v,z=x**3+y**3-u**3-v**3;
+          const t=legs[x-1]+legs[y-1]-legs[u-1]-legs[v-1];
+          assert.ok(Number.isSafeInteger(t)&&t%p===0);
+          const s=t/p;
+          assert.ok(s===d1*h+p*d2*q+p*p*A*z);
+          assert.ok(mod(s*iv1-h,p)===0);
+          assert.ok(mod(((s-d1*h)/p)*iv2-q,p)===0);
+          negativeH+=h<0;nativeDigits+=1;
+          const bad=(x===u||x===v||y===u||y===v);
+          const bin=freq.get(t)??[0,0];bin[bad?1:0]++;freq.set(t,bin);
+          if(h) {
+            const d=6*h,la=3*(q-h*h),nu=2*(h*h*h-z);
+            const c1=4*((la+d*h)**2+d*(nu-3*h*(h*h+q)));
+            const c2=4*(la*la+d*(la*h+nu));
+            if(c1===0&&c2===0){assert.ok(bad);singular++;}
+          } else if(q) {
+            assert.ok(2*z===3*(x+y)*q);
+            assert.ok((x-y)**2-(u-v)**2===2*q);
+          } else {assert.ok(z===0&&bad);}
+          if(!bad) {
+            const key=h+':'+q+':'+z;
+            prof.set(key,(prof.get(key)??0)+1);
+          } else cancelled++;
+        }
+      let profileMax=0;for(const x of prof.values())profileMax=Math.max(profileMax,x);
+      assert.ok(profileMax>0);
+      profiles.push(profileMax);
+      modesTotal+=prof.size;
+      M4.push(freq);
+    }
+    const pairs=[];
+    for(let i=0;i<a.length;++i)for(let j=i+1;j<a.length;++j){
+      let H=0,r=Infinity;
+      for(let x=-2*m;x<=2*m;++x)for(let y=-2*m;y<=2*m;++y){
+        if(mod(rcmp[i]*x-rcmp[j]*y,p)===0){H++;if(x||y)r=Math.min(r,Math.max(Math.abs(x),Math.abs(y)));}
+      }
+      const R=Math.max(Math.abs(rcmp[i]),Math.abs(rcmp[j]))/gcd(rcmp[i],rcmp[j]);
+      assert.ok(H<=32*(1+m*m/p+m/R));
+      let live=0,gg=0,bb=0,gb=0,distinct=0;
+      for(const [t,x] of M4[i]){
+        const y=M4[j].get(t);
+        if(!t||!y)continue;
+        distinct++;
+        gg+=x[0]*y[0];bb+=x[1]*y[1];gb+=x[1]*y[0]+x[0]*y[1];
+        live+=(x[0]+x[1])*(y[0]+y[1]);
+      }
+      assert.equal(live,gg+bb+gb);
+      const X=M4[i].get(0),Y=M4[j].get(0);
+      const full=live+(X[0]+X[1])*(Y[0]+Y[1]);
+      const rec=(m**3+8*m**2)*H*(1+4*m*m/p)*Math.max(profiles[i],profiles[j]);
+      assert.ok(gg+gb<=rec+1e-7);
+      pairs.push({R,H,r:Number.isFinite(r)?r:null,full,live,gg,bb,distinct});
+    }
+    assert.ok(cancelled>0&&singular>0&&negativeH>0);
+    return {p,m,k:a.length,n:m*a.length,profiles,modesTotal,nativeDigits,cancelled,singular,pairs};
+  };
+  const pure=test(251,27,[1,-1,5],[0,-28,2],[1,0,0,0]);
+  assert.ok(pure.pairs[0].gg>0&&pure.pairs[0].bb>0&&pure.pairs[0].distinct>100);
+  const nonpure=test(251,27,[2,5,7],[-1,0,1],[2,1,-5,1]);
+  console.log('common-step-translated-cores PASS',JSON.stringify({pure,nonpure}));
+}
