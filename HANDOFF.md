@@ -1,3 +1,7 @@
+# Signed receiver: keep track of what is being signed
+
+The [full-score conditional ratio upper](checkpoints/original-score-conditional-projective-signs-at-superlinear-primes.md) operates at superlinear original primes even for arbitrarily small fixed excess; two separate whole-shore masks and label bijections are free, but a genuinely joint mask for the two shores is not. Try to realize an actual supplied native signal by this receiver with controlled collision energy. Do not assign the upper for the two raw readings to an unrelated marker. The [mixed-factorization clue](checkpoints/original-paired-evaluations-and-negative-quartic-difference-discriminant.md) also gives opposite discriminant signs on the same words for two independent primes when $\delta>3/5$.
+
 # Current aggregate test: can the modular self be paid for all excesses?
 
 [Original two-evaluation and irreducible-quadratic projection](checkpoints/original-paired-evaluations-and-negative-quartic-difference-discriminant.md) forces a nonsquare discriminant on half the original stock and a disjoint split class for $\delta>1/3$. The direct remaining arithmetic question below that threshold is the prime-normalized all-residue-matched term $p^2 Z_p$, not the count at one already evaluated quadratic. Distinguish multiple integer roots in the split branch from the genuinely unramified negative branch.
