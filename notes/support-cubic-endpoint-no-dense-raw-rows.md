@@ -325,6 +325,53 @@ The existing \(Ln^3\) whole-four-score bound includes the
 aggregate price of exactly these singleton tests; applying a
 long-row density factor there would be false reasoning.
 
+## 6. The same endpoint evades bounded-degree raw **and score** charts
+
+The random thinning in §3 can be required to satisfy a strictly
+stronger uniform condition than coldness on integer progressions.
+Fix \(d\). A chart of length \(H\) is \(P(t)\), \(1\le t\le H\),
+where \(P\) is any nonconstant polynomial of degree \(\le d\).
+A raw hit is an actual \(b=P(t)\), a scalar hit is an actual
+\(b^3=P(t)\). The counts refer to distinct \(b\)'s; each selected
+raw root can be assigned at most one genuine index as in the
+[higher-difference row test](https://github.com/Su-long-ai/math/blob/55c369e8/checkpoints/original-arbitrary-pitch-raw-rows-scalar-fourth-test.md#a-genuine-curved-row-extension-with-no-shared-polynomial).
+
+For \(H\le N^3\), charts with at least \(d+1\) candidate roots
+\(b\in[1,N]\) can be listed via \(d+1\) true pairs \((t,b)\).
+The corresponding \(d+1\) ordinates \(b\) or \(b^3\) determine
+the chart uniquely by interpolation, even if its coefficients
+were initially arbitrary real numbers. The family of actual
+candidate sets is therefore polynomial in \(N\) for fixed \(d\);
+each candidate set has at most \(H\) roots (a positive cube
+root is single-valued). Lower-hit charts have bounded occupancy.
+A uniform Chernoff union bound now gives
+\[
+         \#\{\text{retained roots on a chart}\}
+                  \le 2\rho H+O_d(\log N)
+\]
+with arbitrarily high polynomial confidence, in the same draw
+as both the moment and AP statements from §3. For \(H>N^3\)
+the claim holds trivially by cardinality in the range of
+\(\rho\) used there. The same reasoning even permits real
+rational-function charts of numerator and denominator degrees
+\(\le d\), away from poles: \(2d+1\) distinct regular knots
+determine such a function, since cross-multiplication gives a
+polynomial difference of degree at most \(2d\).
+
+After the true primitive two-pitch construction, pull the raw
+chart back using \(P(t)/D\) or \(P(t)/(D+1)\); for the literal
+score chart use \(P(t)/D^3\) or \(P(t)/(D+1)^3\).
+These are still charts in the already uniformly controlled
+family. Thus for every fixed \(d,\alpha>0\) and
+\(\rho=\exp(-\sqrt{\log N})\), the critical primitive final
+alphabet still has \(n^{5-o(1)}\) proper octets but has \(o(1)\)
+density on **all** such raw or score charts of \(H\ge n^\alpha\),
+including charts selected after observing it. The power-cold
+alternative of §3 gives \(O_d(n^{-\sigma})\) chart density
+and \(n^{5-3\sigma-o(1)}\) proper words for \(\sigma<\alpha\).
+There is no exotic-height chart loophole in this obstruction,
+but there is also no fixed-power excess above \(n^5\).
+
 ## Verified physical regressions
 
 [GitHub Actions 48836266871, job 150163761358](https://github.com/Su-long-ai/math/actions/runs/48836266871/job/150163761358)
