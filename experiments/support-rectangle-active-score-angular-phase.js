@@ -270,3 +270,54 @@ console.log(JSON.stringify({actualFixedNativeFreshLateBank:{
   p,trueMarkedRows,groupN,exactPointMax,realLineMax,lateChoiceCount,
   nonzeroCollapsed,finiteRegressionsAreNotAsymptotic:true
 }},null,2));
+
+// On the very same authentic 12-root prefix, keep the final actual row bank.
+const usedTwelve=[...rows[0].raw,...cols[0].raw,...cols[1].raw];
+assert(new Set(usedTwelve).size===12);
+const actualLast=(trueNative.get(scale*c)||[]).filter(z=>
+  mod(z.lo.s,p)===mod(scale*rows[0].alpha,p)&&
+  dis([...z.lo.x,...z.up.x],usedTwelve));
+assert(actualLast.some(z=>z.lo.s===scale*rows[1].alpha&&z.up.s===scale*(rows[1].alpha+c)));
+for(const z of actualLast){
+  assert.equal(z.up.s-z.lo.s,scale*c);
+  assert.equal(z.lo.s%p,(scale*rows[0].alpha)%p);
+  for(const [a,b] of [z.lo.x,z.up.x]){
+    const target=mod(z.lo.s-cube(a*D),p);
+    const mates=[];
+    for(let ax=1;ax<=N;++ax)if(mod(cube(ax*D),p)===target)mates.push(ax);
+    assert.deepEqual(mates,[b]);
+  }
+}
+
+let fieldLines=0,fieldConics=0,fieldMaxLine=0,fieldMaxConic=0,criticalSeen=0;
+for(const kap of [0,2,-3]){
+  const f=x=>x*x*x+kap*x;
+  const fibres=Array.from({length:p},()=>[]);
+  const singular=new Set();
+  for(let a=0;a<p;++a)for(let b=0;b<p;++b){
+    const r=mod(f(a)+f(b),p);fibres[r].push([a,b]);
+    if(mod(3*a*a+kap,p)===0&&mod(3*b*b+kap,p)===0)singular.add(r);
+  }
+  for(let r=0;r<p;++r){
+    const bad=(r===0||mod(27*r*r+16*kap**3,p)===0);
+    if(singular.has(r)){assert(bad);++criticalSeen;}
+    if(bad)continue;
+    const points=fibres[r];
+    for(let m=0;m<=p;++m)for(let d=0;d<p;++d){
+      const n=points.filter(([a,b])=>m===p?a===d:mod(b-m*a,p)===d).length;
+      assert(n<=3);fieldMaxLine=Math.max(fieldMaxLine,n);++fieldLines;
+    }
+    for(let j=0;j<2*p**2;++j){
+      const A0=j%p,B0=Math.floor(j/p)%p,C0=(3*j+1)%p;
+      const D0=(j*j+5)%p,E0=(j*j*j+7)%p,F0=(j+13)%p;
+      if(![A0,B0,C0,D0,E0].some(x=>x!==0))continue;
+      const n=points.filter(([a,b])=>mod(A0*a*a+B0*a*b+C0*b*b+D0*a+E0*b+F0,p)===0).length;
+      assert(n<=6);fieldMaxConic=Math.max(fieldMaxConic,n);++fieldConics;
+    }
+  }
+}
+assert(fieldLines>1000&&fieldConics>1000&&criticalSeen>1);
+console.log(JSON.stringify({actualTwelveRootFreshRawReceivers:{
+  p,actualLast:actualLast.length,fieldLines,fieldConics,fieldMaxLine,fieldMaxConic,criticalSeen,
+  boundedFixtureNotAnAsymptoticProof:true
+}},null,2));
