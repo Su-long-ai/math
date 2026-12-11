@@ -7593,7 +7593,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
           assert.equal(plus([...B.lo.x,...D.up.x]),S[3]);
           assert.equal(S[0]+S[3],S[1]+S[2]);
           const w=wt(S[1])*wt(S[3]);
-          physical.push({u,v,c,k,y,z,key,w});
+          physical.push({u,v,c,k,y,z,key,w,firstColumn:C.all.map(String).join(',')});
           if(!rowsByKey.has(key))rowsByKey.set(key,{u,v,c,k,key});
           if(vBest.has(v))assert.equal(vBest.get(v),k);
           else vBest.set(v,k);
@@ -7613,9 +7613,22 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(uSet.size<=n&&[...uv.values()].every(S=>S.size<=n)&&[...uvc.values()].every(S=>S.size<=n));
   for(const [c,B] of cc)assert(B.size<=byC.get(c).length);
   assert.equal(new Set(rs.map(r=>[r.v,r.k].join(','))).size,vvSet.size);
+  assert.equal(new Set(rs.map(r=>[r.v+r.c,r.k].join(','))).size,rs.length);
+  for(const r of rs){
+    const m=rootByP.get(mod(r.v+r.c-s(head),p));assert.equal(s(head)+s(m),r.u);
+  }
   const floatAdd=(M,k,w)=>M.set(k,(M.get(k)||0)+w);
   const hist=(D,read)=>{const B=new Map();for(const d of D)floatAdd(B,read(d),d.w);return B;};
   const col=(D,read)=>[...hist(D,read).values()].reduce((a,b)=>a+b*b,0);
+  const histCond=(D,cls,read)=>{
+    const U=new Map();
+    for(const d of D){
+      const K=cls(d), V=U.get(K)??{w:0,H:new Map()};
+      V.w+=d.w;floatAdd(V.H,read(d),d.w);U.set(K,V);
+    }
+    let val=0;for(const G of U.values())for(const h of G.H.values())val+=h*h/G.w;
+    return val;
+  };
   const Qbank=[11n,13n,17n,19n,23n,29n,31n,37n,41n,43n,47n,53n,61n,67n,71n,73n,79n,83n,89n,97n,101n];
   let tripleCellTests=0, literalMerges=0, literalBothDiff=0, trueCleanRows=0, actualShears=0, underVol=0, candidateHits=0;
   const examples=new Map();
@@ -7663,6 +7676,14 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     let mean=0;
     for(let a=0n;a<q;++a){ mean+=col(pool,r=>key(r.v,r.c+a*r.u));++actualShears; }
     assert(Math.abs(mean/Number(q)-cvk-(VV-UV)/Number(q))<1e-12);
+    const exactY=histCond(pool,r=>r.key,r=>key(r.y));
+    const exactZ=histCond(pool,r=>r.key+'|'+r.firstColumn,r=>key(r.z));
+    const testingY=histCond(pool,r=>key(r.v,r.c),r=>key(r.y));
+    const testingZ=histCond(pool,r=>key(r.v,r.c,r.y),r=>key(r.z));
+    assert(testingY<=exactY+1e-12 && testingZ<=exactZ+1e-12);
+    const tiltedY=histCond(pool,r=>key(r.v,r.c+3n*r.u),r=>key(r.y));
+    const tiltedZ=histCond(pool,r=>key(r.v,r.c+3n*r.u,r.y),r=>key(r.z));
+    assert(tiltedY<=exactY+1e-12 && tiltedZ<=exactZ+1e-12);
     const VKYZ=hist(pool,r=>key(r.v,r.k,r.y,r.z)).size;
     assert(VKYZ<=vvSet.size*Number(q*q));
     if(VKYZ<Number(q)**4)++underVol;
