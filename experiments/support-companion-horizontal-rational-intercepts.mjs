@@ -114,3 +114,48 @@ for(const {u,sig,p,power} of powers) {
 }
 assert(best.power>1n,'Find a genuine signed-injective ordinary-prime example');
 console.log(JSON.stringify({fixtureCount:rep.length,diagCases:39,tries,depthBest:String(best.power),rep},null,2));
+
+const pNative=23n;
+const apr=[...Array(11)].map((_,j)=>BigInt(j+1));
+const native=[];
+for(const k of [0n,2n,-3n,17n,-8n]) {
+  const rec={k:String(k),vertices:0,badMatchings:0,unitConicChecks:0,maxDecoder:0};
+  const decode = new Map();
+  for(const a of apr) for(const b of apr) for(const c of apr) for(const d of apr) {
+    const raw=[a,b,c,d];
+    if(new Set(raw).size!==4) continue;
+    const sx=[a,b,-c,-d],score=sum(sx.map(x=>f(x,k)));
+    if(score===0n || score%pNative!==0n) continue;
+    rec.vertices++;
+    const rows=mset.map(m=>box(sx,m));
+    for(let j=0;j<3;j++) {
+      const Q=rows[j];
+      if(Q.K%pNative!==0n) continue;
+      assert.notEqual((Q.r+Q.s)%pNative,0n);
+      assert.equal((sq(Q.r)-Q.r*Q.s+sq(Q.s)+4n*k)%pNative,0n);
+      const [i1,i2]=mset[j][0],key=[j,sx[i1],sx[i2]].join('/');
+      const count=(decode.get(key)||0)+1; decode.set(key,count); assert(count<=4);
+      rec.maxDecoder=Math.max(rec.maxDecoder,count); rec.badMatchings++;
+    }
+    if(rows.some(q=>q.K%pNative===0n)) continue;
+    const {r,s,X,Y,K}=rows[1]; // (a,-c),(b,-d) in signed chart
+    for(let j=1n;j<=3n;j++) {
+      const t=pNative**j,D=1n-2n*r*X*t+r*K*sq(t);
+      const Ua=-s*sq(Y)*t,Va=Y*(r*X*t-r*K*sq(t));
+      const quad=r*sq(Ua)+s*sq(Va);
+      assert.equal((r*X*Ua+s*Y*Va)*D+quad,0n);
+      assert.equal(quad%sq(t),0n);
+      assert.notEqual((quad/sq(t))%pNative,0n);
+      assert.equal(mod(quad/sq(t)-r*s*sq(Y)*K,pNative),0n);
+      const ds=[Ua,Va,-Ua,-Va];
+      const nx=sx.map((q,i)=>D*q+ds[i]);
+      assert.equal(sum(nx.map(q=>cube(q)+k*sq(D)*q)),cube(D)*score);
+      rec.unitConicChecks++;
+    }
+  }
+  if(k===0n) assert.equal(rec.badMatchings,0);
+  native.push(rec);
+}
+assert(native.some(r=>r.badMatchings>0));
+assert(native.every(r=>r.unitConicChecks>0));
+console.log(JSON.stringify({nativePrime:String(pNative),native},null,2));
