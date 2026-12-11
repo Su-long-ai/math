@@ -1,0 +1,16 @@
+name: True cubic line-direction prime holes and rational recut
+on:
+  push:
+    branches: [research/support-fresh-pricing]
+    paths:
+      - 'experiments/support_cubic_rational_line_prime_hole.js'
+      - '.github/workflows/support-cubic-rational-line-prime-hole.yml'
+permissions:
+  contents: read
+jobs:
+  true-line-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support_cubic_rational_line_prime_hole.js
