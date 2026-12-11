@@ -264,3 +264,78 @@ of independently translated new vertices in this universal
 coordinatewise class. These linear-algebra observations do not
 by themselves bound concentration on a special finite genuine
 root stock; §§1–3 give actual payments where applicable.
+
+## 5. A genuine conserving subtype at the critical height
+
+Conservation is possible on an actual endpoint, so the restrictions
+above cannot be made pointwise. For the pure cubic take an odd prime
+$p\equiv2\bmod3$, common raw pair sum $A=2p$, and four pairs of
+positive raw gaps
+\[
+ (R_i,S_i)=(64,56),(46,34),(38,22),(32,8).
+\]
+The upper roots are $(A\pm R_i)/2$, and the lower ones
+$(A\pm S_i)/2$. For $p>64$ all sixteen roots are distinct
+and individually score-injective mod $p$. Every vertex has
+$(h,D)=(0,480)$ and gap $c=720A$. Differences between the
+lower scores are multiples of $p$; the original four exact
+edges are proper and have distinct scores for these four gap
+choices. At common full shift $s\in p\mathbb Z$, write $A_s=A+2s$.
+The four genuine new gaps coincide at $720A_s$, so all four
+new real equalities and the original native $p$ condition survive.
+The four literal whole-vertex quartet scores are
+\[
+                    W_i(s)=\tfrac12 A_s^3
+                             + A_s(3S_i^2/2+720).
+\]
+Thus these true translated values move in an explicitly
+two-dimensional linear span rather than supply unrestricted
+four-dimensional coverage.
+
+For a growing avatar with the critical actual raw height, fix
+$0<\sigma<1$, let $p$ run through primes $2\bmod3$, and take
+$N=\lfloor p^{1/(1+\sigma)}\rfloor$. Build an original alphabet
+from the preceding $16$ roots plus the two macroscopic families
+$[1,\lfloor N/3\rfloor]$ and
+$N[\lfloor N/3\rfloor+1,\lfloor2N/3\rfloor]$.
+Remove their collisions with the motif residues, at most a
+constant number in each family. Remove intersections of the
+high family with residues of the low one: there is at most one
+such high root per interval of length $p$, because its stride
+is $N$ and the low residue interval has length $<N$.
+This removes $O(N^2/p+1)=o(N)$ roots. Hence the true original
+alphabet is $p$-score-injective, has cardinality $n\asymp N$
+and both low and critical-height $M\asymp n^2$ macroscopic
+populations. Its original pure-cubic eighth moment is
+$n^{5+o(1)}$: the two families each embed in a dilation of
+a complete interval of length $O(N)$, so Hua and the triangle
+inequality give the upper; Cauchy on the low family's possible
+four-sum range of length $O(N^3)$ gives the lower.
+
+For $1\le j\le H=\lfloor N^2/(20p)\rfloor$, add the actual
+translated motif at $s=jp$. These $16H=o(n)$ additional
+raw roots lie at height $O(M)$, and each gives a genuine
+proper native rectangle with all exact edge equalities.
+The enlarged alphabet is **not** globally $p$-score-injective
+(the motif copies repeat old residues); every individual
+physical rectangle uses distinct old residues by role as
+before, and the original alphabet used to state the example
+is score-injective. This is not a rerun of the original
+$p$-clean Gram on the enlarged alphabet. At one nonzero angle
+$\theta$ in a sufficiently short arc centered at zero, both
+unweighted alphabet sums are near-full. On that same arc all
+relevant literal old and new Fourier numerators are positive
+by termwise positivity of the exact sinc integral, and at
+$\theta$ all the relevant real lag factors are positive.
+The tiny arc need not be a dominant moment shell.
+
+For every fresh $q\asymp n^{1+b}$, $b>0$, outside fixed
+coefficient primes and $p$, these actual $H$ quartet vectors
+give $H$ distinct same-$q$ joint cells: a difference of two
+coordinates reads the nonzero constant $3(S_i^2-S_j^2)/2$
+times $A_s$, and the different $A_s$ are distinct mod $q$
+because $H<q$. This is a scalable **one-parameter physical
+conserving direction with $o(n)$ enlargement**, but it is a
+sparse moment-persistent type at the genuine endpoint, not
+the positive excess population or a full four-dimensional
+receiver.
