@@ -1,7 +1,7 @@
 """A literal Galois-paired conjugate-line secant, with actual integer endpoints."""
 from fractions import Fraction as Q
 from itertools import product
-from math import gcd, isqrt, lcm
+from math import gcd, isqrt, lcm, sqrt
 
 def cf(v):
     return sum(a**3 for a in v)
@@ -99,13 +99,30 @@ def certify_imprimitive(a,b,d,avoid):
             return q,coeff,DQ
     return None
 
+def null_samples(p):
+    def velocity(ids):
+        i,j,k,l=ids
+        r,s,X,Y=p[i]+p[j],p[k]+p[l],p[i]-p[j],p[k]-p[l]
+        H=[Q(0)]*4
+        H[i]=-s*Y**2;H[j]=-H[i];H[k]=r*X*Y;H[l]=-H[k]
+        return H
+    v,w=velocity((0,2,1,3)),velocity((0,3,1,2))
+    q0=sum(x*y*y for x,y in zip(p,v))
+    q1=2*sum(x*y*z for x,y,z in zip(p,v,w))
+    q2=sum(x*y*y for x,y in zip(p,w))
+    E=q1*q1-4*q0*q2
+    if E<=0 or not q2:
+        return []
+    ks=[(-float(q1)+k*sqrt(float(E)))/(2*float(q2)) for k in (-1,1)]
+    return [(Q(1,H),Q(round(z*H*H),H**3)) for H in (20,40,80,120,200,400) for z in ks]
 psearch=[]
 for a,b,d in [(1,-2,-3),(1,-2,-4),(2,-3,-4),(2,-3,-5),(3,-5,-8),(1,3,4),(2,3,-5),(2,-3,6)]:
     p=tuple(map(Q,(a,a,b,d)))
     base_cert=certify_imprimitive(a,b,d,1)
     if base_cert is None: continue
     grid=[Q(j,k) for j in (-3,-2,-1,1,2,3) for k in (7,11,13,17,19)]
-    for s,t in product(grid,repeat=2):
+    samples=[(s,t,True) for s,t in null_samples(p)]+[(s,t,False) for s,t in product(grid,repeat=2)]
+    for s,t,require_positive in samples:
         z=move(p,(0,2,1,3),s)
         if z is None: continue
         x=move(z,(0,3,1,2),t)
@@ -114,7 +131,7 @@ for a,b,d in [(1,-2,-3),(1,-2,-4),(2,-3,-4),(2,-3,-5),(3,-5,-8),(1,3,4),(2,3,-5)
         if C==0 or A in (0,C): continue
         y=tuple(r+A*q/C for r,q in zip(p,v))
         rr=roots(x)+roots(y)
-        if not all(rr) or len(set(map(abs,rr)))!=8: continue
+        if not all(rr) or len(set(map(abs,rr)))!=8 or (require_positive and min(rr)<=0): continue
         D=lcm(*(r.denominator for r in rr))
         cert=certify_imprimitive(a,b,d,D)
         if cert is None: continue
