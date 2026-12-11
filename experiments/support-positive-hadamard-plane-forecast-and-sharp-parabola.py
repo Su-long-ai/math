@@ -958,6 +958,25 @@ def tangent_cubic_field_actual_readouts():
             triple_fields=len(fields),positive_discriminant=sum(s for s,p in fields),max_good_certificate=max(p for s,p in fields),
             exact_gradient_score_blocks=len(blocks),max_actual_multiplicity=max(blocks.values())),flush=True)
 
+
+    # Include a proper real octet with a totally-real tangent cubic (the small
+    # generic fixtures above happen to give complex pairs in all 56 slots).
+    s=13
+    X,Y,Z=9*s**4,3*s-9*s**4,1-9*s**3
+    A=(12,X,-9*Y,-9*Z)
+    B=(-Y,-Z,10,9*X)
+    assert len(set(A+B))==8 and sum(a**3 for a in A)==sum(a**3 for a in B)
+    def sub(S):
+        S=[x**3 for x in S]
+        return {sum(Y) for k in range(5) for Y in combinations(S,k)}
+    assert sub(A)&sub(B)=={0,sum(a**3 for a in A)}
+    a,b,c,d,disc=tangent((X,Y,-9*Z),0)
+    good=next((q for q in primes if a%q and disc%q and
+               all((((a*x+b)*x+c)*x+d)%q for x in range(q))),0)
+    assert disc>0 and good
+    print('ACTUAL TOTALLY-REAL TANGENT CUBIC',dict(octet=(A,B),triple=(X,Y,-9*Z),
+                                               positive_discriminant=True,irred_prime=good),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
