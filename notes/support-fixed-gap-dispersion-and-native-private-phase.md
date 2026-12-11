@@ -142,3 +142,28 @@ There are consequently two distinct genuine ordinary primes $p,p'$ at which at l
                 {T^3\over L n^8 P^2}
 \]
 ordered true rectangles survive. They are genuinely private 16-root objects with six distinct high actual scores; the two opposite-score differences are independently divisible by their respective original prime, are both nonzero, and each has positive literal phase at its own winning native numerator. In particular their cosine product is at least $1/4$. This is an all-amplitude two-axis phase supply, unlike the near-full large-autocorrelation argument. It is not an early common absolute residue menu and does not force either difference to be short in its true integer span. Removing those precise gaps still requires an arithmetic or geometry argument.
+
+## 7. A stronger single-axis signed lower when the mask stays positive semidefinite
+
+There is a separate all-amplitude power improvement when four crossing scores (and optionally the row-pair score) must be high, but the column-pair score itself need not be high and no fixed angular band is required at the selected numerator. In §5 use the small-$q_c$ cut and the good high-graph degrees as before, except keep **all** native pairs of the retained good-degree vertices $V_c'$ in each retained bin (not only high column-pair edges). This first deletion is an entire bin or an entire vertex at a time. It costs the same arbitrarily subpower-small actual mass, and the remaining uncentered transform is exactly
+\[
+ \sum_{c,r\bmod p}\left|\sum_{E\in V_c':\,\alpha_E\equiv r\bmod p}
+                         e(\theta\alpha_E)\right|^2\ \ge 0 .
+\]
+The exact zero-difference coefficient is at most $T_4^2\ll Ln^4$, before any of these deletions. Now remove only physical improper columns, independently of angle. Their true absolute cost $Ln^5$ becomes $\ll Ln^5/P$ on nonzero native $d$ at typical $p$ by divisors. Thus the centered signed transform $\gamma(a)$ of the remaining actual columns obeys $\gamma(a)\ge-D$, $D\ll Ln^4$, **uniformly in $a$**. Deleting low column-pair scores edge by edge would not give this stronger negative floor.
+
+At an auxiliary prime resolution $q$ above twice the actual nonzero $g=d/p$ height (and polynomially larger if needed), the signed transform has precisely zero mean and real second moment
+\[
+ {\mathbb E}_a\gamma(a)^2=\sum_{g\ne0}w_g^2
+       \ge {(\sum w_g)^3\over(\sum\sqrt{w_g})^2}
+       \gg T^3/(L n^8 P).
+\]
+Here $w_g$ are the genuine retained native multiplicities, $\sum w_g\gg T/(LP)$, and $\sum\sqrt{w_g}\le U_p\ll Ln^4/P$. No frequency folding is used for this identity. The inequality is Hölder on the actual nonnegative coefficients. If a real random variable is in $[-D,M]$ with mean zero, expansion of $(M-x)(x+D)\ge0$ gives $\mathbb E x^2\le DM$. Deleting $a=0$ loses $O(W^2/q)$ in the moment and changes the mean to $-\gamma(0)/(q-1)$. The same inequality on the remaining set differs by at most $DW/(q-1)$ in the upper bound (if the new maximum is at least $D$ the mean correction is nonpositive). Taking $q$ sufficiently large gives one actual nonprincipal angle with
+\[
+  \gamma(a)\gg T^3/(L n^{12}P).
+\]
+For $P=n^{1+\beta}$, $\beta<\delta$, this exceeds $T^2/n^8$ by the fixed power $T/(n^4P)$ up to subpowers.
+
+Each retained column still has the previously required high graph degree. Thus for every counted genuine native column pair the same equal-quota completion makes true private high-crossing rectangles; the row-pair edge can also be high by the same density calculation. The signed raw count is $\gg T^5/(L n^{20}P)$ with the exact nonzero native column difference. It is not claimed that the optional column-pair edge also has high score, nor that the large signed numerator simultaneously wins a preselected high-angle-band overlap. Those were guarantees of the different §5 proof.
+
+**Reproduction.** [GitHub CI passed](https://github.com/Su-long-ai/math/actions/runs/48846219718/job/150199218272). The [independent exact experiment](../experiments/support-fixed-gap-dispersion-and-native-private-phase.mjs) checks pure and nonpure original cubic pairing, exact composite native difference ledgers, ordinary finite autocorrelation integration without alias, six high score weights, and two literal positive phases on the same actual private 16 roots. The true gap is 3402, the row and column differences are 1323 and 62055, the native primes are 7 and 5, and the actual phases give respectively 10/11 and 1/11 modulo one. Its small synthetic integer-score samples check exact multiplicity bookkeeping only; the abstract asymptotic obstruction is §2's proof.
