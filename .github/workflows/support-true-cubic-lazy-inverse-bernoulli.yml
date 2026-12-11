@@ -1,0 +1,16 @@
+name: True cubic signed lazy Bernoulli inverse sampling
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-true-cubic-lazy-inverse-bernoulli.mjs'
+      - '.github/workflows/support-true-cubic-lazy-inverse-bernoulli.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-true-cubic-lazy-inverse-bernoulli.mjs
