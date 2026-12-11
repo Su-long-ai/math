@@ -1,0 +1,19 @@
+name: Reuse true native rectangles for five-axis atlas and rank-four hashing
+on:
+  push:
+    branches:
+      - research/support-fresh-pricing
+    paths:
+      - .github/workflows/support-five-axis-fresh-atlas.yml
+      - experiments/support_same_fresh_prime_five_axis_atlas_and_rank4_hash.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prior-native-rectangles-five-axis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Same old physical law, full five-axis mask, and exact rank-four hash
+        run: node experiments/support_same_fresh_prime_five_axis_atlas_and_rank4_hash.js
