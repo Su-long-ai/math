@@ -14,3 +14,6 @@ jobs:
 
       - name: Test true anchored raw products and modular projective planes
         run: node experiments/support-true-moment-triple-products.js
+
+      - name: Verify true-score projective PSD and conditional signed raw probes
+        run: node experiments/support-score-projective-signed-tilts.js
