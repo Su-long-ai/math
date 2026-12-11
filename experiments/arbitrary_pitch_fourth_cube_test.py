@@ -224,7 +224,50 @@ def folded_rotations():
     print(dict(nonaffine_quadratic_digit=True,actual_cube_vertices=len(st),
                true_lower_second_difference=2*K*3*6))
 
+
+
+def folded_gate_and_product():
+    from math import gcd
+    # The integer floor congruence has its own gate, not a polynomial surrogate.
+    for p,small,u,b in [(101,3,33,-11),(257,-1,92,107)]:
+        K=8; modulus=K*p; coeff={}
+        for dig in range(K):
+            coeff[dig]=[sum(exp(-2j*pi*k*v/modulus) for v in range(dig*p,(dig+1)*p))/modulus
+                        for k in range(modulus)]
+        err=0; negative_tests=0
+        for t in range(-12,14):
+            for val in (u*t, small*t*t+b*t-3):
+                negative_tests+=val<0
+                d=(val//p)%K; v=val%modulus
+                for target in (d,(d+1)%K):
+                    via=sum(c*exp(2j*pi*k*v/modulus) for k,c in enumerate(coeff[target]))
+                    err=max(err,abs(via-(d==target)))
+                    assert (d==target)==(target*p<=v<(target+1)*p)
+        assert err<1.e-9 and negative_tests>0
+        print(dict(floor_gate_modulus=modulus,negative_integer_inputs=negative_tests,
+                   exact_class_match=True,finite_Fourier_roundoff=round(err,12)))
+    R=3
+    prod=Counter(a*b for a in range(-R,R+1) for b in range(-R,R+1))
+    D=conv(prod,{-x:w for x,w in prod.items()})
+    assert sum(D.values())==(2*R+1)**4
+    from itertools import product as cart
+    boxes=[((1,0),(2,-1)),((-2,1),(1,2)),((2,2),(-1,1))]
+    n_eval=0
+    for chirp in ((1,3,0),(2,4,7)):
+        diff=0
+        for mask in cart(range(2),repeat=3):
+            h=[v for i,m in enumerate(mask) for v in boxes[i][m]]
+            x=h[0]*h[1]*h[2]*h[3]*h[4]*h[5]
+            lower=chirp[0]*h[1]*h[4]+chirp[1]*h[5]**2+chirp[2]*h[0]
+            diff+=(-1)**(3-sum(mask))*(x+lower);n_eval+=1
+        expected=1
+        for (a,b),(c,d) in boxes:expected*=c*d-a*b
+        assert diff==expected
+    print(dict(true_mixed_phases=n_eval,integer_three_box_difference=expected,
+               short_product_support=len(prod),four_shift_difference_support=len(D)))
+
 if __name__=="__main__":
+    folded_gate_and_product()
     folded_rotations()
     erdos_turan()
     curved()
