@@ -275,6 +275,16 @@ known when choosing the trajectory. For pure cubic proper
 data, $h^2<4J$ by strict Cauchy; hence $P_{\rm rev}'$ is
 positive everywhere and the only real offset is zero.
 
+If an old vertex is left unshifted and a second vertex is supposed
+to use this reverse mode nontrivially, its correction must be
+zero. For the pure cubic the strict monotonicity just shown
+makes this impossible. For a general fixed cubic a nonzero
+real root of $P_{\rm rev}(s)/s$ implies
+$9h^2-16(3J+4\kappa)\ge0$. As $h^2\le4J$, this forces
+$J\le-16\kappa/3$, a bounded actual-root exception depending
+only on the fixed cubic. This is a pointwise statement even
+when that one reverse shift was selected late.
+
 For a full-mode vertex with $h\ne0$, its error polynomial is
 a square times $3h$ plus the constant
 $C_*=-3D^2/(4h)$. It can agree with a reverse-mode trajectory
