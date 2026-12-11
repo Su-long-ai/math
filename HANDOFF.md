@@ -1,3 +1,7 @@
+# Latest: actual prime-word mixing, not a hypothetical transfer from fresh primes
+
+[The same prime, same fixed integer level and same proper binary-cell crossings now admit every growing cubic-residue word](https://github.com/Su-long-ai/math/blob/61de32a164538cbe5f3609d78174bdd60047f9e6/checkpoints/original-native-kummer-word-mixing-on-deep-pure-levels.md). A constant unthinned nonprincipal character gap over reciprocal prime weight follows without relocating the prime, but the probes are multiplicative functions of the original binary score. Next determine whether the original *additive* deficit or a genuine upper on heavy two-binary representations follows, without replacing these actual weights by a rare postselection. The individual private-prime clique exists even on a padded true fifth-scale endpoint.
+
 # Actual new frontier: many true vertices, one distinct crossing prime on every edge
 
 [Private-prime clique theorem and exact scope](https://github.com/Su-long-ai/math/blob/620cdf2ed3d3e3a689eac4389278ce7ae6de2d83/checkpoints/original-logarithmic-private-prime-secant-cliques.md). Continue from the same exact level with actual representations β and c−β, not merely the divisibility of β_i−β_j: arbitrary integer labels already realize the numerical prime clique. Determine whether a positive portion of the incident prime choices can be named economically from the first physical anchors or whether same-bank third-point crossings couple across a star. The global unrestricted eighth moment remains open.
