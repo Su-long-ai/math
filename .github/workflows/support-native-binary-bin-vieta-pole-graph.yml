@@ -1,0 +1,16 @@
+name: Support native binary-bin pole graph regression
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - experiments/support-native-binary-bin-vieta-pole-graph.js
+      - .github/workflows/support-native-binary-bin-vieta-pole-graph.yml
+permissions:
+  contents: read
+jobs:
+  native-bin-pole:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-native-binary-bin-vieta-pole-graph.js
