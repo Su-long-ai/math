@@ -61,8 +61,9 @@ function finite(X,k,p){
  }
  const hTV=(1-sum(push)+sum(push.map(x=>Math.abs(x-1/p))))/2;
  const states=[...rawCounts].filter(x=>x>0).length;
- const full=all.map((S,h)=>firstSecond(buckets[h],S,p)), mass=sum(full.map(sum)),
-     finalTV=(1-mass+sum(full.map((Z,h)=>sum(Z.map((v,z)=>Math.abs(v-all[h].sz[z]/total)))))/2;
+ const full=all.map((S,h)=>firstSecond(buckets[h],S,p)), mass=sum(full.map(sum));
+ const distances=full.map((Z,h)=>sum(Z.map((v,z)=>Math.abs(v-all[h].sz[z]/total))));
+ const finalTV=(1-mass+sum(distances))/2;
  assert(finalTV<0.48&&hTV<0.35&&mass>0.53&&states>p*0.8);
  const Pplus=[1,2,-1,-2], Pminus=[1,-2,-1,2];
  for(const P of [Pplus,Pminus]){
