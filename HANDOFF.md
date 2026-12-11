@@ -1,3 +1,7 @@
+# Immediate continuation: modular precision versus actual cubic roots
+
+Use the [error-tolerant four-root inverse sieve](checkpoints/original-robust-modular-progression-four-root-receiver.md) on the same original alphabet. Its quadratic version goes to deficit $m^{-\delta}/\log m$ on once-prime grids of size $m^3$. Do not substitute prime cubes for a bank of that many independent tests. A solid rank-two host alone only balances the boundary; the next test is a true cubic-specific gain, or an upper on the wider branch. For an actual near-full physical cube, [one positive overlap](checkpoints/original-nearfull-one-winner-full-proper-and-two-high-angles.md) tests all typical bounded auxiliary congruences on the mixed differences. The unrestricted upper remains open.
+
 # Current main continuation — corrected short-C4 graph-edge enumeration
 
 ## Current proof frontier: true many-core upper and detuned proper native excess
