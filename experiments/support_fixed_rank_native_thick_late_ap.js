@@ -121,5 +121,27 @@ const moment=hist=>sum([...hist].map(([u,v])=>{
   const s=mod(a*u-center,q); return v*Math.min(s,q-s)**2;
 }));
 assert(moment(lc)/UC<=(UA/UC)*(moment(la)/UA)+1e-10);
-console.log(JSON.stringify({results, shifted:{b:b[0],normalized,APstep:nstep,UA,UC},
+
+const sq=hist=>sum([...hist.values()].map(v=>v*v));
+const fn=x=>x*x*x+2*x, s0=Math.min(...C.map(fn));
+const rootCells=new Map();
+for(const x of C){
+  const short=mod(fn(x)-s0,g);
+  if(!rootCells.has(short))rootCells.set(short,[]);
+  rootCells.get(short).push(x);
+}
+const energies=[...rootCells.entries()].map(([short,B])=>({
+  short,B,T:sq(histogram(B,2))
+}));
+const TC=sq(rc);
+assert(TC>=C.length**8/rc.size);
+assert(sum(energies.map(s=>s.T**.125))>=TC**.125-1e-8);
+const strong=energies.sort((a,b)=>b.T-a.T)[0];
+assert(strong.T>=TC/rootCells.size**8);
+assert(strong.B.every(x=>mod(fn(x)-s0,g)===strong.short));
+const dist2=u=>{const x=mod(a*u-center,q);return Math.min(x,q-x)**2;};
+const matched=sq(la), weighted4=sum([...la].map(([u,v])=>v*v*dist2(u)**2))/matched;
+assert(moment(lc)/UC<=Math.sqrt(lc.size*matched)/UC *Math.sqrt(weighted4)+1e-9);
+console.log(JSON.stringify({compactEnergy:{T:TC,rootCells:rootCells.size,bestSliceT:strong.T,
+    rootCell:strong.short,lagCell:b[0]}, weighted4, results, shifted:{b:b[0],normalized,APstep:nstep,UA,UC},
   rms:{A:moment(la)/UA,C:moment(lc)/UC}}));
