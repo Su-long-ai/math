@@ -25,3 +25,38 @@ This follows also by summing the two branches of his stated bound at $\lfloor(\e
 For example at polynomial height, with $T_B=m^{5+\delta}$, $0<\delta<1$, take ordinary primes $q\asymp m^3$ and $R=m^{3-\delta/2-\epsilon}$ for small fixed $0<\epsilon<\delta/2$. Then $W=m^{3-\delta}$, $h\asymp m^{\delta/2-\epsilon}$, $K\gg hR D$, but the $m$ roots cannot fit in the conclusion. Regardless of how the local APs are selected, the mean missed occurrence probability must exceed $1/(16h)$. In particular the averaged deficit of the best nonprincipal near-unit $|F_B(a_q/q)|/m$ is $\gg m^{-3\delta/2-\epsilon}$ for this dyad. This is an actual obstruction to near-unit supply with adequate precision, not a bound on $T_B$ without that supply.
 
 **External comparison and gap.** [Croot–Mao–Yip, arXiv:2510.08862v2, Theorem 1.5(2) and §5.2](https://arxiv.org/html/2510.08862v2#S1.SS1) handles exact containment of the same set at all primes of a dyad: cardinality above $y^{2\theta-1+\epsilon}$ at progression length $y^\theta$ gives a short ordinary AP. Here the true occupancy weights may miss a different fraction at each modulus, and summing over arbitrary moduli costs the count of test moduli $K$, not their numerical scale. The two thresholds agree up to power slack on a full once-prime dyad with no errors. The [cube/real-displacement supplier](original-nearfull-one-winner-full-proper-and-two-high-angles.md) at $p^3$ does not automatically give once-prime interval restrictions: a length much larger than $p$ there can project onto all of $\mathbb F_p$. Even on independent once-prime grids of size $y$, generic rank-two simultaneous approximation for a score box of volume $W$ gives lengths of order $\sqrt{y W}$, precisely the no-power-saving boundary $R^2\asymp KW$ up to logarithms. Neither the fixed common alphabet nor positivity permits silently replacing this by a strict power improvement. The unresolved test is to force better-than-square-root modular width from the **cubic entries** at sufficient real modulus density, or to bound the complementary wider branch by a different true-octet upper.
+
+## Diffusive strengthening: no $1/h$ penalty in the mean-square phase precision
+
+The stronger quadratic test below goes essentially to the rank-two numerical boundary. Let all moduli in the bank carry *unit* multipliers $a_q$. Suppose that on at least half the bank the centered residue of $a_qt\bmod q$, under the **same** genuine occurrence law $\nu$, has mean squared size at most $R^2$. Symmetrize the sign of a possible tie at $q/2$. Take
+\[
+ h=\left\lceil C\max\{\log(2+m+R),(R/W)^2\}\right\rceil,\qquad
+ K\ge C D \sqrt h\,R
+\]
+with sufficiently large absolute constants (the constant in the capacity may be enlarged independently). Here $D$ is evaluated at the new $h$-fold integer height. Then one integer progression of $O(R)$ terms carries a fixed positive fraction of the original $m^4$ occurrences; again $m\ll_f M^{o(1)}(1+R^{1/3})$. In particular it suffices that the **mean** of $q^2(1-|F_B(a_q/q)|/m)$ over the bank be a sufficiently small constant times $R^2$. No uniform near-unit hypothesis or common set of locally good labels is needed.
+
+*Diffusion first, then inverse growth.* Let $Z$ be a sum of $h$ independent actual lags of law $\nu$, and let $\rho_h=\mathbb P(Z=Z')$ for an independent copy. At each RMS-good modulus center the independent multiplied residues separately. Their real representatives have mean zero by symmetry and their sum has variance at most $hR^2$. It represents $a_q Z\bmod q$, so an interval of $O(\sqrt h R)$ residues carries at least $3/4$ of its distribution. Cauchy implies $\mathbb P(q\mid Z-Z')\gg1/(\sqrt h R)$. Summing over the bank and splitting off $Z=Z'$ costs at most $K\rho_h+D$; hence $\rho_h\gg1/(\sqrt h R)$. This step does not try to include the entire support of $h$ steps in a short interval.
+
+It remains to turn a large *weighted collision probability* into a short integer progression for actual original four-root occurrences. The characteristic function $\phi(\theta)=|F_B(\theta)|^4/m^4$ is real in $[0,1]$, and $\rho_h=\int\phi^{2h}$. Write $E_j=\{h(1-\phi)\le j\}$. Dividing into consecutive unit levels and using $\phi^{2h}\le\exp(-2h(1-\phi))$ shows that for some integer $j\ge1$,
+\[
+ |E_j|\ge c\,\rho_h e^j.
+\]
+Indeed the opposite throughout contradicts the integral after summing the convergent geometric weights $e^{-2(j-1)}$. Since $|E_j|\le1$, $j\le\log(C\sqrt h R)$. Enlarge the constant in the definition of $h$ so this is a small absolute fraction of $h$.
+
+On that same $E_j$, the $\nu$-mean of $\|1-e(t\theta)\|_{L^2(E_j,d\theta/|E_j|)}^2$ is at most $2j/h$. Retain a set $S$ with $\nu(S)\ge1/2$ where this squared norm is at most $4j/h$; again $s=|S|\ge W/4$. Take $k=\lfloor c_1\sqrt{h/j}\rfloor\asymp\sqrt{h/j}$ with a fixed small $c_1$. For **every** ordinary integer $z\in kS$ telescope the $k$ unit phases at the identical original angle, then use the triangle inequality in $L^2(E_j)$. The norm of $1-e(z\theta)$ is at most $1/2$, hence $|\widehat{1_{E_j}}(z)|\ge c_2|E_j|$. Integer Parseval gives
+\[
+     |kS|\ll |E_j|^{-1}\ll \sqrt h R e^{-j}.
+\]
+If $s\ge3$, Lev's lower above gives, after division by $k$,
+\[
+ \min\{\ell,k(s-2)/2\}\ll R \sqrt j\, e^{-j},
+\]
+where $\ell$ is the normalized diameter of $S$. By $s-2\ge s/3$ and $\sqrt h\ge C' R/W$ with sufficiently large $C'$, the second entry exceeds the right side because $j e^{-j}$ is bounded. Thus $\ell\ll R$, including the exponential tail of the spectral levels; the cases $s\le2$ and the real-root transfer are as above. Notice that the actual *time* $h$ was squared relative to the $L^1$ test, but the modular width rose only as $\sqrt h$. No inverse Littlewood–Offord hypothesis or uniform bound on all sums under $\nu^{*h}$ was invoked.
+
+**Unconditional defect on once-prime grids.** At polynomial height $M=m^{O(1)}$ with $T_B=m^{5+\delta}$, take $q\asymp y=m^3$ over the whole prime dyad. Its size is $\asymp y/\log y$, $D=O(1)$ and $W=m^{3-\delta}$. Choosing $R=c\sqrt{(y/\log y)W}$ with small fixed $c$ satisfies the capacity (here $R/W$ exceeds every logarithm) but violates the rank-one cubic-root conclusion by a fixed power. Therefore
+\[
+ \frac1{\#\{q\}}\sum_{q}\left(1-\max_{a\ne0\bmod q}\frac{|F_B(a/q)|}{m}\right)
+        \ \gg\ \frac{W}{y\log y}
+        \ \asymp\ \frac{m^{-\delta}}{\log m}.
+\]
+This improves the preceding $L^1$-miss bound by a fixed power. The same argument bounds how many moduli can have unusually small best RMS width, using their actual count in the capacity test. It is an **upper restriction on the supply of excessively near-unit phases**, not an upper on $T_B$ alone. In rank two the elementary geometric width $\sqrt{yW}$ still balances this estimate up to a logarithm; beating that balance requires more than the existence of a compact score box.
