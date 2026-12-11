@@ -88,3 +88,24 @@ At every point of the original band \(E\), the new unweighted sum obeys \(|F_{A^
 All originally retained first-column Fourier coefficients have magnitude at least \(g\), so their unit phases change by \(o(\lambda)\). The original real angular sign margin \(z_R\ge\lambda/2\) therefore stays positive at that same \(\theta\) even under these **new actual Fourier numerators at the old true edge scores**. Since \(A^\sharp\) contains \(A\), its original scalar eighth count is at least \(T\) by positivity of the literal equalities. This simultaneously keeps an actual fixed-power-excess alphabet, actual positive angular numerators, and the four new genuine near-uniform quartet readings.
 
 Two limitations matter: we have not equated the new four-score representation denominators \(r_{A^\sharp}(s)\) to \(r_A(s)\). The transported positive law is the restricted original one, not an assertion that a freshly rerun normalized Gram on \(A^\sharp\) chooses precisely it. The new quartet scores themselves do not satisfy the earlier scalar equalities just because the source rectangles did. For arbitrary input the \(n^5\) upper is still open.
+
+
+### In the strongest excess range the old normalized weights can actually be recomputed
+
+A separate simple uniform estimate removes one of the preceding caveats in a stated range. In the near-full regime assume \(\delta>8/9\). Choose a fixed \(\rho\) with
+\[
+                 1-\delta<\rho<\delta/8
+\]
+and take \(\tau=n^{-\rho}\), choosing the other small positive exponents much smaller than both strict margins. The proof of §5 remains valid: any record pair's inflation from the marks is at most \(n^{8\rho}\); it only hits true corresponding-root overlaps, already included in the fixed-power exceptional budget, or the small equal-\(c\bmod q\) term. Before that extra factor, these two relevant error margins can be made \(n^{-\delta+o_\mathrm{slack}(1)}\) in the near-full regime. In the first class it is the **true raw-overlap** bound of §3 that is multiplied, not generic good or nonphysical exceptional-conic pairs; in the equal-\(c\) class the entire \(Q_f^4 A_*(1+Q_f/N)^4\) bound can be multiplied. Thus the inequalities remain strict. The surviving genuine positive record weight is of order \(n^{-8\rho}\) of the old configuration in this stronger thinning (not a subpower fraction unless \(\rho=o(1)\)).
+
+For every integer \(s\) and every size-\(O(n)\) alphabet in height \(O(M)\), the number of triples of fixed-cubic scores summing to \(s\) is at most \(Ln\): enumerate one root and use the noncentral binary divisor bound, with only \(O_f(1)\) possible first roots at the one exceptional binary center and \(O(n)\) pairs there. Consequently the number of new quadruples at *any* score after adding \(O(\tau n)\) roots is at most \(L\tau n^2\). On all old retained active scores \(r_A(s)\ge n^{1+\delta}/L\), so
+\[
+        r_{A^\sharp}(s)/r_A(s)=1+O(n^{\,1-\delta-\rho+o(1)}).
+\]
+The numerator estimate in §5 has a fixed power margin here as well. Thus recomputing \(a_s=|\widehat{1_E F^4}(s)|/r(s)\) with the actual unweighted \(A^\sharp\), on the *same old edge scores* and same band, changes each retained normalized weight and hence the normalized four-edge weighting by only a power-small relative error. The joint new quartet readout remains near uniform after that reweighting. This is a simultaneous uniform score-denominator comparison, not a generic stability assumption about all data-dependent source selections.
+
+For clarity, one may also apply this to all dominant amplitudes sufficiently near the maximal exponent, e.g. \(\delta>28/29\). Put \(b_V=\max(0,1-\log_n V)\), allowing subpower slack. One may use \(\ell=8b_V+o(1)\), \(g/D\gg n^{-4b_V}/L\), and \(b_V\le(1-\delta)/4+o(1)\). Choose
+\[
+       \max(1-\delta,13b_V)<\rho<(\delta-\ell)/8 ,
+\]
+which is possible by the displayed sufficient threshold. The first two lower conditions give both the denominator comparison and the \(o(\lambda g)\) numerator perturbation; the upper condition pays the only inflated collision terms in the same proof. Even in this range, the lifted roots were translated by multiples of \(p\). The extended alphabet generally repeats some of its original score residues modulo \(p\); the original native calculation uses the original injective roster, a true **subroster** of \(A^\sharp\). The newly produced quartets are genuine on \(A^\sharp\), but need not satisfy the source equality, nor need all old and lifted roots coexist in one \(p\)-injective roster.
