@@ -4,7 +4,7 @@ This is a conditional statement on the **actual cubic score alphabet**, with an 
 
 ## 1. Sharp-constant issue and the actual weighted transfer
 
-Let \(f\) be a fixed integral cubic, \(A\subset[-M,M]\cap\mathbb Z\), \(n=|A|\), \(C=f(A)\). Suppose each distinct score has an injective Boolean label \(\iota:C\longrightarrow\{0,1\}^r\) such that **every actual equality of two four-sums** of scores implies equality of the corresponding two Boolean vector sums. We need this implication, not merely the forward identity under an integer linear map. If \(\iota\) is the genuine inverse on a no-carry affine embedding, both directions hold. There is no dimension bound. Pair sums of labels of equal integer pairs agree (append two fixed addends on both sides).
+Let \(f\) be a fixed integral cubic, \(A\subset[-M,M]\cap\mathbb Z\), \(n=|A|\), \(C=f(A)\). Suppose \(C\) lies in an affine integer Boolean host, with chosen Boolean labels \(\iota:C\longrightarrow\{0,1\}^r\) giving the actual integer scores via the same affine map. Assume **every actual equality of two four-sums** of scores implies equality of the corresponding two Boolean vector sums. We need this reflection, not merely the forward identity under an integer linear map. There is no dimension bound. Pair sums of labels of equal integer pairs agree (append two fixed addends on both sides); equal Boolean pair sums always give equal integer pair scores by the affine map.
 
 Write
 \[
@@ -16,7 +16,7 @@ For any exact integer sum \(s=f(x)+f(y)\), fixed integral depression gives, up t
 \[
  (z_1+z_2)(z_1^2-z_1z_2+z_2^2+\kappa),\qquad z_i=3Ax_i+B
 \]
-where the \(A,B\) in the displayed change are the two leading coefficients of \(f\) and \(\kappa\) is fixed. Apart from the one central value, choose the nonzero divisor \(z_1+z_2\) and then solve a quadratic, giving multiplicity \(L=M^{o(1)}\); at the center the multiplicity is \(O_f(n)\) simply by fixing \(x\). If different integer pair scores happen to give the same Boolean sum under the one-way hypothesis, **do not collapse their weights**. Instead apply the count to the *integer* pair support with its induced Boolean pair-sum map: since a repeated Boolean label could then mix different integer sums, the multiplicity argument requires pair-sum injectivity in this direction too. For the theorem below the host is an **affine Boolean host with four-sum reflection** (hence the forward implication of every length of equality follows automatically from the affine map); equivalently it suffices to assume both that the actual four-sum equality reflects and that the resulting pair-sum label map is injective. Another equivalent sufficient formulation is an order-four Freiman isomorphism onto the Boolean address set.
+where the \(A,B\) in the displayed change are the two leading coefficients of \(f\) and \(\kappa\) is fixed. Apart from the one central value, choose the nonzero divisor \(z_1+z_2\) and then solve a quadratic, giving multiplicity \(L=M^{o(1)}\); at the center the multiplicity is \(O_f(n)\) simply by fixing \(x\). More generally this argument only needs four-sum reflection and injectivity of the induced integer-pair-score-to-Boolean-pair-sum map; an order-four Freiman isomorphism is sufficient. If one allows only one-way reflection without affine encoding or pair-sum injectivity, different integer pair scores could collapse to one Boolean sum and the individual cubic multiplicity bound does not control that combined weight.
 
 Write \(B\subset\{0,1,2\}^r\) for the actual image of all noncentral pair-sum labels and \(w_b\le L\) for their genuine weights. The central term is one vector with \(w_0\ll_f n\); exact pair equalities do reflect, so it is not spread over many central labels. The desired physical count is bounded by the full Boolean weighted \(E_2\); Minkowski in \(L^4(\mathbb T^r)\) and positivity of its expanded quartic give
 \[
@@ -50,7 +50,7 @@ on every genuine affine four-sum-reflecting Boolean score host, including nontri
 
 ## 3. A counterexample to the unrestricted Boolean/Sidon-like black box
 
-There exist true integer no-carry Boolean alphabets \(C_r\) of size \(n\) with all ordered binary fibres \(O(\log n)\), yet \(E_4(C_r)\ge n^{5+1/100}\). Their integer scores have polynomial height (less than \(n^5\) for large \(r\)). Thus the Boolean hypothesis and the full subpower binary cap, even with **no exceptional center**, cannot imply the fifth power by themselves. One needs finer arithmetical information about the cubic score population.
+There exist true integer no-carry Boolean alphabets \(C_r\) of size \(n\) with all ordered binary fibres \(O(\log n)\), yet \(E_4(C_r)\ge n^{5+1/25}\). Their integer scores have polynomial height (less than \(n^{9/2}\) for large \(r\)). Thus the Boolean hypothesis and the full subpower binary cap, even with **no exceptional center**, cannot imply the fifth power by themselves. One needs finer arithmetical information about the cubic score population.
 
 Use \(r\) through multiples of 29,761 and the fixed-weight slice \(U_r=\{x\in\{0,1\}^r: |x|=\lambda r\}\), \(\lambda=5921/29761\). In a single coordinate of an ordered four-plus-four equality the bit pattern has an equal number \(k\) of ones on both shores; there are \(\binom{4}{k}^2\) such patterns. Assign **each** such pattern the probability \(10^{4-k}/29761\); these 70 probabilities sum to one, and by permutation symmetry their eight marginals are all \(\lambda\). Here \(Z=29761/10000\) and the binary Shannon entropy is \(H_0=\log_2 Z+4\lambda\log_2 10\).
 
@@ -64,6 +64,14 @@ The exponent difference has the following rigorous numerical certificate. Put \(
  =(1-\lambda)\ln2+\ln(29761/20000)+4\lambda\ln(5/4)
        +5\lambda\ln(4\lambda)+5(1-\lambda)\ln(1-\lambda)>\tfrac{1}{100}.
 \]
-For each logarithm the exact rational series uses \(u=(x-1)/(x+1)\), \(\ln x=2\sum_{j\ge0}u^{2j+1}/(2j+1)\); take 12 terms and bound the residual absolute value by \(2|u|^{25}/(25(1-|u|^2))\). The same arithmetic gives \(h(\lambda)-\lambda>1/2\). Thus \(\log_n \sup C_r<2\log_2 5<5\), and a fixed surplus of \(1/100\) in the moment exponent leaves strict slack even after \(o(r)\). This does not claim the true integer values can be realized by a fixed cubic. In particular it makes no claim about the original conjecture.
+For each logarithm the exact rational series uses \(u=(x-1)/(x+1)\), \(\ln x=2\sum_{j\ge0}u^{2j+1}/(2j+1)\); take 12 terms and bound the residual absolute value by \(2|u|^{25}/(25(1-|u|^2))\). The same rational computation gives \(h(\lambda)-\lambda>13/25\) and
+\[
+ (\ln2)\{H_0-5h(\lambda)-3\lambda-(h(\lambda)-\lambda)/25\}>0.0001477 .
+\]
+Thus the claimed moment excess has strict slack even after \(o(r)\). Also \(5^{50}<2^{117}\), so \(\log_n \max C_r<\log_2(5)/(13/25)<9/2\) for sufficiently large \(r\). This does not claim the integers in \(C_r\) can be realized by a fixed cubic. Indeed the [prior prime-power digital occupancy theorem, §2](https://github.com/Su-long-ai/math/blob/0b0b025345b5e9333ead187769641f45cddaa67e/notes/support-score-prime-power-digital-occupancy.md) puts at most \(2^{r/3+o(r)}\) genuine cubic roots into the entire literal base-five binary-digit host, already much smaller than this example's size. It is the combination of Boolean reflection, polynomial height, and the subpower binary cap, **without** a genuine arithmetic input, that the example disproves.
 
 The [finite regression](../experiments/support-boolean-score-host-ternary-barrier.py) verifies the rational inequalities and both exact vector/physical ledgers (actual signed cubic roots for the transfer, and a small constant-weight integer digit alphabet for the obstruction mechanism). The exponentially large family above is proved by the type argument, not inferred from fitting finite exponents.
+
+### GitHub Actions receipt
+
+[Run 48856652653, job 150236110549](https://github.com/Su-long-ai/math/actions/runs/48856652653/job/150236110549) passed at test commit `cfabe282b11d6cca21d6220d0efdc81bb675c344`. It checked the rigorous rational margins for the 70-pattern distribution and both directions of the affine/no-carry bookkeeping on 20,736 quartets of 12 actual signed cubic roots (central pair weight 12, every other pair weight at most 2). The separate small constant-weight host checked all 825 off-diagonal binary matchings of 55 words and verified that its thinned 16-word scalar and vector fourth-sum ledgers agreed exactly. That small fixture is a mechanism check, not a numerical fit of the limiting exponent.
