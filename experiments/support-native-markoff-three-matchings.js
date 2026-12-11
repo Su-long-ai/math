@@ -165,7 +165,7 @@ for(const q of [101,211,431,997]){
   if(q>431)continue;
   const {h,T,seed}= {h:model.seed.h,T:model.seed.T,seed:model.seed}, old=model.p;
   const start=rpoint(seed), {points,regular,z0,u0,y0}=proof;
-  if(!regular(y0))continue;
+  assert(!regular(y0)); // only the first FIXED z needs to be regular
   const detuned=1/(10000*Number(15000000n**3n));
   const originalPhase=seed.R.map(x=>2*Math.PI*detuned*Number(fi(x)));
   const yChoice=Array.from({length:q},(_,x)=>x).filter(y=>regular(y)&&points(z0,y).length>0);
