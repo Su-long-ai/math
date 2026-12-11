@@ -2,7 +2,7 @@
 
 **Unrestricted cubic eighth moment OPEN.** This is a deterministic upper on how many genuine primary primes can have thick late APs on the **same real compact root population**. Rank is any fixed integer, all score strides and offsets are arbitrary, and the box need not be proper or balanced. The restriction of a finite-rank host to a lower-dimensional AP section does not require replanting a new host or doing successive rank reductions. A late AP given only on all of \(A\) does not automatically overlap a compact subset \(C\).
 
-Let \(A\) be the real original alphabet of size \(n\) and polynomial height, \(T=T_8(A)\), \(W=n^8/T\), and \(L=n^{o(1)}\). Assume \(T\ge n^{5+\delta}\) for some fixed \(\delta>0\). Suppose \(C\subset A\), \(|C|\ge n/L\), has actual scores in a supplied rank-\(r\) integer box
+Let \(A\) be the real original alphabet of size \(n\) and polynomial height, \(T=T_8(A)\), \(W=n^8/T\), \(G=T/n^4\), and \(L=n^{o(1)}\). Assume \(T\ge n^{5+\delta}\) for some fixed \(\delta>0\). Suppose \(C\subset A\), \(|C|\ge n/L\), has actual scores in a supplied rank-\(r\) integer box
 \[
              f(C)\subset s_0+\sum_{i=1}^r w_i[0,H_i-1],
              \qquad V_0=\prod_i H_i\le L W,
@@ -11,25 +11,25 @@ with \(r\) fixed. Write \(S=2f(C)-2f(C)\), and use the same original \(2+2\) ori
 
 Given each actual \(p\), allow a different arbitrarily translated integer AP \(I_p\), of any nonzero integer stride and length
 \[
-                             H_p\ \le\ n^{3-\varepsilon}/P                \tag{1}
+                             H_p\ \le\ G^3 n^{-\varepsilon}/P                \tag{1}
 \]
 for some fixed \(\varepsilon>0\). Then at most \(LPn^{-c}\) primes admit any such late AP with
 \[
         \#\{t\in S\setminus\{0\}:p\mid t,\ t/p\in I_p\}\ \ge\ W/(LP).       \tag{2}
 \]
-Here \(c=c(r,\omega,\varepsilon)>0\), after an arbitrary sufficiently small fixed subpower loss. In particular a natural AP length \(LW/P\) has ample margin under (1) whenever \(\varepsilon<\delta\). The bounds concern real lag names, not abstract coefficient tuples with multiplicity.
+Here \(c=c(r,\omega,\varepsilon)>0\), after an arbitrary sufficiently small fixed subpower loss. In particular a natural AP length \(LW/P\) has ample margin under (1) whenever \(\varepsilon<4\delta\). The bounds concern real lag names, not abstract coefficient tuples with multiplicity.
 
 ## 1. Normalize once, and remove only genuinely short coordinate axes
 
 Fix one actual box representation for every root score in \(C\). By the polynomial-height underdetermined integral linear-system argument in [the fixed-rank occupancy proof](https://github.com/Su-long-ai/math/blob/75e01609/notes/support-fixed-rank-long-axis-cubic-occupancy.md), one may keep these representations and make all \(w_i,s_0\) polynomial-height. This is also immediate if supplied coefficients already have that height. Every actual \(t\in S\) has a representation in a fixed enlargement of the same difference box by adding/subtracting those four assigned representations. Thus we may choose one such actual witness \(z(t)\), putting all witnesses in a single box of side lengths \(H_i'=O_r(H_i)\), volume \(V\ll_r V_0\). Surplus representations were not counted. Zero-stride or unit-length coordinates can be omitted; all eventual axis thresholds absorb the constant enlargement.
 
-Fix \(\eta>0\) sufficiently small in terms of \(r,\omega,\varepsilon\). Call axes with \(H_i'<n^\eta\) short and let \(D_s\) be their side-length product, \(D_s\le n^{r\eta}\). If (2) holds, one particular short-coordinate tuple contains at least \(m_0=W/(L P D_s)\) distinct actual AP lag points. Use the long coordinates of those points and the *same* long strides; the different short tuple for another prime only changes an affine offset. Independently, among the original \(C\) root representations some short-coordinate tuple carries at least \(|C|/D_s\) true roots. This other tuple need **not** be the one from the lag points. Its only job is to certify the real span of the common remaining stride system.
+Fix \(\eta>0\) sufficiently small in terms of \(r,\omega,\varepsilon\). Call axes with \(H_i'<n^\eta\) short and let \(D_s\) be their side-length product, \(D_s\le n^{r\eta}\). If (2) holds, one particular short-coordinate tuple contains at least \(m_0=W/(L P D_s)\) distinct actual AP lag points. Use the long coordinates of those points and the *same* long strides; the different short tuple for another prime only changes an affine offset. Independently, the original C-root partition by short-coordinate tuples will certify a large real span of the common remaining strides. A productive root tuple-cell need **not** be the one selected among the late lag points.
 
-Let \(V'=V/D_s\) and let \(g\) be the positive gcd of the remaining nonzero strides. There is at least one such stride, or the chosen root slice would have more than three roots with one exact score. Put \(w_i'=w_i/g\) and \(\Sigma=\max_i |w_i'|H_i'\) on the remaining coordinates, so \(w'\) is primitive. The chosen root slice lies in a literal score AP of stride \(g\) and index length \(O_r(\Sigma)\). The uniform cubic one-dimensional inverse occupancy \(L(1+\Sigma^{1/3})\) therefore gives
+Let \(V'=V/D_s\) and let \(g\) be the positive gcd of the remaining nonzero strides. There is at least one such stride, or the chosen root slice would have more than three roots with one exact score. Put \(w_i'=w_i/g\) and \(\Sigma=\max_i |w_i'|H_i'\) on the remaining coordinates, so \(w'\) is primitive. Every root slice lies in a literal score AP of stride \(g\) and index length \(O_r(\Sigma)\). There is an actual original-energy lower here, stronger than just cubic root occupancy. Since \(|S|\ll_r V_0\le LW\), the true four-root counts give \(T_8(C)\ge |C|^8/|S|\ge T/L\). Minkowski over at most \(D_s\) short-coordinate cells leaves some actual root slice \(C_*\) with \(T_8(C_*)\ge T/(L D_s^8)\). For this slice the rank-one score AP inverse gives \(L\) true raw progression pieces with a common raw pitch and index lengths \(O_f(1+\Sigma^{1/3})\); hence \(|C_*-C_*|\ll L(1+\Sigma^{1/3})\). This compares differences of pieces using the same pitch but any real origins. The [original raw-projection upper](https://github.com/Su-long-ai/math/blob/b82095cf/checkpoints/original-cubic-eighth-raw-projection-slices.md) on that exact slice gives \(T_8(C_*)\le L|C_*|^4|C_*-C_*|\le L n^4(1+\Sigma^{1/3})\). Therefore
 \[
-                              \Sigma\ \gg\ \frac{n^3}{L D_s^3}.            \tag{3}
+                         \Sigma\ \gg\ \frac{G^3}{L D_s^{24}} .           \tag{3}
 \]
-For completeness that inverse uses the fixed cubic real interval inverse \(O((g\Sigma)^{1/3})\) for each component, and nearest-root CRT covering of its score congruence by \(L\) raw residue classes of common pitch \(\gg g^{1/3}\), all classes aggregated. It does not require a prime stride.
+No ratio-extremal replacement of \(A\) or \(C\) was made, and no real AP occurrence supply on \(C_*\) is needed for this span certificate. For completeness that inverse uses the fixed cubic real interval inverse \(O((g\Sigma)^{1/3})\) for each component, and nearest-root CRT covering of its score congruence by \(L\) raw residue classes of common pitch \(\gg g^{1/3}\), all classes aggregated. It does not require a prime stride.
 
 Exclude the \(L\) primes dividing the actual fixed integer \(g\), not a \(p\)-dependent gcd. For any one chosen short coordinate tuple, subtract its score contribution \(b\) from the original lag \(t\). The normalized genuine values \((t-b)/g\) in the AP come from solving \(p(a+d j)\equiv b\bmod g\); since \(p\nmid g\), its nonempty \(j\)'s are in one class modulo \(g/\gcd(g,d)\). Consequently the resulting long coordinate witnesses satisfy
 \[
@@ -55,7 +55,7 @@ The ambient congruence kernel \(\Lambda=\{z\in\mathbb Z^d:w'\cdot z\equiv0\bmod 
 \]
 In particular if no independent actual differences exist, do not apply this full-dimensional bound. No assumption that the supplied AP modulus is small relative to the Euclidean box was used; the same argument pays very large strides.
 
-By (1), (3) and \(V'/m_0\ll L P\), the bound \(V'H_p/\Sigma\) is \(o(m_0)\), as long as \(3r\eta<\varepsilon/2\) with enough subpower slack. Thus all remaining alleged good primes have \(Z_p\) in a proper affine \(k\)-plane, \(1\le k<d\) (since \(m_0\to\infty\)). The plane itself may depend on every actual input choice and on \(p\); we never enumerate its coefficients.
+By (1), (3) and \(V'/m_0\ll L P\), the bound \(V'H_p/\Sigma\) is \(o(m_0)\), as long as \(24r\eta<\varepsilon/2\) with enough subpower slack. Thus all remaining alleged good primes have \(Z_p\) in a proper affine \(k\)-plane, \(1\le k<d\) (since \(m_0\to\infty\)). The plane itself may depend on every actual input choice and on \(p\); we never enumerate its coefficients.
 
 ## 3. Deficient affine span: one short physical difference, any fixed rank
 
@@ -116,7 +116,7 @@ Suppose the actual \(\lambda_{p,A}\) has an RMS width \(R_p\) (about any chosen 
 \]
 with fixed power slack. Indeed the diffusive time is \(\max(\log n,(L R_p/W_{p,C})^2)\) up to constants and subpower factors, distinct genuine auxiliary primes have bounded divisor multiplicity, and the condition here pays the actual number of auxiliary primes \(Q/L\). The moduli, centers and units can be chosen for each primary \(p\), but within its inverse the compact law is frozen before summing the auxiliary bank. Nonunit readings must reduce to their true denominator first; they do not supply a once-prime bank.
 
-If in addition \(R_p\le n^{3-\varepsilon}/P\) by a fixed margin, the genuine compact-host upper rules out this combined RMS condition on all but \(LPn^{-c}\) primary primes. For \(P=n^{2-\nu}\), \(Q=n^{1+\mu}\), the auxiliary square-root boundary \(\sqrt{QW/P}\) lies below the geometric late AP cutoff with fixed slack whenever \(\mu<\delta+\nu\) by a fixed margin. This conclusion is still a restriction on externally obtained **measured RMS supplied on the actual occurrence law**. It does not improve the diffusive inverse at its own equality boundary and does not assert that a mixed or matched fourth-moment distribution supplies these RMSs.
+If in addition \(R_p\le G^3 n^{-\varepsilon}/P\) by a fixed margin, the genuine compact-host upper rules out this combined RMS condition on all but \(LPn^{-c}\) primary primes. For \(P=n^{2-\nu}\), \(Q=n^{1+\mu}\), the auxiliary square-root boundary \(\sqrt{QW/P}\) lies below the geometric late AP cutoff with fixed slack whenever \(\mu<7\delta+\nu\) by a fixed margin. If \(Q=n^{2-\nu'}\) instead, the same comparison holds for \(7\delta+\nu+\nu'>1\) by a fixed margin. This conclusion is still a restriction on externally obtained **measured RMS supplied on the actual occurrence law**. It does not improve the diffusive inverse at its own equality boundary and does not assert that a mixed or matched fourth-moment distribution supplies these RMSs.
 
 
 ### If only the true matched law is available
