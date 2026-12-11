@@ -86,3 +86,15 @@ Conditionally on any retained \(p\), for distinct \(q\) in the bank independent 
         L\{n^4P^4+n^3\sqrt{T/P}+T/P\}.
 \]
 For the square branch use the nonnegative squared mean of the two-symbol gauges; for the reducible branch use the squared centered irreducible-type mean as above. An affine leading-coefficient drop cannot create an irreducible binary cubic. Choose \(P=(T/n^2)^{1/9}\), in the admissible range since \(n^4\ll T\ll Ln^6\); this proves the claim.
+
+### A field may be chosen separately by each actual four-root shore
+
+The same absolute \(L n^{28/9}T^{4/9}\) bound also excludes any **prescribed cubic field per actual source quartet**. Let each \(X\) choose its own separable irreducible cubic polynomial over \(\mathbb Q\) with an integral model of polynomial height; the choice may use its true scalar level as well. Count proper words for which \(d_{XY}\) defines a cubic field *isomorphic* to this prediction. For each prime use the comparison test
+\[
+  \sum_{\tau\in\{(111),(12),(3)\}}
+      {\bf1}_{\,\text{predicted type at }p=\tau}(X)\,
+      ({\bf1}_{\,\text{actual type at }p=\tau}-\mu_{\tau,p}),
+\]
+where the three centering constants are their nominal fractions plus \(O(1/p)\), as in the graph-kernel proof. The coefficient is a true source-only mask. On a matching word the test is bounded below by \(1/2-o(1)\) on average over the bank: at primes not dividing the leading coefficients or discriminants of either model, the splitting type is intrinsic to the same étale cubic algebra (the power-basis order is maximal locally at a prime not dividing its discriminant). Only \(O(1)\) of these polynomial-size primes are exceptional per record. Square the average as before; after expansion each two-prime term is one of at most nine centered tensor kernels with bounded separated gauges. The preceding **untrimmed** sieve gives the stated bound. It applies equally to a target-quartet prediction. A library of \(J\) such prescriptions costs \(J\); no common field or global list of all cubic fields is assumed.
+
+More generally the argument excludes any one prime-by-prime type forecast which agrees on a fraction uniformly exceeding its nominal chance on every counted word, provided its type indicators have bounded decompositions into products of two separate shore masks at each prime. Knowing an unrestricted joint invariant of \(X,Y\), or picking the winner after seeing the word on both shores, is outside this statement.
