@@ -127,8 +127,8 @@ lie in the span of all vectors of $\Lambda$ in an
 $O(N)$ ball. Let this span have rank $r\le3$ and take
 its saturated lattice. In that rank choose independent
 vectors at its successive minima $\mu_1\le\cdots\le\mu_r$.
-Their span has bounded index by Minkowski's second
-theorem: determinant of these vectors is at most
+Their span has bounded index by
+[Minkowski's second theorem, in the standard volume/determinant form](https://link.springer.com/content/pdf/10.1007/BF02189316.pdf): determinant of these vectors is at most
 $\prod\mu_i$, and the saturated determinant is
 comparable to $\prod\mu_i$ in fixed rank. The dual
 vectors have length $O(1/\mu_i)$ by the adjugate
@@ -342,3 +342,23 @@ actual nonzero levels. The more modest estimates of
 coefficient transformations (such as varying
 progression strides), for which $b_1\gg_f b$ with a
 fixed constant need not be available.
+
+
+## Finite real evidence
+
+[The GitHub run passed](https://github.com/Su-long-ai/math/actions/runs/48876226196/job/150305553326)
+on [the pinned exact fixture](https://github.com/Su-long-ai/math/blob/7fbc608b017cb3a614a589dbe0e81b5ff0b1ba58/experiments/support-native-four-root-secant-third-two-reads.js).
+It checks tangent multiplicities $0,1$ on the actual
+same-level integer endpoints, an actual null kernel
+direction and eight exact lattice solutions in the
+nondegenerate ternary section, four primitive
+noninteger steps whose two genuine reads are integers,
+and a contained line at nonzero centered level
+$-166239500$ whose other two coordinates of the
+third point are genuinely nonintegral. A separate
+strict proper native witness at old $p=127$ keeps
+both its exact $p$-divisible level and its exact
+$p$-divisible row lag while giving twelve distinct
+positive integer roots. These are identity and
+integrality tests, not experiments purporting to
+prove the asymptotic exponents.
