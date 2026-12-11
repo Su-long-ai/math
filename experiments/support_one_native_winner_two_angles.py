@@ -316,6 +316,25 @@ def genuine_distinct_prime_tree():
     print(f"true two-prime proper path witness: root {root}, 2 true middle + 4 distinct "
           "real leaves in one dyad/deep-cut complement; all ordered lift remainders recovered")
 
+    # An exact same-p odd cycle: two +1/9 steps and one +7/9
+    # all have the same positive numerator 3 modulo q1, but different
+    # physical lifts. The test does not assert a fixed label in general.
+    triangle=None
+    for j in range(2048):
+        t=Fraction(2*j+1,4096)
+        vertices=[(t+Fraction(l,9)) % 1 for l in range(3)]
+        if all(map(valid,vertices)):
+            assert len(set(vertices))==3
+            diffs=[(vertices[(l+1)%3]-vertices[l])%1 for l in range(3)]
+            assert all((diff*p1*q1).denominator==1 and int(diff*p1*q1)%q1==3
+                       for diff in diffs)
+            assert all((p1*vertices[l]-p1*vertices[0])*q1 % 1==0 for l in range(3))
+            triangle=vertices
+            break
+    assert triangle is not None
+    print(f"true same-p short odd cycle: {triangle}, all three physical angle "
+          "vertices in the same retained dyad and all three proper labels allowed")
+
 
 if __name__ == "__main__":
     true_joint_fixture()
