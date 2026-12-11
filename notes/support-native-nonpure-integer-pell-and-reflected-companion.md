@@ -795,3 +795,110 @@ This example separates an actual non-unit integer
 mechanism from the fixed-ideal Pell obstruction
 without asserting that generic actual elements have
 a useful factorization of this shape.
+
+
+### Critical-height version: select the small split differences before lifting
+
+A further construction reaches the actual critical raw height
+$M\asymp n^2$, not merely a nearby exponent. Choose small fixed
+positive $\sigma,\epsilon$ with $7\sigma+4\epsilon<1$,
+an old $p\asymp n^{1+\sigma}$, and set
+\[
+         H=\lfloor n^\epsilon\rfloor,\qquad
+         L_0\asymp n^{1-\sigma-\epsilon}.
+\]
+Inspect genuine modular charts of (3),(7) whose **ordinary
+integer representatives** satisfy
+\[
+ \mathfrak a\in[L_0,2L_0]\cap8\mathbb Z,\qquad
+ \mathfrak c\in[20L_0,21L_0],\quad
+ \mathfrak c\equiv2\bmod8 .
+\]
+These two small windows contain $\gg L_0^2$ good actual
+modular charts. To see this, take the complete additive
+Fourier transform of the two split differences
+$(U-X,V-Y)$ on the chart pool before deleting role
+collisions. At zero frequency the mass is
+$p^2+O(p^{3/2})$. At each nonzero frequency, sum over
+the $O(p)$ eligible old curve points, and inside each
+over its smooth conic (7). The nonzero additive Fourier
+coefficient of a smooth central conic is $O(\sqrt p)$,
+by quadratic Gauss sums and the usual Kloosterman
+bound (as in the original translated-quartet proof).
+The extra $X,Y$ translation of the fibre has modulus
+one. Completing the two actual small progression
+windows therefore gives an error
+$O(p^{3/2}\log^2p)=o(L_0^2)$. The entire role-collision
+deletion costs only $O(p)$ charts globally, hence
+also does not affect this lower.
+
+One may additionally require
+$\gcd(\mathfrak c/2,\mathfrak a)=1$ with the same lower.
+For any fixed finite set of odd primes, inclusion-exclusion
+and the same completion on their fixed subprogressions
+pay the correct local product $\prod_\ell(1-\ell^{-2})$.
+The tail pairs with a common divisor above a fixed
+threshold $B$ are only
+$O(L_0^2/B+L_0\log L_0+L_0)$ by counting ordinary
+integer multiples in the two windows. Crucially each
+prescribed $(\mathfrak a,\mathfrak c)$ has only $O(1)$
+genuine base/chart choices: substituting
+$U=X+\mathfrak a,V=Y+\mathfrak c$ sets
+\[
+ 2\mathfrak a X-4\mathfrak c Y+\mathfrak a^2-2\mathfrak c^2
+                       =72Q+616 ,
+\]
+a nonzero quadratic which cannot contain the irreducible
+plane cubic $H(X,Y)=0$. Bézout and at most two choices for
+$g$ give the asserted uniform cap. Thus the tail costs
+an arbitrarily small proportion after taking $B$ a
+sufficiently large absolute constant.
+
+Do **not** lift the two small split differences. Lift
+the even $g$ in its specified old residue in a window
+of size $pH$, and lift $\mathfrak d$ exactly as in the
+triangular CRT chart above, now at scale
+$\mathfrak a pH\asymp n^2$ with $H$ choices. The resulting
+$\mathfrak b$ is at scale $n^2$: the leading term is
+$2(\mathfrak c/\mathfrak a)\mathfrak d$ and
+$g^2/\mathfrak a=O(n^{1+3\sigma+3\epsilon})=o(n^2)$.
+The fixed constant of the $\mathfrak c$ window makes
+$X,U\gg Y,V$ with all positive, and $g=o(n^2)$.
+The fixed finite Pell iterates keep all actual original
+and new heights $O(n^2)$. Their same $p$ and all
+exact conservation equations remain as before.
+
+Finally choose $R=\lfloor c_0 L_0^2/p\rfloor
+=n^{1-3\sigma-2\epsilon+o(1)}$ charts, for sufficiently
+small absolute $c_0>0$, sequentially uniformly from the
+remaining pool. Removing all score conflicts from each
+selected chart deletes $O(p)$ possibilities, so every
+stage still has a fixed fraction of the $\gg L_0^2$
+pool. This gives one common score-clean original and
+integer-enlarged alphabet, after padding, with $o(n)$
+new roots and macroscopic original height $\asymp n^2$.
+No old root copy with a repeated $p$-score is introduced.
+
+For a fixed nonzero bounded-degree late test in the
+four genuine scores below, compose with the birational
+coordinates and clear the bounded power of
+$\mathfrak a$. Inspect a nonzero coefficient of
+this polynomial regarded as a polynomial in
+$(g,\mathfrak d)$. At the given fresh prime the
+exceptional $(\mathfrak a,\mathfrak c)$ pairs in
+the two small windows are only $O_d(L_0)$ by the
+grid root bound, hence only that many true charts
+by the fixed-pair cap. Conditional on a nonexceptional
+chart the two actual lift windows give zero
+probability $O_d(1/H)$ by the successive grid test,
+as $q>\max\mathfrak a,H$ and $q\ne p$.
+Thus at each draw of a true chart and its genuine
+lifts the conditional probability is $O_d(1/L_0+1/H)$.
+The bounded-difference martingale estimate, followed
+by the finite polynomial union in the preceding
+construction, fixes one actual choice giving the same
+four-coordinate late-surface escape on a polynomial
+fresh bank, at the **critical** height. This is still
+a specific constructed portfolio, not an assertion
+about the dominant band or exact-$c$ multiplicity
+of an arbitrary excess input.
