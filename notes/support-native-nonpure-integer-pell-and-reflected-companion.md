@@ -1114,3 +1114,42 @@ keeping the critical $M$ unchanged. The deterministic
 construction does not supply a small unit on an arbitrary
 physical closed orbit. The hard lattice in §2 rules out
 that missing implication.
+
+
+## Reproducible physical checks
+
+All runs use the repository's GitHub Actions, and the Node
+fixture is [pinned here](https://github.com/Su-long-ai/math/blob/43806f735246e65b51eab2dde2965e3576eea26b/experiments/support-original-four-weighted-spectral-chords.js).
+
+- [Run 48866661841](https://github.com/Su-long-ai/math/actions/runs/48866661841/job/150271721131):
+  the hard $2$-adic norm lattices at $m=32,64,128,256$,
+  the exact first integral raw unit return after parity,
+  and the true common two-coordinate Pell portfolio.
+- [Run 48867331161](https://github.com/Su-long-ai/math/actions/runs/48867331161/job/150274092383):
+  three glued same-gap integer charts, 96 true original/new
+  edge comparisons and rank four at the same fresh $q=3001$
+  (old $p=2003$; $300$ old and $144$ new roots). These are
+  the unrestricted lift windows of §5, not the critical-size argument.
+- [Run 48867740479](https://github.com/Su-long-ai/math/actions/runs/48867740479/job/150275546236):
+  true cross-ideal companions for $m=16,32,64,128$,
+  preserving each actual $p\mid c$ and one clean positive
+  critical-scale physical alphabet per experiment.
+- [Run 48869243953](https://github.com/Su-long-ai/math/actions/runs/48869243953/job/150280945065):
+  the short split-coordinate window of §7 has 897 actual
+  coordinate pairs with at most six chart choices per pair
+  in this test. Two selected clean charts retain the identical
+  old $p=2003$ and exact same integer conservation and
+  native row differences, with $500+96$ distinct physical
+  labels and maximum uniterated midpoint $21{,}059{,}666$.
+  The separate rank-four test from §5 runs in this job too.
+- [Run 48869686745](https://github.com/Su-long-ai/math/actions/runs/48869686745/job/150282485688):
+  one fixed exact $c=150748595523519840$ and unchanged
+  original rows yield 40 old and 40 additional columns,
+  all 160 genuine proper edges of §8. The whole padded
+  $500+160$ root alphabet remains score-injective at
+  $p=2003$; both $c$ and $k$ have valuation one. All
+  40 additional columns have unit lift derivative at
+  the same fresh $q=3001$, in eight disjoint blocks of
+  five genuine readings. Maximum positive raw root
+  $3{,}143{,}464$. These are finite physical regressions,
+  not checks of asymptotic excess or full residue TV.
