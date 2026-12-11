@@ -7367,3 +7367,112 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   console.log('actual complete planted high cube stock',{d:String(d),selected:best.map(String),center:String(x0),digitSum:String(T),hits:roots.map(y=>String(y/d)),otherCandidate,ambientResidues:offsets.size});
 }
+
+/* Actual switched cubic cell, two prime tags, and bank-centre charge. */
+{
+  const isPrime=x=>{if(x<2)return false; for(let j=2;j*j<=x;++j)if(x%j===0)return false;return true;};
+  const cases=[];
+  outer: for(let a=64;a<=95;++a)for(let b=Math.ceil(a/2);b<a;++b){
+    const p=a*a-a*b+b*b, h=a*a+a*b+b*b, q=h/3;
+    if(h%3 || p===q || !isPrime(p) || !isPrime(q) ||
+       Math.floor(Math.log2(p))!==Math.floor(Math.log2(q)) || cases.some(t=>t.p===p))continue;
+    cases.push({a,b,p,q}); if(cases.length===2)break outer;
+  }
+  assert.equal(cases.length,2);
+  for(const C of cases){
+    const a=BigInt(C.a),b=BigInt(C.b),p=BigInt(C.p),q=BigInt(C.q), p2=p*p;
+    const cube=x=>x**3n, k=2n*(a**6n-b**6n), A=a**3n+b**3n, B=a**6n-b**6n;
+    assert(k>0n); assert.equal(A,(a+b)*p); assert.equal(k%p,0n);
+    assert.notEqual(k%p2,0n); assert.equal(k%q,0n); assert.notEqual(A%q,0n);
+    const used=new Set(), rows=[];
+    for(let t=600n;t<1200n && rows.length<48;++t){
+      const x=[a*t-b*b,b*t+a*a,a*t+b*b,b*t-a*a], rr=x.map(z=>mod(cube(z),p));
+      if(x.some(z=>z<=0n) || new Set(rr).size<4 || rr.some(r=>used.has(r)))continue;
+      rr.forEach(r=>used.add(r));
+      const u=cube(x[0])+cube(x[1]),v=cube(x[2])+cube(x[3]);
+      assert.equal(u,A*(cube(t)+3n*a*b*t)+B); assert.equal(v,A*(cube(t)+3n*a*b*t)-B);
+      assert.equal(u-v,k); assert.equal(u%p,0n); assert.equal(v%p,0n);
+      rows.push({t,x,u,v});
+    }
+    assert.equal(rows.length,48);
+    const roots=rows.flatMap(r=>r.x), n=roots.length;
+    assert.equal(used.size,n); assert.equal(new Set(roots).size,n);
+    assert(roots.every(x=>x>=BigInt(n*n)/3n && x<=3n*BigInt(n*n)));
+    const bp=new Map();
+    for(const x of roots)for(const y of roots)add(bp,cube(x)+cube(y),1n);
+    const qk=[...bp].filter(([u])=>u%p===0n).reduce((a,[u,w])=>a+w*(bp.get(u+k)??0n),0n);
+    assert(qk>=4n*BigInt(rows.length));
+    const sw=new Map();
+    let good=0, depthLoss=0, subsumLoss=0, qOff=0;
+    for(const e of rows)for(const f of rows){
+      if(e===f)continue;
+      const c=f.v-e.v;
+      assert.notEqual(c,0n); assert.equal(c%p,0n);
+      if(c%q===0n)++qOff;
+      if(new Set([e.v,e.u,f.v,f.u].map(x=>mod(x,p2))).size<4){++depthLoss;continue;}
+      for(const d of [c,c-k,c+k]){assert.equal(d%p,0n);assert.notEqual(d%p2,0n);}
+      const X=[...e.x,...f.x]; assert.equal(new Set(X).size,8);
+      const w=X.map((x,i)=>cube(x)*([0,1,6,7].includes(i)?1n:-1n));
+      assert.equal(w.reduce((a,b)=>a+b,0n),0n);
+      let proper=true;
+      for(let mask=1;mask<255 && proper;++mask){
+        let s=0n; for(let i=0;i<8;++i)if((mask>>i)&1)s+=w[i];
+        if(s===0n)proper=false;
+      }
+      if(!proper){++subsumLoss;continue;}
+      add(sw,c,16n); ++good;
+    }
+    assert(good>=rows.length**2/2);
+    assert(qOff<=2*rows.length);
+    for(const [c,w] of sw){
+      let rho=0n;
+      for(const [u,z] of bp)rho+=z*(bp.get(u+k)??0n)*(bp.get(u+c)??0n)*(bp.get(u+c+k)??0n);
+      assert(rho>=w);
+    }
+    for(const pp of [p,q]){
+      const hist=new Map(), pairs=[];
+      for(const [u,w] of bp){
+        const z=w*(bp.get(u+k)??0n);
+        if(z!==0n){add(hist,mod(u,pp),z);pairs.push([u,z]);}
+      }
+      let direct=0n;
+      for(const [u,w] of pairs)for(const [v,z] of pairs)if((u-v)%pp===0n)direct+=w*z;
+      assert.equal(S2(hist),direct);
+    }
+    const G=u=>(u-rows[0].v)*(u-17n), marks=new Map();
+    const bank=[...new Set([C.p,C.q,1019,1031,1039,1049,1051,1061,1063])].filter(isPrime).map(BigInt);
+    const Fmax=[...bp.values()].reduce((a,b)=>a>b?a:b,0n);
+    let paid=0n,integerRoots=0n,volume=0n;
+    for(const pp of bank){
+      const clean=new Map();
+      for(const x of roots)if(!clean.has(mod(cube(x),pp)))clean.set(mod(cube(x),pp),x);
+      const cells=new Map();
+      for(const x of clean.values())for(const y of clean.values()){
+        const u=cube(x)+cube(y); if(G(u)%pp!==0n)continue;
+        const r=mod(u,pp), H=cells.get(r)??new Map();
+        add(H,u,1n);cells.set(r,H);
+      }
+      for(const H of cells.values()){
+        let size=0n, mass=0n;
+        for(const [u,w] of H){size+=w;if(G(u)!==0n){mass+=w;add(marks,u,w);}}
+        assert(size<=BigInt(n));volume+=mass;
+        const D=new Map([...H].filter(([u])=>G(u)===0n));
+        const E=S2(conv(H,H)), E0=S2(conv(D,D));
+        assert(E>E0 || E===E0);
+        assert(E-E0<=4n*mass*BigInt(n*n)*Fmax);
+        paid+=E-E0;integerRoots+=E0;
+      }
+    }
+    let maxTag=0;
+    for(const [u,w] of marks){
+      const count=bank.filter(pp=>G(u)%pp===0n).length;
+      assert(w<=bp.get(u)*BigInt(count));
+      maxTag=Math.max(maxTag,count);
+    }
+    assert(paid>0n && integerRoots>0n && volume>0n && maxTag>0);
+    console.log('actual proper switched cell and pooled centre charge',{
+      ...C,n,k:String(k),qk:String(qk),good,depthLoss,subsumLoss,qOff,distinctC:sw.size,
+      paid:String(paid),integerRoots:String(integerRoots),volume:String(volume),maxTag
+    });
+  }
+}
