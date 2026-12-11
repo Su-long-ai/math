@@ -35,6 +35,36 @@ different **original score labels** in one translate of \(P\). No Freiman isomor
 Here \(d=O(1+c^4(N/U)^{4/5})\) and all losses in \(\log u\) are \(o(G)\). In the above quotient count,
 \(\log J\gg N/(1+c^4(N/U)^{4/5})\gg G\), with a constant that can dominate \(c\) by taking \(c\) small. The right side after dividing by \(u^2\) has logarithm at most \(cG+o(G)\): in particular the divisor loss \(O(N/\log N)=o(G)\) and the \(6^d\) cost are negligible. Contradiction. This uses a **growing** number \(\asymp\log k\) of actual doublings; one must not claim its small-doubling scale from only finitely many \(k\).
 
+
+### Stronger quantitative version via the near-logarithmic Freiman–Ruzsa cover
+
+[**Raghavan, arXiv:2512.11217v2, Theorem 1.4**](https://arxiv.org/pdf/2512.11217) gives an additive-small-doubling cover in any Abelian group with \(F(K)=O(\log(3K)\log\log(3K))\): at most \(e^{F(K)}\) translates of one convex coset progression of dimension at most \(F(K)\) and cardinality at most \(e^{F(K)}|C'|\). This is a **cover**, not a progression asserted to lie in a bounded iterated difference set. The cover is enough here since the same original \(B\) embeds by a physical translation in \(C'=mB\). For \(G=\mathbb Z\) the finite coset subgroup vanishes.
+
+For a possibly nonproper convex progression \(Y\) of rank \(d\), [Tao–Vu, Corollary 4.2 and Theorem 1.6](https://arxiv.org/pdf/math/0701005) yield an ordinary signed-coordinate box covering \(Y\), of rank at most \(d\) and volume at most \(|Y|\exp(O(d^2\log(2d)))\). Indeed first rank-reduce into a proper convex progression whose inner fixed dilation is contained in \(Y\) and whose \(2^{O(d)}\)-dilation contains \(Y\); apply their discrete John's theorem in its lattice to put an inner proper box there, dilated by \(d^{O(d)}\) to contain \(Y\). The outer box is allowed to be nonproper: the quotient receiver above uses one chosen coordinate vector per actual score and only upper bounds on coordinate-bin and divided-box cardinalities. Thus the cover gives, for one true subpopulation,
+\[
+ u\ge n\exp(-F(K)),\qquad
+ V\le |C'|\exp(O(F(K)+d^2\log(2d))),\quad d\le F(K).
+\]
+
+Let \(0<\lambda<2\) be fixed, \(N/(\log N)^{2-\lambda}\le U\le N\), and put
+\[
+ X=N/U,\qquad G_*=\sqrt{\frac{NU}{\log(2+X)}}.
+\]
+Then the following stronger unconditional bound holds:
+\[
+                       \log|kB|\ \ge 2N+cG_*.
+\]
+For if it fails, the same actual dyadic chain furnishes \(\log K\ll cG_*/U=c\sqrt{X/\log(2+X)}\), because \(N/\log N=o(G_*)\). Consequently \(d\ll 1+c\sqrt{X\log(2+X)}\), \(d^2\log(2d)=o(G_*)\), and \(\log J\gg N/(1+c\sqrt{X\log(2+X)})\gg G_*\), with the last constant uniform for \(c\le1\). The divisors, rank and volume losses on the right of the quotient inequality after dividing by \(u^2\) have logarithm at most \(cG_*+o(G_*)\). This is impossible for small fixed \(c\). In particular \(k=\lceil n^\eta\rceil\) gives exponent \(2+c\sqrt{\eta/\log(2+1/\eta)}\). For example \(k=\lceil\exp(N/(\log N)^{2-\lambda})\rceil\) also gives a subpower gain beyond the quadratic size and beyond padding, with extra log-cardinality \(\gg N/((\log N)^{1-\lambda/2}\sqrt{\log\log N})\) for \(0<\lambda<2\).
+
+There is a **truly fixed-fold relative consequence**, not an absolute power: for all such polynomial-height real cubics,
+\[
+                 \frac{|4B|}{|2B|}\ \ge
+                 \exp\!\left(c\frac{\log\log n}{\log\log\log n}\right)
+\]
+for sufficiently large \(n\). Take \(C'=2B\), which has cardinality at most \(n^2\), and suppose its doubling \(K\) violates the bound. Then \(d\ll c\log N\) and the cover provides \(u\ge n\exp(-O(c\log N))\), \(V\le n^2\exp(\operatorname{polylog} N)\). The quotient receiver has \(\log J\gg N/(c\log N)\), beating the maximal-order divisor cost \(O(N/\log N)\) for small \(c\), again a contradiction. An absolute bound \(n^2\exp(c\log\log n/\log\log\log n)\) follows on inputs already having \(|2B|\ge c_0n^2\), not in general from the binary divisor lower bound alone.
+
+For a genuine heavy two-score fiber \(S\), the same argument can apply after identifying a common real score translate with abundant actual labels: if \(S\) carries at least \(L_0\) ordered true pairs of distinct scores, some fixed real head \(b_0\) has at least \(L_0/n\) different \(b\in B\) with \(b+b_0\in S\) (likewise for directed differences). A cover of a real iterated sumset of \(S\) by few small-dimensional convex progressions then feeds these same real labels into the quotient receiver, by first translating \(S\) into the covering set. Merely having a BSG subset of an abstract score set, or large energy on \(S\) without such a true incidence mass guarantee, is not this hypothesis. For \(u\) close to \(\sqrt{|S|}\), the result constrains truly tiny late doubling; it does not prohibit general \(n^{o(1)}\) doubling losses or establish a positive power at a fixed fold.
+
 ## 2. High rank: an abstract model simultaneously defeating the AP and fixed-rank interfaces
 
 Fix a fold budget \(k_0\ge4\) independently of size. Let \(q\) be odd prime, \(r\) grow, \(q\asymp2^r\), and \(n=q^r\). In the integer coordinate cube \([0,q-1]^{2r}\) put
