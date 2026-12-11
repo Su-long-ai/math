@@ -1,5 +1,6 @@
 """Actual ordered pair/four-score stock; independent finite chart checks."""
 from collections import Counter,defaultdict
+from itertools import combinations
 from math import gcd,ceil
 def vp(x,p):
     if not x:return 10**6
@@ -92,3 +93,16 @@ if __name__=='__main__':
             k,e=local(a,b,c,p,h);checks+=k
         stock(a,b,c)
     raw();stock(1,0,0);print('prime power charts',checks)
+    q=5*7*11*13;Y=[q//p for p in (5,7,11,13)]
+    score=sum(y**3 for y in Y);rel=q//gcd(q,score)
+    reduced=[q//gcd(q,gcd(y,z)**3) for y,z in combinations(Y,2)]
+    assert rel==q and max(reduced)**2>=rel and max(reduced)<q and min(reduced)**2<rel
+    print('true pure composite quartet',Y,'score',score,'q',q,'six effective suffix periods',reduced)
+    for q in (2**8*3**3,3**3*5**2*7,5**4*7**2):
+        N=0
+        for Y in combinations(range(-9,15),4):
+            rel=q//gcd(q,sum(y**3 for y in Y))
+            eff=max(q//gcd(q,gcd(y,z)**3) for y,z in combinations(Y,2))
+            assert eff*eff>=rel
+            N+=1
+        print('four-slot effective-period checks',q,N)
