@@ -1,0 +1,13 @@
+name: Physical winning degrees and exact CRT angle grids
+on:
+  push:
+    branches: [support/native-angular-high-degree-and-direct-crt-grids]
+permissions:
+  contents: read
+jobs:
+  actual-physical-grids:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test true cubic CRT core and direct positive axis
+        run: node experiments/support-native-angular-high-degree-and-direct-crt-grids.js

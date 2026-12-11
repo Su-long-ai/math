@@ -1,0 +1,84 @@
+# High physical degree and a direct-axis two-prime grid on the original cubic band
+
+**Unrestricted scalar eighth moment: OPEN.** This is a genuine high-angle **lower/structure** theorem, at the same amplitude, with the same original \(F\), the same angle set, and each native ledger evaluated at its own actual phase. It does not supply low prime-power entropy or any general eighth upper. The near-full regime also has a distinct [strong single-shift overlap theorem](../checkpoints/original-nearfull-one-winner-full-proper-and-two-high-angles.md); we explain the comparison below.
+
+Use the notation and typical-bank arithmetic inputs of [the original synchronized test](../checkpoints/original-one-native-winner-two-true-high-angles-and-ledger.md). Let \(T=\int|F|^8=n^{5+\delta}\), \(0<\delta\le1\), and let \(E\) be any measurable original set with \(V\le |F|<2V\), \(T_E\gg T/L\). The letter \(L=M^{o(1)}\) may absorb fixed powers of divisor and dyadic losses. Work at polynomial height. Let \(p\asymp P=n^\rho\), \(1<\rho<1+\delta\), \(q=p^2\), \(Q_p=pq=p^3\), and \(s>0\) fixed small, with \(\rho<1+\delta-s\) by fixed slack. The true
+\[
+ W_p=\sum_{p\mid t}r(t)^2\asymp_L T/P,\qquad U_p=\sum_{g\ne0}r(pg)\ll L n^4/P
+\]
+hold on the typical bank, as does the cited proper-stock deletion bound. Either use the full centered \(\gamma_p(a)\), or the actual proper \(\gamma_p(a)\). It is even and bounded in absolute value by \(W_p\). All estimates for a graph use **only its chosen** ledger. At each \(p\) fix a symmetric forbidden numerator menu, always including 0, of size \(o_L(p^3 Tn^{-8-2s})\) with fixed power margin. No claim is made that an additional menu fits without checking this size.
+
+Define the winning graph \(G_p\) on the original real circle: a physical step \((a+iq)/(pq)\), \(i\bmod p\), is allowed if the numerator \(a\bmod q\) is outside the menu and
+\[
+                    \gamma_p(a)\ge cL^{-1}T^2 n^{-8-2s}.                 \tag{1}
+\]
+Here \(cL^{-1}\) is small enough uniformly in the bank. Physical steps, including different lifts of a single allowed numerator, are distinct real angles modulo 1.
+
+## 1. A hereditary average degree at the physical-orbit scale
+
+For any measurable \(E'\subset E\) with \(T'=\int_{E'}|F|^8\ge Tn^{-s}\), the Haar-average number of actual \(G_p\)-neighbours inside \(E'\) is at least
+\[
+ \frac1{|E'|}\int_{E'}\deg_{G_p[E']}(\theta)d\theta
+             \ \gg\ L^{-1} Q_p\,\frac{(T')^2}{T n^8}
+             \ \ge L^{-1}Q_p Tn^{-8-2s}.                               \tag{2}
+\]
+This is stronger than an independence bound: the number on the right does not have to be traded for \(D+1\) independent colour classes. The exponent remains the natural physical orbit occupancy scale at near-full amplitude; it is not a proof that the degree exceeds its expected-background order.
+
+Indeed take \(J_{E'}\) and \(h_{E'}\) from the synchronized proof, \(S=\int J_{E'}^2\ge T'/p\). Its Hölder step gives \(q^{-1}\sum_{a}h_{E'}(a)\gamma_p(a)\gg S^3/(L U_p^2)\); the exact self and the proper-stock deletion are power-small by the assumptions on \(\rho,s\), as in that proof. Each forbidden numerator costs at most \(S W_p/q\); the stated size budget suffices since
+\[
+ \frac{q S^2}{L W_pU_p^2}\gg L^{-1}p^3Tn^{-8-2s}.
+\]
+Next remove all remaining \(a\) with \(\gamma_p(a)\) below (1). Because \(h_{E'}(a)\in[0,S]\), the discarded positive part is at most \(S\) times that threshold; all negative terms can only help. The surviving product remains \(\gg S^3/(L U_p^2)\). Dividing by \(W_p\) bounds the surviving mean of \(h_{E'}\) from below. But
+\[
+ \frac1q\sum_{\text{winning }a} h_{E'}(a)
+ \le \frac{(2V)^8}{pq}\int_{E'}\deg_{G_p[E']}(\theta)\,d\theta,
+\]
+by the *actual* sum over the \(p\) lifts. Combine these estimates, \(T'\asymp V^8|E'|\), and the typical input bounds to get (2).
+
+Consequently for a small fixed factor (absorbed in \(L\)) in
+\[
+                         D=L^{-1} P^3 Tn^{-8-2s},                     \tag{3}
+\]
+the subset of \(E\) with fewer than \(D\) physical neighbours in \(E\) has mass below \(Tn^{-s}\) for every such prime. Averaging the exceptional sets gives the same vertices with many neighbours at most primes; this does not require a union-bound loss by the bank size. At typical superlinear \(p\), the [original periodic-aperture pointwise orbit bound](../checkpoints/original-true-spectrum-periodic-apertures.md) gives at most \(Lpn/V^2\) actual high neighbours for any one numerator, as those lifts all lie in one \(p\)-orbit. Indeed \(D_p\ll Ln\) by averaging the original true chord divisor budget and \(D_{p^i}\le D_p\). Thus the corresponding bound on **distinct numerators** at the same vertices is \(L^{-1}P^2TV^2 n^{-9-2s}\). A tree may instead use different physical lifts: on disjoint prime levels CRT uniqueness is for the physical prime-power components, so different lifts at one level still give distinct endpoints.
+
+## 2. Exact-rational high differences of the original raw sum
+
+Let \(\theta\) have \(D_1\) physical neighbours \(\theta+u_i\in E\) at a single \(p\), and put \(v_i=(e(f(x)u_i))_{x\in A}\). The \(v_i\) have norm \(\sqrt n\) and projections of modulus at least \(V/\sqrt n\) on the unit vector from the original phase \(\theta\). The largest eigenvalue of \(\sum_i v_i v_i^*\) is at least \(D_1 V^2/n\), so
+\[
+                 \sum_{i,j}|F(u_i-u_j)|^2\ge D_1^2 V^4/n^2 .
+\]
+If \(D_1\gg (n/V)^4\) with a sufficiently large fixed factor, discard the exact diagonal \(D_1 n^2\). Since \(|F|\le n\), at least \(cD_1^2(V/n)^4\) genuine non-diagonal ordered pairs have \(|F(u_i-u_j)|\ge c V^2/n\). Each difference has at most \(D_1\) representations, giving at least \(cD_1(V/n)^4\) **distinct exact rational** high values of the same unshifted \(F\) on the group of order \(p^3\). The order may be a proper nontrivial divisor of \(p^3\); no assertion of primitiveness is made. Also their differences need not be winning \(\gamma_p\) edges.
+
+For example, typical \(p\) satisfies the pointwise \(p^3\)-orbit second bound \(Ln\), so the entire rational high-difference set has size at most \(LQ_p n^3/V^4\). By Cauchy the true additive energy of this one neighbour set in \(\mathbb Z/Q_p\) is therefore \(\gg L^{-1}D_1^4 V^{12}/(Q_p n^{11})\). This can beat the diagonal by a power, but it neither gives a near-linear doubling bound for the neighbour set nor forces low projection entropy of \(f(A)\).
+
+## 3. Joint peeling, short valid paths, and one directly winning axis
+
+Fix any two different typical primes \(p_1,p_2\) from this bank, with \(Q_i=p_i^3\), and put \(Q=Q_1Q_2\). Use the same original \(E\) for both. In each finite \(Q\)-orbit of the true circle, recursively remove any point with fewer than \(D\) neighbours in either graph on the still present points, using a fixed finite ordering and recording one violating index. This has a measurable implementation by using the base in \([0,1/Q)\) and the fixed order of the \(Q\) lifts. There is **no accumulating deletion loss over the rounds**: for each \(i\), on the entire set \(R_i\) of points assigned to that graph, every point has fewer than \(D\) neighbours that are removed later, because all were still present when it was removed. Orienting in deletion order and integrating over the orbits bounds the Haar-average degree of \(G_{p_i}[R_i]\) by \(2D\). If \(R_i\) had eighth mass at least \(T n^{-s}\), apply (2) to \(R_i\) itself to contradict this, after reducing the constant in (3). Thus a genuine core remains of mass at least \(T_E-2Tn^{-s}\), with both physical degrees at least \(D\).
+
+In a nonempty surviving \(Q\)-orbit let \(N_*\) be its number of core points. CRT gives coordinates \(x\bmod Q_1\), \(y\bmod Q_2\) such that the original point is
+\(\theta_0+x/Q_1+y/Q_2\). At each fixed \(x\) (a \(p_2\)-fibre), choose a maximal family of centres at pairwise graph distance \(>2\) in \(G_{p_2}\) in the core. The closed unit balls are disjoint, each of size at least \(D\); every remaining point is within two genuine winning steps of some centre. Assign all unit balls to their own centres first, and the others to some centre within distance two. Thus each cluster has at least \(D\) points, and every two members can be connected by at most four winning \(p_2\)-edges in the core through their centre. An intermediate point in such a path need not have been assigned to that same cluster.
+
+Take as right vertices the **labels** \((x,p_2\text{-cluster at }x)\), at most \(N_*/D\) of them. At every fixed \(y\), keep the original directly winning \(p_1\)-edges of the core (no \(p_1\) clustering). Together they give at least \(N_*D/2\) physical undirected edges. Charge each to the unordered pair of its right labels. A specified pair can be charged at most once for any \(y\), and its two \(x\)-coordinates differ. One pair is therefore charged at at least \(cD^3/N_*\) **different** \(y\)'s. Let these be \(y_1,\ldots,y_K\), with common row coordinates \(x_1,x_2\). This is an exact original \(2\times K\) grid
+\[
+             \theta_{ij}=\theta_0+x_i/Q_1+y_j/Q_2 .
+\]
+Every horizontal edge \(\theta_{1j}\leftrightarrow\theta_{2j}\) is **one actual directly winning** \(p_1\)-step, and the displacement is the same for every \(j\). In each fixed \(i\), any two vertical points are joined by at most four actual \(p_2\)-steps in the *same original core*. The two directions commute exactly and have disjoint nonzero prime-primary components. There is no claim that the direct difference between two vertical points wins \(\gamma_{p_2}\). The entire argument is symmetric if one wants the other axis to be direct instead.
+
+**Mesh normalization and height restriction.** Always \(N_*\le Q\). A sharper bound at no additional assumption on the cutoff \(E\) holds when \(QV\gg_f n(1+M^3)\):
+\[
+                              N_*\ll_f Q T/V^8 .                      \tag{4}
+\]
+The orbit has one point per disjoint mesh interval of length \(1/Q\), using translated intervals if desired. If a mesh interval contains a core point, every angle in the entire interval satisfies \(|F|\ge V/2\) by \(\|F'\|_\infty\ll_f n(1+M^3)\). Thus (4) uses a true upper on the measure of the *enlarged amplitude set*, not continuity of the indicator of \(E\), and it requires the displayed mesh-scale inequality. In particular deep-minor cuts or arbitrary measurable deletions from the original dyad are fine. Alternatively, when no mesh comparison is available, the uniform orbit second bound for \(Q\), with \(D_Q\le D_{p_1}=O(Ln)\), yields \(N_*\ll L Q n/V^2\); it is generally weaker.
+
+At critical height \(M\asymp n^2\), with \(a=\log_n V\), the mesh branch supplies
+\[
+ K\gg L^{-1}P^3 T^2V^8 n^{-24-6s}
+       =n^{\,3\rho+2(5+\delta)+8a-24-6s-o(1)}.                       \tag{5}
+\]
+Choose \(\rho<1+\delta-s\) with slack but arbitrarily close to \(1+\delta\) by first choosing small \(s\). In the near-full case (5) is power-large for \(\delta>3/5\), with fixed margins. For any dominant dyad, the crude \(T_4\ll Ln^2\) gives \(a\ge(3+\delta)/4-o(1)\), so it is power-large for \(\delta>5/7\), at every amplitude capable of carrying the stated original mass. The mesh hypothesis holds automatically in these examples since \(Q\asymp P^6\) and \(6\rho+a>7\). At arbitrary polynomial height retain the explicit mesh condition; otherwise use the weaker bound or keep the exact formula \(cD^3/N_*\). These are unconditional **structure consequences of a hypothetical excess**, not a contradiction.
+
+The stronger [near-full physical-shift theorem](../checkpoints/original-nearfull-one-winner-full-proper-and-two-high-angles.md) can instead select a directly winning displacement \(u\) with \(E\cap(E-u)\) itself carrying \(T/n^{o(1)}\). Applying the hereditary graph to this actual intersection gives direct commuting rectangles (and a long second-axis star) on that near-full branch without the large-\(\delta\) mesh mechanism. The proof here uses only the all-amplitude overlap interface and is applicable when that strong single-shift retention is unavailable.
+
+## Verification and remaining obstruction
+
+The [GitHub-only finite regression](../experiments/support-native-angular-high-degree-and-direct-crt-grids.js) builds \(\gamma\) from true cubic quartet multiplicities, then uses original Fourier values on a finite real CRT orbit. It checks cumulative deletion orientation, bounded winning paths inside the surviving orbit, direct horizontal codegrees, mesh normalization, and the original rational Gram inequality. It does not emulate asymptotic excess or assert that the vertical endpoint difference is a direct winner. The exact high-difference labels can have energies above diagonal without having low entropy; an upper distinguishing them from the uncut physical stock is still missing.
