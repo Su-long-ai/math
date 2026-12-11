@@ -1,6 +1,7 @@
 """Actual raw-residue quartic self, low-gap mask, and dense-gap diagnostic."""
 from collections import Counter
 from itertools import product
+from math import lcm
 from math import factorial, prod, sqrt
 
 
@@ -105,6 +106,70 @@ def signed_proper(plus,minus,co):
             and set(L)&set(R)=={0,total})
 
 
+def weighted_true_quotients():
+    # This is deliberately NOT a balanced-residue fixture. The same
+    # nonproper two-generator box is used across all auxiliary primes.
+    A=tuple(sorted(set(range(1,151)) | {5*j+1 for j in range(40,90)}))
+    co=(2,-3,-5,7)
+    p=5
+    m=Counter(x%p for x in A)
+    Q=sum(v*v for v in m.values())
+    den=lcm(*m.values())
+    scores={x:f(x,co) for x in A}
+    host=Counter()
+    per_x={}
+    all_edges=pairs(A,co,p)
+    W0=max(abs(t)//p for _,_,t in all_edges)+2
+    lengths=(2,2*W0+1)
+    actual_edges=0
+    for x,y,t in all_edges:
+        if not t:
+            continue
+        s=t//p
+        u=(x+y)%2
+        v=W0+s-u
+        assert 0<=u<lengths[0] and 0<=v<lengths[1]
+        assert -W0+u+v==s
+        per_x.setdefault(x,[]).append((y,u,v))
+        actual_edges+=1
+    assert max(m.values())>2*min(m.values())
+    aux=(2,7,11)
+    true_records=Counter()
+    proportions=[]
+    for ell in aux:
+        total=0
+        for x,edges in per_x.items():
+            bins={}
+            for y,u,v in edges:
+                bins.setdefault((u%ell,v%ell,y%ell),[]).append((y,u,v))
+            w=den//m[x%p]
+            for box in bins.values():
+                for y,u,v in box:
+                    for z,i,j in box:
+                        if scores[y]==scores[z]:
+                            continue
+                        assert (y-z) % (p*ell)==0
+                        exact=(scores[y]-scores[z])//(p*ell)
+                        assert exact and exact==-((u-i)//ell+(v-j)//ell)
+                        assert abs((u-i)//ell)<=(lengths[0]-1)//min(aux)
+                        assert abs((v-j)//ell)<=(lengths[1]-1)//min(aux)
+                        key=(ell,y,z)
+                        true_records[key]+=w
+                        host[exact]+=w
+                        total+=w
+        F=prod(min(ell,h) for h in lengths)
+        assert total/den + 1e-9 >= actual_edges**2/(3*F*Q)-3*len(A)
+        proportions.append((ell,round(total/den,4)))
+    assert max(true_records.values())<=den
+    raw_by_s=Counter((scores[y]-scores[z])//(p*ell) for ell,y,z in true_records)
+    for s,t in host.items():
+        assert t<=den*raw_by_s[s]
+    assert sum(host.values())==sum(true_records.values())
+    print("true weighted quotient fixture",dict(m),"Q=",Q,"R=",actual_edges,
+          "aux weight",proportions,"raw records",len(true_records),
+          "norm output",len(host),"maximum raw per fixed signed quotient",max(raw_by_s.values()))
+
+
 def main():
     pure=(1,0,0,0)
     nonpure=(2,-3,-5,7)
@@ -151,6 +216,7 @@ def main():
                for x,y in zip(plus,minus))
     assert sum(f(x,pure)-f(y,pure) for x,y in zip(plus,minus))==0
     print(f"all-four-distinct actual proper self: p={p}, plus={plus}, minus={minus}")
+    weighted_true_quotients()
 
 
 if __name__ == "__main__":
