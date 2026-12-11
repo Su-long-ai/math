@@ -263,24 +263,27 @@ print(dict(good_prime_contact_charts=all_contact_charts()))
 
 # Finite genuine K4 with one private superlinear witness per edge, including
 # exact compatibility of both binary projections and the actual third point.
-def proper_original_pair(x,y):
+def signed_score(x,b=0):
+    return cf(x)+b*sum(x)
+
+def proper_original_pair(x,y,b0=0):
     plus=x[:2]+tuple(-z for z in y[2:])
     minus=y[:2]+tuple(-z for z in x[2:])
     if len(set(plus+minus))!=8 or sum(plus)==sum(minus): return False
-    for j in (1,2,3):
-        if {a**j+b**j for a,b in combinations(plus,2)} & {a**j+b**j for a,b in combinations(minus,2)}:
+    for score in (lambda a:a,lambda a:a*a,lambda a:signed_score((a,),b0)):
+        if {score(a)+score(b) for a,b in combinations(plus,2)} & {score(a)+score(b) for a,b in combinations(minus,2)}:
             return False
     def triple_is_cube(z):
-        return any(sum(a**3 for a in t) in cube_values for t in combinations(z,3))
+        return any(signed_score(t,b0) in cube_values for t in combinations(z,3))
     return not(triple_is_cube(plus) or triple_is_cube(minus))
 
-def true_third_edge(x,y,c,primes):
+def true_third_edge(x,y,c,primes,b0=0):
     dif=[b-a for a,b in zip(x,y)]
-    A=sum(a*a*d for a,d in zip(x,dif))*3
+    A=sum(a*a*d for a,d in zip(x,dif))*3+b0*sum(dif)
     C=cf(dif)
     if not C or not A or A==C:return None
-    if not proper_original_pair(x,y):return None
-    exact_lag=cf(x[:2])-cf(y[:2]);t=cf(x[:2]);s=c-t
+    if not proper_original_pair(x,y,b0):return None
+    exact_lag=signed_score(x[:2],b0)-signed_score(y[:2],b0);t=signed_score(x[:2],b0);s=c-t
     if not exact_lag:return None
     allp=frozenset(p for p in primes if exact_lag%p==0)
     witnesses={}
@@ -290,19 +293,19 @@ def true_third_edge(x,y,c,primes):
         if ell in (0,1):continue
         if all((dif[i]%p)==0 for i in (0,1)) or all((dif[i]%p)==0 for i in (2,3)):continue
         rr=tuple((a+ell*v)%p for a,v in zip(x,dif))
-        if (cf(rr[:2])-t)%p==0 or (cf(rr[2:])-s)%p==0:continue
-        assert (cf(rr)-c)%p==0
-        witnesses[p]=(ell,rr,cf(rr[:2])%p,cf(rr[2:])%p)
+        if (signed_score(rr[:2],b0)-t)%p==0 or (signed_score(rr[2:],b0)-s)%p==0:continue
+        assert (signed_score(rr,b0)-c)%p==0
+        witnesses[p]=(ell,rr,signed_score(rr[:2],b0)%p,signed_score(rr[2:],b0)%p)
     return (allp,witnesses) if witnesses else None
 
-def true_private_k4():
+def true_private_k4(b0=0):
     H=64
     global cube_values
-    cube_values={z**3 for z in range(1,2*H+1)}
+    cube_values={signed_score((z,),b0) for z in range(1,2*H+1)}
     primes=[p for p in range(37,307)if all(p%d for d in range(2,isqrt(p)+1))]
     binary={}
     for z,w in combinations(range(1,H+1),2):
-        binary.setdefault(z**3+w**3,[]).append((z,w))
+        binary.setdefault(signed_score((z,w),b0),[]).append((z,w))
     ck=Counter(u-v for u in binary for v in binary if u>v)
     for c,_ in ck.most_common(2200):
         st=[]
@@ -315,7 +318,7 @@ def true_private_k4():
                 if found:break
         ed={}
         for i,j in combinations(range(len(st)),2):
-            hit=true_third_edge(st[i],st[j],c,primes)
+            hit=true_third_edge(st[i],st[j],c,primes,b0)
             if hit:ed[(i,j)]=hit
         adj=[{j for j in range(i+1,len(st))if(i,j)in ed}for i in range(len(st))]
         for i in range(len(st)):
@@ -334,18 +337,19 @@ def true_private_k4():
                         assert len({p for _,p,_ in rec})==6
                         stock=[st[r]for r in (i,j,k,l)]
                         roots=set(map(abs,sum(stock,())))
-                        assert len(roots)==16 and all(cf(x)==c for x in stock)
-                        base={61*q for q in range(1,15)}
-                        host={1}|roots|base
-                        assert len(host)<min(p for _,p,_ in rec)
-                        bins=Counter(a**3+b**3 for a in host for b in host)
+                        assert len(roots)==16 and all(signed_score(x,b0)==c for x in stock)
+                        base=({61*q for q in range(1,15)} if not b0 else set(range(1,24)))
+                        host={1}|roots|base|({800} if b0 else set())
+                        if len(host)>=min(p for _,p,_ in rec):continue
+                        bins=Counter(signed_score((a,b),b0) for a in host for b in host)
                         weight=Counter()
                         for a,va in bins.items():
                             for b,vb in bins.items():weight[a+b]+=va*vb
                         T8=sum(m*m for m in weight.values())
-                        return dict(H=H,exact_c=c,vertices=stock,host=sorted(host),
+                        return dict(H=H,b=b0,exact_c=c,vertices=stock,host=sorted(host),
                                     physical_n=len(host),actual_M=max(host),T8=T8,
                                     private_edges=rec,original_bin_size=len(st))
     raise RuntimeError('no genuine growing-clique finite seed')
 
 print(dict(private_native_K4=true_private_k4()))
+print(dict(nonpure_private_native_K4=true_private_k4(2)))
