@@ -1,0 +1,186 @@
+# No dense raw AP does not give a fixed power below the fifth scale
+
+This is a **lower-bound family on actual original scalar cubic
+octets**, not a counterexample to the desired upper \(M^{o(1)}n^5\).
+In particular it does not settle the stricter raw-Sidon question.
+
+For a finite \(A\subset\mathbb Z\), let \(T_{\rm pr}(A)\) count
+ordered solutions of
+\[
+ x_1^3+x_2^3+x_3^3+x_4^3=x_5^3+x_6^3+x_7^3+x_8^3
+\]
+with all eight original roots distinct. There is a sequence of
+alphabets \(A\) with \(|A|=n\to\infty,\ \max A\asymp n^2\),
+such that
+
+* \(A\) has no nontrivial raw three-term progression;
+* both \(\gcd A=1\) and the gcd of \(\{x^3-y^3:x,y\in A\}\)
+  are 1;
+* \(T_{\rm pr}(A)\ge n^5\exp(-O(\sqrt{\log n}))\).
+
+The alphabets consist of two equal-size actual populations, **each**
+of which individually supplies that order of proper moment. Neither
+is a sparse height-setting padding set. By the
+[Kelley–Meka theorem](https://arxiv.org/abs/2302.05537), for any
+physical raw AP \(P\) of \(H\) terms, with **any** integer step, the
+pullback of \(A\cap P\) to \([1,H]\) is still 3AP-free. Hence
+\[
+      |A\cap P|/H\ \le\ \exp(-c(\log H)^\beta)
+\]
+for some absolute \(\beta>0\) when \(H\) is sufficiently large.
+In particular no raw AP of length at least \(n^\alpha\) has constant
+density, for any fixed \(\alpha>0\). This covers \(\alpha=1/3+\eta\)
+in either raw pitch convention.
+
+## 1. The two active blocks
+
+Use the elementary Behrend construction: fix \(d\) digits from
+\([0,k-1]\), with radix \(2k\), and take a largest level of their
+squared Euclidean norm. There are at most \(1+d(k-1)^2\) levels
+and \(k^d\) digit words. Equality \(x+z=2y\) has no carry, so the
+digit vectors would be collinear with their equal-norm middle
+point between two others; strict convexity of the squared norm
+then gives equality of the three vectors. Taking \(d\asymp
+\sqrt{\log N}\) yields a 3AP-free set of size
+\(m\ge N\exp(-C\sqrt{\log N})\) in \([0,N]\). Translate its minimum
+to zero, multiply by 5 and add 1. With a constant enlargement of
+\(N\), this gives \(B\subset[1,N]\), \(B\equiv1\pmod5\),
+\(1\in B\), and \(\max B\asymp N\) after replacing \(N\) by the
+actual maximum. All the lower cardinality bounds remain valid.
+
+The actual cube score of an ordered quartet of \(B\) occupies
+\(O(N^3)\) integer values. By Cauchy with the **full genuine**
+\(m^4\) quartet mass,
+\[
+                  T_8(B)\gg m^8/N^3.
+\]
+Words with any repeated physical root cost
+\(O(m T_6(B))\), including repeats with the same sign: the grouped
+root contributes either a constant \(m\), or a sum at twice the
+angle bounded pointwise by \(m\), leaving the absolute sixth
+power. On the actual interval \([1,N]\), the classical fourth
+moment divisor bound and Hua's eighth-moment lemma give
+\(T_6(B)\le T_6([1,N])\le
+\sqrt{T_4([1,N])T_8([1,N])}\ll_\epsilon N^{7/2+\epsilon}\).
+These are the ordinary scalar pure-cube moments, not a planar
+restriction inequality. Since \(m=N^{1-o(1)}\), the repetitions
+are power-small, and
+\[
+                   T_{\rm pr}(B)\gg m^8/N^3.                  \tag{1}
+\]
+
+Write \(X=m^2/N\) and choose \(D\in[X,2X]\), \(D\equiv1\pmod5\).
+Define
+\[
+                         A=DB\ \dot\cup\ (D+1)B.             \tag{2}
+\]
+The colors of these disjoint blocks modulo 5 are 1 and 2.
+A three-term progression in the two colors must be monochromatic:
+none of the nonconstant choices from \(\{1,2\}\) satisfies
+\(a+c=2b\pmod5\). In each of the two colors pull back by its
+own exact dilation; there is no nontrivial progression.
+Both \(D,D+1\) themselves belong to \(A\), giving raw gcd 1.
+The physical height in (2) is comparable to \(m^2\), since
+\(\max B=N\). Each block preserves (1) exactly by homogeneity
+of the cubic; in particular both supply proper, not just
+diagonal, octets. Neither block has to contribute mixed-block
+octets for the lower bound.
+
+## 2. Primitive score differences as well
+
+Let \(g_B=\gcd\{b^3-1:b\in B\}\), positive once \(B\) has at
+least two roots. Within the two blocks, compare the endpoints
+to the roots \(D,D+1\). Since \(D,D+1\) are coprime, the full
+score-difference gcd divides \(g_B\). Comparing those two roots
+also makes it divide \(3D^2+3D+1\). We can ensure
+\(\gcd(g_B,3D^2+3D+1)=1\) with the same size \(D\) and color.
+
+To see this, impose \(D\equiv0\pmod p\) at each \(p\mid g_B\)
+below \(c\log m\), except \(p=5\) at which the original
+\(D\equiv1\pmod5\) is safe. By the elementary Chebyshev estimate
+for the product of primes, the resulting CRT step is
+\(Q_0\le m^{1/4}\) with sufficiently small fixed \(c>0\).
+The other primes dividing \(g_B\ll N^3\) number
+\(O(\log m/\log\log m)\), and each removes at most two classes
+from the \(D\)-progression. The absolute removed fraction there
+is at most
+\[
+ \sum_{\substack{p\mid g_B\\p>c\log m}}
+     \left(2/p+O(Q_0/X)\right) =o(1).
+\]
+There are \(\gg X/Q_0\) such candidates to begin with. This
+chooses an actual primitive-score alphabet of critical height,
+without adjoining any one-off root.
+
+## 3. Quantitative obstruction even to a power-density hypothesis
+
+Fix \(0<\sigma<\min(\alpha,1)\). On the same full Behrend population
+\(B\), retain every root other than 1 independently with probability
+\(\rho=|B|^{-\sigma/(1+\sigma)}\), forcing retention of 1.
+Let \(B'\) be the resulting set. With probability \(1-N^{-C_1}\)
+for any prescribed \(C_1\), one has
+\[
+ \begin{split}
+  m'=|B'|&\asymp \rho |B|,\\
+  |B'\cap I|&\le 2\rho |I|+C_2\log N
+        \quad\text{for every integer AP }I\subset[1,N].
+ \end{split}                                                  \tag{3}
+\]
+This is a Chernoff bound and a union over a polynomial number
+of relevant progressions; take \(C_2\) sufficiently large.
+For the height it is also harmless to force retention of
+\(\max B=N\): this adds at most one to (3) and can only
+increase survival probabilities. In fact some sample satisfying
+(3) retains
+\[
+                   T_{\rm pr}(B')\gg \rho^8\,|B|^8/N^3.        \tag{4}
+\]
+The expectation follows from (1) for eight **distinct** roots.
+The contribution from bad samples is at most \(|B|^8 N^{-C_1}\),
+negligible compared to that expectation. No variance assumption
+on the underlying cube octets is required for existence.
+
+Apply (2) to this realized \(B'\), with \(X=(m')^2/N\); it is
+polynomially large since \(\sigma<1\), so the elementary
+primitive choice of \(D\) still works (take \(c\) small enough
+that \(Q_0=o(X)\)). For any raw AP \(P\) with \(H\ge
+n^\alpha\) terms, intersecting its positions with multiples of
+\(D\) or \(D+1\), dividing and intersecting \([1,N]\) gives a
+new integer progression of length at most \(H\), or the empty
+set or a singleton. Thus (3) bounds the true raw occupancy by
+\(4\rho H+O(\log N)=O(n^{-\sigma}H)\).
+Equation (4) on the same physical input gives proper moment
+\[
+ T_{\rm pr}(A)\ge n^{5-3\sigma}\exp(-O_\sigma(\sqrt{\log n})).
+\]
+Therefore a purported power gain **strictly larger than**
+\(3\sigma\) cannot follow just from an \(O(n^{-\sigma})\)
+density cap on all raw APs longer than \(n^\alpha\).
+This does not contradict a smaller gain, let alone \(Ln^5\).
+
+## 4. What this leaves open
+
+This is not a low-raw-energy construction. In each block,
+\(E_2^{\rm raw}(B)\gg m^4/N=m^{3-o(1)}\), by the true
+additive Cauchy–Schwarz bound. In the power-thinned case the
+same complementary lower is \(\gg n^{3-\sigma-o(1)}\).
+The results therefore separate **long raw row absence** from
+a near-minimal raw additive energy assumption such as true
+Sidonicity. The latter still needs its own upper bound or a
+different obstruction.
+
+Two apparent external transfers do not answer that case.
+[Wooley's subconvex set hypothesis, Definition 1.1(a)](https://arxiv.org/html/2508.13384#S1)
+requires raw \(L^p\) mass \(\ll M^{-1+\epsilon}n^p\) for \(p<2\),
+which he notes already forces a near-dense raw alphabet.
+More specifically if \(E_2^{\rm raw}\ll Ln^2\), interpolation
+between \(L^p,L^2,L^4\) gives raw \(L^p\) mass at least
+\(L^{-1}n^{p/2}\), not the required upper at \(M\asymp n^2\).
+[Croot–Mao–Pohoata–Sheffer–Yip, §1.3](https://arxiv.org/html/2606.17487v1#S1.SS3)
+study the numerical size of subsets of cubes with **already
+bounded** three-score multiplicity; this hypothesis is about
+the image, not a Sidon or 3AP-free raw alphabet. Likewise the
+higher energies of [Shkredov, §2](https://arxiv.org/html/2103.14670#S2)
+are powers of single differences, not the four-fold score-sum
+convolution here. None of these theorems implies that the
+physical Sidon middle branch is small.
