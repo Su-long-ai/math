@@ -6188,3 +6188,154 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   console.log('proper-critical-five-anchor-bare-prefix PASS',JSON.stringify(result));
 }
+
+
+{
+  // Two genuine distinct evaluations of actual row polynomials, plus F_{p²}.
+  const n=25,p=11,A=Array.from({length:n},(_,i)=>i+1),F=A.map(x=>x**3),
+    mod=x=>((x%p)+p)%p, inv=x=>{for(let i=1;i<p;++i)if(mod(i*x)===1)return i;throw Error('not a unit');};
+  const fac=[1,1,2,6,24],rowByC=new Map(),rows=[];
+  const rawPoly=(v)=>{
+    let g=[1];
+    for(const x of v){
+      const h=Array(g.length+1).fill(0);
+      for(let i=0;i<g.length;++i){h[i]-=g[i]*A[x];h[i+1]+=g[i];}
+      g=h;
+    }
+    return g;
+  };
+  for(let a=0;a<n;++a)for(let b=a;b<n;++b)for(let c=b;c<n;++c)for(let d=c;d<n;++d){
+    const v=[a,b,c,d],M=new Map();for(const x of v)M.set(x,(M.get(x)||0)+1);
+    let w=24;for(const k of M.values())w/=fac[k];
+    const mask=v.reduce((r,x)=>r|(1<<x),0),g=rawPoly(v),evals=Array.from({length:p},(_,t)=>v.reduce((z,x)=>mod(z*(t-A[x])),1));
+    const C=v.reduce((r,x)=>r+F[x],0),o={v,mask,g,evals,w,C};
+    (rowByC.get(C)||rowByC.set(C,[]).get(C)).push(o);rows.push(o);
+  }
+  const ir=[];
+  for(let g0=0;g0<p;++g0)for(let g1=0;g1<p;++g1)
+    if(Array.from({length:p},(_,t)=>mod(t*t+g1*t+g0)).every(x=>x!==0))ir.push([g0,g1]);
+  assert.equal(ir.length,p*(p-1)/2);
+  const qmul=([a,b],[c,d],[g0,g1])=>[mod(a*c-g0*b*d),mod(a*d+b*c-g1*b*d)];
+  const value=(v,g)=>v.reduce((a,x)=>qmul(a,[mod(-A[x]),1],g),[1,0]);
+  for(const r of rows)r.quad=ir.map(g=>{const [a,b]=value(r.v,g);assert.ok(a||b);return a+p*b;});
+  const evaluate=(c,t)=>c.reduceRight((a,b)=>mod(a*t+b),0);
+  const qdiv=(c,[g0,g1])=>{
+    const [d,a]=[c[3],mod(c[2]-c[3]*g1)];
+    return mod(c[0]-a*g0)===0&&mod(c[1]-d*g0-a*g1)===0;
+  };
+  const splitIndex=(r,s)=>r*p+s, pairCounts=new Float64Array(p*p), quadCounts=new Float64Array(ir.length),
+    fullPairs=new Float64Array(p*p),properPairs=new Float64Array(p*p);
+  const proper=(r,s)=>{
+    if(r.w!==24||s.w!==24||(r.mask&s.mask))return false;
+    const sums=new Int32Array(255),v=[...r.v.map(x=>F[x]),...s.v.map(x=>-F[x])];
+    for(let i=1;i<255;++i){const b=i&-i;sums[i]=sums[i^b]+v[31-Math.clz32(b)];if(!sums[i])return false;}
+    return true;
+  };
+  const kLedger=[0,0,0,0,0];let T=0,ident=0,nonDiagonalIdent=0,properIdent=0,properSplit=0,properIrred=0,
+    splitWords=0,doubleButNotTriple=0,properExactDeltaZero=0,properModDeltaZero=0,gotIdent=null,gotIrred=null,gotRepeated=null;
+  const chi=x=>x===0?0:Array.from({length:p},(_,r)=>mod(r*r)).includes(x)?1:-1;
+  const discriminant=([d,c,b,a])=>mod(b*b*c*c-4*a*c*c*c-4*b*b*b*d-27*a*a*d*d+18*a*b*c*d);
+  for(const E of rowByC.values()){
+    const Cw=E.reduce((k,x)=>k+x.w,0);T+=Cw*Cw;
+    for(const x of E)for(const y of E){
+      const w=x.w*y.w, raw=x.g.slice(0,4).map((a,i)=>a-y.g[i]),d=raw.map(mod);
+      const z=d.every(a=>a===0),al=x.v.map(i=>A[i]).sort((a,b)=>mod(a)-mod(b)||a-b),
+        bl=y.v.map(i=>A[i]).sort((a,b)=>mod(a)-mod(b)||a-b),
+        rawMatch=al.every((a,i)=>mod(a)===mod(bl[i]));
+      assert.equal(z,rawMatch);
+      if(z){
+        ident+=w;
+        const gs=al.map((a,i)=>a**3-bl[i]**3),k=gs.filter(a=>a!==0).length;
+        assert.equal(gs.reduce((a,b)=>a+b,0),0);assert.ok(k!==1);kLedger[k]+=w;
+        if(x!==y)nonDiagonalIdent+=w;
+        if(proper(x,y)){properIdent+=w;assert.equal(k,4);if(!gotIdent)gotIdent=[al,bl,x.C];}
+      }
+      const roots=Array.from({length:p},(_,t)=>t).filter(t=>x.evals[t]&&y.evals[t]&&evaluate(d,t)===0);
+      const factors=ir.flatMap((g,i)=>qdiv(d,g)?[i]:[]);
+      if(!z){assert.ok(roots.length<=3&&factors.length<=1);}
+      for(let t=0;t<p;++t)if(x.evals[t]&&y.evals[t])
+        for(let s=0;s<p;++s)if(s!==t&&x.evals[s]&&y.evals[s])fullPairs[splitIndex(t,s)]+=w;
+      for(const t of roots)for(const s of roots)if(t!==s)pairCounts[splitIndex(t,s)]+=w;
+      for(const g of factors)quadCounts[g]+=w;
+      if(z||!proper(x,y))continue;
+      if(!raw[3]&&roots.length>=2)properExactDeltaZero+=w;
+      if(raw[3]&&!d[3]&&roots.length>=2)properModDeltaZero+=w;
+      if(d[3]&&roots.length>=2){
+        splitWords+=w;
+        const [t,s]=roots,r3=mod(-d[2]*inv(d[3])-t-s);
+        assert.equal(evaluate(d,r3),0);
+        assert.deepEqual(factors,[]);
+        properSplit+=w;
+        if(r3===t||r3===s){assert.equal(discriminant(d),0);doubleButNotTriple+=w;if(!gotRepeated)gotRepeated=[x.v.map(i=>A[i]),y.v.map(i=>A[i]),t,s,r3];}
+        else assert.equal(chi(discriminant(d)),1);
+      }
+      if(d[3]&&factors.length===1){
+        const discr=discriminant(d);
+        assert.equal(chi(discr),-1);assert.ok(roots.length<=1);
+        properIrred+=w;
+        if(!gotIrred)gotIrred=[x.v.map(i=>A[i]),y.v.map(i=>A[i]),ir[factors[0]],discr];
+      }
+    }
+  }
+  assert.ok(nonDiagonalIdent>0&&properIdent>0&&properSplit>0&&properIrred>0);
+  const groups=(key,allow=()=>true)=>{
+    let sum=0,base=0;
+    for(const E of rowByC.values()){
+      const B=new Map();let a=0;
+      for(const x of E)if(allow(x)){const k=key(x);B.set(k,(B.get(k)||0)+x.w);a+=x.w;}
+      base+=a*a;for(const b of B.values())sum+=b*b;
+    }
+    return [sum,base];
+  };
+  const logp=new Map();let pp=1;
+  for(let i=0;i<p-1;++i){logp.set(pp,i);pp=mod(pp*2);}
+  assert.equal(logp.size,p-1);
+  const ortho=(r,s,log,m,both=false)=>{
+    // Full finite multiplicative Fourier projector computed directly in the true C rows.
+    let all=0,principal=0,maxUnexpectedImag=0;
+    for(const E of rowByC.values()){
+      const B=E.filter(x=>!both||(x.evals[r]&&x.evals[s]));
+      if(!B.length)continue;
+      for(let a=0;a<m;++a)for(let b=0;b<(both?m:1);++b){
+        let x=0,y=0;
+        for(const z of B){
+          const ph=2*Math.PI*(both?(a*log.get(z.evals[r])+b*log.get(z.evals[s])):a*log.get(z.quad[r]))/m;
+          x+=z.w*Math.cos(ph);y+=z.w*Math.sin(ph);
+        }
+        const v=x*x+y*y;all+=v;if(!a&&!b){principal+=v;maxUnexpectedImag=Math.max(maxUnexpectedImag,Math.abs(y));}
+      }
+    }
+    assert.ok(maxUnexpectedImag===0);
+    return [all,principal];
+  };
+  const signedChecks=[];
+  for(const [t,s] of [[0,1],[2,7],[4,9]]){
+    const id=splitIndex(t,s),fold=groups(x=>x.evals[t]*p+x.evals[s],x=>x.evals[t]&&x.evals[s]);
+    assert.deepEqual(fold,[pairCounts[id],fullPairs[id]]);
+    const [all,base]=ortho(t,s,logp,p-1,true);
+    assert.ok(Math.abs(all-pairCounts[id]*(p-1)**2)<.002);
+    assert.equal(base,fullPairs[id]);assert.ok(all+.002>=base);
+    signedChecks.push([t,s,pairCounts[id],base]);
+  }
+  const quadChecks=[];
+  for(const g of [0,Math.floor(ir.length/2),ir.length-1]){
+    const [x,base]=groups(r=>r.quad[g]);
+    assert.equal(x,quadCounts[g]);assert.equal(base,T);
+    const E=ir[g],m=p*p-1;
+    let table=null;
+    for(let a=1;a<=m&&!table;++a){
+      const h=[a%p,Math.floor(a/p)],U=new Map();
+      let v=[1,0];
+      for(let i=0;i<m;++i){U.set(v[0]+p*v[1],i);v=qmul(v,h,E);}
+      if(U.size===m)table=U;
+    }
+    assert.ok(table);
+    const [all,principal]=ortho(g,0,table,m);
+    assert.ok(Math.abs(all-quadCounts[g]*m)<.002);assert.equal(principal,T);assert.ok(all+.002>=principal);
+    quadChecks.push([E,x,principal]);
+  }
+  console.log('native-two-sites-quadratic-extension PASS',JSON.stringify({
+    n,p,T,ident,nonDiagonalIdent,properIdent,kLedger,properSplit,properIrred,splitWords,doubleButNotTriple,
+    properExactDeltaZero,properModDeltaZero,gotIdent,gotIrred,gotRepeated,signedChecks,quadChecks
+  }));
+}
