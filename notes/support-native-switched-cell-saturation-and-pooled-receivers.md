@@ -134,6 +134,27 @@ forecasts the cost is $\ll_D LJn^4$ if $P\le n^2$. This is a fixed
 integer forecast, not an arbitrary prime-dependent list of centres or
 coefficients.
 
+In particular this pays **all singular residue centres** of the actual
+pair-score cubic, not just $r=0$. In the fixed depressed chart
+$f(x)=x^3+\kappa x$ the projective plane cubic
+\[
+ X^3+Y^3+\kappa(X+Y)Z^2-rZ^3=0
+\]
+has no singularities at infinity in characteristic $>3$. In the affine
+chart a singular point has $X^2=Y^2=-\kappa/3$, and hence either
+$Y=-X,r=0$, or $Y=X,27r^2+16\kappa^3=0$. Thus
+$G(r)=r(27r^2+16\kappa^3)$ suffices, after clearing fixed denominators and
+omitting finitely many bad characteristics for a general fixed cubic.
+The fixed affine changes of the raw coordinate and of the score centre
+do not change which actual words are being counted. A nonsingular cell
+also cannot be parametrized by a bounded-degree nonconstant polynomial
+raw template mod $p$ on more than three times its degree distinct
+parameter values: the defining equation would then be a polynomial
+identity, giving a nonconstant rational map from the projective line
+to a smooth genus-one curve. Lüroth rules this out even for inseparable
+maps. This last observation is an obstruction to that *construction*,
+not a bound for arbitrary sparse physical lifts in a smooth cell.
+
 ## 3. Arbitrary pre-prime tables on three actual heads
 
 The $Ln^4$ bank bound extends from one global forecast to independent
