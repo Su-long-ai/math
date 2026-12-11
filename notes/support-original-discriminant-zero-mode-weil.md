@@ -106,3 +106,27 @@ For the cubic trace, zero-area triples with distinct vertices lie on a nonvertic
 Thus \(\|\widetilde K_j\|\gg p^{3/2}\) also in every nonzero mode, merely by Frobenius over dimension \(p^2\); adding the \(O(p)\) diagonal preserves that lower scale. This does not show \(p^2\) sharp. Just imposing area zero in a higher trace does not suffice by a trivial absolute estimate. A usable next upper would need substantive signed cancellation on the area-zero polygons, or a different spectral mechanism that is effective on the full fixed-score graph. The [area regression](../experiments/support-original-discriminant-nonzero-mode-twist.mjs) checks covariance entrywise, the trace laws, and reports explicitly nonrigorous finite power-iteration lower estimates.
 
 A natural lower scale also survives restricting the **whole** sign matrix to actually split, distinct-root modular quartets, without assigning arbitrary coefficient labels. Among the \(\binom p4\) split quartics, some modular cubic-score bin has \(\gg p^3\) distinct coefficient labels. For each one of these rows and any \(a',b'\), the singularity condition on \(d'\) has at most two solutions if \(a'\ne a\), because its leading quadratic coefficient is \(-27(a-a')^2\). If \(a'=a,b'\ne b\), it instead has at most one solution, from the nonzero linear coefficient \(-4(b-b')^3\). If \(a'=a,b'=b\), allow every \(d'\). Thus each row has \(O(p^2)\) singular entries in the entire graph, also in that split restriction. Its sign matrix has Frobenius norm \(\gg p^3\) and operator norm \(\gg p^{3/2}\). This is a genuine split-label modular lower, not a \(p^2\) counterexample, not a lower for each Fourier mode after splitting restriction, and not a construction of a polynomial-size integer quartet fibre.
+
+## 6. The genuine sixth-trace phase and its degenerate face
+
+For \(j\ne0\), the nonzero blocks are unitarily equivalent when \(j\) is multiplied by a fourth power: scale the depressed raw variable, hence the four quartic coefficients by the four matching powers, then shift \(b\) by a constant to absorb the induced change in \(\kappa\). The sign of a cubic discriminant is unchanged by this scaling. The coefficient of \(d\) scales by the fourth power. Thus a bound
+\(\sum_{j\ne0}\operatorname{tr}(\widetilde K_j^6)\ll p^{13-\eta}\)
+with a fixed \(\eta>0\) would suffice for a (possibly small) power saving on **every** nonzero mode, since each nonzero fourth-power class has at least \((p-1)/4\) members. Removing the \(O(p)\) same-\((a,s)\) diagonal is harmless for that objective.
+
+On the area-zero cyclic words of length six, set \(A_i=a_i-a_{i+1}\), \(S_i=a_i+a_{i+1}\), \(Q_i=a_i^2+a_i a_{i+1}+a_{i+1}^2+\kappa\), \(r_i=(s_i-s_{i+1})/A_i\), \(v_i=s_i-a_i r_i\), \(W_i=jv_i-r_i^2\), with indices cyclic. All \(A_i\ne0\) when a non-diagonal factor is nonzero. Closure gives \(\sum A_i r_i=0\); area zero is precisely \(\sum A_i S_i r_i=0\), by substituting \(s_i=s_1-\sum_{k<i}A_k r_k\) into \(\sum A_i v_i\). These are two independent linear constraints on \(r\) except when the \(a_i\)'s alternate between two values. That exceptional case alone costs \(O(p^{11})\) per \(j\) by the six pointwise \(O(\sqrt p)\) entry bounds and the \(O(p^2)\) choices of alternating \(a\)'s.
+
+Representing each Fourier entry by its exact single Kloosterman parameter \(t_i\ne0\), including \(W_i=0\), the complete cyclic phase is
+\[
+ \sum_i A_i\left(
+    t_i-\frac{W_i^3}{j^4t_i}
+        -\frac{2r_i^3}{j^2}
+        -\frac{3S_i r_i^2}{2j}
+        -\frac{Q_i r_i}{3}\right).
+\]
+Here the uncompleted phase was \(\sum A_i[u_{0,i}-r_i Q_i/3+t_i-W_i^3/(j^4t_i)]\), with \(u_{0,i}=3r_i v_i/j-2r_i^3/j^2\); telescope \(\sum A_i r_i s_i=\sum A_i^2 r_i^2/2\) for the displayed form. All dependence on common vertical shift \(s_1\) is in the \(W_i\), each of which shifts by \(j s_1\). When their six intercepts are distinct, a one-parameter complete Kloosterman correlation has square-root cancellation by the private tame-unipotent singularities and the connected \(SL_2\) group, as in the related [thin-frame Gram argument](support-original-thin-raw-sum-s3.md). One such saving does not reach the proposed sixth-trace bound, and correlated repetitions must still be charged.
+
+There is an exact obstruction to the simplest multivariate Newton-nondegeneracy argument. Assign \(r\) weight one, each \(t_i\) weight three, and \(s_1\) less than weight two. The highest face of the cyclic phase (in one common denominator model) is
+\[
+          \sum_i A_i\, (t_i-r_i^3/j^2)^2/t_i .
+\]
+In particular \(t_i=r_i^3/j^2\) is a whole critical locus, not an isolated artifact; for generic \(a_i\) there are \(r\) with no zero coordinates on the four-dimensional constrained plane. Even if \(s_1\) has weight two, at \(s_1=0,t_i=r_i^3/j^2\) the \(s_1\) derivative is a multiple of \(\sum A_i r_i=0\), so the corresponding boundary remains critical. The simultaneous affine covariance may be used to normalize a slope, but this alone is only a symmetry, not extra cancellation. Any determinant/Deligne argument must resolve this face (and the related partial faces) or use cancellation across the actual \(a_i\)'s. No full nonzero-mode norm bound is claimed here.
