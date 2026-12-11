@@ -1,0 +1,19 @@
+name: Actual native rectangles at common angular edge sectors
+on:
+  push:
+    branches:
+      - research/support-fresh-pricing
+    paths:
+      - .github/workflows/support-native-actual-edge-sectors.yml
+      - experiments/support_actual_native_rectangles_edge_sectors.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-old-p-and-true-angle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: True common sectors, two directions, and genuine complex gauge
+        run: node experiments/support_actual_native_rectangles_edge_sectors.js
