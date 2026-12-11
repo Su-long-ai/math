@@ -289,7 +289,7 @@ function anchorAudit(A,f,a,b){
   let degenerateQuartets=0,centeredQuartets=0;const exceptional=new Set();
   for(const x of A)for(const y of A)for(const z of A)for(const w of A){
     const [X,Y,Z,W]=[x,y,z,w].map(dep), U=X+Y+Z+W,V=cube(X)+cube(Y)+cube(Z)+cube(W);
-    assert.equal(cube(U-X)-(V-cube(X)),3*(Y+Z)*(Y+W)*(Z+W));
+    assert(cube(U-X)-(V-cube(X))===3*(Y+Z)*(Y+W)*(Z+W));
     if((Y+Z)*(Y+W)*(Z+W)===0)degenerateQuartets++;
     if(U===0&&V===0){
       centeredQuartets++;
