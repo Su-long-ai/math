@@ -242,7 +242,68 @@ function fixture(f, shore, p){
       realNativeAlias:pAlias,realNativeExactAlias:pAliasExact,markedTwoSlotLagZero:hExact,
       asymptoticClaim:false};
 }
-console.log(JSON.stringify([
+function anchorAudit(A,f,a,b){
+  const cube=y=>y*y*y, dep=x=>3*a*x+b;
+  const T3=new Map(),T4=new Map(),Anchor=new Map(A.map(x=>[x,new Map()]));
+  const put=(m,s,u)=>{if(!m.has(s))m.set(s,new Map());add(m.get(s),u);};
+  for(const x of A)for(const y of A)for(const z of A){
+    const u=x+y+z,s=f(x)+f(y)+f(z);
+    put(T3,s,u);
+    for(const w of A){put(T4,s+f(w),u+w);put(Anchor.get(w),s+f(w),u+w);}
+  }
+  const dcounts=new Map();
+  for(const x of A)for(const y of A)if(f(x)!==f(y))add(dcounts,f(x)-f(y));
+  const D=Math.max(9,...dcounts.values()), Hprof=new Map(),hFor=new Map();
+  for(const rs of T4.values())for(const [u,l] of rs)for(const [v,r] of rs)add(Hprof,u-v,l*r);
+  for(const x of A){
+    const m=new Map();hFor.set(x,m);
+    for(const [s,rs] of Anchor.get(x))for(const [u,l] of rs)for(const [v,r] of T4.get(s))add(m,u-v,l*r);
+  }
+  const exact=sum([...hFor.values()].flatMap(rs=>[...rs.values()].map(sq)));
+  const N=16*Math.max(...A.map(Math.abs))+1;
+  const fhat=(m,t)=>[...m].reduce((z,[u,l])=>plus(z,mul(e(t*u,N),l)),[0,0]);
+  let reconstructed=0,dualRight=0,seenNontriv=0;
+  for(let t=0;t<N;++t){
+    const c=fhat(Hprof,t);
+    assert(c[0]>=-1e-6&&Math.abs(c[1])<1e-6);
+    const maps3=new Map([...T3].map(([s,m])=>[s,fhat(m,t)])),
+          maps4=new Map([...T4].map(([s,m])=>[s,fhat(m,t)]));
+    let part=0;
+    for(const x of A){
+      let rec=[0,0];
+      for(const [s,z] of maps3){
+        const same=maps4.get(s+f(x));
+        if(same)rec=plus(rec,times(z,conj(same)));
+      }
+      rec=times(rec,e(t*x,N));
+      near(rec,fhat(hFor.get(x),t));
+      if(t&&abs(rec)>1e-5)seenNontriv++;
+      part+=sq(abs(rec));
+    }
+    const rhs=(D**0.25)*Math.sqrt(A.length)*Math.max(0,c[0])**1.75;
+    assert(part<=rhs+1e-4);
+    reconstructed+=part/N;dualRight+=rhs/N;
+  }
+  near([reconstructed,0],[exact,0]);assert(seenNontriv>0);
+  // Check the depressed triple product and the isolated centered score.
+  let degenerateQuartets=0,centeredQuartets=0;const exceptional=new Set();
+  for(const x of A)for(const y of A)for(const z of A)for(const w of A){
+    const [X,Y,Z,W]=[x,y,z,w].map(dep), U=X+Y+Z+W,V=cube(X)+cube(Y)+cube(Z)+cube(W);
+    assert.equal(cube(U-X)-(V-cube(X)),3*(Y+Z)*(Y+W)*(Z+W));
+    if((Y+Z)*(Y+W)*(Z+W)===0)degenerateQuartets++;
+    if(U===0&&V===0){
+      centeredQuartets++;
+      exceptional.add([x,y,z,w].map(f).reduce((k,l)=>k+l,0));
+    }
+  }
+  assert(centeredQuartets>0&&exceptional.size===1);
+  return {n:A.length,exactAnchoredSquare:exact,reconstructed,dualRight,seenNontriv,
+      degenerateQuartets,centeredQuartets,uniqueCenteredScore:[...exceptional][0]};
+}
+console.log(JSON.stringify({fixtures:[
  fixture(x=>x**3,[[1,12,2,-2],[9,10,3,-3],[-9,-10,4,-4],[-1,-12,5,-5]],17),
  fixture(x=>x**3-91*x,[[1,5,6,-6],[2,3,7,-7],[-2,-3,8,-8],[-1,-5,9,-9]],19)
-],null,2));
+],anchorAudits:[
+ anchorAudit([-5,-4,-2,-1,1,2,4,5],x=>x**3,1,0),
+ anchorAudit([-3,-2,-1,0,1,2,3,4],x=>2*x**3-3*x*x+x+5,2,-3)
+]},null,2));
