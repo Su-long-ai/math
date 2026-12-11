@@ -530,3 +530,29 @@ A fixed raw origin shift and the corresponding fixed depressed
 cubic put the actual finite test in the positive raw interval.
 This is a genuine two-vertex mixed path, not a full-native
 rectangle or a dense counterexample to the conditional upper.
+
+
+## Finite original checks
+
+[GitHub Actions 48861246512](https://github.com/Su-long-ai/math/actions/runs/48861246512/job/150252425936)
+checks 155,076 actual cubic vertex factorizations (pure and
+two nonpure cubics): all 27,720 zero products are nonproper,
+and none is proper. It also replays the actual sixteen
+$p=107$ roots at four conserving translates on an enlarged
+unweighted high-angle input. On 45 real vertices in the
+same exact gap stock, positive and reverse velocities with
+different base shifts give five persistent cases and 69
+transient hits; all 34 continued opposite shifts of just the
+upper pair are only swaps.
+
+The growing critical-height construction has a separate
+[actual Actions replay](https://github.com/Su-long-ai/math/actions/runs/48861700421/job/150254044154):
+674 original roots with 325 low and 333 high population
+roots, raw height $666000$, old prime $10007$, fresh prime
+$10009$. It checks four distinct literal same-$q$ readings
+through four actual conserving translations, 64 added
+unweighted roots, exact old \(p\) gaps, and one common
+nonzero high angle. The actual original input is uniquely
+scored mod $p$; the enlarged input is not asserted to be.
+This finite replay checks the arithmetic, not the asymptotic
+growth exponents or a dominant-band phase assumption.
