@@ -43,6 +43,43 @@ const fx=findFiveAnchors();
 assert.ok(fx,"genuine distinct completions for all three faces and raw prime");
 console.log(JSON.stringify({fiveAnchorAmbiguity:fx}));
 function words(A,k,fn){const walk=u=>{if(u.length===k){fn(u);return;}for(const x of A)walk([...u,x]);};walk([]);}
+
+function findMaskedFiveAnchors(){
+  const A=Array.from({length:99},(_,i)=>i+1).filter(x=>![1,9,10,12].includes(x));
+  const targets=new Map();
+  for(const a of A)for(const u of A)if(a!==u){
+    const t=f(a)+f(u)+1729;
+    if(!targets.has(t))targets.set(t,[]);targets.get(t).push([a,u]);
+  }
+  for(let I=0;I<A.length;I++)for(let J=I+1;J<A.length;J++)
+  for(let K=J+1;K<A.length;K++)for(let L=K+1;L<A.length;L++){
+    const ns=[A[I],A[J],A[K],A[L]], want=ns.reduce((s,x)=>s+f(x),0);
+    if(!targets.has(want))continue;
+    for(const [a,u] of targets.get(want)){
+      if(ns.includes(a)||ns.includes(u))continue;
+      if((a+u+1+12-ns.reduce((s,x)=>s+x,0))%3!==0)continue;
+      for(const [b,c,d,e] of perms(ns)){
+        const x=[a,d,c,u,b,1,12,e],y=[a,d,c,u,b,9,10,e];
+        const fx=[0,1,2].map(i=>face(x,i)),fy=[0,1,2].map(i=>face(y,i));
+        if(fx[1]%13!==0||fx[2]%7!==0||[...fx,...fy].includes(0))continue;
+        if(allRaw(x)===0||allRaw(y)===0||!proper(x)||!proper(y))continue;
+        const genuineRaw=[...new Set(x.concat(y))];
+        for(const p of [17,23,29,41,47,53,59,71,83,89,101]){
+          if(fx[0]%p!==0||fy[0]%p!==0)continue;
+          if(new Set(genuineRaw.map(v=>f(v)%p)).size!==genuineRaw.length)continue;
+          assert.equal(allScore(x),0);assert.equal(allScore(y),0);
+          assert.deepEqual(fy.map((v,i)=>v%[p,13,7][i]),[0,0,0].map((v,i)=>Object.is(fy[i]%[p,13,7][i],-0)?-0:0));
+          assert.equal(allRaw(y)%3===0,true);
+          return {superlinear:p,globalPInjective:true,pairSmallPrimes:[13,7],rawPrime:3,trueFiveAnchors:[a,d,c,b,e],x,y,fx,fy,allRaw:[allRaw(x),allRaw(y)]};
+        }
+      }
+    }
+  }
+  return null;
+}
+const maskedFx=findMaskedFiveAnchors();
+assert.ok(maskedFx,"genuine ambiguity surviving superlinear global score-mod-p injection");
+console.log(JSON.stringify({maskedFiveAnchorAmbiguity:maskedFx}));
 function exactReceivers(A){
   const bucket=new Map(), chord=new Map(), sums=new Map();
   words(A,2,([x,y])=>{
