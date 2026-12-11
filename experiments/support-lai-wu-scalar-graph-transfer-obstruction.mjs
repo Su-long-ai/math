@@ -53,7 +53,7 @@ test(180);
 function signed(m){
  const abs=x=>x<0n?-x:x;
  let l=100*m;while(l%3!==2||!prime(l))l++;assert(l<=110*m);
- const L=BigInt(l),Q=3n*L*L,target=7n*L**9n,xi=mod(target,Q),K=Math.ceil(1.5*m);
+ const L=BigInt(l),Q=3n*L*L,target=7n*L**9n,xi=md(target,Q),K=Math.ceil(1.5*m);
  const fill=(a,b)=>Array.from({length:b-a+1},(_,i)=>{
    const j=BigInt(a+i), signed=[3n*j**3n-L**3n,2n*L**3n-3n*j**3n,-3n*L*j*j,3n*L*L*j],
       raw=signed.map(abs), scores=signed.map(cube),
@@ -66,8 +66,8 @@ function signed(m){
  });
  const src=fill(12*m,13*m),dst=fill(10*m,11*m),V=[...src,...dst],raw=V.flatMap(v=>v.raw),seen=new Map();
  assert.equal(new Set(raw).size,raw.length);
- for(const r of raw){const k=mod(r,Q);seen.set(k,(seen.get(k)||0)+1);}
- assert(V.every(v=>v.raw.slice(0,3).every(r=>seen.get(mod(r,Q))===1)));
+ for(const r of raw){const k=md(r,Q);seen.set(k,(seen.get(k)||0)+1);}
+ assert(V.every(v=>v.raw.slice(0,3).every(r=>seen.get(md(r,Q))===1)));
  const inc=dst.map(()=>new Set()),out=src.map(()=>new Set());let E=0;
  for(let i=0;i<src.length;i++)for(let j=0;j<dst.length;j++){
    const a=src[i],b=dst[j],h=a.j-b.j;
