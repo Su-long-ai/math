@@ -7816,7 +7816,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
         assert.equal(sq(a-b)-sq(x-y),2*D);
       }else{
         const R=9*D*D+3*h**4+12*kap*h*h-12*h*c;
-        assert.equal((6*h*x-3*(D-h*h))*(6*h*y-3*(D-h*h)),R);
+        assert.equal(0+(6*h*x-3*(D-h*h))*(6*h*y-3*(D-h*h)),R);
         ++factored;
         if(R===0){
           if(new Set(roots).size===4)++validZero;else ++invalidZero;
@@ -7886,9 +7886,10 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   for(const R of stock){
     const {h,D}=moment(R), seen=[];
     for(const vel of [-2,-1,1,2])for(const shift of spread){
-      const U=moment(mv(R,3+vel*shift)).c, V=moment(mv(target,7+shift)).c;
-      const P0=moment(mv(R,3)).c, Q0=moment(mv(target,7)).c;
-      assert.equal(U-P0,3*vel*shift*(D+6*h)+3*vel*vel*shift*shift*h);
+      const baseShift=vel===1?7:3;
+      const U=moment(mv(R,baseShift+vel*shift)).c, V=moment(mv(target,7+shift)).c;
+      const P0=moment(mv(R,baseShift)).c;
+      assert.equal(U-P0,3*vel*shift*(D+2*baseShift*h)+3*vel*vel*shift*shift*h);
       if(U===V)seen.push([vel,shift]);
     }
     for(const vel of [-2,-1,1,2]){
@@ -7896,7 +7897,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       if(H.length>2){
         ++persistent;assert.equal(H.length,spread.length);
         assert.equal(vel*vel*h,moment(target).h);
-        assert.equal(vel*(D+6*h),moment(target).D+14*moment(target).h);
+        assert.equal(vel*(D+2*(vel===1?7:3)*h),moment(target).D+14*moment(target).h);
       }else transientHits+=H.length;
       matched+=H.length;
     }
