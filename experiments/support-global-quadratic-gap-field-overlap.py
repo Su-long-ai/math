@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import combinations, product
-from math import gcd, isclose, isqrt
+from math import gcd, isqrt
 
 
 @lru_cache(None)
@@ -174,6 +174,27 @@ def genuine_cross_fields():
                 classProduct=E,chosenRawGaps=[(r,s),(rp,sp)],counts=check)
 
 
+def genuine_coprime_fields():
+    stock=[]
+    for t,v in ((7,6),(8,12)):
+        B=t*t+12
+        P,Q=B*B*v**3//3,B*t*v*v//3
+        r,s=2,2*B*v*v
+        assert Q>s>0 and (P-r)%2==0 and (Q-s)%2==0
+        row=((P+r)//2,(P-r)//2,(Q+s)//2,(Q-s)//2)
+        a,x,b,y=row
+        c=a**3-x**3-b**3+y**3
+        assert c==2
+        stock.append((row,(c,r,s,*field_data(r,s,c))))
+    rows,entries=zip(*stock)
+    D,Dp=[entry[3] for entry in entries]
+    assert len({x for row in rows for x in row})==8
+    assert (D,Dp)==(61,19) and gcd(D,Dp)==1
+    assert count_ledgers(entries)["dissimilarLargeCommonKernel"]==0
+    return dict(level=2,physicalRows=rows,fieldPair=[D,Dp],common=gcd(D,Dp),
+                classProduct=xor(D,Dp),sameFirstRawGap=entries[0][1])
+
+
 if __name__=="__main__":
     for kap in (0,-7,2):
         A=[-9,-7,-6,-4,-3,-2,-1,0,1,2,3,4,6,7,9]
@@ -182,3 +203,4 @@ if __name__=="__main__":
             assert receipt["zeroScoreNonzeroGap"]>0
         print("original-ledger",kap,receipt,count_ledgers(rows))
     print("true-distinct-fields",genuine_cross_fields())
+    print("true-coprime-fields",genuine_coprime_fields())
