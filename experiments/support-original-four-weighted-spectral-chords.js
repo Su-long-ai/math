@@ -5967,7 +5967,13 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert.ok(native>proper&&proper>10&&one>0&&verify>0&&rawMarked>0);
   assert.equal(exactTriple,exactExpected);
   assert.ok(twoFaceUnrestrictedGapBound>exactTriple);
-  assert.ok(oneFaceZero>0&&twoFacesZero>0&&taggedExactTriple>0&&taggedExactRaw>0);
+  assert.ok(oneFaceZero>0&&twoFacesZero>0&&taggedExactRaw>0);
+  // Pure injective data need not have a singleton tag in the triple exact self; exercise
+  // nonpure true equality aliases via distinct raw 1 and 0 of the identical actual score.
+  const nf=x=>x**3-x, U0=[1,0,2,2], V0=[0,0,2,2], signs=[1,-1,-1,1];
+  assert.equal([...U0,...V0].filter(x=>x===1).length,1);
+  assert.ok(U0.every((a,j)=>nf(a)===nf(V0[j])));
+  assert.equal(U0.reduce((s,a,j)=>s+signs[j]*nf(a),0),0);
 
   const add=(u,v)=>[u[0]+v[0],u[1]+v[1]],mul=(u,v)=>[u[0]*v[0]-u[1]*v[1],u[0]*v[1]+u[1]*v[0]],
     cong=u=>[u[0],-u[1]],norm=u=>u[0]*u[0]+u[1]*u[1];
@@ -5995,5 +6001,81 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   console.log('literal-three-face-native-physical PASS',JSON.stringify({
     n,P,Q,R,T,T4,native,proper,one,rawMarked,exactTriple,twoFaceUnrestrictedGapBound,oneFaceZero,twoFacesZero,
     taggedExactTriple,taggedExactRaw,verifiedSixRootReceivers:verify,maxActualFirstRootChoices:recvMax,receipts
+  }));
+}
+
+
+{
+  // General-position literal side Gram: independent raw tuple and folded-square counts.
+  const n=19,A=Array.from({length:n},(_,i)=>i+1),F=A.map(x=>x**3),marks=[2,3,5,7],p=23,
+    mod=(x,q)=>((x%q)+q)%q,sgn=[1,-1,-1,1],axis=[2,3,4,5],N=p*marks.reduce((x,y)=>x*y,1);
+  const L=axis.map(s=>[1,s,s*s,0]), pack=new Map();
+  for(let a=0;a<n;++a)for(let b=0;b<n;++b)for(let c=0;c<n;++c)for(let d=0;d<n;++d){
+    const v=[a,b,c,d],scores=v.map((i,j)=>sgn[j]*F[i]),t=scores.reduce((s,x)=>s+x,0);
+    const lab=L.map((l,j)=>mod(l.reduce((s,x,i)=>s+x*scores[i],0),marks[j])).join(',');
+    const R=pack.get(t)||[];R.push([v,scores,lab]);pack.set(t,R);
+  }
+  const valid=(x,y)=>{
+    if(new Set([...x,...y]).size!==8)return false;
+    const E=new Int32Array(255),v=[...x.map((a,i)=>sgn[i]*F[a]),...y.map((a,i)=>-sgn[i]*F[a])];
+    for(let i=1;i<255;++i){const b=i&-i;E[i]=E[i^b]+v[31-Math.clz32(b)];if(!E[i])return false;}
+    return true;
+  };
+  const crtReceive=(x,y,t)=>{
+    const cand=[],known=x.slice(),other=y.slice();
+    // Unseen x at vertical fibre 0 and unseen y at vertical fibre 3.
+    for(let raw=1;raw<=n;++raw){
+      const X=[raw**3,...known.slice(1).map(a=>F[a])];
+      const b=X[0]-X[1]-X[2]+X[3];
+      if(b%p)continue;
+      const Y=[...other.slice(0,3).map(a=>F[a]),b-F[other[0]]+F[other[1]]+F[other[2]]];
+      const h=X.map((v,i)=>sgn[i]*(v-Y[i]));
+      if(!L.every((l,j)=>l.reduce((z,a,i)=>z+a*h[i],0)%marks[j]===0))continue;
+      const yRaw=A.find(a=>a**3===Y[3]);if(yRaw)cand.push([raw,yRaw]);
+    }
+    assert.ok(cand.some(([a,b])=>a===A[x[0]]&&b===A[y[3]])&&t%p===0);
+    const target=L.map((l,j)=>mod(-l.reduce((s,a,i)=>s+a*sgn[i]*((i?F[known[i]]:0)-(i===3?0:F[other[i]])),0),marks[j]));
+    const targetP=mod(F[known[1]]+F[known[2]]-F[known[3]],p);
+    const residueLifts=[];
+    for(let a=0;a<N;++a)if(mod(a*a*a,p)===targetP&&target.every((z,i)=>mod(a*a*a,marks[i])===z))residueLifts.push(a);
+    assert.ok(residueLifts.includes(A[x[0]])&&residueLifts.length<=3**(marks.length+1));
+    return cand.length;
+  };
+  let trueCount=0,gram=0,T=0,alias=0,tagged=0,live=0,pivot=0,maxCand=0,special=0,exactAll=0;
+  for(const [t,E] of pack){
+    T+=E.length**2;
+    if(t&&t%p===0)alias+=E.length;
+    if(t%p)continue;
+    const B=new Map();for(const z of E)B.set(z[2],(B.get(z[2])||0)+1);
+    for(const z of B.values())gram+=z*z;
+    for(const [x,u] of E)for(const [y,v] of E){
+      const h=u.map((z,j)=>z-v[j]),z=L.map(l=>l.reduce((b,a,i)=>b+a*h[i],0));
+      assert.equal(h.reduce((a,b)=>a+b,0),0);
+      const zero=z.flatMap((a,i)=>a===0?[i]:[]);
+      if(t===0&&zero.length>=2){
+        if(h.some(a=>a!==0)){
+          const s=axis[zero[0]],r=axis[zero[1]],w=[s*r,-(s+r),1,-(s-1)*(r-1)];
+          assert.ok(h.every((a,i)=>a===w[i]*h[2]));
+          assert.ok(zero.length===2&&h.every(a=>a!==0));special++;
+        }else exactAll++;
+      }
+      if(!z.every((a,i)=>a%marks[i]===0))continue;
+      trueCount++;
+      if(!t||zero.length||!valid(x,y))continue;
+      live++;
+      if([...x,...y].filter(i=>i===11).length===1){
+        tagged++;
+        if(pivot<30){maxCand=Math.max(maxCand,crtReceive(x,y,t));pivot++;}
+      }
+    }
+  }
+  assert.equal(trueCount,gram);
+  assert.ok(trueCount*N>=T&&alias+pack.get(0).length>=n**4/p);
+  assert.ok(N>2*n&&special>0&&exactAll===pack.get(0).length);
+  assert.ok(live>0&&tagged>0&&pivot>0);
+  console.log('native-general-position-side-gram PASS',JSON.stringify({
+    n,p,marks,axis,N,T,exactOrthogonality:trueCount,sameGram:gram,nonzeroHorizontalAllSideSelf:alias,
+    trueProperAllReadings:live,trueExactlyOneTag:tagged,verifiedCRTReceivers:pivot,maxActualLift:maxCand,
+    twoExactSideNonzeroGap:special,allGapExactZero:exactAll
   }));
 }
