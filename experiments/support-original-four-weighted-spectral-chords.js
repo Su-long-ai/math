@@ -6848,3 +6848,75 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     v,trials,base:String(B),score:String(pow**3n),...out
   }));
 }
+
+
+// Fixed-score generic graph receiver: finite exact reconstruction with true raw
+// roots, plus independent factor types in the symmetric b pencil. This is not
+// evidence of an integral site for a generic graph.
+{
+  const rem = (a,b,p) => {
+    const r = a.slice();
+    while (r.length >= b.length) {
+      const shift = r.length-b.length, lead = r.at(-1);
+      for (let i=0;i<b.length;i++) r[i+shift]=mod(r[i+shift]-lead*b[i],p);
+      while (r.length && r.at(-1)===0n) r.pop();
+    }
+    return r;
+  };
+  const evalP = (P,u,p) => P.reduceRight((s,c)=>mod(s*u+c,p),0n);
+  const coefficients = (a,b,z,w,s,k,p) => {
+    const inv3 = [...Array(Number(p)).keys()].map(BigInt).find(x => mod(3n*x,p)===1n);
+    const c = mod(a+2n*z,p);
+    const sp = s-4n*(z**3n+k*z);
+    const l = mod(inv3*a**3n+z*a*a+(z*z+inv3*k)*a-inv3*sp,p);
+    return [mod(w,p),mod(l-b*c,p),mod(b,p),mod(-a,p),1n];
+  };
+  const types = new Set();
+  for (const [p,k,z,s] of [[11n,0n,2n,5n],[13n,2n,-3n,7n],[17n,-3n,4n,0n]]) {
+    const field = [...Array(Number(p)).keys()].map(BigInt);
+    let rawChecks = 0, gated = 0, split = 0, irreduc = 0, transposition = 0;
+    for (const a of field) for (const b of field) for (const c of field) for (const d of field) {
+      const y = [a,b,c,d];
+      if (mod(y.reduce((r,x)=>r+x**3n+k*x,0n),p)!==s) continue;
+      const u = y.map(x=>mod(x-z,p));
+      const a1 = u.reduce((r,x)=>r+x,0n);
+      let b1 = 0n, P = [1n];
+      for(let i=0;i<4;i++) {
+        for(let j=i+1;j<4;j++) b1+=u[i]*u[j];
+        const q = [0n,...P];
+        for(let j=0;j<P.length;j++) q[j]-=u[i]*P[j];
+        P=q;
+      }
+      const w = mod(P[0],p);
+      if(w===0n) { gated++; continue; }
+      assert.deepEqual(coefficients(a1,b1,z,w,s,k,p),P.map(x=>mod(x,p)));
+      rawChecks++;
+    }
+    for (const w of field.slice(1)) for (const a of field) {
+      const c = mod(a+2n*z,p), R = coefficients(a,0n,z,w,s,k,p);
+      if (c===0n || evalP(R,c,p)===0n || mod(a-2n*c,p)===0n) continue;
+      assert.notEqual(R[0],0n);
+      for(const b of field) {
+        const P = coefficients(a,b,z,w,s,k,p);
+        for(const u of field) assert.equal(mod(evalP(P,u,p)-evalP(R,u,p)-b*u*(u-c),p),0n);
+        const roots=field.filter(u=>evalP(P,u,p)===0n);
+        const Pprime=P.slice(1).map((c,i)=>c*BigInt(i+1));
+        if(roots.some(u=>evalP(Pprime,u,p)===0n)) continue;
+        if(roots.length===4) {split++; continue;}
+        if(roots.length===2) { transposition++; continue;}
+        if(roots.length!==0) continue;
+        let factor=false;
+        for(const l of field) for(const m of field) {
+          const Q=[l,m,1n];
+          if(field.some(u=>evalP(Q,u,p)===0n))continue;
+          if(!rem(P,Q,p).length) factor=true;
+        }
+        if(!factor) irreduc++;
+      }
+    }
+    assert.ok(rawChecks>0 && gated>0 && split>0 && irreduc>0 && transposition>0);
+    types.add(String(k));
+    console.log('fixed-score graph monodromy formulas', {p:String(p),k:String(k),rawChecks,gated,split,irreduc,transposition});
+  }
+  assert.equal(types.size,3);
+}
