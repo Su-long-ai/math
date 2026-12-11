@@ -110,10 +110,38 @@ const coeff = (physicalH) => {
   coeffChecks++;
   return sinc*numerator/norm;
 };
+// The same eight physical roots also have simultaneous exact depth one
+// at a genuinely different old prime. Sample e=1,2,3 shifts of the same
+// high arc points, without asserting a finite all-angle theorem.
+const pShallow=29n;
+for(const h of [c,k]) {
+  assert.equal(h % pShallow,0n);
+  assert.notEqual(h % (pShallow*pShallow),0n);
+}
+let depthSamples=0, greatestDepth=0;
+for(const r of primes) for(const power of [1,2,3]) {
+  const denomP=pShallow**BigInt(power), b=r**3;
+  const numP=Number(denomP), q=b*numP;
+  for(const jshift of [1,2,numP-1]) {
+    const a=1, uShift=Number((BigInt(jshift)*d3) % denomP);
+    const A=a*numP+uShift*b;
+    let re=0,im=0;
+    for(let j=1;j<=n;j++) {
+      const j3=(j**3)%q; // j^3<2^53, and A*j3 remains <2^53.
+      const phi=TAU*(rel(A*j3,q)+eta*(j/n)**3);
+      re+=Math.cos(phi); im+=Math.sin(phi);
+    }
+    const theta=(a/b+eta/n**3)/Number(d3)+jshift/numP;
+    const abs=Math.hypot(re+Math.cos(TAU*theta),im+Math.sin(TAU*theta));
+    assert.ok(abs<V);
+    greatestDepth=Math.max(greatestDepth,abs);
+    depthSamples++;
+  }
+}
 const cC=coeff(c), cK=coeff(k);
 assert.ok(cC>0 && cK>0);
 assert.ok(coeff(25n*d3)<0 && Math.abs(coeff(7n*d3))<1e-12 && coeff(0n)===1);
 console.log(JSON.stringify({n,d,p,V,completeChecks,normalizedArcs,shiftSamples,leastHi,greatestHi,greatestShift,
   signedProperSubsets:254,raw:raw.map(x=>String(BigInt(x)*scale*dBig)),c:String(c),k:String(k),cC,cK,
-  coeffChecks, lowerGap:String(lowerGap)}));
+  coeffChecks, depthSamples,greatestDepth,pShallow:Number(pShallow),lowerGap:String(lowerGap)}));
 console.log('PASS literal power-midband, unit-shift samples, and proper native signed two-reading coincidence');
