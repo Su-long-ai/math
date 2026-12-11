@@ -13,6 +13,7 @@ on:
       - 'experiments/support-native-true-quartet-translation-nonconservation.mjs'
       - 'experiments/support-native-fixed-map-square-lift.mjs'
       - 'experiments/support-common-host-typical-prime-congruence-preservation.mjs'
+      - 'experiments/support-conservative-star-denominator-prime-support.mjs'
       - '.github/workflows/support-high-score-private-gap-rectangles.yml'
 permissions:
   contents: read
@@ -32,3 +33,4 @@ jobs:
       - run: node experiments/support-native-true-quartet-translation-nonconservation.mjs
       - run: node experiments/support-native-fixed-map-square-lift.mjs
       - run: node experiments/support-common-host-typical-prime-congruence-preservation.mjs
+      - run: node experiments/support-conservative-star-denominator-prime-support.mjs
