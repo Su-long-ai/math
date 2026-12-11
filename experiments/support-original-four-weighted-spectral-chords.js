@@ -7700,7 +7700,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
 /* Complete literal four-coordinate alias: independently verify both 16-root lifts. */
 {
   const cd=x=>x*x*x, same=(a,b,P)=>(a-b)%P===0, sd=(A,B)=>A.every(x=>!B.includes(x));
-  function fullAlias(n,p,bank){
+  function fullAlias(n,p,bank,need15){
     const head=1, byR=new Map(), byC=new Map(), cubeLookup=new Map();
     for(let x=1;x<=n;++x)cubeLookup.set(cd(x)%p,x);
     assert.equal(cubeLookup.size,n);
@@ -7749,6 +7749,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
         for(const t of A){
           if(r.v===t.v||r.c===t.c)continue;
           assert(!same(r.v,t.v,p));
+          const trueDistinctRowRoots=new Set([...r.rows.flatMap(z=>z.raw),...t.rows.flatMap(z=>z.raw)]).size;
+          if(need15&&trueDistinctRowRoots!==15)continue;
           for(let i=0;i<r.cols.length;++i)for(let j=i+1;j<r.cols.length;++j){
             const C=r.cols[i],D=r.cols[j];if(!sd(C.raw,D.raw)||C.X.s===D.X.s)continue;
             for(const E of t.cols)if(same(C.X.s,E.X.s,q))for(const F of t.cols){
@@ -7758,11 +7760,11 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
               if(new Set(s0).size!==4||new Set(s1).size!==4)continue;
               assert.deepEqual(verify(r,C,D),s0);
               assert.deepEqual(verify(t,E,F),s1);
-              assert.equal((r.c-t.c)%(p*q),0);
+              assert.equal(mod(r.c-t.c,p*q),0);
               const h=(x,A,B)=>({raw:[...x.rows.flatMap(z=>z.raw),...A.raw,...B.raw].map(x=>n*x),
                 readings:[x.u,x.v,x.c,x.k,A.X.s,B.X.s].map(x=>String(BigInt(x)*BigInt(n)**3n)),
                 oldR:(x.v*n**3)%p});
-              return {n,p,q,possibleRows:cert.length,cleanRows:good.length,
+              return {n,p,q,trueDistinctRowRoots,possibleRows:cert.length,cleanRows:good.length,
                 R0:h(r,C,D),R1:h(t,E,F)};
             }
           }
@@ -7772,7 +7774,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     }
     return null;
   }
-  const data=fullAlias(80,83,[89,97,101,103,107,109,113])||fullAlias(92,101,[103,107,109,113,127,131,137]);
+  const B=[89,97,101,103,107,109,113], C=[103,107,109,113,127,131,137];
+  const data=fullAlias(80,83,B,true)||fullAlias(92,101,C,true)||fullAlias(80,83,B,false)||fullAlias(92,101,C,false);
   assert(data);
   for(const t of [data.R0,data.R1]){
     assert(t.oldR!==0);
