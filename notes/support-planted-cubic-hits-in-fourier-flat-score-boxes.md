@@ -27,7 +27,7 @@ For **every** positive integer \(q\), its mass on any \(K\) late residue classes
 \[
        \ll n^{o(1)}\left((K+1)/m+(K/q')^{1/3}\right),          \tag{3}
 \]
-and when \(q'\) is squarefree the stronger \(n^{o(1)}(K/m+K/q')\) holds. In particular a power-smaller palette than \(\min(m,q')\) cannot capture a fixed fraction. But at the true modulus \(q=d^3\) the **entire** cubic stock lies in residue zero, whereas the ambient box is exactly uniform on \(V_1\) different residues, each with \(V_0\) actual integer scores. Thus a small full-box marginal test is not a small conditional marginal on the genuine cubes. Equations (2) and (3) intentionally have different scales.
+and when \(q'\) is squarefree the stronger \(n^{o(1)}(K/m+K/q')\) holds. In particular a power-smaller palette than \(\min(m,q')\) cannot capture a fixed fraction. But at the genuine prime \(q=d\), and at \(d^2,d^3\), the **entire** cubic stock lies in residue zero, whereas the ambient box is exactly uniform on \(V_1\) different residues, each with \(V_0\) actual integer scores. Thus a small full-box marginal test is not a small conditional marginal on the genuine cubes. Equations (2) and (3) intentionally have different scales.
 
 ## 2. Plant the roots without changing generator scale
 
@@ -61,7 +61,7 @@ The second-block Fourier \(\ell^1\) argument of [the generic box theorem](https:
 
 Properness of the entire box holds with probability \(1-o(1)\): each nonzero coefficient difference involving the second block has exact integer cancellation probability at most \(1/J\), and there are \(Vn^{o(1)}\) possible differences; the other differences in the first block have already been handled. Fourier inversion gives (2) for \(q\le J\) on the uniform actual integer-score law. For \(q>J\), an actual residue class has at most \(1+\operatorname{span}(P)/q\ll rL\) distinct scores by ordinary integer spacing, so its mass is \(n^{o(1)}/V\), which also gives (2). In particular there is no unsupported gap at moduli larger than the sampling windows.
 
-At \(q=d^3\), each random stride is exactly uniform modulo \(d^3\) because \(J\) is an integer multiple of \(d^3\). The second block is proper modulo \(d^3\) with probability \(1-o(1)\): for any nonzero second-block difference, one nonzero coefficient of magnitude \(<L<d\) is a unit mod \(d^3\), so the collision probability is \(1/d^3\), and \(V_1n^{o(1)}/d^3=o(1)\) since \(\alpha<2\). The fixed block and translate are identically zero modulo \(d^3\). This proves the advertised exact split on that actual modulus.
+Each random stride is exactly uniform modulo \(d\) because \(J\) is an integer multiple of \(d^3\). The second block is proper already modulo \(d\) with probability \(1-o(1)\): for any nonzero second-block difference, one nonzero coefficient of magnitude \(<L<d\) is a unit mod \(d\), so the collision probability is \(1/d\), and \(V_1n^{o(1)}/d=n^{(2\alpha-4)/3+o(1)}=o(1)\) since \(\alpha<2\). Properness then holds modulo \(d^2,d^3\) too; the fixed block and translate are identically zero at all three depths. This proves the advertised exact split already at the actual prime.
 
 ## 4. Simultaneous modal behavior of the actual rooted stock
 
@@ -73,6 +73,6 @@ For general \(q'\), and any cutoff \(G\ge1\), the raw parameter values with \((x
 \[
  n^{o(1)}\left((K+1)/m+G^{-1}+K G^2/q'\right).
 \]
-Choose \(G=(q'/K)^{1/3}\) when \(K<q'\), and use the trivial bound otherwise. This proves (3) over the entire modulus range. The stripping by the true common cube dilation is indispensable, as the exact \(d^3\) case shows.
+Choose \(G=(q'/K)^{1/3}\) when \(K<q'\), and use the trivial bound otherwise. This proves (3) over the entire modulus range. The stripping by the true common cube dilation is indispensable. Here all actual parameter roots satisfy \(0<x<d\), so the \(d\)-valuation of every actual cubic score is **exactly three**. At \(d^4\) the reduced modulus is \(d\), larger than the parameter span; every score residue then has at most three actual roots, by the field cube bound. Thus the collapse is genuine and has a precise terminal depth.
 
 The box therefore addresses neither \(m\asymp n\) nor \(T_8=n^{5+\delta}\). It calibrates the distinction between full ambient anti-compression and genuine cube-score conditioning, with all ambient generators comparable and polynomially many actual high cubes.
