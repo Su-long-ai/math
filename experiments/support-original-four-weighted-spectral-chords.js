@@ -7271,3 +7271,88 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   console.log('exact positive Dirichlet majorant',{L,q,den:String(den),degree:Math.max(...coeff.keys()),meanNumerator:String(coeff.get(0)),separated:String(exact(ts)),relation:String(exact(rel))});
 }
+
+
+// Actual planted cubic scores in a large proper box without enumerating a
+// hundred billion coefficient vectors. A modular decoder enumerates every
+// possible genuine integer cube in the full host, including extra hits.
+{
+  const L=10n,r0=9,V0=L**BigInt(r0),d=10007n,d3=d**3n,J=2n*d3*V0, phi=d*d*(d-1n);
+  assert.equal((d%3n),2n);
+  for(let p=2n;p*p<=d;p++)assert.ok(d%p!==0n);
+  const pwr=(a,e,m)=>{let y=1n;for(;e;e>>=1n,a=a*a%m)if(e&1n)y=y*a%m;return y;};
+  const dsum=k=>{let t=0n;while(k){t+=k%L;k/=L;}return t;};
+  let best=[];
+  for(let x0=6900n;x0<=7600n;x0++){
+    const b=new Map();
+    for(let x=x0;;x++){
+      const k=x**3n-x0**3n;
+      if(k>=V0)break;
+      const t=dsum(k);
+      if(!b.has(t))b.set(t,[]);
+      b.get(t).push(x);
+      if(b.get(t).length>best.length)best=b.get(t).slice();
+    }
+  }
+  assert.ok(best.length>=2);
+  // Recover a common center with the same complete digit-sum witness; the
+  // center is selected before evaluating the last two strides.
+  let x0=null,T=null;
+  for(let v=6900n;v<=7600n&&x0===null;v++){
+    if(best[0]<v || best.at(-1)**3n-v**3n>=V0)continue;
+    const t=dsum(best[0]**3n-v**3n);
+    if(best.every(x=>dsum(x**3n-v**3n)===t)){x0=v;T=t;}
+  }
+  assert.ok(x0!==null);
+  const c=d3*x0**3n-J*T,M=d*10000n;
+  const w0=Array.from({length:r0},(_,i)=>J+d3*L**BigInt(i));
+  const w1=J+17n,w2=J+71n, offsets=new Map();
+  for(let a=0n;a<L;a++)for(let b=0n;b<L;b++){
+    const off=w1*a+w2*b,q=mod(off,d3);
+    assert.ok(!offsets.has(q));
+    assert.ok(q===0n || q%d!==0n);
+    offsets.set(q,off);
+  }
+  assert.equal(offsets.size,100);
+  assert.ok(c>0n&&c+(L-1n)*(w0.reduce((s,u)=>s+u,0n)+w1+w2)<M**3n);
+  const decode=y=>{
+    const s=y**3n-c, off=offsets.get(mod(s,d3));
+    if(off===undefined||s<off)return null;
+    const raw=(s-off)/d3, t=raw/(2n*V0), k=raw%(2n*V0);
+    if(k>=V0||dsum(k)!==t)return null;
+    let b=k, recon=c+off;
+    for(const w of w0){recon+=(b%L)*w;b/=L;}
+    assert.equal(recon,y**3n);
+    return off;
+  };
+  const roots=[];
+  for(let x=1n;d*x<=M;x++)if(decode(d*x)!==null)roots.push(d*x);
+  let otherCandidate=0,otherHit=0;
+  for(const [b,off] of offsets){
+    if(b===0n)continue;
+    const y=pwr(b,(2n*phi+1n)/3n,d3);
+    assert.equal(mod(y**3n-c,d3),b);
+    for(let j=y;j<=M;j+=d3){
+      if(j<1n)continue;
+      otherCandidate++;
+      if(decode(j)!==null){otherHit++;roots.push(j);}
+    }
+  }
+  assert.equal(otherHit,0);
+  assert.ok(best.every(x=>roots.includes(d*x)));
+  assert.ok(roots.every(y=>y%d===0n));
+  for(const q of [8n,27n,36n,97n,d,d*d,d3,d3*27n,d3*35n]){
+    const g=q<d?1n:q%d!==0n?1n:q%(d*d)!==0n?d:q%d3!==0n?d*d:d3, qp=q/g;
+    const yHist=new Map(),xHist=new Map();
+    for(const y of roots){
+      const x=y/d,a=mod(x**3n,qp),b=mod(y**3n,q);
+      assert.equal(b,mod(d3*a,q));
+      xHist.set(a,(xHist.get(a)||0)+1);
+      yHist.set(b,(yHist.get(b)||0)+1);
+    }
+    assert.deepEqual([...yHist.values()].sort((a,b)=>a-b),[...xHist.values()].sort((a,b)=>a-b));
+    if(q===d3)assert.equal(yHist.size,1);
+    console.log('actual planted root changed modulus',{q:String(q),qp:String(qp),trueBins:yHist.size});
+  }
+  console.log('actual complete planted high cube stock',{d:String(d),selected:best.map(String),center:String(x0),digitSum:String(T),hits:roots.map(y=>String(y/d)),otherCandidate,ambientResidues:offsets.size});
+}
