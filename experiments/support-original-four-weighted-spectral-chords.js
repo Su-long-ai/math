@@ -7618,6 +7618,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const col=(D,read)=>[...hist(D,read).values()].reduce((a,b)=>a+b*b,0);
   const Qbank=[11n,13n,17n,19n,23n,29n,31n,37n,41n,43n,47n,53n,61n,67n,71n,73n,79n,83n,89n,97n,101n];
   let tripleCellTests=0, literalMerges=0, literalBothDiff=0, trueCleanRows=0, actualShears=0, underVol=0, candidateHits=0;
+  const examples=new Map();
   const Z=physical.reduce((a,b)=>a+b.w,0);
   for(const d of physical)d.w/=Z;
   for(const q of Qbank){
@@ -7645,8 +7646,16 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       candidateHits+=vAliases.get(key(r.v));
       const rr=[...rrByVC.get(key(r.v,r.c)).values()];
       if(rr.some(v=>r.v!==v.v))++literalMerges;
-      if(rr.some(v=>r.v!==v.v&&r.c!==v.c)){
-        assert(rr.some(v=>r.v!==v.v&&r.c!==v.c&&(r.v-v.v)%q===0n&&(r.c-v.c)%(p*q)===0n));
+      const partner=rr.find(v=>r.v!==v.v&&r.c!==v.c);
+      if(partner){
+        assert.equal((r.v-partner.v)%q,0n);
+        assert.equal((r.c-partner.c)%(p*q),0n);
+        assert.notEqual(mod(r.v,p),mod(partner.v,p));
+        if(!examples.has(q))examples.set(q,{
+          q:String(q), u:String(r.u),u2:String(partner.u),
+          v:String(r.v),v2:String(partner.v), c:String(r.c),c2:String(partner.c),
+          r:String(mod(r.v,p)),r2:String(mod(partner.v,p)), superlinearFinite:q>BigInt(n)
+        });
         ++literalBothDiff;
       }
     }
@@ -7662,7 +7671,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert(literalMerges>0&&literalBothDiff>0&&candidateHits>tripleCellTests);
   console.log('actual fresh signed native weighted literal and affine readings',{
     n,p:String(p),fixedHead:String(head),smooth:true,rectangles:physical.length,rows:rs.length,
-    exactV:vvSet.size,tripleCellTests,trueCleanRows,literalMerges,literalBothDiff,actualShears,underVol,candidateHits,
+    exactV:vvSet.size,tripleCellTests,trueCleanRows,literalMerges,literalBothDiff,actualShears,underVol,candidateHits, literalAliasPrimes:[...examples.values()],
     finiteFixtureNotAnAsymptoticClaim:true
   });
 }
