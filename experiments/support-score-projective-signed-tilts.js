@@ -59,7 +59,7 @@ function auditType(A,f,p,q,mode){
   assert(q>cs.length&&mode!=='coded'||new Set(X.map(x=>mod(x,q))).size===X.length);
   let T=0,Z=0,Zpq=0,S_U=0,self=0,zeroC=cs.map(()=>0),TVNumerator=0;
   let weighted=zero,mixed=zero,mixedFourier=zero,quadratic=zero,checked=0,checkedPSD=0,complexNonzero=0;
-  let rawWeightBound=0,rawNR=0,actualRawCollidingPairs=0;
+  let rawWeightBound=0,rawNR=0,actualRawCollidingPairs=0,markedRows=0,markedSigned=zero,markedQuadratic=zero;
   const scoreQuartets=rowBank(A,f);
   const scores=new Map();
   for(const x of A)for(const y of A)scores.set(f(x)+f(y),(scores.get(f(x)+f(y))||0)+1);
@@ -86,6 +86,15 @@ function auditType(A,f,p,q,mode){
     const zaUn=inner(F,Aweights,q,(r,p,i)=>key(G[i])),
       zbUn=inner(F,Bweights,q,(r,p,i)=>key(H[i]));
     assert.equal(za,zaUn);assert.equal(zb,zbUn);
+    const UE=F.map(r=>f(r.r[0])+f(r.r[1]));
+    const ma=inner(F,Aweights,q,(r,p_,i)=>key(W[i])+';'+mod(UE[i],p)),
+      mb=inner(F,Bweights,q,(r,p_,i)=>key(V[i])+';'+mod(UE[i],p));
+    // Digit phase is constant on exact-U bins, and its modulus gives a safe
+    // unweighted Gram for the more general residue-U bins below.
+    const ua=inner(F,F.map(()=>B[0]),q,(r,p_,i)=>key(W[i])+';'+mod(UE[i],p)),
+      ub=inner(F,F.map(()=>B[0]),q,(r,p_,i)=>key(V[i])+';'+mod(UE[i],p));
+    assert(ma<=ua&&mb<=ub);
+    let markOne=zero,markTwo=zero;
     let zs=0,zps=0, zsLeft=0,zsRight=0,w1=zero,w2=zero,w3=zero,bil=zero,mixedZero=zero;
     const base=Array(q+1).fill(0), projections=Array.from({length:q+1},()=>new Map());
     for(let i=0;i<F.length;++i)for(let r=0;r<=q;++r){
@@ -118,13 +127,23 @@ function auditType(A,f,p,q,mode){
         w1=add(w1,scale(wt,code));
         w2=add(w2,scale(wt,codeBySecondary));
       }
-      const dc=subtract(W[i],V[j]);
+      const dc=subtract(W[i],V[j]), rawt=UE[i]-UE[j];
+      if(rawt&&rawt%p===0){
+        markedRows++;
+        const digit=mul(wt,e(mod(rawt,p*p)/(p*p)));
+        if(oq>=0&&oq<q)markOne=add(markOne,scale(digit,L[mod(oq+s,q)]));
+        markTwo=add(markTwo,mul(digit,e(mod(a*dc[0]*dc[1],q)/q)));
+      }
       bil=add(bil,mul(wt,e(mod(a*dc[0]*dc[1],q)/q)));
       const ap=1+mod(s+op*op,p-1);
       w3=add(w3,mul(wt,e(mod(ap*dc[0]*dc[1],q)/q)));
       checked++;
     }
     assert(norm(mixedZero)<=za*zb);
+    assert(abs(markOne)<=2*q*Math.sqrt(ua*ub)+1e-6*(1+F.length**2));
+    assert(abs(markTwo)<=2*q*Math.sqrt(ua*ub)+1e-6*(1+F.length**2));
+    markedSigned=add(markedSigned,markOne);
+    markedQuadratic=add(markedQuadratic,markTwo);
     const TS=F.length**2, total=TS-zsLeft;
     for(let r=0;r<=q;++r){
       const b=[...projections[r].values()].reduce((v,w)=>v+w*w,0);
@@ -185,6 +204,7 @@ function auditType(A,f,p,q,mode){
     jointSecondaryAndPrimaryZero:Zpq,unweightedLayerTVTimes2q1:TVNumerator,weighted,
     conditionalSigned:mixed,quadratic,conditionalQuadratic:mixedFourier,
     rawCollidingPairs:actualRawCollidingPairs,rawGramBound:rawWeightBound,
+    physicalNonzeroNativeLagWords:markedRows,markedSigned,markedQuadratic,
     exactComplexPSDLayerAudits:checkedPSD,complexNonzeroLayers:complexNonzero};
 }
 const A=[-15,-9,-5,-4,-3,-1,1,2,3,4,6,9],Q=[-16,-15,-13,-12,-7,2,7,21,3,5,31,44];
@@ -196,4 +216,5 @@ const output=[
 ];
 assert(output.some(r=>r.mode==='coded'&&r.trueRoots<r.rawRoots));
 assert(output.some(r=>r.mode==='raw'&&r.pairJointZero>0&&r.rawCollidingPairs>r.rawRoots));
+assert(output.some(r=>r.mode==='raw'&&r.physicalNonzeroNativeLagWords>0&&abs(r.markedSigned)>0));
 console.log(JSON.stringify(output,null,2));
