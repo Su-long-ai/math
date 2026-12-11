@@ -249,8 +249,76 @@ def holder_fixture():
     print(f"same true p-lift calibration: b²={b*b}, W={W:.0f}, W_J={Wj:.1f}, "
           f"positive centered Fourier input={cross:.1f}, proper count={sum(proper.values())}")
 
+def genuine_distinct_prime_tree():
+    # This is a finite witness for the path/rational conventions, not an
+    # independent-set theorem on this small, non-excess sample.
+    A = (1,2,3,5,8,10,11,12)
+    scores = tuple(map(cubic,A))
+    p1,p2 = 3,101
+    q1,q2 = p1*p1,p2*p2
+    _,z1 = physical_ledgers(A,p1)
+    _,z2 = physical_ledgers(A,p2)
+    a1 = (3,6)
+    a2 = (3967,q2-3967)
+    assert all(sum(w*cos(TAU*a*g/q1) for g,w in z1.items())>60 for a in a1)
+    assert all(sum(w*cos(TAU*a*g/q2) for g,w in z2.items())>60 for a in a2)
+    assert not set(a2)&rich_menu(A,p2,q2)
+    assert not set(a1)&rich_menu(A,p1,q1)
+
+    def valid(x):
+        return deep_safe(x.numerator,x.denominator) and 4<real_sq(scores,float(x))<16
+
+    def first_step(theta, a, p):
+        q=p*p
+        for r in range(p):
+            x=(theta+Fraction(a+r*q,p*q))%1
+            if valid(x):
+                yield x,r
+
+    answer=None
+    for k in range(2048):
+        root=Fraction(2*k+1,4096)
+        if not valid(root):
+            continue
+        candidate=[]
+        for aa in a1:
+            row=None
+            for x,r1 in first_step(root,aa,p1):
+                leaves=[next(first_step(x,a,p2),None) for a in a2]
+                if all(y is not None for y in leaves):
+                    row=(x,r1,leaves)
+                    break
+            if row is None:
+                break
+            candidate.append(row)
+        if len(candidate)==2:
+            answer=(root,candidate)
+            break
+    assert answer is not None
+    root,candidate=answer
+    vertices={root}
+    for aa,(x,r1,leaves) in zip(a1,candidate):
+        assert valid(x) and x not in vertices
+        assert (x-root)%1 == Fraction(aa+r1*q1,p1*q1)
+        vertices.add(x)
+        for a,(y,r2) in zip(a2,leaves):
+            assert valid(y) and y not in vertices
+            assert (y-x)%1 == Fraction(a+r2*q2,p2*q2)
+            # The ordered native numerator and physical lift of BOTH
+            # distinct primes can be recovered from the final real angle.
+            mod1,mod2 = p1*q1,p2*q2
+            total = (y-root)%1 * mod1*mod2
+            assert total.denominator == 1
+            assert total.numerator*pow(mod2,-1,mod1)%mod1 == aa+r1*q1
+            assert total.numerator*pow(mod1,-1,mod2)%mod2 == a+r2*q2
+            vertices.add(y)
+    assert len(vertices)==7
+    print(f"true two-prime proper path witness: root {root}, 2 true middle + 4 distinct "
+          "real leaves in one dyad/deep-cut complement; all ordered lift remainders recovered")
+
 
 if __name__ == "__main__":
     true_joint_fixture()
     holder_fixture()
+    genuine_distinct_prime_tree()
     print("PASS: genuine simultaneous native numerator, true physical two-angle shift, and separate full/proper tests")
