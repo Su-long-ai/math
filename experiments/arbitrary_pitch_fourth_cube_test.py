@@ -73,7 +73,62 @@ def run(A3,B,C,rows,sign):
                nonzero_kernel_hits=present,abs_nonzero=absnon,raw_cubes=rawcubes,
                T4=t4[0],T8=T8,T12=T12))
 
+
+
+def curved():
+    from fractions import Fraction
+    from math import comb, factorial, prod
+    H=15; P=8*H+1; D=6; f=lambda x:x**3+5*x
+    rows=[({j:(j//2)**2 for j in range(0,H,2)},Fraction(1,64)),
+          ({j:40+j*(j+1)//2 for j in range(H) if j not in {8,13}},Fraction(1,8))]
+    weights=lambda x: -1 if x%11 in (0,3,5) else 1
+    allroots=[x for row,_ in rows for x in row.values()]
+    assert len(allroots)==len(set(allroots))
+    score=Counter(f(x) for x in allroots); fs=Counter()
+    for x in allroots: fs[f(x)]+=weights(x)
+    p2=conv(score,score); p2w=conv(fs,fs)
+    v4=conv(p2,{-k:v for k,v in p2.items()})
+    t4=conv(p2w,{-k:v for k,v in p2w.items()})
+    def positive(s,lim):
+        if not s: yield ();return
+        for h in range(1,lim-s+2):
+            for rest in positive(s-1,lim-h):yield (h,)+rest
+    for row,lc in rows:
+        ledger=Counter(); true=Counter(); slope=factorial(D)*lc
+        for s in range(D+1):
+            for ds in positive(s,H-1):
+                shifts=[0]; phases=[1]
+                for h in ds:
+                    shifts += [z+h for z in shifts]
+                    phases = [-c for c in phases]+phases
+                for j in range(H-sum(ds)):
+                    if not all(j+k in row for k in shifts):continue
+                    if s<D:
+                        ledger[0]+=comb(D,s)*(2**s);continue
+                    t=sum(c*f(row[j+k]) for c,k in zip(phases,shifts))
+                    assert t==slope*prod(ds) and prod(ds)%slope.denominator==0
+                    assert t%slope.numerator==0
+                    w=prod(weights(row[j+k]) for k in shifts)
+                    for a in (-t,t):
+                        ledger[a]+=2**(D-1)*w;true[a]+=2**(D-1)
+        assert true and sum(true.values())>0 and ledger[0]<=D*H**D
+        exact=sum(v*t4[-s] for s,v in ledger.items())
+        maxc=max(abs(ledger[t]) for t in true)
+        supported={t for t in v4 if t and t%slope.numerator==0 and
+                   abs(t//slope.numerator)<=H**D//slope.denominator}
+        cap=ledger[0]*v4[0]+maxc*sum(v4[t] for t in supported)
+        assert 0<=exact<=cap
+        for k in (0,1,2,3):
+            theta=k/7
+            sig=sum(weights(x)*exp(2j*pi*theta*f(x)) for x in row.values())/P
+            q=sum(v*exp(2j*pi*theta*t) for t,v in ledger.items()).real/P**(D+1)
+            assert q+1.e-12>=abs(sig)**(2**D)
+        print(dict(degree=D,slope=str(slope),actual_roots=len(row),
+                   physical_nondegenerate_cubes=sum(true.values()),
+                   frequency_steps=len(true),scalar_fourth_contraction=exact))
+
 if __name__=="__main__":
+    curved()
     rows=[(0,2,5,{4}),(31,6,5,{1}),(-47,10,5,{3}),(107,6,5,{2})]
     for f in [(1,0,0),(1,0,5)]:
         for w in (False,True):run(*f,rows,w)
