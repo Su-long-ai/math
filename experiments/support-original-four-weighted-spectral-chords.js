@@ -5428,6 +5428,64 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     }
     bounds.push([u,floor]);
   }
+  // One independent common native prime, all 27 primitive physical shifts in the scaled low slab.
+  // Enumerate native full and proper against every raw root of the scaled two-slab A.
+  const C0=3,period=C0**3,sf=A.map((x,i)=>(i<K?C0*x:x)**3);
+  assert.equal(new Set(sf).size,n);
+  const Jbig=Array.from({length:900},(_,i)=>1300+i).filter(p=>p%3===2&&
+    Array.from({length:Math.floor(Math.sqrt(p))-1},(_,i)=>i+2).every(q=>p%q));
+  const picks=Jbig.filter(p=>sum(properLow,t=>t%p===0&&t%p**2!==0,0)>192).slice(0,16);
+  assert.ok(picks.length>=2);
+  const QP=[];
+  for(let i=0;i<n;++i)for(let j=i;j<n;++j) QP.push([i,j,sf[i]+sf[j],i===j?1:2]);
+  const Sc=[];
+  for(const p of picks){
+    const br=new Map(),sr=new Map(),mark=new Map(),mode=new Map(),ma2=new Map();
+    for(const [i,j,x,a] of QP)for(const [k,l,y,b] of QP){
+      const t=x-y;
+      if(!t||t%p)continue;
+      inc(br,t,a*b);if(j<K&&l<K)inc(sr,t,a*b);
+      if(i===j||k===l||i===k||i===l||j===k||j===l)continue;
+      const ix=[i,j,k,l], mask0=ix.reduce((m,u)=>u<32?m|(1<<u):m,0),
+                         mask1=ix.reduce((m,u)=>u>=32?m|(1<<(u-32)):m,0);
+      const old=mark.get(t)??[];
+      old.push([i,j,k,l,mask0,mask1,j<K&&l<K]);mark.set(t,old);
+    }
+    for(const [t,dirs] of mark){
+      let v=0,w=0;for(const X of dirs)for(const Y of dirs){
+        if((X[4]&Y[4])||(X[5]&Y[5]))continue;
+        const u=[sf[X[0]],sf[X[1]],-sf[X[2]],-sf[X[3]],-sf[Y[0]],-sf[Y[1]],sf[Y[2]],sf[Y[3]]];
+        const memo=new Float64Array(255);let ok=true;
+        for(let j=1;j<255;++j){const lsb=j&-j;memo[j]=memo[j^lsb]+u[31-Math.clz32(lsb)];if(memo[j]===0){ok=false;break;}}
+        if(ok){v+=16;if(X[6]&&Y[6])w+=16;}
+      }
+      if(v)mode.set(t,v);if(w)ma2.set(t,w);
+    }
+    assert.equal([...ma2.values()].reduce((a,b)=>a+b,0),sum(properLow,t=>t%p===0,0));
+    const checked=[], AA=new Set(), shifts=[];
+    for(let j=0;j<period;++j){
+      const target=(j+d0)/period;let ell=Math.round(p**3*target);
+      if(ell%p===0)ell++;
+      const d=ell/p**3,a=ell%p**2;
+      assert.ok(a%p&&!AA.has(a)&&Math.abs(period*d-j-d0)<half/2);AA.add(a);shifts.push(d);
+      const good=t=>t%p**2!==0;
+      const cent=sum(br,t=>t%p**3!==0,d,true), pro=sum(mode,good,d), low=sum(ma2,good,d);
+      const theta=(theta0+d0)/period+j/period;
+      const Pa=th=>Math.hypot(sf.reduce((s,v)=>s+Math.cos(tau*v*th),0),
+                             sf.reduce((s,v)=>s+Math.sin(tau*v*th),0));
+      assert.ok(low>0&&Pa(theta)>.45*n&&Pa(theta0/period+d)>.45*n);
+      checked.push([cent,pro,low]);
+    }
+    assert.ok(shifts.every((d,j)=>dist(d-shifts[(j+1)%period])>.99/period));
+    if(checked.every(x=>x[0]>0&&x[1]>0)){
+      Sc.push({p,physicalAngles:checked.length,distinctNativeNames:AA.size,
+        minFullCentered:Math.min(...checked.map(x=>x[0])),minWholeShallowProper:Math.min(...checked.map(x=>x[1])),
+        minTrueCoreShallowProper:Math.min(...checked.map(x=>x[2]))});
+      break;
+    }
+  }
+  assert.ok(Sc.length===1);
+  console.log('detuned-fifth-separated-palette PASS',JSON.stringify(Sc[0]));
   console.log('detuned-fifth-endpoint-physical PASS',JSON.stringify({
     N,n,M:Math.max(...A),low:K,upper:upper.length,T8:m2(r4),lowT8:m2(r4lo),completeSelf:r4.get(0)**2,
     bank:primes.length,actualGood:rows.length,first:rows[0],axes:axes.map(z=>z.p),bounds
