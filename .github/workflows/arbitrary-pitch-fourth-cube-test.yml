@@ -1,0 +1,14 @@
+name: Original arbitrary-pitch scalar fourth cube test
+on:
+  push:
+    paths: ["experiments/arbitrary_pitch_fourth_cube_test.py", ".github/workflows/arbitrary-pitch-fourth-cube-test.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/arbitrary_pitch_fourth_cube_test.py
