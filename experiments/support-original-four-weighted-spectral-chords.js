@@ -6342,7 +6342,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
 
 
 {
-  const n=27,A=Array.from({length:n},(_,i)=>i+1),F=A.map(x=>x**3),p=5,q=7,
+  const n=27,A=Array.from({length:n},(_,i)=>i+1),F=A.map(x=>x**3),p=7,q=5,
     mod=(x,m)=>((x%m)+m)%m, Gp=new Map(),fac=[1,1,2,6,24];
   const coeff=v=>v.reduce((g,r)=>{
     const h=Array(g.length+1).fill(0);
@@ -6443,5 +6443,71 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   console.log('native-opposite-discriminant-two-primes PASS',JSON.stringify({
     n,p,q,joint,jointOpp,bothNull,nonIdentBoth,properBoth,example,forcedDifferentMatching,oppExample,
     trueIntegerDoubleRoot:{X,Y,coefficient:e,sites:[0,50],p:67}
+  }));
+}
+
+
+{
+  // Actual rational non-integral double root and symbolic integer Newton curve packets.
+  const X0=[4,53,23,32],Y0=[11,18,5,158],a0=20,b0=0,c0=-939431;
+  const a=BigInt(a0),K=3n*a,f=x=>a*BigInt(x)**3n+BigInt(c0)*BigInt(x),
+    mask=2*4-1, X=Y0,Y=X0,y0=4;
+  const all=[...X,...Y],sv=[...X.map(f),...Y.map(x=>-f(x))],sub=Array(255).fill(0n);
+  assert.ok(new Set(all).size===8&&Math.min(...all)===y0);
+  assert.equal(sv.reduce((v,w)=>v+w,0n),0n);
+  for(let i=1;i<255;++i){const d=i&-i;sub[i]=sub[i^d]+sv[31-Math.clz32(d)];assert.notEqual(sub[i],0n);}
+  const poly=v=>v.reduce((g,x)=>{
+    const h=Array(g.length+1).fill(0n);
+    for(let j=0;j<g.length;++j){h[j]-=BigInt(x)*g[j];h[j+1]+=g[j];}
+    return h;
+  },[1n]);
+  const Px=poly(X.map(x=>x-y0)),Py=poly(Y.map(x=>x-y0)),D=Px.map((x,i)=>x-Py[i]),u=2n,m=BigInt(mask),
+    lin=D[3]/(u*u),V=K*lin/u,B=Px[0]/(m*m);
+  assert.equal(lin*u*u,D[3]);assert.equal(V*u,K*lin);assert.equal(B*m*m,Px[0]);
+  assert.deepEqual(D,[m*m*B,m*m*lin+2n*u*m*B,u*u*B+2n*u*m*lin,u*u*lin,0n]);
+  const beta=3n*a*BigInt(y0)+BigInt(b0),gamma=3n*a*BigInt(y0*y0)+BigInt(c0),
+    E1=-Px[3],E2=Px[2],E3=-Px[1],A0=3n*a*E1+2n*beta;
+  const mono=(i,j,c)=>new Map(c?[ [i+','+j,c] ]:[]), get=(v,i,j)=>v.get(i+','+j)||0n;
+  const add=(...P)=>{
+    const R=new Map();
+    for(const S of P)for(const [ij,c] of S){const y=(R.get(ij)||0n)+c;if(y)R.set(ij,y);else R.delete(ij);}
+    return R;
+  };
+  const scale=(p,k)=>k?new Map([...p].map(([ij,v])=>[ij,k*v])):new Map();
+  const mul=(p,q)=>{
+    let R=new Map();
+    for(const [ij,v] of p)for(const [kl,w] of q){
+      const [i,j]=ij.split(',').map(Number),[k,l]=kl.split(',').map(Number);
+      R=add(R,mono(i+k,j+l,v*w));
+    }
+    return R;
+  };
+  const S=add(mono(0,0,K*E1),mono(3,1,1n)),
+        T=add(mono(0,0,K*E2),mono(2,0,-K*B),mono(2,1,-2n*m)),
+        V3=add(mono(0,0,K*E3),mono(1,0,2n*K*m*B),mono(1,1,m*m));
+  const N=(s,t,w)=>add(scale(mul(mul(s,s),s),a),scale(mul(s,t),-3n*a*K),scale(w,3n*a*K*K),
+                        scale(mul(s,s),beta*K),scale(t,-2n*beta*K*K),scale(s,gamma*K*K));
+  const W=add(N(S,T,V3),scale(N(mono(0,0,K*E1),mono(0,0,K*E2),mono(0,0,K*E3)),-1n)),
+        G=new Map();
+  for(const [ij,c] of W){
+    const [i,j]=ij.split(',').map(Number);assert.ok(i>=1&&i<=9&&j<=3);G.set((i-1)+','+j,c);
+  }
+  assert.equal(get(G,8,3),a);
+  assert.equal(get(G,0,1),3n*a*K*K*m*m);
+  assert.equal(get(G,0,0),6n*a*K**3n*m*B);
+  assert.equal(get(G,1,0),K**3n*A0*B);
+  assert.ok([...G.keys()].filter(ij=>ij.endsWith(',0')).length===2);
+  let event=0n,top=[];
+  for(const [ij,c] of G){
+    const [i,j]=ij.split(',').map(Number);
+    event+=c*u**BigInt(i)*V**BigInt(j);
+    assert.ok(i-4*j>=-4);
+    if(i-4*j===-4)top[j]=c*K**BigInt(j);
+  }
+  assert.equal(event,0n);
+  assert.deepEqual(top.slice(1),[3n*a*m*m*K**3n,6n*a*m*K**3n,a*K**3n]);
+  console.log('native-singular-rational-newton-curve PASS',JSON.stringify({
+    X,Y,f:[a0,b0,c0,0],rationalRepeatedRoot:'1/2',m:String(m),B:String(B),u:String(u),v:String(V),
+    shiftedCoefficients:D.map(String),monomials:G.size,weightedTop:top.slice(1).map(String)
   }));
 }
