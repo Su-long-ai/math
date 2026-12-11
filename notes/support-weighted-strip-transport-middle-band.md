@@ -54,6 +54,35 @@ There is also a sharper aperture for the **complex polynomial** on the exact com
 It follows that at most \(9n/V^2\) of the lifts can belong to an actual middle band of amplitude at least \(V\), even when starting from a selected high angle. This is an obstruction to replacing branching by positive density on the whole exact orbit, not an upper on the very sparse set of winning lifts. More generally, for any \(q\) the same argument over its good prime radical \(r_q\) replaces nine by \(3^{\omega(r_q)}(1+2M/r_q)\). Neither the geometric equality of two shifts nor this aperture licenses extrapolation of near-unit phase at all their sums.
 
 
+### What does mix on the original band: independent native digits, with endpoint weighting only
+
+There is a useful positive complement to the exact-period obstruction. In the actual prime bank \(p\asymp P\), put **any** probability on its genuine winning numerators \(a\bmod p^2\), and put uniform probability on all \(p\) physical lifts \((a+i p^2)/p^3\) of each such numerator. Every proposed lift has the selected positive native ledger, although acceptance at a specified angular source may fail. The lift average is crucial:
+\[
+       \widehat K_p(j)=0\quad\hbox{if }p\nmid j.
+\]
+No equidistribution of the winning projected numerators is assumed. Choose \(k\) distinct typical primes uniformly in the bank (with \(k\) fixed), and independent shifts with their own probabilities; signs of steps may also be fixed. Write \(\eta_k\) for their signed sum law. For every nonzero polynomial-height **integer** frequency \(j\), only \(O(1)\) bank primes can divide \(j\). Hence
+\[
+                       |\widehat\eta_k(j)|\le L/P^k . \tag{1}
+\]
+In particular arbitrary fixed positive native menus and nonuniform numerator magnitudes are permitted.
+
+Let \(w=|F_A|^8 1_E/T_E\), \(W=O(V^8/T_E)\) bound \(\|w\|_\infty\) on the same true dyad, and let \(H_w=w*\widetilde w\). The dyadic indicator of a finite trigonometric polynomial is a union of polynomially many intervals (apart from a constant-polynomial case), so \(w\) has polynomial total variation. The same is true if one also cuts by finitely many polynomial-budget real intervals, as in retuned major regions. Its Fourier \(\ell^2\) tail beyond a sufficiently high polynomial frequency is accordingly \(O(n^{-C})\) for any fixed \(C\). This does **not** assume regularity of an arbitrary measurable re-cut. Apply (1) and \(\sum_j|\widehat w(j)|^2\le W\):
+\[
+ \int H_w(h)\,d\eta_k(h)=1+O(LW/P^k+n^{-C}).
+\]
+At any fixed polynomial-height \(q\ne0\) and any real center \(\gamma\), let \(m\) be a constant multiple of \(K_N(qh-\gamma)/N\), \(N\asymp n^2\), with \(m\ge1\) on the desired strip of width \(n^{-2}\). Its Fourier \(\ell^1\)-norm is bounded. For each polynomial-height \(j\),
+\[
+       \big|\widehat{m\,\eta_k}(j)-\widehat m(j)\big|\le L/P^k ;
+\]
+use its finite Fourier expansion, including the exactly equal zero term of (1). Equivalently, by Parseval against \(w\), and with \(\|w\|_\infty\le W\),
+\[
+ \|(m\eta_k)*w - m*w\|_{L^2(w\,dx)}
+                         \le LW/P^k+O(n^{-C}). \tag{2}
+\]
+For the Haar convolution \(m*w\), every starting angle has value \(\ll Ln^5/T_E\): decompose the Fejér tail into dyadic strips of width \(2^j/N\) with coefficient \(O(2^{-2j})\), and apply the genuine strip bound at every width. In particular the weighted endpoint-pair mass over \(\eta_k\) with shift lying in this strip is \(\ll Ln^5/T_E+LW/P^k\); (2) also controls the excepted weighted sources. This applies to every candidate \(q\) in the natural polynomial window of the preceding subsection; it is not a conjectural simultaneous bound for arbitrary choices of \(q\) separately at every source angle.
+
+With \(P=n^{1+\delta/4}\) and a true dominant dyad, the error \(LW/P^k\) is \(o(n^{-\delta})\) for \(k=3\) at all amplitudes, and for \(k=2\) at \(V<n^{7/8+\delta/16-\epsilon}\). Thus on the genuine middle dyad a fixed tested strip cannot carry \(n^{-\delta+\epsilon}\) weighted mass even on actual independent positive-native endpoint moves. The restriction to paths whose intermediate angles also lie in \(E\) only *reduces* the unnormalized joint endpoint mass. Consequently if such true successful paths have sufficiently large unnormalized weighted mass and all obey a single proposed thin displacement strip, the same inequality pays that proposal. What is not supplied is a large successful-path weight: the known vertex degree counts do not give the required retention probability under the uniformly lifted probabilities. In particular no total-variation mixing or same-band Markov mixing follows from this result; the exact composite displacements are still rational atoms.
+
 ## 2. True middle band with many exact return axes but no concentrated strip
 
 Fix \(0<b<1/4\), \(R=m^b\), and take primes \(p\in[R,(1+c_1)R]\) with fixed small \(c_1>0\), \(p\ne3\). On the circle in variable \(\beta\), take the union \(G\) of the true disjoint arcs

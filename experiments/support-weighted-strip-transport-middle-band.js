@@ -207,7 +207,69 @@ function bandwidthAudit(){
   assert(v2.every(x=>x%P===0)&&v2.length>0);
   return {B,E,qlow,qhigh,haarAboveBandwidth:stripIntegral(qhigh,.123),actualLiftNames:[v0.length,v1.length,v2.length],aperture};
 }
-console.log(JSON.stringify({bandwidth:bandwidthAudit(),m,d:String(d),D:String(D),arcCount:arcs.reduce((a,b)=>a+b.length,0),
+function proposalMixAudit(){
+  const A=[1,2,3,4,5,6,7,8,9,10,12,13], f=x=>x*x*x,tables=new Map();
+  for(let a=0;a<A.length;++a)for(let b=a+1;b<A.length;++b)
+    for(let c=0;c<A.length;++c)for(let d=c+1;d<A.length;++d){
+      if(c===a||c===b||d===a||d===b)continue;
+      const t=f(A[a])+f(A[b])-f(A[c])-f(A[d]);
+      if(!t)continue;
+      if(!tables.has(t))tables.set(t,[]);
+      tables.get(t).push((1<<a)|(1<<b)|(1<<c)|(1<<d));
+    }
+  const proper=new Map();
+  for(const [t,M] of tables){
+    let power=0;
+    for(const a of M)for(const b of M)if(!(a&b))power++;
+    if(power)proper.set(t,power);
+  }
+  const board=[];
+  for(const p of [17,19,23,29,31,37,41,43]){
+    const inBank=[...proper].filter(([t])=>t%p===0);
+    const pick=[1,2,3,4].map(a=>[a,inBank.reduce((w,[t,n])=>w+n*Math.cos(2*Math.PI*a*(t/p)/(p*p)),0)]).sort((a,b)=>b[1]-a[1])[0];
+    if(pick[1]<=1e-6)continue;
+    const [a,ledger]=pick, atoms=[];
+    for(const A of [a,p*p-a])for(let i=0;i<p;++i)atoms.push((A+i*p*p)/(p*p*p));
+    board.push({p,a,ledger,atoms,actualMatched:inBank.reduce((w,[t,n])=>w+n,0)});
+    if(board.length===4)break;
+  }
+  assert(board.length>=3);
+  const eta=[];
+  const pairs=board.length*(board.length-1);
+  for(const P of board)for(const Q of board)if(P!==Q)
+    for(const x of P.atoms)for(const y of Q.atoms)
+      eta.push({d:x-y,m:1/(pairs*P.atoms.length*Q.atoms.length)});
+  assert(Math.abs(eta.reduce((u,v)=>u+v.m,0)-1)<1e-9);
+  const mp=(P,j)=>j%P.p===0?Math.cos(2*Math.PI*P.a*(j/P.p)/(P.p*P.p)):0;
+  const analytic=j=>board.reduce((t,P)=>t+board.filter(Q=>Q!==P).reduce((u,Q)=>u+mp(P,j)*mp(Q,j),0),0)/pairs;
+  const js=[1,4,board[0].p,board[0].p*board[1].p,board[0].p**2*board[2].p];
+  for(const j of js){
+    let re=0,im=0;
+    for(const y of eta){const z=e(j*y.d);re+=z[0]*y.m;im+=z[1]*y.m;}
+    assert(Math.abs(re-analytic(j))<1e-8&&Math.abs(im)<1e-8);
+    const k=board.filter(P=>j%P.p===0).length;
+    assert(Math.abs(re)<=k*(k-1)/pairs+1e-8);
+  }
+  const R=new Map(),T=new Map(), add=(m,k,n)=>m.set(k,(m.get(k)||0)+n);
+  for(const x of A)for(const y of A)for(const z of A)for(const a of A)add(R,f(x)+f(y)+f(z)+f(a),1);
+  for(const [s,r] of R)for(const [t,b] of R)add(T,s-t,r*b);
+  const t0=T.get(0);
+  function direct(theta){
+    let a=0,b=0;
+    for(const y of A){const z=e(f(y)*theta);a+=z[0];b+=z[1];}
+    return (a*a+b*b)**4/t0;
+  }
+  const conditional=[];
+  for(const alpha of [.0845,.27743]){
+    const vals=[...T].filter(([j])=>Math.abs(analytic(j))>1e-9);
+    const exact=vals.reduce((z,[j,t])=>z+t*Math.cos(2*Math.PI*alpha*j)*analytic(j)/t0,0),
+          arithmetic=eta.reduce((z,x)=>z+x.m*direct(alpha-x.d),0);
+    assert(Math.abs(exact-arithmetic)<1e-8);
+    conditional.push({alpha,exactArithmeticCRT:arithmetic,scoreDefectParseval:exact,nonzeroAnalyticModes:vals.length});
+  }
+  return {board:board.map(({atoms,...P})=>P),exactLifts:eta.length,checkedModes:js,conditional,t0,properLagNames:proper.size};
+}
+console.log(JSON.stringify({positiveProposalMixer:proposalMixAudit(),bandwidth:bandwidthAudit(),m,d:String(d),D:String(D),arcCount:arcs.reduce((a,b)=>a+b.length,0),
   amplitudes:amph,geometry:probes.map(({exact,...o})=>o),
   stationarity:{states:state.length,phaseBins:hist.size,flux,weightedTruePhaseDrift:drift,actualRationalDrift},
   genuineEightRoots:witness,notAnExcessClaim:true},null,2));
