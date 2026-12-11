@@ -17,3 +17,6 @@ jobs:
 
       - name: Verify true-score projective PSD and conditional signed raw probes
         run: node experiments/support-score-projective-signed-tilts.js
+
+      - name: Test genuine horizontal TT star and variable-defect arithmetic graph receivers
+        run: node experiments/support-lai-wu-horizontal-curve-audit.js
