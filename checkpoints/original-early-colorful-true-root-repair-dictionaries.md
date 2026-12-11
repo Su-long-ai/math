@@ -49,6 +49,27 @@ Indeed for each first word and its \(s\) named free entries the second-word weig
 
 For clarity, polynomially many simultaneous prefixes and named bin patterns do not require independence between patterns or an unproved weighted concentration bound. For a *single* prescribed pattern, realize each successful Bernoulli root selection as the union of \(C\) independent trials of probability \(\rho'=1-(1-\rho)^{1/C}\ge\rho/C\). This is a coupling for that one pattern, not a simultaneous redefinition of the partitions. The \(C\) entire layers are independent. In each layer the same variance bound is \(O_{C}(n^{-\gamma})\); by Chebyshev its degree exceeds \(d(\rho')^m/2\) except with that probability. If the union has degree below \(d(\rho/C)^m/2\), every layer failed. The probability is therefore \(O_C(n^{-\gamma C})\). Choose a fixed sufficiently large \(C\), then union bound over at most \(2^8 n^k t^m\) patterns. Ordinary binomial tails ensure all actual rosters have bins of size \(O(n/t)\) at the same time, including short rosters (stochastically dominate by \(\mathrm{Bin}(n,1/t)\)). This proves the stated weighted conclusion.
 
-## 4. What does and does not transfer
+## 4. Square-root seeds each have diagonal-scale moment and copy the same physical high phases
+
+The Bernoulli bin partitions above may be defined on **all** of \(A\): color each actual root independently once, and intersect a global bin \(B_j\) with each disjoint role roster when reading its slot. This has exactly the independent distribution used in §3. Simultaneously, if \(s=n/t\), every global bin obeys the actual complex uniform estimate
+\[
+ \sup_\theta |F_{B_j}(\theta)-t^{-1}F_A(\theta)|
+       \ll \sqrt{s\log(2M)}+\log(2M).
+\]
+Indeed scalar Bernstein applied to the real and imaginary parts costs polynomially small failure of arbitrarily high order in \(M\) at each frequency. A grid of \(M^{O_f(1)}\) equally spaced angles suffices: the derivative of either sum is \(O_f(n(1+M)^3)\). Union bound over all bins and this grid; the same favorable partition still satisfies §3. Thus
+\[
+ T_8(B_j)\ll t^{-8}T+(\sqrt{s\log(2M)}+\log(2M))^8 .
+\]
+For **every fixed excess** one may take \(t=\lfloor\sqrt n\rfloor\) in the one-head theorem with fixed slack. Every bin has size comparable to \(\sqrt n\) by the same binomial concentration and **whole** eighth moment \(O(Ln^2)\), which is diagonal scale for a bin, even if the original set violates the target. Each produces the seven true slot roles when its name is chosen everywhere; one can instead prescribe seven independent bin names. Since each root has fixed-role weighted degree at least \(U/(O(n))\), at least \(n^{1/2+\delta}/L\) weighted completions survive **every** such assignment. The score of each true binary pair drawn from two specified bins ranges in an early menu of size \(O(n)\); no arithmetic-progression structure of that menu is implied.
+
+In addition, if \(|F_A(\theta)|\ge n^{(3+\delta)/4-o(1)}\) then, for **all** these same bins and for that same angle,
+\[
+ F_{B_j}(\theta)=t^{-1}F_A(\theta)\{1+O(n^{-\delta/4+o(1)})\}.
+\]
+The error is complex, so this retains the phase, not just the modulus. This includes every dyadic band carrying \(T/L\), because its mass is bounded by \(O(V^4\int|F|^4)\ll L V^4 n^2\) at amplitude \(V\). Thus one may first fix many disjoint diagonal-scale *actual* dictionaries and then read the same high-band angles or original high-angle pair in each. It does not make a late prime-specific marked word survive without the matching conditional degree, nor does it imply any individual bin violates the endpoint: its inherited dominant-band contribution is only of order \(t^{-8}T\). No sparse random model for \(A\) enters.
+
+The [finite original seven-neighbor regression](https://github.com/Su-long-ai/math/actions/runs/48852072465/job/150219888823#step:40:1) checks 5,400 signed genuine words for \(x^3+5x\): three disjoint fixed seeds, each completing every one of 360 actual roots five times, including roots outside that seed. It tests the monochromatic repair and bounded weights, **not** the asymptotic exponents, the eight-role colorful conjunction, or every real angle.
+
+## 5. What does and does not transfer
 
 The dictionaries are made from actual roots of the fixed input, not from random generator values or abstract labels. For each already retained prefix one may even name the remainder bins after seeing the prefix or a later modulus. But if a *completion* rather than just its prefix must also obey a new prime-specific test, the test must already be in a mask with the required degree, or be proved separately. The bin names are not residue classes; the cubic images or their sevenfold sums need not be in short progressions. No contradiction with the \(n^5\) endpoint follows. A next useful test is whether a prime/carry or Fourier receiver can consume these simultaneous independent slot choices rather than requiring an unsupplied absolute score window.
