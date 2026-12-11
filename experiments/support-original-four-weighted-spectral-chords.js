@@ -7792,3 +7792,129 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     ...data,theta, samePositiveOldArc:true, finiteFixtureNotAnAsymptoticClaim:true
   });
 }
+
+/* Actual conservative vertex shifts, persistent native chart, and spread rigidity. */
+{
+  const cubic=(x,K=0)=>x*x*x+K*x, sq=x=>x*x;
+  const moment=(R,K=0)=>{
+    const [a,b,x,y]=R;
+    return {c:cubic(a,K)+cubic(b,K)-cubic(x,K)-cubic(y,K),
+      h:a+b-x-y,D:a*a+b*b-x*x-y*y};
+  };
+  const mv=(R,s)=>R.map(x=>x+s), sum=(a,b)=>a+b,
+    dis=(A,B)=>A.every(x=>!B.includes(x));
+  let factored=0,invalidZero=0,validZero=0;
+  for(const kap of [0,5,-3])for(let a=1;a<=22;++a)for(let b=a+1;b<=22;++b)
+    for(let x=1;x<=22;++x)for(let y=x+1;y<=22;++y){
+      const roots=[a,b,x,y],{c,h,D}=moment(roots,kap);
+      if(c===0)continue;
+      const B=x+y;
+      assert.equal(2*c,3*(B+h)*D+h*(-6*x*y-3*h*B-h*h+2*kap));
+      if(h===0){
+        assert.notEqual(D,0);
+        assert.equal(2*c,3*B*D);
+        assert.equal(sq(a-b)-sq(x-y),2*D);
+      }else{
+        const R=9*D*D+3*h**4+12*kap*h*h-12*h*c;
+        assert.equal((6*h*x-3*(D-h*h))*(6*h*y-3*(D-h*h)),R);
+        ++factored;
+        if(R===0){
+          if(new Set(roots).size===4)++validZero;else ++invalidZero;
+        }
+      }
+    }
+  assert(factored>1000&&invalidZero>0&&validZero===0);
+
+  // Sixteen original roots, one true c, p-native, and moment-persistent common translations.
+  const p=107,A=214,pairs=[[64,56],[46,34],[38,22],[32,8]], base=pairs.map(([r,s])=>[
+    (A-r)/2,(A+r)/2,(A-s)/2,(A+s)/2,
+  ]);
+  const native=base.flat();
+  assert.equal(new Set(native).size,16);
+  assert.equal(new Set(native.map(x=>cubic(x)%p)).size,16);
+  const lower=R=>cubic(R[2])+cubic(R[3]), upper=R=>cubic(R[0])+cubic(R[1]);
+  function edges(X){
+    const ret=[];
+    for(const i of [0,1])for(const j of [2,3]){
+      const u=upper(X[i])+lower(X[j]), v=lower(X[i])+upper(X[j]);
+      assert.equal(u,v);ret.push(u);
+    }
+    assert.equal(new Set(ret).size,4);
+    const K=lower(X[1])-lower(X[0]);assert(K!==0&&K%p===0);
+    assert.equal(ret[0]+ret[3],ret[1]+ret[2]);return ret;
+  }
+  edges(base);
+  const realShifts=[0,p,2*p,3*p], Xplus=new Set(native);
+  let changing=0;
+  for(const shift of realShifts){
+    const B=A+2*shift, X=base.map(R=>mv(R,shift));
+    for(const R of X){assert.deepEqual(moment(R),{c:720*B,h:0,D:480});XplusAdd(R);}
+    edges(X);
+    const W=X.map(R=>upper(R)+lower(R));
+    for(let j=0;j<4;++j){
+      assert.equal(2*W[j],B**3+B*(3*pairs[j][1]**2+1440));
+      if(shift!==0)assert.notEqual(W[j],upper(base[j])+lower(base[j]));
+      ++changing;
+    }
+    // Genuine 2D ambient representation of all four new literal quartet scores,
+    // including an exact modular check. No near-uniformity is claimed.
+    assert.equal((W[1]-W[0])*(pairs[2][1]**2-pairs[0][1]**2),
+                 (W[2]-W[0])*(pairs[1][1]**2-pairs[0][1]**2));
+    const q=127;assert.equal((W[3]-W[0])%q,(B*(3/2)*(pairs[3][1]**2-pairs[0][1]**2))%q);
+  }
+  function XplusAdd(R){for(const x of R)Xplus.add(x);}
+  assert.equal(Xplus.size,64);
+  const height=Math.max(...Xplus), theta=1/(10000*cubic(height));
+  for(const X of [native,[...Xplus]]){
+    const re=X.map(x=>Math.cos(2*Math.PI*theta*cubic(x))).reduce(sum,0);
+    assert(re>.999*X.length);
+  }
+
+  // All exact vertex pairs in a real raw stock at the same c; adversarial common
+  // and opposite velocity spread uses no invented moment points.
+  const c=moment(base[0]).c, byScore=new Map(), stock=[];
+  for(let a=1;a<=150;++a)for(let b=a+1;b<=150;++b){
+    const val=cubic(a)+cubic(b),R=byScore.get(val)??[];R.push([a,b]);byScore.set(val,R);
+  }
+  for(const [v,A0] of byScore){
+    const B0=byScore.get(v+c)??[];
+    for(const lo of A0)for(const hi of B0)if(dis(lo,hi))stock.push([...hi,...lo]);
+  }
+  assert(stock.length>4);
+  const target=base[0], spread=Array.from({length:161},(_,j)=>j-80).filter(j=>j!==0);
+  let matched=0,persistent=0, transientHits=0, upperSwap=0,noncentral=0;
+  for(const R of stock){
+    const {h,D}=moment(R), seen=[];
+    for(const vel of [-2,-1,1,2])for(const shift of spread){
+      const U=moment(mv(R,3+vel*shift)).c, V=moment(mv(target,7+shift)).c;
+      const P0=moment(mv(R,3)).c, Q0=moment(mv(target,7)).c;
+      assert.equal(U-P0,3*vel*shift*(D+6*h)+3*vel*vel*shift*shift*h);
+      if(U===V)seen.push([vel,shift]);
+    }
+    for(const vel of [-2,-1,1,2]){
+      const H=seen.filter(([w])=>w===vel);
+      if(H.length>2){
+        ++persistent;assert.equal(H.length,spread.length);
+        assert.equal(vel*vel*h,moment(target).h);
+        assert.equal(vel*(D+6*h),moment(target).D+14*moment(target).h);
+      }else transientHits+=H.length;
+      matched+=H.length;
+    }
+    for(const s of spread){
+      const a=R[0],b=R[1],N=cubic(a+s)+cubic(b-s);
+      if(N!==cubic(a)+cubic(b))continue;
+      if(a+b!==0){
+        ++noncentral;assert(a+s===b&&b-s===a);
+        ++upperSwap;
+      }
+    }
+  }
+  assert(persistent>0&&matched>=persistent*spread.length);
+  assert(noncentral===upperSwap&&upperSwap>0);
+  console.log('actual native conservative translates and opposite shifts',{
+    p,actualNativeRootCount:native.length,changing,expandedRawSize:Xplus.size,
+    height,theta,actualStock:stock.length,factored,nonproperZero:invalidZero,
+    properZero:validZero,persistent,transientHits,matched,upperSwap,
+    originalAndTranslatedEdgesExact:true,twoDimensionalLiteralSpread:true,
+  });
+}
