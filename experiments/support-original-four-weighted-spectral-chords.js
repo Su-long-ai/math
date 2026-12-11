@@ -7521,3 +7521,138 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     });
   }
 }
+
+/* Same old-p, same head, genuinely weighted private 16-root projection. */
+{
+  const n=48, p=59n, root=Array.from({length:n},(_,i)=>48n*BigInt(i+1));
+  const s=x=>x**3n, plus=(A,B)=>A.reduce((r,x)=>r+s(x),0n);
+  const rootByP=new Map(root.map(x=>[mod(s(x),p),x]));
+  assert.equal(rootByP.size,n);
+  const R=new Map(), allScore=new Map(), allPair=[];
+  const goodDis=(A,B)=>A.every(x=>!B.includes(x));
+  for(const x of root)for(const y of root)add(allScore,s(x)+s(y),1n);
+  for(let i=0;i<n;++i)for(let j=i+1;j<n;++j){
+    const x=root[i],y=root[j],score=s(x)+s(y),r=mod(score,p), H=R.get(r)??[];
+    const chord={x:[x,y],score,r};H.push(chord); R.set(r,H);allPair.push(chord);
+  }
+  assert([...R.values()].every(H=>H.length<=n));
+  const byC=new Map();
+  for(const H of R.values())for(const L of H)for(const U of H){
+    const c=U.score-L.score;
+    if(c<=0n||!goodDis(L.x,U.x))continue;
+    const vs=byC.get(c)??[];
+    vs.push({lo:L,up:U,all:[...L.x,...U.x]});byC.set(c,vs);
+  }
+  const head=root[0], physical=[], rowsByKey=new Map(), vBest=new Map();
+  // Near-full true centered circular arc: use the original |Ghat(score)/r4(score)|^2.
+  const max4=4*Number(s(root[n-1])), rho=.001/max4, scale=2*Math.PI*rho;
+  const quad=Array.from({length:48},(_,i)=>{
+    const theta=-rho+(i+.5)*2*rho/48;
+    let r=0,m=0;
+    for(const x of root){r+=Math.cos(2*Math.PI*Number(s(x))*theta);m+=Math.sin(2*Math.PI*Number(s(x))*theta);}
+    assert(Math.hypot(r,m)>.999*n);
+    const a=r*r-m*m,b=2*r*m;
+    return [theta,a*a-b*b,2*a*b];
+  });
+  // For all actual score frequencies each term of the exact integral has positive sinc.
+  const shape=new Map();
+  const wt=z=>{
+    if(shape.has(z))return shape.get(z);
+    let r4=0n;
+    for(const [e,m] of allScore)r4+=m*(allScore.get(z-e)??0n);
+    assert(r4>0n && z>=0n && Number(z)<=max4);
+    assert(scale*max4<.01);
+    let g=0;
+    for(const [theta,w,h] of quad)g+=w*Math.cos(2*Math.PI*Number(z)*theta)+h*Math.sin(2*Math.PI*Number(z)*theta);
+    g*=2*rho/quad.length;
+    // Same common factor in all four-score weights; global normalization cancels it.
+    const ratio=(g/(Number(r4)*2*rho*n**4))**2;
+    assert(ratio>0 && ratio<=2);shape.set(z,ratio);return ratio;
+  };
+  for(const [c,vs] of byC)if(vs.length>=4)for(const A of vs){
+    if(A.lo.r===0n||!A.lo.x.includes(head))continue; // genuine smooth old residue
+    for(const B of vs){
+      const u=A.lo.score,v=B.lo.score,k=v-u;
+      if(B.lo.r!==A.lo.r||k===0n||k===c||k===-c||!goodDis(A.all,B.all))continue;
+      const key=[u,v,c].map(String).join(',');
+      let got=0;
+      for(let i=0;i<vs.length && got<3;++i){
+        const C=vs[i];
+        if(!goodDis(C.all,A.all)||!goodDis(C.all,B.all))continue;
+        for(let j=i+1;j<vs.length && got<3;++j){
+          const D=vs[j];
+          if(!goodDis(D.all,A.all)||!goodDis(D.all,B.all)||!goodDis(D.all,C.all))continue;
+          const y=C.lo.score,z=D.lo.score,S=[c+u+y,c+u+z,c+v+y,c+v+z];
+          if(new Set(S).size!==4)continue;
+          assert.equal(new Set([...A.all,...B.all,...C.all,...D.all]).size,16);
+          assert.equal(c%p,0n);assert.equal(k%p,0n);
+          assert.equal(rootByP.get(mod(v-s(head),p)),A.lo.x.find(x=>x!==head));
+          assert.equal(plus([...A.up.x,...C.lo.x]),S[0]);
+          assert.equal(plus([...A.lo.x,...C.up.x]),S[0]);
+          assert.equal(plus([...B.up.x,...D.lo.x]),S[3]);
+          assert.equal(plus([...B.lo.x,...D.up.x]),S[3]);
+          assert.equal(S[0]+S[3],S[1]+S[2]);
+          const w=wt(S[1])*wt(S[3]);
+          physical.push({u,v,c,k,y,z,key,w});
+          if(!rowsByKey.has(key))rowsByKey.set(key,{u,v,c,k,key});
+          if(vBest.has(v))assert.equal(vBest.get(v),k);
+          else vBest.set(v,k);
+          ++got;
+        }
+      }
+    }
+  }
+  assert(physical.length>20&&rowsByKey.size>10&&physical.length>rowsByKey.size);
+  const rs=[...rowsByKey.values()], uSet=new Set(rs.map(r=>r.u)), vvSet=new Set(rs.map(r=>r.v));
+  const uv=new Map(), uvc=new Map(), cc=new Map();
+  for(const r of rs){
+    const v=uv.get(r.u)??new Set();v.add(r.v);uv.set(r.u,v);
+    const uvKey=[r.u,r.v].join(','), c=uvc.get(uvKey)??new Set();c.add(r.c);uvc.set(uvKey,c);
+    const by=cc.get(r.c)??new Set();by.add(r.key);cc.set(r.c,by);
+  }
+  assert(uSet.size<=n&&[...uv.values()].every(S=>S.size<=n)&&[...uvc.values()].every(S=>S.size<=n));
+  for(const [c,B] of cc)assert(B.size<=byC.get(c).length);
+  assert.equal(new Set(rs.map(r=>[r.v,r.k].join(','))).size,vvSet.size);
+  const floatAdd=(M,k,w)=>M.set(k,(M.get(k)||0)+w);
+  const hist=(D,read)=>{const B=new Map();for(const d of D)floatAdd(B,read(d),d.w);return B;};
+  const col=(D,read)=>[...hist(D,read).values()].reduce((a,b)=>a+b*b,0);
+  const Qbank=[11n,13n,17n,19n,23n,29n,31n,37n,41n,43n,47n,53n,61n,67n,71n,73n,79n,83n,89n,97n,101n];
+  let tripleCellTests=0, literalMerges=0, trueCleanRows=0, actualShears=0, underVol=0, candidateHits=0;
+  const Z=physical.reduce((a,b)=>a+b.w,0);
+  for(const d of physical)d.w/=Z;
+  for(const q of Qbank){
+    const goodMap=new Map(), key=(...xs)=>xs.map(x=>String(mod(x,q))).join(',');
+    const inj=(x,B)=>[...B].filter(y=>mod(x-y,q)===0n).length===1;
+    for(const r of rs)if(inj(r.u,uSet)&&inj(r.v,uv.get(r.u))&&inj(r.c,uvc.get([r.u,r.v].join(',')))){
+      const K=key(r.u,r.v,r.c);if(goodMap.has(K))assert.equal(goodMap.get(K),r.key);
+      goodMap.set(K,r.key);
+    }
+    const pool=physical.filter(r=>goodMap.get(key(r.u,r.v,r.c))===r.key);
+    trueCleanRows+=goodMap.size;
+    if(pool.length===0)continue;
+    const chk=hist(pool,r=>key(r.u,r.v,r.c));
+    assert.equal(chk.size,goodMap.size);
+    const maxExact=Math.max(...hist(physical,r=>r.key).values());
+    assert([...chk.values()].every(z=>z<=maxExact+1e-13));
+    for(const r of pool){
+      const all=[...goodMap.values()];assert(all.includes(r.key));++tripleCellTests;
+      const candidates=[...vvSet].filter(x=>mod(x-r.v,q)===0n).length;candidateHits+=candidates;
+      const rr=pool.filter(v=>key(r.v,r.c)===key(v.v,v.c)&&r.v!==v.v);
+      if(rr.length)++literalMerges;
+    }
+    const cvk=col(pool,r=>key(r.u,r.v,r.c)), VV=col(pool,r=>key(r.v)), UV=col(pool,r=>key(r.u,r.v));
+    let mean=0;
+    for(let a=0n;a<q;++a){ mean+=col(pool,r=>key(r.v,r.c+a*r.u));++actualShears; }
+    assert(Math.abs(mean/Number(q)-cvk-(VV-UV)/Number(q))<1e-12);
+    const VKYZ=hist(pool,r=>key(r.v,r.k,r.y,r.z)).size;
+    assert(VKYZ<=vvSet.size*Number(q*q));
+    if(VKYZ<Number(q)**4)++underVol;
+  }
+  assert(tripleCellTests>10&&trueCleanRows>10&&actualShears>50&&underVol>1);
+  assert(literalMerges>0&&candidateHits>tripleCellTests);
+  console.log('actual fresh signed native weighted literal and affine readings',{
+    n,p:String(p),fixedHead:String(head),smooth:true,rectangles:physical.length,rows:rs.length,
+    exactV:vvSet.size,tripleCellTests,trueCleanRows,literalMerges,actualShears,underVol,candidateHits,
+    finiteFixtureNotAnAsymptoticClaim:true
+  });
+}
