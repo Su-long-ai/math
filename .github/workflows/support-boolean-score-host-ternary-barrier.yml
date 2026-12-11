@@ -1,0 +1,18 @@
+name: Boolean score host ternary barrier
+on:
+  push:
+    branches: [support/boolean-score-host-ternary-barrier]
+    paths:
+      - 'experiments/support-boolean-score-host-ternary-barrier.py'
+      - '.github/workflows/support-boolean-score-host-ternary-barrier.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    name: Exact ternary constants and true signed cubic ledger
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B experiments/support-boolean-score-host-ternary-barrier.py
