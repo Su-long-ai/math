@@ -44,6 +44,53 @@ Use the genuine four signed raw bands as a fixed integer alphabet of $4m$ roots 
  b(t)=F(L(t))=-63t^3+189h^2t-4095h^3/8,\qquad
  b(h+s)-b(h)=-189h s^2-63s^3 .
 \]
-The lower score is stationary at the centre $t=h$ and changes by order $h m^2\asymp m^4$ across the true shell of width $m<q$. With a fixed actual first row and three free distinct parameters, the resulting genuine private sixteen-root boxes have zero linearized score rank at the centre of the entire raw affine product shell, but the convex hull of their true score triples has volume $\asymp m^{12}$. One may omit finitely many repeated score constraints: $b(t)$ is injective on this parameter range, and each prohibited equality among different pair sums determines one unread score, costing $O(m^2)$ triples. Physical overlaps are exactly repeated parameters here.
+The lower score is stationary at the centre $t=h$ and changes by order $h m^2\asymp m^4$ across the true shell of width $m<q$. With a fixed actual first row and three free distinct parameters, the resulting genuine private sixteen-root boxes have zero linearized score rank at the centre of the entire raw affine product shell, but the convex hull of their true score triples has volume $\asymp m^{12}$. For instance, take seven disjoint short parameter intervals at fixed separated fractions of \([1,m]\), away from the fixed first parameter. For each of the three free coordinates prescribe pairs of low/high blocks among them. Each of four independent corners of the resulting true score cuboid has \(\gg m^3\) candidate triples, and the tetrahedron joining these four sufficiently narrow corner blocks has volume \(\gg m^{12}\). Omitting \(O(m^2)\) triples leaves all four corners. One may omit finitely many repeated score constraints: $b(t)$ is injective on this parameter range, and each prohibited equality among different pair sums determines one unread score, costing $O(m^2)$ triples. Physical overlaps are exactly repeated parameters here.
 
 At every prime $q>m$ with $q>7$, each score residue reads at most three true parameters, since the displayed cubic in $s$ retains nonzero leading coefficient. The complete true three-coordinate product therefore occupies at least $(m/3)^3$ residue cells; a bounded-degree late surface has only $O(d/m)$ true mass by the same leading-coefficient argument as §4 of d66b2641. This is a genuine critical-height obstruction to trying to infer small score volume or an extra polynomial solely from low Jacobian rank on a raw lift shell. It is a **matched affine-line family**, already payable in the pure-cube line stratum, and it supplies only $(m/3)^3$, not the considerably stronger $q^{3-o(1)}$ for power-superlinear $q$. It is not asserted to satisfy the old-prime score-injective signed source; no unrelated angle is relabeled as that source. A genuinely line- and parabola-free wide fixed-gap example is known [here](support-cayley-wide-line-free-fixed-gap.md), but at noncritical raw height and also at only linear depth.
+
+
+## 4. Height separation gives an absolute exclusion even for late ordinary \(q\)-progression windows
+
+This variant **rebuilds** the near-full source, in its original order. It does not silently cut a fixed law from §1 after the signs, angle, head, or bins have been selected. Let \(0<\epsilon<\delta\) be fixed and set
+\[
+ X=n^{1+\delta-\epsilon},\qquad B=X^{2/3}n^{(\delta-\epsilon)/3}
+        =n^{2/3+\delta-\epsilon}.
+\]
+Discard the genuinely active original edges touching these two classes of four-root vertices:
+
+1. The largest raw magnitude is \(\asymp D\), and the third-largest is at most \(D^{2/3}n^{(\delta-\epsilon)/3}\). This costs \(Ln^{5+\delta-\epsilon}\) unmarked, by [the height-separated fixed-gap receiver](support-height-separated-fixed-gap-and-far-line.md#1-actual-height-separation-is-already-payable), using the actual four-root vertex labels. Fixed dyad constants may be absorbed by reducing \(B\) by an absolute factor.
+2. All four raw magnitudes are \(\le X\). Write \(A_0=A\cap[-X,X]\) in the fixed integral depressed coordinate. The original raw-support Hua upper is \(T_8(A_0)\ll L |A_0|^4 |A_0-A_0|\ll Ln^4(1+X)\). Four such roots versus four from \(A\) cost at most \((T_8(A_0)T_8(A))^{1/2}\) by Cauchy on the original exact four-score counts, including the actual sign convention by the even moments. Hence this deletion costs \(\ll L T n^{-\epsilon/2}\) unmarked.
+
+For completeness the Hua upper here has no interval-density hypothesis. With \(F(\theta)=\sum_{x\in A_0}e(f(x)\theta)\), write \(|F|^2=|A_0|+\sum_{d\ne0}G_d\) where \(G_d\) is the genuine raw-difference sum. Cauchy over the actual difference set gives
+\[
+ T_8(A_0)\ll |A_0|^2 T_4(A_0)+
+ |A_0-A_0|\sum_{d\ne0}\int_{\mathbb T}|G_d|^2 |F|^4.
+\]
+For fixed four raw roots on the other side of the resulting equation, a nonzero target for \(f(x+d)-f(x)-f(y+d)+f(y)\) makes the two nonzero integers \(d,x-y\) divisors of a fixed polynomial-height integer and then fixes \(x+y\) by the linear third factor \(3a(x+y+d)+2b\). A zero target requires \(x=y\) or fixes \(x+y\) for each \(d\), giving \(O_f(\sum_d r_d T_4(A_0))\) with \(r_d=\#\{x:x,x+d\in A_0\}\). Both cases are \(\ll L|A_0|^4\).
+
+For a marked edge the nonzero true gap \(c\), unchanged by these deletions, has only \(O(1)\) prime divisors in the original dyad. The two unmarked costs therefore incur only \(\ll LTn^{-\epsilon/2}/P\) average active-edge loss. For most qualifying primes, this is power-small relative to the original dense-native edge lower. Make these deletions on the original real vertices before choosing the edge-rich dyad and running its direct Gram: the degree and collision **upper** bounds continue to hold by domination, and the edge lower is still of the requisite size. In the near-full regime the original relative Gram and then the original angular and early-bin selections can run on that pruned stock. If using a general-amplitude version, require this true edge deletion to be power-small against whatever lower and gate are actually supplied; this is not a claim at arbitrary \(\lambda\) or for a prechosen angular population.
+
+Each surviving lower binary pair of the two row vertices and the two column vertices has at least one real raw magnitude \(\gg_f B\). Indeed its vertex has maximum \(>X\), and if both lower roots were below the threshold \(B\) it would lie in the first deletion. For every real interval of length \(S\), the number of actual lower pairs at such a score is
+\[
+                   \ll L n\left(1+\frac{S}{D_q B^2}\right),
+       \qquad D_q =
+       \begin{cases}
+          1 &\text{no residue restriction};\\
+          q &\text{one specified score residue at fresh prime }q.
+       \end{cases}                                                 \tag{13}
+\]
+To see this, choose the companion root (at most \(n\) choices), restrict the designated larger root to either fixed-sign monotone half-line \(|x|\gg B\), and use \(|f'|\gg_f B^2\). It lies in an interval of length \(O_f(S/B^2)\); in the residue case it lies in at most three classes modulo \(q\) from its genuine cubic congruence. Omit the finitely many primes where that cubic loses its fixed leading coefficient. All choices may depend on the old physical head, original angle, early colors and later \(q\).
+
+In this rebuilt d66b2641 law an interval for \(v\) may use that entire early information. Each exact \(v\) has row-fibre cost \(Ln\) and column stock at most \(LQ^2\), as in d66b2641. For \(y\) additionally permit dependence on the entire physical row, and for \(z\) on the row plus first complete physical column. At fixed row each interval allows the displayed number of lower pairs and only \(L\) opposite exact pairs, because \(c\) is now fixed, with total stock \(O(Q)\) in the other column. Divide by the actual positive returned mass, or by \(D_r\) for columns, to obtain
+\[
+ \begin{split}
+ \mathrm{mass}(v\text{ window})&\ll
+    \frac{L t^{15}n^2P^2}{\lambda T}
+         \left(1+\frac{S}{D_q B^2}\right),\\
+ \mathrm{mass}(y\text{ window}\mid r),\
+ \mathbb E_{u\mid r}\mathrm{mass}(z\text{ window}\mid r,u)&\ll
+    \frac{L t^8 n}{\lambda Q}
+         \left(1+\frac{S}{D_q B^2}\right).
+ \end{split}
+\]
+Thus widths \(S\le D_q B^2 n^\eta\) are power-small for any fixed \(\eta<\delta-2\sigma-15a-\ell\) with slack. Choosing the last interval after the true first column also pays \(|y-z|\le S\), or an actual adaptive short true progression for \(z-y\) with ordinary pitch \(q\). This is a **one-coordinate**, uniform geometric upper; it does not imply three-dimensional volume compression, and no such late window is shown to carry large capture in the first place.
