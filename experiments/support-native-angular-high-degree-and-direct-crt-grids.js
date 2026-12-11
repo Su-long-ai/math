@@ -521,3 +521,119 @@ const overlapCubic=[-11,-10,-8,-7,-5,-3,-2,-1,0,1,2,4,7,8,10,12];
 console.log(JSON.stringify({outcomes,alias,chord:chordAudit(),endpoint:endpoint(),
   progressionOverlap:{pure:overlapStar(overlapCubic,x=>x**3),
     nonpure:overlapStar(overlapCubic,x=>x**3+2*x),conditionedNativePitch:conditionedNativePitch()}},null,2));
+
+function signedPrimitiveAudit(A,f,v,q){
+  const gcd=(a,b)=>b?gcd(b,a%b):a,Q=v*q,N=Q*256;
+  assert.equal(gcd(v,q),1);
+  const S=rawScores(A,f),n=S.length;
+  const small=new Map(),masks=new Map(),add=(m,k,z)=>m.set(k,(m.get(k)||0)+z);
+  // Integer quartet records use the actual signs ++--; their match
+  // has eight different raw roots, not just two different scores.
+  for(let a=0;a<n;++a)for(let b=0;b<n;++b)
+    for(let c=0;c<n;++c)for(let d=0;d<n;++d){
+      const t=S[a]+S[b]-S[c]-S[d];
+      add(small,t,1);
+      if(!t||t%v||a===b||a===c||a===d||b===c||b===d||c===d)continue;
+      if(!masks.has(t))masks.set(t,new Map());
+      add(masks.get(t),(1<<a)|(1<<b)|(1<<c)|(1<<d),1);
+    }
+  const actual=new Map();
+  for(const [t,C] of masks){
+    let count=0;
+    for(const [a,r] of C)for(const [b,s] of C)if(!(a&b))count+=r*s;
+    if(count){
+      assert(count<=small.get(t)**2);
+      actual.set(t,count);
+    }
+  }
+  for(const [t,x] of actual)assert.equal(x,actual.get(-t));
+  assert(actual.size>=4);
+  assert(2*Math.max(...[...actual.keys()].map(Math.abs))<N);
+  const amplitude=Array.from({length:N},(_,j)=>abs(evaluate(S,j/N)));
+  const gamma=Array.from({length:q},(_,a)=>
+    [...actual].reduce((s,[t,w])=>s+w*Math.cos(tau*a*(t/v)/q),0));
+  const ram=Array.from({length:Q},(_,k)=>
+    Array.from({length:Q},(_,ell)=>ell).filter(ell=>gcd(ell,Q)===1)
+      .reduce((x,ell)=>x+Math.cos(tau*ell*k/Q),0)/Q);
+  const eps=7e-7, near=(a,b)=>assert(Math.abs(a-b)<=eps*(1+Math.max(Math.abs(a),Math.abs(b))),[a,b]);
+  const result=[];
+  for(const [lo,hi] of [[.36,.72],[.43,.81],[.50,.87]]){
+    const g=amplitude.map(x=>x>=lo*n&&x<hi*n?x**4:0);
+    const picked=g.reduce((s,x)=>s+(x>0),0);
+    assert(g[0]===0&&picked>0&&picked<N);
+    const step=N/Q;
+    const H=Array.from({length:Q},(_,i)=>
+      g.reduce((s,x,j)=>s+x*g[(j+i*step)%N],0)/N);
+    const fold=Array.from({length:N/v},(_,j)=>
+      Array.from({length:v},(_,i)=>g[j+i*N/v]).reduce((a,b)=>a+b,0)/v);
+    const h=Array.from({length:q},(_,a)=>{
+      const x=Array.from({length:v},(_,i)=>H[a+i*q]).reduce((a,b)=>a+b,0)/v;
+      const real=fold.reduce((s,w,j)=>s+w*fold[(j+a*step)%(N/v)],0)/(N/v);
+      near(x,real);
+      return x;
+    });
+    const joint=h.reduce((s,x,a)=>s+x*gamma[a],0)/q;
+    const axisV=Array.from({length:q},(_,j)=>H[j*v]*gamma[mod(j*v,q)]).reduce((a,b)=>a+b,0)/Q;
+    const axisQ=h[0]*gamma[0]/q;
+    const axisIntersect=H[0]*gamma[0]/Q;
+    const unit=Array.from({length:Q},(_,l)=>l).filter(l=>gcd(l,Q)===1);
+    const jointUnit=unit.reduce((s,l)=>s+H[l]*gamma[l%q],0)/Q;
+    {
+      // For a general v, this checks the two specified axes as a union,
+      // not claiming there are no additional axes at proper factors of v.
+      const twoAxesComplement=H.reduce((sum,x,l)=>sum+((l%v&&l%q)?x*gamma[l%q]:0),0)/Q;
+      near(twoAxesComplement,joint-axisV-axisQ+axisIntersect);
+    }
+    const discretePower=(data,k)=>{
+      let a=0,b=0;
+      for(let j=0;j<data.length;++j){
+        const x=tau*mod(k,data.length)*j/data.length;
+        a+=data[j]*Math.cos(x);b+=data[j]*Math.sin(x);
+      }
+      return [a/data.length,b/data.length];
+    };
+    const four=H.map((_,k)=>discretePower(H,k));
+    const axial=Array.from({length:q},(_,i)=>H[i*v]);
+    const fourQ=axial.map((_,k)=>discretePower(axial,k));
+    let diag=0,fromJoint=0,fromAxis=0,fromRam=0;
+    for(const [t,w] of actual){
+      const G=discretePower(g,t);
+      diag+=w*(G[0]**2+G[1]**2);
+      assert(Math.abs(four[mod(t,Q)][1])<=eps*(1+H[0]));
+      assert(four[mod(t,Q)][0]>=-eps*(1+H[0]));
+      fromJoint+=w*four[mod(t,Q)][0];
+      fromAxis+=w*fourQ[mod(t,q)][0]/v;
+      for(let k=0;k<Q;++k)fromRam+=w*four[k][0]*ram[mod(k+t,Q)];
+    }
+    near(joint,fromJoint);
+    near(axisV,fromAxis);
+    near(jointUnit,fromRam);
+    assert(joint>=diag-eps*(1+diag)&&v*axisV>=diag-eps*(1+diag));
+    assert(diag>0);
+    const Hcap=Math.max(...h);
+    for(const a of Array.from({length:q},(_,i)=>i)){
+      const lifts=unit.filter(l=>l%q===a),
+        gap=lifts.reduce((s,l)=>s+H[l],0)/v;
+      assert(gap<=h[a]+eps);
+      assert(gap<=Hcap+eps);
+      if(lifts.length)assert(Math.max(...lifts.map(l=>H[l]))>=gap-eps);
+    }
+    const good=unit.filter(l=>H[l]>eps&&gamma[l%q]>eps);
+    const central=small.get(0)*g.reduce((a,b)=>a+b,0)/N;
+    const R={v,q,lo,hi,picked,properActiveLagNames:actual.size,
+      centralMixed:central,S:h[0],I0:diag,joint,signedNonunitAxis:axisV,
+      signedAxisAlias:v*axisV-diag,proofProductPrimitive:jointUnit,
+      goodPrimitiveLifts:good.length,Hcap,liftOverFoldCap:good.filter(l=>H[l]>Hcap*(1+1e-4)).length,
+      mostNegativePrimitiveLedger:Math.min(...unit.map(l=>gamma[l%q]))};
+    result.push(R);
+  }
+  return result;
+}
+const trueSignedPrimitive=[
+ {name:'pure-primary',rows:signedPrimitiveAudit(Array.from({length:16},(_,i)=>i+1),x=>x**3,5,23)},
+ {name:'nonpure-composite',rows:signedPrimitiveAudit(Array.from({length:16},(_,i)=>i-7),x=>x**3+x,6,29)}
+];
+assert(trueSignedPrimitive.every(set=>set.rows.some(row=>row.goodPrimitiveLifts>0)));
+assert(trueSignedPrimitive.some(set=>set.rows.some(row=>row.mostNegativePrimitiveLedger<0)));
+assert(trueSignedPrimitive.some(set=>set.rows.some(row=>row.S>row.centralMixed)));
+console.log(JSON.stringify({trueSignedPrimitive},null,2));
