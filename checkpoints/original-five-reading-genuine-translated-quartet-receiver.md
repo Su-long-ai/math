@@ -1,0 +1,68 @@
+# Genuine quartet sums on finitely many translated copies of the original cubic alphabet
+
+**New physical distinction.** The earlier [five true readings and fixed scalar interpolants](original-early-colorful-native-signed-sixteen-root-rectangles.md#four-nearly-uniform-readings-of-the-same-true-gap-not-just-support-size) gave nearly uniform four-coordinate *formal* combinations, not new cubic scores. At the critical height \(M=n^{2+o(1)}\) the positive native rectangle source now yields such near-uniformity for four **literal quartet sums of the same fixed cubic**, using one fixed enlarged alphabet \(A^+\) of at most \(9n\) roots in a height-\(O(M)\) interval. Only translations are needed (no raw dilation). Nothing is assumed about sparsity or structure beyond that same positive source.
+
+More precisely use the preceding genuine \(p,\theta\), first-lower head, fifteen named raw bins, and their unchanged probability law \(\mu\) on complete private physical rectangles. Write \(w_i\) for their four lower binary scores (\(u,v,y,z\)); the upper binary pairs have the same individual gap \(c\) and true raw roots \(a_i,b_i\), so \(f(a_i)+f(b_i)=w_i+c\). There are eight fixed **integer** translations \(s_i,t_i\), all multiples of the original \(p\), of size \(O(M)\), such that at almost every fresh bank prime \(q\asymp Q_f=n^{1+b}\) these four true quartets
+\[
+        w_i+f(a_i+s_i)+f(b_i+t_i)\pmod q,\qquad 1\le i\le4,        \tag{1}
+\]
+are jointly within a power-small total variation distance of uniform on \(\mathbb F_q^4\). The output uses \(A^+=A\cup\bigcup_i(A+s_i)\cup\bigcup_i(A+t_i)\); the eight image intervals may be made disjoint from each other and from \(A\), so these are sixteen distinct true raw entries on the one enlarged alphabet. At the old prime these very integer readings reduce to \(2w_i\), since \(p\mid c\). The law, head and real phase are the original ones transported on the records; (1) does **not** assert that four new sums are equal or that \(F_{A^+}\) has the original phase. Nor does it claim the translated roots belong to the starting \(A\).
+
+The exponent margins can always be chosen in the near-full branch for every fixed excess, and in the all-dominant-amplitudes branch \(\delta>2/3\) of the preceding note. For an explicit safe choice, write \(\lambda\ge n^{-\ell}/L\) for its genuine positive-angle threshold, \(d_0=\min(1,\delta-\ell)>0\). Take \(\sigma=b=a=\eta=d_0/1000\) for the old-prime exponent \(P=n^{1+\sigma}\), new exponent \(b\), fifteen-bin exponent \(a\), and subprobability trim exponent \(\eta\), respectively, with a slight reduction if required by the old proper gate. The argument below states the losses, allowing many other choices.
+
+## 1. A sparse law on five measured residues, but no residual atom as large as \(q^{-4}\)
+
+Use the row-tree and the column upper/lower bounds of [the five-coordinate proof](original-early-colorful-native-signed-sixteen-root-rectangles.md#5-the-old-residue-tree-decodes-the-whole-physical-row-at-the-same-fresh-prime). Its clipping \(H=n^\eta\) gives, at each fresh \(q\), a subprobability on physical records with mass \(m_q\) and
+\[
+ \mathbf E_q(1-m_q)\ll L(n/Q_f+1/H),\qquad
+ \sup_{c,w_1,\ldots,w_4\bmod q}\ \mu_q^{\rm sub}(c,w_1,\ldots,w_4)
+   \le A_*=H^2/(S Q_f^2),
+ \qquad S=\lambda T/(L nP^2t^7).
+\]
+Thus \(Q_f^4 A_*\le n^{-\delta+\ell+2\sigma+7a+2b+2\eta+o(1)}\). The subprobability is on the actual old records: a cell in the five score coordinates may have multiple physical lifts. All collision bounds below either apply pointwise to any two lifts, or explicitly count the exceptional **physical** pairs before reduction/clipping. A marginal one-lower-score residue of the clipped measure has mass at most \(q^4 A_*\).
+
+## 2. The nondegenerate physical collision is an affine conic, not a formal linear hash
+
+Write \(f(X)=A_0X^3+B_0X^2+C_0X+E_0\), \(A_0\ne0\), and \(\kappa=C_0-B_0^2/(3A_0)\). Ignore finitely many bad fresh characteristics. In one coordinate take two actual records and write \(\Delta w=w-w'\), \(h_1=a-a'\), \(h_2=b-b'\). After translating the two shift variables separately by their respective midpoints and by \(B_0/(3A_0)\), collision of their two outputs becomes
+\[
+      3A_0 h_1\,X^2+3A_0 h_2\,Y^2=-\Psi/4,\qquad
+      \Psi=4\Delta w+A_0(h_1^3+h_2^3)+4\kappa(h_1+h_2).           \tag{2}
+\]
+This follows by differencing the *original* cubic at the same shift. If \(h_1 h_2\Psi\ne0\bmod q\), this conic has \(q+O(1)\) points, and its complete additive Fourier coefficient at any nonzero dual vector is \(O(\sqrt q)\). Indeed introduce its additive-character multiplier, evaluate two quadratic Gauss sums, and get one Kloosterman sum with nonzero parameter from \(\Psi\); if the other parameter vanishes the sum is bounded. See [Weil, On Some Exponential Sums (1948)](https://pmc.ncbi.nlm.nih.gov/articles/PMC1079093/), also the explicit [Kloosterman bound, Theorem 5](https://www.math.toronto.edu/swastik/courses/rutgers/finitefields-F13/polycharsum.pdf#page=5). This is a fixed-degree finite-field estimate; it does not assume a distribution of the sparse original roots.
+
+Choose the two shifts independently from progressions of \(N=\lfloor M/(20p)\rfloor\) multiples of \(p\), with arbitrary shifts by multiples of \(p\) to position their image intervals. At critical height \(N=n^{1-\sigma+o(1)}<q\). Completion over the two genuine intervals (each Fourier \(\ell^1\) norm \(\ll q\log q\) in the unnormalized convention) gives collision probability
+\[
+ \frac1q\left(1+O\!\left(q^{-1}+q^{3/2}\log^2 q/N^2\right)\right)  \tag{3}
+\]
+in the nondegenerate case. In any remaining case where the bivariate polynomial is not identically zero, the elementary grid-root bound is at most \(2/N\); this is a coarse **upper**, not (3). For \(\Delta c\ne0\bmod q\) the collision polynomial is nonzero in every coordinate: if both raw differences vanish, the upper scores agree, so \(\Delta w=-\Delta c\ne0\). If \(\Delta c=0\bmod q\) it is nonzero on each coordinate having \(\Delta w\ne0\), by setting both shifts to zero, which yields \(2\Delta w\).
+
+## 3. Exceptional conics are rare in the true weighted population
+
+Take two independent records from the fixed, **unclipped** original law for the integer-exception estimates. In a row coordinate, a specified exact upper raw entry of the second record, in addition to its fixed first lower head, leaves at most \(Ln^2\) row words (the old residue and exact score caps in [§2](original-early-colorful-native-signed-sixteen-root-rectangles.md#2-actual-native-row-and-column-counts)). This pays \(h_1=0\) or \(h_2=0\). To pay the exact \(\Psi=0\) with \(\Delta w\ne0\), fix the first record. Once the second lower score \(w'\) is fixed, its upper raw differences satisfy
+\[
+        (A_0h_1^3+4\kappa h_1)+(A_0h_2^3+4\kappa h_2)
+                        = -4(w-w')\ne0 .
+\]
+After clearing fixed denominators the usual signed-sum factorization of an odd cubic gives at most \(L\) genuine choices for \((h_1,h_2)\). If this is the first row, choose the mate of its pinned lower head (\(\le n\)); the now-known upper pair fixes \(c'\). In the second row of that same row word, its lower pair is in the known old residue (\(\le n\) choices), and its upper score is exact. If instead this is the second row, choose its lower pair (\(\le n^2\)), get the divisor-many upper pairs, then use the first lower head and the known old residue to recover its mate, and its upper score is exact. Both ways cost \(Ln^2\) genuine row words, each with at most \(LQ^2\) completed-column weight.
+
+For a column, condition on the entire second physical row, so \(c'\) is known. A specified upper raw entry costs \(Ln\) possibilities for this column. For \(\Psi=0\), substitute \(w'=f(a')+f(b')-c'\) in (2). Once \(a'\) is chosen, this is a cubic in \(b'\) with leading coefficient \(-5A_0\ne0\) over the integers. Thus there are \(O(n)\) upper pairs, and then at most \(L\) lower pairs by the noncentral exact score. The other column has at most \(O(Q)\) choices. Recall that the prescribed eight bins still have positive total weight \(\ge\lambda Q^2/(Lt^8)\) for each true retained row. All weights per record are bounded by \(L\).
+
+Using the true complete weight \(\ge\lambda TQ^2/(LnP^2t^{15})\) from the parent note, the exceptional exact-equality costs just proved are
+\[
+    L\big(n^{-\delta+2\sigma+\ell+15a}
+            + n^{-\delta+\ell+8a}\big).                            \tag{4}
+\]
+A nonzero integer \(h_i\) or cleared \(\Psi\) can vanish at only \(L\) bank primes, so costs a further \(L/Q_f\) in the average; these comparisons use the fixed unclipped law, and hence remain uppers after clipping. If a lower difference vanishes modulo \(q\), use the clipped marginal \(q^4A_*\) directly. Combining the finitely many coordinate exceptions, the mean exceptional record-pair submass with \(\Delta c\ne0\bmod q\) is bounded by (4) plus \(L/Q_f+O(Q_f^4A_*)\). The step controlling exact \(\Psi\) is important: a generic-complete-conic estimate alone would have left a non-negligible physical degeneracy.
+
+## 4. Joint near-uniformity and fixed actual translates
+
+Sample the eight shifts independently, and compare two physical records on the clipped measure at \(q\). On the nonexceptional part with \(\Delta c\ne0\), (3) in four coordinates upper bounds the collision probability by
+\(q^{-4}(1+O(q^{-1}+q^{3/2}\log^2q/N^2))\).
+On its exceptional part use \((2/N)^4\). For \(\Delta c=0\), divide pairs according to the \(d\) lower coordinates at which they differ. Holding the first five-residue cell fixed, the second lies in at most \(O(q^d)\) such cells, with mass at most \(O(q^d A_*)\); multiply by \((2/N)^d\) and sum \(d=0,\ldots,4\). The result is \(O(A_*(1+q/N)^4)\), inclusive of distinct raw lifts in the same five-cell. Thus the expected hashed squared collision minus \(m_q^2/q^4\), multiplied by \(q^4\) and averaged over the bank, is bounded by the sum of:
+* \(O(q^{-1}+q^{3/2}\log^2 q/N^2)\), at \(q\asymp Q_f\);
+* the exceptional proportion (4) plus \(L/Q_f+O(Q_f^4 A_*)\), times \(O((Q_f/N)^4)\);
+* \(O(Q_f^4 A_*(1+Q_f/N)^4)\).
+
+For the small fixed parameters above, each is power-small: \(q^{3/2}/N^2=n^{-1/2+3b/2+2\sigma+o(1)}\) and \((Q_f/N)^4=n^{4(b+\sigma)+o(1)}\), both with ample slack in (4) and in \(Q_f^4A_*\) where needed. Cauchy on \(q^4\) cells and Jensen therefore give power-small mean total variation to \(m_q\) times uniform. Restoring the deleted mass costs at most \(1-m_q\). Fubini gives one choice of eight fixed integer translates, before the fresh prime is read, whose average total variation over that bank is power small; a density-one set of fresh primes has the same conclusion with smaller fixed exponent.
+
+The new alphabet is a disjoint union of finitely many translates at **comparable height and cardinality**, not an arbitrary new polynomial or a separately regenerated model. Each \(s_i,t_i\) can range over a length-\(N\) interval of \(p\)-multiples in a separate band of size \(O(M)\), and (3) is uniform in those positions. The fixed choice may depend on the old configuration; averaging over any predeclared weighted population of old configurations with the *same* old \(p\) is also possible. This result does not force the maps to be the identity or the images to lie inside the original alphabet. The unrestricted upper would still need a bound that transfers back to that original \(A\), or an independently justified price for the remaining native population.
