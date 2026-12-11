@@ -45,6 +45,15 @@ In the [actual hereditary branching bank](https://github.com/Su-long-ai/math/blo
 
 The same arithmetic explains a failure of simply multiplying the prime names once. If \(v_p(q)=1\), the physical choice of \(i\) becomes irrelevant to \(\|q(a+i p^2)/p^3\|\); with \(\eta=n^{-2}\) at most \(O(1+p^2\eta)=n^{\delta/2+o(1)}\) names \(a\bmod p^2\) can have drift \(\le\eta\). This is strictly smaller than the existing hereditary forbidden-menu budget, so for each such \(q,p\) the known theorem in fact delivers genuine other edges outside this set. If \(v_p(q)=2\), drift \(\le\eta<1/p\) forces \(p\mid a\); no primitive cube direction is approximately killed there. If \(p\nmid q\), this argument only gives \(O(1+p^3\eta)\) projected names once all physical lifts are allowed, much too large in the small fixed-excess range. These are precise arithmetic obstructions to a simple common-modulus transfer, not a claim of angular pseudorandomness along the surviving edges.
 
+There is also a sharper aperture for the **complex polynomial** on the exact common torsion orbit. For the same two actual \(p,r\), at critical height \(pr>2M\). If \(pr\mid q\), any true score residue modulo \(q\) lies, modulo each of \(p,r\), in at most three raw root classes (take sufficiently large good primes). CRT and \(pr>2M\) give at most nine actual raw roots in this score residue. Writing \(F_j(\alpha)\) for the actual sum of those roots whose score lies in \(j\bmod q\), ordinary finite Parseval gives for every true physical \(\alpha\)
+\[
+ \frac1q\sum_{a\bmod q}|F_A(\alpha+a/q)|^2
+       =\sum_{j\bmod q}|F_j(\alpha)|^2
+       \le 9n .
+\]
+It follows that at most \(9n/V^2\) of the lifts can belong to an actual middle band of amplitude at least \(V\), even when starting from a selected high angle. This is an obstruction to replacing branching by positive density on the whole exact orbit, not an upper on the very sparse set of winning lifts. More generally, for any \(q\) the same argument over its good prime radical \(r_q\) replaces nine by \(3^{\omega(r_q)}(1+2M/r_q)\). Neither the geometric equality of two shifts nor this aperture licenses extrapolation of near-unit phase at all their sums.
+
+
 ## 2. True middle band with many exact return axes but no concentrated strip
 
 Fix \(0<b<1/4\), \(R=m^b\), and take primes \(p\in[R,(1+c_1)R]\) with fixed small \(c_1>0\), \(p\ne3\). On the circle in variable \(\beta\), take the union \(G\) of the true disjoint arcs

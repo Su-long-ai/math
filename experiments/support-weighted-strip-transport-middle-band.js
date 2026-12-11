@@ -182,11 +182,30 @@ function bandwidthAudit(){
     // h=1/100, counting actual primitive or first lower active lifts.
     return 100n*(x<k-x?x:k-x)<=k;
   }));
+  const aperture=[];
+  for(const q of [35,qlow]){
+    const shift=.237156, F=new Map();
+    let total=0;
+    for(const x of A){
+      const [u,v]=e(f(x)*shift),k=f(x)%q,old=F.get(k)||[0,0];
+      F.set(k,[old[0]+u,old[1]+v,(old[2]||0)+1]);
+    }
+    for(let j=0;j<q;++j){
+      let r=0,s=0;
+      for(const x of A){const [u,v]=e(f(x)*(shift+j/q));r+=u;s+=v;}
+      total+=(r*r+s*s)/q;
+    }
+    const expected=[...F.values()].reduce((z,[a,b])=>z+a*a+b*b,0),
+         maxBucket=Math.max(...[...F.values()].map(x=>x[2]));
+    assert(Math.abs(total-expected)<1e-7&&maxBucket<=9&&total<=9*A.length);
+    if(q===35)assert(maxBucket>1);
+    aperture.push({q,maxBucket,actualGridMeanSquare:total,groupedMeanSquare:expected});
+  }
   const v0=get(7),v1=get(7*P),v2=get(7*P*P);
   assert(v0.length<=2*Math.floor(P**3*h)+1);
   assert(v1.length<=2*Math.floor(P**2*h)+1&&v1.length>0);
   assert(v2.every(x=>x%P===0)&&v2.length>0);
-  return {B,E,qlow,qhigh,haarAboveBandwidth:stripIntegral(qhigh,.123),actualLiftNames:[v0.length,v1.length,v2.length]};
+  return {B,E,qlow,qhigh,haarAboveBandwidth:stripIntegral(qhigh,.123),actualLiftNames:[v0.length,v1.length,v2.length],aperture};
 }
 console.log(JSON.stringify({bandwidth:bandwidthAudit(),m,d:String(d),D:String(D),arcCount:arcs.reduce((a,b)=>a+b.length,0),
   amplitudes:amph,geometry:probes.map(({exact,...o})=>o),
