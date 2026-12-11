@@ -4,6 +4,7 @@ on:
     branches: [research/literal-two-ports-triple-image]
     paths:
       - 'experiments/support-high-score-private-gap-rectangles.mjs'
+      - 'experiments/support-cubic-site-gap-fibres.mjs'
       - '.github/workflows/support-high-score-private-gap-rectangles.yml'
 permissions:
   contents: read
@@ -14,3 +15,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node experiments/support-high-score-private-gap-rectangles.mjs
+      - run: node experiments/support-cubic-site-gap-fibres.mjs
