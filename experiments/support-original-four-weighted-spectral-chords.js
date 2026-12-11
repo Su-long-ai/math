@@ -5660,7 +5660,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       if(!ok)continue;
       if(x[5]===0&&y[5]===0)add(mc0,t/q,16);
       else if(x[5]===1&&y[5]===1){
-        assert.equal(t%(q*m**3),0);
+        assert.ok(t%(q*m**3)===0);
         add(mc1,t/(q*m**3),16);
       }else mixedProper++;
     }
