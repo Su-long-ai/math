@@ -210,6 +210,77 @@ def true_joint_fixture():
               f"folded product={folded:.8f}>kept={diagonal:.8f}, "
               f"r={best} physical shift, actual midpoint overlap={counts[best]:.9f}")
 
+    verify_physical_three_factor(A,p,q,N,kept,h,taboo,v,full,proper)
+
+
+def verify_physical_three_factor(A, p, q, N, kept, h, taboo, v, full, proper):
+    """No selection of separate lifts inside the winning numerator class."""
+    assert N % q == 0
+    raw_size=p*N
+    step=N//q
+    physical_size=p*q
+    # Direct physical sample-pair differences at exactly admissible grid shifts.
+    by_remainder=defaultdict(list)
+    for i,w in kept.items():
+        by_remainder[i%step].append((i,w))
+    accum=Counter()
+    for row in by_remainder.values():
+        for i,u in row:
+            for j,vv in row:
+                accum[((j-i)//step)%physical_size] += u*vv/raw_size
+    by_group=Counter()
+    for ell,H in accum.items():
+        by_group[ell%q] += H
+    for a in range(q):
+        assert isclose(by_group[a]/p,h[a],rel_tol=1e-9,abs_tol=2e-8)
+
+    raw_v, raw_proper=physical_ledgers(A,1)
+    T=sum(vv*vv for vv in raw_v.values())
+    W=sum(vv*vv for vv in v.values())
+    exact_self=v[0]**2
+    assert raw_v[0]**2 == exact_self
+    absolute_native_full=gamma_values(full,q)
+    absolute_native_proper=gamma_values(proper,q)
+    g_fourth=Counter()
+    candidates=[]
+    scores=tuple(map(cubic,A))
+    for ell,H in accum.items():
+        d=Fraction(ell,physical_size)
+        a=ell%q
+        G=absolute_native_full[a]+exact_self
+        F8=real_sq(scores,float(d))**4
+        g_fourth[a] += (H*G*F8)**4
+        if not (a and a not in taboo and a%p and absolute_native_full[a]>0
+                and absolute_native_proper[a]>0):
+            continue
+        native_phase_direct=fsum(vv*cos(TAU*((t*ell)%physical_size)/physical_size)
+                               for t,vv in ((p*g,z*z) for g,z in v.items()))
+        assert isclose(native_phase_direct,G,rel_tol=1e-12)
+        true_full=fsum(vv*vv*cos(TAU*((t*ell)%physical_size)/physical_size)
+                       for t,vv in raw_v.items())
+        assert true_full + 1e-6 >= H
+        true_proper=fsum(vv*cos(TAU*((t*ell)%physical_size)/physical_size)
+                         for t,vv in raw_proper.items())
+        if true_proper>0 and true_full>exact_self and deep_safe(ell,physical_size):
+            candidates.append((H*absolute_native_proper[a]*F8,ell,H,
+                               absolute_native_full[a],absolute_native_proper[a],
+                               F8,true_full-exact_self,true_proper))
+    # Every actual forbidden quotient group is charged by one H' integral:
+    # sum_lift (H' Gamma |F|^8)^4 <= (T W n^8)^4 p W/T.
+    max_charge=(T*W*len(A)**8)**4*p*W/T
+    assert max(g_fourth.values()) <= max_charge*(1+1e-9)
+    assert candidates, "there must be a literal single-lift witness for all finite checks"
+    _,ell,H,GN,GP,F8,full_phys,prop_phys=max(candidates)
+    off=ell*step
+    sample=next((i,(i+off)%raw_size) for i in kept if (i+off)%raw_size in kept)
+    assert ((sample[1]-sample[0])%raw_size)==off
+    assert all(deep_safe(2*z+1,2*raw_size) for z in sample)
+    assert all(9<real_sq(scores,(2*z+1)/(2*raw_size))<36 for z in sample)
+    print(f"single original lift ell={ell}, a={ell%q}, H_phys={H:.7f}, "
+          f"|F(d)|^8={F8:.4f}, p-marked full/proper={GN:.7f}/{GP:.7f}, "
+          f"unmasked physical full/proper={full_phys:.7f}/{prop_phys:.7f}, "
+          f"{len(by_group)} grouped H identities; no extra p multiplier per group")
+
 
 def holder_fixture():
     # Genuine 4+4 Prouhet pair, inherited under arbitrary translation:
