@@ -1,0 +1,16 @@
+name: True mixed cubic adaptive readings and real near slabs
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-original-mixed-separable-reading-audit.mjs'
+      - '.github/workflows/support-original-mixed-separable-reading-audit.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-original-mixed-separable-reading-audit.mjs
