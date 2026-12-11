@@ -239,78 +239,95 @@ occupancy exponent by \((1+\delta)/(2(2r+1))-O_r(\eta)\).
 The small-doubling conclusion of §4 alone does not supply fixed
 rank or this volume, so it does not close the general branch.
 
-## 6. An unconditional upper on genuinely top coefficients
+## 6. An unconditional upper on a truly high coefficient tail
 
-The polylogarithmic/subpower losses can be avoided in the additive
-inverse itself by taking **all** triple scores at once. This closes a
-real branch without asking for a supplied host. Fix constants \(c,b>0\).
-If
+Here is a stronger weighted, no-dyad version with no supplied host.
+Fix constants \(c,b>0\). Suppose the original uncleaned stock satisfies
 \[
-  \sum_{\{s:\ r_4(s)\ge c\,T_4\}} r_4(s)^2 \ge b\,T,
-  \tag{8}
+ \sum_{\{s:\ r_4(s)\ge R_0\}}r_4(s)^2\ge bT,
+ \qquad R_0\ge c\,T_6\sqrt{T_4/T}.
+ \tag{8}
 \]
-on the original uncleaned stock, then
+Then
 \[
-                    T \ll_{c,b,f,\epsilon} M^\epsilon n^4.
-  \tag{9}
+                    T\ll_{c,b,f,\epsilon} M^\epsilon n^4.
+ \tag{9}
 \]
-The threshold is a fixed fraction of the alphabet's **own fourth
-moment** \(T_4=\int|F|^4\), not a bare assertion that some scores exceed
-\(n^{1+\delta}\).
+In particular this applies to a fixed fraction of the eighth mass with
+\(r_4(s)\ge c T_4\), by \(T_6^2\le T_4T\). If \(T_6\) is close
+to its minimum \(T/n^2\), the cutoff in (8) is appreciably lower.
+An \(n^{-o(1)}\) fraction of this cutoff is not a fixed constant;
+no statement about the general \(n^{1+\delta}\) coefficient range
+is implied.
 
-Indeed \(r_4(s)\le T_4\) by Fourier extraction and the triangle
-inequality. From the finitely many dyads between \(cT_4\) and \(T_4\)
-choose \(S\) with \(r_4(s)\asymp R\), \(\mathcal T=R^2|S|\gg_{c,b}T\).
-Here do **not** delete exceptional or repeated-root quartets:
-the requested bound is \(n^4\), and no cleaning is needed for this
-argument. The raw binary and triple pointwise bounds above
-(\(r_3(z)\le Ln\), \(T_4\le Ln^2\)) are valid before cleaning.
+**No-loss weighted link.** For any set \(S\) of exact levels put
+\(w(s)=r_4(s){\bf1}_S(s)\), \(U=\sum w(s)^2\) and
+\(D_z=\sum_{u\in B}w(z+u)\), with \(B\) the distinct physical head
+scores. Each score has at most three physical raw heads, hence
+\[
+ \sum_z r_3(z)D_z \ge U/3,\qquad
+ \sum_{z:r_3(z)>0}D_z^2\ge U^2/(9T_6).
+ \tag{10}
+\]
+On the same true triple support, put
+\(d_z=|\{u\in B:z+u\in S\}|\).
+Cauchy in each row gives
+\(D_z^2\le d_z\sum_{u\in B}w(z+u)^2\).
+Summing its second factor over \(z\) gives at most \(nU\).
+Consequently the translate \(S-z\) of these very levels contains
+at least \(U/(9nT_6)\) distinct actual root scores for **some
+true triple score** \(z\). This is the weighted version of (6),
+requiring no dyad and no \(L\) loss. It is an unconditional
+receiver if the actual \(S\) lies inside an independently supplied
+small host.
 
-For every true triple score \(z\), take
-\(d(z)=|\{u\in B:z+u\in S\}|\) with **distinct scores** as head labels.
-Every label has between one and three physical preimages, so
-\(\sum_z r_3(z)d(z)\asymp W=R|S|\) with absolute factors.
-Cauchy gives \(\sum_z d(z)^2\ge W^2/(C T_6)\), and
-\(\sum_z d(z)\le n|S|\) exactly. If the latter cannot be absorbed
-into half of the former, then \(\mathcal T\ll nT_6\), so
-\(T\ll_{c,b}n^2T_4\ll Ln^4\) already.
-Otherwise the nonzero sum of the same physical wedges satisfies
+For the high tail \(S\) of (8), \(U\ge bT\). The total diagonal
+term in \(\sum_z D_z^2\) is at most \(nU\). If this does not get
+absorbed by half of \(U^2/(9T_6)\), (9) already follows from
+\(T\ll_b nT_6\le C_b n\sqrt{T_4T}\) and \(T_4\ll Ln^2\).
+Otherwise the nonzero wedges in (10), extending \(z\) to all
+integers on the upper side, give
 \[
- W^2/(C T_6)\le \sum_{c'\ne0}r_{B-B}(c')\,r_{S-S}(c')
-              \le \sqrt{T_4 E(S)} .
+ U^2/(C T_6)\le
+  \sum_{c'\ne0} r_{B-B}(c')\,(w*\widetilde w)(c')
+     \le \sqrt{T_4}\,\|w*\widetilde w\|_2 .
+ \tag{11}
 \]
-The last inequality uses the actual fourth moment, not an
-\(L\)-bounded pointwise difference multiplicity. Since
-\(T_6^2\le T_4 T\), it follows that
-\[
- \frac{E(S)}{|S|^3}
-   \gg \frac{\mathcal T}{T}\left(\frac{R}{T_4}\right)^2
-   \gg_{c,b}1 .
-\]
-Thus ordinary Balog–Szemerédi–Gowers and Freiman's theorem in
-\(\mathbb Z\) give \(S_0\subset S\), \(|S_0|\gg_{c,b}|S|\), contained
-in an integer GAP of fixed rank \(r=O_{c,b}(1)\) and
-volume \(O_{c,b}(|S|)\). This use of constant-doubling Freiman does not
-invoke polynomial Freiman–Ruzsa over the integers.
+Here tilde reverses the integer argument. This uses the true fourth
+moment, not a subpower pointwise multiplicity bound. Since
+\(\|w\|_1\le U/R_0\), the probability measure \(\mu=w/\|w\|_1\)
+has \(\|\mu*\widetilde\mu\|_2\gg_{b,c}\|\mu\|_2\).
+Indeed the squared ratio is \(\gg U R_0^2/(T_4T_6^2)\).
 
-Apply the proof of (6) to that **same** \(S_0\) without cleaning:
-a physical true triple score \(z\) gives at least
-\(\sqrt T/(Ln^2)\) distinct raw roots in the translate
-\(S_0-z\). (Only \(r_3\le Ln\), its sixth-square norm,
-and the lower dyad \(r_4(s)\ge R\) enter.) The fixed-rank occupancy
-theorem then gives with \(a=r/(2r+1)<1/2\)
+**Actual positive mass in a fixed-rank score host.**
+Symmetrize \(\mu\) by \(\nu=(\mu+\widetilde\mu)/2\). Positivity gives
+\(\nu*\nu\ge(\mu*\widetilde\mu)/2\) and
+\(\|\mu\|_2/\sqrt2\le\|\nu\|_2\le\|\mu\|_2\).
+Apply [Tao, Weighted Balog–Szemerédi–Gowers, Lemma 4.0.19](https://terrytao.wordpress.com/wp-content/uploads/2021/05/expander-book.pdf#page=100)
+in \(\mathbb Z\). It gives a bounded-doubling approximate group of
+size \(O_{b,c}(\|\mu\|_2^{-2})\) whose translate or reflection carries
+a fixed positive \(\mu\)-mass. Ordinary fixed-doubling Freiman in
+\(\mathbb Z\) now gives a fixed-rank proper GAP \(\mathcal P\) of volume
 \[
- \frac{\sqrt T}{Ln^2}
-  \ll_{c,b} |S|^{a}\le C_{c,b}(T/R^2)^a
-  \ll_{c,b}(T/n^4)^a ,
+ V\ll_{b,c}\|\mu\|_2^{-2}\le C_{b,c} U/R_0^2
+       \ll_{b,c} (T/T_6)^2/T_4 .
 \]
-since \(R\ge cT_4/2\gg_c n^2\). Hence
-\((T/n^4)^{1/2-a}\ll L\), proving (9); the fixed power of \(L\)
-is absorbed into \(M^\epsilon\). Thus any fixed-power eighth excess
-must lie at \(o(T_4)\) coefficient height in the sense of (8).
-An \(n^{-o(1)}\) fraction of \(T_4\) is not a fixed constant and
-does not permit this rank/volume step. The generic middle
-multiplicities remain open.
+This use of constant-doubling Freiman is not polynomial Freiman–Ruzsa
+over the integers. In the actual set \(S_0=S\cap\mathcal P\),
+Cauchy and the fixed \(\mu\)-mass give
+\(\sum_{s\in S_0} r_4(s)^2\gg_{b,c} U\), since
+\(|\mathcal P|\ll_{b,c}\|w\|_1^2/U\).
+
+Put \(Y=T/(nT_6)\). The no-loss root read from (10) on this *same*
+\(S_0\) gives \(\gg_{b,c}Y\) actual roots' scores inside one
+translate of \(\mathcal P\). But \(T_4\gg n^2\), so \(V\ll_{b,c}Y^2\).
+For the fixed rank \(r\), cubic GAP occupancy gives at most
+\(L Y^{2r/(2r+1)}\) roots. This forces \(Y\le L\) (absorbing a fixed
+power into the height loss). Finally
+\(Y\ge\sqrt T/(Ln^2)\) by sixth-moment interpolation, proving (9).
+All weights are original nonnegative \(r_4\) or their exact
+squares; neither a new Fourier band nor a known score interval is
+required for this particular branch.
 
 ## 7. Boundary of currently available upper estimates
 
@@ -336,3 +353,15 @@ positive cubes; at \(s\asymp M^3,\ M\asymp n^2\) this is
 None is an all-sparse upper for the score-dependent directional
 energy or the many-head middle links. This is a concrete missing
 estimate, not a further amplitude selection or a new endpoint model.
+
+
+**Verified physical regression for §§1–3.**
+[GitHub Actions 48827853823, job 150133884597](https://github.com/Su-long-ai/math/actions/runs/48827853823/job/150133884597)
+checks the full clean triple and quartet weight comparison, actual
+integer wedge count, and two-rung ladders with 24 distinct raw roots.
+It reads \(1{,}109{,}351\) genuine distinct-score wedges on 58 positive
+pure roots and \(2{,}171{,}877\) on 59 signed nonpure roots. For example,
+the positive heads \(30,36\) have 956 common triple-score origins
+in the selected actual finite dyads. These are finite checks of the
+physical graph, not power-excess samples or evidence for the missing
+general cross-layer upper.
