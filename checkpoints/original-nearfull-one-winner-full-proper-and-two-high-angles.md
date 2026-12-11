@@ -112,4 +112,19 @@ Here is the chronology permitting the primes to be prescribed, not resampled on 
 
 Begin with $E_*$ and recurse $E_i=E_{i-1}\cap(E_{i-1}-d_i)$ at the prescribed $p_i$. Each step preserves the subpower mass needed at the next fixed step. The last set consists of simultaneous anchors for all corners. In particular for **every nonzero signed combination** $d=\sum \eta_i d_i$, $\eta_i\in\{-1,0,1\}$, choose the two corners whose difference it is. Their common anchors give $|E\cap(E-d)|\ge\mu/n^{o_k(1)}$, hence the complete unfiltered proper matched ledger at $d$ is $\ge T/n^{o_k(1)}$ (subtract the global $O(L n^5)$ nongeneric mass from its full autocorrelation). At a mixed-prime sum no fixed native-filtered winner or unrotated near-full value of $F_A(d)$ is asserted. The statement also does not place the *displacements* in the deep minor arcs merely because all *corners* lie there.
 
+## A fixed-power strip, not only a limiting amplitude
+
+For an explicit conservative version take $\rho=1+\delta/4$, $q=p^2$, and $V=n^{1-b}$ where $0\le b\le 10^{-10}\delta^2$. The angular set still carries $T/n^{o(1)}$. The same physical $d$ outside the rich-direction menu can be chosen with
+\[
+  H_E(d)\ge T n^{-\delta/12},\quad
+  |F(d)|^8\ge n^{8-\delta/12},\quad
+  \Gamma_{p,\rm proper}(a),\ \Gamma_p(a)-r(0)^2
+         \ge (T/P)n^{-\delta/12}
+\]
+for sufficiently large $n$ (fixed margins). In particular both proper ledgers have a fixed power to spare over their deleted backgrounds. The earlier exact-cube conclusion was stated for subpower losses, not for unlimited iteration of this fixed-power strip.
+
+For loss tracking retain the old first chord dyad $\tau\ge n^{-2b-o(1)}$ of occurrence mass $m\tau\gg V^2/L$. The cited BSG estimate gives $|\mathbb E_E G'|\ge V^2\tau^6/L\ge n^{2-14b-o(1)}$ and $|lD'-lD'|\le\mu^{-1}n^{(32+192l)b+o_l(1)}$. Then the Cauchy proof for the original angular spectrum puts at least $\mu n^{-48b-o(1)}$ quadratic and $\mu^3n^{-320b-o(1)}$ quartic mass on $S$. A fixed sector $S_*$ can be taken of size $\ge\mu^{-1}n^{-320b-o(1)}$ at normalized coefficient threshold $n^{-160b-o(1)}$ (discard smaller fourth powers using the total quadratic Parseval bound). The physical star count gives $|B|\ge n^{1-642b-o(1)}$. In the three-factor full-grid argument the compact submasses relative to $T,W,n^8$ are therefore respectively at least $n^{-96b-o(1)},n^{-48b-o(1)},n^{-5136b-o(1)}$. The $k$-fold joint compact support is inside $10kD'-10kD'$ and has size at most $\mu^{-1} n^{(32+1920k)b+o_k(1)}$.
+
+Choose $k=\lceil100/\delta\rceil$. After normalizing by $(TWn^8)^{2k}$, the moment lower is at least $\mu n^{-(12480k+32)b-o_k(1)}$. The forbidden part is at most $n^{o_k(1)}n^{29\delta/20}/(pq)$ under the rich-menu parameters. Here $pq\mu=n^{7\delta/4+8b+o(1)}$, leaving fixed slack. Thus at the surviving $d$ each factor has relative loss at most $n^{-(6240+16/k)b-(3-\delta)/(2k)-o(1)}$. Conversion from $H'$ to $H_E$ costs at most $n^{8b}$, because $g'\le n^{4b}g_E$. These are all smaller than the stated $\delta/12$ loss even after subtracting the true full/proper backgrounds at fixed power margins. No unweighted sixth-moment claim, full sparse Weyl inverse, or pointwise ordering of cut Fourier coefficients is used.
+
 This gives a genuine same-numerator strengthening of both the prior near-top unmasked result and the weak all-amplitude joint lower. It is not an upper on this observable, and the compact dictionary and near-full comparison on $E$ have not been supplied without fixed-power loss on every intermediate-amplitude band.
