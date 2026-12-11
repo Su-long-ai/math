@@ -66,7 +66,7 @@ function checks(A,kappa,ps) {
     assert(sum(by)<=Y.size*sq(mu));
     assert(max(by)<=Y.size*binary);
     // Finite exact ledger with one deterministic static quotient mask.
-    const accepted=t=>t/p>=-10000 && t/p<=10000 && mod(t/p,3)===1;
+    const accepted=t=>t/p>=-10000 && t/p<=10000 && mod(t/p,3)===0;
     let omitted=0, rejectedX=0, rejectedY=0, sOld=0,sClean=0,changed=0;
     const removed=new Map(); let windowLabels=0; 
     for(const [t,r] of R) removed.set(t,r-(clean.get(t)||0));
