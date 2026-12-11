@@ -131,3 +131,45 @@ for(const p of [503,1013,2003]){
  hist.push({p,h,excluded,nonrationalTau:3*(h[1]+2*h[2])});
 }
 console.log(JSON.stringify({raw,actualGap:3402,scores,counts:scores.map(s=>r4.get(s)),A,B,morse,menu,combined,byLambda,hist}));
+
+const gd=(a,b)=>b===0n?(a<0n?-a:a):gd(b,a%b);
+const val=(n,p,cap)=>{let j=0;while(j<cap&&n%p===0n){n/=p;j++;}return j;};
+function cubePart(g,ps){
+ return ps.reduce((t,p)=>t*p**BigInt(3*Math.floor(val(g,p,100)/3)),1n);
+}
+let checks=0, nontrivialLengthShrink=0, criticalCusp=0;
+for(let h5=1;h5<=8;h5++)for(let h7=1;h7<=7;h7++)
+for(let e5=0;e5<=Math.ceil(h5/3);e5++)for(let e7=0;e7<=Math.ceil(h7/3);e7++){
+ const D=5n**BigInt(h5)*7n**BigInt(h7),r=5n**BigInt(e5)*7n**BigInt(e7),g=gd(D,r**3n);
+ const x=2n*r,y=3n*r,t=x**3n+y**3n, W=133n;
+ const off=t-55n*D;
+ assert.equal(off%g,0n); const Eff=D/cubePart(gd(D,off),[5n,7n]);
+ assert.ok(Eff*g**3n<=D*r**6n);
+ let opts=0n;
+ for(let j=0n;j<W;j++)if((off+D*j)%r**3n===0n)opts++;
+ assert.ok(opts<=1n+W*g/r**3n);
+ if(g<r**3n)nontrivialLengthShrink++;
+ if(Eff*g**3n===D*r**6n&&r>1n)criticalCusp++;
+ for(const c of [-83n,3402n,D,off]) {
+  const E2=D/cubePart(gd(D,off+c),[5n,7n]), Ec=D/cubePart(gd(D,c),[5n,7n]);
+  assert.ok(Eff*E2>=Ec*(D/cubePart(D,[5n,7n])));
+ }
+ checks++;
+}
+assert.ok(nontrivialLengthShrink&&criticalCusp);
+const sat=[];
+for(const t of [1n,5n,7n,35n]){
+ const scale=t**3n,d1=5n*(t%5n===0n?125n:1n),d2=7n*(t%7n===0n?343n:1n),D=d1*d2;
+ const pairs=raw.map(([U,L])=>[U,L].map(B=>B.reduce((v,x)=>v+(t*BigInt(x))**3n,0n)));
+ const vals=[pairs[2][1],pairs[3][1]];
+ const c=pairs[0][0]-pairs[0][1];
+ assert.ok(pairs.every(([u,l])=>u-l===c));
+ const delta=vals[0]-vals[1],a=delta/d1+1n,b=delta/d2+1n,len=delta/D+1n;
+ assert.equal(delta%D,0n);
+ assert.equal((vals[1]+pairs[0][0])+d1*(a-1n),(vals[0]+pairs[0][0]));
+ assert.equal((vals[1]+pairs[1][0])+d2*(b-1n),(vals[0]+pairs[1][0]));
+ assert.equal(D/cubePart(gd(D,vals[1]),[5n,7n]),35n);
+ assert.equal(D/cubePart(gd(D,vals[1]+c),[5n,7n]),35n);
+ sat.push({d1,d2,D,a,b,len,c,scale});
+}
+console.log(JSON.stringify({checks,nontrivialLengthShrink,criticalCusp,sat},(_k,v)=>typeof v==='bigint'?v.toString():v));
