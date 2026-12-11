@@ -642,3 +642,101 @@ true equalities. This remains a constructed family,
 spread over exact $c$, not four-dimensional total
 variation and not a supply of integer successors
 for arbitrary deep original fixed-gap stars.
+
+
+## 6. Going to a different norm-ideal orbit can still give a small true companion
+
+The unit-lattice obstruction of §2 is sharp as an obstruction
+to its stated mechanism. It is not an obstruction to every
+integral companion at those same role gaps. There is an
+explicit genuine cross-orbit family in the same hard order.
+
+Keep $m=2^j$, $D=2m^2$, $r=1,s=-D$ and work with the
+same fixed nonpure cubic. Take positive odd integers $B,z$
+and factor the norm point in $\mathbb Z[\sqrt2]$:
+\[
+ \alpha=(B+2m\sqrt2)(z+2m\sqrt2)
+        =(Bz+4D)+2m(z+B)\sqrt2 .
+\]
+Conjugate just one actual factor and then conjugate the product
+as necessary to get the new pair of positive midpoints:
+\[
+        (X_+,Y_+)=(Bz+4D,\,2(z+B)),\qquad
+        (X_-,Y_-)=(Bz-4D,\,2(z-B)).
+\]
+They have identical norm
+$(B^2-4D)(z^2-4D)$ after writing $X+mY\sqrt2$; hence by (1)
+they give the same exact old $c$ at the same literal $r,s$.
+If $B\asymp m$ and $z\asymp10D$, both are positive proper
+integral four-root vertices and their eight raw roots are
+all different. The two $r$-pair centers are separated by
+$4D$ at size $\asymp m^3$; the $s$-pair centers are
+separated by $2B\ll D$ at size $\asymp D$ and its
+opposite roots cannot meet. The $X$'s are odd and different.
+By §2 these two points cannot be joined by a sign or any
+norm-one unit multiplication within the polynomial-height
+box: either choice of overall conjugation would require a
+nonzero lattice-return exponent $\gg m$.
+Thus they lie in genuinely different signed norm-ideal
+orbits, not merely different representatives of the
+same Pell orbit.
+
+These actual companions can be made native and clean
+at critical raw height, still without a regulator hypothesis.
+Take $1/2<\sigma<1$, and primes $p\asymp m^{1+\sigma}$,
+excluding the $O(1)$ divisors of fixed polynomial-height
+nonzero bad integers in the following argument. Put
+\[
+ K=(D^3-1+4\kappa(D-1))/3.
+\]
+To require $p\mid c$, choose
+$(B^2-4D)(z^2-4D)=K\bmod p$.
+Assume $p\nmid D$ and $K\ne0,16D^2\bmod p$.
+On $B\in[m,2m]$ odd, the relation
+\[
+                 z^2=4D+K/(B^2-4D)
+\]
+is soluble for $\gg m$ choices. The bounded-degree
+rational function has simple poles and simple zeros
+over the algebraic closure, so the complete
+multiplicative-character/additive-twist sums
+are $O(\sqrt p)$ by the Weil bound. Completion on
+the actual odd progression costs $O(\sqrt p\log p)$;
+this is $o(m)$ since $\sigma<1$. There are therefore
+many true modular choices before excluding the
+finitely many non-clean or central cases.
+
+Indeed on the smooth bidegree $(2,2)$ curve at
+$B=\infty$ one has $z=\pm2\sqrt D+O(B^{-2})$.
+The four $r$-role raw roots have leading slope
+$\pm\sqrt D$ in $B$, with different constant terms
+$\pm2D\pm1/2$. The $s$-role raw roots instead have
+slopes $+1$ or $-1$ and distinct constants within a
+given slope. Hence if $p\nmid D^3-1$ and the finitely
+many other denominators/differences, no equality
+of two distinct raw scores or centrality of either
+binary score is an identity on the curve. Each
+deletion costs only $O(1)$ Bézout points. Taking
+a genuine odd lift $z\asymp10D$ of a remaining
+choice gives the two exact positive integral
+vertices with polynomial height $M\asymp m^3$.
+Their common $c$ is nonzero (both quadratic norm
+factors are of opposite sign and the leading
+terms in (1) are negative). The eight score residues
+are all different, and their exact common gap
+satisfies $p\mid c$.
+
+Pad with unused genuine score residues to
+$n\asymp m^{3/2}$ roots at height $M$ (a macroscopic
+high range contains each old raw residue).
+Thus $M\asymp n^2$ and $p$ is superlinear, with both
+old and new columns contained in one common positive
+integer palette that is still score-clean at that
+$p$. The actual two vertices give a proper exact
+$4+4$ edge; this does **not** assume their two
+lower scores agree modulo $p$ or that they can
+be placed as the two native rows of a deep star.
+This example separates an actual non-unit integer
+mechanism from the fixed-ideal Pell obstruction
+without asserting that generic actual elements have
+a useful factorization of this shape.
