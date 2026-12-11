@@ -27,12 +27,14 @@ function check(A,f,d,expectedSymm){
   assert.ok(H>0);
   const tags=Array.from({length:5},()=>new Map());
   const flow=Array.from({length:n},()=>Array(n).fill(0));
+  const conditionalFlow=Array.from({length:n},()=>Array(n).fill(0));
   const positiveLabels=A.map((x,i)=>expectedSymm ? i<n/2 : mod(X[i],2)===0);
   assert.equal(positiveLabels.filter(Boolean).length,n/2);
   for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let c=0;c<n;c++)for(let e=0;e<n;e++){
     const p=[a,b,c,e],s=p.reduce((t,i)=>t+X[i],0),j=p.filter(i=>positiveLabels[i]).length;
     inc(tags[j],s);
     flow[a][b]+=R.get(s);
+    if(j===0||j===4)conditionalFlow[a][b]+=R.get(s);
     exactPositiveWords++;
   }
   const pi=flow.map(r=>r.reduce((x,y)=>x+y,0));
@@ -46,6 +48,13 @@ function check(A,f,d,expectedSymm){
     assert.equal(T,70*T0);
     assert.equal(H,6*T0);
     assert.equal(7*gammaNum,-T);
+    for(let i=0;i<n;i++){
+      const signedFlow=flow[i].reduce((sum,w,j)=>sum+w*(positiveLabels[j]?1:-1),0);
+      assert.equal(7*signedFlow,-pi[i]*(positiveLabels[i]?1:-1));
+      const qGamma=conditionalFlow[i].reduce((u,v)=>u+v,0);
+      assert.equal(35*qGamma,pi[i],'conditional root marginal is still the full original one');
+      for(let j=0;j<n;j++)if(positiveLabels[i]!==positiveLabels[j])assert.equal(conditionalFlow[i][j],0);
+    }
     assert.deepEqual(counts,[T0,16*T0,36*T0,16*T0,T0]);
     for(let j=0;j<=4;j++)for(let k=j+1;k<=4;k++)
       for(const s of tags[j].keys())assert.ok(!tags[k].has(s));
@@ -72,7 +81,7 @@ function check(A,f,d,expectedSymm){
     assert.ok(4*n*cut>=T*Math.min(k,n-k));
     conductanceChecks++;
   }
-  return {A,X,d,T,H,counts,gammaNum};
+  return {A,X,d,T,H,counts,gammaNum,conditionalT:expectedSymm?T/35:null};
 }
 const B=[1,17,33,65], C=B.concat(B.map(x=>-x));
 const D=[1,33,65,129], E=D.concat(D.map(x=>-x));
