@@ -1,0 +1,81 @@
+# Prime-power projections and actual cubic roots in growing-rank digital score boxes
+
+**The unrestricted eighth moment is open.** This is a rank-free physical occupancy bound on the **score** side. It applies to arbitrary finite integer score hosts at a specified prime. In particular, certain genuinely growing-rank, near-maximal-span digital hosts can be priced at the cubic exponent without a raw AP cover or a fixed-rank inverse theorem. Small doubling alone does not give the projection hypothesis.
+
+## 1. An arbitrary host and a fixed prime-power read
+
+Let \(f\) be a fixed integral cubic and \(X\subset\mathbb Z\) a finite set, with no rank, size, height, or properness condition. Take an actual interval \(I\) of length \(H\) in the **raw** integer coordinate and a prime power \(p^\ell>H\), \(\ell\ge1\). For \(A\le E\) and \(v\in\mathbb Z_p\) define
+\[
+D_X(A,E;v)=\#\{y\bmod p^E:y\in X,\ y\equiv v\bmod p^A\}.
+\]
+For \(A=0\) the last argument is immaterial. A good prime is one at which the leading coefficient and \(6\) are units and, if \(f'\) has distinct roots, its discriminant is a unit. In the double critical case there is only one critical point of order \(m=3\); otherwise the actual critical points \(\alpha\in\mathbb Z_p\) have order \(m=2\). At every good prime,
+\[
+\begin{split}
+\#\{x\in I\cap\mathbb Z:f(x)\in X\}\le\;& 3D_X(0,\ell;0)\\
+ &+\sum_{\alpha\in\mathbb Z_p:f'(\alpha)=0}
+ m_\alpha\left(1+\sum_{d=1}^{\ell-1}
+ D_X(m_\alpha d,\ell+(m_\alpha-1)d;f(\alpha))\right).
+\end{split} \tag{1}
+\]
+In particular the required *new* precision in a depth-\(d\) row is \(\ell-d\), not \(\ell+(m_\alpha-1)d\); the earlier \(m_\alpha d\) positions are already frozen. The score need not be a \(p\)-adic unit, and a fixed translate of the score host may be made before this read.
+
+Indeed, for \(f'(x)\) a unit, each score mod \(p^\ell\) has at most three eligible classes of raw \(x\bmod p^\ell\): first reduce mod \(p\), then use unique simple lifts. The raw interval meets each class at most once. Otherwise \(x\) is in the reduction of an actual integral critical point (simple derivative roots lift at a good prime; the double root is \(-a_2/(3a_3)\)). Put \(d=v_p(x-\alpha)\ge1\). If \(d\ge\ell\) there is at most one raw integer in \(I\). If \(d<\ell\), write \(x=\alpha+p^d U\), \(U\) a unit; Taylor expansion gives
+\[
+f(x)-f(\alpha)=p^{m_\alpha d}\,g_d(U),\qquad
+g_d(U)=b_m U^{m_\alpha}+p^d b_{m+1}U^{m_\alpha+1},
+\]
+with the last term absent when \(m_\alpha=3\) and \(b_m\) a unit. Thus the score read in (1) fixes \(g_d(U)\bmod p^{\ell-d}\). Modulo \(p\), \(g_d\) has at most \(m_\alpha\) unit roots over that value, with ordinary unit derivative, and each lifts uniquely. This fixes at most \(m_\alpha\) raw classes modulo \(p^\ell\). The proof neither supposes that the two critical values are distinct modulo every power nor mixes lifts between critical points.
+
+**Fixed bad primes.** For each of the finitely many remaining \(p\), constants depending only on \(f\) suffice: the regular contribution becomes \(O_f(D_X(0,\ell+C_f;0))\); each deep critical \(d<\ell\) costs at most
+\[
+O_f\!\left(D_X(md+c_\alpha,\ell+(m-1)d+c_\alpha+C_f;f(\alpha))\right),
+\quad c_\alpha=v_p(f^{(m)}(\alpha)/m!).
+\]
+There is still a fixed number of contributions for \(d\ge\ell\). To check the regular part, factor the fixed quadratic \(f'\) over an algebraic closure. If a conjugate root is not in \(\mathbb Q_p\), the distance valuations of an integral \(x\) to its two conjugates are equal, and at most their separation valuation; nonintegral roots also give bounded valuations. Outside fixed deep neighbourhoods of the actual \(\mathbb Z_p\) roots, \(v_p(f'(x))\le C_f\). In each fixed class modulo \(p^{C_f+1}\), the two-point divided difference has valuation \(v_p(f'(x))\), so the extra \(C_f\) positions distinguish raw residues mod \(p^\ell\). There are a fixed number of charts as \(p\) ranges over this finite set.
+
+In a genuine integral critical neighbourhood, take its depth threshold large enough that every higher Taylor term after extracting \(p^{md+c_\alpha}\) has coefficients divisible by \(p^{1+v_p(m)}\). If two unit parameters \(U,V\) agree mod \(p^{1+v_p(m)}\), the leading divided difference is a unit times \(U^{m-1}m\) modulo \(p^{1+v_p(m)}\), and so has valuation \(v_p(m)\); the higher terms cannot cancel it. Consequently a bounded number of their fixed unit residue charts produces the claimed bounds. This includes \(p=2\) for an actual double critical simple derivative root, and \(p=3\) for unit cubes. All constants and the finite depths come from the fixed polynomial, not \(X\) or \(\ell\). A short \(\ell\) below the fixed depth threshold is already covered by the same chart argument and the contributions \(d\ge\ell\).
+
+## 2. Growing-rank digital score hosts and a physically sharp case
+
+Choose an arbitrary mixed \(p\)-radix host
+\[
+X=c+\sum_{i=0}^{r-1}p^{s_i}S_i,\qquad
+s_0=0,\quad b_i=s_{i+1}-s_i\ge1,\quad
+S_i\subset\{0,\ldots,p^{b_i}-1\}.
+\]
+These digits need not be intervals. Put \(W=\prod_i|S_i|\) and \(B=s_r\). The integer presentation is injective. For each window \([A,E)\) define the digit budget
+\[
+K(A,E)=\prod_{i:\,[s_i,s_{i+1})\cap[A,E)\ne\varnothing}|S_i|.
+\]
+Then \(D_X(A,E;v)\le K(A,E)\). Subtracting the *fixed* \(c\) before reading residues causes no additional possibilities. The frozen lower congruence determines exactly every entire digit block below \(A\); the modulus \(p^E\) ignores the blocks above \(E\). Each partially intersected block may be bounded by the entire supplied digit alphabet, so the bound holds even at both unfavourable edges.
+
+The real inverse image of the interval containing \(X\), of span \(<p^B\), consists of \(O_f(1)\) raw intervals each of length \(O_f(p^{B/3})\). One may partition at the at most two real turning points. On an interval on which \(f\) stays in a real interval of width \(p^B\), the third finite difference at four equally spaced raw locations, equal to \(6a_3\) times the cube of the spacing, proves the length bound independently of its position. We may therefore use \(\ell=\lceil B/3\rceil+O_f(1)\) even for large translates. It follows from (1) and the bad-prime version that the total true occupancy is at most
+\[
+O_f(1+B)\max_{[A,E):\, E-A\le B/3+O_f(1)}K(A,E),                 \tag{2}
+\]
+using nonnegative integer endpoints. In fact only the regular prefix and the exact relative critical windows of (1) are needed. Equivalently, (2) is the maximum **conditional** active digit entropy over those windows; it is not an assertion that each full score residue is freely distributed.
+
+For equal widths \(b_i=b\) with \(|S_i|\le L\), this gives \(O_f((1+rb)L^{r/3+O_f(1)})\) actual roots. More generally a mixed box works at the cubic exponent if every relevant window has \(\log K\le(\log W)/3+o(\log W)\). When \(W=L^r\), \(r\to\infty\), and \(rb\le W^{o(1)}\), the equal-width conclusion is \(W^{1/3+o(1)}\). In particular at \(W\le m^{3-\sigma}\) and \(m\) genuine roots, with any fixed \(\sigma>0\) and the stated subpower errors, such a digital score host is impossible. This excludes this structured case even at the critical raw height \(M\asymp m^2\). It is not the raw small-doubling upper: the box contains scores, need not give any dense raw-AP cover, and has no bounded-rank or small-side-number premise. At any supplied \(\ell\), not necessarily large enough to separate roots and with any genuine raw interval of span \(H\), the same count multiplied by \(1+H/p^\ell\) also gives a common-pitch raw AP cover, with no claim that it has comparable total cardinality in arbitrary cases.
+
+## 3. Small doubling alone supplies no low prime-power projection
+
+Fix \(0<\sigma<1\). There are polynomial-height integer hosts \(X\), of size \(W=n^{3-\sigma+o(1)}\), with \(X\) and all its fixed-fold sum and difference sets having at most \(W n^{o(1)}\) points, such that for any fixed \(0<\lambda<C\le 5\) and \(\varepsilon>0\) (choose the construction for these constants),
+\[
+\#(X\bmod q)\ \ge\ \min(q,W)n^{-\varepsilon}
+  \quad\text{for every integer }n^\lambda\le q\le n^C.             \tag{3}
+\]
+Alternatively choose an arbitrarily slowly vanishing \(\varepsilon\) by diagonalization. Translation does not change these projection cardinalities. In particular, at a typical raw-interval separation scale \(q\asymp n^2\) the regular-prime term in (1) need not give a bound near \(n\) from set size or doubling alone. This is a counterexample to a **generic container inference**, not a construction of \(n\) genuine cubic scores in such a host.
+
+Choose \(r\asymp\sqrt{\log n}\), an integer \(L=n^{o(1)}\) with \(L^r=W=n^{3-\sigma+o(1)}\), and independent random integer strides \(w_i\) uniform in \([1,J]\) with \(J=n^{6-\sigma+o(1)}\). Set \(X=\sum_i w_i[0,L)\), where the intervals here are integer. The span is \(O(rLJ)<n^6\). A nonzero coefficient difference (there are at most \((2L)^r=Wn^{o(1)}\)) maps to zero as an integer with probability at most \(1/J\), by fixing one nonzero coordinate and conditioning on the rest. Hence \(X\) is proper with probability \(1-o(1)\); the asserted fixed-fold growth bound just uses the enlarged coefficient box.
+
+For a fixed \(q\), choose a smaller product box of coefficient side \(L_q\le L\) and volume
+\[
+U=L_q^r=\min(q,W)n^{-\varepsilon/2+o(1)}.
+\]
+We may take \(\varepsilon<\lambda\) and shrink it further when needed: this only strengthens the claim. The uniform rounding error is subpower since \(r\asymp\sqrt{\log n}\) and the chosen \(L_q\) grows by \(\exp(c\sqrt{\log n})\) uniformly. If (3) fails, some fibre of the smaller box modulo \(q\) has at least \(n^{\varepsilon/2-o(1)}\) coefficient vectors. Subtract a single vector from this fibre. Its span must contain \(k\) independent integer vectors for any prescribed fixed \(k\) at sufficiently large \(n\): a rational vector space of dimension \(<k\) has at most \((2L)^k=n^{o(1)}\) vectors in the difference box by projection onto independent coordinates. Each witness vector satisfies \(v\cdot w=0\bmod q\). There are at most \((2^r U)^k\) choices for the ordered witness tuple.
+
+Condition on all stride coordinates except for an invertible \(k\times k\) minor \(M_0\) of the witness matrix. A uniform vector modulo \(q\) satisfies the resulting \(k\) congruences with probability at most \(|\det M_0|/q^k\), by Smith normal form; the gcd losses of the invariant factors multiply to at most the **single** determinant. Each actual coordinate uniform in \([1,J]\) differs in pointwise residue density by at most \(1+q/J\le2\). Also \(|\det M_0|\le(\sqrt k\,L)^k=n^{o(1)}\) for fixed \(k\). The union probability over all tuples for this \(q\) is thus at most \(n^{-k\varepsilon/2+o(1)}\). Taking \(k>3(C+1)/\varepsilon\) makes it \(o(1)\) even summed over every modulus in range, irrespective of primality or power. Combine with properness and fix one successful integer choice. This complements [the older no-common-masked-dilation-core example](https://github.com/Su-long-ai/math/blob/9e3fae9011874834a886f737e519edec2ef6d36f/notes/support-native-rank-free-masked-dilation-obstruction.md): poor dilation incidence is not itself proof of simultaneously **large modular projections**.
+
+## Finite verification and limit
+
+The [exact GitHub-only regression](../experiments/support-score-prime-power-projection-checks.js) enumerates actual roots, not merely valid residues, and compares full host and conditional host projections with raw fibres and digit-window budgets. It includes real translated score boxes, mixed widths, critical roots that are only \(p\)-adic, and the fixed bad primes \(2,3\). It is a finite verification of the identities and upper bounds used in the receiver, not a proof of asymptotics. A large modular projection is not evidence that a particular true cubic alphabet exists inside the countermodel of §3.

@@ -1,0 +1,13 @@
+name: Physical score projection and digital occupancy
+on:
+  push:
+    branches: [support/score-projection-critical-digital-occupancy]
+permissions:
+  contents: read
+jobs:
+  exact-receivers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact prime-power score fibres and real digit windows
+        run: node experiments/support-score-prime-power-projection-checks.js
