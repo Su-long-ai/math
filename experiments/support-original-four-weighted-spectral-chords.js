@@ -6511,3 +6511,122 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     shiftedCoefficients:D.map(String),monomials:G.size,weightedTop:top.slice(1).map(String)
   }));
 }
+
+
+{
+  // Complete binary-cubic character FFT and physical fixed-level coefficient frame.
+  const receipts=[];
+  for(const p of [5,7]){
+    const pp=p**4,mod=x=>((x%p)+p)%p,Sq=new Set(Array.from({length:p},(_,i)=>mod(i*i))),
+      chi=x=>x===0?0:Sq.has(x)?1:-1;
+    const unpack=k=>[k%p,Math.floor(k/p)%p,Math.floor(k/p**2)%p,Math.floor(k/p**3)%p];
+    const pack=v=>v.reduce((a,b,j)=>a+mod(b)*p**j,0);
+    const U=Array.from({length:pp},(_,t)=>unpack(t)),ev=(d,t)=>t===p?mod(d[3]):d.reduceRight((a,b)=>mod(a*t+b),0),
+       der=(d,t)=>t===p?mod(d[2]):mod(d[1]+2*d[2]*t+3*d[3]*t*t),
+       Disc=([d,c,b,a])=>mod(b*b*c*c-4*a*c*c*c-4*b*b*b*d-27*a*a*d*d+18*a*b*c*d);
+    const tw=Array.from({length:p+1},(_,t)=>t===p?[0,0,0,1]:[1,t,mod(t*t),mod(t*t*t)]),
+      ta=Array.from({length:p+1},(_,t)=>t===p?[0,0,1,0]:[0,1,mod(2*t),mod(3*t*t)]),
+      np=new Uint16Array(pp), ns=new Uint16Array(pp), nt=new Uint16Array(pp),
+      allp=Array.from({length:p},(_,i)=>i);
+    for(let t=0;t<=p;++t){
+      for(const a of allp)np[pack(tw[t].map(x=>x*a))]++;
+      for(const a of allp)for(const b of allp)nt[pack(tw[t].map((x,i)=>x*a+ta[t][i]*b))]++;
+      for(let s=0;s<=p;++s)if(t!==s)
+        for(const a of allp)for(const b of allp)ns[pack(tw[t].map((x,i)=>x*a+tw[s][i]*b))]++;
+    }
+    const K=U.map(Disc).map(chi),sing=K.map(x=>Number(x===0));
+    for(let k=0;k<pp;++k){
+      const D=U[k],r=tw.filter((_,t)=>ev(D,t)===0).length,
+        sn=tw.filter((_,t)=>ev(D,t)===0&&der(D,t)===0).length-(k===0?p+1:0);
+      assert.equal(r*(r-1)-2*r+1+sn-(k===0?p*p-p-1:0),K[k]);
+      assert.equal(sn+(k===0?1:0),sing[k]);
+    }
+    const R=allp.map(i=>Math.cos(2*Math.PI*i/p)),I=allp.map(i=>Math.sin(2*Math.PI*i/p));
+    function ft(V){
+      let re=Float64Array.from(V),im=new Float64Array(pp);
+      for(let e=0;e<4;++e){
+        const hp=p**e,nr=new Float64Array(pp),ni=new Float64Array(pp);
+        for(let k=0;k<pp;++k){
+          const [t]=[U[k][e]],o=k-t*hp;
+          for(let s=0;s<p;++s){const j=o+s*hp,i=mod(-s*t);
+            nr[k]+=re[j]*R[i]-im[j]*I[i];ni[k]+=re[j]*I[i]+im[j]*R[i];
+          }
+        }
+        re=nr;im=ni;
+      }
+      return [re,im];
+    }
+    const [Kr,Ki]=ft(K),[Sr,Si]=ft(sing),tally={};
+    let norm=0,normS=0;
+    for(let k=0;k<pp;++k){
+      const exact=(k===0?p**4:0)-2*p**3*np[k]+p*p*(ns[k]+nt[k]-1),exS=p*p*nt[k]-p;
+      assert.ok(Math.abs(Kr[k]-exact)<3e-9&&Math.abs(Ki[k])<3e-9);
+      assert.ok(Math.abs(Sr[k]-exS)<3e-9&&Math.abs(Si[k])<3e-9);
+      tally[exact]=(tally[exact]||0)+1;norm=Math.max(norm,Math.abs(exact));
+      if(k)normS=Math.max(normS,Math.abs(exS));
+    }
+    assert.ok(norm===p*p&&normS<=p*p&&Math.abs(Kr[0])<1e-8);
+    assert.equal(sing.reduce((x,y)=>x+y,0),p**3+p*p-p);
+
+    // Use two genuine cubic score laws, one nonpure with a quadratic coefficient.
+    const frames=[];
+    for(const [alpha,beta,gamma,C] of [[1,0,0,0],[2,1,-2,3]]) {
+      const inv=x=>allp.find(t=>mod(x*t)===1),
+        av=inv(3),sq=inv(3*alpha),spec=[];
+      for(let a=0;a<p;++a)for(let b=0;b<p;++b)for(let d=0;d<p;++d){
+        const c=mod(a*b-av*a**3+sq*beta*a*a-2*sq*beta*b-sq*gamma*a-sq*C);
+        assert.equal(mod(alpha*(-a**3+3*a*b-3*c)+beta*(a*a-2*b)-gamma*a),mod(C));
+        spec.push([d,c,b,a]);
+      }
+      const cols=[];
+      for(let t=0;t<=p;++t){
+        const bins=Array(p).fill(0);for(const v of spec)bins[ev(v,t)]++;
+        assert.ok(bins.every(k=>k===p*p));
+        for(let z=1;z<p;++z)cols.push({t,z,phase:spec.map(d=>mod(z*ev(d,t)))});
+      }
+      let maxOff=0,maxGersh=0;
+      for(let i=0;i<cols.length;++i){
+        const x=cols[i];let row=0;
+        for(let j=0;j<cols.length;++j){
+          const y=cols[j];let a=0,b=0;
+          for(let k=0;k<x.phase.length;++k){const g=mod(x.phase[k]-y.phase[k]);a+=R[g];b+=I[g];}
+          const nq=Math.hypot(a,b)/(p**3),goal=i===j?1:(x.t<p&&y.t<p&&x.t!==y.t&&x.z===y.z?1/p:0);
+          assert.ok(Math.abs(nq-goal)<1e-10);
+          row+=nq;if(i!==j)maxOff=Math.max(maxOff,nq);
+        }
+        maxGersh=Math.max(maxGersh,row);
+      }
+      assert.ok(maxGersh<2);
+      frames.push({alpha,beta,gamma,C,frames:cols.length,maxOff,maxGersh});
+    }
+    receipts.push({p,norm,normS,tally,frames});
+  }
+  // Direct weighted r kernel on actual complete fixed exact-C pure-cubic quartets.
+  const p=7,n=27,C=9828,A=Array.from({length:n},(_,i)=>i+1),mod=x=>((x%p)+p)%p,
+     cv=(a,b)=>a.reduceRight((s,c)=>mod(s*b+c),0),raw=[];
+  for(let a=0;a<n;++a)for(let b=a;b<n;++b)for(let c=b;c<n;++c)for(let d=c;d<n;++d){
+    const r=[a,b,c,d].map(i=>A[i]);if(r.reduce((t,x)=>t+x**3,0)!==C)continue;
+    const g=r.reduce((v,x)=>{
+      const w=Array(v.length+1).fill(0);
+      for(let i=0;i<v.length;++i){w[i]-=x*v[i];w[i+1]+=v[i];}return w;
+    },[1]);
+    raw.push({r,g:g.slice(0,4).map(mod)});
+  }
+  assert.ok(raw.length>=2);
+  let op=0,s0=0;
+  const HX=new Map(),HY=new Map(),weights=raw.map((_,i)=>[Math.sin(i+1),Math.cos(2*i+1)]);
+  for(let i=0;i<raw.length;++i){
+    const h=raw[i].g.join(','),[a,b]=weights[i];
+    HX.set(h,(HX.get(h)||0)+a);HY.set(h,(HY.get(h)||0)+b);
+    for(let j=0;j<raw.length;++j){
+      const d=raw[i].g.map((x,k)=>mod(x-raw[j].g[k])),
+        r=Array.from({length:p},(_,t)=>Number(cv(d,t)===0)).reduce((u,v)=>u+v,0)+Number(d[3]===0);
+      const z=a*weights[j][1];op+=r*z;s0+=z;
+    }
+  }
+  const err=Math.abs(op-(1+1/p)*s0),norm=M=>Math.sqrt([...M.values()].reduce((a,b)=>a+b*b,0));
+  assert.ok(err<=2*p*p*norm(HX)*norm(HY)+1e-8);
+  console.log('native-binary-cubic-fft-and-score-frame PASS',JSON.stringify({
+    receipts,physical:{C,n,rows:raw.length,error:err,cap:2*p*p*norm(HX)*norm(HY)}
+  }));
+}
