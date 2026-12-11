@@ -31,6 +31,7 @@ on:
       - experiments/support_detuned_two_angle_fixed_power.js
       - experiments/support_cubic_raw_sidon_gap_geometry.js
       - experiments/support_superlinear_marked_two_head_matching.js
+      - experiments/support_fixed_rank_native_thick_late_ap.js
   workflow_dispatch:
 
 permissions:
@@ -94,3 +95,5 @@ jobs:
         run: node experiments/support_cubic_raw_sidon_gap_geometry.js
       - name: Genuine large-prime original marked two-head matching cleanup
         run: node experiments/support_superlinear_marked_two_head_matching.js
+      - name: Genuine thick cubic late APs in fixed-rank physical hosts
+        run: node experiments/support_fixed_rank_native_thick_late_ap.js
