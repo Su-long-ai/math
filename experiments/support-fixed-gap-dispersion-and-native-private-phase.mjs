@@ -91,3 +91,12 @@ for(const n of [14,20]){
  result.push({n,N,T,E,peakScore:Math.max(...scores.values()),peakGap:Math.max(...[...V].filter(([c])=>c).map(r=>r[1].length)),largestDispersedBins:cDisplay.sort((a,b)=>b[1]-a[1]).slice(0,4)});
 }
 console.log(JSON.stringify({scalarFixtures:result,scope:'finite exact scalar examples, not fixed cubic or asymptotic evidence'}));
+const dRow=v[0].l-v[1].l,dCol=d;
+const pRow=7,pCol=5,aux=11,aRow=5,aCol=4;
+assert.ok(dRow&&dRow%pRow===0&&dCol%pCol===0);
+assert.equal(mod(dRow*aRow,pRow*aux)/(pRow*aux),10/11);
+assert.equal(mod(dCol*aCol,pCol*aux)/(pCol*aux),1/11);
+const angular=x=>Math.min(mod(x,1),1-mod(x,1));
+assert.ok(angular(dRow*aRow/(pRow*aux))<1/6);
+assert.ok(angular(dCol*aCol/(pCol*aux))<1/6);
+console.log(JSON.stringify({dualActualPhase:{dRow,dCol,pRow,pCol,aux,aRow,aCol,trueScoreWeights:s.map(t=>quartet.get(t))}}));
