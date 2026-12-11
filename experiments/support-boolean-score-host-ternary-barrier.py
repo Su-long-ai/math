@@ -49,10 +49,14 @@ def certify_constants():
                     (5*lam,4*lam), (5*(1-lam),1-lam)]
     l,u = linear_bounds(norm_entropy)
     assert l > F(1,100)
-    half_l,_ = linear_bounds([(lam-F(1,2),2),(-lam,4*lam),(-(1-lam),1-lam)])
-    assert half_l > 0
+    rate = [(lam,2),(-lam,4*lam),(-(1-lam),1-lam)]
+    rate_l,rate_u = linear_bounds(rate+[(F(-13,25),2)])
+    assert rate_l > 0 and 5**50 < 2**117
+    excess_l,excess_u = linear_bounds(norm_entropy+[(-a/25,x) for a,x in rate])
+    assert excess_l > 0
     return dict(templates=len(patterns), lam=str(lam), entropyMargin=(float(l),float(u)),
-                sliceSizeLog2Margin=float(half_l))
+                sliceRateMargin=(float(rate_l),float(rate_u)),
+                exponentAboveFiveAndOneTwentyFifth=(float(excess_l),float(excess_u)))
 
 
 def vector_sum(words):
