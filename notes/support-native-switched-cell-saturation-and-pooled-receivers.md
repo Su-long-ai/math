@@ -131,8 +131,13 @@ $p^2\mid a^2-ab+b^2$. In both cases
 $|h|\max(a^2,b^2)\ge p^2/3$, since
 $a^2-ab+b^2\le3\max(a^2,b^2)$. Thus at $M\asymp n^2$ and
 superlinear $p$ these entire affine constant-lag families can only
-supply depth one. This does not constrain unrelated sparse
-configurations, or the separate congruence $a/b=-1\bmod p$.
+supply depth one. In the other branch $a/b=-1\bmod p$,
+$k\ne0$ forces $a+b\ne0$; then $\max(a^2,b^2)\ge (a+b)^2/4
+\ge p^2/4$, so this branch is entirely absent at $M=o(p^2)$.
+Likewise if $p$ divides one actual slope, two distinct parameters
+would have two distinct roots sharing that score residue, forbidden
+on a $p$-clean stock. Neither observation constrains unrelated
+sparse configurations.
 
 
 ### The whole shared-template substock costs at most $Ln^{7/2}$
