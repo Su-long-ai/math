@@ -137,6 +137,25 @@ for every free column pair. It is a quantitative obstruction to
 a spread of common/opposite translations, not a pointwise
 claim about every prescribed exceptional parameter.
 
+If the common vertex shifts instead have a true multiparameter
+grid, $s_i=a_i+\mathbf m_i\cdot\mathbf t$, conservation between
+one vertex and reference is a quadratic equation on that grid.
+For nonparallel nonzero directions $\mathbf m_i,\mathbf m_0$ it
+cannot be an identity: its top rank-one quadratic coefficient
+forces both $h_i,h_0=0$, after which the linear coefficient would
+force both $D_i,D_0=0$, impossible for nonzero $c$. Thus on an
+$H$-point Cartesian grid in each coordinate it holds on at most
+a $2/H$ fraction by the elementary bounded-degree grid
+Schwartz–Zippel bound. If after freezing the reference shift the
+two actual moving columns have independent one-dimensional shift
+menus of size $H$, then each column can match the required
+gap at at most two shifts (its own $h,D$ are not both zero).
+Their simultaneous fraction is at most $4/H^2$. This is about
+parameter sampling before free vertices or with the actual
+vertices frozen, not a prohibition on selecting a sole surviving
+shift using all completed data.
+
+
 ## 3. A bank-wide conservative translation is priced at the $n^5$ scale
 
 For any true original $4+4$ edge octet, suppose a specified
