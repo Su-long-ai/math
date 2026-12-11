@@ -222,3 +222,63 @@ field, and cannot be used as one. Section 1 is
 the genuine score-book estimate that survives
 without requiring the varying plane itself to be
 an early label.
+
+
+## 3. Single-prime graph consequence without the binary-score split
+
+The codegree proof of §1 extends to any fixed pair of
+possible sources $P,Q$ for the same $q$, without requiring
+$q\mid b_{PQ}$. Only the second equation of (2) changes:
+its right-hand side becomes $-G(U)/3$. The infinity
+test is unchanged.
+
+On one $q$-injective original roster of size $m$ at
+fixed $c$, the failed gates have at most $Lnm$
+ordered source pairs, provided either $c$ is a
+$q$-unit or the indicated ordinary signed alias
+cleaning is present. If $U_i=0\bmod q$, literal
+injection pins the common raw root and the
+remaining exact triple score costs $Ln$: choose
+one more root, then use the binary divisor bound,
+allowing a bounded number of zero binary scores.
+A nonzero radial source determines $Q$ after one
+role, by the unique common ratio. At most one
+source is zero in every residue slot. In the
+binary double-zero exception, the coordinates of
+$Q$ in each pair satisfy $Q_j=\rho Q_i$ with
+$\rho^3=-1$, and the two binary cube sums are
+zero. If $\kappa=0$ this is ruled out by $c$
+being a $q$-unit, or by the signed score
+anti-alias. Otherwise the linear part of $F(Q)$
+fixes one of the two head residues after the
+other is given, unless the two ratios are both
+$-1$. In that last case $F(Q)=0\bmod q$ and
+a signed raw anti-alias occurs (so either
+stated gate suffices). These statements apply
+for fixed $\kappa$ after excluding its fixed
+nonzero prime divisor set.
+
+Now count wedges in the graph whose edges are
+actual poles at this same prime. The good source
+pairs give at most $O(nm^2)$ wedges by (2)–(3),
+and the bad pairs at most $Lnm^2$. Thus the
+single-prime edge bound is $L\sqrt n\,m^{3/2}$.
+For original native marks $q\mid c\ne0$ their
+names per level are automatically divisor-thin.
+Summing yields the absolute
+$Ln^{5/2}\sqrt T$ bound for poles at the old
+prime, where $T=\sum_c m_c^2$. This is
+$o(T)$ under fixed-power excess, but it is
+not in itself small relative to a different
+matched $T/P$ stock. The
+[separate native binary-bin refinement](support-native-binary-bin-vieta-pole-graph.md)
+addresses that finer original roster.
+
+The [narrow smooth triangle regression](https://github.com/Su-long-ai/math/actions/runs/48878745651)
+uses actual integer triples at a common nonzero
+exact level. It verifies the two projective
+constructions of the identical medial output,
+with one or two of the three physical edge
+denominators divisible by the displayed prime.
+It does not assert that the small fixture
+supplies a triple common prime.
