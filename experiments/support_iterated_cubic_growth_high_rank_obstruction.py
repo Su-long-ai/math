@@ -396,6 +396,76 @@ def third_difference_proper_mixed_rank():
           f"convolution (p,p',support,zero)={audit}")
 
 
+
+def positive_curved_heavy_rows():
+    from itertools import permutations
+    from math import isqrt
+
+    def poly_mul(P,Q):
+        S=[0]*(len(P)+len(Q)-1)
+        for i,p in enumerate(P):
+            for j,q in enumerate(Q):
+                S[i+j]+=p*q
+        return S
+    def prime(q):
+        return q>1 and all(q%p for p in range(2,isqrt(q)+1))
+
+    N=512
+    indices=range(111*N//128,113*N//128+1)
+    coefficients=((-N*N,-2*N,4),(9*N*N,6*N,-4),
+                  (-N*N,2*N,4),(9*N*N,-6*N,-4))
+    P=[poly_mul(poly_mul(q,q),q) for q in coefficients]
+    assert [sum(label[d] for label in P) for d in range(7)]==[1456*N**6]+[0]*6
+    records=[]
+    for j in indices:
+        vals=tuple(a+b*j+c*j*j for a,b,c in coefficients)
+        assert min(vals)>0 and len(set(vals))==4
+        assert sum(t**3 for t in vals)==1456*N**6
+        records.append(vals)
+    base=set(v for xs in records for v in xs)
+    assert len(base)==4*len(indices)
+    columns=[{r[i] for r in records} for i in range(4)]
+    assert len(set.union(*columns))==sum(map(len,columns))
+
+    rng=Random(682025)
+    lo=4_000_000
+    bank=[p for p in range(lo+1,lo+3601,2) if prime(p)]
+    picked=rng.sample(bank,7)
+    A=set()
+    printed=[]
+    for p in picked:
+        assert p>max(base) and all(p%r for r in picked if r!=p)
+        lifted={p*v for v in base}
+        assert A.isdisjoint(lifted)
+        A|=lifted
+        S=1456*N**6*p**3
+        named={sim for xs in records for sim in permutations(tuple(p*x for x in xs))}
+        assert len(named)==24*len(indices)
+        assert all(set(t)<=A and sum(x**3 for x in t)==S for t in named)
+        printed.append((p,len(named)))
+    assert len(A)==len(base)*len(picked)
+    diffs=Counter(x-y for x in A for y in A)
+    E4=sum(r*r for r in diffs.values())
+    assert E4*len(diffs)>=len(A)**4 and E4<=20*len(A)**2
+    ordered=sorted(A)
+    checks=[]
+    for W in (8,32,128,1024,4096):
+        vals=[]
+        for k in range(36):
+            a,b=sorted(rng.sample(ordered,2))
+            step=b-a
+            if k%2==0:
+                p=picked[k%len(picked)]
+                a=p*records[k%len(records)][k%4]
+                step=p*(1+rng.randrange(max(base)))
+            vals.append(sum(a+step*j in A for j in range(W)))
+        checks.append((W,max(vals)))
+        assert max(vals)<=4*(isqrt(W)+1)
+    print(f"true positive many curved rows n={len(A)}, parameter length={len(indices)}, "
+          f"separate genuine positive heavy layers={printed}, raw E4={E4}, "
+          f"raw difference support={len(diffs)}, sampled arbitrary-step max={checks}")
+
+
 if __name__=="__main__":
     growth_original(0)
     growth_original(-5)
@@ -404,3 +474,4 @@ if __name__=="__main__":
     third_difference_independent_pitches()
     complete_rank_two_frequency_ap()
     third_difference_proper_mixed_rank()
+    positive_curved_heavy_rows()
