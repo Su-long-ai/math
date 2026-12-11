@@ -55,6 +55,28 @@ At $M\asymp n^2$, $w\ll Q/M^3$, for $V=n^v$, $3/4\le v\le1$, all such regions co
 
 **Many genuine large lifts on *every shifted grid* for the same typical large modulus.** Write $T=T_8=n^{5+\delta}$, $0<\delta\le1$ (losses as usual); suppose $T_4\le L n^2$ and take a bank of $K$ distinct comparable moduli of size $P$, $K\gg n^{3-\delta+\eta}$, for fixed $\eta>0$, with subpower constants absorbed. By the last divisor bound, all but $O(Ln^8/T+Ln^2)$ members simultaneously have $D_{Q,8}\le T/4$ and $D_{Q,4}\le n^2$. Both conditions persist for **every multiple**. Put $V_0^4=T/[4(T_4+n^2)]$. On every shifted grid $((u+j)/Q)_{j\bmod Q}$ for each such good modulus, the part with $|F|<V_0$ has averaged eighth weight at most $V_0^4(T_4+n^2)\le T/4$. The whole average is at least $3T/4$. Hence at least $QT/(2n^8)$ distinct true lifts have $|F|\ge V_0\gg L^{-1}n^{(3+\delta)/4}$, on **every** offset $u$ simultaneously, with total averaged eighth weight at least $T/2$. This is not merely one large sample at the origin or a new dyadic band averaged over moduli. The amplitude threshold is common; the winning lifts, and their individual dyadic levels, can depend on $u$ and $Q$. The finite-grid condition is necessary, not yet known impossible for a general sparse cubic alphabet.
 
-## 4. Remaining test, not a completed main proof
+## 4. Same original prime and numerator: centred two-shift grid covariance
+
+Here no second prime supplies a substitute phase. Use $r(t)=\widehat{|F|^4}(t)\ge0$ on the **same full true input** (unit raw weights), $b=r(0)$, $S_0=b^2$, and the native lower from [the original centred gap](original-all-amplitude-centered-native-gap.md). On a typical native $p\asymp P$ it gives a nonprincipal $a\bmod q$, $q=p^j$, and $\Gamma_p(a)-S_0\ge g>0$ on the full unmasked ledger. The value of $g$ may be the small additive lower there; do not presume it exceeds $S_0$. Put $v_h=r(ph)$ for $h\ne0$, $U=\sum_{h\ne0}v_h\ll Ln^4/P$, and define on the normalized true circle
+\[
+ C_p(s)=p^{-1}\sum_{i\bmod p}|F((s+i)/p)|^4-b
+       =\sum_{h\ne0}v_h e(hs).
+\]
+The mean of $C_p$ is zero, and $\int C_p(s)C_p(s+a/q)\,ds=\Gamma_p(a)-S_0$ exactly, by $v_{-h}=v_h$. In particular the exact self has already been removed *before* sampling, without colour masks.
+
+For any auxiliary integer $R$, let
+\[
+ E_R=\sum_{h,k\ne0:\ h+k\ne0,\ R\mid h+k}v_h v_k.
+\]
+Each nonzero normalized lag $h+k$ has at most $L$ distinct positive divisors. Thus $\sum_R E_R\le L U^2$, and $E_{R'}\le E_R$ for $R\mid R'$. Exact orbit orthogonality gives uniformly for **every** offset $u$ and **every** numerator $a$ at once
+\[
+ \left|\frac1R\sum_{i\bmod R}
+ C_p((u+i)/R)\,C_p((u+i)/R+a/q)-(\Gamma_p(a)-S_0)\right|\le E_R.
+\]
+Hence in any bank of $K$ distinct auxiliary moduli, all but $2LU^2/g$ have the *same previously selected* $(p,a)$ witnessing covariance at least $g/2$ at every offset on the entire grid and on every multiple of that modulus. The individual continuous and sampled products are signed. This is a conclusion about a true product of physical, $p$-averaged fourth moments, not an eighth moment of a replaced set or separate choices of the numerator on the two sides. A nonzero centered product may come from two negative deviations. $R$ need not be prime nor a digit of $p$; in particular no test at just $R=p$ or $R=p^2$ follows from a good *bank*. For a full strong near-top lower $g\gg T/(LP)$, sufficient bank size is $K\gg L n^8/(PT)$; away from near-top insert the weaker proved $g$. At critical height the separate uncentered deep-minor cutoff in section 3 does not in itself imply the centred product survives that same minor cut.
+
+**Connecting the two section-3 tests without overclaiming.** If the retuned major region has eighth cost $X_0$, Haar invariance implies that its sampled eighth mass on a fixed shifted grid, averaged in $u$, is exactly $X_0$, for each fixed good modulus and each multiple separately. On at least $1-4X_0/T$ of the offsets this removes at most $T/4$, so at least $T/4$ normalized eighth weight and $QT/(4n^8)$ true above-threshold lifts remain simultaneously *off that major region*. With $Q_0=\lfloor n^{-\gamma}M^{3/2}\rfloor$ at $M\asymp n^2$, the exceptional fraction is $O(n^{-2\gamma}+Ln^{-\delta-\gamma})$. Unlike the uncut receiver this is not a claim about every offset. Which lifts realize the retained weight can vary with the offset.
+
+## 5. Remaining test, not a completed main proof
 
 The unrestricted residual can still arise from original intermediate-amplitude angles outside every paid major cover. The existing native lower concerns the grouped four-root multiplicities $r_4(t)^2$ and a discrete phase; (1) controls the actual two-root orbit occupancy and (2) the physical angular measure. Passing one quantity off as the other is invalid. A sufficient successor is a power-saving price for the centred, genuinely four-root orbit covariance on those minor angles, **or** a proof that an excess original band is covered (up to negligible eighth mass) by apertures satisfying (2)'s budget. No such supply is obtained here.
