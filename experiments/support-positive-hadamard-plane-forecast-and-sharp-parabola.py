@@ -583,6 +583,106 @@ def common_plane_no_line_obstruction():
           dict(interior_centre_multiple=ix,parameters=found[:2],permutation_obstruction_primes=found[2],
                tried_private_two_quartet_pairs=tries),flush=True)
 
+
+def markoff_raw_denominator_and_pell():
+    from itertools import product
+    def signed_data(z,k=0):
+        a,b,c,d=z[0],z[1],-z[2],-z[3]
+        h=a+b+c+d
+        t=sum(cf(x,k) for x in (a,b,c,d))
+        U,V,W=a+b-c-d,a+c-b-d,a+d-b-c
+        assert 16*(t-k*h)==h**3+3*h*(U*U+V*V+W*W)+6*U*V*W
+        return h,t,U,V,W
+    def val(x,p):
+        if x==0: return 1000000
+        z=0
+        x=abs(x)
+        while x%p==0:
+            z+=1
+            x//=p
+        return z
+    def vq(x,p): return val(x.numerator,p)-val(x.denominator,p)
+    def mu(z): return sum(x*x for x in z)-z[0]*z[1]*z[2]
+    lp=0; rpos=0; maxe=0
+    for k in (0,13):
+        for z in product(range(1,15),repeat=4):
+            if len(set(z))<4: continue
+            h,t,U,V,W=signed_data(z,k)
+            if h==0 or t==0: continue
+            for p in (5,7,11,13,17,19,23):
+                e,r=val(h,p),val(t,p)
+                if e<=r: continue
+                w=(U,V,W)
+                tr=tuple(Fraction(-2*x,h) for x in w)
+                assert mu(tr)==(64*Fraction(t-k*h,h**3)-4)/3
+                rs=tuple(-vq(x,p) for x in tr)
+                assert sum(rs)==3*e-r and min(rs)>=e-r and max(rs)<=e
+                for i in range(3):
+                    j,l=[u for u in range(3) if u!=i]
+                    nxt=tr[j]*tr[l]-tr[i]
+                    assert -vq(nxt,p)==rs[j]+rs[l]>e
+                lp+=1
+                rpos+=r>0
+                maxe=max(maxe,e)
+    assert rpos and maxe>=2
+    # One actual seed tests all reduced paths through eight mutations.
+    tr=tuple(Fraction(-2*x,-7) for x in (13,1,-3))
+    target=mu(tr)
+    states=0
+    def tree(z,last=-1,depth=0):
+        nonlocal states
+        if depth==8: return
+        for i in range(3):
+            if i==last: continue
+            j,l=[u for u in range(3) if u!=i]
+            copy=list(z)
+            copy[i]=z[j]*z[l]-z[i]
+            vals=[-vq(x,7) for x in copy]
+            assert vals[i]>max(-vq(x,7) for x in z)
+            assert vals[i]==vals[j]+vals[l] and mu(copy)==target
+            states+=1
+            tree(tuple(copy),i,depth+1)
+    tree(tr)
+    assert states==3*(2**8-1)
+    # The fixed Pell conic yields disjoint genuine positive recut rows in this same hard cell.
+    def times(A,B,mod=0):
+        a,b=A
+        c,d=B
+        z=(a*c+120*b*d,a*d+b*c)
+        return tuple(x%mod for x in z) if mod else z
+    unit=(1,0)
+    for step in range(1,300):
+        unit=times(unit,(11,1))
+        if (unit[0]%28,unit[1]%28)==(1,0): break
+    else: raise AssertionError('unit order')
+    assert unit[0]**2-120*unit[1]**2==1
+    B,W=-46,-3
+    roots=set()
+    rows=[]
+    score=lambda z:sum(x**3 for x in z[:2])-sum(x**3 for x in z[2:])
+    for j in range(1,13):
+        B,W=times((B,W),unit)
+        assert B*B-120*W*W==1036 and (B+46)%28==0 and (W+3)%28==0
+        assert (B-13*W)%7==0
+        V=(B-13*W)//(-7)
+        h,U=-7,13
+        pp=(h+U+V+W,h+U-V-W,-h+U-V+W,-h+U+V-W)
+        assert not any(x%4 for x in pp)
+        z=tuple(x//4 for x in pp)
+        assert z[0]<0<z[1] and z[2]<0<z[3]
+        x=(z[1],-z[2],-z[0],z[3])
+        assert min(x)>0 and len(set(x))==4 and not (roots & set(x))
+        hh,tt,UU,VV,WW=signed_data(x,0)
+        assert (hh,tt)==(-7,-271) and all(y%7 for y in (UU,VV,WW))
+        assert sorted(map(abs,(UU,VV,WW)))==sorted(map(abs,(U,V,W)))
+        roots.update(x)
+        rows.append(x)
+    assert len(roots)==48 and score(rows[0])==score(rows[-1])==-271
+    print('TRUE MARKOFF RAW DENOMINATOR',dict(nonzero_bad_prime_real_fixtures=lp,positive_t_valuation=rpos,
+          max_h_valuation=maxe,reduced_words=states,pell_order_mod_28=step,
+          same_smooth_line_free_h_t=(-7,-271),distinct_positive_pell_rows=len(rows),all_private_roots=len(roots),
+          max_raw_digits=len(str(max(roots)))),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -604,3 +704,4 @@ if __name__=='__main__':
     shared_plane_positive_kappa()
     original_gap_matching_receivers()
     common_plane_no_line_obstruction()
+    markoff_raw_denominator_and_pell()
