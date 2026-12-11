@@ -4951,3 +4951,100 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const nonpure=test(251,27,[2,5,7],[-1,0,1],[2,1,-5,1]);
   console.log('common-step-translated-cores PASS',JSON.stringify({pure,nonpure}));
 }
+
+{
+  // Genuine derivative slope palettes; rationals are signed and may have
+  // multiple primitive lifts. CI is finite scope, not an asymptotic theorem.
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+  const invs=p=>Array.from({length:p},(_,j)=>{if(!j)return 0;for(let i=1;i<p;++i)if(i*j%p===1)return i;throw Error('not prime')});
+  let codegrees=0,lifts=0,multipleLifts=0,wrapped=0;
+  const palChecks=[];
+  for(const [p,m,A,Q] of [
+    [61,6,[1,3,6,11,20,24,31,37,41,53,56],x=>3*x*x-7],
+    [251,8,[17,21,51,80,105,130,173,213,243],x=>6*x*x+2*x-5],
+    [1009,16,[5,17,31,56,101,202,303,404,566,777,901,997],x=>3*x*x+11]
+  ]){
+    const iv=invs(p), palette=A.map(Q).map(x=>mod(x,p)).filter(Boolean);
+    const Rho=Array(p).fill(Infinity);
+    for(let a=-Math.ceil(Math.sqrt(p));a<=Math.ceil(Math.sqrt(p));++a)
+      for(let b=1;b<=Math.ceil(Math.sqrt(p));++b)
+        if(a&&gcd(a,b)===1) Rho[mod(a*iv[b],p)]=Math.min(Rho[mod(a*iv[b],p)],Math.max(Math.abs(a),b));
+    assert.ok(Rho.slice(1).every(Number.isFinite));
+    let uncompressed=true;
+    for(let scale=1;scale<p;++scale){
+      if(palette.every(x=>Math.min(mod(scale*x,p),p-mod(scale*x,p))<=m)){uncompressed=false;break;}
+    }
+    const B=palette.flatMap(a=>palette.map(b=>1/Rho[mod(a*iv[b],p)])).reduce((x,y)=>x+y,0);
+    assert.ok(B<=32*(palette.length+palette.length**1.75/p**.25));
+    for(let R=1;R*R<p&&R<=10;++R){
+      const W=Array(p).fill(null);
+      for(let a=-R;a<=R;++a) for(let b=1;b<=R;++b)
+        if(a&&gcd(a,b)===1&&W[mod(a*iv[b],p)]===null)W[mod(a*iv[b],p)]=[a,b];
+      for(const a of palette) for(const b of palette){
+        const set=new Map();
+        for(const z of palette){
+          const X=W[mod(z*iv[a],p)],Y=W[mod(z*iv[b],p)];
+          if(!X||!Y)continue;
+          let u=Y[0]*X[1],v=Y[1]*X[0],g=gcd(u,v);
+          if(v<0)g=-g;u/=g;v/=g;
+          assert.ok(v>0&&gcd(u,v)===1&&v<p&&Math.abs(u)<p&&mod(u*b-v*a,p)===0);
+          const e=gcd(u,X[1]),f=gcd(v,X[0]);
+          const ax=Math.abs(X[0])/f,by=X[1]/e;
+          assert.ok(Number.isInteger(ax)&&Number.isInteger(by));
+          assert.ok(ax<=Math.min(R/f,R*e/Math.abs(u))+1e-9);
+          assert.ok(by<=Math.min(R/e,R*f/v)+1e-9);
+          assert.ok(Math.max(Math.abs(u),v)<=R*R);
+          const key=u+':'+v;if(!set.has(key))set.set(key,0);set.set(key,set.get(key)+1);
+          lifts++;
+          if(Math.max(Math.abs(u),v)>Rho[mod(a*iv[b],p)])wrapped++;
+        }
+        codegrees++;
+        if(set.size>1)multipleLifts++;
+      }
+    }
+    palChecks.push({p,k:palette.length,uncompressed,B});
+  }
+  assert.ok(palChecks.some(x=>x.uncompressed)&&multipleLifts>0&&wrapped>0);
+  function liveNative(p,kappa){
+    const A=Array.from({length:28},(_,i)=>i+1),f=x=>x**3+kappa*x,legs=new Map(),S=new Map();
+    for(const x of A){const r=mod(f(x),p);S.set(r,(S.get(r)??0)+1);}
+    const U=[...S.values()].reduce((a,b)=>a+b*b,0);
+    for(let r=0;r<p;++r)for(const sign of [-1,1]){
+      let C=0;for(const x of A)for(const y of A)if(mod(f(x)+sign*f(y),p)===r)C++;
+      assert.ok(C<=U);
+    }
+    for(let x=1;x<=28;++x)for(let y=x+1;y<=28;++y)
+      for(let u=1;u<=28;++u)for(let v=u+1;v<=28;++v){
+        const row=[x,y,u,v];
+        if(new Set(row).size!==4)continue;
+        const t=f(x)+f(y)-f(u)-f(v);
+        if(!t||t%p)continue;
+        if(!legs.has(t))legs.set(t,[]);legs.get(t).push(row);
+      }
+    const seen=new Map(),sig=[1,1,-1,-1,-1,-1,1,1];
+    let records=0,shallow=0;
+    for(const [t,rows] of legs){
+      for(const X of rows)for(const Y of rows){
+        const O=[...X,...Y]; if(new Set(O).size!==8)continue;
+        const w=O.map((x,i)=>sig[i]*f(x));
+        if(w.some((a,i)=>w.some((b,j)=>j>i&&a+b===0)))continue;
+        assert.ok(w.reduce((a,b)=>a+b,0)===0);
+        assert.ok(w.slice(0,4).reduce((a,b)=>a+b,0)===t);
+        records++;if(t%(p*p))shallow++;
+        for(const [i,j] of [[0,1],[2,3],[0,4],[1,7],[4,6],[3,6]]){
+          const key=[i,j,O[i],O[j]].join(':');seen.set(key,(seen.get(key)??0)+1);
+        }
+      }
+    }
+    assert.ok(records>0&&shallow>0);
+    assert.ok(Math.max(...seen.values())<=6*A.length*A.length*U);
+    return {p,kappa,fold:U,records,shallow,anchors:seen.size};
+  }
+  const shifted=x=>(x-1)**3+(x-1)+7;
+  assert.equal(shifted(0)+shifted(2),2*shifted(1));
+  assert.notEqual(shifted(0)+shifted(2),0);
+  console.log('native-derivative-ratio-graph PASS',JSON.stringify({
+    codegrees,lifts,multipleLifts,wrapped,palChecks,native:[liveNative(29,0),liveNative(31,-7)],
+    centeredExceptionalSum:shifted(0)+shifted(2)
+  }));
+}
