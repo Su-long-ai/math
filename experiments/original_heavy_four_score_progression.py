@@ -71,11 +71,12 @@ def stock(A,B,C):
     hist=defaultdict(set)
     for s,k in r.items():hist[k.bit_length()].add(s)
     h=max(hist,key=lambda h:sum(r[s]**2 for s in hist[h]))
-    qs=(8,27);S={s for s in hist[h] if any((s-1)%q==0 for q in qs)}
+    qs=(8,27);rows=[(q,Counter(s%q for s in hist[h]).most_common(1)[0][0]) for q in qs]
+    S={s for s in hist[h] if any((s-a)%q==0 for q,a in rows)}
     assert S
     parts=[]
-    for q in qs:
-        v=sorted(s for s in S if (s-1)%q==0)
+    for q,a in rows:
+        v=sorted(s for s in S if (s-a)%q==0)
         if v:parts.append((min(v),q,(max(v)-min(v))//q+1))
     S0=set().union(*(set(b0+q*i for i in range(w)) for b0,q,w in parts));assert S<=S0
     mass=sum(r[s]**2 for s in S);words=sum(r[s] for s in S)
