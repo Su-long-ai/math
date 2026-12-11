@@ -737,6 +737,56 @@ def markoff_recut_forecast_rank():
     print('ACTUAL ADJACENT MARKOFF FORECAST MATRIX',dict(prime=mod,actual_five_anchors=(10,11,12,4,7),
           bounded_degrees=((1,1,1),(2,1,1),(1,2,1),(1,1,2),(3,1,1)),ranks=rows),flush=True)
 
+
+def actual_five_markoff_kummer_receipt():
+    # Search genuine pure octets; all five recuts share the same eight positive roots.
+    # A private e=1 prime at each parameter suffices for every ell>3.
+    from collections import defaultdict
+    cap=58
+    S=list(range(1,cap+1))
+    ps=[p for p in range(5,4*cap+1) if all(p%d for d in range(2,int(p**.5)+1))]
+    p1={h:[p for p in ps if h%p==0 and h%(p*p)] for h in range(1,4*cap+1)}
+    C={a:a**3 for a in S}
+    tbl=defaultdict(list)
+    I=tuple(combinations(range(4),2))
+    def subset_scores(A):
+        return {sum(C[a] for a in sub) for k in range(5) for sub in combinations(A,k)}
+    def norm_param(h,t): return Fraction(64*t-4*h**3,3*h**3)
+    def pval(a,p):
+        assert a
+        n=0
+        while a%p==0: n+=1; a//=p
+        return n
+    for A in combinations(S,4):
+        H=sum(C[a] for a in A)
+        for D in tbl[H]:
+            if set(A)&set(D): continue
+            if len(subset_scores(A)&subset_scores(D))!=2: continue
+            for i,j in I:
+                for u,v in I:
+                    l=(A[i],A[j],-D[u],-D[v])
+                    r=tuple(a for a in A if a not in l)+tuple(-x for x in D if -x not in l)
+                    hh,tt=sum(l),sum(a**3 for a in l)
+                    assert sum(r)==sum(A)-sum(D)-hh and sum(a**3 for a in r)==-tt
+                    for a in l:
+                        hs=(hh,)+tuple(hh+b-a for b in r)
+                        if not all(h and p1[abs(h)] for h in hs): continue
+                        ts=(tt,)+tuple(tt+b**3-a**3 for b in r)
+                        Ns=[64*t-4*h**3 for h,t in zip(hs,ts)]
+                        good=[next((p for p in p1[abs(h)] if t%p and all(j==k or hs[j]*Ns[j]%p
+                                 for j in range(5))),0) for k,(h,t) in enumerate(zip(hs,ts))]
+                        if not all(good): continue
+                        mus=[norm_param(h,t) for h,t in zip(hs,ts)]
+                        V=[[pval(z.numerator,p)-pval(z.denominator,p) for z in mus] for p in good]
+                        assert V==[[-3 if j==i else 0 for j in range(5)] for i in range(5)]
+                        assert len(set(good))==5
+                        print('FIVE REAL MARKOFF KUMMER PORTS',dict(pure_positive_octet=(A,D),a=a,
+                             ordered_signed_shore=l,opposite=r,shifts=hs,scores=ts,
+                             private_primes=good,valuation_matrix=V),flush=True)
+                        return
+        tbl[H].append(A)
+    raise AssertionError('no genuine five-port fixture under search cap')
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -760,3 +810,4 @@ if __name__=='__main__':
     common_plane_no_line_obstruction()
     markoff_raw_denominator_and_pell()
     markoff_recut_forecast_rank()
+    actual_five_markoff_kummer_receipt()
