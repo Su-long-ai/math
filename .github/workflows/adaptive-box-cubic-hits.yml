@@ -1,0 +1,14 @@
+name: Adaptive translates of true cubic scores
+on:
+  push:
+    paths: ["experiments/adaptive_box_cubic_hits.py", ".github/workflows/adaptive-box-cubic-hits.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/adaptive_box_cubic_hits.py
