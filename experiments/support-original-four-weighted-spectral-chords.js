@@ -8339,3 +8339,54 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     oldAndNewPClean:true,trueEqualitiesNotTranslations:true
   });
 }
+
+/* The same hard 2-adic lattice can have a true bounded cross-ideal companion. */
+{
+  const isPrime=x=>{if(x<2)return false;for(let d=2;d*d<=x;++d)if(x%d===0)return false;return true;};
+  const f=x=>x**3n+x, gap=(A)=>f(A[0])+f(A[1])-f(A[2])-f(A[3]);
+  const out=[];
+  for(const expo of [4,5,6,7]){
+    const m=2n**BigInt(expo),D=2n*m*m, rootCount=Math.floor(Number(m)**1.5);
+    let chosen;
+    for(let pp=Math.ceil(3*Number(m)**1.75);!chosen;++pp){
+      if(!isPrime(pp))continue;
+      const p=BigInt(pp), iv3=(p%3n===1n)?(2n*p+1n)/3n:(p+1n)/3n;
+      const h=mod((D**3n-1n+4n*(D-1n))*iv3,p);
+      if(mod(D*(D**3n-1n)*(4n*D-1n)*(4n*D+1n),p)===0n||h===0n||h===mod(16n*D*D,p))continue;
+      const sq=new Map();
+      for(let z=0n;z<p;++z){const h=mod(z*z,p), A=sq.get(h)??[];A.push(z);sq.set(h,A);}
+      const inv=(x)=>{let y=1n;while(mod(x*y,p)!==1n)++y;return y;};
+      for(let B=m+1n;B<2n*m&&!chosen;B+=2n){
+        const k0=mod(B*B-4n*D,p);if(k0===0n)continue;
+        const modz=mod(4n*D+h*inv(k0),p);
+        for(const v of sq.get(modz)??[]){
+          let z=10n*D+mod(v-10n*D,p);if(z%2n===0n)z+=p;
+          const X=B*z+4n*D,Y=2n*(z+B),XL=B*z-4n*D,YL=2n*(z-B);
+          const recover=(x,y)=>[(x+1n)/2n,(y-D)/2n,(x-1n)/2n,(y+D)/2n];
+          const A=recover(X,Y), Al=recover(XL,YL), both=[...A,...Al];
+          if(new Set(both.map(x=>mod(f(x),p))).size!==8||
+             mod(f(A[2])+f(A[3]),p)===0n||
+             mod(f(Al[2])+f(Al[3]),p)===0n)continue;
+          chosen={p,B,z,A,Al,X,Y,XL,YL};break;
+        }
+      }
+    }
+    const {p,B,z,A,Al,X,Y,XL,YL}=chosen, c=gap(A);
+    assert(c!==0n&&c%p===0n);assert.equal(gap(Al),c);
+    assert.equal(X*X-D*Y*Y,XL*XL-D*YL*YL);
+    assert.equal(X*X-D*Y*Y,(B*B-4n*D)*(z*z-4n*D));
+    assert(X!==XL&&Y!==YL&&X%2n===1n&&XL%2n===1n);
+    const both=[...A,...Al], alphabet=new Set(both), seen=new Set(both.map(x=>mod(f(x),p)));
+    assert(both.every(x=>x>0n)&&alphabet.size===8&&seen.size===8);
+    const M=both.reduce((a,b)=>a>b?a:b);
+    assert(M>=BigInt(rootCount*rootCount)/2n&&M<=20n*BigInt(rootCount*rootCount));
+    for(let a=M/2n;alphabet.size<rootCount&&a<M;++a){
+      const w=mod(f(a),p);if(seen.has(w))continue;
+      seen.add(w);alphabet.add(a);
+    }
+    assert.equal(alphabet.size,rootCount);
+    assert.equal(new Set([...alphabet].map(x=>mod(f(x),p))).size,rootCount);
+    out.push({m:String(m),p:String(p),n:rootCount,M:String(M),c:String(c),firstRoots:A.map(String),secondRoots:Al.map(String)});
+  }
+  console.log('actual small native integer cross-ideal companions in the hard Pell fields',out);
+}
