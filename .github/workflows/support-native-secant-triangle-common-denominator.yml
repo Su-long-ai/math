@@ -1,0 +1,16 @@
+name: Support true native secant triangle regression
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - experiments/support-native-secant-triangle-common-denominator.js
+      - .github/workflows/support-native-secant-triangle-common-denominator.yml
+permissions:
+  contents: read
+jobs:
+  native-secant-triangle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-native-secant-triangle-common-denominator.js
