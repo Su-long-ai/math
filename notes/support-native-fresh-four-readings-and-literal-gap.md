@@ -142,6 +142,23 @@ and asks for a stronger common-divisor saving on those genuine
 integer differences than the $O(1)$ charge for one fresh prime.
 The exact row/path recovery alone gives no such saving.
 
+The same proof covers any actual whole row binary score
+$B\in\{V,U+C,V+C\}$ together with a bounded integral linear
+row reading $W$ for which $(U,B,W)$ has nonzero determinant.
+Omit the finitely many primes dividing this determinant. The exact
+$B$ gives its old residue and hence $U$; then $B,W\bmod q$ determine
+the entire good row *residue* triple. Replace $N_v$ by the actual
+support size of $B$ (again $\ll n^2/t^2$). In particular
+$(V+C,K,Y,Z)$ has the same literal partial-volume bound, using the
+*upper* score of the other row, even though $(V,K,Y,Z)$ in §1 has
+a fixed-power support deficit. Exact phase $k$ is unchanged. If
+$(U,B,W)$ has rank two, then $W$ is a rational linear combination
+of $U,B$, and the exact $B$ alone gives both readings; in this
+degenerate chart the same cardinality obstruction as §1 applies.
+The impossibility is therefore tied to the actual head and the
+particular row score being read, not to the symbol $K$ in every recut.
+
+
 ## 4. Literal four-dimensional sublinear regime by reading $c$ first
 
 There is a different genuine case where full four-dimensional
