@@ -1,0 +1,16 @@
+name: True local cubic inertia on the original octet
+on:
+  push:
+    branches: [research/support-fresh-pricing]
+    paths:
+      - 'experiments/support_true_cubic_line_inertia.js'
+      - '.github/workflows/support-true-cubic-line-inertia.yml'
+permissions:
+  contents: read
+jobs:
+  original-inertia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support_true_cubic_line_inertia.js
