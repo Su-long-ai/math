@@ -5248,9 +5248,9 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   // Exact compact-coordinate diffusion and real multi-axis windings.
   const inv=(a,p)=>{let x=1n,y=0n,b=BigInt(p),c=BigInt(a);while(b){let q=c/b;[c,b]=[b,c-q*b];[x,y]=[y,x-q*y];}assert.equal(c,1n);return Number((x%BigInt(p)+BigInt(p))%BigInt(p));};
   const U=Array.from({length:28},(_,i)=>i+1).filter(x=>![5,12,23].includes(x));
-  const m=19,A=U.map(x=>m*x).concat([57,551,609]),B=U.map(x=>m*x);
+  const m=19,A=U.map(x=>m*x).concat([58,551,609]),B=U.map(x=>m*x);
   assert.ok(new Set(B).size===B.length&&B.every(x=>A.includes(x)));
-  const H=23,Z=U.map(x=>[x**3%H,Math.floor(x**3/H)]);
+  const H=23,Z=U.slice(0,10).map(x=>[x**3%H,Math.floor(x**3/H)]);
   const dmax=[H,Math.ceil(28**3/H)], D=[];
   for(const x of Z)for(const y of Z)D.push([x[0]-y[0],x[1]-y[1]]);
   assert.equal(D.reduce((s,x)=>s+x[0],0),0);
@@ -5302,15 +5302,16 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const q=137, native=[...Q4].filter(([t])=>t%q===0), full=[...Q4];
   assert.ok(native.length>10);
   const Fej=x=>{let R=0,I=0;for(let j=0;j<3;++j){R+=Math.cos(2*Math.PI*j*x);I+=Math.sin(2*Math.PI*j*x);}return (R*R+I*I)/9;};
-  const comb=[[0,1]];
-  for(const p of axes){
+  const comb=[[0,1,0]];
+  for(const [ii,p] of axes.entries()){
     const nxt=[];
-    for(const [x,w] of comb)for(let h=-2;h<=2;++h)nxt.push([x+h/p**3,w*(3-Math.abs(h))/9]);
+    for(const [x,w,u] of comb)for(let h=-2;h<=2;++h)nxt.push([x+h/p**3,w*(3-Math.abs(h))/9,u+h*shift[ii]]);
     comb.splice(0,comb.length,...nxt);
   }
   const NATIVE0=native.reduce((s,[,w])=>s+w,0),FULL0=full.reduce((s,[,w])=>s+w,0);
   let navMean=0,fullMean=0,checks=0;
-  for(const [delta,w] of comb){
+  for(const [delta,w,u] of comb){
+    assert.ok(Math.abs(m**3*u-delta-Math.round(m**3*u-delta))<1e-9);
     const F=U.reduce((s,x)=>s+Math.cos(2*Math.PI*x**3*delta),0);
     assert.ok(F>.99*U.length);
     const g0=native.reduce((s,[t,n])=>s+n*Math.cos(2*Math.PI*t*delta),0);
