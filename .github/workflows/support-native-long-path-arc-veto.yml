@@ -27,6 +27,7 @@ on:
       - experiments/support_cubic_many_core_mixed_eighth.js
       - experiments/support_cubic_adaptive_prime_support_deficit.js
       - experiments/support_cubic_punctured_support_live_native.js
+      - experiments/support_cubic_three_packets_joint_native.js
   workflow_dispatch:
 
 permissions:
@@ -82,3 +83,5 @@ jobs:
         run: node experiments/support_cubic_adaptive_prime_support_deficit.js
       - name: One missing prime and a live original native support obstruction
         run: node experiments/support_cubic_punctured_support_live_native.js
+      - name: Three fresh physical packets and actual cold triangle pricing
+        run: node experiments/support_cubic_three_packets_joint_native.js
