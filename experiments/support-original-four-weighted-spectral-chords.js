@@ -7322,6 +7322,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     offsets.set(q,off);
   }
   assert.equal(offsets.size,100);
+  assert.equal(new Set([...offsets.keys()].map(z=>mod(z,d))).size,100);
   assert.ok(c>0n&&c+(L-1n)*(w0.reduce((s,u)=>s+u,0n)+w1+w2)<M**3n);
   const decode=y=>{
     const s=y**3n-c, off=offsets.get(mod(s,d3));
@@ -7349,8 +7350,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert.equal(otherHit,0);
   assert.ok(otherCandidate>=1 && decode(forced)===null);
   assert.ok(best.every(x=>roots.includes(d*x)));
-  assert.ok(roots.every(y=>y%d===0n));
-  for(const q of [8n,27n,36n,97n,d,d*d,d3,d3*27n,d3*35n]){
+  assert.ok(roots.every(y=>y%d===0n && y%(d*d)!==0n));
+  for(const q of [8n,27n,36n,97n,d,d*d,d3,d3*27n,d3*35n,d3*d]){
     const g=q<d?1n:q%d!==0n?1n:q%(d*d)!==0n?d:q%d3!==0n?d*d:d3, qp=q/g;
     const yHist=new Map(),xHist=new Map();
     for(const y of roots){
@@ -7360,7 +7361,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       yHist.set(b,(yHist.get(b)||0)+1);
     }
     assert.deepEqual([...yHist.values()].sort((a,b)=>a-b),[...xHist.values()].sort((a,b)=>a-b));
-    if(q===d3)assert.equal(yHist.size,1);
+    if(q===d || q===d*d || q===d3)assert.equal(yHist.size,1);
+    if(q===d3*d)assert.equal(yHist.size,roots.length);
     console.log('actual planted root changed modulus',{q:String(q),qp:String(qp),trueBins:yHist.size});
   }
   console.log('actual complete planted high cube stock',{d:String(d),selected:best.map(String),center:String(x0),digitSum:String(T),hits:roots.map(y=>String(y/d)),otherCandidate,ambientResidues:offsets.size});
