@@ -158,6 +158,78 @@ Therefore a purported power gain **strictly larger than**
 density cap on all raw APs longer than \(n^\alpha\).
 This does not contradict a smaller gain, let alone \(Ln^5\).
 
+### Matching whole-moment upper on this Bernoulli model
+
+This is a benchmark for the random model, not for every fixed
+power-cold raw input. For independently retaining any fixed
+population inside \([1,N]\) with probability \(\rho\),
+\[
+           \mathbb E\,T_8(B')\ll_\epsilon
+             N^\epsilon\big[(\rho N)^4+\rho^8N^5\big],
+           \qquad \rho N\ge1.                                \tag{5}
+\]
+Classify a true original word by its number \(r\) of distinct
+physical labels. A class of equal labels contributes to the
+single-angle integral one \(F_N(c t)\) with integer \(c\), or
+\(N\) if its signed coefficient \(c\) vanishes. Dropping the
+inter-class inequalities is safe on the upper side. For
+\(c\ne0\), its \(L^s\) moment is exactly that of \(F_N\); Hölder
+handles any pattern of these multipliers. The full ambient scalar
+bounds are \(T_2=N,\ T_4\ll LN^2,\ T_6\ll LN^{7/2},\
+T_8\ll LN^5\), and intermediate moments follow by interpolation.
+Thus the number of ambient octets at \(r=8\) is \(LN^5\); at
+\(r=7\) it is at most \(LN^{9/2}\) (the worst case is one canceled
+pair, a factor \(N T_6\)); at \(r=6,5\) it is \(LN^4\)
+(the worst cases are two canceled pairs or three canceled pairs
+respectively); \(r\le4\) is at most \(O(N^r)\). Weight by
+\(\rho^r\). The \(r=7\) term \(\rho^7 N^{9/2}\) is at most
+the sum of the two displayed terms (for \(\rho\ge N^{-1/4}\)
+compare it to \(\rho^8N^5\), otherwise to \((\rho N)^4\)).
+The \(r=5,6\) terms are at most \((\rho N)^4\).
+
+For completeness the proper lower in (4) can also be made to
+hold with probability \(1-o(1)\) before forcing any anchor
+retention. For a proper ambient word, prescribe \(j\) of its
+real root values in another proper word. Fourier orthogonality
+and the same ambient moment estimates bound the numbers of
+remaining choices (over all assignments to slots), for \(j=1\)
+through 8 respectively, by
+\[
+    L\,N^{17/4},\ L\,N^{7/2},\ L\,N^{11/4},\ L\,N^2,\
+    L\,N^{3/2},\ L,\ O(1),\ O(1).
+\]
+For \(j=6\) this uses the physical binary divisor bound, since
+the last two distinct **positive** roots cannot realize a
+centred cancellation. Prescribed equalities between the
+two words count their intersection, not an additional mask
+inside one word. For one proper word the covariance with an
+independent disjoint word is zero; for overlap of \(j\) distinct
+roots it is at most \(\rho^{16-j}\). If \(a_j\) denotes the
+displayed exponents and \(C=T_{\rm pr}(B)\ge N^{5-o(1)}\), then
+\[
+ {\operatorname{Var}(T_{\rm pr}(B'))\over
+                  (\mathbb E T_{\rm pr}(B'))^2}
+          \ll N^{o(1)}\sum_{j=1}^8 \rho^{-j}N^{a_j-5}.
+\]
+Each term is power-small for \(\rho=N^{-t+o(1)}\) with
+\(0\le t<1/2\), covering all \(0<\sigma<1\) above. Restoring
+the two forced anchors only increases the proper count, and
+changes the upper in (5) by at most an absolute factor and
+constant, by the \(L^8\) triangle inequality.
+
+The actual two-block union similarly has \(T_8(A)\le
+2^8T_8(B')\) by the \(L^8\) triangle inequality and integer
+dilation invariance, even when the pitches are picked later
+to enforce primitive score. Thus the same power-cold sample
+can be taken with
+\[
+ n^{5-3\sigma-o(1)}\le T_{\rm pr}(A)\le T_8(A)
+       \le n^{o(1)}(n^4+n^{5-3\sigma}).
+\]
+The proper lower may of course be below the whole diagonal
+when \(\sigma>1/3\). None of this random calculation is a
+supremum estimate over cold deterministic alphabets.
+
 ## 4. What this leaves open
 
 This is not a low-raw-energy construction. In each block,
@@ -184,3 +256,20 @@ higher energies of [Shkredov, §2](https://arxiv.org/html/2103.14670#S2)
 are powers of single differences, not the four-fold score-sum
 convolution here. None of these theorems implies that the
 physical Sidon middle branch is small.
+
+
+## Verified physical regressions
+
+[GitHub Actions 48836266871, job 150163761358](https://github.com/Su-long-ai/math/actions/runs/48836266871/job/150163761358)
+ran the [exact checked source](https://github.com/Su-long-ai/math/blob/3686c43df599e3db32991c62e876ab005cbc2794/experiments/support_ap_cold_primitive_cubic_endpoint.js).
+It exhaustively confirmed no raw 3AP and raw/score primitiveness
+on a 260-root two-block Behrend fixture. An independent actual
+finite witness, also with no raw 3AP and primitive after the
+two-pitch construction, has
+\[
+       1^3+111^3+261^3+446^3=6^3+16^3+21^3+476^3.
+\]
+At pitches \(6,7\) each active block contributes 1,152 proper
+ordered solutions. The exact union has 1,300,720 ordered words
+and 2,304 proper words. The finite fixtures verify the arithmetic
+and physical-slot conditions, not the asymptotic exponents.
