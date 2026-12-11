@@ -65,6 +65,19 @@ for sufficiently large \(n\). Take \(C'=2B\), which has cardinality at most \(n^
 
 For a genuine heavy two-score fiber \(S\), the same argument can apply after identifying a common real score translate with abundant actual labels: if \(S\) carries at least \(L_0\) ordered true pairs of distinct scores, some fixed real head \(b_0\) has at least \(L_0/n\) different \(b\in B\) with \(b+b_0\in S\) (likewise for directed differences). A cover of a real iterated sumset of \(S\) by few small-dimensional convex progressions then feeds these same real labels into the quotient receiver, by first translating \(S\) into the covering set. Merely having a BSG subset of an abstract score set, or large energy on \(S\) without such a true incidence mass guarantee, is not this hypothesis. For \(u\) close to \(\sqrt{|S|}\), the result constrains truly tiny late doubling; it does not prohibit general \(n^{o(1)}\) doubling losses or establish a positive power at a fixed fold.
 
+
+### Rank-free near-full receiver
+
+Let \(F(\theta)=\sum_{b\in B}u_b e(b\theta)\) with \(|u_b|=1\), and \(E=\{|F|\ge (1-\epsilon)n\}\) have measure \(\mu\). The identity
+\(\sum_{b,b'}|u_b e(b\theta)-u_{b'}e(b'\theta)|^2=2(n^2-|F|^2)\)
+and averaging give one fixed genuine \(b_0\), and at least \(n/2\) genuine \(b\)'s, for which \(u_b\overline{u_{b_0}}e((b-b_0)\theta)\) has normalized \(L^2(E)\)-distance at most \(O(\sqrt{\epsilon})\) from \(1\). For \(k\le c_0\epsilon^{-1/2}\), each \(z\in k(B'-b_0)\) has at least one presentation as a product of \(k\) such unit phases. The triangle inequality gives \(|\widehat{1_E}(z)|\ge\mu/2\); the constant product phase may be discarded after taking the absolute value. Bessel therefore gives \(\mu |kB'|\le4\). Applying the improved growing-fold bound to the same real \(B'\), with \(U=\log k\) in its proved range, shows
+\[
+       \mu\ll n^{-2}\exp\!\left[-c\sqrt{\frac{(\log n)U}{\log(2+(\log n)/U)}}\right].
+\]
+For \(\epsilon=n^{-\beta}\) and small fixed \(\beta>0\), the saving beyond \(n^{-2}\) is \(n^{-c\sqrt{\beta/\log(2+1/\beta)}}\). The argument also reaches the stated growing-fold subpower regime and does not require a fixed-rank host. This is not an \(n^{-3}\) bound for the near-full measure.
+
+Among the closest published alternatives, [Growth in Sumsets of Higher Convex Functions, Theorems 1.2–1.3](https://doi.org/10.1007/s00493-023-00035-6) obtain higher-convex growth either assuming small genuine **raw** tripling, or after applying \(f\) to a larger raw set containing additional controlled translates; the latter outputs are not \(kB\) here. [Elsholtz–Wurzinger](https://doi.org/10.1093/qmath/haae044) give stringent upper bounds for an actual Cartesian sum \(X+Y\) lying all inside the set of powers, an additional rectangle condition in \(B\) not supplied by a Sidon-type high-fold score obstruction.
+
 ## 2. High rank: an abstract model simultaneously defeating the AP and fixed-rank interfaces
 
 Fix a fold budget \(k_0\ge4\) independently of size. Let \(q\) be odd prime, \(r\) grow, \(q\asymp2^r\), and \(n=q^r\). In the integer coordinate cube \([0,q-1]^{2r}\) put
