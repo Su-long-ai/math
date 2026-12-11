@@ -26,3 +26,6 @@ jobs:
 
       - name: Check genuine middle cubic strip transport and exact rational lift geometry
         run: node experiments/support-weighted-strip-transport-middle-band.js
+
+      - name: Verify true private four-score angular phase on one native prime
+        run: node experiments/support-rectangle-active-score-angular-phase.js

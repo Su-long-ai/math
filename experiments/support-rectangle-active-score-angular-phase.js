@@ -1,0 +1,128 @@
+'use strict';
+const assert=require('node:assert/strict');
+const cube=x=>x*x*x, add=(M,k,v)=>M.set(k,(M.get(k)||0)+v),
+  dis=(X,Y)=>X.every(x=>!Y.includes(x)), t0=2*Math.PI;
+const mod=(x,q)=>((x%q)+q)%q;
+function source(N,bank){
+  const all=[];
+  for(let a=1;a<=N;++a)for(let b=a+1;b<=N;++b)all.push({x:[a,b],s:cube(a)+cube(b)});
+  const sorted=all.sort((a,b)=>a.s-b.s);
+  for(const p of bank){
+    assert(p>N&&p%3===2);
+    assert.equal(new Set(Array.from({length:N},(_,j)=>cube(j+1)%p)).size,N);
+    const cMap=new Map();
+    for(let i=0;i<sorted.length;++i)for(let j=0;j<i;++j){
+      const U=sorted[i],L=sorted[j],c=U.s-L.s;
+      if(!c||c%p||!dis(U.x,L.x))continue;
+      if(!cMap.has(c))cMap.set(c,[]);
+      cMap.get(c).push({U,L,alpha:L.s,raw:[...U.x,...L.x]});
+    }
+    for(const [c,vs] of [...cMap].sort((x,y)=>y[1].length-x[1].length)){
+      for(let i=0;i<vs.length;++i)for(let j=i+1;j<vs.length;++j){
+        const a=vs[i],b=vs[j],k=b.alpha-a.alpha;
+        if(!k||k%p||!dis(a.raw,b.raw))continue;
+        const cols=vs.filter(v=>dis(a.raw,v.raw)&&dis(b.raw,v.raw));
+        for(let u=0;u<cols.length;++u)for(let v=u+1;v<cols.length;++v){
+          if(!dis(cols[u].raw,cols[v].raw))continue;
+          const ss=[a,b].flatMap(r=>[cols[u],cols[v]].map(s=>c+r.alpha+s.alpha));
+          if(new Set(ss).size!==4)continue;
+          return {N,p,c,k,ss,rows:[a,b],cols:[cols[u],cols[v]],common:cols};
+        }
+      }
+    }
+  }
+  return null;
+}
+const found=source(28,[29,41,47,53])||source(36,[41,47,53,59])||source(48,[53,59,71,83]);
+assert(found);
+const {N,p,c,k,ss,rows,cols,common}=found;
+assert.equal(new Set([...rows,...cols].flatMap(x=>x.raw)).size,16);
+assert(c%p===0&&k%p===0&&k!==0);
+assert(ss[0]+ss[3]===ss[1]+ss[2]&&ss[2]-ss[0]===k&&ss[3]-ss[1]===k);
+const D=2,scale=D**3,rho=1/(200*(D*N)**3),period=1/scale;
+const pairs=new Map(),quart=new Map();
+for(let a=1;a<=N;++a)for(let b=1;b<=N;++b)add(pairs,scale*(cube(a)+cube(b)),1);
+for(const [x,n] of pairs)for(const [y,m] of pairs)add(quart,x+y,n*m);
+const ws=ss.map(s=>quart.get(s*scale));
+assert(ws.every(x=>x>0));
+for(let i=0;i<2;++i)for(let j=0;j<2;++j){
+  const L=[...rows[i].U.x,...cols[j].L.x],R=[...rows[i].L.x,...cols[j].U.x];
+  assert.equal(L.reduce((s,x)=>s+cube(x*D),0),ss[2*i+j]*scale);
+  assert.equal(R.reduce((s,x)=>s+cube(x*D),0),ss[2*i+j]*scale);
+}
+const e=x=>[Math.cos(t0*x),Math.sin(t0*x)];
+const plus=(x,y)=>[x[0]+y[0],x[1]+y[1]], conj=x=>[x[0],-x[1]],
+      times=(x,y)=>[x[0]*y[0]-x[1]*y[1],x[0]*y[1]+x[1]*y[0]],
+      sqabs=x=>x[0]*x[0]+x[1]*x[1];
+const F=alpha=>Array.from({length:N},(_,i)=>e(cube(D*(i+1))*alpha)).reduce(plus,[0,0]);
+function F4(alpha){const a=F(alpha),b=times(a,a);return times(b,b);}
+const intervalKernel=k=>k===0?2*rho:Math.sin(t0*k*rho)/(Math.PI*k);
+function Ghat(s){
+  // True hard cut E=[-rho,rho] U [period-rho,period+rho].
+  assert(s%scale===0);
+  return 2*[...quart].reduce((u,[t,r])=>u+r*intervalKernel(t-s),0);
+}
+const realS=ss.map(x=>x*scale),g=realS.map(Ghat);
+assert(g.every(x=>x>0));
+const omega=(g[1]/ws[1])**2*(g[3]/ws[3])**2;
+const two=g[0]**2*g[2]**2, four=g.reduce((r,x)=>r*x*x,1);
+assert(omega>0&&two>0&&four>0);
+// In one periodic center |F| is near n, hence both entire arcs use the
+// unchanged true high band. A cut-off B0 is then directly integrated.
+function midIntegrate(L,R,N,fn){
+  let w=[0,0];for(let i=0;i<N;++i)w=plus(w,fn(L+(i+.5)*(R-L)/N));
+  return w.map(x=>x*(R-L)/N);
+}
+function B0(d){
+  const L=Math.max(-rho,-rho-d),R=Math.min(rho,rho-d);
+  if(L>=R)return [0,0];
+  return midIntegrate(L,R,128,x=>times(F4(x),conj(F4(x+d))));
+}
+const realK=k*scale;
+let cK=0,c2K=0;
+const NN=256;
+for(let i=0;i<NN;++i){
+  const d=-2*rho+(i+.5)*4*rho/NN,b=sqabs(B0(d));
+  cK+=6*b*Math.cos(t0*realK*d)*4*rho/NN;
+  c2K+=18*b*b*Math.cos(t0*2*realK*d)*4*rho/NN;
+}
+// The three disjoint displacement windows have multipliers (4,1,1)
+// for |B|^2 and (16,1,1) for |B|^4; Fourier at K and 2K uses e(K/8)=1.
+assert(cK>two&&c2K>four);
+// Count many different genuine column scores, never their physical multiplicity.
+const distinct=new Map();
+for(const v of common){
+  if(!distinct.has(v.alpha))distinct.set(v.alpha,v);
+}
+let terms=0;
+for(const b of distinct.values()){
+  if(!dis(b.raw,cols[1].raw))continue;
+  const [a0,a1]=rows.map(z=>Ghat(scale*(c+z.alpha+b.alpha)));
+  terms+=a0*a0*a1*a1;
+}
+assert(cK>=terms&&terms>=two-1e-10);
+const q=p**6, denominator=p*q;
+let numerator=Math.round(denominator*period);
+if(numerator%p===0)numerator++;
+const shift=numerator/denominator, dr=shift-period;
+assert(Math.abs(dr)<rho/4&&shift>rho*100&&numerator%p!==0);
+const pp=mod(numerator,q);
+assert(pp!==0);
+for(let i=0;i<p;++i){
+  const a=(pp+i*q)/denominator;
+  assert(Math.abs(Math.cos(t0*realK*a)-Math.cos(t0*realK*shift))<1e-8);
+}
+function inE(x){return Math.abs(x)<=rho||Math.abs(x-period)<=rho;}
+const theta=[-rho/4,rho/4];
+for(const t of theta){
+  assert(inE(t)&&inE(t+shift));
+  assert(Math.sqrt(sqabs(F(t)))>.99*N&&Math.sqrt(sqabs(F(t+shift)))>.99*N);
+}
+const corr=B0(dr);
+assert(Math.sqrt(sqabs(corr))>rho*N**4);
+const anti=2*omega*Math.cos(t0*realK*shift);
+assert(anti>omega);
+console.log(JSON.stringify({N,p,c:scale*c,k:realK,realS,scoreWeights:ws,actualRows:rows.map(x=>x.raw.map(y=>D*y)),
+ actualCols:cols.map(x=>x.raw.map(y=>D*y)),differentCommonColumns:distinct.size,Ghat:g,omega,
+ two,weightedMatchedFourScoreProduct:omega*two,four,cK,terms,c2K,q,numerator,denominator,shift,theta,
+ signedRectangleValue:anti,actualCutoffCorrelationAtShift:corr,finiteQuadratureNotAsymptotic:true},null,2));
