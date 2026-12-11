@@ -5,6 +5,7 @@ on:
     paths:
       - 'experiments/support-high-score-private-gap-rectangles.mjs'
       - 'experiments/support-cubic-site-gap-fibres.mjs'
+      - 'experiments/support-literal-gap-cross-ratio-morse.mjs'
       - '.github/workflows/support-high-score-private-gap-rectangles.yml'
 permissions:
   contents: read
@@ -16,3 +17,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: node experiments/support-high-score-private-gap-rectangles.mjs
       - run: node experiments/support-cubic-site-gap-fibres.mjs
+      - run: node experiments/support-literal-gap-cross-ratio-morse.mjs
