@@ -94,3 +94,39 @@ for(let u=3;u<=lim;u++)for(let z=3;z<=lim;z++){
  }
 }
 console.log(JSON.stringify({completeSmallTraceBox:lim,quadraticTriples,polynomialTraceTriples:seen.size,integerRaw,lowDegree}));
+
+const slices=[];
+for(const C of [2,4,6,10,24]){
+ let exact=0,ratio=0,unbalanced=0;
+ for(let u=C+1;u<=8*C;u++)for(let z=C+1;z<=8*C;z++){
+   const discr=(u*u-C*C)*(z*z-C*C),q=Math.round(Math.sqrt(discr));
+   if(q*q!==discr)continue;
+   for(const V of [(u*z+q)/C,(u*z-q)/C]){
+    if(!Number.isInteger(V)||V<=C||V>40*C)continue;
+    const numer=[V-z+C+u,V+z+C-u,V-z-C-u,V+z-C+u];
+    if(numer.some(x=>x%4!==0||x<=0))continue;
+    const raw=numer.map(x=>cv(x/4)),f=raw.map(x=>x**3n);
+    assert.equal(f[0]+f[1]-f[2]-f[3],cv(C)**3n/4n);exact++;
+    const [a,b,k]=[u,z,V].sort((x,y)=>x-y);
+    if(a===b)continue;
+    let w;
+    if(2*a*a-C*C<=b*C){w=a/C;unbalanced++;}
+    else {w=(2*a*b-C*k)/(C*C);ratio++;}
+    assert.ok(w>1);
+    assert.ok(4*w**3-3*w<=k/C+1e-9);
+   }
+ }
+ slices.push({C,exact,ratio,unbalanced});
+}
+let sd=723051,audit=0;
+function random(){sd^=sd<<13;sd^=sd>>>17;sd^=sd<<5;return(sd>>>0)%997+1;}
+for(const k of [0n,2n])for(let i=0;i<1000;i++){
+ const [a,b,d1,d2]=Array.from({length:4},()=>cv(random()));
+ const D=[a,b,d1,d2].reduce((u,v)=>u>v?u:v);
+ const C=a+b-d1-d2,cs=[a,b,d1,d2].map(x=>x**3n+k*x),c=cs[0]+cs[1]-cs[2]-cs[3];
+ const max=(x,y)=>x>y?x:y;
+ const g1=max(abs(a-d1),abs(b-d2)),g2=max(abs(a-d2),abs(b-d1)),g=g1<g2?g1:g2;
+ assert.ok(D*g*g<=32n*(abs(C)*D*D+abs(c)));
+ audit++;
+}
+console.log(JSON.stringify({variableTrueCayleySlices:slices,arbitraryPureNonpureHeightChecks:audit}));
