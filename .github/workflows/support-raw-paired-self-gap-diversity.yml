@@ -1,0 +1,15 @@
+name: Original raw-paired polynomial self
+on:
+  push:
+    branches:
+      - support/raw-paired-self-gap-diversity
+    paths:
+      - 'experiments/support_raw_paired_self_gap_diversity.py'
+      - 'notes/support-raw-paired-self-gap-diversity.md'
+      - '.github/workflows/support-raw-paired-self-gap-diversity.yml'
+jobs:
+  actual-self-and-raw-mask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_raw_paired_self_gap_diversity.py
