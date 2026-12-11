@@ -143,12 +143,12 @@ function mapexact(x,u,k,I,t,H) {
   }
   return box;
 }
-function realRecord(k,M,old) {
+function realRecord(k,M,old,ps) {
   const used=new Map();
   for(let a=1n;a<=M;a++)for(let b=a+1n;b<=M;b++) {
     const v=fv(a,k)+fv(b,k),key=mod(v,old);
     const prev=used.get(key)||[];
-    for(const [r,s,w] of prev) if(new Set([r,s,a,b]).size===4&&w!==v)return [a,b,-r,-s];
+    for(const [r,s,w] of prev) if(new Set([r,s,a,b]).size===4&&w!==v&&ps.every(p=>clean([a,b,-r,-s],p)))return [a,b,-r,-s];
     prev.push([a,b,v]);used.set(key,prev);
   }
   return null;
@@ -156,7 +156,7 @@ function realRecord(k,M,old) {
 function vpow(c,p) {let e=0n;while(c%p===0n){c/=p;e++;}return e;}
 const fixtures=[],ps=[101n,103n],extra=7n;
 for(const k of [0n,2n]) {
-  const x=realRecord(k,50n,ps[0]*ps[1]*extra);
+  const x=realRecord(k,130n,ps[0]*ps[1]*extra,ps);
   assert(x&&ps.every(p=>clean(x,p)));
   const c=FF(x,k),p0=ps[0],p1=ps[1];
   const a=find(x,k,p0);assert(a);
