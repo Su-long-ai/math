@@ -1,6 +1,6 @@
 # A target-scale upper for true thick four-score layers carried by arithmetic progressions
 
-**This counts original eight-root words, not pointwise field types.** Let \(A\) be any \(n\) distinct original integers of absolute value \(\le M\), \(r(s)=\#\{X\in A^4:\sum f(x_i)=s\}\) with ordered quartets, and \(L=M^{o(1)}\). Let \(S\) be *any* set of actual integer scores with \(R\le r(s)<2R\), \(m=|S|>0\). Suppose \(S\) is contained in a union of \(J\) ordinary integer progressions with a total of at most \(Km\) terms. No common step, equal length, fixed position or a priori choice of these progressions is required. For \(f(x)=x^3\) (also after any fixed integral raw affine change and fixed score scaling/translation) **the periods may be arbitrary, including highly powerful**. For any fixed integral cubic, it is enough in this proof that the nontrivial progressions have squarefree periods. Then
+**This counts original eight-root words, not pointwise field types.** Let \(A\) be any \(n\) distinct original integers of absolute value \(\le M\), \(r(s)=\#\{X\in A^4:\sum f(x_i)=s\}\) with ordered quartets, and \(L=M^{o(1)}\). Let \(S\) be *any* set of actual integer scores with \(R\le r(s)<2R\), \(m=|S|>0\). Suppose \(S\) is contained in a union of \(J\) ordinary integer progressions with a total of at most \(Km\) terms. No common step, equal length, fixed position or a priori choice of these progressions is required. For **every fixed integral cubic** all the periods may be arbitrary, including highly powerful integers. The proof below treats the squarefree, pure, and nondegenerate prime-power cases separately. Then
 \[
               T(S):=\sum_{s\in S} r(s)^2
                   \ll L n^5\big(J+\sqrt J\,K\big).
@@ -9,7 +9,7 @@ In particular any single genuinely dense, possibly very long-period progression 
 
 ## Binary score window bound
 
-For any one integer progression \(I=b+q[1,W]\), with positive integer \(q,W\) (singletons allowed), under the above hypotheses
+For any one integer progression \(I=b+q[1,W]\), with positive integer \(q,W\) (singletons allowed), for every fixed integral cubic and arbitrary period
 \[
                  \#\{(x,y)\in A^2: f(x)+f(y)\in I\}
                          \ll L\big(n+W^{2/3}\big).
