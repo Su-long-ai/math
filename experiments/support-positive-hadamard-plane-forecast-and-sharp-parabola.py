@@ -977,6 +977,71 @@ def tangent_cubic_field_actual_readouts():
     print('ACTUAL TOTALLY-REAL TANGENT CUBIC',dict(octet=(A,B),triple=(X,Y,-9*Z),
                                                positive_discriminant=True,irred_prime=good),flush=True)
 
+
+def physical_score_crt_does_not_determine_raw_probe():
+    def h(s): return 19-24*s*s
+    def w(s): return (1+6*s**3,1-6*s**3,-6*s*s)
+    T=1459
+    qs=[]
+    widths=[]
+    slots=[]
+    for p in [31,37,43,61,67,73,79,97,103,109,127,139,151,157,163,181,193]:
+        if not T%p: continue
+        om0=next(z for z in range(2,p) if pow(z,3,p)==1)
+        p2=p*p
+        om=next(om0+j*p for j in range(p) if pow(om0+j*p,3,p2)==1)
+        def probe(s):
+            if not h(s)%p: return 0
+            x=(T-h(s)**2)%p
+            z=pow(x,(p-1)//2,p)
+            return z if z in (0,1) else -1
+        chosen=None
+        for s in range(1,p):
+            t=[om**i*s%p2 for i in range(3)]
+            signs=[probe(z) for z in t]
+            if set(signs)=={-1,1}:
+                assert len({tuple(x**3%p2 for x in w(z)) for z in t})==1
+                chosen={sign:t[signs.index(sign)] for sign in (-1,1)}
+                break
+        if chosen is not None:
+            qs.append(p); widths.append(p2); slots.append(chosen)
+        if len(qs)==3: break
+    assert len(qs)==3
+    Q=widths[0]*widths[1]*widths[2]
+    N=20*Q
+    v=3*N
+    R=(1,)+tuple(9*x for x in w(v))
+    assert sum(x**3 for x in R)==T
+    def proper(L):
+        A=[x for x in L if x>0]+[-x for x in R if x<0]
+        B=[x for x in R if x>0]+[-x for x in L if x<0]
+        assert len(set(A+B))==8
+        def sub(S):
+            S=[x**3 for x in S]
+            return {sum(Y) for k in range(5) for Y in combinations(S,k)}
+        return sub(A)&sub(B)=={0,sum(x**3 for x in A)}
+    found=[]
+    for desired in product((-1,1),repeat=3):
+        s0=sum((Q//m)*pow(Q//m,-1,m)*slots[j][desired[j]] for j,m in enumerate(widths))%Q
+        for j in range(20):
+            s=N+s0+j*Q
+            L=(11,)+tuple(4*x for x in w(s))
+            assert sum(x**3 for x in L)==T
+            if proper(L): break
+        else: raise AssertionError('no proper actual CRT lift')
+        assert N<=s<2*N and sum(L)==h(s)
+        signatures=[]
+        for p in qs:
+            r=(T-h(s)**2)%p
+            assert r and h(s)%p
+            signatures.append(1 if pow(r,(p-1)//2,p)==1 else -1)
+        assert tuple(signatures)==desired
+        found.append((h(s),tuple(x**3%Q for x in L+R),desired))
+    assert len({r[0] for r in found})==8 and len({r[1] for r in found})==1
+    print('ALL RAW SIGN VECTORS WITH IDENTICAL EXACT-SCORE CRT DATA',dict(
+        native_primes=qs,original_score_moduli=widths,proper_completions=len(found),
+        raw_h_distinct=8,score_residue_vector=found[0][1],Q=Q),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -1004,3 +1069,4 @@ if __name__=='__main__':
     matching_power_probe_banks()
     heavy_markoff_fibre_obstruction()
     tangent_cubic_field_actual_readouts()
+    physical_score_crt_does_not_determine_raw_probe()
