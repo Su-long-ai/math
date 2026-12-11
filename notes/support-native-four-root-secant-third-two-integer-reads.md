@@ -228,3 +228,18 @@ computed both by the common ratio and directly in
 the physical real plane. No asymptotic source
 coverage or second old divisibility is inferred from
 these finite cases.
+
+
+At one fixed prescribed $\lambda$ the §1 argument instead
+costs at most $Ln^5$ directly, with no third-coordinate read:
+there are at most $n^4$ first two chords, and $Ln$ total
+completions per those chords. This includes true tangent
+$\lambda=0$ or $1$ provided the exact two coefficient
+equations in §1 hold, not merely the endpoint equality.
+See the [dense-window successor](support-native-dense-window-vieta-secant-power-saving.md)
+for a power saving in that setting. In a further
+[real strict-proper regression](https://github.com/Su-long-ai/math/actions/runs/48875131832/job/150301698957),
+the twelve actual positive integral roots have old
+$p=127$ dividing both $c=1305498443100$ and
+$k=-1895444520$; the original paired octet passes
+every strict signed-subsum exclusion.
