@@ -94,6 +94,19 @@ support $q^{4-o(1)}$ on almost all fresh primes (choose a slowly
 vanishing exponent to absorb the subpower estimates). No privileged
 choice $\xi=0$, and no fixed small integer window for $\xi$, follows.
 
+The first coordinate can in fact be any of the true whole scores
+$B=V,U+C,V+C$. Fixing its actual value determines $r$ and hence $U$;
+one other binary pair can be chosen in the old residue in at most
+$n$ ways, and the rest are exact. Thus its marginal has the same
+$Ln/S$ atom bound as $V$. For any fixed pair of integral readings
+$A_0,A_1$ with $(B,A_0,A_1)$ a nonsingular linear change of the row
+triple, the same argument gives four-dimensional volume in
+$(B,A_0+\xi A_1,Y,Z)$, after dropping the finitely many bad determinant
+primes. One integer $\xi$ and almost all the same fresh primes can
+cover any *fixed finite collection* of these charts, by averaging the
+sum of the bad masses and taking a finite union. This does not assert
+all orderings for an arbitrary fixed $\xi$.
+
 ## 3. Literal $c$ gives a quantitative improvement at a superlinear prime
 
 Keep precisely $(c,v,y,z)$, with no affine correction. For a
