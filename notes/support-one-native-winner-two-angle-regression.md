@@ -32,3 +32,13 @@ There is a refinement of the weighted short-odd-cycle argument: consider a fixed
  \frac{W_{\rm orbit}}{2q^{1/k}(1+2(2k+1)R)}.
 \]
 After measurable orbitwise selection and the true global independence bound, deficient orbits contribute at most this denominator times \(Tn^{-s}\). For fixed \(k\) with \(q^{1/k}\le n^{s/4}\), one can take \(R=\lfloor n^{s/2}\rfloor\) and the deficient true eighth mass is \(O_k(T n^{-s/4})\). This is a many-label statement, not evidence for a triangle in general, a small clique cover, or a scalar upper bound.
+
+## Complete physical-grid triple test
+
+The [complete physical-lift theorem](https://github.com/Su-long-ai/math/commit/a69ca4458611a4943efe4462e979eabbf1fb1dd5) multiplies the actual unaveraged return \(H'(d)=\int g'_E(\theta)g'_E(\theta+d)\,d\theta\), the native transform at \(a=\ell\bmod q\), and the true \(|F(d)|^8\) on the **same** point \(d=\ell/(pq)\). The key forbidden-group identity is exact:
+\[
+ \sum_{i=0}^{p-1} H'((a+iq)/(pq))=p h'(a).
+\]
+Since \(H'\le T\) and \(h'\le W\), this charges a whole forbidden group in the \(2k\)-th moment at most \((pW/T)(TWn^8)^{2k}/(pq)\) after normalization. \(pW/T\) is subpower at the typical primes; there is no extra multiplicative \(p\) for the \(p\) possible lifts. A physical overlap \(H_E(d)\gtrsim T/n^{o(1)}\) also lower-bounds the unmarked-prime-free original matched ledger \(\int |F(\theta)|^4|F(\theta+d)|^4d\theta\). Its complete exact self and its global static bad nonzero-lag mass are power-small here. Subtracting the \(p\)-marked part \(O(W)=o(T/n^{o(1)})\) then leaves positive proper mass on the complementary \(p\nmid t\) ledger at that same \(d\).
+
+The independent fixture now explicitly enumerates all pairs in the retained physical midpoint sample, folds only afterward by \(\ell\bmod q\), and checks the exact grouped angular identity and the fourth-power group charge. It selects **one** uncollapsed \(\ell\) outside the original taboo with all of: real two-angle overlap, positive \(|F(d)|^8\), both \(p\)-marked transforms, and both prime-unfiltered transforms. This finite phase witness is not a claim that every uncollapsed lift works. In particular selecting an \(a\) and taking its largest-ordinary-overlap lift need not yield the strongest joint triple witness.
