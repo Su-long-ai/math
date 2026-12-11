@@ -96,7 +96,7 @@ function run(ctx){
   const wordPair=Array.from({length:p},(_,z)=>match.flatMap(j=>letter(targets[j],z)||[]));
   const activeResidues=match.flatMap(k=>targets[k].map(x=>x.r));
   assert.equal(new Set(activeResidues).size,8);
-  let modeChecks=0,completionChecks=0;
+  let modeChecks=0,completionChecks=0,physicalLiftChecks=0;
   for(let mode=1;mode<3**8;mode++){
     const a=Array.from({length:8},(_,i)=>Math.floor(mode/3**i)%3);
     const exponent=new Map();
@@ -122,6 +122,33 @@ function run(ctx){
         RR+=muHat[k]*rr;II+=muHat[k]*ii;
       }
       close(R,RR);close(I,II);completionChecks++;
+
+      if(completionChecks<=3)for(const alpha of [1/(p*p),Math.SQRT2/12345]){
+        let er=0,ei=0,fr=0,fi=0;
+        const ac=A.map(x=>e((alpha*x.score)%1));
+        for(let j=0;j<n;j++)for(let l=0;l<n;l++){
+          const [g,h]=arr[mod(A[j].r-A[l].r,p)], [ar,ai]=ac[j],[br,bi]=ac[l];
+          const pr=ar*br+ai*bi,pi=ai*br-ar*bi;
+          er+=(g*pr-h*pi)/(n*n);ei+=(g*pi+h*pr)/(n*n);
+        }
+        const rawBuckets=Array.from({length:p},()=>[0,0]);
+        for(let j=0;j<n;j++){const a=rawBuckets[A[j].r];a[0]+=ac[j][0];a[1]+=ac[j][1];}
+        let rawSum=0;
+        for(let k=0;k<p;k++){
+          let rr=0,ii=0,ur=0,ui=0;
+          for(let z=0;z<p;z++){
+            const [cr,ci]=e(k*z/p),[gr,gi]=arr[z],[ar,ai]=rawBuckets[z];
+            rr+=(gr*cr-gi*ci)/p;ii+=(gr*ci+gi*cr)/p;
+            ur+=(ar*cr+ai*ci)/n;ui+=(ai*cr-ar*ci)/n;
+          }
+          const wt=ur*ur+ui*ui;
+          fr+=rr*wt;fi+=ii*wt;rawSum+=wt;
+        }
+        const cap=p*rawBuckets.reduce((s,[x,y])=>s+x*x+y*y,0)/(n*n);
+        close(rawSum,cap);assert.ok(rawSum<=muHat.reduce((x,y)=>x+y,0)+2e-9);
+        close(er,fr);close(ei,fi);
+        physicalLiftChecks++;
+      }
     }
   }
   // Exact possible-symbol and small/unequal color-class moments on the
@@ -167,7 +194,7 @@ function run(ctx){
     assert.ok(E4+2e-9>=E2*E2);
     momentChecks++;
   }
-  return {p,b,n,c,t,source:U.map(x=>x.x),targets:targets.length,disjointTargets:match.map(j=>targets[j].map(x=>x.x)),colors:colors.map(L=>L.length),maxOcc,modeChecks,completionChecks,momentChecks,observedWords:wordUsed.size};
+  return {p,b,n,c,t,source:U.map(x=>x.x),targets:targets.length,disjointTargets:match.map(j=>targets[j].map(x=>x.x)),colors:colors.map(L=>L.length),maxOcc,modeChecks,completionChecks,physicalLiftChecks,momentChecks,observedWords:wordUsed.size};
 }
 const pure=run(fixture(61,0,310)),mixed=run(fixture(43,-7,240));
 console.log(JSON.stringify({pure,mixed}));
