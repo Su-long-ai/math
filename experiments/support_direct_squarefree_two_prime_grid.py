@@ -380,17 +380,67 @@ def true_compact_stock_past_self():
           f"T/p={T/p:.4f}, T/q={T/q:.4f}")
     print(f"true compact C native (v,U,K,S,proper,signed)={traces}; "
           f"actual original overlap={2*eps-1/J:.8f}")
-    flat_signed_original_mask(C, AA, r, a, p, q, eps)
+    original = proper_hist(aa_s)
+    flat_signed_original_mask(C, AA, r, a, p, q, eps, original)
+    asymmetric_two_original_marks(C, AA, r, proper, original)
 
 
-def flat_signed_original_mask(C, AA, r, c_mask, p, q, eps):
+def asymmetric_two_original_marks(C, AA, r, cproper, original):
+    A3 = tuple(x**3 for x in AA)
+    ra = lag_hist(A3)
+    T = sum(v*v for v in ra.values())
+    selfterm = ra[0]**2
+    nn = len(C)**2
+    primes = [p for p in range(2,nn)
+              if all(p%k for k in range(2,int(p**0.5)+1))]
+    eps = 1/(6*max(A3))
+    pool = []
+    for p in primes:
+        if T/p <= selfterm:
+            continue
+        for q in primes:
+            J = p*q
+            if T/q >= selfterm or 2*eps <= 1/J:
+                continue
+            low = filt(original,p,q)
+            high = filt(original,q,p)
+            high_c = filt(cproper,q,p)
+            if high_c and low and realft(low,1,J)>0 and realft(high,1,J)>0:
+                pool.append((J,p,q))
+    assert pool, (T,selfterm)
+    J,p,q = max(pool)
+    # The flat detector is built for q only; the cheap p ledger is checked
+    # at the selected q-winner, with the original autocorrelation lift.
+    w = flat_signed_original_mask(C,AA,r,filt(cproper,q,p),q,p,eps,original,
+                                  cheap_enforce=True)
+    full = {t:b*b for t,b in ra.items()}
+    native = {t:a for t,a in full.items() if t % p == 0}
+    actual_lift = sum(realft(full,w + j*q,J) for j in range(p))/p
+    assert_close(actual_lift,realft(native,w,J))
+    hfloor = (len(AA)/2)**8*(2*eps-min(w,J-w)/J)
+    assert hfloor > 0
+    assert realft(native,w,J) >= realft(full,w,J)/p >= hfloor/p > 0
+    low,high = filt(original,p,q),filt(original,q,p)
+    assert low.keys().isdisjoint(high.keys())
+    s1,s2 = realft(low,w,J),realft(high,w,J)
+    assert_close(s1,realft({t//p:b for t,b in low.items()},w,q))
+    assert_close(s2,realft({t//q:b for t,b in high.items()},w,p))
+    assert min(s1,s2) > 0
+    print(f"asymmetric full A: cheap p={p}, upper q={q}, unit={w}/{J}; "
+          f"T/p={T/p:.5f} > self={selfterm} > T/q={T/q:.5f}; "
+          f"positive full lift={actual_lift:.8f}, "
+          f"actual crossed exclusive proper=({s1:.8f},{s2:.8f})")
+
+
+def flat_signed_original_mask(C, AA, r, c_mask, p, q, eps, original,
+                              cheap_enforce=False):
     # A single predetermined exact pattern: mark p, exclude q, nonzero
     # and original proper octets. Count it on ALL original A, not just C.
     J = p*q
     S = set(r)
     R = max(S)
     assert min(S) == -R and 0 in S
-    all_mask = filt(proper_hist(tuple(x**3 for x in AA)), p, q)
+    all_mask = filt(original, p, q)
     assert all(a <= all_mask[t] for t,a in c_mask.items())
     total, compact_part = sum(all_mask.values()), sum(c_mask.values())
 
@@ -439,19 +489,20 @@ def flat_signed_original_mask(C, AA, r, c_mask, p, q, eps):
     for v in (p,q):
         assert_close(sum(kg(j,v) for j in range(v))/v, k_alias(v))
     # Pair the physical midpoint sample of the actual shared band before folding.
-    N = 8*J
-    live = [[] for _ in range(8)]
+    strands = 32 if cheap_enforce else 8
+    N = strands*J
+    live = [[] for _ in range(strands)]
     c_scores = tuple(x**3 for x in C)
     a_scores = tuple(x**3 for x in AA)
     for i in range(N):
         mid = min(2*i+1, 2*N-(2*i+1))/(2*N)
         if mid <= eps:
-            live[i%8].append((i,fsq(c_scores,2*i+1,2*N)**2))
+            live[i%strands].append((i,fsq(c_scores,2*i+1,2*N)**2))
     H = Counter()
     for strand in live:
         for i,u in strand:
             for j,v in strand:
-                H[((j-i)//8) % J] += u*v/N
+                H[((j-i)//strands) % J] += u*v/N
     T = sum(a*a for a in lag_hist(a_scores).values())
     weighted = {j: kg(j,J)*(h/T)*(fsq(a_scores,j,J)**4/len(AA)**8)
                     *realft(all_mask,j,J)/total for j,h in H.items()}
@@ -460,13 +511,19 @@ def flat_signed_original_mask(C, AA, r, c_mask, p, q, eps):
     assert sum(weighted.values())/J >= lower*(1-1e-8) > 0
     surviving = {j:y for j,y in weighted.items() if gcd(j,J)==1}
     assert sum(surviving.values()) > 0 and max(surviving.values()) > 0
-    winner = max(surviving,key=surviving.__getitem__)
+    check = dict(surviving)
+    if cheap_enforce:
+        independent_cheap = filt(original,q,p)
+        check = {j:b for j,b in surviving.items() if realft(independent_cheap,j,J)>0}
+    winner = max(check,key=check.__getitem__)
+    assert check[winner] > 0
     assert eps*2 - min(winner,J-winner)/J > 0
     print(f"flat K full-A signed mask: |S|={len(S)}, |5S|={len(D)}, "
           f"min unwrapped overlap={min_count}; full/compact proper={total}/{compact_part}, "
           f"full product mean={sum(weighted.values())/J:.9g}, "
           f"certified compact term={lower:.9g}, unit winner={winner}/{J}, "
           f"same full-A signed ledger={realft(all_mask,winner,J):.8f}")
+    return winner
 
 
 def main():
