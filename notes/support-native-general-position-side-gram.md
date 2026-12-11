@@ -63,7 +63,7 @@ On the permitted sizes \(u^{-2-\eta}\le n^{(2+\eta)\kappa}\). Hence the two self
 
 For definiteness let \(D\subset B\) consist of actual nonzero-score roots, \(1/m\le e=|D|/m\le n^{-\kappa/2}\). The logarithmic derivative in \(u\) of the denominator is at least \(4+\eta\) (take \(\eta<1/2\)). Since \(B\setminus D\) is allowed, its deletion loses \(\gg eJ(B)\). The contribution of the deleted words with an exact-zero marker is \(o(eJ(B))\) by §2. For the remaining words with at least two tag slots, each true modulus divisor weight is only \(L\) after averaging. The **original** eighth-moment Hölder bound and the original ratio of \(A\) give \(L e^{5/4}T=o(eJ(B))\) for these words. Here \(T_8(D)\le (|D|/n)^5T\). This is why no nonsymmetric mixed norm, and no admissibility of \(D\) for the truncated optimizer, is needed. There is no fixed-density assertion.
 
-Finally remove original improper exactly-one words: with every marked integer nonzero, they are also charged only \(L\) time their true original count. Use the [tag-specific proper ledger](support-exact-singleton-closure-and-native-difference-marks.md#1-each-nonzero-tag-has-many-true-proper-singleton-witnesses). It remains valid on \(B\) with the subpower loss \(T(A)/T(B)\), at the singleton endpoint \(e=1/m\). Thus some fraction \(\gg e/L\) of the actual prime tuples, using the original cap on \(\Pi\), each supply
+Finally remove original improper exactly-one words: with every marked integer nonzero, they are also charged only \(L\) times their true original count. Use the [tag-specific proper ledger](support-exact-singleton-closure-and-native-difference-marks.md#1-each-nonzero-tag-has-many-true-proper-singleton-witnesses). It remains valid on \(B\) with the subpower loss \(T(A)/T(B)\), at the singleton endpoint \(e=1/m\). Thus some fraction \(\gg e/L\) of the actual prime tuples, using the original cap on \(\Pi\), each supply
 \[
   \gg \frac{eT}{L N}
 \]
@@ -81,3 +81,36 @@ Then \(D_*\ll n^{1+\delta-\zeta_1}\) and \(N\ll n^{3+\delta-\zeta_1}\). For suff
 In one of these **same** marked octets leave two roots unseen, in different vertical pairs and opposite horizontal shores. Once the other six actual roots are given, the horizontal mark reads one missing root's score modulo \(p\); eliminate the second unknown via the original exact conservation equation, and each side mark reads that same score modulo \(q_i\) because their two coefficients in \(\lambda_i\) differ. Hence all labels together determine one true score residue modulo the whole \(N_{\mathbf p}\). There are at most \(3^{k+1}\) compatible raw residue lifts by the fixed-degree polynomial root bound and CRT. At \(M\asymp n^2<N_{\mathbf p}/2\) each possible raw residue gives at most one true integer root, and the exact score equality then reads the mate up to the fixed cubic multiplicity. This is a genuine simultaneous overheight residue reading, not a stronger cardinality bound than the alternative binary division when six actual roots are already given.
 
 With only five anchors, the three hidden roots need not all be singled out by the same linear forms. The generic markings usually give different affine linear constraints on two hidden scores after exact conservation, modulo different late names. No low-cost menu of those prime names or unconditional five-anchor global count is asserted.
+
+
+## 5. Rank-two variant: actual five-anchor overheight raw decoding
+
+The general-position shapes of §4 do not automatically read the same missing raw score from five anchors. A rank-two design does. Take physical signs \(\epsilon=(+,+,-,-)\) and the deliberately repeated-coefficient side forms
+\[
+       \lambda_s=(1,s,s,0),\qquad
+       b_s=(1-s)h_0-s h_3
+\]
+with zero-based positions \(0,1,2,3\) and distinct fixed \(s\ge2\), by \(\sum h_j=0\). Use exactly the same genuine nonnegative Gram of §1. Its diagonal lower and literal integer divisibility readings are unchanged.
+
+Here are the altered real zero costs. For one exact \(b_s=0\), choose two nonzero pair gaps freely when all four are nonzero—include the tagged pair if needed, and leave two coefficients distinct to solve. With exactly three nonzero gaps, their coefficients must all differ: if the repeated pair of coefficients were among the three, the remaining singleton coefficient would force its nonzero gap to vanish by the total. In the all-distinct case one free nonzero pair and the zero-score pair give \(\ll Lm^3\). With exactly two nonzero gaps, they must be the equal-coefficient columns \(1,2\); one actual pair is free up to \(m^2\), the other is solved, and the two zero-gap pairs give \(m^2\). All-zeros still gives \(m^4\). Throughout a specified tag gains \(e\), choosing its physical pair as one of the free pairs, or in the zero-gap case first choosing its actual head. This verifies the same \(Lm^4\), \(Le m^4\) single-side bound even with the repeated coefficient.
+
+If at least two \(b_s\)'s are exactly zero, subtract the two independent equations: \(h=(0,a,-a,0)\). With \(a\ne0\), choose one of the two actual nonzero-gap pairs in \(m^2\) ways and read the other in \(L\) ways. If also \(t=0\), the two equal-score pairs in columns \(0,3\) have their horizontal true scores constrained by a single prescribed binary equation, hence at most \(Lm\) choices including the fixed-target exception. If the tag is on a nonzero-gap pair, choose that pair first for the \(e\) gain; if on a zero-gap pair, choose the tag-containing actual raw root and then read the other pair's score, with \(O_f(1)\) fibres. This gives \(\ll Lm^3\), or \(Le m^3\) with a tag. If \(a=0\) and \(t=0\), all four pairs are score-equal and the horizontal zero costs \(Lm^2\) as before. Thus
+\[
+        T_8(C)\le J(C)\le L\{T_8(C)+D_*m^4+N m^3\},
+\]
+with the corresponding \(e\) factor on any specified tag in the zero types. The identical truncated optimizer proof works if \(D_*<n^{1+\delta-\zeta}\), \(N<n^{2+\delta-\zeta}\): use \(\rho=n^{4\kappa+2\eta}(D_*n^4+N n^3)/T\). The \(N m^3\) self exponent is materially different from §2, and is not silently replaced by \(N m^2\).
+
+For instance \(P=n^{1+\delta/4}\), \(Q_*=n^{1+\delta/4}\) and comparable \(Q_i=n^{(1+\delta/4)/k}\) for fixed \(k\) sufficiently large depending on \(\delta\) give a power margin in both inequalities, and \(N=n^{2+\delta/2}\). At critical \(M\asymp n^2\) the full actual conductor exceeds the raw diameter by a power.
+
+Now expose exactly five actual roots by hiding \(x_0,y_1,y_2\) in this **same** marked octet. The horizontal congruence reads \(f(x_0)\) modulo the supplied actual \(p\). In every \(b_s=(1-s)h_0-s h_3\), \(h_3\) and the other head of \(h_0\) are already physical and known. The coefficient \(1-s\) is a unit outside fixed small primes, so each side congruence reads the same \(f(x_0)\) modulo its genuine \(q_s\). CRT reads a score modulo the full overheight modulus; the at most \(3^{k+1}\) raw CRT residues each give at most one \(x_0\) of the given height. The two remaining holes have opposite original signs, so their exact prescribed binary score difference is nonzero on a proper octet and has \(L\) actual completions. Thus the *known-label* five-anchor receiver has genuine subpower output in a population for which the joint markers are positively forced for every individual nonzero-score tag on one true large \(B\). The physical tag need not occupy a preassigned missing slot.
+
+This does not pay the label names. In particular a nonzero \(h_3\) only implies that primes dividing two side integers must divide an early integer proportional to \((s-s')h_3\), whereas the forced q-primes lie in disjoint named banks and divide different integers, so this common-factor fact does not pre-enumerate them. The height argument is also **raw**, not a claim that the whole cubic score is uniquely known modulo a number \(O(n^{2+\delta/2})\) below the full cubic-score height.
+
+## 6. Four true anchors and two modular difference readings
+
+There is a separate four-anchor interpretation, but its two readouts are only modular. Take the same physical signs \((+,+,-,-)\), hide \(x_0,x_1,y_2,y_3\), and use side form \((1,-1,0,0)\) for an ordinary bank of total modulus \(H_U\) and side form \((0,0,1,-1)\) for a disjoint ordinary bank of total modulus \(H_V\). The four actual known roots read
+\[
+          U=f(x_0)-f(x_1)\pmod{H_U},\qquad
+          V=f(y_2)-f(y_3)\pmod{H_V}
+\]
+from the supplied names, and the horizontal \(p\) reads the sum \(f(x_0)+f(x_1)\) modulo \(p\). The two true differences are on genuinely disjoint raw pairs and independent as linear score forms after the original exact conservation. An exact side zero imposes \(h_0=h_1\) or \(h_2=h_3\), with \(Lm^4\) and tagged \(Le m^4\) by the same two-free-pair enumeration. All both-side exact patterns with \(t=0\) impose \(h=(r,r,-r,-r)\), costing \(Lm^2\), and tagged \(Le m^2\). Thus this shape has the §3 type budget with \(D_*=\max(H_UH_V,P H_U,P H_V)\), \(N=P H_UH_V\). There is no actual exact pair of difference values supplied, and combining \(p,H_U,H_V\) into a single modulus for either side is not legitimate.
