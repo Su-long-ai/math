@@ -2,6 +2,8 @@
 
 This is a class of actual integer **raw alphabets**, not a statement about a random score-box having few cubes. No frequency cutoff, smoothing, sparse input order, fixed-rank hypothesis, native prime choice, or preselected cubic is needed within the class. It does **not** assign a random law to a container extracted from a given counterexample.
 
+**Relation to earlier work:** the [repository’s one-word random-code theorem](original-random-coded-genuine-cubic-moment.md) already established the same exponent in expectation for a cubic fixed *before* independently uniform interval strides (including label-specific offsets). What is new here is simultaneous control for cubic coefficients selected **after** the draw, via high joint moments even when word events are dependent, with arbitrarily high polynomial confidence, and the max-atom formulation. The sharp exponent for one preselected cubic alone is not new.
+
 **Sharp version:** the last section proves matching exponent $\max(4,8-3a)$ for the supremum at every height $a\ge1$; the first sections give the elementary critical-height proof.
 
 ## Result
