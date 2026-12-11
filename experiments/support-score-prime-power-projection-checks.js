@@ -185,4 +185,23 @@ for (const [a,b,c,d] of [[6n,9n,4n,10n],[2n,4n,6n,8n]]) {
 }
 assert(log.critical>10 && log.deep>0 && log.frozen_removed>0);
 assert(log.bad_two>0 && log.bad_three>0 && log.irrational_7>0);
-console.log(JSON.stringify({outcomes,log},null,2));
+// This is a separate exact noncubic score-host calibration, not a cubic high band.
+const Q=65521n,h=652n,W=[13n,57n],L=4n;
+const nearly=(x)=>{const z=mod(x,Q);return z<=h||z>=Q-h;};
+const Wbox=range(0n,L-1n).flatMap(a=>range(0n,L-1n).map(b=>a*W[0]+b*W[1]));
+const buckets=new Map();let bohr=0;
+for(let t=0n;t<Q;++t) {
+  const coords=W.map(w=>mod(w*t,Q));
+  const key=coords.map(x=>x/(h+1n)).join(':');
+  buckets.set(key,(buckets.get(key)||0n)+1n);
+  if(!coords.every(nearly)) continue;
+  ++bohr;
+  for(const x of Wbox) {
+    const residue=mod(x*t,Q),dist=residue<Q-residue?residue:Q-residue;
+    assert(dist<=2n*(L-1n)*h);
+  }
+}
+const same=[...buckets.values()].reduce((a,b)=>a+b*b,0n);
+assert(BigInt(bohr)*Q>=same && same*BigInt(buckets.size)>=Q*Q);
+assert(bohr>1);
+console.log(JSON.stringify({outcomes,log,bohr:{group:Number(Q),points:bohr,cells:buckets.size}},null,2));
