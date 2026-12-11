@@ -111,3 +111,56 @@ This covers near-full bands when **\(\delta>3/11\)**, and all dominant amplitude
 One can additionally require the fourth multiplicity to count **new physical quartets**, avoiding all sixteen roots and their antipodes and internally distinct up to sign, while keeping the same \(g_4(\ell)\). For \(\ell\ne0\), any one forbidden named root or any one specified repeat/antipode pattern in that quartet costs \(Ln\): fix the common root or one remaining slot, then price an exact pair; a central residual can occur for only \(O_P(1)\) choices (unless an antipodal matched pair cancels, in which case the residual is the nonzero \(\ell\)). Thus replacing \(r_4\) by this rectangle-dependent physical \(r_4^{\mathrm{new}}\) changes the signed sum by at most \(RDLn\), even if some removed terms had the opposite sign. Whenever \(g^4/D^3\gg Ln\) this leaves the signed lower intact. In particular the explicit sufficient gate \(12a_0>(99-11\delta)/8\) implies this at the natural scales, since the standard \(T\le Ln^6\) gives \(\delta\le1+o(1)\). The new roots can lie anywhere in the same measured \(A\); this last claim does not place them in \(A_p\). More generally the same proof permits any bounded menu of additional true early forbidden roots, at the same linear cost in its size, selected separately for each original rectangle.
 
 The accompanying finite true-cubic regression tests the exact four-root recuts and the real overlap-star cross charges, as well as the two mixed quadratic forms on a finite torus whose full fourth coefficients have no aliases. It does not presume exact ratio extremality for the fixture or certify an asymptotic gate.
+
+## 6. Stronger exact local extremizers and a measured sixth-moment gate
+
+The whole proof only needs ratio extremality on symmetric subsets of the fixed initial host. For any fixed \(0\le\vartheta<\delta_0\), maximize the exact ratio \(T_8(A)/|A|^{5+\vartheta}\) after the one fixed initial symmetric enlargement of an excess input \(T_8(A_0)\ge |A_0|^{5+\delta_0}\). If \(n\) is the new size and \(\delta\) its recomputed full excess exponent, then \(n^{\delta-\vartheta}\ge |A_0|^{\delta_0-\vartheta}/2^{5+\vartheta}\). The universal \(T_8\le Ln^6\) keeps \(n\) polynomially large, and \(\delta\ge\delta_0-o(1)\). This selection does **not** preserve the previous dominant angular band. It uses a new actual dominant band of this one extremizer in the proof, before the prime bank. The symmetric-cleaning exponent in §1 increases from \(5/8\) to \((5+\vartheta)/8\), and the exact ratio upper for any mate subset is \(T_8(B)\le T(2d/n)^{5+\vartheta}\) by enlarging \(B\) to \(B\cup(-B)\) inside \(A\).
+
+Write \(T_6(A)=n^{3+\eta}\), always \(\eta\le(1+\delta)/2+o(1)\), and use \(\rho=L nT_6/T\) with fixed-power slack. All density pruning, actual weights and the same mixed Hessian in §§1–3 are unchanged. In (3), the star term now has \((2d/n)^{(5+\vartheta)/4}\). Alternatively,
+\[
+ \int |F_A|^4|F_B|^2
+ \le T_6(A)^{2/3} T_6(B)^{1/3}
+ \le L T_6(A)^{2/3}n^{(\delta-\vartheta)/6}d^{(7+\vartheta)/6},
+\]
+using \(T_6(B)\le (I_4(B)T_8(B))^{1/2}\) and \(I_4(B)\le Ld^2\). The identical positive \(r_4\) star comparison and arithmetic-geometric mean from §5 apply to either bound. For the proper gate this gives, in terms of \(\Gamma=g^4/D^3\), the sufficient estimate
+\[
+ \Gamma\ \gg\ \frac{L}{Q}\bigg[I_4+
+       \min\Big(\sqrt T\,(\rho Q/n)^{(1+\vartheta)/4},
+       T_6(A)^{2/3}n^{(\delta-\vartheta)/6}(\rho Q)^{(1+\vartheta)/6}\Big)
+                  \bigg].                                                  \tag{5}
+\]
+For the relevant \(0\le\vartheta\le1\) every term on the right decreases as the real \(Q\) grows. Substituting the natural lower scale \(Q\ge T/(Ln^4)\), the distinct-score price is automatic if \(12a_0>12-2\delta\); the raw-conflict price is paid if either
+\[
+ 48a_0>49-6\delta-\vartheta+(1+\vartheta)\eta
+ \quad\hbox{or}\quad
+ 72a_0>72-11\delta-\vartheta+(5+\vartheta)\eta .                              \tag{6}
+\]
+As usual, strict inequalities mean fixed margins. At near-full amplitude these reduce respectively to \(6\delta+\vartheta>1+(1+\vartheta)\eta\) and \(11\delta+\vartheta>(5+\vartheta)\eta\). The latter pays every fixed positive excess when the **actual** sixth moment is at most \(Ln^{3+\delta}\). The sparse unweighted alphabet does not inherit such a sixth-moment bound merely from full intervals or smooth Weyl-sum results; [Lai–Wu v2](https://arxiv.org/html/2611.32210v2) moreover has a genuine second (linear) phase.
+
+Taking the worst permitted \(\eta=(1+\delta)/2+o(1)\), the eighth-moment arm of (6) reduces to \(96a_0>99-\vartheta-(11-\vartheta)\delta\). Taking \(\vartheta\) sufficiently close to \(\delta_0\), this gives:
+* all dominant bands of the newly selected exact extremizer for initial \(\delta_0>18-3\sqrt {33}\);
+* the near-full branch for initial \(\delta_0>6-\sqrt {33}\), **only when that final exact extremizer has a near-full dominant band**.
+
+Neither assertion upgrades a non-dominant old high band into a new dominant one. It also leaves the matched upper in §4 unchanged.
+
+## 7. Failure of the same Gram has two true moment consequences, but no automatic closure
+
+Take the same actual physical prism of §§1–3, with the same real \(Q\)-dyad and root trim. Suppose \(\Gamma\gg LI_4/Q\), so repeated scores have already been paid. If the desired proper signed lower fails by a sufficiently small fixed factor, the absolute raw-root conflict charge at some true retained row pair must be \(\gg D\Gamma Q^2/L\) (apply the whole mass comparison before selecting this pair). By the physical star decomposition, \(|g_4(\ell)|\le D\), and \(\sum_\text{stars}|B|\ll Q\), one actual conflict star has true mate set \(B\subset A\) and \(d\le\rho Q\) with
+\[
+          J=\int |F_A|^4|F_B|^2\gg \Gamma Qd/L .                           \tag{7}
+\]
+The powers and absolute mass in (7) are not a new probability normalization. Since \(\|F_A\|_{16/3}^4\le I_4^{1/2}T^{1/4}\), this forces
+\[
+          \frac{T_8(B)}{d^5}\gg \frac{(\Gamma Q)^4}{L I_4^2 T\,d}.           \tag{8}
+\]
+For near-full \(A\), \(Q\ge n^{1+\delta}/L\), and worst \(\eta\), this gives \(\log_n(T_8(B)/d^5)\ge (13\delta-3)/2-o(1)\) even if \(Q\) is larger (use \(Q^4/d\ge Q^3/\rho\)). In the positive range \(\delta>3/13\), writing \(Q=n^{1+\delta+\lambda}\), the logarithmic excess relative to \(d\) is at least \((13\delta-3)/(1+\delta)-o(1)\), since the bound \(((13\delta-3)/2+3\lambda)/((1+\delta)/2+\lambda)\) increases with \(\lambda\) for \(\delta<3/5\); for larger \(\delta\) the near-full gate has already succeeded. This exponent exceeds \(\delta\) when \(\delta>6-\sqrt{33}\). The original ratio \(T_8/n^5\), the relative exponent \(\delta\), and an ambient height threshold \(M^\varepsilon\) are three different quantities. Neither (8) nor this comparison guarantees that \(B\) also violates the same \(M^\varepsilon\) bound, or that its normalized height stays critical.
+
+There is a different consequence **on the unchanged parent alphabet**. For any \(U_*\) with \(U_*^4\gg L T\rho/\Gamma\), the contribution to (7) from \(|F_A|\ge U_*\) is at most \(d^2T/U_*^4=o(\Gamma Qd/L)\). Thus the same \(J\) grows from the true complement \(\Omega_{\rm mid}=\{|F_A|<U_*\}\) up to constants. The exact \((5+\vartheta)\)-ratio bound on \(B\) then gives
+\[
+ T_8(A;\Omega_{\rm mid})
+       \gg \frac{(\Gamma Q)^4 n^{5+\vartheta}}
+                    {L I_4^2 T\,d^{1+\vartheta}} .                         \tag{9}
+\]
+At near-full amplitude one may take \(U_*=n^{(3+\eta-\delta)/4+\xi}\) for any sufficiently small fixed slack \(\xi>0\). From natural scales (9) is at least \(n^{4+7\delta+\vartheta-(1+\vartheta)\eta-o(1)}\). In particular for \(\vartheta=0\) and worst \(\eta\) this is a genuine fixed-power eighth-moment surplus on the **same** \(A\) below \(n^{(7-\delta)/8+\xi}\) if \(\delta>3/13\). Conversely an input with little enough energy under this medium-amplitude cap cannot fail the near-full mixed comparison. This is not a dominant-band guarantee relative to \(T\); it is an unnormalized integral in that same parent circle. Generally the threshold exponent is \((15+\eta-\delta-12a_0)/4\); it need not go down again on replacing \(a_0\) by a medium amplitude. This rules out treating (9) as a monotone recursion.
+
+Finally (7) does yield a genuinely joint band, rather than just a sup norm. Split its two actual factors dyadically; on some common set of measure \(\mu\), with measured values \(U\asymp |F_A|\) and \(V'\asymp |F_B|\), one has \(\mu U^4(V')^2\gg\Gamma Qd/L\). That actual \(B\)-band contribution is \(\asymp\mu(V')^8\). The inequalities \(\mu U^4\le I_4\), \(\mu U^8\le T\), and the inherited bound on \(T_8(B)\) imply no near-full inheritance by themselves. For clarity, the numerical *exponent relaxation* already permits near-full parent \(\delta=1/4\), \(d=n^{5/8}\), \(\mu=n^{-5/4}\), \(U=n^{13/16}\), \(V'=n^{9/16}\). Here \(\mu U^4=n^2\), \(\mu U^8=n^{21/4}\), \(\mu U^4(V')^2=n^{25/8}\) agrees with (7) at \(Q=\Gamma=n^{5/4}\), and \(\mu(V')^8=n^{13/4}=d^{5+1/5}\). This \(B\) dyad has amplitude \(d^{9/10}\), not near-full, with smaller relative excess, and respects even the \(\vartheta\uparrow1/4\) inherited size cap. Likewise \(\delta=13/50,\vartheta=0\) permits \(d=n^{63/100},\ \mu=n^{-63/50},\ U=n^{163/200},\ V'=n^{23/40}\): an increased relative excess \(19/63\) on \(B\) still accompanies amplitude \(d^{115/126}\), below the next Gram gate. These are exact scale compatibility checks, **not** assertions that such counterexample alphabets exist. They identify why a new algebraic/angular input is needed before one can infer a genuinely terminating sequence of actual extremizers.
