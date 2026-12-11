@@ -58,3 +58,15 @@ For any fixed finite menu of nonzero graph forecasts, a rational site recipe in 
 ## Exact finite checks
 
 [GitHub Actions job 150132219836](https://github.com/Su-long-ai/math/actions/runs/48827384612/job/150132219836), source `2d6938bcad4f64d0f33eb5dcb87618ca5e7379c2`, checked the shifted quartic identity on 6,761 actual ordered raw quartets at three fixed scores over p=11,13,17, and encountered 2,328 separate excluded zero evaluations. For the same symmetric pencils it independently found 109 split quartics, 1,826 irreducible quartics, and 1,169 squarefree quartics with two linear factors and one irreducible quadratic. The cases include pure, positive lower coefficient, and negative lower coefficient at exact zero score; this tests formulas and gates, not the geometric irreducibility proof or any claim of an integer supplier.
+
+
+## Horizontal graphs need no coefficient-height assumption
+
+There is an additional exact integer receiver for the horizontal case, distinct from the generic theorem. For any nonzero prescribed **integer** \(N\), however large, count actual quartets of one fixed score from a raw signed alphabet in \([-M,M]\), having \(P(t)=N\) at some integer \(t\). The bound is still \(M^{o(1)}n\). Moreover the sites with \(|t|>C M^4\) contribute only a bounded number of quartets altogether, with no dependence on \(N\).
+
+Indeed in the complementary bounded-site branch \(N=P(t)\) itself has polynomial height, hence the exact integer graph receiver applies as stated there. In the enormous-site branch, put \(\sigma=\sum y_i\), \(v_i=4y_i-\sigma\), and \(R=4t-\sigma\). Necessarily \(N>0\), and
+\[
+ 256N=\prod_i(R-v_i)
+      =R^4+e_2(v)R^2-e_3(v)R+e_4(v).
+\]
+Thus \((256N)^{1/4}=|R|+O(M^2/|R|)\), which determines \(|R|\) as the unique nearest integer; try both signs of \(R\). With \(C\) an absolute sufficiently large constant, all three displayed lower coefficients have magnitude \(<|R|/4\). Take balanced remainders modulo \(|R|\), dividing by the **signed** \(R\) after removing each digit, to recover \(e_4(v),-e_3(v),e_2(v)\) exactly. Along with \(e_1(v)=0\) this recovers the centered multiset. For any ordering, the real score equation \(\sum_i F((v_i+\sigma)/4)=s\) is a nonzero cubic in \(\sigma\) with fixed nonzero leading coefficient, and hence has at most three candidates. Neither selecting the sites nor factoring the giant value \(N\) is needed. This improvement does not supply a horizontal graph meeting any large part of an actual level.
