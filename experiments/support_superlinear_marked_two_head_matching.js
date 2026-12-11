@@ -5,13 +5,14 @@ const push=(m,k)=>m.set(k,(m.get(k)||0)+1);
 const sq=m=>[...m.values()].reduce((z,x)=>z+x*x,0);
 const sum=m=>[...m.values()].reduce((z,x)=>z+x,0);
 const max=m=>Math.max(0,...m.values());
-function profile(A,f,p) {
+function profile(A,f,p,signed=false) {
   const mu=new Map(), X=new Set(), Y=new Set(), chords=[];
   const exact=new Map(), congruent=new Map(), gap=new Map();
   for(const x of A) {
     push(mu,mod(f(x),p));
     for(const y of A) {
       if(x!==y && mod(f(x)-f(y),p)===0) X.add(x);
+      if(signed && x!==-y && mod(f(x)+f(y),p)===0) X.add(x);
       const row={x,y,h:x-y,d:f(x)-f(y),key:x+','+y};
       chords.push(row);
       push(exact,row.d); push(congruent,mod(row.d,p));
@@ -121,5 +122,40 @@ const quotientNumerator=Array.from({length:pq-1},(_,i)=>i+1).find(v=>mod(v*(t/p)
 assert(quotientNumerator&&Math.cos(2*Math.PI/pq)>.98);
 const cleanStats=checks(X,0,[p,pq]);
 assert(cleanStats[0].clean>0);
-console.log(JSON.stringify({stressStats, proper:hit, auxiliary:pq,
+
+function checkSigned(nats,kappa,bank) {
+  const f=x=>x*x*x+kappa*x;
+  let checks=0;
+  for(const p of bank) {
+    const bad=profile(nats,f,p,true).X;
+    const good=nats.filter(x=>!bad.has(x));
+    const signed=[...new Set(good.flatMap(x=>[x,-x]))];
+    assert.equal(new Set(signed.map(x=>mod(x,p))).size,signed.length);
+    assert.equal(new Set(signed.map(x=>mod(f(x),p))).size,signed.length);
+    assert.equal(profile(good,f,p).Y.size,0);
+    const pairSignature=new Map();
+    for(const x of signed) for(const y of signed) {
+      const h=mod(x+y,p), v=mod(f(x)+f(y),p);
+      if(!h||!v) { assert.equal(x+y,0); continue; }
+      const key=h+','+v, value=(x<y?[x,y]:[y,x]).join(',');
+      if(pairSignature.has(key)) assert.equal(pairSignature.get(key),value);
+      else pairSignature.set(key,value);
+      checks++;
+    }
+    const {chords}=profile(good,f,p);
+    for(const e of chords) for(const g of chords) {
+      const t=e.d+g.d;
+      if(t&&!mod(t,p)) assert.notEqual(mod(e.x+g.x-e.y-g.y,p),0);
+    }
+  }
+  return checks;
+}
+const pSigned=263,qSigned=83, signedLag=f(2)+f(10)-f(1)-f(26);
+assert.equal(signedLag,-16569);
+assert.equal(mod(signedLag,pSigned),0);
+assert.notEqual(mod(signedLag,qSigned),0);
+assert.equal(profile(X,f,pSigned,true).X.size+profile(X,f,qSigned,true).X.size,0);
+const signedChecks=checkSigned(stress,2,primes)+checkSigned(X,0,[pSigned,qSigned]);
+assert(signedChecks>=100);
+console.log(JSON.stringify({signedChecks, pSigned,qSigned,signedLag,stressStats, proper:hit, auxiliary:pq,
   phaseIndex:mod(t/p,pq), quotientNumerator, cleanStats}));
