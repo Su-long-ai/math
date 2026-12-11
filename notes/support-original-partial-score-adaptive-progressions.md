@@ -85,6 +85,56 @@ This prices a genuinely large **shared integral divisor** of the
 cut lags; separate private moduli on different cuts are not made
 common by this argument.
 
+The full-shell part of the same proof yields a stronger cutoff
+for **actual signed recuts**. For a nonpure cubic the suffix
+coefficients are signs, so the CRT product is \(\gg_f q\).
+On the full raw shell \(|x|,|y|\le M\) the nonconstant binary
+bound is therefore \(L M^2/q\), even with no restriction on the
+length of the progression. At each two-anchor prefix and each
+candidate divisor \(q\ge Q\), there are at most
+\(L(n^2+nM^2/q)\) actual triples (first choose the further
+real root); the final three original roots cost \(Ln\).
+Thus the same adjacent recut stock has mass
+\[
+                       \ll L(n^5+n^4M^2/Q).                  \tag{7}
+\]
+At \(M\asymp n^2\), (7) already costs power-small relative to
+\(T\ge n^{5+\delta}\) for \(Q\ge n^{3-\delta+\eta}\), \(0<\eta<\delta\).
+Both (6) and (7) count actual original transitions, regardless
+of how an experiment might originally have named \(q\).
+
+For pure cubes one can use (7) when the shared divisor tested is a
+prime larger than the raw height (exclude a zero read root in the
+\(Ln^5\) baseline), or when it is a prime power and the read offset
+is prime-to-period. More generally for a pure signed three-slot
+read congruent to \(b\) mod \(q\), put \(Q_{\rm eff}=q/(q,b)\).
+For each actual triple there is one suffix pair with reduced
+period \(q'\ge Q_{\rm eff}^{2/3}\). Indeed at each \(p^h\Vert q\)
+some raw slot has \(t_i=\min(h,3 v_p(z_i))\le \min(h,v_p(b))\);
+a uniformly chosen unordered pair contains a slot attaining the
+minimum with probability \(2/3\). Sum
+\(h-\min(t_i,t_j)\) weighted by \(\log p\) and choose one of the
+three actual pairs. A pure suffix profile with removed scale \(d_*\)
+has \(q'=q/(q,d_*^3)\); its full-shell nonconstant bound is
+\[
+ L M^2/(d_*^2 q')\le
+ L M^2/(q^{2/3}(q')^{1/3})
+ \le L M^2/(q^{2/3} Q_{\rm eff}^{2/9}).
+\]
+For a prime power and a primitive offset, one simply chooses a
+pair containing a unit, so \(q'=q\). For a general \(q\), sum
+the three choices and the subpower valuation charts. In particular
+in the genuine pure recut with \(b=-\sigma f(a)\) coprime to
+each selected divisor \(q\) (in the depressed cube coordinates),
+the corresponding bound on \(q\ge Q\) is
+\[
+                         \ll L(n^5+n^4M^2/Q^{8/9}).            \tag{8}
+\]
+At critical height this gives the strict threshold
+\(Q\ge n^{(27-9\delta)/8+\eta}\). Without a primitive or other
+effective-period condition, use (6) in the pure case. Independent
+coprime marks on separate cuts are not large *common* divisors.
+
 ## 2. Counting the physical read before its completion
 
 In fact for \(k\ge3\) fixed and any one AP \(I=b+q[1,W]\), the
