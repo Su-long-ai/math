@@ -1,3 +1,7 @@
+# Deterministic fixed-input branch
+
+[Two true adaptive anchors](checkpoints/original-two-anchor-arbitrary-cubic-separable-readings.md) control one more nonredundant separable equation, even of cubic degree and mixed slopes. A putative fixed-input excess lives almost entirely on full-rank small-digit words avoiding all such subpower prediction menus; beware that digit independence is not independence of the actual strides. The optional modular ledger allows a reading selected from each prefix's own menu, with the additive error involving the true original moment.
+
 # Sharp average branch; deterministic residual stays open
 
 [Random coded genuine cubic moment](checkpoints/original-random-coded-genuine-cubic-moment.md) now has a sharp two-term average $n^4+n^8/H^3$ with independent shared strides, not an inverse theorem for the fixed original alphabet. The remaining useful question is a same-octet deterministic way to bound the exceptional stride vectors or conditional collision energies; do not randomize an actual fixed alphabet and silently transfer the result back. The signed original tests below remain independent.
