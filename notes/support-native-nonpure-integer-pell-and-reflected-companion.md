@@ -974,7 +974,8 @@ Both rows use only positive roots. We can likewise choose
 $\asymp n$ original and additional column residues $t$ with
 all scores distinct from each other and from both original
 rows, since each occupied individual score forbids only
-$O(1)$ candidate residues per role and $n=o(p)$. Use
+$O(1)$ candidate residues per role and $n=o(p)$. Also remove the
+bounded set of within-column same-parameter equalities. Use
 separate column lift windows of length $\asymp n^2$.
 The individual equality of scores of the original quartets,
 and each equality between a row and any new column, are exact:
@@ -1038,3 +1039,78 @@ the entire $q^j$ grid. The $j$ independent readings require
 $j$ actual new columns; the two edges from the old rows
 through a **single** new column still differ by the one
 known integer $k$.
+
+
+## 9. One actual small nonsplit unit gives private integral continuations at the original p
+
+The following is a conditional receiver for individual original
+columns, not a distribution assertion about their true unit
+sizes. Take a positive, already old-$p$ score-injective
+physical column with $(r,s)=g(a,-b)$, $a,b>0$ coprime,
+$D=ab$ nonsquare, $p\nmid2Dg$, and noncentral lower
+binary score modulo $p$. Suppose a genuine positive unit
+$u+v\sqrt D$ has norm one. Take it already to a bounded
+power so that its actual action
+\[
+          (X,Y)\longmapsto (uX+bvY,\ avX+uY)
+\]
+preserves midpoint parity (the determinant is one, so its
+reduction modulo two has bounded order).
+It preserves the exact norm and hence the exact original
+$c$. With $u,v>0$ it preserves positivity of the four
+recovered integer raw labels.
+
+Fix a finite set of old rows and forbidden old score residues.
+Some bounded number $K$ of iterations suffices for a new
+column to be private from all these roles and itself, provided
+the eigenvalue of the unit has order greater than $K$
+modulo the old $p$. In particular one need not separately
+assume this modular order when $(2u)^K<p^2$: norm one
+and eigenvalue $1$ at one place would give $u_j\equiv1$,
+$v_j\equiv0\pmod p$ and hence
+$(u_j-1)(u_j+1)=D v_j^2$ forces $p^2\mid u_j-1$.
+But $1<u_j\le(2u)^j$. This uses the original $p$,
+not a subsequent change of prime.
+
+Indeed over the algebraic closure of the field of residues
+the $j$-th physical role is an affine Laurent-linear function
+of the parameter $z=(u+v\sqrt D)^j$. The old noncentral
+condition prevents $X,Y$ both vanishing modulo $p$
+(the pairs would then be opposite at the depressed center).
+Thus every role has a nonzero coefficient in $z$ or
+$z^{-1}$, and its cubic score is nonconstant. Each
+specified old score forbids only $O(1)$ values of $z$.
+For the collision between two distinct roles of the new
+column, their Laurent-polynomial difference is nonzero
+already at $z=1$, by old $p$-injectivity on the input
+column. This argument also works when the old norm is
+zero modulo $p$. It does not assert that finite iterates
+avoid an entire size-$n$ old palette of residues.
+
+Exact properness can also be enforced against any fixed
+number of proper old rows. Over the real quadratic field
+a signed nonempty strict subset of the four column scores
+cannot be constant on the orbit parameter. Its cubic
+coefficient at infinity can vanish only if it includes
+both members or neither member at each of the two same-slope
+groups: the ratio of the two nonzero real leading slopes
+is $\sqrt D/a\ne1$ since $D$ is nonsquare.
+Having exactly one complete signed pair then gives a
+nonconstant quadratic term, as its actual raw gap is nonzero.
+Only the entire signed column is the constant $c$.
+Consequently after the trivial all/none column terms,
+each strict proper-subset zero against a fixed old row
+forbids only a bounded number of exact iterates. If the
+old rows have no internal nonempty signed zero subset,
+the all/none tests do not cause an obstruction. Enlarging
+$K$ by a fixed constant absorbs these further choices.
+
+Every chosen row is unchanged, hence its actual
+$p$-divisible original gap remains unchanged. If the input
+height is $M$, the new height is at most
+$O(M^2(2u)^K)$ for fixed $K$: use $a,b\ll M$ and
+$|v_j|<u_j\le(2u)^j$. This does not amount to
+keeping the critical $M$ unchanged. The deterministic
+construction does not supply a small unit on an arbitrary
+physical closed orbit. The hard lattice in §2 rules out
+that missing implication.
