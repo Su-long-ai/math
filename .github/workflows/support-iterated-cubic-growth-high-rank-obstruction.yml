@@ -1,0 +1,15 @@
+name: Iterated cubic growth and high-rank obstruction
+on:
+  push:
+    branches:
+      - support/iterated-cubic-growth-high-rank-obstruction
+    paths:
+      - 'experiments/support_iterated_cubic_growth_high_rank_obstruction.py'
+      - 'notes/support-iterated-cubic-growth-high-rank-obstruction.md'
+      - '.github/workflows/support-iterated-cubic-growth-high-rank-obstruction.yml'
+jobs:
+  literal-growth-and-abstract-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_iterated_cubic_growth_high_rank_obstruction.py
