@@ -34,6 +34,7 @@ on:
       - experiments/support_fixed_rank_native_thick_late_ap.js
       - experiments/support_original_full_rank_bilinear_cubic_octets.js
       - experiments/support_level_adaptive_augmented_rank_bilinear_cubic_octets.js
+      - experiments/support_three_native_faces_crossed_chord_budget.js
   workflow_dispatch:
 
 permissions:
@@ -103,3 +104,5 @@ jobs:
         run: node experiments/support_original_full_rank_bilinear_cubic_octets.js
       - name: Level-adaptive augmented rank four and moving apex regressions
         run: node experiments/support_level_adaptive_augmented_rank_bilinear_cubic_octets.js
+      - name: Three primitive actual cube faces and crossed-chord CRT budget
+        run: node experiments/support_three_native_faces_crossed_chord_budget.js
