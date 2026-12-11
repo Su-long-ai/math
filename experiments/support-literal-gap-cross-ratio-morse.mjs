@@ -96,29 +96,38 @@ function over(p){
   assert.equal(resultantFixed(w,sub(a,mx(b,11)),10,6),m(F.reduceRight((t,x)=>m(t*11+x),0)));
   return {p,w,criticalValues:F};
  }
- function cubicCount(num,den){
+ function cubicCount(num,den,degrees=false){
   const f=sub(mx(A,den),mx(B,num));
   if(f.length!==7||gcd(f,der(f)).length!==1)return null;
   const z=[0,1],x1=power(z,p,f),x2=power(x1,p,f),x3=power(x2,p,f);
   const l=gcd(f,sub(x1,z)).length-1;
   const d3=gcd(f,sub(x3,z)).length-1;
-  assert.equal((d3-l)%3,0);return (d3-l)/3;
+  assert.equal((d3-l)%3,0);const c=(d3-l)/3;if(!degrees)return c;
+  const d2=gcd(f,sub(x2,z)).length-1;assert.equal((d2-l)%2,0);
+  return {one:l,two:(d2-l)/2,three:c};
  }
  return {m,certificate,cubicCount};
 }
-let morse,combined,byLambda=Array(menu.length).fill(null);
+let morse,combined,byLambda=Array(menu.length).fill(null),rationalObstruction=Array(menu.length).fill(null);
 for(let p=47;p<10000;p++)if(p%3===2&&prime(p)){
- const F=over(p);const report=menu.map(([u,v])=>F.cubicCount(u,v));
+ const F=over(p);const report=menu.map(([u,v],j)=>{
+  const d=F.cubicCount(u,v,true);
+  if(d&&!rationalObstruction[j]&&d.three===0&&d.one<3&&!(d.one&&d.two))
+   rationalObstruction[j]={p,...d};
+  return d?.three??null;
+ });
  report.forEach((k,j)=>{if(k===0&&byLambda[j]===null)byLambda[j]=p;});
  if(morse===undefined) morse=F.certificate()??undefined;
- if(report.every(k=>k===0)) {
+ if(!combined&&report.every(k=>k===0)) {
    const cert=F.certificate();
-   if(cert){combined={p,report,cert};break;}
+   if(cert)combined={p,report,cert};
  }
+ if(combined&&rationalObstruction.every(Boolean))break;
 }
 assert.ok(morse);
 assert.ok(combined);
 assert.ok(byLambda.every(Boolean));
+assert.ok(rationalObstruction.every(Boolean));
 const hist=[];
 for(const p of [503,1013,2003]){
  assert.ok(prime(p)&&p%3===2);
@@ -130,7 +139,7 @@ for(const p of [503,1013,2003]){
  assert.equal(h.reduce((s,x)=>s+x,0)+excluded,p-2);
  hist.push({p,h,excluded,nonrationalTau:3*(h[1]+2*h[2])});
 }
-console.log(JSON.stringify({raw,actualGap:3402,scores,counts:scores.map(s=>r4.get(s)),A,B,morse,menu,combined,byLambda,hist}));
+console.log(JSON.stringify({raw,actualGap:3402,scores,counts:scores.map(s=>r4.get(s)),A,B,morse,menu,combined,byLambda,rationalObstruction,hist}));
 
 const gd=(a,b)=>b===0n?(a<0n?-a:a):gd(b,a%b);
 const val=(n,p,cap)=>{let j=0;while(j<cap&&n%p===0n){n/=p;j++;}return j;};
