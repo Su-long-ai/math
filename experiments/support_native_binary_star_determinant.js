@@ -49,7 +49,7 @@ assert(P.every(Boolean));assert(new Set(P.flatMap(z=>z.raw)).size===8);
 const first=[P[1].s-P[0].s,P[1].w-P[0].w], other=[P[2].s-P[0].s,P[2].w-P[0].w];
 assert(first[1]!==0&&first[1]%p===0);assert.equal(first[1],P[3].w-P[2].w);assert.equal(first[0],P[3].s-P[2].s);
 assert.equal(first[0]*other[1]-other[0]*first[1],Q.det);
-assert.equal(Q.det%p,0);assert.notEqual(Q.det%(p*p),0);
+assert.equal(mod(Q.det,p),0);assert.notEqual(mod(Q.det,p*p),0);
 function histogram(S,T=S){
  const M=new Map();
  for(const x of S)for(const y of T){
