@@ -797,7 +797,7 @@ without asserting that generic actual elements have
 a useful factorization of this shape.
 
 
-### Critical-height version: select the small split differences before lifting
+## 7. Critical-height version: select the small split differences before lifting
 
 A further construction reaches the actual critical raw height
 $M\asymp n^2$, not merely a nearby exponent. Choose small fixed
@@ -880,7 +880,7 @@ new roots and macroscopic original height $\asymp n^2$.
 No old root copy with a repeated $p$-score is introduced.
 
 For a fixed nonzero bounded-degree late test in the
-four genuine scores below, compose with the birational
+four genuine scores of §5, compose with the birational
 coordinates and clear the bounded power of
 $\mathfrak a$. Inspect a nonzero coefficient of
 this polynomial regarded as a polynomial in
@@ -902,3 +902,139 @@ fresh bank, at the **critical** height. This is still
 a specific constructed portfolio, not an assertion
 about the dominant band or exact-$c$ multiplicity
 of an arbitrary excess input.
+
+
+## 8. A genuine fixed-c nonpure family: the split zero-norm exception can carry a large actual star
+
+This is an explicit positive construction, not a ubiquitous supplier.
+Its many columns have **one and the same exact integer** $c$; the
+old true prime and the two original rows remain fixed. It goes past
+a single new orbit point, but not past the $Ln$ split zero-norm
+receiver in §1. In particular it does not account for the
+$Q\gg n$ sector of the unrestricted original problem.
+
+Use the one fixed cubic $f(x)=x^3-21x$. For an integer $\ell>1$ put
+\[
+ (a,b;x,y)=(t+4\ell,\;2t-\ell;\;t-4\ell,\;2t+\ell).
+\]
+The old positive and negative pair scores are $u(t)+c$ and $u(t)$,
+respectively, where direct integer expansion gives
+\[
+ \begin{split}
+ u(t)&=9t^3+(54\ell^2-63)t-63\ell^3+63\ell,\\
+ c&=126\ell(\ell^2-1).
+ \end{split}                                                      \tag{8}
+\]
+Changing $t$ moves the two role pairs at unequal speeds, so this
+is not a common raw translation. The two gaps are
+$(r,s)=(8\ell,-2\ell)$, and the read midpoints $(X,Y)=(2t,4t)$
+satisfy $4X^2-Y^2=0$. Thus (8) is a sharp geometric example inside
+the genuinely split zero-norm exception, rather than another
+orbit of a nonsplit norm form.
+
+### Literal old-prime and privacy gates
+
+Take $0<\sigma<1$, a good $p\asymp n^{1+\sigma}$, and one
+common $\ell\asymp n^2$ with $\ell\equiv1\pmod p$ (the implicit
+constant can be small and positive). In the long progression
+of available choices, at most one residue of the lift index
+modulo $p$ makes $p^2\mid c$: its linear coefficient in
+$c/p$ is the unit $252\bmod p$. Choose $v_p(c)=1$. Because
+$u(t)\equiv9(t^3-t)\pmod p$, take the original row residues
+$t_0,t_1$ on
+\[
+             t_0^2+t_0t_1+t_1^2=1,\qquad t_0\ne t_1.
+\]
+This smooth affine conic has $p+O(1)$ points. Remove
+$u(t_0)=0$ and $3t_1^2-1=0$, and require all eight old role
+scores distinct. These are bounded exclusions, not an
+independence assumption. Indeed along the conic the
+remainder of $f(A t_1+B)$ modulo the monic equation in
+$t_1$ has coefficient
+\[
+             A^3+A(3B^2-21)-3A^2 B t_0
+\]
+on $t_1$. Each role in (8) has $A\in\{1,2\}$ and
+$B\in\{\pm4,\pm1\}$ nonzero. This coefficient is nonzero
+in the rational function field of the first projection,
+whose quadratic discriminant $4-3t_0^2$ is not a square.
+Thus no one of these second-row scores is a function of
+$t_0$ alone; in particular none equals any first-row
+score identically. Same-row score equalities are
+nonidentities of univariate cubics. All the other excluded
+polynomials are plainly nonidentities, and Bézout applies
+after omitting finitely many small characteristics.
+
+Choose two disjoint, ordered windows of length $\asymp n^2$ for
+the real lifts of $t_0,t_1$, both much farther from zero than
+$4\ell$. Then $k=u(t_1)-u(t_0)>0$, $p\mid k$ exactly on those
+residues, and the nonzero derivative condition at $t_1$ allows
+$v_p(k)=1$ by deleting one lift-index residue mod $p$.
+Both rows use only positive roots. We can likewise choose
+$\asymp n$ original and additional column residues $t$ with
+all scores distinct from each other and from both original
+rows, since each occupied individual score forbids only
+$O(1)$ candidate residues per role and $n=o(p)$. Use
+separate column lift windows of length $\asymp n^2$.
+The individual equality of scores of the original quartets,
+and each equality between a row and any new column, are exact:
+\[
+                    (u(t_i)+c)+u(t)=u(t_i)+(u(t)+c).
+\]
+
+If physical properness includes every nonempty strict subset
+of the signed scores, it can also be enforced on all these
+row-column octets. In a strict column subset, the leading
+cubic coefficient can vanish only by including both members
+of a same-slope pair (the leading magnitudes are $1$ and $8$).
+If exactly one same-slope pair is selected, its quadratic
+coefficient is nonzero since $\ell\ne0$. Hence only the empty
+and full signed subsets of the four column terms are constant
+in $t$. Use this same argument first to give each individual
+row no nonempty zero signed subset (the whole signed row has
+sum $c\ne0$). An octet subset with full column part then
+reduces to the complement of its row part, and one with empty
+column part to its row part. Every remaining proper-subset
+degeneracy deletes only $O(1)$ available lifts of that column.
+All full stars have literal physical privacy, not just
+ordinary equality with copies of one raw root.
+
+Choose the number of original columns as a sufficiently
+small constant times $n$, and the additional columns to be
+a growing $o(n)$ number if desired. Their common positive
+alphabet can be padded to cardinality $n$ at raw height
+$\asymp n^2$: each unused score residue can be realized in
+a padding interval of length $p$ at that height, and at
+least $p/3$ residues occur. The extended alphabet has
+$n+o(n)$ roots and remains old-$p$ score-injective including
+all newly added roots. A single sufficiently small nonzero
+actual $\theta$ gives positive relative real parts and a
+near-full unweighted spectral band for both alphabets. This
+is not a dominant-band or excess assumption.
+
+### Independent readings with the same exact c and same two old rows
+
+Fix any integer $j\ge1$ and keep the two old row lifts and
+$\ell$ unchanged. For each block of $j$ different selected
+new columns, take its $j$ literal quartet readings
+$c+u(t_0)+u(t_l)$, one per column. For every fresh $q\ne p$
+outside fixed small characteristics, each of these is a
+degree-three polynomial of its own lift index with nonzero
+leading coefficient $9p^3\bmod q$ (use step $p$). Thus
+composition with any nonzero degree-$d$ polynomial in
+the $j$ readings is a nonzero polynomial of degree at
+most $3d$. Use $H$ lift choices per column with
+$1\ll H\le \min(q,n^2/p)$; deleting the bounded properness
+exceptions changes the bound on any fixed hypersurface
+to $O_{j,d}(1/H)$. Each of polynomially many disjoint
+blocks may choose its own independent genuine lifts. If
+the number of blocks and $H$ have fixed positive power
+sizes, a concentration bound and the finite union over
+all bounded-degree polynomials and a polynomial bank of
+such $q$ select one fixed shared positive integer alphabet
+on which a power-small fraction of blocks hit any late
+surface. There is no assertion that the sparse set fills
+the entire $q^j$ grid. The $j$ independent readings require
+$j$ actual new columns; the two edges from the old rows
+through a **single** new column still differ by the one
+known integer $k$.
