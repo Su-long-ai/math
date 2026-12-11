@@ -1,0 +1,57 @@
+# One sparse, fixed physical native-\(p^2\) lift of the actual positive rectangle law
+
+This is a positive **congruence** receiver, not an exact equality receiver and not four fresh readings at an unrelated ordinary prime. Use the physical \(p\)-clean rectangle source and original conditional weights \(\mu\) on sixteen distinct true roots from [the selected all-amplitude source](../checkpoints/original-all-amplitude-multiangle-native-sector-and-signed-transpose.md#2-transfer-for-the-actual-conditioned-records-including-medium-amplitudes), or the near-full source with \(\lambda\) kept explicitly. In particular the old \(p\), old real high angle(s), actual four edge scores, first-lower raw head, fifteen original bins and original source weights are unchanged. Only eight transported upper role labels below will be new physical integer roots.
+
+Write \(T=n^{5+\delta}\), \(p\asymp P=n^{1+\sigma}\), \(M=n^{2+o(1)}\) for the critical raw height, \(Q\ge T/(Ln^4)\) for the old \(c\)-dyad, and \(t=n^a\). Put \(N=\lfloor M/(100p)\rfloor\), of order \(n^{1-\sigma+o(1)}\). The eight role windows may be **any** intervals of \(N\) consecutive integers in positive \(u=O(M/p)\), none meeting \(0\bmod p\); choose them well separated so \(A+pu\) lies in disjoint \(O(M)\) physical new bands, also disjoint from \(A\). One can use shorter windows of common length \(N\) subject to \(N\gg\sqrt p\), \((p/N)^2(E_{\rm row}+E_{\rm col})=o(1)\), and \(N=o(n)\), where
+\[
+ E_{\rm row}=L t^{15}n^2P^2/(\lambda T),\qquad E_{\rm col}=L t^8n/(\lambda Q).
+\]
+For the displayed \(N\) these conditions follow on any fixed excess with \(6\sigma+15a+\ell<\delta\) and power slack if \(\lambda\ge n^{-\ell}/L\). For the selected positive sector source \(\ell=0\) on every amplitude. Shrinking \(\sigma,a>0\) is allowed.
+
+For **any one prescribed** \(d\in\mathbb F_p\) there are eight fixed one-root maps, one per actual upper role, defined on subsets of the original raw alphabet. Their output, with the original alphabet, forms one unweighted
+\[
+                       A^\sharp=A\ \cup\ \{\text{these eight role images}\},
+             \qquad |A^\sharp|=n+O(N).
+\]
+On a retained **same original weighted** subpopulation of \(\mu\)-mass \(\gg (N/p)^8\), all eight maps are defined. For each physical upper pair \((a_i,b_i)\) with lower reading \(w_i\) and actual common old gap \(c\), its transformed genuine upper score satisfies
+\[
+ f(a_i^\sharp)+f(b_i^\sharp)
+                   \equiv w_i+c+p d\pmod{p^2}.                  \tag{1}
+\]
+Consequently the same four crossed upper-lower pair equalities now hold **modulo \(p^2\)** on true integer quartets; \(d=0\) also preserves each individual old upper score modulo \(p^2\). The old root stock is retained in \(A^\sharp\), so old exact equalities are not deleted, although their new transported versions are not proved exact. These are fixed maps before a sampled physical record is read, not shifts reselected for every record. The cost is \(n^{-16\sigma+o(1)}\) for the displayed \(N\).
+
+## 1. Live pair ratios give uniform linear lattice boxes
+
+For \(f\) of fixed degree three and good \(p\), the exact integer Taylor congruence is
+\[
+    \bigl(f(x+pu)-f(x)\bigr)/p\equiv f'(x)u\pmod p.
+\]
+For one actual pair \((a,b)\), put \(\alpha=f'(a)\bmod p,\ \beta=f'(b)\bmod p\). Assume both are units. The square grid shifts preserving (1) lie in the affine coset of the rank-two lattice
+\[
+          \Lambda=\{(u,v)\in\mathbb Z^2:\alpha u+\beta v\equiv0\pmod p\},
+          \qquad \det\Lambda=p .
+\]
+If its shortest nonzero sup-norm vector has length at least \(C p/N\) for a sufficiently large absolute \(C\), it has a basis of both Euclidean lengths \(\ll p/\lambda_1\le N/20\), up to increasing \(C\). For example take a shortest primitive vector, complete to a lattice basis and subtract the nearest multiple of that vector from the other basis member; the perpendicular component is \(p/\|v_1\|\) and the parallel one at most \(\|v_1\|/2\). The bound \(\|v_1\|\ll \sqrt p\) follows by the usual two-dimensional pigeonhole in the \(p\) residue classes. A fixed fundamental parallelogram then has diameter \(<N/4\). Interior fundamental cells and exterior boundary cells give, for any two translated \(N\)-point windows and any coset, \(\asymp N^2/p\) actual lattice points in that box, with absolute constants.
+
+If the shortest vector is smaller, then \(\alpha/\beta=-v/u\bmod p\) for a nonzero vector with both integer coordinates of magnitude \(O(p/N)\). Neither coordinate can be zero because the coefficients are units and this short range is \(o(p)\). So at most \(O((p/N)^2)\) possible derivative ratios are excluded. The exact shifts corresponding to a good pair are uniform in position of the two role windows; this is just a native lattice calculation, not equidistribution of \(A\) at a new prime.
+
+## 2. The bad actual physical pairs cost only a power-small fraction
+
+For all noncentral old row residues \(r\), the true binary-score curve \(f(a)+f(b)=r\) is absolutely irreducible modulo \(p\): any line component would force the single old centre as in [the conic receiver](support-native-true-quartet-translation-nonconservation.md#6-the-same-fresh-prime-adaptive-true-raw-conics-jointly-across-four-physical-pairs). A prescribed derivative ratio gives the nonzero degree-two polynomial \(f'(a)-z f'(b)\); a zero derivative in either slot gives another quadratic. Each cuts at most six residue pairs outside the centre by Bézout; only one real original pair can use a given raw residue pair under the actual \(p\)-clean roster. The exceptional centre by itself has only \(Ln^2\) whole row words after the pinned original first-lower raw head. For the first row choose its actual mate (\(\le n\)), then one such bad candidate upper pair (at most \(L[1+(p/N)^2]\)) and the other lower pair in the same native score residue (\(\le n\)); the remaining upper score is exact. For the second row first choose the full first vertex (\(\le n^2\)); the test then bounds the second upper pair and the second lower score is exact from the true \(c\). Thus either row cost is \(\ll [1+(p/N)^2]E_{\rm row}\) in the same normalized law.
+
+A column does not have a fixed row residue. For one specified ratio \(z\ne0\) choose one raw root (\(\le n\)), then \(f'\) fixes at most two raw residues for its mate and thus at most two actual roots. If a derivative is zero, its raw position has at most two choices, so this case also costs \(O(n)\). At fixed true full row, \(c\) determines the other binary score of the same column, and that score has at most \(L\) exact lifts; the other column costs at most \(O(Q)\). Divide by the original retained column weight \(D_r\gg\lambda Q^2/(Lt^8)\). This gives \(\ll [1+(p/N)^2]E_{\rm col}\). Taking the union over four upper pairs deletes only a power-small part under the stated parameters. No new measure conditioned on a modulus-dependent random event is used to justify these true counts.
+
+## 3. Fixing all the maps simultaneously and keeping the enlarged alphabet sparse
+
+For each of the four actual upper pairs choose independently one uniform fixed constant \(\gamma_i\in\mathbb F_p\) for its first raw role, and prescribe \(d-\gamma_i\) for its second role. For each raw root \(x\) of a chosen role and its prescribed coefficient \(\gamma\), map \(x\mapsto x+pu\) if \(f'(x)\) is nonzero and there is \(u\) in the fixed role window with \(f'(x)u=\gamma\bmod p\). There is at most one: \(N<p\). Otherwise leave the map undefined. This rule is fixed by the role, original root, old prime and the four constants; it does not use the mate.
+
+For a **fixed** good true pair, and fixed common \(d\), its probability of having two defined role images is exactly
+\[
+  \frac{1}{p}\#\{(u,v)\hbox{ in its role box}:\alpha u+\beta v=d\bmod p\}
+                      \asymp(N/p)^2,
+\]
+because its feasible shift pairs are in bijection with allowable \(\gamma_i\). Independence of the four constants gives retained probability \(\asymp(N/p)^8\) for each good true record. Averaging its original positive weight supplies a single choice of the four constants with the promised retained mass. For a fixed role and constant, each nonzero \(u\bmod p\) allows at most two actual roots, by the quadratic equation \(f'(x)=\gamma/u\bmod p\) and the original raw-residue injectivity. Thus all eight role maps together add at most \(16N\) actual roots **for every choice** of constants, not just in expectation. Native output residues, critical height and absolute raw privacy follow from the disjoint physical windows and the old input's distinct raw roots. All constant comparisons use only the original source weights.
+
+On the near-full branch \(V=n^{1-o(1)}\), the additional \(O(N)\) roots perturb the complex sum on the original band by \(O(N)=n^{1-\sigma+o(1)}\), so the original high angle and old coefficient gauges at the **old** true scores remain stable by the same numerator estimate as in the earlier translated receiver. This does not recompute representation denominators in general and does not turn a selected sector signature into a signed unfiltered lower. For smaller amplitudes this direct near-full phase argument is not claimed.
+
+The two restrictions are essential in reading (1). First, the exact signed equality is not implied by the stronger congruence: actual cubic sums are of height \(O(M^3)\), while \(p^2\ll M^3\) at critical exponents. Second, the prescription does not give independent ordinary-fresh-\(q\) Haar. For one fixed real pair and one fixed \(d\), even its entire \(N\)-by-\(N\) shift box has only \(\asymp N^2/p=n^{1-3\sigma+o(1)}\) lifts after (1), below any superlinear fresh \(q\). At the next native digit \(p^3\), that whole box has at most \(N^2<p^2\) shifts, so it cannot cover every prescribed defect modulo \(p^2\) after dividing by \(p\). Thus this is an honest fixed-map two-digit result, with a precise barrier to repeating the same box argument and no identified exact equality transfer.
