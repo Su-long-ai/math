@@ -6148,3 +6148,43 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     n,p,Q,ss,N,proper,tag,verifiedReceivers:checked,maxLift,maxFinishes,exactTwoSpecial
   }));
 }
+
+
+{
+  // Critical-height proper fixed-five-head family, with NO oversold prime supply.
+  const sf=(x,c)=>BigInt(x-c)**3n, signs=[1,1,-1,-1,-1,-1,1,1];
+  const result=[];
+  for(const n of [512,1728,4096]){
+    const u0=Math.floor(n**(2/3)/4),u1=2*u0,receipts=[];
+    for(const cfg of [
+      {shift:0,anchor:[49,47,18,20,2],form:'pure-positive'},
+      {shift:21,anchor:[49,47,12,16,-20],form:'translated-positive'},
+    ]){
+      const a=cfg.anchor.map(v=>v+cfg.shift),A=new Set(a),rows=[];
+      assert.ok(a.every(v=>v>=1));
+      for(let t=u0;t<=u1;++t){
+        const h=[6*t*t,6*t**3+1,6*t**3-1].map(v=>v+cfg.shift);
+        h.forEach(v=>A.add(v));rows.push([h[0],a[0],a[1],a[2],a[3],h[1],h[2],a[4]]);
+      }
+      for(let x=1;A.size<n;++x)A.add(x);
+      assert.equal(A.size,n);
+      const height=Math.max(...A);
+      assert.ok(height>=n*n/4&&height<=2*n*n&&rows.length>=n**(2/3)/5);
+      const iq=new Set();
+      for(const v of rows){
+        const ww=v.map((r,i)=>BigInt(signs[i])*sf(r,cfg.shift));
+        assert.equal(ww.reduce((x,y)=>x+y,0n),0n);
+        assert.equal(new Set(v).size,8);
+        assert.ok(v.every(r=>r>=1&&r<=height&&A.has(r)));
+        assert.deepEqual([v[1],v[2],v[3],v[4],v[7]],a);
+        const U=Array(255).fill(0n);
+        for(let j=1;j<255;++j){const b=j&-j;U[j]=U[j^b]+ww[31-Math.clz32(b)];assert.notEqual(U[j],0n);}
+        iq.add(v[0]);
+      }
+      assert.equal(iq.size,rows.length);
+      receipts.push({form:cfg.form,height,actualProperDistinctCompletions:rows.length});
+    }
+    result.push({n,receipts});
+  }
+  console.log('proper-critical-five-anchor-bare-prefix PASS',JSON.stringify(result));
+}
