@@ -65,15 +65,19 @@ function checks(A,kappa,ps) {
     assert(sum(by)<=Y.size*sq(mu));
     assert(max(by)<=Y.size*binary);
     // Finite exact ledger with one deterministic static quotient mask.
-    const accepted=t=>t/p>=-100 && t/p<=100 && mod(t/p,3)===1;
+    const accepted=t=>t/p>=-10000 && t/p<=10000 && mod(t/p,3)===1;
     let omitted=0, rejectedX=0, rejectedY=0, sOld=0,sClean=0,changed=0;
+    const removed=new Map(); let windowLabels=0; 
+    for(const [t,r] of R) removed.set(t,r-(clean.get(t)||0));
     for(const [t,r] of R) if(accepted(t)) {
+      windowLabels++;
       omitted+=r-(clean.get(t)||0);
       rejectedX+=(bx.get(t)||0)*r; rejectedY+=(by.get(t)||0)*r;
       const phase=Math.cos(2*Math.PI*mod(t/p,113)*5/113);
       sOld+=r*r*phase; sClean+=(clean.get(t)||0)**2*phase;
       changed+=r*r-(clean.get(t)||0)**2;
     }
+    assert(omitted<=Math.sqrt(windowLabels*sq(removed))+1e-6);
     assert(Math.abs(sOld-sClean)<=changed+1e-5);
     assert(rejectedX<=Math.sqrt(sq(bx)*sq(R))+1e-6);
     assert(rejectedY<=Math.sqrt(sq(by)*sq(R))+1e-6);
@@ -86,6 +90,7 @@ const stressStats=checks(stress,2,primes);
 assert(stressStats.some(s=>s.Y>0));
 assert(stressStats.some(s=>s.X>0));
 assert(stressStats.some(s=>s.clean>0));
+assert(stressStats.some(s=>s.testWindowDeletion>0));
 // Fixed genuine proper cube equality on four original + and four original - roots.
 // Find a real named once-prime p with full physical injectivity and t != 0.
 const l=[2,6,10,36],r=[1,8,26,31], X=[...l,...r], f=x=>x*x*x;
@@ -105,11 +110,16 @@ for(const p of ps) {
   if(hit) break;
 }
 assert(hit);
-const {p,t}=hit;
+const {p,t,a,b,c,d}=hit;
+const other = r.filter(x=>x!==c&&x!==d).map(f).reduce((s,v)=>s+v,0)
+            - l.filter(x=>x!==a&&x!==b).map(f).reduce((s,v)=>s+v,0);
+assert.equal(other,t);
 const pq=ps.find(v=>v!==p&&mod(t,v)!==0&&profile(X,f,v).X.size===0);
 assert(pq);
 assert.equal(profile(X,f,p).X.size+profile(X,f,pq).X.size,0);
+const quotientNumerator=Array.from({length:pq-1},(_,i)=>i+1).find(v=>mod(v*(t/p),pq)===1);
+assert(quotientNumerator&&Math.cos(2*Math.PI/pq)>.98);
 const cleanStats=checks(X,0,[p,pq]);
 assert(cleanStats[0].clean>0);
 console.log(JSON.stringify({stressStats, proper:hit, auxiliary:pq,
-  phaseIndex:mod(t/p,pq), cleanStats}));
+  phaseIndex:mod(t/p,pq), quotientNumerator, cleanStats}));
