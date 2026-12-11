@@ -346,3 +346,372 @@ console.log(JSON.stringify({
   nonpure:{coefficient:2,row:np.r.raw,column:np.v.raw,c:np.c0,shift:fmt(np.d.t),
     scale:String(dn),sameFixedCubicFailure:fmt(fail),coefficientChangeRescues:true}
 },null,2));
+
+
+// Uniform all-divisor companion clock, with the prior slope chart tested
+// separately. H is ONE fixed large prime, not a prime selected per edge.
+const nativeH=(1n<<89n)-1n;
+let ll=4n;
+for(let i=0;i<87;++i)ll=(ll*ll-2n)%nativeH;
+assert.equal(ll,0n); // Lucas--Lehmer, with 89 prime.
+const divRat=(a,b)=>rat(a.n*b.d,a.d*b.n);
+function isCongruent(a,b,m){
+  assert(gcd(a.d,m)===1n&&gcd(b.d,m)===1n);
+  return mod(a.n*b.d-b.n*a.d,m)===0n;
+}
+const hRaw=v=>sub(sum(v.u),sum(v.l));
+function normalized(v,f){
+  const [A,B,C,E]=f;
+  if(B===0n)return {w:v,poly:f,L:1n,B:0n,cscale:1n};
+  const L=3n*A;
+  const to=x=>plus(times(rat(L),x),rat(B));
+  const w={u:v.u.map(to),l:v.l.map(to)};
+  const f0=[1n,0n,9n*A*C-3n*B*B,2n*B**3n-9n*A*B*C+27n*A*A*E];
+  return {w,poly:f0,L,B,cscale:27n*A*A};
+}
+function orderings(v){
+  return [v,{u:v.u,l:[v.l[1],v.l[0]]},
+    {u:[v.u[1],v.u[0]],l:[v.l[1],v.l[0]]},
+    {u:[v.u[1],v.u[0]],l:v.l}];
+}
+function params(v){
+  const [a,b]=v.u,[x,y]=v.l;
+  const r=int(sub(a,x)),s=int(sub(b,y)),X=int(plus(a,x)),Y=int(plus(b,y));
+  return {r,s,X,Y,Q:r*X*X+s*Y*Y};
+}
+function slopeResult(params,lambda){
+  const {r,s,X,Y}=params;
+  const d=plus(rat(r),times(rat(s),times(lambda,lambda)));
+  assert(d.n!==0n);
+  const U=divRat(neg(plus(rat(r*X),times(rat(s*Y),lambda))),d);
+  return {U,V:times(lambda,U)};
+}
+function atGaps(v,U,V){
+  return {u:[plus(v.u[0],U),plus(v.u[1],V)],l:[plus(v.l[0],U),plus(v.l[1],V)]};
+}
+function primePowers(m){
+  m=abs(m);assert(m>0n);
+  const powers=[];
+  for(let i=2n;i*i<=m;++i){
+    if(m%i!==0n)continue;
+    let pow=1n;while(m%i===0n){m/=i;pow*=i;}
+    powers.push(pow);
+  }
+  if(m>1n)powers.push(m);
+  return powers;
+}
+function sharedClock(v,f,p=null){
+  const c=int(exactGap(v,f));assert(c!==0n&&hRaw(v).n!==0n);
+  const n=normalized(v,f);
+  const cp=int(exactGap(n.w,n.poly));assert.equal(cp,c*n.cscale);
+  assert(abs(cp)<nativeH&&cp!==0n);
+  const os=orderings(n.w);
+  const P0=params(os[0]),P1=params(os[1]);
+  assert.equal(P0.Q-P1.Q,int(hRaw(n.w))*int(sub(n.w.u[0],n.w.u[1]))*int(sub(n.w.l[0],n.w.l[1])));
+  const j=os.findIndex(z=>params(z).Q!==0n&&params(z).Y!==0n);
+  assert(j>=0,'Q1,Q2 cannot both vanish on this proper integer h');
+  const w=os[j], {r,s,X,Y,Q}=params(w), t=rat(cp,nativeH);
+  const D=plus(sub(rat(1),times(rat(2n*r*X),t)),times(rat(r*Q),times(t,t)));
+  assert(D.n!==0n);
+  const U=divRat(times(rat(-s*Y*Y),t),D);
+  const V=divRat(times(rat(Y*r),sub(times(rat(X),t),times(rat(Q),times(t,t)))),D);
+  const f0=atGaps(w,U,V);
+  assert(eq(exactGap(f0,n.poly),rat(cp)));
+  assert(addConservation(r,s,X,Y,U,V).n===0n);
+  const raw=z=>divRat(sub(z,rat(n.B)),rat(n.L));
+  const oldRaw={u:w.u.map(raw),l:w.l.map(raw)};
+  const newRaw={u:f0.u.map(raw),l:f0.l.map(raw)};
+  const rawU=divRat(U,rat(n.L)),rawV=divRat(V,rat(n.L));
+  assert(eq(exactGap(newRaw,f),rat(c)));
+  assert(U.n!==0n&&V.n!==0n&&abs(rawU.n)<rawU.d&&abs(rawV.n)<rawV.d);
+  assert(all(newRaw).every(x=>x.d>1n));
+  assert(all(newRaw).every((a,i)=>abs(sub(a,all(oldRaw)[i]).n)*2n<sub(a,all(oldRaw)[i]).d));
+  const shiftScores=scores(newRaw,f).map((b,i)=>sub(b,scores(oldRaw,f)[i]));
+  assert(shiftScores.every(a=>abs(a.n)*2n<a.d));
+  // Every actual prime-power divisor of old c, including fixed primes
+  // in the nonpure depression factor, preserves all four raw labels.
+  const powers=primePowers(c);
+  for(const q of powers){
+    for(let i=0;i<4;++i)assert(isCongruent(all(newRaw)[i],all(oldRaw)[i],q));
+    assert(isCongruent(rawU,rat(0),q)&&isCongruent(rawV,rat(0),q));
+  }
+  if(p!==null){
+    assert(c%p===0n&&isCongruent(rawU,rat(0),p)&&isCongruent(rawV,rat(0),p));
+    for(let i=0;i<4;++i)assert(isCongruent(value(f,all(newRaw)[i]),value(f,all(oldRaw)[i]),p));
+  }
+  // The old fixed-direction chart is still an involution with its actual
+  // (usually rational) direction, even though the common clock is not.
+  const lambda=divRat(V,U), a=slopeResult(params(w),lambda);
+  assert(eq(a.U,U)&&eq(a.V,V));
+  const undo=slopeResultRational(paramsRational(f0),lambda);
+  assert(eq(undo.U,neg(U))&&eq(undo.V,neg(V)));
+  return {c,oldRaw,newRaw,U:rawU,V:rawV,lambda,powers,shiftScores,depScale:n.L};
+}
+function addConservation(r,s,X,Y,U,V){
+  return plus(times(rat(r),times(U,plus(U,rat(X)))),times(rat(s),times(V,plus(V,rat(Y)))));
+}
+function paramsRational(v){
+  const [a,b]=v.u,[x,y]=v.l;
+  return {r:int(sub(a,x)),s:int(sub(b,y)),X:plus(a,x),Y:plus(b,y)};
+}
+function slopeResultRational(params,lambda){
+  const {r,s,X,Y}=params;
+  const d=plus(rat(r),times(rat(s),times(lambda,lambda)));
+  const U=divRat(neg(plus(times(rat(r),X),times(times(rat(s),Y),lambda))),d);
+  return {U,V:times(lambda,U)};
+}
+
+// The ordinary d=0 p-slope chart is a separate, authentic check.
+function originalNativeSlope(v,f,p,largerPrecision=false){
+  const n=normalized(v,f), candidates=orderings(n.w);
+  const w=candidates.find(z=>{
+    const {Q,Y}=params(z);
+    return Y%p!==0n&&Q!==0n&&(largerPrecision||Q%p!==0n);
+  });
+  assert(w);
+  const d=params(w), e=primeValuation(d.Q,p);
+  const pmod=p**BigInt(e+1);
+  const alpha=mod(-d.r*d.X*invMod(d.s*d.Y,pmod),pmod);
+  const trial=rat(alpha+pmod*100n);
+  const {U,V}=slopeResult(d,trial);
+  assert(isCongruent(U,rat(0),p)&&isCongruent(V,rat(0),p));
+  assert(eq(exactGap(atGaps(w,U,V),n.poly),exactGap(w,n.poly)));
+  return {valQ:e,lambdaResidue:String(alpha),rawU:fmt(divRat(U,rat(n.L))),rawV:fmt(divRat(V,rat(n.L)))};
+}
+function primeValuation(x,p){x=abs(x);assert(x>0n);let n=0;while(x%p===0n){x/=p;++n;}return n;}
+function invMod(x,m){
+  let [a,b,u,v]=[mod(x,m),m,1n,0n];
+  while(b){const t=a/b;[a,b,u,v]=[b,a%b,v,u-t*v];}
+  assert.equal(a,1n);return mod(u,m);
+}
+function moreNativeNonpure(){
+  const f=[2n,3n,5n,7n], numeric=x=>2*x*x*x+3*x*x+5*x+7;
+  const primes=[53,59,71,83,101,113,127,137,149,173,191];
+  for(const count of [2,1])for(const top of [42,56,72,96,120,144])for(const p0 of primes){
+    if(p0<=top)continue;
+    const byScore=new Map();
+    for(let a=1;a<=top;++a){
+      const r=numberMod(numeric(a),p0);
+      if(!byScore.has(r))byScore.set(r,[]);
+      byScore.get(r).push(a);
+    }
+    const A=[...byScore.values()].filter(ns=>ns.length===1).map(ns=>ns[0]).sort((a,b)=>a-b);
+    const p=BigInt(p0), center=qrat(times(rat(2),value(f,rat(-3,6))),p);
+    const prs=new Map(), gs=new Map();
+    for(const z of rawPairs(A,numeric)){
+      const res=numberMod(z.s,p0);
+      if(!prs.has(res))prs.set(res,[]);
+      prs.get(res).push(z);
+    }
+    for(const zs of prs.values())for(const u of zs)for(const l of zs){
+      const c=u.s-l.s;
+      if(c<=0||!dis(u.x,l.x))continue;
+      if(!gs.has(c))gs.set(c,[]);
+      gs.get(c).push({u:u.x,l:l.x,alpha:l.s,raw:[...u.x,...l.x]});
+    }
+    for(const [c,vs] of [...gs].sort((a,b)=>b[1].length-a[1].length)){
+      if(vs.length<2+count)continue;
+      const good=vs.filter(z=>mod(BigInt(z.alpha),p)!==center&&
+        hRaw(asRat(z)).n!==0n&&hRaw(asRat(z)).n%p!==0n);
+      if(good.length<count)continue;
+      for(const a of vs)for(const b of vs){
+        const k=b.alpha-a.alpha;
+        if(!k||k%p0||!dis(a.raw,b.raw))continue;
+        const y=good.filter(z=>dis(z.raw,a.raw)&&dis(z.raw,b.raw));
+        if(count===1&&y.length)return {p:p0,A,c,k,rows:[a,b],cols:[y[0]],f};
+        for(let i=0;i<y.length;++i)for(let j=i+1;j<y.length;++j){
+          if(!dis(y[i].raw,y[j].raw))continue;
+          if(new Set([a,b].flatMap(r=>[y[i],y[j]].map(c0=>c+r.alpha+c0.alpha))).size!==4)continue;
+          return {p:p0,A,c,k,rows:[a,b],cols:[y[i],y[j]],f};
+        }
+      }
+    }
+  }
+  return null;
+}
+const npNative=moreNativeNonpure();assert(npNative);
+function exerciseClock(s,f,integerize){
+  const p=BigInt(s.p),c=BigInt(s.c),k=BigInt(s.k);
+  assert(c!==0n&&k!==0n&&c%p===0n&&k%p===0n);
+  assert.equal(new Set(s.A.map(a=>String(qrat(value(f,rat(a)),p)))).size,s.A.length);
+  const allOld=[...s.rows,...s.cols].flatMap(z=>z.raw);
+  assert.equal(new Set(allOld).size,allOld.length);
+  const rows=s.rows.map(asRat), cols=s.cols.map(z=>sharedClock(asRat(z),f,p));
+  const oldSlope=s.cols.map(z=>originalNativeSlope(asRat(z),f,p));
+  const crs=[], originalScores=[];
+  const news=cols.flatMap(z=>all(z.newRaw));
+  assert.equal(new Set(news.map(fmt)).size,4*s.cols.length);
+  for(const row of rows){
+    assert(eq(exactGap(row,f),rat(c)));
+    for(const col of cols){
+      const a=[...row.u,...col.newRaw.l], b=[...row.l,...col.newRaw.u];
+      const S0=sumF(f,[...row.u,...col.oldRaw.l]), T0=sumF(f,[...row.l,...col.oldRaw.u]);
+      const S=sumF(f,a),T=sumF(f,b);
+      assert(eq(S,T)&&eq(S0,T0)&&isCongruent(S,S0,p));
+      crs.push({a,b,S,S0});originalScores.push(fmt(S0));
+    }
+  }
+  let integer=null;
+  if(integerize){
+    assert(f.every((x,i)=>x===pure[i]));
+    const D0=news.reduce((a,x)=>lcm(a,x.d),1n);
+    const w=invMod(D0,p), D=D0*w, cubeD=D**3n;
+    assert.equal(D%p,1n);
+    const integerRoots=news.map(x=>int(times(x,rat(D))));
+    const base=s.A.map(BigInt), full=base.map(x=>D*x).concat(integerRoots);
+    assert.equal(new Set(full.map(String)).size,base.length+news.length);
+    for(let j=0;j<base.length;++j)assert.equal(mod(full[j],p),mod(base[j],p));
+    const oldColumnRaw=cols.flatMap(z=>all(z.oldRaw));
+    for(let j=0;j<news.length;++j)assert.equal(mod(integerRoots[j],p),mod(int(oldColumnRaw[j]),p));
+    let nAlias=0;
+    for(const e of crs){
+      const x=e.a.map(z=>int(times(z,rat(D)))),y=e.b.map(z=>int(times(z,rat(D))));
+      assert.equal(integerScore(x),integerScore(y));
+      assert.equal(integerScore(x),int(times(e.S,rat(cubeD))));
+      assert.equal(mod(integerScore(x),p),mod(int(e.S0),p));
+      const target=cubeD*int(e.S0);
+      for(const z of integerRoots){
+        // The old measured comb mode is on the multiple-D^3 grid. The
+        // 1-new-root terms have this nonzero residue on all old carriers,
+        // so the full D^3 preimage root-of-unity sum vanishes exactly.
+        const alias=mod(z**3n-target,cubeD);
+        assert(alias!==0n&&mod(alias*cubeD,cubeD)===0n);
+        const order=cubeD/gcd(cubeD,alias);
+        assert(order>1n);++nAlias;
+      }
+    }
+    // θ/D^3 is evaluated without rounded large integers: f(Dz)θ/D^3
+    // is literally f(z)θ for pure cubes.
+    const th=1/(1000*Math.max(...s.A.map(x=>x**3)));
+    const phaseVal=x=>cis(Number(x.n)/Number(x.d)*th);
+    const oldSum=s.A.map(x=>phaseVal(rat(BigInt(x)**3n))).reduce(cadd,[0,0]);
+    const newSum=cadd(oldSum,news.map(z=>phaseVal(value(f,z))).reduce(cadd,[0,0]));
+    const delta=cabs(cadd(newSum,oldSum.map(x=>-x)));
+    assert(cabs(oldSum)>.99*s.A.length&&delta<=news.length+1e-10);
+    integer={DmodP:String(D%p),Dbits:D.toString(2).length,aliasChecks:nAlias,
+      trueHighAngleOriginalAbs:cabs(oldSum),sameScaledAnglePerturbation:delta,
+      enlargedAlphabet:full.length};
+  }
+  return {oldPrime:s.p,alphabet:s.A.length,oldRows:s.rows.map(z=>z.raw),
+    oldColumns:s.cols.map(z=>z.raw),originalPrivateRoots:allOld.length,
+    c:String(c),k:String(k),conservedEdges:crs.length,originalScores,
+    newScores:crs.map(e=>fmt(e.S)),oldSlope,
+    divisorPowersChecked:[...new Set(cols.flatMap(z=>z.powers.map(String)))],
+    integer};
+}
+const pureClock=exerciseClock(star,pure,true);
+const npClock=exerciseClock(npNative,npNative.f,false);
+// Old p|h (but h != 0 integer), and actually p^2 | c. The naive
+// one-digit slope chart may fail; the common clock and lifted chart do not.
+const lifted={u:[rat(288),rat(40)],l:[rat(43),rat(39)]};
+const pLift=41n, cLift=int(exactGap(lifted,pure));
+assert(int(hRaw(lifted))!==0n&&int(hRaw(lifted))%pLift===0n&&cLift%pLift**2n===0n);
+assert.equal(new Set(all(lifted).map(x=>String(mod(int(x),pLift)))).size,4);
+const liftedClock=sharedClock(lifted,pure,pLift);
+const liftedSlope=originalNativeSlope(lifted,pure,pLift,true);
+assert(liftedSlope.valQ>0);
+const dLift=params(lifted);
+const lam0=mod(-dLift.r*dLift.X*invMod(dLift.s*dLift.Y,pLift),pLift);
+let naiveFail=false;
+for(let j=0n;j<pLift;++j){
+  const L0=lam0+j*pLift;
+  if(dLift.r+dLift.s*L0*L0===0n)continue;
+  const {U}=slopeResult(dLift,rat(L0));
+  if(U.d%pLift===0n||U.n%pLift!==0n){naiveFail=true;break;}
+}
+assert(naiveFail);
+console.log(JSON.stringify({
+  scope:'finite physical checks only, not an asymptotic upper or supply',
+  commonPrimeClock:String(nativeH),constantT:1,
+  pureClock,nonpureClock:npClock,
+  olderPrimeBadH:{rows:all(lifted).map(fmt),gap:String(cLift),rawH:fmt(hRaw(lifted)),
+    prime:String(pLift),checkedPrimePowers:liftedClock.powers.map(String),
+    naiveSingleDigitFailsOnSomeLifts:naiveFail,liftedSlope}
+},null,2));
+
+// The arbitrary common rational reservoir bound: compare direct sums
+// against independent signed-divisor reconstruction on finite actual
+// targets. Small denominators here are a fixture convenience only.
+const commonBMap=new Map();
+const addB=x=>commonBMap.set(fmt(x),x);
+for(const z of star.cols)for(const x of all(z.w))addB(x);
+const seed=asRat(star.cols[0]),seedP=params(seed);
+const seedShift=slopeResult(seedP,rat(3));
+const seedComp=atGaps(seed,seedShift.U,seedShift.V);
+assert(eq(exactGap(seed,pure),exactGap(seedComp,pure)));
+for(const x of all(seedComp))addB(x);
+for(const x of [rat(17,7),rat(38,13),rat(-24,11)])addB(x);
+const commonB=[...commonBMap.values()], byFrac=new Map();
+const frac=x=>fmt(rat(mod(x.n,x.d),x.d));
+for(const x of commonB){
+  const w=frac(x);if(!byFrac.has(w))byFrac.set(w,[]);
+  byFrac.get(w).push(x);
+}
+const As=new Set(star.A.map(String));
+function arc(a0,x0,r){
+  if(r===0n)return null;
+  const b0=a0+r,y0=plus(x0,rat(r));
+  if(!As.has(String(a0))||!As.has(String(b0))||!commonBMap.has(fmt(x0))||!commonBMap.has(fmt(y0)))return null;
+  const A=[String(a0),String(b0)], B=[fmt(x0),fmt(y0)];
+  const delta=sub(sub(value(pure,y0),value(pure,x0)),rat(b0**3n-a0**3n));
+  return delta.n===0n?null:{A,B,delta,frac:frac(x0)};
+}
+const directArcs=[];
+for(const xs of byFrac.values())for(const x of xs)for(const y of xs){
+  const r=int(sub(y,x));if(r===0n)continue;
+  for(const a of star.A){const e=arc(BigInt(a),x,r);if(e)directArcs.push(e);}
+}
+function keyPair(a,b){return a.A.join(',')+'|'+a.B.join(',')+'|'+b.A.join(',')+'|'+b.B.join(',');}
+const direct=new Set(), factored=new Set(), byDelta=new Map();
+for(const a of directArcs){
+  const q=fmt(a.delta);if(!byDelta.has(q))byDelta.set(q,[]);
+  byDelta.get(q).push(a);
+}
+let acrossClasses=0;
+for(const a of directArcs)for(const b of byDelta.get(fmt(neg(a.delta)))||[]){
+  if(!dis(a.A,b.A)||!dis(a.B,b.B))continue;
+  direct.add(keyPair(a,b));if(a.frac!==b.frac)++acrossClasses;
+}
+assert(acrossClasses>0);
+const cachedSigned=new Map();
+function signedDivisors(n){
+  n=abs(n);assert(n>0n);const k=String(n);
+  if(!cachedSigned.has(k)){
+    const x=[];
+    for(let t=1n;t*t<=n;++t)if(n%t===0n){
+      x.push(t,-t);if(t*t!==n)x.push(n/t,-n/t);
+    }
+    cachedSigned.set(k,x);
+  }
+  return cachedSigned.get(k);
+}
+for(const a of directArcs)for(const [targetFrac,values] of byFrac){
+  const v=values[0].d,N=times(neg(a.delta),rat(v*v));
+  if(N.d!==1n||N.n===0n)continue;
+  for(const r2 of signedDivisors(N.n)){
+    for(const diff of signedDivisors(N.n/r2)){
+      const third=N.n/(r2*diff);
+      // 3v(y+y'+r2) = 6v*y + 3diff + 3v*r2.
+      const yrNum=third-3n*diff-3n*v*r2, den=6n*v;
+      if(yrNum%den!==0n)continue;
+      const y=yrNum/den, yPrime=rat(v*y+diff,v);
+      if(frac(yPrime)!==targetFrac)continue;
+      const b=arc(y,yPrime,r2);
+      if(!b||!eq(b.delta,neg(a.delta))||!dis(a.A,b.A)||!dis(a.B,b.B))continue;
+      factored.add(keyPair(a,b));
+    }
+  }
+}
+assert.deepEqual([...factored].sort(),[...direct].sort());
+const counts=[...byFrac.values()].map(z=>z.length);
+let minBudget=0;
+for(const a of counts)for(const b of counts)minBudget+=Math.min(a*a,b*b);
+assert(minBudget<=commonB.length**2);
+console.log(JSON.stringify({
+  finiteArbitraryCommonRationalReservoir:{
+    rawOldSize:star.A.length,rationalBSize:commonB.length,actualFractionalClasses:counts,
+    orderedConservedVertexPairs:direct.size,crossClassActualPairs:acrossClasses,
+    independentlyReconstructedBySignedFactors:factored.size,minBudget,
+    scope:'finite exact enumeration, not a general bound from the sample'
+  }
+},null,2));
