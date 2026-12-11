@@ -1,0 +1,16 @@
+name: Fixed-score discriminant modes and Weil chart
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-original-discriminant-zero-mode-weil.mjs'
+      - '.github/workflows/support-original-discriminant-zero-mode-weil.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-original-discriminant-zero-mode-weil.mjs
