@@ -77,6 +77,31 @@ This necessary classification does not assume anything about rational points on 
 
 For actual integer labels \(|u|\ll M^3\), a fixed shifted sextic \(\alpha+\beta r^6\), \(r\in\mathbb Q\), has at most \(L(1+M^{1/2})\) such labels when the shifts have polynomial height. To see this uniformly, let \(D\) be the denominator of \(\alpha\); rescale \(r=\rho z\) using fixed valuations so that \(z\in\mathbb Z\) and \(\beta \rho^6=b/D\), \((b,D)=1\). At \(p\nmid D\), use \(v_p(\rho)=\lceil-v_p(\beta)/6\rceil\), a lower bound for \(v_p(r)\). At \(p\mid D\), integrality forces \(v_p(\beta)+6v_p(r)=-v_p(D)\), so use the forced valuation (or there are no labels). The isolated \(r=0\) is harmless. Then \(z^6\) belongs to one fixed unit congruence mod \(D\), with at most \(O(6^{\omega(D)})=L\) residue classes, including the unit-group bounds at 2 and 3. On each class and each sign, the admissible \(|z|\) interval has length \(O((DM^3/|b|)^{1/6})\), so the number of \(z\)'s separated by \(D\) is \(O(1+M^{1/2})\). Passing a polynomial-height quadratic with a double rational pole to this normal form stays polynomial height.
 
+
+
+### A common actual integer basepoint removes even the \(M^{1/2}\) loss
+
+Suppose the same rational \(t_0\) has \(\Phi(t_0)=0\) and each function pair in (1) passes at \(t_0\) through its actual distinct finite integer roots at its old nonzero score \(u\). In the same polynomial-height normalization, there are then only \(L=M^{o(1)}\) allowable labels in the ramified quadratic case, regardless of the degrees of the individual raw rational functions. Here \(B=-A t_0^2\). The label \(B+u=0\) costs at most one and may be set aside.
+
+The previous map \(C_u\to E_0\) is now a group homomorphism without a torsion translation. Over \(\overline{\mathbb Q}\) it is equivariant for \(w\mapsto\zeta_3 w\) on \(C_u\) and for scaling the two affine Fermat coordinates by \(\zeta_3^{-1}\) on \(E_0\). The unique origin at infinity of \(C_u\) is fixed; its image is a **rational** fixed point on the Fermat curve. All the fixed points lie at infinity and only \([1:-1:0]\) is rational, so the image is the origin. After the scaling isomorphism of §3 the map is thus a nonzero endomorphism \(\eta\) of the fixed \(E_0\) with no translation. At \(t_0=0\), the source point \(P\) on \(E_0\) after scaling has \(Y=0\). Its image is a point of order dividing two, making the physical pair either infinite or equal (in finite coordinates \(x-y=wY'/(3X')\)); neither gives the required proper old pair. Thus assume \(t_0\ne0\).
+
+Fix a prime \(p>3\) and use the normalized valuation on the necessary finite extensions of \(\mathbb Q_p\). Write \(a=v_p(A)\), \(\tau=v_p(t_0)\), and \(\ell=v_p(d)\), with
+\(d^6=A^3(B+u)/432\)
+as in §3. Here \(\ell\) is an integer since \(d\in\mathbb Q(\sqrt{-3})\). At the old point, \(w^3=u\), and in the fixed \(E_0\) its coordinates before applying the endomorphism are
+\[
+                (X,Y)=(A w/d^2,\ A^2t_0/d^3).
+\]
+If \(3\ell>2a+\tau\), then \(v_p(Y)<0\), so this point is in the good-reduction formal group at infinity with local parameter \(z=-X/Y\) of valuation \(\ell-(2a+\tau)/3\). Every endomorphism of \(E_0\) is defined over \(\mathbb Q(\sqrt{-3})\) and is a sum of integer multiplications and its integral order-three automorphism. It hence acts on the \(p>3\) good-reduction formal group by an integral power series with zero constant term. For the image \(P'\) the parameter valuation is at least \(\ell-(2a+\tau)/3\); if \(P'\) were the origin there would be no finite old pair. Meanwhile
+\[
+             u=A t_0^2+432d^6/A^3,\qquad
+             v_p(w)=(a+2\tau)/3
+\]
+in this case, since the two displayed summands have different valuations and the first is smaller. The actual physical pair difference is \(wY'/(3X')\); its valuation is at most
+\((a+2\tau)/3-[\ell-(2a+\tau)/3]=a+\tau-\ell\).
+Integrality of the physical roots forces \(\ell\le a+\tau\). In the complementary non-formal case there was already \(\ell\le(2a+\tau)/3\).
+
+For the lower bound, if \(a+2\tau\ge0\), integrality of \(u\) forces \(6\ell-3a\ge0\); if \(a+2\tau<0\), the two terms must have the same negative valuation, fixing \(\ell\). Consequently at primes outside the support of \(A,t_0\) and \(6\) one has \(\ell=0\); at a supported good prime only \(O(1+|a|+|\tau|)\) exponents are possible. Their product is subpower in \(M\) by the ordinary divisor bound on the numerators and denominators of the fixed normalized \(A,t_0\). The valuations of \(d^6\) at 2 and 3 have only \(O(\log M)\) possibilities each by its polynomial height from \(u,A,B\). The rational number \(d^6\) is fixed by its sign and all these valuations; it determines \(u\). This proves the stronger \(L\) bound. The argument relies on passing through actual integral pairs at a common \(t_0\), not merely on existence of rational functions on the twisted generic binary fibres.
+
 ## 4. Precise remaining boundary
 
 The obstruction concerns **a single common rational parameterization of degree at most two for the exact changed binary score**. It does not bound old original binary levels by itself, exclude isolated \(\delta\ne0\), exclude higher-degree shared maps \(\Phi\), or produce a contradiction with unrestricted original eighth-moment excess. It explains why the freedom to prescribe several actual native next digits and the existence of individual exact rational recuts cannot be turned into a common exact score-translation formula of such low complexity for a deep true pure star. For \(N\) distinct pure levels their simultaneous distinct cuberoot base change of \(\mathbb P^1\) has degree \(3^N\), inertia three at the \(N\) finite branch points and at infinity, and by Riemann–Hurwitz genus \(1+3^{N-1}(N-2)\). That is another geometric restriction, **not** an exclusion of arbitrary nonlinear shared base change.
