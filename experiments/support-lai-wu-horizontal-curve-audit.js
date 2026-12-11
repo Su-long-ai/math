@@ -122,11 +122,14 @@ function zeroEvaluatedQuadratic(){
   return {left:left.map(Number),right:right.map(Number),rawMomentDifferences:D.slice(1).map(Number)};
 }
 function horizontalTT(A,f){
-  const by=new Map();
+  const by=new Map(), momentsBy=new Map();
   for(const a of A)for(const b of A)for(const c of A)for(const d of A){
     const s=f(a)+f(b)+f(c)+f(d), u=a+b+c+d;
     if(!by.has(s))by.set(s,new Map());
     const r=by.get(s);r.set(u,1+(r.get(u)||0));
+    const v=a*a+b*b+c*c+d*d, m=u+':'+v;
+    if(!momentsBy.has(s))momentsBy.set(s,new Map());
+    const q=momentsBy.get(s);q.set(m,1+(q.get(m)||0));
   }
   const eff=new Map();let T=0,diag=0;
   for(const r of by.values()){
@@ -143,6 +146,36 @@ function horizontalTT(A,f){
   const second=[...eff.values()].reduce((a,b)=>a+b*b,0);
   assert(second<=diag*T);
   const p=16*Math.max(...A.map(Math.abs))+11;
+  const byH=new Map(), trueProfiles=new Map();
+  for(const [s,q] of momentsBy){
+    const t=new Map();trueProfiles.set(s,t);
+    const qr=[...q].map(([k,z])=>[k.split(':').map(Number),z]);
+    for(const [[u,v],z] of qr)for(const [[u0,v0],z0] of qr){
+      const h=u-u0,i=v-v0,w=z*z0;
+      t.set(h,(t.get(h)||0)+w);
+      if(!byH.has(h))byH.set(h,new Map());
+      const sec=byH.get(h);sec.set(i,(sec.get(i)||0)+w);
+    }
+  }
+  for(const [h,x] of eff)assert.equal([...byH.get(h).values()].reduce((a,b)=>a+b,0),x);
+  let r2=0,r3=0,dyadicRelation=0;
+  for(const [h,S] of byH){
+    const a=h<0?-1:1,b=mod(h,7)-3; // a true h-adaptive injective D2 relation.
+    for(const [v,m] of S){r2+=m*m;r3+=m*m*m;dyadicRelation+=m*(S.get(a*v+b)||0);}
+  }
+  assert(dyadicRelation<=r2&&r2<=Math.sqrt(T*r3)*(1+1e-12));
+  let rowNorm=0;
+  for(const t of trueProfiles.values())for(const x of t.values())rowNorm+=x*x;
+  const gaps=[];
+  for(const d of [0,f(A[1])-f(A[0]),f(A[2])-f(A[0])]){
+    let w=0;
+    for(const [s,t] of trueProfiles){
+      const t0=trueProfiles.get(s+d);
+      if(!t0)continue;
+      for(const [h,c] of t)w+=c*(t0.get(h)||0);
+    }
+    assert(w<=rowNorm);gaps.push([d,w]);
+  }
   let parsed=0;
   for(let i=0;i<p;++i){
     const v=[...eff].reduce((a,[h,n])=>a+n*Math.cos(2*Math.PI*mod(i*h,p)/p),0);
@@ -150,7 +183,8 @@ function horizontalTT(A,f){
   }
   assert(Math.abs(second-parsed)<1e-7*second);
   return {realScoreLayers:by.size,actualT:T,sameHorizontal:diag,distinctH:eff.size,hSecondMoment:second,
-    effectiveH:T*T/second};
+    effectiveH:T*T/second,actualSecondDefectCollision:r2,actualSecondDefectThird:r3,
+    hAdaptiveSecondDefectPairs:dyadicRelation,sameScorePart:rowNorm,trueScoreDisplacements:gaps};
 }
 const horizontal=[horizontalTT([1,2,4,6,7,9,15],x=>x**3),
  horizontalTT([-6,-3,-2,0,1,4,7,11],x=>2*x**3-3*x*x+x+7),
