@@ -6,9 +6,9 @@
 
 Take \(f(x)=x^3\), fixed \(0<\beta<1\), and \(P=N^{1+\beta}\). For arbitrary fixed small \(\zeta>0\) there is a set
 \[
- A=S\cup U\cup\{1,2\},\qquad S\subset[N,2N],\quad U\subset[N^2,2N^2],\qquad |S|,|U|\asymp_\zeta N.
+ A=S\cup U\cup\{1,2,3\},\qquad S\subset[N,2N],\quad U\subset[N^2,2N^2],\qquad |S|,|U|\asymp_\zeta N.
 \]
-Thus \(n\asymp N\), \(M\asymp n^2\), and the actual score difference gcd is one: \(2^3-1^3=7\), and the construction below may include \(3\) as well, giving \(3^3-1^3=26\) coprime to \(7\). In what follows we include \(\{1,2,3\}\), of no asymptotic cost. For every real \(\lambda\ne0\) the actual raw footprint satisfies
+Thus \(n\asymp N\), \(M\asymp n^2\), and the actual score difference gcd is one: \(2^3-1^3=7\), and \(3^3-1^3=26\) are coprime. For every real \(\lambda\ne0\) the actual raw footprint satisfies
 \[
  |A-\lambda A|\gg_\zeta n^2/\log n.
 \]
@@ -83,3 +83,35 @@ In particular choose any fixed \(0<\gamma<3\beta\) and actual integer windings \
 ## 5. Scope
 
 This differs from the [lower-power detuned planted obstruction](https://github.com/Su-long-ai/math/blob/8ee44e576a86fc3d0038037826e8d49dcda8ac24/notes/support-detuned-two-high-angle-fixed-power-obstruction.md) and from the [two dilated-core reciprocal construction](https://github.com/Su-long-ai/math/blob/6473e210/checkpoints/original-four-root-prime-quotient-dense-endpoint.md). Here the exponent is exactly five, no octets are planted, both raw slabs have macroscopic population, every ordinary real linear slope has almost-quadratic footprint, adaptive primitive numerators work throughout a broad dyad, and the full centered and whole proper lower hold at the very same detuned angle. It does not claim that the full proper signal is larger than the complete self \(R_A(0)^2\), nor that a prescribed fixed numerator, a chosen nontrivial mixed kernel, or a genuinely excess input has this behavior. In particular the low slab is a detectable dense raw interval once that structural gate is allowed. A proof based purely on these high outputs must quantitatively use excess or some additional structural distinction.
+
+
+## 6. Many physically separated detuned shifts at the same native prime
+
+A stronger optional variant replaces only the lower raw slab \(S\) by \(CS\), where \(C=\lfloor N^\kappa\rfloor\) and
+\[
+ 0<\kappa<\beta,\qquad 3\kappa+\beta<1.85 .
+\]
+In particular \(\kappa<1\), and the same upper raw population is macroscopically separate at height \(N^2\). All total moment, raw footprint and mixed Hölder bounds remain unchanged: scaling the lower scores by \(C^3\) leaves their true moments unchanged. The good inert prime selection remains valid because every p is coprime to \(C\), and the upper/mixed true lags are still of polynomial height. All bounds in §3 hold on the scaled low slab using the same proof on the actual unscaled parameter \(S\), then restoring every recorded integer lag by multiplication by \(C^3\).
+
+Instead of only the neighborhood of \(d_0\), at each of the **same** good primes choose all
+\[
+ d_{p,j}=\ell_{p,j}/p^3,\qquad
+ \big|d_{p,j}-(j+d_0)/C^3\big|\le p^{-3},\qquad
+ p\nmid \ell_{p,j},\qquad 0\le j<C^3 .
+\]
+The primitive rounding exists as before. Their physical circular spacing is \(\gg C^{-3}\). Their actual \(a_{p,j}=\ell_{p,j}\bmod p^2\) are also distinct: equality would make \(p(d_{p,j}-d_{p,k})\) integral, whereas a nonzero \(j-k\) gives distance at least \(C^{-3}\) in \(p(j-k)/C^3\) and rounding loses only \(O(p^{-2})=o(C^{-3})\).
+
+Construct one physical angular band \(E\) by pulling back all four symmetric small arcs of §4 through the actual multiplication map \(\theta\mapsto C^3\theta\). Each arc has its \(C^3\) true physical lifts, each of width \(\asymp(CN)^{-3}\). Freeze the physical major region at the same true upper height. Averaging the common unscaled center shows that the region and its reflection remove at most a tenth of **each full periodic bunch** for an allowed center. For any \(j\), prior to removing majors the translated periodic bunch from the first center overlaps the second on \(\gg N^{-3}\) measure, since \(C^3p^{-3}=o(N^{-3})\); after removing majors pay the two small full-bunch losses, independently of \(j\). Thus \(H_E(d_{p,j})\gg T_8(A)\) uniformly across the actual bank and all actual \(j\). The original five \(E\)-weights are near 1 on balanced low-slab score words, since the actual pullback centers and all physical alias periods give the same phase at these words. Likewise every true low-slab lag remains near its original positive phase at every \(d_{p,j}\); all the native and nonnative complete/whole-proper comparisons in §4 are unchanged. This uses all actual upper/mixed terms as a bounded absolute error, not periodicity of the enlarged alphabet.
+
+For the **same rich-lattice detuning on every shift** let \(B\subset A\), \(|B|\ge n^{.99}\) and \(h\le n^{.01}\). If the lower slab supplies \(\gg N^{.99}\) roots then \(g_B\le C^3N^{.04}\) and \(\operatorname{span} f(B)\gg C^3 N^{2.99}\); these follow by restoring \(C^3\) to the true lower-subset difference gcd and span. If the upper supplies this many then \(g_B\le N^{.04}\) and \(\operatorname{span} f(B)\gg N^{4.99}\), by §2 and the true upper cubic derivative. Both cases give \(W_B\gg N^{2.95}\) and
+\[
+ 0<hg_Bp\big(d_{p,j}-j/C^3\big)
+       \ll N^{-1.85+\beta}=o(C^{-3}).
+\]
+The positive perturbation holds since \(\kappa<\beta\) makes the rounding negligible even relative to \(N^{-3}/C^3\). If \(h g_B p j/C^3\) is nonintegral, its distance is at least \(C^{-3}\), which dominates \(n^{.01} P/W_B\ll N^{-1.94+\beta}\); the perturbation cannot cancel it. If it is integral, the distance is precisely the displayed positive perturbation. Its ratio to \(P/W_B\) is \(\gg (d_0/C^3)\operatorname{span}f(B)\gg N^{.09}\), in either slab case since \(\kappa<1\) and the condition \(3\kappa+\beta<1.85\) in particular gives \(3\kappa<2\). This proves all the same adaptive rich-subset exclusions.
+
+Thus there are genuinely polynomially many **metrically separated**, simultaneously detuned actual frequencies per one original native prime. This does not assert detuning of their differences: \(d_{p,j}-d_{p,k}\) lies close to the rational period \((j-k)/C^3\), detected on the hidden true lower lattice. More generally all bounded-\(\ell^1\) windings with net sum one are near one of the displayed cosets, with primitive uniqueness only where the underlying denominators justify it; two shifts at the same prime are not independent CRT axes. The variant is still a true fifth-scale endpoint with an identifiable structural low core. It specifically distinguishes the new goal “many pairwise differences themselves evade the same hidden lattice” from either detuning of each individual frequency or mere physical separation.
+
+## 7. Finite physical regression (unscaled)
+
+[GitHub Actions 48792605469, job 150009356759](https://github.com/Su-long-ai/math/actions/runs/48792605469/job/150009356759) passed at the exact script commit [6e2d99ec](https://github.com/Su-long-ai/math/commit/6e2d99ec9e57b22b1a0d64aece8acf1f391fc4ec). It independently enumerated the complete ordered moment, complete exact self and proper eight-distinct original ledgers across 34 actual positive roots (26 lower, 5 upper, 3 fixed roots for score primitiveness), maximal raw root 1549. At 18 of 20 actual inert primes the same primitive rounded lift gives complete exact/digit-centered and shallow, whole proper/shallow and proper complementary positives, including the five actual symmetric-band weights on the entire proper shallow ledger. At \(p=239\) the complete self is 5,189,284, and after separately removing it the native value is approximately 18,021; the whole proper shallow and its original five-word weighted values are about 3,754 and 3,652. The actual low slab accounts for 1408 unweighted proper shallow records there. All six exact physical windings on actual prime cubes \(353,359,383\) also pass with the separate complete and proper checks as specified in the fixture. This finite example tests identities and signs with an actual upper mixture, not asymptotic detuning, band dominance or an excess.
