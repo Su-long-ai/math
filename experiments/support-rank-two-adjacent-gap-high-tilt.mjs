@@ -166,3 +166,36 @@ function squareRootCosets(q,target){
   assert(1n+7n===2n+6n&&2n**3n===8n);
   console.log(JSON.stringify({exactPhysicalScoreStripReboxing:outs,nonproperKernelAliasesCollapse:true}));
 }
+
+
+// Physical narrow grids and exact inverse determinant fixtures (not a finite test of Bourgain).
+{
+  const ab=x=>x<0n?-x:x;
+  const cases=[];
+  for(const kappa of [0n,-7n]){
+    const f=x=>x**3n+kappa*x;
+    const s=10n**18n,t=7n,N=s*s,d=s*t,b=(3n*N*N+kappa)*d,c=f(N),J=N**3n/b;
+    const rows=Array.from({length:4},(_,i)=>{
+      const k=BigInt(i),x=N+d*k-t*t*k*k;
+      return {k,x,v:c+b*k-f(x)};
+    });
+    const B0=rows.reduce((a,o)=>a>ab(o.v)?a:ab(o.v),0n);
+    assert(rows.every(o=>o.x>=N&&o.x<=2n*N&&o.v>=0n&&f(o.x)===c+b*o.k-o.v));
+    assert(B0*J**3n<=10n*N**3n&&B0*8n<N*N);
+    assert(J*J>=27n*N); // there is a nontrivial inverse-scale local window
+    assert(rows[3].x-3n*rows[2].x+3n*rows[1].x-rows[0].x===0n);
+    assert(ab(f(rows[3].x+1n)-c-b*3n)>B0);
+    cases.push({kappa:String(kappa),physicalGridStride:String(b),actualFourQuadraticHits:rows.length,
+      normalizedPadTimesJcubed:String((B0*J**3n)/(N**3n)),adjacentFalseLiftRejected:true});
+  }
+  const d=10n**6n,b=d**3n+1n,c=2n*b-1n,q0=1n;
+  const hits=[];
+  for(let j=7n;j<25n;j++){
+    const x=d*j,v=j**3n,u=-v;
+    assert(x**3n===b*u+c*v&&x**3n===b*(u+2n*v)-v);
+    assert(((b-1n)*x**3n)%b===v&&(b-1n)*q0-b===-1n);
+    hits.push(x);
+  }
+  console.log(JSON.stringify({actualInverseGridFixtures:cases,exactPrimitivePredecessor:{
+    q0:String(q0),terminalDenominator:String(b),trueRoots:hits.length,eachDigitResected:true}}));
+}
