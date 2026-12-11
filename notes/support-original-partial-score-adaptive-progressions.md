@@ -4,8 +4,8 @@ This is a receiver on one original cubic eighth-moment equation, not a
 supplier of a short progression or of a prime tag. It upgrades the
 [whole four-score interval theorem](https://github.com/Su-long-ai/math/blob/964349c8/checkpoints/original-heavy-score-layers-in-arbitrary-progressions.md#stronger-whole-quartet-bound-n2-consecutive-score-labels-at-any-step-already-cost-only-ln5)
 to mixed physical slots and to progression choices that may depend on
-earlier actual roots. In the nonpure case the coefficients of the partial
-reading can also vary with those earlier roots.
+earlier actual roots. For either pure or nonpure cubics the coefficients
+of the partial reading can also vary with those earlier roots.
 
 ## 1. The actual octets and their early adaptive windows
 
@@ -372,3 +372,26 @@ real anchors. As a specific use, two signed lags sharing a binary
 a shared divisor \(g\mid (t-t')\), when that difference is nonzero;
 its price with \(g\ge Q\) is
 \(L[n^5+n^4(M^3/Q)^{2/3}]\) by the same early enumeration.
+
+
+## Verified physical regression
+
+[GitHub Actions 48832860872, job 150151650728](https://github.com/Su-long-ai/math/actions/runs/48832860872/job/150151650728)
+ran the [exact checked source](https://github.com/Su-long-ai/math/blob/cf91541b82e28c9451e4bfc3fa64cdd6b8b2e605/experiments/support_original_partial_score_progression.js)
+on both a pure and a nonpure signed alphabet. It checks 159,597
+actual nonpure local hits (7,386 odd caps and 119,148 instances
+where a coefficient consumes the entire depth), and 13,426
+weighted pure local hits, including 2,151 in the square-factor
+loss class. The composite weighted pure dyad picks outer
+\(d_x=15\), not the smallest remaining divisor 10; the removed
+common raw factor is 3 and neither early divisor is a multiple
+of it. The original physical signed divisor menu retains
+541,240 nonpure and 170,922 pure ordered octets (14,760 and
+5,694 wholly private); the variable-coefficient menus retain
+62,956 and 27,710 (1,152 and 586 wholly private). The true
+three-anchor checks include 26,144 and 31,056 centered-final-pair
+octets. All direct counts agree with reassembly using the exact
+remaining original equation; the shared divisor membership is
+independently checked against both actual lag values. These are
+finite checks of the proof's channels, not numerical evidence of
+concentration or of power excess.
