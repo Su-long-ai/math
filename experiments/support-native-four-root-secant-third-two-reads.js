@@ -121,3 +121,42 @@ console.log('actual four-root Vieta two-read incidence',{
   containedC:String(W.C),zeroSubtotalC:String(score(sig(Pz),1n,k0)),
   planarOrderedIncidences:planes
 });
+
+
+// Native c and native tenable row-score lag k on the SAME real cubic:
+// tune the genuine midpoint and its fixed coefficient once, never p after
+// looking at the new root.  This is a finite extra fixture, not a supplier.
+{
+  const p=127,pp=BigInt(p),D=[1n,2n,3n,-1n];
+  const m=(v)=>((v%p)+p)%p;
+  let hold;
+  pick:for(let a=0;a<p;++a)for(let b=0;b<p;++b)for(let x=0;x<p;++x){
+    const y=m(a+4*b-9*x), k=m(17-3*(a*a+2*b*b-3*x*x+y*y));
+    const lf=w=>m(w**3+k*w);
+    if(m(lf(a)+lf(b)-lf(x)-lf(y))!==0||
+       m(lf(x+3)+lf(y-1)-lf(x)-lf(y))!==0)continue;
+    if(new Set([a,b,x,y,a+1,b+2,x+3,y-1,a-1,b-2,x-3,y+1].map(lf)).size!==12)continue;
+    const A=5000n+mod(BigInt(a)-5000n,pp), B=4000n+mod(BigInt(b)-4000n,pp),
+      X=900n+mod(BigInt(x)-900n,pp), Y=A+4n*B-9n*X,
+      coeff=17n-3n*(A*A+2n*B*B-3n*X*X+Y*Y);
+    const P=[A,B,X,Y], Q=P.map((w,i)=>w+D[i]), h=w=>w**3n+coeff*w;
+    const lag=h(Q[2])+h(Q[3])-h(P[2])-h(P[3]);
+    if(!lag)continue;
+    assert(P.every(w=>w>0n)&&Q.every(w=>w>0n));
+    const sg=P.map((w,i)=>signs[i]*h(w)).concat(Q.map((w,i)=>-signs[i]*h(w)));
+    for(let mask=1;mask<255;++mask){
+      let z=0n;for(let i=0;i<8;++i)if(mask&(1<<i))z+=sg[i];
+      if(!z){break;}
+      if(mask===254)hold={P,coeff,lag};
+    }
+    if(hold)break pick;
+  }
+  assert(hold);
+  const out=rec(hold.P,D,-1n,1n,hold.coeff,pp);
+  assert(out.C!==0n&&hold.lag!==0n&&out.C%pp===0n&&hold.lag%pp===0n);
+  assert.equal(new Set([...out.P,...out.Q,...out.R]).size,12);
+  console.log('actual same-prime fixed c and row lag with noncontained integral Vieta companion',{
+    p,c:String(out.C),lag:String(hold.lag),coeff:String(hold.coeff),old:out.P.map(String),
+    newActual:out.R.map(String),proper:true
+  });
+}
