@@ -255,10 +255,11 @@ function chordAudit(){
   const lag=[...r].filter(([d])=>d!==0&&d%p===0);
   const K=new Float64Array(N0),J=new Float64Array(N0);
   let selected=0;
+  const realCut=[];
   for(let i=0;i<N0;++i)for(let h=0;h<p;++h){
     const value=abs(evaluate(score,(i+h*N0)/N));
     K[i]+=value**2/p;
-    if(value>=.78*n){J[i]+=value**2/p;++selected;}
+    if(value>=.78*n){J[i]+=value**2/p;++selected;realCut.push([i+h*N0,value**2]);}
   }
   const S=J.reduce((a,b)=>a+b*b,0)/N0;
   const mean=J.reduce((a,b)=>a+b,0)/N0;
@@ -286,6 +287,29 @@ function chordAudit(){
     joint+=h*gamma/m;
   }
   assert(joint>=match-1e-8);
-  return {selected,S,chordCentreProduct:n*mean,trueZeroSquare:n*n,joint,matchingFourierMass:match};
+  // Unaveraged exact physical shift: H, Gamma linear, and |F|^2 at one u.
+  const H=new Map();
+  for(const [x,b] of realCut) for(const [y,c] of realCut){
+    const d=mod(y-x,N);
+    H.set(d,(H.get(d)||0)+b*c/N);
+  }
+  const gp=new Map(lag), A=conv(gp,r);
+  let expected=0, actual=0,witness=0;
+  for(const [t,coef] of A){
+    let a=0,b=0;
+    for(const [x,g] of realCut){a+=g*Math.cos(tau*t*x/N);b+=g*Math.sin(tau*t*x/N);}
+    expected+=coef*(a*a+b*b)/(N*N);
+  }
+  for(const [s,h] of H){
+    const gamma=lag.reduce((a,[d,b])=>a+b*Math.cos(tau*d*s/N),0);
+    const F2=abs(evaluate(score,s/N))**2;
+    actual+=h*gamma*F2/N;
+    if(s%N0&&Math.min(s,N-s)>=3&&gamma>0.1&&F2>n+0.1)++witness;
+  }
+  assert(expected>0&&Math.abs(actual-expected)<1e-7*(1+expected));
+  assert(witness>0);
+  return {selected,S,chordCentreProduct:n*mean,trueZeroSquare:n*n,joint,
+    matchingFourierMass:match,linearSamePhysicalWitnesses:witness,
+    linearJointActual:actual,linearJointFourier:expected};
 }
 console.log(JSON.stringify({outcomes,alias,chord:chordAudit()},null,2));

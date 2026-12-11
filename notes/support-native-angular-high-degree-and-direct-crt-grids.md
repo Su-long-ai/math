@@ -137,6 +137,49 @@ This comes from \(T^5/(V^{16}n^{18}\Delta)\), up to the declared subpower and \(
 
 One can instead keep the **eight-root** graph on the directly winning first axis, and use the sublinear single-chord graph for the second-axis genuine paths only. Its size is \(\gg L^{-1}T^4/(V^8 n^{20}\Delta)\,n^{-6s}\), giving exponent \(7+4\delta-9a-6s\). This works throughout a portion of the low band at any fixed \(\delta>0\) and, combined with using the eight-root graph on both axes, covers every dominant amplitude for \(\delta>7/23\), the threshold from \((7+4\delta)/9>1-2\delta/7\). In both branches the first axis then uses the chosen original full centered or proper eight-root ledger. The second-axis paths in the mixed branch use physical chord matching, with no substitution of interpretations. None of these statements asserts a full-amplitude upper or that corner configurations have measure comparable with \(T\).
 
+## 6. A linear chord ledger and genuinely large unshifted \(F\) at the same physical step
+
+There is a separate sublinear-prime receiver, weaker in degree than (8), but stronger in **what is known about the direct physical shift**. The ledger is now linear in the true nonzero chord multiplicities:
+\[
+ K_p(\theta)=p^{-1}\sum_{i\bmod p}|F(\theta+i/p)|^2,\qquad
+ \Gamma_p^{\rm lin}(\theta)=K_p(\theta)-B
+             =\sum_{d\ne0:p\mid d}r_2(d)e(d\theta),\quad
+ B=r_2(0).
+\]
+Fix \(0<s<\delta\) and \(p\asymp P_0=n^{\rho_0}\) with \(0<\rho_0<\min(2a-1,\delta-s)\) with slack. For the same measurable \(E'\subset E\), \(T'\ge Tn^{-s}\), put \(g=1_{E'}|F|^2\) and \(H(u)=\int g(\theta)g(\theta+u)d\theta\). For \(Q=p^{j+1}\) of sufficiently deep **fixed polynomial** height, there are genuine physical shifts \(u\) of denominator \(Q\), outside the principal numerator and the small menus described below, with
+\[
+ |F(u)|^2\gg L^{-1}Tn^{-s}/(P_0 n^4),\qquad
+ \Gamma_p^{\rm lin}(u)\gg L^{-1}Tn^{-s}/(P_0 n^4),\qquad H(u)>0.          \tag{9}
+\]
+Thus the **unshifted original** \(F\) at this very \(u\) exceeds its square-root scale by a fixed power, simultaneously with a genuine linear chord signal and two actual high angles in \(E'\). It is not a statement about the proper eight-root phase or just a difference of two previously winning neighbours.
+
+To prove it, let \(A_t\) be the nonnegative integer Fourier coefficients of \(\Gamma_p^{\rm lin}|F|^2\), i.e. the convolution of the **nonzero** \(p\)-divisible true chord vector with the entire true chord vector. Its mass is at most \(L n^4/P_0\) on a typical bank. On \(E'\), \(K_p\ge|F|^2/p\ge V^2/p\gg B\), since the average contains its own lift. Hence
+\(\int g\, \Gamma_p^{\rm lin}|F|^2\gg\mu' V^6/P_0\), with \(\mu'=|E'|\). Cauchy on the ordinary integer Fourier expansion and then nonnegative folding onto the group of order \(Q\) give
+\[
+ \frac1Q\sum_{u\in Q^{-1}\mathbb Z/\mathbb Z}
+       H(u)\Gamma_p^{\rm lin}(u)|F(u)|^2
+ \ \ge\sum_t A_t|\widehat g(t)|^2
+ \ \gg L^{-1}\frac{(\mu')^2 V^{12}}{P_0 n^4}.                       \tag{10}
+\]
+There is no comparison of signed pointwise Fourier sums in this step.
+
+The **upper bounds needed for the cuts** use the actual dyad, not smoothness of the subset \(E'\). Let \(E_{\rm full}=\{\theta:V\le |F(\theta)|<2V\}\), \(g_{\rm full}=1_{E_{\rm full}}|F|^2\), \(\mu_{\rm full}=|E_{\rm full}|\). The complete dyad has \(O_f(1+M^3)\) interval components (a nonconstant real trigonometric polynomial has at most twice its degree many zeros at a fixed level). Thus \(g_{\rm full}\) has total variation \(O_f(n^2(1+M^3))\). With \(Q\) polynomially large enough,
+\[
+ \operatorname{avg}_{u\in Q^{-1}\mathbb Z/\mathbb Z}H(u)
+   \le \sum_{Q\mid t}|\widehat g_{\rm full}(t)|^2
+   \ll \mu_{\rm full}^2V^4.
+\]
+Here the nonzero aliases are \(O_f(n^4(1+M^3)^2/Q^2)\); the first inequality uses pointwise domination of two nonnegative physical correlation factors. We have \(\mu_{\rm full}/\mu'\ll T/T'\le n^s\) and \(n\mu_{\rm full}\ll L n^{-\delta}\) since \(V^4\gg T/(L n^2)\). The zero-frequency contribution \(B\operatorname{avg}H\) is therefore \(O(L\mu'V^4)\). Nonzero true chord coefficients are bounded by \(L\); with \(Q\) greater than their score-span diameter, they occupy distinct residues, and their folded pairing with \(|\widehat g|^2\) costs at most \(L\int g^2\lesssim L\mu'V^4\). Consequently both
+\[
+    \operatorname{avg}_Q H|F|^2\ll L\mu' V^4,\qquad
+    \operatorname{avg}_Q H(\Gamma_p^{\rm lin})_+\ll L\mu' V^4 .
+\]
+For the latter, use \((\Gamma_p^{\rm lin})_+\le K_p\) pointwise and its positive Fourier submeasure from the full \(|F|^2\).
+
+Remove terms below either threshold (9) at a sufficiently small uniform constant. Their total positive contribution is small against (10) by these upper estimates. A physical menu of size \(o_L(Q T n^{-8-s})\), with power slack, can also be removed since one summand costs at most \(L\mu' V^4 n^4/P_0\). If the menu deletes **entire numerators** \(a\bmod (Q/p)\), use the corresponding bound divided by \(p\), counting all \(p\) physical lifts per numerator. This pays the principal numerator, and at critical height also deletes every unresolved lift \(\|u\|\le4\Delta\) as in §4. Thus this conclusion is not a nominal overheight near-zero point.
+
+Finally divide the remaining product sum by \(L n^4/P_0\) and convert \(H\) into the actual two-angle indicator at amplitude \(V\), as in §1. The graph with the fixed two thresholds (9) has hereditary Haar-average physical degree \(\gg L^{-1}Q T'/n^8\) on every one of these \(E'\). This graph is therefore another valid input for the recursive core and direct/resolved first axis. It has the degree of the original eight-ledger graph up to the explicit losses, but its direct shifts additionally have (9) and its ledger is a **linear single-chord observable**, not an eight-root observable.
+
 ## Verification and remaining obstruction
 
 The [GitHub-only finite regression](../experiments/support-native-angular-high-degree-and-direct-crt-grids.js) builds \(\gamma\) from true cubic quartet multiplicities, then uses original Fourier values on a finite real CRT orbit. It checks cumulative deletion orientation, bounded winning paths inside the surviving orbit, direct horizontal codegrees, mesh normalization, and the original rational Gram inequality. It does not emulate asymptotic excess or assert that the vertical endpoint difference is a direct winner. The exact high-difference labels can have energies above diagonal without having low entropy; an upper distinguishing them from the uncut physical stock is still missing.
