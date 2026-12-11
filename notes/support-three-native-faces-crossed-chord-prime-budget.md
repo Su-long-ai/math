@@ -76,6 +76,17 @@ If only \(p_i\) is early named and \(p_j\) is ranged, the analogous price is
 \]
 For example this pays the gate \(p_i\mid\Delta\) when \(p_i\) is superlinear and the other true primary bank is cheaper than \(n^\delta\) by a fixed power. It does not assert this price is effective for a symmetric medium-prime choice.
 
+### Reciprocal cross-divisibility without a typical-pair cut
+
+For this specific reciprocal alias branch one can retain all actual prime pairs at an explicit further height cost. Let \(C_Q\) count the true binary chords of nonzero exact score divisible by \(Q=p_ip_j\); the exact-score part of \(\|\mu_Q\|_2^2\) is \(O(n)\), so this norm is \(O(n+C_Q)\). Also \(\sum_Q C_Q\ll Ln^2\) by actual divisor multiplicity. For a fixed pair of named primes the number of possible four anchor roots with \(Q\mid\Delta=m_i-m_j\) is at most the modular energy of the actual same-sign score sums, hence at most \(n^2\|\mu_Q\|_2^2\) by Young's inequality. Counting only \(\Delta\ne0\), the summed number of these anchor choices over all \(Q\) is at most \(Ln^4\), again by literal divisor multiplicity of \(\Delta\). Multiply the \(O(n)\) part of the late crossed chord count by this last estimate, and its \(C_Q\) part by the modular-energy bound, then use (2). The whole original three-prime charge is
+\[
+          L n^5+ L n^2\sum_Q C_Q^2
+               \ \ll\ L n^5(1+M/(P_iP_j)).
+\]
+The last step uses \(C_Q\ll L n(1+M/(P_iP_j))\), because the squarefree product of two prime cubic congruence moduli leaves only boundedly many actual raw residue classes for each score residue, and each class lies in the original raw range. At critical height \(M\asymp n^2\), this unmasked reciprocal branch is power-small relative to \(T\) if \(P_iP_j>n^{2-\delta+\varepsilon'}\), compatible with the main pair budget for \(\delta>1/2\) with slack.
+
+For pure cubes at two inert primes, the nonzero-score condition \(Q\mid f(x)-f(y)\) is exactly \(Q\mid x-y\). If the actual raw differences have multiplicity \(L\) (e.g. strict Sidon), then \(C_Q\ll LM/(P_iP_j)\), removing the extra factor \(n\) from the maximum. Thus the same unmasked whole-bank reciprocal branch costs \(Ln^5\) whenever \(P_iP_j\gtrsim M/n\) up to subpowers. This weaker hypothesis concerns a supplied true raw Sidon-like alphabet, not a universal conclusion from high cubic energy.
+
 ## 4. One- or two-slot ordinary native gates on a whole face
 
 There is a separate real unit cleanup which works on all amplitudes, even for the balanced medium-prime choice. Fix one actual face \(t_i\) and one or two specified physical slots **on that face**. Let \(J\) be a fixed nonzero bounded-degree integer polynomial in just their raw roots, of polynomial coefficient height. Among actual records with \(t_j\ne0\) on all axes, the additional gate
@@ -98,3 +109,8 @@ For \(P_i\le n\), (7) is \(Ln^3\sqrt T/P_i\), strictly below \(T\) when \(P_i>n^
 ## 5. Limits of the two-prime triangle reduction
 
 Fixing the four plus roots, three original minus neighbors face three prescribed modular **pair** sums. They can be pictured as triangles in a genuine tripartite graph on residue sets modulo the three named primes: each neighboring minus root supplies one edge carrying its own pair of residues (one per incident face); the remaining minus root is then fixed in score by the original scalar equation. Even if all three two-prime residue encodings of individual roots are injective, the general triangle bound is of order \(n^{3/2}\) per fixed plus quartet, since each color has \(n\) edges. This gives only \(Ln^{11/2}\) for a fixed triple, before comparison to \(T/R\), and cannot be used as an upper beating the required primitive-normalized scale. The exact arithmetic reconstruction (2), the paid forecast classes and the rootwise unit cleanup are therefore distinct from a generic box/triangle inequality. The dispersed nonzero quotient stock with no early forecast remains unpriced.
+
+
+## Independent finite checks
+
+[GitHub Actions 48815143754, job 150088714576](https://github.com/Su-long-ai/math/actions/runs/48815143754/job/150088714576), PASS at 217d3ca48b0b505e20a8c8e66a86b3a6da247cb2. The original proper cube octet has actual face lags \((-47143,-29295,28576)\) and three distinct valuation-one prime names \((47143,5,19)\). All three physical cross-recovery choices satisfy both CRT congruences and the exact score/norm identities. A separate strict proper record shows genuine reciprocal cross-face aliasing at \(7,13\) with a third primitive mark \(5\); another actual record shows a native \(p=7\) with both true crossed binary scores \(-32984,1286271\) nonzero in the integers but zero modulo that prime. These are real-root checks, not endpoint packing or an asymptotic \(n^{5+\delta}\) example.
