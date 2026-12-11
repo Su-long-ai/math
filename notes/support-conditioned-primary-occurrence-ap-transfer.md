@@ -132,3 +132,14 @@ On a subpower fraction of the primary bank integrate the same normalized high sp
  \boxed{\ R\gg n^{3+(5/2)\delta-o(1)}/P\quad\text{on a thick primary bank, arbitrary unrelated late strides.}\ }
 \]
 Both statements improve only the true cubic **transfer after an ordinary AP is delivered**; the unresolved rank-two ordinary-RMS inverse-sieve capacity remains unchanged.
+
+
+## 6. A hereditary extremizer preserving the actual solid band
+
+The ratio-extremal requirement of §5 can be imposed in a way compatible with the actual solid-band branch. Suppose \(E\) is the originally supplied physical measurable band, \(T_E(A)=\int_E|F_A|^8\gg T_A\) and \(|F_A|\ge c n\) there, with fixed constants. Choose a true \(B\subset A\), \(m=|B|\), maximizing \(T_E(B)/m^5\) over subalphabets while holding \(E\) **fixed**. Then
+\[
+ |E|\,m^8\ge T_E(B)\ge (m/n)^5T_E(A)\ge c^8 |E|\,m^5n^3.
+\]
+Hence \(m\gg n\), \(T_E(B)\gg T_A\), and \(T_E(B)\gg T_B\) since \(T_B\le T_A\) by genuine unweighted exact-octet inclusion. By its mean and \(|F_B|\le m\), on a fixed positive fraction \(E_*\subset E\) one has \(|F_B|\gg m\) and \(T_{E_*}(B)\gg T_B\). Thus \(B\) remains at the same fixed-power excess and solid band scale on a subset of the actual physical band, not a new synthetic angle.
+
+For every true \(C\subset B\) of relative size \(e\), Minkowski on this same original \(E\) plus the fixed-band optimality of \(B\) on the complement gives \(\|F_C\|_{L^8(E)}\ge [1-(1-e)^{5/8}]\|F_B\|_{L^8(E)}\). Thus \(T_8(C)\gg e^8 T_B\), exactly the hereditary property used by §5. This argument does **not** assert that a preselected constant-fraction AP capture on \(A\) persists on \(B\). On typical primary primes the honest occurrence weights do satisfy \(\lambda_{p,B}\le L\lambda_{p,A}\), because \(r_{4,B}(pu)\le r_{4,A}(pu)\), \(V_{p,B}\ge m^4/p\), and \(V_{p,A}\le L n^4/p\). Thus controlled RMS about the same actual primitive auxiliary angle transfers with a subpower factor (and near-full probability capture with a sufficiently small miss likewise), but arbitrary fixed-density masks do not. The inverse-sieve capacity boundary is still distinct.
