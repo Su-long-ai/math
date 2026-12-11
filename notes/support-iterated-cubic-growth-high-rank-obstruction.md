@@ -101,3 +101,24 @@ In particular, the model's actual 4-score weights satisfy \(r_4(s)\le O(n^2)\), 
 * The scalar sparse fourth/divisor estimate is not a sixth or higher restriction theorem with an \(n\)-only saving. Complete-interval sixth estimates and smooth-variable bounds cannot be substituted for arbitrary algebraic inputs at the critical height \(M\asymp n^2\). The latest planar high-amplitude estimate [Maldague, Theorem 2](https://arxiv.org/abs/2612.07774) is on a two-coordinate problem, and its \(\sqrt{M}\|b\|_4\) cutoff exceeds the maximum \(n\) for an \(n\)-point sparse input at \(M\asymp n^2\).
 
 The finite regression checks actual pure and nonpure cubic sumset inclusions and root translation averaging. Separately, it checks the finite-field Sidon graph, its carry-free bounded sums after an integer projection, exact fourth-score stock, and arbitrary-period samples for an explicitly **noncubic** model. Finite counts do not certify the asymptotic union bound or claim an actual cube counterexample.
+
+## 3. Independent small menu of raw first defects: an actual conditional upper
+
+This is not an automatic cover of the high-rank obstruction. If an independent argument confines the original scalar octets to at most \(n^{1/10-\eta}\) actual values of their signed raw sum \(H_1\), those octets can be paid at the critical height \(M=n^{2+o(1)}\), uniformly over any fixed integral cubic. The menu may depend on the true set \(A\), but the hypothesis is that the octets to be paid actually use it.
+
+In [Lai–Wu, arXiv:2611.32210v2, Propositions 2.3–2.4](https://arxiv.org/pdf/2611.32210), put \(m=\log_M n=1/2+o(1)\) and use their actual planar moment \(I_8=n^4 M^{s+o(1)}\). For \(s>9/20\) choose \(\kappa=449/1000\), \(\beta=122/1000\). Their specific numerical hypotheses
+\[
+ \kappa<s,\quad m/2<s,\quad 2m>1-\kappa,\quad
+ 2\beta<2s+\kappa-1,\quad
+ \beta<2s-m-(1-\kappa)/2,\quad
+ \beta>1/(4\sqrt{\kappa^{-1}+2})
+\]
+hold with strict margins. Comparing counts in the two propositions gives \(6s+\kappa-1\le4m+\beta\), which would require \(2.149\le2.122+o(1)\) even at \(s=9/20\). This contradicts \(s>9/20\). Their proofs are uniform along the required sparse sequence; this specializes their internal bounds to the real density exponent rather than to their final density-blind \(7/15\) bound.
+
+Consequently, for positive raw support \((x,x^3)\) the planar \(I_8\) is at most \(M^{9/20+\epsilon}n^4\) in this critical regime. More generally the same argument with these numerical parameters applies to every raw subset of cardinality at most \(M^{1/2+o(1)}\) whose moment is \(>n^4M^{9/20+\epsilon}\), except possibly if its density exponent \(m\) is smaller than \((1-\kappa)/2\). To avoid a hidden small-population assumption when partitioning by sign, simply enlarge each sign piece to a positive set of at least \(M^{1/2}\) roots in \([1,O_f(M)]\), and use unweighted monotonicity for its even moment. By planar Minkowski and reflection, this gives the identical \(M^{9/20+\epsilon}n^4\) estimate for signed support as a whole. An individual inhomogeneous planar coefficient is at most this homogeneous integral in absolute value.
+
+For a fixed cubic \(f(x)=a x^3+b x^2+c x+d\), \(a\ne0\), send each **same physical root** to \(y=3ax+b\). Then
+\[
+27a^2 f(x)=y^3+(9ac-3b^2)y+(2b^3-9abc+27a^2d).
+\]
+Thus the original octets with \(H_f=0\) and a prescribed \(H_1=h\) lie in exactly one inhomogeneous planar coefficient with \(H_y=3ah,\ H_{y^3}=-(9ac-3b^2)\,3ah\). Summing over the menu prices the selected true octets by \(M^\epsilon n^5\). The cited planar result does **not** price the full scalar eighth moment if the raw menu is absent.
