@@ -1,0 +1,15 @@
+name: Same native numerator and two real cubic angles
+on:
+  push:
+    branches:
+      - support/one-native-winner-two-angle-regression
+    paths:
+      - 'notes/support-one-native-winner-two-angle-regression.md'
+      - 'experiments/support_one_native_winner_two_angles.py'
+      - '.github/workflows/support-one-native-winner-two-angle-regression.yml'
+jobs:
+  original-ledger-joint-angles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_one_native_winner_two_angles.py
