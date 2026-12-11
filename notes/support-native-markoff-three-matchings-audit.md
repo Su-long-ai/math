@@ -166,3 +166,25 @@ $4\sum\sigma_i\,x_i^3=h^3$ is a degree-three condition
 on the last one with nonzero leading coefficient.
 So this is not an obstruction from an uncharged part
 of an excess family.
+
+
+## Physical GitHub receipt
+
+[The narrow GitHub run passed](https://github.com/Su-long-ai/math/actions/runs/48872746918/job/150293314899)
+on the [exact JS source and workflow head](https://github.com/Su-long-ai/math/blob/7cccf761eca12ec1a68dbb4ccc32da8be9431d99/experiments/support-native-markoff-three-matchings.js).
+The unchanged integer rows have actual old $p=2003$,
+$c=8106409626336$ and $k=2941672487995586124$.
+The fixture checks exact mass and the whole raw inverse
+against the two independent binary-square counts for
+$q=101,211,431,997$. At those primes the actual surface
+TVs are $0.04820,0.03131,0.02409,0.01462$, and the
+corresponding actual lower-score TVs are
+$0.08692,0.05115,0.03666,0.02299$. Nine three-move
+rational certificates, making eighteen exact physical
+old-row/new-column edges, retained the actual $p^3$
+raw classes and near-original real angles. In addition
+the script exercises same-$q$-point tangent lifts. The
+overprecise finite fractions here have up to 16560 bits;
+they are not certified to land in the integer alphabet.
+On the actual old-$193$ Cayley seed the third-step
+surface TV at $q=431$ is $0.497674$.
