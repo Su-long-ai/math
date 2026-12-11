@@ -1,0 +1,16 @@
+name: Thin raw-sum sign and S3 cubic type blocks
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-original-thin-raw-sum-s3.mjs'
+      - '.github/workflows/support-original-thin-raw-sum-s3.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-original-thin-raw-sum-s3.mjs
