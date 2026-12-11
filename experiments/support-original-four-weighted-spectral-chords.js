@@ -7919,3 +7919,55 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     originalAndTranslatedEdgesExact:true,twoDimensionalLiteralSpread:true,
   });
 }
+
+/* Critical mixed-height endpoint, one common physical conserving direction. */
+{
+  const N=1000,p=10007n,q=10009n, half=BigInt(Math.floor(N/3)), stride=BigInt(N);
+  const prime=a=>{for(let x=2n;x*x<=a;++x)if(a%x===0n)return false;return a>=2n;};
+  assert(prime(p)&&prime(q)&&p%3n===2n);
+  const shape=[[32n,28n],[23n,17n],[19n,11n],[16n,4n]], cube=x=>x**3n;
+  const R=shape.map(([u,v])=>[p-u,p+u,p-v,p+v]), A=new Set(R.flat());
+  const used=new Set([...A].map(x=>mod(x,p)));
+  assert.equal(A.size,16); assert.equal(used.size,16);
+  let low=0,high=0,discard=0;
+  const put=x=>{
+    const r=mod(x,p);
+    if(used.has(r)){++discard;return false;}
+    used.add(r);A.add(x);return true;
+  };
+  for(let x=1n;x<=half;++x)if(put(x))++low;
+  for(let j=half+1n;j<=2n*half;++j)if(put(stride*j))++high;
+  assert(low>=300&&high>=270);
+  assert.equal(new Set([...A].map(x=>mod(cube(x),p))).size,A.size);
+  const M=[...A].reduce((x,y)=>x>y?x:y,0n);
+  assert(M>=BigInt(A.size*A.size)/2n);
+  const W=new Set(), AP=new Set(A), H=BigInt(N*N)/(20n*p);
+  assert(H>=2n);
+  const lo=z=>cube(z[2])+cube(z[3]), up=z=>cube(z[0])+cube(z[1]);
+  for(let j=1n;j<=H;++j){
+    const B=R.map(z=>z.map(x=>x+j*p)), T=2n*p*(j+1n);
+    const cc=[...new Set(B.map(z=>up(z)-lo(z)))];
+    assert.deepEqual(cc,[720n*T]);
+    assert.equal(new Set(B.flat()).size,16);
+    const k=lo(B[1])-lo(B[0]);
+    assert(k!==0n&&k%p===0n&&cc[0]%p===0n);
+    for(const a of [0,1])for(const b of [2,3])assert.equal(up(B[a])+lo(B[b]),lo(B[a])+up(B[b]));
+    for(const x of B.flat())AP.add(x);
+    const S=B.map(z=>up(z)+lo(z));
+    for(let i=0;i<4;++i)assert.equal(2n*S[i],T**3n+T*(12n*shape[i][1]**2n+1440n));
+    W.add(S.map(x=>String(mod(x,q))).join(','));
+  }
+  assert.equal(W.size,Number(H));
+  assert(AP.size-A.size<=16*Number(H));
+  const theta=1/(10000*Number(cube(M)));
+  for(const B of [A,AP]){
+    let C=0;
+    for(const x of B)C+=Math.cos(2*Math.PI*theta*Number(cube(x)));
+    assert(C>.999*B.size);
+  }
+  console.log('actual critical conservative full-height endpoint',{
+    n:A.size,low,high,discard,M:String(M),p:String(p),q:String(q),
+    shifts:String(H),added:AP.size-A.size,distinctLiteralCells:W.size,sameOldAngle:theta,
+    rawHashesPureCube:true,originalPClean:true,enlargedDoesNotClaimPClean:true
+  });
+}
