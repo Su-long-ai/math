@@ -80,7 +80,7 @@ for the indicated \(a_0\). This proves (2), including the arbitrary rotations fo
 
 ## The whole high-amplitude sector of the rotated examples is below the fifth scale
 
-First take weight (1) on the *complete* rotated parametric alphabet. The pointwise rational localization below is for this unweighted alphabet; the concluding Hilbert-space argument transfers the **mass bound**, not the same pointwise localization, to arbitrary bounded weights and arbitrary holes measured on the ambient  $p$-scale. Put \(\gamma=\log_p |a_0|\). For any sequence \(V=p^{1-o(1)}\) (including every fixed positive fraction of \(p\)),
+First take weight $1$ on the *complete* rotated parametric alphabet. The pointwise rational localization below is for this unweighted alphabet; the concluding Hilbert-space argument transfers the **mass bound**, not the same pointwise localization, to arbitrary bounded weights and arbitrary holes measured on the ambient $p$-scale. Put \(\gamma=\log_p |a_0|\). For any sequence \(V=p^{1-o(1)}\) (including every fixed positive fraction of \(p\)),
 \[
   \int_{|F|\ge V}|F|^8\ll p^{4+3\gamma+o(1)}.
   \tag{3}
@@ -118,4 +118,4 @@ No independent choice for each physical root is made.
 \]
 Since \(|F_{\bf1}|\le p\), for some actual \(\phi\in\Omega\) a proportion \(\gg(V/p)^2=p^{-o(1)}\) of the *original weighted eighth mass in that band* has \(|F_{\bf1}(\theta-\phi)|\ge p(V/p)^2/2=p^{1-o(1)}\). Thus the same subpower denominator list of unweighted narrow strips, now shifted by that one \(\phi\), contains that fraction. The physical spacing and the Fejér upper are uniform in the strip center and in the original bounded weights: one only majorizes the Fourier coefficients by the true unweighted defect counts on the full alphabet. Their total price remains \(p^{4+3\gamma+o(1)}\), and division by the retained subpower fraction introduces no power loss. This does not imply that every weighted high angle is near an unshifted rational. It also does not change the reference amplitude \(p^{1-o(1)}\) into the size of an arbitrarily much smaller subset.
 
-[Further exact regression](https://github.com/Su-long-ai/math/commit/5a0276edf81defaa140eaf1aa22f0cb4236e35ee) checks the cyclic digit indicator identity, including negative polynomial arguments; and checks the cancellation of an actual quadratic nuisance term by the three grouped box differences. These are finite tests of the ingredients, not a test for an asymptotic irrational angular claim.
+[Further exact regression](https://github.com/Su-long-ai/math/actions/runs/48842154251/job/150184765133) checks the cyclic digit indicator identity, including negative polynomial arguments; and checks the cancellation of an actual quadratic nuisance term by the three grouped box differences. These are finite tests of the ingredients, not a test for an asymptotic irrational angular claim.
