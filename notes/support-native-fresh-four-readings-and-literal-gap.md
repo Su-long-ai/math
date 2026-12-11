@@ -239,3 +239,31 @@ probabilities without conditioning on success at previous stages.
 This proves power-small capture by any such five-coordinate
 surface, which is compatible with the literal four-coordinate
 deficit of §1.
+
+## Finite original replay
+
+[GitHub Actions 48856528834, job 150235672858](https://github.com/Su-long-ai/math/actions/runs/48856528834/job/150235672858)
+replays 156 actual private rectangles in the pure cubic alphabet
+$48[1,48]$ at $p=59$, fixed first lower head $48$, always on a
+nonzero smooth original residue. It keeps the genuine four-score
+weights $|\widehat G(s)/r_4(s)|^2$ in a true near-full arc
+(their common normalization cancels). A finite numerical
+quadrature computes the weights; positivity is also guaranteed
+by the exact positive sinc integral for all score differences
+on the chosen sufficiently short centered arc. Raw equality,
+all sixteen distinct actual roots, old-score injectivity,
+readings, and congruence checks are exact integer arithmetic.
+
+The run checks 1,727 retained rectangle/prime path replays and
+averages 1,053 actual field shears in the exact collision identity
+$\mathbf E_\xi \operatorname{Coll}(V,C+\xi U)
+=\operatorname{Coll}(U,V,C)+
+(\operatorname{Coll}(V)-\operatorname{Coll}(U,V))/q$.
+There are 23 genuine rectangle/prime instances with a different
+good row path aliasing at the *literal* pair $(V,C)$ and with
+both integer differences nonzero. Such aliases necessarily
+cross **different old residues**: same old residue gives same
+exact $u$, and good path recovery would then prohibit two
+different exact $v$ in the same fresh residue. This is a
+countercheck to exact literal decoding, not an asymptotic
+counterexample to near-full fresh volume or to the main bound.
