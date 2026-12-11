@@ -11,3 +11,6 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test true cubic CRT core and direct positive axis
         run: node experiments/support-native-angular-high-degree-and-direct-crt-grids.js
+
+      - name: Test true anchored raw products and modular projective planes
+        run: node experiments/support-true-moment-triple-products.js
