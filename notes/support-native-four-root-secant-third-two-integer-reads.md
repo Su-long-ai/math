@@ -31,6 +31,14 @@ ordered triples $(P,Q,R)$ with these two reads is
 \[
                              \ll L n^4 H.
 \]
+More generally, for unequal nonempty boxes of cardinalities
+$H_1,H_2$ with $H_1H_2\le n^2$, put $H=(H_1H_2)^{1/2}$;
+the same bound holds. For a shared arbitrary finite planar set
+$V$ of $J\le n^2$ specified projected readings, the ordered
+**pair** bound is $Ln^4\sqrt J$: use $H=\sqrt J$ in §2 and
+charge $N=0$ pairs once, not once per witness. No such
+arbitrary-set triple bound on $N=0$ is needed.
+
 The same bounds the ordered physical pairs having such
 a witness, and holds for weights of absolute value at
 most one. All actual $c$ are summed, not individually
@@ -176,8 +184,9 @@ divisor representation bound, and a single zero
 score difference has at most $O(n)$ possibilities
 including diagonal entries. Thus there are $Ln^4$
 pairs independently of third points, and each admits
-at most $H$ distinct readings of its first varying
-coordinate. This gives the same $Ln^4H$ record bound
+at most $\min(H_1,H_2)\le H$ distinct readings from a box
+since each selected coordinate varies. (For the arbitrary
+planar set pair bound, no witness multiplication is needed.) This gives the same $Ln^4H$ record bound
 without asserting a nonzero resultant at $N=0$.
 
 If an unread difference $d_i=0$, use that common true
@@ -197,3 +206,25 @@ line-contained equalities without any out-of-stock
 prime or assigned residue model. They do not charge
 unwitnessed generic secants via the size of a real
 interval containing their unknown rational third point.
+
+
+## Exact physical GitHub fixture
+
+[The narrow regression passed](https://github.com/Su-long-ai/math/actions/runs/48874942681/job/150301035036)
+on [the pinned source](https://github.com/Su-long-ai/math/blob/6d2040ed2b86752f6f9180b73a51ddc6480ca164/experiments/support-native-four-root-secant-third-two-reads.js).
+For $f=x^3-52783x$, the three positive tuples
+$(40,60;20,100)$, $(41,62;23,99)$, $(39,58;17,101)$
+give $c=327660$ and a true old divisor $p=127$ with
+eight distinct old score residues. Both $\lambda=-1$
+and $\lambda=2$ are tested together with their actual
+nonzero resultants. For another fixed cubic and a
+true $\lambda=1/2$, the first two final coordinates are
+integers while the other two have exact denominator
+two. The shifted nonmonic chart is also checked.
+Separate real fixtures check a contained line with
+$c=133699356$, a zero subtotal at nonzero level
+$c=1311576$, and 1408 ordered planar incidences,
+computed both by the common ratio and directly in
+the physical real plane. No asymptotic source
+coverage or second old divisibility is inferred from
+these finite cases.
