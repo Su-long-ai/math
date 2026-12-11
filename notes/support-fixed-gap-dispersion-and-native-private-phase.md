@@ -108,3 +108,37 @@ For every marked ordered pair at $c$ keep exactly $\lfloor q_c^2/100\rfloor$ qua
  \gg Q^2\,T^2/(L n^8)\ \gg\ T^4/(L n^{16}).
 \]
 The displayed phase measures the same genuine column difference in both real rows, which have actual high scores. This all-amplitude bound is smaller than the near-full bound above but it keeps a nonzero true $R$-divisible column gap and does not require a large unconditioned physical overlap. It still does not supply two *early* short windows for both columns: in particular a residue label given after reading the first column is not a window known from the rows alone. With only a full physical height window, the binary receiver can cost $L(n+M^2/R)$ possible columns even at squarefree $R$. At critical height this is not a target-scale count. A new quantitative true-window supply, or an upper on the dispersed signed rectangles using cubic-specific geometry, remains needed.
+
+## 6. All-amplitude independent ordinary-prime axes, with both literal phases positive
+
+The single-axis proof can be amplified to give two distinct ordinary prime axes on the same private rectangle. The following refinement is needed because the signed lower $T^2/n^8$ alone can be much smaller than the original native mass $W\asymp_L T/P$.
+
+At each typical prime in the same superlinear fixed-power bank, insert a nonnegative triangular tent $K$ on the real circle, supported on distance at most $1/6$ from zero and with height 1 at zero. It is the normalized autocorrelation of an interval indicator, so its Fourier coefficients are nonnegative and its integral is an absolute positive constant. With the actual marked native coefficients $z_g^2$ in §5 let
+\[
+ S(a)=W^{-1}\sum_{g\ne0} z_g^2 K(ag/q).
+\]
+It is nonnegative, bounded by 1, has nonnegative finite Fourier coefficients, and its zero coefficient is bounded below by a fixed positive constant. The last fact follows by averaging each term over the cyclic group; folding the absolutely summable nonnegative real Fourier coefficients retains at least the original zero one. It then uses $\sum z_g^2\gg W$ after the actual subpower-small native deletion.
+
+Multiply the original physical $h(a)\gamma(a)$ by $S(a)^t$. All three finite Fourier measures are nonnegative, so its average is at least a fixed constant to the power $t$ times the original positive average $\gg W^3/(LU_p^2)$, where $U_p=\sum_{g\ne0}v_g\ll Ln^4/P$. One can take $t=\lfloor\sqrt{\log n}\rfloor$. Values with $S(a)<\exp(-10\sqrt{\log n})$ contribute at most $n^{-10+o(1)}W^2$ in magnitude, negligible. The principal and any old power-margin forbidden menu are still negligible because the added loss is subpower and the product is bounded by $W^2$. Hence the same actual selected numerator keeps the original positive $h,\gamma$ at their old scales up to subpowers, and also satisfies $S(a)\ge n^{-o(1)}$. In particular there are $T/(LP)$ actual **marked positively phased** ordered native pairs with $p\mid d\ne0$ whose phase $\theta_p d$, at this genuine lift $\theta_p=a/(pq)$, has distance less than $1/6$ from an integer. Every such cosine is at least $1/2$. This is extra truthful unweighted support, not obtained by discarding negative terms from the old signed lower and pretending that lower was a constant fraction of native mass.
+
+Let $m_{c,p}$ count these marked positive pairs at actual gap $c$, so $\sum_c m_{c,p}\gg T/(LP)$ at every typical selected $p$. No residue-injectivity deletion of the actual raw alphabet is needed. The true raw score residue function $\mu_p$ satisfies $\|\mu_p\|_2^2\ll Ln$ for a typical superlinear $p$: the expected nonzero-score collision count is $O(Ln^2/P)$ by divisors, and there are only $O_f(1)$ distinct integer roots with exactly equal score outside the identical index case (for a centered cubic the remaining quadratic is positive definite up to a fixed constant). For every $\alpha\bmod p$, the true ordered lower pair count is at most $(\mu_p*\mu_p)(\alpha)\le\|\mu_p\|_2^2$. After choosing such a pair and keeping the true $c$, the upper pair is an exact noncentral binary fibre. Thus every $(c,\alpha\bmod p)$ actual vertex class has size at most $Ln$, and $m_{c,p}\le Ln q_c$.
+
+Give two actual native pairs the role of row pair and column pair. Average their true product over independent choices of $p,p'$ in the same typical bank of size $K_0\gg P/L$, with weight $q_c^{-2}$. Jensen in the prime and Cauchy across the true $c$ bins give
+\[
+ \mathbb E_{p,p'}\sum_c \frac{m_{c,p}m_{c,p'}}{q_c^2}
+ =\sum_c\frac{(\mathbb E_p m_{c,p})^2}{q_c^2}
+ \gg {T\over L P^2}.
+\]
+The prime diagonal $p=p'$ contributes $\ll(Ln/Q)T/(P K_0)$, since all retained bins satisfy $q_c\ge Q$ and $m_{c,p}\le Ln q_c$. This is power-small at every fixed positive excess. We can use the same large auxiliary prime resolution $q$ outside the native bank if independent native axes without denominator contamination are desired.
+
+Cross-edge score/properness failure for any of the four true new crossing edges gives at most $O(D_c q_c^2)$ ordered raw quadruples in a bin, before testing either prime, where $D_c$ is the unmarked failed-edge count. Physical overlaps or coinciding true scores among the six pairs cost $O(Lnq_c^3+L^2 q_c^3)$. Keep only genuine nonzero row and column differences (already required by their selected supports). For any such quadruple, at most $O(1)$ bank primes divide its true row difference and at most $O(1)$ divide its true column difference. Their total averaged losses after the $q_c^{-2}$ normalization are therefore
+\[
+ \ll {L\over P^2}\left(\sum_c D_c+Ln^5\right).
+\]
+The original score/properness threshold can be set to make $\sum_cD_c$ smaller than the subpower budget, as in §5; all the losses are negligible. This averaging propagates the actual arithmetic labels and does not bound joint edge failures merely by high single-edge densities at one specially selected prime.
+
+There are consequently two distinct genuine ordinary primes $p,p'$ at which at least
+\[
+                {T^3\over L n^8 P^2}
+\]
+ordered true rectangles survive. They are genuinely private 16-root objects with six distinct high actual scores; the two opposite-score differences are independently divisible by their respective original prime, are both nonzero, and each has positive literal phase at its own winning native numerator. In particular their cosine product is at least $1/4$. This is an all-amplitude two-axis phase supply, unlike the near-full large-autocorrelation argument. It is not an early common absolute residue menu and does not force either difference to be short in its true integer span. Removing those precise gaps still requires an arithmetic or geometry argument.
