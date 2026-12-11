@@ -94,6 +94,14 @@ already from the indicated cell. It rules out a deterministic fixed-cell
 power saving below the natural $n^2$ cap, despite strict raw/score
 injectivity, depth-one exact differences and no proper zero subsums.
 It does **not** put $n^2$ words on one prescribed $(c,k)$; this $c$ varies.
+Indeed for $c\ne0$ the true difference $s-t$ divides
+$c/(a^3+b^3)$, using
+\[
+ c=(a^3+b^3)(s-t)(s^2+st+t^2+3ab).
+\]
+Each of its $L$ divisor choices gives a quadratic in $t$, hence
+the planted support of $c$ has size at least $n^2/L$; even for this
+saturated cell the old-prime/exact-lag menu in §4 cannot be tiny.
 It supplies neither a nonzero residue centre $r$ nor excess at scale
 $n^4/P$, since $n^2\ll n^4/P$ here. It need not survive a separate raw
 separation filter. Even on the same alphabet, for this selected family
