@@ -178,3 +178,79 @@ chains([-3,1],4,g=>{
 });
 console.log(JSON.stringify({signedTernaryGenuineRank:4,signedTernaryDistinctRows:8,ternaryNonnegative3DPatterns:nsig.size,ternaryIdentity,nonnegativeIdentityRank:2,nonnegativeIdentityRows:big1.concat(big2)}));
 console.log("PASS signed Hessian scope and genuine small-rank cube identities");
+
+function highRawRelation(s){
+  const H=3, X=4000000n;
+  const f=x=>x**3n-3n*x;
+  const base=[X,-X,X+1n,-X-1n,X+2n,-X-2n,X+3n,-X-3n];
+  const piv=Array.from({length:7},(_,i)=>i);
+  const digit=i=>s===2?-Number(i===0):Number(i<s-1);
+  const c=(i)=>i===7?1n:BigInt(-digit(i));
+  const cf=(u,i)=>u*c(i);
+  const T=base.reduce((z,u,i)=>z+cf(u,i),0n);
+  const raw=g=>[...piv.map(i=>base[i]+BigInt(g[i])),base[7]+BigInt(g.reduce((a,b,i)=>a+b*digit(i),0))];
+  const picked=Array.from({length:8},()=>new Set()), rootMaps=new Set();
+  let known=0n,distinct=0n;
+  chains([0,0,0,0,0,0,0],H,g=>{
+    const x=raw(g);
+    assert.equal(x.reduce((z,u,i)=>z+cf(u,i),0n),T);
+    assert.ok(!rootMaps.has(x.slice(0,7).join(',')));
+    rootMaps.add(x.slice(0,7).join(','));
+    x.forEach((u,i)=>picked[i].add(u));
+    const t=x.reduce((z,u,i)=>z+BigInt(signed[i])*f(u),0n);
+    if(t===0n){known++;if(new Set(x).size===8)distinct++;}
+  });
+  assert.ok(distinct>0n);
+  const A=picked.map(S=>{const a=[...S].sort((p,q)=>p<q?-1:p>q?1:0);return Array.from({length:Number(a.at(-1)-a[0]+1n)},(_,i)=>a[0]+BigInt(i));});
+  const key=(u,v)=>u.toString()+';'+v.toString();
+  const scores=(ids)=>{
+    const S=new Map();
+    const rec=(j,u,v)=>{
+      if(j===ids.length){const k=key(u,v);S.set(k,(S.get(k)||0n)+1n);return;}
+      const i=ids[j];for(const x of A[i])rec(j+1,u+cf(x,i),v+BigInt(signed[i])*f(x));
+    };rec(0,0n,0n);return S;
+  };
+  const left=scores([0,1,2,3]),right=scores([4,5,6,7]);
+  let all=0n;
+  for(const [k,n] of left){const [u,v]=k.split(';').map(BigInt);all+=n*(right.get(key(T-u,-v))||0n);}
+  assert.ok(known<=all);
+  console.log(JSON.stringify({trueHighRawLambdaSupport:s,physicalWidth:A.map(a=>a.length),exactControlGrid:H**7,distinctTrueOctets:String(distinct),trueMinorHits:String(known),allMixedRawLinearCubicHits:String(all)}));
+}
+for(const s of [1,2,3,4,5,8])highRawRelation(s);
+function planarHighInterval(){
+  const X=5000000n,L=9, A=Array.from({length:L},(_,i)=>X+BigInt(i));
+  const f=x=>2n*x**3n-3n*x*x+5n*x-7n;
+  const key=(u,v)=>u.toString()+';'+v.toString();
+  const powers=[new Map([[key(0n,0n),[0n,0n,1n]]])];
+  for(let k=1;k<=5;k++){
+    const next=new Map();
+    for(const [x,y,c] of powers[k-1].values())for(const v of A){
+      const p=x+v,q=y+f(v),h=key(p,q),old=next.get(h);
+      if(old)old[2]+=c;else next.set(h,[p,q,c]);
+    }
+    powers.push(next);
+  }
+  let c2=new Map(),c3=new Map();
+  for(const [k,C] of [[2,c2],[3,c3]]){
+    const H=new Map();
+    for(const e of powers[k].values()){
+      if(!H.has(e[0]))H.set(e[0],[]);
+      H.get(e[0]).push(e);
+    }
+    for(const pool of H.values())for(const [_,a,q] of pool)for(const [__,b,r] of pool)C.set(a-b,(C.get(a-b)||0n)+q*r);
+  }
+  const T=k=>[...powers[k].values()].reduce((x,e)=>x+e[2]**2n,0n);
+  const h0mix=[...c2.entries()].reduce((u,[t,v])=>u+v*(c3.get(-t)||0n),0n);
+  assert.equal(c3.get(0n),T(3));assert.ok(T(4)**2n<=T(3)*T(5));
+  assert.ok(T(5)<=BigInt(4*(L-1)+1)*h0mix);
+  let nonzero=0;
+  for(const [t,m] of c2){if(t!==0n)nonzero++;}
+  assert.ok(nonzero>0);
+  for(const y of A)for(const x1 of A)for(const x2 of A){
+    const u=x1-y,v=x2-y,y2=y+u+v;
+    assert.equal(f(x1)+f(x2)-f(y)-f(y2),-u*v*(6n*(2n*y+u+v)-6n));
+  }
+  console.log(JSON.stringify({farNonpureRawInterval:L,shift:String(X),T6:String(T(3)),T8:String(T(4)),T10:String(T(5)),h0mix:String(h0mix),trueNonzeroDivisorDefects:nonzero}));
+}
+planarHighInterval();
+console.log("PASS rank-seven physical raw hyperplanes and translated planar moments");
