@@ -5899,3 +5899,93 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     unweightedFullSigned:native,unweightedNonzeroBeforeProper:properNative,
   }));
 }
+
+
+{
+  // Literal three distinct cube faces, exact triple-self ledger, and a six-root CRT receiver.
+  const n=17, A=Array.from({length:n},(_,i)=>i+1),F=A.map(x=>x*x*x);
+  const P=[19,3,5],Q=7,R=P.reduce((a,b)=>a*b,1),sig=[1,-1,-1,1,-1,1,1,-1];
+  const normalize=(x,p)=>((x%p)+p)%p;
+  const sumOf=(v,inds)=>inds.reduce((z,i)=>z+sig[i]*F[v[i]],0);
+  const faces=[[0,1,2,3],[0,1,4,5],[0,2,4,6]], groups=new Map();
+  const early=(v,j)=>v.filter((_,i)=>i!==j);
+  const fs=(a,b,c,d)=>F[a]-F[b]-F[c]+F[d];
+  let T4=0,T=0,exactTriple=0,taggedExactTriple=0,taggedExactRaw=0,oneFaceZero=0,twoFacesZero=0,rawMarked=0;
+  const dX=n-1;
+  for(let a=0;a<n;++a)for(let b=0;b<n;++b)for(let c=0;c<n;++c)for(let d=0;d<n;++d){
+    const s=fs(a,b,c,d),v=groups.get(s)||[];v.push([a,b,c,d]);groups.set(s,v);
+  }
+  T4=groups.get(0).length;
+  const cd=new Map();
+  for(let a=0;a<n;++a)for(let b=0;b<n;++b)if(a!==b){const h=F[a]-F[b];cd.set(h,(cd.get(h)||0)+1);}
+  const exactExpected=T4+[...cd.values()].reduce((x,y)=>x+y**4,0);
+  let proper=0,native=0,one=0,verify=0,recvMax=0;
+  const receive=(v)=>{
+    const target=faces.map((f,j)=>normalize(-sumOf(v,f.filter(s=>s!==0)),P[j]));
+    const V=[];
+    for(let k=0;k<R;++k)if(P.every((p,j)=>normalize(k*k*k,p)===target[j]))V.push(k);
+    assert.ok(V.includes(A[v[0]])&&V.length<=3**3);
+    assert.ok(early(v,0).length===7);
+    const trueCandidates=V.filter(k=>k>=1&&k<=n);
+    recvMax=Math.max(recvMax,trueCandidates.length);
+    assert.ok(trueCandidates.includes(A[v[0]]));
+  };
+  const good=v=>{
+    if(new Set(v).size!==8)return false;
+    const D=new Int32Array(255);
+    for(let i=1;i<255;++i){const b=i&-i,k=31-Math.clz32(b);D[i]=D[i^b]+sig[k]*F[v[k]];if(!D[i])return false;}
+    return true;
+  };
+  for(const [t,L] of groups){T+=L.length**2;for(const X of L)for(const Y of L){
+    const v=[X[0],Y[0],X[1],Y[1],X[2],Y[2],X[3],Y[3]],s1=F[X[0]]-F[Y[0]]-F[X[1]]+F[Y[1]],s2=F[X[0]]-F[Y[0]]-F[X[2]]+F[Y[2]];
+    const raw=v.reduce((a,k,i)=>a+sig[i]*A[k],0),countD=v.reduce((a,k)=>a+(k===dX?1:0),0);
+    if(raw===0&&countD===1)taggedExactRaw++;
+    const z=Number(s1===0)+Number(s2===0)+Number(t===0);
+    if(z===3){
+      exactTriple++;if(countD===1)taggedExactTriple++;
+      const h=F[X[0]]-F[Y[0]];
+      assert.ok(X.every((k,i)=>F[k]-F[Y[i]]===h));
+    }else if(z===2)twoFacesZero++;
+    else if(z===1)oneFaceZero++;
+    if(s1%P[0]||s2%P[1]||t%P[2])continue;
+    if((native++%89)===0)assert.deepEqual([s1,s2,t],faces.map(f=>sumOf(v,f)));
+    if(raw%Q===0)rawMarked++;
+    if(!good(v))continue;
+    proper++;
+    if(countD===1){
+      one++;
+      if(verify<250){receive(v);verify++;}
+    }
+  }}
+  assert.ok(native>proper&&proper>10&&one>0&&verify>0&&rawMarked>0);
+  assert.equal(exactTriple,exactExpected);
+  assert.ok(oneFaceZero>0&&twoFacesZero>0&&taggedExactTriple>0&&taggedExactRaw>0);
+
+  const add=(u,v)=>[u[0]+v[0],u[1]+v[1]],mul=(u,v)=>[u[0]*v[0]-u[1]*v[1],u[0]*v[1]+u[1]*v[0]],
+    cong=u=>[u[0],-u[1]],norm=u=>u[0]*u[0]+u[1]*u[1];
+  const receipts=[];
+  for(const theta of [0,1/173,23/1294]){
+    const p0=P[0],p1=P[1],p2=P[2],D=[];
+    for(let i=0;i<p0;++i){D[i]=[];for(let j=0;j<p1;++j){D[i][j]=[];for(let k=0;k<p2;++k){
+      const al=theta+i/p0+j/p1+k/p2;
+      D[i][j][k]=F.reduce((u,s)=>add(u,[Math.cos(2*Math.PI*s*al),Math.sin(2*Math.PI*s*al)]),[0,0]);
+    }}}
+    let box=0,diag=0,orbit8=0;
+    for(let i=0;i<p0;++i)for(let i2=0;i2<p0;++i2)for(let j=0;j<p1;++j)for(let j2=0;j2<p1;++j2){
+      let v=[0,0];
+      for(let k=0;k<p2;++k){
+        const [a,b,c,d]=[D[i][j][k],D[i2][j][k],D[i][j2][k],D[i2][j2][k]];
+        v=add(v,mul(mul(a,cong(b)),mul(cong(c),d)));
+        if(i===i2&&j===j2)orbit8+=norm(a)**4/R;
+      }
+      const v2=norm(v)/(p0*p0*p1*p1*p2*p2);box+=v2;
+      if(i===i2&&j===j2)diag+=v2;
+    }
+    assert.ok(box+1e-6>=diag&&diag+1e-6>=orbit8/R);
+    receipts.push([theta,box,diag,orbit8/R]);
+  }
+  console.log('literal-three-face-native-physical PASS',JSON.stringify({
+    n,P,Q,R,T,T4,native,proper,one,rawMarked,exactTriple,oneFaceZero,twoFacesZero,
+    taggedExactTriple,taggedExactRaw,verifiedSixRootReceivers:verify,maxActualFirstRootChoices:recvMax,receipts
+  }));
+}
