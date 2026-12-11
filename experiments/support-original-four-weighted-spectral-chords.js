@@ -5795,3 +5795,107 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     heavyNonzeroResidue:a,actualAnchor:anchor[0],uncentered,centeredNonzero,goodCount,good,gram,zero,shared,extra
   }));
 }
+
+
+{
+  // One genuine exactly-one-tag octet, anchored refold, and unit-weight p-return.
+  const n=27,F=Array.from({length:n},(_,i)=>(i+1)**3),p=47,q=10009,M=p*q;
+  const tag=i=>i>=23, mul=(U,V)=>{
+    const W=new Map();
+    for(const [u,a] of U)for(const [v,b] of V)W.set(u+v,(W.get(u+v)||0)+a*b);
+    return W;
+  };
+  const chord=(P,Q)=>{
+    const R=new Map();
+    for(const i of P)for(const j of Q){const s=F[i]-F[j];R.set(s,(R.get(s)||0)+1);}
+    return R;
+  };
+  const I=F.map((_,i)=>i),D=I.filter(tag),K=I.filter(i=>!tag(i));
+  const kk=chord(K,K),dd=chord(D,D),dk=chord(D,K),aa=chord(I,I),R=mul(kk,kk),AF=mul(aa,aa);
+  let A8=0,KW=0;for(const v of AF.values())A8+=v*v;for(const v of R.values())KW+=v*v;
+  assert.ok(KW<=A8);
+  const all=mul(dd,kk),singleton=mul(dk,kk),H=[],U=[];
+  for(const [t,v] of all)if(R.has(t))H.push([t,v*R.get(t)]);
+  for(const [t,v] of singleton)if(R.has(t))U.push([t,v*R.get(t)]);
+  const mod=(x,b)=>((x%b)+b)%b, cis=(t,ell=1)=>2*Math.PI*mod(t*ell,M)/M;
+  const sum=(L,ell,mask=()=>true)=>{
+    let re=0,im=0;
+    for(const [t,k] of L){if(!mask(t))continue;const ph=cis(t,ell);re+=k*Math.cos(ph);im+=k*Math.sin(ph);}
+    return [re,im];
+  };
+  let native=0,properNative=0;
+  for(const ell of [1,17,p+1,q+1,1321]){
+    const [re,im]=sum(U,ell),whole=sum(H,ell)[0],pMark=sum(H,ell,t=>t%p===0);
+    let sampled=0;
+    for(let j=0;j<p;++j){const [hj,ij]=sum(H,ell+j*q);sampled+=hj/p;assert.ok(hj>-1e-4&&Math.abs(ij)<1e-4);}
+    assert.ok(Math.abs(sampled-pMark[0])<1e-5&&Math.abs(pMark[1])<1e-6);
+    assert.ok(whole*A8+1e-3>=re*re+im*im&&pMark[0]*p*A8+1e-3>=re*re+im*im);
+    if(ell===1)native=pMark[0];
+  }
+  assert.ok(native>0);
+
+  // All represented raw anchors have two physical plus/minus roles, not just their score names.
+  const pc=[], groups=new Map();
+  for(let i=0;i<n;++i)for(let j=i+1;j<n;++j)pc.push([i,j,F[i]+F[j],(1<<i)|(1<<j),Number(tag(i))+Number(tag(j))]);
+  for(const [a,b,s,x,z] of pc)for(const [c,d,t,y,w] of pc){
+    const h=s-t;if(h<=0||(x&y)||z+w>1)continue;
+    const W=groups.get(h)||[];W.push([a,b,c,d,x|y,z,w]);groups.set(h,W);
+  }
+  const okSubs=v=>{
+    const B=new Int32Array(255);
+    for(let i=1;i<255;++i){const b=i&-i;B[i]=B[i^b]+v[31-Math.clz32(b)];if(!B[i])return false;}
+    return true;
+  };
+  const proper=(x,y)=>new Set([...x,...y]).size===8&&okSubs(
+      [F[x[0]],F[x[1]],-F[x[2]],-F[x[3]],-F[y[0]],-F[y[1]],F[y[2]],F[y[3]]]);
+  const anchored=new Map();let original=0;
+  for(const [t,L] of groups)for(const x of L){
+    if(x[5]!==1||x[6]!==0)continue;
+    const d=tag(x[0])?x[0]:x[1],a=tag(x[0])?x[1]:x[0];
+    for(const y of L){
+      if(y[5]||y[6]||(x[4]&y[4])||!proper(x.slice(0,4),y.slice(0,4)))continue;
+      const anchor=[a,x[2],y[0],y[2]], active=[d,x[3],y[1],y[3]], key=anchor.join(',');
+      const s=F[y[0]]-F[y[2]]-F[a]+F[x[2]];
+      assert.equal(F[active[0]]-F[active[1]]-F[active[2]]+F[active[3]],s);
+      const entry=anchored.get(key)||{s,rows:[]};entry.rows.push([t,active]);anchored.set(key,entry);original++;
+    }
+  }
+  let gram=0,mirror=0,self=0,repeated=0,bad=0,live=0,weight=0,vre=0,vim=0;
+  const out=new Map();
+  for(const {s,rows} of anchored.values()){
+    const B=Array.from({length:p},()=>[]),k=R.get(s);
+    assert.ok(k>=1);
+    for(const r of rows){B[mod(r[0],p)].push(r);vre+=Math.cos(cis(r[0]));vim+=Math.sin(cis(r[0]));}
+    for(const L of B){
+      let re=0,im=0;
+      for(const [t] of L){re+=Math.cos(cis(t));im+=Math.sin(cis(t));}
+      gram+=(re*re+im*im)/k;
+      for(const [t,x] of L)for(const [u,y] of L){
+        const h=t-u,w=Math.cos(cis(h))/k;mirror+=w;
+        if(!h){self++;continue;}
+        if(new Set([...x,...y]).size!==8){repeated++;continue;}
+        const l=[x[0],y[1],x[1],y[0]],r=[x[2],y[3],x[3],y[2]];
+        assert.equal(F[l[0]]+F[l[1]]-F[l[2]]-F[l[3]],h);
+        assert.equal(F[r[0]]+F[r[1]]-F[r[2]]-F[r[3]],h);
+        assert.ok(h%p===0&&h%q!==0&&tag(l[0])&&tag(l[3]));
+        if(!proper(l,r)){bad++;continue;}
+        const key=[...l,...r].join(',');
+        const op=out.get(key)||{m:0,k};
+        assert.equal(op.k,k);op.m++;out.set(key,op);live++;weight+=w;
+      }
+    }
+  }
+  assert.ok(Math.abs(gram-mirror)<1e-6&&gram+1e-9>=(vre*vre+vim*vim)/(p*A8));
+  assert.ok(original>1000&&self>0&&live>0&&weight>0);
+  let maxLift=0;
+  for(const {m,k} of out.values()){assert.ok(m<=k);maxLift=Math.max(maxLift,m/k);}
+  // Verify the full raw unit-weight signed class dominates our physical subset at this d,
+  // where every actual lag cosine is positive (not a signed comparison at arbitrary d).
+  for(const [h,c] of H)if(h&&h%p===0&&h%q!==0){assert.ok(Math.cos(cis(h))>0);properNative+=c*Math.cos(cis(h));}
+  assert.ok(properNative>weight);
+  console.log('true-eight-native-tag-refold PASS',JSON.stringify({
+    n,p,q,original,anchorNames:anchored.size,momentA:A8,anchorLoad:KW,
+    gram,self,repeated,bad,live,physicalOutputs:out.size,maxLift,weightedProperSigned:weight,
+    unweightedFullSigned:native,unweightedNonzeroBeforeProper:properNative,
+  }));
+}
