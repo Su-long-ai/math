@@ -107,6 +107,39 @@ Indeed for a sampled reduced triple, write \(U_i\) for its probability at step \
 =\mathbf E_q\mathbf E_\mu(U_1U_2U_3)^{1/3}\le L/Q_f\).
 Hölder on the \(J\) cells proves (12). Thus the \(q^{3-o(1)}\) support conclusion also has an arbitrary-set quantitative version. For a single fixed old configuration and raw head, if desired one can require **the same fresh prime for all \(t^{15}\) bin assignments** for (11), at the explicit expense of \(t^{15}\) in its averaged bound (choose \(15a<(1+b)/2\) with power slack). For (12) the same union works when \(t^{15}(J/Q_f^3)^{1/4}\) is power-small. This does *not* take a union over all raw heads without paying for their number.
 
-## 5. Remaining limitation
+## 5. The old residue tree decodes the whole physical row at the same fresh prime
+
+One can go beyond the three-axis law above without assuming that two independent integer differences have a common fresh prime with probability \(O(q^{-2})\). Use the first row head in its **lower** pair, and read five actual integer scores
+\[
+     (u,v,c,y,z)=(\alpha_x,\alpha_{x'},c,\beta_1,\beta_2).
+\]
+Equivalently the first three readings may be \((v,c,k)\) with \(k=u-v\): the two triples determine each other over the integers and modulo every fresh prime. For the same fixed old prime, angle, head, bin pattern and law, put
+\[
+       S=\frac{\lambda T}{L nP^2t^7}.
+\]
+Take \(q\asymp Q_f=n^{1+b}\) in the same full-sized fresh bank with
+\(7a+2b< D_*=\delta-2\sigma-\ell\). Then for arbitrary late sets \(I_q\) of \(J\) five-dimensional residue cells,
+\[
+ \mathbf E_q\,\mu\{(u,v,c,y,z)\bmod q\in I_q\}
+ \ll L\left(\frac{n}{Q_f}
+             +\left(\frac{J}{S Q_f^2}\right)^{1/3}\right).         \tag{13}
+\]
+In particular **even an arbitrary set of \(O(q^4)\) cells** (not just a low-degree hypersurface) captures a power-small fraction. At typical \(q\) the five readings occupy \(\ge S Q_f^2/n^{o(1)}\) actual joint cells. The exponent in their support exceeds \(4\log_n Q_f\) by a fixed amount when the displayed slack holds. It is not a claim of \(q^{5-o(1)}\) points unless the underlying parameter scales support it.
+
+First sharpen the upper as well as the lower for the two raw-colored columns. On the same global random raw partition, for a fixed \(c\) in a true \(Q\)-dyad and four specified column bins, the number of eligible columns is simultaneously at most
+\[
+       L\max(Q/t^4,n/t^3,1)\le LQ/t^4 .
+\]
+The uniform bound follows from the §2 single-column caps \(Q,Ln,L,L,1\), by expanding the \(\lceil C\log(2M)\rceil\)-th moment of the selected count: when a new word overlaps earlier ones, choose its previously seen slots and values in polylogarithmically many ways, then pay its remaining codegree times \(t^{-j}\) for \(j\) new labels. This is the same upper calculation as in the [short-score proof](original-early-colorful-true-root-repair-dictionaries.md#5-uniform-short-score-decoding-on-the-same-true-partition). It may be imposed simultaneously for all eligible \(c\), old graphs and prescribed bin names. Both comparisons with \(Q/t^4\) are direct consequences of the column exponent gates in §3. Thus a fixed physical row supports at most \(LQ^2/t^8\) physical positive column weight, not just \(LQ^2\). The complete positive weight on the fixed head/pattern is \(\ge\lambda TQ^2/(LnP^2t^{15})\); any specific exact integer triple \((u,v,c)\) determines its four exact binary scores and hence at most \(L\) physical rows by the true noncentral binary divisor cap. Its marginal mass is therefore at most \(1/S\), adjusting the subpower factor. Similarly, the two conditional average scalar-atom caps for the columns in §4 improve from \(Lt^8/(\lambda Q)\) to \(Lt^4/(\lambda Q)\) using the colored \(O(LQ/t^4)\) upper on a single physical column. They are at most \(L/Q_f\) in the present range, even without using the stronger \(15a+b\) restriction of §4 (the scalar \(v\) bound from §4 is not needed here).
+
+**The decisive distinction between small exact support and large fresh-residue entropy.** Given the fixed raw head, \(u\) has at most \(n\) true integer values: choose its actual mate. Once exact \(u\) is known, the *old* residue \(r=u\bmod p\) is known. At that residue the complete physical binary-pair roster contains at most \(n\) pairs because the old \(p\)-score map is injective. Thus \(v\) has at most \(n\) possible integer values. After exact \(u,v\), the true upper score \(v+c\) lies in that same roster, since \(p\mid c\), so \(c\) too has at most \(n\) candidate values. This is a conditional tree; the total integer score range is not being truncated to \(n\).
+
+For any fixed realized path, a collision at its next node requires \(q\) to divide one of at most \(n-1\) nonzero, polynomial-height differences in that node. Thus the probability over the fresh bank of failing to decode **any** of these three successive integers from its residue and the prior decoded integers is \(\le Ln/Q_f\). Averaging over the original, unaltered \(\mu\) shows the same mean loss. On the good paths, the full integer triple is uniquely reconstructed from its three residues; possible physical lifts within a fixed integral triple were already priced by \(L\). This is an elementary conditional decoder at \(q>n\), not a double-congruence sieve assumption. A known named raw bin can only shorten the relevant singleton menu.
+
+To prove (13), condition on the exact row triple (a coarsening of the full physical row), then on it and the first column's residue \(y\bmod q\) for the final coordinate. Convexity of squared norm gives the same \(L/Q_f\) averaged conditional collision bounds as the finer physical histories, by the colored estimates just proved. At either stage discard samples whose actual conditional residue atom exceeds \(H/Q_f\): loss over records and primes is at most \(L/H\). There is **no** renormalization after a \(q\)-dependent deletion. On each good row residue triple there is only one exact triple, of marginal mass at most \(1/S\); each remaining full five-residue cell has subprobability at most \(S^{-1}(H/Q_f)^2\) by the two conditional factors. Sum over \(J\) cells and set \(H=(SQ_f^2/J)^{1/3}\) in the nontrivial range. This gives (13). Taking a slowly increasing subpower \(H\) and paying the displayed losses gives the support statement for a density-one set of fresh primes. As before, all configuration-dependent choices being held fixed must precede this fresh-prime average.
+
+The [focused independent same-fresh-prime regression](https://github.com/Su-long-ai/math/actions/runs/48855658459/job/150232610421) checks the **three-coordinate** collision and exceptional-stage argument, with a fixed true head, one old \(p=101\), one true high angle, four actual row words each having two physical first columns, sixteen private positive rectangles, and nine same-coordinate fresh primes. One physical conditional atom has weight \(24/25\); coarse and fine conditional collisions differ at \(q=19\). These finite records do not establish the asymptotic source or the five-coordinate effective scale.
+
+## 6. Remaining limitation
 
 This is an unconditional transfer **on the stated spectral regimes** to the actual native positive population. It is not the full-source unrestricted \(n^5\) upper. A given near-full input is not guaranteed to be every input; at small excess and intermediate amplitudes the original relative signed Gram may lose to its collision terms. Even in its valid regime the power \(a\) is smaller than \(1/2\) at ordinary scales, so the fifteen colored names do not furnish small arithmetic progressions. The same bin partition can also satisfy the independent-frequency approximation in the parent note, but those smaller sums need not have diagonal eighth mass when \(a\) is small. A new global receiver is still required.
