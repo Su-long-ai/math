@@ -63,3 +63,29 @@ for(const m of [7,16]){
  assert.ok(minG>t0**44n);
  console.log(JSON.stringify({m,t0,B,rawN:A.length,exactWholeGapVertices:exact.length,firstRaw:blocks[0].raw,leastLowerScoreDigitSpacing:String(minG).length,firstGapDigits:String(16n).length,sixWeights:q.map(E=>E.r)},(_k,v)=>typeof v==='bigint'?v.toString():v));
 }
+
+const lim=140, seen=new Set();let quadraticTriples=0,lowDegree=0;
+for(let k=3;k<=lim;k++){
+ const W=[2,k];while(W.at(-1)<=2*lim**2)W.push(k*W.at(-1)-W.at(-2));
+ for(let r=1;r<W.length&&W[r]<=lim;r++)for(let s=1;s<W.length&&W[s]<=lim;s++){
+  for(const j of [r+s,Math.abs(r-s)]){
+   if(j>=W.length||W[j]>lim)continue;
+   const U=W[r],Z=W[s],V=W[j];
+   assert.equal((2*V-U*Z)**2,(U*U-4)*(Z*Z-4));
+   assert.equal((V-Z+2+U)%2,0);
+   assert.equal((V+Z+2-U)%2,0);
+   seen.add([U,Z,V].join(','));
+   if(Math.max(r,s,j)<=2)lowDegree++;
+   else assert.ok((k/2)**3<=lim/2);
+  }
+ }
+}
+for(let u=3;u<=lim;u++)for(let z=3;z<=lim;z++){
+ const q=(u*u-4)*(z*z-4),s=Math.round(Math.sqrt(q));
+ if(s*s!==q)continue;
+ for(const v of [(u*z+s)/2,(u*z-s)/2])if(Number.isInteger(v)&&v<=lim){
+  quadraticTriples++;
+  assert.ok(seen.has([u,z,v].join(',')));
+ }
+}
+console.log(JSON.stringify({completeSmallTraceBox:lim,quadraticTriples,polynomialTraceTriples:seen.size,lowDegree}));
