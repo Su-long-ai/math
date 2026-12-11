@@ -1,5 +1,7 @@
 # STATUS
 
+**Deterministic on the actual alphabet: two true coordinates may choose the whole extra equation.** Any nonredundant coordinatewise cubic reading on the other six roots has at most $M^{o(1)}n^3$ completions at its exact target; summing both anchors costs only $M^{o(1)}n^5$. Lower-degree, pure-score and mixed slopes are all allowed. Consequently at any specified small-digit stride vector ALL rank-deficient original words together satisfy the target, without randomization. Residue targets can be chosen after each modulus and each two-root prefix, with an explicit divisor-bank error. [Proof and precise limits](checkpoints/original-two-anchor-arbitrary-cubic-separable-readings.md). The generic fixed-stride full-rank words are not covered.
+
 **Sharp all-amplitude average for shared random raw strides.** Any fixed small-digit codebook of arbitrary dimension, with freely located root offsets, has expected labelled cubic eighth moment at most a subpower times $n^4+n^8/H^3$ for independent stride intervals of width $H$. Both terms are necessary even in the one-hot model. Target $n^5$ at $H=n$, diagonal $n^4$ already at $H=n^{4/3}$. This is an actual global-in-amplitude bound for the randomized model, **not** the arbitrary deterministic input theorem. [Proof, uniform affine dimension-growth source, planar rank-seven slice and independent test](checkpoints/original-random-coded-genuine-cubic-moment.md).
 
 ## Current proof frontier: true many-core upper and detuned proper native excess
