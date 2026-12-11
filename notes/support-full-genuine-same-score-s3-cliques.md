@@ -181,3 +181,5 @@ It does not address a purported inequality comparing that mass to
 mass by itself to matter on the fifth scale. In particular the argument
 does not predict the cross-prime splitting of a hypothetical excess
 inventory, or provide a new upper for its generic \(S_3\) part.
+
+**Verified physical regression.** [GitHub Actions 48823049667, job 150116806196](https://github.com/Su-long-ai/math/actions/runs/48823049667/job/150116806196) enumerates every actual unordered four-root combination at the specified score by exact pair sums. It found precisely the planted 43 nonpure quartets on 172 roots and 47 all-positive pure quartets on 188 roots. It verified both prime splitting types and two strict real sign changes on all 903 and 1,081 proper edges, respectively, at the immutable tested commit [`cd0dfea`](https://github.com/Su-long-ai/math/commit/cd0dfeaab4bd39c83aaa3f069533d3740298a692).
