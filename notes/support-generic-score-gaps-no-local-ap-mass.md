@@ -72,3 +72,8 @@ For any preassigned polylogarithmic collection of nonempty banks of such moduli 
 The same proper box also has the [genuine real-circle Bohr region](https://github.com/Su-long-ai/math/blob/0b0b0253/notes/support-score-prime-power-digital-occupancy.md#4-small-doubling-alone-supplies-no-low-prime-power-projection): partition the generator phase vector into cells of width \(c/(rL_*)\) and take a difference of two real phases. The region has measure \(\ge V^{-1}n^{-o(1)}\), and all full-box frequencies align on it. Thus genuine near-unit phase coherence by itself does not force the local AP gate either.
 
 None of this excludes a power sieve or palette theorem exploiting which **actual cubic roots** occur with their genuine weights. That additional stock is the precise missing condition, not a further ability to fit or test the ambient linear model.
+
+
+## Exact finite checks
+
+The [official GitHub Actions job 150188252022](https://github.com/Su-long-ai/math/actions/runs/48843146397/job/150188252022), source \(\texttt{b33703b8d164b4b48beb68a038ee9deb07619aeb}\), enumerates all 65,536 distinct integer scores of one equal-width eight-axis box. It sweeps every start and step at five real moduli \(101,143,232,331,1009\), including all nonunit steps (1,212,116 start/step choices total). An actual nonunit-step progression of mass one gives the required distinct large Fejér frequencies modulo 1111. The run also tests the positive Dirichlet majorant on all 1,001 actual arguments of a composite modulus and checks its weighted separated Fourier identity exactly with integer numerators; adding a short relation changes \(213847192000\) to \(227191960000\). These checks exercise the finite identities, not the asymptotic probability.
