@@ -193,7 +193,53 @@ is a density \(n^{-o(1)}\) of \(S'\) itself, not a near-full
 \(n^2\) dictionary at arbitrary \(\delta\). No small-rank cover or
 an all-sparse upper is inferred from this consequence.
 
-## 5. Boundary of currently available upper estimates
+## 5. The same sixth budget reads a square-root-size actual root slice
+
+Let \(S_0\subset S\) be any subpopulation of levels and set
+\(W_0=R|S_0|\). Redo the triple dyad selection for this set, so the
+actual dominant \(H_0\ge R/(Ln)\) is retained. On that graph,
+\[
+ \max_{z\in Z_0}d(z)\ge \frac{e_0}{|Z_0|}
+ \gg \frac{W_0 H_0}{L T_6}
+ \gg \frac{R^2|S_0|}{L n T_6}.
+ \tag{6}
+\]
+The graph for \(S_0\) therefore supplies a *single actual triple score*
+\(z\) whose translate \(S_0-z\) contains that many distinct original
+raw roots' cubic scores (up to the bounded score multiplicity).
+This is not the pigeonhole bound \(W_0/n^3\) from a single average
+over all three-root records. One gains by using the same physical
+sixth moment and the already necessary \(H_0\ge R/(Ln)\).
+There are at least \(e_0/(2n)\) such \(z\)'s at half the average
+degree, since the full graph's \(Z_0\)-degrees are at most \(n\).
+For \(S_0=S\) dominant the bound in (6) is
+\(\gg \sqrt T/(Ln^2)\), i.e. \(n^{(1+\delta)/2-o(1)}\).
+For a subset \(S_0\) it loses only its true density \(|S_0|/|S|\).
+
+Consequently, if the same \(S_0\) sits in a supplied fixed-rank
+integer progression of rank \(r\) and volume \(V\), the
+[actual cubic GAP occupancy theorem](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-fixed-rank-cubic-score-prime-quotient.md)
+applied to \(S_0-z\) forces
+\[
+ V^{r/(2r+1)}\gg \frac{R^2|S_0|}{L n T_6}.
+ \tag{7}
+\]
+This includes nonproper coefficient boxes. For example, if all of the
+dominant dyad fits in rank \(r\) at its own volume up to a subpower
+and \(R=n^\rho,\ T=n^{5+\delta}\), then necessarily
+\[
+                 \rho\le 2-\frac{1+\delta}{4r}+o(1).
+\]
+Thus a sufficiently high dyad cannot occur in that actual host for
+any fixed rank, without an amplitude condition. In the high-\(R\)
+Balog–Szemerédi–Gowers branch of §4, if its output \(S'\) is
+further supplied such a box with
+\(V\le |S|n^{O(\eta)}\), the square-root-size read (6) beats the
+occupancy exponent by \((1+\delta)/(2(2r+1))-O_r(\eta)\).
+The small-doubling conclusion of §4 alone does not supply fixed
+rank or this volume, so it does not close the general branch.
+
+## 6. Boundary of currently available upper estimates
 
 The ordinary sixth moment alone gives
 \(T_6\ge \mathcal T/n^2\), and by interpolation
