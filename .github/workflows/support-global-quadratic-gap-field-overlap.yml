@@ -1,0 +1,18 @@
+name: Global quadratic gap field overlap
+on:
+  push:
+    branches: [support/global-quadratic-gap-field-overlap]
+    paths:
+      - 'experiments/support-global-quadratic-gap-field-overlap.py'
+      - '.github/workflows/support-global-quadratic-gap-field-overlap.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    name: True original ledgers, common kernel and late field XOR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B experiments/support-global-quadratic-gap-field-overlap.py
