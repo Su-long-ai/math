@@ -221,3 +221,37 @@ Since \(T_{16}\ge T_8^3/T_4^2\), this gives
 \(T_8\ll L(n^{17/3}+n^{19/3}/H+n^6H^{-1/2})\). Analogously for one generalized box mixture with \(m\asymp\sqrt n\) and normalized span \(\sigma m\), it gives \(T_8\ll L(n^{17/3}\sigma+n^{35/6}+n^{23/4})\), saving below \(n^6\) up to \(\sigma<n^{1/3-\eta}\) independently of the pitches. These univariate eighth-power prices do not claim optimality.
 
 The [mixed-rank follow-up run](https://github.com/Su-long-ai/math/actions/runs/48834770397/job/150158422468) verified 3,969 literal physical cubes and 146 actual normalized shift labels on six rank-three rows, including a hole outside a surviving cube, noninjective shift labels across distinct orthants, repeated prime gcds, and composite pairs \((6,10),(6,15),(10,15)\). It also reruns the earlier true cyclic angle and rank-two AP tests on the exact same branch head.
+
+### The fourth-power test reaches smaller mixed-rank rows
+
+The separately written [fourth-power receiver](https://github.com/Su-long-ai/math/blob/8d0d692d3782e76db38d6e98fefae79694ecd3a7/checkpoints/original-arbitrary-pitch-raw-rows-scalar-fourth-test.md) supplies the sharper smoothing price \(L(nW_0+n^3)\) for total original four-slot coefficients on any actual progression of length \(W_0\). Its one-row calculation already controls arbitrary pitches at \(H\asymp\sqrt n\) by \(n^{23/4+o(1)}\); we do not treat that as new here. For smaller independent rows, two pooled frequencies are worth the extra power. In the following extension let the mixed proper boxes above have raw coefficient volume \(m\) with \(n^{1/6}\lesssim m\lesssim n^{1/2}\), normalized diameter \(W=\sigma m\) with \(1\le\sigma\le n^{1/6}\), comparable expected total capacity \(n\), and ranks \(o(\log n)\). This is still an actual raw cover hypothesis.
+
+Test the same zero-free two-row product against \(|F|^4\) instead of \(|F|^8\). Jensen gives \(T_{20}/n^{16}\); removing the zero atom before taking the square costs at most \(L n^2/m^2\). For any reduced ratio \(D=D_{ij}\), the convolution has length \(O(W^3D^3)\) and maximum frequency weight
+\[
+     L\min\{m^{-3},\,m^{-6}(1+W^3/D^3)\}
+      \ \le\ L\{m^{-6}+m^{-3}\min(1,\sigma^3/D^3)\}.
+\]
+The first bound follows both by the integer two-coordinate count and, independently, by convolving a probability submeasure with a measure of maximum \(L/m^3\).
+
+For balanced **prime** gcd pitches \(p_i\asymp P\), distinct pairs have \(D\asymp P\), and equal pairs have probability at most \(L/P\). Multiply by the fourth-power progression price and average:
+\[
+ T_{20}/n^{16}\ll L\left[n\sigma^6+\frac{n\sigma^3 P^3}{m^3}
+       +\frac{n^3}{m^6}
+       +\frac{n^3\sigma^3}{m^3P^3}
+       +\frac{n^3}{Pm^3}+\frac{n^2}{m^2}\right].
+\]
+Taking \(P\asymp n^{1/2}\sigma^{-3/4}\) balances the second and fifth terms; in the stated \(\sigma,m\) ranges the third and fourth terms are no larger. Now \(T_8\le T_4^{3/4}T_{20}^{1/4}\), so
+\[
+ T_8\ll L\left(n^{23/4}\sigma^{3/2}
+        +n^{49/8}\sigma^{3/16}m^{-3/4}
+        +n^6m^{-1/2}\right).
+\]
+
+For balanced **arbitrary composite or prime** gcd pitches in \([P,2P]\), bound the row sum of
+\(G(x,y)=\min(1,(\sigma\gcd(x,y)/\max(x,y))^3)\).
+At each \(s\mid x\) there are \(O(P/s)\) possible \(y\) with gcd \(s\); each resulting term \(O(b\min(1,(\sigma/b)^3))\), \(b=P/s\), is \(O(\sigma)\). Thus the row sum is \(O(L\sigma)\) by the divisor bound, and Schur gives \(\mathbb E G\ll L\sigma/P\). The price becomes
+\[
+ T_{20}/n^{16}\ll L\left[n\sigma^6+\frac{n\sigma^3 P^3}{m^3}
+        +\frac{n^3}{m^6}+\frac{n^3\sigma}{Pm^3}+\frac{n^2}{m^2}\right].
+\]
+Choose \(P\asymp n^{1/2}\sigma^{-1/2}\); the final bound is the previous one with \(\sigma^{3/16}\) replaced by \(\sigma^{3/8}\). In both cases dispersion can be genuine since \(K\asymp n/m\gtrsim P\), allowing balanced pitch banks and arbitrary separated physical offsets. For ordinary rows \(\sigma=1\) both versions save a strict power against \(n^6\) already for \(m>n^{1/6+\eta}\), beyond the single-row \(n^{1/3}\) threshold. More generally at \(m=n^\alpha\) the prime version allows \(\log_n\sigma<\min(1/6,4\alpha-2/3)\) with fixed slack, and the arbitrary composite version allows \(\log_n\sigma<\min(1/6,2\alpha-1/3)\) with fixed slack. No inferred cover of arbitrary raw roots is assumed; none of these bounds reaches the unrestricted \(n^5\) endpoint.
