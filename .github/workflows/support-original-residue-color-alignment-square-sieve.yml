@@ -1,0 +1,16 @@
+name: Literal residue coloring of true polynomial matching paths
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-original-residue-color-alignment-square-sieve.mjs'
+      - '.github/workflows/support-original-residue-color-alignment-square-sieve.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-original-residue-color-alignment-square-sieve.mjs
