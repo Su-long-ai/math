@@ -23,3 +23,6 @@ jobs:
 
       - name: Verify the literal sixteen-private score-pair phases and Gaussian floor
         run: node experiments/support-score-adaptive-private-horizontal-phases.js
+
+      - name: Check genuine middle cubic strip transport and exact rational lift geometry
+        run: node experiments/support-weighted-strip-transport-middle-band.js
