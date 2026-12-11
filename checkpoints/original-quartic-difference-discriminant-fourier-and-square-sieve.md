@@ -62,3 +62,27 @@ Indeed on the separable types the root counts are \(3,1,0\) and the signs \(+,-,
 For any fixed \(k\) in the prior product window, tensor these centered operators on the product of the *same original score's* graphs, folding the actual histogram into that product (it need not factor). Each nonempty subset \(I\) of the primes costs at most \(O_k(\prod_{i\in I}p_i^2)Z_I\) on the trimmed alphabet in the expansion, plus the vanishing constant errors. The different-permutation self proof pays this for every \(I\). Thus the prescribed **three-way types themselves**, not just the signs, have product probabilities up to \(o(T)\) on the same genuine words. All statements are for fixed \(k\); no high-dimensional limit is inferred.
 
 In particular at \(\delta>3/5\), on almost all the true mass the polynomial \(P_X-P_Y\) is **irreducible with Galois group \(S_3\) over \(\mathbb Q\)**. To see irreducibility, over two typical distinct primes of the same bank square the centered bank mean of the modular irreducible-type indicator. Its diagonal costs \(O(T/|\Pi|)\), and the product law makes the mean square \(o(T)\). A true degree-three reducible integer polynomial cannot reduce to an irreducible cubic away from the finitely many bank primes dividing its nonzero leading coefficient; the bounded-height exceptional primes and affine degree drop are already accounted for. Such a word would have a centered mean separated from zero by \(1/3-o(1)\), so its total stock is \(o(T)\). The integer square-class sieve excludes square discriminants on the rest. For irreducible cubics in characteristic zero these two pieces give \(S_3\). This is an aggregate restriction on any alleged excess, not an upper on generic \(S_3\) words.
+
+## Absolute no-trimming square/reducibility bound from the two actual matchings
+
+The relative sieve above can be made quantitative without deleting any physical roots, even on a badly loaded pair of prime banks. In the polynomial-height regime, for arbitrary \(A\) and \(T=T_8(A)\) the cardinality of each of
+* the original words whose binary cubic difference is zero or reducible over \(\mathbb Q\), and
+* those with nonzero discriminant in any prescribed product of two separate true-quartet square classes as above,
+
+is
+\[
+ \ll L\min\!\left(T,\ n^{28/9}T^{4/9}\right)\ \ll L n^{52/9}.
+\]
+This is an absolute improvement over the general \(Ln^6\) bound for these concrete arithmetic subfamilies. The second alternative is power-small relative to \(T\) precisely once \(T>n^{28/5+\epsilon}\); it is not the target \(Ln^5\).
+
+Take \(n^{o(1)}\ll P\ll n^{1/2-\epsilon_0}\) at polynomial scale and retain a positive proportion bank of primes with \(K_p=\sum_{a\bmod p}|A_a|^2\le L n^2/P\). For any two distinct retained primes \(p,q\asymp P\), write \(B_{ab}\) for the number of original raw roots simultaneously in \(a\bmod p,b\bmod q\); \(K_{pq}=\|B\|_{\mathrm F}^2\) may be atypically large. Then
+\[
+                  Z_{p,q}\le L\{n^4+K_p K_{pq}^2\}.
+\]
+Fix the two possibly different matching permutations as before. All exact-zero score differences on the \(p\)-matching cost \(Ln^4\). Otherwise remove the endpoints of a \(p\)-edge of nonzero exact score difference; the original equation will read that pair with at most \(L\) choices. The six remaining raw vertices carry a perfect matching of three \(p\)-edges and either two or three \(q\)-edges. The graph is a union of alternating cycles and at most one alternating path; in the latter case both endpoints have a \(p\)-edge only. A cycle using \(j\) pairs has weighted count \(\operatorname{tr}((B^\top B)^j)\le K_{pq}^j\), including coincident \(p,q\)-edges. A path using \(j\) pairs has count \(\mathbf1^\top(B^\top B)^j\mathbf1\le K_{pq}^{j-1}\|B\mathbf1\|^2=K_{pq}^{j-1}K_p\). The all-cycles case costs \(K_{pq}^3\le K_pK_{pq}^2\) as well. This gives the displayed estimate for every such actual prime pair, with no independence or maximum-class assumption.
+
+Conditionally on any retained \(p\), for distinct \(q\) in the bank independent prime divisors of each true nonzero \(p\)-matched difference give \(\mathbb E_qK_{pq}\le n+L K_p/P\le L n^2/P^2\). The relevant two-prime signed sum is bounded both by \(O(T)\) and by \(O((pq)^2 Z_{p,q})\), for sign kernels or for centered irreducible-type kernels on the actual scalar graph. For the latter, an explicit exact formula is \( {\bf1}_{(3)}=2/3-r/3+K/3-{\bf1}_{\rm triple\ nonzero}/3+(p-1){\bf1}_0/3\), where \(K\) is the discriminant sign; the centered triple-root kernel has multiplier \(O(p)\) by the three-intersections hyperplane calculation. One can therefore center by a constant \(1/3+O(1/p)\) and keep operator norm \(O(p^2)\), uniformly in the genuine integer \(s\). The differing dual pairing for the finite-field sign has no effect on that norm. Using \(\min(T,z^2)\le\sqrt T\,z\) on the \(K_{pq}^2\) term and then the first-moment bound just obtained, adding the equal-prime sieve diagonal, costs at most
+\[
+        L\{n^4P^4+n^3\sqrt{T/P}+T/P\}.
+\]
+For the square branch use the nonnegative squared mean of the two-symbol gauges; for the reducible branch use the squared centered irreducible-type mean as above. An affine leading-coefficient drop cannot create an irreducible binary cubic. Choose \(P=(T/n^2)^{1/9}\), in the admissible range since \(n^4\ll T\ll Ln^6\); this proves the claim.
