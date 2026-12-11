@@ -1,0 +1,16 @@
+name: True private coefficient-gap rectangles
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-high-score-private-gap-rectangles.mjs'
+      - '.github/workflows/support-high-score-private-gap-rectangles.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-high-score-private-gap-rectangles.mjs
