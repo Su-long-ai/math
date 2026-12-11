@@ -7410,8 +7410,27 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     const roots=rows.flatMap(r=>r.x), n=roots.length;
     assert.equal(used.size,n); assert.equal(new Set(roots).size,n);
     assert(roots.every(x=>x>=BigInt(n*n)/3n && x<=3n*BigInt(n*n)));
-    const bp=new Map();
-    for(const x of roots)for(const y of roots)add(bp,cube(x)+cube(y),1n);
+    const bp=new Map(), gap=new Map(), squareStar=new Map();
+    for(const x of roots)for(const y of roots){
+      add(bp,cube(x)+cube(y),1n);
+      if(y<=x)continue;
+      const D=y-x;
+      add(gap,D,1n);
+      const j=BigInt(Math.floor(Math.sqrt(Number(D)/2)));
+      if(2n*j*j!==D)continue;
+      const star=squareStar.get(y)??[];star.push([x,j]);squareStar.set(y,star);
+    }
+    assert((gap.get(2n*a*a)??0n)>=BigInt(rows.length));
+    assert((gap.get(2n*b*b)??0n)>=BigInt(rows.length));
+    const codeg=new Map();
+    for(const star of squareStar.values())for(let i=0;i<star.length;++i)for(let t=0;t<i;++t){
+      const [x,j]=star[i], [y,k1]=star[t], D=y-x;
+      assert.notEqual(D,0n);
+      assert.equal(2n*(j-k1)*(j+k1),D);
+      add(codeg, x<y?String(x)+":"+String(y):String(y)+":"+String(x),1n);
+    }
+    assert(codeg.size>0);
+    assert([...codeg.values()].some(z=>z>0n));
     const liveK=[...bp].filter(([u])=>bp.has(u+k)).map(([u,w])=>[u,w*bp.get(u+k)]);
     const qk=liveK.filter(([u])=>u%p===0n).reduce((a,[u,w])=>a+w,0n);
     assert(qk>=4n*BigInt(rows.length));
@@ -7496,7 +7515,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     assert(paid>0n && integerRoots>0n && volume>0n && maxTag>0);
     console.log('actual proper switched cell and pooled centre charge',{
       ...C,n,k:String(k),qk:String(qk),good,depthLoss,subsumLoss,qOff,exactHead,nonzeroHead,distinctC:sw.size,
-      paid:String(paid),integerRoots:String(integerRoots),volume:String(volume),maxTag
+      paid:String(paid),integerRoots:String(integerRoots),volume:String(volume),maxTag,
+      physicalSquareGapCodegrees:codeg.size,gapA:String(gap.get(2n*a*a)),gapB:String(gap.get(2n*b*b))
     });
   }
 }
