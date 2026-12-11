@@ -219,3 +219,202 @@ retained actual columns and the exact $L$ score fibre bound
 give the same fresh-prime entropy and fixed-degree surface
 escape as on the rational star, now on an integer alphabet.
 This convenience is not the genuinely new Pell action below.
+
+
+## 4. A genuine positive nonpure Pell portfolio on one common clean integer alphabet
+
+The following is an explicit **positive constructed sector**,
+not a structure forced on hypothetical excess. It uses the
+fixed nonpure cubic $f(x)=x^3-7x$ on positive raw integers.
+Take role gaps $r=g,s=-2g$, even positive $g$, and the
+Pell transformation
+\[
+   T(X,Y)=(3X+4Y,\,2X+3Y),\qquad Q(X,Y)=X^2-2Y^2.
+\]
+Both parity and $Q$ are preserved. For a given $g$ it gives
+literal exact same-gap vertices at every iterate:
+\[
+  (a_j,b_j;x_j,y_j)=
+  \left(\tfrac{X_j+g}{2},\tfrac{Y_j-2g}{2};
+        \tfrac{X_j-g}{2},\tfrac{Y_j+2g}{2}\right),
+     \qquad (X_j,Y_j)=T^j(X,Y).
+\]
+Their actual gap is $4c=g(3Q-7g^2-4\kappa)$ with $\kappa=-7$.
+Use $j=0,1$ for the two unchanged original rows, $j=3,4$ for
+the original columns, and $j=5,6$ for the new companion
+columns. This is not an equivalence by reflection or a
+regrouping: the new raw roots are additional distinct actual
+labels, paired in new exact integer equations of the same cubic.
+
+### A clean old-prime portfolio, rather than repeated lifts of one residue
+
+For $p$ outside a fixed finite exceptional set, modulo $p$
+impose $3Q=7g^2+4\kappa$ and equality of the two original
+lower scores $u_0=u_1$. By direct expansion of the actual
+two binary scores these conditions are exactly
+\[
+\begin{split}
+  H(X,Y)&=164X^3+558X^2Y+603XY^2+207Y^3
+                    -4\kappa X+12\kappa Y=0,\\
+  g^2&=(3Q-4\kappa)/7.                                      \tag{3}
+\end{split}
+\]
+Indeed the $8u_j$ expression, after using $c\equiv0$, is
+$X_j^3+Y_j^3+(3g^2+4\kappa)X_j+(12g^2+4\kappa)Y_j$.
+Substitute the displayed $g^2$ and expand $T$ for $j=1$.
+
+Here the fixed plane cubic $H$ is geometrically smooth:
+its top homogeneous piece has three simple roots (modulo
+$5$ its dehomogenized cubic is coprime to its derivative).
+The coefficient of the homogenizing square is a nonzero
+multiple of $X-3Y$, not a factor of its homogeneous cubic.
+An affine singularity would have $X=3Y$ and hence
+$X=Y=0$, where the linear derivative is nonzero.
+On $H$, zeros of the rational function
+$(3Q-4\kappa)/7$ are the intersections with
+$Q=4\kappa/3$. At these intersections $Y\ne0$ and the slope
+$t=X/Y$ obeys
+\[
+ H_3(t)-3(t-3)(t^2-2)=7(23t^3+81t^2+87t+27).
+\]
+The latter cubic has three simple roots (again check
+modulo $5$) and none is a root of $t^2-2$; each gives two
+simple transverse intersections. At infinity the function
+has only double poles: the homogeneous cubic is simple
+and nonzero at slopes $\pm\sqrt2$. Thus the double cover
+(3) is geometrically integral, of genus four by
+Riemann–Hurwitz. Its smooth projective normalization
+has $p+O(\sqrt p)$ points by the Weil bound; deleting the
+finitely many points above infinity and degeneracies
+leaves $\gg p$ actual affine parameters for all good $p$.
+
+Within each candidate chart require all 24 physical role
+scores (old 16 and new 8) distinct modulo $p$ and the
+old common row score noncentral. These finitely many
+polynomial conditions do not vanish identically on (3).
+One explicit characteristic-zero point witnessing this is
+$g=2,\ X=\mu t_0,Y=t_0$, $\mu=\sqrt2$ and
+$\lambda_*=3+2\mu$, with
+\[
+ t_0^2=-B/[A(\lambda_*^2+\lambda_*+1)],\qquad
+ A=(2\mu+1)/8,\quad B=5/2-2\mu .
+\]
+Take the positive $t_0$. On this line $u(t)=At^3+Bt$,
+and $u(\lambda_*t_0)=u(t_0)\ne0$. To check the individual
+distinctness, $0.129<t_0<0.131$ and
+$0.751<\lambda_*t_0<0.764$ give respectively the following
+disjoint enclosing intervals for the four scores in the
+order $(a,b,x,y)$:
+\[
+ (-6.35,-6.32),\ (6.29,6.32),\ (5.59,5.63),\ (-5.67,-5.62),
+\]
+\[
+ (-7.15,-7.11),\ (7.04,7.13),\ (3.08,3.20),\ (-3.27,-3.13).
+\]
+For $t=\lambda_*^j t_0$ at $j\ge3$, all raw roots lie
+between $0.42t$ and $0.75t$, are distinct, and $f$ is
+strictly increasing there; consecutive such positive
+ranges are disjoint. Thus all selected $j=0,1,3,4,5,6$
+roles have different scores at the witness. Reduction of
+the witness in algebraic closures avoids finitely many
+bad primes (the nonzero values have nonzero fixed norms),
+so on good (3) these are genuine bounded Bézout deletions.
+
+Moreover each raw role is a nonconstant linear function
+on (3): it involves $g$ with nonzero coefficient, so
+constancy would express $g$ as an affine-linear function
+of $X,Y$ on the base cubic, contrary to the nonsquare
+branched cover. The same therefore holds for its score.
+A specified residue in one role excludes only a bounded
+number of points of (3), uniformly by degree.
+Greedily select $\gg p$ charts with 24-role score sets
+pairwise disjoint; each chosen chart excludes only $O(1)$
+candidate points. This is an actual construction of many
+old-prime-clean charts, not a second lift of a repeated
+residue or an equidistribution assumption on an input.
+
+### Exact integer lifts, shared alphabet and a fresh observable direction
+
+Choose a fixed $0<\sigma<1$ and a large good $p$, set
+$n=\lfloor p^{1/(1+\sigma)}\rfloor$ and select
+$R=\lfloor n/\log(2n)\rfloor$ disjoint charts. Let $M=n^2$.
+On each chart choose positive even integer representatives
+$g=O(p)$, and $X$ in a window near $20M$, $Y$ in a window
+near $10M$, with lengths comparable to $M$, each in its
+specified residue class. The chosen widely separated
+windows guarantee $r,s\ne0$, positivity of all roots,
+and $c>0$ as $g=o(M)$. Also the actual lower score grows
+strictly when passing from $j=0$ to $j=1$, since $X,Y$ are
+positive and all roots are beyond the fixed derivative
+zeros. Thus $k=u_1-u_0$ and $c$ are nonzero genuine
+integers divisible by $p$. Every original $4+4$ edge
+and every new edge using $j=5,6$ is exactly equal,
+by (1). Within and between charts all the 24 raw labels
+are score-injective mod the **same old** $p$.
+
+The original common integer alphabet contains the old
+16 labels of every chart, padded to size $n$ by genuine
+labels at height $\asymp M$ whose scores avoid the already
+used old and new residues. This is possible since a cubic
+takes at least $p/3$ residues and an interval of length
+$p$ can be used for padding. Adjoin the new 8 labels of
+every chart; the one resulting integer alphabet has
+$n+8R=n+o(n)$ positive roots, polynomial (indeed
+$O(M)$) raw height, and is itself still score-injective
+mod $p$. This is one alphabet, not a family of recordwise
+denominator clearings. At a sufficiently small common
+nonzero real $\theta$, both unweighted Fourier sums are
+near-full. On a small symmetric band around zero the
+original and new quartet numerators are positive by
+termwise positivity of their sinc integrals; the actual
+old angular terms there also have positive real part.
+This is not a claim that the tiny band is dominant, or
+that these explicit charts have the weight scale of
+the old unrestricted fixed-power excess source.
+
+Write the two new actual measured quartet scores
+$S_j=c+u_0+u_j$ at $j=5,6$. For fixed $g$ they are
+polynomials in the two still-free lifts $X,Y$.
+Their top cubic forms are
+$(X^3+Y^3+X_j^3+Y_j^3)/8$. On the two eigenlines
+of $T$ the ratio of the form values differs by the
+multipliers $\lambda_*^{3j}$, so the two forms are
+not proportional. Two nonproportional homogeneous
+binary cubics have nonzero Jacobian (apply the
+one-variable ratio derivative after homogenizing).
+Thus their leading Jacobian is nonzero with fixed
+integer coefficients, independent of $g$. Over all
+but finitely many fresh characteristics the two
+scores are algebraically independent. This is a
+genuine fresh observable two-coordinate direction,
+using real integer equality rather than projective
+denominator calibration.
+
+In particular one may choose the actual lifts once to
+get bounded-degree late-surface escape on **the same
+physical portfolio**. At each chart take the available
+two product windows of even lifts, of size
+$H\asymp M/p=n^{1-\sigma+o(1)}$ each. For fresh
+$q\asymp n^{1+b}$, distinct from $p$, they inject
+individually mod $q$. Any fixed nonzero $P_q(S_5,S_6)$
+of bounded degree has mean vanishing probability
+$O_d(1/H)$ on each independently sampled chart by
+grid Schwartz–Zippel and algebraic independence.
+There are polynomially many fresh primes and degree-$d$
+polynomials at these bounded prime sizes. Hoeffding
+for the $R$ independent physical choices, and a
+union bound, give one single selection of lifts
+for which **every** such late surface captures only
+a power-small fraction of the unweighted genuine
+positive charts. The row and column labels of a chart
+are chosen jointly from its one actual Pell orbit; this
+is not independent resampling of an endpoint score.
+There are only $R$ charts in total, so no claim of
+$q^{2-o(1)}$ support is made at superlinear $q$.
+
+This explicit portfolio is spread over actual $c$ values.
+For the fixed ratio $1:-2$ each exact $c$ still has
+only divisor-many vertices by §1. In particular it
+does not supply arbitrary many columns in one original
+deep fixed-$c$ star, or prove that arbitrary input's
+actual ratios admit bounded-height Pell action.
