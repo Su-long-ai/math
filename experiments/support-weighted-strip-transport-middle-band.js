@@ -286,7 +286,27 @@ function proposalMixAudit(){
   assert(inside>0&&inside<unconditioned&&
     allsq<=mE+2*Math.sqrt(mE*err)+err+1e-9&&
     inside<=board.length/(board.length-1)*allsq+1e-9);
-  return {board:board.map(({atoms,...P})=>P),exactLifts:eta.length,checkedModes:js,conditional,t0,properLagNames:proper.size,
+  const dg=256,H=64,pad=9,discrete=Array.from({length:dg},(_,i)=>w(i/dg)),W=Math.max(...discrete);
+  const expanded=discrete.map((_,i)=>Array.from({length:2*pad+1},(_,t)=>discrete[(i+t-pad+dg)%dg]).some(x=>x>0));
+  const fejer=Array.from({length:dg},(_,j)=>{
+    let a=0,b=0;
+    for(let k=0;k<H;++k){const [u,v]=e(k*j/dg);a+=u;b+=v;}
+    return (a*a+b*b)/(H*dg);
+  });
+  assert(Math.abs(fejer.reduce((a,b)=>a+b,0)-1)<1e-10);
+  const envelope=expanded.map((_,i)=>2*W*fejer.reduce((a,b,k)=>a+(expanded[(i-k+dg)%dg]?b:0),0));
+  assert(envelope.every((a,i)=>a>=discrete[i]-1e-8));
+  let l1=0;
+  for(let h=0;h<dg;++h){
+    let rr=0,ii=0;
+    for(let i=0;i<dg;++i){const z=e(-h*i/dg);rr+=envelope[i]*z[0]/dg;ii+=envelope[i]*z[1]/dg;}
+    const size=Math.hypot(rr,ii);
+    if(h>=H&&h<=dg-H)assert(size<1e-8);
+    l1+=size;
+  }
+  assert(l1<=Math.sqrt(2*H*envelope.reduce((a,b)=>a+b*b,0)/dg)+1e-7);
+  return {envelope:{grid:dg,degree:H-1,pad,W,FourierL1:l1},
+    board:board.map(({atoms,...P})=>P),exactLifts:eta.length,checkedModes:js,conditional,t0,properLagNames:proper.size,
     actualDyadQuadrature:{V,TE,mE,inside,unconditioned,haarApproximationL2Squared:err}};
 
 }
