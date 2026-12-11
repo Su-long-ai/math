@@ -320,6 +320,76 @@ def complete_rank_two_frequency_ap():
           f"complete genuine signed-score AP validated labels={len(A)**2}, score step={12*d*e}")
 
 
+
+def third_difference_proper_mixed_rank():
+    f=lambda x:-x**3+2*x*x+17*x-11
+    rows=((7,313,(1,2,6),{(1,1,1)}),
+          (11,-217,(1,5,27),set()),
+          (7,1403,(1,3,11),set()))
+    all_rows=[]
+    num_cubes=0
+    n_wraptest=0
+    for p,offset,ds,holes in rows:
+        rank=len(ds)
+        box=set(product((0,1),repeat=rank))
+        keep=box-holes
+        raw=lambda x:offset+p*sum(a*b for a,b in zip(x,ds))
+        assert len({raw(x) for x in box})==len(box)
+        shifts=list(product((-1,0,1),repeat=rank))
+        delta=lambda u:sum(a*b for a,b in zip(u,ds))
+        mult=Counter(delta(u) for u in shifts)
+        assert mult[0]==1 and max(mult.values())<=2**rank
+        n_wraptest+=len(mult)
+        if ds==(1,2,6):
+            assert mult[1]>=2
+        vector_patterns={}
+        for u in shifts:
+            for v in shifts:
+                vector_patterns[u,v]=[x for x in keep if all(
+                    tuple(xi+a*ui+b*vi for xi,ui,vi in zip(x,u,v)) in keep
+                    for a,b in product((0,1),repeat=2))]
+        counts=Counter()
+        for (u,v),bases in vector_patterns.items():
+            if not bases:
+                continue
+            for w in shifts:
+                for x in bases:
+                    y=tuple(xi+wi for xi,wi in zip(x,w))
+                    if y not in bases:
+                        continue
+                    val=0
+                    for aa,bb,cc in product((0,1),repeat=3):
+                        z=tuple(xi+aa*ui+bb*vi+cc*wi
+                                for xi,ui,vi,wi in zip(x,u,v,w))
+                        assert z in keep
+                        val+=(-1)**(3-aa-bb-cc)*f(raw(z))
+                    assert val==-6*p**3*delta(u)*delta(v)*delta(w)
+                    counts[val]+=1
+                    num_cubes+=1
+        assert counts[0]>0 and len(counts)>1
+        norm=(4*2+1)**(4*rank)
+        for a in range(43):
+            from cmath import exp
+            from math import pi
+            e=lambda b:exp(2j*pi*((a*b)%43)/43)
+            Q=sum(w*e(c) for c,w in counts.items())/norm
+            F=sum(e(f(raw(x))) for x in keep)/(4*2+1)**rank
+            assert abs(Q.imag)<1e-12 and Q.real+1e-12>=abs(F)**8
+        width=sum(ds)
+        assert all(t%(-6*p**3)==0 and abs(t//(-6*p**3))<=width**3
+                   for t in counts)
+        all_rows.append((p,{c:w for c,w in counts.items() if c}))
+
+    audit=[]
+    for (p,A),(q,B) in combinations(all_rows,2):
+        C=convolution(A,B)
+        assert all(t%(6*gcd(p,q)**3)==0 for t in C)
+        audit.append((p,q,len(C),C.get(0,0)))
+    print(f"true mixed-rank prime-scaled boxes rows={len(rows)}, "
+          f"physically counted cubes={num_cubes}, checked shift labels={n_wraptest}, "
+          f"convolution (p,p',support,zero)={audit}")
+
+
 if __name__=="__main__":
     growth_original(0)
     growth_original(-5)
@@ -327,3 +397,4 @@ if __name__=="__main__":
     signed_planar_menu()
     third_difference_independent_pitches()
     complete_rank_two_frequency_ap()
+    third_difference_proper_mixed_rank()
