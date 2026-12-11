@@ -113,3 +113,19 @@ function endpoints(){
 }
 endpoints();
 console.log('PASS literal residue colors align different prime permutations on actual score layers');
+
+function matchingSuccess(){
+  const P=[11,13,17],R=P.reduce((u,p)=>u*BigInt(p),1n);
+  const x=1n,z=1n+R,y=2n,w=2n+2n*R;
+  const a=w*w-y*y,b=x*x-z*z;
+  const X=[a+x,a-x,b+y,b-y],Y=[a+z,a-z,b+w,b-w];
+  assert.equal(score(X),score(Y));assert.equal(score(X,-3),score(Y,-3));assert.ok(proper(X,Y));
+  for(const p of P){
+    assert.equal(modKey(X,p),modKey(Y,p));
+    assert.deepEqual(X.map(u=>residues(u,p)),Y.map(u=>residues(u,p)));
+    assert.equal(new Set(X.map(u=>residues(u,p))).size,4);
+  }
+  assert.equal(colorExp(X,Y,P),12);
+  console.log(JSON.stringify({genuineAlignedThreePrimeWord:true,P,R:String(R),score:String(score(X)),keptColorDenom:String(4n**12n),exactNonzeroCorrespondingChords:X.map((u,i)=>String(f(u)-f(Y[i])))}));
+}
+matchingSuccess();
