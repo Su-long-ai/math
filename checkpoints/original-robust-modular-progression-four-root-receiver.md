@@ -89,3 +89,27 @@ For Haar measure normalized on an actual high set $E$, TV here is precisely $1-|
 **Arbitrary positive lag weights.** The diffusive proof also applies to any one common probability $\lambda$ of polynomial-height integer lags with $W_\lambda=1/\sum\lambda(t)^2$. Modulo a test $q$ one can even use variance about an arbitrary center: choose real representatives around it, and use an interval about the *mean of their sum*, so symmetry of the chosen representatives is unnecessary. In the Fourier step put $\psi=\widehat\lambda$ and take unit phase $\zeta(\theta)=\psi(\theta)/|\psi(\theta)|$ on the high set for $|\psi|$. The mean of $|e(t\theta)-\zeta(\theta)|^2$ is $2(1-|\psi|)$, and telescope products against $\zeta(\theta)^k$. Apply Bessel to the modulated cutoff. This preserves a constant fraction of $\lambda$ in one ordinary AP; it need not preserve a constant fraction of $\nu$. A density domination $\lambda\le J\nu$ costs $J$ in the actual raw-root transfer. In particular for the matched octet law $\lambda(t)=r(t)^2/T_B$, the effective support is $T_B^2/\sum r(t)^4$, **not** $m^8/T_B$. Reweighting the original stock is no license to interchange these laws.
 
 The [independent integer, analytic and offset audit](https://github.com/Su-long-ai/math/blob/235cb19b1a0eff6c2d5aed26fd924eda93a5cfe3/notes/support-robust-four-root-modular-sieve-regression.md) checks a real nonsymmetric reweighting, arbitrary modular center, true root octet ledger and the diffusive/Bessel steps; [GitHub Actions PASS](https://github.com/Su-long-ai/math/actions/runs/48792057878/job/150007430053). This validates finite regression identities, not the unrestricted asymptotic estimate.
+
+## Sharper ordinary-progression obstruction on a true ratio-extremal input
+
+For the unrestricted **upper** one may also choose an actual subalphabet $B$ maximizing $T_8(C)/|C|^\beta$ over nonempty $C$ of the input, for example $\beta=5$. If the original input has fixed-power excess then this subalphabet still has fixed-power excess and polynomial height relative to $m=|B|$: the binary divisor bound gives $T_8(B)\le M^{o(1)}m^6$. Do not claim the original preselected band or native ledger is invariant under this choice; analyze the selected actual alphabet in its own right.
+
+On this input, any $C\subset B$ with $|C|=em$ satisfies
+\[
+ \|F_C\|_8 \ge [1-(1-e)^{\beta/8}]\|F_B\|_8\gg_\beta e\|F_B\|_8.
+\]
+This is Minkowski and hereditary optimality on the **complement** $B\setminus C$, not a false lower obtained by dropping terms in an oscillatory sum. If $f(C)$ is in one ordinary progression of $O(R)$ terms, the fixed-cubic raw progression inverse covers $C$ by $M^{o(1)}$ raw progressions of one common integer pitch, each of index length $O_f(1+R^{1/3})$. Hence $|C-C|\le M^{o(1)}(1+R^{1/3})$. The [original all-amplitude raw-projection theorem](original-cubic-eighth-raw-projection-slices.md) gives $T_8(C)\le M^{o(1)}|C|^4(1+R^{1/3})$. Combining,
+\[
+        1+R^{1/3}\ \ge\ M^{-o(1)}\, e^4\,T_B/m^4 .
+\]
+In particular any inverse-sieve result above trapping a **constant** fraction of the original four-root occurrences in one AP must have $R\ge m^{-o(1)}(T_B/m^4)^3$, by freezing three actual roots. This is larger than the plain cubic-root threshold $m^3$ by a fixed power if $T_B=m^{5+\delta}$. No separation condition on the pitch or on the subset is assumed. (It is enough to use the same hereditary comparison with fixed constants whenever its right side stays positive for the retained fraction.)
+
+For polynomial ordinary-prime scales $y$ with $y/W$ power-large and $\sqrt{yW}$ a fixed power below $(T_B/m^4)^3$, the same diffusive argument with $R=c\sqrt{yW/\log y}$ therefore gives a mean best primitive deficit $\gg W/(y\log y)$. For $T_B=m^{5+\delta}$ the upper extent for $y$ is now $m^{3+7\delta}$ with fixed margins, rather than the extent $m^{3+\delta}$ from the point-count bound alone. For a nonconstant captured occurrence fraction $e$, retain its displayed power cost; a near-full score and the matched-octet law are not automatically constant-fraction occurrences.
+
+There is also a useful direct phase transfer on this same ratio-extremal input. Put $\eta=1-|F_B(u)|/m$ and choose the common unit phase $c$ at $u$. The mean over true roots of $|e(f(x)u)-c|^2$ is $2\eta$. For $z>0$ the exceptional root fraction is therefore at most $\min(1,2\eta/z^2)$. Using positive coefficient majorization of the **integrated even moment**, the layer-cake triangle inequality gives, for $\beta>4$,
+\[
+ \|F_B(\cdot+u)-cF_B\|_8
+ \le \|F_B\|_8\int_0^2 \min(1,2\eta/z^2)^{\beta/8}\,dz
+ \ll_\beta \sqrt\eta\,\|F_B\|_8 .
+\]
+Indeed any complex coefficients of modulus at most one supported on a true subalphabet are majorized in $L^8$ by that subalphabet's unweighted sum. Consequently the genuine full octet autocorrelation $H_B(u)$ satisfies $1-H_B(u)/T_B\ll_\beta\eta$, by the $L^2$ difference of the fourth powers, Hölder and the elementary fourth-power difference inequality. Thus an actual power-near-unit root phase forces the unfiltered matched-eighth ledger almost all the way to its maximum, at **every amplitude** on the selected input. The reverse transfer without some occupancy hypothesis costs powers; if $|\operatorname{supp} r|\le K_0 W$, then Cauchy on the genuine four-root difference support gives $(1-|F_B(u)|^4/m^4)^2\le 2K_0(1-H_B(u)/T_B)$. None of these implications supplies excessively precise once-prime phases for unrestricted sparse roots.
