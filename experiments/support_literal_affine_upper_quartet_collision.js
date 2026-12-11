@@ -140,6 +140,54 @@ function trimAt(U,q) {
   assert.equal(erasures+Y+Z+m,W);
   return {kept,W,m,erasures,Y,Z};
 }
+function supplement(U) {
+  // A local case may not occur among the 16 weighted rectangle atoms.
+  // Build separate actual old-p-clean quartet inputs on the same A for
+  // coverage only; these are never mixed into the original rectangle law.
+  const p=U.p, q=5, groups=Array.from({length:p},()=>[]);
+  for(let i=0;i<U.A.length;i++)for(let j=i+1;j<U.A.length;j++){
+    const pair=[U.A[i],U.A[j]], score=pair.reduce((s,x)=>s+U.f(BigInt(x)),0n);
+    groups[U.qmod(score,p)].push({pair,score});
+  }
+  const vertices=[];
+  for(const g of groups){
+    let count=0;
+    for(const L of g){
+      if(count>=28)break;
+      for(const H of g){
+        if(count>=28)break;
+        const c=H.score-L.score;
+        if(c<=0n || H.pair.some(x=>L.pair.includes(x)))continue;
+        assert.equal(c%BigInt(p),0n);
+        vertices.push({U:[L.score],up:[H.pair],lo:[L.pair],c});
+        count++;
+      }
+    }
+  }
+  const caseOf=(x,y)=>{
+    const du=U.qmod(x.U[0]-y.U[0],q),dc=U.qmod(x.c-y.c,q), 
+      D=j=>mod(x.up[0].reduce((a,b)=>a+b**j,0)-y.up[0].reduce((a,b)=>a+b**j,0),q);
+    return [(D(1)!==0?'quadratic':D(2)!==0?'linear':'sameUpper')+(du===0?'ZeroLower':'NonzeroLower'),du===0&&dc!==0];
+  };
+  const found=new Map();
+  for(let j=0;j<vertices.length&&found.size<7;j++)for(let i=0;i<j&&found.size<7;i++){
+    const a=vertices[i],b=vertices[j], [c,cross]=caseOf(a,b);
+    if(!found.has(c))found.set(c,[a,b]);
+    if(cross&&!found.has('crossGapSameLower'))found.set('crossGapSameLower',[a,b]);
+  }
+  assert.equal(found.size,7);
+  const tag=x=>({lower:x.lo[0],upper:x.up[0],score:String(x.U[0]),c:String(x.c)});
+  return Object.fromEntries([...found].map(([key,[a,b]])=>{
+    const d=factorCase(a,b,0,q,U,null);
+    let count=0;
+    for(let K=0;K<q;K++)for(let S=0;S<q;S++){
+      const [k,s]=crt(K,S,0,q,p,U.N), w=z=>z.U[0]+z.up[0].reduce((o,x)=>o+U.f(k*BigInt(x)+s),0n);
+      if(U.qmod(w(a)-w(b),q)===0)count++;
+    }
+    assert.equal(count,d.exact);
+    return [key,{solutions:count,A:tag(a),B:tag(b)}];
+  }));
+}
 function run(U){
   const W=U.data.reduce((s,x)=>s+x.w,0n), tallies={}, comparisons=[];
   for(const q of [5,7,11,13,17,19,23,29,31,37,43,257].filter(q=>q!==U.p)){
@@ -191,9 +239,7 @@ function run(U){
       publicCRTExampleQuartetScores:witness[0].map(String)};
     comparisons.push(out);
   }
-  for(const k of ['sameUpperNonzeroLower','linearNonzeroLower','quadraticNonzeroLower','crossGapSameLower'])
-    assert(tallies[k]>0,k+' was not exercised by actual data');
   return {N:U.N,oldP:U.p,kappa:U.kap,rawCenter:U.a,quadraticCoefficient:-3*U.a,
-    records:U.data.length,crtAlphabetSize:5*U.N,cases:tallies,comparisons};
+    records:U.data.length,crtAlphabetSize:5*U.N,rectangleCases:tallies,separateActualQuartetCases:supplement(U),comparisons};
 }
 console.log(JSON.stringify({priorHash,pure:run(phys(pure,0)),nonpure:run(phys(nonpure,2)),finiteOnly:true}));
