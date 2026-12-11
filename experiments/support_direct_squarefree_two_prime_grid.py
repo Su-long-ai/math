@@ -35,12 +35,16 @@ def proper_hist(scores):
                 by_lag[s - t].append((i, j, k, l))
 
     def proper(positive, negative):
-        left = {0}
-        right = {0}
+        left = [0]
+        right = [0]
         for i, j in zip(positive, negative):
-            left |= {s + scores[i] for s in left}
-            right |= {s + scores[j] for s in right}
-        return left & right == {0, sum(scores[i] for i in positive)}
+            left += [s + scores[i] for s in left]
+            right += [s + scores[j] for s in right]
+        total = sum(scores[i] for i in positive)
+        if not total or any(a.count(t) != 1 for a in (left, right)
+                            for t in (0,total)):
+            return False
+        return set(left) & set(right) == {0,total}
 
     result = Counter()
     for t, presentations in by_lag.items():
@@ -318,6 +322,65 @@ def kernel_axis_small_primary():
           f"distinct primitive fixed-H/amplitude whole-box winners={len(winners)}")
 
 
+def true_compact_stock_past_self():
+    # Centering the real cubic roots leaves genuinely short physical phases
+    # while retaining enough room for two nonprincipal complementary marks.
+    C = tuple(range(-10, 0)) + tuple(range(1, 11))
+    AA = C + (11,)
+    s = tuple(x**3 for x in C)
+    aa_s = tuple(x**3 for x in AA)
+    n = len(C)
+    r = lag_hist(s)
+    zero = r[0]
+    T = sum(a*a for a in r.values())
+    W = n**8 / T
+    proper = proper_hist(s)
+    assert zero**2 < T and all(a <= r[t]**2 for t,a in proper.items())
+    assert len(r) <= 8*W  # fixed compact host on the actual lag ledger
+    bank = [p for p in range(19, n*n)
+            if p*zero < n**4 and T/p < zero**2 and
+            all(p%b for b in range(2, int(p**0.5)+1)) and
+            any(t % p == 0 for t in proper)]
+    candidates = []
+    for p,q in combinations(bank,2):
+        J = p*q
+        if 2*max(abs(t) for t in r) >= J:
+            continue
+        a,b = filt(proper,p,q),filt(proper,q,p)
+        if a and b and realft(a,1,J) > 0 and realft(b,1,J) > 0:
+            candidates.append((p*q,p,q,a,b))
+    assert candidates, (T, zero, bank, len(proper))
+    J,p,q,a,b = max(candidates,key=lambda z:z[0])
+    assert gcd(1,J)==1 and p != q
+    traces = []
+    for v,other,stock in ((p,q,a),(q,p,b)):
+        # U has no exact zero in its mass, K has no exact zero in its labels.
+        hit = {t:b for t,b in r.items() if t and t % v == 0}
+        U,K,S = sum(hit.values()),len(hit),sum(b*b for b in hit.values())
+        assert U >= n**4/v-zero > 0
+        assert S*K >= U**2
+        assert K <= 8*W/v and S >= 0.30*T/v
+        assert T/v < zero**2
+        signed = realft(stock,1,J)
+        assert_close(signed,realft({t//v:b for t,b in stock.items()},1,other))
+        assert signed > 0.60*sum(stock.values())
+        assert all(t % other != 0 and (t//v) % other != 0 for t in stock)
+        traces.append((v,U,K,S,sum(stock.values()),round(signed,5)))
+    eps = 1/(8*max(aa_s))
+    assert 2*eps-1/J > 0
+    assert fsq(aa_s,1,J)**0.5/len(AA) > 0.90
+    assert fsq(s,1,J)**0.5/n > 0.90
+    # The above real interval and its translate witness physical overlap on
+    # actual A, not on a separate synthetic frequency stock. The score box
+    # contains every true C label and is small on this same displacement.
+    assert (max(s)-min(s))/J < 0.20
+    print(f"past-self compact C: roots={n}, A={len(AA)}, exact r(0)^2={zero**2}, "
+          f"T={T}, W={W:.4f}, unit d=1/{J}, marks={p},{q}; "
+          f"T/p={T/p:.4f}, T/q={T/q:.4f}")
+    print(f"true compact C native (v,U,K,S,proper,signed)={traces}; "
+          f"actual original overlap={2*eps-1/J:.8f}")
+
+
 def main():
     ra, rb = lag_hist(A3), lag_hist(B3)
     assert sum(ra.values()) == len(A)**4 and sum(rb.values()) == len(B)**4
@@ -428,6 +491,7 @@ def main():
     whole_generator(p, q, ell)
     kernel_axis_rebase()
     kernel_axis_small_primary()
+    true_compact_stock_past_self()
 
 
 if __name__ == "__main__":
