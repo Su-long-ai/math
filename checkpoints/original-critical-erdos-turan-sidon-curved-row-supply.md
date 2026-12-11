@@ -29,3 +29,48 @@ The same linear-capacity supplier applies to raw sequences on \(1\le j\le N\) of
  x_j=P(j)+\sum_{\nu=1}^m c_\nu\lfloor g_\nu(j)\rfloor
 \]
 when the assigned raw values are distinct integers (or the permitted sparse assignment is used), \(P\) is a polynomial of fixed degree \(d\ge2\), and on the interval the real functions satisfy \(|g_\nu''|\ll 1/N\). The integer coefficients \(c_\nu\), offsets, and first derivatives need not be bounded by a constant. With block length \(\asymp \sqrt N\), choose \(H\asymp N^{1/(2m+2)}\). Simultaneous Dirichlet approximation on each block gives \(q\le H^m\) and integer \(a_\nu\) with \(|qg_\nu'(j_0)-a_\nu|\ll1/H\). There are \(O(H^m+\sqrt N/H)=O(\sqrt N/H)\) residue/chunks per block. Taylor's real remainder is uniformly bounded; on each chunk every \(\lfloor g_\nu(j)\rfloor-a_\nu t\) therefore takes \(O(1)\) values. Group by the full \(m\)-tuple of actual integer remainders. No monotonicity or intersections of contiguous level intervals are assumed. One obtains \(O_m(N/H)\) genuine raw degree-\(d\) polynomials, hence true score degree \(3d\), at linear capacity. If \(N\asymp n\) and \(3d>2m+2\), the same theorem gives a fixed-power gain over \(n^6\), as long as the physical height is polynomial in \(n\). This is a sufficient real quotient structure, not a parametrization supplied by all Sidon sets.
+
+
+## Stronger: fold the quotient digits into a fixed finite group, including *all* rotations
+
+The \(1/64\) saving above can be doubled for the original alphabet, and a fixed power survives uniformly for all the Sidon variants
+\[
+ x_j=2pj+[a j^2+bj+c]_p,\quad j\in\mathbb F_p,\quad a\ne0.
+\]
+Here \([\,]_p\) means the canonical representative from 0 to \(p-1\), including for the first index \(j\). The same elementary sum-and-sum-of-squares proof works after subtracting the linear and constant coefficients. On the original alphabet (or any \(a\) with a bounded signed representative of its square class),
+\[
+ T_8\ll_\epsilon p^{6-1/32+\epsilon}.
+\]
+Uniformly for *all* \(a,b,c\),
+\[
+ \boxed{T_8\ll_\epsilon p^{\,6-(1-1/(4\sqrt e))/32+\epsilon}.}\tag{2}
+\]
+In particular the simpler saving \(21/800\) holds. This is still not the unrestricted fifth-power conclusion, and it does not treat arbitrary Sidon sets solely on the basis of their energy.
+
+**Elementary finite-group digit lemma.** Suppose on an index block of length \(R\) every occupied raw value has the form
+\[
+ X(t)=P(t)+\sum_{\nu=1}^m c_\nu v_\nu(t)
+\]
+with \(\deg P=d\ge2\), \(v_\nu(t)\) integer, and \(v_\nu(t)\) within a fixed distance \(C\) of a real polynomial of degree \(<d\) on that block. The coefficients and the approximating polynomials are free to change between blocks. For simplicity assume the top coefficient of \(P\) is integral; the cleared-frequency argument of the preceding checkpoint also applies if it is rational. Let \(D=3d\). On
+\[
+ G=(\mathbb Z/(4R+1))\times(\mathbb Z/K)^m
+\]
+record only the graph vertex \((t\bmod(4R+1),v_1(t)\bmod K,\ldots,v_m(t)\bmod K)\), placing its true weighted phase there and zero elsewhere. Take fixed \(K>2^{d+1}(C+1)\); there is no need to locate short independent lattice vectors or approximate the linear slopes. The group has size \(O_{d,m,C}(R)\).
+
+On a contributing \(D\)-cube, each first-coordinate shift has a unique signed integer lift \(h_i\) of size \(<R\), since all endpoints belong to one real interval. The first coordinate on all vertices is therefore the actual affine sum of those shifts. Each \(v_\nu\), as a function on this Boolean cube, has degree at most \(d-1\): its mixed difference on *any* \(d\)-face is zero modulo \(K\), because the coordinate cube is affine modulo \(K\) and \(d\ge2\); its approximating polynomial has zero \(d\)-fold difference on the lifted face, so the actual integer mixed difference has magnitude at most \(2^d C<K\) and is exactly zero. Vanishing on every such face also kills all larger mixed differences by subtraction. Consequently the Boolean degree-\(d\) part of \(X(t)\) agrees with that of \(P(t)\). In the full \(3d\)-fold difference of the fixed cubic \(f(X)\), any term involving one of the floor digits instead of a leading \(P\) has total degree \(<3d\) on the cube; identifying repeated Boolean variables can only drop degree. The actual frequency, up to sign, is exactly \(D! A_3\operatorname{lc}(P)^3 \prod_i h_i\).
+
+For each fixed nonzero product the physical signed integer shifts have \(L_D\) possibilities, the remaining residue directions have at most \(K^{mD}=O(1)\) possibilities, and the base vertex has \(O(R)\) possibilities. Thus the \(U^D\) kernel has nonzero atom size at most \(L/R^D\). If \(h_i=0\), the two endpoints share the same true index \(t\), so on a nonzero cube all its other digit coordinates agree as well: that whole shift is zero in \(G\). The zero atom is \(O(1/R)\). Every kernel is nonnegative, at least the \(2^D\)-th power of its row mean as before. For \(O(n/R)\) blocks covering a full parameter interval of length \(O(n)\), testing against the original scalar fourth measure and interpolating gives the previous polynomial-row formula with \(H=R\). Unequal final blocks can be padded; the normalization uses available capacity, never pretends the padding consists of true roots.
+
+**Application and external input.** Choose a signed integer \(a_0\) in the square class of \(a\) modulo \(p\), and \(u\) with \(au^2\equiv a_0\bmod p\). For a square \(a\) take \(a_0=1\); when \(p\equiv3\bmod4\) one of \(\pm1\) always works. Otherwise [D. A. Burgess (1957), Theorem 2, p.107](https://www.cs.umd.edu/~gasarch/TOPICS/res/burgess.pdf#page=2) supplies a positive nonresidue \(a_0\ll_\varepsilon p^{1/(4\sqrt e)+\varepsilon}\) when needed. That theorem controls only this integer representative, not our moments. Reparametrize by the actual permutation \(j=[ut]_p\) and normalize \(b'=bu\bmod p,\ c'=c\bmod p\). Then
+\[
+ x_j= a_0t^2+(2pu+b')t+c'
+ -2p^2\left\lfloor ut/p\right\rfloor
+ -p\left\lfloor(a_0t^2+b't+c')/p\right\rfloor .
+\]
+These are actual integer identities, not a promotion of a first-power congruence to a higher modulus. On blocks of length \(R\asymp\sqrt{p/|a_0|}\), the first digit is within 1 of an affine function, the second is within a fixed constant of its affine tangent (including the rounding error). The lemma therefore gives true sextic frequency \(720 A_3a_0^3\prod h_i\) and the scalar upper
+\[
+ T_8\ll L p^6(p/R^6+1/R+1/R^2)^{1/16}\ll Lp^6 R^{-1/16}
+\]
+for the indicated \(a_0\). This proves (2), including the arbitrary rotations for which treating the first digit as its unfolded linear residue without its floor would be invalid.
+
+[Exact check of the introductory ordinary-row construction](https://github.com/Su-long-ai/math/actions/runs/48838485466/job/150171619537): four primes through \(65537\); all 65,536 occupied indices of the largest classical stock were assigned to their exact scalar chart. This finite check verifies the identities, not the asymptotic exponent.
