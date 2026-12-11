@@ -62,3 +62,63 @@ for(const p of [5n,7n,11n,13n]) {
   }
 }
 console.log(JSON.stringify({geometricSections,sharedQuadraticTrueLabels:labels,formalLow},null,2));
+
+// Genuine nonpure irreducible cubic orbit at κ=γ=1 and w=q/p=2.
+const C=Q(225n,256n), A=Q(3n,4n), mp=[Q(-8n,15n),Q(-8n,15n),Q(-4n,15n)];
+for(const N of [1n,2n,4n,8n]) for(const D of [1n,3n,5n,15n]) for(const sign of [-1n,1n]) {
+  const x=Q(sign*N,D);
+  assert.notEqual(add(cu(x),add(mul(mp[2],sq(x)),add(mul(mp[1],x),mp[0])))[0],0n);
+}
+function pzero(n){return new Array(n).fill(null).map(()=>Q(0n));}
+function pmul(x,y) {
+  const r=pzero(x.length+y.length-1);
+  for(let i=0;i<x.length;i++)for(let j=0;j<y.length;j++)r[i+j]=add(r[i+j],mul(x[i],y[j]));
+  return r;
+}
+function red(r0) {
+  const r=[...r0];
+  for(let i=r.length-1;i>=3;i--)for(let j=0;j<3;j++)r[i-3+j]=sub(r[i-3+j],mul(r[i],mp[j]));
+  return [...r,...pzero(3)].slice(0,3);
+}
+function vSolve(cols,y){
+  const R=[0,1,2].map(i=>[...cols.map(c=>c[i]),y[i]]);
+  for(let i=0;i<3;i++){
+    let j=i;while(j<3&&R[j][i][0]===0n)j++;
+    assert(j!==3);
+    [R[i],R[j]]=[R[j],R[i]];
+    const l=R[i][i];R[i]=R[i].map(z=>div(z,l));
+    for(let k=0;k<3;k++)if(k!==i){const m=R[k][i];R[k]=R[k].map((z,a)=>sub(z,mul(m,R[i][a])));}
+  }
+  return R.map(row=>row[3]);
+}
+function evalp(p,x){let a=Q(0n);for(let i=p.length-1;i>=0;i--)a=add(mul(a,x),p[i]);return a;}
+const traceValues=[];
+for(const t of [Q(1n),Q(2n),Q(13n,7n)]) {
+  const D=sq(t),L=add(mul(A,D),C);
+  const Xvec=[scale(-4n,D),Q(0n),scale(12n,mul(L,D))];
+  const Yvec=mp.map(c=>neg(mul(c,scale(36n,mul(L,sq(D))))));
+  const X2=red(pmul(Xvec,Xvec)), X3=red(pmul(X2,Xvec)), bases=[[Q(1n),Q(0n),Q(0n)],Xvec,X2];
+  const QY=vSolve(bases,Yvec), QX=vSolve(bases,X3);
+  const h=[...QX.map(neg),Q(1n)], poly=pmul(QY,QY);
+  const a=scale(-48n,sq(D)), b=mul(cu(D),sub(Q(-128n),scale(432n,sq(L))));
+  poly[3]=sub(poly[3],Q(1n));poly[1]=sub(poly[1],a);poly[0]=sub(poly[0],b);
+  const rem=poly.slice();
+  const quot=[Q(0n),Q(0n)];
+  for(let i=4;i>=3;i--){
+    quot[i-3]=rem[i];
+    for(let j=0;j<=3;j++)rem[i-3+j]=sub(rem[i-3+j],mul(quot[i-3],h[j]));
+  }
+  assert(rem.every(r=>r[0]===0n));
+  const Xprime=div(neg(quot[0]),quot[1]),Yprime=neg(evalp(QY,Xprime));
+  assert.deepEqual(sq(Yprime),add(cu(Xprime),add(mul(a,Xprime),b)));
+  const X=div(Xprime,D),Y=div(Yprime,cu(t));
+  const s=div(scale(12n,L),add(X,Q(4n))),d=div(mul(s,Y),scale(36n,L));
+  const x=div(add(s,d),Q(2n)),y=div(sub(s,d),Q(2n));
+  assert.deepEqual(add(add(cu(x),x),add(cu(y),y)),L);
+  assert.notDeepEqual(x,y);
+  const denom=x[1]*y[1]/gcd(x[1],y[1]), xi=x[0]*(denom/x[1]),yi=y[0]*(denom/y[1]);
+  const cInteger=xi**3n+yi**3n+denom*denom*(xi+yi);
+  assert.deepEqual(Q(cInteger,denom**3n),L);
+  traceValues.push({t:t.map(String),x:x.map(String),y:y.map(String),scaledNonpure:[String(xi),String(yi)], scaledK:String(denom*denom), scaledGap:String(cInteger)});
+}
+console.log(JSON.stringify({actualIrreducibleCubicTrace:traceValues},null,2));
