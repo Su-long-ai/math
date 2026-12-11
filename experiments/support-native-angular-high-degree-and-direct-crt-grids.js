@@ -452,7 +452,72 @@ function overlapStar(A,f){
     actualArmChains:chains,unionOccurrences:v,unionMatchedOctets:lambdaExact,totalOctets:T,
     occurrenceFraction:v/A.length**4,matchedFraction:lambdaExact/T,maxActualFrozenPrefix:maxRow};
 }
+
+function conditionedNativePitch(){
+  const p=13,B=[...Array.from({length:35},(_,i)=>i-17),-70,70];
+  const f=x=>x**3+x, reg=x=>mod(3*x*x+1,p)!==0;
+  const ds=[1,p,2*p], W=new Map(), rawZero=new Map();
+  let singular=0,regular=0,unfiltered=0,removed=0;
+  for(const a of B)for(const b of B)for(const c of B)for(const d of B){
+    const t=f(a)+f(b)-f(c)-f(d);
+    if(t%p)continue;
+    ++unfiltered;
+    if([a,b,c,d].some(x=>!reg(x)))++singular;
+    if(!t||new Set([a,b,c,d]).size<4){++removed;continue;}
+    if([a,b,c,d].some(x=>!reg(x)))continue;
+    ++regular;
+    W.set(t/p,(W.get(t/p)||0)+1);
+  }
+  assert(regular>0&&singular>0&&regular+singular<=unfiltered);
+  const cases=[];
+  for(const step of ds){
+    let native=p,q=step;
+    while(q%p===0){q/=p;native*=p;}
+    let tested=0,multiClass=0;
+    for(const [name,w] of [...W].filter(([t])=>Math.abs(t)<=150).slice(0,24)){
+      const r0=name-step*18,terms=42;
+      const inside=t=>t>=r0&&t<=r0+step*(terms-1)&&(t-r0)%step===0;
+      const total=[...W].reduce((v,[t,k])=>v+(inside(t)?k:0),0);
+      let actual=0,maxFrozen=0;
+      for(const a of B)for(const b of B)for(const c of B){
+        if(!reg(a)||!reg(b)||!reg(c)||new Set([a,b,c]).size<3)continue;
+        const actualRows=B.filter(d=>{
+          if(d===a||d===b||d===c||!reg(d))return false;
+          const t=f(a)+f(b)-f(c)-f(d);
+          return t&&t%p===0&&inside(t/p);
+        });
+        actual+=actualRows.length;
+        maxFrozen=Math.max(maxFrozen,actualRows.length);
+        const classes=new Map();
+        for(const d of actualRows){
+          const s=f(a)+f(b)-f(c)-p*r0;
+          assert.equal(mod(f(d)-s,p*step),0);
+          const j=mod(d,p),k=mod(d,native);
+          if(classes.has(j))assert.equal(classes.get(j),k);
+          classes.set(j,k);
+        }
+        assert(classes.size<=3);
+        if(classes.size>1)++multiClass;
+      }
+      assert.equal(actual,total);
+      assert(maxFrozen*B.length**3>=total&&w>0);
+      ++tested;
+    }
+    cases.push({lagStep:step,trueScoreStep:p*step,regularLiftPitch:native,tested,multiClass});
+  }
+  // The entire p² class may contain several true singular roots with
+  // the same mod-p name and same f mod p², invalidating simple Hensel.
+  for(const a of B)if(!reg(a)){
+    const k=mod(a,p)+':'+mod(f(a),p*p);
+    if(!rawZero.has(k))rawZero.set(k,new Set());
+    rawZero.get(k).add(mod(a,p*p));
+  }
+  assert([...rawZero.values()].some(v=>v.size>1));
+  assert(cases.every(a=>a.tested>0));
+  assert([0,-70,70].every(x=>reg(x)&&f(x)%(2*p*p)===0));
+  return {sublinearIdentityPrime:p,rawRoots:B.length,unfiltered,singular,removed,regular,cases};
+}
 const overlapCubic=[-11,-10,-8,-7,-5,-3,-2,-1,0,1,2,4,7,8,10,12];
 console.log(JSON.stringify({outcomes,alias,chord:chordAudit(),endpoint:endpoint(),
   progressionOverlap:{pure:overlapStar(overlapCubic,x=>x**3),
-    nonpure:overlapStar(overlapCubic,x=>x**3+2*x)}},null,2));
+    nonpure:overlapStar(overlapCubic,x=>x**3+2*x),conditionedNativePitch:conditionedNativePitch()}},null,2));
