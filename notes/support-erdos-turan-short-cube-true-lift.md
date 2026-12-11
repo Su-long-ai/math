@@ -103,6 +103,38 @@ Combine \(\int|F|^4\le V_0\) with Hölder at weight \(1/16\) on
 the 68th moment. This gives \(Lp^6(p/H^6+H^{-1}+H^{-2})^{1/16}\),
 which is (1) for \(H\asymp\sqrt p\).
 
+The true ET spacing \(x_{j+1}-x_j\ge p+1\) makes the signed
+nonzero contraction substantially smaller than needed above.
+In a real pair-score window of diameter \(W\), reserve a raw
+coordinate on the largest modulus dyad \(D\ge p\). There
+are \(O(\min(p,D/p))\) choices for the other coordinate, and
+on each fixed choice the remaining real monotone interval has
+length \(O_f(\min(D,W/D^2))\). Spacing gives a contribution
+\[
+       \ll L\big(p + p^{-2}\min(D^2,W/D)\big)
+       \ll L(p+W^{2/3}/p^2).
+\]
+This works for any window offset; no modular spacing for
+\(f(x_j)\) or for amplitudes is claimed. Thus fixing the two
+early roots bounds \(\sum_{|b|\le H^6}V_{6!A b}\ll Lp^3\)
+at \(H\asymp\sqrt p\). The genuine Fourier contraction
+\(\int |F|^4(Q-Q_0)\) of the nonzero product modes alone is
+\(O(L)\), also if \(Q\) is shifted by an arbitrary real angle.
+One cannot infer a positive lower for this signed quantity.
+
+In fact for the unweighted full alphabet the zero comparison
+has the exact larger scale up to \(L\). Choose a populated box
+of size \(\gg p\) and impose one zero horizontal step (weight
+\(1/H\)). The remaining five occupied dimensions are the short
+box cube test of that box's indicator, hence their mean is
+bounded below by a constant by the same box Jensen argument.
+All zero-product terms of the unweighted test are nonnegative
+and independent of \(\theta\). It follows that \(Q_0\gg1/H\)
+and \(\int |F|^4 Q_0\gg p^{3/2}\) by the actual fourth-moment
+diagonal. Thus the zero term really dominates this particular
+whole fourth-measure proof; improving it requires more than
+controlling all its nonzero atom incidences.
+
 The same proof allows an integer quadratic residue digit
 \([a j^2+bj+c]_p\): the mixed second integer becomes
 \(2a h_i h_k\), the sixth frequency in (2) is multiplied by

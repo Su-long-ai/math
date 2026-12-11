@@ -41,7 +41,7 @@ const sixth=(base,h,isShort)=>{
       assert.equal(js[i|(1<<a)]-js[i],h[a]);
       if(isShort)for(let b=a+1;b<6;b++)if(!(i&(1<<b))) {
         const ia=i|(1<<a), ib=i|(1<<b), iab=ia|(1<<b);
-        assert.equal(r[js[iab]]-r[js[ia]]-r[js[ib]]+r[js[i]],2*h[a]*h[b]);
+        assert.equal(r[js[iab]]-r[js[ia]]-r[js[ib]]+r[js[i]],2*h[a]*h[b]+0);
       }
     }
   }
