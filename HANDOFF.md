@@ -1,3 +1,7 @@
+# Current: fixed raw and coupled families, still no unrestricted count
+
+[High-shell actual carries](checkpoints/original-cubic-high-raw-shell-carry-and-compact-occupancy.md) give a new unconditional separation bound on the original stock plus a sharper compact-core occupancy test, complementary to [two-anchor cubic predictions](checkpoints/original-two-anchor-arbitrary-cubic-separable-readings.md). A [genuinely fully cross-coupled fixed interaction](https://github.com/Su-long-ai/math/blob/4004e69d47c13a7c726d837f41aa5acffdcb0f27/notes/support-original-full-rank-bilinear-cubic-octets.md) also has an absolute target-scale count. Seek an unconditional supplier for a small menu or an upper for the remaining far-separated, full-rank population; no measurement is implied by the original equality alone.
+
 # Deterministic fixed-input branch
 
 [Two true adaptive anchors](checkpoints/original-two-anchor-arbitrary-cubic-separable-readings.md) control one more nonredundant separable equation, even of cubic degree and mixed slopes. A putative fixed-input excess lives almost entirely on full-rank small-digit words avoiding all such subpower prediction menus; beware that digit independence is not independence of the actual strides. The optional modular ledger allows a reading selected from each prefix's own menu, with the additive error involving the true original moment.
