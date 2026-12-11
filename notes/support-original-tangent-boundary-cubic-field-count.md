@@ -2,11 +2,13 @@
 
 **Unrestricted scalar eighth moment remains open.** Let \(F(z)=z^3+\kappa z\) be the monic integral centered form of a fixed cubic, \(n=|A|\), and the true signed inputs have height \(O(M)\). Fix any three literal signed slots of an original eight-root conservation record. Off the already payable repeated/opposite aliases, finitely many singular levels, and zero triple score, they produce an intrinsic cubic number field defined below. For \(B\ge2\), the total true stock on which this field has absolute discriminant at most \(B\) is bounded by
 \[
-   n^5\exp\!\left(C\,\log(2B)\log\log(3M)\right).
+   n^5\exp\!\left[
+        C\,\log(2B)\left(1+\log\left(1+\sqrt{\frac{\log(3M)}{\log(2B)}}\right)\right)
+      \right].
 \]
 In particular for every \(\eta>0\) there is \(c_\eta>0\) such that the entire original class with
 \[
-  |\Delta_K|\le\exp\!\left(c_\eta\frac{\log(3M)}{\log\log(3M)}\right)
+  |\Delta_K|\le M^{c_\eta}
 \]
 costs \(O_\eta(M^\eta n^5)\). This is an **unmarked** cross-field sum. Neither an advance list of possible fields nor a splitting condition on any previous prime is assumed.
 
@@ -61,11 +63,15 @@ To remove \(S=0\) in the original octet ledger, first expose the entire opposite
 
 ## 3. Uniform bounded-height packing on the fixed Fermat curve over a given cubic field
 
-The actual coefficients \(U,V,W\) have polynomial height, so each of the degree-three boundary points \(\xi\) has projective logarithmic height \(O(\log(3M))\): eliminate one coordinate using the line and use the three-term homogeneous polynomial \(G\) above of bounded degree and polynomial coefficient height. No coordinate of \(\xi\) can be zero, since a boundary point on an axis-plane section of the Fermat cubic has degree at most two. A fixed Weierstrass model of \(E\) thus gives canonical height \(\hat h(\xi)\ll 1+\log(3M)\). The usual canonical-versus-Weil bound for a fixed elliptic model is uniform in the number field (see [Silverman, canonical heights and Mordell–Weil lattice](https://swc-math.github.io/aws/2024/2024SilvermanOutline.pdf)). Northcott at fixed degree gives a positive lower bound for \(\hat h\) of non-torsion points of degree at most three, independent of the cubic field, and a fixed bound on the torsion of these fields. The quadratic Mordell–Weil norm therefore allows at most
+The actual coefficients \(U,V,W\) have polynomial height, so each of the degree-three boundary points \(\xi\) has projective logarithmic height \(O(\log(3M))\): eliminate one coordinate using the line and use the three-term homogeneous polynomial \(G\) above of bounded degree and polynomial coefficient height. No coordinate of \(\xi\) can be zero, since a boundary point on an axis-plane section of the Fermat cubic has degree at most two. A fixed Weierstrass model of \(E\) thus gives canonical height \(\hat h(\xi)\ll 1+\log(3M)\). The usual canonical-versus-Weil bound for a fixed elliptic model is uniform in the number field (see [Silverman, canonical heights and Mordell–Weil lattice](https://swc-math.github.io/aws/2024/2024SilvermanOutline.pdf)). Northcott at fixed degree gives a positive lower bound for \(\hat h\) of non-torsion points of degree at most three, independent of the cubic field, and a fixed bound on the torsion of these fields. For this fixed Fermat elliptic curve there is a stronger minimum spacing depending on the **field's** discriminant. The rational points, the three flexes, are torsion. Every non-torsion point in a cubic \(K\) is therefore nonrational, and a nonrational coordinate ratio \(\alpha\) generates \(K\) because cubic fields have no intermediate fields. The primitive minimal polynomial of \(\alpha\) has logarithmic coefficient height \(O(h(\alpha)+1)\), and \(h(\alpha)\le h(P)+O(1)\). Multiplying \(\alpha\) by its polynomial's leading coefficient gives an integral generator with a monic polynomial of comparable logarithmic height. The field discriminant is at most the absolute discriminant of this integral generator, so
 \[
-       O\bigl((1+C\sqrt{\log(3M)})^{\,\mathrm{rank}\,E(K)}\bigr)
+               \log|\Delta_K|\ll h(P)+1\ll \hat h(P)+1.
 \]
-such points by Euclidean packing; differences within \(E(K)\) still have degree at most three, so the uniform lower bound applies to the packing. The count is valid for any abstract representative \(K\) of the predicted field isomorphism class. A boundary point with that residue field can be transported to \(E(K)\) by some isomorphism, and at least two of its three conjugates recover the unique true tangent line.
+For bounded \(|\Delta_K|\) the previously uniform Northcott gap absorbs the additive constant. Thus every nonzero lattice vector of the Mordell–Weil free part has quadratic norm at least a constant times \(\sqrt{\log(2|\Delta_K|)}\). The packing gets the improved bound
+\[
+ O\left(\left(1+C\sqrt{\frac{\log(3M)}{\log(2|\Delta_K|)}}\right)^{\mathrm{rank}\,E(K)}\right).
+\]
+Differences within \(E(K)\) still lie in \(E(K)\), so this discriminant-dependent lower bound on spacing applies to the whole packing. The count is valid for any abstract representative \(K\) of the predicted field isomorphism class. A boundary point with that residue field can be transported to \(E(K)\) by some isomorphism, and at least two of its three conjugates recover the unique true tangent line.
 
 We record a weak but uniform elementary rank bound sufficient for the low-discriminant claim:
 \[
@@ -79,6 +85,15 @@ Finally Minkowski puts an integral ideal representative of every class under \(O
 
 There are at most \(B^{O(1)}\) cubic fields of absolute discriminant at most \(B\), even without a precise cubic-field asymptotic. For example the Minkowski lattice of the ring of integers has covolume \(O(B^{1/2})\) and first successive minima bounded below, since any nonzero algebraic integer has nonzero integral norm. Minkowski's successive minima bound gives a nonrational integer generator with every archimedean conjugate \(O(B^{1/2})\); any nonrational element generates a cubic field. The integer coefficients of its minimal polynomial are \(B^{O(1)}\), giving the elementary polynomial count.
 
-Fix the entire actual opposite quartet and one true marked signed root in the other shore, as above. These \(n^5\) legitimate early choices fix \(S\). For any possible field of discriminant at most \(B\), the packing estimate and rank bound give at most \(\exp(O(\log(2B)\log\log(3M)))\) possible boundary points, hence at most that many true completions by the gradient-score recovery. Sum over the polynomial number of fields; it is absorbed by the same expression. This proves the unmarked upper asserted above. Alternatively a supplied finite list of fields of rank at most \(r\), with no coefficient-height restrictions, gives the corresponding packing bound \((1+C\sqrt{\log(3M)})^r\) per field without a discriminant condition.
+Fix the entire actual opposite quartet and one true marked signed root in the other shore, as above. These \(n^5\) legitimate early choices fix \(S\). For \(b=\log(2|\Delta_K|)\) the packing and rank bound give at most
+\[
+    \exp\!\left(O\left(b\log\left(1+C\sqrt{\log(3M)/b}\right)\right)\right)
+\]
+possible boundary points, hence at most that many true completions. The function \(b\mapsto b\log(1+C\sqrt{\log(3M)/b})\) is increasing for positive \(b\), since \(\log(1+u)\ge u/(1+u)\). Sum over the polynomial number of fields, multiplying by \(\exp(O(\log(2B)))\), to get the displayed unmarked bound. For \(B=M^{c_\eta}\), the exponent divided by \(\log(3M)\) is \(O(c_\eta+c_\eta\log(1+C/\sqrt{c_\eta}))\), which tends to zero with \(c_\eta\). This proves the fixed-power cutoff. If \(M\le n^H\), choose \(\eta<\delta/H\): a hypothetical \(T_8=n^{5+\delta}\) excess must avoid this entire class, even imposing the conclusion on all 56 distinct actual choices of a literal triple. The exclusion is by a finite union, not by changing the physical octet. Alternatively a supplied finite list of fields of rank at most \(r\), with no coefficient-height restrictions, gives the corresponding packing bound \((1+C\sqrt{\log(3M)})^r\) per field without a discriminant condition.
 
 A hypothetical original excess at fixed polynomial height must therefore largely live on **large-discriminant** intrinsic tangent fields. There is no general assertion that the original data produces a small field or that those variable high-discriminant fields mix at a common original or checking prime. This result is a true upper on one class, not a proof of the unrestricted moment.
+
+
+## Exact GitHub regression
+
+[Run 48786439552, job 149987918817](https://github.com/Su-long-ai/math/actions/runs/48786439552/job/149987918817) at [fa1c477e](https://github.com/Su-long-ai/math/commit/fa1c477ec9a0c9d130ab81843b484b38a66a014d) constructs the binary cubic from every one of the 56 genuine three-slot choices on each of the pure and nonpure (\(\kappa=-154\)) equal-score true octets. It checks the explicit discriminant identity, the pure four-factor identity, and finite-field no-root irreducibility certificates. It also exhausts 13,728 and 13,704 exact physical grade-ratio/score boxes, respectively, on a small signed palette; actual maximum multiplicity is one in both grids. These fixtures do not assert multiplicity one in general or simulate the Mordell–Weil bound.
