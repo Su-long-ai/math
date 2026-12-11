@@ -8038,3 +8038,170 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     mixedPathNotAFullRectangle:true
   });
 }
+
+/* Native positive columns with genuinely long 2-adic Pell return. */
+{
+  const prime=x=>{if(x<2)return false;for(let d=2;d*d<=x;++d)if(x%d===0)return false;return true;};
+  const f=x=>x**3n+x, gap=(a,b,x,y)=>f(a)+f(b)-f(x)-f(y);
+  const vals=[];
+  for(const t of [5,6,7,8]){
+    const m=2n**BigInt(t),D=2n*m*m,K=D**3n-1n+4n*(D-1n);
+    let pp=Math.ceil(Number(m)**1.5)+1;
+    while(!prime(pp)||D*(D**2n-1n)*K%BigInt(pp)===0n)++pp;
+    const p=BigInt(pp),inv2=(p+1n)/2n,iv3=(p%3n===1n)?(2n*p+1n)/3n:(p+1n)/3n;
+    let chosen;
+    for(let y=0n;y<p && !chosen;++y)for(let x=0n;x<p;++x){
+      if(mod(x*x-D*y*y-K*iv3,p)!==0n)continue;
+      const a=mod((x+1n)*inv2,p),b=mod((y-D)*inv2,p),xx=mod((x-1n)*inv2,p),yy=mod((y+D)*inv2,p);
+      if(new Set([a,b,xx,yy].map(z=>mod(f(z),p))).size<4||mod(f(xx)+f(yy),p)===0n)continue;
+      chosen=[x,y];break;
+    }
+    assert(chosen);
+    let X=chosen[0]+2n*p; if(X%2n===0n)X+=p;
+    let Y=D+2n+mod(chosen[1]-D-2n,p); if(Y%2n!==0n)Y+=p;
+    const A=[(X+1n)/2n,(Y-D)/2n,(X-1n)/2n,(Y+D)/2n], c=gap(...A);
+    assert(A.every(z=>z>0n)&&new Set(A).size===4);
+    assert(c!==0n&&c%p===0n&&new Set(A.map(z=>mod(f(z),p))).size===4);
+    assert(mod(f(A[2])+f(A[3]),p)!==0n);
+    let u=1n,v=0n, admiss=[], exactReturn=false;
+    const val2=a=>{assert(a!==0n);let h=0;while(a%2n===0n){a/=2n;++h;}return h;};
+    for(let j=1n;j<=m;++j){
+      [u,v]=[3n*u+4n*v,2n*u+3n*v];
+      assert.equal(val2(v),1+val2(j));
+      const coeff=X*v+m*Y*u;
+      if(coeff%m!==0n)continue;
+      admiss.push(j);
+      if(coeff%(2n*m)!==0n)continue; // Y' must remain even, not just integral
+      const XX=X*u+2n*m*Y*v,YY=coeff/m;
+      assert(XX>D**4n&&YY>D**4n);
+      assert.equal(XX*XX-D*YY*YY,X*X-D*Y*Y);
+      assert.equal(gap((XX+1n)/2n,(YY-D)/2n,(XX-1n)/2n,(YY+D)/2n),c);
+      exactReturn=true;
+    }
+    assert.deepEqual(admiss,[m/2n,m]); assert(exactReturn);
+    const palette=new Set(A), scores=new Set(A.map(z=>mod(f(z),p)));
+    for(let x=D/2n;x<D && palette.size<Number(m);++x){
+      const s=mod(f(x),p);if(scores.has(s))continue;scores.add(s);palette.add(x);
+    }
+    assert.equal(palette.size,Number(m));
+    assert.equal(new Set([...palette].map(z=>mod(f(z),p))).size,Number(m));
+    vals.push({m:String(m),D:String(D),p:pp,c:String(c),integralRawUnitStep:String(m),actualOldRootCount:palette.size});
+  }
+  console.log('critical native positive Pell columns with parametrically long integral returns',vals);
+}
+
+/* Nonpure genuinely moving native Pell charts with one common score-clean A+. */
+{
+  const prime=x=>{if(x<2)return false;for(let d=2;d*d<=x;++d)if(x%d===0)return false;return true;};
+  const rem=(x,p)=>((x%p)+p)%p, ff=(x,p)=>rem(x*x*x-7*x,p);
+  const J=[0,1,3,4,5,6,7,8,9];
+  function pick(p){
+    const inv2=(p+1)/2, sq=new Map();
+    for(let g=1;g<p;++g){const v=g*g%p,L=sq.get(v)??[];L.push(g);sq.set(v,L);}
+    let inv7=1;while(7*inv7%p!==1)++inv7;
+    const used=new Set(),charts=[];let basePts=0,doublePts=0;
+    const readings=(X,Y,g)=>{
+      const roles=[];let x=X,y=Y;
+      for(let j=0;j<=9;++j){
+        if(J.includes(j))roles.push(...[(x+g)*inv2,(y-2*g)*inv2,(x-g)*inv2,(y+2*g)*inv2].map(z=>rem(z,p)));
+        [x,y]=[rem(3*x+4*y,p),rem(2*x+3*y,p)];
+      }
+      return roles;
+    };
+    for(let X=0;X<p;++X)for(let Y=0;Y<p;++Y){
+      if(rem(164*X**3+558*X*X*Y+603*X*Y*Y+207*Y**3+28*X-84*Y,p)!==0)continue;
+      ++basePts;
+      const G=rem((3*(X*X-2*Y*Y)+28)*inv7,p);
+      for(const g of sq.get(G)??[]){
+        ++doublePts;if(charts.length===9)continue;
+        const coords=readings(X,Y,g), ss=coords.map(x=>ff(x,p));
+        if(new Set(ss).size!==36||ss.some(s=>used.has(s))||rem(ss[2]+ss[3],p)===0)continue;
+        const c0=rem(ss[0]+ss[1]-ss[2]-ss[3],p);
+        assert.equal(c0,0);assert.equal(rem(ss[2]+ss[3]-ss[6]-ss[7],p),0);
+        ss.forEach(s=>used.add(s));charts.push({X,Y,g});
+      }
+    }
+    return {p,basePts,doublePts,charts,used};
+  }
+  const chosen=[1009,2003,3001].filter(prime).map(pick).find(r=>r.charts.length>=5);
+  assert(chosen);
+  const {p,charts,used}=chosen, P=BigInt(p), q0=[3001,4001,5003].find(x=>x!==p&&prime(x)), q=BigInt(q0);
+  const nh=300, M=BigInt(nh*nh), cube=x=>x**3n-7n*x;
+  const raw=new Set(), attach=new Set(), sRows=[];
+  const max=(x,y)=>x>y?x:y;
+  const lift=(v,from)=>{let x=from+mod(BigInt(v)-from,P);if(x%2n!==0n)x+=P;return x;};
+  const lo=A=>cube(A[2])+cube(A[3]),up=A=>cube(A[0])+cube(A[1]);
+  const values=(X,Y,g)=>{
+    const out=new Map();let u=1n,v=0n;
+    for(let j=0;j<=9;++j){
+      const xj=u*X+2n*v*Y,yj=v*X+u*Y;
+      if(J.includes(j))out.set(j,[(xj+g)/2n,(yj-2n*g)/2n,(xj-g)/2n,(yj+2n*g)/2n]);
+      [u,v]=[3n*u+4n*v,2n*u+3n*v];
+    }
+    return out;
+  };
+  const ten=10n*M,tw=20n*M;
+  for(const r of charts){
+    const X=lift(r.X,tw),Y=lift(r.Y,ten),g=lift(r.g,M/50n),B=values(X,Y,g);
+    const A0=B.get(0),A1=B.get(1),c=up(A0)-lo(A0), k=lo(A1)-lo(A0);
+    assert(c>0n&&k>0n&&c%P===0n&&k%P===0n);
+    assert.equal(new Set([...B.values()].flat()).size,36);
+    for(const [j,A] of B){
+      assert(A.every(x=>x>0n));assert.equal(up(A)-lo(A),c);
+      for(const R of [A0,A1])assert.equal(up(R)+lo(A),lo(R)+up(A));
+      for(const x of A)(j<=4?raw:attach).add(x);
+    }
+    sRows.push({X,Y,g,B,c,k});
+  }
+  assert.equal(raw.size,16*charts.length);assert.equal(attach.size,20*charts.length);
+  const available=new Set(used);
+  const modScore=x=>Number(mod(cube(x),P));
+  for(let x=M;x<M+P&&raw.size<nh;++x){
+    const s=modScore(x);if(available.has(s))continue;available.add(s);raw.add(x);
+  }
+  assert.equal(raw.size,nh);
+  assert.equal(new Set([...raw,...attach]).size,nh+attach.size);
+  assert.equal(new Set([...raw,...attach].map(modScore)).size,nh+attach.size);
+  function jet(r,j){
+    let U=1n,V=0n;for(let d=0;d<j;++d)[U,V]=[3n*U+4n*V,2n*U+3n*V];
+    const {X,Y,g}=r,A0=r.B.get(0), Aj=r.B.get(j), d=x=>3n*x*x-7n;
+    // Derivatives of twice the actual S=c+u0+uj for all three literal lift variables.
+    const deg=3n*(X*X-2n*Y*Y)-21n*g*g+28n;
+    return [3n*g*X+d(A0[2])+U*d(Aj[2])+V*d(Aj[3]),
+      -6n*g*Y+d(A0[3])+2n*V*d(Aj[2])+U*d(Aj[3]),
+      deg/2n-d(A0[2])+2n*d(A0[3])-d(Aj[2])+2n*d(Aj[3])];
+  }
+  const det=(a,b,c)=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]);
+  let jTriple, witness;
+  for(const r of sRows)for(let a=5;a<=7;++a)for(let b=a+1;b<=8;++b)for(let c=b+1;c<=9;++c){
+    // Since the split g derivative above is displayed as an integer division, use an exact twice-jet
+    // to retain the factor 1/2 even on arbitrary p-grid representatives.
+    const twice=j=>{const d=jet(r,j);return [2n*d[0],2n*d[1],2n*d[2]+(3n*(r.X*r.X-2n*r.Y*r.Y)-21n*r.g*r.g+28n)%2n];};
+    if(mod(det(twice(a),twice(b),twice(c)),q)!==0n){jTriple=[a,b,c];witness=r;}
+  }
+  assert(jTriple&&witness);
+  let mass=0, trials=0;
+  for(const r of sRows){
+    const good=6n, target=mod(r.c+lo(r.B.get(0))+lo(r.B.get(jTriple[0])),q);
+    let count=0;
+    for(let i=0n;i<good;++i)for(let j=0n;j<good;++j)for(let h=0n;h<good;++h){
+      const B=values(r.X+2n*P*i,r.Y+2n*P*j,r.g+2n*P*h);
+      const c=up(B.get(0))-lo(B.get(0));
+      const S=c+lo(B.get(0))+lo(B.get(jTriple[0]));
+      if(mod(S,q)===target)++count;
+      ++trials;
+    }
+    assert(count<=3*Number(good*good));mass+=count;
+  }
+  const peak=[...raw,...attach].reduce(max,0n), theta=1/(10000*Number(peak**3n));
+  for(const A of [[...raw],[...raw,...attach]]){
+    let real=0;for(const x of A)real+=Math.cos(2*Math.PI*theta*Number(cube(x)));
+    assert(real>.999*A.length);
+  }
+  console.log('actual nonpure three-coordinate clean native Pell portfolio',{
+    oldPrime:p,freshPrime:q0,basePts:chosen.basePts,doublePts:chosen.doublePts,
+    charts:charts.length,n:raw.size,added:attach.size,peak:String(peak),theta,
+    jacobianActualColumns:jTriple,exactFreshGridTrials:trials,exactSliceHits:mass,
+    allOriginalAndAddedScoreClean:true, genuinePhysicalPellNotReflection:true
+  });
+}
