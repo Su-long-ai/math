@@ -5495,7 +5495,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
 
 {
   // Actual conditioned occurrence weights, including several different late progression steps.
-  const N=28,C=31,S=Array.from({length:N},(_,i)=>C*(i+1)),
+  const N=52,C=53,S=Array.from({length:N},(_,i)=>C*(i+1)),
         U=Array.from({length:9},(_,i)=>(C+1)*(i+1)),A=[...S,...U],n=A.length;
   const F=A.map(x=>x**3);
   assert.equal(new Set(A).size,n);
@@ -5506,10 +5506,10 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   for(let i=0;i<n;++i)for(let j=0;j<n;++j)for(let k=0;k<n;++k)
     triples.push([F[i]+F[j]-F[k],i<N&&j<N&&k<N]);
   const allEdges=new Map(), D=new Set(), receipts=[];
-  for(const [p,l] of [[5,2],[11,3],[17,4],[23,5]]){
+  for(const [p,l] of [[5,2],[11,3],[17,4],[23,8]]){
     assert.ok(p%3===2&&p<n&&(C*(C+1)*l)%p!==0);
     const d=C**3*l;
-    const rawPitch=p*C*(l===4?2:l);
+    const rawPitch=p*C*([4,8].includes(l)?2:l);
     const fold=Array(p).fill(0);for(const x of F)fold[modp(x,p)]++;
     const T=fold.reduce((s,x)=>s+x*x,0), maxDeg=n*T;
     const weights=Array(l).fill(0),deg=Array(n).fill(0);
@@ -5525,7 +5525,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       const h=t-F[i];if(h%p===0&&modp(h/p/C**3,l)===j)ur.push(h/p);
     }
     assert.ok(ur.length>=Vlo/l&&ur.length/V>.05&&ur.every(u=>(u-ur[0])%d===0));
-    const start=Math.min(...ur),R=(Math.max(...ur)-start)/d+1;
+    const start=ur.reduce((a,u)=>Math.min(a,u),Infinity),R=(ur.reduce((a,u)=>Math.max(a,u),-Infinity)-start)/d+1;
     assert.equal(Number.isInteger(R),true);
     const E=new Map();let recorded=0,pairCopies=0;
     for(const [t] of triples){
@@ -5543,7 +5543,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
         D.add(h);E.set(k,(E.get(k)??0)+1);pairCopies++;
       }
     }
-    assert.ok(recorded>0&&E.size>0&&pairCopies<=Math.min(...[T,n*n])*n*E.size);
+    assert.ok(recorded>0&&E.size>0&&pairCopies<=maxDeg*E.size, JSON.stringify({p,l,R,recorded,pairCopies,edges:E.size,maxDeg}));
     for(const [id,v] of E){assert.ok(v<=maxDeg);allEdges.set(id,(allEdges.get(id)??0)+1);}
     receipts.push({p,d,R,V,Vlo,selected:ur.length,recorded,pairs:E.size,pairCopies});
   }
@@ -5586,8 +5586,26 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   assert.ok(rawClasses.size<=3**3);
   assert.ok(new Set(critical.map(x=>x%p**2)).size>new Set(critical.map(x=>x%p)).size);
+  // Nonpure local derivative normalization, ordinary residual q^2 and fully saturated q^4.
+  const normalized=[];
+  for(const [A0,G,C0,qq] of [[3,7,49,5*49],[45,49,7**4,5]]){
+    const pol=y=>(qf(A0+G*y)-qf(A0))/C0;
+    const kept=[];
+    for(let y=-4*qq;y<=4*qq;++y){
+      const x=A0+G*y, v=pol(y), derivative=G*(3*x*x+1)/C0;
+      assert.ok(Number.isInteger(v)&&Number.isInteger(derivative));
+      if(g(derivative,qq)!==1)continue;
+      const kf=qf(x)-qf(A0);
+      assert.equal(kf%(C0*qq)===0,v%qq===0);
+      if(v%qq===0)kept.push(y);
+    }
+    const roots=new Set(kept.map(x=>modp(x,qq)));
+    assert.ok(kept.length>=8&&roots.size<=9);
+    for(const x of roots)assert.equal(pol(x)%qq,0);
+    normalized.push({A0,G,C0,residualPitch:qq,live:kept.length,rootClasses:roots.size});
+  }
   console.log('conditioned-primary-real-ap-transfer PASS',JSON.stringify({
     N,n,receipts,globalPairs:allEdges.size,differenceMenu:D.size,physicalLeftSet:B.length,
-    physicalRepresentations:chosen.size,regularRawClasses:rawClasses.size,criticalRoots:critical.length,
+    physicalRepresentations:chosen.size,regularRawClasses:rawClasses.size,criticalRoots:critical.length,normalized,
   }));
 }
