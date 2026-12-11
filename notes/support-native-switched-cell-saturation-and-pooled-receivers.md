@@ -102,6 +102,38 @@ ordered parameter pairs have $q\mid c$: $q\nmid a^3+b^3$ and the cubic
 in $s$ has at most three roots, in a window shorter than $q$. This holds
 even if $q\mid k$. The alphabet depends on the chosen $p$.
 
+### True higher depth is impossible in this affine template at critical height
+
+The construction cannot be made deep merely by varying the shifts. Take
+any two physical affine pairs $(da t+A,db t+B),(da t+C,db t+D)$, where
+$a,b$ are coprime nonzero integers, and their pure cubic-score difference
+is a nonzero constant $k$. Equating the quadratic and linear coefficients
+in $t$ gives
+\[
+ A-C=-b^2h,\quad B-D=a^2h,\quad b(A+C)=a(B+D),\quad
+ 4k=h^3(a^6-b^6)
+\]
+for a nonzero integer $h$. The last equation uses
+$U^3-V^3=(U-V)(3(U+V)^2+(U-V)^2)/4$, in which the midpoint terms
+cancel by the displayed relation.
+
+Suppose $p>3$, $p\nmid dab$, $a^3+b^3\equiv0\bmod p$, and
+$a/b\ne-1\bmod p$. This is the branch used above; a constant
+score centre on more than three distinct parameters in the same
+prime residue field in particular forces the cubic leading coefficient
+to vanish. Now $a+b$ and $a^3-b^3$ are units and
+\[
+ v_p(k)=3v_p(h)+v_p(a^2-ab+b^2).
+\]
+Each actual record in $[1,M]$ has
+$|h|\max(a^2,b^2)\le M-1$. If $p^2\mid k$, either $p\mid h$ or
+$p^2\mid a^2-ab+b^2$. In both cases
+$|h|\max(a^2,b^2)\ge p^2/3$, since
+$a^2-ab+b^2\le3\max(a^2,b^2)$. Thus at $M\asymp n^2$ and
+superlinear $p$ these entire affine constant-lag families can only
+supply depth one. This does not constrain unrelated sparse
+configurations, or the separate congruence $a/b=-1\bmod p$.
+
 ## 2. Pooled payment for global residue-centre forecasts
 
 Let an integer polynomial $G$ be fixed before $p$, nonzero, of bounded
