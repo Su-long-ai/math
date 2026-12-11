@@ -7387,7 +7387,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     // Lift either the shift or the primitive Eisenstein norm: both genuine deeper
     // raw pairs have a forced separation at least p^2/3, not a critical-window witness.
     for(const [aa,bb,h] of [[a,b,2n*p],[a*a-b*b,2n*a*b-b*b,2n]]){
-      const tt=10n*p, A0=-bb*bb*h/2n, B0=aa*aa*h/2n;
+      const A0=-bb*bb*h/2n, B0=aa*aa*h/2n;
+      const tt=1n+abs(A0)/aa+abs(B0)/bb;
       const Z=[aa*tt+A0,bb*tt+B0,aa*tt-A0,bb*tt-B0];
       assert(Z.every(x=>x>0n));
       const K=cube(Z[0])+cube(Z[1])-cube(Z[2])-cube(Z[3]);
