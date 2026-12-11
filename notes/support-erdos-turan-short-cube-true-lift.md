@@ -241,7 +241,7 @@ first lift. A finite-field Weil bound at \(p\) therefore
 cannot simply be promoted to a scalar moment bound at \(p^3\).
 
 
-## 5. Fifth-scale on the true near-full scalar band
+## 5. Diagonal scale on the true near-full scalar band
 
 This section takes the original unweighted \(F\) (or restriction
 to an unweighted single true index interval \(J\)). It is not a
@@ -260,10 +260,10 @@ Here and below any fixed factors in the Dirichlet ranges are
 harmless. In particular for any \(b=b(p)=o(1)\),
 \[
     \int_{\{|F|\ge p^{1-b}\}} |F(\theta)|^8\,d\theta
-                         \ll_\epsilon p^{5+\epsilon}.         \tag{4}
+                         \ll_\epsilon p^{4+\epsilon}.         \tag{4}
 \]
 For a fixed \(0<b<1/1024\), the same bound has exponent
-\(5+1024b+\epsilon\); this does not improve the global (1)
+\(4+2048b+\epsilon\); this does not improve the global (1)
 by extrapolation to medium amplitudes.
 
 Use the actual short cube from §1, with \(g\) now just the phase
@@ -324,20 +324,52 @@ Thus the squared scalar expectation is
 \(\ll L(1/B+1/q)\). Returning through the three-group box
 and the original 64th-power Jensen gives exactly (3).
 
-When \(|F|\ge p^{1-b}\) and \(1024b<1\) with a fixed slack,
-(3) forces \(q\le p^{1024b+o(1)}\). All corresponding
-numerators lie in the **single** real strip
-\(\|cq\theta\|\le O(p^{-2})\) for this \(q\); there is no
-additional numerator loss. For each such denominator use the
-[unconditional fixed-cubic rational-strip eighth upper](https://github.com/Su-long-ai/math/blob/55c369e8/checkpoints/original-heavy-score-layers-in-arbitrary-progressions.md#full-original-stock-smoothing-and-a-fifth-scale-fourier-upper-on-every-rational-strip).
-Equivalently put a Fejér kernel of order \(\asymp p^2\)
-at this strip, use its quantitative lower on the strip,
-and count Fourier coefficients of the original nonnegative
-\(|F|^8\) by the true shifted four-score AP upper at that
-period. Each strip costs \(Lp^5\), and taking their union
-proves (4). This is a genuine restricted scalar conclusion
-on the original near-full region; its phase-completed
-upper is not true for adversarial complex weights.
+There is a further *real* angle localization, not a
+prime-power transfer. Put \(\beta=\alpha-a/q\).
+If \(\beta\ne0\), the angles \(\alpha r\) for \(|r|\le CB\)
+are all separated by \(\gg|\beta|q\).
+For two \(r\)'s in the same \(q\)-class the distance is the
+actual real \(|\beta|\,|r-r'|\), smaller than \(1/2\) and
+at least \(|\beta|q\). For different classes the usual
+\(\gg1/q\) separation applies, and this is at least a
+constant times \(|\beta|q\) since \(q\le B^2\).
+Apply the additive large sieve directly to the whole
+\(r\)-set with this (finer) separation. The same displayed
+scalar expectation now has square at most
+\[
+           {L\over B^2}(B^2+(|\beta|q)^{-1})\,{1\over B}
+                 = L(1/B+1/(|\beta|q B^3)).
+\]
+Thus the analogous pointwise (3) holds with this expression
+under the \(1/1024\) power as well. The case \(\beta=0\) is
+already exactly localized. Taken together the two bounds
+show that when \(|F|\ge p^{1-b}\) and \(1024b<1\) with a fixed
+slack, one has
+\[
+       q\le p^{1024b+o(1)},\qquad
+       \|cq\theta\|\le p^{-3+1024b+o(1)}.                   \tag{3a}
+\]
+All possible numerators for each \(q\) are in this **one**
+actual strip.
+
+Here one can use the raw-spacing improvement from §2, not
+just the universal \(p^5\) strip bound. Apply Fejér of order
+\(K\asymp p^{3-1024b-o(1)}\) to the same physical
+\(cq\theta\) strip; choose the constant so the kernel
+is \(\gg K\) there. Let \(C(t)\) be the actual coefficient
+of \(|F|^8\) at \(t\). The numerator for this Fejér average
+is bounded by
+\(\sum_{|j|\le K} C(jcq)\). Freeze the first four actual
+roots, then the next two. The final two roots now lie in
+a real score interval of diameter \(O(K|c|q)\le Lp^3\).
+The true spacing estimate of §2 bounds this binary count
+by \(Lp\). Thus the original coefficient numerator is
+\(\ll Lp^7\), and each strip is charged
+\(Lp^7/K\ll Lp^{4+1024b}\). Summing the \(p^{1024b+o(1)}\)
+possible denominators proves the asserted improvement
+and (4). This is a genuine restricted scalar conclusion
+on the unchanged high-amplitude region; there is no
+assertion that the eighth moment is concentrated there.
 
 ## 6. A separate genuine primitive \(p^2\) bound
 
