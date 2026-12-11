@@ -5916,8 +5916,15 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   T4=groups.get(0).length;
   const cd=new Map();
-  for(let a=0;a<n;++a)for(let b=0;b<n;++b)if(a!==b){const h=F[a]-F[b];cd.set(h,(cd.get(h)||0)+1);}
-  const exactExpected=T4+[...cd.values()].reduce((x,y)=>x+y**4,0);
+  for(let a=0;a<n;++a)for(let b=0;b<n;++b)if(a!==b){
+    const h=F[a]-F[b],v=cd.get(h)||[];v.push(F[a]);cd.set(h,v);
+  }
+  let exactExpected=T4,twoFaceUnrestrictedGapBound=T4;
+  for(const v of cd.values()){
+    const S=new Map();for(const i of v)for(const j of v)S.set(i+j,(S.get(i+j)||0)+1);
+    exactExpected += [...S.values()].reduce((x,y)=>x+y*y,0);
+    twoFaceUnrestrictedGapBound += v.length**4;
+  }
   let proper=0,native=0,one=0,verify=0,recvMax=0;
   const receive=(v)=>{
     const target=faces.map((f,j)=>normalize(-sumOf(v,f.filter(s=>s!==0)),P[j]));
@@ -5959,6 +5966,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }}
   assert.ok(native>proper&&proper>10&&one>0&&verify>0&&rawMarked>0);
   assert.equal(exactTriple,exactExpected);
+  assert.ok(twoFaceUnrestrictedGapBound>exactTriple);
   assert.ok(oneFaceZero>0&&twoFacesZero>0&&taggedExactTriple>0&&taggedExactRaw>0);
 
   const add=(u,v)=>[u[0]+v[0],u[1]+v[1]],mul=(u,v)=>[u[0]*v[0]-u[1]*v[1],u[0]*v[1]+u[1]*v[0]],
@@ -5985,7 +5993,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     receipts.push([theta,box,diag,orbit8/R]);
   }
   console.log('literal-three-face-native-physical PASS',JSON.stringify({
-    n,P,Q,R,T,T4,native,proper,one,rawMarked,exactTriple,oneFaceZero,twoFacesZero,
+    n,P,Q,R,T,T4,native,proper,one,rawMarked,exactTriple,twoFaceUnrestrictedGapBound,oneFaceZero,twoFacesZero,
     taggedExactTriple,taggedExactRaw,verifiedSixRootReceivers:verify,maxActualFirstRootChoices:recvMax,receipts
   }));
 }
