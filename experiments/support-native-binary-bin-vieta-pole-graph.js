@@ -127,10 +127,10 @@ for(const [p,k,N] of [[29,0,60],[29,-7,60],[41,1,70]]){
      const pole=b%p===0;
      if(found.has(pole))continue;
      const dv=P.reduce((z,x,i)=>z+f(x)-f(Q[i]),0);
-     assert.equal(dv,0);assert.equal(c%p,0);
+     assert.equal(dv,0);assert.equal(M(c,p),0);
      const lag=f(P[2])+f(P[3])-f(Q[2])-f(Q[3]);
      if(!lag)continue;
-     assert.equal(lag%p,0);
+     assert.equal(M(lag,p),0);
      if(pole)assert.equal(polar(P,Q,p),0);
      found.set(pole,{p,k,c,t,lag,denominator:b,P,Q,pole});
    }
