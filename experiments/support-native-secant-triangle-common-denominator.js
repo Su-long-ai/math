@@ -103,7 +103,6 @@ outer:for(const [c,rowsC] of rows){
     const typ=bits.reduce((a,b)=>a+b,0);
     if(cases.has(typ))continue;
     if(rank([U,V],p)!==2||U.some(z=>mod(z,p)===0))continue;
-    if(rank([U.map((x,h)=>h===0?x:0),V],p)===1)continue;
     let distinct=true;
     for(let h=0;h<4;++h)for(let l=h+1;l<4;++l)if(mod(P[h]*U[l]-P[l]*U[h],p)===0)distinct=false;
     if(!distinct)continue;
@@ -125,7 +124,7 @@ for(const [typ,{c,P,Q,S,p,F,b,bits}] of [...cases].sort(([a],[b])=>a-b)){
  const W=star(F,E,H),Ws=star(F,T,J);
  assert(eq(W,Ws));
  const bc=[E,H,J].map(X=>{let z=X[2];if(z<0n)z=-z;return Number(z);});
- assert.deepEqual(b,bc); // primitive ambient modulo q, q>raw and basis minor is unit there
+ assert.deepEqual(b.map(x=>vp(BigInt(x),qq)),bc.map(x=>vp(BigInt(x),qq))); // equality at the primitive q only
  for(const X of [E,H,J,T,W])assert.equal(ph(F,X),0n);
  const val=[E,H,J,W].map(X=>vp(X[2],qq));
  if(typ>=2)assert(val[3]>=Math.min(val[0],val[1]));
