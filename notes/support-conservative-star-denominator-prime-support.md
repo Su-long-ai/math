@@ -69,3 +69,8 @@ The exact selective orthogonality also holds for the full band moment. At the in
    \binom{4}{h_0,\ldots,h_k}^{\!2}|F_0|^{2h_0}\prod_{i=1}^k |F_i|^{2h_i}.
 \]
 Integrate it over \(E'\) (or any other region invariant under the same rotations). This makes the band increment nonnegative and bounds it by the corresponding lower old band moments and powers of \(k\), using \(|F_i|\le4\). It still does not move any new noninteger score into the thick original active layer.
+
+
+## Exact finite control
+
+[GitHub Actions #48865557449/job 150267758397](https://github.com/Su-long-ai/math/actions/runs/48865557449/job/150267758397) passed the [BigInt star regression](../experiments/support-conservative-star-denominator-prime-support.mjs). The control found four actual private fixed-gap \(c=1\) pure-cubic vertices and used two unchanged rows and two canonical companion columns. The two real denominators were 61 and 31, each its own private prime, and the common clearing scale was \(D=1891\). All four crossed quartet pairs conserved equality exactly. Enumeration of all 24-root ordered quartets checked all 3,870 actual old score multiplicities identical, each new positive score outside the integer score lattice, and each exact equal score with a unique group-count label. There were 13,665 off-integer scores and their maximal represented weight was 48. The exact before/after eighth counts were 1,305,328 and 7,031,016: adding eight roots to sixteen in this tiny control is **not** the asymptotic polylogarithmic relative-size regime. These counts certify the exact group-tag mechanism and not the magnitude of the asymptotic moment increment.
