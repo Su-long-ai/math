@@ -1,0 +1,19 @@
+name: Same fresh prime on true native rectangle score chain
+on:
+  push:
+    branches:
+      - research/support-fresh-pricing
+    paths:
+      - .github/workflows/support-same-fresh-prime-physical-chain.yml
+      - experiments/support_same_fresh_prime_physical_chain_surfaces.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-native-rectangle-chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Actual sixteen-root rectangles and exact fresh-prime chain
+        run: node experiments/support_same_fresh_prime_physical_chain_surfaces.js
