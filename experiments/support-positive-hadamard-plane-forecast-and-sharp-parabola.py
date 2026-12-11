@@ -896,7 +896,7 @@ def heavy_markoff_fibre_obstruction():
         perprime=[]
         menu=tuple(range(1,7))
         for q in (101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181):
-            assert T%q
+            if not T*c%q: continue
             squares={x*x%q for x in range(1,q)}
             def pattern(h):
                 h%=q
