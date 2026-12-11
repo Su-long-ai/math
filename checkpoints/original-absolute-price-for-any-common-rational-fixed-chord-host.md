@@ -29,7 +29,7 @@ For the chosen second class take its common reduced fractional-part denominator 
 \]
 Clearing the lcm of all of \(B\) would lose precisely the uniformity avoided here. Neither integrality of \(B\) nor nondegeneracy of a Pell form nor a bound on the number of field classes is used.
 
-**Unchanged original eighth-stock consequence.** Given a movable original vertex, pair it with a second true original vertex at the same \(C_0\). Restrict to the usual proper, noncentral binary scores of that second vertex. There are at most \(Ln^2\) such partners: choose one original binary pair and lift its noncentral opposite binary score by divisor factorization. On any dyad with at most \(Q\) partners per gap use \(Q\) instead. Hence the number of genuinely original octets so witnessed, even counting alternative companions with multiplicity, is at most
+**Unchanged original eighth-stock consequence.** Given a movable original vertex, pair it with a second true original vertex at the same \(C_0\). There are at most \(Ln^2\) such partners even without noncentral restrictions: their count is a Fourier coefficient of \(|F_A|^4\), bounded by its integral. The latter is \(\ll Ln^2\): the centered binary score has at most \(O(n)\) pairs (freeze its first root), all noncentral binary scores have at most \(L\) lifts by the usual factorization, and there are \(n^2\) ordered binary pairs in total. On any dyad with at most \(Q\) partners per gap use \(Q\) instead. Hence the number of genuinely original octets so witnessed, even counting alternative companions with multiplicity, is at most
 \[
                  L n b_0^2 \min(Q,Ln^2).
 \]
