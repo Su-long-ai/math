@@ -1,0 +1,97 @@
+import assert from 'node:assert/strict';
+const mod=(x,p)=>(x%p+p)%p, abs=x=>x<0n?-x:x, c=x=>x*x*x;
+const p=1627n,r=37n,s=6n,H=20n,N=94;
+const oldGap=2n*H**3n*(r**6n-s**6n);
+assert.equal(mod(oldGap,p),0n);
+const vertices=[],used=new Set(),physical=new Set();
+for(let t=301n;t<401n;t++){
+  const A=r*t-H*s*s,B=-r*t-H*s*s,C=s*t+H*r*r,D=-s*t+H*r*r;
+  const x=[A,D,-B,-C],u=c(A)+c(D),v=c(-B)+c(-C), mr=x.map(a=>mod(c(a),p));
+  assert.equal(u-v,oldGap);
+  assert.equal(mod(v,p),0n);
+  if(new Set(mr).size!==4||new Set(x.map(abs)).size!==4||mr.some(z=>used.has(z))||x.some(z=>physical.has(abs(z))))continue;
+  vertices.push({x,u,v});
+  for(const z of mr)used.add(z);
+  for(const z of x)physical.add(abs(z));
+}
+assert(vertices.length>=12);
+const raw=vertices.flatMap(q=>q.x);
+const M=raw.reduce((m,x)=>abs(x)>m?abs(x):m,0n);
+const starts=Array.from({length:8},(_,k)=>64n+160n*BigInt(k));
+const windows=starts.map(S=>Array.from({length:N},(_,j)=>S+BigInt(j)));
+assert(windows.every(W=>W.every(u=>u>0n&&u<p)));
+for(let k=0;k+1<windows.length;k++){
+  assert(p*(windows[k+1][0]-windows[k].at(-1))>2n*M);
+}
+assert(p*windows[0][0]>2n*M);
+const coeff=x=>mod(3n*x*x,p);
+function pairLattice(x,y,k,d,wantAll=false) {
+  const a=coeff(x),b=coeff(y);
+  assert(a*b!==0n);
+  const first=windows[2*k],second=windows[2*k+1];
+  const R= new Map(second.map(v=>[mod(b*v,p),v]));assert.equal(R.size,N);
+  const possible=[];
+  for(const u of first){
+    const g=mod(a*u,p),v=R.get(mod(d-g,p));
+    if(v!==undefined)possible.push([g,u,v]);
+  }
+  if(wantAll){
+    const counts=new Int32Array(Number(p));
+    for(const u of first)for(const v of second)counts[Number(mod(a*u+b*v,p))]++;
+    return counts;
+  }
+  return possible;
+}
+const good=vertices.filter(({x})=>Array.from({length:4},(_,k)=>pairLattice(x[0],x[1],k,0n,true))
+                  .every(counts=>Math.min(...counts)>0));
+assert(good.length>=8);
+function selected(d){
+  const potential=Array.from({length:4},(_,k)=>{
+    const out=new Map();
+    for(let i=0;i<good.length;i++)for(const [g] of pairLattice(good[i].x[0],good[i].x[1],k,d)){
+      if(!out.has(g))out.set(g,new Set());out.get(g).add(i);
+    }
+    return out;
+  });
+  const score=(menus)=>{let result=0;for(const a of menus[0])for(const b of menus[1])
+      for(const x of menus[2])for(const y of menus[3])if(new Set([a,b,x,y]).size===4)result++;return result;};
+  const best=potential.map((table,k)=>[...table.entries()].filter(([,inds])=>k!==0||inds.has(0))
+       .sort((x,y)=>y[1].size-x[1].size).slice(0,10));
+  let winner, bestCount=0;
+  for(const ga of best[0])for(const gb of best[1])for(const gx of best[2])for(const gy of best[3]){
+    const gs=[ga,gb,gx,gy];
+    const count=score(gs.map(q=>q[1]));
+    if(count>bestCount){bestCount=count;winner=gs;}
+  }
+  assert(bestCount>0);
+  const digits=winner.flatMap(([g])=>[g,mod(d-g,p)]);
+  const maps=digits.map((g,j)=> {
+    const result=new Map();
+    for(const a of raw)for(const u of windows[j])if(mod(coeff(a)*u,p)===g){
+      assert(!result.has(a)); result.set(a,a+p*u);
+    }
+    assert(result.size<=2*N);
+    return result;
+  });
+  const host=new Set([...raw,...maps.flatMap(m=>[...m.values()])]);
+  assert.equal(host.size,raw.length+maps.reduce((m,x)=>m+x.size,0));
+  let actual=0, exact=0, qMismatch=0;
+  for(const a of winner[0][1])for(const b of winner[1][1])for(const x of winner[2][1])for(const y of winner[3][1]){
+    if(new Set([a,b,x,y]).size<4)continue;
+    const word=[a,b,x,y].map(i=>good[i]), shifts=word.map(({x},i)=>[maps[2*i].get(x[0]),maps[2*i+1].get(x[1])]);
+    const D=word.map(({u},i)=>c(shifts[i][0])+c(shifts[i][1])-u);
+    const newRaw=word.flatMap(({x},i)=>[x[2],x[3],...shifts[i]]);
+    assert.equal(new Set(newRaw.map(abs)).size,16);
+    for(const value of D)assert.equal(mod(value,p*p),p*d);
+    actual++;
+    if(new Set(D).size===1)exact++;
+    if(new Set(D.map(z=>mod(z,101n))).size>1)qMismatch++;
+  }
+  assert.equal(actual,bestCount);assert(qMismatch>0);
+  console.log(JSON.stringify({oldP:String(p),N,d:String(d),originalRosters:vertices.length,
+      goodLatticeRosters:good.length,originalRoots:raw.length,addedRoots:host.size-raw.length,
+      retainedRecords:actual,exactCommonDefect:exact,
+      mismatchedDefectAtUnrelated101:qMismatch,chosenRoleDigits:digits.map(String)}));
+}
+selected(0n);
+selected(173n);
