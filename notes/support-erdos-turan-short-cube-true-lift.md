@@ -239,3 +239,192 @@ At depth \(p^3\) the actual formula instead is
 The nonpolynomial integer carry occurs already in the
 first lift. A finite-field Weil bound at \(p\) therefore
 cannot simply be promoted to a scalar moment bound at \(p^3\).
+
+
+## 5. Fifth-scale on the true near-full scalar band
+
+This section takes the original unweighted \(F\) (or restriction
+to an unweighted single true index interval \(J\)). It is not a
+pointwise bound for arbitrary complex weights, which could
+already be aligned at a selected angle. Write \(c=6!A\),
+\(\alpha=c\theta\), \(B=H^2\asymp p\). For a reduced rational
+approximation
+\[
+            |\alpha-a/q|\le1/(qB^2),\qquad 1\le q\le B^2,
+\]
+the **same physical near-full sum** obeys
+\[
+                 |F(\theta)|\ll Lp(1/B+1/q)^{1/1024}.         \tag{3}
+\]
+Here and below any fixed factors in the Dirichlet ranges are
+harmless. In particular for any \(b=b(p)=o(1)\),
+\[
+    \int_{\{|F|\ge p^{1-b}\}} |F(\theta)|^8\,d\theta
+                         \ll_\epsilon p^{5+\epsilon}.         \tag{4}
+\]
+For a fixed \(0<b<1/1024\), the same bound has exponent
+\(5+1024b+\epsilon\); this does not improve the global (1)
+by extrapolation to medium amplitudes.
+
+Use the actual short cube from §1, with \(g\) now just the phase
+times the two box indicators. On occupied vertices the phase
+product is exactly \(e(\alpha\prod h_i)\); on unoccupied
+vertices the indicator makes either expression zero. Expand
+the two genuine index/residue interval gates at each of the
+64 slots by additive Fourier on \(\mathbb F_p\), whose
+normalized Fourier \(\ell^1\) norms are \(O(\log p)\).
+The extra raw interval indicator, if present, only changes
+the index interval. For fixed base and Fourier choices, the
+input \(r_j=j^2\bmod p\) makes the total new \(h\)-phase
+\(e_p(P_2(h))\), where \(P_2\) has total degree at most two.
+The whole product of Fourier \(\ell^1\) factors is \(L\).
+It remains to bound uniformly
+\[
+             M_2=\mathbb E_h e(\alpha \prod_{i=1}^6 h_i)
+                                      e_p(P_2(h)),
+\]
+with the same independent triangular shift weights.
+
+Group the six shifts into three pairs. Apply the box
+Cauchy–Schwarz inequality in these three groups. Each
+quadratic monomial involves at most two groups, so it
+disappears from the third alternating difference. Each pair
+now gives the difference of products
+\(D_i=h_{2i-1}^{0}h_{2i}^{0}-h_{2i-1}^{1}h_{2i}^{1}\), with
+independent coordinates and the same triangular measures.
+Consequently
+\[
+                 |M_2|^8\le
+                     \left|\mathbb E e(\alpha D_1D_2D_3)\right|.
+\]
+A single product of two shifts has mass \(O(1/H)\) at zero
+and at most \(L/H^2\) at a nonzero value, by integer
+factorization. Hence its mass function has squared \(\ell^2\)
+norm \(L/H^2\); the difference distribution \(w\) has
+\(\|w\|_\infty\le L/B\) by Cauchy–Schwarz. It is supported
+on \([-CB,CB]\). The distribution \(v\) of \(D_1D_2\) has
+mass \(O(L/B)\) at zero and \(\le L/B^2\) at nonzero labels,
+again by factorization. In particular
+\(\|v\|_2^2\le L/B^2\) on \([-CB^2,CB^2]\).
+The physical scalar expectation is
+\(\sum_z v(z)\sum_r w(r)e(\alpha zr)\). By Cauchy its square
+is at most \(L/B^2\) times
+\[
+                 \sum_{|z|\le CB^2}
+                         \left|\sum_r w(r)e(\alpha z r)\right|^2.
+\]
+To bound this last quantity, split \([-CB,CB]\) into
+\(O(1+B/q)\) classes, each with distinct residues modulo \(q\).
+Within a class the angles \(\alpha r\) are separated by
+\(\gg1/q\): the approximation error is \(O(B/(qB^2))=o(1/q)\).
+The ordinary additive large sieve gives \((B^2+q)\sum w(r)^2\)
+on each class. Cauchy across the classes and \(\sum w^2\le L/B\)
+give at most \(L(1+B/q)(B^2+q)/B\).
+Thus the squared scalar expectation is
+\(\ll L(1/B+1/q)\). Returning through the three-group box
+and the original 64th-power Jensen gives exactly (3).
+
+When \(|F|\ge p^{1-b}\) and \(1024b<1\) with a fixed slack,
+(3) forces \(q\le p^{1024b+o(1)}\). All corresponding
+numerators lie in the **single** real strip
+\(\|cq\theta\|\le O(p^{-2})\) for this \(q\); there is no
+additional numerator loss. For each such denominator use the
+[unconditional fixed-cubic rational-strip eighth upper](https://github.com/Su-long-ai/math/blob/55c369e8/checkpoints/original-heavy-score-layers-in-arbitrary-progressions.md#full-original-stock-smoothing-and-a-fifth-scale-fourier-upper-on-every-rational-strip).
+Equivalently put a Fejér kernel of order \(\asymp p^2\)
+at this strip, use its quantitative lower on the strip,
+and count Fourier coefficients of the original nonnegative
+\(|F|^8\) by the true shifted four-score AP upper at that
+period. Each strip costs \(Lp^5\), and taking their union
+proves (4). This is a genuine restricted scalar conclusion
+on the original near-full region; its phase-completed
+upper is not true for adversarial complex weights.
+
+## 6. A separate genuine primitive \(p^2\) bound
+
+For good \(p\), uniformly over \(p\nmid a\) and every original
+index interval \(J\), one has
+\[
+        \left|\sum_{j\in J} e_{p^2}(a f(x_j))\right|
+                              \ll_\epsilon p^{7/8+\epsilon}.  \tag{5}
+\]
+This does not use (3). It is a pointwise bound on primitive
+\(p^2\) frequencies on the unchanged roots; it does not give
+a fifth-scale upper. In fact the full normalized eighth
+average modulo \(p^2\) has principal contribution
+\(\asymp p^6\).
+
+Write \(r=r_j\in[0,p-1]\), and use the **actual** Taylor
+formula at depth 2:
+\[
+ \sum_{j\in J} e_{p^2}(a f(x_j))
+  =\sum_{r=0}^{p-1} e_{p^2}(a f(r))\,t(r),\qquad
+ t(r)=\sum_{z^2=r}1_J(z)e_p(2a z f'(r)).
+\]
+In the inner sum \(z\in\mathbb F_p\), with \(J\) interpreted
+as an actual interval in its least representatives.
+Two short van der Corput differences in the **integer**
+variable \(r\), with step length \(\asymp p\), reduce
+the first factor to a real linear phase. Formally one can
+use the same short-box Jensen as §1 with two directions
+on a larger cyclic group of order \(>4p\), embedding
+\(r\in[0,p-1]\) and using shifts smaller than \(p/16\).
+Occupied edges lift uniquely, and for fixed shifts the
+allowed base range is an interval. Exceptional shifts
+for which \(0,h_1,h_2,h_1+h_2\) are not distinct mod \(p\)
+have relative measure \(O(1/p)\). For distinct offsets,
+expand \(1_J(z)\) in each of four factors by additive
+Fourier; then complete the remaining real linear phase
+times the base interval modulo \(p\). These operations
+cost \(L\) in \(\ell^1\), even for the real rather than
+integral linear frequency (the elementary geometric
+sum bound gives the same logarithm).
+
+For fixed such Fourier twists, the complete correlation
+is an additive sum on the smooth completion of the
+curve with branches \(z_\omega^2=r+\ell_\omega\).
+The four square classes are independent over
+\(\overline{\mathbb F}_p(r)\), by their distinct simple
+finite zeros, hence this curve is geometrically
+integral of degree 16 over the base. It has bounded
+genus since it is tamely branched over at most the
+four distinct finite zeros and infinity. Its phase is
+\[
+    2a\sum_\omega(-1)^{|\omega|}z_\omega f'(r+\ell_\omega)
+                  +\sum_\omega b_\omega z_\omega +\gamma r
+\]
+for some \(b_\omega,\gamma\in\mathbb F_p\).
+At infinity use \(r=s^{-2}\): the branches have independent
+leading signs \(z_\omega=\pm s^{-1}+\cdots\), up to
+simultaneous reversal. Choose the signs matching the alternating
+ones; the phase has a pole of order 5 with leading coefficient
+\(\pm24aA\). For good \(p\) this order is prime to \(p\);
+an Artin–Schreier coboundary cannot have such a pole.
+The [Bombieri–Weil curve estimate](https://doi.org/10.2307/2373048)
+therefore bounds the complete twisted correlation by
+\(O_f(\sqrt p)\), uniformly; the conductors and pole divisor
+degree are bounded. Excluding or including the bounded branch
+points does not change the estimate. The two-box inequality
+now bounds the fourth power of the normalized original sum
+by \(Lp^{-1/2}\), giving (5). Partial summation on the actual
+monotone raw index order preserves this estimate, with a factor
+\(O(1+|\beta|p^6)\), at angle \(a/p^2+\beta\).
+
+For primitive \(p^2\) frequencies this already excludes
+a near-full amplitude, but does not extend to depth 3:
+the additional \(e_{p^2}(2a z f'(r))\) factor there
+contains the **least representative** \(z\) and is no
+longer a \(\mathbb F_p\) trace twist. Completing only the
+\(r\)-polynomial would not remove that factor.
+
+## Verified physical regression
+
+[GitHub Actions 48840059281, job 150177265201](https://github.com/Su-long-ai/math/actions/runs/48840059281/job/150177265201)
+checked 2,920 true short cubes (2,712 nonzero) and 3,228
+occupied compact-quotient cubes of the actual \(p=4093\)
+sequence with a nonpure test cubic. All 4,092 nonzero
+indices required the actual cubic lift rather than
+\(f(j^2)\bmod p^3\). The genuine long-cube obstruction
+has frequency 38,880, versus the falsely unwrapped
+98,956,046,499,840; they agree mod \(p\).
+The run checks the integer slot reconstruction, not the
+asymptotic Fourier and trace estimates.
