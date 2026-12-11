@@ -683,6 +683,60 @@ def markoff_raw_denominator_and_pell():
           same_smooth_line_free_h_t=(-7,-271),distinct_positive_pell_rows=len(rows),all_private_roots=len(roots),
           max_raw_digits=len(str(max(roots)))),flush=True)
 
+
+def markoff_recut_forecast_rank():
+    from itertools import product
+    mod=101
+    def mul(a,b):
+        c=[0]*(len(a)+len(b)-1)
+        for i,x in enumerate(a):
+            for j,y in enumerate(b):
+                c[i+j]=(c[i+j]+x*y)%mod
+        return c
+    def pw(a,k):
+        z=[1]
+        for _ in range(k): z=mul(z,a)
+        return z
+    def rank(cols):
+        nr=max(map(len,cols))
+        mat=[[v[i] if i<len(v) else 0 for v in cols] for i in range(nr)]
+        j=0
+        for k in range(len(cols)):
+            i=next((s for s in range(j,nr) if mat[s][k]),None)
+            if i is None: continue
+            mat[j],mat[i]=mat[i],mat[j]
+            inv=pow(mat[j][k],-1,mod)
+            mat[j]=[(x*inv)%mod for x in mat[j]]
+            for i in range(j+1,nr):
+                if mat[i][k]:
+                    w=mat[i][k]
+                    mat[i]=[(x-w*y)%mod for x,y in zip(mat[i],mat[j])]
+            j+=1
+        return j
+    def actual_model(k,bounds,anchors=(10,11,12,4,7)):
+        a,b,c,d,e=anchors
+        t=cf(d,k)+cf(e,k)-cf(b,k)-cf(c,k)
+        shifts=(0,b-a,c-a)
+        ts=(t,t+cf(b,k)-cf(a,k),t+cf(c,k)-cf(a,k))
+        assert len(set(shifts))==3 and all(ti%mod for ti in ts)
+        cols=[]
+        for ex in product(*(range(k+1) for k in bounds)):
+            z=[1]
+            for sh,ti,deg,j in zip(shifts,ts,bounds,ex):
+                z=mul(z,pw([(ti-k*sh)%mod,-k%mod],j))
+                z=mul(z,pw([sh%mod,1],3*(deg-j)))
+            cols.append(z)
+        return rank(cols)
+    rows=[]
+    for k in (0,1,2,-7,13):
+        rr=[actual_model(k,b) for b in [(1,1,1),(2,1,1),(1,2,1),(1,1,2),(3,1,1)]]
+        assert rr[0]==8
+        assert rr[-1] <= (14 if k==0 else 15)
+        rows.append((k,rr))
+    assert rows[0][1][1:4]==[11,11,11]
+    print('ACTUAL ADJACENT MARKOFF FORECAST MATRIX',dict(prime=mod,actual_five_anchors=(10,11,12,4,7),
+          bounded_degrees=((1,1,1),(2,1,1),(1,2,1),(1,1,2),(3,1,1)),ranks=rows),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -705,3 +759,4 @@ if __name__=='__main__':
     original_gap_matching_receivers()
     common_plane_no_line_obstruction()
     markoff_raw_denominator_and_pell()
+    markoff_recut_forecast_rank()
