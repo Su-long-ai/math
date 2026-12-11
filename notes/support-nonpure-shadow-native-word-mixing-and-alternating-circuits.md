@@ -15,7 +15,8 @@ where the \(h_i\) are distinct, nonzero and \(|h_i|\le2r\). The set of primes wh
 
 1. At almost every such prime each word has \((1+o(1))u/J\) true owners. In the actual \(p\mid\Delta\gamma\) ledger each word has \(\gg u^2/(Jp)\) proper pairs, with \(p\nmid\Delta t\). In the actual \(p\mid\Delta t\) ledger each word has \(\gg u^2/(J^2p)\) proper pairs whose two owners have that word, with \(p\nmid\Delta\gamma\). In both statements the divisible lag is nonzero as an integer. The \(t\)-matched pairs have a simple finite third secant point leaving both old true binary cells. The \(\gamma\)-matched pairs also have a simple finite third point distinct from their endpoints and **outside their common old shadow cell**. In particular the full joint \((\gamma,t)\)-cell of each third point leaves both endpoints.
 2. On the entire power-width interval, outside a prescribed small reciprocal-prime fraction, the **untrimmed \(t\)-matched proper transverse ledger** has a constant character gap on either true owner: \(|\mathbf E\chi_e(\gamma(X))|\le1-\kappa\) simultaneously for every nonzero \(e\in\mathbb F_3^r\). This also holds on the unfiltered whole \(t\)-matched ledger (it contains the lower-count subpopulations). There is no conclusion about \(\chi_e(\gamma(X)/\gamma(Y))\), or a constant uniform minorant on all \(J\) joint words in the \(t\)-matched ledger. The \(\gamma\)-matched ledger itself does admit a constant uniform minorant on all its words.
-3. At those same dyadic almost-all primes, every word supports many actual simple alternating \(2k\)-cycles in the bipartite roster graph \((\gamma\bmod p,t\bmod p)\), for every sufficiently large fixed \(k\) (depending on the power margins). Each of the \(2k\) graph edges is one actual four-root owner on the **same integer level**. All \(8k\) true physical roots are private, both sets of old residue labels are distinct, and successive pairs have the appropriate genuine, exclusive native lag and the geometry in item 1. This is not a claim of a \(4\)-cycle, a new original equality involving a third point, the equidistribution of \(t\) within a word, or a global scalar upper.
+3. With a single list of real same-level anchor owners chosen before the individual prime, the original \(t\)-matched crossing ledger has an asymptotically uniform **cross-shore ratio word** for the anchor-shifted shadow differences, §8. This remains true against any preselected subpower menu of bounded signed weights on the same original ledger. It is not a ratio assertion for the unshifted probes in items 1–2.
+4. At those same dyadic almost-all primes, every word supports many actual simple alternating \(2k\)-cycles in the bipartite roster graph \((\gamma\bmod p,t\bmod p)\), for every sufficiently large fixed \(k\) (depending on the power margins). Each of the \(2k\) graph edges is one actual four-root owner on the **same integer level**. All \(8k\) true physical roots are private, both sets of old residue labels are distinct, and successive pairs have the appropriate genuine, exclusive native lag and the geometry in item 1. This is not a claim of a \(4\)-cycle, a new original equality involving a third point, the equidistribution of \(t\) within a word, or a global scalar upper.
 
 ## 1. The actual nonpure owners satisfy the pure-shadow fibre hypothesis
 
@@ -162,7 +163,7 @@ If \(H=\operatorname{hom}(C_{2k},G)\), the spectral lower bound \(H\gg_k D^{2k}\
 \]
 The ratio tends to zero for a large enough fixed \(k\), since \((s+L+1)/D\le n^{-\tau'}\) for some fixed \(\tau'>0\) (the factor \(JL\) is subpower and \(u/p\) has a power margin). The estimates hold for every word on this same prime; no additional probabilistic union over words is needed. Thus \(\gg_k (u/(JLp))^{2k}\) ordered cycles per word are genuine. Every nonincident pair of selected owners as well as each adjacent pair has disjoint physical roots. Distinct original bins on each side make successive matches exclusive: a \(t\) step gives \(p\mid\Delta t,\ p\nmid\Delta\gamma\), a \(\gamma\) step genuinely the other way around. This last distinction is what the pure case \(b=0\) cannot model. The step \(\Delta t-\Delta\gamma=b\,\Delta(X_1+X_2)\) is an identity, not a guarantee of an additional native lag to be counted in the same cell. Nor does the fixed even-cycle argument allow replacing \(2k\) by \(4\) at every superlinear scale.
 
-This does not bound the unrestricted original moment. The remaining possibilities include distribution of the new third-shadow values and, more importantly, a joint signed difference estimate on the original \(t\)-matched ledger or an actual count of these deep rosters. No external worksheet or proof-submission material is part of this note.
+This does not bound the unrestricted original moment. The remaining possibilities include distribution of the new third-shadow values, a signed difference estimate for fixed **unshifted** probes or the original additive phase, and an actual count of these deep rosters. No external worksheet or proof-submission material is part of this note.
 
 ## 7. A genuinely late box in true integer readings
 
@@ -174,6 +175,53 @@ To see uniformity at no polynomial union cost, give each coordinate a fixed rank
      \ll (\epsilon+O_C(r\log M/|\Omega|))u^2+Lnu.
 \]
 Here every source has only \(Ln\) bad-ratio mates in the *whole* roster, so the diagonal partition does not charge this bound for each individual box. Cauchy in the box decomposition and summation over the \(O((\log u)^d)\) scale tuples therefore bound the expected maximal squared box sum by \(O((\log u)^{2d})\) times the displayed right side. Choose \(\epsilon=3^{-12r}(\log n)^{-D_0}\) for sufficiently large fixed \(D_0=D_0(B_0,d)\), allowed without changing the subpower blacklist. Markov and a union over the \(J-1\) nontrivial modes give, on the same typical prime, a uniform bound \(o(u/(J(\log n)^{B_0}))\) for every character sum on every such box. The ordinary unit/unary cleaning losses are power-small globally, hence uniformly negligible even on the smallest box and word considered. Fourier inversion gives the claim. Pair losses and local caps from the whole roster can likewise be reused: the box size only loses a polylogarithm. A constant-fraction box inherits a constant \(t\)-matched character gap by comparison with the whole-stock upper capacity; for a thinner box the argument only guarantees a lower bound proportional to the **square** of its roster fraction without a fresh capacity estimate. No arbitrary angular cut or Fourier modulation as a function of the residue is being inserted in this proof.
+
+## 8. True cross-shore ratio mixing with same-level physical anchors
+
+There is a genuinely two-shore improvement if the probe is allowed to read the *shadow of another actual owner* on this same level. It is not the ratio of the original unshifted words in §1. Take one list \(Z_1,\ldots,Z_r\in U\) of actual owners, selected before the individual prime \(p\) is revealed from the bank. For almost every such list (uniform initially), at almost every \(p\) in the dyadic bank the full actual proper \(t\)-native crossing ledger has an asymptotically uniform ratio word
+\[
+  \left(
+  \chi_{\mathfrak p}\!\left(
+   \frac{\gamma(X)-\gamma(Z_i)}
+        {\gamma(Y)-\gamma(Z_i)}\right)
+   \right)_{i=1}^r .
+\]
+More precisely every word occurs on \((1+o(1))W/J\) original edges when \(W\) is the complete proper transverse \(t\)-matched ledger size. The anchor owners can be required physically private from one another; for these lists, the effect of excluding all edges touching their roots or any of the nonunit symbols is power-small in \(W\), before any word cut. The same proof gives signed weighted independence for a preassigned \(n^{o(1)}\) menu of original edge weights of modulus at most one, fixed before the anchors, and allowed to depend on \(p\). Uniformity here means absolute error \(o(W/J)\) in each word's weighted mass relative to its \(1/J\) share of the **same** preassigned total signed mass, not relative error for an arbitrarily tiny or zero total. In particular the ratio-word assertion can keep a fixed originally specified signed test, but does not force that signed total to be small.
+
+At a power-typical \(p\) use the original clean dictionary, with \(\ll L\) lifts per joint \((\gamma,t)\) cell. Denote by \(m_{g,v}\) the number of actual owners in a joint cell, by \(m_v\) the actual \(t\)-bin size, and by \(W\gg u^2/p\) the full retained original ordered ledger of \(t\)-matches. It is harmless to remove joint ties upfront, at absolute cost \(Lu\). Thus the edge shadow atom distribution \(v_{g,h}\) has \(g\ne h\) and each marginal atom is
+\[
+       v_{g,*}\le W^{-1}\sum_v m_{g,v}m_v\le Lu/W\ll Lp/u .
+\]
+The same upper bound holds on \(v_{g,h}\) and the other shore. The unfiltered whole clean ledger without that one removal differs in only a power-small fraction of edges.
+
+For any bounded weight \(w_{XY}\) on these same actual edges and \(e=1,2\), put
+\[
+ {\mathcal D}_{e,w}(\zeta)
+   =W^{-1}\sum_{(X,Y)}
+       w_{XY}\,\chi_{\mathfrak p}\!\left(
+             \frac{\gamma(X)-\zeta}{\gamma(Y)-\zeta}\right)^e ,
+\]
+using zero rather than a quotient where a probe is nonunit. In the complete second moment over \(\zeta\in\mathbf F_p\), two different ordered atoms \((g,h),(g',h')\) give the noncube rational function
+\[
+         \left(\frac{(g-\zeta)(h'-\zeta)}
+                       {(h-\zeta)(g'-\zeta)}\right)^e .
+\]
+Indeed the multiplicities before the power \(e\) are between \(-2\) and \(2\), so all are divisible by three only if the two signed root multisets agree. Since each pair has unequal constituents this forces equality of the ordered atoms. The usual complete multiplicative Weil bound gives \(O(\sqrt p)\) for every different-atom sum, with a bounded extra cost at zeros and poles. Equal atoms cost at most \(p\); their total coefficient square mass is \(\le\max v_{g,h}\), since \(|w|\le1\). Consequently
+\[
+       {\bf E}_{\zeta\in\mathbf F_p}|{\mathcal D}_{e,w}(\zeta)|^2
+          \ll p^{-1/2}+Lp/u .
+\]
+This averages over a test value at the *same* original prime, not over modulus choices of the matched edges.
+
+The physical selector \(Z\), uniformly drawn from the fixed true \(U\), sends its shadow to \(\pi_\zeta\) of squared norm \(W_\gamma(p)/u^2\le n^\xi/p\) at the same power-typical prime. Cauchy gives
+\[
+      {\bf E}_{Z\in U}|{\mathcal D}_{e,w}(\gamma(Z))|
+          \ll n^{\xi/2}\bigl(p^{-1/4}+(Lp/u)^{1/2}\bigr)
+          =O(n^{-\kappa})
+\]
+for some \(\kappa>0\) by the fixed gap \(u/p\ge n^{1+\sigma-\beta}\) and a sufficiently small \(\xi\). For an arbitrary nonzero vector \(e\in\mathbb F_3^r\) select one nonzero coordinate; condition on all the *other* actual anchors, whose powers are merely part of a bounded weight on the same edges. The preceding estimate is uniform under that conditioning. Markov and union over all \(J-1=n^{o(1)}\) nonconstant character modes, and any preselected \(n^{o(1)}\) bounded weight tests, make all these edge-averaged signals power-small for almost every true anchor list at this \(p\). Fourier inversion gives the word statement. The marginal bound above excludes every edge whose either shore has an anchor's shadow, at most \(2rLp/u\) of the full mass even for a fixed arbitrarily chosen list. The root exclusions cost power-small as well for almost all lists: each original edge has at most \(L n\) owners containing any one of its roots, and independent uniform real owner anchors have total such touching probability at most \(O(rLn/u)\) on average over the unchanged edge ledger. Root collisions among anchors themselves cost \(O(r^2Ln/u)\). Markov, then Fubini over the actual bank and the same true anchor list space, makes all these claims simultaneous for a single list fixed before revealing the individual prime. The nonexceptional lists and the remaining typical primes are actual objects of this one roster; the theorem does not splice separate winning primes onto different words. For a fixed power-width window one may similarly average over reciprocal-prime measure and choose the one same physical anchor list for that whole window.
+
+In particular this yields genuine two-shore multiplicative mixing on the full actual \(p\mid\Delta t\) ledger using real third **owners** as probe anchors. These are not the new rational secant third points, and the proof does not identify them. This differs from §2's unshifted marginal theorem, does not guarantee a similar comparison at the specific shift \(0\) or \(c\), and is not the unresolved unrestricted eighth-moment upper.
 
 ## Finite original-input regression
 
