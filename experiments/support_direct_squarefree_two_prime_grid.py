@@ -1,5 +1,6 @@
 """Independent true-root squarefree physical-grid and crossed native phases."""
 
+from cmath import exp
 from collections import Counter, defaultdict
 from itertools import combinations
 from math import ceil, cos, gcd, prod, sin, sqrt, tau
@@ -379,6 +380,93 @@ def true_compact_stock_past_self():
           f"T/p={T/p:.4f}, T/q={T/q:.4f}")
     print(f"true compact C native (v,U,K,S,proper,signed)={traces}; "
           f"actual original overlap={2*eps-1/J:.8f}")
+    flat_signed_original_mask(C, AA, r, a, p, q, eps)
+
+
+def flat_signed_original_mask(C, AA, r, c_mask, p, q, eps):
+    # A single predetermined exact pattern: mark p, exclude q, nonzero
+    # and original proper octets. Count it on ALL original A, not just C.
+    J = p*q
+    S = set(r)
+    R = max(S)
+    assert min(S) == -R and 0 in S
+    all_mask = filt(proper_hist(tuple(x**3 for x in AA)), p, q)
+    assert all(a <= all_mask[t] for t,a in c_mask.items())
+    total, compact_part = sum(all_mask.values()), sum(c_mask.values())
+
+    def indices(bits):
+        while bits:
+            low = bits & -bits
+            yield low.bit_length()-1
+            bits ^= low
+
+    coeff_shifts = [s+R for s in S]
+    sd = 1
+    for i in range(5):
+        expanded = 0
+        for z in coeff_shifts:
+            expanded |= sd << z
+        sd = expanded
+        if i == 3:
+            four = sd
+    D = [a-5*R for a in indices(sd)]
+    assert len(D) == sd.bit_count()
+    # Physical unwrapped Fourier floor, not just modulo J.
+    min_count = min((sd & (sd << abs(z-4*R))).bit_count() for z in indices(four))
+    assert min_count >= len(S)
+    runs = []
+    a = b = D[0]
+    for t in D[1:]:
+        if t != b+1:
+            runs.append((a,b))
+            a=t
+        b=t
+    runs.append((a,b))
+
+    def kg(j, mod):
+        if not j % mod:
+            return 1.0
+        root = exp(1j*tau*(j % mod)/mod)
+        total_d = sum(exp(1j*tau*((a*j) % mod)/mod)
+                      *(1-exp(1j*tau*(((b+1-a)*j) % mod)/mod))/(1-root)
+                      for a,b in runs)
+        return abs(total_d)**2/len(D)**2
+
+    def k_alias(mod):
+        hist = Counter(t % mod for t in D)
+        return sum(a*a for a in hist.values())/len(D)**2
+
+    for v in (p,q):
+        assert_close(sum(kg(j,v) for j in range(v))/v, k_alias(v))
+    # Pair the physical midpoint sample of the actual shared band before folding.
+    N = 8*J
+    live = [[] for _ in range(8)]
+    c_scores = tuple(x**3 for x in C)
+    a_scores = tuple(x**3 for x in AA)
+    for i in range(N):
+        mid = min(2*i+1, 2*N-(2*i+1))/(2*N)
+        if mid <= eps:
+            live[i%8].append((i,fsq(c_scores,2*i+1,2*N)**2))
+    H = Counter()
+    for strand in live:
+        for i,u in strand:
+            for j,v in strand:
+                H[((j-i)//8) % J] += u*v/N
+    T = sum(a*a for a in lag_hist(a_scores).values())
+    weighted = {j: kg(j,J)*(h/T)*(fsq(a_scores,j,J)**4/len(AA)**8)
+                    *realft(all_mask,j,J)/total for j,h in H.items()}
+    lower = (sum(H.values())/J/T)*(len(C)/len(AA))**8*(
+             compact_part/total)*len(S)/len(D)**2
+    assert sum(weighted.values())/J >= lower*(1-1e-8) > 0
+    surviving = {j:y for j,y in weighted.items() if gcd(j,J)==1}
+    assert sum(surviving.values()) > 0 and max(surviving.values()) > 0
+    winner = max(surviving,key=surviving.__getitem__)
+    assert eps*2 - min(winner,J-winner)/J > 0
+    print(f"flat K full-A signed mask: |S|={len(S)}, |5S|={len(D)}, "
+          f"min unwrapped overlap={min_count}; full/compact proper={total}/{compact_part}, "
+          f"full product mean={sum(weighted.values())/J:.9g}, "
+          f"certified compact term={lower:.9g}, unit winner={winner}/{J}, "
+          f"same full-A signed ledger={realft(all_mask,winner,J):.8f}")
 
 
 def main():
