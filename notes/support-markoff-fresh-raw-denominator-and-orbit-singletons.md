@@ -209,3 +209,30 @@ For each prime \(\ell\mid k\), the group of rational \(\ell\)-power classes whos
 For an actual record yielding a relation in that class \(u\), select any port with nonzero exponent modulo \(\ell\). Outside its early resultant product and the support of \(u\), a private numerator prime of that port cannot have valuation nonzero modulo \(\ell\): otherwise it detects the nonzero power of exactly that port and contradicts the product class \(u\). Thus the same binary norm ledger, with the enlarged early support, gives at most \(L\) (or the preceding \(M^{\eta/4+o(1)}\)) integer \(h\)'s per choice of class and port. There is no need to enumerate complete exponent vectors. The label count, the marked-root decoding, and summation over the five anchors give the announced bound.
 
 Finally the absence of any relation modulo \(\ell\) over \(K(\zeta_k)\), for every \(\ell\mid k\), implies independence modulo \(k\). To divide a hypothetical relation's exponents repeatedly at a prime \(\ell^a\parallel k\), the root of unity of order dividing \(\ell^j\) introduced after \(j<a\) divisions is already an \(\ell\)-th power in \(K(\zeta_k)\). Thus the prime-level independence applies at each step, forcing all coefficients to be divisible by \(\ell^a\), for every prime divisor. This is an exact algebraic receiver for a known field before the unmarked roots, not a control on a field chosen after seeing the full octet.
+
+
+## 9. Different genuine \(h\)'s: an unconditional large-sieve receiver for supplied rare patterns
+
+This is a cross-\(h\) summation criterion, distinctly weaker than automatically supplying a pattern. It does not invoke effective Chebotarev for the variable fields.
+
+Fix the same five actual anchors. Let \(P=M^\vartheta\) for fixed \(0<\vartheta<1\), and let \(\Pi\) be the primes \(P<q\le2P\) in the fixed progression \(1\bmod\ell\), for prime \(\ell\mid k\), omitting primes dividing the five nonzero \(t_i\)'s, the fixed denominators, or any numerator of a difference between menu entries. Take \(r=|\mathcal B|=O(\log^A M)\) with rational menu entries of polynomial height, so only \(O_{\vartheta}(r^2)\) bad primes are omitted. In particular \(\sum_{q\in\Pi}\log q\asymp_\ell P\). At each such \(q\), prescribe at most \(D\) whole order-\(\ell\) character patterns in the \(r\) readings \(t_i/h_i^k-\beta\), after the five roots but not after \(h\); allow a different table for every \(q\). One may permit a match at any of the five recuts, still with only \(5D\) total choices. Only count true unit readings with \(h_i\not\equiv0\bmod q\).
+
+For a fixed table entry, use the single-variable expansion of its indicator at \(\lambda=t_i/h_i^k\). Every nonprincipal term is a character of \(\prod_{\beta}(\lambda-\beta)^{e_\beta}\) with distinct roots, exponents \(0\le e_\beta<\ell\) and at least one nonzero exponent. It is not an \(\ell\)-th power, so the [Weil multiplicative bound, Theorem 11.23 in Iwaniec–Kowalski](https://people.math.ethz.ch/~kowalske/ik-ant-exp-sums.pdf) bounds it by \(O(r\sqrt q)\). The expansion coefficients have total absolute value one before summing the at most \(5D\) patterns, and the finitely many deleted roots contribute at most \(O(r)\). Returning from \(\lambda\) to \(h\) multiplies the allowed residues by at most \(k\) since \(t_i\) is a unit. Consequently there are at most \(\tau P\) allowed \(h\)-residues at each \(q\), with
+\[
+       \tau=C_kD\bigl(\ell^{-r}+r/\sqrt P\bigr)
+\]
+for an adequate fixed constant.
+
+Let \(w\) be the number of distinct genuinely completed \(h\)'s matching such a prescribed table at at least \(f|\Pi|\) primes each; the primes of match may depend on each real \(h\). Write \(m_q\) for the number of these genuine \(h\)'s that match at \(q\). On matching \(h\)'s at \(q\), the number of ordered distinct pairs of equal residue is at least \(m_q^2/(\tau P)-m_q\). A pair of unequal true \(h\)'s contributes at most \(\log |h-h'|\le\log(8M)\) to its prime-log weighted count. This is the [Gallagher larger sieve](https://matwbn.icm.edu.pl/ksiazki/aa/aa18/aa1819.pdf) applied to the variable matching stocks, with exact Cauchy over them:
+\[
+ \begin{split}
+ \sum_{q\in\Pi}\left(\frac{m_q^2}{\tau P}-m_q\right)\log q
+       &\le w(w-1)\log(8M),\\
+ \sum_{q\in\Pi}m_q^2&\ge f^2|\Pi|w^2 .
+ \end{split}
+\]
+If \(f^2/\tau\ge C'_{k,\ell}\log(8M)\), these imply \(w\ll_{k,\ell}\tau P/f^2\). Since each feasible \(h\) binds the true remaining three roots at cost \(L\), the full original count for these supplied tables is
+\[
+              \ll_{k,\ell} L\,\frac{\tau P}{f^2}\,n^5 .
+\]
+For example \(r\) a sufficiently large fixed multiple of \(\log\log M\) suffices to pay \(O(M^\eta n^5)\) with \(P=M^{\eta/2}\), when each table has polylogarithmically many entries and the matching fraction is any prescribed inverse power of \(\log M\). The true score and root stock are untouched; if there is also an original prime condition, this receiver is applied only to its genuine substock and the primes \(q\) here form a new checking bank. There is no implication from rational Kummer independence alone, or from one original prime's character bias, that most records match common rare tables across these checking primes. That is the remaining potential supply step if this receiver is used in a global argument.
