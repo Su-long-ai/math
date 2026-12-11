@@ -88,3 +88,47 @@ A pure cubic dense interval \([1,N]\) already has all quotients in an integer in
 for a fixed small \(\eta>0\). The slabs are disjoint by coprimality and the index cutoffs, \(n\asymp N\), \(M\asymp N^2\), and the score difference gcd is one (inside the two slabs it is exactly \(C^3\), respectively \((C+1)^3\), by the initial three cubes). Minkowski and the dense pure interval bound give \(T_8(A)\asymp N^5\).
 
 For every inert \(p\asymp N^\rho\), \(p\nmid C(C+1)\), raw and score residue populations in both slabs are \(N_i/p+O(1)\) uniformly, since cubing permutes the field. Thus \(V_p=n^4/p(1+o(1))\), and the first-slab contribution alone has fixed relative share \((N/n)^4+o(1)\), as close to one as a fixed choice of \(\eta\) permits. All those actual native quotients lie in the single ordinary AP \(C^3[-\lceil 2 N^3/p\rceil,\lceil 2 N^3/p\rceil]\) of \(\asymp n^3/p\) terms. The same fixed share guarantees a truly spread native law on these captured records: each raw residue is used, and each specific fourth residue has probability \((1+o(1))/p\) within the first-slab native stock. Critical slots lose only \(O(1/p)\) of that stock. To see even true depth one dominates there, for one regular fourth actual slot its fixed three true other roots allow \(O(1+N/p^2)\) possible regular fourth roots of exact \(p^2\)-divisible lag by Hensel, so deeper mass is \(O(N^3(1+N/p^2))=o(N^4/p)\); the all-critical and zero-lag parts are negligible. The very same AP still carries the fixed share after these gates. Thus no power strengthening of \(n^3/p\) follows merely from sharply uniform real primary fibres, derivative regularity, shallow actual lags or polynomial height. This does not claim small RMS at a broad \(q\)-bank, high moment excess, or a counterexample to the many-primary excess transfer.
+
+
+## 5. Stronger derivative normalization: arbitrary late AP stride, all fixed cubics
+
+The weak size restriction on \(d_0\) in §2 is not needed if one first normalizes the derivative on the actual fourth roots. This section supersedes both that restriction and the lengths used in the ratio-extremal applications of §§2–3. Put \(G_0=T/n^4=n^{1+\delta}\) (not a raw pitch), and take \(X=G_0 n^{-\varepsilon}\) with any sufficiently small fixed \(\varepsilon>0\). For a typical primary prime retain regular fourth-slot capture as in §2.
+
+**Nonsingular normalization of any late stride.** Suppose first that \(f'\) has nonzero discriminant. For each \(q^e\Vert d_0\) and each actually used regular fourth root \(x\) choose
+\[
+ c_q=\min\{v_q(f'(x)),\,\lceil e/2\rceil\},\qquad x\bmod q^{c_q}.
+\]
+A zero derivative over the integers is interpreted with valuation \(+\infty\). There are at most \(L\) patterns globally. Indeed the valuation choices cost at most the divisor function of \(d_0\). For \(c>0\) the actual class is a root of the fixed quadratic \(f'\) mod \(q^c\), of which there are at most two at each good \(q\). At a fixed bad \(q\) the number is \(O_f(1)\), uniformly in \(c\): an integral Bézout identity for \(f',f''\) bounds \(v_q(f''(x))\le B_f\) if \(v_q(f'(x))>B_f\). Split mod \(q^{B_f+1}\); within one class the valuation of the quadratic difference \(f'(x)-f'(x')\) is \(v_q(x-x')+v_q(f''(x))\) by Taylor. Two roots mod \(q^c\) in one class therefore coincide mod \(q^{c-B_f}\), giving a fixed bound. The valuation and class at \(c=0\) carry no cost.
+
+Fix such a global pattern (depending on \(p,d\), not on the three-root prefix). CRT writes \(x=A_0+G y\), \(|A_0|\le G\), \(G=\prod q^{c_q}\), and set \(D_c=\prod q^{\min(e,2c_q)}\le G^2\). Taylor at \(A_0\) has integral coefficients, and \(q^{c_q}\mid f'(A_0)\), so
+\[
+ F_{\rm norm}(y)=\bigl(f(A_0+G y)-f(A_0)\bigr)/D_c
+\]
+is integral. The score progression of this normalized value has step \(Q=p^{1+b} d_0/D_c\) and length at most \(R\): if a pattern is nonempty, the center is divisible by \(D_c\) after subtracting \(f(A_0)\). For every \(q^e\Vert d_0\) surviving in \(Q\), \(e>2c_q\) implies \(v_q(f'(x))=c_q\), so \(F_{\rm norm}'(y)=G f'(x)/D_c\) is a unit at the actual root there. It is also a unit at \(p\), since \(p\) is coprime to \(G D_c\) and the original fourth root was regular. Consequently the residual congruence is covered by at most \(L\) raw **\(y\)** classes of pitch \(Q\), not merely \(Q^{1/3}\). This is an exact variable transformation and Hensel lifting at the very prime powers occurring in the late AP step.
+
+If \(f'\) has repeated root, use instead the exact affine transformation \(z=3a_3x+a_2\):
+\[
+ 27 a_3^2 f(x)=z^3+\kappa z+\lambda,\qquad
+ \kappa=9a_3 a_1-3a_2^2=0.
+\]
+More explicitly, use the exact identity \(27a_3^2 f(x)= (3a_3x+a_2)^3+(9a_3a_1-3a_2^2)(3a_3x+a_2)+(2a_2^3-9a_3a_2a_1+27a_3^2a_0)\). Balanced true lags change by a fixed nonzero multiplier, so \(p\)-native conditioning and the hereditary moment are unchanged outside the finitely many prime divisors of that multiplier. For the resulting pure cubic use \(D_0=\prod_{q^e\Vert d_0}q^{\lceil e/3\rceil}\), split by \(\gamma=\gcd(|z|,D_0)\) (at most \(L\) choices) and write \(z=\gamma y\). Intersect the original score AP with \(\gamma^3\mathbb Z\) before dividing. The new integer progression has length at most \(R\) and step \(Q=p^{1+b} d_0/\gcd(d_0,\gamma^3)\): its original indices come in one progression of step \(\gamma^3/\gcd(d_0,\gamma^3)\), if nonempty. At a remaining \(q^e\Vert d_0\) one has \(e>3v_q(\gamma)\), so \(y\) is a unit there. A fixed unit cube congruence has at most three roots modulo each prime power, including \(q=3\) (at \(3\) the kernel of cubing on units has order at most three, and at \(2\) cubing is an automorphism). The pure primary \(p\)-unit gate follows from regularity. Thus one again has at most \(L\) normalized \(y\) classes of the full common pitch \(Q\).
+
+**True low normalized intervals are globally cold.** For any one of these at most \(L\) patterns, the roots with \(|y|\le X\) lie in an actual affine raw AP of at most \(O(X)\) positions. The true raw-projection upper gives \(T_8(B)\ll L |B|^4 X\) for this subalphabet, not the weaker complete interval \(O(X^5)\). Hereditary extremality gives \(|B|/n\ll L(X/G_0)^{1/4}\). This is power-small even after the union over patterns, and the uniform actual triple completion bound makes their total captured fourth occurrences negligible. In the pure affine transformation one can apply this directly on the transformed true root alphabet; affine scaling preserves \(|B-B|\) and the balanced moments.
+
+In each positive or negative remaining \(y\)-half-line, the normalized real derivative is \(\gg_f X^2\). For the first case this follows from \(|A_0|\le G\) and
+\[
+ |F_{\rm norm}'(y)|\gg_f (G^3/D_c)|y|^2\ge |y|^2
+\]
+up to a fixed constant. In the pure case it is immediate. Thus in every normalized congruence class of pitch \(Q\), the entire actual fourth-root score progression of length \(R\) spans at most \(O_f(1+R/X^2)\) normalized raw steps. Undoing the affine map gives one true raw pitch per pattern, \(GQ\) or \(\gamma Q\), always divisible by the actual primary prime (in the repeated-root case undoing the fixed affine map can divide this pitch by a fixed coprime factor, which does not remove \(p\)). Number of patterns and classes is \(L\). Crucially this bound is uniform in the exact late stride \(d\), even when \(p\mid d\) and its unit part is highly powerful.
+
+**Consequences.** One fixed true three-root prefix has \(\gg n/p\) captured fourth roots after the deletions, hence \(1+R/X^2\gg n/(Lp)\) and
+\[
+ \boxed{\ R\gg n^{3+2\delta-o(1)}/p\quad\text{at a fixed typical primary prime, arbitrary late stride.}\ }
+\]
+Here and below the \(o(1)\) includes taking \(\varepsilon\) arbitrarily small with fixed exponent slack. The \(O(p)\)-prefix cover in §2 still retains \(n/L\) true high regular roots. Pigeonhole one global normalization pattern out of \(L\): the remaining raw union consists of \(Lp\) pieces of the SAME pitch and index length \(O(1+R/X^2)\). Its \(|B-B|\) is \(\ll Lp^2(1+R/X^2)\). Thus also \(R\gg n^{3+3\delta-o(1)}/p^2\) when \(p^2<G_0\) by a fixed power; this is stronger than the boxed fixed-prime estimate only for \(p<n^\delta\) by a fixed power.
+
+On a subpower fraction of the primary bank integrate the same normalized high split in §3. The paired real rows now give at most \(L\) raw pitches per primary \(p\), each still divisible by \(p\); pair multiplicity and the global restricted-difference graph proof are unaffected. The new total menu has size \(\ll LP(1+R/X^2)\). DRC and hereditary \(|B-B|\gg n^{1+\delta-o(1)}\) now give \(|{\cal D}|\gg n^{1+\delta/2-o(1)}\), so
+\[
+ \boxed{\ R\gg n^{3+(5/2)\delta-o(1)}/P\quad\text{on a thick primary bank, arbitrary unrelated late strides.}\ }
+\]
+Both statements improve only the true cubic **transfer after an ordinary AP is delivered**; the unresolved rank-two ordinary-RMS inverse-sieve capacity remains unchanged.
