@@ -18,7 +18,7 @@ function checkCarry(N,H,P,tStride=1){
       const [u,v,w]=triple(U), S=U.reduce((s,x)=>s+evalPoly(N+x,P),0n), small=U.reduce((s,x)=>s+evalPoly(x,P),0n);
       const q=BigInt(k);
       assert.equal(S,q*C0+a1*u+a2*v+a3*w);
-      assert.equal(S-small,N*(3n*a*v+(3n*a*N+2n*b)*u+q*(a*N*N+b*N)));
+      assert.equal(S-small,N*(3n*a*v+(3n*a*N+2n*b)*u+q*(a*N*N+b*N+c)));
       assert.equal((S-small)%N,0n);
       if(!table.has(S))table.set(S,new Map());
       table.get(S).set([u,v,w].join(','),[u,v,w,small]);
@@ -70,7 +70,7 @@ function fourth(A){const p=conv(A,A);return conv(p,p);}
 function bands(mode){
   const f=x=>x**3n-3n*x+5n;
   const Ns=mode==='clustered'?[2003n,2012n,2021n,2030n]:[2003n,2040n,2212n,2305n];
-  const groups=Ns.map((N,i)=>Array.from({length:4},(_,j)=>f(N+BigInt((j*j+i)%8))));
+  const groups=Ns.map((N,i)=>Array.from({length:4},(_,j)=>f(N+BigInt(([0,1,4,7][j]+i)%8))));
   const groupMaps=groups.map(A=>A.reduce((m,u)=>add(m,new Map([[u,1n]])),new Map()));
   const events=new Map(), overlap=new Map();
   let pairSquare=0n;
