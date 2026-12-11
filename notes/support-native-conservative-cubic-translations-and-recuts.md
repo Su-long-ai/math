@@ -156,6 +156,82 @@ vertices frozen, not a prohibition on selecting a sole surviving
 shift using all completed data.
 
 
+## Adaptive polynomial speeds still force actual moment concentration
+
+There is a stronger restriction when the proposed *same path* is
+required to conserve at many parameter values, even if the path is
+chosen after seeing the entire physical rectangle. Let each vertex
+be fully shifted by $s_i(t)\in\mathbb Q[t]$ of degree at most $d$.
+Suppose at least one trajectory is nonconstant and there are
+at least $2d+1$ distinct parameters at which the new gaps coincide.
+Then the entire four gap-error polynomials coincide. In particular
+all four are moving: a stationary vertex would make the common
+error constant, which is impossible since $c\ne0$ implies that
+$(h_i,D_i)$ is not $(0,0)$ at any vertex.
+
+For two nonzero-$h$ moving vertices, completing squares in (3)
+gives an identity
+\[
+ h_i\big(s_i(t)+D_i/(2h_i)\big)^2
+ -
+ h_j\big(s_j(t)+D_j/(2h_j)\big)^2
+       =D_i^2/(4h_i)-D_j^2/(4h_j).                         \tag{7}
+\]
+If the constant is nonzero, factor the left hand side as a product
+of two polynomials over $\overline{\mathbb Q}$. Both factors must
+then be constant, forcing both trajectories to be constant.
+Thus all nonzero-$h$ vertices have the same $D_i^2/h_i$.
+For a common nonzero ratio, the $h_i$ belong to a fixed signed
+squareclass; at raw height $M$ there are only $O(\sqrt M)$
+such integral $h_i$, each permitting at most two $D_i$.
+Section 1 gives at most $L\sqrt M$ true proper vertices in
+any one fixed ratio class. If the ratio is zero, $D=0$
+and (1) gives $h\mid 2c$ after fixed clearing, so the cap is $L$.
+Also the entire $h=0$ class costs $L$: $2c=3BD$ fixes a
+divisor list of $B,D$, then §1 applies.
+
+This controls all trajectories without counting their coefficients.
+After fixing a complete old physical row, if it has a
+nonzero-$h$ vertex, then each free column is in the one fixed
+ratio class, or in the already paid $h=0$ class. The conditional
+original positive weight fraction is at most
+\[
+          \frac{L t^8}{\lambda}\,\frac{M}{Q^2}.              \tag{8}
+\]
+If both fixed row vertices have $h=0$, either a free column
+is in the $L$-size $h=0$ class, or the two free columns both
+have nonzero $h$ and must match their ratios. Use the maximum
+$L\sqrt M$ class size and at most $Q$ choices in the first
+column, for a uniform bound
+\[
+          \frac{L t^8}{\lambda}\,\frac{\sqrt M}{Q}.            \tag{9}
+\]
+For degree-one nonconstant trajectories the leading coefficients
+in (3) prohibit mixing zero and nonzero $h$ in the same
+conserving rectangle. Thus (8) then holds in both cases
+(and the all-zero case actually uses $L$ instead of $\sqrt M$).
+The same argument applies to opposite and arbitrary nonzero
+affine velocities, even chosen using all sixteen actual roots.
+At $M=n^{2+o(1)}$ and $Q\ge T/(Ln^4)$, (9) is already
+power-small in the near-full source at every fixed excess and in
+the all-dominant-amplitude source at $\delta>2/3$, with small
+enough color exponent. At greater height retain the displayed
+$M$ thresholds; no claim is made if $Q\lesssim\sqrt M$.
+
+There is a true integer rigidity for rational parametrizations as
+well. Let the rational trajectories have bounded degree and
+polynomial coefficient height, and require their values to be
+genuine integer raw shifts at polynomial-height integer parameter
+values. Write each as coprime integer polynomials $P/Q$,
+clearing coefficients by a common scale. Any allowed parameter
+with $Q(t)\ne0$ has $Q(t)\mid P(t)$, and hence
+$Q(t)\mid\operatorname{Res}(P,Q)\ne0$. If the denominator is
+nonconstant, divisor counting and its fixed degree give only $L$
+integer parameters. Thus a conserving rational trajectory on any
+fixed-power number of such parameters has polynomial trajectories
+and falls in (8)–(9). This does not treat allowing a fresh
+trajectory at each parameter, or a discrete nonrational motion.
+
 ## 3. A bank-wide conservative translation is priced at the $n^5$ scale
 
 For any true original $4+4$ edge octet, suppose a specified
