@@ -102,6 +102,41 @@ columns, with **all** \(2K_{\rm phys}\) angles pairwise at least \(\Delta\) apar
 
 In particular, at \(M\asymp n^2\) choose fixed exponents deep enough for \(Q_2\Delta\gg1\). The physical number in (7) has exponent \(2\delta+7a-7-6s\). This is a positive power for near-full \(a=1-o(1)\) at any fixed \(\delta>0\), and is positive for every possible dominant amplitude \(a\ge(3+\delta)/4-o(1)\) when \(\delta>7/15\) with fixed slack and small enough \(s\). This is a stronger general-amplitude physical grid conclusion than the restriction \(j_1=j_2=2\). It is not a count of all original octets by \(\Delta\)-separated corners and does not close the scalar upper.
 
+## 5. A different low-amplitude graph from actual single-chord matches
+
+Use the same actual original dyad \(E\) and the same \(T'\) threshold, but choose a **sublinear** typical prime bank \(P_0=n^{\rho_0}\) with \(0<\rho_0<2a-1\) with fixed margin, where \(a=\log_n V\). The ledger here is the true nonzero binary-score chord multiplicity squared:
+\[
+ \gamma_p^{(2)}(a_0)
+   =\sum_{g\ne0} r_2(pg)^2 e(a_0g/m),\qquad m=p^j,\qquad
+ r_2(d)=\#\{(x,y)\in A^2:f(x)-f(y)=d\}.
+\]
+It can count the same physical pair twice. It is **not** the proper eight-root ledger. The exact zero-score term is not included. Typical
+\[
+ U=\sum_{g\ne0}r_2(pg)\ll L n^2/P_0,\qquad
+ W'=\sum_{g\ne0}r_2(pg)^2\ll L n^2/P_0
+\]
+follow simply from the nonzero cubic difference divisor bound \(r_2(d)\ll L\) (fix the raw difference dividing \(d\), then solve its quadratic) and the divisor average over primes dividing the same true nonzero integer. This does not require the cubic to permute residues.
+
+In §1 instead use the genuine \(K=\operatorname{avg}_p|F|^2,\ J=\operatorname{avg}_p(1_{E'}|F|^2)\), with \(0\le J\le K\). Write \(B=\int |F|^2=r_2(0)\ll n\), accounting for cubic score aliases, and \(T'_4=\int_{E'}|F|^4\asymp T'/V^4\). Then \(S=\int J^2\ge T'_4/p\), while
+\[
+               B\int J\ll n T'_4/V^2=o(S).
+\]
+This is the reason for working at sublinear \(p\). It is crucial to subtract \(B\int J\), not the generally much larger \(B^2\); we do not assume \(S\gg n^2\). Indeed \(\int KJ\ge S\), hence \(\sum_{g\ne0}r_2(pg)|\widehat J(g)|\gg S\). The same Hölder and nonnegative measure-side Fourier product argument proves \(\frac1m\sum_a h(a)\gamma_p^{(2)}(a)\gg S^3/(LU^2)\). The centered \(\gamma_p^{(2)}\) is signed as a function, but its Fourier measure is nonnegative. Thus its signed negative terms cannot obstruct removing the low-threshold portion as in §1.
+
+For \(Q_p=pm\), the additional menu budget is \(o_L(Q_p T^2 V^{-8}n^{-6-2s})\), with fixed power margin. Use the threshold \(L^{-1}T^2 V^{-8}n^{-4-2s}\) for the displayed genuine chord ledger. After excluding forbidden numerators and applying the same incidence conversion with physical weight \(1_{E'}|F|^2\), the average degree on every \(E'\subset E\) of eighth mass \(T'\ge Tn^{-s}\) is
+\[
+                   \gg L^{-1} Q_p (T')^2 V^{-8}n^{-6}.               \tag{8}
+\]
+For example choose \(\rho_0=1/4\) and sufficiently deep **fixed** exponents at critical height; \(a\ge3/4-o(1)\) for every dominant dyad. Then the tiny first-axis lift menu in §4 still fits whenever this chord graph is used on that axis, since at the critical height \(\Delta\ll n^{a-7}\) and \(T^2 V^{-8}n^{-6-2s}=n^{4+2\delta-8a-2s}\). Actual physical steps and the same real angles are used throughout.
+
+Use §4 with the hereditary sizes (8), and the same original \(N_*\ll Q_1Q_2T/V^8\). With this single-chord graph on **both** axes, the physically resolved number of columns at critical height has exponent at least
+\[
+                         14+5\delta-17a-6s.
+\]
+This comes from \(T^5/(V^{16}n^{18}\Delta)\), up to the declared subpower and \(n^{-6s}\) losses. It is effective on the lower amplitude window \(a<(14+5\delta)/17\) with slack. The original eight-ledger graph on both axes works for \(a>1-2\delta/7\) by §4. Since these two intervals overlap for \(\delta>7/23\), this establishes a resolved direct-axis grid at **every possible dominant amplitude** in that excess range. It does not establish the same type of ledger on the horizontal axis of both branches.
+
+One can instead keep the **eight-root** graph on the directly winning first axis, and use the sublinear single-chord graph for the second-axis genuine paths only. Its size is \(\gg L^{-1}T^4/(V^8 n^{20}\Delta)\,n^{-6s}\), giving exponent \(7+4\delta-9a-6s\). This works throughout a portion of the low band at any fixed \(\delta>0\) and, combined with using the eight-root graph on both axes, covers every dominant amplitude for \(\delta>7/23\), the threshold from \((7+4\delta)/9>1-2\delta/7\). In both branches the first axis then uses the chosen original full centered or proper eight-root ledger. The second-axis paths in the mixed branch use physical chord matching, with no substitution of interpretations. None of these statements asserts a full-amplitude upper or that corner configurations have measure comparable with \(T\).
+
 ## Verification and remaining obstruction
 
 The [GitHub-only finite regression](../experiments/support-native-angular-high-degree-and-direct-crt-grids.js) builds \(\gamma\) from true cubic quartet multiplicities, then uses original Fourier values on a finite real CRT orbit. It checks cumulative deletion orientation, bounded winning paths inside the surviving orbit, direct horizontal codegrees, mesh normalization, and the original rational Gram inequality. It does not emulate asymptotic excess or assert that the vertical endpoint difference is a direct winner. The exact high-difference labels can have energies above diagonal without having low entropy; an upper distinguishing them from the uncut physical stock is still missing.

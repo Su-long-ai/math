@@ -245,4 +245,47 @@ function packResolved(Q1,Q2,ux,vertical,H){
 const alias=packResolved(125,2401,12,Array.from({length:2401},(_,i)=>i),311);
 assert(alias.maxCharge>1&&alias.resolvingColumns<alias.nominalColumns);
 assert(outcomes.some(x=>x.qNonedgePairsConnected>0));
-console.log(JSON.stringify({outcomes,alias},null,2));
+// Independent true chord Fourier calculation: S need not exceed the exact
+// zero-score square, but on the selected real phase set it beats B times the mean.
+function chordAudit(){
+  const n=18,p=2,m=16,N=16384,N0=N/p;
+  const score=Array.from({length:n},(_,i)=>(i+1)**3);
+  const r=new Map();
+  for(const x of score)for(const y of score)r.set(x-y,(r.get(x-y)||0)+1);
+  const lag=[...r].filter(([d])=>d!==0&&d%p===0);
+  const K=new Float64Array(N0),J=new Float64Array(N0);
+  let selected=0;
+  for(let i=0;i<N0;++i)for(let h=0;h<p;++h){
+    const value=abs(evaluate(score,(i+h*N0)/N));
+    K[i]+=value**2/p;
+    if(value>=.78*n){J[i]+=value**2/p;++selected;}
+  }
+  const S=J.reduce((a,b)=>a+b*b,0)/N0;
+  const mean=J.reduce((a,b)=>a+b,0)/N0;
+  const C=K.reduce((a,b,i)=>a+b*J[i],0)/N0;
+  assert(selected>2&&S>n*mean&&S<n*n&&C>=S-1e-8);
+  const U=lag.reduce((a,[,c])=>a+c,0);
+  let match=0,absolute=0;
+  for(const [d,r2] of lag){
+    const g=d/p;
+    let re=0,im=0;
+    for(let t=0;t<N0;++t)if(J[t]){
+      re+=J[t]*Math.cos(tau*g*t/N0);
+      im-=J[t]*Math.sin(tau*g*t/N0);
+    }
+    const b=Math.hypot(re,im)/N0;
+    match+=r2*r2*b*b;
+    absolute+=r2*b;
+  }
+  assert(absolute>=C-n*mean-1e-8);
+  assert(match>=absolute**4/(U*U*S)-1e-8);
+  let joint=0;
+  for(let a=0;a<m;++a){
+    const gamma=lag.reduce((z,[d,r2])=>z+r2*r2*Math.cos(tau*(d/p)*a/m),0);
+    const h=J.reduce((z,b,i)=>z+b*J[(i+a*N0/m)%N0],0)/N0;
+    joint+=h*gamma/m;
+  }
+  assert(joint>=match-1e-8);
+  return {selected,S,chordCentreProduct:n*mean,trueZeroSquare:n*n,joint,matchingFourierMass:match};
+}
+console.log(JSON.stringify({outcomes,alias,chord:chordAudit()},null,2));
