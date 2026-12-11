@@ -79,7 +79,7 @@ for(const n of [10n**12n,5n*10n**12n]){
  const [X,Y]=aff(b,u),D=dif(b,u);
  assert.ok(X.every(x=>x>0n)&&Y.every(x=>x>0n));
  assert.equal(new Set([...X,...Y]).size,8);assert.equal(score(X),score(Y));assert.equal(D[3],12n*u);
- const E=[...X.map(x=>x**3n),...Y.map(x=>-x**3n)];
+ const E=[...X.map(x=>x**3n),...Y.map(x=>-(x**3n))];
  for(let mask=1;mask<255;mask++)assert.notEqual(E.reduce((s,x,i)=>s+(mask>>i&1?x:0n),0n),0n);
  assert.equal(split(D,7n),'12');assert.equal(split(D,11n),'3');
  console.log(out({m,k,l,t,b,u,X,Y,S:score(X),D,types:['12','3']}));
