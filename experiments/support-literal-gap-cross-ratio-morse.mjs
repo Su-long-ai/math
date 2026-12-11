@@ -1,0 +1,133 @@
+import assert from 'node:assert/strict';
+
+const raw=[[[1,17],[8,10]],[[6,15],[4,5]],[[33,39],[9,45]],[[25,26],[2,31]]];
+const gap=([u,l])=>u.reduce((s,x)=>s+x**3,0)-l.reduce((s,x)=>s+x**3,0);
+assert.equal(new Set(raw.flat(2)).size,16);
+assert.deepEqual(raw.map(gap),[3402,3402,3402,3402]);
+const n=64,r2=new Map(),r4=new Map();
+for(let x=1;x<=n;x++)for(let y=1;y<=n;y++) {
+ const t=x**3+y**3;r2.set(t,(r2.get(t)||0)+1);
+}
+const v=[...r2], scores=[96768,34713,95445,33390];
+for(const s of scores)for(const [t,w] of v)r4.set(s,(r4.get(s)||0)+w*(r2.get(s-t)||0));
+assert.deepEqual(scores.map(s=>r4.get(s)),[198,168,276,132]);
+function smul(a,b){
+ const c=Array(a.length+b.length-1).fill(0);
+ for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)c[i+j]+=a[i]*b[j];
+ return c;
+}
+const ssub=(a,b)=>Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]||0)-(b[i]||0));
+const prod=([x,y])=>[x*y,-x-y,1];
+const d=([[u,l],[U,L]])=>ssub(smul(prod(u),prod(L)),smul(prod(l),prod(U))).slice(0,4);
+const D=(i,j)=>d([raw[i-1],raw[j-1]]);
+const A=smul(D(1,3),D(2,4)),B=smul(D(1,4),D(2,3));
+assert.deepEqual(ssub(A,B),smul(D(1,2),D(3,4)));
+
+function prime(p){if(p<2)return false;for(let i=2;i*i<=p;i++)if(p%i===0)return false;return true;}
+const ordinary=(a,b)=>b?ordinary(b,a%b):Math.abs(a);
+const menu=[];
+for(let den=1;den<=3;den++)for(let num=-3;num<=3;num++){
+ if(num!==0&&num!==den&&ordinary(num,den)===1)menu.push([num,den]);
+}
+
+function over(p){
+ const m=x=>((x%p)+p)%p;
+ const tr=a=>{a=a.map(m);while(a.length&&a.at(-1)===0)a.pop();return a;};
+ const mx=(a,c)=>tr(a.map(x=>x*c));
+ const add=(a,b)=>tr(ssub(a,b.map(x=>-x)));
+ const sub=(a,b)=>tr(ssub(a,b));
+ const mul=(a,b)=>a.length&&b.length?tr(smul(a,b)):[];
+ const der=a=>tr(a.slice(1).map((x,j)=>x*(j+1)));
+ function inv(x){
+   assert.notEqual(m(x),0);
+   let a=1,e=p-2; x=m(x);
+   for(;e;e=Math.floor(e/2),x=m(x*x))if(e%2)a=m(a*x);
+   return a;
+ }
+ function rem(a,b){
+   assert.ok(b.length); a=tr(a); const i=inv(b.at(-1));
+   while(a.length>=b.length){
+     const k=a.length-b.length,u=m(i*a.at(-1));
+     for(let j=0;j<b.length;j++)a[k+j]=m(a[k+j]-u*b[j]);
+     while(a.length&&a.at(-1)===0)a.pop();
+   }
+   return a;
+ }
+ function gcd(a,b){while(b.length)[a,b]=[b,rem(a,b)];return a.length?mx(a,inv(a.at(-1))):[];}
+ function power(a,e,f){
+   let r=[1]; a=rem(a,f);
+   for(;e;e=Math.floor(e/2),a=rem(mul(a,a),f))if(e%2)r=rem(mul(r,a),f);
+   return r;
+ }
+ function det(A){
+  A=A.map(a=>a.map(m)); let r=1;
+  for(let i=0;i<A.length;i++){
+   const k=A.findIndex((row,j)=>j>=i&&row[i]);
+   if(k<0)return 0;
+   if(k!==i){[A[k],A[i]]=[A[i],A[k]];r=-r;}
+   const z=A[i][i], w=inv(z); r=m(r*z);
+   for(let j=i+1;j<A.length;j++){const c=m(A[j][i]*w);
+    for(let l=i;l<A.length;l++)A[j][l]=m(A[j][l]-c*A[i][l]);
+   }
+  }
+  return m(r);
+ }
+ function resultantFixed(a,b,da,db){
+  const rows=[];
+  for(const [F,count] of [[a,db],[b,da]])for(let i=0;i<count;i++) {
+    const row=Array(da+db).fill(0);
+    F.forEach((x,j)=>{row[i+j]=x;});
+    rows.push(row);
+  }
+  return det(rows); // constant sign convention irrelevant for the gcd test.
+ }
+ function certificate(){
+  const a=tr(A), b=tr(B);
+  if(a.length!==7||b.length!==7||gcd(a,b).length!==1||gcd(b,der(b)).length!==1)return null;
+  const w=sub(mul(der(a),b),mul(a,der(b)));
+  if(w.length!==11||gcd(w,der(w)).length!==1||gcd(w,b).length!==1)return null;
+  let F=[];
+  for(let i=0;i<=10;i++){
+   let g=[1],v=1;
+   for(let j=0;j<=10;j++)if(j!==i){g=mul(g,[-j,1]);v=m(v*(i-j));}
+   F=add(F,mx(g,inv(v)*resultantFixed(w,sub(a,mx(b,i)),10,6)));
+  }
+  if(F.length!==11||gcd(F,der(F)).length!==1)return null;
+  assert.equal(resultantFixed(w,sub(a,mx(b,11)),10,6),m(F.reduceRight((t,x)=>m(t*11+x),0)));
+  return {p,w,criticalValues:F};
+ }
+ function cubicCount(num,den){
+  const f=sub(mx(A,den),mx(B,num));
+  if(f.length!==7||gcd(f,der(f)).length!==1)return null;
+  const z=[0,1],x1=power(z,p,f),x2=power(x1,p,f),x3=power(x2,p,f);
+  const l=gcd(f,sub(x1,z)).length-1;
+  const d3=gcd(f,sub(x3,z)).length-1;
+  assert.equal((d3-l)%3,0);return (d3-l)/3;
+ }
+ return {m,certificate,cubicCount};
+}
+let morse,combined,byLambda=Array(menu.length).fill(null);
+for(let p=47;p<10000;p++)if(p%3===2&&prime(p)){
+ const F=over(p);const report=menu.map(([u,v])=>F.cubicCount(u,v));
+ report.forEach((k,j)=>{if(k===0&&byLambda[j]===null)byLambda[j]=p;});
+ if(morse===undefined) morse=F.certificate()??undefined;
+ if(report.every(k=>k===0)) {
+   const cert=F.certificate();
+   if(cert){combined={p,report,cert};break;}
+ }
+}
+assert.ok(morse);
+assert.ok(combined);
+assert.ok(byLambda.every(Boolean));
+const hist=[];
+for(const p of [503,1013,2003]){
+ assert.ok(prime(p)&&p%3===2);
+ const F=over(p);assert.ok(F.certificate());
+ const h=[0,0,0];let excluded=0;
+ for(let l=2;l<p;l++) {
+   const k=F.cubicCount(l,1);if(k===null)excluded++;else h[k]++;
+ }
+ assert.equal(h.reduce((s,x)=>s+x,0)+excluded,p-2);
+ hist.push({p,h,excluded,nonrationalTau:3*(h[1]+2*h[2])});
+}
+console.log(JSON.stringify({raw,actualGap:3402,scores,counts:scores.map(s=>r4.get(s)),A,B,morse,menu,combined,byLambda,hist}));
