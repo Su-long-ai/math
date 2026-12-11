@@ -239,7 +239,80 @@ occupancy exponent by \((1+\delta)/(2(2r+1))-O_r(\eta)\).
 The small-doubling conclusion of §4 alone does not supply fixed
 rank or this volume, so it does not close the general branch.
 
-## 6. Boundary of currently available upper estimates
+## 6. An unconditional upper on genuinely top coefficients
+
+The polylogarithmic/subpower losses can be avoided in the additive
+inverse itself by taking **all** triple scores at once. This closes a
+real branch without asking for a supplied host. Fix constants \(c,b>0\).
+If
+\[
+  \sum_{\{s:\ r_4(s)\ge c\,T_4\}} r_4(s)^2 \ge b\,T,
+  \tag{8}
+\]
+on the original uncleaned stock, then
+\[
+                    T \ll_{c,b,f,\epsilon} M^\epsilon n^4.
+  \tag{9}
+\]
+The threshold is a fixed fraction of the alphabet's **own fourth
+moment** \(T_4=\int|F|^4\), not a bare assertion that some scores exceed
+\(n^{1+\delta}\).
+
+Indeed \(r_4(s)\le T_4\) by Fourier extraction and the triangle
+inequality. From the finitely many dyads between \(cT_4\) and \(T_4\)
+choose \(S\) with \(r_4(s)\asymp R\), \(\mathcal T=R^2|S|\gg_{c,b}T\).
+Here do **not** delete exceptional or repeated-root quartets:
+the requested bound is \(n^4\), and no cleaning is needed for this
+argument. The raw binary and triple pointwise bounds above
+(\(r_3(z)\le Ln\), \(T_4\le Ln^2\)) are valid before cleaning.
+
+For every true triple score \(z\), take
+\(d(z)=|\{u\in B:z+u\in S\}|\) with **distinct scores** as head labels.
+Every label has between one and three physical preimages, so
+\(\sum_z r_3(z)d(z)\asymp W=R|S|\) with absolute factors.
+Cauchy gives \(\sum_z d(z)^2\ge W^2/(C T_6)\), and
+\(\sum_z d(z)\le n|S|\) exactly. If the latter cannot be absorbed
+into half of the former, then \(\mathcal T\ll nT_6\), so
+\(T\ll_{c,b}n^2T_4\ll Ln^4\) already.
+Otherwise the nonzero sum of the same physical wedges satisfies
+\[
+ W^2/(C T_6)\le \sum_{c'\ne0}r_{B-B}(c')\,r_{S-S}(c')
+              \le \sqrt{T_4 E(S)} .
+\]
+The last inequality uses the actual fourth moment, not an
+\(L\)-bounded pointwise difference multiplicity. Since
+\(T_6^2\le T_4 T\), it follows that
+\[
+ \frac{E(S)}{|S|^3}
+   \gg \frac{\mathcal T}{T}\left(\frac{R}{T_4}\right)^2
+   \gg_{c,b}1 .
+\]
+Thus ordinary Balog–Szemerédi–Gowers and Freiman's theorem in
+\(\mathbb Z\) give \(S_0\subset S\), \(|S_0|\gg_{c,b}|S|\), contained
+in an integer GAP of fixed rank \(r=O_{c,b}(1)\) and
+volume \(O_{c,b}(|S|)\). This use of constant-doubling Freiman does not
+invoke polynomial Freiman–Ruzsa over the integers.
+
+Apply the proof of (6) to that **same** \(S_0\) without cleaning:
+a physical true triple score \(z\) gives at least
+\(\sqrt T/(Ln^2)\) distinct raw roots in the translate
+\(S_0-z\). (Only \(r_3\le Ln\), its sixth-square norm,
+and the lower dyad \(r_4(s)\ge R\) enter.) The fixed-rank occupancy
+theorem then gives with \(a=r/(2r+1)<1/2\)
+\[
+ \frac{\sqrt T}{Ln^2}
+  \ll_{c,b} |S|^{a}\le C_{c,b}(T/R^2)^a
+  \ll_{c,b}(T/n^4)^a ,
+\]
+since \(R\ge cT_4/2\gg_c n^2\). Hence
+\((T/n^4)^{1/2-a}\ll L\), proving (9); the fixed power of \(L\)
+is absorbed into \(M^\epsilon\). Thus any fixed-power eighth excess
+must lie at \(o(T_4)\) coefficient height in the sense of (8).
+An \(n^{-o(1)}\) fraction of \(T_4\) is not a fixed constant and
+does not permit this rank/volume step. The generic middle
+multiplicities remain open.
+
+## 7. Boundary of currently available upper estimates
 
 The ordinary sixth moment alone gives
 \(T_6\ge \mathcal T/n^2\), and by interpolation
