@@ -353,3 +353,34 @@ def true_private_k4(b0=0):
 
 print(dict(private_native_K4=true_private_k4()))
 print(dict(nonpure_private_native_K4=true_private_k4(2)))
+
+
+# Exact nonconstancy of every allowed all-four-bad orientation menu ratio.
+def bc_orient(S,T):
+    gap=[b-a for a,b in zip(S,T)]
+    B=3*sum(a*a*d for a,d in zip(S,gap))
+    C=3*sum(a*a*d for a,d in zip(T,gap))
+    assert B+C==cf(gap)
+    return B,C
+
+def ratio_palette_certificate():
+    known=[((1,12),(9,10)),((2,16),(9,15)),((2,24),(18,20)),((10,27),(19,24))]
+    types=['BC','CB','BL','LB','CL','LC']
+    patterns=[(i,j)for i,j in combinations(range(6),2)
+              if all(a!=b for a,b in zip(types[i],types[j]))]
+    results={types[i]+'/'+types[j]:[]for i,j in patterns}
+    for S,T in known:
+        assert len(set(S+T))==4 and cf(S)==cf(T)
+        b,c=bc_orient(S,T)
+        bp,cp=bc_orient(S,T[::-1])
+        assert b*c*bp*cp
+        x,y,z=Q(bp,b),Q(cp,c),Q(c,b)
+        palette=[(1,y),(x,1),(1,y/x),(x,x),(x/y,1),(y,y)]
+        for i,j in patterns:
+            D=palette[j][0]-palette[i][0]
+            E=palette[j][1]-palette[i][1]
+            if D and E:results[types[i]+'/'+types[j]].append(-z*E/D)
+    assert all(len(set(v))>=2 for v in results.values()),results
+    return {k:list(map(str,v)) for k,v in results.items()}
+
+print(dict(all_bad_orientation_ratios=ratio_palette_certificate()))
