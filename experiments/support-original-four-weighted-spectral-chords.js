@@ -6339,3 +6339,99 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     properExactDeltaZero,properModDeltaZero,gotIdent,gotIrred,gotRepeated,signedChecks,quadChecks
   }));
 }
+
+
+{
+  const n=27,A=Array.from({length:n},(_,i)=>i+1),F=A.map(x=>x**3),p=5,q=7,
+    mod=(x,m)=>((x%m)+m)%m, Gp=new Map(),fac=[1,1,2,6,24];
+  const coeff=v=>v.reduce((g,r)=>{
+    const h=Array(g.length+1).fill(0);
+    for(let j=0;j<g.length;++j){h[j]-=r*g[j];h[j+1]+=g[j];}
+    return h;
+  },[1]);
+  const bin=(r,m)=>r.map(x=>mod(x,m)).sort((a,b)=>a-b).join(',');
+  const ir=[];
+  for(let a=0;a<q;++a)for(let b=0;b<q;++b)
+    if(Array.from({length:q},(_,t)=>mod(t*t+b*t+a,q)).every(x=>x!==0))ir.push([a,b]);
+  const pv=(r,t)=>r.reduce((a,x)=>mod(a*(t-x),p),1),
+    mul=([a,b],[c,d],[g0,g1])=>[mod(a*c-g0*b*d,q),mod(a*d+b*c-g1*b*d,q)],
+    qv=(r,g)=>r.reduce((a,x)=>mul(a,[mod(-x,q),1],g),[1,0]);
+  for(let a=0;a<n;++a)for(let b=a;b<n;++b)for(let c=b;c<n;++c)for(let d=c;d<n;++d){
+    const z=[a,b,c,d],C=z.reduce((m,i)=>m+F[i],0),raw=z.map(i=>A[i]),M=new Map();
+    for(const i of z)M.set(i,(M.get(i)||0)+1);
+    let w=24;for(const k of M.values())w/=fac[k];
+    const r={raw,w,c:coeff(raw),mask:z.reduce((a,b)=>a|(1<<b),0),P:Array.from({length:p},(_,t)=>pv(raw,t)),Q:ir.map(g=>{
+      const [u,v]=qv(raw,g);assert.ok(u||v);return u+q*v;
+    }),pb:bin(raw,p),qb:bin(raw,q)};
+    const E=Gp.get(C)||[];E.push(r);Gp.set(C,E);
+  }
+  const proper=(x,y,f=a=>a**3)=>{
+    const raw=[...x,...y];if(new Set(raw).size!==8)return false;
+    const v=[...x.map(f),...y.map(a=>-f(a))],U=Array(255).fill(0);
+    assert.equal(v.reduce((s,a)=>s+a,0),0);
+    for(let i=1;i<255;++i){const b=i&-i;U[i]=U[i^b]+v[31-Math.clz32(b)];if(U[i]===0)return false;}
+    return true;
+  };
+  const disc=([d,c,b,a],m)=>mod(b*b*c*c-4*a*c*c*c-4*b*b*b*d-27*a*a*d*d+18*a*b*c*d,m);
+  const sq=(d,m)=>Array.from({length:m},(_,x)=>mod(x*x,m)).includes(d);
+  const pairs=Array.from({length:p},(_,t)=>Array.from({length:p},(_,s)=>[t,s]).filter(k=>k[1]>k[0])).flat();
+  const M=pairs.length*ir.length, exact=new Float64Array(M),hit=new Float64Array(M),fp=new Float64Array(M),base=new Float64Array(M);
+  let joint=0,jointOpp=0,bothNull=0,nonIdentBoth=0,properBoth=0,example=null,oppExample=null;
+  for(const [C,E] of Gp)for(const X of E)for(const Y of E){
+    const w=X.w*Y.w,d=X.c.slice(0,4).map((x,i)=>x-Y.c[i]),np=X.pb===Y.pb,nq=X.qb===Y.qb;
+    assert.equal(np,d.every(a=>mod(a,p)===0));assert.equal(nq,d.every(a=>mod(a,q)===0));
+    const valid=X.w===24&&Y.w===24&&!(X.mask&Y.mask)&&proper(X.raw,Y.raw);
+    if(np&&nq){
+      bothNull+=w;if(X!==Y)nonIdentBoth+=w;
+      if(valid){
+        properBoth+=w;
+        const match=(r,m)=>{
+          const l=X.raw.map(a=>[a,mod(a,m)]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+          const k=Y.raw.map(a=>[a,mod(a,m)]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+          return l.map((a,i)=>[a[0],k[i][0]]).sort((a,b)=>a[0]-b[0]);
+        };
+        const a=match(X,p),b=match(X,q);
+        assert.notDeepEqual(a,b); // identical matching would require a distinct difference divisible by pq>n.
+        if(!example)example={C,X:X.raw,Y:Y.raw,pMatching:a,qMatching:b};
+      }
+    }
+    for(let i=0;i<pairs.length;++i){
+      const [t,s]=pairs[i];
+      if(!X.P[t]||!X.P[s]||!Y.P[t]||!Y.P[s]||X.P[t]!==Y.P[t]||X.P[s]!==Y.P[s])continue;
+      for(let g=0;g<ir.length;++g){
+        if(X.Q[g]!==Y.Q[g])continue;
+        const k=i*ir.length+g;exact[k]+=w;joint+=w;
+        const Dp=disc(d,p),Dq=disc(d,q);
+        if(valid&&mod(d[3],p)&&mod(d[3],q)&&Dp&&Dq){
+          assert.ok(sq(Dp,p)&&!sq(Dq,q));
+          hit[k]+=w;jointOpp+=w;
+          if(!oppExample)oppExample={C,X:X.raw,Y:Y.raw,t,s,quad:ir[g],discP:Dp,discQ:Dq};
+        }
+      }
+    }
+  }
+  for(let i=0;i<pairs.length;++i)for(let g=0;g<ir.length;++g){
+    const k=i*ir.length+g,[t,s]=pairs[i];
+    for(const E of Gp.values()){
+      const B=new Map();let a=0;
+      for(const X of E)if(X.P[t]&&X.P[s]){
+        const label=(X.P[t]*p+X.P[s])*q*q+X.Q[g];
+        B.set(label,(B.get(label)||0)+X.w);a+=X.w;
+      }
+      base[k]+=a*a;for(const z of B.values())fp[k]+=z*z;
+    }
+    assert.equal(fp[k],exact[k]);
+    assert.ok(fp[k]*(p-1)**2*(q*q-1)>=base[k]);
+  }
+  assert.ok(bothNull>nonIdentBoth&&nonIdentBoth>0&&properBoth>0&&jointOpp>0&&example&&oppExample);
+  const X=[4,24,10,30],Y=[8,12,5,60],f=x=>17*x**3-176477*x,
+    e=coeff(X).slice(0,4).map((a,i)=>a-coeff(Y)[i]);
+  assert.ok(proper(X,Y,f));
+  assert.deepEqual(e,[0,0,-180,17]);
+  const rr=e.reduceRight((a,b)=>mod(a*50+b,67),0);
+  assert.equal(rr,0);assert.ok(!X.includes(50)&&!Y.includes(50)&&e[0]===0&&e[1]===0);
+  console.log('native-opposite-discriminant-two-primes PASS',JSON.stringify({
+    n,p,q,joint,jointOpp,bothNull,nonIdentBoth,properBoth,example,oppExample,
+    trueIntegerDoubleRoot:{X,Y,coefficient:e,sites:[0,50],p:67}
+  }));
+}
