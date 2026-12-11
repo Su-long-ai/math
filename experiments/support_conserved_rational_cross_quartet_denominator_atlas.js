@@ -48,6 +48,8 @@ function run(H) {
  const records=[], atoms=new Map(), rows=new Map();
  let excluded=0n, crossedPrivacyTotal=0;
  for(const o of H.data){
+   // Physical h=0 terms are part of the old-p exclusion, not defined companions.
+   if(o.lo.some((L,i)=>L[0]+L[1]===o.up[i][0]+o.up[i][1])){excluded+=o.w;continue;}
    const c=rat(o.c), V=o.lo.map((L,i)=>star(L,o.up[i],c));
    if(V.some(x=>x.central||!x.goodOld)){excluded+=o.w;continue;}
    const [A0,A1,Y,Z]=V;
