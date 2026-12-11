@@ -1,0 +1,15 @@
+name: Literal composite three-chord prefix
+on:
+  push:
+    branches:
+      - support/three-chord-original-hit-decay
+    paths:
+      - 'experiments/support_three_chord_original_hit_decay.py'
+      - 'notes/support-three-chord-original-hit-decay.md'
+      - '.github/workflows/support-three-chord-original-hit-decay.yml'
+jobs:
+  literal-weighted-fourth-hit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_three_chord_original_hit_decay.py
