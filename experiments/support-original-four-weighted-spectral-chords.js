@@ -8338,6 +8338,71 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     rank:basis.length,literalFourReadings:piv,theta,peak:String(peak),
     oldAndNewPClean:true,trueEqualitiesNotTranslations:true
   });
+
+  // Critical-height variant: the split coordinates themselves are short true integers,
+  // not arbitrary lifts of their old residues.
+  const shortA=Array.from({length:7},(_,i)=>48+8*i),
+        shortC=Array.from({length:6},(_,i)=>962+8*i);
+  const gcd=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;};
+  const sd=new Set(), critical=[], fixedPair=new Map();
+  for(let X=0;X<old;++X)for(let Y=0;Y<old;++Y){
+    if(rem(164*X**3+558*X*X*Y+603*X*Y*Y+207*Y**3+28*X-84*Y,old)!==0)continue;
+    const Q=rem(X*X-2*Y*Y,old), K=rem(73*Q+616,old);
+    if(K===0)continue;
+    for(const a of shortA)for(const c0 of shortC){
+      if(gcd(c0/2,a)!==1)continue;
+      const U=rem(X+a,old),V=rem(Y+c0,old);
+      if(rem(U*U-2*V*V,old)!==K)continue;
+      const single=a+':'+c0;
+      for(const g of square.get(rem((3*Q+28)*seventh,old))??[]){
+        if(g===0)continue;
+        fixedPair.set(single,(fixedPair.get(single)??0)+1);
+        if(critical.length===4)continue;
+        const rr=[...roles(X,Y,g,jf,false),...roles(U,V,g,js,true)].map(x=>score(x,old));
+        if(new Set(rr).size!==64||rr.some(x=>sd.has(x))||rem(rr[2]+rr[3],old)===0)continue;
+        rr.forEach(x=>sd.add(x));critical.push({a,c0,g,d0:rem(V+Y,old)});
+      }
+    }
+  }
+  assert(critical.length>=2&&Math.max(...fixedPair.values())<=12);
+  const cOld=new Set(),cNew=new Set();
+  let maxUniterated=0n;
+  for(const R of critical){
+    const a=BigInt(R.a),c0=BigInt(R.c0),g=lift(R.g,p,2n);
+    let dSmall=0n;
+    while((c0/2n*dSmall+42n*g*g-14n)%a!==0n)++dSmall;
+    assert(dSmall<a&&dSmall%8n===6n);
+    const d=dSmall+a*mod((BigInt(R.d0)-dSmall)*BigInt(inv(Number(mod(a,p)),old)),p)+2n*a*p;
+    assert.equal(mod(d,p),BigInt(R.d0));
+    const numerator=2n*c0*d+168n*g*g-56n;assert.equal(numerator%(4n*a),0n);
+    const b=numerator/a,X=(b-a)/2n,U=(b+a)/2n,Y=(d-c0)/2n,V=(d+c0)/2n;
+    for(const z of [X,Y,U,V])if(z>maxUniterated)maxUniterated=z;
+    const I=iter(X,Y,g,jf,false),II=iter(U,V,g,js,true), c=up(I.get(0))-lo(I.get(0)),
+      k=lo(I.get(1))-lo(I.get(0));
+    assert(c>0n&&k>0n&&c%p===0n&&k%p===0n);
+    for(const [m,BB] of [I,II].entries())for(const [j,B] of BB){
+      assert.equal(up(B)-lo(B),c);
+      for(const row of [I.get(0),I.get(1)])assert.equal(up(row)+lo(B),lo(row)+up(B));
+      for(const root of B){
+        assert(root>0n);
+        ((m===0&&j<=1)||(m===1&&j<=4)?cOld:cNew).add(root);
+      }
+    }
+  }
+  assert(cOld.size===16*critical.length&&cNew.size===48*critical.length);
+  assert.equal(new Set([...cOld,...cNew].map(scoreP)).size,cOld.size+cNew.size);
+  for(let x=1000000n;x<1000000n+p&&cOld.size<500;++x){
+    const s=scoreP(x);if(sd.has(s))continue;sd.add(s);cOld.add(x);
+  }
+  assert.equal(cOld.size,500);
+  assert.equal(new Set([...cOld,...cNew].map(scoreP)).size,cOld.size+cNew.size);
+  assert(maxUniterated<=1000n*BigInt(cOld.size**2));
+  console.log('actual short native split coordinates and critical-height CRT lifts',{
+    old,fresh,charts:critical.length,shortPairs:fixedPair.size,
+    mostChartsPerShortPair:Math.max(...fixedPair.values()),
+    initialHeight:String(maxUniterated),rawAlphabet:cOld.size,added:cNew.size,
+    scoreCleanAtSameP:true,
+  });
 }
 
 /* The same hard 2-adic lattice can have a true bounded cross-ideal companion. */
