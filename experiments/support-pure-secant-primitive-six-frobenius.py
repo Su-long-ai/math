@@ -172,3 +172,90 @@ def transitive_s3():
                         actualThirdUpToScaling=third,basepointScale=h,cert=opt)
     raise RuntimeError('no actual S3 witness')
 print(dict(transitive_regular_S3=transitive_s3()))
+
+
+# Independently count geometric collision clusters in a finite tangent chart.
+# All alternate singular points have the same diagonal polar and hence signs
+# +- on the nonzero coordinates; they and their directions are residue-rational.
+# We nonetheless enumerate actual projective directions independently, using
+# a local power-series restriction of C to Q through order three.
+from collections import Counter
+
+def inv(a,p): return pow(a%p,-1,p)
+def dirs3(p):
+    for k in range(3):
+        for v in product(range(p),repeat=2-k):
+            yield (0,)*k+(1,)+v
+
+def qmul(a,b,p):
+    return [sum(a[j]*b[i-j] for j in range(i+1))%p for i in range(4)]
+
+def valpoly(a,W,base,term,expo,p):
+    s=[0]*4
+    for i in range(5):
+        v=[sum(W[j][i]*(base[j] if t==0 else term[j][t])for j in range(3))%p for t in range(4)]
+        u=[1,0,0,0]
+        for _ in range(expo):u=qmul(u,v,p)
+        s=[(x+a[i]*y)%p for x,y in zip(s,u)]
+    return s
+
+def actual_direction_clusters(P,a,p,cache):
+    key=tuple(P)+tuple(a)
+    if key in cache:return cache[key]
+    k,l=[i for i,w in enumerate(P)if w][:2]
+    w=[a[i]*P[i]**2%p for i in range(5)]
+    W=[]
+    for j in range(5):
+        if j in (k,l):continue
+        W.append([int(i==j) if i!=l else -w[j]*inv(w[l],p)%p for i in range(5)])
+    b=[a[i]*P[i]%p for i in range(5)]
+    hist=Counter()
+    for Z in dirs3(p):
+        V=[sum(W[j][i]*Z[j] for j in range(3))%p for i in range(5)]
+        if sum(b[i]*V[i]**2 for i in range(5))%p or sum(a[i]*V[i]**3 for i in range(5))%p:continue
+        fix=next(i for i in range(3)if Z[i])
+        j,k=[i for i in range(3)if i!=fix]
+        dj,dk=[2*sum(b[i]*V[i]*W[z][i]for i in range(5))%p for z in (j,k)]
+        if dk==0:j,k,dj,dk=k,j,dk,dj
+        assert dk, (P,p,Z,'Q vertex unexpectedly in C')
+        t=[[0]*4 for _ in range(3)]
+        t[j][1]=1
+        for r in range(1,4):
+            val=valpoly(b,W,Z,t,2,p)[r]
+            t[k][r]=-val*inv(dk,p)%p
+        assert valpoly(b,W,Z,t,2,p)==[0]*4
+        cubic=valpoly(a,W,Z,t,3,p)
+        assert cubic[0]==0 and any(cubic[1:]),(P,p,Z,'contact exceeds 3')
+        first=next(i for i in range(1,4) if cubic[i])
+        if first>=2:hist[first]+=1
+    ans=tuple(sorted(hist.items()))
+    cache[key]=ans
+    return ans
+
+def all_contact_charts():
+    aggregate=Counter()
+    for p in (5,7,11):
+        cache={}
+        for d in (1,2,-2):
+            a=(1,1,1,1,-d)
+            # Affine projective representatives, all broad types can be read in T=1.
+            for x in product(range(p),repeat=4):
+                Z=x+(1,)
+                zeros=sum(i==0 for i in Z)
+                if zeros>1:continue
+                U=[a[i]*pow(Z[i],3,p)%p for i in range(5)]
+                if sum(U)%p:continue
+                pairs=[(i,j)for i,j in combinations(range(5),2) if U[i] and U[j] and (U[i]+U[j])%p==0]
+                n=len(pairs)
+                if zeros:assert n%2==0
+                expected=n//2 if zeros else n
+                if zeros:assert expected<=2
+                else:assert expected<=3
+                cert=actual_direction_clusters(Z,a,p,cache)
+                pred=((3 if zeros else 2,expected),) if expected else ()
+                assert cert==pred,(p,d,Z,U,cert,pred)
+                aggregate[(zeros,expected)]+=1
+    assert {(0,0),(0,1),(0,2),(0,3),(1,0),(1,1),(1,2)}<=set(aggregate),aggregate
+    return dict((f'{a}_zero_{b}_extra',n) for (a,b),n in sorted(aggregate.items()))
+
+print(dict(good_prime_contact_charts=all_contact_charts()))
