@@ -117,3 +117,20 @@ At critical $M\asymp n^2$ the general point bound is $\ll L n^{2/3}|C|^{5/3}$, s
 **A wider raw close-pair consequence, all amplitudes.** Let $D$ be the largest actual raw magnitude of the positive quartet. Then $|V|\asymp D/|C|$ is at least $|u|,|Z|$, by positivity of the four unscaled roots and the displayed normalization. In the real-unit case the smaller of the two remaining logs is at most half the largest, so $\min(|u|,|Z|)\ll(1+D/|C|)^{1/2}$. This is also immediate in the compact real case and on the boundaries. If $u$ is the small coordinate, the two physical gaps $a-d_1,b-d_2$ are $C(1+u)/2,C(1-u)/2$. If $Z$ is smaller, use $a-d_2,b-d_1$, which are $C(1-Z)/2,C(1+Z)/2$. Either matching covers the actual largest raw root. At $D$ sufficiently larger than $|C|$ it hence gives a pair in the same high shell at distance $O(\sqrt{|C|D})$. If $D\ll|C|$ use width $O(D)$ instead.
 
 On the original eight-root stock this is a supplied physical close pair to which the [actual high-shell carry and close-pair estimate](../checkpoints/original-cubic-high-raw-shell-carry-and-compact-occupancy.md#far-translated-raw-intervals-signed-carries-on-the-original-stock-and-a-compact-core-occupancy-bound) applies, with no amplitude or compactness assumption. Its factor is at most $L(1+|C|^{3/2}M^{1/6})$ in the respective actual dyadic shells (for $D\ll|C|$ use $D^{5/3}\ll |C|^{3/2}M^{1/6}$). Thus at critical height and $T=n^{5+\delta}$ the genuine original words with such a positive Cayley quartet at $|C|\le n^{4/9+2\delta/3-\epsilon}$ can be pruned with fixed-power small relative mass, uniformly through all actual $C$ values. To see the uniformity, simply use the maximum admissible physical width in each raw dyad and finitely many true slot pairs, not a sum over all $C$. This is an all-amplitude suppression of a real special shape, distinct from the pointwise integer count (it includes the line/conic parts). For a general positive four-root gap vertex there is no Cayley relation $c=C^3/4$ supplied by the original scalar equality.
+
+## 7. The true close-pair implication does not require Cayley equality
+
+The following elementary close-pair receiver works on every positive four-root gap vertex, with raw sum difference $C$ (possibly zero), cubic score difference $c$, and largest actual magnitude $D$. Put $B=a-d_1$, $J=b-d_2=C-B$, $X=a+d_1$, and $Y=b+d_2$. The pure cubic identity gives
+\[
+ 4c=B^3+J^3+3BX^2+3JY^2
+    =3B(X-Y)(X+Y)+\bigl(B^3+(C-B)^3+3CY^2\bigr).
+\]
+The parenthesized term is $O(|C|D^2)$ by the sum of two cubes factorization. Positivity makes $X+Y\asymp D$, so
+\[
+                    |B|\,|X-Y|\ll |C|D+|c|/D .
+\]
+If $B$ is small, both raw matching gaps $a-d_1,b-d_2$ are $O(\sqrt{|C|D+|c|/D})$ by $J=C-B$. If $X-Y$ is small, the other matching gaps $a-d_2,b-d_1$ are half-sums or half-differences of $X-Y$ and $C$, with the same bound. The added $|C|$ is absorbed by $|C|\ll D$. Both matchings cover the actual largest root. At $C=c=0$ one match is an equal-root match, already removed. A depressed nonpure cubic only adds $4\kappa C$ to the left-side score identity, absorbed in the same way on large shells.
+
+Thus the hypothesis $|C|+|c|/D^2\le X_0$ on the **same original physical four-root part** supplies a true high-shell raw pair of width $O(\sqrt{X_0D})$, or at most $O(D)$ for $D\ll X_0$. The all-amplitude close-pair upper from §6 applies, with $X_0$ in place of $|C|$. At critical height with fixed excess, $X_0\le n^{4/9+2\delta/3-\epsilon}$ suffices for a power-small actual deletion. This is a usable weakening of the Cayley equality; no automatic positive fraction meeting these two simultaneous genuine cancellation bounds is proved.
+
+[GitHub CI passed](https://github.com/Su-long-ai/math/actions/runs/48851911904/job/150219310638): both literal integer Cayley fibres are completely enumerated (28 and 64 roots), alongside 201 complete genuine half-integer trace triples. Raw integrality is a separate filter, not inferred from a trace parameter alone.
