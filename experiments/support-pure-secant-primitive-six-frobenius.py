@@ -259,3 +259,93 @@ def all_contact_charts():
     return dict((f'{a}_zero_{b}_extra',n) for (a,b),n in sorted(aggregate.items()))
 
 print(dict(good_prime_contact_charts=all_contact_charts()))
+
+
+# Finite genuine K4 with one private superlinear witness per edge, including
+# exact compatibility of both binary projections and the actual third point.
+def proper_original_pair(x,y):
+    plus=x[:2]+tuple(-z for z in y[2:])
+    minus=y[:2]+tuple(-z for z in x[2:])
+    if len(set(plus+minus))!=8 or sum(plus)==sum(minus): return False
+    for j in (1,2,3):
+        if {a**j+b**j for a,b in combinations(plus,2)} & {a**j+b**j for a,b in combinations(minus,2)}:
+            return False
+    def triple_is_cube(z):
+        return any(sum(a**3 for a in t) in cube_values for t in combinations(z,3))
+    return not(triple_is_cube(plus) or triple_is_cube(minus))
+
+def true_third_edge(x,y,c,primes):
+    dif=[b-a for a,b in zip(x,y)]
+    A=sum(a*a*d for a,d in zip(x,dif))*3
+    C=cf(dif)
+    if not C or not A or A==C:return None
+    if not proper_original_pair(x,y):return None
+    exact_lag=cf(x[:2])-cf(y[:2]);t=cf(x[:2]);s=c-t
+    if not exact_lag:return None
+    allp=frozenset(p for p in primes if exact_lag%p==0)
+    witnesses={}
+    for p in allp:
+        if c%p==0 or s%p==0 or t%p==0 or (t-s)%p==0 or C%p==0:continue
+        ell=A*inv(C,p)%p
+        if ell in (0,1):continue
+        if all((dif[i]%p)==0 for i in (0,1)) or all((dif[i]%p)==0 for i in (2,3)):continue
+        rr=tuple((a+ell*v)%p for a,v in zip(x,dif))
+        if (cf(rr[:2])-t)%p==0 or (cf(rr[2:])-s)%p==0:continue
+        assert (cf(rr)-c)%p==0
+        witnesses[p]=(ell,rr,cf(rr[:2])%p,cf(rr[2:])%p)
+    return (allp,witnesses) if witnesses else None
+
+def true_private_k4():
+    H=64
+    global cube_values
+    cube_values={z**3 for z in range(1,2*H+1)}
+    primes=[p for p in range(37,307)if all(p%d for d in range(2,isqrt(p)+1))]
+    binary={}
+    for z,w in combinations(range(1,H+1),2):
+        binary.setdefault(z**3+w**3,[]).append((z,w))
+    ck=Counter(u-v for u in binary for v in binary if u>v)
+    for c,_ in ck.most_common(2200):
+        st=[]
+        for t,pp in binary.items():
+            found=False
+            for a,b in pp:
+                for y,z in binary.get(t-c,[]):
+                    if len({a,b,y,z})<4:continue
+                    st.append((a,b,-y,-z));found=True;break
+                if found:break
+        ed={}
+        for i,j in combinations(range(len(st)),2):
+            hit=true_third_edge(st[i],st[j],c,primes)
+            if hit:ed[(i,j)]=hit
+        adj=[{j for j in range(i+1,len(st))if(i,j)in ed}for i in range(len(st))]
+        for i in range(len(st)):
+            for j in adj[i]:
+                for k in adj[i]&adj[j]:
+                    for l in adj[i]&adj[j]&adj[k]:
+                        keys=list(combinations((i,j,k,l),2))
+                        rec=[]
+                        for e in keys:
+                            forbidden=set().union(*(ed[f][0] for f in keys if f!=e))
+                            live=set(ed[e][1])-forbidden
+                            if not live:break
+                            p=min(live)
+                            rec.append((e,p,ed[e][1][p]))
+                        if len(rec)<6:continue
+                        assert len({p for _,p,_ in rec})==6
+                        stock=[st[r]for r in (i,j,k,l)]
+                        roots=set(map(abs,sum(stock,())))
+                        assert len(roots)==16 and all(cf(x)==c for x in stock)
+                        base={61*q for q in range(1,15)}
+                        host={1}|roots|base
+                        assert len(host)<min(p for _,p,_ in rec)
+                        bins=Counter(a**3+b**3 for a in host for b in host)
+                        weight=Counter()
+                        for a,va in bins.items():
+                            for b,vb in bins.items():weight[a+b]+=va*vb
+                        T8=sum(m*m for m in weight.values())
+                        return dict(H=H,exact_c=c,vertices=stock,host=sorted(host),
+                                    physical_n=len(host),actual_M=max(host),T8=T8,
+                                    private_edges=rec,original_bin_size=len(st))
+    raise RuntimeError('no genuine growing-clique finite seed')
+
+print(dict(private_native_K4=true_private_k4()))
