@@ -142,7 +142,62 @@ residues. Each has only \(O(p^6)\) vectors, with the all-zero vector
 treated by its \(p^{-5}\) mass. Take \(N\to\infty\) then \(p\to\infty\).
 Both exceptional sets have vanishing relative mass.
 
-## 3. Critical-height primitive stock
+## 3. Quantitative version on the whole endpoint
+
+In fact the exceptional fraction in the theorem is
+\(O_\epsilon((\log N)^{-3/8+\epsilon})\). This refinement uses the
+two-prime second moment, not a product law for a growing number of
+primes. Put \(L=\log N,\ K=L^{100}\). Uniformly for one or two inert
+primes in \([L^{3/8},2L^{3/8}]\), so \(Q\le4L^{3/4}\), and for any
+complex residue mask \(|W|\le1\), the actual normalized octet mean
+differs from its product local model by \(O_\epsilon(L^{-3/8+\epsilon})\).
+
+The minor-arc bound for this statement should **not** be summed over
+\(Q^8\) residue vectors. Instead read \(W\) in the eight cube residues
+and extend it by zero off their exact modular score hyperplane. This
+extension makes no change on any actual original word. The hyperplane
+has \(Q^7\) vectors, so normalized Plancherel and Cauchy give Fourier
+\(\ell^1\le Q^{7/2}\). Every Fourier term is an integral of eight
+ordinary interval Weyl sums shifted by \(j_i/Q\) (with the appropriate
+conjugacy for the minus slots). On the complement of
+\(\mathcal M_{QK}\), all these shifts avoid \(\mathcal M_K\).
+The restricted eighth integral is \(O_\epsilon(N^5(L^{-3+\epsilon}
++K^{-1/2}))\) by the explicit (2.5), (2.8) tail argument above.
+Hölder on the eight sums and the Fourier \(\ell^1\) bound therefore
+give the claimed error \(N^5 L^{-3/8+\epsilon}\) on the complement.
+
+On the major arcs one *may* sum the per-residue Riemann errors over
+all \(Q^8\) labels: the number of arcs, their scaled widths,
+\([q,Q]\), and the total variation of the integrands are all bounded
+by fixed powers of \(L\), so their total error is \(O(N^4 L^{O(1)})\).
+For the tail of the truncated singular series, use the ordinary
+Gauss bound with \(\epsilon'=1/96\) and \(q'\ge q/Q\). After summing
+\(Q^8\) tuples the tail estimate is \(O(Q^{10}K^{-7/12})\).
+For the singular-integral tail, the analogous estimate is
+\(O(Q^{9}K^{-5/3})\), using the convergent full series bounded per
+residue tuple by \(O(Q^{8/3})\) and \(\int_{|u|>QK}|v(u)|^8du
+=O((QK)^{-5/3})\). These losses are negligible. The unrestricted
+denominator follows with \(Q=1\) and a stronger \(O_\epsilon(L^{-3+\epsilon})\)
+relative error.
+
+Take a bank \(\Pi\) of all inert primes in that dyad;
+\(|\Pi|\asymp L^{3/8}/\log L\) by the prime number theorem in
+the fixed progression. Let \(u_p\) be the actual irreducible-cubic
+indicator and \(\mu_p\) its exact limiting local expectation.
+At distinct \(p,q\), the product model annihilates
+\((u_p-\mu_p)(u_q-\mu_q)\), giving
+\[
+ \mathbb E_{\mathcal E_N}\left|\frac1{|\Pi|}
+    \sum_{p\in\Pi}(u_p-\mu_p)\right|^2
+ \ll |\Pi|^{-1}+O_\epsilon(L^{-3/8+\epsilon}).
+\]
+On a rationally reducible word \(u_p=0\) for every \(p\), while
+\(\mu_p\gg1\). The same argument with the \((12)\) indicator pays
+square discriminants. A single inert prime of this size pays the
+two-linear-equation properness exceptions as above. This gives the
+quantitative full-stock rate with no data-dependent prime choice.
+ 
+## 4. Critical-height primitive stock
 
 Take \(d=N+1\) and \(A_N=d[1,N]\cup\{1\}\). Common raw dilation
 preserves the literal splitting fields (rescale \(Z\)) and the proper
@@ -158,7 +213,7 @@ core already generate \(d^3\mathbb Z\) because
 \(\gcd(2^3-1,\ 3^3-1)=\gcd(7,26)=1\); reading the new actual
 difference \(d^3-1\) makes the full lattice primitive.
 Thus \(n=N+1\), \(M=dN\asymp n^2\), \(T_8\sim c n^5\) and the
-proportion of rationally reducible proper words tends to zero in
+proportion of rationally reducible proper words is \(O_\epsilon((\log n)^{-3/8+\epsilon})\) in
 the full unmasked true stock. A density conclusion for reducibility
 from fifth-scale mass alone is therefore false even at the intended
 critical height; any valid excess-sensitive version needs an
