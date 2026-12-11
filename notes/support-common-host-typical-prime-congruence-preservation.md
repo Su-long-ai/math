@@ -67,3 +67,9 @@ There is also a same-host quantitative non-conservation assertion, without assum
                    \ll L \tau^8/N^6 .
 \]
 For one row or one column alone the same argument gives \(\ll L\tau^8/N^2\). Since \(q^3/N^6\) is power-small in the same range, include Markov on these exact masses when choosing the preceding one common host. Its exact common-four-gap subpopulation is power-small relative to **each** typical-prime congruence-success subpopulation in §2. This concerns the same transported original identities; it does not prevent unrelated additional equalities among new roots. As a separate elementary bound, any fixed transported word with unequal integer defects can be successful at only \(O(1)\) primes in the superlinear fresh dyad, by divisors of its nonzero defect difference. The total available congruence density \(\asymp q^{-3}\) is far below what would contradict this bound. Thus it is genuinely different from supplying a whole bank to one word.
+
+
+## Exact finite control
+
+[GitHub Actions #48864350079/job 150263449642](https://github.com/Su-long-ai/math/actions/runs/48864350079/job/150263449642) passed a [single-host BigInt check](../experiments/support-common-host-typical-prime-congruence-preservation.mjs). The exact old \(p=1627\) fixture has 57 real vertices and 228 physical original roots, with the same actual head 11857 fixed in all fresh tests. One frozen set of eight role maps (seed 44, no re-selection at any tested prime) adds 365 actual integer roots in separated bands. It gives 110, 12, 2, 12 and 9 true private \(pq\)-conserving sixteen-root words at \(q=13,17,19,23,29\), respectively; not one conserved the integer common gap. The small finite calibration is for the quantifier order, exact congruence and raw privacy. Its primes are not superlinear in the finite roster size, and the asymptotic density, addition size, and variance estimates are the proofs above, not inferences from this sample.
+
