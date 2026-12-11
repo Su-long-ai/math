@@ -134,7 +134,52 @@ forecasts the cost is $\ll_D LJn^4$ if $P\le n^2$. This is a fixed
 integer forecast, not an arbitrary prime-dependent list of centres or
 coefficients.
 
-## 3. Pooled payment for short old-prime/exact-lag menus
+## 3. Arbitrary pre-prime tables on three actual heads
+
+The $Ln^4$ bank bound extends from one global forecast to independent
+tables on $n^3$ true head triples, without enumeration of the forecast
+names. Take one designated physical root $x_i$ in each of three
+*different* chords $i=1,2,3$ of the energy word. Before the prime, allow
+each head triple $\mathbf x=(x_1,x_2,x_3)$ its own nonzero integer
+$G_{\mathbf x}(Z)$ of uniformly bounded degree and polynomial
+coefficient height. Count all words in the common residue cell $r$
+such that $G_{\mathbf x}(r)=0\bmod p$. Then the count on the bank is
+\[
+ \ll_D L(n^4+n^2P).
+\]
+In particular $P\le n^2$ again gives $Ln^4$, even for arbitrary such
+pre-prime table entries and any true weights bounded by one.
+
+Write $u$ for the exact score of chord 1. On $G_{\mathbf x}(u)\ne0$,
+the three true heads and the mate in chord 1 determine a nonzero
+integer $G_{\mathbf x}(u)$ and hence only $O(1)$ bank choices of
+$p$. For each such $p$, the other two anchored mates are determined
+by their required scores $r-f(x_i)\bmod p$. The fourth chord's
+exact score is then known from the original equality, with $\le L$
+choices. These are $Ln^4$ completions.
+
+On $G_{\mathbf x}(u)=0$, there are only $O_D(1)$ possibilities for
+the mate in chord 1 for each head triple (even if $f$ is not injective
+over the integers). If the second or third chord score differs from
+$u$, choose the mate in such a chord ($\le n$ choices). The nonzero
+exact score difference then supplies the finite bank menu for $p$.
+Complete as before, at total cost $Ln^4$. Otherwise all three anchored
+chords have exact score $u$, so the additive equality forces the
+fourth to have the same exact score. The exact count of these
+diagonals over the entire bank is $\le \sum_p\sum_u b_p(u)^4\le Ln^2P$.
+This last term can be omitted for any switch requiring $k\ne0$ or
+$c\ne0$.
+
+The head table can depend on the whole master alphabet before $p$.
+It can choose an arbitrary polynomial separately for each true head
+triple. The same proof pays $J$ such choices per triple, losing a
+factor $J$. A witness $H_{\mathbf x}(u,c,k)\equiv0\bmod p$ can again
+be specialized at $c=k=0$ if that specialization is nonzero. There is
+no inference for a table chosen after $p$, a specialization vanishing
+identically, or general forecasts reading two roots from the same
+chord. In particular the forecast supply is a separate issue.
+
+## 4. Pooled payment for short old-prime/exact-lag menus
 
 Unrelated to (1), one may allow for each already given $(p,k)$ an arbitrary
 menu $\mathcal C_{p,k}$ of at most $J$ exact $c$ values (not necessarily
