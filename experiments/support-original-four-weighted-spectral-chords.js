@@ -6920,3 +6920,47 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   assert.equal(types.size,3);
 }
+
+
+// Immense horizontal evaluation: two genuinely disjoint translates at one
+// fixed cubic score, both signs of the unobserved giant site, recovered using
+// balanced residues of one quartic product rather than its prime factors.
+{
+  const A=[1n,5n,9n,15n], B=A.map(x=>x+2n), F=x=>x**3n-298n*x;
+  const score = y => y.reduce((s,x)=>s+F(x),0n);
+  assert.equal(score(A),score(B));
+  assert.equal(new Set([...A,...B]).size,8);
+  const at = (y,t) => y.reduce((p,x)=>p*(t-x),1n);
+  const floorRoot = N => {
+    let lo=0n, hi=1n;
+    while(hi**4n<=N) hi*=2n;
+    while(hi-lo>1n){const m=(hi+lo)/2n;if(m**4n<=N)lo=m;else hi=m;}
+    return lo;
+  };
+  const dec = (N,sgn) => {
+    const V=256n*N, f=floorRoot(V);
+    // Which of f and f+1 is closer to V^(1/4), compared without floating point.
+    const R=sgn*(16n*V<(2n*f+1n)**4n?f:f+1n);
+    const A=abs(R);
+    const digs=[];
+    let left=V;
+    for(let i=0;i<4;i++){
+      let d=mod(left,A);
+      if(d>A/2n)d-=A;
+      digs.push(d);
+      left=(left-d)/R;
+    }
+    assert.equal(left,1n);
+    assert.equal(digs[3],0n);
+    return [R,digs];
+  };
+  for(const t of [10n**40n+123456789n,-(10n**37n)-3n]){
+    const N=at(A,t);
+    assert.equal(N,at(B,t+2n));
+    const [R,d]=dec(N,t>0n?1n:-1n);
+    const sum=A.reduce((s,x)=>s+x,0n),v=A.map(x=>4n*x-sum);
+    assert.equal(R,4n*t-sum);
+    for(const u of v)assert.equal(u**4n+d[2]*u*u+d[1]*u+d[0],0n);
+    console.log('height-free quartic evaluation digits',{bits:N.toString(2).length,sign:t>0n?'+':'-',score:String(score(A)),digits:d.map(String)});
+  }
+}
