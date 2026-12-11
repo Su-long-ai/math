@@ -8341,8 +8341,8 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
 
   // Critical-height variant: the split coordinates themselves are short true integers,
   // not arbitrary lifts of their old residues.
-  const shortA=Array.from({length:13},(_,i)=>48+8*i),
-        shortC=Array.from({length:96},(_,i)=>442+8*i);
+  const shortA=Array.from({length:44},(_,i)=>48+8*i),
+        shortC=Array.from({length:218},(_,i)=>250+8*i);
   const gcd=(a,b)=>{while(b){[a,b]=[b,a%b];}return a;};
   const sd=new Set(), critical=[], fixedPair=new Map();
   for(let X=0;X<old;++X)for(let Y=0;Y<old;++Y){
@@ -8350,7 +8350,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     const Q=rem(X*X-2*Y*Y,old), K=rem(73*Q+616,old);
     if(K===0)continue;
     for(const a of shortA)for(const c0 of shortC){
-      if(c0<9*a||c0>12*a||gcd(c0/2,a)!==1)continue;
+      if(c0<6*a||c0>14*a||gcd(c0/2,a)!==1)continue;
       const U=rem(X+a,old),V=rem(Y+c0,old);
       if(rem(U*U-2*V*V,old)!==K)continue;
       const single=a+':'+c0;
