@@ -1,0 +1,16 @@
+name: Exact double reflection and six conic moves
+on:
+  push:
+    branches: [research/support-fresh-pricing]
+    paths:
+      - 'experiments/support_double_reflection_six_conics.js'
+      - '.github/workflows/support-double-reflection-six-conics.yml'
+permissions:
+  contents: read
+jobs:
+  six-real-moves:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support_double_reflection_six_conics.js
