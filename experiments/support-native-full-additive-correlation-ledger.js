@@ -76,6 +76,10 @@ function profile(A,f,moduli){
       const [re,im]=phase(N,a,q);
       close(im,0,T);assert.ok(re>=-1e-8*T);
       wAgain+=re/q;
+      if(gcd(a,q)===1 && W<T){
+        assert.ok(re<=W+(T-W)*Math.cos(TAU/q)+1e-8*T);
+        gapChecks++;
+      }
       if(gcd(a,q)===1 && W/T<=0.25){
         const rho=1/(4*K);
         assert.ok(re<=0.5*T*(1+Math.cos(Math.PI*rho))+1e-8*T);
@@ -115,7 +119,8 @@ const c=profile([5,10,20,25,35,40],x=>x**3,[67,335,469,595,995,1105]);
 const forced=phase(c.N,67,335);
 close(forced[0],c.T,c.T);close(forced[1],0,c.T);
 const fullCompositeZero=[...c.N].reduce((w,[k,v])=>w+(k%335===0?v:0),0);
-assert.ok(fullCompositeZero<c.T/4 && gcd(67,335)>1);
+assert.ok(fullCompositeZero<c.T && gcd(67,335)>1);
+assert.ok(forced[0]>fullCompositeZero+(c.T-fullCompositeZero)*Math.cos(TAU/335));
 // Primitive CRT phase need not split into two individually coherent roots.
 // The actual x^3 positions are selected by the inverse cubic permutation.
 const P=17,Q=23,D=P*Q,H=39;
