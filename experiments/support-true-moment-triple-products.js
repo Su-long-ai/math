@@ -54,6 +54,10 @@ function anchored(L,R,f){
   const e=D[1],E=(e*e+D[2])/2n,F=(e**3n+3n*e*D[2]+2n*D[3])/6n;
   const s1=a+c+d,s2=a*c+a*d+c*d,s3=a*c*d;
   const P=[1n,e-s1,s2-s1*e+E,-s3+s2*e-s1*E+F];
+  const N4=e**4n+6n*e*e*D[2]+3n*D[2]*D[2]+8n*e*D[3]+6n*D[4];
+  assert.equal(N4%24n,0n);
+  const U=N4/24n, p2=a+c,q2=a*c;
+  const P2=[1n,e-p2,E-p2*e+q2], C3=F-p2*E+q2*e,C4=U-p2*F+q2*E;
   const H=x=>prod([a,c,d].map(y=>x-y)),Hstar=x=>evaluate(P,x);
   const rawHeight=[...L,...R].reduce((v,x)=>[v,x<0n?-x:x].reduce((a,b)=>a>b?a:b),0n);
   if(D[1]+(16n*rawHeight+1n)*D[2]===0n)assert(D[1]===0n&&D[2]===0n&&D[3]===0n);
@@ -61,6 +65,8 @@ function anchored(L,R,f){
     const opp=R.filter(x=>x!==b), gaps=opp.map(x=>xi-x),
       value=Hstar(b), Q=x=>prod(R.map(y=>x-y)),Qstar=x=>(x-xi)*Hstar(x)+(xi-b)*value;
     assert(value!==0n&&value===prod(gaps));
+    assert.equal(value,(b-d)*evaluate(P2,b)+C3);
+    assert.equal((xi-b)*value,C4-d*C3);
     for(const x of [a,c,d,xi,...R,0n,1n])assert.equal(Q(x),Qstar(x));
     for(const y of opp){
       const den=y-b,T=Hstar(y)-value;
@@ -116,7 +122,21 @@ function projective(rows, w, p){
     else assert(K.some(k=>[x,y,z].every(w=>dot(k,w)%p===0n)));
     triples++;
   }
-  return {prime:Number(p),rawInjectiveRows:live.length,units:rawPrimitive,fullModFirstThreeButNotFourth:full3,
+  const short=live.slice(0,30), rays=new Map();
+  for(const z of short){
+    const fst=mod(z.find(x=>mod(x,p)!==0n),p);
+    let inv=1n;
+    while(fst*inv%p!==1n)++inv;
+    const tag=z.map(x=>mod(x*inv,p)).join(',');
+    rays.set(tag,1n+(rays.get(tag)||0n));
+  }
+  const r2=sum([...rays.values()].map(x=>x*x)),r3=sum([...rays.values()].map(x=>x**3n));
+  const lines=K.map(k=>N(short.filter(z=>dot(k,z)%p===0n).length));
+  let collinear=0n;
+  for(const a of short)for(const b of short)for(const c of short)if(det(a,b,c)%p===0n)collinear++;
+  assert.equal(sum(lines.map(z=>z*z)),N(short.length)**2n+p*r2);
+  assert.equal(sum(lines.map(z=>z**3n)),collinear+p*r3);
+  return {prime:Number(p),varianceTripleFixture:short.length,rawInjectiveRows:live.length,units:rawPrimitive,fullModFirstThreeButNotFourth:full3,
     projectiveDeterminants:triples,slopeNames:units.size,positivePlanes:counts.filter(x=>x>0).length};
 }
 const A=Array.from({length:39},(_,i)=>N(i-16)).filter(x=>x!==0n);
