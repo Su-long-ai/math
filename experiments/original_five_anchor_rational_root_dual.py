@@ -58,5 +58,35 @@ def regress(lam):
     assert checked and noninteger and hard and report,(lam,checked,noninteger,hard)
     print(dict(lam=lam,roots_checked=checked,nonintegral=noninteger,two_nonunits=hard,prefix_identities=testgcd,example=report))
 
+
+def shifted(lam):
+    F=lambda x:x**3+lam*x
+    targets={1,-1,2,-2,3,-3,4,-4,6,-6,8,-8,12,-12,24,-24,36,-36}
+    groups=defaultdict(list)
+    for X in combinations(range(1,29),4): groups[sum(map(F,X))].append(X)
+    for s,grp in groups.items():
+        for X,Y in combinations(grp,2):
+            if not set(X).isdisjoint(Y):continue
+            P=coeff(X);Q=coeff(Y);c=[a-b for a,b in zip(P,Q)][1:]
+            a,b,cc,d=c
+            if not a: continue
+            disc=b*b*cc*cc-4*a*cc**3-4*b**3*d-27*a*a*d*d+18*a*b*cc*d
+            if not disc or (disc>0 and isqrt(disc)**2==disc):continue
+            inert=next((p for p in (5,7,11,13,17,19,23) if a%p and all(ev(c,t)%p for t in range(p))),None)
+            if not inert:continue
+            for t in range(-3,35):
+                if t in X or t in Y:continue
+                ell=ev(c,t)
+                if ell not in targets:continue
+                assert ev(P,t)-ell==ev(Q,t)!=0
+                for y in Y:
+                    assert (ev(P,y)-ell)%(t-y)==0
+                    assert prod(t-v for v in Y)==ev(P,t)-ell
+                print(dict(lam=lam,shifted_score=s,X=X,Y=Y,site=t,integer_shift=ell,nonzero_value=ev(Q,t),irreducible_prime=inert,disc=disc))
+                return
+    raise AssertionError(('no shifted S3 sample',lam))
+
 if __name__=="__main__":
-    for lam in (0,1):regress(lam)
+    for lam in (0,1):
+        regress(lam)
+        shifted(lam)
