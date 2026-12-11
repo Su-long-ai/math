@@ -335,3 +335,41 @@ $2512097280,6681526272$. Both differences are nonzero, $71$
 divides the first, and $59\cdot71$ divides the second.
 The triples unambiguously recover in their row paths at $71$,
 but the uncorrected $(v,c)$ residue cell identifies them.
+
+A [second GitHub Actions check](https://github.com/Su-long-ai/math/actions/runs/48857866102/job/150240432459)
+gives a stronger **complete literal four-reading alias**. Take
+the true critical-height alphabet $A=80[1,80]$ ($n=80$,
+$M=6400$), $f(x)=x^3$, old $p=83$, fresh $q=107$, common
+first-lower head $80$, and nonzero true old residues $46,14$.
+In the order first row lower/upper, second row lower/upper,
+first column lower/upper, second column lower/upper, the 16
+ordered roots in each of the two verified rectangles are:
+\[
+\begin{split}
+R_0:\;&(80,960),(3520,4400),(3600,5520),(4320,6400),\\
+     &(240,1280),(2000,4960),(560,2160),(2800,4880);\\
+R_1:\;&(80,4560),(400,4640),(1760,5760),(3440,5440),\\
+     &(320,2320),(960,2560),(720,800),(1360,1520).
+\end{split}
+\]
+Every rectangle contains sixteen distinct original roots and
+four distinct original edge scores; the two row recuts together
+have fifteen distinct roots, with only the prescribed head shared.
+Their distinct exact $(v,c,y,z)$ nevertheless agree coordinate by
+coordinate modulo $107$. Indeed the corresponding true tuples are
+\[
+\begin{split}
+ &(214852608000,\ 127912960000,\ 2110976000,\ 10253312000),\\
+ &(196554752000,\ \phantom{00}5142016000,\ 12519936000,\phantom{00}885248000).
+\end{split}
+\]
+Both row paths recover their full exact triples when the third
+row reading is supplied. The same short actual symmetric near-full
+arc gives positive real original Fourier coefficients and at a
+common nonzero angle both signed row terms have positive real part.
+This is a counterexample to *deterministic exact* decoding from
+the four literal fresh readings, even after observing both actual
+columns and despite row privacy. The scaled complete alphabet is a
+genuine $n^{5+o(1)}$ eighth-moment endpoint, not a hypothetical fixed
+power excess. No typical-bank obstruction is inferred from this
+single actual $(p,q)$.
