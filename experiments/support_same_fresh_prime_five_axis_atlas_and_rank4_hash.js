@@ -124,7 +124,7 @@ function hashStats(q,stock,exhaust){
     exceptionalHashes:event.size,TV,mass:String(m),size:atoms.length,...rawFraction};
 }
 const codec=[];
-let nonzeroErase=0,wrongExamples=0,goodMasks=0,partialMasks=0;
+let nonzeroErase=0,wrongExamples=0,goodMasks=0,partialMasks=0,activeSecondStage=0;
 const orderedRivals=Array(3).fill(0), countPrimeHits=Array(3).fill(0);
 for(const a of truth)for(let l=0;l<3;l++)for(const b of atlas(a.u,a.v,l))if(b!==a.five[l]){
   orderedRivals[l]++;
@@ -138,7 +138,7 @@ for(const q of qs){
   const m0=count(read,s=>s.rkey), m1=count(read,s=>s.jkey),
         m2=count(read,s=>key([s.u,s.v,s.c,mod(s.y,q),mod(s.z,q)]));
   const peak=[...m0.values()].reduce((a,b)=>a>b?a:b,0n);
-  const kept=[];let strictTrue=0n,wrong=0n,unsafeBlocked=0n,erased=0n,Y=0n,Z=0n;
+  const kept=[], keptTall=[];let strictTrue=0n,wrong=0n,unsafeBlocked=0n,erased=0n,Y=0n,Z=0n, Yt=0n,Zt=0n;
   const levelAlias=[0,0,0];
   for(const a of read){
     for(let l=0;l<3;l++){
@@ -151,8 +151,14 @@ for(const q of qs){
     else if(j.R.some((v,i)=>v!==a.exact[i]))wrong+=a.w;
     if(s.reason){assert.equal(s.reason,'alias');erased+=a.w;continue;}
     assert.deepEqual(s.R,a.exact.slice(0,3));strictTrue+=a.w;
-    if(4n*m1.get(a.jkey)>3n*m0.get(a.rkey)){Y+=a.w;continue;}
     const k=key([a.u,a.v,a.c,mod(a.y,q),mod(a.z,q)]);
+    // Two different uniform thresholds, both using the SAME unaltered law
+    // in all conditional atoms. The taller one preserves the heavy y branch
+    // just long enough to exercise its genuine 24/25 z atom.
+    if(16n*m1.get(a.jkey)>15n*m0.get(a.rkey))Yt+=a.w;
+    else if(16n*m2.get(k)>15n*m1.get(a.jkey))Zt+=a.w;
+    else keptTall.push(a);
+    if(4n*m1.get(a.jkey)>3n*m0.get(a.rkey)){Y+=a.w;continue;}
     if(4n*m2.get(k)>3n*m1.get(a.jkey)){Z+=a.w;continue;}
     kept.push(a);
   }
@@ -166,6 +172,14 @@ for(const q of qs){
   }
   const remain=kept.reduce((a,o)=>a+o.w,0n);
   assert.equal(erased+Y+Z+remain,W);
+  const tall=keptTall.reduce((a,o)=>a+o.w,0n), tallCells=count(keptTall,s=>key(s.five));
+  assert.equal(erased+Yt+Zt+tall,W);
+  for(const J of [1,4,9]){
+    const selected=capCells(tallCells,J);
+    assert(256n*selected<=225n*BigInt(J)*peak);
+    assert(capCells(cells,J)<=selected+W-tall);
+  }
+  if(Zt>0n)activeSecondStage++;
   if(remain) goodMasks++;
   if(remain&&remain<W)partialMasks++;
   const J=[1,4,9], menus=J.map(j=>{
@@ -177,13 +191,18 @@ for(const q of qs){
   const hashes=hashStats(q,read,q<=7), maskedHashes=hashStats(q,kept,q<=7);
   codec.push({q,levelAlias,trueDecoded:String(strictTrue),erasures:String(erased),
     unsafeWrong:String(wrong),unsafeBlocked:String(unsafeBlocked),discardY:String(Y),
-    discardZ:String(Z),kept:String(remain),menus,hashes,maskedHashes});
+    discardZ:String(Z),kept:String(remain),menus,hashes,maskedHashes,
+    tallMask:{threshold:'15/16',discardY:String(Yt),discardZ:String(Zt),kept:String(tall),hashes:hashStats(q,keptTall,q<=7)}});
 }
-assert(goodMasks>0&&partialMasks>0&&nonzeroErase>0&&wrongExamples>0);
+assert(goodMasks>0&&partialMasks>0&&nonzeroErase>0&&wrongExamples>0&&activeSecondStage>0);
 assert(seenStage.every((x,i)=>x>0&&x<=countPrimeHits[i]));
 assert(codec.some(o=>o.hashes.equalCDifferentCells>0&&o.hashes.crossCAtoms>0));
 assert(codec.some(o=>o.kept!=='0'&&o.hashes.TV>.99));
 
+for(const o of truth){
+  const L=[o.u,o.v,o.y,o.z], h=[3,11,17,49];
+  assert(L.every((a,j)=>mod(a+h[j]*o.c,p)===mod(a,p)));
+}
 const big=qs.at(-1);assert(big>2*N**3);
 const one=truth[0], falseC=atlas(one.u,one.v,2).find(c=>!allPairs.has(one.u+c));
 assert(falseC!==undefined);
@@ -195,5 +214,5 @@ assert(allPairs.has(one.v+falseC)&&!allPairs.has(one.u+falseC));
 assert.equal(falseC%p,0);
 console.log(JSON.stringify({oldHash:hash,N,oldPrime:p,theta,originalMass:String(W),
  rows:truth.length,oldUmenuSize:U.length,oldOtherMenuMax:Math.max(...byOld.map(a=>a.length)),
- orderedRivals,countPrimeHits,seenStage,workingPrime:big,
+ orderedRivals,countPrimeHits,seenStage,activeSecondStage,workingPrime:big,
  strictlyDecodedButPhysicallyImpossible:fake,codec}));
