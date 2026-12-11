@@ -400,7 +400,7 @@ function primePowers(m){
   if(m>1n)powers.push(m);
   return powers;
 }
-function sharedClock(v,f,p=null){
+function sharedClock(v,f,p=null,tick=1n){
   const c=int(exactGap(v,f));assert(c!==0n&&hRaw(v).n!==0n);
   const n=normalized(v,f);
   const cp=int(exactGap(n.w,n.poly));assert.equal(cp,c*n.cscale);
@@ -410,7 +410,7 @@ function sharedClock(v,f,p=null){
   assert.equal(P0.Q-P1.Q,int(hRaw(n.w))*int(sub(n.w.u[0],n.w.u[1]))*int(sub(n.w.l[0],n.w.l[1])));
   const j=os.findIndex(z=>params(z).Q!==0n&&params(z).Y!==0n);
   assert(j>=0,'Q1,Q2 cannot both vanish on this proper integer h');
-  const w=os[j], {r,s,X,Y,Q}=params(w), t=rat(cp,nativeH);
+  const w=os[j], {r,s,X,Y,Q}=params(w), t=rat(cp*tick,nativeH);
   const D=plus(sub(rat(1),times(rat(2n*r*X),t)),times(rat(r*Q),times(t,t)));
   assert(D.n!==0n);
   const U=divRat(times(rat(-s*Y*Y),t),D);
@@ -555,14 +555,16 @@ function exerciseClock(s,f,integerize){
   if(integerize){
     assert(f.every((x,i)=>x===pure[i]));
     const D0=news.reduce((a,x)=>lcm(a,x.d),1n);
-    const w=invMod(D0,p), D=D0*w, cubeD=D**3n;
+    const modulus=abs(c), w=modulus===1n?1n:invMod(D0,modulus), D=D0*w, cubeD=D**3n;
     assert.equal(D%p,1n);
+    assert.equal(mod(D-1n,modulus),0n);
     const integerRoots=news.map(x=>int(times(x,rat(D))));
     const base=s.A.map(BigInt), full=base.map(x=>D*x).concat(integerRoots);
     assert.equal(new Set(full.map(String)).size,base.length+news.length);
     for(let j=0;j<base.length;++j)assert.equal(mod(full[j],p),mod(base[j],p));
     const oldColumnRaw=cols.flatMap(z=>all(z.oldRaw));
-    for(let j=0;j<news.length;++j)assert.equal(mod(integerRoots[j],p),mod(int(oldColumnRaw[j]),p));
+    for(const q of primePowers(c))for(let j=0;j<news.length;++j)
+      assert.equal(mod(integerRoots[j],q),mod(int(oldColumnRaw[j]),q));
     let nAlias=0;
     for(const e of crs){
       const x=e.a.map(z=>int(times(z,rat(D)))),y=e.b.map(z=>int(times(z,rat(D))));
@@ -588,14 +590,14 @@ function exerciseClock(s,f,integerize){
     const newSum=cadd(oldSum,news.map(z=>phaseVal(value(f,z))).reduce(cadd,[0,0]));
     const delta=cabs(cadd(newSum,oldSum.map(x=>-x)));
     assert(cabs(oldSum)>.99*s.A.length&&delta<=news.length+1e-10);
-    integer={DmodP:String(D%p),Dbits:D.toString(2).length,aliasChecks:nAlias,
+    integer={DmodP:String(D%p),DmodFullGap:String(D%modulus),Dbits:D.toString(2).length,aliasChecks:nAlias,
       trueHighAngleOriginalAbs:cabs(oldSum),sameScaledAnglePerturbation:delta,
       enlargedAlphabet:full.length};
   }
   return {oldPrime:s.p,alphabet:s.A.length,oldRows:s.rows.map(z=>z.raw),
     oldColumns:s.cols.map(z=>z.raw),originalPrivateRoots:allOld.length,
     c:String(c),k:String(k),conservedEdges:crs.length,originalScores,
-    newScores:crs.map(e=>fmt(e.S)),oldSlope,
+    newScoreDenominatorBits:crs.map(e=>e.S.d.toString(2).length),oldSlope,
     divisorPowersChecked:[...new Set(cols.flatMap(z=>z.powers.map(String)))],
     integer};
 }
@@ -715,3 +717,119 @@ console.log(JSON.stringify({
     scope:'finite exact enumeration, not a general bound from the sample'
   }
 },null,2));
+
+
+// Actual new score cosets, following the finite avoidance claims of
+// f6d98a3b. Select tiny independent clock ticks before reading the new
+// target scores. The period is accounted for by exact residue selection;
+// no loop over the (possibly huge) common score lattice is used.
+function cosetCandidate(rows,cols,A,f,p,ticks){
+  const changed=cols.map((col,i)=>sharedClock(asRat(col),f,p,BigInt(ticks[i])));
+  const firstRow=asRat(rows[0]), rowScores=scores(firstRow,f);
+  const oldScores=A.map(x=>value(f,rat(x)));
+  const into=changed.flatMap(z=>all(z.newRaw)), newScores=into.map(x=>value(f,x));
+  const scoreDen=[...oldScores,...newScores].reduce((a,x)=>lcm(a,x.d),1n);
+  const scaled=x=>int(times(rat(scoreDen),x));
+  const newF=newScores.map(scaled), oldF=oldScores.map(scaled);
+  if(new Set(into.map(fmt)).size!==into.length)return null;
+  const targets=changed.map((z,i)=>{
+    // all() orders upper, upper, lower, lower
+    const yl=scaled(scores(z.newRaw,f)[1]),S=yl+scaled(rowScores[0]);
+    assert.equal(mod(newF[4*i]+newF[4*i+1],scoreDen),mod(yl,scoreDen));
+    assert.equal(mod(newF[4*i+2]+newF[4*i+3],scoreDen),mod(yl,scoreDen));
+    return {target:S,res:mod(S,scoreDen),i};
+  });
+  if(new Set(targets.map(z=>String(z.res))).size!==targets.length||
+     targets.some(z=>z.res===0n))return null;
+  // Enumerate all positive multisets of 1..4 new slots; adding arbitrary
+  // old slots cannot change their residue. Repeated new roots are included.
+  let partial=0,bad=false;
+  function find(start,curr,total){
+    if(bad)return;
+    if(curr.length){
+      ++partial;
+      const r=mod(total,scoreDen);
+      if(r===0n){bad=true;return;}
+      for(const z of targets)if(r===z.res){
+        if(curr.length!==2||!(curr[0]===4*z.i&&curr[1]===4*z.i+1||
+                            curr[0]===4*z.i+2&&curr[1]===4*z.i+3)){
+          bad=true;return;
+        }
+      }
+    }
+    if(curr.length===4)return;
+    for(let i=start;i<newF.length;++i)find(i,[...curr,i],total+newF[i]);
+  }
+  find(0,[],0n);
+  if(bad)return null;
+  return {changed,targets,newF,oldF,scoreDen,partial,rowScores,ticks};
+}
+function newReadouts(s,f,howMany){
+  const p=BigInt(s.p), C=s.cols.slice(0,howMany);
+  let R=null;
+  const choices=[1,2,3,4,5,7,11,13,17,19];
+  for(const j of choices){
+    if(C.length===1)R=cosetCandidate(s.rows,C,s.A,f,p,[j]);
+    else for(const k of choices){
+      if(k===j)continue;
+      R=cosetCandidate(s.rows,C,s.A,f,p,[j,k]);if(R)break;
+    }
+    if(R)break;
+  }
+  assert(R);
+  const {changed,targets,newF,oldF,scoreDen,partial,rowScores,ticks}=R;
+  const F=[...oldF,...newF], n=oldF.length;
+  const xScale=1_000_000_000_000n;
+  const toNumber=(a,b)=>Number((a*xScale)/b)/Number(xScale);
+  const maxRoot=Math.max(...F.map(h=>Math.abs(toNumber(h,scoreDen))),1);
+  const rho=1/(700*maxRoot), left=rho/3,right=2*rho;
+  const fA=theta=>oldF.map(x=>cis(Number(x/scoreDen)*theta)).reduce(cadd,[0,0]);
+  assert(cabs(fA(left))>.99*n&&cabs(fA(right))>.99*n);
+  function integral(k){
+    if(k===0n)return [right-left,0];
+    const x=Number(k);
+    // ∫ exp(2π i k θ) dθ on the same genuinely nonsymmetric E.
+    const r=cis(x*right),l=cis(x*left);
+    return [(r[1]-l[1])/(tau*x),-(r[0]-l[0])/(tau*x)];
+  }
+  function r2(v){let cnt=0;for(const x of oldF)for(const y of oldF)if(x+y===v)++cnt;return cnt;}
+  function g2(v){
+    let z=[0,0];for(const x of oldF)for(const y of oldF){
+      const d=x+y-v;assert(d%scoreDen===0n);z=cadd(z,integral(d/scoreDen));
+    }return z;
+  }
+  const u=int(times(rat(scoreDen),rowScores[1])),u2=int(times(rat(scoreDen),rowScores[0]));
+  const expectedCount=12*(r2(u)+r2(u2)),expectedComplex=cadd(g2(u),g2(u2)).map(x=>12*x);
+  assert(expectedCount>0);
+  // Compare against a full sorted-multiset physical quartet enumeration.
+  // Filtering a residue is exact BigInt arithmetic, not numerical sampling.
+  let actualNewQuadruples=0, nonintegralQuadruples=0,cont=[...targets].map(()=>({r4:0,g4:[0,0],surviving:0}));
+  for(let i=0;i<F.length;++i)for(let j=i;j<F.length;++j)
+    for(let k=j;k<F.length;++k)for(let l=Math.max(k,n);l<F.length;++l){
+      ++actualNewQuadruples;
+      const s0=F[i]+F[j]+F[k]+F[l],res=mod(s0,scoreDen);
+      assert(res!==0n);++nonintegralQuadruples;
+      const t=targets.findIndex(z=>z.res===res);
+      if(t<0)continue;
+      const key=[i,j,k,l], fresh=key.filter(a=>a>=n).map(a=>a-n),z=targets[t];
+      assert(fresh.length===2&&(fresh[0]===4*z.i&&fresh[1]===4*z.i+1||
+                               fresh[0]===4*z.i+2&&fresh[1]===4*z.i+3));
+      const counts=new Map();for(const a of key)counts.set(a,(counts.get(a)||0)+1);
+      const fac=[1,1,2,6,24], mult=24/[...counts.values()].reduce((v,x)=>v*fac[x],1);
+      const d=s0-z.target;assert(d%scoreDen===0n);
+      if(d===0n)cont[t].r4+=mult;
+      cont[t].g4=cadd(cont[t].g4,integral(d/scoreDen).map(x=>x*mult));
+      cont[t].surviving+=mult;
+    }
+  assert(actualNewQuadruples>0&&nonintegralQuadruples===actualNewQuadruples);
+  assert(cont.every(e=>e.r4===expectedCount&&e.surviving>0));
+  for(const z of cont)assert(cabs(cadd(z.g4,expectedComplex.map(x=>-x)))<1e-8*cabs(expectedComplex));
+  return {ticks,columns:changed.length,rawNewRoots:newF.length,scoreDenBits:scoreDen.toString(2).length,
+    checkedPurelyNewMultisetsUpTo4:partial,checkedAllPhysicalFourRootMultisetsWithNew:actualNewQuadruples,
+    noNewAliasAtAnyOldIntegerMode:true,trueNewModes:cont,expectedCount,expectedComplex,
+    originalCutoff:[left,right],f:f.map(String)};
+}
+const pureCosets=newReadouts(star,pure,2),nonpureCosets=newReadouts(npNative,npNative.f,1);
+console.log(JSON.stringify({actualGenericNewReadoutFourierCosets:{
+  pure:pureCosets,nonpure:nonpureCosets,scope:'finite raw quartet enumeration; not a positive lower or asymptotic bound'
+}},null,2));
