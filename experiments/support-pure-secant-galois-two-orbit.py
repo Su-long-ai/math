@@ -37,15 +37,15 @@ def seek():
             if z is None: continue
             for t in grid:
                 x=move(z,(0,3,1,2),t)
-                if x is None or min(roots(x))<=0: continue
+                if x is None or not all(roots(x)): continue
                 v=tuple(q-r for q,r in zip(x,p))
                 C=cf(v)
                 A=3*sum(r*r*q for r,q in zip(p,v))
                 if C==0 or A in (0,C): continue
                 y=tuple(r+A*q/C for r,q in zip(p,v))
-                if min(roots(y))<=0 or len(set(roots(x)+roots(y)))!=8: continue
+                if not all(roots(y)) or len(set(map(abs,roots(x)+roots(y))))!=8: continue
                 return a,b,p,x,y,s,t,A/C
-    raise RuntimeError("No genuine proper positive secant in fixed search")
+    raise RuntimeError("No genuine proper signed secant in fixed search")
 
 a,b,p,x,y,s,t,w=seek()
 D=lcm(*(r.denominator for r in x+y))
@@ -61,5 +61,5 @@ for alpha,k,T in product(range(-2,3), repeat=3):
 # Residual T=0 line goes through e=[1:-1:0:0:0] and r=[0:0:1:-1:0].
 # The other two lines have alpha/k=±2 sqrt(b/a), genuinely conjugate.
 print(dict(original_plus_minus=[roots(xi),roots(yi)], exactC=cf(xi), thirdPoint=tuple(int(D*v) for v in p),
-           scales=(D,str(s),str(t),str(w)), nonrationalPairRatioSquared=str(Q(4*b,a)),
+           all_positive_raw=min(roots(xi)+roots(yi))>0, scales=(D,str(s),str(t),str(w)), nonrationalPairRatioSquared=str(Q(4*b,a)),
            residualLine="T=0 in this plane", e=[1,-1,0,0,0], r=[0,0,1,-1,0]))
