@@ -22,9 +22,9 @@ function finite(p,j,k=0){
  return {field,m,q,ch,dual,hist,points};
 }
 for(const p of [5,7,11])for(const j of [0,1,2]) {
- const k=2,{m,q,field,hist,points}=finite(p,j,k);let verified=0;
+ const k=2,{m,q,field,hist,points,dual}=finite(p,j,k);let verified=0;
  const T=(a,s,h)=>[m(a-2*h),m(s+j*h*a-j*h*h)];
- const G=(a,s,h)=>m(h*(2*a*s-q(j*a*a*a,3))+h*h*(-s+2*j*a*a)-3*j*h*h*h*a);
+ const G=(a,s,h)=>m(h*(2*a*s-q(j*(a*a*a+k*a),3))+h*h*(-s+2*j*a*a)-3*j*h*h*h*a);
  for(const [a,s] of points)for(const [b,t] of points){
     const U=hist(a,s,b,t);
     for(const h of field){
@@ -37,7 +37,7 @@ for(const p of [5,7,11])for(const j of [0,1,2]) {
  if(j){
     let n2=0,n3=0;
     for(const r of field)for(const v of field){
-      const F=field.map(u=>finite(p,j,k).dual(u,v,r)), c=F.reduce((a,b)=>a+b,0);
+      const F=field.map(u=>dual(u,v,r)), c=F.reduce((a,b)=>a+b,0);
       for(const z of F){n2+=(p*z-c)**2;n3+=(p*z-c)**3;}
     }
     assert.equal(n2,p**3*(p-1)**2); assert.equal(n3,2*p**3*(p-1)*(p-2));
