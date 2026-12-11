@@ -1,0 +1,19 @@
+name: One physical Bernoulli window alphabet on two old primes
+on:
+  push:
+    branches:
+      - research/support-fresh-pricing
+    paths:
+      - .github/workflows/support-common-sparse-window-old-primes.yml
+      - experiments/support_common_sparse_window_two_old_primes.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  two-old-maps-one-physical-b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Same literal Bernoulli sample and two fixed modulo-p representatives
+        run: node experiments/support_common_sparse_window_two_old_primes.js
