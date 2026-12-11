@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 const abs=x=>x<0n?-x:x;
-const gcd=(a,b)=>b===0n?abs(a):gcd(b,a%b);
+const gcd=(a,b)=>{while(b!==0n)[a,b]=[b,a%b];return abs(a);};
 const mod=(a,m)=>((a%m)+m)%m;
 const sum=x=>x.reduce((a,b)=>a+b,0n);
 const dot=(x,y)=>sum(x.map((v,i)=>v*y[i]));
