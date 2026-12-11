@@ -102,12 +102,31 @@ def sf(n):
     return n
 
 
+def signed_sf(x):
+    return (1 if x>0 else -1)*sf(x)
+
+
+def dual_match(U,V,I,J):
+    a,b=(U[i] for i in I)
+    x,y=(V[j] for j in J)
+    r,s,u,v=a-x,b-y,a-y,b-x
+    assert r+s==u+v and r*s-u*v==(a-b)*(x-y)
+    D,E=signed_sf(r*s),signed_sf(u*v)
+    g=gcd(abs(D),abs(E))
+    H=signed_sf(r*s*u*v)
+    assert D*E//(g*g)==H and ((a-b)*(x-y))%g==0
+    return D,E,H,g,{
+        (i,j) for i,j in product(I,J)
+    }
+
+
 def verify(found):
     X,Y,L,w,q=found
     assert coefficients(X,Y)==(0,0,0,0)
     gaps={(i,j):add(x,neg(y)) for (i,x),(j,y) in product(enumerate(X),enumerate(Y))}
     assert len(gaps)==16
     minmax=[]
+    dual_tests=0
     for t in (10,17,61,143):
         U=[a*t+b for a,b in X]
         V=[a*t+b for a,b in Y]
@@ -118,10 +137,16 @@ def verify(found):
             assert det(gaps[g],gaps[h]) and det(gaps[g],gaps[h])%gcd(abs(vals[g]),abs(vals[h]))==0
         worst_g,smallest_D=0,10**100
         recuts=0
+        cross_ratio_stats=[]
         for I,J in product(combinations(range(4),2),repeat=2):
             Ic=[i for i in range(4) if i not in I]
             Jc=[i for i in range(4) if i not in J]
             assert sum(U[i]**3 for i in I)-sum(V[j]**3 for j in J)
+            first=dual_match(U,V,I,J)
+            other=dual_match(U,V,Ic,Jc)
+            assert not first[-1]&other[-1]
+            cross_ratio_stats.append((abs(first[2]),abs(other[2]),gcd(abs(first[2]),abs(other[2]))))
+            dual_tests+=1
             for XJ,YJ in product((J,J[::-1]),(Jc,Jc[::-1])):
                 a,b=(vals[p] for p in zip(I,XJ))
                 c,d=(vals[p] for p in zip(Ic,YJ))
@@ -130,10 +155,14 @@ def verify(found):
                 smallest_D=min(smallest_D,D,E)
                 recuts+=1
         assert recuts==144
-        minmax.append((t,worst_g,smallest_D))
+        if t==143:
+            assert all(g*g<min(a,b) for a,b,g in cross_ratio_stats)
+        minmax.append((t,worst_g,smallest_D,min(min(a,b) for a,b,_ in cross_ratio_stats),
+                       max(g for _,_,g in cross_ratio_stats)))
     print("exact-affine-model",dict(plus=X,minus=Y,invariant_outer_forms=L,projection=(w,q),
           distinctCrossDeterminants=120,matchedRecutsWithOrientations=144,
-          sample_t_maxCommon_minField=minmax))
+          twoMatchPluckerAndClassChecks=dual_tests,
+          sample_t_maxCommon_minField_minCrossClass_maxCrossCommon=minmax))
 
 
 if __name__=="__main__":
