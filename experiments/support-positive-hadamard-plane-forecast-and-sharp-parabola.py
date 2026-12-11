@@ -914,6 +914,50 @@ def heavy_markoff_fibre_obstruction():
             target_class=offset,base_constants=(a,c,b,d,T),early_cells=N,completions=N,alphabet=len(A),
             maxroot=max(A),proper_checked=(prop,4096),best_fixed_pattern_audit=perprime),flush=True)
 
+
+def tangent_cubic_field_actual_readouts():
+    from math import gcd
+    from collections import Counter
+    primes=[q for q in range(5,530) if all(q%d for d in range(2,int(q**0.5)+1))]
+    def tangent(triple,kappa):
+        U,V,W=(3*x*x+kappa for x in triple)
+        assert len({U,V,W})==3 and W
+        A=W**3-U**3; B=-3*U*U*V; C=-3*U*V*V; D=W**3-V**3
+        disc=B*B*C*C-4*A*C**3-4*B**3*D-27*A*A*D*D+18*A*B*C*D
+        polar=U**6+V**6+W**6-2*(U**3*V**3+U**3*W**3+V**3*W**3)
+        assert disc==-27*W**6*polar and disc
+        if kappa==0:
+            fs=[x**3 for x in triple]; S=sum(fs)
+            p1,p2,p3=(S-2*x for x in fs)
+            assert disc==3**9*W**6*S*p1*p2*p3
+        return A,B,C,D,disc
+    for off,k in ((0,0),(3,-154)):
+        A=(2+off,3+off,4+off,33+off)
+        B=(1+off,11+off,17+off,31+off)
+        assert sum(cf(x,k) for x in A)==sum(cf(x,k) for x in B)
+        signed=A+tuple(-x for x in B)
+        fields=[]
+        for t in combinations(signed,3):
+            a,b,c,d,D=tangent(t,k)
+            witnesses=[p for p in primes if a%p and D%p]
+            # A no-root good reduction certifies irreducibility of the binary tangent cubic.
+            good=next((p for p in witnesses if all((((a*x+b)*x+c)*x+d)%p for x in range(p))),0)
+            assert good
+            fields.append((D>0,good))
+        palette=[x for x in range(-13,14) if x and 3*x*x+k]
+        blocks=Counter()
+        for t in product(palette,repeat=3):
+            if len(set(map(abs,t)))<3: continue
+            S=sum(cf(x,k) for x in t)
+            if not S: continue
+            U,V,W=(3*x*x+k for x in t)
+            scale=gcd(gcd(abs(U),abs(V)),abs(W))*(1 if U>0 else -1)
+            blocks[(S,U//scale,V//scale,W//scale)]+=1
+        assert max(blocks.values())<=12
+        print('ACTUAL TANGENT BOUNDARY CUBIC FIELDS',dict(kappa=k,physical_octet=(A,B),
+            triple_fields=len(fields),positive_discriminant=sum(s for s,p in fields),max_good_certificate=max(p for s,p in fields),
+            exact_gradient_score_blocks=len(blocks),max_actual_multiplicity=max(blocks.values())),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -940,3 +984,4 @@ if __name__=='__main__':
     actual_five_markoff_kummer_receipt()
     matching_power_probe_banks()
     heavy_markoff_fibre_obstruction()
+    tangent_cubic_field_actual_readouts()
