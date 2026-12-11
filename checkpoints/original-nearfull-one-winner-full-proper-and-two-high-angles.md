@@ -71,4 +71,32 @@ Thus the *unweighted cutoff itself* has near-maximal continuous additive energy 
 \]
 Since $|F\overline{P_*}|=|F P_*|$, the same integral equals $\sum_u m_u^2$ for $m_u=\#\{x\in A:f(x)+u\in S_*\}$, with $\sum_u m_u=n|S_*|$ counting actual raw occurrences. Remove $m_u<c\mu V^2\tau^2 |S_*|/n$; what remains has at least half this second mass and there are at least $\mu^{-1}n^{-o(1)}$ such shifts by $m_u\le n$. Each corresponding true $B_u$ has $n^{1-o(1)}$ raw elements, all scores in $S_*-u$. Its mean $\mathbb E_E e(u\theta)F_{B_u}(\theta)$ is at least $c\tau m_u$ in magnitude by the common sector. Since $|F_{B_u}|\le m_u$, on a subset of $E$ of measure at least $c'\tau\mu$ it has size at least $c'\tau m_u$. Both this same subalphabet and the original $A$ retain eighth weight $T/n^{o(1)}$ on that same angular subset, without changing to the subalphabet's own newly calculated circle band. The shifts here are genuinely different integers; the resulting subalphabets need not be distinct or disjoint. Each has $|j f(B_u)-j f(B_u)|\le \mu^{-1}n^{o_j(1)}$ for every fixed $j$ by the actual compact host. A universal cubic lower $|j f(B)-j f(B)|\ge |B|^{3-o(1)}$ for a suitable fixed $j$ would rule out this near-full situation, but is not used or proved here.
 
+## A single actual physical shift, without diluting the overlap by the number of lifts
+
+In fact all the preceding conclusions can be realized with **one and the same physical displacement** $d=\ell/(pq)$, $a=\ell\bmod q$ outside the same menu, with the additional bounds
+\[
+ |F(d)|\ge n^{1-o(1)},\quad
+ H_E(d):=\int g_E(\theta)g_E(\theta+d)\,d\theta\ge T/n^{o(1)},\quad
+ |E\cap(E-d)|\ge\mu/n^{o(1)} .
+\]
+The native full/proper positive bounds of scale $T/(P n^{o(1)})$ still evaluate the actual $p$-divisible lags at this same $d$; this assertion does not reinterpret their Fourier subsum as an unaveraged physical covariance.
+
+Use the unaveraged $g'=1_E|G'|^2$ and $H'(d)=\int g'(\theta)g'(\theta+d)\,d\theta$. It has nonnegative Fourier measure, total mass $\le T$, and spectral submass $\ge T/n^{o(1)}$ on $S=D'-D'$: indeed $\int |G'|^2g'=\int_E|G'|^4\ge T/n^{o(1)}$, $\||G'|^2\|_2^2\le T$, and Cauchy on $S$ gives the claim. Fix a genuine root star $B$ from the preceding paragraph, $|B|\ge n^{1-o(1)}$ and $f(B)\subset S-u$. The finite Fourier measure of $|F(d)|^8$ dominates the ordinary positive eight-root measure of $B$ folded modulo $pq$; its mass is $|B|^8$ and its support is in $4S-4S$ before folding. The native $\Gamma_p(a)$ is also a function of $d$, with submeasure $\xi$ above now placed at the **physical** frequencies $pg\in S$, of mass $\ge W/n^{o(1)}$. Thus the nonnegative product $Y(d)=H'(d)\Gamma_p(a)|F(d)|^8$ has on the full group of order $pq$ a positive Fourier submeasure of mass $\ge TWn^8/n^{o(1)}$ whose fixed sum-differences occupy at most $\mu^{-1}n^{o_k(1)}$ bins. Each physical factor is bounded, respectively, by $T,W,n^8$.
+
+In the $2k$-moment argument the apparent loss of $p$ forbidden lifts per excluded numerator is **not incurred**. For each such $a$, $\sum_{i\bmod p} H'((a+iq)/(pq))=p h'(a)\le pW\ll T n^{o(1)}$. Bound one $H'$ factor by this sum and the other $2k-1$ by $T$. Thus the total excluded contribution to the normalized $2k$-moment is at most
+\[
+ \frac{\#\mathrm{menu}\, n^{o_k(1)}}{pq}\,(TWn^8)^{2k}.
+\]
+The positive submeasure gives the moment lower $(TWn^8/n^{o_k(1)})^{2k}/(\mu^{-1}n^{o_k(1)})$. Since $pq\mu\asymp_{n^{o(1)}}qPT/n^8$, the original fixed-power menu margin suffices. The product is nonnegative at the surviving $\ell$, so each factor is large at its own natural scale, with subpower losses as before. On $E$, $g'\le n^{o(1)}g_E$ gives the asserted *unaveraged* overlap at this very $d$; the global bound on $|F(d)|$ requires no lift change. Restoring the native proper ledger only subtracts the previously paid self and deletions.
+
+**The complementary real stock also wins at that shift.** On the full, uncut original circle,
+\[
+ \sum_t r(t)^2e(td)=\int |F(\theta)|^4|F(\theta+d)|^4\,d\theta\ge H_E(d).
+\]
+The exact self and all nonproper nonzero-lag deletions on the full unmarked octet ledger cost $n^{4+o(1)}+n^{5+o(1)}=o(T/n^{o(1)})$ at fixed excess. The entire native-$p$ part has absolute value at most $W\ll T n^{o(1)}/P$. Subtracting these absolute costs shows
+\[
+       \sum_{t:\,p\nmid t}{\rm proper}(t)e(td)\ge T/n^{o(1)}
+\]
+at precisely the same $d$ as the natural positive native proper stock. This is a simultaneous conclusion about two disjoint original families, not a phase recolouring or an assertion that a single octet lies in both. Neither (joint) upper is proved.
+
 This gives a genuine same-numerator strengthening of both the prior near-top unmasked result and the weak all-amplitude joint lower. It is not an upper on this observable, and the compact dictionary and near-full comparison on $E$ have not been supplied without fixed-power loss on every intermediate-amplitude band.
