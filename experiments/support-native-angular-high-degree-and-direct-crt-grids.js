@@ -218,5 +218,31 @@ for(const spec of [
     directAxisColumns:grid.best.length,qNonedgePairsConnected:grid.indirect,
     qPathMaximum:grid.maxQPath,positivePRecords:grid.actualP,...extra});
 }
+// Check the exact alias packing for a displayed direct-axis rational grid:
+// if v is selected, each of v,v+u,v-u rules out only O(1+Q2*Delta) columns.
+// This geometry is checked separately from the asymptotic deep-degree proof.
+function packResolved(Q1,Q2,ux,vertical,H){
+  const Q=Q1*Q2,u=ux*Q2;
+  const dist=(x,y)=>{const d=mod(x-y,Q);return Math.min(d,Q-d);};
+  assert(dist(u,0)>4*H);
+  const active=new Set(vertical), kept=[];
+  let maxCharge=0;
+  while(active.size){
+    const y=active.values().next().value, c=y*Q1;
+    kept.push(y);
+    let charge=0;
+    for(const z of active)if([c,c+u,c-u].some(v=>dist(z*Q1,v)<H)){
+      active.delete(z);++charge;
+    }
+    assert(charge<=3*(2+2*Math.ceil(H/Q1)));
+    maxCharge=Math.max(maxCharge,charge);
+  }
+  const corners=kept.flatMap(y=>[y*Q1,mod(y*Q1+u,Q)]);
+  for(let i=0;i<corners.length;++i)for(let j=0;j<i;++j)
+    assert(dist(corners[i],corners[j])>=H);
+  return {nominalColumns:vertical.length,resolvingColumns:kept.length,maxCharge};
+}
+const alias=packResolved(125,2401,12,Array.from({length:2401},(_,i)=>i),311);
+assert(alias.maxCharge>1&&alias.resolvingColumns<alias.nominalColumns);
 assert(outcomes.some(x=>x.qNonedgePairsConnected>0));
-console.log(JSON.stringify(outcomes,null,2));
+console.log(JSON.stringify({outcomes,alias},null,2));

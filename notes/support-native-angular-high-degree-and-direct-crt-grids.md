@@ -79,6 +79,29 @@ Choose \(\rho<1+\delta-s\) with slack but arbitrarily close to \(1+\delta\) by f
 
 The stronger [near-full physical-shift theorem](../checkpoints/original-nearfull-one-winner-full-proper-and-two-high-angles.md) can instead select a directly winning displacement \(u\) with \(E\cap(E-u)\) itself carrying \(T/n^{o(1)}\). Applying the hereditary graph to this actual intersection gives direct commuting rectangles (and a long second-axis star) on that near-full branch without the large-\(\delta\) mesh mechanism. The proof here uses only the all-amplitude overlap interface and is applicable when that strong single-shift retention is unavailable.
 
+## 4. Deeper native denominators, with every displayed corner physically separated
+
+The first three arguments never use the specific exponent 2 in \(q=p^2\) except to name and count the denominators. Use the synchronized test at \(m_i=p_i^{j_i}\), with \(j_i\) any fixed positive integers for which \(m_i\gg L(1+n^8/(PT))\) with power slack. Now \(Q_i=p_i m_i\) is each physical denominator. The menu budget in §1 becomes \(o_L(Q_i Tn^{-8-2s})\), as is seen from \(m_i S^2/(W_{p_i}U_{p_i}^2)\). The degree thresholds can be \(D_i=L^{-1}Q_i Tn^{-8-2s}\). None of the original proper deletions or numerator positivity conditions changes. The cumulative peeling proof for the two possibly unequal thresholds is identical.
+
+Allowing the deeper denominator to inflate the number of nominal endpoints is not sufficient. Set the actual resolution
+\[
+                  \Delta =c_f V/(n(1+M^3)),
+\]
+with fixed sufficiently small \(c_f>0\). For the first prime add to its numerator menu every numerator possessing a physical representative with \(\|u\|\le 4\Delta\). At most \(O(1+Q_1\Delta)\) additional numerators are excluded, regardless of the number of their aliases. Assume this term fits the menu budget with power slack, and \(Q_1Q_2\Delta\gg1\). At critical height the former holds as soon as \(Q_1 T n^{-8-2s}\) is power-large, since \(\Delta \ll n^{a-7}\) whereas \(Tn^{-8-2s}=n^{-3+\delta-2s}\). The latter holds after choosing sufficiently deep fixed exponents.
+
+Apply the direct-axis argument with second-axis clusters of size at least \(D_2\) and at least \(N_*D_1/2\) first-axis edges. With \(N_*\ll Q_1Q_2 T/V^8\), the number of distinct columns is at least
+\[
+             cD_1D_2^2/N_*\gg L^{-1} Q_2 T^2V^8 n^{-24-6s}.
+\]
+Make the final display physically separated as follows. The first-axis displacement \(u\) has \(\|u\|>4\Delta\) by the additional menu. Choosing a column at displacement \(v\), forbid any other column whose vertical displacement lies within \(\Delta\) of \(v\), \(v+u\), or \(v-u\). These are three actual short intervals; each contains only \(O(1+Q_2\Delta)\) members of the one \(Q_2\)-orbit. Greedy selection thus keeps at least
+\[
+        K_{\rm phys}\gg L^{-1}
+          \frac{Q_2 T^2V^8\,n^{-24-6s}}{1+Q_2\Delta}                  \tag{7}
+\]
+columns, with **all** \(2K_{\rm phys}\) angles pairwise at least \(\Delta\) apart. Every first-axis edge is still a single truly winning physical step, and all second-axis comparisons still connect inside the original core by short winning paths; steps of those comparison paths need not themselves be physically separated.
+
+In particular, at \(M\asymp n^2\) choose fixed exponents deep enough for \(Q_2\Delta\gg1\). The physical number in (7) has exponent \(2\delta+7a-7-6s\). This is a positive power for near-full \(a=1-o(1)\) at any fixed \(\delta>0\), and is positive for every possible dominant amplitude \(a\ge(3+\delta)/4-o(1)\) when \(\delta>7/15\) with fixed slack and small enough \(s\). This is a stronger general-amplitude physical grid conclusion than the restriction \(j_1=j_2=2\). It is not a count of all original octets by \(\Delta\)-separated corners and does not close the scalar upper.
+
 ## Verification and remaining obstruction
 
 The [GitHub-only finite regression](../experiments/support-native-angular-high-degree-and-direct-crt-grids.js) builds \(\gamma\) from true cubic quartet multiplicities, then uses original Fourier values on a finite real CRT orbit. It checks cumulative deletion orientation, bounded winning paths inside the surviving orbit, direct horizontal codegrees, mesh normalization, and the original rational Gram inequality. It does not emulate asymptotic excess or assert that the vertical endpoint difference is a direct winner. The exact high-difference labels can have energies above diagonal without having low entropy; an upper distinguishing them from the uncut physical stock is still missing.
