@@ -76,7 +76,7 @@ for(const r1 of perms(complement(plus,p0))) {
 }
 assert.equal(maps.length,72);
 const good=maps.filter(x=>x.R!==0n && x.C[0]!==0n);
-assert(good.length>=1);
+assert.equal(good.length,72);
 const pick=good[0];
 let checked=0, minB, maxB=0n, maxDiv=0n;
 for(let v=400n;v<440n;v++)for(let w=1n;w<=5n;w++){
@@ -113,3 +113,26 @@ console.log(JSON.stringify({recuts:maps.length, nonzeroHomogeneousResultant:maps
   macroscopicAtZero:good.length, checked, first:{C:pick.C.map(String),N:pick.N.map(String),resultant:String(pick.R),
   minAffineDenominator:String(minB),maxAffineDenominator:String(maxB),maxRatioGcd:String(maxDiv)},
   nonpure:Object.fromEntries(Object.entries(nonpure).map(([k,v])=>[k,String(v)]))},null,2));
+
+const row=s=>[21n*cube(s)+1n,9n*s*s,-(21n*cube(s)-1n),-15n*s*s];
+let repeated=0, proper=0;
+const menus=new Map(), allRatios=new Set();
+for(let s=24n;s<=48n;s++)for(let v=72n;v<=96n;v++){
+  if(gcd(s,v)!==1n)continue;
+  const P=row(s),Q=row(v),test=trueSecant(P,Q,0n);
+  assert.equal(test.c,2n);
+  assert.equal(test.a*(v-s)*cube(v+s),-test.b*cube(s)*(2n*v+s));
+  assert(test.b>=(v-s)*cube(v+s)/3n);
+  assert.equal(test.B%cubedDen(v+s),0n);
+  const a=[...P,...Q.map(q=>-q)], key=test.a+"/"+test.b;
+  assert(!allRatios.has(key)); allRatios.add(key);
+  if(new Set(a.map(abs)).size!==8){repeated++;continue;}
+  let bad=false;
+  for(let m=1;m<255;m++)if(sum(a.filter((_,i)=>m>>i&1).map(cube))===0n){bad=true;break;}
+  if(!bad){proper++;menus.set(s,(menus.get(s)??0)+1);}
+}
+function cubedDen(s){return cube(s);}
+assert(proper>300);
+assert(Math.max(...menus.values())>15);
+console.log(JSON.stringify({fixedC:2, labels:allRatios.size, proper,repeated,
+  largestTrueSameOwnerMenu:Math.max(...menus.values())},null,2));
