@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from itertools import combinations
-from math import ceil, cos, gcd, pi, sin, tau
+from math import ceil, cos, gcd, sin, sqrt, tau
 
 
 A = tuple(range(1, 17))
@@ -96,6 +96,59 @@ def physical_grid(p, q, ell):
         # Strict inequalities and disjoint open arcs of half-width at most 1/(4N).
         certified_overlap += 2 * min(margin / 2, 1 / (4 * N))
     return N, corr, g, U, len(hits), certified_overlap
+
+
+def whole_generator(p, q, ell):
+    # Fixed proper 3-by-2 box on three literal cube scores of the same A.
+    # This is an engineered arithmetic regression, not a box supplier.
+    g = (2072, 3250)
+    H = (3, 2)
+    root_box = (5, 13, 15)
+    box = {j*g[0] + k*g[1] for j in range(H[0]) for k in range(H[1])}
+    assert len(box) == H[0]*H[1]
+    assert {x**3 - 5**3 for x in root_box} <= box
+    y = p*q
+    assert (p, q, ell) == (23, 47, 925)
+    radii = [min((v*ell) % y, (-v*ell) % y) / y for v in g]
+    assert all(0 < (h-1)*r < 0.025 for h, r in zip(H, radii))
+
+    def dirprod(j):
+        out = 1.0
+        for v, h in zip(g, H):
+            phase = [tau * ((a*v*j) % y) / y for a in range(h)]
+            out *= (sum(cos(z) for z in phase)**2
+                    + sum(sin(z) for z in phase)**2) / h**2
+        return out
+
+    m = 64
+    output = []
+    probs = []
+    for h in H:
+        step = Counter(j-k for j in range(h) for k in range(h))
+        cur = {0: 1.0}
+        for _ in range(2*m):
+            new = defaultdict(float)
+            for j, u in cur.items():
+                for k, v in step.items():
+                    new[j+k] += u * v / h**2
+            cur = new
+        assert_close(sum(cur.values()), 1)
+        var = sum(j*j*w for j, w in cur.items())
+        assert_close(var, 2*m*(h*h-1)/6)
+        inside = sum(w for j, w in cur.items() if abs(j) <= sqrt(2*m)*h)
+        probs.append(inside)
+        output.append(cur)
+    mean_direct = sum(dirprod(j)**(2*m) for j in range(y)) / y
+    mean_fold = sum(u*v for i,u in output[0].items() for j,v in output[1].items()
+                    if (g[0]*i + g[1]*j) % y == 0)
+    assert_close(mean_direct, mean_fold)
+    assert probs[0]*probs[1] > 0.75
+
+    real_lag = lag_hist(tuple(x**3 for x in root_box))
+    assert min(realft({t: 1}, ell, y) for t in real_lag) > 0.98
+    print(f"whole generator widths={[(h-1)*r for h,r in zip(H,radii)]}; "
+          f"D={dirprod(ell):.8f}; exact Fourier-folded 128th mean={mean_fold:.8f}; "
+          f"one true root box={root_box}")
 
 
 def main():
@@ -205,6 +258,7 @@ def main():
     print(f"|F_A(d)|={fsq(A3,ell,y)**0.5:.8f}; |F_B(d)|={fsq(B3,ell,y)**0.5:.8f}")
     print(f"Hprime={corr(g,ell):.8f}; sampled hits={hits}; certified overlap={cert_overlap:.8g}")
     print(f"axis p,q charge={axis[p]:.8f},{axis[q]:.8f}; union={all_axes:.8f}")
+    whole_generator(p, q, ell)
 
 
 if __name__ == "__main__":
