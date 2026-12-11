@@ -8,7 +8,7 @@ set of exact four-root scores (same sign on one shore). A consequence
 of a fixed-power excess on the original physical stock is
 \[
  \sum_{\substack{c\in B-B\\c\ne0}}r_{S-S}(c)^2
-     \ \gg\ L^{-1}|S|^2 n^{2\delta}
+     \ \gg\ L^{-1}|S|^2 n^{1+\delta}
        \quad\text{for some such actual }S,
  \qquad T\ge n^{5+\delta}.
  \tag{1}
@@ -23,7 +23,7 @@ different rich three-root levels at a fixed pivot difference.
 
 Equivalently, an absolute upper
 \[
- \sum_{c\in (B-B)\setminus\{0\}}r_{S-S}(c)^2\le L|S|^2
+ \sum_{c\in (B-B)\setminus\{0\}}r_{S-S}(c)^2\le Ln|S|^2
  \tag{2}
 \]
 for the actual heavy level dyads would close the target. The theorem
@@ -81,14 +81,21 @@ There is no independence assumption between \(S,Z\) or the heads.
 ## 2. Cross-layer cap and directional energy on the same levels
 
 Let \(d(z)\) be the graph's degree on the triple-score side.
-By Cauchy, and subtracting at most a bounded number of equal-score
+The same dyad satisfies
+\[
+  H^2|Z|\le \min(Hn^3,T_6),\qquad
+  T_6=\sum_z r_3(z)^2\le T_4^{1/2}T^{1/2}\ll Ln\sqrt T .
+\]
+Put \(D=\min(Hn^3,T_6)\). By Cauchy, and subtracting at most a bounded number of equal-score
 neighbours per actual \(x\), the number of genuine wedges
 \((z,x,y)\) with different scores \(f(x)\ne f(y)\) is
 \[
- U\gg e^2/|Z| \gg W^2/(L H n^3),
+ U\gg e^2/|Z| \gg W^2/(L D),
  \tag{3}
 \]
-provided \(W\gg Ln^3\); below this size
+provided \(W\gg Ln^3\), using \(e/|Z|\gg W/(Ln^3)\) to
+remove the diagonal wedges before using the stronger \(T_6\) bound;
+below this size
 \(\mathcal T=RW\ll Ln^5\) already. Each wedge lands at
 the **literal original** integer levels \(s=z+f(x)\),
 \(s+c=z+f(y)\), where \(c=f(y)-f(x)\).
@@ -101,24 +108,29 @@ Cauchy over the at most \(n^2\) score shifts in (4) and (3) yields
 \[
  \mathcal E_B(S):=
  \sum_{c\in (B-B)\setminus\{0\}}r_{S-S}(c)^2
- \gg \frac{W^4}{L H^2 n^8}
- = |S|^2\frac{\mathcal T^2}{L H^2 n^8}.
+ \gg \frac{W^4}{L n^2 D^2}
+ = |S|^2\frac{\mathcal T^2}{L n^2 D^2}.
  \tag{5}
 \]
-Since \(H\le Ln\), this proves (1). For a fixed dyad, rearranging
-(5) gives the explicit price
+Since \(D\le Ln\sqrt T\) and \(\mathcal T\gg T/L\), this gives
+\(\mathcal E_B(S)\gg |S|^2T/(Ln^4)\), proving (1).
+For a fixed dyad, the price is
 \[
  \mathcal T \ll L n^5+
-           L Hn^4 \frac{\sqrt{\mathcal E_B(S)}}{|S|}.
+           L nD \frac{\sqrt{\mathcal E_B(S)}}{|S|}.
 \]
-The formulation with \(H\) records that *true* triple-layer weight,
-not the raw pointwise bound inserted prematurely.
+In a dominant dyad this yields \(T\ll Ln^5+
+Ln^4\,\mathcal E_B(S)/|S|^2\), proving the sufficient threshold (2).
+Using only \(D\le Hn^3\) would give the weaker
+\(n^{2\delta-o(1)}\) rather than \(n^{1+\delta-o(1)}\) in (1).
 
 A second sufficient criterion is that all pairs of distinct-score
 physical heads have at most \(J\) common \(z\) in the actual graph.
-Indeed this gives \(U\le n^2J\) and hence
-\(\mathcal T\ll Ln^5(1+\sqrt J)\); the actual converse under a
-power excess forces \(J\ge n^{2\delta-o(1)}\). This can be tested
+Indeed \(U\le n^2J\) gives \(\mathcal T\ll Ln^5+Ln^3\sqrt{DJ}\)
+using \(R\le Ln^2\). In a dominant dyad the actual converse
+under a power excess forces
+\(J\gg T^{3/2}/(Ln^7)\ge n^{1/2+3\delta/2-o(1)}\).
+Thus \(J\le n^{1/2+o(1)}\) already suffices at the fifth scale. This can be tested
 without replacing the shifted score set by a chosen AP. Similarly
 one can bound \(\mathcal T\) via the restricted sum in (4) if that
 directional first moment, not its maximum, is available.
@@ -126,17 +138,17 @@ directional first moment, not its maximum, is available.
 ## 3. Many different shifts and original private ladders
 
 After discarding ordered raw head pairs with fewer than
-\(W^2/(L H n^5)\) common \(z\)'s (making the constant in the lower
+\(W^2/(L D n^2)\) common \(z\)'s (making the constant in the lower
 cutoff small) a positive proportion of \(U\) remains. A single
 ordered pair has at most \(|S|\) common \(z\)'s, one for each
 left mother level. Thus there are at least
 \[
- \frac{W^2}{L H n^3|S|}
-   = \frac{\mathcal T}{L H n^3}\ge n^{1+\delta-o(1)}
+ \frac{W^2}{L D |S|}
+   = \frac{\mathcal T}{L D}\ge n^{3/2+\delta/2-o(1)}
 \]
 different paired heads after an additional \(L\) cost for their
 distinct score shifts. At *each* such pair there are
-\(n^{2\delta-o(1)}\) or more common scores \(z\).
+\(n^{1/2+3\delta/2-o(1)}\) or more common scores \(z\).
 
 For fixed such heads \(x,y\), choose
 \(k=n^{\delta-o(1)}\) different origins \(z_j\) with associated
@@ -160,12 +172,33 @@ true geometric rectangle of four distinct integer scores with many
 alternative completions; there is no claimed independence of the
 persistent two heads.
 
-## 4. Boundary of currently available upper estimates
+## 4. A compactness consequence near the very highest multiplicities
 
-The ordinary sixth moment alone gives only
+As \(E(S)\ge\mathcal E_B(S)\), (5) on a dominant dyad also gives
+\[
+ E(S)/|S|^3\gg R^2/(Ln^4).
+\]
+Thus if \(R\ge n^{2-\eta}\), the standard Balog–Szemerédi–Gowers
+theorem gives a genuine \(S'\subset S\) of size
+\(\ge L^{-1}|S|\,n^{-O(\eta)}\) and doubling at most \(Ln^{O(\eta)}\).
+This is a score-layer inverse, independent of angular amplitude.
+It is not fixed-rank containment on its own. It retains genuine
+binary-score data as follows. Each of the \(S'\) levels has at least
+\(R\) original clean quartets; average their first two actual raw
+roots over at most \(n^2\) possibilities. A resulting fixed physical
+prefix has a true binary-score population in a single translate of
+\(S'\) of cardinality at least \(R|S'|/(Ln^2)\), by binary divisors
+on its two remaining slots. For near-maximal \(R=n^{2-o(1)}\) this
+is a density \(n^{-o(1)}\) of \(S'\) itself, not a near-full
+\(n^2\) dictionary at arbitrary \(\delta\). No small-rank cover or
+an all-sparse upper is inferred from this consequence.
+
+## 5. Boundary of currently available upper estimates
+
+The ordinary sixth moment alone gives
 \(T_6\ge \mathcal T/n^2\), and by interpolation
-\(T_6\le L n\sqrt T\). Neither controls the particular
-off-diagonal shift energy in (5).
+\(T_6\le L n\sqrt T\). It improves the cross-layer lower through
+\(D\) above, but does not give the complementary upper in (2).
 [Hughes–Wooley, §§2 and 4](https://www.math.purdue.edu/~twooley/publ/20210304kdv.pdf#page=12)
 prove the actual sparse fourth and eighth restriction bounds;
 the eighth has an additional raw-interval height \(M\) factor.
