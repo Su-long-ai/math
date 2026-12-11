@@ -30,6 +30,7 @@ on:
       - experiments/support_cubic_three_packets_joint_native.js
       - experiments/support_detuned_two_angle_fixed_power.js
       - experiments/support_cubic_raw_sidon_gap_geometry.js
+      - experiments/support_superlinear_marked_two_head_matching.js
   workflow_dispatch:
 
 permissions:
@@ -91,3 +92,5 @@ jobs:
         run: node experiments/support_detuned_two_angle_fixed_power.js
       - name: True proper cubic Sidon octets and no short raw gap relation
         run: node experiments/support_cubic_raw_sidon_gap_geometry.js
+      - name: Genuine large-prime original marked two-head matching cleanup
+        run: node experiments/support_superlinear_marked_two_head_matching.js
