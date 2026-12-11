@@ -1,0 +1,15 @@
+name: Nonpure native shadow bins regression
+on:
+  push:
+    paths:
+      - experiments/support-nonpure-shadow-native-bins.js
+      - .github/workflows/support-nonpure-shadow-native-bins.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-nonpure-shadow-native-bins.js
