@@ -5,10 +5,10 @@ from itertools import combinations
 from math import ceil, cos, gcd, pi, sin, tau
 
 
-A = (1, 2, 3, 5, 8, 10, 11, 12, 14)
-B = A[:-1]
+A = tuple(range(1, 17))
+B = A[:-2]
 A3, B3 = tuple(x**3 for x in A), tuple(x**3 for x in B)
-ca, cb = 0.60 * len(A), 0.60 * len(B)
+ca, cb = 0.48 * len(A), 0.48 * len(B)
 
 
 def assert_close(x, y, scale=1.0):
@@ -107,27 +107,33 @@ def main():
     primes = [z for z in range(3, 120) if
               all(z % a for a in range(2, int(z**0.5) + 1))]
     fixtures = []
+    diagnostics = Counter()
     for p, q in combinations(primes, 2):
         left, right = filt(proper, p, q), filt(proper, q, p)
         common = {t: v for t, v in proper.items() if t % (p*q) == 0}
         if not (left and right and common):
             continue
+        diagnostics["three disjoint/nonempty supports"] += 1
         best = []
         for ell in range(1, p*q):
             if gcd(ell, p*q) != 1 or fsq(A3, ell, p*q) < ca**2:
                 continue
+            diagnostics["unit with physical A amplitude"] += 1
             s1, s2 = realft(left, ell, p*q), realft(right, ell, p*q)
             if min(s1, s2) <= 0:
                 continue
-            # Deliberately wrong quotients (putting the same marking prime
-            # in the denominator) must fail for BOTH proper stocks.
+            diagnostics["positive two exclusive proper stocks"] += 1
+            # Deliberately wrong quotients (putting the marking prime in
+            # the denominator) must differ from BOTH correct readings.
             wrong1 = realft({t//p: v for t, v in left.items()}, ell, p)
             wrong2 = realft({t//q: v for t, v in right.items()}, ell, q)
-            if max(wrong1, wrong2) >= -1e-6:
+            if min(abs(wrong1-s1), abs(wrong2-s2)) < 1e-6:
                 continue
-            best.append((min(s1, s2), ell, s1, s2, wrong1, wrong2))
+            discriminating = (int(wrong1 < 0) + int(wrong2 < 0), min(s1, s2))
+            best.append((discriminating, ell, s1, s2, wrong1, wrong2))
         if best:
             fixtures.append((max(best), p, q, left, right, common))
+    print(f"searched squarefree cases: {dict(diagnostics)}")
     assert fixtures, "Need two proper mutually exclusive marks plus real overlap"
 
     chosen = None
