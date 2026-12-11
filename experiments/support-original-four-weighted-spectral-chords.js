@@ -6514,7 +6514,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
 
 
 {
-  // Complete binary-cubic character FFT and physical fixed-level coefficient frame.
+  // Complete finite-field binary-cubic FFT and physical fixed-level coefficient frame.
   const receipts=[];
   for(const p of [5,7]){
     const pp=p**4,mod=x=>((x%p)+p)%p,Sq=new Set(Array.from({length:p},(_,i)=>mod(i*i))),
