@@ -24,14 +24,14 @@ as well: bounded many slot choices may be partitioned first. The
 coefficients need not agree with the signs in the original equation.
 
 For that exact packet, give \(J_a\) ordinary integer APs of total
-length \(W_a\) (arbitrary offsets, steps and lengths). If \(f\) is
-nonpure, allow arbitrary integer coefficients \(|c_i(a)|\le M^{C_0}\)
-for fixed \(C_0\), even when the period contains their factors to
-arbitrary depth. If \(f\) is affine-equivalent to a pure cube, allow
-fixed nonzero coefficients, in particular any signed read, or the
-variable-coefficient extension in §3. Put \(L=M^{o(1)}\), with
-implicit constants allowed to depend on \(f,k,C_0\) and, where used,
-the fixed coefficient palette. The number of actual octets for which
+length \(W_a\) (arbitrary offsets, steps and lengths). For **every
+fixed integral cubic**, pure or nonpure, allow arbitrary integer
+coefficients \(|c_i(a)|\le M^{C_0}\) for fixed \(C_0\), even when
+the period contains their factors to arbitrary depth. Fixed many
+rational coefficients and rational APs of polynomial coefficient
+height are equivalent by clearing denominators; the lengths do not
+change. Put \(L=M^{o(1)}\), with implicit constants allowed to
+depend on \(f,k,C_0\). The number of actual octets for which
 \(U_a\) lies in this packet's union is at most
 \[
        \boxed{\ L\left(n^{5-j}\sum_a J_a+n^{3-j}\sum_a W_a\right).\ }\tag{1}
@@ -108,7 +108,7 @@ Write \(f(z)=A_0 z^3+B_0z^2+C_0'z+D_0\) and assume
 \(B_0^2-3A_0C_0'\ne0\). Reserve as inner suffix variable \(y\) an
 index maximizing \(\sqrt{|c_i|}\,D_i^2\), where \(v=c_y\).
 Take as outer suffix variable \(x\), with \(u=c_x\), an index of
-largest \(D_x\) among the remaining slots. Some early slot \(z\)
+largest \(D_x\) among the remaining slots. When \(k\ge3\), an early slot \(z\)
 remains and its own raw aperture is \(D_z\le D_x\).
 After fixing all the early roots, intersect the translated AP with
 multiples of \(\gcd(u,v)\) and divide by it. This preserves a positive
@@ -195,64 +195,90 @@ term uses only \(n^{k-2}\) prefixes. Picking the suffix by *raw
 maximum alone* would not give this conclusion for arbitrary
 nonpure coefficients.
 
-## 3. Pure cubes and a uniform same-cube-class extension
+## 3. Pure cubes, with no loss for variable coefficients
 
 A fixed affine integral change of raw variable \(z=3A_0x+B_0\) and
 a fixed scaling/translation of the AP reduce any degenerate
 depressed cubic to \(z^3\). The transformed alphabets still have
-\(n\) roots at polynomial height. Suppose now the read is
-\(\sum_i c_i z_i^3\). Divide the common coefficient gcd from the
-AP when nonempty; for each \(i\), write \(c_i=a_i b_i^3\) with
-\(a_i>0\) cube-free and \(b_i\) a signed integer, and replace the
-\(i\)-th raw alphabet by \(b_i A_i\). Put \(K=\max_i a_i\).
-The bound for arbitrary polynomial-height \(c_i\) proved here is
-\[
-              \#\{\text{physical reads in }I\}
-                   \ll L(n^{k-1}+K n^{k-3}W).                 \tag{5}
-\]
-In particular \(K=1\) and there is no loss if the original
-coefficients share a rational cube class (up to sign), even if
-individually large. Fixed coefficients cost only a fixed constant,
-including all sign choices. No no-loss statement for general
-unbounded cube-free kernels is asserted.
+\(n\) roots at polynomial height. Write each \(c_i=a_i b_i^3\) with
+\(a_i>0\) cube-free and \(b_i\) a signed integer, and replace
+the \(i\)-th raw alphabet by \(b_i A_i\) (still injectively, at
+polynomial height). Thus each coefficient has valuation at most
+two at **every** prime before any score congruence is imposed.
 
-Here is a direct check of the weighted local cost in (5).
-Fix the raw shell maximum \(D\) and its slot \(y\). At every
-\(p^h\Vert q\) record for all raw roots the same truncated
-\(d_i\) used in the whole-quartet proof:
-\(v_p(d_i)=\min(v_p(z_i),\lceil h/3\rceil)\).
-Choose the second suffix \(x\) minimizing the **numeric** \(d_i\)
-among the other slots, and put \(d_*=(d_x,d_y)\). Every remaining
-raw root is a multiple of its own recorded divisor \(d_i\ge d_*\).
-On intersecting the suffix AP with multiples of \(d_*^3\) and
-then dividing it by \(d_*^3\), its length is at most \(W\), its
-step is \(q'=q/(q,d_*^3)\), and its inner real raw shell is
-\(D/d_*\). At each \(p^h\Vert q'\) at least one of \(X=x/d_*\)
-and \(Y=y/d_*\) is a unit. Denote their new coefficients by \(u,v\),
-of absolute size \(\le K\). Set \(e=\min(v_p(Y),\lceil h/3\rceil)\)
-and \(t=\min(h,3e)\). Then \(uX^3\) is fixed mod \(p^t\);
-if \(e>0\), \(X\) is a unit. Thus the outer precision is at least
-\((t-v_p(u))_+\) (zero suffices if \(e=0\)), in at most three
-unit cube classes. For fixed \(X\), the precision for \(Y\) is at
-least \(e+(h-t-v_p(v))_+\), by direct division of the cube equation
-and lifting its unit root; when capped, divisibility alone suffices.
-The sum is at least \(h-v_p(u)-v_p(v)\), so \(gU\ge q'/|uv|\).
-The number of residue charts is \(L\).
-
-If \(D/d_*<g\), use \(Ln\) for the pair as before. Otherwise the
-real interval bound and residue apertures give the nonconstant
-suffix cost
+Fix the raw dyads \(D_i\) of these transformed roots and their
+truncated divisor profiles
 \[
- L{D/d_*\over g}\,{q'W\over |v|(D/d_*)^2U}
-                  \ \ll\  L W\, |u|\,d_*/D
-                  \ \le\ L K W\,d_*/D .
+       v_p(d_i)=\min(v_p(z_i),\lceil h/3\rceil),\qquad p^h\Vert q.
 \]
-At least one early slot has \(O(D/d_*)\) choices because its
-recorded divisor is numerically \(\ge d_*\). It need not be
-divisible by \(d_*\). This cancels the dilation loss; the remaining
-early slots cost \(n^{k-3}\). The baseline \(Ln\) uses only the
-\(n^{k-2}\) possible early tuples. The original count is unchanged
-through all the integral substitutions.
+Choose as inner suffix \(y\) an index maximizing
+\(\sqrt{|a_i|}\,D_i^2\), and as outer suffix \(x\) an index maximizing
+\(D_i/d_i\) among the **remaining** slots. In particular the two
+ordinary apertures need not be ordered. Write \(d_*=(d_x,d_y)\).
+Intersect the translated suffix AP with multiples of \(d_*^3\)
+and divide by \(d_*^3\), and then intersect with multiples of
+the common coefficient gcd and divide by that gcd. Each operation
+keeps an AP of length at most \(W\) (when nonempty). Their modulus
+is denoted \(q'\). These operations only remove prime factors or
+decrease exponents of the original period. At each \(p\mid q'\)
+at least one of \(X=x/d_*, Y=y/d_*\) is a unit. The normalized
+coefficients \(u,v\) are coprime and still cube-free. Dividing
+both coefficients by the same integer does not affect which
+side had larger \(\sqrt{|a_i|}\,D_i^2\).
+
+The exact local estimate in this weighted pure case is as follows.
+For \(p^h\Vert q'\), let \(\alpha=v_p(u),\beta=v_p(v)\), so
+\(\alpha,\beta\in\{0,1,2\}\), with at least one zero. Put
+\(m=(h-\beta)_+\) and \(e=\min(v_p(Y),\lceil m/3\rceil)\).
+If \(e=0\), the inner precision is \(m\): when \(m>0\), \(Y\)
+is a unit and the divided equation fixes its unit cube modulo
+\(p^m\); when \(m=0\) there is no requirement. The outer precision
+is at least \(\lceil\min(h,\beta)/3\rceil\). If \(\beta>0\),
+\(u\) is a unit and \(uX^3\) is fixed mod \(p^{\min(h,\beta)}\);
+unit roots are in at most three classes, while a nonunit root is
+in the zero class at precision 1. Here \(\min(h,\beta)\le2\).
+If \(e>0\), \(X\) is a unit. Put \(t=\min(h,\beta+3e)\).
+The fixed congruence for its unit cube gives outer precision
+\(G=(t-\alpha)_+\) in at most three classes. The inner precision
+is \(h-t+e\), obtained by dividing by \(p^{\beta+3e}\) when
+this is smaller than \(p^h\); otherwise the chart divisibility
+alone suffices. These arguments hold also at \(p=2,3\), where
+unit cubes still have at most three roots modulo a prime power.
+
+In both cases the sum of the two precisions is at least
+\[
+        h-\max(0,\alpha-1)-\max(0,\beta-1).
+\]
+For \(e>0\), it equals \(h-\min(t,\alpha)+e\), so this is immediate
+from \(e\ge1\) (and stronger when \(\alpha=0\)). For \(e=0\), if
+\(\beta=0\) the inner depth is \(h\); otherwise \(m\) plus
+\(\lceil\min(h,\beta)/3\rceil\) can lose one exponent only when
+\(\beta=2\) and \(h\ge2\). Consequently the CRT moduli satisfy
+\[
+     gU\ge q'/\mathcal R,\qquad
+     \mathcal R=\prod_{\substack{p^2\mid q'\\p^2\mid uv}}p,\qquad
+     \mathcal R\le\min(\sqrt{q'},\sqrt{|uv|}).
+\]
+This only includes \(p^h\) with \(h\ge2\): the local proof gives
+no loss at \(h=1\). This cube-free local stratification is essential for removing
+the seemingly harmless, but potentially polynomial, coefficient
+loss in the coarse \(q'/|uv|\) bound.
+
+If \(D_x/d_*<g\), use \(Ln\) for the pair as before. Otherwise the
+real bound and the residue apertures give the nonconstant suffix cost
+\[
+ L{D_x/d_*\over g}\,{q'W\over |v|(D_y/d_*)^2U}
+     \ \ll\ L W d_* {D_x\sqrt{|u|/|v|}\over D_y^2}
+     \ \le\ L Wd_*/D_x .
+\]
+For any one remaining early index \(z\),
+\(D_z/d_z\le D_x/d_x\le D_x/d_*\). Its actual root count is
+\(O(D_z/d_z)\) because it must be a nonzero multiple of \(d_z\).
+This pays the whole \(d_*/D_x\) factor. There is **no** assumption
+that \(d_z\) is divisible by \(d_*\) or even numerically \(\ge d_*\).
+The other early slots cost \(n^{k-3}\); the baseline \(Ln\) uses only
+the \(n^{k-2}\) possible early tuples. This establishes (2) in
+the pure case for arbitrary coefficient height \(M^{O(1)}\).
 
 ## 4. Return to exactly the original eight roots
 
@@ -287,7 +313,7 @@ No artificial one-sided centred cancellation is excluded.
 
 For each true earlier packet use (2), then this completion cap,
 then sum the different intervals and packets. This proves (1).
-With (5) the \(W_a\) term can instead be \(K_a W_a\). Repeated raw
+Repeated raw
 roots, zero values, all choices of shore, and ordinary signed
 cancellations were counted on the upper side; no sampling or
 change of the actual weight is involved. Taking only octets with
@@ -298,9 +324,31 @@ theorem for middle-score layers.
 
 ## 5. Four-anchor binary variant
 
-For an ordinary **signed** read of only two actual slots (not large
-variable coefficients), the known binary window bound is
-\(L(n+W^{2/3})\) for every fixed cubic and every step. Thus one may
+The preceding suffix charts also give the binary window bound
+\(L(n+W^{2/3})\) for **arbitrary polynomial-height coefficients**
+on the two read slots. In either cubic case the suffix CRT estimate
+is \(gU\gg q/\mathcal R\), \(\mathcal R\le\sqrt q,\sqrt{|uv|}\),
+using the respective normalized alphabets, coefficients and period.
+In the pure case set its two raw apertures here to
+\(D_x/d_*,D_y/d_*\); the ratio is unchanged. Write
+\(s=D_y/D_x>0\) in those apertures. As the chosen inner side maximizes
+\(\sqrt{|c_i|}D_i^2\), one has \(|u/v|\le s^4\) and \(|v|s\ge1\)
+(the latter is trivial for \(s\ge1\), and for \(s<1\) follows
+from \(|u|\ge1\)). In addition to the real interval bound, the
+inner variable may just be limited to its entire true shell.
+For \(D_x\ge g\) the nonconstant count is therefore at most
+\[
+ L\min\left(D_x^2\,s\mathcal R/q,\,
+           (W/D_x)\mathcal R/(|v|s^2)\right)
+ \le L W^{2/3}{\mathcal R\over q^{1/3}|v|^{2/3}s}
+ \le L W^{2/3}.
+\]
+The first inequality takes the powers \(1/3,2/3\) of the two
+terms. For the second, \(\mathcal R/q^{1/3}\le\mathcal R^{1/3}\)
+and \(\mathcal R\le\sqrt{|uv|}\le |v|s^2\) give
+\((|v|s)^{-1/3}\le1\).
+For \(D_x<g\) the baseline suffices exactly as before.
+Thus one may
 freeze at most four further original slots, choose the APs from
 that prefix, and price the original octets by
 \[
@@ -310,11 +358,12 @@ that prefix, and price the original octets by
 For \(j\le3\) the additive \(Ln^4\) can be omitted by the previous
 completion argument. For \(j=4\) charge the final binary centre
 as follows: unless the four fixed anchors themselves have
-zero depressed signed score, the selected binary read is a
-single *noncentral* value and has \(L\) realizations. Insert the
+zero depressed signed score, the two slots used in the read have a
+single *noncentral original signed score* and have \(L\) realizations.
+It need not equal their differently weighted AP read. Insert the
 centred final pair in \(O(n)\) ways. If the four anchor scores
 do sum to the centre, there are only \(Ln^2\) such four-words;
-the two centred pairs have \(O(n^2)\) realizations combined,
+the two pairs have \(O(n^2)\) realizations combined at their real original centres,
 so this double-centre part costs \(Ln^4\).
 Therefore a subpower menu of windows with at most \(n^{3/2+o(1)}\)
 terms is already affordable for a binary recut selected after four
