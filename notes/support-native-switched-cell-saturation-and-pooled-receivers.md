@@ -134,6 +134,48 @@ superlinear $p$ these entire affine constant-lag families can only
 supply depth one. This does not constrain unrelated sparse
 configurations, or the separate congruence $a/b=-1\bmod p$.
 
+
+### The whole shared-template substock costs at most $Ln^{7/2}$
+
+This higher-depth veto is complemented by a direct bank count for the
+same algebraic template. Allow arbitrary $a,b,h$ in the preceding
+affine classification, with $p\nmid dab$ and $p\mid a^2-ab+b^2$,
+and count two true rows of the **same** primitive slope ratio and
+same shift $h$ joined as a switch at that $p$. The initial exact
+root stock and all of these parameters can vary, but all roots must
+come from one master alphabet $A$. For positive $h'$ let
+\[
+ g_{h'}(j)=\#\{(x,y)\in A^2:y-x=h'j^2\},\qquad X_{h'}=\sum_{j\ge1}g_{h'}(j).
+\]
+Given either of the actual raw pairs separated by $|h|b^2$ or
+$|h|a^2$, the other raw pair is determined: the two actual midpoints
+are in the signed ratio $a:b$, and both absolute gaps are fixed.
+The few sign and pair ordering charts cost an absolute constant.
+There are at most
+$\min(g_{|h|}(|a|),g_{|h|}(|b|))$ possible rows for the fixed template.
+Consequently the two-row switch count is bounded by
+$g_{|h|}(|a|)g_{|h|}(|b|)$. Finite bank prime tags of the **actual**
+nonzero integer norm $a^2-ab+b^2$ cost only $L$. No particular
+affine origin or step $d$ is counted as an extra label: the bound
+counts actual raw rows, including the union over all such origins
+or step representations for the fixed ratio/gaps.
+
+For any $h'$ the bipartite true raw graph $y-x=h'j^2$ has
+codegree at most $L$. Indeed two distinct sources $x,x'$ with a
+common actual $y$ give
+$h'(j^2-j'^2)=x'-x\ne0$, and factoring
+$(j-j')(j+j')$ gives at most $L$ ordered solutions.
+Cauchy–Schwarz in the target degrees yields $X_{h'}\ll Ln^{3/2}$.
+Also $\sum_{h'}X_{h'}\ll Ln^2$, because each true nonzero raw
+difference has at most $L$ factorizations $h'j^2$. Thus the indicated
+shared-template component over the entire bank costs
+\[
+ L\sum_{h'} X_{h'}^2\ll Ln^{7/2}.
+\]
+If $h$ is fixed, the bound is $Ln^3$. This is an absolute count of
+physical switches with prime marks. It is not a parametrization
+or a payment for all eight-root words in those same residue cells.
+
 ## 2. Pooled payment for global residue-centre forecasts
 
 Let an integer polynomial $G$ be fixed before $p$, nonzero, of bounded
