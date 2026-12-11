@@ -38,6 +38,23 @@ Within an assigned class, normalized scores $\lambda=f(x)/Q$ have at most $O_f(1
 \]
 Without the wing omit the second entry of the minimum. Thus an arbitrary exceptional $Q$ on one wing costs $L\|b\|_2^2(w+Q^{2/3}/X^2)$; on all-regular raw roots it costs $L\|b\|_2^2(w+\min\{Q^{-2/3}w^{2/3},X^{-2}\})$. This is a genuine small-bank/fixed-modulus bound, complementary to (2).
 
-## 3. Remaining test, not a completed main proof
+## 3. Full original even moments: deep major cutoff and an every-offset receiver
+
+Let $b_x=1$, $T_{2k}=\int |F|^{2k}$, $1\le k\le4$. Replace the single chord in (1) by the signed sum of $2k$ actual scores, and let $D_{Q,2k}$ count the tuples with *nonzero* signed sum divisible by $Q$. The following are exact-diagonal statements:
+\[
+ \left|\frac1Q\sum_{j\bmod Q}|F((u+j)/Q)|^{2k}-T_{2k}\right|\le D_{Q,2k},
+ \qquad \sum_Q D_{Q,2k}\le L n^{2k}.
+\]
+Consequently the integral of $|F|^{2k}$ on the same union in (2) is at most $T_{2k}\sum_Q |E_Q|+Ln^{2k}\max_Q |E_Q|$. The all-residue Fourier/truncated-divisor mechanism is classical; compare [Henriot–Hughes, Proposition 4.4, equations (4.6)–(4.11)](https://link.springer.com/article/10.1007/s00208-018-1650-7). Here the diagonal is the *actual original sparse moment*, with arbitrary frequency apertures retuned separately for each modulus, not a complete-interval pointwise Weyl estimate imposed on sparse data.
+
+**Absolute price beyond the critical-height raw scale.** The true $T_4\ll L n^2$: each nonzero score difference has at most $L$ ordered true pairs (factor the difference, then solve a quadratic for each nonzero raw gap); equal scores have at most $3n$ pairs. Thus on the true band $V\le |F|\le2V$ the eighth cost for $q\le Q$, $|E_q|\le w$, is
+\[
+                         \ll L V^4w (Q n^2+n^4).
+\]
+At $M\asymp n^2$, $w\ll Q/M^3$, for $V=n^v$, $3/4\le v\le1$, all such regions cost $Ln^5$ up to $Q=n^{9/2-2v}$; in particular $Q=n^{5/2}$ for the *entire* eighth moment using $V=n$ as a pointwise upper without a band restriction. Taking $k=4$ and $Q=\lfloor cM^{3/2}\rfloor$, $|E_q|\le 2Q/M^3$, their combined eighth cost is instead at most $2c^2 T_8+O(Ln^8/M^{3/2})$. For $M\asymp n^2$ the second term is $Ln^5$. A hypothetical fixed-power excess therefore lives principally **outside** any such retuned almost-Dirichlet cover for sufficiently small $c$. One cannot take a full covering of the circle and absorb its diagonal: the sum of the measures in that case must be at least one.
+
+**Many genuine large lifts on *every shifted grid* for the same typical large modulus.** Write $T=T_8=n^{5+\delta}$, $0<\delta\le1$ (losses as usual); suppose $T_4\le L n^2$ and take a bank of $K$ distinct comparable moduli of size $P$, $K\gg n^{3-\delta+\eta}$, for fixed $\eta>0$, with subpower constants absorbed. By the last divisor bound, all but $O(Ln^8/T+Ln^2)$ members simultaneously have $D_{Q,8}\le T/4$ and $D_{Q,4}\le n^2$. Both conditions persist for **every multiple**. Put $V_0^4=T/[4(T_4+n^2)]$. On every shifted grid $((u+j)/Q)_{j\bmod Q}$ for each such good modulus, the part with $|F|<V_0$ has averaged eighth weight at most $V_0^4(T_4+n^2)\le T/4$. The whole average is at least $3T/4$. Hence at least $QT/(2n^8)$ distinct true lifts have $|F|\ge V_0\gg L^{-1}n^{(3+\delta)/4}$, on **every** offset $u$ simultaneously, with total averaged eighth weight at least $T/2$. This is not merely one large sample at the origin or a new dyadic band averaged over moduli. The amplitude threshold is common; the winning lifts, and their individual dyadic levels, can depend on $u$ and $Q$. The finite-grid condition is necessary, not yet known impossible for a general sparse cubic alphabet.
+
+## 4. Remaining test, not a completed main proof
 
 The unrestricted residual can still arise from original intermediate-amplitude angles outside every paid major cover. The existing native lower concerns the grouped four-root multiplicities $r_4(t)^2$ and a discrete phase; (1) controls the actual two-root orbit occupancy and (2) the physical angular measure. Passing one quantity off as the other is invalid. A sufficient successor is a power-saving price for the centred, genuinely four-root orbit covariance on those minor angles, **or** a proof that an excess original band is covered (up to negligible eighth mass) by apertures satisfying (2)'s budget. No such supply is obtained here.
