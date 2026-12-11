@@ -59,3 +59,29 @@ In particular at \(W_p\le K_0 T/p\) **every** original-shore event of unmarked o
 For the extremal four-on-one-side walk, by taking \(w(X)=|g(X_1)-g(X_2)|^2/4\) for unit \(g\), the uniform-root variance is \(\ll\sqrt{K_0\,\mathbb E_p|g(X_1)-g(X_2)|^2}\). In particular, test the *crossed* phase \(e(d(f(X_1)+f(X_3)-f(Y_1)-f(Y_3)))\) on this same matched population. Swapping \(X_1,X_2\) preserves the marking law. The triangle inequality bounds \(\mathbb E_p|g(X_1)-g(X_2)|^2\) by eight times the crossed real deficit for \(g=e(df)\). This implies squared raw deficit \(\ll K_0\) times that crossed deficit, at the same \(d,p\). It does **not** turn the usual *uncrossed* native numerator (which probes exactly slots 1 and 2) into a crossed probe. No condition has been put on replacing a genuine \(p^3\)-unit by an ordinary \(1/p\) shift.
 
 **What is still missing.** A mere \(H(d)\ge T/m^{o(1)}\) says nothing close to (1)'s near-unit premise. Already \(A=\{1,2\},\,f(x)=x^3,\ d=1/14\) is exactly ratio-extremal at \(s=5\) (\(T=70\), singleton \(T=1\)) but \(F(d)=0,\ H(d)=6\). This is a finite guard, not a counterexample at a growing positive excess. The known same-native supplier gives weaker amplitude or denominators beyond the effective capacity. The unrestricted global upper, including true intermediate amplitudes, has not followed.
+
+## 4. Positive signed signals on genuinely crossed and individual raw lags, not solely the marked lag
+
+For an arbitrary finite family of **complex** functions \(w_i(X)\) on the whole positive shore define the two unnormalized Gram matrices \(G_{ij}=\sum_{v} z_{i,v}\overline{z_{j,v}}\) and \(G^p_{ij}=\sum_{v,t} z_{i,v,t}\overline{z_{j,v,t}}\), where each \(z\) is the sum of its function on the indicated actual rows and \(t=f(X_1)+f(X_2)\bmod p\). Vector-valued Cauchy on the \(p\) bins of each true four-sum yields
+\[
+                    G^p \succeq G/p
+\tag{4}
+\]
+in positive-semidefinite order: apply scalar Cauchy to every complex linear combination. No ratio extremality, primality or favorable frequency is needed. Entrywise inequalities for arbitrary two *different* functions are not implied.
+
+In particular choose any real vector \({\bf d}=(d_1,d_2,d_3,d_4)\), even after \(p\) and the physical input are known. Let \(I({\bf d})=\int\prod_{i=1}^4|F(\theta+d_i)|^2\,d\theta\). With \(w(X)=e(\sum_i d_i f(X_i))\), (4) gives the all-points identity/inequality
+\[
+ \sum_{\substack{v(X)=v(Y)\\ \beta(X)=\beta(Y)\bmod p}}
+ e\!\left(\sum_i d_i[f(X_i)-f(Y_i)]\right)
+     =\sum_{v,t}|z_{v,t}|^2\ \ge I({\bf d})/p .
+\tag{5}
+\]
+The left side is the transform of the **actual vector of four raw chord lags** on that same original marked stock. It is not obtained by pretending the unmarked chord lags are divisible by \(p\). The condition remains \(\beta=f(X_1)+f(X_2)\) throughout. The unmarked integral follows by Fourier orthogonality in the single exact sum \(v\).
+
+* For the old uncrossed two-slot test (5) agrees with the elementary nonnegative lift average of \(H\). For \(d_1=d_3=d,\ d_2=d_4=0\) it gives exactly the same \(H(d)/p\) lower on the **crossed** two-slot lag instead; that lag need not be zero modulo \(p\). The other two-slot subsets work too.
+* For just one slot (or three), the right integral is at least \(H(d)\): denoting the positive integrands \(|F(\theta)|^6|F(\theta+d)|^2\) and its swap by \(U,V\), their integrals are equal by \(|F(-\theta)|=|F(\theta)|\); Cauchy gives \(\int U=\int V\ge\int\sqrt{UV}=H(d)\). In particular at a true physical winner \(H(d)\ge T/m^{o(1)}\), **every individual raw chord and every crossed binary projected lag** has a positive signed sum \(\ge T/(p m^{o(1)})\), on this same original \(p\)-marked stock and at the same \(d\). Swapping the two slots within each marked/unmarked binary group on either shore leaves the full-marked law unchanged.
+* Take four *different* angular offsets having actual common anchors \(\theta+d_i\) on an original near-full dyad \(|F|\ge V\) of measure \(\mu\), with the shared anchor measure \(\ge\mu/m^{o(1)}\) and \(\mu V^8\ge T/m^{o(1)}\). Then the **one vector phase** in (5) similarly has full-marked real sum \(\ge T/(pm^{o(1)})\). The [genuine commuting angular-cube supplier](original-nearfull-one-winner-full-proper-and-two-high-angles.md) permits offsets chosen from its actual corners, without claiming arbitrary independent real offsets have such anchors. Distinct markings can also be imposed before Cauchy with product loss; exact ties and geometric deletions must be repriced at that product before extracting any proper result.
+
+At typical primes in the original generic transversal window, the same previously established total absolute \(O(m^{-c}T/p)\) cost of unary, improper, tangent, pole and old-cell-return deletions (fixed exponent slack, or retain only the gates with that cost) is uniform in these unit-modulus phase tests. Hence the lower conclusions at \(T/(pm^{o(1)})\) survive in **real part on the same proper physical ledger** for all the stated tests simultaneously. The truncated transform by itself need not be positive semidefinite. These are simultaneous expectation bounds, not a claim that one record realizes all phase maxima. The full primitive-depth directions, their raw lag coordinates, the original marked prime and the old balanced level are not changed.
+
+The operator buys a crossed signal at the **already available** subpower-loss amplitude. Turning it into an upper requires a new quantitative estimate on the actual vector lag transform (or its genuine conditional distribution). Qualitative positivity, expansion of the unmarked root walk, or (4) alone does not force either a nearly unit signal or an upper estimate on a postselected stock.
