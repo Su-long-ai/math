@@ -104,6 +104,16 @@ console.log({discriminants:discr,poleLinearRemainders:pole,coefficientObstructio
   const b0=-9339601, c0=-270845244, p=79;
   const X=[1,12,11,5], Y=[3090,10,47,41];
   A.equal(level(X,b0),c0); A.equal(level(Y,b0),c0); A.notEqual(shadow(X),shadow(Y));
+  const signed = X.map(x=>f(x,b0)).concat(Y.map(y=>-f(y,b0)));
+  A.equal(sum(signed),0);
+  for(let mask=1;mask<255;mask++) A.notEqual(sum(signed.filter((_,i)=>mask&(1<<i))),0);
+  const critical=Array.from({length:p},(_,i)=>i).filter(i=>mod(3*i*i+b0,p)===0);
+  A.equal(critical.length,2); // both geometric critical points are already in this split field.
+  for(let j=0;j<=4;j++) A.notEqual(mod(j*f(critical[0],b0)+(4-j)*f(critical[1],b0)-c0,p),0);
+  for(const t of [binary(X,b0),binary(Y,b0),c0-binary(X,b0),c0-binary(Y,b0)]){
+    const u=mod(t,p), v=mod(b0,p);
+    A(mod(u*(27*u*u+16*v*v*v),p));
+  }
   const U=X.concat(Y).flatMap(x=>[x,-x]);
   A.equal(new Set(U.map(x=>mod(x,p))).size,16);
   A.equal(new Set(U.map(x=>mod(f(x,b0),p))).size,16);
