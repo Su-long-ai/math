@@ -56,6 +56,21 @@ There is a sharp limitation on interpreting a large ordinary quadratic mode. On 
 \]
 Some nonprincipal signed mode has size \(\ge S'/\sqrt{p-1}\) on **that same private stock**. By (1) this matches, up to subpowers, the proved upper scale. The lower is a support-level Gauss baseline and does not imply a further excess. A distribution with uniform nonzero input differences modulo \(p\) already attains this scale. A bound stronger than the Gauss baseline for the actual phases needs information beyond occupation of quadratic residues.
 
+### Actual conditional diffusion, not only a global nonzero mode
+
+For each pair of true scores, let \(b_{st}\) be the actual private same-\(h\) weight on \((v-v'-g_{st})^2\bmod p\), where the centers \(g_{st}\) may be independently chosen (the distribution can include its zero value). Write \(W_{st}=\|b_{st}\|_1\). Since its support has size at most \((p+1)/2\),
+\[
+ \max_{a\ne0}\left|\sum_x b_{st}(x)e_p(ax)\right|^2
+ \ge \frac{p\|b_{st}\|_2^2-W_{st}^2}{p-1}
+ \ge \tfrac12\|b_{st}\|_2^2 .
+\]
+Choose the maximizing \(a\) **separately** for each actual pair, and multiply each test by the unit phase that makes its signed sum nonnegative real. These are precisely among the tests in (1), even when \(s=t\) is left out. Hence
+\[
+             \sum_{s,t}\|b_{st}\|_2\ll \sqrt p Z_p. \tag{2}
+\]
+An arbitrary menu of at most \(J\) residues of \(v-v'\), chosen separately by each actual pair of scores, has its image on at most \(J\) squares. Its total true mass is therefore \(\ll \sqrt{Jp}\,Z_p\), which is \(L S\sqrt{J/P}\) at the optimized dyad. More generally set \(K_{\rm eff}(s,t)=W_{st}^2/\|b_{st}\|_2^2\) for occupied layers. The combined weight of layers with \(K_{\rm eff}\le K_0\) obeys the same bound with \(K_0\) in place of \(J\). Thus, on a \(1-o(1)\) fraction of positive private weighted records of a hypothetical large \(S\), **the actual condition on their two scores still has \(P^{1-o(1)}\) effective second-difference residues** (absorbing subpowers in the threshold). This rules out narrow conditional residue menus and is stronger than general global quadratic sign balance. The centers can be optimized after seeing the true scores and the prime, but not after seeing the shared \(h\) within a score pair. The proof is unaffected by fixed independent shore masks; excluding \(v-v'\equiv0\bmod p\) afterwards changes total mass by at most \(Z_p\).
+
+
 ## 3. An unscaled native receiver on the original eight roots
 
 There is a companion on the original score-equal octets, without any assumption on \(S\). Set \(U=\Delta_1+B_0\Delta_2\), with an input-fixed integer \(B_0>8M\) of polynomial height. Then \(U=0\) forces \(\Delta_1=\Delta_2=0\), and scalar conservation forces \(\Delta_3=0\); weighted cubic \(\Lambda^8\) costs \(Ln^4\). Each true score layer is a positive autocorrelation of the actual row statistic \(u+B_0w\). Therefore the same flat tests on \(U\), chosen separately by score, cost \(Kp\) times the true \(p\mid U\) multiplicity. Two-color polarization with distinct shores gives it on exactly eight-distinct octets up to an absolute constant. Divisor averaging gives
@@ -68,7 +83,7 @@ If the original octet also carries a genuine ordinary \(r\)-mark \(r\mid t\), wh
 \[
  L\{\sqrt P\,n^4+(T/R+n^4)/\sqrt P\}.
 \]
-With \(R=n^{1+\sigma}\), \(0<\sigma<\delta\), and \(P\asymp (T/R)/n^4\), this pays a fixed power relative to the original positive \(T/R\) scale. The test can depend on the common true score and its one shared residue class, but does not depend on a coupled post-hoc choice of the two shores. The receiver asserts no correlation lower for this particular sign.
+With \(R=n^{1+\sigma}\), \(0<\sigma<\delta\), and \(P\asymp (T/R)/n^4\), this pays a fixed power relative to the original positive \(T/R\) scale. The test can depend on the common true score and its one shared residue class, but does not depend on a coupled post-hoc choice of the two shores. The same proof as (2), with each true score layer (or each actual score and native residue bin) as the index of a nonzero quadratic test and a freely chosen unit phase, gives a bound on the sum of those layers' collision norms. In particular any \(J\)-residue menus for \(U\) depending on the true score or on its actual native bin have cost at most \(L\sqrt J\{\sqrt P\,n^4+(T/R+n^4)/\sqrt P\}\) on that native marked and zero-lag-removed stock. For the unrestricted original octets set \(T/R+n^4\) to \(T\). Choosing the mode on the zero-lag-removed positive distribution is allowed; the preceding signed bound controls the subtraction for those very tests. Apart from the square baseline there is no correlation lower for a predetermined sign.
 
 ## 4. A real endpoint rules out automatic short displacement from large TT*
 

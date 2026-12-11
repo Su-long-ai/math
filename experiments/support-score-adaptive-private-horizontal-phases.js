@@ -59,6 +59,7 @@ function fixture(f, shore, p){
   const B=sum([...C.values()].map(sq)),S=sum([...H.values()].map(sq));
   const conv=(A,B,h,d,mirror=false)=>sum(A.pairs.map(([hh,v,n])=>n*(B.a.get((hh-h)+':'+(mirror?-1:1)*(v-d))||0)));
   let totalOffsets=0,offScore=0,sign=[0,0],bins=new Map(),chosen=0,qSigned=[0,0];
+  const conditioned=new Map();
   const Gauss=(s,t,x)=>e((1+mod(s+t,p-1))*sq(mod(x-mod(2*s-3*t,p),p)),p);
   for(const s of scores)for(const t of scores){
     const a=profiles.get(s),b=profiles.get(t),d=mod(3*s+5*t,11)-5,h=mod(2*s-t,7)-3,
@@ -70,7 +71,9 @@ function fixture(f, shore, p){
       for(const x of xx)for(const y of b.words.get(h0)||[]){
         if(x.mask&y.mask)continue;
         offScore++;
-        const u=x.v-y.v;
+        const u=x.v-y.v,key=s+':'+t;
+        if(!conditioned.has(key))conditioned.set(key,new Map());
+        add(conditioned.get(key),mod(sq(mod(u-mod(2*s-3*t,p),p)),p));
         if(mod(u,p))add(bins,mod(u*u,p));
         sign=plus(sign,Gauss(s,t,u));
       }
@@ -87,6 +90,16 @@ function fixture(f, shore, p){
   for(const [k,n] of C){const [h,v]=k.split(':').map(Number);add(folded,h+':'+mod(v,p),n);}
   const Z=sum([...folded.values()].map(sq));
   assert(B<=Z&&Z<=S&&abs(sign)<=4**16*Math.sqrt(p)*Z);
+  let sumCollisionNorm=0,sumOptimizedPhases=0;
+  for(const dist of conditioned.values()){
+    const norm=Math.sqrt(sum([...dist.values()].map(sq)));
+    const max=Math.max(...Array.from({length:p-1},(_,i)=>
+        abs([...dist].reduce((a,[x,n])=>plus(a,mul(e((i+1)*x,p),n)),[0,0]))));
+    assert(max>=norm/Math.sqrt(2)-1e-7);
+    sumCollisionNorm+=norm;sumOptimizedPhases+=max;
+  }
+  assert(sumCollisionNorm<=Math.sqrt(2)*sumOptimizedPhases+1e-7&&
+     sumOptimizedPhases<=4**16*Math.sqrt(p)*Z+1e-7);
   const Sp=sum([...bins.values()]);
   assert(Sp>0&&bins.size<=(p-1)/2);
   const powers=Array.from({length:p-1},(_,i)=>sq(abs([...bins].reduce((a,[x,n])=>plus(a,mul(e((i+1)*x,p),n)),[0,0]))));
@@ -102,7 +115,7 @@ function fixture(f, shore, p){
   const terms=[0,0,0,0];
   for(let j=0;j<N;++j)for(let a=0;a<p;++a){
     const hats=colored.map(Q=>scores.map(s=>hat(Q.get(s),j,a)));
-    for(let i=0;i<4;++i)terms[i]+=sq(sum(hats[i].map(x=>sq(abs(x))))/N;
+    for(let i=0;i<4;++i)terms[i]+=sq(sum(hats[i].map(x=>sq(abs(x)))))/N;
     for(let s=0;s<scores.length;++s)for(let t=0;t<scores.length;++t){
       if(s===t)continue;
       const z=times(times(times(hats[0][s],conj(hats[1][s])),times(conj(hats[2][t]),hats[3][t])),coeff[a][s][t]);
@@ -148,6 +161,7 @@ function fixture(f, shore, p){
   assert(abs(original)<=Math.sqrt(p)*pAlias+1e-7&&abs(exact)<=Math.sqrt(p)*pAliasExact+1e-7);
   return {n:A.length,p,scores,actualH,actualD,B,S,B0,scorePairOffsets:totalOffsets,
       sameHLiteralPrivateDifferentScore:offScore,nonzeroSquareInput:Sp,squareResidues:bins.size,
+      conditionalSquareNorm:sumCollisionNorm,independentlyOptimizedNonprincipal:sumOptimizedPhases,
       testedColorPrivateWords:chosen,polyPhaseDirect:qSigned,polyPhaseFourier:Fourier,Z,
       realNativeAlias:pAlias,realNativeExactAlias:pAliasExact,markedTwoSlotLagZero:hExact,
       asymptoticClaim:false};
