@@ -6086,3 +6086,65 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     twoExactSideNonzeroGap:special,allGapExactZero:exactAll
   }));
 }
+
+
+{
+  // Rank-two five-anchor receiver: all moduli read ONE of three unshown real roots.
+  const n=19,A=Array.from({length:n},(_,i)=>i+1),F=A.map(x=>x**3),p=23,Q=[2,3,5,7],ss=[2,3,4,5],
+    sign=[1,1,-1,-1],N=p*Q.reduce((a,b)=>a*b,1),mod=(x,q)=>((x%q)+q)%q;
+  assert.ok(ss.every((s,i)=>(1-s)%Q[i]!==0)&&N>2*n);
+  const pack=new Map(),read=(a,b,c,d)=>F[a]+F[b]-F[c]-F[d],
+    dm=new Map();
+  for(let a=0;a<n;++a)for(let b=0;b<n;++b){
+    const v=F[a]-F[b],L=dm.get(v)||[];L.push([A[a],A[b]]);dm.set(v,L);
+  }
+  for(let a=0;a<n;++a)for(let b=0;b<n;++b)for(let c=0;c<n;++c)for(let d=0;d<n;++d){
+    const t=read(a,b,c,d),z=pack.get(t)||[];
+    z.push([a,b,c,d]);pack.set(t,z);
+  }
+  const good=(x,y)=>{
+    if(new Set([...x,...y]).size!==8)return false;
+    const V=[...x.map((z,j)=>sign[j]*F[z]),...y.map((z,j)=>-sign[j]*F[z])],E=new Int32Array(255);
+    for(let i=1;i<255;++i){const b=i&-i;E[i]=E[i^b]+V[31-Math.clz32(b)];if(!E[i])return false;}
+    return true;
+  };
+  let exactTwoSpecial=0,proper=0,tag=0,checked=0,maxLift=0,maxFinishes=0;
+  for(const [t,E] of pack){
+    if(t%p)continue;
+    for(const x of E)for(const y of E){
+      const h=x.map((a,j)=>sign[j]*(F[a]-F[y[j]])),b=ss.map(s=>(1-s)*h[0]-s*h[3]);
+      assert.equal(h.reduce((a,b)=>a+b,0),0);
+      const z=b.filter(v=>v===0).length;
+      if(!t&&z>=2&&h.some(v=>v!==0)){
+        assert.ok(h[0]===0&&h[3]===0&&h[1]===-h[2]&&h[1]!==0);
+        exactTwoSpecial++;
+      }
+      if(!t||z||!b.every((v,i)=>v%Q[i]===0)||!good(x,y))continue;
+      proper++;
+      if([...x,...y].filter(i=>i===11).length===1)tag++;
+      if(checked>=30)continue;
+      const early=[x[1],x[2],x[3],y[0],y[3]],K=F[early[1]]+F[early[2]]-F[early[0]];
+      const h3=F[early[4]]-F[early[2]],y0=F[early[3]],candidates=[];
+      let residues=0;
+      for(let k=0;k<N;++k){
+        const score=k**3;
+        if((score-K)%p||!ss.every((s,i)=>((1-s)*(score-y0)-s*h3)%Q[i]===0))continue;
+        residues++;
+        if(k<1||k>n)continue;
+        const diff=score-K-y0+F[early[4]];
+        assert.ok(diff!==0);
+        for(const [b,c] of (dm.get(diff)||[]))candidates.push([k,b,c]);
+      }
+      assert.ok(residues<=3**(Q.length+1));
+      assert.ok(candidates.some(v=>v[0]===A[x[0]]&&v[1]===A[y[1]]&&v[2]===A[y[2]]));
+      maxLift=Math.max(maxLift,residues);maxFinishes=Math.max(maxFinishes,candidates.length);checked++;
+    }
+  }
+  // Explicit actual nonzero rank-two exact self: both shores score zero.
+  assert.equal(read(9,11,9,11),0);
+  assert.equal(read(9,8,0,11),0);
+  assert.ok(exactTwoSpecial>0&&proper>0&&tag>0&&checked>0);
+  console.log('native-rank-two-five-head-overheight PASS',JSON.stringify({
+    n,p,Q,ss,N,proper,tag,verifiedReceivers:checked,maxLift,maxFinishes,exactTwoSpecial
+  }));
+}
