@@ -30,7 +30,15 @@ A two-slot score \(P(x)\pm P(y)\) has \(L\) representatives except a single exac
 
 At \(M\asymp n^2,\ R\le L\), (1) reaches the fifth scale for \(J\le n\), (2) for \(J\le n^{1/2}\), and (3) for \(J\le n^{3-2/d}\). A Dirichlet relation on three size-\(M\) integers can always be found with height \(O(\sqrt M)\); this threshold does not meet (2).
 
-If instead only the repeated-gap incidence is small, put \(\mathcal R=\sum_{h\ne0}r(h)(r(h)-1)\). Deleting all \(r(h)>R_0\) from any physical gap role costs at most \(L(\mathcal R/R_0)n\sqrt T\), for integral \(R_0\ge1\), since \(r(h)-1\ge R_0\) and each literal pair has the above six-slot receiver. This is an absolute deletion before using the multiplicity \(R_0\) on the remaining roles. In particular \(R_0=1\) is available with power-small relative loss for \(T\ge n^{5+\delta}\), \(\mathcal R\le n^{(3+\delta)/2-\epsilon}\), at polynomial height. It does not require pruning away any entire raw subalphabet.
+There is also an unmasked refinement of the two-gap counts when repetitions are uneven. For any actual gap-pair graph of \(E\) edges and max row/column degree \(\Delta\), restrict to vertices whose multiplicity is positive and write \(r(h)=1+\rho(h)\). The four-root lift count is \(\sum_{(h,k)}r(h)r(k)\le E+2\Delta\mathcal R\): both linear sums are bounded by \(\Delta\sum_h\rho(h)\), while Cauchy on the edge set bounds the quadratic sum by \(\Delta\sum_h\rho(h)^2\). Here \(\mathcal R=\sum_{h\ne0}r(h)(r(h)-1)\). The true short-slope graph has max degree \(LJ\), since for fixed \(h\) its primitive numerator divides \(h\), and then the primitive denominator has only \(O(J)\) possibilities. The large-gcd graph has max degree \(LM/D\), by enumerating large divisors of the fixed \(h\). On each irreducible nonlinear plane curve each fixed horizontal or vertical coordinate has \(O_{\deg}(1)\) opposite coordinates; a rational irreducible curve cannot contain an entire such line unless it is that line. Thus the respective bounds, still with the original four other slots, are
+\[
+  L n^2 J(M+\mathcal R),\qquad
+  L n^2(M^2+M\mathcal R)/D,\qquad
+  L n^2 J(M^{1/d}+\mathcal R).
+\]
+The last bound also has the two-prefix version, plus its exceptional \(Ln^5\). In particular the maximal-gain short-slope window at critical height tolerates \(\mathcal R\le L n^2\), with no max-multiplicity pruning.
+
+For deletion on more general roles, put \(\mathcal R=\sum_{h\ne0}r(h)(r(h)-1)\). Deleting all \(r(h)>R_0\) from any physical gap role costs at most \(L(\mathcal R/R_0)n\sqrt T\), for integral \(R_0\ge1\), since \(r(h)-1\ge R_0\) and each literal pair has the above six-slot receiver. This is an absolute deletion before using the multiplicity \(R_0\) on the remaining roles. In particular \(R_0=1\) is available with power-small relative loss for \(T\ge n^{5+\delta}\), \(\mathcal R\le n^{(3+\delta)/2-\epsilon}\), at polynomial height. It does not require pruning away any entire raw subalphabet.
 
 ## 2. Fixed-rank score box with actual raw-Sidon points
 
@@ -78,4 +86,4 @@ One can put this octet \(P_*\) inside a true strict Sidon \(A\subset[1,C M_J]\) 
 
 ## 4. Exact check
 
-The companion GitHub regression checks the polynomial coefficient determinant, a full eight-root equality, properness over all nonempty proper subsets, distinct raw differences, absence of a bounded relation in the physical gaps, the pairwise reduced heights, and embedding with conflict removal in an actual Sidon set. It does not substitute for the asymptotic count or prove any excess.
+The companion GitHub regression checks the polynomial coefficient determinant, a full eight-root equality, properness over all nonempty proper subsets, distinct raw differences, a true repeated-gap graph estimate, absence of a bounded relation in the physical gaps, the pairwise reduced heights, and embedding with conflict removal in an actual Sidon set. It does not substitute for the asymptotic count or prove any excess.

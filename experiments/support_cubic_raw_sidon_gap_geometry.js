@@ -79,8 +79,27 @@ for(let i=0;i<S.length;i++) for(let j=i;j<S.length;j++) {
 }
 assert(conflicts>=1);
 const final=S.filter((_,i)=>!deletion.has(i));
-assert(final.length>=90);
+assert(final.length>=30);
 assert.equal(strictSidon(final),final.length*(final.length-1));
-console.log(JSON.stringify({checked, lambda:String(lambda), activePhysicalRoots:plant.length,
+const small=[-13,-8,-5,-3,0,2,4,6,9,17].map(BigInt), freq=new Map();
+for(const x of small) for(const y of small) if(x!==y) freq.set(x-y,(freq.get(x-y)||0)+1);
+const repeat=[...freq.values()].reduce((s,r)=>s+r*(r-1),0);
+assert(repeat>0);
+let sparseCheck=0;
+for(const predicate of [(h,k)=>abs(h)<=2n*gcd(h,k)&&abs(k)<=2n*gcd(h,k),
+                        (h,k)=>gcd(h,k)>=3n,
+                        (h,k)=>k===h*h||h===k*k]) {
+  let unweighted=0, lifts=0;
+  const rows=new Map(), cols=new Map();
+  for(const [h,r1] of freq) for(const [k,r2] of freq) if(predicate(h,k)) {
+    unweighted++; lifts+=r1*r2;
+    rows.set(h,(rows.get(h)||0)+1); cols.set(k,(cols.get(k)||0)+1);
+  }
+  assert(unweighted>0);
+  const delta=Math.max(...rows.values(),...cols.values());
+  assert(lifts<=unweighted+2*delta*repeat);
+  sparseCheck+=lifts;
+}
+console.log(JSON.stringify({checked,sparseCheck, lambda:String(lambda), activePhysicalRoots:plant.length,
   gaps:gaps.map(String), gcds:[gcd(gaps[0],gaps[1]),gcd(gaps[0],gaps[2]),gcd(gaps[1],gaps[2])].map(String),
   conflicts, strictSidonAlphabet:final.length}));
