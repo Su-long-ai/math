@@ -1,0 +1,16 @@
+name: Support native Markoff three-matchings regression
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - experiments/support-native-markoff-three-matchings.js
+      - .github/workflows/support-native-markoff-three-matchings.yml
+permissions:
+  contents: read
+jobs:
+  native-markoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-native-markoff-three-matchings.js
