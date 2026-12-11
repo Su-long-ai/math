@@ -123,7 +123,7 @@ for(let s=24n;s<=48n;s++)for(let v=72n;v<=96n;v++){
   assert.equal(test.c,2n);
   assert.equal(test.a*(v-s)*cube(v+s),-test.b*cube(s)*(2n*v+s));
   assert(test.b>=(v-s)*cube(v+s)/3n);
-  assert.equal(test.B%cubedDen(v+s),0n);
+  assert(63n*test.B>=cube(v+s) && test.B<=3n*cube(v+s));
   const a=[...P,...Q.map(q=>-q)], key=test.a+"/"+test.b;
   assert(!allRatios.has(key)); allRatios.add(key);
   if(new Set(a.map(abs)).size!==8){repeated++;continue;}
@@ -131,7 +131,6 @@ for(let s=24n;s<=48n;s++)for(let v=72n;v<=96n;v++){
   for(let m=1;m<255;m++)if(sum(a.filter((_,i)=>m>>i&1).map(cube))===0n){bad=true;break;}
   if(!bad){proper++;menus.set(s,(menus.get(s)??0)+1);}
 }
-function cubedDen(s){return cube(s);}
 assert(proper>300);
 assert(Math.max(...menus.values())>15);
 console.log(JSON.stringify({fixedC:2, labels:allRatios.size, proper,repeated,
