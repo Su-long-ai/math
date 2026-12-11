@@ -38,7 +38,7 @@ function profile(A,f,moduli){
   for(const[k,w]of N)assert.equal(w,(C.get(k)||0)**2);
   assert.equal(N.size,C.size);
   for(const q of moduli){
-    let W=0; const residues=Array(q).fill(0); let hit=0;const r=Math.max(1,Math.floor(q/8));
+    let W=0; const residues=Array(q).fill(0); let hit=0,outsideW=0;const r=Math.max(1,Math.floor(q/8));
     for(const[c,row]of rows){
       const m=Array(q).fill(0),u=C.get(c);
       for(const [b,w]of row)m[mod(b,q)]+=w;
@@ -50,11 +50,20 @@ function profile(A,f,moduli){
       const c0=mod(c*c+7*c+1,q);
       let inMenu=0;
       for(let j=0;j<q;j++)if(mod(a*j-c0,q)<r)inMenu+=m[j];
+      const good=m.map((v,j)=>mod(a*j-c0,q)<r?0:v);
+      const wOut=good.reduce((x,y)=>x+y*y,0);
+      outsideW+=wOut;
       assert.ok(inMenu*inMenu<=r*w);
+      assert.ok((u-inMenu)**2<=q*wOut);
+      for(let j=0;j<q;j++){
+        const s=m.reduce((v,x,b)=>v+x*m[(b+j)%q],0);
+        assert.ok(s<=w);
+      }
       hit+=u*inMenu;
       weightedArcChecks++;
     }
     assert.ok(hit*hit<=r*T*W);
+    assert.ok((T-hit)**2<=q*T*outsideW);
     assert.equal(residues[0],W);
     assert.equal(residues.reduce((a,b)=>a+b,0),T);
     assert.ok(residues.every(x=>x<=W));
@@ -107,5 +116,20 @@ const forced=phase(c.N,67,335);
 close(forced[0],c.T,c.T);close(forced[1],0,c.T);
 const fullCompositeZero=[...c.N].reduce((w,[k,v])=>w+(k%335===0?v:0),0);
 assert.ok(fullCompositeZero<c.T/4 && gcd(67,335)>1);
-console.log(JSON.stringify({ledgerChecks,weightedArcChecks,scalarChecks,gapChecks,T:[a.T,b.T,c.T],nonprimitive: {q:335,a:67,H:forced[0],W:fullCompositeZero}}));
+// Primitive CRT phase need not split into two individually coherent roots.
+// The actual x^3 positions are selected by the inverse cubic permutation.
+const P=17,Q=23,D=P*Q,H=39;
+const roots=new Map(Array.from({length:D},(_,x)=>[mod(x**3,D),x]));
+assert.equal(roots.size,D);
+const pure=Array.from({length:H},(_,j)=>roots.get(j+1));
+assert.equal(new Set(pure).size,H);
+assert.ok(pure.includes(1));
+const inv=(a,q)=>{for(let j=1;j<q;j++)if(a*j%q===1)return j;throw Error('no inverse');};
+const CRT=new Map(pure.map(x=>[x**3,1]));
+const joined=Math.hypot(...phase(CRT,1,D))/H;
+const left=Math.hypot(...phase(CRT,inv(Q,P),P))/H;
+const right=Math.hypot(...phase(CRT,inv(P,Q),Q))/H;
+assert.ok(joined>0.98 && left<0.1 && right<0.1);
+for(const x of pure)assert.equal(mod((Q*inv(Q,P)+P*inv(P,Q)-1)*(x**3),D),0);
+console.log(JSON.stringify({crtCancellation:{joined,left,right},ledgerChecks,weightedArcChecks,scalarChecks,gapChecks,T:[a.T,b.T,c.T],nonprimitive: {q:335,a:67,H:forced[0],W:fullCompositeZero}}));
 console.log('PASS full true additive lag correlation, marginal phases, adaptive menus and composite order guard');
