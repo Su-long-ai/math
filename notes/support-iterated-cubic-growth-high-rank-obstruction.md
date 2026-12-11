@@ -122,3 +122,52 @@ For a fixed cubic \(f(x)=a x^3+b x^2+c x+d\), \(a\ne0\), send each **same physic
 27a^2 f(x)=y^3+(9ac-3b^2)y+(2b^3-9abc+27a^2d).
 \]
 Thus the original octets with \(H_f=0\) and a prescribed \(H_1=h\) lie in exactly one inhomogeneous planar coefficient with \(H_y=3ah,\ H_{y^3}=-(9ac-3b^2)\,3ah\). Summing over the menu prices the selected true octets by \(M^\epsilon n^5\). The cited planar result does **not** price the full scalar eighth moment if the raw menu is absent.
+
+## 4. True third differences pool many separated physical pitches
+
+This section uses the [original shifted-strip and defect-smoothing theorem](https://github.com/Su-long-ai/math/blob/539d8cdb9629bd8f4c396f37a7c9f252cad5711d/checkpoints/original-heavy-score-layers-in-arbitrary-progressions.md). Write \(L=M^{o(1)}\). Let \(A\) be a **disjoint** union of \(K\) actual subalphabets \(C_i\subset r_i+d_i[H]\) with \(n\asymp KH\), and let \(F\) and \(F_i\) be their original cubic sums. There is no common offset or common pitch assumption. Unweighted coefficients suffice; the phase identities also admit weights of modulus at most \(1\). Any negative raw pitch can be made positive by reversing its indexing.
+
+Use the cyclic group of order \(S=4H+1\) on each row's integer coordinate, extending that row by zero. Put \(g_{i,\theta}(x)=1_{C_i}(r_i+d_ix)e(f(r_i+d_ix)\theta)\) and \(Q_i(\theta)=\|g_{i,\theta}\|_{U^3}^8\). We use the normalized cube average. Repeated Cauchy–Schwarz gives \(0\le Q_i\) and \(Q_i\ge |F_i/S|^8\). If all eight vertices in a cyclic cube are in the actual row, each shift has a unique signed representative of absolute value \(<H\); all eight vertices agree with the literal integer cube, because their step differences lie in \((-H,H)\), and \(S>2H\). For \(f(x)=a x^3+b x^2+c x+e\), its literal signed cubic phase is exactly
+\[
+ \Delta_{u}\Delta_{v}\Delta_{w}\,f(r_i+d_i x)=6a d_i^3 u v w.
+\]
+Consequently \(Q_i\) is a finite Fourier polynomial with nonnegative coefficients and total coefficient mass at most \(1\). In the unweighted case let \(z_i\) be its zero-frequency weight, \(z_i\ll H^{-1}\); the other frequencies are \(6a d_i^3 t\) with \(|t|\ll H^3\), each weight \(\ll L/H^3\) by the divisor bound for \(uvw=t\ne0\) and at most \(H\) compatible true bases per fixed shift triple. Both assertions are independent of the coefficient height after raw translation, and allow arbitrary holes in each row.
+
+Putting bars for the row average, by the triangle inequality and Jensen
+\[
+                  |F/n|^{16}\ll \overline Q^{\,2}
+                  \le 2(\overline Q-\bar z)^2+2\bar z^{\,2}.
+\]
+This removes all single-zero terms **before** the main average. The following convolution counts are on real integer frequencies, not congruences:
+- For distinct prime pitches \(p,p'\asymp P\), normalize by the common factor \(6a\). The applicable block is an integer progression of length \(\asymp H^3 P^3\). For any fixed label, the number of solutions of \(p^3u+p'^3v=t\), \(|u|,|v|\ll H^3\), is \(O(1+H^3/P^3)\), because two solutions differ by a multiple of \((p'^3,-p^3)\). The convolved maximum frequency weight is therefore \(\ll L(H^{-6}+(H^3P^3)^{-1})\).
+- For equal prime pitches, the progression has step \(6a p^3\) and length \(O(H^3)\), and the convolved maximum frequency weight is \(\ll L/H^3\). This includes accidental zero in the sum of two nonzero frequencies.
+- These weights also show a conditional same-band result. For a positive measure \(\nu=|F|^8\,1_E\,d\theta\) on \(|F|\ge V\), if a fraction \(e\ll (V/n)^{16}\) of ordered row pairs is excluded, and \(H^{-1}\ll(V/n)^{16}\), a single remaining pair has true average \(\gg(V/n)^{16}\|\nu\|\) after the zero-shift terms are removed. For arbitrary pitches \(d_i,d_j\), let \(g=(d_i,d_j)\), \(P_{ij}=\max(d_i,d_j)/g\) and \(W_{ij}\asymp H^3P_{ij}^3\). The same formula for maximum frequency weight holds with \(P_{ij}\) in place of \(P\); if \(n^2\ll W_{ij}\ll H^6\) for every retained pair, Fejér Cauchy–Schwarz gives \(\|\nu\|\ll L(n/V)^{32}n^5\). This is a common true-frequency supplier, independent of prior rank assumptions on the score spectrum or coherent phases between rows.
+
+### A genuinely dispersed whole-moment range
+
+Now take \(P\asymp\sqrt n\), distinct primes in that dyad with balanced multiplicities so that the fraction of equal-pitch ordered row pairs is \(\ll L/P\), and \(n^{1/6+\eta}\ll H\ll\sqrt n\) for fixed \(\eta>0\). Pair characteristics include arbitrary centers \(r_i\) of polynomial height. These conditions are compatible with \(K\asymp n/H\) separated rows, each contained in a physical interval of length \(O(PH)\): the total span needed to separate the row intervals can be as small as \(O(nP)=O(n^{3/2})\), and their offsets may instead spread across the critical \(O(n^2)\) range. There can be a vanishing fraction of roots in every one supplied pitch class.
+
+For each product of two nonzero ledgers, directly expand the complete (not angle-restricted) integral against \(|F|^8\). Its coefficients are the genuine nonnegative octet counts \(T_t\). The real progression sum of these counts at length \(W_0\) is \(\ll L(n^5 W_0+n^7)\). Multiply it by the convolved weight bound above and average over actual ordered row pairs. It follows that
+\[
+ \frac{T_{24}}{n^{16}}
+ \ll L\left[n^5+\frac{n^5P^3}{H^3}
+                 +\frac{n^7}{H^6}+\frac{n^7}{PH^3}
+                 +H^{-2}T_8\right].
+\]
+For \(P\asymp n^{1/2}\), \(H\le n^{1/2}\), \(H\gg n^{1/6}\), the dominant constant term is \(n^{13/2}/H^3\). The genuine binary divisor bound gives \(T_4\ll L n^2\), and Hölder gives \(T_{24}\ge T_8^5/T_4^4\). Therefore
+\[
+ \boxed{\quad T_8\ll L\left(n^{61/10}H^{-3/5}+n^6 H^{-1/2}\right).\quad}
+\]
+In particular at \(H\asymp\sqrt n\) this gives \(T_8\ll L n^{29/5}\). Throughout \(H\ge n^{1/6+\eta}\) it strictly beats \(n^6\), with no amplitude condition. The argument does not require an \(n^2\)-long AP of mutually large individual Fourier coefficients. It uses actual convolved frequency weights on one progression for each row pair separately; long dilute progressions pay the explicit sparsity factor. This is neither the \(n^5\) endpoint nor an unconditional covering of arbitrary \(A\) by the stated pitch family.
+
+### A literal constant-fold progression from one high-density raw rank-two box
+
+This is a geometric frequency-supply observation, not a claim that a single dense raw box's eighth-moment bound is new. Let \(C\) occupy \(99\%\) of an actual proper box \(r+d[U]+e[V]\) inside the original \(A\), \(m=UV\), \(\max(1,|r|,dU,eV)\ll n^2\). Let \(g=(d,e)\), \(d'=d/g,\ e'=e/g\). For \(h=\lfloor U/100\rfloor\), \(t=\lfloor V/100\rfloor\), choose shift triples with coordinate sums at most \((2h,t)\), or \((h,2t)\) on interchanging axes. The \(O(m)\) eligible starting cells lose at most eight times the number of holes; \(\gg m\) remain actual physical bases for **each** prescribed shift pattern. If \(j=j_0+h j_1+h^2 j_2,\ j_0,j_1<h,\ j_2<t\), its three products \((j_0d)\,d\,e,\ (hd)(j_1d)e,\ (hd)(hd)(j_2e)\) give true signed eighth-order cubic frequencies summing to \(6a d^2e\,j\). Interchanging axes supplies \(6a de^2[0,ht^2-1]\). Axes of bounded length are handled by a dense slice in the long direction and three same-axis products.
+
+Set \(A_0=h^2t-1,\ B_0=ht^2-1\). With at most \(O(R)\) such products, the normalized true frequency stock contains \(d'[0,RA_0]+e'[0,RB_0]\), scaled by \(6a de g\), where
+\[
+ R\asymp 1+\max\left(\frac{e'}{A_0},\frac{d'}{B_0},\frac{n^2}{\max(d'A_0,e'B_0)}\right)
+\]
+with a large enough absolute factor. In fact choose \(x\in[0,e'-1]\) solving \(d'x\equiv z\bmod e'\) to fill the integer interval \([d'(e'-1),e'RB_0]\); interchange axes if \(d'RA_0\) is larger. This yields at least \(n^2\) consecutive labels. Properness implies \(e'\ge U\) or \(d'\ge V\), so \(\max(d'A_0,e'B_0)\gg m^2\), and the physical height assumption gives \(R=O((n/m)^2)\). On a common genuine near-unit band \(|F|\ge(1-\epsilon)n\), averaging each cube's eight phase errors over its independently selectable physical bases shows that every *assembled* frequency has normalized \(L^2\) error \(O(R\sqrt{\epsilon n/m})\) from a constant. For \(\epsilon\ll (m/n)^5\), Fejér pays the full angular band. For \(d=1,e=U^3,U=V\) these genuine raw inputs have no complete arithmetic progression longer than \(U\): any raw three-term equation lifts digit by digit because the first coordinate's second difference cannot reach \(e\). This confirms that the score construction does not require a large original raw AP.
+
+The direct [Szemerédi–Vu, Theorem 3.8](https://arxiv.org/pdf/math/0507539) route on the true interval \([O(n^6)]\) supplies an \(n^2\)-term AP from ordinary \(\ell(2B')\) at \(\ell=n^{4/3+o(1)}\), with \(|2B'|\ge n^{2-o(1)}\), \(d=3\), and repeats allowed. The growing-fold result in §1 replaces that total cost by \(n^{4/3+\eta-g(\eta)/3+o(1)}\) for \(k_0=n^\eta,\ g(\eta)\gg\sqrt{\eta/\log(2+1/\eta)}\), which is a fixed saving for a sufficiently small fixed \(\eta\). This is **not** a new near-unit payment range: elementary sumset padding with \(|2B'|\) and Bessel alone already pays at total fold \(n^{1+o(1)}\), and sharper inverse results can pay earlier. In contrast, the rank-two and many independent-pitch constructions above supply actual low-fold or convolved spectral carriers.
