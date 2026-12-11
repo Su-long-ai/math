@@ -97,3 +97,22 @@ for(const p of [7,13,19,31]){
 }
 A(discr>1000); A.equal(discr,pole); A.equal(discr,obstruct);
 console.log({discriminants:discr,poleLinearRemainders:pole,coefficientObstructions:obstruct});
+
+// True exceptional shadow-return despite different integer shadows, good split p,
+// full signed raw/score privacy, and a simple finite physical secant.
+{
+  const b0=-9339601, c0=-270845244, p=79;
+  const X=[1,12,11,5], Y=[3090,10,47,41];
+  A.equal(level(X,b0),c0); A.equal(level(Y,b0),c0); A.notEqual(shadow(X),shadow(Y));
+  const U=X.concat(Y).flatMap(x=>[x,-x]);
+  A.equal(new Set(U.map(x=>mod(x,p))).size,16);
+  A.equal(new Set(U.map(x=>mod(f(x,b0),p))).size,16);
+  const xx=pair(X,b0,p), yy=pair(Y,b0,p);
+  A.deepEqual(xx,[70,41]); A.deepEqual(yy,[70,58]);
+  A(mod(c0*xx[0]*(c0-xx[0])*shadow(X.slice(2))*shadow(Y.slice(2)),p));
+  const Z=secant(X,Y,b0,c0,p); A(Z);
+  const zz=pair(Z,b0,p);
+  A.equal(zz[0],xx[0]); A.notEqual(zz[1],xx[1]); A.notEqual(zz[1],yy[1]);
+  A.deepEqual(Z,X.map((x,i)=>mod(x+51*(Y[i]-x),p)));
+  console.log("genuine exceptional old shadow return",JSON.stringify({b0,c0,p,X,Y,xx,yy,Z,zz}));
+}
