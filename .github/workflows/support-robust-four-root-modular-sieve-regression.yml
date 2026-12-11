@@ -1,0 +1,15 @@
+name: Robust modular progression inverse on true cubic roots
+on:
+  push:
+    branches:
+      - support/robust-four-root-modular-sieve-regression
+    paths:
+      - 'experiments/support_robust_four_root_modular_sieve.py'
+      - 'notes/support-robust-four-root-modular-sieve-regression.md'
+      - '.github/workflows/support-robust-four-root-modular-sieve-regression.yml'
+jobs:
+  exact-original-lag-sieve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_robust_four_root_modular_sieve.py
