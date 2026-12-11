@@ -236,7 +236,34 @@ def kernel_axis_small_primary():
                     + sum(sin(z) for z in phases)**2)/s**2
         return out
 
-    kernel_grid = [dprod(ell)**(2*m) for ell in range(modulus)]
+    powers = [dprod(ell) for ell in range(modulus)]
+    kernel_grid = [x**(2*m) for x in powers]
+    finite_B = sum(kernel_grid)/modulus
+    finite_half = sum(x**m for x in powers)/modulus
+    assert 1 < finite_half / finite_B < 2
+    # Finite BOHR doubling: active axes only. A length-one dummy stride
+    # floor(J/2) has no phase effect; keeping it as a constraint would
+    # incorrectly delete the near-identity unit numerator ell=1.
+    radii = [max(s * min((v*l) % modulus, (-v*l) % modulus)
+                 for v,s in zip(g,h)) for l in range(modulus)]
+    assert ((modulus//2) % modulus)/modulus > 0.49
+    for radius in (0.001, 0.013, 0.041, 0.25, 0.7):
+        count = sum(z <= radius*modulus for z in radii)
+        for dil in (2, 3, 5, 12):
+            expanded = sum(z <= dil*radius*modulus for z in radii)
+            assert 1 <= count <= expanded <= (2*dil+1)**2*count
+    aliases = defaultdict(float)
+    for t,a in kernel.items():
+        aliases[t % p] += a
+    assert aliases[0] > 20*central and min(
+        aliases[z % p]/aliases[0] for z in actual_shifts) > 0.95
+    for z in (0, min(actual_shifts), max(actual_shifts), 7, 26):
+        fourier_grid = sum(a*cos(tau*((z*l) % modulus)/modulus)
+                           for l,a in enumerate(kernel_grid))/modulus
+        folded = sum(a for t,a in kernel.items() if (t-z) % modulus == 0)
+        assert_close(fourier_grid, folded)
+        assert fourier_grid/finite_B > 0.90
+
     for v in (p,q):
         claimed = v*sum(a for t,a in kernel.items() if t % v == 0)
         counted = sum(kernel_grid[j*(modulus//v)] for j in range(v))
@@ -270,7 +297,11 @@ def kernel_axis_small_primary():
     weighted_bound = sum(kernel_grid[j] for j in bad)
     good_sum = sum(joint)-bad_sum
     assert 0 < bad_sum <= weighted_bound < good_sum
-    ell = max((j for j in range(modulus) if j not in bad),key=joint.__getitem__)
+    winners = [j for j in range(modulus) if j not in bad and powers[j] >= 1-4/m
+               and (hh[j]/hh[0])*(fsq(ascores,j,modulus)**4/nn) >= 0.55]
+    assert len(winners) >= modulus*finite_B/4
+    assert all(radii[j]/modulus <= 2/sqrt(m) for j in winners)
+    ell = max(winners,key=joint.__getitem__)
     delta = min(ell,modulus-ell)/modulus
     assert 2/600-delta > 0  # asserts positive true interval overlap independent of sample
     assert min(hh[ell]/hh[0], fsq(ascores,ell,modulus)**0.5/len(ascores)) > 0.85
@@ -282,6 +313,9 @@ def kernel_axis_small_primary():
     print(f"d={ell}/{modulus}; angular unit mass={good_sum:.7f}, "
           f"nonunit actual={bad_sum:.7f}, kernel upper={weighted_bound:.7f}; "
           f"true shared overlap={2/600-delta:.8f}")
+    print(f"log-free grid: Bhalf/B={finite_half/finite_B:.7f}; "
+          f"p-axis folded/continuous atom={aliases[0]/central:.7f}; "
+          f"distinct primitive fixed-H/amplitude whole-box winners={len(winners)}")
 
 
 def main():
