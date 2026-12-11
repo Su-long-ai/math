@@ -299,9 +299,84 @@ def rms_covariance_and_layer():
     print(f"true Fourier layer h={h2}, j={j}, finite Haar rho={rho:.8f}, "
           f"mu={mu:.8f}, successful k={k}, |kS|={len(kS)}, Parseval valid")
 
+def offcenter_and_complex_controls():
+    B=(-1,0,1,2)
+    f=lambda x:x**3-x
+    r=true_four_ledger(B,f)
+    q=12
+    center=Fraction(5,3)
+    rel=Counter()
+    for t,w in r.items():
+        x=(t-center)%q
+        if 2*x>q:
+            x-=q
+        rel[x]+=w
+    EX,variance=exact_variance(rel)
+    assert EX==Fraction(55,48)  # Not symmetric or zero.
+    h=16
+    rel_h=repeated_addition(rel,h)
+    assert exact_variance(rel_h)==(h*EX,h*variance)
+    image=Counter()
+    for x,w in rel_h.items():
+        y=x+h*center
+        assert y.denominator==1
+        image[int(y)%q]+=w
+    assert image==folded(repeated_addition(r,h),q)
+    radius=ceil(sqrt(float(4*h*variance)))
+    assert Fraction(sum(w for x,w in rel_h.items() if abs(x-h*EX)<=radius),sum(rel_h.values()))>=Fraction(3,4)
+
+    # Unequal positive weights only on two actual true lag labels. Their
+    # characteristic function is genuinely complex; this is not pretending
+    # an arbitrary phase profile arose from roots.
+    lamb={6:1,12:100}
+    assert set(lamb)<=set(r)
+    total=sum(lamb.values())
+    h2=4096
+    N=1<<17
+    assert N>2*h2*max(map(abs,lamb))
+    phases=[2*pi*i/N for i in range(N)]
+    def e(x):
+        return complex(cos(x),sin(x))
+    phi=[sum(w*e(t*x) for t,w in lamb.items())/total for x in phases]
+    rho=fsum(abs(c)**(2*h2) for c in phi)/N
+    layers=[]
+    for j in range(1,9):
+        ix=[i for i,c in enumerate(phi) if 1-abs(c)<=j/h2]
+        layers.append((len(ix)*pow(2.718281828459045,-j),j,ix))
+    _,j,ix=max(layers)
+    mu=len(ix)/N
+    assert mu>0.1*rho*pow(2.718281828459045,j)
+    zeta={i:phi[i]/abs(phi[i]) for i in ix}
+    def energy(t):
+        return fsum(abs(e(t*phases[i])-zeta[i])**2 for i in ix)/len(ix)
+    assert abs(sum(w*energy(t) for t,w in lamb.items())/total
+               -2*fsum(1-abs(phi[i]) for i in ix)/len(ix))<1e-12
+    S={t for t,w in lamb.items() if energy(t)<=8*j/h2}
+    assert sum(lamb[t] for t in S)>=Fraction(3,4)*total and 12 in S
+    k=floor(sqrt(h2/(32*j)))
+    assert k>=2
+    kS={0}
+    for _ in range(k):
+        kS={a+b for a in kS for b in S}
+    correlations=[]
+    for t in kS:
+        weighted=[e(t*phases[i])*zeta[i].conjugate()**k for i in ix]
+        cov=complex(fsum(c.real for c in weighted),fsum(c.imag for c in weighted))/len(ix)
+        correlations.append(abs(cov))
+        assert abs(cov)>.7
+    z=12*k
+    raw=[e(z*phases[i]) for i in ix]
+    uncorrected=abs(complex(fsum(w.real for w in raw),fsum(w.imag for w in raw))/len(ix))
+    assert uncorrected<.55  # The phase target cannot simply be fixed at 1.
+    assert len(kS)*mu<4
+    print(f"arbitrary recenter q={q}, mean {EX}, exact h-variance {h*variance}; "
+          f"real weighted complex layer j={j}, k={k}, corrected {min(correlations):.6f} "
+          f"versus uncorrected {uncorrected:.6f}")
+
 
 if __name__=="__main__":
     sieve_fixture()
     phase_controls()
     rms_covariance_and_layer()
+    offcenter_and_complex_controls()
     print("PASS: true weighted errors, exact summed-set collisions, prime powers, actual anchor and angular denominator control")
