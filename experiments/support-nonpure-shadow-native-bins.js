@@ -126,3 +126,80 @@ console.log({discriminants:discr,poleLinearRemainders:pole,coefficientObstructio
   A.deepEqual(Z,X.map((x,i)=>mod(x+51*(Y[i]-x),p)));
   console.log("genuine exceptional old shadow return",JSON.stringify({b0,c0,p,X,Y,xx,yy,Z,zz}));
 }
+
+
+// Native t-matched physical parameter identity, and actual Fourier H of the
+// same eight-letter raw alphabet on all residues of shifted old grids.
+{
+ const p=109, x=P, y=Q, dd=x.map((z,i)=>y[i]-z), l0=inv(2,p);
+ A.equal(mod(binary(x,b)-binary(y,b),p),0);
+ for(const M of [x,y]){
+   A(mod(shadow(M)*shadow(M.slice(2)),p));
+   A(mod(cube(M[0]*M[3])-cube(M[1]*M[2]),p));
+   A(mod(cube(M[0]*M[2])-cube(M[1]*M[3]),p));
+ }
+ let zeros=[];
+ for(let l=2;l<p;l++){
+   const Z=x.map((u,i)=>mod(u+l*dd[i],p));
+   const Psi=mod(sum(x.map((u,i)=>
+        l*u*y[i]*y[i]+((1-l)*u*u+b*(1+l)*inv(3,p))*y[i]))
+                + b*(2-l)*inv(3,p)*sum(x)-c,p);
+   A.equal(mod(level(Z,b)-c,p),mod(3*l*(1-l)*Psi,p));
+   if(!Psi)zeros.push(l);
+ }
+ A.deepEqual(zeros,[l0]); A.deepEqual(secant(x,y,b,c,p),x.map((u,i)=>mod(u+l0*dd[i],p)));
+ const fA=[...new Set(x.concat(y).map(Math.abs))].map(root=>f(root,b));
+ const r4=new Map();
+ for(const u of fA)for(const v of fA)for(const w of fA)for(const z of fA){
+   const k=u+v-w-z; r4.set(k,(r4.get(k)??0)+1);
+ }
+ const coeffs=[...r4].map(([k,v])=>[k,v*v]);
+ const T=sum(coeffs.map(([,v])=>v));
+ const H=(A0,B0,cut=false)=>sum(coeffs.filter(([k])=>!cut||mod(k,p)===0)
+     .map(([k,v])=>v*Math.cos(2*Math.PI*mod(k*A0,B0)/B0)));
+ A.equal(H(0,1),T);
+ let maxerr=0;
+ for(const [dn,dd0] of [[0,1],[1,3],[-l0,p],[5,17]]){
+   const values=Array.from({length:p},(_,j)=>H(dn*p+j*dd0,p*dd0));
+   const mass=p*H(dn,dd0,true), err=Math.abs(sum(values)-mass);maxerr=Math.max(maxerr,err);
+   A(err<1e-8*p*T);
+   A(values.every(v=>v>=-1e-8*T));
+   const J=values.filter(v=>v>=0.8*T).length;
+   A(J*0.8*T<=mass+1e-8*p*T);
+   if(dn===-l0&&dd0===p) A.equal(values[l0],T);
+ }
+ console.log("native parameter and actual shifted H grids", JSON.stringify({p,l0,T,grids:4,points:4*p,maxerr}));
+}
+// A finite geometric sanity check of the three-infinity-set classification,
+// not a computational proof of a sparse incidence exponent.
+{
+ let finitePairs=0,possibleTags=0,rejectedMonomial=0;
+ for(const p of [7,13,19]) for(const bb of [0,2]){
+   const mu=Array.from({length:p-1},(_,i)=>i+1).filter(x=>mod(cube(x),p)===1);
+   const by=(t)=>{
+      const a=[];
+      for(let x=0;x<p;x++)for(let y=0;y<p;y++)
+        if(mod(f(x,bb)+f(y,bb)-t,p)===0&&mod(cube(x)+cube(y),p)!==0)a.push([x,y]);
+      return a;
+   };
+   const phys=by(1).flatMap(x=>by(2).map(y=>x.concat(y)));
+   const ws=P=>mu.map(z=>mod(P[0]+z*P[1],p));
+   const zs=P=>mu.map(z=>mod(P[2]+z*P[3],p));
+   const invs=a=>a.map(z=>inv(z,p));
+   for(const X of phys){
+     const bad=mod(cube(X[0]*X[3])-cube(X[1]*X[2]),p)===0||
+               mod(cube(X[0]*X[2])-cube(X[1]*X[3]),p)===0;
+     const wi=invs(ws(X)),zi=invs(zs(X));
+     for(const Y of phys){
+       ++finitePairs;
+       const R=ws(Y).map((z,i)=>mod(z*wi[i],p)),S=zs(Y).map((z,i)=>mod(z*zi[i],p));
+       if(!S.some(z=>{const length=inv(z,p)*R[0];const V=new Set(S.map(d=>mod(d*length,p)));return V.size===new Set(R).size&&R.every(r=>V.has(r));}))continue;
+       ++possibleTags;
+       const proportional=mod(X[0]*Y[1]-X[1]*Y[0],p)===0&&mod(X[2]*Y[3]-X[3]*Y[2],p)===0;
+       if(!proportional){A(bad);++rejectedMonomial;}
+     }
+   }
+ }
+ A(finitePairs>10000);A(possibleTags>0);A(rejectedMonomial>0);
+ console.log("three-infinity set check",JSON.stringify({finitePairs,possibleTags,rejectedMonomial}));
+}
