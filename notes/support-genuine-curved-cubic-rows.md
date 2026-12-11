@@ -57,3 +57,24 @@ At \(m=3\), necessarily \(u=c\ne0\) is a constant and \(z\) has degree 2. The cu
    3c v^2=-4(z^3+\kappa z+c^3/4+\kappa c-s)
 \]
 must be singular, since a nonconstant rational map from \(\mathbb P^1\) to a smooth elliptic curve is impossible. Consequently there is a rational \(\eta\) with \(3\eta^2+\kappa=0\) and \(s=c^3/4+\kappa c+\eta^3+\kappa\eta\); for fixed \(s\) there are only boundedly many such \(c\). On the singular curve \(v=(z-\eta)w\), \(z=-(3c/4)w^2-2\eta\), with \(w\) affine in the parameter on every primitive cubic family. This includes the well-known score-2 family, rather than assuming all integer points in the layer lie on such curves. See [Rowland–Monroe, known three-cube polynomial families](https://ericrowland.github.io/papers/Known_families_of_integer_solutions_of_x%5E3%2By%5E3%2Bz%5E3%3Dn.pdf) for the related classical examples. No curve coverage theorem for a general heavy triple is asserted.
+
+The degree-three singular charts just identified contain \(O(L M^{1/3})\) actual integral triples at height \(M\), uniformly also in the moving \(c,s\). Write \(\eta=e/F\) with fixed bounded denominator and \(w=a/b\) reduced. Integrality gives \(b^2\mid 3Fc\) and
+\[
+        (3Fc/b^2)a^2\equiv -12e\pmod b.
+\]
+Indeed \(z+2\eta=-(3c/4)a^2/b^2\) gives the first, and \(v=(z-\eta)a/b\) implies \(b\mid Fz-e\), giving the second. When \(e=0\), one gets \(b^3\mid3Fc\) and \(|a|\ll M^{1/3}\) directly from the formula for \(v\). When \(e\ne0\), the gcd of \(3Fc/b^2\) and \(b\) divides the fixed \(12e\), so the congruence has at most \(L\) allowed unit classes modulo \(b/O_f(1)\). Outside bounded \(z\), \(|v|\gg |c||a/b|^3\), so \(|a|\ll M^{1/3} b/|c|^{1/3}\); the bounded \(z\)'s cost a constant on each chart. Per denominator this bounds the number by \(L(1+M^{1/3}/|c|^{1/3})\), and there are at most \(L\) divisors \(b\) and a bounded number of \(c\)'s.
+
+More generally a rational raw polynomial of degree \(d\) evaluating at \(\delta H\) distinct integers in \([1,H]\) to integral values of height at most \(M\) satisfies
+\(M\gg_D H^d\delta^{d+\binom{d+1}{2}}\), when \(\delta H\) is larger than a fixed constant. Choose \(d+1\) occupied indices in one interval of width \(O_D(1/\delta)\) to bound the denominator of its nonzero leading coefficient via the Vandermonde determinant; choose \(d+1\) occupied labels separated by \(\gg_D\delta H\) to bound that coefficient above by divided differences. Thus a near-full degree-three raw row cannot have length \(n^{1-o(1)}\) at \(M\asymp n^2\), even if the rational coefficients move with the original layer.
+
+## 5. Conditional classification of fixed-raw-sum parabolic four-layer curves
+
+This is a bounded-degree classification for a \((h,s)\)-slice, not a supply of that raw sum from a heavy score. Normalize to the depressed cubic, so a prescribed signed raw sum \(h\) absorbs its linear term into \(s\). The case \(h=0\) reduces to
+\(\sum x_i^3=-3(x_1+x_2)(x_1+x_3)(x_2+x_3)\); a constant nonzero score forces every factor constant, and zero score forces a cancellation pair. Let \(h=2r\ne0\) and consider a genuine raw quadratic curve with all four coordinates in \(\mathbb Q[t]\), outside affine lines and cancellation families. Their leading quadratic coefficients sum to zero and their cubes sum to zero; the same identity forces a pairing into opposite coefficients. Let \(u=x_1+x_2,\ w=x_3+x_4,\ v=x_1-x_2,\ z=x_3-x_4\). If \(u,w\) are constant and nonzero, then \(u v^2+w z^2\) is constant; factoring over \(\mathbb C\) forces an affine-line image or constant inputs. If either vanishes there is a cancellation. Otherwise reparametrize affinely so \(u=r+t,w=r-t\); cancelling the leading fifth power and swapping the last two slots if necessary puts \(v=A t^2+B t+C,\ z=A t^2+D t+E\) with one common \(A\ne0\).
+
+Let \(m=(B+D)/2,\ c=(C+E)/2\). Comparing the fourth, third, second and first powers in \(u^3+w^3+3uv^2+3wz^2=4s\) gives exactly
+\[
+ B-D=-rA,\qquad C-E=-rm,\qquad 1+r^2A^2/4+Ac=0,
+ \qquad m(2c+r^2A)=0.
+\]
+Hence \(m=0\) yields \(s=(r^3+3rc^2)/2\), with \(c^2\) fixed and a quadratic for \(A\); if \(m\ne0\), then \(rA=\pm2,\ c=-r^2A/2\) and \(s=2r^3+3r^3m^2/8\). Both cases give only a bounded number of raw conics for a fixed \((h,s)\), up to permutation and affine parameter change. The genuine positive fixture lies in the first case. When \(h\) is not supplied, this leaves a varying family of slices and no arbitrary-heavy-layer deduction.
