@@ -267,7 +267,28 @@ function proposalMixAudit(){
     assert(Math.abs(exact-arithmetic)<1e-8);
     conditional.push({alpha,exactArithmeticCRT:arithmetic,scoreDefectParseval:exact,nonzeroAnalyticModes:vals.length});
   }
-  return {board:board.map(({atoms,...P})=>P),exactLifts:eta.length,checkedModes:js,conditional,t0,properLagNames:proper.size};
+  const fine=2048,V=3,mask=g=>g>=V**8&&g<(2*V)**8;
+  const ff=x=>direct(x)*t0;
+  const onGrid=Array.from({length:fine},(_,i)=>ff(i/fine));
+  const mE=onGrid.filter(mask).length/fine,TE=onGrid.reduce((s,t)=>s+(mask(t)?t:0),0)/fine;
+  assert(mE>0&&mE<1&&TE>0);
+  function w(x){const z=ff(x);return mask(z)?z/TE:0;}
+  let err=0,inside=0,unconditioned=0,allsq=0;
+  for(let i=0;i<fine;++i){
+    const q=board.map(B=>B.atoms.reduce((s,h)=>s+w(i/fine+h),0)/B.atoms.length);
+    const u=q.reduce((s,v)=>s+v,0), diag=q.reduce((s,v)=>s+v*v,0),
+         midpoint=(u*u-diag)/pairs;
+    assert(midpoint>=-1e-9);
+    err+=(u/board.length-1)**2/fine;
+    unconditioned+=midpoint/fine;
+    if(mask(onGrid[i])){inside+=midpoint/fine;allsq+=(u/board.length)**2/fine;}
+  }
+  assert(inside>0&&inside<unconditioned&&
+    allsq<=mE+2*Math.sqrt(mE*err)+err+1e-9&&
+    inside<=board.length/(board.length-1)*allsq+1e-9);
+  return {board:board.map(({atoms,...P})=>P),exactLifts:eta.length,checkedModes:js,conditional,t0,properLagNames:proper.size,
+    actualDyadQuadrature:{V,TE,mE,inside,unconditioned,haarApproximationL2Squared:err}};
+
 }
 console.log(JSON.stringify({positiveProposalMixer:proposalMixAudit(),bandwidth:bandwidthAudit(),m,d:String(d),D:String(D),arcCount:arcs.reduce((a,b)=>a+b.length,0),
   amplitudes:amph,geometry:probes.map(({exact,...o})=>o),
