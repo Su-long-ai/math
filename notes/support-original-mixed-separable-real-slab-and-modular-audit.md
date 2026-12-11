@@ -1,0 +1,65 @@
+# Mixed separable cubic slices and thin real readings on the original roots
+
+**Conditional receiver; unrestricted scalar eighth moment remains open.** We never replace the original input with a perturbed alphabet. Let \(A\subset[-M,M]\cap\mathbb Z\), \(n=|A|\), and fix an integral cubic \(f\) of degree three. Let \(F(\alpha)=\sum_{x\in A}e(\alpha f(x))\) and let \(L\) denote an arbitrarily small fixed power of \(2+M\).
+
+The original labeled eight roots satisfy the actual scalar signed equality. An additional exact reading \(\sum_i Q_i(x_i)=c\) costs \(O(Ln^5)\) if the \(Q_i\) are real polynomials of degree \(\le3\), except when all \(Q_i\) equal the same multiple of the corresponding signed primary polynomial modulo constants (then the reading is redundant or inconsistent). The same \(O(Ln^5)\) cost holds when arbitrary two actual slots are exposed first and the six remaining polynomials and target can be chosen separately after each true prefix, under that nonredundancy condition on the six slots. Neither an early score menu nor sameness of polynomial slopes is required. Section 3 gives a quantitative genuinely real approximate version.
+
+## 1. Coefficient-independent mixed moment count
+
+It is enough to use integer coefficients: on the finite rational span of the real coefficients and target choose a rational-valued \(\mathbb Q\)-linear functional that does not annihilate any selected nonzero independent lower coefficient or nonzero relevant difference of normalized slopes. This amounts to avoiding finitely many proper hyperplanes. It preserves all accepted exact equalities. Clear denominators and, by multiplying the whole auxiliary equation by another fixed integer, make the normalized cubic slopes integral as well. This transformation is for exact readings only.
+
+On \(m=6\) or \(8\) slots put
+\[
+ G_i(\alpha,\beta)=\sum_{x\in A} e(\sigma_i\alpha f(x)+\beta Q_i(x)),\qquad
+ Q_i(x)=c_i\sigma_i f(x)+R_i(x),\quad \deg R_i\le2.
+\]
+A genuine planar slot is one with \(R_i\) nonconstant. On such a slot, \(\|G_i\|_{L^\infty_\alpha L^2_\beta}\le \sqrt{3n}\) by the at-most-three raw fibers of nonconstant \(Q_i\), and \(\|G_i\|_{L^6_{\alpha,\beta}}\le L\sqrt n\). The second follows by the shear removing its normalized cubic slope and the [coefficient-uniform planar cubic Lambda-six theorem](https://github.com/Su-long-ai/math/commit/1c6be721a93485d816c283162bbd038bc74e432e); equivalently compare exact simultaneous moments before and after subtracting the primary cubic. Other slots are pure ridges \(|F(\alpha+c_i\beta)|\). Their scalar \(L^j\) norm is at most \(L\sqrt n\) for \(j\le4\), and at most \(Ln^{1-2/j}\) for \(j\ge4\), by the cubic binary divisor bound \(T_4\ll Ln^2\) and \(|F|\le n\).
+
+Let \(s\) be the number of true planar slots. If \(2\le s<6\), apply AM--GM to the pure factors, bounding their product by an average of a single chosen absolute ridge to power \(m-s\). In each summand shear by its one slope. Each real planar slot stays planar, still with the two bounds just given. Use \(s\)-Hölder in \(\beta\) and interpolate the two bounds to
+\[
+ \|G_i\|_{L_\alpha^{u}L_\beta^s}\le L\sqrt n,\qquad u=4s/(s-2).
+\]
+For the residual pure ridge use \(v=4(m-s)/(6-s)\), because \(s/u+(m-s)/v=1\). At \(m=6\), \(v=4\), so the result is \(Ln^3\). At \(m=8\), \(v\ge4\), giving exponent \(s/2+(m-s)(1-2/v)=5\). If \(s\ge6\), use six planar \(L^6\)'s and bound the other slots by \(n\). If there are no pure slots, this last case applies immediately.
+
+For completeness the small-\(s\) slope bookkeeping can be proved without any polytope theorem:
+
+- Two pure ridges of distinct integer slopes have product \(L^j\) norm exactly \(\|F\|_j^2\), by the surjective integer torus map. For three distinct slopes the product has \(L^2\) norm \(\ll Ln^{3/2}\): Hölder over the three pair products in \(L^3\) bounds the squared integral.
+- For \(s=0\), see the [fixed independent score-reading proof](../checkpoints/original-global-independent-linear-reading-fibres.md), or use pairings directly. At \(m=6\), if the largest slope multiplicity is at most three, pair into three distinct-slope \(L^3\) pairs. If it is four, shear that majority and take the two remaining tilted ridges in conditional \(L^2_\beta\), then use scalar \(T_4\). If it is five, eliminate the majority using the original equation: the last score now has at most three choices of true root, followed by scalar \(T_5\ll Ln^3\). At \(m=8\), the four-four case pairs in \(L^4\). A five-row majority uses conditional \(L^3_\beta\) on the other three; a six-row majority uses conditional \(L^2_\beta\) on the other two; a seven-row majority pins one true root as before. All pure slopes equal describes the excluded redundancy.
+- If \(s=1,m=6\), the pure roster has five rows. When its largest slope multiplicity is \(\le2\), it splits into one pair and one triple, each with all slopes distinct: if two colors occur twice, use one of each plus a third color in the triple; the other cases are easier. Use the triple in \(L^2\), pair in \(L^3\), and the genuine planar slot in \(L^6\). If the majority multiplicity is three, shear by it; conditional \(\beta\)-Hölder uses the true slot in \(L^2\) and both minority pure ridges in \(L^4\), then scalar \(T_3\) on the majority. If the majority is four, true and minority pure slots go in conditional \(L^2\) and the majority uses \(T_4\). If the majority is five, its elimination leaves one actual degree-\(\le3\) nonconstant polynomial equation, which pins at most three roots, then scalar \(T_5\).
+- If \(s=1,m=8\), a pure majority of at least four is handled as follows. Shear by that slope. If not all seven share it, use the true slot and one minority pure slot in conditional \(L^2_\beta\); use the supremum \(n\) on the other minorities and scalar \(T_b\ll Ln^{b-2}\) on the majority of \(b\ge4\). This is \(Ln^5\). If all seven share it, eliminate and pin one root, then use \(T_7\ll Ln^5\). If the largest pure group is \(\le3\), pair six of the pure rows into three distinct-slope pairs and leave one singleton; take the pairs in \(L^4\), singleton and genuine slot in \(L^8\). Interpolating the latter from \(L^6\) and the supremum gives \(\ll Ln^{5/8}\); the singleton is \(\ll Ln^{3/4}\), so the total is smaller than \(Ln^5\).
+
+This proves \(Ln^3\) for each fixed true two-slot prefix, with arbitrary score and auxiliary targets, and \(Ln^5\) globally by summing prefixes. Direct \(m=8\) gives the same result without specifying prefixes. In particular this is not a reformulation of the [adaptive score-hyperplane theorem](../checkpoints/original-two-anchor-adaptive-score-hyperplane.md), whose statistic is a linear combination of scores only. It includes genuinely different lower-degree coordinates, mixtures, and arbitrary stationary slopes of the physical scores. A fixed vector of such constraints with at least one independent component has the same exact bound: simply relax to that component. When each slot's vector of lower coefficients spans both its raw linear and quadratic coordinates, the full three-moment system and slotwise \(L^8\) Hölder also give \(Ln^4\) by cubic Vinogradov (integer torus surjectivity for the three independent coefficient vectors). One independent component alone does not yield that improvement.
+
+## 2. Actual modular menus; no "uniform real reduction" implication
+
+For fixed prefix \(h\), let \(w_h(u)\) count the actual scalar completions with exact auxiliary integer score \(u\), and \(b_h=\sum_u w_h(u)\). The exact theorem gives \(a_h=\max_u w_h(u)\ll Ln^3\). With any selected \(J\) residue cells of a genuine modulus \(q\), their accepted mass \(S\) satisfies
+\[
+ S^2/J\le a_h S+C_{q,h},\qquad
+ C_{q,h}=\sum_{u\ne v,\ q\mid u-v}w_h(u)w_h(v).
+\]
+This is Cauchy across selected cells followed by separating the exact score self-term; hence \(S\le J a_h+\sqrt{J C_{q,h}}\). If at most \(D_0\) moduli in a bank of size \(K\) divide any relevant nonzero exact difference \(u-v\), then \(\mathbb E_q C_{q,h}\le D_0 b_h^2/K\). One may select a different one of a preset \(R\) exact readout menus at each \(q,h\); sum their alias counts before applying Cauchy, but do not multiply the exact term by \(R\). Sum over prefixes to obtain bank-average \(\ll LJn^5+T\sqrt{J R D_0/K}\). Targets and residue choices can be arbitrary. Fixed polynomial height of this finite data yields the usual divisor bound on \(D_0\); it is not an assumption that would apply to unrestricted readouts chosen newly at every modulus or to arbitrary real reductions modulo integers.
+
+## 3. A physical-width near-real bound by integer lattice slabs
+
+For a near-reading retain the *actual real coefficients*. For fixed original equation or fixed prefix and scalar residual, choose the vector \(y=(x_i^j)\) of needed raw monomials in the free slots; ignore coordinates with zero coefficient. If there are cubic reading terms, eliminate one cubic monomial (in a slot whose proposed cubic coefficient is nonzero) using the **actual exact scalar equation**, preserving the interval width and introducing at most the other raw monomials of degrees one to three. Relabel constants. Every nonzero coefficient vector in this reduced chart is then an independent exact auxiliary reading: a nonzero multiple of the primary polynomial would have a nonzero coefficient at the removed cubic monomial. If all relevant terms are of degree at most two, this independence is automatic without eliminating anything. Treat genuinely redundant reading separately. Write the real near condition as
+\[
+             |a\cdot y-c|\le w,\qquad a\ne0.
+\]
+Let \(d\) be the number of retained coordinates and \(L_j>0\) any actual upper bounds on the corresponding diameters of the accepted feature set. For example for global height \(M\) one may use \(L_j=2\max(1,M)^{\deg y_j}\). If coordinate diameter is zero, an exact reading has already paid the whole packet. If \(w=0\) use the exact theorem. For positive diameters and \(w>0\), take one accepted genuine feature vector \(y_0\). Its differences from the other accepted features lie in
+\[
+ K=\prod_{j\le d}[-L_j,L_j]\cap \{z:\ |a\cdot z|\le 2w\}.
+\]
+Let \(\Lambda\) be the actual integer lattice generated by these differences. If its rank is \(<d\), a rational annihilator gives one exact reading on the whole packet. If the rank is \(d\), put \(\Delta=\det\Lambda\) and express the bound by
+\[
+ V_*=\frac{\prod_{j\le d}L_j}{\Delta}
+              \min\left(1,\frac{w}{\max_j |a_j|L_j}\right).
+\]
+The accepted packet lies in \(O_d(1+V_*^{1/d})\) exact auxiliary reading levels, with one rational linear coefficient vector common to all these levels. This follows by a short lattice argument. The symmetric body \(K\) has volume \(\ll_d\Delta V_*\) by slicing in a coordinate maximizing \(|a_j|L_j\). Choose independent lattice vectors \(v_j\in \lambda_jK\), \(j\le d-1\), at the successive minima of \(K\) relative to \(\Lambda\). The nonzero rational functional
+\[
+ z\longmapsto h\cdot z=\det(v_1,\ldots,v_{d-1},z)/\Delta
+\]
+is integer on \(\Lambda\), by writing its columns in a lattice basis. It has modulus at most \(C_d\operatorname{vol}(K)\prod_{j<d}\lambda_j/\Delta\) on \(K\), by the volume of the contained cross-polytope. Minkowski's second theorem bounds this by \(C_d/\lambda_d\), and also gives \(\lambda_d\gg_d(\Delta/\operatorname{vol}(K))^{1/d}\) from the product lower bound. Thus the integer levels of \(h\cdot(y-y_0)\) have the asserted cardinality. A primitive normalization is optional. Each level in original coordinates defines an admissible real or rational polynomial reading and is paid by the exact theorem.
+
+Consequently the real-width packet costs \(\ll L n^5(1+V_*^{1/d})\) globally, or \(\ll L n^3(1+V_*^{1/d})\) on each true prefix, with sum if the packets vary adaptively by prefix. This retains any actual marked subset by positive domination. For a homogeneous linear reading with \(s=d\) raw terms and \(\max|a_i|=1\), using no lattice gain gives factor \(O(1+(wM^{s-1})^{1/s})\). For the full degree-two feature list the no-gain sufficient exact-scale width is \(w\ll M^{-23}\) globally or \(M^{-17}\) after two anchors, improving when the controlling coefficient sits at degree two or the actual windows are shorter. This is a physical real slab statement, not a claim that applying a rational functional to unknown real coefficients preserves an approximate band. No unrestricted original stock is shown to lie in a small packet.
+
+**Finite checks.** The [independent exact fixture](../experiments/support-original-mixed-separable-reading-audit.mjs) uses true scalar completions of a nonpure cubic and movable, mixed anchored polynomial readings. It independently checks actual exact Fourier-convolution counts by enumeration, integer modular self/alias splitting, and a rank-one thin rational slab and a rank-two oblique rational slab in genuine raw linear and square features. These are finite bookkeeping tests, not a substitution for mixed interpolation or Minkowski's theorem.
