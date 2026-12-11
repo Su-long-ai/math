@@ -42,6 +42,7 @@ on:
       - experiments/support_et_short_cube_true_lifts.js
       - experiments/support_generic_raw_address_rank_increments.js
       - experiments/support_true_110_root_affine_mod6_certificate.js
+      - experiments/support_early_original_seven_leaf_color_seeds.js
   workflow_dispatch:
 
 permissions:
@@ -127,3 +128,5 @@ jobs:
         run: node experiments/support_generic_raw_address_rank_increments.js
       - name: True 110-root affine and collective modulus-six certificate
         run: node experiments/support_true_110_root_affine_mod6_certificate.js
+      - name: True early seven-leaf cubic seed colors and positive weights
+        run: node experiments/support_early_original_seven_leaf_color_seeds.js
