@@ -16,7 +16,7 @@ of size \(n\), and the original ordered physical equation
  (\epsilon_1,\ldots,\epsilon_8)=(+,+,+,+,-,-,-,-).
 \]
 Choose \(k\in\{3,4,5\}\) distinct slots for the read, in any distribution
-across the two shores. Freeze \(j\le 5-k\) **other** slots first.
+across the two shores. Freeze \(j\le 6-k\) **other** slots first.
 For each actual preceding raw packet \(a\in A^j\), the whole read
 is \(U_a=\sum_{i=1}^k c_i(a) f(z_i)\) on those \(k\) slots, with all
 \(c_i(a)\ne0\). One may choose the slots by a fixed rule from \(a\)
@@ -55,6 +55,35 @@ or a subpower menu. The divisors do not incur the size of the ambient
 prime bank. No conclusion says the original octets satisfy such a
 test, produce any specific offset, or have a supplied short quotient
 interval; that is a separate positive-supply question.
+
+### Common divisors of two actual adjacent recuts
+
+As one direct use with no independently supplied short window, let
+\[
+       t=U+\sigma f(a),\qquad t'=U+\sigma f(b)
+\]
+be two actual signed recuts sharing the three read slots of \(U\)
+and replacing only one raw head; \(a,b\) are the two frozen original
+roots and \(\sigma=\pm1\). Require \(D=t-t'\ne0\), and write
+\(g=\gcd(t,t')>0\), allowing one of the lags to vanish. On the
+**same octet** \(g\mid |D|\) and \(U\equiv-\sigma f(a)\pmod g\).
+Even though the actual \(g\) is not known on the prefix, all its
+possible names are readable there: enumerate every divisor of
+\(|D|\) above \(Q\). The full integer \(U\)-range is \(O_f(M^3)\),
+so these transitions with \(g\ge Q\ge1\) have mass
+\[
+                  \ll L(n^5+n^3M^3/Q).                       \tag{6}
+\]
+Indeed for each such candidate divisor the congruence and actual
+score interval give at most \(O_f(1+M^3/Q)\) AP terms. A narrower
+score interval of length \(\Delta_a\) already determined by
+the prior packet may replace \(M^3\); unknown subsequent roots may
+not choose its location. In the critical regime \(M\asymp n^2\)
+and putative excess \(T\ge n^{5+\delta}\), this is power-small
+when \(Q\ge n^{4-\delta+\eta}\), with \(0<\eta<\delta\).
+This prices a genuinely large **shared integral divisor** of the
+cut lags; separate private moduli on different cuts are not made
+common by this argument.
 
 ## 2. Counting the physical read before its completion
 
@@ -228,9 +257,9 @@ through all the integral substitutions.
 ## 4. Return to exactly the original eight roots
 
 Once the \(j+k\) true raw slots have been selected, there are
-\(m=8-j-k\ge3\) still unseen roots. The remaining signed cubic equation
-has at most \(Ln^{m-2}\) exact completions, for every value of its
-right side. For clarity this uses only the original signed scores:
+\(m=8-j-k\ge2\) still unseen roots. For \(m\ge3\) the remaining signed cubic equation has at most
+\(Ln^{m-2}\) exact completions, for every value of its right side. For noncentral completions this holds also when \(m=2\); the last
+paragraph handles its exceptional binary centre. This uses only the original signed scores:
 in depressed integral coordinates a noncentral binary score
 \(w\ne0\) has \(L\) representations by
 \[
@@ -238,12 +267,23 @@ in depressed integral coordinates a noncentral binary score
 \]
 and the fixed signs can be absorbed by reflections of the
 respective alphabets. A centre \(w=0\) has at most \(3n\).
-Fix the first \(m-2\) unseen roots. The exceptional binary centre
+For \(m\ge3\), fix the first \(m-2\) unseen roots. The exceptional binary centre
 requires the last of them to take one of at most three values
 after the earlier \(m-3\) have been fixed. Hence that contribution
 is only \(O(n^{m-2})\), and the noncentral one is \(Ln^{m-2}\).
 This exact completion argument does not use the arbitrary weighted
 read as a substitute for the original equation.
+
+If \(m=2\), first count noncentral completions by the same divisor
+bound. For the centre contribution, delete the final signed pair
+(their depressed score sum is zero); before choosing that pair the
+other six roots have one fixed signed cubic sum. Exactly \(j\) roots
+of this genuine six-word are first fixed, leaving \(6-j\ge3\) roots.
+The preceding general fixed-sum cap gives \(Ln^{4-j}\) six-words
+per active packet; insert the centred pair in at most \(3n\) ways.
+Hence its contribution is at most \(Ln^{5-j}\sum_a J_a\),
+even before requiring the AP condition, and is absorbed in (1).
+No artificial one-sided centred cancellation is excluded.
 
 For each true earlier packet use (2), then this completion cap,
 then sum the different intervals and packets. This proves (1).
@@ -254,3 +294,32 @@ change of the actual weight is involved. Taking only octets with
 all roots private or discarding any known exceptional packet is
 therefore legitimate. This does not imply a rank-one concentration
 theorem for middle-score layers.
+
+
+## 5. Four-anchor binary variant
+
+For an ordinary **signed** read of only two actual slots (not large
+variable coefficients), the known binary window bound is
+\(L(n+W^{2/3})\) for every fixed cubic and every step. Thus one may
+freeze at most four further original slots, choose the APs from
+that prefix, and price the original octets by
+\[
+ L n^{4-j}\sum_{a,I\ {\rm in\ its\ menu}}(n+|I|^{2/3})+Ln^4,
+ \qquad 0\le j\le4.
+\]
+For \(j\le3\) the additive \(Ln^4\) can be omitted by the previous
+completion argument. For \(j=4\) charge the final binary centre
+as follows: unless the four fixed anchors themselves have
+zero depressed signed score, the selected binary read is a
+single *noncentral* value and has \(L\) realizations. Insert the
+centred final pair in \(O(n)\) ways. If the four anchor scores
+do sum to the centre, there are only \(Ln^2\) such four-words;
+the two centred pairs have \(O(n^2)\) realizations combined,
+so this double-centre part costs \(Ln^4\).
+Therefore a subpower menu of windows with at most \(n^{3/2+o(1)}\)
+terms is already affordable for a binary recut selected after four
+real anchors. As a specific use, two signed lags sharing a binary
+\(U\) and differing only at four known distinct other slots have
+a shared divisor \(g\mid (t-t')\), when that difference is nonzero;
+its price with \(g\ge Q\) is
+\(L[n^5+n^4(M^3/Q)^{2/3}]\) by the same early enumeration.

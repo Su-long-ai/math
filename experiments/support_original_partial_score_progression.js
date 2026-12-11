@@ -19,7 +19,7 @@ for (const [p, maxh] of [[5,4],[7,3],[11,2]]) for (let h=1;h<=maxh;h++) {
   for (const [alpha,beta] of [
     [0,0],...[1,h,h+1].flatMap(e=>[[0,e],[e,0]])
   ]) {
-    const u=p**alpha, w=-p**beta, m=Math.max(0,h-beta);
+    const u=p**alpha, w=-(p**beta), m=Math.max(0,h-beta);
     const residues=[0,1,2,3,5,7,11,19,23].filter(b=>b<q);
     configs++;
     for (const b of residues) {
@@ -109,9 +109,24 @@ for (const [name,fn] of [['nonpure',f], ['pure',x=>x**3]]) {
     const weighted=inAP(other,Q,mod(a+2*b,Q),15*n*n);
     return [ordinary,weighted];
   };
+  let adjacent=0, threeAnchors=0, threeAnchorsCentered=0;
   const totals=[0,0], privates=[0,0], reproduce=[0,0], seen=[new Map(),new Map()];
   for (const l of tuples) for(const r of cov.get(l.reduce((acc,x)=>acc+fn(x),0))) {
     const V=l.concat(r);
+    const U=fn(V[1])-fn(V[4])-fn(V[6]);
+    const a0=V[0], b0=V[2], c0=V[3], D=fn(a0)-fn(b0);
+    if (D) {
+      const t=U+fn(a0), tp=U+fn(b0);
+      const large=gcd(t,tp)>=7;
+      const early=(menus.get(packet(a0,b0))||[]).some(([d])=>d>=7 && mod(U+fn(a0),d)===0);
+      assert.equal(large,early);
+      if(large) adjacent++;
+    }
+    const Q3=3+(Math.abs(a0+b0+c0)%11);
+    if(inAP(U,Q3,mod(3*a0+5*b0-7*c0,Q3),n*n)) {
+      threeAnchors++;
+      if(fn(V[5])+fn(V[7])===0) threeAnchorsCentered++;
+    }
     const [a,b]=leadSlots.map(i=>V[i]), xs=readSlots.map(i=>V[i]);
     predicates(a,b,...xs).forEach((pass,i)=>{
       if (!pass) return;
@@ -136,6 +151,21 @@ for (const [name,fn] of [['nonpure',f], ['pure',x=>x**3]]) {
   assert.deepEqual(totals,reproduce); assert.deepEqual(seen,rec);
   assert.ok(totals.every(t=>t>100) && privates.every(t=>t>0));
   assert.deepEqual(remain.map(eps),[1,1,-1]);
-  console.log({name,actualOrderedOctets: totals,physicalPrivate:privates,anchors:seen.map(m=>m.size)});
+  const lastPair = new Map();
+  for (const z of A) for (const w of A) add(lastPair,fn(z)+fn(w));
+  let count3=0, center3=0;
+  for (const a of A) for (const b of A) for (const c of A)
+  for (const x of A) for (const y of A) for (const z of A) {
+    const U=fn(x)-fn(y)-fn(z);
+    const q=3+(Math.abs(a+b+c)%11);
+    if(inAP(U,q,mod(3*a+5*b-7*c,q),n*n)) {
+      const s=U+fn(a)+fn(b)+fn(c), m=lastPair.get(s)||0;
+      count3+=m;
+      if (s===0) center3+=m;
+    }
+  }
+  assert.equal(threeAnchors,count3); assert.equal(threeAnchorsCentered,center3);
+  assert.ok(adjacent>0 && threeAnchorsCentered>0);
+  console.log({name,actualOrderedOctets: totals,physicalPrivate:privates,anchors:seen.map(m=>m.size),adjacent,threeAnchors,threeAnchorsCentered});
 }
 console.log({configs,localHits,oddCaps,hugeWeighted,pureProfile:d,pureDilation:star,pureReducedPeriod:q2});
