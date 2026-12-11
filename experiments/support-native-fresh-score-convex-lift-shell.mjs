@@ -66,4 +66,4 @@ function model(r,s,H,m) {
         rawWidth:String(rawWidth),scoreWidth:String(x.at(-1).lo-lo[0]),stationaryScoreBoxDet:String(det(...differences))}));
 }
 model(29n,7n,100n,96n);
-model(37n,4n,150n,122n);
+model(37n,6n,150n,122n);
