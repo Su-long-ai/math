@@ -5491,3 +5491,103 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     bank:primes.length,actualGood:rows.length,first:rows[0],axes:axes.map(z=>z.p),bounds
   }));
 }
+
+
+{
+  // Actual conditioned occurrence weights, including several different late progression steps.
+  const N=28,C=31,S=Array.from({length:N},(_,i)=>C*(i+1)),
+        U=Array.from({length:9},(_,i)=>(C+1)*(i+1)),A=[...S,...U],n=A.length;
+  const F=A.map(x=>x**3);
+  assert.equal(new Set(A).size,n);
+  const g=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;};
+  assert.equal(F.reduce((a,x)=>g(a,x-F[0]),0),1);
+  const modp=(x,p)=>((x%p)+p)%p;
+  const triples=[];
+  for(let i=0;i<n;++i)for(let j=0;j<n;++j)for(let k=0;k<n;++k)
+    triples.push([F[i]+F[j]-F[k],i<N&&j<N&&k<N]);
+  const allEdges=new Map(), D=new Set(), receipts=[];
+  for(const [p,l] of [[5,2],[11,3],[17,4],[23,5]]){
+    assert.ok(p%3===2&&p<n&&(C*(C+1)*l)%p!==0);
+    const d=C**3*l;
+    const rawPitch=p*C*(l===4?2:l);
+    const fold=Array(p).fill(0);for(const x of F)fold[modp(x,p)]++;
+    const T=fold.reduce((s,x)=>s+x*x,0), maxDeg=n*T;
+    const weights=Array(l).fill(0),deg=Array(n).fill(0);
+    let V=0,Vlo=0;
+    for(const [t,lo] of triples)for(let i=0;i<n;++i){
+      const h=t-F[i];if(h%p)continue;
+      V++;deg[i]++;
+      if(lo&&i<N){Vlo++;weights[modp(h/p/C**3,l)]++;}
+    }
+    assert.ok(V>=n**4/p&&Math.max(...deg)<=maxDeg);
+    const j=weights.indexOf(Math.max(...weights)), ur=[];
+    for(const [t,lo] of triples)if(lo)for(let i=0;i<N;++i){
+      const h=t-F[i];if(h%p===0&&modp(h/p/C**3,l)===j)ur.push(h/p);
+    }
+    assert.ok(ur.length>=Vlo/l&&ur.length/V>.05&&ur.every(u=>(u-ur[0])%d===0));
+    const start=Math.min(...ur),R=(Math.max(...ur)-start)/d+1;
+    assert.equal(Number.isInteger(R),true);
+    const E=new Map();let recorded=0,pairCopies=0;
+    for(const [t] of triples){
+      const groups=new Map();
+      for(let i=0;i<n;++i){
+        const h=t-F[i];if(h%p||A[i]%p===0)continue;
+        const u=h/p;if(u<start||u>start+d*(R-1)||(u-start)%d)continue;
+        recorded++;
+        const cls=A[i]%rawPitch,block=groups.get(cls)??[];
+        block.push(i);groups.set(cls,block);
+      }
+      for(const b of groups.values())for(const x of b)for(const y of b)if(x!==y){
+        const k=x+':'+y,h=A[x]-A[y];
+        assert.ok(h!==0&&h%rawPitch===0&&h%p===0);
+        D.add(h);E.set(k,(E.get(k)??0)+1);pairCopies++;
+      }
+    }
+    assert.ok(recorded>0&&E.size>0&&pairCopies<=Math.min(...[T,n*n])*n*E.size);
+    for(const [id,v] of E){assert.ok(v<=maxDeg);allEdges.set(id,(allEdges.get(id)??0)+1);}
+    receipts.push({p,d,R,V,Vlo,selected:ur.length,recorded,pairs:E.size,pairCopies});
+  }
+  for(const [id,c] of allEdges){
+    const [i,j]=id.split(':').map(Number),h=A[i]-A[j];
+    assert.ok(c<=[5,11,17,23].filter(p=>h%p===0).length);
+  }
+  // Verify genuine restricted-difference path representations after a physical common neighborhood.
+  const neigh=Array.from({length:n},(_,i)=>new Set(Array.from({length:n},(_,j)=>j).filter(j=>allEdges.has(i+':'+j))));
+  const B0=Array.from({length:n},(_,j)=>j).sort((i,j)=>neigh[j].size-neigh[i].size)[0];
+  const B=[...neigh[B0]];
+  assert.ok(B.length>=2);
+  const byDiff=new Map();
+  for(const x of B)for(const z of B)if(x!==z){
+    const h=A[x]-A[z],ps=new Set();
+    for(const y of neigh[x])if(neigh[z].has(y)){
+      const s=A[x]-A[y],t=A[z]-A[y];
+      assert.ok(s-t===h&&D.has(s)&&D.has(t));ps.add(s+':'+t);
+    }
+    assert.ok(ps.size>=1);byDiff.set(h,ps);
+  }
+  const chosen=new Set();
+  for(const ps of byDiff.values())for(const key of ps){assert.ok(!chosen.has(key));chosen.add(key);}
+  assert.ok(chosen.size<=D.size**2);
+
+  // A nonpure polynomial with prime dividing the AP step: literally check both p digits and critical roots.
+  const p=7,b=1,d=p*2**4*3**2,Q=p*d,rawD=p**(1+b)*2**2*3;
+  const qf=x=>x**3+x;
+  assert.ok((3*1**2+1)%p!==0&&(3*3**2+1)%p===0);
+  const regular=[],critical=[];
+  for(let x=1;x<=5*rawD;++x){
+    if((qf(x)-qf(1))%Q===0&&(3*x*x+1)%p!==0)regular.push(x);
+    if((qf(x)-qf(3))%(p**2)===0&&(3*x*x+1)%p===0)critical.push(x);
+  }
+  assert.ok(regular.length>5&&critical.length>7);
+  const rawClasses=new Set(regular.map(x=>x%rawD));
+  for(let i=0;i<regular.length;i++)for(let j=0;j<i;j++){
+    const x=regular[i],y=regular[j];
+    if(x%p===y%p)assert.equal((x-y)%p**2,0);
+  }
+  assert.ok(rawClasses.size<=3**3);
+  assert.ok(new Set(critical.map(x=>x%p**2)).size>new Set(critical.map(x=>x%p)).size);
+  console.log('conditioned-primary-real-ap-transfer PASS',JSON.stringify({
+    N,n,receipts,globalPairs:allEdges.size,differenceMenu:D.size,physicalLeftSet:B.length,
+    physicalRepresentations:chosen.size,regularRawClasses:rawClasses.size,criticalRoots:critical.length,
+  }));
+}
