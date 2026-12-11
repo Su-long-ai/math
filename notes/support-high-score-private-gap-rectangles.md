@@ -71,3 +71,24 @@ For example, at two such primes a source-specific library of \(J_p,J_q\) named i
 ## Evidence
 
 The [exact literal rectangle regression](../experiments/support-high-score-private-gap-rectangles.mjs) independently searches actual positive pure-cubic roots and checks the true four levels, proper 16-root data, nontrivial two-prime certificates per edge, and independence of the four square classes in its specific finite witness. Any such extra independence checked by the regression is not part of the general supply assertion above.
+
+## 4. A rectangle can be priced by two different real row forecasts
+
+There is a useful strengthening of the named-label receiver on the **full** rectangle. The two prime tests need not hold on the same individual edge. Fix actual distinct primes \(p,q\asymp P\), with \(R=pq<n^{1-\epsilon}\) in the named-cubic variant, and a verified capped roster there. For each physical row vertex \(E_1\) allow its own list of \(J\) finite irreducible cubics at \(p\); for each physical row \(E_2\) allow a separate such list at \(q\). In a counted rectangle both edges of row 1 must hit its \(p\)-list, and both edges of row 2 its \(q\)-list. Once the two rows are fixed, a true column vertex \(F\) thus satisfies two exact named-cubic tests at distinct primes, with **different** sources, and its ratio at each prime is determined by the appropriate row's real data. By §3, there are at most \(LJ^2(n/R)^2\) actual columns. Summing over the two ordered rows for each \(c\) costs at most \(\sum_c q_c^2\le T\), so the captured rectangle count is
+\[
+              \ll L T J^4(n/R)^4.
+\]
+If this captures a fraction \(\rho\) of the supply in §1 with \(U\ge T/L\), then comparison yields \(T\ll L n^6 J^2/(\rho^{1/2}R^2)\). The same proof with overheight CRT replaces \((n/R)^2\) by \(O(1)\) per fixed named tuple. It does not assume joint separability of the two rows' field tests.
+
+There is also a charge using **actual raw-adaptive score windows** instead of named cubics. For row \(i\) give its own list of \(J\) progressions in the actual common quartet score, each of length at most \(W\), with steps divisible by \(p\) in row 1 and by \(q\) in row 2. Require that the steps used do not contain the other prime (in particular steps exactly \(p,q\) are allowed). A column must hit both rows' respective lists; translate by \(c+\alpha_i\) to read its actual lower pair score \(\beta\). The intersection of chosen translated progressions has at most \(1+O(W/P)\) terms by literal CRT. The [binary true-score window bound](../checkpoints/original-heavy-score-layers-in-arbitrary-progressions.md#binary-score-window-bound) and the genuine fixed-\(c\) fibre for the other pair cap the number of possible physical columns at
+\[
+     L J^2\left(n+(W/P)^{2/3}\right).
+\]
+Thus the count with both rows satisfied is at most \(L T J^4(n+(W/P)^{2/3})^2\); if it captures fraction \(\rho\) of the same supplied rectangles then
+\[
+                 T\ll L n^4 J^2 \rho^{-1/2}
+                                 \left(n+(W/P)^{2/3}\right).
+\]
+For \(W\le P n^{3/2}\), subpower \(J,\rho^{-1}\) give the full fifth-scale bound. The lists here are strictly more adaptive than one list per prime for the entire four-root-score stock: a row is four *mixed-shore* early physical roots at the true c-cut, and the two primes can price its shared columns at different edges. What is not proved is a high capture fraction by such lists, either named cubic or real score windows. A row condition that merely says the field is \(S_3\) or the residue cubic is irreducible is not a named-cubic list.
+
+[GitHub CI passed](https://github.com/Su-long-ai/math/actions/runs/48840707069/job/150179574057). The actual gap is \(c=3402\), the four genuine scores are \(96768,34713,95445,33390\), and their full original quartet weights are \(198,168,276,132\). The 16 raw roots and each modular \(S_3\) certificate are recorded in the job log; the four exact discriminant square classes have rank four in this finite fixture. Independently the modular quotient regression checks 162,900 proper labelled residue instances at \(p=5,11,17\). The stated bound of three at nonzero c is attained at both 11 and 17. These finite checks do not assert a general field-independence theorem or certify a universal capture fraction.
