@@ -14,7 +14,7 @@ for (const p of [5,7,11]) for (const k of [0,2]) {
   const dual=(u,v,r,j)=>{
     if(!j)return r?chi(4*u*r-3*v*v):0;
     const w=m(j*v-r*r);
-    return w?chi((m(j*u-3*r*v+q(2*r*r*r,j)))**2-q(4*w*w*w,j*j)):
+    return w?chi((m(j*u-3*r*v+q(2*r*r*r,j)))**2+q(4*w*w*w,j*j)):
       m(u)===q(r*r*r,j*j)?0:1;
   };
   const rootCoeff=X=>{
