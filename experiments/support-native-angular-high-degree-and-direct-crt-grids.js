@@ -352,4 +352,107 @@ function endpoint(){
   }
   return out;
 }
-console.log(JSON.stringify({outcomes,alias,chord:chordAudit(),endpoint:endpoint()},null,2));
+
+function overlapStar(A,f){
+  const S=rawScores(A,f), r=new Map();
+  for(const x of S)for(const y of S)r.set(x-y,(r.get(x-y)||0)+1);
+  const W=conv(r,r), gcd=(a,b)=>b?gcd(b,a%b):a;
+  const ap=(a,d,n)=>({a,d,n,end:a+d*(n-1)});
+  const on=(p,t)=>t>=p.a&&t<=p.end&&(t-p.a)%p.d===0;
+  const mass=(q,fn=x=>x)=>[...W].reduce((z,[t,k])=>z+(q(t)?fn(k):0),0);
+  const centre=ap(-84*17,84,35);
+  const exits=[...W].filter(([t,k])=>k&&on(centre,t)&&t!==0).map(([t])=>t);
+  assert(exits.length>3);
+  const arms=[], groups=new Map(), nonzeroRatios=new Set(), etaNumerators=new Set();
+  let maxPremise=0;
+  for(const b of [2,3,4,6,7,12]){
+    const g=centre.d/b;
+    assert(Number.isInteger(g));
+    for(let c=1;c<=11;++c)if(gcd(c,b)===1){
+      for(let j=0;j<3;++j){
+        const witness=exits[(11*c+7*b+13*j)%exits.length], d=c*g;
+        const left=7+(c+j)%6, p=ap(witness-left*d,d,22+(b+2*j+c)%12);
+        assert(on(centre,witness)&&on(p,witness));
+        assert.equal(centre.d/gcd(centre.d,p.d),b);
+        assert.equal(p.d/gcd(centre.d,p.d),c);
+        const I=[];
+        for(let k=0;k<centre.n;++k){
+          const t=centre.a+k*centre.d;
+          if(on(p,t))I.push(t);
+        }
+        if(I.length<2)continue;
+        for(let i=1;i<I.length;++i) assert.equal(I[i]-I[i-1],centre.d*c);
+        assert((I.length-1)*c<=centre.n-1);
+        assert((I.length-1)*b<=p.n-1);
+        etaNumerators.add(mass(t=>on(centre,t)&&on(p,t)));
+        assert(etaNumerators.size>0);
+        assert.equal(mod(p.a-centre.a,g),0);
+        if(b>1&&c>1)nonzeroRatios.add(b+':'+c);
+        if(!groups.has(b))groups.set(b,{g,start:centre.a,end:centre.end,X:0,arms:[]});
+        const bin=groups.get(b);
+        bin.start=Math.min(bin.start,p.a);
+        bin.end=Math.max(bin.end,p.end);
+        bin.X=Math.max(bin.X,b*(centre.n-1)+2*c*(p.n-1));
+        bin.arms.push(p);
+        arms.push(p);
+        maxPremise=Math.max(maxPremise,p.n*centre.n/(I.length-1));
+      }
+    }
+  }
+  assert(nonzeroRatios.size>5&&etaNumerators.size>5&&arms.length>10*groups.size);
+  const glued=[];
+  for(const {g,start,end,X,arms:pieces} of groups.values()){
+    const cover=ap(start,g,1+(end-start)/g);
+    assert(Number.isInteger(cover.n)&&cover.n-1<=X&&cover.n-1<=3*maxPremise);
+    for(const p of pieces)for(let i=0;i<p.n;++i)assert(on(cover,p.a+i*p.d));
+    glued.push(cover);
+  }
+  const inside=t=>arms.some(p=>on(p,t)), eligible=t=>glued.some(p=>on(p,t));
+  const v=mass(inside), vSup=mass(eligible);
+  assert(v>0&&v<=vSup&&v<A.length**4);
+  let vExact=0,T=0,lambdaExact=0,maxRow=0,goodPrefix=null;
+  for(const k of W.values())T+=k*k;
+  for(const a of S)for(const b of S)for(const c of S){
+    let row=0;
+    for(const d of S){
+      const t=a+b-c-d;
+      if(!inside(t))continue;
+      assert(eligible(t));
+      vExact++;
+      lambdaExact+=W.get(t);
+      row++;
+    }
+    if(row>maxRow){maxRow=row;goodPrefix=[a,b,c];}
+  }
+  assert.equal(v,vExact);
+  assert.equal(lambdaExact,mass(inside,x=>x*x));
+  assert(Math.abs(lambdaExact/T-v/A.length**4)>.001);
+  assert(maxRow*A.length**3>=v&&goodPrefix);
+  // A real chain of three distinct arms, all intersecting in physical
+  // lag labels (including at least one chain with a noncentral edge).
+  let chains=0;
+  for(const a of arms)for(const b of arms)if(a.d!==b.d){
+    const link=mass(t=>on(a,t)&&on(b,t));
+    if(!link)continue;
+    const path=[centre,a,b];
+    const g=gcd(centre.d,gcd(a.d,b.d));
+    const L=gcd(centre.d,a.d), R=gcd(a.d,b.d);
+    assert.equal(mod(a.a-centre.a,g),0);
+    assert.equal(mod(b.a-centre.a,g),0);
+    assert.equal((centre.d/L)*(a.d/R)%(centre.d/g),0);
+    assert.equal((a.d/L)*(a.d/R)%(a.d/g),0);
+    assert.equal((a.d/L)*(b.d/R)%(b.d/g),0);
+    const mx=Math.max(...path.map(p=>p.n*p.d/g));
+    for(const p of path){assert(p.a>=centre.a-2*g*mx);assert(p.end<=centre.end+2*g*mx);}
+    chains++;
+  }
+  assert(chains>10);
+  return {rawRoots:A.length,lagValues:W.size,arms:arms.length,glued:glued.length,
+    witnessedNontrivialPitchRatios:nonzeroRatios.size,distinctOverlapNumerators:etaNumerators.size,
+    actualArmChains:chains,unionOccurrences:v,unionMatchedOctets:lambdaExact,totalOctets:T,
+    occurrenceFraction:v/A.length**4,matchedFraction:lambdaExact/T,maxActualFrozenPrefix:maxRow};
+}
+const overlapCubic=[-11,-10,-8,-7,-5,-3,-2,-1,0,1,2,4,7,8,10,12];
+console.log(JSON.stringify({outcomes,alias,chord:chordAudit(),endpoint:endpoint(),
+  progressionOverlap:{pure:overlapStar(overlapCubic,x=>x**3),
+    nonpure:overlapStar(overlapCubic,x=>x**3+2*x)}},null,2));
