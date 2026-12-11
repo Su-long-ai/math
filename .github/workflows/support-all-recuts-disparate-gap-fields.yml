@@ -1,0 +1,18 @@
+name: All recuts disparate gap fields
+on:
+  push:
+    branches: [support/all-recuts-disparate-gap-fields]
+    paths:
+      - 'experiments/support-all-recuts-disparate-gap-fields.py'
+      - '.github/workflows/support-all-recuts-disparate-gap-fields.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    name: Binary cubic search and all actual balanced recuts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B experiments/support-all-recuts-disparate-gap-fields.py
