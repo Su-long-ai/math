@@ -160,5 +160,5 @@ function adaptiveTest(coeff,p,centre) {
       oldResidue:Number(old),truePairs:points.length,sampleRankExactZeros:numExactZero,bank,
       sampleRankModularOnlyZeros:modularOnly,maxAdaptiveConicHit:maxHit,maximumParabolaScoreFibre}));
 }
-adaptiveTest(pure,109n,0n);
+adaptiveTest(pure,211n,0n);
 adaptiveTest(mixed,127n,8n);
