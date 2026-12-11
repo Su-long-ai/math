@@ -1,0 +1,66 @@
+# Mixed small-digit ranks: geometric rank six and a true rank-seven power saving
+
+**Independent audit, not an unrestricted upper.** In the setting of the [random genuine small-digit family](support-cubic-random-small-digit-full-eighth-audit.md), write \(d\) for the rank of the eight actual code rows and \(A_D=2D+1\). Uniformly in the arbitrary offsets and in each choice of frozen controls, the success probabilities have the bounds (with suitable fixed powers of \(2+M\) as small as desired, and harmless bounded powers of \(D\))
+\[
+\begin{array}{c|ccccc}
+d &\le4&5&6&7&8\\ \hline
+\text{probability} &1&3/H&H^{-3+2/\sqrt3}(\log(2H))^{O(1)}
+         &H^{-37/16}&H^{-3}.
+\end{array}
+\]
+The simpler exponent \(-9/4\) already proves the global expectation consequence below. Section 3 gives the optional further gain.
+
+## 1. The rank-six affine input uses a geometrically irreducible top form
+
+Fix a minor of rank \(d\), and condition on every other control. Rebase free coordinates individually onto \([0,H-1]\); their shifts change only lower coefficients. The cubics all see fixed-degree polynomials in these \(d\) variables with the same signed leading coefficient. The \(d\)-dimensional columns span. If the top cubic has a complex linear factor, restricting to its kernel leaves \(d-1\) independent directions among at most eight terms and gives the identically zero cubic. The Hessian rank argument (as in the first note) applies over \(\mathbb C\): choose a generic \(z\) avoiding every nonzero linear form on that kernel and use the invertible diagonal matrix of evaluations. It gives \(d-1\le4\), impossible when \(d\ge6\). Any reducible cubic over \(\mathbb C\) has a linear factor, so the top is geometrically irreducible. This also implies the full affine cubic is geometrically irreducible by taking highest parts of any factorization.
+
+The coefficient-uniform [Binyamini--Cluckers--Kato, *Sharp bounds for the number of rational points on algebraic curves and dimension growth, over all global fields*, Theorem 5, (8)](https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/plms.70016) bounds the number of integer grid points by \(O_d(H^{d-3+2/\sqrt3}(\log(2H))^{O_d(1)})\). The affine variable height here is \(H\) after rebase, not the original raw height \(M\); the theorem requires geometric irreducibility of the leading cubic and has no additional bound on the coefficients. At \(d=6\) this beats plain mixed interval counting. At \(d=7,8\) it does not beat all their present bounds, so use different arguments.
+
+## 2. Rank seven: a true raw relation plus a translated planar bound
+
+Once a rank-seven minor is exposed the eight actual raws have a genuine extra relation \(\sum_i\lambda_i x_i=c\), with nonzero fixed \(\lambda\in\mathbb Z^8\) and integer \(c\) (the rational relation on code rows can be cleared). The interval aperture is \(B_0=O(DH)\), independently of where the eight intervals are located. The map from the seven cells to these octets is injective. Retain distinct raw slots even if some of their values coincide.
+
+For any single interval \(I\subset[-M,M]\) of width \(\le B_0\), put \(G_I(\alpha,\beta)=\sum_{x\in I}e(\alpha f(x)+\beta x)\). Then
+\[
+                       \int_{\mathbb T^2}|G_I|^8\ll_{f,\epsilon}(2+M)^\epsilon B_0^{9/2}.
+\]
+For clarity this is uniform in the actual shift: the \(L^6\) bound \(\int |G_I|^6\ll (2+M)^\epsilon B_0^3\) follows from [Hughes--Wooley, arXiv:1911.12262, Theorem 3.1, (3.1)](https://arxiv.org/pdf/1911.12262), with **fixed** polynomials \(x,f(x)\) and global truncation at height \(M\). In the proof of their Theorem 3.4, (3.5)--(3.10), the **one explicit linear-width factor** can be taken \(O(B_0)\), not \(O(M)\): split \(|G_I|^{10}=|G_I|^6|G_I|^4\), and for each \(\alpha\) each Fourier coefficient in \(\beta\) of either nonnegative factor has modulus at most its zero coefficient. The second factor's integer raw defect has \(O(B_0)\) names, since signs balance in one actual interval. After this factor the zero-readings product integrated over \(\alpha\) is \(\sum_\ell c_2(\ell)c_3(-\ell)\), where \(c_j\) counts true \(j+j\) at raw difference zero and score difference \(\ell\). The cubic factorization after \(x_1=y_1+u,x_2=y_1+v,y_2=y_1+u+v\) is
+\[
+ f(x_1)+f(x_2)-f(y_1)-f(y_2)
+   =-uv[3a_f(2y_1+u+v)+2b_f].
+\]
+Thus \(c_2(\ell\ne0)\ll(2+M)^\epsilon\), \(c_2(0)\ll B_0^2\); \(c_3(0)\ll (2+M)^\epsilon B_0^3\) is the stated \(L^6\) bound and \(\sum_\ell c_3(\ell)\ll B_0^5\) follows from its raw equation alone. So \(\int |G_I|^{10}\ll (2+M)^\epsilon B_0^6\), and Cauchy interpolation proves the uniform \(9/2\) assertion. We did not translate the input of a fixed-coefficient theorem and silently hold the coefficient constant uniform.
+
+Let \(s\) be the number of nonzero \(\lambda_i\). Orthogonality on the two equations and eight-factor Hölder give a mixed count at most \((2+M)^\epsilon B_0^{5-s/16}\): at a marked slot use the planar bound just proved and the Haar-preserving map \((\alpha,\beta)\mapsto(\sigma_i\alpha,\lambda_i\beta)\), and at each other use the uniform dense scalar \(T_8(I_i)\ll (2+M)^\epsilon B_0^5\). There is no dependence on a numerical size bound for \(\lambda_i\). For \(s\ge4\) this is \(\ll (2+M)^\epsilon B_0^{19/4}\). For \(s=1,2,3\) first fix \(s-1\) of the actual marked raws and force the last by the raw reading. The remaining \(8-s=7,6,5\) scalar moments are respectively \(O((2+M)^\epsilon B_0^{17/4})\), \(O((2+M)^\epsilon B_0^{7/2})\), \(O((2+M)^\epsilon B_0^{11/4})\) by interpolation between scalar \(T_4\ll (2+M)^\epsilon B_0^2\) and \(T_8\ll (2+M)^\epsilon B_0^5\). The worst count again has exponent \(19/4\). Divide by \(H^7\): this proves \(H^{-9/4}\).
+
+## 3. Sharper small support in the rank-seven relation
+
+For \(s\ge5\) the mixed planar bound gives exponent \(5-5/16=75/16\) for the count. For \(s=1,2\) the preceding elementary bound is already smaller.
+
+**Three marked slots.** Solve the true linear relation for one of them, leaving a cubic \(P(x,y)\) in the other two and their actual short intervals. Its leading form is, up to an overall constant, \(\alpha_1 x^3+\alpha_2 y^3+\alpha_3(a x+b y)^3\), with all named coefficients nonzero. It cannot be a cube of one complex linear form: the ratio of the two cross coefficients forces that line to be proportional to \(a x+b y\), whose cube would already account for both cross coefficients and could not also account for the two independent monomials. For a reducible fiber \(P=t\), a line factor has one of at most three directions in the projective zeros of this top binary cubic. For each such direction write \(P(u,v)\) in its longitudinal and transverse coordinates. At least one positive-degree-in-\(u\) coefficient is a nonzero polynomial in \(v\) of degree at most two (otherwise \(P\) would depend on one linear form only). For a whole line \(v=v_0\) to be in a fiber, \(v_0\) must be one of its at most two roots, and then gives one \(t\). Thus there are at most six exceptional scores. Every nonexceptional fiber has \(O_\epsilon(B_0^{1/3+\epsilon})\) points uniformly, by [Bombieri--Pila's integral plane curve bound](https://www.numdam.org/item/PMIHES_1989__69__59_0/) on the two genuinely free integer coordinates (translate each interval independently before applying it). Every exceptional fiber has \(O(B_0)\) points by the elementary polynomial zero count on a product grid. With mass \(O(B_0^2)\) the nonexceptional score histogram has \(\ell^2\) norm \(O(B_0^{7/6+\epsilon})\). The other five slots have \(\ell^2\) score histogram at most \(O((2+M)^\epsilon B_0^{7/2})\): apply mixed Hölder and scalar \(T_{10}\le B_0^2T_8\) on each of those five intervals. Their pairing costs \(O((2+M)^\epsilon B_0^{14/3+\epsilon})\). For an exceptional marked score use \(O(B_0)\) times the ordinary five-slot \(O((2+M)^\epsilon B_0^{11/4})\) bound.
+
+**Four marked slots.** Solve their raw relation for one variable \(P(x,y,z)\). If the three-variable top is geometrically irreducible, Theorem 5 above gives each active score fiber \(O(B_0^{2/\sqrt3}(\log(2B_0))^{O(1)})\). The active stock has total \(O(B_0^3)\); its histogram \(\ell^2\) norm is at most \(O(B_0^{3/2+1/\sqrt3}(\log(2B_0))^{O(1)})\). The other four have histogram \(\ell^2\) norm \(O((2+M)^\epsilon B_0^{5/2})\) by scalar \(T_8\) and Hölder. Hence the count has exponent \(4+1/\sqrt3<75/16\).
+
+Otherwise a linear factor of the top gives a two-dimensional plane in the three-dimensional raw-relation space. First center the integral cubic by a fixed integral affine rescaling and absorb the signs in the raw arguments; write \(p(z)=z^3+\kappa z\) after a fixed rescaling of the score. In the 2D plane the four projected coordinate linear forms span rank two and their cubes sum to zero. The cubes from up to four pairwise distinct directions in two variables are linearly independent (a degree-three Veronese Vandermonde, including a point at infinity by a change of basis). Hence the four forms cannot include a zero form or a singleton nonzero direction, since each present direction needs at least two cancelling forms and two directions must occur. They come in two canceling proportional pairs. Over \(\mathbb C\) the proportionality is minus a cube root of unity. The original real rational raw relation vanishes on this plane; comparing coefficients on the two independent directions makes the two coefficient ratios cube roots of unity in \(\mathbb Q\), thus 1. So, in a finite pairing of the four slots, the actual (not just leading) raw relation is \(aU+bV=c\) with \(a,b\ne0\), where \(U=z_1+z_2, V=z_3+z_4\).
+
+Write \(u=z_1-z_2\), \(v=z_3-z_4\). The active score condition is
+\[
+          3(Uu^2+Vv^2)=4t-U^3-V^3-4\kappa(U+V).
+\]
+There are \(O(B_0)\) possible \(U\), each fixing \(V\). When \(UV\ne0\) and the right side is nonzero, the binary quadratic has \(O((2+M)^\epsilon)\) genuine solutions at each pair of sums. For completeness multiply through by \(U\) after clearing fixed denominators to get \(X^2-\Delta Y^2=N\) with \(N\ne0\), \(\Delta=-UV\ne0\) and all quantities bounded by fixed powers of \(M\). A square \(\Delta\) gives integer factorization. Otherwise an element of the quadratic integer ring gives an ideal of norm \(|N|\), with at most \(\tau(|N|)^2\) ideal choices. For each ideal the possible generators differ by units; there are \(O(\log(2+M))\) in the stated bounded ranges on the two embeddings, uniformly because in a real quadratic field every absolute unit larger than 1 is bounded below by an absolute constant \(>1\). Imaginary units are finite of bounded order. This counts signed indefinite norms too.
+
+For the zero right side, substitution \(V=(c-aU)/b\) yields at most three possible \(U\) unless the polynomial in \(U\) is identically zero for that \(t\). There is at most one such target, and each fixed \(UV\ne0\) costs \(O(B_0)\) by solving the nonzero binary quadratic form with right side zero. A zero \(U\) or \(V\) individually pins the two sums and costs \(O(B_0)\), unless both sums are zero, which is possible only at \(c=0,t=0\) and costs \(O(B_0^2)\). This latter target belongs to the same identically-zero exception if it already exists: a constant \(U^3+V^3+4\kappa(U+V)\) requires \(a=b,c=0\), then the constant is zero. Thus each ordinary fiber costs \(O((2+M)^\epsilon B_0)\), and the exceptional one at most \(O(B_0^2)\). The ordinary histogram has \(\ell^2\) norm \(O((2+M)^\epsilon B_0^2)\), leading to a cost \(O((2+M)^\epsilon B_0^{9/2})\) with the other four; the exceptional score costs \(O((2+M)^\epsilon B_0^4)\) by their ordinary \(T_4\). This settles the reducible case without claiming a generic archimedean probability over shifted ranges.
+
+The worst \(s\) is now bounded by \(75/16\) on actual octets. With \(B_0=O(DH)\) and division by \(H^7\), the rank-seven probability has the advertised exponent \(-37/16\). The coarser \(-9/4\) remains simpler for the endpoint application.
+
+## 4. Expectation endpoint and independence of the checks
+
+The rank terms \(n^5/H,\ n^6/H^{3-2/\sqrt3},\ n^7/H^{9/4}\) are each at most \(n^4+n^8/H^3\), ignoring the written logarithmic and subpower factors. For \(H\le n^{4/3}\), divide by \(n^8/H^3\): the ratios are \(H^2/n^3,\ H^{2/\sqrt3}/n^2,\ H^{3/4}/n\), respectively at most one. For \(H\ge n^{4/3}\) the terms only decrease and are already \(O(n^4)\) at that endpoint. Consequently
+\[
+   \mathbb E T_{\mathrm{lab}}
+       \ll_{f,\epsilon}(2+M)^\epsilon A_D^{O(1)}
+                       (\log(2H))^{O(1)}(n^4+n^8/H^3).
+\]
+The logarithm comes only with the rank-six term and can also be absorbed using its fixed slack when \(H\) is near the endpoint. Independent one-hot score capacity gives actual sharpness of the \(H\asymp n^{4/3}\) threshold, as in the first note. No arbitrary frozen input is identified as a typical random small-digit sample.
+
+The independent [regression source](../experiments/support-cubic-random-binary-code-audit.mjs) adds signed rank-seven raw relations with supports \(1,2,3,4,5,8\), exact integer BigInt checks at genuine raw height over four million, and a separate far-translated nonpure planar moment and nonzero divisor-defect computation. These finite checks do not stand in for the determinant theorem, plane-curve theorem, or the rank-seven asymptotic estimates.
