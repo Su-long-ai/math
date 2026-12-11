@@ -110,3 +110,36 @@ In fact the cleared numerator degree is \(D=3\sum d_i\); the uniquely all-zero e
 ## 6. Finite exact checks
 
 [GitHub Actions run 48781899473, job 149972194785](https://github.com/Su-long-ai/math/actions/runs/48781899473/job/149972194785) at [c9a7b221](https://github.com/Su-long-ai/math/commit/c9a7b221c766f951ef09178724941356699f4d33) checks 13,058 genuine bad-prime raw fixtures, including two with \(e=2,r>0\); 765 reduced words through mutation length 8; and twelve positive rows with 48 pairwise distinct real roots on the same smooth line-free \((h,t)=(-7,-271)\) fibre. It also supplies the rank calculation modulo 101 above and at \(\kappa=0,2,-7,13\). The maximal Pell root has 194 digits, consistent with an exponential height obstruction to using the example as a power-growth counterexample. The orbit and divisor statements are proved above; the finite checks do not bound the actual number of orbits across all \((h,t)\).
+
+
+## 7. Forecast-free independence of five true recut parameters
+
+The same five original anchors give **five** real recuts, rather than just the three balanced recuts of §5. For each of the four opposite roots \(b_j\), whose actual sign in the original signed score identity is \(\sigma_j\), exchange \(a,b_j\) while retaining their respective signs. When signs differ the new shores have a \(1+3\) and a \(3+1\) sign distribution; neither the Hadamard identity nor the marked-root divisor argument requires that distribution to be balanced. Use \(i=0\) for the original shore, and
+\[
+ h_i=h+c_i,\quad c_i=\sigma_i b_i-\epsilon a,\quad
+ t_i=t+\sigma_i F(b_i)-\epsilon F(a)\quad (1\le i\le4).
+\]
+Here \(c_0=0,t_0=t\). The proper signed distinct-root restriction makes all \(c_i\) distinct. Define the five exact real Markoff parameters by
+\[
+ \mu_i=\frac{N_i(h_i)}{3h_i^3},
+ \qquad N_i(s)=64(t_i-\kappa s)-4s^3 .
+\]
+They refer to the same real octet, not to separately chosen solutions of five cubic surfaces.
+
+Fix any real \(\ell_0>3\). Outside at most \(L M^{1/\ell_0}n^5\) of the original proper octets, the five \(\mu_i\)'s are nonzero and **simultaneously for every prime \(\ell\ge\ell_0\)** give independent classes in \(\mathbb Q^\times/\mathbb Q^{\times\ell}\). In particular they give independent classes over \(\mathbb Q(\zeta_\ell)\) and their Kummer extension over this cyclotomic field has degree \(\ell^5\). Thus at any fixed excess above \(n^5\) and polynomial height \(M\le n^H\), choose \(\ell_0>H/\delta\); almost every genuine octet of a count \(n^{5+\delta}\) has this independence with a power-small exceptional fraction (taking the subpower factor sufficiently small).
+
+For the proof, for each \(i\) freeze the five actual anchors and form
+\[
+ B_i=6t_i\prod_{j\ne i}\bigl((c_j-c_i)N_j(c_j-c_i)\bigr).
+\]
+Each \(N_j(c_j-c_i)\) is a nonzero polynomial in those five original independent variables. Indeed choose one opposite root different from the exchange roots used by \(i,j\); its cubic coefficient in \(t_j\) is a signed unit, and it does not enter \(c_j-c_i\). This holds also if either index is 0. The \(t_i\) are likewise nonzero polynomials. Zero specializations of the finitely many factors therefore give \(O(n^4)\) authentic exceptional anchor choices, cost \(L n^5\) by the two-score decoder as in §5. The \(B_i\) have polynomial height. Each equality \(h_i=0\) is paid by the fixed-\(h,t\) receiver; recover \(h\) from \(h_i\) and decode the original marked-root stock.
+
+For any prime \(p\mid h_i\) with \(p\nmid B_i\), one has
+\[
+ v_p(\mu_i)=-3v_p(h_i)<0,\qquad v_p(\mu_j)=0\quad(j\ne i).
+\]
+The first follows from \(N_i(0)=64t_i\); for any \(j\ne i\), \(h_j\equiv c_j-c_i\bmod p\) and the corresponding numerator and denominator are units. In particular the private primes attached to different \(i\)'s are distinct. For a fixed prime \(\ell>3\) the absence of such a private prime \(p\ne\ell\) with \(\ell\nmid v_p(h_i)\) forces \(|h_i|\) to be a product of an integer supported on the primes of \(B_i\ell\) and a perfect \(\ell\)-th power. The integer support bound of §1 gives \(L\) choices up to height \(O(M)\), and the perfect power gives \(O(M^{1/\ell})\) choices. Recover each original \(h\) and use the original fixed-\(h,t\) decoder. This bounds the bad branch by \(L M^{1/\ell}n^5\), uniformly for primes \(\ell\ll\log M\). For \(\ell\) larger than, say, \(2+\lceil\log_2\max_i|h_i|\rceil\), all \(v_p(h_i)\) at \(p\mid h_i\) already lie below \(\ell\) and \(p=\ell\) causes no additional exception unless the only private prime is \(\ell\). Those latter primes larger than \(\log_2 O(M)\) can be handled for the cyclotomic claim without excluding them: at \(p=\ell\) the ramification index in \(\mathbb Q(\zeta_\ell)\) is \(\ell-1\), which is also a unit modulo \(\ell\). Thus one uses the simple support \(B_i\), not \(B_i\ell\), for all large \(\ell>\log_2 O(M)\), and merely pays the no-private-prime branch once. Taking a union over the at most \(O(\log M)\) smaller primes preserves the displayed bound.
+
+For each retained prime \(\ell\), valuations at a private \(p\) read only \(\mu_i\), and their coefficient \(-3v_p(h_i)\) is a unit modulo \(\ell\). This proves independence. At primes of \(\mathbb Q(\zeta_\ell)\) above \(p\) these valuations are multiplied by either \(1\) or \(\ell-1\), again units modulo \(\ell\). Kummer theory then gives the claimed degree. Over \(\mathbb Q\) even one private prime for each \(i\) also certifies multiplicative independence with arbitrary integer exponents, with only \(L n^5\) exceptions by the same support count.
+
+This is a necessary arithmetic structure on the original unmarked excess and requires no forecast of numerical \(\mu_i\)'s. It does **not** bound how many rational five-tuples have this structure, or how often the corresponding true octets occur across \((h,t)\). In particular the cyclic extensions as a whole are variable with the octet.
