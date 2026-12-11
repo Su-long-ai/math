@@ -63,3 +63,16 @@ Uniformity of the dense cubic Hua bound here can be checked directly in the [Wey
 The accompanying exact integer regression tests disjoint noncoprime literal cores, true disjoint shifted cores with a bad pair, exact cross fourth moments by two independent convolution indexings, and actual scalar pointwise splits. For the random claim it enumerates every six-element sample from a fixed eight-scale dictionary, with pure and nonpure fixed dense-subset fixtures. It separately counts physical unions and labeled tuples, and checks exact hypergeometric summation by the number of distinct names in the eight original slots (including \(r=6,7,8\) when present). The fixtures test the ledger and the alias geometry, not the asymptotic moment bounds.
 
 GitHub regression: [run 48632783943, job 149460930486](https://github.com/Su-long-ai/math/actions/runs/48632783943/job/149460930486), at `125da2ec2bd2ac3f190cc066a061bf63bcce0dee`. Exact readback: all six pairs of the first four-core fixture had zero nontrivial mixed aliases; the true disjoint shifted fixture had exactly 596 nonzero alias values on one pair; the sharp literal fixture had exactly the two values \(\pm19683000\). The pure and nonpure random fixtures each cover all 28 subsets and realized 1,152 and 2,304 labeled eight-name octuples respectively. The large-shared-divisor nonpure extension above is an independent exact implication; it was not needed in this CI run.
+
+The two nonpure private-prime variants were run in [GitHub Actions 48633861176, job 149464753269](https://github.com/Su-long-ai/math/actions/runs/48633861176/job/149464753269), PASS at commit `e461c541eee9f42f56ea29d1a0b8ae97b3511919`. The translated-index test had 44 actual mod-11 candidates, 32 matched nonzero-score octuples and exactly two alias values. The genuinely affine nonzero-residue fixture used \(f(x)=x^3+x^2-2x\), actual primes 17 and 19, disjoint raw supports, 36 genuine mod-17 candidates, and exactly \(\pm1043290\) as its two nonzero aliases. It independently checked the exact extraction of the signed raw sum on both charts.
+
+## 5. Why this does not supply a cover at the native score prime
+
+A literal same-prime, different-depth version of the congruence receiver is possible. If \(v_p(d_i)=r>v_p(d_j)=s\ge1\) and \(p\nmid f'(c_j)\), then \(g_j(B)=(f(c_j+d_jB)-f(c_j))/d_j\) is an exact isometry modulo every \(p\)-power: every difference quotient is \(f'(c_j)\bmod p\). Fixing three slots therefore determines a unique fourth \(j\)-index residue modulo \(p^{r-s}\); the pitch \(p^{r-s}>H_j\) gives the same bound assuming the exact \(i\)-shore receiver. Equal-depth common-prime charts are not covered.
+
+For the typical native bank, let \(m_{p,b}=|A\cap(b\bmod p)|\). Integer divisors of nonzero raw differences give
+\[
+ \sum_{p\sim P,b}m_{p,b}(m_{p,b}-1)
+ \le \sum_{x,y\in A,\ x\ne y}\#\{p\sim P:p\mid x-y\}\ll Ln^2.
+\]
+Thus only \(O(Ln^2/m_0^2)\) true native prime names can even have one class of size \(\ge m_0\). On a typical bank with genuine per-prime proper weight \(\ll LT/P\), the proper weight on those names is at most \(LTn^2/(Pm_0^2)\), power-small for \(P=n^{1+\nu}\), \(m_0=n^{3/4-o(1)}\). A- or record-dependent auxiliary raw-core primes can be reused across many native marks, and do not inherit this veto. These are proof deductions, not additional claims from the finite fixture.
