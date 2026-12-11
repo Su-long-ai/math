@@ -7384,6 +7384,18 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     const cube=x=>x**3n, k=2n*(a**6n-b**6n), A=a**3n+b**3n, B=a**6n-b**6n;
     assert(k>0n); assert.equal(A,(a+b)*p); assert.equal(k%p,0n);
     assert.notEqual(k%p2,0n); assert.equal(k%q,0n); assert.notEqual(A%q,0n);
+    // Lift either the shift or the primitive Eisenstein norm: both genuine deeper
+    // raw pairs have a forced separation at least p^2/3, not a critical-window witness.
+    for(const [aa,bb,h] of [[a,b,2n*p],[a*a-b*b,2n*a*b-b*b,2n]]){
+      const tt=10n*p, A0=-bb*bb*h/2n, B0=aa*aa*h/2n;
+      const Z=[aa*tt+A0,bb*tt+B0,aa*tt-A0,bb*tt-B0];
+      assert(Z.every(x=>x>0n));
+      const K=cube(Z[0])+cube(Z[1])-cube(Z[2])-cube(Z[3]);
+      assert(K!==0n && K%p2===0n);
+      assert.equal(4n*K,h**3n*(aa**6n-bb**6n));
+      const separation=abs(Z[0]-Z[2])>abs(Z[1]-Z[3])?abs(Z[0]-Z[2]):abs(Z[1]-Z[3]);
+      assert(3n*separation>=p2);
+    }
     const used=new Set(), rows=[];
     for(let t=600n;t<1200n && rows.length<48;++t){
       const x=[a*t-b*b,b*t+a*a,a*t+b*b,b*t-a*a], rr=x.map(z=>mod(cube(z),p));
