@@ -85,3 +85,19 @@ For a subcollection of actual cells with \(m\le K\), combine with the boxed boun
  \ll L(n^4+Pn^2)(1+M^{2\beta/(2j-1)}K^{1-1/(2j-1)}).
 \]
 There is no claim that all prime cells have the generic size \(n^2/P\). At critical height take \(j=7,\ \beta=8/125>1/16\); for \(m\asymp n\) the local saving over the cubic cardinality bound is \(93/1625>1/18\). For \(P=n^{1+\sigma}\le n^2\), on actual small cells \(m\le L n^2/P\) this gives pooled exponent \(5-\sigma-(1-\sigma-32/125)/13\); that exponent is below \(4.9\) when \(12\sigma>1.3-1+32/125\), i.e. \(\sigma>139/3000\). Over all cells, the trivial \(K=n\) gives pooled exponent \(5-93/1625\), weaker than the [current unmarked \(J_2\) specialization](https://github.com/Su-long-ai/math/blob/9d1756e25526aae541ffeb02c794cddf2fbb20c0/checkpoints/original-lai-wu-v2-critical-menu-and-denominator-energy.md) at critical height. The result gives a genuine new variance price in smaller cells, not a universal second \(1/P\) and not an unrestricted scalar closure.
+
+For completeness the marked improvement extends to **every fixed polynomial-height range** \(M\le n^C\), even where the explicit application of the unmarked restriction estimate no longer gives a strict power. Choose fixed \(j=j(C)\) and \(\beta>\alpha_j^{-1/2}\) with \(2C\beta<1/2\). Since \(m\le n\), for \(P\le n^2\) the entire genuine marked bank then satisfies
+\[
+  \sum_{p,c,r,h}N_{c,r}(h)^2\ll L n^{5-\epsilon_C},\qquad
+  \epsilon_C=\frac1{2(2j-1)}.
+\]
+This includes an arbitrary prime-dependent cleaned raw/score-injective subroster. It does not admit removal of the same-score-residue condition or of the near-linear old-bank factors in any comparison to a scalar lower ledger.
+
+For any prescribed exact horizontal offset \(H_{p,c,r}\) per old cell, the cross count
+\(\sum_hN_{c,r}(h)N_{c,r}(h+H_{p,c,r})\) is no larger than that cell's squared sum by Cauchy–Schwarz. More generally, let \(q_{p,c,r}=\sum_hN_{c,r}(h)\) and \(V=\sum_{p,c,r}q_{p,c,r}^2\) on the genuine original stock, with no assumption about its modulus normalization. For a \(J\)-element menu of raw \(h\) values predicted for the opposite vertex after seeing each first complete physical vertex, the total same-prime marked count captured is at most
+\[
+  \sqrt{J V\sum_{p,c,r,h}N_{c,r}(h)^2}.
+\]
+These formulas keep the two native conditions and the actual true normalization. They cannot substitute \(T/P\) for \(V\) without a separate estimate.
+
+[GitHub Actions regression #48868936314](https://github.com/Su-long-ai/math/actions/runs/48868936314/job/150279836097) checks an unchanged real nonpure original alphabet with \(f=x^3+125x\), \(167\) actual raw and score-injective roots at the same \(p=251\), and a matching cell of 54 literal pair points. The original eight private roots use the actual four pairs \((2,12),(1,9),(6,17),(3,16)\); their exact side is \((h,c)=(-4,-1506)\) and \(\Delta=-4518=-18p\), so this is a genuine old mark with only one \(p\) power in the cross determinant, not an algebraic demand for \(p^2\). The later unit row tests use a literal seven-offset star and an auxiliary \(q=101\), and verify 9664 actual square-root lifts on 94 usable horizontal residues. The values \(E(B)=5786,\ E(U)=6,\ \sum_v r_{B-U}(v)^2=112\) come from the genuine two-center first side. This is finite verification of the typed arithmetic and energy inequalities, not a finite proof of the asymptotic bound or a refutation of a second average \(1/P\).
