@@ -6690,3 +6690,54 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert.ok(ir&&br);
   console.log('native-positive-score-conic-S3-branch PASS',JSON.stringify({ir,br}));
 }
+
+
+{
+  // Polynomial constant-score family: explicit fixed irreducibility and odd-discriminant templates.
+  const primes=[5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101];
+  const mod=(a,p)=>((a%p)+p)%p, inv=(a,p)=>{
+    for(let r=1;r<p;++r)if(mod(a*r,p)===1)return r;throw Error('nonunit');
+  };
+  const F=(u,p)=>{
+    const z=mod(u,p),a=mod(z*z*z,p);
+    return [mod(1+3*a+3*a*a,p),mod(-3*a*(1+a),p),mod(-3*z*a-2*z,p),mod(-z,p)];
+  };
+  const der=(u,p)=>[9*u*u+18*u**5,-9*u*u-18*u**5,-12*u**3-2,-1].map(x=>mod(x,p));
+  const poly=(r,p)=>r.reduce((g,x)=>{
+    const h=Array(g.length+1).fill(0);
+    for(let i=0;i<g.length;++i){h[i]=mod(h[i]-x*g[i],p);h[i+1]=mod(h[i+1]+g[i],p);}
+    return h;
+  },[1]);
+  const evalAt=(C,z,p)=>C.reduceRight((r,a)=>mod(r*z+a,p),0);
+  const disc=([d,c,b,a],m)=>{
+    [d,c,b,a]=[d,c,b,a].map(BigInt);const p=BigInt(m);
+    return Number(((b*b*c*c-4n*a*c*c*c-4n*b*b*b*d-27n*a*a*d*d+18n*a*b*c*d)%p+p)%p);
+  };
+  const get=(u,p)=>{const x=poly(F(u,p),p),y=poly(F(mod(-inv(2,p),p),p),p);return x.slice(0,4).map((v,i)=>mod(v-y[i],p));};
+  let ir=null,br=null;
+  for(const p of primes){
+    for(let u=0;u<p;++u){
+      const X=F(u,p),Y=F(mod(-inv(2,p),p),p);
+      assert.equal(mod(X.reduce((a,x)=>a+x**3,0),p),1);
+      assert.equal(mod(Y.reduce((a,x)=>a+x**3,0),p),1);
+      const C=get(u,p);
+      if(!C[3])continue;
+      const roots=Array.from({length:p},(_,z)=>z).filter(z=>evalAt(C,z,p)===0);
+      if(!ir&&!roots.length)ir={p,u,X,Y,C};
+      if(!br&&roots.length===2&&disc(C,p)===0){
+        const z=roots.find(z=>evalAt([C[1],2*C[2],3*C[3]],z,p)===0),
+          slope=mod(der(u,p).reduce((a,b,i)=>a-b*X.reduce((c,d,j)=>i===j?c:mod(c*(z-d),p),1),0),p);
+        if(!slope)continue;
+        const ord=[];
+        for(let j=0;j<p;++j)if(disc(get(u+j*p,p*p),p*p)!==0)ord.push(j);
+        assert.equal(ord.length,p-1);
+        br={p,u,X,Y,C,z,slope,lifts:ord};
+      }
+    }
+    if(ir&&br)break;
+  }
+  assert.ok(ir&&br);
+  // At the base point all four literal positive pure-cube raw values are distinct.
+  assert.equal([43,21,52,32].reduce((s,x)=>s+x**3,0),64**3);
+  console.log('native-positive-polynomial-score-S3-templates PASS',JSON.stringify({ir,br}));
+}
