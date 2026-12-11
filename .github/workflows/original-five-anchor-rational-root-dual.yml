@@ -1,0 +1,14 @@
+name: Original five-anchor rational-root dual divisor
+on:
+  push:
+    paths: ["experiments/original_five_anchor_rational_root_dual.py", ".github/workflows/original-five-anchor-rational-root-dual.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_five_anchor_rational_root_dual.py
