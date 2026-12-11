@@ -15,6 +15,7 @@ on:
       - 'experiments/support-common-host-typical-prime-congruence-preservation.mjs'
       - 'experiments/support-conservative-star-denominator-prime-support.mjs'
       - 'experiments/support-lai-wu-scalar-graph-transfer-obstruction.mjs'
+      - 'experiments/support-companion-horizontal-rational-intercepts.mjs'
       - '.github/workflows/support-high-score-private-gap-rectangles.yml'
 permissions:
   contents: read
@@ -36,3 +37,4 @@ jobs:
       - run: node experiments/support-common-host-typical-prime-congruence-preservation.mjs
       - run: node experiments/support-conservative-star-denominator-prime-support.mjs
       - run: node experiments/support-lai-wu-scalar-graph-transfer-obstruction.mjs
+      - run: node experiments/support-companion-horizontal-rational-intercepts.mjs
