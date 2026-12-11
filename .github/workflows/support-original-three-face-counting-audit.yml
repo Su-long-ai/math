@@ -1,0 +1,16 @@
+name: Actual three-face exact receivers and CRT counting audit
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - 'experiments/support-original-three-face-counting-audit.mjs'
+      - '.github/workflows/support-original-three-face-counting-audit.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-original-three-face-counting-audit.mjs
