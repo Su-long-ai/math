@@ -7021,3 +7021,124 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert.equal(T,16*m*Z.reduce((u,z)=>u+triples.get(z)**2,0));
   console.log('true dispersed four-score complete physical link',{n:raw.length,height:raw.at(-1),H,Z:Z.length,S:S.size,cleanMass,weight:T,allSteps,maxHit});
 }
+
+
+// Read actual roots and integer box coordinates on a nontriangular CRT cycle,
+// including singular prime-power depths and the empty-read closing stage.
+{
+  const gcd=(a,b)=>{a=abs(a); b=abs(b);while(b)[a,b]=[b,a%b];return a;};
+  const eg=(a,b)=>{if(!b)return[a,1n,0n];const[g,x,y]=eg(b,a%b);return[g,y,x-a/b*y];};
+  const crt=(res,bs)=>{
+    const B=bs.reduce((a,b)=>a*b,1n);
+    return mod(res.reduce((sum,v,i)=>{
+      const d=B/bs[i], [g,inverse]=eg(d,bs[i]);assert.equal(g,1n);
+      return sum+v*d*inverse;
+    },0n),B);
+  };
+  const factors=x=>{const out=[];for(let p=2n;p*p<=x;p++){
+    if(x%p)continue;
+    out.push(p);
+    while(x%p===0n)x/=p;
+  }if(x>1n)out.push(x);return out;};
+  const vp=(x,p)=>{if(x===0n)return 99;let e=0;for(;x%p===0n;x/=p)e++;return e;};
+  const pw=(p,e)=>p**BigInt(e);
+  const sum=(xs)=>xs.reduce((a,b)=>a+b,0n);
+  const L=3n;
+  const min=(a,b)=>a<b?a:b;
+  const make=(bs,kind,units=[])=>{
+    const r=bs.length,B=bs.reduce((a,b)=>a*b,1n);
+    if(kind==='cycle'){
+      const w=bs.map((_,j)=>B+crt(bs.map((_,i)=>j===i?1n:j===(i+1)%r?L:0n),bs));
+      for(let i=0;i<r;i++){
+        const support=w.map((v,j)=>v%bs[i]?j:-1).filter(j=>j!==-1);
+        assert.deepEqual(support,[i,(i+1)%r].sort((a,b)=>a-b));
+        assert.equal(gcd(w[(i+1)%r],bs[i]),1n);
+      }
+      return w;
+    }
+    let d=1n;
+    return bs.map((b,i)=>{const v=d*units[i];d*=b;return v;});
+  };
+  let charts=0, residues=0, closed=0, largeDepth=0, partialFrozen=0, fixtures=0;
+  for(const [bs,kind,units] of [
+    [[11n,13n,17n,19n],'cycle',[]],
+    [[5n**7n,7n**4n,11n**2n,13n,17n],'cycle',[]],
+    [[25n,49n,125n,11n,13n],'tri',[2n,-7n,3n,-2n,5n]],
+  ]){
+    const r=bs.length,w=make(bs,kind,units),B=bs.reduce((u,v)=>u*v,1n), ps=factors(B);
+    let states=[[[],0n]];
+    for(const u of w)states=states.flatMap(([a,v])=>[0n,1n,2n].map(d=>[[...a,d],v+u*d]));
+    if(kind==='cycle')assert.equal(new Set(states.map(([,v])=>mod(v,B))).size,states.length);
+    for(const [kappa,x0] of [[0n,175n],[-3n,246n],[1n,-294n]]){
+      const F=x=>x**3n+kappa*x;
+      const c=F(x0)-sum(w);
+      const box=new Set(states.map(([,v])=>v+c));
+      assert.ok(box.has(F(x0)));
+      const chart=x=>ps.map(p=>{
+        if(kappa===0n)return [vp(x,p),0n,3];
+        if(kappa===-3n && mod(x-1n,p)===0n)return[vp(x-1n,p),1n,2];
+        if(kappa===-3n && mod(x+1n,p)===0n)return[vp(x+1n,p),-1n,2];
+        // kappa=1 can have field critical classes; this fixture uses
+        // their complete regular p-adic chart only when derivative is a unit.
+        if(kappa===1n && mod(3n*x*x+1n,p)===0n)return[99,0n,0];
+        return[0,0n,1];
+      });
+      const template=chart(x0);
+      if(template.some(([d])=>d===99))continue;
+      const roots=[];
+      for(let x=-530n;x<=530n;x++){
+        if(!box.has(F(x)))continue;
+        const v=chart(x);
+        if(!v.every(([d,a,m],i)=>d===template[i][0]&&a===template[i][1]&&m===template[i][2]))continue;
+        roots.push(x);
+      }
+      assert.ok(roots.includes(x0));
+      let pref=1n;
+      for(let k=1;k<=r;k++){
+        pref*=bs[k-1];
+        let fr=1n,rho=1n;
+        for(let j=0;j<ps.length;j++){
+          const p=ps[j],[d,,m]=template[j],e=vp(pref,p),freeze=Math.min(e,m*d);
+          fr*=pw(p,freeze);
+          rho*=pw(p,d+e-freeze);
+          if(d>=2&&freeze>0)largeDepth++;
+        }
+        let bound=kind==='cycle'?L:1n, previous=1n;
+        for(let i=0;i<k;i++){
+          let q=kind==='cycle'?gcd(fr,bs[i]):gcd(fr/gcd(fr,previous),bs[i]);
+          assert.equal(bs[i]%q,0n);
+          if(q>1n&&q<bs[i])partialFrozen++;
+          previous*=bs[i];
+          if(kind==='cycle'&&i===r-1){closed++;continue;}
+          if(kind==='tri')q/=gcd(q,units[i]);
+          bound*=(L+q-1n)/q;
+        }
+        const live=new Set([...box].filter(v=>mod(v-F(x0),fr)===0n).map(v=>mod(v,pref)));
+        assert.ok(BigInt(live.size)<=bound);
+        assert.ok(live.has(mod(F(x0),pref)));
+        const lifts=new Map();
+        for(const x of roots){
+          assert.equal(mod(F(x)-F(x0),fr),0n);
+          const c=mod(F(x),pref);
+          if(!lifts.has(c))lifts.set(c,new Set());
+          lifts.get(c).add(mod(x,rho));
+        }
+        for(const set of lifts.values())assert.ok(set.size<=3**ps.length);
+        charts++;residues+=live.size;
+      }
+      fixtures++;
+    }
+  }
+  assert.ok(fixtures>=6&&largeDepth>0&&partialFrozen>0&&closed>0);
+  console.log('actual high-rank CRT cube exposures',{fixtures,charts,residues,largeDepth,partialFrozen,closed});
+  // All possible late offsets for one arbitrary, nonpositional Boolean box.
+  const ws=[655268n,-70838n,320982n,873543n,-151226n,-633093n,424793n,69175n];
+  const B=ws.reduce((a,w)=>a.concat(a.map(x=>x+w)),[0n]), outs=new Set(B);
+  assert.equal(outs.size,256);
+  const H=new Map();
+  for(let x=-40n;x<=40n;x++)for(const y of outs){const c=x**3n+2n*x-y;H.set(c,(H.get(c)||0)+1);}
+  const records=[...H.values()],max=records.reduce((m,x)=>Math.max(m,x),0);
+  assert.ok(max>=2&&max<8);
+  assert.equal(records.reduce((s,x)=>s+x,0),81*outs.size);
+  console.log('all late offsets for fixed Boolean score generators',{axes:8,volume:outs.size,translations:H.size,max});
+}
