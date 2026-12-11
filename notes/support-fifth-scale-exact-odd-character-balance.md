@@ -1,0 +1,38 @@
+# Exact odd-character balance on every original all-positive superlinear ledger
+
+This is a true fifth-scale, strictly superlinear example of **per-level unthinned multiplicative cancellation**. The cancelled modes are the odd modes of a sextic lift (including the quadratic mode) of the centered affine probe. They are **not** the even cubic modes of the previously prescribed Kummer word.
+
+Let \(A=[1,H]\), \(f(x)=x^3\), and fix \(1<a<b<4/3\). Count the original ordered eight-root equalities in the natural \(4+4\) chart: two actual positive four-tuples \(X,Y\) have the same integer score
+\[
+ c=\sum_{i=1}^4X_i^3=\sum_{i=1}^4Y_i^3.
+\]
+Write \(\beta_X=X_1^3+X_2^3\), \(s_X=c-\beta_X\), and use the same definitions for \(Y\). Require all eight roots to differ, the true lag \(k=\beta_X-\beta_Y\ne0\), and a split prime \(p\in[H^a,H^b]\) with \(p\mid k\). Use the **full** proper secant ledger \(\mathcal L_{c,p}\), specified by the following symmetric tests only:
+* the two native scores \(t=\beta_X\bmod p\), \(s=s_X\bmod p\) are units and \(t\ne\pm s\);
+* in the displayed coordinate order the actual rational third intersection on the true level exists and has finite simple good reduction of degree three on this secant, with a new reduced binary value in **each** of its two native cells. Equivalently one can use existence of a valid ordering of the two paired blocks, and count the original ordered octet exactly once in that version.
+
+For any multiplicative character \(\chi_p\) of \(\mathbb F_p^\times\) with \(\chi_p(-1)=-1\), and every **individual** nonempty ledger \(\mathcal L_{c,p}\), one has the exact identity
+\[
+ \sum_{(X,Y)\in\mathcal L_{c,p}}\chi_p(c-2\beta_X)=0.
+\]
+No averaging over \(c\), deep-level hypothesis, balancing, prime relocation, or multiplicity threshold is needed. On \(p\equiv7\bmod12\) this gives, on the same genuine probe \(h=-2\), a perfect quadratic gap and simultaneous vanishing of odd frequencies \(1,3,5\) of any primitive sextic lift. The even frequencies \(2,4\), genuinely cubic, are not asserted to vanish.
+
+## 1. An exact physical involution
+
+Apply \(P:(1,2,3,4)\mapsto(3,4,1,2)\) to **both** true positive quartets, keeping their order as source and target. The two quartets remain on the exact same original integer \(c\), their true lag changes from \(k\) to \(-k\), and \(p\) remains the same. The two native cells are swapped. The rational secant is carried to the rational secant by the same coordinate permutation, with exactly the same third-intersection parameter and nonzero leading coefficient. Both distinct endpoints, affine finiteness, simplicity, and both genuine changed binary scores persist. In the existential-order convention the set of permitted relative permutations is conjugated by \(P\), giving the same conclusion without choosing an asymmetric representative. This is a bijection of the **full original** ledger at the very same \((c,p)\), and \(c-2\beta_X\) changes sign. The original \(t\ne s\) gate makes the argument a unit, not a zero-extended artefact. No distinct-root ordered record is fixed by \(P\). The cancellation remains true with any pairwise \(P\)-invariant nonnegative weight or additional invariant geometric gate; an arbitrary separately chosen orientation/section need not have it.
+
+## 2. The family has a non-negligible fraction of the original eighth moment
+
+Use the [true lag mass theorem](support-fifth-scale-superlinear-native-match-mass.md) with primes \(p\equiv7\bmod12\). Its fixed-period CRT argument applies to this fixed arithmetic progression: for all but finitely many primes the fixed period is coprime to \(p\), so only the reciprocal prime weight changes, to \(\frac14\log(b/a)+o(1)\) by [Williams' arithmetic progression Mertens theorem](https://people.math.carleton.ca/~williams/papers/pdf/057.pdf). To place the lag proof in this **all-positive** exact-\(c\) chart, take two pairs of binary blocks with lags \(k\) and \(-k\). At either lag the actual representation multiplicity is \(R_4(k)\); their equality means precisely \(\sum X_i^3=\sum Y_i^3\). This is only a re-indexing of the same genuine ordinary eighth-moment octets. Improper octets and \(k=0\) were already excluded at negligible marked cost.
+
+For clarity, the full-geometry argument in [the separate signed-cut proof, §§1--4](support-fifth-scale-superlinear-full-transverse-mass.md) applies directly to this target chart. This is a reapplication to all-positive quartets, **not** a claim that a signed crossing has the same third point after changing signs. Its pieces are insensitive to the change:
+1. All four source scores \(x^3+y^3\) or their complements are now positive. The Eisenstein-norm bound for a zero residue, the smooth binary incomplete bound at either unit score, and the \(L\) divisor bound for the **known positive** exact target complement still give \(o(H^5)\) total losses for \(t,s\) units, \(t\ne\pm s\).
+2. Both binary pole and tangent estimates held for each signed raw interval; the positive intervals are a special case. The whole pole proof uses differences in \([-2H,2H]\), exact nonzero complementary lag, and a binary norm in the real midpoint sums. None requires opposite signs between the two blocks.
+3. The four relative-order identities and the nine rational slope responses use \(A_1+A_2\) and the two actual signed raw midpoint ratios; sign choices were arbitrary. The first binary match surface and its two rational nonconstancy fixtures are unchanged here. Counting short lattices, or actual second sums in long lattices, uses only bounded raw intervals, true nonzero discrepancy, and unit flags. It follows that the set with no geometry-live displayed order has \(o(H^5)\) marks, even in this fixed all-positive chart.
+
+Thus the existential-order ledger has \(\gg H^5\) total true \((X,Y,p)\)-marks. The displayed-order variant also has \(\gg H^5\): the four relative permutations act bijectively on the original candidate inventory (they preserve \(c,p,k\)), and each existential record corresponds to at least one live displayed order, with multiplicity at most four. By the ordinary interval Hua/Boklan upper in the lag proof, \(T_8(A)\asymp H^5\); each nonzero lag of height \(O(H^3)\) has \(O(1)\) bank prime factors. These are therefore genuinely non-negligible original octets as well as marks, not an isolated collection of exceptional bins.
+
+If critical height is needed, simultaneously replace each raw letter \(x\) by \(Dx\) with \(D\asymp H\), all \(p\) in this bank prime to \(D\). The exact scores, \(c\), and centered probe are multiplied by \(D^3\); distinctness, cut geometry, bank divisibility, and cancellation survive. The multiplying character factor \(\chi_p(D^3)\) is global and harmless (not generally \(1\) for an odd sextic character).
+
+## 3. Boundary of the symmetry argument
+
+For a primitive sextic character at \(p\equiv7\bmod12\), multiplication by \(-1\) adds \(3\) to the character exponent. An invariant distribution pairs opposite exponents but can still be supported on a single such pair, leaving its cubic part completely concentrated. The fixed two-block swap cannot give a nontrivial cubic eigenvalue: its square is the identity and \(\mu_3\) has no nonidentity element of order \(2\). In the earlier **fixed sign** \(2+2\) quartet chart on positive input, exchanging the two same-sign blocks instead requires a sign-reflection or changes \(c\); do not apply this precise per-level conclusion to that chart or its independently thinned roster. The result also gives no bound on an original additive phase, nor an unrestricted \(n^5\) upper. It isolates the remaining even-character issue on full ledgers without conflating it with transported priors.
