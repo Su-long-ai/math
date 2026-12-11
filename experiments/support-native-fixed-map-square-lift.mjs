@@ -165,3 +165,55 @@ function ordinary(q0,d){
 }
 ordinary(2200n,0n);
 ordinary(3000n,173n);
+
+
+function hybrid(R,dp,dR){
+  assert(isPrime(R)&&R!==p);
+  const admissible=good.filter(z=>mod(z.u+dR,R)!==0n);
+  const tables=Array.from({length:4},(_,k)=>{
+    const O=new Map();
+    for(let i=0;i<admissible.length;i++){
+      const {x,u:old}=admissible[i];
+      for(const [gp,u,v] of pairLattice(x[0],x[1],k,dp)){
+        if(mod(c(x[0]+p*u)+c(x[1]+p*v)-old,R)!==dR)continue;
+        const gR=mod(c(x[0]+p*u)-c(x[0]),R),key=String(gp)+":"+String(gR);
+        if(!O.has(key))O.set(key,new Set());O.get(key).add(i);
+      }
+    }
+    return O;
+  });
+  const subset=tables.map((m,j)=>[...m].filter(([,s])=>j!==0||s.has(0))
+       .sort((a,b)=>b[1].size-a[1].size).slice(0,5));
+  let result=0,win;
+  const cnt=(sets)=>{let n=0;for(const a of sets[0])for(const b of sets[1])for(const x of sets[2])for(const y of sets[3])
+    if(new Set([a,b,x,y]).size===4)n++;return n;};
+  for(const a of subset[0])for(const b of subset[1])for(const x of subset[2])for(const y of subset[3]){
+    const z=[a,b,x,y],n=cnt(z.map(e=>e[1]));
+    if(n>result){result=n;win=z;}
+  }
+  assert(result>0);
+  const dig=win.flatMap(([g])=>{
+    const [a,b]=g.split(":").map(BigInt);return [[a,b],[mod(dp-a,p),mod(dR-b,R)]];
+  });
+  const maps=dig.map(([gp,gR],j)=>{
+    const out=new Map();
+    for(const x of raw)for(const u of windows[j])if(mod(coeff(x)*u,p)===gp&&mod(c(x+p*u)-c(x),R)===gR){
+      assert(!out.has(x));out.set(x,x+p*u);
+    }
+    assert(out.size<=2*N);return out;
+  });
+  let n=0, exact=0;
+  const z=win.map(e=>e[1]);for(const a of z[0])for(const b of z[1])for(const x of z[2])for(const y of z[3]){
+    if(new Set([a,b,x,y]).size<4)continue;
+    const rs=[a,b,x,y].map(i=>admissible[i]);
+    const D=rs.map(({x,u},i)=>c(maps[2*i].get(x[0]))+c(maps[2*i+1].get(x[1]))-u);
+    assert(D.every(d=>mod(d,p*p)===p*dp&&mod(d,R)===dR));
+    assert(D.every(d=>mod(d-D[0],p*p*R)===0n));
+    n++;exact+=Number(new Set(D).size===1);
+  }
+  assert.equal(n,result);
+  console.log(JSON.stringify({read:'native square and independent ordinary prime at once',p:String(p),R:String(R),
+     dp:String(dp),dR:String(dR),addedRoots:maps.reduce((n,m)=>n+m.size,0),retainedTrueRecords:n,exactCommonDefect:exact}));
+}
+hybrid(5n,0n,1n);
+hybrid(7n,173n,2n);
