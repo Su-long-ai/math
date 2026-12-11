@@ -26,33 +26,39 @@ function fixture(p,b,n) {
     if(!byExact.has(score))byExact.set(score,[]);
     byExact.get(score).push(pair);allPairs.push(pair);
   }
-  let best=null;
-  for(let c=1;c<=850&&!best;c++){
-    if(c%p===0)continue;
-    const box=Array.from({length:p},()=>[]);
-    for(const P of allPairs){
-      const others=byExact.get(P.score-c);
-      if(!others)continue;
-      for(const Q of others) {
-        const U=P.roots.concat(Q.roots);
-        if(new Set(U.map(x=>x.r)).size===4)box[P.r].push(U);
+  const byBin=Array.from({length:p},()=>[]);
+  for(const P of allPairs)byBin[P.r].push(P);
+  let state=((p*1519+Math.abs(b)*31)^0x13579bdf)>>>0;
+  const rand=(q)=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state%q;};
+  let best=null,maxTargets=0;
+  for(let sample=0;sample<90000&&!best;sample++){
+    const P=allPairs[rand(allPairs.length)],Q=allPairs[rand(allPairs.length)];
+    const t=P.r,c=P.score-Q.score;
+    if(c%p===0||P.r===Q.r||mod(P.r+Q.r,p)===0)continue;
+    const U=P.roots.concat(Q.roots), no=new Set(U.map(x=>x.r));
+    if(no.size!==4)continue;
+    const targets=[];
+    for(const B of byBin[t]){
+      if(B.roots.some(x=>no.has(x.r)))continue;
+      const other=byExact.get(B.score-c);
+      if(!other)continue;
+      for(const D of other){
+        const V=B.roots.concat(D.roots);
+        if(new Set(V.map(x=>x.r)).size!==4||V.some(x=>no.has(x.r))||!proper(U,V))continue;
+        targets.push(V);
       }
     }
-    for(let t=1;t<p&&!best;t++){
-      const L=box[t];
-      if(L.length<4||mod(c-t,p)===t)continue;
-      for(const U of L.slice(0,20)) {
-        const no=new Set(U.map(x=>x.r));
-        const targets=L.filter(V=>V.every(y=>!no.has(y.r))&&proper(U,V));
-        if(targets.length<3)continue;
-        const dev=targets.map(V=>new Set(V.map(x=>x.r)));
-        let match=null;
-        for(let i=0;i<dev.length;i++)for(let j=i+1;j<dev.length;j++)
-          if([...dev[i]].every(x=>!dev[j].has(x)))match=[i,j];
-        if(match){best={p,b,n,A,c,t,U,targets,match};break;}
-      }
+    maxTargets=Math.max(maxTargets,targets.length);
+    if(targets.length<3)continue;
+    const dev=targets.map(V=>new Set(V.map(x=>x.r)));
+    let match=null, collision=false;
+    for(let i=0;i<dev.length;i++)for(let j=i+1;j<dev.length;j++){
+      if([...dev[i]].every(x=>!dev[j].has(x)))match=[i,j];
+      else collision=true;
     }
+    if(match&&collision)best={p,b,n,A,c,t,U,targets,match};
   }
+  console.log(JSON.stringify({search:p,b,n,maxTargets,found:!!best}));
   assert.ok(best,'actual genuine integer fixed-source roster required');
   return best;
 }
@@ -163,6 +169,6 @@ function run(ctx){
   }
   return {p,b,n,c,t,source:U.map(x=>x.x),targets:targets.length,disjointTargets:match.map(j=>targets[j].map(x=>x.x)),colors:colors.map(L=>L.length),maxOcc,modeChecks,completionChecks,momentChecks,observedWords:wordUsed.size};
 }
-const pure=run(fixture(43,0,180)),mixed=run(fixture(31,-7,150));
+const pure=run(fixture(61,0,310)),mixed=run(fixture(43,-7,240));
 console.log(JSON.stringify({pure,mixed}));
 console.log('PASS actual fixed-source matching, private Kummer orders, real pair-anchor completion and low-degree moments');
