@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 from itertools import combinations
-from math import ceil, cos, gcd, sin, sqrt, tau
+from math import ceil, cos, gcd, prod, sin, sqrt, tau
 
 
 A = tuple(range(1, 17))
@@ -151,6 +151,139 @@ def whole_generator(p, q, ell):
           f"one true root box={root_box}")
 
 
+def kernel_axis_rebase():
+    # Literal cubes with a deliberately huge representation. Its unused
+    # coordinate label is divisible by EVERY actual prime in the bank.
+    bank = [p for p in range(100, 1100)
+            if all(p % b for b in range(2, int(p**0.5)+1))]
+    huge = prod(bank)
+    H = (3, 3, 2)
+    old = (huge, 13-huge, 124)
+    roots = (1, 3, 5)
+    coords = ((0,0,0), (2,2,0), (0,0,1))
+
+    def phys(c, g):
+        return sum(a*b for a,b in zip(c,g))
+
+    def box_support(g):
+        return {phys((i,j,k),g) for i in range(H[0]) for j in range(H[1])
+                for k in range(H[2])}
+
+    labels = tuple(x**3 - roots[0]**3 for x in roots)
+    assert tuple(phys(c,old) for c in coords) == labels
+    assert len(box_support(old)) == prod(H)
+    assert all(huge % p == 0 for p in bank)
+    # Pivot on columns 2,3 in the two nonzero real rows: determinant 2.
+    # The free residue mod determinant preserves integrality; add a bounded
+    # determinant multiple so no unused box coordinates collide either.
+    det = 2
+    first = old[0] % det + det*201
+    assert (labels[1]-2*first) % det == 0
+    new = (first, (labels[1]-2*first)//det, labels[2])
+    assert len(box_support(new)) == prod(H)
+    assert tuple(phys(c,new) for c in coords) == labels
+    assert max(map(abs,new)) < 500
+    assert max(sum(t % p == 0 for p in bank)
+               for t in box_support(new) if t) < 4
+    print(f"proper huge/rebased hosts: old stride digits={len(str(huge))}, "
+          f"old stride divides bank={len(bank)}, rank-minor={det}, rebase={new}")
+
+
+def kernel_axis_small_primary():
+    # Both genuine angular factors, but use the high-powered BOX kernel
+    # rather than H' to charge the nonunit axes.
+    p, q, m = 17, 1009, 192
+    modulus = p*q
+    h = (3, 2)
+    g = (7, 26)
+    box_vol = prod(h)
+    ascores = (1, 8, 27, 64)  # cubes of 1,2,3,4
+    bscores = ascores[:-1]
+    assert {a - bscores[0] for a in bscores} <= {
+        j*g[0]+k*g[1] for j in range(h[0]) for k in range(h[1])}
+    assert m > 10*p and box_vol*m*12 < modulus
+
+    def one_coord(v):
+        step = Counter(j-k for j in range(v) for k in range(v))
+        out = {0:1.0}
+        for _ in range(2*m):
+            nxt = defaultdict(float)
+            for j,a in out.items():
+                for k,b in step.items():
+                    nxt[j+k] += a*b/v**2
+            out = nxt
+        return out
+
+    kernel = defaultdict(float)
+    for t,a in one_coord(h[0]).items():
+        for u,b in one_coord(h[1]).items():
+            kernel[g[0]*t + g[1]*u] += a*b
+    central = kernel[0]
+    assert_close(sum(kernel.values()), 1)
+    assert central > 1/(box_vol*m)
+    # Exact projected coefficient comparison on all names from actual
+    # double convolutions of the true B fourth-power spectral support.
+    box_names = set(lag_hist(bscores))
+    actual_shifts = {a+b for a in box_names for b in box_names}
+    worst = min(kernel[t]/central for t in actual_shifts)
+    assert worst > 0.90
+
+    def dprod(ell):
+        out = 1.0
+        for v,s in zip(g,h):
+            phases = [tau*((a*v*ell) % modulus)/modulus for a in range(s)]
+            out *= (sum(cos(z) for z in phases)**2
+                    + sum(sin(z) for z in phases)**2)/s**2
+        return out
+
+    kernel_grid = [dprod(ell)**(2*m) for ell in range(modulus)]
+    for v in (p,q):
+        claimed = v*sum(a for t,a in kernel.items() if t % v == 0)
+        counted = sum(kernel_grid[j*(modulus//v)] for j in range(v))
+        assert_close(claimed, counted)
+        remainder = v*sum(a for t,a in kernel.items() if t and t % v == 0)
+        assert_close(counted, v*central + remainder)
+        assert remainder <= 1.01
+    assert_close(sum(kernel_grid)/modulus,
+                 sum(a for t,a in kernel.items() if t % modulus == 0))
+
+    # One actual near-full interval fixed before searching the shift.
+    # Every A-score phase is at most 64/600 turns from 0 on this interval.
+    # Its H' sample folds actual midpoint pairs only after pairing.
+    assert cos(tau*max(ascores)/600) > 0.77
+    N = 4*modulus
+    live = [[] for _ in range(4)]
+    for i in range(N):
+        j = min(2*i+1, 2*N-(2*i+1))
+        if 600*j <= 2*N:
+            live[i % 4].append((i, fsq(bscores,2*i+1,2*N)**2))
+    hh = [0.0]*modulus
+    for row in live:
+        for i,x in row:
+            for j,y in row:
+                hh[((j-i)//4) % modulus] += x*y/N
+    nn = len(ascores)**8
+    joint = [(v/hh[0])**2*(fsq(ascores,j,modulus)**4/nn)**2*kernel_grid[j]
+             for j,v in enumerate(hh)]
+    bad = {j for j in range(modulus) if gcd(j,modulus) > 1}
+    bad_sum = sum(joint[j] for j in bad)
+    weighted_bound = sum(kernel_grid[j] for j in bad)
+    good_sum = sum(joint)-bad_sum
+    assert 0 < bad_sum <= weighted_bound < good_sum
+    ell = max((j for j in range(modulus) if j not in bad),key=joint.__getitem__)
+    delta = min(ell,modulus-ell)/modulus
+    assert 2/600-delta > 0  # asserts positive true interval overlap independent of sample
+    assert min(hh[ell]/hh[0], fsq(ascores,ell,modulus)**0.5/len(ascores)) > 0.85
+    assert min((v*ell) % modulus for v in g) > 0
+    assert max((s-1)*min((v*ell) % modulus,(-v*ell) % modulus)/modulus
+               for v,s in zip(g,h)) < 0.004
+    print(f"kernel-first axes p={p},q={q},m={m}: m/p={m/p:.4f}, "
+          f"J*B_m={modulus*central:.4f}, compact-shift min ratio={worst:.7f}")
+    print(f"d={ell}/{modulus}; angular unit mass={good_sum:.7f}, "
+          f"nonunit actual={bad_sum:.7f}, kernel upper={weighted_bound:.7f}; "
+          f"true shared overlap={2/600-delta:.8f}")
+
+
 def main():
     ra, rb = lag_hist(A3), lag_hist(B3)
     assert sum(ra.values()) == len(A)**4 and sum(rb.values()) == len(B)**4
@@ -259,6 +392,8 @@ def main():
     print(f"Hprime={corr(g,ell):.8f}; sampled hits={hits}; certified overlap={cert_overlap:.8g}")
     print(f"axis p,q charge={axis[p]:.8f},{axis[q]:.8f}; union={all_axes:.8f}")
     whole_generator(p, q, ell)
+    kernel_axis_rebase()
+    kernel_axis_small_primary()
 
 
 if __name__ == "__main__":
