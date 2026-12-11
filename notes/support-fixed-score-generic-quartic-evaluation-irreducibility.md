@@ -70,3 +70,18 @@ Indeed in the complementary bounded-site branch \(N=P(t)\) itself has polynomial
       =R^4+e_2(v)R^2-e_3(v)R+e_4(v).
 \]
 Thus \((256N)^{1/4}=|R|+O(M^2/|R|)\), which determines \(|R|\) as the unique nearest integer; try both signs of \(R\). With \(C\) an absolute sufficiently large constant, all three displayed lower coefficients have magnitude \(<|R|/4\). Take balanced remainders modulo \(|R|\), dividing by the **signed** \(R\) after removing each digit, to recover \(e_4(v),-e_3(v),e_2(v)\) exactly. Along with \(e_1(v)=0\) this recovers the centered multiset. For any ordering, the real score equation \(\sum_i F((v_i+\sigma)/4)=s\) is a nonzero cubic in \(\sigma\) with fixed nonzero leading coefficient, and hence has at most three candidates. Neither selecting the sites nor factoring the giant value \(N\) is needed. This improvement does not supply a horizontal graph meeting any large part of an actual level.
+
+
+## If the actual raw sum is given, reflection is the unique extra graph
+
+Keep the depressed normalization \(F(y)=y^3+\kappa y\). Additionally fix the actual first raw sum \(A=\sum y_i\), and assume \((A,s)\ne(0,0)\). On the corresponding ordered function field the only additional irreducible nonvertical graph that can admit a rational site is
+\[
+ H(Z,W)=W+\tfrac13(A-2Z)\big(F(A-Z)+F(Z)-s\big).
+\]
+This graph is the genuine reflection identity: its composition is \(P(A-Z)\), whose four rational sites are \(A-y_i\), i.e. the sums of the other three actual roots. Here the zero-value gate is still applied at any arithmetic site, just as before.
+
+For the proof, the symmetric level has two free variables \(b,d\), and the same coordinate change \(W=P(Z)\) gives its symmetric incidence over \(k(H)(b)\). In the shifted pencil \(a=A-4z,\ c=A-2z\). The two possible common roots of numerator and denominator are at \(U=0,c\): \(R_a(0)=w\) and \(R_a(c)=P(A-z)\). They account for the zero and reflection graphs, respectively, since
+\[
+ 3\big(P(A-z)-P(z)\big)=(A-2z)\big(F(A-z)+F(z)-s\big).
+\]
+Away from those graphs, \(z\) remains transcendental and the pole pattern and imprimitivity test are unchanged. Indeed the deck transformation in original coordinates must be \(Y\mapsto A-Y\). Its required equality of cubic coefficients would imply \(A=0\). In that case \(s\ne0\) and the nonzero odd term \(-sY/3\) of \(P(Y)\) excludes the symmetry. Thus the generic \(S_4\) ordering argument still applies, giving irreducibility of the composition. The unrestricted symmetric level itself has this same \(S_4\) ordering cover, as is also seen by keeping \(z,w\) free instead of imposing a graph. The ordered raw level is geometrically integral: the defining plane and cubic give components of dimension two and all must dominate the symmetric level under the finite ordering map. The excluded \((A,s)=(0,0)\) case has the familiar opposite-pair degeneracy. This uniqueness does not select or compress the late raw-sum name \(A\).
