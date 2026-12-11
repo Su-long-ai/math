@@ -182,7 +182,7 @@ console.log({discriminants:discr,poleLinearRemainders:pole,coefficientObstructio
         if(mod(f(x,bb)+f(y,bb)-t,p)===0&&mod(cube(x)+cube(y),p)!==0)a.push([x,y]);
       return a;
    };
-   const phys=by(1).flatMap(x=>by(2).map(y=>x.concat(y)));
+   const phys=by(1).flatMap(x=>by(bb===0?mod(8,p):2).map(y=>x.concat(y)));
    const ws=P=>mu.map(z=>mod(P[0]+z*P[1],p));
    const zs=P=>mu.map(z=>mod(P[2]+z*P[3],p));
    const invs=a=>a.map(z=>inv(z,p));
