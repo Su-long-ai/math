@@ -7971,3 +7971,70 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     rawHashesPureCube:true,originalPClean:true,enlargedDoesNotClaimPClean:true
   });
 }
+
+/* Genuine mixed nonpure path and reverse-mode critical profile/count identities. */
+{
+  const ff=(x,k)=>x*x*x+k*x;
+  const rec=(A,k)=>{
+    const [a,b,x,y]=A, c=ff(a,k)+ff(b,k)-ff(x,k)-ff(y,k), h=a+b-x-y;
+    const J=a*a+b*b+x*x+y*y,D=a*a+b*b-x*x-y*y,w=a+b+x+y;
+    return {c,h,J,D,w};
+  };
+  const reverse=(A,s)=>A.map((x,i)=>i<2?x+s:x-s);
+  const whole=(A,s)=>A.map(x=>x+s);
+  let vertices=0, pureStrict=0, normBranch=0;
+  for(const kap of [0,-12,5])for(let a=-9;a<=9;++a)for(let b=a+1;b<=9;++b)
+    for(let x=-9;x<=9;++x)for(let y=x+1;y<=9;++y){
+      const A=[a,b,x,y];if(new Set(A).size!==4)continue;
+      const {c,h,J,D,w}=rec(A,kap); if(c===0)continue;
+      assert.equal(0+w*(6*D-3*h*w),8*c-6*h*J+h**3-8*kap*h);
+      const t=-3, eps=rec(reverse(A,t),kap).c-c;
+      assert.equal(eps,4*t**3+3*h*t*t+(3*J+4*kap)*t);
+      if(kap===0){assert(3*J>3*h*h/4);++pureStrict;}
+      if(w*(6*D-3*h*w)===0){
+        if(w===0)assert.equal((a-b)**2+(x-y)**2,2*J-h*h/2);
+        else{
+          assert.equal((a-b)**2,(x-y)**2);
+          assert.equal(w*w+4*(a-b)**2,4*J-h*h);
+        }
+        ++normBranch;
+      }
+      ++vertices;
+    }
+  assert(vertices>10000&&pureStrict>1000&&normBranch>0);
+  const kap=-12,W=[-76,-74,-70,-68],R=[-38,-34,34,38], old=rec(W,kap).c;
+  assert.equal(old,-186624);assert.equal(rec(R,kap).c,old);
+  assert.equal(new Set([...W,...R]).size,8);
+  assert.deepEqual([rec(W,kap).h,rec(W,kap).D],[-12,1728]);
+  const critical=reverse(R,36); assert.deepEqual(critical,[-2,2,-2,2]);
+  assert.equal(3*rec(critical,kap).J+4*kap,0);
+  let live=0;
+  for(let t=2;t<=8;++t){
+    const SW=whole(W,72+9*t**3), SR=reverse(R,36-9*t*t);
+    assert.equal(rec(SW,kap).c,-2916*t**6);
+    assert.equal(rec(SR,kap).c,rec(SW,kap).c);
+    const positive=[...SW,...SR].map(x=>x+1000);
+    assert(positive.every(x=>x>0));assert.equal(new Set(positive).size,8);
+    ++live;
+  }
+  const boundedProfiles=[];
+  for(let a=-4;a<=4;++a)for(let b=a+1;b<=4;++b)
+    for(let x=-4;x<=4;++x)for(let y=x+1;y<=4;++y)
+      if(a*a+b*b+x*x+y*y===16)boundedProfiles.push([a,b,x,y]);
+  let validCritical=0;
+  for(const B of boundedProfiles){
+    const actual=[];
+    for(let r=-100;r<=100;++r){
+      const original=reverse(B,-r);
+      if(rec(original,kap).c===old&&new Set(original).size===4)actual.push(r);
+    }
+    assert(actual.length<=3);
+    validCritical+=actual.length;
+  }
+  assert(validCritical>0);
+  console.log('genuine nonpure mixed conserving cubic path and finite critical profiles',{
+    factoredProperVertices:vertices,pureStrict,normBranch,stableParameters:live,
+    boundedProfiles:boundedProfiles.length,validCritical,old,
+    mixedPathNotAFullRectangle:true
+  });
+}
