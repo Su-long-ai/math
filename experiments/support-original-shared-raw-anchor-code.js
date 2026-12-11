@@ -32,14 +32,32 @@ function findCollisions(f) {
   return out;
 }
 function fixture(f,coll,p) {
-  const edges=[], owners=new Map(), distinct=new Set();
+  const edges=[], owners=new Map(), distinct=new Set(), b=f[1]-1;
+  const dp=x=>3*x*x+b;
+  const goodBinary=(a,d)=>md(a**3+d**3,p)&&
+    md(pow(md(dp(d),p),3,p)-pow(md(dp(a),p),3,p),p)&&
+    md(3*(a*md(dp(d),p)**2+d*md(dp(a),p)**2),p);
   for(const {s,row,t} of coll){
     if(new Set(row.concat(t).map(x=>md(f[x],p))).size!==8)continue;
     for(const l of pairs)for(const r of pairs){
       const x=slots(row,l),y=slots(t,r),g=x.map(z=>f[z]),h=y.map(z=>f[z]);
       const k=g[0]+g[1]-h[0]-h[1],c=g[0]+g[1]-h[2]-h[3];
       if(!k||md(k,p)||!c||!md(c,p))continue;
-      const E={x,y,g,h,k,c,s,U:[x[0],x[1],y[2],y[3]],V:[y[0],y[1],x[2],x[3]],D:g.map((a,i)=>a-h[i]),key:s+':'+row+':'+t};
+      const t0=md(g[0]+g[1],p),s0=md(-h[2]-h[3],p), c0=md(c,p);
+      if(!t0||!s0||t0===s0||md(t0+s0,p)===0)continue;
+      if(!md(27*t0*t0+16*b**3,p)||!md(27*s0*s0+16*b**3,p)||
+         !md(27*c0*c0+16*b**3,p)||!md(27*c0*c0+64*b**3,p))continue;
+      const X=[x[0],x[1],-y[2],-y[3]],Y=[y[0],y[1],-x[2],-x[3]];
+      if(![X.slice(0,2),X.slice(2),Y.slice(0,2),Y.slice(2)].every(t=>goodBinary(...t)))continue;
+      const dd=X.map((u,i)=>Y[i]-u), A=vals(dd.map(u=>u**3));
+      const C=vals(dd.map((u,i)=>dp(X[i])*u));
+      if(!md(A,p)||!md(C,p)||!md(C-A,p))continue;
+      const lambda=md(md(C,p)*pow(md(A,p),p-2,p),p);
+      const R=X.map((u,i)=>md(u+lambda*dd[i],p));
+      const first=md(score(R[0],b)+score(R[1],b),p), second=md(score(R[2],b)+score(R[3],b),p);
+      if(first===t0||second===s0)continue;
+      assert.equal(md(first+second,p),c0);
+      const E={x,y,g,h,k,c,s,geometry:{t0,s0,c0,lambda,R,first,second},U:[x[0],x[1],y[2],y[3]],V:[y[0],y[1],x[2],x[3]],D:g.map((a,i)=>a-h[i]),key:s+':'+row+':'+t};
       edges.push(E); distinct.add(E.key);const lease=owners.get(E.U.join(','))||[];lease.push(E);owners.set(E.U.join(','),lease);
     }
   }
@@ -140,6 +158,8 @@ function test(b){
     assert.equal(new Set(T.x.concat(T.y)).size,8);
     assert.equal(new Set(T.g.concat(T.h).map(x=>md(x,p))).size,8);
     assert.equal(md(T.k,p),0);assert.notEqual(T.k,0);
+    assert(T.geometry&&T.geometry.lambda!==0&&T.geometry.lambda!==1);
+    assert.notEqual(T.geometry.first,T.geometry.t0);assert.notEqual(T.geometry.second,T.geometry.s0);
     assert.equal(T.D[0]+T.D[1],T.k);assert.equal(T.D[2]+T.D[3],-T.k);
     assert(T.D.every(x=>md(x,p)!==0));
     assert(anchors.every(({a,b})=>!T.x.concat(T.y).includes(a)&&!T.x.concat(T.y).includes(b)));
