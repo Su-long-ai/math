@@ -107,6 +107,17 @@ cover any *fixed finite collection* of these charts, by averaging the
 sum of the bad masses and taking a finite union. This does not assert
 all orderings for an arbitrary fixed $\xi$.
 
+The estimates are uniform on the stated physical head lower bounds.
+Thus if several eligible old configurations are themselves sampled
+with any pre-fresh original probability, average over that configuration
+as well. One common integer $\xi$ and one common actual fresh prime
+$q$ then work for all but the indicated power-small fraction of that
+**weighted** old population, with the appropriate menu thresholds and
+fixed-power slack. The old prime, angle, and actual roots remain those
+of each configuration. This is Fubini on the positive ledgers, not a
+union assertion for every head, and it does not make different old
+angles equal.
+
 ## 3. Literal $c$ gives a quantitative improvement at a superlinear prime
 
 Keep precisely $(c,v,y,z)$, with no affine correction. For a
