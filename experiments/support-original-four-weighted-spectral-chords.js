@@ -7400,10 +7400,13 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     assert(roots.every(x=>x>=BigInt(n*n)/3n && x<=3n*BigInt(n*n)));
     const bp=new Map();
     for(const x of roots)for(const y of roots)add(bp,cube(x)+cube(y),1n);
-    const qk=[...bp].filter(([u])=>u%p===0n).reduce((a,[u,w])=>a+w*(bp.get(u+k)??0n),0n);
+    const liveK=[...bp].filter(([u])=>bp.has(u+k)).map(([u,w])=>[u,w*bp.get(u+k)]);
+    const qk=liveK.filter(([u])=>u%p===0n).reduce((a,[u,w])=>a+w,0n);
     assert(qk>=4n*BigInt(rows.length));
     const sw=new Map();
-    let good=0, depthLoss=0, subsumLoss=0, qOff=0;
+    let good=0, depthLoss=0, subsumLoss=0, qOff=0, exactHead=0, nonzeroHead=0;
+    const scoreResidue=new Map(roots.map(x=>[mod(cube(x),p),x]));
+    const fixedForecast=new Map(rows.map((r,i)=>[r.x[2],i%2 ? 0n : r.v]));
     for(const e of rows)for(const f of rows){
       if(e===f)continue;
       const c=f.v-e.v;
@@ -7421,12 +7424,21 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       }
       if(!proper){++subsumLoss;continue;}
       add(sw,c,16n); ++good;
+      // Ordered chords V_e,U_e,V_f,U_f, equality score1+score4=score2+score3.
+      // A single fixed table on their first three heads, independently of the checked p.
+      const heads=[e.x[2],e.x[0],f.x[2]], mates=[e.x[3],e.x[1],f.x[3]];
+      const val=e.v-fixedForecast.get(heads[0]), rr=mod(e.v,p);
+      assert.equal(val%p,0n);
+      if(val===0n){++exactHead;assert.equal((e.u-e.v)%p,0n);assert.notEqual(e.u-e.v,0n);}
+      else ++nonzeroHead;
+      for(let i=1;i<=2;++i)assert.equal(scoreResidue.get(mod(rr-cube(heads[i]),p)),mates[i]);
+      assert.equal(e.u+f.v-e.v,cube(f.x[0])+cube(f.x[1]));
     }
     assert(good>=rows.length**2/2);
-    assert(qOff<=2*rows.length);
+    assert(qOff<=2*rows.length); assert(exactHead>0 && nonzeroHead>0);
     for(const [c,w] of sw){
       let rho=0n;
-      for(const [u,z] of bp)rho+=z*(bp.get(u+k)??0n)*(bp.get(u+c)??0n)*(bp.get(u+c+k)??0n);
+      for(const [u,z] of liveK)rho+=z*(bp.get(u+c)??0n)*(bp.get(u+c+k)??0n);
       assert(rho>=w);
     }
     for(const pp of [p,q]){
@@ -7458,7 +7470,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
         assert(size<=BigInt(n));volume+=mass;
         const D=new Map([...H].filter(([u])=>G(u)===0n));
         const E=S2(conv(H,H)), E0=S2(conv(D,D));
-        assert(E>E0 || E===E0);
+        assert(E>=E0);
         assert(E-E0<=4n*mass*BigInt(n*n)*Fmax);
         paid+=E-E0;integerRoots+=E0;
       }
@@ -7471,7 +7483,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     }
     assert(paid>0n && integerRoots>0n && volume>0n && maxTag>0);
     console.log('actual proper switched cell and pooled centre charge',{
-      ...C,n,k:String(k),qk:String(qk),good,depthLoss,subsumLoss,qOff,distinctC:sw.size,
+      ...C,n,k:String(k),qk:String(qk),good,depthLoss,subsumLoss,qOff,exactHead,nonzeroHead,distinctC:sw.size,
       paid:String(paid),integerRoots:String(integerRoots),volume:String(volume),maxTag
     });
   }
