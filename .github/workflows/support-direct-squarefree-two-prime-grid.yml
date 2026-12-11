@@ -1,0 +1,15 @@
+name: Direct squarefree two-prime physical grid
+on:
+  push:
+    branches:
+      - support/direct-squarefree-two-prime-grid-regression
+    paths:
+      - 'notes/support-direct-squarefree-two-prime-grid.md'
+      - 'experiments/support_direct_squarefree_two_prime_grid.py'
+      - '.github/workflows/support-direct-squarefree-two-prime-grid.yml'
+jobs:
+  crossed-native-axes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/support_direct_squarefree_two_prime_grid.py
