@@ -1,0 +1,16 @@
+name: Exact native second-digit flexibility and third-digit receiver
+on:
+  push:
+    branches: [research/support-fresh-pricing]
+    paths:
+      - 'experiments/support_native_p_true_hensel_digit_receiver.js'
+      - '.github/workflows/support-native-p-true-hensel-digit-receiver.yml'
+permissions:
+  contents: read
+jobs:
+  physical-digits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support_native_p_true_hensel_digit_receiver.js
