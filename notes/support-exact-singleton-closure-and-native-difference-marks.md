@@ -1,0 +1,78 @@
+# Singleton closure, uniform phase rigidity, and actual two-word native marks
+
+**The unrestricted cubic eighth moment remains open.** This note distinguishes exact original singleton octets, adaptive residue packets on those octets, and true native-zero differences of two singleton octets. It does not replace one with another for an original eight-root counting bound. All weights below count actual raw tuples unless the distinct auxiliary weighted closure is explicitly stated.
+
+## 1. Each nonzero tag has many true proper singleton witnesses
+
+Let \(A\) be a polynomial-height alphabet of \(n\) actual roots for a fixed integral cubic \(f\), and suppose \(A\) maximizes the genuine Haar ratio \(T_8(B)/|B|^5\) over its nonempty true subalphabets. Put \(T=T_8(A)\ge n^{5+\delta}\), \(L=n^{o(1)}\). For \(D\subset A,\ e=|D|/n\), \(K=A\setminus D\), exact extremality gives \(T_D\le e^5T,\ T_K\le(1-e)^5T\). Real proper means eight distinct raw roots and no nonempty proper zero signed subsum, with the same original four-plus-four signs.
+
+Deletion loses at least \([1-(1-e)^5]T\) actual original octets. Each fixed signed slot-type with \(j\ge2\) roots in \(D\) has total at most \(T_D^{j/8}T_K^{(8-j)/8}\le e^{5j/8}T\) by the usual absolute integral and Hölder. Consequently there are \((5-O(e^{1/4}))eT\) exactly-one-\(D\) original octets, for \(e\) below a sufficiently small absolute constant.
+
+In fact if no tagged root in \(D\) has \(f(d)=0\), the improper part is \(o(eT)\) **even for \(D\) a singleton**. Here are the actual six/split slot costs. The absolute \(I_4(B)\le L|B|^2\) follows from the genuine binary divisor bound for each real subalphabet. On the ratio-extremal input \(I_6(A)\le Ln\sqrt T,\ I_6(D)\le Le^{7/2}n\sqrt T\) by interpolation. A repeated raw pair cannot contain the unique \(D\) root, so fixing one repeated \(K\) root gives at most
+\[
+   n\,I_6(D)^{1/6}I_6(A)^{5/6}
+      \le L e^{7/12}n^2\sqrt T=o(eT).
+\]
+For a \(2+6\) exact zero split, the \(D\)-containing two-slot case costs \(O(|D|)\) because a prescribed equal or opposite score has at most three roots, then \(I_6(A)\); if \(D\) is in the six-slot part use the last displayed bound. For a \(3+5\) split use \(I_3(A)\le Ln^{3/2}\), \(I_5(A)\le Ln^{3/2}T^{1/4}\); the side containing \(D\) gains at least \(e^{1/2}\) from Hölder and the same subset moment bounds. The cost is \(\le Le^{1/2} n^3T^{1/4}\). A \(4+4\) split costs \(\le Le^{1/2}n^4\). For a singleton zero subsum in \(K\), its at most three actual roots cost a constant and the residual one-tag seven-slot estimate is \(\le Le^{1/2}n^{1/2}T^{3/4}\), by \(I_4(D)^{1/4}T^{3/4}\). Each bound is \(o(eT)\) for \(e\ge 1/n\), using \(T\ge n^{5+\delta}\). Overlap of these bad types is harmless. Thus every nonzero-score root has \((5-o(1))T/n\) genuine proper original singleton witnesses. A tagged zero-score root is necessarily improper and is not covered by this claim.
+
+For instance every nonzero tag \(d\) needs at least \(\sqrt T/(Ln^2)\) **different actual comparable peers** \(x\) with \(|f(x)|\ge |f(d)|/7\). A conservation equation needs such a peer, and once it is fixed the remaining six raw count is \(\le I_6(A)\le Ln\sqrt T\). This is an actual rare-row incidence restriction, not a uniform pointwise residue distribution of those peers.
+
+## 2. Near-full score closure and same-angle phase rigidity
+
+For any true \(K\subset A\) define
+\[
+ K^+=\{x\in A:f(x)\in 4 f(K)-3 f(K)\}.
+\]
+It contains \(K\). Every original octet meeting \(U=A\setminus K^+\) has at least two actual slots outside \(K\): a singleton conservation equation would put the tag score in the displayed true seven-score set (the negative-tag orientation gives the same formula). Deleting \(U\) thus loses \(O(e^{5/4})T\), \(e=1-|K|/n\), whereas exact extremality requires at least \((|U|/n)T\). Consequently
+\[
+     1-|K^+|/n\ \ll\ (1-|K|/n)^{5/4}.
+\]
+From any fixed sufficiently small exceptional fraction one reaches all true roots in \(O(\log\log n)\) steps. If \(f(K)\) was already in a real integer GAP, all the final scores lie in its **same affine host**, with side lengths enlarged by at most \(7^{O(\log\log n)}\), hence only a polylogarithmic volume loss at fixed rank. There is no claim to build that initial near-full core from an arbitrary macroscopic compact subalphabet.
+
+The identical closure holds for a physical phase aperture around **one fixed unit scalar**: products of four copies of that scalar and three inverse copies give the same scalar. The aperture grows at most sevenfold per step, without choosing a new angle. In particular if \(|F_A(d)|\ge (1-\eta)n\) at one actual \(d\), a sufficiently large fixed multiple of \(\sqrt\eta\) around the actual resultant contains all but a small fixed fraction of roots by the exact phase-variance identity. Closure gives
+\[
+       \max_{x\in A}|e(df(x))-\zeta|\ll (\log n)^C\sqrt\eta
+\]
+for that same \(d,\zeta\). The same works if the initial near-full \(K\), not necessarily all \(A\), has that relative near-unit amplitude. Iterating the tail inequality \(\mathbb P\{|e(df(x))-\zeta|>7s\}\ll\mathbb P\{|e(df(x))-\zeta|>s\}^{5/4}\) also gives stretched-exponential root tail from the initial variance whenever it is small. Thus **true exact hereditary cannot leave isolated order-one phase jumps** under an actual power-near-unit phase. This excludes the rare-jump mechanism of the [two-core conditioned endpoint](https://github.com/Su-long-ai/math/blob/4bfa8f9b94a2e4c31e6729f248ecafd5e82f4073/notes/support-true-conditioned-time-sieve-critical-rms-obstruction.md) on this stronger branch. It does not supply a power-near-unit phase from a fixed-fraction or \(n^{1-o(1)}\) lower, or suppress wrapping at a time when the total centered variance is already of size \(q^2\).
+
+There is also a direct individual closure when \(|A\setminus K|\ll L^{-1}\sqrt T/n^2\): for a fixed tag the total count that uses another actual outside root in the other seven slots is at most \(L|A\setminus K| n\sqrt T=o(T/n)\), by fixing the other root and applying \(I_6\). Hence every nonzero-score tag has an actual proper representation using seven \(K\)-roots at once. The global closure above does not require this much initial coverage and includes score zero by untrimmed counts.
+
+## 3. Signed shifted-residue singleton packets at real squarefree units
+
+Here assume additionally one actual high band \(E\) with \(\int_E |F_A|^8\ge T/L\), and that the entire genuine four-score lag support \(S=2f(A)-2f(A)\) satisfies \(|k S|\le L_k W\) for fixed \(k\), \(W=n^8/T\). Section 2 supplies the latter from a near-full true host, but does not assert the former survives unconstrained hereditary selection. Let \(N_D(t)\) count **all** actual proper exactly-one-\(D\) octets with true lag \(t\) in one fixed four-root split, and \(V=\sum_t N_D(t)\gg eT\) from §1. This count is symmetric under exchanging shores, and \(t=0\) cannot occur in a proper octet.
+
+For each primary \(p\), pigeonhole a true heavy residue \(a_p\bmod p\) capturing \(V/p\) mass of \(N_D\). Include the actual reflected residue \(-a_p\) (if distinct), preserving the true even Fourier test. For typical auxiliary \(q\) remove \(q\mid t\), which costs \(o(1)\) fraction of that given packet by actual nonzero integer prime-divisor averaging with \(p,a_p\) already fixed. This is an adaptive residue packet, **not** a claim \(a_p=0\).
+
+Here is the signed sampler, to distinguish actual lower from an unsigned count. Put \(g=1_E|F_A|^4\), \(H(d)=\int_{\mathbb T}g(\theta)g(\theta+d)\,d\theta\). The nonnegative Fourier measure of \(H/T\) has submass \(\ge1/L\) on \(S\): Cauchy in the exact score histogram applied to \(\int g |F_A|^4\ge T/L\) gives it. The ordinary \(|F_A|^8/n^8\) spectrum is nonnegative and supported on \(2S\). For the actual marked symmetric packet, its real normalized Fourier test \(\Phi(d)\) is bounded by 1 and has nonnegative coefficients supported on \(S\), though its values can be negative. Use the genuine flat kernel
+\[
+   K_0(d)=\frac{|\sum_{u\in 5S}e(ud)|^2}{|5S|^2}.
+\]
+For every \(z\in4S\) one real copy \(S+z\) is in \(5S\), so \(\widehat K_0(z)\ge |S|/|5S|^2\gg1/(LW)\); here \(|S|\ge W\) by exact Cauchy. The average of \(K_0(d)(H(d)/T)(|F_A(d)|^8/n^8)\Phi(d)\) on the actual grid \(d=\ell/(pq)\) is at least its genuine zero coefficient, \(\gg1/(LW)\). At typical squarefree tuples the kernel's whole grid mean is \(\ll L/W\), and either nonunit axis costs at most \(L(1/(pq)+1/(pW))\) or \(L(1/(pq)+1/(qW))\) by actual nonzero prime divisors of its fixed frequency support. This holds uniformly even after the packet has been chosen. If the disjoint prime banks are of polynomial sizes and \(PQ\gg W\) by a power, the nonunit deletion is negligible. Consequently one actual unit \(\ell\) has \(H(d)\ge T/L,\ |F_A(d)|\ge n/L\) and the positive **uncentered real** packet reading \(\gg V/(Lp)\).
+
+At this same winner take just the original oriented heavy residue. Its normalized complex reading \(Z\) has \(\Re Z\gg1/L\) by original reflection symmetry. For a real actual reference lag \(t_0\) selected **among this very oriented packet at the winner**, the average of \(\Re(e(-t_0d)Z)\) is \(|Z|^2\). Hence one such physical anchor gives signed positive centered reading with exact primitive q-mode \(e(((t-t_0)/p)\ell/q)\). The original uncentered real sign remains the previous one. This centering is not a previously known shift, and doesn't quietly set the original mark \(p\mid t\).
+
+At cheap superlinear \(p\ll T/n^{4+\varepsilon}\) these centered signed readings can discard \(t=t_0\). Indeed for fixed tag head and fixed lag \(t\), choose one other true head (at most \(n\)); the leftover binary score fibre is \(\le L\) by divisor factorization apart from one fixed reflected score subtotal, which costs \(O(n)\) for just \(O(1)\) choices of that head. Thus the one-tag quartet count at fixed \(t\) is \(\ll L|D|n\), and \(N_D(t)\ll L e n^4\) by the opposite quartet bound \(Ln^2\). Its relative atom \(\ll Lp n^4/T\) in the heavy packet is power-small. No 16-root privacy is implied by the adaptive anchor construction.
+
+## 4. Unshifted actual native differences, with two genuine singleton octets
+
+One can instead dispense with the residue name and the physical anchor, by keeping **two** actual independently counted singleton octets. Mark their true difference \(\Delta=t-t'\) by \(p\mid\Delta\). At any physical angle \(d\), including a signed winner,
+\[
+ \sum_{p\mid t-t'} N_D(t)N_D(t')e((t-t')d)
+   =\sum_{a\bmod p}\Big|\sum_{t\equiv a\bmod p}N_D(t)e(td)\Big|^2
+   \ge \frac1p\Big|\sum_t N_D(t)e(td)\Big|^2.
+\]
+This is exact physical nonnegative Gram, not positivity of a masked original 8-root sign sum. The exact \(\Delta=0\) costs at most \(\max_tN_D(t)\,V\ll L e n^4 V=o(V^2/(Lp))\) at cheap superlinear \(p\). All nonzero differences reusing any one true raw root between the two words cost at most \(O(L n^{1/2}T^{3/4} V/P)\) for typical primary primes: before applying the prime, sum over shared root labels \(x\), using \(\sum_x V_x=8V\) and \(V_x\le L n^{1/2}T^{3/4}\) by the true fixed-one-root \(I_7\) bound. Each nonzero polynomial-height lag difference has only \(O(1)\) prime names in the dyad. This is power-small relative to \(V^2/P\) if \(e\gg n^{-3/4-\delta/4+\varepsilon}\). The \(pq\mid\Delta\ne0\) overlap is \(\ll L V^2/(PQ)\) on typical pairs by the same actual divisor argument. Thus after all these static deletions one has genuinely **all 16 distinct raw roots**, original proper singleton words on both sides, and \(p\mid\Delta,\ q\nmid\Delta,\ \Delta\ne0\).
+
+Apply the sampler of §3 to the unmarked symmetric singleton transform (which needs no residue selection). It yields one physical unit with original \(H,F\) wins and singleton absolute Fourier size \(\gg V/L\). The exact Gram inequality survives the three separately paid losses, giving on the whole remaining true 16-root population positive signed \(\gg V^2/(Lp)\) at native phase \(e((\Delta/p)\ell/q)\). To additionally keep an expensive full-\(A\) original **q-only** proper signed winner at this very unit, put its signed transform and the **square** of the unmarked singleton transform in the compact-kernel product instead. For typical q near but below \(n^2\), the full q-only proper count is \(\gg T/(Lq)\) by the [original nonzero marked count](https://github.com/Su-long-ai/math/blob/c92bd5fa95ceadd3f9c17d61b9bdf67fd0099790/checkpoints/original-squarefree-marked-lags-beyond-self.md). The positive Fourier compact coefficients then give the q sign and the singleton magnitude jointly. The Gram again supplies the separate p difference sign. E.g. the asymmetric banks \(p\asymp n^{1+\delta/3}\), \(q\asymp n^{2-\delta/3}\) have all the required margins. The p-zero label is **a difference of two original eight-root lags**, not a proof of p-divisibility of either uncentered singleton lag.
+
+## 5. Optional weighted compact closure starting from a merely macroscopic core
+
+This is a distinct physical *kernel-weighted* objective, not the exact original singleton graph. Suppose one solid band has a true compact core \(C\), \(|C|\gg n\), in a bounded-rank actual score GAP, with a genuine set of measure \(\gg T/n^8\) on which both \(|F_C|,|F_A|\gg n\). Fix an integer \(m_0\ge4\), and use \(w=|F_C|^{2m_0}\). Its coefficients are true nonnegative convolution counts in \(m_0(f(C)-f(C))\). Put \(T_w(B)=\int w|F_B|^8\). One has \(T_w(A)\gg n^{2m_0}T\) and \(T_w(A)\gg n^8\int w\) by that same overlap and \(\int w\le n^{2m_0-8}T\).
+
+Choose \(B\subset A\) maximizing \(T_w(B)/|B|^\beta\) for fixed \(\beta<8\). The bound \(T_w(B)\le |B|^8\int w\) forces \(|B|\gg_\beta n\); also \(T_B\gg_\beta T\) by \(w\le n^{2m_0}\). Moreover \(\int w|F_B|^2\gg |B|^2\int w\), since \(T_w(B)/(|B|^8\int w)\) has a lower constant **independent of \(\beta\)** (the factor \((|B|/n)^{\beta-8}\ge1\)). Fourier coefficients \(\widehat w(z)\le\int w\) then give \(\gg|B|^2\) actual \(B\)-pairs with score difference in \(\operatorname{supp}\widehat w\). Fix one true endpoint to get a finite-density seed \(K\subset B\) in an actual translate of the same GAP, with seed fraction bounded below independently of \(\beta\).
+
+Each one-outside weighted word now puts its true outside score in \(4 f(K)-3 f(K)+\operatorname{supp}\widehat w\), retaining that affine GAP center. For \(c=|K|/|B|,\ e=1-c\), the upper for all patterns with **no** single outside slot, normalized by \(T_w(B)\), is at most
+\[
+    c^\beta+\sum_{j=2}^8\binom8j c^{\beta(8-j)/8} e^{\beta j/8}
+\]
+by weighted Hölder and optimality. At \(\beta=8\) this equals \(1-8ec^7<1\). On any fixed interval with \(c\) above the seed fraction and \(e\) above a small cutoff, choose \(\beta<8\) sufficiently close to 8 for a uniform gap. Then a fixed fraction of true roots is added each step (the singleton subtotal supported on added roots of fraction \(u\) is at most \(8 u^{\beta/8}T_w(B)\)). Once \(e\) is small, the actual unreachable roots have at least two outside slots in every kernel-balanced word touching them; weighted optimality gives the superlinear recurrence \(e^+\ll e^{\beta/4}\). Thus after \(O(\log\log n)\) expansions all real \(B\) scores lie in the same affine host with polylogarithmic enlargement, and \(T_w(C')\gg (|C'|/|B|)^8 T_w(B)\) for its true subalphabets by weighted Minkowski on the complement. The scored relations include the stated bounded true kernel shift; this does not assert unweighted original p-native singleton supply nor preserve a preexisting whole-\(A\) signed winner. The reflected core and signed shifted packet statements above do not use this auxiliary objective.
