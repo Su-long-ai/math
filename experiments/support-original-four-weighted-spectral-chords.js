@@ -6575,7 +6575,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
         av=inv(3),sq=inv(3*alpha),spec=[];
       for(let a=0;a<p;++a)for(let b=0;b<p;++b)for(let d=0;d<p;++d){
         const c=mod(a*b-av*a**3+sq*beta*a*a-2*sq*beta*b-sq*gamma*a-sq*C);
-        assert.equal(mod(alpha*(-a**3+3*a*b-3*c)+beta*(a*a-2*b)-gamma*a),mod(C));
+        assert.equal(mod(alpha*(-(a**3)+3*a*b-3*c)+beta*(a*a-2*b)-gamma*a),mod(C));
         spec.push([d,c,b,a]);
       }
       const cols=[];
