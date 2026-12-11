@@ -126,3 +126,71 @@ console.log(JSON.stringify({N,p,c:scale*c,k:realK,realS,scoreWeights:ws,actualRo
  actualCols:cols.map(x=>x.raw.map(y=>D*y)),differentCommonColumns:distinct.size,Ghat:g,omega,
  two,weightedMatchedFourScoreProduct:omega*two,four,cK,terms,c2K,q,numerator,denominator,shift,theta,
  signedRectangleValue:anti,actualCutoffCorrelationAtShift:corr,finiteQuadratureNotAsymptotic:true},null,2));
+
+// Direct single-angle Gram on the same actual two-column rectangle.
+// A different, asymmetric sub-band preserves the same true F and makes
+// the original edge coefficients genuinely complex.
+const arcs=[[-.63*rho,.86*rho],[period-.44*rho,period+.23*rho]];
+const inAsym=t=>arcs.some(([a,b])=>a<=t&&t<=b);
+const integrateAsym=fn=>arcs.map(([a,b])=>midIntegrate(a,b,384,fn)).reduce(plus,[0,0]);
+for(const [a,b] of arcs)for(const t of [a,(a+b)/2,b]){
+  assert(inAsym(t)&&Math.sqrt(sqabs(F(t)))>.99*N);
+}
+const gg=s=>integrateAsym(t=>times(F4(t),e(-s*t)));
+const hh=k=>integrateAsym(t=>e(-k*t).map(x=>x*sqabs(F(t))**2));
+const DD=hh(0)[0];assert(DD>0);
+const gMat=realS.map(gg);
+assert(gMat.every(z=>sqabs(z)>0));
+assert(gMat.some(z=>Math.abs(z[1])>1e-6*Math.sqrt(sqabs(z))));
+const alpha=rows.map(x=>x.alpha*scale);
+const ww=[1,3].map(i=>sqabs(gMat[i])/ws[i]**2);
+const eta=[0,2].map(i=>gMat[i].map(v=>v/Math.sqrt(sqabs(gMat[i]))));
+const phase=(i,j)=>times(conj(eta[i]),eta[j]);
+let gram=[0,0],gramOff=[0,0];
+for(let i=0;i<2;++i)for(let j=0;j<2;++j){
+  const g=times(phase(i,j),hh(alpha[i]-alpha[j])).map(x=>x*ww[i]*ww[j]);
+  gram=plus(gram,g);if(i!==j)gramOff=plus(gramOff,g);
+}
+const direct=integrateAsym(t=>{
+  const q=alpha.map((a,j)=>times(eta[j],e(a*t)).map(v=>v*ww[j])).reduce(plus,[0,0]);
+  return [sqabs(q)*sqabs(F(t))**2,0];
+})[0];
+const cross=ww.reduce((y,w,j)=>y+w*Math.sqrt(sqabs(gMat[2*j])),0)**2/DD;
+assert(Math.abs(gram[0]-direct)<=1e-10*direct&&Math.abs(gram[1])<=1e-10*direct);
+assert(gram[0]+1e-10*direct>=cross);
+assert(gramOff[0]>0);
+const rowSigned1=scale*(rows[1].L.s-rows[0].L.s);
+const rowSigned2=scale*(rows[1].U.s-rows[0].U.s);
+assert.equal(rowSigned1,realK);assert.equal(rowSigned2,realK);
+assert(new Set(rows.flatMap(row=>row.raw)).size===8);
+
+const ppairs=[],bb=new Map(),trueV=new Map(),qr=new Map();
+for(let a=1;a<=N;++a)for(let b=a+1;b<=N;++b){
+  const s=scale*(cube(a)+cube(b));ppairs.push(s);add(bb,s,1);
+}
+for(const a of ppairs)for(const b of ppairs)if((b-a)%p===0 && b!==a){
+  if(!trueV.has(b-a))trueV.set(b-a,new Map());
+  add(trueV.get(b-a),a,1);
+}
+let checkedSwitched=0,maxMarked=0,selectedUndefined=true;
+const ks=new Set();
+for(const a of ppairs)for(const b of ppairs)if((b-a)%p===0 && b!==a)ks.add(b-a);
+for(const ell of ks){
+  qr.clear();let trivial=0;
+  for(const [u,a] of bb){
+    const w=a*(bb.get(u+ell)||0);
+    if(w){add(qr,mod(u,p),w);trivial+=w*w;}
+  }
+  const right=[...qr.values()].reduce((a,b)=>a+b*b,0)-trivial;
+  let left=0;
+  for(const ar of trueV.values())for(const [u,a] of ar)left+=a*(ar.get(u+ell)||0);
+  assert.equal(left,right);
+  if(ell===realK){assert(left>0);selectedUndefined=false;}
+  maxMarked=Math.max(maxMarked,left);++checkedSwitched;
+}
+assert(!selectedUndefined&&checkedSwitched>10);
+console.log(JSON.stringify({sameNativeDirectGram:{
+  sameOriginalAngularBand:true,nonRealFirstEdge:gMat[0],gMat,DD,gram,direct,cauchy:cross,
+  signedPrivateOffDiagonal:gramOff,rowSigned1,rowSigned2,checkedSwitched,maxMarked,
+  finiteQuadratureNotAsymptotic:true
+}},null,2));
