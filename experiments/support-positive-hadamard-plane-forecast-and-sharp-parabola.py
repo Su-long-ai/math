@@ -997,6 +997,7 @@ def physical_score_crt_does_not_determine_raw_probe():
             return z if z in (0,1) else -1
         chosen=None
         for s in range(1,p):
+            if not all(x%p for x in w(s)): continue
             t=[om**i*s%p2 for i in range(3)]
             signs=[probe(z) for z in t]
             if set(signs)=={-1,1}:
@@ -1009,7 +1010,7 @@ def physical_score_crt_does_not_determine_raw_probe():
     assert len(qs)==3
     Q=widths[0]*widths[1]*widths[2]
     N=20*Q
-    v=3*N
+    v=next(v for v in range(3*N+1,3*N+101) if all(x%p for x in w(v) for p in qs))
     R=(1,)+tuple(9*x for x in w(v))
     assert sum(x**3 for x in R)==T
     def proper(L):
@@ -1030,6 +1031,7 @@ def physical_score_crt_does_not_determine_raw_probe():
             if proper(L): break
         else: raise AssertionError('no proper actual CRT lift')
         assert N<=s<2*N and sum(L)==h(s)
+        assert all(x%p for x in L+R for p in qs)
         signatures=[]
         for p in qs:
             r=(T-h(s)**2)%p
