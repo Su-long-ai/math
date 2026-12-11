@@ -258,6 +258,73 @@ convolution here. None of these theorems implies that the
 physical Sidon middle branch is small.
 
 
+## 5. A receiver for an independently supplied score progression
+
+This is a separate positive implication of a raw-cold or raw-Sidon
+hypothesis; it does not supply a score progression. For **any**
+fixed cubic \(f\), if \(I=b+q[1,W]\) is an actual score progression,
+then \(\{a\in A:f(a)\in I\}\) lies in \(L\) actual raw APs, each
+with \(O_f(1+W^{1/3})\) terms. In the nonpure case the length is
+\(O_f(1+W^{1/3}q^{-1/6})\). A singleton is immediate and when
+two score labels are in range \(q\) is automatically
+polynomial-height.
+
+Indeed the real preimage of the containing interval has at most
+three monotone pieces, each of length \(O_f((qW)^{1/3})\).
+For the length bound one can take four equally spaced points in
+one piece: their third finite difference is six times the cubic
+leading coefficient times the cube of the spacing, and is
+\(O(qW)\) as all four values lie in the containing interval.
+For every pure-cube local factor \(p^h\Vert q\), if the score
+target is zero mod \(p^h\) the raw pitch is at least
+\(p^{\lceil h/3\rceil}\). Otherwise a live score target has
+valuation \(3e<h\); divide by that power and restore the
+unit-root classes to obtain pitch \(p^{h-2e}\ge p^{h/3}\).
+The fixed integral depression reduces a shifted pure cubic
+to this argument (intersect raw APs with the fixed lattice
+before pulling back). In the nonpure case the
+[uniform half-depth root covering](https://github.com/Su-long-ai/math/blob/964349c8/checkpoints/original-heavy-score-layers-in-arbitrary-progressions.md#remove-the-squarefree-restriction-for-every-fixed-cubic)
+gives pitch at least \(p^{h/2-O_f(1)}\), with losses confined
+to the fixed bad primes. There are \(L\) joint CRT classes.
+Intersect with the real preimage intervals **on the same
+physical roots** and divide interval length by the respective
+minimum pitches. This proves the raw AP cover.
+
+As a consequence if every raw AP of length at least \(H_0\) has
+\(A\)-density at most \(\rho\), the root occupancy of \(I\) is
+\(\ll L\rho(H_0+W^{1/3})\): one can pad a shorter raw AP to
+length \(H_0\) without changing its step. For a true raw Sidon
+alphabet, a raw AP of length \(H\) contains only
+\(O(1+\sqrt H)\) roots, by distinct nonzero differences.
+The resulting score occupancy is \(L(1+W^{1/6})\).
+More generally let \(E_{\rm raw}=\sum_d r_{A-A}(d)^2\).
+On a union of \(J\) supplied score APs of total length \(W\), assign
+physical roots disjointly to the actual raw AP cells of the
+covers. If a cell has \(m_i\) roots on \(D_i\) terms, its raw
+energy is \(\gg m_i^4/D_i\). Sum these energies (they are actual
+nonnegative subsets of the starting raw energy) and use Hölder:
+\[
+     \#\{\text{retained roots}\}
+        \ll E_{\rm raw}^{1/4}\left(\sum_i D_i^{1/3}\right)^{3/4}
+        \ll L E_{\rm raw}^{1/4}J^{2/3}W^{1/12}.
+\]
+In particular near-minimal \(E_{\rm raw}\le Ln^2\) allows
+only \(Ln^{3/4}\) real roots in one score AP of length \(n^3\).
+This transfers a *supplied* compact score host back to the raw
+obstruction. It gives no restriction on a generic adaptive
+score fit lacking the short-AP cover.
+
+The exact gap in trying to globalize this by raw row counting
+alone is not only an issue of saving logarithms. A four-score
+window of length \(W\sim n^2\), at step 1 and true maximal raw
+magnitude \(D\asymp n^2\), leaves a last-root real interval of
+width \(O(W/D^2)\asymp n^{-2}\) for each first-three-root
+physical packet. Even strict Sidonicity does not make a
+singleton interval contain less than one root.
+The existing \(Ln^3\) whole-four-score bound includes the
+aggregate price of exactly these singleton tests; applying a
+long-row density factor there would be false reasoning.
+
 ## Verified physical regressions
 
 [GitHub Actions 48836266871, job 150163761358](https://github.com/Su-long-ai/math/actions/runs/48836266871/job/150163761358)
