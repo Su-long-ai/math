@@ -20,3 +20,6 @@ jobs:
 
       - name: Test genuine horizontal TT star and variable-defect arithmetic graph receivers
         run: node experiments/support-lai-wu-horizontal-curve-audit.js
+
+      - name: Verify the literal sixteen-private score-pair phases and Gaussian floor
+        run: node experiments/support-score-adaptive-private-horizontal-phases.js
