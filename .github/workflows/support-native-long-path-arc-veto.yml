@@ -39,6 +39,7 @@ on:
       - experiments/support_heavy_score_true_root_link_graph.js
       - experiments/support_original_partial_score_progression.js
       - experiments/support_ap_cold_primitive_cubic_endpoint.js
+      - experiments/support_et_short_cube_true_lifts.js
   workflow_dispatch:
 
 permissions:
@@ -118,3 +119,5 @@ jobs:
         run: node experiments/support_original_partial_score_progression.js
       - name: Primitive 3AP-free whole-stock cubic obstruction
         run: node experiments/support_ap_cold_primitive_cubic_endpoint.js
+      - name: Actual short cubes on the Erdos-Turan residue graph, exact lifts and long-wrap obstruction
+        run: node experiments/support_et_short_cube_true_lifts.js
