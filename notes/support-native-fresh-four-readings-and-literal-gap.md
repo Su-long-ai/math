@@ -1,0 +1,211 @@
+# Fresh same-prime readings on the actual positive native rectangle
+
+This applies to the same physical output, old prime, old angle, bin
+assignments, and nonnegative angularly positive weights as
+[the native source, §4](https://github.com/Su-long-ai/math/blob/d66b2641/checkpoints/original-early-colorful-native-signed-sixteen-root-rectangles.md).
+It neither proves an unrestricted upper nor replaces its signed
+output by an independent source. Abbreviate the superlinear fresh
+prime size by $Q_f$, the genuine column dyad by $Q$, and write
+\[
+ S=\lambda T/(nP^2t^{15}).
+\]
+The actual normalization is at least $SQ^2/L$. All upper bounds
+written with $S$ allow the same subpower factor $L$ as the source.
+Take the original first-row lower head $x$ fixed.
+The two lower row scores are $u,v$, both upper row scores are
+$u+c,v+c$, and $k=v-u$; both $p\mid c,k$ at the fixed *old* prime.
+The two lower column scores are $y,z$. The subsequent fresh bank is
+independent of the actual positive weighted law $\mu$.
+
+## 1. Exact asymmetric barriers for the two literal lag directions
+
+The lower score $v$ fixes the old residue and therefore fixes the
+mate of $x$ in the first lower pair, by old-prime score injectivity.
+It fixes $u$ and hence $k=v-u$ as literal integers. Let $N_v$ be the
+size of the support of the true exact $v$; the two named actual
+root bins give $N_v\ll n^2/t^2$. For **every** fresh modulus $q$,
+\[
+ |\operatorname{supp}(v,k,y,z\bmod q)|\le N_vq^2.
+\]
+For $q\asymp n^{1+b}$ and any fixed $b>0$, this prohibits a literal
+$q^{4-o(1)}$ four-coordinate conclusion using $k$ in this pinned
+old-prime frame. No constructed signs, deletion, or alternate phase
+enter this upper. With fixed exact $v$ the row admits at most $Ln$
+physical completions; thus the average conditional collision
+probability of $c$ given exact $v$ is at least $(Ln)^{-1}$, even
+before folding. A triangular proof that insists on revealing the
+*entire integer* $v$ before testing $c$ cannot produce the superlinear
+$(1/q)$ conditional collision bound of the old three-coordinate proof.
+This obstruction does not apply after conditioning on $v\bmod q$ only.
+
+## 2. Genuine superlinear four-dimensional volume with one affine row read
+
+For each actual row the path $u,v,c$ has at most $n$ true candidates
+at each step: the mate of $x$, a binary pair in residue $u\bmod p$,
+and then a binary pair of score $v+c$ in the same residue. The
+integer labels are at polynomial height. For a sampled actual row,
+averaged over the fresh bank, the probability that any one of these
+three successive true choices has an alternative in its prefix
+with the same fresh residue is $\ll Ln/Q_f$, by the prime-divisor
+bound and a union bound over the at-most-$n$ alternatives. Remove
+these ambiguous paths separately for each $q$. The unnormalized
+remaining law is supported on row residue triples which recover
+the exact row triple $(u,v,c)$; each has mass at most $L/S$,
+because the three exact scores recover the actual row up to $L$
+lifts and there are at most $LQ^2$ column weight.
+
+Let $\xi$ be an integer in $[1,\lfloor Q_f\rfloor]$. Use the
+four-coordinate literal evaluation $(v,c+\xi u,y,z)\pmod q$.
+For fixed $q$, if two *different* surviving row residue triples
+have equal $v$, different $u$ allows exactly one residue choice of
+$\xi$ to make the added readings equal; equal $u$ and different
+$c$ allows none. The uniform integer choice of $\xi$ above is
+$O(1/Q_f)$-spread modulo every $q$ in the window. Thus the mean
+collision of the two-dimensional row reading is at most
+\[
+ L/S+(L/Q_f)\operatorname{Coll}(v\bmod q).
+\]
+Averaging over $q$ and using the original $v$ bound gives
+$\ll L/Q_f^2$ if $S\gg Q_f^2$ with the necessary fixed-power
+slack. For the columns, conditioning on this coarsened row
+reading and then on the first column residue cannot increase the
+averaged conditional collision compared to knowing respectively
+the physical row and the physical row plus first column. This is
+convexity of squared norm; it applies also to the surviving
+subprobability, since its thinning only uses the physical row
+and for each exact physical row keeps the original column law.
+
+For any $J$ arbitrary four-coordinate cells chosen after $q,\xi$,
+Hölder on records, then over $q,\xi$, yields average captured
+mass
+\[
+ \ll L\{n/Q_f+(J/Q_f^4)^{1/4}\}.
+\]
+Indeed a sampled atom factors into the probability of the
+two-dimensional row read and the two one-dimensional conditional
+probabilities; their mean squared-atom probabilities, averaged on
+true records and the parameters, are respectively
+$O(L/Q_f^2),O(L/Q_f),O(L/Q_f)$. Raising their product to the
+$1/3$ power and applying Hölder gives an $L^{4/3}$ histogram bound
+and then the displayed $J$ estimate. A common integer $\xi$ can
+be chosen by averaging over its finite set once, before choosing
+the fresh prime. In particular a fixed such $\xi$ gives joint
+support $q^{4-o(1)}$ on almost all fresh primes (choose a slowly
+vanishing exponent to absorb the subpower estimates). No privileged
+choice $\xi=0$, and no fixed small integer window for $\xi$, follows.
+
+## 3. Literal $c$ gives a quantitative improvement at a superlinear prime
+
+Keep precisely $(c,v,y,z)$, with no affine correction. For a
+sampled $v$, the number of **different exact** $v'$ in its fresh
+residue, using the actual $N_v$ support, averages at most
+$LN_v/Q_f$. Given $H\ge1$, discard the choices at which this
+number plus one exceeds $H(1+LN_v/Q_f)$, at averaged cost
+$O(1/H)$. Intersect the good row paths from §2. Given
+$(c\bmod q,v\bmod q)$, each eligible integer $v$ determines $u$,
+and then at most one integer $c$ survives, by its good path.
+The mass of a coarsened literal row cell is therefore at most
+\[
+ \frac{LH}{S}(1+N_v/Q_f).
+\]
+The two column conditional distributions, after the physical row
+and after the physical row plus first column, have averaged
+sampled-residue atom at most $L/Q_f$. They obey the same bounds
+after coarsening to the *literal row read* and then to that read
+and the first column residue. Charge at most $L/H$ at each step
+for these two coarsened conditional atoms exceeding $H/Q_f$.
+They can be tested on the surviving row law before either
+$q$-dependent column deletion. This does not renew the
+divisor argument after selecting a new column mask.
+A remaining atom of the four readings has mass at most
+$LH^3(1+N_v/Q_f)/(SQ_f^2)$. Balancing $H$ proves that any $J$
+arbitrary late literal four-coordinate cells have average
+capture
+\[
+ \ll L\left\{n/Q_f+
+    \left(\frac{J(1+N_v/Q_f)}{S Q_f^2}\right)^{1/4}\right\}. \tag{1}
+\]
+This is superlinear and not just an avoidance theorem for
+bounded-degree surfaces. In the ordinary range
+$Q_f=n^{1+b}$, and $S=n^{2+D-15a}/L$, the natural cap
+$N_v\ll n^2/t^2$ gives at least $Q_f^3 n^{D-13a-o(1)}$ joint
+cells when the stated slacks hold. It does not prove a literal
+$q^{4-o(1)}$ bound at every such scale.
+
+One can see exactly what remains by expanding the collision
+of the row projection $(v,c)\bmod q$ for two true independent
+weighted rows. The part with $\Delta v=0$ costs at most
+$L/S+(L/Q_f)\max_v\mu(v)$, by charging divisors of nonzero
+$\Delta c$; with the source slack this is below $Q_f^{-2}$.
+The unresolved all-pairs part includes nonzero $\Delta v,\Delta c$
+and asks for a stronger common-divisor saving on those genuine
+integer differences than the $O(1)$ charge for one fresh prime.
+The exact row/path recovery alone gives no such saving.
+
+## 4. Literal four-dimensional sublinear regime by reading $c$ first
+
+There is a different genuine case where full four-dimensional
+literal volume follows without any new gcd estimate. At fixed
+$c$ the possible first mates give **distinct** residues $u\bmod p$.
+Once such a mate is chosen, the first upper pair is fixed to $L$
+choices, and the number of second rows is at most $q_{c,r}$ in
+its residue. Summing over these distinct $r$ shows the exact
+single-head row cap is $LQ$, not $Ln^2$. Hence
+$\max_c\mu(c)\le LQ/S$. For fixed exact $(c,v)$ there are at
+most $L$ physical row lifts. If $N_c$ is the number of retained
+$c$ at this same old prime, then
+$\mathbf E_c\max_v\mu(v\mid c)\le LN_c/S$.
+A typical old prime has
+$\sum_{c\ne0:p\mid c}q_c^{\rm full}\le Ln^4/P$ by exact
+integer divisors, so $N_c\le Ln^4/(PQ)$ on the actual $Q$-dyad.
+This last upper may simply be included explicitly if the chosen old
+prime is not already known typical.
+
+Consequently the successive actual collision estimates in
+the order $(c,v,y,z)$ reach full $1/Q_f$ (up to $L$) provided
+\[
+ Q_f \ll L^{-1}\min\{S/Q,\ SPQ/n^4,\ \lambda Q/t^8\}.
+\]
+Use the two physical column histories as before. Four-step
+Hölder then gives $L(J/Q_f^4)^{1/5}$ for late arbitrary menus.
+For example, if the actual selected dyad is of natural size
+$Q=n^{1+\delta+o(1)}$, near-full, this gives exponents below
+$\min\{1-2\sigma-15a,\ 2\delta-\sigma-15a\}$ for $Q_f$, with
+fixed-power slack. For $\delta>1/2$ and small $\sigma,a$ it can
+approach the linear scale from below. It does not force that
+actual dyad or replace the superlinear estimate (1).
+
+## 5. Unconditionally escape prescribed bounded-degree surfaces in five coordinates
+
+At fixed head and old prime, a nonzero rational polynomial
+$F(U,V,C)$ of fixed degree $d$ can hold on at most $L_dn^2$ physical
+rows. For at most $d$ exact $u$ its specialization is zero in
+$(V,C)$, after inspecting a nonzero coefficient; for each such
+$u$ there are at most $n^2$ choices by old-residue pair counts.
+Otherwise there are at most $d$ exceptional $v$ making the polynomial
+zero in $C$, and each other $v$ gives at most $d$ choices of $c$.
+There are at most $n$ true $u$, at most $n$ true $v,c$ after the
+corresponding prefix, and $L$ physical row lifts per exact triple.
+The same argument bounds any polynomial in $(V,C)$ or $(V,K)$
+via substitution $K=V-U$.
+
+For each fresh $q$ allow any nonzero polynomial of degree $\le d$
+in $(V,C,K,Y,Z)$ after seeing $q$. In the row variables take the
+degree-$d$ monomial evaluation vectors of actual rows. On a heavy
+modular zero set at mass $h_q$, one greedily finds
+$m={d+3\choose3}$ independent vectors over the rationals: any
+proper previously generated span, via a nonzero rational linear
+form on the monomials, contains at most $L_dn^2/S$ original row mass.
+When $h_q\ge2L_dn^2/S$, the set of such length-$m$ samples has
+weight $\gg_d h_q^m$. Its evaluation determinant is a nonzero
+integer of polynomial height, but is zero modulo $q$, so each
+exact sample is eligible at only $O_d(1)$ fresh primes.
+Averaging gives row mass $\ll L_d(n^2/S+Q_f^{-1/m})$ for arbitrary
+late row polynomials. To incorporate the two column coordinates,
+take a nonzero coefficient in $Z$, then one in $Y$, and exclude
+its row-polynomial zeros by this argument. Nonexceptional successive
+column stages use the original $d$-menu bounds. Add the failure
+probabilities without conditioning on success at previous stages.
+This proves power-small capture by any such five-coordinate
+surface, which is compatible with the literal four-coordinate
+deficit of §1.
