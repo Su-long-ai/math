@@ -29,3 +29,6 @@ jobs:
 
       - name: Verify true private four-score angular phase on one native prime
         run: node experiments/support-rectangle-active-score-angular-phase.js
+
+      - name: Check true conservative companion stars and pure-cube periodic alias
+        run: node experiments/support-conservative-rational-companion-integerization.js
