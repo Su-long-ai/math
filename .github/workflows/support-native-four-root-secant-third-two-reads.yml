@@ -1,0 +1,16 @@
+name: Support native four-root Vieta secant two-read regression
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - experiments/support-native-four-root-secant-third-two-reads.js
+      - .github/workflows/support-native-four-root-secant-third-two-reads.yml
+permissions:
+  contents: read
+jobs:
+  native-vieta-secant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-native-four-root-secant-third-two-reads.js
