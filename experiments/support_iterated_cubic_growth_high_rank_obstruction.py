@@ -119,7 +119,60 @@ def finite_square_graph():
           f"padding gcd={gcd(*mock)}, tests={prime_bank}")
 
 
+
+def signed_planar_menu():
+    from fractions import Fraction as Q
+
+    def check(m, s, kappa, beta):
+        assert kappa<s and m/2<s and 2*m>1-kappa
+        assert 2*beta<2*s+kappa-1
+        assert beta<2*s-m-(1-kappa)/2
+        assert 16*beta*beta*(1/kappa+2)>1
+        assert 6*s+kappa-1>4*m+beta
+    for m in (Q(499,1000), Q(1,2), Q(501,1000)):
+        check(m,Q(9,20),Q(449,1000),Q(122,1000))
+
+    for coefficients,left,right in (
+        ((1,0,0,0),(1,12,2,24),(9,10,18,20)),
+        ((1,-9,26,-24),(9,8,-4,5),(10,1,-3,-2)),
+    ):
+        a,b,c,d=coefficients
+        f=lambda x: ((a*x+b)*x+c)*x+d
+        y=lambda x: 3*a*x+b
+        K=9*a*c-3*b*b
+        roots=sorted(set(left+right+(-9,0,4,16)))
+        assert len(set(left+right))==8
+        assert sum(map(f,left))==sum(map(f,right))
+        dh=sum(left)-sum(right)
+        assert dh!=0
+        original=Counter()
+        planar=Counter()
+        for X in product(roots,repeat=4):
+            h=sum(X)
+            v=sum(map(f,X))
+            yy=sum(map(y,X))
+            yy3=sum(y(x)**3 for x in X)
+            assert yy==3*a*h+4*b
+            assert yy3==27*a*a*v-K*yy-4*(2*b*b*b-9*a*b*c+27*a*a*d)
+            original[h,v]+=1
+            planar[yy,yy3]+=1
+
+        def coefficient(R, z, t):
+            return sum(v*R[h-z,s-t] for (h,s),v in R.items())
+        cap=coefficient(planar,0,0)
+        tested=0
+        for h in sorted(set(range(-25,26))|{dh}):
+            cnt=coefficient(original,h,0)
+            assert cnt==coefficient(planar,3*a*h,-K*3*a*h)<=cap
+            tested+=1
+        assert coefficient(original,dh,0)>0
+        print(f"true planar cut coefficients={coefficients}, roots={len(roots)}, "
+              f"nonzero inhomogeneous raw defect={dh}, count={coefficient(original,dh,0)}, "
+              f"homogeneous majorant={cap}, verified labels={tested}")
+
+
 if __name__=="__main__":
     growth_original(0)
     growth_original(-5)
     finite_square_graph()
+    signed_planar_menu()
