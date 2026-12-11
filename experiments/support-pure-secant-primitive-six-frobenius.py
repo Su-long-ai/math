@@ -79,10 +79,11 @@ def qparam(P,c,p):
         dims.append(len(gcdp(F,ps(r,[0,1],p),p))-1)
     if d==6 and dims==[0,0,0]:return F,'6'
     if (d==6 and dims==[1,1,1]) or (d==5 and dims==[0,0,0]):return F,'5+1'
+    if (d==6 and dims in ([1,3,4],[4,6,4])) or (d==5 and dims in ([0,2,3],[3,5,3])):return F,'transposition-power'
     return F,'other'
 
 def seek():
-    primes=[p for p in range(7,101)if all(p%q for q in range(2,isqrt(p)+1))]
+    primes=[p for p in range(7,151)if all(p%q for q in range(2,isqrt(p)+1))]
     N=18; pairs=list(combinations(range(1,N+1),2))
     seen={}; check=0
     for (a,b) in pairs:
@@ -102,8 +103,8 @@ def seek():
                 check+=1; cert={}
                 for p in primes:
                     q=qparam(P,c,p)
-                    if q is not None and q[1] in ('6','5+1'):cert[q[1]]=(p,q[0])
-                    if len(cert)==2:
+                    if q is not None and q[1] in ('6','5+1','transposition-power'):cert[q[1]]=(p,q[0])
+                    if len(cert)==3:
                         return dict(x=x,y=y,c=c,third=P,cert=cert,tried_actual_secants=check)
             seen.setdefault(c,[]).append(x)
     raise RuntimeError('no primitive witness in fixed true grid')
