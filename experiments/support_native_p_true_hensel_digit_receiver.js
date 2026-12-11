@@ -80,4 +80,39 @@ function deepPure() {
  assert(restored>100);assert(selected[0]>0);
  return {p,M,splitGenerators:branches,restored,nativeDigitHistogram:[...selected],maxMass:Math.max(...selected)};
 }
-console.log(JSON.stringify({noncenterPure:noncentral(0),noncenterNonpure:noncentral(2),deepPure:deepPure(),finiteOnly:true}));
+
+function compensated(){
+ const p=109,p2=p*p, lam=Array.from({length:p},(_,a)=>a).find(a=>a!==p-1&&mod(a**3+1,p)===0);
+ assert(lam>0);
+ const lam2=Array.from({length:p},(_,a)=>lam+p*a).find(a=>mod(a**3+1,p2)===0);
+ assert(lam2>0);
+ const roster=[], used=new Set();
+ for(let x=1;x<p;x++){
+   const x3=mod(x**3,p);
+   if(used.has(x3)||used.has(mod(-x3,p)))continue;
+   const u=[0,3,11][roster.length%3], t=mod(u*inverse(3*lam*lam*x*x,p),p);
+   const y=mod(lam2*x+p*t,p2), w=af(x,0)+af(y,0);
+   assert.equal(w%BigInt(p),0n);
+   assert.equal(Number(mb(w/BigInt(p),BigInt(p))),u);
+   assert.equal(mod((y-lam2*x)/p,p),t);
+   used.add(x3);used.add(mod(-x3,p));roster.push({x,y,w,u,t});
+ }
+ const map=new Map();let live=0, prevented=0;
+ for(const a of roster)for(const b of roster){
+   if(a===b)continue;
+   const c=b.w-a.w,d=mod(b.x-a.x,p),s=mod(b.t-a.t,p);
+   if(a.u===b.u&&a.u!==0){
+     assert.notEqual((af(b.x-a.x,0)+af(b.y-a.y,0))%BigInt(p2),0n);
+     prevented++;
+   }
+   if(c%BigInt(p2)===0n)continue;
+   assert.notEqual(a.u,b.u);
+   assert.equal(mod(b.u*a.x*a.x-a.u*(a.x+d)**2-3*lam*lam*s*a.x*a.x*(a.x+d)**2,p),0);
+   const key=[String(c),a.u,d,s].join(':');
+   map.set(key,(map.get(key)||0)+1);live++;
+ }
+ const max=Math.max(...map.values()), energy=[...map.values()].reduce((z,d)=>z+d*d,0);
+ assert(max<=4&&energy<=4*live&&prevented>0);
+ return {p,lam,lam2,physicalPairs:roster.length,unitLags:live,preventedDeepRecuts:prevented,projectionMax:max,projectionEnergy:energy};
+}
+console.log(JSON.stringify({noncenterPure:noncentral(0),noncenterNonpure:noncentral(2),deepPure:deepPure(),compensated:compensated(),finiteOnly:true}));

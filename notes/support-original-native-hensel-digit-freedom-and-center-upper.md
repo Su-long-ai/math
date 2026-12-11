@@ -82,3 +82,25 @@ For any original matching stock inside this actual center-depth branch, put nonn
 where \(r_\mu(c)=\sum_{w'-w=c}\mu(P)\mu(P')\) over actual vertices. The second follows from the divisor-small exact noncentral binary score fiber, so \(\sup_c r_\mu(c)\le LW\). No extra prime, raw projection, or arbitrary mask correlation was substituted for this **vertical-only** input. The \(v=0\) upper also works for every fixed nonpure depressed cubic, since \(s\) a unit reduces it to \(x^2-xy+y^2\equiv-\kappa\bmod p^{e+1}\) and each exact norm value costs \(L\).
 
 This is a real upper at a **supplied** center-depth \(p^e\). The generic unit residue and the generic old \(p\)-marked scalar equality do not imply \(p^2\mid w\) for all four constituent binary vertices. The noncentered construction in §1 is not countered by this upper.
+
+## 4. A compensated two-coordinate count on the same old prime (pure center, next digit changing)
+
+In the pure center \(r=0\) with noncentered raw sums, orient each actual unordered pair uniquely so that \(y/x\equiv\lambda\bmod p\) for one fixed nontrivial root of \(\lambda^3=-1\), \(\lambda\ne-1\). The other nontrivial root is its inverse; the old unit-sum gate excludes the root \(-1\). Both raw roots are units. Suppose all vertices considered have \(p^e\mid w\), for any fixed \(e\ge1\). Since the other cubic factors are units on this branch, for its compatible Hensel lift \(\lambda_{e+1}\) there is a genuine raw correction
+\[
+ t=\frac{y-\lambda_{e+1}x}{p^e}\bmod p .
+\]
+Expanding the true equality \(w=x^3+y^3\) modulo \(p^{e+1}\) gives \(u=w/p^e\equiv3\lambda^2x^2 t\bmod p\). Thus at each fixed next digit \(u\) the two native raw coordinates lie on the graph \(t=u/(3\lambda^2x^2)\); this is not free room for a second residue coordinate.
+
+For an actual vertical edge of score difference \(c=w'-w\) with valuation exactly \(e\), fixing its first digit \(u\) determines the second digit \(u'=u+c/p^e\), hence \(u'\ne u\bmod p\). A prescribed **one compensated displacement** \((d,b)=(x'-x,t'-t)\bmod p\) requires
+\[
+ u'x^2-u(x+d)^2=3\lambda^2 b x^2(x+d)^2 .
+\]
+This polynomial is nonzero, including at \(d=0\) or \(b=0\), since \(u'\ne u\). It has at most four roots; old raw injection reads the actual oriented physical pairs after their native heads are found. Hence for the true edge histogram \(N_{c,u}(d,b)\) on any full selected matching-center stock of \(m\) physical pair points,
+\[
+ \sum_{v_p(c)=e}\sum_{u,d,b}N_{c,u}(d,b)^2\le 4m^2 .
+\]
+A \(J\)-element prediction for this displacement after \((c,u)\) therefore meets at most \(4J\) such edges per named \((c,u)\) slice. This is a compensated modular two-coordinate receiver for an **unchanged exact vertical lag**, not an upper on its scalar-only squared multiplicity.
+
+For \(e=1\) there is also a no-switch gate. Two distinct proper vertices with the same nonzero \(u\) cannot simply be recut to the deep center by using the raw difference pair \((x'-x,y'-y)\). Its \(p^2\)-zero score would require \(t'=t\), then \(x'=\pm x\bmod p\). The plus sign violates physical raw injection and the minus sign would give \(f(x')=-f(x)=f(y)\bmod p\), violating unary-score injection across the original private pair vertices. Thus a natural recut does not silently turn the nonzero second digit into the state of §3.
+
+[Focused GitHub Actions #48870694294](https://github.com/Su-long-ai/math/actions/runs/48870694294/job/150286045820) verifies the noncentered \(p=1009,r=1\) case with 116 pure and 166 nonpure actual raw roots, all with distinct old raw and unary-score residues. Each selected true address can realize every second digit while retaining a prescribed head arc; for the chosen actual digit it has at least three (pure) or four (nonpure) distinct real horizontal sums. The chosen distinct digits give 1653/3403 actual vertical differences of valuation exactly one, and \(|F_A(1/p^2)|/n=0.99129\ldots,0.98778\ldots\). The independent deep pure finite scan at \(p=31,M=631\) restores 3212 actual pairs by their literal split-prime-square factorization and checks the \(XY^2\) formula for all third digits. The finite alphabets are not asymptotic examples of large exact scalar energy.
