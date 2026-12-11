@@ -58,6 +58,45 @@ In fact all angles with the displayed signed lower can be covered, even if the a
 
 **More general amplitude.** If instead \(\lambda\ge n^{-\ell}/L\) for the original direct Gram with its proper gate, it suffices to replace \(D_*\) by \(\delta-2\sigma-\ell\) and the column conditions by \(a<\min(\delta-\ell,(1+\delta-\ell)/4)\); multiply the returned positive mass by \(\lambda\). To see the safe column conditions, compare each one-column cap after \(j>0\) to \(\lambda Q\), rather than \(Q\); if both columns meet a frozen slot this only strengthens the required upper. Thus any dominant band with \(\delta>2/3\) and \(\sigma\) sufficiently small has a positive-power version: its guaranteed \(V\gtrsim n^{(3+\delta)/4-o(1)}\) gives \(\ell\le 2(1-\delta)+o(1)\) using \(g= T/(Ln^4)\), \(D\asymp T_E/V^4\). In this sentence \(g\) is a valid lower threshold up to the subpower loss, not a claim that every true coefficient attains the same value.
 
-## 4. Remaining limitation
+## 4. Three genuine score coordinates escape every late surface at the **same** fresh prime
+
+There is a stronger consequence than a random-label projection. Fix one of the actual old primes \(p\), positive high angles \(\theta\), true surviving raw heads in the **first row**, and the fifteen prescribed bin names. All these remain fixed here. Put the probability law \(\mu\) proportional to the **same original positive** \(\omega_R\) on the surviving sixteen-root completions. Read
+\[
+    v=\alpha_{x'}\quad\hbox{(lower binary score in the other row)},\qquad
+    y=\beta_{1},\qquad z=\beta_{2}
+\]
+where \(y,z\) are the actual lower binary scores of the two respective columns. For a new prime bank \(\mathcal Q\) of primes \(q\asymp Q_f=n^{1+b}\), take \(b>0\) and \(a>0\) with \(15a+b<\delta-2\sigma-\ell\). One may make \(\sigma\) small independently. Assume \(|\mathcal Q|\gg Q_f/L\) and remove the old prime if needed. For each \(q\) separately choose **after** seeing \(q\) any polynomial \(P_q(V,Y,Z)\) of degree \(\le h\) not the zero polynomial over \(\mathbb F_q\). Then
+\[
+ \frac1{|\mathcal Q|}\sum_{q\in\mathcal Q}
+   \mu\{P_q(v,y,z)=0\bmod q\}
+       \ \ll\ L\sqrt{h/Q_f} .                                      \tag{11}
+\]
+In particular it is power-small for bounded degree, even though the old graph only assured one positive phase. Products allow several surfaces with the sum of their degrees in place of \(h\); a nonzero constant contributes nothing. The same prime is used on **all three** coordinates in each test. The total measure here is the positive conditional law just defined; the exceptional new primes may depend on the old prime, real angle, head and bin names. It does not assert that one new prime works for all such exponentially adversarial choices at once.
+
+**Actual atom bounds.** Fixing the true \(v\) reads its noncentral binary pair up to \(L\) choices and fixes the original residue modulo \(p\). In the *other* row, whose raw head is fixed, its physical mate is then read by \(p\)-score injectivity. Of the remaining two binary pairs, one is freely read in that same residue at cost at most \(n\), and the last is read from its exact score at cost \(L\). Thus at most \(Ln\) ordered row words at that \(v\) are compatible with this head. Each supports at most \(LQ^2\) column weight. Divide by the actual positive final mass from §3 to obtain
+\[
+       \max_v\mu(v)\le L n^2 P^2 t^{15}/(\lambda T).
+\]
+For any one of its surviving **complete physical** row words \(r\), the specified eight column bins retain positive conditional weight \(D_r\gg\lambda Q^2/(Lt^8)\). A specified first-column binary score reads that whole column to \(L\) possibilities (its other binary score is fixed by \(c\)), while the second column has at most \(O(Q)\) possibilities. So \(\max_y\mu(y\mid r)\le LQ/D_r\). For the last score the analogous estimate holds **on conditional average**, not necessarily for each first column \(u\):
+\[
+ \mathbf E_{u\mid r}\max_z\mu(z\mid r,u)
+  \le \sum_{u:D_{r,u}>0}(D_{r,u}/D_r)\,(L/D_{r,u})
+  \le LQ/D_r.
+\]
+All physical column weights are bounded by \(L\). The stated exponent slack makes these three bounds \(O(1/Q_f)\) on average where indicated.
+
+**Same-prime argument.** For any fixed distribution \(\pi\) on polynomial-height integers independent of the new bank, its reduction modulo \(q\) has mean collision probability
+\[
+ \mathbf E_q\sum_s\pi_q(s)^2\le\max_w\pi(w)+L/|\mathcal Q|
+\]
+by separating exact equality and counting prime divisors of each nonzero integer difference. The same applies after conditioning on any *finer true physical prefix* \(G\) independent of \(q\), then averaging over that prefix. Even if an \(h\)-element residue menu is picked after both \(q\) and \(G\), Cauchy gives mean captured probability at most \(\sqrt{h(\mathbf E_G\max_w\pi(w\mid G)+L/|\mathcal Q|)}\). Use successively the empty prefix for \(v\), the **full physical row** for \(y\), and that row plus the **first physical column** for \(z\). In a nonzero \(P_q\) pick one nonzero coefficient when viewed as a polynomial in \(Z\), and in that coefficient pick one nonzero coefficient as a polynomial in \(Y\). Outside the at most \(h\) exceptional \(v\bmod q\) at the latter stage, at most \(h\) exceptional \(y\bmod q\) set the former coefficient to zero; outside both tests, at most \(h\) residues remain for \(z\). Apply the three conditional bounds and **add** the exceptional probabilities. We do not condition the physical distribution on passing one of the \(q\)-dependent tests in order to invoke the next divisor estimate.
+
+For coverage as well as surface avoidance, Shannon entropy dominates minus the logarithm of collision probability. Conditioning on more physical data only reduces residue entropy. Hence, by the same three bounds, Jensen, and the chain rule,
+\[
+ \mathbf E_q H_\mu(v,y,z\bmod q)\ge3\log Q_f-o(\log n).
+\]
+Since \(q\asymp Q_f\), the nonnegative entropy deficit from \(3\log q\) is \(o(\log n)\) on average; for all but a vanishing fraction, using a slowly vanishing exponent if necessary, the same physical positive records occupy at least \(q^{3-o(1)}\) **joint** fresh-residue cells. This is not total-variation closeness to uniform, a claim about all \(q^3\) cells, or a new constraint at the old prime \(p\).
+
+## 5. Remaining limitation
 
 This is an unconditional transfer **on the stated spectral regimes** to the actual native positive population. It is not the full-source unrestricted \(n^5\) upper. A given near-full input is not guaranteed to be every input; at small excess and intermediate amplitudes the original relative signed Gram may lose to its collision terms. Even in its valid regime the power \(a\) is smaller than \(1/2\) at ordinary scales, so the fifteen colored names do not furnish small arithmetic progressions. The same bin partition can also satisfy the independent-frequency approximation in the parent note, but those smaller sums need not have diagonal eighth mass when \(a\) is small. A new global receiver is still required.
