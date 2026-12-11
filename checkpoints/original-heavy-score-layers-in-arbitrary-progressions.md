@@ -96,3 +96,23 @@ Finally one can price a different cover for each actual pair of early roots, not
 
 
 **Verification.** The [independent GitHub run](https://github.com/Su-long-ai/math/actions/runs/48827919222/job/150134122704) exhaustively checks 50 finite prime-power derivative charts and unfolds actual ordered quartets on four nonpure cubics and on pure cubes. At step \(231525=3^3 5^2 7^3\), a true pure pair \((175,189)\) has common removed scale \(7\); after that the effective modulus is \(675\), with opposite unit orientations at \(3,5\) and \((g,U)=(27,75)\) (reversed orientation \((25,135)\)). This specifically exercises the composite obstruction that single-prime examples miss. The run checks finite local covers, CRT arithmetic and exact true weights, not a numerical proof of the exponent. An independent symbolic review confirmed the all-prime-power argument, including the odd-depth cap and the logarithmic derivative inequality.
+
+
+## Stronger whole-quartet bound: \(n^2\) consecutive score labels at *any step* already cost only \(Ln^5\)
+
+For every fixed cubic, every \(I=b+q[1,W]\) with arbitrary period, and every original \(A\),
+\[
+ \boxed{\quad\sum_{s\in I}r(s)\ll L(n^3+nW),\qquad
+             \sum_{s\in I}r(s)^2\ll L(n^5+n^3W).\quad}
+\]
+These statements do not require a common multiplicity dyad, density relative to the occupied levels, or a preselected interval. In particular the whole original eighth-moment mass on any \(n^2\)-term arithmetic progression costs \(Ln^5\); a union of \(J\) progressions of total length \(W_\mathrm{tot}\) costs \(L n^5(J+W_\mathrm{tot}/n^2)\). A putative \(n^{5+\delta}\) excess is power-small on every such union with \(J<n^{\delta-\epsilon}\) and \(W_\mathrm{tot}<n^{2+\delta-\epsilon}\).
+
+Here the proof must count the two early roots at their *actual scale*, not replace them both by \(n\) at low height. Place a coordinate of maximal absolute value on a dyad \(D\le |y|<2D\), and reserve it for the binary suffix. For nonpure cubics the preceding both-orientation CRT proof on this specific dyad, uniformly in the translated score offset after the early roots, gives
+\(L(n+\min(D^2/q,W/D))\) suffix pairs. Both early roots have at most \(O(\min(n,D))\) choices each, hence the \(W/D\) term contributes only \(O(LnW)\). Bounded \(D\) costs a constant. For pure cubes one may first discard the quartets with a zero root at \(O(n^3)\) in this one progression. Fix all four truncated valuation profiles at the primes \(p^h\Vert q\), with
+\(d_i=\prod p^{\min(v_p(y_i),\lceil h/3\rceil)}\); this costs at most a fixed power of \(\tau(q)\). In addition to the maximal root \(y_i\), choose as second suffix the root \(y_j\) of **smallest numeric \(d_j\)** among the other three. The common scale removed in the pure binary proof is \(d_*=(d_i,d_j)\). Both early roots now have their own fixed divisors \(d_k,d_l\ge d_j\ge d_*\); these need not themselves be divisible by \(d_*\). The reduced binary dyad is of size \(D/d_*\), and its reduced score window has at most \(W\) terms. Its nonconstant part is therefore at most \(L W d_*/D\). One early root has at most \(n\) choices and the other at most \(O(D/d_*)\) since it is a nonzero multiple of its recorded \(d_k\) of size at most \(2D\). This pays the entire common-dilation loss, including at composite periods where no one raw pair is primitive at all primes. The \(Ln\) binary term is paid by at most \(n^2\) prefixes. Sum charts/dyads and use \(r(s)\ll Ln^2\) for the second displayed estimate. For a shifted pure cubic, first use its fixed integral depressed change as above.
+
+Finally the dense-dyad union bound improves from \(L n^5(J+\sqrt J K)\) to
+\[
+                    T(S)\ll L n^5(J+K)
+\]
+for **every fixed cubic and every step**. Indeed now \(R m\le L(Jn^3+n K m)\). If the first term dominates use \(R\ll Ln^2\). Otherwise \(R\ll LnK\) and \(T(S)\ll n^4R\) by the total number of physical quartets. The earlier long-period refinements can still be stronger and remain valid. In particular this new bound is not deduced by charging the loss once for every possible arbitrary score label.
