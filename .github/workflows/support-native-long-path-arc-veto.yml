@@ -32,6 +32,7 @@ on:
       - experiments/support_cubic_raw_sidon_gap_geometry.js
       - experiments/support_superlinear_marked_two_head_matching.js
       - experiments/support_fixed_rank_native_thick_late_ap.js
+      - experiments/support_original_full_rank_bilinear_cubic_octets.js
   workflow_dispatch:
 
 permissions:
@@ -97,3 +98,5 @@ jobs:
         run: node experiments/support_superlinear_marked_two_head_matching.js
       - name: Genuine thick cubic late APs in fixed-rank physical hosts
         run: node experiments/support_fixed_rank_native_thick_late_ap.js
+      - name: Literal full-rank bilinear cubic level and mixed line erosion
+        run: node experiments/support_original_full_rank_bilinear_cubic_octets.js
