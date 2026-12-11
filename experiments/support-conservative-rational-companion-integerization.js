@@ -139,7 +139,8 @@ assert.equal(new Set(oldRoots).size,oldRoots.length);
 for(const v of old)assert(eq(exactGap(v,pure),rat(c)));
 assert(eq(sub(scores(old[1],pure)[1],scores(old[0],pure)[1]),rat(k)));
 
-const target=[], colData=[], rationalRoots=[];
+function powModLocal(a,k,q){let b=1n;for(a=mod(a,q);k>0n;k/=2n,a=a*a%q)if(k%2n)b=b*a%q;return b;}
+const target=[], originalEdgeScores=[], colData=[], rationalRoots=[];
 for(const col of star.cols){
   const r=asRat(col), {h,d2,t,w}=col;
   assert(eq(exactGap(r,pure),rat(c))&&eq(exactGap(w,pure),rat(c)));
@@ -152,17 +153,26 @@ for(const col of star.cols){
   rationalRoots.push(...all(w).map(fmt));
   const [yu,yl]=scores(w,pure);
   assert(eq(sub(yu,yl),rat(c))&&yl.n!==0n&&yu.n!==0n);
+  for(const measured of [yl,yu]){
+    assert.equal(mod(int(times(rat(t.d**3n),measured)),t.d),mod(2n*t.n**3n,t.d));
+  }
   const lowerCandidates=reducedPairDenominator(t.d,yl.d,1n);
   const upperCandidates=reducedPairDenominator(t.d,yu.d,1n);
   assert.deepEqual(lowerCandidates,upperCandidates);
 
   for(let i=0;i<old.length;++i){
     const row=old[i], left=[...row.u,...w.l], right=[...row.l,...w.u];
+    const priorLeft=sum([...row.u,...r.l].map(x=>value(pure,x)));
+    const priorRight=sum([...row.l,...r.u].map(x=>value(pure,x)));
+    assert(eq(priorLeft,priorRight));
+    originalEdgeScores.push(String(int(priorLeft)));
     const S=sum(left.map(x=>value(pure,x))), S2=sum(right.map(x=>value(pure,x)));
     assert(eq(S,S2)&&eq(S,plus(plus(rat(c),scores(row,pure)[1]),yl)));
     target.push({row:i,left,right,S});
   }
-  colData.push({raw:col.raw,t:fmt(t),lower:fmt(yl),denominatorCandidates:lowerCandidates,h:fmt(h)});
+  const tp=mod(t.n*powModLocal(t.d,p-2n,p),p);
+  colData.push({raw:col.raw,t:fmt(t),shiftResidue:String(tp),lower:fmt(yl),
+    denominatorCandidates:lowerCandidates,h:fmt(h)});
 }
 assert.equal(new Set(rationalRoots).size,rationalRoots.length);
 assert.equal(new Set(target.map(x=>fmt(x.S))).size,target.length);
@@ -177,7 +187,7 @@ const reference=integerScore(star.rows[0].raw.map(BigInt));
 assert(reference!==0n);
 const qBank=[31n,41n,47n,53n,59n,71n,83n,89n,97n,101n].filter(q=>q!==p&&D*reference%q!==0n);
 assert(qBank.length>=3);
-function powMod(a,k,q){let b=1n;for(a=mod(a,q);k>0n;k/=2n,a=a*a%q)if(k%2n)b=b*a%q;return b;}
+const powMod=powModLocal;
 function qrat(x,q){assert(x.d%q!==0n);return mod(x.n*powMod(x.d,q-2n,q),q);}
 for(const edge of target){
   const s=int(times(rat(D3),edge.S));
@@ -257,6 +267,29 @@ for(const b of newRoots){
   aliases.push({root:String(b),rest:String(l),primitiveOrder:String(order),cancellingSubgroup:String(prime)});
 }
 
+
+const T=baseAt(rho/4);
+const actualAugAtSame=augmented.map(x=>cis((Number(x**3n)/Number(D3))*rho/4)).reduce(cadd,[0,0]);
+const perturbationAtSameAngle=cabs(cadd(actualAugAtSame,T.map(z=>-z)));
+assert(perturbationAtSameAngle<=newRoots.length+1e-10);
+const taggedRoots=augmented.map((x,i)=>[x**3n,i<star.A.length?0:1]);
+const pairTags=[new Map(),new Map(),new Map()];
+for(const [x,i] of taggedRoots)for(const [y,j] of taggedRoots){
+  const b=pairTags[i+j],k=x+y;b.set(k,(b.get(k)||0)+1);
+}
+function coeff(target,a,b){
+  let cnt=0;for(const [k,v] of a)cnt+=v*(b.get(target-k)||0);return cnt;
+}
+const oldFrequencyRepresentationLayers=[];
+for(const s of oldModes){
+  const original=coeff(D3*s,pairTags[0],pairTags[0]);
+  const exactlyOneNew=2*coeff(D3*s,pairTags[0],pairTags[1]);
+  const twoOrMore=2*coeff(D3*s,pairTags[0],pairTags[2])+coeff(D3*s,pairTags[1],pairTags[1])+
+    2*coeff(D3*s,pairTags[1],pairTags[2])+coeff(D3*s,pairTags[2],pairTags[2]);
+  assert(original>0&&exactlyOneNew===0);
+  oldFrequencyRepresentationLayers.push({oldScore:String(s),original,exactlyOneNew,twoOrMore});
+}
+
 // Finite nonpure comparison with an independent, exact raw fixture.
 // Changing f to x^3+2D^2 x rescues homogeneity; keeping f fixed does not.
 function nonpureFixture(){
@@ -284,6 +317,7 @@ const np=nonpureFixture();assert(np);
 const rn=asRat(np.r), cn=np.d.w, dn=np.d.t.d;
 assert.equal(new Set([...np.r.raw,...np.v.raw]).size,8);
 assert(eq(exactGap(rn,nonpure),rat(np.c0))&&eq(exactGap(cn,nonpure),rat(np.c0)));
+assert(eq(shiftData(cn,nonpure).t,neg(np.d.t)));
 const s1=[...rn.u,...cn.l],s2=[...rn.l,...cn.u];
 const sumF=(poly,xs)=>sum(xs.map(x=>value(poly,x)));
 assert(eq(sumF(nonpure,s1),sumF(nonpure,s2)));
@@ -303,11 +337,12 @@ assert(eq(exactGap(shiftData(moved(asRat(np.v)),translated).w,translated),rat(np
 console.log(JSON.stringify({
   scope:'finite physical identity regression, not an asymptotic supply or upper bound',
   originalNative:{alphabetSize:n,p:star.p,c:String(c),k:String(k),privateRootCount:oldRoots.length,
-    rows:star.rows.map(x=>x.raw),columnCount:star.cols.length,columns:colData},
+    rows:star.rows.map(x=>x.raw),originalEdgeScores,columnCount:star.cols.length,columns:colData},
   conservedPure:{D:String(D),D3:String(D3),edges:target.map(x=>({
     row:x.row,rational:fmt(x.S),integer:String(int(times(rat(D3),x.S)))})),
     trueFreshProjectivePrimes:qBank.map(String),reference:String(reference),
-    originalActualModes:oldModes.map(String),cutoffRadius:rho,aliasChecks:aliases},
+    originalActualModes:oldModes.map(String),cutoffRadius:rho,aliasChecks:aliases,
+    perturbationAtSameAngle,oldFrequencyRepresentationLayers},
   nonpure:{coefficient:2,row:np.r.raw,column:np.v.raw,c:np.c0,shift:fmt(np.d.t),
     scale:String(dn),sameFixedCubicFailure:fmt(fail),coefficientChangeRescues:true}
 },null,2));
