@@ -1,0 +1,17 @@
+name: Support original secant owner menu
+on:
+  push:
+    branches: [support/original-secants-owner-menu]
+    paths:
+      - 'experiments/support-original-secants-owner-menu.js'
+      - '.github/workflows/support-original-secants-owner-menu.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  true-integer-secant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-original-secants-owner-menu.js
