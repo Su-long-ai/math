@@ -94,7 +94,7 @@ sends the pinned \((r,v)\) to \((r+jh,v+2hr+jh^2)\). The dual translate of \(u\)
 \[
  K_j(T_hx,T_hy)=\psi(hD(x,y)+G_h(x)-G_h(y))K_j(x,y)
 \]
-with \(G_h(a,s)=h(2as-ja^3/3)+h^2(-s+2ja^2)-3jh^3a\). This also holds on the diagonal (zero with \(a=a',s\ne s'\); on the actual diagonal its dependence on \(W\) is unchanged). Consequently Schur twisting a block by the area phase \(\psi(hD)\) preserves its spectrum. The same holds after removing the entire diagonal.
+with \(G_h(a,s)=h(2as-j(a^3+\kappa a)/3)+h^2(-s+2ja^2)-3jh^3a\). This also holds on the diagonal (zero with \(a=a',s\ne s'\); on the actual diagonal its dependence on \(W\) is unchanged). Consequently Schur twisting a block by the area phase \(\psi(hD)\) preserves its spectrum. The same holds after removing the entire diagonal.
 
 In particular averaging a cyclic trace over this single parameter restricts it exactly to polygons with zero signed area, **without altering the block**. For \(j\ne0\) the off-diagonal block \(\widetilde K_j\) has the exact checks
 \[
