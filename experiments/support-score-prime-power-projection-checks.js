@@ -270,4 +270,24 @@ for(const spec of [
 assert(mixedOut.some(x=>x.depths.filter(d=>d>0).length>=2 &&
   new Set(x.depths.filter(d=>d>0)).size>=2));
 
-console.log(JSON.stringify({outcomes,log,mixedOut,bohr:{group:Number(Q),points:bohr,cells:buckets.size}},null,2));
+let ceilingCases=0;
+for(let base=2;base<=256;++base) for(let div=1;div<=base;++div) {
+  if(base%div) continue;
+  for(let size=1;size<=base;++size) {
+    const c=Math.ceil(size/div);
+    if(div===1 || div>=size) assert(c===size || c===1);
+    else if(size>=2*div) {
+      assert(c*(2*div+1)<=3*size);
+      assert((2*div+1)**3>=27*div*div);
+    } else {
+      assert(c===2 && base>=2*div);
+      if(div===2) assert(3**2>=2**3);
+      else if(div===3) assert(3**4<6**3);
+      else assert(div>=2**2);
+    }
+    // Supplementary direct numerical evaluation of the logarithmic conclusion.
+    assert(c<=size/div**(2*Math.log(size)/(3*Math.log(base)))+1e-9);
+    ++ceilingCases;
+  }
+}
+console.log(JSON.stringify({outcomes,log,mixedOut,ceilingCases,bohr:{group:Number(Q),points:bohr,cells:buckets.size}},null,2));

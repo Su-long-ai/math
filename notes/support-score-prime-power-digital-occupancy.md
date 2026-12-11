@@ -68,7 +68,11 @@ Assume each \(S_i\) is an interval of at most \(L\) integers, or more generally 
 \[
 M^{o(1)}\,C^{O_f(r+1)} L^{\,r/3+O_f(1)}.                         \tag{4}
 \]
-Here \(C\) can absorb the fixed digit-distribution constant. For \(W=L^r\) and \(r,L\to\infty\), the exponential factor is \(W^{o(1)}\), so this gives the cubic scale, subject to the indicated ordinary height loss. Unlike (2), this extension uses the partial-divisor distribution of the individual digits, not injectivity of an arbitrary alphabet modulo a prime factor.
+For actual interval digits the factor \(C^{O_f(r+1)}\) can be omitted:
+\[
+\#\{x\in[-M,M]:f(x)\in X\}\ll M^{o(1)}L^{\,r/3+O_f(1)}.           \tag{5}
+\]
+This applies even when the base and \(L\) are fixed. In (4), \(C\) can absorb the fixed digit-distribution constant. For \(W=L^r\) and \(r,L\to\infty\), the exponential factor is \(W^{o(1)}\), so this gives the cubic scale, subject to the indicated ordinary height loss. Unlike (2), this extension uses the partial-divisor distribution of the individual digits, not injectivity of an arbitrary alphabet modulo a prime factor.
 
 By the real argument in §2, fix one raw interval \(I\) of span \(H\ll_f B_0^{r/3}\). Remove any actual derivative-zero roots (at most two). Factor \(B_0=\prod p^{b_p}\). At each prime, classify the raw root as regular or in one of the genuinely deep integral critical regions used in §1; set \(d_p=0\) on the regular branch and \(d_p=v_p(x-\alpha_p)\) on a critical branch of order \(m_p\in\{2,3\}\). For good primes critical depth starts at 1. For bad primes it starts at a fixed polynomial-dependent depth and regular branch incurs only a fixed chart loss. The product \(\prod p^{d_p}\) divides the nonzero \(f'(x)\); indeed a polynomial over \(\mathbb Z_p\) with a root \(\alpha_p\in\mathbb Z_p\) factors by \(x-\alpha_p\) over \(\mathbb Z_p\). Thus the product is \(O_f(M^2)\). The number of such depth products supported on primes of \(B_0\) is \(M^{o(1)}\). For example Rankin with any fixed \(\epsilon>0\) gives \((1+M)^{2\epsilon}\prod_{p\mid B_0}(1-p^{-\epsilon})^{-1}=M^{2\epsilon+o(1)}\), since \(\omega(B_0)=o(\log M)\). For each depth vector there are at most \(2^{\omega(B_0)}\) choices of the critical point labels, also subpower. The bounded exceptional prime charts do not affect this.
 
@@ -94,6 +98,17 @@ D_i=\prod_p p^{\min(b_p,\max(0,\min(m_pd_p,kb_p)-i b_p))}\mid B_0 .
 \]
 This is necessary simply by subtracting the previous digits and dividing by \(B_0^i\) at each prime where the frozen congruence still has depth. Higher digits are zero at the precision used here. Extra positions \(i\ge r\) may be padded by the singleton \(0\). With \(\gamma=\log_{B_0} L\) the digit hypothesis bounds each step by
 \(O(1+L/D_i)\le O(LD_i^{-\gamma})\). Since \(\prod_{i=0}^{k-1}D_i=D_{\rm fr}\), the total number is \(\ll C^k L^{k-F(k)}\). Multiply by the number of branches and CRT classes to get (4). This is a real score-host bound, not a covering claim on the unrestricted original input.
+
+**Removing the exponential factor for interval digits.** Since \(D_i\mid B_0\), the true integer interval count is \(\lceil L/D_i\rceil\), not the coarse \(1+L/D_i\). For arbitrary \(d\mid B_0\) and \(1\le L\le B_0\),
+\[
+\left\lceil L/d\right\rceil\le Ld^{-(2/3)\log_{B_0}L}.             \tag{6}
+\]
+For \(d=1\) and \(d\ge L\) this is immediate. If \(L\ge2d\), then \(\lceil L/d\rceil/L\le3/(2d+1)\le d^{-2/3}\); the first bound follows by considering the smallest \(L\) for each ceiling value, and the second by \(2d+1\ge3d^{2/3}\). If \(d<L<2d\), the ceiling is two and \(B_0\ge2d\), since \(d\mid B_0\) and \(B_0\ge L>d\). It suffices that \(\log(d+1)(1-\frac23\log d/\log(2d))\ge\log2\). For \(d\ge4\), use \(\log(d+1)\ge t=\log d\), \(s=\log2\) and \(t^2/3\ge s^2\) in \(t(t/3+s)/(t+s)\ge s\). For \(d=2,3\) respectively use \((2/3)\log3\ge\log2\) and \(\log3/\log6<3/4\).
+
+Multiplying (6) gives at most
+\(L^{k-(2/3)F(k)}=L^{R(k)-S+F(k)/3}\le L^{R(k)}\) score residues, since every local order \(m_p\le3\) gives \(F(k)\le3S\). Thus the raw precision already lost to singularity pays the moderately unbalanced frozen digit loss, without comparing the depths at different primes. For \(k>1\), \(R(k)\le r/3+O_f(1)\) as proved above; for \(k=1\) there are at most \(L\) score residues regardless of \(R(1)\). This proves (5).
+
+**Literature scope.** [Maynard, *Primes and Polynomials with Restricted Digits*, Theorems 1.2–1.3](https://arxiv.org/pdf/1510.07711#page=2) gives a much stronger asymptotic in its fixed sufficiently large base, fixed omitted digit(s) range. That is a different density regime: it does not give a uniform translated, growing-rank count for arbitrary low-entropy score digits or the heterogeneous critical windows here. [Glasscock–Moreira–Richter, §5.6](https://arxiv.org/pdf/2007.05480#page=49) discuss the stronger expected dimension transversality for multiplicatively invariant sets and polynomial images. Neither their stated transversality between multiplicatively independent digit bases nor our weaker cubic occupancy upper resolves that general question.
 
 ## 4. Small doubling alone supplies no low prime-power projection
 
