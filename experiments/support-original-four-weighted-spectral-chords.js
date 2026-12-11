@@ -5720,3 +5720,78 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     lowerMatched:Number(sum(B.mc0)),upperMatched:Number(sum(B.mc1)),highWeight,h,occ,matched,signed
   }));
 }
+
+
+{
+  // Actual exact singleton relations, a shifted native coset, and a true nonzero 16-root native difference.
+  const core=[1,2,10,12,15],W=[...core,9,16],th=1/320007;
+  const fun=x=>x**3, step=K=>{
+    const F=K.map(fun),L3=new Set(),L4=new Set();
+    for(const a of F)for(const b of F)for(const c of F){L3.add(a+b+c);for(const d of F)L4.add(a+b+c+d);}
+    return W.filter(x=>[...L3].some(y=>L4.has(fun(x)+y)));
+  };
+  assert.equal(fun(1)+fun(12),fun(9)+fun(10));
+  assert.equal(fun(2)+fun(16),fun(9)+fun(15));
+  let iter=core;const aperture=[], stages=[];
+  const distPhase=x=>2*Math.abs(Math.sin(Math.PI*th*(fun(x)-fun(core[0]))));
+  for(let k=0;k<3;++k){
+    const K=step(iter),old=Math.max(...iter.map(distPhase)),rad=Math.max(...K.map(distPhase));
+    assert.ok(iter.every(x=>K.includes(x))&&rad<=7*old+1e-12);
+    stages.push(K.length);aperture.push(rad);iter=K;
+  }
+  assert.equal(iter.length,W.length);
+
+  const n=27,A=Array.from({length:n},(_,i)=>i+1),F=A.map(fun),p=43,q=10009,d=1/(p*q);
+  const pl=[],tag=i=>i>=n-4?1:0;
+  for(let i=0;i<n;++i)for(let j=i+1;j<n;++j)
+    pl.push([i,j,F[i]+F[j],(1<<i)|(1<<j),tag(i)+tag(j)]);
+  const groups=new Map();
+  for(const [i,j,x,a,z] of pl)for(const [k,l,y,b,v] of pl){
+    const t=x-y;if(t<=0||z+v>1||(a&b))continue;
+    const arr=groups.get(t)??[];arr.push([i,j,k,l,a|b,z+v]);groups.set(t,arr);
+  }
+  const packet=[];let fullHalf=0;
+  for(const [t,R] of groups)for(const X of R)for(const Y of R){
+    if(X[5]+Y[5]!==1||(X[4]&Y[4]))continue;
+    const v=[F[X[0]],F[X[1]],-F[X[2]],-F[X[3]],-F[Y[0]],-F[Y[1]],F[Y[2]],F[Y[3]]];
+    const mem=new Int32Array(255);let ok=true;
+    for(let i=1;i<255;++i){const s=i&-i;mem[i]=mem[i^s]+v[31-Math.clz32(s)];if(mem[i]===0){ok=false;break;}}
+    if(!ok)continue;
+    fullHalf++;
+    if(fullHalf%31)continue; // deterministic physical subledger, chosen before any Fourier test
+    packet.push([t,X[4]|Y[4]],[-t,X[4]|Y[4]]);
+  }
+  assert.ok(fullHalf>1000&&packet.length>80);
+  const modp=(x,q)=>((x%q)+q)%q, by=Array.from({length:p},()=>[]);
+  for(const r of packet)by[modp(r[0],p)].push(r);
+  const tau=2*Math.PI, phase=(t,theta=d)=>tau*modp(t,p*q)*theta;
+  let exact=0,gram=0,zero=0,shared=0,extra=0,good=0,goodCount=0;
+  for(const L of by){
+    const R=L.reduce((s,[t])=>s+Math.cos(phase(t)),0),I=L.reduce((s,[t])=>s+Math.sin(phase(t)),0);
+    gram+=R*R+I*I;
+    for(const [t,a] of L)for(const [u,b] of L){
+      const h=t-u,z=Math.cos(phase(h));exact+=z;
+      if(!h){zero+=z;continue;}
+      if(a&b){shared+=z;continue;}
+      if(h%q===0){extra+=z;continue;}
+      assert.ok(h%p===0&&h%q!==0);
+      goodCount++;good+=z;
+    }
+  }
+  assert.ok(Math.abs(gram-exact)<1e-6&&Math.abs(exact-zero-shared-extra-good)<1e-6&&good>0&&goodCount>0);
+  const a=Array.from({length:p-1},(_,i)=>i+1).sort((i,j)=>by[j].length-by[i].length)[0],L=by[a];
+  assert.ok(a!==0&&L.length>=packet.length/(2*p));
+  const wr=L.reduce((s,[t])=>s+Math.cos(phase(t)),0)/L.length,
+        wi=L.reduce((s,[t])=>s+Math.sin(phase(t)),0)/L.length;
+  const cen=([t])=>wr*Math.cos(phase(t))+wi*Math.sin(phase(t));
+  const mean=L.reduce((s,v)=>s+cen(v),0)/L.length,anchor=L.reduce((r,x)=>cen(r)>cen(x)?r:x);
+  assert.ok(wr>0&&Math.abs(mean-wr*wr-wi*wi)<1e-11&&cen(anchor)>=mean-1e-12);
+  assert.ok((anchor[0]-L[0][0])%p===0);
+  const uncentered=wr,
+    centeredNonzero=L.reduce((s,[t])=>s+(t!==anchor[0]?Math.cos(phase(t-anchor[0])):0),0)/L.length;
+  assert.ok(centeredNonzero>0);
+  console.log('exact-singleton-closure-native-difference PASS',JSON.stringify({
+    stages,aperture,n,p,q,actualTotalProperSingleton:32*fullHalf,physicalCanonicalPacket:packet.length,
+    heavyNonzeroResidue:a,actualAnchor:anchor[0],uncentered,centeredNonzero,goodCount,good,gram,zero,shared,extra
+  }));
+}
