@@ -1,0 +1,55 @@
+# Near-full: one native numerator for both original ledgers and the actual high-angle pair
+
+**The unrestricted eighth-moment upper is OPEN.** Let the true $T=\int|F|^8=n^{5+\delta}$ in the fixed positive-excess, polynomial-height regime. Before selecting the prime, freeze any real set $E$ of measure $\mu$ satisfying $V\le |F|<2V$, $V=n^{1-o(1)}$, $\mu V^8\ge T/n^{o(1)}$. It may be the retained part of a true near-full dyad on the deep minor arcs: if the original dyad has only a subpower fraction of $T$, use a power-small major cutoff, not just a fixed constant one. Set $p\asymp P=n^\rho$ with $1<\rho<1+\delta$, $q=p^j$, $q/(1+n^8/(PT))$ power-large. Two digits $j=2$ always suffice. All notation for the two angular endpoint weights and original ledgers follows the [all-amplitude synchronized theorem](original-one-native-winner-two-true-high-angles-and-ledger.md).
+
+For typical bank primes **one and the same nonprincipal numerator** $a\bmod q$ has
+\[
+  h_E(a)\ge T/(P n^{o(1)}),\qquad
+  \Gamma_p(a)-r(0)^2\ge T/(P n^{o(1)}),\qquad
+  \Gamma_{p,\rm proper}(a)\ge T/(P n^{o(1)}).
+\]
+The first quantity averages the true $g_E(\theta)g_E(\theta+(a+iq)/(pq))$, $g_E=1_E|F|^4$, over the $p$ lifts and Haar measure. In the second line the full transform of the unmasked octet counts has only the exact self removed; the third contains only the true proper nonzero-lag octets. The prime, numerator, original roots and specified band do not change. A menu of at most $qPT\,n^{-8-\eta}$ forbidden numerators for any fixed margin $\eta>0$ is avoidable, including the previously budgeted hidden rich-lattice directions at their stated parameters. For one of the actual physical shifts of this numerator, the true overlap $|E\cap(E-\text{shift})|$ is at least $\mu/(P n^{o(1)})$. The ledger itself is $p$-averaged; the individual lift witnessing angular overlap need not by itself realize the whole native ledger.
+
+## A compact frequency support genuinely shared by both tests
+
+By the [physical chord extraction, section 1](original-unrotated-native-digit-on-the-frozen-high-band.md), there is a dictionary $D'$ of actual score differences with weights $r_2(d)$ of actual ordered raw pairs. For $G'(\theta)=\sum_{d\in D'}r_2(d)e(d\theta)$,
+\[
+ |G'|\le n^2,\quad \left|\mu^{-1}\int_E G'\right|\ge n^{2-o(1)},\quad
+ |kD'-kD'|\le\mu^{-1}n^{o_k(1)}\quad(k\ {\rm fixed}).
+\]
+For nonsymmetric $E$ begin the cited extraction with the symmetric chord set of large **real part** of $c_d=\mu^{-1}\int_E e(d\theta)$: $\sum r_2(d)\operatorname{Re}c_d\ge V^2$, so a positive dyad supports $n^{2-o(1)}$ genuine occurrences, with real coefficient at least $n^{-o(1)}$. The same symmetric probability walk, Jensen, dyadic-energy and BSG argument applies. Positive real parts give the mean bound after choosing the compact translated subdictionary even when $D'$ is no longer symmetric. $D'$ is fixed independently of $p$.
+
+Put on the normalized circle
+\[
+ U_p(s)=p^{-1}\sum_i|G'((s+i)/p)|^2,\quad
+ J'_p(s)=p^{-1}\sum_i 1_E((s+i)/p)|G'((s+i)/p)|^2 .
+\]
+The Fourier coefficients $u_g$ of $U_p$ are nonnegative real counts of two chords of difference $pg$, so $u_g\le r(pg)$; their support lies in $X=\{t/p:t\in D'-D',\,p\mid t\}$. This is a coefficient comparison, not a pointwise majorization of $U_p$ by the full fourth moment. With $W=\sum_g r(pg)^2\asymp_{n^{o(1)}}T/P$, the physical inequalities $0\le J'_p\le U_p$, the same-lift square diagonal, and Jensen give
+\[
+             W\ge \|U_p\|_2^2\ge S'=\|J'_p\|_2^2
+               \ge p^{-1}\int_E|G'|^4\ge W/n^{o(1)}.
+\]
+By $\int U_p J'_p\ge S'$ and Cauchy, $\sum_{g\in X}|\widehat J'_p(g)|^2\ge (S')^2/W\ge W/n^{o(1)}$. Also $\sum_{g\in X}u_g^2\ge S'\ge W/n^{o(1)}$. Thus the two nonnegative residue measures
+\[
+ \alpha=\sum_{g\in X}|\widehat J'_p(g)|^2\delta_{g\bmod q},\qquad
+ \xi=\sum_{g\in X}u_g^2\delta_{g\bmod q}
+\]
+both have this mass on the **same** compact support. For each fixed $k$, divisor averaging for the preselected true integer sets gives at typical $p$
+\[
+ |kX-kX|\le1+\#\{0\ne t\in2kD'-2kD':p\mid t\}
+             \le1+n^{o_k(1)} n^8/(PT).
+\]
+The same bound (change the fixed multiplier) holds for all fixed sum-differences of $X+X$, since $X=-X$ and $0\in X$.
+
+## Raise the joint product rather than selecting two winners
+
+Let $h'(a)=\int J'_p(s)J'_p(s+a/q)\,ds$, and keep the exact self in $\Gamma(a)=\sum_g r(pg)^2 e(ag/q)$ at this stage. Both physical quantities are real nonnegative: $\Gamma$ itself is the translated autocorrelation of the nonnegative $p$-averaged full $|F|^4$. The finite Fourier measure of $h'$ dominates $\alpha$, the measure of $\Gamma$ dominates $\xi$, and hence that of $h'\Gamma$ dominates $\alpha*\xi$ **on the measure side**. The total mass at $a=0$ is at most $W^2$. For every fixed $k$, convolution, Parseval and Cauchy give
+\[
+  q^{-1}\sum_a |h'(a)\Gamma(a)|^{2k}
+     \ge (W^2/n^{o_k(1)})^{2k}/(1+n^{o_k(1)} n^8/(PT)).
+\]
+The forbidden terms, principal included, cost at most their count times $(W^2)^{2k}/q$, negligible by the fixed power margin. Taking sufficiently large fixed $k$ for each desired exponent loss (or slow diagonalization) leaves a nonnegative product at least $W^2/n^{o(1)}$. Both factors are at most $W$, so each is at least $W/n^{o(1)}$ at that same $a$.
+
+On the actual $E$, $|G'|^2\le n^4\le n^{o(1)}|F|^4$ by near-fullness. Thus $J'_p\le n^{o(1)}J_p$ for the original $J_p={\rm avg}_p\,g_E$ and $h_E(a)\ge h'(a)/n^{o(1)}$. Finally the complete exact self is at most $n^{4+o(1)}$, and all deleted nonzero bad stock at this same $p$ costs $n^{o(1)}n^5/P$. Both are power-small against $W/n^{o(1)}$. Subtracting them proves the simultaneous result even though the proper transform by itself need not be nonnegative.
+
+This gives a genuine same-numerator strengthening of both the prior near-top unmasked result and the weak all-amplitude joint lower. It is not an upper on this observable, and the compact dictionary and near-full comparison on $E$ have not been supplied without fixed-power loss on every intermediate-amplitude band.
