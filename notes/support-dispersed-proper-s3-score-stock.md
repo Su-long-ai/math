@@ -68,3 +68,27 @@ Otherwise \(q=O(n^3)\). Only \(O(1)\) different actual prime names \(m\asymp n\)
 marked words in the AP. Summing over true centers, and adding the \(O(n^2)\) exceptional prime-name marks, proves \(Ln^{5/2}\) on the actual marked score occurrences. No perfect balance or approximate count of generic polynomial scores is required.
 
 [Independent GitHub regression](../experiments/support-dispersed-proper-s3-score-stock.mjs) builds nonzero lattice corrections, checks 16 mutually private positive integer roots at **two unequal** exact scores, verifies absence of every proper zero subsum, the true S3 prime certificates, and two complete finite CRT type comparisons. This is a genuine counterexample to extracting short AP capture from the field/type law alone, not to extracting it from a fixed-power excess using additional true moment information.
+
+## 4. A genuine total receiver for overlapping longer tagged progressions
+
+The following is a positive, checkable interface, distinct from inferring score concentration from the type law. On any original alphabet and actual positive stock of total mass \(T_*\), let \(\Pi\) be a dyad of true primes \(\asymp P=n^\alpha\). At each \(p\), allow a library of \(J\) authentic progressions in the true integer common score, of length at most \(W\), **each step divisible by \(p\)**. The rest of each step, the offsets and the lists may be arbitrary and may differ from prime to prime. A word may additionally have to pass any specified actual type test at \(p\). Suppose the bank-averaged accepted fraction is \(\rho\); no unproved probability model for the type test is imposed. For every fixed \(k\ge2\) with \(\rho|\Pi|\) sufficiently large,
+\[
+                  T_*\ll_{k,\alpha,C}
+                          L\,\frac{J^k n^5}{\rho^k}
+                      \left(1+\frac W{P^{k-1}n^2}\right).
+\]
+For \(k=2\), genuine two-prime supplied windows may have **\(P n^2\) terms**, beyond the one-window fifth-scale \(n^2\) budget. Subpower \(J,\rho^{-1}\) give the full fifth-scale conclusion on that stock. This can also be used when the actual prime condition is chosen for each original word and the score capture is certified afterwards within the one list per prime. It does not replace the need to certify a positive capture fraction.
+
+To prove it, for each true accepted word \(\omega\) and each of its \(h_\omega\) accepting primes fix one witnessing progression. Every nontrivial relevant step has polynomial height from its two true feasible levels; if a progression has at most one feasible level it can be replaced by a singleton with step \(p\). Thus a chosen step is divisible by at most \(O_{\alpha,C}(1)\) *other* dyad primes. For this fixed physical word, the number of ordered distinct \(k\)-tuples of accepting primes that have even one such directed cross-divisibility is \(O_k(h_\omega^{k-1})\), because there are only \(O(h_\omega)\) directed bad edges. The same price covers repeated primes. Restrict to \(h_\omega\ge\rho|\Pi|/2\), which retains at least half of the total actual prime incidences; Jensen gives \(\gg_k T_*(\rho|\Pi|)^k\) good \(k\)-incidences on that stock. We never count all individually possible prime labels as independent if they have been selected at the same word.
+
+In any good tuple of chosen progressions with steps \(d_i\), the intersection has step \(\operatorname{lcm}(d_i)\), and \(\operatorname{lcm}(d_i)/d_i\) is divisible by the product of the other \(k-1\) physical primes, by the excluded cross-divisibility. Inside its defined finite interval the intersection therefore has at most \(1+O_k(W/P^{k-1})\) terms. For a fixed ordered prime tuple there are at most \(J^k\) such choices; by the [whole original score progression bound](../checkpoints/original-heavy-score-layers-in-arbitrary-progressions.md#stronger-whole-quartet-bound-n2-consecutive-score-labels-at-any-step-already-cost-only-ln5), their combined full true mass is at most \(LJ^k n^5(1+W/(P^{k-1}n^2))\). The optional type constraints only delete actual words from this upper. Sum over prime tuples and compare the two incidence counts. This argument handles steps chosen independently with unrelated arithmetic factors; it is not an intersection of hypothetical progressions containing surrogate score labels.
+
+The dispersed family in §§1–3 is also a warning at the longer two-prime width: keeping \(W\) in the real window estimate there gives
+\[
+       \#\{\omega\in\Omega:s_\omega\in I\}
+         \ll L n^2\left(1+\sqrt{W/n}\right)
+          \qquad(1\le W\le n^3).
+\]
+Indeed \(\min(n,qW/n^2)/\sqrt q\le\sqrt{W/n}\); prime names dividing the step still cost \(O(n^2)\). Thus with \(W\le n^{3-\epsilon}\) even arbitrary steps and a subpower library capture only a power-small fraction of that mark set, despite its full growing-prime modular type law. The total receiver above must use an actual score-window supply or further information from the fixed-power moment excess; the type proportions alone do not provide either.
+
+[GitHub Actions passed](https://github.com/Su-long-ai/math/actions/runs/48835114687/job/150159657110). The log includes both independent lattice corrections, all sixteen actual roots and both distinct common scores, checks all nontrivial proper signed subwords, and verifies two complete \(101\times103\) CRT type histograms after the fixed 77-class. The finite comparisons are not a numerical proof of geometric monodromy, Chebotarev, or AP occupancy.
