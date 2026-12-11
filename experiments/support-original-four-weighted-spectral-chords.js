@@ -5243,3 +5243,88 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     N,m,n:XL.length,M:Math.max(...XL),arcTrials,arcTuples,maxCluster,flags,angleChecks
   }));
 }
+
+{
+  // Exact compact-coordinate diffusion and real multi-axis windings.
+  const inv=(a,p)=>{let x=1n,y=0n,b=BigInt(p),c=BigInt(a);while(b){let q=c/b;[c,b]=[b,c-q*b];[x,y]=[y,x-q*y];}assert.equal(c,1n);return Number((x%BigInt(p)+BigInt(p))%BigInt(p));};
+  const U=Array.from({length:28},(_,i)=>i+1).filter(x=>![5,12,23].includes(x));
+  const m=19,A=U.map(x=>m*x).concat([57,551,609]),B=U.map(x=>m*x);
+  assert.ok(new Set(B).size===B.length&&B.every(x=>A.includes(x)));
+  const H=23,Z=U.map(x=>[x**3%H,Math.floor(x**3/H)]);
+  const dmax=[H,Math.ceil(28**3/H)], D=[];
+  for(const x of Z)for(const y of Z)D.push([x[0]-y[0],x[1]-y[1]]);
+  assert.equal(D.reduce((s,x)=>s+x[0],0),0);
+  assert.equal(D.reduce((s,x)=>s+x[1],0),0);
+  let D4=new Map([['0:0',[0,0,1n]]]);
+  const M1=new Map();
+  for(const [x,y] of D){
+    const k=x+':'+y,old=M1.get(k)??[x,y,0n];old[2]++;M1.set(k,old);
+  }
+  for(let j=0;j<3;++j){
+    const next=new Map();
+    for(const [x,y,w] of D4.values())for(const [a,b,v] of M1.values()){
+      const rx=x+a,ry=y+b,k=rx+':'+ry;
+      const old=next.get(k)??[rx,ry,0n];old[2]+=w*v;next.set(k,old);
+    }
+    D4=next;
+  }
+  let all=0n,inside=0n;const check=[0n,0n];
+  for(const [x,y,w] of D4.values()){
+    all+=w;if(Math.abs(x)<=2*Math.sqrt(3)*dmax[0]&&Math.abs(y)<=2*Math.sqrt(3)*dmax[1])inside+=w;
+    check[0]+=BigInt(x*x)*w;check[1]+=BigInt(y*y)*w;
+  }
+  for(let i=0;i<2;++i){
+    const v=D.reduce((s,x)=>s+BigInt(x[i]**2),0n);
+    assert.equal(check[i],3n*v*BigInt(D.length)**2n);
+  }
+  assert.equal(all,BigInt(D.length)**3n);assert.ok(2n*inside>=all);
+  const r=new Map(),B4=new Map(),Q4=new Map();
+  for(const a of U)for(const b of U)for(const c of U)for(const d of U){
+    const t=a**3+b**3-c**3-d**3;
+    r.set(t,(r.get(t)??0)+1);
+    if(t&&a<b&&c<d&&new Set([a,b,c,d]).size===4){
+      if(!B4.has(t))B4.set(t,[]);B4.get(t).push([a,b,c,d]);
+    }
+  }
+  const isProper=(x,y)=>{
+    if(new Set([...x,...y]).size!==8)return false;
+    const v=[x[0]**3,x[1]**3,-(x[2]**3),-(x[3]**3),-(y[0]**3),-(y[1]**3),y[2]**3,y[3]**3];
+    const S=Array(256).fill(0);
+    for(let i=1;i<255;++i){const j=i&-i;S[i]=S[i^j]+v[31-Math.clz32(j)];if(!S[i])return false;}
+    return true;
+  };
+  for(const [t,rs] of B4){
+    let n=0;
+    for(const x of rs)for(const y of rs)if(isProper(x,y))n+=16;
+    if(n)Q4.set(t,n);
+  }
+  const axes=[251,281,311],shift=axes.map(p=>inv(m**3,p**3)/p**3);
+  const q=137, native=[...Q4].filter(([t])=>t%q===0), full=[...Q4];
+  assert.ok(native.length>10);
+  const Fej=x=>{let R=0,I=0;for(let j=0;j<3;++j){R+=Math.cos(2*Math.PI*j*x);I+=Math.sin(2*Math.PI*j*x);}return (R*R+I*I)/9;};
+  const comb=[[0,1]];
+  for(const p of axes){
+    const nxt=[];
+    for(const [x,w] of comb)for(let h=-2;h<=2;++h)nxt.push([x+h/p**3,w*(3-Math.abs(h))/9]);
+    comb.splice(0,comb.length,...nxt);
+  }
+  const NATIVE0=native.reduce((s,[,w])=>s+w,0),FULL0=full.reduce((s,[,w])=>s+w,0);
+  let navMean=0,fullMean=0,checks=0;
+  for(const [delta,w] of comb){
+    const F=U.reduce((s,x)=>s+Math.cos(2*Math.PI*x**3*delta),0);
+    assert.ok(F>.99*U.length);
+    const g0=native.reduce((s,[t,n])=>s+n*Math.cos(2*Math.PI*t*delta),0);
+    const g1=full.reduce((s,[t,n])=>s+n*Math.cos(2*Math.PI*t*delta),0);
+    assert.ok(g0>=.9*NATIVE0&&g1>=.9*FULL0);
+    navMean+=w*g0;fullMean+=w*g1;checks++;
+  }
+  const test=L=>L.reduce((s,[t,w])=>s+w*axes.reduce((a,p)=>a*Fej(t/p**3),1),0);
+  assert.ok(Math.abs(test(native)-navMean)<1e-6&&Math.abs(test(full)-fullMean)<1e-6);
+  const live=native.filter(([t])=>axes.every(p=>t%p));
+  const trueRoots=live.reduce((s,[,w])=>s+w,0);
+  assert.ok(trueRoots>.9*NATIVE0);
+  console.log('solid-native-winding-fejer PASS',JSON.stringify({
+    actualB:B.length,rawM:Math.max(...A),quadraticDiffusionImages:D4.size,
+    axes,physicalAxisLifts:shift,testPrime:q,checks,trueRoots,NATIVE0,FULL0,navMean,fullMean
+  }));
+}
