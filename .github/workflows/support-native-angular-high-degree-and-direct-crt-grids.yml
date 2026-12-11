@@ -32,3 +32,6 @@ jobs:
 
       - name: Check true conservative clocks, old-prime retention and common rational reservoirs
         run: node experiments/support-conservative-rational-companion-integerization.js
+
+      - name: Verify original scalar same-lag mixed fourth Gram
+        run: node experiments/support-original-same-lag-mixed-fourth-gram.js
