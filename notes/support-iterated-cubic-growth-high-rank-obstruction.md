@@ -1,0 +1,60 @@
+# Iterated actual cubic growth and a high-rank Sidon obstruction to an AP-only argument
+
+**Fixed-fold superquadratic growth remains open in this check.** Here \(B=f(A)\) is the distinct score set of \(n\) true distinct roots for a fixed integral cubic, with polynomial height \(M\le n^C\). The first theorem is genuine for every such cubic, but its number of summands grows. The second construction is an **abstract integer score model, not a set of cubic values**. It isolates exactly what the current arbitrary-step progression receivers do not rule out.
+
+## 1. Unconditional iterated growth once the number of summands is large enough
+
+Put \(N=\log n\) and \(U=\log k\). For any fixed \(0<\lambda<5/4\), there exists \(c=c(f,C,\lambda)>0\) such that for sufficiently large \(n\),
+\[
+ \frac{N}{(\log N)^{5/4-\lambda}}\le U\le N
+ \qquad\Longrightarrow\qquad
+ \log|kB|\ge 2N+cN^{1/5}U^{4/5}.
+\]
+For example \(k=\lceil n^\eta\rceil\) for a fixed \(0<\eta<1\) gives
+\(|kB|\ge n^{2+c\eta^{4/5}}\), a gain over the ordinary \(2+\eta-o(1)\) padding bound for sufficiently small \(\eta\). Also for any \(0<a<1/4\) one may use \(k=\lceil\exp(N/(\log N)^{5a})\rceil=n^{o(1)}\) and obtain \(|kB|\ge n^2\exp(cN/(\log N)^{4a})\). The latter factor grows faster than \(k\), so it is not just linear growth of \(2B\). Neither case gives a fixed \(k\) or removes the height condition.
+
+**The genuine root-count ingredient, with its dimension tracked.** For an integer proper GAP \(P\) of rank \(d>0\) and coefficient volume \(V\), suppose its translate contains \(u\) different actual cubic scores. The [physical quotient argument](../checkpoints/original-fixed-rank-cubic-score-prime-quotient.md) gives
+\[
+              u^2 J\ll 6^d V \exp(C_1N/\log N)\log J
+\]
+at auxiliary scale \(J=\lfloor(u/C_2)^{1/d}/4\rfloor\), provided this is large. All constants other than \(6^d\) are independent of the rank. To recall why: choose a real root and a coordinate vector per actual score; for each \(\ell\asymp J\), partition by coordinate residues modulo \(\ell\), then by at most three raw cubic residue preimages. With \(F=\prod\min(H_i,2J)\le u/C_2\) this gives \(\gg u^2/F\) ordered distinct physical pairs in equal raw residue. The divided score differences all lie in the common coordinate box of size \(D=\prod_i(1+2\lfloor(H_i-1)/J\rfloor)\), with \(F D\le6^d V\). The nonzero fixed divided score has at most \(\exp(C_1 N/\log N)\) real solutions over the entire auxiliary prime bank by the integer gap factorization and the Eisenstein norm divisor bound. There are \(\gg J/\log J\) actual auxiliary primes. The displayed explicit divisor factor uses polynomial height and the maximal-order upper bound for divisors. It is not claimed for arbitrarily large input height relative to \(n\).
+
+**A dyadic small-doubling intermediate set before asking for rank.** Write \(G=N^{1/5}U^{4/5}\), assume \(|kB|\le\exp(2N+cG)\), and choose \(c\) below a small fixed constant. The ordinary binary cubic divisor estimate gives \(|2B|\ge \exp(2N-C_3N/\log N)\), using all but the one exceptional centered binary level and allowing the bounded score multiplicity. Along \(2B,4B,\ldots,2^{\lfloor\log_2 k\rfloor}B\), telescoping finds an actual \(C'=mB\) with \(m\le k/2\) and \(K=|2C'|/|C'|\) such that \(\log K\ll c(N/U)^{1/5}\). Here \(N/\log N=o(G)\) from the stated lower range for \(U\).
+
+Apply [Sanders, Theorem 11.3, torsion-free case](https://msp.org/apde/2012/5-3/apde-v5-n3-p05-p.pdf#page=24) to \(C'\) with itself. There is a proper symmetric progression \(P\subset2C'-2C'\) with
+\[
+ d\ll(1+\log K)^4,\qquad
+ |P|\ge |C'|\exp[-O((1+\log K)^4\log(2+\log K))].
+\]
+Choose one actual score \(b_*\in B\). Since \(B+(m-1)b_*\subset C'\), \(|B-P|\le |3C'-2C'|\le K^5|C'|\) by Plünnecke. The \(|B||P|\) literal pairs in \(B\times P\) then put at least
+\[
+ u\ge |B|\exp[-O((1+\log K)^4\log(2+\log K))]
+\]
+different **original score labels** in one translate of \(P\). No Freiman isomorphism of the cubic roots is assumed. Its volume satisfies \(V=|P|\le K^4|C'|\le\exp(2N+cG+o(G))\). The rank-zero case cannot contain this many genuine scores.
+
+Here \(d=O(1+c^4(N/U)^{4/5})\) and all losses in \(\log u\) are \(o(G)\). In the above quotient count,
+\(\log J\gg N/(1+c^4(N/U)^{4/5})\gg G\), with a constant that can dominate \(c\) by taking \(c\) small. The right side after dividing by \(u^2\) has logarithm at most \(cG+o(G)\): in particular the divisor loss \(O(N/\log N)=o(G)\) and the \(6^d\) cost are negligible. Contradiction. This uses a **growing** number \(\asymp\log k\) of actual doublings; one must not claim its small-doubling scale from only finitely many \(k\).
+
+## 2. High rank: an abstract model simultaneously defeating the AP and fixed-rank interfaces
+
+Fix a fold budget \(k_0\ge4\) independently of size. Let \(q\) be odd prime, \(r\) grow, \(q\asymp2^r\), and \(n=q^r\). In the integer coordinate cube \([0,q-1]^{2r}\) put
+\[
+  \mathcal G=\{(\mathbf x,\mathbf{x^2}): x\in\mathbb F_{q^r}\},
+\]
+where coordinates are in a fixed \(\mathbb F_q\)-basis and lifted to their standard integer residues. Two equal **integer coordinate pair sums** give equal field sums and equal field sums of squares after reduction; as the characteristic is odd these give equal products, hence the same unordered pair. Thus \(\mathcal G\) is Sidon before projecting, including repeated summands. The ordered nonzero coordinate differences are likewise unique, since \(x-y=u\ne0\) and \(x^2-y^2\) recover \(x+y\). All fixed sums and differences up to \(k_0\) folds lie in a coefficient box \(\mathcal D=[-k_0 q,k_0 q]^{2r}\cap\mathbb Z^{2r}\) of volume \(n^{2+o(1)}\).
+
+Choose the \(2r\) integer strides independently uniformly in \([1,\lfloor n^{11/2}\rfloor]\). The resulting integer linear map \(\phi\) is injective on \(\mathcal D\) with probability \(1-o(1)\): the difference box has \(n^{2+o(1)}\) vectors and each nonzero relation costs at most \(n^{-11/2}\). The score height is \(n^{11/2+o(1)}<n^6\). Let \(X=\phi(\mathcal G)\). Then \(X\) is Sidon and \(|kX|=n^{2+o(1)}\) for each fixed \(2\le k\le k_0\).
+
+In this same model, with positive probability **every** integer AP of length at most \(n^3\) meets \(\phi(\mathcal D)\) in only \(n^{o(1)}\) names. Restrict to APs with at least two points of intersection; start at their first actual hit and bound the step by twice the score height. Extend to length \(\lfloor n^3\rfloor\). The number of resulting templates is \(n^{11+o(1)}\). For \(a\) linearly independent source vectors, specifying their scalar labels has probability at most \(n^{-11a/2}\) by an invertible minor. Each AP offers at most \(n^{3a}\) choices of scalar labels; the number of source tuples is at most \(n^{(2+o(1))a}\). Union over APs and tuples costs at most \(n^{11-a/2+o(1)}\), so fix, for example, \(a=40\). The source preimages for each AP then have linear rank below \(a\). An injective coordinate projection bounds their number by \(O_{k_0}(q^{a-1})=n^{o(1)}\). For APs longer than \(n^3\), the ordinary single- and two-score bounds \(W^{1/3}\) and \(n+W^{2/3}\) already exceed the whole \(n\)-score and \(n^2\)-pair stocks. This matches the black-box sizes of the [actual arbitrary-period score AP receiver](https://github.com/Su-long-ai/math/blob/aa6a42597652a3a25c9b022f385848c38636d2ac/checkpoints/original-heavy-score-layers-in-arbitrary-progressions.md), without any actual cubes.
+
+The same construction can avoid dense intersections with **all** rank \(d\le\log\log n\) GAPs of volume at most \(n^3\). A template may have huge nominal generators, so first choose one coefficient vector for each actual hit and rebase the affine evaluation system using a nonzero pivot minor. Allowing rational generators makes this simpler: put the free variables to zero and solve the pivot equations; the new coefficients have numerator and denominator \(n^{O(d)}\) by Cramer's rule. All actual hits are preserved and the template has at most its original coefficient volume of targets; enlarging the union to these rational templates costs \(n^{O(d^2+1)}\) choices. Requiring \(a=O(d^2+1)\) independent source vectors then makes the same union bound power-small, uniformly over these \(d\). The intersection size \(q^{O(d^2+1)}=n^{o(1)}\) still holds. This stronger extension is only a statement about the abstract model.
+
+In particular, the model's actual 4-score weights satisfy \(r_4(s)\le O(n^2)\), \(\sum r_4=n^4\), and \(\sum r_4^2\ge n^{6-o(1)}\). A \(J=n^{o(1)}\)-many AP cover of its dominant heavy scores, with total length at most \(n^{2+o(1)}\), cannot exist: each AP is short relative to the previous n-cubed cutoff, while \(n^{2-o(1)}\) actual labels would have to be covered. It also follows that bounded rank, the near-Sidon fourth statistic, or the heavy-layer genuine-head graph viewed only as a combinatorial score graph cannot by themselves prove fixed-fold \(n^{2+c}\) growth. The model is not a counterexample to the cubic problem and supplies no algebraic cube identities.
+
+## 3. Literature and scope checks
+
+* [Shkredov–Solymosi, Theorem 15 and its genus-four argument](https://arxiv.org/pdf/2005.11559#page=9) belongs to the Uniformity Conjecture framework and concerns two-fold energy; neither its scope nor its exponent proves the desired fixed-fold arbitrary integer result.
+* [Croot–Mao–Pohoata–Sheffer–Yip, *A combinatorial large sieve for Sidon sets, distances, and norm forms*](https://arxiv.org/abs/2606.17487) upper-bounds the size of **bounded-representation** \(B_3[g]\) subsets in the cubes. This is a different direction from a lower bound on the number of targets for arbitrary sparse cubes. [Hisatsuga–Miyazaki–Pohoata](https://arxiv.org/abs/2611.03609) also requires a genuine \(B_3\) or \(B_4\) condition and works relative to the numerical interval height.
+* The scalar sparse fourth/divisor estimate is not a sixth or higher restriction theorem with an \(n\)-only saving. Complete-interval sixth estimates and smooth-variable bounds cannot be substituted for arbitrary algebraic inputs at the critical height \(M\asymp n^2\). The latest planar high-amplitude estimate [Maldague, Theorem 2](https://arxiv.org/abs/2612.07774) is on a two-coordinate problem, and its \(\sqrt{M}\|b\|_4\) cutoff exceeds the maximum \(n\) for an \(n\)-point sparse input at \(M\asymp n^2\).
+
+The finite regression checks actual pure and nonpure cubic sumset inclusions and root translation averaging. Separately, it checks the finite-field Sidon graph, its carry-free bounded sums after an integer projection, exact fourth-score stock, and arbitrary-period samples for an explicitly **noncubic** model. Finite counts do not certify the asymptotic union bound or claim an actual cube counterexample.
