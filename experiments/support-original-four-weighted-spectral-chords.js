@@ -5149,3 +5149,97 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     pure:summary(pure),nonpure:summary(np),trueOctets,shallow,goodShoreHeads,unbalancedCenterOffset:14
   }));
 }
+
+{
+  // Direct short-window energies of actual fractions and one physical
+  // near-full A with both old signed ledgers synchronized.
+  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+  const inv=(a,p)=>{let x=1n,y=0n,b=BigInt(p),c=BigInt(a);while(b){let q=c/b;[c,b]=[b,c-q*b];[x,y]=[y,x-q*y];}assert.equal(c,1n);return Number((x%BigInt(p)+BigInt(p))%BigInt(p));};
+  let arcTrials=0,arcTuples=0,maxCluster=0;
+  for(const e of [2,3]){
+    const P=40,delta=1/(3*(2*P)**e);
+    for(let it=1;it<=180;++it){
+      const theta=(it*Math.sqrt(2))%1,B=[];
+      for(let q=P;q<=2*P;++q){
+        const a=Math.round(theta*q**e);
+        if(gcd(a,q)===1&&Math.abs(a/q**e-theta)<=delta)B.push({q,a});
+      }
+      maxCluster=Math.max(maxCluster,B.length);
+      if(!B.length)continue;
+      arcTrials++;
+      const b=B[0],k=B.map(v=>b.a*v.q**e-v.a*b.q**e);
+      assert.ok(k.every(x=>Math.abs(x)<=2*delta*(2*P)**(2*e)+1e-7));
+      const labels=new Map();
+      for(let i=0;i<B.length;++i)for(let j=0;j<B.length;++j){
+        const u=k[i]+k[j],z=B[i].q**e+B[j].q**e;
+        if(!labels.has(u))labels.set(u,[]);labels.get(u).push(z);
+      }
+      let E=0;
+      for(const L of labels.values()){
+        for(const z of L)for(const w of L){assert.ok((z-w)%(b.q**e)===0);E++;}
+      }
+      assert.ok(E*labels.size>=B.length**4);
+      arcTuples+=E;
+    }
+  }
+  assert.ok(arcTrials>10&&maxCluster>2&&arcTuples>100);
+  const N=28,m=N+1,O=m*N+1,S=Array.from({length:N},(_,i)=>i+1),
+    XL=S.map(x=>m*x).concat([O]), score=x=>x**3;
+  const R=new Map(),rt=new Map(),rows=new Map();
+  for(const x of XL)for(const y of XL)for(const u of XL)for(const v of XL){
+    const t=x**3+y**3-u**3-v**3;R.set(t,(R.get(t)??0)+1);
+  }
+  for(const x of S)for(const y of S)for(const u of S)for(const v of S){
+    const t=x**3+y**3-u**3-v**3;rt.set(t,(rt.get(t)??0)+1);
+    if(t&&x<y&&u<v&&new Set([x,y,u,v]).size===4){
+      if(!rows.has(t))rows.set(t,[]);rows.get(t).push([x,y,u,v]);
+    }
+  }
+  function proper(x,y){
+    if(new Set([...x,...y]).size!==8)return false;
+    const v=[x[0]**3,x[1]**3,-x[2]**3,-x[3]**3,-y[0]**3,-y[1]**3,y[2]**3,y[3]**3];
+    const s=Array(256).fill(0);for(let i=1;i<255;++i){
+      const u=i&-i,j=31-Math.clz32(u);s[i]=s[i^u]+v[j];if(!s[i])return false;
+    }
+    return true;
+  }
+  const mag=t=>{let r=0,i=0;for(const x of XL){const a=2*Math.PI*mod(score(x)*t,1);r+=Math.cos(a);i+=Math.sin(a);}return Math.hypot(r,i);};
+  const angleChecks=[];let flags=0;
+  for(const p of [137,149,167,179,191,227]){
+    const mods=p*p*p,iv=inv(m**3,mods),rr=new Map();
+    let properCount=0,shallow=0;
+    for(const [t,B] of rows){
+      if(t%p)continue;
+      let cnt=0;
+      for(const x of B)for(const y of B)if(proper(x,y))cnt+=16;
+      if(cnt){rr.set(t,cnt);properCount+=cnt;if(t%(p*p))shallow+=cnt;}
+    }
+    if(!properCount)continue;
+    for(let j=1;j<=Math.floor(.035*mods/N**3);++j){
+      const b=mod(iv*j,mods),a=b%(p*p),s=b/mods;
+      assert.ok(j%p&&a%p&&mod(m**3*b,mods)===j);
+      let centered=0,off=0,sub=0;
+      for(const [t,r] of R)if(t&&t%p===0)centered+=r*r*Math.cos(2*Math.PI*mod(a*(t/p),p*p)/(p*p));
+      for(const [t,r] of rt)if(t&&t%p===0){
+        const c=Math.cos(2*Math.PI*mod(j*t,mods)/mods);
+        assert.ok(c>=.9);
+        off+=r*r*c;
+        const r0=rr.get(t)??0;sub+=r0*c;
+        assert.ok(mod(a*(m**3*t/p)-j*t/p,p*p)===0);
+      }
+      assert.ok(off>=sub&&sub>=.9*properCount&&centered>0);
+      let good=0;
+      for(const h of [0,1,11,401,23981])for(const u of [-.02,-.01,0,.01]){
+        const theta=(h+u/N**3)/(m**3);
+        assert.ok(mag(theta)>.94*N&&mag(theta+s)>.94*N);
+        good++;
+      }
+      flags+=good;
+      if(j===1)angleChecks.push({p,properCount,shallow,b,a,centered:Math.round(centered),sub:Math.round(sub),extra:Math.round(centered-off)});
+    }
+  }
+  assert.ok(angleChecks.length>=2&&flags>100);
+  console.log('native-joint-angle-spacing PASS',JSON.stringify({
+    N,m,n:XL.length,M:Math.max(...XL),arcTrials,arcTuples,maxCluster,flags,angleChecks
+  }));
+}
