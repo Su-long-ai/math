@@ -1,0 +1,17 @@
+name: Fifth-scale colorful bank obstruction
+on:
+  push:
+    branches: [support/fifth-scale-colorful-bank-obstruction]
+    paths:
+      - 'experiments/support-fifth-scale-colorful-bank-obstruction.js'
+      - '.github/workflows/support-fifth-scale-colorful-bank-obstruction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-score-join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-fifth-scale-colorful-bank-obstruction.js
