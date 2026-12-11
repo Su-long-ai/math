@@ -1,0 +1,16 @@
+name: Exact hybrid companion row decoder
+on:
+  push:
+    branches: [research/support-fresh-pricing]
+    paths:
+      - 'experiments/support_hybrid_companion_old_prime_double_cubic.js'
+      - '.github/workflows/support-hybrid-companion-old-prime-double-cubic.yml'
+permissions:
+  contents: read
+jobs:
+  physical-decoder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support_hybrid_companion_old_prime_double_cubic.js
