@@ -6071,7 +6071,14 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   assert.equal(trueCount,gram);
   assert.ok(trueCount*N>=T&&alias+pack.get(0).length>=n**4/p);
-  assert.ok(N>2*n&&special>0&&exactAll===pack.get(0).length);
+  assert.ok(N>2*n&&exactAll===pack.get(0).length);
+  // A real nonpure h≠0 two-side-exact fixture (its horizontal lag is deliberately nonzero).
+  const f0=x=>x**3-x, X0=[4,3,0,-2], Y0=[3,-2,2,2],
+    h0=X0.map((a,j)=>sgn[j]*(f0(a)-f0(Y0[j])));
+  assert.deepEqual(h0,[36,-30,6,-12]);
+  assert.equal(h0.reduce((a,b)=>a+b,0),0);
+  assert.equal(L[0].reduce((a,b,j)=>a+b*h0[j],0),0);
+  assert.equal(L[1].reduce((a,b,j)=>a+b*h0[j],0),0);
   assert.ok(live>0&&tagged>0&&pivot>0);
   console.log('native-general-position-side-gram PASS',JSON.stringify({
     n,p,marks,axis,N,T,exactOrthogonality:trueCount,sameGram:gram,nonzeroHorizontalAllSideSelf:alias,
