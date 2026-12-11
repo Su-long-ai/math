@@ -60,3 +60,30 @@ where $\ell$ is the normalized diameter of $S$. By $s-2\ge s/3$ and $\sqrt h\ge 
         \ \asymp\ \frac{m^{-\delta}}{\log m}.
 \]
 This improves the preceding $L^1$-miss bound by a fixed power. The same argument bounds how many moduli can have unusually small best RMS width, using their actual count in the capacity test. It is an **upper restriction on the supply of excessively near-unit phases**, not an upper on $T_B$ alone. In rank two the elementary geometric width $\sqrt{yW}$ still balances this estimate up to a logarithm; beating that balance requires more than the existence of a compact score box.
+
+## Genuine angular probabilities cannot be too nearly invariant, at any amplitude
+
+Here the input is not assumed near-unit on the cubic sum at the tested shift. Fix a **single probability measure** $\sigma$ supported where the original $|F_B|\ge V$. For an ordinary prime $q$ write $\eta_q=\min_{a\ne0\bmod q}\operatorname{TV}(\sigma,\sigma(\cdot-a/q))$ in the probability-distance convention. The optimum may change with $q$. With $m^{c}\le Y\le m^{C}$, $M=m^{O(1)}$, any fixed $\epsilon>0$, and $k=1$ or $2$, put
+\[
+ \nu_k(t)={r_{2k}(t)\over m^{2k}},\quad
+ W_k={m^{4k}\over T_{4k}(B)},\quad w=(V/m)^{2k},
+ \qquad
+ B_0=\min\{w,\ w\sqrt{W_k/Y},\ w^3m^3/Y\}.
+\]
+Here $r_{2k}$ counts actual ordered $k$-plus-$k$-minus scores, $T_{4k}(B)=\sum r_{2k}(t)^2$. Then, for polynomially bounded $1/w$,
+\[
+ \#\{q\text{ prime}:\ Y\le q\le2Y,\ \eta_q\le m^{-\epsilon} B_0\}
+       \ \ll Y m^{-\epsilon+o(1)}+m^{o(1)}
+\]
+provided $wm$ is larger than a fixed power of $m$ (the near-trivial small-amplitude regime is not at issue). In particular for **every dominant amplitude** of a putative $T_B=m^{5+\delta}$ excess, at all once-prime scales $Y\le m^2$ in the polynomial range, almost every $q$ obeys
+\[
+  \operatorname{TV}(\sigma,\sigma(\cdot-a/q))\ge (V/m)^2 m^{-\epsilon}
+                        \quad \text{for every nonzero }a\bmod q.
+\]
+Indeed $T_4(B)\le m^{2+o(1)}$ by the cubic chord/divisor bound, while $V^4\ge m^{3+\delta-o(1)}$ by comparing the original dominant eighth band with $T_4(B)$. Thus $W_1\ge m^{2-o(1)}$ and $m^3w^2\ge m^{2+\delta-o(1)}$ on this use of $k=1$; arbitrary fixed losses in the exponent can be absorbed by applying the first statement with a slightly smaller $\epsilon$.
+
+*Proof.* Write $c_t=\int e(t\theta)\,d\sigma$. The $\nu_k$-average of $\operatorname{Re}c_t$ is at least $w$. Some dyadic $\tau\gg w$ up to an absolute constant has a common set $S$ of actual labels with $|c_t|\ge\tau$, mass $e=\nu_k(S)$ and $e\tau\gg w/\log(2/w)$; first discard $|c_t|<w/2$. This one $S$ is fixed before looking at any prime. For any test shift $u$, $|c_t||1-e(tu)|\le 2\operatorname{TV}(\sigma,\sigma(\cdot-u))$. Thus at **every** bad prime, all of $S$ lies in a cyclic AP of length $R\ll1+Y m^{-\epsilon}B_0/\tau$ (the multiplier is a unit). Also $s=|S|\ge e^2 W_k$. If there are $\gg D R\max(1,R/s)$ such moduli, with a sufficiently large absolute constant, the error-free collision and Lev argument above (now using $h=\lceil1024\max(1,R/s)\rceil$) puts $S$ inside one integer AP of length $O(R)$; $D=O(1)$ at these prime and height scales. Fixing the other $2k-1$ true roots leaves at least $em$ raw roots in a translate of it. This is impossible: the $w^3m^3/Y$ term bounds $R\ll1+m^{-\epsilon+o(1)}(em)^3$ and $em\ge wm/\log(2/w)$ has fixed-power size. The other two terms give $R\ll1+Y m^{-\epsilon+o(1)}e$ and $R^2/s\ll1+Y m^{-2\epsilon+o(1)}$. This proves the exceptional-prime count with the original angular probability unchanged. No pointwise cancellation at an individually chosen prime was presumed.
+
+For Haar measure normalized on an actual high set $E$, TV here is precisely $1-|E\cap(E-a/q)|/|E|$. A long true rectangular family with axes of *ordinary prime order* and the same probability obtained by averaging its corners would have TV at most the reciprocal side length in every axis; the exceptional-bank count limits how many such long directions can coexist. The axes in the [physical cube theorem](original-nearfull-one-winner-full-proper-and-two-high-angles.md) instead have *prime-power* order and fixed binary sides; positive intersection is also much weaker than near invariance. Neither supplier contradicts this bound. At $Y=m^3$ the same formula quantifies the uncovered precision on a dense once-prime bank; it does not convert a $p^3$ shift to one of order $p$.
+
+**Arbitrary positive lag weights.** The diffusive proof also applies to any one common probability $\lambda$ of polynomial-height integer lags with $W_\lambda=1/\sum\lambda(t)^2$. Modulo a test $q$ one can even use variance about an arbitrary center: choose real representatives around it, and use an interval about the *mean of their sum*, so symmetry of the chosen representatives is unnecessary. In the Fourier step put $\psi=\widehat\lambda$ and take unit phase $\zeta(\theta)=\psi(\theta)/|\psi(\theta)|$ on the high set for $|\psi|$. The mean of $|e(t\theta)-\zeta(\theta)|^2$ is $2(1-|\psi|)$, and telescope products against $\zeta(\theta)^k$. Apply Bessel to the modulated cutoff. This preserves a constant fraction of $\lambda$ in one ordinary AP; it need not preserve a constant fraction of $\nu$. A density domination $\lambda\le J\nu$ costs $J$ in the actual raw-root transfer. In particular for the matched octet law $\lambda(t)=r(t)^2/T_B$, the effective support is $T_B^2/\sum r(t)^4$, **not** $m^8/T_B$. Reweighting the original stock is no license to interchange these laws.
