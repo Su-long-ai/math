@@ -159,7 +159,83 @@ function fixture(f, shore, p){
   near(trim,plus(original,mul(exact,-1)));
   assert(pAliasExact<=pAlias&&hExact>0);
   assert(abs(original)<=Math.sqrt(p)*pAlias+1e-7&&abs(exact)<=Math.sqrt(p)*pAliasExact+1e-7);
+  // A genuinely raw-overheight auxiliary p, with an independent ordinary
+  // q dividing the two DISTINCT actual integer scores at the given witness.
+  const qq=7,pp=31,M=Math.max(...A.map(Math.abs));
+  assert(pp>2*M&&mod(actual[0].s-actual[2].s,qq)===0);
+  const encode=(h,s,v)=>(16*M*M+1+2*mod(h,4))*s+v;
+  const zW=encode(actualH,actual[0].s,actual[0].w-actual[1].w)-
+           encode(actualH,actual[2].s,actual[2].w-actual[3].w);
+  assert(zW&&mod(zW,pp));
+  function encoded(P,priv=false){
+    const out=new Map();
+    for(const [s,o] of P){
+      const n=priv?[...o.words].flatMap(([h,V])=>V.map(w=>[h,w.v,1,w.mask])):
+                   o.pairs.map(([h,v,n])=>[h,v,n,0]);
+      for(const [h,v,w,mask] of n){
+        const k=h+':'+mod(s,qq);
+        if(!out.has(k))out.set(k,[]);
+        out.get(k).push({h,v,s,w,mask,z:encode(h,s,v)});
+      }
+    }
+    return out;
+  }
+  function encodingAliased(Bank,p0){
+    let out=0;
+    for(const rs of Bank.values()){
+      const cell=new Map(),names=new Map();
+      for(const R of rs){
+        const k=p0?mod(R.z,p0):R.z;
+        if(!p0){
+          if(names.has(k))assert.equal(names.get(k),R.s+':'+R.v);
+          names.set(k,R.s+':'+R.v);
+        }
+        add(cell,k,R.w);
+      }
+      out+=sum([...cell.values()].map(sq));
+    }
+    return out;
+  }
+  const E0=encoded(profiles),E1=encoded(F1),E2=encoded(F2),Ep=encoded(profiles,true),
+      Eexact=encodingAliased(E0,0),Ealias=encodingAliased(E0,pp);
+  assert.equal(Eexact,sum([...profiles.values()].flatMap(v=>v.pairs.map(x=>sq(x[2])))));
+  assert(Eexact<=Ealias&&sum([...E0.values()].map(rs=>sq(sum(rs.map(r=>r.w)))))>=S/qq);
+  const symTest=(h,b,d)=>e((1+mod(h+2*b,pp-1))*sq(mod(d-h+3*b,pp)),pp);
+  let zDirect=[0,0],zFFT=[0,0],qPrivate=0,minNorm=0,cutProbe=0;
+  for(const [k,X] of E1){
+    const Y=E2.get(k)||[],[h,b]=k.split(':').map(Number);
+    for(const x of X)for(const y of Y)if(x.s!==y.s){
+      zDirect=plus(zDirect,mul(symTest(h,b,x.z-y.z),x.w*y.w));
+    }
+    const eh=(L,a)=>L.reduce((z,l)=>plus(z,mul(e(a*l.z,pp),l.w)),[0,0]);
+    for(let a=0;a<pp;++a){
+      const coefficient=Array.from({length:pp},(_,d)=>mul(times(symTest(h,b,d),e(-a*d,pp)),1/pp)).reduce(plus,[0,0]);
+      const full=times(eh(X,a),conj(eh(Y,a)));
+      const self=scores.map(s=>times(eh(X.filter(x=>x.s===s),a),conj(eh(Y.filter(y=>y.s===s),a)))).reduce(plus,[0,0]);
+      zFFT=plus(zFFT,times(coefficient,plus(full,mul(self,-1))));
+    }
+  }
+  near(zDirect,zFFT);
+  assert(abs(zDirect)<=2*Math.sqrt(pp*encodingAliased(E1,pp)*encodingAliased(E2,pp))+1e-7);
+  for(const [k,X] of Ep){
+    const tab=new Map(),menu=new Set([1,mod(zW,pp)]);
+    for(const x of X)for(const y of X)if(x.s!==y.s&&!(x.mask&y.mask)){
+      const d=x.z-y.z;
+      assert(d!==0);
+      qPrivate++;
+      if(menu.has(mod(d,pp)))cutProbe++;
+      add(tab,mod(sq(mod(d,pp)),pp));
+    }
+    assert(tab.size<=(pp+1)/2);
+    const norm=Math.sqrt(sum([...tab.values()].map(sq)));
+    minNorm+=norm;
+    const mx=Math.max(...Array.from({length:pp-1},(_,j)=>
+         abs([...tab].reduce((z,[w,m])=>plus(z,mul(e((j+1)*w,pp),m)),[0,0]))));
+    assert(mx>=norm/Math.sqrt(2)-1e-7);
+  }
+  assert(qPrivate>0&&cutProbe>0&&cutProbe<=Math.sqrt(2)*minNorm+1e-7);
   return {n:A.length,p,scores,actualH,actualD,B,S,B0,scorePairOffsets:totalOffsets,
+      encoded:{q:qq,p:pp,zW,Eexact,Ealias,qPrivate,cutProbe,minNorm,zDirect,zFFT},
       sameHLiteralPrivateDifferentScore:offScore,nonzeroSquareInput:Sp,squareResidues:bins.size,
       conditionalSquareNorm:sumCollisionNorm,independentlyOptimizedNonprincipal:sumOptimizedPhases,
       testedColorPrivateWords:chosen,polyPhaseDirect:qSigned,polyPhaseFourier:Fourier,Z,
