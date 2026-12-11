@@ -160,3 +160,60 @@ console.log('actual four-root Vieta two-read incidence',{
     newActual:out.R.map(String),proper:true
   });
 }
+
+
+// Dense-window directional audit: true tangency at either original endpoint,
+// a null lattice direction in the nondegenerate ternary section, and genuine
+// denominators with only two integral coordinates of the third point.
+{
+  const d0=[1n,2n,4n,2n], P0=[53n,97n,16n,41n], k0=17241n;
+  const t0=rec(P0,d0,0n,1n,k0), t1=rec(t0.Q,d0.map(x=>-x),1n,1n,k0);
+  assert(t0.A&&t1.A&&t0.C===t1.C);
+  assert.deepEqual(t0.R,t0.P);assert.deepEqual(t1.R,t1.Q);
+  const d=[2n,5n,2n,3n],P=[40n,36n,67n,88n],k=33746n;
+  const I=rec(P,d,-1n,1n,k);
+  const dn=d.map((z,i)=>signs[i]*z*z),diag=d.map((z,i)=>signs[i]*z);
+  const vec=[[1n,0n,1n,0n],[0n,9n,0n,25n],[9n,0n,0n,4n]];
+  const dot=(a,b)=>a.reduce((s,w,i)=>s+w*b[i],0n);
+  const norm=w=>dot(diag,w.map(x=>x*x));
+  assert.equal(vec.every(w=>dot(w,dn)===0n),true);
+  assert.equal(norm(vec[0]),0n);
+  assert(norm(vec[1])!==0n&&I.A!==0n);
+  const cof=Array.from({length:4},(_,i)=>(i%2?-1n:1n)*det(vec.map(v=>v.filter((_,j)=>i!==j))));
+  assert(cof.every((x,i)=>x*dn[0]===cof[0]*dn[i])&&cof[0]!==0n);
+  let fullLines=0, literal=0, slivers=0;
+  for(let j=-25n;j<=25n;++j)for(let l=-25n;l<=25n;++l){
+    const X=P.map((z,i)=>z+j*vec[1][i]+l*vec[2][i]);
+    const w=vec[0], C=norm(X)-norm(P), B=2n*dot(diag,w.map((u,i)=>u*X[i]));
+    if(B===0n)assert.equal(l,3n);
+    if(B===0n&&C===0n)fullLines++;
+    for(let h=-25n;h<=25n;++h){
+      const Y=X.map((x,i)=>x+h*w[i]), yes=norm(Y)===norm(P);
+      assert.equal(yes,B*h+C===0n);
+      if(yes){literal++;if(B)slivers++;}
+    }
+  }
+  assert(fullLines<=2&&literal>0&&slivers>0);
+  let rationalCases=0;
+  for(const p of [5n,11n,17n,23n]){
+    const d=[p,2n*p,1n,2n*p-1n], A=d.reduce((z,x,i)=>z+signs[i]*x**3n,0n);
+    assert.equal(A%p,0n);
+    const C=A/p, H=-(p+1n)*C/3n;
+    assert.equal(-(p+1n)*C%3n,0n);
+    const a=300n,b=600n,y=80n+mod(-((p+1n)/2n)-80n,p),
+          x=p*p*a+4n*p*p*b-y*d[3]*d[3]-H;
+    const P=[a,b,x,y];assert(x>0n);
+    const K=C-3n*d.reduce((z,w,i)=>z+signs[i]*w*P[i]*P[i],0n);
+    assert.equal(K%p,0n);
+    const X=rec(P,d,1n,p,K/p);
+    assert(X.A!==0n&&X.R[2]%p!==0n&&X.R[3]%p!==0n);
+    assert.equal(mod(d[2]**3n+d[3]**3n,p),0n);
+    rationalCases++;
+  }
+  const C=rec([218n,182n,438n,462n],[3n,-3n,-2n,2n],1n,3n,-21n);
+  assert(C.A===0n&&C.C!==0n&&C.R[2]%3n!==0n&&C.R[3]%3n!==0n);
+  console.log('dense literal Vieta quadratic section, multiplicity and primitive denominator',{
+    trueTangentRatios:[0,1],nullLongitudeIndex:String(cof[0]/dn[0]), fullLines,
+    directLatticeSolutions:literal,rationalCases,containedNoncentralScore:String(C.C),
+  });
+}
