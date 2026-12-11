@@ -1,0 +1,15 @@
+name: Support strict cubic midband old-prime regression
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - experiments/support-power-midband-native-comb-long-gap.js
+      - .github/workflows/support-power-midband-native-comb-long-gap.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-power-midband-native-comb-long-gap.js
