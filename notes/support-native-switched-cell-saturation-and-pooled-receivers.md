@@ -1,0 +1,160 @@
+# A genuine switched four-pair saturation cell, and two bank bounds
+
+This concerns the original same-prime score cells, not new auxiliary primes.
+Notation agrees with [the exact switch, §2](https://github.com/Su-long-ai/math/blob/43820fda/notes/support-rectangle-direct-angular-gram-and-late-score-rank.md).
+The aim would be a bank bound smaller than the original $T/P^2$ per prime
+when $T\gg n^{5+\delta}$, $p\asymp P=n^{1+\beta}$, $\beta<\delta$.
+The observations below do not give that bound for the unrestricted stock.
+
+Write $L=M^{o(1)}$ at polynomial height. At a prime $p$, work on an
+actual cleaned score alphabet $A_p\subset A$ (the map $x\mapsto f(x)\bmod p$
+is injective). A binary pair here is an ordered physical pair with a
+noncentral score $u=f(x)+f(y)$; $b_p(u)$ is its multiplicity, at most $L$
+by the usual binary divisor bound. A bound established below for counting
+measure applies also to any such actual pair occurrence weights in $[0,1]$.
+Put $B_{r,p}=\{(x,y): f(x)+f(y)\equiv r\bmod p\}$, with the same
+noncentral restriction. In the switch
+\[
+ q_{k,r}=\sum_{u\equiv r\bmod p} b_p(u)b_p(u+k),\qquad
+ \rho_p(c,k)=\sum_u b_p(u)b_p(u+k)b_p(u+c)b_p(u+c+k),
+\]
+$k$ is a multiple of $p$ on the marked stock. In particular
+$E(B_{r,p})=\sum_k q_{k,r}^2$, with the sum here restricted to $p\mid k$.
+
+## 1. A proper all-positive-alphabet example that saturates a true cell
+
+Let $0<\beta<1$ be fixed, choose an arbitrarily large prime $p\equiv1\bmod3$
+with $p\asymp n^{1+\beta}$, and let $a^2-ab+b^2=p$ with positive
+$a,b\asymp\sqrt p$. The norm representation follows by splitting in the
+Euclidean Eisenstein integers. Multiplying a factor by a unit puts its
+argument in $[30^\circ,90^\circ]$ in the $1,\omega$ basis ($\arg\omega=120^\circ$),
+so both coordinates have size comparable to $\sqrt p$. In particular
+$a\ne b$ because $p$ is not a square. Work with $f(x)=x^3$.
+Consider the two real ordered raw pairs
+\[
+ U_t=(at-b^2,\ bt+a^2),\qquad V_t=(at+b^2,\ bt-a^2)
+\]
+and write $u_t=f(U_{t,1})+f(U_{t,2})$, $v_t=f(V_{t,1})+f(V_{t,2})$.
+This is a regrouping of the cubic identity in [Choudhry, *Integers* 24
+(2024), A26, equation (2)](https://math.colgate.edu/~integers/y26/y26.pdf#page=2);
+direct expansion gives the entire identity used here:
+\[
+ u_t=(a^3+b^3)(t^3+3abt)+(a^6-b^6),\qquad
+ v_t=(a^3+b^3)(t^3+3abt)-(a^6-b^6).
+\]
+Thus $k=u_t-v_t=2(a^6-b^6)\ne0$ and
+\[
+ a^3+b^3=(a+b)p,\qquad
+ v_p(k)=1,\qquad
+ u_t\equiv v_t\equiv0\bmod p .
+\]
+Indeed $a,b,a+b$ are units mod $p$, $a^3\equiv-b^3$, and $p>3$.
+
+Take $t$ in a length $C n$ integer interval at $t_0\asymp n^2/\sqrt p$,
+for a sufficiently large absolute $C$. This interval has length $<p$
+and all four roots are positive of size $\asymp n^2$. It contains
+$m=\lfloor n/4\rfloor$ parameters such that all $4m$ cube scores
+are distinct mod $p$. In fact, equality between any two of the four
+within-parameter cubic polynomials is nonidentical mod $p$: for different
+slopes the leading cube terms are opposite; for equal slopes the shift
+difference gives a nonzero quadratic coefficient. These exclude $O(1)$
+parameters. A chosen $t$ excludes only $O(1)$ other $t'$ from all sixteen
+cross-role cube equalities because each role in $t'$ has unit leading
+coefficient. Greedy choice suffices. Using precisely these $4m$ roots as
+$A$ gives the advertised alphabet; $4m$ can replace $n$ in scaling.
+These are not high-volume unrestricted moment examples.
+
+For two chosen parameters $t\ne s$, put $c=v_s-v_t$.
+The four true score values $v_t,u_t,v_s,u_s$ form the switch
+\[
+ (v_t,\ v_t+k,\ v_t+c,\ v_t+c+k).
+\]
+The true eight-root positive shores $(U_t,V_s)$ and $(V_t,U_s)$ balance
+exactly and have eight distinct roots. For all but $O(m)$ pairs $(t,s)$,
+each of $c,c+k,c-k$ has $p$-adic valuation exactly one. After dividing
+by $p$, any failure is a degree-three congruence in $s$, with unit
+leading term $a+b$; the parameter window has length $<p$. Hence the
+four values have distinct residues mod $p^2$, and in particular the
+parallelogram is neither a diagonal nor a reversal.
+
+One can also insist on **no proper nonempty signed zero subsum**.
+Inside one four-root parameter block the signs are $(+,+,-,-)$ up to
+simultaneous reversal, and every proper nonempty signed subset gives a
+nonconstant polynomial: the leading coefficient settles one or three
+terms and the unlike-slope pairs, and the same-slope opposite-sign pairs
+have nonzero quadratic coefficient. The full block has sum $k$ or
+$-k$, both nonzero. For each proper signed subset of the eight positions,
+either its restriction to at least one parameter is nonconstant
+(giving $O(m)$ zeros in the parameter square), or its sum is the nonzero
+constant $\pm k$. There are only $2^8$ subsets.
+
+This yields $q_{k,0}\gg n$ (and $q_{k,0}\ll Ln$) and $\gg n^2$ true
+physical contributions to $\sum_{c:p\mid c,\ c\ne0,\pm k}\rho_p(c,k)$
+already from the indicated cell. It rules out a deterministic fixed-cell
+power saving below the natural $n^2$ cap, despite strict raw/score
+injectivity, depth-one exact differences and no proper zero subsums.
+It does **not** put $n^2$ words on one prescribed $(c,k)$; this $c$ varies.
+It supplies neither a nonzero residue centre $r$ nor excess at scale
+$n^4/P$, since $n^2\ll n^4/P$ here. It need not survive a separate raw
+separation filter. Even on the same alphabet, for this selected family
+and any second prime $q\asymp p$, $q\ne p$, at most $O(m)$ planted
+ordered parameter pairs have $q\mid c$: $q\nmid a^3+b^3$ and the cubic
+in $s$ has at most three roots, in a window shorter than $q$. This holds
+even if $q\mid k$. The alphabet depends on the chosen $p$.
+
+## 2. Pooled payment for global residue-centre forecasts
+
+Let an integer polynomial $G$ be fixed before $p$, nonzero, of bounded
+degree and polynomial coefficient height. The actual p-clean alphabets
+can vary with $p$. For the complete energy of the corresponding cells,
+\[
+ \sum_{p\asymp P}\ \sum_{\substack{r\bmod p\\G(r)=0}} E(B_{r,p})
+ \ \ll_D\ L n^4 + L P. \tag{1}
+\]
+This includes primes dividing the content of $G$. Indeed, in every cell
+there are at most $n$ physically ordered pairs, since choosing the first
+root fixes the second residue and thus the second root. If one chord with
+actual score $u$ satisfies $G(u)\ne0$, declare that chord and count all
+completions in the cell by choosing two of the remaining chords and using
+the exact additive equality for the last; this costs $\le Ln^2$.
+Each actual pair with $G(u)\ne0$ has only $O(1)$ bank primes dividing
+$G(u)$ by integer height. There are at most $n^2$ actual pairs in the
+master alphabet. The remaining words have all four scores among the
+bounded number of integer roots of $G$, so cost $\ll_D L$ per prime.
+Neither the clean subalphabet nor the pair occurrence weights are required
+to be the same at those primes.
+
+The same bound applies to any prescribed polynomial witness
+$H(u,c,k)\equiv0\bmod p$ on a switched word with $p\mid c,k$ if
+$G(u)=H(u,0,0)$ is a nonzero polynomial of the advertised height.
+It suffices that any chosen chord score satisfy this condition; it
+need not be true of all four. In particular the entire $r=0$ stock,
+not just this example, is paid on the bank. For $J$ such globally fixed
+forecasts the cost is $\ll_D LJn^4$ if $P\le n^2$. This is a fixed
+integer forecast, not an arbitrary prime-dependent list of centres or
+coefficients.
+
+## 3. Pooled payment for short old-prime/exact-lag menus
+
+Unrelated to (1), one may allow for each already given $(p,k)$ an arbitrary
+menu $\mathcal C_{p,k}$ of at most $J$ exact $c$ values (not necessarily
+chosen by any low-degree rule). For $k\ne0$,
+\[
+ \sum_{p\asymp P}\sum_{k\ne0:p\mid k}
+       \sum_{c\in\mathcal C_{p,k},\ p\mid c}\rho_p(c,k)
+ \ \ll\ LJn^4. \tag{2}
+\]
+Indeed $\rho_p(c,k)\le L^2 q_k^{\rm full}$ with the exact untrimmed
+master-pair convolution $q_k^{\rm full}$, and every nonzero exact $k$
+has $O(1)$ prime tags; $\sum_k q_k^{\rm full}\le n^4$. This is also
+a bound for arbitrary moving length-$J$ intervals of the integer $c/p$.
+No claim is made if one picks the interval after seeing the still-free
+score $u$. Any positive bank at size $T/P$ would require at least
+$T/(L P n^4)$ such old-prime/exact-lag choices to cover it.
+For a signed ledger, (1)–(2) bound the absolute mass under weights
+bounded by one, not the sign of the retained contribution.
+
+The outstanding case is simultaneous dispersed residue centres and
+unpredictable $c/p$ for the original bank of primes. Neither the true
+fixed-cell counterexample nor the two exact bank receivers make an
+assertion about that case.
