@@ -1,0 +1,90 @@
+# Primary native occurrence progressions: exact CRT, fixed-p gains and a many-p transfer
+
+**The unrestricted cubic eighth moment remains open.** This note receives a single ordinary arithmetic progression already capturing original native **four-root occurrence** mass. It does not make a matched-octet weight proportional to \(r_4(t)^2\) into this law, or claim the ordinary auxiliary inverse sieve reaches the rank-two equality case. The distinct many-primary result permits different, arbitrarily late steps at every primary prime.
+
+Let \(A\) be an actual \(n\)-root alphabet of polynomial height for a fixed integral cubic \(f\). Use \(t=f(x_1)+f(x_2)-f(x_3)-f(x_4)\), \(r_4(t)\) for its entire ordered histogram, \(T=\sum_t r_4(t)^2\), \(W=n^8/T\). For one primary prime \(p\asymp P=n^\rho\), \(0<\rho<1\) fixed, let
+\[
+ V_p=\sum_{p\mid t}r_4(t),\qquad
+ \lambda_p(u)= r_4(pu)/V_p .
+\]
+Primes dividing fixed coefficients can be discarded. Throughout \(L=n^{o(1)}\) may be enlarged by bounded powers; all density or exponent savings stated below have fixed slack. The hypothesis at a primary prime is a true ordinary integer progression \(u_0+d[0,R-1]\), \(d\ge1\), with \(\lambda_p\)-mass at least a fixed positive constant. Neither its step nor its center need be fixed early. The case of only one occupied quotient value cannot meet the hypothesis: its actual mass is \(\ll L n^2\) by the binary cubic divisor bound, while \(V_p\ge n^4/p\). Thus \(d\ll M^3/p\) from two occupied actual values, justifying subpower CRT constants uniformly.
+
+## 1. Exact one-primary transfer, with the critical alternative
+
+Write \(d=p^b d_0\) with \(p\nmid d_0\). Fix three true roots and regard the last actual score as lying in a translated or reflected progresssion of step \(pd\). For each \(\ell^e\Vert d_0\), solutions to \(f(x)\equiv c\pmod{\ell^e}\) lie in at most three raw classes mod \(\ell^{j_\ell}\), where
+\[
+   j_\ell=\max\{0,\lceil(e-v_\ell(a_3))/3\rceil\}
+\]
+and \(a_3\) is the fixed leading coefficient. Otherwise four distinct classes make every term of the divided-difference expression for \(a_3\) have valuation strictly above \(v_\ell(a_3)\). This gives one common \(d_0\)-pitch \(D_0=\prod_\ell \ell^{j_\ell}\gg_f d_0^{1/3}\) and at most \(L\) classes. For the distinguished \(p\) part, a *regular* root \(f'(x)\not\equiv0\pmod p\) gives a unique Hensel lift from each possible raw residue to modulus \(p^{1+b}\). Thus there are at most \(L\) classes of common pitch \(D=p^{1+b}D_0\) on the regular fourth-slot set. The real score interval is a union of at most three inverse monotone intervals, each of length \(O_f((pdR)^{1/3})\). This also follows directly from the real divided-difference identity at four spaced points. In each raw class and interval the true fourth roots are inside an affine raw progression of pitch \(D\) and index length
+\[
+ O_f\bigl(1+(R/p^{2+2b})^{1/3}\bigr). \tag{1}
+\]
+The number of intervals or CRT classes is independent of the actual late step except through \(L\).
+
+By Cauchy on the exact residues of pair scores, \(V_p\ge n^4/p\). If a fixed fraction of the captured quartets have a regular slot, pigeonhole its slot and fix three actual other roots. There are \(\gg n/p\) true regular fourth roots, so (1) gives
+\[
+ R\gg L^{-1}n^3 p^{2b-1}.
+\]
+In particular one cannot lose the \(p\)-factor when \(p\mid d\); it becomes stronger. If instead a fixed fraction of capture has *all four roots critical*, let \(C\) be the number of actual critical roots. Their scores use at most two residue classes, so independently \(V_p\gg C^4\). Fix three on that actual critical subalphabet. The fourth-root set has size at least
+\[
+ \gg \max\{n^4/(p C^3),C\}\ \ge\ c n p^{-1/4}.
+\]
+Use the ordinary cubic AP inverse also on the full \(pd\) (without the regular lift). This gives \(R\gg L^{-1}n^3 p^{-3/4}\), strictly stronger than \(n^3/p\), regardless of critical degeneracy. Both branches count original physical occurrences, including all repeated slots when present.
+
+## 2. Typical primary primes and two fixed-p gains on a ratio-extremal input
+
+For a typical \(p\asymp P\), let \(N_a=\#\{x:f(x)\equiv a\pmod p\}\). Applying integer divisor multiplicity to nonzero pair score differences and the at most cubic-degree true aliases gives
+\[
+ \sum_aN_a^2\ll L n^2/p.
+\]
+The exceptional proportion can be made subpower-small as usual: sum the nonzero exact differences over the entire prime bank, each with \(O(1)\) prime names at polynomial height, and use an enlarged subpower cutoff. The count of native triples that can complete **any fixed true fourth root** is at most \(n\sum_aN_a^2\ll L n^3/p\): the residue convolution of two marginals is pointwise at most \(\sum_aN_a^2\) by Cauchy, even with signs. Similarly \(V_p\asymp_L n^4/p\). All-critical capture is now negligible, as \(C^2\le 2\sum_a N_a^2\) and hence \(C^4\ll L^2n^4/p^2\).
+
+For the **effective label support** of the probability, write \(U_p=\sum_{p\mid t}r_4(t)^2\). Positive \(p\)-averaging of the full autocorrelation of \(|F_A|^4\) gives \(U_p\ge T/p\). The same integer divisor averaging on nonzero actual lags and the true exact self bound \(r_4(0)^2\ll L n^4\) give \(U_p\ll L(T/p+n^4)\) on typical primes. Hence for \(T\ge n^{5+\delta}\) the conditional effective support is really \(V_p^2/U_p\asymp_L W/p\), not \(W\), even though the raw transfer uses \(V_p\).
+
+Suppose in addition \(A\) is ratio-extremal for \(T_8(B)/|B|^5\) over its true subalphabets, with \(T=n^{5+\delta}\). This is only a hypothesis on this actual \(A\); it does not preserve an arbitrary preselected outside stock. For any \(B\subset A\), \(|B|=en\), Minkowski and optimality on \(A\setminus B\) imply \(T_8(B)\gg e^8 T\).
+
+* **Small prime-to-\(p\) stride.** For \(0<c<\delta/5\) and \(X=n^{1+c}\), the actual root fraction in \(|x|\le X\) is \(O(Ln^{-(\delta-5c)/8})\), by the preceding hereditary lower and the sharp complete fixed-cubic \(I_8\ll_f X^5\) [Hughes–Wooley, discussion after Thm. 4.1](https://arxiv.org/pdf/1911.12262), [Shin, Lemma 4.7](https://arxiv.org/pdf/2609.01690). The uniform triple bound makes the loss of native occurrences containing any such root negligible, without assuming low-root occurrence weights are uniform. On each of the two remaining real half-lines \(|f'|\gg_f X^2\); hence each fourth-score lift has real raw interval length \(\ll pdR/X^2\), or index length \(\ll L(1+Rd_0^{2/3}/X^2)\) in the actual regular raw pitch. Therefore
+\[
+ R\gg L^{-1} n^{3+2c}/(p d_0^{2/3}).
+\]
+This is a fixed-power improvement for \(d_0\le n^{3c-\epsilon}\), including stride one, at every fixed sublinear prime exponent. No such claim is made for arbitrary large prime-to-\(p\) strides.
+
+* **Random physical prefixes (independent check of the main argument).** Retain a fixed slot with regular capture \(\gg n^4/p\). Sample \(\lceil p\rceil\) independent uniform actual three-root prefixes. For a true regular root \(x\), its one-prefix hit probability \(a_x\) is at most \(L/p\) by the triple bound, and \(\sum_x a_x\gg n/p\). Since \(1-(1-a_x)^p\gg p a_x/L\), one sample covers a true \(B\subset A\) of size \(\gg n/L\), lying in \(Lp\) raw progressions of the same pitch \(D\), each of index length \(H\ll L(1+(R/p^{2+2b})^{1/3})\). Thus \(|B-B|\ll Lp^2 H\), with \(p^2\) (not \(p\)) reserved for pairs of different origins. The [original raw-projection slice upper](https://github.com/Su-long-ai/math/blob/b82095cf5b6100be9ca4e7ed21ca2acb26edb564/checkpoints/original-cubic-eighth-raw-projection-slices.md), \(T_8(B)\ll L|B|^4|B-B|\), combines with the hereditary lower to give \(1+(R/p^{2+2b})^{1/3}\gg L^{-1}n^{1+\delta}/p^2\). For \(b=0\) this in particular beats \(n^3/p\) when \(p\le n^{\delta-\epsilon}\), giving \(R\gg L^{-1}n^{3+3\delta}/p^4\).
+
+## 3. A many-primary transfer with independent arbitrary late strides
+
+Suppose the AP hypothesis holds at \(P/L\) of the typical actual primary primes in the dyad, with lengths \(\le R\); steps, centers and captured subsets may all change. Keep genuine regular capture at each prime, selecting a slot (the actual paired roots below do not depend on its slot label). For each true three-root prefix partition its possible fourth roots into the \(L\) raw residue and real interval cells from §1. Let \(m_{p,h}\) be the occupancies, with the refined category included in \(h\). Thus
+\[
+ \sum_h m_{p,h}\gg n^4/P,\qquad
+ \sum_h m_{p,h}^2\gg n^5/(L P^2).
+\]
+The paired occurrences with equal fourth raw root (or equal score) cost at most \(O(\sum_h m_{p,h})\ll L n^4/P\), negligible as \(P<n\) by a fixed power. Forget each prefix only after dividing by the uniform native triple cap for that fixed real fourth root; a fixed ordered pair belongs to at most that many same-prefix pairings. There remain \(\gg n^2/(L P)\) **different physical ordered root pairs per prime** with a nonzero actual raw difference in
+\[
+ {\cal D}_p=\{D_p j:0<|j|\ll L(R/P^2)^{1/3}\}.
+\]
+Here \(D_p=p^{1+b}D_0\) is the one common raw pitch for that prime, regardless of the selected prefix. We used \(R\gg n^3/(LP)\), so the additive one in the index bound is harmless. Each pair is charged at most \(O(1)\) primes across the bank since every \(D_p\) is divisible by its genuine primary \(p\), and its raw difference is a fixed nonzero integer of polynomial height. Consequently one gets a bipartite graph on two copies of the one actual alphabet, of density \(\alpha\gg 1/L\), with all edge differences in the **global** menu
+\[
+ {\cal D}=\bigcup_p{\cal D}_p,\qquad |{\cal D}|\ll L(PR)^{1/3}.
+\]
+
+The final step pays a real quadratic cost in the menu size; a linear BSG bound is not assumed. Fix \(\epsilon>0\) and choose \(k=\lceil 4/\epsilon\rceil\) independent uniform right vertices. Their common neighborhood on the left has expected size at least \(n\alpha^k\), by Jensen. The expected number of pairs in it whose true codegree is less than \(n^{1-\epsilon}\) is at most \(n^2 n^{-\epsilon k}\). Subtract this expectation and remove one endpoint per bad pair. There remains an actual \(B\subset A\) of size \(\gg n\alpha^k=n/L\), all distinct left pairs having at least \(n^{1-\epsilon}\) common true neighbors. For a fixed pair \(x,x'\), these give distinct representations \((x-y,x'-y)\in{\cal D}^2\) of \(x-x'\). Fix just one pair for each difference in \(B-B\); different differences cannot reuse the same ordered representation. Hence
+\[
+ |B-B|\ll 1+n^{-1+\epsilon}|{\cal D}|^2\ll L n^{-1+\epsilon}(PR)^{2/3}.
+\]
+On the ratio-extremal input use the same true raw-projection upper and hereditary lower as above. This proves
+\[
+ \boxed{\ R\gg L^{-1}n^{\,3+3\delta/2-3\epsilon/2}/P\ },
+\]
+for arbitrarily small fixed \(\epsilon\) (or an \(o(1)\) change using a slowly growing \(k\)). For the non-extremal case the physical dense restricted-difference graph and the displayed \(|B-B|\) upper still follow, with no independent claim on its moment.
+
+Relative to the [squarefree physical grid](https://github.com/Su-long-ai/math/blob/b82095cf5b6100be9ca4e7ed21ca2acb26edb564/checkpoints/original-squarefree-cross-prime-physical-grid.md), the gain is after an AP has been obtained. The [ordinary diffusive inverse](https://github.com/Su-long-ai/math/blob/b82095cf5b6100be9ca4e7ed21ca2acb26edb564/checkpoints/original-robust-modular-progression-four-root-receiver.md) still needs \(|Q_{\rm bank}|\) to exceed a fixed multiple of \(R^2/(W/p)\), including logs and captured-mass effects. Natural rank-two width \(\sqrt{qW/p}\) remains at that capacity boundary; improving the contradiction after inversion is not itself a tighter inverse or a supplied strict modular-width gain.
+
+## 4. Sharp true one-primary endpoint with all primary fibres, no excess
+
+A pure cubic dense interval \([1,N]\) already has all quotients in an integer interval of \(\asymp N^3/p\) terms for every sublinear \(p\). One can keep critical height and a second actual macroscopic population: take \(C=N+1\),
+\[
+ A=C[1,N]\ \cup\ (C+1)[1,\lfloor \eta N\rfloor]
+\]
+for a fixed small \(\eta>0\). The slabs are disjoint by coprimality and the index cutoffs, \(n\asymp N\), \(M\asymp N^2\), and the score difference gcd is one (inside the two slabs it is exactly \(C^3\), respectively \((C+1)^3\), by the initial three cubes). Minkowski and the dense pure interval bound give \(T_8(A)\asymp N^5\).
+
+For every inert \(p\asymp N^\rho\), \(p\nmid C(C+1)\), raw and score residue populations in both slabs are \(N_i/p+O(1)\) uniformly, since cubing permutes the field. Thus \(V_p=n^4/p(1+o(1))\), and the first-slab contribution alone has fixed relative share \((N/n)^4+o(1)\), as close to one as a fixed choice of \(\eta\) permits. All those actual native quotients lie in the single ordinary AP \(C^3[-\lceil 2 N^3/p\rceil,\lceil 2 N^3/p\rceil]\) of \(\asymp n^3/p\) terms. The same fixed share guarantees a truly spread native law on these captured records: each raw residue is used, and each specific fourth residue has probability \((1+o(1))/p\) within the first-slab native stock. Critical slots lose only \(O(1/p)\) of that stock. To see even true depth one dominates there, for one regular fourth actual slot its fixed three true other roots allow \(O(1+N/p^2)\) possible regular fourth roots of exact \(p^2\)-divisible lag by Hensel, so deeper mass is \(O(N^3(1+N/p^2))=o(N^4/p)\); the all-critical and zero-lag parts are negligible. The very same AP still carries the fixed share after these gates. Thus no power strengthening of \(n^3/p\) follows merely from sharply uniform real primary fibres, derivative regularity, shallow actual lags or polynomial height. This does not claim small RMS at a broad \(q\)-bank, high moment excess, or a counterexample to the many-primary excess transfer.
