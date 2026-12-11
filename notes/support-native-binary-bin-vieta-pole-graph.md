@@ -302,3 +302,43 @@ Thus the exceptional $Ln^3$ rows cost $Ln^4$
 ordered true pairs. This argument is directly
 on the original stock, independent of the
 size and distribution of the prime bank.
+
+
+## 5. Exact existing source interface, not an additional supply assertion
+
+In [the verified early colorful native rectangle source,
+§§1–2](https://github.com/Su-long-ai/math/blob/9784e6204be61de69803c318dae9a28ef67cc92c/checkpoints/original-early-colorful-native-signed-sixteen-root-rectangles.md),
+the **row word** has four actual binary scores
+$u,u+c,u+k,u+c+k$ and all four coincide modulo the
+same old $p$. Thus its two true vertex rows belong
+to one of the bins counted here. The unconditioned
+row-column edge stock in that source is different;
+its stated $T/P$ scale cannot be substituted for
+the matched row-word squared stock at one prime.
+
+More precisely, for each qualifying prime its
+pre-angle true private rectangle weight is
+$R\gg TQ^2/(LP^2)$ in the selected dense-cell
+dyad. A fixed actual row pair can carry at most
+$LQ^2$ total column-pair weight. Hence those actual
+dense-cell full row-bin squares have
+$W_p\gg T/(LP^2)$, not $T/P$ per prime. On a real
+bank with at least $P/L$ such primes this implies
+$\sum_p W_p\gg T/(LP)$ on **those same bins**.
+The stated dense-cell capacity upper there also
+gives $W_pQ^2\le LR$. When the normalized positive
+row-word weight is within a subpower factor of
+these full row blocks (as assumed for its near-full
+positive mask), the absolute bound (5) transfers
+to that weighted original subpopulation. Otherwise
+(5) stays an absolute bound on the full blocks;
+one must not infer a relative bound after arbitrary
+sign cancellation. The
+[all-amplitude roster interface](https://github.com/Su-long-ai/math/blob/45da1997b64e7466c6db02db7747fad01d32c033/checkpoints/original-all-amplitude-multiangle-native-sector-and-signed-transpose.md)
+explicitly starts with the actual old score-injective
+palette. On that palette the signed anti condition
+is as in the opening paragraph, and the singular
+$Ln^4$ deletion costs a power-small proportion
+whenever this genuine aggregate $W\gg T/(LP)$ and
+$P<n^{1+\delta-\epsilon}$. No newly sampled modular
+vertices or relocated prime are used in this comparison.
