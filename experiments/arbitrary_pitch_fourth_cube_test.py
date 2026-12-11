@@ -168,7 +168,64 @@ def erdos_turan():
                    capacity=rows*H,pitches=sorted(allq),largest_row=sup,
                    true_sextic_windows=sextic_windows))
 
+
+
+def folded_rotations():
+    from math import isqrt,factorial,prod
+    from random import Random
+    rng=Random(781927)
+    for p,a0,u in ((1009,1,203),(65537,3,13107),(65537,-1,9363)):
+        a=(a0*pow(u,-2,p))%p; b=235%p; c=71; bp=(b*u)%p
+        K=32; R=isqrt(p//abs(a0)); accepted=rejected=nonzero=0; negatives=0
+        def raw(t):
+            j=u*t%p
+            return 2*p*j+(a*j*j+b*j+c)%p
+        def digits(t):
+            return u*t//p,(a0*t*t+bp*t+c)//p
+        def x2(t):
+            v,w=digits(t)
+            return a0*t*t+(2*p*u+bp)*t+c-2*p*p*v-p*w
+        assert all(raw(t)==x2(t) for t in range(p))
+        for trial in range(4500):
+            baseblock=rng.randrange((p-1)//R)*R
+            hlib=(1,-1,2,-2,3,-3,5,-5,7,-7)
+            hs=([5,-5,5,-5,5,-5] if trial%4==0 else
+                [rng.choice(hlib) for _ in range(6)])
+            bot=sum(min(h,0) for h in hs);top=sum(max(h,0) for h in hs)
+            if top-bot>=R:continue
+            base=baseblock+rng.randrange(-bot,R-top)
+            vs=digits(base)
+            kv=[[z-y for z,y in zip(digits(base+h),vs)] for h in hs]
+            st=[(base,vs[0],vs[1],1)]
+            for h,(dv,dw) in zip(hs,kv):
+                old=st
+                st=[(t,v,w,-sg) for t,v,w,sg in old]+[(t+h,v+dv,w+dw,sg) for t,v,w,sg in old]
+            acc=all((digits(t)[0]-v)%K==0 and (digits(t)[1]-w)%K==0 for t,v,w,_ in st)
+            if not acc:
+                rejected+=1; continue
+            assert all(digits(t)==(v,w) for t,v,w,_ in st)
+            coeff=sum(sg*(raw(t)**3+5*raw(t)) for t,_,_,sg in st)
+            assert coeff==720*a0**3*prod(hs)
+            accepted+=1;nonzero+=(coeff!=0);negatives+=(coeff<0)
+        assert accepted and rejected and nonzero
+        print(dict(rotated_sid=p,a=a,small_lead=a0,u=u,block=R,
+                   tested_full_raw=p,full_64_vertex_accept=accepted,
+                   rejected_on_actual_digits=rejected,negative_frequencies=negatives))
+    # Here the lifted digit is not affine, but it is genuinely quadratic on the cube.
+    K=32; hs=[3,6,-3,3,3,-3,3,6,-3];base=15
+    v=lambda t:K*t*t+t//3
+    x=lambda t:t**3+2*v(t)
+    st=[(base,1)]
+    for h in hs:
+        st=[(t,-sg) for t,sg in st]+[(t+h,sg) for t,sg in st]
+    assert all((v(t)-v(base)-(t-base)//3)%K==0 for t,_ in st)
+    assert v(base+9)-v(base+3)-v(base+6)+v(base)==2*K*3*6
+    assert sum(sg*(x(t)**3+5*x(t)) for t,sg in st)==factorial(9)*prod(hs)
+    print(dict(nonaffine_quadratic_digit=True,actual_cube_vertices=len(st),
+               true_lower_second_difference=2*K*3*6))
+
 if __name__=="__main__":
+    folded_rotations()
     erdos_turan()
     curved()
     rows=[(0,2,5,{4}),(31,6,5,{1}),(-47,10,5,{3}),(107,6,5,{2})]
