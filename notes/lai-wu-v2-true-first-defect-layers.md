@@ -1,0 +1,9 @@
+# External update: Lai–Wu v2 on the actual shifted first-defect layers
+
+[Original preprint, version 2, 10 December 2026, Theorem 1.1 and Propositions 2.1–2.2](https://arxiv.org/html/2611.32210v2). The arbitrary complex-weight planar eighth moment of \((z,z^3)\), \(1\le z\le N\), is at most \(N^{7/15+\epsilon}(\sum |b_z|^2)^4\). For an indicator of \(m\) actual roots, Proposition 2.2 gives the sometimes stronger
+\[
+       I_8(1_A)\ll_\epsilon N^\epsilon m^4\max(N^{41/88},m^{1/2}).
+\]
+Proposition 2.1 independently gives \(N^{7/3+\epsilon}m^2\). All three are two-dimensional, not the scalar target.
+
+For \(f(x)=Ax^3+Bx^2+Cx+D\) put \(z=3Ax+B\), \(\lambda=9AC-3B^2\). On a true equal-score octet with original \(\Delta_1=h\), the two-dimensional defect of the transformed graph is \((3Ah,-3A\lambda h)\), allowing either consistent sign convention for the two shores. The number at any one such defect is bounded by the integral of the absolute eighth power by Fourier inversion. Here \(N=O_f(1+M)\), **not** an arbitrarily translated box width: translation of a cubic produces a quadratic term. Split positive and negative transformed roots and reflect the negative subalphabet, using the \(L^8\) triangle inequality; a zero root costs an additional harmless constant in the norm. Thus at \(M\asymp n^2\) the weight-uniform estimate is \(Ln^{5-1/15}\) and the indicator estimate is \(Ln^{5-3/44}\) per specified \(h\). Any **single fixed set** of \(J\) such shifts costs \(LJ n^{5-3/44}\); it is power-small compared to \(T=n^{5+\delta}\) if \(J<n^{\delta+3/44-\epsilon}\). A different shift set chosen for each prefix or each score cannot be inserted without paying its dependence. This does not supply a short shift menu and does not sum all shifts. Historical v1 comparisons in older notes are not the current estimate.
