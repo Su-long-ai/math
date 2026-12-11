@@ -1044,6 +1044,48 @@ def physical_score_crt_does_not_determine_raw_probe():
         native_primes=qs,original_score_moduli=widths,proper_completions=len(found),
         raw_h_distinct=8,score_residue_vector=found[0][1],Q=Q),flush=True)
 
+
+def tangent_resolvent_class_receipts():
+    from math import isqrt
+    def square(x):
+        return x>=0 and isqrt(x)**2==x
+    def polar_fields(xs,k):
+        U,V,W=(3*x*x+k for x in xs)
+        J=W**3-U**3-V**3
+        D=3*(4*U**3*V**3-J*J)
+        return U,V,W,J,D
+    for off,k in ((0,0),(3,-154)):
+        A=(2+off,3+off,4+off,33+off); B=(1+off,11+off,17+off,31+off)
+        assert sum(cf(x,k) for x in A)==sum(cf(x,k) for x in B)
+        signed=A+tuple(-x for x in B)
+        R=[polar_fields(T,k)[-1] for T in combinations(signed,3)]
+        assert all(R)
+        hits=sum(square(a*b) for a,b in combinations(R,2))
+        print('ACTUAL TANGENT RESOLVENT COLLISION AUDIT',dict(kappa=k,boundary_fields=len(R),
+               square_classes_comparable=len(R)*(len(R)-1)//2,repeat_count=hits),flush=True)
+    for k in (0,-154):
+        found=[]
+        multiplicities=[]
+        for x,y in ((2,3),(3,4),(4,5),(7,8),(14,15),(15,16)):
+            vals=[(z,polar_fields((x,y,z),k)) for z in range(1,61) if z not in (x,y)]
+            for z0,base in vals:
+                d=base[-1]
+                if not d: continue
+                hits=0
+                for z,(U,V,W,J,D) in vals:
+                    if not D or not square(d*D): continue
+                    R=Fraction(isqrt(d*D),abs(d))
+                    assert d*R*R==D
+                    assert (3*J)**2+3*d*R*R==36*U**3*V**3
+                    hits+=1
+                multiplicities.append(hits)
+        for t in combinations(range(1,101),3):
+            U,V,W,J,D=polar_fields(t,k)
+            if D and square(D): found.append(t)
+        print('EXACT TANGENT SQUARECLASS NORM AUDIT',dict(kappa=k,
+             tested_score_fields=len(multiplicities),max_yield=max(multiplicities),
+             cyclic_triples_le_100=found[:10],total_cyclic_triples_le_100=len(found)),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -1072,3 +1114,4 @@ if __name__=='__main__':
     heavy_markoff_fibre_obstruction()
     tangent_cubic_field_actual_readouts()
     physical_score_crt_does_not_determine_raw_probe()
+    tangent_resolvent_class_receipts()
