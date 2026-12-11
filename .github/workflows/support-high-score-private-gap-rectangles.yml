@@ -7,6 +7,7 @@ on:
       - 'experiments/support-cubic-site-gap-fibres.mjs'
       - 'experiments/support-literal-gap-cross-ratio-morse.mjs'
       - 'experiments/support-fixed-gap-dispersion-and-native-private-phase.mjs'
+      - 'experiments/support-height-separated-fixed-gap-and-far-line.mjs'
       - '.github/workflows/support-high-score-private-gap-rectangles.yml'
 permissions:
   contents: read
@@ -20,3 +21,4 @@ jobs:
       - run: node experiments/support-cubic-site-gap-fibres.mjs
       - run: node experiments/support-literal-gap-cross-ratio-morse.mjs
       - run: node experiments/support-fixed-gap-dispersion-and-native-private-phase.mjs
+      - run: node experiments/support-height-separated-fixed-gap-and-far-line.mjs
