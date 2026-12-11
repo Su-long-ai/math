@@ -19,6 +19,7 @@ on:
       - 'experiments/support-full-rational-native-cubic-fibre-chart.mjs'
       - 'experiments/support-exact-common-binary-shift-degree-two.mjs'
       - 'experiments/support-pure-shift-fermat-frobenius-gate.mjs'
+      - 'experiments/support-pure-secant-galois-two-orbit.py'
       - '.github/workflows/support-high-score-private-gap-rectangles.yml'
 permissions:
   contents: read
@@ -44,3 +45,4 @@ jobs:
       - run: node experiments/support-full-rational-native-cubic-fibre-chart.mjs
       - run: node experiments/support-exact-common-binary-shift-degree-two.mjs
       - run: node experiments/support-pure-shift-fermat-frobenius-gate.mjs
+      - run: python experiments/support-pure-secant-galois-two-orbit.py
