@@ -445,3 +445,12 @@ remaining original equation; the shared divisor membership is
 independently checked against both actual lag values. These are
 finite checks of the proof's channels, not numerical evidence of
 concentration or of power excess.
+
+
+The full-shell primitive-offset addition is checked independently in
+[run 48833622165, job 150154343218](https://github.com/Su-long-ai/math/actions/runs/48833622165/job/150154343218),
+with true raw slots \((4301,3289,5083)\), primitive modulus
+\(14366628991\), and the three reduced periods
+\(10793861,2924207,6539203\). All three raw pair scales are
+nontrivial, and the winning reduced period satisfies the
+claimed \(2/3\) logarithmic aperture by an exact integer-cube check.
