@@ -1,0 +1,14 @@
+name: Original heavy four-score progression receiver
+on:
+  push:
+    paths: ["experiments/original_heavy_four_score_progression.py", ".github/workflows/original-heavy-four-score-progression.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_heavy_four_score_progression.py
