@@ -329,7 +329,80 @@ All weights are original nonnegative \(r_4\) or their exact
 squares; neither a new Fourier band nor a known score interval is
 required for this particular branch.
 
-## 7. Boundary of currently available upper estimates
+## 7. A many-row receiver on the actual differences of heavy levels
+
+The [arbitrary-period binary window theorem](https://github.com/Su-long-ai/math/blob/aa6a4259/checkpoints/original-heavy-score-layers-in-arbitrary-progressions.md#remove-the-squarefree-restriction-for-every-fixed-cubic)
+also applies to \(f(x)-f(y)\) instead of \(f(x)+f(y)\), with the same
+\(L(n+V^{2/3})\) bound for a length-\(V\) AP. In the derivative
+argument, the fixed inner target is \(f(x)-b\) and the fixed outer
+residue is \(b+f(y)\); the real bound uses the same absolute
+slope. In the pure case one can instead replace \(y\) by \(-y\)
+and enlarge the input by its reflection. There is no change to the
+period or the true score-difference label.
+
+Suppose that \(S-S\), or merely the actual linked shifts from the
+graph in §2, is covered by \(J\) APs of total length at most \(K|S|\).
+Steps may differ and need not be squarefree. The binary theorem
+and concavity give \(\ll L[nJ+J^{1/3}(K|S|)^{2/3}]\) distinct
+true shift labels at most. But §3 supplies
+\(\gg \mathcal T/(L T_6)\gg\sqrt T/(Ln)\) distinct such labels
+on a dominant dyad. Thus
+\[
+ \frac{\sqrt T}{n}
+     \ll L\{nJ+J^{1/3}(K|S|)^{2/3}\}.
+\]
+Using \(|S|\ll T/R^2\), we obtain the explicit alternative
+\[
+ \sqrt T\ll L n^2J
+ \quad\text{or}\quad
+ R\ll L n^{3/4}J^{1/4}K^{1/2}T^{1/8}.
+ \tag{12}
+\]
+This uses the true **difference levels**, rather than replacing the
+quartet-score population by a whole GAP before counting it.
+
+For a supplied rank-\(r\) coefficient box containing \(S\) with
+volume \(O_r(|S|)\), slice its difference box along a longest axis.
+The difference box is the union of \(O_r(J)\) APs with total length
+\(O_r(|S|)\), where \(J\) is the product of the short side lengths.
+Properness is unnecessary. If \(T=n^{5+\delta}\), \(J=n^j\),
+\(R=n^\rho\), a strict margin in
+\[
+ j<(1+\delta)/2,\qquad \rho>(11+\delta)/8+j/4
+\]
+therefore excludes that dominant dyad. This can beat the fixed-rank
+occupancy threshold of §5 for decidedly unbalanced ranks two or
+higher. At a balanced rank-two box with \(R\) near \(n^2\), the
+short-side product is already at the first inequality's boundary;
+no improvement on that boundary is claimed.
+
+For a nondegenerate depressed cubic the same audited local proof
+gives the finer \(L(n+V^{2/3}q^{-1/3})\) count. If all actual steps
+in the supplied cover are at least \(Q_0\), the second alternative
+of (12) improves to
+\[
+ R\ll L n^{3/4}J^{1/4}K^{1/2}T^{1/8}Q_0^{-1/4}.
+\]
+For \(Q_0=n^\zeta\) the strict second threshold is now
+\(\rho>(11+\delta)/8+j/4-\zeta/4\). In particular a genuinely
+superlong integer step near \(n^2\) can make this receiver useful
+even at the smallest heavy multiplicities, when the other
+short sides meet the first strict inequality. The \(q^{-1/3}\)
+refinement does not apply to arbitrary raw-dilated pure-cube data;
+for pure cubics only use (12) without further arithmetic control.
+
+More generally, if \(S\) is a union of \(J_0\) length-balanced or
+unbalanced APs of a *common step*, with total length \(O(|S|)\), its
+difference set is covered by \(J_0^2\) APs of aggregate length
+\(O(J_0|S|)\), simply by comparing each pair of original rows.
+In the near-maximal multiplicity range \(R=n^{2-o(1)}\), (12)
+then excludes \(J_0<n^{(1+\delta)/4-\epsilon}\).
+For \(\delta<1/3\), this can allow more AP rows than the
+\(J_0<n^{\delta-\epsilon}\) bound provided by the direct union
+receiver on \(S\). No such AP cover is supplied by BSG for general
+data; above we only pay an actually supplied cross-level cover.
+
+## 8. Boundary of currently available upper estimates
 
 The ordinary sixth moment alone gives
 \(T_6\ge \mathcal T/n^2\), and by interpolation
