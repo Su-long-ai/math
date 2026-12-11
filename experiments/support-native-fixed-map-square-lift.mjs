@@ -182,7 +182,9 @@ function hybrid(R,dp,dR){
     }
     return O;
   });
-  const subset=tables.map((m,j)=>[...m].filter(([,s])=>j!==0||s.has(0))
+  const head=[...tables[0].values()].flatMap(s=>[...s])[0];
+  assert(head!==undefined);
+  const subset=tables.map((m,j)=>[...m].filter(([,s])=>j!==0||s.has(head))
        .sort((a,b)=>b[1].size-a[1].size).slice(0,5));
   let result=0,win;
   const cnt=(sets)=>{let n=0;for(const a of sets[0])for(const b of sets[1])for(const x of sets[2])for(const y of sets[3])
