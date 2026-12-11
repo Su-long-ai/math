@@ -323,24 +323,28 @@ def complete_rank_two_frequency_ap():
 
 def third_difference_proper_mixed_rank():
     f=lambda x:-x**3+2*x*x+17*x-11
-    rows=((7,313,(1,2,6),{(1,1,1)}),
-          (11,-217,(1,5,27),set()),
-          (7,1403,(1,3,11),set()))
+    rows=((7,313,(1,3,9),(3,2,2),{(2,1,1)}),
+          (11,-217,(1,5,27),(2,2,2),set()),
+          (7,1403,(1,3,11),(2,2,2),set()),
+          (6,3729,(1,2,6),(2,2,2),set()),
+          (10,-971,(1,6,21),(2,2,2),set()),
+          (15,5403,(1,2,5),(2,2,2),set()))
     all_rows=[]
     num_cubes=0
     n_wraptest=0
-    for p,offset,ds,holes in rows:
+    for p,offset,ds,lengths,holes in rows:
+        from math import prod
         rank=len(ds)
-        box=set(product((0,1),repeat=rank))
+        box=set(product(*(range(h) for h in lengths)))
         keep=box-holes
         raw=lambda x:offset+p*sum(a*b for a,b in zip(x,ds))
         assert len({raw(x) for x in box})==len(box)
-        shifts=list(product((-1,0,1),repeat=rank))
+        shifts=list(product(*(range(1-h,h) for h in lengths)))
         delta=lambda u:sum(a*b for a,b in zip(u,ds))
         mult=Counter(delta(u) for u in shifts)
         assert mult[0]==1 and max(mult.values())<=2**rank
         n_wraptest+=len(mult)
-        if ds==(1,2,6):
+        if ds in ((1,3,9),(1,2,6)):
             assert mult[1]>=2
         vector_patterns={}
         for u in shifts:
@@ -367,15 +371,16 @@ def third_difference_proper_mixed_rank():
                     counts[val]+=1
                     num_cubes+=1
         assert counts[0]>0 and len(counts)>1
-        norm=(4*2+1)**(4*rank)
+        cyclic_size=prod(4*h+1 for h in lengths)
+        norm=cyclic_size**4
         for a in range(43):
             from cmath import exp
             from math import pi
             e=lambda b:exp(2j*pi*((a*b)%43)/43)
             Q=sum(w*e(c) for c,w in counts.items())/norm
-            F=sum(e(f(raw(x))) for x in keep)/(4*2+1)**rank
+            F=sum(e(f(raw(x))) for x in keep)/cyclic_size
             assert abs(Q.imag)<1e-12 and Q.real+1e-12>=abs(F)**8
-        width=sum(ds)
+        width=sum(d*(h-1) for d,h in zip(ds,lengths))
         assert all(t%(-6*p**3)==0 and abs(t//(-6*p**3))<=width**3
                    for t in counts)
         all_rows.append((p,{c:w for c,w in counts.items() if c}))
@@ -385,7 +390,8 @@ def third_difference_proper_mixed_rank():
         C=convolution(A,B)
         assert all(t%(6*gcd(p,q)**3)==0 for t in C)
         audit.append((p,q,len(C),C.get(0,0)))
-    print(f"true mixed-rank prime-scaled boxes rows={len(rows)}, "
+    assert all((p,q) in {(a,b) for a,b,_,_ in audit} for p,q in ((6,10),(6,15),(10,15)))
+    print(f"true mixed-rank prime/composite-scaled boxes rows={len(rows)}, "
           f"physically counted cubes={num_cubes}, checked shift labels={n_wraptest}, "
           f"convolution (p,p',support,zero)={audit}")
 
