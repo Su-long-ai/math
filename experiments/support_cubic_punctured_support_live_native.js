@@ -103,6 +103,55 @@ for(const p of chosen){
 }
 assert(maxRaw<=8&&maxScore<=24);
 console.log(JSON.stringify({privateSelectedNames:chosen.length,physicalN:A.length,maxRaw,maxScore}));
-const B=[0n,7n,9n,16n,1n,4n,12n,15n].map(x=>101n+8n*x);
-assert(!holePoly(B,2n));
+const B=[0n,7n,9n,16n,1n,4n,12n,15n].map(x=>101n+289n*x);
+assert(!holePoly(B,17n));
+
+function pop(k){let n=0;for(;k;k&=k-1)n++;return n;}
+function chainWitness(){
+  const m=42,B=[],tbl=new Map();
+  for(let i=1;i<=m;i++)for(let j=i+1;j<=m;j++)for(let k=j+1;k<=m;k++)for(let l=k+1;l<=m;l++){
+    const X=[i,j,k,l].map(BigInt);
+    const s=X.reduce((z,x)=>z+cube(x),0n);
+    const P=tbl.get(s)||[];
+    for(const C of P){
+      const Y=[...X,...C];if(new Set(Y).size!==8)continue;
+      const sv=Y.map((z,i)=>(i<4?1n:-1n)*cube(z));if(maskZero(sv))continue;
+      const b=Y.reduce((x,y)=>x<y?x:y),a=Y.indexOf(b);
+      const shifted=Y.map((x,i)=>(i<4?1n:-1n)*(cube(x)-cube(b)));
+      const h=new Map();
+      for(let i=0;i<8;i++)if(i!==a)for(const q of factor(Y[i]-b).keys())h.set(q,(h.get(q)||0)|(1<<i));
+      let pick=null;
+      for(const [q,mask] of h)if(pop(mask)===4&&pop(mask&15)===2)
+        for(const [r,M] of h)if(M!==mask&&(M&mask)===M)pick={q,r,mask,M};
+      if(!pick)continue;
+      const {q,r,mask,M}=pick;
+      const pos=shifted.reduce((t,x,i)=>t+((mask>>i&1)?0n:x),0n);
+      const low=shifted.reduce((t,x,i)=>t+((M>>i&1)?0n:x),0n);
+      if(pos===0n||low===0n)continue;
+      assert(pos%q===0n&&low%r===0n);
+      const literal=sv.reduce((t,x,i)=>t+((mask>>i&1)?0n:x),0n);
+      assert.equal(pos,literal);
+      const rAll=[...h.keys()].reduce((x,y)=>x*y,1n);
+      const masks=[...h.values()];
+      let smallest=rAll;
+      function rec(avail,seen,R){
+        if(!avail){if(R<smallest)smallest=R;return;}
+        for(let i=0;i<8;i++)if(avail>>i&1){
+          const k=seen|(1<<i), rest=avail^(1<<i);
+          let base=R;
+          if(rest)for(const [p,S] of h)if(S===k)base/=p;
+          rec(rest,k,base);
+        }
+      }
+      rec(255^(1<<a),0,rAll);
+      assert(smallest**20n<=rAll**19n*2n*BigInt(m));
+      console.log(JSON.stringify({genuineTChainOctet:Y.map(String),minimum:String(b),t:String(literal),q:String(q),inner:String(r),retained:String(smallest),rAll:String(rAll)}));
+      return true;
+    }
+    if(P.length<5){P.push(X);tbl.set(s,P);}
+  }
+  return false;
+}
+assert(chainWitness());
+
 console.log('PASS: one missing prime exact scalar, true persistent exception, and same-native many-name high support obstruction.');

@@ -28,7 +28,28 @@ Indeed after the real minimum and \(R_{\rm seen}\) are named, Rankin enumerates 
 
 The two receivers price known primes or entirely hidden endpoints, not both for free. On a particular same-\(p\) marked nonzero lag \(t\) with four actual known roots constituting one already known chord on each shore, if the other chord on either shore is entirely unread, a fixed actual root there has at most \(3H_p\) possible partners in its native score residue; here \(H_p=\max_c|A\cap(c\bmod p)|\), and \(p\) avoids the leading coefficient. Then one reads exact \(t\), and the other unread actual chord has \(L\) choices by its nonzero binary score. Thus with this \(p\) genuinely known the four-root completion costs \(LnH_p\), whereas the ordinary unmarked cost is \(Ln^2\). If \(p\) is not known to those actual four roots, summing over the whole native bank only gives the old \(Ln^2\) by the divisor bound for each completed nonzero \(t\): it does not furnish an additional \(P^{-1}\). In particular a native score-lag prime generally need not divide any actual difference from the minimum, even with private old residues and live physical ports.
 
-## 3. Simultaneously high missing support and private live native p
+
+## 3. Delete every prime in a chain of actual raw supports
+
+For every prime outside \(S_0\) and the known coefficient vocabulary, its support is the subset \(S\) of the seven literal differences \(z_i\) which it divides. Let \(r_S\) be the product of the primes with exactly that support. One may delete all primes belonging to **any chain** \(S_1\subsetneq \cdots\subsetneq S_k\) of nonempty proper supports, without requiring comparable valuations. If
+\[
+ R_{\rm keep}=R/\prod_j r_{S_j}\le B ,
+\]
+the entire original counted family has size \(\ll L(nB+n^5)\), and the shifted-proper family costs \(LnB\).
+
+Here shifted-proper means no nonempty proper subset of the seven nonzero scores \(g_b(z_i)\), with their actual signs, sums to zero. The opposite family is globally fifth-scale before edge or label selection. Fix \(b\), partition the other seven slots into the two nonempty parts, and count each at its prescribed exact signed score, which equals zero in the \(g_b\) convention. For part sizes \(1+6\), use at most three solutions on size 1 and the sixth moment on the other. For \(2+5\) use \((\int |F|^2)(\int |F|^5)\ll Ln^4\); for \(3+4\) use \((\int |F|^3)(\int |F|^4)\ll Ln^{7/2}\). Multiplying by the \(n\) actual choices of \(b\) gives the claimed payment. Coefficients \(f(b)\) only translate the fixed score on each part.
+
+Fix \(b,R_{\rm keep}\), and choose one of the bounded number of chains. Begin with the maximal support \(S_k\). All differences outside \(S_k\) can be enumerated from the retained prime vocabulary at subpower cost; no prime in a lower omitted support can affect them. Their shifted score sum \(c_k\) is now a known nonzero integer. Each prime \(q\) with omitted support \(S_k\) divides \(c_k\), since the variables of \(S_k\) have \(g_b(z_i)\equiv0\pmod q\). Thus \(r_{S_k}\) is a divisor of this same nonzero polynomial-height integer and is recovered with \(L\) choices. Iterate downward: when treating \(S_j\) all previously recovered higher-class support names can simply be included in the list, and no lower unknown class touches the outside variables. At the end all seven true differences can be enumerated by the same Rankin estimate. There are at most six steps, with no growth loss.
+
+In particular if \(S_j\) is the four actual slots of a \(2+2\) shore, and the chosen half is at a true nonzero literal lag \(t\), then \(c_j=\pm t\) exactly, since each shore has two signs of either kind and the constant shift cancels. This deletes the whole corresponding raw-prime class using the **same true integer lag**. An independently assigned native prime dividing that \(t\) may be enumerated from it too, without an extra bank multiplier; one may not identify it with a deleted raw prime on an injective chart.
+
+This has a deterministic extra range even if no individual prime is large. Set \(W=\log R\) and \(W_S=\log r_S\). By the actual height, \(\sum_S|S|W_S\le7\log(2M)\). Choose a random permutation of the seven actual slots and its maximal chain of proper prefixes. Every support of size \(s<7\) is selected with probability \(1/\binom7s\ge(7-s)/140\), and both sides of this inequality are zero at \(s=7\) if the selection probability is defined to be zero there. Hence some chain removes log mass at least \((W-\log(2M))/20\), and
+\[
+ R_{\rm keep}\le R^{19/20}(2M)^{1/20}.
+\]
+Thus the entire genuine subfamily with \(R^{19}(2M)\le n^{80}\) is paid at fifth scale. At \(M=n^{2+o(1)}\) this extends the deterministic full-radical cutoff from \(n^4\) to \(n^{78/19-o(1)}\), with the same single physical minimum and no supplied cover. Puncturing one large individual prime may treat further cases; the two operations are not automatic simultaneous deductions.
+
+## 4. Simultaneously high missing support and private live native p
 
 For the actual fixed pure cubic, use these two positive integer quartets, where \(p\) is a prime:
 \[
