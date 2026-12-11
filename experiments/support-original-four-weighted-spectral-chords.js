@@ -5197,7 +5197,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   function proper(x,y){
     if(new Set([...x,...y]).size!==8)return false;
-    const v=[x[0]**3,x[1]**3,-x[2]**3,-x[3]**3,-y[0]**3,-y[1]**3,y[2]**3,y[3]**3];
+    const v=[x[0]**3,x[1]**3,-(x[2]**3),-(x[3]**3),-(y[0]**3),-(y[1]**3),y[2]**3,y[3]**3];
     const s=Array(256).fill(0);for(let i=1;i<255;++i){
       const u=i&-i,j=31-Math.clz32(u);s[i]=s[i^u]+v[j];if(!s[i])return false;
     }
