@@ -127,7 +127,49 @@ def curved():
                    physical_nondegenerate_cubes=sum(true.values()),
                    frequency_steps=len(true),scalar_fourth_contraction=exact))
 
+
+
+def erdos_turan():
+    from collections import defaultdict
+    from math import isqrt,comb
+    for p in (97,257,1009,65537):
+        L=isqrt(p);H=isqrt(L);A=lambda j:2*p*j+j*j%p
+        if p<=257:
+            pairs=Counter(A(i)+A(j) for i in range(1,p) for j in range(i,p))
+            assert len(pairs)==p*(p-1)//2 and max(pairs.values())==1
+        occupied=0;sup=0;sextic_windows=0;rows=0;allq=set()
+        for j0 in range(1,p,L):
+            diff=lambda q:abs(2*j0*q-p*((2*j0*q+p//2)//p))
+            q=min(range(1,H+1),key=diff); a=(2*j0*q+p//2)//p;allq.add(q)
+            assert abs(2*j0*q-a*p)*H<=p
+            groups=defaultdict(lambda:defaultdict(dict))
+            for j in range(j0,min(p,j0+L)):
+                t,r=divmod(j-j0,q); chunk,u=divmod(t,H)
+                b=j*j//p-a*t
+                groups[r,chunk][b][u]=A(j)
+            for (r,chunk),colors in groups.items():
+                assert len(colors)<=4
+                for b,values in colors.items():
+                    rows+=1;occupied+=len(values);sup=max(sup,len(values))
+                    t0=H*chunk
+                    def x(u):
+                        t=t0+u; j=j0+r+q*t
+                        return j*j+2*p*j-p*(a*t+b)
+                    assert all(x(u)==v for u,v in values.items())
+                    for u in values:
+                        if all(u+k in values for k in range(7)):
+                            z=[x(u+k) for k in range(7)]
+                            assert sum((-1)**(6-k)*comb(6,k)*(v**3+5*v)
+                                       for k,v in enumerate(z))==720*q**6
+                            sextic_windows+=1
+        assert occupied==p-1 and rows*H<=12*p
+        if p==65537:assert sextic_windows>0
+        print(dict(Sidon_prime=p,true_roots=occupied,H=H,rows=rows,
+                   capacity=rows*H,pitches=sorted(allq),largest_row=sup,
+                   true_sextic_windows=sextic_windows))
+
 if __name__=="__main__":
+    erdos_turan()
     curved()
     rows=[(0,2,5,{4}),(31,6,5,{1}),(-47,10,5,{3}),(107,6,5,{2})]
     for f in [(1,0,0),(1,0,5)]:
