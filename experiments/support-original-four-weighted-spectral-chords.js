@@ -5329,3 +5329,107 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     axes,physicalAxisLifts:shift,testPrime:q,checks,trueRoots,NATIVE0,FULL0,navMean,fullMean
   }));
 }
+
+
+{
+  // Sharp-scale detuned unscaled dense core with a genuinely separate upper raw population.
+  // Small physical fixture only: no assertion of power exponents or major-arc asymptotics here.
+  const N=28,d0=1/(180*N**3),theta0=d0/3,half=d0/6;
+  const core=Array.from({length:N+1},(_,i)=>N+i).filter(x=>x%11!==0&&dist(x**3*d0)<.05);
+  function dist(x){return Math.abs(x-Math.round(x));}
+  const upper=[811,929,1171,1333,1549],A=[...core,...upper,1,2,3],n=A.length;
+  const K=core.length,f=A.map(x=>x**3);
+  assert.ok(K>=25&&upper.every(x=>N**2<x&&x<2*N**2));
+  assert.equal(new Set(A).size,n);
+  const G=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;};
+  assert.equal(f.reduce((a,b)=>G(a,b-f[0]),0),1);
+  const tau=2*Math.PI;
+  const amplit=theta=>Math.hypot(f.reduce((s,v)=>s+Math.cos(tau*v*theta),0),
+                                   f.reduce((s,v)=>s+Math.sin(tau*v*theta),0));
+  const sinc=z=>z===0?1:Math.sin(z)/z;
+  const c=t=>sinc(tau*t*half)*(Math.cos(tau*t*theta0)+Math.cos(tau*t*(theta0+d0)))/2;
+  const pbin=[],r4=new Map(),r4lo=new Map(),sum4=new Map(),B=new Map();
+  for(let i=0;i<n;++i)for(let j=i;j<n;++j)
+    pbin.push([i,j,f[i]+f[j],i===j?1:2]);
+  const inc=(m,x,w)=>m.set(x,(m.get(x)??0)+w);
+  for(const [i,j,x,a] of pbin)for(const [k,l,y,b] of pbin){
+    const t=x-y,w=a*b;
+    inc(r4,t,w);inc(sum4,x+y,w);
+    if(j<K&&l<K)inc(r4lo,t,w);
+    if(!t||i===j||k===l||i===k||i===l||j===k||j===l)continue;
+    const ix=[i,j,k,l], mask0=ix.reduce((m,u)=>u<32?m|(1<<u):m,0),
+                       mask1=ix.reduce((m,u)=>u>=32?m|(1<<(u-32)):m,0);
+    const pw=2*(c(f[i]-f[k])*c(f[j]-f[l])+c(f[i]-f[l])*c(f[j]-f[k]));
+    const row=[i,j,k,l,mask0,mask1,pw,j<K&&l<K];
+    let rows=B.get(t);if(!rows)B.set(t,rows=[]);rows.push(row);
+  }
+  const m2=m=>[...m.values()].reduce((s,v)=>s+v*v,0);
+  assert.equal(m2(r4),m2(sum4)); assert.ok(m2(r4)>m2(r4lo));
+  const proper=new Map(),properLow=new Map(),weighted=new Map();
+  for(const [t,L] of B){
+    let z=0,low=0,wt=0;
+    for(const X of L)for(const Y of L){
+      if((X[4]&Y[4])||(X[5]&Y[5]))continue;
+      const u=[f[X[0]],f[X[1]],-f[X[2]],-f[X[3]],-f[Y[0]],-f[Y[1]],f[Y[2]],f[Y[3]]];
+      const memo=new Float64Array(255);let ok=true;
+      for(let j=1;j<255;++j){
+        const lsb=j&-j;memo[j]=memo[j^lsb]+u[31-Math.clz32(lsb)];
+        if(memo[j]===0){ok=false;break;}
+      }
+      if(ok){
+        z+=16;wt+=X[6]*Y[6]*c(t);
+        if(X[7]&&Y[7])low+=16;
+      }
+    }
+    if(z){proper.set(t,z);weighted.set(t,wt);if(low)properLow.set(t,low);}
+  }
+  const sum=(m,keep,theta,square=false)=>{let v=0;for(const [t,w] of m)if(keep(t))
+    v+=(square?w*w:w)*Math.cos(tau*t*theta);return v;};
+  const primes=[239,251,257,269,281,293,311,317,347,353,359,383,389,401,419,431,443,449,461,467];
+  const rows=[];
+  for(const p of primes){
+    assert.ok(p%3===2&&p>4*N);
+    const p3=p**3,q=p**2;
+    let ell=Math.round(p3*d0);if(ell%p===0)ell++;
+    const a=ell%q,d=ell/p3;
+    assert.ok(ell>0&&a%p&&Math.abs(d-d0)<=1/p3);
+    assert.ok(Math.abs(dist(Number(a)/q)-dist(p*d))<1e-13);
+    const nav=t=>t!==0&&t%p===0, shallow=t=>nav(t)&&t%q!==0, active=t=>nav(t)&&t%p3!==0;
+    const lowN=sum(properLow,shallow,0);
+    const exact=sum(r4,nav,d,true), complete=sum(r4,t=>t%p===0,d,true);
+    assert.ok(Math.abs(complete-r4.get(0)**2-exact)<1e-6);
+    const digCentered=sum(r4,active,d,true), shallowFull=sum(r4,shallow,d,true);
+    const pro=sum(proper,nav,d), proShallow=sum(proper,shallow,d), proWeighted=sum(weighted,shallow,d);
+    const comp=sum(proper,t=>t%p!==0,d);
+    const amp0=amplit(theta0),amp1=amplit(theta0+d),ampD=amplit(d);
+    let overlap=0;
+    for(let j=-8;j<=8;++j){
+      const h=j*half/8;
+      if(Math.abs(h+d-d0)<=half&&amplit(theta0+h)>.45*n&&amplit(theta0+h+d)>.45*n)overlap++;
+    }
+    if(lowN>=16&&exact>0&&digCentered>0&&shallowFull>0&&pro>0&&proShallow>0&&proWeighted>0&&comp>0&&overlap>4)
+      rows.push({p,ell,a,d,lowN,exact,digCentered,shallowFull,pro,proShallow,proWeighted,comp,overlap,amp0,amp1,ampD});
+  }
+  const axes=rows.filter(x=>x.p>350).slice(0,3);
+  assert.ok(rows.length>=5&&axes.length===3);
+  const crt=new Set(),bounds=[];
+  const C=axes.reduce((x,z)=>x*BigInt(z.p)**3n,1n);
+  for(const h of [[1,0,0],[0,1,0],[0,0,1],[2,-1,0],[1,1,-1],[0,-1,2]]){
+    const W=h.reduce((a,k,i)=>a+BigInt(k*axes[i].ell)*(C/BigInt(axes[i].p)**3n),0n);
+    const u=h.reduce((a,k,i)=>a+k*axes[i].d,0);
+    assert.ok(!crt.has(String(W%C)));crt.add(String(W%C));
+    assert.ok(Math.abs(u-d0)<half&&amplit(theta0+u)>.45*n);
+    let floor=Infinity;
+    for(const {p} of axes){
+      const v=sum(proper,t=>t%p===0,u);
+      const z=sum(weighted,t=>t%p===0&&t%p**2!==0,u);
+      assert.ok(v>0&&z>0);
+      floor=Math.min(floor,v);
+    }
+    bounds.push([u,floor]);
+  }
+  console.log('detuned-fifth-endpoint-physical PASS',JSON.stringify({
+    N,n,M:Math.max(...A),low:K,upper:upper.length,T8:m2(r4),lowT8:m2(r4lo),completeSelf:r4.get(0)**2,
+    bank:primes.length,actualGood:rows.length,first:rows[0],axes:axes.map(z=>z.p),bounds
+  }));
+}
