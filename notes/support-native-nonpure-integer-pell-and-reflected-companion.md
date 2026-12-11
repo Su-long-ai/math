@@ -418,3 +418,65 @@ only divisor-many vertices by §1. In particular it
 does not supply arbitrary many columns in one original
 deep fixed-$c$ star, or prove that arbitrary input's
 actual ratios admit bounded-height Pell action.
+
+
+### Three fresh, jointly independent literal scores by lifting the role gap as well
+
+The portfolio can expose three jointly independent literal
+scores on the same fresh prime, still on one actual nonpure
+integer alphabet. Use candidate companion columns $j=5,\ldots,9$
+and include their roles in the fixed clean-greedy step (36
+actual roles including the 16 old ones). The same algebraic
+witness separates every role: its positive ranges at
+successive $j\ge3$ remain disjoint. Lift the true role parameter
+$g$ independently too, in a positive even window of length
+a sufficiently small fixed multiple of $M$, while $X,Y$
+are much larger. This preserves positivity, $c\ne0$, the old
+modular equations, and gives a third product window of size
+$H\asymp M/p$. The at most $20R$ new labels still cost $o(n)$.
+All old and new raw scores remain distinct mod the same
+physical $p$.
+
+The full exact quartic-in-labels formula simplifies to a
+cubic polynomial in the three lift variables:
+\[
+ 8S_j=X^3+Y^3+X_j^3+Y_j^3
+       +3g^2(X+4Y+X_j+4Y_j)
+       +4\kappa(X+Y+X_j+Y_j).                              \tag{4}
+\]
+The $g^3$ and $gQ$ terms cancel because $S_j=c+u_0+u_j$.
+On the two eigenlines set $X=\mu(U-V),Y=U+V$.
+Define the four nonconstant mode polynomials
+\[
+\begin{aligned}
+ A_3&=(1+2\mu)U^3,&
+ B_3&=(1-2\mu)V^3,\\
+ A_1&=U[3(1-2\mu)UV+3(4+\mu)g^2+4\kappa(1+\mu)],&
+ B_1&=V[3(1+2\mu)UV+3(4-\mu)g^2+4\kappa(1-\mu)] .
+\end{aligned}
+\]
+Then (4) is their linear combination with coefficients
+$1+\lambda_*^{3j},1+\lambda_*^{-3j},
+1+\lambda_*^j,1+\lambda_*^{-j}$ respectively.
+For $j=5,\ldots,9$ this fixed five-by-four matrix has full
+column rank: a vanishing linear combination at five
+consecutive $j$ would vanish as a combination of the five
+distinct exponential modes $1,\lambda_*^{\pm1},
+\lambda_*^{\pm3}$ by Vandermonde, and thus have zero
+coefficients. Also $A_3,B_3,A_1$ are algebraically independent:
+$U,V$ are algebraic over $A_3,B_3$ and the coefficient
+of $g^2$ in $A_1$ is nonzero over their function field.
+Therefore some three of the actual fixed $S_j$ are
+algebraically independent over $\mathbb Q$, and have a
+nonzero integer Jacobian away from finitely many
+characteristics. We can take precisely those three new
+columns if fewer physical additions are desired.
+
+The same product-grid and Hoeffding argument, now in three
+actual lift variables, provides same-$q$ late-surface escape
+in those three literal integer readings. Positivity and
+all exact $4+4$ equations are unchanged. This is a rank-three
+observable direction, not three-dimensional Haar support
+from a portfolio of only $R$ actual records. The fourth
+independent direction is absent from this particular fixed
+Pell ratio model, which has only three lift variables.
