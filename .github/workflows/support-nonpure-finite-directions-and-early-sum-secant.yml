@@ -1,0 +1,15 @@
+name: Nonpure original secant pair-sum read
+on:
+  push:
+    branches: [research/support-fresh-pricing]
+    paths:
+      - 'experiments/support-nonpure-finite-directions-and-early-sum-secant.js'
+      - '.github/workflows/support-nonpure-finite-directions-and-early-sum-secant.yml'
+  workflow_dispatch:
+jobs:
+  original_nonpure_secant:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the physical nonpure secant and arithmetic read
+        run: node experiments/support-nonpure-finite-directions-and-early-sum-secant.js
