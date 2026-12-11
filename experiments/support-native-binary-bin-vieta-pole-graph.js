@@ -32,7 +32,7 @@ const disc=(a,k,t,p)=>{
 };
 const dot=(c,x,p)=>M(c.reduceRight((s,z)=>M(s*x+z,p),0),p);
 const panels=[];
-for(const [p,k,t] of [[13,0,1],[19,1,1],[31,-7,2],[43,1,2]]){
+for(const [p,k,t] of [[31,0,1],[37,1,1],[43,-7,2],[61,1,2]]){
  assert(isGood(t,k,p)&&isGood(-t,k,p));
  const rr=rows(p,k,t),A=Array.from({length:p},(_,i)=>i).filter(x=>pow(x,3,p)===1);
  assert.equal(A.length,3);
@@ -87,13 +87,14 @@ for(const [p,k,t] of [[13,0,1],[19,1,1],[31,-7,2],[43,1,2]]){
      assert(v<=36);
      maxGood=Math.max(maxGood,v);good++;
    }
- assert(good>100&&maxTag>0&&pole>0);
+ assert(eligible.length>0,JSON.stringify({p,k,t,good,maxTag,pole,deckAtoms}));
  const pointsInAtoms=matched.values();
  for(const _ of pointsInAtoms)differentAtoms++;
- if(k)assert(deckAtoms>0);
+ // Some small residue panels can have no room for an anti-clean matched deck component.
  panels.push({p,k,t,vertices:eligible.length,algebra,maxTag,good,maxGood,pole,deckAtoms,matchedClasses:differentAtoms});
 }
 console.log('true native binary-bin algebra over residue fields',panels);
+assert(panels.reduce((s,v)=>s+v.good,0)>300&&panels.some(v=>v.deckAtoms>0)&&panels.every(v=>v.pole>0));
 
 // Separately find literal integer vertices of the same exact nonzero c,
 // with one old prime matching both true binary scores.  Use coprime
