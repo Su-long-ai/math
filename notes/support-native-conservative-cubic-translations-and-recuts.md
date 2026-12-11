@@ -290,23 +290,25 @@ $L\sqrt M$ classes of the previous argument. Pure cubic
 proper data have no real critical values in reverse mode;
 hence this particular mixed case is absent for them.
 
-Conversely fix the full-mode reference with $h\ne0$. Any
-repeated root $r$ of the reverse cubic at value $C_*$
-is rational: a nonrational double root of a rational cubic
-would have a second conjugate double root. Its denominator is
-bounded in terms of the fixed cubic by the rational root
-test on the derivative $12Y^2+6h'Y+(3J'+4\kappa)$.
-The critical identity is
+In fact the reverse vertices admitting any rational critical
+value of this kind already cost $O_f(1)$ per fixed old $c$,
+independent of the whole-mode reference. A repeated root $r$
+of a rational cubic at rational value $C_*$ is rational:
+otherwise its conjugates would give at least two double
+roots. By the rational root test on the derivative
+$12Y^2+6h'Y+(3J'+4\kappa)$, its denominator is bounded in
+terms of the fixed cubic. But the derivative vanishing says
 \[
-                C_*=-r^2(8r+3h').
+ 3\big((a+r)^2+(b+r)^2+(x-r)^2+(y-r)^2\big)+4\kappa=0 .
 \]
-If $C_*\ne0$, multiply by a fixed common denominator cubed.
-The integer numerator of $r$ then divides a nonzero
-polynomial-height integer, and each choice fixes $h',J'$.
-If $C_*=0$ and $r=0$, then $J'=-4\kappa/3$ is bounded.
-Otherwise $h'=-8r/3$ and $J'=(4r^2-4\kappa)/3$.
-The inequality $(h')^2\le4J'$ bounds $r^2\le-3\kappa$,
-so all these cases cost only $L$ actual reverse vertices.
+Thus the four actual raw roots after this opposite shift are
+one of a fixed finite list of lattice profiles. If
+$\kappa\ge0$, none is proper. For $\kappa<0$, given any
+one of these finite profiles, undoing the shift and imposing
+the actual old $c$ is a cubic in $r$ with nonzero leading
+coefficient $\pm4$; there are at most three actual choices.
+Hence this whole exceptional reverse class is bounded
+without enumerating any early prime, score or new angle.
 
 Finally the full-mode class $h=0$ has only $L$ vertices at
 each old $c$, independently of the trajectory. Thus fix an
@@ -510,3 +512,21 @@ conserving direction with $o(n)$ enlargement**, but it is a
 sparse moment-persistent type at the genuine endpoint, not
 the positive excess population or a full four-dimensional
 receiver.
+
+
+For an explicit nonempty mixed exception before the full rectangle
+assembly, take the fixed nonpure depressed cubic $x^3-12x$.
+A proper whole-mode vertex has upper roots $(-76,-74)$,
+lower roots $(-70,-68)$, and a proper reverse-mode vertex
+has upper roots $(-38,-34)$, lower roots $(34,38)$.
+They have the same exact old gap $-186624$. The whole
+vertex has $h=-12,D=1728$; the reverse vertex has critical
+profile $(\pm2;\pm2)$ after its reverse shift by $36$.
+The real polynomial shifts $72+9t^3$ in the whole vertex
+and $36-9t^2$ in the reverse vertex give the **same**
+exact new gap $-2916t^6$. For example both are still
+proper and all eight roots distinct at $t=2,3$.
+A fixed raw origin shift and the corresponding fixed depressed
+cubic put the actual finite test in the positive raw interval.
+This is a genuine two-vertex mixed path, not a full-native
+rectangle or a dense counterexample to the conditional upper.
