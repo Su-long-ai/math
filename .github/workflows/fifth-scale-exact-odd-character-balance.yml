@@ -1,0 +1,19 @@
+name: fifth-scale exact odd-character balance
+on:
+  push:
+    branches: [research/literal-two-ports-triple-image]
+    paths:
+      - experiments/fifth-scale-exact-odd-character-balance.py
+      - .github/workflows/fifth-scale-exact-odd-character-balance.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python experiments/fifth-scale-exact-odd-character-balance.py
