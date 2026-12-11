@@ -122,3 +122,16 @@ for(const t of [Q(1n),Q(2n),Q(13n,7n)]) {
   traceValues.push({t:t.map(String),x:x.map(String),y:y.map(String),scaledNonpure:[String(xi),String(yi)], scaledK:String(denom*denom), scaledGap:String(cInteger)});
 }
 console.log(JSON.stringify({actualIrreducibleCubicTrace:traceValues},null,2));
+
+const unramified=[];
+for(const t of [Q(2n),Q(3n,2n),Q(5n),Q(-3n,7n),Q(-2n)]) {
+  const P=add(add(sq(t),t),Q(1n)), rt=div(Q(1n),t);
+  const sx=div(scale(9n,t),P),d=add(div(scale(3n,mul(t,add(scale(2n,t),Q(1n)))),P),add(neg(t),sub(rt,Q(3n))));
+  const x=scale(14n,add(sx,d)), y=scale(14n,sub(sx,d));
+  const score=add(add(cu(x),cu(y)),scale(-10584n,add(x,y)));
+  const predict=scale(148176n,sub(add(t,rt),Q(7n)));
+  assert.deepEqual(score,predict);
+  if(same(t,Q(2n))) {assert.deepEqual([x,y],[Q(33n),Q(39n)]);assert.deepEqual(score,Q(-666792n));}
+  unramified.push({t:t.map(String),x:x.map(String),y:y.map(String),score:score.map(String)});
+}
+console.log(JSON.stringify({unramifiedNonpureTrueChart:unramified},null,2));
