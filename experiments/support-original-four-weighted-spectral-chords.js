@@ -7149,3 +7149,88 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert.equal(records.reduce((s,x)=>s+x,0),81*outs.size);
   console.log('all late offsets for fixed Boolean score generators',{axes:8,volume:outs.size,translations:H.size,max});
 }
+
+
+// Fixed genuine integer GAPs and late arbitrary residue APs, plus the exact
+// separated-frequency kernel identity that makes simultaneous veto possible.
+{
+  const P=(1n<<61n)-1n,J=10n**12n;
+  let seed=392358231n;
+  const w=Array.from({length:8},()=>{seed=(220393061n*seed+387138763n)%P;return J+seed%J;});
+  const digits=[0n,1n,2n,3n];
+  const host=w.reduce((v,d)=>v.flatMap(x=>digits.map(a=>x+a*d)),[0n]);
+  assert.equal(host.length,4**8);
+  assert.equal(new Set(host).size,host.length);
+  const gcdN=(a,b)=>b?gcdN(b,a%b):Math.abs(a);
+  const histogram=(x,q)=>{
+    const c=new Uint32Array(q);
+    for(const y of x)c[Number(mod(y,BigInt(q)))]++;
+    return c;
+  };
+  const apMaximum=(c,q,K)=>{
+    let best=0,nonUnit=0,classes=0;
+    for(let d=0;d<q;d++){
+      const used=new Uint8Array(q);
+      for(let a=0;a<q;a++){
+        if(used[a])continue;
+        const cyc=[];
+        for(let u=a;!used[u];u=(u+d)%q){used[u]=1;cyc.push(c[u]);}
+        const l=Math.min(K,cyc.length);
+        let t=cyc.slice(0,l).reduce((s,v)=>s+v,0);
+        for(let e=0;e<cyc.length;e++){
+          best=Math.max(best,t);
+          if(gcdN(d,q)>1)nonUnit=Math.max(nonUnit,t);
+          classes++;
+          t+=cyc[(e+l)%cyc.length]-cyc[e];
+        }
+      }
+    }
+    assert.equal(classes,q*q);
+    return {best,nonUnit,classes};
+  };
+  for(const q of [101,143,232,331,1009]){
+    const K=Math.floor(Math.sqrt(q)), c=histogram(host,q), ar=apMaximum(c,q,K);
+    assert.ok(ar.best<host.length/4);
+    if(![101,331,1009].includes(q))assert.ok(ar.nonUnit>0);
+    console.log('actual equal-width host all late AP starts and steps',{q,K,...ar,volume:host.length});
+  }
+  const fourier=(c,q,t)=>{
+    let re=0,im=0;
+    for(let a=0;a<q;a++){const ph=2*Math.PI*((t*a)%q)/q;re+=c[a]*Math.cos(ph);im+=c[a]*Math.sin(ph);}
+    return Math.hypot(re,im)/c.reduce((a,b)=>a+b,0);
+  };
+  {
+    // A genuinely nonunit step with a nontrivial modular inverse of u/g.
+    const q=1111,u=77,g=gcdN(u,q),K=2,N=Math.floor(q/(8*g*K));
+    const w0=[77n+1111n*100n,...Array.from({length:7},(_,i)=>1111n*10n**BigInt(i+4))];
+    const X=w0.reduce((v,d)=>v.concat(v.map(x=>x+d)),[0n]);
+    assert.equal(new Set(X).size,2**8);
+    const c=histogram(X,q),step=29;
+    assert.equal((u*step)%q,g);
+    assert.equal(c[0]+c[u],X.length);
+    const phases=[...Array(N-1)].map((_,i)=>((i+1)*step)%q);
+    assert.equal(new Set(phases).size,N-1);
+    assert.ok(phases.every(t=>fourier(c,q,t)>0.98));
+    console.log('actual nonunit AP Fejer frequency library',{q,u,g,K,N,phases});
+  }
+  {
+    const q=1001,N=4, ts=[1,11,101], bad=[1,11,12];
+    const exact=tt=>{
+      let S=0;
+      for(let a=1-N;a<N;a++)for(let b=1-N;b<N;b++)for(let c=1-N;c<N;c++){
+        if((a*tt[0]+b*tt[1]+c*tt[2])%q===0)S+=(N-Math.abs(a))*(N-Math.abs(b))*(N-Math.abs(c));
+      }
+      return S;
+    };
+    const ker=(a,t)=>{
+      let re=0,im=0;
+      for(let j=0;j<N;j++){const ph=2*Math.PI*((j*a*t)%q)/q;re+=Math.cos(ph);im+=Math.sin(ph);}
+      return (re**2+im**2)/N**2;
+    };
+    const ave=tt=>Array.from({length:q},(_,a)=>tt.reduce((p,t)=>p*ker(a,t),1)).reduce((x,y)=>x+y,0)/q;
+    assert.equal(exact(ts),N**3);
+    assert.ok(exact(bad)>N**3);
+    for(const tuple of [ts,bad])assert.ok(Math.abs(ave(tuple)-exact(tuple)/N**6)<1e-12);
+    console.log('separated Fejer composite test',{q,N,independent:exact(ts),relational:exact(bad)});
+  }
+}
