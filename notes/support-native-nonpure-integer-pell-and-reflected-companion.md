@@ -601,6 +601,61 @@ and positive real old and new quartet numerators on
 their actual edges; we only need its original nonzero
 angle, not its dominance in the eighth moment.
 
+There is a smaller-height version of the same rational chart.
+Set $\Lambda=pH$. Lift $\mathfrak a\in8\mathbb Z$ at scale
+$\Lambda$, and $\mathfrak c\equiv2\bmod8$ at a sufficiently
+larger constant times $\Lambda$, with their specified old
+residues. Among the $\asymp H$ lifts for $\mathfrak c$,
+there are at least $H/L$ with
+$\gcd(\mathfrak c/2,\mathfrak a)=1$: use inclusion-exclusion
+in the progression (the odd prime factors of $\mathfrak a$
+are prime to its fixed stride), a lower bound
+$\varphi(\mathfrak a)/\mathfrak a\ge L^{-1}$, and an error
+$2^{\omega(\mathfrak a)}=L$. Lift the even $g$ at scale
+$\Lambda$ as well. Choose $\mathfrak d$ in its specified
+old residue and in the unique residue mod $\mathfrak a$
+solving
+\[
+             (\mathfrak c/2)\mathfrak d+42g^2-14=0
+                        \pmod{\mathfrak a}.
+\]
+The two moduli are coprime by the old chart condition
+$\mathfrak a\not\equiv0\bmod p$. This automatically
+gives $\mathfrak d\equiv6\bmod8$. Define
+\[
+             \mathfrak b=(2\mathfrak c\mathfrak d
+                              +168g^2-56)/\mathfrak a .
+\]
+It is an integer multiple of four and retains its old
+residue; (5) and all raw parities hold exactly. The $H$
+choices of $\mathfrak d$ can be at scale $\mathfrak a pH
+\asymp\Lambda^2$. Now $\mathfrak b$ is also at scale
+$\Lambda^2$ and we can choose it much larger than
+$\mathfrak d$ by the choice of the constant for
+$\mathfrak c$. Thus all the earlier positivity and
+native conditions hold with **raw height $O((pH)^2)$**.
+Taking $H=n^\epsilon$, this is $n^{2+2\sigma+2\epsilon}$,
+arbitrarily close in exponent to the critical height,
+but not a fixed-$\sigma$ critical-height assertion.
+
+This is a birational change of the four lift variables:
+$\mathfrak a,\mathfrak c,g,\mathfrak d$ in place of
+$\mathfrak a,z,w,g$. Thus after clearing powers of
+$\mathfrak a$ any fresh nonzero test in the same four
+independent scores is a bounded-degree nonzero polynomial.
+Choose fresh $q>\max\mathfrak a$ (for example
+$q\asymp n^{1+b}$ with $b>\sigma+\epsilon$) and $q\ne p$.
+At each step the available true integer lifts inject
+mod $q$, including the last step of stride $\mathfrak a p$.
+A successive grid-root argument (first a nonzero
+coefficient in the last variable, then back through the
+earlier variables) bounds the conditional zero probability
+by $L/H$ despite the triangular dependence of the sets.
+Independence across genuine charts and the same finite
+polynomial union then fix one shared clean portfolio with
+the earlier late four-coordinate escape at this reduced
+height.
+
 ### Four independent true measurements, not four formal hashes
 
 The first-ratio companion scores at $j=5,\ldots,9$
