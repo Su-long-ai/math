@@ -70,3 +70,24 @@ Over all original exact levels and cells at one typical old prime, write \(W_{\r
 With the original \(W_{\rm book}\gg T/p\), \(T\ge n^{5+\delta}\), \(n^{1-\delta+\eta}\le P\le n^{1+\delta-\eta}\), and \(B=L n^{\eta/20}\max(1,n/P)\), its relative cost is at most \(LJ n^{-9\eta/20}\) in that book. All proper/geometry conditions and further deletions can only reduce this **absolute** bad count. In particular it remains negligible on the same selected signed or positive near-full original subledger if that subledger loses only a subpower fraction, or if its quantitative margin pays the displayed loss. One must compare against the actual subledger's same-book mass; the result cannot be compared to an unrelated large signal at a different displacement.
 
 For one deep fixed level with \(u\) actual owners and superlinear typical \(p\ll u\), the analogous price is \(LJB\sqrt{uW_{\rm book}}\). It follows with the same argument on genuine late fixed-score windows for which the *same physical book* carries the corresponding mass. No arithmetic or Fourier cancellation in a varying angular test is implied by this result alone.
+
+## 4. Genuine row-adaptive angular detuning
+
+For the original exponential sum \(F\), put \(H(d)=\int_{\mathbb T}|F(\theta)|^4 |F(\theta+d)|^4\,d\theta\), and let \(r_4(k)\) be the Fourier coefficients of \(|F|^4\). Thus \(H(d)=\sum_k r_4(k)^2e(kd)\ge0\) and \(\sum_k r_4(k)^2=T\). At each typical old prime in the same window, for **all** real \(d\),
+\[
+  \sum_{j\bmod p} H(d+j/p)
+       =p\sum_{p\mid k}r_4(k)^2 e(kd)
+       \le p\sum_{p\mid k}r_4(k)^2 \le L n^\xi T
+\]
+for any fixed small \(\xi>0\). For the last bound, \(r_4(0)^2\ll L n^4\) is already paid after multiplying by \(p\). Each nonzero polynomial-height \(k\) names \(O(1)\) primes in a dyadic old bank, so the remaining folded mass is \(O(Ln^\xi T/p)\) outside a power-small fraction by Markov. The whole shifted-grid capacity also appears in [the original additive spectral gap](https://github.com/Su-long-ai/math/blob/d1a307858c237ed495c1e2df67d14f4fd7cb8771/checkpoints/original-real-correlation-spectral-gap-on-same-native-prime-bank.md). Only its upper capacity is needed here; we do not equate this folded Fourier ledger to the matched binary-cell ledger of §3.
+
+For each actual source choose any real \(d_P\), and, optionally, any nonconstant bounded-degree rational function \(\phi_P\) in one variable over \(\mathbf F_p\), fixed before individually choosing the target for that row. The local capacity gives a menu of at most \(L n^{\xi+\ell}\) permitted output residues with \(H(d_P+j/p)>n^{-\ell}T\). Each output has at most \(\deg\phi_P\) preimages other than poles; thus after separately omitting such poles, the same menu bound applies to the original third parameters. The identity case \(\phi_P(\lambda)=\lambda\) needs no further omission. The receiver theorem then gives, for all such source choices simultaneously, a bad proportion bounded by
+\[
+                   L\, n^{\,\xi+\ell-9\eta/20}
+\]
+in the full true native book, with the same absolute charge against any selected positive or signed subledger. In particular, for \(\xi+\ell<9\eta/20\), almost all of the very same actual proper transverse pairs satisfy
+\[
+          H\!\left(d_P+\frac{\phi_P(\lambda(P,Q))}{p}\right)
+                     \le n^{-\ell}T .
+\]
+Representatives of \(\phi_P(\lambda)\bmod p\) are interchangeable since \(H\) is periodic. If comparing to a selected weighted subledger whose absolute weight is only \(n^{-\rho}\) of the whole book, this calculation needs \(\xi+\ell+\rho<9\eta/20\) and normalized weights bounded by one. The statement detunes an old physical displacement along the actual same-pair residue; it does not assert an existing lower signal at that new displaced angular argument, does not control higher digits of the rational parameter, and supplies no main upper without such a lower receiver.
