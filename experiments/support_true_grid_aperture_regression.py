@@ -177,7 +177,7 @@ def check_fixture(name, raw, polynomial):
 def main():
     check_fixture("pure", (1,2,4,8,16), lambda x:x**3)
     # f(-3)=f(1)=f(2)=-5, keep all three distinct physical roots, as required.
-    check_fixture("nonpure-triple-score-alias", (-3,1,2,4,6,16), lambda x:x**3-7*x+1)
+    check_fixture("nonpure-triple-score-alias", (-5,-3,1,2,6,16), lambda x:x**3-7*x+1)
     print("PASS: exact continuous Fourier identities, uniform alias caps, same-Q "
           "all-multiple thresholds and independent physical shifted-grid probes")
     print("Scope: finite integer consistency checks, not an asymptotic excess, "
