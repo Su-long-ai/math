@@ -8455,3 +8455,99 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   }
   console.log('actual small native integer cross-ideal companions in the hard Pell fields',out);
 }
+
+
+// Fixed-c split-zero native integer stars. Every tested edge is a physical
+// proper octet over the one unshifted nonpure cubic. No modulus is invented.
+{
+  const p=2003n,q=3001n,n=500,ell=1n+53n*p;
+  const f=x=>x**3n-21n*x, word=(t,l=ell)=>[t+4n*l,2n*t-l,t-4n*l,2n*t+l];
+  const u=t=>9n*t**3n+(54n*ell*ell-63n)*t-63n*ell**3n+63n*ell;
+  const c=126n*ell*(ell*ell-1n);
+  assert(c>0n&&c%p===0n&&c%(p*p)!==0n);
+  const sc=x=>mod(f(x),p), roleSc=t=>word(t,1n).map(sc);
+  const lift=(r,L)=>L+mod(r-L,p);
+  const subsetChecks=(values)=>{
+    for(let m=1;m<(1<<values.length)-1;++m){
+      let s=0n;for(let j=0;j<values.length;++j)if(m&(1<<j))s+=values[j];
+      if(s===0n)return false;
+    }
+    return true;
+  };
+  const signed=(r)=>[f(r[0]),f(r[1]),-f(r[2]),-f(r[3])];
+  const add=(v)=>v.reduce((a,b)=>a+b,0n);
+  const maps=new Map(), inv2=(p+1n)/2n;
+  for(let t=0n;t<p;++t){const a=mod(t*t,p),v=maps.get(a)??[];v.push(t);maps.set(a,v);}
+  let residues;
+  row:for(let a=2n;a<p-1n;++a){
+    for(const d of maps.get(mod(4n-3n*a*a,p))??[]){
+      const b=mod((d-a)*inv2,p);
+      if(a===b||mod(3n*b*b-1n,p)===0n||mod(9n*(a**3n-a),p)===0n)continue;
+      assert.equal(mod(a*a+a*b+b*b,p),1n);
+      const score=[...roleSc(a),...roleSc(b)];
+      if(new Set(score).size!==8)continue;
+      residues=[a,b];break row;
+    }
+  }
+  assert(residues);
+  let t0=lift(residues[0],1000000n);
+  while(!subsetChecks(signed(word(t0))))t0+=p;
+  let t1=lift(residues[1],1200000n);
+  while(!subsetChecks(signed(word(t1)))||(u(t1)-u(t0))%(p*p)===0n)t1+=p;
+  const k=u(t1)-u(t0);
+  assert(k>0n&&k%p===0n&&k%(p*p)!==0n);
+  const oldRows=[word(t0),word(t1)], seen=new Set(oldRows.flat().map(sc)), aOLD=new Set(oldRows.flat()), aNEW=new Set();
+  const cols=[], per=5, groups=8;
+  for(let r=0n;r<p&&cols.length<2*per*groups;++r){
+    const v=roleSc(r);
+    if(new Set(v).size!==4||v.some(x=>seen.has(x)))continue;
+    let t=lift(r,1500000n+BigInt(cols.length)*211n);
+    let row=word(t);
+    const complete=rr=>oldRows.every(y=>subsetChecks([...signed(y),...signed(rr).map(a=>-a)]));
+    while(!complete(row)){t+=p;row=word(t);}
+    assert(row.every(x=>x>0n));
+    assert.equal(f(row[2])+f(row[3]),u(t));
+    assert.equal(add(signed(row)),c);
+    const X=row[0]+row[2],Y=row[1]+row[3];
+    assert.equal(4n*X*X-Y*Y,0n);
+    v.forEach(x=>seen.add(x));
+    row.forEach(x=>(cols.length<per*groups?aOLD:aNEW).add(x));
+    cols.push({t,row});
+  }
+  assert.equal(cols.length,2*per*groups);
+  assert.equal(aOLD.size,8+4*per*groups);
+  assert.equal(aNEW.size,4*per*groups);
+  for(let x=2500000n;x<2500000n+p&&aOLD.size<n;++x){const v=sc(x);if(seen.has(v))continue;seen.add(v);aOLD.add(x);}
+  assert.equal(aOLD.size,n);
+  const both=new Set([...aOLD,...aNEW]);
+  assert.equal(both.size,n+aNEW.size);
+  assert.equal(new Set([...both].map(sc)).size,both.size);
+  let exact=0,freshDerivative=0;
+  const traces=new Map();
+  for(const [i,{t,row}] of cols.entries()){
+    for(const [j,z] of oldRows.entries()){
+      const L=[z[0],z[1],row[2],row[3]],R=[z[2],z[3],row[0],row[1]], S=c+u(j?t1:t0)+u(t);
+      assert.equal(new Set([...L,...R]).size,8);
+      assert.equal(add(L.map(f)),S);assert.equal(add(R.map(f)),S);
+      if(j===1)assert.equal(S-traces.get(i),k);else traces.set(i,S);
+      exact++;
+    }
+    if(i>=per*groups){
+      // Independent formal derivative of the actual score in its own lift
+      // index is checked by symmetric differences on the genuine cubic.
+      const deriv=p*(27n*t*t+(54n*ell*ell-63n));
+      assert.equal(u(t+p)-u(t-p)-18n*p**3n,2n*deriv);
+      if(mod(deriv,q)!==0n)freshDerivative++;
+    }
+  }
+  assert(freshDerivative>=per*groups-4);
+  const M=[...both].reduce((z,x)=>z>x?z:x,1n),theta=1/(10000*Number(M**3n));
+  assert([...both].every(x=>Math.cos(2*Math.PI*theta*Number(f(x)))>.999));
+  console.log('actual fixed-c split-zero native integer stars',{
+    oldPrime:String(p),freshPrime:String(q),n,oldColumns:per*groups,
+    addedColumns:per*groups,exactProperOctets:exact,vpC:1,vpK:1,
+    commonC:String(c),k:String(k),samePrimeScoreClean:true,
+    freshIndependentPerBlock:per,freshUnitDerivativeColumns:freshDerivative,
+    actualMaximumRoot:String(M),
+  });
+}
