@@ -58,3 +58,35 @@ In the original planar proof, each of five independent integer raw gaps is \(h_i
 ## Exact finite control
 
 [GitHub Actions #48867319158/job 150274051088](https://github.com/Su-long-ai/math/actions/runs/48867319158/job/150274051088) passed the [BigInt graph regression](../experiments/support-lai-wu-scalar-graph-transfer-obstruction.mjs). For \(m=96,L=9623\) it checked 776 positive actual roots, all 582 complementary roots uniquely represented modulo \(L^5\), and 1,514 genuine proper prime edges. One actual five-terminal list had four high-degree common sources. For \(m=180,L=18047\) it checked 1,448 raw roots, 1,086 clean complementary roots and 4,658 genuine proper prime edges; one five-terminal list had seven high-degree common sources. In both cases **zero** such edges satisfied the old exact planar horizontal equation. These are finite checks of positivity, true privacy, clean quotient and actual labels, not finite claims of the asymptotic violation at \(H=M^{1/8}\).
+
+
+## A degree-three form for the signed three-slot recut, even at the graph exponent constraints
+
+The following separate form applies if one tries to use a fixed signed three-slot complementary score, as in many scalar recuts. The identity
+\[
+        (3z^3-1)^3+(2-3z^3)^3+(-3z^2)^3+(3z)^3=7
+\]
+is immediate by adding the first two cubics, giving \(27z^6-27z^3+7\). Take \(L\asymp100m\) prime with \(L\equiv2\bmod3\), \(z=j/L\), multiply the roots by \(L^3\), and keep the same two intervals \(J_\pm\). The signed raw roots are
+\[
+  A_j'=3j^3-L^3<0,\quad B_j'=2L^3-3j^3>0,\quad
+  C_j'=-3Lj^2<0,\quad D_j'=3L^2j>0 .
+\]
+The **input alphabet is positive**, consisting of the absolute values in these four distinct magnitude bands. For \(s\ne t\), equality between the two fixed signed four-scores \(7L^9\) gives an ordinary true four-versus-four equality on these eight positive roots by moving the two negatives of each block to the other block. The complementary triple being used as a graph vertex is the fixed \((-,+,-)\) signed score
+\[
+       P_j=f(B'_j)-f(|A'_j|)-f(|C'_j|)=7L^9-f(D'_j).
+\]
+The full signed raw sum \(L^3+3L^2j-3Lj^2\) strictly changes with \(j\). As before, each nonempty proper subset cube sum is a nonconstant polynomial: with both degree-nine terms present it has degree six unless the degree-two raw term is included, and then degree three unless the whole quartet is included. The remaining selections are immediate from those degrees. Omit finitely many individual \(j\)'s where a proper cube subset has exactly 0 or 7 (before scaling), then only \(O(1)\) source indices per true terminal can give any improper equality.
+
+Use \(q_0=3L^2\) and the constant residue \(\xi=7L^9\bmod q_0\). The complementary absolute raw roots are all in \(A_{q_0}\). Indeed \(|A'|\) and \(B'\) are units at \(L\), their distinct residue classes modulo 3 separate these two types, and within each type \(L\nmid j^3-i^3\) for distinct \(j,i<L\). The \(C'\) group has exact \(L\)-valuation one and \(L\mid j^2-i^2\) would imply \(j=i\) (or \(j+i=L\), outside these ranges). The distinguished group has residue zero modulo \(q_0\). If signed raw representatives are used instead, the only additional potential \(A'/B'\) collision would require \(j^3+i^3=0\bmod L\), hence \(j+i=L\), also impossible. Thus allowing signs does not manufacture clean quotient positions.
+
+Now \(x_j=(P_j-\xi)/q_0\), and exactly
+\[
+       x_t-x_s=(s-t)\big((D_s')^2+D_s'D_t'+(D_t')^2\big),\qquad
+       D_s'-D_t'=q_0(s-t).
+\]
+The exact same actual prime-gap counting gives \(|V|\asymp M^{1/3}\), \(D\asymp M^{1/3}/\log M\), and five true terminals with \(M^{1/3}/(\log M)^{O(1)}\) high-degree common sources, where \(M\asymp L^3\). One may again pad to \(n\asymp M^{1/2}\) without disturbing the clean complementary residues, distinct physical words, or old endpoint moment upper/lower. This realizes the *numeric graph exponent inequalities* of the attempted scalar import (up to fixed dyadic constants and subpower factors): take the formal parameters \(m_{\mathrm{exp}}=1/2,\ s_{\mathrm{exp}}=12/25,\ \kappa=1/3,\ \beta=1/8\). Then \(m_{\mathrm{exp}}/2<s_{\mathrm{exp}}\), \(0<\kappa<s_{\mathrm{exp}}\), \(2m_{\mathrm{exp}}>1-\kappa\), both inequalities in (2.1) hold (the second upper is \(19/150>1/8\)), \(\alpha_5(\kappa)^{-1/2}=1/\sqrt{80}<1/8\), \(m_{\mathrm{exp}}+s_{\mathrm{exp}}<1\), and
+\[
+     M^{m_{\mathrm{exp}}+s_{\mathrm{exp}}+\kappa-1}\ll D,\qquad
+     |V|\ll M^{m_{\mathrm{exp}}-s_{\mathrm{exp}}}D,\qquad D\ll K\asymp M^\kappa.
+\]
+Every univariate low-degree escape assumption is automatic as before, but the scalar conclusion \(|\mathcal U|\ll |V|M^\beta/D\) is false. Here \(s_{\mathrm{exp}}\) is only a label verifying the displayed graph inequalities, **not** a true planar moment exponent claimed for this alphabet. This version assumes the physically legal signed complementary recut, whereas the earlier degree-six version has genuinely all-positive complementary triples. Neither affects the actual two-coordinate Lai–Wu theorem.
