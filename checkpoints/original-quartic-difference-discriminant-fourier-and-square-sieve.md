@@ -32,3 +32,33 @@ In particular, prescribe any two nonzero integer features \(A_s(X),B_s(Y)\), eac
 is \(o(T)\), with a power margin under the stated hypotheses. Indeed for any such word the bank mean of \(\chi_p(D_{XY}A_s(X)B_s(Y))\) is \(1-o(1)\): only \(O(1)\) actual bank primes divide that nonzero integer. Sum the **square** of the bank mean over every true word; it is nonnegative. The equal-prime terms cost \(O(T/|\Pi|)\); at distinct primes absorb the factors' two symbols into the two independent shore gauges in the preceding tensor bound. This proves the claim. The same proof handles the untwisted square class, or a single target depending only on the true score. The exact zero case is already paid by the one-prime singular upper. No assertion is made when the proposed factor may depend jointly on both shores or when the target is allowed to switch between many templates without paying their count.
 
 **What is absent.** None of these signed estimates controls the constant function on generic nonsingular words. To close the unrestricted scalar moment one would still need an unconditional small family of predictions on the excess itself, another matching upper on that generic population, or a strict saving for the real matched self below the stated range.
+
+## The full three-way splitting law follows from the *actual* cubic-score graph
+
+On the full coefficient space the root-count kernel has exceptional Fourier values of size \(p^3\) on the twisted cubic. Taking its full ambient Fourier supremum would lose a prime factor. The two actual quartets at scalar score \(s\) do **not** occupy that full space. Write \(P_X=Z^4+aZ^3+bZ^2+cZ+d\) and \(f(x)=A x^3+B x^2+C x+D_0\). Newton's identities give, at this fixed true \(s\) and \(p\nmid 6A\),
+\[
+ c=ab-a^3/3+(B/(3A))a^2-(2B/(3A))b-(C/(3A))a-(s-4D_0)/(3A).
+\]
+Thus the labels lie on the three-dimensional graph with free finite-field coordinates \(a,b,d\). A genuine population on this graph may have arbitrary nonuniform weights.
+
+For finite \(t\) define the evaluation \(h_t=P_X(t)\); at infinity use \(h_\infty=a\), since the quartic monic term cancels. On this graph each evaluation is uniformly distributed on the *whole unweighted graph*, hence has \(p^2\) points per residue. Form the unit vectors \(v_{t,j}=p^{-3/2}e_p(jh_t)\), \(j\ne0\), on the graph. For two finite sites, their inner product vanishes unless their frequencies agree, by the independent coordinate \(d\). At equal nonzero frequency and unequal sites the \(b\)-sum then vanishes unless
+\[
+              a=2B/(3A)-t-u.
+\]
+Only one \(a\) remains, giving inner-product modulus \(1/p\). The infinity vectors are orthogonal to all finite-site vectors, again by \(d\), and orthonormal among themselves. The Gram matrix of the finite-site vectors splits into blocks of size \(p\), one per frequency, diagonal \(1\) and off-diagonal modulus \(1/p\). Its operator norm is below \(2\) by its row sums. Consequently the centered root-count kernel
+\[
+ \sum_{t\in\mathbb P^1(\mathbb F_p)}
+     \big({\bf1}_{h_t(X)=h_t(Y)}-1/p\big)
+      = p^2\sum_{t,j\ne0} v_{t,j}v_{t,j}^*
+\]
+has operator norm at most \(2p^2\) **on the true fixed-score graph**. This is an upper for arbitrary separated gauges after folding actual quartet multiplicities. It does not assume the original raw alphabet is the full field. At the zero difference the projective root count is \(p+1\); its exceptional contribution to a type expansion costs \(O(pZ_p)\).
+
+Combining the centered root-count, sign and singular-indicator estimates now gives the full original law: at typical primes in the \(\delta>1/3\) window, the three genuine nondegenerate types \((111),(12),(3)\) occupy, respectively,
+\[
+                         (1/6+o(1))T,\quad(1/2+o(1))T,\quad(1/3+o(1))T .
+\]
+Indeed on the separable types the root counts are \(3,1,0\) and the signs \(+,-,+\). The same identities work against arbitrary bounded independent whole-shore gauges, with the corresponding fraction times their original gauge mass and additive error \(o(T)\). At singular nonzero cubics the root count is bounded; alternatively each indicator may be expressed using root count, sign and the singular strata, with an extra \(O(p)\) at the zero difference. The exact cut-kernel norm for those corrections is \(O(p^2)\): single triple roots are a subset whose indicator transform has nonzero-frequency absolute size \(O(p^2)\) (sum the \(p-1\) multiples on each point of the twisted cubic; any dual hyperplane contains at most three unless its defining cubic is zero). The zero-point correction is at most \(O(p)\). The mean coefficients on the full field versus the three fractions differ by \(O(1/p)\); equivalently use centered kernels and account for their \(O(1/p)\) constants. For a single prime it also suffices to delete all singular words using the foregoing positive bound. Forms of lesser affine degree are power-small on averaging \(p\) as in the double-site proof.
+
+For any fixed \(k\) in the prior product window, tensor these centered operators on the product of the *same original score's* graphs, folding the actual histogram into that product (it need not factor). Each nonempty subset \(I\) of the primes costs at most \(O_k(\prod_{i\in I}p_i^2)Z_I\) on the trimmed alphabet in the expansion, plus the vanishing constant errors. The different-permutation self proof pays this for every \(I\). Thus the prescribed **three-way types themselves**, not just the signs, have product probabilities up to \(o(T)\) on the same genuine words. All statements are for fixed \(k\); no high-dimensional limit is inferred.
+
+In particular at \(\delta>3/5\), on almost all the true mass the polynomial \(P_X-P_Y\) is **irreducible with Galois group \(S_3\) over \(\mathbb Q\)**. To see irreducibility, over two typical distinct primes of the same bank square the centered bank mean of the modular irreducible-type indicator. Its diagonal costs \(O(T/|\Pi|)\), and the product law makes the mean square \(o(T)\). A true degree-three reducible integer polynomial cannot reduce to an irreducible cubic away from the finitely many bank primes dividing its nonzero leading coefficient; the bounded-height exceptional primes and affine degree drop are already accounted for. Such a word would have a centered mean separated from zero by \(1/3-o(1)\), so its total stock is \(o(T)\). The integer square-class sieve excludes square discriminants on the rest. For irreducible cubics in characteristic zero these two pieces give \(S_3\). This is an aggregate restriction on any alleged excess, not an upper on generic \(S_3\) words.
