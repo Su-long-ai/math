@@ -232,6 +232,101 @@ fixed-power number of such parameters has polynomial trajectories
 and falls in (8)–(9). This does not treat allowing a fresh
 trajectory at each parameter, or a discrete nonrational motion.
 
+## Upper and lower moving oppositely, including mixtures of the two modes
+
+A different meaning of “opposite translation” is to send both
+upper roots by $+s$ and both lower roots by $-s$ within a vertex.
+Write $J=a^2+b^2+x^2+y^2$, the *sum* rather than difference
+of squared raw roots. The new gap correction is
+\[
+                P_{\rm rev}(s)=4s^3+3h s^2+(3J+4\kappa)s .
+\]
+A fixed exact $(c,h,J)$ has at most $L$ proper vertices as well.
+With $w=A+B$ and $D=Q_{\rm upper}-Q_{\rm lower}$,
+\[
+      w(6D-3h w)=8c-6hJ+h^3-8\kappa h.                       \tag{10}
+\]
+A nonzero right-hand side gives divisor-many $w$, then fixes
+$D$ and the two pairs via their sums and square sums. If it
+is zero and $w\ne0$, then $D=h w/2$ and the two raw gaps have
+the same absolute value $g$. The positive quadratic
+norm $w^2+4g^2=4J-h^2$ has divisor-many possibilities. If
+$w=0$, the two raw gaps instead have fixed sum of squares
+$2J-h^2/2$, again a positive quadratic norm count. Here and
+in (1)–(2) any needed denominator is fixed independently of
+the actual heights or targets.
+
+Suppose now each moving vertex has either a full shift or a
+reverse shift along an arbitrarily postselected polynomial
+trajectory of degree at most $d$. More than $3d$ relevant
+parameter values imply an identity of all four correction
+polynomials. For two reverse-mode vertices this yields
+$P_i(s_i(t))=P_0(s_0(t))$. Their trajectories have equal
+degree and leading coefficient, by the common leading
+coefficient $4$ of the outer cubics and rational inputs.
+If their difference had positive degree $e$, the difference
+of cubes would have degree $2\deg(s_i)+e$, higher than
+the other terms; hence $s_i=s_0+d_i$ for a constant.
+Now $P_i(X+d_i)=P_0(X)$ and $P_0(-d_i)=0$.
+There are at most three offsets, each prescribing $(h_i,J_i)$.
+This gives a true $L$-size matching vertex class in every
+reverse-to-reverse comparison, even with all original roots
+known when choosing the trajectory. For pure cubic proper
+data, $h^2<4J$ by strict Cauchy; hence $P_{\rm rev}'$ is
+positive everywhere and the only real offset is zero.
+
+For a full-mode vertex with $h\ne0$, its error polynomial is
+a square times $3h$ plus the constant
+$C_*=-3D^2/(4h)$. It can agree with a reverse-mode trajectory
+only if $C_*$ is a critical value of $P_{\rm rev}$.
+Indeed if $P_{\rm rev}(Y)-C_*$ had three distinct complex
+roots, their pairwise coprime factors after substituting the
+nonconstant $s_{\rm rev}(t)$ would each have to be squares
+over $\mathbb C[t]$. The difference of two such nonconstant
+squares cannot be a nonzero constant. For a fixed reverse
+vertex there are at most two such critical values, each of
+which limits $D^2/h$ of the full vertices to one of the
+$L\sqrt M$ classes of the previous argument. Pure cubic
+proper data have no real critical values in reverse mode;
+hence this particular mixed case is absent for them.
+
+Conversely fix the full-mode reference with $h\ne0$. Any
+repeated root $r$ of the reverse cubic at value $C_*$
+is rational: a nonrational double root of a rational cubic
+would have a second conjugate double root. Its denominator is
+bounded in terms of the fixed cubic by the rational root
+test on the derivative $12Y^2+6h'Y+(3J'+4\kappa)$.
+The critical identity is
+\[
+                C_*=-r^2(8r+3h').
+\]
+If $C_*\ne0$, multiply by a fixed common denominator cubed.
+The integer numerator of $r$ then divides a nonzero
+polynomial-height integer, and each choice fixes $h',J'$.
+If $C_*=0$ and $r=0$, then $J'=-4\kappa/3$ is bounded.
+Otherwise $h'=-8r/3$ and $J'=(4r^2-4\kappa)/3$.
+The inequality $(h')^2\le4J'$ bounds $r^2\le-3\kappa$,
+so all these cases cost only $L$ actual reverse vertices.
+
+Finally the full-mode class $h=0$ has only $L$ vertices at
+each old $c$, independently of the trajectory. Thus fix an
+actual old row and count the two columns, permitting any
+mixture of the two modes. If either column is of this
+$h=0$ full type, its cap can be used directly. Otherwise
+pair the two columns: a reverse pair is limited by the
+$L$-size translated-polynomial classes; a full pair lies
+in one ratio class; a mixed pair can first name the reverse
+vertex and then use its two possible full critical-value
+classes. In all cases at most $LQ\sqrt M$ original choices
+remain. The genuine conditional weight fraction is bounded
+by (9) with the same critical-height threshold. As in the
+preceding section, bounded-degree rational trajectories with
+polynomial height and a fixed-power number of genuine
+integer-shift parameters reduce to polynomial trajectories.
+Unrelated shifts of all four individual roots, or a newly
+elected trajectory at each parameter value, are not claimed
+to obey this classification.
+
 ## 3. A bank-wide conservative translation is priced at the $n^5$ scale
 
 For any true original $4+4$ edge octet, suppose a specified
