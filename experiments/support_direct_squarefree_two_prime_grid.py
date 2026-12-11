@@ -26,35 +26,34 @@ def lag_hist(scores):
 
 
 def proper_hist(scores):
-    # Fix each of the four 2-root cells as unordered; exactly 2^4 orders.
-    pair_data = [(i, j, scores[i] + scores[j])
-                 for i, j in combinations(range(len(scores)), 2)]
-    by_lag = defaultdict(list)
-    for i, j, s in pair_data:
-        for k, l, t in pair_data:
-            if s != t and len({i, j, k, l}) == 4:
-                by_lag[s - t].append((i, j, k, l))
-
-    def proper(positive, negative):
-        left = [0]
-        right = [0]
-        for i, j in zip(positive, negative):
-            left += [s + scores[i] for s in left]
-            right += [s + scores[j] for s in right]
-        total = sum(scores[i] for i in positive)
-        if not total or any(a.count(t) != 1 for a in (left, right)
-                            for t in (0,total)):
-            return False
-        return set(left) & set(right) == {0,total}
-
+    # Enumerate the two actual unordered 4-root shores only once. Then
+    # choose their first unordered 2-root cells; each split has 2^4
+    # ordered presentations. This is the identical true raw ledger.
+    by_sum = defaultdict(list)
+    for roots in combinations(range(len(scores)),4):
+        shore = tuple(scores[i] for i in roots)
+        total = sum(shore)
+        if not total:
+            continue  # whole one-sided raw proper subsum vanishes
+        subset = [0]
+        for s in shore:
+            subset += [a+s for a in subset]
+        if any(subset.count(t) != 1 for t in (0,total)):
+            continue
+        roots_mask = sum(1 << i for i in roots)
+        pairs = tuple(a+b for a,b in combinations(shore,2))
+        by_sum[total].append((roots_mask,set(subset),pairs))
     result = Counter()
-    for t, presentations in by_lag.items():
-        for a, b, c, d in presentations:
-            real = {a, b, c, d}
-            for e, f, g, h in presentations:
-                if not real.intersection((e, f, g, h)):
-                    if proper((a, b, g, h), (c, d, e, f)):
-                        result[t] += 16
+    for total,shores in by_sum.items():
+        for (mask_l,sub_l,pairs_l),(mask_r,sub_r,pairs_r) in combinations(shores,2):
+            if mask_l & mask_r or sub_l & sub_r != {0,total}:
+                continue
+            for a in pairs_l:
+                for b in pairs_r:
+                    t = a-b
+                    assert t
+                    result[t] += 16
+                    result[-t] += 16
     assert result and result == Counter({-t: v for t, v in result.items()})
     return result
 
