@@ -26,6 +26,7 @@ on:
       - experiments/support_critical_endpoint_active_native_inverse.js
       - experiments/support_cubic_many_core_mixed_eighth.js
       - experiments/support_cubic_adaptive_prime_support_deficit.js
+      - experiments/support_cubic_punctured_support_live_native.js
   workflow_dispatch:
 
 permissions:
@@ -79,3 +80,5 @@ jobs:
         run: node experiments/support_cubic_many_core_mixed_eighth.js
       - name: True two-anchor cubic atom rigidity and raw radical deficits
         run: node experiments/support_cubic_adaptive_prime_support_deficit.js
+      - name: One missing prime and a live original native support obstruction
+        run: node experiments/support_cubic_punctured_support_live_native.js
