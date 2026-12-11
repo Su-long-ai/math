@@ -312,4 +312,44 @@ function chordAudit(){
     matchingFourierMass:match,linearSamePhysicalWitnesses:witness,
     linearJointActual:actual,linearJointFourier:expected};
 }
-console.log(JSON.stringify({outcomes,alias,chord:chordAudit()},null,2));
+// Genuine dilated endpoint and uncompressed weighted occurrence bins.
+function endpoint(){
+  const n=12,d=13,score=Array.from({length:n},(_,i)=>(i+1)**3);
+  const r=new Map();
+  for(const x of score)for(const y of score)r.set(x-y,(r.get(x-y)||0)+1);
+  const rt=conv(r,r), T=[...rt.values()].reduce((s,r)=>s+r*r,0);
+  function prime(q){for(let p=2;p*p<=q;++p)if(q%p===0)return false;return true;}
+  function inv(a,b){
+    let u=0,v=1,s=b,t=a;
+    while(t){const q=Math.floor(s/t);[s,t]=[t,s-q*t];[u,v]=[v,u-q*v];}
+    assert.equal(s,1);
+    return mod(u,b);
+  }
+  const out=[];
+  for(let q=1000*n**3;out.length<4;++q)if(prime(q)){
+    const a=inv(d**3,q);
+    assert.equal(mod(a*d**3,q),1);
+    const thetas=[a/q,0];
+    for(const u of thetas)assert(abs(evaluate([...score.map(s=>s*d**3),1],u))>n-1.1);
+    const bins=new Map();
+    for(const [t,z] of rt){
+      const u=mod(t*d**3,q);
+      bins.set(u,(bins.get(u)||0)+z);
+    }
+    assert.equal(bins.size,rt.size);
+    assert.equal([...bins.values()].reduce((s,v)=>s+v*v,0),T);
+    const R=144;
+    let max=0;
+    for(const stride of [1,17,d**3,a]){
+      for(const t of bins.keys()){
+        let weight=0;
+        for(let i=0;i<R;++i)weight+=bins.get(mod(t+i*stride,q))||0;
+        assert(weight*weight<=R*T);
+        max=Math.max(max,weight);
+      }
+    }
+    out.push({q,a,hitFraction:max/n**4,CSBound:Math.sqrt(R*T)/n**4});
+  }
+  return out;
+}
+console.log(JSON.stringify({outcomes,alias,chord:chordAudit(),endpoint:endpoint()},null,2));

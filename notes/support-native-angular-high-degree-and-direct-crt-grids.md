@@ -183,3 +183,6 @@ Finally divide the remaining product sum by \(L n^4/P_0\) and convert \(H\) into
 ## Verification and remaining obstruction
 
 The [GitHub-only finite regression](../experiments/support-native-angular-high-degree-and-direct-crt-grids.js) builds \(\gamma\) from true cubic quartet multiplicities, then uses original Fourier values on a finite real CRT orbit. It checks cumulative deletion orientation, bounded winning paths inside the surviving orbit, direct horizontal codegrees, mesh normalization, and the original rational Gram inequality. It does not emulate asymptotic excess or assert that the vertical endpoint difference is a direct winner. The exact high-difference labels can have energies above diagonal without having low entropy; an upper distinguishing them from the uncut physical stock is still missing.
+
+
+For the distinct low-entropy modular receiver, see [tilting the original four-root law](support-angular-tilt-robust-modular-occurrences.md).
