@@ -37,6 +37,7 @@ on:
       - experiments/support_three_native_faces_crossed_chord_budget.js
       - experiments/support_same_score_genuine_s3_cliques.js
       - experiments/support_heavy_score_true_root_link_graph.js
+      - experiments/support_original_partial_score_progression.js
   workflow_dispatch:
 
 permissions:
@@ -112,3 +113,5 @@ jobs:
         run: node experiments/support_same_score_genuine_s3_cliques.js
       - name: True cross-layer directional energy and private complete ladder
         run: node experiments/support_heavy_score_true_root_link_graph.js
+      - name: Original mixed partial-score APs, coefficient depth and adaptive two-head completion
+        run: node experiments/support_original_partial_score_progression.js
