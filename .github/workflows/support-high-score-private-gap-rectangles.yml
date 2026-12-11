@@ -10,6 +10,7 @@ on:
       - 'experiments/support-height-separated-fixed-gap-and-far-line.mjs'
       - 'experiments/support-cayley-wide-line-free-fixed-gap.mjs'
       - 'experiments/support-native-fresh-score-convex-lift-shell.mjs'
+      - 'experiments/support-native-true-quartet-translation-nonconservation.mjs'
       - '.github/workflows/support-high-score-private-gap-rectangles.yml'
 permissions:
   contents: read
@@ -26,3 +27,4 @@ jobs:
       - run: node experiments/support-height-separated-fixed-gap-and-far-line.mjs
       - run: node experiments/support-cayley-wide-line-free-fixed-gap.mjs
       - run: node experiments/support-native-fresh-score-convex-lift-shell.mjs
+      - run: node experiments/support-native-true-quartet-translation-nonconservation.mjs
