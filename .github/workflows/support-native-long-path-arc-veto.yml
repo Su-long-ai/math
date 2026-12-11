@@ -28,6 +28,7 @@ on:
       - experiments/support_cubic_adaptive_prime_support_deficit.js
       - experiments/support_cubic_punctured_support_live_native.js
       - experiments/support_cubic_three_packets_joint_native.js
+      - experiments/support_detuned_two_angle_fixed_power.js
   workflow_dispatch:
 
 permissions:
@@ -85,3 +86,5 @@ jobs:
         run: node experiments/support_cubic_punctured_support_live_native.js
       - name: Three fresh physical packets and actual cold triangle pricing
         run: node experiments/support_cubic_three_packets_joint_native.js
+      - name: Actual simultaneous two-angle and whole positive native obstruction
+        run: node experiments/support_detuned_two_angle_fixed_power.js
