@@ -6741,3 +6741,110 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert.equal([43,21,52,32].reduce((s,x)=>s+x**3,0),64**3);
   console.log('native-positive-polynomial-score-S3-templates PASS',JSON.stringify({ir,br}));
 }
+
+
+{
+  // True K4 of common integer-score quartets, all 6 private prime branches.
+  const mod=(a,p)=>((a%p)+p)%p;
+  function eg(a,b){
+    if(!b)return [a,1n,0n];
+    const [g,s,t]=eg(b,a%b);return [g,t,s-(a/b)*t];
+  }
+  function inverse(a,p){const [g,s]=eg(mod(a,p),p);assert.equal(g,1n);return mod(s,p);}
+  function crt(a,m,b,n){return mod(a+mod((b-a)*inverse(m,n),n)*m,m*n);}
+  const ppoly=(A,m)=>A.reduce((C,x)=>{
+    const D=Array(C.length+1).fill(0n);
+    for(let i=0;i<C.length;++i){D[i]=mod(D[i]-x*C[i],m);D[i+1]=mod(D[i+1]+C[i],m);}
+    return D;
+  },[1n]);
+  const F=(t,p)=>{const a=mod(t**3n,p);return [1n+3n*a+3n*a*a,-3n*a*(1n+a),-3n*t*a-2n*t,-t].map(x=>mod(x,p));};
+  const delta=(x,y,p)=>ppoly(x,p).slice(0,4).map((v,i)=>mod(v-ppoly(y,p)[i],p));
+  const disc=([d,c,b,a],p)=>mod(b*b*c*c-4n*a*c*c*c-4n*b*b*b*d-27n*a*a*d*d+18n*a*b*c*d,p);
+  const ev=(C,t,p)=>C.reduceRight((z,a)=>mod(z*t+a,p),0n);
+  const at=(u,p)=>delta(F(u,p),F(mod(-inverse(2n,p),p),p),p);
+  function getBranch(p){
+    for(let u=0n;u<p;++u){
+      const C=at(u,p);if(!C[3]||disc(C,p))continue;
+      const D=[C[1],2n*C[2],3n*C[3]];
+      let r=null,R=0;
+      for(let z=0n;z<p;++z)if(ev(C,z,p)===0n){R++;if(ev(D,z,p)===0n)r=z;}
+      if(R!==2||r===null)continue;
+      const X=F(u,p),dd=[9n*u*u+18n*u**5n,-9n*u*u-18n*u**5n,-12n*u**3n-2n,-1n];
+      const slope=mod(dd.reduce((s,a,i)=>s-a*X.reduce((c,b,j)=>i===j?c:mod(c*(r-b),p),1n),0n),p);
+      if(!slope)continue;
+      if(disc(at(u,p*p),p*p))return u;
+      if(disc(at(u+p,p*p),p*p))return u+p;
+      throw Error('simple branch should give a first-order lift');
+    }
+    return null;
+  }
+  function getIr(p){
+    for(let u=0n;u<60n&&u<p;++u){
+      const C=at(u,p);if(!C[3])continue;
+      let hit=false;for(let z=0n;z<p;++z)if(ev(C,z,p)===0n){hit=true;break;}
+      if(!hit)return u;
+    }
+    return null;
+  }
+  const prime=x=>{for(let d=2;d*d<=x;++d)if(x%d===0)return false;return true;};
+  const v=4,br=[],ir=[];
+  for(let k=1009;k<4000&&(br.length<6||ir.length<6);++k)if(prime(k)){
+    const p=BigInt(k);
+    if(br.length<6){
+      const u=getBranch(p);
+      if(u!==null){br.push([p,u]);continue;}
+    }
+    if(ir.length<6){
+      const u=getIr(p);if(u!==null)ir.push([p,u]);
+    }
+  }
+  assert.equal(br.length,6);assert.equal(ir.length,6);
+  const E=[];for(let i=0;i<v;++i)for(let j=i+1;j<v;++j)E.push({i,j});
+  const moduli=Array(v).fill(1n),res=Array(v).fill(0n);
+  const apply=(i,b,n)=>{res[i]=crt(res[i],moduli[i],b,n);moduli[i]*=n;};
+  for(let e=0;e<E.length;++e){
+    const [p,u]=br[e],[q,w]=ir[e],p2=p*p,{i,j}=E[e];
+    E[e].p=p;E[e].q=q;
+    apply(i,u,p2);apply(j,mod(-inverse(2n,p2),p2),p2);
+    apply(i,w,q);apply(j,mod(-inverse(2n,q),q),q);
+  }
+  let B=1n;while(B<moduli.reduce((a,b)=>a>b?a:b,0n)*100000000n)B*=2n;
+  let state=71659235n;
+  const next=()=>state=(6364136223846793005n*state+1442695040888963407n)%(1n<<96n);
+  const lo=-B/2n-B/4096n,hi=-B/2n+B/4096n;
+  const pow=B**6n;
+  let out=null,trials=0;
+  for(;trials<100&&!out;++trials){
+    const t=res.map((r,i)=>{
+      const first=lo+mod(B*r-lo,moduli[i]),cnt=1n+(hi-first)/moduli[i];
+      assert.ok(cnt>0n);return first+moduli[i]*(next()%cnt);
+    });
+    const R=t.map(a=>{
+      const b=3n*a**3n*B**3n,c=3n*a**6n;return [pow+b+c,-b-c,-3n*a**4n*B*B-2n*a*B**5n,-a*B**5n];
+    });
+    assert.ok(R.flat().every(x=>x>0n));
+    for(const X of R)assert.equal(X.reduce((a,b)=>a+b**3n,0n),pow**3n);
+    if(new Set(R.flat().map(String)).size!==v*4)continue;
+    let ok=true;const data=[];
+    for(let e=0;e<E.length&&ok;++e){
+      const {i,j,p,q}=E[e],X=R[i],Y=R[j],dp=delta(X,Y,p*p),dq=delta(X,Y,q);
+      assert.ok(disc(dp,p)===0n&&disc(dp,p*p)!==0n&&dq[3]!==0n);
+      for(let r=0n;r<q;++r)assert.notEqual(ev(dq,r,q),0n);
+      const sub=new Set([0n]);let fin=[0n];
+      for(const x of X){fin=[...fin,...fin.map(b=>b+x**3n)];}
+      for(const x of fin)if(x!==pow**3n)sub.add(x);
+      let qfin=[0n];for(const y of Y){qfin=[...qfin,...qfin.map(b=>b+y**3n)];}
+      if(qfin.some(x=>x&&x!==pow**3n&&sub.has(x)))ok=false;
+      for(let j1=0;j1<E.length;++j1)if(j1!==e){
+        const h=E[j1];
+        if(disc(delta(X,Y,h.p),h.p)===0n){ok=false;break;}
+      }
+      data.push([i,j,String(p),String(q),String(disc(dp,p*p)/p)]);
+    }
+    if(ok)out={data,nonshared:R.flat().length,roots:R.map(x=>x.map(String)),parameterNumerators:t.map(String)};
+  }
+  assert.ok(out);
+  console.log('native-actual-K4-independent-S3-common-score PASS',JSON.stringify({
+    v,trials,base:String(B),score:String(pow**3n),...out
+  }));
+}
