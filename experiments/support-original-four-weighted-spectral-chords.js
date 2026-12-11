@@ -7234,3 +7234,40 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     console.log('separated Fejer composite test',{q,N,independent:exact(ts),relational:exact(bad)});
   }
 }
+
+
+// A positive Dirichlet majorant (a weighted sum of exact Fejer polynomials)
+// is the device for a simultaneous entire Fourier L1 bound, not just AP tests.
+{
+  const L=47,q=1001,ts=[1,11,101],rel=[1,11,12],J=Math.ceil(Math.log2(L));
+  const gcdB=(a,b)=>b?gcdB(b,a%b):a;
+  const specs=Array.from({length:J+1},(_,j)=>{
+    const d=Math.max(1,Math.floor(L/(8*2**j)));
+    return [d,BigInt(2**j*d*d)];
+  });
+  const den=specs.reduce((a,[,b])=>a/gcdB(a,b)*b,1n), coeff=new Map();
+  for(const [d,b] of specs)for(let h=1-d;h<d;h++){
+    coeff.set(h,(coeff.get(h)||0n)+4n*BigInt(d-Math.abs(h))*(den/b));
+  }
+  const ker=t=>[...coeff].reduce((y,[h,b])=>y+Number(b)/Number(den)*Math.cos(2*Math.PI*((h*t)%q)/q),0);
+  for(let t=0;t<q;t++){
+    let re=0,im=0;
+    for(let a=0;a<L;a++){const ph=2*Math.PI*((a*t)%q)/q;re+=Math.cos(ph);im+=Math.sin(ph);}
+    assert.ok(ker(t)>=Math.hypot(re,im)/L-1e-12);
+  }
+  const exact=tt=>{
+    let A=0n;
+    for(const [a,x] of coeff)for(const [b,y] of coeff)for(const [c,z] of coeff){
+      if((a*tt[0]+b*tt[1]+c*tt[2])%q===0)A+=x*y*z;
+    }
+    return A;
+  };
+  const m0=coeff.get(0)**3n;
+  assert.equal(exact(ts),m0);assert.ok(exact(rel)>m0);
+  for(const tt of [ts,rel]){
+    let num=0;
+    for(let t=0;t<q;t++)num+=tt.reduce((a,u)=>a*ker(u*t),1);
+    assert.ok(Math.abs(num/q-Number(exact(tt))/Number(den**3n))<1e-12);
+  }
+  console.log('exact positive Dirichlet majorant',{L,q,den:String(den),degree:Math.max(...coeff.keys()),meanNumerator:String(coeff.get(0)),separated:String(exact(ts)),relation:String(exact(rel))});
+}
