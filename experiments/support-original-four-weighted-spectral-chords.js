@@ -7056,6 +7056,11 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
       }
       return w;
     }
+    if(kind==='dense'){
+      const w=bs.map((_,j)=>B+crt(bs.map((_,i)=>i===j?-1n:1n),bs));
+      for(const b of bs)for(const u of w)assert.equal(gcd(u,b),1n);
+      return w;
+    }
     let d=1n;
     return bs.map((b,i)=>{const v=d*units[i];d*=b;return v;});
   };
@@ -7064,11 +7069,12 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     [[11n,13n,17n,19n],'cycle',[]],
     [[5n**7n,7n**4n,11n**2n,13n,17n],'cycle',[]],
     [[25n,49n,125n,11n,13n],'tri',[2n,-7n,3n,-2n,5n]],
+    [[5n**7n,7n**4n,11n**2n,13n,17n],'dense',[]],
   ]){
     const r=bs.length,w=make(bs,kind,units),B=bs.reduce((u,v)=>u*v,1n), ps=factors(B);
     let states=[[[],0n]];
     for(const u of w)states=states.flatMap(([a,v])=>[0n,1n,2n].map(d=>[[...a,d],v+u*d]));
-    if(kind==='cycle')assert.equal(new Set(states.map(([,v])=>mod(v,B))).size,states.length);
+    if(kind!=='tri')assert.equal(new Set(states.map(([,v])=>mod(v,B))).size,states.length);
     for(const [kappa,x0] of [[0n,175n],[-3n,246n],[1n,-294n]]){
       const F=x=>x**3n+kappa*x;
       const c=F(x0)-sum(w);
@@ -7105,13 +7111,14 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
         }
         let bound=kind==='cycle'?L:1n, previous=1n;
         for(let i=0;i<k;i++){
-          let q=kind==='cycle'?gcd(fr,bs[i]):gcd(fr/gcd(fr,previous),bs[i]);
+          let q=kind!=='tri'?gcd(fr,bs[i]):gcd(fr/gcd(fr,previous),bs[i]);
           assert.equal(bs[i]%q,0n);
           if(q>1n&&q<bs[i])partialFrozen++;
           previous*=bs[i];
           if(kind==='cycle'&&i===r-1){closed++;continue;}
           if(kind==='tri')q/=gcd(q,units[i]);
-          bound*=(L+q-1n)/q;
+          const width=kind==='dense'?BigInt(r)*(L-1n)+1n:L;
+          bound*=(width+q-1n)/q;
         }
         const live=new Set([...box].filter(v=>mod(v-F(x0),fr)===0n).map(v=>mod(v,pref)));
         assert.ok(BigInt(live.size)<=bound);
