@@ -183,6 +183,54 @@ The impossibility is therefore tied to the actual head and the
 particular row score being read, not to the symbol $K$ in every recut.
 
 
+Two extra parts of that collision can be separated exactly. First,
+the part $\Delta c=0,\Delta v\ne0$ costs at most
+$LQ/(SQ_f)$ (charge the fresh prime to $\Delta v$ and use the
+fixed-$c$ physical row bound proved in §4). At the natural dyad
+this is close to, but generally larger than, $Q_f^{-2}$ at
+superlinear $q$.
+
+Second, restrict to both nonzero differences and to two rows
+coalescing in the *good path* subprobability. If they share any
+other original physical root besides the pinned head, their entire
+contribution to the averaged row collision is
+\[
+                  \ll L n/(S Q_f).
+\]
+To see this, freeze one complete true row $R$. For each choice of
+one of its finitely many roots other than the pinned head, place
+it in one of the four chords of the other row $R'$:
+
+- In the second lower chord, there are at most $n$ exact $v'$.
+  The nonzero $\Delta v$ names at most $L$ fresh primes. Given
+  $v'$ its old residue reads $u'$, and then the good $c'$ path
+  gives at most one choice at the captured fresh residue.
+- In the second upper chord, there are at most $n$ exact
+  $w'=v'+c'$. If $w'=v+c$ exactly, it would give $u'=u$ in the
+  old residue, and the good $v$ path would force $v'=v$;
+  this is excluded. Otherwise the nonzero $\Delta w$ names
+  the fresh primes. Knowing $w'$ reads $u'$ in the old residue,
+  then the good $v'$ path at the captured residue fixes $v',c'$.
+- In the first upper chord, there are at most $n$ exact
+  $u'+c'$. This exact score reads both $u'$ and $c'$ using the
+  old residue. The nonzero $\Delta c$ names the fresh primes,
+  and the good $v'$ path then recovers the row triple.
+- If it is the mate of the pinned head in the first lower
+  chord, it fixes $u'$ and its old residue. Enumerate at most
+  $n$ exact $v'$ in that old residue; $\Delta v$ names the
+  fresh primes and the good $c'$ path finishes.
+
+For each named prime and integer candidate there is at most
+one complete *exact score triple* and hence original marginal
+mass at most $L/S$. Average over the genuine first row. This
+argument uses the actual other three chords, not hypothetical
+new rows. At $S\gg nQ_f$ it is smaller than the desired
+$Q_f^{-2}$ scale. Therefore the unresolved simultaneous
+nonzero-difference collision lives on two rows with **fifteen
+distinct raw roots**, sharing only the prescribed head, and
+necessarily in different old residues. The $\Delta c=0$ part
+is separate, as above.
+
 ## 4. Literal four-dimensional sublinear regime by reading $c$ first
 
 There is a different genuine case where full four-dimensional
