@@ -97,6 +97,16 @@ For coverage as well as surface avoidance, Shannon entropy dominates minus the l
 \]
 Since \(q\asymp Q_f\), the nonnegative entropy deficit from \(3\log q\) is \(o(\log n)\) on average; for all but a vanishing fraction, using a slowly vanishing exponent if necessary, the same physical positive records occupy at least \(q^{3-o(1)}\) **joint** fresh-residue cells. This is not total-variation closeness to uniform, a claim about all \(q^3\) cells, or a new constraint at the old prime \(p\).
 
+An arbitrary late subset need not be algebraic. One still has, for \(J\) arbitrary triple cells chosen separately at each same \(q\),
+\[
+   \mathbf E_q\ \sup_{|I_q|\le J}\mu_q(I_q)
+             \ll L\,(J/Q_f^3)^{1/4}.                             \tag{12}
+\]
+Indeed for a sampled reduced triple, write \(U_i\) for its probability at step \(i\) conditionally on the previous reduced coordinates. Then \(\mathbf E_\mu U_i\) is the averaged conditional collision probability. By convexity of squared norm it is no larger than the corresponding one using full physical histories above. Since the triple atom factors as \(U_1U_2U_3\), Hölder first on records and then over new primes gives
+\(\mathbf E_q\sum_s\mu_q(s)^{4/3}
+=\mathbf E_q\mathbf E_\mu(U_1U_2U_3)^{1/3}\le L/Q_f\).
+Hölder on the \(J\) cells proves (12). Thus the \(q^{3-o(1)}\) support conclusion also has an arbitrary-set quantitative version. For a single fixed old configuration and raw head, if desired one can require **the same fresh prime for all \(t^{15}\) bin assignments** for (11), at the explicit expense of \(t^{15}\) in its averaged bound (choose \(15a<(1+b)/2\) with power slack). For (12) the same union works when \(t^{15}(J/Q_f^3)^{1/4}\) is power-small. This does *not* take a union over all raw heads without paying for their number.
+
 ## 5. Remaining limitation
 
 This is an unconditional transfer **on the stated spectral regimes** to the actual native positive population. It is not the full-source unrestricted \(n^5\) upper. A given near-full input is not guaranteed to be every input; at small excess and intermediate amplitudes the original relative signed Gram may lose to its collision terms. Even in its valid regime the power \(a\) is smaller than \(1/2\) at ordinary scales, so the fifteen colored names do not furnish small arithmetic progressions. The same bin partition can also satisfy the independent-frequency approximation in the parent note, but those smaller sums need not have diagonal eighth mass when \(a\) is small. A new global receiver is still required.
