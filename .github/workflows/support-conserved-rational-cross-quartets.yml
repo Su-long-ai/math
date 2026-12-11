@@ -1,0 +1,20 @@
+name: Conserved rational cross-quartet scores and denominator receiver
+on:
+  push:
+    branches:
+      - research/support-fresh-pricing
+    paths:
+      - .github/workflows/support-conserved-rational-cross-quartets.yml
+      - experiments/support_conserved_rational_cross_quartet_denominator_atlas.js
+      - notes/support-conserved-cross-quartet-companion-denominator-gate.md
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-rational-companions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Rational involution, cross scores, denominator gates, and late surfaces
+        run: node experiments/support_conserved_rational_cross_quartet_denominator_atlas.js
