@@ -1,0 +1,19 @@
+name: Critical-height true quartet translations and ordinary sparse marks
+on:
+  push:
+    branches:
+      - research/support-fresh-pricing
+    paths:
+      - .github/workflows/support-critical-translation-only-quartets.yml
+      - experiments/support_critical_translation_only_quartets_and_sparse_marks.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  true-translated-quartets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Exact window, conic, sparse-mark, and native score checks
+        run: node experiments/support_critical_translation_only_quartets_and_sparse_marks.js
