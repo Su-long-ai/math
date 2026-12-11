@@ -7306,7 +7306,15 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   assert.ok(x0!==null);
   const c=d3*x0**3n-J*T,M=d*10000n;
   const w0=Array.from({length:r0},(_,i)=>J+d3*L**BigInt(i));
-  const w1=J+17n,w2=J+71n, offsets=new Map();
+  // Ensure a nonzero random-role cube candidate with a genuine in-window
+  // lifted residue, but in the gap of the first-block digit decoder.
+  let z=x0, forced;
+  for(;;z++){
+    forced=d*z+1n;
+    if((forced**3n-d3*x0**3n)/d3>=V0)break;
+  }
+  assert.ok((forced**3n-d3*x0**3n)/d3<2n*V0);
+  const w1=J+mod(forced**3n,d3),w2=J+71n, offsets=new Map();
   for(let a=0n;a<L;a++)for(let b=0n;b<L;b++){
     const off=w1*a+w2*b,q=mod(off,d3);
     assert.ok(!offsets.has(q));
@@ -7339,6 +7347,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     }
   }
   assert.equal(otherHit,0);
+  assert.ok(otherCandidate>=1 && decode(forced)===null);
   assert.ok(best.every(x=>roots.includes(d*x)));
   assert.ok(roots.every(y=>y%d===0n));
   for(const q of [8n,27n,36n,97n,d,d*d,d3,d3*27n,d3*35n]){
