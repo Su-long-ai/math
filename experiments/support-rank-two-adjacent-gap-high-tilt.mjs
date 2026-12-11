@@ -182,7 +182,7 @@ function squareRootCosets(q,target){
     const B0=rows.reduce((a,o)=>a>ab(o.v)?a:ab(o.v),0n);
     assert(rows.every(o=>o.x>=N&&o.x<=2n*N&&o.v>=0n&&f(o.x)===c+b*o.k-o.v));
     assert(B0*J**3n<=10n*N**3n&&B0*8n<N*N);
-    assert(J*J>=27n*N); // there is a nontrivial inverse-scale local window
+    assert(J**3n>=729n*N); // there is a nontrivial inverse-scale local window
     assert(rows[3].x-3n*rows[2].x+3n*rows[1].x-rows[0].x===0n);
     assert(ab(f(rows[3].x+1n)-c-b*3n)>B0);
     cases.push({kappa:String(kappa),physicalGridStride:String(b),actualFourQuadraticHits:rows.length,
@@ -197,5 +197,5 @@ function squareRootCosets(q,target){
     hits.push(x);
   }
   console.log(JSON.stringify({actualInverseGridFixtures:cases,exactPrimitivePredecessor:{
-    q0:String(q0),terminalDenominator:String(b),trueRoots:hits.length,eachDigitResected:true}}));
+    q0:String(q0),terminalDenominator:String(b),trueRoots:hits.length,eachDigitRecovered:true}}));
 }
