@@ -195,3 +195,29 @@ with a large enough absolute factor. In fact choose \(x\in[0,e'-1]\) solving \(d
 The direct [Szemerédi–Vu, Theorem 3.8](https://arxiv.org/pdf/math/0507539) route on the true interval \([O(n^6)]\) supplies an \(n^2\)-term AP from ordinary \(\ell(2B')\) at \(\ell=n^{4/3+o(1)}\), with \(|2B'|\ge n^{2-o(1)}\), \(d=3\), and repeats allowed. The growing-fold result in §1 replaces that total cost by \(n^{4/3+\eta-g(\eta)/3+o(1)}\) for \(k_0=n^\eta,\ g(\eta)\gg\sqrt{\eta/\log(2+1/\eta)}\), which is a fixed saving for a sufficiently small fixed \(\eta\). This is **not** a new near-unit payment range: elementary sumset padding with \(|2B'|\) and Bessel alone already pays at total fold \(n^{1+o(1)}\), and sharper inverse results can pay earlier. In contrast, the rank-two and many independent-pitch constructions above supply actual low-fold or convolved spectral carriers.
 
 **Finite verification.** The [independent run](https://github.com/Su-long-ai/math/actions/runs/48834103522/job/150156070450) unfolds actual ordered cubes with holes and arbitrary translated pitches (5,7,11,5), for 29 original roots, on both a pure cubic and a cubic with quadratic and linear terms. The 890 rational-angle checks compare the actual cyclic aliases of the eight-root lag counts against the convolved signed-frequency polynomials; the same-pitch and distinct-pitch zero-frequency counts are tested separately. An independent literal rank-two fixture with 55 real roots has largest complete raw AP length 8 and verifies 3,025 consecutive signed-score labels at step 13,860. None of these finite calibrations is an asymptotic lifting argument.
+
+### Composite pitches, and the one-row bound with no pitch hypothesis
+
+The previous prime assumption is dispensable. For any positive pitches put \(D_{ij}=\max(d_i,d_j)/\gcd(d_i,d_j)\). The pair calculation with the actual common factor gives total smoothing price
+\[
+  L\left[n^5\big(1+\mathbb E_{i,j} D_{ij}^3/H^3\big)
+         +n^7/H^6+(n^7/H^3)\mathbb E_{i,j}D_{ij}^{-3}\right].
+\]
+The expectations refer to independent uniform choices of the *supplied row identities*, not distinct pitch labels. For pitches in \([P,2P]\), denote their occurrence distribution by \(\pi\). The nonnegative symmetric kernel \(K(x,y)=(\gcd(x,y)/\max(x,y))^3\) on this dyad has bounded row sums:
+\[
+ \sum_{y\asymp P}K(x,y)
+ \ll P^{-3}\sum_{s\mid x}s^3(P/s)
+ \ll P^{-2}\sum_{s\mid x}s^2\ll1.
+\]
+The last sum is bounded by \(x^2\sum_{s\ge1}1/s^2\); Schur and the diagonal now give
+\(\mathbb E D_{ij}^{-3}\asymp\|\pi\|_2^2\). Thus \(\|\pi\|_2^2\le L/P\) gives the same whole estimate without requiring primes, probability of pairwise coprimality, or uniform maximum class bounds. The mixed-rank version uses the same arithmetic estimate with \(d_i\) replaced by the stipulated gcd of its actual raw generators.
+
+Even one nonnegative \(U^3\) average against the full original eighth power gives a whole bound for **arbitrarily related pitches**. Each \(Q_i\) is on its own arithmetic step, which the original defect smoothing is allowed to use. The third-difference weights give
+\[
+ T_{16}/n^8\ll L(n^5+n^7/H^3+H^{-1}T_8)
+ \quad(KH\asymp n).
+\]
+Since \(T_{16}\ge T_8^3/T_4^2\), this gives
+\(T_8\ll L(n^{17/3}+n^{19/3}/H+n^6H^{-1/2})\). Analogously for one generalized box mixture with \(m\asymp\sqrt n\) and normalized span \(\sigma m\), it gives \(T_8\ll L(n^{17/3}\sigma+n^{35/6}+n^{23/4})\), saving below \(n^6\) up to \(\sigma<n^{1/3-\eta}\) independently of the pitches. These univariate eighth-power prices do not claim optimality.
+
+The [mixed-rank follow-up run](https://github.com/Su-long-ai/math/actions/runs/48834770397/job/150158422468) verified 3,969 literal physical cubes and 146 actual normalized shift labels on six rank-three rows, including a hole outside a surviving cube, noninjective shift labels across distinct orthants, repeated prime gcds, and composite pairs \((6,10),(6,15),(10,15)\). It also reruns the earlier true cyclic angle and rank-two AP tests on the exact same branch head.
