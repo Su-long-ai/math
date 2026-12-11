@@ -6640,3 +6640,53 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     receipts,physical:{C,n,rows:raw.length,error:err,cap:2*p*p*norm(HX)*norm(HY)}
   }));
 }
+
+
+{
+  // Pure positive common-score rational conic: a stable S3 specialization and a simple branch.
+  const primes=[5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107];
+  const mod=(a,p)=>((a%p)+p)%p, inv=(a,p)=>{
+    for(let r=1;r<p;++r)if(mod(a*r,p)===1)return r;throw Error('nonunit');
+  };
+  const coeff=u=>[558*u**3-1743*u*u+99*u+1750,228*u*u+124*u-887,147-22*u,-8],
+    evalAt=(c,z,p)=>c.reduceRight((a,b)=>mod(a*z+b,p),0), disc=([d,c,b,a],p)=>
+    mod(b*b*c*c-4*a*c*c*c-4*b*b*b*d-27*a*a*d*d+18*a*b*c*d,p);
+  let ir=null,br=null;
+  for(const p of primes){
+    for(let w=0;w<p;++w){
+      const h=12*w*w-24*w+138,a=12*w*w-255;
+      if(!mod(h,p))continue;
+      const u=mod(a*inv(h,p),p),t=mod(w*(u-1),p);
+      if(u===1)continue;
+      assert.equal(mod(138*u*u-24*u*t+12*t*t+117*u-255,p),0);
+      const X=[6-3*u,7-3*u,5*u+t,7*u-t],Y=[3,4,5,7];
+      assert.equal(mod(X.reduce((s,x)=>s+x**3,0)-559,p),0);
+      const c=coeff(u).map(v=>mod(v,p)),rt=[];
+      for(let z=0;z<p;++z){
+        if(evalAt(c,z,p)===0)rt.push(z);
+        const d0=X.reduce((s,x)=>mod(s*(z-x),p),1)-Y.reduce((s,x)=>mod(s*(z-x),p),1);
+        assert.ok(mod(3*(u-1)*evalAt(c,z,p)-4*d0,p)===0);
+      }
+      if(!ir&&!rt.length)ir={p,w,u,t,c};
+      if(!br&&disc(c,p)===0&&rt.length===2){
+        const z=rt.find(z=>evalAt([c[1],2*c[2],3*c[3]],z,p)===0),du=
+          mod((24*w*h-a*(24*w-24))*inv(h,p)**2,p);
+        const slope=mod((-22*z*z+(456*u+124)*z+1674*u*u-3486*u+99)*du,p);
+        if(slope!==0){
+          // Exact p^2 lift: at least one residue choice makes the vanishing first-order.
+          const P2=p*p, ord=[];
+          for(let j=0;j<p;++j){
+            const W=w+j*p,H=12*W*W-24*W+138,A=12*W*W-255,
+              U=mod(A*inv(H,P2),P2),C=coeff(U).map(v=>mod(v,P2));
+            if(disc(C,P2)!==0)ord.push(j);
+          }
+          assert.equal(ord.length,p-1);
+          br={p,w,u,t,c,z,slope,liftsWithValuationOne:ord.length};
+        }
+      }
+    }
+    if(ir&&br)break;
+  }
+  assert.ok(ir&&br);
+  console.log('native-positive-score-conic-S3-branch PASS',JSON.stringify({ir,br}));
+}
