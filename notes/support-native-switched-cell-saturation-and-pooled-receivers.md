@@ -117,34 +117,42 @@ for a nonzero integer $h$. The last equation uses
 $U^3-V^3=(U-V)(3(U+V)^2+(U-V)^2)/4$, in which the midpoint terms
 cancel by the displayed relation.
 
-Suppose $p>3$, $p\nmid dab$, $a^3+b^3\equiv0\bmod p$, and
-$a/b\ne-1\bmod p$. This is the branch used above; a constant
-score centre on more than three distinct parameters in the same
-prime residue field in particular forces the cubic leading coefficient
-to vanish. Now $a+b$ and $a^3-b^3$ are units and
+Assume $p>3$, $p\mid k$, and a true proper $p$-clean switch.
+The corresponding roots are different and their absolute gaps
+are $|h|b^2,|h|a^2$, so $p\nmid hab$; otherwise relevant physically
+distinct roots have the same residue. Likewise if $p\mid d$ two
+different parameters share a raw residue in each role, impossible on
+this stock. The four factors
 \[
- v_p(k)=3v_p(h)+v_p(a^2-ab+b^2).
+ a^6-b^6=(a-b)(a+b)(a^2-ab+b^2)(a^2+ab+b^2)
 \]
-Each actual record in $[1,M]$ has
-$|h|\max(a^2,b^2)\le M-1$. If $p^2\mid k$, either $p\mid h$ or
-$p^2\mid a^2-ab+b^2$. In both cases
-$|h|\max(a^2,b^2)\ge p^2/3$, since
-$a^2-ab+b^2\le3\max(a^2,b^2)$. Thus at $M\asymp n^2$ and
-superlinear $p$ these entire affine constant-lag families can only
-supply depth one. In the other branch $a/b=-1\bmod p$,
-$k\ne0$ forces $a+b\ne0$; then $\max(a^2,b^2)\ge (a+b)^2/4
-\ge p^2/4$, so this branch is entirely absent at $M=o(p^2)$.
-Likewise if $p$ divides one actual slope, two distinct parameters
-would have two distinct roots sharing that score residue, forbidden
-on a $p$-clean stock. Neither observation constrains unrelated
-sparse configurations.
+are pairwise disjoint as possible $p$-divisibility branches when
+$p\nmid ab$ and $p>3$ (divide through by $b$ modulo $p$).
+In either linear branch, $k\ne0$ and $p\mid a\pm b$ imply
+$\max(a^2,b^2)\ge p^2/4$. In either quadratic branch,
+$p^2\mid k$ implies the nonzero quadratic norm is at least $p^2$,
+so $\max(a^2,b^2)\ge p^2/3$.
+Every actual record has $|h|\max(a^2,b^2)\le M-1$.
+Thus at $M\asymp n^2$ and superlinear $p$, the entire clean proper
+parallel-affine template can only supply depth one in a quadratic
+branch. On the $a^2+ab+b^2$ branch the leading coefficient of the
+common score polynomial is $d^3(a^3+b^3)\ne0\bmod p$, so any fixed
+score centre admits at most three parameters on the clean stock.
+The other quadratic branch is the nontrivial negative cube root
+used in the construction. These observations do not constrain
+unrelated sparse configurations.
 
+For clarity, without score cleaning the original negative-root branch
+instead has exact depth
+$3v_p(h)+v_p(a^2-ab+b^2)$ for $p\nmid ab$.
+Both mechanisms for depth $\ge2$ in this last formula still force
+$|h|\max(a^2,b^2)\ge p^2/3$.
 
 ### The whole shared-template substock costs at most $Ln^{7/2}$
 
 This higher-depth veto is complemented by a direct bank count for the
 same algebraic template. Allow arbitrary $a,b,h$ in the preceding
-affine classification, with $p\nmid dab$ and $p\mid a^2-ab+b^2$,
+affine classification, with $p\nmid dab$ and $p\mid (a^2-ab+b^2)(a^2+ab+b^2)$,
 and count two true rows of the **same** primitive slope ratio and
 same shift $h$ joined as a switch at that $p$. The initial exact
 root stock and all of these parameters can vary, but all roots must
@@ -160,7 +168,7 @@ There are at most
 $\min(g_{|h|}(|a|),g_{|h|}(|b|))$ possible rows for the fixed template.
 Consequently the two-row switch count is bounded by
 $g_{|h|}(|a|)g_{|h|}(|b|)$. Finite bank prime tags of the **actual**
-nonzero integer norm $a^2-ab+b^2$ cost only $L$. No particular
+nonzero integer product $(a^2-ab+b^2)(a^2+ab+b^2)$ cost only $L$. No particular
 affine origin or step $d$ is counted as an extra label: the bound
 counts actual raw rows, including the union over all such origins
 or step representations for the fixed ratio/gaps.
