@@ -1,0 +1,16 @@
+name: Native binary gap star determinant fixtures
+on:
+  push:
+    branches: [research/support-fresh-pricing]
+    paths:
+      - 'experiments/support_native_binary_star_determinant.js'
+      - '.github/workflows/support-native-binary-star-determinant.yml'
+permissions:
+  contents: read
+jobs:
+  exact-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support_native_binary_star_determinant.js
