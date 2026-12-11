@@ -5908,10 +5908,9 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const normalize=(x,p)=>((x%p)+p)%p;
   const sumOf=(v,inds)=>inds.reduce((z,i)=>z+sig[i]*F[v[i]],0);
   const faces=[[0,1,2,3],[0,1,4,5],[0,2,4,6]], groups=new Map();
-  const early=(v,j)=>v.filter((_,i)=>i!==j);
   const fs=(a,b,c,d)=>F[a]-F[b]-F[c]+F[d];
   let T4=0,T=0,exactTriple=0,taggedExactTriple=0,taggedExactRaw=0,oneFaceZero=0,twoFacesZero=0,rawMarked=0;
-  const dX=n-1;
+  const dX=11; // Actual 12^3−10^3=9^3−1^3 supplies the one-tag nonzero-gap self fixture.
   for(let a=0;a<n;++a)for(let b=0;b<n;++b)for(let c=0;c<n;++c)for(let d=0;d<n;++d){
     const s=fs(a,b,c,d),v=groups.get(s)||[];v.push([a,b,c,d]);groups.set(s,v);
   }
@@ -5925,10 +5924,11 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     const V=[];
     for(let k=0;k<R;++k)if(P.every((p,j)=>normalize(k*k*k,p)===target[j]))V.push(k);
     assert.ok(V.includes(A[v[0]])&&V.length<=3**3);
-    assert.ok(early(v,0).length===7);
     const trueCandidates=V.filter(k=>k>=1&&k<=n);
     recvMax=Math.max(recvMax,trueCandidates.length);
-    assert.ok(trueCandidates.includes(A[v[0]]));
+    const knownGlobal=sumOf(v,[1,2,3,4,5,6]);
+    const receivers=trueCandidates.flatMap(k=>A.filter(j=>j**3===knownGlobal+k**3).map(j=>[k,j]));
+    assert.ok(receivers.some(([k,j])=>k===A[v[0]]&&j===A[v[7]]));
   };
   const good=v=>{
     if(new Set(v).size!==8)return false;
