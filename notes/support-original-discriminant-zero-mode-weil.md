@@ -1,0 +1,85 @@
+# The constant-term-zero Fourier mode of the original discriminant sign
+
+The sign kernel, not the irreducible-type indicator, has a power-saving bound in its constant-term-zero Fourier mode on the actual fixed cubic-score graph. On that mode the unnormalized norm is \(O(p^{11/6})\), with a matching-scale lower bound \( \gg p^{3/2}\) for the natural conjectural exponent, not \(p^2\). This makes this mode power-small on the original signed stock even at arbitrarily small fixed moment excess. This note **does not** extend the estimate to the nonzero modes.
+
+## 1. Exact restricted kernels
+
+For \(p>3\) translate the variable, divide the fixed cubic by its nonzero leading coefficient, and subtract its constant to write it as \(x^3+\kappa x\). On an actual fixed true score, the monic quartic
+\(X^4+aX^3+bX^2+cX+d\) has
+\(c=ab-a^3/3-\kappa a/3+c_0\), with \(c_0\) common. The translation only conjugates the coefficient graph; the discriminant sign is invariant under it. Write the kernel on this graph as
+\(K((a,b,d),(a',b',d'))=\chi(\operatorname{Disc}((a-a')X^3+(b-b')X^2+(c-c')X+(d-d')))\), including homogeneous binary degeneracies; \(\chi(0)=0\).
+
+Let \((u,v,r,j)\) be dual coordinates in that order, \(\psi(t)=e^{2\pi i t/p}\), and let \(m\) be the ambient unnormalized transform divided by \(p^2\). The [ambient secant/tangent identity](../checkpoints/original-quartic-difference-discriminant-fourier-and-square-sieve.md) gives \(+1\) on rational open secants to the dual twisted cubic, \(0\) on its tangents and the curve and zero, and \(-1\) elsewhere. The following explicit formulas also specify all degenerations:
+
+* \(j=0,r\ne0:\ m=\chi(4ur-3v^2)\). The two finite sites have opposite weights, with sum \(v/r\) and squared difference \(4u/r-3(v/r)^2\). If \(j=r=0\) the frequency lies on the infinity tangent and \(m=0\).
+* \(j\ne0,W=jv-r^2\ne0:\quad m=\chi((ju-3rv+2r^3/j)^2+4W^3/j^2)\). Solve the recurrence \(v=S r-Pj,\ u=S v-P r\) for the sum \(S\) and product \(P\) of the two sites; the discriminant is \(((ju-rv)^2-4(ru-v^2)W)/W^2\). The displayed completed-square sign is **plus**.
+* \(j\ne0,W=0:\ m=1\) unless \(u=r^3/j^2\), when \(m=0\). These are the open finite/infinity secants and their point on the curve.
+
+The \(d\)-convolution splits orthogonally into \(j\). Apply the unitary Fourier transform in \(b\) inside each block and use \((a,s),(a',s')\) for the new row and column labels; this \(s\) is a Fourier variable, not the fixed true score. At \(A=a-a'\ne0\), its exact entry is
+\[
+ \psi(-rA(a^2+aa'+a'^2+\kappa)/3)\sum_{u\in\mathbb F_p}m(u,v,r,j)\psi(Au),
+ \quad r=(s-s')/A,\quad v=s-ra.
+\]
+Indeed the two \(b\)-Fourier sums pin \(v+ra=s,\ v+ra'=s'\); the overall normalization \(p^{-2}\) cancels the multiplier's \(p^2\). At \(a=a'\) there is no entry unless \(s=s'\), when the entry is \(\sum_{r,u} m(u,s-ra,r,j)\).
+
+Therefore for \(j=0\) the entry vanishes if \(a=a'\) or \(s=s'\); elsewhere it equals
+\[
+ G_p\chi(S)\psi\left(-S(a^2+aa'+a'^2+\kappa)/3+
+               3(as'-a's)^2/(4S)\right),\qquad S=s-s',
+\]
+with \(G_p=\sum_x\psi(x^2)\) of modulus \(\sqrt p\). Extending this formula to \(a=a',s\ne s'\) adds an operator of norm at most \(p\): for each fixed \(a\) the kernel in \(s\) is \(G_p\chi(S)\psi(-S(a^2/4+\kappa/3))\), a convolution with Gauss Fourier eigenvalues. The term \(\kappa S/3\) is also just an input/output modulation for the whole extended operator.
+
+For \(j\ne0\), off the \(a=a'\) diagonal and the exceptional \(W=0\), the inner sum is a usual Kloosterman sum times a unit phase (write \(y^2=x^2+C\), so \((y+x)(y-x)=C\ne0\)). It is \(O(\sqrt p)\); on \(W=0\) it has modulus \(1\). At \(a=a',s=s'\), each \(r\) with \(W\ne0\) contributes \(-1\), and an exceptional \(r\) contributes \(p-1\). There are at most two exceptional \(r\) because \(W=j(s-ra)-r^2\). This diagonal is \(O(p)\). These entry bounds alone do **not** improve the ambient \(O(p^2)\) operator bound on these modes.
+
+## 2. The zero mode is a sum of finite Weil operators
+
+In the extended \(j=0\) kernel keep \(s,s'\ne0\), split their square classes, and lift each class by \(s=\epsilon h^2,\ s'=\epsilon' h'^2\), \(\epsilon,\epsilon'\in\{1,\nu\}\), with \(\nu\) nonsquare. Write \(x=ha,\ y=h'a'\) and \(t=h'/h\). This is a two-fold lift with the usual even constraint \((h,x)\sim(-h,-x)\); bounded constants suffice when restricting back. After dropping the separable \(\kappa\) term, both the phase and sign factor depend only on \(t,x,y\), so multiplicative Fourier transform in \(h\) splits the block into one-dimensional character choices \(\vartheta\). For \(\epsilon=\epsilon'=1\) the phase is
+\[
+ L_t(x,y)=-\frac{1-t^2}{3}(x^2+xy/t+y^2/t^2)
+             +\frac{3}{4(1-t^2)}(t^2 x-y/t)^2
+          =A_t x^2+B_txy+C_t y^2 .
+\]
+For general square classes, over an algebraic closure replace \(t\) by \(\sigma t\), \(y\) by \(\sigma y\) with \(\sigma^2=\epsilon'/\epsilon\), and multiply the entire phase by \(\epsilon\). This is only an algebraic verification of the formulas and dominance; the actual phase and its matrices remain over \(\mathbb F_p\), using the original expression. Multiplying a phase by \(\epsilon\) conjugates the matrices by \(\operatorname{diag}(1,\epsilon)\); the input rescaling is one fixed right multiplier \(\operatorname{diag}(\sigma,\sigma^{-1})\).
+
+If \(B_t\ne0\) the unitary kernel \(p^{-1/2}\psi(L_t(x,y))\) is, up to a unit scalar, the finite Weil representation evaluated at the matrix sending \((y,-\partial_y L_t)\) to \((x,\partial_x L_t)\). This follows directly from its intertwining property for translations and modulations, or from the [finite Weyl model of Gurevich–Hadani, §1.1, arXiv:math/0610818v2](https://arxiv.org/pdf/math/0610818). In the base case the matrix is
+\[
+ M(t)=\begin{pmatrix}
+ (5-2t^2)/(t(t^2+2)) & 6t(1-t^2)/((t^2+2)(1+2t^2))\\
+ 2(t^2-1)/t & t(5t^2-2)/(1+2t^2)
+ \end{pmatrix}\in SL_2.
+\]
+The scalar of the Weil representation, the multiplicative character, and \(\chi(S)\) may all be put into a coefficient of modulus one. There are \(O(1)\) missing ratios from \(B_t=0\); each has norm at most \(p^{3/2}\) by its rank-one quadratic block and the ratio permutation in \(h\). The \(S=0\) block is zero. Terms with exactly one of \(s,s'\) zero form one block row or column of \(O(p)\) quadratic operators with nonzero mixed coefficient, each of norm \(p\) after the Gauss factor. By block Cauchy–Schwarz these terms cost \(O(p^{3/2})\). The extended \(a=a'\) correction was paid above.
+
+## 3. Independently weighted cubic convolution saving
+
+It remains to bound \(U=p^{-1}\sum_t w_t\rho(M(t))\) uniformly for \(|w_t|\le1\), including the other square-class matrices. Here \(\rho\) is the true unitary finite Weil representation, not a projective choice across products. It has no invariant vector: invariance under quadratic upper or lower unipotent chirps requires support at zero in the position model, and the usual Fourier element does not fix that line. Every nontrivial representation dimension is \(\gg p\), e.g. [Tao, Proposition 1.2 and (2.4), arXiv:1212.2586v2](https://arxiv.org/pdf/1212.2586).
+
+The rational map
+\[
+        (t_1,t_2,t_3)\longmapsto M(t_1)M(t_2)^{-1}M(t_3)
+\]
+is dominant and generically finite of bounded degree, uniformly outside finitely many primes. For a small rational check, reduce at \(p=13\) and specialize \((2,3,4)\). In the basis of entries (11,12,21) of a traceless tangent matrix, after left logarithmic differentiation and conjugating by \(M(t_1)^{-1}\), the three columns up to a minus sign in the middle are
+\[
+       (11,6,7),\qquad(12,1,11),\qquad(12,1,9).
+\]
+Their determinant is \(5\pmod {13}\). All denominators are nonzero there. The same conclusion for the other square classes follows via the invertible change of parameter, conjugation and constant right multiplier above. More explicitly, the nonzero Jacobian locus has excluded set \(O(p^2)\) by the degree bound and finite-field polynomial root count. On this locus each fibre is bounded by a constant via Bézout: its points are isolated and nonsingular in a three-coordinate chart of \(SL_2\), and three fixed-degree entries suffice there; a bounded number of standard coordinate charts covers the group.
+
+In \(UU^*U\) the omitted triples therefore cost \(O(p^{-1})\) in operator norm, and the remaining weight at each group element is \(O(p^{-3})\) in absolute value. With counting normalization, group Plancherel gives a bound \(D^{-1/2}|SL_2|^{1/2}\|\mu\|_{\ell^2}\ll p^{-1/2}\) on every nontrivial constituent for this good part; complex coefficients are allowed. Since \(\|UU^*U\|=\|U\|^3\), \(\|U\|\ll p^{-1/6}\). Restoring \(p\) from each quadratic Fourier block and \(p\) from summing \(t\) proves
+\[
+                         \boxed{\ \|K_{j=0}\|\ll p^{11/6}\ } .
+\]
+The finitely many small or denominator primes are covered by enlarging the absolute constant. This is a bound for the **whole** modular fixed-score graph in the zero mode, so no splitting-frequency or uniform-root assumption is hidden.
+
+There is already a \(p^{3/2}\) obstruction to a stronger zero-mode exponent on the full graph. In the original \(a,b\) basis of the zero mode use the all-one vector. At \(a'\ne a\), the cone condition is a quadratic in \(t=(b-b')/(a-a')\), with discriminant \(5a'^2-4aa'-4a^2-4\kappa+12b\). The row sum of the centered cone obstruction is \(p\) times a quadratic character sum over \(a'\ne a\) up to a unit sign. On the \(p\) rows \(b=2a^2/5+\kappa/3\), this quadratic has zero discriminant in \(a'\), so the sum has size \(p-O(1)\) for \(p>5\). These rows alone give norm ratio \(\gg p^{3/2}\). They do not give a \(p^2\) obstruction, and this particular lower statement is not restricted to split labels.
+
+## 4. Original stock consequence and limits
+
+For the actual integer quartets at a common integer score, with arbitrary separate bounded shore gauges, let \(N_{\text{score},a,b}\) be the unweighted number folded on \(a,b\bmod p\) after the fixed variable depression. The squared norm of either zero-mode projection is at most \(p^{-1}\sum N_{\text{score},a,b}^2\) (it is exactly that for unit positive gauges). The actual unweighted fold includes all modular \(d\)'s; it is **not** the equal-polynomial self. The two affected exact integer moments can equivalently be read before the depression after excluding primes dividing its fixed denominator. If a true pair has a nonzero integer defect in either lower raw moment, at most \(O(1)\) primes in a polynomial-size dyad divide both; the actual integer triple-moment self is \(L n^4\) by the weighted degree-three Vinogradov restriction bound (apply it in a containing interval and use an \(\ell^2\) coefficient supported only on the actual roots). For the external theorem see [Bourgain–Demeter–Guth, Theorem 1.2](https://arxiv.org/pdf/1512.01565), in its discrete restriction form. Consequently the dyad average absolute zero-mode contribution to the original signed cut is
+\[
+                       \ll L(P^{5/6}n^4+T P^{-1/6}) .
+\]
+Here \(L=M^{o(1)}\) in the polynomial-height setting. Exact integer moment self and modular collisions have been accounted for separately; this applies to gauges chosen with the prime and score as before. In all the prior small prime windows it is power-small for any fixed positive excess, and even up to \(P<n^{6(1+\delta)/5-\epsilon}\) at \(T\ge n^{5+\delta}\).
+
+No bound on the sum of all nonzero modes follows. A term using only an averaged constant coefficient is not the original unaveraged Legendre symbol. In particular, nothing here changes the original threshold for the rationally reducible or prescribed-field sieves, and even the rational square-class threshold does not change without nonzero-mode control or a different positive detection. The unrestricted cubic eighth moment remains open.
+
+Independent exact cyclotomic coefficient checks and the mod-13 Jacobian certificate are in [the regression](../experiments/support-original-discriminant-zero-mode-weil.mjs). The tests include actual distinct split quartets grouped by their true finite-field cubic score, both pure and nonpure; finite calculations are checks of the identities, not a proof of a spectral asymptotic.
