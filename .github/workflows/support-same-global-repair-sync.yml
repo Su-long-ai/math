@@ -1,0 +1,19 @@
+name: Same global cubic repair bins and complex synchrony
+on:
+  push:
+    branches:
+      - research/support-fresh-pricing
+    paths:
+      - .github/workflows/support-same-global-repair-sync.yml
+      - experiments/support_same_global_repair_bins_complex_sync.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-signed-slots-and-bins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Actual local T8, complex angular synchrony, and disjoint rosters
+        run: node experiments/support_same_global_repair_bins_complex_sync.js
