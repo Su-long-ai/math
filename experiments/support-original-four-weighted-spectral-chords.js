@@ -6964,3 +6964,60 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     console.log('height-free quartic evaluation digits',{bits:N.toString(2).length,sign:t>0n?'+':'-',score:String(score(A)),digits:d.map(String)});
   }
 }
+
+
+// Full, unmasked ordered r4 on two real pure-cube clouds, with a true
+// complete high-head/low-triple incidence and independently varied AP steps.
+{
+  const m=24, raw=Array.from({length:2*m},(_,i)=>i<m?i+1:m*(10*m+i-m+1));
+  const cubes=raw.map(x=>x**3);
+  const addN=(a,k,v=1)=>a.set(k,(a.get(k)||0)+v);
+  const pair=new Map(), quartets=new Map(), triples=new Map(), clean=new Map();
+  for(const a of cubes)for(const b of cubes)addN(pair,a+b);
+  for(const [a,u] of pair)for(const [b,v] of pair)addN(quartets,a+b,u*v);
+  for(let a=0;a<m;a++)for(let b=0;b<m;b++)for(let c=0;c<m;c++){
+    const z=cubes[a]+cubes[b]+cubes[c];
+    addN(triples,z);
+    if(a!==b && b!==c && a!==c)addN(clean,z);
+  }
+  const dyad=new Map();
+  for(const [z,w] of clean)addN(dyad,Math.floor(Math.log2(triples.get(z))),w);
+  const [bin,cleanMass]=[...dyad.entries()].sort((a,b)=>b[1]-a[1])[0], H=2**bin;
+  const Z=[...clean.keys()].filter(z=>H<=triples.get(z)&&triples.get(z)<2*H).sort((a,b)=>a-b);
+  const high=cubes.slice(m), S=new Map(), scores=new Set();
+  assert.ok(high.at(-1)+3*m**3<2*high[0]);
+  let initialGap=Infinity;
+  for(let j=1;j<high.length;j++)initialGap=Math.min(initialGap,high[j]-high[j-1]);
+  assert.ok(initialGap-3*m**3>=m**5);
+  for(let j=0;j<m;j++)for(const z of Z){
+    assert.ok(!S.has(high[j]+z));
+    assert.equal(quartets.get(high[j]+z),4*triples.get(z));
+    assert.ok(clean.get(z)>0);
+    S.set(high[j]+z,{j,z});
+  }
+  assert.equal(S.size,m*Z.length);
+  for(const j of [0,1,m-1])for(const i of [0,1,m-1])if(j!==i){
+    const c=high[j]-high[i];
+    assert.equal(Z.filter(z=>S.has(high[i]+z)&&S.has(high[i]+z+c)).length,Z.length);
+    scores.add(c);
+  }
+  const W=m**4;
+  let maxHit=0, multiple=false, allSteps=0;
+  for(const q of [1,2,7,m-1,m,m**2,m**3,initialGap,high[2]-high[0]]) {
+    for(const b of [high[0]+Z[0],high[3]+Z[1],high[0]-1,high[m-2]+Z[0]]){
+      const clusters=new Map(), end=b+q*(W-1);
+      for(const [s,{j}] of S)if(s>=b && s<=end && (s-b)%q===0) addN(clusters,j);
+      const count=[...clusters.values()].reduce((a,b)=>a+b,0);
+      maxHit=Math.max(maxHit,count);
+      multiple ||= clusters.size>1;
+      allSteps++;
+      assert.ok(clusters.size<=1+Math.floor((end-b+3*m**3)/initialGap));
+      for(const within of clusters.values())assert.ok(within<=1+Math.floor(3*m**3/q));
+      assert.ok(count<=2*(m+m**3/q+W/m**2));
+    }
+  }
+  assert.ok(maxHit<S.size/2 && multiple);
+  const T=[...S.keys()].reduce((u,z)=>u+quartets.get(z)**2,0);
+  assert.equal(T,16*m*Z.reduce((u,z)=>u+triples.get(z)**2,0));
+  console.log('true dispersed four-score complete physical link',{n:raw.length,height:raw.at(-1),H,Z:Z.length,S:S.size,cleanMass,weight:T,allSteps,maxHit});
+}
