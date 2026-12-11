@@ -159,3 +159,55 @@ for(const k of [0n,2n,-3n,17n,-8n]) {
 assert(native.some(r=>r.badMatchings>0));
 assert(native.every(r=>r.unitConicChecks>0));
 console.log(JSON.stringify({nativePrime:String(pNative),native},null,2));
+
+const inv=(a,m)=>{
+  let R=m,r=mod(a,m),X=0n,x=1n;
+  while(r!==0n){const q=R/r;[R,r]=[r,R-q*r];[X,x]=[x,X-q*x];}
+  assert.equal(R,1n); return mod(X,m);
+};
+const hensel=[];
+for(const k of [0n,2n,-3n,17n,-8n]) {
+  const rec={k:String(k),unit:0,zero:0,maxDerivativeDecoder:0,completeDigitBijections:0,exactDigitValues:0};
+  const seen=new Map(); let chosen=0;
+  for(const A of apr) for(const a of apr) for(const B of apr) for(const b of apr) {
+    if(new Set([A,a,B,b]).size!==4) continue;
+    const C=f(A,k)-f(a,k);
+    if(C%pNative===0n) continue;
+    const cg=C+f(B,k)-f(b,k);
+    if(cg===0n||cg%pNative!==0n) continue;
+    const r=A-a,s=B-b,X=A+a,Y=B+b,K=r*sq(X)+s*sq(Y);
+    const J=r*X*(3n*sq(b)+k)-s*Y*(3n*sq(a)+k);
+    if(J%pNative===0n) {
+      rec.zero++;
+      const head=[A,a].join('/');
+      const count=(seen.get(head)||0)+1;seen.set(head,count);
+      assert(count<=6);
+      rec.maxDerivativeDecoder=Math.max(rec.maxDerivativeDecoder,count);
+      continue;
+    }
+    rec.unit++;
+    if(chosen++>=4 || K===0n) continue;
+    const L0=f(a,k)+f(b,k);
+    for(const e of [1n,2n]) for(const depth of [1n,2n]) {
+      const pe=pNative**e,mm=pNative**depth;
+      const seenDigit=new Set();
+      for(let v=0n;v<mm;v++) {
+        const t=pe*v,D=1n-2n*r*X*t+r*K*sq(t);
+        const Ua=-s*sq(Y)*t,Va=Y*(r*X*t-r*K*sq(t));
+        const a1=D*a+Ua,b1=D*b+Va;
+        const num=cube(a1)+cube(b1)+k*sq(D)*(a1+b1)-cube(D)*L0;
+        assert.equal(num%pe,0n);
+        const w=mod((num/pe)*inv(cube(D),mm),mm);
+        assert.equal(w%pNative,mod(Y*J*v,pNative));
+        assert(!seenDigit.has(w));
+        seenDigit.add(w);
+      }
+      assert.equal(seenDigit.size,Number(mm));
+      rec.completeDigitBijections++;rec.exactDigitValues+=seenDigit.size;
+    }
+  }
+  assert(rec.unit>0 && rec.completeDigitBijections>0);
+  hensel.push(rec);
+}
+assert(hensel.some(x=>x.zero>0));
+console.log(JSON.stringify({hensel},null,2));
