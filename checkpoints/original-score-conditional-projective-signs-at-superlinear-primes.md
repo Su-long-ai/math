@@ -45,3 +45,21 @@ On the disjoint union of two copies of the quartet index set at fixed \(s\), equ
        \sum_\ell D_\ell=p Z-J/p.
 \]
 For a centered ray test \(\phi_\ell\), \(\sum\phi_\ell=0,\ |\phi_\ell|\le1\), the actual nonzero-direction test matrix is \(\sum_\ell\phi_\ell(L_\ell-Z)=\sum_\ell\phi_\ell D_\ell\). Semidefinite Cauchy first at each \(\ell\), then over \(\ell\), bounds its separated weighted sum in absolute value by \(p\sqrt{(a^*Za)(b^*Zb)}\). Place the two weight vectors on their own copies: each diagonal block of \(Z\) has the same within-shore multiplicity squares as before its own bijection, so the bound is at most \(p z_s\). Uncentered tests may be centered with an absolute factor of two and their missing cross-zero weight costs at most \(z_s\) by ordinary Cauchy on the transformed label histograms. Summing over the true \(s\) and restoring/culling the same \(o(T)\) stock proves the claim. This is an upper for genuine signed original words with arbitrary separated shore masks, not a lower for a previously selected native-face phase.
+
+## No invented coefficient is needed for two literal crossing chords
+
+There is a different, physically simpler receiver, now with an **absolute target-scale signed bound** at typical \(p\asymp n\). At each true equality score let the plane label on either shore be any *two different named true raw heads*, reduced modulo \(p\) (the two slots may be selected separately by the score on each shore). Their difference on the two shores consists of two actual disjoint crossing chords \(j,k\), with signs reorderable. For a typical prime set \(K_p=\sum_a |A\cap(a+p\mathbb Z)|^2\le L(n+n^2/p)\). In this case the within-shore collision bound across all score layers is simply
+\[
+       Z^{\rm raw}_p\le L n^2 K_p^2 .
+\]
+Indeed two retained raw pairs, one for each named coordinate across two copies of the same shore, have at most \(K_p^2\) choices; on fixing these four actual roots, the remaining four score slots have a specified shifted two-versus-two subtotal and at most \(\int|F_A|^4\le Ln^2\) completions. The finite possible slot selections can be summed if they depend on the true score. This uses the full input, without requiring raw residue injectivity or deleting a rare tag. Distinct values of the two heads **within** a given quartet are not assumed in this upper.
+
+The preceding two-shore matrix inequality gives, for every centered projective test \(\phi_{s,p}\) of \([j:k]\),
+\[
+ \left|\sum_{\text{original words},\,(j,k)\ne(0,0)}
+ a_s(X)\overline{b_s(Y)}\,\phi_{s,p}([j:k])\right|
+ \le Lp n^2(n+n^2/p)^2 .
+\]
+In particular at typical \(p\asymp n\) this is \(Ln^5\), and at \(p=n^{1+\sigma}\) it is power-small against any \(T\ge n^{5+\delta},\ \delta>\sigma\). Taking the Legendre symbol of \(jk\), or any projective ratio test after a score-dependent nonsingular Möbius transformation, gives concrete cases. Zero/undefined directions are excluded as stated; for an additive ratio phase the projective mean must be subtracted or separately added back. Arbitrary independent whole-quartet gauges and separate plane-label bijections continue to work. Restricting to proper original words changes any bounded signed sum by at most their ordinary improper price \(Ln^5\).
+
+Likewise \(e_p(a_s jk)\) for any \(a_s\ne0\) has unnormalized convolution operator norm exactly \(p\) on \(\ell^2(\mathbb F_p^2)\): its Fourier transform at \((u,v)\) is \(p\,e_p(-uv/a_s)\). Cauchy against the two actual label histograms therefore gives the same displayed bound (now retaining all differences). These are bounds on the **whole original stock**. An extra native congruence of costs \(1/p\) changes the required upper scale to \(T/p\); an absolute \(Ln^5\) bound does not on its own pay that new normalization. Conversely a fixed extra matching equality between a label of one shore and a label of the other can be included by refining the common \(s\)-strata; its unnormalized signed bound does not get worse. To save relative to the conditioned population, that conditioning's actual size and its collision cost must both be checked.
