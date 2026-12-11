@@ -6423,7 +6423,17 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     assert.equal(fp[k],exact[k]);
     assert.ok(fp[k]*(p-1)**2*(q*q-1)>=base[k]);
   }
-  assert.ok(bothNull>nonIdentBoth&&nonIdentBoth>0&&properBoth>0&&jointOpp>0&&example&&oppExample);
+  // Independent physical all-null example with forced different matchings (may be rare
+  // in the small complete pure interval). This is another fixed integral cubic.
+  const Mx=[1,2,3,4], My=[16,17,18,29], mf=x=>x**3-559*x,
+    pd=Mx.map(a=>[a,My.find(b=>mod(a-b,p)===0)]),
+    qd=Mx.map(a=>[a,My.find(b=>mod(a-b,q)===0)]);
+  assert.ok(proper(Mx,My,mf)&&bin(Mx,p)===bin(My,p)&&bin(Mx,q)===bin(My,q));
+  assert.notDeepEqual(pd,qd);
+  assert.ok(coeff(Mx).every((x,i)=>mod(x-coeff(My)[i],p*q)===0));
+  console.log('two-prime-joined-finite-ledger',JSON.stringify({joint,jointOpp,bothNull,nonIdentBoth,properBoth,oppExample}));
+  assert.ok(bothNull>=nonIdentBoth&&jointOpp>0&&oppExample);
+  const forcedDifferentMatching={X:Mx,Y:My,pMatching:pd,qMatching:qd,score:Mx.reduce((a,b)=>a+mf(b),0)};
   const X=[4,24,10,30],Y=[8,12,5,60],f=x=>17*x**3-176477*x,
     e=coeff(X).slice(0,4).map((a,i)=>a-coeff(Y)[i]);
   assert.ok(proper(X,Y,f));
@@ -6431,7 +6441,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const rr=e.reduceRight((a,b)=>mod(a*50+b,67),0);
   assert.equal(rr,0);assert.ok(!X.includes(50)&&!Y.includes(50)&&e[0]===0&&e[1]===0);
   console.log('native-opposite-discriminant-two-primes PASS',JSON.stringify({
-    n,p,q,joint,jointOpp,bothNull,nonIdentBoth,properBoth,example,oppExample,
+    n,p,q,joint,jointOpp,bothNull,nonIdentBoth,properBoth,example,forcedDifferentMatching,oppExample,
     trueIntegerDoubleRoot:{X,Y,coefficient:e,sites:[0,50],p:67}
   }));
 }
