@@ -35,3 +35,6 @@ jobs:
 
       - name: Verify original scalar same-lag mixed fourth Gram
         run: node experiments/support-original-same-lag-mixed-fourth-gram.js
+
+      - name: Verify the two Frobenius types and hard prime in a true cubic CRT box
+        run: node experiments/support-original-pure-full-s6-prime-boxes.js
