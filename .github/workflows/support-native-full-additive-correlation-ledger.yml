@@ -1,0 +1,16 @@
+name: Support original native full additive correlation ledger
+on:
+  push:
+    branches: [research/support-integration]
+    paths:
+      - experiments/support-native-full-additive-correlation-ledger.js
+      - .github/workflows/support-native-full-additive-correlation-ledger.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: node experiments/support-native-full-additive-correlation-ledger.js
