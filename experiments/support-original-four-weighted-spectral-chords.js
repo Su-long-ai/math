@@ -5574,7 +5574,7 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
   const qf=x=>x**3+x;
   assert.ok((3*1**2+1)%p!==0&&(3*3**2+1)%p===0);
   const regular=[],critical=[];
-  for(let x=1;x<=5*rawD;++x){
+  for(let x=1;x<=6*Q;++x){
     if((qf(x)-qf(1))%Q===0&&(3*x*x+1)%p!==0)regular.push(x);
     if((qf(x)-qf(3))%(p**2)===0&&(3*x*x+1)%p===0)critical.push(x);
   }
