@@ -1,0 +1,17 @@
+name: Original matched-lag diffusion regression
+on:
+  push:
+    branches: [support/original-matched-lag-diffusion]
+    paths:
+      - .github/workflows/original-matched-lag-diffusion.yml
+      - experiments/check_original_matched_lag_diffusion.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  true-lag-diffusion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/check_original_matched_lag_diffusion.py
