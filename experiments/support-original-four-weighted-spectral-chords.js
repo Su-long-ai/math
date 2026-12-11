@@ -7696,3 +7696,96 @@ console.log('PASS real band: even alias-free Q='+Q+', samples='+Omega.length+', 
     finiteFixtureNotAnAsymptoticClaim:true
   });
 }
+
+/* Complete literal four-coordinate alias: independently verify both 16-root lifts. */
+{
+  const cd=x=>x*x*x, same=(a,b,P)=>(a-b)%P===0, sd=(A,B)=>A.every(x=>!B.includes(x));
+  function fullAlias(n,p,bank){
+    const head=1, byR=new Map(), byC=new Map(), cubeLookup=new Map();
+    for(let x=1;x<=n;++x)cubeLookup.set(cd(x)%p,x);
+    assert.equal(cubeLookup.size,n);
+    for(let a=1;a<=n;++a)for(let b=a+1;b<=n;++b){
+      const s=cd(a)+cd(b), r=s%p, L=byR.get(r)??[];
+      L.push({x:[a,b],s,r});byR.set(r,L);
+    }
+    for(const L of byR.values())for(const X of L)for(const Y of L){
+      const c=Y.s-X.s;if(c<=0||!sd(X.x,Y.x))continue;
+      const B=byC.get(c)??[];B.push({X,Y,raw:[...X.x,...Y.x]});byC.set(c,B);
+    }
+    const sr=new Map(), cert=[];
+    for(const [c,st] of byC)if(st.length>=4)for(const a of st){
+      const u=a.X.s;if(!a.X.x.includes(head)||u%p===0)continue;
+      for(const b of st){
+        const v=b.X.s,k=v-u;if(!same(u,v,p)||!k||k===c||k===-c||!sd(a.raw,b.raw))continue;
+        const rows=[a,b], cols=st.filter(z=>sd(z.raw,a.raw)&&sd(z.raw,b.raw));
+        if(cols.length<2)continue;
+        const k0=[u,v,c].join(',');if(sr.has(k0))continue;
+        const m=cubeLookup.get(((v-cd(head))%p+p)%p);
+        assert(a.X.x.includes(m)&&m!==head);
+        const x={u,v,c,k,rows,cols};sr.set(k0,x);cert.push(x);
+      }
+    }
+    const U=new Set(cert.map(x=>x.u)), Vs=new Map(), Cs=new Map();
+    for(const x of cert){
+      const V=Vs.get(x.u)??new Set();V.add(x.v);Vs.set(x.u,V);
+      const k0=[x.u,x.v].join(','), C=Cs.get(k0)??new Set();C.add(x.c);Cs.set(k0,C);
+    }
+    for(const q of bank){
+      const uniq=(x,A)=>[...A].filter(z=>same(x,z,q)).length===1;
+      const good=cert.filter(r=>uniq(r.u,U)&&uniq(r.v,Vs.get(r.u))&&uniq(r.c,Cs.get([r.u,r.v].join(','))));
+      const folded=new Map(), key=(a,b)=>(a%q)+':'+(b%q);
+      function verify(r,C,D){
+        assert(sd(C.raw,D.raw));assert.equal(new Set([...r.rows.flatMap(z=>z.raw),...C.raw,...D.raw]).size,16);
+        const ss=[];
+        for(const X of r.rows)for(const Y of [C,D]){
+          const L=[...X.X.x,...Y.Y.x], R=[...X.Y.x,...Y.X.x];
+          const a=L.reduce((s,x)=>s+cd(x),0), b=R.reduce((s,x)=>s+cd(x),0);
+          assert.equal(a,b);ss.push(a);
+        }
+        assert.equal(new Set(ss).size,4);assert.equal(ss[0]+ss[3],ss[1]+ss[2]);return ss;
+      }
+      for(const r of good){
+        const K=key(r.v,r.c), A=folded.get(K)??[];
+        for(const t of A){
+          if(r.v===t.v||r.c===t.c)continue;
+          assert(!same(r.v,t.v,p));
+          for(let i=0;i<r.cols.length;++i)for(let j=i+1;j<r.cols.length;++j){
+            const C=r.cols[i],D=r.cols[j];if(!sd(C.raw,D.raw)||C.X.s===D.X.s)continue;
+            for(const E of t.cols)if(same(C.X.s,E.X.s,q))for(const F of t.cols){
+              if(!same(D.X.s,F.X.s,q)||!sd(E.raw,F.raw)||E.X.s===F.X.s)continue;
+              const s0=[r.u,r.v].flatMap(a=>[C.X.s,D.X.s].map(z=>r.c+a+z));
+              const s1=[t.u,t.v].flatMap(a=>[E.X.s,F.X.s].map(z=>t.c+a+z));
+              if(new Set(s0).size!==4||new Set(s1).size!==4)continue;
+              assert.deepEqual(verify(r,C,D),s0);
+              assert.deepEqual(verify(t,E,F),s1);
+              assert.equal((r.c-t.c)%(p*q),0);
+              const h=(x,A,B)=>({raw:[...x.rows.flatMap(z=>z.raw),...A.raw,...B.raw].map(x=>n*x),
+                readings:[x.u,x.v,x.c,x.k,A.X.s,B.X.s].map(x=>String(BigInt(x)*BigInt(n)**3n)),
+                oldR:(x.v*n**3)%p});
+              return {n,p,q,possibleRows:cert.length,cleanRows:good.length,
+                R0:h(r,C,D),R1:h(t,E,F)};
+            }
+          }
+        }
+        A.push(r);folded.set(K,A);
+      }
+    }
+    return null;
+  }
+  const data=fullAlias(80,83,[89,97,101,103,107,109,113])||fullAlias(92,101,[103,107,109,113,127,131,137]);
+  assert(data);
+  for(const t of [data.R0,data.R1]){
+    assert(t.oldR!==0);
+    assert.equal(new Set(t.raw).size,16);
+    assert(t.raw.every(x=>x>=1&&x<=data.n**2));
+  }
+  // A common nonzero true near-full angle in a small centered arc: at all actual
+  // quartic scores the centered-arc coefficient is a sum of positive exact sinc
+  // terms. The principal gauge is positive and cos(2*pi*k*theta)>0 for both rows.
+  const M=data.n**2, arc=.001/(4*M**3), theta=arc/3;
+  for(const d of [data.R0,data.R1])assert(Math.cos(2*Math.PI*Number(d.readings[3])*theta)>0.99);
+  assert(Math.cos(2*Math.PI*M**3*arc)>.999);
+  console.log('actual full four-reading alias surviving all sixteen raw roots',{
+    ...data,theta, samePositiveOldArc:true, finiteFixtureNotAnAsymptoticClaim:true
+  });
+}
