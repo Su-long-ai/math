@@ -1,0 +1,83 @@
+# General-position native side readings on one actual eight-root Gram
+
+**Scope.** This is a positive-counting result on a genuine subset of original cubic octets, not the unrestricted eighth-moment upper bound. It supplies a fixed finite set of real prime labels on independent physical score-gap linear forms, plus one genuine horizontal lag. The extra side forms are not all four-root recuts and do not give arbitrarily high algebraic dimension. A late list of prime labels is not an early prediction.
+
+## 1. Literal nonnegative Gram and the true eight roots
+
+Let \(A\) be a polynomial-height alphabet of \(n\) actual integers for a fixed integral cubic \(f\), ratio-extremal for \(T_8(C)/|C|^5\) over its actual subsets. Assume \(T=T_8(A)\ge n^{5+\delta}\), \(0<\delta<1\). Throughout \(L=n^{o(1)}\); the number \(k\) of side tests is fixed, not growing with \(n\). Put \(F_C(\theta)=\sum_{x\in C}e(\theta f(x))\).
+
+Use a square of four physical positions \(j=1,2,3,4\), with two positive and two negative signs \(\epsilon_j\). The two shores are \(X=(x_j)\), \(Y=(y_j)\), and their exact equality is
+\[
+ t=\sum_j\epsilon_j f(x_j)=\sum_j\epsilon_j f(y_j).
+\]
+Write \(h_j=\epsilon_j(f(x_j)-f(y_j))\), so \(\sum_j h_j=0\). For fixed distinct integers \(s_i\ge2\), \(1\le i\le k\), choose \(\lambda_i=(1,s_i,s_i^2,0)\), and set \(b_i=\lambda_i\cdot h\). These are actual raw score readings, not residue variables. On the three-dimensional side space \(\sum h_j=0\), all single forms have distinct coefficients, any three are independent, and the intersection of two zero forms is a line with every coordinate nonzero. Indeed for \(s,u\) its vector is
+\[
+       (su,-(s+u),1,-(s-1)(u-1)).
+\]
+
+Let \(p\) range in a genuine positive polynomial-scale prime bank \(p\asymp P\); each \(q_i\asymp Q_i\) is in a genuine disjoint ordinary prime bank. Banks of the same scale can be chosen on disjoint constant-factor dyads. Ignore the finitely many necessary bad primes for \(f,\lambda\). For each actual tuple of prime names \(\mathbf p=(p,q_1,\ldots,q_k)\), define \(N_{\mathbf p}=p\prod_iq_i\), and
+\[
+ {\cal V}_{\mathbf p}(C)
+  =\int_{\mathbb T}\mathbb E_{\mathbf a\bmod \mathbf q}
+  \left|\mathbb E_{r\bmod p}
+     \prod_{j=1}^{4} F_C\left(\theta+\frac{r}{p}
+                    +\sum_i\frac{a_i\lambda_{ij}}{q_i}\right)^{[\epsilon_j]}
+  \right|^2\,d\theta ,
+       \qquad z^{[+]}=z,\quad z^{[-]}=\overline z .
+\]
+Orthogonality is literal: this is the count of original eight-root octets with \(p\mid t\), \(q_i\mid b_i\) for every \(i\). The square is nonnegative at each fixed \(\theta,\mathbf a\), so keep \(\mathbf a=0\). Its inside becomes the nonnegative average of \(|F_C(\theta+r/p)|^4\). Expand the square, retain only \(r=r'\), and integrate. Therefore each prime tuple individually gives
+\[
+          {\cal V}_{\mathbf p}(C)\ \ge\ T_8(C)/N_{\mathbf p}.
+\]
+This does not rely on a norm-likeness assertion for the nonsymmetric multi-shore pattern.
+
+## 2. Actual exact-zero pattern prices
+
+All costs in this section count original raw words before any divisibility restriction. Write \(m=|C|\). For a specified tagged slot in \(D\subset C\), \(e=|D|/m\), the exact-fibre counts stated below gain a factor \(e\); finite unions give the same for at least one tag in any slot.
+
+* An exact horizontal \(t=0\) imposes two true four-slot score zeros, costing \(Lm^4\). With one actual tag fixed, on its tagged four-slot word expose one more root, then use the finite binary divisor bound, except for the finitely many prescribed exact exceptional score targets; each such target fixes only \(O_f(1)\) choices of the exposed extra head and the binary exceptional fibre has \(O(m)\) pairs. A fixed tag costs \(Lm^3\) over the eight roots, so the tagged bound is \(Le m^4\).
+* For any exact side \(b_i=0\), if all \(h_j\ne0\), choose two of the actual raw pairs, including the tag pair if applicable. The other two values of \(h_j\) are fixed by the total and \(b_i=0\): their two coefficients in \(\lambda_i\) differ. Each nonzero difference then has \(L\) completions. If exactly one \(h_j=0\), only one nonzero pair is free, the zero-score pair costs \(O(m)\), and the others are fixed nonzero differences. If two or more \(h_j=0\), the two linear constraints with distinct coefficients force all four to be zero. This last branch has \(O(m^4)\) actual repeated-score pairs, even when \(f\) is noninjective (each fixed score has at most three true roots). All three branches give \(Lm^4\), or \(Le m^4\) when requiring a tag.
+* If \(t=0\) and at least two of the side readings are exactly zero, take any two such side forms. When \(h\ne0\) its vector is on the displayed line and all gaps are nonzero. One chosen raw pair fixes every gap, leaving at most \(L\) completions. When \(h=0\), take the four actual \(X\) roots with the exact horizontal zero and assign each \(y_j\) one of at most three actual matching scores. Thus the cost is \(Lm^2\), or \(Le m^2\) with a tag. This includes all cases with still more side zeros.
+
+The \(m^4\) price for **all sides zero while the horizontal is nonzero** is real and cannot be replaced by the \(m^2\) triple self of the mutually distinct three-face setting without changing the Gram or subtracting a positive diagonal. Set \(y_j=x_j\) for every \(j\), so all side readings vanish. The \(p\)-divided horizontal count on these words is the second moment of the actual two-score sum per residue, hence \(\ge m^4/p\) by Cauchy. Its exact zero contribution is at most \(Lm^2\). Thus whenever \(p\ll m^2/L\) by a power, the \(\ge m^4/(2p)\) remaining words have real nonzero horizontal lag; weighted by \(N_{\mathbf p}\) they contribute \(\gg(\prod_i Q_i)m^4\) to this exact-zero pattern. They are not proper and are not part of the final tag output.
+
+Let
+\[
+    Q_*=\prod_i Q_i,\qquad N=P Q_*,\qquad D_*=\max(Q_*,P\max_i Q_i).
+\]
+On a dense subset \(\Pi\) of the Cartesian tuple bank, let \(J(C)=\mathbb E_{\mathbf p\in\Pi}N_{\mathbf p}{\cal V}_{\mathbf p}(C)\). Any fixed nonzero genuine marker integer is of polynomial height and has at most a bounded number of prime names in its bank. Thus averaging each prime for a nonzero marker cancels its scale, up to \(L\); a zero marker is charged only its own scale. Dense thinning changes the upper by at most a constant. The exact pattern bounds above give
+\[
+             T_8(C)\le J(C)\le L(T_8(C)+D_*m^4+N m^2).
+\]
+For a specified tag the contributions from any exact-zero pattern collectively have weighted count \(\ll L e(D_*m^4+N m^2)\). This bookkeeping uses independent **banks**, not independence of the marker values, which are all computed from the same actual octet.
+
+## 3. One true common alphabet, even single-atom tags
+
+Assume the fixed power margins \(D_*\le n^{1+\delta-\zeta}\), \(N\le n^{3+\delta-\zeta}\) for some \(\zeta>0\). By Markov the full bank has a dense subset \(\Pi\) on which each \(N_{\mathbf p}{\cal V}_{\mathbf p}(A)\le LT\); fix it before optimization. Choose small fixed \(\kappa,\eta>0\) relative to \(\zeta\), and optimize only over true \(C\subset A\) with \(|C|\ge n^{1-\kappa}\), maximizing
+\[
+ \frac{J(C)}{u^{5-\eta}+\rho\,u^{4+\eta}},
+ \qquad u=|C|/n,\qquad
+ \rho=n^{4\kappa+2\eta}(D_*n^4+N n^2)/T=o(1).
+\]
+On the permitted sizes \(u^{-2-\eta}\le n^{(2+\eta)\kappa}\). Hence the two self terms are \(o(T\rho u^{4+\eta})\) uniformly, even for the smallest permitted set. The original ratio-extremality of \(A\) then forces the optimizer \(B\) to have \(m=|B|\ge n/L\) and \(T_8(B)\ge T/L\), by comparison with \(C=A\). It is interior for deletion of any power-small actual tag set.
+
+For definiteness let \(D\subset B\) consist of actual nonzero-score roots, \(1/m\le e=|D|/m\le n^{-\kappa/2}\). The logarithmic derivative in \(u\) of the denominator is at least \(4+\eta\) (take \(\eta<1/2\)). Since \(B\setminus D\) is allowed, its deletion loses \(\gg eJ(B)\). The contribution of the deleted words with an exact-zero marker is \(o(eJ(B))\) by §2. For the remaining words with at least two tag slots, each true modulus divisor weight is only \(L\) after averaging. The **original** eighth-moment Hölder bound and the original ratio of \(A\) give \(L e^{5/4}T=o(eJ(B))\) for these words. Here \(T_8(D)\le (|D|/n)^5T\). This is why no nonsymmetric mixed norm, and no admissibility of \(D\) for the truncated optimizer, is needed. There is no fixed-density assertion.
+
+Finally remove original improper exactly-one words: with every marked integer nonzero, they are also charged only \(L\) time their true original count. Use the [tag-specific proper ledger](support-exact-singleton-closure-and-native-difference-marks.md#1-each-nonzero-tag-has-many-true-proper-singleton-witnesses). It remains valid on \(B\) with the subpower loss \(T(A)/T(B)\), at the singleton endpoint \(e=1/m\). Thus some fraction \(\gg e/L\) of the actual prime tuples, using the original cap on \(\Pi\), each supply
+\[
+  \gg \frac{eT}{L N}
+\]
+original proper octets with exactly one \(D\)-root and **all** integer marker readings nonzero, jointly divisible by their respective actual primes. The one true \(B\) works for every such \(D\), in particular every individual nonzero-score root. Slot selection in this assertion is only by pigeonhole if desired: the displayed generic markings need not be symmetric under a preassigned physical tag position.
+
+## 4. Fixed-k height and receiver scopes
+
+For any fixed \(\delta>0\), choose \(k\) large but fixed, and small fixed \(\zeta_1>0\). For example take
+\[
+     Q_i=n^{(1+\delta)/k-\zeta_1},\qquad
+     P=n^{(1+\delta)(1-1/k)-\zeta_1}.
+\]
+Then \(D_*\ll n^{1+\delta-\zeta_1}\) and \(N\ll n^{3+\delta-\zeta_1}\). For sufficiently large fixed \(k=k(\delta)\) with slack, \(P\) is superlinear, and \(N=n^{(2-1/k)(1+\delta)-(k+1)\zeta_1}\) exceeds \(n^2\) by a power. This works for every fixed positive \(\delta\), not for a vanishing \(\delta\) with uncontrolled \(k\).
+
+In one of these **same** marked octets leave two roots unseen, in different vertical pairs and opposite horizontal shores. Once the other six actual roots are given, the horizontal mark reads one missing root's score modulo \(p\); eliminate the second unknown via the original exact conservation equation, and each side mark reads that same score modulo \(q_i\) because their two coefficients in \(\lambda_i\) differ. Hence all labels together determine one true score residue modulo the whole \(N_{\mathbf p}\). There are at most \(3^{k+1}\) compatible raw residue lifts by the fixed-degree polynomial root bound and CRT. At \(M\asymp n^2<N_{\mathbf p}/2\) each possible raw residue gives at most one true integer root, and the exact score equality then reads the mate up to the fixed cubic multiplicity. This is a genuine simultaneous overheight residue reading, not a stronger cardinality bound than the alternative binary division when six actual roots are already given.
+
+With only five anchors, the three hidden roots need not all be singled out by the same linear forms. The generic markings usually give different affine linear constraints on two hidden scores after exact conservation, modulo different late names. No low-cost menu of those prime names or unconditional five-anchor global count is asserted.
