@@ -27,7 +27,7 @@ For **every** positive integer \(q\), its mass on any \(K\) late residue classes
 \[
        \ll n^{o(1)}\left((K+1)/m+(K/q')^{1/3}\right),          \tag{3}
 \]
-and when \(q'\) is squarefree the stronger \(n^{o(1)}(K/m+K/q')\) holds. In particular a power-smaller palette than \(\min(m,q')\) cannot capture a fixed fraction. But at the genuine prime \(q=d\), and at \(d^2,d^3\), the **entire** cubic stock lies in residue zero, whereas the ambient box is exactly uniform on \(V_1\) different residues, each with \(V_0\) actual integer scores. Thus a small full-box marginal test is not a small conditional marginal on the genuine cubes. Equations (2) and (3) intentionally have different scales.
+and when \(q'\) is squarefree the stronger \(n^{o(1)}(K/m+K/q')\) holds. In particular a power-smaller palette than \(\min(m,q')\) cannot capture a fixed fraction. But at the genuine prime \(q=d\), and at \(d^2,d^3\), the **entire** cubic stock lies in residue zero, whereas the ambient box is exactly uniform on \(V_1\) different residues, each with \(V_0\) actual integer scores. Their total variation distance on each of those moduli is exactly \(1-1/V_1\). Thus a small full-box marginal test is not a small conditional marginal on the genuine cubes. Equations (2) and (3) intentionally have different scales.
 
 ## 2. Plant the roots without changing generator scale
 
@@ -75,4 +75,4 @@ For general \(q'\), and any cutoff \(G\ge1\), the raw parameter values with \((x
 \]
 Choose \(G=(q'/K)^{1/3}\) when \(K<q'\), and use the trivial bound otherwise. This proves (3) over the entire modulus range. The stripping by the true common cube dilation is indispensable. Here all actual parameter roots satisfy \(0<x<d\), so the \(d\)-valuation of every actual cubic score is **exactly three**. At \(d^4\) the reduced modulus is \(d\), larger than the parameter span; every score residue then has at most three actual roots, by the field cube bound. Thus the collapse is genuine and has a precise terminal depth.
 
-The box therefore addresses neither \(m\asymp n\) nor \(T_8=n^{5+\delta}\). It calibrates the distinction between full ambient anti-compression and genuine cube-score conditioning, with all ambient generators comparable and polynomially many actual high cubes.
+The box therefore addresses neither \(m\asymp n\) nor \(T_8=n^{5+\delta}\). It calibrates the distinction between full ambient anti-compression and genuine cube-score conditioning, with all ambient generators comparable and polynomially many actual high cubes. Removing a common raw dilation from the use of the cubic population would remove the collapsed \(d\)-packet; the construction does not assert a counterexample after such a hereditary cut.
