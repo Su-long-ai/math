@@ -787,6 +787,61 @@ def actual_five_markoff_kummer_receipt():
         tbl[H].append(A)
     raise AssertionError('no genuine five-port fixture under search cap')
 
+
+def matching_power_probe_banks():
+    from functools import lru_cache
+    @lru_cache(None)
+    def factors(n):
+        ans={}
+        p=2
+        while p*p<=n:
+            while n%p==0:
+                ans[p]=ans.get(p,0)+1; n//=p
+            p=3 if p==2 else p+2
+        if n>1: ans[n]=1
+        return ans
+    def pval(z,p):
+        return factors(abs(z.numerator)).get(p,0)-factors(z.denominator).get(p,0)
+    for shift,kappa in ((0,0),(3,-154)):
+        A=tuple(a+shift for a in (2,3,4,33))
+        D=tuple(a+shift for a in (1,11,17,31))
+        assert len(set(A+D))==8 and sum(cf(a,kappa) for a in A)==sum(cf(a,kappa) for a in D)
+        marked=A[1]
+        l=(A[0],marked,-D[2],-D[3])
+        r=(A[2],A[3],-D[0],-D[1])
+        recuts=(l,)+tuple((l[0],b,l[2],l[3]) for b in r)
+        hs,ts=[],[]
+        for z in recuts:
+            h,U,V,W=had(z)
+            t=sum(cf(x,kappa) for x in z)
+            X,Y,Z=(Fraction(-2*u,h) for u in (U,V,W))
+            mu=X*X+Y*Y+Z*Z-X*Y*Z
+            assert mu==Fraction(64*(t-kappa*h)-4*h**3,3*h**3)
+            assert h*h*mu+Fraction(64*kappa,3)==Fraction(4*(16*t-h**3),3*h)
+            hs.append(h); ts.append(t)
+        for k in (2,3,4):
+            ell=3 if k==3 else 2
+            def ports(B):
+                ns=[(t-b*h**k,h) for b in B for h,t in zip(hs,ts)]
+                if any(n==0 for n,h in ns): return None
+                used=[]
+                for i,(n,h) in enumerate(ns):
+                    poss=[p for p,e in factors(abs(n)).items() if e%ell and p%ell and
+                          all(p0%p for p0 in hs) and all(i==j or m%p for j,(m,g) in enumerate(ns))]
+                    if not poss: return None
+                    used.append(poss[0])
+                vals=[Fraction(n,h**k) for n,h in ns]
+                assert all((pval(q,p)%ell!=0) == (i==j) for i,p in enumerate(used) for j,q in enumerate(vals))
+                assert len(set(used))==len(vals)
+                return used
+            B=[]
+            for b in (1,2,-1,-2,3,-3,4,-4,5,-5,6,-6,7,-7,8,-8,9,-9,10,-10,11,-11,12,-12):
+                if ports(B+[b]) is not None: B.append(b)
+                if len(B)==3: break
+            assert len(B)>=2
+            print('REAL MATCHING-POWER PROBE BANK',dict(kappa=kappa,exponent=k,actual_equal_octet=(A,D),
+                native_h=hs,native_t=ts,shifts=B,rank=len(hs)*len(B),private=ports(B)),flush=True)
+
 if __name__=='__main__':
     general()
     parabola(500,0)
@@ -811,3 +866,4 @@ if __name__=='__main__':
     markoff_raw_denominator_and_pell()
     markoff_recut_forecast_rank()
     actual_five_markoff_kummer_receipt()
+    matching_power_probe_banks()
