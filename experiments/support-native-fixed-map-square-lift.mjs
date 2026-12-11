@@ -95,3 +95,73 @@ function selected(d){
 }
 selected(0n);
 selected(173n);
+
+
+const isPrime=q=>{if(q<2n)return false;for(let d=2n;d*d<=q;d++)if(q%d===0n)return false;return true;};
+function ordinary(q0,d){
+  let q=q0;while(!isPrime(q)||q===p)q++;
+  assert.equal(p*q>M,true);assert(windows.every(W=>W.every(u=>u<q)));
+  const qc=new Map();
+  for(const a of raw){const key=mod(a,q);qc.set(key,(qc.get(key)||0)+1);}
+  const clean=raw.filter(a=>qc.get(mod(a,q))===1);
+  const cleanSet=new Set(clean), good=vertices.filter(z=>z.x.slice(0,2).every(x=>cleanSet.has(x))
+       &&mod(z.u+d,q)!==0n);
+  const roleDigits=windows.map(W=>new Map(clean.map(x=>{
+    const map=new Map();
+    for(const u of W){
+      const gamma=mod(c(x+p*u)-c(x),q);
+      if(!map.has(gamma))map.set(gamma,u);
+    }
+    return [x,map];
+  })));
+  const potential=Array.from({length:4},(_,k)=>{
+    const out=new Map();
+    for(let i=0;i<good.length;i++){
+      const [x,y]=good[i].x;
+      for(const [g] of roleDigits[2*k].get(x))if(roleDigits[2*k+1].get(y).has(mod(d-g,q))){
+        if(!out.has(g))out.set(g,new Set());
+        out.get(g).add(i);
+      }
+    }
+    return out;
+  });
+  const score=(menus)=>{let result=0;for(const a of menus[0])for(const b of menus[1])
+      for(const x of menus[2])for(const y of menus[3])if(new Set([a,b,x,y]).size===4)result++;return result;};
+  const best=potential.map((table,k)=>[...table.entries()].filter(([,inds])=>k!==0||inds.has(0))
+       .sort((x,y)=>y[1].size-x[1].size).slice(0,10));
+  let winner,bestCount=0;
+  for(const ga of best[0])for(const gb of best[1])for(const gx of best[2])for(const gy of best[3]){
+    const gs=[ga,gb,gx,gy], r=score(gs.map(q=>q[1]));
+    if(r>bestCount){bestCount=r;winner=gs;}
+  }
+  assert(bestCount>0);
+  const digits=winner.flatMap(([g])=>[g,mod(d-g,q)]);
+  const maps=digits.map((g,j)=>{
+    const out=new Map();
+    for(const [x,valid] of roleDigits[j])if(valid.has(g))out.set(x,x+p*valid.get(g));
+    assert(out.size<=2*N);
+    return out;
+  });
+  const host=new Set([...raw,...maps.flatMap(m=>[...m.values()])]);
+  assert.equal(host.size,raw.length+maps.reduce((m,x)=>m+x.size,0));
+  let actual=0,exact=0,squareFailure=0;
+  for(const a of winner[0][1])for(const b of winner[1][1])for(const x of winner[2][1])for(const y of winner[3][1]){
+    if(new Set([a,b,x,y]).size<4)continue;
+    const v=[a,b,x,y].map(i=>good[i]), sh=v.map(({x},i)=>[maps[2*i].get(x[0]),maps[2*i+1].get(x[1])]);
+    const D=v.map(({u},i)=>c(sh[i][0])+c(sh[i][1])-u);
+    for(const value of D){
+      assert.equal(mod(value,p),0n);assert.equal(mod(value,q),mod(d,q));
+      assert.equal(mod(value-D[0],p*q),0n);
+    }
+    const all=v.flatMap(({x},i)=>[x[2],x[3],...sh[i]]);
+    assert.equal(new Set(all.map(abs)).size,16);
+    actual++;exact+=Number(new Set(D).size===1);
+    squareFailure+=Number(new Set(D.map(d=>mod(d,p*p))).size>1);
+  }
+  assert.equal(actual,bestCount);assert(squareFailure>0);
+  console.log(JSON.stringify({read:'two ordinary primes',p:String(p),q:String(q),d:String(d),
+    qCleanOriginalRoots:clean.length,goodOriginalRosters:good.length,originalRoots:raw.length,addedRoots:host.size-raw.length,
+    retainedTrueRecords:actual,exactCommonDefect:exact,mismatchedDefectAtNativeSquare:squareFailure}));
+}
+ordinary(2200n,0n);
+ordinary(3000n,173n);
