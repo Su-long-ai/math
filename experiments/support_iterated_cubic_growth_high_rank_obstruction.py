@@ -171,8 +171,159 @@ def signed_planar_menu():
               f"homogeneous majorant={cap}, verified labels={tested}")
 
 
+
+def cubic_box_bank(raw, H, offset, pitch, f, leading):
+    caps=Counter()
+    zero_shifts=0
+    roots={offset+pitch*x for x in raw}
+    for u,v,w in product(range(-H+1,H),repeat=3):
+        shift=(u,v,w)
+        corners=[(sum(shift[j] for j in range(3) if mask>>j&1),
+                  (-1)**(3-mask.bit_count())) for mask in range(8)]
+        for x in raw:
+            if not all(x+t in raw for t,s in corners):
+                continue
+            freq=sum(s*f(offset+pitch*(x+t)) for t,s in corners)
+            assert freq==6*leading*pitch**3*u*v*w
+            assert all(offset+pitch*(x+t) in roots for t,s in corners)
+            caps[freq]+=1
+            zero_shifts+=int(u*v*w==0)
+    assert caps[0]==zero_shifts
+    return caps,roots
+
+
+def convolution(R,S):
+    out=Counter()
+    for a,r in R.items():
+        for b,s in S.items():
+            out[a+b]+=r*s
+    return out
+
+
+def third_difference_independent_pitches():
+    from cmath import exp
+    from math import pi
+
+    H=8
+    S=4*H+1
+    normal=S**4
+    rows=((157,5,{0,1,2,3,4,6,7}),
+          (673,11,{0,1,2,3,4,5,7}),
+          (-591,7,{0,1,2,3,5,6,7}),
+          (2673,5,{0,1,2,3,4,5,6,7}))
+    for leading,f in ((1,lambda x:x**3),(2,lambda x:2*x**3+5*x*x-7*x+11)):
+        bank=[]
+        ABC=set()
+        for offset,pitch,raw in rows:
+            R,A=cubic_box_bank(raw,H,offset,pitch,f,leading)
+            assert sum(R.values())>R[0]>0 and ABC.isdisjoint(A)
+            ABC|=A
+            bank.append((pitch,R,A))
+        q=89
+        e=lambda t:exp(2j*pi*(t%q)/q)
+        raw4=Counter(sum(f(x) for x in X)%q for X in product(ABC,repeat=4))
+        mod_t=convolution(raw4,Counter({-s:v for s,v in raw4.items()}))
+        lag=[sum(mod_t.get(j,0) for j in range(-q+1,q) if j%q==t) for t in range(q)]
+        assert sum(lag)==len(ABC)**8
+        samples={j:{s:e(j*s) for s in range(q)} for j in range(q)}
+        checks=0
+        counts=[]
+        for i,j in ((0,1),(0,2),(0,3),(1,3),(3,3)):
+            p1,W1,A1=bank[i]
+            p2,W2,A2=bank[j]
+            nz1={u:r for u,r in W1.items() if u}
+            nz2={v:r for v,r in W2.items() if v}
+            W=convolution(nz1,nz2)
+            step=abs(6*leading*gcd(p1,p2)**3)
+            assert all(t%step==0 for t in W)
+            assert all(abs(t)//step <= 2*H**3*(max(p1,p2)//gcd(p1,p2))**3 for t in W)
+            for z in W:
+                lifts=[(u,z-u) for u in nz1 if z-u in nz2]
+                assert W[z]==sum(nz1[u]*nz2[v] for u,v in lifts)
+                if p1!=p2:
+                    assert len(lifts)<=1+2*H**3//max(p1,p2)**3
+            exact=sum(w*lag[(-t)%q] for t,w in W.items())/(normal**2*len(ABC)**8)
+            integral=0j
+            for a in range(q):
+                E=samples[a]
+                F=sum(E[f(x)%q] for x in ABC)
+                Qs=[]
+                for P,A in ((W1,A1),(W2,A2)):
+                    Q=sum(w*E[t%q] for t,w in P.items())/normal
+                    Fi=sum(E[f(x)%q] for x in A)
+                    assert abs(Q.imag)<1e-12
+                    assert Q.real+1e-12>=abs(Fi/S)**8
+                    Qs.append(Q-P[0]/normal)
+                integral+=(abs(F)/len(ABC))**8*Qs[0]*Qs[1]/q
+                checks+=1
+            assert abs(integral-exact)<1e-11
+            counts.append((p1,p2,len(W),W.get(0,0)))
+        print(f"true third-difference rows f-leading={leading}, roots={len(ABC)}, "
+              f"exact pitch convolution (p,p',support,zero)={counts}, cyclic true-angle checks={checks}")
+
+
+def complete_rank_two_frequency_ap():
+    U,V,d,e=7,8,3,385
+    offset=31
+    f=lambda x:2*x**3-5*x*x+11*x-2
+    coords={(i,j) for i in range(U) for j in range(V)}-{(0,0)}
+    A={offset+d*i+e*j for i,j in coords}
+    assert len(A)==len(coords)
+    assert gcd(d,e)==1
+    long_raw=0
+    for x,y in combinations(sorted(A),2):
+        step=y-x
+        q=2
+        while x+q*step in A:
+            q+=1
+        long_raw=max(long_raw,q)
+    assert long_raw<=max(U,V)
+
+    def literal_product(shifts):
+        c=[(sum(shifts[k][0] for k in range(3) if mask>>k&1),
+            sum(shifts[k][1] for k in range(3) if mask>>k&1),
+            (-1)**(3-mask.bit_count())) for mask in range(8)]
+        for i,j in coords:
+            if all((i+x,j+y) in coords for x,y,s in c):
+                return sum(s*f(offset+d*(i+x)+e*(j+y)) for x,y,s in c)
+        raise AssertionError("literal cube missing")
+
+    h=t=2
+    A0=h*h*t-1
+    B0=h*t*t-1
+    X=[]
+    Y=[]
+    for z in range(A0+1):
+        z0,z1,z2=z%h,(z//h)%h,z//h**2
+        parts=(((z0,0),(1,0),(0,1)),
+               ((h,0),(z1,0),(0,1)),
+               ((h,0),(h,0),(0,z2)))
+        X.append(sum(literal_product(shifts) for shifts in parts))
+        Y.append(sum(literal_product(tuple((y,x) for x,y in shifts)) for shifts in parts))
+    assert X==[12*d*d*e*z for z in range(A0+1)]
+    assert Y==[12*d*e*e*z for z in range(B0+1)]
+    R=2+2*e//A0
+    start=d*(e-1)
+    assert e*R*B0-start>=len(A)**2
+
+    def block_value(c, vals, top):
+        q,r=divmod(c,top)
+        assert q+bool(r)<=R
+        return q*vals[top]+vals[r]
+
+    for z in range(start,start+len(A)**2):
+        x=(pow(d,-1,e)*z)%e
+        y=(z-d*x)//e
+        assert 0<=x<=R*A0 and 0<=y<=R*B0
+        assert block_value(x,X,A0)+block_value(y,Y,B0)==12*d*e*z
+    print(f"true rank-two roots={len(A)}, max whole raw AP={long_raw}, "
+          f"complete genuine signed-score AP validated labels={len(A)**2}, score step={12*d*e}")
+
+
 if __name__=="__main__":
     growth_original(0)
     growth_original(-5)
     finite_square_graph()
     signed_planar_menu()
+    third_difference_independent_pitches()
+    complete_rank_two_frequency_ap()
