@@ -947,3 +947,44 @@ def true_native_raw_antimenu_regression():
 
 print("true native-prime score-fibre residue anti-menu, fixed direction and proper stock:",
       true_native_raw_antimenu_regression())
+
+
+def same_prime_matched_raw_antimenu_regression():
+    from collections import Counter, defaultdict
+    from itertools import product
+    X=(-22,-15,-8,-4,1,2,3,11,19)
+    f=lambda x:x**3
+    data=[(x,sum(x),sum(map(f,x)),f(x[0])+f(x[1])) for x in product(X,repeat=4)]
+    reports=[]
+    for p in (7,11,13,19):
+        full=defaultdict(Counter)
+        match=defaultdict(Counter)
+        c_total=Counter()
+        v_total=Counter()
+        muted=defaultdict(Counter)
+        for x,s,c,v in data:
+            full[c][s%p]+=1
+            match[c,v%p][s%p]+=1
+            muted[c,v%p][(x[0]-2*x[1]+3*x[3])%p]+=1
+            c_total[c]+=1
+            v_total[c,v%p]+=1
+        T=sum(q*q for q in c_total.values())
+        Wp=sum(q*q for q in v_total.values())
+        assert Wp*p>=T
+        V=p*sum(q*q for menu in full.values() for q in menu.values())-T
+        V2=p*sum(q*q for menu in match.values() for q in menu.values())-Wp
+        V3=p*sum(q*q for menu in muted.values() for q in menu.values())-Wp
+        assert 0<=V2<=V
+        assert V3**4<=V**3*(p*T)
+        for J in (1,2,4):
+            count=0
+            for x,s,c,v in data:
+                first=(sum(t*x[t]**2 for t in range(4))+3*v+c)%p
+                menu={(first+j*j+j)%p for j in range(J)}
+                count+=sum(match[c,v%p][i] for i in menu)
+            assert max(0,p*count-J*Wp)**2<=J*p*V2*Wp
+        reports.append((p,Wp,V2,V,V3))
+    return reports
+
+print("same old prime: true matched raw variances and adaptive menu:",
+      same_prime_matched_raw_antimenu_regression())
