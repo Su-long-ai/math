@@ -1213,3 +1213,57 @@ def true_native_translation_replacement_obstruction_regression():
 
 print("translation replacement: true proper stock, derivative decoder, exact kernels and old-tag phase-neighbours:",
       true_native_translation_replacement_obstruction_regression())
+
+
+def actual_shift_mixed_sixth_regression():
+    from collections import Counter
+    from itertools import product
+    from cmath import exp
+    from math import pi
+    X=(-22,-15,-8,-4,1,2,3,11,19)
+    f=lambda x:x**3+2*x
+    S=[f(x) for x in X]
+    binary=Counter(x+y for x,y in product(S,repeat=2))
+    diffs=Counter()
+    for (u,a),(v,b) in product(binary.items(),repeat=2):
+        diffs[u-v]+=a*b
+    assert diffs[0]==sum(q*q for q in binary.values())
+    T4=diffs[0]
+    K3={a+b for a,b in product(binary,S)}
+    K3minus={a-b for a,b in product(K3,repeat=2)}
+    reports=[]
+    for p,h,q in ((7,2,1),(7,49,2),(11,121,1),(13,-169,2)):
+        shifted=[f(x+h) for x in X]
+        increments=[z-y for z,y in zip(shifted,S)]
+        kernel=Counter(a-b for a,b in product(increments,repeat=2) if a-b in K3minus)
+        exact=Counter(u+v+w for u,v in product(S,repeat=2) for w in shifted)
+        E=sum(a*a for a in exact.values())
+        compare=0
+        for x,y in product(range(len(X)),repeat=2):
+            compare+=diffs[shifted[y]-shifted[x]]
+            R=increments[x]-increments[y]
+            assert R==h*(X[x]-X[y])*3*(X[x]+X[y]+h)
+        assert compare==E and E<=sum(kernel.values())*T4
+        assert kernel[0]<=2*len(X)
+        p3=p**3
+        table=Counter()
+        for s,a in exact.items():
+            table[s%p3]+=a
+        C=sum(a*a for a in table.values())
+        if h%(p*p)==0 and (h//(p*p))%p:
+            b2=sum(a*a for a in Counter(x%p for x in X).values())
+            K={r for r in K3minus if r%(p*p)==0}
+            assert C<=2*b2*len(K)*T4
+            for x,y in product(range(len(X)),repeat=2):
+                assert (increments[x]-increments[y]-h*3*(X[x]*X[x]-X[y]*X[y]))%p3==0
+        qp3=q*p3
+        theta,d=0.017,0.073
+        grid=sum(abs(sum(exp(2j*pi*(theta+b/qp3)*z) for z in S))**4
+                 *abs(sum(exp(2j*pi*(theta+d+b/qp3)*z) for z in shifted))**2
+                 for b in range(qp3))
+        assert grid<=qp3*C+1e-7*max(1,qp3*C)
+        reports.append((p,h,E,C,round(grid)))
+    return reports
+
+print("genuine mixed six: exact short chords, p-cube counts, true complex grid phases:",
+      actual_shift_mixed_sixth_regression())
