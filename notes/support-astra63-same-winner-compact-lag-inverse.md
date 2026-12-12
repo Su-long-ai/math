@@ -94,3 +94,7 @@ Now let only the **retained actual label set** lie in a real interval comb: \(Z\
  \kappa=\min\{\delta/3,\ 1/36+7\eta/12,\ 1/45+4\eta/15,\ 3\eta/7\}>0 .
 \]
 Apply (4) to the whole comb. Such a compact-shaped output for §3 at \(\varepsilon<\kappa/8\) cannot carry its asserted same-winner amplitude. More generally a menu of \(O(n^{\kappa/8})\) such combs still costs \(T n^{-\kappa/8+o(1)}\). This includes physical widths and pitches that are not an ordinary score AP, and requires only a comb cover of the actually retained labels, not of every point of the containing small-doubling set. Conversely no step here manufactures that physical cover from compactness alone.
+
+## Finite readback
+
+[GitHub Actions 48979525480 / job 150648783716](https://github.com/Su-long-ai/math/actions/runs/48979525480/job/150648783716) passed on [392d2cdf](https://github.com/Su-long-ai/math/commit/392d2cdf2c06297e05a5b75b07629c7d845a47ff). The pure and nonpure cases checked 24 real-offset convolution fold identities (with 55,042 nonzero alias contributions). On the actual signed residuals a single finite interval piece retained 43 and 32 of the original winners respectively. The experiment also verifies the elementary two-slot block and Hölder bounds on three finite combs of real pitches, including an irrational and a negative pitch. It does not assert the asymptotic plateau or BSG decomposition by experiment.
