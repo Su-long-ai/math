@@ -658,6 +658,7 @@ if __name__ == '__main__':
     # Same original positive equal-score octet, two actual source
     # permutations, and genuinely different reduced types at one prime.
     coefficient_identities=private_infinities=private_contained=0
+    early_head_contained_checks=whole_source_contained_checks=simultaneous_native_checks=0
     for k,P0,X0 in regular_positive_examples:
         for P in permutations(P0):
             for X in permutations(X0):
@@ -689,6 +690,19 @@ if __name__ == '__main__':
                     if H0%q==0 or A%q:
                         continue
                     assert AA%q
+                    if (F(P[:2],k)-F(X[:2],k))%q==0 and (P[2]**3+P[3]**3)%q:
+                        matches=0
+                        for x2 in range(q):
+                            if (F((X[0],x2),k)-F(P[:2],k))%q:
+                                continue
+                            for x3,x4 in product(range(q),repeat=2):
+                                Z=(X[0],x2,x3,x4)
+                                if (F(Z,k)-F(P,k))%q:
+                                    continue
+                                if sum((y-x)**3 for x,y in zip(P,Z))%q==0:
+                                    matches+=1
+                        assert 1<=matches<=18
+                        simultaneous_native_checks+=1
                     if a%q:
                         assert G%q
                         private_infinities+=1
@@ -700,7 +714,57 @@ if __name__ == '__main__':
                         assert moved not in (0,1) and (U+moved*(ss-U))%q==0
                         assert moved==(-U*pow(ss-U,-1,q))%q
                         private_contained+=1
+                        A0=sum(t**3 for t in D[:2])
+                        B0=sum(x*t*t for x,t in zip(P[:2],D[:2]))
+                        aa0=sum((3*x*x+k)*t for x,t in zip(P[:2],D[:2]))
+                        if A0%q and (A0*A0*P[2]**3+B0**3)%q and ((k or aa0)%q):
+                            U3=[]
+                            for u,v in product(range(q),repeat=2):
+                                if (u**3+v**3+A0)%q:
+                                    continue
+                                assert v or (P[2]*u*u+B0)%q
+                                if not v:
+                                    continue
+                                w=(-(B0+P[2]*u*u)*pow(v*v,-1,q))%q
+                                if (aa0+(3*P[2]**2+k)*u+(3*w*w+k)*v)%q==0:
+                                    U3.append((u,v,w))
+                            assert (D[2]%q,D[3]%q,P[3]%q) in U3
+                            assert len(U3)<=12
+                            early_head_contained_checks+=1
+                        offs=[3*z*z+k for z in P[1:]]
+                        pivot=next((i for i,Lf in enumerate(offs) if Lf%q),None)
+                        if pivot is not None:
+                            i,j=[v for v in range(3) if v!=pivot]
+                            line=[None,None,None]
+                            line[i],line[j],line[pivot]=(offs[pivot],0),(0,offs[pivot]),(-offs[i],-offs[j])
+                            def mul(F,G):
+                                A=[0]*(len(F)+len(G)-1)
+                                for ii,a in enumerate(F):
+                                    for jj,b in enumerate(G):
+                                        A[ii+jj]=(A[ii+jj]+a*b)%q
+                                return A
+                            sq=[mul(c,c) for c in line]
+                            cub=[mul(c,d) for c,d in zip(sq,line)]
+                            quad=[sum(x*c[ii] for x,c in zip(P[1:],sq))%q for ii in range(3)]
+                            cubic=[sum(c[ii] for c in cub)%q for ii in range(4)]
+                            syl=[tuple([0]*j+quad+[0]*(2-j)) for j in range(3)]
+                            syl+=[tuple([0]*j+cubic+[0]*(1-j)) for j in range(2)]
+                            if rank_mod(syl,q)==5:
+                                matches=0
+                                for ii,jj in product(range(q),repeat=2):
+                                    Z=[0,0,0]
+                                    Z[i],Z[j]=ii,jj
+                                    target=a-(3*P[0]**2+k)*(X[0]-P[0])+sum(x*z for x,z in zip(offs,P[1:]))
+                                    Z[pivot]=((target-offs[i]*ii-offs[j]*jj)*pow(offs[pivot],-1,q))%q
+                                    Z=(X[0],*Z)
+                                    if (F(Z,k)-F(P,k))%q==0 and sum((y-x)**3 for x,y in zip(P,Z))%q==0:
+                                        matches+=1
+                                assert 1<=matches<=6
+                                whole_source_contained_checks+=1
     assert coefficient_identities and private_infinities
     print(dict(real_adjacent_leading_identity_samples=coefficient_identities,
                witnessed_reduced_infinite_third=private_infinities,
-               witnessed_contained_other_simple_zero_pair=private_contained))
+               witnessed_contained_other_simple_zero_pair=private_contained,
+               actual_early_head_contained_caps=early_head_contained_checks,
+               actual_whole_source_contained_caps=whole_source_contained_checks,
+               actual_both_native_head_and_leading_caps=simultaneous_native_checks))
