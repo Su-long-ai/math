@@ -1,0 +1,17 @@
+name: Second physical score match and adaptive secant detuning
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-second-match-physical-secant-detuning.md'
+      - 'experiments/original_second_match_physical_secant_detuning.py'
+      - '.github/workflows/original-second-match-physical-secant-detuning.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_second_match_physical_secant_detuning.py
