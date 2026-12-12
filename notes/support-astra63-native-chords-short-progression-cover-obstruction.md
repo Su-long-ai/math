@@ -101,4 +101,31 @@ Combining this modular bound with the **per-source** real width argument gives a
 \]
 Hence all the progressions together would capture at most \(n^{1+o(1)}\) true chords, a contradiction to \(\gg n m\) for fixed \(p=n^{\beta+o(1)}\), \(\beta<1\). The admissible progression length is now about \(pM\), not just \(N=n^2/p\); there is no constraint on total volume in this subpower-row variant. The pooled norm proof above remains useful for polynomially many short rows, where one cannot discard the derivative-exceptional roots independently for every row.
 
+
+## 6. Genuine CRT control: tiny modular projection is sharp, but its lifted score sets grow
+
+The estimate (5) at \(q\asymp M/p\) really can be sharp even on genuine near-Sidon raw inputs with a positive-density support of actual \(h\). The following construction is **not** a counterexample on the true low-fold branch; its lifted score sets have a proved fixed power of growth.
+
+Take an odd prime \(p\), \(m=p^{\lambda+o(1)}\) for any fixed \(0<\lambda<1\) (so the native exponent \(\beta=1/(1+\lambda)>1/2\)), \(n=pm\), \(N=p m^2\), and choose a prime \(q\equiv2\bmod3\) with \(q\asymp N\). Independently choose \(d_r\bmod q\) for each \(r\bmod p\), and use the \(pm\) true roots \(x_{r,a}\in[1,pq]\) supplied by
+\[
+        x_{r,a}\equiv r\bmod p,\qquad x_{r,a}^{3}\equiv d_r+p a\bmod q,
+            \quad 1\le a\le m.
+\]
+There is a unique root by the CRT and the bijective cube map modulo \(q\). They are all distinct, the height is \(M=pq\asymp n^2\), and their genuine same-row \(z\)'s have residues exactly \(a-b\bmod q\). Thus \(|Z\bmod q|=2m-1\) for every realization.
+
+The expectations of \(E_{\rm raw}\) and of \(\mathcal E_p\) are \(O(n^2)\) and \(O(N)\), respectively. Here are details, using a mod-\(q\) equality as a necessary test for the true raw equality.
+
+* In a raw additive equality with a row occurring only once, its root modulo \(q\) is conditionally uniform; the probability is \(1/q\). There are at most \(O(p^3)\) row patterns after the old congruence modulo \(p\), and \(m^4\) index patterns. This contribution is \(O(p^3m^4/q)=O(n^2)\).
+* If two distinct rows each occur twice, the mod-\(p\) equality forces them to be balanced between the positive and negative shores (since \(p\ne2\)). The two resulting modular differences have independent distributions. For two different indices in a single row, a fixed nonzero difference \(D\) needs a solution of
+  \((u+D)^3-u^3=p(a-b)\); it is a genuine quadratic in \(u\), and the row offset is then fixed. Thus the largest atom is at most \(2/q\). A zero difference requires the same input root; coincidences with zeros on both sides are just diagonal.
+* If all four roots are in one row, a non-diagonal signed relation among their four modular cube roots occurs with probability \(O(1/q)\). To verify this, work over \(\overline{\mathbb F}_q(T)\) with the distinct linear factors \(T+p a_i\). They are independent modulo cubes by valuations at their distinct zeros. The Kummer extension obtained by adjoining their cube roots has independent cyclic rotations. Hence a nonzero signed linear combination of the cube roots (grouping repeated indices first) is not identically zero. Its norm is a nonzero polynomial of bounded degree in \(T\): a multiplication basis uses each radical to powers \(0,1,2\), has size at most \(3^4\), and its matrix entries have degree at most one in \(T\). Specializing at a modular relation forces the norm to vanish. This accounts for all non-diagonal cases, including repeated indices. The bounds used here have constants independent of the chosen rows and index values.
+
+For \(\mathcal E_p\) the two ordered pairs must individually be within rows. Distinct-row patterns now cost only \(O(p^2m^4/q)=O(N)\), and same-row pairs contribute only \(O(p m^2+p m^4/q)=O(N)\) by the last argument. This proves the two expectation estimates. The \(p m(m-1)\asymp N\) actual off-diagonal chords therefore realize \(\gg N\) distinct raw differences \(h\) in any realization with \(\mathcal E_p=O(N)\).
+
+There is a simultaneous choice for which the additive support of the lifted scores grows by a power:
+\[
+               |2Z|\ \gg\ N^{1-o(1)}\min(m,p/m).                      \tag{6}
+\]
+For this claim count equal sums of two normalized scores from the true multiset of off-diagonal chords. Modulo \(q\) this condition fixes one of the eight end indices once the other seven are specified (there is no wrap on the small intervals). If among the four chord rows there is a singleton, condition on the other rows. A specified **true nonzero** normalized score in the singleton has conditional probability at most \(n^{o(1)}/q\): the old two-root divisor bound fixes both original roots up to subpower choices because the raw \(h\) divides \(z\), and for given indices each original root fixes the row offset. Their count in expectation is therefore \(n^{o(1)} p^4m^7/q \ll n^{o(1)}N^3/m\). When no row is a singleton there are only \(O(p^2)\) row patterns, so the mod-\(q\) condition alone bounds this part by \(O(p^2 m^7)=O(N^3 m/p)\). Apply Markov simultaneously to this energy and the two raw budgets. Cauchy on the true multiset gives (6). In particular this construction matches the modular obstruction at \(2m-1\) while obeying the genuine dense-\(h\) conditions, but cannot exhibit the required \(N^{1+o(1)}\) fold size. Modulo-\(q\) compression alone does not remove the entropy of the integer lift.
+
 **Provenance:** true original score/prime fibers and physical raw-difference receiver; no external submission. This note concerns the genuine normalized chord ledger, not a replacement with raw modular pairs.
