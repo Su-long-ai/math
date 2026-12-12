@@ -15,23 +15,25 @@ For nonzero integers \(a_1,a_2,N\) of polynomial height, the number of \(O(M^{O(
 
 The binary pure cubic sum with specified nonzero value has \(M^{o(1)}\) solutions at polynomial height: the nonzero sum of its raw coordinates divides the value and then the product, hence both roots up to interchange, is fixed. A zero pure cubic sum gives opposite coordinates.
 
-## Four nonzero shifts
+## A two-complete-chord proof
 
-Put \(D_i=Q_i-P_i\) and \(m_D=\#\{P\in A:P+D\in A\}\). Thus \(m_{-D}=m_D\) and \(\sum_D m_D=n^2\). Dyadically localize the four nonzero shift multiplicities to \(R_1\le R_2\le R_3\le R_4\), permuting the slots for the estimate. The shift set \(H_i\) has size at most \(n^2/R_i\). In the second part of (1) fix \(D_3,D_4\). If their complement has a nonzero target \(k-D_3^3-D_4^3\), there are only \(M^{o(1)}\) literal choices for \(D_1,D_2\). Thus there are at most \(M^{o(1)}n^4/(R_3R_4)\) shift vectors in this case.
-
-For a fixed vector let \(Z_i=6aP_i+3aD_i+2b\). The first part of (1) is the exact diagonal quadratic
+Put \(D_i=Q_i-P_i\) and
+\[
+ Z_i=6aP_i+3aD_i+2b.
+\]
+The first part of (1) is the exact diagonal quadratic
 \[
  \sum_i D_i Z_i^2=-3a^2k-(12ac-4b^2)\sum_iD_i .              \tag{2}
 \]
-This follows by completing the square in \(12a(f(P_i+D_i)-f(P_i))\); the coefficient of \(Z_i^2\) is \(D_i\ne0\). The actual alphabet imposes at most \(O(R_i)\) choices on \(Z_i\). Split (2) into the first two and last two terms. On the part where the last two terms are a nonzero value, first choose \(Z_1,Z_2\) and use the binary norm input: at most \(M^{o(1)}R_1R_2\). Where the last value is zero, the first pair also satisfies one fixed quadratic equation; choose \(Z_1,Z_3\), and solve both other roots, at most \(O(R_1R_3)\). Both bounds are at most \(M^{o(1)}R_3R_4\), cancelling the corresponding denominator in the shift count.
+This follows by completing the square in \(12a(f(P_i+D_i)-f(P_i))\), with true coefficient \(D_i\).
 
-If \(k-D_3^3-D_4^3=0\), then \(D_1=-D_2\), so \(R_1\asymp R_2\). If \(k=0\), also \(D_3=-D_4\), so \(R_3\asymp R_4\); choose \(D_1,D_3\) in at most \(n^4/(R_1 R_3)\) ways. The previous source-root upper is at most \(M^{o(1)}R_1R_3\) on both branches. If \(k\ne0\) there are only \(M^{o(1)}\) choices of \(D_3,D_4\), by the nonzero cubic pair bound, leaving \(O(n^2/R_1)\) choices for \(D_1\) and \(M^{o(1)}R_1R_3\) for the raw source. This is smaller than the stated bound.
+If at least three \(D_i\) are nonzero, two have the same sign. Choose those two positions to leave unfinished (at most six choices). Choose the other **two complete actual chords** \((P_i,Q_i)\), costing at most \(n^4\). Equation (1) gives the sum of the two remaining cubes. It is automatically nonzero because the unknown differences are required to have the same strict sign. The binary cubic divisor bound gives only \(M^{o(1)}\) actual shift pairs. Once those are chosen, (2) is a definite binary quadratic in the two remaining \(Z_i\)'s. A nonzero target is paid by the uniform binary norm bound (only the imaginary case is needed here); a zero target forces both \(Z_i=0\). Each \(Z_i\) uniquely recovers its actual unfinished chord. This proves the bound on this part and shows additionally that a **menu of \(J\) target \(k\)'s after two complete real chords** costs \(M^{o(1)}J n^4\) on this part. Importantly, this is not a menu after the four roots of just one shore.
 
-## Zero shifts, including the exact self term
-
-If exactly one \(D_i=0\), fix its identical physical root in \(n\) ways and order the remaining three shift multiplicities as \(R_1\le R_2\le R_3\). Fix \(D_3\). A nonzero residual \(k-D_3^3\) gives divisor-many \(D_1,D_2\), hence at most \(M^{o(1)}n^2/R_3\) shift triples. For (2), first choose \(Z_1\) and solve the other two by the norm upper if their target is nonzero. If their target is zero, \(Z_1\) lies in an at most two-point set because \(D_1\ne0\), then choose \(Z_2\) and solve \(Z_3\). The bound is \(M^{o(1)}R_2\le M^{o(1)}R_3\), yielding even \(M^{o(1)}n^3\) after the identical root. If \(k-D_3^3=0\), there is at most one nonzero \(D_3\), and \(D_1=-D_2\) gives \(R_1\asymp R_2\) and cancels the new \(n^2/R_1\) cost by the same bound.
-
-With two zero shifts, the other two shifts have nonzero cubic target \(k\ne0\) or are \(D,-D\). A nonzero target gives divisor-many shift pairs, then choose one actual raw source and solve the other from a nonconstant quadratic, at most \(O(n)\); the equal roots cost \(n^2\). For \(k=0\), choose \(D\) and the corresponding first source in at most \(\sum_D m_D\le n^2\) ways, and again solve the other, giving \(O(n^4)\). With three zero shifts there is at most one last shift for \(k\ne0\) and at most \(n\) last source choices; four zero shifts are the usual \(n^4\) exact self. Dyadic and permutation losses are subpower. This proves (1) for all actual words.
+With exactly two nonzero shifts, choose the two identical paired roots (\(n^2\)) and one complete nonzero chord (\(n^2\)). Equality of the actual \(f\) totals prescribes one nonzero or zero score difference for the remaining chord. For a nonzero score, the difference factorization first specifies the actual raw difference up to divisor-many possibilities and then solves a nonconstant quadratic, uniformly \(M^{o(1)}\) choices. For score zero and a nonzero raw difference, use
+\[
+ a(x^2+xy+y^2)+b(x+y)+c=0,
+\]
+which confines both raw endpoints to an \(O_f(1)\) fixed box, by a definite quadratic form. Exactly one nonzero raw shift has at most \(O_f(1)\) such zero-score chords and three identical pairs, while all-zero shifts give \(n^4\) ordinary diagonal words. This covers every repeat without invoking a proper-stock hypothesis.
 
 ## What this buys for the native label
 
