@@ -3,6 +3,7 @@
 from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import product
+from random import Random
 
 
 def row(x):
@@ -116,6 +117,74 @@ def check_actual():
     print("checked divisor averaging of the nonzero modular guard and signed owner clipping")
 
 
+
+def check_single_and_conic():
+    rng = Random(20261212)
+    single = 0
+    line = 0
+    for p in (7,11,13,17,23):
+        a, b, c, e = 2, -3, (3 if p % 3 == 1 else 5), 1
+        inv2, inv3a = pow(2,-1,p), pow(3*a,-1,p)
+
+        def f(x):
+            return (((a*x+b)*x+c)*x+e)%p
+
+        for P1 in range(1,p):
+            table = defaultdict(set)
+            for Q1,Q2 in product(range(p),repeat=2):
+                ell,m,u,hm,hp=row((P1,0,Q1,Q2))
+                rr=(hp-hm)%p
+                if rr:
+                    v=score((P1,0,Q1,Q2),f)%p
+                    table[(v,rr)].add((Q1,Q2))
+            for (v,rr), targets in table.items():
+                rec = set()
+                for u in range(1,p):
+                    C=rr*pow(3*P1,-1,p)%p
+                    mm=C*pow(u,-1,p)%p
+                    tt=P1-u
+                    h=a*(tt**3+3*tt*mm*mm)+2*b*(tt*tt+mm*mm)+4*c*tt+8*e
+                    if (h-4*(f(P1)+f(0)-v))%p == 0:
+                        rec.add(((tt+mm)*inv2%p,(tt-mm)*inv2%p))
+                assert len(rec)<=5 and rec==targets
+                single += 1
+
+        for sig in (-1,1):
+            known=[]
+            slopes = [k for k in range(1,p) if (k**3 - sig) % p == 0]
+            for _ in range(240):
+                P1,P2,R1,R2,qX,qY=(rng.randrange(p) for _ in range(6))
+                if P1!=P2 and R1!=R2:
+                    known.append((P1,P2,R1,R2,qX,qY))
+            for k in slopes:
+                h=b*(k-1)*inv3a%p
+                P1,P2,qX=1,3,4
+                R1,R2,qY=((k*x+h)%p for x in (P1,P2,qX))
+                known.append((P1,P2,R1,R2,qX,qY))
+            for P1,P2,R1,R2,qX,qY in known:
+                lx,ly,sx,sy=P1-P2,R1-R2,P1+P2,R1+R2
+                target=f(P1)+f(P2)-sig*(f(R1)+f(R2))-f(qX)+sig*f(qY)
+                pairs=[]
+                for s,t in product(range(p),repeat=2):
+                    if (f(s)-sig*f(t)-target)%p:
+                        continue
+                    aX=(qX-s)*(sx-qX-s)
+                    aY=(qY-t)*(sy-qY-t)
+                    if (lx*aX-sig*ly*aY)%p==0:
+                        pairs.append((s,t))
+                if len(pairs)>6:
+                    line+=1
+                    options=[]
+                    for k in slopes:
+                        h=b*(k-1)*inv3a%p
+                        psi=lambda x: (k*x+h)%p
+                        if (R1,R2)==(psi(P1),psi(P2)) and qY in (psi(qX),psi(sx-qX)):
+                            options.append((k,h))
+                    assert options, (p,sig,(P1,P2,R1,R2,qX,qY),pairs)
+    assert line>=12
+    print(f"{single} exact (v mod p,r mod p) single-read cells, {line} genuine common-line exceptional fixtures")
+
 if __name__ == "__main__":
     check_actual()
     check_modular()
+    check_single_and_conic()
