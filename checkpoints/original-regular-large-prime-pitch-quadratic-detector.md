@@ -2,22 +2,22 @@
 
 **PROVED for the stated raw-row family. The unrestricted moment remains OPEN.**
 Let \(f\in\mathbb Z[X]\) have fixed degree three. Suppose \(X\subset[-M,M]\cap\mathbb Z\)
-is covered by at most \(K\) raw arithmetic rows, each of length at most \(K\),
-and \(M\le K^{4+o(1)}\). For every nonsingleton row of original pitch \(D_i\)
-there is a prime \(p_i\ge K^{3-o(1)}\) dividing \(D_i\) with
+is covered by at most \(K\) raw arithmetic rows, each of length at most \(K\).
+Fix \(\beta\ge2\). For every nonsingleton row of original pitch \(D_i\)
+there is a prime \(p_i\ge K^{\beta-o(1)}\) dividing \(D_i\) with
 \(D_i/p_i\le M^{o(1)}\). Assume the regular-offset condition of
 [the tilted-moment estimate](https://github.com/Su-long-ai/math/blob/6875c49c/checkpoints/original-regular-offset-tilted-moment-strip.md),
 namely \(\gcd(D_i,(3ar_i+b)f'(r_i))\le M^{o(1)}\) for \(f=aX^3+bX^2+cX+e\).
 For arbitrary weights \(|w_x|\le1\) the complete moment satisfies
 \[
              \int_{\mathbb T}\left|\sum_{x\in X}w_xe(\theta f(x))\right|^8
-                         \ll M^{o(1)}K^{115/11}.                       \tag{1}
+                         \ll M^{o(1)}K^{\max(10,\,11-2\beta/11)}.                       \tag{1}
 \]
-Here all subpower hypotheses can equivalently be imposed with sufficiently small fixed powers for each requested \(M^\epsilon\) upper loss. In particular at \(K\asymp\sqrt{|X|}\) this gives exponent \(115/22\) on this family, compared with \(21/4\) from the earlier high-tail tilted test and \(59/11\) there on all shells. It is not an inverse for arbitrary sparse sets.
+Here all subpower hypotheses can equivalently be imposed with sufficiently small fixed powers for each requested \(M^\epsilon\) upper loss. At \(K\asymp\sqrt{|X|}\), the fifth scale follows for \(\beta\ge11/2\), including different large primes on every row. The exponent \(115/22\) at \(\beta=3\) is weaker than the independent [common-pitch exceptional-amplitude method](https://github.com/Su-long-ai/math/blob/455e0557/checkpoints/original-short-slope-common-pitch-amplitude.md); the new bound improves on \(26/5\) only when \(\beta>33/10\). It is not an inverse for arbitrary sparse sets.
 
 ## A prime-congruence sampling lemma
 
-Let \(p\gg K^2\) be prime, \(1\le T\ll K\), and
+Let \(p>K\) be prime, \(1\le T\ll K\), and
 \(J(t)\in\mathbb F_p[t]\) a polynomial of degree exactly two.
 For \(t\) in an interval of \(K\) integers, count the distinct \(t\) with
 \[
@@ -81,16 +81,22 @@ actual progression span \(H\) satisfies
 \[
       H\ll \min(K,1+N_*/p_{\min}),\qquad H^3\ll M^{o(1)}N_*.
 \]
-For the second inequality use \(N_*\gg p_{\min}\) (two hits in one row)
-and \(N_*^2/p_{\min}^3\le K^{-1+o(1)}\). Thus *on every shell* the cited
-planar-strip condition holds with no chunk splitting and at most \(K\)
-test rows.
+For the second inequality, take the actual row attaining the maximum span
+\(H\): its two extreme hits give \(N_*\gg p_{\min}(H-1)\). Hence
+\(H^3/N_*\ll K^2/p_{\min}\le K^{o(1)}\), with no restriction on \(M\)
+relative to \(K\). Thus *on every shell* the cited strip condition holds
+with no chunk splitting and at most \(K\) test rows.
 
-Partition rows according to their large prime, and write \(G_p\) for
-the genuine subset in a group. Distinct \(G_p\)'s are disjoint:
-\(D_i\le2M\) for a nonsingleton, whereas the product of any two possible
-large primes is \(>2M\). In every group all actual roots lie in at most
-\(K\) rows of common step \(p\), each of length \(O(1+M/p)\le K^{1+o(1)}\).
+For a fixed requested height loss, first dispose of \(K\le M^{\epsilon/2}\)
+using the trivial \(M^{o(1)}K^{12}\) bound (after earmarking the
+necessary part of the loss). Otherwise \(M\le K^{O_\epsilon(1)}\),
+and all cofactors and stipulated losses can be taken small powers
+of \(K\). Partition rows according to their large prime, and write
+\(G_p\) for the genuine subset in a group. A row cannot contain two
+possible large primes in its pitch: its cofactor \(D_i/p_i\) is
+smaller than \(p_{\min}\). Thus these groups are disjoint. Replace
+each original row of the group by a common step-\(p\) row with the
+same start, of length \(1+(K-1)D_i/p\le K M^{o(1)}\).
 On an angle where any \(F_{G_p}\) has modulus at least \(|F_*|/4\),
 use the complete [common-pitch moment](https://github.com/Su-long-ai/math/blob/6875c49c/checkpoints/original-common-pitch-raw-rows-square-root-eighth.md)
 for that group and sum over groups. In each terminal state
@@ -142,10 +148,19 @@ The same \(K^3\) Jensen inequality and at most \(K\) test rows now cost
 the displayed powers of \(n_*\), bounded by the corresponding powers
 of \(K^2\) up to \(M^{o(1)}\). With \(H\le K\) the decisive term is
 \[
-      K^4 K^{54/11} K^{12/11} K^{-6/11} K=K^{115/11}.
+      K^4 K^{54/11} K^{12/11} K^{-2\beta/11}K=K^{11-2\beta/11}.
 \]
+The diagonal and all smaller terms cost at most \(M^{o(1)}K^{10}\).
 The earlier divisor, terminal threshold, and dyadic-shell losses can
 be taken arbitrarily small height powers. This proves (1).
+
+A limited relaxation of regularity is also immediate. One may let
+\(M^{o(1)}\) of the large-prime groups contain singular rows and
+delete those particular rows before applying the argument. Each such
+group still has the same common-step cover, and its eighth moment is
+at most \(M^{o(1)}K^{10}\), so subpower many exceptional groups can be
+assembled with (1) by Minkowski. This is not a bound when a positive
+power of distinct large primes supports singular rows.
 
 There is also a purely local composite-modulus version of the sampling
 step. If \(D\) replaces \(p_i\) and the complementary pitch is \(D_j\),
