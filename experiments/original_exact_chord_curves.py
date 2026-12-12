@@ -92,7 +92,7 @@ def actual(A, a, b, c, p):
             # Irreducible conic F(X,Y) = Y^2 + X - B^2 - S (not a graph Y=H(X)).
             assert (t*t+s-B*B-S) % z == 0
             # Choose an affine line, checking its zero tail separately.
-            lam = -(x*x-x*y+y*y) if (v&1) else 2
+            lam = -(x*x-x*y+y*y) if (abs(x)&1) else 2
             tail = (B+lam*S)-(t+lam*s)
             if tail:
                 assert tail % z == 0
