@@ -125,6 +125,73 @@ The same repetition deletion works: if both exact interior \(A\)-matched gaps ar
 
 These shallow exact or affine congruence topologies are not a source-only integer receiver at resolution \(q\asymp n\); they permit repeated residue labels and many physical lifts.
 
+
+### A full factor of \(D\) from the score Fourier frame
+
+For **distinct ordinary primes** \(A=p,B=q\) not dividing the cubic leading coefficient, the preceding estimates improve to
+\[
+ \int\operatorname{tr}((UU^*)^4)\ \gg\ T_8/D^3,\qquad
+ \int\operatorname{tr}(P(v)W P(v+\xi)W^*)\,dv\ \gg\ H(\xi)/D^3
+ \tag{15}
+\]
+with an appropriate fixed monomial \(W\) in the second statement. The endpoint rule of this new \(W\) is described below; it is not in general an affine shift of the *raw* residues. Neither bound uses the critical low-fold hypothesis. They remain true if the actual raw set was trimmed separately in each bank.
+
+Here is the exact finite-dimensional argument. Label each actual row \(r\bmod p\) by the **pair** \((f(r)\bmod p,j_r)\), where \(j_r\in\{0,1,2\}\) distinguishes the at most three raw preimages of a given score residue. Label the columns similarly over \(q\). Add zero rows and columns to fill these spaces, rather than merging different raw residues. For each \(a\bmod p\), let \(\phi_a\) be the unit row vector whose entries are \(e_p(-as)/\sqrt{3p}\), where \(s\) is the score label, and let \(\psi_b\) similarly have entries \(e_q(bt)/\sqrt{3q}\). Each family is orthonormal. Then on the original true roots
+\[
+     \phi_a^*U(v)\psi_b
+            =(3\sqrt D)^{-1}F(v+a/p+b/q).                         \tag{16}
+\]
+In particular all \(D\) distinct shifts of the true scalar angle appear. If \(V\) is the matrix of these entries, \(\sum_{a,b}|V_{ab}|^8\le\operatorname{tr}((VV^*)^4)\le\operatorname{tr}((UU^*)^4)\): the first follows by applying the row square-sum bound and then convexity on the diagonal of \(VV^*\); the second is compression by isometries in Schatten norm. Integrating (16) gives the first (15), since the normalized integrals of all shifted factors are \(T_8\).
+
+For the mixed estimate, put \(U'=U(v+\xi)\), \(P'=(U'U'^*)^2\). Bessel over the orthonormal column tests and convexity give, separately at each \(a\),
+\[
+ \sum_b |\phi_a^*U\psi_b|^4\,|\phi_a^*U'\psi_b|^4
+ \le \|U^*\phi_a\|^4\,\|U'^*\phi_a\|^4
+ \le (\phi_a^*P\phi_a)(\phi_a^*P'\phi_a).
+\]
+Let \(W\) range over a cyclic shift of the row **score** label \(s\) by a uniform \(d\bmod p\) and the nine Weyl monomials on its three preimage colors. Its conjugation average first removes off-diagonal score Fourier blocks and then depolarizes each color block. Consequently the average trace in (15), pointwise at the two original angles, is
+\[
+           \tfrac13\sum_a\operatorname{tr}(P_{aa})
+                             \operatorname{tr}(P'_{aa}),
+\]
+which is at least a third of the sum of the rank-one tests above. The summands of the unaveraged trace are pointwise nonnegative **as a whole**, by product positivity for PSD matrices. Integrating (16) simultaneously at \(v\) and \(v+\xi\), and choosing the best fixed \(W\), proves (15).
+
+The expansion still has four exact original raw \(q\) joins and two exact interior raw \(p\) joins. The two endpoint \(p\) joins use the selected monomial permutation on \((s,j_r)\) and its inverse, with corresponding score offsets \(d,-d\) and bounded-order color characters. Empty padded rows never add records. Thus from one side of either endpoint the other actual raw row, if present, is known; it need not equal the first raw row. The real factor \(e(\xi d_{\rm second})\) remains on the original integer path score. We neither replace \(\xi\) with a nearby rational nor delete the color characters from the signed bound.
+
+With \(p=n^{\alpha+o(1)},q=n^{\beta+o(1)}\) in independent prime dyads, put \(\kappa=\alpha+\beta\). The bank has \(n^{\kappa-o(1)}\) pairs. In both cases the same repeated-root and exact-gap multiplicity arguments above apply. Thus \(T_8\ge n^{5+\delta}\), or \(H(\xi)\ge n^{5+\delta}\), gives at least \(n^{5+\delta-2\kappa-o(1)}\) distinct proper original records for \(\kappa<\delta/2\). In the mixed case the assertion on weights is the original bank-signed integral after paying bad records, not the same sign after suppressing repeated bank labels.
+
+### Near \(\kappa=1/2\): regular actual CRT labels without low folds
+
+Write \(B_0\) for \(T_8\) in the exact case and \(H(\xi)\) in the mixed case. Suppose \(B_0\ge n^{6-\lambda}\), \(0\le\lambda<1\), choose \(0<\alpha<\beta\), and require
+\[
+ \kappa<(1-\lambda)/2,\qquad
+ \alpha>\lambda+5\tau,\qquad \beta-\alpha>\lambda+5\tau ,
+ \tag{17}
+\]
+where \(\tau>\lambda/6\) is sufficient in the scalar case and \(\tau>\lambda/3\) in the mixed case. Quantities are fixed with strict margins. This allows \(\kappa\) arbitrarily close to \(1/2\) when \(\lambda\) is sufficiently small. The proper records from (15) can then be taken with four distinct original \(q\)-columns and at least three distinct *target-side* \(p\)-rows.
+
+First, for almost every prime pair, directly averaging genuine nonzero raw differences gives
+\(\sum_{r\bmod d}|X_r|^2\le L n^2/d\) simultaneously for \(d=p,q,D\), with \(L=n^{o(1)}\). The diagonal is harmless, and each nonzero polynomial-height difference is in only divisor-many banks. Trimming original roots in classes exceeding \(L n^{1+\tau}/d\) removes at most \(n^{1-\tau+o(1)}\) roots. If \(G\) is the remaining character sum, the elementary fourth moment gives \(\|F-G\|_8\le L|X\setminus X_{\rm good}|^{3/4}\). The \(L^8\) triangle inequality preserves \(T_8\) if \(6\tau>\lambda\). In the mixed case use
+\[
+ \|F(v)F(v+\xi)-G(v)G(v+\xi)\|_4
+      \ll L n^{3/2-3\tau/4}=o(H(\xi)^{1/4}).
+\]
+Only actual surviving roots are used in \(U\). Their \(p\)-row, \(q\)-column and \(D\)-cell caps are respectively \(d_A=L n^{1+\tau}/A\), \(d_B=L n^{1+\tau}/B\), and \(\mu=L n^{1+\tau}/D\). We may omit the bounded initial set outside the monotone tail of the fixed cubic too.
+
+Order the eight edges cyclically \(x_1,y_1,\ldots,x_4,y_4\), with positive \(x_i\), negative \(y_i\), and exact \(q\) match between \(x_i,y_i\). Prescribing a \(p\)-row in the prefix includes applying the selected endpoint permutation or its inverse where present. Fixing any six true roots and leaving an opposite-sign pair on a proper octet costs \(L\) completions by the binary cubic divisor bound, because the score difference there is nonzero. For a repeated \(q\)-label, choose a cyclic order so two visits to it lie among the three \(q\)-joins seen in the consecutive six-edge prefix. Then at least one of the two post-initial choices of \(x_i\) has both residues prescribed instead of just its \(p\)-row. Counting the other prefix roots gives at most
+\[
+       L n d_B^3 d_A\mu
+                 \le L n^{6+5\tau}/(A^2B^4)
+\]
+bad proper records per bank. For at most two distinct actual target \(p\)-rows, \(x_1\) already reveals the \(p\)-row of \(y_4\) through its prescribed join. Reading the \(p\)-labels of \(y_1,y_2,y_3\) in order, at least twice the row must be one previously seen. Those two \(q\)-column choices can be charged at \(\mu\), giving
+\[
+       L n d_A^2 d_B\mu^2
+                 \le L n^{6+5\tau}/(A^4B^3).
+\]
+We do not count the transformed endpoint labels as true raw coincidences. Both costs are power-smaller than \(B_0/D^3\) by (17), also when bounding the absolute deletion from the mixed signed sum. Global repeated-root removal as above now yields at least \(n^{6-\lambda-2\kappa-o(1)}\) distinct proper original records with these actual regularities. At critical height and \(\kappa>1/3\) this is compatible with the degree-six determinant below: discard at most one target slot to get three distinct residues at both primes, and the first target has at most \(\mu\) genuine choices. This supplies regular cells, **not** the needed early affine line.
+
+The finite [score Fourier regression](https://github.com/Su-long-ai/math/actions/runs/49030606253/job/150813423830) on source \(\texttt{3e1ef101}\) checked 334 genuine shifted scalar entries on three CRT grids and 153 score/color Weyl trace terms, including a nonpermutation cubic and a negative true lag. The proof above, rather than that finite check, is the source of the exponents.
+
 ### An unconditional affine receiver in the two actual raw moments
 
 Independently of CRT, fix any five of the eight true roots, with remaining signs \(+,-,+\) or their simultaneous negative. An arbitrary real affine line in the two **whole signed raw moments** \((\Delta_1,\Delta_2)\) may be chosen after these five roots. It admits at most \(L\) proper completions with a prescribed actual cubic score equation. A vertical line fixes the first raw moment and uses the first identity of §4; the exceptional reflected positive pair has fixed raw sum \(-2b_{\rm orig}/(3a_{\rm orig})\), hence at most \(O_f(1)\) possibilities for \(X\subset[1,M]\). A nonvertical line either meets just one possible integer raw-moment pair (use the unshifted quadratic receiver) or its slope and offset are rational of polynomial height because two distinct integer pairs on it have coordinates of polynomial height. It then reduces to the quadratic case of §4 with a possibly adaptive rational tilt. This yields the absolute bound \(L J n^5\) for a menu of \(J\) such affine lines chosen from the corresponding five roots. No supply of an early small line menu is claimed.
