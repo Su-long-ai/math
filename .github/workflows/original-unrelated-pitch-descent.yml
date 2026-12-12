@@ -1,0 +1,17 @@
+name: Original unrelated-pitch descent
+on:
+  push:
+    paths:
+      - "checkpoints/original-unrelated-pitch-terminal-descent.md"
+      - "experiments/original_unrelated_pitch_descent.py"
+      - ".github/workflows/original-unrelated-pitch-descent.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_unrelated_pitch_descent.py
