@@ -245,3 +245,82 @@ conditions used. The height remains \(O_r(pB^{r-1})\).
 This attains the \(r+(2r-1)\) linear readings available from the
 two moment vectors. It is a growing-\(C\) obstruction, not a
 counterexample at one fixed \(C\) to all proposed finite lengths.
+
+### 6. A matching random-set threshold, not a worst-case upper bound
+
+Fix \(C>1\), \(\ell\ge4\), and take a uniformly random \(m\)-subset
+of \([N]\), \(N=\lfloor m^C\rfloor\). If \(2\ell>3C\), it contains with
+probability \(1-o(1)\) two \(\ell\)-element shores with **all \(2\ell\)
+roots distinct**, equal first and second moments, and unequal cubics.
+If \(2\ell<3C\), with probability \(1-o(1)\) there is no such cubic
+defect at any order \(\le\ell\), even allowing repeated roots. The
+equality case is not claimed. This contrasts the deterministic
+construction with generic inputs at the same asymptotic line.
+
+**Full interval.** Cauchy--Schwarz gives \(\gg_\ell N^{2\ell-3}\)
+ordered pairs with equal lower moments, whereas the
+[main Vinogradov bound](https://arxiv.org/abs/1708.01220) gives
+\(O_{\ell,\epsilon}(N^{\ell+\epsilon}+N^{2\ell-6+\epsilon})\)
+with equal cubic as well. For a specified within-shore repeat,
+merge the repeated variable with coefficient \(\pm2\).
+For any \(r\ge6\) nonzero integer coefficients \(c_i\) and any
+pinned right-hand sides, quadratic orthogonality, Hölder, and
+\(\int |F_2|^6\ll_\epsilon N^{3+\epsilon}\), \(|F_2|\le N\)
+give \(O_{r,\epsilon}(N^{r-3+\epsilon})\), where
+\(F_2(\alpha,\beta)=\sum_{x=1}^N e(\alpha x+\beta x^2)\).
+Multiplication by each nonzero \(c_i\) preserves torus Haar measure.
+For a specified cross-shore repeat the merged coefficient is
+zero; sum its value freely and apply the same bound to \(2\ell-2\)
+variables. Both kinds of repeats cost \(O(N^{2\ell-4+\epsilon})\).
+There are therefore \(\gg_\ell N^{2\ell-3}\) different \(2\ell\)-sets
+supporting a genuine witness (there are only boundedly many orders
+and splits of each support).
+
+**Pinned signs.** Once roots are required to be distinct, any
+inhomogeneous first-two-moment system in \(r\ge3\) remaining
+\(\pm1\) variables has at most \(O_{\ell,\epsilon}(N^{r-3+\epsilon})\)
+solutions. Freeze all but three. For equal signs write
+\[
+ U=3u-S,\quad V=3v-S,\quad
+ U^2+UV+V^2=(9T-3S^2)/2,
+\]
+where \(S=u+v+w,\ T=u^2+v^2+w^2\). A nonzero right-hand side has
+divisor-many representations in the Eisenstein integers; zero
+allows only the all-equal case. For mixed signs (reverse all and
+rename as needed), \(u+v-w=S,\ u^2+v^2-w^2=T\) give
+\(-2(u-S)(v-S)=T-S^2\). A zero right-hand side would give \(w=v\)
+or \(w=u\), excluded; otherwise use the divisor bound. When
+\(r=2,1,0\) there are \(O(1)\) solutions: opposite equal-magnitude
+coefficients at zero first-moment difference would force a repeat,
+and in all other two-variable cases elimination leaves a nonconstant
+linear or quadratic polynomial.
+
+**Second moment.** Use a Bernoulli subset of rate \(q=m/(2N)\);
+let \(Z\) be the number of successful supports. Pairs of supports
+overlapping in \(t\ge1\) variables (sign choices bounded) have
+at most \(O_{\ell,\epsilon}(N^{2\ell-3+\epsilon}F_{2\ell-t})\) possibilities,
+where \(F_r=N^{r-3+\epsilon}\) for \(r\ge3\) and \(F_r=1\) otherwise.
+They contribute with probability at most \(q^{4\ell-t}\); disjoint
+events are independent. Since \(\mathbb{E}Z\gg N^{2\ell-3}q^{2\ell}\),
+the normalized variance contributions are bounded by constants
+times \(N^{2\epsilon}m^{-t}\) for \(r\ge3\) and by
+\(N^{3-r+\epsilon}m^{-(2\ell-r)}\) for \(r=2,1,0\). Each tends to zero:
+\(2\ell>3C\), \(C>1\), \(\ell\ge4\), and choose \(\epsilon>0\) sufficiently small depending on the
+strict margins.
+Thus \(Z>0\) with high probability. The Bernoulli set has size at
+most \(m\) with high probability; extend it uniformly at random
+to size \(m\). The resulting \(m\)-set is uniform by permutation
+invariance (on the negligible overshoot event one can draw a
+fresh uniform \(m\)-set), and the witnessed property is monotone.
+
+**Subcritical first moment.** Cancel common roots across shores
+and merge repetitions. There are finitely many signed multiplicity
+patterns at order \(\le\ell\), with distinct support size \(r\).
+There is no nonzero lower relation on \(r\le3\) by Vandermonde.
+For \(r\ge6\) the weighted \(L^6\) bound above gives
+\(O(N^{r-3+\epsilon})\) possible supports, hence expectation
+\(O(m^r N^{-3+\epsilon})=o(1)\) in a uniform \(m\)-set when
+\(2\ell<3C\). For \(r=4,5\), freeze all but two and solve the
+same nondegenerate weighted equations with a distinctness test.
+The resulting expectation \(O(m^r/N^2)=o(1)\) follows from
+\(C>2\ell/3\ge8/3\).

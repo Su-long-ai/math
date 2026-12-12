@@ -194,7 +194,44 @@ def even_regression():
     return total
 
 
+def pinned_triple_checks():
+    """Check the actual norm/product fibres, no same-root allowance."""
+    r0 = range(-12, 13)
+    cases = 0
+    for s in (1, -1):
+        for u in r0:
+            for v in r0:
+                for w in r0:
+                    S, T = u + v + s * w, u**2 + v**2 + s * w**2
+                    if s == 1:
+                        U, V = 3 * u - S, 3 * v - S
+                        assert 2 * (U**2 + U*V + V**2) == 9*T - 3*S**2
+                        if 9*T == 3*S**2:
+                            assert u == v == w
+                    else:
+                        assert -2*(u-S)*(v-S) == T-S*S
+                        if T == S*S:
+                            assert len({u, v, w}) < 3
+                    cases += 1
+    for a in range(-5, 6):
+        for b in range(-5, 6):
+            if not a*b:
+                continue
+            counts = {}
+            for u in r0:
+                for v in r0:
+                    if u == v:
+                        continue
+                    key = (a*u + b*v, a*u*u + b*v*v)
+                    counts[key] = counts.get(key, 0) + 1
+                    cases += 1
+            assert max(counts.values()) <= 2
+    return cases
+
+
 def main():
+    cases = pinned_triple_checks()
+    print(f"verified pinned quadratic fibres: {cases} exact cases")
     coefficient_checks()
     block_coefficient_checks()
     n = 0
