@@ -47,3 +47,23 @@ If both \(J_1,J_2\) are nonzero and \(T_1,T_2\) are not proportional, a nonconst
 In all genuine exceptional menus one \(k_1\) or \(k_2\) has only \(n^{o(1)}\) choices. Restore the full mainline nonzero polynomial with \(k_3\), still paying only \(H^3|K_2|^2 n^{o(1)}\). Thus for every fixed \(\beta>10/11\) a power-small raw deletion forbids the linearly-dependent cube for every row, with useful slack for any prescribed dictionary of such pairs smaller than the margin \(p/m^{10}\) by a power. One example is \(h_3=h_1+h_2\), where the base and shifted face have a genuinely repeated vertex. This does **not** apply to a dependence chosen with arbitrary coefficients after seeing the cube.
 
 These statements are local sharpening of row deletions. They do not give a positive density of progression patterns in a general raw digit set, much less a scalar moment closure.
+
+## 3. Keeping one real auxiliary colour permits earlier prime scales
+
+One can trade off the all-row conclusion against one genuine raw colour exactly as in the mixed-colour constructions. Pick a typical distinct prime \(s\asymp m^\gamma\), with \(\gamma<1\) fixed and close to one, and put all vertices in one genuine common class \(a_s\bmod s\). The real colour and \(p\) predate the chosen row and its pattern. The needed simultaneous projections in fixed score folds are:
+* at \(p^2s^2\), at least \(p^2s^2 n^{-o(1)}\) genuine classes;
+* at \(p^3s^2\), at least \(n^{2-o(1)}\) genuine classes if \(3\beta+2\gamma(1-\beta)>2\).
+
+To obtain these without assuming independence, fix largest real score fibres at \(p^2,p^3\), normalize them, then choose \(s\) typical at the second power for those two fixed low-fold sets; lift by one representative at the outer \(p\)-power. If \(p^3\) alone is above the \(n^2\) scale it already supplies the second bound. Thus each actual \(k\in K_2\) residue modulo \(s^2\) has at most \((m/s)^2n^{o(1)}\) genuine choices, and each joint \(k\bmod p s^2\) fibre has only \(n^{o(1)}\) choices. The standard raw second-moment averaging is simultaneously available for the paired cells \((r,a_s)\).
+
+For the initial top raw carry \(J\), equality of the real \(s\)-colours gives \(s\mid J\), and comparison of the true Taylor formula at \(a_s\) gives
+\[
+     k=\Delta f/p^2\equiv f'(a_s)J\bmod s^2.
+\]
+When \((2-\gamma)(1-\beta)<\beta\), every possible nonzero \(J\) is nonzero modulo \(p\), because \(J/s\) has magnitude \(O(H/s)<p\). As in the single-prime general row argument, each \(J,k\) prices at most two \(r\bmod p\). For each \(a_s\) the entire early nonzero-raw-carry budget is therefore
+\[
+                   (H/s)(m/s)^2 n^{o(1)}=m^{4-3\gamma+o(1)}. 
+\]
+The top raw lift vanishes on all remaining genuine cells. Each complementary two-face \(c_i\) is likewise a multiple of \(s\), and its true reading \(k_i\) is constrained by \(k_i\equiv f'(a_s)c_i\bmod s^2\), since its raw alternating difference is \(p^2 c_i\). The true top \(\Delta f\) is now divisible by \(p^3s^2\): its \(p^3\)-divisibility was already known, and at \(a_s\) its true linear raw term vanishes, leaving an \(s^2\) factor. The new \(v\)-menu has subpower size, not an assumed integer zero.
+
+Thus the earlier proofs can be run in the same colour with each independent \((c_i,k_i)\)-budget replaced by \(m^{4-3\gamma+o(1)}\). For \(\gamma\) close enough to one this rejects four-term progressions at any fixed \(\beta>1/2\), cubes with two equal directions at any fixed \(\beta>2/3\), and general three-cubes at any fixed \(\beta>3/4\), all **within** each remaining true colour cell. Formula (2) with a prescribed dependency costs \(m^{10-7\gamma+o(1)}\): it removes one \((m/s)^2\)-factor in the generic case, while a specified \(k_i\bmod p\) in the exceptional case now uses the joint \(p s^2\) fibre. This can trade off less colouring against the same \(\beta>3/4\) endpoint. None of these coloured conclusions forbids patterns whose vertices lie in different colours; the typical retained population per cell is only \(m/s\) and the quantitative slack and pattern supply must be checked separately.
