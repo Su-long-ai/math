@@ -1,0 +1,17 @@
+name: Original common-pitch score row transfer
+on:
+  push:
+    paths:
+      - "checkpoints/original-common-pitch-score-rows-cube-root-transfer.md"
+      - "experiments/original_common_pitch_score_rows.py"
+      - ".github/workflows/original-common-pitch-score-rows.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_common_pitch_score_rows.py
