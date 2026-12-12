@@ -1,0 +1,17 @@
+name: Original all-grid kernel and raw square lifting
+on:
+  push:
+    paths:
+      - "checkpoints/original-critical-all-grids-and-raw-square-lifting.md"
+      - "experiments/original_critical_mixed_grids.py"
+      - ".github/workflows/original-critical-mixed-grids.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_critical_mixed_grids.py
