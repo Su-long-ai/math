@@ -113,3 +113,16 @@ There is a conditional high-degree alternative on the actual rough-pair-sum port
   \left(1+\frac{h+D\log(2M)+D\log(D+2)}{\log(2M)}\right)^{O_\theta(1)}.       \tag{5}
 \]
 For each such \(U\), \(C(U,V)\) gives \(D\) choices of \(V\) unless it is one of the at most \(D\) full vertical lines, and a fixed \(t,V\) determines \(w\), then (1) fixes \(x,y\). The exceptional \(t\)'s and the whole vertical sector each cost \(O(D)L n\). This proves the repeated curve occupancy at \(M^\varepsilon\operatorname{poly}_\theta(D)L n\) on that rough portion if \(h\le\operatorname{poly}(D)\log(2M)\). One may swap \(U,V\) for the analogous other portion. No supply of genuinely rough \(U\) or \(V\) on the original stock is claimed. The geometry of arbitrary higher-degree curves in the two actual pair sums is not being asserted at \(L\operatorname{poly}(D)n\).
+
+## 8. Small source menus on the native prime incur no pointwise lift hypothesis
+
+Let \(p\asymp n\) be typical in (4) and in \(\sum_i m_i^2=W_p\ll L(T/p+n^4)\), with the actual old cells \(i=(z,s\bmod p)\). For each actual source \(P\), preselect any set \(\mathcal M(P)\) of at most \(J\) values of the two target residues \(\pi(Q)\bmod p\). No regularity in this dependence on all four actual source roots is needed. Write \(m_{i,\rho}\) for the number of actual targets in cell \(i\) with projected residue \(\rho\); these are literal integer multiplicities. Then the number of accepted native words is
+\[
+\begin{aligned}
+ \sum_i\sum_{P\in i}\sum_{\rho\in\mathcal M(P)}m_{i,\rho}
+ &\le \sqrt J\sum_i m_i\left(\sum_\rho m_{i,\rho}^2\right)^{1/2}\\
+ &\le \sqrt{J W_p}\left(\sum_{i,\rho}m_{i,\rho}^2\right)^{1/2}
+  \ll L\sqrt J\, n^2\sqrt{T/p+n^4}.                         \tag{6}
+\end{aligned}
+\]
+Refining the true \(z\) cells by the old mark can only decrease the projection collision sum in (4). The same argument works with any two actual target roots instead of this projection, using the ordinary two-root projection bound: choose the two matching actual prefix pairs with the typical \(p\)-congruences, then bound completions at the exact binary difference by \(T_4\) and Cauchy. Thus any source-early modular decoder that yields \(O(J)\) four-target residue tuples also fits (6) by projection, without a maximum actual residue multiplicity. Under \(T\ge n^{5+\delta}\), (6) is at most \(L\sqrt J\, n^{-\delta/2}(T/p)\). In particular \(J\le n^{\delta-\varepsilon}\) makes this sector power-small relative to the original native signal scale, including under any real physical phase or bounded weights. This is a **relative excess** upper, not an absolute \(Ln^5\) all-prime count on this sector. It does not supply the menus; it removes the separate pointwise lifting condition once the early menus genuinely exist.

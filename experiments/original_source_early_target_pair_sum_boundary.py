@@ -193,6 +193,16 @@ def check_projected_stock(A,kappa,signs):
                     assert difference==g(Q[-1])-g(P[-1])
                     assert (P[-1]==Q[-1])==(difference==0)
             for L in oldcells.values():
+                counts=Counter((proj(P)[0]%p,proj(P)[1]%p) for P in L)
+                cmass=sum(m*m for m in counts.values())
+                chosen=0
+                for P in L:
+                    u,w=proj(P)
+                    menu={(u%p,w%p),((u+P[-1])%p,(w+P[0])%p)}
+                    accepted=sum(counts[r] for r in menu)
+                    assert accepted**2<=2*cmass
+                    chosen+=accepted
+                assert chosen**2<=2*len(L)**2*cmass
                 if len(L)<2:
                     continue
                 retained=[P for P in L if P not in bad_by_z[z]]
