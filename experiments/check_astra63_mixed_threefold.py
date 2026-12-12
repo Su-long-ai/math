@@ -39,19 +39,29 @@ def run(q, kappa):
             for k in (2,3,4) for subset in I.combinations(range(4),k))
         (bad if exceptional else good).append(eta)
     assert good and bad
-    for eta in good[::max(1,len(good)//13)]+bad[::max(1,len(bad)//13)]+[(0,0,0,0),(0,1,0,1)]:
+    samples=good[::max(1,len(good)//13)]+bad[::max(1,len(bad)//13)]+[(0,0,0,0),(0,1,0,1),(0,0,0,1),(0,1,1,1)]
+    zero_stats=Counter()
+    max_nonzero=0.0
+    for eta in samples:
         nu=tuple((17+i*i+sum(eta)*i)%q for i in range(4))
         def G(x):
             return sum(a*t*t+b*t for a,b,t in zip(eta,nu,x))%q
         gc=Counter(map(G,X))
         direct=save_sum(roots,[gc[j] for j in scalars])
+        zero=1
+        for a,b in zip(eta,nu):
+            zero*=sum(roots[(a*t*t+b*t)%q] for t in scalars)
         via=0
-        for lam in scalars:
+        for lam in range(1,q):
             prod=roots[(-lam*z)%q]
             for a,b in zip(eta,nu):
                 prod*=sum(roots[(lam*t**3+a*t*t+(lam*kappa+b)*t)%q] for t in scalars)
             via+=prod
-        assert abs(direct-via/q)<1e-7
+        assert abs(direct-(via+zero)/q)<1e-7
+        max_nonzero=max(max_nonzero,abs(via/q)/(q**1.5))
+        zero_stats[sum(a==0 for a in eta)]+=1
+        if any(a==0 and b!=0 for a,b in zip(eta,nu)):
+            assert abs(zero)<1e-7
         if sum(a==0 for a in eta)<=2:
             assert abs(direct)<=20*q*q
     projective_samples=surface[::max(1,len(surface)//19)]
@@ -73,6 +83,7 @@ def run(q, kappa):
     assert line_count==3*len(ratios)**2
     print("smooth finite model q,kappa,z,size,good,bad,rational lines",
           q,kappa,z,len(X),len(good),len(bad),line_count)
+    print("nonzero lambda counts/zero-degree patterns/scale ratio", len(samples),sorted(zero_stats.items()),max_nonzero)
 
 
 if __name__ == "__main__":
