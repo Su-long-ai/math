@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 · All good primes above the 8/9 four-cube threshold (OPEN)
+
+[Centered Boolean lifting](checkpoints/original-centered-boolean-lifts-no-four-cube.md) removes the squareclass exception and improves \(12/13\) to \(8/9\) in the monochromatic four-cube obstruction. The leading constraints alone really miss the split case: [branch CI](https://github.com/Su-long-ai/math/actions/runs/49012369332/job/150754469057) checks 250 split coefficient fixtures where they pass but the next obstruction fails. No general sparse cube supply or scalar exponent-five upper follows.
+
 ## 2026-12-12 · Rigidity of true second digits in the critical low-fold model (OPEN)
 
 [The common score kernel](checkpoints/original-rigid-second-digit-lifts-and-cube-exclusion.md) forces a pair of exact integer Freiman lifts from the modular parabola for almost every \(p\asymp n^\beta,\ \beta>4/5\), outside power-small raw classes and after a subpower coloring. This forbids nonzero-step Boolean five-cubes and, at \(\beta>12/13,\ (2/p)=-1\), even four-cubes. The associated hereditary difference-set exponents are \(15/16,7/8\). [Branch regression](https://github.com/Su-long-ai/math/actions/runs/49010689366/job/150748889319) passed; no assertion of a cube supplier, unrestricted exponent-six power saving, or exponent-five closure.

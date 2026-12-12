@@ -1,0 +1,17 @@
+name: Original centered Boolean lift, split-prime obstruction
+on:
+  push:
+    paths:
+      - "checkpoints/original-centered-boolean-lifts-no-four-cube.md"
+      - "experiments/original_centered_four_cube.py"
+      - ".github/workflows/original-centered-four-cube.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_centered_four_cube.py
