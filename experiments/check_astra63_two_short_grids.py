@@ -60,6 +60,34 @@ def run(f, X, params):
     return proper, nonzero, matched, true_nonzero
 
 
+def product_decoder(f, X):
+    stats = defaultdict(list)
+    for a, b, c, d in product(X, repeat=4):
+        t0 = (b-a)**3 + (d-c)**3
+        t1 = (d-a)**3 + (b-c)**3
+        Delta = 3*(a-c)*(b-d)*(b+d-a-c)
+        assert t1-t0 == Delta
+        v = f(a)-f(b)+f(c)-f(d)
+        if Delta or (a != c and b != d and v):
+            key = v, Delta
+            stats[key].append((a,b,c,d))
+    translated = 0
+    for (v, Delta), V in stats.items():
+        if not Delta:
+            assert all(a+c == b+d for a,b,c,d in V)
+            continue
+        shapes = defaultdict(list)
+        for a,b,c,d in V:
+            shapes[(a-c,b-d,b+d-a-c)].append((a,b,c,d))
+        assert all(len(L) <= 2 for L in shapes.values())
+        for L in shapes.values():
+            w = L[0]
+            assert all(len({x-y for x,y in zip(u,w)}) == 1 for u in L)
+            translated += len(L) > 1
+    assert translated > 0
+    print("exact orientation-product fibres", len(stats), "two-translation shapes", translated)
+
+
 if __name__ == "__main__":
     X = (1, 2, 4, 6, 7, 9, 10, 12, 14, 17, 18, 19, 20, 22, 24, 26, 28)
     # Genuine nonzero true lag 6552: (12,10),(24,20) vs (9,1),(18,2).
@@ -70,3 +98,5 @@ if __name__ == "__main__":
     records = run(lambda x: x**3 + x, X, ((1, 30, 1), (1, 30, 1)))
     assert records[-1] > 0
     print("nonpure: proper, nonzero v, native matched, proper native nonzero A3 =", records)
+
+    product_decoder(lambda x: 2*x**3+3*x**2-5*x+1, tuple(range(-9, 9)))

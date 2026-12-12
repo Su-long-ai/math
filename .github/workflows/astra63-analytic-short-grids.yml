@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "notes/support-astra63-two-short-grids-true-signed-stock.md"
+      - "notes/support-astra63-true-orientation-difference-product.md"
       - "experiments/check_astra63_two_short_grids.py"
       - ".github/workflows/astra63-analytic-short-grids.yml"
   workflow_dispatch:
