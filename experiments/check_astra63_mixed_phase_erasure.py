@@ -53,3 +53,28 @@ print(f'Mixed {1}/{Pr} and pure {u}/{P} have different unmarked H: {hmix:.0f}, {
 print(f'Native {r}-dyad erasure gives {bmark:.0f}; both exact mode tables are identical.')
 print(f'Independent native {q} plus nonzero raw {r} chord: {sum(quota.values())} ledger entries, '
       f'{sum(w>0 for w in quota.values())} live nonzero modes; exact erasure of {v}/{r}.')
+
+# Genuine simultaneous two-axis erasure with one native binary match.
+r2, q2 = 11, 3
+u2 = pow(r2, -1, P)
+v2 = pow(P, -1, r2)
+assert u % p != u2 % p and (u2*r2+v2*P) % (P*r2) == 1
+r2_raw = Counter(f(x)-f(y) for x, y in product(X, repeat=2)
+                 if x != y and (x-y) % r2 == 0)
+quad = Counter()
+for h1, m1 in r_raw.items():
+    for h3,m3 in r2_raw.items():
+        quad[h1,h3] = m1*m3*sum(w*one[-h1-h3-d] for d,w in one.items()
+                                    if (h1+d) % q2 == 0)
+assert any(quad.values())
+def joint_bins(j1,j2):
+    out=Counter()
+    for (h1,h3),w in quad.items():
+        if w:
+            assert h1 and h3
+            out[(j1*h1 % Pr, j2*h3 % (P*r2))] += w
+    return out
+assert joint_bins(1,1) == joint_bins(u*r,u2*r2)
+print(f'Two live original slots across native q={q2}, raw marks {r},{r2}: '
+      f'{sum(quad.values())} entries, {sum(w>0 for w in quad.values())} exact score vectors, '
+      f'mixed and pure joint coefficient tables identical.')
