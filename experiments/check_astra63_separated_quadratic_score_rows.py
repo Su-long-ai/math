@@ -140,7 +140,50 @@ def modular_check():
     print("adaptively accepted modular determinant witnesses, exact-zero/nonzero:",total[False],total[True])
 
 
+def symmetric_check():
+    h=120
+    triples=[]
+    for t in range(h//10,h//5):
+        raw=(9*t**4,h**4-9*h*t**3,3*h**3*t-9*t**4)
+        assert min(raw)>0
+        scores=tuple(x**3 for x in raw)
+        assert sum(scores)==h**12
+        triples.append(scores)
+    points=[(sum(s*s for s in row),sum(s**3 for s in row)) for row in triples]
+    assert len(set(points))==len(points)
+    exact=zero=nonzero=0
+    for a,b in [(1,0),(0,1),(2,-3),(7,19),(-11,3)]:
+        for scores,(x,y) in zip(triples,points):
+            if not b:
+                shifted=(3*s-sum(scores) for s in scores)
+                assert sum(v*v for v in shifted)==9*x-3*sum(scores)**2
+                exact+=1
+                continue
+            u,v,w=(3*b*s+a for s in scores)
+            assert u**3+v**3+w**3 == 27*b*b*(a*x+b*y)+9*b*a*a*sum(scores)+3*a**3
+            assert (u+v+w)**3-u**3-v**3-w**3 == 3*(u+v)*(u+w)*(v+w)
+            exact+=1
+    for p in (5,7,11,13):
+        for a,b in product(range(p),repeat=2):
+            if a==b==0:
+                continue
+            book={}
+            for x,y in points:
+                book.setdefault((a*x+b*y)%p,[]).append((x,y))
+            for c in book.values():
+                if len(c)<3:
+                    continue
+                d=det([(1,x,y) for x,y in c[:3]])
+                assert d%p==0
+                zero+=d==0
+                nonzero+=d!=0
+    assert nonzero>0
+    print("Mahler exact three-score target fibre/identity checks/zero or nonzero modular line determinants:",
+          len(points),exact,zero,nonzero)
+
+
 if __name__=="__main__":
     markoff_check()
     modular_check()
+    symmetric_check()
     print("Finite exact ground truth only; the bank lift and receiver bounds are separate proofs.")
