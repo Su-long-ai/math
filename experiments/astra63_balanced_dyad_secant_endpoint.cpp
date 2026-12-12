@@ -252,6 +252,63 @@ void check_coherent_lifts(){
     }
 }
 
+I exact_lift_moment(const std::vector<I>& X,int linear){
+    std::map<I,int> two;
+    auto f=[linear](I x){return cube(x)+linear*x;};
+    for(I x:X)for(I y:X)++two[f(x)+f(y)];
+    std::vector<std::pair<I,int>> d;
+    d.reserve(two.size()*two.size());
+    for(const auto& [x,m]:two)for(const auto& [y,n]:two)d.emplace_back(x-y,m*n);
+    std::sort(d.begin(),d.end());
+    I T=0;
+    for(size_t i=0,j=0;i<d.size();i=j){
+        I w=d[i].second;
+        for(j=i+1;j<d.size()&&d[j].first==d[i].first;++j)w+=d[j].second;
+        T+=w*w;
+    }
+    return T;
+}
+void check_independent_lifts(){
+    std::mt19937 rng(90739);
+    for(I p:{41,59}){
+        const I J=cube(p);
+        std::vector<I> X;
+        for(I r=0;r<p;++r){
+            std::vector<I> options;
+            for(I t=(p+1)/2;t<=p;++t){
+                I x=r+p*t;
+                I a=mod(cube(x),J);
+                if(10*std::min(a,J-a)<J)options.push_back(x);
+            }
+            if(options.empty())for(I t=1;t<=p;++t){
+                I x=r+p*t;
+                I a=mod(cube(x),J);
+                if(10*std::min(a,J-a)<J)options.push_back(x);
+            }
+            assert(!options.empty());
+            std::uniform_int_distribution<size_t> pick(0,options.size()-1);
+            X.push_back(options[pick(rng)]);
+        }
+        I permutations=0;
+        for(I a:X)for(I b:X)for(I c:X)for(I d:X){
+            std::array<I,4> w{a,b,c,d}; std::sort(w.begin(),w.end());
+            I den=1;
+            for(size_t i=0,j=0;i<4;i=j){
+                for(j=i+1;j<4&&w[j]==w[i];++j)den*=j-i+1;
+            }
+            permutations+=24/den;
+        }
+        assert(permutations==24*p*p*p*p-72*p*p*p+82*p*p-33*p);
+        for(int b:{0,2}){
+            I T=exact_lift_moment(X,b);
+            assert(T>=permutations);
+            std::cout<<"independent residue-constrained lift p="<<p<<" b="<<b
+                     <<"; exact E8 "<<T<<" permutation "<<permutations
+                     <<" nonpermutation "<<T-permutations<<"\n";
+        }
+    }
+}
+
 int main(){
     constexpr int H=60;
     const std::array<int,6> primes{23,29,41,47,53,59};
@@ -426,6 +483,7 @@ int main(){
     std::cout<<"\n";
     check_deep_plant(transplanted_source,transplanted,transplanted_p,k);
     check_coherent_lifts();
+    check_independent_lifts();
     {
         constexpr I p=23;
         std::vector<std::vector<I>> options(p);
