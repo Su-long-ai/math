@@ -75,3 +75,67 @@ The true, positive average at the same angle is
 Thus (2) and the coefficient cap give \(n^{2-h\beta-o(1)}\) different nonzero true score shifts \(D\in q\mathbf Z\), each carrying \(n^{6-\beta-o(1)}\) marked tuples and \(\Re e(\theta D)\ge n^{-o(1)}\). This is physical shifted-score stock, **not** an assertion that the same tuples have original difference zero. At each such shift the tuples with an actual repeated root are at most \(O(nT_6)=n^{5+o(1)}\), since fixing the repeated true root leaves six slots and \(T_6\le T_4^{1/2}T_8^{1/2}\). Thus the shifted result also holds on actual proper tuples. For choices of \(h\) with \((h+1)\beta>2\) but \(\beta\ge1\), the binary-marked comparison uses a different diagonal exponent, and is not claimed here.
 
 The remaining missing step is a true parameter/receiver supply on original difference zero, or a relation tying the new genuine top-digit structure to the original third-point secant geometry. No nonzero score shift is substituted into the unshifted ledger.
+
+
+## 4. Real arcs cannot contain the new population at critical raw height
+
+Suppose also \(M=n^{2+o(1)}\) and the unweighted true raw additive energy \(E_+(X)\le n^{2+o(1)}\). Let \(h=2\) and fix \(2/3<\beta<1\). For every fixed constant \(C>0\) there is a fixed \(c>0\) such that, at almost every \(p\asymp P=n^\beta\), any real arc of length \(C/n^2\) contains at most \(B_0n^{-c}\) of the winners in (1), uniformly in the true angle \(\theta\) and in the position of the arc. In particular the \(B_0n^{-o(1)}\) winners occur in at least \(n^{c-o(1)}\) disjoint cells of a regular real mesh of spacing \(1/n^2\). The progression in §2 is not asserted to be a real-frequency interval.
+
+Here are the details, including the distinction between real ordering and residue ordering. Fix \(\kappa>0\) small enough that \(4-2\kappa>3\beta\) and \(\kappa<1\). The roots in \([1,n^{2-\kappa}]\) have cardinality at most \(n^{1-\kappa/4+o(1)}\): if there are \(k\), then their \(k^2\) ordered sums occupy \(O(n^{2-\kappa})\) integers and Cauchy gives \(k^4\ll n^{2-\kappa} E_+(X)\). Delete these roots, which changes every Fourier amplitude by at most \(n^{1-\kappa/4+o(1)}\). On the remaining positive roots the derivative of the fixed cubic has constant sign and magnitude \(\asymp_f x^2\), so every nonzero actual score chord \(D=f(x)-f(y)\) satisfies
+\[
+              n^{4-2\kappa+o(1)}\le |D|\le n^{6+o(1)}.
+\]
+In particular \(P^{\nu}\le |D|/P^3\le P^A\) for fixed \(\nu>0\) and \(A<\infty\). Uniformly in such a chord, the real phases \(D/k^3\bmod1\), over actual **integers** \(P\le k\le2P\), have discrepancy at most \(O(P^{-\nu_1})\) for a fixed \(\nu_1>0\). Indeed, for \(1\le m\le P^{\epsilon}\) with fixed small \(\epsilon>0\), put \(t=\log_P(m|D|/P^3)\) and \(j=\max(3,\lfloor t\rfloor+2)\). On \([P,2P]\) the \(j\)-th derivative of \(mD/x^3\) has constant sign and magnitude comparable to \(P^{t-j}\), with fixed comparison constants. [Heath-Brown's derivative estimate, arXiv:1601.04493v3, Thm. 1](https://arxiv.org/pdf/1601.04493) applies: all three terms have a fixed relative saving, since \(j-t\ge1-o(1)\), \(t\ge\nu\) and \(j\) lies in a bounded set. In the last term this saving before the auxiliary \(P^\epsilon\) is \(2t/[j^2(j-1)]\). Erdős–Turán yields the asserted discrepancy.
+
+Consequently, for \(J\asymp_C P^3/n^2\), the uniform average over the same integers \(k\) of
+\[
+          J^{-1}\min\{J,(2\|D/k^3\|)^{-1}\}
+\]
+is \(O(P^{-c_1})\) for some \(c_1>0\); this follows by dyadic summation of the arc discrepancy, because \(P^3/n^2\) is a fixed positive power of \(P\). The expression is interpreted as \(1\) when the norm is zero. Multiply by the physical nonnegative chord multiplicities and sum to obtain a bound \(O(n^2P^{-c_1})\). By Markov the bound \(O(n^2P^{-c_1/2})\) then holds outside \(O(P^{1-c_1/2})\) integers \(k\), and hence at almost every prime in the dyad. The same choice is independent of \(\theta\) and of the starting label.
+
+On a contiguous block of \(J\) integers \(g\) in the \(p^3\) angle grid, expand the actual second moment of the tail-root sum and use the exact geometric sum for each chord \(D\). The diagonal terms contribute at most \(Jn\); the preceding absolute non-diagonal bound gives
+\[
+   \sum_{g\text{ in block}}|F_{\rm tail}(\theta+g/p^3)|^2
+           \ll Jn+n^2J P^{-c_1/2}.
+\]
+Any real arc of length \(C/n^2\) meets such a block up to a bounded split at the origin. Each claimed winner still contributes \(n^{2-o(1)}\) after deleting the low roots, proving the statement. No exponential estimate over primes is used; replacing the integer-modulus bank by its prime members occurs only after the power-small exception bound.
+
+This test uses **all** chord differences. It does not still apply after narrowing to \(p\mid x-y\), since a fixed raw chord then appears at only a bounded number of primes in the dyad.
+
+## 5. Common local digit menus and one honest removal of the highest raw digit
+
+Again take \(h=2\), and write the cubic coefficients as \(f(x)=Ax^3+Bx^2+Cx+D\). Set \(L_r=f'(r)\) and \(Q_r=3Ar+B\). For the actual raw class \(x=r+pt\) and any winner labelled \(g=p^2a+pc+b\), its expression is exactly
+\[
+ F(\theta+g/p^3)=\sum_{r\bmod p} e_{p^3}(g f(r))\,U_r(c,b),\qquad
+ U_r(c,b)=\sum_{r+pt\in X}e(\theta f(r+pt))e_{p^2}(bL_rt)e_p(cL_rt+bQ_rt^2).\tag{5}
+\]
+Here \(e_v(u)=e(u/v)\). In particular the same \((c,b)\) labels feed every \(r\); they are not independently chosen local winners. At typical primes one may first delete a sufficiently small set of roots and suppose every raw class has size at most \((n/p)n^{o(1)}\). True off-diagonal equal-residue pairs averaged over this prime dyad cost \(O(n^2)\) by divisors of each nonzero raw difference. Let \(L=n^{o(1)}\) tend to infinity sufficiently slowly to bound all present losses, so the typical prime pair count is \(\ll Ln^2/p\) and the winning amplitudes are at least \(n/L\). Delete every class of size exceeding \(L^4n/p\): each deleted root accounts for at least \(L^4n/(2p)\) pairs, and the resulting \(O(n/L^3)\) deletions leave the same chosen labels high.
+
+Take one actual \(g\) per winning \(b\). By (5), triangle, and the class cap, a share \(n^{-o(1)}\) of the ordered \((r,g)\) cells have \(|U_r(c,b)|\ge (n/p)n^{-o(1)}\); hence there are \(p n^{-o(1)}\) raw classes each having \(B_0n^{-o(1)}\) high labels from one common menu. The at most three residues where \(L_r Q_r=0\bmod p\) cost a negligible share.
+
+Suppose now \(\beta>4/5\). Within each such \(r\), write each actual \(t=u+pv\) with \(0\le u<p\) and \(|v|\le H\ll_f 1+M/p^2=n^{2-2\beta+o(1)}\). Choose a fixed small \(\eta>0\) with \(Hn^\eta\ll B_0 n^{-2\eta}\), and partition the high labels by the real least nonnegative value of \(bL_r\bmod p\) in intervals of length \(\Delta\asymp p/(Hn^\eta)\). There are \(O(Hn^\eta)\) bins. On a bin of \(\ell\) high labels, Cauchy (with each label multiplied by the conjugate phase of its local correlation) proves that \(\gg\ell^2 n^{-o(1)}\) of the ordered distinct pairs have true unweighted local correlation at least \((n/p)n^{-o(1)}\), provided \(\ell\) is a sufficiently large subpower. Explicitly, apply Cauchy to the norm squared of the sum of all \(\ell\) phase vectors on the actual \(t\)-set, testing against \(e(-\theta f(r+pt))\). The diagonal terms are negligible once \(\ell\) exceeds the inverse squared correlation level; each entry is bounded by the raw class size. Small bins contain only a power-small fraction of all high labels, and Cauchy over the remaining bins gives \(\gg B_0^2/(Hn^\eta)\,n^{-o(1)}\) such pairs in each of the chosen \(r\)'s.
+
+For one of those pairs let \((C_*,B_*)=(c-c',b-b')\) be the integer label differences. Its phase after cancelling the genuine common \(\theta\) is
+\[
+ e_{p^2}(B_*L_ru)e_p(C_*L_ru+B_*Q_ru^2)\,e_p(B_*L_r v).
+\]
+The last factor is \(1+O(n^{-\eta})\) for every actual root of the class because \(\|B_*L_r/p\|\le\Delta/p\). It can therefore be removed at this power-small error. If \(B_*L_r=pj+k\) with \(0\le k<p\), remove the slowly varying factor \(e_{p^2}(ku)\) by summation by parts. Its total variation on \(0\le u<p\) is bounded by an absolute constant. It follows that some actual initial segment in \(u\) has a true unweighted quadratic sum
+\[
+       \left|\sum_{t=u+pv\ \text{in the segment}}
+         e_p\!\left(B_*Q_r u^2+(C_*L_r+j)u\right)\right|
+                        \ge (n/p)n^{-o(1)}.                               \tag{6}
+\]
+The quadratic coefficient is nonzero, since the two \(b\)'s differ and \(Q_r\ne0\bmod p\). In fact at almost every \(p\) one may also assume the \(u\)'s in each raw class are distinct after a power-small deletion. To verify this, the number of actual repeats over \(p\) is bounded by
+\[
+ \sum_{P\le p\le2P}\sum_{d\ne0:\,p^2\mid d} r_{X-X}(d)
+   \ll \bigl(E_+(X)\,(MP^{-1}+P)\bigr)^{1/2}.
+\]
+Here the union of possible \(d\)'s has size \(O(M/P+P)\) by summing \(O(M/p^2+1)\), and a fixed nonzero \(d\) has only \(O(1)\) eligible primes. The dyadic prime average is at most \(n^{2-3\beta/2+o(1)}+n^{1-\beta/2+o(1)}=n^{1-c+o(1)}\); remove both points from each repeat at almost every prime. The already-established true global high labels are not changed at their exponent scale.
+
+The common menu can be intersected across the raw classes, with the following precise conclusion. For each fixed ordered pair \((g,g')\) there are at most \(O(\Delta)\) eligible \(r\), because \(L_r\) is a nonconstant quadratic modulo \(p\), and \(B_*\neq0\bmod p\) allows at most two \(r\)'s per possible value in the strip \(|B_*L_r|_p\le\Delta\). On the other hand, summing the preceding Gram lower over \(r\) gives at least \(\Delta B_0^2 n^{-o(1)}\) true pair-class incidences. Consequently at least \(B_0^2 n^{-o(1)}\) ordered pairs have at least \(\Delta n^{-o(1)}\) raw classes where (6) holds. Indeed the discarded pair incidences below a sufficiently small subpower threshold are negligible and every pair has the cap \(O(\Delta)\); there are at most \(B_0^2n^{o(1)}\) pairs in total. Reducing the label difference \(d=g-g'\pmod {p^2}\), the possible multiplicity of an ordered pair for one \(d\) is at most \(B_0n^{o(1)}\), since there is only one chosen \(c\) per \(b\). Both the strip and the quadratic sum in (6) depend only on this \(d\) and \(r\): replacing \(B_*\) by \(B_*+p\) and \(C_*\) by \(C_*-1\) changes \(j\) by \(L_r\) so \(C_*L_r+j\) is unchanged modulo \(p\). Thus there are at least \(B_0n^{-o(1)}\) true modular menu differences with a near-filled share, at level \(n^{-o(1)}\), of the permitted derivative strip. This is the same difference on all its counted raw classes, not a choice of a local difference after reading \(r\).
+
+Equation (6) is local structure on the **same actual menu** with no cheating periodic top mask. Local labels remain \(r\)-dependent through the physical derivative and the bin. A generic discrete quadratic high-value bound out of all \(p^2\) slopes does not yet constrain these few structured label differences enough to reach the fifth-scale target.
+
+## Finite regression
+
+[GitHub Actions 49006655770, job 150735735374](https://github.com/Su-long-ai/math/actions/runs/49006655770/job/150735735374) passed at `64a50325b18baa6bec2746e93a7b7c10cdde711e`. The finite fixture checks actual signed integer shift coefficients, both nested nonnegative grid identities, and the score-marked branch at two small primes, two cubics, and three prime/depth settings. Examples include \(811\) genuine \(p^2\)-divisible shifts versus \(159\) genuine \(p^3\)-divisible shifts (\(p=5\), pure cubic); the finite examples do not simulate the asymptotic low-fold hypothesis or prove the real-arc and large-prime claims.
