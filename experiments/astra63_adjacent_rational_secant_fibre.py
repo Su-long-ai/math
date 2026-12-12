@@ -147,3 +147,48 @@ if __name__ == '__main__':
             assert evaluate(G,s,t)%H==0 and resultant%H==0
         print(dict(rational_normal_degree=d, integer_target_samples=len(norms),
                    nonzero_resultant=True,every_homogeneous_denominator_divides=True))
+
+
+    # Exact algebra of the two possible rational line directions. For the
+    # line through the second rational point T, primitive coefficient pairs
+    # evaluate coprime homogeneous quartics up to their fixed resultant.
+    A=[0,2,-3,0,-1]
+    B=[-1,0,-3,2,0]
+    d=4
+    cols=[]
+    for C in (A,B):
+        cols.extend([0]*j+C+[0]*(d-1-j) for j in range(d))
+    a=[[Q(x) for x in row] for row in zip(*cols)]
+    resultant=Q(1)
+    for j in range(2*d):
+        i=next(i for i in range(j,2*d) if a[i][j])
+        if i!=j:
+            a[i],a[j]=a[j],a[i]
+            resultant=-resultant
+        pivot=a[j][j]
+        resultant*=pivot
+        for row in range(j+1,2*d):
+            v=a[row][j]/pivot
+            a[row]=[p-v*q for p,q in zip(a[row],a[j])]
+    assert resultant and resultant.denominator==1
+    print(dict(plus_T_two_section_constant_resultant=int(resultant)))
+
+    # Compare the equal-label actual hyperplane elimination, not just leading
+    # homogeneous parts. The checked inputs include nonpure signed sources.
+    total=0
+    for k,P in ((0,(2,3,-1,-10)),(2,(2,4,-1,-7)),(-855,(2,3,-6,-14))):
+        U,B0,D=P[0]+P[1],P[2]+P[3],P[2]-P[3]
+        c=F(P,k)
+        for r in (Q(-2),Q(-1,3),Q(1,2),Q(2),Q(7,4)):
+            lam=1/(1-r)
+            S=r*U
+            for Z0,Z2,Z3 in product(range(-2,3),repeat=3):
+                Z=(Z0,S-Z0,Z2,Z3)
+                Y,L=Z2+Z3,Z2-Z3
+                E=receiver(P,Z,lam,k)/lam
+                check=(Y-r*B0)**3+3*(Y-r*B0)*(L-r*D)**2+4*k*(1-r)**2*(Y-r*B0)+4*(r-1)**3*c
+                assert 4*(F(Z,k)-c)-12*r*E == check
+                u,v=(Y-r*B0)/(1-r),(L-r*D)/(1-r)
+                assert check==(1-r)**3*(u**3+3*u*v*v+4*k*u-4*c)
+                total+=1
+    print(dict(equal_label_actual_projected_identity_checks=total))

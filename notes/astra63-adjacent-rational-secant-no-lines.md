@@ -1,6 +1,6 @@
 # Two adjacent true rational readings: a line-free cubic-height receiver
 
-**PROVED — actual integer two-reading bound \(O_{\kappa,\varepsilon}(M^{1/4+\varepsilon})\) per gated source, strengthened to \(O_{\kappa,\varepsilon}(M^{1/5+\varepsilon})\) when the exact rational readings are numerically distinct and two additional source type exclusions hold. No target line-pruning.** This is not a supply of early menus, an improvement of the 36 finite-field points, or a closure of the unrestricted eighth moment. It sharpens the \(M^{1/2+o(1)}\) real receiver in [the balanced-dyad endpoint, §4](https://github.com/Su-long-ai/math/blob/b57d12308130d7b828c14fbff23cfd1076db8780/notes/support-astra63-balanced-dyad-secants-and-rational-fans.md#4-a-true-two-parameter-affine-curve-without-imposing-the-two-binary-scores-over-mathbb-q).
+**PROVED — actual integer two-reading bound \(O_{\kappa,\varepsilon}(M^{1/7+\varepsilon})\) for numerically distinct exact rational readings, and \(O_{\kappa,\varepsilon}(M^{1/6+\varepsilon})\) for equal readings, under explicit affordable source gates. No target line-pruning.** This is not a supply of early menus, an improvement of the 36 finite-field points, or a closure of the unrestricted eighth moment. It sharpens the \(M^{1/2+o(1)}\) real receiver in [the balanced-dyad endpoint, §4](https://github.com/Su-long-ai/math/blob/b57d12308130d7b828c14fbff23cfd1076db8780/notes/support-astra63-balanced-dyad-secants-and-rational-fans.md#4-a-true-two-parameter-affine-curve-without-imposing-the-two-binary-scores-over-mathbb-q).
 
 ## 1. The real receiver and its reduced boundary
 
@@ -80,15 +80,59 @@ Their quadratic coefficients are nonzero by \(m\ne0\) and \(V+W\ne0\), hence the
 
 The total degree is bounded by Bézout, each zero-dimensional component is bounded, and [Binyamini–Cluckers–Novikov (27)](https://arxiv.org/pdf/2302.04209#page=7) now supplies \(O(M^{1/4+\varepsilon})\) for remaining degrees \(\ge4\), or \(O(M^{1/5+\varepsilon})\) for degrees \(\ge5\) under (3) and distinct readings.
 
-## 6. Two true uses and the still unpaid selection
+## 6. Stronger fixed plus-boundary arithmetic yields a seventh-degree distinct receiver
+
+We now impose a different refinement of the source gates, retaining \((3V^2+\kappa)(V-W)\ne0\) but **not** requiring the norm-square exclusion in (3). The goal is that the six plus points form one Galois orbit. Write \(E:2a^3+b^3+d^3=0\) with flex origin \(O=(0:1:-1)\). By the same cited cubic theorem its rational points are \(O\) and \(T=(1:-1:-1)\), hence \(T\) has order two. Neither is on the plus-boundary conic by §1 and (2).
+
+**No rational two-point sub-divisor.** The line through such a pair would be rational, and its third intersection with \(E\) is \(O\) or \(T\), since a rational cubic intersection with a conjugate pair has a rational residual point. A line through \(O\) has \(b+d=m a\) (or \(a=0\), already excluded); if it contains a pair of conic points, exactly the comparison of the two quadratics at the end of §5 forces \(V=W\). A line through \(T\) can be written \(b=x-a,\ d=m x-a\) (or the swapped coordinate version). The two residual affine roots \(X=x/a\) of the cubic satisfy
+\[
+ (1+m^3)X^2-3(1+m^2)X+3(1+m)=0.
+\]
+They must also be the roots of \(U+V(X-1)^2+W(mX-1)^2\). Two distinct finite common roots require both quadratics genuine, so comparing their linear-to-quadratic coefficients, and writing \(m=s/t\) with coprime integers \(s,t\), gives
+\[
+ V A(s,t)+W B(s,t)=0,\quad
+ A=t(2s^3-3s^2t-t^3),\quad
+ B=s(2t^3-3st^2-s^3).
+\]
+The homogeneous forms \(A,B\) are coprime. There is no common coordinate direction; off those directions a root of both would satisfy \(m^3=2-3m\) and \(m^2+2m-1=0\), forcing \(m=1/2\), not a root. The form \(B\) is squarefree: \(-m^3-3m+2\) has simple roots and does not share the coordinate factor. Since \(V,W\ne0\), \(B(s,t)\ne0\) at every such solution. Coprime homogeneity and the same resultant identities as §4 show that \(\gcd(A(s,t),B(s,t))\) divides their fixed nonzero resultant. Therefore \(B(s,t)\) divides a fixed integer times \(V\). At each actual \(V\) the coefficient-uniform Thue bound gives only \(M^{o(1)}\) possibilities for \(s,t\) and hence \(W\); the swapped version gives the same total by fixing \(W\). Thus this additional exceptional type costs \(M^{o(1)}n^3\) sources, without a thin-set Jacobian hypothesis.
+
+**No rational three-point sub-divisor.** If \(D\) is such a divisor, its class relative to \(3O\) is \(O\) or \(T\). The class \(3O\) means the points are a line section of the original plane embedding, impossible on a nonsingular conic. For the other case use the fixed rational degree-three very ample line bundle \(\mathcal L=\mathcal O_E(2O+T)\) and its plane embedding. Its square is \(\mathcal O_E(6O)\) over \(\mathbb Q\): for instance the tangent lines at \(T\) and \(O\) give the principal divisor \(2T-2O\). Both the old and new plane quadrics restrict isomorphically to their six-dimensional spaces of degree-six sections (Riemann–Roch and no quadratic equation of the plane cubic). Transport the old conic section \(Ua^2+Vb^2+Wd^2\) by this fixed linear identification to a new conic. Since \(\mathcal L^{\otimes2}=\mathcal O_E(6O)\), if \(D\) is a new line section, its complementary triple is also one. The new conic is then a product of lines, so its determinant vanishes. This is a fixed polynomial source gate and is not identically zero: transport the old section \(a^2\). Its support consists of three flexes of the old plane cubic (each tangent at a point \(a=0\) meets \(E\) there triply), all in \(E[3]\) with origin \(O\). If the new conic factored even over \(\mathbb C\), each new line section would have support among those flexes with multiplicities, hence group sum in \(E[3]\), not the nonzero order-two point \(T\) required by \(\mathcal L\). Thus the determinant is nonzero at \((U,V,W)=(1,0,0)\). Its zeros have the ordinary \(O(n^3)\) single-source cost.
+
+A proper Galois-invariant subset of a six-point reduced rational scheme or its complement has size at most three. Having excluded sizes one, two, and three, the plus points form one orbit. For distinct readings, a rational geometric curve of degree at least five must span \(\mathbb P^4\): in a supporting \(\mathbb P^3\) not parallel to a sign plane, its infinity plane could meet the two conics in at most four points; in a supporting \(\mathbb P^3\) parallel to a sign plane the affine-linear contradiction of §5 still applies. In fact the same argument from transitivity excludes the remaining degree-four \(\mathbb P^3\) components without the older norm-square exclusion: four such points would have to lie entirely minus, giving at most two in the generic infinity plane. The rational normal degree-four case is paid as before.
+
+For a nondegenerate \(\mathbb P^4\) curve no whole reduced infinity section lies in a sign plane. Otherwise the defining linear form of that sign plane in \(H_\infty\), divided by the actual hyperplane-section coordinate, is regular on the complete integral curve (the numerator vanishes on the reduced zero scheme of the denominator) and hence constant. That would give a linear dependence on the whole curve. Thus any remaining \(\mathbb Q\)-defined component contains all six plus points and at least one minus point, so has degree \(\ge7\). The uniform integer-point bound is \(O(M^{1/7+\varepsilon})\) after the previously priced small components.
+
+## 7. The equal-label minus component has degree divisible by three
+
+If \(\lambda=\mu\), put \(h=(1-\lambda)/\lambda=-r\), so \(r\ne0,1\). The difference of divided quadratic receivers factors as
+\[
+ R(Z_1-Z_2)(Z_1+Z_2-rU).
+\]
+The first hyperplane's components at infinity lie entirely plus, so any \(\mathbb Q\)-defined curve there contains all six plus points and has degree six (the other sign plane has no point in common). For the second hyperplane write the target two sums and differences as
+\[
+ S=Z_1+Z_2=rU,\quad X=Z_1-Z_2,\qquad
+ Y=Z_3+Z_4,\quad L=Z_3-Z_4 ,
+\]
+and write \(B_0=V+W\), \(D=V-W\) for the actual source sums/differences. Let \(E_{P,h}=Q_{P,\lambda}/\lambda\) be the normalized exact receiver. Direct expansion cancels the \(X^2\) term in \(4(F(Z)-c)-12r E_{P,-r}(Z)\) and gives exactly
+\[
+ (Y-rB_0)^3+3(Y-rB_0)(L-rD)^2
+       +4\kappa(1-r)^2(Y-rB_0)+4(r-1)^3c .
+\]
+Hence with coordinates \((u,v)=(Y-rB_0,L-rD)/(1-r)\), the actual projection lands on the binary cubic
+\[
+ u^3+3u v^2+4\kappa u-4c=0.                                  \tag{4}
+\]
+It is geometrically integral since its quadratic-in-\(v\) rational right-hand side has a simple pole at \(u=0\) for \(c\ne0\) and cannot be a square. Projection from the supporting projective 3-space to \((1:u:v)\) has center at the infinity direction \((1,-1,0,0)\), not in the receiver by \(U\ne0\). It is base-point free on each projective curve there and cannot contract a curve, since fibers of projection are lines through that same absent center. A plane line pulled back is one hyperplane section. Consequently every positive-dimensional component has degree three times its degree onto (4). Its degree-three branch was paid by §4, and the remaining equal-label integer cost is \(O(M^{1/6+\varepsilon})\). None of this uses a change of the true rational parameter, the actual equality, or a new modulus.
+
+## 8. Two true uses and the still unpaid selection
 
 For arbitrary sparse actual roots and any predeclared menu of at most \(J\) **exact rational** adjacent pairs per source, split into at most \(J_{\ne}\) unequal-value pairs and \(J_=\) equal-value pairs, the covered original count is
 \[
      O_{f,\varepsilon}\!\left(M^\varepsilon
- [n^5+n^4(J_{\ne}M^{1/5}+J_=M^{1/4})]\right).       \tag{4}
+ [n^5+n^4(J_{\ne}M^{1/7}+J_=M^{1/6})]\right).       \tag{5}
 \]
-Bad sources satisfy the fixed polynomial gates or the univariate divisor-count square type, giving \(O(M^\varepsilon n^3)\) such sources. At most \(M^\varepsilon n^2\) target rows have a given exact score: choose its first two slots, then a nonzero complementary binary score fixes divisor-many roots by the cubic difference factorization; the zero complementary score case has at most \(O(n)\) choices on either binary block (a fixed score has at most three one-root preimages). This pays all gated sources absolutely, with no target line-pruning and no prime sum. At the critical height \(M\le n^{2+o(1)}\), menus of \(n^{3/5+o(1)}\) unequal pairs and \(n^{1/2+o(1)}\) equal pairs already cost \(n^{5+o(1)}\).
+Bad sources satisfy the fixed polynomial gates or the divisor-count rational two-section type, giving \(O(M^\varepsilon n^3)\) such sources. At most \(M^\varepsilon n^2\) target rows have a given exact score: choose its first two slots, then a nonzero complementary binary score fixes divisor-many roots by the cubic difference factorization; the zero complementary score case has at most \(O(n)\) choices on either binary block (a fixed score has at most three one-root preimages). This pays all gated sources absolutely, with no target line-pruning and no prime sum. At the critical height \(M\le n^{2+o(1)}\), menus of \(n^{5/7+o(1)}\) unequal pairs and \(n^{2/3+o(1)}\) equal pairs already cost \(n^{5+o(1)}\).
 
-On the genuine ordinary balanced dyad of the cited endpoint, all source gates fail at only \(H^{3+o(1)}\) source owners before Jensen; insert them in the original fixed roster of that construction. Every such source and true prescribed rational pair (the endpoint has distinct values even modulo its actual prime) has at most \(H^{1/5+o(1)}\) actual targets on the undilated ambient height \(H\). As each marked edge names boundedly many primes, the greedy matching of distinct witnessing prime, exact target, and rational pair there loses at most \(H^{1/5+o(1)}+O((\log H)^2)\) records per selection. Its genuinely many source fans can therefore reach \(H^{4/5-o(1)}\). Across that dyad any prime-independent rational menu of \(H^{4/5-\eta}\) entries per source covers only a power-small portion for fixed \(\eta>0\) of the original \(\gg H^5/\log H\) certified marks. Padding the roots by the common multiplier preserves actual readings. This is still just an endpoint, not an excess counterexample; prime-adaptive residue menus and the earlier planted-cell phenomena are not the same assertion.
+On the genuine ordinary balanced dyad of the cited endpoint, all source gates fail at only \(H^{3+o(1)}\) source owners before Jensen; insert them in the original fixed roster of that construction. Every such source and true prescribed rational pair (the endpoint has distinct values even modulo its actual prime) has at most \(H^{1/7+o(1)}\) actual targets on the undilated ambient height \(H\). As each marked edge names boundedly many primes, the greedy matching of distinct witnessing prime, exact target, and rational pair there loses at most \(H^{1/7+o(1)}+O((\log H)^2)\) records per selection. Its genuinely many source fans can therefore reach \(H^{6/7-o(1)}\). Across that dyad any prime-independent rational menu of \(H^{6/7-\eta}\) entries per source covers only a power-small portion for fixed \(\eta>0\) of the original \(\gg H^5/\log H\) certified marks. Padding the roots by the common multiplier preserves actual readings. This is still just an endpoint, not an excess counterexample; prime-adaptive residue menus and the earlier planted-cell phenomena are not the same assertion.
 
 None of these arguments selects a small menu from an unrestricted hypothetical excess, or supplies large physical \(H(d)\) on many needed numerators. Two real measurements are better than treating their fibre as an arbitrary curve, but the central positive same-stock mass and its global dispersed parameters remain unpaid.
