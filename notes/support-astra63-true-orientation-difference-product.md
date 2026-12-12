@@ -120,3 +120,72 @@ individual roofs at their infinity values; or a power saving on
 the residual dispersion just from equality of two modular
 products. The fixed-score real decoder needs the actual integer
 product, not merely its congruence.
+
+## A same-physical-shift Fourier receiver for one modular product
+
+At an odd native prime \(p\nmid3\), suppose each raw residue
+contains at most \(B\) actual roots. In this section omit layers
+with \(x_0=x_2\bmod p\) or \(x_1=x_3\bmod p\), just for the
+estimates below. Define plus row coordinates
+\((r,A)=(x_0-x_2,x_0+x_2)\) and minus row coordinates
+\((s,C)=(x_1-x_3,x_1+x_3)\) in \(\mathbf F_p\).
+For any nonzero \(u\bmod p\) the matrix
+\[
+      K_{(r,A),(s,C)}=e_p(3u\,rs(C-A)),\qquad r,s\ne0
+\]
+has operator norm exactly \(p\). Indeed in \(KK^*\) the sum over
+\(C\) kills every entry with \(r\ne r'\); a block with fixed \(r\)
+has entries \(p(p-1)\) at \(A=A'\) and \(-p\) otherwise. It is
+\(p(pI-J)\). No size or smoothness of angular weights is
+used here.
+
+For arbitrary product of four per-root weights of modulus at most
+one, rounded labels are never inserted into the actual phase
+\(\theta v(X)\). The true layer sum with additional
+\(e_p(u\Delta(X))\) has modulus at most \(p n^2 B^2\):
+the push-forward of each product of two root sequences has
+\(\ell^2\) norm at most \(Bn\), by Cauchy within true residue
+fibres. One can also put any bounded complex multiplier on
+each full plus pair, or on each full minus pair. Pair coefficients
+defined *before* passing to residues give the same norm estimate.
+Consequently
+\[
+   \left|\int \sum_X e(\theta v(X)) e_p(u\Delta(X))
+       |F(\theta+d)|^4\,d\theta\right| \le L p n^4 B^2
+\]
+uniformly in the same original real \(d\), by the fourth moment.
+An additional fixed Fourier character of a crossed binary score
+can be inserted on this layer, since it factors into its true
+per-slot weights; no statement of extra native-mark persistence
+after normalizing its \(1/p\) cost is intended.
+
+For cyclic intervals \(I=I(x_0,x_2)\) on the \(\Delta\)-residue,
+arbitrary **after the actual same-sign root pair** (even its raw
+lifts), apply the same matrix estimate with the row multiplier
+\(\widehat{\mathbf1_I}(u)\). For \(u\ne0\) its uniformly bounded
+modulus is \(O(1/|u|_p)\). Summing gives a one-layer interval test:
+the actual signed \(H(d)\) numerator with \(\Delta(X)\in I\) differs
+from the numerator with the local fractional weight \(|I|/p\) by
+at most \(L p n^4 B^2\log p\). If the lower and upper ends of the
+cyclic interval are given independently by the true plus and
+minus pairs, respectively, the same estimate follows because
+the nonzero Fourier coefficient is the difference of one phase
+depending on the plus pair and one depending on the minus pair,
+divided by \(p(1-e_p(-u))\). A union of a subpower number of such
+intervals is permitted, with the corresponding sum penalty where
+the masks form a disjoint union. This is a signed estimate around
+the **actual retained fractional-weight stock**, not an unconditional
+lower bound for a small menu.
+
+At a usual balanced raw-capped prime \(p\asymp n\), this is an
+absolute fifth-scale error for any fixed shift. The omitted
+same-sign zero residues must be paid separately: exact repeated
+endpoints are paid in the proper stock; for distinct true roots
+the raw same-residue mark is visible at only \(L\) such primes,
+so its absolute unnormalized weight is small for almost all primes
+in a dense balanced bank. Either leave these exclusions explicit
+or apply the standard raw-cap preprocessing there; the Fourier
+comparison itself does not delete unknown true lifts. Even at the
+balanced scale this is **one-sided**; applying the operator norm to
+both layers only gives a sixth-scale error. It supplies dispersion
+of this mark but does not solve the required early paired menu.
