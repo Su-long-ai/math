@@ -1,0 +1,17 @@
+name: Astra deep full-slope integer rows
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - experiments/check_astra63_deep_adaptive_two_slope.py
+      - .github/workflows/astra63-deep-adaptive-two-slope.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-slope-paths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/check_astra63_deep_adaptive_two_slope.py
