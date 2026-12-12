@@ -141,9 +141,63 @@ def test_common_menu_and_real_arcs():
           "physical_top_digit_strip_witnesses":strip_witnesses,
           "real_arc_slots":J,"true_chords":len(signed)})
 
+
+def test_one_common_angle_alphabet():
+    """Two actual root-based modular combs from one physical angle grid."""
+    from math import cos, sin
+    n=9
+    S=[x**3+2*x for x in range(1,n+1)]
+    p_list=(5,7)
+    V=2*5**3*7**3
+    assert V>16*max(S)
+    complex_grid=[complex(cos(2*pi*j/V),sin(2*pi*j/V)) for j in range(V)]
+    pow4=[abs(sum(complex_grid[(g*x)%V] for x in S))**4 for g in range(V)]
+    selected={g for g,val in enumerate(pow4) if val>=(0.56*n)**4 and g%2==0}
+    assert len(selected)>100
+    pair_count=Counter(x+y for x,y in product(S,repeat=2))
+    signed=Counter()
+    for a,v in pair_count.items():
+        for b,w in pair_count.items():
+            signed[a-b]+=v*w
+    data=[]
+    for p in p_list:
+        q=p**3
+        m=V//q
+        groups=defaultdict(list)
+        for t in selected:
+            groups[t%m].append(t//m)
+        counts=Counter()
+        C2=0
+        for G in groups.values():
+            row=Counter((x-y)%q for x,y in product(G,repeat=2))
+            counts.update(row)
+            C2+=sum(v*v for v in row.values())
+        assert sum(counts.values())==sum(len(G)**2 for G in groups.values())
+        assert counts[0]==len(selected)
+        assert C2>=sum(len(G)**4 for G in groups.values())/len(counts)-1e-8
+        packed=set()
+        for r,G in groups.items():
+            for j in counts:
+                packed.add((r+m*(G[0]+j))%V)
+        assert len(packed)==len(groups)*len(counts)
+        unit=[(w,j) for j,w in counts.items() if j%p]
+        assert unit
+        value=[]
+        for w,j in sorted(unit,reverse=True)[:3]:
+            v=j*m
+            actual=sum(a*pow4[(g+v)%V] for g,a in enumerate(pow4))/V
+            exact=sum(w2*w2*complex_grid[(v*d)%V] for d,w2 in signed.items())
+            assert abs(exact-actual)<1e-7*max(1,actual)
+            assert actual+1e-7>=w*(0.56*n)**8/V
+            value.append((j,w,round(actual,3)))
+        data.append({"p":p,"q_cosets_occupied":len(groups),"K":len(counts),
+                     "unit_keys":len(unit),"genuine_k2_cubes":C2,"actual_H_examples":value})
+    print("one_actual_high_alphabet_native_keys",len(selected),data)
+
 if __name__=="__main__":
     for p,h in ((5,2),(7,2),(5,3)):
         for b in (0,2):
             run(p,h,b)
     test_common_menu_and_real_arcs()
+    test_one_common_angle_alphabet()
     print("PASS: actual nested Fourier means, shifted binary ledger, and common digit menu")
