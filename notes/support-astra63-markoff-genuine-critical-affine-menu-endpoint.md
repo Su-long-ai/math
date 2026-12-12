@@ -56,3 +56,20 @@ For comparison, Mahler's well-known family (see [Maynard, *Sums of three positiv
  (9s^4)^3+(H^4-9Hs^3)^3+(3H^3s-9s^4)^3=H^{12}.
 \]
 At \(H/10\le s\le H/5\), the three branches are positive, monotone, and in disjoint macroscopic ranges; their union has \(\asymp H\) roots and supports \(\gg H\) triples at one exact level. The nonconstant \(s\)-polynomials from the first two cube scores have degrees 12 and 9, and the third is their complement. Thus no one nonconstant exact affine score row keeps more than 12 of these true triples. The same raw residue selection works at \(p\gg H\) by bounded polynomial degree. This classical three-root example rules out a generic pointwise subpower multiplicity shortcut: it gives \(r_3(d)\gg n\) at height \(M\asymp n^4\), or \(r_3(d)\gg n^{1/2}\) at critical height by padding to \(n\asymp H^2\). It does not contradict a global sixth-moment bound; a single high level contributes only its squared multiplicity. The quadratic four-root family above instead attains the per-source \(n\) scale directly at critical height without padding.
+
+## 4. Both adjacent true secant readings move on every nonexceptional source fan
+
+This family also admits an explicit check in the original Vieta language. For a source parameter \(s\) and target parameter \(s'\), use \(m=m(s)\), \(m'=m(s')\), \(d=m'-m\), and \(h=t(s')-t(s)\). In the source orientation and the adjacent orientation swapping target slots 3 and 4, their third-intersection **line parameters** are respectively
+\[
+      \lambda=\frac{2a-m}d,\qquad
+      \lambda'=\frac{(2a-m)h^2+\delta^2m}{d(h^2-\delta^2)}.
+\]
+For the first formula, the underlying plane has \(v=t+\delta,\ w=t\) and its level factors as
+\[
+ J-(a^2+\delta^2)=(u+a)(u-a+2t(t+\delta)/a).
+\]
+The two chord endpoints lie on the conic, so the third point is where \(u=-a\). For a direct check of both formulas, let \(A_{\rm lin}=3\sum_i P_i^2(Q_i-P_i)\) and \(C_{\rm top}=\sum_i (Q_i-P_i)^3\). The third line parameter is \(A_{\rm lin}/C_{\rm top}\). Here \(C_{\rm top}=-24d h^2\) and \(A_{\rm lin}=-24(2a-m)h^2\). The target swap adds \(24\delta^2d\) to the cubic coefficient and subtracts \(24\delta^2m\) from the linear coefficient, giving the second formula. A depressed-cubic linear term cancels since the raw sum is constant under either chord.
+
+For each fixed source this has bounded read multiplicity, not short support: each prescribed \(\lambda\) retains at most two targets and each prescribed \(\lambda'\) at most four. This is true over the rationals and modulo \(p\) for sufficiently large \(p>H\), after omitting at most two source parameters with \(2a-m\equiv0\bmod p\) and \(O(1)\) denominator-zero targets per source. Indeed \(d\) is genuinely quadratic in the target, the second denominator genuinely quartic, and the second numerator is not the zero polynomial modulo \(p\), even by itself (if \(2a-m=0\), its constant term \(\delta^2m\) is a unit). Values 0 and 1 may also be pruned at cost \(O(1)\). The parameter interval is shorter than \(p\); a deeper \(p\)-power menu cannot catch more targets per reading than the same menu reduced modulo \(p\). The same simple-root facts show the actual four-factor pole is not the explanation for the large fan, which has \(\asymp n\) target parameters.
+
+Thus even paired menus with \(o(n)\) true third-parameter pairs fail to recognize this nonexceptional \(n\)-target fan in the ordinary integer ledger. The residual line is rational, so the known geometric receiver genuinely pays the example. Notably this does **not** refute early menus under a hypothetical global super-fifth excess, nor under an established condition excluding rational conic levels.
