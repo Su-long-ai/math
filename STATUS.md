@@ -1,5 +1,9 @@
 # STATUS
 
+## Guarded two-cycle transfer (12 December)
+
+[Theorem and calibration](checkpoints/original-true-cube-all-vertex-unique-lifts.md): actual unrestricted excess supplies two short-prime-labelled alternating four-cycles with all eight physical lifts unique. A clipped native density transports the signed crossed real-lag signal at the original mark. Labels are still late; **not** a pre-target bound or a proof of the unrestricted moment.
+
 ## 2026-12-12 · Two pitch results on the whole scalar moment (main target OPEN)
 
 [Large prime](checkpoints/original-regular-large-prime-pitch-quadratic-detector.md) proves the fifth-scale \(M^{o(1)}K^{10}\) without raw-energy assumptions on regular square arrays with \(p_i\ge K^{25/9-o(1)}\) and subpower cofactor. [Short singular](checkpoints/original-primitive-singular-short-pitch.md) allows \(d_iK^3\ll N\) instead of own-row regularity in the preceding raw-energy result; normalizing the derivative and determinant together prevents a spurious loss in the terminal modulus. Source proofs from `41703681` and `5fef1f8a`, isolated and independently checked with [two](https://github.com/Su-long-ai/math/actions/runs/49030752750) [regressions](https://github.com/Su-long-ai/math/actions/runs/49030752738). The general sparse bound remains unresolved.
