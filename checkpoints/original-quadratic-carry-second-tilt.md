@@ -7,7 +7,7 @@ of the [short-slope amplitude theorem](https://github.com/Su-long-ai/math/blob/4
 If all retained roots satisfy \(|x|\ge K^{39/10}\), then
 \[
         \int_{\mathbb T}|F(\theta)|^8\,d\theta
-                    \ \ll_{f,\epsilon}\ M^\epsilon K^{52/5-1/150}.       \tag{1}
+                    \ \ll_{f,\epsilon}\ M^\epsilon K^{52/5-1/100}.       \tag{1}
 \]
 As there, a sufficiently small fixed exponent in the own-offset
 regularity premise suffices for each desired height loss. For a fixed
@@ -158,13 +158,14 @@ bound of (6). Thus it is valid for every genuinely exceptional
 
 ## 3. Count the refined exceptional cover
 
-Write \(s_1=K/U\). Set \(\delta=1/150\), and for now suppose
+Put \(s_1=H/U\), \(\delta=1/100\), \(\mu=4\delta/3\), and
+\(\eta=8\delta/3\). For now suppose
 \[
- K^{2/5-\delta}\le U\le K^{2/5+\delta/2},\qquad m\le K^{2\delta},
+ K^{2/5-\delta}\le U\le K^{2/5+\delta/2},\qquad m\le K^\mu,
                       \qquad N\ge K^{39/10}.                               \tag{7}
 \]
 All estimates below allow \(\mathcal L\) factors. Write \(U=K^\xi\).
-For slow certificates \(u\le C_f s_1 K^{-3\delta}\), no second reading
+For slow certificates \(u\le C_f s_1 K^{-\eta}\), no second reading
 is needed. On a dyad \(u\asymp U_0\), the cover for the ordinary
 direction has at most \(\mathcal L s_1 U_0\) common-pitch rows of
 length \(O_f(1+K^2/(U U_0))\): keep the whole real interval for each
@@ -175,15 +176,17 @@ the common-pitch theorem and Minkowski over the logarithmically many
 dyads. The slow part has eighth moment at most
 \[
           \mathcal L m_0^4
-                \max\{ K^{4-4\xi-6\delta}, K^{3-2\xi}\}.                  \tag{8}
+                \max\{ K^{4-4\xi-2\eta}, K^{3-2\xi}\}.                  \tag{8}
 \]
 
-For the remaining directions, \(u\gg s_1 K^{-3\delta}\), so
-\(\rho\gg K^{-3\delta}\) and \(T'\ll\mathcal L K^{\xi+3\delta}\).
-In §2 condition (2) is valid: its right-hand side is at most
-\(\mathcal L K^{3.8+10\delta}\), whereas
-\(Q\gg_f\mathcal L^{-1} K^{3.9-2\delta}\). The greatest
-effective \(\ell\) in (6) is \(\mathcal L K^{13\delta}\).
+For the remaining directions, \(u\gg s_1 K^{-\eta}\), so
+\(\rho\gg K^{-\eta}\) and \(T'\ll\mathcal L K^{\xi+\eta}\).
+Put \(e=\log_K m\) and \(\gamma=\log_K N\).
+Since \(H\le\mathcal L K/m\), the largest term on the right of (2)
+is at most \(\mathcal L K^{3-3e+2\xi+3\eta}\le
+\mathcal L K^{3.89-3e}\), whereas \(Q\gg_f\mathcal L^{-1}K^{3.9-e}\).
+Thus the hypothesis holds. Keep \(\ell\le\mathcal L m^2 K^{3\eta}\)
+from (6); this power of \(m\) will cancel in the strip width.
 
 Put \(\kappa=3ac-b^2\). By (6) there is an integer \(j_0\) with
 \[
@@ -197,21 +200,25 @@ theorem. They give
  \begin{split}
    B(r)^2j_0^2&\equiv\ell^2u^3(3a vL(r)-\kappa u)\pmod D,\\
    \left|j_0^2-\ell^2u^3(3a vL(r)-\kappa u)/B(r)^2\right|
-        &\ll_f E,\qquad E=\mathcal L\ell^2 (mD/N)\,K s_1^4 .           \tag{9}
+        &\ll_f E,\qquad E=\mathcal L\ell^2 (mD/N)\,H s_1^4 .           \tag{9}
  \end{split}
 \]
 For the inequality, the first differencing term is
 \(O_f(\ell^2(mD/N)u^3 H^2/U)\).
 The other terms when squaring are at most constants times
 \(\ell^2(mD/N)u^2 H^3/U^2\) and
-\(\ell^2(mD/N)^2 H^6/U^4\). Use \(u\ll H/U\),
-\(mDH\ll_f N\), \(H\le K\). This proves the claimed width
+\(\ell^2(mD/N)^2 H^6/U^4\). Use \(u\ll H/U\)
+and \(mDH\ll_f N\). This proves the claimed width
 without independent randomness of the two readings.
 
 The integer pairs \((v,j_0^2)\) lie in an affine lattice of determinant
 at least \(D/\mathcal L\) by \(\gcd(D,B(r))\le\mathcal L\).
-By (7), \(E/D\le\mathcal L K^{-0.5+32\delta}\) and
-\(E s_1/D\le\mathcal L K^{0.1+33\delta}\). Split the \(v\)-range
+Keeping \(H\le\mathcal L K/m\), the powers of \(m\) cancel in
+\(\ell^2(mH/N)(H/U)^4\). In particular,
+\[
+ E/D\le\mathcal L K^{6\eta+5-\gamma-4\xi}\ll K^{-0.30+o(1)},\quad
+ E s_1/D\le\mathcal L K^{6\eta+6-\gamma-5\xi-e}.
+\] Split the \(v\)-range
 into \(O(1+\mathcal L E s_1/D)\) intervals so that each real strip
 piece has area below half the lattice determinant. Its integer
 points are collinear. A vertical line has at most one distinct
@@ -233,26 +240,30 @@ the square. The real \(j_0\) interval on either sign has length
 by using two actual integer points to determine the line.
 Thus for fixed \(u,\ell\) the number of \(v\)'s in (9) is
 \[
-                        \ll\mathcal L K^{0.35+17\delta}.                 \tag{10}
+     \ll\mathcal L\!
+       \max\!\left\{K^{(1-e-\xi)/2},
+                     K^{(7-\gamma-6\xi+6\eta-2e)/2}\right\}.             \tag{10}
 \]
 Indeed summing \(1+\sqrt J\) over the strip intervals costs
-\(\mathcal L(1+E s_1/D+\sqrt{s_1(1+E s_1/D)})\), and the middle
-term is smaller than the last in (7).
+\(\mathcal L(1+E s_1/D+\sqrt{s_1(1+E s_1/D)})\);
+as \(E/D\ll1\) and \(s_1\gg1\) on a long line, the last term suffices.
 
 For each surviving \(u,v\), the original first strip direction covers
-the corresponding \(y\)'s by
-\(\mathcal L\,\gcd(D,u)(1+K/(uU))\) rows of pitch \(mD\) and
-length \(K\), irrespective of the additional \(j_0\) value. In
-the remaining range \(K/(uU)\ll K^{3\delta}\).
-Sum these covers using (10), the effective \(\ell\) menu
-\(\mathcal L K^{13\delta}\), and
+the corresponding \(y\)'s by \(\mathcal L\,\gcd(D,u)
+(1+H/(uU))\) rows of pitch \(mD\) and length \(H\),
+irrespective of the additional \(j_0\) value. In the remaining
+range \(H/(uU)\ll K^\eta\). Sum these covers using (10), the
+effective \(\ell\) menu \(\mathcal L K^{3\eta+2e}\), and
 \(\sum_{u\ll s_1}\gcd(D,u)\le\mathcal L s_1\). This gives at most
 \[
-                         \mathcal L K^{0.95+34\delta}
+ R_{\mathrm{fast}}\le \mathcal L K^{
+      \max\{3/2-(3/2)\xi+4\eta+e/2,\;9/2-\gamma/2-4\xi+7\eta\}}
+               \ \le\ \mathcal L K^{353/300}.                           \tag{11}
 \]
-rows. Their common-pitch eighth moment is therefore at most
-\(\mathcal L m_0^4 K^{\max(1.95+34\delta,\,1.90+68\delta)}\). This counting uses a union of all possible
-certificates, not a uniform choice of a witness on unseen roots.
+Their common-pitch eighth moment is at most
+\(\mathcal L m_0^4 K^{353/150}\), using \(H\le K\).
+This counting uses a union of all possible certificates, not a uniform
+choice of a witness on unseen roots.
 
 ## 4. Original signed integration
 
@@ -268,19 +279,18 @@ over terminal classes is literal: all moment products retain
 their \(m_0\) powers, and \(\sum_*m_0^k\le\mathcal L K^{2k}\)
 applies to each after splitting the two terms in the mixed bound.
 
-If \(m\ge K^{2\delta}\), the old mask estimate with
+If \(m\ge K^\mu\), the old mask estimate with
 \(H\le\mathcal L K/m\) already gives the second exponent
-\(11.5-3(2\delta)-(11/4)(2/5-\delta)=10.4-3.25\delta\).
+\(11.5-3\mu-(11/4)(2/5-\delta)=10.4-1.25\delta\).
 For \(U\ge K^{2/5+\delta/2}\) the old estimate at those thresholds
 costs at most \(11.5-(11/4)(2/5+\delta/2)
 =10.4-1.375\delta\); the yet larger thresholds decrease
 geometrically, as in the cited proof. In (7), the first expression
-in (8) costs at most \(11.5-(11/4)\xi-(3/2)(3\delta)
-\le10.4-1.75\delta\). The second costs
+in (8) costs at most \(11.5-(11/4)\xi-(3/2)\eta
+\le10.4-1.25\delta\). The second costs
 \(10.75-(5/4)\xi\le10.25+1.25\delta\).
 The rich mask costs at most
-\(\max(10.0625+25.625\delta,\,10.025+51.125\delta)\),
-which is below \(10.4-\delta\) at \(\delta=1/150\).
+\(1+6+(3/4)(353/150)+(6+2/5+\delta/2)/4=10.36625\).
 All are below \(10.4-\delta\). As in the earlier proof, delete
 no union of signed palettes, and remove weights only inside a
 full-circle nonnegative mixed test. Assemble shells and terminal
