@@ -184,3 +184,83 @@ the leading vector to \(b(P)P-b(P')P'\); the two-coordinate
 bound and the cone incidence proof cannot simply be applied
 to that rescaled law. For example a source-dependent \(b\)
 can make one nonzero projected linear form identically one.
+
+## Joint-frequency mean for any fixed finite set of source orientations
+
+Fix a finite list of permutations of the four slots. Let \(k\ge1\)
+be bounded. For each actual source \(P\), choose an arbitrary
+\(k\)-tuple \((\sigma_{1,P},\ldots,\sigma_{k,P})\) from this list.
+One may choose any affine-linear lower term
+\(A_{\mathbf b}(P)\cdot Q+\ell_{\mathbf b}(P)\) depending on the
+full source and the frequency \(\mathbf b=(b_1,\ldots,b_k)\).
+Under the same fixed absolute marginals (1), put
+\[
+ B_{\mathbf b}=\sum_{P,Q}\alpha_{\mathbf b}(P)\beta_{\mathbf b}(Q)
+ e_q\!\left(\sum_{\ell=1}^k b_\ell\,
+       (\sigma_{\ell,P}P)\cdot Q^{\odot2}
+      +A_{\mathbf b}(P)\cdot Q+\ell_{\mathbf b}(P)\right),
+\]
+where the complex factorable weights may also vary with the
+frequency provided \(|\alpha_{\mathbf b}|\le|\alpha|\),
+\(|\beta_{\mathbf b}|\le|\beta|\) for fixed measures satisfying
+(1). Then
+\[
+                   \mathbb E_{\mathbf b\in\mathbf F_q^k}
+                         |B_{\mathbf b}|^2
+                  \ll_k q^{-1/2+2\eta}.                       \tag{6}
+\]
+Thus the absolute first moment is \(O_k(q^{-1/4+\eta})\).
+There is no assertion that every fixed multidimensional
+frequency obeys the bound.
+
+Partition sources by their chosen permutation tuple. There
+are only a bounded number of parts. Apply Cauchy over the
+parts to the square, and in a fixed part reindex all source
+owners by \(\sigma_1\), preserving the smooth score variety
+and the absolute pair marginals. No probability renormalization
+of a small part is needed; the original measure dominates
+its weights. Thus write
+\(L_{\mathbf b}=\sum_\ell b_\ell\sigma_\ell\) with
+\(\sigma_1=I\). In the complete target Gram its leading vector
+is \(L_{\mathbf b}(P-P')\), with an arbitrary lower term.
+For a pair whose original difference is good, all the
+coordinate nonvanishing tests and all the subset-cube tests
+on \(L_{\mathbf b}(P-P')\) are nonzero polynomials in
+\(\mathbf b\), because at \(\mathbf e_1\) they have the given
+good values. Each has \(O_k(1/q)\) zero fraction by
+Schwartz–Zippel. Those pairs whose original difference was
+bad already have the small mass (5). Thus the averaged
+bad mass is \(O_k(q^{-1/2+\eta})\).
+
+The \(q^3\) bound for a leading vector with at least three
+zero entries needs a stronger check. Discard the frequency
+vectors for which \(\det L_{\mathbf b}=0\) or for which
+\(\sum_i ((\operatorname{adj} L_{\mathbf b})e_j)_i^3=0\)
+for any of the four coordinate vectors \(e_j\).
+All five polynomials are nonzero at \(\mathbf e_1\), so
+this costs \(O_k(1/q)\) in (6) using \(|B_{\mathbf b}|\le1\).
+For every remaining frequency and fixed \(P\), a vector
+\(P'\) with at least three zero entries in
+\(L_{\mathbf b}(P-P')\) belongs to one of four affine lines
+through \(P\), with direction \(L_{\mathbf b}^{-1}e_j\).
+Its restriction of the original cubic score has a nonzero
+leading cubic coefficient, exactly the inverse-axis cube
+condition just enforced. There are at most three points
+on the given true score level along each such line.
+Their total dominated source mass is \(O(q^{-2+\eta})\)
+by (1), uniformly in \(P\). This pays all the large Gram
+exceptions. The same completed-target Cauchy as in (3),
+followed by averaging in \(\mathbf b\), gives (6).
+
+For example, one may test \(k\) true quadratic roofs with
+arbitrary affine lower terms chosen from the whole source,
+with their normalized quadratic tops the chosen
+permutations of the source. The joint zero condition is
+expanded using all \(\mathbf b\) with flat Fourier
+coefficients \(q^{-k}\), and (6) bounds its signed
+correlation by \(O_k(q^{-1/4+\eta})\), including the harmless
+zero-frequency \(q^{-k}\) term. Summing a list of \(J\)
+such tests costs at most \(J\) times the bound. This is an
+auxiliary-prime dispersion result on the same exact
+integer score and factorable real phase when (1) has been
+supplied there. It is not a positive supply of the roofs.
