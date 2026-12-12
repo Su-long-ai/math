@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 — Typical integer and prime power projection on low-doubling inputs
+
+**PROVED; scalar theorem OPEN.** [Physical-stencil transfer](checkpoints/original-typical-prime-powers-by-physical-extrapolation.md) and its [finite tests](https://github.com/Su-long-ai/math/actions/runs/49005023713/job/150730461214) move the optimal exponent of a single cheap modulus to all but a vanishing proportion of a prime dyad. This works simultaneously for any fixed list of sets and powers; it requires low doubling and does not convert an arbitrary subpower-weight marked signal into a near-full one.
+
 ## 2026-12-12 — Entropy-interpolated power moduli and a constant near-unit window
 
 **PROVED; arbitrary middle amplitudes remain OPEN.** [Power projection](checkpoints/original-entropy-interpolation-cheap-power-moduli.md) supplies an optimal exponent common physical power modulus to any finite list of polynomial-height low-doubling integer sets, for a prescribed denominator exponent. [Sublog-rank occupancy and near-unit width](checkpoints/original-all-sublog-rank-and-fixed-near-unit-width.md) now work for r=o(log M) and respectively a fixed positive deficit depending only on the desired saving accuracy and f. The latter gives fifth scale on that piece of the original spectrum, without a near-unit dominance assumption. [Finite checks](https://github.com/Su-long-ai/math/actions/runs/49001847883/job/150720213023) passed. No unrestricted small-doubling chart of controlled volume and no lower bound on the new bounded-order vertical inventory are presumed.
