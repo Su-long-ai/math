@@ -8,6 +8,7 @@ on:
       - experiments/check_astra63_peak_compact_inverse.py
       - experiments/check_astra63_physical_deep_anchors.py
       - experiments/check_astra63_native_deep_probe.py
+      - experiments/check_astra63_gaussian_convex_receiver.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,3 +22,4 @@ jobs:
       - run: python3 experiments/check_astra63_peak_compact_inverse.py
       - run: python3 experiments/check_astra63_physical_deep_anchors.py
       - run: python3 experiments/check_astra63_native_deep_probe.py
+      - run: python3 experiments/check_astra63_gaussian_convex_receiver.py
