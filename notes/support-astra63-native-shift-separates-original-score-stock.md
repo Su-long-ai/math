@@ -10,7 +10,7 @@ The same actual \(x\)'s are used in both polynomials, but \(x+h\) is not asserte
 
 ## 1. Continuous mixed moment at every literal nonzero short raw translation
 
-Uniformly over real \(d\) and integers \(0<|h|\ll M\),
+Uniformly over real \(d\) and integers \(0<|h|\le n^{1+o(1)}M\),
 \[
  \boxed{\quad
  \int_{\mathbb T}|F(v)|^4|F_h(v+d)|^2\,dv\le L n^3,\qquad
@@ -21,13 +21,13 @@ The same bounds hold for subsets in the slots and weights of modulus at most one
 \[
  f(x_1)+f(x_2)+f(z+h)=f(y_1)+f(y_2)+f(z'+h).
 \]
-Let \(R=f(x_1)+f(x_2)+f(z)-f(y_1)-f(y_2)-f(z')\in 3S-3S\). This is the negative of the difference of the two actual \(h\)-chord score increments, so \(R\in h\mathbb Z\) and \(|R|\ll_f M^2|h|\) by the mean value theorem, using \(|h|\ll M\). The all-grid theorem with \(D=|h|,\ K=1\) leaves only \(Ln\) possible true \(R\)'s, simultaneously for every such \(h\).
+Let \(R=f(x_1)+f(x_2)+f(z)-f(y_1)-f(y_2)-f(z')\in 3S-3S\). This is the negative of the difference of the two actual \(h\)-chord score increments, so \(R\in h\mathbb Z\) and \(|R|\ll_f |h|M(M+|h|)\) by the exact difference factorization below. The all-grid theorem with \(D=|h|,\ K=1+|h|/M\le n^{1+o(1)}\) leaves only \(Ln\) possible true \(R\)'s, simultaneously for every such \(h\).
 
 For each nonzero \(R\), the factorization
 \[
   -R/h=(z-z')\bigl(3a(z+z'+h)+2b_f\bigr)
 \]
-(\(b_f\) is the quadratic coefficient of \(f\)) makes the two actual roots \(z,z'\) divisor-many: a signed divisor determines their difference, and the quotient fixes their sum. At \(R=0\) the two algebraic branches allow only \(O(n)\) actual pairs. Thus over all allowed \(R\) the total number of ordered choices \((R,z,z')\) is \(Ln\). For each such choice the remaining two-against-two **true** score sum has prescribed difference, whose representation number is at most \(T_4(F)\le L n^2\) by Cauchy on the binary score sum histogram. This proves the first estimate. The second uses \(\sup|F_h|\le n\). A displacement \(d\) contributes only a unit phase to the actual six-root equality; no raw roots or score differences are resampled. The proof also shows the sharper general upper \(L n^2(n+|(3S-3S)\cap h\mathbb Z\cap[-C_f M^2|h|,C_f M^2|h|]|)\) before the low-fold assumption is used.
+(\(b_f\) is the quadratic coefficient of \(f\)) makes the two actual roots \(z,z'\) divisor-many: a signed divisor determines their difference, and the quotient fixes their sum. At \(R=0\) the two algebraic branches allow only \(O(n)\) actual pairs. Thus over all allowed \(R\) the total number of ordered choices \((R,z,z')\) is \(Ln\). For each such choice the remaining two-against-two **true** score sum has prescribed difference, whose representation number is at most \(T_4(F)\le L n^2\) by Cauchy on the binary score sum histogram. This proves the first estimate. The second uses \(\sup|F_h|\le n\). A displacement \(d\) contributes only a unit phase to the actual six-root equality; no raw roots or score differences are resampled. The proof also shows the sharper general upper \(L n^2(n+|(3S-3S)\cap h\mathbb Z\cap[-C_f|h|M(M+|h|),C_f|h|M(M+|h|)]|)\) before the low-fold assumption is used.
 
 For a genuine high scalar overlap put
 \[
@@ -39,6 +39,12 @@ If \(H(d)\ge n^{6-o(1)}\), (1) and the sup norm on one of the two unshifted fact
                   \int |F_h(v+d)|^2d\mu_d(v)\le n^{1+o(1)} .              \tag{2}
 \]
 The same bound holds with \(F_h(v)\) or \(F_h(v+d')\) for any fixed real \(d'\). The unshifted \(F(v),F(v+d)\) are both at least \(n^{1-o(1)}\) on \(\mu_d\)-almost all of the mass: the mass of a fixed-power smaller one is bounded using the other factor's scalar fourth moment. Thus on this **same old true real distribution** a shifted sum is power smaller. For every predeclared family of \(n^{\gamma+o(1)}\) nonzero shifts with \(\gamma<1\), and fixed \(\epsilon>0\), all their shifted amplitudes are simultaneously at most \(n^{(1+\gamma)/2+\epsilon}\) off a vanishing \(\mu_d\)-fraction by Markov and the union bound. In particular the conclusion is not just about almost every auxiliary prime or a newly selected real direction.
+
+By Cauchy on the true mixed score sums, (1) also gives the nearly maximal physical growth
+\[
+                          |2S+f(X+h)|\ge n^{3-o(1)}.
+\]
+This remains true if each of the three summands uses a possibly different actual subpalette of size \(n^{1-o(1)}\). If \(k\) shifted roots have scores in one translate of a fixed signed fold of the original \(S\), then the two original scores plus those restricted translated scores lie in a set of size \(Ln^2\). Their energy is at least \(n^2 k^2/L\) by Cauchy, but at most \(Ln^3\) by (1), so \(k\le n^{1/2+o(1)}\). The argument also pays at most \(n^{3/2+o(1)}\) actual ordered shifted pairs whose **sum** of scores lies in a fixed translated signed fold: use the \(Ln^5\) mixed eighth bound and Cauchy on the two unshifted scores plus those indexed shifted pairs. These count true integer inclusions, not phase-near matches.
 
 This also rules out an approximate phase replacement that preserves multiplicities of almost all the original roots at these angles: a bijection back into almost all of \(X\) with total unit-phase error and number omitted \(o(|F(v)|)\) would force \(F_h(v)=F(v)+o(|F(v)|)\), contrary to the separation. A radically reweighted or sufficiently thinned alphabet is not ruled out by this argument. The usual fifth-scale dense interval is not a counterexample, since it does not satisfy the critical near-six low-fold hypothesis.
 
@@ -84,3 +90,11 @@ Orthogonality on the full grid imposes a genuine congruence mod \(qp^3\); discar
 For a fixed \(h\), on the original high grid \(|F(v)|\ge n^{1-o(1)}\) at most \(q n^{2\sigma+o(1)}\) points can have \(|F_h(v+d)|\ge n^{1-\sigma}\). On a near-full old grid with at least \(q n^{1-3\eta-o(1)}\) genuinely distinct high points, this is a power-small fraction for \(2\sigma<1-3\eta\). For all \(O(n^{2\eta+o(1)})\) physically bounded shifts as above, the union is power-small if \(2\sigma<1-5\eta\), hence needs \(\eta<1/5\). No larger size for the old high grid is presumed from an arbitrary balanced-down exponent, and \(q\) alone does not improve these ratios.
 
 The [finite checks](../experiments/astra63_conservative_native_scatter.py) verify the genuine true/shifted equalities, exact derivative pair decoder and \(p^3\) kernel interface, as well as actual mixed-count, central non-equivalence, and grid controls. They do not assume that the finite test palettes satisfy the asymptotic low-fold model.
+
+## 4. Lower-degree shears on the same original raw roots
+
+No translated roots are needed for the following variant. Write \(F_Q(v)=\sum_{x\in X}e(v(f(x)+Q(x)))\) for an integral polynomial \(Q\) of degree at most two. If \(Q(t)=\alpha t^2+\beta t+\gamma\) and \(\alpha\ne0\), let \(D=\gcd(|\alpha|,|\beta|)>0\). The true mixed six equality now forces the old score discrepancy \(R\) to equal \(Q(z)-Q(z')=(z-z')(\alpha(z+z')+\beta)\). Its possible true \(R\)'s are in the short score kernel at \(D\) with \(K\ll 1+(|\alpha|+|\beta|/M)/D\). Thus if \(D\) is of polynomial height and \(K\le n^{1+o(1)}\), every nonzero \(R\) determines divisor-many real pairs and the zero case at most \(2n\). Exactly as in §1 this gives \(\int|F|^4|F_Q(\cdot+d)|^2\le n^{3+o(1)}\).
+
+For a genuine linear shear \(\alpha=0,\ \beta\ne0\), use \(D=|\beta|,\ K=1\). The true \(R\)-menu has size \(Ln\); each nonzero \(R\) prescribes one raw difference \(R/\beta\). The total multiplicity of those gaps is at most \(L n^{3/2}\) by Cauchy and the known near-Sidon raw energy, including the \(n\) zero-gap tuples. This gives mixed six \(\le n^{7/2+o(1)}\). If \(\beta=p^2j\) at a typical native prime as in §2, the true \(R\)-menu has at most \(Ln^{2\eta}\) entries by the entire \(p^2\)-kernel, lowering the mixed bound to \(n^{3+\eta+o(1)}\). In particular a shear's raw phase may be interpreted as a literal lower-degree scalar polynomial perturbation **on the same raw arguments**, but there is still no inheritance of the old unperturbed high overlap. None of these perturbation estimates applies to the unchanged central polynomial \(Q=0\).
+
+The translation of size \(qp^3\) illustrates a boundary between continuous and discrete angles: if it is within the extended bound of §1, the continuous bound still holds; at individual exact grid points \(v=b/(qp^3)\) that translation is a period of the \(f\)-phase and \(F_h(v)=F(v)\). This does not violate the real mixed moment. Estimate (5) requires \(h/p^2\) a unit modulo \(p\), so it does not apply to that period.
