@@ -1,0 +1,17 @@
+name: Original regular large-prime pitch detector
+on:
+  push:
+    paths:
+      - "checkpoints/original-regular-large-prime-pitch-quadratic-detector.md"
+      - "experiments/original_regular_large_prime_pitch_detector.py"
+      - ".github/workflows/original-regular-large-prime-pitch-detector.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_regular_large_prime_pitch_detector.py
