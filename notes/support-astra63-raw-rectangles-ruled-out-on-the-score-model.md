@@ -31,16 +31,24 @@ In particular, if a class \(H=\{(x-r)/d:x\in X,\ x\equiv r\bmod d\}\) has \(m=n^
 
 There remains no contradiction for a raw Sidon class: it has no nonzero-step rectangles at all. In addition, the theorem gives a selected \(d\), not this estimate at arbitrary prescribed \(d\), and small raw pair sumsets have not been shown to occur at that selected modulus. This receiver alone does not prove a fixed-power saving at the sixth scale.
 
-## The global raw consequence and a height-restricted power saving
+## Global raw energy without the ambient-height loss
 
-One does not need a modulus to see that the extracted raw input is itself near Sidon in energy. Indeed the **same** factorization of the genuine alternating value \(E\) applies to every true raw rectangle, with no divisibility on its steps. All such \(E\) lie in the ordinary two-sum difference \(2S-2S\), a set of size \(n^{2+o(1)}\) by Plünnecke–Ruzsa. Each nonzero value costs only \(M^{o(1)}=n^{o(1)}\) rectangles. The diagonal steps give only \(O(n^2)\). Thus
+This strengthens the global estimate in [the earlier raw-energy note at b1615d9a](https://github.com/Su-long-ai/math/blob/b1615d9a/notes/original-small-score-fold-forces-raw-sidon-energy.md). That argument treats each raw gap separately and costs an extra \(1+M/|B|\) for a supplied score host \(s_0+B\). One can instead price the two directed steps at once, without a modulus. The bound works for every fixed integer polynomial \(f\) of degree \(D\ge3\), also on signed raw inputs:
 \[
-                       E_{\rm add}(X)\le n^{2+o(1)},\qquad
-                       |X+X|\ge n^{2-o(1)} .
+   f(X)\subset s_0+B
+   \quad\Longrightarrow\quad
+       E_{\rm add}(X')\ll_{f,\epsilon}
+              |X'|^2+M^\epsilon |2B-2B|\quad(X'\subset X).
 \]
-The discarded bounded number of tail roots affects neither conclusion for the retained core. In particular \(M\ge n^{2-o(1)}\).
+Here \(X\subset[-M,M]\); no polynomial height of the entire host is needed, as the only factorized integers come from actual evaluations of \(f\).
 
-Combining this with the known extraction of such a true low-fold core from \(T_8=n^{6-o(1)}\) (see the [near-sixth core](../checkpoints/original-multiscale-rational-arc-sieve-on-true-octets.md#4-power-sparsity-for-the-low-fold-core-up-to-three-early-anchors)) implies the following qualitative unconditional estimate in a restricted height range: for every fixed \(\eta>0\), there is a \(\delta=\delta(f,\eta)>0\) such that \(M\le n^{2-\eta}\) gives \(T_8(A)\ll_{f,\eta} n^{6-\delta}\). Otherwise a counterexample sequence with exponent tending to six supplies a core contradicting the height bound. This is a fixed-power saving over six in that range, not the fifth-power result. It does not cover general critical-height near-Sidon inputs, and does not assume they are the special explicit Erdős–Turán construction.
+On each of the two fixed tails where \(f''\) has constant strict sign, a nonzero-step raw rectangle has nonzero actual score difference:
+\[
+    E=h k\int_0^1\!\!\int_0^1 f''(x+s h+t k)\,ds\,dt.
+\]
+All interpolated points are between the four raw corners and remain on that tail. Since \(f\) is integral, \(hk\mid E\). For fixed \(E\ne0\) the ordered signed choices of \(h,k\) cost \(M^{o(1)}\). For fixed nonzero \(h,k\) the mixed difference in \(x\) has degree \(D-2\) with leading coefficient \(\operatorname{lc}(f)D(D-1)hk\ne0\), so there are at most \(D-2\) bases solving it. All actual values lie in \(2B-2B\), and zero steps give \(O(|X'|^2)\). The finite middle interval costs only \(O_f(1)\) roots; combining the tails and the middle by the \(L^4\) triangle inequality for the ordinary integer Fourier polynomials proves the displayed statement also when \(X'\) has mixed signs. This is a stronger global bound; the earlier note's local weights for specified families of shifts and its residue-fibre deductions are separate refinements.
+
+For the low-score-fold sequence above this gives \(E_{\rm add}(X)\le n^{2+o(1)}\), hence \(|X+X|\ge n^{2-o(1)}\) and \(M\ge n^{2-o(1)}\). The height conclusion is an alternative structural deduction, **not** a new subcritical \(T_8\) estimate: the repository's [interval square mean](../notes/fixed-score-interval-square-mean.md) already gives \(T_8\ll M^\epsilon\min(n^6,Mn^4)\). At critical height or above the raw near-Sidon restriction remains, with no claim that arbitrary such cores behave like the special explicit Erdős–Turán construction.
 
 For completeness, (1) gives more precise arithmetic sparsity of genuine rectangles than the global bound. If only one step \(h\) is required to satisfy \(d\mid h\), then every \(E\) is in \(d\mathbf Z\) and there are only \(d^2\) residue values modulo \(d^3\). Thus
 \[
