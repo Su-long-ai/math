@@ -27,6 +27,7 @@ on:
       - 'experiments/original-polynomial-prime-numerator-phase-receipts.py'
       - 'experiments/original-modular-cube-two-exact-lifts.py'
       - 'experiments/original-single-prime-dual-exact-lift.py'
+      - 'experiments/original-marked-high-orbit-correlation.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -60,3 +61,4 @@ jobs:
       - run: python3 experiments/original-polynomial-prime-numerator-phase-receipts.py
       - run: python3 experiments/original-modular-cube-two-exact-lifts.py
       - run: python3 experiments/original-single-prime-dual-exact-lift.py
+      - run: python3 experiments/original-marked-high-orbit-correlation.py
