@@ -1,0 +1,17 @@
+name: Original uncolored third-face elimination
+on:
+  push:
+    paths:
+      - "checkpoints/original-uncolored-third-face-early-carry-polynomial.md"
+      - "experiments/original_uncolored_third_face.py"
+      - ".github/workflows/original-uncolored-third-face.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_uncolored_third_face.py
