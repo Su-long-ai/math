@@ -42,6 +42,7 @@ def exact_cases():
                              Fraction((-1)**i,9*H))%1
                             for i,(alpha,(_,_,_,H)) in enumerate(zip(phases,parents)))
             lanes = {}
+            found_target = False
             for y in range(-M,M+1):
                 h = cubic(y)-cubic(x)
                 ks = []
@@ -59,6 +60,7 @@ def exact_cases():
                 if not live:
                     continue
                 n_true_matches += 1
+                found_target |= (y == y0)
                 key = tuple(ks)
                 if key in lanes:
                     assert (h-lanes[key])%D == 0
@@ -68,7 +70,7 @@ def exact_cases():
                     assert abs(d*eps*h-d*center-k) <= Fraction(d,H)
                     if eps:
                         assert abs(h-(d*center+k)/(d*eps)) <= 1/(H*abs(eps))
-            assert any(h == cubic(y0)-cubic(x) for h in lanes.values())
+            assert found_target
             n_adaptive_residues += len({h%D for h in lanes.values()})
     assert n_true_matches >= len(cases)*len(anchors)*len(targets)
     print(f"exact phase tests={n_checks}; true matches={n_true_matches}; "
