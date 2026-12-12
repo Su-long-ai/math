@@ -1,0 +1,14 @@
+name: Astra63 vector arc finite regression
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths: ["experiments/astra63_owner_adaptive_vector_arc.py", ".github/workflows/astra63-owner-adaptive-vector-arc.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_owner_adaptive_vector_arc.py
