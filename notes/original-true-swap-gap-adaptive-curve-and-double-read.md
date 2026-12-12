@@ -217,19 +217,15 @@ The total cube score is exactly conserved by the four-cube identity, not just mo
 
 The alphabet of all these roots has \(n\asymp N\) and polynomial height. To ensure a full fifth-scale endpoint, additionally include the dense half of \([1,N]\) whose residues lie in the same positive half modulo \(p\); its four-score support has length \(O(N^3)\) and it contributes \(\gg N^5\). The uniform polynomial-height univariate estimate of Hughes–Wooley, applied to the four quadratic index families and to the dense half, gives the upper \(N^{5+o(1)}\). The constructed fixed-source stock is still only \(O(N)\) words and there are no auxiliary unique-lift certificates in this version.
 
-## 11. A componentwise-residue moment consequence requiring no lift uniqueness
+## 11. The componentwise-residue moment is already a baseline
 
-The bound in §9 is symmetric after exchanging the full positive and negative shores: each residue type has at most nine neighbors in **either** direction. Here the type of a four-root shore is its ordered four residues. For a true same-score value \(s\), write \(N_\rho(s)\) for the number of literal four-root shores in residue type \(\rho\). All three-tag selected true words count at most
-\[
- \sum_s\sum_{\rho\sim\sigma} N_\rho(s)N_\sigma(s)
-    \le 9\sum_s\sum_\rho N_\rho(s)^2,                       \tag{11}
-\]
-by \(ab\le (a^2+b^2)/2\) and bounded degrees on both sides. This applies even when the actual lifts in a single type are numerous, as in §10. The last sum is exactly the part of the original scalar moment with all four *specified* raw opposite pairs congruent modulo \(p\):
+Write \(N_\rho(s)\) for the number of actual four-root shores in residue type \(\rho\) with true total score \(s\). The three-tag graph has degree at most nine on both sides (exchange full positive and negative shores), and therefore its unweighted stock is at most \(9\sum_s\sum_\rho N_\rho(s)^2\), even when one residue type has many actual lifts. The last sum is the componentwise-residue moment
 \[
  D_p(A)=\int_0^1\left(\sum_{a\bmod p}
-       \left|\sum_{\substack{x\in A\\x\equiv a\bmod p}}e(\theta x^3)\right|^2
+       \left|\sum_{\substack{x\in A\\x\equiv a\bmod p}}e(\theta f(x))\right|^2
                       \right)^4\,d\theta.
 \]
-In particular at \(d=0\) and at the power-excess scale of §9, typical primes in this class give \(D_p(A)\gg T_8(A)/p^3\) up to a subpower factor, by first choosing the high-moment half and then bounding its componentwise stock by that of \(A\). The ordinary separate residue Parseval/Hölder lower bound is only \(T_8(A)/p^4\).
 
-This sharpens the missing aggregate test to an unweighted true statistic: at \(p\asymp n^{1/3}\), an \(Ln^4\) upper bound for \(D_p(A)\) at one eligible prime would suffice. For the *nonzero* componentwise chord bank, its natural cardinality \(N_p\ll Ln^2/P\) only gives the current trivial fourth-moment bound \(LN_p^3\), not \(Ln^4\). No such nontrivial upper bound for the full \(D_p\) is claimed here.
+However the unweighted inequality \(T_8(A)\le 3p^3D_p(A)\) is **not new and does not even need the three tag constraints**: for each true total score \(s\), all its residue quadruples solve the original score conservation modulo \(p\). As long as \(p\) does not divide the leading coefficient, any first three residues leave at most three choices for the fourth. Cauchy's inequality at each \(s\) gives the stated bound, for every fixed cubic, and no half-residue restriction is needed. The new part of §9 is its constant-size list per **four fixed source residues in a jointly tagged stock**, not the above aggregate estimate.
+
+At \(p\asymp n^{1/3}\), an \(Ln^4\) upper bound for \(D_p(A)\) would suffice. For its nonzero-score componentwise chord bank, the natural cardinality \(N_p\ll Ln^2/P\) gives only the elementary fourth-moment bound \(LN_p^3\), not \(Ln^4\). No such nontrivial upper bound for the full \(D_p\) is claimed here.
