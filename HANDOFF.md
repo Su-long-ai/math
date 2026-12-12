@@ -1,3 +1,7 @@
+## 2026-12-12 · Three-face test on entire uncolored rows (OPEN)
+
+[An even–odd elimination](checkpoints/original-uncolored-third-face-early-carry-polynomial.md) rules out **all three-cubes** of nonzero steps on every remaining second-digit class for \(12/13<\beta<1\) in the near-sixth low-fold model. No auxiliary coloring is needed. Keep the actual integer third score face divided by \(p^3\) as a possibly nonzero menu entry. At fixed six two-face readings and this one top reading, an even polynomial square minus an odd polynomial has at most 12 possible rows. There is no argument that an arbitrary sparse input must supply a cube in a good row.
+
 ## 2026-12-12 · Verified polynomial chart supplies and exclusions (OPEN)
 
 * [Curved true charts](checkpoints/original-curved-chart-power-defect-supplier.md) supply many distinct nonzero multiples at *any* indicated physical modulus, with the first two raw moments actually equal. [Mixed power lifting](checkpoints/original-rotated-modular-digit-mixed-power-supplier.md) excludes every rotated fixed-degree modular digit array \(x_j=\lambda p j+[P(j)]_p\) of degree \(d\ge2\) from a low-doubling score host of exponent \(b<3\) at near-full cardinality. Scalar \(p^{1-o(1)}\)-amplitude sets for these arrays thus have measure \(\le p^{-3+o(1)}\); this is not the full eighth moment.
