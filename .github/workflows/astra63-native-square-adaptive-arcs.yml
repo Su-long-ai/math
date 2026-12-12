@@ -1,0 +1,14 @@
+name: Astra63 native square primitive arcs
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - 'notes/support-astra63-native-square-adaptive-three-convolution.md'
+      - 'experiments/astra63_native_square_adaptive_arcs.py'
+      - '.github/workflows/astra63-native-square-adaptive-arcs.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_native_square_adaptive_arcs.py

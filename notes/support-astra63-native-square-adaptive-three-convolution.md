@@ -1,0 +1,50 @@
+# Native square-modulus source-adaptive score arcs by a mixed-convolution bound
+
+**Proved anti-concentration on a low-fold score core; the unrestricted scalar eighth moment remains open.** This treats four distinct owner-selected coefficients, after all four genuine source roots, on each typical prime of the **prescribed** native dyad. It does not select a smaller scale or average the owner’s row over primes.
+
+Let \(A\subset[1,M]\) have \(n\) integer members, \(M\le n^C\) for fixed \(C\), let \(f\in\mathbb Z[X]\) be a fixed cubic, and set \(S=f(A)\). Assume \(|kS|\le n^{2+o(1)}\) for each fixed \(k\) (here folds through 8 suffice). On all but \(o(n/\log n)\) primes in any prescribed dyad \([P,2P]\) with \(P\asymp n\), put \(q=p^2\). For each full source \(x\in A^4\) of actual total \(z=\sum f(x_i)\), choose an arbitrary modular row \(c_1,\dots,c_4\) and an arbitrary cyclic interval \(I_x\subset\mathbb Z/q\mathbb Z\) of at most \(R<p\) residues. Require **some coefficient difference to be a unit mod \(p\)**. Count only original ordered targets \(y\in A^4\) of the same *integer* total \(z\), with \(\sum c_i f(y_i)\bmod q\in I_x\). Then uniformly over all such owner choices,
+
+\[
+ N_p\le n^{11/2+o(1)}\sqrt R.
+\]
+
+For \(p^{2-\gamma}\) consecutive residues, \(1<\gamma<2\), the absolute bound is \(n^{6-(\gamma-1)/2+o(1)}\); on a near-sixth core, \(T_8\ge n^{6-o(1)}\), this is a power-small share of the genuine octets. No positive capture by any such arc is supplied here.
+
+## 1. Two real-score inputs
+
+For a modulus \(m\), let \(\mu_m(t)=\#\{u\in A:f(u)\equiv t\bmod m\}\) and \(r_m=\mu_m*\widetilde{\mu_m}\), where \(\widetilde\mu(t)=\mu(-t)\). By the binary cubic divisor bounds on positive roots, a *nonzero actual integer* difference has at most \(M^{o(1)}\) ordered representations. True equal-score pairs number at most \(3n\).
+
+* Apply [physical extrapolation](https://github.com/Su-long-ai/math/blob/61206379cf31c04c4ea4a6433dd260dd6b8e8998/checkpoints/original-typical-prime-powers-by-physical-extrapolation.md) at its exact natural scale to \(Y=2S\), \(h=2\), \(\beta=1\). Indeed \(|2S|=n^{2+o(1)}\) by the binary sum bound, and \(|4S|\le n^{2+o(1)}\). Almost all such \(p\) have \(|(4S-4S)\cap q\mathbb Z|\le n^{o(1)}\) by (2) there. Any one residue fibre of the true difference set \(S-S\) has size at most that kernel size: subtract a fixed member of that fibre and use \((S-S)-(S-S)=2S-2S\subset4S-4S\). Consequently \(\sup_{t\ne0}r_q(t)\le n^{o(1)}\).
+* Independently, sum the unequal-score contributors to \(r_p(0)\) over the prescribed prime dyad. Each true nonzero \(f(u)-f(v)\) has only \(O_{f,C}(1)\) such prime divisors by its polynomial height. Adding the true equal-score pairs, Markov at \(n\log^3 n\) gives \(r_p(0)\le n^{1+o(1)}\) for almost all of the same primes. This argument is important: the upper bound for an individual pair-sum residue modulo \(p\) does not by itself give this diagonal-difference estimate.
+
+Take the intersection of the two good prime sets. In particular \(r_q(0)\le r_p(0)\le n^{1+o(1)}\), \(\|r_q\|_1=n^2\), and \(\|r_q\|_2\le n^{1+o(1)}\). Also \(r_p(t)\le r_p(0)\) for every \(t\) by Cauchy--Schwarz.
+
+## 2. Three variables, the fourth fixed by the real total
+
+Choose a coefficient class of minimal multiplicity modulo \(p\), permute so that its representative is \(c_4\), and subtract \(c_4z\) from the row. Its remaining coefficients \(a,b,c\) include at least two units \(a,b\): there are at least two classes, and the chosen class has at most two entries. Allow any shifted set \(I\) of residues in place of the original arc. Weighted group push-forward under multiplication by \(a\) is denoted by \(\mu_a\).
+
+For units \(a,b\), the additive energy identity and Cauchy--Schwarz give
+\[
+ \|\mu_a*\mu_b\|_2^2
+  =\sum_t r_a(t)r_b(t)\le \|r_q\|_2^2\le n^{2+o(1)}.
+\]
+Here \(r_a\) denotes the difference convolution of \(\mu_a\), a permutation of \(r_q\). If \(c\ne0\), neglect the restriction on the fourth root until the first three are chosen. It is then fixed up to the degree of \(f\) by the exact total, so the owner count is at most
+\[
+ 3\|\mu_a*\mu_b\|_2\ \|\mu_{-c}*1_I\|_2 .
+\]
+The last squared norm equals \(\sum_t r_c(t)r_{I-I}(t)\).
+If \(c\) is a unit, the diagonal and off-diagonal estimates imply
+\[
+ \|\mu_{-c}*1_I\|_2^2\le n^{o(1)}(n|I|+|I|^2).
+\]
+If \(c\) is a nonzero nonunit, \(c=pc'\) and its differences are supported on \(p\mathbb Z/q\mathbb Z\), with each fibre bounded by \(r_p(0)\). Thus, writing \(I_j=\{i\in I:i\equiv j\bmod p\}\),
+\[
+ \|\mu_{-c}*1_I\|_2^2\le n^{1+o(1)}\sum_{j\bmod p}|I_j|^2 .
+\]
+A cyclic interval of length less than \(p\) has \(\sum_j |I_j|^2=|I|\), even if it wraps around zero. For \(c=0\) exactly, first count only the two active target variables by \(\|\mu_a*\mu_b\|_2\sqrt{|I|}\) and finish the other two by the binary true sum bound. Thus the per-source short-interval count is at most \(n^{3/2+o(1)}\sqrt R\). Sum over the \(n^4\) sources. The inequalities are pointwise in \(z\), the row and offset; even choosing a best row for each source incurs no further factor. Distinct targets that share scores are counted with the original multiplicities throughout.
+
+This also gives small noninterval menus for three unit coefficients, and, for a nonzero nonunit third coefficient, menus with a small squared count by residue mod \(p\). A wider arc \(R\ge p\), or a row after normalization of effective modulus merely \(p\), is **not** handled in general. At most three early anchors, and two truly repeated target coefficients, have independent wider-arc bounds. The earlier [parallel-section receiver](https://github.com/Su-long-ai/math/blob/333c3d39/checkpoints/original-parallel-sections-and-a-fifth-scale-receiver.md) gives averaged different conditional statements without low folds; the method here uses the additional near-Sidon modular difference control and no changing-direction lift.
+
+The [finite GitHub Actions fixture](../experiments/astra63_native_square_adaptive_arcs.py) checks all three coefficient cases, including the \(p\)-multiple and wrapped intervals, with genuine exact-total records for two cubics. This is a check of the identities and upper-bound transfer, not experimental evidence that near-sixth cores exist.
+
+**Provenance:** Astra63 adversarial endpoint line; derived from the physical-stencil prime-power theorem plus the fixed cubic binary divisor bound. No third-party submission.
