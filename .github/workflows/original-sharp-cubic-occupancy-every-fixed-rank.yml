@@ -1,0 +1,17 @@
+name: Fixed-rank sharp cubic occupancy
+on:
+  push:
+    paths:
+      - "checkpoints/original-sharp-cubic-occupancy-every-fixed-rank.md"
+      - "experiments/original_sharp_cubic_occupancy_every_fixed_rank.py"
+      - ".github/workflows/original-sharp-cubic-occupancy-every-fixed-rank.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_sharp_cubic_occupancy_every_fixed_rank.py
