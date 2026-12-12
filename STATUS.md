@@ -1,5 +1,9 @@
 # STATUS
 
+## Proved: full source-adaptive mixed quadratic probe on the old native cohort
+
+[Transfer](checkpoints/original-smooth-polarization.md), [complete finite-field argument](notes/support-astra63-mixed-polarization-native-cubic.md). At fixed excess the \(q^{-1/12}\) saving relative to \(LT/p\) now allows an arbitrary nonzero source multiplier and an arbitrary linear vector on all four target coordinates. The pure and nonpure actual-word fixtures, physical phase and separated zero-multiplier product ran on [996452de](https://github.com/Su-long-ai/math/actions/runs/49040147882). No supply of a large nonzero test or upper on the untouched center follows. **Main theorem open.**
+
 ## 2026-12-12 — Full native-weight support, not only a clipped subset
 
 [Proof](checkpoints/original-marked-crossing-walsh.md). Repeated copies of a physical curve can be charged by marked pairs, which share only divisor-many primes, even when a different pair is plotted. Dyadic rich-label crossings absorb the actual native **square** multiplicities. Sampling and an integer polynomial of small logarithmic height then exclude high-mass residue cells at an independent smaller prime. Four-source swap-gap tests and two adjacent secants' complete joint linear characters save a fixed power for every excess. The original mark and real lag are preserved; the extra frequency is at the small prime only. No full proof.
