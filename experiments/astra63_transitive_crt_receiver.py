@@ -473,6 +473,50 @@ def translated_primitive_grid(c,p,raw):
     raise AssertionError("finite translation did not remove all nonpersistent equalities")
 
 
+
+def primitive_reservoir(c,p,K):
+    from collections import Counter
+    buckets=defaultdict(dict)
+    a,b,_,_=c
+    for r in range(1,p):
+        if (3*a*r+b)%p==0 or deriv(c,r)%p==0:
+            continue
+        places=defaultdict(list)
+        for u in range(p):
+            root=r+p*u
+            j0=val(c,root)//(p*p)%p
+            for k in range(K):
+                x=root+p*p*k
+                j=(j0+k*deriv(c,r))%p
+                assert val(c,x)//(p*p)%p == j
+                places[j].append(x)
+        assert sum(len(values) for values in places.values())==p*K
+        assert sum(len(values)**2 for values in places.values())<=5*p*K*K
+        for j,values in places.items():
+            if len(values)>=max(1,K//2):
+                buckets[j].setdefault(val(c,r)%p,values[:max(1,K//2)])
+    j,groups=max(buckets.items(),key=lambda kv:len(kv[1]))
+    assert len(groups)>=p/80
+    all_candidates=tuple(x for v in groups.values() for x in v)
+    assert len(set(all_candidates))==len(groups)*max(1,K//2)
+    assert all(0<x<=p*p*K and val(c,x)//(p*p)%p==j for x in all_candidates)
+    rng=__import__('random').Random(42)
+    real_sample=[rng.choice(ls) for ls in list(groups.values())[:10]]
+    assert len({val(c,x)%p for x in real_sample})==len(real_sample)
+    sums=Counter({0:1})
+    energies={}
+    for ell in range(1,7):
+        nxt=Counter()
+        for x,w in sums.items():
+            for y in real_sample:
+                nxt[x+val(c,y)]+=w
+        sums=nxt
+        if ell in (4,6):
+            energies[2*ell]=sum(v*v for v in sums.values())
+    return {"p":p,"K":K,"bucket":j,"groups":len(groups),"choices":max(1,K//2),
+            "actual_small_sample_T8_T12":energies,"small_true_sixfold_size":len(sums)}
+
+
 def explicit_carry():
     # Two independent actual cube identities: 1729 and 8^3*39312.
     # The shallow q=5 matching is one cycle, not the two taxicab pairings.
@@ -504,7 +548,10 @@ def main():
     raw,grid=primitive_grid_endpoints(pure,307)
     translated=translated_primitive_grid(pure,307,raw)
     endpoints=[grid]+[primitive_grid_endpoints(f,p)[1] for f,p in [(pure,101),(other,101),(other,307),((2,3,-5,2),307)]]
-    print(json.dumps({"crt":reports, "primitive_grid_endpoints":endpoints, "translated_primitive_grid":translated, "arithmetic":arithmetic_report,
+    print(json.dumps({"crt":reports, "primitive_grid_endpoints":endpoints, "translated_primitive_grid":translated,
+                      "primitive_reservoirs":[primitive_reservoir(pure,101,10),
+                                              primitive_reservoir(other,101,10),
+                                              primitive_reservoir((2,3,-5,2),47,47)], "arithmetic":arithmetic_report,
                       "local_det_checks":det_checks, "explicit_carries":explicit_carry(),
                       "weyl_twirl_terms":twirl(),
                       "closed_raw_rectangle":closed_rectangle_word(pure,72,5,11),
