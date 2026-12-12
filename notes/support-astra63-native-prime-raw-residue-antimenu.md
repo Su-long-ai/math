@@ -130,3 +130,18 @@ In particular \(J<n^\delta\) with a fixed power of slack is genuinely paid relat
 One can pick this direction from a prescribed bag of slopes rather than from the entire field: let \(\lambda=(1,u)\) with \(u\) chosen from any \(L_0\) distinct fixed slopes. Each nonzero difference vector is killed by at most one such slope. Thus the mean variance is at most \(E_\square+W/L_0\), and a typical such slope has no larger than a subpower loss times this bound. This yields the analogous menu saving with \(\sqrt{J/L_0}\) added. Neither (9) nor the bag bound makes an arbitrary **preassigned** direction good, or allows choosing the direction separately for every actual source.
 
 The proper and matched finite tests keep their actual original equations: the matched check verifies the pointwise two-block budget, and the projection check verifies (9) on the exact histogram, including the zero-direction weight.
+
+## 6. Arbitrary weights on the same original stock: a separate raw phase
+
+On the §5 gate let \(\mathcal W\) be any multiset-free subroster of actual marked octets of size \(W_*\), with arbitrary complex weights \(w(P,Q)\) of modulus at most one. The roster and weights may depend on the old \(p\) and on any already-supplied *true* angle, but are fixed before \(\lambda\) is chosen. Put \(D=r(P)-r(Q)\in\mathbb F_p^2\) and
+\[
+          L(D)=\sum_{(P,Q)\in\mathcal W:\ r(P)-r(Q)=D} w(P,Q).
+\]
+For each fixed \(D\), choose the four genuine source roots first. They fix \(c,v,r(P)\), hence \(r(Q)\); the binary reconstruction of §5 allows at most \(4B^4\) targets (or \(M^{o(1)}B^2\) by fixing the first pair and using the other true binary score). Thus \(N(D)\le4n^4B^4\), where \(N(D)\) is the unweighted multiplicity in this exact same roster. By \(|L(D)|\le N(D)\), ordinary rank-two Parseval gives
+\[
+ \mathbb E_{\lambda\in\mathbb F_p^2}
+        \left|\sum_{(P,Q)\in\mathcal W}
+                 w(P,Q)e\big(\lambda\cdot(r(P)-r(Q))/p\big)\right|^2
+       =\sum_D|L(D)|^2\le 4n^4B^4 W_* .
+\]
+If \(W_*\ge n^{4+\delta-o(1)}\) and \(B=n^{o(1)}\), a typical direction thus suppresses this **new raw-twisted sum** by \(n^{-\delta/2+o(1)}\) against \(W_*\), with the same prime, original equations and pre-existing weights. Finitely or subpower-many prescribed weights are simultaneous; a family of \(n^\eta\) weights costs the factor \(n^{\eta/2+o(1)}\) by the square mean and a union bound, giving a saving for \(\eta<\delta\). The weights need not be independent across the shores or nonnegative. There is no claim that a prescribed old direction is typical or that this extra raw phase is equal to the scalar central phase or any of its existing physical neighbours.
