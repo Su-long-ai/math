@@ -50,7 +50,7 @@ def cycles(c, n, p, q, need_one=True):
                             assert len(set(t + (a, b, c0, d))) == 8
                             assert (m1 - t1) % (p*q) == 0
                             assert (m2 - t2) % (p*q) == 0
-                            if example is None and m1 != t1 and m2 != t2:
+                            if example is None:
                                 example = (*t, a, b, c0, d)
                     bins[key].setdefault(mask, ((a, b, c0, d), m1, m2))
     if need_one:
@@ -202,6 +202,25 @@ def twirl():
     return p*p
 
 
+def explicit_carry():
+    # Two independent actual cube identities: 1729 and 8^3*39312.
+    # The shallow q=5 matching is one cycle, not the two taxicab pairings.
+    pos, neg = (1,12,120,264), (9,10,16,272)
+    assert len(set(pos+neg)) == 8
+    assert sum(x**3 for x in pos)==sum(x**3 for x in neg)
+    assert all((pos[i]-neg[i]) % 2 == 0 for i in range(4))
+    assert len({x % 5 for x in pos}) == 4
+    match, k, seen = (3,2,0,1), 0, set()
+    for _ in range(4):
+        seen.add(k)
+        k=match[k]
+    assert k==0 and len(seen)==4
+    assert all((neg[i]-pos[match[i]]) % 5 == 0 for i in range(4))
+    carries=tuple(sum(x**j for x in pos)-sum(x**j for x in neg) for j in (1,2))
+    assert all(c != 0 and c % 10 == 0 for c in carries)
+    return carries
+
+
 def main():
     pure=(1,0,0,0)
     other=(1,-2,3,4)
@@ -212,7 +231,7 @@ def main():
     det_checks=sum(local_determinants(f,p,d) for f,p,d in
                    product((pure,other),(5,7),(1,2)))
     print(json.dumps({"crt":reports, "arithmetic":arithmetic_report,
-                      "local_det_checks":det_checks,
+                      "local_det_checks":det_checks, "explicit_carries":explicit_carry(),
                       "weyl_twirl_terms":twirl()},sort_keys=True))
 
 
