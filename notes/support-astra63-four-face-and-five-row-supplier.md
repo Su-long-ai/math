@@ -67,3 +67,39 @@ Here \(0<\delta\le 1+o(1)\) follows from the ordinary \(T\ll Ln^6\) bound. Retai
 ## 4. What these marks do not supply
 
 For example, label the plus shore by \(000,011,101,110\). Then the \(t_3,t_4\) constraints prescribe the *same* sum of two negative-shore scores modulo \(p_3,p_4\), but with different offsets computed from the four plus roots; \(t_3-t_4\) is source-only. This is a CRT residue for a true target pair, not a small list of integer sums or a small list of actual target roots. Nor does weighted average support imply one selected native prime tuple serves all tags, or that the conjugate new banks may be thinned arbitrarily. An unconditional receiver stronger than the resulting natural stock size is not provided here.
+
+
+## 5. Center both opposite pairs before the square: eight actual tests at total scale nearly \(n^{4(1+\delta)}\)
+
+The zero binary terms need not be paid after optimization. For a fixed nonconstant integer polynomial \(h\) of bounded degree, use the **centered** independent bank operator
+\[
+ W(\alpha,\beta)=\mathbb E_{q\asymp Q}
+ q\mathbb E_{u\bmod q}
+ \sum_{\substack{x,y\in C\\ h(x)\ne h(y)}}
+ e(\alpha f(x)-\beta f(y)+u(h(x)-h(y))/q).                       \tag{7}
+\]
+It is exactly a trimmed literal binary population; \(u/q\) is a genuine additive phase, not a changed input root. In (2) replace \(F_{00}\bar F_{01}\) and \(F_{11}\bar F_{10}\) separately by (7) with their corresponding pair of real angles. Use the same probability measure for the two row banks, but expand them independently before the outer square. Their conjugates on the other actual \(w\)-shore are two more independent draws. One now marks the original four faces (later made nonzero by pruning) and **all four actual horizontal opposite-pair readings**, each assigned its own prime \(q\). For \(h=f\) the marked linear rows together have rank five after true conservation; the point is four separate binary marks, not to increase the rank claim. More explicitly the four binary differences \(a_{00}-a_{01},a_{10}-a_{11},b_{00}-b_{01},b_{10}-b_{11}\), together with true conservation, generate \(t_1,t_3\); \(t_2,t_4\) add two independent rows. Choosing \(h(x)=x\) gives true raw, rather than score, matching in each of the four pairs.
+
+At the retained outer diagonal \(i=i',j=j',v=0\), both row expressions are the same real number \(W(\theta+w/p_3,\theta+w/p_3)\). Their product is a square, regardless of the sign of \(W\). Further retaining \(w=w'\) after the outer square gives, in the original normalization, the lower bound
+\[
+ J_8(C)\ \ge\ \int_0^1 W(t,t)^4\,dt.                            \tag{8}
+\]
+For \(d=\deg h\), complete expansion on the retained diagonal gives
+\[
+ W(t,t)=\mathbb E_q q\left(
+  \mathbb E_u \left|\sum_{x\in C} e(tf(x)+u h(x)/q)\right|^2
+       -\sum_b\left|\sum_{x:h(x)=b} e(tf(x))\right|^2\right)
+ \ \ge\ |F_C(t)|^2-O_d(Q|C|).
+\]
+The \(u=0\) term proves the inequality and the actual exact-equality term is at most \(d|C|\). On \(|F_C|^2\ge 2C_dQ|C|\), the integrand in (8) is at least \(|F_C|^8/16\); the complement has eighth mass at most \(O_d(Q^2|C|^2 T_4(C))\le LQ^2|C|^4\). Therefore \(J_8(A)\gg T\) whenever \(Q\le n^{(1+\delta)/2-\varepsilon}\). There is **no** division by \(\sqrt{P_3}\), no upper-tier hypothesis on \(|F|\), and no loss of a subpower amplitude band. The low-frequency clipping is only used to prove (8)'s lower; it is not substituted for exact count identities.
+
+The four new binary readings are now forced nonzero on *every counted word*. Each therefore costs at most \(L\) in the normalized independent bank average, even on old zero-face strata. Unlike (5), no factor \(Q^2\) or \(Q^4\) is paid on any of those strata. An additional improvement is possible by taking \(A\) in one monotone injective score piece with all scores of one strict sign. This is without loss of fixed-power excess: partition into at most a fixed number of such pieces, use the \(L^8\) triangle inequality, and select a ratio maximizer in a retained piece. Its own \(\delta\) may be infinitesimally smaller. In this normalization \(h(x)\ne h(y)\) implies \(f(x)\ne f(y)\).
+
+On \(t_3=t_1=0\) all four horizontal binary **score differences with the same orientation** must be equal, and centered stock forces this common value nonzero. The cost is \(L|C|^2\) or \(Le|C|^2\) with one tag. On \(t_3=t_4=0\), the four diagonal two-score sums \(a_{00}+a_{11},a_{01}+a_{10},b_{00}+b_{11},b_{01}+b_{10}\) all coincide. The common value is nonzero by the strict sign. Again the cost is \(L|C|^2\) or \(Le|C|^2\). Consequently one can **replace** \(H\) in (3) by
+\[
+ H'=\max(P_1P_2P_4,P_2P_3),\qquad
+ J_8(C)\ll L(T_C+H'|C|^4+R|C|^2).                             \tag{9}
+\]
+For zero-mask support without \(3\), the product is at most \(P_1P_2P_4\). If it contains \(3\) and either \(1\) or \(4\), the cost is \(L|C|^2\) just proved; otherwise its product is at most \(P_2 P_3\). The same upper holds with tagged zero-faces as above. Outer bit flips permute paired rows/columns and swap the conjugate shores, and all new banks have the same law. Thus the maximizing argument in §2, now with baseline \(J_8(A)\gg T\), again gives every actual singleton and every power-small true tag in each sole tagged slot. All counted proper words still lie on the original integer equation.
+
+With \(H'\le n^{1+\delta-\varepsilon}\), \(R\le n^{3+\delta-\varepsilon}\), and \(Q\le n^{(1+\delta)/2-\varepsilon}\), the weighted modulus product \(R Q^4\) can approach \(n^{4(1+\delta)}\) with fixed arbitrarily small slack: make \(P_2\) a small fixed power, \(P_3\) just below \(n^{1+\delta}/P_2\), and \(P_1P_4\) similarly just below \(n^{1+\delta}/P_2\). An all-nonzero tagged lower obtained this way is an average with the original normalized divisor weights. It does not say that the volume of possible true score vectors is divided by \(R Q^4\), nor that a variable prime bank can be treated as one modulus. A proof of the missing unconditional receiver or source-early secant menu is still required.
