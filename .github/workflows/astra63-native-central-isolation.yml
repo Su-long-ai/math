@@ -1,0 +1,17 @@
+name: Astra 6.3 native central isolation finite regression
+on:
+  push:
+    branches: [research/astra63-analytic-upper]
+    paths:
+      - .github/workflows/astra63-native-central-isolation.yml
+      - experiments/check_astra63_native_central_isolation.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/check_astra63_native_central_isolation.py
