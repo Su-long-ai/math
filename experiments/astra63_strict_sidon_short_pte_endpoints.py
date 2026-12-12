@@ -126,8 +126,8 @@ if __name__ == "__main__":
             break
 
 
-    # Verify the exact symbolic-p digit identities on a very large integer from
-    # the admissible prime progression. No primality claim for this algebra check.
+    # Verify the exact symbolic-p digit identities on a prime from the
+    # admissible progression; the theorem uses Dirichlet, not this search.
     from fractions import Fraction
     from math import gcd, lcm
     L, x = 1, 3
@@ -147,19 +147,38 @@ if __name__ == "__main__":
     forbidden=-3*(B-2*tau)/2
     c,d=forbidden.numerator,forbidden.denominator
     g=gcd(A,d)
-    r0=c%g or g
+    r0=A//4 + (c-A//4)%g
     while gcd(r0,A)!=1:
         r0+=g
     k=((c-r0)//g)*pow(A//g,-1,d//g) % (d//g) if d//g>1 else 0
     mod=lcm(A,d)
     r=(r0+A*k)%mod
     assert gcd(r,mod)==1
-    N0=10**9
-    while True:
-        p=r+N0*mod
-        N0+=1
-        if gcd(p,D*d)==1:
-            break
+    def prime64(N):
+        if not (2 <= N < 2**64):
+            raise ValueError("64-bit deterministic Miller-Rabin range")
+        for v in (2,3,5,7,11,13,17,19,23,29,31,37):
+            if N % v == 0:
+                return N == v
+        odd, s = N-1, 0
+        while odd % 2 == 0:
+            odd //= 2
+            s += 1
+        for a in (2,325,9375,28178,450775,9780504,1795265022):
+            if a%N==0:
+                continue
+            v=pow(a,odd,N)
+            if v in (1,N-1):
+                continue
+            for _ in range(s-1):
+                v=v*v%N
+                if v==N-1:
+                    break
+            else:
+                return False
+        return True
+    p = next(r+j*mod for j in range(1, 250)
+             if gcd(r+j*mod,D*d)==1 and prime64(r+j*mod))
     assert (p-r0)%A==0 and (p-c)%d==0
     fp=c*pow(d,-1,p)%p
     assert fp>3*(p//8)
@@ -178,4 +197,4 @@ if __name__ == "__main__":
     assert len({digit(z) for z in U+V})==8
     got=sum(digit(z)**3 for z in U)-sum(digit(z)**3 for z in V)
     assert got==t**3*(Z(U,3)-Z(V,3)) and got!=0
-    print("Pell infinite-family exact symbolic-p remainder:",L,m,A,D,d,mod,p)
+    print("Pell infinite-family prime and exact remainder:",L,m,A,D,d,mod,p)
