@@ -85,6 +85,21 @@ def check(A, c, banks, p, use_score, require_proper=False):
     angle = 1 / (11*max(score.values()))
     cross = sum(z*r[d]*exp(2j*pi*angle*d) for d,z in lags.items()) / N**4
     assert abs(cross.imag) < 1e-7*abs(cross.real) and cross.real > 0
+    # Reweight before choosing the physical crossed shift: c_v r_v versus
+    # p sum_t c_vt^2 min(K, r_v/(p c_vt)), integer scaled by N^8.
+    K = 256
+    restored = {d: sum(min(K*p*v*v, r[d]*N**4*v) for t,v in bins)
+                for d,bins in by_lag.items()}
+    debt = sum(r[d]*N**4*z-restored[d] for d,z in lags.items())
+    assert all(0 <= r[d]*N**4*z-restored[d] for d,z in lags.items())
+    assert 4*K*debt <= N**8*T8
+    for turn in (0, angle, 1/(3*max(score.values())), 2/47, .488765):
+        phase = lambda d: exp(2j*pi*turn*d)
+        zz = sum(r[d]*N**4*z*phase(d) for d,z in lags.items())
+        w = sum(z*phase(d) for d,z in restored.items())
+        assert abs(w-zz) <= debt+1e-10*(1+abs(zz))
+        if turn == 1/(3*max(score.values())):
+            assert w.real > 0 and any(phase(d).real < -.5 for d in lags)
     # Directly inspect a witness at this native p, testing all strict zero subsums.
     candidate = None
     for (d,t), words in layer.items():
@@ -116,7 +131,7 @@ def check(A, c, banks, p, use_score, require_proper=False):
     print(dict(n=len(A), c=c, h="score" if use_score else "raw", p=p,
                lost_offdiagonal=lost, T8=T8, ratio=round(T8/len(A)**5,3),
                cycles=stats['cycles'], bins=len(layer), proper=candidate,
-               signed=round(cross.real,2)))
+               signed=round(cross.real,2), capped_loss=round(debt/(N**8*T8),6)))
     return candidate, lost
 
 
@@ -125,4 +140,5 @@ if __name__ == "__main__":
     Q = (5,7,11,13,17,19)
     for c in (0, 2):
         for use_score in (False, True):
-            check(base, c, Q, 47, use_score)
+            witness, lost = check(base, c, Q, 47, use_score, True)
+            assert lost and witness
