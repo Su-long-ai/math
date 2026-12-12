@@ -1,0 +1,17 @@
+name: Shared-axis true CRT rectangles
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-shared-axis-crt-rectangle-transfer.md'
+      - 'experiments/original_shared_axis_crt_rectangles.py'
+      - '.github/workflows/original-shared-axis-crt-rectangles.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_shared_axis_crt_rectangles.py
