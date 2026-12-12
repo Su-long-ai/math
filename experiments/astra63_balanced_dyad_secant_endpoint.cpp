@@ -114,6 +114,10 @@ int main(){
     I full=0, clones=0, rich=0, single_prime_multitarget=0, certificate_readings=0;
     std::vector<std::tuple<int,Reading,Row,I>> witness;
     Row witness_source{};
+    size_t max_local=0;
+    Row local_source{};
+    int local_p=0;
+    size_t local_readings=0;
     for(size_t i=0,j=0;i<v.size();i=j){
         for(j=i+1;j<v.size()&&v[j].c==v[i].c;++j){}
         if(j-i<3)continue;
@@ -155,6 +159,20 @@ int main(){
         }
         for(size_t u=0;u<per.size();++u){
             auto& list=per[u];
+            std::map<int,std::map<std::pair<I,I>,int>> local_counts;
+            for(const auto& [p,rs,target,c]:list) {
+                auto reduce=[&](Pair a) {
+                    I inv=1; while(mod(a.second*inv,p)!=1) ++inv;
+                    return mod(a.first*inv,p);
+                };
+                const std::pair<I,I> key{reduce(rs.first),reduce(rs.second)};
+                assert(++local_counts[p][key]<=36);
+            }
+            for(const auto& [p,by_pair]:local_counts){
+                size_t ct=0;
+                for(const auto& [rs,m]:by_pair)ct+=m;
+                if(ct>max_local){max_local=ct; local_p=p; local_source=v[i+u].x;local_readings=by_pair.size();}
+            }
             std::set<int> prime_set;
             std::set<Reading> reading_set;
             std::set<Row> target_set;
@@ -182,5 +200,9 @@ int main(){
         std::cout<<" rational pair "<<rs.first.first<<"/"<<rs.first.second
                  <<" "<<rs.second.first<<"/"<<rs.second.second<<"\n";
     }
-    assert(full>0&&witness.size()>=2);
+    std::cout<<"max real one-prime targets "<<max_local<<" distinct residue-pair readings "<<local_readings
+             <<" at p="<<local_p<<" source";
+    for(I x:local_source)std::cout<<" "<<x;
+    std::cout<<"\n";
+    assert(full>0&&witness.size()>=2&&local_readings>=2);
 }
