@@ -202,6 +202,76 @@ def twirl():
     return p*p
 
 
+
+def score_fourier_twirl(c, roots, p, q, theta, xi):
+    def addresses(mod):
+        used = defaultdict(int)
+        out = {}
+        for r in range(mod):
+            label = val(c, r) % mod
+            color = used[label]
+            assert color < 3
+            used[label] += 1
+            out[r] = 3*label+color
+        return out
+
+    def phase(v):
+        return cmath.exp(2j*cmath.pi*v)
+
+    def vectors(mod, sign):
+        return [[phase(sign*a*(i//3)/mod)/(3*mod)**.5 for i in range(3*mod)]
+                for a in range(mod)]
+
+    def build(t):
+        u=[[0j for _ in range(3*q)] for _ in range(3*p)]
+        for x in roots:
+            u[row[x % p]][col[x % q]] += phase(t*val(c,x))
+        gram=matmul(u,adj(u))
+        return u,matmul(gram,gram)
+
+    def trprod(s,t):
+        return sum(s[i][j]*t[j][i] for i in range(len(s)) for j in range(len(s)))
+
+    def near(x,y):
+        return abs(x-y) <= 2e-7 * max(1,abs(x),abs(y))
+
+    row,col=addresses(p),addresses(q)
+    u,pc=build(theta)
+    v,pd=build(theta+xi)
+    phi,psi=vectors(p,-1),vectors(q,1)
+    compressed=matmul(matmul(adj(list(zip(*phi))),u),list(zip(*psi)))
+    shifted=matmul(matmul(adj(list(zip(*phi))),v),list(zip(*psi)))
+    for a,b in product(range(p),range(q)):
+        for t,z in [(theta,compressed[a][b]),(theta+xi,shifted[a][b])]:
+            exact_score_sum=sum(phase(t*val(c,x)+(a/p+b/q)*val(c,x)) for x in roots)
+            assert near(z,exact_score_sum/(3*(p*q)**.5))
+    scalar=sum(abs(z)**8 for r in compressed for z in r)
+    assert scalar <= trprod(pc,pc).real*(1+2e-7)+2e-7
+
+    mixed=sum(abs(compressed[a][b])**4*abs(shifted[a][b])**4
+              for a,b in product(range(p),range(q)))
+    pinched=0j
+    for sh,dx,dt in product(range(p),range(3),range(3)):
+        transformed=[
+            [phase(dt*((i%3)-(j%3))/3)*pd[3*((i//3-sh)%p)+(i%3-dx)%3]
+                                         [3*((j//3-sh)%p)+(j%3-dx)%3]
+             for j in range(3*p)] for i in range(3*p)]
+        v0=trprod(pc,transformed)
+        assert v0.real >= -2e-7*max(1,abs(v0))
+        assert near(v0.imag,0)
+        pinched+=v0
+    # Independent diagonal Fourier blocks; the color depolarization
+    # leaves one third of the product of block traces.
+    def blocks(matrix):
+        return [sum(phase(a*(i-j)/p)*matrix[3*i+k][3*j+k]/p
+                    for i,j,k in product(range(p),range(p),range(3)))
+                for a in range(p)]
+    block_pred=sum(x*y for x,y in zip(blocks(pc),blocks(pd)))/3
+    assert near(pinched/(9*p),block_pred)
+    assert mixed <= pinched.real/(3*p)*(1+2e-7)+2e-7
+    return {"coprime_grid":[p,q],"tested_entries":2*p*q,"twirl_terms":9*p}
+
+
 def explicit_carry():
     # Two independent actual cube identities: 1729 and 8^3*39312.
     # The shallow q=5 matching is one cycle, not the two taxicab pairings.
@@ -232,7 +302,12 @@ def main():
                    product((pure,other),(5,7),(1,2)))
     print(json.dumps({"crt":reports, "arithmetic":arithmetic_report,
                       "local_det_checks":det_checks, "explicit_carries":explicit_carry(),
-                      "weyl_twirl_terms":twirl()},sort_keys=True))
+                      "weyl_twirl_terms":twirl(),
+                      "crt_score_fourier":[score_fourier_twirl(f,roots,p,q,t,d)
+                         for f,roots,p,q,t,d in [
+                          (pure,range(1,33),5,7,.013,.007),
+                          (other,[x for x in range(1,42) if x%3!=1],5,11,.017,.019),
+                          ((2,3,-5,2),[x*x+2 for x in range(1,18)],7,11,.023,-.008)]]},sort_keys=True))
 
 
 if __name__=="__main__":
