@@ -1,5 +1,9 @@
 # STATUS
 
+### 2026-12-12 · Full native window for one return; projected vertical high sets
+
+Integrated [one genuine source-only return](checkpoints/original-native-single-return-corner-codegree.md), [exact vertical-slice occupancy](checkpoints/original-vertical-convex-occupancy-projected-cubic-spectrum.md), and [logarithmic-order true rows](notes/original-logarithmic-fold-vertical-cubic-expansion.md), from secant-algebra (afa4c047, b69747e8), sparse-lifting (d80ca53b), with nonidentical weighted extension. The exact [Actions regression](https://github.com/Su-long-ai/math/actions/runs/49006971121/job/150736757796) includes the noninjective-lattice and true-fibre conventions. Unconditional scalar bound remains [the single-log-log saving](checkpoints/original-short-bohr-rank-and-single-log-eighth-saving.md). A source-only parameter supplier or a fixed-order analogue for arbitrary sparse rows is still missing; the node is **OPEN**.
+
 ## 2026-12-12 — Typical integer and prime power projection on low-doubling inputs
 
 **PROVED; scalar theorem OPEN.** [Physical-stencil transfer](checkpoints/original-typical-prime-powers-by-physical-extrapolation.md) and its [finite tests](https://github.com/Su-long-ai/math/actions/runs/49005023713/job/150730461214) move the optimal exponent of a single cheap modulus to all but a vanishing proportion of a prime dyad. This works simultaneously for any fixed list of sets and powers; it requires low doubling and does not convert an arbitrary subpower-weight marked signal into a near-full one.
