@@ -6,6 +6,7 @@ on:
       - 'experiments/original-taylor-box-rank-drop.py'
       - 'experiments/original-short-parent-real-spectrum-schur.py'
       - 'experiments/original-short-direction-rational-curve-price.py'
+      - 'experiments/original-dual-shear-isolated-residual.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -18,3 +19,4 @@ jobs:
       - run: python3 experiments/original-taylor-box-rank-drop.py
       - run: python3 experiments/original-short-parent-real-spectrum-schur.py
       - run: python3 experiments/original-short-direction-rational-curve-price.py
+      - run: python3 experiments/original-dual-shear-isolated-residual.py

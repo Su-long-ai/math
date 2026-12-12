@@ -1,5 +1,7 @@
 # Sparse lifting lane
 
-* [Saturated Taylor and short-chain rank drop](checkpoints/original-taylor-score-box-rank-drop.md): actual high-tilt score boxes yield local curve receivers at the cubic scale; precise narrow overlaps glue the linear rank-drop relation, but do not glue arbitrary local projection components. 
-* [Short-parent real spectral product](checkpoints/original-short-parent-real-spectrum-schur.md): original root-pair Schur estimate and conditional fifth-scale upper on a genuinely supplied dominant frequency box. Arbitrary cover supply, generic numerator, and arbitrary sparse scalar count open.
-* Next: relate a common short score-vector (when it exists) to many admissible actual real spectral directions, or price the coordinate straightening carry, without pretending that separate curve charts or parent residues share independent mass.
+* [Common isolated residual: dual shear](checkpoints/original-dual-shear-isolated-residual.md). Absolute actual-root exclusion for large (d'); at nearly full residual, a leading-(ell) branch survives.
+* [Genuine rational curves](checkpoints/original-short-direction-rational-curve-price.md). Polynomial-height real rational normalizations are paid at the full residual scale, regardless of label degree.
+* [Short-parent real spectrum](checkpoints/original-short-parent-real-spectrum-schur.md). Conditional fifth-scale receiver for a genuinely supplied original band cover; no arbitrary cover supplied.
+* [Saturated local curves and exact rank-drop chaining](checkpoints/original-taylor-score-box-rank-drop.md). Physical-bin proof independent of a generic generator premise; accumulation of local algebraic factors not automatic.
+* Status: unrestricted scalar proof OPEN. Next: price the isolated small/critical residual and the leading-(ell), positive-genus and bad-reduction branch; do not claim that a compact box is forced by arbitrary sparse excess.
