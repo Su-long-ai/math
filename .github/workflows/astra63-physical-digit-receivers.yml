@@ -1,0 +1,15 @@
+name: Astra physical digit receiver checks
+on:
+  push:
+    paths: ["experiments/astra63_physical_digit_receivers.cpp", ".github/workflows/astra63-physical-digit-receivers.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O2 -std=c++17 -Wall -Wextra experiments/astra63_physical_digit_receivers.cpp -o /tmp/astra-digit
+      - run: /tmp/astra-digit
