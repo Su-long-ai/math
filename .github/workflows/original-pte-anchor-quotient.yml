@@ -1,0 +1,18 @@
+name: PTE anchor quotient and vertical lattice
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/astra63-pte-independent
+    paths:
+      - '.github/workflows/original-pte-anchor-quotient.yml'
+      - 'experiments/original_pte_anchor_quotient.py'
+      - 'notes/original-pte-anchor-quotient-and-vertical-spacing.md'
+permissions:
+  contents: read
+jobs:
+  exact-receivers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_pte_anchor_quotient.py
