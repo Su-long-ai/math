@@ -1305,3 +1305,22 @@ if __name__ == '__main__':
     print(dict(genuine_single_secantraw_finite=auth,
                genuine_higher_point_at_infinity=inf,
                independent_infinity_ratio_types_checked=4))
+
+
+    # Common raw-origin shifts, including a true simultaneous missing
+    # top coordinate at infinity. The free cube cannot cancel.
+    shP=(3,5,8,13)
+    shQ=(7,12,15,28)
+    ww=tuple(v-shP[0] for v in shP)
+    wwp=tuple(v-shQ[0] for v in shQ)
+    assert ww==(0,2,5,10) and wwp==(0,5,8,21)
+    sq=(Q(-25,9),Q(-8,9),Q(1))
+    assert sum(a*t for a,t in zip(ww[1:],sq))==0
+    assert sum(a*t for a,t in zip(wwp[1:],sq))==0
+    B=(3,5,8,10)
+    bb=Q(-13,2)
+    assert B[0]+B[3]==B[1]+B[2]
+    assert B[0]+bb==-(B[3]+bb) and B[1]+bb==-(B[2]+bb)
+    assert 3*shQ[0]*sum((x-shP[0])**2 for x in shP)>0
+    print(dict(shifted_top_common_zero_coordinate_checks=2,
+               explicit_shifted_opposite_pair_guard=1))
