@@ -30,7 +30,7 @@ The last expression is zero in an empty cell. There is a subpower \(L_1\), indep
  -O\!\left(\gamma T+T^{7/8}
        +L n^4(R^2+Q^2R+QR)+L_1T/(4K)\right),\quad}                 \tag{1}
 \]
-where \(\gamma\le L(n/(QR)+n^{-\eta})\). The sum pairs two true rectangles on the **same** \(q,r\), with identical true integer \(v\) and identical native \(t\bmod p\). The signed original octet uses the plus shore \(x_0,x_2,y_1,y_3\), the minus shore \(x_1,x_3,y_0,y_2\); its real phase is \(e(dv(X))\). There is no replacement or smoothing of original roots and no extra angular multiplier. Each weight is fixed independently of the shift.
+where \(\gamma\le L(n/(QR)+n^{-\eta})\). The sum pairs two true rectangles on the **same** \(q,r\), with identical true integer \(v\) and identical native \(t\bmod p\). The signed original octet uses the plus shore \(x_0,x_2,y_1,y_3\), the minus shore \(x_1,x_3,y_0,y_2\); its real phase is \(e(dv(X))\). There is no replacement or smoothing of original roots and no extra angular multiplier. Each weight is fixed independently of the shift. Both individual raw signed carries can be required to be **nonzero**, for every native modulus, by the additional absolute payment in §5.
 
 If \(H(d)\ge T/L_0\) with specified \(L_0=n^{o(1)}\), taking \(K\) a sufficiently large subpower multiple of \(L_1L_0\) retains signed numerator \(\gg H(d)/p\). Even the **eight-distinct** original stock retains this numerator for \(p=1\), or for
 \[
@@ -38,7 +38,7 @@ If \(H(d)\ge T/L_0\) with specified \(L_0=n^{o(1)}\), taking \(K\) a sufficientl
  3\tau+3\eta<\varepsilon_0,\qquad \varepsilon_0>0 \text{ fixed}.
                                                                     \tag{2}
 \]
-Take the parameters still smaller if needed in the \(p=1\) case. At a native modulus \(p\asymp n\), (1) remains true but this proof does **not** delete all overlap between the two rectangles. Do not read the eight-distinct assertion at that modulus.
+Take the parameters still smaller if needed in the \(p=1\) case. For an additional typical prime bank (p\asymp n^\sigma) with (1/3<\sigma<\delta), mixed guard uniqueness extends the eight-distinct conclusion for almost every such prime; see §6. At a native modulus (p\asymp n), (1) remains true but this proof does **not** delete all overlap between the two rectangles. Do not read the eight-distinct assertion at that modulus.
 
 ## 2. Exact individual rectangle trace
 
@@ -91,3 +91,83 @@ Within each true rectangle, the two plus and two minus roots have the same raw m
 It does not give a subpower menu of \(D\) or of the two **integer** carries \(J_1,J_2\) from just the four source roots. At \(M\asymp n^2\) the naive carry list still has size \(O(1+M/D)\) per rectangle. The same-residue/zero-carry divisor identity from the [different critical low-fold supplier](../notes/support-astra63-critical-crt-transitive-score-cycles.md) is not a receiver for these nonzero carries. A next test is to price the true \(J_1,J_2\) dispersion with the coupled pair products, or prove an overlap payment at the full original native modulus. Neither a source-only menu nor the unrestricted eighth-moment theorem follows.
 
 The [finite calibration](../experiments/original_shared_axis_crt_rectangles.py) checks (3), the real summed shift identity and capped loss, true mixed residue lifts, both multiset matchings, and an eight-distinct pair with \(q=5,r=7\) and nonzero integer score. Finite fixtures do not verify the asymptotic exponent.
+
+
+## 5. Exact nonzero-carry divisor identity
+
+Put \(D=qr\) and use the true rectangle roots
+\[
+ x,\quad x+h,\quad x+h+k+b_0,\quad x+k,\qquad
+ h=qu,\ k=rw,\ b_0=DJ.
+\]
+Use the two negative neighbours in either order here (the native definition of \(t\) in §1 is unchanged). Every letter is an actual physical integer, with the third displayed root read from its original cell. By taking a formal parallelogram at the auxiliary **integer** \(x-b_0\) and adding back the correct base score, one has the algebraic identity
+\[
+ \boxed{\quad
+ v-[f(x)-f(x-b_0)]
+   =(h+b_0)(k+b_0)\,[3a(2x+h+k)+2b]\quad}                    \tag{5}
+\]
+for \(f(X)=aX^3+bX^2+cX+e\). The auxiliary integer is not inserted into any counting population. To check the identity, the other three roots are exactly the translated parallelogram corners at increments \(h+b_0,k+b_0\) from \(x-b_0\); the cubic mixed difference at those increments is the displayed product.
+
+For specified \(q,r,v,J\), \(v\ne0\), and specified true first root \(x\), a nonzero left side affords divisor-many possible ordered \(h+b_0,k+b_0\); the true four vertices are then fixed. If \(J\ne0\), a zero left side places \(x\) on a nonconstant quadratic \(f(x)-f(x-b_0)=v\), so there are at most two such \(x\). Either increment vanishing would repeat a physical vertex and is forbidden. For either exceptional \(x\), choose its neighbour \(x+k\) along the \(r\)-divisible edge in at most \(n^{1+\eta}/R\) ways. The remaining increment is fixed by the linear last factor in (5). Thus, after summing over \(x\), there are at most \(Ln\) genuine rectangles for each \((q,r,v,J)\). This includes the exceptional central pair sum without requiring a sign restriction on roots.
+
+For \(J=0\), (5) is stronger: division by \(D\) gives
+\[
+ v/D= u w[3a(2x+qu+rw)+2b].
+\]
+Since \(v\ne0\), divisor choices of \(u,w\) determine \(x\) uniquely. Hence at most \(L\) such rectangles exist for fixed \(q,r,v\), **not** \(Ln\). Within each cell of (1), the clipped contribution with at least one zero-carry rectangle is bounded in modulus by \(2r_v c^{q,r,\mathrm{zero}}_{v,t}\), using \(p a^{q,r}_{v,t}c^{q,r}_{v,t}\le r_v\) before summing. Summing \(t\), then the divisor-many axes at fixed \(v\), gives \(LQR\sum_v r_v=LQRn^4\). This remains power-small for every \(p\), with no additional phase loss. So both rectangles can have nonzero raw carries in (1) and in the proper stock.
+
+The \(Ln\) finite carry receiver is weaker than a source-only menu: when \(M\asymp n^2\), an input can still offer near \(n\) different \(J\)'s, and (5) uses a late true \(v\).
+
+## 6. Proper rectangles at typical larger native primes
+
+Let \(\mathcal P\) lie in a fixed dyad of size \(P=n^\sigma\), \(1/3<\sigma<\delta\), with \(\gg P/L\) primes. Delete \(p=r\) from the local test, rejecting that pair. This costs at most \(L/R\) for a fixed \(p\); \(p=q\) is irrelevant to the mixed uniqueness proof unless also \(p=r\). In addition to the fixed-pair guards, at each retained root \(x\) require that
+\[
+                    (x\bmod r,\,f(x)\bmod p)
+\]
+occur just once in the retained **physical alphabet**, not merely inside the displayed four cells. (Here the bounded injectivity exception has already been removed.) On every \(x\) the extra rejection probability over the independent \(p,r\) is \(\ll L(n/(RP)+1/P)\) by two divisor tests on nonzero actual raw and score differences. For each fixed \(p\), write \(h_x(p)\) for the average over \(q,r\) of the extra rejection indicator restricted to the earlier eligible cells. The average loss in the eighth norm has the exact estimate
+\[
+ {\mathbb E}_{p}\left\|\sum_x h_x(p)e(\theta f(x))\right\|_8^8
+  \le L(n/(RP)+1/P)\,T .
+\]
+Indeed expand into original zero-score octets, and bound every product of eight weights by a single weight between zero and one. Since \(RP>n\) by a fixed power, for all but a power-small fraction of \(p\)'s this changes the original norm by a power-small relative amount. Hölder gives a uniform-in-\(d\) error \(o(T/L_0)\) in (4). All exact counting and the cap apply unchanged with these additional \(p\)-dependent but shift-independent guards.
+
+Now if two rectangles intersect at a real \(x\), their marked native cell \(t\) or the residue \(v-t\) gives the score difference modulo \(p\) on the \(r\)-edge through that \(x\), with a known sign after fixing its slot. Its neighbour has a prescribed raw residue modulo \(r\) and score residue modulo \(p\), and is therefore unique by the new guard. The last two roots are again determined up to \(L\) possibilities by a nonzero true score difference. Consequently the unweighted overlap count across the two shared axes is at most \(Ln^{3+2\eta}\) instead of \(Ln^{4+3\eta}/R\). Multiplying by \(pK\max w_{q,r}^2\) gives \(LpK n^{3+2\eta}(QR)^2\), power-small whenever \(\sigma+4\tau+2\eta<\delta\). This covers fixed \(1/3<\sigma<\delta\), by choosing the margins smaller. It does not cover the native \(p\asymp n\) endpoint.
+
+
+## 7. A separate long-carry consequence at low ordinary raw energy
+
+Let \(E_*(A)=\sum_{g\ne0}\#\{x,y\in A:x-y=g\}^{2}\) and assume
+\(E_*(A)\le n^{2+\lambda+o(1)}\). This is an **extra** hypothesis; the original supplier and (5) do not require it. The proof of (1) allows more generally \(Q=n^\alpha,\ R=n^\beta\) whenever
+\[
+     0<\alpha\le\beta<1,\quad \alpha+\beta=1+\kappa>1,\quad
+                       \max(2\beta,2\alpha+\beta)<1+\delta.                  \tag{6}
+\]
+Take disjoint dyads if the two exponents coincide. The guard losses are still powers of \(n\); the arguments for proper stock work with the corresponding actual overlap errors. For example with mixed guarding it suffices additionally that \(\beta+\sigma>1\) and \(\sigma+2\kappa+2\eta<\delta\).
+
+Before reading \(v\), prescribe at each pair \(q,r\) any list of at most \(J_0\le n^\xi\) genuine integer carries \(J\). A signed pair retained by (1) can avoid this list **in both rectangles** if
+\[
+ \xi+\lambda+\eta+3\alpha+\beta<1+\delta
+ \quad\hbox{or}\quad
+ 2\xi+\lambda+3\alpha+2\beta<2+\delta.                                    \tag{7}
+\]
+Here are the two absolute charges. Set \(m(g)=\#\{(x,y):x-y=g\}\) for \(g\ne0\), and set \(m(0)=0\). At each fixed \(q,r,J\), the number of rectangles of that carry is bounded by
+\[
+ \sum_j m(rj)m(r(qJ-j))\le E_r:=\sum_j m(rj)^2
+\]
+since the two genuine \(r\)-edges have signed gaps adding to \(D J\). Also \(\sum_{r\in\mathcal R}E_r\le L E_*(A)\) by actual prime divisors of nonzero gaps. Thus the total number of listed rectangles, summed over all axes and all \(v\ne0\), is \(\le L Q J_0 E_*(A)\).
+
+At fixed \(q,r,v\), their size is at most the minimum of \(Ln J_0\) from (5), and \(Ln^{2+\eta}/R\) from choosing the first \(r\)-edge and recovering the second by its prescribed nonzero true score difference. If \(s_{q,r,v}\) denotes the number listed, it follows that
+\[
+ \sum_{q,r,v\ne0}s_{q,r,v}^2 \le
+ L Q J_0 E_*(A)\min(n J_0,n^{2+\eta}/R).
+\]
+The clipped loss when at least one rectangle is listed is at most
+\(2\sum_{q,r,v\ne0} r_v w_{q,r} s_{q,r,v}\), after summing the native bins. By the divisor bound for axes at a nonzero \(v\), Cauchy bounds this by
+\[
+ L Q R\,\sqrt{T\,Q J_0 E_*(A)\min(n J_0,n^{2+\eta}/R)} .
+\]
+The two ways this is power-small are precisely (7). In particular, for \(E_*(A)\le n^{2+o(1)}\) and any \(1/3<\delta<1\), taking \(\beta\) just below \((1+\delta)/2\) and \(\alpha\) just above \(1-\beta\) excludes \(|J|\le n^\xi\) for any fixed
+\[
+              \xi<\max\big((3\delta-1)/4,\,2\delta-1\big).
+\]
+For a near-sixth critical sequence with the all-grid raw energy bound, the exponent may approach one. This is a dispersal conclusion about the genuine integer carry, not a small pre-target menu. No independence of the two carries, or size reduction for the unlisted stock, was shown.

@@ -54,9 +54,15 @@ def labels(word, f):
 def trace_test(xs, q, r, f, angles):
     cells, groups = eligible(xs, q, r)
     rec = rectangles(cells, q, r)
+    la=(f(3)-3*f(2)+3*f(1)-f(0))//6
+    lb=(f(2)-2*f(1)+f(0)-6*la)//2
     for word in rec:
         pair_shores(word, cells, q, r)
-        assert labels(word, f)[0] % (q*r) == 0
+        x,y,z,w=word
+        h,k,b0=y-x,w-x,x-y+z-w
+        v=labels(word, f)[0]
+        assert v % (q*r) == 0
+        assert v-(f(x)-f(x-b0)) == (h+b0)*(k+b0)*(3*la*(2*x+h+k)+2*lb)
     nr = Counter(b for _, b in cells)
     removed = sum(v*(v-1) for v in nr.values())
     brute = Counter(labels(x, f)[0] for x in rec)
@@ -142,6 +148,22 @@ def test():
             rejects+=Rj
             nonzero_carry+=sum(x-y+z-w!=0 for x,y,z,w in rec)
     assert rejects>=30 and nonzero_carry>1000
+    # A real mixed alias while raw-q/r cells are distinct. The modulo-p
+    # score guard (strictly stronger) must discard both affected vertices.
+    f=lambda x: x**3
+    assert (12%7,f(12)%43)==(313%7,f(313)%43)
+    assert (12%5,12%7)!=(313%5,313%7)
+    for p in (11,17,43):
+        rs=[12,17,54,59,20,30,41,51,313]
+        mixed=Counter((x%7,f(x)%p) for x in rs)
+        valid={x for x in rs if mixed[x%7,f(x)%p]==1}
+        for x in valid:
+            for sign in (-1,1):
+                for y in valid:
+                    if y%7==x%7:
+                        native=(sign*(f(x)-f(y)))%p
+                        sols=[z for z in rs if z%7==x%7 and f(z)%p==(f(x)-sign*native)%p]
+                        assert sols==[y]
     print(f"rectangles={rec_total} rejected_crt_cells={rejects} nonzero_true_raw_carries={nonzero_carry} cap_cells={n_cells}")
 
 
