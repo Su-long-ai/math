@@ -653,3 +653,54 @@ if __name__ == '__main__':
                actual_anchor_3_tail_receiver_pairs=anchor_pairs,
                exact_top_norm_reduction_samples=norm_samples,
                explicit_true_good_triples_bad_base_prime=realized_false_reductions))
+
+
+    # Same original positive equal-score octet, two actual source
+    # permutations, and genuinely different reduced types at one prime.
+    coefficient_identities=private_infinities=private_contained=0
+    for k,P0,X0 in regular_positive_examples:
+        for P in permutations(P0):
+            for X in permutations(X0):
+                U=P[0]+P[1]
+                ss=X[0]+X[1]
+                R=P[0]-P[1]
+                rr=X[0]-X[1]
+                if U==ss or sum(P[2:])==sum(X[2:]):
+                    continue
+                S=swapped(P)
+                D=tuple(y-x for x,y in zip(P,X))
+                D1=tuple(y-x for x,y in zip(S,X))
+                A=sum(v**3 for v in D)
+                AA=sum(v**3 for v in D1)
+                a=sum((3*x*x+k)*v for x,v in zip(P,D))
+                aa=sum((3*x*x+k)*v for x,v in zip(S,D1))
+                if not A or not AA:
+                    continue
+                assert D[2]**3+D[3]**3
+                assert AA-A==3*R*rr*(ss-U)
+                assert a-aa==3*R*rr*U
+                assert (a-A)-(aa-AA)==3*R*rr*ss
+                G=U*A+(ss-U)*a
+                assert G==U*AA+(ss-U)*aa
+                assert A==sum(-3*x*y*y+3*x*x*y for x,y in zip(P,X))-k*(sum(X)-sum(P))
+                coefficient_identities+=1
+                H0=6*R*rr*U*ss*(ss-U)*D[0]*D1[0]
+                for q in (7,11,13,17,19,23,29,31,37,41,43):
+                    if H0%q==0 or A%q:
+                        continue
+                    assert AA%q
+                    if a%q:
+                        assert G%q
+                        private_infinities+=1
+                    else:
+                        assert G%q==0
+                        assert all((F(tuple(x+t*y for x,y in zip(P,D)),k)-F(P,k))%q==0
+                                   for t in range(q))
+                        moved=aa*pow(AA,-1,q)%q
+                        assert moved not in (0,1) and (U+moved*(ss-U))%q==0
+                        assert moved==(-U*pow(ss-U,-1,q))%q
+                        private_contained+=1
+    assert coefficient_identities and private_infinities
+    print(dict(real_adjacent_leading_identity_samples=coefficient_identities,
+               witnessed_reduced_infinite_third=private_infinities,
+               witnessed_contained_other_simple_zero_pair=private_contained))
