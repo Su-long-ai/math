@@ -128,4 +128,32 @@ There is a simultaneous choice for which the additive support of the lifted scor
 \]
 For this claim count equal sums of two normalized scores from the true multiset of off-diagonal chords. Modulo \(q\) this condition fixes one of the eight end indices once the other seven are specified (there is no wrap on the small intervals). If among the four chord rows there is a singleton, condition on the other rows. A specified **true nonzero** normalized score in the singleton has conditional probability at most \(n^{o(1)}/q\): the old two-root divisor bound fixes both original roots up to subpower choices because the raw \(h\) divides \(z\), and for given indices each original root fixes the row offset. Their count in expectation is therefore \(n^{o(1)} p^4m^7/q \ll n^{o(1)}N^3/m\). When no row is a singleton there are only \(O(p^2)\) row patterns, so the mod-\(q\) condition alone bounds this part by \(O(p^2 m^7)=O(N^3 m/p)\). Apply Markov simultaneously to this energy and the two raw budgets. Cauchy on the true multiset gives (6). In particular the selected realizations match the modular obstruction at \(2m-1\) while obeying the genuine dense-\(h\) conditions, and they do not exhibit the required \(N^{1+o(1)}\) fold size. The expectation argument does not rule out specially correlated choices of the row offsets. Modulo-\(q\) compression alone does not remove the entropy of the integer lift.
 
+
+## 7. Rectify a complete native residue section over a supplied fixed-rank vertical host
+
+This is a distinct conditional lifting statement, not a proof that the true near-sixth stock has such a host. It handles fixed rank without independently coloring along every progression axis.
+
+Let \(S\subset\mathbb Z\) be the actual cubic scores, with a representative \(\alpha_u\in\mathbb Z\) for every residue \(u\in\mathbb Z/p\mathbb Z\) (these may be chosen from a fixed score fold). Suppose one common centered box \(C=\prod_i[-L_i,L_i]\subset\mathbb R^k\), \(L_i\ge1\), carries the two true vertical sets
+\[
+ \frac{\alpha_u+\alpha_v-\alpha_{u+v}}p\quad\text{for all \(u,v\)},\qquad
+ \frac{s-\alpha_{s\bmod p}}p\quad\text{for all \(s\in S\)}.              \tag{7}
+\]
+Here \(u+v\) is in the residue group, and “carries” means actual membership in \(\ell(C\cap\mathbb Z^k)\) for an integer linear form \(\ell\) with no nonzero lattice kernel vector in \(4C\). Let \(V\asymp_k\prod_i L_i\) be the box volume. Then \(S\) lies in one rank-at-most-\(k\) generalized progression of volume \(O_k(pV)\), with real strides allowed. Thus for fixed \(k\), using the existing sharp fixed-rank cubic occupancy receiver, \(pV=n^{2+o(1)}\) contradicts \(n\) actual roots.
+
+Here is the direct integer-address argument. Write \(c(u,v)\in C\cap\mathbb Z^k\) for the unique address of the first quantity in (7). The real score identity gives the cocycle equation
+\[
+ c(u,v)+c(u+v,w)=c(v,w)+c(u,v+w)
+\]
+as an **integer vector** equation, since the difference of the two sides lies in the kernel in \(4C\). Set \(g(u)=p^{-1}\sum_w c(u,w)\in C\). Averaging the identity gives \(g(u)+g(v)-g(u+v)=c(u,v)\). Independently, summing the physical carries in (7) gives \(p\ell(g(u))=\alpha_u\). In particular \(g\) modulo \(\mathbb Z^k\) is a homomorphism of the cyclic residue group. Hence all \(g(u)\) lie in
+\[
+             \Lambda=\mathbb Z^k+\mathbb Z\boldsymbol v/p
+\]
+for a single integer vector \(\boldsymbol v\), and the lattice index over \(\mathbb Z^k\) is at most \(p\), not \(p^k\). The second set in (7) now yields \(S\subset p\ell(2C\cap\Lambda)\).
+
+For completeness, this last convex-lattice slice lies in a progression of the stated volume. Scale the box to a fixed Euclidean ball up to rank-dependent constants. The successive minima \(\lambda_i\) of the scaled lattice are \(O_k(1)\) because it contains the scaled integer lattice. Minkowski's second theorem gives \(\prod_i\lambda_i^{-1}\ll_k pV\). Choose independent dual lattice vectors of lengths \(O_k(\lambda_{k+1-i}^{-1})\) by the successive-minima transference inequality. Evaluating these on \(2C\cap\Lambda\) gives an injective set of integer coordinates in boxes of total volume \(O_k(pV)\). Expressing \(p\ell\) as a real linear combination of these coordinates gives exactly the desired progression; no dual-basis integrality is needed when real strides are allowed.
+
+As an example where the completeness condition itself is free, for a strict raw Sidon \(X\) at \(M\asymp n^2\), the true same-residue raw-pair count per \(p\) is \(O(n+M/p)\), so \(|X\bmod p|\gg p\) for \(p\ll n\). In the pure cubic at an inert prime the same is true of the actual score image. A fixed number of its sums of residues covers \(\mathbb Z/p\mathbb Z\) by Cauchy–Davenport, allowing \(\alpha_u\) from that fixed score fold. The needed diagonal carries are then genuine fibres of another fixed score fold, rather than artificially chosen values. With merely near-Sidon raw energy, \(p^{1-o(1)}\) occupancy from prime averaging does not automatically give a **fixed** length for this step.
+
+The common proper near-optimal-volume box in (7) is a substantive extra requirement. If only the genuine chord set \(Z\) has a host, an ambient vertical kernel \(K\) with \(|K+Z|\le N n^{o(1)}\) can be Ruzsa-covered by \(n^{o(1)}\) translates of \(Z-Z\); that is not a common proper low-rank host for all carries. Nor do arbitrary source-by-source covers preserve the integer cocycle identity. No such missing supply is claimed here.
+
 **Provenance:** true original score/prime fibers and physical raw-difference receiver; no external submission. This note concerns the genuine normalized chord ledger, not a replacement with raw modular pairs.
