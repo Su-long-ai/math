@@ -55,7 +55,8 @@ struct Word {
   bool operator<(const Word& other) const { return value<other.value; }
 };
 
-std::pair<U,U> moments(const std::vector<int>& roots, Cubic f, I q) {
+std::pair<U,U> moments(const std::vector<int>& roots, Cubic f, I q,
+                       std::vector<std::array<I,8>>* witness=nullptr) {
   const int n=static_cast<int>(roots.size());
   assert(n<=112);
   std::vector<I> score;
@@ -86,11 +87,42 @@ std::pair<U,U> moments(const std::vector<int>& roots, Cubic f, I q) {
     for(j=i+1;j<book.size() && book[j].value==book[i].value;++j) c+=book[j].copies;
     all+=c*c; cardinal+=c;
     for(std::size_t x=i;x<j;++x) if(book[x].copies==24)
-      for(std::size_t y=x+1;y<j;++y) if(book[y].copies==24)
-        proper+=!(book[x].lo&book[y].lo) && !(book[x].hi&book[y].hi);
+      for(std::size_t y=x+1;y<j;++y) if(book[y].copies==24 &&
+          !(book[x].lo&book[y].lo) && !(book[x].hi&book[y].hi)) {
+        ++proper;
+        if(witness && witness->size()<12) {
+          std::array<I,8> w{};
+          int count=0;
+          for(auto z:{x,y}) for(int k=0;k<n;++k) {
+            const U flag=k<64 ? book[z].lo>>k : book[z].hi>>(k-64);
+            if(flag&1ULL) w[count++]=f.score(roots[k]);
+          }
+          assert(count==8);
+          I gap=0;
+          for(int k=0;k<8;++k) gap+=(k<4 ? 1 : -1)*w[k];
+          assert(mod(gap,q)==0);
+          if(gap) witness->push_back(w);
+        }
+      }
   }
   assert(cardinal==U(n)*n*n*n);
   return {all,1152*proper};
+}
+
+bool no_extra_short_row(const std::array<I,8>& w,I q) {
+  constexpr int paths=390625; // 5^8, exact cube [-2,2]^8.
+  for(int path=0;path<paths;++path) {
+    int k=path, sum=0, a0=path%5-2;
+    I reading=0;
+    bool parallel=true;
+    for(int i=0;i<8;++i,k/=5) {
+      const int a=k%5-2;
+      sum+=a; reading+=a*w[i];
+      parallel &= a==(i<4 ? a0 : -a0);
+    }
+    if(!parallel && sum==0 && mod(reading,q)==0) return false;
+  }
+  return true;
 }
 
 void two_angle_case(int p,int ell,Cubic f) {
@@ -144,7 +176,13 @@ void two_angle_case(int p,int ell,Cubic f) {
   }
   assert(smallest>=0.9L && smallest>=std::cos(2*pi*(width+2)/q)-1.e-10L);
   const auto [a,proper_a]=moments(roots,f,0);
-  const auto [b,proper_b]=moments(roots,f,q);
+  std::vector<std::array<I,8>> aliases;
+  const auto [b,proper_b]=moments(roots,f,q,&aliases);
+  const int independent_free=std::count_if(aliases.begin(),aliases.end(),
+      [&](const auto& w){return no_extra_short_row(w,q);});
+  assert(aliases.size()==12 && independent_free>=8);
+  std::cout << "  genuine sampled modular-only octets without a second [-2,2] row="
+            << independent_free << '/' << aliases.size() << '\n';
   const auto [c,proper_c]=moments(roots,f,I(p)*p*p);
   assert(a<=b && b<=c && proper_a<proper_b && proper_b<=proper_c);
   assert(proper_b>20*proper_a);
