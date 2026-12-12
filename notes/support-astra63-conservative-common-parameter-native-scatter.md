@@ -214,4 +214,48 @@ There is a direct same-shape count. All gates above give \(A,K,Q\ne0\bmod p\), s
 \]
 Here \(W_p\) remains the size of the original marked roster, not an assumed density of new integer points. Both the \(j\)-average and the common lattice are new, but the marked center \(j=0\) is **not** bounded using this average. Also, although the new integer roots lie in \(n\) disjoint short clusters centered at \(N^4x\), each cluster can contain many distinct deformed roots: this does not supply a shared alphabet of \(n^{1+o(1)}\) roots. For nonpure \(x^3+bx\) the unscaled conic still conserves the fixed score; multiplying the roots by \(D^2\) need not do so. The common integer-lattice claim only covers the pure case (or any manually retained exact equal raw-sum substock for the normalized rational roots).
 
+
+## 9. Actual integer scattering for the nonpure cubic by quadratic transvections
+
+There is a different conservative realization that works for a fixed \(g(x)=x^3+bx\) without multiplying the roots by a record-specific or shared homothety. It is not a small real deformation: the new roots can be signed and do not necessarily stay near the old roots except at the marked center. Its scatter tag is deliberately placed using the original genuine \(r\), not derived from the locations of the old real poles.
+
+On an original proper record put \(d_i=Y_i-P_i,\ A=\sum_i d_i^3,\ L=\sum_i d_i\) and \(x_0=(P_1+Y_1,\ldots,P_4+Y_4,1)\). For \(x=(S_1,\ldots,S_4,t)\) consider
+\[
+ F(x)=3\sum_i d_i S_i^2+A t^2,\qquad
+ X_i=(S_i-td_i)/2,\quad Y_i'=(S_i+td_i)/2 .
+\]
+Expansion gives
+\[
+ \sum_i[g(Y_i')-g(X_i)]=\frac{t}{4}\bigl(F(x)+4bL\bigr).
+\]
+The original \(x_0\) is on \(F=-4bL\). The relevant original roots can first be restricted to the strict monotonicity tail of the fixed polynomial, discarding only a fixed number of roots (these fixed-root octets may also be retained in their old accounting rather than assigned a deformation). Equality of the old scores in that tail and properness mean the \(d_i\) have mixed signs, so \(F\) is indefinite. It is nondegenerate when \(A\ne0\) and \(d_i\ne0\). Meyer’s theorem supplies an integral isotropic vector, and [Cassels’ original bound](https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/bounds-for-the-least-solutions-of-homogeneous-quadratic-equations/9C3C57BC5549819DF3DBF5F3BC42DCE8) lets its primitive version \(e_0\) have height \(M^{O(1)}\); see also [Davenport–Heilbronn on Meyer’s rational theorem](https://www.cambridge.org/core/journals/mathematika/article/abs/indefinite-quadratic-forms-in-many-variables/9533360D8FECEC350C45E1DEF8C7FAC8).
+
+Use a good original prime \(p>54\) at which \(A,d_i,S_{0,i}\) are units. Excluding \(d_iS_{0,i}=0\bmod p\) costs \(O(\mu)\) literal targets per original source: \(Y_i\equiv P_i\) or \(-P_i\bmod p\) fixes a target residue in one native two-slot dyad, then the dyad’s old nonzero score fixes \(O(1)\) other residues. Each reduced dyad lifts at most \(B^2\) ways; the complementary true integer two-score is then fixed and nonzero modulo \(p\), so its pair divisor bound applies. The gate on \(A\) is already needed for the earlier \(r\)-receiver. In particular the reduction of \(F\) is nondegenerate.
+
+Let \(\langle\cdot,\cdot\rangle\) be the symmetric bilinear form of \(F\). For an integral isotropic \(e\) and integral \(w\) with \(\langle e,w\rangle=0\) use
+\[
+ T_{e,w}(z)x=x+4z\bigl(\langle x,e\rangle w-\langle x,w\rangle e\bigr)
+                -8z^2 F(w)\langle x,e\rangle e.
+\tag{21}
+\]
+This preserves \(F\) identically: the skew operator in parentheses has square \(-F(w)\langle x,e\rangle e\) and cube zero, and (21) is its degree-two exponential. The formula also preserves reduction modulo 2, so for integer \(z\) the two quartets above consist of actual integers. The same construction for an arbitrary fixed \(f(x)=a x^3+c x^2+d x+e'\) can use the usual fixed affine change \(u=3ax+c\), \(g(u)=u^3+(9ad-3c^2)u\), under which \(g(3ax+c)=27a^2 f(x)+\text{constant}\). Replace \(4z\) in the exponential by \(4|3a|z\) (and its quadratic coefficient accordingly) to preserve the original affine congruence before converting the new \(u\)'s back to integer \(x\)'s. Exclude \(p\mid 6a\); the real Fourier scaling then uses this one fixed factor \(27a^2\), not a new record-dependent cubic.
+
+**The two genuine binary cut lags give independent first derivatives.** Let \(E_I(x)=\sum_{i\in I}[g(Y_i')-g(X_i)]\), for \(I=\{1,2\},\{1,3\}\). On \(x_0^\perp\), the two differentials \(dE_I\) are independent over \(\mathbb F_p\). Indeed, the first four coordinates of \(dE_I\), divided by the corresponding nonzero coordinates of \(dF\), equal \(1/4\) on \(I\) and zero otherwise; a combination of these indicators at the four slots is proportional to \((a+b,a,b,0)\), which can be constant only for \(a=b=0\). Here \(x_0^\perp\) is the tangent space to \(F=F(x_0)\), including if \(F(x_0)=0\bmod p\), because its last coordinate is 1 and the form is nondegenerate.
+
+For any nonzero linear functional \(\lambda\) on this tangent space, choose an \(\mathbb F_p\) null vector \(\bar e\) outside the two hyperplanes \(x_0^\perp,e_0^\perp\) and outside the span of \(x_0\) and its bilinear representative \(\lambda^\#\). There are \(p^4\) null vectors of a nondegenerate five-variable form in odd characteristic (direct quadratic Gauss orthogonality); on each hyperplane the nonzero restricted quadratic has at most \(2p^3\) zeros, and the two-dimensional subspace costs at most \(p^2\). The restriction to a hyperplane cannot be identically zero, since a rank-five form has no totally isotropic four-dimensional space. Thus such a null vector exists for the primes under consideration. Lift \(\bar e\) to a bounded integer vector \(y\) and take
+\[
+ e=2\langle e_0,y\rangle y-F(y)e_0 .
+\]
+It is exactly isotropic and its reduction is a nonzero multiple of \(\bar e\). An arbitrary desired modular \(w\perp e\) can be lifted to an exact integral \(w\perp e\): for a coordinate \(k\) whose unit coefficient in \(\langle e,\cdot\rangle\) is \(h\), replace an integer lift \(w_0\) by \(h w_0-\langle e,w_0\rangle{\bf e}_k\) and correct the unit multiplier modulo \(p\). These lifts have polynomial height. At \(x_0\) the reachable transvection derivatives modulo \(p\) then include \(e^\perp\cap x_0^\perp\): given \(v\) in that intersection choose \(w=v/(4\langle x_0,e\rangle)\) in (21). The chosen direction \(e\) makes \(\lambda\) nonzero on that intersection.
+
+Choose one such \(T_1\) to have nonzero two-lag derivative vector \(v_1\); choose \(T_2\) with derivative vector \(v_2\) not parallel to \(v_1\), by applying this observation to the nonzero functional whose kernel is the line of \(v_1\). Then
+\[
+ x(\zeta)=T_2(c_0\zeta^2)T_1(\zeta)x_0,\qquad c_0\in\{1,2\},
+\]
+has first and second two-lag coefficient vectors that are linearly independent over \(\mathbb F_p\): the second is a fixed vector from \(T_1\) plus \(c_0v_2\), so at most one of the two choices fails. The raw coordinates are polynomials in \(\zeta\) of degree at most six. This preparation uses the original record and \(p\) but never the future common \(j\).
+
+Now let \(r_0\in[0,p-1]\) be the integer lift of the genuine old secant label \(r\) and set \(\zeta=j(j-r_0)^2\). This gives actual integer quartets for **every** integer \(j\), with a true common cubic sum and polynomial height for \(0\le j<p^a\) with fixed \(a\). Both \(j=0\) and \(j=r_0\) restore the exact original record. Every primitive combination of the two actual lag phases is nonconstant modulo \(p\) by the independent first two coefficients; after the substitution its degree is at most 54. Its derivative vanishes at \(j=r\). Consequently, if any number of original records share one nonconstant coefficient vector (modulo the constant term) of the actual phase, their genuine labels \(r\) all lie among the at most 53 roots of that one nonzero derivative. This holds also when the primitive phase coefficients are record-adaptive, chosen before \(j\); the same integer deformation works for all choices of directions.
+
+We can therefore charge same-shape pairs by the old source-wise \(r\)-histogram without assuming a small supplied menu. For different shapes the complete mean is \(O(53p^{-1/2})\) at \(p\), or \(O(53p^{-\lceil\lfloor a/2\rfloor/53\rceil})\) at depth \(p^a\) by the stationary argument in §7. The same weighted Cauchy estimate as in §8 follows, with these respective off-shape errors. With fixed integer Fourier coefficients on the two cuts these are literal real frequencies \(m_1/p^a,m_2/p^a\) on the true fixed-cubic integer scores. Original complex weights may be kept independently, with no continuity in the old real phase claimed here. The label was deliberately inserted into the motion, so this gives neither a new nonzero Fourier phase at the original marked center nor a small alphabet in which all the new integer roots lie. In particular it does not count the unrestricted original eighth moment.
+
 **Provenance:** same-source native scatter and conserving Möbius/conic deformation. All cuts are made on the genuine original marked cells; no external submission.
