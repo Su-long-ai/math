@@ -76,3 +76,5 @@ Fix \(r=2\) in (5). For \(G_0\) at least a sufficiently large subpower multiple 
                       N\ll L n^5+L\sqrt{n^5T}.
 \]
 Thus \(N\ge T/M^{o(1)}\) of original stock would force \(T\le M^{o(1)}n^5\) on this branch. The displayed receiver is not an absolute \(Ln^5\) count independently of \(T\). No assertion is made that the two actual secant parameters in the general stock satisfy this exact linear, polynomial, or same-fibre hypothesis.
+
+**Branch regression.** [Run 48999789720, job 150713502775](https://github.com/Su-long-ai/math/actions/runs/48999789720/job/150713502775) passed exact component-rank checks on real split/irreducible fibres, pure/nonpure exact original stock, and the genuine proper common-score triples (1,2,10) and (4,6,9) with an actual exact one-parameter projection.

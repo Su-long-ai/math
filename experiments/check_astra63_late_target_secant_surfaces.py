@@ -65,6 +65,23 @@ def real_stock():
     assert A3 and not C1 and len(set(map(abs,P)))==4
     print("actual_projective_returns",str(lam),"infinity","signed_noncontained_tangent")
 
+    # Proportional active raw source rows can legitimately coincide.
+    P=(1,6,8,18)
+    PP=(2,12,16,9)
+    Y=(2,9,16,12)
+    assert F(P,0)==F(PP,0)==F(Y,0)==6561
+    z0=F(Y,0)-Y[-1]**3
+    assert not any(cross(P[:3],PP[:3]))
+    q0=sum(p*y*y for p,y in zip(P,Y))
+    q1=sum(p*y*y for p,y in zip(PP,Y))
+    assert q1==2*q0
+    for U in permutations(Y[:3]):
+        assert F(U,0)==z0
+        V=sum(p*y*y for p,y in zip(P,U))-q0
+        VV=sum(p*y*y for p,y in zip(PP,U))-q1
+        assert VV==2*V
+    print("same_true_level_and_w_proportional_restriction",P,PP,Y[-1])
+
     for b in [0,2]:
         scores={x:F((x,),b) for x in A}
         rows=defaultdict(list)
