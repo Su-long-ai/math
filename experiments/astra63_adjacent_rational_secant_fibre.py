@@ -1050,3 +1050,71 @@ if __name__ == '__main__':
     print(dict(true_signed_four_root_scalar_divisibilities=tests,
                true_collapsed_linear_factors=collapsed,exact_raw_zero_products=rawzero,
                true_wrapped_near_sidon_edges=2*len(TT),near_sidon_fixture_roots=len(A)))
+
+
+    # True shared triples at distinct integer totals, with mixed
+    # primitive p^H rows whose normalized alpha can be a nonunit.
+    def valp(x,p,lim):
+        a=0
+        while a<lim and x%p==0:
+            a+=1
+            x//=p
+        return a
+    pp,H,e,K0=3,7,3,5
+    ph,pk,pe=pp**H,pp**K0,pp**e
+    heights=(1,2,4,7,11,18,22,35)
+    aa=(9,10,4,17,252,253,30,31)
+    h0=(1,4,11)
+    sc=lambda x:x**3+2*x
+    data=[]
+    for j,(w,al) in enumerate(zip(heights,aa)):
+        be=2+pe*j
+        assert len(set(c%pe for c in (0,1,al,be)))==4
+        assert max(valp(al,pp,H),valp(al-1,pp,H))<e
+        z=sum(sc(x) for x in h0)+sc(w)
+        bb=(sc(h0[1])+al*sc(h0[2])+be*sc(w))%ph
+        data.append((z,w,al,be,bb))
+    far=close=slopes=0
+    for (z,w,al,be,bb),(zz,ww,aa0,be0,bb0) in combinations(data,2):
+        assert z!=zz and sc(w)-sc(ww)==z-zz
+        la=al-aa0
+        if la%pk==0:
+            close+=1
+            continue
+        va=valp(la,pp,H)
+        cc=(bb-be*sc(w))-(bb0-be0*sc(ww))
+        assert va<=K0-1 and cc%pp**va==0
+        md=pp**(H-va)
+        right=(cc//pp**va)*pow(la//pp**va,-1,md)%md
+        assert sc(h0[2])%md==right and md>=pp**(H-K0+1)
+        far+=1
+    for _,_,al,_,_ in data:
+        for c in (al,al-1):
+            v=valp(c,pp,K0)
+            image={c*j%pk for j in range(pk)}
+            assert image==set(range(0,pk,pp**v)) and len(image)>=pp**(K0-e+1)
+            slopes+=1
+    assert far and close
+
+    # Bounded rational directions keep the actual full modular
+    # precision minus a height-capped valuation, not a fixed fraction.
+    rat=(Q(9,4),Q(10,7),Q(4,7),Q(5,2),Q(11,2))
+    B0=max(max(abs(t.numerator),t.denominator) for t in rat)
+    VV=0
+    while pp**VV<2*B0*B0:
+        VV+=1
+    assert VV<H
+    rr=0
+    for a,b in combinations(rat,2):
+        assert a!=b and a.denominator%pp and b.denominator%pp
+        va=valp((a-b).numerator,pp,H)
+        am=a.numerator*pow(a.denominator,-1,ph)%ph
+        bm=b.numerator*pow(b.denominator,-1,ph)%ph
+        assert va<=VV and valp(am-bm,pp,H)==va
+        for u in (a,a-1,b,b-1):
+            assert u and valp(u.numerator,pp,H)<=VV
+        rr+=1
+    print(dict(actual_integer_cross_prefix_pairs=far,
+               actual_integer_same_prefix_pairs=close,
+               checked_nonunit_curve_grids=slopes,
+               bounded_rational_depth_comparisons=rr))
