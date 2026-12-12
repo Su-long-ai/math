@@ -1,10 +1,12 @@
 # True paired-sum curves as a source-adaptive fifth-scale receiver
 
-**Strongest statement (§6).** After seeing each actual source four-word,
+**Strongest statements (§§6–7).** After seeing each actual source four-word,
 it suffices to supply \(L\) bounded-degree curves in the two true target
 paired sums. The resulting captured count is \(O(M^\epsilon(1+L)n^5)\)
 at **all** heights, not merely at \(M\asymp n^2\). This asserted
-supply is still absent for the general problem. The preceding fixed
+supply is still absent for the general problem. Section 7 allows either
+true factor of each dyad score, and a further score/root reading under
+an explicit coprimality test. The preceding fixed
 contour and line approaches are retained below for their independent
 pencil and real-geometric forms.
 
@@ -373,3 +375,108 @@ at most \(O(M^\epsilon n)\) by the binary score estimate after
 that dyad is fixed. Both variants still need genuine
 pre-target supply; a polynomial inferred from the same
 already examined target is not a certificate.
+
+## 7. Either true dyad factor, and an extra score reading
+
+The same all-height receiver can use either of two different
+algebraic readings of each dyad, rather than just its sum.
+It also allows one of the four actual target roots to enter
+the early rule through a bounded-degree formula.
+
+Write \(f(t)=at^3+bt^2+ct+e\), replace the alphabet by
+\(3aX+b\), and remove the constant in \(27a^2f\). Thus in
+this section use \(F(t)=t^3+(9ac-3b^2)t\). Put
+\[
+ A(x,y)=x+y,\qquad B(x,y)=x^2-xy+y^2+9ac-3b^2,\qquad
+ F(x)+F(y)=AB .
+\]
+The two factors determine the ordered pair up to interchange,
+even over \(\mathbb C\), since they determine its sum and product.
+Choose either factor \(P\) on the first target dyad, either factor
+\(Q\) on the second, and write \(W=QQ^*\) for the true second
+dyad score. Here stars denote complementary factors. At total
+score \(z\), the part \(z=0\) and the targets with a zero dyad score
+are paid as in §6. On other targets all four factors are nonzero.
+
+An early menu of \(L\) bounded-degree curves \(C(P,Q)=0\) for
+each source costs \(O_{f,D,\epsilon}(M^\epsilon(1+L)n^5)\),
+for each of the four factor choices. More generally the same
+bound holds on early charts \(C(X,P,Q,W)=0\) (where \(X\)
+will be the first true target root), provided
+\[
+  \gcd_{\mathbb C(X)[Y]}
+  \bigl(C(X,P(X,Y),0,0),\,F(X)+F(Y)-z\bigr)=1.       \tag{9}
+\]
+If \(C\) has no explicit \(X\), a sufficient condition is
+\(C(P,0,0)\not\equiv0\). For a two-factor curve one may
+always strip a vanishing \(Q=0\) axis to meet it, without
+removing any surviving targets. A general chart can fail (9);
+a formula for the late root **must** pass this coprimality
+test, not merely be nonzero before specialization.
+
+To see the sufficient condition, any common root would give
+\(P=\tau\) for one of the finitely many roots of \(C(P,0,0)\)
+and \(P^*=z/\tau\). The case \(\tau=0\) is excluded by \(z\ne0\).
+Each such pair of factors allows at most two actual or complex
+ordered first dyads, so cannot support generic \(X\).
+
+The height reduction from §6 still applies while preserving
+(9). Take a small-integer kernel basis of the evaluation
+matrix on the true chart points. For each irreducible factor
+of \(F(X)+F(Y)-z\) over \(\mathbb C(X)\), the condition that
+this factor divide the specialized chart is a proper linear
+subspace of the coefficient kernel (the supplied chart
+avoids it). To avoid all these subspaces, combine the basis
+vectors with coefficients \(1,s,s^2,\ldots\) for one bounded
+integer \(s\): each forbidden subspace excludes only a
+bounded number of \(s\)'s. Thus all later coefficients have
+polynomial height, uniformly in the original chart.
+
+Fix the true first root \(x\). Let \(R(X)\) be the resultant
+in \(Y\) of the two polynomials in (9), taken over
+\(\mathbb Z[X]\) by their actual degrees before specializing
+\(X\). It is a nonzero bounded-degree integer polynomial.
+For a true target with first companion \(y\), the common
+divisor \(Q\) divides both specialized polynomials at
+\((x,y)\), because \(W=QQ^*\), and hence divides \(R(x)\)
+by the integral resultant identity. The \(O_D(1)\) exceptions
+\(R(x)=0\) are paid by choosing the actual \(y\) and applying
+the noncentral binary score divisor bound on the remaining
+dyad. For other \(x\), choose \(Q\mid R(x)\) in
+\(O(M^\epsilon)\) ways. The polynomial
+\[
+        C\bigl(x,P(x,Y),Q,z-F(x)-F(Y)\bigr)
+\]
+then determines \(y\) up to bounded possibilities, unless it
+is identically zero in \(Y\). Once \(y\) is known, both last
+dyad factors are fixed and recovery is up to interchange.
+
+To pay the identically-zero cases, pick any nonzero coefficient
+\(E(X,Q)\) in \(Y\) of the same expression before specializing
+\(X,Q\). Such an \(E\) exists: if that full expression were
+identically zero, specializing \(Q=0\) and working modulo
+\(F(X)+F(Y)-z\) would contradict (9). Thus these cases lie on
+one early mixed curve involving the true first root and the
+selected last dyad factor. Any bounded-degree mixed curve
+\(E(x,Q)=0\) is itself an all-height fifth-scale receiver.
+Strip numerical axes (pay them by fixing a first root or
+by fixing a dyad factor, then choosing one companion and
+using the binary score divisor bound), and strip \(Q=0\).
+Now \(E(X,0)\) is nonzero. Fix the true **second** root \(y\)
+and take the resultant in \(X\) of \(E(X,0)\) with
+\(F(X)+F(y)-z\). It is nonzero for all but boundedly many
+\(y\): for each fixed root \(\tau\) of \(E(X,0)\) the
+equation \(F(y)=z-F(\tau)\) has at most three solutions.
+Outside the exceptions, the divisibility by \(Q\) first
+gives divisor-many \(Q\)'s, then the mixed curve gives
+boundedly many \(x\)'s, and \(W/Q\) fixes the remaining
+factor. Exceptions are paid by choosing \(x\) and using
+the binary score bound. These arguments cost
+\(O(M^\epsilon n)\) for each early menu item, with no
+positivity or height-ratio assumption.
+
+No matching menu in either of these enlarged classes is
+supplied by this proof. In particular, adding the two raw
+swap-difference marks and then squaring can produce an
+equation which vanishes on \(Q=W=0\); that operation alone
+does not pass (9).

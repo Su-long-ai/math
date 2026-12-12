@@ -227,6 +227,77 @@ def adaptive_curves(H):
     return checked,exceptions
 
 
+def p_add(P, Q):
+    return [ (P[i] if i<len(P) else 0) + (Q[i] if i<len(Q) else 0)
+             for i in range(max(len(P),len(Q))) ]
+
+
+def p_mul(P,Q):
+    ans=[0]*(len(P)+len(Q)-1)
+    for i,x in enumerate(P):
+        for j,y in enumerate(Q):
+            ans[i+j]+=x*y
+    return ans
+
+
+def p_comp(P,Q):
+    ans=[0]
+    for a in reversed(P):
+        ans=p_add([a],p_mul(ans,Q))
+    return ans
+
+
+def factor_charts(H):
+    k=-3
+    F=lambda x:x**3+k*x
+    fact=lambda x,y,h: x+y if h==0 else x*x-x*y+y*y+k
+    ph=lambda x,h:[x,1] if h==0 else [x*x+k,-x,1]
+    trials=exceptions=mixed=0
+    seed=(0,3,7,11)
+    a,b,c,d=seed
+    zseed=sum(F(t) for t in seed)
+    H=tuple(sorted(set(H)|set(seed)))
+    for h,j in product(range(2),repeat=2):
+        P0,Q0=fact(a,b,h),fact(c,d,j)
+        W0=F(c)+F(d)
+        k0=P0*P0+P0+Q0+2*W0+P0*Q0
+        C0=[-k0,1,1]
+        defs=[(C0,lambda P,Q,W:horner(C0,P)+Q+2*W+P*Q)]
+        if h==0:
+            base=[F(a)+F(-a)-zseed,k+3*a*a,-3*a,1]
+            Qstar=fact(c,d,1-j)
+            u=p_add(base,[-Q0])
+            defs.extend([(base, lambda P,Q,W:horner(base,P)+Q*Qstar),
+                         (u, lambda P,Q,W:horner(u,P)+Q+W)])
+        for g,C in defs:
+            rs={}
+            for x,y,p,q in product(H,repeat=4):
+                P,Q=fact(x,y,h),fact(p,q,j)
+                W=F(p)+F(q)
+                z=F(x)+F(y)+W
+                if not(z and W and z-W) or C(P,Q,W):
+                    continue
+                assert Q and W==Q*fact(p,q,1-j)
+                assert horner(g,P)%Q==0
+                if (z,x) not in rs:
+                    rs[z,x]=resultant(p_comp(g,ph(x,h)),[F(x)-z,k,0,1])
+                R=rs[z,x]
+                assert R%Q==0
+                trials+=1
+                exceptions+=not R
+                if C==defs[-1][1] and len(defs)==3 and z==zseed and x==a and Q==Q0:
+                    assert all(C(fact(x,t,h),Q,z-F(x)-F(t))==0
+                               for t in (-13,-7,0,1,14,21,179))
+                    # The Y^2-coefficient is 3(X-a). Its mixed resultant
+                    # is a fixed factor times F(a)+F(y)-z, a nonzero W here.
+                    assert (F(a)+F(y)-z)%Q==0
+                    mixed+=1
+            for z in {z for z,_ in rs}:
+                assert sum(not R for (S,x),R in rs.items() if S==z)<=2*(len(g)-1)
+    assert trials and exceptions and mixed
+    return trials,exceptions,mixed
+
+
 if __name__ == "__main__":
     H = (-12,-7,-2,0,3,7,11,16)
     vertices = sum(pencil(H,O) for O in
@@ -237,7 +308,9 @@ if __name__ == "__main__":
     assert abs(resultant([-2,1],[-5,0,1]))==1
     cu, ex = adaptive_curves(H)
     assert cu>0
-    print(f"{cu} actual resultant-divisibility checks, {ex} exceptional actual words; "
+    fct, exc, mix = factor_charts(H)
+    print(f"{fct} true dual-factor/score chart hits, {exc} exceptional-resultant, {mix} identically-zero mixed branches; "
+          f"{cu} actual resultant-divisibility checks, {ex} exceptional actual words; "
           f"{adaptive_lines(H)} actual line divisibility checks; "
           f"{level_lines()} exact rational level-line checks; "
           f"{vertices} weighted physical pair-sum cells, "
