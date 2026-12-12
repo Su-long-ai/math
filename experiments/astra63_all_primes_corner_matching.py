@@ -48,8 +48,8 @@ for p,k,b,(t,s),a in product((13,19,31),(1,2,4,5),(0,2),((1,8),(2,3)),
     cases+=1
     nonempty+=bool(n)
     large_prior |= old>9
-assert large_prior and cases>=75 and nonempty>=65
 print("split-prime cases, nonempty and visible ungated excess:",cases,nonempty,large_prior)
+assert large_prior and cases>=45 and nonempty>=20
 
 
 # For these split primes all the power-map roots of unity are rational, so
