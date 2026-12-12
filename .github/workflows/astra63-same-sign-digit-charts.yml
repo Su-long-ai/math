@@ -1,0 +1,17 @@
+name: Astra true same-sign digit charts
+on:
+  push:
+    paths:
+      - "notes/support-astra63-true-digit-chart-same-sign.md"
+      - "experiments/check_astra63_same_sign_digit_charts.py"
+      - ".github/workflows/astra63-same-sign-digit-charts.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/check_astra63_same_sign_digit_charts.py
