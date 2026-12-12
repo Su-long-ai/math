@@ -76,6 +76,9 @@ def owner_checks(scores, p):
     maxpair = max(pairs.values())
     for z, entries in groups.items():
         best = None
+        # Force the direction itself to move; maximizing over all rows can
+        # tie at a single direction (notably for cubes mod 7).
+        chosen = 2 + z % (p-2)
         for a,b in product(range(p), repeat=2):
             c = Counter((v+a*w+b*s)%p for u,v,w,s in entries)
             count, t = max((count,t) for t,count in c.items())
@@ -84,6 +87,8 @@ def owner_checks(scores, p):
                 repeated += 1
                 continue
             assert count <= sum(R[a][z-s] for s in scores)
+            if a != chosen:
+                continue
             candidate = count,a,b,t
             best = max(best, candidate) if best else candidate
         count,a,b,t = best
@@ -141,7 +146,7 @@ def owner_checks(scores, p):
             r = sum(ci*si for ci,si in zip((7,7+p*p,7+a*p*p,7+b*p*p), inp))
             assert ((r-(7*z+p*p*t))%q == 0) == (
                 (inp[1]+a*inp[2]+b*inp[3]-t)%p == 0)
-    print("owner check n,p,T8,best total,directions,repeated,both path types:",
+    print("owner check n,p,T8,prescribed-direction total,directions,repeated,both path types:",
           n,p,T,sum(shifts.values()),len(shifts),repeated,P)
     assert min(P)>0
 
