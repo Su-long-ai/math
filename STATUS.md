@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 — Full native-weight support, not only a clipped subset
+
+[Proof](checkpoints/original-marked-crossing-walsh.md). Repeated copies of a physical curve can be charged by marked pairs, which share only divisor-many primes, even when a different pair is plotted. Dyadic rich-label crossings absorb the actual native **square** multiplicities. Sampling and an integer polynomial of small logarithmic height then exclude high-mass residue cells at an independent smaller prime. Four-source swap-gap tests and two adjacent secants' complete joint linear characters save a fixed power for every excess. The original mark and real lag are preserved; the extra frequency is at the small prime only. No full proof.
+
 ## 2026-12-12 — Projective two-root frequencies after the full true source
 
 [Proof and tests](checkpoints/original-owner-projective-fourier.md): exact projective self \(Ln^4\) for true pair sum and depressed ratios, including the squared ratio. This yields unrestricted four-source modulation against the unmarked true equation and controlled-cell modulation at a second smaller prime on the original binary-score match. [Marked prime alone](https://github.com/Su-long-ai/math/blob/abdddeabe6d4a83a9d3ef7df3cdec7f74e1e7158/notes/support-astra63-true-orientation-difference-product.md) supports the four-source swap test on regular cells if \(\delta>1/2\), by the complete-curve Gram bound without a maximum-fibre cap. [Integer decoder](notes/original-true-swap-gap-adaptive-curve-and-double-read.md) and [true single-shore obstruction](notes/original-positive-single-shore-native-menu-obstruction.md) separate supplied values from pointwise menus. Not the main upper.

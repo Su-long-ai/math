@@ -1,0 +1,17 @@
+name: Marked prime physical prefix curves
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-marked-prime-prefix-curves.md'
+      - 'experiments/original_marked_prime_prefix_curves.py'
+      - '.github/workflows/original-marked-prime-prefix-curves.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_marked_prime_prefix_curves.py

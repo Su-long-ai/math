@@ -1,0 +1,165 @@
+"""Finite identities on actual original integer stock, not asymptotic evidence."""
+from collections import Counter, defaultdict
+from itertools import combinations, product
+from math import gcd, prod, tau, sqrt
+from cmath import exp
+
+
+def pairs_check():
+    # Labels not determined polynomially by the plotted coordinate pair.
+    A=range(1,35)
+    pts=list(product(A,repeat=2))
+    s=lambda P: 39*P[1]+P[0] + 2000*((P[0]*P[1]+P[0]**3)%17)
+    assert len(set(map(s,pts)))==len(pts)
+    table=defaultdict(list)
+    primes=(5,7,11,13,17,19,23,29,31)
+    for p in primes:
+        for Y in pts:
+            table[p,s(Y)%p].append(Y)
+    assigned=defaultdict(list)
+    matched=defaultdict(list)
+    for (p,t),inside in table.items():
+        axis=t%2
+        ranks=Counter(Y[axis] for Y in inside)
+        # Use recurring physical lines, not a new line through each pair.
+        h=1 if ranks[1]>=2 else ranks.most_common(1)[0][0]
+        marked=[Y for Y in inside if Y[axis]==h]
+        if len(marked)<2:
+            continue
+        assigned[axis,h].append(len(marked))
+        for X,Y in combinations(marked,2):
+            matched[X,Y].append(p)
+    mult=max(map(len,matched.values()))
+    for (X,Y),divs in matched.items():
+        assert s(X)!=s(Y) and len(set(divs))==len(divs)
+        assert (s(X)-s(Y))%prod(divs)==0
+    for sizes in assigned.values():
+        assert sum(k*k for k in sizes)<=2*mult*len(A)**2
+    repeat=max(map(len,assigned.values()))
+    assert repeat>1
+    print("marked label copies on one physical curve",repeat,
+          "distinct co-labelled pairs",len(matched),"pair multiplicity",mult)
+
+    # An exact, not modular, sample vanisher; inspect every covered prime.
+    sample=pts[1::159]
+    vanish=lambda Y:prod(Y[0]-x+2*(Y[1]-y) for x,y in sample)
+    assert all(vanish(Y)==0 for Y in sample)
+    detected=0
+    for Y in pts:
+        visible=[p for p in primes if any((Y[0]-x)%p==0 and (Y[1]-y)%p==0
+                                        for x,y in sample)]
+        if vanish(Y):
+            assert vanish(Y)%prod(visible)==0
+            detected+=len(visible)
+    assert detected
+    print("sample points",len(sample),"dividing prime hits away from vanisher",detected)
+
+
+def e(u):
+    return exp(1j*tau*u)
+
+
+def tensor(q):
+    chars=[e(i/q) for i in range(q)]
+    for a,b in product(range(q),repeat=2):
+        if not (a or b):
+            continue
+        for x,y in product(range(q),repeat=2):
+            gram=sum(chars[(a*(x*x-y*y)*s+b*(x-y)*s*s)%q] for s in range(q))
+            if x==y or (not b and (x*x-y*y)%q==0):
+                assert abs(gram-q)<1e-7
+            else:
+                assert abs(abs(gram)-(sqrt(q) if b else 0))<1e-7
+    print("Gram",q,q**2-1,"pairs of nonzero frequency vectors")
+
+
+def true(A,a,b,c,p,q):
+    norm=lambda x:3*a*x+b
+    kap=9*a*c-3*b*b
+    f=lambda t:a*t**3+b*t*t+c*t
+    g=lambda t:t**3+kap*t
+    p0=lambda P:f(P[0])+f(P[1])
+    full=lambda P:sum(map(f,P))
+    v=lambda X:f(X[0])-f(X[1])+f(X[2])-f(X[3])
+    phase=lambda P:f(P[0])+f(P[2])
+    ep=[e(t/q) for t in range(q)]
+    old=defaultdict(list)
+    mixed=defaultdict(list)
+    levels=defaultdict(list)
+    for P in product(A,repeat=4):
+        levels[full(P)].append(P)
+        old[full(P),p0(P)%p].append(P)
+        mixed[v(P),(f(P[0])-f(P[1]))%p].append(P)
+    T=sum(len(L)**2 for L in levels.values())
+    W=sum(len(L)**2 for L in old.values())
+    assert W==sum(len(L)**2 for L in mixed.values())
+    if len(A)==14:
+        assert T==1000514
+    d=2/127
+    target=sum(abs(sum(e(d*phase(P)) for P in L))**2 for L in levels.values())
+    vals={(z,t):abs(sum(e(d*phase(P)) for P in L))**2 for (z,t),L in old.items()}
+    kept=0
+    for z,L in levels.items():
+        lam=[len(L)/(len(L)+p*len(old.get((z,t),[]))) for t in range(p)]
+        assert abs(sum(1/u for u in lam)-2*p)<1e-7
+        kept+=sum(lam[t]*vals.get((z,t),0) for t in range(p))
+    assert kept+1e-6>=target/(2*p)
+    assert sum(vals.values())+1e-6>=target/p
+
+    def readers(P,Q):
+        xx,yy=tuple(map(norm,P)),tuple(map(norm,Q))
+        u,w=sum(x**3 for x in xx),sum(x**3 for x in yy)
+        g0=sum(map(g,xx))
+        assert g0==sum(map(g,yy))
+        def diagonal(Y):
+            l=sum(x*x*y for x,y in zip(xx,Y))
+            r=sum(x*y*y for x,y in zip(xx,Y))
+            R,S=3*l-2*u-w,3*r-u-2*w
+            for h in (-1,2):
+                assert sum(g((1-h)*x+h*y) for x,y in zip(xx,Y))-g0==h*(1-h)*((1-h)*R+h*S)
+            return R,S
+        return diagonal(yy)+diagonal((yy[1],yy[0],yy[2],yy[3]))
+
+    # Nonempty real words, both transposed and untransposed, including all repeats.
+    direct=[0j,0j]
+    vectors=((2,1,0,0),(1,1,3,2))
+    for L in old.values():
+        for P,Q in product(L,repeat=2):
+            R=readers(P,Q)
+            for idx,w in enumerate(vectors):
+                j=sum(u*w0 for u,w0 in zip(R,w))%q
+                direct[idx]+=e(d*(phase(P)-phase(Q)))*ep[j]
+    heavy=0
+    lifted=[0j,0j]
+    for L in mixed.values():
+        h=Counter((X[0]%q,X[1]%q) for X in L)
+        heavy+=len(L)*sum(count for count in h.values() if count>len(L)*q**(-1.75))
+        for idx,coeff in enumerate(vectors):
+            flip=not (coeff[2] or coeff[3])
+            a0,b0,c0,d0=coeff[2:]+coeff[:2] if flip else coeff
+            def local(x,y,last_x,last_y):
+                x,y,l,m=map(norm,(x,y,last_x,last_y))
+                k=(-(2*a0+b0+2*c0+d0)*(x**3+l**3)
+                   -(a0+2*b0+c0+2*d0)*(y**3+m**3)
+                   +3*(a0*x*x*y+b0*x*y*y+(a0+c0)*l*l*m+(b0+d0)*l*m*m))
+                return ep[k%q]
+            U,Wt=defaultdict(complex),defaultdict(complex)
+            for X in L:
+                x,y,l,m=X
+                U[norm(x)%q,norm(y)%q]+=local(x,y,l,m)*e(d*(f(x)+f(l)-f(m)-(0 if flip else f(y))))
+                x,y,l,m=y,x,m,l
+                Wt[norm(y)%q,norm(x)%q]+=local(x,y,l,m)*e(-d*(f(y) if flip else 0))
+            lifted[idx]+=sum(v1*v2*ep[(3*c0*(x*x*r+s*s*y)+3*d0*(x*r*r+s*y*y))%q]
+                             for (x,y),v1 in U.items() for (r,s),v2 in Wt.items())
+    for x,y in zip(direct,lifted):
+        assert abs(x-y)<1e-4,(x,y)
+    print("true",len(A),"p",p,"q",q,"T",T,"marked",W,"lambda",round(kept,3),
+          "heavy pairs",heavy,"direct and tensor",[(round(abs(x),3),round(abs(y),3))
+                                                    for x,y in zip(direct,lifted)])
+
+
+pairs_check()
+tensor(5)
+tensor(7)
+true((1,2,3,5,7,8,10,13,14),2,-5,4,11,7)
+true(tuple(range(1,15)),1,0,0,11,5)
