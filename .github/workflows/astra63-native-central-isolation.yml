@@ -32,6 +32,7 @@ on:
       - experiments/check_astra63_shallow_crt_roof_lifts.py
       - experiments/check_astra63_mixed_phase_erasure.py
       - experiments/check_astra63_postprime_translation_pair.py
+      - experiments/check_astra63_angular_defect_cocycle.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -69,3 +70,4 @@ jobs:
       - run: python3 experiments/check_astra63_shallow_crt_roof_lifts.py
       - run: python3 experiments/check_astra63_mixed_phase_erasure.py
       - run: python3 experiments/check_astra63_postprime_translation_pair.py
+      - run: python3 experiments/check_astra63_angular_defect_cocycle.py
