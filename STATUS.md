@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 — Projective two-root frequencies after the full true source
+
+[Proof and tests](checkpoints/original-owner-projective-fourier.md): exact projective self \(Ln^4\) for true pair sum and depressed ratios, including the squared ratio. This yields unrestricted four-source modulation against the unmarked true equation and controlled-cell modulation at a second smaller prime on the original binary-score match. [Marked prime alone](https://github.com/Su-long-ai/math/blob/abdddeabe6d4a83a9d3ef7df3cdec7f74e1e7158/notes/support-astra63-true-orientation-difference-product.md) supports the four-source swap test on regular cells if \(\delta>1/2\), by the complete-curve Gram bound without a maximum-fibre cap. [Integer decoder](notes/original-true-swap-gap-adaptive-curve-and-double-read.md) and [true single-shore obstruction](notes/original-positive-single-shore-native-menu-obstruction.md) separate supplied values from pointwise menus. Not the main upper.
+
 ### 2026-12-12 — [All nonvertical true shift curves](checkpoints/original-exact-chord-curves.md)
 
 **Proved:** uniformly \(M^\epsilon n^4\) for any single fixed bounded-degree nonvertical curve in the true first and third difference moments; this pays integer infinity and forces at least \(n^{1+\delta-o(1)}\) distinct true third sums under polynomial-height excess. **Transfer:** nonnegative two-chord Fourier correlation, or bounded guarded weights on the original paired four-cycles, supply a same-real-lag modular zero after the exact zero is pruned. This does not price the full modular fibre. **OPEN** for arbitrary sparse alphabets without the extra exact reading.
