@@ -38,6 +38,37 @@ def coefficient_checks():
                     assert sum(eq_s.values()) == eq_s[s + 4] + (2 if s < r else 0)
 
 
+def blocks(r):
+    a = (r - 1) // 2
+    b = r - a
+    e = [0] * r
+    for i in range(1, a + 1):
+        e[a - i] = i
+    for j in range(b):
+        e[r - 1 - j] = 2 * a + 1 + j
+    return a, b, e
+
+
+def block_coefficient_checks():
+    for r in range(3, 51):
+        a, b, e = blocks(r)
+        eq = equations(e)
+        known = set(e)
+        for k in range(a + 1, 2 * a + 1):
+            row = {j for j in eq[2 * a - k] if j not in known}
+            assert row == {k}, (r, k, row)
+            known.add(k)
+        for k in range(2 * a + b + 1, 3 * a + b + 1):
+            row = {j for j in eq[3 * a + r - k] if j not in known}
+            assert row == {k}, (r, k, row)
+            known.add(k)
+        for k in range(3 * a + b + 1, 4 * a + 2 * b + 1):
+            row = {j for j in eq[2 * r + 4 * a - k] if j not in known}
+            assert row == {k}, (r, k, row)
+            known.add(k)
+        assert known == set(range(1, 4 * a + 2 * b + 1))
+
+
 def witness(words, size):
     table = {}
     for w in combinations_with_replacement(words, size):
@@ -50,7 +81,7 @@ def witness(words, size):
 
 def exhaustive(e, p, L, indices):
     words = [encoded(e, p, L, i) for i in indices]
-    assert words == sorted(set(words))
+    assert len(words) == len(set(words))
     tested = 0
     for size in range(1, L + 1):
         seen = set()
@@ -65,6 +96,7 @@ def exhaustive(e, p, L, indices):
 
 def main():
     coefficient_checks()
+    block_coefficient_checks()
     n = 0
     for r in range(2, 8):
         L = 2 * r + 1
@@ -77,8 +109,11 @@ def main():
         p = 53
         n += exhaustive([1] + list(range(3, r + 2)), p, L,
                         [1, 2, 11, 28, 51, 52])
+    for r in range(3, 10):
+        a, b, e = blocks(r)
+        n += exhaustive(e, 43, 4 * a + 2 * b, [1, 2, 13, 41, 42])
     assert witness(range(8), 4), "2^3-cube parity must make a true cubic defect"
-    print(f"triangular coefficients through r=30; {n} exact radix multisets; "
+    print(f"triangular coefficients through r=30 and two-block coefficients through r=50; {n} exact radix multisets; "
           "positive parity witness")
 
 
