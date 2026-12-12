@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
+#include <map>
 #include <numeric>
 #include <random>
 #include <set>
@@ -125,14 +126,29 @@ bool no_extra_short_row(const std::array<I,8>& w,I q) {
   return true;
 }
 
-void two_angle_case(int p,int ell,Cubic f) {
-  const I q=I(p)*p*p*(ell ? ell : p), div=I(p)*(ell ? ell : 1);
-  const I width=div*static_cast<I>(q/(std::sqrt(static_cast<long double>(p))*div));
+U fourth(const std::vector<int>& roots,Cubic f,I q) {
+  std::map<I,U> pairs;
+  for(const int x:roots) for(const int y:roots) {
+    const I score=f.score(x)+f.score(y);
+    ++pairs[q ? mod(score,q) : score];
+  }
+  U total=0;
+  for(const auto& pair:pairs) total+=pair.second*pair.second;
+  return total;
+}
+
+void two_angle_case(int p,int ell,Cubic f,int X=0) {
+  if(!X) X=p*p;
+  assert(X>=p*p && X<I(p)*p*p);
+  const I q=I(p)*p*p*(ell ? ell : p);
+  const I div=I(p)*(ell ? ell : 1)*(X>p*p ? p : 1);
+  const I width=div*static_cast<I>((static_cast<long double>(q)/div)*
+                                  std::sqrt(static_cast<long double>(p)/X));
   const I left=-(width/2), right=left+width;
   std::mt19937_64 rng(0x8dd93c604fed236bULL + q);
   std::uniform_int_distribution<I> choose(0,q-1);
   std::vector<int> candidate;
-  for(int x=p*p/2+1;x<=p*p;++x)
+  for(int x=X/2+1;x<=X;++x)
     if(f.deriv(x)%p && (!ell || f.deriv(x)%ell)) candidate.push_back(x);
   std::array<I,2> best_k{},best_b{};
   std::vector<int> best;
@@ -156,7 +172,7 @@ void two_angle_case(int p,int ell,Cubic f) {
   assert(roots.size()>static_cast<std::size_t>(p/4));
   std::set<int> classes;
   for(const int x:roots) {
-    assert(x>p*p/2 && x<=p*p && f.deriv(x)%p && (!ell||f.deriv(x)%ell));
+    assert(x>X/2 && x<=X && f.deriv(x)%p && (!ell||f.deriv(x)%ell));
     assert(classes.insert(x%p).second);
     for(int i=0;i<2;++i) {
       const I centered=mod(Wide(best_k[i])*f.score(x)-best_b[i]-left,q)+left;
@@ -188,7 +204,13 @@ void two_angle_case(int p,int ell,Cubic f) {
   assert(proper_b>20*proper_a);
   const U n=roots.size();
   assert(n*n*n*n<=a && a<=25*n*n*n*n);
-  std::cout << "p=" << p << " ell=" << ell << " q=" << q << " f=(" << f.a << ','
+  const U raw=fourth(roots,{0,0,1,0},0), square=fourth(roots,{0,1,0,0},0);
+  const U modular4=fourth(roots,f,q);
+  for(const U x:{raw,square,modular4}) assert(x>=n*n && x<=6*n*n);
+  std::cout << "  same-roots raw E2 / square E2 / modular D4=" << raw << '/' << square
+            << '/' << modular4 << '\n';
+  std::cout << "p=" << p << " ell=" << ell << " q=" << q << " X=" << X
+            << " f=(" << f.a << ','
             << f.b << ',' << f.c << ',' << f.d << ")" << " n=" << n
             << " eligible_classes=" << best.size() << " selected_arc_width=" << width << '\n';
   std::cout << "  angle_numerators=" << best_k[0] << ',' << best_k[1]
@@ -203,5 +225,6 @@ int main() {
   finite_pair_independence(5,7,{1,0,0,0});
   two_angle_case(257,0,{1,0,2,0});
   two_angle_case(251,41,{2,-1,3,1});
+  two_angle_case(149,0,{1,0,2,0},78390);
   std::cout << "Finite physical calibration only; the asymptotic rank and moment bounds are in the proof.\n";
 }
