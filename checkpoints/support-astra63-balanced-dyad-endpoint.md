@@ -8,4 +8,6 @@
 
 **PROVED (real depth separation).** The same implanted endpoint can give \(H(a/p^3)\ge(1-\varepsilon)T_8\) at a genuine unit for its same old prime, yet \(H(b/p^j)\) and \(H(d+b/p^j)\) are \(o(T_8)\) uniformly over the nonzero lower-depth shifts \(j=1,2\). The true signed phase can also be kept on that same local polynomial fan. Bulk is drawn from a fixed finite union of nontrivial coherent interval pieces; the exceptional filler is realized with only diagonal-order \(T_8\).
 
+**PROVED (natural full proper signed ledger at the same isolated unit).** A strictly \(n=p\) endpoint can have every root individually coherent at \(1/p^3\), yet no shallow or shifted lower-depth neighbors; it supports \(T_8/p\) genuinely proper exact marked mass, positive on the *entire* marked ledger. The large cell is still a negligible planted subset; geometric transverse gates were not claimed on a constant fraction of the full ledger at this strict scale.
+
 **OPEN.** Neither a fixed-excess contradiction nor a super-natural lower on positive eighth-moment mass follows. Next: find rare real one-source one-prime fibres whose entropy exceeds the constant-density-grid heuristic, or an upper that bars those heavy fibres for fixed \(f\) and arbitrary input.

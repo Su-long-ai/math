@@ -194,6 +194,63 @@ void check_deep_plant(const Row& root, const std::vector<Row>& targets, I p, I k
              <<"; maximum H(other units in center coset)/T="<<coset_neighbor/T8<<"\n";
 }
 
+void check_coherent_lifts(){
+    for(I p:{59,101,149,257,503,1013}){
+        const I D=cube(p);
+        const I early_bound=64;
+        I minima=p, reserve_residue=0, reserve_x=0;
+        std::vector<I> first(p,0),chosen(p,0);
+        for(I r=0;r<p;++r){
+            I cnt=0,last=0;
+            for(I t=(p+1)/2;t<=p;++t){
+                I x=r+p*t;
+                I phase=I((Wide(x)*x*x)%D);
+                if(10*std::min(phase,D-phase)<D){++cnt;last=x;}
+            }
+            minima=std::min(minima,cnt);
+            chosen[r]=last;
+            if(last&&!reserve_x){reserve_residue=r;reserve_x=last;}
+            for(I t=1;t<=early_bound;++t){
+                I x=r+p*t,phase=I((Wide(x)*x*x)%D);
+                if(10*std::min(phase,D-phase)<D){first[r]=x;break;}
+            }
+        }
+        if(p==1013) assert(minima>0);
+        std::cout<<"inert p "<<p<<" min coherent upper-half lifts per raw residue "<<minima<<"\n";
+        if(p!=101)continue;
+        assert(reserve_x&&minima>0);
+        std::set<I> host,residues;
+        I forced=1;
+        while(reserve_residue==forced||reserve_residue==forced+1)++forced;
+        host.insert(forced);host.insert(forced+1);
+        host.insert(reserve_x);
+        std::vector<I> bulk;
+        for(I r=0;r<p;++r){
+            if(r==reserve_residue||r==forced||r==forced+1)continue;
+            I pick=first[r]?first[r]:chosen[r];
+            assert(pick);
+            host.insert(pick);
+            if(first[r]&&r)bulk.push_back(pick);
+        }
+        assert(I(host.size())==p&&*host.rbegin()>=p*p/2);
+        I gg=0;
+        for(I x:host){residues.insert(mod(x,p));gg=std::gcd(gg,x);I t=I((Wide(x)*x*x)%D);assert(10*std::min(t,D-t)<D);}
+        assert(I(residues.size())==p&&gg==1);
+        std::vector<std::vector<I>> bs(p);
+        for(size_t i=0;i<bulk.size();++i)
+            for(size_t j=i+1;j<bulk.size();++j){
+                I s=cube(bulk[i])+cube(bulk[j]); if(mod(s,p))bs[mod(s,p)].push_back(s);
+            }
+        std::map<I,I> C;
+        for(const auto& b:bs)for(I x:b)for(I y:b)if(x!=y){assert(mod(x-y,p)==0);++C[x-y];}
+        I labels=0,raw=0;
+        for(const auto& [d,n]:C){labels+=n;raw+=n*n;}
+        std::cout<<"fully coherent finite host n="<<p<<" M="<<*host.rbegin()
+                 <<"; early interval bulk "<<bulk.size()<<"; true nonzero marked comparison mass "<<labels
+                 <<"; exact squared ledger before proper trimming "<<raw<<"\n";
+    }
+}
+
 int main(){
     constexpr int H=60;
     const std::array<int,6> primes{23,29,41,47,53,59};
@@ -359,4 +416,5 @@ int main(){
     for(I x:transplanted_source)std::cout<<" "<<x;
     std::cout<<"\n";
     check_deep_plant(transplanted_source,transplanted,transplanted_p,k);
+    check_coherent_lifts();
 }
