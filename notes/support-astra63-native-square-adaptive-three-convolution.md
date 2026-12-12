@@ -77,6 +77,18 @@ With two unit coefficients selected as in §2, write the third as \(p^v c'\) wit
 \]
 Indeed the bridge support is on multiples of \(p^v\), and \(\sum_{t\in p^v\mathbb Z/q\mathbb Z}r_{I-I}(t)\le R(1+R/p^v)\) for a cyclic interval (doubling the constant is harmless). In the natural-size case \(h\beta=2\) this is \(n^{o(1)}(nR+p^v R+R^2)\); it saves a power on the near-sixth core whenever \(R\) is a fixed power below both \(n\) and \(p^{h-v}\). For instance at \(p\asymp n^{2/3}, q=p^3\), a unit or valuation-one remaining coefficient tolerates \(R<n^{1-\eta}\); for valuation two the threshold is \(R<n^{2/3-\eta}\). This does not select a direction, and makes no claim for every residue class of a fixed exceptional prime.
 
+## 5. A genuinely nonlinear row with one retained score slot
+
+At \(q=p^2,\ p\asymp n\), after the four sources one may instead require
+\[
+                 a f(y_1)+G_2(y_2)+G_3(y_3)+b f(y_4)\in I\bmod q
+\]
+with arbitrary owner-selected bounded-degree integer polynomial readings \(G_2,G_3\), and \(a-b\) a unit. For \(j=2,3\), absorb \(-bf(y_j)\) into \(G_j\), and require their reductions to be nonconstant as functions of bounded algebraic degree mod \(p\). Then for \(|I|=R<p\) the bound is \(N_p\le n^{11/2+o(1)}R\), a power saving when \(R<n^{1/2-\eta}\). It suffices more generally that each owner-selected residue reading be defined on raw residues and have uniformly bounded fibres modulo \(p\), e.g. a nonconstant bounded-degree rational function away from its poles.
+
+For almost every prime of the same prescribed dyad, the *raw* zero-difference count \(\sum_{r\bmod p}m_r^2\le n^{1+o(1)}\), where \(m_r=\#\{x\in A:x\equiv r\bmod p\}\). This is the elementary divisor averaging of §1 with \(x-y\) in place of \(f(x)-f(y)\). If a residue map \(G\) has fibres bounded by \(d\), its raw push-forward has zero-difference count at most \(d\sum_r m_r^2\) by grouping residues and applying Cauchy--Schwarz; all other difference counts are bounded by the zero count. This is uniform in arbitrary owner choices. In particular its difference convolution modulo \(q\) has \(r_G(0)\le n^{1+o(1)}\) and every coefficient is \(\le n^{1+o(1)}\), without any auxiliary small-fold assumption on \(G(A)\).
+
+For the first pair, now consisting of one genuine unit-scaled score and one arbitrary such raw reading, expand its squared convolution norm as \(\sum_t r_f(t)r_{G_2}(t)\). The genuine score has off-diagonal bound \(n^{o(1)}\) from §1, so the zero term is \(n^{2+o(1)}\) and the rest is bounded by \(n^{o(1)}\|r_{G_2}\|_1=n^{2+o(1)}\). For the third reading the bridge against \(I\) has squared norm \(\le n^{1+o(1)}R^2\), and the true total still determines \(y_4\) up to three choices. If the third reduced reading is instead of the form \(pG'_3\) with \(G'_3\) having bounded fibres modulo \(p\), its bridge squared norm is \(\le n^{1+o(1)}R\) for \(R<p\), because only the zero difference of the interval can then lie in \(p\mathbb Z/q\). This regains the bound of §2. These statements do not turn a general rational secant reading with no retained score coordinate into a linear test.
+
 The [finite GitHub Actions fixture](../experiments/astra63_native_square_adaptive_arcs.py) checks all three coefficient cases, including the \(p\)-multiple and wrapped intervals, with genuine exact-total records for two cubics. This is a check of the identities and upper-bound transfer, not experimental evidence that near-sixth cores exist.
 
 **Provenance:** Astra63 adversarial endpoint line; derived from the physical-stencil prime-power theorem plus the fixed cubic binary divisor bound. No third-party submission.
