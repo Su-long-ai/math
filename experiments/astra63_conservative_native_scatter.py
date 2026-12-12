@@ -348,3 +348,126 @@ def distinct_integer_scale_shapes(p):
 
 print("uniform integer scale modular shape histograms:",
       distinct_integer_scale_shapes(31),distinct_integer_scale_shapes(47))
+
+
+# Gated native nonpure octets, exact rank-five transvections, common marker
+# and genuine integer scores. The finite seed search tests these fixtures only.
+def transvection_check(P,Y,p,b,congruence=1):
+    from math import gcd
+    from random import Random
+    rng=Random(21933)
+    d=tuple(v-u for u,v in zip(P,Y))
+    A,_,C=coeff(P,Y,b)
+    x0=tuple(u+v for u,v in zip(P,Y))+(1,)
+    h=tuple(3*v for v in d)+(A,)
+    assert all(v%p for v in h+x0) and A*C*(C-A)%p
+    r=C*pow(A,-1,p)%p
+    q=p*p
+    zscale=4*congruence
+    def dot(u,v):
+        return sum(t*x*y for t,x,y in zip(h,u,v))
+    def find_seed():
+        for bound in (4,8,16,32):
+            rg=range(-bound,bound+1)
+            sums={h[0]*u*u+h[1]*v*v:(u,v) for u,v in product(rg,repeat=2) if u or v}
+            for w,u,v in product(rg,repeat=3):
+                k=-(h[2]*w*w+h[3]*u*u+h[4]*v*v)
+                left=sums.get(k)
+                if left:
+                    es=left+(w,u,v)
+                    g=gcd(*es)
+                    return tuple(n//g for n in es)
+        raise AssertionError("finite seed search exhausted")
+    e0=find_seed()
+    assert dot(e0,e0)==0 and any(v%p for v in e0)
+    def jet(e,w):
+        s=dot(x0,e)
+        t=dot(x0,w)
+        u=tuple(zscale*(s*x-t*y) for x,y in zip(w,e))
+        v=tuple(-(zscale*zscale//2)*dot(w,w)*s*y for y in e)
+        return u,v
+    cuts=((0,1),(0,2))
+    def lags(x):
+        S,t=x[:4],x[4]
+        assert all((s-t*v)%2==0 for s,v in zip(S,d))
+        U=tuple((s-t*v)//2 for s,v in zip(S,d))
+        V=tuple((s+t*v)//2 for s,v in zip(S,d))
+        assert score(U,b)==score(V,b)
+        assert all(u%congruence==v%congruence==0 for u,v in zip(U,V))
+        if congruence==3:
+            # f(x)=g_original(x-3)= (x-3)^3+2(x-3).
+            assert b==18
+            xx=tuple(u//3+3 for u in U)
+            yy=tuple(v//3+3 for v in V)
+            assert score(tuple(x-3 for x in xx),2)==score(tuple(y-3 for y in yy),2)
+        E=tuple(score(tuple(V[i] for i in cut),b)-score(tuple(U[i] for i in cut),b) for cut in cuts)
+        return U,V,E
+    def lag_jets(u,v):
+        half=pow(2,-1,p)
+        out=[]
+        for cut in cuts:
+            E1=E2=0
+            for i in cut:
+                for x,sgn in ((P[i],-1),(Y[i],1)):
+                    x1=(u[i]+sgn*d[i]*u[4])*half%p
+                    x2=(v[i]+sgn*d[i]*v[4])*half%p
+                    E1+=sgn*(3*x*x+b)*x1
+                    E2+=sgn*((3*x*x+b)*x2+3*x*x1*x1)
+            out.append((E1%p,E2%p))
+        return (out[0][0],out[1][0]),(out[0][1],out[1][1])
+    def get_move(good):
+        for _ in range(30*p*p):
+            y=tuple(rng.randrange(p) for _ in range(5))
+            if dot(y,y)%p or not dot(y,x0)%p or not dot(y,e0)%p:
+                continue
+            e=tuple(2*dot(e0,y)*e1-dot(y,y)*e2 for e1,e2 in zip(y,e0))
+            assert dot(e,e)==0 and dot(x0,e)%p
+            idx=next(i for i in range(5) if h[i]*e[i]%p)
+            hk=h[idx]*e[idx]
+            for _ in range(8):
+                w0=tuple(rng.randrange(p) for _ in range(5))
+                w=tuple(hk*v-(dot(e,w0) if i==idx else 0) for i,v in enumerate(w0))
+                assert dot(e,w)==0
+                u,v=jet(e,w)
+                v1,v2=lag_jets(u,v)
+                if good(v1):
+                    return (e,w),u,v,v1,v2
+        raise AssertionError("finite tangent search exhausted")
+    def det(a,v):
+        return (a[0]*v[1]-a[1]*v[0])%p
+    move1,u,v,l1,c1=get_move(any)
+    move2,w,_,l2,_=get_move(lambda l:det(l1,l)!=0)
+    c=next(c for c in (1,2)
+           if det(l1,tuple(a+c*b for a,b in zip(c1,l2))))
+    assert det(*lag_jets(u,tuple(vv+c*ww for vv,ww in zip(v,w))))
+    def move(x,m,Z):
+        e,w=m
+        s=dot(x,e)
+        t=dot(x,w)
+        k=zscale*Z
+        return tuple(a+k*(s*v-t*u)-(k*k//2)*dot(w,w)*s*u for a,u,v in zip(x,e,w))
+    def at(j):
+        z=j*(j-r)**2
+        x=move(move(x0,move1,z),move2,c*z*z)
+        assert dot(x,x)==dot(x0,x0)
+        return lags(x)
+    assert at(0)[:2]==at(r)[:2]==(P,Y)
+    e0tag=at(r)[2]
+    assert tuple(v%q for v in at(r+p)[2])==tuple(v%q for v in e0tag)
+    for j in (p-1,p,p+1,q-1):
+        at(j)
+    samples=[at(j)[2] for j in range(55)]
+    for a,c in ((1,0),(0,1),(1,1),(1,2),(5,3),(11,19)):
+        assert len({(a*E[0]+c*E[1])%p for E in samples})>1
+    return r, len(samples), len(str(max(abs(s) for pair in at(q-1)[:2] for s in pair)))
+
+for p in (59,61,67):
+    data=[]
+    for P,Y in collect(p,2):
+        if all((x+y)*(x-y)%p for x,y in zip(P,Y)):
+            data.append(transvection_check(P,Y,p,2))
+    assert data
+    print("true fixed-nonpure integer transvections with common native marker:",p,data)
+P,Y=next((P,Y) for P,Y in collect(61,2) if all((x+y)*(x-y)%61 for x,y in zip(P,Y)))
+print("depress-and-lift fixed general cubic with exact congruence:",
+      transvection_check(tuple(3*x for x in P),tuple(3*y for y in Y),61,18,3))
