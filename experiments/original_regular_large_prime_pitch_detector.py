@@ -189,3 +189,53 @@ wrapped_cross = [i-j for i,j in zip(conv(numerator,alternate_denominator),
                                       conv(alternate_numerator,denominator))]
 assert wrapped_cross == [5*p,0,0,0,0]
 print("Nonpure macroblock calibration: genuine translated rational agreement, and equal modular graphs with nonzero cross coefficient when the size gate is dropped")
+
+
+# A genuine composite witness with a nonunit derivative.  f'=3y^2+2,
+# r=1, D=5^4*3^4, and removing the common factor h of the slope
+# leaves primitive u',v' modulo Q, with gcd(Q,f'(r))=5.
+D = 5**4 * 3**4
+h = 5 * 3**2
+Q = D // h
+derivative_r = 5
+effective_Q = Q // gcd(Q, derivative_r)
+composite_nonzero = 0
+for d in (1,2):
+    cols = [(i,j) for i in range(d+1) for j in range(3*d-2*i+1)]
+    weighted_i = sum(i for i,j in cols)
+    for shift in (2,3,5):
+        ordinary, transformed = [], []
+        for t in range(len(cols)):
+            y = 5*t+shift
+            derivative_y = 3*y*y+2
+            u = 5
+            v = (derivative_y+effective_Q//2) % effective_Q-effective_Q//2
+            assert gcd(u,v) == 1
+            carry = derivative_r*v-u*derivative_y
+            assert carry % Q == 0 and (h*carry) % D == 0
+            ordinary.append([t**j * u**(d-i) * v**i for i,j in cols])
+            transformed.append([t**j * u**(d-i) * carry**i for i,j in cols])
+        det = integer_det(ordinary)
+        assert integer_det(transformed) == derivative_r**weighted_i * det
+        assert det % effective_Q**weighted_i == 0
+        composite_nonzero += bool(det)
+assert composite_nonzero > 0
+
+content = 2**3 * 3**2
+modulus = 2**10 * 3**7
+P = [25*content,-10*content,content]
+assert gcd(modulus,gcd(gcd(*P[:2]),P[2])) == content
+roots = {t for t in range(4000) if (P[0]+t*(P[1]+t*P[2])) % modulus == 0}
+assert roots == set(range(5,4000,2**4 * 3**3))
+
+Q1, Q2 = 3**4 * 5**2, 3**3 * 5**3
+B1,B2 = [10,5],[15,5]
+A1,A2 = conv([2,1],[2,0,3]),conv([3,1],[2,0,3])
+A1[0] += Q1
+A2[0] += Q2
+for A,B,known in ((A1,B1,Q1),(A2,B2,Q2)):
+    diff = [5*x-y for x,y in zip(A,conv(B,[2,0,3]))]
+    assert diff[0] == 5*known and all(not c for c in diff[1:])
+cross = [x-y for x,y in zip(conv(A1,B2),conv(A2,B1))]
+assert any(cross) and all(c % gcd(Q1,Q2) == 0 for c in cross)
+print(f"{composite_nonzero} nonzero composite-divisor determinants; genuine coefficient content and common-modulus cross comparison")

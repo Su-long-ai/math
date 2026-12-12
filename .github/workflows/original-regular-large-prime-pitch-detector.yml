@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "checkpoints/original-regular-large-prime-pitch-quadratic-detector.md"
+      - "checkpoints/original-regular-composite-pitch-rational-stitch.md"
       - "experiments/original_regular_large_prime_pitch_detector.py"
       - ".github/workflows/original-regular-large-prime-pitch-detector.yml"
   workflow_dispatch:

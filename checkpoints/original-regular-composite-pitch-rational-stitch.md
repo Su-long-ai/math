@@ -1,0 +1,218 @@
+# Sharp eighth moment for regular coprime-factor composite pitches
+
+**PROVED for this row family, not for arbitrary sparse inputs.**
+Let \(f=aX^3+bX^2+cX+e\) be a fixed integral cubic, and let \(X\)
+be covered by at most \(K\) arithmetic rows in \([-M,M]\), each of
+length at most \(K\), with holes allowed. For the nonsingleton rows
+assume, writing \(D_i\) for their positive pitches,
+\[
+ \begin{gathered}
+ D_i\ge K^{\beta_0-o(1)},\qquad \beta_0=706/239,\qquad
+ \gcd(D_i,(3ar_i+b)f'(r_i))\le M^{o(1)},\\
+ D_i\ne D_j\quad\Longrightarrow\quad
+                       \gcd(D_i,D_j)\le K^{1/2+o(1)} .
+ \end{gathered}                                                       \tag{1}
+\]
+Identical pitches may repeat arbitrarily. There is no requirement
+that any pitch contain a large prime factor. Then for all \(|w_x|\le1\),
+\[
+              \int_{\mathbb T}
+                  \left|\sum_{x\in X}w_x e(\theta f(x))\right|^8
+                           \ll M^{o(1)} K^{10}.                        \tag{2}
+\]
+The [large-prime version](https://github.com/Su-long-ai/math/blob/417036811e24d3e0d9b24ebfbd763fb09d6e776f/checkpoints/original-regular-large-prime-pitch-quadratic-detector.md)
+can use the lower pitch threshold \(25/9\). This composite version
+does not replace that result, or imply a row cover for unrestricted \(X\).
+
+## 1. Preserve the true signed test and divide the witness first
+
+Use the signed terminal descent and minimum-slot rule of
+[the tilted strip](https://github.com/Su-long-ai/math/blob/6875c49c/checkpoints/original-regular-offset-tilted-moment-strip.md).
+As in the large-prime version, the bounded central segment,
+very small \(K\) relative to \(M\), and \(K\ge M\) can all be paid
+directly. Thus \(M\) can be taken polynomially bounded in \(K\)
+with exponent depending on the desired height loss.
+
+Put \(L=f'\) and \(B_f(x)=3ax+b\).
+Group roots by their assigned row's original pitch \(D_i\).
+If any group controls \(|F_*|/4\) at a terminal angle, the
+common-pitch eighth moment pays that portion, summing over
+groups as before. On other angles, for row \(i\) remove its
+equal-pitch group and the derivative-bad palette. They are
+disjoint by the own-offset regularity. The inherited pitch
+\(D=D_i/\gcd(m,D_i)\) satisfies \(D_i/D\le M^{o(1)}\).
+Since \(D\ge K^{\beta_0-o(1)}\) and \(DH\ll N/m\) for the actual
+occupied index span \(H\), the entire row is one strip chunk.
+Every other external nonsingleton row has pitch \(D_j\ne D_i\).
+Its actual polynomial \(L(y(t))\) in raw row indices has
+leading coefficient \(3aD_j^2\).
+
+The original long-fibre witness of the tilted test gives
+\[
+ D\mid u L(y)-v L(r),\qquad 0<u\le T,\quad |v|\le T,\quad
+                                  T\ll K/U .
+\]
+Set \(h=\gcd(u,v)\), and classify each chosen witness by the
+divisor \(g=\gcd(h,D)\) of \(D\). Then
+\[
+       (u',v')=(u/h,v/h),\qquad \gcd(u',v')=1,\qquad
+       Q=D/g,\quad T'=T/g,\quad
+       Q\mid u'L(y)-v'L(r),\quad 0<u'\le T',\quad |v'|\le T'.            \tag{3}
+\]
+There are only \(M^{o(1)}\) divisor bins. Dividing the witness
+before producing an auxiliary rational equation is essential:
+it avoids having to invert a possibly large nonunit modulo \(Q\).
+
+## 2. Composite determinant and true dense factors
+
+Use the large-prime proof's columns
+\(t^j (u')^{d-i}(v')^i\), \(0\le i\le d,\ 0\le j\le3d-2i\).
+Replace \(v'\) in these columns by
+\(L(r)v'-u'L(y(t))\). This is integer triangular, with determinant
+\(L(r)^{\sum i}\). The resulting evaluation determinant is divisible
+by \(Q^{\sum i}\), so the original determinant is divisible by
+\((Q/\gcd(Q,L(r)))^{\sum i}\), prime by prime. The gcd here is
+subpower. Thus one obtains a bounded-degree true auxiliary
+polynomial on each window when
+\[
+            Q/M^{o(1)}
+              \gg_\sigma (T')^{12/5+\sigma} W^{13/5+\sigma}.
+\]
+Taking \(W\) as if \(Q=D\) and \(T'=T\) is valid: the division by
+\(g\) loses one power of \(g\) in the modulus, but more than two
+powers in the determinant size. The height, factorization, and
+effective Hilbert-irreducibility steps work unchanged; in particular
+nonlinear \(Y\)-factors cost \(M^{o(1)}\sqrt W\) per window.
+For primitive coprime \(A,B\in\mathbb Z[t]\), joint primitivity as
+in the earlier note, a true rational factor \(A/B\) of degree
+\(k=\max(\deg A,\deg B)\ge1\) also has the earlier whole-function
+height bound \(M^{o(1)}(1+(T')^{1/k})\).
+
+There is a replacement for interpolating the modular polynomial
+on a field. On any hit of a rational function \(A/B\),
+primitivity of \(u',v'\) means \((v',u')\) is
+\((A(t),B(t))/\gcd(A(t),B(t))\), up to their common sign.
+Consequently
+\[
+                      Q\mid A(t)L(r)-B(t)L(y(t)).                     \tag{4}
+\]
+Let \(d_P\) be the gcd of \(Q\) and all the coefficients of the
+polynomial in (4), with \(d_P=Q\) for the zero polynomial.
+For a nonzero degree-\(\le b_0\) polynomial after removing that
+gcd, the CRT root-packing proof gives at most
+\[
+        M^{o(1)}(1+W/(Q/d_P)^{1/b_0})
+\]
+eligible indices in a window. Indeed each prime-power root set
+can be covered by boundedly many progressions of step at least the
+\(b_0\)-th root of its modulus, by the primitive-polynomial
+interpolation argument. Thus for a dense patch, meaning
+\(r_0\asymp W K^{-\eta}\) genuine hits with \(r_0\) growing by a
+power, one has
+\[
+                     d_P\ge Q K^{-b_0\eta-o(1)}.                     \tag{5}
+\]
+
+As in the earlier proof, from true dense data we also have,
+in the local window origin,
+\[
+ |[t^j]A|\ll M^{o(1)}T' W^{-j}K^{(k+\deg A)\eta},\qquad
+ |[t^j]B|\ll M^{o(1)}T' W^{-j}K^{(k+\deg B)\eta}.                      \tag{6}
+\]
+For \(k=0\), replace this by the simpler
+\(\max(|A|,|B|)\le T'\) from the primitive witness.
+In (5) we may initially use \(b_0=k+2\).
+Write \(g=K^\gamma\) up to bounded rounding.
+If \(\deg B+2>\deg A\), the integer leading coefficient of \(B\)
+is divisible by \(d_P/\gcd(d_P,3aD_j^2)\); the removed gcd is at
+most \(K^{1+o(1)}\) by (1). If instead \(\deg A>\deg B+2\),
+the leading coefficient of \(A\) is divisible by
+\(d_P/\gcd(d_P,L(r))\), with only a subpower removal.
+Both alternatives are impossible whenever
+\[
+                 \beta_0-2+\xi-(3k+2)\eta>0                           \tag{7}
+\]
+by a fixed margin, since \(T'\ll K^{1-\xi-\gamma}\)
+and \(Q\ge K^{\beta_0-\gamma-o(1)}\).
+As verified below, (7) holds exactly where a degree \(k\le4\)
+factor needs stitching or has no sufficient direct bound.
+It follows that \(\deg A=k,\ \deg B=k-2\), excluding \(k=0,1\)
+there. For the remaining dense factors we can now strengthen
+(5) to \(d_P\ge Q K^{-k\eta-o(1)}\).
+
+## 3. Macroblock margins and the original budget
+
+Write \(n_*\asymp K^\alpha,\ U\asymp K^\xi\). As in the
+large-prime proof, we can first dispose of small classes
+\(\alpha\le3/2+\epsilon_0\) and thresholds
+\(\xi\le4-2\alpha+\epsilon_1\) by \(U n_*^3\).
+On the other thresholds set
+\[
+ \eta=(\xi+2-\alpha)/3+\delta\le\xi/2-\epsilon_1/12,\qquad
+ w=\min(1,(5\beta_0-12+12\xi)/13-\tau),\qquad
+ W\asymp K^w,\quad r_0\asymp W K^{-\eta}.
+\]
+Take all positive slacks as in the earlier theorem.
+Then \(w>2\eta\), and \(w>\eta+(1-\xi)/5\), since
+\((5\beta_0-12)/13>1/5\) and the uncapped left slope is larger.
+The capped case follows from the small-class cutoff.
+Thus nonlinear factors and degree \(k\ge5\) rational functions
+are already paid per \(W\)-window. For \(1\le k\le4\), also pay
+a degree directly when \(w>\eta+(1-\xi)/k\) by a small margin.
+That leaves, up to small slacks,
+\[
+ \xi\le C_k,\qquad
+ (C_1,C_2,C_3,C_4)=
+ \left(\frac{50-10\beta_0}{37},\
+       \frac{37-10\beta_0}{24},\
+       \frac{98-30\beta_0}{59},\
+       \frac{61-20\beta_0}{35}\right).
+\]
+For these degrees the left side of (7) is at least
+\(\beta_0-2-3k C_k/2\) before the small slacks.
+All four margins are positive, including the tightest at
+\(k=2\), \((18\beta_0-53)/8=41/1912\).
+For \(k=0\), (7) is automatic from \(\eta\le\xi/2\).
+Thus only \(k=2,3,4\) with the stated exact degrees require stitching.
+
+For two such factors in one macroblock of width \(S\ge W\),
+translate the window origins to the common macroblock origin,
+as in the large-prime proof. By their coefficient divisibilities
+(4)–(5), every coefficient of the cross product
+\(A_1 B_2-A_2 B_1\), after the subpower gcd with \(L(r)\),
+is divisible by a modulus at least
+\[
+         \gcd(d_{P_1},d_{P_2})/M^{o(1)}
+                           \ge Q K^{-2k\eta-o(1)}.
+\]
+The coefficient bound is
+\(M^{o(1)}(T')^2 K^{(4k-2)\eta}(1+S/W)^{2k-2}\).
+It forces equality of the two true rational functions if
+\[
+       s=\log_K S<
+               w+\frac{\beta_0-2(1-\xi)-(6k-2)\eta}{2k-2}.
+\]
+Here the divisor \(g\) only helps: the coefficient size gains
+\(g^{-2}\) while the available modulus loses just \(g^{-1}\).
+As before it suffices to choose also \(s>\eta+(1-\xi)/k\).
+Their gap is affine in \(\xi\) when using the worst
+\(\eta=\xi/2\). At zero each gap is strictly positive.
+At \(C_k\) the gap has the sign of
+\(\beta_0-2-(3k-3)C_k\), nonnegative for \(k=2,3,4\);
+only \(k=3\) is equality at \(706/239\). It is opened by
+the strict margin in \(\eta\). If \(w\) itself beats the lower
+bound use \(W\) directly, rather than imposing \(S\ge W\)
+below a smaller upper bound.
+
+Counting one true function per macroblock yields
+\(M^{o(1)}K^{1-\eta}\) hits for any one external row, including
+the small discarded factors and divisor bins. There is no replacement
+of the original signs, roots or equality by residue representatives.
+The actual minimum-slot cost is then
+\(M^{o(1)}U K^{6-3\eta}\ll M^{o(1)}K^4 n_*\).
+The final \(K^4\) factor over tests, and terminal root
+multiplicity \(\sum_* n_*\ll M^{o(1)}K^2\), prove (2).
+
+The small shared-gcd condition in (1) is used to keep the degree
+of the exterior quadratic reading genuine. Removing it for two
+different pitches is not established by this argument.
