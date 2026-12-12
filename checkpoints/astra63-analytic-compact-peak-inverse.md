@@ -1,0 +1,6 @@
+# Astra 6.3 analytic checkpoint: actual peak-inventory inverse
+
+- **PROVED, conditional:** A dense bank of true physical high peaks at the natural lag scale forces one small-doubling host supporting the same positive signed winner at many original numerators. The proof is on the actual positive Fourier ledger, including all nonzero integer aliases and the signed residual. See [proof](../notes/support-astra63-same-winner-compact-lag-inverse.md).
+- **PROVED, conditional receiver:** A ratio-extremal input cannot retain such a host on the allowed small-volume true physical interval combs. The receiver also gives a density increment on an arbitrary input in the same conditional setting. A comb-cover statement is not implicit in small doubling.
+- **OPEN:** Isolated centres and weak middle-amplitude inventory; true compact hosts outside the good physical-comb regime; uncontrolled nonzero prime-cube aliasing. No unrestricted cubic eighth-moment upper is claimed.
+- **Next:** Either show that the genuine pooled raw/crossed host has a physical short-width covering without losing a power of the original volume, or extend the last receiver to compact genuine score carriers without a physical width assumption.
