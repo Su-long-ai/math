@@ -517,6 +517,58 @@ def primitive_reservoir(c,p,K):
             "actual_small_sample_T8_T12":energies,"small_true_sixfold_size":len(sums)}
 
 
+
+def independent_prime_comb(c,primes,K):
+    from math import cos, gcd, pi, prod
+    D=prod(primes)
+    s=len(primes)
+    a,b,_,_=c
+    buckets=defaultdict(dict)
+    qsize=max(1,K//2)
+    for r in range(1,D):
+        if gcd((3*a*r+b)*deriv(c,r),D)!=1:
+            continue
+        base=defaultdict(list)
+        for t in range(D):
+            x=r+D*t
+            j=tuple(val(c,x)//(p*p)%p for p in primes)
+            for i,p in enumerate(primes):
+                m=D//p
+                A,B=divmod(m*deriv(c,r),p)
+                exact=(m*m*(3*a*r+b)*t*t+A*t+
+                       (B*p*t+val(c,r))//(p*p))%p
+                assert exact==j[i]
+            base[j].append(x)
+        assert sum(len(v)**2 for v in base.values()) <= (1+2**(2*s+1))*D
+        lifted=defaultdict(list)
+        for j, roots in base.items():
+            for k in range(K):
+                shifted=tuple((j[i]+k*(D//p)**2*deriv(c,r))%p
+                              for i,p in enumerate(primes))
+                lifted[shifted].extend(x+D*D*k for x in roots)
+        assert sum(len(v)**2 for v in lifted.values()) <= (1+2**(2*s+1))*D*K*K
+        for j, roots in lifted.items():
+            if len(roots)>=qsize:
+                buckets[j].setdefault(val(c,r)%D,roots[:qsize])
+    j,groups=max(buckets.items(),key=lambda t:len(t[1]))
+    picked=tuple(v[0] for v in groups.values())
+    assert len(picked)>2 and len({x%D for x in picked})==len(picked)
+    assert len({val(c,x)%D for x in picked})==len(picked)
+    assert max(picked)<=D*D*K
+    shifts={}
+    for b0 in (1,-1):
+        denominator=prod(p**3 for p in primes)
+        numerator=sum(b0*(denominator//(p**3)) for p in primes)
+        assert gcd(numerator,D)==1
+        ampl=abs(sum(cmath.exp(2j*pi*((numerator*val(c,x))%denominator)/denominator)
+                     for x in picked))/len(picked)
+        assert ampl>=cos(pi*sum(1/p for p in primes))-1e-8
+        shifts[b0]=round(ampl,9)
+    assert all(tuple(val(c,x)//(p*p)%p for p in primes)==j for x in picked)
+    return {"primes":primes,"D":D,"bucket":j,"groups":len(groups),"choices":qsize,
+            "genuine_joint_grid_amplitudes":shifts}
+
+
 def explicit_carry():
     # Two independent actual cube identities: 1729 and 8^3*39312.
     # The shallow q=5 matching is one cycle, not the two taxicab pairings.
@@ -549,6 +601,8 @@ def main():
     translated=translated_primitive_grid(pure,307,raw)
     endpoints=[grid]+[primitive_grid_endpoints(f,p)[1] for f,p in [(pure,101),(other,101),(other,307),((2,3,-5,2),307)]]
     print(json.dumps({"crt":reports, "primitive_grid_endpoints":endpoints, "translated_primitive_grid":translated,
+                      "independent_prime_combs":[independent_prime_comb(pure,(11,17),4),
+                                                 independent_prime_comb(other,(5,7,11),1)],
                       "primitive_reservoirs":[primitive_reservoir(pure,101,10),
                                               primitive_reservoir(other,101,10),
                                               primitive_reservoir((2,3,-5,2),47,47)], "arithmetic":arithmetic_report,
