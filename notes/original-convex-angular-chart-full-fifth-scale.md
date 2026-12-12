@@ -5,9 +5,9 @@
 An angular address chart consists of a full lattice \(\Gamma\subset\mathbb R^r\), a symmetric convex body \(C\subset\mathbb R^r\), a real linear form \(L\), and an arbitrary real base \(\theta_0\). Its addresses are \(z\in\Gamma\cap C\), with true angles \(\theta_0+L(z)\bmod1\). Put \(W=|\Gamma\cap C|\). Suppose \(r=o(\log n)\) and that every circle arc of length \(1/H\) contains at most \(n^{o(1)}\) chart addresses. A proper \(H^{-1}n^{-o(1)}\)-separated generalized arithmetic progression is a special case (recenter a box, losing only \(e^{O(r)}\), or use its symmetric version). The arc condition is on the entire chart, not only on its high addresses. Suppose at least a fraction \(\rho>0\) of all addresses have \(|F|\ge V\). Then
 \[
        \boxed{\quad \frac{\rho W}{H}\,V^8
-                 \ll n^{5+o(1)}\rho^{-3}.\quad}                         \tag{1}
+                 \ll n^{3+o(1)} V^2\rho^{-2}.\quad}                         \tag{1}
 \]
-In particular a chart capturing \(\gg |E|H n^{-o(1)}\) distinct true high grid points from a measurable amplitude band \(E\) at subpower density accounts for \(|E|V^8\) at the fifth scale. The result prices middle as well as nearly full amplitudes. It says neither that an arbitrary band supplies such a chart nor that one may upgrade a conditional selected native phase to a real high angle.
+In particular a chart capturing \(\gg |E|H n^{-o(1)}\) distinct true high grid points from a measurable amplitude band \(E\) at subpower density accounts for \(|E|V^8\) at the fifth scale. The result prices middle as well as nearly full amplitudes. In fact middle amplitudes (V=n^{1-\alpha+o(1)}) permit density as low as (n^{-\alpha-o(1)}) at the same fifth scale. It says neither that an arbitrary band supplies such a chart nor that one may upgrade a conditional selected native phase to a real high angle.
 
 ## 1. A real Gaussian dominatee without a John's factor
 
@@ -55,23 +55,27 @@ Indeed its Fourier coefficients on that range are bounded below by a positive co
 
 ## 3. Lift the actual chords back to an integer chart
 
-Set \(a=\rho V^2/n^2\le1\). We may assume \(a\ge n^{-1}\), since otherwise \(W/H\le n^{o(1)}\) by the local address bound and the desired inequality is immediate. Expand the moment in (3) on the real true chord differences \(d=f(x)-f(y)\), and use the absolute values of arbitrary \(w_x\) and of the base phases. At least \(a n^{2-o(1)}\) true ordered chords have \(\widehat\mu(d)\ge a n^{-o(1)}\); more explicitly one can use a fixed threshold \(\tau=a e^{-O(r)}/2\) below the normalized lower in (3), since the remaining terms contribute at most \(\tau n^2\).
-
-Choose \(\epsilon\downarrow0\) so that \(r\log(1/\epsilon)=o(\log n)\), for instance \(\epsilon=\min(1/4,\sqrt{r/\log(n+2)})\). By (4), these true chords lie in the score chart
+Use the same expanding rank-\((r+1)\) chart at **every** Fourier height \(t\ge n^{-3}\):
 \[
- \mathcal D=\left\{d\in\mathbb Z:\ |d|\le H,\quad
+ \mathcal D_t=\left\{d\in\mathbb Z:\ |d|\le H,\quad
        \pi D(d)^2/r\le
-       \frac{\log(1/\tau)+(r/2)\log(1/\epsilon)}{1-\epsilon}\right\}.
+       \frac{\log(1/t)+(r/2)\log(1/\epsilon)}{1-\epsilon}\right\}.
 \]
-Conversely each \(d\in\mathcal D\) has \(\widehat\mu(d)\ge a n^{-o(1)}\) by the lower part of (4), since \(\log(1/a)\le\log n\). Consequently (5) gives \(|\mathcal D|\le n^{o(1)}H/(Wa)\).
+Choose \(\epsilon\downarrow0\) so that \(r\log(1/\epsilon)=o(\log n)\), for instance \(\epsilon=\min(1/4,\sqrt{r/\log(n+2)})\). By (4), \(\{\widehat\mu(d)\ge t,\ |d|\le H\}\subset\mathcal D_t\), and conversely every \(d\in\mathcal D_t\) has \(\widehat\mu(d)\ge t n^{-o(1)}\), uniformly for \(t\ge n^{-3}\). Consequently (5) gives \(|\mathcal D_t|\le n^{o(1)}H/(Wt)\).
 
-This is an **actual** convex lattice chart of rank at most \(r+1\): take the lattice of \((d,dL-u)\), \(d\in\mathbb Z,\ u\in\Gamma^*\), in the intersection of \(|d|\le H\) with the indicated dual ellipsoid, and read the first coordinate. No frequency is reduced modulo any auxiliary integer. Fix one actual anchor \(y\). The [sharp sublog-rank cubic occupancy theorem](https://github.com/Su-long-ai/math/blob/d17bd17b18c52c8f617f8f4e71f350ecf102d0bd/checkpoints/original-all-sublog-rank-and-fixed-near-unit-width.md) bounds the number of counterpart roots \(x\) by \(n^{o(1)}|\mathcal D|^{1/3}\), even for a translated cubic-score chart. Hence
+Each \(\mathcal D_t\) is an **actual** convex lattice chart of rank at most \(r+1\): take the lattice of \((d,dL-u)\), \(d\in\mathbb Z,\ u\in\Gamma^*\), in the intersection of \(|d|\le H\) with the indicated dual ellipsoid, and read the first coordinate. No frequency is reduced modulo any auxiliary integer. Fix one actual anchor \(y\). The [sharp sublog-rank cubic occupancy theorem](https://github.com/Su-long-ai/math/blob/d17bd17b18c52c8f617f8f4e71f350ecf102d0bd/checkpoints/original-all-sublog-rank-and-fixed-near-unit-width.md) bounds the number of counterpart roots \(x\) with \(f(x)-f(y)\in\mathcal D_t\) by \(n^{o(1)}|\mathcal D_t|^{1/3}\), even for a translated cubic-score chart. All such bounds are uniform over the charts.
+
+Expand the moment in (3) on the real true chord differences and ignore only the absolute values of arbitrary base phases and weights. The layer-cake identity, including the very low tail \(t<n^{-3}\) at total cost at most \(n^{-1}\), gives
 \[
-              a n^{2-o(1)}
-                \le n^{1+o(1)}(H/(Wa))^{1/3},
- \quad\text{or}\quad a^4 W/H\le n^{-3+o(1)}.
+ \begin{split}
+ \rho V^2 n^{-o(1)}
+   &\ll \sum_{x,y}\widehat\mu(f(x)-f(y)) \\
+   &\le n^{-1}
+      + n^{1+o(1)}(H/W)^{1/3}\int_{n^{-3}}^1 t^{-1/3}\,dt
+    \ll n^{1+o(1)}(H/W)^{1/3}.
+ \end{split}
 \]
-Its exact rearrangement is (1).
+The low tail is harmless since \(W/H\le n^{o(1)}\) by the local upper on addresses. Cubing and rearranging gives (1). The integration matters: selecting just one threshold \(t\asymp \rho V^2/n^2\) would give the weaker \(n^{5+o(1)}\rho^{-3}\) instead.
 
 ## 4. What would constitute a supplier
 
