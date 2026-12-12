@@ -77,3 +77,17 @@ A small block is active if \(d\mapsto A_i(d)\bmod\Gamma_i\) is nontrivial. In an
 For every \(d\), all inactive small block coordinates of \(A(d)\) are actual lattice vectors. At most \(O_b(1)\) are nonzero by the pointwise budget, and each has only \(O_b(1)\) possibilities in its unit ball. There are therefore \((2+s)^{O_b(1)}\) possible inactive parts \(v\), all in \(\Gamma\). Subtract \(v\) from the actual representative \(A(d)\). The remainder lies in the core plus the active blocks, in the intersection \(\Gamma'_0\) of \(\Gamma'\) with this space. Its quotient over the corresponding part of \(\Gamma\) still has at most \(q\) elements, since it injects into \(\Gamma'/\Gamma\). Use the product of the unit balls of the core and active small blocks as the new symmetric convex body. For each lattice coset, after subtracting any one represented point, the earlier bounded dilation count on the core and the fixed bound on each active small block give at most \(\exp(O_b(1+a))\) addresses. Finally each actual \(t\in B\) is one \(g(d)\) plus one of the \(s\) true differences in \(K\), as in §2. Incorporating this difference and \(\pi(v)\) into \(T\) proves (10).
 
 A modest variant only asks for at most \(a/4\) independent **nonzero** signed relation rows: choose such a basis and include its entire union of supports in the core, leaving all other coordinates as singleton blocks. Conversely, counts of distinct kernel residues and additive rank of a large projected subset do not, by themselves, bound the size of a core in this decomposition.
+
+
+## Exact fifth-scale calibration
+
+Take the genuine cubic \(f(x)=(x-1)^3\) and the true primitive root family
+\[
+ X=\{1+Lt:0\le t\le N\}\cup\{2\},\qquad L>N,\quad L\asymp N.
+\]
+Here \(M\asymp N^2\), and the unmodified dilated interval already supplies \(T_8\gg N^5\) by Cauchy from its \(O(N^3)\) four-score range after division by \(L^3\). Put \(S=f(X)\) and use \(B=2S\). For fixed \(k\ge5\), the [Wieferich–Kempner theorem](https://isa-afp.org/entries/Wieferich_Kempner.html) implies \(L^3[0,N^3]\subset kB\), since all nonnegative roots of the nine summand cubes representing an integer \(\le N^3\) belong to \([0,N]\), and there is an actual zero for padding. Thus \(kB\bmod q\) is full for \(q\le N^3+1\) coprime to \(L\), while the true kernel always satisfies
+\[
+ |(2kB-2kB)\cap q\mathbb Z|\ \ge\
+          1+2\left\lfloor N^3\frac{\gcd(L^3,q)}q\right\rfloor .
+\]
+In particular every \(q\le N^{3-\delta}\) entails kernel cardinal at least \(N^\delta\), without any idealized tube or modular alias. Moduli of size comparable to \(N^3\) are compatible with the already attained fifth scale and do not give a contradiction. The interval in this true kernel (in its actual stride) also has the genuine additive relations joining its successive entries, so it is not a collection of isolated defect labels.
