@@ -988,3 +988,43 @@ def same_prime_matched_raw_antimenu_regression():
 
 print("same old prime: true matched raw variances and adaptive menu:",
       same_prime_matched_raw_antimenu_regression())
+
+
+def native_two_binary_raw_sum_projection_regression():
+    from collections import Counter, defaultdict
+    from itertools import product
+    X=(-22,-15,-8,-4,1,2,3,11,19)
+    f=lambda x:x**3
+    data=[(x,sum(map(f,x)),f(x[0])+f(x[1])) for x in product(X,repeat=4)]
+    reports=[]
+    for p in (7,11,13):
+        box=defaultdict(Counter)
+        cap=max(Counter(x%p for x in X).values())
+        for x,c,v in data:
+            if v%p and (c-v)%p:
+                box[c,v%p][((x[0]+x[1])%p,(x[2]+x[3])%p)]+=1
+        assert box and max(k for row in box.values() for k in row.values())<=4*cap**4
+        E=sum(q*q for row in box.values() for q in row.values())
+        W=sum(sum(row.values())**2 for row in box.values())
+        total=0
+        bag=0
+        L=p//2
+        for a,b in product(range(p),repeat=2):
+            shifted=0
+            for row in box.values():
+                M=Counter()
+                for (r,t),q in row.items():
+                    M[(a*r+b*t)%p]+=q
+                shifted+=sum(q*q for q in M.values())
+            Vnum=p*shifted-W
+            assert Vnum>=0
+            total+=Vnum
+            if a==1 and b<L:
+                bag+=Vnum
+        assert total==p*p*(p-1)*E
+        assert bag<=L*p*E+p*W
+        reports.append((p,W,E,total))
+    return reports
+
+print("same-old-prime two raw binary sums: exact projective average, including zero slope:",
+      native_two_binary_raw_sum_projection_regression())
