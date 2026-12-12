@@ -70,9 +70,16 @@ def original_census(A,k):
             a3 = sum(d**3 for d in ds)
             b2 = sum(s*d*d for s,d in zip(signs,ds))
             lag = fs[q[2]]-fs[p[2]]+fs[q[3]]-fs[p[3]]
-            actual[a3,b2,lag]+=1
+            a1=sum(ds)
+            actual[a3,b2,a1,lag]+=1
             if ds[0]>0 and ds[1]<0 and ds[2]<0 and ds[3]>0:
-                signed[a3,b2,lag]+=1
+                signed[a3,b2,a1,lag]+=1
+                p1,p2=ds[0]+ds[3],ds[2]+ds[1]
+                v1,v2=ds[0]-ds[3],ds[2]-ds[1]
+                surf=4*a1*a3-a1**4-3*b2*b2
+                assert surf==3*p1*p2*((v1-v2)**2-(p1+p2)**2)
+                if surf==0:
+                    assert ds[0]+ds[1]==0 or ds[2]+ds[3]==0
                 for i,j in ((0,3),(1,2)):
                     z=ds[i]+ds[j]
                     b=signs[i]*ds[i]**2+signs[j]*ds[j]**2
@@ -111,24 +118,55 @@ def original_census(A,k):
 
 def phase_test(actual,d,p,q):
     tol=1e-7
-    def phase(alpha,beta,guard=lambda a,b:True):
-        return sum(n*e(alpha*a+beta*b+d*v) for (a,b,v),n in actual.items() if guard(a,b))
+    def phase(alpha,beta,guard=lambda a,b,h:True,gamma=0):
+        return sum(n*e(alpha*a+beta*b+gamma*h+d*v) for (a,b,h,v),n in actual.items()
+                   if guard(a,b,h))
     plain=phase(0,0)
     assert abs(plain.imag)<tol and plain.real>=0
     max_err=0
     for lam in (0,1,-6,3):
         gs=[phase(j/p,lam*j/p) for j in range(p)]
         assert all(abs(h.imag)<tol and h.real>=-tol for h in gs)
-        direct=phase(0,0,lambda a,b:(a+lam*b)%p==0)
+        direct=phase(0,0,lambda a,b,h:(a+lam*b)%p==0)
         err=abs(direct-sum(gs)/p)
         assert err<tol and direct.real>=plain.real/p-tol
         max_err=max(max_err,err)
     gs=[phase(i/p,j/q) for i,j in product(range(p),range(q))]
     assert all(abs(h.imag)<tol and h.real>=-tol for h in gs)
-    direct=phase(0,0,lambda a,b:a%p==0 and b%q==0)
+    direct=phase(0,0,lambda a,b,h:a%p==0 and b%q==0)
     err=abs(direct-sum(gs)/(p*q))
     assert err<tol and direct.real>=plain.real/(p*q)-tol
-    return max(max_err,err)
+    max_err=max(max_err,err)
+    for lam,nu in ((3,-2),(0,4),(-6,1)):
+        gs=[phase(j/p,lam*j/p,gamma=nu*j/p) for j in range(p)]
+        direct=phase(0,0,lambda a,b,h:(a+lam*b+nu*h)%p==0)
+        err=abs(direct-sum(gs)/p)
+        assert all(abs(h.imag)<tol and h.real>=-tol for h in gs)
+        assert err<tol and direct.real>=plain.real/p-tol
+        max_err=max(max_err,err)
+    return max_err
+
+
+def varying_surface_checks(k):
+    # The nonvertical surface contains every parabola with prefix (2,y)
+    # and target sum -2y, a real varying-sum axis exceptional family.
+    fixtures=0
+    for y in range(1,33):
+        z=-2*y
+        for a in range(z+1,0):
+            b=z-a
+            X=2+y+z
+            Y=4-y*y+a*a-b*b
+            Z=8+y**3+a**3+b**3
+            u=2-X
+            w=2*X-4
+            assert u==y and w==z
+            assert 4*w*(Z-8-u**3)-w**4-3*(Y-4+u*u)**2==0
+            fixtures+=1
+    p,r=(16,24,30,26),(17,23,31,25)
+    assert sum(f(x,k) for x in p)==sum(f(x,k) for x in r)
+    assert tuple(3*x for x in p)==tuple(3*x-3*a for x,a in zip(r,(1,-1,1,-1)))
+    print("actual axis parabola parameters, real distinct proportional-top sources",fixtures,(p,r))
 
 
 if __name__=="__main__":
@@ -136,6 +174,7 @@ if __name__=="__main__":
         # Include the explicit proper word; keep the numerical grid very small.
         p,q,lag=param_checks(k)
         A=tuple(sorted(set((*p,*q,start,start+1))))
+        varying_surface_checks(k)
         h0=shifted_pair_counts(A,k)
         actual,signed=original_census(A,k)
         errs=[phase_test(words,d,5,q) for words in (actual,signed)

@@ -119,3 +119,90 @@ After reversing the conjugated chords, the shifts are exactly of the required si
                   K_d^{+-}(0,0)\ge c\,H(d)-O(Ln^4)
 \]
 with an absolute \(c>0\), independent of the real shift. The averages from §3 apply to this same positivity. No proof that the *nonlinear* equation holds modulo a modulus follows from this positivity; it supplies the linear / simultaneous coordinate marks, while the exact nonlinear upper concerns the shared underlying sign pattern.
+
+[Sign-restricted calibration #49037023118 / job 150834196143](https://github.com/Su-long-ai/math/actions/runs/49037023118/job/150834196143) passed at `6d748f66`, including 14,100 strict sign-aligned original words and the same actual score phase at pure and two nonpure scores.
+
+## 5. The linear raw reading and two independently adaptive square slopes
+
+Put \(A_1=\sum_iD_i\). The exact global pencil proof extends to
+\[
+ A_3+\lambda B_{\boldsymbol\epsilon}+\nu A_1=h,\qquad
+ B_{\boldsymbol\epsilon}+\nu A_1=h,
+\]
+with arbitrary fixed real coefficients, still at \(Ln^4\). For the first, the same-sign tail with opposite square signs now has the factor \(x+y\) times \(x^2-xy+y^2+\lambda(x-y)+\nu\). With equal square signs the depressed binary sum acquires only the same fixed linear term in both variables; it still factors off the centred sum, with exactly the same fixed central raw sum. All exceptional sign cases from §2 are unchanged. For the second equation, same square signs give a translated definite norm, and opposite square signs give
+\((x+y)(\epsilon(x-y)+\nu)\). The only unpaid case has fixed step gap \(x-y=-\epsilon\nu\). Two surviving same-sign pairs are then bounded by (1), since for any fixed gap \(h_0\)
+\[
+       \left|\sum_{d>0,\ d+h_0>0}K_d K_{d+h_0}\right|
+       \le \sum_d|K_d|^2=H_0
+\]
+by Cauchy. Three nonzero shifts leave the opposite shift fixed up to the roots of a quadratic. The excluded pure \(A_1\) mark has no fourth-scale claim here. Positivity continues to hold with any third real coefficient \(\gamma D\) in \(C\) or in \(C_\pm\); after conjugation the \(\gamma\) term remains odd on the physical chord.
+
+There is also a source-adaptive version, after the four **true** source roots in the positive, monotone inflection coordinates of [the compact common-curve proof](support-astra63-early-true-secant.md). Pair the four slots into two chosen pairs and permit independent real slopes \(\lambda_P,\mu_P\) and any affine function \(h_P\) of the four target raws. The acceptance test is
+\[
+ A_3+\lambda_P(D_1^2-D_2^2)+\mu_P(D_3^2-D_4^2)=h_P(Q).
+\]
+A menu of \(J\) tests after \(P\) has total count
+\[
+             O_f(T^{7/8})+LJ\big(n^4+n^{5/2}\sqrt T\big).             \tag{4}
+\]
+If each tested leading quadric is positive definite, replace \(n^{5/2}\) here by \(n^2\min(\sqrt n,M^{1/8})\). The finite number of slot pairings is harmless. To prove this, rationalize the affine coefficients and the two slopes by solving the consistent linear system on the actual observations. If the leading quadratic has strictly positive coefficients, retain them in this rationalization, using density of rational points in a rational affine space and openness of strict positivity. The source diagonal top in the sign convention of §1 of that proof is
+\[
+              w_P=3P-(\lambda_P,-\lambda_P,\mu_P,-\mu_P).
+\]
+Even without coefficientwise positivity, \(\sum_i (w_P)_i=3\sum_iP_i>0\). This suffices to exclude the two equal-coordinate pairs in the square-class argument there: the two group coefficient sums would both have to vanish. Consequently two nonproportional source tops still have common target dimension at most one. Use the coordinate \(O(n)\) bound, or the sharper compact bound when definite.
+
+Proportional source tops are not discarded wholesale. For a fixed \(P\), such an \(R\) has \(R=cP+(u,-u,v,-v)\) with \(c>0\), and the common integer score \(z>0\) gives, writing \(S=(u,-u,v,-v)\),
+\[
+        z=c\left(c^2\sum_iP_i^3+3c\sum_iP_i^2S_i
+                              +3\sum_iP_iS_i^2+\kappa\sum_i P_i\right).
+\]
+The common denominator of \(c,u,v\) divides the fixed positive integer \(P_1+P_2\), by summing the first pair and recovering \(u,v\). After clearing its cube, the numerator of \(c\) divides the fixed nonzero right side. At each of the \(L\) possible \(c\)'s, the remaining equation in \(u,v\) is a definite quadratic with positive top \(P_1+P_2,\ P_3+P_4\) after removing a nonzero common scalar. Completion to a quadratic norm gives \(L\) possible \(R\)'s. Their potentially full common target codegrees still contribute at most \(L r_z^2\) to the squared incidence sum in a bin of size \(r_z\). Sum as in the compact common-curve note. This is a true adaptive receiver, not something supplied by the modular averaging.
+
+## 6. Arbitrary fixed algebraic surfaces in the three genuine readings
+
+On the same strictly signed stock of §4, every fixed polynomial
+\(G(A_1,B_2,A_3)=0\) of bounded total degree with no vertical plane \(A_1=c\) as a component costs \(L_{d_0}n^4\). First take integer coefficients of polynomial height. The claim and its proof also cover arbitrary real or complex coefficients: the space of degree-\(\le d_0\) polynomials vanishing on all observed integer points has a rational basis of polynomial height by a maximal-minor construction. In the expansion of \(G\) in \(B_2,A_3\), the coefficient polynomials in \(A_1\) have no common root. Some fixed bounded integer combinations of them have nonzero resultant, using one nonzero coefficient polynomial and a linear combination avoiding its finitely many complex roots. Impose the attained degrees as linear degree caps for these two combinations. The resultant is still a nonzero polynomial on the resulting rational linear space, as witnessed by the original \(G\). Evaluating it at a sufficiently large bounded integer grid of coefficients in the rational basis gives a rational witness with nonzero resultant and polynomial height. It vanishes on the original points and has no vertical plane. Clearing denominators proves the reduction; the constants may depend on the degree bound.
+
+Write \(X=A_1,Y=B_2,Z=A_3\). Each of the two same-sign blocks lies on the cubic-reading surface
+\[
+                  \mathcal S:\quad 4 X Z-X^4-3Y^2=0,\qquad X\ne0.
+\]
+It is irreducible (primitive and linear in \(Z\) over the fraction field of \(X,Y\)). If \(G\) contains this surface, first account for it and divide it out. For two blocks with raw sums \(z_1,z_2\) and signed step gaps \(d_1,d_2\) (the square reading is \(z_i d_i\)), the total satisfies
+\[
+        4XZ-X^4-3Y^2=3z_1z_2\big((d_1-d_2)^2-(z_1+z_2)^2\big).
+\]
+Its vanishing therefore means that one raw shift from the positive block and a raw shift from the negative block are exactly opposite. Freeze the other two complete chords. The opposite shifts \(u,-u\) then give a score difference equal to \(u(Z_1-Z_2)(Z_1+Z_2)/(12a)\) using the midpoint labels of §2. A nonzero fixed score difference is priced by three divisors and unique recovery. If it is zero, there are at most \(Ln^2\) choices of the other two chords (ordinary binary score energy), and one complete opposite chord fixes the other up to the sign \(Z_1=\pm Z_2\), at cost \(O(n^2)\). Thus the entire \(\mathcal S\) stock is \(Ln^4\).
+
+Now fix two complete prefix chords in one sign block, with true vector \(s\) on \(\mathcal S\). If \(G(s)\ne0\), the other block's nonzero raw sum \(z\) divides all three of its coordinates, so \(z\mid G(s)\). For each such \(z\), the translated tail is the parabola in the plane \(X=s_1+z\) with \(Z=s_3+z^3/4+3(Y-s_2)^2/(4z)\). Unless it is contained in \(G\), intersection bounds the other variable by the degree of \(G\) and the definite midpoint norm finishes this count at \(L_{d_0}n^4\).
+
+### Contained parabolas: an actual small degree graph, not a guessed root set
+
+The equations that all the coefficients of the parabola substitution vanish are algebraic of bounded degree in the two prefix shifts \(x,y\) and tail raw sum \(z\), after clearing fixed denominators. Work off \(z(x+y)=0\). For each **total** first moment \(X\), at most \(O_{d_0}(1)\) parabolas can be contained, since the polynomial \(G(X,Y,Z)\) is not identically zero and each parabola is an irreducible factor. Each parabola determines \(z,s_1,s_2,s_3\) uniquely, hence its pair of prefix shifts up to bounded order. The exceptional parameter loci have dimension at most one and bounded degree (standard affine fibre dimension and Bézout). Components with \(x,y\) both constant cost \(Ln^4\) by taking any two complete target chords and using the two fixed same-sign prefix shifts in the definite midpoint norm. The number of components is bounded.
+
+On a remaining curve where both \(x\) and \(y\) vary, all coordinate projections to a nonconstant coordinate have fibres of bounded size. Project to the actual pairs \((x,y)\); the number of possible \(z\)'s for any one pair is bounded. Enlarge the tail to all physical roots with that one raw sum. Its generating function is \(H_z(\theta)\) or \(H_{-z}(\theta)\) according to orientation, either bounded by \(H_0\). The prefix amplitude summed in absolute value is
+\(\sum_{(x,y)}|K_x K_y|\ll_{d_0} H_0\) by Cauchy and the bounded degrees of the two projections. Equation (1) pays the enlarged true score-matching count.
+
+On an axis component, fix the one constant step \(u\ne0\); denote the other step by \(y\). The bound \(\|K_u\|_{L^4}\le L n^{1/2}\) follows from the ordinary definite binary representation bound for the true quadratic \(f(x+u)-f(x)\) in \(x\), since \(u\ne0\). Completing the two squares gives an imaginary quadratic norm of polynomial height; a pair of zero midpoints has at most one solution. If \(z\) is constant on this component, the prefix is \(K_u C_Y\), where \(C_Y=\sum_{y\in Y}K_y\) over the actual selected steps (drop tail restrictions beyond their raw sum). Then
+\[
+ \|K_u C_Y\|_{L^2}\le \|K_u\|_{L^4}\|C_Y\|_{L^4}\ll Ln^2,
+ \qquad \|H_z\|_2\ll Ln^2.
+\]
+The first inequality uses the genuine nonnegative counting expansion \(\|C_Y\|_4^4\le T\ll Ln^6\). The elementary last scalar bound follows from \(T_4\ll Ln^2\) and \(|F|\le n\). If both \(y,z\) vary, their exceptional relation has bounded degree over each coordinate. Pointwise Cauchy bounds the enlarged amplitude by \(O_{d_0}(|K_u|\sqrt{H_0}\sqrt{\mathcal J})\), where
+\[
+                \mathcal J(\theta)=\sum_z |H_z(\theta)|^2
+                                     =\int |F(\theta,\alpha)|^8\,d\alpha .
+\]
+One has \(\int\mathcal J\ll Ln^5\), since the joint sixth moment is \(Ln^3\) and \(|F|\le n\). Here the sixth moment uses [Bourgain–Demeter, Annals 182 (2015), Theorem 1.1](https://annals.math.princeton.edu/2015/182-1/p09): for each integer power-of-two shell \(x\in[H,2H)\) away from the finitely many inflection roots, the normalized planar arc \((x/H,f(x)/H^3)\) has uniform nonzero curvature. On balls of radius \(H^2\), use its discrete \(\ell^2 L^6\) estimate with \(O(1)\) integer roots per cap of length \(H^{-1}\) (point masses follow by approximation). Tile a square of side \(H^3\) by such balls. The physical periods after rescaling are \(H,H^3\), and this square covers whole periods in both coordinates. The normalized sixth moment is therefore \(\ll L |A\cap[H,2H)|^3\). Sum the finitely many dyads by the triangle inequality in \(L^6\), paying logarithms; the bounded remaining roots are harmless. Thus Hölder gives
+\[
+   \int |K_u|\sqrt{H_0}\sqrt{\mathcal J}
+     \le \|K_u\|_4\|\sqrt{H_0}\|_4\|\sqrt{\mathcal J}\|_2
+     \ll L n^{1/2}n\,n^{5/2}=Ln^4.
+\]
+This proves the theorem for the exceptional parabolas with \(G(s)\ne0\), including varying raw sums. It is important not to use the one-variable eighth moment in place of the joint sixth moment in this step.
+
+### The case where both prefixes already lie on the tested surface
+
+After pricing either choice of sign-block prefix with \(G(s)\ne0\), both blocks belong to \(G\cap\mathcal S\). Since the component \(\mathcal S\) was paid and removed, this forces each pair of shifts onto a bounded-degree algebraic curve. One may see the curve directly by substituting the polynomial map
+\((x,y)\mapsto(x+y,\pm(x^2-y^2),x^3+y^3)\); the substitution is not identically zero because this map is dominant onto \(\mathcal S\). For nonaxis components the Cauchy bound \(\sum|K_xK_y|\ll H_0\) gives an \(Ln^2\) \(L^2\) bound. Axis components have the fixed-step amplitude \(K_u C_Y\), with the same \(Ln^2\) \(L^2\) bound proved above. Multiplying the two enlarged blocks and using the true score equality by orthogonality proves the remaining \(Ln^4\) estimate. Restrictions were dropped only for upper bounds in positive integer solution counts, not in claimed signed modular lowers.
+
+Thus the same sign-sorted \(K_d^{+-}\) that gives positive linear-coordinate modular transfers supports exact fourth-scale rejection of every fixed bounded-degree surface other than components that are planes \(A_1=c\). No positivity for a general nonlinear modular surface is claimed. Supplying an exact surface (or lifting a large signed marked substock to a genuinely small such surface menu) is still not proved.
