@@ -1,7 +1,7 @@
 """Exact regression for the true adjacent rational two-receiver geometry."""
 
 from fractions import Fraction as Q
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from math import lcm, pi
 from cmath import exp
 
@@ -339,3 +339,63 @@ if __name__ == '__main__':
                 assert abs(ave(theta2-theta1))>=1-4*u-1e-13
                 close_checks+=1
     print(dict(actual_real_near_unit_difference_samples=close_checks))
+
+
+    # Exact cross-auxiliary-prime identities on two unchanged real target
+    # stocks. Unlike the witness p, these q are not conditioned to divide the
+    # selected binary difference. Arbitrary P,q-dependent menus keep only the
+    # J heaviest available residue words here, so test the maximal capture.
+    q_bank=(5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97)
+    false_seen=complete_tests=0
+    for k,P,representative in ((0,(2,3,-1,-10),(5,18,-4,-19)),
+                               (2,(2,4,-1,-7),(6,12,-3,-13))):
+        stock=[]
+        for T in permutations(representative):
+            assert F(T,k)==F(P,k)
+            try:
+                pair=tuple(reading(S,T,k) for S in (P,swapped(P)))
+            except ZeroDivisionError:
+                continue
+            if not all(lam not in (0,1) for lam in pair) or pair[0]==pair[1]:
+                continue
+            assert all(F(middle(S,T,lam),k)==F(P,k)
+                       for S,lam in zip((P,swapped(P)),pair))
+            wgt=1+(T[0]*T[1])%7
+            stock.append((pair,wgt))
+        assert len(stock)>=12
+        exact={}
+        for pair,wgt in stock:
+            exact[pair]=exact.get(pair,0)+wgt
+        tallies=0
+        sum_captured_sq=0
+        sum_capture=0
+        J=3
+        collision_counts={}
+        for aux in q_bank:
+            labels=[]
+            bins={}
+            for index,(pair,wgt) in enumerate(stock):
+                if any(lam.denominator%aux==0 for lam in pair):
+                    continue
+                key=tuple(lam.numerator*pow(lam.denominator,-1,aux)%aux for lam in pair)
+                bins[key]=bins.get(key,0)+wgt
+                labels.append((index,pair,key))
+            tallies+=sum(x*x for x in bins.values())
+            captured=sum(sorted(bins.values(),reverse=True)[:J])
+            sum_captured_sq+=captured**2
+            sum_capture+=captured
+            for (i,x,kx),(j,y,ky) in combinations(labels,2):
+                if x==y or kx!=ky:
+                    continue
+                left,right=next((a,b) for a,b in zip(x,y) if a!=b)
+                determinant=left.numerator*right.denominator-left.denominator*right.numerator
+                assert determinant and determinant%aux==0
+                collision_counts[(i,j)]=collision_counts.get((i,j),0)+1
+                false_seen+=1
+            complete_tests+=1
+        D=max(collision_counts.values(),default=0)
+        assert tallies<=len(q_bank)*sum(w*w for w in exact.values())+D*sum(w for x,w in stock)**2
+        assert sum_captured_sq<=J*tallies
+        assert sum_capture**2<=len(q_bank)*sum_captured_sq
+    print(dict(unmarked_real_rational_bank_samples=complete_tests,
+               genuine_spurious_modular_pair_collisions=false_seen))
