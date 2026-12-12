@@ -1,0 +1,139 @@
+"""Native scatter identities on genuine old marked octets; finite checks only."""
+from fractions import Fraction as F
+from itertools import product, combinations
+from collections import Counter, defaultdict
+from cmath import exp, pi
+
+
+def coeff(P,Y,b):
+    T=tuple(y-x for x,y in zip(P,Y))
+    return (sum(d*d*d for d in T),
+            sum(x*d*d for x,d in zip(P,T)),
+            sum((3*x*x+b)*d for x,d in zip(P,T)))
+
+
+def score(W,b):
+    return sum(x**3+b*x for x in W)
+
+
+def mod(x,p):
+    x=F(x)
+    return x.numerator*pow(x.denominator,-1,p)%p
+
+
+def phase(r,k,h,p):
+    D=(1+h+h*h)%p
+    if not D:
+        return None
+    U=(r+(r-1)*h)%p
+    return k*(h+1)*U*(D+(h-1)*U)*pow(D,-2,p)%p
+
+
+def detailed(P,Y,p,b):
+    A,B,C=coeff(P,Y,b)
+    A1,B1,C1=coeff(P[:2],Y[:2],b)
+    assert A+3*B+C==0 and (A1+3*B1+C1)%p==0
+    assert score(P,b)==score(Y,b)
+    assert A%p and C%p and (C-A)%p
+    r=F(C,A)
+    k=A1*(1+r)+3*B1
+    assert mod(k,p)
+    h0=r/(1-r)
+    hp=mod(h0,p)
+    assert (1+hp+hp*hp)%p
+    N=1+p**9
+    D=tuple(y-x for x,y in zip(P,Y))
+    exc=0
+    labels=[]
+    X=(sum(x*y*y for x,y in zip(P,Y)),sum(x*x*y for x,y in zip(P,Y)))
+    for j in range(p):
+        h=h0+F(j,N)
+        u=(r+(r-1)*h)/(1+h+h*h)
+        v=1+h*u
+        LL=tuple(x+u*d for x,d in zip(P,D))
+        RR=tuple(x+v*d for x,d in zip(P,D))
+        assert score(LL,b)==score(RR,b)
+        translated=tuple(y+j*x for x,y in zip(P,Y))
+        correction=score(translated,b)-score(Y,b)-score(tuple(j*x for x in P),b)
+        assert correction == 3*j*X[0]+3*j*j*X[1]
+        drift=score(RR[:2],b)-score(LL[:2],b)
+        got=phase(mod(r,p),mod(k,p),(hp+j)%p,p)
+        if got is None:
+            exc+=1
+        else:
+            assert mod(drift,p)==got
+            labels.append(got)
+        if j==0:
+            assert LL==P and RR==Y and (got or 0)==0
+        assert max(abs(x-y) for x,y in zip(LL,P))<F(1,10000)
+        assert max(abs(x-y) for x,y in zip(RR,Y))<F(1,10000)
+    assert exc<=2 and len(set(labels))>3
+    return mod(r,p),mod(k,p),exc
+
+
+def collect(p,b):
+    # Ordered dyad pairs, true integer score and native binary residue both retained.
+    roots=tuple(range(-12,0))+tuple(range(1,13))
+    marks=defaultdict(list)
+    for x,y,z,w in combinations(roots,4):
+        for P in ((x,y,z,w),(x,z,y,w),(x,w,y,z)):
+            c,t=score(P,b),score(P[:2],b)%p
+            s=(c-t)%p
+            if not c%p or not t*s or t in (s,-s%p):
+                continue
+            if not (27*t*t+16*b**3)%p or not (27*s*s+16*b**3)%p:
+                continue
+            marks[c,t].append(P)
+    out=[]
+    for cell in marks.values():
+        for P,Y in combinations(cell,2):
+            if len(set(P+Y))!=8 or score(P[:2],b)==score(Y[:2],b):
+                continue
+            A,B,C=coeff(P,Y,b)
+            if not A*C*(C-A)%p:
+                continue
+            r=F(C,A)
+            A1,B1,C1=coeff(P[:2],Y[:2],b)
+            k=A1*(1+r)+3*B1
+            h0=mod(r/(1-r),p)
+            if mod(k,p) and (1+h0+h0*h0)%p:
+                out.append((P,Y))
+                if len(out)==4:
+                    return out
+    return out
+
+
+def validate_rational_correlations(p,rays):
+    def sample(r,k):
+        h0=r*pow(1-r,-1,p)%p
+        return [phase(r,k,(h0+j)%p,p) for j in range(p)]
+    table={r:sample(*r) for r in set(rays)}
+    assert all(sum(x is None for x in v)<=2 for v in table.values())
+    # For unequal parameters with disjoint/changed translated poles or distinct
+    # scale, test the actual complete character sums numerically, not an asymptotic conclusion.
+    peak=0.0
+    for key,other in combinations(table,2):
+        lhs=sum(exp(2j*pi*(u-v)/p) for u,v in zip(table[key],table[other]) if u is not None and v is not None)
+        peak=max(peak,abs(lhs))
+        assert abs(lhs) <= 12*p**0.5+1e-8
+    return len(table),peak
+
+
+genuine=( (2,3,-1,-10), (5,18,-4,-19) )
+print("original p47 signed pure witness:",detailed(*genuine,47,0))
+totals=Counter()
+for p,b in product((13,19,31,47),(0,2)):
+    pairs=collect(p,b)
+    rays=[detailed(P,Y,p,b)[:2] for P,Y in pairs]
+    for r in range(2,min(10,p)):
+        h0=r*pow(1-r,-1,p)%p
+        if (1+h0+h0*h0)%p:
+            rays.extend((r,k) for k in (1,2,3))
+    print("native conservative phase:",p,b,len(pairs),validate_rational_correlations(p,rays))
+    totals[b]+=len(pairs)
+assert totals[0]>=4 and totals[2]>=4
+
+for p in (257,271):
+    rays=[(r,k) for r in range(2,11) for k in (1,2,3)
+          if (1+(h0:=r*pow(1-r,-1,p)%p)+h0*h0)%p]
+    print("nonvacuous complete-rational Fourier check:",p,validate_rational_correlations(p,rays))

@@ -1,0 +1,14 @@
+name: Astra63 native conservative scatter
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - 'notes/support-astra63-conservative-common-parameter-native-scatter.md'
+      - 'experiments/astra63_conservative_native_scatter.py'
+      - '.github/workflows/astra63-conservative-native-scatter.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_conservative_native_scatter.py
