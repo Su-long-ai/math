@@ -171,4 +171,46 @@ Weil's polynomial bound at \(p\), or the last-digit argument of §6 at \(p^a,\ a
 
 For these polynomial shapes the noncollision correlation at depth \(p^a\) can more precisely be bounded by \(11p^{-\lceil\lfloor a/2\rfloor/11\rceil}\) for \(a\ge2\). Split \(j=j_0+p^{\lceil a/2\rceil}v\) and sum \(v\bmod p^{\lfloor a/2\rfloor}\); the phase is exactly linear in \(v\). A nonzero difference derivative modulo \(p\) has actual degree \(k\le11\) (a nonzero constant gives no surviving classes). If a degree-\(k\) polynomial whose coefficients are not all divisible by \(p\) vanishes modulo \(p^m\) at \(k+1\) points distinct modulo \(p^{\lceil m/k\rceil}\), Lagrange interpolation would make every polynomial coefficient divisible by \(p\): each interpolation denominator has valuation at most \(k(\lceil m/k\rceil-1)<m\). Thus all stationary roots lie in at most \(k\) such residue classes. This makes the distinct-shape term arbitrarily small by increasing fixed \(a\), but does not erase the same-shape/source histogram term or the distinguished center.
 
+
+## 8. A uniform integer denominator and actual real Fourier frequencies (pure cubic)
+
+The scale in §7 can be changed so it no longer introduces a different denominator for each original record. Use its **integer** secant coefficients \(A,C\). Put
+\[
+ K=A-C,\quad Q=A^2-AC+C^2,\quad
+ z=j/N,\quad D(z)=1+(A+C)z+Qz^2,\quad H=C+Qz.
+\]
+Here \(N=1+p^H\) from the previous sections is a single integer for the whole roster; in the rest of this section write its exponent as \(h_*\) to avoid confusing it with the numerator \(H\). The previous conic slope is now the record-specific \(H/K\), with a **common** \(z\). Indeed \(H^2+HK+K^2=QD(z)\), so the two points on the same affine secant are at
+\[
+ u=-Kz/D(z),\qquad v=1-(C+Qz)z/D(z).
+\]
+They obey exactly the same unscaled cubic score for every actual rational \(z\). Set \(V=Y-P\) and
+\[
+ \widehat X(z)=D(z)^2P-D(z)KzV,\qquad
+ \widehat Y(z)=D(z)^2Y-D(z)(C+Qz)zV .
+\]
+These are polynomials in the common \(z\) of degree at most four, with **integer** coefficients, equal to \(P,Y\) at zero. For the pure cubic this same scaling preserves their exact equality of true scores. Thus
+\[
+ W_X(j)=N^4\widehat X(j/N),\qquad W_Y(j)=N^4\widehat Y(j/N)
+\]
+are genuine integer quartets at a single shared scale, with \(\sum_i W_{X,i}(j)^3=\sum_i W_{Y,i}(j)^3\). On original polynomial height, for any fixed \(a\) choose fixed \(h_*\) sufficiently larger than \(a\) so that the normalized roots are uniformly power-close to the original roots for all \(0\leq j<p^a\). In particular these deformed roots are positive when the originals are positive; the new integer height is \(O(N^4 M)\). At \(j=0\) the deformation is exactly the common dilation \(x\mapsto N^4x\).
+
+The exact normalized lag for any two-slot cut is
+\[
+ \widehat E_W(z)
+ =D(z)^4(1+(2A-C)z)
+       \bigl[L_W D(z)-\kappa_W(A+Qz)z\bigr].
+\tag{20}
+\]
+This follows from \(v-u=(1+(2A-C)z)/D(z)\), \(u+v-1=-(A+Qz)z/D(z)\), and the exact lag polarization in §6. The right side has degree at most 11, in agreement with the integer cube-lag identity on the left. The calculation does not require that the nonconstant phase be selected in advance of seeing the full original record: it can be any primitive pair of coefficients of the bracket, provided it is chosen before the common \(j\). In particular the two exact cuts with unit determinant in §6 yield arbitrary such primitive directions using their actual lag components. When the Fourier coefficients on the cuts are residues \(m_1,m_2\bmod q\), \(q=p^a\), these are ordinary real Fourier frequencies \(m_1/q,m_2/q\) on the actual integer scores \(W^3\): \(N\equiv1\bmod q\) for \(h_*\ge a\), so the factor \(N^{12}\) and \(z=j/N\) reduce to \(1,j\), respectively. A genuine old real phase such as \(e(\theta L_W)\) can simultaneously be carried by \(\theta/N^{12}\) on the same integer cut, with a uniformly power-small error, since \(\widehat E_W(z)\) is power-close to \(L_W\) on these representatives. This is a real Fourier readout on true integer octets, not just a formal symbolic phase at \(p\).
+
+There is a direct same-shape count. All gates above give \(A,K,Q\ne0\bmod p\), so \(D(z)\) has two distinct nonzero roots over \(\overline{\mathbb F}_p\): its discriminant is \(-3K^2\), and its constant term is 1. The quadratics \(D(z)\) and \((A+Qz)z\) are independent (their constants differ), so a primitive coefficient pair gives a nonzero nonconstant polynomial modulo \(p\) in (20), even if the linear factor becomes constant. For \(p>13\), its derivative is nonzero, has degree at most ten, and is divisible by \(D(z)^3\). If two records give the same nonconstant coefficient vector, this one derivative fixes a finite set containing both roots of every possible \(D\); the normalization \(D(0)=1\) then leaves \(O(1)\) choices of \(D\). The pair \(A+C,Q\) determines \(A C=((A+C)^2-Q)/3\), hence at most two ordered pairs \(A,C\bmod p\) and at most two \(r=C/A\bmod p\) per \(D\). Thus the old source-only \(r\)-histogram pays all shape coincidences. The same-depth off-shape bound is \(O(p^{-1/2})\) for \(a=1\), and \(10p^{-\lceil\lfloor a/2\rfloor/10\rceil}\) for \(a\ge2\) by the stationary-root interpolation argument in §7. More explicitly, with fixed absolute old weights, on either retained crossed-cut flag,
+\[
+ \mathbb E_{j\bmod q}\frac{|F_j|^2}{W_p^2}
+ \ll \frac{n^4+LBn^2\sqrt{W_p}}{W_p}
+    +\begin{cases}p^{-1/2},&a=1,\\
+         10p^{-\lceil\lfloor a/2\rfloor/10\rceil},&a\ge2.
+      \end{cases}
+\]
+Here \(W_p\) remains the size of the original marked roster, not an assumed density of new integer points. Both the \(j\)-average and the common lattice are new, but the marked center \(j=0\) is **not** bounded using this average. Also, although the new integer roots lie in \(n\) disjoint short clusters centered at \(N^4x\), each cluster can contain many distinct deformed roots: this does not supply a shared alphabet of \(n^{1+o(1)}\) roots. For nonpure \(x^3+bx\) the unscaled conic still conserves the fixed score; multiplying the roots by \(D^2\) need not do so. The common integer-lattice claim only covers the pure case (or any manually retained exact equal raw-sum substock for the normalized rational roots).
+
 **Provenance:** same-source native scatter and conserving Möbius/conic deformation. All cuts are made on the genuine original marked cells; no external submission.
