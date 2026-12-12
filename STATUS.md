@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 · A common pitch suffices at square-root capacity (OPEN in general)
+
+[Whole eighth-moment proof](checkpoints/original-common-pitch-raw-rows-square-root-eighth.md): arbitrary offsets, holes, signs and composite common pitch, with \(R^2+RK\le nM^{o(1)}\), give the fifth scale. More generally an unweighted \(n^{5+\delta}\) excess needs at least \(n^{-o(1)}\min(n^{(1+\delta)/2},n^{1+\delta}/K)\) occupied raw width/residue cells for **every** grid at polynomial height. [Exact regression](https://github.com/Su-long-ai/math/actions/runs/49017074337/job/150769611675) checked 213,840 prime-power inputs, 214 common-pitch groups, 84 score partitions and true dilated fifth-scale controls. This is not an endpoint theorem for unrelated pitches or an unrestricted upper.
+
 ## 2026-12-12 · Uncolored three-cube obstruction (OPEN)
 
 [Third-face carry elimination](checkpoints/original-uncolored-third-face-early-carry-polynomial.md) gives hereditary exponent \(3/4\) against difference-set size on the whole good row at \(\beta>12/13\), conditional on critical low score growth. [Exact regression](https://github.com/Su-long-ai/math/actions/runs/49014841687/job/150762400436) includes 715 nonzero modular top faces, 185 nonzero integer faces vanishing modulo the prime, and 130 true dilated progressions. No unrestricted power saving follows.

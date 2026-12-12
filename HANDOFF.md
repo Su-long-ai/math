@@ -1,3 +1,7 @@
+## 2026-12-12 · Whole scalar fifth scale on common-pitch square-root rows (OPEN in general)
+
+[The supported mixed-rectangle test](checkpoints/original-common-pitch-raw-rows-square-root-eighth.md) proves \(T_8\ll M^\epsilon n^4 R(R+K)\) for a cover by \(R\) arithmetic rows of length \(K\) with a common positive integer step and arbitrary offsets. Thus \(R,K\asymp\sqrt n\) reach **\(n^5\)** without any near-unit, low-growth, or carry assumption. With arbitrary unrelated steps the older exponent \(23/4\) still applies at that capacity. The new argument keeps both physical range and the full Taylor conductor of a second difference against \(|F|^4\). It also gives \(n^4 RK\) up to height losses above the cell-diagonal threshold, a direct one-slot bound on arbitrary original excess, and a score-cell variant using actual raw gap counts. It does **not** supply the required cover for arbitrary sparse roots.
+
 ## 2026-12-12 · Three-face test on entire uncolored rows (OPEN)
 
 [An even–odd elimination](checkpoints/original-uncolored-third-face-early-carry-polynomial.md) rules out **all three-cubes** of nonzero steps on every remaining second-digit class for \(12/13<\beta<1\) in the near-sixth low-fold model. No auxiliary coloring is needed. Keep the actual integer third score face divided by \(p^3\) as a possibly nonzero menu entry. At fixed six two-face readings and this one top reading, an even polynomial square minus an odd polynomial has at most 12 possible rows. There is no argument that an arbitrary sparse input must supply a cube in a good row.
