@@ -108,10 +108,61 @@ def mixed_digit_fixtures():
     return len(results), rejected
 
 
+
+def rotated_residue_fixtures():
+    # Known prime, so the modular inverse and the genuine index
+    # permutation are exact. The coefficient r is on a large scale,
+    # not a least nonresidue. The synthetic q is fixed independently.
+    p = (1 << 61) - 1
+    q, u, r = 2, (p + 1) // 2, 1 << 36
+    bc = (p - 1) // 2
+    signs = []
+    for d in (2, 3, 4, 5):
+        a = r * pow(pow(u, d, p), -1, p) % p
+        b = bc * pow(u, -1, p) % p
+        de = 3*d
+        ds = tuple(-1 if i % 2 else 1 for i in range(de))
+        base = sum(h == -1 for h in ds)
+        pt = lambda t: r*(q*t)**d + bc*(q*t) + 7
+        poly = lambda t: pt(t) + 2*p*u*q*t
+        dd = (lambda t: (u*q*t)//p, lambda t: pt(t)//p)
+        for t in range(de+1):
+            j = (u*q*t) % p
+            original = 2*p*j + (a*j**d+b*j+7) % p
+            assert original == poly(t) - 2*p*p*dd[0](t) - p*dd[1](t)
+        true = inspect(q, base, ds, d, dd, poly, (-2*p*p,-p),
+                       lambda x: -3*x**3 + 2*x*x + x + 1, r, -3, False)
+        assert true is not None and true % (r**3 * q**de) == 0
+        signs.append(true > 0)
+    assert any(signs) and not all(signs)
+    return len(signs)
+
+
+def coprime_not_needed_fixture():
+    r, q, k = 6, 10, 6
+    base, skinny = r**3, q**k
+    modulus = base*skinny
+    assert base % 2 == skinny % 2 == 0
+    early = tuple(range(0, base, 5))
+    deep = (0, 1, 10, 37, 67, 88, 2*skinny+89)
+    # The large fibre is Y0 and the early representatives, in the
+    # same actual Y, are sent to 2Y by addition, not assumed in Y.
+    a0 = 51
+    Y0 = {a0+base*t for t in deep}
+    yy = set(early) | Y0
+    sums = {y+x for y,x in product(early,Y0)}
+    assert all(i in yy for i in early) and Y0 <= yy
+    assert len({s % modulus for s in sums}) == len(early)*len(deep)
+    translations = {s+j*modulus for s,j in product(sums, range(-4,5))}
+    assert len(translations) == len(early)*len(deep)*9
+    return len(sums)
+
 if __name__ == "__main__":
     classic = integer_fixture()
     mixed, rejected = mixed_digit_fixtures()
-    print(dict(real_classical_curved_cubes=classic,
+    print(dict(rotated_real_polynomial_cubes=rotated_residue_fixtures(),
+               noncoprime_mixed_modulus_representatives=coprime_not_needed_fixture(),
+               real_classical_curved_cubes=classic,
                exactly_lifted_two_digit_cubes=mixed,
                excluded_wrong_digit_cubes=rejected,
                exact_first_two_raw_moments=True,
