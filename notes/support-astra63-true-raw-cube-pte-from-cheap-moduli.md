@@ -38,3 +38,7 @@ For each such cube, lift the base and the three first edges to true \(a,h'_1,h'_
 ## Limit
 
 Low growth of the score set \(f(X)\), even with the modulus in the main checkpoint, has **not** been shown to supply a raw residue class \(H\) obeying \(\rho<5/4\). A raw Sidon set can have \(|2H|\) of order \(m^2\), so the present cube branch cannot replace the general PTE supplier. One can improve the degenerate subtraction when the true ordinary additive energy of \(H\) is known: each zero-direction count is exactly that energy under the no-wrap model, rather than its trivial bound \(m^3\).
+
+## Finite regression
+
+The [fixture](../experiments/astra63_true_raw_cube_pte.py) ran in [GitHub Actions #49002478920 / job #150722235988](https://github.com/Su-long-ai/math/actions/runs/49002478920/job/150722235988) at `2f9eeac74cb82916a78f6ef4b6547f83a7bdb389`. A translated 17-root fixture modulo the composite integer 50 gave 5,400 actual nonzero-step cubes, 6,485 degenerate cubes and 136 distinct nonzero cubic differences. A 16-root ternary digit fixture with **no nonconstant three-term arithmetic progression** gave 960 true cubes and 32 distinct nonzero differences. Dropping the no-wrap test in the separate modulus 11 fixture produced 552 false raw lifts; these did not count as true PTE. Both lower moments were checked exactly in all true cases. This is not a numerical estimate of the asymptotic exponent.
