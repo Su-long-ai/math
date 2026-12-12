@@ -747,3 +747,67 @@ def sparse_coarse_address_check(p,J):
 
 print("sparse coarse carry calibration: inactive alphabet remains translates, not rank:",
       sparse_coarse_address_check(17,37),sparse_coarse_address_check(31,103))
+
+
+def dependent_third_face_regression():
+    from random import Random
+    p=101
+    rng=Random(447)
+    def plus(a,b):
+        n=max(len(a),len(b))
+        return [((a[i] if i<len(a) else 0)+(b[i] if i<len(b) else 0))%p for i in range(n)]
+    def times(a,b):
+        out=[0]*(len(a)+len(b)-1)
+        for i,x in enumerate(a):
+            for j,y in enumerate(b):
+                out[i+j]=(out[i+j]+x*y)%p
+        return out
+    def scale(a,v):
+        return [v*x%p for x in a]
+    def pol(a,kappa,B,h,co,la,mu):
+        assert h[2]==(la*h[0]+mu*h[1])%p and all(h)
+        raw=[2*B*h[1]*h[2],2*B*h[0]*h[2],2*B*h[0]*h[1]]
+        inv=pow(3*a,-1,p)
+        ks=[(T+(B*B+kappa)*inv*c)%p for T,c in zip(raw,co)]
+        js=[(3*a*k-kappa*c)%p for c,k in zip(co,ks)]
+        Ts=[[inv*j%p,0,-inv*c%p] for c,j in zip(co,js)]
+        t1,t2,t3=Ts
+        top=(6*a*h[0]*h[1]*h[2]+2*B*sum(x*y for x,y in zip(h,co)))%p
+        W=plus(scale(t2,la),scale(t1,mu))
+        core=plus(scale(times(t1,t2),3*a),
+                  times([0,0,2],plus(scale(t2,co[0]+la*co[2]),scale(t1,co[1]+mu*co[2]))))
+        eq=plus(times(core,core),times([0,0,0,-2*top*top],W))
+        assert sum(c*pow(B,i,p) for i,c in enumerate(eq))%p==0
+        exceptional=not all(js[:2]) or (co[0]*ks[1]-co[1]*ks[0])%p==0
+        if not exceptional:
+            assert any(eq)
+        return bool(any(eq)), exceptional
+    good=bad=0
+    for _ in range(500):
+        a=rng.randrange(1,p)
+        B=rng.randrange(1,p)
+        kappa=rng.randrange(p)
+        x,y=rng.randrange(1,p),rng.randrange(1,p)
+        la,mu=rng.choice(((1,1),(1,2),(2,0),(0,2),(-3,4)))
+        h=(x,y,(la*x+mu*y)%p)
+        if not all(h):
+            continue
+        _,ex=pol(a,kappa,B,h,tuple(rng.randrange(p) for i in h),la,mu)
+        good+=not ex
+        bad+=ex
+    # The reduced polynomial really can vanish identically on exceptional
+    # menus; the fallback to the original full odd/even polynomial is needed.
+    assert pol(1,0,1,(1,2,4),(0,-24,6),0,2)==(False,True)
+    assert pol(1,0,1,(1,2,3),(-36,-18,18),1,1)==(False,True)
+    f=lambda x:2*x**3-7*x*x+13*x+1
+    r,t0,h=5,3,7
+    xs=[r+p*(t0+j*h) for j in range(4)]
+    k=(f(xs[2])-2*f(xs[1])+f(xs[0]))//(p*p)
+    v=(f(xs[3])-3*f(xs[2])+3*f(xs[1])-f(xs[0]))//(p**3)
+    B=6*r-7
+    assert (9*k*(2*k)**2-2*v*v*B**3)%p==0
+    assert v!=0
+    return good,bad,2,v
+
+print("uncolored repeated/linear dependent directions: formal menu and true nonzero 4AP face:",
+      dependent_third_face_regression())
