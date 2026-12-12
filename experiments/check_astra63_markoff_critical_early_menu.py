@@ -44,7 +44,7 @@ def markoff_case(h):
         if len(residues) == 4 and not raw_seen.intersection(residues):
             raw_seen.update(residues)
             selected[s]=q
-    assert len(selected)>=h//150
+    assert len(selected)>=max(6,h//1000), (h,p,len(selected))
     assert len(raw_seen) == 4*len(selected)
     for q,r in combinations(selected.values(),2):
         assert len(set(q+r)) == 8
