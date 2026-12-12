@@ -1,0 +1,21 @@
+name: True adaptive quadratic and quartic shift receivers
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - 'experiments/support-astra63-adaptive-quadratic-quartic-steps.py'
+      - '.github/workflows/support-astra63-adaptive-quadratic-quartic-steps.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: python experiments/support-astra63-adaptive-quadratic-quartic-steps.py
