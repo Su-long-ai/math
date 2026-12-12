@@ -81,6 +81,42 @@ def prime_only(P,w,q,u,f):
           'true modulo exception mass',w_br,'total H phase error',abs(sum(H)-expected))
 
 
+
+def nonlinear_owner():
+    old=17
+    den=5*29*31
+    qstar=29*31
+    xs=[900-3*i*i-i for i in range(9)]
+    scores=[x**3+2*x for x in xs]
+    cells={}
+    for x,y,z,w in product(scores,repeat=4):
+        B=x+y
+        S=B+z+w
+        U=B*B+(S%19)*B
+        cells.setdefault((S,B%old),Counter())[U]+=1
+    full=sum(sum(c.values())**2 for c in cells.values())
+    ex=0
+    for c in cells.values():
+        red=Counter()
+        for u,a in c.items():
+            red[u%qstar]+=a
+        ex+=sum(a*a for a in red.values())
+    errors=[]
+    for m in (19,23,37,42):
+        Vinv=pow(den,-1,m**3)
+        assert gcd(m,den)==1 and m!=old
+        G=sum(abs(sum(a*e(u*Vinv,m**3) for u,a in row.items()))**2 for row in cells.values())
+        alt=0j
+        for row in cells.values():
+            for u,a in row.items():
+                for v,b in row.items():
+                    s=u-v
+                    alt+=a*b*e(s,den*m**3)*e(-s*pow(m,-3,den),den)
+        assert G>=0 and abs(G-alt)<1.e-7
+        errors.append(abs(G-alt))
+    print('nonlinear true old-mark owner Gram',old,'real native stock',full,
+          'qstar exceptional count',ex,'CRT errors',errors)
+
 if __name__=='__main__':
     for t in (1234567,1234567*29,1234567*31):
         rational_parts(41,5,29*31,3,t)
@@ -90,3 +126,4 @@ if __name__=='__main__':
     prime_only(29,2,367,5,lambda x:x**3)
     prime_only(47,5,29*41,13,lambda x:x**3+2*x)
     prime_only(31,3,23**2,17,lambda x:2*x**3+3*x*x-5*x+7)
+    nonlinear_owner()
