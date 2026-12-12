@@ -1,0 +1,21 @@
+name: Exact CRT carry regression
+
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - "experiments/astra63_transitive_crt_receiver.py"
+      - ".github/workflows/astra63-transitive-crt-receiver.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  finite-exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check original edges, carry identities, and local determinants
+        run: python3 experiments/astra63_transitive_crt_receiver.py
