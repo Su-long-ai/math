@@ -45,6 +45,14 @@ def detailed(P,Y,p,b):
     D=tuple(y-x for x,y in zip(P,Y))
     exc=0
     labels=[]
+    cross=next((i for i in (2,3)
+                if (score((Y[0],Y[i]),b)-score((P[0],P[i]),b))%p),None)
+    if cross is not None:
+        Pc,Yc=(P[0],P[cross]),(Y[0],Y[cross])
+        Ac,Bc,Cc=coeff(Pc,Yc,b)
+        kc=mod(Ac*(1+r)+3*Bc,p)
+        old_cross=(Ac+3*Bc+Cc)%p
+        assert old_cross
     X=(sum(x*y*y for x,y in zip(P,Y)),sum(x*x*y for x,y in zip(P,Y)))
     for j in range(p):
         h=h0+F(j,N)
@@ -63,12 +71,19 @@ def detailed(P,Y,p,b):
         else:
             assert mod(drift,p)==got
             labels.append(got)
+            if cross is not None:
+                cross_lag=score((RR[0],RR[cross]),b)-score((LL[0],LL[cross]),b)
+                hf=(hp+j)%p
+                d0=(1+hf+hf*hf)%p
+                uh=(mod(r,p)+(mod(r,p)-1)*hf)%p
+                vv=(d0+(hf-1)*uh)*pow(d0,-1,p)%p
+                assert mod(cross_lag,p)==(phase(mod(r,p),kc,hf,p)+old_cross*vv)%p
         if j==0:
             assert LL==P and RR==Y and (got or 0)==0
         assert max(abs(x-y) for x,y in zip(LL,P))<F(1,10000)
         assert max(abs(x-y) for x,y in zip(RR,Y))<F(1,10000)
     assert exc<=2 and 4*len(set(labels))>=len(labels)
-    return mod(r,p),mod(k,p),exc
+    return mod(r,p),mod(k,p),exc,cross
 
 
 def collect(p,b):
@@ -166,3 +181,37 @@ def nonpure_poles(p,t,b):
     return finite
 
 print("distinct nonpure affine poles:",nonpure_poles(19,2,2),nonpure_poles(31,3,2))
+
+
+# Geometry regression: with all source corner gates in force, a fixed
+# true secant-parameter residue and crossed cubic score have bounded joint fibres.
+def cross_fibres(p,t,s,b):
+    rho=[q for q in range(p) if q**3%p==p-1]
+    assert len(rho)==3
+    used=0
+    highest=0
+    ET=[(x,y) for x,y in product(range(p),repeat=2) if score((x,y),b)%p==t]
+    ES=[(u,v) for u,v in product(range(p),repeat=2) if score((u,v),b)%p==s]
+    targets=[P+Q for P,Q in product(ET,ES)]
+    level=(t+s)%p
+    for P in targets:
+        ls=[(P[0]+r*r*P[1])%p for r in rho]
+        rs=[(P[2]+r*r*P[3])%p for r in rho]
+        if not all(ls) or not all(rs) or any((a**3+c**3)%p==0 for a,c in product(ls,rs)):
+            continue
+        for rr in (2,3):
+            mu=(pow(rr,-1,p)-1)%p
+            n1,n2=Counter(),Counter()
+            for Y in targets:
+                q=(sum(x*y*y+mu*x*x*y for x,y in zip(P,Y))
+                   +b*(mu+2)*pow(3,-1,p)*sum(Y)
+                   -(1+mu)*level+b*(1+2*mu)*pow(3,-1,p)*sum(P))
+                if q%p==0:
+                    n1[score((Y[0],Y[2]),b)%p]+=1
+                    n2[score((Y[0],Y[3]),b)%p]+=1
+            highest=max(highest,max(n1.values(),default=0),max(n2.values(),default=0))
+            used+=1
+    assert highest<=54
+    return used,highest
+
+print("two crossed-score joint fibre regression:",cross_fibres(19,2,3,2),cross_fibres(31,2,3,2))

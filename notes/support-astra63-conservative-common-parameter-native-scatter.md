@@ -119,4 +119,6 @@ Thus \((P_1+\rho^2P_2)^3+(P_3+\sigma^2P_4)^3=0\). Exclude these nine nonzero fix
 
 In particular one may average the bounds over \((a,b')\in\mathbb F_p^2\). For any fixed nonnegative original weights bounded by one (normalizing by \(W_p\)), Parseval bounds the \(j\)-averaged squared mass of each residue-cell law of these two genuine deformed lags, summed over the cells of \(\mathbb F_p^2\), by \(O(\mu n^4/W_p+p^{-1/2}+p^{-2})\). A fixed old real phase of either true lag can instead be kept in the weights, with the same small physical error as in §2. This remains a deformed readout on the original ledger, not its central untransformed coefficient.
 
+The [finite GitHub Actions regression](https://github.com/Su-long-ai/math/actions/runs/49010006397/job/150746603408) checks exact real conservation and the single-lag formula on 32 actual proper marked pure/nonpure records plus the old (p=47) signed fixture, nonpure affine-pole locations, and complete rational sums at several primes. These are finite checks only; the asymptotic bound uses the pole classification and Weil estimate.
+
 **Provenance:** same-source native scatter and conserving Möbius/conic deformation. All cuts are made on the genuine original marked cells; no external submission.
