@@ -40,15 +40,19 @@ def sidon(A):
     return len(set(sums)) == len(sums)
 
 
-def tune_quadratic_family(p):
+def tune_quadratic_family(p, disjoint=False):
     from collections import defaultdict
     m = p//4
     groups = defaultdict(list)
-    for a in combinations_with_replacement(range(1,m+1),4):
+    from itertools import combinations
+    get = combinations if disjoint else combinations_with_replacement
+    for a in get(range(1,m+1),4):
         groups[sum(a),sum(i*i for i in a)].append(a)
     for core in groups.values():
         for pos,u in enumerate(core):
             for v in core[:pos]:
+                if disjoint and len(set(u+v))!=8:
+                    continue
                 d3 = (sum(i**3 for i in u)-sum(i**3 for i in v))%p
                 d4 = (sum(i**4 for i in u)-sum(i**4 for i in v))%p
                 if not d3:
@@ -112,4 +116,11 @@ if __name__ == "__main__":
         found = tune_quadratic_family(p)
         print("tuned critical strict Sidon arity4:",p,found)
         if found:
+            break
+
+    for p in (79,101,137,163,211,251):
+        found = tune_quadratic_family(p, disjoint=True)
+        print("tuned critical strict Sidon arity4 disjoint:",p,found)
+        if found:
+            assert len(set(found[3]+found[4]))==8
             break
