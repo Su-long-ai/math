@@ -41,3 +41,26 @@ The case \(z=0\) consists of only \(O_f(1)\) possible positive-raw records: the 
 Let \(W(y)\in\mathbb Z^d\) be the seven reduced features of §1 or, for the purely quadratic case, the four squared features. Fix which feature family is allowed before the prime (a subpower list can be split). Suppose at each source a nonzero affine row on these features is chosen **modulo a native \(p\asymp n\)**, in any way depending on source and \(p\). A subpower share of \(T\) accepted on average over a positive-fraction prime bank entails \(T\le n^{5+o(1)}\) at polynomial height.
 
 Indeed maximize per exact total \(z\) and let \(m_z=r_4(z)\) and \(g_{z,p}\) be the accepted target counts. The weighted mean of \(g_{z,p}/m_z\), with \(z\)-weights \(m_z^2/T\), is at least \(n^{-o(1)}\); Jensen preserves this at its \((d+1)\)-st power. Any \(d+1\) accepted feature vectors have zero affine determinant modulo \(p\). A nonzero true integer determinant of these fixed features has polynomial height and is divisible by only \(O(1)\) primes in the dyad; this error averages to \(n^{-1+o(1)}\) in the normalized moment. Finally let \(G_z\) be the maximum number of targets in a **true** affine feature hyperplane. In any dependent ordered \((d+1)\)-tuple, the first dependent point lies in the affine span of its predecessors; that span has dimension at most \(d-1\) and is contained in a true rational hyperplane. Thus there are at most \(d\,G_z m_z^d\) dependent tuples, repetitions included. It follows that \(\sum_z m_z G_z\ge T/n^{o(1)}\). The extracted rows are within §1 or §2, and the claimed bound then pays them. This is a determinant lift of a supplied test, not an argument that the original Vieta pair or eighth-moment excess supplies that test.
+
+## 4. A different row whose direction may be chosen even after a fifth root
+
+After seeing the four source roots and the actual fourth target \(w\), the other three target scores have known total \(\sigma=z-S(w)\). Define their two symmetric features
+\[
+               X=\sum_{i=1}^3 S_i^2,\qquad Y=\sum_{i=1}^3 S_i^3 .
+\]
+**Any active exact line \(aX+bY=c\)** preserves at most \(L\) ordered true triples, uniformly in \(\sigma\), even when the direction as well as the offset is chosen after \(w\). Consequently these exact tests cost \(Ln^5\). The averaged modular analogue below also permits the direction to change after \(w\), unlike an arbitrary pair reading in the parallel-section argument.
+
+If \(b=0\), exact total plus exact squares gives a positive definite binary quadratic form after eliminating one score, at divisor cost. If \(b\ne0\), depress the cubic \(bS^3+aS^2\): shift each **score** by \(a/(3b)\) and clear fixed denominators, obtaining a prescribed sum of three cubes and a prescribed sum of their score inputs \(U_i\). Then
+\[
+             (\sum_i U_i)^3-\sum_i U_i^3
+                     = 3(U_1+U_2)(U_1+U_3)(U_2+U_3).
+\]
+The product is known. A nonzero product is at divisor cost and determines each of the three shifted scores after its signed factorization. A zero product gives one fixed unshifted two-score sum (the shift may depend on the row), paid by the true binary divisor bound, and then the remaining score is fixed. Each score has bounded actual raw multiplicity. For arbitrary real coefficients use polynomial-height integer minors from at most two distinct integer feature points on the line, or a fixed-coordinate row if there is only one feature point. Thus the bound is uniform in the declared row heights.
+
+For a prime bank \(p\asymp n\) at polynomial height, suppose the active line \(aX+bY=c\bmod p\) may change arbitrarily after \(p\), the source, and \(w\). Let \(\eta=\mathbb E_p N_p/T\). Then
+\[
+                       \eta^3\ll L n^5/T+O_{f,C}(\log(3n)/n).                 \tag{4}
+\]
+As before a fixed positive fraction of the bank works; on a bank of \(K\) distinct such primes replace the last term by \(O_{f,C}(1/K)\). For a subpower of tests per source and \(w\), take the largest surviving single test before using (4). In particular subpower averaged true capture implies \(T\le n^{5+o(1)}\).
+
+Indeed let \(m_z=r_4(z)\) and \(m_w=r_3(z-S(w))\) for the selected source total \(z\). Sample a source with weight \(m_z/T\), then its actual fourth target with weight \(m_w/m_z\). This samples the correct true normalization independently of the prime. Conditional capture \(g/m_w\), where \(g\) is the number of passing triples, averages to \(\eta\). Jensen cubed counts three independent passers in a genuine fixed-\((z,w)\) fibre. Their integer feature determinant vanishes modulo \(p\). Any nonzero determinant has polynomial height and only \(O(1)\) divisors in the native prime bank, even though the line choices vary. The number of ordered triples of truly collinear feature vectors in the whole fibre is at most \(O(L m_w^2)\): two distinct points determine an exact line; coincident first points have at most \(L\) real records in their feature fibre, since even one active line through them has the proved bound. Thus the exact normalized loss inside each nonempty fibre is \(O(L/m_w)\). Its averaging weight is \(m_w/T\) for each actual pair of source and fourth root. There are at most \(n^5\) such pairs, giving (4). No Vieta or original excess assumption is used to create such a direction.
