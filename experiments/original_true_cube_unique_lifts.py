@@ -130,9 +130,9 @@ def check(A, c, banks, p, use_score, require_proper=False):
         for k in banks:
             if h[x]%k != h[y]%k:
                 continue
-            for q,r in product(banks,repeat=2):
-                if good[y][q,k] and good[x][k,r]:
-                    mat[q,h[y]%q,r,h[x]%r] += scales[q,k]*scales[k,r]
+            for q,rp in product(banks,repeat=2):
+                if good[y][q,k] and good[x][k,rp]:
+                    mat[q,h[y]%q,rp,h[x]%rp] += scales[q,k]*scales[k,rp]
         if mat:
             bp[y,x] = mat
     e2 = sum(z*z for v in bp.values() for z in v.values())
