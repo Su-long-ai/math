@@ -1,0 +1,17 @@
+name: True C4 unique CRT marks
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-true-cube-all-vertex-unique-lifts.md'
+      - 'experiments/original_true_cube_unique_lifts.py'
+      - '.github/workflows/original-true-cube-unique-lifts.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_true_cube_unique_lifts.py

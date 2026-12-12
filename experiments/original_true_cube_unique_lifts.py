@@ -1,0 +1,128 @@
+"""Integral CRT lifts on both genuine four-cycles. Finite identities only."""
+from collections import Counter, defaultdict
+from itertools import combinations, product
+from math import isclose
+from cmath import exp, pi
+
+
+def prime(p):
+    return p > 1 and all(p % d for d in range(2, int(p**.5)+1))
+
+
+def check(A, c, banks, p, use_score, require_proper=False):
+    assert all(map(prime, [*banks, p])) and p not in banks
+    assert len(set(A)) == len(A)
+    score = {x: x**3+c*x for x in A}
+    h = score if use_score else {x: x for x in A}
+    assert len(set(h.values())) == len(A)
+    N = len(banks)
+    degree = {x: {q: [y for y in A if x != y and (h[x]-h[y]) % q == 0]
+                  for q in banks} for x in A}
+    good, lost = {}, 0
+    for x in A:
+        good[x] = {}
+        for q, r in product(banks, repeat=2):
+            g = q != r and all((h[x]-h[y]) % (q*r) for y in A if x != y)
+            assert g == (q != r and not set(degree[x][q]).intersection(degree[x][r]))
+            good[x][q, r] = g
+            lost += int(not g and q != r)
+    b = {x: sum(good[x].values()) / N**2 for x in A}
+    # Iterate around 00,01,11,10, with q_i marking edge i -> i+1.
+    stats = Counter()
+    layer = defaultdict(Counter)
+    witnesses = {}
+    for x0 in A:
+        for q0 in banks:
+            for x1 in degree[x0][q0]:
+                for q1 in banks:
+                    if not good[x1][q0,q1]:
+                        continue
+                    for x2 in degree[x1][q1]:
+                        for q2 in banks:
+                            if not good[x2][q1,q2]:
+                                continue
+                            for x3 in degree[x2][q2]:
+                                for q3 in banks:
+                                    if not (good[x3][q2,q3] and good[x0][q3,q0]
+                                            and x0 in degree[x3][q3]):
+                                        continue
+                                    xx = (x0, x1, x2, x3)
+                                    qq = (q0, q1, q2, q3)
+                                    for i in range(4):
+                                        match = [x for x in A
+                                                 if (h[x]-h[xx[i-1]]) % qq[i-1] == 0
+                                                 and (h[x]-h[xx[(i+1)%4]]) % qq[i] == 0]
+                                        assert match == [xx[i]]
+                                    d = score[x0]-score[x1]+score[x2]-score[x3]
+                                    t = (score[x0]-score[x1]) % p
+                                    layer[d,t][xx] += q0*q1*q2*q3
+                                    witnesses[xx] = qq
+                                    stats['cycles'] += 1
+    assert stats['cycles']
+    lags = Counter()
+    by_lag = defaultdict(list)
+    jp = 0
+    for (d,t), words in layer.items():
+        v = sum(words.values())
+        lags[d] += v
+        by_lag[d].append((t,v))
+        jp += p*v**2
+    assert jp >= sum(x*x for x in lags.values())
+    # Direct character orthogonality: fixed marked row, no replacements.
+    for d, bins in sorted(by_lag.items(), key=lambda a: -len(a[1]))[:10]:
+        v = sum(abs(sum(cnt*exp(2j*pi*j*t/p) for t,cnt in bins))**2
+                for j in range(p))
+        assert isclose(v, p*sum(cnt*cnt for t,cnt in bins), rel_tol=1e-10)
+    # Original moment and one actual signed lag.
+    pair = Counter(score[x]+score[y] for x in A for y in A)
+    r = Counter()
+    for d,u in pair.items():
+        for e,v in pair.items():
+            r[d-e] += u*v
+    T8 = sum(x*x for x in r.values())
+    assert T8 >= len(A)**8 / (4*(max(score.values())-min(score.values()))+1)
+    # Exact term-by-term 2+2 lag merger against a physical nonzero angle.
+    angle = 1 / (11*max(score.values()))
+    cross = sum(z*r[d]*exp(2j*pi*angle*d) for d,z in lags.items()) / N**4
+    assert abs(cross.imag) < 1e-7*abs(cross.real) and cross.real > 0
+    # Directly inspect a witness at this native p, testing all strict zero subsums.
+    candidate = None
+    for (d,t), words in layer.items():
+        if d == 0 or candidate:
+            continue
+        distinct = [x for x in words if len(set(x)) == 4]
+        for x,y in combinations(distinct,2):
+            if len(set(x+y)) < 8:
+                continue
+            signs = (1,-1,1,-1,-1,1,-1,1)
+            z = tuple(e*score[a] for a,e in zip(x+y,signs))
+            if z[0]+z[1]+z[4]+z[5] == 0:
+                continue
+            assert sum(z) == 0 and (z[0]+z[1]+z[4]+z[5]) % p == 0
+            if any(sum(v) == 0 for k in (2,3,4) for v in combinations(z,k)):
+                continue
+            candidate = (x,y,witnesses[x],witnesses[y],d,t)
+            break
+    if require_proper:
+        assert candidate
+    # Weighted 4-cycle comparison at actual off-grid phases.
+    av = sum(banks)/N
+    err = 18*av**2*sum((sum(q for q in banks if (h[x]-h[y])%q == 0)/N)**2
+                         for x,y in product(A, repeat=2))
+    for th in (0, angle, .34, .002301, 1/7, 1/13):
+        C = sum(z*exp(2j*pi*th*d) for d,z in lags.items()) / N**4
+        F = sum(b[x]*exp(2j*pi*th*score[x]) for x in A)
+        assert C.real + err + 1e-5 >= abs(F)**4/2
+    print(dict(n=len(A), c=c, h="score" if use_score else "raw", p=p,
+               lost_offdiagonal=lost, T8=T8, ratio=round(T8/len(A)**5,3),
+               cycles=stats['cycles'], bins=len(layer), proper=candidate,
+               signed=round(cross.real,2)))
+    return candidate, lost
+
+
+if __name__ == "__main__":
+    base = tuple(range(1,49))
+    Q = (5,7,11,13,17,19)
+    for c in (0, 2):
+        for use_score in (False, True):
+            check(base, c, Q, 47, use_score)
