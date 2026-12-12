@@ -145,6 +145,9 @@ void check_deep_plant(const Row& root, const std::vector<Row>& targets, I p, I k
     for(auto [x,wx]:pairs)for(auto [y,wy]:pairs)lag.emplace_back(x-y,wx*wy);
     std::sort(lag.begin(),lag.end());
     std::vector<I> floor_weight(p);
+    const I p2=p*p;
+    std::vector<I> lower_depth(p2);
+    std::vector<long double> lower_cos(p2),lower_sin(p2);
     long double deep=0;
     I T8=0;
     for(size_t i=0,j=0;i<lag.size();i=j){
@@ -153,7 +156,12 @@ void check_deep_plant(const Row& root, const std::vector<Row>& targets, I p, I k
         I s=lag[i].first,e=w*w;
         T8+=e;
         floor_weight[mod(s,p)]+=e;
-        deep+=e*std::cos(circle*mod(a*mod(s,J),J)/J);
+        const long double phase=circle*mod(a*mod(s,J),J)/J;
+        deep+=e*std::cos(phase);
+        const I r=mod(s,p2);
+        lower_depth[r]+=e;
+        lower_cos[r]+=e*std::cos(phase);
+        lower_sin[r]+=e*std::sin(phase);
     }
     long double shallow_max=0;
     for(I b=1;b<p;++b){
@@ -161,13 +169,29 @@ void check_deep_plant(const Row& root, const std::vector<Row>& targets, I p, I k
         for(I t=0;t<p;++t)H+=floor_weight[t]*std::cos(circle*mod(t*b,p)/p);
         shallow_max=std::max(shallow_max,H);
     }
+    long double depth2=0,coset_neighbor=0;
+    std::vector<long double> trig_c(p2),trig_s(p2);
+    for(I r=0;r<p2;++r){trig_c[r]=std::cos(circle*r/p2);trig_s[r]=std::sin(circle*r/p2);}
+    for(I b=1;b<p2;++b){
+        long double h0=0,h1=0;
+        for(I r=0;r<p2;++r){
+            const I angle=mod(b*r,p2);
+            h0+=lower_depth[r]*trig_c[angle];
+            h1+=lower_cos[r]*trig_c[angle]-lower_sin[r]*trig_s[angle];
+        }
+        depth2=std::max(depth2,h0);
+        coset_neighbor=std::max(coset_neighbor,h1);
+    }
+    assert(depth2<=1.000001L*T8&&coset_neighbor<=1.000001L*T8);
     assert(deep>=-1e-6L*T8&&deep<=1.000001L*T8);
     assert(shallow_max<=1.000001L*T8);
     std::cout<<"deep same-prime host n=p="<<p<<" M="<<*A.rbegin()
              <<"; true numerator "<<a<<" / "<<J
              <<"; good filler "<<good<<" fallback filler "<<bad
              <<"; T8="<<T8<<"; H(deep)/T="<<deep/T8
-             <<"; maximum H(nonprincipal shallow)/T="<<shallow_max/T8<<"\n";
+             <<"; maximum H(nonprincipal shallow)/T="<<shallow_max/T8
+             <<"; maximum H(nonprincipal depth-two)/T="<<depth2/T8
+             <<"; maximum H(other units in center coset)/T="<<coset_neighbor/T8<<"\n";
 }
 
 int main(){
