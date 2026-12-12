@@ -9,7 +9,7 @@ p = 13
 P = (1, 12, 2, 24)
 Q = (9, 10, 18, 20)
 assert len(set(P + Q)) == 8 and sum(x**3 for x in P) == sum(x**3 for x in Q)
-X = tuple(range(1,34)) + (1+p*p, 9+p*p, 1+2*p*p)
+X = tuple(range(1,34)) + (3+p*p, 8+p*p, 3+2*p*p)
 f = lambda x: x**3
 df = lambda x: 3*x*x
 u0, a0, b0 = 3, 2, 7
