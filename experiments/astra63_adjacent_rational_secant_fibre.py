@@ -1487,3 +1487,80 @@ if __name__ == '__main__':
     assert any(near_sq(a+vertical*g)!=0 for a,g in zip(lower_a,gamma))
     print(dict(exact_vertical_false_root_pair_is_counted=vertical,
                lower_phases_cancel_only_on_exact_slice=True))
+
+
+    # Native product corners: test source tag fibres over F_p^2, with
+    # actual (not split) inert cube-root factors and exact pole coefficients.
+    for pp in (11,17,23):
+        non=next(x for x in range(2,pp) if pow(x,(pp-1)//2,pp)==pp-1)
+        def em(x):
+            return (x%pp,0)
+        def eadd(x,y):
+            return ((x[0]+y[0])%pp,(x[1]+y[1])%pp)
+        def eneg(x):
+            return ((-x[0])%pp,(-x[1])%pp)
+        def emul(x,y):
+            return ((x[0]*y[0]+non*x[1]*y[1])%pp,
+                    (x[0]*y[1]+x[1]*y[0])%pp)
+        def einv(x):
+            den=pow((x[0]**2-non*x[1]**2)%pp,-1,pp)
+            return (x[0]*den%pp,-x[1]*den%pp)
+        def ediv(x,y):
+            return emul(x,einv(y))
+        elems=list(product(range(pp),repeat=2))
+        one,zero=em(1),em(0)
+        omega=next(x for x in elems if x[1] and eadd(eadd(emul(x,x),x),one)==zero)
+        directions=(one,omega,emul(omega,omega))
+        sqroots={}
+        for x in elems:
+            sqroots.setdefault(emul(x,x),[]).append(x)
+        for kap in (0,2):
+            for tt,ss in ((1,2),(3,4),(2,5)):
+                if not (tt*ss*(tt+ss)*(tt-ss)*
+                        (27*tt*tt+16*kap**3)*(27*ss*ss+16*kap**3))%pp:
+                    continue
+                left=[el for el in product(range(1,pp),repeat=2) if F(el,kap)%pp==tt]
+                right=[el for el in product(range(1,pp),repeat=2) if F(el,kap)%pp==ss]
+                z=(tt+ss)%pp
+                irr_tags={}
+                real_tags={}
+                for (u,v),(w,y) in product(left,right):
+                    if (u*y-v*w)*(u*w-v*y)%pp==0:
+                        continue
+                    owner=(u,v,w,y)
+                    A,B,a,b0=(u+v)%pp,(w+y)%pp,(u-v)%pp,(w-y)%pp
+                    assert A and B
+                    R=A*pow(B,-1,pp)%pp
+                    for ii,jj in product(range(3),repeat=2):
+                        if ii==jj==0:
+                            continue
+                        c1=eadd(em(u),emul(directions[ii],em(v)))
+                        c2=eadd(em(w),emul(directions[jj],em(y)))
+                        irr_tags.setdefault((ii,jj,ediv(c1,c2)),set()).add(owner)
+                    for h in sqroots[em(-R)]:
+                        d=eadd(emul(h,em(a)),em(-b0))
+                        for mu in range(pp):
+                            k0=emul(em(mu),d)
+                            H=eadd(em((1+mu)*z*pow(B,-1,pp)
+                                        -2*kap*(R+1)*mu*pow(3,-1,pp)),
+                                   eneg(emul(em(mu*b0*pow(2,-1,pp)),k0)))
+                            assert eadd(emul(h,k0),
+                                        emul(em(mu),eadd(em(R*a),emul(h,em(b0)))))==zero
+                            real_tags.setdefault((R,h,k0,H),set()).add(owner)
+                assert irr_tags and real_tags
+                nonreal=max(map(len,irr_tags.values()))
+                real=max(map(len,real_tags.values()))
+                assert nonreal<=9 and real<=64
+                print(dict(inert_prime=pp,kappa=kap,first_score=tt,second_score=ss,
+                           nonrational_corner_max_sources=nonreal,
+                           rational_three_coefficient_max_sources=real))
+    src=(2,3,-1,-10)
+    tar=(5,18,-4,-19)
+    pp=47
+    ell=reading(src,tar,0)
+    assert ell.numerator*ell.denominator%pp
+    mu=(ell.denominator*pow(ell.numerator,-1,pp)-1)%pp
+    assert F(src,0)==F(tar,0) and (F(src[:2],0)-F(tar[:2],0))%pp==0
+    assert (sum(x*y*y+mu*x*x*y for x,y in zip(src,tar))-(1+mu)*F(src,0))%pp==0
+    print(dict(genuine_integer_modular_secant_row_prime=pp,
+               same_exact_score=F(src,0),true_affine_return=str(ell)))
