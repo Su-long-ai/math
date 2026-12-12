@@ -1,0 +1,86 @@
+# Genuine raw shifts separate the original high-angle stock
+
+**Conditional on the critical near-sixth low-fold model; the scalar eighth theorem remains OPEN.** A genuine raw translation is not an operation that can be assumed to leave original scalar high angles coherent. In this model a literal nonzero integer translation has mixed real eighth moment at most \(n^{5+o(1)}\) against the unshifted sum, **at any real displacement**. There is also a fixed-native-\(p^3\) discrete version and a quantitative obstruction to replacing translated scores by actual unshifted scores while retaining the old lower score labels. None of these assertions bounds the unshifted central winner.
+
+Let \(f\) be a fixed integral cubic of degree three with leading coefficient \(a\), \(X\subset[-M,M]\cap\mathbb Z\), \(|X|=n\), \(M=n^{2+o(1)}\), \(S=f(X)\), and assume \(|kS|\le n^{2+o(1)}\) for every fixed \(k\). Write
+\[
+ F(v)=\sum_{x\in X} e(v f(x)),\qquad F_h(v)=\sum_{x\in X} e(v f(x+h)).
+\]
+The same actual \(x\)'s are used in both polynomials, but \(x+h\) is not asserted to belong to \(X\). Put \(L=n^{o(1)}\), allowed to change. The [all-grid score-kernel bound](https://github.com/Su-long-ai/math/blob/d17bd17b18/checkpoints/original-critical-all-grids-and-raw-square-lifting.md) and the scalar fourth-moment divisor estimate are the only nontrivial external inputs to §1.
+
+## 1. Continuous mixed moment at every literal nonzero short raw translation
+
+Uniformly over real \(d\) and integers \(0<|h|\ll M\),
+\[
+ \boxed{\quad
+ \int_{\mathbb T}|F(v)|^4|F_h(v+d)|^2\,dv\le L n^3,\qquad
+ \int_{\mathbb T}|F(v)|^4|F_h(v+d)|^4\,dv\le L n^5 .
+ \quad}                                                                  \tag{1}
+\]
+The same bounds hold for subsets in the slots and weights of modulus at most one. Indeed, use triangle inequality on the **actual** six-root congruence with an exact equality imposed by integration. A genuine solution has
+\[
+ f(x_1)+f(x_2)+f(z+h)=f(y_1)+f(y_2)+f(z'+h).
+\]
+Let \(R=f(x_1)+f(x_2)+f(z)-f(y_1)-f(y_2)-f(z')\in 3S-3S\). This is the negative of the difference of the two actual \(h\)-chord score increments, so \(R\in h\mathbb Z\) and \(|R|\ll_f M^2|h|\) by the mean value theorem, using \(|h|\ll M\). The all-grid theorem with \(D=|h|,\ K=1\) leaves only \(Ln\) possible true \(R\)'s, simultaneously for every such \(h\).
+
+For each nonzero \(R\), the factorization
+\[
+  -R/h=(z-z')\bigl(3a(z+z'+h)+2b_f\bigr)
+\]
+(\(b_f\) is the quadratic coefficient of \(f\)) makes the two actual roots \(z,z'\) divisor-many: a signed divisor determines their difference, and the quotient fixes their sum. At \(R=0\) the two algebraic branches allow only \(O(n)\) actual pairs. Thus over all allowed \(R\) the total number of ordered choices \((R,z,z')\) is \(Ln\). For each such choice the remaining two-against-two **true** score sum has prescribed difference, whose representation number is at most \(T_4(F)\le L n^2\) by Cauchy on the binary score sum histogram. This proves the first estimate. The second uses \(\sup|F_h|\le n\). A displacement \(d\) contributes only a unit phase to the actual six-root equality; no raw roots or score differences are resampled. The proof also shows the sharper general upper \(L n^2(n+|(3S-3S)\cap h\mathbb Z\cap[-C_f M^2|h|,C_f M^2|h|]|)\) before the low-fold assumption is used.
+
+For a genuine high scalar overlap put
+\[
+ H(d)=\int |F(v)|^4|F(v+d)|^4\,dv,\qquad
+ d\mu_d(v)=|F(v)|^4|F(v+d)|^4\,dv/H(d).
+\]
+If \(H(d)\ge n^{6-o(1)}\), (1) and the sup norm on one of the two unshifted factors give
+\[
+                  \int |F_h(v+d)|^2d\mu_d(v)\le n^{1+o(1)} .              \tag{2}
+\]
+The same bound holds with \(F_h(v)\) or \(F_h(v+d')\) for any fixed real \(d'\). The unshifted \(F(v),F(v+d)\) are both at least \(n^{1-o(1)}\) on \(\mu_d\)-almost all of the mass: the mass of a fixed-power smaller one is bounded using the other factor's scalar fourth moment. Thus on this **same old true real distribution** a shifted sum is power smaller. For every predeclared family of \(n^{\gamma+o(1)}\) nonzero shifts with \(\gamma<1\), and fixed \(\epsilon>0\), all their shifted amplitudes are simultaneously at most \(n^{(1+\gamma)/2+\epsilon}\) off a vanishing \(\mu_d\)-fraction by Markov and the union bound. In particular the conclusion is not just about almost every auxiliary prime or a newly selected real direction.
+
+This also rules out an approximate phase replacement that preserves multiplicities of almost all the original roots at these angles: a bijection back into almost all of \(X\) with total unit-phase error and number omitted \(o(|F(v)|)\) would force \(F_h(v)=F(v)+o(|F(v)|)\), contrary to the separation. A radically reweighted or sufficiently thinned alphabet is not ruled out by this argument. The usual fifth-scale dense interval is not a counterexample, since it does not satisfy the critical near-six low-fold hypothesis.
+
+## 2. True balanced-prime transport: individual and collective replacement
+
+Fix \(p\asymp n^{1-\eta}\), \(0<\eta<1/3\), outside the finite divisors of \(6a\), and let \(h=p^2j\) with \(p\nmid j\). On almost every such \(p\) the [physical power projection](https://github.com/Su-long-ai/math/blob/61206379cf31c04c4ea4a6433dd260dd6b8e8998/checkpoints/original-typical-prime-powers-by-physical-extrapolation.md) supplies at least \(p^2/L\) distinct representatives of \(2S\bmod p^2\). By translating the actual fixed signed score fold kernels with these representatives, every single fibre modulo \(p^2\) of a prescribed fixed signed fold of \(S\) has size at most \(L n^2/p^2\le n^{2\eta+o(1)}\). The raw load parameter \(\mathcal B_p=\sum_{r\bmod p}|\{x\in X:x\equiv r\}|^2\) is at most \(L n^2/p\) by the all-grid theorem (or the standard true divisor average).
+
+The actual Taylor expansion gives
+\[
+                 f(x+h)\equiv f(x)+p^2j f'(x)\pmod{p^3}.                \tag{3}
+\]
+As a warm-up, if \(f(x+h)\bmod p^3\) can be replaced by *any* member \(G\) of a prescribed fixed signed fold of \(S\), then \(G-f(x)\) lies in a fixed-fold true \(p^2\)-kernel; \(j f'(x)\bmod p\) is thus in a common menu of at most \(n^{2\eta+o(1)}\) values. Each gives at most two classes for \(x\), by the quadratic \(f'\) and invertible \(j\). Raw Cauchy leaves at most \(n^{(1+3\eta)/2+o(1)}\) actual roots on which this exact replacement is possible. The bound is uniform in \(j\), not just an average over shifts. For the entire first pair on one shore replace the derivative by \(f'(x)+f'(y)\); each menu entry is a relation of degree at most two at each residue vertex, so the number of replaceable true pairs is at most \(L n^{2\eta}\mathcal B_p=n^{1+3\eta+o(1)}\).
+
+More strongly, keep the actual native marked stock in which a true four-against-four equality has separately matching binary two-root **score residues** modulo the same \(p\), and both binary residues are noncentral (the [fixed binary raw-phase note](support-astra63-native-prime-raw-residue-antimenu.md) pays any central or repeated-root deletions when a near-six stock is used). Denote by \(d_h\) the first-block score lag when its four original raw arguments are all evaluated at their shifted arguments \(x+h\), without replacing any of their original physical owners. Then \(d_h-d_0\equiv p^2j\Delta f'\pmod{p^3}\), where \(\Delta f'\) is the difference of the two shores' first-block derivative sums. If \(d_h\) has an exact replacement mod \(p^3\) by a score \(G\) from a prescribed fixed signed fold, the same kernel argument, now on \(G-d_0\), limits \(j\Delta f'\bmod p\) to the common \(n^{2\eta+o(1)}\)-entry menu.
+
+For fixed binary score and fixed derivative sum, there are at most six ordered residue pairs. Indeed in depressed coordinates \(g(t)=t^3+\kappa t\), if \(s=x+y,u=xy\) and \(C=g(x)+g(y)\), \(K=g'(x)+g'(y)\), then
+\[
+             u=(3s^2+2\kappa-K)/6,\qquad s^3-Ks+2C=0.
+\]
+The leading coefficient is always nonzero; recover \(x,y\) from the quadratic with sum \(s\) and product \(u\). A fixed derivative **difference** between native first-block pairs hence gives a bounded-degree relation in both directions on their residue pairs. The occupancy-square inequality bounds its physical pairs by \(O(\mathcal B_p^2)\). Choose the other two source roots in \(n^2\) ways; the other target pair has a fixed **exact** binary score, noncentral because its old residue is noncentral, so only divisor-many completions occur. Summing the common menu bounds all exact lag replacements by
+\[
+                    n^{4+4\eta+o(1)}.                                   \tag{4}
+\]
+Thus a genuine stock of size \(T_8/p=n^{5+\eta-o(1)}\) has only a fraction \(n^{-1+3\eta+o(1)}\) of these possible replacements, even allowing \(G\) to depend on all eight genuine roots and on \(j\). For a physically bounded set of translations \(0<|h|\le O(M)\), the list of \(j\)'s has size \(\le n^{2\eta+o(1)}\); if \(\eta<1/5\), a union bound still rules out exact lag replacement for **every** such nontrivial shift on almost all of the same physical stock.
+
+If instead only approximate phase equality at \(v=b/(q p^3)\), \(p\nmid bq,\ q=n^{o(1)}\), is needed, (4) has the following bounded scope. Insist that \(G\equiv d_h\bmod p^2\) (the exact old lower score labels). Phase accuracy \(\|v(G-d_h)\|\le\rho\) then allows at most \(O(1+\rho q p)\) possible residues of \((G-d_h)/p^2\bmod p\), since multiplication by \(b\) permutes these residues. Accordingly the relative replacement bound becomes \(n^{-1+3\eta+o(1)}+\rho n^{2\eta+o(1)}\). No such estimate for unconstrained approximate phase replacement is claimed. Likewise, if the physical **integer** error \(|G-d_h|\) is at most \(U\), without a \(p^2\) precondition, enumerate \(O(1+U)\) exact discrepancies and use the actual translated \(p^2\)-fibre for each, giving the exact relative cap times \(O(1+U)\).
+
+An additional direct consistency check is genuine growth of the **mixed score set** under every such shift. The chord values \(\{f(x+h)-f(x)\}\) are in \(p^2\mathbb Z\), and by (3) their normalized image modulo \(p\) has \(\gg p/L\) values: raw Cauchy gives \(|X\bmod p|\ge n^2/\mathcal B_p\), and the derivative is at most two-to-one. Translating those distinct chords by the \(p^2/L\) actual score representatives yields
+\[
+                      |2S+f(X+h)-S|\ge p^3/L=n^{3-3\eta-o(1)} .
+\]
+Thus one cannot assume the translated scores lie in the same low-growth integer host.
+
+## 3. Discrete mixed separation for the original high grid
+
+On the true grid \(v=\theta+b/(q p^3)\) for arbitrary real \(\theta\), the analogue of the first bound of (1) is
+\[
+ \sum_{b\bmod qp^3}|F(\theta+b/(qp^3))|^4
+         |F_h(\theta+d+b/(qp^3))|^2\le q n^{6+o(1)} .                   \tag{5}
+\]
+Orthogonality on the full grid imposes a genuine congruence mod \(qp^3\); discarding the additional \(q\)-constraint and the unit phases from \(\theta,d\) bounds it by \(qp^3\) times the actual count modulo \(p^3\). On that count the old six-root score difference \(R\in3S-3S\) is divisible by \(p^2\) and has at most \(n^{2\eta+o(1)}\) possible integer values. For each **fixed true \(R\)**, (3) requires \(j(f'(z)-f'(z'))=-R/p^2\bmod p\) in the two shifted slots. The two-way quadratic relation gives \(O(\mathcal B_p)\) actual pairs \(z,z'\). Then the remaining two-against-two unshifted score difference is a prescribed **integer**, so at most \(T_4\le Ln^2\) realizations remain. This counts \(\le n^{3+3\eta+o(1)}\) congruence sextuples, proving (5) after multiplication by \(qp^3\).
+
+For a fixed \(h\), on the original high grid \(|F(v)|\ge n^{1-o(1)}\) at most \(q n^{2\sigma+o(1)}\) points can have \(|F_h(v+d)|\ge n^{1-\sigma}\). On a near-full old grid with at least \(q n^{1-3\eta-o(1)}\) genuinely distinct high points, this is a power-small fraction for \(2\sigma<1-3\eta\). For all \(O(n^{2\eta+o(1)})\) physically bounded shifts as above, the union is power-small if \(2\sigma<1-5\eta\), hence needs \(\eta<1/5\). No larger size for the old high grid is presumed from an arbitrary balanced-down exponent, and \(q\) alone does not improve these ratios.
+
+The [finite checks](../experiments/astra63_conservative_native_scatter.py) verify the genuine true/shifted equalities, exact derivative pair decoder and \(p^3\) kernel interface, as well as actual mixed-count, central non-equivalence, and grid controls. They do not assume that the finite test palettes satisfy the asymptotic low-fold model.
