@@ -35,6 +35,15 @@ With exactly two nonzero shifts, choose the two identical paired roots (\(n^2\))
 \]
 which confines both raw endpoints to an \(O_f(1)\) fixed box, by a definite quadratic form. Exactly one nonzero raw shift has at most \(O_f(1)\) such zero-score chords and three identical pairs, while all-zero shifts give \(n^4\) ordinary diagonal words. This covers every repeat without invoking a proper-stock hypothesis.
 
+
+## Early affine menus in the true raw difference moments
+
+The very same two-complete-chord proof on the part with at least three nonzero shifts allows an arbitrary rational affine equation
+\[
+ A_3+\lambda A_1=b_0,\qquad A_1=\sum_i D_i,\quad A_3=\sum_i D_i^3,
+\]
+with numerator and denominator of polynomial height, chosen separately after the first two actual complete chords. On the unknown same-sign pair \(D,E\), the required sum is \(D^3+E^3+\lambda(D+E)\). For nonzero prescribed value, clear the denominator; the nonzero integer \(D+E\) divides the bounded-height right side, and the product is then fixed by the quadratic factor. If the prescribed value is zero, \(D+E\ne0\) still, and the definite norm expression \(D^2-DE+E^2=-\lambda\) gives only \(M^{o(1)}\) candidates. The positive square completion \((X+Y)^2+3(X-Y)^2=4(X^2-XY+Y^2)\) or the same imaginary quadratic norm proof suffices. Once \(D,E\) are fixed, \(A_3\) is an actual fixed integer and (2) again applies. Thus \(J\) such owner-adaptive early rows cost \(M^{o(1)}J n^4\). No assertion is made that the row is supplied, or that the two completed chords may be selected after either unfinished candidate is inspected.
+
 ## What this buys for the native label
 
 In the depressed integral coordinates \(f(u)=u^3+\kappa u\), let \(g(s,t)=(3st+\kappa)(t-s)\). It is genuinely antisymmetric and

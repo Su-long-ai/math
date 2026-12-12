@@ -34,7 +34,7 @@ for a,b,c,e in CUBICS:
           "infinity/zero-shift strata",sorted(zero_counts.items()),"binary residual",dict(split_counts))
 
 # Uniform norm input must cover split, definite, real Pell, and zero RHS.
-forms=((1,-9,16),(2,3,38),(1,-2,1),(3,-3,0))
+forms=((1,-9,16),(2,3,35),(1,-2,1),(3,-3,0))
 for a,b,c in forms:
     vals=[(x,y) for x,y in product(range(-40,41),repeat=2) if a*x*x+b*y*y==c]
     assert vals
