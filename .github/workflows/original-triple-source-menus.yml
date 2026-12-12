@@ -1,0 +1,17 @@
+name: Original triple-source menu incidence
+on:
+  push:
+    paths:
+      - "checkpoints/original-triple-source-menus.md"
+      - "experiments/original_triple_source_menus.py"
+      - ".github/workflows/original-triple-source-menus.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u experiments/original_triple_source_menus.py
