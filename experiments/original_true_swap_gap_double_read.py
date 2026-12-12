@@ -255,9 +255,76 @@ def check_literal_early_menu():
         rows.append((p,len(support),menu_sizes[0],min(menu_sizes),proper))
     print(f"Literal proper fifth-endpoint early-menu fixtures: {rows}")
 
+
+def check_same_shore_literal():
+    from fractions import Fraction as F
+
+    def elkies(r,s,t):
+        return (
+            -(s+r)*t*t + (s*s+2*r*r)*t - s**3 + r*s*s - 2*r*r*s - r**3,
+            t**3 - (s+r)*t*t + (s*s+2*r*r)*t + r*s*s - 2*r*r*s + r**3,
+            -t**3 + (s+r)*t*t - (s*s+2*r*r)*t + 2*r*s*s - r*r*s + 2*r**3,
+            (s-2*r)*t*t + (r*r-s*s)*t + s**3 - r*s*s + 2*r*r*s - 2*r**3,
+        )
+
+    def choudhry(U,V,z):
+        D=2*(U+V)*z*z
+        return (
+            D+4*V*z+V, D+4*V*z-U+2*V,
+            -D+(U-3*V)*z+U, -D-(U+5*V)*z+U-2*V,
+        )
+
+    reports=[]
+    for p in (13,19,31,37,61,97,127,193,277):
+        zz=next(x for x in range(2,p) if x**3%p==1)
+        L=p**4+1
+
+        def close(center,residue):
+            lower=int(F(center)*L)
+            return F(lower+(residue-lower)%p,L)
+
+        rr,ss,tt=close(-1,1),close(-3,2*zz),close(2,2*zz*zz)
+        U,V,nC,nE=elkies(rr,ss,tt)
+        C,E=-nC,-nE
+        assert U**3+V**3==C**3+E**3
+        S=choudhry(C,E,close(F(-1,10),0))
+        assert sum(x**3 for x in S)==C**3+E**3
+        scale=L**5
+        SP=tuple(int(x*scale) for x in S)
+        assert min(SP)>0 and len(set(SP))==4 and all(F(x,scale)==y for x,y in zip(SP,S))
+        s1,s2,s3,s4=SP
+        menu=set()
+        count=0
+        lower=int(F(-1,10)*L)
+        for j in range(p):
+            target=choudhry(U,V,F(lower+j,L))
+            Y=tuple(int(x*scale) for x in target)
+            assert all(F(x,scale)==y for x,y in zip(Y,target))
+            assert min(Y)>0
+            if len(set(Y+SP))!=8:
+                continue
+            y1,y2,y3,y4=Y
+            Xrow=(s2,s1,y1,y4)
+            Yrow=(s4,s3,y3,y2)
+            assert score(Xrow,lambda x:x**3)+score(Yrow,lambda x:x**3)==0
+            old=(s2**3-y1**3)%p
+            assert (old+s4**3-y3**3)%p==0
+            _,_,_,lo,hi=row(Xrow)
+            _,_,_,llo,hhi=row(Yrow)
+            r=(hi-lo)%p
+            assert r and (r+hhi-llo)%p==0 or r==0
+            if r:
+                assert not any(k**3%p==p-1 and (k*s2-s4)%p==0 and (k*s1-s3)%p==0 for k in range(p))
+                menu.add(old)
+                count+=1
+        assert count >= p-33 and len(menu)>=max(1,(p-33)//3)
+        reports.append((p,len(menu),count))
+    print(f"Same-sign literal proper native-match fixtures: {reports}")
+
 if __name__ == "__main__":
     check_actual()
     check_modular()
     check_single_and_conic()
     check_finite_field_menu()
     check_literal_early_menu()
+    check_same_shore_literal()

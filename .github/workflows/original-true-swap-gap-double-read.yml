@@ -2,6 +2,7 @@ name: True swap gap and guarded modular double read
 on:
   push:
     paths:
+      - 'notes/original-positive-single-shore-native-menu-obstruction.md'
       - 'notes/original-true-swap-gap-adaptive-curve-and-double-read.md'
       - 'experiments/original_true_swap_gap_double_read.py'
       - '.github/workflows/original-true-swap-gap-double-read.yml'
