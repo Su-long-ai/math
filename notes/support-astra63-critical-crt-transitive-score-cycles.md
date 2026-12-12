@@ -192,6 +192,34 @@ We do not count the transformed endpoint labels as true raw coincidences. Both c
 
 The finite [score Fourier regression](https://github.com/Su-long-ai/math/actions/runs/49030606253/job/150813423830) on source \(\texttt{3e1ef101}\) checked 334 genuine shifted scalar entries on three CRT grids and 153 score/color Weyl trace terms, including a nonpermutation cubic and a negative true lag. The proof above, rather than that finite check, is the source of the exponents.
 
+
+### Both score axes can move while one genuine transitive cycle survives
+
+The last two estimates can be sharpened if we allow **two exact and two shifted joins on each axis**. For every fixed real \(\xi\) the resulting signed mark supply is \(H(\xi)/D^2\) per bank, summed over the marks; the cross-bank distinct proper stock is at least \(n^{5+\delta-\kappa-o(1)}\) if \(H(\xi)\ge n^{5+\delta}\) and \(\kappa<\delta\). This uses no low-fold model. Taking \(\xi=0\) covers the ordinary moment, but the new topology at \(\xi=0\) is not an all-exact raw CRT matching.
+
+Use the same padded score/preimage spaces and let \(E_b\) be the projection onto the **full three-color** \(b\)-th column score Fourier block (so \(\psi_b\in E_b\)). Put \(V=U(v+\xi)\). At any tested true \(a,b\), positivity and convexity give
+\[
+ \begin{split}
+ |\phi_a^*U\psi_b|^4&\le\phi_a^*(U E_b U^*)^2\phi_a,\\
+ |\phi_a^*V\psi_b|^4&\le\phi_a^*(VV^*)^2\phi_a.
+ \end{split}
+\]
+The second estimate is uniform in \(b\); summing the first over \(b\) gives the exact PSD identity
+\[
+ \sum_b (U E_bU^*)^2
+  = U[\textstyle\sum_b E_b(U^*U)E_b]U^*
+  =\mathbb E_{s\bmod q} U S_s U^* U S_s^* U^* ,
+\]
+where \(S_s\) shifts the **column score** coordinate by \(s\) and preserves its preimage index. This is ordinary Fourier pinching on the full blocks, with no extra color contraction in the columns. For each \(s\), use the row score/color pinching from (15) on \(P_s=U S_s U^*U S_s^* U^*\) and \(P'=(VV^*)^2\). Thus the average of the nonnegative integrands \(\operatorname{tr}(P_s W P' W^*)\), now over both score shifts and the bounded row color monomials, is at least a fixed constant times the sum over \(a,b\) of the two tested fourth powers. Integrate (16) to get a lower \(cH(\xi)/D^3\) for this **average**.
+
+Unlike replacing the average by one mark, **sum its \(pq\) terms** (and the boundedly many colors). The sum is at least \(cH(\xi)/D^2\), and an individual actual record has only a bounded multiplicity in the marks at each bank. Indeed its two \(p\)-shifted joins uniquely determine the one \(p\) score move and the preimage translation; its two \(q\)-shifted joins uniquely determine the one \(q\) score move. The unused row character has only three choices. Each term is one actual eight-edge alternating walk, not a product of unrelated four-cycles. With edges \(x_i,y_i\) in cyclic order for positive/negative score terms, the first path has its two \(q\) joins shifted by opposite score increments and the second path has two exact raw \(q\) joins. The two interior raw \(p\) joins are exact, and the two endpoint joins have opposite score/preimage displacements. Integration gives exactly the original actual total score equality, with the original phase \(e(\xi d_{\rm second})\) on the second-path score and a bounded-order row character. Real displacement, actual score sums, and original raw roots are unchanged.
+
+Unless both exact joins of at least one axis have zero **integer** gap, divisor-many \(p,q\) can mark any fixed actual proper or repeated record. In the zero-gap case two opposite actual pairs cancel, so there are at most \(n^2T_4\ll Ln^4\) records per bank, also in absolute weighted count. The globally repeated-root stock with genuine exact gaps on both axes costs \(Ln^5\) over the whole bank. This is power-smaller than \(H(\xi)/D\) when \(\kappa<\delta\). In fact almost every bank pair retains \(\gg H(\xi)/D^2\) signed marked proper mass: the mean nonzero-gap repeat cost per bank is at most \(Ln^{5-\kappa}\), and \(Ln^4\) is individually smaller by power than the per-bank supply. Dividing by the divisor multiplicity gives the claimed count of distinct true octets, not a signed-strength claim after forgetting the marks.
+
+The regular-label gate above also holds up to \(\kappa<1-\lambda\), instead of \((1-\lambda)/2\), on this new stock. Keep \(\alpha,\beta-\alpha>\lambda+5\tau\), choose the same \(\tau\) as before, and use the same raw pruning. The fixed-shift six-edge costs are unchanged: a prescribed target-side label forces the other raw residue in that join through the predetermined padded permutation (or the join is empty). Summing those costs over \(O(D)\) marks matches the factor \(D\) gained in the signed lower. In particular for small fixed \(\lambda\) we may take \(D=n^{1-O(\lambda)}\), with regular actual targets and narrow genuine lift lists. This already fits the local determinant geometry; it does **not** provide a true extra raw moment equation, a small early menu on a fixed proportion of the unmarked moment, or a fifth-scale scalar bound.
+
+[Exact and numerical checks](https://github.com/Su-long-ai/math/actions/runs/49031094906/job/150815013781) on source \(\texttt{8f348f3c}\) verified 1,503 combined score/color terms and two exact proper simultaneous nonzero-shift records. For cubes with \(p=11,q=5\), the alternating actual roots are \((20,3,36,39,1,6,17,2)\), the score shifts are \(5,3\), and the signed second path has true score \(4690\). The nonpure fixture at \(p=5,q=7\) has alternating roots \((19,11,36,37,1,8,3,10)\), shifts \(1,4\), and second-path score \(-1218\).
+
 ### An unconditional affine receiver in the two actual raw moments
 
 Independently of CRT, fix any five of the eight true roots, with remaining signs \(+,-,+\) or their simultaneous negative. An arbitrary real affine line in the two **whole signed raw moments** \((\Delta_1,\Delta_2)\) may be chosen after these five roots. It admits at most \(L\) proper completions with a prescribed actual cubic score equation. A vertical line fixes the first raw moment and uses the first identity of §4; the exceptional reflected positive pair has fixed raw sum \(-2b_{\rm orig}/(3a_{\rm orig})\), hence at most \(O_f(1)\) possibilities for \(X\subset[1,M]\). A nonvertical line either meets just one possible integer raw-moment pair (use the unshifted quadratic receiver) or its slope and offset are rational of polynomial height because two distinct integer pairs on it have coordinates of polynomial height. It then reduces to the quadratic case of §4 with a possibly adaptive rational tilt. This yields the absolute bound \(L J n^5\) for a menu of \(J\) such affine lines chosen from the corresponding five roots. No supply of an early small line menu is claimed.
