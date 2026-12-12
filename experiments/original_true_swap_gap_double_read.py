@@ -349,6 +349,9 @@ def check_same_shore_literal():
         assert all(F(x,scale)==y for x,y in zip(SP,S))
         for qaux in aux:
             assert len({x%qaux for x in SP})==4
+        bad3=sum((10*x)**3 for x in SP[:3])%43
+        assert bad3==12 and pow(bad3,14,43)==36
+        sparsity=[{x**k+y**k for x,y in combinations(SP,2)} for k in (1,2,3)]
         lower=int(center*L)
         start=lower+(rq-lower)%R
         retained=[]
@@ -359,6 +362,9 @@ def check_same_shore_literal():
             assert min(TP)>0
             assert all((SP[i]-TP[i])%aux[i]==0 for i in range(4))
             if len(set(TP+SP))!=8 or any(t%p in (0,s%p) for t,s in zip(TP,SP)):
+                continue
+            assert (sum(SP)-sum(TP))%p
+            if any(sparsity[k-1] & {x**k+y**k for x,y in combinations(TP,2)} for k in (1,2,3)):
                 continue
             retained.append(TP)
         alphabet=set(SP)|{x for row4 in retained for x in row4}|{p*aux[0]*i for i in range(1,p+1)}
