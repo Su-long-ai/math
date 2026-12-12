@@ -131,7 +131,7 @@ def rotated_residue_fixtures():
             original = 2*p*j + (a*j**d+b*j+7) % p
             assert original == poly(t) - 2*p*p*dd[0](t) - p*dd[1](t)
         true = inspect(q, base, ds, d, dd, poly, (-2*p*p,-p),
-                       lambda x: -3*x**3 + 2*x*x + x + 1, r, -3, False)
+                       lambda x: -3*x**3 + 2*x*x + x + 1, r, -3, debug=False)
         assert true is not None and true % (r**3 * q**de) == 0
         signs.append(true > 0)
     assert any(signs) and not all(signs)
