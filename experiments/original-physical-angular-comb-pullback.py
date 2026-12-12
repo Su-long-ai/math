@@ -74,7 +74,7 @@ assert sum(by_divisor.values()) == sum(count**2 * sum(z % d == 0 for d in range(
                                       for z,count in quotient.items())
 for d in (2,4,5,6):
     bank = (3,5)
-    direct = sum(quotient[d*s]**2 for s in quotient if d*s in quotient)
+    direct = sum(count**2 for z,count in quotient.items() if z % d == 0)
     assert direct == by_divisor[d]
     for q in bank:
         mult = d*q
