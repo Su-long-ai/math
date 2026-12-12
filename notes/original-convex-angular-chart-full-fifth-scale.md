@@ -87,3 +87,15 @@ At physical resolution \(1/H\), a fine exact grid of order \(\asymp H\) and any 
 One may instead count **distinct angular readings** \(W_0=|L(\Gamma\cap C)\bmod1|\) and let \(\rho_0\) be the high fraction among these readings. Assume that each \(1/H\)-arc contains at most \(n^{o(1)}\) distinct readings; there is no hypothesis on their address multiplicities. Then (1) holds with \(W,\rho\) replaced by \(W_0,\rho_0\).
 
 Indeed let \(\Gamma_0=\{z\in\Gamma:L(z)=0\bmod1\}\) and \(U=|\Gamma_0\cap C|\). The fiber above any one reading from \(C\) has at most \(|\Gamma_0\cap2C|\le 3^rU\) points, by subtracting an anchor and partitioning modulo \(3\Gamma_0\). Conversely, one actual representative of every distinct reading, added to all \(U\) central-kernel points, injects into \(\Gamma\cap2C\). Thus \(W_0 U\le|\Gamma\cap2C|\le e^{O(r)}W_0U\), and the enlarged chart \(2C\) gives at least \(U\) addresses for each original high reading. Its high address fraction is \(\ge \rho_0 e^{-O(r)}\). For the local count in \(2C\), partition modulo \(4\Gamma\), subtract one anchor in each residue and divide by four; then \(v\in\Gamma\cap C\) and \(\|4L(v)\|\le 1/H\). The corresponding four arcs have length \(O(1/H)\), and each distinct reading has at most \(3^r U\) addresses. Hence the local Gaussian mass bound (3) is unchanged except that \(W\) is replaced by \(W_0\): both the numerator's local count and the normalization acquire the same factor \(U\). The remainder of the proof is identical. This also covers a finite arithmetic subgroup in the exact real angle circle, by representing it with one extra cyclic coordinate.
+
+
+### Quantitative rank loss: keep a fixed Gaussian slack
+
+For any \(\eta>0\), if every \(1/H\)-arc contains at most \(J\) distinct readings, the same receiver gives
+\[
+        \rho_0 V^2\ll_{f,\eta}
+               M^\eta e^{C_{f,\eta}(r+1)} n(HJ/W_0)^{1/3}.              \tag{11}
+\]
+The nonproper version is allowed. A rank \(c_{f,\eta}\log M\) chart thus costs only \(M^{O(\eta)}\) after reducing \(c_{f,\eta}\).
+
+Take \(\epsilon=1/2\) in (4). For all \(0<t\le1\) the same actual dual chart \(\mathcal D_t\) contains the Fourier superlevel; all its members have \(\widehat\mu(d)\ge 2^{-r}t^2\). Hence \(|\mathcal D_t|\ll e^{O(r)}HJ/(W_0t^2)\). The cubic point theorem in the cited §1 gives occupancy \(\ll_{f,\eta} M^\eta|\mathcal D_t|^{1/3}\) whenever \(r+1\le c_{f,\eta}\log M\); above that rank the trivial count \(n\le 2M+1\) implies the same bound with an extra \(e^{C_{f,\eta}(r+1)}\). The layer-cake power is now \(t^{-2/3}\), still integrable on the whole interval \(0<t\le1\). No infinitesimal Gaussian parameter or lower cutoff is required. All preliminary \(M\)-ellipsoid, multiplicity and local concentration losses are already \(e^{O(r)}\). This proves (11), but does not supply an actual angular chart.
