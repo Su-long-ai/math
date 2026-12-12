@@ -70,3 +70,55 @@ Now (1) gives
  u^4+3\ell^2u^2-B_*u+3C_*^2=0,\qquad m=C_*/u.              \tag{5}
 \]
 All the ways used to divide are allowed by the guard. The quartic has leading coefficient one, so there are at most four \((u,m)\) pairs. Each recovers the target pair from its raw sum and difference. Thus the two matched genuine rows have at most \(16\) ordered four-target **residue** completions per given common read pair and the two fixed shores, even without using the true score equality again. If the actual retained root lifts are unique, this is an integer bound too; without that condition one must pay actual residue multiplicities or use additional legitimate CRT data. The procedure does not itself make the common read pair a subpower menu, lift any nonzero residue, or put the final conditional bound on the unconditional stock.
+
+## 5. A single native label if the actual shared score is already known
+
+The exact row score \(v\) can replace the second modular pairing read when \(v\) itself is already supplied. Fix the known \(P\)-shore, with sum \(s_P\) and \(\ell\), and the one nonzero reading \(r\bmod p\). If \(p\nmid a\), (1) gives \(m=C_*/u\), \(C_*=r/(3\ell)\), and the unknown shore sum \(t=s_P-u\) obeys
+\[
+ 4\big(f(P_1)+f(P_2)-v\big)
+   =a(t^3+3tm^2)+2b(t^2+m^2)+4ct+8e.
+\]
+Multiply by \(u^2\). The resulting equation in \(u\) has degree five and leading coefficient \(-a\), hence at most five target residue pairs per row, or \(25\) for two rows. Use the same guard and clipping as in §3 with the single tag \(\tau=r\bmod p\) and \(p\) in place of \(p^2\); the strength of the matched signed lower bound is now \(T/(p n^{o(1)})\). A complete mixed row determines its actual \(v\), but two prescribed roots from each row's one shore generally do not. Do not treat \(v\) as source-early in the latter split.
+
+## 6. Two supplied actual target anchors remove both scalar menus
+
+Use the **one-label** match of §5, but allow either shore to be known in each row: orient the rows so the two known roots are the \(P\) side in both. In this orientation the shared labels read \(v_X=\sigma v_Y\) as actual integers and \(r_X=\sigma r_Y\bmod p\), where \(\sigma\in\{1,-1\}\) records whether we flipped one row. Suppose there is additionally one specified actual other-shore root in each row (or a known residue at this same \(p\)); call them \(q_X,q_Y\). The last two unknown roots \(s,t\) satisfy one true score equation \(f(s)-\sigma f(t)=D\). Their modular swap-gap matching gives
+\[
+ \ell_X(X^2-\alpha_X^2)=\sigma\ell_Y(Y^2-\alpha_Y^2),
+ \quad X=2s-s_X,\ Y=2t-s_Y,\quad
+ \alpha_X=2q_X-s_X,\ \alpha_Y=2q_Y-s_Y,                       \tag{6}
+\]
+where \(s_X,s_Y\) are the sums of the two known shores. This is a conic, while the score equation is cubic. Neither is supplied with the value of \(v\) or \(r\).
+
+For \(p\nmid6a\), the nondegenerate conic cannot divide the cubic over \(\overline{\mathbb F}_p\): at infinity the conic slopes occur as \(k,-k\), and both cannot satisfy \(k^3=\sigma\). If the conic is degenerate, it is a pair of lines \(Y=\pm kX\). A common line not defined over \(\mathbb F_p\) contributes at most its center over \(\mathbb F_p\); its conjugate line or the other line does not create a new component with many \(\mathbb F_p\)-points. A common line over \(\mathbb F_p\) necessarily has
+\[
+ t=\psi(s)=ks+h,\qquad k^3=\sigma,\qquad h=b(k-1)/(3a),
+\]
+by comparing cubic and quadratic coefficients on the line. Its slope and centered placement in (6) force \(\ell_Y=k\ell_X\) and \(s_Y=ks_X+2h\). In particular the two **known** source pairs are coordinatewise mapped by the same affine permutation \(\psi\), drawn from at most three possibilities fixed by \(f,p,\sigma\). The constant vanishing for (6) likewise forces the two target anchors to satisfy
+\[
+ q_Y\equiv \psi(q_X)\quad\hbox{or}\quad
+ q_Y\equiv \psi(s_X-q_X)\pmod p .                            \tag{7}
+\]
+In every remaining case Bézout bounds the number of two-root residue pairs by six (a discarded non-\(\mathbb F_p\) common line does not increase this count).
+
+Here is an absolute price for this exceptional common-line sector, valid even before the extra \(r\)-match is imposed. Write
+\[
+ E_p=\sum_{l\bmod p}|\{x\in A:x\equiv l\pmod p\}|^2,\qquad
+ f_0(t)=27a^2\big(f(t)-f(-b/(3a))\big).
+\]
+The latter is an integer polynomial. In each sign, every nonzero literal \(f_0(x)-\sigma f_0(y)\) has \(L\) representations: factor the sum or difference of the two depressed cubic values by \(z_x-\sigma z_y\), \(z_x=3ax+b\), and then solve a quadratic; zero has \(O_f(n)\) representations. Let \(N_p\) count the nonzero such literal signed score chords divisible by \(p\), including both signs and ordered positions. By averaging divisors of nonzero raw differences and nonzero score chords, for most primes in the bank,
+\[
+ E_p\le L(n+n^2/P),\qquad N_p\le Ln^2/P .                  \tag{8}
+\]
+The subpower loss can be chosen sufficiently above the divisor bounds so that these typical primes overlap those of §3.
+
+For fixed affine permutation \(\psi\), the number of literal pairs \(x,y\in A\) with \(y\equiv\psi(x)\bmod p\) is at most \(E_p\), by Cauchy and permutation of residue classes. Thus the four known source roots required by the common line have at most \(E_p^2\) choices, and (7) allows at most \(2E_p\) literal anchor pairs after these source roots are fixed. If the true score target of \(s,t\) after centering is nonzero, the binary score divisor bound gives only \(L\) completions, for a total \(L E_p^3\).
+
+If the true centered target is zero, use the actual three source/anchor score chords \(\Delta_i=f_0(x_i)-\sigma f_0(y_i)\); then \(\Delta_1+\Delta_2=\Delta_3\) exactly. Since \(\psi\) fixes \(-b/(3a)\) and lies on an actual common line, \(f_0(\psi(x))=\sigma f_0(x)\bmod p\). Therefore \(p\) divides \(\Delta_1,\Delta_2\), and also \(\Delta_3\) by the genuine equality, without imposing a second guard on the anchor pair. The nonzero triple choices are \(O(LN_p^2)\); one zero gives \(O(L nN_p)\); three zeros give \(O(n^3)\). Multiplying by the \(O(n)\) zero-score final pairs and applying (8) bounds the full exceptional sector by
+\[
+  L(E_p^3+nN_p^2+n^2N_p+n^4)
+       \ll L(n^6/P^3+n^5/P^2+n^4),\qquad \sqrt n\ll P\ll n .
+\]
+With \(T\ge n^{5+\delta}\), this is power-small against \(T/P\) throughout this range for any fixed \(\delta>0\). In particular it can be discarded **after** the one-tag normalized match, whose actual pair coefficients are bounded by a subpower, without claiming that a pair-dependent slope deletion can be made in the row weight.
+
+The remaining gap is supply of the two actual extra anchors (or appropriately small simultaneous menus) **with the other existing weight and lift requirements**. One unrelated \(q\)-residue on an anchor is not its \(p\)-residue and is not an actual anchor. An independently supplied legitimate unique CRT lift would suffice. Six modular pairs here are not six integer pairs without the relevant actual lift uniqueness.
