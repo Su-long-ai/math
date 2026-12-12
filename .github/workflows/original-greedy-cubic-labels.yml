@@ -1,0 +1,17 @@
+name: Greedy cubic Taylor labels
+on:
+  push:
+    paths:
+      - "checkpoints/original-greedy-cubic-labels-and-true-spectrum-jumps.md"
+      - "experiments/original_greedy_cubic_labels.py"
+      - ".github/workflows/original-greedy-cubic-labels.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_greedy_cubic_labels.py
