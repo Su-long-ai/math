@@ -1118,3 +1118,26 @@ if __name__ == '__main__':
                actual_integer_same_prefix_pairs=close,
                checked_nonunit_curve_grids=slopes,
                bounded_rational_depth_comparisons=rr))
+
+
+    # Rotating Cauchy at actual translated integer-score grids: no
+    # loss when alpha or alpha-1 is nonunit over a prime power.
+    p0,m0=3,27
+    cyc=(0,1,2,3,9,10,17,21,26)
+    rt=(1,4,8,13,22,35)
+    tested=0
+    for k in (0,2):
+        for th in (Q(0),Q(1,137),Q(8,149)):
+            g=[abs(sum(exp(2j*pi*((th+Q(j,m0))*(x**3+k*x)%1))
+                       for x in rt))**2 for j in range(m0)]
+            bound=sum(g)*sum(v*v for v in g)/m0**2
+            for al in cyc:
+                if al%p0:
+                    assert len({al*v%m0 for v in range(m0)})==m0
+                else:
+                    assert len({(al-1)*v%m0 for v in range(m0)})==m0
+                I=sum(g[t]*g[(t+v)%m0]*g[(t+al*v)%m0]
+                      for t,v in product(range(m0),repeat=2))/m0**2
+                assert I<=bound+1e-8
+                tested+=1
+    print(dict(actual_rotated_unit_slope_score_grids=tested))
