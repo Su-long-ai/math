@@ -42,3 +42,25 @@ On the full-source prefix there is also a simpler variant **if these same primes
 ## 3. A denominator consequence, conditional only on the actual bounded-prime type
 
 At polynomial height \(M=n^{C+o(1)}\) and \(T\ge n^{5+\delta}\), the branch of (1) with \(L=n^{C-\delta+\eta}\) is power-small for any fixed \(0<\eta<\delta\). In particular, suppose on some original stock the combined two disjoint private products **inside** \(\Omega\) are at least \(n^{2\delta-o(1)}\). After deleting the power-small contained-product stratum just paid, these same actual records have a product of genuine denominator-type primes at least \(n^{3\delta-C-\eta-o(1)}\). At critical height \(C=2\) this is nontrivial for \(\delta>2/3\). The bounded-product early \(\Omega\) assumption is essential here: (1) is not a count over arbitrary modulus products chosen from the complete unbounded prime universe, nor does high \(T\) by itself supply enough private primes inside \(\Omega\).
+
+## 4. Prime-power version on the first five-head prefix
+
+On the two-head-pairs and one tail root prefix of §1, a fixed additional nonzero polynomial gate makes the contained receiver lift uniquely to all powers of each allowed prime. Suppose \(p^k\mid A,\alpha\); then all of (2) hold mod \(p^k\), and \(v\) is a unit by the earlier test. Write
+\[
+ L(u)=A_0+u^3,\qquad
+ J_\kappa(u)=3(B_0+P_3u^2)^2-
+                 (\alpha_0+(3P_3^2+\kappa)u)L(u) .
+\]
+For \(\kappa=0\), (3) is \(J_0(u)=0\), generically a cubic with nonzero discriminant. For example \(P_1,P_2,P_3=(1,2,3)\), \(D_1=D_2=1\) give \(J_0=-3(5u^3-18u^2+18u+1)\), whose inner discriminant is \(-18171\). Being a nonzero polynomial test, this certificate permits the same \(M^{o(1)}n^5\) bad-prefix deletion as before. At \(p\) avoiding the remaining early discriminant and coefficient factors each such root lifts uniquely; \(v^3=-L(u)\) has at most three lifts since \(v\) is a unit and \(p>3\), and \(w\) is determined.
+
+For \(\kappa\ne0\), eliminate \(v=J_\kappa(u)/(\kappa L(u))\), where both denominator factors are units at an accepted prime. The one-variable equation is
+\[
+             \Psi(u)=J_\kappa(u)^3+\kappa^3 L(u)^4=0 .
+\]
+Its degree-twelve terms cancel, and its degree-eleven coefficient is \(-3\kappa^2\alpha_0\). Its discriminant is again a nonzero polynomial of the early prefix for every fixed nonzero \(\kappa\). To see this rigorously, multiply the preceding sample prefix and raw differences by an integer \(N\) and set \(u= Nx,\ v=Ny,\ \varepsilon=\kappa/N^2\). In normalized coordinates \(A_0=2,\ B_0=3,\ P_3=3,\ \alpha_0=15+2\varepsilon\). At \(\varepsilon=0\), each of the three simple roots \(x_0\) of \(J_0\) has \(L(x_0)\ne0\), and \(y^3=-L(x_0)\) has three nonzero simple roots. The actual two-equation system \(x^3+y^3+2=0,\ J_\varepsilon(x)-\varepsilon yL(x)=0\) has a nonsingular Jacobian at all nine points. Its nine analytic branches have distinct first derivatives of \(x\) within each group of three, since the derivative is \([y_0 L(x_0)-(\partial_\varepsilon J_\varepsilon)(x_0)|_0]/J_0'(x_0)\). Thus nine distinct roots of \(\Psi_\varepsilon\) persist for sufficiently small nonzero \(\varepsilon\). The normalized polynomial in \(t=\varepsilon x\), multiplied by \(\varepsilon^9\), tends coefficientwise to
+\[
+                         t^9[t^3-(t+15)^3].
+\]
+Its last factor has two distinct nonzero roots. They give the last two simple roots of the degree-eleven polynomial, escaping to infinity in \(x\). This proves the required nonidentity for large integer \(N\) and either sign of the fixed \(\kappa\). It does not rely on transversality of an arbitrary fixed integral specialization without the gate.
+
+Consequently a good \(p^k\) gives at most eleven residue triples in the nonpure case and nine in the pure case, with uniqueness of lifts from the retained roots of the respective eliminants. Write \(D\) for the product over the two disjoint private supports inside \(\Omega\) of the **full contained parts** \(p^{\min(v_p(A),v_p(\alpha))}\) and \(p^{\min(v_p(A'),v_p(\alpha'))}\). The possible early-support exponent lists still number \(M^{o(1)}\): the sum of exponents is \(O(\log M)\), and the number of available primes is \(O(\log M/\log\log M)\). CRT therefore proves (1) with this full \(D\) and the first five-head prefix. On exactly the same early support, \(v_p(A)=\min(v_p(A),v_p(\alpha))+v_p(\operatorname{den}\lambda)\), and similarly for \(A'\). Hence the denominator alternative of §3 also holds for the full private prime **powers**, if the corresponding full leading parts are known to be large inside \(\Omega\). The support is still an explicit premise of this type payment.

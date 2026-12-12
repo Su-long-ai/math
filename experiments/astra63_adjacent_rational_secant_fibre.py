@@ -768,3 +768,70 @@ if __name__ == '__main__':
                actual_early_head_contained_caps=early_head_contained_checks,
                actual_whole_source_contained_caps=whole_source_contained_checks,
                actual_both_native_head_and_leading_caps=simultaneous_native_checks))
+
+
+    # True p^2-contained integer octets, not synthetic new target words.
+    # Both positive shores are translated symmetric pairs with equal
+    # first three raw moments; the direction uses a different ordering.
+    pp=11
+    pp2=pp**2
+    a,b=5,5+5*pp2
+    cc,dd=(3*a+4*b)//5,(-4*a+3*b)//5
+    assert a*a+b*b==cc*cc+dd*dd
+    P0=(a,-a,b,-b)
+    Q0=(cc,dd,-dd,-cc)
+    D=tuple(y-x for x,y in zip(P0,Q0))
+    assert sum(D)==0 and sum(y*y-x*x for x,y in zip(P0,Q0))==0
+    A=sum(v**3 for v in D)
+    assert A and A%pp2==0
+    alpha0=sum(3*x*x*v for x,v in zip(P0,D))
+    NN=(alpha0*pow(3*sum(v*v for v in D),-1,pp2))%pp2
+    NN+=pp2*(1+b//pp2)
+    P=tuple(NN+x for x in P0)
+    X=tuple(NN+x for x in Q0)
+    assert min(P+X)>0 and len(set(P+X))==8
+    assert sum((y-x)**3 for x,y in zip(swapped(P),X))%pp
+    A0=sum(v**3 for v in D[:2])
+    B0=sum(x*v*v for x,v in zip(P[:2],D[:2]))
+    assert (A0*(A0*A0*P[2]**3+B0**3))%pp
+    powers_true=0
+    for k in (0,2):
+        assert F(P,k)==F(X,k)
+        assert sum((3*x*x+k)*v for x,v in zip(P,D))%pp2==0
+        h0=sum((3*x*x+k)*v for x,v in zip(P[:2],D[:2]))
+        def tails(mod):
+            out=set()
+            for u in range(mod):
+                LL=A0+u**3
+                if LL%pp==0:
+                    continue
+                JJ=3*(B0+P[2]*u*u)**2-(h0+(3*P[2]**2+k)*u)*LL
+                if k:
+                    V=[JJ*pow(k*LL,-1,mod)%mod]
+                elif JJ%mod==0:
+                    V=range(mod)
+                else:
+                    continue
+                for v in V:
+                    if v%pp==0 or (v**3+LL)%mod:
+                        continue
+                    w=-(B0+P[2]*u*u)*pow(v*v,-1,mod)%mod
+                    assert (h0+(3*P[2]**2+k)*u+(3*w*w+k)*v)%mod==0
+                    out.add((u,v,w))
+            return out
+        lo,hi=tails(pp),tails(pp2)
+        Z=tuple(t%pp2 for t in (D[2],D[3],P[3]))
+        assert Z in hi
+        assert sum(all((u-v)%pp==0 for u,v in zip(W,Z)) for W in hi)==1
+        assert all(tuple(t%pp for t in W) in lo for W in hi)
+        # Derivative of the exact eliminant at this actual observed root.
+        u,v,_=Z
+        LL=A0+u**3
+        JJ=3*(B0+P[2]*u*u)**2-(h0+(3*P[2]**2+k)*u)*LL
+        Jd=12*P[2]*u*(B0+P[2]*u*u)-(3*P[2]**2+k)*LL-(h0+(3*P[2]**2+k)*u)*3*u*u
+        deriv=3*JJ*JJ*Jd+12*k**3*LL**3*u*u if k else Jd
+        assert deriv%pp
+        powers_true+=1
+        print(dict(actual_prime_square=pp2,linear=k,source=P,target=X,
+                   prime_base_fibres=len(lo),prime_square_fibres=len(hi)))
+    print(dict(genuinely_contained_true_prime_square_samples=powers_true))
