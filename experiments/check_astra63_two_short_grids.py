@@ -108,6 +108,60 @@ def modular_product_gram():
         print("true field product Gram rows", p, len(rows))
 
 
+def late_native_source_fibres():
+    p = 11
+    X = tuple(range(-7, 9)) + (11,22,33,44,55,66)
+    f = lambda x: x**3+x
+    occupancy = defaultdict(int)
+    scores2 = defaultdict(int)
+    for x in X:
+        occupancy[x % p] += 1
+    for x,y in product(X, repeat=2):
+        scores2[f(x)+f(y)] += 1
+    T4 = sum(m*m for m in scores2.values())
+    groups = defaultdict(list)
+    for x,y,z,w in product(X, repeat=4):
+        t = (f(x)+f(y))%p
+        R,S = (x-y)%p, (x+y)%p
+        if not t or not R or not S:
+            continue
+        c = f(x)+f(y)+f(z)+f(w)
+        # Deliberately uses both untouched exact roots; no raw cap.
+        j = 1 + (x + 2*y + 3*z + 5*w) % (p-1)
+        A = (3*j*R)%p
+        groups[c,t].append((x,y,z,w,R,S,A))
+    Etotal = 0
+    sample = []
+    for (c,t),L in groups.items():
+        e = defaultdict(int)
+        source = defaultdict(int)
+        target = defaultdict(int)
+        for x,y,z,w,R,S,A in L:
+            e[tuple(sorted((x%p,y%p)))] += 1
+            source[A,A*S%p] += 1
+            target[R,R*S%p] += 1
+        E = sum(m*m for m in e.values())
+        assert sum(m*m for m in source.values()) <= E
+        assert sum(m*m for m in target.values()) <= E
+        Etotal += E
+        if len(L) > 4 and len(sample) < 30:
+            sample.append((L,source,target))
+    assert max(occupancy.values()) >= 6
+    assert Etotal <= 2*T4*(sum(x*x for x in occupancy.values())**2)
+    assert sample
+    for L,Amap,Bmap in sample:
+        direct = defaultdict(int)
+        compressed = defaultdict(int)
+        for a,b in product(L, repeat=2):
+            direct[(a[6]*b[4]*(b[5]-a[5]))%p] += 1
+        for (u,v),m in Amap.items():
+            for (q,l),n in Bmap.items():
+                compressed[(u*l-v*q)%p] += m*n
+        assert direct == compressed
+    print("arbitrary late genuine native rows: score blocks =",len(groups),
+          "strict true residue multiplicity =",max(occupancy.values()), "tested phase histograms =",len(sample))
+
+
 if __name__ == "__main__":
     X = (1, 2, 4, 6, 7, 9, 10, 12, 14, 17, 18, 19, 20, 22, 24, 26, 28)
     # Genuine nonzero true lag 6552: (12,10),(24,20) vs (9,1),(18,2).
@@ -122,3 +176,5 @@ if __name__ == "__main__":
     product_decoder(lambda x: 2*x**3+3*x**2-5*x+1, tuple(range(-9, 9)))
 
     modular_product_gram()
+
+    late_native_source_fibres()

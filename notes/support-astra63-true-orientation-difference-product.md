@@ -190,71 +190,144 @@ balanced scale this is **one-sided**; applying the operator norm to
 both layers only gives a sixth-scale error. It supplies dispersion
 of this mark but does not solve the required early paired menu.
 
-## Same-prime binary match when early frequencies per touched pair are few
+## Same-prime binary match with arbitrary true source frequencies: no raw cap
 
-A restricted continuation of the previous bound keeps the actual
-native binary match \(t=\sum f(\text{the touched pair})\bmod p\)
-between the four positive source roots and four negative target
-roots. At each source one may select a nonzero \(j\), using the
-original source but before seeing the target. Assume that for
-each fixed residue pair of touched source roots at most \(J\)
-values of \(j\) are used as its other two roots vary. Thus an
-arbitrary choice after two touched roots is permitted (with their
-raw lifts, paying at most \(B^2\)), not an arbitrary choice after
-four roots without a bound on \(J\).
+Keep the actual native binary match \(t=\sum f(\text{the touched
+pair})\bmod p\) between four positive source roots and four
+negative target roots. The two remaining scores match modulo
+\(p\) automatically because the full score \(c\) is an **exact
+integer equality**. The same true factorable crossed-lag phase
+\(e(dv)\) is allowed. Apply the argument with arbitrary separately
+bounded source and target weights: it does not assert the same
+bound for an arbitrary weight depending jointly on both owners.
 
-Assume \(p\) is sufficiently large in terms of \(f\), omit
-\(r=0\) and \(s=0\) modulo \(p\), and omit the finitely many
-singular binary values \(t\). These omissions are part of the
-statement. In normalized depressed cubic coordinates the actual
-binary curve is \(E_t:4t=S(S^2+3r^2+4\kappa)\). Also require
-that \(S=0\) (or the corresponding fixed inflection-centred
-sum before normalization) does not occur. This is automatic
-on the smooth native \(t\ne0\) here.
-
-For a fixed \(t\), group a source using
-\((A,A S)\), \(A=3j r\). There are \(O(Jp)\) such source labels:
-\(S\) and \(t\) determine the unordered residue pair to at most one
-choice, since the coefficient of its product in the cubic binary
-sum is a unit. The target labels are the actual \(E_t\) points
-\((r',S')\), \(r'\ne0\), with projected coordinates
-\((r',r'S')\), injective. The row Gram matrix for this restricted
-finite Fourier matrix has \(O(p)\) diagonal and \(O_f(\sqrt p)\)
-off diagonal. For distinct rows the off diagonal is the sum on
-\(E_t\) of a nontrivial additive character of \(a r'+b r'S'\).
-If \(b\ne0\), this has a double pole at an infinity with
-\(S'\ne0\); if \(b=0\), it has a simple pole there. These orders
-are prime to \(p\), so the one-variable Weil bound applies on
-the smooth projective model, with only boundedly many excluded
-points. The distinct-pole argument is over the algebraic closure
-and does not presume that all infinity points are rational.
-Gershgorin, and separately the full finite Fourier norm, give
+After seeing the whole actual source \(P\), allow any arbitrary
+nonzero \(j(P)\bmod p\). In normalized depressed coordinates put
+\(r=P_0-P_1,\ S=P_0+P_1,\ A=3j(P)r\bmod p\).
+The phase tested on the touched target pair \(Q_0,Q_1\) is
 \[
-                  \|K_t\|_{\rm op}\ll_f
-                      \min\{p,\sqrt{p+Jp^{3/2}}\}.
+ K_{(A,AS),(r',S')}=e_p(A r'(S'-S)),
+       \qquad r'=Q_0-Q_1,\quad S'=Q_0+Q_1 .
 \]
+This is the product of the two raw differences and the difference
+of their true same-sign raw sums, up to weight \(3j\).
+Assume \(p\) is sufficiently large in terms of \(f\); omit
+\(r=0\) or \(r'=0\) modulo \(p\), and omit the finitely many
+singular native binary values \(t\), including the normalized
+\(t=0\). These are explicit exclusions. The exact same
+geometry follows after an invertible affine change from any
+fixed integral cubic, at all primes outside the fixed conductor.
 
-Group source true angular amplitudes by these labels and \(t\),
-then integrate their squared norm over original real \(\theta\).
-Equality of labels implies equality of \(S\) modulo \(p\), since
-\(A\ne0\). Along with \(t\) this forces the same unordered residue
-prefix, with at most \(2B^2\) raw alternatives. Once the two
-physical prefixes are fixed, equality of total integer source
-score costs at most \(T_4\), by Cauchy for the two complementary
-pair-score lists at a prescribed true integer shift. Therefore
-the integrated source norm squared is at most \(L n^4B^2\),
-uniformly over the choice of \(j\). The target pair's squared
-raw amplitude across all \(t\) is at most \(n^2B^2\) pointwise.
-The last two target roots supply \(\overline{F^2}\), of
-\(L^2\) norm \(\le Ln\). All phase arguments are actual integer
-scores; Cauchy gives the exact-conservation **unnormalized**
-modular marked numerator
+Let \(i=(c,t)\) index each **exact** full score and modular binary
+score fibre. Write \(r_i\) for the number of actual four-root
+owners in that fibre, after the indicated regularity tests,
+and \(W=\sum_i r_i^2\). Define \(E_i\) as the sum of squared
+owner counts in the unordered two-root raw residue-prefix
+classes of that fibre. The same \(E_i\) also majorizes both
+the grouped source and the grouped target squared amplitude
+norms with independent weights of modulus at most one.
+The decisive global bound is
 \[
-           \ll L n^4 B^2 \min\{p,\sqrt{p+Jp^{3/2}}\}.
+             \sum_i E_i \le 2 T_4\bigg(\sum_{a\bmod p}n_a^2\bigg)^2,
+             \qquad n_a=|\{x\in A:x\equiv a\bmod p\}|.            \tag{3}
 \]
-For a balanced prime and \(J=n^\gamma\), this beats
-\(T_8/p\) when \(\delta>3/4+\gamma/2\), if the usual old proper
-stock supplies that marked scale. No cutoff on real angles was
-used. For arbitrary four-root adaptation the source rows may
-fill the two-dimensional space, and this proof then only recovers
-the full Fourier norm \(p\), without the required marked saving.
+Indeed first fix the two actual touched prefixes whose unordered
+raw residue classes agree. Their actual score difference is now
+fixed. Their two complementary actual pair sums must differ by
+that integer; the shifted binary-pair list correlation is at
+most \(T_4\) by Cauchy, including a reflected or exceptional
+complementary score. Finally the number of raw ordered prefix
+pairs with common unordered residue pairs is at most
+\(2(\sum n_a^2)^2\). Thus no per-residue raw cap and no exclusion of
+complementary true central sum is required for (3).
+
+In one fibre \(i\), merge all source rows with the same
+\((A,AS)\) to get coefficients \(\alpha_\rho\). Since \(A\ne0\)
+there, the grouped vertex fixes \(S\bmod p\). On the native
+curve
+\[
+                          E_t:4t=S(S^2+3r^2+4\kappa),
+\]
+\(S\ne0\) because \(t\ne0\), and \(S,t\) fix the unordered
+root pair uniquely modulo \(p\). Hence
+\(\sum_\rho|\alpha_\rho|^2\le E_i\) irrespective of how late
+\(j(P)\) was selected; also \(\sum_\rho|\alpha_\rho|\le r_i\).
+On the target side group each physical pair by its residue
+point \((r',r'S')\) (injective as a map of ordered residue
+pairs when \(r'\ne0\)); its vector \(b\) satisfies
+\(\|b\|_2^2\le E_i\).
+
+For distinct source rows the Gram entry is the complete sum over
+the target \(E_t\) of a nontrivial character of
+\(a r'+b r'S'\), with boundedly many affine exclusions.
+If the coefficient of \(r'S'\) is nonzero there is a double pole
+at either of the infinities with \(S'\ne0\); otherwise there is
+a simple pole there. In projective coordinates the roots at
+infinity satisfy \(S'(S'^2+3r'^2)=0\), are simple in the local
+curve chart, and the two with \(S'\ne0\) also have \(r'\ne0\).
+The argument holds over the algebraic closure, and the pole
+orders are prime to \(p\), so Weil gives \(O_f(\sqrt p)\).
+The diagonal Gram terms are \(O_f(p)\). Thus the actual
+vector, despite using arbitrary late rows, satisfies
+\[
+ \left\|\sum_{\rho}\alpha_\rho K_\rho\right\|_2^2
+            \ll_f p E_i+\sqrt p\,r_i^2 .
+\]
+Multiply by \(\|b\|_2\le\sqrt{E_i}\), sum over the true fibres,
+and use Cauchy on the cross term. This proves the unnormalized
+old marked bound
+\[
+                  |J(d)|\ll_f
+                  \sqrt p\sum_i E_i
+                    +p^{1/4}\sqrt{W\sum_i E_i}.                 \tag{4}
+\]
+No angular cutoff was used. In particular no unverified
+interchange has replaced the original integer equality by a
+real-angle band integral.
+
+On a dense balanced bank \(p\asymp n\), for almost all primes
+\(\sum n_a^2\ll Ln\) by true integer divisor averaging on raw
+differences and the \(n\) exact raw diagonals. Also
+\(W\ll L(T_8/p+n^4)\) for almost all such primes, using the
+literal prime divisors of nonzero differences of the touched
+binary scores. Its true exact-score-diagonal exception costs
+at most \(T_4^2\): the touched and complementary true binary
+scores agree separately. Therefore when \(T_8\ge n^{5+\delta}\),
+(4) is
+\[
+             \ll L\big(n^{9/2}+n^2p^{1/4}\sqrt{T_8/p}\big).
+\]
+This beats a supplied **unnormalized** native real winner of
+size \(T_8/(Lp)\) by a fixed power when \(\delta>1/2\).
+It gives neither this cancellation for all fixed \(\delta>0\)
+nor any early secant menu or proof of the unrestricted upper.
+The use of true \(c\) fibres is important: it lets the late source
+reading be arbitrary without assuming two-root adaptation.
+
+For comparison one obtains a power saving for every \(\delta>0\)
+on the same old \(p\) match with an **independent, different**
+small-modulus score probe. Take \(q\asymp n^{\delta+\eta}\),
+\(0<\eta<\min(\delta,1-\delta)\), and a fixed nonzero Fourier
+multiplier \(u\bmod q\); the test phase is \(e_q(u D_P D_Q)\),
+where \(D_P=f(P_0)-f(P_1)\) and similarly for \(Q\), not the raw
+secant product above. Keeping the true \((c,t)\) fibres, a
+literal divisor average over \(q\) gives
+\[
+ \sum_{i,a\bmod q}\#\{P\in i:D_P\equiv a\bmod q\}^2
+                      \ll L(W/q+n^4)
+\]
+on a typical bank, after removal of the \(O_f(1)\) raw
+nonmonotone equal-score exceptions if needed. Indeed a nonzero
+difference of true \(D\)'s has \(L\) prime visibility. For
+exact nonzero \(D\) equality, the ordered cubic chord has
+\(L\) representations (binary difference divisor). Sum over
+the two actual prefixes specifying such a common nonzero
+\(D\), with at most \(Ln^2\) choices, and bound complementary
+exact-pair-score correlation by \(T_4\); thus total \(Ln^4\).
+At \(D=0\) and injective scores the touched pair is literally
+equal-root; treat this separately or omit it in the probe.
+The finite one-dimensional Fourier norm \(\sqrt q\) and
+Cauchy over the true \(i\)'s now give \(L n^4\sqrt q=o(T_8/(Lp))\).
+This alternative probe is not a bound on the old native
+secant reading: the independent prime and the *score*
+difference in its operand are essential to this argument.
