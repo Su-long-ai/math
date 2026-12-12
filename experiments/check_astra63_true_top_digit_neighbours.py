@@ -194,10 +194,60 @@ def test_one_common_angle_alphabet():
                      "unit_keys":len(unit),"genuine_k2_cubes":C2,"actual_H_examples":value})
     print("one_actual_high_alphabet_native_keys",len(selected),data)
 
+
+def test_short_parabola_shadow_only():
+    """A common residue menu and cube exclusion do not force true score lifting."""
+    from itertools import combinations_with_replacement
+    from random import Random
+    p,m,ell=1000003,21,5
+    H=m*m
+    width=p//(3*ell)
+    rng=Random(49010836536)
+    direct=[]
+    strict_witness=None
+    for r in (2,3,11,19,37,43):
+        B=3*r
+        parts=defaultdict(list)
+        for u in range(p):
+            if 1<=(B*u*u)%p<=H:
+                parts[u//width].append(u)
+        C=max(parts.values(),key=len)
+        if len(C)<m:
+            continue
+        for trial in range(15):
+            U=sorted(rng.sample(C,m))
+            raw=[(u-v)%p for u,v in product(U,repeat=2) if u!=v]
+            if len(set(raw))==len(raw):
+                break
+        else:
+            continue
+        assert max(U)-min(U)<width
+        vals=[(B*u*u)%p for u in U]
+        assert all(1<=v<=H for v in vals)
+        score=lambda u: (r+p*u)**3+2*(r+p*u)
+        seen={}
+        for word in combinations_with_replacement(U,6):
+            S1=sum(word)
+            S2=sum(B*u*u%p for u in word)
+            D=sum(score(u) for u in word)
+            owner=seen.setdefault((S1,S2),(D,word))
+            if D!=owner[0]:
+                diff=D-owner[0]
+                assert diff%p**3==0 and diff!=0
+                strict_witness=(r,owner[1],word,diff)
+                break
+        direct.append((r,len(C),max(U)-min(U),len(raw)))
+        if strict_witness and len(direct)>=2:
+            break
+    assert len(direct)>=2
+    assert strict_witness
+    print("modular_short_parabola_true_boundary",direct,strict_witness)
+
 if __name__=="__main__":
     for p,h in ((5,2),(7,2),(5,3)):
         for b in (0,2):
             run(p,h,b)
     test_common_menu_and_real_arcs()
     test_one_common_angle_alphabet()
+    test_short_parabola_shadow_only()
     print("PASS: actual nested Fourier means, shifted binary ledger, and common digit menu")
