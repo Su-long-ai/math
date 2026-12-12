@@ -1,5 +1,5 @@
 # Secant algebra line
 
-- Current claim: exact and independently modular three-orientation receiver of degree 24, plus same-original-book crossed transversality. See [checkpoint](checkpoints/astra63-secant-algebra-01.md).
-- Obstruction: a bounded fiber cannot be converted into a small menu or a global upper without another argument.
-- Next: test a true angular identity or determinant cut that pays the dispersed parameter word, keeping the original prime and real lifts explicit.
+- Proofs: [three exact readings](notes/astra63-three-true-secant-readings.md) and [unramified prime-power lifting](notes/astra63-unramified-prime-power-secant-decoder.md).
+- Obstruction: the physical shifted-grid capacity still includes the full exact diagonal at all depths; a bounded fibre alone does not prove a useful menu or a global upper.
+- Next: find a depth-sensitive signed receiver on the same original record or a direct absolute count of the dispersed true triples.

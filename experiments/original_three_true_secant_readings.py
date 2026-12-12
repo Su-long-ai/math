@@ -215,3 +215,121 @@ for ell,b in product((7,11,13,17,19,23),(-5,0,2)):
 assert owners >= 50 and total >= 10000
 print({"accepted_sources":owners,"true_scalar_level_words":total,
        "largest_three_reading_fibre":largest})
+
+# At a true deep p^3 offset, invert three actual readings without
+# picking a new binary mark or counting an arbitrary raw lift.
+from itertools import permutations
+
+ALL_PERMS = tuple(permutations(ID))
+
+
+def scalar_echelon(mat, q):
+    x = [[v%q for v in row] for row in mat]
+    pivots = []
+    r = 0
+    for j in range(len(x[0])):
+        i = next((i for i in range(r,len(x)) if x[i][j]), None)
+        if i is None:
+            continue
+        x[i],x[r] = x[r],x[i]
+        w = pow(x[r][j],-1,q)
+        x[r] = [w*y%q for y in x[r]]
+        for k in range(len(x)):
+            if k != r:
+                w = x[k][j]
+                x[k] = [(a-w*b)%q for a,b in zip(x[k],x[r])]
+        pivots.append(j)
+        r += 1
+        if r==len(x):
+            break
+    return r,x,pivots
+
+
+def target_gate_rows(z):
+    w,x,y,v = z
+    return [
+        [y+v,y+v,w+x,w+x],
+        [x+v,w+y,x+v,w+y],
+        [x+y,w+v,w+v,x+y],
+        [2*w*(y-v),-2*x*(y-v),-(w*w-x*x),w*w-x*x],
+    ]
+
+
+def deep_example(b):
+    bin = {}
+    for x in combinations(range(1,43),4):
+        c0 = score(x,b)
+        for y in bin.get(c0,()):
+            if len(set(x+y)) != 8:
+                continue
+            for i,j in combinations(range(4),2):
+                for k,l in combinations(range(4),2):
+                    p = (x[i],x[j],-y[k],-y[l])
+                    q = tuple(y[m] for m in range(4) if m not in (k,l)) + tuple(-x[m] for m in range(4) if m not in (i,j))
+                    c = score(p,b)
+                    if not c or not sum(p):
+                        continue
+                    assert c == score(q,b)
+                    if not (lag := beta(p,b)-beta(q,b)):
+                        continue
+                    ss = [move(p,s) for s in ALL_PERMS]
+                    for ell in spread_primes(lag):
+                        if not 23<=ell<=401 or not sum(p)%ell or not bin_good(c,beta(p,b),b,ell):
+                            continue
+                        if len({u%ell for u in p})!=4 or len({u%ell for u in q})!=4:
+                            continue
+                        if scalar_echelon(target_gate_rows(q),ell)[0] != 4:
+                            continue
+                        if not all(mod_parameter(s,q,ell) is not None for s in ss):
+                            continue
+                        return p,q,c,ell,ss
+        bin.setdefault(c0,[]).append(x)
+    raise AssertionError(f"no deep fixture for {b=}")
+
+
+def modular_fraction(x,m):
+    return x.numerator*pow(x.denominator,-1,m)%m
+
+
+def jac_row(s,t,b,h,p):
+    k = (b*pow(3,-1,p)*(h+2))%p
+    return [(2*x*y+h*x*x+k)%p for x,y in zip(s,t)]
+
+
+def level_residual(a,h,z,b,c,m):
+    g = pow(3,-1,m)
+    return (sum(x*y*y+(h*x*x+b*g*(h+2))*y for x,y in zip(a,z))
+            + b*g*(2*h+1)*sum(a)-(h+1)*c)%m
+
+
+for b in (0,2):
+    p,q,c,ell,ss = deep_example(b)
+    assert (beta(p,b)-beta(q,b))%ell==0
+    hh = [1/actual_parameter(s,q)-1 for s in ss]
+    grad = [3*x*x+b for x in q]
+    assert any(x%ell for x in grad)
+    jr = [jac_row(s,q,b,modular_fraction(h,ell),ell) for s,h in zip(ss,hh)]
+    assert scalar_echelon(jr,ell)[0]==4
+    for ids in combinations(range(len(ss)),3):
+        J = [grad]+[jr[i] for i in ids]
+        if scalar_echelon(J,ell)[0]==4:
+            break
+    else:
+        raise AssertionError("no actual three-reading frame")
+    m = ell**3
+    lift = [v%ell for v in q]
+    for j in (1,2):
+        r = ell**j
+        err = [(score(lift,b)-c)%m]
+        err += [level_residual(ss[i],modular_fraction(hh[i],m),lift,b,c,m) for i in ids]
+        assert all(e%r==0 for e in err)
+        _,res,pivs = scalar_echelon([row+[-e//r] for row,e in zip(J,err)],ell)
+        assert pivs == [0,1,2,3]
+        lift = [a+r*row[-1] for a,row in zip(lift,res)]
+        assert lift == [v%(r*ell) for v in q]
+    assert (score(lift,b)-c)%m==0
+    assert all(level_residual(ss[i],modular_fraction(hh[i],m),lift,b,c,m)==0 for i in ids)
+    print({"b":b,"deep_same_native_p":ell,"source":p,"target":q,
+           "read_frame":[ALL_PERMS[i] for i in ids],
+           "h_mod_p_cubed":[modular_fraction(hh[i],m) for i in ids],
+           "target_mod_p_cubed":lift})
