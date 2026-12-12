@@ -1,0 +1,17 @@
+name: Nonvertical exact shift curves
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-exact-chord-curves.md'
+      - 'experiments/original_exact_chord_curves.py'
+      - '.github/workflows/original-exact-chord-curves.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_exact_chord_curves.py
