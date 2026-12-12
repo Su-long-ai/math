@@ -113,4 +113,70 @@ By the minmax principle the mixed actual kernel has at most two eigenvalues abov
 
 Comparable small tags (both individual masses \(O(e)\), \(e=\pi_*(D_{\rm tag})\)) also have a genuine exactly-one stock \(\gg eJ(w)\), since the smaller exponent \(8/q\) is strictly above four and eight-slot multilinear Hölder is available for \(J\). The global self error only gives nonzero tagged stock from this argument when the tag mass dominates that error; it has not been made uniform down to single tiny weights. These are weighted arithmetic transitions, not arbitrary moduli chosen after a target or an automatic short secant-parameter array.
 
+## 4. The auxiliary floor is negligible on bounded real tests
+
+The possible second large eigenvalue can in fact be removed for **bounded** physical tests, after choosing an ordinary true ratio-extremizing alphabet once. No low-fold or near-full hypothesis enters.
+
+Fix \(0<\eta_0<\delta\) and first replace the original alphabet by a subalphabet maximizing \(T(1_C)/|C|^{5+\eta_0}\). Relabel its cardinality by \(n\); it still has \(T(1_A)\ge n^{5+\delta}\). Put \(\mathcal M=T(1_A)/n^5\). Thus for every \(D\subset A\) and every weight \(z\) on it,
+\[
+            T(z)\le L\mathcal M (|D|/n)^{\eta_0}\|z\|_{p_0}^8.          \tag{6}
+\]
+To verify the weighted statement, pass to \(|z|\), normalize its \(p_0\)-norm, dyadically split into \(O(\log n)\) comparable nonnegligible layers, and use the eighth-norm triangle inequality and the indicator bound on each layer. The tail with individual weights below \(n^{-C}\), for a sufficiently large fixed \(C\), is harmless by its \(\ell^1\) norm. No order structure of \(A\) is needed here.
+
+Use \(\lambda=P n^\eta/\mathcal M\) instead of the floor used in §3, and normalize the maximizing weights by \(\|w\|_{p_0}=1\). The indicator floor is still \(o(1)\), the maximum is \(\gg\mathcal M\), and \(t_*=\lambda\|w\|_q^8\) obeys
+\[
+                              t_*\le n^{-c_0}                          \tag{7}
+\]
+with a fixed \(c_0>0\). Here is a direct proof. By multilinear Hölder on the mixed norm and the stationary marginal from §3,
+\[
+ \pi_*(D)\le \left(J(w1_D)/J(w)\right)^{1/8},\qquad
+ \frac{J(w1_D)}{J(w)}
+      \le L(|D|/n)^{\eta_0}+L n^{-\eta}\frac{t_*}{1+t_*}.              \tag{8}
+\]
+The first inequality uses the term with one tagged slot (not necessarily exactly one); the second follows from (6) on nonzero lags and the true floor on the zero lag.
+
+Suppose \(t_*\ge n^{-\zeta}\), for a small positive \(\zeta\) to be chosen. Then
+\[
+                \|w\|_q^q\ge n^{-q(1+\sigma+\eta+\zeta-\delta)/8}.
+\]
+Choose \(a<1/p_0\) such that
+\[
+                  a(q-p_0)>q(1+\sigma+\eta+\zeta-\delta)/8.
+\]
+This is possible with fixed margin by the parameter restriction in §3, first choosing \(\zeta\) small. The set \(D=\{x:w_x\ge n^{-a}\}\) has \(|D|\le n^{a p_0}=n^{1-c_1}\). Its complement has \(q\)-weight at most \(n^{-a(q-p_0)}\), since \(\sum w_x^{p_0}=1\). Hence \(\pi_q(D)=1-o(1)\), so the mixture law gives \(\pi_*(D)\gg n^{-\zeta}\). Yet (8) gives \(\pi_*(D)\le n^{-c_2}\) for \(c_2>0\) depending only on fixed margins. One can choose \(a\) with margin at \(\zeta=0\) and then \(\zeta\) smaller than \(c_2\) while preserving that margin. This contradiction proves (7). In particular the self carries a power-small fraction of \(J\) on the optimum, without assuming evenly distributed weights.
+
+For any bounded \(b\) now impose only \(\mathbb E_{\pi_*}b=0\), not the two separate zero means. Let \(K\) denote the stationary kernel of \(({\cal A}+{\cal B})/(2J)\). For \(r=p_0,q\) the summed real/imaginary second derivative of its denominator component, divided by \(\|w\|_r^8\), is exactly
+\[
+         8\big[r\mathbb E_{\pi_r}|b|^2
+                         +(8-r)|\mathbb E_{\pi_r} b|^2\big].
+\]
+The denominator's total first derivative remains zero by the single centered mixture condition. In the mixture the \(q\) component has weight \(O(t_*)\), and the \(p_0\) mean is \(-t_*\mathbb E_{\pi_q}b\). The same calculation as (5) therefore gives
+\[
+       \langle b,Kb\rangle_{\pi_*}
+          \le (1/5)\mathbb E_{\pi_*}|b|^2
+                            +O(n^{-c_0}\|b\|_{\infty}^2).             \tag{9}
+\]
+This need not be an operator-norm gap on extremely spiky \(b\). For bounded masks, \(K\) preserves the centered sup norm and \(K^2\preceq K\). Iterating (9) yields
+\[
+              \|K^k b\|_{L^2(\pi_*)}
+                \le 5^{-k/2}\|b\|_{L^2(\pi_*)}
+                       +O(n^{-c_0/2}\|b\|_{\infty}).
+\]
+Thus bounded masks mix in \(O(\log n)\) steps up to a fixed power. This is one Markov chain of original weighted word registrations, not simultaneous restrictions on a single word.
+
+## 5. Almost-flat actual weights and a proper original word chain
+
+From (8) and (7), any subset of cardinality at most \(n^{1-\gamma}\) carries \(p_0\)-mass at most \(n^{-c(\gamma)}\) for every fixed \(\gamma>0\) (use \(\pi_{p_0}\le(1+t_*)\pi_*\)). The set of weights \(w_x>n^{-(1-\gamma)/p_0}\) has at most \(n^{1-\gamma}\) roots, hence power-small mass. The set of weights below \(n^{-(1+\gamma)/p_0}\) also has mass at most \(n^{-\gamma}\), simply by cardinality. Thus the genuine band
+\[
+               n^{-(1+\gamma)/p_0}\le w_x
+                                   \le n^{-(1-\gamma)/p_0}
+\]
+holds all but a power-small original root mass for each such \(\gamma\). Removing words touching any discarded root costs a power-small fraction of \(J\) by eight-slot mixed Hölder and (8). One can also state a single subpower comparability band by slow diagonalization. The same old optimizer is still used for (9); the retained band is not claimed to be a new exact maximizer.
+
+In the cubic project, repetition and strict proper-subsum exceptions have unweighted global count \(\le L n^5\) (with the stipulated score normalization; see the [true bank extremizer](../checkpoints/original-common-bank-exact-singleton-native-extremizer.md) and the proper culling there). For nonzero original lag the normalized prime divisor factor is at most \(L\) per true word. On a fixed almost-flat band with \(5\gamma<\delta\), its eight-weight product is at most \(n^{-5+5\gamma}\). Thus these improper words also cost a power-small fraction of the weighted \(J\ge c\mathcal M\). The zero-lag portion was already removed using (7). In particular the weighted law defining the two actual transition types differs in total variation by \(n^{-\Omega(1)}\) from its restriction to proper original words on the same actual retained alphabet and native bank.
+
+For precision, conditionalizing the stationary pair law by retaining those original words gives a new stationary pair law with marginal \(\pi'\), and hence an actual reversible root kernel \(K'\). It need not inherit positive semidefiniteness. If the discarded word mass is \(\epsilon\), then both pair and marginal laws change by at most \(\epsilon\), so
+\(\sum_x\pi_*(x)\|K(x,\cdot)-K'(x,\cdot)\|_{\mathrm{TV}}\le2\epsilon\)
+(extend \(K'\) outside its support arbitrarily). Compare path distributions by replacing transitions after an original stationary prefix, and last compare initial marginals. This costs \(O(k\epsilon)\) in total variation for a path of \(k\) transitions. Consequently the bounded-mask mixing conclusion at logarithmic length holds also for the genuine **proper** word chain up to a fixed power; different edges may still carry different original words and primes. No step confuses this with a single original octet or a uniformly strong local correlation.
+
 The missing point remains a power-scale contradiction or useful lower for one restricted set of original signed modes. A supplied \(n^{-o(1)}\) relative high correlation may lie far below the constant ceilings in (2), (4), and (5). No unrestricted upper bound at the fifth exponent is claimed.
