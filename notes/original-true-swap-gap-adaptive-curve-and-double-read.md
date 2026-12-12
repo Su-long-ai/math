@@ -229,3 +229,47 @@ Write \(N_\rho(s)\) for the number of actual four-root shores in residue type \(
 However the unweighted inequality \(T_8(A)\le 3p^3D_p(A)\) is **not new and does not even need the three tag constraints**: for each true total score \(s\), all its residue quadruples solve the original score conservation modulo \(p\). As long as \(p\) does not divide the leading coefficient, any first three residues leave at most three choices for the fourth. Cauchy's inequality at each \(s\) gives the stated bound, for every fixed cubic, and no half-residue restriction is needed. The new part of §9 is its constant-size list per **four fixed source residues in a jointly tagged stock**, not the above aggregate estimate.
 
 At \(p\asymp n^{1/3}\), an \(Ln^4\) upper bound for \(D_p(A)\) would suffice. For its nonzero-score componentwise chord bank, the natural cardinality \(N_p\ll Ln^2/P\) gives only the elementary fourth-moment bound \(LN_p^3\), not \(Ln^4\). No such nontrivial upper bound for the full \(D_p\) is claimed here.
+
+## 12. General shifted-bin decoder and signed supply without row symmetry
+
+The three-tag decoder actually permits **arbitrary fixed shifts** in all three tags and works for every fixed cubic. After the ordinary integral depressing change \(z=3ax+b\), use the normalized score \(g(z)=z^3+\kappa z\). The tags in this paragraph are actual readings in those coordinates. At a prime \(p\nmid6a\), specify three shared discrepancies
+\[
+ t_X+t_Y=\tau_t,\quad u_X+u_Y=\tau_u,\quad r_X+r_Y=\tau_r
+                 \qquad\text{in }\mathbb F_p ,
+\]
+where \(t\) is the old first chord score. The actual score equality \(v_X+v_Y=0\) remains unchanged. The constants are fixed once for the sampled bin, independently of the four source roots, and need not vanish. The decoder only requires that not both source differences \(L_1,L_2\) vanish.
+
+Let \(S\) be the now-known raw sum of all targets, \(v,w=S-v\) the two cross-row target pair sums, and \(\alpha,\beta\) their respective raw differences. Let \(B_1,B_2\) be the two known cross-row pair score sums, prescribed by the true score equality and the first shifted tag. Assume
+\[
+ S B_1 B_2\ne0,\qquad 3S^2+16\kappa\ne0\quad\bmod p.         \tag{12}
+\]
+Then the fixed bin admits **at most \(64\)** ordered target residue quadruples per fixed four source residues, with no additional early tag values.
+
+Indeed \(v,w\ne0\) and cubing plus the linear term gives
+\[
+ U(v)=\alpha^2=\tfrac13(4B_1/v-v^2-4\kappa),\qquad
+ V(v)=\beta^2=\tfrac13(4B_2/w-w^2-4\kappa).
+\]
+Write \(D\) for the difference of the two known source sums. The gap tag is \(3u_X(L_1 m_X-L_2m_Y)+3\tau_u L_2m_Y=\tau_r\); explicitly,
+\[
+ (D+\tau_u-\alpha-\beta)
+ \big((L_1-L_2)(2v-S)+(L_1+L_2)(\alpha-\beta)\big)
+ +2\tau_u L_2(2v-S-\alpha+\beta)=4\tau_r/3.
+\]
+Substitute \(U,V\) for the two squares from the product \((\alpha+\beta)(\alpha-\beta)\). This is a linear expression \(a(v)\alpha+b(v)\beta=c(v)\) over \(\overline{\mathbb F}_p(v)\), with \(a,b\) affine and \(c\) having denominator dividing \(vw\) and numerator degree at most three.
+
+Both \(U,V\) are nonsquares by their simple poles at \(0,S\). Their product has a simple pole at one of those points unless
+\[
+                   4B_1=4B_2=S(S^2+4\kappa).
+\]
+In this last case the product is \(1/9\) times the product of the quadratics
+\[
+ v^2+Sv+S^2+4\kappa,\qquad v^2-3Sv+3S^2+4\kappa.
+\]
+They are distinct, monic, and each has nonzero discriminant by (12). They cannot share both roots; hence their product is nonsquare. Consequently \(1,\sqrt U,\sqrt V\) are linearly independent over \(\overline{\mathbb F}_p(v)\). The coefficients \(a,b,c\) cannot all vanish identically: if both affine coefficients \(a,b\) vanish, then \(L_1=L_2\ne0\) and \(D=0\), and \(c\) has the uncancelled simple \(U\)-pole at zero. Thus
+\[
+                   (c^2-a^2U-b^2V)^2-4a^2b^2UV
+\]
+is a nonzero rational function (the biquadratic norm of the asserted relation). Clearing \((vw)^4\) gives numerator degree at most \(16\). Each valid root \(v\) allows at most four ordered \((\alpha,\beta)\), giving \(64\).
+
+This version is compatible with **arbitrary genuine pre-filtered signed words**, without needing joint-label symmetry. On the original integer stock, first remove a fixed bounded set of small raw roots, if necessary, so all normalized coordinates have one sign, all normalized scores have that sign, and the actual target integers \(S,B_1,B_2,3S^2+16\kappa\) are nonzero. In the pure cubic positive case this nonvanishing is automatic. Literal repeated-source words can be removed at \(Ln^5\) in the power-excess regime. For typical primes selected from a genuine positive-power dyad before the shifted-bin choice, the loss from any of the now-nonzero anchor integers vanishing modulo \(p\) is power-small by divisor averaging on the original weighted stock, **uniformly in the physical displacement**. The same applies to the \(L_1=L_2=0\bmod p\) exception. For a given such \(p\), retain the original weights and angles, and partition by the three actual discrepancies modulo \(p\). At least one of the \(p^3\) bins carries the original signed numerator divided by \(p^3\) in its aligned real direction. Thus extra pre-filters need not preserve a row-swapping symmetry, and there is no need to select a raw half after seeing the angle. This argument does not warrant a claim about an arbitrary previously fixed exceptional \(p\), or lift the selected residue quadruples to small total integer multiplicity.
