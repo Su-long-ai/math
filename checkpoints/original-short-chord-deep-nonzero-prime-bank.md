@@ -2,7 +2,7 @@
 
 **Proved supplier on the critical near-sixth low-fold model; the unrestricted fifth-scale bound remains open.** Let \(f\) be a fixed integral cubic and \(X\subset[1,M]\) the actual roots, of size \(n\), with \(M=n^{2+o(1)}\), \(T_8=n^{6-o(1)}\) and \(|kS|\le n^{2+o(1)}\) for every fixed \(k\), \(S=f(X)\). As usual \(L=n^{o(1)}\) may change. A true signed four-slot score defect has coefficient \(\ll Ln^2\); nonzero binary score differences, and binary score sums after restriction to the positive cubic tail, have divisor multiplicity \(L\).
 
-Fix an integer \(h\ge4\), a fixed \(0<\beta<\min(1/2,1/(h-2))\), a dyad \(P\asymp n^\beta\), and put \(W=\lceil nP^2\rceil\). For a typical actual prime \(p\asymp P\), at least
+Fix an integer \(h\ge2\) and a fixed \(0<\beta<1/2\) with \((h-2)\beta<1\), a dyad \(P\asymp n^\beta\), and put \(W=\lceil nP^2\rceil\). For a typical actual prime \(p\asymp P\), at least
 \[
                  L^{-1}n^4 P^{3-h}                                      \tag{1}
 \]
@@ -15,7 +15,7 @@ Both \(D,d\) are nonzero, and \(p^h\mid d\). The four complementary original roo
 \[
                 L\,n/P^{h-2}.                                           \tag{2}
 \]
-At least one such \(d\) has original complementary coefficient \(C_4(-d)\ge n^{2-o(1)}\). For \(h\ge5\), using fixed \(\beta\) approaching \(1/(h-2)\) by a slow diagonal yields a **subpower** actual nonzero menu (2), two real chord lengths \(\ll n^{1+2/(h-2)+o(1)}\), and the same \(n^{2-o(1)}\) free coefficient. This is not a raw \(p^2\)-return claim for different raw classes.
+At least \(L^{-1}n/P^{h-2}\) actual nonzero keys in that menu have original complementary coefficient \(C_4(-d)\ge n^{2-o(1)}\). For \(h\ge5\), using fixed \(\beta\) approaching \(1/(h-2)\) by a slow diagonal yields a **subpower** actual nonzero menu (2), two real chord lengths \(\ll n^{1+2/(h-2)+o(1)}\), and the same \(n^{2-o(1)}\) free coefficient. This is not a raw \(p^2\)-return claim for different raw classes.
 
 ## 1. The true short score stock, before choosing a native prime
 
@@ -61,7 +61,7 @@ Let the guarded-pair count at a true defect \(d\) be \(Q_p(d)\). The raw nonzero
 * If two guarded roots coincide, the chords lie in the same occupied cell. An opposite-sign repeat cancels leaving a fixed actual binary difference \(d\ne0\) and at most \(B\) choices for the repeated root. Price \(L n^2 B|K_p|\). A same-sign repeat gives \(2f(x)-f(y)-f(z)\equiv0\bmod p^h\). Choose \(x,y\) in one cell at cost at most \(nB\); the final \(z\) belongs to the original same raw \(p\)-class and admits at most one raw \(p^h\)-residue by the noncritical Hensel lift. Local true raw injection makes this at most one root. Testing the complementary quartet costs \(L n^3 B\), power-small for \(\epsilon\) below the slack. Bounding the last root only by \(1+W/p^h\) would lose just this slack.
 * The total guarded pair count, including all \(d\) in \(K_p\), is \(\le L nP|K_p|\): choose a true short chord, its partner score differs by a menu value, and divisor-many literal partners have that score. For internal free repetitions the true complementary quartet has at most \(Ln\) choices for each nonzero \(d\). For guarded/free common roots, fix such a guard root and then the same true signed triple on the free side has \(Ln\) choices, regardless of the signs of the common root. Thus all such repeats cost \(L n^2P|K_p|\).
 
-All margins are strict for fixed admissible \(\beta\), giving the proper nonzero ledger (1); the average free coefficient follows by dividing by \(L nP|K_p|\). In the diagonalized subpower statement take a sequence of fixed exponents \(\beta_j\uparrow1/(h-2)\) with corresponding strict error margins and use each only above its verified asymptotic threshold. No unjustified typical-prime claim with a changing exponent is required. Because a bounded-height nonzero \(d\) can be divisible by only divisor-many such \(p^h\), summing the bank yields at least \(P/n^{o(1)}\) distinct true deep keys (when taking one heavy key per good prime), not necessarily one common key across primes.
+All margins are strict for fixed admissible \(\beta\), giving the proper nonzero ledger (1). For each fixed \(d\), \(Q_p(d)\le L nP\), since the second chord's score is now fixed. Defects with free coefficient below \(n^{2-\delta}\) therefore contribute at most \(L n^{3-\delta}P |K_p|\) for any fixed \(\delta>0\), a power-small part of (1). As each remaining key contributes at most \(L n^3P\), at least \(L^{-1} n/P^{h-2}\) nonzero keys have the claimed high coefficient (let \(\delta\) shrink slowly). In the diagonalized subpower statement take a sequence of fixed exponents \(\beta_j\uparrow1/(h-2)\) with corresponding strict error margins and use each only above its verified asymptotic threshold. No unjustified typical-prime claim with a changing exponent is required. Because a bounded-height nonzero \(d\) can be divisible by only divisor-many such \(p^h\), summing the bank yields at least \(L^{-1}n/P^{h-3}\) distinct true heavy deep keys, not necessarily one common key across primes.
 
 ## 4. Optional raw return: same native color, potentially different real cells
 
