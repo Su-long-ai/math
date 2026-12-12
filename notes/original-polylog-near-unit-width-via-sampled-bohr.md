@@ -76,4 +76,38 @@ For fixed \(C_0\) and \(\eta>0\), take \(u_0=L^{-B_0}\) with \(B_0\) sufficientl
 
 For a possible strengthening, (4)--(5) at any *fixed* sufficiently small \(u_0\) give a chart of rank at most \(c(u_0)\log M+O(1)\), \(c(u_0)\to0\) as \(u_0\to0\), with volume \(O_{u_0}(1/|E|)\). Translating this into a fixed-deficit width estimate needs sharper occupancy in that rank range, including the still-unsolved cheap missing-modulus supply. The present proof does not assert such an occupancy result.
 
+## 4. A converse supply at individual cubic moduli
+
+The choice in (4) can be made so that **every** \(t\in P\) is exceptional in the sense of (3): it is the same event deleting all nonexceptional sampled scores. This is stronger than its cardinal bound. Define the actual translation overlap
+\[
+ \omega_E(\beta)=|E\cap(E-\beta)|.
+\]
+For any integer \(d\le M\), write \(D_d=|P\cap d^3\mathbb Z|\). Every one of these \(D_d\) integer scores has a witness \(1\le k\le K\) with \(|\widehat\mu(kt)|>\sqrt{u_0}\), and any one \(kt\) arises from at most \(K\) pairs of distinct scores and their chosen witnesses. As \(kt\) stays divisible by \(d^3\), the exact Fourier orthogonality formula yields
+\[
+\begin{aligned}
+ \sum_{a\bmod d^3}\omega_E(a/d^3)
+ &=d^3 |E|^2\sum_{m\in d^3\mathbb Z}|\widehat\mu(m)|^2\\
+ &\ge (u_0/K)d^3 |E|^2 D_d. 
+\end{aligned}
+\]
+The [one-modulus Hermite occupancy theorem](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-cubic-occupancy-hermite-physical-kernel.md) bounds the same actual root palette by
+\[
+ n\ll dD_d\exp\!\left(O\left((r+1)\log\!\left(2+
+                  \frac{\log(3M/d)}{r+1}\right)\right)\right).
+\]
+Thus the true overlap bank obeys
+\[
+ \sum_{a\bmod d^3}\omega_E(a/d^3)
+ \gg_{u_0} d^2 n|E|^2
+         \exp\!\left(-O\left((r+1)\log\!\left(2+
+                  \frac{\log(3M/d)}{r+1}\right)\right)\right).     \tag{7}
+\]
+
+For illustration suppose \(M\le n^{C_0}\), \(|E|\ge n^{-3+\eta}\), and \(u\le u_0\) where \(u_0>0\) is a sufficiently small **constant** depending on \(f,C_0,\eta,c\). Fix \(\eta/3<c<\eta/2\) and take any \(d\asymp n^{1-c}\). By (5), \(u_0\) can be chosen so the exponential cost in (7) is \(\ge n^{-\epsilon}\) for any preassigned \(\epsilon>0\). Therefore the normalized overlap sum is
+\[
+ |E|^{-1}\sum_{a\bmod d^3}\omega_E(a/d^3)
+                 \gg_{u_0} n^{\eta-2c-\epsilon}.
+\]
+If additionally \(|E| \ll n^{-3+\eta}\), then \(d^3|E|\ll n^{\eta-3c}=o(1)\), so this is strictly beyond the elementary pigeonhole condition for a single nonzero overlap. The conclusion also applies without this additional upper bound, where pigeonhole may already supply shifts. Writing \(j_d(\theta)=\sum_{a\bmod d^3}{\bf1}_E(\theta+a/d^3)\), the same calculation says \(\int_E j_d \gg |E|n^{\eta-2c-\epsilon}\), so some **one true grid fibre** has \(\gg n^{\eta-2c-\epsilon}\) actual points of \(E\). Their differences all give \(|F(a/d^3)|\ge(1-4u)n\) by the normalized \(\ell^2\) triangle inequality on the original phase vectors. Neither primitivity of these differences nor a power-small deficit is implied. In particular (7) is a structural requirement for a hypothetical wide fixed-deficit band, not a disproof of it.
+
 The [finite regressions](../experiments/original-polylog-near-unit-width-via-sampled-bohr.py) check the centered quadratic-lift readback exactly and the separate no-wrap and true high-pair estimates numerically where appropriate. The sampling, rank, and width estimates above are proved analytically, not extrapolated from the fixtures.

@@ -85,7 +85,19 @@ def quadratic_phase_chart():
         assert 1<accepted<131
         print("quadratic wrapped chart exact score readback",accepted)
 
+
+def actual_grid_fibres():
+    for grid,d in ((729,3),(512,2),(625,5)):
+        q=d**3
+        E={x for x in range(grid) if (x*x+5*x+3)%41<9}
+        bucket=Counter(x%(grid//q) for x in E)
+        v=sum(sum((x+a*(grid//q))%grid in E for x in E) for a in range(q))
+        assert v==sum(i*i for i in bucket.values())
+        assert max(bucket.values())*len(E)>=v>len(E)
+        print("original grid overlaps equal fibre squares",grid,d,v,len(E))
+
 if __name__ == "__main__":
+    actual_grid_fibres()
     quadratic_phase_chart()
     sampled_lifts()
     high_pair()
