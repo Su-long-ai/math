@@ -88,6 +88,26 @@ def product_decoder(f, X):
     print("exact orientation-product fibres", len(stats), "two-translation shapes", translated)
 
 
+def modular_product_gram():
+    for p in (5, 7, 11, 17):
+        rows = [(r, A) for r in range(1,p) for A in range(p)]
+        columns = rows
+        roots = [cmath.exp(2j*math.pi*u/p) for u in range(p)]
+        for u in (1, 2):
+            c = 3*u
+            for i, (r, A) in enumerate(rows):
+                for s, B in rows[max(0, i-3):i+4] + rows[:3]:
+                    hist = [0]*p
+                    for v, C in columns:
+                        hist[(c*v*((r-s)*C - r*A+s*B)) % p] += 1
+                    if r != s:
+                        assert len(set(hist)) == 1
+                    else:
+                        expect = p*(p-1) if A == B else -p
+                        assert abs(sum(h*z for h,z in zip(hist,roots)) - expect) < 1e-6
+        print("true field product Gram rows", p, len(rows))
+
+
 if __name__ == "__main__":
     X = (1, 2, 4, 6, 7, 9, 10, 12, 14, 17, 18, 19, 20, 22, 24, 26, 28)
     # Genuine nonzero true lag 6552: (12,10),(24,20) vs (9,1),(18,2).
@@ -100,3 +120,5 @@ if __name__ == "__main__":
     print("nonpure: proper, nonzero v, native matched, proper native nonzero A3 =", records)
 
     product_decoder(lambda x: 2*x**3+3*x**2-5*x+1, tuple(range(-9, 9)))
+
+    modular_product_gram()
