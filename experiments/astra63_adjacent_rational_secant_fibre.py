@@ -1141,3 +1141,83 @@ if __name__ == '__main__':
                 assert I<=bound+1e-8
                 tested+=1
     print(dict(actual_rotated_unit_slope_score_grids=tested))
+
+
+    # Veronese lift test on actual true signed cubic equalities. The
+    # real 2D stock (x,-x,y,-y) admits many prime-dependent FALSE
+    # parabola alignments, contrasted with a single genuine curve.
+    ell,D0=4,2
+    mons=tuple((a,b) for a in range(ell+1) for b in range(ell+1-a))
+    hh=D0*(ell+1)+1
+    zz=(1,-1,2,-2)
+    assert F(zz,2)==0
+    VS=lambda x,y:[x**a*y**b for a,b in mons]
+    def basis_rows(ar,p=None):
+        A=[[Q(x) for x in row] if p is None else [x%p for x in row]
+           for row in ar]
+        rk=0
+        cur=list(range(len(A)))
+        cls=[]
+        if not A:
+            return [],[]
+        for j in range(len(A[0])):
+            ii=next((i for i in range(rk,len(A)) if A[i][j]),None)
+            if ii is None:
+                continue
+            A[rk],A[ii]=A[ii],A[rk]
+            cur[rk],cur[ii]=cur[ii],cur[rk]
+            pv=A[rk][j]
+            A[rk]=[x/pv for x in A[rk]] if p is None else [x*pow(pv,-1,p)%p for x in A[rk]]
+            for i in range(rk+1,len(A)):
+                if A[i][j]:
+                    c=A[i][j]
+                    A[i]=[u-c*v for u,v in zip(A[i],A[rk])] if p is None else [
+                        (u-c*v)%p for u,v in zip(A[i],A[rk])]
+            cls.append(j)
+            rk+=1
+            if rk==len(A):
+                break
+        return cur[:rk],cls
+    def det_frac(M0):
+        M0=[list(map(Q,row)) for row in M0]
+        D=Q(1)
+        for j in range(len(M0)):
+            i=next((i for i in range(j,len(M0)) if M0[i][j]),None)
+            if i is None:
+                return Q(0)
+            if i!=j:
+                M0[i],M0[j]=M0[j],M0[i]
+                D=-D
+            c=M0[j][j]
+            D*=c
+            for i in range(j+1,len(M0)):
+                aa=M0[i][j]/c
+                M0[i]=[u-aa*v for u,v in zip(M0[i],M0[j])]
+        return D
+    Axy=tuple(product(range(1,25),repeat=2))
+    Ps=(5,7,11)
+    cuts={p:{(x,y) for x,y in Axy if (y-x*x-(p//2+1))%p==0} for p in Ps}
+    assert len(set(frozenset(cuts[p]) for p in Ps))==len(Ps)
+    false_lifts=true_lifts=0
+    for p in Ps:
+        xy=sorted(cuts[p])
+        assert all(F((x,-x,y,-y),2)==F(zz,2) for x,y in xy)
+        A=[VS(x,y) for x,y in xy]
+        rows,cls=basis_rows(A)
+        assert len(rows)>=hh
+        A1=[[A[i][j] for j in cls[:hh]] for i in rows[:hh]]
+        de=det_frac(A1)
+        assert de.denominator==1 and de and de%p==0
+        assert len(basis_rows(A,p)[0])<=D0*(ell+1)
+        for q in Ps:
+            if all(xy[i] in cuts[q] for i in rows[:hh]):
+                assert de%q==0
+        false_lifts+=1
+        actual_curve=tuple((x,x*x+1) for x in range(1,13) if (x+p)%4!=0)
+        assert all(F((x,-x,y,-y),2)==F(zz,2) for x,y in actual_curve)
+        A2=[VS(x,y) for x,y in actual_curve]
+        assert len(basis_rows(A2)[0])<=D0*(ell+1)
+        assert len(basis_rows(A2,p)[0])<=D0*(ell+1)
+        true_lifts+=1
+    print(dict(false_modular_curve_minors_with_true_integer_dependency_failure=false_lifts,
+               genuine_changed_subsets_of_a_rank_small_integer_curve=true_lifts))
