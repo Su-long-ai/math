@@ -48,7 +48,7 @@ def marked(p,b):
         src[z0,t]+=1
         reps.setdefault((z0,t),(x,y,z,w))
         targets[z0,t,w].append((x,y,z))
-    assert max(src.values())<=3*n*B*L
+    assert max(src.values(),default=0)<=3*n*B*L
     deleted=0
     quadchecks=0
     exact_targets=0
