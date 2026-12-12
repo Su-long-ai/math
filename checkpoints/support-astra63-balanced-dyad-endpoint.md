@@ -4,4 +4,6 @@
 
 **PROVED (actual residue entropy).** For \(p\asymp P\), \(n^{3/4+\eta}\le P\le\kappa n\), the same true endpoint has the natural per-prime parameter-pair entropy \(n/P\). Even a prime-aware \(J\)-pair menu covers only \(O(JP/n)\) of the proved lower count. This cannot rule out subpower menus at the strictly constant-comparable scale \(P\asymp n\).
 
-**OPEN.** Neither a fixed-excess contradiction nor a super-natural lower on fixed-source fixed-prime entropy follows. Next: find rare real one-source one-prime fibres whose entropy exceeds the constant-density-grid heuristic, or an upper that bars those heavy fibres for fixed \(f\) and arbitrary input.
+**PROVED (planted fixed-prime obstruction).** For each fixed \(\gamma<1/3\) a different primitive fifth-scale endpoint at exactly \(p=n\) has \(\gg n^\gamma\) same-cell sources each with \(\gg n^\gamma\) genuine integer targets and distinct parameter pairs. The entire final host is residue-injective at \(p\). The planted cell is negligible in the full moment and is not a global conjectural counterexample.
+
+**OPEN.** Neither a fixed-excess contradiction nor a super-natural lower on positive eighth-moment mass follows. Next: find rare real one-source one-prime fibres whose entropy exceeds the constant-density-grid heuristic, or an upper that bars those heavy fibres for fixed \(f\) and arbitrary input.

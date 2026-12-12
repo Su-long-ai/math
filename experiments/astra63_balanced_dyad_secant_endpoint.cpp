@@ -118,6 +118,9 @@ int main(){
     Row local_source{};
     int local_p=0;
     size_t local_readings=0;
+    std::vector<Row> transplanted;
+    Row transplanted_source{};
+    I transplanted_p=0;
     for(size_t i=0,j=0;i<v.size();i=j){
         for(j=i+1;j<v.size()&&v[j].c==v[i].c;++j){}
         if(j-i<3)continue;
@@ -169,6 +172,24 @@ int main(){
                 assert(++local_counts[p][key]<=36);
             }
             for(const auto& [p,by_pair]:local_counts){
+                std::set<I> used;
+                const Row& source=v[i+u].x;
+                for(I x:source)used.insert(mod(std::abs(x),p));
+                std::vector<Row> fan;
+                for(const auto& [pp,rs,target,c]:list)if(pp==p){
+                    std::set<I> rr;
+                    bool good=true;
+                    for(I x:target){
+                        I z=mod(std::abs(x),p); if(used.count(z))good=false;
+                        rr.insert(z);
+                    }
+                    if(!good||rr.size()!=4)continue;
+                    used.insert(rr.begin(),rr.end());fan.push_back(target);
+                }
+                if(fan.size()>transplanted.size()){
+                    transplanted=fan;transplanted_source=source;transplanted_p=p;
+                }
+
                 size_t ct=0;
                 for(const auto& [rs,m]:by_pair)ct+=m;
                 if(ct>max_local){max_local=ct; local_p=p; local_source=v[i+u].x;local_readings=by_pair.size();}
@@ -204,5 +225,37 @@ int main(){
              <<" at p="<<local_p<<" source";
     for(I x:local_source)std::cout<<" "<<x;
     std::cout<<"\n";
-    assert(full>0&&witness.size()>=2&&local_readings>=2);
+
+    assert(full>0&&witness.size()>=2&&local_readings>=2&&transplanted.size()>=2);
+    std::set<I> planted;
+    for(I x:transplanted_source)planted.insert(std::abs(x));
+    for(const auto& row:transplanted)for(I x:row)planted.insert(std::abs(x));
+    std::set<I> residues;
+    for(I x:planted)residues.insert(mod(x,transplanted_p));
+    assert(residues.size()==planted.size());
+    I k=0;
+    for(I q=transplanted_p+1;q<2*transplanted_p;++q){
+        bool prime=true;for(I d=2;d*d<=q;++d)if(q%d==0)prime=false;
+        if(prime && *planted.begin()%q!=0){k=q;break;}
+    }
+    assert(k);
+    std::set<I> final=planted;
+    for(I j=1;j<=transplanted_p;++j)
+        if(!residues.count(mod(k*j,transplanted_p)))final.insert(k*j);
+    I gg=0;residues.clear();
+    for(I x:final){gg=std::gcd(gg,x);residues.insert(mod(x,transplanted_p));}
+    assert(gg==1&&final.size()==size_t(transplanted_p)&&residues.size()==final.size());
+    for(const auto& y:transplanted){
+        assert(score(transplanted_source)==score(y)&&proper(transplanted_source,y));
+        Row sw=y;std::swap(sw[0],sw[1]);
+        Pair a,b;
+        assert(actual_read(transplanted_source,y,transplanted_p,a));
+        assert(actual_read(transplanted_source,sw,transplanted_p,b));
+    }
+    std::cout<<"primitive transplanted host n=p="<<transplanted_p<<" M="<<*final.rbegin()
+             <<"; witness-only roots "<<planted.size()<<"; residue-disjoint actual targets "<<transplanted.size()
+             <<"; source";
+    for(I x:transplanted_source)std::cout<<" "<<x;
+    std::cout<<"\n";
+
 }
