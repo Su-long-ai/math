@@ -21,6 +21,7 @@ on:
       - experiments/check_astra63_real_separable_owner_rows.py
       - experiments/check_astra63_late_target_secant_surfaces.py
       - experiments/check_astra63_native_late_quadratic.py
+      - experiments/check_astra63_true_sixfold_vertical.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,3 +48,4 @@ jobs:
       - run: python3 experiments/check_astra63_real_separable_owner_rows.py
       - run: python3 experiments/check_astra63_late_target_secant_surfaces.py
       - run: python3 experiments/check_astra63_native_late_quadratic.py
+      - run: python3 experiments/check_astra63_true_sixfold_vertical.py
