@@ -72,3 +72,19 @@ For zero left in (1), (2) and \(s\mid c\) give \(k\equiv \kappa c/(3a)\bmod s^2\
 There are at most \((m/s)n^{o(1)}\) squareclasses **globally across all good colours** by (2). Then (4) makes the exceptional deletion at most \(n^{3/4+o(1)}(m/s)^{7/8}\), power-small for \(\gamma\) sufficiently close to one. This proves same-colour 3AP-freeness after power-small deletion for \(\beta>1/2\). No claim concerns cross-colour progressions at that threshold.
 
 The [finite regression](../experiments/astra63_conservative_native_scatter.py) exercises genuine same-row progressions with a nonzero divisor gate, a genuine zero gate with nonzero raw carry and squareclass recovery, exact integer colour divisibility with a unit/forbidden colour distinction, and the varying-sextic mixed-difference gate. The proof above is not an inference from these checks.
+
+## 4. An uncoloured composite-modulus and prescribed-kernel version
+
+The uncoloured argument is deterministic for any integer modulus \(q\ge2\), not just for good primes. Use \(x=r+qt,\ u=t\bmod q\),
+\[
+ K_q=\{F/q^2:F\in JS-JS,\ q^2\mid F\},\qquad H_q=1+M/q^2 .
+\]
+Only progressions with three distinct residues are intended. No coprimality with \(a\) is needed. Formula (1) is an integer identity with \(D=q^2 c\), \(W\in q\mathbb Z\), and \(F=q^2 k\); the last divisibility follows from true integer Taylor expansion at \(r\).
+
+Instead of asking for \(Y_z\) to be a unit mod \(q\), simply delete the (at most two) residues \(2r\equiv-2b/(3a)\bmod q\) **if** \(-2b/(3a)\) is a genuine integer, since \(Y_z=3a(x_0+x_2)+2b=0\) is possible only at that fixed true endpoint sum. This costs \(O(n^{1+o(1)}(1/q+1/M)^{1/4})\) by raw energy and the actual difference support; delete also the possibly single root \(B_z=0\), though it cannot occur as a distinct-vertex middle on the remaining zero branch. These deletions are unnecessary for \(Y_z=0\) if all raw roots are positive and the fixed endpoint sum is out of range. Now \(Y_z\ne0\), \(W/q\ne0\), and the exceptional proof uses the same integer cubic with \(p\) replaced by \(q\). It yields at most \(|K_q-K_q|^{1/2}n^{o(1)}\) actual squareclasses. Consequently a valid deletion budget, with harmless integer roundings, is
+\[
+ n^{o(1)}\left[n(q^{-1}+M^{-1})^{1/4}
+     +H_q |K_q|
+     +n^{1/2}M^{1/8}|K_q-K_q|^{7/16}+1\right].                   \tag{6}
+\]
+Here the squareclass cost only used \(|4S|\le n^{2+o(1)}\) and the uniform degree-six bound (3). If \(q\asymp n^\beta\) with fixed \(3/4<\beta<1\), physical projection guarantees \(|Y\bmod q^2|\ge q^2n^{-o(1)}\) for all but \(o(n^\beta)\) such **integers**, and thus (6) is power-small, with no prime hypothesis. The coarser first term is only needed on a signed raw interval permitting the fixed endpoint sum.
