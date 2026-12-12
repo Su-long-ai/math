@@ -25,6 +25,7 @@ on:
       - 'experiments/original-single-chord-prime-bank-receipts.py'
       - 'experiments/original-physical-angular-comb-pullback.py'
       - 'experiments/original-polynomial-prime-numerator-phase-receipts.py'
+      - 'experiments/original-modular-cube-two-exact-lifts.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -56,3 +57,4 @@ jobs:
       - run: python3 experiments/original-single-chord-prime-bank-receipts.py
       - run: python3 experiments/original-physical-angular-comb-pullback.py
       - run: python3 experiments/original-polynomial-prime-numerator-phase-receipts.py
+      - run: python3 experiments/original-modular-cube-two-exact-lifts.py
