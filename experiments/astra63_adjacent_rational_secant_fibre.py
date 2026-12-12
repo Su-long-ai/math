@@ -225,3 +225,39 @@ if __name__ == '__main__':
                     assert all(score(tuple(x+j*z for x,z in zip(X,v)))==c for j in (1,2,3,4))
                     line_checks+=1
     print(dict(rephased_noncubic_linear_flat_level_line_quartics=line_checks))
+
+
+    # Genuine proper equal labels (not just a point on the projected cubic).
+    for k,P,T in ((0,(156,312,208,260),(289,8,246,279)),
+                  (1715,(14,21,-7,-70),(19,11,-9,-69))):
+        c=F(P,k)
+        assert c==F(T,k)!=0
+        assert len(set(abs(t) for t in P+T))==8
+        signed_cubes=[z**3+k*z for z in P]+[-z**3-k*z for z in T]
+        assert all(sum(word)!=0 for m in range(1,8) for word in combinations(signed_cubes,m))
+        lab=reading(P,T,k)
+        assert lab==reading(swapped(P),T,k) and lab not in (0,1)
+        U,s=P[0]+P[1],T[0]+T[1]
+        assert U and s and s!=U and lab==Q(U,U-s)
+        C,D=U*T[2]-s*P[2], U*T[3]-s*P[3]
+        assert (C+D)*(C*C-C*D+D*D+k*(U-s)**2)==c*(U-s)**3
+        R,S=Q(C,U-s),Q(D,U-s)
+        assert (R,S)==middle(P,T,lab)[2:] and F((R,S),k)==c
+        assert (R,S)!=(P[2],P[3])
+        if k==0:
+            m=c
+            cube=1
+            j=2
+            while j**3<=m:
+                while m%(j**3)==0:
+                    cube*=j
+                    m//=j**3
+                j+=1
+            x,y=R/cube,S/cube
+            assert x**3+y**3==m
+            weier_x=12*(x*x-x*y+y*y)
+            weier_y=36*(x*x-x*y+y*y)*(x-y)
+            assert weier_y**2==weier_x**3-432*m*m
+        print(dict(equal_true_label=str(lab),pure=(k==0),source=P,target=T,
+                   exact_score=c,primitive_binary_third_coords=(str(R),str(S)),
+                   true_proper=True))
