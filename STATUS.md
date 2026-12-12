@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 · Angularly testing each long strip fibre on its own grid (main target OPEN)
+
+[Proved](checkpoints/original-short-slope-common-pitch-amplitude.md): under the own-row regularity of the previous entry, the full complex-weight bound for \(K\) rows of length \(K\) is now \(M^{o(1)} K^{32/3}\), or \(M^{o(1)} K^{52/5}\) on the \(K^3\)-high tail. This uses different complementary subsets per test and per angular piece, not a simultaneous discard. [CI](https://github.com/Su-long-ai/math/actions/runs/49027303907/job/150802759240) on source `a770a164` checked short-slope covers, actual mixed contractions and 208 nonmonotone signed-mask cases. The proof is specific to the stated family.
+
 ## 2026-12-12 · Regular offsets on unrelated raw rows (main target OPEN)
 
 [Proved](checkpoints/original-regular-offset-tilted-moment-strip.md) for at most \(K\) rows of length \(K\), holes allowed, with each own pitch regular as specified: \(T_8\le M^{o(1)} K^{118/11}\), improving to \(M^{o(1)} K^{21/2}\) on the \(K^3\)-high tail. The row test uses signed quadratic and cubic moments in addition to the linear moment; the terminal descent permits **different** complementary exclusions against every row. [CI](https://github.com/Su-long-ai/math/actions/runs/49025374898/job/150796553379) on source `b0d964f8` tested 50,640 proper words and pure/nonpure mixed contractions, not the asymptotic estimate. The family is restricted; neither arbitrary singular rows nor arbitrary sparse sets follow.
