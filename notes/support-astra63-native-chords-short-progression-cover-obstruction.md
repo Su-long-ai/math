@@ -161,4 +161,25 @@ For primes with \(|X\bmod p|\le c_0 p\) in that window the summand is \(\gg n^2\
 
 The common proper near-optimal-volume box in (7) is a substantive extra requirement. If only the genuine chord set \(Z\) has a host, an ambient vertical kernel \(K\) with \(|K+Z|\le N n^{o(1)}\) can be Ruzsa-covered by \(n^{o(1)}\) translates of \(Z-Z\); that is not a common proper low-rank host for all carries. Nor do arbitrary source-by-source covers preserve the integer cocycle identity. No such missing supply is claimed here.
 
+
+## 8. Coarse sparse carry labels under exact local independence
+
+There is a case where the translates in the last paragraph of §7 cost **neither** their number in the rank **nor** a separate \(p\)-index for each step. Suppose the vertical host in (7) is now the image of
+\[
+ C\times\{w\in\mathbb Z^J:\|w\|_1\le k_0\},\qquad
+ (b,w)\longmapsto \ell(b)+\tau(w),\quad
+ \tau(w)=\sum_{j=1}^J w_j t_j ,
+\]
+where \(k_0\) is fixed. Impose exact local independence: the only integral relation \(\ell(b)+\tau(w)=0\) with \(b\in4C,\ \|w\|_1\le4k_0\) is \(b=w=0\). (A cover by separated translates alone is not this assumption.) The automatic case of a list of independent coarse directions has one-hot \(w\) for each carry, so \(k_0=1\), even if \(J\) is growing.
+
+The proof of §7 now gives an integer-address cocycle in dimension \(k+J\). Its averaged coarse part \(g_T(u)\) has \(\ell^1\) norm at most \(k_0\), and modulo \(\mathbb Z^J\) it is the homomorphism \(u\mapsto u\boldsymbol v_T/p\). Only \(O(k_0)\) coordinates of \(\boldsymbol v_T\bmod p\) can be nonzero: each such coordinate contributes a positive absolute constant to
+\[
+  \mathbb E_u\left\|g_T(u)\right\|_1
+  \ \ge\sum_j \mathbb E_u\operatorname{dist}
+                          \bigl(u v_{T,j}/p,\mathbb Z\bigr)
+\]
+by permutation of residues modulo the prime. In every other coordinate the averaged coarse address is itself an integer, and there are only \(J^{O(k_0)}\) possible integer vectors of such bounded \(\ell^1\) norm. The additional address from the second set in (7) costs another \(J^{O(k_0)}\) translates.
+
+The fine coordinates and the \(O(k_0)\) active coarse coordinates still live in a **single** cyclic overlattice of index at most \(p\). Their convex body is \(2C\) times a fixed-dimensional box of bounded side lengths. The same successive-minima construction as in §7 gives a physical progression of rank \(k+O(k_0)\) and volume \(O_{k,k_0}(pV)\), with at most \(J^{O(k_0)}\) translates needed to hold \(S\). For \(J=n^{o(1)}\), fixed \(k,k_0\), and \(pV=n^{2+o(1)}\), sharp cubic occupancy on each translate still contradicts \(n\) actual roots. This improves the case of many unrelated, locally independent coarse shifts. A general Ruzsa covering gives no four-term coarse independence; arbitrary related coarse selectors are not addressed.
+
 **Provenance:** true original score/prime fibers and physical raw-difference receiver; no external submission. This note concerns the genuine normalized chord ledger, not a replacement with raw modular pairs.
