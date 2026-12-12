@@ -37,6 +37,7 @@ on:
       - experiments/check_astra63_weighted_variation.py
       - experiments/check_astra63_xor_faces.py
       - experiments/check_astra63_crt_unique_feature_receiver.py
+      - experiments/check_astra63_exact_cubic_shift_moment.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -79,3 +80,4 @@ jobs:
       - run: python3 experiments/check_astra63_weighted_variation.py
       - run: python3 experiments/check_astra63_xor_faces.py
       - run: python3 experiments/check_astra63_crt_unique_feature_receiver.py
+      - run: python3 experiments/check_astra63_exact_cubic_shift_moment.py
