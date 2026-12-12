@@ -12,6 +12,7 @@ on:
       - experiments/check_astra63_regular_prime_cube_torsion.py
       - experiments/check_astra63_cross_prime_reciprocal_lags.py
       - experiments/check_astra63_natural_rank_cubic_lag.py
+      - experiments/check_astra63_moving_rational_native_lifts.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,3 +30,4 @@ jobs:
       - run: python3 experiments/check_astra63_regular_prime_cube_torsion.py
       - run: python3 experiments/check_astra63_cross_prime_reciprocal_lags.py
       - run: python3 experiments/check_astra63_natural_rank_cubic_lag.py
+      - run: python3 experiments/check_astra63_moving_rational_native_lifts.py
