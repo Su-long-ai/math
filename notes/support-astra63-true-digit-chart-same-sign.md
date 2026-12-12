@@ -177,3 +177,151 @@ No bound on the derivative-zero branch or on the initial
 four low-digit candidates is inferred from this decoder.
 The chart is genuine and early; the missing early target
 low-digit or secant information is still missing.
+
+## Independent physical CRT and a genuinely early cubic chart
+
+A variant uses two disjoint banks of physical primes \(p>q\)
+of comparable size \(P\) (e.g. \(p\in[2P,4P]\),
+\(q\in[P,2P]\)). The exact digit point is now
+\((r,s)=(x\bmod p,x\bmod q)\), using the canonical representatives
+and embedding \([0,q)\) in \(\mathbf F_p\).
+A pair of distinct true roots has \(pq\mid x-y\) on only
+\(L\) choices of the **pair of primes**, by the literal
+integer divisor bound. Consequently a typical pair of primes
+has \(R_{p,q}\le Ln^2/P^2\) distinct-root digit-point collisions.
+This step does not use low-fold geometry.
+
+Use all \(p^3\) polynomials \(\psi(r)=c_1r+c_2r^2+c_3r^3\)
+over \(\mathbf F_p\), with cell \(\ell_\psi(r,s)=s+\psi(r)\).
+For \(r\ne r'\), the values of \(\psi(r)-\psi(r')\) are uniform
+as its coefficients vary. If \(r=r'\) but \(s\ne s'\), the
+points never coincide; equal points always coincide.
+Since the contribution of the excluded same-\(r\), different-\(s\)
+pairs need not have a positive complex sign, use the bound
+\[
+  \mathbb E_\psi D_\psi(\theta)
+   =pU_{\rm pt}(\theta)-U_r(\theta)
+   \le p(n+R_{p,q}),\qquad
+  U_r(\theta)=\sum_{a\bmod p}|F_{X\cap\{r=a\}}(\theta)|^2\ge0,
+\]
+where \(U_{\rm pt}\) is defined on actual \((p,q)\) points.
+To see the displayed identity, count pairs with different
+\(r\) at probability \(1/p\) and identical joint points at
+probability one, and subtract \(|F|^2\).
+The same proof of (2)–(3) works. After removal of duplicate
+digit points within each shore, all four \(r\)'s in one
+chart cell are distinct, and the four actual source roots
+interpolate the unique polynomial \(\psi\) up to its constant
+(intercept). Consequently the normalized stock price here is
+\(p^6/p^3=p^3\), not \(p^5\).
+The proper cross-repeat bound \(Lp^2n^5\) is unchanged,
+so this is a proved proper supply near-sixth with \(P\)
+below \(\sqrt n\) by suitable slack.
+
+There is also a simpler target lift statement. Given its four
+low residues \(r_i'\), put \(s_i'=[b-\psi(r_i')]_p\).
+The true score requires
+\(\sum_i f(s_i')\equiv c\bmod q\).
+On each of at most five intervals in the canonical \(b\in[0,p)\)
+where the wraps are fixed, this is a cubic polynomial in \(b\)
+of leading coefficient \(4\operatorname{lc}(f)\ne0\bmod q\).
+As \(p/q\) is bounded there are \(O_f(1)\) actual \(b\)'s.
+This then gives the individual full true \(pq\) residues.
+Unlike the preceding high-digit linear decoder it has no
+derivative-zero exception. To count actual raw lifts one
+must still prove or supply a suitable raw lift cap.
+
+## Pricing the already-exact polynomial extrapolation, not modular aliases
+
+Fix \(q\) and an actual source/target word, and interpolate the
+unique true rational polynomials \(\Phi_P,\Phi_Q\) of degree
+at most three through \((P_i,[P_i]_q)\), \((Q_i,[Q_i]_q)\).
+At every accepted \(p\), their **nonconstant coefficients**
+agree modulo \(p\); the interpolation denominators are units
+because the four low raw residues on each shore are distinct.
+If \(\Phi_Q-\Phi_P\) is not truly constant, any one nonzero
+cleared nonconstant coefficient difference supplies only \(L\)
+prime divisors \(p\). This cheap visibility estimate is **one**
+prime divisor loss, not three; see the boundary below.
+
+Suppose now \(\Phi_Q-\Phi_P\) really is constant.
+Write the common positive degree as \(d\).
+For \(d\ge2\), if the four source roots are pairwise distinct
+modulo \(q\), the source interpolation gives
+\(\Phi_P(z)\equiv z\bmod q\). In particular every nonconstant
+coefficient of degree \(\ge2\) has positive \(q\)-valuation,
+and the same is true for \(\Phi_Q\).
+After selecting just **one actual target root**, its intercept
+is fixed. For any rational polynomial \(\Phi=G/D\) of degree
+\(d\) in primitive integral form, solutions of
+\(\Phi(x)\in[0,q)\cap\mathbb Z\) number at most
+\[
+                   L(1+(q/|g_d|)^{1/d}),\qquad
+                         g_d=\operatorname{lc}(G).              \tag{4}
+\]
+Here the coefficients have polynomial height, because the
+interpolations do. For completeness, at each \(p_0^e\Vert D\),
+the polynomial \(G\) is primitive at \(p_0\). Factoring over
+\(\overline{\mathbf Q}_{p_0}\), Gauss's lemma says its leading
+valuation and the nonintegral-root valuations cancel in the
+value at an integral \(x\). If \(p_0^e\mid G(x)\), some
+integral root is within \(p_0^{-e/d}\) of \(x\).
+Each such ball meets the integers in at most one residue
+modulo \(p_0^{\lceil e/d\rceil}\); CRT gives only \(L\)
+classes of pitch at least \(D^{1/d}\).
+The real interval condition \(|G(x)|\le qD\) puts \(x\)
+within distance \((qD/|g_d|)^{1/d}\) of some complex root
+and hence in one of at most \(d\) real intervals of this length
+up to a factor two. This proves (4).
+In our good-\(q\) case \(q\mid g_d\) holds even if reducing
+the rational denominator after adding the unknown intercept:
+the nonconstant leading coefficient has positive
+\(q\)-valuation in lowest terms, and its numerator in any
+common-denominator presentation is divisible by \(q\).
+Therefore once one actual target root is fixed the other
+three have \(L\) choices. This costs \(Ln^5\) over all sources.
+
+If the source does have a repeated raw residue modulo \(q\),
+the average number of such **proper actual sources** in the
+\(q\)-bank is at most \(Ln^4/P\), by the true integer divisor
+bound on that pair. Without the leading-numerator improvement,
+(4) still costs \(Lq^{1/d}\) per target after one root fixes
+the intercept. Choose only two further targets by this
+bound and solve the last by the true cubic score (at most
+three roots). The resulting averaged count is
+\(Ln^5 P^{2/d-1}\le Ln^5\) for \(d\ge2\).
+
+For positive degree one, the common rational slope \(A/D\)
+of \(\Phi_P,\Phi_Q\) is known from the true source, and every
+target belongs to one raw \(D\)-pitch row of length \(O(q)\),
+since \(|s_i-s_j|\le q\). At critical low fold the uniform
+raw-grid bound gives at most \(L\sqrt{qn}\) true ordered
+raw pair selections in such a pitch/window (uniformly in
+\(D\)), at most \(O(q)\) third raw positions after choosing
+the pair, and at most three completions from the exact score.
+Across all actual sources this is \(Ln^4q\sqrt{qn}\),
+a power saving against a near-sixth \(T\) for \(q\le\sqrt n\,L\).
+For degree zero each shore is contained in a raw residue
+class modulo \(q\). By the same all-grid bound the cell
+counts \(m_a\) satisfy \(\sum m_a^2\ll Ln^2/q\), and hence
+\(\sum m_a^4\ll Ln^4/q^2\). Any source only needs target
+choices of two roots in one raw \(q\)-cell, followed by a
+binary-score divisor count for the last pair. On the
+positive tail of the original fixed cubic this has no
+reflected central exception; in a signed recut the finitely
+many exceptional centers require their ordinary separate
+accounting. The resulting count \(Ln^6/q^3\) is also
+power-small at \(q\asymp n^{1/2-o(1)}\).
+
+**What is not proved.** The true extrapolation estimates in
+this section only pay pairs for which the polynomial
+coefficient differences have already vanished in the
+integers. The chart lower supply is \(T/P^3\) **before**
+normalization. The generic literal divisor estimate just
+given only bounds the modular-only surviving inventory by
+\(LT/P\). The three coefficient differences are tested at
+the **same** prime; treating them as independent prime
+divisibility events would falsely recover the missing
+factor \(P^2\). No near-sixth endpoint contradiction or
+general eighth-moment upper follows from this exact
+residual calculation by itself.
