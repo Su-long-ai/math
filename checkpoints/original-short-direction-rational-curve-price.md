@@ -1,0 +1,5 @@
+# Isolated short directions: finite rational-curve cost at the full residual scale
+
+**PROVED rational receiver; unrestricted scalar eighth moment OPEN.** For a real local score box with a supplied shared short integer direction, preserve its exact quotient \(q'(f(x)-a)-c'\ell\in d'\mathbb Z\), and its real approximation \(|\ell-Q_2(h)|\le M^{-\eta}\). For genus-zero components on the original \((h,\ell)\) rows, multiple normalization poles are paid by divisor/Thue/Pell. In the one-pole case take whole integer-value AP families: high label degree is killed by the tiny quadratic-error sublevel, and low label degree by leading-coefficient Lagrange at actual congruences. The bound is \(M^{o(1)}[1+(R^3/|d'|)^{1/(3s)}]\), so \(|d'|\ge R^3 M^{-o(1)}\) pays every such genuine rational component. [Exact argument and boundaries](../notes/original-short-direction-rational-curve-price.md).
+
+The short direction does not automatically give large residual or genus zero. The decisive next test is a positive-genus original local fixture or a structural arithmetic exit for such a component without hypothesizing an independent second short direction.

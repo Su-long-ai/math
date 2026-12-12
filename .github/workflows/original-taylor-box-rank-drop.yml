@@ -5,6 +5,7 @@ on:
     paths:
       - 'experiments/original-taylor-box-rank-drop.py'
       - 'experiments/original-short-parent-real-spectrum-schur.py'
+      - 'experiments/original-short-direction-rational-curve-price.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -16,3 +17,4 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 experiments/original-taylor-box-rank-drop.py
       - run: python3 experiments/original-short-parent-real-spectrum-schur.py
+      - run: python3 experiments/original-short-direction-rational-curve-price.py
