@@ -1,0 +1,20 @@
+name: Exact early receiver on the original marked stock
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - 'experiments/support-astra63-exact-old-prime-receiver.py'
+      - '.github/workflows/support-astra63-exact-old-prime-receiver.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python experiments/support-astra63-exact-old-prime-receiver.py
