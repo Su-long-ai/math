@@ -122,3 +122,20 @@ If the true centered target is zero, use the actual three source/anchor score ch
 With \(T\ge n^{5+\delta}\), this is power-small against \(T/P\) throughout this range for any fixed \(\delta>0\). In particular it can be discarded **after** the one-tag normalized match, whose actual pair coefficients are bounded by a subpower, without claiming that a pair-dependent slope deletion can be made in the row weight.
 
 The remaining gap is supply of the two actual extra anchors (or appropriately small simultaneous menus) **with the other existing weight and lift requirements**. One unrelated \(q\)-residue on an anchor is not its \(p\)-residue and is not an actual anchor. An independently supplied legitimate unique CRT lift would suffice. Six modular pairs here are not six integer pairs without the relevant actual lift uniqueness.
+
+## 7. Finite-field obstruction to an automatic early menu
+
+Even the common old binary-score read does **not** obtain a subpower menu from the four source residues and the two modular equalities alone. Here is an explicit algebraic example; it is not a counterexample on the original integer stock.
+
+Take \(f(x)=x^3\), a large prime \(p\equiv2\bmod3\), and fixed source shores \((0,1)\) and \((0,-1)\) in \(\mathbb F_p\). The old first-chord score reads are \(-q_X^3\) and \(-q_Y^3\). Their matching forces \(q_X=q_Y=q\) because cubing is bijective. Denote the other target roots \(s,t\). The common row score modulo \(p\) and the common swap gap modulo \(p\) are exactly
+\[
+ s^3-t^3=2,\qquad 2q^2=s^2-s+t^2+t .
+\]
+Writing \(U=s-t,\ V=s+t\) yields
+\[
+ U^3+3UV^2=8,\qquad
+ q^2=\frac{(U-2)^2(U+1)}{6U}.                              \tag{9}
+\]
+The first equation is the smooth affine part of a Fermat cubic. On its function field, \((U+1)/(6U)\) is not a square: at \(U=-1,V^2=-3\) it has a simple zero, since \(6UV\ne0\) there over \(\overline{\mathbb F}_p\). Thus (9) defines a geometrically irreducible double cover. Its normalization has bounded genus (one may also use the fixed degrees of the original conic-cubic model). By Hasse–Weil it has \(p-O(\sqrt p)\) affine \(\mathbb F_p\)-points after removing finitely many exceptions. The zero-gap branches \(q=s\) and \(q=1-s\) are not identically satisfied: \(s\) lies on the base and \(q\mapsto-q\) is the nontrivial automorphism of the cover. Therefore their removal costs \(O(1)\) further points.
+
+A common line as in §6 would require the fixed source map to have slope \(-1\) and \(k^3=1\) simultaneously, impossible for these primes. Hence each \(q\) has at most six pairs \(s,t\bmod p\). It follows that the old common first-chord score \(-q^3\) takes \(\gg p\) distinct values for this one fixed four-source residue pattern, with the genuine nonzero swap-gap and both congruences. A real integer lift, genuine equality of the integer scores (not only their residues), and a high-weight stock of such rows are expressly not supplied by this example.

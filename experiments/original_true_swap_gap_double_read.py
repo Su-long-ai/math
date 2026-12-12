@@ -184,7 +184,32 @@ def check_single_and_conic():
     assert line>=12
     print(f"{single} exact (v mod p,r mod p) single-read cells, {line} genuine common-line exceptional fixtures")
 
+
+def check_finite_field_menu():
+    records = []
+    for p in (101,107,113,131,137,149,167,191,227,257):
+        if p % 3 != 2:
+            continue
+        cube = {x**3 % p:x for x in range(p)}
+        squares = defaultdict(list)
+        for q in range(p):
+            squares[(2*q*q)%p].append(q)
+        counts = Counter()
+        for s in range(p):
+            t = cube[(s**3-2)%p]
+            for q in squares[(s*s-s+t*t+t)%p]:
+                _,_,_,hmX,hpX=row((0,1,q,s))
+                _,_,_,hmY,hpY=row((0,p-1,q,t))
+                rx,ry=(hpX-hmX)%p,(hpY-hmY)%p
+                assert rx==ry
+                if rx:
+                    counts[-q**3%p]+=1
+        assert len(counts)>=p//10 and max(counts.values())<=6
+        records.append((p,len(counts),sum(counts.values())))
+    print(f"Finite-field-only early-menu obstruction: {records}")
+
 if __name__ == "__main__":
     check_actual()
     check_modular()
     check_single_and_conic()
+    check_finite_field_menu()
