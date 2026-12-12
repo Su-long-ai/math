@@ -1,0 +1,17 @@
+name: Astra fourth-digit physical alias calibration
+on:
+  push:
+    paths:
+      - "experiments/astra63_fourth_digit_physical_alias_test.cpp"
+      - ".github/workflows/astra63-fourth-digit-physical-alias-test.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -O3 -Wall -Wextra -pedantic experiments/astra63_fourth_digit_physical_alias_test.cpp -o /tmp/astra-fourth-digit
+      - run: /tmp/astra-fourth-digit
