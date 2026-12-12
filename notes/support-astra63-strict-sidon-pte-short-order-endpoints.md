@@ -32,3 +32,52 @@ Neither construction gives bounded difference counts for every fixed arity at it
 [Croot, Mao, and Yip, arXiv:2609.05061](https://arxiv.org/abs/2609.05061), Theorems 1.1–1.2, give affirmative Wright-type PTE suppliers under explicit raw small-difference-set or density hypotheses. Their hypotheses do not follow from the polynomial-height condition or from strict Sidon structure; the fixed-arity examples here concern the opposite raw regime. No counterexample to their results is claimed.
 
 The [finite fixture](../experiments/astra63_strict_sidon_short_pte_endpoints.py) passed [GitHub Actions #49004151045 / job #150727636726](https://github.com/Su-long-ai/math/actions/runs/49004151045/job/150727636726) at `4e3f9d6cddae8e6eb844803cd5d70fcc8ad73cff`. It exhaustively checked the proven arity-three range through 32 roots and the proven arity-five range through 16 roots, including every true equality of first and second moments and the ordinary strict Sidon condition. Further searches at arity four through 99 roots and arity six through 35 roots found no nonzero differences; these larger orders remain **finite observations only**.
+
+
+## 4. An infinite critical-height strict-Sidon family with a proper order-four defect
+
+The absence of order-three defects is not inherited by order four, even within the same quadratic-digit mechanism. There are infinitely many strict-Sidon alphabets \(H_p\), \(|H_p|\asymp p\), \(\max H_p\asymp p^2\), having \(D_3(H_p)=\{0\}\) but a nonzero exact order-four defect on **eight distinct actual roots**.
+
+### 4.1 A fixed large signed seed, then a genuine quadratic change of coordinates
+
+Find arbitrarily large integers \(L,m>0\) with \(L^2+17=338m^2\). For example, start from \(1+3\sqrt2\) of norm \(-17\) and multiply successively by \(3+2\sqrt2\). After five steps the coefficients are \(L_0=17631\), \(x_0=12467=13\cdot959\). The unit matrix is invertible modulo \(13\), so passing to its finite period preserves \(13\mid x\) along an infinite increasing subsequence; take \(m=x/13\).
+
+Use the two centered integer quartets
+\[
+ U=(24m,10m,-10m,-24m),\qquad V=(L+5,L-5,-L+3,-L-3).
+\]
+For sufficiently large \(m\) their eight entries are all distinct. Both sums vanish; their square sums are \(4\cdot338m^2\), since \(L^2+17=338m^2\). Define \(\Delta_j=\sum_{z\in U}z^j-\sum_{z\in V}z^j\). Direct expansion gives
+\[
+ \Delta_3=-96L,\qquad
+ \Delta_4=8(28322m^4-11492m^2+546)>0.
+\]
+Set \(B=-\Delta_4/(2\Delta_3)=A/D\) in lowest terms with \(A,D>0\).
+Then \(B\asymp m^3\), so \(B>4(\max_{U\cup V}|z|)^2\) if \(m\) is sufficiently large. Fix any such seed, and put \(X(z)=Dz^2+Az\). The true first and second sums of \(X\) agree on these two quartets:
+\[
+ \Delta_1(X)=D(\Delta_2+B\Delta_1)=0,\quad
+ \Delta_2(X)=D^2(\Delta_4+2B\Delta_3+B^2\Delta_2)=0.
+\]
+The cube difference is
+\(D^3(\Delta_6+3B\Delta_5-5B^3\Delta_3)\ne0\) for large \(m\): the last term has magnitude \(\asymp m^{10}\), and the other two have magnitude \(O(m^8)\). In particular this is an exact physical seed, even though some centered coordinates before translation are signed.
+
+### 4.2 Put the fixed seed into every alphabet in a prime progression
+
+Write \(\tau=24m+1\) so \(i=\tau+z>0\) for the eight selected indices. The linear coefficient in \((i-\tau)^2+B(i-\tau)\) is \(b=B-2\tau\). Write the negative rational number \(-3b/2=c/d\) in lowest terms with \(d\ge1\). If \(d>1\), choose the prime residue \(p\equiv c\bmod d\); this is reduced and makes the residue of \(-3b/2\) equal to \((c+(d-1)p)/d\) for large \(p\). If \(d=1\), the residue is \(p+c\) for large \(p\) without any condition. In either case it exceeds \(3p/8\) for large \(p\).
+
+Choose a positive reduced residue \(r_0\bmod A\) compatible with the condition just specified modulo \(d\), and take large primes in the joint reduced residue class modulo \({\rm lcm}(A,d)\), using Dirichlet. Put
+\[
+  \lambda=D(1-4r_0/A),\qquad
+  r_i=\overline{\lambda((i-\tau)^2+B(i-\tau))}\bmod p
+       \quad(0\le r_i<p),\qquad
+  H_p=\{4pi+r_i:1\le i\le\lfloor p/8\rfloor\}.
+\]
+Omit the finite primes dividing a rational denominator or the nonzero numerator of \(\lambda\); \(\lambda\ne0\) since \(A>4\) and \(r_0\) is reduced. All eight selected indices are in the range for large \(p\). Let \(t=1+4(p-r_0)/A\in\mathbb Z\). For \(i=\tau+z\) in the selected set,
+\[
+  4p\tau+tX(z)-4pi
+       =\frac{4}{B}\,p z^2+\lambda(z^2+Bz).
+\]
+The right side is the integer remainder in \([0,p)\) for sufficiently large \(p\), since its coefficient \(4z^2/B\) lies strictly between zero and one. It reduces to the prescribed quadratic expression modulo \(p\). Thus the eight actual roots are exactly \(4p\tau+tX(z)\). Affine translation and common positive scaling preserve equal first and second moments and multiply the nonzero cubic defect by \(t^3\). They are distinct because the digit map is strictly increasing in the eight distinct indices.
+
+Finally, any equal first moment of two- or three-tuples in \(H_p\) fixes the index sum and residue sum separately, since three canonical digits sum to less than \(4p\). Reducing modulo \(p\) fixes the index \(P_2\). This gives strict Sidon for pairs. Equal second raw moments of triples further give \(P_4+2bP_3\) modulo \(p\), by reducing the squares of the quadratic digits and dropping the terms of degree at most two. Newton shows that its coefficient of the missing \(e_3\) is \(4e_1+6b\). The actual index sum \(3\le e_1\le3p/8\) cannot be the chosen residue of \(-3b/2\). Thus the index triples are identical multisets, proving \(D_3=\{0\}\).
+
+The elementary family proves a strict **three-versus-four** boundary only. It does not prove an order-four supplier for arbitrary critical-height Sidon sets. Separately, the direct tuned small-prime search found a concrete disjoint witness at \(p=101\): \((7051,23241,32522,46554)\) and \((4674,25634,37225,41835)\), on the digit alphabet with pitch \(23p\), quadratic digit \(i^2+49i+27\) and \(1\le i\le25\). The higher power-sum difference is \(6450028822656\), with the lower two equal. The finite existence of this witness was checked on [GitHub Actions #49007785746 / job #150739358019](https://github.com/Su-long-ai/math/actions/runs/49007785746/job/150739358019). These are genuine integer endpoints, not modular aliases or near-sixth moment examples.
