@@ -333,3 +333,124 @@ for b in (0,2):
            "read_frame":[ALL_PERMS[i] for i in ids],
            "h_mod_p_cubed":[modular_fraction(hh[i],m) for i in ids],
            "target_mod_p_cubed":lift})
+
+
+def kernel_det_is_unit(t,p):
+    def row(v):
+        def r(i,j):
+            return (v[i]-v[j])*pow((t[i]-t[j])%p,-1,p)%p
+        return ((t[0]**2-t[1]**2)*r(2,3)+(t[1]**2-t[2]**2)*r(0,3)
+                -(t[0]**2-t[2]**2)*r(1,3),
+                (t[0]**2-t[1]**2)*r(2,3)+(t[1]**2-t[3]**2)*r(0,2)
+                -(t[0]**2-t[3]**2)*r(1,2))
+    a,b = row([0,1,0,0])
+    c,d = row([0,0,1,0])
+    return (a*d-b*c)%p!=0
+
+
+def coded_targets(x,b,p):
+    up = [move(x,s) for s in ALL_PERMS]
+    c = score(x,b)%p
+    pre = [[] for _ in range(p)]
+    for y in range(p):
+        pre[f(y,b)%p].append(y)
+    for x1,x2,x3 in product(range(p),repeat=3):
+        if len({x1,x2,x3})!=3:
+            continue
+        for x4 in pre[(c-f(x1,b)-f(x2,b)-f(x3,b))%p]:
+            q = (x1,x2,x3,x4)
+            if len(set(q))!=4 or not kernel_det_is_unit(q,p):
+                continue
+            data = [mod_parameter(a,q,p) for a in up]
+            if all(v is not None for v in data):
+                yield tuple((pow(r,-1,p)-1)%p for r in data),q
+
+
+coded_total, distances = 0, []
+for b,p in product((0,2),(17,19,23,29)):
+    x = (1,3,6,10)
+    assert sum(x)%p and len({(a+k)%p for a,k in combinations(x,2)})==6
+    forms = list(coded_targets(x,b,p))
+    coded_total += len(forms)
+    for offset in (0,4,13,20):
+        projected = set()
+        for a,_ in forms:
+            token = a[:offset]+a[offset+4:]
+            assert token not in projected
+            projected.add(token)
+    shortest = min((sum(v!=w for v,w in zip(a,k))
+                    for (a,_),(k,_) in combinations(forms[:100],2)),
+                   default=24)
+    assert shortest>=5
+    distances.append(shortest)
+assert coded_total>100
+print({"gated_coded_targets":coded_total,
+       "minimum_sample_distance":min(distances)})
+
+
+def solve_local(J, rhs, p, e):
+    m = p**e
+    A = [[u%m for u in r]+[v%m] for r,v in zip(J,rhs)]
+    for j in range(4):
+        k = next(k for k in range(j,4) if A[k][j]%p)
+        A[j],A[k] = A[k],A[j]
+        v = pow(A[j][j],-1,m)
+        A[j] = [v*x%m for x in A[j]]
+        for i in range(4):
+            if i!=j:
+                v = A[i][j]
+                A[i] = [(x-v*y)%m for x,y in zip(A[i],A[j])]
+    return [r[-1] for r in A]
+
+
+def reference_on_same_level(t,b,p):
+    for i,j,k,l in ((0,2,1,3),(0,3,1,2),(0,1,2,3)):
+        u,v = t[i]**2-t[j]**2,t[k]**2-t[l]**2
+        if not v%p:
+            continue
+        z = (-u*pow(v%p,-1,p))%p
+        for z0 in (z,z+p,z+2*p):
+            direction = [0]*4
+            direction[i],direction[j],direction[k],direction[l] = 1,-1,z0,-z0
+            A = sum((3*x*x+b)*d for x,d in zip(t,direction))
+            B = 3*sum(x*d*d for x,d in zip(t,direction))
+            if not B%p or not A or A%p or not A%(p*p):
+                continue
+            ref = tuple(Fraction(u)-Fraction(A,B)*v for u,v in zip(t,direction))
+            assert score(ref,b)==score(t,b)
+            assert all(modular_fraction(x,p)==y%p for x,y in zip(ref,t))
+            assert any(modular_fraction(x,p*p)!=y%(p*p) for x,y in zip(ref,t))
+            return ref
+    raise AssertionError("no distinct exact-rational reference on this gate")
+
+
+for b in (0,2):
+    p,q,c,ell,ss = deep_example(b)
+    ref = reference_on_same_level(q,b,ell)
+    m = ell**3
+    a = [modular_fraction(x,m) for x in ref]
+    hh = [1/actual_parameter(s,q)-1 for s in ss]
+    h0 = [1/actual_parameter(s,ref)-1 for s in ss]
+    assert all(modular_fraction(v-w,ell)==0 for v,w in zip(hh,h0))
+    grad = [3*x*x+b for x in a]
+    for ids in combinations(range(len(ss)),3):
+        J0 = [grad]+[jac_row(ss[i],a,b,modular_fraction(h0[i],m),m) for i in ids]
+        if scalar_echelon(J0,ell)[0]==4:
+            break
+    else:
+        raise AssertionError("no chart at rational reference")
+    z = [modular_fraction(hh[i]-h0[i],m)//ell for i in ids]
+    assert any(v%ell for v in z)
+    K0 = pow(3,-1,m)
+    E = [sum(x*x*y for x,y in zip(ss[i],a))+b*K0*(sum(a)+2*sum(ss[i]))-c for i in ids]
+    w = solve_local(J0,[0]+[-v*y for v,y in zip(E,z)],ell,2)
+    curv = [3*sum(x*y*y for x,y in zip(a,w))]
+    curv += [sum(x*y*y for x,y in zip(ss[i],w))+
+             v*sum((x*x+b*K0)*y for x,y in zip(ss[i],w)) for i,v in zip(ids,z)]
+    d2 = solve_local(J0,[-v for v in curv],ell,1)
+    assert [(x+ell*y+ell*ell*j)%m for x,y,j in zip(a,w,d2)] == [x%m for x in q]
+    for i in range(4):
+        phase_resid = ell*grad[i]*w[i]+ell*ell*(grad[i]*d2[i]+3*a[i]*w[i]*w[i])
+        assert phase_resid%m == (f(q[i],b)-f(a[i],b))%m
+    print({"b":b,"taylor_same_native_p":ell,"reference":[str(x) for x in ref],
+           "actual_target":q,"h_deep_increments":z,"quadratic_corrections":d2})

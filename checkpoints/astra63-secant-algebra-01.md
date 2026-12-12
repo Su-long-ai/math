@@ -19,6 +19,17 @@ frame and target parameter residues modulo \(p^e\) have at most 24
 compatible target residue vectors mod \(p^e\) on this regular branch.
 No lift ambiguity goes unpaid above the true height.
 
+[True old \(p^3\) Hensel CI](https://github.com/Su-long-ai/math/actions/runs/48978641438/job/150645895235) passed at \(p=109,167\).
+
+**PROVED, two consequences.** A genuine full 24-reading word is
+injective even if any four positions are omitted (or two noisy readings);
+the comparison works at any prime-power depth under unary gates.
+A fixed shallow target class and regular three-read frame carry a supplied
+true physical \(a/p^3\) single-slot phase to an **exact** linear-plus-quadratic
+expression in the actual deep measurements, with no change of the old
+mark or signed weights. The top-digit cancellation for the full Hensel
+cell is not known on the actual sparse subset.
+
 **OPEN.** No early exact list of \(O(n)\) triples is forced by general
 excess, and a positive shifted native signal does not supply three
 large angular receivers at its actual readings. The geometric and
