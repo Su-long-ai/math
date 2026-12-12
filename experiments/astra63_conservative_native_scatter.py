@@ -725,3 +725,25 @@ def native_carry_cocycle_check(p):
 
 print("complete native carry cocycles recover one p-index lattice, exact address checks:",
       [native_carry_cocycle_check(p) for p in (11,13,17)])
+
+
+def sparse_coarse_address_check(p,J):
+    def numerator(u):
+        v=[u,(-u)%p]+[0]*(J-2)
+        v[2+(7*u)%(J-2)]+=p
+        return v
+    A=[numerator(u) for u in range(p)]
+    assert all(sum(map(abs,a))<=2*p for a in A)
+    active={i for i in range(J) if any(A[u][i]%p for u in range(p))}
+    assert active=={0,1}
+    inactive={i for i in range(J) if any(A[u][i] and not A[u][i]%p for u in range(p))}
+    assert len(inactive)>len(active)
+    C={(u,v):tuple(a+b-c for a,b,c in zip(A[u],A[v],A[(u+v)%p]))
+       for u,v in product(range(p),repeat=2)}
+    assert all(sum(map(abs,c))<=6*p and all(t%p==0 for t in c) for c in C.values())
+    for u in range(p):
+        assert tuple(sum(C[u,v][i]//p for v in range(p)) for i in range(J))==tuple(A[u])
+    return J,len(active),len(inactive),len(C)
+
+print("sparse coarse carry calibration: inactive alphabet remains translates, not rank:",
+      sparse_coarse_address_check(17,37),sparse_coarse_address_check(31,103))
