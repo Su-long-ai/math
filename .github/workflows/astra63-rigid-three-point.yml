@@ -1,0 +1,19 @@
+name: True-row prescribed three-point progressions
+on:
+  push:
+    paths:
+      - 'checkpoints/original-rigid-prune-three-point-progressions.md'
+      - 'experiments/astra63_rigid_prune_three_point.py'
+      - '.github/workflows/astra63-rigid-three-point.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_rigid_prune_three_point.py
