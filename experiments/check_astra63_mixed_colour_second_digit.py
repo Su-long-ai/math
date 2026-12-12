@@ -127,3 +127,29 @@ for _ in range(300):
     assert len(hits) <= sum(bool(c) for c in cs)
 print(f"{total} true mixed Taylor records, {nonzero_j} nonzero carries, {new_digit} essential q^2 digits")
 print(f"{translate_count} representative translations; {cube_count} true triangles, {triangle_eq} modular zeros")
+
+# Rationally moving direction family, including algebraic central slopes.
+# For fixed J, D0, k, clear denominators implicitly by skipping poles.
+trials = 0
+for numerator, denominator in [
+    (lambda r: 1, lambda r: 1),
+    (lambda r: r, lambda r: 1),
+    (lambda r: 1, fd),
+    (lambda r: 3*A*r+B, fd),
+    (lambda r: r*r + 3, lambda r: r*r*r - 2),
+]:
+    for _ in range(120):
+        J, D0, k = (rng.randrange(p) for i in range(3))
+        if J == D0 == 0:
+            continue
+        roots = 0
+        for r in range(p):
+            U, V = numerator(r) % p, denominator(r) % p
+            br = (3*A*r+B) % p
+            if not (U and V and br):
+                continue
+            roots += int(((fd(r)*J - k)*V*V + br*U*U*D0) % p == 0)
+        assert roots <= 8  # degrees: (2+6) and (1+4)
+        trials += 1
+assert trials > 570
+print(f"{trials} bounded-degree moving-slope polynomial checks")
