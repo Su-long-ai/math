@@ -1,0 +1,19 @@
+name: Original native single return and projected vertical rows
+on:
+  push:
+    paths:
+      - "checkpoints/original-vertical-convex-occupancy-projected-cubic-spectrum.md"
+      - "checkpoints/original-native-single-return-corner-codegree.md"
+      - "notes/original-logarithmic-fold-vertical-cubic-expansion.md"
+      - "experiments/original_native_and_vertical.py"
+      - ".github/workflows/original-native-and-vertical.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_native_and_vertical.py
