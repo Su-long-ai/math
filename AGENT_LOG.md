@@ -1,3 +1,5 @@
 # Sparse lifting lane
 
-Current: local integer mixed Taylor rank drop on supplied high-tilt boxes; no unrestricted scalar upper. See [checkpoint](checkpoints/original-taylor-score-box-rank-drop.md). Earlier planar phases and comparison with full/smooth Weyl sums do not project away the held raw defect. Next: try to price separated bin cost, or identify a new scalar-global route with no presupposed box.
+* [Saturated Taylor and short-chain rank drop](checkpoints/original-taylor-score-box-rank-drop.md): actual high-tilt score boxes yield local curve receivers at the cubic scale; precise narrow overlaps glue the linear rank-drop relation, but do not glue arbitrary local projection components. 
+* [Short-parent real spectral product](checkpoints/original-short-parent-real-spectrum-schur.md): original root-pair Schur estimate and conditional fifth-scale upper on a genuinely supplied dominant frequency box. Arbitrary cover supply, generic numerator, and arbitrary sparse scalar count open.
+* Next: relate a common short score-vector (when it exists) to many admissible actual real spectral directions, or price the coordinate straightening carry, without pretending that separate curve charts or parent residues share independent mass.

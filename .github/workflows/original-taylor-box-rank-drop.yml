@@ -1,9 +1,10 @@
-name: Taylor score box rank drop
+name: Sparse lifting arithmetic
 on:
   push:
     branches: ['research/astra63-sparse-lifting']
     paths:
       - 'experiments/original-taylor-box-rank-drop.py'
+      - 'experiments/original-short-parent-real-spectrum-schur.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -14,3 +15,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 experiments/original-taylor-box-rank-drop.py
+      - run: python3 experiments/original-short-parent-real-spectrum-schur.py

@@ -1,0 +1,5 @@
+# Actual offset spectral boxes with small rational drift
+
+**PROVED receiver; cubic scalar eighth moment OPEN.** If actual sample steps admit rational parents \(b_i/d_i\) of small drift, each genuine original chord landing in a product of phase windows carries exact simultaneous congruences plus one physical score interval. [Proof and product Schur estimate](../notes/original-short-parent-real-spectrum-schur.md). The parent moduli are combined via generalized CRT on that one same chord. A short modular inverse permits arbitrary numerators for a rational step with terminal denominator \(\asymp M^3\); effective CRT parents extend the receiver to multidirectional frequency boxes. Conditional fifth-scale integration uses the full actual band mass and a true supplied cover. It neither manufactures a cover nor finishes the arbitrary scalar problem.
+
+**Next discriminating test:** show a superscale eighth band supplies enough true short-parent-box cover against denominators near \(M^3\), or find a valid upper for the leftover unstructured frequencies. Generic numerators have not been shown to admit a short parent at the requisite moving side length.
