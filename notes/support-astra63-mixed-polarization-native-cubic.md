@@ -303,12 +303,12 @@ tame degree-three extension makes the pushforward breaks
 
 Apply [Laumon, *Transformation de Fourier, constantes
 d'équations fonctionnelles et conjecture de Weil*](https://www.numdam.org/item/PMIHES_1987__65__131_0.pdf),
-Propositions 2.3.1.3 and 2.3.3.1 and Theorem 2.4.3
-(pp. 155–156, 158–159, 163–164 in the printed paper).
+Corollary 2.3.1.3 (p. 159), Propositions 2.3.2.1 and 2.3.3.1
+(pp. 160–161), and Theorem 2.4.3 (pp. 163–164 in the printed paper).
 The corresponding statements are also collected in
 [Katz, *Travaux de Laumon*](https://www.numdam.org/item/SB_1987-1988__30__105_0.pdf),
 Theorem 2(3), stationary phase Theorem 3, Lemma 5,
-Corollary 7, Theorems 10 and 13 (pp. 111–117).
+Corollary 7, Theorems 10 and 13 (pp. 112–118).
 The Fourier local system \({\cal K}_j\) is lisse on the
 \(\lambda\)-line away from zero and infinity; breaks \(<1\)
 at the input infinity imply this and leave **no**
