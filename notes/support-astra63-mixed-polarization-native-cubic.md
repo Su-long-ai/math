@@ -20,11 +20,12 @@ For each of their two-coordinate marginals assume
 These may be marginals of genuine physical owners with multiple
 lifts, provided (1) is actually proved for their normalized
 absolute weights. Let \(b\in\mathbf F_q^\times\) be fixed, and
-allow **arbitrary source-dependent** \(a(P)\in\mathbf F_q\).
+allow an **arbitrary source-dependent linear coefficient vector**
+\(A(P)\in\mathbf F_q^4\) (in particular \(A_j(P)=a(P)P_j^2\)).
 Then for every nontrivial additive character \(e_q\),
 \[
  \left|\sum_{P,Q}\alpha(P)\beta(Q)
- e_q\!\left(a(P)\sum_j P_j^2Q_j+b\sum_jP_jQ_j^2\right)\right|
+ e_q\!\left(A(P)\cdot Q+b\sum_jP_jQ_j^2\right)\right|
                  \ll q^{-1/4+\eta}.                             \tag{2}
 \]
 For \(\eta=1/16\) this is \(O(q^{-3/16})\).
@@ -43,7 +44,7 @@ the probability law \(|\alpha(P)\alpha(P')|\):
  S(\xi,\nu)=\sum_{x\in X_z(\mathbf F_q)}
        e_q\!\left(\sum_j \xi_jx_j^2+\nu_jx_j\right),
  \quad
- \xi=b(P-P'),\quad \nu=a(P)P^{\odot2}-a(P')P'^{\odot2}.          \tag{3}
+ \xi=b(P-P'),\quad \nu=A(P)-A(P').          \tag{3}
 \]
 The estimate below is uniform in the linear term \(\nu\).
 Call \(\xi\) good if all four entries are nonzero and
@@ -176,8 +177,8 @@ proves a mean Gram bound \(O(q^{3/2+\eta})\).
 Multiplication by \(q^{-2+\eta}\) and square root give (2).
 
 **Boundary.** No ordinary additive energy hypothesis is used
-in this proof. Allowing \(a(P)\) to depend arbitrarily on the
-true source changes only the lower Gram coefficients.
+in this proof. Allowing the whole linear coefficient vector \(A(P)\) to depend
+arbitrarily on the true source changes only the lower Gram coefficients.
 Allowing \(b(P)\) to depend arbitrarily on the source changes
 the leading vector to \(b(P)P-b(P')P'\); the two-coordinate
 bound and the cone incidence proof cannot simply be applied
