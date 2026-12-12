@@ -20,7 +20,7 @@ For \(a\ne b\), the total number of these ordered progressions at a good prime, 
 \[
                          \ll_{f,a,b,\epsilon} H|K|M^{1/3+\epsilon}.          \tag{1}
 \]
-Consequently for any fixed \(11/12<\beta<1\) they can all be destroyed by deleting one chosen root from each occurrence, at a power-small total cost.
+The unequal-box estimate below improves the exponent at this height: for any fixed \(2-\sqrt5/2<\beta<1\), they can all be destroyed by deleting one chosen root from each occurrence, at a power-small total cost.
 
 Put \(X_0=z+D/s,\ Y=3AX_0+B,\ W=x_2-x_0=pw\). The exact centered positions are \(x_0=X_0-(b/s)W,\ x_2=X_0+(a/s)W\). Taylor expansion at \(X_0\), and \(3Af'(X_0)=Y^2+\kappa\), give
 \[
@@ -39,7 +39,11 @@ For \(c\ne0\), the cubic polynomial \(G\) is absolutely irreducible. In a factor
  t_0=-c t_1^2/\alpha,\qquad
  2c t_0=3A p^2 c^2/s .
 \]
-The first two make \(t_0,t_1\) real and the two sides of the last equation have opposite signs, since \(\alpha=3Aab/s\). Contradiction. Apply [Bombieri–Pila, Theorem 5](https://people.maths.ox.ac.uk/pila/Ovals.pdf) to the integral coordinates \(sY,w\), whose absolute sizes are \(O_{f,a,b}(M)\). The coefficient-uniform count of integral points on this irreducible degree-three plane curve is \(O_\epsilon(M^{1/3+\epsilon})\) for each \((c,k)\). Both roots \(x_0,x_2\) are recovered, as is \(z\). Summing the true common kernel proves (1). The exponent is \(2/3+4(1-\beta)+o(1)<1\) in its stated range.
+The first two make \(t_0,t_1\) real and the two sides of the last equation have opposite signs, since \(\alpha=3Aab/s\). Contradiction. Apply [Bombieri–Pila, Theorem 5](https://people.maths.ox.ac.uk/pila/Ovals.pdf) to the integral coordinates \(sY,w\), whose absolute sizes are \(O_{f,a,b}(M)\). The coefficient-uniform count of integral points on this irreducible degree-three plane curve is \(O_\epsilon(M^{1/3+\epsilon})\) for each \((c,k)\). Both roots \(x_0,x_2\) are recovered, as is \(z\). Summing the true common kernel proves (1). In the current critical height one may instead apply [Browning–Heath-Brown, equation (3)](https://arxiv.org/pdf/math/0506497#page=2) to the homogenization at primitive integer points \((1,w,sY)\) in a box with side bounds \(1,O(M/p),O(M)\). The nonzero \(Yw^2\) monomial gives \(T\gg M(M/p)^2\) in their notation, so each \((c,k)\) costs at most \(n^{(2-\beta)/(3-\beta)+o(1)}\). The summed exponent is
+\[
+          \frac{2-\beta}{3-\beta}+4(1-\beta)+o(1)<1
+                 \qquad\text{if}\quad \beta>2-\sqrt{5}/2 .
+\]
 
 Any fixed three-place relation of nonzero integer weights summing to zero can be reordered and multiplied by \(-1\) to obtain two positive endpoint weights and a negative middle weight. Thus the asymmetric part of this assertion does not privilege a particular orientation.
 
