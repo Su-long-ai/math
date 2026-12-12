@@ -1028,3 +1028,41 @@ def native_two_binary_raw_sum_projection_regression():
 
 print("same-old-prime two raw binary sums: exact projective average, including zero slope:",
       native_two_binary_raw_sum_projection_regression())
+
+
+def true_matched_raw_fourier_phase_regression():
+    from collections import Counter, defaultdict
+    from itertools import product
+    from cmath import exp
+    from math import pi
+    X=(-22,-15,-8,-4,1,2,3,11,19)
+    f=lambda x:x**3
+    data=[(x,sum(map(f,x)),f(x[0])+f(x[1])) for x in product(X,repeat=4)]
+    out=[]
+    for p in (7,11,13):
+        rows=defaultdict(list)
+        for x,c,v in data:
+            if v%p and (c-v)%p:
+                rows[c,v%p].append((x,(sum(x[:2])%p,sum(x[2:])%p)))
+        cap=max(Counter(x%p for x in X).values())
+        counts=Counter()
+        signed=Counter()
+        for row in rows.values():
+            for P,(r,t) in row:
+                for Q,(u,v) in row:
+                    d=((r-u)%p,(t-v)%p)
+                    counts[d]+=1
+                    odd=sum((i+1)*a*b for i,(a,b) in enumerate(zip(P,Q)))+sum(P)**2
+                    signed[d]+=(-1 if odd%2 else 1)
+        W=sum(counts.values())
+        E=sum(q*q for q in signed.values())
+        assert E<=4*len(X)**4*cap**4*W
+        assert all(abs(signed[d])<=counts[d] for d in counts)
+        four=sum(abs(sum(w*exp(2j*pi*(a*r+b*t)/p) for (r,t),w in signed.items()))**2
+                 for a,b in product(range(p),repeat=2))
+        assert abs(four-p*p*E)<=1e-9*max(1,p*p*E)
+        out.append((p,W,E,max(counts.values())))
+    return out
+
+print("same physical stock arbitrary signed raw twist: full rank-two Parseval:",
+      true_matched_raw_fourier_phase_regression())
