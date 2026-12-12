@@ -14,6 +14,7 @@ on:
       - 'experiments/original-score-modulus-raw-cylinders.py'
       - 'experiments/original-score-fold-forces-raw-sidon-energy.py'
       - 'experiments/original-large-raw-modulus-normalized-chord-bank.py'
+      - 'experiments/original-polylog-near-unit-width-via-sampled-bohr.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -34,3 +35,4 @@ jobs:
       - run: python3 experiments/original-score-modulus-raw-cylinders.py
       - run: python3 experiments/original-score-fold-forces-raw-sidon-energy.py
       - run: python3 experiments/original-large-raw-modulus-normalized-chord-bank.py
+      - run: python3 experiments/original-polylog-near-unit-width-via-sampled-bohr.py
