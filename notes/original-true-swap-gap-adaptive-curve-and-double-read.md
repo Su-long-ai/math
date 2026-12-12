@@ -142,7 +142,7 @@ A common line as in §6 would require the fixed source map to have slope \(-1\) 
 
 ## 8. A literal integer fifth-scale endpoint with a large pointwise early menu
 
-The purely modular example above has a genuine integer counterpart in a different prime class. This is an obstruction to a **pointwise** small menu from the four actual source roots and the prime alone, not to retaining a small menu only on some as-yet-unsupplied excess stock.
+The purely modular example above has a genuine integer counterpart in a different prime class. This is an obstruction to a **pointwise** small menu for the mixed source cut used by §6: the fixed two shores belong to two equal-score rows, so the four fixed roots are two globally positive and two globally negative slots of the combined octet. It is not an example with four fixed roots from one globally same-sign shore, or an obstruction to retaining a small menu only on some as-yet-unsupplied excess stock.
 
 Take any sufficiently large prime \(p\equiv1\bmod3\). Choose an ordinary integer \(A_0\in[2,p-1]\) representing a nontrivial cube root of unity in \(\mathbb F_p\), and \(B_0=1\). There are four distinct positive integers \(a,b,c,d\), of height \(p^{O(1)}\), with
 \[
