@@ -53,4 +53,38 @@ If in addition the two labels are **the same** \(j=k\), their contribution to (2
 
 As a consequence, any one **common** normalized nonzero difference menu of cardinal \(J\) captures at most \(M^\epsilon J n m^2\) total ordered pairs across the bank. The total non-diagonal pair mass \(\sum_q|D_q|(|D_q|-1)\) is \(n^2 m\cdot n^{o(1)}\) since \(m\) is a fixed power. Thus a common menu \(J\le n/(m n^\delta)\) captures a power-small proportion, for every fixed \(\delta>0\) with room for the divisor exponent. For \(0<\eta<1/3\) even a single normalized difference occurs at a power-small fraction of the moduli. This supplies a large real bank with **different** normalized small-fold sets and rules out reusing one small alphabet of their differences. A distinct low-fold set at each modulus is still entirely compatible with the estimates, so no unrestricted eighth-moment closure or modulus-by-modulus structure theorem is inferred.
 
+## 3. The large modulus carriers also retain the same actual high band
+
+This separate inequality needs no host or low-fold assumption. Let \(1\le m\le n/20\), let \(\mathcal A\) be the full set of actual raw marks \((j,x,y)\) with \(m\le j\le2m,\ x>y,\ j\mid x-y\), and delete a set of at most \(D\) of those marks *before looking at the angle*. Write \(q=(x-y)/j\), and let \(G_q(\alpha)\) sum \(e(\alpha(f(x)-f(y))/q)\) over all still present marks at \(q\), with multiplicities. The factor \(4\) used elsewhere in the note is not needed here. Let \(Q_0\) be the number of still present \(q\)'s, and assume it is positive; \(Q_0\le 2M/m\). Then for the original unweighted \(F(\theta)=\sum_{x\in X}e(\theta f(x))\),
+\[
+ 2\Re\sum_q G_q(q\theta)
+ \ge \sum_{j=m}^{2m}\left(\sum_{r\bmod j}
+                  |F_{r,j}(\theta)|^2 - n\right)-2D
+ \gg |F(\theta)|^2-O(mn+D),                                     \tag{4}
+\]
+where \(F_{r,j}\) uses the actual roots \(x\equiv r\bmod j\). The first inequality before deletion is equality by expanding those squared sums. Cauchy across the \(j\) residue classes gives the second inequality, since \(\sum_{j=m}^{2m}1/j\gg1\). This keeps the same actual \(\theta\) without asserting positivity separately for one particular \(q\).
+
+Set \(Z=\sum_q\int|G_q|^2\ll M^\epsilon n^2\). For nonzero normalized scores, multiplicities at fixed \(q\) are divisor-bounded by the binary cubic difference identity, and a nonzero actual raw gap gives divisor-many marks. For zero normalized score, there are \(O_f(n)\) physical pairs over the entire alphabet before the divisor multipliers, and their total squared multiplicity also is \(O(M^\epsilon n^2)\). Now put
+\[
+               H(\theta)=\sum_q |G_q(q\theta)|^2-Z .
+\]
+For each nonzero Fourier frequency \(s\), only divisors \(q\mid s\) can contribute. Cauchy over those actual moduli and Parseval give
+\[
+       \|H\|_2^2\ll M^\epsilon\sum_q\int |G_q(\alpha)|^4\,d\alpha.         \tag{5}
+\]
+Thus on any measurable original band \(\Omega\subset\{|F|\ge V\}\) of measure \(\mu\), if \(V^2\) sufficiently dominates \(mn+D\) and \(V^4/Q_0\) sufficiently dominates \(Z\), (4) and Cauchy imply \(H\gg V^4/Q_0\) pointwise on the whole band. In particular,
+\[
+       \mu V^8 \ll M^\epsilon Q_0^2
+                        \sum_q\int |G_q(\alpha)|^4\,d\alpha .           \tag{6}
+\]
+At \(M\asymp n^2\), \(V=n^{1-o(1)}\), \(m=n^\eta\), \(0<\eta<1\) fixed, the actual \(E_+(X)\le n^{2+o(1)}\) allows the overly rich raw gaps and sums, the below-\(M n^{-o(1)}\) raw gaps, and the equal-score chords to be deleted with total \(D=o(V^2)\). In this statement choose all subpower thresholds to absorb the given ratio \(n^2/V^2\), rather than assuming a fixed constant threshold. Then all remaining \(q\)'s are in the large-modulus regime of §1, though no particular dyad is required in (6). The genuine normalized chord multiplicities in each \(G_q\) are subpower, with at most \(m n^{o(1)}\) total marks per \(q\). In the near-six case \(\mu V^8=n^{6-o(1)}\), (6) forces \(\sum_q\int |G_q|^4\ge n^{2-o(1)}m^2\), which is the natural upper scale by the trivial cubic bound in the number of each \(q\)'s marks. A fixed-power saving on these actual normalized fourth moments, on the same single prescribed real label range, would therefore improve the original bound. Their mere nontriviality, or an unrelated shift's cancellation, does not supply that saving.
+
+## 4. Optional independent inert-prime labels, only on the pure-cube branch
+
+For a pure cube after the fixed affine change of roots, one may take only the inert primes \(j\equiv2\bmod3\) in \([m,2m]\) in the **counting** argument of §1. The same genuine raw Cauchy lower is \(\gg n^2/\log m\), enough for the subpower estimates. We do not assume the label variable in (4) is restricted this way without changing its lower constant to \(1/\log m\) and paying the actual diagonal; all these changes are permissible at the indicated near-six amplitudes.
+
+The set of gaps divisible by \(j^2\) for some such prime has size \(O(M/m)\) (sum \(M/j^2\)). By the near-minimal raw energy, the count of actual pairs with such gaps is \(O(n^2m^{-1/2+o(1)})\), with at most subpower many labels per raw gap. Thus we may ensure \(j\nmid q\). Also discard pairs whose two actual raw endpoints have any common inert prime \(p\) in the dyad. The coordinate zero may first be discarded at \(O(n)\) pair cost. For nonzero roots, if \(a_p=|X\cap p\mathbb Z|\) then \(\sum_p a_p=O_\eta(n)\) by the number of large prime divisors of each root, while \(a_p^4\le(1+4M/p)E_+(X)\), so \(\max_p a_p\le n m^{-1/4+o(1)}\). The total discarded pair count is at most \(\sum_p a_p^2\le n^2 m^{-1/4+o(1)}\); these losses are negligible before choosing the same large-modulus bank.
+
+For a retained true score \(t_j=j(3s^2+q^2j^2)\), \(j\) itself divides it exactly once since \(s=x+y\) is nonzero modulo \(j\) (otherwise \(x\equiv y\equiv0\bmod j\)). For every *other* inert prime \(p\) in the label dyad, the anisotropy of \(3s^2+(qj)^2\bmod p\) implies \(p\mid t_j\) only if \(p\mid s,qj\), implying \(p\mid x,y\). That case was removed. Consequently the normalized score values at different actually used labels have independent square classes when projected onto the valuation bits at the inert primes in the small dyad. One may choose one true pair per label and retain \(m^{1-o(1)}\) scores per retained large \(q\). This tags actual values and does not force or imitate any off-diagonal signs at an unrelated prime. Independent multiplicative tags do **not** on their own rule out small additive doubling (a thin set of ordinary primes in a short interval already illustrates that boundary).
+
 The finite [exact regression](../experiments/original-large-raw-modulus-normalized-chord-bank.py) checks the actual small-label/large-modulus bijection, real fold inclusion, the normalized conic including a genuine nonzero-difference zero norm, and the same-label factorization. It is not a finite extrapolation to the claimed asymptotic supply.

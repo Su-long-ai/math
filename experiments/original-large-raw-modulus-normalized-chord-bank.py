@@ -1,5 +1,7 @@
 from collections import Counter, defaultdict
 from itertools import product
+from cmath import exp as cexp
+from math import pi
 
 
 def f(x,k):
@@ -44,6 +46,29 @@ def main():
         for x,y in bank:
             marks[(x-y)//j].append((j,x,y))
     for k in (-8,0,3,19):
+        for theta in (0.0,0.07,1/11,0.387):
+            sums = {r:cexp(2j*pi*theta*f(r,k)) for r in roots}
+            chord_side = 2*sum((cexp(2j*pi*theta*(f(x,k)-f(y,k)))).real
+                               for q,edges in marks.items() for j,x,y in edges)
+            residue_side = 0.0
+            for j in range(m,2*m+1):
+                row = defaultdict(complex)
+                for x in roots:
+                    row[x%j] += sums[x]
+                residue_side += sum(abs(s)**2 for s in row.values())-len(roots)
+            assert abs(chord_side-residue_side) < 2e-10
+        all_nonzero = Counter()
+        sum_energies = 0
+        for q,edges in marks.items():
+            scores = [chord(q,j,u,k)[2]//4 for j,u,y in edges]
+            phase_sq = Counter(a-b for a,b in product(scores, repeat=2))
+            sum_energies += sum(v*v for v in phase_sq.values())
+            for t,v in phase_sq.items():
+                if t:
+                    all_nonzero[q*t] += v
+        divisors_cap = max((sum(1 for q in marks if s%q==0)
+                            for s in all_nonzero),default=1)
+        assert sum(v*v for v in all_nonzero.values()) <= divisors_cap*sum_energies
         S = {4*f(x,k) for x in roots}
         B = {x+y for x,y in product(S,repeat=2)}
         Y = {a-b for a,b in product(B,repeat=2)}
@@ -57,6 +82,16 @@ def main():
             assert labels <= W
             for (j,u,y),(l,v,w) in product(edges,repeat=2):
                 conic(q,j,l,u,v,k)
+    inert = [5,11,17,23,29,41,47]
+    kept = 0
+    for q,j,u in product(range(20,40),inert,range(-300,301,3)):
+        y,s,z = chord(q,j,u,0)
+        if not u or not y or q%j==0 or any(u%p==y%p==0 for p in inert):
+            continue
+        assert z%j==0 and z%(j*j)!=0
+        assert all(z%p for p in inert if p!=j)
+        kept+=1
+    assert kept>100
     print("verified",sum(map(len,marks.values())), "true raw divisor marks, disjoint fold layers and genuine normalized conics")
 
 
