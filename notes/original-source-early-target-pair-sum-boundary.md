@@ -126,3 +126,23 @@ Let \(p\asymp n\) be typical in (4) and in \(\sum_i m_i^2=W_p\ll L(T/p+n^4)\), w
 \end{aligned}
 \]
 Refining the true \(z\) cells by the old mark can only decrease the projection collision sum in (4). The same argument works with any two actual target roots instead of this projection, using the ordinary two-root projection bound: choose the two matching actual prefix pairs with the typical \(p\)-congruences, then bound completions at the exact binary difference by \(T_4\) and Cauchy. Thus any source-early modular decoder that yields \(O(J)\) four-target residue tuples also fits (6) by projection, without a maximum actual residue multiplicity. Under \(T\ge n^{5+\delta}\), (6) is at most \(L\sqrt J\, n^{-\delta/2}(T/p)\). In particular \(J\le n^{\delta-\varepsilon}\) makes this sector power-small relative to the original native signal scale, including under any real physical phase or bounded weights. This is a **relative excess** upper, not an absolute \(Ln^5\) all-prime count on this sector. It does not supply the menus; it removes the separate pointwise lifting condition once the early menus genuinely exist.
+
+## 9. Two further independent physical projections
+
+The repeated-curve and small-independent-prime transfer of §6 applies also to
+\[
+ \pi_3(P)=(x+y+w,t),\qquad \pi_g(P)=(g(x)+g(y),w),
+\]
+including a fixed signed convention after the internal-repeat trimming in §6. At fixed exact \(z\), both have projection multiplicity at most \(L\). For \(\pi_3\), write \(S=x+y+w\); the identity
+\[
+ 3(x+y)(x+w)(y+w)=S^3+\kappa S+g(t)-z
+\]
+has nonzero left side on the retained alphabet, so the three signed divisors determine the three roots. For \(\pi_g\), the specified pair score and third root determine the last root via injectivity of \(g\); complete the binary score by its divisor cap. In both cases the second plotted coordinate is a literal single root, and a horizontal factor fixes it, at cost \(Ln\) at fixed \(z\) by one further root and the complementary binary score. Every other irreducible degree-\(e\) factor has at most \(en\) vertices by slicing in that coordinate. These are exactly the injection and repeat bounds required in the proof of §6, even for p-dependent polynomial tests of the permitted degree. This permits fully source-adaptive tests of bounded-degree curves on \((S,t)\) and \((g(x)+g(y),w)\) at the small independent \(q\). For example a nontrivial field line in \((S,t)\) includes four-root linear forms with the same coefficient on a specified three signed raw coordinates. Their direction and intercept can depend on all four actual source roots; there is no coefficient library or critical-height restriction beyond polynomial height.
+
+Both projections also satisfy the unmarked balanced-prime \(L^2\) bound (4), so the aggregate native receiver (6) holds for them as well. For \(\pi_g\) choose the two actual third roots which match modulo \(p\), at cost \(Ln\). Exact \(z\) and the match of the first score modulo \(p\) force the two fourth-root scores to match modulo \(p\), at cost \(Ln\) at typical primes by divisor averaging. Choose one first pair in \(n^2\) ways; its score forces the other true pair in \(L\) ways. Repeated underlying roots may either be trimmed or explicitly counted in the zero binary score case; on mixed signs we use the trimmed version.
+
+For \(\pi_3\), let \(N_{v,u}\) count actual triples with true signed score \(v\) and raw signed sum \(u\bmod p\), removing internal repetitions if needed. The exact equal-raw-sum and equal-score population for the two triples is \(Ln^3\) by the three factors above, and the rest averages by prime divisors of the nonzero raw-sum difference. Thus at typical \(p\asymp n\),
+\[
+                    \sum_{v,u} N_{v,u}^2\le L(n^3+T_6/p)\le L n^3.
+\]
+Here \(T_6=\int|F|^6\le (T_4T)^{1/2}\le Ln^4\), with \(T\le n^4 T_4\le Ln^6\). For each fixed pair of actual fourth roots \(t\equiv t'\pmod p\), Cauchy in \((z,u)\) bounds the product of the two translated triple arrays \(N_{z-g(t),u}\) and \(N_{z-g(t'),u}\) by \(Ln^3\). There are \(Ln\) such pairs at typical \(p\). Conditions requiring fourth-root distinction within the owners only reduce this upper. This proves (4) up to subpower factors for all three projections on the indicated inventories, for fixed bounded lists simultaneously.

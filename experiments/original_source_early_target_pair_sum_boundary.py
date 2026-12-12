@@ -230,6 +230,21 @@ def check_projected_stock(A,kappa,signs):
                     compared+=1
         assert J==Jsame+Jdiff and Jsame>0
     assert compared
+
+    extra=[lambda P:(P[0]+P[1]+P[2],P[3]), lambda P:(g(P[0])+g(P[1]),P[2])]
+    js=Counter()
+    for zz,L in levels.items():
+        for P in L:
+            x,y,w,t=P
+            s=x+y+w
+            assert 3*(x+y)*(x+w)*(y+w)==s**3+kappa*s+g(t)-zz
+            assert (x+y)*(x+w)*(y+w)
+            for j,proj2 in enumerate(extra):
+                u,v=proj2(P)
+                assert u or v
+                js[j,zz,u,v]+=1
+    print("two further literal projection exact collision masses",
+          signs, [sum(m*m for (j,*_),m in js.items() if j==i) for i in (0,1)])
     print("pair-sum + third-root projection",signs,"kappa",kappa,
           "nonpermutation exact words",nonperm,"deleted old marked words",literal_marked_losses,
           "true signed residue tensors",compared)
