@@ -92,3 +92,45 @@ def test(f, p):
 
 for f in (lambda x: x**3, lambda x: x**3+2*x*x+3*x+1):
     print("levels, real octets, case counts, positives, p²/p diagonals:", test(f, 59))
+
+def nonlinear(f, p):
+    q = p*p
+    roots = tuple(range(1, 19)) + (p+1, p+2)
+    n = len(roots)
+    by_total = defaultdict(list)
+    for row in product(roots, repeat=4):
+        by_total[sum(f(x) for x in row)].append(row)
+    sf = Counter(f(x) % q for x in roots)
+    rf = differences(sf, q)
+    sp = Counter(x % p for x in roots)
+    raw_zero = l2sq(sp)
+    seen = Counter()
+    for total in sorted(by_total, key=lambda u: len(by_total[u]), reverse=True)[:9]:
+        owner = by_total[total][-1]
+        b = f(owner[0]) % q
+        g2 = lambda x: x*x+(owner[2] % p)*x
+        for c in (1,p):
+            g3 = lambda x: c*(x**4+(owner[0] % p)*x)
+            center = (5*f(owner[0])+g2(owner[1])+g3(owner[2])) % q
+            for R in (1, 4, p-1):
+                I = {(center+i) % q for i in range(R)}
+                shifted = {(i+b*total) % q for i in I}
+                exact = sum(((5+b)*f(x)+g2(y)+b*f(y)+g3(w)+b*f(w)+b*f(v)) % q
+                            in shifted for x,y,w,v in by_total[total])
+                assert exact > 0
+                pair = Counter((5*f(x)+g2(y)) % q for x, y in product(roots, repeat=2))
+                r2 = differences(Counter(g2(x) % q for x in roots), q)
+                assert r2[0] <= 2*raw_zero
+                r3 = differences(Counter(g3(x) % q for x in roots), q)
+                assert r3[0] <= 4*raw_zero
+                p2 = l2sq(pair)
+                assert p2 <= rf[0]*2*raw_zero + max(v for t,v in rf.items() if t)*n*n
+                bridge = conv(Counter(-g3(x) % q for x in roots), Counter(I), q)
+                assert l2sq(bridge) <= 4*raw_zero*(R if c==p else R*R)
+                assert exact**2 <= max(Counter(map(f,roots)).values())**2*p2*l2sq(bridge)
+                seen[c] += 1
+    return raw_zero, dict(seen)
+
+
+for f in (lambda x: x**3, lambda x: x**3+2*x*x+3*x+1):
+    print("two nonlinear owner readings:", nonlinear(f, 59))
