@@ -90,6 +90,25 @@ def four_place():
         assert k==4*J*(3*A*X*X+2*B*X+C)+8*Y*a1*a2+12*A*p*p*J*(a1*a1+a2*a2)+4*A*p**4*J**3
         chi=3*A*J*k-4*J*J*kap-48*A*A*p**4*J**4
         assert (2*J*Y+6*A*a1*a2)**2==36*A*A*(a1*a1-p*p*J*J)*(a2*a2-p*p*J*J)+chi
+        if J and (3*A*r+B)%p:
+            ss=Q(sum(xx.values()),2)+Q(2*B,3*A)
+            d1=xx[1,1]-xx[-1,-1]
+            d2=xx[1,-1]-xx[-1,1]
+            X0=2*ss/D
+            Y0=Q(d1+d2,D)
+            Z0=Q(d1-d2,D)
+            mu=Q(16*F,3*A*D**3)-Q(1,3)-Q(16*kap,9*A*A*D*D)
+            assert X0*X0+Y0*Y0+Z0*Z0+2*X0*Y0*Z0==mu
+            assert (mu==1)==(chi==0)
+            assert (mu==0)==(48*A*F==16*kap*D+3*A*A*D**3)
+            def vp(k):
+                k=abs(k)
+                j=0
+                while k%p==0:
+                    j+=1
+                    k//=p
+                return j
+            assert tuple(vp(v.numerator)-vp(v.denominator) for v in (X0,Y0,Z0))==(-2,-1,-1)
         count+=1
     return count
 
