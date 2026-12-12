@@ -146,4 +146,27 @@ This does not force the originally chosen \(j=0\) contribution to cancel, even t
 
 Moreover let \(a\ge2\) be fixed, choose \(H\) larger if needed so \(N\equiv1\bmod p^a\) and the physical small-shift estimates still hold for \(0\le j<p^a\), and let the coefficient pair per record be arbitrary **primitive modulo \(p^a\)** (its reduction is not both zero). Use the same prime with the phase modulo \(p^a\). For two different \(r\bmod p\) the phase difference \(\Phi\) has a finite pole of order one or two upon reduction, so its derivative modulo \(p\) is nonzero as a rational function. Retain the common open set where denominators are units. Writing \(j=j_0+p^{a-1}t\) and summing the last digit annihilates every class with \(\Phi'(j_0)\not\equiv0\bmod p\); the linear Taylor expansion is exact modulo \(p^a\) for \(a\ge2\). The surviving derivative roots number \(O(1)\), so the complete normalized correlation is \(O(1/p)\). For same-\(r\bmod p\) pairs still use the same earlier histogram bound. Thus the displayed global bound applies with \(p^{-1}\) in place of \(p^{-1/2}\), with old original complex weights and the same real conserving deformations.
 
+## 7. Polynomial, pole-free true lag readouts
+
+One can remove the modular pole holes rather than discarding their contribution. At each record put \(d=D_0(h_0)\) and use the normalized actual lag
+\[
+                         \widetilde E_{W,j}
+                               =(D_0(h)/d)^6 E_{W,j}.
+\]
+It is polynomial of degree at most 12 in the common \(j\), with rational coefficients (and \(p\)-integral, since the exceptional \(d=0\bmod p\) records were pruned). It equals the original lag exactly at \(j=0\), and the small real displacement estimate is unchanged up to fixed polynomial-height factors. For the **pure** cubic it is itself the genuine conserving lag of the two deformed raw quartets scaled by \((D_0(h)/d)^2\); their raw entries are polynomials in \(j\). Each still has the same pure score as its opposite, and a per-record common rational denominator may be cleared without losing that equality. For a nonpure cubic the scaled raw quartets are not claimed to conserve that fixed polynomial; the two unscaled rational quartets are genuine conserving quartets, and the displayed factor is only a normalized measured lag.
+
+For each \(r\) set \(t=(1-r)^{-1}\), \(d=t^2-t+1\),
+\[
+    D_t(j)=j^2+(2t-1)j+d,\qquad V_t(j)=(t-1)j^2+2d j+t d .
+\]
+Modulo \(p^a\) we may use \(h=t-1+j\), since \(N\equiv1\bmod p^a\). Apart from \(p\)-unit constants depending on \(t\), the two polynomial shapes span
+\[
+ D_t^4 V_t\, j(j+t),\qquad D_t^4 V_t\,D_t .
+\]
+This follows from \(U=-j/t\), \(D_0+(h-1)U=V_t/t\), and the displaced-lag formula of §5. A primitive pair gives a genuine nonconstant polynomial modulo \(p>13\): the two inner quadratics are independent (\(d\ne0\bmod p\)) and the common factor is nonconstant.
+
+For any fixed nonconstant coefficient vector modulo constants, it belongs to these two-dimensional shape spaces for only \(O(1)\) choices of \(t\bmod p\). The minors testing membership are polynomials in \(t\) of bounded degree; some minor must be nonzero as a polynomial, since otherwise the vector would lie in both spaces at \(t=2,3\). Indeed the derivative of any such common representative is divisible by \(D_2^3D_3^3\): each full shape at the given \(t\) is divisible by \(D_t^4\), and subtracting constants does not change derivatives. The two quadratics \(D_2=j^2+3j+3,\ D_3=j^2+5j+7\) are coprime for \(p>3\) (their candidate common root \(j=-2\) is not a root). The divisor degree is 12, while the derivative has degree at most 11; hence the representative would be constant, since \(p>13\). Both shape spaces at \(t=2,3\) are indeed two-dimensional even if a special-prime \(d=0\) there, since the two inner monic quadratics then still differ.
+
+Weil's polynomial bound at \(p\), or the last-digit argument of §6 at \(p^a,\ a\ge2\), now applies to every pair whose phase polynomials differ by a nonconstant modulo \(p\). The exceptional pairs with a common nonconstant coefficient vector involve only \(O(1)\) possible \(r\)'s; charge them by the same source histogram \(\max_r m_{P,r}\). Thus the late adaptive primitive scattering bound of §6 holds for the normalized polynomial shapes, without pole holes for any \(j\). It still does not force a nonzero phase at the truly marked center or permit a universal short common denominator across all actual records.
+
 **Provenance:** same-source native scatter and conserving Möbius/conic deformation. All cuts are made on the genuine original marked cells; no external submission.
