@@ -835,3 +835,65 @@ if __name__ == '__main__':
         print(dict(actual_prime_square=pp2,linear=k,source=P,target=X,
                    prime_base_fibres=len(lo),prime_square_fibres=len(hi)))
     print(dict(genuinely_contained_true_prime_square_samples=powers_true))
+
+
+    # A genuinely direct finite product of observed normalized raw chord
+    # factors. Its phase is tested on the same true angle in each factor.
+    raw=(10,32,70,103,170,204,230,281)
+    marks={}
+    for x,y in combinations(raw,2):
+        for jj in (2,3):
+            h=y-x
+            if h%jj==0:
+                q=h//jj
+                s=y**3-x**3+2*h
+                marks.setdefault(q,{}).setdefault(s,0)
+                marks[q][s]+=1
+    candidates=[q for q in marks if len(marks[q])>=2]
+    part={}
+    for q in candidates:
+        U={a-b for a,b in product(marks[q],repeat=2)}
+        part[q]={a+b for a,b in product(U,repeat=2)}
+    modes=None
+    for q,p in combinations(candidates,2):
+        if len({u+v for u,v in product(part[q],part[p])})==len(part[q])*len(part[p]):
+            modes=(q,p)
+            break
+    assert modes is not None
+    q,p=modes
+    P={a+b for a,b in product(marks[q],marks[p])}
+    assert len(P)==len(marks[q])*len(marks[p])
+    for w in candidates:
+        u,v=part[q],part[w]
+        if len({a+b for a,b in product(u,v)})!=len(u)*len(v):
+            assert any(a!=b and (a-b)%w==0 for a,b in combinations(u,2))
+    probabilities={}
+    totals=(sum(marks[q].values()),sum(marks[p].values()))
+    for a,b in product(marks[q],marks[p]):
+        probabilities[a+b]=Q(marks[q][a]*marks[p][b],totals[0]*totals[1])
+    assert sum(probabilities.values())==1
+    for theta in (Q(1,101),Q(19,107),Q(7,133)):
+        L=sum(w*exp(2j*pi*((theta*z)%1)) for z,w in probabilities.items())
+        R0=1
+        for q0,T0 in zip(modes,totals):
+            R0*=sum(Q(w,T0)*exp(2j*pi*((theta*s)%1)) for s,w in marks[q0].items())
+        assert abs(L-R0)<1e-8
+
+    # Actual one-residue cubic fibres: exact six-score sums separate the
+    # linear, quadratic and cubic raw moment defects, for a pure and a
+    # nonpure polynomial. No claimed finite proof of the asymptotics.
+    anchored_tests=0
+    for k in (0,2):
+        qq=1009
+        a=3
+        steps=(-3,-1,1,3)
+        scores={t:((a+qq*t)**3+k*(a+qq*t)-a**3-k*a)//qq for t in steps}
+        assert a and (3*a*a+k)%qq and (3*a)%qq
+        ledger={}
+        for U in product(steps,repeat=6):
+            s=sum(scores[t] for t in U)
+            mvec=tuple(sum(t**j for t in U) for j in (1,2,3))
+            assert ledger.setdefault(s,mvec)==mvec
+            anchored_tests+=1
+    print(dict(actual_direct_product_qs=modes,actual_direct_product_targets=len(P),
+               actual_phase_factor_times=3,real_six_score_carry_checks=anchored_tests))
