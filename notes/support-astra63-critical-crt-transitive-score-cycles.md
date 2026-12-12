@@ -220,6 +220,35 @@ The regular-label gate above also holds up to \(\kappa<1-\lambda\), instead of \
 
 [Exact and numerical checks](https://github.com/Su-long-ai/math/actions/runs/49031094906/job/150815013781) on source \(\texttt{8f348f3c}\) verified 1,503 combined score/color terms and two exact proper simultaneous nonzero-shift records. For cubes with \(p=11,q=5\), the alternating actual roots are \((20,3,36,39,1,6,17,2)\), the score shifts are \(5,3\), and the signed second path has true score \(4690\). The nonpure fixture at \(p=5,q=7\) has alternating roots \((19,11,36,37,1,8,3,10)\), shifts \(1,4\), and second-path score \(-1218\).
 
+
+### A fully exact raw rectangle on one side of the same real lag
+
+There is another shape with the \(H(\xi)/D^2\) marked lower bound. It retains one genuine four-root rectangle with **all** of its raw \(p,q\) joins exact, paired with an actual shifted four-cycle, rather than one transitive eight-cycle. In particular its true path score \(d\) and its signed first and second ordinary raw moments all belong to \(D\mathbb Z\); this claim did not hold for the two-shift eight-cycle.
+
+Indeed \(Q_U=\operatorname{tr}((UU^*)^2)\ge|\phi_a^*U\psi_b|^4\) for every tested \(a,b\). Let \(E_a'\) be the complete row score Fourier block and \(E_b\) the complete column block; put \(V=U(v+\xi)\). Then
+\[
+ \sum_{a,b}|\phi_a^*V\psi_b|^4
+ \le \sum_{a,b}\operatorname{tr}\big((E_a' V E_b V^* E_a')^2\big).
+\]
+The sum on the right is exactly the average over both score shifts \(W_t,S_s\) (now preserving the preimage colors in both spaces) of
+\[
+             \operatorname{tr}(W_t V S_s V^* W_t^* V S_s^* V^*).
+\]
+To see this, pinch the first row matrix by the \(W_t\) average. Then, for a fixed \(W_t\), write \(C=V^*W_t V\) and note
+\(\sum_b\operatorname{tr}(C E_b C^* E_b)=\mathbb E_s\operatorname{tr}(C S_s C^* S_s^*)\).
+Only the whole average is asserted nonnegative; individual unintegrated traces need not be. Multiplying by \(Q_U\), summing (16), and integrating gives \(c H(\xi)/D^3\) for the averaged traces or \(c H(\xi)/D^2\) for their sum. The expansion uses the same original roots and the true phase at \(\xi\).
+
+The first rectangle's true raw gaps divide out the bank whenever both axes have some nonzero gap, and the second cycle's actual roots determine the two score marks uniquely. If an axis has its two exact integer gaps zero then the first circuit's score is zero and it has at most \(n^2\) choices; the second then has \(T_4\) choices. More generally *all* first-rectangle zero-score terms cost \(T_4^2\ll L n^4\) per bank, even if its roots were distinct. Typical-bank subtraction therefore gives the same order of proper marked stock as above, now with \(d\ne0\), for \(\kappa<\delta\).
+
+If the cubic is a permutation at both primes, the score-shift conditions on the second four roots are exactly their total alternating score being zero modulo \(D\): opposite offsets for the two joins of each axis then both follow, and the shifts themselves are unique. Thus for pure cubes and inert ordinary primes this lower bound is the genuine signed sum
+\[
+                 \sum_{d\in D\mathbb Z}
+                 R_{\rm raw\ rectangle}(d)\,r_4(d)\,e(-\xi d),
+\]
+where the first factor denotes full raw CRT rectangles of true score \(d\) and \(r_4(d)=r_4(-d)\) counts unrestricted ordered true alternating four-root words of score \(d\). For a nonpermutation cubic the two extra preimage gates on each axis must be kept. This creates one exactly closed geometric rectangle on a true physical lag, but does not solve the real carry \(J=\Delta_1/D\) from §3, and does not give small multiplicity on all nonzero \(d\).
+
+The [finite test](https://github.com/Su-long-ai/math/actions/runs/49031745101/job/150817107918) at \(\texttt{aacfa677}\) checked 167 additional block-pinch terms. With \(f=x^3,p=5,q=11\) the exact raw rectangle \((1,12,2,46)\) pairs with the genuine alternating word \((45,3,52,51)\); its actual score is \(-99055\), raw moments \((-55,-2255)\), and the second cycle's score shifts \(1,7\). In particular neither actual raw carry was set artificially to zero.
+
 ### An unconditional affine receiver in the two actual raw moments
 
 Independently of CRT, fix any five of the eight true roots, with remaining signs \(+,-,+\) or their simultaneous negative. An arbitrary real affine line in the two **whole signed raw moments** \((\Delta_1,\Delta_2)\) may be chosen after these five roots. It admits at most \(L\) proper completions with a prescribed actual cubic score equation. A vertical line fixes the first raw moment and uses the first identity of §4; the exceptional reflected positive pair has fixed raw sum \(-2b_{\rm orig}/(3a_{\rm orig})\), hence at most \(O_f(1)\) possibilities for \(X\subset[1,M]\). A nonvertical line either meets just one possible integer raw-moment pair (use the unshifted quadratic receiver) or its slope and offset are rational of polynomial height because two distinct integer pairs on it have coordinates of polynomial height. It then reduces to the quadratic case of §4 with a possibly adaptive rational tilt. This yields the absolute bound \(L J n^5\) for a menu of \(J\) such affine lines chosen from the corresponding five roots. No supply of an early small line menu is claimed.
