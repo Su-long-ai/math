@@ -1,5 +1,7 @@
 # Sparse lifting lane
 
+* [Digital obstruction to purely score-space inverse](notes/original-digital-cube-convex-occupancy-obstruction.md). Near-Sidon noncubic integer alphabets still violate the fifth scale while satisfying every near-log convex occupancy with an even smaller exponent.
+
 * [RMS bank long-range inverse](notes/original-rms-lag-bank-long-range-inverse.md). Removes the old rank-two equality and permits arbitrary moving centers of a fixed genuine weighted mask. A dense true bank still needs inverse-variance power precision.
 
 * [Growing rank and near-solid real band](notes/original-growing-rank-cubic-occupancy-and-near-solid-band.md). Uniform for rank $c_\epsilon\sqrt{\log M}$, quantified short cancellation, shrinking-radius sieve, Raghavan v2 convex interface for real near-solid bands below exponent $1/2$. It still does not cover unrestricted middle amplitudes.
