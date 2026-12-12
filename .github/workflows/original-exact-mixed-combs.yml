@@ -1,0 +1,17 @@
+name: Original exact mixed combs
+on:
+  push:
+    paths:
+      - "checkpoints/original-exact-mixed-combs-and-true-high-digit-supply.md"
+      - "experiments/original_exact_mixed_combs.py"
+      - ".github/workflows/original-exact-mixed-combs.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_exact_mixed_combs.py
