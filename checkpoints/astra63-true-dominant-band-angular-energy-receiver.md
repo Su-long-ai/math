@@ -70,3 +70,17 @@ On the other hand the \(m_0\) distinct retained true high cells have \(K_0\) rep
 As in the fixed-rank note this implies \(T\le M^{o(1)}\mu V^8\le M^{o(1)}n^3 V^2\le M^{o(1)}n^5\).
 
 No assumption is made that high frequencies form a progression, belong to the common mesh as exact high points, or occur with independent strides. This leaves the genuinely dispersed middle-band case requiring a new **quantitative** lower bound for actual continuous angular energy or a different true stock argument. It does not elevate a merely positive isolated physical autocorrelation to that energy condition.
+
+
+### Direct lower bounds and the amplitude gap
+
+Two generic lower bounds on the required **true** angular energy are useful for normalization. Write \(U_j(t)\) for the Fourier coefficients of \(F^j\); they are counts of actual \(j\)-term positive sums. Set \(g_j=1_E \operatorname{conj}(\operatorname{phase}(F^j))\), with an arbitrary unit value at zeros. Then \(\int g_j F^j\ge \mu V^j\), while
+\(\sum|\widehat g_j|^4=\|g_j*g_j\|_2^2\le\|1_E*1_E\|_2^2=\mathcal A(E)\) by pointwise modulus comparison of the *physical* convolutions. Hölder and interpolation \(\|U_j\|_{4/3}^4\le\|U_j\|_1^2\|U_j\|_2^2=n^{2j}T_{2j}\) thus give
+\[
+       \frac{\mathcal A(E)}{\mu^3}\ \ge\
+              \frac{\mu V^{4j}}{n^{2j}T_{2j}}\quad (j\ge1).
+\]
+For \(j=2\), [the cubic image fourth-moment bound](https://github.com/Su-long-ai/math/blob/148273d1779039f23f6dedbeafb76dcccb64e07f/checkpoints/original-cubic-image-fourth-and-global-eighth-saving.md) makes this \(\gg_f\mu V^8/(n^6(\log M)^2)\). For \(j=4\), it gives \((\mu V^8/T)(V/n)^8\); this one also follows directly by testing \(|F|^4\) against the actual \(1_E\) without complex phases. Intermediate \(j=3\) gives \(\mu V^{12}/(n^6 T_6)\), and \(T_6\le(T_4T_8)^{1/2}\) by Cauchy. None of these lower bounds reaches subpower normalized energy on a general power-deficit amplitude. They are bounds on the same original true high set, not promises about a reselected disjoint band.
+
+With the newer [near-logarithmic rank occupancy](https://github.com/Su-long-ai/math/blob/7f209c7a1972b33272899c92ece300aa9cc85056/checkpoints/original-physical-dual-sieve-near-log-rank.md) the quantitative hypothesis in (1) can be weakened to
+\(\log(2/\kappa)\log\log(4/\kappa)\log\log(3M)=o(\log M)\). The same update applies to \(K\), and all counting constants in the original sieve proof remain fixed. The [Gaussian variant](../notes/support-astra63-gaussian-convex-spectral-receiver.md) avoids a factorial boxing cost if a sharper rank theorem is available. The [finite exact angular-cell / Gaussian check](https://github.com/Su-long-ai/math/actions/runs/48984196990/job/150663781556) passed on real high intervals from both \(x^3\) and \(x^3+2x\); it checks the receiver identities, not the missing amplitude condition.
