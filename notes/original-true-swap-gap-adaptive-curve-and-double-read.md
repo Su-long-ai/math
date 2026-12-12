@@ -139,3 +139,31 @@ Writing \(U=s-t,\ V=s+t\) yields
 The first equation is the smooth affine part of a Fermat cubic. On its function field, \((U+1)/(6U)\) is not a square: at \(U=-1,V^2=-3\) it has a simple zero, since \(6UV\ne0\) there over \(\overline{\mathbb F}_p\). Thus (9) defines a geometrically irreducible double cover. Its normalization has bounded genus (one may also use the fixed degrees of the original conic-cubic model). By Hasse–Weil it has \(p-O(\sqrt p)\) affine \(\mathbb F_p\)-points after removing finitely many exceptions. The zero-gap branches \(q=s\) and \(q=1-s\) are not identically satisfied: \(s\) lies on the base and \(q\mapsto-q\) is the nontrivial automorphism of the cover. Therefore their removal costs \(O(1)\) further points.
 
 A common line as in §6 would require the fixed source map to have slope \(-1\) and \(k^3=1\) simultaneously, impossible for these primes. Hence each \(q\) has at most six pairs \(s,t\bmod p\). It follows that the old common first-chord score \(-q^3\) takes \(\gg p\) distinct values for this one fixed four-source residue pattern, with the genuine nonzero swap-gap and both congruences. A real integer lift, genuine equality of the integer scores (not only their residues), and a high-weight stock of such rows are expressly not supplied by this example.
+
+## 8. A literal integer fifth-scale endpoint with a large pointwise early menu
+
+The purely modular example above has a genuine integer counterpart in a different prime class. This is an obstruction to a **pointwise** small menu from the four actual source roots and the prime alone, not to retaining a small menu only on some as-yet-unsupplied excess stock.
+
+Take any sufficiently large prime \(p\equiv1\bmod3\). Choose an ordinary integer \(A_0\in[2,p-1]\) representing a nontrivial cube root of unity in \(\mathbb F_p\), and \(B_0=1\). There are four distinct positive integers \(a,b,c,d\), of height \(p^{O(1)}\), with
+\[
+ a^3+b^3=c^3+d^3,\qquad
+ (a,b;c,d)\equiv \omega(A_0,B_0;B_0,A_0)\pmod p            \tag{10}
+\]
+for some \(\omega\in\mathbb F_p^\times\). An explicit rational construction is as follows. In the tangent plane to the diagonal cubic at \((A_0,B_0;B_0,A_0)\), use coordinates
+\[
+ d=A_0,\quad c=B_0+kt,\quad a=A_0+B_0^2t,\quad b=c-A_0^2t .
+\]
+Expansion of the four cubes gives \(t^2\) times
+\[
+ 3A_0B_0(A_0^3+B_0^3-2A_0k)
+ +t(-3A_0^2k^2+3A_0^4k+B_0^6-A_0^6).
+\]
+Choose \(k=k_0+p^7/(p^{20}+1)\), where \(k_0=(A_0^3+B_0^3)/(2A_0)\), and take \(t\) to be the negative constant term divided by the linear coefficient in this display. The latter coefficient at \(k_0\) is \((B_0^6-A_0^6)/4\), a nonzero rational whose \(p\)-valuation is below \(6\). Thus \(t\ne0\) and \(t\equiv0\bmod p\) as a \(p\)-integral rational. In the real topology \(|k-k_0|\ll p^{-13}\), and \(|A_0^2t|+|kt|=o(1)\) uniformly for \(2\le A_0<p\); the points \(a,d\) stay positive and near \(A_0\), and \(b,c\) stay positive and near \(B_0\). The two pairs of nearby coordinates split because \(t\ne0\); the pairs are separated because \(A_0-B_0\ge1\). Clearing a common denominator prime to \(p\) gives (10), with polynomial height by the displayed formulas.
+
+Fix these actual four source roots. Put \(I=\{p+2,\ldots,2p-1\}\). For each \(j\in I\) use literal target shores \((ja,jb)\), \((jc,jd)\). They are two real integer rows whose true scores coincide, namely \((1-j^3)(a^3+b^3)\) for \(f(x)=x^3\). At all but \(O(1)\) values of \(j\), the eight actual roots are pairwise distinct: four distinct nonzero multiples remain distinct, and an intersection with a fixed source root determines \(j\). The old first-chord tags are \((1-j^3)a^3\) and \((1-j^3)c^3\), equal modulo \(p\) because the two root residues in (10) have identical cubes. Their common value takes \(\gg p\) distinct residues, because cubing has at most three preimages. Both native gaps (1) are the same **nonzero** residue:
+\[
+ r_X\equiv r_Y\equiv3j(1-j)(a-b)^2(a+b)\not\equiv0\pmod p.
+\]
+Here the known shore differences are opposite and nonzero, while the common raw shore sum is nonzero. The common-line exception of §6 is absent: in the pure cubic case it requires a cube-root dilation taking the ordered source pair to the ordered source pair; the transposed residues in (10) cannot be related in this way without \(A_0^2=B_0^2\).
+
+The single set of positive integers consisting of these four sources and the four scaled rays \(aI,bI,cI,dI\) has \(n\asymp p\), polynomial height, and actual full scalar moment \(T_8=n^{5+o(1)}\). Indeed, a single ray has \(\gg p^5\) true words by Cauchy applied to its four-score sums (the scale factor cancels, so there are only \(O(p^3)\) possible sums). The [Hughes–Wooley univariate bound, Theorem 4.1 (4.2)](https://academic.oup.com/imrn/article/2022/20/15612/6291058) on the unscaled interval \([1,2p]\), followed by Minkowski on the four rays and four singletons, gives the matching upper bound \(O_\epsilon(p^{5+\epsilon})\). One may assign overlaps to just one component before applying Minkowski. More generally, choose source shores \(i(a,b)\), \(i(c,d)\) and targets \(j(a,b)\), \(j(c,d)\) in these same rays with \(i,j\in I\) and \(i\ne j\). The analogous exact equality and same two native matches hold, with the gap \(3ij(i-j)(a-b)^2(a+b)\), and \(\gg p\) admissible old read values for each fixed source \(i\). This produces \(\gg p^2\) explicit proper true words, not a claimed positive proportion of the full fifth-scale moment. It does not satisfy \(M\asymp n^2\) by this construction; the verified height assertion is polynomial. No claim is made about carrying an excess or a prescribed real signed high lag.

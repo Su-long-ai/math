@@ -208,8 +208,56 @@ def check_finite_field_menu():
         records.append((p,len(counts),sum(counts.values())))
     print(f"Finite-field-only early-menu obstruction: {records}")
 
+
+def check_literal_early_menu():
+    from math import lcm
+
+    rows = []
+    for p in (7,13,19,31,37,61,97,127,193,277):
+        A = next(x for x in range(2,p) if x**3 % p == 1)
+        k = Fraction(A**3+1, 2*A)+Fraction(p**7, p**20+1)
+        t = -3*A*(A**3+1-2*A*k)/(-3*A*A*k*k+3*A**4*k+1-A**6)
+        P,Q = (A+t, 1+k*t-A*A*t),(1+k*t, Fraction(A))
+        base=P+Q
+        den=lcm(*(x.denominator for x in base))
+        a,b,c,d=(int(den*x) for x in base)
+        assert len({a,b,c,d})==4 and min(a,b,c,d)>0 and den%p
+        assert a**3+b**3 == c**3+d**3
+        assert (a%p,b%p,c%p,d%p)==((den*A)%p,den%p,den%p,(den*A)%p)
+        S=(a+b)%p
+        ell=(a-b)%p
+        assert S and ell and (c+d)%p==S and (c-d)%p==-ell%p
+        rays=(a,b,c,d)
+        I=list(range(p+2,2*p))
+        support=set(rays) | {i*x for x in rays for i in I}
+        assert len(support)>=len(I) and max(support)<=p**120
+        menu_sizes=[]
+        proper=0
+        for i in (1,*I):
+            menu=set()
+            for j in I:
+                ix=(i*a,i*b,j*a,j*b)
+                iy=(i*c,i*d,j*c,j*d)
+                if len(set(ix+iy))!=8:
+                    continue
+                assert score(ix,lambda x:x**3)==score(iy,lambda x:x**3)
+                old=((i*a)**3-(j*a)**3)%p
+                assert old==((i*c)**3-(j*c)**3)%p
+                Lx,Mx,Ux,hm,hp=row(ix)
+                Ly,My,Uy,tm,tp=row(iy)
+                R=(hp-hm)%p
+                assert R==(tp-tm)%p and R
+                assert Lx**3 % p != Ly**3 % p
+                menu.add(old)
+                proper+=1
+            menu_sizes.append(len(menu))
+        assert min(menu_sizes)>=max(1,(p-17)//3)
+        rows.append((p,len(support),menu_sizes[0],min(menu_sizes),proper))
+    print(f"Literal proper fifth-endpoint early-menu fixtures: {rows}")
+
 if __name__ == "__main__":
     check_actual()
     check_modular()
     check_single_and_conic()
     check_finite_field_menu()
+    check_literal_early_menu()
