@@ -94,3 +94,26 @@ Indeed \(G_p\) is real and is the exact sum over **nonzero actual raw chord scor
 This time there is **no interval completion**, and every \((v,z+\ell)\ne(0,0)\) gives a nonconstant linear function on the nonlinear curve. On the normalization of its projective closure that function has poles only at infinity; at least one has positive order, each order \(\le O_g(1)<p\), so there is no Artin–Schreier exception. The standard [Bombieri complete additive-character estimate](https://doi.org/10.2307/2373048) gives \(O_g(\sqrt p)\) for each such linear phase. Normalizing the curve and omitting singular points changes the sum by \(O_g(1)\); the genus and dimensions of poles are bounded solely by the degree. Thus the entire nonconstant budget is \(O(R^2\sqrt p\log p)\). The exceptional \((v,z+\ell)=(0,0)\) uses \(A_\ell(0)=\mathbf 1_{\ell=0}\), so it is exactly the normalized sum-residue \(w=0\), with budget \(O_g(R p\,n^{o(1)})\). This proves (5). Since \(|D_p|\le3n\), a true \(|F|\ge V\) has \(|G_p|\ge V^2/(2p)\) on the same native key, proving (6). For \(V=n^{1-o(1)}\), (6) is \(\sqrt p\, n^{o(1)}\) because \(2\beta-2<0\), whereas \(p^3/n^2=p^{1/2}n^{(5\beta/2-2)+o(1)}\).
 
 This result concerns an **entire finite-field geometric curve** and cannot be read as providing such a curve: one still needs a bounded-degree relation on actual lower digits. In particular it does not preclude an affine straight line of high native labels, nor does it transfer the labels to a different prime.
+
+
+## Same marked correlation, with no common high-amplitude base point
+
+For the same actual \(G_p\) define
+\[
+ H_p(s)=\int_{\mathbb T}G_p(t)^2G_p(t+s)^2\,dt.
+\]
+Then the complete nonlinear-curve receiver applies directly to the genuine autocorrelation:
+\[
+ \boxed{\quad\sum_{(b,c)\in\mathcal C(\mathbb F_p)}
+ H_p\left(s_0+\frac{b+pc+p^2d_{b,c}}{p^3}\right)
+       \ll_g n^{o(1)}\bigl(R^3\sqrt p+R^2p\bigr).\quad}                     \tag{7}
+\]
+Here \(s_0\) is arbitrary real, all top digits are arbitrary, and the same raw-marked record set is kept. To see this, put \(\rho(\Lambda)=\widehat{G_p^2}(\Lambda)\); the Fourier coefficients of \(H_p\) are \(|\rho(\Lambda)|^2\) (with an immaterial reflection since \(G_p^2\) is real). The full sum of coefficients is \(H_p(0)\le R^3 n^{o(1)}\) by \(\|G_p\|_\infty\le R\) and \(\|G_p\|_2^2\le Rn^{o(1)}\), the actual nonzero chord multiplicity. At the only exceptional summed normalized residue, the previous freezing argument gives
+\[
+       \sum_{\Lambda\equiv0\bmod p^3}|\rho(\Lambda)|^2
+       \le\left(\sum_{\Lambda\equiv0\bmod p^3}|\rho(\Lambda)|\right)^2
+       \le R^2 n^{o(1)}.
+\]
+Apply (3), the same complete curve bound, and \(A_\ell(0)=\mathbf1_{\ell=0}\) as above.
+
+In particular any supplied collection of genuinely marked \(H_p(s)\ge n^{6-o(1)}/p^3\) native shifts has at most \(\sqrt p\,n^{o(1)}\) distinct lower pairs on a fixed-degree nonlinear curve. This also applies when the marked correlation was inherited by [true common high overlaps](https://github.com/Su-long-ai/math/blob/68bd00f4151f36d2e344f9957cb7a6da78973820/notes/original-true-high-keys-amplify-raw-marked-pair-correlation.md) at \(T=n^{6-o(1)}\), without changing the physical lag, raw mark, or exponent in that supplier. It does **not** transfer an unmarked high \(H(s)\) whose overlap does not satisfy that supplier, and does not pay a straight line of lower pairs.

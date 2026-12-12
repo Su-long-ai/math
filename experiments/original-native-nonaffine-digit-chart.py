@@ -101,3 +101,28 @@ assert abs(lhs-rhs) < 1e-8*max(1,lhs)
 assert conv[0].real > 0 and abs(conv[0].imag) < 1e-10
 print(f"elliptic chart={len(curve)} genuine points, nonconstant complete max={curve_sum:.4g}, "
       f"marked squared-moment two-chord discrepancy={abs(lhs-rhs):.4g}")
+
+
+# Retain exact unwrapped physical score values to form the marked autocorrelation.
+rho = {}
+for v1 in true_chords:
+    for v2 in true_chords:
+        L = v1+v2
+        rho[L] = rho.get(L,0)+1
+nonzero_k3 = [coef for L,coef in rho.items() if not L%(p**3)]
+assert nonzero_k3 and sum(coef**2 for coef in nonzero_k3) <= sum(nonzero_k3)**2
+base = 197
+h_dir = 0j
+h_split = 0j
+for b,c in curve:
+    g = b+p*c+p*p*((b*b+c**4) % p)
+    for L,coef in rho.items():
+        w = (L//p) % (p*p)
+        v,z = w % p,w//p
+        base_phase = coef*coef*e(base*L,337)
+        h_dir += base_phase*e(L*g,p**3)
+        h_split += base_phase*e(c*v+b*z,p)*e(b*v,p*p)
+assert abs(h_dir-h_split) < 1e-9*max(1,abs(h_dir))
+assert abs(h_dir.imag) < 1e-8*max(1,h_dir.real) and h_dir.real > 0
+print(f"marked exact correlation uses {len(rho)} physical two-chord lags; "
+      f"native carry discrepancy={abs(h_dir-h_split):.4g}")
