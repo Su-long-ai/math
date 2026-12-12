@@ -246,6 +246,38 @@ def multicell_test():
     print(f"multicell_trace_checks={root_tests} real_quartets={quartets} label_repeats_with_distinct_roots={aliased}")
     assert aliased>1000
 
+
+def early_source_test():
+    q,r=5,7
+    X,Y=(335,195,330,435),(510,370,505,610)
+    xs=sorted(set(X+Y))
+    f=lambda x:x**3
+    assert len(xs)==8
+    V,tx=labels(X,f)
+    Vy,ty=labels(Y,f)
+    assert V==Vy!=0 and tx!=ty
+    src=(X[0],X[2],Y[1],Y[3])
+    tg=(X[1],X[3],Y[0],Y[2])
+    signed=[f(x) for x in src]+[-f(y) for y in tg]
+    assert not any(sum(v for j,v in enumerate(signed) if m&(1<<j))==0
+                   for m in range(1,255))
+    assert (X[0]%(q*r))==(Y[0]%(q*r)) and (tx-ty)%47==0
+    assert (src[0]-src[3])%q==0 and (src[0]-src[2])%r==0
+    assert (X[2]%(q*r))==(Y[2]%(q*r))
+    assert (src[1]-src[2])%q==0 and (src[1]-src[3])%r==0
+    p=859
+    t=(f(X[0])+f(X[2]))%p
+    assert t==(f(Y[0])+f(Y[2]))%p
+    assert V%p==(t-f(src[2])-f(src[3]))%p
+    assert (f(X[1])+f(X[3]))%p==(f(src[2])+f(src[3]))%p
+    assert Y[0]%q==src[3]%q and Y[0]%r==src[2]%r
+    tail_bins={x for x in xs if f(x)%p==(t-f(Y[0]))%p}
+    assert Y[2] in tail_bins
+    assert f(X[1])+f(X[3]) == sum(map(f,src))-f(Y[0])-f(Y[2])
+    # Two CRT-compatible actual completions; neither starts from a manufactured root.
+    print(f"early_source_crt={q*r} old_native=47 sum_native={p} true_lag={V} both_raw_carries={X[0]-X[1]+X[2]-X[3]}")
+
 if __name__ == "__main__":
     test()
     multicell_test()
+    early_source_test()
