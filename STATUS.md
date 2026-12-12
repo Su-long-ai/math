@@ -1,5 +1,7 @@
 # STATUS
 
+* **2026-12-12, conditional model theorem; main target OPEN.** [Every mixed real/modular grid](checkpoints/original-critical-all-grids-and-raw-square-lifting.md) in the critical near-sixth low-fold model has a uniform \(n^{o(1)}\max(n,K)\) upper bound on its signed score kernel and its nonzero raw gap squared multiplicities. This yields actual raw lift uniqueness mod \(q^2\) up to a power-small deletion for **every** \(q\ge n^{1/2+\eta}\), not just a typical prime; the exceptional roots may depend on \(q\). [Finite checks](https://github.com/Su-long-ai/math/actions/runs/49018242051/job/150773388889): 217,315 derivative inverse checks; 648 mixed grids; 1,444,256 packed sums; four dilation controls.
+
 ## 2026-12-12 · A common pitch suffices at square-root capacity (OPEN in general)
 
 [Whole eighth-moment proof](checkpoints/original-common-pitch-raw-rows-square-root-eighth.md): arbitrary offsets, holes, signs and composite common pitch, with \(R^2+RK\le nM^{o(1)}\), give the fifth scale. More generally an unweighted \(n^{5+\delta}\) excess needs at least \(n^{-o(1)}\min(n^{(1+\delta)/2},n^{1+\delta}/K)\) occupied raw width/residue cells for **every** grid at polynomial height. [Exact regression](https://github.com/Su-long-ai/math/actions/runs/49017074337/job/150769611675) checked 213,840 prime-power inputs, 214 common-pitch groups, 84 score partitions and true dilated fifth-scale controls. This is not an endpoint theorem for unrelated pitches or an unrestricted upper.
