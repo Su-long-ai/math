@@ -15,9 +15,9 @@ For arbitrary weights \(|w_x|\le1\) the complete moment satisfies
 \]
 Here all subpower hypotheses can equivalently be imposed with sufficiently small fixed powers for each requested \(M^\epsilon\) upper loss. For \(\beta\ge3\), the dense-block reconstruction at the end strengthens (1) to
 \[
-                 T_8 \ll M^{o(1)} K^{10+\max(0,(20-5\beta)/11)}.       \tag{1a}
+                 T_8 \ll M^{o(1)} K^{10+(4-\beta)_+/3}.       \tag{1a}
 \]
-Thus at \(K\asymp\sqrt{|X|}\) the fifth scale follows already for \(\beta\ge4\), including different large primes on every row. The exponent \(115/22\) at \(\beta=3\) is weaker than the independent [common-pitch exceptional-amplitude method](https://github.com/Su-long-ai/math/blob/455e0557/checkpoints/original-short-slope-common-pitch-amplitude.md). The estimate here improves on \(26/5\) when \(\beta>78/25\). It is not an inverse for arbitrary sparse sets.
+Thus at \(K\asymp\sqrt{|X|}\) the fifth scale follows already for \(\beta\ge4\), including different large primes on every row. At \(\beta=3\) the bound is \(K^{31/3}\), or \(n^{31/6}\) for \(K\asymp\sqrt n\). Unlike the independent [common-pitch exceptional-amplitude method](https://github.com/Su-long-ai/math/blob/455e0557/checkpoints/original-short-slope-common-pitch-amplitude.md), this estimate compares actual rational quadratic pieces of the derivative certificate. It is not an inverse for arbitrary sparse sets.
 
 ## A prime-congruence sampling lemma
 
@@ -189,91 +189,108 @@ We may take \(3/2<a\le2\) and \(0\le\kappa\le1+o(1)\). Classes with
 the \(K^4\) factor: \(U\le O(K)\) and their \(n_*^3\) sum is at most
 \(M^{o(1)}K^3\sum n_*\).
 
-Use \(T\ll K^{1-\kappa}\), and \(W=K^w\) up to constants and subpower
-rounding, where
+Use \(T\ll K^{1-\kappa}\), and \(W=K^w\) up to constants and
+subpower rounding, where \(w=\min(1,(\beta-4+4\kappa)/3)\).
+We will apply the reconstruction only when \(w>0\) by a fixed margin.
+Let \(\eta=(\kappa+2-a)/3+\delta\) with a small fixed \(\delta>0\),
+and write \(r_0\asymp W K^{-\eta}\). The occupied index span \(H_i\)
+of the actual test row satisfies \(D H_i\ll_f N_*\) after increasing
+the constants for the endpoints. Use this \(H_i\) in the *real*
+inequality of (13) in the tilted proof. Since \(|f'(y)|,|f'(r_i)|\asymp_f N^2\),
+it gives the extra information
 \[
-         w=\min(1,(\beta-4+4\kappa)/3).
+                   |v/u|\ll_f 1+H_i/(Uu)\ll_f T/u .                     \tag{11}
 \]
-Let \(\eta=(\kappa+2-a)/3+\delta\) with a small fixed \(\delta>0\), and
-call a reconstruction window dense if it has \(\gg W K^{-\eta}\)
-hits. Write \(r_0\asymp W K^{-\eta}\). Outside dense windows in each
-complementary raw row there are at most \(O(K^{1-\eta})\) hits.
+The last inequality uses \(1\le u\le T\) and takes the integer \(T\)
+as the certificate bound. This is not a consequence of the congruence.
 
-In a dense window, (3)'s determinant argument gives the true primitive
-rational polynomial \(P(t)=(At^2+Bt+C)/D_0\). The same CRT proof also
-bounds the number of hits in that window by
+For each hit in the complementary raw row choose one witness, and
+work in one dyadic bin \(u\asymp J\le T\). Partition its raw index range
+into intervals of width \(W\). Outside windows with at least \(r_0\) hits
+there are \(O(K^{1-\eta})\) hits in this bin. In a dense window the
+determinant of rows \((u,ut,ut^2,v)\) has absolute value \(O(J^3 T W^3)<p_i\)
+after shifting the index origin; it vanishes because it also vanishes
+modulo \(p_i\). Using \(T^4\) gives the indicated safe common \(W\).
+As before, this gives a primitive true rational quadratic
+\(P(t)=(At^2+Bt+C)/D_0\), with \(p_i\nmid D_0\), \(A\ne0\), and
+\(P\bmod p_i\) equal to the same physical \(J(t)\) of (2).
+
+The reduced denominator of each hit is at most \(O(J)\) now, not just \(T\).
+The CRT count on congruences \(g\mid (At^2+Bt+C)\), \(g\mid D_0\),
+\(g\gg D_0/J\), gives at most \(M^{o(1)}(1+W\sqrt{J/D_0})\) hits.
+Consequently \(D_0\ll M^{o(1)}J(W/r_0)^2\). On the real side, (11)
+bounds the ordinates by \(O_f(T/J)\). Three hit indices separated by
+\(\gg r_0\) yield
 \[
-       M^{o(1)}(1+W\sqrt{T/D_0}).
-\]
-Indeed at each hit \(\gcd(At^2+Bt+C,D_0)\ge D_0/T\), and one may first
-use only the congruence side of the proof, then sum over divisors.
-Hence \(D_0\ll M^{o(1)}T(W/r_0)^2\) if \(r_0\) exceeds the subpower
-factors. From any three of the true hit positions separated by
-\(\gg r_0\), real interpolation gives
-\[
-              |A/D_0|\ll T/r_0^2,\qquad |B/D_0|\ll TK/r_0^2
+              |A/D_0|\ll T/(Jr_0^2),\qquad
+              |B/D_0|\ll TK/(Jr_0^2)
 \]
 in the original row index \(0\le t<K\).
-Thus any two dense patches on the same exterior row have **exactly**
-the same real \(A/D_0\) and \(B/D_0\) whenever
+Thus two dense patches in this same raw row and \(u\)-bin have
+**exactly the same** leading and linear parts whenever
 \[
-         p_i\gg M^{o(1)} T^3 K W^{-2}(W/r_0)^6.                       \tag{11}
+                  p_i\gg M^{o(1)}T^2 K W^{-2}(W/r_0)^6.               \tag{12}
 \]
-Indeed both coefficients reduce to those of the same physical
-\(J(t)\) modulo \(p_i\), the denominators are \(p_i\)-units, and
-their cross products have the indicated upper bound.
+The cross products are bounded by \(M^{o(1)}JT K W^{-2}(W/r_0)^6\)
+using the true denominator bound, and are divisible by \(p_i\).
+Here \(J\le T\). No denominator has been cancelled modulo \(p_i\)
+unless it is a unit.
 
-Only the constant can now differ, and its values need not be bounded
-by the height of the original scores. Fix a dyadic denominator bin
-\(D_0\asymp D\) among the dense polynomials, and write their common
-leading part \(Q(t)=A_0t^2+B_0t\). Any two distinct constants in that
-bin are separated by \(\gg p_i/D^2\), because they have the same
-modular value. In any one dense patch in the bin select two hit
-indices with spacing \(\gg r_0\); the difference of their two
-\(Q\)-values is at most \(2T\). The derivative of a quadratic at
-their midpoint is exactly that secant slope. Consequently the
-oscillation of \(Q\) on the whole raw row is
-\(O(TK/r_0+|A_0|K^2)\). The constants range over an interval of
-this length up to \(O(T)\). Each polynomial in the bin has at most
-\(M^{o(1)}(1+\sqrt{T/(|A_0|D)})\) eligible indices by the real+CRT
-argument in §1. A dense patch has at least \(r_0\) of them, so the
-square-root term dominates and \(|A_0|D r_0^2\ll M^{o(1)}T\).
-Using also \(|A_0|D\gg1\), the aggregate count in the bin is at most
+For a dyadic bin of the real denominators \(D_0\asymp D_1\), write
+the now common leading part \(Q(t)=A_0t^2+B_0t\), and let only the
+constant differ. Distinct constants are separated by
+\(\gg p_i/D_1^2\), since their residues modulo \(p_i\) agree.
+Two separated true hit indices in any dense patch give
+\(|Q'(\text{midpoint})|\ll T/(Jr_0)\). The oscillation of \(Q\)
+on the whole row is therefore
+\(O(TK/(Jr_0)+|A_0|K^2)\); all constants lie in an interval of this
+length up to \(O(T/J)\), already absorbed. The real+CRT argument
+in §1 bounds the hits for each one of these true polynomials by
+\(M^{o(1)}(1+\sqrt{T/(|A_0|D_1)})\). In particular
+\(|A_0|D_1 r_0^2\ll M^{o(1)}T\) for a dense patch and
+\(|A_0|D_1\gg1\). Multiply the number of possible constants by this
+cap to get an aggregate at most
 \[
-     M^{o(1)}\left[
-           \sqrt T+\frac{D^2T^{3/2}K}{p_i r_0}
-                   +\frac{D T K^2}{p_i r_0}\right].                    \tag{12}
+      M^{o(1)}\left[\sqrt T+
+         \frac{D_1^2 T^{3/2}K}{Jp_i r_0}+
+         \frac{D_1 TK^2}{p_i r_0}\right].                              \tag{13}
 \]
-In particular no assertion is needed that the constants coincide
-or that any modular lift is unique merely by the bound on \(T\).
+This pays the true constant shifts rather than assuming a modular
+lift is unique.
 
-Take \(\kappa>\max(0,(32-6a-5\beta)/11)\) with small fixed slack.
-For \(3\le\beta\le4\) this ensures \(w-\eta>0\),
-\(p_i/T^4\) grows by a power, and (11) since
+It suffices to treat \(3\le\beta\le4\), with any larger \(\beta\)
+using the worse value \(4\).
+Choose \(\kappa>\kappa_0(a)\) with small fixed slack, where
 \[
-                 \beta>8-2a-\kappa-2w .
+             \kappa_0(a)=
+       \max\left(0,\frac{29-6a-5\beta}{8},\,\frac{6-a-\beta}{3}\right).
 \]
-With the same slack both nontrivial terms in (12) are at most
-\(M^{o(1)}K^{1-\eta}\); substituting
-\(D\ll M^{o(1)}T K^{2\eta}\), the relevant inequalities without
-the infinitesimal slack are
-\(\beta+w\ge7.5-2a-1.5\kappa\) and
-\(\beta+w\ge(17-4a-2\kappa)/3\), weaker in this range.
-The \(\sqrt T\) term is harmless for \(a>3/2\).
-If \(w=1\), the same inequalities are immediate.
-For \(\beta\ge4\) it suffices to use the worse value \(\beta=4\)
-in these bounds. All dyadic denominators together still give
-\(M^{o(1)}K^{1-\eta}\) on one exterior row. Thus
-\(U\min(n_*,|\mathcal B_U|)^3\ll M^{o(1)}K^4 n_*\)
-for these large \(U\).
+Then \(w>\eta\) and (12) follow from
+\(\beta>7-2a-2w\), ignoring the arbitrarily small \(\delta\) and
+subpower losses before allocating the slack. The cap \(w=1\)
+is harmless. Substitute \(D_1\ll M^{o(1)} J K^{2\eta}\), \(J\le T\)
+in (13). The last two terms are \(O(M^{o(1)} K^{1-\eta})\) provided
+\[
+   \beta+w>6.5-2a-\kappa/2,\qquad
+   \beta+w>(17-4a-2\kappa)/3,
+\]
+again before allocating slack. These are weaker: already with
+\(w\ge(\kappa+2-a)/3\) the first margin is at least
+\((13\beta+25a-75)/18>0\) by \(\kappa\ge(6-a-\beta)/3\), and the
+second follows from \(\beta+\kappa\ge 5-a\), since \(2\beta\ge9-2a\).
+The \(\sqrt T\) term is also \(O(K^{1-\eta})\); without slack its
+exponent margin is \((2a-1+\kappa)/6>0\).
+Summing the dyadic bins and restoring sparse windows gives
+\(O(M^{o(1)}K^{1-\eta})\) per external raw row.
+Thus \(U\min(n_*,|\mathcal B_U|)^3\ll M^{o(1)}K^4 n_*\)
+for the large \(U\).
 
-For the remaining \(U\) count \(U n_*^3\) directly. The number of
-terminal classes at this size is \(O(M^{o(1)}K^{2-a})\).
-Their aggregate exponent before Jensen is at most
-\[
-       2+2a+\max(0,(32-6a-5\beta)/11)
-              \ \le\ 6+\max(0,(20-5\beta)/11).
-\]
-The dense-case sum uses \(\sum n_*\le M^{o(1)}K^2\).
-After the same \(K^4\) factor, and arbitrarily small fixed slack
-absorbed by \(M^\epsilon\), this proves (1a), including \(\beta=4\).
+For the remaining \(U\), count \(U n_*^3\) directly.
+At this dyadic size the number of terminal classes is
+\(O(M^{o(1)}K^{2-a})\). Their exponent before the \(K^4\)
+factor is at most \(2+2a+\kappa_0(a)\) plus the arbitrarily
+small slack. Each linear piece is increasing in \(a\).
+At \(a=2\) this is at most \(6+(4-\beta)_+/3\); in particular
+\((17-5\beta)/8\le(4-\beta)/3\) throughout \(3\le\beta\le4\).
+The dense-case sums use \(\sum n_*\le M^{o(1)}K^2\).
+This proves (1a) in all the stated large-prime regimes.
