@@ -76,4 +76,43 @@ For an incomplete rational comb, let \(R\subseteq\mathbb Z/D\) be any chosen lab
 \]
 Unlike filling the grid with empty arcs, this uses density on the *actual chosen sparse comb*. For a medium band \(V=n^{1-\sigma}\), density \(n^{-o(1)}\), this pays the fifth scale whenever \(D\le n^{2\sigma+o(1)}\), provided the bank size \(Q\) is polynomial. There is no assertion that the original high band has such a sparse placement.
 
-**Scope and non-claims.** A small measure discrete high set need not be dense in any useful complete comb. The theorem also does not sum over many different centers or separate sparse rational denominators for free. In the hypothetical near-six regime \(\mu=n^{-2+o(1)}\), \(V=n^{1-o(1)}\), the union of normalized physical angle images for \(q\asymp n^{1-\eta}\) must have size at least \(n^{-\max(1,2\eta)-o(1)}\), by the two alternatives in (1). For \(\eta<1/2\) the unconditional lower here is only \(n^{-1-o(1)}\); the larger \(n^{-2\eta-o(1)}\) lower applies only on the small-baseline alternative. To exclude near-six via this receiver one must actually supply a smaller common dilation image for a substantial physical shell. No such supply is proved here. No sliding signed central mode, selected residue prior, or unavailable power-scale input is assumed.
+## A single fifth-scale budget across arbitrarily many distinct physical denominators
+
+The previous bounds can in fact be summed over many different combs with **distinct denominators**, without a factor for their number. This uses a composite fold \(d q\) but does not assume a new composite quotient theorem. For each integer \(d\ge1\) set
+\[
+ B_d=\sum_{s\ne0}\left(\sum_{\substack{q\le n\\q\ \mathrm{prime}}} r_{q d s}\right)^2 .
+\]
+The original first-power Gram and a true divisor count give
+\[
+ \sum_{d\ge1} B_d
+ =\sum_{z\ne0}\tau(|z|)\left(\sum_{\substack{q\le n\\q\ \mathrm{prime}}}r_{qz}\right)^2
+ \ll_{f,\epsilon} M^\epsilon n^2 .
+\]
+Every live \(z\) is polynomial-height, and \(\tau(|z|)\) counts its genuine positive divisors; no number of denominator labels is lost.
+
+For a denominator \(d\), allow its own center \(\theta_d\), interval radius \(h_d\le1/(2d)\), nonempty \(R_d\subseteq\mathbb Z/d\) with \(\alpha_d=|R_d|/d\), and amplitude \(V_d\). Write
+\[
+ I_d=\theta_d+R_d+[-h_d,h_d],\quad
+ E_d\subseteq I_d\cap\{|F|\ge V_d\},\quad
+ \mu_d=|E_d|,\quad \rho_d=\mu_d/|I_d|.
+\]
+Choose \(q\asymp Q_d\asymp \alpha_d\rho_d V_d^2/n\) with adequately small constants, still \(2Q_d\le n\); require \(\alpha_d\rho_d V_d^2/n\) sufficiently large. For this denominator use the exact projection \(C_{dq},G_{dq}\) defined as before but with **composite** multiplier \(dq\), keeping the original signal \(F\). Directly from its coefficient \(e(dqs\theta_d)r_{dqs}\) and positivity of \(r_{dqs}\),
+\[
+  \left\|\sum_{q\asymp Q_d}G_{dq}\right\|_2^2\le B_d .
+\]
+The ordinary-prime restriction on \(q\) alone is exactly what the original Gram needs. The multiplier \(dq\) sends every rational tooth of \(I_d-\theta_d\) to zero; all its true images lie in
+\[
+ J_d=[-2dQ_d h_d,2dQ_d h_d]\pmod1,\qquad
+ |J_d|\le 2 Q_d |I_d|/\alpha_d .
+\]
+The exact positive pullback for the composite map still holds, with all \(dq\) inverse branches and no injectivity hypothesis. Therefore \(\int_{J_d}\sum G_{dq}\ge K_d(V_d^2\mu_d-c|J_d|)\ge K_d V_d^2\mu_d/2\), where \(K_d\gg Q_d/\log(2Q_d)\) is the true ordinary bank size. Cauchy on \(J_d\) gives
+\[
+          \boxed{\quad
+               |E_d|V_d^8
+                 \ll_{f,\epsilon} M^\epsilon B_d\,n\,
+                       \frac{V_d^2}{(\alpha_d\rho_d)^2} .
+            \quad}                                                     \tag{4}
+\]
+For a true dyadic band the left side is comparable to its actual eighth contribution. In particular any family with one such comb per distinct denominator and \(\alpha_d\rho_d\ge \lambda V_d/n\) for every member carries total eighth contribution at most \(M^\epsilon n^5/\lambda^2\). There is no assumption that the selected sets are disjoint; their sum itself is bounded. With complete combs one can use the simpler common condition \(\rho_d\ge\lambda\), because \(V_d\le n\). The cover by sufficiently dense original combs, not the number of denominators or choice of independent centers, is the missing hypothesis for a global application. Reusing a fixed denominator for many independent centers is not free. A maximum over center, width or a single amplitude shell at each \(d\) obeys the same bound. The exact coefficient upper and pullback also allow a different center for each \(q\) if the corresponding \(E_{d,q}\) and one common \(J_d\) are genuinely supplied; replace \(K_d V_d^2\mu_d\) by their total quadratic mass.
+
+**Scope and non-claims.** A small measure discrete high set need not be dense in any useful complete comb. Repeated unrelated centers at the **same** denominator are not automatically paid, and sparse denominators with insufficient tooth density are not covered by (4). In the hypothetical near-six regime \(\mu=n^{-2+o(1)}\), \(V=n^{1-o(1)}\), the union of normalized physical angle images for \(q\asymp n^{1-\eta}\) must have size at least \(n^{-\max(1,2\eta)-o(1)}\), by the two alternatives in (1). For \(\eta<1/2\) the unconditional lower here is only \(n^{-1-o(1)}\); the larger \(n^{-2\eta-o(1)}\) lower applies only on the small-baseline alternative. To exclude near-six via this receiver one must actually supply a smaller common dilation image for a substantial physical shell. No such supply is proved here. No sliding signed central mode, selected residue prior, or unavailable power-scale input is assumed.

@@ -58,3 +58,33 @@ J_sparse = {(qq[0]*b+t) % N for b in R_sparse for t in range(-7,8)}
 assert all({q*a % N for a in I_sparse} <= J_sparse for q in qq)
 assert len(J_sparse) <= 7*len(I_sparse)
 print("PASS: simultaneous full row dominance and a selected sparse-label comb")
+
+# All d share one physical quotient ledger; this sum is an exact divisor regrouping.
+quotient = Counter()
+for q in (2,3,5,7,11):
+    for d,count in r.items():
+        if d and d % q == 0:
+            quotient[d//q] += count
+by_divisor = Counter()
+for z,count in quotient.items():
+    for d in range(1,abs(z)+1):
+        if z % d == 0:
+            by_divisor[d] += count**2
+assert sum(by_divisor.values()) == sum(count**2 * sum(z % d == 0 for d in range(1,abs(z)+1))
+                                      for z,count in quotient.items())
+for d in (2,4,5,6):
+    bank = (3,5)
+    direct = sum(quotient[d*s]**2 for s in quotient if d*s in quotient)
+    assert direct == by_divisor[d]
+    for q in bank:
+        mult = d*q
+        local_centers = (0,N//d)
+        I_local = {(b+t) % N for b in local_centers for t in (-1,0,1)}
+        J_local = {t % N for t in range(-mult,mult+1)}
+        assert {mult*a % N for a in I_local} <= J_local
+        weights = [(7*k*k+11*k) % 113 for k in range(mult*N)]
+        lhs = sum(weights[(mult*center+a+j*N) % (mult*N)]
+                  for a in J_local for j in range(mult))
+        rhs = sum(w for k,w in enumerate(weights) if (k-mult*center) % N in J_local)
+        assert lhs == rhs
+print(f"PASS: {len(by_divisor)} denominators charged on one quotient ledger; composite positive pullbacks exact")
