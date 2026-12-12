@@ -115,10 +115,50 @@ def vertical_fixtures():
     return count
 
 
+
+def separated_panels():
+    from itertools import combinations_with_replacement
+    from math import lcm
+
+    def panel(c, step):
+        readings = {}
+        for word in combinations_with_replacement(range(-3, 4), 6):
+            if sum(word) != 0:
+                continue
+            x = [c + step*t for t in word]
+            s, t = sum(u*u for u in x), sum(u**3 for u in x)
+            readings.setdefault(s, t)
+        return readings
+
+    tested = defects = 0
+    for q1, q2 in ((1, 1), (2, 3), (3, 6), (4, 9), (5, 7)):
+        W = 3*max(q1, q2)
+        for c2 in (3*W, W**3, 100*W**3):
+            c1 = -2*W
+            D = c2 - c1
+            V1, V2 = panel(c1, q1), panel(c2, q2)
+            B = {}
+            for x, xv in V1.items():
+                for y, yv in V2.items():
+                    for ox, oy, oz in B.get(x+y, []):
+                        z = x - ox
+                        assert y - oy == -z
+                        assert z % lcm(q1*q1, q2*q2) == 0
+                        assert abs(xv+yv-oz+3*D*z) <= 24*W**3
+                        if abs(3*D*z) > 24*W**3:
+                            assert xv+yv != oz
+                            defects += 1
+                        tested += 1
+                    B.setdefault(x+y, []).append((x, y, xv+yv))
+    assert defects > 0
+    return tested, defects
+
 if __name__ == "__main__":
     balancing_fixture(tuple(range(8)))
     quotient = [quotient_fixture(H, 2)
                 for H in ((0, 1, 2, 4), (0, 2, 5, 9, 10),
                           (-3, -1, 2, 4, 10), (0, 3, 4, 11, 13))]
+    tests, defects = separated_panels()
+    print(f"{tests} matched two-panel six-word pairs; {defects} forced by separated slopes")
     print(f"actual quotient sizes/diameters {quotient}; exact nonzero anchor "
           f"carry; {vertical_fixtures()} vertical-coset cases")

@@ -141,3 +141,64 @@ replacement for counting \(|kU|\).
 [Finite checks](../experiments/original_pte_anchor_quotient.py) cover
 true anchor carries, actual quotient diameters and several composite
 vertical congruences, including primes dividing \(d\).
+
+## 4. Two actual separated first-sum panels
+
+Let \(H_i\) have \(v_i\) true roots in
+\([c_i-W,c_i+W]\), \(i=1,2\), with integer \(c_i\), \(W\ge1\), and
+\(D=|c_1-c_2|\ge1\). If their union has **no cubic defect of order at
+most 12**, then
+\[
+ v_1v_2\ll_\epsilon
+ W^{2/3+\epsilon}(1+W^3/D)^{1/6}.
+ \tag{8}
+\]
+Thus two clusters each with \(v_i\gg W^{1/3+\eta}\) suffice when
+\(D\gg W^3\); the single-cluster VMVT benchmark needs \(W^{1/2+\eta}\).
+
+For each \(i\), the six-fold joint first/second support has the
+same cardinality as the first/second/third support: any two true
+six-words agreeing in the first two moments must agree in the third.
+Center by \(c_i\) and apply weighted critical cubic VMVT as in §1.
+The support is \(\gg_\epsilon W^{-\epsilon}v_i^6\).
+Fix an actual first sum in this support whose second-sum set \(V_i\)
+has \(\gg_\epsilon W^{-1-\epsilon}v_i^6\) readings, by pigeonholing.
+Fix one actual six-word for each reading. At the fixed first sum
+the second readings range over intervals of length \(O(W^2)\).
+Within panel \(i\), two word readings differing by \(z_i\) in the
+second moment differ in the third by \(3c_i z_i+E_i\),
+where \(|E_i|\le12W^3\), by exact Taylor expansion.
+
+Two pairs giving the same \(V_1+V_2\) sum have
+\(z_1=-z_2=z\), and their two twelve-words agree in the first two
+moments. By the no-defect assumption, \(3(c_1-c_2)z+E_1+E_2=0\).
+Every fibre therefore spans \(O(W^3/D)\) in its first integer
+coordinate, giving multiplicity \(O(1+W^3/D)\). Since the sumset
+has \(O(W^2)\) positions, this proves (8).
+
+More precisely, suppose the \(i\)-th cluster is in **one actual
+raw arithmetic row** of step \(q_i>0\). The first-sum pigeonhole
+cost is \(O(1+W/q_i)\), and each \(V_i\) is in a residue class
+modulo \(q_i^2\) because the raw first sum is fixed. Consequently
+the support of the sumset has
+\(O(1+W^2/\gcd(q_1^2,q_2^2))\) readings, while fibre differences
+are multiples of \(\operatorname{lcm}(q_1^2,q_2^2)\). The improved
+version is
+\[
+ (v_1v_2)^6\ll_\epsilon W^\epsilon
+ \prod_{i=1}^2(1+W/q_i)
+ \left(1+\frac{W^2}{\gcd(q_1^2,q_2^2)}\right)
+ \left(1+\frac{W^3}{D\,\operatorname{lcm}(q_1^2,q_2^2)}\right).
+\]
+This keeps both widths and divisibilities in physical integers.
+
+For fixed \(J\) the same argument uses \(6J\)-words. If the actual
+centres satisfy \(\left|\sum_i c_i e_i\right|>4JW^3\) for every
+nonzero integer tuple with \(\sum e_i=0\) and
+\(|e_i|\le 6W^2\), then the joint sum of the \(J\) panels is injective.
+It follows that \(\prod_i v_i^6\ll_{J,\epsilon}W^{J+2+\epsilon}\)
+in the absence of a witness. Centre separation is a genuine added
+hypothesis, for example it follows from suitably lacunary integer
+centres; it is not automatic for arbitrary raw clusters. These are
+receivers: at polynomial height, an arbitrary sparse input need not
+supply two heavily occupied short physical windows.
