@@ -63,4 +63,18 @@ For each fixed \(k\), \(|kW|=(2kL+1)^r=N_0^{1+o(1)}\), and the height is
 \]
 To see this, remove the \(B\)-adic factor of the stride. The low digits before the first unit digit are fixed (if there is any hit); if all \(r\) are fixed there is at most one hit. In the remaining digits the index runs bijectively modulo \(B^s\) through every full period, and only \((2L+1)^s\) residues have allowed low digits. This yields the upper bound \((K/B^s+1)(2L+1)^s\). Take \(s\) to be the smaller of the remaining digit count and \(\lfloor\log_B K\rfloor\); if the remaining digit count is smaller, use also the total size of that many digits. Since \(B=N_0^{o(1)}\), (4) follows, uniformly even in the stride. Consequently, by concavity, a cover of \(W\) with total length \(N_0^{1+o(1)}\) needs \(J\ge N_0^{1-o(1)}\) intervals. The remaining issue is to use the square norm and true same-row topology to get beyond rank-one slices, not to assume such slices simply from an abstract Plünnecke bound.
 
+
+## 4. A separate physical-width obstruction, independent of arithmetic pitch
+
+In the critical regime \(M=n^{2+o(1)}\) and \(E_{\rm raw}(X)\le n^{2+o(1)}\), for any fixed \(\gamma>0\) put \(L=M n^{-\gamma}\). By Cauchy on the raw difference multiplicities, the portion \(X\cap[-L,L]\) has size
+\[
+ |X\cap[-L,L]|^4 \ll L E_{\rm raw}(X),\quad
+ |X\cap[-L,L]|\le n^{1-\gamma/4+o(1)}.
+\]
+Retain all but these roots and split into the two tails. For fixed genuine source \(x\), neighbor \(y\) has to be in its same residue modulo \(p\). Within either tail its successive possible locations differ by at least \(p\), and \(|f'(u)|\gg_f L^2\) along that tail (assuming \(L\) grows). Thus the actual normalized chord values \((f(x)-f(y))/p\) on that tail are separated by \(\gg_f L^2\). In any real interval of width \(W\) there can be at most \(O_f(1+W/L^2)\) such neighbors per source, covering both tails by an absolute factor. For arbitrary intervals of widths \(W_j\) (with no restrictions on location, pitch, or overlap), their joint true chord count is therefore
+\[
+       \ll_f n\left(J+\sum_j W_j/L^2\right).
+\]
+All same-residue pairs on the retained roots supply \(\gg N=nm\) genuine off-diagonal chords by Cauchy. Consequently \(J=o(m)\) and total physical width \(o(mL^2)\) cannot cover \(Z\). This can be applicable even when individual intervals are much too long for the low-volume integer-AP test. At critical scale the width threshold is \(m M^2 n^{-2\gamma}\), far larger than the integer cover length \(N\); its proof uses a true anchor and one-variable monotonicity, not a determinant estimate for false arbitrary \(h,s\) points. As before, such an interval cover is not supplied merely by small additive fold.
+
 **Provenance:** true original score/prime fibers and physical raw-difference receiver; no external submission. This note concerns the genuine normalized chord ledger, not a replacement with raw modular pairs.
