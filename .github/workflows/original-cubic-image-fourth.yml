@@ -1,0 +1,19 @@
+name: Cubic image broadcast and true eighth ratio
+on:
+  push:
+    paths:
+      - "checkpoints/original-cubic-image-fourth-and-global-eighth-saving.md"
+      - "experiments/original_cubic_image_fourth.py"
+      - ".github/workflows/original-cubic-image-fourth.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_cubic_image_fourth.py
+      - run: python3 experiments/original_physical_dual_sieve.py
+      - run: python3 experiments/original_sharp_cubic_occupancy_every_fixed_rank.py
