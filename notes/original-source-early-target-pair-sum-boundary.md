@@ -146,3 +146,23 @@ For \(\pi_3\), let \(N_{v,u}\) count actual triples with true signed score \(v\)
                     \sum_{v,u} N_{v,u}^2\le L(n^3+T_6/p)\le L n^3.
 \]
 Here \(T_6=\int|F|^6\le (T_4T)^{1/2}\le Ln^4\), with \(T\le n^4 T_4\le Ln^6\). For each fixed pair of actual fourth roots \(t\equiv t'\pmod p\), Cauchy in \((z,u)\) bounds the product of the two translated triple arrays \(N_{z-g(t),u}\) and \(N_{z-g(t'),u}\) by \(Ln^3\). There are \(Ln\) such pairs at typical \(p\). Conditions requiring fourth-root distinction within the owners only reduce this upper. This proves (4) up to subpower factors for all three projections on the indicated inventories, for fixed bounded lists simultaneously.
+
+## 10. A single regular native scalar and the two genuine secant differences
+
+For the old mark on the same target pair whose positive transformed roots are \(q_1,q_2\), its binary score residue \(b\) is already known from the true source. With \(U=q_1+q_2\) and \(\alpha=q_1-q_2\),
+\[
+                       4b=U(U^2+3\alpha^2+4\kappa)\pmod p.   \tag{7}
+\]
+Thus one early \(J\)-value menu for \(U\ne0\bmod p\) determines at most \(2J\) first target pair residues, and (6) applies with no individual lift cap. This is one genuine scalar, not a claim that one unspecified third intersection supplies it.
+
+In the actual positive-shore secant notation let \(R_\sigma,S_\sigma\) be the two full linear coefficients of the interpolation remainder, as in the [two-secant tensor test](https://github.com/Su-long-ai/math/blob/3de983dcb2d1ae4b08962b120b424d019dd7fe36/checkpoints/original-marked-crossing-walsh.md). Write \(V=P_1+P_2\) and compare the two actual orientations differing by the first-pair swap. Their complete coefficient difference has
+\[
+                \frac{S_1-S_0}{R_1-R_0}=\frac{U}{V}         \tag{8}
+\]
+whenever the two pair gaps and \(V\) are nonzero in the field. This follows directly by subtracting the two orientations: the differences of the mixed cubics are \((P_1^2-P_2^2)(q_2-q_1)\) and \((P_1-P_2)(q_2^2-q_1^2)\), with the same factor three in the full coefficients. Thus one may equivalently supply this **difference of two full coefficient pairs' slope**, not a ratio recoverable merely from one unknown projective third point.
+
+At typical \(p\asymp n\) the removed zero residues \(U,V\) and zero raw gaps on either shore have total mass \(Ln^4\) even on the entire unweighted old native square. Indeed each specified raw prefix constraint permits \(Ln\) actual prefix pairs by the ordinary raw-residue \(L^2\) norm. Any fixed binary-score residue admits at most \(Ln\) actual opposite-shore prefix pairs, by Cauchy on the single-root score residue counts. After fixing both literal prefixes, the remaining exact binary-score shift allows at most \(T_4\ll Ln^2\) complement choices. The state of the actual phase is irrelevant to this absolute upper.
+
+There is an **absolute** receiver when the supplied relation depends only on the shared old cell and the two current pair sums. In a cell \(i\), let \(b_i(U)\) count actual owners at \(U\ne0\bmod p\). By (7), each such fibre has at most two ordinary prefix residues, and hence \(\sum_{i,U}b_i(U)^2\le Ln^4\) by the ordinary balanced-prime prefix collision bound. Suppose the allowed scalar relation \((V,U)\) in each cell has at most \(J\) neighbours in each of its two directions. Then its counting-measure operator norm is at most \(J\), so the accepted original stock is at most \(LJ n^4\) at each typical \(p\), and \(LJ n^5\) across the typical prime bank. Any bounded-degree cell-dependent curve in \((V,U)\) with no horizontal or vertical line component qualifies, as does any cell-dependent menu of \(J\) nonzero ratios in (8). An arbitrary source-specific relation, not determined by the shared cell and \(V\), need not have the reverse-degree bound; use (6), not this absolute estimate, in that case.
+
+A separate literal observation about common parameters: if the base, first-pair-swapped and second-pair-swapped genuine secants all had the same finite third parameter \(h\notin\{0,1\}\), with all four relevant pair gaps nonzero, their pairwise coefficient differences show that both interpolated pair sums at \(h\) vanish. Since \(g\) is odd, the whole interpolated shore then has score zero. This is impossible when the actual \(z\ne0\) in the field in question. This observation can select two numerically different parameters among those three in the nondegenerate finite sector, but does not restrict either parameter to an early menu.

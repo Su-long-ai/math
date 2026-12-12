@@ -250,6 +250,54 @@ def check_projected_stock(A,kappa,signs):
           "true signed residue tensors",compared)
 
 
+
+def check_true_secant_difference_menu():
+    """Raw-sum quadratic, true secant scale, and Schur for exact original words."""
+    from collections import Counter
+    kappa,p=2,17
+    A=tuple(range(2,19))
+    g=lambda p:p**3+kappa*p
+    cells=defaultdict(list)
+    for P in product(A,repeat=4):
+        if len(set(P))<4 or not ((P[0]+P[1])%p and (P[0]-P[1])%p):
+            continue
+        cells[sum(map(g,P)),(g(P[0])+g(P[1]))%p].append(P)
+    literal=checked=menusq=0
+    for (z,b),L in cells.items():
+        by=Counter((P[0]+P[1])%p for P in L)
+        for Q in L:
+            u=(Q[0]+Q[1])%p
+            alpha=(Q[0]-Q[1])%p
+            assert (4*b-u*(u*u+3*alpha*alpha+4*kappa))%p==0
+        for P,Q in product(L,repeat=2):
+            V=(P[0]+P[1])%p
+            U=(Q[0]+Q[1])%p
+            if ((U-V)*(U-2*V))%p==0:
+                literal+=1
+            X=sum(x**3 for x in P)
+            Y=sum(x**3 for x in Q)
+            def secant(W):
+                a0=sum(x*x*y for x,y in zip(P,W))
+                b0=sum(x*y*y for x,y in zip(P,W))
+                return 3*a0-2*X-Y,3*b0-X-2*Y
+            R,S=secant(Q)
+            R1,S1=secant((Q[1],Q[0],Q[2],Q[3]))
+            assert (R1-R)%p
+            assert ((S1-S)*V-(R1-R)*U)%p==0
+            if z%p and (P[2]-P[3])%p and (Q[2]-Q[3])%p:
+                R2,S2=secant((Q[0],Q[1],Q[3],Q[2]))
+                for h in range(2,p):
+                    # First discard parameters not obeying the swap difference.
+                    if ((1-h)*V+h*U)%p:
+                        continue
+                    assert any(((1-h)*a+h*b0)%p for a,b0 in [(R,S),(R1,S1),(R2,S2)])
+                checked+=1
+        menusq+=sum(m*m for m in by.values())
+    assert literal<=2*menusq
+    assert checked
+    print("physical difference slopes and whole native scalar relation",checked,literal,menusq)
+
+
 if __name__=="__main__":
     assert resultant([1,-4],[1,0,0,-63])==1
     assert resultant([1,0,0,-63],[1,-4])==-1
@@ -261,3 +309,5 @@ if __name__=="__main__":
 
     check_projected_stock(tuple(range(1,17)),0,(1,1,1,1))
     check_projected_stock(tuple(range(4,20)),9,(1,-1,1,-1))
+
+    check_true_secant_difference_menu()
