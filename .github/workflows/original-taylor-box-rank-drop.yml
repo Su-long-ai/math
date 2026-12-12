@@ -18,6 +18,7 @@ on:
       - 'experiments/original-digital-obstruction-fixed-deficit-grid-refinement.py'
       - 'experiments/original-near-unit-small-true-cubic-modular-images.py'
       - 'experiments/original-dyadic-address-tree-near-unit-receiver.py'
+      - 'experiments/original-prime-radix-affine-code-modulus-receiver.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -42,3 +43,4 @@ jobs:
       - run: python3 experiments/original-digital-obstruction-fixed-deficit-grid-refinement.py
       - run: python3 experiments/original-near-unit-small-true-cubic-modular-images.py
       - run: python3 experiments/original-dyadic-address-tree-near-unit-receiver.py
+      - run: python3 experiments/original-prime-radix-affine-code-modulus-receiver.py
