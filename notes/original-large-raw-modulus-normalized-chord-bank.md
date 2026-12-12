@@ -1,0 +1,56 @@
+# A large true integer-modulus bank at a near-Sidon score core
+
+**Main scalar conjecture and even a uniform fixed-power saving over the sixth scale are OPEN.** This supplies many large **integer** moduli with real, short-label normalized chord sets. No distribution of primes or presence of balanced semiprime gaps is assumed.
+
+Suppose \(n=|X|\), \(X\subset [-M,M]\cap\mathbb Z\), \(M\asymp n^2\), and \(E_+(X)\le n^{2+o(1)}\). Suppose also that the actual cubic scores \(S=f(X)\) lie in a translate of a common integer host \(B\) of polynomial height, \(|B|=n^{2+o(1)}\), \(|B+B|/|B|=n^{o(1)}\). Both these premises hold for the conditional near-six score core in the [raw-energy cut](https://github.com/Su-long-ai/math/blob/b1615d9aa87f07e9597a757a6fff2285fc3527fc/notes/original-small-score-fold-forces-raw-sidon-energy.md). They are about the *same* actual \(X\), not the whole set before extracting that core. Equivalently for that application one can take \(B=2S-s_0\), \(s_0\in S\), under the supplied small fixed folds.
+
+Choose \(m=\lfloor n^\eta\rfloor\) with any fixed \(0<\eta<1\). We obtain one dyadic bank \(q\asymp Q\), \(Q=(M/m)n^{o(1)}\), of \(Qn^{-o(1)}\) distinct integer moduli. For each retained \(q\), define \(D_q\) using **only actual** directed pairs \(x-y=qj\) with \(m\le j\le2m\), retaining nonzero score difference, and with the ordinary multiplicities of the raw sum \(x+y\) and raw gap \(x-y\) each at most \(n^{o(1)}\). Set
+\[
+ D_q=\left\{\frac{4(f(x)-f(y))}{q}:(x,y)\text{ retained at }q\right\}.
+\]
+Here we can work after the fixed integral affine depression \(f(x)=x^3+\kappa x\) by a fixed affine change of roots and scores, with the same orders, or use the original \(f\) and rescale its scores by \(4\) in the claims before the conic computation. Then
+\[
+ |D_q|=m n^{o(1)},\qquad
+ |kD_q-\ell D_q|\le m n^{o(1)} \quad(k,\ell\ge0\text{ fixed},\ k+\ell\ge1). \tag{1}
+\]
+Set and fold notation refer to actual integer values. The \(o(1)\) is uniform in the selected \(q\) for every fixed \(k,\ell\).
+
+## 1. Supply the large moduli by starting with the small labels
+
+Use \(L=n^{o(1)}\), at least \(\log(3n)\), to absorb all input subpower bounds and the fixed polynomial-height divisor bounds. The symbols \(Q,m\) below have distinct roles. For each **small** integer \(j\in[m,2m]\), the true ordered distinct-endpoint raw pair count with \(j\mid x-y\) is at least \(n^2/j-n\) by Cauchy on its actual residue classes. Keeping only the positive differences costs exactly a factor two. Summing over \(j\) gives \(\gg n^2\) genuine triples \((j,x,y)\). Relabel each by \(q=(x-y)/j\); nothing new is sampled. In particular \(q\le2M/m\).
+
+Discard \(|x-y|\le M/L^{10}\), raw gaps or raw sums of multiplicity \(>L^{10}\), and equal cubic scores. Cauchy with the true raw energy bounds the small-gap pairs by \(O(n^2/L^{4})\). For either unusually rich raw label the bad pairs are \(O(E_+(X)/L^{10})\), and pairs of distinct roots giving one equal score are \(O_f(n)\). Each actual gap causes at most \(L\) multiplicative marks \(j\), so these losses are \(o(n^2)\), after absorbing fixed constants in \(L\). In particular now \(q\gg M/(mL^{10})\). Choose a dyad \([Q,2Q]\) containing \(\gg n^2/L\) of the remaining true marks; each \(q\) can have at most \(2mL^{10}\) marks, by the cap on raw gap multiplicity.
+
+Use the one unchanged host \(B\), dilated by \(4\) if needed to put the displayed \(D_q\) in \(B-B\) after multiplication by \(q\). Its number of nonzero difference collisions divisible by \(q\), denoted \(d_q(B)\), obeys \(\sum_q d_q(B)\le L|B|^2\). Since \(|B\bmod q|\ge |B|^2/(|B|+d_q(B))\), all but \(O(Q/L^{98})\) moduli in the dyad have \(|B\bmod q|\ge Q/L^{100}\), for sufficiently large \(n\). Here \(Q\ll M/m\ll |B|/L\), since \(m\) is a fixed power, and \(L\) may absorb all subpower losses. Dropping the exceptional \(q\)'s costs \(o(n^2/L)\) of the real marks by the per-modulus cap. Dropping \(q\)'s with fewer than \(m/L^{10}\) surviving marks likewise costs \(o(n^2/L)\). This yields \(\gg Q/L^{O(1)}\) actual moduli. The fixed cubic nonzero difference divisor factorization gives at most \(L\) pairs per true normalized value at a fixed \(q\), so the resulting \(D_q\) satisfies the first assertion of (1).
+
+For the second, choose one actual representative of \(B\) per occupied residue modulo \(q\). Their translates of \(q(kD_q-\ell D_q)\) are pairwise disjoint and lie inside \((k+\ell+1)B-(k+\ell)B\). Plünnecke bounds the latter by \(n^{2+o(1)}\) at fixed \(k,\ell\); hence \(|kD_q-\ell D_q|\le n^{2+o(1)} / Q\), proving (1). In particular we cannot treat the normalized sets as available at just generic primes, and need not assume that the real raw difference set contains even one specified semiprime pattern.
+
+## 2. Absolute price for common normalized nonzero differences
+
+Now use the depressed integral cubic \(f(x)=x^3+\kappa x\). If \(x-y=qj\) and \(s=x+y\), its actual normalized value is exactly \(j(3s^2+q^2 j^2+4\kappa)\). Fix \(t\ne0\) in the full polynomial-height range. Uniformly over the entire large-modulus bank,
+\[
+        \sum_q r_{D_q-D_q}(t)\ll_{\epsilon,\kappa} M^\epsilon n m^2.     \tag{2}
+\]
+For an upper, count actual two-chord lifts, allowing all the admissible \(j,k\le2m\). Fix the positive raw head \(u=x\) of the first directed chord, where "positive" here means the higher endpoint in its ordered pair (the raw coordinate itself can have any sign). Then \(s_1=2u-qj\) and with \(s=s_2\) the equation reads
+\[
+ 3k s^2=Aq^2-12j^2u q+12j u^2+4\kappa(j-k)-t,\quad A=4j^3-k^3\ne0.
+\]
+Completing the square gives exactly
+\[
+ (2Aq-12j^2u)^2-12kA s^2
+       = C=48j(k^3-j^3)u^2+4A(t-4\kappa(j-k)).                         \tag{3}
+\]
+For \(C\ne0\), the polynomial-height binary norm has \(M^{o(1)}\) solutions: either factor over the integers if the coefficient is a square, or use the corresponding quadratic field, where the ideal generated by a solution divides the integer norm ideal \((C)\). The number of such ideals is divisor-bounded (at most two prime ideals above each rational prime), and generators of fixed norm in the polynomial-height box differ by boundedly many imaginary units or \(O(\log M)\) real unit powers. For the latter, positive real quadratic units larger than one are uniformly bounded away from one, and both embeddings of the compared generators have polynomial height because their nonzero norm is an integer. These are the same norm bounds used in [the cubic prime-square Bessel cut](https://github.com/Su-long-ai/math/blob/main/checkpoints/original-cubic-intensity-prime-square-bessel.md). The four raw roots then recover from \(u,q,s,j,k\) at bounded ambiguity.
+
+If \(C=0\) and \(j=k\), then (3) gives \(t=0\), excluded. If \(C=0\) and \(j\ne k\), it occurs for at most two values of \(u\). In fact \(12k(4j^3-k^3)\) is not a rational square when \(j\ne k\): otherwise \(w=\sqrt{12k(4j^3-k^3)}/(2k^2)\) satisfies \(w^2=3(4(j/k)^3-1)\) and therefore
+\[
+     \left(\frac{1+w/3}{2}\right)^3+
+     \left(\frac{1-w/3}{2}\right)^3=(j/k)^3 .
+\]
+Fermat's theorem in degree three forces one summand to be zero and \(j=k\). Thus the only homogeneous norm solution in the zero branch has \(s=0\) and \(q\) fixed by \(2Aq=12j^2u\). This branch is impossible when both raw endpoints of the second chord are strictly positive, but we do not need their signs. We count it literally rather than using a nonzero norm bound at zero. Summing over \(O(m^2)\) label pairs and \(n\) heads proves (2).
+
+If in addition the two labels are **the same** \(j=k\), their contribution to (2) over all \(q\) drops to \(M^{o(1)}\) for any fixed \(t\ne0\). Indeed \(t=3j(s_1-s_2)(s_1+s_2)\) implies a divisor menu for the actual \(j,s_1,s_2\); the true raw sum multiplicity cap on \(s_1\) bounds the number of actual first chords (hence of \(q\)'s) per menu entry. There is no reason for all additive contributions on \(D_q\) to be of this same-label type.
+
+As a consequence, any one **common** normalized nonzero difference menu of cardinal \(J\) captures at most \(M^\epsilon J n m^2\) total ordered pairs across the bank. The total non-diagonal pair mass \(\sum_q|D_q|(|D_q|-1)\) is \(n^2 m\cdot n^{o(1)}\) since \(m\) is a fixed power. Thus a common menu \(J\le n/(m n^\delta)\) captures a power-small proportion, for every fixed \(\delta>0\) with room for the divisor exponent. For \(0<\eta<1/3\) even a single normalized difference occurs at a power-small fraction of the moduli. This supplies a large real bank with **different** normalized small-fold sets and rules out reusing one small alphabet of their differences. A distinct low-fold set at each modulus is still entirely compatible with the estimates, so no unrestricted eighth-moment closure or modulus-by-modulus structure theorem is inferred.
+
+The finite [exact regression](../experiments/original-large-raw-modulus-normalized-chord-bank.py) checks the actual small-label/large-modulus bijection, real fold inclusion, the normalized conic including a genuine nonzero-difference zero norm, and the same-label factorization. It is not a finite extrapolation to the claimed asymptotic supply.
