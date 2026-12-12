@@ -1,0 +1,17 @@
+name: Astra separated quadratic true score rows
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - experiments/check_astra63_separated_quadratic_score_rows.py
+      - .github/workflows/astra63-separated-quadratic-score-rows.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-quadratic-rows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/check_astra63_separated_quadratic_score_rows.py
