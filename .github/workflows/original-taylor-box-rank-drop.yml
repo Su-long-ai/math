@@ -30,6 +30,7 @@ on:
       - 'experiments/original-marked-high-orbit-correlation.py'
       - 'experiments/original-bounded-four-cube-continuation.py'
       - 'experiments/original-dual-quadrature-and-tight-crt.py'
+      - 'experiments/original-native-nonaffine-digit-chart.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -66,3 +67,4 @@ jobs:
       - run: python3 experiments/original-marked-high-orbit-correlation.py
       - run: python3 experiments/original-bounded-four-cube-continuation.py
       - run: python3 experiments/original-dual-quadrature-and-tight-crt.py
+      - run: python3 experiments/original-native-nonaffine-digit-chart.py
