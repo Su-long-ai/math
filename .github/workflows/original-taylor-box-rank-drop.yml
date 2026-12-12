@@ -12,6 +12,7 @@ on:
       - 'experiments/original-digital-cube-occupancy-obstruction.py'
       - 'experiments/original-true-cubic-padic-prefix-receiver.py'
       - 'experiments/original-score-modulus-raw-cylinders.py'
+      - 'experiments/original-score-fold-forces-raw-sidon-energy.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -30,3 +31,4 @@ jobs:
       - run: python3 experiments/original-digital-cube-occupancy-obstruction.py
       - run: python3 experiments/original-true-cubic-padic-prefix-receiver.py
       - run: python3 experiments/original-score-modulus-raw-cylinders.py
+      - run: python3 experiments/original-score-fold-forces-raw-sidon-energy.py
