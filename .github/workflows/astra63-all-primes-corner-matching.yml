@@ -1,0 +1,14 @@
+name: Astra63 split native corner matching
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - 'notes/support-astra63-all-primes-corner-matching-owner-rows.md'
+      - 'experiments/astra63_all_primes_corner_matching.py'
+      - '.github/workflows/astra63-all-primes-corner-matching.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_all_primes_corner_matching.py
