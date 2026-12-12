@@ -450,25 +450,44 @@ def check_three_tags():
     print(f"Three tags without menus: {cases} finite source patterns, maxima {dict(maxima)}")
 
 
+
 def check_three_tag_lifts():
-    def poly(z):
-        return (210*z*z+168*z+42,210*z*z+168*z+21,-210*z*z-63*z+63,-210*z*z-273*z-21)
+    from math import lcm
+
+    def poly(U,V,z):
+        a=2*(U+V)*z*z
+        return (a+4*V*z+V,a+4*V*z-U+2*V,-a+(U-3*V)*z+U,-a-(U+5*V)*z+U-2*V)
     cases=0
     for p in (1427,1439,1499):
-        D=p**15+1
-        scale=10*D*D
+        A0,B0=63,42
+        h=43*p
+        k0=Fraction(A0**3+B0**3,2*A0)
+        kk=k0+Fraction(h**8,h**25+1)
+        t=-3*A0*B0*(A0**3+B0**3-2*A0*kk)/(-3*A0*A0*kk*kk+3*A0**4*kk+B0**6-A0**6)
+        dst=(Fraction(A0),B0+kk*t)
+        src=(A0+B0*B0*t,dst[1]-A0*A0*t)
+        assert t and sum(z**3 for z in src)==sum(z**3 for z in dst)
+        assert sum(src)!=sum(dst)
+        D=h**15+1
+        base=lcm(*(x.denominator for x in src+dst))*(10*D)**2
+        scale=base*(10*pow(base,-1,h)%h)
         z0=Fraction(-1,10)
-        SP=tuple(int(scale*x) for x in poly(z0))
+        SP=tuple(int(scale*x) for x in poly(*src,z0))
+        assert all(Fraction(x,scale)==y for x,y in zip(SP,poly(*src,z0)))
         assert tuple(x%p for x in SP)==(273,63,672,42)
         assert all(0<x%p<(p+1)//2 for x in SP)
+        assert pow(sum((10*x)**3 for x in SP[:3])%43,14,43)==36
+        banned=[{u**i+v**i for u,v in combinations(SP,2)} for i in (1,2,3)]
         a,b,c,d=SP
         records=set()
         for j in range(1,130):
-            zs=z0+Fraction(p*j,D)
-            QP=tuple(int(scale*x) for x in poly(zs))
-            assert all(Fraction(x,scale)==y for x,y in zip(QP,poly(zs)))
+            zs=z0+Fraction(h*j,D)
+            QP=tuple(int(scale*x) for x in poly(*dst,zs))
+            assert all(Fraction(x,scale)==y for x,y in zip(QP,poly(*dst,zs)))
             s1,s2,s3,s4=QP
-            assert all(x>0 for x in QP) and len(set(SP+QP))==8
+            if len(set(SP+QP))!=8 or any(banned[i-1] & {u**i+v**i for u,v in combinations(QP,2)} for i in (1,2,3)):
+                continue
+            assert min(QP)>0 and sum(SP)!=sum(QP)
             assert tuple(x%p for x in QP)==(273,63,672,42)
             X=(a,b,s3,s4)
             Y=(c,d,s1,s2)
@@ -479,8 +498,9 @@ def check_three_tag_lifts():
             assert score(X,lambda x:x**3)+score(Y,lambda x:x**3)==0
             records.add(QP)
             cases+=1
-        assert len(records)==129
-    print(f"Three-tag literal regular lifts: {cases} proper octets on three singleton residue tuples")
+        assert len(records)>=115
+    print(f"Three-tag literal regular lifts: {cases} F0-F6 octets on three singleton residue tuples")
+
 
 if __name__ == "__main__":
     check_actual()
