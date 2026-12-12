@@ -221,33 +221,29 @@ The regular-label gate above also holds up to \(\kappa<1-\lambda\), instead of \
 [Exact and numerical checks](https://github.com/Su-long-ai/math/actions/runs/49031094906/job/150815013781) on source \(\texttt{8f348f3c}\) verified 1,503 combined score/color terms and two exact proper simultaneous nonzero-shift records. For cubes with \(p=11,q=5\), the alternating actual roots are \((20,3,36,39,1,6,17,2)\), the score shifts are \(5,3\), and the signed second path has true score \(4690\). The nonpure fixture at \(p=5,q=7\) has alternating roots \((19,11,36,37,1,8,3,10)\), shifts \(1,4\), and second-path score \(-1218\).
 
 
+
 ### A fully exact raw rectangle on one side of the same real lag
 
-There is another shape with the \(H(\xi)/D^2\) marked lower bound. It retains one genuine four-root rectangle with **all** of its raw \(p,q\) joins exact, paired with an actual shifted four-cycle, rather than one transitive eight-cycle. In particular its true path score \(d\) and its signed first and second ordinary raw moments all belong to \(D\mathbb Z\); this claim did not hold for the two-shift eight-cycle.
+There is a simpler shape with the same \(H(\xi)/D^2\) marked lower bound. It retains a genuine four-root rectangle with **all** its raw \(p,q\) joins exact, paired with an unrestricted second genuine four-root word, not a transitive eight-cycle. In particular the first path's true score \(d\) and both signed ordinary raw moments all belong to \(D\mathbb Z\); the latter was not true for the two-shift eight-cycle.
 
-Indeed \(Q_U=\operatorname{tr}((UU^*)^2)\ge|\phi_a^*U\psi_b|^4\) for every tested \(a,b\). Let \(E_a'\) be the complete row score Fourier block and \(E_b\) the complete column block; put \(V=U(v+\xi)\). Then
+For any coprime raw moduli and **every** first angle,
 \[
- \sum_{a,b}|\phi_a^*V\psi_b|^4
- \le \sum_{a,b}\operatorname{tr}\big((E_a' V E_b V^* E_a')^2\big).
+    |F(v)|^4
+        =|\mathbf 1_A^* U(v)\mathbf 1_B|^4
+        \le D^2\|U(v)\|_{\rm op}^4
+        \le D^2\operatorname{tr}((U(v)U(v)^*)^2).
 \]
-The sum on the right is exactly the average over both score shifts \(W_t,S_s\) (now preserving the preimage colors in both spaces) of
+Multiply by \(|F(v+\xi)|^4\) and integrate. The expansion is exactly the real signed sum
 \[
-             \operatorname{tr}(W_t V S_s V^* W_t^* V S_s^* V^*).
+               \sum_{d\in D\mathbb Z}
+                  R_{\rm raw\ rectangle}(d)\,r_4(d)\,e(-\xi d)
+                      \ \ge H(\xi)/D^2,
 \]
-To see this, pinch the first row matrix by the \(W_t\) average. Then, for a fixed \(W_t\), write \(C=V^*W_t V\) and note
-\(\sum_b\operatorname{tr}(C E_b C^* E_b)=\mathbb E_s\operatorname{tr}(C S_s C^* S_s^*)\).
-Only the whole average is asserted nonnegative; individual unintegrated traces need not be. Multiplying by \(Q_U\), summing (16), and integrating gives \(c H(\xi)/D^3\) for the averaged traces or \(c H(\xi)/D^2\) for their sum. The expansion uses the same original roots and the true phase at \(\xi\).
+where \(r_4(d)=r_4(-d)\) counts unrestricted original ordered alternating four-root words of score \(d\). There is **no permutation or preimage-color hypothesis** on this bound. One may optionally give the second four roots a score-shift coding by their unique \(p,q\) translations: the two score offsets on either axis are opposite because their actual total score is \(-d\in D\mathbb Z\), but no raw matching is claimed for that word. Its phase at \(\xi\) is exactly the original real one.
 
-The first rectangle's true raw gaps divide out the bank whenever both axes have some nonzero gap, and the second cycle's actual roots determine the two score marks uniquely. If an axis has its two exact integer gaps zero then the first circuit's score is zero and it has at most \(n^2\) choices; the second then has \(T_4\) choices. More generally *all* first-rectangle zero-score terms cost \(T_4^2\ll L n^4\) per bank, even if its roots were distinct. Typical-bank subtraction therefore gives the same order of proper marked stock as above, now with \(d\ne0\), for \(\kappa<\delta\).
+In ordinary prime banks the first rectangle's actual gaps pay divisor multiplicity whenever at least one true gap on each axis is nonzero. If an axis has its two exact integer gaps zero, its score is zero and it has at most \(n^2\) choices, followed by \(T_4\) second words. More generally *all* first-rectangle zero-score terms cost \(T_4^2\ll L n^4\) per bank, even if their roots were distinct. The previous absolute repeated-root subtraction therefore gives the same typical signed proper marked mass and cross-bank fifth-scale comparison for \(\kappa<\delta\), now with \(d\ne0\). This does not solve the real carry \(J=\Delta_1/D\) from §3, or give small multiplicity on every nonzero \(d\).
 
-If the cubic is a permutation at both primes, the score-shift conditions on the second four roots are exactly their total alternating score being zero modulo \(D\): opposite offsets for the two joins of each axis then both follow, and the shifts themselves are unique. Thus for pure cubes and inert ordinary primes this lower bound is the genuine signed sum
-\[
-                 \sum_{d\in D\mathbb Z}
-                 R_{\rm raw\ rectangle}(d)\,r_4(d)\,e(-\xi d),
-\]
-where the first factor denotes full raw CRT rectangles of true score \(d\) and \(r_4(d)=r_4(-d)\) counts unrestricted ordered true alternating four-root words of score \(d\). For a nonpermutation cubic the two extra preimage gates on each axis must be kept. This creates one exactly closed geometric rectangle on a true physical lag, but does not solve the real carry \(J=\Delta_1/D\) from §3, and does not give small multiplicity on all nonzero \(d\).
-
-The [finite test](https://github.com/Su-long-ai/math/actions/runs/49031745101/job/150817107918) at \(\texttt{aacfa677}\) checked 167 additional block-pinch terms. With \(f=x^3,p=5,q=11\) the exact raw rectangle \((1,12,2,46)\) pairs with the genuine alternating word \((45,3,52,51)\); its actual score is \(-99055\), raw moments \((-55,-2255)\), and the second cycle's score shifts \(1,7\). In particular neither actual raw carry was set artificially to zero.
+The [finite test](https://github.com/Su-long-ai/math/actions/runs/49031745101/job/150817107918) at \(\texttt{aacfa677}\) included an optional color-block version of the second score coding (167 trace terms). Its exact real-lag fixture for \(f=x^3,p=5,q=11\) pairs the fully raw rectangle \((1,12,2,46)\) with the alternating word \((45,3,52,51)\): actual score \(-99055\), raw moments \((-55,-2255)\), and second score shifts \(1,7\).
 
 ### An unconditional affine receiver in the two actual raw moments
 
