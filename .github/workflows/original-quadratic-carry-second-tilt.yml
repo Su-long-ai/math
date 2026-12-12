@@ -1,0 +1,17 @@
+name: Original quadratic carry second tilt
+on:
+  push:
+    paths:
+      - "checkpoints/original-quadratic-carry-second-tilt.md"
+      - "experiments/original_quadratic_carry_second_tilt.py"
+      - ".github/workflows/original-quadratic-carry-second-tilt.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_quadratic_carry_second_tilt.py
