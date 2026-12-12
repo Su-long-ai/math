@@ -54,6 +54,32 @@ The extra score-sensitive option is
 \]
 This can retain almost all of \(g\) when the actual score class is unramified, even for composite \(g\); no count of hypothetical lifts is used. The worst root exponents in (2) are sharp locally: for \(f(X)=X^3\), \(s=0\), \(g=p^{3m}\) the raw pitch is \(p^m\); for \(f(X)=X^3+3X^2\), \(s=0\), \(g=p^{2m}\), \(p>3\), the zero branch has all roots \(p^m\mathbb Z\) and not a higher raw precision. Such a branch can occupy arbitrarily many residues at any larger raw pitch.
 
+## 1b. Full cylinders and uniform division of the genuine score gcd
+
+One can replace the necessary classes by at most three full classes at each prime, still of pitch at least \(p^{\ell_p(k,s)}\), but with possibly different exponents. This refinement lets us actually divide the score map and keep an integral polynomial.
+
+For a nearest root \(\alpha_i\), put \(\gamma_{ij}=v(\alpha_i-\alpha_j)\), with \(\gamma_{ii}=+\infty\) (also \(+\infty\) for duplicate roots). For actual \(x\), ultrametricity and the nearest choice give
+\[
+ v(x-\alpha_j)=\min\{v(x-\alpha_i),\gamma_{ij}\}.
+\]
+Indeed if the distance valuations differ their smaller value is the valuation of the root difference, and if they agree the root difference can only have at least that valuation. If all roots are nonintegral, all the values \(v(x-\alpha_j)=v(\alpha_j)\) are constant on integer \(x\), and the fibre is either empty or all integers. In the latter case split at the precision (1); the at-most-three-class result already proves this split has size at most three.
+
+Otherwise, the maximal distance valuation for integer \(x\) is nonnegative. For each used index define
+\[
+ \beta_i=\min\{t\ge0:v(a)+\sum_j\min(t,\gamma_{ij})\ge k\}.
+\]
+It exists because the summand with \(j=i\) tends to infinity and every summand is continuous nondecreasing. Every actual \(x\) assigned to this index has \(v(x-\alpha_i)\ge\beta_i\). It also has \(v(x-\alpha_i)\) at least the *unrounded* maximum in (1), which gives differences divisible by \(p^{\ell_p(k,s)}\). Thus they occupy one class of exponent
+\[
+ e_i=\min\{k,\ \max(\ell_p(k,s),\lceil\beta_i\rceil)\}.
+\]
+This class is entirely in the fibre. For \(e_i=k\) this follows from the polynomial congruence modulo \(p^k\). Otherwise take an actual centre \(x_0\) assigned to \(i\); any integer \(y\equiv x_0\bmod p^{e_i}\) has \(v(y-\alpha_i)\ge\beta_i\), so \(v(y-\alpha_j)\ge\min(\beta_i,\gamma_{ij})\) for every \(j\). This proves the full-class claim. Nested or duplicate classes can be removed. Exact integer roots obey the same argument by starting with the zero-distance valuation \(+\infty\).
+
+CRT now covers the entire fibre by \(3^{\omega(g)}\) full raw cylinders \(r+q\mathbb Z\), whose individual pitches divide \(g\) and are all multiples of \(q_s\). If \(G(h)=f(r+qh)\), then \(G(h)-s\) is divisible by \(g\) for every integer \(h\). The degree-three Newton finite-difference expansion consequently gives
+\[
+               \frac{6}{g}\big(f(r+qh)-s\big)\in\mathbb Z[h].              \tag{7}
+\]
+The factor \(6\) is only to convert the binomial basis to integral coefficients; it is not a modulus loss in the integer root set. If \(\gcd(g,6)=1\), even the unmultiplied quotient is integral by this same identity. The actual scores shrink by the factor \(g/6\), the raw length is \(O(1+M/q)\), and the balanced integer moment on that cylinder is unchanged exactly. In a lattice-address coset the translated score homomorphism also divides by \(g\) literally, so one may use (7) without increasing its rank, rescaling that homomorphism by the harmless factor \(6\). This is a conditional normalization inside a supplied true coset, not a license to apply it to an arbitrary quantized geometric shape.
+
 ## 2. Integer eighth moment preserved, with the short length rather than original height
 
 For \(A_s=\{x\in A:f(x)\equiv s\bmod g\}\), write \(n_s=|A_s|\). Given \(q_s\) as above,

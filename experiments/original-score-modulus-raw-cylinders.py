@@ -39,6 +39,21 @@ def precision(f, s, p, k):
     return result
 
 
+def full_cylinders(roots, p, k, minimum):
+    # The input contains representatives across the entire period p^k.
+    pending = set(roots)
+    out = []
+    for j in range(minimum, k+1):
+        q = p**j
+        counts = Counter(x % q for x in pending)
+        full = {r for r, count in counts.items() if count == p**(k-j)}
+        if full:
+            out.extend((r,q) for r in full)
+            pending = {x for x in pending if x % q not in full}
+    assert not pending
+    return out
+
+
 def exact_moment(scores):
     sums = Counter({0: 1})
     for _ in range(4):
@@ -70,6 +85,17 @@ def main():
                     for s0 in (s, s-m, s+2*m):
                         q = p**precision(f, s0, p, k)
                         assert len({x % q for x in roots}) <= 3, (f,p,k,s0,q)
+                        if s0 == s:
+                            cylinders = full_cylinders(roots, p, k, precision(f,s,p,k))
+                            assert len(cylinders) <= 3, (f,p,k,s,cylinders)
+                            for r,pitch in cylinders:
+                                assert all((eval_f(f,r+pitch*h)-s) % m == 0
+                                           for h in (-31,-1,0,1,3,7,20))
+                                # The Newton coefficient identity proves integer polynomial.
+                                levels = [eval_f(f,r+pitch*h)-s for h in range(4)]
+                                for _ in range(4):
+                                    assert levels[0] % m == 0
+                                    levels = [y-x for x,y in zip(levels,levels[1:])]
                         cells += 1
                 prime_cases += 1
 
