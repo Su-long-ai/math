@@ -284,8 +284,20 @@ def score_fourier_twirl(c, roots, p, q, theta, xi):
             assert near(td.imag,0)
             q_tot += td
     assert mixed <= q_tot.real/(3*p*q)*(1+2e-7)+2e-7
+    split_tot=0j
+    for t in range(p):
+        row_transform=[[v[3*((i//3-t)%p)+i%3][j] for j in range(3*q)] for i in range(3*p)]
+        ag=matmul(adj(v),row_transform)
+        ags=adj(ag)
+        for sh in range(q):
+            qb=[[ags[3*((i//3-sh)%q)+i%3][3*((j//3-sh)%q)+j%3]
+                 for j in range(3*q)] for i in range(3*q)]
+            split_tot+=trprod(ag,qb)
+    assert near(split_tot.imag,0)
+    assert split_tot.real >= -2e-7
+    assert mixed <= trace(pc).real*split_tot.real/(p*q)*(1+2e-7)+2e-7
     return {"coprime_grid":[p,q],"tested_entries":2*p*q,"twirl_terms":9*p,
-            "simultaneous_twirl_terms":9*p*q}
+            "simultaneous_twirl_terms":9*p*q,"closed_rectangle_twirl_terms":p*q}
 
 
 def both_shift_fixture(c, n, p, q):
@@ -351,6 +363,51 @@ def both_shift_fixture(c, n, p, q):
     raise AssertionError("no proper simultaneously shifted real word")
 
 
+
+def closed_rectangle_word(c,n,p,q):
+    points=range(1,n+1)
+    fs={x:val(c,x) for x in points}
+    rows,cols,pairs=defaultdict(list),defaultdict(list),defaultdict(list)
+    for x in points:
+        rows[x%p].append(x)
+        cols[x%q].append(x)
+    for x,y in product(points,repeat=2):
+        if x<y:
+            pairs[fs[x]+fs[y]].append((x,y))
+    for a in points:
+        for b in cols[a%q]:
+            if b==a:
+                continue
+            for h in rows[b%p]:
+                if h in (a,b):
+                    continue
+                for k in cols[h%q]:
+                    if k%p!=a%p or k in (a,b,h):
+                        continue
+                    d=fs[a]+fs[h]-fs[b]-fs[k]
+                    if not d:
+                        continue
+                    assert d%(p*q)==0
+                    dr=tuple(a**i+h**i-b**i-k**i for i in (1,2))
+                    assert all(x%(p*q)==0 for x in dr)
+                    for z,w in product(points,repeat=2):
+                        if z>=w or z in (a,b,h,k) or w in (a,b,h,k):
+                            continue
+                        for x,y in pairs[fs[z]+fs[w]-d]:
+                            path=(a,b,h,k,x,z,y,w)
+                            if len(set(path))!=8:
+                                continue
+                            assert fs[x]+fs[y]-fs[z]-fs[w] == -d
+                            # f is a permutation modulo these two primes on this fixture.
+                            assert len({val(c,r)%p for r in range(p)})==p
+                            assert len({val(c,r)%q for r in range(q)})==q
+                            assert (fs[x]-fs[z]+fs[y]-fs[w])%q == 0
+                            assert (fs[y]-fs[z]+fs[x]-fs[w])%p == 0
+                            return {"word":path,"real_lag_score":d,"raw_moments":dr,
+                                    "second_cycle_shifts":[(fs[y]-fs[z])%p,(fs[x]-fs[z])%q]}
+    raise AssertionError("no proper true exact rectangle on the supplied grid")
+
+
 def explicit_carry():
     # Two independent actual cube identities: 1729 and 8^3*39312.
     # The shallow q=5 matching is one cycle, not the two taxicab pairings.
@@ -382,6 +439,7 @@ def main():
     print(json.dumps({"crt":reports, "arithmetic":arithmetic_report,
                       "local_det_checks":det_checks, "explicit_carries":explicit_carry(),
                       "weyl_twirl_terms":twirl(),
+                      "closed_raw_rectangle":closed_rectangle_word(pure,72,5,11),
                       "both_shift_words":[both_shift_fixture(pure,72,11,5),
                                           both_shift_fixture(other,72,5,7)],
                       "crt_score_fourier":[score_fourier_twirl(f,roots,p,q,t,d)
