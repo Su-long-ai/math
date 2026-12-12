@@ -1,0 +1,66 @@
+# Three actual secant parameters decode the entire opposite four-root word before any prime
+
+**PROVED — conditional receiver, not the unrestricted moment.** Normalize the fixed cubic in the usual integral depressed signed coordinates, write \(f(z)=z^3+bz\), \(F(X)=\sum_{i=1}^4 f(X_i)\), and let \(P,Q\) be actual ordered four-root vertices with **exact** common score \(c\). Use the three literal lines from \(P,(12)P,(13)P\) to the *same* \(Q\). All three sources belong to the true scalar level; the third orientation does not preserve the two original binary scores. We do not alter the original prime tag, pair weight, or either original vertex. Prescribe the three nonendpoint affine third-intersection parameters on those lines, not a formal nearby line. Except on \(O_f(M^\epsilon n^5)\) quadratic/cubic unary gates across the original stock, there are at most **24** possible targets per prescribed triple over \(\mathbb Q\), even over \(\overline{\mathbb Q}\). Thus a source-adaptive menu of \(J\) **exact rational triples** costs \(O_f(M^\epsilon n^5 + Jn^4)\), with no extra read and no sum over primes. In particular \(J\le n\) is paid at the original target. The same \(24\)-point decoder works at an arbitrary good residue prime, even if the binary-score cell there is unknown or unrelated to the measuring prime.
+
+This adds to, and does not reprove, the [two within-block orientations decoder](https://github.com/Su-long-ai/math/blob/9f58291ffc2678e7fdd773bd8a8d12df3d8f63c8/checkpoints/original-two-true-secant-readings-fifth-scale-decoder.md): the new third reading replaces both native binary equations by one scalar cubic, gives an **exact** decoder (useful even above critical height), and lets one feed an independently chosen prime without insisting that prime recognizes the old matched binary pair. The price is that a **third** reading must really be supplied, not counted for free.
+
+## 1. Three actual quadrics, with empty boundary
+
+For any source \(S\) at \(c\), the two exact equalities \(F(Q)=F(S)=c\) give the familiar divided quadratic, with \(h=\lambda^{-1}-1\):
+\[
+ B_{S,h}(Z)=\sum_i S_i Z_i^2+
+ \sum_i\left[h S_i^2+\tfrac{b}{3}(h+2)\right]Z_i
+ +\tfrac{b}{3}(2h+1)\sum_i S_i-(h+1)c.
+\tag{1}
+\]
+Indeed for \(\lambda\notin\{0,1\}\),
+\(F(S+\lambda(Q-S))-c=3\lambda^2(1-\lambda)B_{S,h}(Q)\).
+The identities are exact, valid also in a residue field of characteristic \(>3\). Let \(U=P_1+P_2+P_3\); omit the unary gates
+\[
+ (P_1-P_2)(P_1-P_3)P_4\,(U^3+P_4^3)(U^3+9P_4^3)=0 .
+\tag{2}
+\]
+On the projective hyperplane at infinity the three quadrics' top forms are \(\sum_i(\sigma P)_i Z_i^2\) for \(\sigma=1,(12),(13)\); their differences force \(Z_1^2=Z_2^2=Z_3^2\). If \(Z_1=0\) the cubic \(\sum Z_i^3=0\) forces \(Z_4=0\) also. Otherwise after scaling \(Z_1=1\), the other first two coordinates are each a sign. Their three signed cubes sum to \(s\in\{-1,1,-3,3\}\). Hence
+\[
+ Z_4^2=-U/P_4,\qquad Z_4^3=-s,\qquad U^3+s^2 P_4^3=0,
+\]
+impossible by (2). The projective system is thus zero-dimensional: a projective positive-dimensional set cannot avoid a hyperplane. Its degree is at most \(3\cdot2^3=24\), by Bézout. This tests highest-degree terms in **four target coordinates**, not three unrelated one-dimensional Vieta lists. The result holds whatever numerical coincidences occur between the three specified parameters.
+
+Each no-go in (2) is a fixed nonzero polynomial in the original four signed entries. The real-source exceptional count is \(O(n^3)\) by the grid zero bound. Its partners cost \(O_f(M^\epsilon n^2)\) each, from the exact binary-sum divisor bound and Cauchy, including the central binary score separately. Thus the absolute cost of the gates, and separately of the \(c=0\) stock, is \(O_f(M^\epsilon n^5)\), **once**, not once per menu item. Summing the \(24\) over genuine sources and lists proves the announced exact count. One may fix finitely many permutations of the raw roles without changing powers. An intersection from a contained line has no unique third reading and is not silently assumed in the counted branch.
+
+A useful general variant is any three actual early sources \(S^0,S^1,S^2\) on the same scalar level. If their vectors have rank \(3\), their quadratic leading forms force \((Z_i^2)\) to lie on their one-dimensional kernel. If that line has no square-root lift on the Fermat cubic at infinity, the same degree-24 argument works. This condition is on **early known** vectors only; it does not follow from genericity of an unrelated random alphabet.
+
+## 2. Work with the original tag while reading at a different prime
+
+In a good residue field \(q>3\), assume the reduced unary gates do not vanish and that each of the 3 physical readings is finite, integral at \(q\), with reduction distinct from 0 and 1. Prescribe the triple before the target is selected. The preceding argument restricts the opposing raw residue point to at most 24 choices, even if only \(F(Q)=c\bmod q\) is imposed here. For an actual integer \(Q\) with exact \(F(Q)=c\ne0\), if each raw residue class in a slot has at most \(B\) permitted lifts, each residue point has \(O_f(M^\epsilon B^2)\) true lifts: the two slots opposite a nonzero exact binary score may first be read as integers, then that nonzero score costs divisor-many pairs. If that score is zero, use the other pair and add the bounds. Thus for arbitrary menus of length \(J\), the captured mass at one measuring prime is \(O_f(M^\epsilon B^2 Jn^4)\), and summing primes must pay their actual number. If the score residues have cap \(B\), the raw cap follows, not conversely. With several distinct good measuring primes there are at most \(24^{\omega(q)}\) residue-vector lifts modulo their squarefree product \(q\) per supplied linked word. CRT gives at most one actual target per such vector if the combined modulus exceeds the slot diameters. No prime-power Hensel uniqueness is asserted.
+
+For example, for the true angular correlation \(H(d)=\int |F_A(\theta)|^4|F_A(\theta+d)|^4\,d\theta\), \(T=H(0)\), take any prime with the [whole-grid capacity](https://github.com/Su-long-ai/math/blob/d1a307858c237ed495c1e2df67d14f4fd7cb8771/checkpoints/original-real-correlation-spectral-gap-on-same-native-prime-bank.md) \(\sum_{j\bmod q}H(d+j/q)\le KT\) for every real \(d\). Given 3 arbitrary real offsets \(d_{i,P}\) per early source, on any of the above good physical books, even with an **independent** old mark \(p\), the absolute triple-angular receiver is
+\[
+ \sum_{P,Q}\prod_{i=0}^2 H\bigl(d_{i,P}+\lambda_i(P,Q)/q\bigr)
+ \ll_f M^\epsilon B^2 n^4 (KT)^3. 
+\tag{3}
+\]
+Here \(\lambda_i/q\) in \(H\) denotes its residue divided by \(q\), not division of an actual rational reading before reduction. Summing the three nonnegative grid weights only after applying the joint decoder is essential. Relative to an unmarked book of order \(T\), the normalized product is \(O(M^\epsilon B^2K^3 n^4/T)\). Relative to a specific original tagged book of mass \(T/p\), it is \(O(M^\epsilon B^2K^3 pn^4/T)\). The count is valid under weights of absolute value at most one. Nothing supplies a large triple-angular product in (3).
+
+## 3. The crossed orientation is transverse on the *same* usual native book
+
+Use the [original single-match supplier](https://github.com/Su-long-ai/math/blob/3aa12b2368448e8ac4d7f930f3e6a9335b201269/checkpoints/original-generic-native-single-match-transverse-secants.md): \(T\ge n^{5+\delta}\), polynomial raw height, \(0<\eta<\delta\), \(n^{1-\delta+\eta}\le P_{\rm bank}\le n^{1+\delta-\eta}\), typical primes \(p\asymp P_{\rm bank}\), lift cap \(B_*=M^{o(1)} n^{\eta/20}\max(1,n/P_{\rm bank})\), same raw-capped original roster with true score \(c\ne0\) and smooth original \(E_t\times E_s\) (in particular \(t,s\ne0,\ t\ne\pm s\)) and smooth \(X_c\). The total squared cell mass is \(W\gg T/p\) by unary pruning then Jensen. Each physical residue point in a cell has cap \(\mu= M^{o(1)}B_*^2\). Keep the original tag \(p\mid \beta(P)-\beta(Q)\), with the actual first score \(\beta=f(P_1)+f(P_2)\). Fix any finite collection of coordinate permutations, including \(1,(12),(13)\). A finite set of extra unary gates below cost \(O_f(M^\epsilon n^5)\) at exact zero, and their nonzero polynomial-height values remove only a power-small portion of the pre-Jensen stock on typical primes by the original divisor average. Take the gates before Jensen; do not reapply Jensen after thinning edges. All subsequent losses are measured on the one original capped book.
+
+**Pole.** For \(S=\sigma P\), the bad leading secant coefficient is, on the exact reduced level,
+\[
+ \sum_i(Z_i-S_i)^3
+ =-3\sum_i S_i Z_i^2+\sum_i(3S_i^2-b)Z_i+b\sum_i S_i .
+\tag{4}
+\]
+Even when \(S\) is not in the original \(E_t\times E_s\), this is the owner-adaptive quadratic receiver of the [three-infinity argument](https://github.com/Su-long-ai/math/blob/b4e2420d6b45c1bba8b01d3062159bfdd5e9b36d/notes/support-native-owner-adaptive-secant-parameter-anticoncentration.md#2-all-three-infinity-points-on-both-curves-matter). Require the two pure binary shadows of **this** \(S\) nonzero and both monomial determinants in that argument nonzero:
+\((S_1 S_4)^3\ne(S_2 S_3)^3\) and
+\((S_1 S_3)^3\ne(S_2 S_4)^3\).
+The common-target-curve proof only uses the poles on the target product, so it implies blockwise proportionality of two exceptional sources \(S,S'\). What needs reproving is the number of such exceptional **source** points: write \(S'=(aS_1,aS_2,b' S_3,b' S_4)\) and pull back by \(\sigma^{-1}\). If that permutation respects (or exchanges) the two blocks, the two matched original scores give separate nonconstant cubics in \(a,b'\). If it splits the blocks, those two equations have cubics' leading terms equal to an invertible two-by-two matrix on \((a^3,(b')^3)\), by one of the two monomial gates. They have no common point at infinity, and hence at most nine solutions by Bézout. Thus the exceptional sources per source have weight \(O(\mu)\) in *both* partition types. In a cell of mass \(m\), the unchanged common-neighbour Cauchy argument therefore gives \(O(\sqrt\mu\,m^{3/2})\) physical edges with a pole. It did not require that a permuted source be inside the target product.
+
+**Tangent endpoints.** The [two-tangent argument](https://github.com/Su-long-ai/math/blob/3aa12b2368448e8ac4d7f930f3e6a9335b201269/checkpoints/original-generic-native-single-match-transverse-secants.md#3-remove-both-possible-tangent-ends-on-the-same-true-cells) also depends on the target product: an intersection of two distinct source tangent hyperplanes cannot have a curve in that product. Require that the derivative pair of each block of each \(S\) does not vanish simultaneously (it is enough to omit the zero locus of any one designated nonzero derivative polynomial in each block). This replaces the automatic smooth-product property used for unmoved sources. Rank-two plane graphs still force \(s=\pm t\) in the nonpure case, whereas in the pure case they contain the origin and the true tangent constant is \(3c\ne0\). The Gauss map still gives bounded tangent coincidences on the smooth scalar level \(X_c\). Thus a tangent at the moved source costs the same \(O(\sqrt\mu\,m^{3/2})\). A tangent at the true target \(Q\) becomes a source tangent at \(\sigma^{-1}Q\) against \(P\) after permuting all slots; apply the same count with inverse permutations and reversed pairs on the original uncolored dominating roster. This remains valid when a later role mask is not invariant under swaps.
+
+Over all cells these guards cost \(O(M^{o(1)} B_* n^2\sqrt W)\), a power-small fraction in the stated native window. Existing exact ties and improper cuts retain their original price. Include (2) before Jensen. We conclude that the same native book of actual proper octets admits all three readings at the original \(p\) **simultaneously**, still with \(\gg T/p\) edges, and \(F(P)=F(Q)=c\) is not changed. At the new crossed orientation we claim finite simple third intersection, not either of the old binary exits for that moved line. The old physical line may retain its original additional exits by their separately proved absolute guards. If a selected signed lower is of the existing \(T/(pM^{o(1)})\) scale on the same uncolored native book, the new absolute guards can be deducted with its usual power margin; the new measurements are not themselves an asserted Fourier lower.
+
+## 4. What is still missing
+
+At balanced \(p\asymp n\), the original book has at least \(n^{4+\delta-o(1)}\) edges under excess. Even the improved three-reading decoder only rules out that most of it sits on a source-adaptive subpower list. It does not create that list, does not transfer old high phases to three new Vieta offsets, and does not bound the still dispersed book. To use the exact version, a new step would have to force an \(O(n)\)-size **early** list of genuine rational triples on the actual excess stock, not derive a rational line after the target is known. To use the independently marked version, a promising concrete target is a triple-angular lower at a single allowed measuring modulus in (3) while retaining the original signed stock; the old \(H(d)\gtrsim T/M^{o(1)}\) alone is not this assertion. No change to global STATUS or closure claim.
