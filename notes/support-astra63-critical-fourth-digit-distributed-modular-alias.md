@@ -1,0 +1,76 @@
+# Critical fourth-digit modular aliases with diagonal ordinary moment
+
+**Proved, at genuine critical height, every fixed cubic.** Let \(f\in\mathbb Z[X]\) have degree three. Fix \(3<\kappa<4\); take any sufficiently large prime \(p\) and a prime \(\ell\asymp p^{\kappa-3}\), with \(q=p^3\ell\). The same conclusions hold at \(\kappa=4,\ q=p^4\), and at \(\kappa=3,\ q=p^3\). There is a set \(A\subset(p^2/2,p^2]\cap\mathbb Z\) with \(n=|A|\asymp p\), no repeated residue modulo \(p\), such that
+\[
+  T_8(A)=p^{4+o(1)}, \qquad
+  D_8(q;A)=D_8^{\rm proper}(q;A)\,(1+o(1))
+           =p^{9-\kappa+o(1)} .
+\]
+Here \(D_8\) counts the score conservation **modulo** \(q\), and proper requires eight different actual roots, not merely a relabeling of multisets. There is one and the same \(A\) throughout. At literal \(p^4\), genuine roots with diagonal-scale ordinary moment have fifth-scale modular proper inventory. At any fixed depth \(\kappa<4\) down to 3, this is a **fixed-power modular excess** and still no exact excess. In addition, the genuine high spectrum on this finite grid contains \(p^{1-o(1)}\) frequencies at which the magnitude is at least \(0.9n\); for any specified fixed rank \(d\), they cannot be covered by a subpower number of cyclic rank-\(d\) progressions each of formal volume at most \(p^{5/4}\).
+
+This supersedes the depth boundary of the previous single-angle composite construction, without changing its claims. It does not disprove a universal \(D_8(p^4)\ll p^{5+o(1)}\) on arbitrary transversals and does not solve the ordinary upper bound. Section 4 accounts for the original exact tuples without assuming random roots independently of the same angular marks.
+
+## 1. Angular construction and positive transversal coverage
+
+Put \(r=\lfloor\sqrt{\log p}\rfloor\), taking \(p\) large enough that \(r\ge1\). Independently sample \(r\) pairs \(k_i,b_i\) uniformly from \((\mathbb Z/q)^2\). Let \(I\) be a cyclic interval of \(W\) consecutive residues, centered within one grid unit of zero. Choose \(W\) a multiple of \(p\ell\) in the composite case or \(p\) in the prime-power case, with \(W=q p^{-1/r}+O(p\ell+p)\). Write \(\rho=W/q\); then \(\rho^r=(1+o(1))/p\).
+
+Only consider raw roots \(x\in(p^2/2,p^2]\) for which \(f'(x)\) is a unit modulo every prime divisor of \(q\). Call \(x\) eligible if \(k_i f(x)-b_i\in I\bmod q\) for all \(i\). Almost every \(p\)-class is permitted; each permitted class contains \(\asymp p\) permitted genuine roots, because \(f'\) has degree two and the progression in a \(p\)-class runs uniformly modulo \(\ell\) up to an endpoint. Choose one eligible root from each nonempty class (for instance the smallest).
+
+For distinct roots \(x,y\) in the same permitted raw \(p\)-class, \(v_p(f(x)-f(y))=1\), since \(v_p(x-y)=1\) and \(f'(x)\not\equiv0\bmod p\). If \(g=\gcd(q,f(x)-f(y))\), then \(g\mid p\ell\) or \(g=p\). At one angle the difference \(k_i(f(x)-f(y))\) is uniform over \(g\mathbb Z/q\); independently the first marked score is uniform on \(\mathbb Z/q\), by the uniform center. The interval has exactly \(W/g\) representatives per class modulo \(g\), so the pair mark probability is exactly \(W^2/q^2\). Across all angles, candidates in one raw class have pairwise independent marks. Each permitted class has an expected number of hits bounded above and below by positive constants; its second moment is at most its mean plus its mean squared. Thus a positive proportion of all \(p\)-classes is covered in expectation, and with a fixed positive probability at least \(c p\) are covered. No independence between raw classes is needed.
+
+## 2. Genuine high amplitudes, and dispersion on the fourth-digit grid
+
+Take \(J=\lfloor 1/(100 r\rho)\rfloor\) and consider all \(\sum_i u_i k_i\bmod q\) with \(|u_i|\le J\). By the mark conditions, after a common rotation, each summand in \(F(\sum_i u_i k_i/q)\) has argument at distance at most \(2\pi(rJ\rho+O(rJ/q))\) from zero. Thus every such frequency has magnitude at least \(0.9n\). Here \(F(\theta)=\sum_{x\in A}e(\theta f(x))\), with the **actual integer** scores of the same chosen roots.
+
+With probability \(1-o(1)\) the combinations are distinct. For each nonzero difference vector \(u\) with \(|u_i|\le 2J=p^{o(1)}\), some coefficient is a unit for every prime divisor of \(q\), and its sum on independent uniform \(k_i\)'s is uniform modulo \(q\). The union bound over \(p^{1+o(1)}\) difference vectors suffices. The number of combinations is \((2J+1)^r=p^{1-o(1)}\). Therefore
+\[
+ D_8(q;A)=q^{-1}\sum_{h\bmod q}|F(h/q)|^8\ \ge p^{9-\kappa-o(1)} .
+\]
+
+Here is a stronger check that the frequencies are not just a low-rank short progression in disguise. Fix \(d\) and choose an integer \(s>10d+4\). A chart of rank at most \(d\) has \(d\) generators and side lengths whose product is at most \(p^{5/4}\) (pad with singleton sides). Its difference set has at most \(2^d p^{5/4}\) elements and does not depend on the translate. There are at most \(q^d p^{5d/4}\) possible descriptions of such difference sets. Given any \(s+1\) affinely independent coefficient vectors in \([-J,J]^r\cap\mathbb Z^r\), some \(s\times s\) minor of their differences is a nonzero integer of height \(p^{o(1)}\). It is a unit at every prime divisor of \(q\). Thus their \(s\) differences of images are jointly uniform modulo \(q\). The probability any such chart contains any such tuple of images is at most
+\[
+ (2J+1)^{r(s+1)}\,q^d\,p^{5d/4}\left(\frac{2^d p^{5/4}}q\right)^s
+ =o(1);
+\]
+the exponent is bounded by \((\kappa+5/4)d+1+(9/4-\kappa)s+o(1)<0\). All coefficient points in any one chart consequently lie in affine dimension at most \(s-1\), so coordinate projection bounds their number by \((2J+1)^{s-1}=p^{o(1)}\). This proves the asserted dispersion for each fixed \(d\). It concerns finite-grid high angles, not their dominance in the continuous ordinary moment; thickening each by a guaranteed \(O_f(p^{-6})\) gives only \(p^{3-o(1)}\) in that moment.
+
+## 3. Ambient congruence estimates
+
+Use \(G(t)=\sum_{1\le x\le p^2,\ p\nmid f'(x)} e(t f(x)/q)\), over the full box, imposing only the \(p\)-part of the derivative filter. Parseval gives \(q^{-1}\sum_t|G(t)|^2\ll p^2\): each score has at most three simple roots modulo \(p^3\) or \(p^4\), and the raw interval is shorter than that modulus. The same holds when a Fourier argument is multiplied by a unit or its sign is changed.
+
+For a character of conductor \(m\) with \(p^2\le m\ll p^4\), the classical cubic Weyl inequality gives \(G(t)\ll_{f,\epsilon}p^{3/2+\epsilon}\), since the rational leading phase has denominator \(m\), the sum has length \(p^2\), and removing bad raw \(p\)-classes costs \(O_f(p)\). For conductor \(p\), or \(p\ell\) in the composite case, the same bound follows by completion: every complete Fourier coefficient of the periodic function has magnitude \(O_f(\sqrt m)\), by the Weil bound for a cubic plus a linear term, CRT, and deletion of at most two classes at \(p\). Completion over a length-\(p^2\) interval gives \(O_f(p^2/\sqrt m+\sqrt m\log(2m))\). For conductor \(\ell\) alone, the corresponding bound is \(O_f(p^2/\sqrt\ell+\sqrt\ell\log(2\ell)+p)\ll p^2/\sqrt\ell\), since \(\ell\ll p\) and the \(p\)-filter can be deleted at cost \(O(p)\). The zero conductor is trivial. These are the usual Weyl and Weil bounds, not estimates on the selected transversal.
+
+For \(t=3,4\), any diagonal congruence in \(t\) genuine full-box roots
+\[
+          c_1 f(x_1)+\cdots+c_t f(x_t)\equiv b\bmod q
+\]
+with all \(c_j\) units has at most \(p^{2+3(t-2)/2+o(1)}\) solutions, uniformly in \(b\). Use two Parseval factors and \(t-2\) supremum factors at all large conductors. The small conductor \(\ell\) and zero together contribute \(O(p^{2t-3})\) in the composite case (using \(q^{-1}\ell=p^{-3}\)), or zero alone contributes at most this in the prime-power cases. In particular the three- and four-root exponents are \(7/2\) and \(5\). The full-box eighth modular moment at \(q\) is at most \(p^{16-\kappa+o(1)}\): the ordinary zero term has that size bound, the high conductors are at most \(p^{11+o(1)}\) by Parseval and six supremum factors, and the \(\ell\)-only conductors contribute at most \(p^{13}\ell^{-4}\) in the composite case.
+
+## 4. Counting the same actual marked tuples
+
+For a fixed **proper** octet \(x_1,\ldots,x_8\), write \(s_j=f(x_j)\). Let \(L=\lfloor(10\rho)^{-1}\rfloor\) and let \(k\) be the rational rank of the short relation vectors
+\[
+ \left\{a\in[-L,L]^8\cap\mathbb Z^8:
+        \sum_j a_j=0,\ \sum_j a_js_j\equiv0\bmod q\right\}.
+\]
+We use \(k\) here for rank, not for one angular numerator. For an ordinary or modular balanced octet the vector \((1,1,1,1,-1,-1,-1,-1)\) is one of the short vectors, so \(k\ge1\). A nonnegative scaled Fejér kernel of degree at most \(L\) majorizes the indicator of the mark arc on the unit circle and has Fourier coefficients \(O(\rho)\). To see this, the normalized kernel \(L^{-1}|\sum_{j=0}^{L-1} e(jt)|^2\) is bounded below by a positive constant times \(L\) on that arc. Averaging the product of eight majorants over one uniform angle and center retains only the displayed relations (the sum of coefficients has height \(<q\)). A linear \(k\)-dimensional subspace contains at most \((2L+1)^k\) such vectors, by projection to \(k\) pivot coordinates. Independence of the \(r\) angular pairs thus gives the upper probability
+\[
+     \Pr(\text{all eight roots eligible})
+       \le (C\,\rho^{8-k})^r
+       =p^{-(8-k)+o(1)}.
+\]
+Selection can only decrease this probability.
+
+For any \(k\), enumerate all matrices of \(k\) independent short rows, an overhead \(p^{o(1)}\). Their nonzero minors have height \(p^{o(1)}\), below every prime divisor of \(q\), so a rational pivot minor is a unit. Solve the \(k\) pivot scores as linear forms in the \(8-k\) free scores modulo \(q\). Every nonzero coefficient of these solved forms is again a unit, by the same bound on its Cramer's-rule numerator. Each determined score has at most 9 admitted raw lifts: there are at most three simple roots per prime, Hensel and CRT apply, and the box is shorter than \(q\). The trivial resulting count is \(p^{2(8-k)+o(1)}\); for \(k\ge4\), weighting by the mark probability gives at most \(p^{4+o(1)}\).
+
+The balanced sign vector belongs to the rational span of the chosen rows. Thus **every free coordinate occurs in at least one pivot score's linear form**: an omitted coordinate gives an all-zero column in the row matrix, contradicting its nonzero coefficient in the balanced relation. When \(k=3\), there are five free coordinates. If one pivot form uses at least three, fix the other two free roots and use the four-root bound of §3 on three free roots plus that pivot; it costs \(p^{4+5+o(1)}\). Otherwise every form uses at most two free coordinates. Since the three supports cover five, two size-two supports must be disjoint: with total incidence 5 everything is disjoint, and with total incidence 6 there can be at most one overlapping pair. Apply the three-root bound to each disjoint pair and its pivot, and spend \(p^2\) for the fifth free root. Again the cost is \(p^{9+o(1)}\). With the mark probability \(p^{-5+o(1)}\), this gives \(p^{4+o(1)}\) in both cases.
+
+For the **true** moment and \(k\le2\), use Hua's eighth moment inequality for the full ordinary length-\(p^2\) cubic sum: there are at most \(p^{10+o(1)}\) ambient octets, before the mark probabilities \(p^{-7+o(1)}\) or \(p^{-6+o(1)}\). This proves the proper ordinary expectation is at most \(p^{4+o(1)}\).
+
+For the modular moment use instead, at \(k=1\), the full-box modular eighth moment from §3 and then \(p^{-7+o(1)}\). At \(k=2\), the two pivot rows cover six free coordinates, so one uses at least three. Fix the other three free roots and apply the four-root congruence bound, giving \(p^{11+o(1)}\), then multiply by \(p^{-6+o(1)}\). Rank 3 and higher have already been treated identically. The proper modular expectation is at most \(p^{9-\kappa+o(1)}\).
+
+## 5. Intersection of the conclusions
+
+Markov makes both proved upper bounds, with a further \(p^{o(1)}\) multiplier tending sufficiently slowly to infinity, hold with probability \(1-o(1)\). They thus intersect positive coverage from §1 and the high-probability proper high-spectrum and dispersion from §2. Tuples with any repeated actual root contribute at most \(28n T_8^{3/4}\) in the ordinary moment, and \(28n D_8^{3/4}\) in the modular moment. Indeed fixing a pair of equal slots bounds its contribution by \(n\int|F|^6\), or its discrete mean, also for same-sign slots by replacing the double phase factor in absolute value. Hölder proves the stated estimates. Consequently the full ordinary moment is \(O(p^{4+o(1)})\), with its matching diagonal lower bound, and modular repeats are \(o(D_8)\) by §2.
+
+This conclusion remains on the original physical roots \(x\in(p^2/2,p^2]\), for the fixed original polynomial. Another way to state the depth obstruction: using even a proper, genuinely high-dimensional high-angle modular winner alone on a **single** original fourth-digit scale cannot supply the desired true integer mass. A missing argument must retain the exact conservation, not declare it from the modular ledger.
