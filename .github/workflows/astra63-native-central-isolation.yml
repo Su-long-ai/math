@@ -10,6 +10,7 @@ on:
       - experiments/check_astra63_native_deep_probe.py
       - experiments/check_astra63_gaussian_convex_receiver.py
       - experiments/check_astra63_regular_prime_cube_torsion.py
+      - experiments/check_astra63_cross_prime_reciprocal_lags.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,3 +26,4 @@ jobs:
       - run: python3 experiments/check_astra63_native_deep_probe.py
       - run: python3 experiments/check_astra63_gaussian_convex_receiver.py
       - run: python3 experiments/check_astra63_regular_prime_cube_torsion.py
+      - run: python3 experiments/check_astra63_cross_prime_reciprocal_lags.py

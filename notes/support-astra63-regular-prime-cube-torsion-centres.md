@@ -64,3 +64,33 @@ Fix any \(0<\eta<1/2\). Uniformly for **all** integers \(1\le a\le p^{1/2-\eta}\
            \quad(1\le j<p).
 \]
 All those \(a\) are primitive; they belong to the original native prime, not a reselected modulus. Centring is essential, and low neighbouring signals do not upper-bound the central one. Neither many such central phases, root and score injectivity, nor the modulo-\(p^3\) excess forces original integer excess. The height after the lift is polynomial but not the special critical height \(M\asymp n^2\) used by some separate arguments. That distinction matters: §1 has critical height and strong true centres, while the diagonal-order claim is proved for the lifted set in this section only. Nothing here supplies phase information for the genuine proper octets at \(T\ge n^{5+\delta}\).
+
+## 4. Critical-height choice with all the same weak neighbours
+
+The separate lift in §3 is not needed if we can settle for a smaller, still superpolylogarithmic numerator bank. Set \(M=p^2\), \(W=p^3\exp(-\sqrt{\log p})\), and \(R=W/p^2\asymp p\exp(-\sqrt{\log p})\). For each regular score residue in §2 keep one representative \(r\), and let \(D_r\) consist of **all** strictly positive \(x=r+py<p^2\) whose score lands in the fixed common arc. The discrepancy in that section gives \(|D_r|\asymp R\) uniformly, not just nonemptiness, since \(R\gg\sqrt p(\log p)^2\). Their union \(D\) has cardinality \(N\asymp nR\) and genuine height \(p^2\), where \(n\asymp p\) is the number of retained score residues. Choose one root, independently uniformly, from each \(D_r\); this preserves all the native residue and angular claims (2)–(3), irrespective of the selection.
+
+For any exact non-diagonal octet in \(D\), let \(k\) be its number of distinct raw labels. On fixing its equality pattern between slots, let \(m\) be the number of labels with a nonzero net signed coefficient and \(z=k-m\) the number with zero coefficient. We always have \(m\ge2\), \(m+2z\le8\). For each octet, the probability of retaining it is at most \((cR)^{-k}\): distinct raw labels in one row give probability zero, and distinct rows are chosen independently. For any specified pattern with \(k\le7\), after ignoring the distinctness condition only as an upper bound, the exact number inside \(D\) is at most
+\[
+ N^z\int_{\mathbb T}\prod_{i=1}^m |F_D(c_i\theta)|\,d\theta
+ \le N^z T_m(D).
+\]
+Here each actual coefficient \(c_i\) is a nonzero integer, so its dilation preserves Haar measure; this is Hölder, not an estimate for arbitrary real contractions. Therefore the expected contribution of that pattern is \(O(n^z R^{-m}T_m(D))\). For \(m\le4\), interpolate \(T_2\ll N\) and \(T_4\ll_f N^2(\log M)^2\) to obtain \(n^z(n/R)^{m/2}(\log M)^{O(1)}=n^{3+o(1)}\), since \(z\le3\). For \(4\le m\le 8\), interpolate \(T_4\) and the actual [global scalar eighth upper bound](https://github.com/Su-long-ai/math/blob/148273d1779039f23f6dedbeafb76dcccb64e07f/checkpoints/original-cubic-image-fourth-and-global-eighth-saving.md), or drop its saving here, obtaining \(T_m\ll_f N^{m-2}(\log M)^2\). The expected contribution is then at most \(n^{z+m-4+o(1)}\le n^{3+o(1)}\). There are only a bounded number of equality patterns.
+
+For the eight-distinct pattern no dropping is necessary. The same global eighth theorem shows
+\[
+ \mathbb E T_{8,\mathrm{distinct}}(A)\ll_f
+ \frac{n^6}{R^2}(\log p)^2
+       \exp\!\left(-c_f\,\frac{\log p}{(\log\log p)^2}\right)
+       \ll_f n^4\exp\!\left(-c'_f\,\frac{\log p}{(\log\log p)^2}\right).
+\]
+Choose one actual realization with no more than the total expected non-diagonal size. Its \(H\) satisfies (4) with uniform error \(O_f(n^4\exp(-c'_f\log p/(\log\log p)^2))\) in place of \(O(n^3)\); moreover \(T=24n^4+o(n^4)\), \(b^2=4n^4+o(n^4)\) with corresponding errors (append two true pairs as in §3). By (3), for every integer \(1\le a\le\exp(\tfrac12\sqrt{\log p})\),
+\[
+ H(a/p^3)=T+O_f(n^4e^{-c\sqrt{\log p}}),
+ \qquad |H(a/p^3+j/p)-b^2|\ll_f n^4e^{-c\sqrt{\log p}}
+ \quad (1\le j<p).
+\]
+These are **all** real lifts at the same original prime and true critical height. The modulo-\(p^3\) eighth count is \(\gg_f n^5\exp(\sqrt{\log p})\), while the genuine integer eighth count stays at diagonal order. The proof of the real small value uses the global scalar partial theorem, and not randomness of the high \(p\)-digits as an assumption.
+
+A fixed-power variant takes \(W=p^{3-\sigma}\) for \(0<\sigma<1/2\), using \(W=Cp^{5/2}(\log p)^2\) at \(\sigma=1/2\). For \(W=p^{3-\sigma}\), its true distinct expectation is \(\ll_f n^{4+2\sigma}\exp(-c\log p/(\log\log p)^2)\). The repeated-label terms are at most \(n^{3+2\sigma+o(1)}+n^{3+\sigma+o(1)}\) by the same proof (the latter bound is maximized at \(m=2\) within \(m\le4\)). Thus one has a genuine integer \(T\ll_f n^{4+2\sigma}\exp(-c'\log p/(\log\log p)^2)\), modular count \(\gg_f n^{5+\sigma}\), and \(\gg_f p^\sigma\) strong actual centres by the support argument in §1. At \(\sigma=1/2\) retain the harmless \((\log p)^{-2}\) in the modular lower and numerator count. The **all-neighbour smallness assertion above** pertains to the superpolylogarithmic bank or the separate higher-height construction in §3; it is not asserted for this fixed-power critical-height variant.
+
+[GitHub Actions finite check](https://github.com/Su-long-ai/math/actions/runs/48985966595/job/150669379461): three fixed cubics at five actual primes; six exact true-lag comparisons after the separate lift. At \(p=1009\), \(f(x)=x^3+2x\), the 673-selected-root central ratio was \(0.99998145\) and the largest true neighbouring \(F\)-ratio was \(0.05816559\). Those are measured \(F\) ratios, not a numerical claim about the full large-\(p\) \(H\) or the existence proof of the best sampled \(A\) in §4.
