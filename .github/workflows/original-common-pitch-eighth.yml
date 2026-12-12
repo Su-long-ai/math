@@ -1,0 +1,17 @@
+name: Original common-pitch square-root endpoint
+on:
+  push:
+    paths:
+      - "checkpoints/original-common-pitch-raw-rows-square-root-eighth.md"
+      - "experiments/original_common_pitch_eighth.py"
+      - ".github/workflows/original-common-pitch-eighth.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_common_pitch_eighth.py
