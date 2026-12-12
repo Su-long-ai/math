@@ -22,6 +22,7 @@ on:
       - 'experiments/original-prime-radix-triangular-near-unit-chart.py'
       - 'experiments/original-finite-order-cubic-defect.py'
       - 'experiments/original-prime-crt-product-receipts.py'
+      - 'experiments/original-single-chord-prime-bank-receipts.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -50,3 +51,4 @@ jobs:
       - run: python3 experiments/original-prime-radix-triangular-near-unit-chart.py
       - run: python3 experiments/original-finite-order-cubic-defect.py
       - run: python3 experiments/original-prime-crt-product-receipts.py
+      - run: python3 experiments/original-single-chord-prime-bank-receipts.py
