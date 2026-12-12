@@ -1,0 +1,15 @@
+name: Astra true affine gates and recuts
+on:
+  push:
+    paths: ["experiments/astra63_true_row_and_recut_fixtures.cpp", ".github/workflows/astra63-true-row-and-recut-fixtures.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -O2 -Wall -Wextra experiments/astra63_true_row_and_recut_fixtures.cpp -o /tmp/astra-affine-gate
+      - run: /tmp/astra-affine-gate
