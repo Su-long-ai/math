@@ -1,0 +1,187 @@
+"""Exact genuine integer tests of the depth-three physical probe.
+
+The usual proper transverse native stock exercises unmatched and shallow-
+matched poles. A rational Fermat-curve group operation yields a second
+actual integer target, congruent to the first one at depth two but not
+three; the common denominator is a unit at the native prime. No modular
+completion is counted as a root or as a target.
+"""
+from collections import Counter, defaultdict
+from fractions import Fraction
+from itertools import combinations
+from math import lcm
+import json
+
+from check_astra63_native_central_isolation import source_stock, transverse
+
+
+def log_unit(x, p):
+    q = p**3
+    assert x % p
+    a = pow(x % q, p-1, q)-1
+    assert a % p == 0
+    return (a-a*a*pow(2, -1, q)) % q
+
+
+def val(x, p):
+    if x % p:
+        return 0
+    if x % (p*p):
+        return 1
+    if x % (p**3):
+        return 2
+    return 3
+
+
+def inspect(p, g, h, hp):
+    q = p**3
+    assert sum(g) == sum(h) == sum(hp)
+    assert len({x % p for x in g+h}) == len({x % p for x in g+hp}) == 8
+    assert sum(g[:2]) != sum(h[:2]) and sum(g[:2]) != sum(hp[:2])
+    assert (sum(g[:2])-sum(h[:2])) % p == (sum(g[:2])-sum(hp[:2])) % p == 0
+    coefs = (1, 2, 1, 2)
+    c = 3
+    d = h[0]-hp[0]
+    ref = {v % p: (v, c0) for v, c0 in zip(h, coefs)}
+    alt = {v % p: (v, c0) for v, c0 in zip(hp, coefs)}
+    matched = {r: c0 for r, (_, c0) in ref.items()} == {r: c0 for r, (_, c0) in alt.items()}
+    simple = Counter()
+    for x, t in zip(h, coefs):
+        simple[x % p] -= (p-1)*t
+    for x, t in zip(hp, coefs):
+        simple[x % p] += (p-1)*t
+    s = min([val(c*d, p), *(val(x-alt[r][0], p) for r, (x, _) in ref.items())]) if matched else 0
+    holes = {x % p for x in g+h+hp}
+
+    def phi(z):
+        return (sum(t*(log_unit(x-z, p)-log_unit(y-z, p))
+                    for x, y, t in zip(h, hp, coefs)) + c*d*z) % q
+
+    rows = nonzero = 0
+    for a in range(p):
+        if a in holes:
+            continue
+        rows += 1
+        if s < 2:
+            m = 2-s
+            step = p**m
+            if s == 0:
+                slope = (c*d+sum(t*pow((r-a) % p, -1, p)
+                                 for r, t in simple.items())) % p
+            else:
+                slope = (c*d//p+(p-1)*sum(t*((x-alt[r][0])//p)*pow((r-a) % p, -2, p)
+                                          for r, (x, t) in ref.items())) % p
+            for bottom in ([a] if m == 1 else [a, a+p, a+2*p]):
+                v = phi(bottom)
+                assert all(phi(bottom+step*b) == (v+p*p*slope*b) % q for b in range(p))
+            nonzero += int(slope != 0)
+        elif s == 2:
+            exp = (c*d//(p*p)*a+(p-1)*sum(t*((x-alt[r][0])//(p*p))*pow((r-a) % p, -1, p)
+                                          for r, (x, t) in ref.items())) % p
+            assert all(phi(a+p*b+p*p*u) == p*p*exp for b, u in ((0, 0), (1, 2), (p-1, p-1)))
+            nonzero += int(exp != 0)
+        else:
+            assert phi(a) == phi(a+p+p*p) == 0
+    return s, rows, nonzero
+
+
+def ec_add(x, y):
+    # Infinity O=[1:-1:0] is identity; reflection is swapping axes.
+    if x is None:
+        return y
+    if y is None:
+        return x
+    if x != y:
+        dx, dy = (y[i]-x[i] for i in range(2))
+        off = 1
+    else:
+        dx, dy = x[1]**2, -x[0]**2
+        off = 0
+    scale = dx**3+dy**3
+    if not scale:
+        return None
+    lam = -3*(x[0]*dx**2+x[1]*dy**2)/scale-off
+    return x[1]+lam*dy, x[0]+lam*dx
+
+
+def ec_mul(x, k):
+    y = None
+    while k:
+        if k % 2:
+            y = ec_add(y, x)
+        k //= 2
+        if k:
+            x = ec_add(x, x)
+    return y
+
+
+def mod_rational(x, q):
+    return x.numerator * pow(x.denominator, -1, q) % q
+
+
+def exact_late_fixture():
+    # Inert cube map gives uniquely p affine points for each total, plus O.
+    p = 11
+    f, stock = source_stock(32, p)
+    seen = set()
+    for x, y in stock:
+        k = tuple(y[:2])
+        if k in seen or any(z % p == 0 for z in k) or sum(f[z] for z in k) % p == 0:
+            continue
+        seen.add(k)
+        pp = tuple(map(Fraction, k))
+        new = ec_mul(pp, 1+p*(p+1))
+        if new is None or any(not a.denominator % p for a in new):
+            continue
+        if tuple(mod_rational(a, p*p) for a in new) != tuple(a % (p*p) for a in k):
+            continue
+        if tuple(mod_rational(a, p**3) for a in new) == tuple(a % (p**3) for a in k):
+            continue
+        d = lcm(*(a.denominator for a in new))
+        xx = tuple(d*z for z in x)
+        yy = tuple(d*z for z in y)
+        yp = tuple(int(d*a) for a in new)+yy[2:]
+        assert len(set(xx+yy)) == len(set(xx+yp)) == 8
+        assert transverse(xx, yy, p) and transverse(xx, yp, p)
+        g = (xx[0]**3, xx[1]**3, -yy[2]**3, -yy[3]**3)
+        h = (yy[0]**3, yy[1]**3, -xx[2]**3, -xx[3]**3)
+        hp = (yp[0]**3, yp[1]**3, -xx[2]**3, -xx[3]**3)
+        assert h != hp and sum(h) == sum(hp)
+        if len({z % p for z in g+h}) != 8:
+            continue
+        s, rows, nz = inspect(p, g, h, hp)
+        assert s == 2 and rows and nz
+        return dict(p=p, old_raw_roots=list(x+y), lift_denominator_bits=d.bit_length(),
+                    exact_and_transverse=True, first_differing_depth=s, rows=rows, nonzero=nz)
+    raise AssertionError("no chosen true local pair became a depth-two exact lift")
+
+
+def check_stock(p):
+    f, stock = source_stock(38, p)
+    assert stock
+    owners = defaultdict(set)
+    for x, y in stock:
+        g = (f[x[0]], f[x[1]], -f[y[2]], -f[y[3]])
+        h = (f[y[0]], f[y[1]], -f[x[2]], -f[x[3]])
+        if len({z % p for z in g+h}) == 8:
+            owners[g].add(h)
+    pairs, rows, nz = Counter(), Counter(), Counter()
+    bins = Counter()
+    for g, hs in owners.items():
+        for h, hp in combinations(sorted(hs), 2):
+            kind = (tuple(a % p for a in h) == tuple(a % p for a in hp),
+                    {a % p for a in h} == {a % p for a in hp})
+            if bins[kind] >= 8:
+                continue
+            bins[kind] += 1
+            s, r, v = inspect(p, g, h, hp)
+            pairs[s] += 1
+            rows[s] += r
+            nz[s] += v
+    return dict(p=p, original_stock=len(stock), pairs=pairs, rows=rows, nonzero=nz)
+
+
+if __name__ == "__main__":
+    out = [check_stock(p) for p in (17, 31)]
+    assert all(z["rows"][0] > 0 and z["rows"][1] > 0 for z in out)
+    print(json.dumps(dict(actual_stocks=out, deepest_actual_fixture=exact_late_fixture()), indent=2))
