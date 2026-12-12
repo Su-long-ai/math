@@ -52,3 +52,55 @@ with the maximum zero if the list is empty. In particular take \(T\ge n^{5+\delt
 A proper-only signed ledger obtained by deleting a uniformly small original mass is covered at a threshold larger than the deletion: if its coefficientwise deletion has total at most \(D_p\), then \(|H_{\mathrm{proper},p}(d)-H(d)|\le D_p\) exactly at the same physical \(d\). For example, deleting original repeated labels only costs \(O_f(nT_6+n^{1/2}(\log(3M))^{1/2}T^{3/4})\): across shores cancel the repeated root, and within one shore integrate \(|F(2\theta)||F(\theta)|^6\) and use Hölder. At \(T\ge n^{5+\delta}\) this is \(O_f(T n^{-1/2+o(1)})\) in the principal range. This does not apply to a heavily signed weighted ledger with no small-deletion domination, or switch a prime-specific filtered ledger with no proven total-mass comparison.
 
 It remains open whether the supplied strong central winners are in such a shared real menu. Large generic native numerators away from that menu are not bounded by (2); they cannot be declared excluded by a retuning that changes the actual real displacement. This is distinct from the [regular one-prime obstruction](support-astra63-regular-prime-cube-torsion-centres.md), which in particular does not assume excess or a broad high raw shell across the bank.
+
+## 3. Distinct owner classes with no cardinality penalty, when the actual pair law permits it
+
+Let \(X\) denote an ordered positive four-root shore, with true integer sum \(v(X)=\sum_i f(X_i)\), and take a fixed two-slot score \(\beta(X)=f(X_1)+f(X_2)\) (any common choice of two slots is equivalent). Before any denominator is selected, partition the true shores into arbitrary classes \(C\), or more generally supply nonnegative weights \(w_C(X)\) with \(\sum_C w_C(X)\le1\). For each \(C\), choose a fixed common physical \(d_{0,C}\) and common \(c_C\ne0\) in the range of (1). Define
+\[
+ H_C(s)=\sum_v
+       \left|\sum_{X:\,v(X)=v} w_C(X)e(s\beta(X))\right|^2.
+\]
+This is nonnegative on the real line. Its Fourier coefficients \(R_C(t)\) count genuine original matched octets with the same class on both shores, weighted by \(w_C(X)w_C(Y)\) and with actual \(\beta(X)-\beta(Y)=t\). The original \(H\) is the corresponding unweighted square when the whole shore has one class, by the same four-on-four Fourier recut. Therefore \(\sum_C R_C(t)\le r(t)^2\) coefficient by coefficient, including each low \(t\). Apply the denominator derivative to each \(H_C\) at \(d_{0,C}+c_C/m^3\), followed by positivity and summing. This gives
+\[
+ \sum_{p\sim P}\sum_C H_C(d_{0,C}+c_C/p^3)
+       \ll P n^5(\log(3M))^2+P^{1-\kappa}T ,
+\]
+with **no factor depending on the number of classes**. All weights, class identities and parameters must be the same in the true stock before varying the prime. They need not be proportional to the frequencies and are not allowed to be reassigned after examining the prime. One may increase the fixed derivative order to allow any fixed polynomial upper bound \(|c_C|\le P^B\), while retaining \(|c_C|\ge P^{-\alpha}\) and a (possibly much smaller) fixed \(\kappa>0\) depending on \(B\). In particular if \(c_C\) is an unreduced true integer numerator, reducing it modulo \(p^3\) changes no phase and may be omitted.
+
+A same-class square is a substantive positivity condition. In a first-owner assignment the other shore does not automatically carry the same class; one cannot simply substitute these squares for that actual signal.
+
+## 4. A one-sided assignment with a controlled physical per-four-sum menu
+
+For this extension take \(A\subset[c_0M,M]\) (one sign), and a hard partition independent of the denominators. Write \(r_v\) for the number of true shores having sum \(v\), \(r_{v,C}\) for the restricted count, and \(C_v\) for the number of nonempty classes present at that **true** \(v\). Set
+\[
+ A_{v,C}(d)=\sum_{X:\,v(X)=v,\ X\in C} e(d\beta(X)),\qquad
+ B_v(d)=\sum_{X:\,v(X)=v} e(d\beta(X)),
+ \qquad d_{C,p}=d_{0,C}+c_C/p^3 .
+\]
+The actual one-sided signed signal considered here is
+\[
+                 S_p=\sum_{v,C} A_{v,C}(d_{C,p})\overline{B_v(d_{C,p})}.
+\]
+This includes every opposite shore on the same original integer \(v\), not just those assigned a coincident key. Cauchy with \(\omega_{v,C}=r_v/r_{v,C}\) gives
+\[
+ |S_p|^2\le T\,\mathcal G_p,\qquad 
+ \mathcal G_p=\sum_{v,C}\omega_{v,C}|A_{v,C}(d_{C,p})|^2 ,
+\]
+since \(\sum_C \omega_{v,C}^{-1}|B_v(d_{C,p})|^2\le r_v^2\), using \(|B_v|\le r_v\) at each real lag separately. The full Fourier mass of these positive squares, before selecting their arguments, is \(\sum_{v,C}\omega_{v,C} r_{v,C}^2=T\).
+
+In the low-lag modes \(|t|\le Y\), fix the first true shore \(X\) and \(y_1\) in its counterpart \(Y\). Then \(f(y_2)\) must be in an interval of length \(2Y\) on the high raw shell, giving \(O_{f,c_0}(1)\) possibilities. Once this pair is chosen, the remaining binary positive score is fixed, and the ordered pair \((y_3,y_4)\) has at most \(L=M^{o(1)}\) choices. For completeness, after depressing the fixed cubic and clearing its leading coefficient, this binary problem becomes
+\[
+ (U+V)(U^2-UV+V^2+\kappa_0)=d,
+\]
+with fixed \(\kappa_0\), \(U=3a_0y_3+b_0\) and \(V=3a_0y_4+b_0\). On this same-sign high shell \(U,V\) have the same sign and the second factor is positive and large, so if there is a solution \(d\ne0\); enumerate divisors of \(d\) and solve a quadratic. All heights are polynomial in \(M\). Thus for each fixed \(X\) the number of low-lag counterparts in its true row is \(O(Ln)\). The normalized low-lag mass is consequently
+\[
+                 \ll L n\sum_{v,C}r_v \ll L n\sum_v r_v C_v .
+\]
+The same high-lag calculation and Cauchy over the primes now give
+\[
+ \sum_{p\sim P}|S_p|
+     \ll P\sqrt{T\left(Ln\sum_v r_v C_v+P^{-\kappa}T\right)} .
+\]
+At \(T\ge n^{5+\delta}\), if \(n^{-4}\sum_v r_v C_v\le n^\gamma\) for \(\gamma<\delta\), this is \(P T n^{-c}\) with fixed \(c>0\) after subpower slack. In particular, a subpower number of active keys **per true four-sum row** suffices; a subpower menu per individual source quartet does not on its own imply this bound. This one-sided test still concerns the unmarked exact four-sum ledger. Imposing a new \(p\)-dependent marked pair condition inside the sum would lose the fixed-\(t\) derivative averaging and is not claimed.
+
+[GitHub Actions finite identities](https://github.com/Su-long-ai/math/actions/runs/48986822845/job/150672107098): three fixed cubics on genuine high raw shells, with 8,555 occupied true lags each, 378 genuine short-lag quartets each, and 15/18/26 real prime denominators. The phase exchange against the independently evaluated physical \(H\) has maximum error \(3.73\cdot10^{-9}\). The fixed configurations check §1 arithmetic and phase signs, not the claimed asymptotic cancellation or the owner-key supply in §§3–4.

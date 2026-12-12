@@ -13,6 +13,61 @@ def prime(n):
     return n>1 and all(n%k for k in range(2,int(n**.5)+1))
 
 
+
+def check_owner_rows(scores, P, T, r):
+    row = defaultdict(Counter)
+    parts = defaultdict(Counter)
+    for i,x in enumerate(scores):
+        for j,y in enumerate(scores):
+            b = x+y
+            C = (i+2*j)%5
+            for z in scores:
+                for w in scores:
+                    v=b+z+w
+                    row[v][b]+=1
+                    parts[v,C][b]+=1
+    global_counts=Counter()
+    class_counts=Counter()
+    total_normalized=0
+    low_normalized=0.0
+    menu_effort=0
+    Y=P**3*int(P**.25)
+    for v,vals in row.items():
+        for u,a in vals.items():
+            for t,b in vals.items():
+                global_counts[u-t]+=a*b
+    for (v,C),vals in parts.items():
+        m,r_v=sum(vals.values()),sum(row[v].values())
+        total_normalized+=m*r_v
+        menu_effort+=r_v
+        for u,a in vals.items():
+            for t,b in vals.items():
+                class_counts[u-t]+=a*b
+                if abs(u-t)<=Y:
+                    low_normalized+=r_v/m*a*b
+    assert all(v==r[t]**2 for t,v in global_counts.items())
+    assert sum(global_counts.values()) == T
+    assert all(a<=global_counts[t] for t,a in class_counts.items())
+    assert total_normalized==T
+    assert low_normalized<=len(scores)*menu_effort+1.e-8
+    tested=[]
+    for p in (P+1,P+P//2,2*P):
+        oneside=0j
+        norm=0.0
+        for (v,C),vals in parts.items():
+            denom=(C+2)*p**3
+            num=C*p**3+(C+1)*(-1)**C
+            A=sum(w*e(num*b,denom) for b,w in vals.items())
+            B=sum(w*e(num*b,denom) for b,w in row[v].items())
+            oneside+=A*B.conjugate()
+            norm+=sum(row[v].values())/sum(vals.values())*abs(A)**2
+        assert abs(oneside)**2 <= T*norm+1.e-9*T*norm
+        tested.append([p,abs(oneside),norm])
+    return {'nonempty_owner_rows':len(parts),'class_pair_mass':sum(class_counts.values()),
+            'normalized_low_square_mass':low_normalized,'row_weighted_menu_cost':menu_effort,
+            'tests':tested}
+
+
 def run(P,f,shift):
     a0,b0,c0,d0=f
     M=P*P
@@ -50,7 +105,8 @@ def run(P,f,shift):
     return {'P':P,'cubic':f,'n':n,'original_t8':T,'occupied_lags':len(r),
             'true_small_quartets':low,'phase_exchange_error':abs(r_four-direct),
             'prime_samples':sum(prime(m) for m in denoms),'real_prime_H_sum':real_primes,
-            'real_all_H_sum':real_all,'finite_bound':proxy}
+            'real_all_H_sum':real_all,'finite_bound':proxy,
+            'owner_check':check_owner_rows(scores,P,T,r)}
 
 
 if __name__=='__main__':
