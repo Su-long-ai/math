@@ -1,0 +1,21 @@
+name: Early true secant receiver calibration
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - 'experiments/support-astra63-early-true-secant.py'
+      - '.github/workflows/support-astra63-early-true-secant.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: python experiments/support-astra63-early-true-secant.py
