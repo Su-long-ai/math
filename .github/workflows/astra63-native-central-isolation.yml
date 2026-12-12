@@ -34,6 +34,7 @@ on:
       - experiments/check_astra63_postprime_translation_pair.py
       - experiments/check_astra63_angular_defect_cocycle.py
       - experiments/check_astra63_exact_short_rational_guards.py
+      - experiments/check_astra63_weighted_variation.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -73,3 +74,4 @@ jobs:
       - run: python3 experiments/check_astra63_postprime_translation_pair.py
       - run: python3 experiments/check_astra63_angular_defect_cocycle.py
       - run: python3 experiments/check_astra63_exact_short_rational_guards.py
+      - run: python3 experiments/check_astra63_weighted_variation.py
