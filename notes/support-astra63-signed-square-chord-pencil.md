@@ -208,3 +208,35 @@ After pricing either choice of sign-block prefix with \(G(s)\ne0\), both blocks 
 Thus the same sign-sorted \(K_d^{+-}\) that gives positive linear-coordinate modular transfers supports exact fourth-scale rejection of every fixed bounded-degree surface other than components that are planes \(A_1=c\). No positivity for a general nonlinear modular surface is claimed. Supplying an exact surface (or lifting a large signed marked substock to a genuinely small such surface menu) is still not proved.
 
 [Three-reading surface calibration #49037378562 / job 150835371925](https://github.com/Su-long-ai/math/actions/runs/49037378562/job/150835371925) passed at `45d38369`: 337,427 actual equal-score words including 14,100 strict sign-aligned words, 3,072 exact varying-sum axis parabola checks, and three genuine proportional-top source pairs in the pure/nonpure scores. The maximum checked Fourier averaging residual was `3.77e-9`; these finite checks do not replace the absolute bound or prove an unrestricted moment estimate.
+
+
+## 7. Every higher polynomial chord reading, and pairs of different degrees
+
+The strictly signed supplier is not tied to the first three moments. For any fixed integer polynomial \(\phi\), put
+\[
+ W_\phi=\phi(D_1)-\phi(-D_2)+\phi(D_3)-\phi(-D_4).
+\]
+Use the same \(\alpha\phi(D)\) phase in each \(C_+\), \(C_-\), with physical frequency \(\theta f\) as before. Reversing the conjugated chords gives exactly \(W_\phi\) on the original strict sign pattern; zero extra phase and the lower from §4 are unchanged. This allows any finite list of these signed readings with independent Fourier coefficients, or an arbitrary fixed linear combination as a single coefficient.
+
+For every fixed nonaffine \(\phi\), every prescribed exact integer \(W_\phi=h\) costs \(Ln^4\) on that strict sign pattern. Indeed the two chords of each same-sign block contribute \(\phi(x)-\phi(-y)\) with an ordering of the signed shifts \(x,y\); write \(z=x+y\ne0\). This is \(\phi(x)-\phi(x-z)\), an integer multiple of \(z\), and for fixed \(z\) it is a nonconstant polynomial in \(x\) of degree precisely \(\deg\phi-1\). Freeze the other block's two complete chords. If the remaining required scalar is nonzero, divisor choices of \(z\), boundedly many roots in \(x\), and the definite midpoint norm pay this case by \(Ln^4\).
+
+In the only other case the two actual step pairs obey \(\phi(x)-\phi(-y)=0\) and \(\phi(x')-\phi(-y')=h\). Both projections of each pair curve have uniformly bounded fibres by the degree of \(\phi\). Thus each enlarged phase amplitude in absolute value is at most \(O_\phi(H_0)\) by Cauchy on the two step projections. The integral of the product bounds these true score-matched words by \(Ln^4\). This covers arbitrary odd powers and alternating even powers, including their mixtures; it does not give this upper for a purely affine \(\phi\).
+
+There is an analogous pair-coordinate result. Let \(\phi,\psi\) be fixed nonconstant integer polynomials of **different** degrees. Every fixed bounded-degree plane curve \(G(W_\phi,W_\psi)=0\) costs \(Ln^4\) on the strict sign pattern, except for vertical components fixing the affine reading when one of the two polynomials is affine. For a complex curve, factor it and either price boundedly many actually observed points by one nonaffine reading, or rationalize the defining polynomial by the observation/Bézout argument of §4.
+
+With two complete prefix chords and their observed vector \(s\), the other block at a fixed raw sum \(z\ne0\) draws the translated polynomial curve
+\[
+ s+\Gamma_z(t),\qquad
+ \Gamma_z(t)=(\phi(t)-\phi(t-z),\ \psi(t)-\psi(t-z)).
+\]
+Both coordinates of \(\Gamma_z\) are divisible by \(z\) at integer shifts. If \(G(s)\ne0\), \(z\mid G(s)\), and the pulled-back polynomial in \(t\) has boundedly many roots unless the entire translated curve is contained. When either polynomial is affine, these parameter curves are exactly lines fixing the affine coordinate, which were excluded.
+
+When both are nonaffine, put \(m=\deg\phi-1,\ n'=\deg\psi-1\), and let \(a_m,b_{n'}\) be \((m+1)\) and \((n'+1)\) times their respective leading coefficients. The shifted curves are nonlinear, since their two coordinate degrees \(m,n'\) differ. At their unique branch at infinity the ratio of the \(m\)-th power of the second coordinate to the \(n'\)-th power of the first has limiting value
+\[
+                         \frac{b_{n'}^{\,m}}{a_m^{\,n'}}z^{\,m-n'}.
+\]
+This is independent of any translation \(s\). For uniqueness of the branch, the nonconstant polynomial parametrization extends to the projective normalization (a complete curve); the only pole of either coordinate in the parameter line is infinity, so there is only one normalization point of the image with a coordinate pole. Thus a fixed irreducible \(G\) can contain such translated curves at only boundedly many \(z\)'s; for each \(z\) there is at most one translation, or the same irreducible nonlinear curve would be invariant under a nonzero translation. These exceptional prefixes satisfy a fixed scalar difference in the two shifts (with bounded projections), while the enlarged other block has raw sum \(z\) and amplitude \(|H_z|\le H_0\). Equation (1) prices all of them at \(Ln^4\).
+
+After applying this argument for either choice of the sign-block prefix, the uncharged case has both block vectors on \(G=0\). The polynomial map \((x,y)\mapsto (\phi(x)-\phi(-y),\psi(x)-\psi(-y))\) is dominant: its Jacobian is not identically zero because the degrees of \(\phi'\) and \(\psi'\) differ. Therefore each step pair lies on a bounded-degree plane curve. Use the \(H_0\) bound for nonaxis components and the \(L^2\) bound \(\|K_u C_Y\|_2\ll Ln^2\) from §6 for a component with one fixed step \(u\ne0\). The phases of the two blocks match in the true score equality, so Cauchy and the \(L^2\) bounds finish. This requires neither any arithmetic secant supplier nor any positivity assertion for an arbitrary nonlinear modular polynomial.
+
+The same pair theorem also applies when the degrees are initially equal but \(\phi,\psi\) are linearly independent modulo constants. Subtract a rational multiple of one from the other to cancel the leading term, then clear denominators. This is an invertible rational change of the two actual readings. If the resulting lower-degree polynomial is affine, the excluded lines are exactly those fixing that affine combination.

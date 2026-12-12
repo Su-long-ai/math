@@ -52,6 +52,14 @@ def param_checks(k):
     return p,q,v[2]+v[3]
 
 
+def higher(x):
+    return 2*x**4-7*x**3+x*x
+
+
+def higher2(x):
+    return x**7+2*x**3-x
+
+
 def original_census(A,k):
     words = defaultdict(list)
     fs = {x:f(x,k) for x in A}
@@ -59,6 +67,7 @@ def original_census(A,k):
         words[sum(fs[x] for x in w)].append(w)
     actual = Counter()
     signed = Counter()
+    higher_census = Counter()
     proper = 0
     patterns = 0
     signs = (1,-1,1,-1)
@@ -74,6 +83,12 @@ def original_census(A,k):
             actual[a3,b2,a1,lag]+=1
             if ds[0]>0 and ds[1]<0 and ds[2]<0 and ds[3]>0:
                 signed[a3,b2,a1,lag]+=1
+                w1=higher(ds[0])-higher(-ds[1])+higher(ds[2])-higher(-ds[3])
+                w2=higher2(ds[0])-higher2(-ds[1])+higher2(ds[2])-higher2(-ds[3])
+                higher_census[w1,w2,lag]+=1
+                for i,j in ((0,3),(2,1)):
+                    for fun in (higher,higher2):
+                        assert (fun(ds[i])-fun(-ds[j]))%(ds[i]+ds[j])==0
                 p1,p2=ds[0]+ds[3],ds[2]+ds[1]
                 v1,v2=ds[0]-ds[3],ds[2]-ds[1]
                 surf=4*a1*a3-a1**4-3*b2*b2
@@ -113,7 +128,7 @@ def original_census(A,k):
     print("genuine words, proper, exceptional checks, alphabet",sum(actual.values()),proper,patterns,A)
     assert sum(signed.values())>0
     print('strict signed-align words', sum(signed.values()))
-    return actual,signed
+    return actual,signed,higher_census
 
 
 def phase_test(actual,d,p,q):
@@ -147,6 +162,19 @@ def phase_test(actual,d,p,q):
     return max_err
 
 
+def higher_phase(higher_census,d,p):
+    def total(a,b,mark=False):
+        return sum(m*e(((a*u+b*v)%p)/p+d*lag)
+                   for (u,v,lag),m in higher_census.items()
+                   if not mark or (u+2*v)%p==0)
+    baseline=total(0,0)
+    direct=total(0,0,mark=True)
+    vals=[total(j,2*j) for j in range(p)]
+    assert all(abs(h.imag)<1e-7 and h.real>=-1e-7 for h in vals)
+    assert abs(direct-sum(vals)/p)<1e-7 and direct.real>=baseline.real/p-1e-7
+    return abs(direct-sum(vals)/p)
+
+
 def varying_surface_checks(k):
     # The nonvertical surface contains every parabola with prefix (2,y)
     # and target sum -2y, a real varying-sum axis exceptional family.
@@ -176,8 +204,10 @@ if __name__=="__main__":
         A=tuple(sorted(set((*p,*q,start,start+1))))
         varying_surface_checks(k)
         h0=shifted_pair_counts(A,k)
-        actual,signed=original_census(A,k)
+        actual,signed,high=original_census(A,k)
         errs=[phase_test(words,d,5,q) for words in (actual,signed)
               for d in (0,1/31,sqrt(2)/139) for q in (5,7)]
         print("kappa, true double-central fixture, nonzero lag, raw norm, phase error",
               k,(p,q),lag,h0,max(errs))
+        print('higher polynomial signed words and exact modular sum errors',
+              sum(high.values()),max(higher_phase(high,d,7) for d in (0,1/31,sqrt(2)/139)))
