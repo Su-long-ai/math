@@ -1,0 +1,17 @@
+name: Homogeneous physical square contours
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-homogeneous-dyad-square-contours.md'
+      - 'experiments/original_homogeneous_dyad_square_contours.py'
+      - '.github/workflows/original-homogeneous-dyad-square-contours.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_homogeneous_dyad_square_contours.py
