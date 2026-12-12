@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 · Fifth scale on low-raw-energy regular square arrays (main target OPEN)
+
+[Proved](checkpoints/original-raw-companion-fifth.md): \(T_8\le M^{o(1)}(K^{10}+K^6 E_+(X))\) for complex unit-bounded weights on regular-offset \(K\times K\) raw arrays, allowing holes, overlaps and unrelated repeated pitches. Low shells use the common row and ordinary energy. At high shells count true complementary companions at the pre-descent physical step, using the least actual slot multiplicity and disjoint row assignment to pay reuse. [CI](https://github.com/Su-long-ai/math/actions/runs/49029396309/job/150809512561) on source `8ad9741a` is a finite check, not an unrestricted upper bound.
+
 ## 2026-12-12 · Angularly testing each long strip fibre on its own grid (main target OPEN)
 
 [Proved](checkpoints/original-short-slope-common-pitch-amplitude.md): under the own-row regularity of the previous entry, the full complex-weight bound for \(K\) rows of length \(K\) is now \(M^{o(1)} K^{32/3}\), or \(M^{o(1)} K^{52/5}\) on the \(K^3\)-high tail. This uses different complementary subsets per test and per angular piece, not a simultaneous discard. [CI](https://github.com/Su-long-ai/math/actions/runs/49027303907/job/150802759240) on source `a770a164` checked short-slope covers, actual mixed contractions and 208 nonmonotone signed-mask cases. The proof is specific to the stated family.

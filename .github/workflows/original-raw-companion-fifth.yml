@@ -1,0 +1,17 @@
+name: Original raw companion fifth
+on:
+  push:
+    paths:
+      - "checkpoints/original-raw-companion-fifth.md"
+      - "experiments/original_raw_companion_fifth.py"
+      - ".github/workflows/original-raw-companion-fifth.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_raw_companion_fifth.py
