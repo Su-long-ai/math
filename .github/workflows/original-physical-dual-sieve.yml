@@ -1,0 +1,18 @@
+name: Physical dual sieve at near-logarithmic rank
+on:
+  push:
+    paths:
+      - "checkpoints/original-physical-dual-sieve-near-log-rank.md"
+      - "experiments/original_physical_dual_sieve.py"
+      - ".github/workflows/original-physical-dual-sieve.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_physical_dual_sieve.py
+      - run: python3 experiments/original_sharp_cubic_occupancy_every_fixed_rank.py
