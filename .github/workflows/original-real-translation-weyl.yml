@@ -1,0 +1,17 @@
+name: Original weighted physical shifts
+on:
+  push:
+    paths:
+      - "checkpoints/original-ordinary-physical-translation-on-marked-rows.md"
+      - "experiments/original_real_translation_weyl.py"
+      - ".github/workflows/original-real-translation-weyl.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_real_translation_weyl.py
