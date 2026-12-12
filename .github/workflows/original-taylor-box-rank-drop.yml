@@ -17,6 +17,7 @@ on:
       - 'experiments/original-polylog-near-unit-width-via-sampled-bohr.py'
       - 'experiments/original-digital-obstruction-fixed-deficit-grid-refinement.py'
       - 'experiments/original-near-unit-small-true-cubic-modular-images.py'
+      - 'experiments/original-dyadic-address-tree-near-unit-receiver.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -40,3 +41,4 @@ jobs:
       - run: python3 experiments/original-polylog-near-unit-width-via-sampled-bohr.py
       - run: python3 experiments/original-digital-obstruction-fixed-deficit-grid-refinement.py
       - run: python3 experiments/original-near-unit-small-true-cubic-modular-images.py
+      - run: python3 experiments/original-dyadic-address-tree-near-unit-receiver.py
