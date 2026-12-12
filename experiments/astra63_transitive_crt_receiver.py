@@ -408,6 +408,71 @@ def closed_rectangle_word(c,n,p,q):
     raise AssertionError("no proper true exact rectangle on the supplied grid")
 
 
+
+def primitive_grid_endpoints(c,p):
+    from collections import Counter
+    a,b,_,_=c
+    assert p>3 and a%p
+    buckets=defaultdict(dict)
+    row_sq=Counter()
+    valid=0
+    for r in range(1,p):
+        if (3*a*r+b)%p==0 or deriv(c,r)%p==0:
+            continue
+        valid+=1
+        slope,frac=divmod(deriv(c,r),p)
+        hits=Counter()
+        for u in range(p):
+            x=r+p*u
+            j=(val(c,x)//(p*p))%p
+            top=((3*a*r+b)*u*u+slope*u+(frac*p*u+val(c,r))//(p*p))%p
+            assert j==top
+            hits[j]+=1
+            buckets[j].setdefault(val(c,r)%p,x)
+        row_sq[r]=sum(y*y for y in hits.values())
+        assert row_sq[r]<=5*p
+    j,rep=max(buckets.items(),key=lambda kv:len(kv[1]))
+    roots=tuple(sorted(rep.values()))
+    assert len(roots)>=valid/15
+    assert len({x%p for x in roots})==len(roots)
+    assert len({val(c,x)%p for x in roots})==len(roots)
+    angles=[]
+    for b0 in range(1,p//40+1):
+        fsum=sum(cmath.exp(2j*cmath.pi*b0*(val(c,x)%(p**3))/(p**3)) for x in roots)
+        assert abs(fsum)>=len(roots)*__import__('math').cos(__import__('math').pi/40)-1e-8
+        angles.append(b0)
+    return roots,{"p":p,"bucket":j,"retained":len(roots),"primitive_angles":len(angles),
+                  "max_row_square_sum":max(row_sq.values())}
+
+
+def translated_primitive_grid(c,p,raw):
+    from collections import Counter
+    xs=raw[:8]
+    assert len(xs)==8
+    def moments(values,k):
+        sums=Counter({values[0]*0:1}) if isinstance(values[0],int) else Counter({(0,0,0):1})
+        for _ in range(k):
+            out=Counter()
+            for x,m in sums.items():
+                for v in values:
+                    dst=(x+v if isinstance(v,int) else tuple(a+b for a,b in zip(x,v)))
+                    out[dst]+=m
+            sums=out
+        return sum(y*y for y in sums.values()),len(sums)
+    vv=[(x,x*x,x**3) for x in xs]
+    j4,j6=moments(vv,4)[0],moments(vv,6)[0]
+    for s0 in range(1,21):
+        ys=[x+p**3*s0 for x in xs]
+        assert all(val(c,x)%p**3==val(c,y)%p**3 for x,y in zip(xs,ys))
+        scores=[val(c,y) for y in ys]
+        t4,_=moments(scores,4)
+        t6,fold=moments(scores,6)
+        if (t4,t6)==(j4,j6):
+            return {"p":p,"roots":xs,"translation":p**3*s0,
+                    "true_T8":t4,"true_T12":t6,"true_sixfold_size":fold}
+    raise AssertionError("finite translation did not remove all nonpersistent equalities")
+
+
 def explicit_carry():
     # Two independent actual cube identities: 1729 and 8^3*39312.
     # The shallow q=5 matching is one cycle, not the two taxicab pairings.
@@ -436,7 +501,10 @@ def main():
     assert arithmetic_report[str((1,0,-9,0))][2] > 0
     det_checks=sum(local_determinants(f,p,d) for f,p,d in
                    product((pure,other),(5,7),(1,2)))
-    print(json.dumps({"crt":reports, "arithmetic":arithmetic_report,
+    raw,grid=primitive_grid_endpoints(pure,307)
+    translated=translated_primitive_grid(pure,307,raw)
+    endpoints=[grid]+[primitive_grid_endpoints(f,p)[1] for f,p in [(pure,101),(other,101),(other,307),((2,3,-5,2),307)]]
+    print(json.dumps({"crt":reports, "primitive_grid_endpoints":endpoints, "translated_primitive_grid":translated, "arithmetic":arithmetic_report,
                       "local_det_checks":det_checks, "explicit_carries":explicit_carry(),
                       "weyl_twirl_terms":twirl(),
                       "closed_raw_rectangle":closed_rectangle_word(pure,72,5,11),
