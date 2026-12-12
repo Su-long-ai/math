@@ -3,7 +3,7 @@ from cmath import exp, pi
 from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import combinations, product
-from math import sqrt
+from math import gcd,sqrt
 
 
 def e(x):
@@ -68,6 +68,7 @@ def original_census(A,k):
     actual = Counter()
     signed = Counter()
     higher_census = Counter()
+    laurent_census = Counter()
     proper = 0
     patterns = 0
     signs = (1,-1,1,-1)
@@ -86,6 +87,23 @@ def original_census(A,k):
                 w1=higher(ds[0])-higher(-ds[1])+higher(ds[2])-higher(-ds[3])
                 w2=higher2(ds[0])-higher2(-ds[1])+higher2(ds[2])-higher2(-ds[3])
                 higher_census[w1,w2,lag]+=1
+                def phi_sh(t):
+                    u=t-50
+                    return Fraction(u**4)+Fraction(7,u)-Fraction(3,u**3)
+                def phi_mod(t):
+                    u=t-50
+                    inv=pow(u,-1,101)
+                    return (u**4+7*inv-3*inv**3)%101
+                run=(phi_mod(ds[0])-phi_mod(-ds[1])+phi_mod(ds[2])-phi_mod(-ds[3]))%101
+                laurent_census[run,lag]+=1
+                for i,j in ((0,3),(2,1)):
+                    X,Y=ds[i]-50,-ds[j]-50
+                    G=gcd(X,Y)
+                    u,v=X//G,Y//G
+                    obs=phi_sh(ds[i])-phi_sh(-ds[j])
+                    if obs:
+                        c,d=obs.numerator,obs.denominator
+                        assert ((-3*d)%u)==((-3*d)%v)==0
                 for i,j in ((0,3),(2,1)):
                     for fun in (higher,higher2):
                         assert (fun(ds[i])-fun(-ds[j]))%(ds[i]+ds[j])==0
@@ -128,7 +146,7 @@ def original_census(A,k):
     print("genuine words, proper, exceptional checks, alphabet",sum(actual.values()),proper,patterns,A)
     assert sum(signed.values())>0
     print('strict signed-align words', sum(signed.values()))
-    return actual,signed,higher_census
+    return actual,signed,higher_census,laurent_census
 
 
 def phase_test(actual,d,p,q):
@@ -175,6 +193,16 @@ def higher_phase(higher_census,d,p):
     return abs(direct-sum(vals)/p)
 
 
+def laurent_phase(census,d):
+    vals=[sum(n*e((j*w%101)/101+d*v) for (w,v),n in census.items())
+          for j in range(101)]
+    exact=sum(n*e(d*v) for (w,v),n in census.items() if w==0)
+    assert all(abs(x.imag)<1e-7 and x.real>=-1e-7 for x in vals)
+    err=abs(exact-sum(vals)/101)
+    assert err<1e-7 and exact.real>=vals[0].real/101-1e-7
+    return err
+
+
 def varying_surface_checks(k):
     # The nonvertical surface contains every parabola with prefix (2,y)
     # and target sum -2y, a real varying-sum axis exceptional family.
@@ -204,10 +232,12 @@ if __name__=="__main__":
         A=tuple(sorted(set((*p,*q,start,start+1))))
         varying_surface_checks(k)
         h0=shifted_pair_counts(A,k)
-        actual,signed,high=original_census(A,k)
+        actual,signed,high,laur=original_census(A,k)
         errs=[phase_test(words,d,5,q) for words in (actual,signed)
               for d in (0,1/31,sqrt(2)/139) for q in (5,7)]
         print("kappa, true double-central fixture, nonzero lag, raw norm, phase error",
               k,(p,q),lag,h0,max(errs))
         print('higher polynomial signed words and exact modular sum errors',
               sum(high.values()),max(higher_phase(high,d,7) for d in (0,1/31,sqrt(2)/139)))
+        print('single-pole Laurent signed words and exact modular sum errors',
+              sum(laur.values()),max(laurent_phase(laur,d) for d in (0,1/31,sqrt(2)/139)))
