@@ -1,0 +1,17 @@
+name: Original physical extrapolation and typical prime powers
+on:
+  push:
+    paths:
+      - "checkpoints/original-typical-prime-powers-by-physical-extrapolation.md"
+      - "experiments/original_typical_prime_powers.py"
+      - ".github/workflows/original-typical-prime-powers.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_typical_prime_powers.py
