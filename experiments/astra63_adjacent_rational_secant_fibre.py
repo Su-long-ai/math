@@ -261,3 +261,59 @@ if __name__ == '__main__':
         print(dict(equal_true_label=str(lab),pure=(k==0),source=P,target=T,
                    exact_score=c,primitive_binary_third_coords=(str(R),str(S)),
                    true_proper=True))
+
+
+    # Actual double-swap readings on the same old witness prime and source,
+    # as opposed to a numerical guess of an unrelated target.
+    for k,P,T,p in ((0,(2,3,-1,-10),(5,18,-4,-19),47),
+                    (2,(2,4,-1,-7),(6,12,-3,-13),79)):
+        both = (P[1],P[0],P[3],P[2])
+        a0,a1=reading(P,T,k),reading(both,T,k)
+        assert F(P,k)==F(T,k) and (F(P[:2],k)-F(T[:2],k))%p==0
+        assert a0 not in (0,1) and a1 not in (0,1)
+        assert receiver(P,T,a0,k)==0 and receiver(both,T,a1,k)==0
+        counts={}
+        for q in (11,13,17,19,23,29,31):
+            U,B,R,D=P[0]+P[1],P[2]+P[3],P[0]-P[1],P[2]-P[3]
+            if U*B*R*D*(R*R*B*B-D*D*U*U)%q==0:
+                continue
+            actual=[]
+            for j in range(4):
+                for xx in product(range(q),repeat=3-j):
+                    Z=(0,)*j+(1,)+xx
+                    if sum(t**3 for t in Z)%q:
+                        continue
+                    if any(sum(a*z*z for a,z in zip(S,Z))%q for S in (P,both)):
+                        continue
+                    rank=rank_mod([[3*z*z for z in Z],
+                                    [2*a*z for a,z in zip(P,Z)],
+                                    [2*a*z for a,z in zip(both,Z)]],q)
+                    actual.append(rank)
+            if all(r==3 for r in actual):
+                assert len(actual)<=12
+                counts[q]=len(actual)
+        assert sum(counts.values())
+        print(dict(disjoint_swap_source=P,old_prime=p,
+                   actual_parameters=(str(a0),str(a1)),
+                   simple_rational_boundary_in_sample_fields=counts))
+
+    P,v0=(10,11,-2,-13),(1,2,-1,-2)
+    c=F(P,0)
+    assert c==126 and all(F(tuple(x+a*d for x,d in zip(P,v0)),0)==c for a in range(-5,5))
+    plane_checks=0
+    for v in ((1,-1,1,-1),(1,-2,-1,2)):
+        assert sum(d**3 for d in v)==sum(a*b*b for a,b in zip(v0,v))==0
+        Theta=3*sum(a*a*b for a,b in zip(v0,v))
+        Phi=6*sum(x*a*b for x,a,b in zip(P,v0,v))
+        Psi=3*sum(x*b*b for x,b in zip(P,v))
+        Xi=3*sum(x*x*b for x,b in zip(P,v))
+        for a,b in product(range(-5,6),repeat=2):
+            Z=tuple(x+a*d+b*e for x,d,e in zip(P,v0,v))
+            assert F(Z,0)-c==b*(Theta*a*a+Phi*a+Psi*b+Xi)
+            plane_checks+=1
+        if Psi==0:
+            assert Theta==0 and Phi!=0
+            base=Q(-Xi,Phi)
+            assert all(F(tuple(x+base*d+b*e for x,d,e in zip(P,v0,v)),0)==c
+                       for b in range(-5,6))
+    print(dict(parallel_plane_line_identity_tests=plane_checks))
