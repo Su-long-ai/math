@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 · Full eighth moment on disparate raw rows: \(11/2\) at square-root capacity (main target OPEN)
+
+[Proved](checkpoints/original-unrelated-pitch-terminal-descent.md): \(M^\epsilon\{R^2n^4+R^3K[n^3K+R(n^3+n^2K^2)]\}\) for completely independent offsets and pitches. Exact quadratic progression indicators and derivative-divisor accounting control the angular terminal palettes; within-row rectangles have the shorter width and squared pitch. [CI](https://github.com/Su-long-ai/math/actions/runs/49022453653/job/150787088118) on source `f1d34c7a` tested pure and nonpure, complex and unit weights. No claim of a raw row inverse or of paying arbitrary sparse inputs.
+
 * **2026-12-12, proved translation test; scalar target OPEN.** [Owner-wise physical translation on matched rows](checkpoints/original-ordinary-physical-translation-on-marked-rows.md): real joint-angle average with arbitrary old weights, a separate true rational-angle test, and fixed-shift suppression for bounded-fold weights at critical low-fold size. [Checks](https://github.com/Su-long-ai/math/actions/runs/49021492099/job/150783947778): 6,777 Weyl/Fejér controls, three true signed record systems, 12 owner-weighted tests and 12 shifted-support checks. Evaluating at a translated integer is not a claim that it belongs to the original input.
 
 * **2026-12-12, critical low-fold model only; target OPEN.** [Exact signed mixed combs](checkpoints/original-exact-mixed-combs-and-true-high-digit-supply.md), common small denominator, every-center regeneration, and genuine joint high lifts without the auxiliary denominator at high anchors. This includes simultaneous short-row first-two-moment rigidity at size \(n^{1/3-o(1)}\), not a supply of the missing fixed-order defect. [Regression](https://github.com/Su-long-ai/math/actions/runs/49020958798/job/150782220999) checked 67,576 and 66,424 actual octets, real unfiltered aliases and 72 signed/positive filter and digit controls.
