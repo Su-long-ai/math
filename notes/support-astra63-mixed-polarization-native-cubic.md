@@ -264,3 +264,173 @@ such tests costs at most \(J\) times the bound. This is an
 auxiliary-prime dispersion result on the same exact
 integer score and factorable real phase when (1) has been
 supplied there. It is not a positive supply of the roofs.
+
+## Stronger uniform complete Gram by Fourier stationary phase
+
+We can remove all smooth-leading-quadric requirements in the
+\(\lambda\ne0\) part of the completed Gram. For the same smooth
+score level, every \(\xi,\nu\in\mathbf F_q^4\) satisfies
+\[
+ S(\xi,\nu)=\frac1q\prod_{j=1}^4
+                    \sum_{x\in\mathbf F_q}e_q(\xi_jx^2+\nu_jx)
+              +O(q^{3/2}),                                      \tag{7}
+\]
+uniformly. In particular \(|S|\ll q^{3/2}\) whenever at most
+one \(\xi_j\) vanishes, no matter which subset cube sums vanish.
+The only larger possible term is the displayed actual
+zero-multiplier Gaussian product.
+
+Here is a local-monodromy proof, kept separate from the
+elementary cone accounting above. Write \(F(x)=x^3+\kappa x\)
+and \(g_j(x)=\xi_jx^2+\nu_jx\). For each \(j\) view
+\[
+             \sum_x e_q(\lambda F(x)+g_j(x))
+\]
+as the Fourier transform in \(\lambda\) of the actual finite
+pushforward \(F_*\mathcal L_{\psi(g_j)}\) from the \(x\)-line
+to the \(y\)-line. The finite separable map \(F\) has degree
+three and is totally tamely ramified at infinity. Its finite
+branch points are the critical values \(F(c)\) with \(F'(c)=0\):
+two simple ramification points when \(\kappa\ne0\), or one
+tame ramification point of degree three when \(\kappa=0\).
+Since the input Artin–Schreier sheaf is lisse at every
+finite point, the pushforward is tame at each finite branch
+value and is the middle extension (its branch stalks are
+the inertia invariants of the corresponding local sheets).
+At infinity the input breaks are \(\le2\); passage down the
+tame degree-three extension makes the pushforward breaks
+\(\le2/3\).
+
+Apply [Laumon, *Transformation de Fourier, constantes
+d'équations fonctionnelles et conjecture de Weil*](https://www.numdam.org/item/PMIHES_1987__65__131_0.pdf),
+Propositions 2.3.1.3 and 2.3.3.1 and Theorem 2.4.3
+(pp. 155–156, 158–159, 163–164 in the printed paper).
+The corresponding statements are also collected in
+[Katz, *Travaux de Laumon*](https://www.numdam.org/item/SB_1987-1988__30__105_0.pdf),
+Theorem 2(3), stationary phase Theorem 3, Lemma 5,
+Corollary 7, Theorems 10 and 13 (pp. 111–117).
+The Fourier local system \({\cal K}_j\) is lisse on the
+\(\lambda\)-line away from zero and infinity; breaks \(<1\)
+at the input infinity imply this and leave **no**
+\((\infty,\infty)\) local term. At output infinity its
+remaining local terms come from the finite tame drops at
+\(y=c_0=F(c)\). Each such term is tame tensored with the
+linear Artin–Schreier character \(\mathcal L_{\psi(c_0\lambda)}\);
+this is the tame \((0,\infty)\) formula followed by translation
+from \(0\) to \(c_0\). One may use an extension by zero variant
+of stationary phase: correcting it to the middle extension
+adds or removes only the same translated tame contributions,
+so the stated list of possible wild characters is unchanged.
+At output zero the input slopes \(s<1\) contribute through
+\((\infty,0)\) with slopes \(s/(1-s)\le2\); the finite
+specialization terms there do not add wild ramification.
+
+For every \(\lambda\ne0\), the original compactly supported
+cohomology in \(x\) is concentrated in degree one, is of rank
+two, and is pure of weight one (the Artin–Schreier sheaf of
+a degree-three polynomial prime to the characteristic).
+Thus \({\cal K}_j\) has these ranks and weights on
+\(\mathbf G_m\), with output breaks at zero \(\le2\) and at
+infinity \(\le1\). Each trace is minus the corresponding
+one-variable exponential sum; four such signs cancel.
+Tensor the four \({\cal K}_j\) and twist by
+\(\mathcal L_{\psi(-z\lambda)}\). This lisse sheaf has
+rank \(16\), weight four, and possible wild characters at
+infinity only of the form
+\[
+                  \mathcal L_{\psi((c_1+c_2+c_3+c_4-z)\lambda)},
+               \qquad c_j=F(x_j),\quad F'(x_j)=0 .
+\]
+Smoothness of \({\cal X}_z\) implies
+\(z\ne c_1+c_2+c_3+c_4\) over the algebraic closure:
+otherwise the corresponding affine point is singular.
+Consequently the twisted sheaf has no inertia invariants
+at infinity even after dualizing, and \(H_c^2=0\).
+The breaks are at most two at zero and at most one at
+infinity, so the total Swan conductor is bounded
+(for instance by 48). Grothendieck–Ogg–Shafarevich on
+\(\mathbf G_m\) bounds \(\dim H_c^1\) by this conductor,
+since also \(H_c^0=0\).
+Deligne's weight bound on \(H_c^1\) is five.
+The trace formula therefore bounds the sum of the product
+over \(\lambda\ne0\) by \(O(q^{5/2})\).
+Division by \(q\), and retaining the exact \(\lambda=0\)
+part separately, proves (7).
+
+### Arbitrary nonzero source normalization
+
+The original mixed bound (2) still holds if the coefficient
+\(b\) is replaced by **arbitrary nonzero** \(b(P)\), even with
+an arbitrary full-source linear vector \(A(P)\).
+In (3) use now \(\xi=b(P)P-b(P')P'\), and apply (7).
+With \(k\) zero coordinates in the leading vector, the
+zero-multiplier contribution is at most \(q^{1+k/2}\);
+it is zero if any corresponding linear coefficient is
+nonzero. For \(k\ge2\), conditional on \(P'\) the original
+two coordinates of \(P\) lie on a line through the origin
+because \(b(P)\ne0\), hence the probability is
+\(O(q^{-1+\eta})\) by (1). This pays \(k=2,3\).
+If all four vanish then \(P\) is proportional to \(P'\).
+A ray meets the fixed \(X_z\) in at most three points:
+the degree-three-plus-linear polynomial in the
+dilation parameter is not identically the nonzero
+level \(z\). Smoothness implies \(z\ne0\), since over the
+algebraic closure a pairing of opposite critical points
+provides a critical sum zero. Thus this case has probability
+\(O(q^{-2+\eta})\). Averaging (7) again gives
+\(O(q^{3/2+\eta})\) for the complete Gram.
+This strengthens the fixed-\(b\) statement without needing
+any inverse theorem for the rescaled source law.
+
+### Two orientations with arbitrary two nonzero source normalizations
+
+Let \(\pi\) be any fixed involutive permutation of the slots.
+For an averaged joint probe with two global frequencies
+\(u,v\), allow the quadratic top
+\[
+                  Z_{u,v}(P)=u b_1(P)P+v b_2(P)\pi P
+\]
+with both \(b_j(P)\ne0\), and keep any source-dependent lower
+linear term and factorable complex weights dominated by (1).
+Then the same averaged-square estimate as (6) holds.
+A finite list of source choices of the two permutations
+whose relative permutation is an involution is allowed by
+partitioning and reindexing as there. This statement does
+not claim every fixed \((u,v)\) is good.
+
+For each source discard from its own row the projective
+ratios \((u:v)\) at which either
+\(u b_1(P)+v b_2(P)=0\) or \(u b_1(P)-v b_2(P)=0\).
+There are at most two such ratios per source; the averaged
+discarded source mass, and therefore its contribution to
+the averaged square, is \(O(1/q)\).
+For two or more zero coordinates in the remaining leading
+difference \(Z_{u,v}(P)-Z_{u,v}(P')\), examine any two
+of those coordinates. If at least one of their two linear
+equations in \(u,v\) is nonzero, the pair is seen at at
+most one projective ratio, hence has averaged rate
+\(O(1/q)\). If both equations vanish identically, in
+particular two coordinates of \(b_1(P)P-b_1(P')P'\)
+vanish, which has probability \(O(q^{-1+\eta})\)
+as above. This pays the \(k=2,3\) Gaussian terms in (7).
+
+If the full leading vector agrees at a retained ratio,
+both \(+1\) and \(-1\) eigenspace coefficients are nonzero
+at the two sources. Thus the \(+1\) and \(-1\) components
+of \(P'\) are respectively proportional to those of \(P\).
+In particular \(P'\) lies in the vector space spanned
+by these two components. Since a smooth cubic threefold
+contains no affine plane, there are at most \(O(q)\)
+choices of \(P'\) in this space on the true field level,
+of mass \(O(q^{-1+\eta})\). A pair with at least one
+nonidentically-zero frequency equation is visible at
+only one ratio, giving \(O(q^{-2+\eta})\) on average.
+If all equations vanish identically, use \(b_1(P)P=
+b_1(P')P'\), whose same-ray bound is already
+\(O(q^{-2+\eta})\). This pays the \(k=4\) Gaussian term,
+while the uniform error in (7) is \(O(q^{3/2})\) throughout.
+Thus completed-target Cauchy again proves a squared mean
+\(O(q^{-1/2+2\eta})\). The two-eigenspace argument here is
+specific to an involution and cannot be repeated verbatim
+for arbitrary source-dependent coefficients on three
+independent permutations.
