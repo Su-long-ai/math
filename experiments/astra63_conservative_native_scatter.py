@@ -1105,3 +1105,53 @@ def uncapped_native_binary_residue_gate_regression():
 
 print("uncapped native gate: true residue occupancies, central loss and fibre norm:",
       uncapped_native_binary_residue_gate_regression())
+
+
+def fixed_binary_raw_twist_and_owner_regression():
+    from collections import Counter, defaultdict
+    from itertools import product
+    from cmath import exp
+    from math import pi
+    X=(-22,-15,-8,-4,1,2,3,11,19)
+    f=lambda x:x**3
+    data=[(x,sum(map(f,x)),f(x[0])+f(x[1]),sum(x[:2])) for x in product(X,repeat=4)]
+    L=max(q for t,q in Counter(f(x)+f(y) for x,y in product(X,repeat=2)).items() if t)
+    out=[]
+    for p in (7,11,13):
+        b2=sum(q*q for q in Counter(x%p for x in X).values())
+        rows=defaultdict(list)
+        for x,c,v,s in data:
+            if v%p and (c-v)%p:
+                rows[c,v%p].append((x,s))
+        W=sum(len(row)**2 for row in rows.values())
+        n1=Counter()
+        energy=0
+        absolute=[0.0]*p
+        nontrivial=0
+        for row in rows.values():
+            E=Counter(s%p for _,s in row)
+            energy+=sum(q*q for q in E.values())
+            for P,s in row:
+                taps=Counter()
+                for Q,t in row:
+                    n1[(s-t)%p]+=1
+                    taps[t%p]+=(-1)**(sum((i+1)*x*y for i,(x,y) in enumerate(zip(P,Q)))%2)
+                    if s!=t and nontrivial<10:
+                        j=(P[0]+Q[0])%p
+                        a,b=p,p*j
+                        d=lambda h:sum(f(x+h) for x in P[:2])-sum(f(y+h) for y in Q[:2])
+                        mixed=d(a+b)-d(a)-d(b)+d(0)
+                        assert mixed==6*p*p*j*(s-t)
+                        assert abs(exp(2j*pi*(mixed%(p**3))/(p**3))-exp(2j*pi*(6*j*(s-t)%p)/p))<1e-9
+                        nontrivial+=1
+                for a in range(p):
+                    absolute[a]+=abs(sum(w*exp(2j*pi*a*r/p) for r,w in taps.items()))
+        assert sum(n1.values())==W and n1[0]==energy and nontrivial
+        assert max(n1.values())<=2*L*len(X)**2*b2*b2
+        lhs=sum(t*t for t in absolute)/p
+        assert lhs<=W*energy+1e-9*max(1,W*energy)
+        out.append((p,W,energy,max(n1.values()),nontrivial,round(lhs)))
+    return out
+
+print("fixed first-binary raw direction: uncapped fibre, owner phases and true mixed scalar translations:",
+      fixed_binary_raw_twist_and_owner_regression())
