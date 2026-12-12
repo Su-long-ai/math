@@ -39,14 +39,38 @@ For either \(a=1,-1\), the known \(U'\ne0,V',W'\) and score \(c\) determine \(P'
 
 Let \(T=\sum_c r_4(c)^2\) be the original genuine eighth count, \(r_4(c)\) the number of actual ordered four-root tuples of true score \(c\), and \(\mathcal E\) any frozen accepted substock after §1. Let \(\mathcal Q\) be any bank of \(K\) auxiliary ordinary primes \(q\ge n^\sigma\). Per \(P,q\) allow at most \(J\) residue label pairs with arbitrary dependence on \(P,q\). Each original target carries weight at most one; all upper estimates may use the unweighted support. Discard true endpoints whose raw root residue lies in a cell of size greater than \(B\), for \(B\ge2\). For each fixed true root \(x\), at most \(O(n/B)\) moduli in the bank can fail its cap: sum its nontrivial same-residue competitors, using that every true nonzero difference \(x-y\) has \(O(1)\) such prime divisors. Thus the average over the bank loses at most \(O(n/(BK)+1/K)\,|\mathcal E|\), including the curve bad-reduction exclusions of §2. In particular this average error uses actual root occurrences, not a uniform per-prime statement about every possible root.
 
-Fix a retained \(q,c\). There are at most \(Jr_4(c)\) distinct modular geometrically integral curves incident to retained targets, and at most \(r_4(c)\) residue targets. Two distinct such curves have at most \(144\) geometric intersections by Bézout. Counting pairs of curves at each residue point and applying Cauchy bounds their incidence count by \(O(r_4(c)+J r_4(c)^{3/2})\). Each residue incidence has at most \(4B^4\) real source-lifts with their entries by §3, and at most \(B^4\) target lifts. Summing the genuine **integer** levels (not merging all equal reductions) yields
+Fix a retained \(q,c\). Also allow **soft** menus: arbitrary weights \(0\le w_{P,q}(v)\le1\) on the residue pair words with \(\sum_v w_{P,q}(v)\le J\). The hard case is their indicator. Give each distinct geometrically integral curve \(C\) the sum \(u_C\) of its actual source-entry weights, so \(u_C\le4B^4\) by §3 while \(\sum_C u_C\le J r_4(c)\), with **no** extra duplication factor in the latter sum. There are at most \(r_4(c)\) residue target points. Put \(D(x)=\sum_{C\ni x}u_C\) and \(I=\sum_xD(x)\). Two distinct such curves have at most \(144\) geometric intersections by Bézout, hence
+\[
+           \sum_x D(x)^2 \le 4B^4 I+144\left(\sum_Cu_C\right)^2 .
+\]
+By Cauchy over the residue target points this gives \(I\ll B^4 r_4(c)+J r_4(c)^{3/2}\). The target lift factor is at most \(B^4\). Summing the genuine **integer** levels (not merging all equal reductions) yields
 \[
  \frac1K\sum_{q\in\mathcal Q} m_q
- \ll B^8\big(n^4+J n^2 \sqrt T\big)
+ \ll B^8 n^4+B^4J n^2\sqrt T
                   +(n/(BK)+1/K)\,|\mathcal E|,                       \tag{3}
 \]
 where \(m_q\) is the actual menu weight before the cap and bad-reduction deletions. We used \(\sum_c r_4(c)^{3/2}\le n^2\sqrt T\). If the left side is at least \(\alpha T\), choose \(B\) with \(n/(BK)+1/K\ll\alpha\) with sufficient constant slack to absorb the error. Then
 \[
-                  T\ll \alpha^{-2} B^{16} J^2 n^4 .                  \tag{4}
+                  T\ll \alpha^{-2} B^8 (1+J^2) n^4 .                \tag{4}
 \]
-Thus \(K\asymp n/\log n\), \(\alpha=n^{-o(1)}\), \(B=n^{o(1)}\) chosen sufficiently large, and \(J\le n^{1/2+o(1)}\) force the claimed fifth scale on this receiver. No competing target, capped root, modular curve, or prime has been substituted into an integer score match. Crucially there is **no native binary-match obligation at the new prime**; imposing one would recondition the original stock, and generally reduce the average capture to order \(1/q\). Although only distinct finite curves enter the receiver, the branches discarded to reach them were separately paid in §1. The remaining unsupplied hypothesis is substantial auxiliary-menu capture from eighth excess.
+Thus \(K\asymp n/\log n\), \(\alpha=n^{-o(1)}\), \(B=n^{o(1)}\) chosen sufficiently large, and \(J\le n^{1/2+o(1)}\) force the claimed fifth scale on this receiver. Each actual curve at each retained prime is tied to the exact score and pair-mapping of its own true record. Crucially there is **no native binary-match obligation at the new prime**; imposing one would recondition the original stock, and generally reduce the average capture to order \(1/q\). Although only distinct finite curves enter the receiver, the discarded branches were separately paid in §1.
+
+## 5. Actual paired angular detuning without translating the stock
+
+Write \(H(s)=\int |F_A(\theta)|^4|F_A(\theta+s)|^4\,d\theta\) for the true scalar covariance, where \(F_A(\theta)=\sum_{x\in A}e(\theta f(x))\), and \(T=H(0)\). If \(r(t)\) counts true two-plus-two score lags, then \(H(s)=\sum_t r(t)^2 e(ts)\), Fourier signs immaterial by symmetry. Its grid sum is
+\[
+     \sum_{a\bmod q}H(s+a/q)=q\sum_{q\mid t} r(t)^2 e(ts)\ge0.
+\]
+In the actual balanced prime dyad \(q\asymp n\), the zero-lag term is \(qT_4^2\le M^{o(1)}n^5\). Each nonzero original lag \(t\) has only \(O(1)\) prime divisors in the bank, so the remaining absolute grid upper over the primes has average \(O(T\log n)\). When \(T\ge n^5\), a fixed positive fraction of the actual bank therefore has the uniform bound \(M^{o(1)}T\), independent of the real grid origin. Freeze this unmarked subbank, still of size \(\asymp n/\log n\).
+
+At every such \(q\), and every actual source, choose arbitrary actual real origins \(s_{P,q},t_{P,q}\). Use the soft weight
+\[
+ w_{P,q}(\lambda,\mu)=
+   \frac{H(s_{P,q}+\lambda/q)\,H(t_{P,q}+\mu/q)}{T^2}.
+\]
+It lies in \([0,1]\), and its sum on the complete pair grid is \(J\le M^{o(1)}\) by the preceding independent (positive) grid bounds. One can reindex (1) between \(h,g\) and \(\lambda,\mu\) on their accepted chart, since each is obtained by an invertible fractional-linear map; this does not change the sum bound. The same actual true stock was used in the curve incidence and in the average over the bank. If \(T\ge n^{5+\delta}\) with \(0\le\delta\le1\), choose \(B=n^{(1+\delta)/10+o(1)}\). Equation (3) gives for the accepted branch
+\[
+          \frac{1}{KT}\sum_{q\in\mathcal Q}m_q
+                      \ \ll\ n^{-(1+\delta)/10+o(1)} .
+\]
+Indeed the three ratios are \(B^8 n^{-1-\delta}\), \(B^4 n^{-(1+\delta)/2+o(1)}\), and \(n^{o(1)}/B\). The true exceptions already paid in §1 can add \(n^{-\delta+o(1)}\) if included. This forbids a large paired auxiliary reading on average at both true labels, even with adaptive real origins, but does not derive a lower bound for those readings from the original signed centre or from \(T\) excess.

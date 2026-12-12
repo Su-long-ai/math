@@ -4,6 +4,7 @@ from fractions import Fraction as Q
 from itertools import combinations, permutations, product
 from math import isqrt, lcm, pi
 from cmath import exp
+from math import cos
 
 
 def F(X, k):
@@ -546,3 +547,27 @@ if __name__ == '__main__':
         print(dict(linear=k,infinite_adjacent_source=P,infinite_adjacent_target=X,
                    true_closure_pair_of_differences=D[2:]))
     print(dict(nontrivial_true_infinite_labels=infinity_fixtures))
+
+
+    # Actual covariance grid aliasing on one physical eight-root source
+    # alphabet, including nonzero true-lag aliases at the tested primes.
+    scores=tuple(x**3+2*x for x in set(P+X))
+    counts={}
+    for a,b,c,d in product(scores,repeat=4):
+        lag=a+b-c-d
+        counts[lag]=counts.get(lag,0)+1
+    TT=sum(r*r for r in counts.values())
+    def hh(s):
+        return sum(r*r*cos(2*pi*s*lag) for lag,r in counts.items())
+    actual_grids=aliases=0
+    for qq in (13,17,19,23,29):
+        aliases+=sum(1 for lag in counts if lag and lag%qq==0)
+        for origin in (Q(0),Q(3,101),Q(8,209)):
+            lhs=sum(hh(origin+Q(i,qq)) for i in range(qq))
+            rhs=qq*sum(r*r*cos(2*pi*origin*lag)
+                       for lag,r in counts.items() if lag%qq==0)
+            assert abs(lhs-rhs)<1e-7*TT*qq
+            assert lhs>=-1e-7*TT*qq
+            actual_grids+=1
+    assert aliases
+    print(dict(true_covariance_grids=actual_grids,nonzero_lag_aliases=aliases))
