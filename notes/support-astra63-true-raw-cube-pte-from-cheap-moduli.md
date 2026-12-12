@@ -4,7 +4,7 @@
 
 Let \(H\subset[-m^C,m^C]\cap\mathbf Z\) have \(m=|H|\to\infty\). Suppose that for every fixed \(j\ge1\),
 \[
-                          |jH|\le m^{\rho+o(1)}\qquad (1\le\rho<5/4).
+                          |jH|\le m^{\rho+o(1)}\qquad (1\le\rho<4/3).
 \]
 Then the set of actual integer differences
 \[
@@ -27,17 +27,19 @@ The extra prime does not need to be chosen at a uniform prescribed growth rate. 
 
 ## Cube counting and actual third differences
 
-Put \(A=H\bmod q\). The \(U^3\) inequality for the indicator of \(A\) in the cyclic group gives at least
+Put \(A=H\bmod q\). For each nonzero first step \(h\), let \(A_h=A\cap(A-h)\) and \(r_h=|A_h|\). There are \(m^2-m\) ordered pairs contributing to these \(r_h\). Discarding the \(h\) with \(r_h<2\sqrt q\) loses at most \(2q^{3/2}=o(m^2)\), using \(b<4/3\). For each retained \(h\), the additive energy of \(A_h\) is at least \(r_h^4/q\) by Cauchy–Schwarz. At most \(2r_h^2\le r_h^4/(2q)\) of its ordered additive squares have one of their two directions zero. Thus the number of modular cubes with **all** three steps nonzero is at least
 \[
-                   q^4(|A|/q)^8=m^{8-4b-o(1)}
+ \frac1{2q}\sum_{h:r_h\ge2\sqrt q,\ h\ne0}r_h^4
+      \ge \frac{(m^2-m-o(m^2))^4}{2q^4}
+      =m^{8-4b-o(1)}.
 \]
-ordered additive cubes \((x,h_1,h_2,h_3)\) all of whose eight vertices are in \(A\). This inequality is three applications of Cauchy–Schwarz to the unnormalized additive-cube sum. Each zero-direction degeneration is just an ordered additive square; any three of its vertices determine the fourth, giving at most \(m^3\) per zero direction. Since \(b<5/4\), at least \(m^{8-4b-o(1)}\) cubes have all three steps nonzero in the cyclic group.
+The last step is Hölder over at most \(q\) choices of \(h\). This fibrewise refinement, suggested by the independent analytic-upper line, replaces the cruder subtraction of all three \(O(m^3)\) degenerate populations; either argument gives the same main exponent in its range.
 
 For each such cube, lift the base and the three first edges to true \(a,h'_1,h'_2,h'_3\). The six face relations lift because they are genuine \(2H-2H\) relations. All eight vertices therefore lift to \(a+\sum_{i\in I}h'_i\) with \(h'_i\ne0\). The signed cube sum of any polynomial of degree at most two is zero, and for \(x^3\) is \(6h'_1h'_2h'_3\ne0\). Assign the four even and four odd vertices to the two sides. For a specified nonzero product, there are only \(m^{o(1)}\) ordered signed triples of integer steps by the divisor bound in polynomial height, and at most \(m\) actual choices for the base. Hence the claimed number of distinct true PTE differences follows. This proof uses a modular pattern only in a model whose relevant relations lift exactly; a modular cube by itself would not prove the integer claim.
 
 ## Limit
 
-Low growth of the score set \(f(X)\), even with the modulus in the main checkpoint, has **not** been shown to supply a raw residue class \(H\) obeying \(\rho<5/4\). A raw Sidon set can have \(|2H|\) of order \(m^2\), so the present cube branch cannot replace the general PTE supplier. One can improve the degenerate subtraction when the true ordinary additive energy of \(H\) is known: each zero-direction count is exactly that energy under the no-wrap model, rather than its trivial bound \(m^3\).
+Low growth of the score set \(f(X)\), even with the modulus in the main checkpoint, has **not** been shown to supply a raw residue class \(H\) obeying \(\rho<4/3\). A raw Sidon set can have \(|2H|\) of order \(m^2\), so the present cube branch cannot replace the general PTE supplier. The fibrewise method may improve further if many (A_h) have unusually small two-fold sumsets; this does not follow just from the assumptions here.
 
 ## Finite regression
 
