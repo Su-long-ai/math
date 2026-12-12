@@ -113,6 +113,18 @@ def four_place():
     return count
 
 
+def mixed_c_division():
+    checked=0
+    for A,kap,c,v,h,j in product((1,-3),(-9,21),(-4,-3,1,2),(101,107,119),
+                                 (-3,-1,2),(-4,-2,1,3)):
+        g=lambda t:4*kap*c*t*t+3*A*A*c**3*t**6
+        d=g(v+h+j)-g(v+h)-g(v+j)+g(v)
+        assert d and d%(c*h*j)==0
+        assert (d>0)==(c*h*j>0)
+        checked+=1
+    return checked
+
+
 def even_positive():
     def moment16(roots):
         s=Counter({0:1})
@@ -131,5 +143,5 @@ def even_positive():
 
 
 if __name__=="__main__":
-    print("asymmetric cubics, true symmetric exceptions, four-place surfaces, moment positivity:",
-          asymmetric(),symmetric_exceptions(),four_place(),even_positive())
+    print("asymmetric cubics, true symmetric exceptions, four-place surfaces, mixed-c division, moment positivity:",
+          asymmetric(),symmetric_exceptions(),four_place(),mixed_c_division(),even_positive())
