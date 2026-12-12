@@ -68,3 +68,29 @@ Pigeonhole that one denominator \(q\) and one actual chord endpoint. The angle \
  |\Theta|\ll n^{o(1)}\left(K^{-2g}n^{-3}+K^{-g}n^{-6}\right)
 \]
 in general polynomial height and in the critical near-Sidon raw case respectively (outer measure is sufficient). This concerns genuine **unmarked real polynomial combs**, not just polynomial behavior of one native numerator digit with uncontrolled lifts. Its directional concentration assumption is not known for the live unrestricted stock.
+
+
+## Entire genuine algebraic curves: no dense parameter interval is needed off lines
+
+The supplied-chart restriction is substantially weaker when the **geometric lower-digit image is nonlinear**, rather than merely its parametrization. Let \(\mathcal C/\mathbb F_p\) be any absolutely irreducible affine plane curve of fixed bounded degree that is **not a line**, in the actual two digit coordinates \((b,c)\). Let its points have arbitrary top digits \(d_{b,c}\). Use the same arbitrary physical base \(\theta_0\), actual raw projector, and assumptions (1). With
+\[
+ D_p=\sum_{\substack{x,y\in X\\ f(x)=f(y)\\p\mid x-y}}w_x\overline{w_y},
+ \qquad G_p=C_p^{\rm raw}-D_p ,
+\]
+we have
+\[
+ \boxed{\quad\sum_{(b,c)\in\mathcal C(\mathbb F_p)}
+    \left|G_p\left(\theta_0+\frac{b+pc+p^2d_{b,c}}{p^3}\right)\right|^{2}
+       \ll_g n^{o(1)}\bigl(R^2\sqrt p+Rp\bigr).\quad}                       \tag{5}
+\]
+There is no restriction on \(b,c\) locations inside the curve, and no rational parametrization hypothesis. Consequently at \(4/5<\beta<1\), a genuine natural bank of \(p^3/n^2\) distinct lower pairs with \(n^{1-o(1)}\) true amplitude cannot have even an \(n^{-o(1)}\) fraction on any such curve. More quantitatively, the number on the curve with \(|F|\ge V\), \(V^2\ge 6np\), is at most
+\[
+          n^{o(1)}\frac{n^4\sqrt p+n^2p^2}{V^4}.                            \tag{6}
+\]
+A fixed degree reducible curve works after removing its line components: split into geometrically irreducible components, and regard the \(\mathbb F_p\) points on components not defined over \(\mathbb F_p\) as a bounded exceptional set, lying in intersections with Frobenius conjugates.
+
+Indeed \(G_p\) is real and is the exact sum over **nonzero actual raw chord scores**. In \(|G_p|^2=G_p^2\) the weighted coefficient of any prescribed summed normalized residue \(w=(\lambda_1+\lambda_2)/p\bmod p^2\) is bounded in absolute value by \(R n^{o(1)}\), by fixing one true chord and applying (1) to the second nonzero chord in its prescribed modulo-\(p^3\) class. This works for \(w=0\) as well: neither input chord is allowed to be a zero score. The total absolute weight is at most \(R^2\). Apply the same exact carry Fourier expansion (3) to the summed \(w=v+pz\).
+
+This time there is **no interval completion**, and every \((v,z+\ell)\ne(0,0)\) gives a nonconstant linear function on the nonlinear curve. On the normalization of its projective closure that function has poles only at infinity; at least one has positive order, each order \(\le O_g(1)<p\), so there is no Artin–Schreier exception. The standard [Bombieri complete additive-character estimate](https://doi.org/10.2307/2373048) gives \(O_g(\sqrt p)\) for each such linear phase. Normalizing the curve and omitting singular points changes the sum by \(O_g(1)\); the genus and dimensions of poles are bounded solely by the degree. Thus the entire nonconstant budget is \(O(R^2\sqrt p\log p)\). The exceptional \((v,z+\ell)=(0,0)\) uses \(A_\ell(0)=\mathbf 1_{\ell=0}\), so it is exactly the normalized sum-residue \(w=0\), with budget \(O_g(R p\,n^{o(1)})\). This proves (5). Since \(|D_p|\le3n\), a true \(|F|\ge V\) has \(|G_p|\ge V^2/(2p)\) on the same native key, proving (6). For \(V=n^{1-o(1)}\), (6) is \(\sqrt p\, n^{o(1)}\) because \(2\beta-2<0\), whereas \(p^3/n^2=p^{1/2}n^{(5\beta/2-2)+o(1)}\).
+
+This result concerns an **entire finite-field geometric curve** and cannot be read as providing such a curve: one still needs a bounded-degree relation on actual lower digits. In particular it does not preclude an affine straight line of high native labels, nor does it transfer the labels to a different prime.

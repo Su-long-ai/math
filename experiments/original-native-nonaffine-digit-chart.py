@@ -74,3 +74,30 @@ assert not bad
 print(f"real native chords={len(pairs)}, exact two-digit labels={len(seen)}, "
       f"curve samples={len(chart)}, carry Fourier error={max_error:.3g}, "
       f"completed finite fixture max={max_complete:.3g}, exceptional loci=2x{p}")
+
+
+# Complete genuinely geometric (non-rationalized) curve and the true
+# two-nonzero-chord convolution; not a scalar-moment asymptotic test.
+curve = [(b, c) for c in range(p) for b in range(p) if (b*b-c**3-2) % p == 0]
+assert len(curve) > 70
+curve_sum = max(abs(sum(e(v*c+u*b, p) for b,c in curve))
+                for v in range(p) for u in range(p) if v or u)
+assert curve_sum < 5*sqrt(p)
+true_chords = [v for _, _, v in pairs if v]
+conv = {}
+for x in true_chords:
+    for y in true_chords:
+        key = ((x+y)//p) % (p*p)
+        conv[key] = conv.get(key,0j)+e(x+y, 683)
+lhs = 0.0
+for b,c in curve:
+    d = ((b+c**5)**2) % p
+    expr = sum(e(v,683)*e(v*(b+p*c+p*p*d),p**3) for v in true_chords)
+    assert abs(expr.imag) < 5e-13
+    lhs += abs(expr)**2
+rhs = sum(weight*sum(e(w*(b+p*c),p*p) for b,c in curve)
+          for w, weight in conv.items())
+assert abs(lhs-rhs) < 1e-8*max(1,lhs)
+assert conv[0].real > 0 and abs(conv[0].imag) < 1e-10
+print(f"elliptic chart={len(curve)} genuine points, nonconstant complete max={curve_sum:.4g}, "
+      f"marked squared-moment two-chord discrepancy={abs(lhs-rhs):.4g}")
