@@ -693,3 +693,35 @@ def kummers_specialized_four_root_check(q,a=17):
     return used, upper
 
 print("same-row non-diagonal Kummer specialization sample:",kummers_specialized_four_root_check(10007))
+
+
+def native_carry_cocycle_check(p):
+    # Exact integer-address calibration, not a simulated cubic theorem.
+    B=101
+    b=(1,B,B**2)
+    v=(1,5,7)
+    ell=lambda x:sum(a*t for a,t in zip(b,x))
+    # Normalize the generator so physical residue labels agree with u.
+    vi=pow(ell(v),-1,p)
+    v=tuple(x*vi%p for x in v)
+    g_num=[tuple((u*x%p)-p*(i%2) for i,x in enumerate(v))
+           for u in range(p)]
+    alpha=[ell(x) for x in g_num]
+    assert all(x%p==r for r,x in enumerate(alpha))
+    def carry(u,v):
+        diff=tuple(a+b-c for a,b,c in zip(g_num[u],g_num[v],g_num[(u+v)%p]))
+        assert all(x%p==0 for x in diff)
+        vec=tuple(x//p for x in diff)
+        assert ell(vec)==(alpha[u]+alpha[v]-alpha[(u+v)%p])//p
+        return vec
+    for u,vv,w in product(range(p),repeat=3):
+        left=tuple(a+b for a,b in zip(carry(u,vv),carry((u+vv)%p,w)))
+        right=tuple(a+b for a,b in zip(carry(vv,w),carry(u,(vv+w)%p)))
+        assert left==right
+    rec=[tuple(sum(carry(u,w)[i] for w in range(p)) for i in range(3)) for u in range(p)]
+    assert rec==g_num
+    assert {tuple(x%p for x in row) for row in rec}=={tuple(u*x%p for x in v) for u in range(p)}
+    return len(rec),p**3
+
+print("complete native carry cocycles recover one p-index lattice, exact address checks:",
+      [native_carry_cocycle_check(p) for p in (11,13,17)])
