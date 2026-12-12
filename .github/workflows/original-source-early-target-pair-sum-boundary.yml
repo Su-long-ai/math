@@ -1,0 +1,17 @@
+name: True source-early target projection curves
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'notes/original-source-early-target-pair-sum-boundary.md'
+      - 'experiments/original_source_early_target_pair_sum_boundary.py'
+      - '.github/workflows/original-source-early-target-pair-sum-boundary.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_source_early_target_pair_sum_boundary.py
