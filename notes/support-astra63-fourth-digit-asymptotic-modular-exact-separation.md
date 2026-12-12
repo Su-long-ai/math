@@ -1,11 +1,11 @@
-# A genuine proper fourth-digit alias separates from the integer moment above height \(p^{135/52}\)
+# A genuine proper fourth-digit alias separates from the integer moment above height \(p^{207/80}\)
 
-**Proved, pure cubes.** Let \(27/10\ge \beta>135/52\), \(p\equiv2\bmod3\) prime, \(U=\lfloor p^\beta\rfloor\), and \(q=p^4\). There is a set \(A\subset(U/2,U]\cap\mathbb Z\), \(|A|\asymp p\), all of whose actual roots occupy distinct nonzero residues modulo \(p\), such that
+**Proved, pure cubes.** Let \(27/10\ge \beta>207/80\), \(p\equiv2\bmod3\) prime, \(U=\lfloor p^\beta\rfloor\), and \(q=p^4\). There is a set \(A\subset(U/2,U]\cap\mathbb Z\), \(|A|\asymp p\), all of whose actual roots occupy distinct nonzero residues modulo \(p\), such that
 \[
  D_8^{\rm proper}(q)\gg p^5,\qquad T_8(A)\ll_{\beta,\epsilon}p^{5-\delta_\beta+\epsilon},
- \qquad \delta_\beta=3(\beta-135/52)>0.
+ \qquad \delta_\beta=3(\beta-207/80)>0.
 \]
-Here the cleanest statement uses \(\beta\le27/10\), so the stated upper is above diagonal scale. The same estimates below hold in the broader range \(2\le\beta\le4\), with the diagonal floor and with the exponents in (3). In particular the additional three-root version at the end gives diagonal-scale \(T_8\ll_\epsilon p^{4+\epsilon}\) for \(\beta\ge3\). This is an asymptotic, proper **modular** alias at physical height above the critical \(\beta=2\), not a near-critical counterexample and not a proof of any modular upper. It strengthens the [critical-height modular endpoint and finite true-vs-mod separation](support-astra63-fourth-digit-fifth-scale-physical-aliases.md).
+Here the cleanest statement uses \(\beta\le27/10\), so the stated upper is above diagonal scale. The same estimates below hold in the broader range \(2\le\beta\le4\), with the diagonal floor and with the exponents in (3) and the stronger five-read argument in §4. In particular the additional three-root version at the end gives diagonal-scale \(T_8\ll_\epsilon p^{4+\epsilon}\) for \(\beta\ge3\). This is an asymptotic, proper **modular** alias at physical height above the critical \(\beta=2\), not a near-critical counterexample and not a proof of any modular upper. It strengthens the [critical-height modular endpoint and finite true-vs-mod separation](support-astra63-fourth-digit-fifth-scale-physical-aliases.md).
 
 ## 1. Physical candidate supply, Haar diagonal removal, and independent selection
 
@@ -52,6 +52,30 @@ Multiplying each by the conditional independent root-selection bound, the three 
  p^{22-6\eta+4\gamma}U^{-5}p^{o(1)},\qquad
  p^{12+\eta}U^{-3}p^{o(1)}.                                        \tag{3}
 \]
-Conditioning on the good positive-probability phase event from §1 changes only a constant, so some retained sample has the sum of these bounds for its proper exact moment and keeps the modular endpoint. With \(\gamma=37/208,\ \eta=41/52\), the three exponents in (3) all equal five at \(\beta=135/52\); increasing \(\beta\) decreases each at rate at least three. This proves the claim, including its diagonal floor from §1.
+Conditioning on the good positive-probability phase event from §1 changes only a constant, so some retained sample has the sum of these bounds for its proper exact moment and keeps the modular endpoint. With \(\gamma=37/208,\ \eta=41/52\), the three exponents in (3) all equal five at \(\beta=135/52\); increasing \(\beta\) decreases each at rate at least three. The following five-read refinement proves the stronger threshold advertised at the start.
 
 One can also omit the fourth-read step completely: the bad-triple sum in (3) remains \(p^{22-8\gamma}U^{-6+o(1)}\), and the good-triple phase bound gives \(p^{13+\gamma}U^{-3+o(1)}\) for the other half. Taking \(\gamma=1-\beta/3\) for \(2\le\beta<3\) gives common exponent \(14-(10/3)\beta\); at \(\beta\ge3\) take \(\gamma\) arbitrarily small, yielding the true diagonal scale. None of these estimates reaches the strict critical height \(\beta=2\).
+
+
+## 4. Five true hits improve the threshold to \(207/80\)
+
+Keep the good triple of §2. Upgrade a good fourth ratio \(u\) to a strong fourth read by requiring additionally that \(L_{t,u}\) have no unit-first-coordinate vector of Euclidean norm \(<p^\alpha\), and no nonzero affine congruence
+\[
+             d_0+d_1t+d_2u=0\bmod q,\qquad \max |d_i|\le C_0p^{2-\omega}
+\]
+for a sufficiently large fixed \(C_0\). Here \(\omega>1+\gamma\), \(\alpha+\omega>2\), \(1<\omega<2\), and constants below use the parameter choices at the end. Failure of the short unit-vector test allows at most \(p^{2\alpha-1+\gamma+o(1)}\) candidates, by projecting its \(p^\alpha\) generator onto the good two-dimensional seed and then reading the final coordinate. Failure of the affine test allows \(p^{6-3\omega+o(1)}\) candidates, since \(d_2=0\) would violate the good seed's minimum (\(2-\omega<1-\gamma\)), and \(d_2\ne0\) of size \(o(p)\) is a unit. Thus failures of the strong four-read menu are priced using
+\[
+              k_4=\max(3-2\eta+\gamma,\ 2\alpha-1+\gamma,\ 6-3\omega).
+\]
+As in §3, absence of a strong fourth read contributes \(p^{13+\gamma+3k_4}U^{-5}p^{o(1)}\).
+
+Given the strong fourth seed, test a fifth ratio \(v\) in its rank-four congruence lattice \(L_{t,u,v}\). If there are \(O(p^\omega)\) box points with unit first coordinate, the five-root hit probability is \(O(p^{-5+\omega})\). Else the full span of these short points has rank at most two: every \(j\)-fold wedge of vectors in the lattice is divisible coordinate-wise by \(q^{j-1}\) (all vectors are of the shape \(r(1,t,u,v)+qz\)), so the Voronoi volume count in ranks \(3,4\) is at most \(O(W^j/q^{j-1})=O(p)\). In rank two, projection of the plane to the first three coordinates either has rank 2 or rank 1. In rank 2, its basis wedge divided by \(q\) supplies a nonzero congruence normal of height \(O(p^{2-\omega})\) for the seed \((1,t,u)\) because one box point has unit first coordinate. In rank 1, the projected generator is a unit vector in the seed with norm at least \(p^\alpha\), while a primitive kernel basis vector on the last axis has length at least \(q\). Hence the planar covolume is at least \(qp^\alpha\), contradicting \(O(W^2/p^\omega)\). This leaves rank one, with primitive generator of height \(O(p^{3-\omega})\) and unit first coordinate. Its projection to the seed has rank at most one even when taking the span of **all** seed projections at this height, because any two seed lattice vectors have a wedge divisible by \(q\), whereas \(p^{2(3-\omega)}=o(q)\). The unit projection generator has norm at least \(p^\alpha\), so reading the projection and then the last coordinate gives at most \(O(p^{6-2\omega-\alpha})\) fifth ratios (with \(3-\omega-\alpha>0\) in the indicated choices).
+
+If the strong fourth seed has no good fifth read, choose two more targets from this last menu and use the exact final two-root divisor bound. Pay the four-root mark probability \(O(p^{-4+\eta})\). If there is a good fifth read, pay the five-root mark probability and the complete ordinary Hua bound instead. The four cases (no good triple, no strong fourth read, some good fifth read, no good fifth read) have expected true proper exponents
+\[
+              22-8\gamma-6\beta,\quad
+              13+\gamma+3k_4-5\beta,\quad
+              11+\omega-3\beta,\quad
+              24+\eta-4\omega-2\alpha-4\beta .
+\]
+Take \(\gamma=59/320,\ \eta=4/5,\ \alpha=6/5,\ \omega=141/80\). All four expressions equal five at \(\beta=207/80\), and each decreases at rate at least three above this value. The repeated-slot comparison and conditional positive-probability sampling in §1 complete the claimed true bound.
