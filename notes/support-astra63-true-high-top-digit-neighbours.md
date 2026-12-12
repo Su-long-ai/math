@@ -141,3 +141,24 @@ Equation (6) is local structure on the **same actual menu** with no cheating per
 [GitHub Actions 49006655770, job 150735735374](https://github.com/Su-long-ai/math/actions/runs/49006655770/job/150735735374) passed at `64a50325b18baa6bec2746e93a7b7c10cdde711e`. The finite fixture checks actual signed integer shift coefficients, both nested nonnegative grid identities, and the score-marked branch at two small primes, two cubics, and three prime/depth settings. Examples include \(811\) genuine \(p^2\)-divisible shifts versus \(159\) genuine \(p^3\)-divisible shifts (\(p=5\), pure cubic); the finite examples do not simulate the asymptotic low-fold hypothesis or prove the real-arc and large-prime claims.
 
 [Extended GitHub Actions 49008181846, job 150740662532](https://github.com/Su-long-ai/math/actions/runs/49008181846/job/150740662532) passed at `6a961812b707340c9d96798da5df75196be3aff5`: a nonpure cubic at (p=37) checks 2,880 exact digit/carry identities, 400 actual highest-digit strip witnesses, and a 71-slot real interval using 6,321 actual integer chord differences. The rational anchor phase is reduced exactly as an integer residue before using complex arithmetic. See the [global true correlation keys](support-astra63-global-fixed-high-correlation-keys.md) for a subsequent fixed-shift strengthening.
+
+
+## 6. A separate raw-digit obstruction to common short linear charts
+
+With \(M=n^{2+o(1)}\), \(E_+(X)\le n^{2+o(1)}\) and \(p\asymp P=n^\beta<n\), the following follows without a high-angle hypothesis. For each prime let \(\mathcal A_p\subset\mathbb F_p^\times\) be any menu with at most \(J\) multipliers **shared across the raw classes**. With \(1\le W\le p\), set
+\[
+ R_p=\#\{(x,y)\in X^2:x\ne y,\ p\mid x-y,\
+    |a(x-y)/p|_p\le W\text{ for some }a\in\mathcal A_p\},
+\]
+where \(|\cdot|_p\) is the least absolute residue. Uniformly for all such menus, at almost every \(p\)
+\[
+                   R_p\le \frac{n^2}{p}\sqrt{\frac{J W}{p}}\ n^{o(1)}.     \tag{7}
+\]
+This remains true if the maximizing menu is chosen after seeing \(p\) and all of \(X\). It is nontrivial when \(JW/p\) is power-small. To prove it for fixed \(J,W\), choose a menu attaining the maximum independently at each prime (a finite extremum). For that menu the possible true nonzero raw differences \(D=x-y\) at one \(p\) number at most \(O(JW(1+M/P^2))\): after dividing by \(p\) each multiplier permits \(O(W)\) residues modulo \(p\), and the physical quotient interval gives \(O(1+M/P^2)\) lifts. Every actual nonzero difference lies in only \(O(1)\) such prime lists, by its nonzero prime divisors. Thus Cauchy over the \((p,D)\) list, with true multiplicity \(r_{X-X}(D)\), gives
+\[
+              \sum_{p\asymp P} R_p
+                  \ll \sqrt{\#\{p\asymp P\}\,JW(1+M/P^2)\,E_+(X)} .
+\]
+Divide by the number of primes and apply Markov, absorbing logarithms. Dyadic \(J,W\) permit the uniform statement at almost every prime. This counts true roots rather than all positions in a modular rectangle.
+
+Consequently the number of actual raw classes with at least \((n/p)n^{-o(1)}\) roots whose lower digits \(u=(x-r)/p\bmod p\) all belong to one real arc of width \(W/p\) after any **one selected common-menu dilation** is at most \(p\sqrt{JW/p}\,n^{o(1)}\). The arc center and the multiplier from the menu can vary by row, since each such row supplies its complete off-diagonal pair count to (7). This rules out a plentiful common family of short real linear charts. It does not apply to unrelated private multipliers on every row, nor directly to a quadratic phase selected within a row as in (6).
