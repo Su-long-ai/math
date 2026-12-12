@@ -37,7 +37,7 @@ The \(p^6\) real three-root seed cost, the good three-hit probability and the un
 
 ## 3. Recycling the four denominators when the fifth reads fail
 
-Given a strong four-root seed, every bad fifth target lies in the rank-one menu proved previously. In particular there is a single rank-one pattern among the short unit vectors of the three-dimensional seed projection at radius \(O(p^{R_1})\), where \(R_1=\kappa-s-\omega\). It is single and determined by the seed: two independent projected vectors would have a nonzero bivector divisible by \(q\), contradicting \(p^{2R_1}=o(q)\). Its primitive generator \((r_1,z_1,z_2)\) has unit \(r_1\) and norm at least \(p^\alpha\). Multiplying each of the four remaining exact ratios by \(r_1\), each has a rational representative of numerator height \(O(p^{R_1})\) and denominator height \(O(p^\nu)\), \(\nu=R_1-\alpha>0\). In this representation both anchors and both extra seed scores have integer normalized labels. As \(p^{R_1+4\nu}=o(q)\), the five normalizations preceding this equality again give an exact rational signed sum to an integer for the four targets, not just a residual congruence. The denominators are coprime to \(q\).
+Given a strong four-root seed, every bad fifth target lies in the rank-one menu proved previously. In particular there is a single rank-one pattern among the short unit vectors of the three-dimensional seed projection at radius \(O(p^{R_1})\), where \(R_1=\kappa-s-\omega\). It is single and determined by the seed: two independent projected vectors would have a nonzero bivector divisible by \(q\), contradicting \(p^{2R_1}=o(q)\). Its primitive generator \((r_1,z_1,z_2)\) has unit \(r_1\) and norm at least \(p^\alpha\). Multiplying each of the four remaining exact ratios by \(r_1\), each has a rational representative of numerator height \(O(p^{R_1})\) and denominator height \(O(p^\nu)\), \(\nu=R_1-\alpha>0\). In this representation both anchors and both extra seed scores have integer normalized labels. As \(p^{R_1+4\nu}=o(q)\), these normalizations again give an exact rational signed sum to an integer for the four targets, not just a residual congruence. The denominators are coprime to \(q\).
 
 Read the two targets whose lcm is at most \(p^{5\nu/3}\), then apply the genuine last-two binary divisor bound. The four-root angular hit rate and independent lift factor now give exponent
 \[
@@ -55,3 +55,17 @@ For \(\delta>\gamma_*\) sufficiently close set \(\gamma=(\delta+\gamma_*)/2\), \
  \eta=2s-\alpha,\qquad \omega=\kappa+7\gamma-4-g .
 \]
 The other cases from the preceding theorem still apply: the all-one-\(\ell\)-class and all-bad-three cases have a strict margin below five, and a good fifth hit has expected exponent \(5-g\). With \(D_0=2-5\gamma+g\), expression (1) is \(5-(75/2)g\). With \(R_1=3-6\gamma+g\), (2) is \(5-(5/3)g\). Taking a fixed smaller loss for the divisor factors leaves a strict power saving in the ordinary exact moment. The same positive-probability raw-fibre selection yields the modular proper lower \(p^{5+\delta-\gamma}\) by the earlier arc proof, independently of these sharper exact arithmetic labels.
+
+
+## 5. Literal critical-height regression, separately from the asymptotic exponent
+
+[GitHub Actions run 48991206201/job 150685948356](https://github.com/Su-long-ai/math/actions/runs/48991206201/job/150685948356) passed on [source 03a21865](https://github.com/Su-long-ai/math/blob/03a21865fde62e82d0ebd05dbd5b6b889613e82a/experiments/astra63_fourth_digit_physical_alias_test.cpp). A sampled unit rotation and offset select only actual roots \(x>p^2/2\), at most one per nonzero raw residue mod \(p\); the same exact roots are reused in each reported count. The program samples phases and restricts to fibres with at least two available genuine lifts, then draws a genuine representative. Every counted octet has eight distinct roots.
+
+| \(p\) | \(\ell\) | Selected / eligible | Exact proper | Mod \(p^3\ell\) proper | Mod \(p^3\) proper |
+|---:|---:|---:|---:|---:|---:|
+| 53 | 11 | 38 / 38 | 0 | 6,928,128 | 13,350,528 |
+| 101 | 17 | 82 / 82 | 8,064 | 761,560,704 | 1,396,260,864 |
+| 149 | 23 | 120 / 124 | 44,928 | 5,146,979,328 | 10,241,702,784 |
+| 197 | 29 | 120 / 173 | 10,368 | 2,228,212,224 | 4,430,098,944 |
+
+The last two rows cap the retained roots at 120 to use compact exact disjointness masks. The modular proper count is respectively \(0.198,0.325,0.352,0.371\) times \(n^8/W\) in these four finite runs. The finite separations do not measure an asymptotic exponent; the proof above controls that exponent and the continuous parameter range near its endpoint.
