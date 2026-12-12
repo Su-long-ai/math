@@ -97,4 +97,26 @@ The same scatter bound holds on any fixed (record-independent) cyclic interval o
 
 There is no conclusion for the fixed \(j=0\) central winner, where this same family is exactly the original lag. There is also no small common integer alphabet or polynomial-height common denominator for the whole deformed roster: the proof controls each rational record and its real plus modular weights, not an unrestricted integer transfer.
 
+## 5. Two actual binary lag phases on the very same conserving deformation
+
+Let \(\ell_W\) be the original residue lag for a chosen two-slot cut \(W\) of the original four-root vertex, and define \(A_W,B_W,C_W,\kappa_W\) by the same restricted coefficient sums. For any of these cuts the new lag has the exact residue formula
+\[
+   E_{W,j}\equiv (v-u)[\kappa_W(v+u-1)+\ell_W]
+                   =\kappa_W\beta_h(r)+\ell_W\gamma_h(r),
+   \qquad \gamma_h(r)=v-u .
+\]
+Here \(\beta_h\) is the double-pole shape of §2, and \(\gamma_h=(D_0+(h-1)U)/D_0\) has a simple pole at each of the same two translated roots, since \(U\) is nonzero there. Both are weights of true equal-score deformed endpoints, not newly generated modular completions.
+
+The original native cut \(\{1,2\}\) has \(\ell_{12}=0\), and we retained \(\kappa_{12}\ne0\). At least one crossed cut \(\{1,3\}\), \(\{1,4\}\) has \(\ell_\times\ne0\) except for a power-small part of the same stock. Indeed if both crossed residues vanish, then the four individual score differences all vanish modulo \(p\), by the zero total and \(p\ne2\). There are at most \(3^4\) reduced targets of this kind per source, and \(\mu\) literal lifts per reduced target. Partition the remaining stock into two disjoint flags according to which crossed cut is selected.
+
+On either flag let \((a,b')\ne(0,0)\) be **any** Fourier pair modulo \(p\). Its combined rational phase is \(\widetilde\kappa\beta_h+\widetilde\ell\gamma_h\). If \(b'=0\) then \(\widetilde\kappa=a\kappa_{12}\ne0\); otherwise \(\widetilde\ell=b'\ell_\times\ne0\). Thus each phase has both translated poles, of order two or one. Two such functions with different \(r\) have unequal pole sets; with the same \(r\) they coincide only if both coefficients coincide. In all other cases the difference has a finite pole of order one or two (the two shapes have different orders). The Weil estimate is uniform in all nonzero Fourier pairs.
+
+When \(b'=0\) the equal-function fibre is bounded by §4. When \(b'\ne0\) it suffices to fix \(r\) and the old crossed lag \(\ell_\times\). The latter fixes the reduced value of \(g(Y_1)+g(Y_3)\), or \(g(Y_1)+g(Y_4)\), alongside the ordinary \(r\)-row on \(E_t\times E_s\). If this common affine set contains a curve, its closure hits infinity: the \(r\)-row forces a corner and equal pole orders. At that corner let \(q\) be the leading ratio of the second raw polar coordinate to the first. The crossed cubic equation gives \(q^3=-1\) or \(q^3=1\), respectively, while the \(r\)-row gives
+\[
+                  q^2=-\frac{P_1+\rho^2P_2}{P_3+\sigma^2P_4}.
+\]
+Thus \((P_1+\rho^2P_2)^3+(P_3+\sigma^2P_4)^3=0\). Exclude these nine nonzero fixed source polynomials by the ordinary unary gate; for example they are all nonzero at \((1,0,1,0)\) outside the excluded characteristic. Bézout then gives only \(O(1)\) reduced target fibres. Literal lifting and Cauchy apply just as in (1), with constants uniform in \((a,b')\). This gives true two-coordinate native phase scattering for every fixed nonzero Fourier pair under the same common preserving \(j\). It does not claim three independent coordinates or simultaneously pointwise bounds at every Fourier pair.
+
+In particular one may average the bounds over \((a,b')\in\mathbb F_p^2\). For any fixed nonnegative original weights bounded by one (normalizing by \(W_p\)), Parseval bounds the \(j\)-averaged squared mass of each residue-cell law of these two genuine deformed lags, summed over the cells of \(\mathbb F_p^2\), by \(O(\mu n^4/W_p+p^{-1/2}+p^{-2})\). A fixed old real phase of either true lag can instead be kept in the weights, with the same small physical error as in §2. This remains a deformed readout on the original ledger, not its central untransformed coefficient.
+
 **Provenance:** same-source native scatter and conserving Möbius/conic deformation. All cuts are made on the genuine original marked cells; no external submission.
