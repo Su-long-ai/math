@@ -72,8 +72,8 @@ def real_stock():
     assert F(P,0)==F(PP,0)==F(Y,0)==6561
     z0=F(Y,0)-Y[-1]**3
     assert not any(cross(P[:3],PP[:3]))
-    q0=sum(p*y*y for p,y in zip(P,Y))
-    q1=sum(p*y*y for p,y in zip(PP,Y))
+    q0=sum(p*y*y for p,y in zip(P[:3],Y[:3]))
+    q1=sum(p*y*y for p,y in zip(PP[:3],Y[:3]))
     assert q1==2*q0
     for U in permutations(Y[:3]):
         assert F(U,0)==z0
