@@ -73,3 +73,58 @@ The score count is no larger than this lattice-address count. For \(d'\ge2\), th
 Apply the [sharp cubic chart occupancy](https://github.com/Su-long-ai/math/blob/4beadcbca91d35538a0001db9ce9a0343ba31c78/checkpoints/original-all-sublog-rank-and-fixed-near-unit-width.md) to the resulting fixed-rank convex chart. In the two-score case choose one true representative for each remaining distinct sum and pigeonhole its first summand. At least \(n^{1-o(1)}\) distinct second summands are retained, and after a single score translation these are the required true cubic values in the same chart. This also works with the permanent anchor \(y_0\), since the occupancy theorem is invariant under a common score translation. Either version requires at least \(n^{3-o(1)}\) readings in the chart. Rank one is thus excluded except for a subpower bank. For \(d'\ge2\), (5) gives \(K\le n^{5\eta+o(1)}(HW/Q+W^2)n^{-3}\), allowing the fixed constants for dimension. Since \(\eta\) is arbitrary under the fixed margins, this proves (1).
 
 **Next falsifiable input.** At critical height, the original near-six high population supplies many genuine primitive frequency keys but their \(n^{1-o(1)}\) amplitudes alone need not place a subpower fraction of real roots inside a **power-narrow** strip. A bank above threshold in (1) with that stronger individual incidence would be excluded, even with unrelated centers and unrelated root subsets. No promotion from the existing original-octet or near-six amplitude supplier is used here.
+
+
+## 4. Continuous angle bank: power-width bound and rank-one stability
+
+The same proof gives a genuinely continuous version, with **no rational-denominator assumption**. Fix \(\alpha=n^{-\delta}\), \(\delta>0\). Let \(\Theta\subset\mathbb T\) be measurable and suppose that for each \(\theta\in\Theta\) some \(\alpha\)-arc contains \(\theta f(x)\bmod1\) for \(n^{1-o(1)}\) actual roots. The support can vary arbitrarily with \(\theta\) (or use \(n^{2-o(1)}\) distinct actual two-scores as above). Then
+\[
+                     \boxed{|\Theta|\le \alpha n^{-3+o(1)}.}     \tag{6}
+\]
+In particular, the condition \(|F(\theta)|\ge(1-c\alpha^2)|X|\) on a set \(X\) of \(n^{1-o(1)}\) roots implies (6), by the angular second moment and Markov. This holds at **any polynomial physical height**, not just \(M\asymp n^2\).
+
+There is moreover a rank-one alternative. If for some fixed \(\tau>0\)
+\[
+                       |\Theta|\ge n^{-3+\tau}\alpha^2,
+\]
+one can find \(n^{1-o(1)}\) of the actual roots with scores in a single **genuine integer AP** of length at most
+\[
+                         (\alpha/|\Theta|)n^{o(1)}.
+\]
+The selected angle bank \(\Theta'\subset\Theta\) has relative measure \(n^{-o(1)}\). For the same AP there is an integer stride \(d_0\ge1\) and an integer \(j=n^{o(1)}\) such that all of \(\Theta'\) lie within \(n^{o(1)}\alpha/H_C\) of some multiple of \(1/(j d_0)\), where \(H_C\) is the maximum absolute retained score relative to the physical anchor. No unproved convex approximation of the original Fourier level set is imposed.
+
+To prove this, repeat Sections 1–2 with \(e_\theta(y)=\theta(y-y_0)+k_\theta(y)\) in (2) and the bound \(C\alpha\) replacing \(CW/q\). The address \(k_\theta(y)\) remains an actual bounded integer. One can choose all supports measurably: given the finite score universe, choose the first score at an endpoint of an arc witnessing the threshold, choose centered nearest integers, and make an arbitrary fixed convention for equality at endpoints. Counting bank members is replaced by integrating their incidence indicator. The same finite contractions produce a subbank of measure \(\ge|\Theta|n^{-o(1)}\), then one common lattice index \(j\le n^\eta\) costs at most one further factor \(n^\eta\). In the quotient \(C',\Gamma'\) of Section 3 the actual dual functionals still lie in
+\[
+                  [-j,j]\pi+\epsilon_0(C')^*,\qquad
+                  \epsilon_0\ll j n^\eta\alpha.
+\]
+For each fixed dual vector, evaluating on one point with score of absolute value \(H_C\) confines \(\theta\) to a real interval of length \(O(n^\eta\alpha/H_C)\). Instead of invoking denominator spacing, multiply this length by the number of dual vectors from (4). It follows that
+\[
+ |\Theta|\ll
+     \frac{\alpha n^{3\eta+o(1)}}{|C'\cap\Gamma'|}
+                     (C_d n^{2\eta}\alpha)^{d'-1}.               \tag{7}
+\]
+Rank \(d'\ge2\) gives \(|\Theta|\le\alpha^2 n^{-3+5\eta+o(1)}\) by the cubic occupancy theorem. Rank one gives \(|\Theta|\le\alpha n^{-3+3\eta+o(1)}\), and if \(|\Theta|\) exceeds the rank-two threshold only rank one is possible. Rank one exactly means that the true score readout is \(d_0\) times the primitive integer coordinate, hence all retained genuine scores (with one fixed translation if required) belong to an AP of integer length \(O(H_C/d_0+1)\asymp|C'\cap\Gamma'|\). The first claim about AP length follows again from (7). The dual vectors are \(c_\theta\pi_0\) for integer \(c_\theta\), so evaluation on a maximal physical score gives the stated packet centered at \(-c_\theta/(j d_0)\). As \(\eta>0\) can be taken arbitrarily small under the stated margins, these bounds give (6) and the subpower formulation of the stability conclusion (equivalently, for each desired fixed loss choose \(\eta\) sufficiently small).
+
+This is an **amplitude-independent narrow concentration** bound, but not one for the entire near-six high-amplitude set: \(n^{1-o(1)}\) constructive interference can occur with no \(\alpha\)-arc capturing \(n^{1-o(1)}\) phases when \(\alpha\) is a fixed negative power.
+
+
+### Rank one disappears at critical height on a near-Sidon raw core
+
+Suppose in addition \(M\le n^{2+o(1)}\) and the **raw** additive energy satisfies
+\[
+ E_{\rm raw}(X)=|\{(x_1,x_2,x_3,x_4)\in X^4:x_1-x_2=x_3-x_4\}|
+                  \le n^{2+o(1)}.
+\]
+Then the same angle hypothesis gives the sharpened bound
+\[
+ \boxed{\quad |\Theta|\le n^{o(1)}\bigl(\alpha^2n^{-3}+\alpha n^{-6}\bigr).\quad} \tag{8}
+\]
+Indeed, if the terminating quotient has rank one, the selected \(n^{1-o(1)}\) actual roots all satisfy \(f(x)\equiv b\bmod d_0\). For every prime power \(p^a\Vert d_0\), factor \(f(T)-b\) in an algebraic closure of \(\mathbb Q_p\). If it vanishes at \(x\) modulo \(p^a\), at least one of its three factors \(x-\rho_i\) has valuation at least \((a-v_p(a_3))/3\), where \(a_3\ne0\) is the leading coefficient of \(f\). For each factor, its integer points are either empty or all in one residue class modulo \(p^{\max(0,\lceil(a-v_p(a_3))/3\rceil)}\); subtract two such points and use the ultrametric inequality. This also covers an exact root. CRT gives at most \(3^{\omega(d_0)}=n^{o(1)}\) physical progressions of common stride at least \(c_f d_0^{1/3}\). One such progression contains \(n^{1-o(1)}\) actual roots. Its difference set has cardinality at most \(O(1+M/d_0^{1/3})\), so raw Cauchy–Schwarz forces \(d_0=n^{o(1)}\).
+
+The selected raw roots have physical diameter at least \(n^{2-o(1)}\), again by raw Cauchy–Schwarz, now before restricting to the progressions. Their score diameter is at least \(n^{6-o(1)}\), since
+\[
+ f(x)-f(y)=(x-y)\left[\frac{a_3}{4}(x-y)^2+
+                     \frac{3a_3}{4}(x+y)^2+a_2(x+y)+a_1\right]
+\]
+and the last three terms inside the bracket are bounded from below after multiplying by \(\operatorname{sgn}(a_3)\) and completing a square. Thus \(H_C\ge n^{6-o(1)}\); a rank-one host has at least \(H_C/d_0\ge n^{6-o(1)}\) integer readings. Substitution into (7) proves the second term of (8). The \(d'\ge2\) proof of the first term is unchanged. This applies also when the score strip witnesses were supplied on true two-sums, by the same fixed-addend pigeonhole. It does not require a relation between the raw near-Sidon property and the amplitude cutoff.
