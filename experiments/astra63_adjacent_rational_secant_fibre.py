@@ -578,7 +578,7 @@ if __name__ == '__main__':
     # Actual one-reading geometries from the same true c and same target,
     # with positive source permutations. Check the purely real top-kernel
     # exceptional classification and the true one-anchor sublevel.
-    direct_triples=exceptional_triples=anchor_pairs=0
+    direct_triples=exceptional_triples=anchor_pairs=norm_samples=realized_false_reductions=0
     for k,P,X in regular_positive_examples:
         good_sources={}
         for V in permutations(P):
@@ -601,6 +601,26 @@ if __name__ == '__main__':
             if not any(u):
                 continue
             assert any(x>0 for x in u) and any(x<0 for x in u)
+            aa,bb,cc,dd=(x**3 for x in u)
+            LL=aa+bb-cc-dd
+            GG=(LL**2+4*aa*bb-4*cc*dd)**2-16*aa*bb*LL**2
+            # Directly check the norm obstruction whenever a projective
+            # point exists over a test base field; absence there is only a
+            # finite field check, not an algebraic-closure claim.
+            if norm_samples < 250:
+                for q in (5,7,11):
+                    pivot=next((j for j,x in enumerate(u) if x%q),None)
+                    if pivot is None:
+                        assert GG%q==0
+                        continue
+                    coord=[[z for z in range(q) if (z*z*u[pivot]-x)%q==0] for x in u]
+                    coord[pivot]=[1]
+                    exists=any(sum(z**3 for z in V)%q==0 for V in product(*coord))
+                    if exists:
+                        assert GG%q==0
+                        if GG:
+                            realized_false_reductions+=1
+                    norm_samples+=1
             assert all(sum(x*y for x,y in zip(row,u))==0 for row in R)
             up=tuple(x for x in u if x>0)
             um=tuple(x for x in u if x<0)
@@ -609,8 +629,10 @@ if __name__ == '__main__':
                 jj=tuple(i for i,x in enumerate(u) if x<0)
                 assert len({Q(sum(row[i] for i in ii),sum(row[j] for j in jj))
                             for row in R})==1
+                assert GG==0
                 exceptional_triples+=1
             else:
+                assert GG!=0
                 direct_triples+=1
         for U,V in combinations(good_sources,2):
             for j in range(4):
@@ -628,4 +650,6 @@ if __name__ == '__main__':
     assert direct_triples and exceptional_triples and anchor_pairs
     print(dict(true_positive_3_source_direct_fibres=direct_triples,
                true_positive_3_source_shared_ratio_fibres=exceptional_triples,
-               actual_anchor_3_tail_receiver_pairs=anchor_pairs))
+               actual_anchor_3_tail_receiver_pairs=anchor_pairs,
+               exact_top_norm_reduction_samples=norm_samples,
+               explicit_true_good_triples_bad_base_prime=realized_false_reductions))
