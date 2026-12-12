@@ -1,0 +1,18 @@
+name: Rational dyad-ratio and power contours
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - research/astra63-pte-independent
+    paths:
+      - '.github/workflows/original-rational-dyad-ratio-and-power-contours.yml'
+      - 'experiments/original_rational_dyad_ratio_and_power_contours.py'
+      - 'notes/original-rational-dyad-ratio-and-power-contours.md'
+permissions:
+  contents: read
+jobs:
+  exact-contours:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_rational_dyad_ratio_and_power_contours.py
