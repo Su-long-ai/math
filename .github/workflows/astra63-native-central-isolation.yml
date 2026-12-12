@@ -36,6 +36,7 @@ on:
       - experiments/check_astra63_exact_short_rational_guards.py
       - experiments/check_astra63_weighted_variation.py
       - experiments/check_astra63_xor_faces.py
+      - experiments/check_astra63_crt_unique_feature_receiver.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -77,3 +78,4 @@ jobs:
       - run: python3 experiments/check_astra63_exact_short_rational_guards.py
       - run: python3 experiments/check_astra63_weighted_variation.py
       - run: python3 experiments/check_astra63_xor_faces.py
+      - run: python3 experiments/check_astra63_crt_unique_feature_receiver.py
