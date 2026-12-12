@@ -327,7 +327,7 @@ def check_same_shore_literal():
     lift_reports=[]
     for p in (13,19,31,37,61,97,127,193,277):
         zz=next(x for x in range(2,p) if x**3%p==1)
-        L=(p*R)**4+1
+        L=(p*R)**40+1
 
         def close_crt(center,rp,rq):
             want=rq+R*((rp-rq)*pow(R,-1,p)%p)
@@ -361,7 +361,16 @@ def check_same_shore_literal():
             if len(set(TP+SP))!=8 or any(t%p in (0,s%p) for t,s in zip(TP,SP)):
                 continue
             retained.append(TP)
-        alphabet=set(SP)|{x for row4 in retained for x in row4}|{p*i for i in range(1,p+1)}
+        alphabet=set(SP)|{x for row4 in retained for x in row4}|{p*aux[0]*i for i in range(1,p+1)}
+        if p <= 31:
+            from itertools import combinations_with_replacement
+            for j in range(4):
+                cubes=[rs[j]**3 for rs in retained]
+                sums=[sum(t) for t in combinations_with_replacement(cubes,4)]
+                assert len(sums)==len(set(sums))
+        q1=aux[0]
+        phase_value=(63**3-42**3)*pow(10**3,-1,q1)%q1
+        numerator=pow(phase_value,-1,q1)
         menus=set()
         by_aux=[Counter(x%(p*qaux) for x in alphabet) for qaux in aux]
         for i,x in enumerate(SP):
@@ -373,7 +382,9 @@ def check_same_shore_literal():
             t1,t2,t3,t4=TP
             Xrow=(s2,s1,t1,t4)
             Yrow=(s4,s3,t3,t2)
-            assert score(Xrow,lambda x:x**3)+score(Yrow,lambda x:x**3)==0
+            v=score(Xrow,lambda x:x**3)
+            assert v+score(Yrow,lambda x:x**3)==0
+            assert numerator*v%q1==1
             old=(s2**3-t1**3)%p
             assert (old+s4**3-t3**3)%p==0
             _,_,_,lo,hi=row(Xrow)
