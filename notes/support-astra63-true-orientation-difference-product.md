@@ -303,31 +303,3 @@ It gives neither this cancellation for all fixed \(\delta>0\)
 nor any early secant menu or proof of the unrestricted upper.
 The use of true \(c\) fibres is important: it lets the late source
 reading be arbitrary without assuming two-root adaptation.
-
-For comparison one obtains a power saving for every \(\delta>0\)
-on the same old \(p\) match with an **independent, different**
-small-modulus score probe. Take \(q\asymp n^{\delta+\eta}\),
-\(0<\eta<\min(\delta,1-\delta)\), and a fixed nonzero Fourier
-multiplier \(u\bmod q\); the test phase is \(e_q(u D_P D_Q)\),
-where \(D_P=f(P_0)-f(P_1)\) and similarly for \(Q\), not the raw
-secant product above. Keeping the true \((c,t)\) fibres, a
-literal divisor average over \(q\) gives
-\[
- \sum_{i,a\bmod q}\#\{P\in i:D_P\equiv a\bmod q\}^2
-                      \ll L(W/q+n^4)
-\]
-on a typical bank, after removal of the \(O_f(1)\) raw
-nonmonotone equal-score exceptions if needed. Indeed a nonzero
-difference of true \(D\)'s has \(L\) prime visibility. For
-exact nonzero \(D\) equality, the ordered cubic chord has
-\(L\) representations (binary difference divisor). Sum over
-the two actual prefixes specifying such a common nonzero
-\(D\), with at most \(Ln^2\) choices, and bound complementary
-exact-pair-score correlation by \(T_4\); thus total \(Ln^4\).
-At \(D=0\) and injective scores the touched pair is literally
-equal-root; treat this separately or omit it in the probe.
-The finite one-dimensional Fourier norm \(\sqrt q\) and
-Cauchy over the true \(i\)'s now give \(L n^4\sqrt q=o(T_8/(Lp))\).
-This alternative probe is not a bound on the old native
-secant reading: the independent prime and the *score*
-difference in its operand are essential to this argument.
