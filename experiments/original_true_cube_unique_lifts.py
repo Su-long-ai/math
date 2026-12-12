@@ -120,6 +120,29 @@ def check(A, c, banks, p, use_score, require_proper=False):
             break
     if require_proper:
         assert candidate
+    # Sparse class-feature products B_y B_x, not a matrix of surrogate roots.
+    bp = {}
+    scales = {(q,r): (q*r)**.5/N for q,r in product(banks,repeat=2)}
+    for y,x in product(A,repeat=2):
+        if x == y:
+            continue
+        mat = defaultdict(float)
+        for k in banks:
+            if h[x]%k != h[y]%k:
+                continue
+            for q,r in product(banks,repeat=2):
+                if good[y][q,k] and good[x][k,r]:
+                    mat[q,h[y]%q,r,h[x]%r] += scales[q,k]*scales[k,r]
+        if mat:
+            bp[y,x] = mat
+    e2 = sum(z*z for v in bp.values() for z in v.values())
+    assert e2 > 0
+    # Force clipping on the very same counts even if K=256 is inactive.
+    clipden = p*(max(v for bins in by_lag.values() for t,v in bins)+1)
+    small_debt = sum(r[d]*N**4*z*clipden -
+                     sum(min(p*v*v, r[d]*N**4*v*clipden) for t,v in by_lag[d])
+                     for d,z in lags.items())
+    assert 0 < 4*small_debt <= (clipden**2)*(N**8)*T8
     # Weighted 4-cycle comparison at actual off-grid phases.
     av = sum(banks)/N
     err = 18*av**2*sum((sum(q for q in banks if (h[x]-h[y])%q == 0)/N)**2
@@ -128,6 +151,17 @@ def check(A, c, banks, p, use_score, require_proper=False):
         C = sum(z*exp(2j*pi*th*d) for d,z in lags.items()) / N**4
         F = sum(b[x]*exp(2j*pi*th*score[x]) for x in A)
         assert C.real + err + 1e-5 >= abs(F)**4/2
+        Z = defaultdict(complex)
+        Es = {x: defaultdict(complex) for x in A}
+        phase0 = {x: exp(2j*pi*th*score[x]) for x in A}
+        for (y,x),mat in bp.items():
+            for k, coeff in mat.items():
+                z = phase0[y]*coeff
+                Es[x][k] += z
+                Z[k] += z*phase0[x].conjugate()
+        e1 = sum(abs(z)**2 for v in Es.values() for z in v.values())
+        norm = sum(abs(z)**2 for z in Z.values())
+        assert abs(C - (norm-2*e1+e2)) <= 1.e-8*(norm+2*e1+e2)
     print(dict(n=len(A), c=c, h="score" if use_score else "raw", p=p,
                lost_offdiagonal=lost, T8=T8, ratio=round(T8/len(A)**5,3),
                cycles=stats['cycles'], bins=len(layer), proper=candidate,
