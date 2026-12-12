@@ -16,7 +16,7 @@ The ordinary raw divisor averaging controls the right-hand side for fixed \(k\).
 On p-adic units put \(\Lambda_p(z)=\log(z^{p-1})\in p\mathbb Z_p\). It is an additive homomorphism on the multiplicative units. In particular for \(u\in p\mathbb Z_p\),
 \(\Lambda_p(z(1+u))-\Lambda_p(z)=(p-1)\log(1+u)\). Reduction mod \(p^k\) is well-defined on \((\mathbb Z/p^k)^\times\); the word uses \(\Lambda_p/p\) evaluated at the four actual ratios \((g_i-\zeta)/(h_i-\zeta)\), with true nonunit holes omitted.
 
-Choose a vector of coefficients with each **effective target coefficient** \(b_i\in\{0,\dots,p-1\}\), at least one nonzero, and an arbitrary \(c\bmod p^k\). Here the effective coefficient includes the fixed sign from whether the target replaces the numerator or denominator in a slot. Choose the word character accordingly. These may depend on the real owner and old prime but not on the anchors. The restriction on the coefficients is used: equality of two used residues modulo \(p\) must give equality of the actual coefficient, so the argument does not claim uniformity over arbitrary characters of the entire deep word space. Let \(S_U\) be the normalized sum over the \(d_U\) true target records, with any predeclared weights of modulus \(\le1\), testing the character of this word and the ordinary phase
+Choose arbitrary effective target coefficients \(b_i\bmod p^{k-1}\), with at least one a unit, and arbitrary \(c\bmod p^k\). The effective coefficient includes the fixed sign from whether the target replaces the numerator or denominator in a slot. The coefficients may depend on the real owner and old prime but not on the anchors. The estimate is uniform for each one of these characters; no simultaneous sum over all characters is asserted. Let \(S_U\) be the normalized sum over the \(d_U\) true target records, with any predeclared weights of modulus \(\le1\), testing the character of this word and the ordinary phase
 \[
                 e\left(\frac{c\zeta(g_j-h_j)}{p^k}\right).
 \]
@@ -30,27 +30,41 @@ Pair two actual targets in \(|S_U|^2\), letting \(D\) be the difference of their
         [\Lambda_p(x_i-z)-\Lambda_p(y_i-z)]+cDz
                   \pmod {p^k} .
 \]
-All active score residues at each target are distinct. Omit their bounded number of actual holes. Pair the active shallow poles by equal residues and coefficients only when all such poles agree on the two sides. Otherwise, changing \(z\) by \(p^{k-1}u\) makes the exponent change by \(p^{k-1}u\) times a nonzero rational function of \(\alpha=z\bmod p\): it is a fixed sum of simple poles with the nonzero unmatched signed coefficients, plus the constant \(cD\bmod p\). The modulus \(p\) determines the coefficient; the full sum over this top digit vanishes unless \(\alpha\) is one of its \(O_k(1)\) roots. The same conclusion holds if the poles match but \(p\nmid cD\), by the constant term alone. 
+All active score residues at each target are distinct. Omit their bounded number of actual holes. Group the terms by each actual shallow pole \(r\) in the union of the two active score-residue lists. Each grouped term is
+\[
+ A_r\Lambda_p(x_r-z)-B_r\Lambda_p(y_r-z)
+    =(A_r-B_r)\Lambda_p(y_r-z)
+       +A_r[\Lambda_p(x_r-z)-\Lambda_p(y_r-z)].
+\]
+If one side is absent set its coefficient to zero and set its score equal to the present score in this equality only. Both scores reduce to \(r\); no added score is counted as a root. Use coefficient representatives \(0,\dots,p^{k-1}-1\), and define
+\[
+ s=\min\left(k,\ v_p(cD),\
+          \min_r v_p(A_r-B_r),\
+          \min_r v_p(A_r(x_r-y_r))\right).
+\]
+This grouping includes unmatched unit poles as \(s=0\); it also retains all unmatched nonunit poles and higher coefficient differences. In particular equal shallow coefficients need not be equal deep coefficients.
 
-Now suppose that active shallow poles are paired with genuinely equal coefficients and \(p\mid cD\). Reorder the paired terms in the difference. Let
+If \(0\le s\le k-2\), set \(m=k-s-1\ge1\). Replace \(z\) by \(z+p^m u\). For a paired pole the ratio of the new quotient \((x_r-z-p^m u)/(y_r-z-p^m u)\) to the old quotient differs from one by exactly
 \[
-     s=\min\left(k,\ \min_{i\ {\rm active}}v_p(x_i-y_i),\
-                       v_p(cD)\right) .
+ \frac{p^m u(x_r-y_r)}
+ {(x_r-z)(y_r-z)(1-p^m u/(y_r-z))}.
 \]
-If \(1\le s\le k-2\), set \(m=k-s-1\ge1\). When \(z\) is replaced by \(z+p^m u\), the ratio of the new quotient \((x_i-z-p^m u)/(y_i-z-p^m u)\) to the old quotient differs from one by exactly
+For a single logarithm of \(y_r-z\), its argument ratio is \(1-p^m u/(y_r-z)\). Their higher logarithm terms cannot contribute at depth \(k\), since the effective leading valuations are at least \(s+m=k-1\) and the argument perturbations themselves are at least \(p\)-divisible. The exact change in the exponent modulo \(p^k\) is therefore
 \[
-       \frac{p^m u(x_i-y_i)}
-       {(x_i-z)(y_i-z)(1-p^m u/(y_i-z))}.
+ p^{k-1}u\left((p-1)\sum_r\left[
+      -\frac{(A_r-B_r)/p^s}{r-\alpha}
+      +\frac{A_r(x_r-y_r)/p^s}{(r-\alpha)^2}
+                  \right]+\frac{cD}{p^s}\right),\qquad
+                         \alpha=z\bmod p .
 \]
-Reducing its logarithm mod \(p^k\), the corresponding change in the whole exponent is
-\[
-    p^{k-1}u\left((p-1)\sum_i
-          \frac{b_i (x_i-y_i)/p^s}{(r_i-\alpha)^2}
-                         +\frac{cD}{p^s}\right) \pmod{p^k},
-\]
-where \(r_i=x_i\bmod p=y_i\bmod p\) for the paired pole. This formula works when a paired depth discrepancy vanishes: it contributes zero to the displayed coefficient. Distinct poles and the definition of \(s\) guarantee a nonzero rational function. Thus the sum over the **actual probe digit** at place \(m\) again vanishes off boundedly many first digits. In particular at \(k=3,s=1\) this removes the complete middle probe digit by an explicitly nonzero second-order pole. No actual target is completed over its missing digits.
+The terms at one pole have different pole orders; different poles also cannot cancel. By the definition of \(s\) this rational function is nonzero, possibly a nonzero constant. Thus the complete sum over the **actual probe digit** at place \(m\) vanishes off boundedly many first digits, no matter what the other digits are. In particular the original \(k=3,s=1\) case removes the complete middle probe digit and permits its simple and double poles simultaneously. No actual target is completed over its missing digits.
 
-If \(s=k-1\), all higher digits of \(z\) are irrelevant and the reduced exponent is an ordinary additive character of a sum of simple poles in \(\alpha\), together with the linear term \(cD\alpha/p^s\). At least one of these terms is nonzero. A simple finite pole or a simple pole at infinity prevents Artin–Schreier degeneracy, so the complete one-variable sum is \(O_k(\sqrt p)\) by the additive Weil bound. Finally if \(s=k\), the test is constant. In these last two cases each fixed first target has at most \(O(L B_1 B_{k-1})\) and \(O(L B_1 B_k)\) possible second targets respectively, by reading a single paired actual score at the indicated depth. Consequently
+If \(s=k-1\), then every \(A_r-B_r\) is zero as a chosen representative difference. Higher digits of \(z\) are irrelevant, and direct first-order expansion in \(x_r-y_r\) reduces the exponent mod \(p^k\) to \(p^{k-1}\) times
+\[
+                  (p-1)\sum_r
+       \frac{A_r(x_r-y_r)/p^s}{r-\alpha}+\frac{cD}{p^s}\alpha .
+\]
+A simple finite pole or a simple pole at infinity prevents Artin–Schreier degeneracy, again by the definition of \(s\), so the complete ordinary additive one-variable sum is \(O_k(\sqrt p)\) by the Weil bound. If \(s=k\), the test is constant. Fix any active unit coefficient of the first target. In either of these two cases the second target must have an actual paired score at the same shallow pole and the same depth-\(s\) score residue. The respective true partner cost is thus \(O(L B_1 B_{k-1})\) and \(O(L B_1 B_k)\), using \(B_k\) in the constant case. Consequently
 \[
  \mathbb E_{\zeta\ {\rm uniform}\bmod p^k}|S_U(\zeta)|^2
  \ll_k p^{-1}+

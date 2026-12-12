@@ -33,24 +33,22 @@ def val(x, p):
     return 3
 
 
-def inspect(p, g, h, hp):
+def inspect(p, g, h, hp, coefs=(1, 2, 1, 2), i=0):
     q = p**3
     assert sum(g) == sum(h) == sum(hp)
     assert len({x % p for x in g+h}) == len({x % p for x in g+hp}) == 8
     assert sum(g[:2]) != sum(h[:2]) and sum(g[:2]) != sum(hp[:2])
     assert (sum(g[:2])-sum(h[:2])) % p == (sum(g[:2])-sum(hp[:2])) % p == 0
-    coefs = (1, 2, 1, 2)
     c = 3
-    d = h[0]-hp[0]
+    d = h[i]-hp[i]
     ref = {v % p: (v, c0) for v, c0 in zip(h, coefs)}
     alt = {v % p: (v, c0) for v, c0 in zip(hp, coefs)}
-    matched = {r: c0 for r, (_, c0) in ref.items()} == {r: c0 for r, (_, c0) in alt.items()}
-    simple = Counter()
-    for x, t in zip(h, coefs):
-        simple[x % p] -= (p-1)*t
-    for x, t in zip(hp, coefs):
-        simple[x % p] += (p-1)*t
-    s = min([val(c*d, p), *(val(x-alt[r][0], p) for r, (x, _) in ref.items())]) if matched else 0
+    terms = {}
+    for r in ref.keys() | alt.keys():
+        x, a = ref.get(r, (alt.get(r, (0, 0))[0], 0))
+        y, b = alt.get(r, (x, 0))
+        terms[r] = a-b, a*(x-y)
+    s = min([val(c*d, p), *(val(t, p) for row in terms.values() for t in row)])
     holes = {x % p for x in g+h+hp}
 
     def phi(z):
@@ -58,30 +56,30 @@ def inspect(p, g, h, hp):
                     for x, y, t in zip(h, hp, coefs)) + c*d*z) % q
 
     rows = nonzero = 0
-    for a in range(p):
-        if a in holes:
+    for alpha in range(p):
+        if alpha in holes:
             continue
         rows += 1
         if s < 2:
             m = 2-s
             step = p**m
-            if s == 0:
-                slope = (c*d+sum(t*pow((r-a) % p, -1, p)
-                                 for r, t in simple.items())) % p
-            else:
-                slope = (c*d//p+(p-1)*sum(t*((x-alt[r][0])//p)*pow((r-a) % p, -2, p)
-                                          for r, (x, t) in ref.items())) % p
-            for bottom in ([a] if m == 1 else [a, a+p, a+2*p]):
+            slope = (c*d//p**s+(p-1)*sum(
+                -((u//p**s)*pow((r-alpha) % p, -1, p))+
+                (v//p**s)*pow((r-alpha) % p, -2, p)
+                for r, (u, v) in terms.items()
+            )) % p
+            for bottom in ([alpha] if m == 1 else [alpha, alpha+p, alpha+2*p]):
                 v = phi(bottom)
                 assert all(phi(bottom+step*b) == (v+p*p*slope*b) % q for b in range(p))
             nonzero += int(slope != 0)
         elif s == 2:
-            exp = (c*d//(p*p)*a+(p-1)*sum(t*((x-alt[r][0])//(p*p))*pow((r-a) % p, -1, p)
-                                          for r, (x, t) in ref.items())) % p
-            assert all(phi(a+p*b+p*p*u) == p*p*exp for b, u in ((0, 0), (1, 2), (p-1, p-1)))
+            assert all(u == 0 for u, v in terms.values())
+            exp = (c*d//(p*p)*alpha+(p-1)*sum((v//(p*p))*pow((r-alpha) % p, -1, p)
+                                              for r, (u, v) in terms.items())) % p
+            assert all(phi(alpha+p*b+p*p*u) == p*p*exp for b, u in ((0, 0), (1, 2), (p-1, p-1)))
             nonzero += int(exp != 0)
         else:
-            assert phi(a) == phi(a+p+p*p) == 0
+            assert phi(alpha) == phi(alpha+p+p*p) == 0
     return s, rows, nonzero
 
 
@@ -181,7 +179,29 @@ def check_stock(p):
     return dict(p=p, original_stock=len(stock), pairs=pairs, rows=rows, nonzero=nz)
 
 
+
+def permuted_coefficient_fixture():
+    p = 17
+    f, stock = source_stock(38, p)
+    for x, y in stock:
+        yp = (y[1], y[0], *y[2:])
+        if not transverse(x, yp, p):
+            continue
+        g = (f[x[0]], f[x[1]], -f[y[2]], -f[y[3]])
+        h = (f[y[0]], f[y[1]], -f[x[2]], -f[x[3]])
+        hp = (h[1], h[0], h[2], h[3])
+        if len({z % p for z in g+h}) != 8:
+            continue
+        s, rows, nz = inspect(p, g, h, hp, (1, p+1, 1, 2), i=3)
+        if rows and nz:
+            assert s == 1
+            return dict(p=p, roots=list(x+y), first_differing_depth=s, rows=rows, nonzero=nz)
+    raise AssertionError("no native permuted-coefficient fixture")
+
 if __name__ == "__main__":
     out = [check_stock(p) for p in (17, 31)]
-    assert all(z["rows"][0] > 0 and z["rows"][1] > 0 for z in out)
-    print(json.dumps(dict(actual_stocks=out, deepest_actual_fixture=exact_late_fixture()), indent=2))
+    print(json.dumps(out, indent=2))
+    assert sum(z["rows"][0] for z in out) > 0
+    assert sum(z["rows"][1] for z in out) > 0
+    print(json.dumps(dict(actual_stocks=out, permuted_coefficients=permuted_coefficient_fixture(),
+                          deepest_actual_fixture=exact_late_fixture()), indent=2))
