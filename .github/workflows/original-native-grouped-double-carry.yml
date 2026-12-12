@@ -1,0 +1,17 @@
+name: Original one-colour double-carry supplier
+on:
+  push:
+    paths:
+      - "checkpoints/original-native-grouped-double-carry-supplier.md"
+      - "experiments/original_native_grouped_double_carry.py"
+      - ".github/workflows/original-native-grouped-double-carry.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_native_grouped_double_carry.py
