@@ -57,3 +57,20 @@ with \(n^2\) replacing \(E_{\rm raw}\) on the even family. Haar and coprimality 
 
 
 For completeness the union of **all even powers** and the **odd powers \(q\le n\)** has the unconditional \(Ln^2\) bound. On a dyad \(q\asymp Q\) the \(j=0\) square-congruence selector from the [one-chord quotient core](https://github.com/Su-long-ai/math/blob/92311df9b01ae1110825080c9fc842b51a4e2159/notes/support-native-one-chord-quotient-core-veto.md) applies verbatim to the integer \(q\) in place of its ordinary prime: after fixing \(t\mid s'\) the equation is \(3(u+v)^2+t^2+4\kappa=(4s'/t)q\), the short square-congruence estimate is identical, and each actual nonzero score has only subpower-many such integer divisors. The \(j=0\) discarded mass is thus \(Ln(1+Q/B)\) for quotient cap \(L(1+B)\). The same dyadic summation of the [first-power argument](https://github.com/Su-long-ai/math/blob/14891034/checkpoints/original-first-power-prime-chord-gram-and-octet-cost.md) gives \(L(n^2+nQ)\) on that bank, with the other branches here already paid by \(Ln^2\). Sum the quotient vectors dyadically for \(q\le n\), then add the independently paid even family. This extra union statement needs no bound on \(E_{\rm raw}\). 
+
+
+## Arbitrary base shifts and a measured dilation-expansion corollary
+
+All Bessel assertions permit independently chosen real origins \(\sigma_{p,k}\), replacing \(Z(p^k t)\) by \(Z(p^kt+\sigma_{p,k})\). In the exact Gram every Fourier coefficient only picks up a unit complex phase; absolute Gram entries remain majorized by the unshifted positive ones. The same is true when the test is a measurable subset of the original band. In particular (3) holds with
+\[
+               |\Omega\cap[p^k\cdot+\sigma_{p,k}]^{-1}\Omega|
+                         \ge \alpha\mu
+\]
+for choices of \(\sigma_{p,k}\) made after seeing \(\Omega\). Choosing one shift per power is free; arbitrary source-dependent choices within a fixed power are not.
+
+For any finite bank of live \(q\), let \(U_q\) be the measure of the true support of \(\sigma\mapsto|\Omega\cap[q\cdot+\sigma]^{-1}\Omega|\), or any upper bound for it such as outer measure \(|\Omega-q\Omega|\). The overlap integrates to \(\mu^2\), so an adaptive origin has overlap \(\gg\mu^2/U_q\). On powers with \(U_q\ll \mu V^2/r_0\) (sufficiently small absolute constant), the same duality gives
+\[
+            \sum_q \frac{1}{U_q^2}\ll
+                 \frac{L E_{\rm raw}}{\mu^3V^4}
+\]
+or \(Ln^2\) in the numerator on the unrestricted even family. This is a genuine expansion cost for the **same** actual level set under independently selected deep dilations. It supplies no lower on the number of powers with small \(U_q\).
