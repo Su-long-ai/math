@@ -124,3 +124,58 @@ if __name__ == "__main__":
         if found:
             assert len(set(found[3]+found[4]))==8
             break
+
+
+    # Verify the exact symbolic-p digit identities on a very large integer from
+    # the admissible prime progression. No primality claim for this algebra check.
+    from fractions import Fraction
+    from math import gcd, lcm
+    L, x = 1, 3
+    for _ in range(5):
+        L, x = 3*L+4*x, 2*L+3*x
+    assert (L,x)==(17631,12467) and x%13==0
+    m=x//13
+    U=(24*m,10*m,-10*m,-24*m)
+    V=(L+5,L-5,-L+3,-L-3)
+    dp=lambda s: sum(z**s for z in U)-sum(z**s for z in V)
+    assert len(set(U+V))==8 and (dp(1),dp(2),dp(3))==(0,0,-96*L)
+    assert dp(4)==8*(28322*m**4-11492*m*m+546)
+    B=Fraction(-dp(4),2*dp(3))
+    A,D=B.numerator,B.denominator
+    assert B>4*max(abs(z) for z in U+V)**2
+    tau=24*m+1
+    forbidden=-3*(B-2*tau)/2
+    c,d=forbidden.numerator,forbidden.denominator
+    g=gcd(A,d)
+    r0=c%g or g
+    while gcd(r0,A)!=1:
+        r0+=g
+    k=((c-r0)//g)*pow(A//g,-1,d//g) % (d//g) if d//g>1 else 0
+    mod=lcm(A,d)
+    r=(r0+A*k)%mod
+    assert gcd(r,mod)==1
+    N0=10**9
+    while True:
+        p=r+N0*mod
+        N0+=1
+        if gcd(p,D*d)==1:
+            break
+    assert (p-r0)%A==0 and (p-c)%d==0
+    fp=c*pow(d,-1,p)%p
+    assert fp>3*(p//8)
+    X=lambda z:D*z*z+A*z
+    Z=lambda S,j:sum(X(z)**j for z in S)
+    assert Z(U,1)==Z(V,1) and Z(U,2)==Z(V,2) and Z(U,3)!=Z(V,3)
+    t=1+4*(p-r0)//A
+    lam=D*(1-Fraction(4*r0,A))
+    def digit(z):
+        i=tau+z
+        assert 1<=i<=p//8
+        target=lam*(z*z+B*z)
+        return 4*p*i+(target.numerator*pow(target.denominator,-1,p)%p)
+    for W in (U,V):
+        assert tuple(digit(z) for z in W)==tuple(4*p*tau+t*X(z) for z in W)
+    assert len({digit(z) for z in U+V})==8
+    got=sum(digit(z)**3 for z in U)-sum(digit(z)**3 for z in V)
+    assert got==t**3*(Z(U,3)-Z(V,3)) and got!=0
+    print("Pell infinite-family exact symbolic-p remainder:",L,m,A,D,d,mod,p)
