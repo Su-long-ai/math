@@ -1330,11 +1330,10 @@ def angular_harmonics_of_literal_replacement_regression():
             dhprime=sum(3*x*x for x in P[:2])-sum(3*x*x for x in Q[:2])
             assert dhprime%p
             for k in (1,2,3):
-                limit=Counter((k*(d0-G)+z)%p3 for G,z in product(Gset,zset)
-                              if (k*(d0-G)+z)%p2==0)
+                wanted=(-k*p2*j*dhprime)%p3
+                assert wanted%p2==0
                 compatible=sum(bool(zmod[(k*(G-dh))%p3]) for G in Gset)
-                if compatible:
-                    assert limit[(-k*p2*j*dhprime)%p3]>0
+                assert compatible==sum(bool(zmod[(wanted-k*(d0-G))%p3]) for G in Gset)
                 assert abs(dh)>max(map(abs,zset))+max(map(abs,Gset))
                 assert not any(k*(G-dh) in zset for G in Gset)
                 q3.append((p,j,k,compatible))
