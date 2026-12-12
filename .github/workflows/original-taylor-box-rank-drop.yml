@@ -1,0 +1,16 @@
+name: Taylor score box rank drop
+on:
+  push:
+    branches: ['research/astra63-sparse-lifting']
+    paths:
+      - 'experiments/original-taylor-box-rank-drop.py'
+      - '.github/workflows/original-taylor-box-rank-drop.yml'
+permissions:
+  contents: read
+jobs:
+  exact-integer-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original-taylor-box-rank-drop.py
