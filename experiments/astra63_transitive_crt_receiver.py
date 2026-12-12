@@ -569,6 +569,78 @@ def independent_prime_comb(c,primes,K):
             "genuine_joint_grid_amplitudes":shifts}
 
 
+
+def reduced_three_slot_secant_jets(p,b):
+    inv3=pow(3,-1,p)
+    tau=b*inv3 %p
+    def dot(x,y): return sum(a*c for a,c in zip(x,y))%p
+    def powers(v,k): return tuple(x**k %p for x in v)
+    checks=special=nonpure=0
+    for w1,w2 in product(range(1,p),repeat=2):
+        W=(1,w1,w2)
+        ws=powers(W,2)
+        if sum(powers(W,3))%p:
+            continue
+        D=tau*sum(W)%p
+        kept=0
+        for s0,s1 in product(range(1,p),repeat=2):
+            s2=(-s0*w1**0-s1*w1*w1)*pow(w2*w2,-1,p)%p
+            P=(s0,s1,s2)
+            assert dot(P,ws)==0
+            P2=powers(P,2)
+            A=dot(P2,W)
+            C=sum(x**3+b*x for x in P)%p
+            if A*(A+D)*C%p==0:
+                continue
+            ss=sum(P)%p
+            E=sum(powers(P,3))%p
+            PW=tuple(a*t%p for a,t in zip(P,W))
+            i,j=next((i,j) for i,j in [(0,1),(0,2),(1,2)]
+                     if (ws[i]*PW[j]-ws[j]*PW[i])%p)
+            det=pow((ws[i]*PW[j]-ws[j]*PW[i])%p,-1,p)
+            for h in range(p):
+                u=-(h*(A+D)+2*D)*pow(2*A%p,-1,p)%p
+                U=tuple(u*x%p for x in P)
+                U2=powers(U,2)
+                k0=(tau*(1+2*h)*ss-(1+h)*C)%p
+                f2=(-u*u*A-D)%p
+                q2=-(dot(P,U2)+h*dot(P2,U)+tau*(h+2)*sum(U)+k0)*pow(2,-1,p)%p
+                V=[0,0,0]
+                V[i]=((f2*PW[j]-q2*ws[j])*det)%p
+                V[j]=((ws[i]*q2-PW[i]*f2)*det)%p
+                assert dot(ws,V)==f2 and dot(PW,V)==q2
+                zeros=0
+                special+=bool(D and (u*u*A+2*D)%p==0)
+                nonpure+=bool(D)
+                for alpha in range(p):
+                    d0=(alpha*alpha*A+D)%p
+                    if not d0:
+                        continue
+                    v0=(alpha*u*A+D)%p
+                    h1=(-2*v0*pow(d0,-1,p))%p
+                    beta=(C-alpha**3*E-b*alpha*ss)*pow(3*d0%p,-1,p)%p
+                    T=tuple((alpha*x+beta*w)%p for x,w in zip(P,W))
+                    assert sum(x**3+b*x for x in T)%p==C and dot(T,ws)==0
+                    k1=(tau*(1+2*h1)*sum(T)-(1+h1)*C)%p
+                    assert (2*sum(t*w*u0 for t,w,u0 in zip(T,W,U))+h1*dot(powers(T,2),W)
+                            +tau*(h1+2)*sum(W))%p==0
+                    actual=(2*sum(t*w*v for t,w,v in zip(T,W,V))+dot(T,U2)
+                            +h1*dot(powers(T,2),U)+tau*(h1+2)*sum(U)+k1)%p
+                    pred=(beta*(-u*u*A-D+2*h1*v0)+u*(h1*alpha**2-alpha*h)*E
+                          +u*tau*((h1+2)-alpha*(h+2))*ss
+                          +2*alpha*tau*(h1-h)*ss+(alpha*(1+h)-1-h1)*C)%p
+                    assert actual==pred
+                    zeros+=not actual
+                    checks+=1
+                assert zeros<=5
+            kept+=1
+            if kept>=12:
+                break
+    assert checks>0
+    return {"p":p,"linear_term":b,"direct_second_jets":checks,
+            "nonpure_first_jets":nonpure,"nonpure_special_double_pole_cases":special}
+
+
 def explicit_carry():
     # Two independent actual cube identities: 1729 and 8^3*39312.
     # The shallow q=5 matching is one cycle, not the two taxicab pairings.
@@ -601,6 +673,8 @@ def main():
     translated=translated_primitive_grid(pure,307,raw)
     endpoints=[grid]+[primitive_grid_endpoints(f,p)[1] for f,p in [(pure,101),(other,101),(other,307),((2,3,-5,2),307)]]
     print(json.dumps({"crt":reports, "primitive_grid_endpoints":endpoints, "translated_primitive_grid":translated,
+                      "three_slot_secant_jets":[reduced_three_slot_secant_jets(p,b)
+                                                 for p,b in [(17,0),(17,2),(19,-9),(23,4)]],
                       "independent_prime_combs":[independent_prime_comb(pure,(11,17),4),
                                                  independent_prime_comb(other,(5,7,11),1)],
                       "primitive_reservoirs":[primitive_reservoir(pure,101,10),
