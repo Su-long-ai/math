@@ -61,3 +61,30 @@ Under the critical raw assumptions, [real-arc dispersion](https://github.com/Su-
 Within the previously authorized ordinary native window at \(p\), any one of these actual shifts is eligible for the [true signed single-slot supplier](https://github.com/Su-long-ai/math/blob/7b925eb6/checkpoints/original-extremal-shore-expansion-and-physical-deficit.md#4-positive-signed-signals-on-genuinely-crossed-and-individual-raw-lags-not-solely-the-marked-lag), which uses the original balanced octets at \(p\). Sufficiently small fixed-power submenus at the same \(p\) can be specified before choosing the [early raw anchors](https://github.com/Su-long-ai/math/blob/2801fd55/checkpoints/original-early-raw-anchor-code-on-native-crossed-signals.md), within its stated finite list budget. This supplies genuine nonzero \(p^{h+1}\)-keys at a fixed real level; it does **not** identify a true source-dependent secant parameter, and cannot relabel a primitive \(p^{h+1}\)-shift as a shallow \(1/p\)-shift. In particular the known small-prime displacement cancellation does not contradict these new winners, since it acts within fixed lower numerator digits.
 
 The proof uses no unproved extension of the one-step Fourier graph to infinite iteration. All packings and pair counts are on one finite mathematical angle grid with exact continuous readback.
+
+
+## 4. Simultaneous true deep phase erasure on the original shallow matching ledger
+
+Here specialize to \(h=2\), \(2/3<\beta<1\), near-sixth \(T_8\ge n^{6-o(1)}\), and the original native same-prime transverse ledger \(\mathcal L_p\) of [the early raw-anchor theorem](https://github.com/Su-long-ai/math/blob/2801fd55/checkpoints/original-early-raw-anchor-code-on-native-crossed-signals.md). Write its degrees \(d_U\), total \(W\), and assume the verified score-residue degree cap \(C_{\rm fib}\) uniformly for a fixed \(U\) and a specified target single-score residue. This cap can be taken as \(C_{\rm fib}\le n^{2-2\beta+\varepsilon+o(1)}\) with any sufficiently small *fixed* slack \(\varepsilon>0\), by choosing the native filter margin small enough, while \(W\ge T_8/p\) up to subpowers. The numerical slack required below is \(\varepsilon<2(1-\beta)\). If keeping Kummer words, use the old split-prime choice \(p\equiv1\bmod3\). The additive result alone does not require splitting.
+
+At the same typical \(p\), a genuinely sampled independent ordered raw pair gives the physical anchor \(\zeta=f(a)-f(b)\). Its distribution \(\sigma\) modulo \(p^3\) satisfies
+\[
+               \|\sigma\|_2^2\le n^{-2+o(1)}.                             \tag{3}
+\]
+Indeed, collision of two such residues means an actual difference \(D\in(2S-2S)\cap p^3\mathbb Z\), of which there are \(n^{o(1)}\), and any particular exact \(D\) has probability at most \(T_4/n^4=n^{-2+o(1)}\). Thus the cost to transfer a uniform \(\mathbb Z/p^3\)-anchor bound to a genuine anchor is at most \(\sqrt{p^3}\|\sigma\|_2\le B^{1/2} n^{o(1)}\).
+
+Let finitely many bounded complex test weights on \(\mathcal L_p\) be specified before the anchors, e.g. the true signed functions at a fixed small-power submenu of the nonzero \(H\)-keys in (1). For a single designated raw chord \(\delta_i\), apply the old word Fourier expansion, but use the actual deep shift
+\[
+                 s_{\bf a}=\sum_j a_j\zeta_j/p^3\bmod1,
+             \qquad a_j\in\{-1,0,1\},\quad {\bf a}\ne0.
+\]
+Freeze all anchor variables except one with \(a_j\ne0\) and at fixed \(U\) expand the square of the normalized \(V\)-sum. Except for at most \(C_{\rm fib}\) other targets per reference \(V\), the chord difference \(\delta_i(V)-\delta_i(V')\) is nonzero modulo \(p\). For those nonexceptional pairs, the uniform sum over \(\zeta_j\bmod p^3\) is **exactly zero**, even in a nonprincipal Kummer word: the word factor only sees \(\zeta_j\bmod p\), while the deep additive phase changes nontrivially as the top anchor digit varies by \(p^2\). Bounds \(|w|\le1\) and \(|\chi|\le1\) handle the exceptional pairs. Therefore
+\[
+ \mathbb E_{\text{true anchors}}\sum_U {d_U\over W}|S_U|
+ \ \le\ B^{1/2} n^{o(1)}
+           \left(C_{\rm fib}n^4/W\right)^{1/2}
+ \ \le\ n^{\beta-1+\varepsilon/2+o(1)}.                                   \tag{4}
+\]
+As in the original theorem, select \(c\log n\) actual distinct early pair anchors by averaging over the prime bank and all predeclared small-power test weights, word Fourier modes, schedules and nonzero digits. Use \(c\) smaller than a fixed constant times the available power margin in (4) and in the old word theorem. The same old primitive-mod-\(p\) distinctness guard for all nonzero sums of digits works, so the new displacements are genuinely primitive modulo \(p^3\). This yields fixed-power small individual-slot phase sums at the new real shifts, inside each selected word and against the original \(W\), not an assertion about an unweighted surrogate. No Hensel equidistribution of actual roots was assumed; (3) is sufficient.
+
+**Important asymmetry.** Unlike the old shallow shifts, the new p-cube shifts do not leave the old native **two-slot** phase invariant: the physical two-slot lag is known to be a multiple of \(p\), not necessarily \(p^3\). Most importantly (4) does not assert there is a difference of two actual global \(H\)-keys in the small predetermined anchor code. The key family has order \(p^3/n^2\) while the genuine cancellation code extracted by this argument is only a small fixed power of \(n\); neither set may be assumed uniform or independent of the other. Thus this is real deep detuning on the matching original ledger, and not a central cancellation or a final proof.
