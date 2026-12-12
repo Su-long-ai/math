@@ -1,0 +1,17 @@
+name: Primitive singular short-pitch fibre
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-primitive-singular-short-pitch.md'
+      - 'experiments/original_primitive_singular_short_pitch.py'
+      - '.github/workflows/original-primitive-singular-short-pitch.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_primitive_singular_short_pitch.py
