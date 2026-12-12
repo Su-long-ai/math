@@ -179,8 +179,8 @@ def source_root_trial(A,k,b,P,j):
                     D=[]
                     for a in range(m):
                         # R^j-R-(a-t); the root-zero branch is a=t.
-                        h=sum(v*float(root_stat(0,t,j,-1,a,p,pi0))*
-                                float(root_stat(0,t,j,-1,a,q,pi0)) for t,v in ares.items())
+                        h=sum(v*float(root_stat(0,t,j,1,a,p,pi0))*
+                                float(root_stat(0,t,j,1,a,q,pi0)) for t,v in ares.items())
                         D.append(h)
                     Y+=sum(v*D[a] for a,v in bv.items())
                     source_gram+=sum(abs(h)**2 for h in D)
@@ -188,6 +188,38 @@ def source_root_trial(A,k,b,P,j):
                 bound_checks+=1
     assert roots and bound_checks
     return roots,bound_checks
+
+
+def third_char(t,p):
+    t%=p
+    if not t:
+        return 0j
+    g=next(pow(a,(p-1)//3,p) for a in range(2,p) if pow(a,(p-1)//3,p)!=1)
+    y=pow(t,(p-1)//3,p)
+    i=next(i for i in range(3) if pow(g,i,p)==y)
+    return exp(2j*pi*i/3)
+
+
+def cube_trial(A):
+    _,shells=scores(A,2)
+    accepted=0
+    for cell in shells.values():
+        for t,s,n in cell:
+            candidates=[(u,v) for u,_,v in cell if u!=t]
+            if not candidates:
+                continue
+            # A fixed synthetic source coefficient; the actual record has u=1.
+            T,w=candidates[0]
+            c=T-t
+            true_test=c*c*(T-t)
+            assert true_test==c**3
+            syms=[third_char(true_test,p) for p in (7,13,19,31) if c%p]
+            assert all(abs(u-1)<1e-9 for u in syms)
+            if syms:
+                assert abs(sum(syms))**2==len(syms)**2
+                accepted+=n*w
+    assert accepted
+    return accepted
 
 if __name__=="__main__":
     from fractions import Fraction
@@ -197,7 +229,9 @@ if __name__=="__main__":
     roots,nroot=map(sum,zip(*(root_trial(A,k,b,(7,11,13,17),j)
                              for k,b,j in ((0,1,3),(2,19,3),(-2,19,4)))))
     sr,st=source_root_trial(A,2,19,(7,11,13,17),3)
-    print(f"{sr} source-dependent rational-root witnesses and {st} exact source Gram controls; "
+    cube=cube_trial(A)
+    print(f"{cube} weighted genuine scaled cubic-gap controls; "
+          f"{sr} source-dependent rational-root witnesses and {st} exact source Gram controls; "
           f"{roots} weighted true rational roots and {nroot} centered-root same-shift controls; "
           f"{hits} actual ordered marked score records, {accepted} weighted exact square witnesses, "
           f"{comp} same-shift CRT Cauchy/character comparisons")

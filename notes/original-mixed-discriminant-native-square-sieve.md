@@ -390,6 +390,64 @@ supplied condition; a source polynomial with the required
 target root need not be furnished by the unrestricted
 collision equation.
 
+
+## 6. Fixed Kummer powers, including source-scaled true gaps
+
+There is a direct power-character variant of §§1–3 and 5,
+which does not require simple branch inertia. Fix \(k\ge2\).
+Take the fresh bank of primes \(q\equiv1\bmod k\), of the
+same cardinal order for fixed \(k\), and use any primitive
+order-\(k\) multiplicative character. Use
+\(\big|\sum_q\chi_q(\cdot)\big|^2\) in the sieve, so the
+\(q,r\) coefficient is \(\chi_q\overline{\chi_r}\), not
+a square of a complex character. A nonzero true \(k\)-th
+power gives \(1\) at every good prime not dividing its
+value.
+
+For the globally algebraic version of (1), replace the
+odd-squarefree condition by the presence of a genuinely
+mixed geometric factor with multiplicity not divisible by
+\(k\). Remove all multiplicities divisible by \(k\) and
+group the remaining factors according to their nonzero
+multiplicity modulo \(k\); generic row factorization and
+simple-root exclusions use the same bounded contents and
+resultants. Choose one root of a mixed residual factor in
+the first row. For the ratio of two row polynomials to be
+a \(k\)-th power up to scalar, the second row must contain
+this same residual root, which happens for boundedly many
+row partners. In the other cases the complete character
+correlation is \(O_{D,k}(\sqrt q)\) by Weil, applied for
+instance to \(D(a,c)D(a',c)^{k-1}\) with the zero positions
+left zero. The same Gram norm and unchanged native
+Cauchy squares apply. This also explains the requisite
+modulus class if the degree-\(k\) rational-root question
+comes from a cyclic Kummer cover.
+
+For a source-adaptive polynomial \(D_P(T')\), (3) similarly
+holds if \(Z\) counts the same-old-cell pairs for which
+\(D_P/D_{P'}\) is a geometric \(k\)-th power up to scalar.
+For a nonexceptional pair choose a nonzero residual primary
+factor of the ratio. Outside the prime divisors of its
+fixed-height discriminants and cross resultants, it retains
+its nonzero multiplicity, so the average complete Gram
+bound is unchanged. Coefficient heights and the root sieve
+lower are as in §5.
+
+In particular a source may choose any nonzero
+polynomial-height integer \(c(P)\) and test the true gap
+\[
+                  T'-t(P)=c(P)u^k,\qquad u\in\mathbb Z,
+                  \quad T'\ne t(P).
+\]
+Use \(D_P(T')=c(P)^{k-1}(T'-t(P))\). The \(k\)-th power
+class collision requires just \(t(P)=t(P')\), since constants
+do not affect geometric classes. Its exact self is \(Ln^4\)
+on the old ledger, by the ordinary two complementary binary
+scores. This true source-scaled Kummer branch therefore costs
+only a power-small fraction of any old marked excess
+\(W_b\ge n^{4+\delta}\). It is not a statement about the
+availability or distribution of these gaps.
+
 [Exact finite calibration](../experiments/original_mixed_discriminant_native_square_sieve.py)
 checks actual weighted square witnesses, both CRT-marked sides, and
 signed character comparisons at fixed displacements, not the asymptotic
