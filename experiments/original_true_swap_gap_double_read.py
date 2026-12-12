@@ -396,6 +396,86 @@ def check_same_shore_literal():
         lift_reports.append((p,len(retained),len(menus),len(alphabet)))
     print(f"Fixed true auxiliary edges + unique (p,q)-lifts: {lift_reports}")
 
+
+def check_three_tags():
+    rng=Random(20261213)
+    maxima=Counter()
+    cases=0
+    for p in (5,11,17,23,29):
+        half=list(range(1,(p+1)//2))
+        cases_p=list(product(half,repeat=4)) if p<=11 else [tuple(rng.choice(half) for _ in range(4)) for _ in range(480)]
+        for a,b,c,d in cases_p:
+            L,M=(a-b)%p,(c-d)%p
+            if not L or not M:
+                continue
+            S=(a+b+c+d)%p
+            C1=(a**3+c**3)%p
+            C2=(b**3+d**3)%p
+            assert C1 and C2
+            if (L+M)%p:
+                inv=pow(L+M,-1,p)
+                trials=[
+                    (q,(M*S+(L-M)*q-2*M*qp)*inv%p,
+                     qp,(L*S-2*L*q+(M-L)*qp)*inv%p)
+                    for q,qp in product(range(p),repeat=2) if (q**3+qp**3-C1)%p==0
+                ]
+            else:
+                h=S*pow(2,-1,p)%p
+                trials=[(q,s,(h-q)%p,(h-s)%p) for q,s in product(range(p),repeat=2) if (q**3+(h-q)**3-C1)%p==0]
+            solutions=set()
+            for q,s,qp,sp in trials:
+                if (s**3+sp**3-C2)%p:
+                    continue
+                X=(a,b,q,s)
+                Y=(c,d,qp,sp)
+                _,_,u,lo,hi=row(X)
+                _,_,uy,l2,h2=row(Y)
+                assert (u+uy)%p==0
+                if (hi-lo)%p == 0:
+                    continue
+                assert (hi-lo+h2-l2)%p==0
+                assert (a**3-q**3+c**3-qp**3)%p==0
+                assert (score(X,lambda x:x**3)+score(Y,lambda x:x**3))%p==0
+                solutions.add((q,s,qp,sp))
+            key=("equal" if L==M else ("opposite" if (L+M)%p==0 else "regular"))
+            assert len(solutions)<={"equal":6,"opposite":4,"regular":9}[key], (p,key,solutions)
+            maxima[key]=max(maxima[key],len(solutions))
+            cases+=1
+    print(f"Three tags without menus: {cases} finite source patterns, maxima {dict(maxima)}")
+
+
+def check_three_tag_lifts():
+    def poly(z):
+        return (210*z*z+168*z+42,210*z*z+168*z+21,-210*z*z-63*z+63,-210*z*z-273*z-21)
+    cases=0
+    for p in (1427,1439,1499):
+        D=p**15+1
+        scale=10*D*D
+        z0=Fraction(-1,10)
+        SP=tuple(int(scale*x) for x in poly(z0))
+        assert tuple(x%p for x in SP)==(273,63,672,42)
+        assert all(0<x%p<(p+1)//2 for x in SP)
+        a,b,c,d=SP
+        records=set()
+        for j in range(1,130):
+            zs=z0+Fraction(p*j,D)
+            QP=tuple(int(scale*x) for x in poly(zs))
+            assert all(Fraction(x,scale)==y for x,y in zip(QP,poly(zs)))
+            s1,s2,s3,s4=QP
+            assert all(x>0 for x in QP) and len(set(SP+QP))==8
+            assert tuple(x%p for x in QP)==(273,63,672,42)
+            X=(a,b,s3,s4)
+            Y=(c,d,s1,s2)
+            _,_,u,lo,hi=row(X)
+            _,_,uy,l2,h2=row(Y)
+            assert (u+uy)%p==0 and (hi-lo)%p and (hi-lo+h2-l2)%p==0
+            assert (a**3-s3**3+c**3-s1**3)%p==0
+            assert score(X,lambda x:x**3)+score(Y,lambda x:x**3)==0
+            records.add(QP)
+            cases+=1
+        assert len(records)==129
+    print(f"Three-tag literal regular lifts: {cases} proper octets on three singleton residue tuples")
+
 if __name__ == "__main__":
     check_actual()
     check_modular()
@@ -403,3 +483,5 @@ if __name__ == "__main__":
     check_finite_field_menu()
     check_literal_early_menu()
     check_same_shore_literal()
+    check_three_tags()
+    check_three_tag_lifts()
