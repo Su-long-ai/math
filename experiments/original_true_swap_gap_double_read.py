@@ -502,6 +502,69 @@ def check_three_tag_lifts():
     print(f"Three-tag literal regular lifts: {cases} F0-F6 octets on three singleton residue tuples")
 
 
+
+def check_shifted_three_tags():
+    rng=Random(20261214)
+    tested=0
+    records=0
+    max_fibre=0
+    special=0
+    for p in (11,17,19,23,29,31):
+        inv2=pow(2,-1,p)
+        inv3=pow(3,-1,p)
+        square=defaultdict(list)
+        for x in range(p):
+            square[x*x % p].append(x)
+        for kap in (0,1,-2,7):
+            def f(x):
+                return (x**3+kap*x)%p
+            instances=[]
+            for _ in range(400):
+                pp=tuple(rng.randrange(p) for _ in range(4))
+                S=rng.randrange(p)
+                B1=rng.randrange(p)
+                instances.append((pp,S,B1))
+            instances.append(((1,2,1,2),2,1))
+            if kap==0 and p%3==2:
+                last=next(x for x in range(p) if x**3 % p == (-6)%p)
+                instances.append(((1,2,1,last),2,2))
+            for (a,b,c,d),S,B1 in instances:
+                B2=(f(a)+f(b)+f(c)+f(d)-B1)%p
+                L,M=(a-b)%p,(c-d)%p
+                if not S or not B1 or not B2 or (3*S*S+16*kap)%p==0 or L==M==0:
+                    continue
+                if (4*B1-S*(S*S+4*kap))%p==0 and B1==B2:
+                    special+=1
+                D=(a+b-c-d)%p
+                tau=(a+b+c+d-S)%p
+                old=(f(a)+f(c)-B1)%p
+                cnt=Counter()
+                for v in range(1,p):
+                    w=(S-v)%p
+                    if not w:
+                        continue
+                    U=(4*B1*pow(v,-1,p)-v*v-4*kap)*inv3%p
+                    V=(4*B2*pow(w,-1,p)-w*w-4*kap)*inv3%p
+                    for x,y in product(square[U],square[V]):
+                        q,qp=(v+x)*inv2%p,(v-x)*inv2%p
+                        s,sp=(w+y)*inv2%p,(w-y)*inv2%p
+                        X,Y=(a,b,q,s),(c,d,qp,sp)
+                        _,_,ux,lo,hi=row(X)
+                        _,_,uy,l2,h2=row(Y)
+                        r=(hi-lo+h2-l2)%p
+                        assert (score(X,f)+score(Y,f))%p==0 and (ux+uy)%p==tau
+                        assert (f(a)+f(c)-f(q)-f(qp))%p==old
+                        lhs=(D+tau-x-y)*((L-M)*(2*v-S)+(L+M)*(x-y))+2*tau*M*(2*v-S-x+y)
+                        assert (lhs-4*r*inv3)%p==0
+                        cnt[r]+=1
+                        records+=1
+                if cnt:
+                    max_fibre=max(max_fibre,max(cnt.values()))
+                    assert max(cnt.values())<=64
+                tested+=1
+    assert special>0
+    print(f"General shifted bins: {tested} source/sum shapes, {records} pointwise targets, maximum {max_fibre}, {special} cancellation-of-poles shapes")
+
 if __name__ == "__main__":
     check_actual()
     check_modular()
@@ -511,3 +574,4 @@ if __name__ == "__main__":
     check_same_shore_literal()
     check_three_tags()
     check_three_tag_lifts()
+    check_shifted_three_tags()
