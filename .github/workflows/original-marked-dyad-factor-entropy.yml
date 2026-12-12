@@ -1,0 +1,17 @@
+name: Physical dyad-factor entropy and orientation axes
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-marked-dyad-factor-entropy.md'
+      - 'experiments/original_marked_dyad_factor_entropy.py'
+      - '.github/workflows/original-marked-dyad-factor-entropy.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_marked_dyad_factor_entropy.py
