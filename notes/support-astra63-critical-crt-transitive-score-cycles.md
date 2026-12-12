@@ -1,6 +1,6 @@
 # Genuine transitive \(2\)-axis CRT cycles at critical low-fold size
 
-**Conditional supplier; not an unrestricted moment bound.** Let \(M=n^{2+o(1)}\), \(f\in\mathbb Z[X]\) be a fixed cubic, \(X\subset[-M,M]\cap\mathbb Z\) have size \(n\), and \(S=f(X)\) have \(|kS|\le n^{2+o(1)}\) for every fixed \(k\). Write \(L=n^{o(1)}\) for changing factors. We use the [all-grid raw and score bounds](../checkpoints/original-critical-all-grids-and-raw-square-lifting.md), not a random CRT model. Pass to a same-sign tail of size \(\gg n\) on which \(f\) is injective and the fixed-score divisor bound for \(f(x)+f(y)\) has no exceptional central level. Kernels below are still those of the original \(X\).
+**Conditional supplier; not an unrestricted moment bound.** Let \(M=n^{2+o(1)}\), \(f\in\mathbb Z[X]\) be a fixed cubic, \(X\subset[-M,M]\cap\mathbb Z\) have size \(n\), and \(S=f(X)\) have \(|kS|\le n^{2+o(1)}\) for every fixed \(k\). Write \(L=n^{o(1)}\) for changing factors. We use the [all-grid raw and score bounds](../checkpoints/original-critical-all-grids-and-raw-square-lifting.md), not a random CRT model. After reflecting if necessary, keep a positive shell \([N,1.1N]\) of size \(n/L\) at a sufficiently large \(N\) depending on \(f\), where \(f\) is injective and the binary sum bound has no exceptional central level. This costs only a logarithm and does not change the original score host. Kernels below are still those of the original \(X\).
 
 Fix \(0<\alpha<\beta\) with \(\kappa=\alpha+\beta\le1\). Use any coprime moduli \(A\asymp n^\alpha,\ B\asymp n^\beta\) and write \(D=AB\). One option is \(A=p^2,\ B=q^2\) at distinct primes. For every such pair trim a genuine subalphabet of size \(\ge n/L\), with at most \(Ln/D\) actual roots in a CRT residue cell. When \(\kappa=1\) one can instead retain a simple graph (one true root per cell). Then:
 
@@ -11,7 +11,7 @@ At \(\kappa=1\) the rectangle statement holds for almost all pairs in the prime 
 
 ## 1. Real sparse graphs and exact score kernel
 
-Use raw residues modulo \(A\) for rows and modulo \(B\) for columns. The all-grid bound gives squared ordinary row occupancies \(\ll L n^2/A\) and squared column occupancies \(\ll L n^2/B\). Trim degrees above sufficiently large subpower multiples of \(n/A,n/B\), losing \(o(n)\) roots. The all-grid bound on raw gaps divisible by \(D\) gives total ordered distinct same-cell pairs \(\ll Ln^2/D\). A further trimming step keeps cell multiplicities \(\le \mu:=Ln/D\), with a sufficiently large subpower \(L\) and \(E\ge n/L\) genuine retained edges. If \(\kappa=1\), Cauchy alternatively allows keeping one actual root in each occupied cell with \(E\ge n/L\). Graph entries represent bundles of original roots, not substitute residues; each traversal independently chooses a real edge from the bundle.
+Use raw residues modulo \(A\) for rows and modulo \(B\) for columns. The all-grid bound gives squared ordinary row occupancies \(\ll L n^2/A\) and squared column occupancies \(\ll L n^2/B\). Trim degrees above sufficiently large subpower multiples of \(n/A,n/B\), losing \(o(n/L_0)\) roots, where \(L_0\) pays the shell selection (take the degree threshold's subpower factor sufficiently large). The all-grid bound on raw gaps divisible by \(D\) gives total ordered distinct same-cell pairs \(\ll Ln^2/D\). A further trimming step keeps cell multiplicities \(\le \mu:=Ln/D\), with a sufficiently large subpower \(L\) and \(E\ge n/L\) genuine retained edges. If \(\kappa=1\), Cauchy alternatively allows keeping one actual root in each occupied cell with \(E\ge n/L\). Graph entries represent bundles of original roots, not substitute residues; each traversal independently chooses a real edge from the bundle.
 
 Let \(Z=4S-4S\). Its full score range is \(O_f(M^3)\). Every translate of a residue class modulo \(D\) contains at most \(L n^{2-\kappa}\) elements of \(Z\), directly by the translated all-grid estimate with \(K\asymp\max(1,M/D)\). The same applies to path and rectangle score inventories lying in smaller signed folds. No exceptional-prime projection is needed here.
 
@@ -54,5 +54,38 @@ For \(J=0\) and nonzero true \(d\) there is a stronger pointwise bound \(L\). Wr
  d/D=uv[3a(2x+h+k)+2b].
 \]
 The nonzero \(d/D\) gives only divisor-many signed \(u,v\); then it fixes \(x\) uniquely. For \(J\ne0\) the added quadratic in a genuine anchor prevents this simple divisor-only receiver (this carry identity was also pointed out by the analytic branch). Neither a zero-carry test nor an assumed small menu for arbitrary carries pays the compelled stock.
+
+## 4. Two actual raw carries, including a moving quadratic carry
+
+For \(0<\kappa<1\), the same transitive supplier can avoid a small menu for either raw carry. Fix the whole first true path and either the exact signed first moment or the exact signed quadratic reading \(x^2+\tau x\) of the second. Here \(\tau\ge0\) can be any number of polynomial height and fixed bounded denominator chosen after seeing the first path. On selecting the first edge of the second path there remain three actual, distinct roots \(x,y,z\) with signs \(+,-,+\) (or its overall negative). Their total cubic score is given. Each of these two kinds of raw reading now makes the three roots divisor-many:
+
+* With their first moment \(c=x-y+z\) prescribed,
+  \[
+  f(x)-f(y)+f(z)-f(c)=-(x-c)(z-c)\bigl(3a(x+z)+2b\bigr).
+  \]
+  A nonzero difference is paid by choosing the signed divisors \(x-c,z-c\); a zero entails a repeated root since the last factor is nonzero on the chosen tail.
+* For the quadratic reading first translate the three variables by \(\delta=\tau/2\), and replace \(f(t)\) by \(f(t-\delta)\). Clearing a bounded denominator does not change divisor losses. Denote the resulting variables by \(x,y,z\), and write \(a,b,c,e\) for the coefficients of this translated cubic. Put \(C=x^2-y^2+z^2,\ W=x-y+z,\ d=f(x)-f(y)+f(z)\). Eliminating \(x-z\) gives
+  \[
+   3a(C-W^2)y=2(d-bC-e)+aW^3-(3aC+2c)W .
+  \]
+  With \(A_0=2(d-bC-e)\), \(B_0=2(aC+c)\), this implies
+  \(C-W^2\mid A_0-B_0W\), hence \(C-W^2\mid A_0^2-B_0^2C\) whenever the divisor is nonzero. A nonzero resultant supplies divisor-many \(W\), then \(y\) and the unordered pair \(x,z\) are determined up to bounded multiplicity.
+  
+  In the zero-resultant case \(B_0\ne0\): in the original coordinates \(C=\delta^2+2\delta(x_{\rm orig}+z_{\rm orig}-y_{\rm orig})+x_{\rm orig}^2+z_{\rm orig}^2-y_{\rm orig}^2\), and the original tail gives both linear and square combinations positive of sizes \(N,N^2\). Thus \(aC+c\) has the sign of \(a\) for large \(N\), even after the linear coefficient changes by \(3a\delta^2-2b_{\rm orig}\delta\). The zero resultant gives \(w=A_0/B_0\), \(w^2=C\), and \(d=f(w)\). The negative square root is excluded: \(w-\delta<0\) of size \(\gg N\), whereas the sign of the given true \(d\) is the sign of \(a\). The positive root has \(w-\delta\asymp N\). In this range \(s\mapsto f(\sqrt s)\) in the *translated* coordinates is strictly convex or strictly concave: the numerator of its second derivative in physical coordinates is \(3a t^2+6a\delta t+2b_{\rm orig}\delta-c_{\rm orig}\), nonzero with the sign of \(a\) for physical \(t\asymp N>0\). At a fixed total square sum, equality of the two cubic scores for the pairs \((x,z)\) and \((y,w)\) therefore forces equality of the unordered pairs, impossible for a true path with distinct actual roots. If \(W^2=C\), the original eliminated equation already forces the resultant to vanish, so it is covered here.
+
+The chosen first edge of the second path has at most \(Ln/A\) possibilities. Multiplication by the first-path count \(Ln^{4-\alpha-2\beta}\) shows that a menu of \(J_0\) prescribed true readings costs at most \(L J_0 n^{5-2\kappa}\). The menu may depend on **the complete first true path**. In particular one may forbid \(J_0\le n^{1-\kappa-\eta}\) readings for each first path and still retain the full \(n^{6-3\kappa-o(1)}\) supply. Across exact score-matched paths, the signed full first- and second-moment differences \(\Delta_1,\Delta_2\) are actual multiples of \(D\), by the two permutations of residues. Consequently one can simultaneously require \(|\Delta_1|,|\Delta_2|>n^{1-\eta}\) at a power-small loss. The same holds for an individual, already chosen mixed reading \(\Delta_2+\tau\Delta_1\), with the fixed-denominator convention. This is not a lower bound on the carries for every \(\tau\) at once.
+
+## 5. A prescribed family of genuine physical translations
+
+Keep \(0<\kappa<1/2\). Enlarge \(Z\) by any fixed number of signed score folds. For each fixed pair of CRT moduli, another prime \(u\asymp n^{3/2}\) can be chosen so that there are at most \(L n^{1/2-\kappa}\) **nonzero** \(z\in Z\cap Du\mathbb Z\). Indeed \(|Z\cap D\mathbb Z|\le L n^{2-\kappa}\), and each actual nonzero \(z\) forbids only divisor-many primes in the dyad. This choice is before either path. Use the same shifts \(h_j=ju\) for \(0\le j\le J=\lfloor n^{1/2-\epsilon_0}\rfloor\), with \(\epsilon_0>0\) fixed. The physically translated signed score for an actual original matched path pair is \(z_j=\Delta f(\cdot+h_j)\), so \(z_0=0\) and
+\[
+ z_j-z_k=(j-k)u\,[3a\Delta_2+(3a(j+k)u+2b)\Delta_1].
+\]
+It is a true integer divisible by \(Du\). There are \(O(J)\) possibilities of \(j+k\). For each such sum and each fixed nonzero alias \(z\in Z\cap Du\mathbb Z\), the nonzero \(j-k\) divides \(z/(Du)\), giving only divisor-many possible actual quadratic readings in §4; zero contributes one more reading. If \(j+k>0\), the resulting coefficient \((j+k)u+2b/(3a)\) is positive for large \(n\). The total cost of deleting any pairwise alias is therefore
+\[
+  L J n^{1/2-\kappa} n^{5-2\kappa}
+   \le L n^{6-3\kappa-\epsilon_0}.
+\]
+The remaining transitive true octets have \(z_j-z_k\notin Z\) for all unequal \(j,k\). Thus the characters \(e(vz_j)\) are pairwise orthogonal under any fixed original bounded-fold Fourier weight in \(v\); for example under a normalized old joint-high weight \(|F(v)|^4|F(v+\xi)|^4/H(\xi)\) with \(H(\xi)>0\). By enlarging the fixed folds used for \(Z\), the same statement holds for the corresponding translates of a fixed old score-character span. This evaluates \(f\) at actual translated integers, does **not** assert the translated points belong to \(X\), and says nothing about making the central original \(h=0\) contribution disappear.
 
 This checkpoint is an exact mathematical argument. No experimental verification or scalar target closure is claimed.
