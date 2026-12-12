@@ -90,3 +90,13 @@ As a function of the \(p-1\) independent choices, the retuned correlation is rea
 This construction blocks a direct transfer from near-unit scalar samples to large cubic-retuned chord samples even at an actual five-scale endpoint and at paired high angles under a genuine nonzero \(H(d)\) winner. It does not show that the high sample pairs themselves have appreciable positive weight in the continuous \(H(d)\) integral; indeed the dense core already explains the fifth-scale energy and the winner. The underlying branch is therefore not a counterexample to a retuning claim that insists on a large integrated same-angle numerator. Nor does it resolve arbitrary sparse inputs.
 
 [GitHub Actions calibration #49037818674 / job 150836770764](https://github.com/Su-long-ai/math/actions/runs/49037818674/job/150836770764) passed at `b4194ead`: 55,986 exact carry identities and 6,252 exact cross-DFT terms. At (p=211) all six tested original high samples had (|F|/n\ge0.9937) and (|C_{\rm retuned}|/n^2\le0.01983). The very small exact-moment examples are reservoir-dominated before the asymptotic crossover; they calibrate the identities, not the fifth-scale asymptotic.
+
+
+In fact the entire continuous band containing the indicated grid is demonstrably inexpensive: put \(I=[\rho/p^2,\,2\rho/p^2]\). The dense-core second derivative argument was uniform for all real \(\theta\) there, and on \(I+d\) with \(d=1/p^3\), so
+\(\int_I |F_D(\theta)|^8+\int_I |F_D(\theta+d)|^8\ll p^6|I|\ll p^4\).
+The reservoir has full-torus eighth moment \(p^{4+o(1)}\). Apply the \(L^8\) triangle inequality on the band and then Hölder to conclude
+\[
+            \int_I |F_A(\theta)|^4|F_A(\theta+d)|^4\,d\theta
+                  \le p^{4+o(1)}.
+\]
+This is a full-power-small part of the actual fifth-scale winner. It makes explicit why the grid obstruction concerns pointwise supply only.
