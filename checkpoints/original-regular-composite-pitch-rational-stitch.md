@@ -13,6 +13,8 @@ assume, writing \(D_i\) for their positive pitches,
                        \gcd(D_i,D_j^2)\le K^{1+o(1)} .
  \end{gathered}                                                       \tag{1}
 \]
+The second condition in (1) may be omitted for any pair with
+\(\gcd(D_i,D_j)\ge\min(D_i,D_j)/M^{o(1)}\), as shown at the end.
 Identical pitches may repeat arbitrarily. In particular, if the pitches
 are squarefree, the shared divisor of different pitches may be as large
 as \(K^{1+o(1)}\). There is no requirement
@@ -225,9 +227,51 @@ only at \(k=2,\ C_2=7/24\). The strict margin in \(\eta\)
 opens that equality. All macroblock inequalities only
 improve as the pitch parameter increases.
 
-The small shared-square-divisor condition is used to keep the degree
-of the exterior quadratic reading genuine. Removing it for two
-different pitches is not established by this argument.
+## 4. Arbitrary overlap of near-common pitch groups
+
+First split the assigned input into dyadic original pitch bands;
+Minkowski over \(O(\log M)\) bands is harmless. Work in one band,
+so all retained nonsingleton pitches are comparable. Let \(A_0=M^{o(1)}\)
+be an upper bound for twice the allowed ratios
+\(\min(D_i,D_j)/\gcd(D_i,D_j)\) in the near-common exception of the
+statement. For each test \(i\) remove precisely the set of rows
+with \(\gcd(D_i,D_j)\ge D_i/A_0\), including its own pitch.
+The set is not assumed to be disjointly partitioned by its large
+shared divisors.
+
+For every divisor \(d\) of some \(D_i\) with \(d\ge D_i/A_0\),
+let \(G_d\) consist of all true roots in assigned rows whose
+pitch is divisible by \(d\). In the fixed pitch band these
+rows are covered by common step \(d\) and length at most
+\(O(K A_0)\), so the common-pitch complete eighth moment bound
+is \(M^{o(1)}K^2 n_{*,d}^4\) in a terminal class. Use distinct
+values of \(d\): each actual root belongs to at most \(M^{o(1)}\)
+of them, since \(d\) must divide its original pitch. Thus the
+sum of these moment bounds remains
+\(M^{o(1)}K^2 n_*^4\). On angles at which some \(G_d\) carries
+an \(M^{-o(1)}\) portion of the terminal amplitude, these bounds
+already pay the desired moment.
+
+For the other angles, Möbius-expand the actual indicator
+\[
+ \mathbf 1_{\gcd(D_i,D_j)\ge D_i/A_0}
+       =\sum_{d\mid \gcd(D_i,D_j)}\lambda_{i,d},\qquad
+ \lambda_{i,d}=\sum_{\substack{e\mid d\\ e\ge D_i/A_0}}\mu(d/e).
+\]
+Only \(d\ge D_i/A_0\) is used, and for each test
+\(\sum_d|\lambda_{i,d}|\le M^{o(1)}\).
+Choosing the preceding angular threshold sufficiently small
+relative to this sum makes the removed **signed** amplitude
+at most one fourth of \(|F_*|\). No unsigned union estimate is
+used. The removed rows are all derivative-good for test \(i\):
+for a shared \(d\ge D_i/A_0\), their own regularity controls the
+gcd of the two derivative factors with \(d\), and \(D_i/d\)
+is subpower. Therefore this deletion is disjoint from the
+ordinary derivative-bad palette. The preceding proof applies
+unchanged to the surviving external rows, where the
+small shared-square-divisor condition now applies.
+This does not pay uncontrolled shared divisors at intermediate
+sizes.
 
 [Finite checks](../experiments/original_regular_large_prime_pitch_detector.py)
 exercise the primitive-witness normalization on a genuine cubic
