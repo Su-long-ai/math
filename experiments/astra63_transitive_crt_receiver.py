@@ -251,6 +251,7 @@ def score_fourier_twirl(c, roots, p, q, theta, xi):
     mixed=sum(abs(compressed[a][b])**4*abs(shifted[a][b])**4
               for a,b in product(range(p),range(q)))
     pinched=0j
+    p_transforms=[]
     for sh,dx,dt in product(range(p),range(3),range(3)):
         transformed=[
             [phase(dt*((i%3)-(j%3))/3)*pd[3*((i//3-sh)%p)+(i%3-dx)%3]
@@ -260,6 +261,7 @@ def score_fourier_twirl(c, roots, p, q, theta, xi):
         assert v0.real >= -2e-7*max(1,abs(v0))
         assert near(v0.imag,0)
         pinched+=v0
+        p_transforms.append(transformed)
     # Independent diagonal Fourier blocks; the color depolarization
     # leaves one third of the product of block traces.
     def blocks(matrix):
@@ -269,7 +271,84 @@ def score_fourier_twirl(c, roots, p, q, theta, xi):
     block_pred=sum(x*y for x,y in zip(blocks(pc),blocks(pd)))/3
     assert near(pinched/(9*p),block_pred)
     assert mixed <= pinched.real/(3*p)*(1+2e-7)+2e-7
-    return {"coprime_grid":[p,q],"tested_entries":2*p*q,"twirl_terms":9*p}
+    q_tot=0j
+    gramq=matmul(adj(u),u)
+    for sh in range(q):
+        gramq_transformed=[
+            [gramq[3*((i//3-sh)%q)+i%3][3*((j//3-sh)%q)+j%3]
+              for j in range(3*q)] for i in range(3*q)]
+        inverse_join=matmul(matmul(u,gramq_transformed),adj(u))
+        for shifted_pd in p_transforms:
+            td=trprod(inverse_join,shifted_pd)
+            assert td.real >= -2e-7*max(1,abs(td))
+            assert near(td.imag,0)
+            q_tot += td
+    assert mixed <= q_tot.real/(3*p*q)*(1+2e-7)+2e-7
+    return {"coprime_grid":[p,q],"tested_entries":2*p*q,"twirl_terms":9*p,
+            "simultaneous_twirl_terms":9*p*q}
+
+
+def both_shift_fixture(c, n, p, q):
+    roots=range(1,n+1)
+    scores={x:val(c,x) for x in roots}
+
+    def colors(mod):
+        previous=defaultdict(int)
+        result=[]
+        for r in range(mod):
+            k=val(c,r)%mod
+            result.append(previous[k])
+            previous[k]+=1
+        return result
+
+    kp,kq=colors(p),colors(q)
+    rows,cols,by_score=defaultdict(list),defaultdict(list),defaultdict(list)
+    for x in roots:
+        rows[x%p].append(x)
+        cols[x%q].append(x)
+        by_score[scores[x]%q,kq[x%q]].append(x)
+    first=defaultdict(list)
+    for x1,y1 in product(roots,repeat=2):
+        if x1==y1 or kq[x1%q]!=kq[y1%q]:
+            continue
+        s=(scores[x1]-scores[y1])%q
+        if s==0:
+            continue
+        for x2 in rows[y1%p]:
+            if x2 in (x1,y1):
+                continue
+            for y2 in by_score[(scores[x2]+s)%q,kq[x2%q]]:
+                if y2 in (x1,y1,x2):
+                    continue
+                z=scores[x1]-scores[y1]+scores[x2]-scores[y2]
+                first[z,(kp[x1%p]-kp[y2%p])%3].append((x1,y1,x2,y2,s))
+    for x3 in roots:
+        for y3 in cols[x3%q]:
+            if x3==y3:
+                continue
+            for x4 in rows[y3%p]:
+                if x4 in (x3,y3):
+                    continue
+                for y4 in cols[x4%q]:
+                    if y4 in (x3,y3,x4):
+                        continue
+                    z=scores[x3]-scores[y3]+scores[x4]-scores[y4]
+                    for x1,y1,x2,y2,s in first[-z,(kp[y4%p]-kp[x3%p])%3]:
+                        t=(scores[x3]-scores[y2])%p
+                        roots8=(x1,y1,x2,y2,x3,y3,x4,y4)
+                        if t==0 or len(set(roots8))!=8:
+                            continue
+                        dp=(kp[x3%p]-kp[y2%p])%3
+                        assert (scores[x1]-scores[y4])%p == (-t)%p
+                        assert (kp[x1%p]-kp[y4%p])%3 == (-dp)%3
+                        assert (scores[x2]-scores[y2])%q == (-s)%q
+                        assert kq[x2%q] == kq[y2%q] and kq[x1%q] == kq[y1%q]
+                        assert x2%p==y1%p and x4%p==y3%p
+                        assert x3%q==y3%q and x4%q==y4%q
+                        assert sum(scores[x] for x in roots8[::2])==sum(scores[y] for y in roots8[1::2])
+                        return {"roots":roots8,"score_shifts":[t,s],
+                                "color_shift":dp,"true_shifted_score":z}
+    raise AssertionError("no proper simultaneously shifted real word")
 
 
 def explicit_carry():
@@ -303,6 +382,8 @@ def main():
     print(json.dumps({"crt":reports, "arithmetic":arithmetic_report,
                       "local_det_checks":det_checks, "explicit_carries":explicit_carry(),
                       "weyl_twirl_terms":twirl(),
+                      "both_shift_words":[both_shift_fixture(pure,72,11,5),
+                                          both_shift_fixture(other,72,5,7)],
                       "crt_score_fourier":[score_fourier_twirl(f,roots,p,q,t,d)
                          for f,roots,p,q,t,d in [
                           (pure,range(1,33),5,7,.013,.007),
