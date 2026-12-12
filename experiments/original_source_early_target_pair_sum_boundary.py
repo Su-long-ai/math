@@ -298,6 +298,51 @@ def check_true_secant_difference_menu():
     print("physical difference slopes and whole native scalar relation",checked,literal,menusq)
 
 
+
+def check_rational_projections():
+    from fractions import Fraction as Q
+    g=lambda x,k:x**3+k*x
+    alpha=(Q(1,7),Q(0),Q(1),Q(-2,5),Q(4,3))
+    tested=special=ratio=pole=0
+    for k,signs in [(0,(1,1,1)),(9,(1,-1,-1)),(-8,(-1,1,1))]:
+        A=tuple(range(1,13)) if not k else tuple(range(4,15))
+        for roots in product(A,repeat=3):
+            if len(set(roots))<3:
+                continue
+            x,y,w=(s*t for s,t in zip(signs,roots))
+            U=x+y
+            ell=x-y
+            v=sum(g(t,k) for t in (x,y,w))
+            assert U
+            for a0 in alpha:
+                D=a0*U+w
+                d=a0.denominator
+                numerator=d**3*(v-g(D,k))
+                assert numerator.denominator==1 and int(numerator)%U==0
+                if not numerator:
+                    a=4*a0**3-1
+                    b=-12*a0*a0*D
+                    c=12*a0*D*D+4*(a0-1)*k
+                    assert 3*ell*ell==a*U*U+b*U+c
+                    assert (2*a*U+b)**2-12*a*ell*ell==b*b-4*a*c
+                    if a0 not in (0,1):
+                        special+=1
+                tested+=1
+            for pol,power in [([1,0],1),([1,0,1],2),([1,-2],3)]:
+                D=Q(polynomial(pol,w),U**power)
+                rr=resultant(pol,[1,0,k,-v])
+                assert D.denominator**3*rr%U==0
+                assert (D*U**power).denominator==1
+                ratio+=1
+            if U!=-2:
+                D=w+Q(1,U*(U+2))
+                assert D.denominator**3%U==0
+                pole+=1
+    assert special and g(3,0)+g(4,0)+g(5,0)==g(Q(1,7)*(3+4)+5,0)
+    print("true rational projections: raw shears, boundary hits, ratios, poles",
+          tested,special,ratio,pole)
+
+
 if __name__=="__main__":
     assert resultant([1,-4],[1,0,0,-63])==1
     assert resultant([1,0,0,-63],[1,-4])==-1
@@ -311,3 +356,5 @@ if __name__=="__main__":
     check_projected_stock(tuple(range(4,20)),9,(1,-1,1,-1))
 
     check_true_secant_difference_menu()
+
+    check_rational_projections()
