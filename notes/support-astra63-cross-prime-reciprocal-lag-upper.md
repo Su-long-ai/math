@@ -104,3 +104,30 @@ The same high-lag calculation and Cauchy over the primes now give
 At \(T\ge n^{5+\delta}\), if \(n^{-4}\sum_v r_v C_v\le n^\gamma\) for \(\gamma<\delta\), this is \(P T n^{-c}\) with fixed \(c>0\) after subpower slack. In particular, a subpower number of active keys **per true four-sum row** suffices; a subpower menu per individual source quartet does not on its own imply this bound. This one-sided test still concerns the unmarked exact four-sum ledger. Imposing a new \(p\)-dependent marked pair condition inside the sum would lose the fixed-\(t\) derivative averaging and is not claimed.
 
 [GitHub Actions finite identities](https://github.com/Su-long-ai/math/actions/runs/48986822845/job/150672107098): three fixed cubics on genuine high raw shells, with 8,555 occupied true lags each, 378 genuine short-lag quartets each, and 15/18/26 real prime denominators. The phase exchange against the independently evaluated physical \(H\) has maximum error \(3.73\cdot10^{-9}\). The fixed configurations check §1 arithmetic and phase signs, not the claimed asymptotic cancellation or the owner-key supply in §§3–4.
+
+## 5. Keep an old native mark and vary a genuinely fresh denominator
+
+An old native prime \(p_0\) **can** be retained exactly if it is frozen before varying the reciprocal denominator. Let it come from a bank \(p_0\asymp P_0\) of order \(P_0/\log P_0\), \(P_0\asymp n^{1+\beta}\) with \(0\le\beta<\delta\) in a genuine \(T\ge n^{5+\delta}\) regime, and keep the mark \(\beta_{12}(X)=f(X_1)+f(X_2)\bmod p_0\). Let \(\gamma(X)\) be one specific other two-slot score, for example \(f(X_1)+f(X_3)\); this is a genuinely crossed lag. For a real phase \(d\) form
+\[
+ \mathcal S_{p_0}(d)=\sum_{v,b\bmod p_0}
+     \left|\sum_{\substack{v(X)=v\\\beta_{12}(X)=b\pmod {p_0}}}
+                 e(d\gamma(X))\right|^2 .
+\]
+Write \(W_{p_0}=\mathcal S_{p_0}(0)\) and \(D_{p_0}(Y)\) for its Fourier mass on actual \(|\gamma(X)-\gamma(Y)|\le Y\). The coefficients are nonnegative, their full sum is \(W_{p_0}\), and \(\mathcal S_{p_0}(d)\ge0\) at every real displacement. No unmarked phase is substituted in this definition.
+
+Across the old bank, the part with exact integer \(\beta_{12}(X)-\beta_{12}(Y)=0\) contributes at most \(T_4^2\) to \(D_{p_0}(Y)\) for each prime: both complementary binary sums then coincide exactly. For the other part, each true octet has a nonzero integer marked difference divisible by only \(O_f(1)\) of the old primes at polynomial height. The unmarked true small **crossed** lags cost \(O_f(n^5(\log(3M))^2)\) as in §1, since the unmarked two-slot recut is symmetric in the positions. Therefore at all but a power-small fraction of the actual old bank, with arbitrary fixed positive Markov slack \(\epsilon\),
+\[
+ D_{p_0}(Y)\ll_f (\log(3M))^{O(1)}
+                \left(n^4+n^\epsilon n^5/P_0\right).
+\]
+On the same old bank \(W_{p_0}\ge T/p_0\) by true four-sum row Cauchy, and \(W_{p_0}\ll n^\epsilon T/P_0\) at all but a power-small fraction by the same divisor count and the \(T_4^2\) exact zero budget. Thus \(D_{p_0}(Y)\ll W_{p_0} n^{-c}\) for small \(\epsilon\); these are fixed \(p_0\) conclusions.
+
+Now choose an arbitrary common actual \(d_0\), which may itself be a primitive old \(p_0^3\) winner, and a common \(c\) in §1's range, and vary fresh prime \(q\sim P\asymp n\), \(q\ne p_0\). The identical denominator proof, applied to the fixed true crossed-mark ledger, gives
+\[
+       \sum_{q\sim P,\ q\ne p_0}\mathcal S_{p_0}(d_0+c/q^3)
+        \ll P D_{p_0}(Y)+P^{1-\kappa}W_{p_0}
+        \ll P W_{p_0}n^{-c'} .
+\]
+One may also take \(\gamma(X)=f(X_i)\), a genuine one-slot lag. Then the high raw shell gives no nonzero \(|f(x)-f(y)|\le Y\) for sufficiently large \(P\). Its exact zero unmarked mass is at most \(O_f(n T_6)\) by fixing the cancelled root (all roots are in high shells, with at most bounded score aliases). The mark-exact-zero part still costs \(T_4^2\) per old prime, so the same proof works; \(nT_6\ll n^2\log(3M)\sqrt T\) is even smaller than \(T n^{-c}\) at the putative excess. Proper displayed variants may use only independently justified light deletions of the marked population; full PSD in the denominator sum would otherwise be lost.
+
+The argument is **not** a simultaneous re-selection of the old marked prime with each newly varying \(q\). If the mark were \(q\) itself, for each true matched octet the denominator sum would run only over divisors of its nonzero marked lag, and the derivative argument for that lag would stop applying. Nor does freezing \(p_0\) produce the required strong actual shifted values on a fresh-prime reciprocal menu. It proves an upper *if the candidate detunings have this physical form* and identifies the exact remaining supply issue.

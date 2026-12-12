@@ -68,6 +68,43 @@ def check_owner_rows(scores, P, T, r):
             'tests':tested}
 
 
+
+def check_fixed_old_mark(scores,P,r):
+    p0=17
+    grouped=defaultdict(Counter)
+    exact=Counter()
+    for x in scores:
+        for y in scores:
+            for z in scores:
+                for w in scores:
+                    total=x+y+z+w
+                    grouped[total,(x+y)%p0][x+z]+=1
+                    exact[total,x+y]+=1
+    lc=Counter()
+    for vals in grouped.values():
+        for u,a in vals.items():
+            for v,b in vals.items():
+                lc[u-v]+=a*b
+    assert all(a<=r[t]**2 for t,a in lc.items())
+    assert sum(k*k for k in exact.values())==r[0]**2
+    W=sum(lc.values())
+    T=sum(v*v for v in r.values())
+    assert p0*W>=T
+    vals=[]
+    for fresh in (P+1,P+P//2,2*P):
+        # The old mark remains exactly p0, while the real lag changes by 2/q^3.
+        d=p0**3*fresh**3
+        a=fresh**3+2*p0**3
+        v=sum(k*e(t*a,d) for t,k in lc.items())
+        gram=sum(abs(sum(k*e(t*a,d) for t,k in row.items()))**2 
+                 for row in grouped.values())
+        plain=sum(v*v*e(t*a,d) for t,v in r.items()).real
+        assert abs(v-gram)<1.e-7 and p0*gram>=plain-1.e-7
+        vals.append([fresh,gram,plain])
+    return {'fixed_native_prime':p0,'marked_stock':W,'exact_old_mark_stock':r[0]**2,
+            'real_crossed_tests':vals}
+
+
 def run(P,f,shift):
     a0,b0,c0,d0=f
     M=P*P
@@ -106,7 +143,8 @@ def run(P,f,shift):
             'true_small_quartets':low,'phase_exchange_error':abs(r_four-direct),
             'prime_samples':sum(prime(m) for m in denoms),'real_prime_H_sum':real_primes,
             'real_all_H_sum':real_all,'finite_bound':proxy,
-            'owner_check':check_owner_rows(scores,P,T,r)}
+            'owner_check':check_owner_rows(scores,P,T,r),
+            'fixed_old_mark':check_fixed_old_mark(scores,P,r)}
 
 
 if __name__=='__main__':
