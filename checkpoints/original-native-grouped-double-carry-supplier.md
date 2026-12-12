@@ -63,3 +63,38 @@ different fully ordered proper guarded four-root records with some true compleme
 For fixed \(D,d\ne0\) the true guarded equation is the cubic surface of [the Markoff coordinates](https://github.com/Su-long-ai/math/blob/6860359a645e47844b234c25276f0ad771b38d3e/checkpoints/original-rigid-prune-three-point-progressions.md#3-what-is-paid-for-a-genuine-four-place-sum-equality). A uniform power below \((n/p)^2\) for \(Q_p(d)\) on the \(K_{2,p}\) kernel would contradict the supplied near-six lower bound; it does not follow from a binary divisor estimate after fixing additional coordinates. The exact \(D=0\) lines were paid above. For comparison, simply choosing three raw roots and using a hypothetical generic raw \(p^2\) cap \(n/p^2\) for the last one would give the critical \((n/p)^4\) total, not a strict improvement. Neither such a cap nor a conjectural Markoff improvement is used in the supplier. No unrestricted power-saving conclusion is obtained here.
 
 The regression enumerates the original quartets and tests the grouped Fourier ledger against the same true eighth counts, including a proper nonzero witness obtained from two disjoint scaled \(1729\) representations.
+
+## 4. A short real-window version and actual near-full shallow digit rows
+
+This uses the independent [uniform mixed-grid bounds](https://github.com/Su-long-ai/math/blob/d17bd17b18c52c8f617f8f4e71f350ecf102d0bd/checkpoints/original-critical-all-grids-and-raw-square-lifting.md), in the same critical near-sixth low-fold model. Fix \(0<\eta<1/2\) and \(\eta\le\beta<\min(2\eta,1-\eta)\). Take **any physical integer** modulus \(p\asymp n^\beta\) (primality not needed in this section), \(K=\lfloor n^{1+\eta}\rfloor\). Partition actual roots in cells
+\[
+             \left(\lfloor x/(pK)\rfloor,\ x\bmod p\right) .
+\]
+They have real width \(pK\); the number \(R\) is \(O(M/K+p)=n^{1-\eta+o(1)}\) or smaller. Their squared-load sum is at most \(L K\) by §2 of the mixed-grid result: all common-cell chords have gaps \(pj\), \(|j|\le K\). Within each such cell, refine by the raw \(p^2\)-residue. The squared-load sum over all fine cells is at most
+\[
+         n+\sum_{0<|j|\le K/p} m_{p^2 j}
+             \ \le\ n+L\sqrt{nK/p}\ \le\ L n,
+\]
+where \(K/p\le O(n)\). Therefore after deleting a power-small number of roots the coarse/fine cell loads are at most \(B=n^{\eta+\epsilon}\) and \(B_2=n^\epsilon\), respectively, for each fixed positive \(\epsilon\); the same true eighth stock survives up to a power-small fraction by Hölder. The deletions can be chosen separately for each modulus. No global raw \(p^2\)-cap is being presumed.
+
+Apply exactly (3) with the coarse cells in place of whole \(p\)-classes, and with the same \(p\)-fold labelled differences inside each cell. This supplies \(T/(R^3p)\ge n^{3+3\eta-\beta-o(1)}\) original marked records. Here \(D\) and \(d\) are as in (1) with \(|D|\ll pK\), \(|d|\ll_f M^2pK\). Consequently the score menu is
+\[
+        Z\cap p^2\mathbb Z\cap[-O_f(M^2pK),O_f(M^2pK)],
+        \qquad\text{of size }\le L n,                                    \tag{4}
+\]
+by the mixed-grid result with pitch \(p^2\) and width parameter \(K/p\). In particular all its score values are genuine and in the same supplied fixed fold, not arbitrary nearby intervals.
+
+For completeness the unwanted bins cost less than this lower bound:
+* \(d=0\) costs \(L n^2\sum m_{\rm cell}^2\le L n^2 K\).
+* \(D=0,d\ne0\) costs \(L n^3\) by the same exact three-factor identity and (4).
+* An internal opposite-sign guarded repeat costs \(L n^3 B\) by the binary chord and (4). For **any** internal guarded repeat a sharper alternative suffices: choose the repeated root and one other root in the cell (at most \(nB\)); the remaining raw root is fixed modulo \(p^2\) by (1), so has at most \(B_2\) choices. The whole price after testing all complementary quartets is \(L n^3 B B_2\).
+* Each free internal repeat or shared guarded/free root costs at most \(L n^2 B^3\), exactly as in §2.
+
+Since \(\beta<2\eta\) and \(\beta<1\), strict power margins remain for small enough \(\epsilon\). Thus the original marked inventory is proper and \(D,d\ne0\), and at least \(n^{1+3\eta-\beta-o(1)}\) actual guarded quartets survive (divide by \(Ln^2\)). For a high positive or negative shell with \(|x|\ge M/n^{o(1)}\), an additional honest *late* menu per fixed score \(d\) and short physical cell with center \(c\) is
+\[
+            \left|{D\over p^2}-{d\over p^2 f'(c)}\right|
+                        \ll_f n^{o(1)}\,{K^2\over M}.                     \tag{5}
+\]
+Indeed the constant Taylor terms cancel and the second-order error for four roots in that cell is \(O_f(M(pK)^2)\), while \(|f'(c)|\gg M^2/n^{o(1)}\). One may first select such a shell by the low-shell bound in the mixed-grid proof and eighth-norm Minkowski across the subpower dyadic shells. Equation (5) only bounds the number of raw \(D/p^2\) possibilities by \(n^{2\eta+o(1)}\); it does not price the remaining proper surface at each \(D,d\).
+
+At the useful balance \(\beta=\eta\) one gets \(n^{1+2\eta-o(1)}\) actual guarded quartets. Every coarse cell of load \(b\) accounts for at most \(b^3 B_2\), by fixing three actual roots and using the determined fourth raw \(p^2\)-residue. Cells of load below \(p n^{-\delta}\) together account for at most \(n (p n^{-\delta})^2 B_2\); for any fixed \(\delta>0\) take \(\epsilon\) sufficiently smaller. It follows (letting the slacks shrink slowly) that at least \(n^{1-\eta-o(1)}\) physical cells on this same roster have load \(p^{1-o(1)}\), and the second digits \(u=(x-r)/p\bmod p\) in each such cell number \(p^{1-o(1)}\). Choose one actual root per digit. For any fixed \(k\) the normalized \(U^k\) lower on \(\mathbb Z/p\mathbb Z\) gives \(p^{k+1-o(1)}\) literal root-labelled modular cubes, after removing zero directions and, if desired, repeated vertices (each nontrivial coincidence costs \(O_k(p^k)\)). These are **shallow** (here \(p<n^{1/2}\)), so the earlier rigidity at \(p>n^{12/13}\) does not rule them out. The literal top integer carries need not vanish. Use of the provided modular cubes, and the unrestricted bound, remain open.

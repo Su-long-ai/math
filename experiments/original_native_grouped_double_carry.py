@@ -4,10 +4,11 @@ from collections import Counter
 from itertools import product
 
 
-def ledger(xs, p, coeff):
+def ledger(xs, p, coeff, K=None):
     a,b,c,e = coeff
     f = {x: ((a*x+b)*x+c)*x+e for x in xs}
-    rows = {r: [x for x in xs if x % p == r] for r in {x % p for x in xs}}
+    cell = lambda x: (x // (p*K) if K else 0, x % p)
+    rows = {r: [x for x in xs if cell(x) == r] for r in {cell(x) for x in xs}}
     v = Counter(f[x]+f[y]-f[z]-f[w] for x,y,z,w in product(xs, repeat=4))
     q = Counter()
     zero_raw = proper = 0
@@ -17,6 +18,12 @@ def ledger(xs, p, coeff):
             if D % (p*p) == 0:
                 d = f[x]+f[y]-f[z]-f[w]
                 assert d % (p*p) == 0
+                if K:
+                    center = x // (p*K) * p*K
+                    assert abs(D) < 2*p*K
+                    L0 = (3*a*center + 2*b)*center + c
+                    maxx = max(abs(x),abs(y),abs(z),abs(w),abs(center))
+                    assert abs(d-L0*D) <= 4*(3*abs(a)*maxx+abs(b))*(p*K)**2
                 q[d] += 1
                 zero_raw += D == 0 and d != 0
                 proper += D != 0 and d != 0 and len({x,y,z,w}) == 4
@@ -40,6 +47,7 @@ def main():
             xs = sorted(set(p*j for j in range(1,12)) | {p*2+1,p*4+2,p*10+1,p*7+2,3})
             _,_,z,pr = ledger(xs,p,(a,b,c,e))
             fixtures += 1
+            ledger(xs,p,(a,b,c,e),K=5)
             prop += pr
             zraw += z
         plus,minus = (1,12,3,36),(9,10,27,30)
