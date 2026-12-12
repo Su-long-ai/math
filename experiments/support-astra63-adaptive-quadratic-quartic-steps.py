@@ -1,7 +1,7 @@
 """Finite controls for the exact source-adaptive quadratic and quartic receivers."""
 from collections import defaultdict
-from itertools import combinations_with_replacement
-from sympy import Matrix, groebner, symbols
+from itertools import combinations_with_replacement,product
+from sympy import Matrix, Poly, groebner, symbols
 
 E = (1,-1,1,-1)
 
@@ -70,6 +70,38 @@ def real_pair_uniqueness():
     return len(C)
 
 
+def section_multiplicities():
+    t=symbols("t")
+    ct=0
+    for k in (2,3,4,5,6,8,10):
+        for a,b,c in product(range(-2,3),repeat=3):
+            if sum(x!=0 for x in (a,b,c))<2:
+                continue
+            P=Poly(a*t**k+b+c*(t+1)**k,t,domain="QQ")
+            assert P.degree()>=k-2
+            D=P.gcd(P.diff()).gcd(P.diff().diff())
+            assert D.degree()==0
+            ct+=1
+    return ct
+
+
+def higher_gradient_checks():
+    checked=0
+    for d in (4,7,10,13,16,19):
+        for u in range(-4,5):
+            for v in range(-4,5):
+                if not u or not v or u==v or (d%2 and u==-v):
+                    continue
+                X=(u,-u,v,-v)
+                assert sum(x**3 for x in X)==0
+                assert sum(e**(d+1)*x**d for e,x in zip(E,X))==0
+                A=[3*x*x for x in X]
+                B=[d*e**(d+1)*x**(d-1) for e,x in zip(E,X)]
+                assert Matrix([A,B]).rank()==2
+                checked+=1
+    return checked
+
+
 def source_top_checks(p,r):
     X=symbols("x1 x2 x3 x4")
     for nu,lam in ((-2,5),(0,7),(8,-4)):
@@ -89,3 +121,5 @@ if __name__=="__main__":
     print("actual matched-pair contained line, generic transverse directions",line_checks())
     print("finite real pair uniqueness keys",real_pair_uniqueness())
     print("source-adaptive nonzero cubic tops checked",source_top_checks(p,r))
+    print("verified coordinate-section multiplicity controls",section_multiplicities())
+    print("verified higher infinity gradient controls",higher_gradient_checks())
