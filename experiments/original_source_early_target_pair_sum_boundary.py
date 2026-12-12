@@ -117,6 +117,114 @@ def calibrate(A, kappa):
     print("kappa",kappa,"n",len(A),"true score sectors",len(cells),dict(seen))
 
 
+
+def check_projected_stock(A,kappa,signs):
+    """Exact fibres and signed test before/after the unchanged old prime mark."""
+    from collections import Counter
+    from cmath import exp
+    from math import tau
+
+    g=lambda x: x**3+kappa*x
+    domains=[tuple(s*x for x in A) for s in signs]
+    levels=defaultdict(list)
+    for P in product(*domains):
+        if len(set(map(abs,P)))<4:
+            continue
+        levels[sum(map(g,P))].append(P)
+    proj=lambda P: (P[0]+P[1],P[2])
+    old=lambda P: g(P[0])+g(P[3])
+    ph=lambda P: exp(2j*tau*(g(P[0])+g(P[2]))/53)
+    bank=[13,17,19,23]
+    qs=[5,7]
+    bad_by_z={}
+    nonperm=literal_marked_losses=0
+    zheavy=sorted(levels,key=lambda z:(-len(levels[z]),z))[:72]
+    for z in zheavy:
+        stock=levels[z]
+        by=defaultdict(list)
+        for P in stock:
+            assert proj(P)[0]
+            by[proj(P)].append(P)
+        bad=set()
+        for (U,w),L in by.items():
+            for P,Q in product(L,repeat=2):
+                x,y,_,t=P
+                xx,yy,_,tt=Q
+                assert x+y==xx+yy==U
+                if t==tt:
+                    assert {x,y}=={xx,yy}
+                else:
+                    D=g(tt)-g(t)
+                    assert D and D==3*U*(x-xx)*(x+xx-U)
+                    assert D%U==0 and D%(3*U*(x-xx))==0
+                    bad.update((P,Q))
+                    nonperm+=1
+        assert max(Counter(proj(P) for P in stock if P not in bad).values(),default=0)<=2
+        bad_by_z[z]=bad
+    if signs==(1,1,1,1) and kappa==0:
+        P,Q=(7,12,4,1),(9,10,4,7)
+        assert sum(map(g,P))==sum(map(g,Q)) and old(P)%13==old(Q)%13
+        assert proj(P)==proj(Q)==(19,4) and P[-1]!=Q[-1]
+        z=sum(map(g,P))
+        if z not in bad_by_z:
+            zheavy.append(z)
+            bad_by_z[z]=set(R for R in levels[z] if proj(R)==(19,4))
+        assert {P,Q}<=bad_by_z[z]
+
+    compared=0
+    for p in bank:
+        J=Jsame=Jdiff=0
+        for z in zheavy:
+            stock=levels[z]
+            by=defaultdict(list)
+            oldcells=defaultdict(list)
+            for P in stock:
+                by[tuple(v%p for v in proj(P))].append(P)
+                oldcells[old(P)%p].append(P)
+            for L in by.values():
+                J+=len(L)**2
+                T=Counter(P[-1] for P in L)
+                same=sum(a*a for a in T.values())
+                Jsame+=same
+                Jdiff+=len(L)**2-same
+                for P,Q in list(product(L,repeat=2))[:12]:
+                    assert (P[0]+P[1]-Q[0]-Q[1])%p==0 and (P[2]-Q[2])%p==0
+                    difference=sum(map(g,P[:3]))-sum(map(g,Q[:3]))
+                    assert difference==g(Q[-1])-g(P[-1])
+                    assert (P[-1]==Q[-1])==(difference==0)
+            for L in oldcells.values():
+                if len(L)<2:
+                    continue
+                retained=[P for P in L if P not in bad_by_z[z]]
+                loss=len(L)**2-len(retained)**2
+                literal_marked_losses+=loss
+                f0=sum(map(ph,L))
+                f1=sum(map(ph,retained))
+                assert abs(abs(f0)**2-abs(f1)**2)<=loss+1e-8
+                for q in qs:
+                    if p==q:
+                        continue
+                    rows=defaultdict(complex)
+                    bins=Counter()
+                    for P in retained:
+                        u,w=proj(P)
+                        rows[u%q,w%q]+=ph(P)
+                        bins[u%q,w%q]+=1
+                    assert sum(bins.values())==len(retained)
+                    direct=sum(ph(P)*ph(Q).conjugate()
+                               * exp(1j*tau*((proj(P)[0]*proj(Q)[0]+proj(P)[1]*proj(Q)[1])%q)/q)
+                               for P,Q in product(retained,repeat=2))
+                    grouped=sum(a*b.conjugate()*exp(1j*tau*((u*v+w*s)%q)/q)
+                                for (u,w),a in rows.items() for (v,s),b in rows.items())
+                    assert abs(direct-grouped)<1e-7, (p,q,z,direct,grouped)
+                    compared+=1
+        assert J==Jsame+Jdiff and Jsame>0
+    assert compared
+    print("pair-sum + third-root projection",signs,"kappa",kappa,
+          "nonpermutation exact words",nonperm,"deleted old marked words",literal_marked_losses,
+          "true signed residue tensors",compared)
+
+
 if __name__=="__main__":
     assert resultant([1,-4],[1,0,0,-63])==1
     assert resultant([1,0,0,-63],[1,-4])==-1
@@ -125,3 +233,6 @@ if __name__=="__main__":
     calibrate(tuple(range(1,23)),0)
     calibrate(tuple(range(4,25)),9)
     calibrate(tuple(range(5,27)),-8)
+
+    check_projected_stock(tuple(range(1,17)),0,(1,1,1,1))
+    check_projected_stock(tuple(range(4,20)),9,(1,-1,1,-1))

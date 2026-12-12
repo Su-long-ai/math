@@ -61,3 +61,55 @@ Its zero level gives only the zero gaps, and its nonzero level has \(L\) solutio
 The test is an **exact** integer/real algebraic relation on the old roots. A curve modulo \(p\), repeated additive oscillations on an independently chosen small prime, or a curve chosen after a target coordinate has been disclosed is not sufficient. This also differs from the exact shift-moment and swap-gap receivers: a complete positive source shore is permitted, the tested objects are actual target roots and sums, and the specialization \(x+y=0\) is a *divisor device*, not a claim that any physical root has sum zero. The target remains unrestricted outside these supplied sectors.
 
 [Finite integer regression](../experiments/original_source_early_target_pair_sum_boundary.py) checks literal retained words, disjoint positive shores, nonpure cubics, the exceptional-resultant sector, and moving zero-polynomial sheets. It is not evidence of asymptotic source supply.
+
+## 6. The actual pair-sum and extra-root projection on the whole native square
+
+This section does not assume any early curve supply. It gives a two-dimensional modular distribution input for the actual projection \(\pi(P)=(x+y,w)\) of the true source owner \(P=(x,y,w,t)\). In the following assume \(M\le n^{C_0}\), that \(T=\sum_z r_z^2\ge n^{5+\delta}\), and, by one more bounded truncation if necessary, that \(g\) is injective on \(B\).
+
+**Small exact collision sector, before taking any primes.** For two owners at the same \(z\) and same actual \((U,w)\), either \(t=t'\), in which case the two first pairs coincide up to permutation, or \(t\ne t'\). In the latter case
+\[
+ 3U(x-x')(x+x'-U)=g(t')-g(t)\ne0 .
+\]
+Fix \(t,t'\) in \(n^2\) ways. The raw sum \(U>0\) and then \(x-x'\) are choices of genuine integer divisors of the nonzero right side after the appropriate known factors are removed. This determines \(x,x',y,y'\) in \(L\) ways, with at most \(n\) choices for the common \(w\). Thus the **nonpermutation** collision sector has at most \(L n^3\) ordered words globally. Delete every owner in such a collision, leaving a projection with multiplicity at most two inside each \(z\). There are at most \(L n^3\) deleted owners globally, and \(r_z\le L n^2\) by the positive binary-score bound. The original word deletion is therefore at most \(L n^5\).
+
+**Transport of the deletion to the old mark scale.** Let \(s(P)\) be the actual sum of the \(g\)-scores in any two chosen positions of \(P\), not necessarily the plotted pair. In the old native mark at \(p\asymp n\), its cells are \(i=(z,s(P)\bmod p)\). A word with \(s(P)\ne s(Q)\) encounters only \(L\) marked primes in the bank. The exact \(s(P)=s(Q)\) population is at most \(L n^4\), by the product of two exact binary sum energies. Consequently, summing the deleted native word mass over the \(p\) bank costs at most \(L n^5\). At typical \(p\) it is power-small on the scale \(T/p\) for \(\delta>0\). This remains valid for any real phase of modulus one, without assuming the phase or the marker is a function of the plotted coordinates.
+
+**Why the repeated-curve crossing hypotheses survive.** Apply [the marked repeated-curve bound, §§2–4](https://github.com/Su-long-ai/math/blob/3de983dcb2d1ae4b08962b120b424d019dd7fe36/checkpoints/original-marked-crossing-walsh.md) to the retained owners. At fixed \(z\), the old integer mark \(s(P)\) has multiplicity at most \(L\) by two true binary-score representations; the new physical projection has multiplicity at most two. Edge-colour the incidence multigraph of actual projection versus actual mark into at most \(L\) injective colours. For a repeated irreducible physical curve factor \(E\) of degree \(e\), the number of vertices of a colour on \(E\) is at most \(e n\) by slicing at \(w\in B\), unless \(E\) is a horizontal line \(W=w_0\). That line has at most \(L n\) actual owners at fixed \(z\): choose the true \(t\), then use the exact binary-score cap. Thus every repeated curve factor preserves the \(L D n\) grid-size input, despite the first coordinate ranging over \(B+B\) rather than \(B\). The distinct curves, adjacency edges, prime divisibility of unequal actual marks and crossings are exactly those in that bound. The lifted integer coordinates are still of polynomial height for the same interpolation argument. No unproved unique modular lift is used.
+
+It follows that for a second independent prime \(q\asymp Q=n^\gamma\), \(0<\gamma\le\delta/16\), one may apply its smooth two-dimensional density bound (10) to \((U,w)\), at exactly the same \(T/p\) scale, with the additional power-small deletion just proved. In particular for \(0<\eta<1/2\), the average over \(p,q\) of the old word mass in cells whose endpoint hits a residue of relative mass \(>q^{-2+\eta}\) is
+\[
+       \ll L(T/n)\big(n^{-\delta/32}+Q^{-\eta/2}\big).
+\]
+Here residue masses and the cell size are measured on the retained list; the removed owners have already been charged on the full unweighted old square. Upon selecting typical pairs of primes, this permits the same bounded-weight tensor tests as in the cited bound for such physical projections. It does not force a nonzero frequency to carry the central signal.
+
+**A balanced-prime \(L^2\) alternative without the old mark.** For typical \(p\asymp n\), this projection has
+\[
+ \sum_{z,u,\omega\bmod p} |\{P:z(P)=z,\ \pi(P)\equiv (u,\omega)\pmod p\}|^2
+       \ll L n^4 .                                          \tag{4}
+\]
+There is no truncation by exact projection multiplicity here. Fix the actual two triples \((x,y,w),(x',y',w')\). When their score difference is nonzero, the remaining actual \(t,t'\) cost \(L\) by the binary difference divisor bound. The number of candidate triples is
+\[
+ \#\{x+y\equiv x'+y'\pmod p\}\ \#\{w\equiv w'\pmod p\}
+           \le L n^3\cdot L n .
+\]
+Each typical estimate follows by averaging divisors over \(p\); the two corresponding exact equalities have at most \(n^3\) and \(n\) solutions. When the triples' score difference is zero, first choose \(w,w'\) in \(L n\) ways, then \(x,y\) in \(n^2\), and determine \(x',y'\) at the exact, necessarily positive, complementary score in \(L\) ways. Finally \(t=t'\), at cost \(n\). This proves (4). The same bound up to a bounded factor applies after any bounded-to-one relabelling of these two residues. It can replace the target-column norm in [the balanced-prime projective Fourier test](https://github.com/Su-long-ai/math/blob/3de983dcb2d1ae4b08962b120b424d019dd7fe36/checkpoints/original-owner-projective-fourier.md), keeping the actual integer cell and the original signed weights.
+
+
+**Signed native regroupings.** The projection argument also applies to a fixed signed four-root owner convention: use the signed transformed roots \((x,y,w,t)\), each from its own alphabet \(B\) or \(-B\), using the odd polynomial \(g\). First remove internal repetitions of an underlying root as in the cited full-old-square bound. Every partial binary score on the retained owner is then nonzero, and \(U=x+y\ne0\); the exact divisibility argument, geometric slice bound, and deletion transport are unchanged. The size \(n\) bound on the \(w\)-alphabet is unchanged. This signed application is to §6 only: §§2–4 as written use positive shores. For the balanced-prime estimate (4) in the signed case one can also include repetitions. In the zero prefix-difference part, a zero binary target score gives \(x'=-y'\); when \(g(w')-g(w)\ne0\), the other actual pair has only \(L\) choices. When it is zero, necessarily \(w=w'\) and both first pairs cancel, which costs at most \(n^4\) including the common \(t\). Other cases are exactly the usual divisor argument.
+
+## 7. Degree growth and the two-pair-sum projection
+
+At a fixed score \(z\), the true pair-sum projection \((U,V)=(x+y,w+t)\) has multiplicity \(L\) before any modulus, by the same definite norm as in §4. Nevertheless the simple grid argument of §6 does **not** control a repeated physical curve here: both coordinates range over \(B+B\), which may have \(n^2\) values.
+
+The divisor receiver from §§2–3 for \(C(U,V)=0\) has a precise degree-height restriction. A primitive integer equation of degree \(D\) and logarithmic coefficient height \(h\), after factoring out \(U\), gives for fixed actual \(t\) the nonzero resultant
+\[
+  R_t=\operatorname{Res}_V(C(0,V),\,g(V-t)+g(t)-z)
+\]
+outside at most \(O(D)\) exceptional \(t\). Its logarithmic height is \(O(h+D\log(2M)+D\log(D+2))\). The dependence on \(h\) is only linear because the second polynomial has degree at most three. An arbitrary real curve can be descended by cofactors with \(h=O(D^3\log(2M))\), so the ordinary uniform divisor bound gives a subpower loss whenever \(D^3=o(\log\log(3M))\). If the integer curve is supplied at the shorter height \(h=O(D\log(2M))\), then \(D=o(\log\log(3M))\) suffices. For integer polynomials at that height, any repeated absolutely irreducible factor containing more than \(D^2\) integral points is rational up to scale (intersect with its Galois conjugates) and can be taken primitive integral. Kronecker substitution \(U=X^{D+1},V=X\), Gauss's lemma and the univariate Mahler-measure coefficient bound give logarithmic factor height at most \(h+O(D^2+D\log(D+2))\). Thus low-height factors do not erase this limited improvement. Height of the shape \(M^{O(D)}\) alone is insufficient to take \(D\) a fixed power of \(M\); the ordinary divisor bound is then not subpower. These slow-degree statements do not reach the degree required by the independent-prime two-dimensional interpolation in §6.
+
+There is a conditional high-degree alternative on the actual rough-pair-sum portion. Suppose the part of \(U\) supported on primes \(\le M^\theta\) is at most \(M^\varepsilon\), with fixed \(\theta>0\). For every nonzero \(R_t\), the set of possible prime factors of \(U\) exceeding \(M^\theta\) is a subset of the \(O_\theta((h+D\log(2M)+D\log(D+2))/\log(2M))\) such factors of \(R_t\). Counting with multiplicity, each actual \(U\ll_f M\) contains only \(O_\theta(1)\) of them. Hence the number of such \(U\) is at most
+\[
+ M^\varepsilon
+  \left(1+\frac{h+D\log(2M)+D\log(D+2)}{\log(2M)}\right)^{O_\theta(1)}.       \tag{5}
+\]
+For each such \(U\), \(C(U,V)\) gives \(D\) choices of \(V\) unless it is one of the at most \(D\) full vertical lines, and a fixed \(t,V\) determines \(w\), then (1) fixes \(x,y\). The exceptional \(t\)'s and the whole vertical sector each cost \(O(D)L n\). This proves the repeated curve occupancy at \(M^\varepsilon\operatorname{poly}_\theta(D)L n\) on that rough portion if \(h\le\operatorname{poly}(D)\log(2M)\). One may swap \(U,V\) for the analogous other portion. No supply of genuinely rough \(U\) or \(V\) on the original stock is claimed. The geometry of arbitrary higher-degree curves in the two actual pair sums is not being asserted at \(L\operatorname{poly}(D)n\).
