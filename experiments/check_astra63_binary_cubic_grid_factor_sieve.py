@@ -28,9 +28,9 @@ def at(c, s, t):
     return sum(x*s**(3-j)*t**j for j, x in enumerate(c))
 
 
-def moments(grid, f, pitch):
+def moments(grid, f, pitch, step1=1, divisor=1):
     ps = [co(f, *x) for x in grid]
-    assert len(set(u + pitch*v for u, v in grid)) == len(grid)
+    assert len(set(step1*u + pitch*v for u, v in grid)) == len(grid)
     actual_moments = []
     for k in (2, 3, 4):
         vals = Counter()
@@ -44,7 +44,7 @@ def moments(grid, f, pitch):
         actual_moments.append(sum(z*z for z in vals.values()))
     sums = {}
     for b, count in vals.items():
-        s = scalar(b, pitch)
+        s = sum(b[j]*step1**(3-j)*pitch**j for j in range(4))
         sums.setdefault(s, Counter())[b] += count
     exact_scalar = sum(sum(cc.values())**2 for cc in sums.values())
     defects = set()
@@ -52,9 +52,11 @@ def moments(grid, f, pitch):
         for b, b2 in product(cc, repeat=2):
             v = minus(b, b2)
             defects.add(v)
+            assert all(a % divisor == 0 for a in v)
+            vi = tuple(a//divisor for a in v)
             for j in range(3):
-                assert sum(v[i]*pitch**i for i in range(j + 1)) % pitch**(j+1) == 0
-            assert v[3] == -sum(v[j]*pitch**j for j in range(3))//pitch**3
+                assert sum(vi[i]*step1**(3-i)*pitch**i for i in range(j + 1)) % pitch**(j+1) == 0
+            assert vi[3] == -sum(vi[j]*step1**(3-j)*pitch**j for j in range(3))//pitch**3
     print(f"roots={len(grid)} pitch={pitch} binary T4/T6/T8={actual_moments}, "
           f"scalar exact T8={exact_scalar}, true coefficient defects={len(defects)}")
 
@@ -92,3 +94,21 @@ if __name__ == "__main__":
             grid = [(a, b) for a, b in product(range(1, u+1), range(1, v+1))
                     if (a+b) % 5 != 0 or pitch != 39]
             moments(grid, f, pitch)
+
+    # Primitive generators, neither equal to 1.
+    moments(list(product(range(1, 5), range(1, 5))), (1, 0, 0, 0), 41, step1=39)
+    # Growing-denominator rational anchor exercise with exact q divisibility.
+    f = (1, 3, -2, 5)
+    q, p, D, U = 7, 3, 103, 4
+    t = (p*D+q//2)//q
+    delta = q*t-p*D
+    assert abs(delta) <= q*U
+    fq = (f[0], q*f[1], q*q*f[2], q**3*f[3])
+    gridp = []
+    for u, v in product(range(1, U + 1), range(1, U + 1)):
+        x = t+u+D*v
+        a, b = q*u+delta, q*v+p
+        assert a+D*b == q*x
+        assert scalar(co(fq, a, b), D) == q**3*co(f, x, 0)[0]
+        gridp.append((a, b))
+    moments(gridp, fq, D, divisor=q)

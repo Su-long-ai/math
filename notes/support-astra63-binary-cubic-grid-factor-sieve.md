@@ -61,3 +61,31 @@ These are Cauchy in the torus and over the \(O(B)\) shifts \(h\). When the final
 For (2), for a true scalar defect \(C\), write \(\Lambda(S,T)=\sum_{j=0}^3 C_j S^{3-j}T^j\). The exact equation is \(C=\sum_{j=0}^3 C_j D^j\), and each integer \(C_j=O_f(J^3)\). First choose \(C_0\) among \(O_f(1+J^3/D)\) integers congruent to \(C\) modulo \(D\). Divide the remainder by \(D\) and repeat for \(C_1,C_2\). The last digit \(C_3\) is then determined, even when \(C\ne0\). Each fixed true vector costs at most \(\int|\mathcal G|^8\) by Fourier positivity; this proves (2). With \(U,V\asymp H\asymp n^{1/2}\), the alternative ordinary [Hughes–Wooley bound](https://doi.org/10.1093/imrn/rnab113) gives \(T_8\ll L n^4 D H\); comparing it with \(L n^{9/2}(1+H^3/D)^3\) gives \(L n^{45/8}\), with crossing at \(D\asymp n^{9/8}\). In the overlap any enlargement of the ambient integer height by a bounded factor is immaterial.
 
 The [finite GitHub regression](../experiments/check_astra63_binary_cubic_grid_factor_sieve.py) counts actual polynomial coefficients, exact fourth/sixth/eighth moments, real integer plane directions, and exact scalar carries. Centered grid examples do not prove a cover exists or handle arbitrary affine offsets. Ordinary intervals of pure cubes have eighth moment at least fifth scale; the balanced binary coefficient proof is not a reason to reject those true endpoint stocks.
+
+
+## 4. Physical shifts and general primitive pitches
+
+For a real grid of true integers \(x=t_0+u+Dv\) with \(D>2U\), suppose \(|t_0|\ll D V\) and \(|qt_0-pD|\le qU\) for integers \(q\ge1,p\). Put \(\delta=qt_0-pD\) and replace the physical score by the exact equivalent \(P_q(qx)=q^3 f(x)\), where \(P_q(y)=q^3f(y/q)\). Use the actual binary forms
+\[
+              S^3 P_q(qu+\delta+(qv+p)T/S).
+\]
+All differences of coordinates in the factor proof are \(q\) times the original integer coordinate differences; the primitive direction bank, its actual fibres, and the \(O(B)\) Cauchy-shift count are unchanged. The affine change fixes a new center for the halfspace split. The polynomial divisor bounds cost only \((qUV)^{o(1)}\), because all coefficient heights are polynomial in \(qUV\). Thus (1) holds for this family with that loss.
+
+Each signed sum of these binary forms lies coefficientwise in \(q\mathbb Z^4\): modulo \(q\) each single form is the same \(a(\delta S+pT)^3\). Each coefficient has magnitude \(O_f(q^3J^3)\), since \(|\delta|\le qU\), \(|p|\ll qV\); divide all actual coefficient differences by \(q\) **before** the successive integer residue reads. The true evaluated defect is now \(q^2 C\), and (2) becomes
+\[
+             T_8(A)\ll_f (qUV)^{o(1)}n^3\sqrt B\,W
+                     \left(1+\frac{q^2J^3}{D}\right)^3.           \tag{5}
+\]
+Physical addresses stay injective by the original \(D>2U\), even if the displayed transformed low digit nominal width exceeds \(D/2\). For balanced critical pitch this allows \(q\lesssim n^{1/12}\) and still yields fifth scale. Such a rational approximation is an actual additional hypothesis, not an assertion about an arbitrary offset.
+
+For the centered raw grid \(x=d_1u+d_2v\) with primitive steps \(\gcd(d_1,d_2)=1\), use the exact evaluation of a binary form at \((d_1,d_2)\). Assume the actual projected roots are injective, for example \(|d_2|>2U\) (if it is convenient one can exchange axes). For \(f(x)=ax^3+d\), the true evaluation of \(a\ell_x^3\) suffices. The same sequential read modulo \(|d_2|\) works because all powers of \(d_1\) are invertible there; the last digit is again fixed. Thus (2) with \(D=|d_2|\) holds without a smallness assumption on \(d_1\). Pure cubics are unchanged by removing the common step gcd.
+
+More generally let \(\mathcal L(S,T)=\lambda S+\mu T\) be an integer linear form, set \(q=\mathcal L(d_1,d_2)\ne0\), and use
+\[
+ \mathcal Q_x(S,T)=a q^2 \ell_x^3 + b q\mathcal L\,\ell_x^2 + c\mathcal L^2\ell_x .
+\]
+Its actual evaluation is \(q^2(f(d_1u+d_2v)-d)\). The same factor proof holds: in each rational direction the evaluated polynomial is cubic in the same integer \(z\) with leading coefficient \(a q^2\); over \(\mathbb Q(S,T)\) a fixed value has at most three \(\ell_x\), and the center of (3) now has linear form \(-b\mathcal L/(3a q)\). Nonzero targets still have at most \(O(1)\) primitive linear factors. With \(P\) a polynomial height bound for the introduced parameters and \(\|\mathcal L\|=|\lambda|+|\mu|\), the factor loss is \(P^{o(1)}\). The carry factor is now \((1+\Xi/|d_2|)^3\), where
+\[
+                      \Xi=q^2J^3+|q|\|\mathcal L\| J^2+\|\mathcal L\|^2 J .
+\]
+Unlike a heuristic small-denominator transfer, both the coordinate deformation in (5) and the choice of \(\mathcal L\) here are exact on every actual root. Neither supplies a favorable distortion for arbitrary sparse inputs.
