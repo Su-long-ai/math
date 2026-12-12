@@ -399,3 +399,109 @@ if __name__ == '__main__':
         assert sum_capture**2<=len(q_bank)*sum_captured_sq
     print(dict(unmarked_real_rational_bank_samples=complete_tests,
                genuine_spurious_modular_pair_collisions=false_seen))
+
+
+    # Physical positive cubic fibres through an actual different quartet.
+    # Check the observed Jacobian, and test the normalized degree-two ideal
+    # invariant/curve multiplicity over several further actual primes.
+    def rational_rank(rows):
+        rows = [[Q(v) for v in row] for row in rows]
+        rank = 0
+        for j in range(len(rows[0])):
+            pivot = next((i for i in range(rank,len(rows)) if rows[i][j]),None)
+            if pivot is None:
+                continue
+            rows[rank],rows[pivot] = rows[pivot],rows[rank]
+            for i in range(rank+1,len(rows)):
+                coeff = rows[i][j]/rows[rank][j]
+                rows[i] = [x-coeff*y for x,y in zip(rows[i],rows[rank])]
+            rank += 1
+        return rank
+
+    def E(S,h,k):
+        c = F(S,k)
+        return tuple(S) + tuple(h*(p*p+Q(k,3))+Q(2*k,3) for p in S) + (
+            Q(k,3)*(1+2*h)*sum(S)-(1+h)*c,
+        )
+
+    def grads(P,X,h,g,k):
+        ee, es = E(P,h,k), E(swapped(P),g,k)
+        return ([3*x*x+k for x in X],
+                [2*p*x+z for x,p,z in zip(X,ee[:4],ee[4:8])],
+                [2*p*x+z for x,p,z in zip(X,es[:4],es[4:8])])
+
+    full_source_checks=regular_positives=0
+    for k in (0,2):
+        levels={}
+        fixture=None
+        for row in combinations(range(1,30),4):
+            c=F(row,k)
+            for old in levels.get(c,[]):
+                if set(old)&set(row):
+                    continue
+                for P in permutations(old):
+                    vv,ww=P[2:]
+                    if not all(gates(P,k)) or (3*vv*vv+k)*(3*ww*ww+k)==0:
+                        continue
+                    for X in permutations(row):
+                        try:
+                            lam,mu=reading(P,X,k),reading(swapped(P),X,k)
+                        except ZeroDivisionError:
+                            continue
+                        if lam in (0,1) or mu in (0,1) or lam==mu:
+                            continue
+                        h,g=(1-lam)/lam,(1-mu)/mu
+                        if rational_rank(grads(P,X,h,g,k))==3:
+                            fixture=(P,X,h,g,c)
+                            break
+                    if fixture is not None:
+                        break
+                if fixture is not None:
+                    break
+            levels.setdefault(c,[]).append(row)
+            if fixture is not None:
+                break
+        assert fixture is not None
+        P,X,h,g,c=fixture
+        assert all(x>0 for x in P+X) and len(set(P+X))==8
+        assert F(P,k)==F(X,k)==c
+        assert all(F(middle(S,X,1/(1+r)),k)==c for S,r in ((P,h),(swapped(P),g)))
+        assert rational_rank(grads(P,X,h,g,k))==3
+        regular_positives+=1
+        for qq in (13,17,19,23,29,31,37,41,43,47,53):
+            U,V,W,R=P[0]+P[1],P[2],P[3],P[0]-P[1]
+            if any(x%qq==0 for x in (U,V,W,R,V*V-W*W,c)) or h.denominator%qq==0 or g.denominator%qq==0:
+                continue
+            def red(z):
+                z=Q(z)
+                return z.numerator*pow(z.denominator,-1,qq)%qq
+            if red(h-g)==0:
+                continue
+            def modE(S,r):
+                return tuple(red(z) for z in E(S,r,k))
+            e0,e1=modE(P,h),modE(swapped(P),g)
+            delta=tuple(red(Q(x-y,R)) for x,y in zip(e0,e1))
+            assert delta[:4]==(1,qq-1,0,0)
+            matches=set()
+            for a in range(1,qq):
+                vv,ww=a*V%qq,a*W%qq
+                for pp in range(qq):
+                    ww1=(a*U-pp)%qq
+                    S=(pp,ww1,vv,ww)
+                    if pp==ww1 or (F(S,k)-c)%qq:
+                        continue
+                    Ssw=swapped(S)
+                    b=(pp-a*P[0])%qq
+                    bb=(ww1-a*P[0])%qq
+                    target0=tuple((a*x+b*y)%qq for x,y in zip(e0,delta))
+                    target1=tuple((a*x+bb*y)%qq for x,y in zip(e0,delta))
+                    first=[r for r in range(qq) if modE(S,r)==target0]
+                    second=[r for r in range(qq) if modE(Ssw,r)==target1]
+                    if first and second:
+                        assert len(first)==len(second)==1
+                        assert a*a%qq==1
+                        matches.add(S)
+            assert 2<=len(matches)<=4
+            full_source_checks+=1
+    print(dict(positive_actual_regular_receiver_fixtures=regular_positives,
+               residue_curve_ideal_multiplicity_checks=full_source_checks))
