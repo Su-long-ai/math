@@ -480,3 +480,156 @@ supplied by this proof. In particular, adding the two raw
 swap-difference marks and then squaring can produce an
 equation which vanishes on \(Q=W=0\); that operation alone
 does not pass (9).
+
+## 8. True projection fibres and same-native adaptive conic pencils
+
+There is also a uniform **true fibre cap**, regardless of how many
+different native score readings the fibre could carry. At fixed
+integer score \(z\) and a fixed quadratic factor \(B\) of either
+dyad, the full word has \(O(M^\epsilon)\) true lifts, outside the
+zero-score cases already paid. Indeed
+\((2x-y)^2+3y^2=4(B-\kappa)\) gives divisor-many first pairs
+(including their order), and the other dyad has a fixed nonzero
+integer score. For two prescribed raw sums \(U,V\), use
+\[
+ 3U d_1^2+3V d_2^2=4z-U(U^2+4\kappa)-V(V^2+4\kappa),
+ \qquad d_i=\text{true pair difference}.
+\]
+On a common-sign tail this definite norm gives the same bound.
+For a signed alphabet the nonzero right side has the same bound
+via a split or real quadratic norm. The possibly larger split
+zero fibres lie on the explicit bounded-degree curve given by
+vanishing of the right side, and its whole contribution is
+already paid by §6.
+
+These norm counts are uniform in polynomial-height integer
+coefficients. For a binary norm equation with nonzero right side,
+the corresponding algebraic integer generates an ideal dividing
+the ideal of its nonzero integer norm. There are divisor-many
+ideal choices; for each, the generators differ by units. In a
+real quadratic field the two real conjugates are polynomially
+bounded and their product is a nonzero integer, so only
+\(O(\log M)\) unit powers fit, uniformly by the lower bound
+on a fundamental unit greater than \(1\). The imaginary case has
+at most six units and the split case is ordinary factorization.
+
+A useful fixed reading with exact self cost \(O(M^\epsilon n^4)\)
+on the whole unmarked true equation is
+\([B^r:U^s]\) on a positive tail, for any fixed coprime \(r,s>0\).
+Fix the four complementary roots; their score difference fixes
+a nonzero first-binary difference \(v\). Equal readings imply
+\(B_i=g_B k_i^s,\ U_i=g_U k_i^r\), \(i=1,2\), by normalizing the
+two gcds and comparing prime valuations. Then
+\(v=g_Bg_U(k_1^{r+s}-k_2^{r+s})\).
+The two gcds and \(k_1-k_2\) are chosen by divisors; the remaining
+nonconstant fixed-degree polynomial fixes \(k_2\) up to boundedly
+many choices. Given its two factors a dyad has at most two lifts.
+The \(v=0\) stock costs \(O(M^\epsilon n^4)\) by the ordinary
+binary energy. This includes \(B/U^2\) for the nonpure cubic;
+it need not be a function of the raw root ratio.
+
+### 8.1. An independently testable pencil in every old cell
+
+Keep the native prime \(p\asymp n\), the **true** four-score \(z\)
+and the native first-dyad score tag \(t\bmod p\); do not replace
+the true \(z\) with a residue. Normalize the cubic as in §7
+and normalize the tag consistently. Suppose the native root
+residue loads \(n_r\) obey \(\sum_r n_r^2\le Ln\), where
+\(L=M^{o(1)}\) denotes arbitrarily small power losses. As in the
+[marked projective estimate](../checkpoints/original-owner-projective-fourier.md),
+write \(r_{z,t}\) for the cell size and \(W_p=\sum r_{z,t}^2\)
+for the marked stock. Use the positive transformed tail so
+that complementary true dyad scores do not vanish. The finite
+excluded roots can be charged on typically marked inputs:
+the full unmarked stock involving any fixed such root costs
+\(Ln^5\) by the binary divisor argument, and marking it at a
+typical \(p\) costs \(L(n^5/p+n^4)\) by divisor averaging and
+the exact binary-score self. This does not use a maximum residue
+fibre bound.
+
+In every cell choose a projective reading on the first two
+true roots,
+\[
+           [N_{z,t,p}(x,y):D_{z,t,p}(x,y)],
+\]
+where \(N,D\) are linearly independent rational polynomials
+of degree at most two and polynomial height. They may depend
+on the entire old cell and on \(p\), but not on the subsequently
+chosen independent prime \(q\). Require the generic conic in
+this pencil to be both nonparabolic and nonsingular, i.e. neither
+the discriminant of its homogeneous quadratic part nor the
+homogeneous three-variable conic determinant is the zero
+polynomial in the projective label. The two determinants have
+degrees two and three, hence there are at most five exceptional
+members. Undefined \([0:0]\) is contained in one further
+nonzero member.
+
+Every ordinary member has \(L\) true ordered prefix roots.
+For clarity, write a primitive equation as
+\(Ax^2+Bxy+Cy^2+Dx+Ey+F_0=0\); a bounded invertible integral
+change lets \(A\ne0\). Set
+\(\bar a=4AC-B^2,\ \bar b=4AE-2BD,\ \bar c=4AF_0-D^2\).
+The equation becomes
+\[
+ (2\bar a y+\bar b)^2+
+ 4\bar a(2Ax+By+D)^2
+       =\bar b^2-4\bar a\bar c .
+\]
+The two hypotheses make \(\bar a\) and the right side nonzero.
+Apply the uniform norm bound above. The complementary nonzero
+binary score is fixed from the cell \(z\), so the true number
+of full owners per exact reading is still \(L\).
+
+The exceptional prefix curves can be deleted
+**on this same native ledger** even if chosen separately in
+each cell. For \(t\ne0\), the modulus-\(p\) score equation is
+\[
+ U(U^2+3d^2+4\kappa)=4t .
+\]
+It is absolutely irreducible for \(p>3\): over
+\(\overline{\mathbb F}_p(U)\) the required square for \(d^2\)
+has a simple pole at \(U=0\), and the original equation is
+primitive in \(d\). A nonzero primitive integral exceptional
+conic remains a nonzero polynomial modulo \(p\); it intersects
+the cubic in at most six residue pairs by Bézout. The bounded
+union selects \(O(1)\) possible ordered true-root residue pairs
+per cell. If \(m_{z,t,u,v}\) counts owners with that ordered
+residue pair, then
+\[
+ \sum_{z,t,u,v}m_{z,t,u,v}^2\le
+ T_4(\sum_r n_r^2)^2\le Ln^4 .
+\]
+Indeed fix the four actual prefix roots in a pair of owners;
+their remaining pairs have one fixed score difference and thus
+at most \(T_4\) choices. Cauchy bounds the exceptional stock
+by \(Ln^2\sqrt{W_p}\), regardless of real phase. At \(t=0\),
+for a first root residue there are at most three possible
+second residue classes, and the reverse degree is also at
+most three. Thus there are \(O(\sum n_r^2)\) actual prefixes
+with this tag; fixing two such prefixes as above gives
+\(W_p(t=0)\le Ln^4\).
+
+After these deletions the exact reading self in the native
+cells is at most \(L\sum_{z,t}r_{z,t}\le Ln^4\).
+At a typical independent \(q\), divisor-averaging the nonzero
+integer projective determinants gives
+\[
+       \sum_{z,t,a}m_{z,t,a}(q)^2\le L(W_p/q+n^4).
+\]
+The Cauchy/ordinary operator-norm test in the linked projective
+estimate therefore applies to these **old-cell-adaptive**
+readings, including its \(O(L(W_p/\sqrt q+n^4\sqrt q))\)
+signed bound for any test matrix of norm \(O(\sqrt q)\).
+In the true excess regime at \(p\asymp n\), the pruned stock
+is already power-smaller than \(T/p\). Frequencies and phases
+are still on the stipulated physical displacement. Nothing
+forces an oscillatory pencil test for the unperturbed winner.
+
+For example the pencil may use
+\([B+\lambda U+\mu:U^2]\) with any rational cell choices
+\(\lambda,\mu\) except \((0,-\kappa)\).
+The possible exceptional labels are the linearized member
+and, at most, a discriminant-zero member. The excluded
+isotropic family is instead the fixed raw-ratio shape
+\( (x^2-xy+y^2)/(x+y)^2\), whose exact self can be estimated
+by the fixed raw-ratio argument when used as one common reading.

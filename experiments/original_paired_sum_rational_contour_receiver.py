@@ -298,6 +298,106 @@ def factor_charts(H):
     return trials,exceptions,mixed
 
 
+
+def native_pencils(H, p, k):
+    from math import lcm
+    F=lambda x:x**3+k*x
+    pairs=Counter(F(x)+F(y) for x,y in product(H,repeat=2))
+    T4=sum(v*v for v in pairs.values())
+    cells=defaultdict(Counter)
+    for x,y in product(H,repeat=2):
+        S=F(x)+F(y)
+        for R,c in pairs.items():
+            cells[S+R,S%p][x,y]+=c
+    Wr=W0=bad=column2=0
+    norm_cases=intersection_tests=bad_words=0
+    for (z,t),m in cells.items():
+        count=sum(m.values())
+        Wr+=count*count
+        rs=Counter()
+        for (x,y),c in m.items():
+            rs[x%p,y%p]+=c
+        column2+=sum(c*c for c in rs.values())
+        if not t:
+            W0+=count*count
+            continue
+        x0,y0=min(m)
+        la=Fraction(1+(z+t)%3,p if (z+t)%2 else 1)
+        mu=-k-Fraction(3*(x0-y0)**2+4*la*(x0+y0),4)
+        assert la
+        b=-4*la
+        c=-4*(mu+k)
+        bad_labels={Fraction(1,4)}
+        if c:
+            bad_labels.add((1+b*b/(4*c))/4)
+        allowed=set()
+        for label in bad_labels:
+            a=4*label-1
+            coeffs=(Fraction(3),-a,-b,-c)
+            L=lcm(*(v.denominator for v in coeffs))
+            ints=[int(L*v) for v in coeffs]
+            g=0
+            for v in ints:
+                g=gcd(g,v)
+            A,B,C,D=[v//g for v in ints]
+            assert any(v%p for v in (A,B,C,D))
+            hits={(r,s) for r,s in product(range(p),repeat=2)
+                  if (F(r)+F(s)-t)%p==0
+                  and (A*(r-s)**2+B*(r+s)**2+C*(r+s)+D)%p==0}
+            assert len(hits)<=6
+            intersection_tests+=1
+            allowed.update(hits)
+        mark=0
+        for (x,y),v in m.items():
+            U,d=x+y,x-y
+            B=x*x-x*y+y*y+k
+            label=(B+la*U+mu)/(U*U)
+            a=4*label-1
+            assert 3*d*d==a*U*U+b*U+c
+            if label in bad_labels:
+                assert (x%p,y%p) in allowed
+                mark+=v
+            else:
+                assert (2*a*U+b)**2-12*a*d*d==b*b-4*a*c
+                assert a and b*b-4*a*c
+                norm_cases+=1
+        assert mark
+        bad_words+=mark
+        bad+=count*mark
+    row_energy=sum(c*c for c in Counter(x%p for x in H).values())
+    assert column2<=T4*row_energy**2
+    assert W0<=T4*(3*row_energy)**2
+    assert bad*bad<=12*Wr*column2
+    return intersection_tests,norm_cases,bad_words
+
+
+def ratio_factorization(H):
+    from collections import defaultdict
+    trials=0
+    for r,s in ((1,1),(1,2),(2,1),(2,3),(3,2)):
+        fibres=defaultdict(list)
+        for x,y in product(H,repeat=2):
+            B,U=x*x-x*y+y*y,x+y
+            fibres[Fraction(B**r,U**s)].append((B,U))
+        for xs in fibres.values():
+            for (B,U),(C,V) in product(xs,repeat=2):
+                v=B*U-C*V
+                if not v:
+                    continue
+                g,h=gcd(B,C),gcd(U,V)
+                k,l=1,1
+                while k**r<U//h:
+                    k+=1
+                while l**r<V//h:
+                    l+=1
+                assert (U,V,B,C)==(h*k**r,h*l**r,g*k**s,g*l**s)
+                assert v==g*h*(k**(r+s)-l**(r+s))
+                assert v%(g*h*(k-l))==0
+                trials+=1
+    assert trials
+    return trials
+
+
 if __name__ == "__main__":
     H = (-12,-7,-2,0,3,7,11,16)
     vertices = sum(pencil(H,O) for O in
@@ -309,7 +409,12 @@ if __name__ == "__main__":
     cu, ex = adaptive_curves(H)
     assert cu>0
     fct, exc, mix = factor_charts(H)
-    print(f"{fct} true dual-factor/score chart hits, {exc} exceptional-resultant, {mix} identically-zero mixed branches; "
+    H2 = (3,5,6,10,12,15,17,20,21,30)
+    nc,norm,bad = map(sum,zip(*(native_pencils(H2,p,2) for p in (7,11,13))))
+    ratios=ratio_factorization(H2)
+    print(f"{nc} old-cell primitive conic intersections, {norm} ordinary exact norms, {bad} exceptional true owners, "
+          f"{ratios} actual projective factor collisions; "
+          f"{fct} true dual-factor/score chart hits, {exc} exceptional-resultant, {mix} identically-zero mixed branches; "
           f"{cu} actual resultant-divisibility checks, {ex} exceptional actual words; "
           f"{adaptive_lines(H)} actual line divisibility checks; "
           f"{level_lines()} exact rational level-line checks; "
