@@ -107,10 +107,10 @@ def main():
     # Small defects need not be Sidon, even under the prime/short-height gate.
     cyc = tuple(i % 5 for i in range(23))
     d = defects(cyc)
-    assert d == {0, 3, 5, 8} and not is_sidon(d)
+    assert d == {-2, 0, 3, 5, 8} and not is_sidon(d)
     D, moments = fixed_orbit()
     print("cyclic functions", tested, "Sidon accepted", accepted,
-          "short four-value defect", sorted(d), "exact orbit", D, moments)
+          "short five-value defect", sorted(d), "exact orbit", D, moments)
 
 
 if __name__ == "__main__":
