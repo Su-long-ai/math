@@ -91,10 +91,67 @@ def trial(H,k,b,P):
     return len(roster),sum(accepted.values()),qp_counts
 
 
+
+def root_stat(c0,s0,degree,a,b,p,pi0):
+    return int(any((r**degree-(a+c0)*r-(b-s0))%p==0 for r in range(p)))-pi0
+
+
+def root_gram(c0,s0,j,p,pi0):
+    K=[[root_stat(c0,s0,j,a,b,p,pi0) for b in range(p)] for a in range(p)]
+    G=[[sum(A[k]*B[k] for k in range(p)) for B in K] for A in K]
+    return float(max(sum(abs(v) for v in row) for row in G))**0.5
+
+
+def root_trial(A,k,b,P,j):
+    from math import factorial
+    r,cells=scores(A,k)
+    pi0=sum((Fraction((-1)**(i+1),factorial(i)) for i in range(1,j+1)),Fraction(0))
+    assert 1-pi0>=Fraction(1,3)
+    old=defaultdict(list)
+    s0=min(r)
+    for cell in cells.values():
+        for t,s,w in cell:
+            for T,S,V in cell:
+                if (t-T)%b==0:
+                    old[t%b].append((t,s,T,S,w*V))
+    direct=0
+    for l,rr in old.items():
+        for t,s,_,__,w in rr:
+            if s==s0:
+                direct+=w
+                assert all(root_stat(1+l,s0,j,t,s,p,pi0)==1-pi0 for p in P)
+    assert direct
+    count=0
+    for q0,q in enumerate(P):
+        for p in P[q0+1:]:
+            m=q*p
+            prefix=Counter()
+            suffix=Counter()
+            twist=Counter()
+            U=max(root_gram(1+l,s0,j,q,pi0)*root_gram(1+l,s0,j,p,pi0) for l in old)
+            for l,rr in old.items():
+                for t,s,T,S,w in rr:
+                    if (t-T)%m==0:
+                        prefix[t-T]+=w
+                    if (s-S)%m==0:
+                        suffix[t-T]+=w
+                    twist[t-T]+=w*root_stat(1+l,s0,j,t,s,p,pi0)*root_stat(1+l,s0,j,t,s,q,pi0)
+            assert prefix==suffix
+            for h in (0,1/(b*m+11),1/(b+7),float(Fraction(2,23))):
+                W=sum(v*exp(2j*pi*t*h) for t,v in prefix.items())
+                X=sum(float(v)*exp(2j*pi*t*h) for t,v in twist.items())
+                assert abs(W.imag)<1e-6*max(1,abs(W.real))
+                assert abs(X)<=U*max(0,W.real)+1e-5
+                count+=1
+    return direct,count
+
 if __name__=="__main__":
     from fractions import Fraction
     A=(2,3,5,7,8,9,11,13)
     hits,accepted,comp=map(sum,zip(*(trial(A,k,b,(5,7,11,13,17))
                                     for k,b in ((0,1),(2,19),(-2,19),(2,19*23)))))
-    print(f"{hits} actual ordered marked score records, {accepted} weighted exact square witnesses, "
+    roots,nroot=map(sum,zip(*(root_trial(A,k,b,(7,11,13,17),j)
+                             for k,b,j in ((0,1,3),(2,19,3),(-2,19,4)))))
+    print(f"{roots} weighted true rational roots and {nroot} centered-root same-shift controls; "
+          f"{hits} actual ordered marked score records, {accepted} weighted exact square witnesses, "
           f"{comp} same-shift CRT Cauchy/character comparisons")
