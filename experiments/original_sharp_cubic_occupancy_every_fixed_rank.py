@@ -152,10 +152,13 @@ def sieve_test():
             d*=p
             done+=1
         assert done
-        avoid=next(p for p in [5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,
-                               73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,
-                               151,157,163,167,173,179,181,191,193,197,199,211,223,227]
-                   if all(t==0 or t%p for t in S if t%d**3==0))
+        remaining={t for t in S if t and t%d**3==0}
+        # The proof's final prime depends on the remaining set. Do not cap it by 227.
+        from itertools import count
+        from math import isqrt
+        avoid=next(p for p in count(5)
+                   if all(p%a for a in range(2,isqrt(p)+1)) and d%p
+                   and all(t%p for t in remaining))
         assert {t for t in S if t%(avoid*d)**3==0}=={0}
         print("missing composite",avoid*d)
 
