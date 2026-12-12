@@ -1341,3 +1341,31 @@ def angular_harmonics_of_literal_replacement_regression():
 
 print("phase substitution harmonics: continuous support and same p-cube congruence interfaces:",
       angular_harmonics_of_literal_replacement_regression())
+
+
+def distinct_literal_shifts_are_old_support_orthogonal_regression():
+    from itertools import product
+    P=(3,-15,2,-8)
+    Q=(1,19,-4,-22)
+    X=tuple(sorted(set(P+Q)))
+    f=lambda x:x**3
+    d=lambda h:sum(f(x+h) for x in P[:2])-sum(f(y+h) for y in Q[:2])
+    r=sum(P[:2])-sum(Q[:2])
+    derivative=sum(3*x*x for x in P[:2])-sum(3*y*y for y in Q[:2])
+    old_weight_values={sum(map(f,t)) for t in product(X,repeat=2)}
+    oldmax=max(old_weight_values)-min(old_weight_values)
+    oldmax=4*(max(map(f,X))-min(map(f,X)))+2*oldmax
+    H=(0,121,242,363)
+    checks=0
+    for h in H:
+        for v in H:
+            if h==v:
+                continue
+            actual=d(h)-d(v)
+            assert actual==(h-v)*(derivative+3*(h+v)*r)
+            assert abs(actual)>oldmax
+            checks+=1
+    return checks,oldmax,min(abs(d(h)-d(v)) for h in H for v in H if h!=v)
+
+print("different genuine lag shifts: exact factor and disjoint original finite Fourier support:",
+      distinct_literal_shifts_are_old_support_orthogonal_regression())
