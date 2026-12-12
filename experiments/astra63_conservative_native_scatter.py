@@ -1267,3 +1267,39 @@ def actual_shift_mixed_sixth_regression():
 
 print("genuine mixed six: exact short chords, p-cube counts, true complex grid phases:",
       actual_shift_mixed_sixth_regression())
+
+
+def short_literal_lag_replacement_regression():
+    from collections import Counter
+    from itertools import product
+    X=(3,10,17,53,54,64,65)
+    f=lambda x:x**3
+    P=(65,53,3,10)
+    Q=(64,54,2,17)
+    A=tuple(sorted(set(X+(2,))))
+    sums={f(x)+f(y) for x,y in product(A,repeat=2)}
+    palette={u-v for u,v in product(sums,repeat=2)}
+    checked=inside=0
+    for h in (-17,-1,1,3,19):
+        g=lambda x:3*x*x+3*h*x # derivative plus h times the cubic's quadratic coefficient at x
+        catalog=Counter(g(y)+g(z) for y,z in product(A,repeat=2))
+        for (y,z) in product(A,repeat=2):
+            assert (6*y+3*h)**2+(6*z+3*h)**2==12*(g(y)+g(z))+18*h*h
+        for s in (P,Q):
+            for t in (P,Q):
+                lag=lambda q:sum(f(x+q) for x in s[:2])-sum(f(x+q) for x in t[:2])
+                d0,dh=lag(0),lag(h)
+                delta=sum(map(g,s[:2]))-sum(map(g,t[:2]))
+                assert dh-d0==h*delta
+                expected=sum(map(g,s[:2]))-(dh-d0)//h
+                assert expected==sum(map(g,t[:2]))
+                for G in (z for z in palette if abs(z-dh)<=40):
+                    r=G-dh
+                    assert (G-d0-r)%h==0
+                    assert (G-d0-r)//h==delta
+                    inside+=1
+                checked+=1
+    return checked,inside
+
+print("small arbitrary true shifts: physical score errors and exact sum-of-two-squares receiver:",
+      short_literal_lag_replacement_regression())
