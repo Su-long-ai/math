@@ -39,7 +39,9 @@ Take \(n\ge M^\epsilon_0\) for a fixed \(\epsilon_0>0\), and suppose \(T\ge n^{5
 * \(W=(S_1,S_2,S_3,S_1^2,S_2^2,S_3^2,S_4^2)\), for the [exact separated quadratic-plus-linear receiver](support-astra63-exact-nonlinear-source-row-receivers.md).
 * With an additional true target root \(w=y_4\) exposed, \(W=(\sum_{i=1}^3 S_i^2,\sum_{i=1}^3 S_i^3)\) on the true triple of total \(z-S(w)\).
 
-In the first two cases, the weighted mean over sources of the maximal true hyperplane mass is at most
+The same first-kind bound applies to the true affine feature pair \((C_1,A_3)\) at a prescribed source orientation, with notation from the [single-secant surface receiver](../checkpoints/original-single-secant-source-weighted-surfaces.md). An arbitrary exact affine line \(a C_1+b A_3=c\) with \(b\ne0\) is a nonzero scalar multiple of a source-weighted quadratic with arbitrary affine lower terms, since \(A_3=-3 B_2-C_1\). With \(b=0\), the source-gradient row now has an arbitrary right side; the source-gradient graph proof is unchanged. Its proportional-gradient exception is independent of the right side, and the other two affinely intersecting source hyperplanes still cannot have their affine plane contained in the smooth score threefold. The finitely many singular levels and nonproper sources are priced exactly there. This proves the weighted cap for all exact affine lines, not only origin lines. Thus the modular arc statement also allows the source-specific features \((C_1,A_3)\) themselves, of uniformly polynomial height. It controls an arc in a modular linear combination of the numerator and denominator; it does **not** control an arc in their quotient when the denominator is unrestricted.
+
+In the first two displayed cases, and for this true affine secant feature pair, the weighted mean over sources of the maximal true hyperplane mass is at most
 \[
              \frac{L(n^5+\sqrt{n^5T})}{T}\le n^{-\delta/2+o(1)}.
 \]
