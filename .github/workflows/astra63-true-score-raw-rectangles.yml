@@ -1,0 +1,14 @@
+name: Astra63 true raw rectangles in the score model
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths: ["experiments/astra63_true_score_raw_rectangles.py", ".github/workflows/astra63-true-score-raw-rectangles.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_true_score_raw_rectangles.py
