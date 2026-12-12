@@ -18,6 +18,7 @@ on:
       - experiments/check_astra63_ternary_cubic_grid_diagonal.py
       - experiments/check_astra63_four_source_nonlinear.py
       - experiments/check_astra63_raw_square_prime_bank.py
+      - experiments/check_astra63_real_separable_owner_rows.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,3 +42,4 @@ jobs:
       - run: python3 experiments/check_astra63_ternary_cubic_grid_diagonal.py
       - run: python3 experiments/check_astra63_four_source_nonlinear.py
       - run: python3 experiments/check_astra63_raw_square_prime_bank.py
+      - run: python3 experiments/check_astra63_real_separable_owner_rows.py

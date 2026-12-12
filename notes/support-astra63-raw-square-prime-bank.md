@@ -67,3 +67,5 @@ For each label with total owner weight \(\mu_\alpha\), let \(k_\alpha(\sigma)\) 
 for the primitive extra row. In (1), \(\rho_h\ll 1/n\) and \(\rho_1\ll n^{\eta/4}/P\le n^{-2/3-3\eta/4}\), which proves (2). No Fourier evaluation on a different prime, mutant stock, or rounded real shift enters.
 
 **Next falsifiable interface.** The raw-square bank yields true high-digit graphs with a narrow physical top raw address, but not a narrow cubic-score interval: changing the branch multiplies the top raw digit by \(f'(r)\) and shifts it by a true quadratic in the middle digit. The missing result is a bound for the additive projection \(|k f(A_p)\bmod p^3|\) using these actual branch graphs, or an independent source of the primitive extra row for enough of the unfiltered original octets.
+
+**Branch regression.** [Run 48997807968, job 150707095041](https://github.com/Su-long-ai/math/actions/runs/48997807968/job/150707095041) passed, counting all 360 ordered nonzero raw square-prime collisions of a 520-root real Sidon set across 27 primes, verifying the retained score cap and the physical first-, second- and third-digit slope distinction.
