@@ -74,11 +74,12 @@ def test_common_menu_and_real_arcs():
         (u+((r+u*u+2*u*r)%3)*p)
         for u in (1,3,6,9,12,17,26,30)
     ] for r in (1,2,4,7,11,15,18,24,30,35)}
-    theta=.123456789
+    theta_num,theta_den=123456789,10**9
     digits=[(a,c,b) for a,c,b in ((1,7,9),(2,1,16),(0,27,35),
                                   (32,1,1),(6,23,11),(8,2,17))]
     roots=[r+p*t for r,T in grouped.items() for t in T]
     e=lambda u,q: exp(2j*pi*((u%q)/q))
+    real_phase=lambda u: e(theta_num*u,theta_den)
     all_g=[p*p*a+p*c+b for a,c,b in digits]
     checked=0
     for a,c,b in digits:
@@ -90,10 +91,10 @@ def test_common_menu_and_real_arcs():
             U=0j
             for t in T:
                 assert (g*(f(r+p*t)-f(r))-p*b*L*t-p*p*(c*L*t+b*Q*t*t))%p**3==0
-                U+=exp(2j*pi*((theta*f(r+p*t))%1))*e(b*L*t,p*p)*e(c*L*t+b*Q*t*t,p)
+                U+=real_phase(f(r+p*t))*e(b*L*t,p*p)*e(c*L*t+b*Q*t*t,p)
                 checked+=1
             reconstructed+=e(g*f(r),p**3)*U
-        direct=sum(exp(2j*pi*((theta*f(x))%1))*e(g*f(x),p**3) for x in roots)
+        direct=sum(real_phase(f(x))*e(g*f(x),p**3) for x in roots)
         assert abs(reconstructed-direct)<1e-9
 
     strip_witnesses=0
@@ -130,10 +131,10 @@ def test_common_menu_and_real_arcs():
     # True integer chords are not replaced by their residues in coefficients.
     a0,J=1022,71
     signed=Counter(f(x)-f(y) for x,y in product(roots,repeat=2))
-    from_chords=sum(c*exp(2j*pi*((theta*d)%1))*
+    from_chords=sum(c*real_phase(d)*
                     sum(e(a*d,p**3) for a in range(a0,a0+J))
                     for d,c in signed.items())
-    exact_real=sum(abs(sum(exp(2j*pi*((theta*f(x))%1))*e(a*f(x),p**3)
+    exact_real=sum(abs(sum(real_phase(f(x))*e(a*f(x),p**3)
                            for x in roots))**2 for a in range(a0,a0+J))
     assert abs(exact_real-from_chords)<1e-7
     print("actual_same_digit_menu",p,A,B,C,{"identities":checked,
