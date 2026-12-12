@@ -167,3 +167,36 @@ Fix these actual four source roots. Put \(I=\{p+2,\ldots,2p-1\}\). For each \(j\
 Here the known shore differences are opposite and nonzero, while the common raw shore sum is nonzero. The common-line exception of §6 is absent: in the pure cubic case it requires a cube-root dilation taking the ordered source pair to the ordered source pair; the transposed residues in (10) cannot be related in this way without \(A_0^2=B_0^2\).
 
 The single set of positive integers consisting of these four sources and the four scaled rays \(aI,bI,cI,dI\) has \(n\asymp p\), polynomial height, and actual full scalar moment \(T_8=n^{5+o(1)}\). Indeed, a single ray has \(\gg p^5\) true words by Cauchy applied to its four-score sums (the scale factor cancels, so there are only \(O(p^3)\) possible sums). The [Hughes–Wooley univariate bound, Theorem 4.1 (4.2)](https://academic.oup.com/imrn/article/2022/20/15612/6291058) on the unscaled interval \([1,2p]\), followed by Minkowski on the four rays and four singletons, gives the matching upper bound \(O_\epsilon(p^{5+\epsilon})\). One may assign overlaps to just one component before applying Minkowski. More generally, choose source shores \(i(a,b)\), \(i(c,d)\) and targets \(j(a,b)\), \(j(c,d)\) in these same rays with \(i,j\in I\) and \(i\ne j\). The analogous exact equality and same two native matches hold, with the gap \(3ij(i-j)(a-b)^2(a+b)\), and \(\gg p\) admissible old read values for each fixed source \(i\). This produces \(\gg p^2\) explicit proper true words, not a claimed positive proportion of the full fifth-scale moment. It does not satisfy \(M\asymp n^2\) by this construction; the verified height assertion is polynomial. No claim is made about carrying an excess or a prescribed real signed high lag.
+
+## 9. A three-tag decoder with no subpower menu assumption at the residue level
+
+For a pure cube over a prime \(p>3\), \(p\equiv2\bmod3\), one can instead match the three real readings
+\[
+             t_{\rm old}=P_1^3-Q_1^3,\qquad u,\qquad r
+\]
+together on a genuinely paired ledger. Orient both rows so the two prescribed sources on each row are globally positive. Thus the native equalities have the anti-sign between rows, and the scores add to zero as actual integers. Suppose all input native residues lie in one nonzero half of the field (either the usual positive or the usual negative representatives). This rules out any pair of opposite input residues. Guard \(r\not\equiv0\pmod p\) before matching as in §3. The resulting target quadruple has **at most nine residue completions** after the four source residues are fixed. None of the three shared tag values is supplied to this decoder.
+
+Write \(L_1,L_2\) for the two known source differences, and \(S\) for the sum of their four roots. For the four unknowns \((q,s;q',s')\), the \(u\) and \(r\)-matches give
+\[
+ q+s+q'+s'=S,\qquad L_1(q-s)=L_2(q'-s').
+\]
+The old chord and the actual score equality give
+\[
+ q^3+q'^3=B_1,\qquad s^3+s'^3=B_2,
+\]
+where both \(B_i\) are true source pair cube sums reduced modulo \(p\) and neither is zero. If \(L_1+L_2\ne0\), the first pair of linear equations expresses \((s,s')\) affinely in \((q,q')\), with linear part
+\[
+ \frac{1}{L_1+L_2}
+ \begin{pmatrix}L_1-L_2&-2L_2\\-2L_1&L_2-L_1\end{pmatrix}.
+\]
+For a common infinity direction \(q'=kq\), \(s'=k's\) one needs \(k^3=k'^3=-1\) and
+\[
+ (L_2/L_1)(k+k'+2kk')=2+k+k'.
+\]
+The direction \(k=k'=-1\) is the only universal one. The other possibilities require \(L_2/L_1\in\{1,-1,-\zeta,-\zeta^2\}\), for a nontrivial cube root \(\zeta\) in the algebraic closure. The last two are not in \(\mathbb F_p\). If \(L_2/L_1\notin\{1,-1\}\), a common component must therefore be a line of slope \(-1\), since the first cubic's highest homogeneous part has three distinct directions. On a line \(q+q'=c\), its cube sum is constant in \(q\) only if \(c=0\), with constant zero, contrary to \(B_1\ne0\). Bézout gives the bound nine.
+
+If \(L_2=L_1\), the affine relation becomes \(s=S/2-q'\), \(s'=S/2-q\). Here \(S\ne0\): otherwise the two source pairs are opposite coordinatewise after reversing their order. Adding the two cube equations gives a quadratic with highest part proportional to \(q^2+q'^2\), sharing no infinity direction with \(q^3+q'^3\). Indeed a slope satisfying both \(k^2=-1\) and \(k^3=-1\) would equal \(1\) in odd characteristic. Hence at most six pairs remain. If \(L_2=-L_1\), the raw conditions instead give \(q+q'=s+s'=S/2\). Again \(S\ne0\), since \(S=0\) would make the source pairs coordinatewise opposite. The two fixed-sum, fixed-cube-sum equations each have at most two ordered pairs. This proves the claimed bound in every case.
+
+At \(d=0\), the nonzero-half condition can be arranged without assuming structure of the original set: choose a typical prime \(p\) at the required power scale, pay the original unmatched \(r=0\bmod p\) loss as in §3 on the **full** input, and then split the input into its two residue halves and its zero class. The zero class has \(n_0\ll Ln/P\) roots at typical primes by averaging nonzero divisors, and its eighth moment is at most \(Ln_0^6\). In particular at \(P\asymp n^{1/3}\) this is negligible under any fixed \(T_8\ge n^{5+\delta}\). Minkowski leaves a half with moment \(\gg T_8\), and its unmatched loss is bounded by the original full-input loss. Cauchy or the same clipping with \(p^3\) label bins preserves weight at scale \(T_8/p^3\). This choice of a half does not automatically preserve a prescribed nonzero signed displacement.
+
+At the target choice \(p\asymp n^{1/3}\), the bare number \(9\) and the tag price \(p^3\) would be exactly fifth-scale **if integer target lifts could additionally be supplied at no aggregate cost**. They cannot be inferred from these claims: each mod-\(p\) target class may still contain many roots; auxiliary q-label choices and their normalized weights must actually be summed. The [literal large old-menu example](original-positive-single-shore-native-menu-obstruction.md) matches the old tag and \(r\), not this additional \(u\), and is not a counterexample to this three-tag residue decoder.
