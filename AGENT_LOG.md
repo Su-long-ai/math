@@ -1,5 +1,7 @@
 # Sparse lifting lane
 
+* [Generic digital obstruction with all large modular fibers ≤3](notes/original-generic-digital-host-and-modular-barrier.md). Randomized genuine integer additive model retains the fifth excess and sharp fourth estimate while defeating low-rank convex hosts and dense moving-center RMS at power precision.
+
 * [Digital obstruction to purely score-space inverse](notes/original-digital-cube-convex-occupancy-obstruction.md). Near-Sidon noncubic integer alphabets still violate the fifth scale while satisfying every near-log convex occupancy with an even smaller exponent.
 
 * [RMS bank long-range inverse](notes/original-rms-lag-bank-long-range-inverse.md). Removes the old rank-two equality and permits arbitrary moving centers of a fixed genuine weighted mask. A dense true bank still needs inverse-variance power precision.

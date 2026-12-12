@@ -84,3 +84,44 @@ for steps in [(1,1),(1,11),(11,121),(1,121),(11,122),(1,12),(12,132)]:
         address_checks+=1
 print("strict partition digit maxima:", [partition_max[i] for i in range(1,9)])
 print("exact shell levels:", shell_checks, "; digit-tree grown-ball fixtures:", address_checks)
+
+# A rank-two affine hull with four Boolean vertices is an actual parallelogram.
+import itertools
+from fractions import Fraction
+def rank(rows):
+    A=[list(map(Fraction,r)) for r in rows]
+    k=0
+    for j in range(len(A[0])):
+        i=next((i for i in range(k,len(A)) if A[i][j]),None)
+        if i is None:
+            continue
+        A[k],A[i]=A[i],A[k]
+        for i in range(k+1,len(A)):
+            s=A[i][j]/A[k][j]
+            A[i]=[x-s*y for x,y in zip(A[i],A[k])]
+        k+=1
+        if k==len(A):
+            break
+    return k
+
+affine_cases=0
+raw=list(product(range(2),repeat=4))
+for W in combinations(raw,4):
+    diff=[[x-y for x,y in zip(w,W[0])] for w in W[1:]]
+    if rank(diff)==2:
+        assert any(all(W[0][j]+W[i][j]==sum(W[k][j] for k in range(1,4) if k!=i)
+                       for j in range(4)) for i in range(1,4))
+        affine_cases+=1
+
+# Structural adjugate bound must hold even at composite moduli
+# with gcd(det,q)>1; test a singular reduction in both dimensions.
+from math import gcd
+adjugate_cases=0
+for matrix in [((1,1),(1,-1)),((1,1,0),(1,0,1),(0,1,1))]:
+    d=len(matrix)
+    for q in range(2,12):
+        images=Counter(tuple(sum(c*t for c,t in zip(row,x))%q for row in matrix)
+                       for x in product(range(q),repeat=d))
+        assert max(images.values())<=gcd(2,q)**d
+        adjugate_cases+=1
+print("affine quadrilaterals:",affine_cases,"; composite determinant cases:",adjugate_cases)
