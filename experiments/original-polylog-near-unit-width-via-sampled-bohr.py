@@ -65,7 +65,28 @@ def sample_fourier_certificate():
         assert abs(mean-true)<0.003
 
 
+
+def quadratic_phase_chart():
+    # For every score, minimizing over alternative congruence lifts gives
+    # exactly the centered squared radius. Wraps are deliberately allowed.
+    cases=[((Q(5,7),Q(11,19),Q(13,31)),Q(5,24)),
+           ((Q(1,3),Q(2,7),Q(3,29)),Q(1,5)),
+           ((Q(1,2),Q(3,8),Q(7,16)),Q(1,3))]
+    for sample, radius_sq in cases:
+        accepted=0
+        for t in range(-65,66):
+            z=tuple(center(t*s) for s in sample)
+            radius=sum(v*v for v in z)
+            sphere={sum((v+k)**2 for v,k in zip(z,ks))
+                    for ks in product((-1,0,1),repeat=len(z))}
+            assert radius==min(sphere)
+            assert (radius<=radius_sq)==any(r<=radius_sq for r in sphere)
+            accepted+=radius<=radius_sq
+        assert 1<accepted<131
+        print("quadratic wrapped chart exact score readback",accepted)
+
 if __name__ == "__main__":
+    quadratic_phase_chart()
     sampled_lifts()
     high_pair()
     sample_fourier_certificate()
