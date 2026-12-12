@@ -7,6 +7,7 @@ on:
       - 'experiments/original-short-parent-real-spectrum-schur.py'
       - 'experiments/original-short-direction-rational-curve-price.py'
       - 'experiments/original-dual-shear-isolated-residual.py'
+      - 'experiments/original-growing-rank-cubic-occupancy.py'
       - '.github/workflows/original-taylor-box-rank-drop.yml'
 permissions:
   contents: read
@@ -20,3 +21,4 @@ jobs:
       - run: python3 experiments/original-short-parent-real-spectrum-schur.py
       - run: python3 experiments/original-short-direction-rational-curve-price.py
       - run: python3 experiments/original-dual-shear-isolated-residual.py
+      - run: python3 experiments/original-growing-rank-cubic-occupancy.py

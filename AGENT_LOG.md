@@ -1,5 +1,7 @@
 # Sparse lifting lane
 
+* [Growing rank and near-solid real band](notes/original-growing-rank-cubic-occupancy-and-near-solid-band.md). Uniform for rank $c_\epsilon\sqrt{\log M}$, quantified short cancellation, shrinking-radius sieve, Sanders interface for real near-solid bands below exponent $1/12$. It still does not cover unrestricted middle amplitudes.
+
 * [Common isolated residual: dual shear](checkpoints/original-dual-shear-isolated-residual.md). Absolute actual-root exclusion for large (d'); at nearly full residual, a leading-(ell) branch survives.
 * [Genuine rational curves](checkpoints/original-short-direction-rational-curve-price.md). Polynomial-height real rational normalizations are paid at the full residual scale, regardless of label degree.
 * [Short-parent real spectrum](checkpoints/original-short-parent-real-spectrum-schur.md). Conditional fifth-scale receiver for a genuinely supplied original band cover; no arbitrary cover supplied.
