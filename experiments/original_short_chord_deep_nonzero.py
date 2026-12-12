@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finite exact ledgers for short physical chords and both deep prime gates."""
 from collections import Counter
-from itertools import product
+from itertools import combinations, product
 
 
 def ledger(xs, p, h, width, coeff):
@@ -57,6 +57,52 @@ def ledger(xs, p, h, width, coeff):
     return len(chops),proper
 
 
+def cube_and_lift():
+    # A genuine equal sum of three cubes with all six roots distinct.
+    seen = {}
+    pair = None
+    for roots in combinations(range(1,26),3):
+        v = sum(x**3 for x in roots)
+        if v in seen and set(roots).isdisjoint(seen[v]):
+            pair = (seen[v],roots)
+            break
+        seen.setdefault(v,roots)
+    assert pair is not None
+    axes, nroots, guards, beginnings = [],set(),[],[]
+    for p in (5,29):
+        scale = p**3
+        x,b,c = (scale*t for t in pair[0])
+        y,e,f = (scale*t for t in pair[1])
+        assert x**3+b**3+c**3 == y**3+e**3+f**3
+        E = (f**3-c**3, b**3-e**3)
+        assert E[1]-E[0] == y**3-x**3 != 0
+        assert E[0]%p**3 == E[1]%p**3 == 0
+        axes.append(E)
+        guards.extend((f,c,b,e))
+        beginnings.append(x)
+        nroots.update((x,b,c,y,e,f))
+    assert len(nroots)==12 and len(set(guards))==8
+    S = sorted(x**3 for x in nroots)
+    B = {x+y for x,y in product(S,repeat=2)}
+    delta = [E[1]-E[0] for E in axes]
+    shifts = {delta[0]*a+delta[1]*b for a,b in product((0,1),repeat=2)}
+    A = {b for b in B if all(b+t in B for t in shifts)}
+    assert len(shifts)==4 and sum(x**3 for x in beginnings) in A
+    Z = {b-a-c for b in B for a,c in product(*axes)}
+    boxes = 0
+    for x in Z:
+        for aa,bb in product(product(axes[0],repeat=2),product(axes[1],repeat=2)):
+            boxes += all(x+a+b in B for a,b in product(aa,bb))
+    assert boxes*len(Z)**3 >= len(B)**4 * len(axes[0])**2 * len(axes[1])**2
+    for s in (2,3,4):
+        ra = Counter(a+sum(v) for a in A for v in product(S,repeat=s-2))
+        energy = sum(t*t for t in ra.values())
+        rs = Counter(map(sum,product(S,repeat=s)))
+        for d in shifts:
+            assert sum(w*rs[t-d] for t,w in rs.items()) >= energy
+    return boxes,len(A)
+
+
 def main():
     tests, chords, props = 0,0,0
     for p in (2,3,5):
@@ -84,7 +130,8 @@ def main():
         l,k = ledger(sorted(scale*x for x in plus+minus),5,h,width,(1,0,0,0))
         chords += l
         props += k
-    print(f"short deep real cells: {tests} exact ledgers, {chords} true chord terms, {props} proper guarded deep terms, 2 actual cross-cell octet witnesses")
+    boxes,bases = cube_and_lift()
+    print(f"short deep real cells: {tests} exact ledgers, {chords} true chord terms, {props} proper guarded deep terms, 2 actual cross-cell octet witnesses, {boxes} accepted boxes and {bases} common true bases")
 
 
 if __name__ == "__main__":
