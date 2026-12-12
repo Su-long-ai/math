@@ -74,3 +74,25 @@ For the modular moment use instead, at \(k=1\), the full-box modular eighth mome
 Markov makes both proved upper bounds, with a further \(p^{o(1)}\) multiplier tending sufficiently slowly to infinity, hold with probability \(1-o(1)\). They thus intersect positive coverage from §1 and the high-probability proper high-spectrum and dispersion from §2. Tuples with any repeated actual root contribute at most \(28n T_8^{3/4}\) in the ordinary moment, and \(28n D_8^{3/4}\) in the modular moment. Indeed fixing a pair of equal slots bounds its contribution by \(n\int|F|^6\), or its discrete mean, also for same-sign slots by replacing the double phase factor in absolute value. Hölder proves the stated estimates. Consequently the full ordinary moment is \(O(p^{4+o(1)})\), with its matching diagonal lower bound, and modular repeats are \(o(D_8)\) by §2.
 
 This conclusion remains on the original physical roots \(x\in(p^2/2,p^2]\), for the fixed original polynomial. Another way to state the depth obstruction: using even a proper, genuinely high-dimensional high-angle modular winner alone on a **single** original fourth-digit scale cannot supply the desired true integer mass. A missing argument must retain the exact conservation, not declare it from the modular ledger.
+
+## 6. True displaced correlation and finite evidence
+
+Shrink the common coefficient range \(J\) of §2 by a factor \(\log p\). It still yields \(p^{1-o(1)}\) distinct, dispersed frequencies, and now for each such \(u=\sum_i u_i k_i/q\) there is a common unit complex number \(c_u\) with
+\[
+             \sup_{x\in A}|e(u f(x))-c_u|\ll 1/\log p .
+\]
+In the \(q=p^4\) case all nonzero displacements can be required to have full denominator \(p^4\): for each nonzero coefficient vector the probability of a numerator vanishing modulo \(p\) is exactly \(1/p\), and this box has \(o(p)\) vectors. In the composite case the expected fraction of nonprimitive numerators is \(O(1/p+1/\ell)\), so all but a vanishing fraction can still be required to have exact denominator \(q\). The additional high-probability events intersect the same coverage and Markov events.
+
+This gives a statement for the **real ordinary** displaced correlation
+\(H(u)=\int_0^1|F(\theta)|^4|F(\theta+u)|^4\,d\theta\), without assigning artificial modular weights to it. Expanding the weighted ordinary eighth moment and taking absolute values termwise shows
+\[
+        \|F(\,\cdot+u)-c_uF\|_8\ll T_8^{1/8}/\log p .
+\]
+Therefore
+\[
+ T_8-H(u)=\tfrac12\||F|^4-|F(\,\cdot+u)|^4\|_2^2
+                \ll T_8/(\log p)^2 .
+\]
+Moreover each actual conserved word's oscillatory factors from any bounded balanced combination of its slots are individually within \(O(1/\log p)\) of 1. This is a genuine common-phase construction **at diagonal ordinary scale**, not a positive fifth-scale supply of proper ordinary words or a statement that old native offsets of denominator \(p\) can be near-maximal under true excess.
+
+[Same-root GitHub Actions regression](https://github.com/Su-long-ai/math/actions/runs/48993781346/job/150694114188) verified exact one-angle pair marks at \(q=625,875\), including gcd \(p\ell\), and two nonpure cubics. At \(p=257,\ q=p^4,\ f=x^3+2x\), 118 eligible classes supplied 112 actual roots, all nine two-angle grid points had relative amplitude at least \(0.9870761\), and the **eight-distinct** ordinary / mod \(p^4\) / mod \(p^3\) counts were \(9{,}216\ /\ 265{,}750{,}272\ /\ 1{,}231{,}276{,}032\). At \(p=251,\ell=41,\ f=2x^3-x^2+3x+1\), 121 classes supplied 112 actual roots, minimum relative amplitude was \(0.9871254\), and the corresponding ordinary / mod \(q\) / mod \(p^3\) counts were \(1{,}152\ /\ 1{,}716{,}873{,}984\ /\ 1{,}848{,}632{,}832\). Full ordinary counts were \(3{,}676{,}326{,}928\) and \(3{,}676{,}317{,}712\). These finite two-angle fixtures check the construction and the distinction between proper modular conservation and true conservation; they do not test the growing-rank asymptotic quantifiers.
