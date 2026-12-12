@@ -4,6 +4,8 @@ Two rigorous controls on the Prouhet–Tarry–Escott obstruction for the actual
 
 For \(H\subset[1,B]\cap\mathbb Z\), \(m=|H|\), write \(V(H)=\{(x,x^2,x^3):x\in H\}\). Let \(D_\ell(H)\) be the distinct values of the third power-sum difference between two ordered \(\ell\)-tuples from \(H\) for which the first and second sums agree exactly. Repetitions are permitted unless explicitly excluded.
 
+The later integrated [logarithmic-order vertical theorem](https://github.com/Su-long-ai/math/blob/main/notes/original-logarithmic-fold-vertical-cubic-expansion.md) improves the arbitrary-input fold length in §1 and works at any fixed polynomial height. The geometric calculation here is an independent baseline; §2 remains at a **fixed** order and gives a different, random-control conclusion.
+
 ## 1. Critical-height arbitrary inputs, with a growing fold
 
 For every \(m\ge4\) and positive integer \(k\),
