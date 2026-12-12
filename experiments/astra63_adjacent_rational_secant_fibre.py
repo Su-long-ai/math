@@ -2,6 +2,7 @@
 
 from fractions import Fraction as Q
 from itertools import combinations, product
+from math import lcm
 
 
 def F(X, k):
@@ -113,3 +114,36 @@ if __name__ == '__main__':
         assert any(receiver(P,T,lam,k)!=0 for T in points)
     print(dict(linear=k,level=9900,actual_parallel_level_line=points,
                no_test_label_keeps_entire_line=True))
+
+
+    # Separate arithmetic identity fixtures: rational normal curves need not
+    # actually occur as secant components. Their genuine integral points show
+    # the homogeneous resultant, including both coordinate-infinity factors.
+    for d,B in ((3,[0,1,-1,0]),(4,[0,1,1,-2,0])):
+        primitive=[(u,1) for u in range(2,14)]
+        def evaluate(row,s,t):
+            return sum(v*s**(d-i)*t**i for i,v in enumerate(row))
+        norms=[evaluate(B,s,t) for s,t in primitive]
+        N=lcm(*(abs(v) for v in norms))
+        G=[N]+[0]*(d-1)+[N]
+        cols=[]
+        for C in (B,G):
+            cols.extend([0]*j+C+[0]*(d-1-j) for j in range(d))
+        a=[[Q(x) for x in row] for row in zip(*cols)]
+        resultant=Q(1)
+        for j in range(2*d):
+            i=next(i for i in range(j,2*d) if a[i][j])
+            if i!=j:
+                a[i],a[j]=a[j],a[i]
+                resultant=-resultant
+            pivot=a[j][j]
+            resultant*=pivot
+            for row in range(j+1,2*d):
+                v=a[row][j]/pivot
+                a[row]=[p-v*q for p,q in zip(a[row],a[j])]
+        assert resultant and resultant.denominator==1
+        for (s,t),H in zip(primitive,norms):
+            assert all(N*s**(d-j)*t**j%H==0 for j in range(d+1))
+            assert evaluate(G,s,t)%H==0 and resultant%H==0
+        print(dict(rational_normal_degree=d, integer_target_samples=len(norms),
+                   nonzero_resultant=True,every_homogeneous_denominator_divides=True))
