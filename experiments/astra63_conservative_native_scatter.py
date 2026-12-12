@@ -287,9 +287,9 @@ def check_shared_integer_lattice(P,Y,p):
     D=tuple(y-x for x,y in zip(P,Y))
     output=[]
     for j in (0,1,p-1,p,p+1,q-1):
-        S=N*N+(A+C)*j*N+Q*j*j
-        XX=tuple(S*S*x-S*K*j*N*w for x,w in zip(P,D))
-        YY=tuple(S*S*y-S*j*(C*N+Q*j)*w for y,w in zip(Y,D))
+        S=N*N+A*(A+C)*j*N+A*A*Q*j*j
+        XX=tuple(S*S*x-S*K*K*j*N*w for x,w in zip(P,D))
+        YY=tuple(S*S*y-S*K*j*(C*N+A*Q*j)*w for y,w in zip(Y,D))
         assert score(XX,0)==score(YY,0)
         if j==0:
             assert XX==tuple(N**4*x for x in P)
@@ -305,10 +305,12 @@ def check_shared_integer_lattice(P,Y,p):
             actual=score(tuple(YY[i] for i in cut),0)-score(tuple(XX[i] for i in cut),0)
             d=F(S,N*N)
             z=F(j,N)
-            expect=d**4*(1+(2*A-C)*z)*(old*d-k*(A+Q*z)*z)
+            G=d+K*(K-C-A*Q*z)*z
+            expect=d**4*G*(old*d-k*K*A*(1+Q*z)*z)
             assert actual==N**12*expect and actual%q==mod(expect,q)
-            D0=1+(A+C)*j+Q*j*j
-            assert actual%q==D0**4*(1+(2*A-C)*j)*(old*D0-mod(k,q)*(A+Q*j)*j)%q
+            D0=1+A*(A+C)*j+A*A*Q*j*j
+            G0=D0+K*(K-C-A*Q*j)*j
+            assert actual%q==D0**4*G0*(old*D0-mod(k,q)*K*A*(1+Q*j)*j)%q
             output.append(actual%q)
     return len(output)
 
@@ -325,21 +327,23 @@ def distinct_integer_scale_shapes(p):
     for A,C in product(range(1,p),repeat=2):
         if A==C:
             continue
-        s=A+C
+        s=A*(A+C)
         Q=A*A-A*C+C*C
         if not Q%p:
             continue
-        ds.add((s%p,Q%p))
+        ds.add((s%p,A*A*Q%p))
+        K=A-C
         for a,b in ((1,0),(0,1),(1,1),(3,5)):
             data=[]
-            for j in range(1,12):
-                v=(1+s*j+Q*j*j)%p
-                x=(v**4*(1+(2*A-C)*j)*(a*v+b*(A+Q*j)*j)-a)%p
+            for j in range(1,13):
+                v=(1+s*j+A*A*Q*j*j)%p
+                g=v+K*(K-C-A*Q*j)*j
+                x=(v**4*g*(a*v+b*K*A*(1+Q*j)*j)-a)%p
                 data.append(x)
             assert any(data)
             book[tuple(data)].add(C*pow(A,-1,p)%p)
     top=max(map(len,book.values()))
-    assert top<=90
+    assert top<=110
     return len(ds),len(book),top
 
 print("uniform integer scale modular shape histograms:",
