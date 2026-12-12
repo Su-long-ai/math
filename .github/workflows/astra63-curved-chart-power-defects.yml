@@ -1,0 +1,19 @@
+name: True power-divisible curved-chart cube differences
+on:
+  push:
+    paths:
+      - 'checkpoints/original-curved-chart-power-defect-supplier.md'
+      - 'experiments/astra63_curved_chart_power_defects.py'
+      - '.github/workflows/astra63-curved-chart-power-defects.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/astra63_curved_chart_power_defects.py
