@@ -1,5 +1,9 @@
 # STATUS
 
+## 2026-12-12 · Two pitch results on the whole scalar moment (main target OPEN)
+
+[Large prime](checkpoints/original-regular-large-prime-pitch-quadratic-detector.md) proves the fifth-scale \(M^{o(1)}K^{10}\) without raw-energy assumptions on regular square arrays with \(p_i\ge K^{25/9-o(1)}\) and subpower cofactor. [Short singular](checkpoints/original-primitive-singular-short-pitch.md) allows \(d_iK^3\ll N\) instead of own-row regularity in the preceding raw-energy result; normalizing the derivative and determinant together prevents a spurious loss in the terminal modulus. Source proofs from `41703681` and `5fef1f8a`, isolated and independently checked with [two](https://github.com/Su-long-ai/math/actions/runs/49030752750) [regressions](https://github.com/Su-long-ai/math/actions/runs/49030752738). The general sparse bound remains unresolved.
+
 ## 2026-12-12 · Fifth scale on low-raw-energy regular square arrays (main target OPEN)
 
 [Proved](checkpoints/original-raw-companion-fifth.md): \(T_8\le M^{o(1)}(K^{10}+K^6 E_+(X))\) for complex unit-bounded weights on regular-offset \(K\times K\) raw arrays, allowing holes, overlaps and unrelated repeated pitches. Low shells use the common row and ordinary energy. At high shells count true complementary companions at the pre-descent physical step, using the least actual slot multiplicity and disjoint row assignment to pay reuse. [CI](https://github.com/Su-long-ai/math/actions/runs/49029396309/job/150809512561) on source `8ad9741a` is a finite check, not an unrestricted upper bound.
