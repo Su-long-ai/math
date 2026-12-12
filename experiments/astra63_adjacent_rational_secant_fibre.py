@@ -994,3 +994,55 @@ if __name__ == '__main__':
         assert sorted(a%35 for a in ali0)!=sorted(a%35 for a in ali1)
     print(dict(checked_true_two_score_rectangles=counts,
                true_unsupported_composite_pair_matches=2))
+
+
+    # Bare signed-integer pair-sum receivers, arbitrary cubic and no
+    # invertibility assumption at the linear factor 3aw+2b.
+    tests=collapsed=rawzero=0
+    real=(-10,-7,-4,-1,0,1,3,5,8,11)
+    for a,b,c,d in ((1,0,2,0),(2,3,-5,7),(-3,9,2,-4)):
+        f0=lambda u:a*u**3+b*u**2+c*u+d
+        centre=Q(-2*b,3*a)
+        for x,y,u,v in product(real,repeat=4):
+            score=f0(x)+f0(y)-f0(u)-f0(v)
+            raw=x+y-u-v
+            if not (score or raw):
+                continue
+            w=u+v
+            lin=3*a*w+2*b
+            val=(3*a)**3*(f0(x)+f0(centre+raw-x)-score
+                         -(a*centre**3+b*centre**2+c*centre+2*d))
+            assert val.denominator==1
+            if lin:
+                assert int(val)%lin==0
+            else:
+                assert val==0
+                collapsed+=1
+            if not raw:
+                assert score and score==lin*(u-x)*(v-x)
+                rawzero+=1
+            tests+=1
+    assert collapsed and rawzero
+
+    # A true wrapped score edge can have linear multiplicity on an
+    # explicitly near-Sidon sparse input, not only along a dense AP.
+    pp=31
+    q=pp*pp
+    TT=tuple(10*q+2*pp*i+(i*i%pp) for i in range(pp))
+    seen={}
+    for x,y in combinations(TT,2):
+        assert seen.setdefault(x+y,(x,y))==(x,y)
+    A=set(z for t in TT for z in (t+4*q,2*t-q,t-4*q,2*t+q))
+    et={}
+    for x,y in product(A,repeat=2):
+        et[x+y]=et.get(x+y,0)+1
+    assert sum(v*v for v in et.values())<=512*pp**2
+    for k in (0,2):
+        for t in TT:
+            x,y,u,v=(t+4*q,2*t-q,t-4*q,2*t+q)
+            assert len({x,y,u,v})==4 and {x,y,u,v}<=A
+            assert x+y-u-v==6*q
+            assert F((x,y),k)-F((u,v),k)==126*q**3+6*k*q
+    print(dict(true_signed_four_root_scalar_divisibilities=tests,
+               true_collapsed_linear_factors=collapsed,exact_raw_zero_products=rawzero,
+               true_wrapped_near_sidon_edges=2*len(TT),near_sidon_fixture_roots=len(A)))
