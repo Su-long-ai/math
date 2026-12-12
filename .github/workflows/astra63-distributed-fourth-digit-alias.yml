@@ -1,0 +1,20 @@
+name: Astra critical distributed fourth-digit aliases
+on:
+  push:
+    branches: [research/astra63-adversarial]
+    paths:
+      - experiments/astra63_distributed_fourth_digit_alias.cpp
+      - .github/workflows/astra63-distributed-fourth-digit-alias.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  physical-octets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the finite arithmetic regression
+        run: g++ -std=c++17 -O3 -Wall -Wextra -Werror experiments/astra63_distributed_fourth_digit_alias.cpp -o /tmp/fourth-digit
+      - name: Check exact ray pair marks and the same true and modular octets
+        run: /tmp/fourth-digit
