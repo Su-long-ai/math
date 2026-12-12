@@ -1,0 +1,19 @@
+name: Exact polynomial shift moment receiver
+on:
+  push:
+    paths:
+      - 'notes/original-polynomial-shift-moment-receiver.md'
+      - 'experiments/original_polynomial_shift_moment_receiver.py'
+      - '.github/workflows/original-polynomial-shift-moment-receiver.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  genuine-receiver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact divisibility identities and genuine original words
+        run: python3 experiments/original_polynomial_shift_moment_receiver.py
