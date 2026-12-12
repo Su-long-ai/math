@@ -88,4 +88,36 @@ It is a true integer divisible by \(Du\). There are \(O(J)\) possibilities of \(
 \]
 The remaining transitive true octets have \(z_j-z_k\notin Z\) for all unequal \(j,k\). Thus the characters \(e(vz_j)\) are pairwise orthogonal under any fixed original bounded-fold Fourier weight in \(v\); for example under a normalized old joint-high weight \(|F(v)|^4|F(v+\xi)|^4/H(\xi)\) with \(H(\xi)>0\). By enlarging the fixed folds used for \(Z\), the same statement holds for the corresponding translates of a fixed old score-character span. This evaluates \(f\) at actual translated integers, does **not** assert the translated points belong to \(X\), and says nothing about making the central original \(h=0\) contribution disappear.
 
-This checkpoint is an exact mathematical argument. No experimental verification or scalar target closure is claimed.
+## 6. A shallower transitive supplier without the low-fold hypothesis
+
+This section uses only the ordinary eighth moment or the specified real joint moment. Take \(X\subset[1,M]\), \(M\le n^{O(1)}\), \(n=|X|\), and write
+\[
+ F(v)=\sum_{x\in X}e(v f(x)),\qquad
+ T_8=\int |F|^8,\qquad H(\xi)=\int |F(v)|^4|F(v+\xi)|^4
+\]
+for an actual real \(\xi\). For ordinary coprime moduli \(A,B\), \(D=AB\), use the complex matrix \(U(v)\) with entry in CRT cell \((r,c)\) equal to the sum of \(e(v f(x))\) over **all actual roots** in the cell. No low-fold model or degree cap is assumed. Since \(F(v)={\bf1}_A^*U(v){\bf1}_B\), pointwise
+\[
+ \operatorname{tr}\big((U(v)U(v)^*)^4\big)
+   \ \ge\ \|U(v)\|_{\rm op}^8\ \ge\ |F(v)|^8/D^4 .
+\]
+Expanding the trace and integrating counts true score-equal octets supported along one actual alternating eight-edge CRT walk. Its specified row and column bijections compose to a 4-cycle in the slot labels, whether or not the residue labels repeat. If \(T_8\ge n^{5+\delta}\), a fixed pair gives at least \(n^{5+\delta-4\kappa}/L\) marked records before removing repetitions.
+
+There are at most \(Ln^5\) actual repeated-root octets globally. An opposite-shore repetition reduces to \(nT_6\), with \(T_6\le n^2 T_4\ll Ln^4\). A same-shore repetition fixes five actual roots and leaves a binary cubic sum, paid by the divisor bound. For the potentially exceptional central binary level, fix four actual roots, solve one of the previously fixed roots by the cubic equation for that level, then pay at most \(n\) choices for the exceptional pair. For a repeated marked record with at least one nonzero actual raw gap in each axis matching, each modulus divides such a gap, so there are only divisor-many bank choices. If all four actual gaps on an axis are zero, at most four true roots are free and even carrying all the bank choices costs \(\ll Ln^{4+\kappa}\). Removing repetitions and paying divisor multiplicity for the proper records yields \(\ge n^{5+\delta-3\kappa}/L\) distinct ordered original octets over the ordinary-modulus banks. Thus \(\kappa<\delta/3\) gives super-fifth supply. This does **not** ensure distinct residue labels at either prime.
+
+### A same-real-displacement version with two affine row joins
+
+Put \(P(v)=(U(v)U(v)^*)^2\), a PSD \(A\)-by-\(A\) matrix. For \(s,t\bmod A\), let \(W_{s,t}\) be the cyclic shift of row labels by \(s\) followed by multiplication of row \(r\) by \(e(tr/A)\). Their conjugations satisfy
+\[
+    \mathbb E_{s,t}W_{s,t}P(v+\xi)W_{s,t}^*
+         =(\operatorname{tr}P(v+\xi)/A)I.
+\]
+Averaging over \(t\) removes off-diagonal entries and averaging over \(s\) makes the diagonal uniform. For every \(s,t\), the genuine real integrand \(\operatorname{tr}(P(v)W_{s,t}P(v+\xi)W_{s,t}^*)\) is nonnegative by product positivity of PSD matrices. Thus some fixed \(s,t\) for each bank pair satisfy
+\[
+    \int \operatorname{tr}(P(v)W_{s,t}P(v+\xi)W_{s,t}^*)\,dv
+             \ \ge\ H(\xi)/(A D^4).
+\]
+Its expansion consists of two four-edge paths joined in one marked eight-edge walk. The four raw \(B\) matches and the **two interior** raw \(A\) matches are exact. The two endpoint \(A\) joins instead have known affine residue offsets \(s,-s\). Integration fixes the original actual total score difference to zero; the phase is the original \(e(\xi d_{\rm second})\) on the second path's true alternating score, with an additional known character of the endpoints' row difference (arising from \(t\)). One can fix a row difference from its \(A\) possibilities to remove the varying character, at an additional factor \(A\) in the absolute sum bound if desired.
+
+The same repetition deletion works: if both exact interior \(A\)-matched gaps are actually zero, they cancel two opposite-sign actual pairs, giving at most \(n^2 T_4\ll Ln^4\) ordered records. If all four actual \(B\) gaps are zero there are at most \(n^4\) records. Otherwise a nonzero gap on each of these **exact** matchings pays the bank multiplicity; no divisor claim is made for an affine endpoint join. It follows that \(H(\xi)\ge n^{5+\delta}\) and \(3\kappa+\alpha<\delta\) give super-fifth distinct proper original stock. More precisely the bank-weighted signed integral is large after paying the repeated-root terms, and its absolute size divided by the divisor multiplicity is a lower bound on the number of distinct marked proper octets. It is not a claim that erasing all bank multiplicities and row characters leaves the same signed sum.
+
+These shallow exact or affine congruence topologies are not a source-only integer receiver at resolution \(q\asymp n\); they permit repeated residue labels and many physical lifts. This checkpoint is an exact mathematical argument. No experimental verification or scalar target closure is claimed.
