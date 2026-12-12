@@ -1,0 +1,17 @@
+name: Source-adaptive physical square sieve
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'checkpoints/original-source-adaptive-square-sieve.md'
+      - 'experiments/original_source_adaptive_square_sieve.py'
+      - '.github/workflows/original-source-adaptive-square-sieve.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 experiments/original_source_adaptive_square_sieve.py
