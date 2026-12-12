@@ -55,3 +55,25 @@ One can similarly start with any already available convex lift of \(K\) that pre
 ## 3. Remaining input in the cubic project
 
 For prime \(q\), a fixed positive density \(|B\bmod q|/q\) suffices for fixed-depth saturation by Cauchy–Davenport; subpower density does not. A dense arithmetic interval shorter than \(q/k\) is a simple obstruction to upgrading that condition for free. Known typical prime-power projection estimates for the true near-sixth score host give only an exponent-level saturation and subpower-many actual kernel elements. They do not make \(|K|=o(\log n)\) at a fixed folding depth. Taking \(k\) to grow also increases the specific true kernel that must be paid. Thus (1) identifies a sufficient genuine subsidiary target, not an inference of the desired cover from existing estimates.
+
+
+## 4. Exponentially many kernel values if short relations split into small components
+
+The cost in (1) can be lowered even when \(s\) is genuinely exponential in the desired budget. Replace \(e_{-z}\) by \(-e_z\) and \(e_0\) by zero, using only one formal coordinate for each positive \(z\in K\). Retain the span \(R\) of the same actual relation rows after this substitution. Suppose the coordinate set partitions as a distinguished core of size \(a\) and other blocks of size at most a fixed \(b\), and \(R\) is the direct sum of spaces spanned by actual relation rows within the respective blocks. For example the closure graph of the nonzero relation rows has this property if all its components but the core have size at most \(b\). Then
+\[
+ B\ \subset\ T+P,\qquad |T|\le (2+s)^{O_b(1)},\qquad
+ \operatorname{rank} P\le a+O_b(1),\qquad |P|\le q\exp(O_b(1+a)). \tag{10}
+\]
+In particular, if \(s\le\exp(O(D))\) and \(a=O(D)\) this cover has polynomial cost \(\exp(O_b(D))\). Setting \(a=0,b=1\) covers a true wrap-defect alphabet with no nontrivial signed \(2+2\) relations, no matter how many distinct defects it has. This is a sufficient condition on the genuine kernel, not a theorem that cubic inputs supply the condition.
+
+Indeed the formal orthogonal projection and its lattice now split into the same blocks. Owing to signed one-coordinate addresses for each defect, \(A(d)\) satisfies
+\[
+                  \sum_i\|A_i(d)\|_2\le1
+\]
+pointwise, with \(i\) including the core. In any block of size at most \(b\), the nonzero projected lattice has minimum \(\lambda_i\ge c_b>0\). For instance its projection can be computed using an independent basis of actual relation rows whose Gram determinant is a positive integer at most \(16^b\); the projection matrix has entries in \((\det G)^{-1}\mathbb Z\) by the adjugate identity. A zero-dimensional block can simply be skipped.
+
+A small block is active if \(d\mapsto A_i(d)\bmod\Gamma_i\) is nontrivial. In any nontrivial finite subgroup of a Euclidean torus, some point has distance at least \(\lambda_i/3\) from the lattice. Otherwise each point has a unique representative of norm strictly below \(\lambda_i/3\); since the error in adding two of these representatives has norm strictly below \(\lambda_i\), these representatives would give a homomorphism into a real vector space, impossible for a nontrivial finite subgroup. For a point at distance at least \(\lambda_i/3\), translate the uniform distribution of subgroup points by it and use the quotient triangle inequality. The mean distance of a uniform subgroup point from zero is at least \(\lambda_i/6\). Thus every active small block spends at least \(c_b/6\) of the expectation of the displayed unit budget; there are \(O_b(1)\) of them.
+
+For every \(d\), all inactive small block coordinates of \(A(d)\) are actual lattice vectors. At most \(O_b(1)\) are nonzero by the pointwise budget, and each has only \(O_b(1)\) possibilities in its unit ball. There are therefore \((2+s)^{O_b(1)}\) possible inactive parts \(v\), all in \(\Gamma\). Subtract \(v\) from the actual representative \(A(d)\). The remainder lies in the core plus the active blocks, in the intersection \(\Gamma'_0\) of \(\Gamma'\) with this space. Its quotient over the corresponding part of \(\Gamma\) still has at most \(q\) elements, since it injects into \(\Gamma'/\Gamma\). Use the product of the unit balls of the core and active small blocks as the new symmetric convex body. For each lattice coset, after subtracting any one represented point, the earlier bounded dilation count on the core and the fixed bound on each active small block give at most \(\exp(O_b(1+a))\) addresses. Finally each actual \(t\in B\) is one \(g(d)\) plus one of the \(s\) true differences in \(K\), as in §2. Incorporating this difference and \(\pi(v)\) into \(T\) proves (10).
+
+A modest variant only asks for at most \(a/4\) independent **nonzero** signed relation rows: choose such a basis and include its entire union of supports in the core, leaving all other coordinates as singleton blocks. Conversely, counts of distinct kernel residues and additive rank of a large projected subset do not, by themselves, bound the size of a core in this decomposition.
