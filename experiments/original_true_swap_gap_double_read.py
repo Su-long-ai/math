@@ -123,7 +123,7 @@ def check_single_and_conic():
     single = 0
     line = 0
     for p in (7,11,13,17,23):
-        a, b, c, e = 2, -3, (3 if p % 3 == 1 else 5), 1
+        a, b, c, e = 2, -3, (3*pow(2,-1,p)%p if p % 3 == 1 else 5), 1
         inv2, inv3a = pow(2,-1,p), pow(3*a,-1,p)
 
         def f(x):
